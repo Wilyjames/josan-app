@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-11T19:58:53.565Z",
+  "joue_le": "2026-09-13T16:12:19.751Z",
   "rapport": "VT2609-RZ-unterkunft-rz-uk-leerstand.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-unterkunft --filtre rz-uk-leerstand",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -30,9 +30,15 @@
       ],
       "mesures": {
         "build_beim_start": {
-          "serviert": "C8sNuizA",
-          "seite": "C8sNuizA",
+          "serviert": "AmdIjOH3",
+          "seite": "AmdIjOH3",
           "nachgeladen": 0
+        },
+        "sprache": {
+          "gesetzt": false,
+          "vorher": "de",
+          "nachher": "de",
+          "grund": "déjà dans cette langue"
         },
         "navi_wahl_unterkunft_unterkunft": {
           "wo": "gruppe",
@@ -62,7 +68,7 @@
     "lebt": true,
     "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
     "zustand": "angemeldet",
-    "sekunden": 0,
+    "sekunden": 1,
     "gesehen": {
       "seitenleiste": true,
       "maApp": false,
@@ -71,7 +77,7 @@
       "neuesPasswort": false,
       "keinZugang": false,
       "keinNetz": false,
-      "titel": "? · Guten Morgen 👋 · JOSAN"
+      "titel": "? · Guten Morgen 👋 · ✕"
     },
     "profilwahlDurchschritten": false,
     "lesefehler": null,
@@ -83,7 +89,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-11T20:37:54.000Z",
+    "echeance": "2026-09-13T17:06:07.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"

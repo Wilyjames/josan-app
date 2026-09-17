@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-11T14:39:20.777Z",
+  "joue_le": "2026-09-12T19:48:48.249Z",
   "rapport": "VT2609-RZ-lohn-rz-lohn-vorschuss-abziehen.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-lohn --filtre rz-lohn-vorschuss-abziehen",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -45,10 +45,21 @@
         }
       ],
       "mesures": {
+        "build_beim_start": {
+          "serviert": "CWr087Vg",
+          "seite": "CWr087Vg",
+          "nachgeladen": 0
+        },
+        "sprache": {
+          "gesetzt": false,
+          "vorher": "de",
+          "nachher": "de",
+          "grund": "déjà dans cette langue"
+        },
         "navi_wahl_verwaltung_lohn_automatisch_": {
           "wo": "gruppe",
           "imGruppe": 4,
-          "imMenu": 19
+          "imMenu": 20
         },
         "geste:2026-10-07|lohn|0:frage": {
           "da": true,
@@ -161,12 +172,12 @@
           "grund": ""
         },
         "schreibungen_vor_schliessen": {
-          "sekunden": 1.5,
+          "sekunden": 1,
           "noch_in_flug": 0
         }
       },
       "console_erreurs": [],
-      "ladungen": 1
+      "ladungen": 2
     }
   ],
   "verdict": "VERT",
@@ -178,7 +189,7 @@
     "lebt": true,
     "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
     "zustand": "angemeldet",
-    "sekunden": 1,
+    "sekunden": 0,
     "gesehen": {
       "seitenleiste": true,
       "maApp": false,
@@ -187,7 +198,7 @@
       "neuesPasswort": false,
       "keinZugang": false,
       "keinNetz": false,
-      "titel": "? · Guten Morgen 👋 · JOSAN"
+      "titel": "? · Guten Morgen 👋 · ✕"
     },
     "profilwahlDurchschritten": false,
     "lesefehler": null,
@@ -199,7 +210,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-11T15:05:38.000Z",
+    "echeance": "2026-09-12T20:17:39.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"
@@ -218,12 +229,12 @@
   },
   "takt_couloir_a_min": 180,
   "ladungen": {
-    "app": 2,
+    "app": 3,
     "garde": 1,
     "fremd": 0,
     "sondes_die_luden": 1,
-    "je_sonde": 1,
-    "hochrechnung_je_tag": 16,
+    "je_sonde": 2,
+    "hochrechnung_je_tag": 24,
     "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
     "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
   }

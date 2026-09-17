@@ -415,10 +415,16 @@ function FahrzeuglisteTab({ fp, mitarbeiter, toast, akteur }) {
       const tage = (fp.zuordnungen || []).filter((z) => z.fahrzeugId === f.id
         && String(z.von || "").slice(0, 7) <= monat
         && (!z.bis || String(z.bis).slice(0, 7) >= monat)).length > 0 ? 30 : 0;
-      daten[f.id] = { periodeTage: 30, einsatzTage: tage, km: 0,
+      // Le kilométrage n'a AUCUNE source sûre dans le Fuhrpark : on ne le
+      // déclare donc pas — un chiffre absent ne se devine pas (fiche, Bords).
+      daten[f.id] = { periodeTage: 30, einsatzTage: tage,
         kostenMonat, pannen: eig.filter((e) => e.typ === "panne").length };
     }
-    return unnoetigeFahrzeuge(fp.fahrzeuge || [], daten, null, { sitzeFn: sitzplaetze });
+    // Le motif « … ohne gefahrene Kilometer » affirmerait une absence de
+    // kilomètres que personne ici n'a relevée : il se tait tant que le parc
+    // n'en mesure pas. Les autres motifs, eux, reposent sur des faits du mois.
+    return unnoetigeFahrzeuge(fp.fahrzeuge || [], daten, null, { sitzeFn: sitzplaetze })
+      .filter((u) => u.typ !== "kosten_ohne_aktivitaet");
   }, [fp.fahrzeuge, fp.ereignisse, fp.kfzKosten, fp.zuordnungen]);
 
   return (
@@ -571,8 +577,13 @@ export function FahrzeugVorschlag({ fahrzeuge = [] }) {
     </section>
   );
   const liste = (+personen > 0 || +km > 0)
+    /* Le panneau PROMET, deux lignes plus bas, que les voitures qui n'ont pas
+       le droit de rouler ne sont « pas mal classées, absentes ». Sans
+       `sperreFn`, aucun TÜV n'était regardé : l'outil pouvait recommander une
+       plaque que la Zuordnung refuse ensuite. La serrure n'est pas recopiée
+       ici — on lui passe celle de la maison. */
     ? fahrzeugEmpfehlung(fahrzeuge, { personen: +personen || 0, distanzKm: +km || 0 },
-      { sitzeFn: sitzplaetze })
+      { sperreFn: fahrzeugNutzungssperre, sitzeFn: sitzplaetze })
     : [];
   const best = liste[0] || null;
   return (
@@ -1879,8 +1890,13 @@ function KfzKostenTab({ fp, toast }) {
       <div className="sec-h"><span className="sec-n">💶</span>
         <span className="sec-t">{tt("KFZ-KOSTEN")} ({fp.kfzKosten.length})</span>
         <span className="grow" />
+        {/* La fiche pose les deux cas à égalité, « soit un véhicule précis,
+            soit Flotte générale » : ouvrir sur la PREMIÈRE voiture du parc
+            imputait en silence une dépense de flotte à une plaque qui n'avait
+            rien demandé, et ce montant remonte tel quel au Statistiker et à la
+            Verwaltung. Le vide d'abord, comme la boîte Fahrzeug anfragen. */}
         {!form && <button className="btn-ghost sm no-print" style={{ margin: "0 12px" }}
-          onClick={() => setForm({ art: "kfz_steuer", fahrzeugId: (fp.fahrzeuge[0] || {}).id || "", bezeichnung: "", betrag: "", datum: isoDay(new Date()) })}>＋ {tt("Kfz-Kosten")}</button>}
+          onClick={() => setForm({ art: "kfz_steuer", fahrzeugId: "", bezeichnung: "", betrag: "", datum: isoDay(new Date()) })}>＋ {tt("Kfz-Kosten")}</button>}
       </div>
       <div className="sec-b">
         <div className="hint">{tt("Kfz-Steuer, Versicherung, Leasing und Reparaturen — fließen in die Statistik (Statistiker) und sind für die Verwaltung sichtbar.")}</div>

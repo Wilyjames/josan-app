@@ -1,0 +1,1691 @@
+// ============================================================
+//  BLOC BE · mitarbeiter · lot 2 — 10 fonction(s) du document.
+//
+//  Chaque cle de GESTE est une ANCRE du document d Abbildung. La fonction
+//  joue cette fonction-la a l ecran, RELIT ce qu elle vient de poser, et
+//  rend { statut, lu, grund } : PASS seulement quand l ecran redit le fait,
+//  FAIL quand il le contredit, BLOCKED quand l ecran n offre pas le geste.
+//
+//   S13  mitarbeiter-wecker  Plan › Wecker laden (.ics) & Browser-Erinnerung
+//   S14  mitarbeiter-stunden  Stunden › Verlauf & Urlaubskonto (lecture seule)
+//   S14  mitarbeiter-chat-schicht  Chat › Team-Chat par Schicht (groupe et privé)
+//   S14  mitarbeiter-chat-dispo  Chat › Disposition-Chat (par thème)
+//   S14  mitarbeiter-schwarzes-brett  Chat › Schwarzes Brett — lire et signer « gelesen & verstanden »
+//   S15  mitarbeiter-kraftstoff-anfrage  Anträge › ⛽ Kraftstoff — Neue Anfrage (Stepper 5 étapes)
+//   S15  mitarbeiter-kraftstoff-beleg  Anträge › ⛽ Kraftstoff — Tankbeleg einreichen / nachreichen
+//   S16  mitarbeiter-urlaub  Anträge › 🏖 Urlaub beantragen
+//   S16  mitarbeiter-krank  Anträge › 🤒 Krankmeldung (+ AU-Bescheinigung)
+//   S16  mitarbeiter-gespraech  Anträge › 💬 Gespräch anfragen
+//
+// ------------------------------------------------------------
+//  CE QUE CE LOT A LU DANS LE CODE, ET QU IL NE DEVINE JAMAIS
+//
+//  . Le Mitarbeiter n a PAS de barre laterale : son ecran est `nav.tabbar`
+//    (App.jsx, six onglets dans cet ordre : Plan, Stunden, Chat, Material,
+//    Antraege, Profil). La position est la seule cible sure, le libelle est
+//    traduit (`tt()`), et chaque mNN porte SA langue dans le sol.
+//  . Le joueur par defaut du profil « mitarbeiter » est m01 (be-lauf.mjs,
+//    SPIELER_VON_PROFIL) : allemand dans le sol, mais aucun geste de ce lot
+//    ne s appuie sur un mot allemand. Le nom affiche se relit dans `.ma-name`
+//    et se rapproche du sol par `DATENSATZ.mitarbeiter`.
+//  . Un statut se lit dans sa pastille : `.wchip.green` (Schwarzes Brett),
+//    `.kf-chip.orange` (Anfrage eingereicht), `.st-chip.eingereicht`
+//    (Antrag depose). Jamais dans le libelle d un bouton qui PROPOSE l acte.
+//  . Les gestes qui passent par une question (`frage()`, Bestaetigen.jsx)
+//    ne comptent qu une fois la boite confirmee : `.frage-box .frage-voll`
+//    pour le motif Pflicht, `.frage-box .m-actions button.btn-prim` pour le
+//    OUI, puis relecture de la liste.
+//  . Les montants s ecrivent avec un blanc insecable devant l euro :
+//    `hatBetrag(texte, n)` les lit, `String(n)+" €"` ne les lit pas.
+//
+//  IDEMPOTENCE. Trois fonctions de ce lot deposent une demande qui reste
+//  dans le monde (Urlaub, Krankmeldung, Gespraech) et une quatrieme une
+//  Anfrage de carburant. Chacune porte une MARQUE stable et commence par
+//  chercher cette marque a l ecran : un second lauf RELIT le fait au lieu
+//  d en fabriquer un second (memoire « Rejouer ecrase et duplique »). Le
+//  champ `lu.wiedergelesen` dit quand c est le cas, pour qu un vert de
+//  relecture ne se lise jamais comme un vert de depot.
+//
+//  CE QUE CE LOT NE FAIT PAS, ET NE FERA PAS.
+//  . Il ne DEFAIT rien qu il n ait pas fabrique. Le Schwarzes Brett jouait le
+//    retrait d une signature datee d un Mitarbeiter de la campagne, puis la
+//    reposait « comme avant » : l ecran dit lui-meme qu une signature retiree
+//    ne renait qu avec la date du JOUR. Ce sens ne se joue plus que sur ce
+//    que la recette a signe elle-meme ; un avis deja signe est RELU, pas
+//    rouvert (ordre du 13.09 : ne pas effacer les donnees de test).
+//  . Le seul etat TROUVE qu il derange est le brouillon de carburant, qui
+//    vit dans le navigateur et non dans le monde : il est photographie avant
+//    d etre ote et repose par un `finally` qui couvre tous les chemins de
+//    sortie. Le rapport dit si la remise en place a abouti
+//    (`lu.entwurf.wiederhergestellt`) — il ne le PROMET pas.
+//  . Quand la precondition manque, il rend BLOCKED en la nommant. Il ne
+//    libere pas une Anfrage a la place du Kraftstoff, ne confirme pas une
+//    Schicht a la place du Mitarbeiter, et ne seme aucune annonce.
+//
+//  UN REFUS SE LIT LA OU L ECRAN LE MET. Les gardes du depot (forme de la
+//  date S23, chevauchement S25, refus de la porte) ne parlent PAS dans la
+//  modale : elles passent par un toast, rendu dehors, marque
+//  `data-testid="toast" data-typ="err"`. Les deux surfaces sont lues, et un
+//  refus n est retenu que s il est NEUF (un toast « err » vit neuf secondes,
+//  celui du geste precedent serait encore a l ecran).
+//
+//  UNE PORTE DESARMEE N EST PAS UNE PANNE. `klickIcone` clique sans regarder
+//  `disabled` et rend `true` : sur une vue empruntee, les portes 🏖 🤒 💬
+//  sont inertes (n°303) et le geste accusait l app. On releve donc l etat du
+//  bouton AVANT de le pousser, et une porte desarmee rend BLOCKED avec le mot
+//  que l ecran lui donne.
+// ============================================================
+import { writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { warten, hatBetrag, eur, DATENSATZ } from "../_vt2609-kampagne.mjs";
+import {
+  MA_TAB, maTab, chatEnvoyer, klickIcone,
+  modalSelect, modalTextarea, modalDatum, modalSenden,
+} from "../_vt2609-frei-gemeinsam.mjs";
+
+const N = (s) => String(s || "").replace(/\s+/g, " ").trim();
+/** La marque que ce lot laisse dans le monde : stable par ancre, pour qu un
+ *  rejeu retrouve SON depot au lieu d en poser un second. */
+const MARQUE = (anker) => `BE2609 ${anker}`;
+
+/** Un PNG 1x1 ecrit dans le dossier temporaire du systeme : jamais un fichier
+ *  du depot, jamais un secret (REZEPTE §4.3). Memes octets que
+ *  rz-ma-tankbeleg.schirm.mjs, pour qu il n y ait qu une seule piece de test. */
+const PNG_1PX = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=", "base64");
+function pngEcrire(etiquette) {
+  const p = join(tmpdir(), `be2609-${String(etiquette).replace(/[^a-z0-9]+/gi, "-")}-${Date.now()}.png`);
+  writeFileSync(p, PNG_1PX);
+  return p;
+}
+
+/** Attend qu une fonction evaluee dans la page rende quelque chose de vrai.
+ *  Rend la DERNIERE valeur lue (verite ou dernier echec), jamais un booleen
+ *  seul : un rouge doit pouvoir dire ce que l ecran montrait. `arg` est passe
+ *  a la fonction dans la page, comme le veut page.evaluate. */
+async function bis(page, fn, sekunden = 15, pas = 400, arg = undefined) {
+  const fin = Date.now() + sekunden * 1000;
+  let dernier = null;
+  for (;;) {
+    try { dernier = await page.evaluate(fn, arg); } catch (e) { dernier = { sondenFehler: String((e && e.message) || e).slice(0, 140) }; }
+    if (dernier && !dernier.sondenFehler) return dernier;
+    if (Date.now() > fin) return dernier;
+    await warten(pas);
+  }
+}
+
+/** La coquille du Mitarbeiter est-elle a l ecran, et sur quel onglet ?
+ *  Doctrine 7 : on attend que la page soit POSEE avant de mesurer. */
+async function tabbarDa(page, sekunden = 20) {
+  const fin = Date.now() + sekunden * 1000;
+  for (;;) {
+    let etat = null;
+    try {
+      etat = await page.evaluate(() => ({
+        form: !!document.querySelector("input[type=password]"),
+        tabs: document.querySelectorAll("nav.tabbar button").length,
+        nom: (document.querySelector(".ma-name") || {}).innerText || null,
+      }));
+    } catch { etat = null; }
+    if (etat && etat.form) return { ok: false, grund: "formulaire de connexion a l ecran : la session du Mitarbeiter n est pas vivante" };
+    if (etat && etat.tabs >= 5) return { ok: true, nom: N(etat.nom) };
+    if (Date.now() > fin) {
+      const dernier = await page.evaluate(() => (document.body ? document.body.innerText : "").replace(/\s+/g, " ").slice(0, 160)).catch(() => "");
+      return { ok: false, grund: `aucun nav.tabbar Mitarbeiter en ${sekunden}s, l ecran montre : « ${dernier} »` };
+    }
+    await warten(500);
+  }
+}
+
+/** Point de depart commun : la coquille du Mitarbeiter, puis l onglet voulu.
+ *  Si la coquille manque (une recette precedente a laisse la page ailleurs),
+ *  on revient une fois a la maison avant de renoncer. */
+async function maDepart(page, o, idx, nom = "") {
+  let etat = await tabbarDa(page, 8);
+  if (!etat.ok) {
+    try { await page.goto(o.base, { waitUntil: "networkidle2" }); } catch { /* le constat suivant tranche */ }
+    etat = await tabbarDa(page, 25);
+  }
+  if (!etat.ok) return { ok: false, grund: etat.grund };
+  const okTab = await maTab(page, idx);
+  if (!okTab) return { ok: false, grund: `l onglet ${nom || "#" + idx} (bouton ${idx + 1} de nav.tabbar) est introuvable` };
+  await warten(400);
+  return { ok: true, mitarbeiter: etat.nom };
+}
+
+/** Le Mitarbeiter connecte, rapproche du sol par son nom d affichage. */
+function maDuMonde(nomEcran) {
+  const n = N(nomEcran);
+  const m = (DATENSATZ.mitarbeiter || []).find((x) => N(x.name) === n)
+    || (DATENSATZ.mitarbeiter || []).find((x) => n && n.startsWith(String(x.code || "")));
+  return m || null;
+}
+
+/** Toutes les lignes d Anträge du Mitarbeiter. ATTENTION : l ecran porte
+ *  parfois DEUX `.antr-list` (les reclamations de LN d abord, ses demandes
+ *  ensuite) ; un `querySelector` unique lit la mauvaise. On les prend toutes. */
+const antraegeZeilen = (page) => page.evaluate(() => {
+  const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+  return [...document.querySelectorAll(".antr-list .antr-item")].map((it) => ({
+    texte: n(it.innerText),
+    chip: n((it.querySelector(".st-chip") || {}).innerText),
+    chipKlasse: String((it.querySelector(".st-chip") || {}).className || ""),
+  }));
+});
+
+/** Les deux boutons du segment d un ecran (`.seg2.wide`), par POSITION. */
+const segment = (page, idx) => page.evaluate((i) => {
+  const s = document.querySelector(".seg2.wide");
+  if (!s) return false;
+  const b = [...s.querySelectorAll(":scope > button")][i];
+  if (!b) return false;
+  b.scrollIntoView({ block: "center" }); b.click(); return true;
+}, idx);
+
+// La boite `frage()` (motif Pflicht puis OUI) ne sert plus dans ce lot : le
+// seul geste qui la traversait etait le RETRAIT d une signature trouvee, que
+// cette recette ne joue plus (voir mitarbeiter-schwarzes-brett). L aide a ete
+// retiree avec lui — un outil arme pour un geste interdit finit par resservir.
+
+/** L etape courante du stepper Kraftstoff (`.kfs-dot.on`), et le refus
+ *  eventuel (`.errbox`). Un « Weiter » qui ne fait pas avancer le point est
+ *  un refus, meme sans erreur levee. */
+const stufeLesen = (page) => page.evaluate(() => {
+  const dots = [...document.querySelectorAll(".kfs-dot")];
+  const i = dots.findIndex((d) => d.classList.contains("on"));
+  const e = document.querySelector(".errbox");
+  return { stufe: i < 0 ? null : i + 1, dots: dots.length, errbox: e ? String(e.innerText || "").replace(/\s+/g, " ").trim() : null };
+});
+
+/** « Weiter » du stepper, puis relecture de l etape REELLEMENT atteinte. */
+async function kfsWeiter(page, von) {
+  await page.evaluate(() => { const b = document.querySelector(".kfs-weiter"); if (b && !b.disabled) b.click(); });
+  const etat = await bis(page, (attendu) => {
+    const dots = [...document.querySelectorAll(".kfs-dot")];
+    const i = dots.findIndex((d) => d.classList.contains("on"));
+    const e = document.querySelector(".errbox");
+    const stufe = i < 0 ? null : i + 1;
+    if (stufe != null && stufe > attendu) return { stufe, errbox: null };
+    return e ? { stufe, errbox: String(e.innerText || "").replace(/\s+/g, " ").trim() } : null;
+  }, 12);
+  if (etat && etat.stufe > von && !etat.errbox) return { ok: true, stufe: etat.stufe };
+  const fin = await stufeLesen(page);
+  return { ok: false, ...fin };
+}
+
+/** Pose une valeur dans le n-ieme champ `.kfs-body input.inp` visible. */
+const kfsFeld = (page, index, valeur) => page.evaluate(({ i, v }) => {
+  const el = [...document.querySelectorAll(".kfs-body input.inp")][i];
+  if (!el) return false;
+  const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set;
+  el.focus(); setter.call(el, String(v));
+  el.dispatchEvent(new Event("input", { bubbles: true }));
+  el.dispatchEvent(new Event("change", { bubbles: true }));
+  el.blur();
+  return true;
+}, { i: index, v: valeur });
+
+/** Les cartes de « Meine Anfragen », telles que l ecran les rend.
+ *
+ *  DEUX PIEGES DE CE BLOC, MESURES DANS LE CODE DE MeineAnfragen.jsx.
+ *  1) `.kf-belegok .linkbtn` N EST PAS un compte de pieces jointes : le bloc
+ *     porte les boutons « 📎 1 », « 📎 2 » … MAIS AUSSI le « ➕ Beleg
+ *     nachreichen » (ferme) et, OUVERT, un « ✕ » par photo choisie plus un
+ *     « Abbrechen ». Compter les boutons ferait ceder n importe quelle
+ *     barriere AVANT la moindre ecriture (le bouton pris pour le statut).
+ *     On ne compte donc que ce qui porte « 📎 ».
+ *  2) `texte` est COUPE a 420 caracteres, et le « 🧾 Beleg: <montant> » est le
+ *     DERNIER element de la carte, apres la route, la ligne de chiffres et le
+ *     fil du Tankbeleg qui s ouvre tout seul. Un fait precis ne se juge jamais
+ *     sur un texte tronque : `belegok` porte ce bloc ENTIER, `texte` ne sert
+ *     qu au rapport.
+ *  `nachformular` dit que le formulaire de nachreichen est encore OUVERT :
+ *  une carte en vol ne se relit pas. */
+const kfKarten = (page) => page.evaluate(() => {
+  const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+  return [...document.querySelectorAll(".kf-item")].map((c, i) => ({
+    i,
+    texte: n(c.innerText).slice(0, 420),
+    eingereicht: !!c.querySelector(".kf-chip.orange"),
+    belegFehlt: !!c.querySelector(".kf-beleg input[type=file]"),
+    belegOk: !!c.querySelector(".kf-belegok"),
+    belegok: n(((c.querySelector(".kf-belegok") || {}).innerText) || ""),
+    anhaenge: [...c.querySelectorAll(".kf-belegok .linkbtn")]
+      .filter((b) => String(b.innerText || "").includes("📎")).length,
+    nachreichen: [...c.querySelectorAll(".kf-belegok .linkbtn")].some((b) => String(b.innerText || "").includes("➕")),
+    nachformular: !!c.querySelector(".kf-belegok .kf-beleg"),
+    freigegeben: n(((c.querySelector(".kf-frei") || {}).innerText) || ""),
+    zeile: n(((c.querySelector(".kf-item-z") || {}).innerText) || ""),
+  }));
+});
+
+/** La GRILLE des Anträge (`.antr-btns` et ses tuiles) est-elle a l ecran ?
+ *
+ *  POURQUOI CETTE FONCTION EXISTE. `MaAntraege` garde son sous-ecran dans un
+ *  etat a lui (`bereich`), et App.jsx le monte SANS cle : une fois entre dans
+ *  « ⛽ Kraftstoff », recliquer l onglet Anträge repose la MEME valeur de tab,
+ *  React ne remonte rien, et `bereich` reste « kraftstoff ». La grille n est
+ *  plus dans le DOM, et tout ce qui la vise (la tuile ⛽, les portes 🏖 🤒 💬)
+ *  rendait BLOCKED « aucune porte armee » alors que le retour etait a un clic.
+ *  On QUITTE donc le sous-ecran par sa propre porte de retour (le « ‹ … » de
+ *  son en-tete, KraftstoffBereich.jsx l.22-23) avant de viser la grille. */
+async function antraegeGrundriss(page, sekunden = 20) {
+  const fin = Date.now() + sekunden * 1000;
+  for (;;) {
+    const etat = await page.evaluate(() => {
+      const grille = document.querySelector(".antr-btns");
+      if (grille) return { ok: true, liste: !!document.querySelector(".antr-list .antr-item"), leer: !!document.querySelector(".empty") };
+      const zurueck = [...document.querySelectorAll(".kf-bereich .kf-head .linkbtn, .kf-head .linkbtn")]
+        .find((b) => String(b.innerText || "").trim().startsWith("‹"));
+      if (zurueck && !zurueck.disabled) { zurueck.scrollIntoView({ block: "center" }); zurueck.click(); return { ok: false, zurueck: true }; }
+      return { ok: false, zurueck: false, unterschirm: !!document.querySelector(".kf-bereich") };
+    }).catch(() => null);
+    if (etat && etat.ok) return etat;
+    if (Date.now() > fin) {
+      const ecran = await page.evaluate(() => String((document.body && document.body.innerText) || "").replace(/\s+/g, " ").slice(0, 200)).catch(() => "");
+      return { ok: false, grund: `la grille des Anträge (.antr-btns) n est pas revenue en ${sekunden}s, l ecran montre : « ${ecran} »` };
+    }
+    await warten(500);
+  }
+}
+
+/** Atteint l ecran Kraftstoff du Mitarbeiter : onglet Anträge, tuile ⛽,
+ *  puis le sous-onglet demande (0 = Meine Anfragen, 1 = Neue Anfrage). */
+async function kraftstoffBereich(page, o, seg) {
+  const d = await maDepart(page, o, MA_TAB.antr, "Anträge");
+  if (!d.ok) return d;
+  // La grille D ABORD : sans elle, la boucle ci-dessous cherche une tuile qui
+  // n est pas dans le DOM et rend un faux « aucune tuile ⛽ ».
+  const grille = await antraegeGrundriss(page, 20);
+  if (!grille.ok) return { ok: false, grund: grille.grund };
+  let clique = false;
+  for (let i = 0; i < 20 && !clique; i++) {
+    clique = await page.evaluate(() => {
+      const b = [...document.querySelectorAll(".kf-entry")].find((x) => String(x.innerText || "").trim().startsWith("⛽"));
+      if (!b || b.disabled) return false;
+      b.scrollIntoView({ block: "center" }); b.click(); return true;
+    });
+    if (!clique) await warten(500);
+  }
+  if (!clique) {
+    const schirm = await page.evaluate(() => ({
+      texte: (document.body.innerText || "").replace(/\s+/g, " ").slice(0, 300),
+      kfEntries: document.querySelectorAll(".kf-entry").length,
+    }));
+    return { ok: false, grund: `aucune tuile « ⛽ » (.kf-entry) sur l ecran Anträge en 10 s, l ecran montre : « ${schirm.texte.slice(0, 140)} »`, schirm };
+  }
+  await warten(900);
+  const segOk = await page.evaluate((i) => {
+    const s = document.querySelector(".kf-bereich .seg2.wide");
+    if (!s) return false;
+    const b = [...s.querySelectorAll(":scope > button")][i];
+    if (!b) return false;
+    b.scrollIntoView({ block: "center" }); b.click(); return true;
+  }, seg);
+  if (!segOk) return { ok: false, grund: `le sous-onglet ${seg === 0 ? "« Meine Anfragen »" : "« Neue Anfrage »"} (bouton ${seg + 1} de .kf-bereich .seg2.wide) est introuvable` };
+  await warten(900);
+  return { ok: true, mitarbeiter: d.mitarbeiter };
+}
+
+/** Depose une demande par la modale AntragModal et RELIT sa ligne.
+ *  `remplir` recoit la page et pose les champs propres au type. */
+async function antragStellen(page, o, { anker, icone, marque, remplir }) {
+  const d = await maDepart(page, o, MA_TAB.antr, "Anträge");
+  if (!d.ok) return { statut: "BLOCKED", grund: d.grund };
+  // La grille avant tout : une recette precedente a pu laisser l onglet dans
+  // le sous-ecran Kraftstoff, ou l ecran peut n etre pas encore monte.
+  const grundriss = await antraegeGrundriss(page, 20);
+  if (!grundriss.ok) return { statut: "BLOCKED", grund: grundriss.grund };
+
+  // Le rejeu : la ligne portant NOTRE marque existe-t-elle deja ?
+  //
+  // UNE ABSENCE SE MESURE DEUX FOIS. `antraegeZeilen` rend `[]` aussi bien
+  // pour une liste vide que pour une liste pas encore montee (l ecran rend
+  // `<Empty>` tant que les demandes ne sont pas la). Croire la premiere
+  // lecture ferait deposer une SECONDE demande sur les memes jours, que la
+  // garde S25 refuserait. On relit donc une fois de plus avant de conclure a
+  // l absence, et c est cette seconde lecture qui sert de base.
+  let avant = await antraegeZeilen(page);
+  let dejaLa = avant.find((z) => z.texte.includes(marque));
+  if (!dejaLa) {
+    await warten(1200);
+    const encore = await antraegeZeilen(page);
+    if (encore.length >= avant.length) avant = encore;
+    dejaLa = avant.find((z) => z.texte.includes(marque));
+  }
+  if (dejaLa) {
+    return { statut: "PASS", lu: {
+      wiedergelesen: true, zeile: dejaLa.texte.slice(0, 260), pastille: dejaLa.chip,
+      pastille_klasse: dejaLa.chipKlasse,
+      hinweis: "la demande portant la marque de cette recette etait deja au dossier : un lauf precedent l a deposee, celui-ci la relit sans en fabriquer une seconde",
+    } };
+  }
+
+  // L ETAT DE LA PORTE SE LIT AVANT DE LA POUSSER. `klickIcone` (module
+  // partage) ne regarde pas `disabled` : il clique et rend `true`. Sur une vue
+  // empruntee les trois portes 🏖 🤒 💬 portent `disabled` (n°303) — le clic
+  // ne fait rien, la modale ne s ouvre pas, et le geste accusait l app d une
+  // panne la ou la regle avait justement fonctionne. La fiche le dit en toutes
+  // lettres : « Vue empruntee : bouton inerte ».
+  const boutons = await page.evaluate(() => [...document.querySelectorAll(".antr-btns button")]
+    .map((b) => ({ texte: String(b.innerText || "").replace(/\s+/g, " ").trim(), aus: !!b.disabled, titel: String(b.title || "") })));
+  const porteEtat = boutons.find((b) => b.texte.includes(icone)) || null;
+  if (!porteEtat) return { statut: "BLOCKED", lu: { boutons }, grund: `aucune porte « ${icone} » dans .antr-btns de l ecran Anträge` };
+  if (porteEtat.aus) {
+    return { statut: "BLOCKED", lu: { boutons, porte: porteEtat },
+      grund: `la porte « ${icone} » est DESARMEE (disabled)${porteEtat.titel ? ` — l ecran dit : « ${porteEtat.titel} »` : ""} : vue empruntee, le depot n est pas offert a ce lecteur` };
+  }
+  const porte = await klickIcone(page, ".antr-btns", icone);
+  if (!porte) {
+    return { statut: "BLOCKED", lu: { boutons }, grund: `aucune porte « ${icone} » armee dans .antr-btns de l ecran Anträge` };
+  }
+  const modalLa = await bis(page, () => (document.querySelector(".modal-bg .modal") ? { ok: true } : null), 8);
+  if (!modalLa || !modalLa.ok) return { statut: "FAIL", grund: `la porte « ${icone} » a ete cliquee mais aucune modale (.modal-bg .modal) ne s est ouverte` };
+
+  // `remplir` recoit les lignes DEJA MESUREES (deux lectures) : le choix du
+  // jour libre ne se refait pas sur une liste qui pourrait ne pas etre montee.
+  const pose = await remplir(page, avant);
+  if (pose && pose.grund) return { statut: "FAIL", lu: pose, grund: pose.grund };
+
+  // La pile des toasts AVANT le geste : un « err » vit neuf secondes, celui du
+  // geste precedent serait encore la. Un refus ne compte que s il est NEUF.
+  const errToasts = (p) => p.evaluate(() => [...document.querySelectorAll('[data-testid="toast"][data-typ="err"]')]
+    .map((t) => String(t.innerText || "").replace(/\s+/g, " ").trim()));
+  const toastsVorher = (await errToasts(page)).join(" | ");
+
+  const envoye = await modalSenden(page);
+  if (!envoye) return { statut: "FAIL", grund: "le bouton d envoi (.m-actions button.btn-prim) de la modale est absent ou ferme" };
+
+  // Doctrine 1 : on mesure l EFFET. Un refus laisse la modale OUVERTE avec son
+  // mot ; un depot accepte la referme et la ligne parait dans la liste.
+  //
+  // LE REFUS PARLE PAR DEUX BOUCHES, ET LA PLUS IMPORTANTE EST DEHORS. Le
+  // `[role="alert"]` de la modale ne porte que ses controles LOCAUX (date vide,
+  // montant vide). Les trois refus qui comptent ici — forme de la date (S23),
+  // chevauchement (S25), refus de la porte — sortent par un TOAST, rendu hors
+  // de `.modal-bg` dans `.toasts` et marque `data-testid="toast" data-typ="err"`.
+  // Ne lire que la modale faisait attendre 25 s puis rendre FAIL « sans refus
+  // lisible », alors que le motif exact, avec la periode en conflit, etait a
+  // l ecran.
+  const conclusion = await bis(page, (vorher) => {
+    const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+    const modal = document.querySelector(".modal-bg .modal");
+    const pile = [...document.querySelectorAll('[data-testid="toast"][data-typ="err"]')].map((t) => n(t.innerText));
+    const neuf = pile.length && pile.join(" | ") !== vorher;
+    if (neuf) return { ferme: !modal, refus: pile[pile.length - 1], quelle: "toast" };
+    if (!modal) return { ferme: true };
+    const f = modal.querySelector('[role="alert"]');
+    return f ? { ferme: false, refus: n(f.innerText), quelle: "modale" } : null;
+  }, 25, 400, toastsVorher);
+  if (!conclusion) return { statut: "FAIL", grund: "la modale reste ouverte 25 s apres « Senden », sans refus lisible ni dans la modale ni dans la pile des toasts" };
+  if (conclusion.refus) {
+    // Un mois clos, un droit retire, une periode deja posee : dans les trois
+    // cas la maison a raison et c est la PRECONDITION de la recette qui
+    // manque — BLOCKED, pas FAIL. Le chevauchement se reconnait sans passer
+    // par un mot traduit : son gabarit pose la periode en conflit devant la
+    // phrase (« 02.11.26 — … », `ueberschneidungZeitraum`).
+    const chevauchement = /\d{2}\.\d{2}\.\d{2}/.test(conclusion.refus);
+    const bloquant = chevauchement || /Monat|abgeschlossen|gesperrt/i.test(conclusion.refus);
+    return { statut: bloquant ? "BLOCKED" : "FAIL", lu: { ...conclusion, ueberschneidung: chevauchement },
+      grund: `l ecran refuse le depot : « ${conclusion.refus} »` };
+  }
+  const toast = await page.evaluate(() => [...document.querySelectorAll('[data-testid="toast"]')].map((t) => String(t.innerText || "").replace(/\s+/g, " ").trim()));
+
+  // La RELECTURE : la ligne, sa pastille, dans la liste de SES demandes.
+  const fin = Date.now() + 30000;
+  let zeilen = [], ligne = null;
+  for (;;) {
+    zeilen = await antraegeZeilen(page);
+    ligne = zeilen.find((z) => z.texte.includes(marque)) || null;
+    if (ligne || Date.now() > fin) break;
+    await warten(1000);
+  }
+  if (!ligne) {
+    return { statut: "FAIL", lu: { zeilen: zeilen.map((z) => z.texte.slice(0, 160)).slice(0, 10), toast },
+      grund: `la modale s est fermee mais aucune ligne de .antr-list ne porte « ${marque} » apres 30 s` };
+  }
+  const pastilleOk = /eingereicht/i.test(ligne.chipKlasse);
+  return { statut: pastilleOk ? "PASS" : "FAIL", lu: {
+    zeile: ligne.texte.slice(0, 260), pastille: ligne.chip, pastille_klasse: ligne.chipKlasse,
+    icone_de_la_ligne: ligne.texte.includes(icone), toast, anker,
+  }, grund: pastilleOk ? "" : `la ligne existe mais sa pastille n est pas « eingereicht » (classe lue : « ${ligne.chipKlasse} »)` };
+}
+
+/** Une date libre : le premier jour candidat qu aucune ligne d Antrag du
+ *  Mitarbeiter ne porte deja (la garde S25 refuse un jour compte deux fois,
+ *  et le refus ne se soigne pas en insistant). */
+function freierTag(zeilen, ab, tage = 20) {
+  const texte = (zeilen || []).map((z) => z.texte).join(" ");
+  const d = new Date(ab + "T12:00:00Z");
+  for (let i = 0; i < tage; i++) {
+    const iso = new Date(d.getTime() + i * 86400000).toISOString().slice(0, 10);
+    const jour = new Date(iso + "T12:00:00Z").getUTCDay();
+    if (jour === 0 || jour === 6) continue;
+    if (!texte.includes(iso)) return iso;
+  }
+  return null;
+}
+
+export const GESTE = {
+  // ============================================================
+  //  S13 · Plan › Wecker laden (.ics) & Browser-Erinnerung
+  //
+  //  La fiche : deux boutons permanents en tete du Plan. « Wecker laden »
+  //  fabrique un .ics (rappels a 3 jours, 1 jour, 2 h avant chaque Schicht,
+  //  lib/woche.js#buildICS) et ne touche AUCUN magasin ; « Browser-Erinnerung »
+  //  demande la permission du navigateur, purement locale.
+  //
+  //  COMMENT ON PROUVE LE PREMIER SANS TELECHARGER QUOI QUE CE SOIT.
+  //  `downloadText` (lib/files.js) fabrique un Blob, pose un <a download>,
+  //  le clique, puis revoque l URL 500 ms plus tard. On enveloppe donc
+  //  HTMLAnchorElement.prototype.click le temps du geste : le telechargement
+  //  n a pas lieu (rien n atterrit sur la machine), et le CONTENU du fichier
+  //  est lu par un fetch lance dans le meme instant, avant la revocation.
+  //  C est la seule mesure qui prouve le fait plutot que le clic : on relit
+  //  VCALENDAR, les VEVENT et les trois TRIGGER que la fiche annonce, et on
+  //  les JUGE — l enveloppe seule ne prouve rien, `buildICS` l ecrit meme sur
+  //  zero Schicht (voir les deux assertions posees plus bas).
+  //  L enveloppe est retiree dans tous les cas : une sonde qui laisse un
+  //  prototype patche change le monde des gestes suivants.
+  //
+  //  LE SECOND N EST PAS UN FAIT D ECRAN QUAND LA PERMISSION EST « default ».
+  //  `Notification.requestPermission()` ouvre alors une bulle du NAVIGATEUR,
+  //  hors de la page, que rien ne peut relire ni refermer : on ne l appelle
+  //  pas. On relit alors que la porte EST armee (bouton present, actif, avec
+  //  son 🔕) et on le dit. Quand la permission est deja tranchee, le clic est
+  //  sans bulle et l ecran se relit (classe `on`, libelle 🔔).
+  // ============================================================
+  "mitarbeiter-wecker": async (page, o, g) => {
+    const d = await maDepart(page, o, MA_TAB.plan, "Plan");
+    if (!d.ok) return { statut: "BLOCKED", grund: d.grund };
+
+    const rang = await bis(page, () => {
+      const r = document.querySelector(".wecker-row");
+      if (!r) return null;
+      const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+      const ics = r.querySelector(".btn-ics"), notif = r.querySelector(".btn-notif");
+      return {
+        ok: true,
+        ics: !!ics, ics_texte: ics ? n(ics.innerText) : null, ics_aus: ics ? !!ics.disabled : null,
+        notif: !!notif, notif_texte: notif ? n(notif.innerText) : null,
+        notif_aus: notif ? !!notif.disabled : null, notif_an: notif ? notif.classList.contains("on") : null,
+        erlaubnis: (typeof Notification === "undefined") ? "unsupported" : Notification.permission,
+      };
+    }, 12);
+    if (!rang || !rang.ok) return { statut: "BLOCKED", grund: "la rangee des deux boutons (.wecker-row) est absente de l onglet Plan" };
+    if (!rang.ics) return { statut: "BLOCKED", lu: rang, grund: "le bouton « Wecker laden (.ics) » (.btn-ics) est absent de .wecker-row" };
+    if (rang.ics_aus) return { statut: "BLOCKED", lu: rang, grund: "le bouton .btn-ics est present mais desactive" };
+
+    let ics = null;
+    try {
+      await page.evaluate(() => {
+        window.__beIcs = null;
+        const proto = HTMLAnchorElement.prototype;
+        if (!proto.__beOrigClick) {
+          proto.__beOrigClick = proto.click;
+          proto.click = function () {
+            const href = String(this.href || "");
+            if (this.download && href.startsWith("blob:")) {
+              const info = { nom: this.download, taille: null, texte: null, leseFehler: null };
+              window.__beIcs = info;
+              // Le fetch part MAINTENANT : l URL du blob est revoquee 500 ms
+              // plus tard par downloadText, une lecture differee la manquerait.
+              fetch(href).then((r) => r.text())
+                .then((t) => { info.texte = t; info.taille = t.length; })
+                .catch((e) => { info.leseFehler = String((e && e.message) || e); });
+              return undefined;
+            }
+            return proto.__beOrigClick.call(this);
+          };
+        }
+      });
+      const clique = await page.evaluate(() => {
+        const b = document.querySelector(".wecker-row .btn-ics");
+        if (!b || b.disabled) return false;
+        b.scrollIntoView({ block: "center" }); b.click(); return true;
+      });
+      if (!clique) return { statut: "FAIL", lu: rang, grund: "le bouton .btn-ics n a pas pu etre clique" };
+      ics = await bis(page, () => {
+        const i = window.__beIcs;
+        if (!i) return null;
+        if (i.texte == null && i.leseFehler == null) return null;
+        return { nom: i.nom, taille: i.taille, leseFehler: i.leseFehler, tete: String(i.texte || "").slice(0, 400) };
+      }, 20);
+    } finally {
+      await page.evaluate(() => {
+        const proto = HTMLAnchorElement.prototype;
+        if (proto.__beOrigClick) { proto.click = proto.__beOrigClick; delete proto.__beOrigClick; }
+      }).catch(() => {});
+    }
+    if (!ics || (!ics.tete && !ics.leseFehler)) {
+      return { statut: "FAIL", lu: { rang }, grund: "le clic sur « Wecker laden » n a fabrique aucun fichier a telecharger en 20 s" };
+    }
+    if (ics.leseFehler) return { statut: "FAIL", lu: ics, grund: `le fichier a ete fabrique mais n a pas pu etre relu : ${ics.leseFehler}` };
+
+    const t = String(ics.tete || "");
+    const calendrier = t.startsWith("BEGIN:VCALENDAR");
+    // La tete ne porte que le debut du fichier : on relit les faits sur le
+    // texte entier, cote page, sans le rapatrier en entier.
+    const faits = await page.evaluate(() => {
+      const s = String((window.__beIcs && window.__beIcs.texte) || "");
+      return {
+        vcalendar: s.startsWith("BEGIN:VCALENDAR"),
+        vevents: (s.match(/BEGIN:VEVENT/g) || []).length,
+        abgesagt: (s.match(/STATUS:CANCELLED/g) || []).length,
+        trigger_3_tage: s.includes("TRIGGER:-P3D"),
+        trigger_1_tag: s.includes("TRIGGER:-P1D"),
+        trigger_2_stunden: s.includes("TRIGGER:-PT2H"),
+        laenge: s.length,
+      };
+    }).catch(() => null);
+    await page.evaluate(() => { try { delete window.__beIcs; } catch { window.__beIcs = null; } }).catch(() => {});
+
+    const f = faits || { vcalendar: calendrier, vevents: 0, abgesagt: 0, trigger_3_tage: false, trigger_1_tag: false, trigger_2_stunden: false };
+    if (!f.vcalendar) return { statut: "FAIL", lu: { ics, faits: f }, grund: "le fichier produit n est pas un calendrier (il ne commence pas par BEGIN:VCALENDAR)" };
+
+    // ------------------------------------------------------------
+    //  CE QUI EST LU DOIT ETRE JUGE, SINON CE N EST PAS UNE MESURE.
+    //  `buildICS` (lib/woche.js) ecrit TOUJOURS l enveloppe VCALENDAR, meme
+    //  quand la boucle sur les Einsaetze ne tourne pas une seule fois : juger
+    //  la seule enveloppe laissait passer VERT un fichier a zero VEVENT et
+    //  zero rappel — exactement le mode de panne de la famille n°320/321, ou
+    //  une espace de trop dans un nom rendait « 0 Einsätze ».
+    //
+    //  DEUX ASSERTIONS, ET AUCUN SEUIL INVENTE.
+    //  1) Le SOL est l ecran lui-meme, pas une regle devinee : une carte du
+    //     Plan qui n est pas barree (`.mcard` sans `storno`) porte
+    //     `wirk.zaehlt`, donc `geplanteSchicht`, donc un VEVENT. Une seule
+    //     carte pleine a l ecran et aucun VEVENT dans le fichier est un FAIL.
+    //     L implication ne vaut que dans ce sens : le fichier couvre TOUT
+    //     l avenir, le Plan ne montre qu une semaine, il en porte donc
+    //     legitimement moins.
+    //  2) Les trois rappels que la fiche annonce sont exiges des qu il existe
+    //     un evenement qui les porte. Un evenement ANNULE (STATUS:CANCELLED,
+    //     n°270) n en porte aucun par construction : on ne les reclame donc
+    //     que s il reste au moins un evenement non annule.
+    // ------------------------------------------------------------
+    const plan = await page.evaluate(() => ({
+      karten: document.querySelectorAll(".mday .mcard").length,
+      volle: [...document.querySelectorAll(".mday .mcard")].filter((k) => !k.classList.contains("storno")).length,
+    })).catch(() => ({ karten: null, volle: null }));
+    if (f.vevents === 0 && plan.volle > 0) {
+      return { statut: "FAIL", lu: { ics, faits: f, plan },
+        grund: `le calendrier ne porte AUCUN VEVENT alors que le Plan affiche ${plan.volle} Schicht(en) non barree(s) : le fichier est vide de ce qu il doit emporter` };
+    }
+    const lebendig = f.vevents - (f.abgesagt || 0);
+    if (lebendig > 0) {
+      const manque = [];
+      if (!f.trigger_3_tage) manque.push("TRIGGER:-P3D (3 Tage)");
+      if (!f.trigger_1_tag) manque.push("TRIGGER:-P1D (1 Tag — PSA bereitlegen)");
+      if (!f.trigger_2_stunden) manque.push("TRIGGER:-PT2H (2 Stunden)");
+      if (manque.length) {
+        return { statut: "FAIL", lu: { ics, faits: f, plan },
+          grund: `le calendrier porte ${lebendig} evenement(s) non annule(s) mais il manque ${manque.join(" et ")} : la fiche promet les trois rappels avant CHAQUE Schicht` };
+      }
+    }
+
+    // Le second bouton : on ne provoque JAMAIS la bulle native du navigateur.
+    let erinnerung = { erlaubnis_vorher: rang.erlaubnis, angetippt: false };
+    if (rang.notif && !rang.notif_aus && (rang.erlaubnis === "granted" || rang.erlaubnis === "denied")) {
+      await page.evaluate(() => {
+        const b = document.querySelector(".wecker-row .btn-notif");
+        if (b && !b.disabled) { b.scrollIntoView({ block: "center" }); b.click(); }
+      });
+      await warten(1200);
+      const apres = await page.evaluate(() => {
+        const b = document.querySelector(".wecker-row .btn-notif");
+        return {
+          erlaubnis: (typeof Notification === "undefined") ? "unsupported" : Notification.permission,
+          klasse_on: b ? b.classList.contains("on") : null,
+          texte: b ? String(b.innerText || "").replace(/\s+/g, " ").trim() : null,
+        };
+      });
+      erinnerung = { ...erinnerung, angetippt: true, ...apres };
+    } else {
+      erinnerung.hinweis = rang.notif
+        ? "la permission du navigateur est encore « default » : l appuyer ouvrirait une bulle du NAVIGATEUR, qui n est pas un fait d ecran et qu aucune recette ne peut relire ni refermer. La porte est relue armee (bouton present, actif, 🔕), le geste ne la provoque pas."
+        : "le bouton .btn-notif est absent de .wecker-row";
+    }
+
+    return { statut: "PASS", lu: {
+      mitarbeiter: d.mitarbeiter,
+      boutons: { ics: rang.ics_texte, erinnerung: rang.notif_texte },
+      kalender: { nom: ics.nom, zeichen: f.laenge, vevents: f.vevents, abgesagt: f.abgesagt || 0,
+        erinnerungen: { "3 Tage": f.trigger_3_tage, "1 Tag": f.trigger_1_tag, "2 Stunden": f.trigger_2_stunden } },
+      plan_karten: plan,
+      erinnerung,
+      hinweis: "le telechargement a ete INTERCEPTE : rien n a ete ecrit sur la machine, seul le contenu du fichier a ete relu",
+      anker: g.ref && g.ref.anker,
+    } };
+  },
+
+  // ============================================================
+  //  S14 · Stunden › Verlauf & Urlaubskonto (lecture seule)
+  //
+  //  La fiche le dit : aucune ecriture n existe sur cet ecran, c est un
+  //  miroir. On le joue comme une LECTURE (mission : « un ecran atteint et
+  //  relu est un PASS ») : les trois segments Tag / Woche / Monat sont
+  //  reellement parcourus, et le bloc URLAUB & STUNDENKONTO relu tel quel,
+  //  avec le « — » que la fiche annonce quand aucun droit n est au contrat.
+  // ============================================================
+  "mitarbeiter-stunden": async (page, o, g) => {
+    const d = await maDepart(page, o, MA_TAB.stunden, "Stunden");
+    if (!d.ok) return { statut: "BLOCKED", grund: d.grund };
+
+    const hero = await bis(page, () => {
+      const h = document.querySelector(".geld-hero");
+      if (!h) return null;
+      const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+      return { ok: true,
+        titel: n((h.querySelector(".gh-l") || {}).innerText),
+        wert: n((h.querySelector(".gh-v") || {}).innerText),
+        unter: n((h.querySelector(".gh-m") || {}).innerText),
+        segmente: [...document.querySelectorAll(".seg2.wide > button")].map((b) => n(b.innerText)) };
+    }, 15);
+    if (!hero || !hero.ok) return { statut: "BLOCKED", grund: "l en-tete des heures (.geld-hero) est absent de l onglet Stunden" };
+    if (hero.segmente.length < 3) return { statut: "FAIL", lu: hero, grund: `le segment Tag/Woche/Monat porte ${hero.segmente.length} bouton(s) au lieu de trois` };
+
+    // ------------------------------------------------------------
+    //  TROIS SEGMENTS, TROIS MESURES — ET CHACUNE DOIT PORTER.
+    //  Le clic n est pas le basculement : le bouton actif porte `on`
+    //  (App.jsx), et un clic avale par un re-rendu rendait TROIS FOIS la meme
+    //  liste, comptee pour trois mesures. On relit donc le point actif avant
+    //  de mesurer. Et la section ⏱ n est pas une note de lecture : l ecran la
+    //  monte TOUJOURS (elle porte son propre `<Empty>` quand il n y a rien),
+    //  donc son absence est un ecran casse, pas un monde vide.
+    // ------------------------------------------------------------
+    const verlauf = {};
+    for (const [i, nom] of [[0, "tag"], [1, "woche"], [2, "monat"]]) {
+      const ok = await segment(page, i);
+      if (!ok) {
+        return { statut: "FAIL", lu: { hero, verlauf },
+          grund: `le bouton ${i + 1} (« ${nom} ») du segment Tag/Woche/Monat est introuvable` };
+      }
+      const actif = await bis(page, (k) => {
+        const b = [...document.querySelectorAll(".seg2.wide > button")];
+        const j = b.findIndex((x) => x.classList.contains("on"));
+        return j === k ? { ok: true, aktiv: j } : null;
+      }, 8, 300, i);
+      if (!actif || !actif.ok) {
+        return { statut: "FAIL", lu: { hero, verlauf, aktiv: actif },
+          grund: `le segment « ${nom} » a ete clique mais le point actif (classe « on ») n a pas suivi : l ecran n a pas bascule, la liste relue serait celle du segment precedent` };
+      }
+      await warten(700);
+      verlauf[nom] = await page.evaluate(() => {
+        const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+        const sec = [...document.querySelectorAll("section.sec")].find((s) => n((s.querySelector(".sec-n") || {}).textContent) === "⏱");
+        if (!sec) return { grund: "la section VERLAUF (sec-n « ⏱ ») est absente" };
+        const zeilen = [...sec.querySelectorAll(".sec-b .drow")].map((z) => n(z.innerText));
+        const leer = sec.querySelector(".sec-b .empty, .sec-b .hint");
+        return { zeilen: zeilen.slice(0, 6), anzahl: zeilen.length, leer: leer ? n(leer.innerText).slice(0, 120) : null };
+      });
+      if (verlauf[nom] && verlauf[nom].grund) {
+        return { statut: "FAIL", lu: { hero, verlauf },
+          grund: `segment « ${nom} » : ${verlauf[nom].grund} — l ecran monte cette section meme sans une seule ligne, son absence est une panne` };
+      }
+    }
+
+    const konto = await page.evaluate(() => {
+      const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+      const sec = [...document.querySelectorAll("section.sec")].find((s) => n((s.querySelector(".sec-n") || {}).textContent) === "U");
+      if (!sec) return null;
+      return { titel: n((sec.querySelector(".sec-t") || {}).innerText),
+        zeilen: [...sec.querySelectorAll(".sec-b .drow")].map((z) => n(z.innerText)),
+        hinweis: n(((sec.querySelector(".sec-b .hint") || {}).innerText) || "") };
+    });
+    if (!konto) {
+      return { statut: "FAIL", lu: { hero, verlauf },
+        grund: "le bloc « URLAUB & STUNDENKONTO » (section dont le sec-n vaut « U ») est absent de l onglet Stunden" };
+    }
+    const quartal = await page.evaluate(() => {
+      const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+      const sec = [...document.querySelectorAll("section.sec")].find((s) => n((s.querySelector(".sec-n") || {}).textContent) === "Q");
+      return sec ? n(sec.innerText).slice(0, 180) : null;
+    });
+
+    return { statut: "PASS", lu: {
+      mitarbeiter: d.mitarbeiter,
+      kopf: { titel: hero.titel, netto_stunden: hero.wert, einsaetze: hero.unter },
+      segmente: hero.segmente, verlauf,
+      urlaub_stundenkonto: konto, netto_je_woche: quartal,
+      hinweis: "ecran de LECTURE : la fiche ne lui connait aucune ecriture, le compte de conges est celui de la Verwaltung (vwMa.urlaubKonto), jamais recalcule ici",
+      anker: g.ref && g.ref.anker,
+    } };
+  },
+
+  // ============================================================
+  //  S14 · Chat › Schwarzes Brett, signer « gelesen & verstanden »
+  //
+  //  Le bandeau MaAnschlaege est en tete de l onglet Chat et ne se monte que
+  //  s il existe une annonce qui VISE cet homme. La signature est un acte
+  //  terminal, trace au Verlauf, et elle se RETIRE avec un motif Pflicht
+  //  (`frage({eingabe:{pflicht:true}})`).
+  //
+  //  CE GESTE NE RETIRE PLUS RIEN, ET C EST LE POINT LE PLUS IMPORTANT DE CE
+  //  LOT. Il jouait les deux sens : sur un avis DEJA signe, il retirait la
+  //  signature puis la reposait, « comme avant ». La boite dit elle-meme le
+  //  contraire, et le code aussi (MaAnschlaege.jsx, `lesungZuruecknehmen`,
+  //  `gefahr:true`) : la signature est retiree DEFINITIVEMENT et ne peut
+  //  renaitre qu AVEC LA DATE DU JOUR, jamais avec l ancienne. L avis vise
+  //  etait le premier du bandeau, c est-a-dire une annonce du monde VT2609
+  //  que cette recette n avait pas fabriquee. Etaient perdus sans retour la
+  //  date de lecture de la campagne et le compteur « qui a lu » tel qu il
+  //  etait cote Disposition, plus deux lignes parasites au Verlauf. C est la
+  //  suppression d un objet TROUVE : interdite (ordre du 13.09).
+  //
+  //  CE QU IL FAIT DESORMAIS. Il cherche un avis NON signe : celui-la, la
+  //  signature lui APPARTIENT, il la pose et la relit dans sa pastille. Si
+  //  tous les avis sont deja signes, il ne defait rien : il RELIT et le dit
+  //  (`wiedergelesen`), comme le fait deja `antragStellen`. Le sens
+  //  « retrait » ne pourra se jouer que sur un avis que la campagne aura
+  //  seme pour lui, jamais sur le premier venu du bandeau.
+  //
+  //  Le statut se lit dans sa pastille `.wchip.green`, jamais dans le bouton
+  //  qui PROPOSE la signature (memoire « Le faux vert du pictogramme »).
+  // ============================================================
+  "mitarbeiter-schwarzes-brett": async (page, o, g) => {
+    const d = await maDepart(page, o, MA_TAB.chat, "Chat");
+    if (!d.ok) return { statut: "BLOCKED", grund: d.grund };
+
+    const lire = () => page.evaluate(() => {
+      const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+      const bloc = document.querySelector(".ma-anschlaege");
+      if (!bloc) return { bandeau: false };
+      return { bandeau: true,
+        kopf: n((bloc.querySelector(".ma-an-head") || {}).innerText),
+        items: [...bloc.querySelectorAll(".ma-an-item")].map((it, i) => ({
+          i, titel: n((it.querySelector(".ma-an-titel") || {}).innerText),
+          text: n((it.querySelector(".ma-an-text") || {}).innerText).slice(0, 160),
+          ungelesen: it.classList.contains("ungelesen"),
+          gelesen: !!it.querySelector(".ma-an-f .wchip.green"),
+          knopf_signer: [...it.querySelectorAll(".ma-an-f .linkbtn")].some((b) => !String(b.innerText || "").includes("↩")),
+          knopf_retirer: [...it.querySelectorAll(".ma-an-f .linkbtn")].some((b) => String(b.innerText || "").includes("↩")),
+          erneut_lesen: !!it.querySelector(".an-geaendert .wchip.red"),
+        })) };
+    });
+
+    const avant = await bis(page, () => (document.querySelector(".ma-anschlaege") ? { ok: true } : null), 10);
+    const etat0 = await lire();
+    if (!avant || !etat0.bandeau || !etat0.items.length) {
+      return { statut: "BLOCKED", lu: etat0,
+        grund: "aucun bandeau « 📌 Schwarzes Brett » (.ma-anschlaege) en tete de l onglet Chat : le monde ne porte aucune annonce qui VISE ce Mitarbeiter (Zielgruppe + validite). La precondition se fabrique cote Disposition, ecran SchwarzesBrett" };
+    }
+
+    const cliquer = (idx, avecFleche) => page.evaluate(({ idx, avecFleche }) => {
+      const it = [...document.querySelectorAll(".ma-anschlaege .ma-an-item")][idx];
+      if (!it) return false;
+      const b = [...it.querySelectorAll(".ma-an-f .linkbtn")]
+        .find((x) => (String(x.innerText || "").includes("↩")) === avecFleche);
+      if (!b || b.disabled) return false;
+      b.scrollIntoView({ block: "center" }); b.click(); return true;
+    }, { idx, avecFleche });
+
+    const etapes = [];
+    // La cible est un avis NON SIGNE : la signature qu on y pose est la notre.
+    // On ne touche PAS a une signature trouvee — ni pour la defaire, ni pour
+    // « la remettre ensuite » : l ecran previent qu elle ne renaitrait qu avec
+    // la date du jour, donc la remise en place n existe pas.
+    const cible = etat0.items.find((x) => !x.gelesen && x.knopf_signer)
+      || etat0.items.find((x) => !x.gelesen)
+      || null;
+    if (!cible) {
+      const signes = etat0.items.filter((x) => x.gelesen);
+      return { statut: "PASS", lu: {
+        mitarbeiter: d.mitarbeiter, kopf: etat0.kopf,
+        wiedergelesen: true,
+        avis: signes.map((x) => ({ titel: x.titel, gelesen: x.gelesen, erneut_lesen: x.erneut_lesen })).slice(0, 6),
+        hinweis: "tous les avis qui visent cet homme portent DEJA leur signature (pastille .wchip.green) : la recette les RELIT et n en defait aucun. Retirer une signature trouvee la detruirait — l ecran dit qu elle ne peut renaitre qu avec la date du jour, jamais avec l ancienne — et ce sont des avis du monde VT2609, pas des avis fabriques par cette recette",
+        anker: g.ref && g.ref.anker,
+      } };
+    }
+    if (!cible.knopf_signer) {
+      return { statut: "BLOCKED", lu: etat0, grund: "l avis n est pas signe et l ecran n offre pas le bouton « gelesen & verstanden ✓ » : la quittance est desarmee pour ce lecteur (vue empruntee)" };
+    }
+
+    const etat1 = await lire();
+    const maintenant = etat1.items[cible.i] || cible;
+    if (!maintenant.knopf_signer) {
+      return { statut: "BLOCKED", lu: { etat1, etapes }, grund: "l ecran n offre pas le bouton « gelesen & verstanden ✓ » : la quittance est desarmee pour ce lecteur" };
+    }
+    if (!(await cliquer(maintenant.i, false))) return { statut: "FAIL", lu: { etat1, etapes }, grund: "le bouton « gelesen & verstanden ✓ » n a pas pu etre clique" };
+    const signe = await bis(page, (i) => {
+      const it = [...document.querySelectorAll(".ma-anschlaege .ma-an-item")][i];
+      if (!it) return null;
+      return it.querySelector(".ma-an-f .wchip.green") ? { ok: true } : null;
+    }, 25, 400, maintenant.i);
+    const etat2 = await lire();
+    if (!signe || !signe.ok) {
+      return { statut: "FAIL", lu: { etat2, etapes }, grund: "apres la signature, aucune pastille verte (.wchip.green) ne parait sur l avis en 25 s" };
+    }
+    etapes.push({ geste: "gelesen & verstanden ✓", relu: "la pastille .wchip.green est posee sur l avis" });
+
+    return { statut: "PASS", lu: {
+      mitarbeiter: d.mitarbeiter, kopf: etat2.kopf,
+      avis: { titel: maintenant.titel, text: maintenant.text },
+      etapes,
+      avis_apres: etat2.items[maintenant.i] || null,
+      hinweis: "le statut est lu dans sa pastille (.wchip.green), jamais dans le libelle du bouton qui propose l acte",
+      anker: g.ref && g.ref.anker,
+    } };
+  },
+
+  // ============================================================
+  //  S14 · Chat › Team-Chat par Schicht (groupe et privé)
+  //
+  //  Un fil par BAUSTELLE (tous les jours de la semaine reunis) et un fil
+  //  PRIVE possible avec chaque coequipier planifie dessus. Un chantier
+  //  archive reste lisible mais devient muet : on vise donc une carte
+  //  `.csk-tag.aktiv`, sinon l envoi serait refuse par regle, pas par defaut.
+  //
+  //  Le texte porte une marque UNIQUE par lauf : la barriere qui attend la
+  //  bulle ne peut donc jamais se satisfaire de celle de la veille (le faux
+  //  vert a 0 ms, corrige le 13.09 dans rz-ma-chat-team).
+  // ============================================================
+  "mitarbeiter-chat-schicht": async (page, o, g) => {
+    const d = await maDepart(page, o, MA_TAB.chat, "Chat");
+    if (!d.ok) return { statut: "BLOCKED", grund: d.grund };
+    if (!(await segment(page, 0))) return { statut: "BLOCKED", grund: "le segment « 👥 Schichten » (1er bouton de .seg2.wide) est introuvable sur l onglet Chat" };
+    await warten(900);
+
+    const cartes = await bis(page, () => {
+      const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+      const k = [...document.querySelectorAll(".chat-schicht-karte")];
+      if (!k.length) return null;
+      return { ok: true, liste: k.map((c, i) => ({
+        i, baustelle: n((c.querySelector(".csk-bst") || {}).innerText),
+        aktiv: !!c.querySelector(".csk-tag.aktiv"), archiviert: !!c.querySelector(".csk-tag.archiv"),
+        meta: n((c.querySelector(".csk-meta") || {}).innerText),
+        team: [...c.querySelectorAll(".csk-pill")].map((p) => n(p.innerText)),
+      })) };
+    }, 20);
+    if (!cartes || !cartes.ok) {
+      const ecran = await page.evaluate(() => String((document.querySelector(".chatwrap") || document.body).innerText || "").replace(/\s+/g, " ").slice(0, 240));
+      return { statut: "BLOCKED", lu: { ecran },
+        grund: "aucune carte de fil (.chat-schicht-karte) sur le segment « Schichten » : ce Mitarbeiter n est planifie sur aucune Baustelle, la precondition est un Kasten pose cote Einsatzleitung" };
+    }
+
+    const choix = cartes.liste.find((c) => c.aktiv && c.team.length) || cartes.liste.find((c) => c.aktiv) || cartes.liste[0];
+    const ouvert = await page.evaluate((i) => {
+      const c = [...document.querySelectorAll(".chat-schicht-karte")][i];
+      if (!c) return false;
+      c.scrollIntoView({ block: "center" }); c.click(); return true;
+    }, choix.i);
+    if (!ouvert) return { statut: "FAIL", lu: cartes, grund: "la carte du fil de groupe n a pas pu etre cliquee" };
+    const filLa = await bis(page, () => {
+      const h = document.querySelector(".chat-fil-head");
+      if (!h) return null;
+      const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+      return { ok: true, titel: n((h.querySelector(".cfh-titel b") || {}).innerText), unter: n((h.querySelector(".cfh-titel .fns") || {}).innerText) };
+    }, 20);
+    if (!filLa || !filLa.ok) {
+      return { statut: "FAIL", lu: { choix },
+        grund: "le fil de groupe ne s ouvre pas apres le clic (.chat-fil-head absent) : `chatRepository.schichtKonvId` n a rendu aucune conversation pour ce Schicht" };
+    }
+
+    const marque = `${MARQUE("mitarbeiter-chat-schicht")} ${Date.now()}`;
+    const bullesAvec = (contient) => page.evaluate((c) => {
+      const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+      return [...document.querySelectorAll(".bubbles .bub.me")].filter((b) => n(b.innerText).includes(c)).length;
+    }, contient);
+
+    const avantGroupe = await bullesAvec(marque);
+    const envoyeGroupe = await chatEnvoyer(page, `${marque} · Gruppe`);
+    if (!envoyeGroupe) {
+      return { statut: "FAIL", lu: { fil: filLa, echec: chatEnvoyer.dernierEchec || null },
+        grund: "le message de groupe n a pas pu etre envoye (le composeur du fil n a jamais accepte le texte ou son bouton est reste inactif)" };
+    }
+    // La barriere exige une bulle DE PLUS qu avant le geste : sans ce compte,
+    // une bulle laissee par un lauf precedent la satisferait a 0 ms (le faux
+    // vert mesure le 13.09 dans rz-ma-chat-team).
+    const bulleGroupe = await bis(page, ({ c, mini }) => {
+      const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+      const b = [...document.querySelectorAll(".bubbles .bub.me")].filter((x) => n(x.innerText).includes(c));
+      if (b.length <= mini) return null;
+      const der = b[b.length - 1];
+      return { ok: true, texte: n((der.querySelector(".bub-t") || der).innerText).slice(0, 180), anzahl: b.length };
+    }, 25, 500, { c: marque, mini: avantGroupe });
+    const groupeRelu = bulleGroupe && bulleGroupe.ok ? bulleGroupe : null;
+    if (!groupeRelu) {
+      return { statut: "FAIL", lu: { fil: filLa, marque },
+        grund: "le message de groupe est parti mais aucune bulle « me » ne le relit dans le fil apres 25 s" };
+    }
+
+    // Le message PRIVE : une pastille de coequipier depuis le fil de groupe.
+    const pills = await page.evaluate(() => [...document.querySelectorAll(".chat-team-pill")]
+      .map((b, i) => ({ i, texte: String(b.innerText || "").replace(/\s+/g, " ").trim(),
+        // Le prenom, tel que la pastille l ecrit (`<em>{name.split(" ")[0]}</em>`) :
+        // c est le seul mot qui doive se retrouver dans la tete du fil prive.
+        vorname: String(((b.querySelector("em") || {}).innerText) || "").replace(/\s+/g, " ").trim(),
+        aus: !!b.disabled })));
+    let prive = null;
+    if (!pills.length || pills.every((p) => p.aus)) {
+      prive = { grund: pills.length
+        ? "les pastilles de coequipiers sont desarmees (vue empruntee)"
+        : "aucun coequipier n est planifie avec lui sur cette Baustelle (l ecran dit « Auf dieser Baustelle bist nur du eingeplant »)" };
+    } else {
+      const p0 = pills.find((p) => !p.aus);
+      const ok = await page.evaluate((i) => {
+        const b = [...document.querySelectorAll(".chat-team-pill")][i];
+        if (!b || b.disabled) return false;
+        b.scrollIntoView({ block: "center" }); b.click(); return true;
+      }, p0.i);
+      if (!ok) prive = { grund: "la pastille du coequipier n a pas pu etre cliquee" };
+      else {
+        // ------------------------------------------------------------
+        //  LE FIL PRIVE SE PROUVE PAR CE QUI DISPARAIT, PAS PAR CE QUI RESTE.
+        //  `.chat-fil-head` et son titre sont rendus A L IDENTIQUE pour le fil
+        //  de GROUPE et pour le fil DIRECT — et le fil de groupe est deja a
+        //  l ecran quand on clique la pastille. Attendre cette tete rendait
+        //  donc {ok:true} en 0 ms meme quand `oeffneDirekt` ne faisait rien
+        //  (vue empruntee, ou conversation introuvable : deux sorties
+        //  silencieuses, journalisees en console seulement). Le message
+        //  « … · Privat » partait alors dans le composeur du GROUPE, la bulle
+        //  se relisait, et le geste rendait PASS pour un mot prive diffuse a
+        //  toute l equipe.
+        //  Le temoin propre au fil direct : `.chat-team-liste` n est rendu QUE
+        //  pour le fil de groupe. Le fil prive est donc la tete SANS la liste
+        //  d equipe, et son titre porte le nom du coequipier vise.
+        // ------------------------------------------------------------
+        const tete = await bis(page, (vorname) => {
+          const h = document.querySelector(".chat-fil-head");
+          if (!h) return null;
+          if (document.querySelector(".chat-team-liste")) return null;  // encore le fil de GROUPE
+          const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+          const t = n((h.querySelector(".cfh-titel b") || {}).innerText);
+          const u = n((h.querySelector(".cfh-titel .fns") || {}).innerText);
+          const ta = document.querySelector(".chat-ta");
+          const place = ta ? String(ta.placeholder || "") : "";
+          if (!t || !u) return null;
+          const passt = !vorname || t.toLowerCase().includes(String(vorname).toLowerCase());
+          return passt ? { ok: true, titel: t, unter: u, platzhalter: place } : { titel: t, unter: u, falscherPartner: true };
+        }, 20, 500, p0.vorname || "");
+        if (!tete || !tete.ok) {
+          prive = tete && tete.falscherPartner
+            ? { grund: `le fil ouvert ne porte pas le coequipier vise : la tete dit « ${tete.titel} », la pastille cliquee disait « ${p0.vorname || p0.texte} »`, fil: tete }
+            : { grund: "le fil prive ne s ouvre pas apres le clic sur la pastille : la liste d equipe (.chat-team-liste) est toujours a l ecran, donc le fil affiche reste celui du GROUPE (`direktOeffnen` n a rendu aucune conversation)" };
+        }
+        else {
+          const marqueP = `${marque} · Privat`;
+          const envoyeP = await chatEnvoyer(page, marqueP);
+          if (!envoyeP) prive = { grund: "le message prive n a pas pu etre envoye", echec: chatEnvoyer.dernierEchec || null, fil: tete };
+          else {
+            let relu = null;
+            const fin = Date.now() + 25000;
+            for (;;) {
+              const n2 = await bullesAvec(marqueP);
+              if (n2 >= 1) { relu = { anzahl: n2 }; break; }
+              if (Date.now() > fin) break;
+              await warten(700);
+            }
+            prive = relu
+              ? { partner: tete.titel, unter: tete.unter, bulle: marqueP, bulles_mit_marke: relu.anzahl }
+              : { grund: "le message prive est parti mais aucune bulle « me » ne le relit apres 25 s", fil: tete };
+          }
+        }
+      }
+    }
+
+    const statut = prive && prive.grund && !/nur du eingeplant|desarmees/.test(prive.grund) ? "FAIL" : "PASS";
+    return { statut, lu: {
+      mitarbeiter: d.mitarbeiter,
+      fils: cartes.liste.map((c) => `${c.baustelle} (${c.archiviert ? "archiviert" : "aktiv"}, ${c.team.length} Kolleg:innen)`),
+      fil_gewaehlt: { baustelle: choix.baustelle, titel: filLa.titel, unter: filLa.unter },
+      gruppe: { gesendet: `${marque} · Gruppe`, bulles_mit_marke: groupeRelu.anzahl },
+      privat: prive,
+      anker: g.ref && g.ref.anker,
+    }, grund: statut === "PASS" ? "" : (prive && prive.grund) || "" };
+  },
+
+  // ============================================================
+  //  S14 · Chat › Disposition-Chat (par thème)
+  //
+  //  Le canal vertical vers la maison : un selecteur de theme
+  //  (allgemein / problem / lohn / kraftstoff / material / ln, roles.js#TOPICS)
+  //  decide QUI repond, puis `sendDispo` ecrit dans state:msgs. La bulle
+  //  porte sa pastille de theme (`.topic-chip`) : c est elle qu on relit,
+  //  pas le selecteur, qui n est que la porte.
+  //
+  //  Le theme est vise par sa VALEUR (« material »), jamais par son mot :
+  //  le libelle du selecteur passe par la langue du compte.
+  // ============================================================
+  "mitarbeiter-chat-dispo": async (page, o, g) => {
+    const d = await maDepart(page, o, MA_TAB.chat, "Chat");
+    if (!d.ok) return { statut: "BLOCKED", grund: d.grund };
+    if (!(await segment(page, 1))) return { statut: "BLOCKED", grund: "le segment « Disposition » (2e bouton de .seg2.wide) est introuvable sur l onglet Chat" };
+    await warten(900);
+
+    const porte = await bis(page, () => {
+      const ta = document.querySelector(".chat-input.big .chat-ta");
+      const sel = document.querySelector(".chat-input.big select.tsel");
+      if (!ta || !sel) return null;
+      return { ok: true, gesperrt: !!ta.disabled, themen: [...sel.options].map((x) => x.value), gewaehlt: sel.value };
+    }, 15);
+    if (!porte || !porte.ok) {
+      const ecran = await page.evaluate(() => String((document.querySelector(".chatwrap") || document.body).innerText || "").replace(/\s+/g, " ").slice(0, 240));
+      return { statut: "BLOCKED", lu: { ecran }, grund: "le fil Disposition n offre ni sa zone de saisie (.chat-input.big .chat-ta) ni son selecteur de theme (select.tsel)" };
+    }
+    if (porte.gesperrt) return { statut: "BLOCKED", lu: porte, grund: "la zone de saisie du fil Disposition est desactivee (vue empruntee : « Nur-Ansicht »)" };
+
+    const thema = porte.themen.includes("material") ? "material" : porte.themen[0];
+    // Le LIBELLE de l option choisie, releve AVANT l envoi : c est le mot que
+    // la pastille de la bulle devra redire. Il n est pas traduit — l ecran
+    // ecrit `TOPICS[t]` des deux cotes (le selecteur et la pastille), une
+    // seule table allemande brute — donc la comparaison tient dans les six
+    // langues de la maison.
+    const poseTheme = await page.evaluate((v) => {
+      const sel = document.querySelector(".chat-input.big select.tsel");
+      if (!sel) return null;
+      const opt = [...sel.options].find((o) => o.value === v);
+      if (!opt) return null;
+      const setter = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value").set;
+      setter.call(sel, opt.value);
+      sel.dispatchEvent(new Event("change", { bubbles: true }));
+      return { ok: true, label: String(opt.text || "").replace(/\s+/g, " ").trim() };
+    }, thema);
+    if (!poseTheme || !poseTheme.ok) return { statut: "FAIL", lu: porte, grund: `le theme « ${thema} » n a pas pu etre pose dans le selecteur` };
+    await warten(300);
+    // La valeur a-t-elle TENU ? Un `change` avale par un re-rendu laisserait le
+    // fil sur « allgemein », et le message partirait chez l Einsatzleitung au
+    // lieu du destinataire que la fonction promet.
+    const gehalten = await page.evaluate(() => {
+      const sel = document.querySelector(".chat-input.big select.tsel");
+      return sel ? String(sel.value || "") : null;
+    });
+    if (gehalten !== thema) {
+      return { statut: "FAIL", lu: { porte, thema, selektor_wert: gehalten },
+        grund: `le selecteur n a pas garde le theme pose : il vaut « ${gehalten} » et non « ${thema} » — le message partirait vers un autre destinataire que celui de la fonction` };
+    }
+
+    const marque = `${MARQUE("mitarbeiter-chat-dispo")} ${Date.now()}`;
+    const envoye = await chatEnvoyer(page, marque);
+    if (!envoye) {
+      return { statut: "FAIL", lu: { porte, echec: chatEnvoyer.dernierEchec || null },
+        grund: "le message a la Disposition n a pas pu etre envoye (composeur ou bouton d envoi inactif)" };
+    }
+    let bulle = null;
+    const fin = Date.now() + 25000;
+    for (;;) {
+      bulle = await page.evaluate((c) => {
+        const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+        const b = [...document.querySelectorAll(".bubbles .bub.me")].filter((x) => n(x.innerText).includes(c));
+        if (!b.length) return null;
+        const der = b[b.length - 1];
+        return { texte: n((der.querySelector(".bub-t") || der).innerText).slice(0, 200),
+          thema_chip: n(((der.querySelector(".topic-chip") || {}).innerText) || ""),
+          fuss: n(((der.querySelector(".bub-m") || {}).innerText) || "").slice(0, 120),
+          anzahl: b.length };
+      }, marque);
+      if (bulle || Date.now() > fin) break;
+      await warten(700);
+    }
+    if (!bulle) {
+      const toast = await page.evaluate(() => [...document.querySelectorAll('[data-testid="toast"]')].map((t) => String(t.innerText || "").replace(/\s+/g, " ").trim()));
+      return { statut: "FAIL", lu: { porte, thema, toast }, grund: "le message est parti mais aucune bulle « me » ne le relit dans le fil Disposition apres 25 s" };
+    }
+    // ------------------------------------------------------------
+    //  LE THEME EST LA SUBSTANCE DE LA FONCTION, DONC IL SE JUGE.
+    //  La fiche en fait le coeur : « le theme choisi determine QUI repond »
+    //  (Lohn → Lohnbüro, Kraftstoff → Kraftstoff-Verantwortlicher, Material →
+    //  Materialverwaltung). La pastille etait relue puis simplement RECOPIEE
+    //  dans le rapport : un theme perdu en route (message arrive chez
+    //  l Einsatzleitung au lieu de la Materialverwaltung) sortait VERT.
+    //  Le seul temoin qui vaille est la pastille de la bulle ECRITE, jamais
+    //  le selecteur, qui n est que la porte.
+    // ------------------------------------------------------------
+    if (N(bulle.thema_chip) !== N(poseTheme.label)) {
+      return { statut: "FAIL", lu: { porte, thema, thema_label: poseTheme.label, thema_chip: bulle.thema_chip, bulle: bulle.texte },
+        grund: `la bulle envoyee porte la pastille de theme « ${bulle.thema_chip || "(aucune)"} » au lieu de « ${poseTheme.label} » : le message ne partira pas vers le destinataire que la fonction promet` };
+    }
+    const note = await page.evaluate(() => {
+      const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+      const h = [...document.querySelectorAll(".chatwrap .hint")].map((x) => n(x.innerText)).filter(Boolean);
+      return h[h.length - 1] || null;
+    });
+
+    return { statut: "PASS", lu: {
+      mitarbeiter: d.mitarbeiter, themen_angeboten: porte.themen, thema_gewaehlt: thema,
+      thema_label: poseTheme.label,
+      bulle: bulle.texte, thema_chip: bulle.thema_chip, bulle_fuss: bulle.fuss,
+      zustaendigkeit: note,
+      hinweis: "le theme est relu dans la pastille de la bulle (.topic-chip) et COMPARE au libelle de l option choisie : c est la pastille qui decide, jamais le selecteur, qui n est que la porte",
+      anker: g.ref && g.ref.anker,
+    } };
+  },
+
+  // ============================================================
+  //  S15 · Anträge › ⛽ Kraftstoff, Neue Anfrage (stepper 5 étapes)
+  //
+  //  ① Schicht (confirmee, Bloc 17) ou Besonderheit, ② Start + Ziel,
+  //  ③ Umwege, ④ Fahrzeug, ⑤ recapitulatif et envoi. La porte
+  //  `repository.js#einreichen` deduplique par clientRequestId et ecrit
+  //  status:"eingereicht" ; la carte parait dans « Meine Anfragen » avec sa
+  //  pastille orange.
+  //
+  //  DEUX CHOSES SE JOUENT ICI ET NULLE PART AILLEURS.
+  //  1) L UMWEG porte la MARQUE de la recette. C est le seul champ que le
+  //     Mitarbeiter ecrit librement et que la carte relit ensuite (`.kf-pt`
+  //     avec son « — motif ») : il sert a la fois de preuve de l etape ③ et
+  //     d ancre d idempotence, pour qu un second lauf ne fabrique pas une
+  //     seconde Anfrage.
+  //  2) SI AUCUNE SCHICHT CONFIRMEE n est offerte a l etape ①, on ne
+  //     confirme RIEN a sa place : on prend la porte que la fiche nomme
+  //     elle-meme, « 📦 Material abholen » (Besonderheit), et on le dit.
+  //  Les adresses sont VERIFIEES EN LIGNE par la porte (Nominatim/Photon) :
+  //  on n en invente aucune, on reprend le point de depart du Mitarbeiter et
+  //  l adresse d une Baustelle du monde.
+  // ============================================================
+  "mitarbeiter-kraftstoff-anfrage": async (page, o, g) => {
+    const anker = "mitarbeiter-kraftstoff-anfrage";
+    const marque = MARQUE(anker);
+
+    // D abord la liste : la marque y est-elle deja ?
+    const liste = await kraftstoffBereich(page, o, 0);
+    if (!liste.ok) return { statut: "BLOCKED", lu: liste.schirm || null, grund: liste.grund };
+    await bis(page, () => (document.querySelector(".kf-saldo") || document.querySelector(".kf-item") || document.querySelector(".empty") ? { ok: true } : null), 20);
+    const avant = await kfKarten(page);
+    const deja = avant.find((k) => k.texte.includes(marque));
+    if (deja) {
+      return { statut: "PASS", lu: {
+        wiedergelesen: true, karte: deja.texte, eingereicht: deja.eingereicht,
+        hinweis: "l Anfrage portant la marque de cette recette etait deja au dossier : un lauf precedent l a deposee, celui-ci la relit sans en fabriquer une seconde (clientRequestId ne dedoublonne qu un MEME brouillon)",
+        anker,
+      } };
+    }
+
+    const mNom = liste.mitarbeiter || "";
+    const ma = maDuMonde(mNom);
+    const startAdresse = (ma && ma.startpunkt) || "";
+    if (!startAdresse) {
+      return { statut: "BLOCKED", lu: { mitarbeiter: mNom },
+        grund: `le sol ne donne aucun point de depart pour « ${mNom} » : l etape ② exige une adresse exacte (rue + numero + PLZ + ville) et la recette n en invente pas` };
+    }
+
+    // ------------------------------------------------------------
+    //  LE BROUILLON N EST PAS A NOUS : ON LE PHOTOGRAPHIE AVANT DE L OTER.
+    //  Le stepper lit son brouillon (localStorage, S50) AU MONTAGE et repart a
+    //  l etape deja atteinte (`ersteOffeneStufe`), jamais a l etape ① que cette
+    //  recette attend : il faut donc que la cle soit vide au moment du montage.
+    //  Mais la fiche fait de ce brouillon un BORD a part entiere — « fermer
+    //  l app et revenir reprend exactement ou on en etait », et c est la meme
+    //  cle qui porte le `clientRequestId` qui empeche un double depot. L effacer
+    //  sans retour detruisait un etat TROUVE, et le geste ne le disait pas.
+    //  On le releve, on l ote, et on le REPOSE dans un `finally` qui couvre
+    //  tous les chemins de sortie du geste — y compris les FAIL et les levees.
+    //  Ce que le `finally` ne peut pas couvrir (une page morte) est dit tel
+    //  quel dans le rapport : `entwurf.wiederhergestellt` vaut alors false.
+    //  De toute facon, jouer le stepper REECRIT cette cle : il n y a pas de
+    //  chemin ou le brouillon d origine survivrait sans cette remise en place.
+    // ------------------------------------------------------------
+    const entwurfCle = ma ? "v2:kraftstoff:entwurf:" + ma.id : null;
+    const entwurfAlt = entwurfCle
+      ? await page.evaluate((k) => { try { return localStorage.getItem(k); } catch { return null; } }, entwurfCle).catch(() => null)
+      : null;
+    const entwurf = { schluessel: entwurfCle, gefunden: entwurfAlt != null, wiederhergestellt: null };
+    if (entwurfCle) await page.evaluate((k) => { try { localStorage.removeItem(k); } catch { /* indisponible */ } }, entwurfCle).catch(() => {});
+
+    let ergebnis;
+    try {
+      ergebnis = await (async () => {
+    const zuNeu = await kraftstoffBereich(page, o, 1);
+    if (!zuNeu.ok) return { statut: "BLOCKED", grund: zuNeu.grund };
+
+    const listeLa = await bis(page, () => (document.querySelector(".kfs-schicht") || document.querySelector(".kfs-list .hint") ? { ok: true } : null), 45);
+    const schichten = await page.evaluate(() => {
+      const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+      return [...document.querySelectorAll(".kfs-list .kfs-schicht")].map((c, i) => ({
+        i, texte: n(c.innerText).slice(0, 140), unbestaetigt: n(c.innerText).includes("⛔"), aus: !!c.disabled,
+      }));
+    });
+    const bonne = schichten.find((s) => !s.unbestaetigt && !s.aus) || null;
+
+    const weg = { etape1: null };
+    if (bonne) {
+      const ok = await page.evaluate((i) => {
+        const c = [...document.querySelectorAll(".kfs-list .kfs-schicht")][i];
+        if (!c || c.disabled) return false;
+        c.scrollIntoView({ block: "center" }); c.click(); return true;
+      }, bonne.i);
+      if (!ok) return { statut: "FAIL", lu: { schichten }, grund: "la carte de Schicht confirmee n a pas pu etre cliquee a l etape ①" };
+      weg.etape1 = { art: "Schicht", karte: bonne.texte };
+    } else {
+      // La porte que la fiche nomme : « 📦 Material abholen » (Besonderheit).
+      const opt = await page.evaluate(() => {
+        const b = [...document.querySelectorAll(".kfs-opts .kfs-opt")].find((x) => String(x.innerText || "").includes("📦"));
+        if (!b || b.disabled) return false;
+        b.scrollIntoView({ block: "center" }); b.click(); return true;
+      });
+      if (!opt) {
+        return { statut: "BLOCKED", lu: { schichten, listeLa },
+          grund: "aucune Schicht CONFIRMEE a l etape ① (Bloc 17) et aucune tuile « 📦 Material abholen » pour la remplacer : la recette ne confirme pas une Schicht a la place du Mitarbeiter" };
+      }
+      await warten(400);
+      const grundPose = await page.evaluate((txt) => {
+        const ta = document.querySelector(".kfs-body textarea.ta");
+        if (!ta) return false;
+        const setter = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, "value").set;
+        ta.focus(); setter.call(ta, txt);
+        ta.dispatchEvent(new Event("input", { bubbles: true }));
+        ta.dispatchEvent(new Event("change", { bubbles: true }));
+        return true;
+      }, `Material abholen · ${marque}`);
+      if (!grundPose) return { statut: "FAIL", grund: "le motif de la Besonderheit (Pflicht) n a pas de champ a l etape ①" };
+      weg.etape1 = { art: "Besonderheit", grund: `Material abholen · ${marque}`,
+        warum: "aucune Schicht confirmee n etait offerte a l etape ①" };
+    }
+    await warten(300);
+    const w1 = await kfsWeiter(page, 1);
+    if (!w1.ok) return { statut: "FAIL", lu: { weg, w1 }, grund: `l etape ① ne se ferme pas : ${w1.errbox || "le stepper n avance pas et l ecran ne dit rien"}` };
+
+    // ② Start / Ziel — deux vraies adresses allemandes du sol.
+    const zielB = (DATENSATZ.baustellen || []).find((b) => b.key === ((ma && ma.zellen && ma.zellen.H && ma.zellen.H.baustelle) || "B05"))
+      || (DATENSATZ.baustellen || [])[0];
+    const zielAdresse = (zielB && zielB.adresse) || "";
+    await kfsFeld(page, 0, startAdresse);
+    await kfsFeld(page, 1, zielAdresse);
+    await warten(500);
+    const w2 = await kfsWeiter(page, 2);
+    if (!w2.ok) return { statut: "FAIL", lu: { start: startAdresse, ziel: zielAdresse, w2 }, grund: `l etape ② Start/Ziel est refusee : ${w2.errbox || "le stepper n avance pas"}` };
+    weg.etape2 = { start: startAdresse, ziel: zielAdresse };
+
+    // ③ Umwege — un detour, avec son motif marque.
+    const ajout = await page.evaluate(() => {
+      const b = [...document.querySelectorAll(".kfs-body button.btn-ghost.sm")].find((x) => String(x.innerText || "").includes("+"));
+      if (!b || b.disabled) return false;
+      b.scrollIntoView({ block: "center" }); b.click(); return true;
+    });
+    if (ajout) {
+      await warten(400);
+      const posee = await page.evaluate(({ adr, grund }) => {
+        const u = document.querySelector(".kfs-umweg");
+        if (!u) return false;
+        const champs = [...u.querySelectorAll("input.inp")];
+        if (champs.length < 2) return false;
+        const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set;
+        const pose = (el, v) => { el.focus(); setter.call(el, v); el.dispatchEvent(new Event("input", { bubbles: true })); el.dispatchEvent(new Event("change", { bubbles: true })); el.blur(); };
+        pose(champs[0], adr); pose(champs[1], grund);
+        return true;
+      }, { adr: startAdresse, grund: marque });
+      if (!posee) return { statut: "FAIL", grund: "le detour a ete ajoute mais ses deux champs (adresse, motif) sont introuvables a l etape ③" };
+      weg.etape3 = { umweg: startAdresse, grund: marque };
+      await warten(600);
+    } else {
+      weg.etape3 = { grund: "le bouton « + Umweg hinzufügen » est absent : l etape ③ est passee sans detour, et l Anfrage n emportera pas la marque de la recette" };
+    }
+    const w3 = await kfsWeiter(page, 3);
+    if (!w3.ok) return { statut: "FAIL", lu: { weg, w3 }, grund: `l etape ③ Umwege est refusee : ${w3.errbox || "le stepper n avance pas"}` };
+
+    // ④ Fahrzeug — l etoile est cochee d office quand un vehicule lui est
+    // attribue ; sinon on prend la premiere ligne offerte qui n est pas
+    // bloquee (dans la maison, un homme sans voiture attitree en prend une).
+    const fz0 = await page.evaluate(() => {
+      const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+      const on = document.querySelector(".kfs-body .kfs-schicht.on");
+      const sperre = document.querySelector(".kfs-body .okrow.warte");
+      return { gewaehlt: on ? n(on.innerText).slice(0, 120) : null,
+        sperre: sperre ? n(sperre.innerText).slice(0, 160) : null,
+        angeboten: [...document.querySelectorAll(".kfs-body .kfs-schicht")].map((b, i) => ({ i, texte: n(b.innerText).slice(0, 100), aus: !!b.disabled })) };
+    });
+    if (fz0.sperre) return { statut: "BLOCKED", lu: fz0, grund: `l etape ④ refuse le vehicule (TÜV) : ${fz0.sperre}` };
+    let fz = fz0;
+    if (!fz.gewaehlt) {
+      const libre = fz0.angeboten.find((x) => !x.aus && !x.texte.includes("⛔"));
+      if (libre) {
+        await page.evaluate((i) => {
+          const b = [...document.querySelectorAll(".kfs-body .kfs-schicht")][i];
+          if (b && !b.disabled) { b.scrollIntoView({ block: "center" }); b.click(); }
+        }, libre.i);
+        await warten(600);
+        fz = await page.evaluate(() => {
+          const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+          const on = document.querySelector(".kfs-body .kfs-schicht.on");
+          return { gewaehlt: on ? n(on.innerText).slice(0, 120) : null };
+        });
+      }
+    }
+    weg.etape4 = { fahrzeug: fz.gewaehlt || "(aucun vehicule choisi : le type seul suffit, la porte l accepte)" };
+    const w4 = await kfsWeiter(page, 4);
+    if (!w4.ok) return { statut: "FAIL", lu: { weg, w4 }, grund: `l etape ④ Fahrzeug est refusee : ${w4.errbox || "le stepper n avance pas"}` };
+
+    // ⑤ Recapitulatif : il doit relire ce qu on a pose, AVANT l envoi.
+    const recap = await bis(page, () => {
+      const r = document.querySelector(".kfs-recap");
+      if (!r) return null;
+      return { ok: true, texte: String(r.innerText || "").replace(/\s+/g, " ").trim().slice(0, 500) };
+    }, 20);
+    if (!recap || !recap.ok) return { statut: "FAIL", lu: weg, grund: "l etape ⑤ ne rend aucun recapitulatif (.kfs-recap)" };
+    const marqueAuRecap = recap.texte.includes(marque);
+
+    const envoye = await page.evaluate(() => {
+      const b = document.querySelector(".kfs-body .btn-prim");
+      if (!b || b.disabled) return false;
+      b.scrollIntoView({ block: "center" }); b.click(); return true;
+    });
+    if (!envoye) return { statut: "FAIL", lu: { weg, recap: recap.texte }, grund: "le bouton « ⛽ Anfrage senden » (.kfs-body .btn-prim) est absent ou desactive a l etape ⑤" };
+
+    const conclusion = await bis(page, () => {
+      const e = document.querySelector(".errbox");
+      if (e) return { refus: String(e.innerText || "").replace(/\s+/g, " ").trim() };
+      if (document.querySelector(".kf-saldo") || document.querySelector(".kf-item")) return { ok: true };
+      return null;
+    }, 60);
+    if (conclusion && conclusion.refus) {
+      return { statut: "FAIL", lu: { weg, refus: conclusion.refus },
+        grund: `l envoi est refuse par l ecran : « ${conclusion.refus} »` };
+    }
+
+    // La RELECTURE : la carte, sa pastille, dans « Meine Anfragen ».
+    let karten = [], neue = null;
+    const fin = Date.now() + 60000;
+    for (;;) {
+      karten = await kfKarten(page);
+      neue = marqueAuRecap
+        ? karten.find((k) => k.texte.includes(marque)) || null
+        : (karten.length > avant.length ? karten[0] : null);
+      if (neue || Date.now() > fin) break;
+      await warten(1500);
+    }
+    if (!neue) {
+      return { statut: "FAIL", lu: { weg, karten_vorher: avant.length, karten_nachher: karten.length, karten: karten.slice(0, 3).map((k) => k.texte.slice(0, 200)) },
+        grund: `« Meine Anfragen » ne relit aucune carte neuve apres l envoi (60 s accordees)${marqueAuRecap ? ` portant « ${marque} »` : ""}` };
+    }
+    if (!neue.eingereicht) {
+      return { statut: "FAIL", lu: { weg, karte: neue.texte },
+        grund: "la carte parait mais sa pastille n est pas orange (kf-chip.orange = eingereicht) : le statut pose n est pas celui que la porte promet" };
+    }
+
+    return { statut: "PASS", lu: {
+      mitarbeiter: mNom, weg, recap: recap.texte,
+      marke_im_recap: marqueAuRecap,
+      karte: neue.texte, eingereicht: neue.eingereicht, zeile: neue.zeile,
+      karten_vorher: avant.length, karten_nachher: karten.length,
+      hinweis: "l ecran ne porte aucun numero d Anfrage : la correspondance avec le monde se fait par (Mitarbeiter, Baustelle, jour) et, ici, par le motif du detour",
+      anker,
+    } };
+      })();
+    } finally {
+      // Le brouillon trouve retourne a sa place, quel que soit le chemin de
+      // sortie. `entwurf` est l objet que le rapport porte deja : le mettre a
+      // jour ici se voit dans TOUS les retours ci-dessus, y compris les FAIL.
+      if (entwurfCle && entwurfAlt != null) {
+        entwurf.wiederhergestellt = await page.evaluate(({ k, v }) => {
+          try { localStorage.setItem(k, v); return localStorage.getItem(k) === v; } catch { return false; }
+        }, { k: entwurfCle, v: entwurfAlt }).catch(() => false);
+      }
+    }
+    if (ergebnis) ergebnis.lu = { ...(ergebnis.lu || {}), entwurf };
+    return ergebnis;
+  },
+
+  // ============================================================
+  //  S15 · Anträge › ⛽ Kraftstoff, Tankbeleg einreichen / nachreichen
+  //
+  //  DEUX PORTES, ET LEUR PRECONDITION N EST PAS DANS LA MAIN DE L HOMME.
+  //  1) « 🧾 Tankbeleg fehlt » (BelegUpload) ne se monte que sur une Anfrage
+  //     LIBEREE ET PAYEE dont le Beleg manque encore : c est le Kraftstoff
+  //     qui la libere, pas le Mitarbeiter.
+  //  2) « ➕ Beleg nachreichen » (n°249) ne se monte que tant que le
+  //     gestionnaire n a pas tranche (a.beleg.status === "eingereicht").
+  //  La recette prend la premiere des deux qui existe, et si aucune n existe
+  //  elle rend BLOCKED en nommant exactement ce qui manque : elle ne libere
+  //  pas une Anfrage a la place du Kraftstoff.
+  //
+  //  LE MONTANT. Un Beleg inferieur au montant verse cree une DETTE au compte
+  //  du salarie dans le MEME geste (repository.js:508-511). La recette ne
+  //  fabrique donc pas de dette : elle depose EXACTEMENT le montant que la
+  //  carte relit comme verse, et 0 € pour un nachreichen (la fiche le dit :
+  //  « Trage 0 € ein, wenn es nur ein weiteres Foto desselben Tickets ist »).
+  // ============================================================
+  "mitarbeiter-kraftstoff-beleg": async (page, o, g) => {
+    const anker = "mitarbeiter-kraftstoff-beleg";
+    const b = await kraftstoffBereich(page, o, 0);
+    if (!b.ok) return { statut: "BLOCKED", lu: b.schirm || null, grund: b.grund };
+    await bis(page, () => (document.querySelector(".kf-item") || document.querySelector(".empty") ? { ok: true } : null), 30);
+    const karten = await kfKarten(page);
+
+    const zuBeleg = karten.find((k) => k.belegFehlt);
+    if (zuBeleg) {
+      // Le montant verse, relu sur la carte : `.kf-frei` porte le montant
+      // libere ; a defaut on prend le dernier montant de la ligne de chiffres.
+      const betrag = await page.evaluate((i) => {
+        const c = document.querySelectorAll(".kf-item")[i];
+        if (!c) return null;
+        const t = String(((c.querySelector(".kf-item-z") || {}).innerText) || "").replace(/\s+/g, " ");
+        const tous = t.match(/(\d[\d.]*,\d{2})\s*€/g) || [];
+        const dernier = tous.length ? tous[tous.length - 1] : null;
+        if (!dernier) return null;
+        const brut = dernier.replace(/[^\d.,]/g, "").replace(/\./g, "").replace(",", ".");
+        const n = Number(brut);
+        return Number.isFinite(n) ? n : null;
+      }, zuBeleg.i);
+      if (betrag == null) {
+        return { statut: "BLOCKED", lu: { karte: zuBeleg.texte },
+          grund: "la carte reclame un Tankbeleg mais ne relit aucun montant verse : deposer un montant devine creerait une dette au compte du salarie, la recette s en abstient" };
+      }
+      const champ = await page.$$(".kf-item");
+      const inputFichier = champ[zuBeleg.i] ? await champ[zuBeleg.i].$(".kf-beleg input[type=file]") : null;
+      if (!inputFichier) return { statut: "FAIL", lu: { karte: zuBeleg.texte }, grund: "le formulaire .kf-beleg de la carte ne porte aucun input[type=file]" };
+      await inputFichier.uploadFile(pngEcrire("tankbeleg"));
+      await warten(900);
+      const pose = await page.evaluate(({ i, v }) => {
+        const c = document.querySelectorAll(".kf-item")[i];
+        const el = c && c.querySelector(".kf-beleg input.kf-betrag");
+        if (!el) return false;
+        const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set;
+        el.focus(); setter.call(el, String(v));
+        el.dispatchEvent(new Event("input", { bubbles: true }));
+        el.dispatchEvent(new Event("change", { bubbles: true }));
+        return true;
+      }, { i: zuBeleg.i, v: betrag });
+      if (!pose) return { statut: "FAIL", lu: { karte: zuBeleg.texte }, grund: "le champ « Betrag € » (.kf-beleg input.kf-betrag) est introuvable" };
+      await warten(400);
+      const envoye = await page.evaluate((i) => {
+        const c = document.querySelectorAll(".kf-item")[i];
+        const bt = c && c.querySelector(".kf-beleg .btn-prim.kf-beleg-send");
+        if (!bt || bt.disabled) return false;
+        bt.scrollIntoView({ block: "center" }); bt.click(); return true;
+      }, zuBeleg.i);
+      if (!envoye) return { statut: "FAIL", lu: { karte: zuBeleg.texte }, grund: "le bouton « Beleg senden » (.kf-beleg-send) est absent ou desactive" };
+
+      // Le montant se relit dans le BLOC du Beleg, jamais dans le texte de la
+      // carte : celui-ci est coupe a 420 caracteres et le « 🧾 Beleg: … » est
+      // le dernier element, derriere la route, la ligne de chiffres et le fil
+      // du Tankbeleg qui s ouvre tout seul. Sur une carte bavarde, le montant
+      // tombait au-dela de la coupe et le geste rendait FAIL pour un fait que
+      // l ecran affichait.
+      let apres = null;
+      const fin = Date.now() + 40000;
+      for (;;) {
+        const alle = await kfKarten(page);
+        const c = alle[zuBeleg.i] || null;
+        if (c && !c.belegFehlt && c.belegOk && hatBetrag(c.belegok, betrag)) { apres = c; break; }
+        if (Date.now() > fin) { apres = c; break; }
+        await warten(1200);
+      }
+      if (!apres || apres.belegFehlt || !apres.belegOk || !hatBetrag(apres.belegok, betrag)) {
+        return { statut: "FAIL", lu: { vorher: zuBeleg.texte, nachher: apres ? apres.texte : null, belegok: apres ? apres.belegok : null, betrag: eur(betrag) },
+          grund: `la carte ne relit pas le Beleg de ${eur(betrag)} apres l envoi (40 s accordees) : le formulaire « Tankbeleg fehlt » devait ceder la place au bloc .kf-belegok` };
+      }
+      return { statut: "PASS", lu: {
+        mitarbeiter: b.mitarbeiter, porte: "🧾 Tankbeleg fehlt (BelegUpload)",
+        betrag_hinterlegt: eur(betrag), karte_vorher: zuBeleg.texte, karte_nachher: apres.texte,
+        belegok: apres.belegok, anhaenge: apres.anhaenge,
+        hinweis: "le montant depose est EXACTEMENT celui que la carte relit comme verse : deposer moins inscrirait une dette au compte du salarie dans le meme geste",
+        anker,
+      } };
+    }
+
+    const zuNach = karten.find((k) => k.nachreichen);
+    if (zuNach) {
+      const ouvert = await page.evaluate((i) => {
+        const c = document.querySelectorAll(".kf-item")[i];
+        const bt = c && [...c.querySelectorAll(".kf-belegok .linkbtn")].find((x) => String(x.innerText || "").includes("➕"));
+        if (!bt || bt.disabled) return false;
+        bt.scrollIntoView({ block: "center" }); bt.click(); return true;
+      }, zuNach.i);
+      if (!ouvert) return { statut: "FAIL", lu: { karte: zuNach.texte }, grund: "le bouton « ➕ Beleg nachreichen » n a pas pu etre clique" };
+      await warten(700);
+      const cartes = await page.$$(".kf-item");
+      const inputFichier = cartes[zuNach.i] ? await cartes[zuNach.i].$(".kf-beleg input[type=file]") : null;
+      if (!inputFichier) return { statut: "FAIL", lu: { karte: zuNach.texte }, grund: "le formulaire de nachreichen ne porte aucun input[type=file]" };
+      await inputFichier.uploadFile(pngEcrire("nachreichen"));
+      await warten(1200);
+      const pose = await page.evaluate((i) => {
+        const c = document.querySelectorAll(".kf-item")[i];
+        const el = c && c.querySelector(".kf-beleg input.kf-betrag");
+        if (!el) return false;
+        const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set;
+        el.focus(); setter.call(el, "0");
+        el.dispatchEvent(new Event("input", { bubbles: true }));
+        el.dispatchEvent(new Event("change", { bubbles: true }));
+        return true;
+      }, zuNach.i);
+      if (!pose) return { statut: "FAIL", lu: { karte: zuNach.texte }, grund: "le champ « Betrag des Nachtrags € » est introuvable" };
+      await warten(400);
+      const envoye = await page.evaluate((i) => {
+        const c = document.querySelectorAll(".kf-item")[i];
+        const bt = c && c.querySelector(".kf-beleg .btn-prim.kf-beleg-send");
+        if (!bt || bt.disabled) return false;
+        bt.scrollIntoView({ block: "center" }); bt.click(); return true;
+      }, zuNach.i);
+      if (!envoye) return { statut: "FAIL", lu: { karte: zuNach.texte }, grund: "le bouton « Nachreichen » est absent ou desactive (piece jointe ou montant manquant)" };
+
+      // ------------------------------------------------------------
+      //  UNE PIECE JOINTE SE COMPTE, UN BOUTON NE SE COMPTE PAS.
+      //  `anhaenge` ne retient que les boutons « 📎 n » (voir kfKarten) : le
+      //  compte brut des `.kf-belegok .linkbtn` incluait le « ➕ Beleg
+      //  nachreichen » et, formulaire OUVERT, le « ✕ » de chaque photo plus
+      //  le « Abbrechen ». La barriere cedait donc AU PREMIER TOUR, avant la
+      //  moindre ecriture, et rendait PASS pour un ticket jamais parti.
+      //  On exige en plus que le formulaire soit REFERME : tant qu il est
+      //  ouvert (busy, ou porte qui a leve et laisse tout en place), l ecran
+      //  est encore en vol et ne dit rien.
+      // ------------------------------------------------------------
+      let apres = null;
+      const fin = Date.now() + 40000;
+      for (;;) {
+        const alle = await kfKarten(page);
+        const c = alle[zuNach.i] || null;
+        if (c && !c.nachformular && c.anhaenge > zuNach.anhaenge) { apres = c; break; }
+        if (Date.now() > fin) { apres = c; break; }
+        await warten(1200);
+      }
+      if (!apres || apres.nachformular || !(apres.anhaenge > zuNach.anhaenge)) {
+        const toast = await page.evaluate(() => [...document.querySelectorAll('[data-testid="toast"]')].map((t) => String(t.innerText || "").replace(/\s+/g, " ").trim()));
+        return { statut: "FAIL", lu: { anhaenge_vorher: zuNach.anhaenge, anhaenge_nachher: apres ? apres.anhaenge : null,
+          formular_offen: apres ? apres.nachformular : null, belegok: apres ? apres.belegok : null, karte: apres ? apres.texte : null, toast },
+          grund: apres && apres.nachformular
+            ? "le formulaire « ➕ Beleg nachreichen » est reste OUVERT 40 s apres le clic : l envoi n a pas abouti (la porte a leve, l ecran garde la saisie)"
+            : "le second ticket est parti mais le bloc .kf-belegok ne porte pas une piece jointe « 📎 » de plus apres 40 s" };
+      }
+      return { statut: "PASS", lu: {
+        mitarbeiter: b.mitarbeiter, porte: "➕ Beleg nachreichen (n°249)",
+        betrag_nachtrag: eur(0), anhaenge_vorher: zuNach.anhaenge, anhaenge_nachher: apres.anhaenge,
+        karte: apres.texte,
+        hinweis: "0 € est le montant que l ecran lui-meme prescrit pour un second cliche du MEME ticket : il n ajoute ni argent ni dette",
+        anker,
+      } };
+    }
+
+    return { statut: "BLOCKED", lu: {
+      karten: karten.map((k) => ({ eingereicht: k.eingereicht, belegFehlt: k.belegFehlt, belegOk: k.belegOk, nachreichen: k.nachreichen, texte: k.texte.slice(0, 200) })).slice(0, 8),
+      anzahl: karten.length,
+    }, grund: "aucune carte de « Meine Anfragen » ne porte le formulaire « 🧾 Tankbeleg fehlt » (.kf-beleg input[type=file]) ni le bouton « ➕ Beleg nachreichen » (.kf-belegok .linkbtn avec ➕). Il faut une Anfrage LIBEREE et payee dont le Beleg manque, ou un Beleg encore « eingereicht » que le gestionnaire n a pas tranche. Au 07.10 la campagne a depose et fait controler tous les Belege du monde : la precondition se fabrique cote Kraftstoff (Freigabe d une Anfrage)" };
+  },
+
+  // ============================================================
+  //  S16 · Anträge › 🏖 Urlaub beantragen
+  //
+  //  Modale AntragModal typ="urlaub" : Art (Urlaub / Unbezahlt frei /
+  //  Fortbildung / Sonstiges), Von, Bis, Anmerkung, document optionnel, puis
+  //  `submit("urlaub")` qui ecrit status:"eingereicht", trace
+  //  `antrag_eingereicht` et fait sonner quatre profils.
+  //
+  //  LA GARDE S25 EST LA VRAIE DIFFICULTE : « un jour ne compte jamais deux
+  //  fois ». On ne force donc aucune date : on lit d abord les lignes de SES
+  //  demandes et on choisit le premier jour ouvre qu aucune n a deja. La
+  //  marque vit dans l Anmerkung, qui remonte telle quelle dans le detail de
+  //  la ligne (`detail = art + " – " + anmerkung`).
+  //  Le bouton « 📄 Urlaubsantrag-Formular » de la modale ouvre un ONGLET
+  //  d impression : on ne l appuie pas, une recette qui ouvre un onglet
+  //  detruit le contexte de mesure des gestes suivants.
+  // ============================================================
+  "mitarbeiter-urlaub": async (page, o, g) => {
+    const anker = "mitarbeiter-urlaub";
+    const marque = MARQUE(anker);
+    return antragStellen(page, o, {
+      anker, icone: "🏖", marque,
+      remplir: async (p, gemessen) => {
+        const zeilen = (gemessen && gemessen.length) ? gemessen : await antraegeZeilen(p);
+        const von = freierTag(zeilen, "2026-11-02", 20);
+        if (!von) return { grund: "aucun jour ouvre libre entre le 02.11 et le 21.11 : chaque candidat est deja porte par une demande de ce Mitarbeiter (garde S25)" };
+        const art = await modalSelect(p, 0, "Urlaub");
+        const d1 = await modalDatum(p, 0, von);
+        const d2 = await modalDatum(p, 1, von);
+        const txt = await modalTextarea(p, 0, `${marque} · Kontrolle der Bildschirm-Rezepte`);
+        if (!d1) return { grund: "le champ « Von » (1er input[type=date] de la modale) est introuvable" };
+        if (!txt) return { grund: "le champ « Anmerkung » (1er textarea de la modale) est introuvable" };
+        return { art_gesetzt: art, von, bis: von, anmerkung_gesetzt: txt, bis_gesetzt: d2 };
+      },
+    });
+  },
+
+  // ============================================================
+  //  S16 · Anträge › 🤒 Krankmeldung (+ AU-Bescheinigung)
+  //
+  //  Meme modale, typ="krank" : Von / Bis (voraussichtlich), une piece
+  //  (l AU, qui peut venir plus tard), une Anmerkung. C est le SEUL type
+  //  d Antrag de priorite « kritisch », et sa cloche ne part QU A
+  //  l Einsatzleitung : il faut remplacer quelqu un le matin meme.
+  //
+  //  L AU est jointe ici, par le meme input[type=file] que la Vorlage : le
+  //  fichier est un PNG 1x1 ecrit dans le dossier temporaire du systeme,
+  //  jamais un fichier du depot. La ligne le redit par son « 📎 AU ».
+  //  Meme garde S25 que l Urlaub, meme recherche d un jour libre : les deux
+  //  gardes sont INDEPENDANTES (le chevauchement ne compare que des demandes
+  //  de MEME type), on garde neanmoins deux fenetres distinctes pour que le
+  //  rapport reste lisible.
+  // ============================================================
+  "mitarbeiter-krank": async (page, o, g) => {
+    const anker = "mitarbeiter-krank";
+    const marque = MARQUE(anker);
+    return antragStellen(page, o, {
+      anker, icone: "🤒", marque,
+      remplir: async (p, gemessen) => {
+        const zeilen = (gemessen && gemessen.length) ? gemessen : await antraegeZeilen(p);
+        const von = freierTag(zeilen, "2026-11-23", 20);
+        if (!von) return { grund: "aucun jour ouvre libre entre le 23.11 et le 12.12 : chaque candidat est deja porte par une demande de ce Mitarbeiter (garde S25)" };
+        const d1 = await modalDatum(p, 0, von);
+        if (!d1) return { grund: "le champ « Krank von » (1er input[type=date] de la modale) est introuvable" };
+        await modalDatum(p, 1, von);
+        let au = false;
+        const champ = await p.$(".modal-bg .modal input[type=file]");
+        if (champ) { await champ.uploadFile(pngEcrire("au-bescheinigung")); await warten(900); au = true; }
+        const txt = await modalTextarea(p, 0, `${marque} · Kontrolle der Bildschirm-Rezepte`);
+        if (!txt) return { grund: "le champ « Anmerkung » (1er textarea de la modale) est introuvable" };
+        return { von, bis: von, au_beigefuegt: au, anmerkung_gesetzt: txt };
+      },
+    });
+  },
+
+  // ============================================================
+  //  S16 · Anträge › 💬 Gespräch anfragen
+  //
+  //  La plus simple des trois portes : un seul champ libre (« Thema /
+  //  Wunschtermin »), aucune date, aucune garde de chevauchement. La cloche
+  //  tombe sur le repli generique (dispo:verwaltung) puisque ANTRAG_ZIELE
+  //  n a pas d entree dediee. Le detail de la ligne EST le texte tape :
+  //  c est donc lui qui porte la marque et qui se relit.
+  // ============================================================
+  "mitarbeiter-gespraech": async (page, o, g) => {
+    const anker = "mitarbeiter-gespraech";
+    const marque = MARQUE(anker);
+    return antragStellen(page, o, {
+      anker, icone: "💬", marque,
+      remplir: async (p) => {
+        const txt = await modalTextarea(p, 0, `${marque} · Gespräch über den Einsatzbereich, gern Di/Mi`);
+        if (!txt) return { grund: "le champ « Thema / Wunschtermin » (1er textarea de la modale) est introuvable" };
+        return { thema_gesetzt: true };
+      },
+    });
+  },
+};

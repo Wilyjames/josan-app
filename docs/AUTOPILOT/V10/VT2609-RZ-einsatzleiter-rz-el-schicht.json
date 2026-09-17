@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-11T19:23:05.822Z",
+  "joue_le": "2026-09-13T15:17:52.763Z",
   "rapport": "VT2609-RZ-einsatzleiter-rz-el-schicht.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-einsatzleiter --filtre rz-el-schicht",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -17,60 +17,43 @@
         },
         {
           "ok": true,
-          "phrase": "le Wochenplan de la semaine du 2026-10-07 est ouvert (déjà affichée)"
+          "phrase": "le Wochenplan de la semaine du 2026-10-04 est ouvert (déjà affichée)"
         },
         {
           "ok": true,
-          "phrase": "la colonne du 2026-10-07 porte au moins 2 carte(s) après rechargement (lu 14)"
+          "phrase": "la colonne du 2026-10-04 porte au moins 1 carte(s) après rechargement (lu 8)"
         },
         {
           "ok": true,
-          "phrase": "le Kasten « VT2609-B02 Mannheim » 08:00-14:54 du 2026-10-07 porte ses 1 ligne(s) d'équipe après rechargement (lu 2 : (vide), M06 Andrei Popescu)"
+          "phrase": "le Kasten « VT2609-B07 Kaiserslautern » 08:00-12:00 du 2026-10-04 porte ses 1 ligne(s) d'équipe après rechargement (lu 1 : M04 Oliver Grant)"
         },
         {
           "ok": true,
-          "phrase": "2026-10-07|einsatzleiter|5 · Schicht M06 · VT2609-B02 Mannheim · 200 ARB · 08:00-14:54 · Ausgleich  : PASS"
-        },
-        {
-          "ok": true,
-          "phrase": "le Kasten « VT2609-B04 Saarbrücken » 08:00-18:41 du 2026-10-07 porte ses 1 ligne(s) d'équipe après rechargement (lu 2 : (vide), M12 Ioana Dumitru)"
-        },
-        {
-          "ok": true,
-          "phrase": "2026-10-07|einsatzleiter|11 · Schicht M12 · VT2609-B04 Saarbrücken · 100 SI · 08:00-18:41 · Ausgleic : PASS"
+          "phrase": "2026-10-04|einsatzleiter|3 · Schicht M04 · VT2609-B07 Kaiserslautern · 175 SA W · 08:00-12:00 · Aus : PASS"
         }
       ],
       "mesures": {
         "build_beim_start": {
-          "serviert": "C8sNuizA",
-          "seite": "C8sNuizA",
+          "serviert": "AmdIjOH3",
+          "seite": "AmdIjOH3",
           "nachgeladen": 0
+        },
+        "sprache": {
+          "gesetzt": false,
+          "vorher": "de",
+          "nachher": "de",
+          "grund": "déjà dans cette langue"
         },
         "rz_gesten": [
           {
-            "id": "2026-10-07|einsatzleiter|5",
-            "tag": "2026-10-07",
+            "id": "2026-10-04|einsatzleiter|3",
+            "tag": "2026-10-04",
             "params": {
-              "maId": "m06",
-              "baustelle": "B02",
-              "code": "200 ARB",
+              "maId": "m04",
+              "baustelle": "B07",
+              "code": "175 SA W",
               "von": "08:00",
-              "bis": "14:54",
-              "sonntag": false,
-              "samstag": false,
-              "buero": false,
-              "nacht": false
-            }
-          },
-          {
-            "id": "2026-10-07|einsatzleiter|11",
-            "tag": "2026-10-07",
-            "params": {
-              "maId": "m12",
-              "baustelle": "B04",
-              "code": "100 SI",
-              "von": "08:00",
-              "bis": "18:41",
+              "bis": "12:00",
               "sonntag": false,
               "samstag": false,
               "buero": false,
@@ -83,7 +66,7 @@
           "gruppen": [
             "STEUERUNG",
             "PLANUNG",
-            "KOMMUNIKATION 8",
+            "KOMMUNIKATION",
             "MEINE AUFGABEN",
             "UNTERKUNFT & FAHRTEN",
             "FUHRPARK",
@@ -104,8 +87,8 @@
             "WhatsApp",
             "Bestätigungen",
             "Durchführung",
-            "Mitteilungen 2",
-            "Anträge 6",
+            "Mitteilungen",
+            "Anträge",
             "Abwesenheiten",
             "Meine Aufgaben",
             "Unterkunft",
@@ -127,19 +110,11 @@
         },
         "rz_kaesten_soll": [
           {
-            "baustelle": "VT2609-B02 Mannheim",
-            "zeit": "08:00-14:54",
+            "baustelle": "VT2609-B07 Kaiserslautern",
+            "zeit": "08:00-12:00",
             "gesten": 1,
             "team": [
-              "M06 Andrei Popescu · 200 ARB"
-            ]
-          },
-          {
-            "baustelle": "VT2609-B04 Saarbrücken",
-            "zeit": "08:00-18:41",
-            "gesten": 1,
-            "team": [
-              "M12 Ioana Dumitru · 100 SI"
+              "M04 Oliver Grant · 175 SA W"
             ]
           }
         ],
@@ -160,82 +135,71 @@
             "wie": "déjà affichée",
             "kopf": {
               "da": true,
-              "kw": "KW 41",
-              "spanne": "Montag 05.10 – Sonntag 11.10.2026",
+              "kw": "KW 40",
+              "spanne": "Montag 28.09 – Sonntag 04.10.2026",
               "tage": [
-                5,
-                6,
-                7,
-                8,
-                9,
-                10,
-                11
+                28,
+                29,
+                30,
+                1,
+                2,
+                3,
+                4
               ],
               "wochen": [
                 "KW 37 · 07.09-13.09.26",
                 "KW 39 · 21.09-27.09.26",
                 "KW 40 · 28.09-04.10.26",
-                "KW 41 · 05.10-11.10.26",
-                "KW 42 · 12.10-18.10.26"
+                "KW 41 · 05.10-11.10.26"
               ],
-              "gewaehlt": 3,
+              "gewaehlt": 2,
               "leer": false
             }
           }
         },
         "rz_karten_vorher": {
           "spalten": 7,
-          "kopf": "07 MI HEUTE",
+          "kopf": "04 SO HEUTE",
           "karten": [
             {
               "i": 0,
               "titel": "VT2609-B05 Darmstadt",
               "zustand": "ERFOLG",
-              "uhrzeit": "08:00-12:58",
+              "uhrzeit": "06:00-18:00",
               "kunde": "HEAG mobilo",
               "anr": "A-VT2609-9005",
               "team": [
                 {
                   "nm": "M01 Jonas Weber",
-                  "fn": "100 SI"
+                  "fn": "300 SAS"
+                },
+                {
+                  "nm": "M02 Emre Kaya",
+                  "fn": "350 HBÜP"
                 }
               ]
             },
             {
               "i": 1,
-              "titel": "VT2609-B05 Darmstadt",
-              "zustand": "ERFOLG",
-              "uhrzeit": "08:00-15:40",
-              "kunde": "HEAG mobilo",
-              "anr": "A-VT2609-9005",
-              "team": [
-                {
-                  "nm": "M02 Emre Kaya",
-                  "fn": "100 SI"
-                }
-              ]
-            },
-            {
-              "i": 2,
               "titel": "VT2609-B01 Frankfurt",
               "zustand": "ERFOLG",
-              "uhrzeit": "08:00-17:16",
+              "uhrzeit": "06:00-18:00",
               "kunde": "DB InfraGO · RB Mitte",
               "anr": "A-VT2609-9001",
               "team": [
                 {
                   "nm": "M03 Camille Perrin",
-                  "fn": "150 SA"
+                  "fn": "275 MO LF"
                 }
               ]
             },
             {
-              "i": 3,
-              "titel": "VT2609-B01 Frankfurt",
+              "i": 2,
+              "titel": "VT2609-B07 Kaiserslautern",
               "zustand": "ERFOLG",
-              "uhrzeit": "08:00-15:10",
-              "kunde": "DB InfraGO · RB Mitte",
-              "anr": "A-VT2609-9001",
+              "uhrzeit": "08:00-12:00",
+              "kunde": "DB InfraGO · RB Südwest",
+              "anr": "A-VT2609-9007",
               "team": [
                 {
                   "nm": "M04 Oliver Grant",
@@ -244,167 +208,125 @@
               ]
             },
             {
-              "i": 4,
-              "titel": "VT2609-B01 Frankfurt",
+              "i": 3,
+              "titel": "VT2609-B07 Kaiserslautern",
               "zustand": "ERFOLG",
-              "uhrzeit": "08:00-16:30",
-              "kunde": "DB InfraGO · RB Mitte",
-              "anr": "A-VT2609-9001",
+              "uhrzeit": "06:00-18:00",
+              "kunde": "DB InfraGO · RB Südwest",
+              "anr": "A-VT2609-9007",
               "team": [
                 {
                   "nm": "M05 Lukas Brandt",
-                  "fn": "100 SI"
+                  "fn": "350 HBÜP"
                 }
               ]
             },
             {
-              "i": 5,
+              "i": 4,
               "titel": "VT2609-B02 Mannheim",
               "zustand": "ERFOLG",
-              "uhrzeit": "08:00-14:54",
+              "uhrzeit": "06:00-18:00",
               "kunde": "DB InfraGO · RB Südwest",
               "anr": "A-VT2609-9002",
               "team": [
                 {
                   "nm": "(offen)",
+                  "fn": "325 BÜP"
+                },
+                {
+                  "nm": "M09 Mehmet Yıldız",
+                  "fn": "250 BE"
+                },
+                {
+                  "nm": "M10 Tobias Reim",
+                  "fn": "300 SAS"
+                },
+                {
+                  "nm": "M06 Andrei Popescu",
+                  "fn": "325 BÜP"
+                }
+              ]
+            },
+            {
+              "i": 5,
+              "titel": "VT2609-B06 Nürnberg",
+              "zustand": "ERFOLG",
+              "uhrzeit": "06:00-18:00",
+              "kunde": "DB InfraGO · RB Süd",
+              "anr": "A-VT2609-9006",
+              "team": [
+                {
+                  "nm": "M07 Kamil Nowak",
+                  "fn": "350 HBÜP"
+                },
+                {
+                  "nm": "M14 Stefan Huber",
+                  "fn": "225 ARB W"
+                },
+                {
+                  "nm": "M15 Burak Şahin",
                   "fn": "200 ARB"
                 }
               ]
             },
             {
               "i": 6,
-              "titel": "VT2609-B06 Nürnberg",
-              "zustand": "ERFOLG",
-              "uhrzeit": "08:00-15:20",
-              "kunde": "DB InfraGO · RB Süd",
-              "anr": "A-VT2609-9006",
-              "team": [
-                {
-                  "nm": "M07 Kamil Nowak",
-                  "fn": "100 SI"
-                }
-              ]
-            },
-            {
-              "i": 7,
               "titel": "VT2609-B03 Karlsruhe",
               "zustand": "ERFOLG",
-              "uhrzeit": "08:00-16:10",
+              "uhrzeit": "06:00-18:00",
               "kunde": "AVG Karlsruhe",
               "anr": "A-VT2609-9003",
               "team": [
                 {
                   "nm": "M08 Léa Martin",
-                  "fn": "150 SA"
-                }
-              ]
-            },
-            {
-              "i": 8,
-              "titel": "VT2609-B02 Mannheim",
-              "zustand": "ERFOLG",
-              "uhrzeit": "08:00-15:32",
-              "kunde": "DB InfraGO · RB Südwest",
-              "anr": "A-VT2609-9002",
-              "team": [
-                {
-                  "nm": "M09 Mehmet Yıldız",
-                  "fn": "175 SA W"
-                }
-              ]
-            },
-            {
-              "i": 9,
-              "titel": "VT2609-B02 Mannheim",
-              "zustand": "ERFOLG",
-              "uhrzeit": "08:00-19:11",
-              "kunde": "DB InfraGO · RB Südwest",
-              "anr": "A-VT2609-9002",
-              "team": [
-                {
-                  "nm": "M10 Tobias Reim",
-                  "fn": "100 SI"
-                }
-              ]
-            },
-            {
-              "i": 10,
-              "titel": "VT2609-B03 Karlsruhe",
-              "zustand": "ERFOLG",
-              "uhrzeit": "08:00-14:08",
-              "kunde": "AVG Karlsruhe",
-              "anr": "A-VT2609-9003",
-              "team": [
+                  "fn": "325 BÜP"
+                },
                 {
                   "nm": "M11 Sarah Collins",
-                  "fn": "175 SA W"
+                  "fn": "350 HBÜP"
                 }
               ]
             },
             {
-              "i": 11,
+              "i": 7,
               "titel": "VT2609-B04 Saarbrücken",
               "zustand": "ERFOLG",
-              "uhrzeit": "08:00-18:41",
+              "uhrzeit": "06:00-18:00",
               "kunde": "Saarbahn GmbH",
               "anr": "A-VT2609-9004",
               "team": [
                 {
-                  "nm": "(offen)",
-                  "fn": "100 SI"
-                }
-              ]
-            },
-            {
-              "i": 12,
-              "titel": "VT2609-B04 Saarbrücken",
-              "zustand": "ERFOLG",
-              "uhrzeit": "08:00-17:32",
-              "kunde": "Saarbahn GmbH",
-              "anr": "A-VT2609-9004",
-              "team": [
+                  "nm": "M12 Ioana Dumitru",
+                  "fn": "300 SAS"
+                },
                 {
                   "nm": "M13 Piotr Zieliński",
-                  "fn": "150 SA"
-                }
-              ]
-            },
-            {
-              "i": 13,
-              "titel": "VT2609-B06 Nürnberg",
-              "zustand": "ERFOLG",
-              "uhrzeit": "08:00-14:52",
-              "kunde": "DB InfraGO · RB Süd",
-              "anr": "A-VT2609-9006",
-              "team": [
-                {
-                  "nm": "M14 Stefan Huber",
-                  "fn": "100 SI"
+                  "fn": "325 BÜP"
                 }
               ]
             }
           ]
         },
         "rz_posen": {
-          "VT2609-B02 Mannheim|08:00-14:54": {
+          "VT2609-B07 Kaiserslautern|08:00-12:00": {
             "ok": true,
             "beansprucht": [
-              5
+              2
             ],
             "schritte": {
-              "baustelle": "VT2609-B02 Mannheim",
-              "zeit": "08:00-14:54",
+              "baustelle": "VT2609-B07 Kaiserslautern",
+              "zeit": "08:00-12:00",
               "team": [
-                "M06 Andrei Popescu · 200 ARB"
+                "M04 Oliver Grant · 175 SA W"
               ],
               "kasten_da": {
-                "i": 5,
-                "titel": "VT2609-B02 Mannheim",
-                "uhrzeit": "08:00-14:54",
+                "i": 2,
+                "titel": "VT2609-B07 Kaiserslautern",
+                "uhrzeit": "08:00-12:00",
                 "team": [
                   {
-                    "nm": "(offen)",
-                    "fn": "200 ARB"
+                    "nm": "M04 Oliver Grant",
+                    "fn": "175 SA W"
                   }
                 ]
               },
@@ -413,121 +335,34 @@
                 "index": 0,
                 "abschnitte": 1,
                 "tageAn": [
-                  2
+                  6
                 ]
               },
               "zeilen": [
                 {
-                  "nom": "M06 Andrei Popescu",
-                  "code": "200 ARB",
-                  "funktion": {
-                    "ok": true
-                  },
-                  "gemeldet": {
-                    "ok": true
-                  }
+                  "nom": "M04 Oliver Grant",
+                  "schon_da": true
                 }
               ],
               "gelesen": {
                 "offen": true,
-                "id": "kasten-3-17",
+                "id": "kasten-2-46",
                 "abschnitt": 0,
-                "titel": "VT2609-B02 Mannheim",
-                "uhrzeit": "08:00-14:54",
+                "titel": "VT2609-B07 Kaiserslautern",
+                "uhrzeit": "08:00-12:00",
                 "kunde": "DB InfraGO · RB Südwest",
-                "anr": "A-VT2609-9002",
+                "anr": "A-VT2609-9007",
                 "status": "Erfolgreich",
                 "tageAn": [
-                  "Mi"
+                  "So"
                 ],
                 "zeilen": [
                   {
-                    "funktion": "200 ARB",
-                    "gemeldet": "",
-                    "abgerechnet": "",
-                    "marken": []
-                  },
-                  {
-                    "funktion": "200 ARB",
-                    "gemeldet": "M06 Andrei Popescu",
+                    "funktion": "175 SA W",
+                    "gemeldet": "M04 Oliver Grant",
                     "abgerechnet": "",
                     "marken": [
-                      "Σ 17:24 H/W"
-                    ]
-                  }
-                ]
-              }
-            },
-            "toasts": [],
-            "versuch": 1
-          },
-          "VT2609-B04 Saarbrücken|08:00-18:41": {
-            "ok": true,
-            "beansprucht": [
-              11
-            ],
-            "schritte": {
-              "baustelle": "VT2609-B04 Saarbrücken",
-              "zeit": "08:00-18:41",
-              "team": [
-                "M12 Ioana Dumitru · 100 SI"
-              ],
-              "kasten_da": {
-                "i": 11,
-                "titel": "VT2609-B04 Saarbrücken",
-                "uhrzeit": "08:00-18:41",
-                "team": [
-                  {
-                    "nm": "(offen)",
-                    "fn": "100 SI"
-                  }
-                ]
-              },
-              "abschnitt": {
-                "ok": true,
-                "index": 0,
-                "abschnitte": 1,
-                "tageAn": [
-                  2
-                ]
-              },
-              "zeilen": [
-                {
-                  "nom": "M12 Ioana Dumitru",
-                  "code": "100 SI",
-                  "funktion": {
-                    "ok": true
-                  },
-                  "gemeldet": {
-                    "ok": true
-                  }
-                }
-              ],
-              "gelesen": {
-                "offen": true,
-                "id": "kasten-3-23",
-                "abschnitt": 0,
-                "titel": "VT2609-B04 Saarbrücken",
-                "uhrzeit": "08:00-18:41",
-                "kunde": "Saarbahn GmbH",
-                "anr": "A-VT2609-9004",
-                "status": "Erfolgreich",
-                "tageAn": [
-                  "Mi"
-                ],
-                "zeilen": [
-                  {
-                    "funktion": "100 SI",
-                    "gemeldet": "",
-                    "abgerechnet": "",
-                    "marken": []
-                  },
-                  {
-                    "funktion": "100 SI",
-                    "gemeldet": "M12 Ioana Dumitru",
-                    "abgerechnet": "",
-                    "marken": [
-                      "Σ 20:41 H/W"
+                      "Σ 53:25 H/W"
                     ]
                   }
                 ]
@@ -549,82 +384,71 @@
             "wie": "déjà affichée",
             "kopf": {
               "da": true,
-              "kw": "KW 41",
-              "spanne": "Montag 05.10 – Sonntag 11.10.2026",
+              "kw": "KW 40",
+              "spanne": "Montag 28.09 – Sonntag 04.10.2026",
               "tage": [
-                5,
-                6,
-                7,
-                8,
-                9,
-                10,
-                11
+                28,
+                29,
+                30,
+                1,
+                2,
+                3,
+                4
               ],
               "wochen": [
                 "KW 37 · 07.09-13.09.26",
                 "KW 39 · 21.09-27.09.26",
                 "KW 40 · 28.09-04.10.26",
-                "KW 41 · 05.10-11.10.26",
-                "KW 42 · 12.10-18.10.26"
+                "KW 41 · 05.10-11.10.26"
               ],
-              "gewaehlt": 3,
+              "gewaehlt": 2,
               "leer": false
             }
           }
         },
         "rz_karten_nachher": {
           "spalten": 7,
-          "kopf": "07 MI HEUTE",
+          "kopf": "04 SO HEUTE",
           "karten": [
             {
               "i": 0,
               "titel": "VT2609-B05 Darmstadt",
               "zustand": "ERFOLG",
-              "uhrzeit": "08:00-12:58",
+              "uhrzeit": "06:00-18:00",
               "kunde": "HEAG mobilo",
               "anr": "A-VT2609-9005",
               "team": [
                 {
                   "nm": "M01 Jonas Weber",
-                  "fn": "100 SI"
+                  "fn": "300 SAS"
+                },
+                {
+                  "nm": "M02 Emre Kaya",
+                  "fn": "350 HBÜP"
                 }
               ]
             },
             {
               "i": 1,
-              "titel": "VT2609-B05 Darmstadt",
-              "zustand": "ERFOLG",
-              "uhrzeit": "08:00-15:40",
-              "kunde": "HEAG mobilo",
-              "anr": "A-VT2609-9005",
-              "team": [
-                {
-                  "nm": "M02 Emre Kaya",
-                  "fn": "100 SI"
-                }
-              ]
-            },
-            {
-              "i": 2,
               "titel": "VT2609-B01 Frankfurt",
               "zustand": "ERFOLG",
-              "uhrzeit": "08:00-17:16",
+              "uhrzeit": "06:00-18:00",
               "kunde": "DB InfraGO · RB Mitte",
               "anr": "A-VT2609-9001",
               "team": [
                 {
                   "nm": "M03 Camille Perrin",
-                  "fn": "150 SA"
+                  "fn": "275 MO LF"
                 }
               ]
             },
             {
-              "i": 3,
-              "titel": "VT2609-B01 Frankfurt",
+              "i": 2,
+              "titel": "VT2609-B07 Kaiserslautern",
               "zustand": "ERFOLG",
-              "uhrzeit": "08:00-15:10",
-              "kunde": "DB InfraGO · RB Mitte",
-              "anr": "A-VT2609-9001",
+              "uhrzeit": "08:00-12:00",
+              "kunde": "DB InfraGO · RB Südwest",
+              "anr": "A-VT2609-9007",
               "team": [
                 {
                   "nm": "M04 Oliver Grant",
@@ -633,289 +457,163 @@
               ]
             },
             {
-              "i": 4,
-              "titel": "VT2609-B01 Frankfurt",
+              "i": 3,
+              "titel": "VT2609-B07 Kaiserslautern",
               "zustand": "ERFOLG",
-              "uhrzeit": "08:00-16:30",
-              "kunde": "DB InfraGO · RB Mitte",
-              "anr": "A-VT2609-9001",
+              "uhrzeit": "06:00-18:00",
+              "kunde": "DB InfraGO · RB Südwest",
+              "anr": "A-VT2609-9007",
               "team": [
                 {
                   "nm": "M05 Lukas Brandt",
-                  "fn": "100 SI"
+                  "fn": "350 HBÜP"
                 }
               ]
             },
             {
-              "i": 5,
+              "i": 4,
               "titel": "VT2609-B02 Mannheim",
               "zustand": "ERFOLG",
-              "uhrzeit": "08:00-14:54",
+              "uhrzeit": "06:00-18:00",
               "kunde": "DB InfraGO · RB Südwest",
               "anr": "A-VT2609-9002",
               "team": [
                 {
                   "nm": "(offen)",
-                  "fn": "200 ARB"
+                  "fn": "325 BÜP"
+                },
+                {
+                  "nm": "M09 Mehmet Yıldız",
+                  "fn": "250 BE"
+                },
+                {
+                  "nm": "M10 Tobias Reim",
+                  "fn": "300 SAS"
                 },
                 {
                   "nm": "M06 Andrei Popescu",
+                  "fn": "325 BÜP"
+                }
+              ]
+            },
+            {
+              "i": 5,
+              "titel": "VT2609-B06 Nürnberg",
+              "zustand": "ERFOLG",
+              "uhrzeit": "06:00-18:00",
+              "kunde": "DB InfraGO · RB Süd",
+              "anr": "A-VT2609-9006",
+              "team": [
+                {
+                  "nm": "M07 Kamil Nowak",
+                  "fn": "350 HBÜP"
+                },
+                {
+                  "nm": "M14 Stefan Huber",
+                  "fn": "225 ARB W"
+                },
+                {
+                  "nm": "M15 Burak Şahin",
                   "fn": "200 ARB"
                 }
               ]
             },
             {
               "i": 6,
-              "titel": "VT2609-B06 Nürnberg",
-              "zustand": "ERFOLG",
-              "uhrzeit": "08:00-15:20",
-              "kunde": "DB InfraGO · RB Süd",
-              "anr": "A-VT2609-9006",
-              "team": [
-                {
-                  "nm": "M07 Kamil Nowak",
-                  "fn": "100 SI"
-                }
-              ]
-            },
-            {
-              "i": 7,
               "titel": "VT2609-B03 Karlsruhe",
               "zustand": "ERFOLG",
-              "uhrzeit": "08:00-16:10",
+              "uhrzeit": "06:00-18:00",
               "kunde": "AVG Karlsruhe",
               "anr": "A-VT2609-9003",
               "team": [
                 {
                   "nm": "M08 Léa Martin",
-                  "fn": "150 SA"
-                }
-              ]
-            },
-            {
-              "i": 8,
-              "titel": "VT2609-B02 Mannheim",
-              "zustand": "ERFOLG",
-              "uhrzeit": "08:00-15:32",
-              "kunde": "DB InfraGO · RB Südwest",
-              "anr": "A-VT2609-9002",
-              "team": [
-                {
-                  "nm": "M09 Mehmet Yıldız",
-                  "fn": "175 SA W"
-                }
-              ]
-            },
-            {
-              "i": 9,
-              "titel": "VT2609-B02 Mannheim",
-              "zustand": "ERFOLG",
-              "uhrzeit": "08:00-19:11",
-              "kunde": "DB InfraGO · RB Südwest",
-              "anr": "A-VT2609-9002",
-              "team": [
-                {
-                  "nm": "M10 Tobias Reim",
-                  "fn": "100 SI"
-                }
-              ]
-            },
-            {
-              "i": 10,
-              "titel": "VT2609-B03 Karlsruhe",
-              "zustand": "ERFOLG",
-              "uhrzeit": "08:00-14:08",
-              "kunde": "AVG Karlsruhe",
-              "anr": "A-VT2609-9003",
-              "team": [
-                {
-                  "nm": "M11 Sarah Collins",
-                  "fn": "175 SA W"
-                }
-              ]
-            },
-            {
-              "i": 11,
-              "titel": "VT2609-B04 Saarbrücken",
-              "zustand": "ERFOLG",
-              "uhrzeit": "08:00-18:41",
-              "kunde": "Saarbahn GmbH",
-              "anr": "A-VT2609-9004",
-              "team": [
-                {
-                  "nm": "(offen)",
-                  "fn": "100 SI"
+                  "fn": "325 BÜP"
                 },
                 {
-                  "nm": "M12 Ioana Dumitru",
-                  "fn": "100 SI"
+                  "nm": "M11 Sarah Collins",
+                  "fn": "350 HBÜP"
                 }
               ]
             },
             {
-              "i": 12,
+              "i": 7,
               "titel": "VT2609-B04 Saarbrücken",
               "zustand": "ERFOLG",
-              "uhrzeit": "08:00-17:32",
+              "uhrzeit": "06:00-18:00",
               "kunde": "Saarbahn GmbH",
               "anr": "A-VT2609-9004",
               "team": [
                 {
-                  "nm": "M13 Piotr Zieliński",
-                  "fn": "150 SA"
-                }
-              ]
-            },
-            {
-              "i": 13,
-              "titel": "VT2609-B06 Nürnberg",
-              "zustand": "ERFOLG",
-              "uhrzeit": "08:00-14:52",
-              "kunde": "DB InfraGO · RB Süd",
-              "anr": "A-VT2609-9006",
-              "team": [
+                  "nm": "M12 Ioana Dumitru",
+                  "fn": "300 SAS"
+                },
                 {
-                  "nm": "M14 Stefan Huber",
-                  "fn": "100 SI"
+                  "nm": "M13 Piotr Zieliński",
+                  "fn": "325 BÜP"
                 }
               ]
             }
           ]
         },
-        "statut:2026-10-07|VT2609-B02 Mannheim|08:00-14:54": {
+        "statut:2026-10-04|VT2609-B07 Kaiserslautern|08:00-12:00": {
           "abschnitt": {
             "ok": true,
             "index": 0,
             "abschnitte": 1,
             "tageAn": [
-              2
+              6
             ]
           },
           "statut": "Erfolgreich",
           "gesetzt": null
         },
-        "geste:2026-10-07|einsatzleiter|5": {
+        "geste:2026-10-04|einsatzleiter|3": {
           "statut": "PASS",
           "lu": {
             "karte": {
-              "titel": "VT2609-B02 Mannheim",
-              "uhrzeit": "08:00-14:54",
+              "titel": "VT2609-B07 Kaiserslautern",
+              "uhrzeit": "08:00-12:00",
               "kunde": "DB InfraGO · RB Südwest",
-              "anr": "A-VT2609-9002",
+              "anr": "A-VT2609-9007",
               "team": [
                 {
-                  "nm": "(offen)",
-                  "fn": "200 ARB"
-                },
-                {
-                  "nm": "M06 Andrei Popescu",
-                  "fn": "200 ARB"
+                  "nm": "M04 Oliver Grant",
+                  "fn": "175 SA W"
                 }
               ]
             },
             "kasten": {
-              "id": "kasten-3-17",
-              "titel": "VT2609-B02 Mannheim",
-              "uhrzeit": "08:00-14:54",
+              "id": "kasten-2-46",
+              "titel": "VT2609-B07 Kaiserslautern",
+              "uhrzeit": "08:00-12:00",
               "kunde": "DB InfraGO · RB Südwest",
-              "anr": "A-VT2609-9002",
+              "anr": "A-VT2609-9007",
               "status": "Erfolgreich",
               "zeilen": [
                 {
-                  "funktion": "200 ARB",
-                  "gemeldet": "",
-                  "abgerechnet": "",
-                  "marken": []
-                },
-                {
-                  "funktion": "200 ARB",
-                  "gemeldet": "M06 Andrei Popescu",
+                  "funktion": "175 SA W",
+                  "gemeldet": "M04 Oliver Grant",
                   "abgerechnet": "",
                   "marken": [
-                    "Σ 17:24 H/W"
+                    "Σ 53:25 H/W"
                   ]
                 }
               ]
             },
             "zeile": {
-              "funktion": "200 ARB",
-              "gemeldet": "M06 Andrei Popescu",
+              "funktion": "175 SA W",
+              "gemeldet": "M04 Oliver Grant",
               "abgerechnet": "",
               "marken": [
-                "Σ 17:24 H/W"
-              ]
-            }
-          },
-          "grund": ""
-        },
-        "statut:2026-10-07|VT2609-B04 Saarbrücken|08:00-18:41": {
-          "abschnitt": {
-            "ok": true,
-            "index": 0,
-            "abschnitte": 1,
-            "tageAn": [
-              2
-            ]
-          },
-          "statut": "Erfolgreich",
-          "gesetzt": null
-        },
-        "geste:2026-10-07|einsatzleiter|11": {
-          "statut": "PASS",
-          "lu": {
-            "karte": {
-              "titel": "VT2609-B04 Saarbrücken",
-              "uhrzeit": "08:00-18:41",
-              "kunde": "Saarbahn GmbH",
-              "anr": "A-VT2609-9004",
-              "team": [
-                {
-                  "nm": "(offen)",
-                  "fn": "100 SI"
-                },
-                {
-                  "nm": "M12 Ioana Dumitru",
-                  "fn": "100 SI"
-                }
-              ]
-            },
-            "kasten": {
-              "id": "kasten-3-23",
-              "titel": "VT2609-B04 Saarbrücken",
-              "uhrzeit": "08:00-18:41",
-              "kunde": "Saarbahn GmbH",
-              "anr": "A-VT2609-9004",
-              "status": "Erfolgreich",
-              "zeilen": [
-                {
-                  "funktion": "100 SI",
-                  "gemeldet": "",
-                  "abgerechnet": "",
-                  "marken": []
-                },
-                {
-                  "funktion": "100 SI",
-                  "gemeldet": "M12 Ioana Dumitru",
-                  "abgerechnet": "",
-                  "marken": [
-                    "Σ 20:41 H/W"
-                  ]
-                }
-              ]
-            },
-            "zeile": {
-              "funktion": "100 SI",
-              "gemeldet": "M12 Ioana Dumitru",
-              "abgerechnet": "",
-              "marken": [
-                "Σ 20:41 H/W"
+                "Σ 53:25 H/W"
               ]
             }
           },
           "grund": ""
         },
         "rz_verlauf_am_schirm": null,
-        "rz_seitentext": "Baustelle Woche kopieren → +7 Tage Drucken 📄 Plan als PDF 📊 Excel (Baukasten) ✓ 12/14 bestätigt · 199:49 h Datum wählen 📅 + Woche 🔍 ⚙ Filter 0 🕒 215:54 h geplant · Lohn ≈ 0,00 € · Rechnungen (A-Nr. der Woche) 147000,00 € · Saldo 147000,00 € Planungsqualität 7 × >10h 26 × Entfernung nicht berechnet Entfernungs-Matrix nichts zu berechnen KEINE BAUSTELLEN-ADRESSE HINTERLEGT 15 / 15 MIT STARTADRESSE Adressen erfassen ▸ ✎ Entfernung korrigieren Barème Kein Barème hinterlegt — Standardgewichte Ausgewogen Günstig Wenigste Änderungen Benutzerdefiniert Optimierbar 0 / 26 26× LOHN + ZUSCHLÄGE 26× F"
+        "rz_seitentext": "Baustelle Woche kopieren → +7 Tage Drucken 📄 Plan als PDF 📊 Excel (Baukasten) ✓ 15/15 bestätigt · 711:27 h Datum wählen 📅 + Woche 🔍 ⚙ Filter 0 🕒 711:27 h geplant · Lohn ≈ 0,00 € · Rechnungen (A-Nr. der Woche) 147000,00 € · Saldo 147000,00 € Planungsqualität 35 × >10h 4 × <11h Ruhe 52 × Entfernung nicht berechnet Entfernungs-Matrix nichts zu berechnen KEINE BAUSTELLEN-ADRESSE HINTERLEGT 15 / 15 MIT STARTADRESSE Adressen erfassen ▸ ✎ Entfernung korrigieren Barème Kein Barème hinterlegt — Standardgewichte Ausgewogen Günstig Wenigste Änderungen Benutzerdefiniert Optimierbar 0 / 52 52× LOHN + "
       },
       "console_erreurs": [],
       "ladungen": 3
@@ -939,7 +637,7 @@
       "neuesPasswort": false,
       "keinZugang": false,
       "keinNetz": false,
-      "titel": "? · Guten Morgen 👋 · JOSAN"
+      "titel": "? · Guten Morgen 👋 · ✕"
     },
     "profilwahlDurchschritten": false,
     "lesefehler": null,
@@ -951,7 +649,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-11T20:18:18.000Z",
+    "echeance": "2026-09-13T16:15:05.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"

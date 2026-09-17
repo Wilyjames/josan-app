@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-11T14:38:20.074Z",
+  "joue_le": "2026-09-12T19:47:26.634Z",
   "rapport": "VT2609-RZ-m11-rz-ma-rueckgabe.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m11 --filtre rz-ma-rueckgabe",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -25,18 +25,29 @@
         }
       ],
       "mesures": {
+        "build_beim_start": {
+          "serviert": "CWr087Vg",
+          "seite": "CWr087Vg",
+          "nachgeladen": 0
+        },
+        "sprache": {
+          "gesetzt": false,
+          "vorher": "de",
+          "nachher": "de",
+          "grund": "déjà dans cette langue"
+        },
         "geste:2026-10-07|mitarbeiter|0": {
           "statut": "PASS",
           "lu": "{\"carte\":{\"texte\":\"🔧 VT2609 Werkzeugkoffer Werkzeug & Geräte 1 🚧 VT2609-B03 Karlsruhe 🕒 since 26.09.2026, 06:00 ⏳ 1 Submitted for review — status still unchanged 🔧M-KOFFER Equipment QR code Tap to open or return ↩ Return will be checked\",\"enAttente\":1},\"verlaufTop\":{\"texte\":\"✓ VT2609 Werkzeugkoffer Return under examination · VT2609-B03 Karlsruhe 📎 vt2609-ruckgabe-vt2609-werkzeugkoffer-b03.png Condition: ready for use 1 07.10.2026, 06:00\",\"icone\":\"✓\"}}",
           "grund": ""
         },
         "schreibungen_vor_schliessen": {
-          "sekunden": 4.1,
+          "sekunden": 1.6,
           "noch_in_flug": 0
         }
       },
       "console_erreurs": [],
-      "ladungen": 1
+      "ladungen": 2
     }
   ],
   "verdict": "VERT",
@@ -69,7 +80,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-11T15:18:51.000Z",
+    "echeance": "2026-09-12T20:47:28.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"
@@ -88,12 +99,12 @@
   },
   "takt_couloir_a_min": 180,
   "ladungen": {
-    "app": 2,
+    "app": 3,
     "garde": 1,
     "fremd": 0,
     "sondes_die_luden": 1,
-    "je_sonde": 1,
-    "hochrechnung_je_tag": 16,
+    "je_sonde": 2,
+    "hochrechnung_je_tag": 24,
     "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
     "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
   }

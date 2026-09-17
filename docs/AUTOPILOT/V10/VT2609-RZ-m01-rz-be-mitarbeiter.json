@@ -1,0 +1,2207 @@
+{
+  "joue_le": "2026-09-17T06:21:38.472Z",
+  "rapport": "VT2609-RZ-m01-rz-be-mitarbeiter.json",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m01 --filtre rz-be-mitarbeiter",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "rz-be-mitarbeiter",
+      "origine": "VT2609 · bloc BE (BE-PLAN.json, profil mitarbeiter)",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "compte Mitarbeiter : la coquille .maapp / nav.tabbar n'a ni barre latérale ni bascule de profil, rien à assurer"
+        },
+        {
+          "ok": true,
+          "phrase": "BE|mitarbeiter|mitarbeiter-schicht-bestaetigen · Plan › Schicht bestätigen / unsicher / ablehnen : PASS"
+        },
+        {
+          "ok": false,
+          "phrase": "BE|mitarbeiter|mitarbeiter-ganze-woche · Plan › Ganze Woche bestätigen : BLOCKED — la barre du bas n offre aucun bouton « Wochenplan bestätigen » actif (lu : aucun .cbar button.cbtn). Aucune Schicht de la semaine affichee n est donc due, et cette recette ne defait pas une reponse deja donnee pour s en fabriquer une. Cartes lues : 06 Di DIENSTAG · VT2609-B01 Frankfurt 08:00-19:46 → « · offen » ; 07 Mi MITTWOCHHEUTE · VT2609-B05 Darmstadt 08:00-12:58 → « ✓ bestätigt ». Barre : « 🚫 Vorbei — die Einsatzleitung bestätigt: Dienstag » ; avis : 🚫 Vorbei — die Einsatzleitung bestätigt: Dienstag"
+        },
+        {
+          "ok": false,
+          "phrase": "BE|mitarbeiter|mitarbeiter-ist-zeit · Plan › Ist-Zeit erfassen (et sa correction après clôture) : BLOCKED — la Schicht du jour porte deja une Ist-Zeit declaree (08:00–12:58) : « 🕒 Ist: 08:00–12:58 · bestätigt DIFFERENZ ±0:00 Zeiten erfassen ». Cette recette ne recouvre pas une declaration d heures qui part au Lohn. Et elle vaut exactement les heures du plan : saveIst n ecrirait rien du tout (istMeldung.neu = false), si bien qu aucune relecture ne pourrait prouver quoi que ce soit. Pour rejouer cette fonction il faut une Schicht confirmee dont l Ist n a pas encore ete saisie"
+        },
+        {
+          "ok": true,
+          "phrase": "BE|mitarbeiter|mitarbeiter-ln · Plan › Leistungsnachweis hochladen / digital erfasst / entfernen : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "BE|mitarbeiter|mitarbeiter-anwesenheit · Plan › Anwesenheit melden (unterwegs / vor Ort / Feierabend) : PASS"
+        },
+        {
+          "ok": false,
+          "phrase": "BE|mitarbeiter|mitarbeiter-sakra-team · Plan › Team melden (Sakra) : BLOCKED — aucun bloc « ⭐ Team melden (Sakra) » sur les 1 carte(s) du jour (« 07 Mi MITTWOCHHEUTE »). carte « VT2609-B05 Darmstadt 08:00-12:58 » (fonction 100 SI) : aucun Sakra designe dans ce Kasten (aucune fonction 150 SA ni 175 SA W ce jour la dans ce bloc). Pour jouer cette fonction il faut, LE JOUR DU LAUF, un Kasten (meme Baustelle et memes heures) portant au moins deux hommes dont celui qui joue, avec la fonction 150 SA ou 175 SA W"
+        },
+        {
+          "ok": true,
+          "phrase": "BE|mitarbeiter|mitarbeiter-problem-melden · Plan › Problem auf dieser Baustelle melden : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "BE|mitarbeiter|mitarbeiter-kann-nicht · Plan › « Kann nicht — Einsatzleitung informieren » (Absage) : PASS"
+        },
+        {
+          "ok": false,
+          "phrase": "BE|mitarbeiter|mitarbeiter-psa · Plan › PSA & Kleidung — case « vollständig » : FAIL — la case est cochee a l ecran mais ne se relit pas apres rechargement (lu : {\"fehler\":\"Navigation timeout of 90000 ms exceeded\"}) : l ecriture de state:psaq n a pas pris"
+        },
+        {
+          "ok": false,
+          "phrase": "BE|mitarbeiter|mitarbeiter-notfall · Plan › Notfall (112, GF anrufen, Standort senden) : BLOCKED — l ecran du Plan n est pas atteint : aucune barre d onglets (nav.tabbar) : ce n est pas la coquille du Mitarbeiter"
+        },
+        {
+          "ok": false,
+          "phrase": "BE|mitarbeiter|mitarbeiter-wecker · Plan › Wecker laden (.ics) & Browser-Erinnerung : FAIL — le fichier a ete fabrique mais n a pas pu etre relu : Failed to fetch"
+        },
+        {
+          "ok": true,
+          "phrase": "BE|mitarbeiter|mitarbeiter-stunden · Stunden › Verlauf & Urlaubskonto (lecture seule) : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "BE|mitarbeiter|mitarbeiter-chat-schicht · Chat › Team-Chat par Schicht (groupe et privé) : PASS"
+        },
+        {
+          "ok": false,
+          "phrase": "BE|mitarbeiter|mitarbeiter-chat-dispo · Chat › Disposition-Chat (par thème) : FAIL — la bulle envoyee porte la pastille de theme « MATERIAL » au lieu de « Material » : le message ne partira pas vers le destinataire que la fonction promet"
+        },
+        {
+          "ok": true,
+          "phrase": "BE|mitarbeiter|mitarbeiter-schwarzes-brett · Chat › Schwarzes Brett — lire et signer « gelesen & verstanden » : PASS"
+        },
+        {
+          "ok": false,
+          "phrase": "BE|mitarbeiter|mitarbeiter-kraftstoff-anfrage · Anträge › ⛽ Kraftstoff — Neue Anfrage (Stepper 5 étapes) : FAIL — l etape ① ne se ferme pas : le stepper n avance pas et l ecran ne dit rien"
+        },
+        {
+          "ok": false,
+          "phrase": "BE|mitarbeiter|mitarbeiter-kraftstoff-beleg · Anträge › ⛽ Kraftstoff — Tankbeleg einreichen / nachreichen : BLOCKED — aucune carte de « Meine Anfragen » ne porte le formulaire « 🧾 Tankbeleg fehlt » (.kf-beleg input[type=file]) ni le bouton « ➕ Beleg nachreichen » (.kf-belegok .linkbtn avec ➕). Il faut une Anfrage LIBEREE et payee dont le Beleg manque, ou un Beleg encore « eingereicht » que le gestionnaire n a pas tranche. Au 07.10 la campagne a depose et fait controler tous les Belege du monde : la precondition se fabrique cote Kraftstoff (Freigabe d une Anfrage)"
+        },
+        {
+          "ok": true,
+          "phrase": "BE|mitarbeiter|mitarbeiter-urlaub · Anträge › 🏖 Urlaub beantragen : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "BE|mitarbeiter|mitarbeiter-krank · Anträge › 🤒 Krankmeldung (+ AU-Bescheinigung) : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "BE|mitarbeiter|mitarbeiter-gespraech · Anträge › 💬 Gespräch anfragen : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "BE|mitarbeiter|mitarbeiter-sonstige · Anträge › 📝 Sonstiger Antrag : PASS"
+        },
+        {
+          "ok": false,
+          "phrase": "BE|mitarbeiter|mitarbeiter-tausch · Anträge › 🔄 Schicht-Tausch beantragen : FAIL — la carte existe (classe « kf-item orange ») mais aucune de ses pastilles ne dit « wartet auf die Zusage des Kollegen » : un Tausch qui NOMME un collegue nait « kollege » et part D ABORD chez lui (repository.js l.283-286). Pastilles lues : « WARTET AUF DIE ZUSAGE DES KOLLEGEN » [kf-chip orange]"
+        },
+        {
+          "ok": true,
+          "phrase": "BE|mitarbeiter|mitarbeiter-tausch-antwort · Anträge › Répondre à une demande de Tausch d'un collègue : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "BE|mitarbeiter|mitarbeiter-vorschuss · Anträge › 💶 Vorschuss beantragen : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "BE|mitarbeiter|mitarbeiter-checkin · Anträge › 📍 Check-in « Ich bin vor Ort » : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "BE|mitarbeiter|mitarbeiter-material-qr · Material › QR-Code scannen & mitnehmen : PASS"
+        },
+        {
+          "ok": false,
+          "phrase": "BE|mitarbeiter|mitarbeiter-material-zurueck · Material › Zurückbringen (ins Lager) — Foto Pflicht : BLOCKED — bouton « ↩ Zurückbringen » ferme : sans motif"
+        },
+        {
+          "ok": false,
+          "phrase": "BE|mitarbeiter|mitarbeiter-material-uebergabe · Material › Übergabe am Einsatzort bestätigen (annehmen / teilweise / a : BLOCKED — aucune remise en attente 30 s apres l ouverture de l onglet : la section « ÜBERGABE AM EINSATZORT BESTÄTIGEN » n est pas rendue (MaterialMaBereich.jsx l.191, `uebergaben` vide). Elle n existe que pour une ecriture du profil Material portant `uebergabeArt: \"depot\"` et `empfaengerId` = cet homme (material/logic.js l.1213) ; un lauf mono-compte ne peut pas la fabriquer. Precondition a poser par le pupitre sous le profil material, puis rejouer cette ancre"
+        },
+        {
+          "ok": true,
+          "phrase": "BE|mitarbeiter|mitarbeiter-foto · Profil › Profilfoto ändern / entfernen : PASS"
+        },
+        {
+          "ok": false,
+          "phrase": "BE|mitarbeiter|mitarbeiter-lohnabrechnung · Profil › Lohnabrechnungen herunterladen : BLOCKED — aucun bulletin depose : la section dit « Noch keine Lohnabrechnungen abgelegt — die Disposition stellt sie hier bereit. ». Le geste « Herunterladen » n existe pas tant que la Lohnbuchhaltung n a pas depose de Lohnabrechnung pour cet homme (precondition a poser sous le profil lohn, puis rejouer cette ancre)"
+        },
+        {
+          "ok": true,
+          "phrase": "BE|mitarbeiter|mitarbeiter-meine-daten · Profil › Meine Daten — Startpunkt (adresse) & Telefon : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "BE|mitarbeiter|mitarbeiter-nachweise · Profil › Nachweise (Sehtest, Tauglichkeit …) — réponse à un document d : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "BE|mitarbeiter|mitarbeiter-sprache-notfall · Profil › Sprache, Geburtstag & Notfallkontakt : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "BE|mitarbeiter|mitarbeiter-verfuegbarkeit · Profil › Meine Verfügbarkeit — 21 prochains jours : PASS"
+        },
+        {
+          "ok": false,
+          "phrase": "BE|mitarbeiter|mitarbeiter-push · Profil › Benachrichtigungen (Push) : BLOCKED — PushOptIn a tranché et rend un message d'état, pas un geste : « Push ist auf diesem Server noch nicht eingerichtet — kommt mit dem neuen Server. ». C'est un des états verweigert / unsupported / kein_schluessel / kein_sw (push.js#getPushStatus) : le navigateur du lauf ou le serveur du staging ne permet pas l'abonnement, et l'application le dit correctement. Pour jouer l'acte il faut un navigateur dont la permission Notification est accordée ET une clé VITE_VAPID_PUBLIC_KEY servie par le staging"
+        },
+        {
+          "ok": false,
+          "phrase": "BE|mitarbeiter|mitarbeiter-passwort · Profil › Passwort ändern : BLOCKED — geste non jouable par une recette : REZEPTE §1.3 (« aucun mot de passe n'est jamais tapé, lu ni écrit par une recette ») et §4.3. `savePassword()` change le mot de passe du compte mNN de la campagne, dont les profils Chrome portent la session : le jouer casserait toute reconnexion ultérieure. La section, ses deux champs `type=password`, son bouton 👁 (basculé et remis, effet relu) et son bouton « Passwort speichern » sont relevés dans `lu`. À jouer à la main par le pupitre, sur un compte jetable"
+        },
+        {
+          "ok": true,
+          "phrase": "BE|mitarbeiter|mitarbeiter-fahrzeug · Profil › Mein Fahrzeug — Übernahme/Rückgabe, Panne, Fahrzeug anfragen : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "BE|mitarbeiter|mitarbeiter-unterkunft · Profil › Meine Unterkunft — Problem melden : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "BE|mitarbeiter|mitarbeiter-fahrgemeinschaft · Profil › Meine Fahrgemeinschaft — Ich komme / Doch nicht / Kann nicht  : PASS"
+        },
+        {
+          "ok": false,
+          "phrase": "BE|mitarbeiter|mitarbeiter-cloche · Cloche › Bestätigen/Ablehnen directement depuis la notification : BLOCKED — aucune notification de Schicht ne porte encore le couple ✓/✕ au 07.10 10:00 (ni ouverte, ni déjà lue). La cloche compte 14 notification(s), dont 0 explicitement marquée(s) « Schicht liegt in der Vergangenheit » et 0 portant un simple accusé (« Zur Kenntnis », sans ✕ ni champ de motif) : logic.js#aktionenFuer retire les gestes bestaetigen/ablehnen dès que le jour de la Schicht est révolu (schichtVergangen). Pour jouer l'acte il faut une Schicht planifiée le 07.10 ou après, ENCORE non confirmée, notifiée à ce salarié. Aucun clic n'a été posé : accuser une notification générique aurait écrit un accusé de lecture et l'aurait appelé « Schicht bestätigt »"
+        },
+        {
+          "ok": true,
+          "phrase": "BE|mitarbeiter|mitarbeiter-connexion · Connexion & langue — écran de départ : PASS"
+        },
+        {
+          "ok": false,
+          "phrase": "BE|mitarbeiter|mitarbeiter-erstlogin · FirstLogin — premier démarrage (assistant de bienvenue) : BLOCKED — l'assistant de bienvenue n'est pas monté : il ne s'ouvre que pour une fiche dont `setupOk` est absent (App.jsx l.13645, `me && !me.setupOk && !nurLesen`), et le semis de la campagne pose setupOk:true sur les quinze fiches (src/modules/einsatzsteuerung/saat.js l.140). Aucune porte de l'écran du Mitarbeiter ne remet setupOk à zéro ; le seul chemin de l'application est la bascule de démonstration « Neuer Mitarbeiter », réservée au Master/Chefin (App.jsx l.623-625). Pour le pupitre : jouable sous le profil Chrome master ou chefin en mode démo, ou sous un compte mitarbeiter dont la fiche vient d'être créée par la Verwaltung."
+        },
+        {
+          "ok": false,
+          "phrase": "BE|mitarbeiter|mitarbeiter-sans-fiche · Compte sans fiche — « Kein Mitarbeiter-Datensatz » : BLOCKED — le compte du joueur EST relié à une fiche Stammdaten : l'app rend son tabbar de Mitarbeiter, jamais l'écran « Kein Mitarbeiter-Datensatz ». Cet écran demande un compte `profiles.role = \"mitarbeiter\"` dont `mitarbeiter_id` ne correspond à aucune fiche (App.jsx l.1797, maStartZiel → « keine_akte ») et il n'existe aucune porte d'écran, côté Mitarbeiter, pour détacher sa propre fiche. Pour le pupitre : jouable sous un compte de test créé par la Verwaltung avec le rôle mitarbeiter et aucune fiche rattachée."
+        },
+        {
+          "ok": true,
+          "phrase": "BE|mitarbeiter|mitarbeiter-hors-ligne · Hors ligne — la file d'attente qui ne perd rien : PASS"
+        },
+        {
+          "ok": false,
+          "phrase": "BE|mitarbeiter|mitarbeiter-neue-version · Neue Version — le bandeau de mise à jour : BLOCKED — aucun bandeau de mise à jour n'existe dans l'application : le composant NeueVersionBanner a été retiré le 06.09.2026 (« l'application doit pouvoir s'actualiser sans demander l'avis d'un utilisateur »), la nouvelle version est prise sans geste (public/sw.js skipWaiting + clients.claim, main.jsx l.127-136 : interrogation au chargement, toutes les 60 s et au retour au premier plan), et un banc du dépôt exige que le fichier reste absent (src/__tests__/vt10f/g8/vt10f-client-update-und-kein-jetzt-senden.test.js l.49). La fiche du document (05.09.2026) décrit donc un écran d'avant cette décision ; il n'y a pas de geste à jouer, et rien à corriger dans l'application."
+        },
+        {
+          "ok": false,
+          "phrase": "30 erreur(s) console qu'aucune declaration n'attendait — la premiere : Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen"
+        }
+      ],
+      "mesures": {
+        "build_beim_start": {
+          "serviert": "DXqcCyOF",
+          "seite": "DXqcCyOF",
+          "nachgeladen": 0
+        },
+        "sprache": {
+          "gesetzt": false,
+          "vorher": "de",
+          "nachher": "de",
+          "grund": "déjà dans cette langue"
+        },
+        "profil_einzig": "mitarbeiter",
+        "bloc-be": {
+          "profil": "mitarbeiter",
+          "gefragt": 45,
+          "bekannt": 45
+        },
+        "geste:BE|mitarbeiter|mitarbeiter-schicht-bestaetigen": {
+          "statut": "PASS",
+          "lu": {
+            "schicht": {
+              "baustelle": "VT2609-B05 Darmstadt",
+              "uhrzeit": "08:00-12:58",
+              "funktion": "100 SI",
+              "tag": "07 Mi MITTWOCHHEUTE"
+            },
+            "pille_am_anfang": "✓ bestätigt",
+            "drei_antworten": [
+              {
+                "etappe": "unsicher",
+                "ok": true,
+                "pille": "⏳ unsicher",
+                "schritte": [
+                  {
+                    "was": "ouvrir le volet du refus",
+                    "ok": true,
+                    "text": "✕ Ablehnen",
+                    "getroffen": false,
+                    "deckel": ""
+                  },
+                  {
+                    "was": "⏳ Noch unsicher",
+                    "ok": true,
+                    "text": "⏳ Noch unsicher",
+                    "getroffen": true,
+                    "deckel": null
+                  }
+                ]
+              },
+              {
+                "etappe": "pflicht du motif",
+                "volet": true,
+                "bouton_ferme_sans_motif": true,
+                "phrase": "Ohne Grund kann die Einsatzleitung keinen passenden Ersatz suchen. Unsicher? → „Noch unsicher“."
+              },
+              {
+                "etappe": "ablehnen",
+                "ok": true,
+                "pille": "✕ abgelehnt",
+                "motiv_gelesen": "„BE-ABL-MU556UBZ · Kundentermin verschoben“",
+                "schritte": [
+                  {
+                    "was": "saisir le motif",
+                    "ok": true
+                  },
+                  {
+                    "was": "✕ Ablehnen (le vrai)",
+                    "ok": true,
+                    "text": "✕ Ablehnen",
+                    "getroffen": true,
+                    "deckel": null
+                  }
+                ]
+              },
+              {
+                "etappe": "bestätigen",
+                "ok": true,
+                "pille": "✓ bestätigt",
+                "schritte": [
+                  {
+                    "was": "✓ Bestätigen",
+                    "ok": true,
+                    "text": "✓ Bestätigen",
+                    "getroffen": true,
+                    "deckel": null
+                  }
+                ]
+              }
+            ],
+            "pflicht_des_motivs": {
+              "volet": true,
+              "bouton_ferme_sans_motif": true,
+              "phrase": "Ohne Grund kann die Einsatzleitung keinen passenden Ersatz suchen. Unsicher? → „Noch unsicher“."
+            },
+            "motiv_relu": "„BE-ABL-MU556UBZ · Kundentermin verschoben“",
+            "pille_am_ende": "✓ bestätigt",
+            "cbar": "🚫 Vorbei — die Einsatzleitung bestätigt: Dienstag",
+            "schreibungen": {
+              "ok": true,
+              "sekunden": 1,
+              "inFlight": 0
+            }
+          },
+          "grund": "",
+          "be": [
+            "mitarbeiter-schicht-bestaetigen"
+          ]
+        },
+        "geste:BE|mitarbeiter|mitarbeiter-ganze-woche": {
+          "statut": "BLOCKED",
+          "lu": {
+            "woche": {
+              "karten": [
+                {
+                  "schluessel": "1|0",
+                  "heute": false,
+                  "tag": "06 Di DIENSTAG",
+                  "baustelle": "VT2609-B01 Frankfurt",
+                  "uhrzeit": "08:00-19:46",
+                  "pille": "· offen",
+                  "grund": null
+                },
+                {
+                  "schluessel": "2|0",
+                  "heute": true,
+                  "tag": "07 Mi MITTWOCHHEUTE",
+                  "baustelle": "VT2609-B05 Darmstadt",
+                  "uhrzeit": "08:00-12:58",
+                  "pille": "✓ bestätigt",
+                  "grund": null
+                }
+              ],
+              "spalten": 3,
+              "cbar": "🚫 Vorbei — die Einsatzleitung bestätigt: Dienstag",
+              "cbtn": null,
+              "cok": null,
+              "hinweise": [
+                "🚫 Vorbei — die Einsatzleitung bestätigt: Dienstag"
+              ],
+              "woche_leiste": null
+            }
+          },
+          "grund": "la barre du bas n offre aucun bouton « Wochenplan bestätigen » actif (lu : aucun .cbar button.cbtn). Aucune Schicht de la semaine affichee n est donc due, et cette recette ne defait pas une reponse deja donnee pour s en fabriquer une. Cartes lues : 06 Di DIENSTAG · VT2609-B01 Frankfurt 08:00-19:46 → « · offen » ; 07 Mi MITTWOCHHEUTE · VT2609-B05 Darmstadt 08:00-12:58 → « ✓ bestätigt ». Barre : « 🚫 Vorbei — die Einsatzleitung bestätigt: Dienstag » ; avis : 🚫 Vorbei — die Einsatzleitung bestätigt: Dienstag",
+          "be": [
+            "mitarbeiter-ganze-woche"
+          ]
+        },
+        "geste:BE|mitarbeiter|mitarbeiter-ist-zeit": {
+          "statut": "BLOCKED",
+          "lu": {
+            "ist_zeile": {
+              "text": "🕒 Ist: 08:00–12:58 · bestätigt DIFFERENZ ±0:00 Zeiten erfassen",
+              "chip": {
+                "text": "Differenz ±0:00",
+                "klassen": "wchip green"
+              },
+              "felder": 0,
+              "knoepfe": [
+                "Zeiten erfassen"
+              ]
+            },
+            "plan": "08:00-12:58",
+            "schon_erfasst": "08:00-12:58"
+          },
+          "grund": "la Schicht du jour porte deja une Ist-Zeit declaree (08:00–12:58) : « 🕒 Ist: 08:00–12:58 · bestätigt DIFFERENZ ±0:00 Zeiten erfassen ». Cette recette ne recouvre pas une declaration d heures qui part au Lohn. Et elle vaut exactement les heures du plan : saveIst n ecrirait rien du tout (istMeldung.neu = false), si bien qu aucune relecture ne pourrait prouver quoi que ce soit. Pour rejouer cette fonction il faut une Schicht confirmee dont l Ist n a pas encore ete saisie",
+          "be": [
+            "mitarbeiter-ist-zeit"
+          ]
+        },
+        "geste:BE|mitarbeiter|mitarbeiter-ln": {
+          "statut": "PASS",
+          "lu": {
+            "schicht": {
+              "baustelle": "VT2609-B05 Darmstadt",
+              "uhrzeit": "08:00-12:58",
+              "tag": "07 Mi MITTWOCHHEUTE"
+            },
+            "etappen": [
+              {
+                "etappe": "digital erfasst",
+                "ok": true,
+                "text": "digital erfasst ✓"
+              },
+              {
+                "etappe": "entfernen",
+                "ok": true,
+                "text": "entfernen"
+              },
+              {
+                "etappe": "boite de danger",
+                "titel": "Leistungsnachweis entfernen?",
+                "mot_ferme_le_bouton": true,
+                "apres_saisie_ferme": false,
+                "rempli": [
+                  {
+                    "wort": true,
+                    "wert": "LÖSCHEN"
+                  }
+                ],
+                "clic_ok": true
+              },
+              {
+                "etappe": "hochladen",
+                "ok": true,
+                "text": "hochladen"
+              },
+              {
+                "etappe": "formulaire du LN",
+                "titel": "Leistungsnachweis hochladen",
+                "felder": [
+                  {
+                    "wert": "VT2609-B05 Darmstadt",
+                    "nurlesen": true
+                  },
+                  {
+                    "wert": "A-VT2609-9005",
+                    "nurlesen": false
+                  },
+                  {
+                    "wert": "2026-10-07",
+                    "nurlesen": false
+                  },
+                  {
+                    "wert": "2026-10-07",
+                    "nurlesen": false
+                  }
+                ],
+                "knoepfe": [
+                  "Abbrechen",
+                  "📎 Datei wählen & hochladen"
+                ]
+              }
+            ],
+            "chip_digital": {
+              "text": "digital erfasst",
+              "klassen": "wchip"
+            },
+            "chip_hochgeladen": {
+              "text": "hochgeladen ✓",
+              "klassen": "wchip amber"
+            },
+            "ln_zeile_am_ende": "📄 LN: HOCHGELADEN ✓ entfernen",
+            "relu": "a l ecran",
+            "schreibungen": {
+              "ok": true,
+              "sekunden": 0.5,
+              "inFlight": 0
+            }
+          },
+          "grund": "",
+          "be": [
+            "mitarbeiter-ln"
+          ]
+        },
+        "geste:BE|mitarbeiter|mitarbeiter-anwesenheit": {
+          "statut": "PASS",
+          "lu": {
+            "schicht": {
+              "baustelle": "VT2609-B05 Darmstadt",
+              "uhrzeit": "08:00-12:58",
+              "tag": "07 Mi MITTWOCHHEUTE"
+            },
+            "drei_meldungen": [
+              {
+                "rang": 0,
+                "picto_attendu": "🚗",
+                "bouton": "🚗 unterwegs",
+                "tombe_sur_le_bouton": true,
+                "etat_relu": [
+                  {
+                    "text": "🚗 unterwegs",
+                    "on": true,
+                    "aus": false
+                  },
+                  {
+                    "text": "🟢 vor Ort",
+                    "on": false,
+                    "aus": false
+                  },
+                  {
+                    "text": "🏁 feierabend",
+                    "on": false,
+                    "aus": false
+                  }
+                ],
+                "ok": true,
+                "relu": "a l ecran"
+              },
+              {
+                "rang": 1,
+                "picto_attendu": "🟢",
+                "bouton": "🟢 vor Ort",
+                "tombe_sur_le_bouton": true,
+                "etat_relu": [
+                  {
+                    "text": "🚗 unterwegs",
+                    "on": false,
+                    "aus": false
+                  },
+                  {
+                    "text": "🟢 vor Ort",
+                    "on": true,
+                    "aus": false
+                  },
+                  {
+                    "text": "🏁 feierabend",
+                    "on": false,
+                    "aus": false
+                  }
+                ],
+                "ok": true,
+                "relu": "a l ecran"
+              },
+              {
+                "rang": 2,
+                "picto_attendu": "🏁",
+                "bouton": "🏁 feierabend",
+                "tombe_sur_le_bouton": true,
+                "etat_relu": [
+                  {
+                    "text": "🚗 unterwegs",
+                    "on": false,
+                    "aus": false
+                  },
+                  {
+                    "text": "🟢 vor Ort",
+                    "on": false,
+                    "aus": false
+                  },
+                  {
+                    "text": "🏁 feierabend",
+                    "on": true,
+                    "aus": false
+                  }
+                ],
+                "ok": true,
+                "relu": "a l ecran"
+              }
+            ],
+            "etat_final": [
+              {
+                "text": "🚗 unterwegs",
+                "on": false,
+                "aus": false
+              },
+              {
+                "text": "🟢 vor Ort",
+                "on": false,
+                "aus": false
+              },
+              {
+                "text": "🏁 feierabend",
+                "on": true,
+                "aus": false
+              }
+            ],
+            "schreibungen": {
+              "ok": true,
+              "sekunden": 0.6,
+              "inFlight": 0
+            }
+          },
+          "grund": "",
+          "be": [
+            "mitarbeiter-anwesenheit"
+          ]
+        },
+        "geste:BE|mitarbeiter|mitarbeiter-sakra-team": {
+          "statut": "BLOCKED",
+          "lu": {
+            "tag": "07 Mi MITTWOCHHEUTE",
+            "karten": [
+              {
+                "i": 0,
+                "baustelle": "VT2609-B05 Darmstadt",
+                "uhrzeit": "08:00-12:58",
+                "funktion": "100 SI",
+                "sakra": null,
+                "ich_bin_sakra": false,
+                "kollegen": null,
+                "team_block": false,
+                "zeilen": 0
+              }
+            ]
+          },
+          "grund": "aucun bloc « ⭐ Team melden (Sakra) » sur les 1 carte(s) du jour (« 07 Mi MITTWOCHHEUTE »). carte « VT2609-B05 Darmstadt 08:00-12:58 » (fonction 100 SI) : aucun Sakra designe dans ce Kasten (aucune fonction 150 SA ni 175 SA W ce jour la dans ce bloc). Pour jouer cette fonction il faut, LE JOUR DU LAUF, un Kasten (meme Baustelle et memes heures) portant au moins deux hommes dont celui qui joue, avec la fonction 150 SA ou 175 SA W",
+          "be": [
+            "mitarbeiter-sakra-team"
+          ]
+        },
+        "geste:BE|mitarbeiter|mitarbeiter-problem-melden": {
+          "statut": "PASS",
+          "lu": {
+            "schicht": {
+              "baustelle": "VT2609-B05 Darmstadt",
+              "uhrzeit": "08:00-12:58",
+              "tag": "07 Mi MITTWOCHHEUTE"
+            },
+            "modal": {
+              "titel": "Problem melden — VT2609-B05 Darmstadt · Mittwoch 07.10.26",
+              "label": "Was ist los? (geht sofort an die Einsatzleitung)",
+              "knoepfe": [
+                "Abbrechen",
+                "Jetzt melden"
+              ]
+            },
+            "texte_pose": "BE-PROBLEM-MU557GHG · Absperrmaterial defekt, Zufahrt halbseitig blockiert",
+            "bulle_relue": {
+              "text": "⚠ PROBLEM · VT2609-B05 Darmstadt · Mittwoch 07.10.26: BE-PROBLEM-MU557GHG · Absperrmaterial defekt, Zufahrt halbseitig blockiert",
+              "marke": "PROBLEM07.10., 10:00 ✎ 🗑",
+              "meins": true
+            },
+            "schreibungen": {
+              "ok": true,
+              "sekunden": 0.5,
+              "inFlight": 0
+            }
+          },
+          "grund": "",
+          "be": [
+            "mitarbeiter-problem-melden"
+          ]
+        },
+        "geste:BE|mitarbeiter|mitarbeiter-kann-nicht": {
+          "statut": "PASS",
+          "lu": {
+            "schicht": {
+              "baustelle": "VT2609-B05 Darmstadt",
+              "uhrzeit": "08:00-12:58",
+              "tag": "07 Mi MITTWOCHHEUTE"
+            },
+            "pflicht_du_motif": {
+              "titel": "Kann nicht — Einsatzleitung informieren",
+              "bouton_ferme_sans_motif": true,
+              "champs": [
+                {
+                  "tag": "TEXTAREA",
+                  "wort": false,
+                  "label": "Warum kannst du nicht? (geht an die Einsatzleitung) *"
+                }
+              ]
+            },
+            "bouton_apres_saisie": {
+              "ok_text": "Absagen",
+              "ok_zu": false
+            },
+            "bulle_relue": {
+              "text": "✋ ABSAGE · VT2609-B05 Darmstadt · Mittwoch 07.10.26: BE-ABSAGE-MU557JTH · Auto in der Werkstatt, ich schaffe es nicht bis zur Baustelle",
+              "marke": "ALLGEMEIN07.10., 10:00 ✎ 🗑",
+              "meins": true
+            },
+            "pille_avant": "✓ bestätigt",
+            "pille_apres": "✓ bestätigt",
+            "schreibungen": {
+              "ok": true,
+              "sekunden": 0.5,
+              "inFlight": 0
+            }
+          },
+          "grund": "",
+          "be": [
+            "mitarbeiter-kann-nicht"
+          ]
+        },
+        "geste:BE|mitarbeiter|mitarbeiter-psa": {
+          "statut": "FAIL",
+          "lu": {
+            "schicht": {
+              "baustelle": "VT2609-B05 Darmstadt",
+              "uhrzeit": "08:00-12:58",
+              "tag": "07 Mi MITTWOCHHEUTE"
+            },
+            "volet": "🦺 PSA & Kleidung 8 ▾",
+            "psa_liste": [
+              "Warnkleidung EN ISO 20471 Kl. 3",
+              "S3-Sicherheitsschuhe",
+              "Ausweis / Qualifikationsnachweis",
+              "Wasser & geladenes Telefon",
+              "Schutzhelm",
+              "Rottenwarnhorn / Signalmittel",
+              "Funkgerät (geladen, geprüft)",
+              "Warnflaggen"
+            ],
+            "etappen": [
+              {
+                "etappe": "cocher",
+                "ok": true,
+                "text": "",
+                "getroffen": false,
+                "deckel": "tabbar"
+              }
+            ],
+            "case_apres_clic": {
+              "da": true,
+              "an": true,
+              "aus": false,
+              "label": "PSA vollständig — hiermit bestätigt ✓"
+            },
+            "label_avec_haken": "PSA vollständig — hiermit bestätigt ✓",
+            "case_apres_rechargement": {
+              "fehler": "Navigation timeout of 90000 ms exceeded"
+            },
+            "schreibungen": {
+              "ok": true,
+              "sekunden": 0.5,
+              "inFlight": 0
+            }
+          },
+          "grund": "la case est cochee a l ecran mais ne se relit pas apres rechargement (lu : {\"fehler\":\"Navigation timeout of 90000 ms exceeded\"}) : l ecriture de state:psaq n a pas pris",
+          "be": [
+            "mitarbeiter-psa"
+          ]
+        },
+        "kontext_zerstoert": 1,
+        "geste:BE|mitarbeiter|mitarbeiter-notfall": {
+          "statut": "BLOCKED",
+          "lu": null,
+          "grund": "l ecran du Plan n est pas atteint : aucune barre d onglets (nav.tabbar) : ce n est pas la coquille du Mitarbeiter",
+          "be": [
+            "mitarbeiter-notfall"
+          ]
+        },
+        "geste:BE|mitarbeiter|mitarbeiter-wecker": {
+          "statut": "FAIL",
+          "lu": {
+            "nom": "Josan_Schichten_m01-jonas-weber.ics",
+            "taille": null,
+            "leseFehler": "Failed to fetch",
+            "tete": ""
+          },
+          "grund": "le fichier a ete fabrique mais n a pas pu etre relu : Failed to fetch",
+          "be": [
+            "mitarbeiter-wecker"
+          ]
+        },
+        "geste:BE|mitarbeiter|mitarbeiter-stunden": {
+          "statut": "PASS",
+          "lu": {
+            "mitarbeiter": "M01 Jonas Weber",
+            "kopf": {
+              "titel": "NETTO-ARBEITSSTUNDEN · Oktober 2026",
+              "netto_stunden": "48:12 h",
+              "einsaetze": "6 Einsätze · Gesamt 109:10 h"
+            },
+            "segmente": [
+              "Tag",
+              "Woche",
+              "Monat"
+            ],
+            "verlauf": {
+              "tag": {
+                "zeilen": [
+                  "14.10.26 VT2609-B05 Darmstadt 4:58 h",
+                  "13.10.26 VT2609-B01 Frankfurt 10:46 h",
+                  "07.10.26 VT2609-B05 Darmstadt 4:58 h",
+                  "04.10.26 VT2609-B05 Darmstadt 11:00 h",
+                  "03.10.26 VT2609-B05 Darmstadt 11:00 h",
+                  "01.10.26 VT2609-B05 Darmstadt 5:30 h"
+                ],
+                "anzahl": 12,
+                "leer": null
+              },
+              "woche": {
+                "zeilen": [
+                  "KW 37 · 07.09-13.09.26 0 Einsätze 0:00 h",
+                  "KW 38 · 14.09-20.09.26 0 Einsätze 0:00 h",
+                  "KW 39 · 21.09-27.09.26 4 Einsätze 44:28 h",
+                  "KW 40 · 28.09-04.10.26 5 Einsätze 44:00 h",
+                  "KW 41 · 05.10-11.10.26 1 Einsätze 4:58 h",
+                  "KW 42 · 12.10-18.10.26 2 Einsätze 15:44 h"
+                ],
+                "anzahl": 6,
+                "leer": null
+              },
+              "monat": {
+                "zeilen": [
+                  "Oktober 2026 6 Einsätze 48:12 h",
+                  "September 2026 6 Einsätze 60:58 h"
+                ],
+                "anzahl": 2,
+                "leer": null
+              }
+            },
+            "urlaub_stundenkonto": {
+              "titel": "URLAUB & STUNDENKONTO",
+              "zeilen": [
+                "Urlaubsanspruch 2026 28 Tage",
+                "Genommen 2026 7 Tage",
+                "Resturlaub verfügbar 21 Tage",
+                "Stundenkonto — 6 Wochen × 40 h Ziel −130:50 h"
+              ],
+              "hinweis": "Resturlaub aus dem Vorjahr verfällt am 30.03. — Stand aus der Urlaubs-Verwaltung, nicht neu berechnet."
+            },
+            "netto_je_woche": "Q NETTO-STUNDEN JE WOCHE Geleistete Netto-Stunden (ohne Pausen) je geladener Woche — erkennbar, ob Auslastung wächst oder fällt. Netto-Stunden 109:10 h 07.09-13.09.26 12.10-18.10.2",
+            "hinweis": "ecran de LECTURE : la fiche ne lui connait aucune ecriture, le compte de conges est celui de la Verwaltung (vwMa.urlaubKonto), jamais recalcule ici",
+            "anker": "mitarbeiter-stunden"
+          },
+          "grund": "",
+          "be": [
+            "mitarbeiter-stunden"
+          ]
+        },
+        "geste:BE|mitarbeiter|mitarbeiter-chat-schicht": {
+          "statut": "PASS",
+          "lu": {
+            "mitarbeiter": "M01 Jonas Weber",
+            "fils": [
+              "VT2609-B05 Darmstadt (aktiv, 0 Kolleg:innen)",
+              "VT2609-B01 Frankfurt (aktiv, 0 Kolleg:innen)",
+              "VT2609-B05 Darmstadt (aktiv, 0 Kolleg:innen)",
+              "VT2609-B01 Frankfurt (archiviert, 0 Kolleg:innen)",
+              "VT2609-B05 Darmstadt (archiviert, 1 Kolleg:innen)",
+              "VT2609-B05 Darmstadt (archiviert, 1 Kolleg:innen)",
+              "VT2609-B05 Darmstadt (archiviert, 1 Kolleg:innen)",
+              "VT2609-B05 Darmstadt (archiviert, 0 Kolleg:innen)",
+              "VT2609-B01 Frankfurt (archiviert, 2 Kolleg:innen)",
+              "VT2609-B01 Frankfurt (archiviert, 2 Kolleg:innen)",
+              "VT2609-B05 Darmstadt (archiviert, 0 Kolleg:innen)",
+              "VT2609-B01 Frankfurt (archiviert, 0 Kolleg:innen)",
+              "VT2609-B05 Darmstadt (archiviert, 1 Kolleg:innen)"
+            ],
+            "fil_gewaehlt": {
+              "baustelle": "VT2609-B05 Darmstadt",
+              "titel": "VT2609-B05 Darmstadt",
+              "unter": "07.10. · 08:00-12:58"
+            },
+            "gruppe": {
+              "gesendet": "BE2609 mitarbeiter-chat-schicht 1789626478859 · Gruppe",
+              "bulles_mit_marke": 1
+            },
+            "privat": {
+              "grund": "aucun coequipier n est planifie avec lui sur cette Baustelle (l ecran dit « Auf dieser Baustelle bist nur du eingeplant »)"
+            },
+            "anker": "mitarbeiter-chat-schicht"
+          },
+          "grund": "",
+          "be": [
+            "mitarbeiter-chat-schicht"
+          ]
+        },
+        "geste:BE|mitarbeiter|mitarbeiter-chat-dispo": {
+          "statut": "FAIL",
+          "lu": {
+            "porte": {
+              "ok": true,
+              "gesperrt": false,
+              "themen": [
+                "allgemein",
+                "problem",
+                "lohn",
+                "kraftstoff",
+                "material",
+                "ln"
+              ],
+              "gewaehlt": "allgemein"
+            },
+            "thema": "material",
+            "thema_label": "Material",
+            "thema_chip": "MATERIAL",
+            "bulle": "BE2609 mitarbeiter-chat-dispo 1789626490349"
+          },
+          "grund": "la bulle envoyee porte la pastille de theme « MATERIAL » au lieu de « Material » : le message ne partira pas vers le destinataire que la fonction promet",
+          "be": [
+            "mitarbeiter-chat-dispo"
+          ]
+        },
+        "geste:BE|mitarbeiter|mitarbeiter-schwarzes-brett": {
+          "statut": "PASS",
+          "lu": {
+            "mitarbeiter": "M01 Jonas Weber",
+            "kopf": "📌 Schwarzes Brett 2 NEU",
+            "avis": {
+              "titel": "VT2609-BE-EL4 Anschlag",
+              "text": "VT2609-BE-EL4 Der Unterkunftsplan hat sich geändert, bitte am Schwarzen Brett bestätigen."
+            },
+            "etapes": [
+              {
+                "geste": "gelesen & verstanden ✓",
+                "relu": "la pastille .wchip.green est posee sur l avis"
+              }
+            ],
+            "avis_apres": {
+              "i": 0,
+              "titel": "VT2609-BE-EL4 Anschlag",
+              "text": "VT2609-BE-EL4 Der Unterkunftsplan hat sich geändert, bitte am Schwarzen Brett bestätigen.",
+              "ungelesen": false,
+              "gelesen": true,
+              "knopf_signer": false,
+              "knopf_retirer": true,
+              "erneut_lesen": false
+            },
+            "hinweis": "le statut est lu dans sa pastille (.wchip.green), jamais dans le libelle du bouton qui propose l acte",
+            "anker": "mitarbeiter-schwarzes-brett"
+          },
+          "grund": "",
+          "be": [
+            "mitarbeiter-schwarzes-brett"
+          ]
+        },
+        "geste:BE|mitarbeiter|mitarbeiter-kraftstoff-anfrage": {
+          "statut": "FAIL",
+          "lu": {
+            "weg": {
+              "etape1": {
+                "art": "Schicht",
+                "karte": "24.09.26 DONNERSTAG VT2609-B05 Darmstadt 06:00-18:00 · 100 SI"
+              }
+            },
+            "w1": {
+              "ok": false,
+              "stufe": 2,
+              "dots": 5,
+              "errbox": null
+            },
+            "entwurf": {
+              "schluessel": "v2:kraftstoff:entwurf:m01",
+              "gefunden": false,
+              "wiederhergestellt": null
+            }
+          },
+          "grund": "l etape ① ne se ferme pas : le stepper n avance pas et l ecran ne dit rien",
+          "be": [
+            "mitarbeiter-kraftstoff-anfrage"
+          ]
+        },
+        "geste:BE|mitarbeiter|mitarbeiter-kraftstoff-beleg": {
+          "statut": "BLOCKED",
+          "lu": {
+            "karten": [
+              {
+                "eingereicht": false,
+                "belegFehlt": false,
+                "belegOk": true,
+                "nachreichen": false,
+                "texte": "🛠 VT2609-B01 Frankfurt ABGESCHLOSSEN 01.10.2026 06:00 Freitag 25.09.26 · 06:00-18:12 ● Bahnhofstraße 1, 64293 Darmstadt ◉ Bahnhofstraße 1, 60329 Frankfurt ≈ 68,2 km ⇄ Vorschlag: 13,37 € ✓ Freigegeben"
+              },
+              {
+                "eingereicht": true,
+                "belegFehlt": false,
+                "belegOk": false,
+                "nachreichen": false,
+                "texte": "🛠 VT2609-B01 Frankfurt EINGEREICHT 01.10.2026 06:00 Freitag 25.09.26 · 06:00-18:12 ● Bahnhofstraße 1, 64293 Darmstadt ◉ Bahnhofstraße 1, 60329 Frankfurt ≈ 68,2 km ⇄ Vorschlag: 13,37 €"
+              },
+              {
+                "eingereicht": false,
+                "belegFehlt": false,
+                "belegOk": true,
+                "nachreichen": false,
+                "texte": "🛠 VT2609-B05 Darmstadt ABGESCHLOSSEN 01.10.2026 06:00 Donnerstag 01.10.26 · 13:00-19:00 ● Bahnhofstraße 1, 64293 Darmstadt ◉ Bahnhofstraße 1, 64293 Darmstadt ≈ 0 km ⇄ Vorschlag: 0,00 € ✓ Freigegeben:"
+              },
+              {
+                "eingereicht": true,
+                "belegFehlt": false,
+                "belegOk": false,
+                "nachreichen": false,
+                "texte": "🛠 VT2609-B05 Darmstadt EINGEREICHT 24.09.2026 06:00 Donnerstag 24.09.26 · 06:00-18:00 ● Bahnhofstraße 1, 64293 Darmstadt ◉ Bahnhofstraße 1, 64293 Darmstadt ≈ 0 km ⇄ Vorschlag: 0,00 €"
+              },
+              {
+                "eingereicht": false,
+                "belegFehlt": false,
+                "belegOk": true,
+                "nachreichen": false,
+                "texte": "🛠 VT2609-B05 Darmstadt ABGESCHLOSSEN 24.09.2026 06:00 Donnerstag 24.09.26 · 06:00-18:00 ● Bahnhofstraße 1, 64293 Darmstadt ◉ Bahnhofstraße 1, 64293 Darmstadt ≈ 0 km ⇄ Vorschlag: 0,00 € ✓ Freigegeben:"
+              },
+              {
+                "eingereicht": true,
+                "belegFehlt": false,
+                "belegOk": false,
+                "nachreichen": false,
+                "texte": "VT2609 BE · Vorfall VT2609-B04 Saarbrücken (Probe) 💬 ANTWORT STEHT AUS VT2609-B04 SAARBRÜCKEN 07.10.26 ✓ Antwort speichern"
+              }
+            ],
+            "anzahl": 6
+          },
+          "grund": "aucune carte de « Meine Anfragen » ne porte le formulaire « 🧾 Tankbeleg fehlt » (.kf-beleg input[type=file]) ni le bouton « ➕ Beleg nachreichen » (.kf-belegok .linkbtn avec ➕). Il faut une Anfrage LIBEREE et payee dont le Beleg manque, ou un Beleg encore « eingereicht » que le gestionnaire n a pas tranche. Au 07.10 la campagne a depose et fait controler tous les Belege du monde : la precondition se fabrique cote Kraftstoff (Freigabe d une Anfrage)",
+          "be": [
+            "mitarbeiter-kraftstoff-beleg"
+          ]
+        },
+        "geste:BE|mitarbeiter|mitarbeiter-urlaub": {
+          "statut": "PASS",
+          "lu": {
+            "zeile": "🏖 Urlaub / Abwesenheit Urlaub – BE2609 mitarbeiter-urlaub · Kontrolle der Bildschirm-Rezepte · 2026-11-02→2026-11-02 EINGEREICHT",
+            "pastille": "EINGEREICHT",
+            "pastille_klasse": "st-chip eingereicht",
+            "icone_de_la_ligne": true,
+            "toast": [
+              "Antrag gesendet"
+            ],
+            "anker": "mitarbeiter-urlaub"
+          },
+          "grund": "",
+          "be": [
+            "mitarbeiter-urlaub"
+          ]
+        },
+        "geste:BE|mitarbeiter|mitarbeiter-krank": {
+          "statut": "PASS",
+          "lu": {
+            "zeile": "🤒 Krankmeldung (AU) Krank 2026-11-23 · BE2609 mitarbeiter-krank · Kontrolle der Bildschirm-Rezepte · 2026-11-23→2026-11-23· 📎 AU EINGEREICHT",
+            "pastille": "EINGEREICHT",
+            "pastille_klasse": "st-chip eingereicht",
+            "icone_de_la_ligne": true,
+            "toast": [
+              "Krankmeldung gesendet — gute Besserung!"
+            ],
+            "anker": "mitarbeiter-krank"
+          },
+          "grund": "",
+          "be": [
+            "mitarbeiter-krank"
+          ]
+        },
+        "geste:BE|mitarbeiter|mitarbeiter-gespraech": {
+          "statut": "PASS",
+          "lu": {
+            "zeile": "💬 Mitarbeitergespräch BE2609 mitarbeiter-gespraech · Gespräch über den Einsatzbereich, gern Di/Mi EINGEREICHT",
+            "pastille": "EINGEREICHT",
+            "pastille_klasse": "st-chip eingereicht",
+            "icone_de_la_ligne": true,
+            "toast": [
+              "Antrag gesendet"
+            ],
+            "anker": "mitarbeiter-gespraech"
+          },
+          "grund": "",
+          "be": [
+            "mitarbeiter-gespraech"
+          ]
+        },
+        "geste:BE|mitarbeiter|mitarbeiter-sonstige": {
+          "statut": "PASS",
+          "lu": {
+            "mark": "BE-SONST-MU55FL4B",
+            "texte": "📝 Sonstiger Antrag Arbeitshose Groesse 52 fehlt seit zwei Wochen BE-SONST-MU55FL4B EINGEREICHT",
+            "chipKlasse": "st-chip eingereicht",
+            "chipTexte": "EINGEREICHT"
+          },
+          "grund": "",
+          "be": [
+            "mitarbeiter-sonstige"
+          ]
+        },
+        "geste:BE|mitarbeiter|mitarbeiter-tausch": {
+          "statut": "FAIL",
+          "lu": {
+            "mark": "BE-TAUSCH-MU55FOK3",
+            "schicht": "06.10.26 · VT2609-B01 Frankfurt · 08:00",
+            "kollege": "M02 Emre Kaya",
+            "statusChip": null,
+            "klasse": "kf-item orange",
+            "texte": "🔄 Schicht-Tausch WARTET AUF DIE ZUSAGE DES KOLLEGEN Tausch-Wunsch BE-TAUSCH-MU55FOK3",
+            "chips": [
+              {
+                "klasse": "kf-chip orange",
+                "texte": "WARTET AUF DIE ZUSAGE DES KOLLEGEN"
+              }
+            ]
+          },
+          "grund": "la carte existe (classe « kf-item orange ») mais aucune de ses pastilles ne dit « wartet auf die Zusage des Kollegen » : un Tausch qui NOMME un collegue nait « kollege » et part D ABORD chez lui (repository.js l.283-286). Pastilles lues : « WARTET AUF DIE ZUSAGE DES KOLLEGEN » [kf-chip orange]",
+          "be": [
+            "mitarbeiter-tausch"
+          ]
+        },
+        "geste:BE|mitarbeiter|mitarbeiter-tausch-antwort": {
+          "statut": "PASS",
+          "lu": {
+            "beantwortet": "🔄 M09 Mehmet Yıldız",
+            "antwort": "ja",
+            "vide": true
+          },
+          "grund": "",
+          "be": [
+            "mitarbeiter-tausch-antwort"
+          ]
+        },
+        "geste:BE|mitarbeiter|mitarbeiter-vorschuss": {
+          "statut": "PASS",
+          "lu": {
+            "mark": "BE-VORSCH-MU55GHEV",
+            "betrag": 137,
+            "klasse": "kf-item orange",
+            "texte": "💶 Vorschuss 137,00 € BEANTRAGT Vorschuss-Grund BE-VORSCH-MU55GHEV",
+            "chips": [
+              {
+                "klasse": "kf-chip grau",
+                "texte": "137,00 €"
+              },
+              {
+                "klasse": "kf-chip orange",
+                "texte": "BEANTRAGT"
+              }
+            ]
+          },
+          "grund": "",
+          "be": [
+            "mitarbeiter-vorschuss"
+          ]
+        },
+        "geste:BE|mitarbeiter|mitarbeiter-checkin": {
+          "statut": "PASS",
+          "lu": {
+            "schicht": "Dienstag · VT2609-B01 Frankfurt",
+            "gemeldet": "🔴 Vor Ort gemeldet · 07.10.26 (+1568′)"
+          },
+          "grund": "",
+          "be": [
+            "mitarbeiter-checkin"
+          ]
+        },
+        "geste:BE|mitarbeiter|mitarbeiter-material-qr": {
+          "statut": "PASS",
+          "lu": {
+            "scanPorte": "button.ma-mat-scan rendu et arme",
+            "wegDerFiche": "?mat=vt2609-art-atws",
+            "artikel": "VT2609 ATWS-Set",
+            "baustelle": "VT2609-B01 Frankfurt",
+            "karte": "📦 VT2609 ATWS-Set Sonstiges 1 🚧 VT2609-B01 Frankfurt 🕒 seit 07.10.2026, 10:08 📦M-RTATWS Material-QR-Code Antippen zum Öffnen oder Zurückbringen ↩ Ins Lager zurückbringen",
+            "verlauf": "➡ VT2609 ATWS-Set mitgenommen · VT2609-B01 Frankfurt Zustand: einsatzbereit 1 07.10.2026, 10:08",
+            "essais": []
+          },
+          "grund": "",
+          "be": [
+            "mitarbeiter-material-qr"
+          ]
+        },
+        "geste:BE|mitarbeiter|mitarbeiter-material-zurueck": {
+          "statut": "BLOCKED",
+          "lu": {
+            "kopf": "📦 VT2609 ATWS-Set Sonstiges 1",
+            "baustelle": "VT2609-B01 Frankfurt",
+            "texte": "📦 VT2609 ATWS-Set Sonstiges 1 🚧 VT2609-B01 Frankfurt 🕒 seit 07.10.2026, 10:08 📦M-RTATWS Material-QR-Code Antippen zum Öffnen oder Zurückbringen ↩ Ins Lager zurückbringen",
+            "menge": "1",
+            "inPruefung": 0,
+            "retourOffen": true
+          },
+          "grund": "bouton « ↩ Zurückbringen » ferme : sans motif",
+          "be": [
+            "mitarbeiter-material-zurueck"
+          ]
+        },
+        "geste:BE|mitarbeiter|mitarbeiter-material-uebergabe": {
+          "statut": "BLOCKED",
+          "lu": {
+            "cartes": 0
+          },
+          "grund": "aucune remise en attente 30 s apres l ouverture de l onglet : la section « ÜBERGABE AM EINSATZORT BESTÄTIGEN » n est pas rendue (MaterialMaBereich.jsx l.191, `uebergaben` vide). Elle n existe que pour une ecriture du profil Material portant `uebergabeArt: \"depot\"` et `empfaengerId` = cet homme (material/logic.js l.1213) ; un lauf mono-compte ne peut pas la fabriquer. Precondition a poser par le pupitre sous le profil material, puis rejouer cette ancre",
+          "be": [
+            "mitarbeiter-material-uebergabe"
+          ]
+        },
+        "geste:BE|mitarbeiter|mitarbeiter-foto": {
+          "statut": "PASS",
+          "lu": {
+            "avant": {
+              "bild": false,
+              "initialen": true,
+              "aendernDa": true,
+              "entfernenDa": false
+            },
+            "bestaetigung": {
+              "bild": false,
+              "initialen": true,
+              "aendernDa": true,
+              "entfernenDa": false
+            },
+            "nachAendern": {
+              "bild": true,
+              "initialen": false,
+              "aendernDa": true,
+              "entfernenDa": true
+            },
+            "boite": "🗑 Profilfoto entfernen? × M01 Jonas Weber Das Bild wird endgültig gelöscht. Ein neues Foto kann jederzeit hochgeladen werden. Abbrechen Ja, entfernen",
+            "nachEntfernen": {
+              "bild": false,
+              "initialen": true,
+              "aendernDa": true,
+              "entfernenDa": false
+            }
+          },
+          "grund": "",
+          "be": [
+            "mitarbeiter-foto"
+          ]
+        },
+        "geste:BE|mitarbeiter|mitarbeiter-lohnabrechnung": {
+          "statut": "BLOCKED",
+          "lu": {
+            "kopf": "MEINE LOHNABRECHNUNGEN",
+            "leer": "Noch keine Lohnabrechnungen abgelegt — die Disposition stellt sie hier bereit.",
+            "zeilen": []
+          },
+          "grund": "aucun bulletin depose : la section dit « Noch keine Lohnabrechnungen abgelegt — die Disposition stellt sie hier bereit. ». Le geste « Herunterladen » n existe pas tant que la Lohnbuchhaltung n a pas depose de Lohnabrechnung pour cet homme (precondition a poser sous le profil lohn, puis rejouer cette ancre)",
+          "be": [
+            "mitarbeiter-lohnabrechnung"
+          ]
+        },
+        "geste:BE|mitarbeiter|mitarbeiter-meine-daten": {
+          "statut": "PASS",
+          "lu": {
+            "vorher": {
+              "start": "Bahnhofstrasse 1, 68159 Mannheim",
+              "tel": ""
+            },
+            "geschrieben": {
+              "start": "Bahnhofstrasse 1, 68159 Mannheim · BE",
+              "tel": "+49 1511 2609070"
+            },
+            "gesetzt": {
+              "start": "Bahnhofstrasse 1, 68159 Mannheim · BE",
+              "tel": "+49 151 126 090 70",
+              "start_ok": true,
+              "tel_ok": true
+            },
+            "wiederhergestellt": {
+              "start": "Bahnhofstrasse 1, 68159 Mannheim",
+              "tel": "",
+              "start_ok": true,
+              "tel_ok": true
+            },
+            "toasts": [
+              {
+                "typ": "ok",
+                "text": "Startpunkt aktualisiert — Stammdaten angepasst ✓"
+              },
+              {
+                "typ": "ok",
+                "text": "Telefon aktualisiert — Stammdaten angepasst ✓"
+              }
+            ],
+            "schreibungen": {
+              "ok": true,
+              "sekunden": 0,
+              "inFlight": 0
+            },
+            "ruhe_vor_dem_neuladen": {
+              "erster": {
+                "ok": true,
+                "sekunden": 0,
+                "inFlight": 0
+              },
+              "zweiter": {
+                "ok": true,
+                "sekunden": 0,
+                "inFlight": 0
+              },
+              "ok": true
+            },
+            "ruhe_vor_der_ruecknahme": {
+              "erster": {
+                "ok": true,
+                "sekunden": 0,
+                "inFlight": 0
+              },
+              "zweiter": {
+                "ok": true,
+                "sekunden": 0,
+                "inFlight": 0
+              },
+              "ok": true
+            },
+            "meine_angaben": "☰ MEINE DATEN Startpunkt/Adresse und Telefon kannst du selbst pflegen — die Änderung landet sofort in den Stammdaten der Disposition (auch Basis der Kraftstoff-Berechnung). Name M01 Jonas Weber Meine Angaben 🏖 Krank · 2026-10-02 🏖 Urlaub genehmigt · 2026-10-05 ⏱ 109.2 Stunden gesamt STARTPUNKT / A"
+          },
+          "grund": "",
+          "be": [
+            "mitarbeiter-meine-daten"
+          ]
+        },
+        "geste:BE|mitarbeiter|mitarbeiter-nachweise": {
+          "statut": "PASS",
+          "lu": {
+            "bezeichnung": "VT2609 BE Nachweis 2026-09-17T06:31:45",
+            "ablauf": "2027-12-31",
+            "klick": {
+              "ok": true,
+              "text": "Speichern",
+              "sichtbar": true,
+              "rechteck": {
+                "x": 1077,
+                "y": 428,
+                "b": 106,
+                "h": 45
+              }
+            },
+            "toasts": [
+              {
+                "typ": "ok",
+                "text": "Nachweis gespeichert"
+              }
+            ],
+            "zeile": "VT2609 BE Nachweis 2026-09-17T06:31:45 2027-12-31 ×",
+            "frueheres": [],
+            "zeilen": [
+              "VT2609 BE Nachweis 2026-09-17T06:31:45 2027-12-31 ×"
+            ],
+            "schreibungen": {
+              "ok": true,
+              "sekunden": 0,
+              "inFlight": 0
+            },
+            "ruhe": {
+              "erster": {
+                "ok": true,
+                "sekunden": 0,
+                "inFlight": 0
+              },
+              "zweiter": {
+                "ok": true,
+                "sekunden": 0,
+                "inFlight": 0
+              },
+              "ok": true
+            },
+            "wo": "le libellé porte l'horodatage de CE lauf : la ligne relue après rechargement ne peut venir d'aucun lauf précédent. Les lignes des laufs précédents restent au dossier (`frueheres`) — une recette ne supprime rien d'une Personalakte"
+          },
+          "grund": "",
+          "be": [
+            "mitarbeiter-nachweise"
+          ]
+        },
+        "geste:BE|mitarbeiter|mitarbeiter-sprache-notfall": {
+          "statut": "PASS",
+          "lu": {
+            "vorher": {
+              "sprache": "de",
+              "titel": "SPRACHE, GEBURTSTAG & NOTFALLKONTAKT",
+              "geburtstag": "",
+              "notfall_name": "",
+              "notfall_tel": ""
+            },
+            "sprache_gesetzt": {
+              "ok": true,
+              "vorher": "de",
+              "gesetzt": "fr"
+            },
+            "gesetzt": {
+              "sprache": "fr",
+              "sprache_ok": true,
+              "titel_vorher": "SPRACHE, GEBURTSTAG & NOTFALLKONTAKT",
+              "titel_nachher": "LANGUE, ANNIVERSAIRE & CONTACT D'URGENCE",
+              "titel_hat_gewechselt": true,
+              "geburtstag": "1990-05-14",
+              "geburtstag_ok": true,
+              "notfall_name": "VT2609 BE Notfallkontakt",
+              "notfall_name_ok": true,
+              "notfall_tel": "4915112609071",
+              "notfall_tel_ok": true
+            },
+            "wiederhergestellt": {
+              "sprache": "de",
+              "sprache_ok": true,
+              "titel": "SPRACHE, GEBURTSTAG & NOTFALLKONTAKT",
+              "geburtstag": "",
+              "geburtstag_ok": true,
+              "notfall_name": "",
+              "notfall_name_ok": true,
+              "notfall_tel": "",
+              "notfall_tel_ok": true
+            },
+            "toasts": [
+              {
+                "typ": "ok",
+                "text": "Geburtstag gespeichert — wir denken an dich!"
+              },
+              {
+                "typ": "ok",
+                "text": "Notfallkontakt gespeichert"
+              },
+              {
+                "typ": "ok",
+                "text": "Sprache gespeichert"
+              }
+            ],
+            "schreibungen": {
+              "ok": true,
+              "sekunden": 0,
+              "inFlight": 0
+            },
+            "ruhe_vor_dem_neuladen": {
+              "erster": {
+                "ok": true,
+                "sekunden": 0,
+                "inFlight": 0
+              },
+              "zweiter": {
+                "ok": true,
+                "sekunden": 0,
+                "inFlight": 0
+              },
+              "ok": true
+            },
+            "ruhe_vor_der_ruecknahme": {
+              "erster": {
+                "ok": true,
+                "sekunden": 2.1,
+                "inFlight": 0
+              },
+              "zweiter": {
+                "ok": true,
+                "sekunden": 1.9,
+                "inFlight": 0
+              },
+              "ok": true
+            },
+            "hinweis_notfallkontakt": "Den Notfallkontakt sehen nur Geschäftsführung, Einsatzleitung und Administrator — für den Ernstfall."
+          },
+          "grund": "",
+          "be": [
+            "mitarbeiter-sprache-notfall"
+          ]
+        },
+        "geste:BE|mitarbeiter|mitarbeiter-verfuegbarkeit": {
+          "statut": "PASS",
+          "lu": {
+            "tuile": "MI 14.10. ✓",
+            "anfang": "frei",
+            "zyklus": [
+              {
+                "tuile": "MI 14.10. ✓",
+                "von": "frei",
+                "geklickt": "MI 14.10. ✓",
+                "soll": "plus",
+                "ist": "plus",
+                "sichtbar": false
+              },
+              {
+                "tuile": "MI 14.10. ✓",
+                "von": "plus",
+                "geklickt": "MI 14.10. ✚",
+                "soll": "nein",
+                "ist": "nein",
+                "sichtbar": true
+              },
+              {
+                "tuile": "MI 14.10. ✓",
+                "von": "nein",
+                "geklickt": "MI 14.10. ✕",
+                "soll": "frei",
+                "ist": "frei",
+                "sichtbar": true
+              }
+            ],
+            "nach_dem_neuladen": "plus",
+            "erwartet_nach_dem_neuladen": "plus",
+            "wiederhergestellt": "frei",
+            "hinweis": [
+              "✓ frei · ✚ möchte gern zusätzlich arbeiten · ✕ nicht verfügbar. Kein Ersatz für einen Urlaubsantrag!"
+            ],
+            "schreibungen": {
+              "ok": true,
+              "sekunden": 0,
+              "inFlight": 0
+            }
+          },
+          "grund": "",
+          "be": [
+            "mitarbeiter-verfuegbarkeit"
+          ]
+        },
+        "geste:BE|mitarbeiter|mitarbeiter-push": {
+          "statut": "BLOCKED",
+          "lu": {
+            "zustand": "ni chip actif ni bouton d'activation",
+            "entschieden": true,
+            "chips": [],
+            "knoepfe": [],
+            "hinweis": "Push ist auf diesem Server noch nicht eingerichtet — kommt mit dem neuen Server.",
+            "text": "🔔 BENACHRICHTIGUNGEN Push aufs Handy — Schicht-Zuweisungen, Änderungen und Erinnerungen, auch bei geschlossener App. Push ist auf diesem Server noch nicht eingerichtet — kommt mit dem neuen Server."
+          },
+          "grund": "PushOptIn a tranché et rend un message d'état, pas un geste : « Push ist auf diesem Server noch nicht eingerichtet — kommt mit dem neuen Server. ». C'est un des états verweigert / unsupported / kein_schluessel / kein_sw (push.js#getPushStatus) : le navigateur du lauf ou le serveur du staging ne permet pas l'abonnement, et l'application le dit correctement. Pour jouer l'acte il faut un navigateur dont la permission Notification est accordée ET une clé VITE_VAPID_PUBLIC_KEY servie par le staging",
+          "be": [
+            "mitarbeiter-push"
+          ]
+        },
+        "geste:BE|mitarbeiter|mitarbeiter-passwort": {
+          "statut": "BLOCKED",
+          "lu": {
+            "felder_vorher": [
+              "password",
+              "password"
+            ],
+            "felder_sichtbar": [
+              "text",
+              "text"
+            ],
+            "felder_wieder": [
+              "password",
+              "password"
+            ],
+            "auge": {
+              "ok": true,
+              "text": "👁 Passwort anzeigen",
+              "sichtbar": false,
+              "rechteck": {
+                "x": 97,
+                "y": 998,
+                "b": 128,
+                "h": 16
+              }
+            },
+            "auge_zurueck": {
+              "ok": true,
+              "text": "🙈 verbergen",
+              "sichtbar": true,
+              "rechteck": {
+                "x": 97,
+                "y": 442,
+                "b": 81,
+                "h": 16
+              }
+            },
+            "zwei_passwortfelder": true,
+            "speichern_knopf": {
+              "text": "Passwort speichern",
+              "picto": "P",
+              "klasse": "btn-prim",
+              "aus": false
+            },
+            "hinweis": "Mindestens 6 Zeichen. Ändert dein Login-Passwort.",
+            "gespielt": [
+              "la section est atteinte et lue",
+              "le bouton 👁/🙈 bascule les deux champs password ↔ text et les ramène"
+            ],
+            "nicht_gespielt": [
+              "la frappe d'un mot de passe",
+              "les deux gardes (6 caractères, saisies identiques)",
+              "supabase.auth.updateUser"
+            ]
+          },
+          "grund": "geste non jouable par une recette : REZEPTE §1.3 (« aucun mot de passe n'est jamais tapé, lu ni écrit par une recette ») et §4.3. `savePassword()` change le mot de passe du compte mNN de la campagne, dont les profils Chrome portent la session : le jouer casserait toute reconnexion ultérieure. La section, ses deux champs `type=password`, son bouton 👁 (basculé et remis, effet relu) et son bouton « Passwort speichern » sont relevés dans `lu`. À jouer à la main par le pupitre, sur un compte jetable",
+          "be": [
+            "mitarbeiter-passwort"
+          ]
+        },
+        "geste:BE|mitarbeiter|mitarbeiter-fahrzeug": {
+          "statut": "PASS",
+          "lu": {
+            "fahrzeug_zugeordnet": true,
+            "karte": "🚗 MEIN FAHRZEUG Übernahme und Rückgabe finden im Betrieb statt — Protokoll in der App, Unterschrift auf dem Telefon. Ist der Fuhrpark-Manager nicht da: QR-Code am Fahrzeug scannen. 🚗 DA-VT 2605 · Transporter Darmstadt BEI MIR 📝 Rückgabe / Protokoll ⚠ Panne ",
+            "knoepfe": [
+              "📝 Rückgabe / Protokoll",
+              "⚠ Panne melden",
+              "🙋 Fahrzeug anfragen"
+            ],
+            "anfrage_boite": {
+              "grundfeld": true,
+              "select": true,
+              "optionen": 9,
+              "prim_aus": true,
+              "prim_titel": "Bitte das Pflichtfeld ausfüllen"
+            },
+            "anfrage_senden": {
+              "ok": true
+            },
+            "anfrage_toasts": [
+              {
+                "typ": "ok",
+                "text": "✓ Fahrzeug-Anfrage gesendet — der Fuhrpark meldet sich"
+              }
+            ],
+            "anfrage_modale_geschlossen": true,
+            "panne_frage": {
+              "titel": "? Panne melden ×",
+              "feld": true,
+              "prim": true
+            },
+            "panne_box": {
+              "ok": true,
+              "feld": true,
+              "valide": true
+            },
+            "panne_toasts": [
+              {
+                "typ": "ok",
+                "text": "✓ Panne gemeldet — der Fuhrpark wurde benachrichtigt"
+              }
+            ],
+            "protokoll_sheet": {
+              "kopf": "🚗 DA-VT 2605 · Transporter Darmstadt ×",
+              "segmente": [
+                {
+                  "text": "➡ Übernahme",
+                  "an": true
+                },
+                {
+                  "text": "↩ Rückgabe",
+                  "an": false
+                }
+              ],
+              "felder": [
+                {
+                  "typ": "number",
+                  "wert": ""
+                },
+                {
+                  "typ": "select-one",
+                  "wert": "voll"
+                },
+                {
+                  "typ": "textarea",
+                  "wert": ""
+                },
+                {
+                  "typ": "textarea",
+                  "wert": ""
+                },
+                {
+                  "typ": "textarea",
+                  "wert": ""
+                },
+                {
+                  "typ": "checkbox",
+                  "wert": "on"
+                },
+                {
+                  "typ": "checkbox",
+                  "wert": "on"
+                }
+              ],
+              "unterschrift": true,
+              "sperren": [
+                "🪪 Führerschein: gültig"
+              ],
+              "bindend": {
+                "text": "✓ Übernahme verbindlich unterschreiben",
+                "aus": false,
+                "titel": ""
+              }
+            },
+            "protokoll_nicht_unterschrieben": "acte SIGNÉ au doigt qui engage le salarié sur les dégâts et les amendes (FahrzeugProtokollSheet.jsx l.163-165) ; une Rückgabe sort le véhicule de la circulation (l.54-56). Une recette ne signe pas au nom d'un homme : la fiche est ouverte, lue et refermée",
+            "protokoll_geschlossen": true,
+            "gespielt": [
+              "🙋 Fahrzeug anfragen (toast ✓ et modale refermée par la porte)",
+              "⚠ Panne melden (toast ✓ relu)",
+              "📝 Rückgabe / Protokoll (fiche ouverte et relue : deux segments ➡/↩, compteur, pavé de signature, bouton contraignant ; NON signée)"
+            ],
+            "nicht_gespielt": [
+              "📝 Rückgabe / Protokoll : la signature et l'enregistrement du protocole ne sont pas posés (voir `protokoll_nicht_unterschrieben`)"
+            ]
+          },
+          "grund": "",
+          "be": [
+            "mitarbeiter-fahrzeug"
+          ]
+        },
+        "geste:BE|mitarbeiter|mitarbeiter-unterkunft": {
+          "statut": "PASS",
+          "lu": {
+            "unterkunft_zugeordnet": true,
+            "karte": "🏠 MEINE UNTERKUNFT Wo du untergebracht bist — Zeitraum und Kontakt. Fragen zur Unterkunft: an die Verwaltung. 🏠 BE-UK belegung 2026-10-07 #1 AKTUELL 📍 Bettenhaus 1, 67655 Kaiserslautern 📆 2026-10-07 → 2026-10-31 ☎ 0631 222222 ⚠ Problem melden",
+            "klick": {
+              "ok": true,
+              "text": "⚠ Problem melden",
+              "sichtbar": true,
+              "rechteck": {
+                "x": 115,
+                "y": 691,
+                "b": 136,
+                "h": 36
+              }
+            },
+            "frage": {
+              "titel": "? Problem in der Unterkunft melden ×",
+              "feld": true,
+              "prim": true
+            },
+            "motif_validiert": {
+              "ok": true,
+              "feld": true,
+              "valide": true
+            },
+            "toasts": [
+              {
+                "typ": "ok",
+                "text": "✓ Gemeldet — informiert: Unterkunft, Verwaltung, Einsatzleitung"
+              }
+            ],
+            "frage_geschlossen": true,
+            "empfaenger_aus_dem_toast": "✓ Gemeldet — informiert: Unterkunft, Verwaltung, Einsatzleitung",
+            "wo": "le Mitarbeiter n'a par doctrine (§10) aucun écran qui relise un problème signalé : le toast qui NOMME les destinataires est la seule relecture que l'app lui offre"
+          },
+          "grund": "",
+          "be": [
+            "mitarbeiter-unterkunft"
+          ]
+        },
+        "geste:BE|mitarbeiter|mitarbeiter-fahrgemeinschaft": {
+          "statut": "PASS",
+          "lu": {
+            "karten": [
+              {
+                "titel": "🚗 VT2609-B05 Darmstadt · 2026-10-07",
+                "chip": {
+                  "klasse": "kf-chip blau",
+                  "text": "DU FÄHRST"
+                },
+                "pictos": [
+                  "↩",
+                  "⚠"
+                ]
+              }
+            ],
+            "gewaehlt": "🚗 VT2609-B05 Darmstadt · 2026-10-07",
+            "pictos_vorher": [
+              "↩",
+              "⚠"
+            ],
+            "paar": [
+              {
+                "picto": "↩",
+                "klick": {
+                  "ok": true,
+                  "text": "↩ Doch nicht mitfahren"
+                },
+                "toasts": [],
+                "dauer_s": 0,
+                "neu_geladen": false,
+                "pictos_nachher": [
+                  "✓",
+                  "⚠"
+                ],
+                "chip_nachher": {
+                  "klasse": "kf-chip blau",
+                  "text": "DU FÄHRST"
+                }
+              },
+              {
+                "picto": "✓",
+                "klick": {
+                  "ok": true,
+                  "text": "✓ Ich komme"
+                },
+                "toasts": [
+                  {
+                    "typ": "ok",
+                    "text": "✓ Zusage zurückgezogen — der Fahrer ist informiert."
+                  }
+                ],
+                "dauer_s": 16,
+                "neu_geladen": false,
+                "pictos_nachher": [
+                  "↩",
+                  "⚠"
+                ],
+                "chip_nachher": {
+                  "klasse": "kf-chip blau",
+                  "text": "DU FÄHRST"
+                }
+              }
+            ],
+            "paar_heimkehr": {
+              "pictos_vorher": [
+                "↩",
+                "⚠"
+              ],
+              "pictos_jetzt": [
+                "↩",
+                "⚠"
+              ],
+              "nachgespielt": null,
+              "zurueck": true
+            },
+            "problem_toasts": [
+              {
+                "typ": "ok",
+                "text": "✓ Gemeldet — informiert: Fahrgemeinschaft, Einsatzleitung"
+              }
+            ],
+            "absage_kandidaten": [],
+            "gespielt": [
+              "↩ Doch nicht mitfahren (le ↩ a cédé la place au ✓)",
+              "✓ Ich komme (le ✓ a cédé la place au ↩)",
+              "⚠ Problem melden (toast ✓ nommant les destinataires)"
+            ],
+            "nicht_gespielt": [
+              "✗ Kann nicht mitfahren : aucune carte ne porte ce bouton ; il n'existe que pour un PASSAGER (App.jsx l.13847, `!binFahrer`), et ce salarié est conducteur sur toutes ses cartes"
+            ]
+          },
+          "grund": "",
+          "be": [
+            "mitarbeiter-fahrgemeinschaft"
+          ]
+        },
+        "geste:BE|mitarbeiter|mitarbeiter-cloche": {
+          "statut": "BLOCKED",
+          "lu": {
+            "badge": "42",
+            "anzahl": 14,
+            "leer": false,
+            "items": [
+              {
+                "titel": "Schicht erfasst",
+                "erledigt": true,
+                "vergangen": false,
+                "bestaetigen": false,
+                "ablehnen": false,
+                "grundfeld": false
+              },
+              {
+                "titel": "AU-Bescheinigung fehlt noch",
+                "erledigt": true,
+                "vergangen": false,
+                "bestaetigen": false,
+                "ablehnen": false,
+                "grundfeld": false
+              },
+              {
+                "titel": "Vorschuss vom Lohn abgezogen",
+                "erledigt": true,
+                "vergangen": false,
+                "bestaetigen": false,
+                "ablehnen": false,
+                "grundfeld": false
+              },
+              {
+                "titel": "Schicht erfasst",
+                "erledigt": true,
+                "vergangen": false,
+                "bestaetigen": false,
+                "ablehnen": false,
+                "grundfeld": false
+              },
+              {
+                "titel": "Schicht erfasst",
+                "erledigt": true,
+                "vergangen": false,
+                "bestaetigen": false,
+                "ablehnen": false,
+                "grundfeld": false
+              },
+              {
+                "titel": "Schicht erfasst",
+                "erledigt": true,
+                "vergangen": false,
+                "bestaetigen": false,
+                "ablehnen": false,
+                "grundfeld": false
+              },
+              {
+                "titel": "Schicht erfasst",
+                "erledigt": true,
+                "vergangen": false,
+                "bestaetigen": false,
+                "ablehnen": false,
+                "grundfeld": false
+              },
+              {
+                "titel": "Schicht erfasst",
+                "erledigt": true,
+                "vergangen": false,
+                "bestaetigen": false,
+                "ablehnen": false,
+                "grundfeld": false
+              },
+              {
+                "titel": "Schicht erfasst",
+                "erledigt": true,
+                "vergangen": false,
+                "bestaetigen": false,
+                "ablehnen": false,
+                "grundfeld": false
+              },
+              {
+                "titel": "Schicht erfasst",
+                "erledigt": true,
+                "vergangen": false,
+                "bestaetigen": false,
+                "ablehnen": false,
+                "grundfeld": false
+              },
+              {
+                "titel": "Schicht erfasst",
+                "erledigt": true,
+                "vergangen": false,
+                "bestaetigen": false,
+                "ablehnen": false,
+                "grundfeld": false
+              },
+              {
+                "titel": "Schicht erfasst",
+                "erledigt": true,
+                "vergangen": false,
+                "bestaetigen": false,
+                "ablehnen": false,
+                "grundfeld": false
+              },
+              {
+                "titel": "Schicht erfasst",
+                "erledigt": true,
+                "vergangen": false,
+                "bestaetigen": false,
+                "ablehnen": false,
+                "grundfeld": false
+              },
+              {
+                "titel": "Vorschuss-Antrag genehmigt",
+                "erledigt": true,
+                "vergangen": false,
+                "bestaetigen": false,
+                "ablehnen": false,
+                "grundfeld": false
+              }
+            ]
+          },
+          "grund": "aucune notification de Schicht ne porte encore le couple ✓/✕ au 07.10 10:00 (ni ouverte, ni déjà lue). La cloche compte 14 notification(s), dont 0 explicitement marquée(s) « Schicht liegt in der Vergangenheit » et 0 portant un simple accusé (« Zur Kenntnis », sans ✕ ni champ de motif) : logic.js#aktionenFuer retire les gestes bestaetigen/ablehnen dès que le jour de la Schicht est révolu (schichtVergangen). Pour jouer l'acte il faut une Schicht planifiée le 07.10 ou après, ENCORE non confirmée, notifiée à ce salarié. Aucun clic n'a été posé : accuser une notification générique aurait écrit un accusé de lecture et l'aurait appelé « Schicht bestätigt »",
+          "be": [
+            "mitarbeiter-cloche"
+          ]
+        },
+        "geste:BE|mitarbeiter|mitarbeiter-connexion": {
+          "statut": "PASS",
+          "lu": {
+            "anmeldung_ohne_passwort": "aucune recette ne tape de mot de passe (REZEPTE §1.3) : la session vivante du profil Chrome du joueur tient lieu de connexion réussie",
+            "tor": {
+              "erreichbar": true,
+              "wartete_s": 0.1,
+              "sprachen": [
+                "de",
+                "fr",
+                "en",
+                "tr",
+                "pl",
+                "ro"
+              ],
+              "sprachNamen": [
+                "Deutsch",
+                "Français",
+                "English",
+                "Türkçe",
+                "Polski",
+                "Română"
+              ],
+              "sprache": "de",
+              "reiter": [
+                "Mitarbeiter",
+                "Disposition"
+              ],
+              "email": true,
+              "passwort": true,
+              "senden": "Anmelden",
+              "titel": "Josan Cockpit",
+              "begruessung": "Willkommen zurück.",
+              "recht": [
+                "/impressum",
+                "/datenschutz",
+                "/impressum",
+                "/datenschutz"
+              ]
+            },
+            "sprachwechsel": {
+              "von": "de",
+              "nach_gewollt": "fr",
+              "gesetzt": true,
+              "gelesen": "fr",
+              "begruessung_vorher": "Willkommen zurück.",
+              "begruessung_nachher": "Bienvenue.",
+              "uebersetzung_da": true
+            },
+            "routage": {
+              "tabbar": 6,
+              "aktiv": 0,
+              "tabTexte": [
+                "Plan",
+                "Stunden",
+                "Chat",
+                "Material 2",
+                "Anträge",
+                "Profil"
+              ],
+              "seitenleiste": false,
+              "passwortfeld": false,
+              "kopfzeile": true,
+              "maName": "M01 Jonas Weber",
+              "profilwahl": false,
+              "text": "M01 Jonas Weber Josan-Bahnbetrieb 🇩🇪 DE 🇫🇷 FR 🇬🇧 EN 🇹🇷 TR 🇵🇱 PL 🇷🇴 RO 🔎 🌙 100 % Wie im Haus Standard System Gut lesbar Serif Schmal Feste Breite Technisch Geometrisch Elegant Klassisch B"
+            }
+          },
+          "grund": "",
+          "be": [
+            "mitarbeiter-connexion"
+          ]
+        },
+        "geste:BE|mitarbeiter|mitarbeiter-erstlogin": {
+          "statut": "BLOCKED",
+          "lu": {
+            "assistent": {
+              "da": false,
+              "modale": 0
+            },
+            "haus": {
+              "tabbar": 6,
+              "aktiv": 0,
+              "tabTexte": [
+                "Plan",
+                "Stunden",
+                "Chat",
+                "Material",
+                "Anträge",
+                "Profil"
+              ],
+              "seitenleiste": false,
+              "passwortfeld": false,
+              "kopfzeile": true,
+              "maName": "M01 Jonas Weber",
+              "profilwahl": false,
+              "text": "Wieder online 1 Änderung wartet — nichts geht verloren, sie werden automatisch gesendet. M Guten Morgen, M01 👋 M01 Jonas Weber Josan-Bahnbetrieb 🇩🇪 DE 🇫🇷 FR 🇬🇧 EN 🇹🇷 TR 🇵🇱 PL 🇷🇴 RO 🔎 🌙 "
+            }
+          },
+          "grund": "l'assistant de bienvenue n'est pas monté : il ne s'ouvre que pour une fiche dont `setupOk` est absent (App.jsx l.13645, `me && !me.setupOk && !nurLesen`), et le semis de la campagne pose setupOk:true sur les quinze fiches (src/modules/einsatzsteuerung/saat.js l.140). Aucune porte de l'écran du Mitarbeiter ne remet setupOk à zéro ; le seul chemin de l'application est la bascule de démonstration « Neuer Mitarbeiter », réservée au Master/Chefin (App.jsx l.623-625). Pour le pupitre : jouable sous le profil Chrome master ou chefin en mode démo, ou sous un compte mitarbeiter dont la fiche vient d'être créée par la Verwaltung.",
+          "be": [
+            "mitarbeiter-erstlogin"
+          ]
+        },
+        "geste:BE|mitarbeiter|mitarbeiter-sans-fiche": {
+          "statut": "BLOCKED",
+          "lu": {
+            "ecran": {
+              "tabbar": 6,
+              "seitenleiste": false,
+              "passwortfeld": false,
+              "linkknoepfe": [
+                "hochladen",
+                "digital erfasst ✓",
+                "entfernen",
+                "Zeiten erfassen"
+              ],
+              "knoepfe": 37,
+              "email": null,
+              "wortlaut": false,
+              "text": "Wieder online 1 Änderung wartet — nichts geht verloren, sie werden automatisch gesendet. M Guten Morgen, M01 👋 M01 Jonas Weber Josan-Bahnbetrieb 🇩🇪 DE 🇫🇷 FR 🇬🇧 EN 🇹🇷 TR 🇵🇱 PL 🇷🇴 RO 🔎 🌙 100 % Wie im Haus Standard System Gut lesbar Serif Schmal Fe"
+            }
+          },
+          "grund": "le compte du joueur EST relié à une fiche Stammdaten : l'app rend son tabbar de Mitarbeiter, jamais l'écran « Kein Mitarbeiter-Datensatz ». Cet écran demande un compte `profiles.role = \"mitarbeiter\"` dont `mitarbeiter_id` ne correspond à aucune fiche (App.jsx l.1797, maStartZiel → « keine_akte ») et il n'existe aucune porte d'écran, côté Mitarbeiter, pour détacher sa propre fiche. Pour le pupitre : jouable sous un compte de test créé par la Verwaltung avec le rôle mitarbeiter et aucune fiche rattachée.",
+          "be": [
+            "mitarbeiter-sans-fiche"
+          ]
+        },
+        "geste:BE|mitarbeiter|mitarbeiter-hors-ligne": {
+          "statut": "PASS",
+          "lu": {
+            "echte_trennung": false,
+            "wie": "événement « offline » de la fenêtre émis dans la page — le seul déclencheur du composant (OfflineLeiste.jsx l.130-134). Un vrai page.setOfflineMode remplirait la console d'erreurs réseau qu'aucune déclaration du lauf BE n'attend, et rougirait la sonde entière (schirm.mjs l.1181).",
+            "vorher": {
+              "da": false
+            },
+            "vorher_online": true,
+            "offline": {
+              "da": true,
+              "text": "Kein Netz Deine Eingaben werden gespeichert und später gesendet. Du siehst zuletzt geladene Daten.",
+              "punkt": true,
+              "zuletzt_geladen": true,
+              "wartend": false,
+              "fremd": 0,
+              "knopf": false,
+              "zahlen": [],
+              "wartete_s": 0.1
+            },
+            "online_wieder": {
+              "bandeau_weg": true,
+              "wartete_s": 0
+            },
+            "nicht_geprueft": [
+              "le garage d'une écriture hors ligne (storage.js ausstandMerken) et son rejeu automatique au retour (ausstandSenden, 10 s)",
+              "le refus DÉFINITIF (401/403) qui attend un OK explicite au bandeau (ausstandBestaetigen)",
+              "la file garée au nom d'un AUTRE compte sur le même appareil (S86, .off-fremd)",
+              "le refus franc d'un fichier binaire hors ligne (n°416)"
+            ]
+          },
+          "grund": "",
+          "be": [
+            "mitarbeiter-hors-ligne"
+          ]
+        },
+        "geste:BE|mitarbeiter|mitarbeiter-neue-version": {
+          "statut": "BLOCKED",
+          "lu": {
+            "session": "app du Mitarbeiter montée",
+            "gelesen": {
+              "bandwoerter": [],
+              "versionsknoten": 0,
+              "serviceworker": {
+                "kontrolliert": true,
+                "registriert": true,
+                "aktiv": true,
+                "wartend": false,
+                "installiert": false
+              },
+              "hakenImFenster": []
+            }
+          },
+          "grund": "aucun bandeau de mise à jour n'existe dans l'application : le composant NeueVersionBanner a été retiré le 06.09.2026 (« l'application doit pouvoir s'actualiser sans demander l'avis d'un utilisateur »), la nouvelle version est prise sans geste (public/sw.js skipWaiting + clients.claim, main.jsx l.127-136 : interrogation au chargement, toutes les 60 s et au retour au premier plan), et un banc du dépôt exige que le fichier reste absent (src/__tests__/vt10f/g8/vt10f-client-update-und-kein-jetzt-senden.test.js l.49). La fiche du document (05.09.2026) décrit donc un écran d'avant cette décision ; il n'y a pas de geste à jouer, et rien à corriger dans l'application.",
+          "be": [
+            "mitarbeiter-neue-version"
+          ]
+        }
+      },
+      "console_erreurs": [
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
+        "Connecting to 'blob:https://josan-app-staging.josan-cockpit.workers.dev/8eccdc48-ae24-4e8a-a671-12eee2d865d4' violates the following Content Security Policy directive: \"connect-src 'self' https://*.su @ pptr:;page.evaluate%20(file%3A%2F%2F%2FC%3A%2FUsers%2Fwilfr%2Fjosan-app%2Fscripts%2Fv10%2Fschirm%2Fkontext-ueberleben.mjs%3A52%3A26)",
+        "Fetch API cannot load blob:https://josan-app-staging.josan-cockpit.workers.dev/8eccdc48-ae24-4e8a-a671-12eee2d865d4. Refused to connect because it violates the document's Content Security Policy. @ pptr:;page.evaluate%20(file%3A%2F%2F%2FC%3A%2FUsers%2Fwilfr%2Fjosan-app%2Fscripts%2Fv10%2Fschirm%2Fkontext-ueberleben.mjs%3A52%3A26)",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen"
+      ],
+      "ladungen": 16,
+      "console_absorbiert": [
+        {
+          "zeile": "[realtime] anschlaege : Kanal abgewiesen (CHANNEL_ERROR) — Echtzeit tot, Daten laufen nur noch über das 15-s-Netz Unauthorized: You do not have permissions to read from this Channel topic: anschlaege @ https://josan-app-staging.josan-cockpit.workers.dev/assets/index-DXqcCyOF.js",
+          "warum": "n°342 (CLOSED) : le canal temps réel `app_state_rt` — souscrit une seule fois pour TOUTE l'app, par src/supabase.js — journalise son refus au niveau error PAR DÉCISION, pour qu'un canal mort cesse de ressembler à un canal vivant. Le filet des 15 s a été mesuré à l'écran en production (RETEST P2, 26.08) : les données passent, rien n'est perdu. La ligne n'accuse donc jamais le code de la sonde qu'elle traverse ; elle reste comptée au rapport, et un canal qui refuse sans arrêt franchit ce plafond et rougit."
+        },
+        {
+          "zeile": "[realtime] chat:b_05-10-11-10-26_b12 : Kanal abgewiesen (CHANNEL_ERROR) — Echtzeit tot, Daten laufen nur noch über das 15-s-Netz Unauthorized: You do not have permissions to read from this Channel top @ https://josan-app-staging.josan-cockpit.workers.dev/assets/index-DXqcCyOF.js",
+          "warum": "n°342 (CLOSED) : le canal temps réel `app_state_rt` — souscrit une seule fois pour TOUTE l'app, par src/supabase.js — journalise son refus au niveau error PAR DÉCISION, pour qu'un canal mort cesse de ressembler à un canal vivant. Le filet des 15 s a été mesuré à l'écran en production (RETEST P2, 26.08) : les données passent, rien n'est perdu. La ligne n'accuse donc jamais le code de la sonde qu'elle traverse ; elle reste comptée au rapport, et un canal qui refuse sans arrêt franchit ce plafond et rougit."
+        }
+      ]
+    }
+  ],
+  "verdict": "ROUGE",
+  "kamera": null,
+  "sitzung": "VIVANTE",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m01",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la coquille du Mitarbeiter est rendue (.maapp / nav.tabbar) : l'app ne se rend pas sans session",
+    "zustand": "angemeldet_ma",
+    "sekunden": 4,
+    "gesehen": {
+      "seitenleiste": false,
+      "maApp": true,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "M · Guten Morgen, M01 👋 · M01 Jonas Weber"
+    },
+    "profilwahlDurchschritten": false,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
+    "echeance": "2026-09-17T07:21:44.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_couloir",
+    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
+    "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m01\\JOSAN-COULOIR.json absent)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": false,
+    "durchschritten": false,
+    "durch_die_garde": false
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 17,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 16,
+    "hochrechnung_je_tag": 136,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

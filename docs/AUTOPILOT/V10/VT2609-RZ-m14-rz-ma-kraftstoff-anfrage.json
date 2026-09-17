@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-11T09:43:12.812Z",
+  "joue_le": "2026-09-12T15:13:45.593Z",
   "rapport": "VT2609-RZ-m14-rz-ma-kraftstoff-anfrage.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m14 --filtre rz-ma-kraftstoff-anfrage",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -21,6 +21,14 @@
         }
       ],
       "mesures": {
+        "build_beim_start": {
+          "serviert": "BrHHtdne",
+          "seite": "BrHHtdne",
+          "nachgeladen": 0
+        },
+        "geste:2026-09-26|einsatzleiter|16:etape1_liste": {
+          "kfs_schicht_da": true
+        },
         "geste:2026-09-26|einsatzleiter|16:schicht_etat": {
           "trouve": true,
           "duJour": true,
@@ -39,7 +47,10 @@
           "sperre": null,
           "choisi": "N-VT 2606 · Sprinter Nürnberg 10,5 l/100 km · ⭐ Dir zugeordnet ✓"
         },
-        "geste:2026-09-26|einsatzleiter|16:recap": "M14 Stefan Huber Josan-Bahnbetrieb 🇩🇪 DE 🇫🇷 FR 🇬🇧 EN 🇹🇷 TR 🇵🇱 PL 🇷🇴 RO 🔎 🌙 9 MS Plan Stunden Chat Material 1 Anträge Profil ‹ Zurück zu den Anträgen ⛽ Meine Anfragen + Neue Anfrage ✓ SCHICHT ✓ START ✓ UMWEGE ✓ FAHRZEUG 5 SENDEN Alles prüfen & senden 🛠 SCHICHT VT2609-B06 Nürnberg · Samstag 26.09.26 · 06:00-17:45 ● Bahnhofstraße 1, 90443 Nürnberg ◉ Bahnhofstraße 1, 90443 Nürnberg ↩ … und zurück 🚗 FAHRZEUG Bus · N-VT 2606 · 10,5 l/100 km 📏 KM ≈ 0 km GESCHÄTZTER BETRAG 0,00 € 💡 Vorschlag — wird von der Disposition geprüft 📎 Dokument anhängen (optional) ⛽ Anfrage senden ‹ Zurück ",
+        "geste:2026-09-26|einsatzleiter|16:recap": "M14 Stefan Huber Josan-Bahnbetrieb 🇩🇪 DE 🇫🇷 FR 🇬🇧 EN 🇹🇷 TR 🇵🇱 PL 🇷🇴 RO 🔎 🌙 11 MS Plan Stunden Chat Material 1 Anträge Profil ‹ Zurück zu den Anträgen ⛽ Meine Anfragen + Neue Anfrage ✓ SCHICHT ✓ START ✓ UMWEGE ✓ FAHRZEUG 5 SENDEN Alles prüfen & senden 🛠 SCHICHT VT2609-B06 Nürnberg · Samstag 26.09.26 · 06:00-17:45 ● Bahnhofstraße 1, 90443 Nürnberg ◉ Bahnhofstraße 1, 90443 Nürnberg ↩ … und zurück 🚗 FAHRZEUG Bus · N-VT 2606 · 10,5 l/100 km 📏 KM ≈ 0 km GESCHÄTZTER BETRAG 0,00 € 💡 Vorschlag — wird von der Disposition geprüft 📎 Dokument anhängen (optional) ⛽ Anfrage senden ‹ Zurück",
+        "geste:2026-09-26|einsatzleiter|16:meine_anfragen_da": {
+          "carte_du_chantier": true
+        },
         "geste:2026-09-26|einsatzleiter|16:meine_anfragen": {
           "trouve": true,
           "texte": "🛠 VT2609-B06 Nürnberg EINGEREICHT 06:00 Samstag 26.09.26 · 06:00-17:45 ● Bahnhofstraße 1, 90443 Nürnberg ◉ Bahnhofstraße 1, 90443 Nürnberg ≈ 0 km ⇄ Vorschlag: 0,00 €",
@@ -65,7 +76,7 @@
         }
       },
       "console_erreurs": [],
-      "ladungen": 1
+      "ladungen": 2
     }
   ],
   "verdict": "VERT",
@@ -77,7 +88,7 @@
     "lebt": true,
     "grund": "la coquille du Mitarbeiter est rendue (.maapp / nav.tabbar) : l'app ne se rend pas sans session",
     "zustand": "angemeldet_ma",
-    "sekunden": 3.7,
+    "sekunden": 1,
     "gesehen": {
       "seitenleiste": false,
       "maApp": true,
@@ -98,7 +109,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-11T09:55:18.000Z",
+    "echeance": "2026-09-12T16:08:39.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"
@@ -117,12 +128,12 @@
   },
   "takt_couloir_a_min": 180,
   "ladungen": {
-    "app": 2,
+    "app": 3,
     "garde": 1,
     "fremd": 0,
     "sondes_die_luden": 1,
-    "je_sonde": 1,
-    "hochrechnung_je_tag": 16,
+    "je_sonde": 2,
+    "hochrechnung_je_tag": 24,
     "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
     "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
   }

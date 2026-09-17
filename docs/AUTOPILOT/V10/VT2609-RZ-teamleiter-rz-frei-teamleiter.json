@@ -1,0 +1,97 @@
+{
+  "joue_le": "2026-09-16T20:33:27.615Z",
+  "rapport": "VT2609-RZ-teamleiter-rz-frei-teamleiter.json",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-teamleiter --filtre rz-frei-teamleiter",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "rz-frei-teamleiter",
+      "origine": "VT2609 · gestes frei du profil teamleiter (FREIE-GESTEN.md)",
+      "verdict": "UEBERSPRUNGEN",
+      "assertions": [],
+      "mesures": {},
+      "console_erreurs": [],
+      "motif": "SANS MESURE : le profil de campagne part sans session et la connexion dans la fenetre n'a PAS abouti — le formulaire tient encore 72 s apres la soumission, sans message d'erreur (ecran : « Deutsch Français English Türkçe Polski Română Josan Cockpit Willkommen zurück. Planung · Sicherheit · Team — alles im Bl »). Aucun vert ne se rend sur ce lauf.",
+      "ohne_messung": true
+    }
+  ],
+  "verdict": "OHNE MESSUNG",
+  "kamera": null,
+  "sitzung": "UNBEKANNT",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-teamleiter",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": false,
+    "grund": "le formulaire de connexion TIENT : l'app n'a aucune session, quoi que porte le jeton du disque",
+    "zustand": "anmeldeformular",
+    "sekunden": 8.4,
+    "gesehen": {
+      "seitenleiste": false,
+      "maApp": false,
+      "profilwahl": false,
+      "anmeldeformular": true,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "Deutsch · Français · English"
+    },
+    "profilwahlDurchschritten": false,
+    "lesefehler": null,
+    "jetonLebt": false,
+    "geplant_sekunden": 40,
+    "ohneMessung": true,
+    "sprungGrund": "SANS MESURE : le profil de campagne part sans session et la connexion dans la fenetre n'a PAS abouti — le formulaire tient encore 72 s apres la soumission, sans message d'erreur (ecran : « Deutsch Français English Türkçe Polski Română Josan Cockpit Willkommen zurück. Planung · Sicherheit · Team — alles im Bl »). Aucun vert ne se rend sur ce lauf."
+  },
+  "sitzung_befund": {
+    "lebt": false,
+    "cle": null,
+    "echeance": null,
+    "perime": false,
+    "relevable": false,
+    "motif": "aucune cle sb-<ref>-auth-token portant un access_token non vide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_couloir",
+    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
+    "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-vt2609-teamleiter\\JOSAN-COULOIR.json absent)",
+    "kampagne": true,
+    "versucht": true,
+    "geste": "abgewiesen",
+    "ergebnis": {
+      "lebt": false,
+      "zustand": "anmeldeformular",
+      "grund": "le formulaire tient encore 72 s apres la soumission, sans message d'erreur (ecran : « Deutsch Français English Türkçe Polski Română Josan Cockpit Willkommen zurück. Planung · Sicherheit · Team — alles im Bl »)",
+      "sekunden": 72.1
+    }
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": false,
+    "durchschritten": false,
+    "durch_die_garde": false
+  },
+  "ohne_messung": {
+    "warum": "SANS MESURE : le profil de campagne part sans session et la connexion dans la fenetre n'a PAS abouti — le formulaire tient encore 72 s apres la soumission, sans message d'erreur (ecran : « Deutsch Français English Türkçe Polski Română Josan Cockpit Willkommen zurück. Planung · Sicherheit · Team — alles im Bl »). Aucun vert ne se rend sur ce lauf.",
+    "uebersprungen": 1,
+    "ohne_objekt": 0,
+    "ohne_objekt_sondes": [],
+    "daumen_ohne_zaehlung": [],
+    "gespielt": 0,
+    "geplant": 1,
+    "fuer_den_leser": "SANS MESURE n'est ni un vert ni un rouge de l'app : c'est un ROUGE D'INSTRUMENT. La Porte (P5/P7) et la ronde du couloir A ne deploient rien sur ce lauf et ne concluent rien de la production."
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 1,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 0,
+    "je_sonde": 0,
+    "hochrechnung_je_tag": 8,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

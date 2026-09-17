@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-11T18:26:15.716Z",
+  "joue_le": "2026-09-12T19:59:14.979Z",
   "rapport": "VT2609-RZ-kraftstoff-rz-ks-ablehnen.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-kraftstoff --filtre rz-ks-ablehnen",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -21,24 +21,30 @@
         },
         {
           "ok": true,
-          "phrase": "2026-09-30|kraftstoff|3 · Anfrage nr 28 REFUSÉE : adresse invalide → refus : PASS"
+          "phrase": "2026-10-04|kraftstoff|3 · Anfrage nr 31 REFUSÉE : offline sans km → refus : PASS"
         }
       ],
       "mesures": {
         "build_beim_start": {
-          "serviert": "C8sNuizA",
-          "seite": "C8sNuizA",
+          "serviert": "CWr087Vg",
+          "seite": "CWr087Vg",
           "nachgeladen": 0
+        },
+        "sprache": {
+          "gesetzt": false,
+          "vorher": "de",
+          "nachher": "de",
+          "grund": "déjà dans cette langue"
         },
         "navi_wahl_planung_kraftstoff": {
           "wo": "gruppe",
           "imGruppe": 6,
           "imMenu": 23
         },
-        "geste:2026-09-30|kraftstoff|3": {
+        "geste:2026-10-04|kraftstoff|3": {
           "statut": "PASS",
           "lu": {
-            "texte": "M05 Lukas Brandt ABGELEHNT 06:00 🛠 Schicht: VT2609-B01 Frankfurt · Donnerstag 24.09.26 · 13:00-19:00 ● Bahnhofstraße 1, 60329 Frankfurt ◉ Bahnhofstraße 1, 60329 Frankfurt ↩ … und zurück 🚗 Auto · KL-VT 2607 · Kombi Kaiserslautern ≈ 0 km VORSCHLAG 0,00 € FREIGEGEBEN — ✕ Ablehnungsgrund: adresse invalide → refus ↩ Entscheidung zurücknehmen",
+            "texte": "M03 Camille Perrin ABGELEHNT 06:00 🛠 Schicht: VT2609-B01 Frankfurt · Sonntag 04/10/26 · 06:00-18:00 ● Bahnhofstraße 1, 60329 Frankfurt ◉ Bahnhofstraße 1, 60329 Frankfurt ↩ … und zurück 🚐 Bus · F-VT 2601 · Transporter Frankfurt ≈ 0 km VORSCHLAG 0,00 € FREIGEGEBEN — ✕ Ablehnungsgrund: offline sans km → refus ↩ Entscheidung zurücknehmen",
             "rouge": true
           },
           "grund": ""
@@ -57,7 +63,7 @@
     "lebt": true,
     "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
     "zustand": "angemeldet",
-    "sekunden": 0.3,
+    "sekunden": 0.6,
     "gesehen": {
       "seitenleiste": true,
       "maApp": false,
@@ -66,7 +72,7 @@
       "neuesPasswort": false,
       "keinZugang": false,
       "keinNetz": false,
-      "titel": "? · Guten Morgen 👋 · JOSAN"
+      "titel": "? · Guten Morgen 👋 · ✕"
     },
     "profilwahlDurchschritten": false,
     "lesefehler": null,
@@ -78,7 +84,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-11T19:07:53.000Z",
+    "echeance": "2026-09-12T20:18:10.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"

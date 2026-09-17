@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-11T18:46:06.665Z",
+  "joue_le": "2026-09-13T06:32:14.653Z",
   "rapport": "VT2609-RZ-m10-rz-ma-schicht.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m10 --filtre rz-ma-schicht",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -17,30 +17,36 @@
         },
         {
           "ok": true,
-          "phrase": "2026-10-01|mitarbeiter|9 · Bestätigung déjà acquise avant ce geste"
+          "phrase": "2026-10-06|einsatzleiter|6 · Bestätigung déjà acquise avant ce geste"
         },
         {
           "ok": true,
-          "phrase": "2026-10-01|mitarbeiter|9 · la Schicht relit « ✓ bestätigt » (pastille lue : « ✓ bestätigt »)"
+          "phrase": "2026-10-06|einsatzleiter|6 · la Schicht relit « ✓ bestätigt » (pastille lue : « ✓ bestätigt »)"
         },
         {
           "ok": true,
-          "phrase": "2026-10-01|mitarbeiter|9 · Check-in joué (unterwegs oui, vor Ort oui)"
+          "phrase": "2026-10-06|einsatzleiter|6 · Check-in joué (unterwegs oui, vor Ort oui)"
         },
         {
           "ok": true,
-          "phrase": "2026-10-01|mitarbeiter|9 · l'état « 🏁 Feierabend » se relit sur la Schicht (boutons lus : [{\"texte\":\"🚗 unterwegs\",\"on\":false},{\"texte\":\"🟢 vor Ort\",\"on\":false},{\"texte\":\"🏁 feierabend\",\"on\":true},{\"texte\":\"🟢 anwesend\",\"on\":false},{\"texte\":\"🔴 abwesend\",\"on\":false}])"
+          "phrase": "2026-10-06|einsatzleiter|6 · l'état « 🏁 Feierabend » se relit sur la Schicht (boutons lus : [{\"texte\":\"🚗 unterwegs\",\"on\":false},{\"texte\":\"🟢 vor Ort\",\"on\":false},{\"texte\":\"🏁 feierabend\",\"on\":true}])"
         },
         {
           "ok": true,
-          "phrase": "2026-10-01|mitarbeiter|9 · M10 confirme sa Schicht (B02 13:00-19:00), Check-in, Feierabend ; l'Ei : PASS"
+          "phrase": "2026-10-06|einsatzleiter|6 · Schicht M10 · VT2609-B03 Karlsruhe · 100 SI · 08:00-12:41 · Ausgleich  : PASS"
         }
       ],
       "mesures": {
         "build_beim_start": {
-          "serviert": "C8sNuizA",
-          "seite": "C8sNuizA",
+          "serviert": "COVlNF1A",
+          "seite": "COVlNF1A",
           "nachgeladen": 0
+        },
+        "sprache": {
+          "gesetzt": false,
+          "vorher": "de",
+          "nachher": "de",
+          "grund": "déjà dans cette langue"
         },
         "ecran_mitarbeiter": {
           "ok": true
@@ -49,13 +55,15 @@
         "erst_login_ferme": {
           "present": false
         },
-        "geste:2026-10-01|mitarbeiter|9": {
+        "geste:2026-10-06|einsatzleiter|6": {
           "statut": "PASS",
           "lu": {
             "avant": {
               "gefunden": true,
-              "baustelle_lu": "VT2609-B02 Mannheim",
-              "horaire_lu": "13:00-19:00",
+              "jour_quelle": "quantieme",
+              "jours_a_l_ecran": 3,
+              "baustelle_lu": "VT2609-B03 Karlsruhe",
+              "horaire_lu": "08:00-12:41",
               "bst_pill": "✓ bestätigt",
               "bst_boutons": [
                 "✕ Ablehnen"
@@ -67,26 +75,20 @@
                 },
                 {
                   "texte": "🟢 vor Ort",
-                  "on": false
-                },
-                {
-                  "texte": "🏁 feierabend",
                   "on": true
                 },
                 {
-                  "texte": "🟢 anwesend",
-                  "on": false
-                },
-                {
-                  "texte": "🔴 abwesend",
+                  "texte": "🏁 feierabend",
                   "on": false
                 }
               ]
             },
             "apres_bestaetigung": {
               "gefunden": true,
-              "baustelle_lu": "VT2609-B02 Mannheim",
-              "horaire_lu": "13:00-19:00",
+              "jour_quelle": "quantieme",
+              "jours_a_l_ecran": 3,
+              "baustelle_lu": "VT2609-B03 Karlsruhe",
+              "horaire_lu": "08:00-12:41",
               "bst_pill": "✓ bestätigt",
               "bst_boutons": [
                 "✕ Ablehnen"
@@ -98,26 +100,20 @@
                 },
                 {
                   "texte": "🟢 vor Ort",
-                  "on": false
-                },
-                {
-                  "texte": "🏁 feierabend",
                   "on": true
                 },
                 {
-                  "texte": "🟢 anwesend",
-                  "on": false
-                },
-                {
-                  "texte": "🔴 abwesend",
+                  "texte": "🏁 feierabend",
                   "on": false
                 }
               ]
             },
             "apres_checkin": {
               "gefunden": true,
-              "baustelle_lu": "VT2609-B02 Mannheim",
-              "horaire_lu": "13:00-19:00",
+              "jour_quelle": "quantieme",
+              "jours_a_l_ecran": 3,
+              "baustelle_lu": "VT2609-B03 Karlsruhe",
+              "horaire_lu": "08:00-12:41",
               "bst_pill": "✓ bestätigt",
               "bst_boutons": [
                 "✕ Ablehnen"
@@ -133,22 +129,16 @@
                 },
                 {
                   "texte": "🏁 feierabend",
-                  "on": false
-                },
-                {
-                  "texte": "🟢 anwesend",
-                  "on": false
-                },
-                {
-                  "texte": "🔴 abwesend",
                   "on": false
                 }
               ]
             },
             "apres_feierabend": {
               "gefunden": true,
-              "baustelle_lu": "VT2609-B02 Mannheim",
-              "horaire_lu": "13:00-19:00",
+              "jour_quelle": "quantieme",
+              "jours_a_l_ecran": 3,
+              "baustelle_lu": "VT2609-B03 Karlsruhe",
+              "horaire_lu": "08:00-12:41",
               "bst_pill": "✓ bestätigt",
               "bst_boutons": [
                 "✕ Ablehnen"
@@ -165,14 +155,6 @@
                 {
                   "texte": "🏁 feierabend",
                   "on": true
-                },
-                {
-                  "texte": "🟢 anwesend",
-                  "on": false
-                },
-                {
-                  "texte": "🔴 abwesend",
-                  "on": false
                 }
               ]
             },
@@ -232,7 +214,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-11T18:52:01.000Z",
+    "echeance": "2026-09-13T07:07:46.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"

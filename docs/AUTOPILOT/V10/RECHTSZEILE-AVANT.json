@@ -1,0 +1,140 @@
+{
+  "joue_le": "2026-09-12T22:22:26.543Z",
+  "rapport": "RECHTSZEILE-AVANT.json",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --filtre rz-anmeldung-rechtszeile",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "rz-anmeldung-rechtszeile",
+      "origine": "Écran de connexion — la ligne légale Impressum · Datenschutz garde un espace sous elle (ordre de Wilfrid du 13.09)",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "à 900 px : les DEUX mentions légales sont rendues (lues : Impressum · Datenschutz)"
+        },
+        {
+          "ok": true,
+          "phrase": "à 900 px : la ligne légale garde 24 px sous elle (mesuré : 37 px) — sinon la barre du navigateur la recouvre"
+        },
+        {
+          "ok": false,
+          "phrase": "à 900 px : la page de connexion ne déborde pas (débordement lu : 72 px)"
+        },
+        {
+          "ok": true,
+          "phrase": "à 800 px : les DEUX mentions légales sont rendues (lues : Impressum · Datenschutz)"
+        },
+        {
+          "ok": false,
+          "phrase": "à 800 px : la ligne légale garde 24 px sous elle (mesuré : -9 px) — sinon la barre du navigateur la recouvre"
+        },
+        {
+          "ok": false,
+          "phrase": "à 800 px : la page de connexion ne déborde pas (débordement lu : 64 px)"
+        },
+        {
+          "ok": true,
+          "phrase": "à 700 px : les DEUX mentions légales sont rendues (lues : Impressum · Datenschutz)"
+        },
+        {
+          "ok": false,
+          "phrase": "à 700 px : la ligne légale garde 24 px sous elle (mesuré : -82 px) — sinon la barre du navigateur la recouvre"
+        },
+        {
+          "ok": false,
+          "phrase": "à 700 px : la page de connexion ne déborde pas (débordement lu : 110 px)"
+        }
+      ],
+      "mesures": {
+        "build_beim_start": {
+          "serviert": "qOUetKp4",
+          "seite": "qOUetKp4",
+          "nachgeladen": 0
+        },
+        "sprache": {
+          "gesetzt": true,
+          "vorher": null,
+          "nachher": "de"
+        },
+        "rechtszeile:900": {
+          "fenster": {
+            "h": 900,
+            "w": 1280
+          },
+          "credit_rendu": true,
+          "liens": [
+            {
+              "texte": "Impressum",
+              "bas": 863
+            },
+            {
+              "texte": "Datenschutz",
+              "bas": 863
+            }
+          ],
+          "bas_de_la_ligne": 863,
+          "espace_sous_la_ligne": 37,
+          "defilement": 72
+        },
+        "rechtszeile:800": {
+          "fenster": {
+            "h": 800,
+            "w": 1280
+          },
+          "credit_rendu": true,
+          "liens": [
+            {
+              "texte": "Impressum",
+              "bas": 809
+            },
+            {
+              "texte": "Datenschutz",
+              "bas": 809
+            }
+          ],
+          "bas_de_la_ligne": 809,
+          "espace_sous_la_ligne": -9,
+          "defilement": 64
+        },
+        "rechtszeile:700": {
+          "fenster": {
+            "h": 700,
+            "w": 1280
+          },
+          "credit_rendu": true,
+          "liens": [
+            {
+              "texte": "Impressum",
+              "bas": 782
+            },
+            {
+              "texte": "Datenschutz",
+              "bas": 782
+            }
+          ],
+          "bas_de_la_ligne": 782,
+          "espace_sous_la_ligne": -82,
+          "defilement": 110
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 2
+    }
+  ],
+  "verdict": "ROUGE",
+  "kamera": null,
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 2,
+    "garde": 0,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 2,
+    "hochrechnung_je_tag": 16,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

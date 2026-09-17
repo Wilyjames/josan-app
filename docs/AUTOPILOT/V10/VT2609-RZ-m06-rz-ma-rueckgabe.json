@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-11T12:14:44.835Z",
+  "joue_le": "2026-09-12T18:11:32.821Z",
   "rapport": "VT2609-RZ-m06-rz-ma-rueckgabe.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m06 --filtre rz-ma-rueckgabe",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -25,14 +25,29 @@
         }
       ],
       "mesures": {
+        "build_beim_start": {
+          "serviert": "CWr087Vg",
+          "seite": "CWr087Vg",
+          "nachgeladen": 0
+        },
+        "sprache": {
+          "gesetzt": false,
+          "vorher": "de",
+          "nachher": "de",
+          "grund": "déjà dans cette langue"
+        },
         "geste:2026-10-01|mitarbeiter|15": {
           "statut": "PASS",
-          "lu": "{\"carte\":{\"texte\":\"📦 VT2609 BE-Set Sonstiges 1 🚧 VT2609-B02 Mannheim 🕒 din 24.09.2026, 06:00 ⏳ 1 Trimis pentru examinare — starea este încă neschimbată 📦M-9ARTBE Cod QR material Atinge pentru deschidere sau returnare ↩ Returul va fi verificat\",\"enAttente\":1},\"verlaufTop\":{\"texte\":\"✓ VT2609 BE-Set Întoarcere în curs de examinare · VT2609-B02 Mannheim Se încarcă fotografia... Stare: defect 1 01.10.2026, 06:00\",\"icone\":\"✓\"}}",
+          "lu": "{\"carte\":{\"texte\":\"📦 VT2609 BE-Set Sonstiges 1 🚧 VT2609-B02 Mannheim 🕒 din 24.09.2026, 06:00 ⏳ 1 Trimis pentru examinare — starea este încă neschimbată 📦M-9ARTBE Cod QR material Atinge pentru deschidere sau returnare ↩ Returul va fi verificat\",\"enAttente\":1},\"verlaufTop\":{\"texte\":\"✓ VT2609 BE-Set Întoarcere în curs de examinare · VT2609-B02 Mannheim 📎 vt2609-ruckgabe-vt2609-be-set-b02.png Stare: defect 1 01.10.2026, 06:00\",\"icone\":\"✓\"}}",
           "grund": ""
+        },
+        "schreibungen_vor_schliessen": {
+          "sekunden": 2.1,
+          "noch_in_flug": 0
         }
       },
       "console_erreurs": [],
-      "ladungen": 1
+      "ladungen": 2
     }
   ],
   "verdict": "VERT",
@@ -44,7 +59,7 @@
     "lebt": true,
     "grund": "la coquille du Mitarbeiter est rendue (.maapp / nav.tabbar) : l'app ne se rend pas sans session",
     "zustand": "angemeldet_ma",
-    "sekunden": 1.4,
+    "sekunden": 2,
     "gesehen": {
       "seitenleiste": false,
       "maApp": true,
@@ -65,7 +80,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-11T12:51:49.000Z",
+    "echeance": "2026-09-12T19:09:16.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"
@@ -84,12 +99,12 @@
   },
   "takt_couloir_a_min": 180,
   "ladungen": {
-    "app": 2,
+    "app": 3,
     "garde": 1,
     "fremd": 0,
     "sondes_die_luden": 1,
-    "je_sonde": 1,
-    "hochrechnung_je_tag": 16,
+    "je_sonde": 2,
+    "hochrechnung_je_tag": 24,
     "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
     "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
   }

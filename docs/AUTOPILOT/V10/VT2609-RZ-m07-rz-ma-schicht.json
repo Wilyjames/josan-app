@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-11T18:45:42.931Z",
+  "joue_le": "2026-09-13T06:31:47.392Z",
   "rapport": "VT2609-RZ-m07-rz-ma-schicht.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m07 --filtre rz-ma-schicht",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -17,30 +17,36 @@
         },
         {
           "ok": true,
-          "phrase": "2026-10-01|mitarbeiter|6 · Bestätigung déjà acquise avant ce geste"
+          "phrase": "2026-10-06|einsatzleiter|3 · Bestätigung déjà acquise avant ce geste"
         },
         {
           "ok": true,
-          "phrase": "2026-10-01|mitarbeiter|6 · la Schicht relit « ✓ bestätigt » (pastille lue : « ✓ potwierdzono »)"
+          "phrase": "2026-10-06|einsatzleiter|3 · la Schicht relit « ✓ bestätigt » (pastille lue : « ✓ potwierdzono »)"
         },
         {
           "ok": true,
-          "phrase": "2026-10-01|mitarbeiter|6 · Check-in joué (unterwegs oui, vor Ort oui)"
+          "phrase": "2026-10-06|einsatzleiter|3 · Check-in joué (unterwegs oui, vor Ort oui)"
         },
         {
           "ok": true,
-          "phrase": "2026-10-01|mitarbeiter|6 · l'état « 🏁 Feierabend » se relit sur la Schicht (boutons lus : [{\"texte\":\"🚗 w trasie\",\"on\":false},{\"texte\":\"🟢 na miejscu\",\"on\":false},{\"texte\":\"🏁 feierabend\",\"on\":true},{\"texte\":\"🟢 obecny\",\"on\":false},{\"texte\":\"🔴 nieobecny\",\"on\":false}])"
+          "phrase": "2026-10-06|einsatzleiter|3 · l'état « 🏁 Feierabend » se relit sur la Schicht (boutons lus : [{\"texte\":\"🚗 w trasie\",\"on\":false},{\"texte\":\"🟢 na miejscu\",\"on\":false},{\"texte\":\"🏁 feierabend\",\"on\":true}])"
         },
         {
           "ok": true,
-          "phrase": "2026-10-01|mitarbeiter|6 · M07 confirme sa Schicht (B06 13:00-19:00), Check-in, Feierabend ; l'Ei : PASS"
+          "phrase": "2026-10-06|einsatzleiter|3 · Schicht M07 · VT2609-B07 Kaiserslautern · 100 SI · 08:00-17:25 · Ausgl : PASS"
         }
       ],
       "mesures": {
         "build_beim_start": {
-          "serviert": "C8sNuizA",
-          "seite": "C8sNuizA",
+          "serviert": "COVlNF1A",
+          "seite": "COVlNF1A",
           "nachgeladen": 0
+        },
+        "sprache": {
+          "gesetzt": false,
+          "vorher": "de",
+          "nachher": "de",
+          "grund": "déjà dans cette langue"
         },
         "ecran_mitarbeiter": {
           "ok": true
@@ -49,13 +55,15 @@
         "erst_login_ferme": {
           "present": false
         },
-        "geste:2026-10-01|mitarbeiter|6": {
+        "geste:2026-10-06|einsatzleiter|3": {
           "statut": "PASS",
           "lu": {
             "avant": {
               "gefunden": true,
-              "baustelle_lu": "VT2609-B06 Nürnberg",
-              "horaire_lu": "13:00-19:00",
+              "jour_quelle": "quantieme",
+              "jours_a_l_ecran": 3,
+              "baustelle_lu": "VT2609-B07 Kaiserslautern",
+              "horaire_lu": "08:00-17:25",
               "bst_pill": "✓ potwierdzono",
               "bst_boutons": [
                 "✕ Odrzuć"
@@ -72,21 +80,15 @@
                 {
                   "texte": "🏁 feierabend",
                   "on": true
-                },
-                {
-                  "texte": "🟢 obecny",
-                  "on": false
-                },
-                {
-                  "texte": "🔴 nieobecny",
-                  "on": false
                 }
               ]
             },
             "apres_bestaetigung": {
               "gefunden": true,
-              "baustelle_lu": "VT2609-B06 Nürnberg",
-              "horaire_lu": "13:00-19:00",
+              "jour_quelle": "quantieme",
+              "jours_a_l_ecran": 3,
+              "baustelle_lu": "VT2609-B07 Kaiserslautern",
+              "horaire_lu": "08:00-17:25",
               "bst_pill": "✓ potwierdzono",
               "bst_boutons": [
                 "✕ Odrzuć"
@@ -103,21 +105,15 @@
                 {
                   "texte": "🏁 feierabend",
                   "on": true
-                },
-                {
-                  "texte": "🟢 obecny",
-                  "on": false
-                },
-                {
-                  "texte": "🔴 nieobecny",
-                  "on": false
                 }
               ]
             },
             "apres_checkin": {
               "gefunden": true,
-              "baustelle_lu": "VT2609-B06 Nürnberg",
-              "horaire_lu": "13:00-19:00",
+              "jour_quelle": "quantieme",
+              "jours_a_l_ecran": 3,
+              "baustelle_lu": "VT2609-B07 Kaiserslautern",
+              "horaire_lu": "08:00-17:25",
               "bst_pill": "✓ potwierdzono",
               "bst_boutons": [
                 "✕ Odrzuć"
@@ -133,22 +129,16 @@
                 },
                 {
                   "texte": "🏁 feierabend",
-                  "on": false
-                },
-                {
-                  "texte": "🟢 obecny",
-                  "on": false
-                },
-                {
-                  "texte": "🔴 nieobecny",
                   "on": false
                 }
               ]
             },
             "apres_feierabend": {
               "gefunden": true,
-              "baustelle_lu": "VT2609-B06 Nürnberg",
-              "horaire_lu": "13:00-19:00",
+              "jour_quelle": "quantieme",
+              "jours_a_l_ecran": 3,
+              "baustelle_lu": "VT2609-B07 Kaiserslautern",
+              "horaire_lu": "08:00-17:25",
               "bst_pill": "✓ potwierdzono",
               "bst_boutons": [
                 "✕ Odrzuć"
@@ -165,14 +155,6 @@
                 {
                   "texte": "🏁 feierabend",
                   "on": true
-                },
-                {
-                  "texte": "🟢 obecny",
-                  "on": false
-                },
-                {
-                  "texte": "🔴 nieobecny",
-                  "on": false
                 }
               ]
             },
@@ -211,7 +193,7 @@
     "lebt": true,
     "grund": "la coquille du Mitarbeiter est rendue (.maapp / nav.tabbar) : l'app ne se rend pas sans session",
     "zustand": "angemeldet_ma",
-    "sekunden": 0,
+    "sekunden": 1.1,
     "gesehen": {
       "seitenleiste": false,
       "maApp": true,
@@ -232,7 +214,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-11T19:16:59.000Z",
+    "echeance": "2026-09-13T06:57:02.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"

@@ -1,0 +1,2305 @@
+// ============================================================
+//  BLOC BE · fuhrpark · lot 1 — 10 fonction(s) du document.
+//
+//  Chaque cle de GESTE est une ANCRE du document d Abbildung. La fonction
+//  joue cette fonction-la a l ecran, RELIT ce qu elle vient de poser, et
+//  rend { statut, lu, grund } : PASS seulement quand l ecran redit le fait,
+//  FAIL quand il le contredit, BLOCKED quand l ecran n offre pas le geste.
+//
+//   S110  fuhrpark-fahrzeug-anlegen  Fahrzeugliste › ＋ Fahrzeug hinzufügen / ✎ Bearbeiten
+//   S110  fuhrpark-fahrzeug-loeschen  Fahrzeugliste › 🗑 Löschen
+//   S111  fuhrpark-verbrauch-einstellungen  Fahrzeugliste › EINSTELLUNGEN — Verbrauch (Auto & Bus)
+//   S111  fuhrpark-unnoetige-kosten  Fahrzeugliste › WAS DER FUHRPARK UNNÖTIG KOSTET
+//   S111  fuhrpark-fuehrerschein-datenbank  Zuordnung › FÜHRERSCHEIN-DATENBANK
+//   S112  fuhrpark-welches-fahrzeug  Zuordnung › WELCHES FAHRZEUG (recommandation)
+//   S112  fuhrpark-zuordnen-sofort  Zuordnung › Aktueller Fahrer (sofort)
+//   S112  fuhrpark-zuordnen-periode  Zuordnung › ➕ Neue Periode (von–bis)
+//   S113  fuhrpark-periode-bearbeiten  Zuordnung › Historie › ✎ Periode bearbeiten
+//   S113  fuhrpark-periode-loeschen  Zuordnung › Historie › 🗑 Periode löschen
+// ============================================================
+//
+//  DEUX ECRANS, UN SEUL MAGASIN.
+//
+//  Les dix fonctions vivent dans `FuhrparkBereich.jsx` et ecrivent toutes
+//  dans le MEME sidecar, `state:fuhrpark` (repository.js) :
+//   · « Fahrzeugliste » (vue `fzliste`, entree de menu « Fahrzeugliste »)
+//     porte le radar 💡, le panneau ⚙️ des Verbrauch-Einstellungen et la
+//     section 🚙 « FUHRPARK — FAHRZEUGE » avec ses cartes ;
+//   · « Auto ↔ Mitarbeiter » (vue `fzzuord`) porte le panneau 🪪
+//     FÜHRERSCHEIN-DATENBANK, le panneau 🚐 WELCHES FAHRZEUG, puis la
+//     section 🔗 ZUORDNUNG avec une carte par vehicule (Fahrer immediat,
+//     Neue Periode, Historie).
+//
+//  ON VISE LE PICTOGRAMME, JAMAIS LE TITRE. Les titres de section passent
+//  tous par `tt()` : un poste laisse en turc ou en roumain (Wortlaut n°208,
+//  `josan:anzeige`) rendrait « FÜHRERSCHEIN-DATENBANK » dans une autre
+//  langue et la recette chercherait un mot qui n existe plus. Les
+//  pictogrammes de `.sec-n` (⚙️ 💡 🚙 🪪 🚐 🔗), eux, ne se traduisent pas,
+//  et les NOMS des hommes et des vehicules viennent du monde joue
+//  (`datensatz.json`), jamais d un libelle d ecran.
+//
+//  LE BOUTON QUI ENREGISTRE N EST PAS SEUL SUR L ECRAN (n°145, S73 du
+//  05.09). « Fahrzeugliste » porte DEUX boutons `button.btn-prim.fp-einst-btn`
+//  : « Verbrauch speichern » (reglage global du parc) et « Fahrzeug
+//  speichern » (le formulaire de la carte). Un mesureur a deja saisi son
+//  vehicule et clique le premier : la saisie est morte et un reglage de
+//  toute la maison a ete reecrit. On ne clique donc JAMAIS par le mot : le
+//  bouton des Einstellungen se vise dans `.fp-einst`, celui du formulaire
+//  dans `.kf-item.blau .kf-lt-akt`.
+//
+//  CE QUE CE LOT FABRIQUE, CE QU IL REND, ET CE QU IL LAISSE.
+//  Le monde joue (VT2609) porte huit vehicules, tous deja attribues, et le
+//  permis de leurs huit conducteurs. Toucher a l un d eux reecrirait le passe
+//  du parc pendant que d autres lots le lisent. Le lot fabrique donc SES
+//  objets a l ecran, comme le document le demande (« les preconditions se
+//  fabriquent a l ecran ») :
+//   · `BE-FP1 A` — le vehicule d essai des ancres qui ont besoin d une fiche :
+//     cree par la premiere qui ne le trouve pas, reutilise ensuite, et LAISSE
+//     en place a la fin du lot (les ancres se rejouent une par une,
+//     `--anker …` : chacune le recree si elle ne le trouve pas) ;
+//   · `BE-FP1 N<marque du lauf>` — la plaque NEUVE de
+//     `fuhrpark-fahrzeug-anlegen`, creee puis retiree par cette ancre-la :
+//     c est elle qui porte la clause de CREATION, et elle doit etre neuve a
+//     chaque passage, sans quoi le rejeu ne mesure plus rien ;
+//   · `BE-FP1 X` — le vehicule jetable de `fuhrpark-fahrzeug-loeschen` : cree,
+//     charge d UNE periode du lot (pour que la boite ait quelque chose a
+//     compter), puis supprime dans la meme fonction, pour qu aucune fiche du
+//     monde ne parte a la corbeille (« Es gibt keinen Papierkorb für
+//     Fahrzeuge ») ;
+//   · le permis du conducteur du lot — choisi au JOUR DU LAUF par
+//     `fahrerWaehlen` (sans vehicule du monde, present ce jour-la) et pose
+//     UNIQUEMENT si sa ligne est vide. Les quatre ancres de Zuordnung
+//     l exigent : sans lui, la porte refuse, avec raison.
+//
+//  CE QUI EST DEFAIT, ET CE QUI NE L EST PAS — la maison ne finit PAS dans
+//  l etat exact ou elle etait, et la recette ne le pretend pas :
+//   · defait : le conducteur immediat (repose a « niemand »), la periode
+//     posee sur `BE-FP1 A` (effacee par l ancre qui porte cette suppression),
+//     les deux Einstellungen de Verbrauch (reposees ET relues APRES un
+//     rechargement — sans cette preuve, l ancre est rouge), les fiches
+//     `BE-FP1 N…` et `BE-FP1 X` ;
+//   · laisse : `BE-FP1 A`, et le permis pose sur une ligne vide. Un chemin de
+//     sortie en FAIL peut aussi laisser une fiche `BE-FP1 N…` : le menage le
+//     dit alors dans `lu.aufgeraeumt.rest_im_parc`, il ne se tait pas.
+//
+//  CE QUE LE LOT NE FAIT JAMAIS. Il ne supprime, n annule, n ecrase et ne
+//  rouvre AUCUN objet trouve dans le monde. Les gardes sont dans le code, pas
+//  dans une phrase de rapport : `fahrzeugEntfernen` refuse toute plaque non
+//  marquee `BE-FP1` ; `formularOeffnen` refuse de remplir un formulaire
+//  d EDITION qui ne porte pas une plaque du lot ; `fuehrerscheinDarfSchreiben`
+//  refuse d ecrire sur une ligne de permis deja remplie. Quand une
+//  precondition ne peut pas etre fabriquee sans toucher au monde, l ancre rend
+//  BLOCKED en nommant ce qui manque.
+//
+//  CE QUI EST LU DANS LE CODE, JAMAIS DEVINE (FuhrparkBereich.jsx du jour) :
+//   · une section : `section.sec`, pictogramme dans `.sec-n`, titre dans
+//     `.sec-t`, corps dans `.sec-b` ;
+//   · une carte de vehicule : `.kf-item` (le formulaire, lui, est
+//     `.kf-item.blau`), titre `.kf-item-t`, pastilles `.kf-chip` (statut,
+//     ADAC, TÜV), faits chiffres dans `.kf-item-z` (⛽ et 👤), note
+//     `.kf-item-g`, actions `.kf-lt-akt` : [0] = ✎ Bearbeiten, [1] = 🗑
+//     Löschen (l ORDRE ne se traduit pas, le libelle si) ;
+//   · le formulaire vehicule : `.kf-item.blau .fp-form` — son TITRE dit
+//     lequel des deux il est, et il le dit par un pictogramme qui ne se
+//     traduit pas : « ＋ » = creation, « ✎ » = EDITION d une fiche existante
+//     (dont la carte est alors REMPLACEE par le formulaire, donc illisible
+//     comme carte). Remplir un formulaire « ✎ » avec une autre plaque REECRIT
+//     la fiche ouverte au lieu d en creer une : on regarde donc toujours ce
+//     titre avant d ecrire (`formularLage`). Inputs texte [0]
+//     Kennzeichen, [1] Bezeichnung ; `.fp-typ button` [0] Auto, [1] Bus,
+//     le choisi porte `fp-typ-on` ; `input[type=number]` Verbrauch ;
+//     `input[type=date]` TÜV bis ; `select` Statut ; `input[type=checkbox]`
+//     ADAC ; `textarea` Notiz. Le refus reste DANS le formulaire
+//     (`.fp-form-fehler`), l attente y a sa voix (`.fp-form-warte`,
+//     `.fp-form-stumm`) ;
+//   · les Einstellungen : `.fp-einst input[type=number]` [0] Auto, [1] Bus,
+//     bouton `.fp-einst > button.btn-prim` ;
+//   · le radar : section 💡, une ligne = `.drow` (plaque `.wchip.amber`,
+//     phrase, `→ empfehlung` dans `.fns`, economie `.wchip.green`) ;
+//   · la FÜHRERSCHEIN-DATENBANK : section 🪪, pastilles de bilan `.kf-chip`,
+//     `table.tbl tbody tr` = Mitarbeiter · Nr. · Klasse · Gültig bis ·
+//     Status (pastille `.kf-chip`) · Auto · ✎ (`button.linkbtn`) ;
+//     le formulaire d edition est `.kf-item.blau` DANS cette section ;
+//   · WELCHES FAHRZEUG : section 🚐, bouton d ouverture dans `.sec-act`,
+//     deux `input.inp.sm.w-menge` (Personen, Strecke), propositions dans
+//     `.kf-liste.ganz` — rang `.wchip` (« ★ 1 » en or), plaque `.kf-item-t`,
+//     places et Verbrauch en `.drow > .mono`, raisons en `.fns` ;
+//   · la carte de Zuordnung : `.kf-chip.grau` « 👤 … », `.kf-chip` du permis
+//     (🪪), bouton d Historie `.kf-item-h .linkbtn`, `select` du Fahrer
+//     immediat dans le PREMIER `.kf-lt-form`, « ➕ Neue Periode » =
+//     `.linkbtn` du SECOND, formulaire `.fp-periode-form` (select + deux
+//     `input[type=date]` + `button.btn-mini.gruen`), Historie `.fp-hist`,
+//     une ligne = `.fp-hist-z` (nom, periode, `.kf-chip.gruen` « aktiv »,
+//     provenance `.fns`, puis ✎ et 🗑 `button.linkbtn`). TROIS SOURCES DE
+//     DATES DANS UNE SEULE LIGNE : la periode, la provenance (« nom ·
+//     24.07.2026 », « beendet von … am … ») et, quand la ligne est en
+//     edition, les calques `.datum-anzeige` de `DatumFeld`. La periode se lit
+//     donc dans SON span (le premier enfant direct qui n est ni `.kf-chip`,
+//     ni `.fns`, ni `.grow`), jamais dans le texte de la ligne entiere ;
+//   · la boite de la maison : `.modal-bg > .modal.frage-box`, titre
+//     `.modal-h b`, texte `.frage-t`, details `.frage-det`, mot a taper dans
+//     `.frage-blk input.frage-voll` (le mot lui-meme est en gras dans
+//     `.frage-lbl b`), et les deux boutons de `.m-actions`
+//     (Bestaetigen.jsx). La marque de danger se lit au PICTOGRAMME de
+//     `.antrag-ic` (« 🗑 » quand `gefahr:true`, « ? » sinon) — le seul temoin
+//     de cette clause qui ne passe pas par `tt()`. Un geste arrete sur cette
+//     boite ne rend ni erreur ni compte : on confirme, PUIS on relit la liste.
+//
+//  UN STATUT SE LIT DANS SA PASTILLE, PAS DANS UN BOUTON. Le 🗑 de la carte
+//  PROPOSE la suppression, il ne dit pas que le vehicule est parti ; c est
+//  l absence de la carte, apres rechargement, qui le dit. De meme, le
+//  Fahrer se lit dans `.kf-chip.grau`, jamais dans les options du select.
+//
+//  LES DATES. `dateLabel` (lib/dates.js) ecrit l annee sur DEUX chiffres
+//  (« 01.10.26 ») sur les cartes et l Historie, `tuevDatumLabel` sur QUATRE
+//  (« 31.12.2029 ») dans la colonne « Gültig bis » du permis. On compare
+//  donc contre les deux ecritures (`tagLabelsVon`), jamais contre une seule.
+// ============================================================
+import {
+  warten, schreibungenAbwarten, tagLabelsVon, maName, DATENSATZ,
+} from "../_vt2609-kampagne.mjs";
+import { naviZu } from "../_a9-navi.mjs";
+import { toastsHorchen, toastsHolen } from "../_rz-el-gemeinsam.mjs";
+
+// ------------------------------------------------------------
+//  LES CONSTANTES DU LOT
+// ------------------------------------------------------------
+const STANDARD_TAG = "2026-10-07";
+const tagVon = (g) => (g && g.tag) || STANDARD_TAG;
+
+/** Les vehicules que ce lot fabrique. Le prefixe les distingue des huit du
+ *  monde (F-VT 2601 … AB-VT 2608) : rien de ce que le lot touche ne porte une
+ *  plaque du `datensatz.json`. */
+const KZ_PRUEF = "BE-FP1 A";
+const KZ_WEG = "BE-FP1 X";
+
+/** LA MARQUE DE CE PASSAGE. `fuhrpark-fahrzeug-anlegen` porte la clause de
+ *  CREATION : tant qu elle travaillait sur une plaque LAISSEE en place, le
+ *  deuxieme lauf retrouvait la fiche, sautait « ＋ Fahrzeug hinzufügen » et
+ *  rendait quand meme PASS — une regression de la porte de creation
+ *  (Kennzeichen obligatoire, unicite, statut inconnu) serait passee inapercue
+ *  a chaque rejeu, c est-a-dire au moment meme ou l on veut mesurer. La plaque
+ *  est donc NEUVE a chaque passage du processus, et l ancre la supprime en
+ *  sortant : c est un objet fabrique par le lot, sa perte ne coute rien. */
+const LAUF_MARKE = Date.now().toString(36).slice(-5).toUpperCase();
+const KZ_NEU = `BE-FP1 N${LAUF_MARKE}`;
+
+/** Un jour ISO decale de n jours (midi local : une date ISO lue a minuit UTC
+ *  recule d un jour a l ouest de Greenwich). */
+const tagPlus = (iso, n) => {
+  const d = new Date(String(iso) + "T12:00:00");
+  if (isNaN(d)) return iso;
+  d.setDate(d.getDate() + n);
+  return d.toISOString().slice(0, 10);
+};
+
+/** LE CONDUCTEUR DU LOT SE CHOISIT AU JOUR DU LAUF, JAMAIS D AVANCE.
+ *
+ *  Il etait ecrit en dur (`m15`) sur deux suppositions : qu il ne conduit
+ *  aucun vehicule du monde, et qu il n a pas de permis. La premiere tient
+ *  (`fahrzeugZuordnung` nomme huit AUTRES hommes) ; la seconde ne tient pas au
+ *  07.10 — `datensatz.json` donne a m15 `austritt: 2026-10-05`, deux jours
+ *  avant le lauf, et le lot lui delivrait un permis et lui posait une periode.
+ *  Le choix se fait donc sur des faits DATES : pas de vehicule du monde, et
+ *  present dans la maison le jour du lauf. */
+function fahrerWaehlen(g) {
+  const tag = tagVon(g);
+  const belegt = new Set(((DATENSATZ.fahrzeugZuordnung) || []).map((z) => z.maId));
+  const frei = (DATENSATZ.mitarbeiter || []).filter((m) => m && m.id
+    && !belegt.has(m.id)
+    && !(m.austritt && String(m.austritt) < tag)
+    && !(m.eintritt && String(m.eintritt) > tag));
+  const gewaehlt = frei[0] || null;
+  return {
+    id: gewaehlt ? gewaehlt.id : null,
+    name: gewaehlt ? maName(gewaehlt.id) : null,
+    kandidaten: frei.map((m) => m.id),
+    grund: gewaehlt ? null
+      : `aucun des ${(DATENSATZ.mitarbeiter || []).length} Mitarbeiter du monde VT2609 n est libre de vehicule ET present le ${tag} : `
+        + "le lot ne peut pas se donner un conducteur sans retirer sa voiture a quelqu un",
+  };
+}
+const FS_KLASSE = "B";
+const FS_BIS = "2029-12-31";
+const fsNummer = (g) => `FS-BE-FP1-${tagVon(g)}`;
+
+/** Les pictogrammes des sections (jamais traduits, contrairement aux titres). */
+const SEK = {
+  verbrauch: "⚙️", unnoetig: "💡", fahrzeuge: "🚙",
+  fuehrerschein: "🪪", vorschlag: "🚐", zuordnung: "🔗",
+};
+
+/** La periode que les trois dernieres ancres posent, deplacent puis effacent.
+ *  BORNEE a dessein : une periode fermee est de l historique, elle ne retire
+ *  la voiture a personne et n envoie aucune cloche (repository.js).
+ *
+ *  ELLE SE DERIVE DU JOUR DU LAUF, ET ELLE EVITE CE JOUR-LA. La provenance
+ *  d une ligne d Historie (`.fns` : « nom · 07.10.26 ») porte la date du
+ *  GESTE ; une borne posee au jour du lauf serait donc lisible deux fois dans
+ *  la meme ligne, et un releve ne saurait plus dire laquelle il a trouvee. */
+const pVon = (g) => tagPlus(tagVon(g), -6);
+const pBis = (g) => tagPlus(tagVon(g), -2);
+const pBisNeu = (g) => tagPlus(tagVon(g), -1);
+
+/** Les bornes de la piece que `fuhrpark-fahrzeug-loeschen` accroche a sa fiche
+ *  jetable pour que la boite ait QUELQUE CHOSE a compter. Distinctes des
+ *  precedentes : les deux ne doivent jamais se confondre dans un releve. */
+const xVon = (g) => tagPlus(tagVon(g), -12);
+const xBis = (g) => tagPlus(tagVon(g), -10);
+
+/** Les ecritures d une date telles que l app peut les rendre (2 et 4 chiffres). */
+const datumFormen = (iso) => tagLabelsVon(iso);
+const traegtDatum = (txt, iso) => datumFormen(iso).some((f) => String(txt || "").includes(f));
+
+// ------------------------------------------------------------
+//  NAVIGATION ET RECHARGEMENT
+// ------------------------------------------------------------
+/** Ouvre une vue du groupe FUHRPARK. `naviZu` juge sur le LIBELLE actif, qui
+ *  est traduit : quand il refuse, on relit l etat par `data-view`, le seul nom
+ *  unique du menu (App.jsx l.3072), avant de conclure que l ecran manque. */
+async function zumSchirm(page, o, vue, eintrag) {
+  const nav = await naviZu(page, o, "FUHRPARK", eintrag, { vue });
+  if (nav.ok) { await warten(900); return { ok: true, wo: nav.aktiv }; }
+  // Un releve qui echoue n est pas un « non » : on le prend tel quel, mais on ne
+  // meurt pas dessus (meme regle que `schreibungenAbwarten`).
+  const aktiv = (await page.evaluate((v) => {
+    const b = document.querySelector(`.side-grp-items button[data-view="${v}"]`);
+    return b ? { da: true, on: b.classList.contains("on"), text: (b.innerText || "").replace(/\s+/g, " ").trim() } : { da: false };
+  }, vue).catch(() => null)) || { da: false, unlesbar: true };
+  if (aktiv.da && aktiv.on) { await warten(900); return { ok: true, wo: aktiv.text, uebersetzt: true }; }
+  return { ok: false,
+    grund: `ecran « ${eintrag} » (vue ${vue}) hors d atteinte : ${nav.grund || "entree inactive"}`
+      + (aktiv.da ? "" : " ; aucun bouton de menu ne porte cette vue (droit du profil ?)") };
+}
+
+/** Attend que la page ait fini d ecrire (REZEPTE §7.16), recharge, et rend la
+ *  main quand la barre laterale est revenue. C est LUI qui fait la difference
+ *  entre « React affiche » et « le serveur a garde ». */
+async function neuLaden(page, o) {
+  const schreib = await schreibungenAbwarten(page, 90);
+  await page.reload({ waitUntil: "domcontentloaded" });
+  for (let i = 0; i < 40; i++) {
+    await warten(500);
+    const da = await page.evaluate(() => !!document.querySelector(".side-nav")).catch(() => false);
+    if (da) return { ok: true, schreibungen: schreib };
+  }
+  return { ok: false, schreibungen: schreib, grund: "la barre laterale n est pas revenue 20 s apres le rechargement" };
+}
+
+// ------------------------------------------------------------
+//  LECTURE DES SECTIONS ET DES CARTES
+// ------------------------------------------------------------
+/** Le texte d une section reperee par son pictogramme, ou null. */
+const sektionLesen = (page, sigel) => page.evaluate((sigel) => {
+  const nu = (s) => String(s || "").replace(/\s+/g, " ").trim();
+  const ohne = (s) => nu(s).replace(/️/g, "");
+  const s = [...document.querySelectorAll("section.sec")]
+    .find((x) => ohne((x.querySelector(".sec-n") || {}).innerText) === ohne(sigel));
+  if (!s) return null;
+  return { titel: nu((s.querySelector(".sec-t") || {}).innerText), text: nu(s.innerText).slice(0, 1400) };
+}, sigel);
+
+/** Les cartes d une section : `.kf-item` sans le formulaire (`.blau`). */
+const kartenLesen = (page, sigel) => page.evaluate((sigel) => {
+  const nu = (s) => String(s || "").replace(/\s+/g, " ").trim();
+  const ohne = (s) => nu(s).replace(/️/g, "");
+  const s = [...document.querySelectorAll("section.sec")]
+    .find((x) => ohne((x.querySelector(".sec-n") || {}).innerText) === ohne(sigel));
+  if (!s) return null;
+  return [...s.querySelectorAll(".kf-item")].filter((k) => !k.classList.contains("blau")).map((k) => ({
+    titel: nu((k.querySelector(".kf-item-t") || {}).innerText),
+    text: nu(k.innerText),
+    chips: [...k.querySelectorAll(".kf-chip")].map((c) => ({ text: nu(c.innerText), klassen: c.className })),
+    zeilen: [...k.querySelectorAll(".kf-item-z span")].map((z) => nu(z.innerText)),
+    notiz: nu((k.querySelector(".kf-item-g") || {}).innerText) || null,
+  }));
+}, sigel);
+
+/** La carte d un vehicule, par sa plaque (le titre porte « 🚗 <plaque> · <nom> »). */
+async function karteVon(page, sigel, kz) {
+  const alle = await kartenLesen(page, sigel);
+  if (!alle) return { sektion: false, karte: null, alle: null };
+  return { sektion: true, karte: alle.find((k) => k.titel.includes(kz)) || null, alle };
+}
+
+/** Relit la carte EN BOUCLE jusqu a ce qu elle soit la (ou partie). Doctrine B :
+ *  une ecriture peut mettre plusieurs secondes a se relire (REZEPTE §7.7). */
+async function karteAbwarten(page, sigel, kz, { da = true, sekunden = 45 } = {}) {
+  const t0 = Date.now();
+  let letzte = null;
+  for (;;) {
+    letzte = await karteVon(page, sigel, kz);
+    const jetzt = !!letzte.karte;
+    if (jetzt === da) return { ...letzte, gewartet_s: Math.round((Date.now() - t0) / 100) / 10 };
+    if (Date.now() - t0 > sekunden * 1000) return { ...letzte, gewartet_s: Math.round((Date.now() - t0) / 100) / 10, abgelaufen: true };
+    await warten(800);
+  }
+}
+
+// ------------------------------------------------------------
+//  LE FORMULAIRE VEHICULE
+// ------------------------------------------------------------
+/** CE QUE PORTE LE FORMULAIRE OUVERT DE LA SECTION 🚙, S IL Y EN A UN.
+ *
+ *  Le titre de la carte bleue dit LEQUEL des deux formulaires est ouvert, et
+ *  il le dit par un pictogramme qui ne se traduit pas (FuhrparkBereich.jsx :
+ *  `{f.id ? "✎ " + tt("Fahrzeug bearbeiten") : "＋ " + tt("Fahrzeug hinzufügen")}`).
+ *  La distinction n est pas cosmetique : en EDITION, la carte de la fiche
+ *  ouverte est REMPLACEE par le formulaire — elle n est plus lisible comme
+ *  carte — et remplir ce formulaire-la avec une autre plaque REECRIT la fiche
+ *  ouverte au lieu d en creer une. C est par ce trou qu une fiche laissee en
+ *  edition changeait d identite, puis partait au 🗑 avec ses six collections
+ *  liees, sous un PASS. */
+const formularLage = (page) => page.evaluate(() => {
+  const nu = (s) => String(s || "").replace(/\s+/g, " ").trim();
+  const s = [...document.querySelectorAll("section.sec")]
+    .find((x) => nu((x.querySelector(".sec-n") || {}).innerText) === "🚙");
+  if (!s) return { sektion: false, offen: false };
+  const box = s.querySelector(".kf-item.blau");
+  if (!box) return { sektion: true, offen: false };
+  const titel = nu((box.querySelector(".kf-item-t") || {}).innerText);
+  const texte = [...box.querySelectorAll(".fp-form input")].filter((i) => !i.type || i.type === "text");
+  const abbrechen = box.querySelector(".kf-lt-akt button.btn-ghost");
+  return { sektion: true, offen: true, titel,
+    art: titel.startsWith("✎") ? "edit" : titel.startsWith("＋") ? "neu" : "unbekannt",
+    kennzeichen: texte[0] ? String(texte[0].value || "") : null,
+    abbrechenDa: !!abbrechen, abbrechenAus: abbrechen ? !!abbrechen.disabled : null };
+});
+
+/** Ferme le formulaire ouvert par « Abbrechen » — le geste de l app qui
+ *  n ecrit RIEN. Reserve aux brouillons du lot (voir `formularOeffnen`). */
+async function formularAbbrechen(page, sekunden = 15) {
+  const geklickt = await page.evaluate(() => {
+    const nu = (s) => String(s || "").replace(/\s+/g, " ").trim();
+    const s = [...document.querySelectorAll("section.sec")]
+      .find((x) => nu((x.querySelector(".sec-n") || {}).innerText) === "🚙");
+    const box = s && s.querySelector(".kf-item.blau");
+    const b = box && box.querySelector(".kf-lt-akt button.btn-ghost");
+    if (!b) return { ok: false, grund: "le bouton « Abbrechen » est absent du formulaire" };
+    if (b.disabled) return { ok: false, grund: "le bouton « Abbrechen » est ferme (envoi en cours)" };
+    b.click();
+    return { ok: true };
+  });
+  if (!geklickt.ok) return geklickt;
+  const t0 = Date.now();
+  for (;;) {
+    const z = await formularLage(page);
+    if (!z.offen) return { ok: true, dauer_s: Math.round((Date.now() - t0) / 100) / 10 };
+    if (Date.now() - t0 > sekunden * 1000)
+      return { ok: false, grund: `le formulaire reste ouvert ${sekunden} s apres « Abbrechen »` };
+    await warten(500);
+  }
+}
+
+/** Ouvre « ＋ Fahrzeug hinzufügen » : le SEUL bouton de l en-tete de la
+ *  section 🚙 (et il disparait des qu un formulaire est ouvert).
+ *
+ *  UNE CARTE BLEUE N EST PAS FORCEMENT UN FORMULAIRE DE CREATION. Quand la
+ *  carte ouverte est une EDITION, on ne la remplit jamais : si son Kennzeichen
+ *  appartient au lot (prefixe `BE-FP1`), c est notre propre brouillon d un
+ *  chemin de sortie precedent et « Abbrechen » le referme sans rien ecrire ;
+ *  sinon la fiche appartient au monde ou a une autre fenetre, et le lot REND
+ *  LA MAIN en nommant la plaque plutot que de fermer la saisie d un autre. */
+async function formularOeffnen(page) {
+  const lage = await formularLage(page);
+  if (!lage.sektion) return { ok: false, grund: "section 🚙 (FUHRPARK — FAHRZEUGE) absente de l ecran" };
+  if (lage.offen && lage.art === "neu") return { ok: true, schon: true, titel: lage.titel };
+  if (lage.offen) {
+    const meins = /^BE-FP1/i.test(String(lage.kennzeichen || "").trim());
+    if (!meins) {
+      return { ok: false,
+        grund: `un formulaire d EDITION est ouvert sur la section 🚙 (« ${lage.titel} », Kennzeichen « ${lage.kennzeichen || "?"} ») : `
+          + "le remplir REECRIRAIT cette fiche-la. Elle n appartient pas au lot, le lot ne ferme pas la saisie d un autre" };
+    }
+    const zu = await formularAbbrechen(page);
+    if (!zu.ok) {
+      return { ok: false,
+        grund: `un formulaire d EDITION du lot (« ${lage.kennzeichen} ») est ouvert et ne se referme pas : ${zu.grund}` };
+    }
+    await warten(400);
+  }
+  const k = await page.evaluate(() => {
+    const nu = (s) => String(s || "").replace(/\s+/g, " ").trim();
+    const s = [...document.querySelectorAll("section.sec")]
+      .find((x) => nu((x.querySelector(".sec-n") || {}).innerText) === "🚙");
+    if (!s) return { ok: false, grund: "section 🚙 (FUHRPARK — FAHRZEUGE) absente de l ecran" };
+    const b = s.querySelector(".sec-h button");
+    if (!b) return { ok: false, grund: "aucun bouton dans l en-tete de la section 🚙 : « ＋ Fahrzeug hinzufügen » absent (droit d ecriture refuse ?)" };
+    b.scrollIntoView({ block: "center" });
+    b.click();
+    return { ok: true, label: nu(b.innerText) };
+  });
+  if (!k.ok) return k;
+  await warten(500);
+  const nach = await formularLage(page);
+  if (!nach.offen) return { ok: false, grund: "« ＋ Fahrzeug hinzufügen » a ete clique mais aucune carte bleue ne s ouvre" };
+  if (nach.art !== "neu") {
+    return { ok: false,
+      grund: `apres « ＋ Fahrzeug hinzufügen » la carte bleue porte « ${nach.titel} » : ce n est pas le formulaire de CREATION` };
+  }
+  return { ok: true, label: k.label, titel: nach.titel };
+}
+
+/** Remplit le formulaire ouvert. Les champs sont vises par leur POSITION dans
+ *  `.kf-item.blau .fp-form` : un `<label>` se traduit, pas un ordre. */
+const formularFuellen = (page, d) => page.evaluate((d) => {
+  const nu = (s) => String(s || "").replace(/\s+/g, " ").trim();
+  const sek = [...document.querySelectorAll("section.sec")]
+    .find((x) => nu((x.querySelector(".sec-n") || {}).innerText) === "🚙");
+  const box = sek && sek.querySelector(".kf-item.blau .fp-form");
+  if (!box) return { ok: false, grund: "formulaire vehicule introuvable (.kf-item.blau .fp-form absent de la section 🚙)" };
+  // UN INSTRUMENT QUI DIT « FAIT » SANS REGARDER FABRIQUE DES ROUGES D APP.
+  // Ce `setzen` rendait `true` des qu il avait pose la valeur. Un `<select>`
+  // sans l option cherchee, un `input[type=date]` qui refuse une forme, un
+  // champ que React remet a son etat : le formulaire partait amputé, la porte
+  // refusait (« Unbekannter Status »), et la recette rapportait ce refus comme
+  // une parole de l APP. On rend donc la VERIFICATION, jamais le geste.
+  const setzen = (el, wert) => {
+    const proto = el.tagName === "SELECT" ? window.HTMLSelectElement.prototype
+      : el.tagName === "TEXTAREA" ? window.HTMLTextAreaElement.prototype : window.HTMLInputElement.prototype;
+    const setter = Object.getOwnPropertyDescriptor(proto, "value").set;
+    el.scrollIntoView({ block: "center" });
+    el.focus();
+    if (el.tagName === "SELECT") {
+      const opt = [...el.options].find((x) => x.value === String(wert) || nu(x.textContent) === String(wert));
+      if (!opt) return false;
+      setter.call(el, opt.value);
+      el.dispatchEvent(new Event("input", { bubbles: true }));
+      el.dispatchEvent(new Event("change", { bubbles: true }));
+      return el.value === opt.value;
+    }
+    setter.call(el, String(wert));
+    el.dispatchEvent(new Event("input", { bubbles: true }));
+    el.dispatchEvent(new Event("change", { bubbles: true }));
+    return String(el.value) === String(wert);
+  };
+  const alle = [...box.querySelectorAll("input")];
+  const texte = alle.filter((i) => !i.type || i.type === "text");
+  const nummer = alle.find((i) => i.type === "number");
+  const datum = alle.find((i) => i.type === "date");
+  const wahl = box.querySelector("select");
+  const notiz = box.querySelector("textarea");
+  const getan = {};
+  if (d.kennzeichen != null) getan.kennzeichen = texte[0] ? setzen(texte[0], d.kennzeichen) : false;
+  if (d.name != null) getan.name = texte[1] ? setzen(texte[1], d.name) : false;
+  if (d.typ) {
+    const knoepfe = [...box.querySelectorAll(".fp-typ button")];
+    const i = d.typ === "bus" ? 1 : 0;
+    if (!knoepfe[i]) getan.typ = false;
+    else { if (!knoepfe[i].classList.contains("fp-typ-on")) knoepfe[i].click(); getan.typ = true; }
+  }
+  if (d.verbrauch != null) getan.verbrauch = nummer ? setzen(nummer, d.verbrauch) : false;
+  if (d.tuevBis != null) getan.tuevBis = datum ? setzen(datum, d.tuevBis) : false;
+  if (d.status) getan.status = wahl ? setzen(wahl, d.status) : false;
+  if (d.notiz != null) getan.notiz = notiz ? setzen(notiz, d.notiz) : false;
+  const fehlt = Object.entries(getan).filter(([, v]) => !v).map(([k]) => k);
+  return { ok: !fehlt.length, getan, fehlt,
+    felder: { texte: texte.length, nummer: !!nummer, datum: !!datum, select: !!wahl, textarea: !!notiz } };
+}, d);
+
+/** Clique « Fahrzeug speichern » — celui de `.kf-item.blau`, JAMAIS le
+ *  « Verbrauch speichern » des Einstellungen qui porte la meme classe. */
+const formularSpeichern = (page) => page.evaluate(() => {
+  const nu = (s) => String(s || "").replace(/\s+/g, " ").trim();
+  const sek = [...document.querySelectorAll("section.sec")]
+    .find((x) => nu((x.querySelector(".sec-n") || {}).innerText) === "🚙");
+  const box = sek && sek.querySelector(".kf-item.blau");
+  if (!box) return { ok: false, grund: "le formulaire n est plus ouvert" };
+  const b = box.querySelector(".kf-lt-akt button.btn-prim");
+  if (!b) return { ok: false, grund: "bouton d enregistrement absent du formulaire" };
+  if (b.disabled) return { ok: false, grund: "le bouton d enregistrement est ferme (envoi en cours ?)" };
+  b.scrollIntoView({ block: "center" });
+  b.click();
+  return { ok: true, label: nu(b.innerText) };
+});
+
+/** Ce que le formulaire DIT apres le clic : le refus reste ecrit dedans (S11),
+ *  l attente aussi (S46). `offen` dit si la carte bleue est encore la. */
+const formularZustand = (page) => page.evaluate(() => {
+  const nu = (s) => String(s || "").replace(/\s+/g, " ").trim();
+  const sek = [...document.querySelectorAll("section.sec")]
+    .find((x) => nu((x.querySelector(".sec-n") || {}).innerText) === "🚙");
+  const box = sek && sek.querySelector(".kf-item.blau");
+  if (!box) return { offen: false, fehler: null, wartet: null };
+  return {
+    offen: true,
+    titel: nu((box.querySelector(".kf-item-t") || {}).innerText),
+    fehler: nu((box.querySelector(".fp-form-fehler") || {}).innerText) || null,
+    wartet: nu((box.querySelector(".fp-form-warte") || {}).innerText)
+      || nu((box.querySelector(".fp-form-stumm") || {}).innerText) || null,
+  };
+});
+
+/** Le formulaire s est-il referme (l app ne le ferme QUE sur succes) ? */
+async function formularGeschlossenAbwarten(page, sekunden = 45) {
+  const t0 = Date.now();
+  for (;;) {
+    const z = await formularZustand(page);
+    if (!z.offen) return { zu: true, dauer_s: Math.round((Date.now() - t0) / 100) / 10 };
+    if (z.fehler) return { zu: false, fehler: z.fehler, dauer_s: Math.round((Date.now() - t0) / 100) / 10 };
+    if (Date.now() - t0 > sekunden * 1000) return { zu: false, wartet: z.wartet, dauer_s: Math.round((Date.now() - t0) / 100) / 10 };
+    await warten(700);
+  }
+}
+
+/** LA PRECONDITION DE SEPT ANCRES : le vehicule d essai existe, et sa fiche
+ *  vient du serveur. Cree s il manque, ne touche a rien s il est la. */
+async function fahrzeugSichern(page, o, g, kz, d) {
+  const auf = await zumSchirm(page, o, "fzliste", "Fahrzeugliste");
+  if (!auf.ok) return { ok: false, art: "BLOCKED", grund: auf.grund };
+  const lage0 = await formularLage(page);
+  if (!lage0.sektion) return { ok: false, art: "BLOCKED", grund: "la section 🚙 (FUHRPARK — FAHRZEUGE) n est pas rendue" };
+  // UNE FICHE OUVERTE EN EDITION N EST PLUS RENDUE EN CARTE. Sans ce passage,
+  // `karteVon` concluait « absente » pour une fiche simplement ouverte, et le
+  // chemin de creation partait remplir le formulaire de CETTE fiche-la.
+  if (lage0.offen && lage0.art === "edit") {
+    const auf0 = await formularOeffnen(page);   // referme le brouillon du lot, ou rend la main
+    if (!auf0.ok) return { ok: false, art: "BLOCKED", grund: auf0.grund };
+  }
+  const da = await karteVon(page, SEK.fahrzeuge, kz);
+  if (!da.sektion) return { ok: false, art: "BLOCKED", grund: "la section 🚙 (FUHRPARK — FAHRZEUGE) n est pas rendue" };
+  if (da.karte) return { ok: true, schon: true, karte: da.karte };
+  const offen = await formularOeffnen(page);
+  if (!offen.ok) return { ok: false, art: "BLOCKED", grund: offen.grund };
+  await warten(700);
+  const gefuellt = await formularFuellen(page, { kennzeichen: kz, ...d });
+  if (!gefuellt.ok) return { ok: false, art: "FAIL", lu: gefuellt,
+    grund: `formulaire vehicule : champs non poses (${gefuellt.fehlt.join(", ")})` };
+  // LE DERNIER REGARD AVANT D ENREGISTRER. Entre l ouverture et le clic, la
+  // carte bleue doit toujours etre celle de la CREATION et porter la plaque
+  // qu on vient d y ecrire : enregistrer un formulaire qui porte un id
+  // renommerait la fiche ouverte au lieu d en creer une.
+  const lage = await formularLage(page);
+  if (!lage.offen || lage.art !== "neu" || String(lage.kennzeichen || "").trim() !== String(kz).trim()) {
+    return { ok: false, art: "BLOCKED", lu: { lage, gefuellt },
+      grund: `le formulaire pret a enregistrer n est pas une CREATION de « ${kz} » (titre « ${lage.titel || "—"} », `
+        + `Kennzeichen « ${lage.kennzeichen || "—"} ») : rien n est enregistre` };
+  }
+  const klick = await formularSpeichern(page);
+  if (!klick.ok) return { ok: false, art: "BLOCKED", grund: klick.grund };
+  const zu = await formularGeschlossenAbwarten(page);
+  const karte = await karteAbwarten(page, SEK.fahrzeuge, kz, { da: true });
+  if (!karte.karte) {
+    const toasts = await toastsHolen(page).catch(() => []);
+    return { ok: false, art: "FAIL", lu: { zu, toasts },
+      grund: `le vehicule « ${kz} » n apparait pas dans la liste 45 s apres « Fahrzeug speichern »`
+        + (zu.fehler ? ` ; le formulaire dit : « ${zu.fehler} »` : "") };
+  }
+  return { ok: true, schon: false, karte: karte.karte, zu, gewartet_s: karte.gewartet_s };
+}
+
+// ------------------------------------------------------------
+//  LA BOITE DE LA MAISON (frage)
+// ------------------------------------------------------------
+const frageLesen = (page) => page.evaluate(() => {
+  const nu = (s) => String(s || "").replace(/\s+/g, " ").trim();
+  const box = document.querySelector(".modal-bg .modal.frage-box") || document.querySelector(".modal-bg .frage-box");
+  if (!box) return null;
+  const wortEl = box.querySelector(".frage-lbl b");
+  return {
+    titel: nu((box.querySelector(".modal-h b") || {}).innerText),
+    // LA MARQUE DE DANGER SE LIT AU PICTOGRAMME, PAS AU TEXTE. `Bestaetigen.jsx`
+    // peint « 🗑 » dans `.antrag-ic` quand `gefahr:true`, « ? » sinon : c est le
+    // seul temoin de cette clause qui ne se traduise pas.
+    gefahr: nu((box.querySelector(".antrag-ic") || {}).innerText).includes("🗑"),
+    text: nu((box.querySelector(".frage-t") || {}).innerText),
+    details: nu((box.querySelector(".frage-det") || {}).innerText),
+    wort: wortEl ? nu(wortEl.innerText) : null,
+    knoepfe: [...box.querySelectorAll(".m-actions button")].map((b) => ({ text: nu(b.innerText), aus: !!b.disabled })),
+  };
+});
+
+/** Confirme la boite : tape le mot exige s il y en a un (la maison compare
+ *  hors casse mais PAS hors accent — on retape celui que la boite affiche),
+ *  puis clique le bouton principal et attend que la boite parte. */
+async function frageBestaetigen(page) {
+  const vorher = await frageLesen(page);
+  if (!vorher) return { ok: false, grund: "aucune boite de confirmation ouverte" };
+  if (vorher.wort) {
+    const gesetzt = await page.evaluate((wort) => {
+      const box = document.querySelector(".modal-bg .modal.frage-box") || document.querySelector(".modal-bg .frage-box");
+      const el = box && box.querySelector(".frage-blk input.frage-voll");
+      if (!el) return false;
+      const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value").set;
+      el.focus();
+      setter.call(el, wort);
+      el.dispatchEvent(new Event("input", { bubbles: true }));
+      el.dispatchEvent(new Event("change", { bubbles: true }));
+      return true;
+    }, vorher.wort);
+    if (!gesetzt) return { ok: false, frage: vorher, grund: `la boite exige le mot « ${vorher.wort} » mais ne rend aucun champ .frage-voll` };
+    await warten(400);
+  }
+  const geklickt = await page.evaluate(() => {
+    const box = document.querySelector(".modal-bg .modal.frage-box") || document.querySelector(".modal-bg .frage-box");
+    const b = box && box.querySelector(".m-actions button.btn-prim");
+    if (!b) return { ok: false, grund: "bouton principal absent de la boite" };
+    if (b.disabled) return { ok: false, grund: "le bouton principal reste ferme apres la saisie du mot" };
+    b.click();
+    return { ok: true };
+  });
+  if (!geklickt.ok) return { ok: false, frage: vorher, grund: geklickt.grund };
+  for (let i = 0; i < 30; i++) {
+    await warten(400);
+    if (!(await frageLesen(page))) return { ok: true, frage: vorher };
+  }
+  return { ok: false, frage: vorher, grund: "la boite de confirmation ne se referme pas apres le clic" };
+}
+
+/** Referme une boite RESTEE ouverte par le bouton secondaire (« Abbrechen »).
+ *  Rien n est confirme, rien n est ecrit : c est le menage d un chemin de
+ *  sortie, pour qu une boite oubliee ne poisse pas l ancre suivante. */
+async function frageSchliessen(page) {
+  if (!(await frageLesen(page))) return { ok: true, nichts: true };
+  await page.evaluate(() => {
+    const box = document.querySelector(".modal-bg .modal.frage-box") || document.querySelector(".modal-bg .frage-box");
+    const knoepfe = box ? [...box.querySelectorAll(".m-actions button")] : [];
+    const b = knoepfe.find((x) => !x.classList.contains("btn-prim") && !x.disabled);
+    if (b) b.click();
+  }).catch(() => null);
+  for (let i = 0; i < 15; i++) {
+    await warten(300);
+    if (!(await frageLesen(page))) return { ok: true };
+  }
+  return { ok: false, grund: "une boite de confirmation reste ouverte a l ecran" };
+}
+
+/** SUPPRIME UNE FICHE FABRIQUEE PAR LE LOT — et RIEN D AUTRE.
+ *
+ *  `fuhrparkRepository.loeschen` emporte le vehicule ET ses six collections
+ *  liees, sans corbeille. Cette fonction refuse donc de partir sur une plaque
+ *  qui ne porte pas la marque du lot : la garde est dans le code, pas dans une
+ *  phrase de rapport. */
+async function fahrzeugEntfernen(page, kz) {
+  if (!/^BE-FP1/i.test(String(kz || "").trim())) {
+    return { ok: false, grund: `« ${kz} » ne porte pas la marque du lot (BE-FP1) : cette recette ne supprime aucune fiche trouvee dans le monde` };
+  }
+  const klick = await page.evaluate((k) => {
+    const nu = (s) => String(s || "").replace(/\s+/g, " ").trim();
+    const s = [...document.querySelectorAll("section.sec")]
+      .find((x) => nu((x.querySelector(".sec-n") || {}).innerText) === "🚙");
+    const c = s && [...s.querySelectorAll(".kf-item")].filter((x) => !x.classList.contains("blau"))
+      .find((x) => nu((x.querySelector(".kf-item-t") || {}).innerText).includes(k));
+    if (!c) return { ok: false, grund: `carte « ${k} » introuvable dans la section 🚙` };
+    const knoepfe = [...c.querySelectorAll(".kf-lt-akt button")];
+    const b = knoepfe[1];
+    if (!b) return { ok: false, grund: `la carte ne porte que ${knoepfe.length} bouton(s) d action : le 🗑 Löschen manque (droit d ecriture refuse ?)` };
+    b.scrollIntoView({ block: "center" });
+    b.click();
+    return { ok: true, label: nu(b.innerText) };
+  }, kz);
+  if (!klick.ok) return { ok: false, grund: klick.grund };
+
+  let frage = null;
+  for (let i = 0; i < 20 && !frage; i++) { await warten(400); frage = await frageLesen(page); }
+  if (!frage) {
+    return { ok: false, keineFrage: true,
+      grund: "aucune boite de confirmation apres le 🗑 : la suppression d un vehicule ne doit jamais partir sans question (n°145, regle 1 du 04.09)" };
+  }
+  const bestaetigt = await frageBestaetigen(page);
+  if (!bestaetigt.ok) { await frageSchliessen(page); return { ok: false, frage, grund: bestaetigt.grund }; }
+  const weg = await karteAbwarten(page, SEK.fahrzeuge, kz, { da: false, sekunden: 45 });
+  if (weg.karte) {
+    return { ok: false, frage, grund: `la carte « ${kz} » est encore dans la liste 45 s apres la confirmation` };
+  }
+  return { ok: true, frage, gewartet_s: weg.gewartet_s };
+}
+
+// ------------------------------------------------------------
+//  LA CARTE DE ZUORDNUNG
+// ------------------------------------------------------------
+/** Lit la carte d un vehicule sur l ecran « Auto ↔ Mitarbeiter » : le Fahrer
+ *  dans sa pastille, le permis dans la sienne, le refus de TÜV s il y en a un,
+ *  et l Historie si elle est deployee. */
+const zuordnungKarte = (page, kz) => page.evaluate((kz) => {
+  const nu = (s) => String(s || "").replace(/\s+/g, " ").trim();
+  const s = [...document.querySelectorAll("section.sec")]
+    .find((x) => nu((x.querySelector(".sec-n") || {}).innerText) === "🔗");
+  if (!s) return { sektion: false };
+  const k = [...s.querySelectorAll(".kf-item")].find((x) => nu((x.querySelector(".kf-item-t") || {}).innerText).includes(kz));
+  if (!k) return { sektion: true, karte: null,
+    plaketten: [...s.querySelectorAll(".kf-item .kf-item-t")].map((t) => nu(t.innerText)) };
+  const chips = [...k.querySelectorAll(".kf-item-h .kf-chip")].map((c) => ({ text: nu(c.innerText), klassen: c.className }));
+  // LA PERIODE SE LIT DANS SON SPAN, PAS DANS LA SOUPE DE LA LIGNE.
+  // `[...z.querySelectorAll("span")]` ramassait AUSSI la pastille « aktiv », la
+  // provenance `.fns` (« nom · 24.07.2026 », « beendet von … am … ») et, quand
+  // la ligne est en edition, les calques `.datum-anzeige` de `DatumFeld`. Trois
+  // sources de dates dans un seul texte : un releve pouvait reconnaitre une
+  // borne cherchee dans la date d un AUTRE fait. On prend donc le premier
+  // `<span>` ENFANT DIRECT qui n est ni la pastille, ni la provenance, ni le
+  // ressort `.grow` — c est celui qui porte « von … bis … » / « seit … ».
+  const hist = [...k.querySelectorAll(".fp-hist .fp-hist-z")].map((z) => {
+    const eigen = [...z.children].find((x) => x.tagName === "SPAN"
+      && !x.classList.contains("kf-chip") && !x.classList.contains("fns")
+      && !x.classList.contains("grow"));
+    return {
+      name: nu((z.querySelector("b") || {}).innerText),
+      zeitraum: nu(eigen ? eigen.innerText : ""),
+      herkunft: nu((z.querySelector(".fns") || {}).innerText) || null,
+      // Une ligne EN EDITION n a plus de span de periode : elle porte deux
+      // champs de date. Le dire evite de la lire comme une ligne sans periode.
+      bearbeitung: !!z.querySelector("input[type=date]"),
+      aktiv: !!z.querySelector(".kf-chip.gruen"),
+      text: nu(z.innerText),
+    };
+  });
+  return {
+    sektion: true,
+    karte: {
+      titel: nu((k.querySelector(".kf-item-t") || {}).innerText),
+      fahrerChip: nu((chips.find((c) => c.text.includes("👤")) || {}).text) || null,
+      chips,
+      sperre: nu((k.querySelector(".kf-abl") || {}).innerText) || null,
+      historieKnopf: nu((k.querySelector(".kf-item-h .linkbtn") || {}).innerText) || null,
+      historieOffen: !!k.querySelector(".fp-hist"),
+      historie: hist,
+      periodeFormular: !!k.querySelector(".fp-periode-form"),
+    },
+  };
+}, kz);
+
+/** Deploie l Historie de la carte (le bouton « 🕓 Historie (n) » n existe que
+ *  s il y a au moins une entree). */
+const historieOeffnen = (page, kz) => page.evaluate((kz) => {
+  const nu = (s) => String(s || "").replace(/\s+/g, " ").trim();
+  const s = [...document.querySelectorAll("section.sec")]
+    .find((x) => nu((x.querySelector(".sec-n") || {}).innerText) === "🔗");
+  const k = s && [...s.querySelectorAll(".kf-item")].find((x) => nu((x.querySelector(".kf-item-t") || {}).innerText).includes(kz));
+  if (!k) return { ok: false, grund: "carte du vehicule absente de la section 🔗" };
+  if (k.querySelector(".fp-hist")) return { ok: true, schon: true };
+  const b = k.querySelector(".kf-item-h .linkbtn");
+  if (!b) return { ok: false, grund: "aucun bouton « 🕓 Historie » sur la carte : ce vehicule n a encore aucune periode" };
+  b.click();
+  return { ok: true, label: nu(b.innerText) };
+}, kz);
+
+/** Pose (ou retire) le Fahrer immediat par le select du PREMIER `.kf-lt-form`. */
+const fahrerSetzen = (page, kz, name) => page.evaluate(({ kz, name }) => {
+  const nu = (s) => String(s || "").replace(/\s+/g, " ").trim();
+  const s = [...document.querySelectorAll("section.sec")]
+    .find((x) => nu((x.querySelector(".sec-n") || {}).innerText) === "🔗");
+  const k = s && [...s.querySelectorAll(".kf-item")].find((x) => nu((x.querySelector(".kf-item-t") || {}).innerText).includes(kz));
+  if (!k) return { ok: false, grund: "carte du vehicule absente de la section 🔗" };
+  const sel = k.querySelector(".kf-lt-form select");
+  if (!sel) return { ok: false, grund: "le select « Aktueller Fahrer (sofort) » est absent de la carte" };
+  if (sel.disabled) return { ok: false, grund: "le select du Fahrer est desactive (droit d ecriture refuse, ou envoi en cours)" };
+  const opts = [...sel.options];
+  // Retirer le conducteur : la premiere option (« — niemand … ») porte value "".
+  const opt = name ? opts.find((x) => nu(x.textContent).includes(name)) : opts.find((x) => x.value === "");
+  if (!opt) return { ok: false, grund: `aucune option du select ne porte « ${name} »`, optionen: opts.map((x) => nu(x.textContent)).slice(0, 20) };
+  const setter = Object.getOwnPropertyDescriptor(window.HTMLSelectElement.prototype, "value").set;
+  sel.scrollIntoView({ block: "center" });
+  setter.call(sel, opt.value);
+  sel.dispatchEvent(new Event("change", { bubbles: true }));
+  return { ok: true, option: nu(opt.textContent), wert: opt.value, vorher: nu((opts.find((x) => x.selected) || {}).textContent || "") };
+}, { kz, name });
+
+/** Attend que la pastille « 👤 … » dise (ou cesse de dire) ce nom. Le fait est
+ *  la PASTILLE, jamais l option choisie dans le select. */
+async function fahrerAbwarten(page, kz, name, { da = true, sekunden = 45 } = {}) {
+  const t0 = Date.now();
+  let letzte = null;
+  for (;;) {
+    letzte = await zuordnungKarte(page, kz);
+    const chip = (letzte.karte && letzte.karte.fahrerChip) || "";
+    const jetzt = name ? chip.includes(name) : false;
+    if (jetzt === da) return { ok: true, chip, dauer_s: Math.round((Date.now() - t0) / 100) / 10, karte: letzte.karte };
+    if (Date.now() - t0 > sekunden * 1000)
+      return { ok: false, chip, dauer_s: Math.round((Date.now() - t0) / 100) / 10, karte: letzte.karte };
+    await warten(800);
+  }
+}
+
+/** Ouvre « ➕ Neue Periode (von–bis) » et pose ses trois champs. */
+const periodeFormular = (page, { kz, name, von, bis }) => page.evaluate(({ kz, name, von, bis }) => {
+  const nu = (s) => String(s || "").replace(/\s+/g, " ").trim();
+  const s = [...document.querySelectorAll("section.sec")]
+    .find((x) => nu((x.querySelector(".sec-n") || {}).innerText) === "🔗");
+  const k = s && [...s.querySelectorAll(".kf-item")].find((x) => nu((x.querySelector(".kf-item-t") || {}).innerText).includes(kz));
+  if (!k) return { ok: false, grund: "carte du vehicule absente de la section 🔗" };
+  const formen = [...k.querySelectorAll(".kf-lt-form")];
+  const zweite = formen[1];
+  if (!zweite) return { ok: false, grund: "le second bloc de la carte (Neue Periode) est absent" };
+  if (!k.querySelector(".fp-periode-form")) {
+    const b = zweite.querySelector("button.linkbtn");
+    if (!b) return { ok: false, grund: "le lien « ➕ Neue Periode (von–bis) » est absent de la carte" };
+    b.click();
+    return { ok: true, geoeffnet: true };
+  }
+  const form = k.querySelector(".fp-periode-form");
+  const sel = form.querySelector("select");
+  const daten = [...form.querySelectorAll("input[type=date]")];
+  // Les deux rendent la VERIFICATION, jamais le geste (voir `formularFuellen`).
+  const setzenS = (el, wert) => {
+    const opt = [...el.options].find((x) => nu(x.textContent).includes(wert));
+    if (!opt) return false;
+    const setter = Object.getOwnPropertyDescriptor(window.HTMLSelectElement.prototype, "value").set;
+    setter.call(el, opt.value);
+    el.dispatchEvent(new Event("change", { bubbles: true }));
+    return el.value === opt.value;
+  };
+  const setzenD = (el, wert) => {
+    const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value").set;
+    el.focus();
+    setter.call(el, String(wert));
+    el.dispatchEvent(new Event("input", { bubbles: true }));
+    el.dispatchEvent(new Event("change", { bubbles: true }));
+    return String(el.value) === String(wert);
+  };
+  const getan = {
+    fahrer: sel ? setzenS(sel, name) : false,
+    von: daten[0] ? setzenD(daten[0], von) : false,
+    bis: daten[1] ? setzenD(daten[1], bis == null ? "" : bis) : false,
+  };
+  const fehlt = Object.entries(getan).filter(([, v]) => !v).map(([x]) => x);
+  return { ok: !fehlt.length, getan, fehlt, hinweis: nu((form.querySelector(".fns") || {}).innerText) };
+}, { kz, name, von, bis });
+
+/** Clique « ✓ Periode speichern » (le `button.btn-mini.gruen` du formulaire). */
+const periodeSpeichern = (page, kz) => page.evaluate((kz) => {
+  const nu = (s) => String(s || "").replace(/\s+/g, " ").trim();
+  const s = [...document.querySelectorAll("section.sec")]
+    .find((x) => nu((x.querySelector(".sec-n") || {}).innerText) === "🔗");
+  const k = s && [...s.querySelectorAll(".kf-item")].find((x) => nu((x.querySelector(".kf-item-t") || {}).innerText).includes(kz));
+  const b = k && k.querySelector(".fp-periode-form button.btn-mini");
+  if (!b) return { ok: false, grund: "bouton « ✓ Periode speichern » absent du formulaire de periode" };
+  if (b.disabled) return { ok: false, grund: "le bouton « ✓ Periode speichern » est ferme (envoi en cours ?)" };
+  b.click();
+  return { ok: true, label: nu(b.innerText) };
+}, kz);
+
+/** Relit l Historie jusqu a ce qu une entree reponde au filtre, ou le cap. */
+async function historieAbwarten(page, kz, passt, { sekunden = 45, da = true } = {}) {
+  const t0 = Date.now();
+  let letzte = null;
+  for (;;) {
+    await historieOeffnen(page, kz);
+    await warten(300);
+    letzte = await zuordnungKarte(page, kz);
+    const hist = (letzte.karte && letzte.karte.historie) || [];
+    const treffer = hist.filter(passt);
+    if ((treffer.length > 0) === da)
+      return { ok: true, treffer, historie: hist, dauer_s: Math.round((Date.now() - t0) / 100) / 10 };
+    if (Date.now() - t0 > sekunden * 1000)
+      return { ok: false, treffer, historie: hist, dauer_s: Math.round((Date.now() - t0) / 100) / 10 };
+    await warten(900);
+  }
+}
+
+/** Les deux boutons d une ligne d Historie : [0] ✎ bearbeiten, [1] 🗑 löschen
+ *  (`.linkbtn.del`). L ORDRE ne se traduit pas. */
+const historieAktion = (page, { kz, index, was }) => page.evaluate(({ kz, index, was }) => {
+  const nu = (s) => String(s || "").replace(/\s+/g, " ").trim();
+  const s = [...document.querySelectorAll("section.sec")]
+    .find((x) => nu((x.querySelector(".sec-n") || {}).innerText) === "🔗");
+  const k = s && [...s.querySelectorAll(".kf-item")].find((x) => nu((x.querySelector(".kf-item-t") || {}).innerText).includes(kz));
+  const z = k && [...k.querySelectorAll(".fp-hist .fp-hist-z")][index];
+  if (!z) return { ok: false, grund: "ligne d Historie introuvable a cet index" };
+  const knoepfe = [...z.querySelectorAll("button.linkbtn")];
+  const b = was === "loeschen" ? (z.querySelector("button.linkbtn.del") || knoepfe[1]) : knoepfe[0];
+  if (!b) return { ok: false, grund: `bouton « ${was} » absent de la ligne d Historie` };
+  b.scrollIntoView({ block: "center" });
+  b.click();
+  return { ok: true, label: nu(b.innerText), zeile: nu(z.innerText) };
+}, { kz, index, was });
+
+/** Dans une ligne d Historie EN EDITION : pose les bornes et enregistre. */
+const historieEditSpeichern = (page, { kz, index, von, bis }) => page.evaluate(({ kz, index, von, bis }) => {
+  const nu = (s) => String(s || "").replace(/\s+/g, " ").trim();
+  const s = [...document.querySelectorAll("section.sec")]
+    .find((x) => nu((x.querySelector(".sec-n") || {}).innerText) === "🔗");
+  const k = s && [...s.querySelectorAll(".kf-item")].find((x) => nu((x.querySelector(".kf-item-t") || {}).innerText).includes(kz));
+  const z = k && [...k.querySelectorAll(".fp-hist .fp-hist-z")][index];
+  if (!z) return { ok: false, grund: "ligne d Historie introuvable a cet index" };
+  const daten = [...z.querySelectorAll("input[type=date]")];
+  if (daten.length < 2) return { ok: false, grund: `la ligne n est pas en edition : ${daten.length} champ(s) de date au lieu de deux` };
+  const setzen = (el, wert) => {
+    const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value").set;
+    el.focus();
+    setter.call(el, String(wert));
+    el.dispatchEvent(new Event("input", { bubbles: true }));
+    el.dispatchEvent(new Event("change", { bubbles: true }));
+    return String(el.value) === String(wert);
+  };
+  const getan = {};
+  if (von != null) getan.von = setzen(daten[0], von);
+  if (bis != null) getan.bis = setzen(daten[1], bis);
+  const fehlt = Object.entries(getan).filter(([, v]) => !v).map(([x]) => x);
+  // On n enregistre pas une ligne dont les bornes ne sont pas posees : le
+  // refus qui suivrait serait celui de l instrument, pas celui de l app.
+  if (fehlt.length) return { ok: false, getan, fehlt,
+    grund: `les bornes de la ligne en edition ne se posent pas (${fehlt.join(", ")}) : rien n est enregistre` };
+  const b = [...z.querySelectorAll("button.linkbtn")][0];
+  if (!b) return { ok: false, grund: "bouton « ✓ Speichern » absent de la ligne en edition" };
+  b.click();
+  return { ok: true, label: nu(b.innerText), getan };
+}, { kz, index, von, bis });
+
+/** ACCROCHE UNE PIECE DU LOT A UNE FICHE DU LOT.
+ *
+ *  Une periode BORNEE posee par « ➕ Neue Periode » sur le vehicule nomme :
+ *  elle donne au decompte de la boite de suppression quelque chose a compter,
+ *  et elle part avec la cascade de CETTE fiche-la. La garde du prefixe est
+ *  repetee ici : on n accroche rien a un vehicule du monde. */
+async function periodeAnhaengen(page, o, g, kz) {
+  if (!/^BE-FP1/i.test(String(kz || "").trim())) {
+    return { ok: false, grund: `« ${kz} » ne porte pas la marque du lot (BE-FP1) : le lot n ecrit pas sur un vehicule du monde` };
+  }
+  const FAHRER = fahrerWaehlen(g);
+  if (!FAHRER.id) return { ok: false, grund: FAHRER.grund };
+  const fs = await fuehrerscheinSichern(page, o, g);
+  if (!fs.ok) return { ok: false, grund: `precondition du permis : ${fs.grund}` };
+  const auf = await zumSchirm(page, o, "fzzuord", "Auto ↔ Mitarbeiter");
+  if (!auf.ok) return { ok: false, grund: auf.grund };
+  const von = xVon(g), bis = xBis(g);
+  const passt = (z) => z.name.includes(FAHRER.name)
+    && traegtDatum(z.zeitraum, von) && traegtDatum(z.zeitraum, bis);
+
+  const schon = await historieAbwarten(page, kz, passt, { sekunden: 4 });
+  if (schon.treffer.length) return { ok: true, schon: true, zeile: schon.treffer[0], periode: { von, bis } };
+
+  const karte = await zuordnungKarte(page, kz);
+  if (!karte.sektion || !karte.karte) {
+    return { ok: false, lu: { plaketten: karte.plaketten || null },
+      grund: `aucune carte « ${kz} » dans la section 🔗 ZUORDNUNG` };
+  }
+  const oeffnen = await periodeFormular(page, { kz, name: FAHRER.name, von, bis });
+  if (!oeffnen.ok) return { ok: false, grund: oeffnen.grund };
+  await warten(700);
+  const gefuellt = await periodeFormular(page, { kz, name: FAHRER.name, von, bis });
+  if (!gefuellt.ok) {
+    return { ok: false, lu: { gefuellt },
+      grund: `le formulaire « Neue Periode » ne prend pas ses champs (${(gefuellt.fehlt || []).join(", ")})` };
+  }
+  const klick = await periodeSpeichern(page, kz);
+  if (!klick.ok) return { ok: false, grund: klick.grund };
+  const gelesen = await historieAbwarten(page, kz, passt, { sekunden: 45 });
+  if (!gelesen.treffer.length) {
+    const toasts = await toastsHolen(page).catch(() => []);
+    return { ok: false, lu: { historie: gelesen.historie, toasts },
+      grund: `la periode ${von} → ${bis} n apparait pas dans l Historie de « ${kz} » 45 s apres « ✓ Periode speichern »`
+        + (toasts.length ? ` ; l ecran a dit : « ${toasts.map((t) => t.text).join(" | ").slice(0, 160)} »` : "") };
+  }
+  return { ok: true, schon: false, zeile: gelesen.treffer[0], periode: { von, bis } };
+}
+
+// ------------------------------------------------------------
+//  LA FÜHRERSCHEIN-DATENBANK
+// ------------------------------------------------------------
+/** L en-tete compte (n/total) et les pastilles de bilan, puis la ligne d un
+ *  homme nomme. Le nom vient du monde, jamais d un libelle d ecran. */
+const fuehrerscheinLesen = (page, name) => page.evaluate((name) => {
+  const nu = (s) => String(s || "").replace(/\s+/g, " ").trim();
+  const s = [...document.querySelectorAll("section.sec")]
+    .find((x) => nu((x.querySelector(".sec-n") || {}).innerText) === "🪪");
+  if (!s) return { sektion: false };
+  const kopf = nu((s.querySelector(".sec-t") || {}).innerText);
+  const bilanz = [...s.querySelectorAll(".sec-b > .kf-lt-akt .kf-chip")].map((c) => nu(c.innerText));
+  const t = s.querySelector("table.tbl");
+  if (!t) return { sektion: true, kopf, bilanz, tabelle: false };
+  const zeilen = [...t.querySelectorAll("tbody tr")].map((tr) => {
+    const td = [...tr.querySelectorAll("td")];
+    return {
+      name: nu(td[0] && td[0].innerText),
+      nummer: nu(td[1] && td[1].innerText),
+      klasse: nu(td[2] && td[2].innerText),
+      gueltigBis: nu(td[3] && td[3].innerText),
+      status: nu(td[4] && td[4].innerText),
+      statusKlassen: (td[4] && td[4].querySelector(".kf-chip") || {}).className || "",
+      auto: nu(td[5] && td[5].innerText),
+    };
+  });
+  return { sektion: true, kopf, bilanz, tabelle: true, anzahl: zeilen.length,
+    zeile: zeilen.find((z) => z.name.includes(name)) || null,
+    namen: zeilen.map((z) => z.name).slice(0, 20) };
+}, name);
+
+/** Ouvre le ✎ de la ligne d un homme. */
+const fuehrerscheinEditOeffnen = (page, name) => page.evaluate((name) => {
+  const nu = (s) => String(s || "").replace(/\s+/g, " ").trim();
+  const s = [...document.querySelectorAll("section.sec")]
+    .find((x) => nu((x.querySelector(".sec-n") || {}).innerText) === "🪪");
+  if (!s) return { ok: false, grund: "section 🪪 (FÜHRERSCHEIN-DATENBANK) absente" };
+  const tr = [...s.querySelectorAll("table.tbl tbody tr")]
+    .find((x) => nu((x.querySelector("td") || {}).innerText).includes(name));
+  if (!tr) return { ok: false, grund: `aucune ligne au nom de « ${name} » dans la FÜHRERSCHEIN-DATENBANK` };
+  const b = tr.querySelector("button.linkbtn");
+  if (!b) return { ok: false, grund: "le bouton ✎ est absent de la ligne (droit d ecriture refuse ?)" };
+  b.scrollIntoView({ block: "center" });
+  b.click();
+  return { ok: true };
+}, name);
+
+/** Remplit et enregistre le formulaire de permis (dans la section 🪪). */
+const fuehrerscheinFuellen = (page, { nummer, klasse, gueltigBis }) => page.evaluate(({ nummer, klasse, gueltigBis }) => {
+  const nu = (s) => String(s || "").replace(/\s+/g, " ").trim();
+  const s = [...document.querySelectorAll("section.sec")]
+    .find((x) => nu((x.querySelector(".sec-n") || {}).innerText) === "🪪");
+  const box = s && s.querySelector(".kf-item.blau .fp-form");
+  if (!box) return { ok: false, grund: "le formulaire de permis n est pas ouvert (.kf-item.blau .fp-form absent)" };
+  const texte = [...box.querySelectorAll("input")].filter((i) => !i.type || i.type === "text");
+  const datum = [...box.querySelectorAll("input[type=date]")][0];
+  const sel = box.querySelector("select");
+  // Ici aussi : on rend la VERIFICATION, jamais le geste (voir `formularFuellen`).
+  const setzen = (el, wert, select) => {
+    if (select) {
+      const opt = [...el.options].find((x) => x.value === String(wert) || nu(x.textContent) === String(wert));
+      if (!opt) return false;
+      const setter = Object.getOwnPropertyDescriptor(window.HTMLSelectElement.prototype, "value").set;
+      setter.call(el, opt.value);
+      el.dispatchEvent(new Event("change", { bubbles: true }));
+      return el.value === opt.value;
+    }
+    const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value").set;
+    el.focus();
+    setter.call(el, String(wert));
+    el.dispatchEvent(new Event("input", { bubbles: true }));
+    el.dispatchEvent(new Event("change", { bubbles: true }));
+    return String(el.value) === String(wert);
+  };
+  const getan = {
+    nummer: texte[0] ? setzen(texte[0], nummer) : false,
+    klasse: sel ? setzen(sel, klasse, true) : false,
+    gueltigBis: datum ? setzen(datum, gueltigBis) : false,
+  };
+  const fehlt = Object.entries(getan).filter(([, v]) => !v).map(([k]) => k);
+  return { ok: !fehlt.length, getan, fehlt };
+}, { nummer, klasse, gueltigBis });
+
+const fuehrerscheinSpeichern = (page) => page.evaluate(() => {
+  const nu = (s) => String(s || "").replace(/\s+/g, " ").trim();
+  const s = [...document.querySelectorAll("section.sec")]
+    .find((x) => nu((x.querySelector(".sec-n") || {}).innerText) === "🪪");
+  const b = s && s.querySelector(".kf-item.blau button.btn-prim");
+  if (!b) return { ok: false, grund: "bouton « Speichern » absent du formulaire de permis" };
+  if (b.disabled) return { ok: false, grund: "le bouton « Speichern » du permis est ferme" };
+  b.click();
+  return { ok: true, label: nu(b.innerText) };
+});
+
+/** UNE LIGNE VIDE — le tableau ecrit « — » quand le champ n existe pas. */
+const leerFeld = (v) => { const s = String(v == null ? "" : v).replace(/\s+/g, " ").trim(); return s === "" || s === "—" || s === "-"; };
+
+/** LE PAPIER D UN HOMME NE SE REECRIT PAS POUR FAIRE PASSER UNE RECETTE.
+ *
+ *  Le lot n a le droit d ECRIRE un permis que sur une ligne VIDE : c est alors
+ *  un ajout, un objet qu il fabrique. Des que la ligne porte deja un numero ou
+ *  une date de validite, la remplir est un ECRASEMENT — et la garde d avant
+ *  (`/gruen/`) en faisait justement une cible : tout permis non vert (expire a
+ *  dessein pour un scenario de refus, « laeuft bald ab », pose par un autre
+ *  lot ou au pupitre) etait reecrit en silence, sans que rien ne soit repose. */
+function fuehrerscheinDarfSchreiben(zeile) {
+  if (!zeile) return { darf: false, grund: "aucune ligne a ce nom dans la FÜHRERSCHEIN-DATENBANK" };
+  if (leerFeld(zeile.nummer) && leerFeld(zeile.gueltigBis)) return { darf: true };
+  return { darf: false,
+    grund: `${zeile.name} porte DEJA un permis (n° « ${zeile.nummer} », valable jusqu au « ${zeile.gueltigBis} », statut « ${zeile.status} ») : `
+      + "le lot n ecrit un permis que sur une ligne vide, il ne reecrit pas le papier d un homme" };
+}
+
+/** LA PRECONDITION DES QUATRE ANCRES DE ZUORDNUNG : le conducteur du lot a un
+ *  permis valable. Sans lui la porte refuse — et elle a raison (decision de
+ *  Wilfrid du 07.08, JOSAN-P1-033).
+ *
+ *  Le permis pose ici est LAISSE en place : il est le papier d un homme du
+ *  monde, pas un brouillon, et le defaire dans un chemin de sortie sur deux
+ *  laisserait la maison dans un etat que personne n a choisi. Ce que le lot
+ *  s interdit, c est d ECRASER un permis trouve — voir ci-dessus. */
+async function fuehrerscheinSichern(page, o, g) {
+  const FAHRER = fahrerWaehlen(g);
+  if (!FAHRER.id) return { ok: false, grund: FAHRER.grund };
+  const FAHRER_NAME = FAHRER.name;
+  const auf = await zumSchirm(page, o, "fzzuord", "Auto ↔ Mitarbeiter");
+  if (!auf.ok) return { ok: false, grund: auf.grund };
+  const vorher = await fuehrerscheinLesen(page, FAHRER_NAME);
+  if (!vorher.sektion) return { ok: false, grund: "la section 🪪 (FÜHRERSCHEIN-DATENBANK) n est pas rendue" };
+  if (vorher.zeile && /gruen/.test(vorher.zeile.statusKlassen)) return { ok: true, schon: true, zeile: vorher.zeile };
+  const darf = fuehrerscheinDarfSchreiben(vorher.zeile);
+  if (!darf.darf) return { ok: false, zeile: vorher.zeile, grund: darf.grund };
+  const offen = await fuehrerscheinEditOeffnen(page, FAHRER_NAME);
+  if (!offen.ok) return { ok: false, grund: offen.grund };
+  await warten(600);
+  const gefuellt = await fuehrerscheinFuellen(page, { nummer: fsNummer(g), klasse: FS_KLASSE, gueltigBis: FS_BIS });
+  if (!gefuellt.ok) return { ok: false, grund: `formulaire de permis : champs non poses (${gefuellt.fehlt.join(", ")})` };
+  const klick = await fuehrerscheinSpeichern(page);
+  if (!klick.ok) return { ok: false, grund: klick.grund };
+  for (let i = 0; i < 45; i++) {
+    await warten(1000);
+    const z = await fuehrerscheinLesen(page, FAHRER_NAME);
+    if (z.zeile && /gruen/.test(z.zeile.statusKlassen)) return { ok: true, schon: false, zeile: z.zeile };
+  }
+  const toasts = await toastsHolen(page).catch(() => []);
+  return { ok: false, grund: `le permis de ${FAHRER_NAME} n est pas passe au vert 45 s apres « Speichern »`, toasts };
+}
+
+// ------------------------------------------------------------
+//  LE DEPART COMMUN D UNE ANCRE
+// ------------------------------------------------------------
+async function anfangLot(page) {
+  await toastsHorchen(page).catch(() => null);
+  await toastsHolen(page).catch(() => []);
+}
+
+const BASIS_FAHRZEUG = (g) => ({
+  name: "BE-FP1 Prüfwagen",
+  typ: "auto",
+  verbrauch: "",          // vide = herite de l Einstellung, puis du Standard
+  tuevBis: "2027-09-30",
+  status: "verfuegbar",
+  notiz: `BE-Lauf fuhrpark lot 1 · ${tagVon(g)}`,
+});
+
+export const GESTE = {
+
+  // ----------------------------------------------------------
+  //  S110 · Fahrzeugliste › ＋ Fahrzeug hinzufügen / ✎ Bearbeiten.
+  //  Fiche : le bouton ouvre `FahrzeugFormular` en tete de liste ; la saisie
+  //  passe par `fuhrparkRepository.speichern`, qui refuse un Kennzeichen vide,
+  //  un type inconnu, un Verbrauch <= 0, un statut inconnu et un Kennzeichen
+  //  DEJA pris ; le refus s ecrit DANS le formulaire (S11) et la saisie reste.
+  //  Cette ancre porte les DEUX moities du titre : on cree, on relit apres
+  //  rechargement (le seul temoin que le serveur a garde), puis on rouvre la
+  //  MEME fiche par « ✎ Bearbeiten » et on repousse le TÜV — le document dit
+  //  que l ancienne date est alors nommee separement dans la trace.
+  //
+  //  SUR UNE PLAQUE NEUVE A CHAQUE PASSAGE (`KZ_NEU`). Tant que l ancre
+  //  travaillait sur une plaque LAISSEE en place, le deuxieme lauf retrouvait
+  //  la fiche et rendait PASS sans avoir ouvert « ＋ Fahrzeug hinzufügen » : la
+  //  moitie CREATION n etait plus mesuree, justement au rejeu. La fiche du lauf
+  //  est retiree en sortant — c est un objet du lot — et ce que le menage a
+  //  fait est dit dans `lu.aufgeraeumt` ; s il echoue, la fiche restee porte la
+  //  marque `BE-FP1 N…` et ne ressemble a aucune fiche du monde.
+  // ----------------------------------------------------------
+  "fuhrpark-fahrzeug-anlegen": async (page, o, g) => {
+    await anfangLot(page);
+    const auf = await zumSchirm(page, o, "fzliste", "Fahrzeugliste");
+    if (!auf.ok) return { statut: "BLOCKED", grund: auf.grund };
+
+    const vorher = await karteVon(page, SEK.fahrzeuge, KZ_NEU);
+    if (!vorher.sektion) {
+      return { statut: "BLOCKED",
+        grund: "la section 🚙 « FUHRPARK — FAHRZEUGE » n est pas rendue sur l ecran Fahrzeugliste" };
+    }
+    if (vorher.karte) {
+      return { statut: "BLOCKED", lu: { karte: vorher.karte },
+        grund: `la plaque du lauf « ${KZ_NEU} » est deja dans le parc : la clause de CREATION ne se mesure pas sur une fiche trouvee` };
+    }
+
+    // 1. CREER — et c est bien la creation qui est mesuree, jamais un rejeu.
+    const basis = BASIS_FAHRZEUG(g);
+    const gesichert = await fahrzeugSichern(page, o, g, KZ_NEU, basis);
+    if (!gesichert.ok) return { statut: gesichert.art || "FAIL", lu: gesichert.lu || null, grund: gesichert.grund };
+    if (gesichert.schon) {
+      return { statut: "BLOCKED", lu: { karte: gesichert.karte },
+        grund: `« ${KZ_NEU} » etait deja la : « ＋ Fahrzeug hinzufügen » n a pas ete joue, et un PASS ne mesurerait rien` };
+    }
+    const angelegt = gesichert.karte;
+
+    // LE MENAGE DE LA FICHE DU LAUF, SUR TOUS LES CHEMINS DE SORTIE. Il ne
+    // touche qu a `KZ_NEU`, fabriquee dix lignes plus haut par cette ancre.
+    let aufgeraeumt = null;
+    const aufraeumen = async () => {
+      if (aufgeraeumt) return aufgeraeumt;
+      try {
+        await frageSchliessen(page);
+        const lage = await formularLage(page);
+        if (lage.offen) await formularAbbrechen(page);
+        const auf3 = await zumSchirm(page, o, "fzliste", "Fahrzeugliste");
+        if (!auf3.ok) { aufgeraeumt = { ok: false, grund: auf3.grund, rest_im_parc: KZ_NEU }; return aufgeraeumt; }
+        const fort = await fahrzeugEntfernen(page, KZ_NEU);
+        aufgeraeumt = fort.ok ? { ok: true } : { ok: false, grund: fort.grund, rest_im_parc: KZ_NEU };
+      } catch (e) {
+        aufgeraeumt = { ok: false, grund: String((e && e.message) || e), rest_im_parc: KZ_NEU };
+      }
+      return aufgeraeumt;
+    };
+    const raus = async (ergebnis) => {
+      const a = await aufraeumen();
+      return { ...ergebnis, lu: { ...(ergebnis.lu || {}), aufgeraeumt: a } };
+    };
+
+    // 2. RELIRE APRES RECHARGEMENT — « React affiche » n est pas « le serveur
+    //    a garde » (doctrine B, REZEPTE §7.16).
+    const neu = await neuLaden(page, o);
+    if (!neu.ok) return raus({ statut: "FAIL", lu: { angelegt }, grund: neu.grund });
+    const auf2 = await zumSchirm(page, o, "fzliste", "Fahrzeugliste");
+    if (!auf2.ok) return raus({ statut: "FAIL", lu: { angelegt }, grund: auf2.grund });
+    const nachLaden = await karteAbwarten(page, SEK.fahrzeuge, KZ_NEU, { da: true, sekunden: 30 });
+    if (!nachLaden.karte) {
+      return raus({ statut: "FAIL", lu: { angelegt, schreibungen: neu.schreibungen },
+        grund: `la fiche « ${KZ_NEU} » a ete relue a l ecran puis a disparu au rechargement : l ecriture n a pas ete gardee` });
+    }
+
+    // 3. MODIFIER par « ✎ Bearbeiten » — bouton [0] des actions de la carte.
+    const bearbeiten = await page.evaluate((kz) => {
+      const nu = (s) => String(s || "").replace(/\s+/g, " ").trim();
+      const s = [...document.querySelectorAll("section.sec")]
+        .find((x) => nu((x.querySelector(".sec-n") || {}).innerText) === "🚙");
+      const k = s && [...s.querySelectorAll(".kf-item")].filter((x) => !x.classList.contains("blau"))
+        .find((x) => nu((x.querySelector(".kf-item-t") || {}).innerText).includes(kz));
+      if (!k) return { ok: false, grund: "carte introuvable au moment de l edition" };
+      const b = [...k.querySelectorAll(".kf-lt-akt button")][0];
+      if (!b) return { ok: false, grund: "le bouton ✎ Bearbeiten est absent de la carte (droit d ecriture refuse ?)" };
+      b.scrollIntoView({ block: "center" });
+      b.click();
+      return { ok: true, label: nu(b.innerText) };
+    }, KZ_NEU);
+    if (!bearbeiten.ok) return raus({ statut: "BLOCKED", lu: { angelegt, nachLaden: nachLaden.karte }, grund: bearbeiten.grund });
+    await warten(800);
+
+    // LA CARTE BLEUE QUI S OUVRE DOIT ETRE L EDITION DE CETTE FICHE-LA : un ✎
+    // d une autre carte, ou un formulaire de creation reste ouvert, et
+    // l ecriture qui suit partirait sur un AUTRE objet.
+    const lageEdit = await formularLage(page);
+    if (!lageEdit.offen || lageEdit.art !== "edit" || String(lageEdit.kennzeichen || "").trim() !== KZ_NEU) {
+      return raus({ statut: "BLOCKED", lu: { angelegt, lage: lageEdit },
+        grund: `apres « ✎ Bearbeiten » la carte bleue porte « ${lageEdit.titel || "—"} » / Kennzeichen « ${lageEdit.kennzeichen || "—"} » `
+          + `au lieu de l edition de « ${KZ_NEU} » : rien n est ecrit` });
+    }
+
+    const neuerName = `BE-FP1 Prüfwagen (bearbeitet) ${LAUF_MARKE}`;
+    const neuesTuev = tagPlus(basis.tuevBis, 61);
+    const gefuellt = await formularFuellen(page, { name: neuerName, tuevBis: neuesTuev,
+      notiz: `${basis.notiz} · bearbeitet` });
+    if (!gefuellt.ok) {
+      return raus({ statut: "FAIL", lu: { angelegt, nachLaden: nachLaden.karte, gefuellt },
+        grund: `le formulaire d edition ne prend pas ses champs (${gefuellt.fehlt.join(", ")})` });
+    }
+    const klick2 = await formularSpeichern(page);
+    if (!klick2.ok) return raus({ statut: "FAIL", lu: { angelegt, gefuellt }, grund: klick2.grund });
+    const zu2 = await formularGeschlossenAbwarten(page);
+
+    // 4. RELIRE LA MODIFICATION sur la carte : le nom neuf, et la pastille TÜV
+    //    a la date repoussee (une pastille, jamais un bouton).
+    let bearbeitet = null;
+    const t0 = Date.now();
+    for (let i = 0; i < 45; i++) {
+      await warten(1000);
+      const k = await karteVon(page, SEK.fahrzeuge, KZ_NEU);
+      bearbeitet = k.karte;
+      if (bearbeitet && bearbeitet.titel.includes("(bearbeitet)")) break;
+    }
+    const toasts = await toastsHolen(page).catch(() => []);
+    if (!bearbeitet || !bearbeitet.titel.includes("(bearbeitet)")) {
+      return raus({ statut: "FAIL", lu: { angelegt, nachLaden: nachLaden.karte, bearbeitet, zu2, toasts },
+        grund: `la carte « ${KZ_NEU} » ne porte pas le nom modifie 45 s apres « Fahrzeug speichern »`
+          + (zu2.fehler ? ` ; le formulaire dit : « ${zu2.fehler} »` : "") });
+    }
+    // LA PASTILLE, PAS LE BOUTON : le TÜV repousse se lit dans le chip de la
+    // carte. S il montre encore l ancienne date, l ecran CONTREDIT la saisie —
+    // c est un FAIL, pas une note en bas de page.
+    const tuevChip = (bearbeitet.chips.find((c) => c.text.includes("TÜV")) || {}).text || "";
+    const tuevStimmt = traegtDatum(tuevChip, neuesTuev);
+    if (!tuevStimmt) {
+      return raus({ statut: "FAIL", lu: { angelegt, bearbeitet, tuevChip, tuevErwartet: neuesTuev, toasts },
+        grund: `la pastille TÜV de « ${KZ_NEU} » dit « ${tuevChip} » alors que la fiche vient d etre enregistree avec le ${neuesTuev}` });
+    }
+
+    const weg = await aufraeumen();
+    return { statut: "PASS", lu: {
+      kennzeichen: KZ_NEU,
+      angelegt: { titel: angelegt.titel, chips: angelegt.chips.map((c) => c.text), zeilen: angelegt.zeilen },
+      nachRechargement: { titel: nachLaden.karte.titel, chips: nachLaden.karte.chips.map((c) => c.text) },
+      bearbeitet: { titel: bearbeitet.titel, chips: bearbeitet.chips.map((c) => c.text), notiz: bearbeitet.notiz },
+      tuevChip, tuevErwartet: neuesTuev, tuevChipStimmt: tuevStimmt,
+      dauer_s: Math.round((Date.now() - t0) / 100) / 10,
+      aufgeraeumt: weg,
+      toasts, schreibungen: neu.schreibungen,
+      hinweis: "plaque NEUVE a chaque lauf : « ＋ Fahrzeug hinzufügen » est joue et relu a chaque rejeu, "
+        + "et la fiche du lauf est retiree en sortant (objet du lot, jamais une fiche du monde)",
+    } };
+  },
+
+  // ----------------------------------------------------------
+  //  S110 · Fahrzeugliste › 🗑 Löschen.
+  //  Fiche : acte SANS CORBEILLE. L ecran compte d abord ce que la
+  //  suppression EMPORTE (`fahrzeugKaskadeUmfang`), la boite le dit en
+  //  clair, annonce « Dieser Schritt ist unwiderruflich » et exige que le
+  //  mot « LÖSCHEN » soit RETAPE. Confirme, `fuhrparkRepository.loeschen`
+  //  retire le vehicule et ses six collections liees.
+  //
+  //  ON NE SUPPRIME PAS UNE FICHE DU MONDE. Les huit vehicules de VT2609
+  //  portent l historique de quatorze jours ; les effacer detruirait ce que
+  //  d autres lots relisent. Cette ancre fabrique donc SA fiche jetable
+  //  (`BE-FP1 X`), la relit, puis la supprime — c est le meme geste, sur un
+  //  objet dont la perte ne coute rien. Le 🗑 est ici clique a la main, et non
+  //  par `fahrzeugEntfernen`, parce que c est la BOITE que cette ancre doit
+  //  mesurer avant de confirmer ; la plaque visee est la constante `KZ_WEG`,
+  //  qui ne peut designer aucune fiche du monde.
+  //
+  //  LA CLAUSE CENTRALE DE LA FICHE, C EST LE DECOMPTE. « L ecran compte
+  //  d abord ce que la suppression EMPORTE … la boite le dit en clair, chiffre
+  //  (Mit gelöscht werden: 3 Protokolle, 12 Zuordnungen …) ». Sur une fiche
+  //  VIERGE, la boite dit au contraire qu il ne pend rien : le geste passe, et
+  //  la seule chose que la fiche presente comme la raison d etre de cette
+  //  boite n est jamais mesuree. On accroche donc a la fiche jetable UNE piece
+  //  fabriquee par le lot — une periode bornee — et l on EXIGE que la boite la
+  //  compte. La piece part avec la cascade : rien du monde n est engage. Si
+  //  elle ne peut pas etre accrochee, l ancre rend BLOCKED en le nommant : un
+  //  BLOCKED honnete vaut mieux qu un vert sur une clause non mesuree.
+  // ----------------------------------------------------------
+  "fuhrpark-fahrzeug-loeschen": async (page, o, g) => {
+    await anfangLot(page);
+    const gesichert = await fahrzeugSichern(page, o, g, KZ_WEG, {
+      ...BASIS_FAHRZEUG(g), name: "BE-FP1 Abgangswagen", notiz: `BE-Lauf fuhrpark lot 1 · zu löschen · ${tagVon(g)}`,
+    });
+    if (!gesichert.ok) return { statut: "BLOCKED", lu: gesichert.lu || null,
+      grund: `la fiche jetable n a pas pu etre fabriquee a l ecran : ${gesichert.grund}` };
+
+    // 1. ACCROCHER LA PIECE QUE LA BOITE DEVRA COMPTER.
+    const angehaengt = await periodeAnhaengen(page, o, g, KZ_WEG);
+    if (!angehaengt.ok) {
+      return { statut: "BLOCKED", lu: angehaengt.lu || null,
+        grund: "le decompte chiffre de la cascade ne peut pas etre mesure : aucune piece du lot n a pu etre accrochee a "
+          + `« ${KZ_WEG} » — ${angehaengt.grund}` };
+    }
+
+    const zurueck = await zumSchirm(page, o, "fzliste", "Fahrzeugliste");
+    if (!zurueck.ok) return { statut: "BLOCKED", lu: { angehaengt: angehaengt.zeile }, grund: zurueck.grund };
+    const vorher = await kartenLesen(page, SEK.fahrzeuge);
+    const klick = await page.evaluate((kz) => {
+      const nu = (s) => String(s || "").replace(/\s+/g, " ").trim();
+      const s = [...document.querySelectorAll("section.sec")]
+        .find((x) => nu((x.querySelector(".sec-n") || {}).innerText) === "🚙");
+      const k = s && [...s.querySelectorAll(".kf-item")].filter((x) => !x.classList.contains("blau"))
+        .find((x) => nu((x.querySelector(".kf-item-t") || {}).innerText).includes(kz));
+      if (!k) return { ok: false, grund: "carte du vehicule jetable introuvable" };
+      const knoepfe = [...k.querySelectorAll(".kf-lt-akt button")];
+      const b = knoepfe[1];
+      if (!b) return { ok: false, grund: `la carte ne porte que ${knoepfe.length} bouton(s) d action : le 🗑 Löschen manque (droit d ecriture refuse ?)` };
+      b.scrollIntoView({ block: "center" });
+      b.click();
+      return { ok: true, label: nu(b.innerText) };
+    }, KZ_WEG);
+    if (!klick.ok) return { statut: "BLOCKED", grund: klick.grund };
+
+    // LA BOITE D ABORD : un geste arrete sur une question ne rend rien.
+    let frage = null;
+    for (let i = 0; i < 20 && !frage; i++) { await warten(400); frage = await frageLesen(page); }
+    if (!frage) {
+      return { statut: "FAIL",
+        grund: "aucune boite de confirmation apres le 🗑 : la suppression d un vehicule ne doit jamais partir sans question (n°145, regle 1 du 04.09)" };
+    }
+
+    // 2. CE QUE LA BOITE DOIT DIRE, AVANT DE LA CONFIRMER.
+    //  · la marque de danger, lue au PICTOGRAMME 🗑 de `.antrag-ic` — c est le
+    //    seul temoin de `gefahr:true` qui ne se traduise pas ;
+    //  · un mot a RETAPER (`.frage-lbl b`) : la fiche en fait une condition ;
+    //  · le DECOMPTE de ce que la cascade emporte. On a accroche UNE piece :
+    //    le chiffre 1 doit etre dans `.frage-det`. Un « rien ne pend a ce
+    //    vehicule » alors qu une Zuordnung y pend est une contradiction de
+    //    l ecran avec lui-meme — et le prochain qui supprimera un VRAI
+    //    vehicule ne saura pas ce qu il perd.
+    const details = String(frage.details || "");
+    const zaehltDie = /(^|[^\d])1([^\d]|$)/.test(details);
+    if (!frage.gefahr || !frage.wort || !zaehltDie) {
+      await frageSchliessen(page);
+      return { statut: "FAIL", lu: { frage, angehaengt: angehaengt.zeile, zaehlt_die_zuordnung: zaehltDie },
+        grund: !frage.gefahr
+          ? "la boite ne porte pas la marque de danger (pictogramme 🗑 de `.antrag-ic`) pour un acte sans corbeille"
+          : !frage.wort
+            ? "la boite n exige aucun mot a retaper alors que la fiche en fait la condition de la suppression"
+            : `la boite ne COMPTE pas ce que la suppression emporte : une Zuordnung pend a « ${KZ_WEG} » `
+              + `et le detail dit « ${details || "—"} »` };
+    }
+
+    const bestaetigt = await frageBestaetigen(page);
+    if (!bestaetigt.ok) return { statut: "FAIL", lu: { frage }, grund: bestaetigt.grund };
+
+    const weg = await karteAbwarten(page, SEK.fahrzeuge, KZ_WEG, { da: false, sekunden: 45 });
+    if (weg.karte) {
+      const toasts = await toastsHolen(page).catch(() => []);
+      return { statut: "FAIL", lu: { frage, toasts, karte: weg.karte },
+        grund: `la carte « ${KZ_WEG} » est encore dans la liste 45 s apres la confirmation` };
+    }
+    // Le seul temoin qui vaille : la fiche ne revient pas du serveur.
+    const neu = await neuLaden(page, o);
+    const auf2 = await zumSchirm(page, o, "fzliste", "Fahrzeugliste");
+    if (!auf2.ok) return { statut: "FAIL", lu: { frage }, grund: auf2.grund };
+    const nachLaden = await karteAbwarten(page, SEK.fahrzeuge, KZ_WEG, { da: false, sekunden: 20 });
+    const nachher = await kartenLesen(page, SEK.fahrzeuge);
+    if (nachLaden.karte) {
+      return { statut: "FAIL", lu: { frage, karte: nachLaden.karte },
+        grund: `la fiche « ${KZ_WEG} » revient du serveur apres rechargement : la suppression n a pas ete gardee` };
+    }
+
+    return { statut: "PASS", lu: {
+      kennzeichen: KZ_WEG,
+      angehaengt: angehaengt.zeile,
+      frage: { titel: frage.titel, text: frage.text, details: frage.details, wort: frage.wort,
+        gefahr: frage.gefahr, knoepfe: frage.knoepfe.map((k) => k.text) },
+      wort_verlangt: frage.wort,
+      zaehlt_die_zuordnung: zaehltDie,
+      karten_vorher: (vorher || []).length,
+      karten_nachher: (nachher || []).length,
+      gewartet_s: weg.gewartet_s,
+      schreibungen: neu.schreibungen,
+      hinweis: "fiche fabriquee par le lot, piece accrochee par le lot, les deux parties ensemble : "
+        + "aucune fiche du monde VT2609 n a ete touchee (`fahrzeugEntfernen` refuse toute plaque non marquee BE-FP1)",
+    } };
+  },
+
+  // ----------------------------------------------------------
+  //  S111 · Fahrzeugliste › EINSTELLUNGEN — Verbrauch (Auto & Bus).
+  //  Fiche : deux champs l/100 km en tete de liste, bouton « Verbrauch
+  //  speichern » (JAMAIS « Fahrzeug speichern », n°145) ; la garde refuse
+  //  une valeur non nulle <= 0 ; un champ vide = retour au Standard.
+  //
+  //  LA PREUVE EST DOUBLE, et la seconde est la plus parlante : ces deux
+  //  nombres sont la deuxieme autorite de la hierarchie `effektiverVerbrauch`
+  //  (fiche du vehicule > Einstellung > Standard 8/12). Le vehicule d essai
+  //  du lot est cree SANS Verbrauch propre : sa carte affiche donc la valeur
+  //  reglee ici, suivie de « (Einstellung) ». On relit les deux champs apres
+  //  rechargement ET cette carte.
+  //
+  //  ON REPOSE CE QU ON A TROUVE, ET LE SERVEUR DOIT LE REDIRE. Ces deux
+  //  nombres multiplient TOUS les decomptes de carburant du module kraftstoff
+  //  (repository.js le dit dans sa propre trace) : laisser le reglage du lot a
+  //  la place de celui de la maison reecrirait tout le carburant de la
+  //  campagne VT2609. La remise en place se relit donc APRES un rechargement,
+  //  comme la pose ; tant que le serveur n a pas redit les valeurs d avant,
+  //  l ancre est ROUGE — non pas parce que la fonction a mal marche, mais
+  //  parce que le monde n est pas rendu.
+  // ----------------------------------------------------------
+  "fuhrpark-verbrauch-einstellungen": async (page, o, g) => {
+    await anfangLot(page);
+    const gesichert = await fahrzeugSichern(page, o, g, KZ_PRUEF, BASIS_FAHRZEUG(g));
+    if (!gesichert.ok) return { statut: "BLOCKED", grund: `temoin de lecture absent : ${gesichert.grund}` };
+
+    const lesen = () => page.evaluate(() => {
+      const nu = (s) => String(s || "").replace(/\s+/g, " ").trim();
+      const box = document.querySelector(".fp-einst");
+      if (!box) return null;
+      const felder = [...box.querySelectorAll("input[type=number]")];
+      const b = box.querySelector("button.btn-prim");
+      return { auto: felder[0] ? felder[0].value : null, bus: felder[1] ? felder[1].value : null,
+        platzhalter: felder.map((f) => f.placeholder), knopf: b ? nu(b.innerText) : null, knopfAus: b ? !!b.disabled : null };
+    });
+    const vorher = await lesen();
+    if (!vorher) return { statut: "BLOCKED", grund: "le panneau ⚙️ des Einstellungen (.fp-einst) n est pas rendu sur l ecran Fahrzeugliste" };
+    if (!vorher.knopf) return { statut: "BLOCKED", grund: "le bouton « Verbrauch speichern » est absent du panneau (droit d ecriture refuse ?)" };
+
+    const setzen = (auto, bus) => page.evaluate(({ auto, bus }) => {
+      const box = document.querySelector(".fp-einst");
+      const felder = [...box.querySelectorAll("input[type=number]")];
+      const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value").set;
+      // La pose rend sa VERIFICATION : un champ qui n a pas pris ferait partir
+      // un reglage a moitie, et le refus serait lu comme une parole de l app.
+      const pose = (el, w) => { el.focus(); setter.call(el, String(w)); el.dispatchEvent(new Event("input", { bubbles: true })); el.dispatchEvent(new Event("change", { bubbles: true })); return String(el.value) === String(w); };
+      const getan = { auto: felder[0] ? pose(felder[0], auto) : false, bus: felder[1] ? pose(felder[1], bus) : false };
+      const fehlt = Object.entries(getan).filter(([, v]) => !v).map(([k]) => k);
+      if (fehlt.length) return { ok: false, getan, grund: `les champs du panneau ⚙️ ne prennent pas leur valeur (${fehlt.join(", ")})` };
+      const b = box.querySelector("button.btn-prim");
+      if (!b || b.disabled) return { ok: false, grund: "le bouton « Verbrauch speichern » est absent ou ferme" };
+      b.click();
+      return { ok: true, gesetzt: { auto: felder[0] && felder[0].value, bus: felder[1] && felder[1].value } };
+    }, { auto, bus });
+    /** Deux ecritures d un meme reglage (« 8 » / « 8.0 » / « »). */
+    const gleich = (a, b) => {
+      const n = (v) => (v == null || String(v).trim() === "" ? "" : String(Number(v)));
+      return !!a && !!b && n(a.auto) === n(b.auto) && n(a.bus) === n(b.bus);
+    };
+
+    const ZIEL_AUTO = "8.4", ZIEL_BUS = "12.6";
+    const gesetzt = await setzen(ZIEL_AUTO, ZIEL_BUS);
+    if (!gesetzt.ok) return { statut: "BLOCKED", lu: { vorher }, grund: gesetzt.grund };
+    await warten(1500);
+
+    // 1. RELIRE APRES RECHARGEMENT : les deux champs reviennent du serveur.
+    const neu = await neuLaden(page, o);
+    const auf2 = await zumSchirm(page, o, "fzliste", "Fahrzeugliste");
+    if (!auf2.ok) return { statut: "FAIL", lu: { vorher, gesetzt }, grund: auf2.grund };
+    let nachher = null;
+    for (let i = 0; i < 30; i++) {
+      await warten(800);
+      nachher = await lesen();
+      if (nachher && Number(nachher.auto) === Number(ZIEL_AUTO) && Number(nachher.bus) === Number(ZIEL_BUS)) break;
+    }
+    const gehalten = !!nachher && Number(nachher.auto) === Number(ZIEL_AUTO) && Number(nachher.bus) === Number(ZIEL_BUS);
+
+    // 2. LA SECONDE LECTURE : la carte du vehicule sans Verbrauch propre.
+    const karte = await karteVon(page, SEK.fahrzeuge, KZ_PRUEF);
+    const verbrauchZeile = ((karte.karte && karte.karte.zeilen) || []).find((z) => z.includes("l/100")) || null;
+    const karteFolgt = !!verbrauchZeile && verbrauchZeile.includes("8,4");
+
+    // 3. REPOSER CE QU ON A TROUVE — ET LE FAIRE REDIRE PAR LE SERVEUR.
+    //  L etat React de la page garde 8,4 / 12,6 meme quand la porte refuse
+    //  (droit retire, « Verbrauch muss größer 0 sein ») ou quand l ecriture
+    //  reste pendante : relire les champs sans recharger declarait le retour
+    //  reussi sans qu aucune valeur ne soit revenue de la maison.
+    const zurueck = await setzen(vorher.auto == null ? "" : vorher.auto, vorher.bus == null ? "" : vorher.bus);
+    await warten(1500);
+    await schreibungenAbwarten(page, 60);
+    const neu2 = await neuLaden(page, o);
+    const auf3 = await zumSchirm(page, o, "fzliste", "Fahrzeugliste");
+    let wieder = null, wiederOk = false;
+    if (auf3.ok) {
+      for (let i = 0; i < 30; i++) {
+        await warten(800);
+        wieder = await lesen();
+        if (gleich(wieder, vorher)) { wiederOk = true; break; }
+      }
+    }
+    const toasts = await toastsHolen(page).catch(() => []);
+
+    // LE MONDE D ABORD. Un reglage du lot laisse a la place de celui de la
+    // maison est plus grave qu une fonction mal jouee : on le dit en premier.
+    if (!zurueck.ok || !wiederOk) {
+      return { statut: "FAIL",
+        lu: { vorher, gesetzt, nachher, zurueck, wiederhergestellt: wieder, wiederherstellung_ok: wiederOk,
+          ecran_wieder: auf3.ok ? null : auf3.grund, toasts, schreibungen: neu.schreibungen },
+        grund: "le reglage de la maison n a PAS ete repose : le parc reste sur le reglage du lot "
+          + `(Auto « ${(wieder && wieder.auto) ?? "?"} », Bus « ${(wieder && wieder.bus) ?? "?"} » pour `
+          + `« ${vorher.auto} » / « ${vorher.bus} » d avant)`
+          + (zurueck.ok ? "" : ` ; la repose n est meme pas partie : ${zurueck.grund}`)
+          + (toasts.length ? ` ; l ecran a dit : « ${toasts.map((t) => t.text).join(" | ").slice(0, 160)} »` : "")
+          + ". CES DEUX NOMBRES MULTIPLIENT TOUS LES DECOMPTES DE CARBURANT DU MODULE KRAFTSTOFF" };
+    }
+    if (!gehalten) {
+      return { statut: "FAIL", lu: { vorher, gesetzt, nachher, zurueck, wiederhergestellt: wieder, toasts, schreibungen: neu.schreibungen },
+        grund: `les Einstellungen ne reviennent pas du serveur aux valeurs posees (Auto « ${nachher && nachher.auto} », Bus « ${nachher && nachher.bus} » pour ${ZIEL_AUTO} / ${ZIEL_BUS})` };
+    }
+    return { statut: "PASS", lu: {
+      vorher: { auto: vorher.auto, bus: vorher.bus, platzhalter: vorher.platzhalter, knopf: vorher.knopf },
+      gesetzt: { auto: ZIEL_AUTO, bus: ZIEL_BUS },
+      nachRechargement: nachher,
+      karteOhneEigenenVerbrauch: { kennzeichen: KZ_PRUEF, zeile: verbrauchZeile, folgtDerEinstellung: karteFolgt },
+      wiederhergestellt: wieder,
+      wiederherstellung_ok: wiederOk,
+      wiederherstellung_hinweis: "relue APRES rechargement : c est le serveur qui redit le reglage d avant, pas l etat React",
+      toasts, schreibungen: neu.schreibungen, schreibungen_zurueck: neu2.schreibungen,
+    } };
+  },
+
+  // ----------------------------------------------------------
+  //  S111 · Fahrzeugliste › WAS DER FUHRPARK UNNÖTIG KOSTET (lecture).
+  //  Fiche : radar de LECTURE, rien n est ecrit ni notifie. L ecran assemble
+  //  par vehicule le cout du MOIS COURANT (Ereignisse + Kfz-Kosten dates du
+  //  mois) et un indicateur d affectation, puis `unnoetigeFahrzeuge` note
+  //  chaque vehicule ; chaque ligne porte un chip plaque, la phrase-motif,
+  //  son « → empfehlung » et l economie mensuelle chiffree si elle est
+  //  connue. Un critere sans donnee se tait.
+  //
+  //  LA SECTION EST CONDITIONNELLE : `unnoetig.length > 0`. Quand le radar ne
+  //  retient rien, il n y a rien a relire — et c est un BLOCKED nomme, pas un
+  //  vert fabrique : le pupitre saura qu il faut un cout du mois courant sur
+  //  un vehicule pour que cette fonction ait matiere.
+  // ----------------------------------------------------------
+  "fuhrpark-unnoetige-kosten": async (page, o) => {
+    await anfangLot(page);
+    const auf = await zumSchirm(page, o, "fzliste", "Fahrzeugliste");
+    if (!auf.ok) return { statut: "BLOCKED", grund: auf.grund };
+    // L ecran doit d abord avoir fini de charger le parc (squelette `kf-laden`).
+    for (let i = 0; i < 30; i++) {
+      const fertig = await page.evaluate(() => !document.querySelector(".kf-laden") && !!document.querySelector(".kf-liste"));
+      if (fertig) break;
+      await warten(700);
+    }
+    const sek = await sektionLesen(page, SEK.unnoetig);
+    const liste = await page.evaluate(() => {
+      const nu = (s) => String(s || "").replace(/\s+/g, " ").trim();
+      const s = [...document.querySelectorAll("section.sec")]
+        .find((x) => nu((x.querySelector(".sec-n") || {}).innerText) === "💡");
+      if (!s) return null;
+      return {
+        titel: nu((s.querySelector(".sec-t") || {}).innerText),
+        hinweis: nu((s.querySelector(".hint") || {}).innerText),
+        zeilen: [...s.querySelectorAll(".drow")].map((d) => ({
+          plakette: nu((d.querySelector(".wchip.amber") || {}).innerText),
+          text: nu((d.querySelector(".grow") || {}).innerText),
+          empfehlung: nu((d.querySelector(".fns") || {}).innerText),
+          ersparnis: nu((d.querySelector(".wchip.green") || {}).innerText) || null,
+        })),
+      };
+    });
+    const parc = await kartenLesen(page, SEK.fahrzeuge);
+    if (!liste) {
+      return { statut: "BLOCKED", lu: { fahrzeuge: (parc || []).length, ecran: "Fahrzeugliste atteint" },
+        grund: "la section 💡 « WAS DER FUHRPARK UNNÖTIG KOSTET » n est pas rendue : elle est conditionnee a "
+          + "`unnoetig.length > 0` (FuhrparkBereich.jsx#FahrzeuglisteTab) et aucun vehicule n est retenu ce mois-ci. "
+          + "Precondition manquante : au moins un cout du MOIS COURANT (Ereignis ou Kfz-Kosten) sur un vehicule" };
+    }
+    if (!liste.zeilen.length) {
+      return { statut: "FAIL", lu: { sektion: sek, liste },
+        grund: "la section 💡 est rendue mais ne porte aucune ligne `.drow` : l en-tete annonce un compte que le corps ne montre pas" };
+    }
+    const mitErsparnis = liste.zeilen.filter((z) => z.ersparnis).length;
+    return { statut: "PASS", lu: {
+      titel: liste.titel, hinweis: liste.hinweis,
+      anzahl: liste.zeilen.length, zeilen: liste.zeilen.slice(0, 8),
+      zeilen_mit_ersparnis: mitErsparnis,
+      fahrzeuge_im_parc: (parc || []).length,
+      hinweis_lecture: "radar de lecture : aucune ecriture, aucune cloche (fiche S111)",
+    } };
+  },
+
+  // ----------------------------------------------------------
+  //  S111 · Zuordnung › FÜHRERSCHEIN-DATENBANK.
+  //  Fiche : le verrou de TOUT le module (Zuordnung immediate, Zuordnung par
+  //  periode, remise des cles et QR refusent dessus). On ouvre le ✎ d une
+  //  ligne, on saisit n° + classe + Gültig bis, on enregistre par
+  //  `fuehrerscheinSetzen`, qui horodate `geprueftAm` a aujourd hui.
+  //
+  //  SUR QUI — ET SUR UNE LIGNE VIDE, JAMAIS SUR UN PAPIER DEJA LA.
+  //  Le conducteur du lot se choisit au JOUR DU LAUF (`fahrerWaehlen`) : un
+  //  homme sans vehicule du monde et present ce jour-la. Le choix etait ecrit
+  //  en dur sur `m15`, que `datensatz.json` fait sortir le 05.10 — le lot
+  //  delivrait un permis a un salarie parti deux jours avant le lauf.
+  //  Et l ecriture n a lieu que si la ligne est VIDE (« — » dans les colonnes
+  //  Nr. et Gültig bis). La garde d avant regardait la pastille (`/gruen/`) :
+  //  elle faisait de tout permis NON vert — expire a dessein pour un scenario
+  //  de refus, « laeuft bald ab », pose par un autre lot ou au pupitre — une
+  //  cible d ecrasement silencieux, et rien n etait jamais repose. Quand la
+  //  ligne porte deja un papier, l ancre rend BLOCKED en le nommant.
+  //  La preuve est SA LIGNE (numero, classe, date lisible et pastille de
+  //  statut), pas le compteur d en-tete, qui n est qu une mesure (§7.17).
+  // ----------------------------------------------------------
+  "fuhrpark-fuehrerschein-datenbank": async (page, o, g) => {
+    await anfangLot(page);
+    const FAHRER = fahrerWaehlen(g);
+    if (!FAHRER.id) return { statut: "BLOCKED", grund: FAHRER.grund };
+    const FAHRER_NAME = FAHRER.name;
+    const auf = await zumSchirm(page, o, "fzzuord", "Auto ↔ Mitarbeiter");
+    if (!auf.ok) return { statut: "BLOCKED", grund: auf.grund };
+    const vorher = await fuehrerscheinLesen(page, FAHRER_NAME);
+    if (!vorher.sektion) return { statut: "BLOCKED", grund: "la section 🪪 « FÜHRERSCHEIN-DATENBANK » n est pas rendue sur l ecran Zuordnung" };
+    if (!vorher.tabelle) return { statut: "BLOCKED", lu: { kopf: vorher.kopf }, grund: "la section 🪪 ne rend aucun tableau de permis" };
+    if (!vorher.zeile) {
+      return { statut: "BLOCKED", lu: { namen: vorher.namen, anzahl: vorher.anzahl },
+        grund: `aucune ligne au nom de « ${FAHRER_NAME} » : le tableau compte les HOMMES de la liste, et cet homme n y est pas` };
+    }
+    // LE PAPIER D UN HOMME NE SE REECRIT PAS POUR FAIRE PASSER UNE RECETTE.
+    const darf = fuehrerscheinDarfSchreiben(vorher.zeile);
+    if (!darf.darf) {
+      return { statut: "BLOCKED", lu: { zeile: vorher.zeile, kandidaten: FAHRER.kandidaten, kopf: vorher.kopf },
+        grund: darf.grund };
+    }
+
+    const offen = await fuehrerscheinEditOeffnen(page, FAHRER_NAME);
+    if (!offen.ok) return { statut: "BLOCKED", lu: { zeile: vorher.zeile }, grund: offen.grund };
+    await warten(700);
+    const nummer = fsNummer(g);
+    const gefuellt = await fuehrerscheinFuellen(page, { nummer, klasse: FS_KLASSE, gueltigBis: FS_BIS });
+    if (!gefuellt.ok) {
+      return { statut: "FAIL", lu: { zeile: vorher.zeile, gefuellt },
+        grund: `le formulaire de permis ne prend pas ses champs (${gefuellt.fehlt.join(", ")})` };
+    }
+    const klick = await fuehrerscheinSpeichern(page);
+    if (!klick.ok) return { statut: "FAIL", lu: { zeile: vorher.zeile }, grund: klick.grund };
+
+    let nachher = null;
+    const t0 = Date.now();
+    for (let i = 0; i < 45; i++) {
+      await warten(1000);
+      const z = await fuehrerscheinLesen(page, FAHRER_NAME);
+      nachher = z;
+      if (z.zeile && z.zeile.nummer.includes(nummer)) break;
+    }
+    const toasts = await toastsHolen(page).catch(() => []);
+    const zeile = nachher && nachher.zeile;
+    if (!zeile || !zeile.nummer.includes(nummer)) {
+      return { statut: "FAIL", lu: { vorher: vorher.zeile, nachher: zeile, kopf: nachher && nachher.kopf, toasts },
+        grund: `la ligne de ${FAHRER_NAME} ne porte pas le numero « ${nummer} » 45 s apres « Speichern »` };
+    }
+    const datumStimmt = traegtDatum(zeile.gueltigBis, FS_BIS);
+    const gruen = /gruen/.test(zeile.statusKlassen);
+    if (!datumStimmt || !gruen) {
+      return { statut: "FAIL", lu: { vorher: vorher.zeile, nachher: zeile, kopf: nachher.kopf, bilanz: nachher.bilanz, toasts },
+        grund: !datumStimmt
+          ? `la colonne « Gültig bis » dit « ${zeile.gueltigBis} » pour une date posee au ${FS_BIS}`
+          : `la pastille de statut n est pas verte apres un permis valable jusqu au ${FS_BIS} : « ${zeile.status} » (${zeile.statusKlassen})` };
+    }
+
+    // Le rechargement : la fiche vient-elle vraiment du serveur ?
+    const neu = await neuLaden(page, o);
+    const auf2 = await zumSchirm(page, o, "fzzuord", "Auto ↔ Mitarbeiter");
+    const nachLaden = auf2.ok ? await fuehrerscheinLesen(page, FAHRER_NAME) : null;
+
+    return { statut: "PASS", lu: {
+      mitarbeiter: FAHRER_NAME,
+      kopf_vorher: vorher.kopf, kopf_nachher: nachher.kopf,
+      bilanz: nachher.bilanz,
+      vorher: vorher.zeile, nachher: zeile,
+      nachRechargement: nachLaden && nachLaden.zeile,
+      nummer, klasse: FS_KLASSE, gueltigBis: FS_BIS,
+      mitarbeiter_id: FAHRER.id, kandidaten: FAHRER.kandidaten,
+      dauer_s: Math.round((Date.now() - t0) / 100) / 10,
+      toasts, schreibungen: neu.schreibungen,
+      hinweis: "le compteur d en-tete est une MESURE : le fait est la ligne de l homme (REZEPTE §7.17)",
+      hinweis_welt: "ligne VIDE avant l ecriture (Nr. et Gültig bis a « — ») : c est un AJOUT, "
+        + "le lot n a reecrit le papier de personne ; le permis pose reste en place, il n est pas un brouillon",
+    } };
+  },
+
+  // ----------------------------------------------------------
+  //  S112 · Zuordnung › WELCHES FAHRZEUG (recommandation).
+  //  Fiche : lecture pure, ouverte meme en Nur-Lese. On ouvre le panneau, on
+  //  saisit Personen et Strecke ; `fahrzeugEmpfehlung` classe les vehicules,
+  //  la premiere ligne porte ★ « Empfehlung », chacune ses places, sa
+  //  consommation et ses raisons chiffrees. Les vehicules « impossibles »
+  //  sont ABSENTS de la liste, pas mal classes. Sans saisie, l outil affiche
+  //  sa question, jamais une liste vide alarmante.
+  //
+  //  DEUX MESURES, PARCE QUE LA FICHE NOMME DEUX EXCLUSIONS — ET LES DEUX SE
+  //  JUGENT AU MEME RANG. La fiche les pose cote a cote (« véhicules
+  //  impossibles (TÜV expiré, capacité insuffisante) exclus de la liste — pas
+  //  mal classés, absents ») et l ecran le redit dans sa propre phrase
+  //  (« Fahrzeuge, in die das Team nicht passt oder die nicht fahren dürfen,
+  //  stehen gar nicht erst in der Liste »). Ranger la seconde dans un champ de
+  //  commentaire en rendant vert, c etait poser un vert sur un rouge MESURE :
+  //  le pupitre lisait PASS et le bilan comptait PASS.
+  //   · 6 personnes : les voitures (4 places par defaut, `sitzplaetze`) ne
+  //     peuvent pas figurer — clause de capacite, FAIL si l une y est.
+  //   · 1 personne : tout le parc concourt, et un vehicule au TÜV EXPIRE dans
+  //     la liste est un FAIL, au meme rang.
+  //
+  //  LE TÜV SE LIT A L ECRAN, PAS DANS LE FICHIER DU MONDE. Il etait juge sur
+  //  `datensatz.json`, c est-a-dire sur l etat du SEMIS : des qu un TÜV bouge
+  //  dans l app (n importe quelle ancre, n importe quel geste au pupitre), ce
+  //  fichier nomme les mauvaises plaques — faux rouge contre un TÜV repousse,
+  //  faux vert sur un TÜV expire pose apres le semis. On releve donc les
+  //  pastilles « TÜV <date> » des cartes de la Fahrzeugliste et on les juge
+  //  avec l horloge DE LA PAGE. On compare alors l app a elle-meme. La DATE de
+  //  la pastille est le temoin : le mot « abgelaufen », lui, passe par `tt()`.
+  // ----------------------------------------------------------
+  "fuhrpark-welches-fahrzeug": async (page, o) => {
+    await anfangLot(page);
+
+    // ① LE TÜV DU PARC, LU SUR LES CARTES DE LA FAHRZEUGLISTE.
+    const aufListe = await zumSchirm(page, o, "fzliste", "Fahrzeugliste");
+    if (!aufListe.ok) return { statut: "BLOCKED", grund: `le TÜV du parc se releve sur la Fahrzeugliste : ${aufListe.grund}` };
+    for (let i = 0; i < 30; i++) {
+      const fertig = await page.evaluate(() => !document.querySelector(".kf-laden") && !!document.querySelector(".kf-liste"));
+      if (fertig) break;
+      await warten(700);
+    }
+    const parcKarten = await kartenLesen(page, SEK.fahrzeuge);
+    if (!parcKarten || !parcKarten.length) {
+      return { statut: "BLOCKED", grund: "la section 🚙 ne rend aucune carte : le TÜV du parc ne peut pas etre releve a l ecran" };
+    }
+    // L HORLOGE EST CELLE DE LA PAGE, PAS CELLE DE LA MACHINE. Le lauf pose la
+    // page au jour du geste (`JOSAN_V10_UHR`) pendant que le processus, lui,
+    // est au jour reel.
+    const jetzt = await page.evaluate(() => new Date().toISOString());
+    const heute = new Date(jetzt);
+    const tuevAusChip = (txt) => {
+      const m = /(\d{2})[.\/](\d{2})[.\/](\d{2,4})/.exec(String(txt || ""));
+      if (!m) return null;
+      const jahr = m[3].length === 2 ? 2000 + Number(m[3]) : Number(m[3]);
+      return new Date(jahr, Number(m[2]) - 1, Number(m[1]), 23, 59, 59);
+    };
+    const parcTuev = parcKarten.map((k) => {
+      const chip = (k.chips.find((c) => c.text.includes("TÜV")) || {});
+      const bis = tuevAusChip(chip.text);
+      return { titel: k.titel, chip: chip.text || null, klassen: chip.klassen || null,
+        abgelaufen: !!bis && bis < heute };
+    });
+    const abgelaufen = parcTuev.filter((x) => x.abgelaufen).map((x) => x.titel);
+
+    const auf = await zumSchirm(page, o, "fzzuord", "Auto ↔ Mitarbeiter");
+    if (!auf.ok) return { statut: "BLOCKED", grund: auf.grund };
+
+    const oeffnen = await page.evaluate(() => {
+      const nu = (s) => String(s || "").replace(/\s+/g, " ").trim();
+      const s = [...document.querySelectorAll("section.sec")]
+        .find((x) => nu((x.querySelector(".sec-n") || {}).innerText) === "🚐");
+      if (!s) return { ok: false, grund: "section 🚐 « WELCHES FAHRZEUG » absente de l ecran Zuordnung" };
+      const geschlossenerHinweis = nu((s.querySelector(".hint") || {}).innerText);
+      if (s.querySelector("input")) return { ok: true, schon: true, frage: geschlossenerHinweis };
+      const b = s.querySelector(".sec-act button");
+      if (!b) return { ok: false, grund: "le bouton « Öffnen » est absent de l en-tete du panneau" };
+      b.click();
+      return { ok: true, frage: geschlossenerHinweis, label: nu(b.innerText) };
+    });
+    if (!oeffnen.ok) return { statut: "BLOCKED", grund: oeffnen.grund };
+    await warten(700);
+
+    const fragen = async (personen, km) => {
+      await page.evaluate(({ personen, km }) => {
+        const nu = (s) => String(s || "").replace(/\s+/g, " ").trim();
+        const s = [...document.querySelectorAll("section.sec")]
+          .find((x) => nu((x.querySelector(".sec-n") || {}).innerText) === "🚐");
+        const felder = [...s.querySelectorAll("input.inp")];
+        const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value").set;
+        const pose = (el, w) => { el.focus(); setter.call(el, String(w)); el.dispatchEvent(new Event("input", { bubbles: true })); el.dispatchEvent(new Event("change", { bubbles: true })); };
+        if (felder[0]) pose(felder[0], personen);
+        if (felder[1]) pose(felder[1], km);
+      }, { personen, km });
+      await warten(900);
+      return page.evaluate(() => {
+        const nu = (s) => String(s || "").replace(/\s+/g, " ").trim();
+        const s = [...document.querySelectorAll("section.sec")]
+          .find((x) => nu((x.querySelector(".sec-n") || {}).innerText) === "🚐");
+        return {
+          kopfChip: nu((s.querySelector(".sec-h .kf-chip") || {}).innerText) || null,
+          hinweis: nu((s.querySelector(".sec-b .hint") || {}).innerText),
+          vorschlaege: [...s.querySelectorAll(".kf-liste .kf-item")].map((k) => ({
+            rang: nu((k.querySelector(".wchip") || {}).innerText),
+            gold: !!k.querySelector(".wchip.gold"),
+            kennzeichen: nu((k.querySelector(".kf-item-t") || {}).innerText),
+            empfehlung: !!k.querySelector(".kf-chip.gruen"),
+            zahlen: [...k.querySelectorAll(".drow .mono")].map((x) => nu(x.innerText)),
+            gruende: [...k.querySelectorAll(".kf-item-z .fns")].map((x) => nu(x.innerText)),
+          })),
+        };
+      });
+    };
+
+    const gross = await fragen(6, 120);
+    if (!gross.vorschlaege.length) {
+      return { statut: "FAIL", lu: { gross },
+        grund: "aucune proposition pour 6 personnes sur 120 km alors que le parc porte des bus de 8 places : la liste devrait au moins porter un vehicule" };
+    }
+    const erste = gross.vorschlaege[0];
+    if (!erste.gold || !erste.empfehlung) {
+      return { statut: "FAIL", lu: { gross },
+        grund: `la premiere proposition ne porte pas le ★ « Empfehlung » attendu par la fiche (rang « ${erste.rang} », pastille ${erste.empfehlung})` };
+    }
+    // La clause de capacite : une voiture (4 places) ne peut pas porter six
+    // hommes. Le TYPE aussi se lit a l ecran — le pictogramme du titre de la
+    // carte (🚗 / 🚐) ne se traduit pas, et il couvre AUSSI les fiches que le
+    // lot vient de fabriquer, que `datensatz.json` ne connait pas.
+    const autos = parcTuev.filter((x) => x.titel.includes("🚗")).map((x) => x.titel);
+    const autosDrin = gross.vorschlaege
+      .filter((v) => autos.some((t) => t.includes(v.kennzeichen)))
+      .map((v) => v.kennzeichen);
+
+    // La seconde clause : le TÜV. On demande une place, tout le parc concourt.
+    const klein = await fragen(1, 40);
+    const abgelaufenDrin = klein.vorschlaege
+      .filter((v) => abgelaufen.some((t) => t.includes(v.kennzeichen)))
+      .map((v) => v.kennzeichen);
+
+    if (autosDrin.length) {
+      return { statut: "FAIL", lu: { gross, klein, autosDrin, parcTuev },
+        grund: `la liste pour 6 personnes propose ${autosDrin.join(", ")} : une voiture de 4 places ne peut pas porter six hommes, la fiche dit « absents, pas mal classes »` };
+    }
+    // LA SECONDE EXCLUSION SE JUGE AU MEME RANG QUE LA PREMIERE. L ecran
+    // promet, dans sa propre phrase, que les vehicules qui ne PEUVENT pas
+    // rouler ne figurent pas dans la liste ; `FahrzeugVorschlag` appelle
+    // pourtant `fahrzeugEmpfehlung` SANS `sperreFn`, donc aucun TÜV n est
+    // regarde. Un ecran qui contredit sa fiche est un FAIL, pas une note.
+    if (abgelaufenDrin.length) {
+      return { statut: "FAIL",
+        lu: { gross, klein, parcTuev, uhr_der_seite: jetzt,
+          tuev_abgelaufen_im_parc: abgelaufen, tuev_abgelaufen_vorgeschlagen: abgelaufenDrin },
+        grund: `la liste propose ${abgelaufenDrin.join(", ")} alors que la pastille TÜV de ${abgelaufenDrin.length > 1 ? "ces cartes" : "cette carte"} `
+          + `est perimee au ${jetzt.slice(0, 10)} : la fiche et l ecran promettent tous deux que les vehicules `
+          + "qui n ont pas le droit de rouler ne figurent PAS dans la liste" };
+    }
+
+    return { statut: "PASS", lu: {
+      frage_geschlossen: oeffnen.frage,
+      sechs_personen: { hinweis: gross.hinweis, kopfChip: gross.kopfChip,
+        anzahl: gross.vorschlaege.length, vorschlaege: gross.vorschlaege.slice(0, 6) },
+      kapazitaet_ausgeschlossen: autos,
+      eine_person: { anzahl: klein.vorschlaege.length, kennzeichen: klein.vorschlaege.map((v) => v.kennzeichen) },
+      uhr_der_seite: jetzt,
+      parc_tuev_am_schirm: parcTuev,
+      tuev_abgelaufen_im_parc: abgelaufen,
+      tuev_abgelaufen_vorgeschlagen: abgelaufenDrin,
+      hinweis: "TÜV et type releves sur les CARTES de la Fahrzeugliste et juges avec l horloge de la page : "
+        + "l app est comparee a elle-meme, jamais au fichier du semis",
+      lecture_pure: "aucune ecriture, aucune cloche : « Ein Vorschlag, keine Zuweisung »",
+    } };
+  },
+
+  // ----------------------------------------------------------
+  //  S112 · Zuordnung › Aktueller Fahrer (sofort).
+  //  Fiche : le geste le plus frequent du module. Le select de la carte
+  //  choisit un Mitarbeiter (options marquees ⏳/⛔ selon leur permis) ;
+  //  `fuhrparkRepository.zuordnen` verifie le TÜV du vehicule, le permis du
+  //  nouveau conducteur, et la coherence avec `erwartetMaId` (le conducteur
+  //  que l ecran a VU avant le clic, protection anti-collision n°405). La
+  //  cloche part au nouveau conducteur, et a l ancien s il change. Retirer
+  //  un conducteur (« — niemand — ») reste toujours permis.
+  //
+  //  DEUX FAITS RELUS, ET LE SECOND REPOSE LE PARC : on nomme le conducteur,
+  //  on relit sa pastille (jamais l option du select), puis on LIBERE le
+  //  vehicule et l on relit que la pastille ne le nomme plus.
+  // ----------------------------------------------------------
+  "fuhrpark-zuordnen-sofort": async (page, o, g) => {
+    await anfangLot(page);
+    const FAHRER = fahrerWaehlen(g);
+    if (!FAHRER.id) return { statut: "BLOCKED", grund: FAHRER.grund };
+    const FAHRER_NAME = FAHRER.name;
+    const fahrzeug = await fahrzeugSichern(page, o, g, KZ_PRUEF, BASIS_FAHRZEUG(g));
+    if (!fahrzeug.ok) return { statut: "BLOCKED", grund: `vehicule d essai absent : ${fahrzeug.grund}` };
+    const fs = await fuehrerscheinSichern(page, o, g);
+    if (!fs.ok) return { statut: "BLOCKED", grund: `precondition du permis : ${fs.grund}` };
+
+    const vorher = await zuordnungKarte(page, KZ_PRUEF);
+    if (!vorher.sektion) return { statut: "BLOCKED", grund: "la section 🔗 « ZUORDNUNG — AUTO ↔ MITARBEITER » n est pas rendue" };
+    if (!vorher.karte) {
+      return { statut: "BLOCKED", lu: { plaketten: vorher.plaketten },
+        grund: `aucune carte « ${KZ_PRUEF} » dans la section 🔗 alors que la fiche existe dans la Fahrzeugliste` };
+    }
+    if (vorher.karte.sperre) {
+      return { statut: "BLOCKED", lu: { karte: vorher.karte },
+        grund: `la carte porte un refus avant tout geste : « ${vorher.karte.sperre} »` };
+    }
+
+    // 1. NOMMER LE CONDUCTEUR.
+    const gesetzt = await fahrerSetzen(page, KZ_PRUEF, FAHRER_NAME);
+    if (!gesetzt.ok) return { statut: "BLOCKED", lu: { karte: vorher.karte, optionen: gesetzt.optionen }, grund: gesetzt.grund };
+    const zugeordnet = await fahrerAbwarten(page, KZ_PRUEF, FAHRER_NAME, { da: true, sekunden: 45 });
+    if (!zugeordnet.ok) {
+      const toasts = await toastsHolen(page).catch(() => []);
+      return { statut: "FAIL", lu: { karte: vorher.karte, gesetzt, chip: zugeordnet.chip, toasts },
+        grund: `la pastille de la carte ne nomme pas ${FAHRER_NAME} 45 s apres le choix (elle dit « ${zugeordnet.chip} »)` };
+    }
+
+    // 2. LE RECHARGEMENT : la periode ouverte vient-elle du serveur ?
+    const neu = await neuLaden(page, o);
+    const auf2 = await zumSchirm(page, o, "fzzuord", "Auto ↔ Mitarbeiter");
+    if (!auf2.ok) return { statut: "FAIL", lu: { zugeordnet: zugeordnet.chip }, grund: auf2.grund };
+    const nachLaden = await fahrerAbwarten(page, KZ_PRUEF, FAHRER_NAME, { da: true, sekunden: 30 });
+    if (!nachLaden.ok) {
+      return { statut: "FAIL", lu: { zugeordnet: zugeordnet.chip, nachLaden: nachLaden.chip, schreibungen: neu.schreibungen },
+        grund: "le conducteur nomme et relu a l ecran n est plus la apres rechargement : l ecriture n a pas ete gardee" };
+    }
+    // L Historie porte desormais une periode OUVERTE (« aktiv »).
+    const hist = await historieAbwarten(page, KZ_PRUEF, (z) => z.name.includes(FAHRER_NAME) && z.aktiv, { sekunden: 20 });
+
+    // 3. LIBERER — le retrait est toujours permis, et il se relit lui aussi.
+    const frei = await fahrerSetzen(page, KZ_PRUEF, null);
+    if (!frei.ok) return { statut: "FAIL", lu: { zugeordnet: zugeordnet.chip }, grund: `le vehicule n a pas pu etre libere : ${frei.grund}` };
+    const freigegeben = await fahrerAbwarten(page, KZ_PRUEF, FAHRER_NAME, { da: false, sekunden: 45 });
+    const toasts = await toastsHolen(page).catch(() => []);
+    if (!freigegeben.ok) {
+      return { statut: "FAIL", lu: { zugeordnet: zugeordnet.chip, chipNachher: freigegeben.chip, toasts },
+        grund: `la pastille nomme encore ${FAHRER_NAME} 45 s apres le retrait (« ${freigegeben.chip} »)` };
+    }
+
+    return { statut: "PASS", lu: {
+      kennzeichen: KZ_PRUEF, fahrer: FAHRER_NAME,
+      chip_vorher: vorher.karte.fahrerChip,
+      option_gewaehlt: gesetzt.option,
+      chip_nachher: zugeordnet.chip,
+      chip_nach_rechargement: nachLaden.chip,
+      historie_aktiv: hist.treffer.map((z) => z.text).slice(0, 3),
+      chip_nach_freigabe: freigegeben.chip,
+      dauer_zuordnung_s: zugeordnet.dauer_s, dauer_freigabe_s: freigegeben.dauer_s,
+      toasts, schreibungen: neu.schreibungen,
+      hinweis: "le vehicule est rendu libre a la fin : le lot ne laisse aucun conducteur derriere lui",
+    } };
+  },
+
+  // ----------------------------------------------------------
+  //  S112 · Zuordnung › ➕ Neue Periode (von–bis).
+  //  Fiche : Fahrer + Von + Bis (vide = periode ouverte). L ecran juge
+  //  d abord (`zuordnungPeriodeFehler`), la porte rejoue le meme controle ;
+  //  un chevauchement n est accepte qu avec un motif ; le permis doit etre
+  //  valable sur TOUTE la periode (decision du 02.09). Une periode BORNEE est
+  //  de l historique : elle ne change pas le conducteur courant et n envoie
+  //  aucune cloche — c est exactement celle que ce lot pose, pour ne rien
+  //  retirer a personne. La preuve est la ligne d Historie (« 🕓 Historie (n) »)
+  //  avec son nom, ses deux bornes et sa provenance.
+  // ----------------------------------------------------------
+  "fuhrpark-zuordnen-periode": async (page, o, g) => {
+    await anfangLot(page);
+    const vorbereitet = await periodeVorbereiten(page, o, g, { nurPruefen: false });
+    return vorbereitet.ergebnis;
+  },
+
+  // ----------------------------------------------------------
+  //  S113 · Zuordnung › Historie › ✎ Periode bearbeiten.
+  //  Fiche : les memes gardes que la creation, plus une consequence propre —
+  //  si la periode editee etait OUVERTE et qu on lui donne une fin, le
+  //  vehicule perd son conducteur courant. Ce lot deplace la borne `bis`
+  //  d une periode BORNEE (j-2 → j-1 du lauf) : la ligne change EN PLACE, et
+  //  c est elle qu on relit, jamais le bouton qui l a ouverte.
+  // ----------------------------------------------------------
+  "fuhrpark-periode-bearbeiten": async (page, o, g) => {
+    await anfangLot(page);
+    const FAHRER = fahrerWaehlen(g);
+    if (!FAHRER.id) return { statut: "BLOCKED", grund: FAHRER.grund };
+    const FAHRER_NAME = FAHRER.name;
+    const P_VON = pVon(g), P_BIS = pBis(g), P_BIS_NEU = pBisNeu(g);
+    const vorbereitet = await periodeVorbereiten(page, o, g, { nurPruefen: true });
+    if (!vorbereitet.ok) return vorbereitet.ergebnis;
+
+    const idx = vorbereitet.index;
+    const auf = await historieAktion(page, { kz: KZ_PRUEF, index: idx, was: "bearbeiten" });
+    if (!auf.ok) return { statut: "BLOCKED", lu: { periode: vorbereitet.zeile }, grund: auf.grund };
+    await warten(700);
+    const gespeichert = await historieEditSpeichern(page, { kz: KZ_PRUEF, index: idx, von: P_VON, bis: P_BIS_NEU });
+    if (!gespeichert.ok) return { statut: "BLOCKED", lu: { periode: vorbereitet.zeile }, grund: gespeichert.grund };
+
+    const neueZeile = await historieAbwarten(page, KZ_PRUEF,
+      (z) => z.name.includes(FAHRER_NAME) && traegtDatum(z.zeitraum, P_VON) && traegtDatum(z.zeitraum, P_BIS_NEU),
+      { sekunden: 45 });
+    const toasts = await toastsHolen(page).catch(() => []);
+    if (!neueZeile.treffer.length) {
+      return { statut: "FAIL", lu: { vorher: vorbereitet.zeile, historie: neueZeile.historie, toasts },
+        grund: `la ligne d Historie ne porte pas la borne deplacee (attendu ${P_VON} → ${P_BIS_NEU}) 45 s apres « ✓ Speichern »` };
+    }
+    // Le rechargement : la correction vient-elle du serveur ?
+    const neu = await neuLaden(page, o);
+    const auf2 = await zumSchirm(page, o, "fzzuord", "Auto ↔ Mitarbeiter");
+    const nachLaden = auf2.ok
+      ? await historieAbwarten(page, KZ_PRUEF,
+        (z) => z.name.includes(FAHRER_NAME) && traegtDatum(z.zeitraum, P_BIS_NEU), { sekunden: 30 })
+      : { treffer: [], historie: [] };
+    if (!nachLaden.treffer.length) {
+      return { statut: "FAIL", lu: { vorher: vorbereitet.zeile, nachher: neueZeile.treffer[0], schreibungen: neu.schreibungen },
+        grund: "la borne deplacee et relue a l ecran n est plus la apres rechargement : la correction n a pas ete gardee" };
+    }
+
+    return { statut: "PASS", lu: {
+      kennzeichen: KZ_PRUEF, fahrer: FAHRER_NAME,
+      vorher: vorbereitet.zeile,
+      nachher: neueZeile.treffer[0],
+      nachRechargement: nachLaden.treffer[0],
+      bornes: { von: P_VON, bis_vorher: P_BIS, bis_nachher: P_BIS_NEU },
+      dauer_s: neueZeile.dauer_s, toasts, schreibungen: neu.schreibungen,
+      hinweis: "periode BORNEE : le conducteur courant du vehicule n est pas touche (repository.js : seule une periode ouverte le deplace)",
+    } };
+  },
+
+  // ----------------------------------------------------------
+  //  S113 · Zuordnung › Historie › 🗑 Periode löschen.
+  //  Fiche : acte sans corbeille, presente comme tel. La boite nomme le
+  //  vehicule, le conducteur et les dates, puis dit « Damit verschwindet der
+  //  Nachweis, wer dieses Fahrzeug in diesem Zeitraum gefahren hat » et
+  //  « unwiderruflich » (n°145, regle 1 du 04.09 : avant cette correction, le
+  //  bouton effacait SANS RIEN DEMANDER). Confirme, la ligne disparait.
+  //
+  //  C est cette ancre qui rend le parc a son etat d avant : la periode que
+  //  les deux ancres precedentes ont posee et deplacee s en va ici.
+  // ----------------------------------------------------------
+  "fuhrpark-periode-loeschen": async (page, o, g) => {
+    await anfangLot(page);
+    const FAHRER = fahrerWaehlen(g);
+    if (!FAHRER.id) return { statut: "BLOCKED", grund: FAHRER.grund };
+    const FAHRER_NAME = FAHRER.name;
+    const P_BIS = pBis(g), P_BIS_NEU = pBisNeu(g);
+    const vorbereitet = await periodeVorbereiten(page, o, g, { nurPruefen: true });
+    if (!vorbereitet.ok) return vorbereitet.ergebnis;
+
+    const vorherHist = await zuordnungKarte(page, KZ_PRUEF);
+    const anzahlVorher = ((vorherHist.karte && vorherHist.karte.historie) || []).length;
+    const klick = await historieAktion(page, { kz: KZ_PRUEF, index: vorbereitet.index, was: "loeschen" });
+    if (!klick.ok) return { statut: "BLOCKED", lu: { periode: vorbereitet.zeile }, grund: klick.grund };
+
+    let frage = null;
+    for (let i = 0; i < 20 && !frage; i++) { await warten(400); frage = await frageLesen(page); }
+    if (!frage) {
+      return { statut: "FAIL", lu: { periode: vorbereitet.zeile, zeile: klick.zeile },
+        grund: "aucune boite de confirmation apres le 🗑 d une periode : la preuve de qui conduisait ne doit jamais partir sans question (n°145, regle 1 du 04.09)" };
+    }
+    const bestaetigt = await frageBestaetigen(page);
+    if (!bestaetigt.ok) return { statut: "FAIL", lu: { frage, periode: vorbereitet.zeile }, grund: bestaetigt.grund };
+
+    const weg = await historieAbwarten(page, KZ_PRUEF,
+      (z) => z.name.includes(FAHRER_NAME) && (traegtDatum(z.zeitraum, P_BIS) || traegtDatum(z.zeitraum, P_BIS_NEU)),
+      { sekunden: 45, da: false });
+    const toasts = await toastsHolen(page).catch(() => []);
+    if (weg.treffer.length) {
+      return { statut: "FAIL", lu: { frage, periode: vorbereitet.zeile, historie: weg.historie, toasts },
+        grund: "la ligne est encore dans l Historie 45 s apres la confirmation de « Zuordnung endgültig löschen? »" };
+    }
+    const neu = await neuLaden(page, o);
+    const auf2 = await zumSchirm(page, o, "fzzuord", "Auto ↔ Mitarbeiter");
+    const nachLaden = auf2.ok ? await zuordnungKarte(page, KZ_PRUEF) : null;
+    const nochDa = nachLaden && nachLaden.karte
+      ? (nachLaden.karte.historie || []).filter((z) => z.name.includes(FAHRER_NAME)
+        && (traegtDatum(z.zeitraum, P_BIS) || traegtDatum(z.zeitraum, P_BIS_NEU)))
+      : [];
+    if (nochDa.length) {
+      return { statut: "FAIL", lu: { frage, periode: vorbereitet.zeile, nochDa },
+        grund: "la periode effacee a l ecran revient du serveur apres rechargement" };
+    }
+
+    return { statut: "PASS", lu: {
+      kennzeichen: KZ_PRUEF, fahrer: FAHRER_NAME,
+      geloeschte_periode: vorbereitet.zeile,
+      frage: { titel: frage.titel, text: frage.text, details: frage.details, wort: frage.wort,
+        knoepfe: frage.knoepfe.map((k) => k.text) },
+      frage_nennt_fahrer: String(frage.text || "").includes(FAHRER_NAME),
+      frage_nennt_fahrzeug: String(frage.text || "").includes(KZ_PRUEF),
+      historie_vorher: anzahlVorher,
+      historie_nachher: ((nachLaden && nachLaden.karte && nachLaden.karte.historie) || []).length,
+      dauer_s: weg.dauer_s, toasts, schreibungen: neu.schreibungen,
+      hinweis: "la periode posee par le lot s en va ici : le parc revient a son etat d avant le lauf",
+    } };
+  },
+};
+
+// ------------------------------------------------------------
+//  LA PERIODE DU LOT : POSEE PAR UNE ANCRE, RETROUVEE PAR LES DEUX AUTRES.
+//
+//  `fuhrpark-zuordnen-periode` la POSE et rend son verdict complet.
+//  `fuhrpark-periode-bearbeiten` et `fuhrpark-periode-loeschen` ont besoin
+//  d elle : jouees seules (`--anker …`), elles la reposent d abord. C est la
+//  regle du bloc — chaque ancre se rejoue seule — et c est ce qui permet au
+//  pupitre de ne rejouer que les rouges.
+//
+//  UN RESIDU N EST PAS UN GESTE JOUE. Le raccourci « elle est deja la, donc
+//  PASS » valait pour les DEUX emplois de cette fonction : des qu une periode
+//  du lot subsistait sur `BE-FP1 A` (`-loeschen` sorti en FAIL ou BLOCKED,
+//  `-bearbeiten` joue seul, rejeu partiel), l ancre « ➕ Neue Periode » rendait
+//  PASS sans ouvrir le formulaire, sans cliquer « ✓ Periode speichern » et
+//  sans passer par aucune porte — et le vert devenait permanent tant que le
+//  residu restait. Le raccourci est desormais reserve a la PRECONDITION
+//  (`nurPruefen`). Pour l ancre elle-meme, le residu — periode du lot, sur le
+//  vehicule du lot, au nom du conducteur du lot — est EFFACE d abord, puis la
+//  periode est reellement posee et relue. Si le residu ne part pas, l ancre
+//  rend BLOCKED en le nommant : jamais PASS.
+// ------------------------------------------------------------
+async function periodeVorbereiten(page, o, g, { nurPruefen }) {
+  const FAHRER = fahrerWaehlen(g);
+  if (!FAHRER.id) return { ok: false, ergebnis: { statut: "BLOCKED", grund: FAHRER.grund } };
+  const FAHRER_NAME = FAHRER.name;
+  const P_VON = pVon(g), P_BIS = pBis(g), P_BIS_NEU = pBisNeu(g);
+  const fahrzeug = await fahrzeugSichern(page, o, g, KZ_PRUEF, BASIS_FAHRZEUG(g));
+  if (!fahrzeug.ok) {
+    return { ok: false, ergebnis: { statut: "BLOCKED", grund: `vehicule d essai absent : ${fahrzeug.grund}` } };
+  }
+  const fs = await fuehrerscheinSichern(page, o, g);
+  if (!fs.ok) {
+    return { ok: false, ergebnis: { statut: "BLOCKED", grund: `precondition du permis : ${fs.grund}` } };
+  }
+  const karte = await zuordnungKarte(page, KZ_PRUEF);
+  if (!karte.sektion) {
+    return { ok: false, ergebnis: { statut: "BLOCKED", grund: "la section 🔗 « ZUORDNUNG — AUTO ↔ MITARBEITER » n est pas rendue" } };
+  }
+  if (!karte.karte) {
+    return { ok: false, ergebnis: { statut: "BLOCKED", lu: { plaketten: karte.plaketten },
+      grund: `aucune carte « ${KZ_PRUEF} » dans la section 🔗` } };
+  }
+
+  // La periode est-elle deja la (rejeu, ou ancre precedente du meme lauf) ?
+  const schon = await historieAbwarten(page, KZ_PRUEF,
+    (z) => z.name.includes(FAHRER_NAME) && traegtDatum(z.zeitraum, P_VON)
+      && (traegtDatum(z.zeitraum, P_BIS) || traegtDatum(z.zeitraum, P_BIS_NEU)),
+    { sekunden: 4 });
+  if (schon.treffer.length && nurPruefen) {
+    // PRECONDITION SEULEMENT : §7.17, ce qui est deja pose ne se repose pas —
+    // sinon un rejeu sort deux fois le meme fait et le parc porte deux
+    // periodes pour une. Ici aucun verdict n est rendu : la periode n est que
+    // le support de `-bearbeiten` et de `-loeschen`.
+    const index = schon.historie.findIndex((z) => z === schon.treffer[0]);
+    return { ok: true, index: index < 0 ? 0 : index, zeile: schon.treffer[0], schon: true };
+  }
+  if (schon.treffer.length) {
+    // L ANCRE ELLE-MEME : le residu s efface, et le geste se joue pour de bon.
+    // La ligne effacee est une periode du LOT (bornes du lot, conducteur du
+    // lot) sur le vehicule du LOT : rien du monde n est engage.
+    const idxAlt = schon.historie.findIndex((z) => z === schon.treffer[0]);
+    const klickAlt = await historieAktion(page, { kz: KZ_PRUEF, index: idxAlt < 0 ? 0 : idxAlt, was: "loeschen" });
+    if (!klickAlt.ok) {
+      return { ok: false, ergebnis: { statut: "BLOCKED", lu: { residu: schon.treffer[0] },
+        grund: `une periode du lot subsiste sur « ${KZ_PRUEF} » et son 🗑 est hors d atteinte (${klickAlt.grund}) : `
+          + "le geste « ➕ Neue Periode » ne peut pas etre joue, et un PASS rendu sur ce residu ne mesurerait rien" } };
+    }
+    // LA BOITE NOMME CE QU ELLE VA EFFACER : vehicule · conducteur · dates.
+    // C est la derniere occasion de verifier qu on efface bien la ligne du
+    // lot — et non celle qu un decalage d index aurait mise a cette place.
+    let frageAlt = null;
+    for (let i = 0; i < 20 && !frageAlt; i++) { await warten(400); frageAlt = await frageLesen(page); }
+    if (!frageAlt) {
+      return { ok: false, ergebnis: { statut: "BLOCKED", lu: { residu: schon.treffer[0] },
+        grund: `le 🗑 du residu de « ${KZ_PRUEF} » n a ouvert aucune boite : le lot ne poursuit pas une suppression muette` } };
+    }
+    const txtAlt = String(frageAlt.text || "");
+    const meins = txtAlt.includes(KZ_PRUEF) && txtAlt.includes(FAHRER_NAME)
+      && (traegtDatum(txtAlt, P_BIS) || traegtDatum(txtAlt, P_BIS_NEU));
+    if (!meins) {
+      await frageSchliessen(page);
+      return { ok: false, ergebnis: { statut: "BLOCKED", lu: { residu: schon.treffer[0], frage: frageAlt },
+        grund: `la boite de suppression annonce « ${txtAlt} », qui n est pas la periode du lot sur « ${KZ_PRUEF} » : `
+          + "rien n est confirme, et l ancre ne joue pas" } };
+    }
+    const best = await frageBestaetigen(page);
+    if (!best.ok) await frageSchliessen(page);
+    const fort = await historieAbwarten(page, KZ_PRUEF,
+      (z) => z.name.includes(FAHRER_NAME) && traegtDatum(z.zeitraum, P_VON)
+        && (traegtDatum(z.zeitraum, P_BIS) || traegtDatum(z.zeitraum, P_BIS_NEU)),
+      { sekunden: 30, da: false });
+    if (fort.treffer.length) {
+      return { ok: false, ergebnis: { statut: "BLOCKED", lu: { residu: schon.treffer[0], historie: fort.historie },
+        grund: `une periode du lot subsiste sur « ${KZ_PRUEF} » et n a pas pu etre effacee : le geste ne peut pas etre joue a neuf, `
+          + "et rendre PASS sur ce residu serait un vert sans geste" } };
+    }
+  }
+
+  // Sinon : la POSER par « ➕ Neue Periode (von–bis) ».
+  // LE CONDUCTEUR COURANT, TEL QU IL EST AVANT LE GESTE. La fiche S112 et
+  // l ecran (« Begrenzte Periode — ändert den aktuellen Fahrer nicht. ») font
+  // de sa STABILITE la consequence propre d une periode bornee : on la relit
+  // apres, et on la JUGE.
+  const vorGeste = await zuordnungKarte(page, KZ_PRUEF);
+  const chipVorher = (vorGeste.karte && vorGeste.karte.fahrerChip) || "";
+  const auf = await periodeFormular(page, { kz: KZ_PRUEF, name: FAHRER_NAME, von: P_VON, bis: P_BIS });
+  if (!auf.ok) {
+    return { ok: false, ergebnis: { statut: "BLOCKED", lu: { karte: karte.karte }, grund: auf.grund } };
+  }
+  await warten(700);
+  const gefuellt = await periodeFormular(page, { kz: KZ_PRUEF, name: FAHRER_NAME, von: P_VON, bis: P_BIS });
+  if (!gefuellt.ok) {
+    return { ok: false, ergebnis: { statut: "FAIL", lu: { gefuellt },
+      grund: `le formulaire « Neue Periode » ne prend pas ses champs (${(gefuellt.fehlt || []).join(", ")})` } };
+  }
+  const klick = await periodeSpeichern(page, KZ_PRUEF);
+  if (!klick.ok) {
+    return { ok: false, ergebnis: { statut: "BLOCKED", lu: { gefuellt }, grund: klick.grund } };
+  }
+
+  const gelesen = await historieAbwarten(page, KZ_PRUEF,
+    (z) => z.name.includes(FAHRER_NAME) && traegtDatum(z.zeitraum, P_VON) && traegtDatum(z.zeitraum, P_BIS),
+    { sekunden: 45 });
+  const toasts = await toastsHolen(page).catch(() => []);
+  if (!gelesen.treffer.length) {
+    return { ok: false, ergebnis: { statut: "FAIL", lu: { gefuellt, historie: gelesen.historie, toasts },
+      grund: `la periode ${P_VON} → ${P_BIS} de ${FAHRER_NAME} n apparait pas dans l Historie 45 s apres « ✓ Periode speichern »`
+        + (toasts.length ? ` ; l ecran a dit : « ${toasts.map((t) => t.text).join(" | ").slice(0, 160)} »` : "") } };
+  }
+
+  // LE CONDUCTEUR COURANT NE DOIT PAS AVOIR BOUGE, ET CE FAIT SE JUGE.
+  // Il etait calcule puis range dans `lu` sans qu aucune condition ne le lise :
+  // si `zuordnungPeriodeSpeichern` regressait et traitait une periode bornee
+  // comme une periode ouverte, le vehicule changerait de conducteur courant et
+  // l ancre rendait quand meme PASS. Applique par un autre lot a un vehicule
+  // du monde, la meme regression retirerait sa voiture a un conducteur reel —
+  // et ce lot-ci, le seul a mesurer la clause, ne l aurait pas nommee.
+  const nachher = await zuordnungKarte(page, KZ_PRUEF);
+  const fahrerChip = (nachher.karte && nachher.karte.fahrerChip) || "";
+  const index = gelesen.historie.findIndex((z) => z === gelesen.treffer[0]);
+  if (fahrerChip !== chipVorher) {
+    return { ok: false, ergebnis: { statut: "FAIL",
+      lu: { posee: gelesen.treffer[0], fahrer_chip_vorher: chipVorher, fahrer_chip_nachher: fahrerChip, toasts },
+      grund: `la periode BORNEE a deplace le conducteur courant : la pastille disait « ${chipVorher || "—"} » avant le geste `
+        + `et dit « ${fahrerChip || "—"} » apres, alors que la fiche et l ecran promettent qu une periode fermee est de l historique` } };
+  }
+
+  if (nurPruefen) return { ok: true, index: index < 0 ? 0 : index, zeile: gelesen.treffer[0], schon: false };
+
+  // L ancre `fuhrpark-zuordnen-periode` elle-meme : son verdict complet.
+  const neu = await neuLaden(page, o);
+  const auf2 = await zumSchirm(page, o, "fzzuord", "Auto ↔ Mitarbeiter");
+  const nachLaden = auf2.ok
+    ? await historieAbwarten(page, KZ_PRUEF,
+      (z) => z.name.includes(FAHRER_NAME) && traegtDatum(z.zeitraum, P_VON) && traegtDatum(z.zeitraum, P_BIS),
+      { sekunden: 30 })
+    : { treffer: [], historie: [] };
+  if (!nachLaden.treffer.length) {
+    return { ok: false, ergebnis: { statut: "FAIL", lu: { posee: gelesen.treffer[0], schreibungen: neu.schreibungen },
+      grund: "la periode posee et relue a l ecran n est plus la apres rechargement : l ecriture n a pas ete gardee" } };
+  }
+  return { ok: true, index: index < 0 ? 0 : index, zeile: gelesen.treffer[0], schon: false,
+    ergebnis: { statut: "PASS", lu: {
+      kennzeichen: KZ_PRUEF, fahrer: FAHRER_NAME,
+      periode: { von: P_VON, bis: P_BIS },
+      hinweis_des_formulars: gefuellt.hinweis,
+      historie_zeile: gelesen.treffer[0],
+      nachRechargement: nachLaden.treffer[0],
+      historie_anzahl: gelesen.historie.length,
+      fahrer_chip_vorher: chipVorher,
+      fahrer_chip_nachher: fahrerChip,
+      fahrer_unveraendert: fahrerChip === chipVorher,
+      residu_entfernt: !!schon.treffer.length,
+      dauer_s: gelesen.dauer_s, toasts, schreibungen: neu.schreibungen,
+      hinweis: "periode BORNEE : de l historique, aucune cloche, et le conducteur courant JUGE inchange (pastille avant / apres) ; "
+        + "elle est effacee par l ancre fuhrpark-periode-loeschen",
+    } } };
+}

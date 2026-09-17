@@ -1,0 +1,167 @@
+// ============================================================
+//  LE CONDUCTEUR DU LAUF BE : les quinze profils, l un apres l autre.
+//
+//  POURQUOI UN PAR UN, ET PAS QUINZE EN MEME TEMPS. Deux raisons, mesurees
+//  toutes les deux sur ce poste. Un dossier de profil Chrome ne s ouvre que
+//  par un navigateur a la fois : deux lanceurs sur le meme profil l abiment
+//  (l ecluse les met en file, mais la file coute plus cher que l ordre). Et
+//  la machine n a que sept gigaoctets : sous un demi-gigaoctet de libre, la
+//  page se fige puis repart, et un geste fige se lit comme un defaut de
+//  l application alors que c est un defaut de la machine.
+//
+//  LA SESSION NE SE REFAIT PLUS AVANT LE LAUF, ET C EST L INVERSE DE CE QUE
+//  CE SCRIPT FAISAIT LE 14.09 AU MATIN. Mesure du soir meme : le geste cense
+//  reparer les sessions etait celui qui les cassait. Le refresh token de
+//  Supabase TOURNE a chaque chargement de l application ; un premier
+//  navigateur qui ouvre le profil pour « verifier la session » consomme le
+//  jeton du disque, en recoit un neuf, et se ferme ; le lanceur arrive
+//  ensuite avec un jeton depense et trouve le formulaire de connexion. Le
+//  lauf `gf` du 14.09 a perdu ses trente-trois fonctions ainsi.
+//
+//  Depuis, le lanceur cree LUI-MEME sa session dans la fenetre ou il mesure
+//  (scripts/v10/oeil/vt2609-anmeldung.mjs). Il n y a donc plus rien a
+//  preparer : `--mit-sitzung` existe encore pour un cas de force majeure,
+//  mais c est un piege, et il faut le demander expressement.
+//
+//  LE LAUF NE REJOUE QUE CE QUI N EST PAS ENCORE PASS (--nur-offen) : un
+//  tour de reprise ne recommence pas ce qui tient deja.
+//
+//  ET IL REFUSE DE MESURER CONTRE UN BUILD QUI N EST PAS CELUI DE LA
+//  SOURCE. Le 14.09, le staging servait un build anterieur au commit que les
+//  recettes lisaient : chaque ecart de build se serait lu comme un defaut de
+//  recette, et on aurait passe la nuit a chercher au bon endroit la mauvaise
+//  cause. Le build attendu est ecrit une fois dans BE-BUILD.txt
+//  (--build-festlegen) ; tant qu il ne correspond pas a celui que le staging
+//  sert, ce script ne joue rien. Il le relit aussi APRES chaque profil : un
+//  deploiement qui traverse un lauf le coupe au lieu de le laisser rendre
+//  moitie d une verite et moitie d une autre.
+//
+//  CE SCRIPT NE JUGE RIEN. Les verdicts viennent des recettes, qui les
+//  rendent sur ce que l ecran RELIT. Ici on ne fait qu ouvrir les portes
+//  dans le bon ordre et ecrire ce qui s est passe.
+//
+//  Usage :
+//    node scripts/v10/kampagne/be-treiben.mjs --build-festlegen   (une fois, apres la bascule du staging)
+//    node scripts/v10/kampagne/be-treiben.mjs                     (les quinze profils)
+//    node scripts/v10/kampagne/be-treiben.mjs --profile unterkunft,lnb
+//    node scripts/v10/kampagne/be-treiben.mjs --mit-sitzung       (piege : voir plus haut)
+// ============================================================
+import { spawnSync } from "node:child_process";
+import { readFileSync, writeFileSync, existsSync } from "node:fs";
+import { join, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+import { SPIELER_VON_PROFIL } from "./be-lauf.mjs";
+
+const ICI = dirname(fileURLToPath(import.meta.url));
+const REPO = join(ICI, "..", "..", "..");
+const PLAN = join(REPO, "docs", "AUTOPILOT", "VT2609", "BE-PLAN.json");
+const URL = "https://josan-app-staging.josan-cockpit.workers.dev";
+
+const arg = (n, d = null) => { const i = process.argv.indexOf(`--${n}`); return i > 0 && process.argv[i + 1] && !process.argv[i + 1].startsWith("--") ? process.argv[i + 1] : d; };
+const drapeau = (n) => process.argv.includes(`--${n}`);
+
+const plan = JSON.parse(readFileSync(PLAN, "utf8"));
+// L ordre : les profils les plus legers d abord. Un defaut de forme dans la
+// recette se voit sur vingt fonctions aussi bien que sur quarante-cinq, et il
+// se voit une demi-heure plus tot.
+const TOUS = [...new Set(plan.zeilen.map((z) => z.profil))]
+  .sort((a, b) => plan.zeilen.filter((z) => z.profil === a).length - plan.zeilen.filter((z) => z.profil === b).length);
+
+const gewollt = (arg("profile") || "").split(",").map((s) => s.trim()).filter(Boolean);
+const PROFILE = gewollt.length ? TOUS.filter((p) => gewollt.includes(p)) : TOUS;
+
+const lauf = (argv, sekunden) => spawnSync(process.execPath, argv, { cwd: REPO, encoding: "utf8", timeout: sekunden * 1000, maxBuffer: 64 * 1024 * 1024 });
+
+/** Le nom du morceau principal que le staging sert EN CE MOMENT. C est la
+ *  seule facon honnete de savoir quel code on mesure : le nom du commit local
+ *  ne dit rien de ce qui est en ligne.
+ *
+ *  UNE SEULE LECTURE NE SUFFIT PAS (17.09.2026). Mesure d une autre fenetre,
+ *  juste apres une bascule : DEUX lectures consecutives du meme fichier ont
+ *  rendu deux versions differentes, l une servie par le cache du bord
+ *  (CF-Cache-Status HIT) et portant encore l ancien contenu. Un garde qui
+ *  conclut sur une lecture unique coupe donc un lauf pour une reponse de
+ *  cache, et le pupitre part chercher une bascule qui n a pas eu lieu. On
+ *  exige des lectures CONCORDANTES, espacees, et on rend null quand elles ne
+ *  s accordent pas : ne pas savoir se dit, et ne se confond pas avec un
+ *  changement. */
+function gedientesBuild({ lesungen = 3, pauseMs = 1500 } = {}) {
+  const gesehen = [];
+  for (let i = 0; i < lesungen; i++) {
+    if (i) { const t = Date.now(); while (Date.now() - t < pauseMs) { /* le bord a besoin de souffler */ } }
+    const r = spawnSync("curl", ["-s", "--max-time", "25", URL + "/"], { encoding: "utf8", maxBuffer: 8 * 1024 * 1024 });
+    const m = /\/assets\/(index-[A-Za-z0-9_-]+\.js)/.exec(String(r.stdout || ""));
+    gesehen.push(m ? m[1] : null);
+  }
+  const einig = gesehen.every((x) => x && x === gesehen[0]);
+  if (!einig) {
+    console.error(`  le bord ne dit pas la meme chose d une lecture a l autre : ${gesehen.join(" · ")} — on ne conclut pas`);
+    return null;
+  }
+  return gesehen[0];
+}
+
+const BUILD_DATEI = join(REPO, "docs", "AUTOPILOT", "VT2609", "BE-BUILD.txt");
+const erwartet = existsSync(BUILD_DATEI) ? readFileSync(BUILD_DATEI, "utf8").trim() : null;
+const gedient = gedientesBuild();
+
+if (!gedient) {
+  console.error(`le staging ne repond pas ou ne nomme aucun morceau principal (${URL}) : rien n'est joue`);
+  process.exit(3);
+}
+if (drapeau("build-festlegen")) {
+  writeFileSync(BUILD_DATEI, gedient + "\n", "utf8");
+  console.log(`build attendu fixe a ${gedient} (${BUILD_DATEI})`);
+  if (!drapeau("profile") && !gewollt.length) process.exit(0);
+} else if (!erwartet) {
+  console.error(`aucun build attendu n'est inscrit (${BUILD_DATEI}). Le staging sert ${gedient}.`);
+  console.error("Verifie D'ABORD que ce build porte bien la source que les recettes lisent, puis fixe-le :");
+  console.error("  node scripts/v10/kampagne/be-treiben.mjs --build-festlegen");
+  process.exit(3);
+} else if (erwartet !== gedient) {
+  console.error(`LE STAGING NE SERT PAS LE BUILD ATTENDU : attendu ${erwartet}, servi ${gedient}.`);
+  console.error("Mesurer maintenant reviendrait a lire des ecarts de build comme des defauts de recette.");
+  console.error("Soit on attend la bascule, soit on accepte le build servi : --build-festlegen");
+  process.exit(3);
+}
+console.log(`build servi par le staging : ${gedient}`);
+
+console.log(`CONDUCTEUR BE · ${PROFILE.length} profil(s) : ${PROFILE.join(", ")}`);
+const bilan = [];
+for (const profil of PROFILE) {
+  const spieler = SPIELER_VON_PROFIL[profil] || profil;
+  const n = plan.zeilen.filter((z) => z.profil === profil).length;
+  console.log(`\n══ ${profil} (compte ${spieler}) · ${n} fonction(s) ══`);
+
+  // 14.09.2026 — REFAIRE LA SESSION AVANT LE LAUF EST LE GESTE QUI LA CASSE
+  // (voir l en-tete). Le lanceur s en charge lui-meme, dans sa fenetre.
+  // `--mit-sitzung` reste pour un cas de force majeure, et il faut le demander.
+  if (drapeau("mit-sitzung")) {
+    console.log("   ATTENTION : --mit-sitzung ouvre un SECOND navigateur sur ce profil ; le jeton tourne et le lanceur peut arriver sur le formulaire.");
+    const s = lauf([join(REPO, "scripts", "v10", "oeil", "vt2609-profile.mjs"), "--url", URL, "--nur", spieler], 240);
+    const ligne = String(s.stdout || "").split("\n").find((l) => /^(OK|ECHEC)/.test(l)) || String(s.stderr || "").slice(0, 160);
+    console.log(`   session : ${ligne.trim() || "(sans reponse)"}`);
+  }
+
+  const r = lauf([join(REPO, "scripts", "v10", "kampagne", "be-lauf.mjs"), "--profil", profil, "--nur-offen"], 3600);
+  const sortie = String(r.stdout || "");
+  process.stdout.write(sortie.split("\n").map((l) => "   " + l).join("\n") + "\n");
+  if (r.stderr && r.stderr.trim()) console.log("   [stderr] " + String(r.stderr).slice(0, 400).replace(/\n/g, "\n   "));
+  const m = /(\d+)\/(\d+) PASS/.exec(sortie);
+  bilan.push({ profil, pass: m ? Number(m[1]) : 0, gespielt: m ? Number(m[2]) : 0, exit: r.status });
+
+  // Un deploiement qui traverse un lauf le coupe : mieux vaut s arreter avec ce
+  // qu on a mesure que rendre moitie d une verite et moitie d une autre.
+  const jetzt = gedientesBuild();
+  if (jetzt && jetzt !== gedient) {
+    console.error(`
+LE BUILD A CHANGE PENDANT LE TOUR : ${gedient} devient ${jetzt}. On s'arrete ici.`);
+    console.error("Les profils deja joues l ont ete contre l ancien build : les rejouer apres avoir fixe le nouveau (--build-festlegen).");
+    break;
+  }
+}
+
+console.log("\n══ BILAN DU TOUR ══");
+for (const b of bilan) console.log(`   ${b.profil.padEnd(18)} ${String(b.pass).padStart(3)}/${String(b.gespielt).padStart(3)} PASS`);
+const r = lauf([join(REPO, "scripts", "v10", "kampagne", "be-bilan.mjs")], 120);
+process.stdout.write(String(r.stdout || ""));

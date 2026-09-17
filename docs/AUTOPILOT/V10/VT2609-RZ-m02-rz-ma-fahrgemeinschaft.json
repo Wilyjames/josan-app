@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-11T18:59:56.318Z",
+  "joue_le": "2026-09-13T13:04:31.876Z",
   "rapport": "VT2609-RZ-m02-rz-ma-fahrgemeinschaft.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m02 --filtre rz-ma-fahrgemeinschaft",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -22,9 +22,15 @@
       ],
       "mesures": {
         "build_beim_start": {
-          "serviert": "C8sNuizA",
-          "seite": "C8sNuizA",
+          "serviert": "C051cQ7K",
+          "seite": "C051cQ7K",
           "nachgeladen": 0
+        },
+        "sprache": {
+          "gesetzt": false,
+          "vorher": "de",
+          "nachher": "de",
+          "grund": "déjà dans cette langue"
         },
         "geste:2026-10-01|fahrgemeinschaft|3": {
           "statut": "PASS",
@@ -37,7 +43,7 @@
                 "text": "SEN KATILIYORSUN"
               },
               "fakten": [
-                "🕓 Kalkış: 13:00",
+                "🕓 Kalkış: 12:42",
                 "📍 Buluşma noktası: Sammelplatz VT2609 Darmstadt",
                 "🚙 DA-VT 2605",
                 "👤 Sürücü: M01 Jonas Weber"
@@ -60,7 +66,7 @@
                 }
               ],
               "privatadressen": [],
-              "texte": "🚗 VT2609-B05 Darmstadt · 2026-10-01 SEN KATILIYORSUN 🕓 Kalkış: 13:00 📍 Buluşma noktası: Sammelplatz VT2609 Darmstadt 🚙 DA-VT 2605 👤 Sürücü: M01 Jonas Weber ✓ Geliyorum ⚠ Sorun bildir ✗ Katılamıyorum"
+              "texte": "🚗 VT2609-B05 Darmstadt · 2026-10-01 SEN KATILIYORSUN 🕓 Kalkış: 12:42 📍 Buluşma noktası: Sammelplatz VT2609 Darmstadt 🚙 DA-VT 2605 👤 Sürücü: M01 Jonas Weber ✓ Geliyorum ⚠ Sorun bildir ✗ Katılamıyorum"
             },
             "treffpunkt_gelesen": true,
             "clic": {
@@ -74,7 +80,7 @@
                 "text": "SEN KATILIYORSUN"
               },
               "fakten": [
-                "🕓 Kalkış: 13:00",
+                "🕓 Kalkış: 12:42",
                 "📍 Buluşma noktası: Sammelplatz VT2609 Darmstadt",
                 "🚙 DA-VT 2605",
                 "👤 Sürücü: M01 Jonas Weber"
@@ -97,15 +103,15 @@
                 }
               ],
               "privatadressen": [],
-              "texte": "🚗 VT2609-B05 Darmstadt · 2026-10-01 SEN KATILIYORSUN 🕓 Kalkış: 13:00 📍 Buluşma noktası: Sammelplatz VT2609 Darmstadt 🚙 DA-VT 2605 👤 Sürücü: M01 Jonas Weber ↩ Yine de gelmiyorum ⚠ Sorun bildir ✗ Katılamıyorum"
+              "texte": "🚗 VT2609-B05 Darmstadt · 2026-10-01 SEN KATILIYORSUN 🕓 Kalkış: 12:42 📍 Buluşma noktası: Sammelplatz VT2609 Darmstadt 🚙 DA-VT 2605 👤 Sürücü: M01 Jonas Weber ↩ Yine de gelmiyorum ⚠ Sorun bildir ✗ Katılamıyorum"
             },
-            "dauer_s": 0,
+            "dauer_s": 1,
             "neu_geladen": false
           },
           "grund": ""
         },
         "schreibungen_vor_schliessen": {
-          "sekunden": 2,
+          "sekunden": 1,
           "noch_in_flug": 0
         }
       },
@@ -122,7 +128,7 @@
     "lebt": true,
     "grund": "la coquille du Mitarbeiter est rendue (.maapp / nav.tabbar) : l'app ne se rend pas sans session",
     "zustand": "angemeldet_ma",
-    "sekunden": 0.1,
+    "sekunden": 0.9,
     "gesehen": {
       "seitenleiste": false,
       "maApp": true,
@@ -143,7 +149,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-11T19:39:22.000Z",
+    "echeance": "2026-09-13T13:11:45.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"

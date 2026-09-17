@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-11T18:58:42.942Z",
+  "joue_le": "2026-09-13T13:04:05.745Z",
   "rapport": "VT2609-RZ-m01-rz-ma-fahrgemeinschaft.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m01 --filtre rz-ma-fahrgemeinschaft",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -22,9 +22,15 @@
       ],
       "mesures": {
         "build_beim_start": {
-          "serviert": "C8sNuizA",
-          "seite": "C8sNuizA",
+          "serviert": "C051cQ7K",
+          "seite": "C051cQ7K",
           "nachgeladen": 0
+        },
+        "sprache": {
+          "gesetzt": false,
+          "vorher": "de",
+          "nachher": "de",
+          "grund": "déjà dans cette langue"
         },
         "geste:2026-10-01|fahrgemeinschaft|3": {
           "statut": "PASS",
@@ -37,7 +43,7 @@
                 "text": "DU FÄHRST"
               },
               "fakten": [
-                "🕓 Abfahrt: 13:00",
+                "🕓 Abfahrt: 12:42",
                 "📍 Treffpunkt: Sammelplatz VT2609 Darmstadt",
                 "🚙 DA-VT 2605",
                 "🧑‍🤝‍🧑 Mitfahrer: M02 Emre Kaya"
@@ -55,7 +61,7 @@
                 }
               ],
               "privatadressen": [],
-              "texte": "🚗 VT2609-B05 Darmstadt · 2026-10-01 DU FÄHRST 🕓 Abfahrt: 13:00 📍 Treffpunkt: Sammelplatz VT2609 Darmstadt 🚙 DA-VT 2605 🧑‍🤝‍🧑 Mitfahrer: M02 Emre Kaya ✓ Ich komme ⚠ Problem melden"
+              "texte": "🚗 VT2609-B05 Darmstadt · 2026-10-01 DU FÄHRST 🕓 Abfahrt: 12:42 📍 Treffpunkt: Sammelplatz VT2609 Darmstadt 🚙 DA-VT 2605 🧑‍🤝‍🧑 Mitfahrer: M02 Emre Kaya ✓ Ich komme ⚠ Problem melden"
             },
             "treffpunkt_gelesen": true,
             "clic": {
@@ -69,7 +75,7 @@
                 "text": "DU FÄHRST"
               },
               "fakten": [
-                "🕓 Abfahrt: 13:00",
+                "🕓 Abfahrt: 12:42",
                 "📍 Treffpunkt: Sammelplatz VT2609 Darmstadt",
                 "🚙 DA-VT 2605",
                 "🧑‍🤝‍🧑 Mitfahrer: M02 Emre Kaya"
@@ -87,16 +93,12 @@
                 }
               ],
               "privatadressen": [],
-              "texte": "🚗 VT2609-B05 Darmstadt · 2026-10-01 DU FÄHRST 🕓 Abfahrt: 13:00 📍 Treffpunkt: Sammelplatz VT2609 Darmstadt 🚙 DA-VT 2605 🧑‍🤝‍🧑 Mitfahrer: M02 Emre Kaya ↩ Doch nicht mitfahren ⚠ Problem melden"
+              "texte": "🚗 VT2609-B05 Darmstadt · 2026-10-01 DU FÄHRST 🕓 Abfahrt: 12:42 📍 Treffpunkt: Sammelplatz VT2609 Darmstadt 🚙 DA-VT 2605 🧑‍🤝‍🧑 Mitfahrer: M02 Emre Kaya ↩ Doch nicht mitfahren ⚠ Problem melden"
             },
             "dauer_s": 1,
             "neu_geladen": false
           },
           "grund": ""
-        },
-        "schreibungen_vor_schliessen": {
-          "sekunden": 1,
-          "noch_in_flug": 0
         }
       },
       "console_erreurs": [],
@@ -112,7 +114,7 @@
     "lebt": true,
     "grund": "la coquille du Mitarbeiter est rendue (.maapp / nav.tabbar) : l'app ne se rend pas sans session",
     "zustand": "angemeldet_ma",
-    "sekunden": 0,
+    "sekunden": 1.3,
     "gesehen": {
       "seitenleiste": false,
       "maApp": true,
@@ -121,7 +123,7 @@
       "neuesPasswort": false,
       "keinZugang": false,
       "keinNetz": false,
-      "titel": "Wieder online · 2 Änderungen warten — nichts geht verloren, sie werden automatisch gesendet. · 2 warten auf dein OK (die Sitzung war abgelaufen, als du sie eing"
+      "titel": "M · Guten Morgen, M01 👋 · M01 Jonas Weber"
     },
     "profilwahlDurchschritten": false,
     "lesefehler": null,
@@ -133,7 +135,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-11T19:38:43.000Z",
+    "echeance": "2026-09-13T14:04:10.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"

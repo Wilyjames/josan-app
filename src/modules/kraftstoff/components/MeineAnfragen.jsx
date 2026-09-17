@@ -25,6 +25,10 @@ const BEWEGUNG_LABEL = {
   // ligne s'affichait en clé brute (`lohnabzug_storno`) sur le compte du
   // Mitarbeiter, dans les six langues à la fois.
   lohnabzug_storno: "Storno",
+  // 17.09.2026 — voir LeitstandBelege : c'est le compte du Mitarbeiter que
+  // `vorschussFehlend` met en négatif, et c'est ici qu'il le lit.
+  storno_vorschuss: "Fehlendes Geld",
+  storno_vorschuss_storno: "Storno fehlendes Geld",
   korrektur: "Korrektur",
   auszahlung: "Auszahlung",
 };
@@ -427,6 +431,19 @@ export default function MeineAnfragen({ me, toast, nurLesen = false }) {
                 {a.beleg.ocrBetrag != null && <span className="kf-ocr"> · 🔍 {tt("Erkannt:")} {euro(a.beleg.ocrBetrag)}</span>}
                 {belegDifferenz(a.beleg.belegBetrag, a.beleg.betragGesendet) < 0 &&
                   <span className="kf-bew-b neg"> · {tt("Differenz")} {euro(belegDifferenz(a.beleg.belegBetrag, a.beleg.betragGesendet))}</span>}
+                {/* 17.09.2026 — LA RÉOUVERTURE DU CONTRÔLE, CÔTÉ HOMME. La
+                     fiche d'Abbildung de `pruefung-wieder-oeffnen` promet qu'il
+                     revoit sa carte « avec sous elle l'historique ↩ Prüfung
+                     wieder geöffnet · montant — motif · auteur ». Il ne recevait
+                     que la cloche : le motif du second contrôle n'était lisible
+                     nulle part sur son écran. */}
+                {(a.beleg.revisionen || []).map((r) => (
+                  <div key={r.id} className="hint">
+                    ↩ {tt("Prüfung wieder geöffnet")}
+                    {r.betragGeprueft != null ? ` · ${euro(r.betragGeprueft)}` : ""}
+                    {" — "}{r.grund}{r.akteur ? " · " + r.akteur : ""}
+                    {" "}<span className="fns">{tsLabel(r.ts)}</span>
+                  </div>))}
                 {/* n°249 : la porte du ticket retrouvé plus tard — ouverte tant
                      que le gestionnaire n'a pas tranché, fermée ensuite. */}
                 {a.beleg.status === "eingereicht" && !nurLesen &&

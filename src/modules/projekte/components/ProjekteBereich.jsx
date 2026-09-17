@@ -25,7 +25,7 @@ import {
 } from "../logic.js";
 // §9.3 : le chemin des statuts et la vue d'ensemble vivent ici — une seule
 // source pour l'écran et le repository.
-import { NACHTRAG_UEBERGANG, nachtragUebersicht, forecast, nachtragErkennen } from "../nachtrag.js";
+import { NACHTRAG_UEBERGANG, NACHTRAG_STATUS_WORT, nachtragUebersicht, forecast, nachtragErkennen } from "../nachtrag.js";
 import { rechteDienst } from "../../../lib/dienste.js";
 // n°123 : la boîte de la maison — jamais `window.confirm`, invisible en
 // WebView native et incapable de dire ce qu'on perd.
@@ -366,9 +366,17 @@ export default function ProjekteBereich({ data, drole, toast }) {
       const sicher = await frage({
         titel: tt("Bist du sicher?"),
         text: `${n.nr} · ${n.betreff || tt(n.typLabel || n.typ)} — ${euro(n.betrag)}`,
-        details: wirkung + "\n\n"
-          + (notiz ? `${tt("Grund der Entscheidung")}: ${notiz}`
-            : tt("Kein Grund eingetragen — bei einer Ablehnung verlangt ihn die Tür.")),
+        // 17.09.2026 — la boîte relisait le motif pour les TROIS pas. Or le
+        // champ « Grund der Entscheidung » n'est rendu qu'en face d'un
+        // genehmigt/abgelehnt offert (l.1035) : au pas « abgerechnet » il est
+        // toujours vide, et la boîte de la facturation parlait donc chaque
+        // fois d'une Ablehnung qui n'est pas à l'ordre du jour. Le motif écrit
+        // se montre toujours ; le rappel de l'obligation ne se dit que là où
+        // la porte l'exige vraiment.
+        details: wirkung
+          + (notiz ? `\n\n${tt("Grund der Entscheidung")}: ${notiz}`
+            : status === "abgerechnet" ? ""
+              : "\n\n" + tt("Kein Grund eingetragen — bei einer Ablehnung verlangt ihn die Tür.")),
         gefahr: status !== "genehmigt",
         okLabel: tt(AKTION_LABEL[status] || status),
       });
@@ -508,14 +516,21 @@ export default function ProjekteBereich({ data, drole, toast }) {
               </div>);
           })}
           </div>
-          {vorschlaege.length > 0 && <>
+          {/* 17.09.2026 — ces vignettes se rendaient pour TOUT LE MONDE et le
+              droit ne vivait que dans le `onClick` : un profil sans le domaine
+              `nachtrag` voyait un bouton ordinaire, le pressait, et rien ne se
+              passait — ni projet, ni toast, ni motif. Un bouton qui ne dit pas
+              son refus est pire qu'un bouton absent (décision du 09.08). Les
+              Vorschläge du même Kunde, plus bas (l.744), se cachaient déjà
+              ainsi : la même porte prend la même forme. */}
+          {darfSchreiben && vorschlaege.length > 0 && <>
             <div className="hint pj-abstand">💡 {tt("Nummern im Plan OHNE Projekt — übernehmen legt das Projekt an (nichts geschieht automatisch):")}</div>
             {/* `.kf-lt-akt` EST la rangée de boutons de la maison — même
                 gouttière, même retour à la ligne, et la loi du pouce (44 px)
                 en dessous de 640 (styles.js:2930). */}
             <div className="kf-lt-akt pj-abstand">
               {vorschlaege.slice(0, 8).map((v, i) => (
-                <button key={i} className="btn-ghost sm" onClick={() => darfSchreiben && anlegen(v)}>
+                <button key={i} className="btn-ghost sm" onClick={() => anlegen(v)}>
                   ➕ {v.pnr ? "📋 " + v.pnr : "A-Nr " + v.anr}{v.kunde ? ` · ${v.kunde}` : ""}</button>))}
             </div>
           </>}
@@ -576,10 +591,24 @@ export default function ProjekteBereich({ data, drole, toast }) {
             </div>
             {katalogKunde && <div className="table-scroll pj-abstand">
               <table className="tbl"><thead><tr>{CODES.map((c) => <th key={c} className="r">{c}</th>)}</tr></thead>
+                {/* ============================================================
+                    17.09.2026 — LE CATALOGUE S'ÉCRIVAIT À CHAQUE FRAPPE.
+                    Le champ était contrôlé et appelait `katalogSetzen` sur
+                    `onChange` : taper « 48.5 » posait QUATRE prix de vente
+                    successifs — « 4 », « 48 », « 48. », « 48.5 » — et quatre
+                    lignes `katalog_preis` au Verlauf. Trois de ces prix sont
+                    faux, et ce catalogue est le DÉFAUT de tout projet du
+                    Kunde : entre deux frappes, un candidat Nachtrag pouvait
+                    se chiffrer à 4 €/h. Les voisins de cet écran (Budget,
+                    Soll, Preis, Ist) écrivent au `blur` depuis toujours ;
+                    la même saisie prend la même forme. La clef porte le Kunde :
+                    changer de client doit remonter des champs neufs, sinon
+                    un champ non contrôlé garderait le prix du précédent.
+                   ============================================================ */}
                 <tbody><tr>{CODES.map((c) => (
-                  <td key={c} className="r"><input className="inp cell w-betrag" type="number" step="0.5"
-                    value={(kataloge[katalogKunde.trim()] || {})[c] ?? ""} placeholder="—" disabled={!darfSchreiben}
-                    onChange={(e) => projekteRepository.katalogSetzen(katalogKunde.trim(), c, e.target.value, akteur)
+                  <td key={katalogKunde.trim() + "|" + c} className="r"><input className="inp cell w-betrag" type="number" step="0.5"
+                    defaultValue={(kataloge[katalogKunde.trim()] || {})[c] ?? ""} placeholder="—" disabled={!darfSchreiben}
+                    onBlur={(e) => projekteRepository.katalogSetzen(katalogKunde.trim(), c, e.target.value, akteur)
                       .catch((err) => toast && toast(err.message, "err"))} /></td>))}
                 </tr></tbody></table>
             </div>}
@@ -981,7 +1010,14 @@ export default function ProjekteBereich({ data, drole, toast }) {
               <div key={n.id} className={"kf-item " + (STATUS_CHIP[n.status] || "grau")}>
                 <div className="kf-item-h">
                   <span className="kf-chip grau">{n.nr}</span>
-                  <span className={"kf-chip " + (STATUS_CHIP[n.status] || "grau")}>{tt(n.status)}</span>
+                  {/* 17.09.2026 — la pastille disait la CLEF de la machine
+                      (« pruefung »), pas le mot du concept. `NACHTRAG_STATUS_WORT`
+                      existe pour cela dans nachtrag.js, où vivent déjà le chemin
+                      et la vue d'ensemble : une seule table de mots, sinon
+                      l'écran et le refus de la porte ne nomment pas le même
+                      état (nachtrag.js:155 cite déjà cette table). */}
+                  <span className={"kf-chip " + (STATUS_CHIP[n.status] || "grau")}>
+                    {tt(NACHTRAG_STATUS_WORT[n.status] || n.status)}</span>
                   <b className="kf-item-t">{n.betreff}</b>
                   <ZahlBlock gross={euro(n.betrag)}
                     klein={n.menge > 0 ? `${n.menge} ${n.einheit || ""}`.trim() : tt(n.typLabel || n.typ)} />

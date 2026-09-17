@@ -43,7 +43,14 @@ const STATUS_FARBE = {
   "Klärung erforderlich": "red",
   "Frage gesendet": "amber",
   "Antwort erhalten": "blue",
-  "geklärt": "green",
+  // 17.09.2026 (bloc BE) — DEUX ÉTATS QUE TOUT SÉPARE PORTAIENT LA MÊME TEINTE.
+  // « geklärt » RETIENT encore la clôture du mois (`offeneFaelleImMonat` le
+  // compte), « für Lohn freigegeben » la LIBÈRE. Les deux sortaient en vert :
+  // leur seul discriminant à l'écran était un texte qui passe par `tt()`, donc
+  // illisible pour qui lit en turc ou en polonais, et pour toute sonde. Le vert
+  // reste au SEUL état terminal ; `gold` (déclarée, feuille claire et sombre)
+  // dit « tranché, pas encore libéré » sans inventer une couleur.
+  "geklärt": "gold",
   "für Lohn freigegeben": "green",
 };
 
@@ -228,7 +235,15 @@ export default function KlaerungTab({ einsaetze, sd, toast, suche, drole }) {
                 <textarea className="inp ta" rows={3} value={fGrund}
                   onChange={(e) => setFGrund(e.target.value)} /></label>
               <div className="fakt">
-                <button className="btn-mini" onClick={() => anlegen({ name: fName, schicht: fSchicht, grund: fGrund, frist: fFrist })}>
+                {/* 17.09.2026 (bloc BE) — LE BOUTON QUI NE POUVAIT QU'ÉCHOUER.
+                    La porte exige le nom puis le motif (« Mitarbeiter ist
+                    Pflicht », « Der Grund ist Pflicht ») ; formulaire vide, le
+                    clic partait quand même et ne rendait qu'un toast rouge.
+                    C'est la règle que ce fichier applique déjà à la liste des
+                    candidats — « la liste ne propose pas un bouton qui ne peut
+                    qu'échouer » — et que le formulaire de main n'appliquait pas. */}
+                <button className="btn-mini" disabled={!String(fName).trim() || !String(fGrund).trim()}
+                  onClick={() => anlegen({ name: fName, schicht: fSchicht, grund: fGrund, frist: fFrist })}>
                   ⚖ {tt("Fall anlegen")}</button>
               </div>
             </div>

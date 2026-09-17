@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-11T19:56:16.185Z",
+  "joue_le": "2026-09-13T15:20:18.149Z",
   "rapport": "VT2609-RZ-m06-rz-ma-schicht.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m06 --filtre rz-ma-schicht",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -17,30 +17,36 @@
         },
         {
           "ok": true,
-          "phrase": "2026-10-01|mitarbeiter|5 · Bestätigung déjà acquise avant ce geste"
+          "phrase": "2026-10-04|mitarbeiter|4 · Bestätigung déjà acquise avant ce geste"
         },
         {
           "ok": true,
-          "phrase": "2026-10-01|mitarbeiter|5 · la Schicht relit « ✓ bestätigt » (pastille lue : « ✓ confirmat »)"
+          "phrase": "2026-10-04|mitarbeiter|4 · la Schicht relit « ✓ bestätigt » (pastille lue : « ✓ confirmat »)"
         },
         {
           "ok": true,
-          "phrase": "2026-10-01|mitarbeiter|5 · Check-in joué (unterwegs oui, vor Ort oui)"
+          "phrase": "2026-10-04|mitarbeiter|4 · Check-in joué (unterwegs oui, vor Ort oui)"
         },
         {
           "ok": true,
-          "phrase": "2026-10-01|mitarbeiter|5 · l'état « 🏁 Feierabend » se relit sur la Schicht (boutons lus : [{\"texte\":\"🚗 pe drum\",\"on\":false},{\"texte\":\"🟢 pe site\",\"on\":false},{\"texte\":\"🏁 feierabend\",\"on\":true}])"
+          "phrase": "2026-10-04|mitarbeiter|4 · l'état « 🏁 Feierabend » se relit sur la Schicht (boutons lus : [{\"texte\":\"🚗 pe drum\",\"on\":false},{\"texte\":\"🟢 pe site\",\"on\":false},{\"texte\":\"🏁 feierabend\",\"on\":true}])"
         },
         {
           "ok": true,
-          "phrase": "2026-10-01|mitarbeiter|5 · M06 confirme sa Schicht (B02 13:00-19:00), Check-in, Feierabend ; l'Ei : PASS"
+          "phrase": "2026-10-04|mitarbeiter|4 · M06 confirme sa Schicht (B02 06:00-18:00), Check-in, Feierabend ; l'Ei : PASS"
         }
       ],
       "mesures": {
         "build_beim_start": {
-          "serviert": "C8sNuizA",
-          "seite": "C8sNuizA",
+          "serviert": "AmdIjOH3",
+          "seite": "AmdIjOH3",
           "nachgeladen": 0
+        },
+        "sprache": {
+          "gesetzt": false,
+          "vorher": "de",
+          "nachher": "de",
+          "grund": "déjà dans cette langue"
         },
         "ecran_mitarbeiter": {
           "ok": true
@@ -49,13 +55,15 @@
         "erst_login_ferme": {
           "present": false
         },
-        "geste:2026-10-01|mitarbeiter|5": {
+        "geste:2026-10-04|mitarbeiter|4": {
           "statut": "PASS",
           "lu": {
             "avant": {
               "gefunden": true,
+              "jour_quelle": "quantieme",
+              "jours_a_l_ecran": 6,
               "baustelle_lu": "VT2609-B02 Mannheim",
-              "horaire_lu": "13:00-19:00",
+              "horaire_lu": "06:00-18:00",
               "bst_pill": "✓ confirmat",
               "bst_boutons": [
                 "✕ Respinge"
@@ -63,7 +71,7 @@
               "anw_boutons": [
                 {
                   "texte": "🚗 pe drum",
-                  "on": true
+                  "on": false
                 },
                 {
                   "texte": "🟢 pe site",
@@ -71,14 +79,16 @@
                 },
                 {
                   "texte": "🏁 feierabend",
-                  "on": false
+                  "on": true
                 }
               ]
             },
             "apres_bestaetigung": {
               "gefunden": true,
+              "jour_quelle": "quantieme",
+              "jours_a_l_ecran": 6,
               "baustelle_lu": "VT2609-B02 Mannheim",
-              "horaire_lu": "13:00-19:00",
+              "horaire_lu": "06:00-18:00",
               "bst_pill": "✓ confirmat",
               "bst_boutons": [
                 "✕ Respinge"
@@ -86,7 +96,7 @@
               "anw_boutons": [
                 {
                   "texte": "🚗 pe drum",
-                  "on": true
+                  "on": false
                 },
                 {
                   "texte": "🟢 pe site",
@@ -94,14 +104,16 @@
                 },
                 {
                   "texte": "🏁 feierabend",
-                  "on": false
+                  "on": true
                 }
               ]
             },
             "apres_checkin": {
               "gefunden": true,
+              "jour_quelle": "quantieme",
+              "jours_a_l_ecran": 6,
               "baustelle_lu": "VT2609-B02 Mannheim",
-              "horaire_lu": "13:00-19:00",
+              "horaire_lu": "06:00-18:00",
               "bst_pill": "✓ confirmat",
               "bst_boutons": [
                 "✕ Respinge"
@@ -123,8 +135,10 @@
             },
             "apres_feierabend": {
               "gefunden": true,
+              "jour_quelle": "quantieme",
+              "jours_a_l_ecran": 6,
               "baustelle_lu": "VT2609-B02 Mannheim",
-              "horaire_lu": "13:00-19:00",
+              "horaire_lu": "06:00-18:00",
               "bst_pill": "✓ confirmat",
               "bst_boutons": [
                 "✕ Respinge"
@@ -179,7 +193,7 @@
     "lebt": true,
     "grund": "la coquille du Mitarbeiter est rendue (.maapp / nav.tabbar) : l'app ne se rend pas sans session",
     "zustand": "angemeldet_ma",
-    "sekunden": 1,
+    "sekunden": 0.2,
     "gesehen": {
       "seitenleiste": false,
       "maApp": true,
@@ -200,7 +214,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-11T20:56:17.000Z",
+    "echeance": "2026-09-13T16:14:53.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"

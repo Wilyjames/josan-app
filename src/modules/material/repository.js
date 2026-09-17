@@ -1252,6 +1252,41 @@ const kv = {
       throw new Error("Eine QR-Einheit ist immer genau 1 — hier gibt es keine Menge zu korrigieren");
     if (alt.storniert || alt.fehlgeschlagen)
       throw new Error("Diese Buchung ist storniert oder fehlgeschlagen — erst aufheben, dann korrigieren");
+    // ============================================================
+    //  DETTE NOMMÉE — 17.09.2026. UN TRANSFERT EST UNE OPÉRATION ÉCRITE EN
+    //  DEUX LIGNES, ET CETTE PORTE N'EN VOIT QU'UNE.
+    //
+    //  LE CONSTAT EST JUSTE, ET IL RESTE OUVERT. `transferBuchen` (l. ~890)
+    //  pose une Rückgabe sur la Baustelle source et une Ausgabe sur la cible,
+    //  liées par `transferId` et portant la MÊME Menge. Corriger ici une seule
+    //  des deux laisse l'autre à l'ancien chiffre : le stock gagne (ou perd) la
+    //  différence d'une marchandise qui n'est jamais passée par le Lager, et
+    //  aucun écran ne le dit. Les plafonds du dessous ne peuvent pas le voir —
+    //  ils comptent la ligne jumelle comme du stock ordinaire.
+    //
+    //  POURQUOI LE CORRECTIF DU 17.09 A ÉTÉ RETIRÉ. Il fermait la porte par un
+    //  refus, et un refus de cette maison NOMME sa raison : cela faisait entrer
+    //  une phrase allemande visible neuve, que le banc des six langues
+    //  (`agenten-axe-r11-a8-die-sechs-sprachen-des-lagers`) rougit tant qu'elle
+    //  n'a pas ses cinq traductions. Aucune phrase déjà traduite ne dit ceci, et
+    //  `src/i18n.auto.js` n'appartenait pas à la session. Un correctif déguisé
+    //  (refus muet, ou message assemblé que le banc ne sait pas lire) aurait été
+    //  pire que le trou : le garde a raison contre nous.
+    //
+    //  CE QU'IL FAUT POUR LE FAIRE PROPREMENT, ET DANS CET ORDRE :
+    //   ① le pupitre tranche la règle — soit la paire se refuse ici, soit le
+    //      delta s'applique AUX DEUX lignes du même `transferId` en une seule
+    //      écriture, plafonds pesés des deux côtés (Lager pour l'Ausgabe,
+    //      Baustelle source pour la Rückgabe), et la chaîne d'acceptation
+    //      (`uebergabeBestaetigen` / `annahmeKorrigieren`) recalculée derrière ;
+    //   ② si c'est le refus : sa phrase allemande part en `i18n_manquant` avec
+    //      ses cinq langues, et le banc exige alors qu'elle sorte de la dette ;
+    //   ③ si c'est la correction jumelée : aucune phrase neuve n'est nécessaire,
+    //      les plafonds parlent déjà les six langues.
+    //
+    //  EN ATTENDANT, LE TROU EST OUVERT ET IL EST ÉCRIT ICI. `alt.transferId`
+    //  est le champ qui le détecte.
+    // ============================================================
     const neuM = zahl(menge);
     if (!(neuM > 0)) throw new Error("Menge muss größer 0 sein");
     const altM = zahl(alt.menge) || 0;

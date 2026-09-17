@@ -252,6 +252,36 @@ export default function MaterialMaBereich({ maName, maId, weeks = [], toast, ope
                   partielle (TEST 63). Le second motif de ce bouton-ci (la
                   photo pas encore ouverte) garde son mot d'origine, la
                   phrase visible de la carte trois lignes plus haut. */}
+              {/* DETTE (17.09.2026) — CORRECTIF DE BALAYAGE RETIRÉ ICI.
+                  Ce qui était JUSTE dans le constat : ce bouton est fermé pour
+                  DEUX raisons (la vue empruntée, et la photo du Lager pas
+                  encore ouverte), et son `title` n'en nomme qu'une. Un gris
+                  sans mot se lit comme une porte absente : c'est exactement la
+                  famille que le n°310 poursuit, et le constat ne meurt pas
+                  avec le correctif.
+                  POURQUOI IL EST RETIRÉ, deux raisons qui tiennent chacune
+                  toute seule.
+                  1. Le n°310 ⑨ épingle EXPRÈS le second motif à `undefined`,
+                     et il écrit sa raison : la consigne visible de la carte,
+                     « Prüfe Foto, Material und Nachricht. Bestätige den
+                     Empfang erst danach. », porte déjà ce mot-là trois lignes
+                     plus haut, sans infobulle et sans souris (sur un
+                     téléphone de chantier, un `title` ne s'ouvre pas). Le banc
+                     mesure donc un choix de forme, pas un oubli. On ne le
+                     défait pas en silence.
+                  2. La phrase ajoutée par le correctif n'existait dans AUCUN
+                     des cinq dictionnaires. `tt()` rend alors la clef telle
+                     quelle : les six langues auraient reçu de l'allemand. Et
+                     `i18n.auto.js` ne s'édite pas depuis ce composant.
+                  CE QU'IL FAUDRAIT POUR LE FAIRE PROPREMENT, dans cet ordre :
+                  faire trancher au pupitre si l'infobulle doit doubler la
+                  consigne de la carte ou si la consigne suffit ; si elle doit
+                  la doubler, faire traduire la phrase dans les six langues,
+                  puis réviser n°310 ⑨ AVEC sa raison écrite. Une autre voie
+                  existe et ne demande aucune phrase neuve : rendre la consigne
+                  déjà traduite visiblement active tant que la photo n'est pas
+                  ouverte, puisqu'elle dit déjà quoi faire. Elle se décide au
+                  même endroit. */}
               <button className="ma-mat-return" disabled={nurLesen||(!!b.fotoId&&!uebergabeDetails[b.id]?.fotoGeprueft)}
                 title={nurLesen?tt(MA_ANSICHT_SPERRWORT):undefined} onClick={async()=>{
                 if(nurLesen)return;
@@ -265,6 +295,28 @@ export default function MaterialMaBereich({ maName, maId, weeks = [], toast, ope
                 :<button className="btn-ghost sm" disabled={nurLesen} title={nurLesen?tt(MA_ANSICHT_SPERRWORT):undefined} onClick={async()=>{
                   if(nurLesen)return;
                   const d=uebergabeDetails[b.id]||{};
+                  // DETTE (17.09.2026) — CORRECTIF DE BALAYAGE RETIRÉ ICI.
+                  // Ce qui était JUSTE dans le constat : le motif est Pflicht
+                  // pour la Teilannahme comme pour le refus (repository,
+                  // « Teilannahme: der Grund ist Pflicht »), et cette branche
+                  // n'a aucun garde à elle : elle part au magasin, revient en
+                  // erreur, et l'homme ne l'apprend que par un toast.
+                  // POURQUOI IL EST RETIRÉ : le correctif nommait l'obligation
+                  // en recopiant la phrase « Grund oben in … — Pflicht. » deux
+                  // fois de plus (le `title` du bouton et un garde client). Or
+                  // n°291 a tranché l'inverse : la phrase SORT des branches et
+                  // gouverne la carte entière depuis un seul endroit (le `span`
+                  // « fns » au-dessus des trois boutons, déjà visible pour la
+                  // Teilannahme), et son banc compte ces occurrences. Un
+                  // quatrième et un cinquième exemplaire ne réparaient donc
+                  // rien de visible : ils défaisaient la forme choisie.
+                  // CE QU'IL FAUDRAIT POUR LE FAIRE PROPREMENT : décider au
+                  // pupitre si l'obligation doit être dite UNE fois par carte
+                  // (état actuel) ou UNE fois par issue. Si c'est par issue, la
+                  // phrase a besoin d'une autorité unique hors de ce fichier,
+                  // comme MA_ANSICHT_SPERRWORT dans roles.js, et le compte du
+                  // banc n291 ⑨ se révise alors expressément, pas en silence.
+                  // Le verrou du magasin reste l'autorité dans les deux cas.
                   try{let fotoId=null;if(d.foto){fotoId="matan-"+Date.now();await saveFile(fotoId,d.foto);}
                     await mat.uebergabeBestaetigen(b.id,maName,{zustand:d.zustand||"einsatzbereit",notiz:d.notiz,maengel:d.maengel,fotoId,fotoName:d.foto?d.foto.name:null,annahme:"teilweise",mengeErhalten:d.mengeErhalten});
                     // 06.09.2026 · S42, 2e CONFIRMATION — LA TEILANNAHME N'A PAS

@@ -1,0 +1,50 @@
+// ============================================================
+//  BLOC BE · lohn — la recette qui joue les 39 fonctions du document.
+//
+//  ECRITE PAR scripts/v10/kampagne/be-montieren.mjs. Ne pas la modifier a
+//  la main : elle se regenere. Les gestes vivent dans les lots
+//  scripts/v10/schirm/proben/be/lohn-*.mjs.
+//
+//  Le lanceur la joue par be-lauf.mjs : un seul profil Chrome, une seule
+//  session, toutes les fonctions du profil a la suite. Chaque verdict porte
+//  l ANCRE de la fonction jouee (gesteErgebnis, sixieme argument) : c est
+//  par elle que le registre des 191 pages colore sa ligne, par identite et
+//  non par un rapprochement de mots.
+// ============================================================
+import { gestenLesen, gesteErgebnis, warten } from "./_vt2609-kampagne.mjs";
+import { anfang } from "./_vt2609-gemeinsam.mjs";
+import { GESTE as L1 } from "./be/lohn-1.mjs";
+import { GESTE as L2 } from "./be/lohn-2.mjs";
+import { GESTE as L3 } from "./be/lohn-3.mjs";
+import { GESTE as L4 } from "./be/lohn-4.mjs";
+
+const GESTE = Object.assign({}, L1, L2, L3, L4);
+
+export const probe = {
+  nom: "rz-be-lohn",
+  braucht: "sitzung",
+  origine: "VT2609 · bloc BE (BE-PLAN.json, profil lohn)",
+  joue: async (page, o) => {
+    const gesten = gestenLesen();
+    if (!(await anfang(page, o))) {
+      for (const g of gesten) gesteErgebnis(o, g, "BLOCKED", null, "session absente");
+      return;
+    }
+    o.mesure("bloc-be", { profil: "lohn", gefragt: gesten.length, bekannt: Object.keys(GESTE).length });
+    for (const g of gesten) {
+      const anker = (g.params && g.params.anker) || (g.be || [])[0] || "";
+      const f = GESTE[anker];
+      if (typeof f !== "function") {
+        gesteErgebnis(o, g, "BLOCKED", null, `aucune recette pour l'ancre ${anker} : le lot qui la porte n'est pas ecrit`);
+        continue;
+      }
+      try {
+        const r = (await f(page, o, g)) || {};
+        gesteErgebnis(o, g, r.statut || "FAIL", r.lu === undefined ? null : r.lu, r.grund || (r.statut ? "" : "la recette de l'ancre n'a rendu aucun statut"));
+      } catch (e) {
+        gesteErgebnis(o, g, "FAIL", null, String((e && e.message) || e).slice(0, 220));
+      }
+      await warten(150);
+    }
+  },
+};

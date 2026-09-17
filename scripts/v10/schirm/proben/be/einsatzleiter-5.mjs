@@ -1,0 +1,1108 @@
+// ============================================================
+//  BLOC BE · einsatzleiter · lot 5 — 4 fonction(s) du document.
+//
+//  Chaque cle de GESTE est une ANCRE du document d Abbildung. La fonction
+//  joue cette fonction-la a l ecran, RELIT ce qu elle vient de poser, et
+//  rend { statut, lu, grund } : PASS seulement quand l ecran redit le fait,
+//  FAIL quand il le contredit, BLOCKED quand l ecran n offre pas le geste.
+//
+//   S38  einsatzleiter-lohn-suivi-lecture  Lohn (automatisch) — suivi Büro/Baustelle, en lecture, jamais le taux (Q23)
+//   S38  einsatzleiter-postfach-foto  Baustellen-Postfach — ajouter/valider une photo de chantier
+//   S39  einsatzleiter-todos-meine-aufgaben  Meine Aufgaben — le coin todo (trois sources, répondre avec Frist)
+//   S39  einsatzleiter-todos-ziele-bericht  Meine Aufgaben › Ziele & Bericht — lire ses objectifs, signaler un fait accompli, rendre compte
+// ============================================================
+//
+//  CE QUE CE LOT A APPRIS DES SOURCES, ET QUI COMMANDE CHAQUE GESTE.
+//
+//  1. LA LANGUE N EST PAS UNE PREUVE. Tout libelle de ces quatre ecrans passe
+//     par `tt()` et l affichage est propre au POSTE (`josan:anzeige`). On vise
+//     donc des CLASSES (`kf-chip`, `pf-foto`, `uk-name`, `frage-box`), des
+//     PICTOGRAMMES de section (`.sec-n` porte « 🗒️ », « 🎯 », « 📤 », « ➕ »,
+//     « 📷 » — jamais traduits) et des `data-testid` quand l app en pose
+//     (`meine-berichte`). Aucun mot allemand ne tranche un verdict ici.
+//
+//  2. UN STATUT SE LIT DANS SA PASTILLE, JAMAIS DANS UN BOUTON. La carte d une
+//     Aufgabe porte sa couleur sur elle-meme (`"kf-item " + statusInfo(status)
+//     .farbe`, TodoEcke.jsx) : `blau` = en travail, `gruen` = erledigt. Le
+//     bouton « ✓ Erledigt », lui, PROPOSE le geste et reste ecrit sur la carte
+//     tant qu elle n est pas close. On lit donc la classe de la carte.
+//
+//  3. UN CLIC QUI OUVRE UNE QUESTION NE REND NI ERREUR NI COMPTE. Deux gestes
+//     de ce lot passent par `frage()` (`lib/frage.js` → `Bestaetigen.jsx`) :
+//     la Rückmeldung d un Ziel, la corbeille d une Aufgabe. On attend la boite
+//     `.modal.frage-box`, on remplit son `.frage-voll` s il y en a un, on
+//     clique son `.m-actions button.btn-prim`, on attend que la boite PARTE,
+//     et seulement ensuite on relit la liste.
+//
+//  4. ON MESURE L EFFET APRES UN AUTRE APPEL. Armer et lire dans le meme bloc
+//     synchrone mesure l etat d AVANT : chaque clic est suivi d une relecture
+//     separee, en boucle, jusqu a ce que l ecran ait fini d ecrire.
+// ============================================================
+import { writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import {
+  warten, baustelleName, schreibungenAbwarten, DATENSATZ,
+} from "../_vt2609-kampagne.mjs";
+import { naviZu, evaluateGeduldig } from "../_a9-navi.mjs";
+
+// ------------------------------------------------------------
+//  LES OUTILS DE CE LOT — ecrits ici, parce qu ils appartiennent a ces quatre
+//  ecrans-la. Aucun fichier partage n est touche.
+// ------------------------------------------------------------
+
+/** Attend qu une lecture rende quelque chose de vrai, ou rend null au cap.
+ *  Doctrine B : la saisie reste et attend, le serveur converge — une ligne
+ *  peut n arriver que quelques secondes apres le clic (REZEPTE §7.7). */
+async function bisWahr(lire, sekunden = 30, pas = 700) {
+  const fin = Date.now() + sekunden * 1000;
+  for (;;) {
+    let v = null;
+    try { v = await lire(); } catch { v = null; }
+    if (v) return v;
+    if (Date.now() >= fin) return null;
+    await warten(pas);
+  }
+}
+
+/** Le clic sur UNE feuille designee par un chemin CSS. Rend ce qui a ete
+ *  clique (balise, texte, position), ou null. On refuse un element desactive
+ *  ou de taille nulle : un clic qui ne peut rien faire n est pas un clic. */
+const klickSel = (page, sel, nth = 0) => evaluateGeduldig(page, ({ sel, nth }) => {
+  const els = [...document.querySelectorAll(sel)].filter((e) => {
+    if (e.disabled || e.getAttribute("aria-disabled") === "true") return false;
+    const r = e.getBoundingClientRect();
+    return r.width > 0 && r.height > 0;
+  });
+  const feuilles = els.filter((e) => !els.some((o) => o !== e && e.contains(o)));
+  const el = (feuilles.length ? feuilles : els)[nth];
+  if (!el) return null;
+  el.scrollIntoView({ block: "center" });
+  const r = el.getBoundingClientRect();
+  el.click();
+  return {
+    tag: el.tagName, text: (el.innerText || "").replace(/\s+/g, " ").trim().slice(0, 90),
+    x: Math.round(r.left + r.width / 2), y: Math.round(r.top + r.height / 2),
+    im_bild: r.top >= 0 && r.left >= 0 && r.bottom <= window.innerHeight && r.right <= window.innerWidth,
+  };
+}, { sel, nth });
+
+/** Le meme clic, mais BORNE A UNE SECTION reperee par le pictogramme de son
+ *  `.sec-n` — le seul repere d une section que l i18n ne touche pas.
+ *  `enthaelt` : un des selecteurs que la section doit contenir pour etre la
+ *  bonne quand deux sections partagent le meme pictogramme (le Postfach en a
+ *  deux qui portent « 📷 » : MATERIAL VOR ORT et FOTOS). */
+const klickInSektion = (page, ic, sel, { txt = null, enthaelt = null, nth = 0 } = {}) =>
+  evaluateGeduldig(page, ({ ic, sel, txt, enthaelt, nth }) => {
+    const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+    let secs = [...document.querySelectorAll("section.sec")]
+      .filter((s) => n((s.querySelector(".sec-n") || {}).innerText) === ic);
+    if (enthaelt) {
+      const mieux = secs.filter((s) => s.querySelector(enthaelt));
+      if (mieux.length) secs = mieux; else secs = secs.slice(-1);
+    }
+    const sec = secs[0];
+    if (!sec) return { ok: false, grund: `aucune section dont .sec-n vaut « ${ic} »` };
+    const els = [...sec.querySelectorAll(sel)].filter((e) => {
+      if (e.disabled || e.getAttribute("aria-disabled") === "true") return false;
+      if (txt && !n(e.innerText).includes(txt)) return false;
+      const r = e.getBoundingClientRect();
+      return r.width > 0 && r.height > 0;
+    });
+    const feuilles = els.filter((e) => !els.some((o) => o !== e && e.contains(o)));
+    const el = (feuilles.length ? feuilles : els)[nth];
+    if (!el) return { ok: false, grund: `aucun « ${sel} »${txt ? ` portant « ${txt} »` : ""} dans la section « ${ic} »` };
+    el.scrollIntoView({ block: "center" });
+    el.click();
+    return { ok: true, tag: el.tagName, text: n(el.innerText).slice(0, 90) };
+  }, { ic, sel, txt, enthaelt, nth });
+
+/** Pose une valeur dans un champ (input / textarea / select) par les setters
+ *  natifs, pour que React la voie. Rend la valeur posee, ou false. */
+const wertSetzen = (page, sel, wert, nth = 0) => evaluateGeduldig(page, ({ sel, wert, nth }) => {
+  const el = [...document.querySelectorAll(sel)]
+    .filter((e) => e.getBoundingClientRect().height > 0 || e.type === "file")[nth];
+  if (!el) return false;
+  el.scrollIntoView({ block: "center" });
+  const proto = el.tagName === "SELECT" ? HTMLSelectElement.prototype
+    : el.tagName === "TEXTAREA" ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
+  const setter = Object.getOwnPropertyDescriptor(proto, "value").set;
+  if (el.tagName === "SELECT") {
+    const o = [...el.options].find((x) => x.value === String(wert))
+      || [...el.options].find((x) => (x.text || "").includes(String(wert)));
+    if (!o) return false;
+    setter.call(el, o.value);
+    el.dispatchEvent(new Event("change", { bubbles: true }));
+    return o.value;
+  }
+  el.focus();
+  setter.call(el, String(wert));
+  el.dispatchEvent(new Event("input", { bubbles: true }));
+  el.dispatchEvent(new Event("change", { bubbles: true }));
+  return String(wert);
+}, { sel, wert, nth });
+
+/** La boite de la maison, repondue OUI. Un geste arrete sur une question ne
+ *  rend ni erreur ni compte : on attend la boite, on remplit son champ, on
+ *  confirme, et on attend qu elle PARTE avant de relire quoi que ce soit. */
+async function frageJa(page, { text = null, sekunden = 12 } = {}) {
+  const da = await bisWahr(() => evaluateGeduldig(page, () => {
+    const b = document.querySelector(".modal.frage-box");
+    if (!b) return null;
+    const ok = b.querySelector(".m-actions button.btn-prim");
+    return {
+      titel: ((b.querySelector(".modal-h b") || {}).innerText || "").trim().slice(0, 90),
+      eingabe: !!b.querySelector(".frage-voll"),
+      ok_offen: !!ok && !ok.disabled,
+    };
+  }), sekunden, 400);
+  if (!da) return { ok: false, grund: "aucune boîte « .modal.frage-box » n'est apparue après le clic" };
+  if (text != null && da.eingabe) { await wertSetzen(page, ".modal.frage-box .frage-voll", text); await warten(300); }
+  const clique = await klickSel(page, ".modal.frage-box .m-actions button.btn-prim");
+  if (!clique) return { ok: false, boite: da, grund: "le bouton de confirmation de la boîte est absent ou fermé (champ obligatoire vide ?)" };
+  const partie = await bisWahr(() => evaluateGeduldig(page, () => (document.querySelector(".modal.frage-box") ? null : true)), 20, 400);
+  return { ok: !!partie, boite: da, bouton: clique.text, grund: partie ? "" : "la boîte est restée ouverte après la confirmation" };
+}
+
+/** La liste des sections de l ecran, par pictogramme et titre : le releve qui
+ *  dit OU l on est quand un geste rend BLOCKED. */
+const sektionen = (page) => evaluateGeduldig(page, () => [...document.querySelectorAll("section.sec")].map((s) => ({
+  ic: ((s.querySelector(".sec-n") || {}).innerText || "").trim(),
+  t: ((s.querySelector(".sec-t") || {}).innerText || "").replace(/\s+/g, " ").trim().slice(0, 70),
+})).slice(0, 40));
+
+/** Un PNG 1x1 ecrit dans le dossier temporaire du systeme — jamais un fichier
+ *  du depot, jamais un secret (contrat §4.3). */
+const PNG_1PX = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=", "base64");
+function fotoPngSchreiben(name) {
+  const p = join(tmpdir(), name);
+  writeFileSync(p, PNG_1PX);
+  return p;
+}
+
+/** Le jour de la page, en ISO local — LU dans la page, jamais ecrit en dur :
+ *  l horloge du lauf (`JOSAN_V10_UHR`) est la seule autorite du temps ici. */
+const heuteDerSeite = (page) => evaluateGeduldig(page, () => {
+  const d = new Date();
+  const p = (n) => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+});
+
+/** L ecran « Meine Aufgaben » — la seule vue que les quatorze profils ont tous
+ *  (TodoEcke.jsx:19-22). Deux ancres de ce lot y vivent. */
+async function zuMeineAufgaben(page, o) {
+  const n = await naviZu(page, o, "MEINE AUFGABEN", "Meine Aufgaben");
+  if (!n.ok) return n;
+  const pret = await bisWahr(() => evaluateGeduldig(page, () => {
+    const ics = [...document.querySelectorAll("section.sec .sec-n")].map((x) => (x.innerText || "").trim());
+    return ics.includes("🗒️") ? ics : null;
+  }), 25, 600);
+  if (!pret) return { ok: false, grund: "l'entrée « Meine Aufgaben » est active mais aucune section « 🗒️ » ne se rend en 25 s" };
+  return { ok: true, ics: pret };
+}
+
+export const GESTE = {
+
+  // ==========================================================
+  //  S38 · Lohn (automatisch) — LE SUIVI, ET RIEN QUE LE SUIVI.
+  //
+  //  C est une LECTURE, et la fiche en fait sa substance : « elle LIT le Lohn
+  //  calcule du suivi Büro/Baustelle, elle n ecrit RIEN ». Un ecran atteint et
+  //  relu est un PASS ; ce qui se prouve ici, ce sont CINQ faits d ecran,
+  //  tous lus dans le DOM et aucun devine :
+  //   ① la barre de segments ne porte qu UN bouton, et il est actif
+  //      (`nurSuivi = drole === "einsatzleiter"`, LohnBereich.jsx:1997-1998 —
+  //      « Lohn-Monat », « Mitarbeiter-Verlauf », « Nachweis », « Abzüge »,
+  //      « Klärung », « Konditionen » sont sous `{!nurSuivi && …}`, l.2114 et
+  //      l.2120, donc ABSENTS du DOM, pas seulement grises) ;
+  //   ② les deux cartes de SAISIE du Büro (« ⚙ Büro-Konditionen » et
+  //      « 🕐 Büro-Tag erfassen », BueroTab.jsx) sont absentes : elles vivent
+  //      sous `darfBuchen = darfSchreiben("buero", drole)` et le domaine
+  //      `buero` n a que master/chefin/lohn (roles.js:779) ;
+  //   ③ la VENTILATION Baustelle | Büro est la : six colonnes, avec ses euros.
+  //      C est litteralement « le suivi Büro/Baustelle » du Bloc 15 ;
+  //   ④ le verrou des TAUX est ecrit en clair (`saetzeLesbar` faux → la ligne
+  //      « 🔒 … » du n°392). C est la reponse a Q23, visible a l ecran.
+  //   ⑤ AUCUN BOUTON D EXPORT dans l en-tete « 🏢 BÜRO-STUNDEN ». La fiche
+  //      ecrit, en Etapes : « SANS AUCUN bouton d ecriture — les quatre
+  //      boutons d export (CSV/DATEV/PDF/Excel) … reserves a [master, chefin,
+  //      lohn] — elle n y figure pas ». Or « ⬇ DATEV (Büro) » est rendu dans
+  //      le `.sec-h` de cette section SANS aucune garde de role
+  //      (BueroTab.jsx:376-409), alors que les deux cartes juste en dessous
+  //      en ont une (`darfBuchen`) : il fabrique un CSV de paie et ecrit
+  //      `{domaene:"lohn", aktion:"export_datev"}` au Verlauf.
+  //
+  //  On lit le cadenas par son PICTOGRAMME « 🔒 » et non par sa phrase, et
+  //  l export par son « ⬇ » : la phrase est traduite, le pictogramme non.
+  // ==========================================================
+  "einsatzleiter-lohn-suivi-lecture": async (page, o) => {
+    const n = await naviZu(page, o, "VERWALTUNG", "Lohn (automatisch)");
+    if (!n.ok) return { statut: "BLOCKED", lu: { navi: n, sektionen: await sektionen(page) }, grund: `l'écran « Lohn (automatisch) » n'est pas atteint : ${n.grund || "motif non rendu"}` };
+
+    const pret = await bisWahr(() => evaluateGeduldig(page, () =>
+      (document.querySelector(".plan-toolbar.lohn-bar .seg2 button") ? true : null)), 30, 600);
+    if (!pret) return { statut: "BLOCKED", lu: { sektionen: await sektionen(page) }, grund: "l'entrée est active mais la barre « .plan-toolbar.lohn-bar .seg2 » ne rend aucun bouton en 30 s (module Lohn non monté)" };
+
+    const lu = await evaluateGeduldig(page, () => {
+      const n2 = (s) => String(s || "").replace(/\s+/g, " ").trim();
+      const bar = document.querySelector(".plan-toolbar.lohn-bar .seg2");
+      const segmente = [...bar.querySelectorAll("button")]
+        .map((b) => ({ t: n2(b.innerText), aktiv: b.classList.contains("on") }));
+      // Les cartes de SAISIE se reconnaissent a leur pictogramme de titre.
+      const karten = [...document.querySelectorAll(".uk-karte .uk-name")].map((x) => n2(x.innerText).slice(0, 50));
+      const schreibKarten = karten.filter((t) => t.startsWith("⚙") || t.startsWith("🕐"));
+      // La ventilation : le tableau du panneau `.ln-panel`, six colonnes.
+      const panel = document.querySelector(".ln-panel");
+      const tab = panel && panel.querySelector("table.tbl");
+      const kopf = tab ? [...tab.querySelectorAll("thead th")].map((th) => n2(th.innerText)) : null;
+      const zeilen = tab ? [...tab.querySelectorAll("tbody tr")].map((tr) =>
+        [...tr.querySelectorAll("td")].map((td) => n2(td.innerText))) : [];
+      const hinweise = panel ? [...panel.querySelectorAll(".hint")].map((h) => n2(h.innerText).slice(0, 120)) : [];
+      const sec = [...document.querySelectorAll("section.sec")].map((s) => ({
+        ic: n2((s.querySelector(".sec-n") || {}).innerText),
+        t: n2((s.querySelector(".sec-t") || {}).innerText).slice(0, 60) }));
+      const monat = (document.querySelector('input[type="month"]') || {}).value || null;
+      // CE QUI SORT DE LA MAISON, ET QUI EST JUGE PLUS BAS (fait ⑤) : le
+      // bouton « ⬇ DATEV (Büro) » de l en-tete « 🏢 BÜRO-STUNDEN » n a AUCUNE
+      // garde de role (BueroTab.jsx:376-409), alors que les deux cartes de
+      // saisie juste en dessous en ont une. Le relever sans le juger ferait un
+      // PASS sur un ecran qui contredit la phrase de la fiche : personne ne
+      // rouvre le `lu` d une ligne verte. Il entre donc dans `manque`.
+      const kopfKnoepfe = [...document.querySelectorAll("section.sec")]
+        .filter((s) => n2((s.querySelector(".sec-n") || {}).innerText) === "🏢")
+        .flatMap((s) => [...s.querySelectorAll(".sec-h button")].map((b) => n2(b.innerText)));
+      return {
+        kopf_knoepfe: kopfKnoepfe,
+        segmente, aktives_segment: (segmente.find((s) => s.aktiv) || {}).t || null,
+        schreib_karten: schreibKarten, alle_karten: karten,
+        ventilation_kopf: kopf, ventilation_zeilen: zeilen.slice(0, 6), ventilation_zahl: zeilen.length,
+        hinweise, taux_verrouille: hinweise.some((h) => h.startsWith("🔒")),
+        sektionen: sec, monat,
+      };
+    });
+
+    const manque = [];
+    if (lu.segmente.length !== 1) manque.push(`la barre de segments porte ${lu.segmente.length} boutons au lieu du seul « Büro » du suivi (${JSON.stringify(lu.segmente.map((s) => s.t))})`);
+    if (!lu.aktives_segment) manque.push("aucun segment n'est actif");
+    if (lu.schreib_karten.length) manque.push(`des cartes de SAISIE du Büro sont rendues sous ce profil : ${JSON.stringify(lu.schreib_karten)}`);
+    if (!lu.ventilation_kopf || lu.ventilation_kopf.length < 6) manque.push(`le panneau de ventilation Baustelle/Büro ne rend pas ses six colonnes (${JSON.stringify(lu.ventilation_kopf)})`);
+    if (!lu.taux_verrouille) manque.push("le panneau ne porte aucune ligne « 🔒 » : le verrou des taux nominatifs (Q23) ne se lit pas à l'écran");
+    // ⑤ — le pictogramme tranche, la phrase est traduite.
+    if ((lu.kopf_knoepfe || []).some((t) => t.startsWith("⬇"))) {
+      manque.push(`l'en-tête « 🏢 BÜRO-STUNDEN » offre à ce profil un bouton d'export (${JSON.stringify(lu.kopf_knoepfe)}) alors que la fiche écrit « SANS AUCUN bouton d'écriture — les quatre boutons d'export (CSV/DATEV/PDF/Excel) […] réservés à ["master","chefin","lohn"] — elle n'y figure pas » : « ⬇ DATEV (Büro) » (BueroTab.jsx:376-409) n'a aucune garde de rôle, il fabrique un CSV de paie et écrit { domaene:"lohn", aktion:"export_datev" } au Verlauf`);
+    }
+
+    if (manque.length) return { statut: "FAIL", lu, grund: manque.join(" ; ") };
+    return { statut: "PASS", lu };
+  },
+
+  // ==========================================================
+  //  S38 · Baustellen-Postfach — LA PHOTO, PUIS SON SUIVI DE STATUT.
+  //
+  //  DEUX FAITS, et l ancre les nomme tous les deux (« ajouter/valider ») :
+  //   ① le DEPOT. `DARF_FOTO = ["master","chefin","teamleiter","einsatzleiter"]`
+  //      (BaustellenPostfach.jsx:81) — et comme `DARF_LN`, `DARF_RECH`,
+  //      `DARF_TANK` ne la contiennent pas, l ecran lui offre UN SEUL segment,
+  //      « 📷 ». C est la meme ligne de code qui ouvre la photo et ferme les
+  //      trois autres : on relit donc la liste des segments, et un segment de
+  //      plus serait un FAIL (l ecran contredirait la matrice).
+  //      La photo ne suit PAS la logique des `ziele` : elle va au dossier
+  //      ouvert, et a lui seul (addFoto, l.342-367). On la relit donc dans la
+  //      section « 📷 FOTOS » de CE dossier.
+  //   ② le SUIVI DE STATUT. Le Datencenter declare l Einsatzleitung seule
+  //      proprietaire de la categorie (`{ id:"foto", label:"Baustellen-Fotos",
+  //      rollen:["einsatzleiter"] }`, datencenter/logic.js:45) et la photo y
+  //      entre comme document (logic.js:522-531). Le `<select class="inp sm">`
+  //      de la colonne « Stand » porte `BEARB_STATUS` : on pose « bearbeitet »,
+  //      puis on QUITTE l ecran et on y revient avant de relire. Le select est
+  //      CONTROLE et la porte (`dateien/repository.js`, `statusSetzen`) refuse
+  //      EN SILENCE : sans ce remontage, la relecture ne lirait que le setter
+  //      natif de la sonde. Un second temoin, lui, ne peut venir que du
+  //      magasin — « ✕ Stand entfernen » (`[data-testid="stand-weg-<id>"]`,
+  //      DatencenterView.jsx:370-374), absent tant que le Stand vaut « neu ».
+  //
+  //  L input de la photo se distingue des deux autres par son `accept` : la
+  //  photo n accepte QUE des images (`accept="image/*"`), le LN et le Tankbeleg
+  //  acceptent aussi le PDF. On sert le fichier a l input (uploadFile), ce que
+  //  le bouton « 📷 Foto hochladen » ne fait que declencher.
+  // ==========================================================
+  "einsatzleiter-postfach-foto": async (page, o) => {
+    const n = await naviZu(page, o, "PLANUNG", "Baustellen-Postfach");
+    if (!n.ok) return { statut: "BLOCKED", lu: { navi: n, sektionen: await sektionen(page) }, grund: `l'écran « Baustellen-Postfach » n'est pas atteint : ${n.grund || "motif non rendu"}` };
+
+    const pret = await bisWahr(() => evaluateGeduldig(page, () =>
+      (document.querySelector(".ln-mgmt .plan-toolbar select.inp") ? true : null)), 30, 600);
+    if (!pret) return { statut: "BLOCKED", lu: { sektionen: await sektionen(page) }, grund: "le sélecteur de Baustelle « .ln-mgmt .plan-toolbar select.inp » ne se rend pas en 30 s" };
+
+    // Le dossier vise : une Baustelle du monde de la campagne, jamais un nom
+    // ecrit en dur (`baustelleName` lit datensatz.json).
+    const gewollt = (DATENSATZ.baustellen || []).map((b) => baustelleName(b.key));
+    const wahl = await evaluateGeduldig(page, (namen) => {
+      const s = document.querySelector(".ln-mgmt .plan-toolbar select.inp");
+      if (!s) return null;
+      const opts = [...s.options].map((o2) => ({ v: o2.value, t: (o2.text || "").replace(/\s+/g, " ").trim() }));
+      const ziel = namen.map((nm) => opts.find((x) => nm && x.t.includes(nm))).find(Boolean) || opts[0];
+      if (!ziel || !ziel.v) return { ok: false, opts: opts.slice(0, 10).map((x) => x.t) };
+      const setter = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value").set;
+      setter.call(s, ziel.v);
+      s.dispatchEvent(new Event("change", { bubbles: true }));
+      return { ok: true, gewaehlt: ziel.t, key: ziel.v, anzahl: opts.length };
+    }, gewollt);
+    if (!wahl || !wahl.ok) return { statut: "BLOCKED", lu: { wahl }, grund: "aucune Baustelle sélectionnable dans le Postfach (le sélecteur n'offre aucune option valide)" };
+    await warten(1500);
+
+    // ① Le panneau « ➕ DOKUMENT HINZUFÜGEN » et ce qu il offre a CE profil.
+    const panel = await bisWahr(() => evaluateGeduldig(page, () => {
+      const n2 = (s) => String(s || "").replace(/\s+/g, " ").trim();
+      const sec = [...document.querySelectorAll("section.sec")]
+        .find((s) => n2((s.querySelector(".sec-n") || {}).innerText) === "➕");
+      if (!sec) return null;
+      const segs = [...sec.querySelectorAll(".seg button")].map((b) => ({ t: n2(b.innerText), aktiv: b.classList.contains("on") }));
+      return { segmente: segs, foto_input: !!sec.querySelector('input[type="file"][accept="image/*"]') };
+    }), 20, 600);
+    if (!panel) {
+      return { statut: "BLOCKED", lu: { baustelle: wahl.gewaehlt, sektionen: await sektionen(page) },
+        grund: "le panneau « ➕ DOKUMENT HINZUFÜGEN » n'est pas rendu : `kannSchreiben` (updateWeek + darfSchreiben(\"dateien\", drole)) est faux pour ce profil sur cet écran" };
+    }
+    if (!panel.segmente.some((s) => s.t.includes("📷"))) {
+      return { statut: "FAIL", lu: { baustelle: wahl.gewaehlt, panel }, grund: `le panneau n'offre aucun segment « 📷 Foto » alors que DARF_FOTO contient einsatzleiter — segments lus : ${JSON.stringify(panel.segmente.map((s) => s.t))}` };
+    }
+    const deTrop = panel.segmente.filter((s) => !s.t.includes("📷")).map((s) => s.t);
+    if (deTrop.length) {
+      return { statut: "FAIL", lu: { baustelle: wahl.gewaehlt, panel },
+        grund: `le panneau offre ${deTrop.length} segment(s) que la matrice ferme à ce profil (DARF_LN / DARF_RECH / DARF_TANK ne contiennent pas einsatzleiter) : ${JSON.stringify(deTrop)}` };
+    }
+    // Le segment « 📷 » est le seul : on le pose quand meme, pour que l etat
+    // du panneau soit celui du geste et non celui d un rendu precedent.
+    await klickInSektion(page, "➕", ".seg button", { txt: "📷" });
+    await warten(600);
+
+    // ② La note et la piece. La note est le TEMOIN qui rendra la photo
+    //    identifiable a la relecture : rien d autre ne la distingue.
+    const stempel = Date.now().toString(36).slice(-6).toUpperCase();
+    const notiz = `BE-EL5 Baustellen-Foto ${stempel}`;
+    const dateiName = `be-el5-foto-${stempel}.png`;
+    const notizGesetzt = await evaluateGeduldig(page, ({ wert }) => {
+      const n2 = (s) => String(s || "").replace(/\s+/g, " ").trim();
+      const sec = [...document.querySelectorAll("section.sec")]
+        .find((s) => n2((s.querySelector(".sec-n") || {}).innerText) === "➕");
+      const el = sec && sec.querySelector('input.inp.w-text:not([type="file"])');
+      if (!el) return false;
+      el.scrollIntoView({ block: "center" });
+      const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set;
+      el.focus(); setter.call(el, wert);
+      el.dispatchEvent(new Event("input", { bubbles: true }));
+      el.dispatchEvent(new Event("change", { bubbles: true }));
+      return true;
+    }, { wert: notiz });
+    if (!notizGesetzt) return { statut: "BLOCKED", lu: { baustelle: wahl.gewaehlt, panel }, grund: "le champ « Notiz » du segment Foto (input.inp.w-text du panneau ➕) est introuvable" };
+    await warten(400);
+
+    const eingabe = await page.$('section.sec input[type="file"][accept="image/*"]');
+    if (!eingabe) return { statut: "BLOCKED", lu: { baustelle: wahl.gewaehlt, panel, notiz }, grund: "aucun `input[type=file][accept=\"image/*\"]` dans le panneau : la porte de dépôt de la photo n'existe pas à l'écran" };
+    await eingabe.uploadFile(fotoPngSchreiben(dateiName));
+
+    // ③ L EFFET, relu dans la section « 📷 FOTOS » du dossier ouvert. Deux
+    //    sections du Postfach portent « 📷 » (MATERIAL VOR ORT et FOTOS) :
+    //    celle des photos est celle qui contient `.pf-fotos`.
+    const relu = await bisWahr(() => evaluateGeduldig(page, ({ notiz: nz, datei }) => {
+      const n2 = (s) => String(s || "").replace(/\s+/g, " ").trim();
+      let secs = [...document.querySelectorAll("section.sec")]
+        .filter((s) => n2((s.querySelector(".sec-n") || {}).innerText) === "📷");
+      const mieux = secs.filter((s) => s.querySelector(".pf-fotos"));
+      secs = mieux.length ? mieux : secs.slice(-1);
+      const sec = secs[0];
+      if (!sec) return null;
+      const vignette = [...sec.querySelectorAll(".pf-foto")].find((b) => (b.getAttribute("title") || "") === datei);
+      if (!vignette) return null;
+      const bloc = vignette.parentElement;
+      const texte = bloc ? n2(bloc.innerText) : n2(vignette.innerText);
+      if (!texte.includes(nz)) return null;
+      return {
+        vignette_titel: vignette.getAttribute("title"),
+        bloc_text: texte.slice(0, 200),
+        zaehler: n2((sec.querySelector(".sec-h .wchip") || {}).innerText),
+        fotos_gesamt: sec.querySelectorAll(".pf-fotos > div").length,
+      };
+    }, { notiz, datei: dateiName }), 45, 1200);
+    if (!relu) {
+      const etat = await evaluateGeduldig(page, () => {
+        const n2 = (s) => String(s || "").replace(/\s+/g, " ").trim();
+        const t = [...document.querySelectorAll(".toast, .toast-err, .tst")].map((x) => n2(x.innerText)).slice(0, 4);
+        return { toasts: t, fotos: [...document.querySelectorAll(".pf-foto")].map((b) => b.getAttribute("title")).slice(0, 12) };
+      });
+      return { statut: "FAIL", lu: { baustelle: wahl.gewaehlt, notiz, datei: dateiName, panel, etat },
+        grund: `45 s après le dépôt, aucune vignette « ${dateiName} » portant la note « ${notiz} » ne se lit dans la section 📷 FOTOS du dossier ${wahl.gewaehlt}` };
+    }
+    await schreibungenAbwarten(page);
+
+    // ④ LE SUIVI DE STATUT, au Datencenter — la moitie « valider » de l ancre.
+    const nd = await naviZu(page, o, "PLANUNG", "Datencenter");
+    if (!nd.ok) {
+      return { statut: "BLOCKED", lu: { baustelle: wahl.gewaehlt, foto: relu, notiz, datei: dateiName },
+        grund: `la photo est déposée et relue, mais l'écran « Datencenter » (où vit le suivi neu → bearbeitet → archiviert de la catégorie « Baustellen-Fotos ») n'est pas atteint : ${nd.grund || "motif non rendu"}` };
+    }
+    await bisWahr(() => evaluateGeduldig(page, () => (document.querySelector(".inp.search") ? true : null)), 25, 600);
+    await wertSetzen(page, "input.inp.search", dateiName);
+    await warten(1500);
+
+    const zeile = await bisWahr(() => evaluateGeduldig(page, (datei) => {
+      const n2 = (s) => String(s || "").replace(/\s+/g, " ").trim();
+      const tr = [...document.querySelectorAll("table.tbl tbody tr")]
+        .find((r) => n2(r.innerText).includes(datei));
+      if (!tr) return null;
+      const sel = tr.querySelector("select.inp.sm");
+      // L identite de la piece, lue dans un `data-testid` que l app pose
+      // elle-meme : « 🔍 Prüfen » est rendu sur toute ligne hors corbeille.
+      const pruef = tr.querySelector('[data-testid^="pruefen-"]');
+      const id = pruef ? pruef.getAttribute("data-testid").slice("pruefen-".length) : null;
+      return {
+        id,
+        zellen: [...tr.querySelectorAll("td")].map((td) => n2(td.innerText).slice(0, 60)),
+        stand: sel ? sel.value : null,
+        stand_optionen: sel ? [...sel.options].map((o2) => o2.value) : null,
+        // TEMOIN DU MAGASIN, releve AVANT l ecriture : « ✕ Stand entfernen »
+        // n est rendu que si `d.bearbStatus && d.bearbStatus !== "neu"`
+        // (DatencenterView.jsx:370-374) — il vient du magasin, pas du champ.
+        stand_weg: id ? !!tr.querySelector(`[data-testid="stand-weg-${id}"]`) : null,
+      };
+    }, dateiName), 30, 1000);
+    if (!zeile) {
+      return { statut: "BLOCKED", lu: { baustelle: wahl.gewaehlt, foto: relu, notiz, datei: dateiName },
+        grund: `la photo est déposée et relue au Postfach, mais aucune ligne « ${dateiName} » ne paraît au Datencenter : le suivi de statut de la catégorie « Baustellen-Fotos » n'a pas d'objet sur lequel se poser` };
+    }
+    if (!zeile.stand_optionen || !zeile.stand_optionen.includes("bearbeitet")) {
+      return { statut: "BLOCKED", lu: { baustelle: wahl.gewaehlt, foto: relu, datencenter: zeile },
+        grund: `la ligne du Datencenter n'offre pas de sélecteur « Stand » portant « bearbeitet » (lu : ${JSON.stringify(zeile.stand_optionen)})` };
+    }
+
+    const gesetzt = await evaluateGeduldig(page, ({ datei, wert }) => {
+      const n2 = (s) => String(s || "").replace(/\s+/g, " ").trim();
+      const tr = [...document.querySelectorAll("table.tbl tbody tr")].find((r) => n2(r.innerText).includes(datei));
+      const sel = tr && tr.querySelector("select.inp.sm");
+      if (!sel) return false;
+      sel.scrollIntoView({ block: "center" });
+      const setter = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value").set;
+      setter.call(sel, wert);
+      sel.dispatchEvent(new Event("change", { bubbles: true }));
+      return true;
+    }, { datei: dateiName, wert: "bearbeitet" });
+    if (!gesetzt) return { statut: "FAIL", lu: { foto: relu, datencenter: zeile }, grund: "le sélecteur « Stand » de la ligne n'a pas pu recevoir « bearbeitet »" };
+
+    await schreibungenAbwarten(page);
+
+    // ⑤ RELIRE AILLEURS QUE DANS LE CHAMP QU ON VIENT D ECRIRE. Le `<select>`
+    //    est CONTROLE (`value={d.bearbStatus || "neu"}`, DatencenterView.jsx:334)
+    //    et la porte refuse EN SILENCE (`dateien/repository.js` :
+    //    `if (!darfDateien(drole)) return;` — aucune exception, aucun rendu).
+    //    Relire `sel.value` juste apres la pose, c est relire le setter natif
+    //    de la sonde. On QUITTE donc l ecran et on y revient : le tableau se
+    //    remonte et le champ reprend la valeur du MAGASIN. Et on exige en
+    //    appui un fait que la sonde n a pas pu ecrire — le bouton
+    //    « ✕ Stand entfernen » (`[data-testid="stand-weg-<id>"]`), rendu
+    //    seulement si `bearbStatus !== "neu"`.
+    const zurueckWeg = await naviZu(page, o, "PLANUNG", "Baustellen-Postfach");
+    await warten(1200);
+    const zurueckHin = await naviZu(page, o, "PLANUNG", "Datencenter");
+    if (!zurueckHin.ok) {
+      return { statut: "BLOCKED", lu: { foto: relu, datencenter: zeile, navi_weg: zurueckWeg, navi_hin: zurueckHin },
+        grund: `« bearbeitet » est posé sur la ligne, mais l'écran « Datencenter » n'est pas ré-atteint pour relire la valeur depuis le magasin : ${zurueckHin.grund || "motif non rendu"} — sans ce retour, la relecture ne lirait que l'écriture de la sonde elle-même` };
+    }
+    await bisWahr(() => evaluateGeduldig(page, () => (document.querySelector(".inp.search") ? true : null)), 25, 600);
+    await wertSetzen(page, "input.inp.search", dateiName);
+    await warten(1500);
+
+    const nachher = await bisWahr(() => evaluateGeduldig(page, ({ datei, wert, id }) => {
+      const n2 = (s) => String(s || "").replace(/\s+/g, " ").trim();
+      const tr = [...document.querySelectorAll("table.tbl tbody tr")].find((r) => n2(r.innerText).includes(datei));
+      if (!tr) return null;
+      const sel = tr.querySelector("select.inp.sm");
+      const weg = id ? !!tr.querySelector(`[data-testid="stand-weg-${id}"]`) : null;
+      if (!sel || sel.value !== wert) return null;
+      // Le second temoin n est exige que si l app nous a donne l identifiant de
+      // la piece : sans lui, on ne saurait pas quel bouton chercher, et exiger
+      // un `false` ferait un ROUGE D INSTRUMENT sur une ecriture reussie.
+      if (id && weg !== true) return null;
+      return { stand: sel.value, stand_weg: weg, zeile: n2(tr.innerText).slice(0, 160) };
+    }, { datei: dateiName, wert: "bearbeitet", id: zeile.id }), 40, 1200);
+    if (!nachher) {
+      const jetzt = await evaluateGeduldig(page, ({ datei, id }) => {
+        const n2 = (s) => String(s || "").replace(/\s+/g, " ").trim();
+        const tr = [...document.querySelectorAll("table.tbl tbody tr")].find((r) => n2(r.innerText).includes(datei));
+        if (!tr) return { zeile_da: false };
+        const sel = tr.querySelector("select.inp.sm");
+        return { zeile_da: true, stand: sel ? sel.value : null,
+          stand_weg: id ? !!tr.querySelector(`[data-testid="stand-weg-${id}"]`) : null };
+      }, { datei: dateiName, id: zeile.id });
+      return { statut: "FAIL", lu: { foto: relu, datencenter_vorher: zeile, datencenter_jetzt: jetzt },
+        grund: `après un aller-retour hors de l'écran, le Stand de « ${dateiName} » ne se relit pas « bearbeitet » depuis le magasin (lu : ${JSON.stringify(jetzt)}) : la porte `
+          + "`dateien.statusSetzen` sort en silence quand `darfDateien(drole)` est faux — rien n'a été écrit, la moitié « valider » de l'ancre n'a rien validé" };
+    }
+
+    return { statut: "PASS", lu: {
+      baustelle: wahl.gewaehlt,
+      segmente_angeboten: panel.segmente.map((s) => s.t),
+      notiz, datei: dateiName,
+      foto_im_postfach: relu,
+      datencenter_vorher: zeile.stand,
+      datencenter_nachher: nachher,
+    } };
+  },
+
+  // ==========================================================
+  //  S39 · Meine Aufgaben — LE COIN TODO, DE BOUT EN BOUT.
+  //
+  //  On joue le CYCLE ENTIER d une tache « ✍️ selbst » — c est la seule des
+  //  trois sources que ce profil peut CREER lui-meme, et la fiche en nomme
+  //  chaque marche : elle nait, elle passe « ▶ In Arbeit », elle passe
+  //  « ✓ Erledigt », et elle est la seule a porter une corbeille, gardee par
+  //  une question (`aufgabeLoeschenMitFrage`, TodoEcke.jsx:402-417).
+  //
+  //  LE STATUT SE LIT SUR LA CARTE, PAS SUR LE BOUTON. `AufgabeKarte` rend
+  //  `<div className={"kf-item " + statusInfo(t.status).farbe}>` : `blau` pour
+  //  « in Bearbeitung », `gruen` pour « erledigt » (koordination/logic.js:74-86).
+  //  Le bouton « ✓ Erledigt », lui, reste ecrit sur la carte tant qu elle n est
+  //  pas close — le chercher serait attraper la PROPOSITION du geste.
+  //
+  //  LES DEUX AUTRES SOURCES SE RELEVENT, ELLES NE SE FABRIQUENT PAS. Le
+  //  « 🤖 System-Vorschlag » nait d une anomalie (`useVorschlaege`), le
+  //  « 📌 Zugewiesen » d un Teamleiter ou de la GF — deux profils, deux
+  //  sessions. La fiche NOMME pourtant la marche de la tache assignee
+  //  (« proposer une Organisation … → 📤 An Auftraggeber:in melden ») : quand
+  //  l ecran n en porte aucune, cette Etape n a pas d objet et ce lot ne peut
+  //  PAS la fabriquer sans une autre session. Le verdict est alors BLOCKED en
+  //  nommant qui peut poser la precondition — jamais PASS avec une note dans
+  //  `lu` (REZEPTE §8.4 : on n inscrit PASS que si tout ce que la phrase nomme
+  //  a ete pose et relu, la meme regle que l ancre voisine de ce lot).
+  //
+  //  ET L EFFET DE CETTE MARCHE SE MESURE SUR LA CARTE QU ON A TOUCHEE.
+  //  `AufgabeKarte` rend « 🗂 Organisation: … » sur TOUTE carte qui porte deja
+  //  un `organisationStatus` (TodoEcke.jsx:532-533) : « une carte porte 🗂 »
+  //  serait vrai avant meme le clic. On releve donc le titre ENTIER de la
+  //  carte visee et ce que sa ligne `.kf-item-z` disait AVANT, et on exige
+  //  apres coup que CETTE carte-la porte « 🗂 » avec une ligne qui a CHANGE.
+  //
+  //  IDEMPOTENCE (REZEPTE, rejeu) : la tache porte un titre fixe. Si un
+  //  lancement precedent l a laissee, on la REPREND, et on la remet d abord
+  //  dans l etat de depart : un lauf mort entre ③ et ⑤ la laisse « erledigt »,
+  //  et `AufgabeKarte` ne rend alors plus « ✓ Erledigt » mais « ↺ Wieder
+  //  öffnen » (TodoEcke.jsx:574) — sans cette remise a zero, le rejeu
+  //  s inscrirait BLOCKED en accusant l app d un residu de la sonde. La carte
+  //  part a la corbeille des que le cycle est joue — y compris quand le
+  //  verdict final sera BLOCKED faute de tache assignee. UN ARRET PLUS TOT LA
+  //  LAISSE A L ECRAN : la recette ne promet donc pas de rendre la maison
+  //  intacte en toute circonstance, elle promet que le rejeu REPREND ce
+  //  residu-la au lieu d en empiler un second. C est un objet FABRIQUE par
+  //  cette recette, sous un titre qui n appartient qu a elle, et rien du monde
+  //  VT2609 n est jamais supprime, annule ni rouvert.
+  // ==========================================================
+  "einsatzleiter-todos-meine-aufgaben": async (page, o) => {
+    const nav = await zuMeineAufgaben(page, o);
+    if (!nav.ok) return { statut: "BLOCKED", lu: { navi: nav, sektionen: await sektionen(page) }, grund: `l'écran « Meine Aufgaben » n'est pas atteint : ${nav.grund || "motif non rendu"}` };
+
+    const TITEL = "BE-EL5 Kontrollgang Baustelle";
+    const FRIST_TAGE = 2;
+
+    /** Le releve des trois sources, et la carte du geste si elle existe. */
+    const lesen = () => evaluateGeduldig(page, (titel) => {
+      const n2 = (s) => String(s || "").replace(/\s+/g, " ").trim();
+      const secIc = (s) => n2((s.querySelector(".sec-n") || {}).innerText);
+      const secs = [...document.querySelectorAll("section.sec")];
+      const vorschlaege = secs.filter((s) => secIc(s) === "🤖");
+      const karten = [...document.querySelectorAll(".kf-item")].filter((k) => k.querySelector(".kf-item-t"));
+      const titelVon = (k) => n2((k.querySelector(".kf-item-t") || {}).innerText);
+      const quelle = (k) => { const t = titelVon(k); return t.startsWith("📌") ? "zugewiesen" : t.startsWith("🤖") ? "auto" : t.startsWith("✍️") ? "selbst" : "andere"; };
+      const meine = karten.find((k) => titelVon(k).includes(titel));
+      const zone = (k) => { const s = k.closest("section.sec"); return s ? secIc(s) + " " + n2((s.querySelector(".sec-t") || {}).innerText).slice(0, 40) : null; };
+      return {
+        quellen: {
+          system_vorschlaege: vorschlaege.length ? n2((vorschlaege[0].querySelector(".sec-t") || {}).innerText) : null,
+          system_karten: vorschlaege.length ? vorschlaege[0].querySelectorAll(".kf-item").length : 0,
+          zugewiesen: karten.filter((k) => quelle(k) === "zugewiesen").length,
+          selbst: karten.filter((k) => quelle(k) === "selbst").length,
+        },
+        zaehler: [...document.querySelectorAll(".kf-lt-betraege .kf-lt-b")].map((b) => n2(b.innerText)),
+        bereiche: [...document.querySelectorAll(".seg2.wide button")].map((b) => ({ t: n2(b.innerText), aktiv: b.classList.contains("on") })),
+        zonen: secs.map((s) => secIc(s) + " " + n2((s.querySelector(".sec-t") || {}).innerText).slice(0, 44)),
+        karte: meine ? {
+          titel: titelVon(meine),
+          klassen: meine.className,
+          farbe: ["blau", "gruen", "rot", "orange", "grau"].find((c) => meine.classList.contains(c)) || null,
+          chips: [...meine.querySelectorAll(".kf-item-h .kf-chip")].map((c) => n2(c.innerText)),
+          meta: n2((meine.querySelector(".kf-item-z") || {}).innerText).slice(0, 140),
+          zone: zone(meine),
+          knoepfe: [...meine.querySelectorAll(".kf-lt-akt button")].map((b) => n2(b.innerText)),
+          korb: !![...meine.querySelectorAll(".kf-lt-akt button.linkbtn")].find((b) => n2(b.innerText).includes("🗑")),
+        } : null,
+      };
+    }, TITEL);
+
+    /** Le clic sur un bouton de LA carte du geste, vise par le debut de son
+     *  texte (les pictogrammes « ▶ », « ✓ », « 🗑 » ne sont pas traduits). */
+    const karteKlick = (marke) => evaluateGeduldig(page, ({ titel, marke: m }) => {
+      const n2 = (s) => String(s || "").replace(/\s+/g, " ").trim();
+      const k = [...document.querySelectorAll(".kf-item")]
+        .find((x) => n2((x.querySelector(".kf-item-t") || {}).innerText).includes(titel));
+      if (!k) return { ok: false, grund: "la carte du geste n'est plus à l'écran" };
+      const b = [...k.querySelectorAll(".kf-lt-akt button")]
+        .filter((x) => !x.disabled && x.getBoundingClientRect().height > 0)
+        .find((x) => n2(x.innerText).startsWith(m));
+      if (!b) return { ok: false, grund: `aucun bouton « ${m}… » sur la carte`, knoepfe: [...k.querySelectorAll(".kf-lt-akt button")].map((x) => n2(x.innerText)) };
+      b.scrollIntoView({ block: "center" });
+      const r = b.getBoundingClientRect();
+      b.click();
+      return { ok: true, text: n2(b.innerText), im_bild: r.top >= 0 && r.bottom <= window.innerHeight };
+    }, { titel: TITEL, marke });
+
+    const vorher = await lesen();
+    const schritte = {};
+
+    // ---- ① la tache « ✍️ selbst » : la creer, ou reprendre celle d un rejeu.
+    if (vorher.karte) {
+      schritte.anlegen = { wiederverwendet: true, karte: vorher.karte };
+      // LA REPRISE EST UNE REMISE A L ETAT DE DEPART, pas seulement un constat
+      // d existence. Verte, la carte n offre plus « ✓ Erledigt » : on la
+      // rouvre d abord, et on attend qu elle ait QUITTE le vert.
+      if (vorher.karte.farbe === "gruen") {
+        const wieder = await karteKlick("↺");
+        if (!wieder.ok) {
+          return { statut: "BLOCKED", lu: { vorher },
+            grund: `un lancement précédent a laissé la tâche « ${TITEL} » en « erledigt » et la carte n'offre pas « ↺ Wieder öffnen » pour la remettre dans l'état de départ : ${wieder.grund}` };
+        }
+        const geoeffnet = await bisWahr(async () => { const l = await lesen(); return l.karte && l.karte.farbe !== "gruen" ? l.karte : null; }, 30, 1000);
+        if (!geoeffnet) {
+          return { statut: "FAIL", lu: { vorher, karte: (await lesen()).karte },
+            grund: "30 s après « ↺ Wieder öffnen », la carte reprise porte toujours la couleur « gruen » : la réouverture n'a pas pris" };
+        }
+        schritte.anlegen.wieder_geoeffnet = geoeffnet;
+      }
+    } else {
+      const auf = await klickInSektion(page, "🗒️", ".sec-h button.btn-ghost.sm");
+      if (!auf.ok) return { statut: "BLOCKED", lu: { vorher }, grund: `le bouton « ＋ Aufgabe » de l'en-tête « 🗒️ » est absent : ${auf.grund}` };
+      const form = await bisWahr(() => evaluateGeduldig(page, () => {
+        const n2 = (s) => String(s || "").replace(/\s+/g, " ").trim();
+        const sec = [...document.querySelectorAll("section.sec")].find((s) => n2((s.querySelector(".sec-n") || {}).innerText) === "🗒️");
+        const f = sec && sec.querySelector(".kf-item.blau .fp-form");
+        return f ? true : null;
+      }), 15, 500);
+      if (!form) return { statut: "BLOCKED", lu: { vorher }, grund: "le formulaire « ✍️ Eigene Aufgabe » ne s'ouvre pas après le clic sur « ＋ Aufgabe »" };
+
+      const frist = await evaluateGeduldig(page, (tage) => {
+        const d = new Date(); d.setDate(d.getDate() + tage);
+        const p = (x) => String(x).padStart(2, "0");
+        return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+      }, FRIST_TAGE);
+      const gefuellt = await evaluateGeduldig(page, ({ titel, frist: fr }) => {
+        const n2 = (s) => String(s || "").replace(/\s+/g, " ").trim();
+        const sec = [...document.querySelectorAll("section.sec")].find((s) => n2((s.querySelector(".sec-n") || {}).innerText) === "🗒️");
+        const f = sec && sec.querySelector(".kf-item.blau .fp-form");
+        if (!f) return null;
+        const pose = (el, v, proto) => {
+          const setter = Object.getOwnPropertyDescriptor(proto, "value").set;
+          el.scrollIntoView({ block: "center" }); el.focus(); setter.call(el, v);
+          el.dispatchEvent(new Event("input", { bubbles: true }));
+          el.dispatchEvent(new Event("change", { bubbles: true }));
+        };
+        const titelFeld = [...f.querySelectorAll("input.inp")].find((i) => i.type !== "file" && i.type !== "date");
+        const datum = f.querySelector(".datum-feld input[type=date]");
+        const text = f.querySelector("textarea.inp");
+        const prio = f.querySelector("select.inp");
+        if (!titelFeld) return null;
+        pose(titelFeld, titel, HTMLInputElement.prototype);
+        if (datum) pose(datum, fr, HTMLInputElement.prototype);
+        if (text) pose(text, "Vom Bloc BE gesetzt: Kontrollgang, Frist beachten.", HTMLTextAreaElement.prototype);
+        return { titel: titelFeld.value, frist: datum ? datum.value : null,
+          prio: prio ? prio.value : null, text: text ? text.value.slice(0, 60) : null };
+      }, { titel: TITEL, frist });
+      if (!gefuellt) return { statut: "BLOCKED", lu: { vorher }, grund: "le champ « Titel » du formulaire « Eigene Aufgabe » est introuvable" };
+      await warten(400);
+
+      const speichern = await klickInSektion(page, "🗒️", ".kf-item.blau .kf-lt-akt button.btn-prim");
+      if (!speichern.ok) return { statut: "BLOCKED", lu: { vorher, gefuellt }, grund: `le bouton « Hinzufügen » du formulaire est absent ou fermé : ${speichern.grund}` };
+
+      const geboren = await bisWahr(async () => { const l = await lesen(); return l.karte ? l : null; }, 45, 1200);
+      if (!geboren) return { statut: "FAIL", lu: { vorher, gefuellt, nachher: await lesen() }, grund: `45 s après « Hinzufügen », aucune carte « ${TITEL} » ne se lit dans les zones de l'écran` };
+      schritte.anlegen = { wiederverwendet: false, gefuellt, karte: geboren.karte };
+    }
+
+    // ---- ② « ▶ In Arbeit » — l EFFET est la couleur de la carte, pas le clic.
+    const standJetzt = (await lesen()).karte;
+    if (standJetzt && standJetzt.farbe !== "blau" && standJetzt.farbe !== "gruen") {
+      const k1 = await karteKlick("▶");
+      if (!k1.ok) return { statut: "BLOCKED", lu: { schritte, karte: standJetzt }, grund: `le geste « ▶ In Arbeit » n'est pas offert sur la carte : ${k1.grund}` };
+      const blau = await bisWahr(async () => { const l = await lesen(); return l.karte && l.karte.farbe === "blau" ? l.karte : null; }, 30, 1000);
+      if (!blau) return { statut: "FAIL", lu: { schritte, karte: (await lesen()).karte }, grund: "30 s après « ▶ In Arbeit », la carte ne porte pas la couleur « blau » de l'état « in Bearbeitung »" };
+      schritte.in_arbeit = blau;
+    } else {
+      schritte.in_arbeit = { uebersprungen: true, farbe: standJetzt && standJetzt.farbe };
+    }
+
+    // ---- ③ « ✓ Erledigt » — Rückmeldung : la carte passe « gruen ».
+    const k2 = await karteKlick("✓");
+    if (!k2.ok) return { statut: "BLOCKED", lu: { schritte }, grund: `le geste « ✓ Erledigt » n'est pas offert sur la carte : ${k2.grund}` };
+    const gruen = await bisWahr(async () => { const l = await lesen(); return l.karte && l.karte.farbe === "gruen" ? l.karte : null; }, 30, 1000);
+    if (!gruen) return { statut: "FAIL", lu: { schritte, karte: (await lesen()).karte }, grund: "30 s après « ✓ Erledigt », la carte ne porte pas la couleur « gruen » de l'état « erledigt »" };
+    schritte.erledigt = gruen;
+
+    // ---- ④ La marche de la tache ASSIGNEE — sur UNE carte nommee, et
+    //         mesuree contre ce que cette carte disait AVANT le clic.
+    const kandidaten = await evaluateGeduldig(page, () => {
+      const n2 = (s) => String(s || "").replace(/\s+/g, " ").trim();
+      const alle = [...document.querySelectorAll(".kf-item")];
+      const tv = (k) => n2((k.querySelector(".kf-item-t") || {}).innerText);
+      return alle.map((k, i) => ({ k, i })).filter(({ k }) => k.querySelector(".td-org")).map(({ k, i }) => {
+        const titel = tv(k);
+        const meta = n2((k.querySelector(".kf-item-z") || {}).innerText);
+        const feld = k.querySelector(".td-org .datum-feld input[type=date]");
+        return {
+          titel,
+          // Le RANG parmi les cartes qui portent EXACTEMENT ce titre : deux
+          // cartes peuvent le partager, et un titre seul ne designe alors rien.
+          rang: alle.slice(0, i).filter((x) => tv(x) === titel).length,
+          meta_vorher: meta,
+          hat_org_vorher: meta.includes("🗂"),
+          datum_vorher: feld ? feld.value : null,
+          feld_da: !!feld,
+          knopf_da: !!k.querySelector(".td-org button"),
+        };
+      });
+    });
+
+    if (!kandidaten.length) {
+      schritte.organisation = { ergebnis: "blockiert", gespielt: false,
+        grund: "aucune tâche « 📌 Zugewiesen » encore ouverte sur cet écran : la marche « Organisation vorschlagen (wie & bis wann) → 📤 An Auftraggeber:in melden », que la fiche nomme comme Étape, n'a pas d'objet. Elle se pose depuis KOORDINATION › Alle Aufgaben (profils teamleiter/chefin/master), vue absente du menu de ce profil — ce lot ne peut pas la fabriquer" };
+    } else {
+      // On prefere une carte qui n a PAS encore de ligne « 🗂 » : l effet y est
+      // sans ambiguite (la ligne APPARAIT). A defaut, on prend la premiere et
+      // on exige que sa ligne CHANGE — avec une Frist differente de celle que
+      // le champ porte deja, sinon il n y aurait rien a changer.
+      const ziel = kandidaten.find((k) => !k.hat_org_vorher) || kandidaten[0];
+      if (!ziel.feld_da || !ziel.knopf_da) {
+        schritte.organisation = { ergebnis: "blockiert", gespielt: false, aufgabe: ziel.titel,
+          grund: `la carte assignée « ${ziel.titel} » ne rend pas le bloc « .td-org » complet (champ de Frist : ${ziel.feld_da}, bouton « 📤 » : ${ziel.knopf_da})` };
+      } else {
+        const frist = await evaluateGeduldig(page, (schon) => {
+          const mk = (n) => {
+            const d = new Date(); d.setDate(d.getDate() + n);
+            const p = (x) => String(x).padStart(2, "0");
+            return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+          };
+          const a = mk(3);
+          return a === schon ? mk(4) : a;
+        }, ziel.datum_vorher);
+
+        const pose = await evaluateGeduldig(page, ({ titel, rang, fr }) => {
+          const n2 = (s) => String(s || "").replace(/\s+/g, " ").trim();
+          const tv = (k) => n2((k.querySelector(".kf-item-t") || {}).innerText);
+          const k = [...document.querySelectorAll(".kf-item")].filter((x) => tv(x) === titel)[rang];
+          const i = k && k.querySelector(".td-org .datum-feld input[type=date]");
+          if (!i) return false;
+          const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set;
+          i.scrollIntoView({ block: "center" }); i.focus(); setter.call(i, fr);
+          i.dispatchEvent(new Event("input", { bubbles: true }));
+          i.dispatchEvent(new Event("change", { bubbles: true }));
+          return true;
+        }, { titel: ziel.titel, rang: ziel.rang, fr: frist });
+
+        if (!pose) {
+          schritte.organisation = { ergebnis: "blockiert", gespielt: false, aufgabe: ziel.titel,
+            grund: "le champ de Frist du bloc « .td-org » de la carte visée n'est plus atteignable au moment de le remplir" };
+        } else {
+          await warten(400);
+          const melden = await evaluateGeduldig(page, ({ titel, rang }) => {
+            const n2 = (s) => String(s || "").replace(/\s+/g, " ").trim();
+            const tv = (k) => n2((k.querySelector(".kf-item-t") || {}).innerText);
+            const k = [...document.querySelectorAll(".kf-item")].filter((x) => tv(x) === titel)[rang];
+            const b = k && [...k.querySelectorAll(".td-org button")]
+              .find((x) => !x.disabled && x.getBoundingClientRect().height > 0);
+            if (!b) return { ok: false };
+            b.scrollIntoView({ block: "center" });
+            const r = b.getBoundingClientRect();
+            b.click();
+            return { ok: true, text: n2(b.innerText), im_bild: r.top >= 0 && r.bottom <= window.innerHeight };
+          }, { titel: ziel.titel, rang: ziel.rang });
+
+          if (!melden.ok) {
+            schritte.organisation = { ergebnis: "blockiert", gespielt: false, aufgabe: ziel.titel,
+              grund: "le bouton « 📤 An Auftraggeber:in melden » de la carte visée est absent ou fermé" };
+          } else {
+            // L EFFET : CETTE carte, et une ligne « 🗂 » qui a CHANGE.
+            const zurueck = await bisWahr(() => evaluateGeduldig(page, ({ titel, rang, vorher: mv }) => {
+              const n2 = (s) => String(s || "").replace(/\s+/g, " ").trim();
+              const tv = (k) => n2((k.querySelector(".kf-item-t") || {}).innerText);
+              const k = [...document.querySelectorAll(".kf-item")].filter((x) => tv(x) === titel)[rang];
+              if (!k) return null;
+              const meta = n2((k.querySelector(".kf-item-z") || {}).innerText);
+              if (!meta.includes("🗂")) return null;
+              if (meta === mv) return null;
+              return { meta: meta.slice(0, 200) };
+            }, { titel: ziel.titel, rang: ziel.rang, vorher: ziel.meta_vorher }), 30, 1000);
+
+            schritte.organisation = zurueck
+              ? { ergebnis: "ok", gespielt: true, frist, aufgabe: ziel.titel, bouton: melden.text,
+                meta_vorher: ziel.meta_vorher, meta_nachher: zurueck.meta }
+              : { ergebnis: "fehler", gespielt: true, frist, aufgabe: ziel.titel, bouton: melden.text,
+                meta_vorher: ziel.meta_vorher,
+                grund: `30 s après « 📤 An Auftraggeber:in melden », la ligne « .kf-item-z » de la carte « ${ziel.titel} » ne porte pas « 🗂 Organisation » avec un contenu différent de celui d'avant le clic (avant : « ${ziel.meta_vorher} »)` };
+          }
+        }
+      }
+    }
+
+    // ---- ⑤ La corbeille, gardee par sa question — et l ecran rendu propre.
+    const k3 = await karteKlick("🗑");
+    if (!k3.ok) return { statut: "FAIL", lu: { schritte }, grund: `la carte « selbst » ne porte aucune corbeille : ${k3.grund}` };
+    const frage = await frageJa(page);
+    if (!frage.ok) return { statut: "FAIL", lu: { schritte, frage }, grund: `la corbeille n'a pas posé sa question, ou la question n'a pas abouti : ${frage.grund}` };
+    const weg = await bisWahr(async () => { const l = await lesen(); return l.karte ? null : l; }, 30, 1000);
+    await schreibungenAbwarten(page);
+    if (!weg) return { statut: "FAIL", lu: { schritte, frage, nachher: await lesen() }, grund: "30 s après le OUI de la boîte, la carte est toujours à l'écran : la suppression n'a pas pris" };
+    schritte.korb = { frage_titel: frage.boite && frage.boite.titel, bouton: frage.bouton, karte_weg: true };
+
+    // ---- LE VERDICT. La fiche porte QUATRE Etapes, et la marche de la tache
+    //      assignee en est une. Le cycle « selbst » joue et relu ne suffit pas
+    //      a l inscrire : PASS ne s ecrit que si TOUT ce que la phrase nomme a
+    //      ete pose et relu. La corbeille est passee avant ce verdict, pour
+    //      qu un BLOCKED ne laisse pas la carte de la sonde a l ecran.
+    const lu = {
+      quellen_vorher: vorher.quellen,
+      bereiche: vorher.bereiche,
+      zaehler_vorher: vorher.zaehler,
+      zonen: vorher.zonen,
+      zyklus: schritte,
+      quellen_nachher: weg.quellen,
+    };
+    if (schritte.organisation.ergebnis === "fehler") {
+      return { statut: "FAIL", lu, grund: schritte.organisation.grund };
+    }
+    if (schritte.organisation.ergebnis !== "ok") {
+      return { statut: "BLOCKED", lu,
+        grund: `le cycle « ✍️ selbst » est joué et relu de bout en bout (voir lu.zyklus), mais l'Étape « une tâche ASSIGNÉE lui impose un premier geste : proposer une Organisation → 📤 An Auftraggeber:in melden » n'a pas pu être jouée : ${schritte.organisation.grund}` };
+    }
+    return { statut: "PASS", lu };
+  },
+
+  // ==========================================================
+  //  S39 · Meine Aufgaben › Ziele & Bericht — LIRE, SIGNALER, RENDRE COMPTE.
+  //
+  //  TROIS FAITS, et l ancre les nomme tous les trois.
+  //
+  //  ① LIRE SES OBJECTIFS. La vue `ziele` n est PAS dans le menu de ce profil
+  //     (roles.js:184) : le bloc `<MeineZiele/>` est monte DANS « Meine
+  //     Aufgaben » parce que c est le seul endroit commun aux huit Abteilungen
+  //     (MeineZiele.jsx:14-28). On relit donc, sur CET ecran, les trois
+  //     sections « 🎯 » — l entete, les TAGESZIELE et les WOCHENZIELE, avec
+  //     leur compteur d atteinte (`zielFortschritt` : la pastille
+  //     « n/m · q% », gruen/orange/rot).
+  //
+  //  ② SIGNALER UN FAIT ACCOMPLI. Une seule porte, `zielRueckmelden` : le
+  //     bouton « ✓ Erledigt melden » ne parait que si `darfZielMelden(z, drole)
+  //     && ZIEL_MELDBAR.includes(status)` — donc seulement sur un Ziel qui VISE
+  //     cette Abteilung et qui est encore « offen » ou « unzureichend ». Le
+  //     verdict, lui, reste entier chez le poseur : apres la Rückmeldung le
+  //     statut devient « gemeldet » (pastille BLAUE, `zielStatusInfo`) et le
+  //     bouton DISPARAIT (« gemeldet » n est pas dans ZIEL_MELDBAR). On mesure
+  //     donc DEUX effets — une pastille bleue de plus, un bouton de moins —
+  //     jamais le clic.
+  //
+  //  ③ RENDRE COMPTE. Le formulaire « 📤 BERICHT AN DIE LEITUNG » : periode
+  //     (Tag ou Woche), jour, titre obligatoire (`berichtFehler`), puis
+  //     « Senden ». L accuse se relit chez l AUTEUR, dans la liste
+  //     `[data-testid="meine-berichte"]` — le seul selecteur stable que l app
+  //     pose ici, et il est fait pour ca.
+  //
+  //  CE QUI EST HORS DE PORTEE, ET POURQUOI LE VERDICT LE DIT. Un Ziel se pose
+  //  depuis KOORDINATION › Ziele, vue absente de ce profil : si le monde n en
+  //  porte aucun pour « einsatzleiter », la marche ② n a pas d objet et ce lot
+  //  ne peut PAS la fabriquer. Le geste rend alors BLOCKED en nommant
+  //  exactement ce qui manque et qui peut le poser — le Bericht envoye et relu
+  //  reste dans `lu`, pour que le pupitre n ait a rejouer que la moitie qui
+  //  manque (REZEPTE §8.4 : on n inscrit PASS que si tout ce que la phrase
+  //  nomme a ete pose et relu).
+  // ==========================================================
+  "einsatzleiter-todos-ziele-bericht": async (page, o) => {
+    const nav = await zuMeineAufgaben(page, o);
+    if (!nav.ok) return { statut: "BLOCKED", lu: { navi: nav, sektionen: await sektionen(page) }, grund: `l'écran « Meine Aufgaben » n'est pas atteint : ${nav.grund || "motif non rendu"}` };
+
+    /** Les trois sections « 🎯 » et leurs tuiles — par la classe, jamais par
+     *  le mot : `kf-chip blau` est la pastille d un Ziel « gemeldet », et
+     *  `.kf-lt-akt button.btn-ghost` le bouton « ✓ Erledigt melden ». */
+    const zieleLesen = () => evaluateGeduldig(page, () => {
+      const n2 = (s) => String(s || "").replace(/\s+/g, " ").trim();
+      const secs = [...document.querySelectorAll("section.sec")]
+        .filter((s) => n2((s.querySelector(".sec-n") || {}).innerText) === "🎯");
+      const bloecke = secs.map((s) => ({
+        titel: n2((s.querySelector(".sec-t") || {}).innerText),
+        quote: n2((s.querySelector(".sec-h .kf-chip") || {}).innerText) || null,
+        leer: !!s.querySelector(".empty"),
+        hinweis: n2((s.querySelector(".sec-b .hint") || {}).innerText).slice(0, 160) || null,
+        kacheln: [...s.querySelectorAll(".kf-liste .kf-item")].map((k) => ({
+          titel: n2((k.querySelector(".kf-item-t") || {}).innerText).slice(0, 80),
+          chips: [...k.querySelectorAll(".kf-item-h .kf-chip")].map((c) => ({ t: n2(c.innerText), klasse: c.className })),
+          blaue_chips: k.querySelectorAll(".kf-item-h .kf-chip.blau").length,
+          datum: n2((k.querySelector(".kf-item-z") || {}).innerText),
+          melden: !![...k.querySelectorAll(".kf-lt-akt button.btn-ghost")].length,
+          klickbar: k.classList.contains("klickbar"),
+        })),
+      }));
+      const meldbar = [];
+      for (const s of secs)
+        for (const k of s.querySelectorAll(".kf-liste .kf-item"))
+          if (k.querySelector(".kf-lt-akt button.btn-ghost"))
+            meldbar.push(n2((k.querySelector(".kf-item-t") || {}).innerText).slice(0, 80));
+      return { bloecke, meldbar, kacheln_gesamt: bloecke.reduce((a, b) => a + b.kacheln.length, 0) };
+    });
+
+    const ziele = await zieleLesen();
+    if (!ziele.bloecke.length) {
+      return { statut: "BLOCKED", lu: { sektionen: await sektionen(page) },
+        grund: "aucune section « 🎯 » sur l'écran « Meine Aufgaben » : le bloc <MeineZiele/> n'est pas monté, l'Abteilung n'a nulle part où lire sa propre cible" };
+    }
+
+    // ---- ③ D ABORD LE BERICHT : il ne depend d aucune precondition, et son
+    //        resultat reste utile meme si la Rückmeldung n a pas d objet.
+    const heute = await heuteDerSeite(page);
+    const berichtTitel = `BE-EL5 Lage des Tages ${heute}`;
+
+    const berichteLesen = () => evaluateGeduldig(page, (titel) => {
+      const n2 = (s) => String(s || "").replace(/\s+/g, " ").trim();
+      const liste = document.querySelector('[data-testid="meine-berichte"]');
+      const zeilen = liste ? [...liste.querySelectorAll(".kf-item")].map((k) => ({
+        titel: n2((k.querySelector(".kf-item-t") || {}).innerText),
+        chips: [...k.querySelectorAll(".kf-chip")].map((c) => n2(c.innerText)),
+        text: n2(k.innerText).slice(0, 220),
+      })) : null;
+      return { liste_da: !!liste, zeilen, meiner: zeilen ? zeilen.find((z) => z.titel.includes(titel)) || null : null };
+    }, berichtTitel);
+
+    let bericht = await berichteLesen();
+    if (!bericht.meiner) {
+      const auf = await klickInSektion(page, "📤", ".sec-h button.btn-ghost.sm");
+      if (!auf.ok) return { statut: "BLOCKED", lu: { ziele, bericht }, grund: `le bouton « ＋ Bericht » de l'en-tête « 📤 BERICHT AN DIE LEITUNG » est absent : ${auf.grund}` };
+      const formDa = await bisWahr(() => evaluateGeduldig(page, () => {
+        const n2 = (s) => String(s || "").replace(/\s+/g, " ").trim();
+        const sec = [...document.querySelectorAll("section.sec")].find((s) => n2((s.querySelector(".sec-n") || {}).innerText) === "📤");
+        return sec && sec.querySelector(".kf-item.blau .fp-form") ? true : null;
+      }), 15, 500);
+      if (!formDa) return { statut: "BLOCKED", lu: { ziele, bericht }, grund: "le formulaire du Bericht ne s'ouvre pas après le clic sur « ＋ Bericht »" };
+
+      // La periode : « ☀ » = Tagesbericht, « 🗓 » = Wochenbericht. Le
+      // pictogramme tranche, la phrase est traduite.
+      await klickInSektion(page, "📤", ".kf-item.blau .seg2 button", { txt: "☀" });
+      await warten(500);
+
+      const gefuellt = await evaluateGeduldig(page, ({ titel, tag }) => {
+        const n2 = (s) => String(s || "").replace(/\s+/g, " ").trim();
+        const sec = [...document.querySelectorAll("section.sec")].find((s) => n2((s.querySelector(".sec-n") || {}).innerText) === "📤");
+        const f = sec && sec.querySelector(".kf-item.blau .fp-form");
+        if (!f) return null;
+        const pose = (el, v, proto) => {
+          const setter = Object.getOwnPropertyDescriptor(proto, "value").set;
+          el.scrollIntoView({ block: "center" }); el.focus(); setter.call(el, v);
+          el.dispatchEvent(new Event("input", { bubbles: true }));
+          el.dispatchEvent(new Event("change", { bubbles: true }));
+        };
+        const datum = f.querySelector(".datum-feld input[type=date]");
+        const titelFeld = [...f.querySelectorAll("input.inp")].find((i) => i.type !== "file" && i.type !== "date");
+        const text = f.querySelector("textarea.inp");
+        if (!titelFeld) return null;
+        if (datum) pose(datum, tag, HTMLInputElement.prototype);
+        pose(titelFeld, titel, HTMLInputElement.prototype);
+        if (text) pose(text, "Einsatzleitung: Lage des Tages an die Leitung gemeldet (Bloc BE).", HTMLTextAreaElement.prototype);
+        return { titel: titelFeld.value, datum: datum ? datum.value : null,
+          periode: [...f.querySelectorAll(".seg2 button")].map((b) => ({ t: n2(b.innerText), aktiv: b.classList.contains("on") })) };
+      }, { titel: berichtTitel, tag: heute });
+      if (!gefuellt) return { statut: "BLOCKED", lu: { ziele, bericht }, grund: "le champ « Titel » du formulaire de Bericht est introuvable" };
+      await warten(400);
+
+      const senden = await klickInSektion(page, "📤", ".kf-item.blau .kf-lt-akt button.btn-prim");
+      if (!senden.ok) return { statut: "BLOCKED", lu: { ziele, gefuellt }, grund: `le bouton « Senden » du Bericht est absent ou fermé : ${senden.grund}` };
+
+      const relu = await bisWahr(async () => { const b = await berichteLesen(); return b.meiner ? b : null; }, 45, 1200);
+      if (!relu) {
+        const etat = await evaluateGeduldig(page, () => [...document.querySelectorAll(".toast, .toast-err, .tst")]
+          .map((x) => (x.innerText || "").replace(/\s+/g, " ").trim()).slice(0, 4));
+        return { statut: "FAIL", lu: { ziele, gefuellt, berichte: await berichteLesen(), toasts: etat },
+          grund: `45 s après « Senden », le Bericht « ${berichtTitel} » ne se relit pas dans la liste « Meine Berichte » de son auteur` };
+      }
+      bericht = { ...relu, gesendet: true, gefuellt };
+      await schreibungenAbwarten(page);
+    } else {
+      bericht = { ...bericht, gesendet: false, wiederverwendet: true };
+    }
+
+    // ---- ② LA RÜCKMELDUNG, si un Ziel de cette Abteilung l attend.
+    if (!ziele.meldbar.length) {
+      return { statut: "BLOCKED", lu: { ziele, bericht },
+        grund: "les blocs « 🎯 » sont lus et le Bericht est envoyé puis relu (voir lu.bericht), mais aucun Ziel de l'Abteilung « einsatzleiter » n'offre « ✓ Erledigt melden » : "
+          + `${ziele.kacheln_gesamt} tuile(s) au total, aucune avec darfZielMelden && status ∈ {offen, unzureichend}. `
+          + "La précondition se pose depuis KOORDINATION › Ziele (vue « ziele », réservée à master/chefin/teamleiter — absente du menu de ce profil)" };
+    }
+
+    const avant = ziele.bloecke;
+    const clic = await evaluateGeduldig(page, () => {
+      const n2 = (s) => String(s || "").replace(/\s+/g, " ").trim();
+      const secs = [...document.querySelectorAll("section.sec")]
+        .filter((s) => n2((s.querySelector(".sec-n") || {}).innerText) === "🎯");
+      for (const s of secs)
+        for (const k of s.querySelectorAll(".kf-liste .kf-item")) {
+          const b = [...k.querySelectorAll(".kf-lt-akt button.btn-ghost")]
+            .find((x) => !x.disabled && x.getBoundingClientRect().height > 0);
+          if (!b) continue;
+          const titel = n2((k.querySelector(".kf-item-t") || {}).innerText).slice(0, 80);
+          b.scrollIntoView({ block: "center" });
+          const r = b.getBoundingClientRect();
+          b.click();
+          return { ok: true, ziel: titel, bouton: n2(b.innerText),
+            blaue_chips_vorher: k.querySelectorAll(".kf-item-h .kf-chip.blau").length,
+            im_bild: r.top >= 0 && r.bottom <= window.innerHeight };
+        }
+      return { ok: false };
+    });
+    if (!clic.ok) return { statut: "FAIL", lu: { ziele, bericht }, grund: "le bouton « ✓ Erledigt melden » était lu sur une tuile et n'a pas pu être cliqué au geste suivant" };
+
+    const frage = await frageJa(page, { text: "Erledigt — Bloc BE, zur Prüfung durch die Leitung." });
+    if (!frage.ok) return { statut: "FAIL", lu: { ziele, bericht, clic, frage }, grund: `la boîte « Ziel als erledigt melden? » n'a pas abouti : ${frage.grund}` };
+
+    /** DEUX TITRES DE TUILE NE SE COMPARENT QU APRES AVOIR PERDU LEUR
+     *  PICTOGRAMME DE STATUT, ET EN TOLERANT LA TRONCATURE. Les deux relevés
+     *  viennent du même `n2(...).slice(0, 80)` et valent « <ic> <titel> ».
+     *  `zielStatusInfo` (koordination/logic.js:395-405) donne « ○ » (offen) ou
+     *  « ↩ » (unzureichend) AVANT — un seul code UTF-16 — et « 📩 » (gemeldet)
+     *  APRÈS — deux codes. La chaîne d'avant garde donc 78 caractères de titre,
+     *  celle d'après 77 : un `includes` est faux pour tout Ziel dont le titre
+     *  atteint 78 caractères, et la sonde peindrait rouge une Rückmeldung
+     *  réussie. On dépouille les DEUX côtés et on accepte qu'une des deux
+     *  chaînes soit le début de l'autre. */
+    const nu = (s) => String(s || "").replace(/^\S+\s+/u, "");
+    const gleicherTitel = (a, b) => {
+      const x = nu(a); const y = nu(b);
+      return !!x && !!y && (x.startsWith(y) || y.startsWith(x));
+    };
+
+    // L EFFET, et il est double : une pastille bleue de plus, et le bouton qui
+    // disparait (« gemeldet » n est pas dans ZIEL_MELDBAR).
+    const nachher = await bisWahr(async () => {
+      const z = await zieleLesen();
+      for (const b of z.bloecke)
+        for (const k of b.kacheln)
+          if (gleicherTitel(k.titel, clic.ziel))
+            if (!k.melden && k.blaue_chips > clic.blaue_chips_vorher) return { z, kachel: k };
+      return null;
+    }, 45, 1200);
+    await schreibungenAbwarten(page);
+    if (!nachher) {
+      return { statut: "FAIL", lu: { ziele_vorher: avant, ziele_nachher: await zieleLesen(), bericht, clic, frage },
+        grund: `45 s après la Rückmeldung, la tuile « ${clic.ziel} » n'a pas perdu son bouton « Erledigt melden » et gagné sa pastille bleue « Rückmeldung: erledigt / wartet auf Prüfung »` };
+    }
+
+    return { statut: "PASS", lu: {
+      ziele_vorher: avant,
+      rueckmeldung: { ziel: clic.ziel, bouton: clic.bouton, frage_titel: frage.boite && frage.boite.titel,
+        kachel_nachher: nachher.kachel },
+      ziele_nachher: nachher.z.bloecke,
+      bericht: { titel: berichtTitel, tag: heute, gesendet: bericht.gesendet,
+        wiederverwendet: !!bericht.wiederverwendet, zeile: bericht.meiner },
+    } };
+  },
+};

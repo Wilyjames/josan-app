@@ -181,8 +181,20 @@ describe("③ « stamm » pour le Teamleiter — le droit existait, l'écran ét
       expect(jetzt, `le Teamleiter a PERDU « ${v} »`).toContain(v);
     // 11.09.2026 — « dokumentation » entre au socle commun de TOUS les profils
     // (Wortlaut 189) : ce n'est pas un gain du Teamleiter, c'est celui de la maison.
+    //
+    // 17.09.2026 — « rentab » entre sur DECISION DE WILFRID (« le teamleiter peut
+    // trancher »). Ce garde n'est pas assoupli : il continue d'exiger la liste
+    // EXACTE des gains, et c'est bien pour cela qu'il a arrete le premier essai.
+    // Le bloc BE avait releve que le domaine « entscheidung » nomme le Teamleiter
+    // et que `entscheidungUmsetzen` le juge sur ce domaine, alors que le seul
+    // ecran qui porte la commande (WirtschaftCockpit, monte sous la vue
+    // « rentab ») ne lui etait pas ouvert : un droit adresse a quelqu'un qui ne
+    // pouvait pas l'atteindre. Un agent avait voulu refermer ce trou de lui-meme ;
+    // ce garde l'a attrape, et la matrice n'a bouge qu'apres la parole du
+    // proprietaire. Un gain non annonce reste un rouge.
     expect(jetzt.filter((v) => !AVANT_TEAMLEITER.includes(v)),
-      "deux ajouts, nommés : le socle commun (dokumentation, 11.09) et stamm").toEqual(["dokumentation", "stamm"]);
+      "trois ajouts, nommés : le socle commun (dokumentation, 11.09), stamm, et rentab (décision du 17.09)")
+      .toEqual(["dokumentation", "stamm", "rentab"]);
   });
 
   it("les vues réservées à l'Administrator ne se sont pas ouvertes en même temps", () => {

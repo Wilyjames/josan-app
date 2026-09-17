@@ -38,7 +38,14 @@ export const KONTEN = [
   ...VT2609_KONTEN.map((m) => ({ kurz: m.mitarbeiterId, mail: m.mail, art: "mitarbeiter" })),
 ];
 
-function geheimnisLesen() {
+/** Le mot de passe partage des comptes de campagne, lu au coffre DPAPI dans
+ *  la MEMOIRE du processus. Exporte depuis le 14.09.2026 pour que le lanceur
+ *  puisse se connecter DANS la fenetre ou il mesure, au lieu de dependre d un
+ *  second navigateur : deux navigateurs sur un meme profil font tourner le
+ *  refresh token de Supabase, et celui qui arrive en second trouve le
+ *  formulaire de connexion (K-1715). Une seule copie de cette lecture existe,
+ *  ici ; le secret ne sort jamais vers une sortie, un fichier ou un rapport. */
+export function geheimnisLesen() {
   if (!existsSync(COFFRE)) throw new Error(`coffre absent (${COFFRE}) : rollen-konten.mjs --staging le pose`);
   const pw = execFileSync("powershell.exe", ["-NoProfile", "-ExecutionPolicy", "Bypass", "-Command", `
     $c = Import-Clixml '${COFFRE}'

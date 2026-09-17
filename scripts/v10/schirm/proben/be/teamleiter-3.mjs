@@ -1,0 +1,1892 @@
+// ============================================================
+//  BLOC BE · teamleiter · lot 3 — 10 fonction(s) du document.
+//
+//  Chaque cle de GESTE est une ANCRE du document d Abbildung. La fonction
+//  joue cette fonction-la a l ecran, RELIT ce qu elle vient de poser, et
+//  rend { statut, lu, grund } : PASS seulement quand l ecran redit le fait,
+//  FAIL quand il le contredit, BLOCKED quand l ecran n offre pas le geste.
+//
+//   S60  teamleiter-sakra-kanal  LN-Management › Sakra-Kanal
+//   S60  teamleiter-ln-anfordern  LN-Management › réclamer un Nachweis (LN anfordern) — chasser, pas décider
+//   S60  teamleiter-antrag-urlaub  Anträge › décider un Urlaub / Vorschuss / Tausch / Sonstiges
+//   S61  teamleiter-nachtrag-einreichen  Projekte › Nachtrag erfassen & einreichen (sans décider)
+//   S61  teamleiter-entscheidung-umsetzen  Entscheidungen umsetzen — un droit sans écran atteignable
+//   S61  teamleiter-schreibrechte  Stammdaten › Schreibrechte — régler la matrice des domaines d'écriture
+//   S62  teamleiter-verlauf-lire  Verlauf › lire le journal global de l'application
+//   S62  teamleiter-verlauf-richtigstellen  Verlauf › Richtigstellung d'une ligne
+//   S62  teamleiter-postfach  Baustellen-Postfach — le dossier complet d'un chantier
+//   S62  teamleiter-unbest-board  Bestätigungen (unbest) — surveiller les confirmations, sans les signer
+// ============================================================
+//
+//  CE QUE CE LOT MESURE, ET POURQUOI DE CETTE FACON.
+//
+//  1) AUCUN LIBELLE TRADUIT NE SERT DE CIBLE. Le compte `teamleiter` peut
+//     rendre l ecran dans n importe laquelle des six langues (n°208 : la
+//     langue se pose aussi par POSTE). Les ecrans se visent donc par
+//     `data-view`, les onglets par leur EFFET (on clique, et on regarde si la
+//     zone attendue est montee), les statuts par leur CLASSE (`kf-chip gruen`,
+//     `stpill g`, `vlf-korrektur`), les pictogrammes par leur caractere, qu
+//     aucun catalogue ne traduit. Les seuls textes lus sont des DONNEES du
+//     monde (le nom d une Baustelle, celui d un Mitarbeiter, un montant).
+//
+//  2) LES GESTES SE VEULENT REJOUABLES (REZEPTE §7.17 et §7.19). Chacun
+//     cherche d abord SI LE FAIT EST DEJA LA : le message du canal porte un
+//     marqueur stable, le Nachtrag porte un Betreff stable, la Richtigstellung
+//     porte un motif stable que la porte reconnait (`doppelt`). Un rejeu relit
+//     alors ce qui existe au lieu d en poser un second.
+//
+//  3) LES DEUX GESTES QUI TOUCHENT UN REGLAGE SE DEFONT EUX-MEMES, ET LE
+//     DISENT QUAND ILS N Y ARRIVENT PAS. La bascule d un Schreibrecht est
+//     suivie de « Standard » (la surcharge disparait, on retombe sur la liste
+//     du code) ; l epingle du canal est retiree apres avoir ete relue. Les deux
+//     retours sont tentes INCONDITIONNELLEMENT — un menage suspendu a une
+//     lecture qui a manque, c est un reglage laisse derriere soi — et leur
+//     ECHEC rend FAIL en nommant le residu. Ce que ces deux gestes defont, ils
+//     viennent de le poser eux-memes ; ils ne defont rien d autre.
+//
+//  3 bis) CE LOT NE DEFAIT AUCUN OBJET TROUVE DANS LE MONDE (ordre du 13.09,
+//     « ne pas effacer les donnees de test »). Deux gestes le faisaient et ne
+//     le font plus. « antrag-urlaub » rouvrait une demande DEJA TRANCHEE par
+//     « → offen » pour se fabriquer une precondition : sur un Urlaub genehmigt,
+//     ce pas recredite les jours au compte du Mitarbeiter (App.jsx l.8371) et
+//     la re-approbation les redecompte ; sur un refus, il transformait le
+//     « non » d un decideur reel en « oui ». « verlauf-richtigstellen »
+//     annotait la premiere ligne corrigeable venue du journal de la campagne
+//     avec un motif invente — et le journal est append-only, cette annotation
+//     ne s enleve jamais. Les deux rendent desormais BLOCKED en nommant la
+//     precondition qui manque. Un BLOCKED honnete vaut mieux qu un vert paye
+//     par une donnee detruite.
+//
+//  4) « entscheidung-umsetzen » EST UN BLOCKED MESURE, PAS UN AVEU. La fiche
+//     dit elle-meme que l app ne permet pas au Teamleiter d exercer ce droit :
+//     la commande ne vit que dans WirtschaftCockpit, monte sous les quatre
+//     vues statistiques, et aucune n est dans DISPO_ALLOW.teamleiter. La
+//     recette VA AU MENU, releve les `data-view` reellement offerts, et rend
+//     BLOCKED en nommant les quatre vues absentes. Un ecran introuvable se
+//     PROUVE ; il ne se suppose pas.
+//
+//  5) CE QUE J AI TROUVE EN CHEMIN, ET QUE JE NE CORRIGE PAS. Le titre de la
+//     fiche « décider un Urlaub / Vorschuss / Tausch / Sonstiges » nomme quatre
+//     familles sur l ecran `antr` ; la liste legacy (`Antraege#sees`,
+//     App.jsx) ECARTE `tausch` et `vorschuss` (« return false »), qui vivent
+//     dans la section voisine `SonstigeAntraegeBereich`. La recette joue donc
+//     la decision la ou elle EXISTE, et son `lu` dit laquelle des deux moities
+//     de l ecran a porte le geste.
+//
+//  6) UN CLIC N EST PAS UN EFFET, ET UNE LECTURE VRAIE AVANT LE GESTE NE
+//     PROUVE RIEN. Trois relectures ont ete refaites le 17.09 sur ce principe.
+//     « ln-anfordern » COMPTE les traces du journal avant et apres le clic, au
+//     lieu de constater qu il en existe (elles dataient de quatorze jours) ;
+//     il vise la commande par le voisin unique de son panneau (« 🗄 »), parce
+//     que le pictogramme « 📨 » est partage avec « Team anschreiben », un autre
+//     acte, sur d autres hommes. « nachtrag-einreichen » distingue « pruefung »
+//     de « eingereicht » par le NOMBRE de pas offerts, la pastille orange
+//     couvrant les deux. « sakra-kanal » teste enfin ce qu il collectait sans
+//     le lire : les destinataires, la Baustelle, la classe `gepinnt` de la
+//     bulle et le retrait de l epingle.
+//
+//  7) UN PLAFOND D AFFICHAGE N EST PAS UN FILTRE MORT. Le Verlauf ne rend que
+//     150 lignes a la fois ; les comptes se prennent donc dans `.vlf-zahl`, et
+//     un compte affiche en plancher (« 500+ ») ne tranche rien.
+// ============================================================
+import { baustelleName, warten, schreibungenAbwarten, hatBetrag, DATENSATZ } from "../_vt2609-kampagne.mjs";
+import { naviZu } from "../_a9-navi.mjs";
+
+// ------------------------------------------------------------
+//  LES OUTILS DE CE LOT (locaux expres : un lot ne modifie aucun fichier
+//  partage, et n en depend que pour ce qui existe deja).
+// ------------------------------------------------------------
+
+/** Le marqueur que ce lot laisse dans les textes libres. Il est STABLE : un
+ *  rejeu retrouve sa propre trace au lieu d en poser une seconde. */
+const MARKE = "VT2609-BE-TL3";
+
+/** Relit la page jusqu a ce que `fn` rende quelque chose de vrai, ou jusqu au
+ *  cap. Une navigation en cours tue un evaluate (« Execution context was
+ *  destroyed ») : ce n est pas un resultat, c est une page qui bouge, on
+ *  reessaie au lieu de conclure. */
+async function abwarten(page, fn, arg = null, sekunden = 15) {
+  const fin = Date.now() + sekunden * 1000;
+  for (;;) {
+    let r = null;
+    try { r = await page.evaluate(fn, arg); } catch { r = null; }
+    if (r) return r;
+    if (Date.now() > fin) return null;
+    await warten(400);
+  }
+}
+
+/** Ce que les toasts de la maison disent en ce moment (App.jsx, `.toasts`).
+ *  Un refus de porte (mois clos, droit retire, collision d ecriture) passe par
+ *  la, et par rien d autre. On le MESURE ; il ne tranche jamais seul. */
+const toastsLesen = (page) => page.evaluate(() => [...document.querySelectorAll(".toasts [data-testid=toast]")]
+  .map((t) => ({ typ: t.getAttribute("data-typ") || "", text: (t.innerText || "").replace(/\s+/g, " ").trim().slice(0, 240) })));
+
+/** Le message de collision de la maison (REZEPTE §6) : ce n est pas un defaut
+ *  de l app, c est une autre plume sur la meme clef. Il se reconnait sans
+ *  dependre d une langue : il cite toujours le mot « Version ». */
+const KOLLISION = /zwischenzeitlich ge[aä]ndert|neue Version|nouvelle version/i;
+
+/** Atteindre un ecran du menu lateral. `naviZu` conclut sur l EGALITE du
+ *  libelle actif, qui est TRADUIT ; quand il refuse, on relit `data-view`, le
+ *  seul nom unique du menu (App.jsx l.3072). Un rouge d instrument ne doit pas
+ *  se lire comme un ecran absent. */
+async function zumBereich(page, o, gruppe, eintrag, vue) {
+  const r = await naviZu(page, o, gruppe, eintrag, { vue });
+  if (r.ok) return { ok: true, wie: "libelle actif", aktiv: r.aktiv };
+  const parVue = await abwarten(page, (v) => {
+    const b = document.querySelector(".side-grp-items button.on");
+    return b && b.getAttribute("data-view") === v ? { view: v } : null;
+  }, vue, 10);
+  if (parVue) return { ok: true, wie: "data-view", aktiv: r.aktiv, hinweis: r.grund || "" };
+  return { ok: false, grund: r.grund || `entree « ${eintrag} » (vue ${vue}) non atteinte`, aktiv: r.aktiv };
+}
+
+/** Les `data-view` que la barre laterale offre REELLEMENT a ce compte. C est
+ *  la preuve d un ecran absent, et elle ne depend d aucune langue. */
+const menueViews = (page) => page.evaluate(() => {
+  const grp = [...document.querySelectorAll(".side-grp:not(.mvs-grp)")];
+  // Deplier tous les groupes : un seul est ouvert a la fois, et un bouton non
+  // rendu n a pas de `data-view` a lire.
+  for (const g of grp) {
+    const h = g.querySelector(".side-grp-h");
+    const items = g.querySelector(".side-grp-items button");
+    if (h && (!items || items.getClientRects().length === 0)) h.click();
+  }
+  return [...document.querySelectorAll(".side-grp:not(.mvs-grp) .side-grp-items button")]
+    .map((b) => b.getAttribute("data-view")).filter(Boolean);
+});
+
+/** Pose une valeur dans un champ vise par un SELECTEUR CSS (jamais par son
+ *  libelle) et declenche les evenements que React ecoute. Rend le rectangle du
+ *  champ : un champ hors ecran se remplit sans que personne ne le voie. */
+const setzeWert = (page, selektor, wert, nth = 0) => page.evaluate(({ s, w, n }) => {
+  const els = [...document.querySelectorAll(s)].filter((e) => e.getClientRects().length > 0);
+  const el = els[n];
+  if (!el) return null;
+  el.scrollIntoView({ block: "center" });
+  const proto = el.tagName === "SELECT" ? HTMLSelectElement.prototype
+    : el.tagName === "TEXTAREA" ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
+  const setter = Object.getOwnPropertyDescriptor(proto, "value").set;
+  el.focus();
+  setter.call(el, String(w));
+  el.dispatchEvent(new Event("input", { bubbles: true }));
+  el.dispatchEvent(new Event("change", { bubbles: true }));
+  const r = el.getBoundingClientRect();
+  return { gesetzt: el.value, sichtbar: r.width > 0 && r.height > 0 && r.top < innerHeight && r.bottom > 0 };
+}, { s: selektor, w: wert, n: nth });
+
+/** Les options d un `select` vise par selecteur : value ET texte. On choisit
+ *  par la VALUE quand elle porte une clef du monde (une Baustelle, un domaine
+ *  du Verlauf) ; le texte n est la que pour le rapport. */
+const optionen = (page, selektor, nth = 0) => page.evaluate(({ s, n }) => {
+  const el = [...document.querySelectorAll(s)].filter((x) => x.getClientRects().length > 0)[n];
+  if (!el) return null;
+  return [...el.options].map((o) => ({ value: o.value, text: (o.text || "").replace(/\s+/g, " ").trim() }));
+}, { s: selektor, n: nth });
+
+/** Clic sur une FEUILLE visee par selecteur CSS, avec un predicat de texte
+ *  facultatif. Rend ce qui a ete clique ET ou le clic est tombe : un element
+ *  hors ecran reste « clique » sans effet (7e forme du faux vert). */
+const klickSel = (page, selektor, { enthaelt = null, nth = 0 } = {}) => page.evaluate(({ s, t, n }) => {
+  const norm = (x) => String(x || "").replace(/\s+/g, " ").trim();
+  let els = [...document.querySelectorAll(s)].filter((e) => {
+    if (e.disabled || e.getAttribute("aria-disabled") === "true") return false;
+    const r = e.getBoundingClientRect();
+    return r.width > 0 && r.height > 0;
+  });
+  if (t) els = els.filter((e) => norm(e.innerText || e.textContent).includes(t));
+  // Ne garder que les feuilles : un emballage au meme texte recevrait le clic
+  // et React n appellerait jamais le gestionnaire de l enfant.
+  const feuilles = els.filter((e) => !els.some((x) => x !== e && e.contains(x)));
+  const el = (feuilles.length ? feuilles : els)[n];
+  if (!el) return { ok: false, kandidaten: els.length };
+  el.scrollIntoView({ block: "center" });
+  const r = el.getBoundingClientRect();
+  const imBild = r.top < innerHeight && r.bottom > 0 && r.left < innerWidth && r.right > 0;
+  el.click();
+  return { ok: true, text: norm(el.innerText).slice(0, 120), im_bild: imBild, kandidaten: els.length };
+}, { s: selektor, t: enthaelt, n: nth });
+
+/** LA BOITE DE LA MAISON (components/Bestaetigen.jsx). Un geste arrete sur une
+ *  question ne rend ni erreur ni compte (10e forme du faux vert) : on relit ce
+ *  que la boite DIT, on remplit son motif quand elle en exige un, et on
+ *  confirme par la CLASSE du bouton de droite, jamais par son libelle. */
+async function frageBestaetigen(page, grund = null, sekunden = 8) {
+  const offen = await abwarten(page, () => {
+    const b = document.querySelector(".modal-bg .modal.frage-box") || document.querySelector(".frage-box");
+    if (!b) return null;
+    const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+    return {
+      titel: n((b.querySelector(".modal-h") || {}).innerText).slice(0, 160),
+      text: n((b.querySelector(".frage-t") || {}).innerText).slice(0, 200),
+      eingabe: !!b.querySelector(".frage-voll"),
+    };
+  }, null, sekunden);
+  if (!offen) return { boite: null, valide: false, grund: "aucune boite frage() ne s est ouverte" };
+  if (offen.eingabe) {
+    await page.evaluate((g) => {
+      const b = document.querySelector(".modal-bg .modal.frage-box") || document.querySelector(".frage-box");
+      const f = b && b.querySelector("textarea.frage-voll, input.frage-voll");
+      if (!f) return;
+      const proto = f.tagName === "TEXTAREA" ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
+      const setter = Object.getOwnPropertyDescriptor(proto, "value").set;
+      f.focus(); setter.call(f, String(g || "VT2609-BE-TL3"));
+      f.dispatchEvent(new Event("input", { bubbles: true }));
+      f.dispatchEvent(new Event("change", { bubbles: true }));
+    }, grund || MARKE);
+    await warten(400);
+  }
+  const valide = await page.evaluate(() => {
+    const b = document.querySelector(".modal-bg .m-actions button.btn-prim") || document.querySelector(".frage-box .m-actions button.btn-prim");
+    if (!b) return { ok: false, grund: "aucun bouton .btn-prim dans la boite" };
+    if (b.disabled) return { ok: false, grund: `bouton ferme : ${b.getAttribute("title") || "sans motif"}` };
+    b.click(); return { ok: true };
+  });
+  await warten(900);
+  const reste = await page.evaluate(() => !!document.querySelector(".modal-bg"));
+  return { boite: offen, valide: !!valide.ok, grund: valide.ok ? "" : valide.grund, boite_reste: reste };
+}
+
+/** UN ONGLET SE CHOISIT PAR SON EFFET, JAMAIS PAR SON NOM. On clique les
+ *  boutons d un groupe de segments l un apres l autre jusqu a ce que `probe`
+ *  (un selecteur CSS de la zone attendue) soit monte. Rend l index retenu. */
+async function segmentOeffnen(page, segSelektor, probeSelektor, { sekunden = 6 } = {}) {
+  const n = await page.evaluate((s) => document.querySelectorAll(s).length, segSelektor);
+  if (!n) return { ok: false, grund: `aucun bouton de segment « ${segSelektor} » sur cet ecran` };
+  for (let i = 0; i < n; i++) {
+    const deja = await page.evaluate((p) => !!document.querySelector(p), probeSelektor);
+    if (deja) return { ok: true, index: i === 0 ? "deja ouvert" : i };
+    await page.evaluate(({ s, i2 }) => {
+      const b = [...document.querySelectorAll(s)][i2];
+      if (b) { b.scrollIntoView({ block: "center" }); b.click(); }
+    }, { s: segSelektor, i2: i });
+    const la = await abwarten(page, (p) => (document.querySelector(p) ? { da: true } : null), probeSelektor, sekunden);
+    if (la) return { ok: true, index: i };
+  }
+  return { ok: false, grund: `aucun des ${n} segments ne monte « ${probeSelektor} »` };
+}
+
+/** ============================================================
+ *  LE JOURNAL UNIVERSEL, EN LECTURE, POUR PROUVER UN GESTE POSE AILLEURS.
+ *
+ *  Le Teamleiter est l un des trois profils qui lisent le Verlauf global. La
+ *  plupart des portes de ce lot y ecrivent (`ln`, `antraege`, `projekte`,
+ *  `stammdaten`) : quand l ecran d origine ne peut pas rendre la preuve (une
+ *  relance ne change aucun libelle), c est le journal qui la porte.
+ *
+ *  Le filtre de domaine se pose par la VALUE de l option, qui est la clef
+ *  brute (`<option value={d}>`), jamais par son texte, qui est traduit.
+ *  ============================================================ */
+async function verlaufLesen(page, o, { domaene = "", suche = "", sekunden = 20 } = {}) {
+  const wo = await zumBereich(page, o, "PROTOKOLL", "Verlauf (wer hat was getan)", "verlauf");
+  if (!wo.ok) return { ok: false, grund: wo.grund };
+  const da = await abwarten(page, () => (document.querySelector(".vlf .vlf-filter") ? { da: true } : null), null, 20);
+  if (!da) return { ok: false, grund: "l ecran Verlauf est atteint mais ne rend pas sa barre de filtres (.vlf .vlf-filter) en 20 s" };
+  // « alles » comme periode : un geste pose il y a une heure ne doit pas
+  // tomber hors d une fenetre de jour mal placee par l horloge de test.
+  await setzeWert(page, ".vlf-filter select.vlf-einheit", "alle");
+  if (domaene) await setzeWert(page, ".vlf-filter select.inp:not(.vlf-einheit)", domaene);
+  await setzeWert(page, ".vlf-filter input.vlf-such", suche || "");
+  const gefunden = await abwarten(page, (s) => {
+    const n = (x) => String(x || "").replace(/\s+/g, " ").trim();
+    const zeilen = [...document.querySelectorAll(".vlf-e")].slice(0, 40).map((e) => ({
+      zeit: n((e.querySelector(".vlf-zeit") || {}).innerText),
+      bereich: n((e.querySelector(".vlf-dom") || {}).innerText),
+      aktion: n((e.querySelector(".vlf-akt") || {}).innerText),
+      wer: n((e.querySelector(".vlf-e-m .kf-chip") || {}).innerText).slice(0, 80),
+      bezug: n((e.querySelector(".vlf-ref") || {}).innerText).slice(0, 160),
+      wandel: n((e.querySelector(".vlf-wandel") || {}).innerText).slice(0, 160),
+      grund: n((e.querySelector(".vlf-grund") || {}).innerText).slice(0, 160),
+    }));
+    if (!zeilen.length) return null;
+    if (!s) return { zeilen };
+    return zeilen.some((z) => JSON.stringify(z).includes(s)) ? { zeilen } : null;
+  }, suche || null, sekunden);
+  const zahl = await page.evaluate(() => {
+    const n = (x) => String(x || "").replace(/\s+/g, " ").trim();
+    return {
+      kpis: [...document.querySelectorAll(".vlf .kpi")].map((k) => `${n((k.querySelector(".kv") || {}).innerText)} ${n((k.querySelector(".kl") || {}).innerText)}`),
+      gefiltert: n((document.querySelector(".vlf-zahl") || {}).innerText).slice(0, 120),
+      bereiche: [...document.querySelectorAll(".vlf-filter select.inp:not(.vlf-einheit) option")].map((x) => x.value).filter(Boolean),
+    };
+  });
+  return { ok: true, wo, zahl, zeilen: (gefunden && gefunden.zeilen) || [], treffer: !!gefunden };
+}
+
+/** La premiere Baustelle du monde que l ecran connaisse : on ne cite jamais un
+ *  nom en dur, il vient de datensatz.json (`baustelleName`). */
+const WELT_KEYS = (DATENSATZ.baustellen || []).map((b) => b.key);
+
+export const GESTE = {
+
+  // ============================================================
+  //  S60 · LN-Management › SAKRA-KANAL.
+  //
+  //  La fiche nomme quatre faits : le canal existe et le Teamleiter en est
+  //  membre (KANAL_ROLLEN), un message libre part au groupe, il peut viser UN
+  //  ou PLUSIEURS destinataires par chips « @ » et se rattacher a une
+  //  Baustelle, et « 📌 Anpinnen » le porte en tete du canal (darfPinnen =
+  //  istKanalRolle). On les joue tous les quatre, et on retire l epingle a la
+  //  fin : le canal ressort comme il est entre, la preuve reste au fil.
+  // ============================================================
+  "teamleiter-sakra-kanal": async (page, o) => {
+    const wo = await zumBereich(page, o, "PLANUNG", "Leistungsnachweise", "ln");
+    if (!wo.ok) {
+      return { statut: "BLOCKED", lu: { navigation: wo },
+        grund: `l ecran LN-Management (vue « ln ») n est pas atteignable par le menu : ${wo.grund}` };
+    }
+    const seg = await segmentOeffnen(page, ".plan-toolbar .seg2 button", ".kanal .kanal-compose", { sekunden: 8 });
+    if (!seg.ok) {
+      return { statut: "BLOCKED", lu: { navigation: wo, segment: seg },
+        grund: `l onglet Sakra-Kanal ne monte pas : ${seg.grund} (SakraKanal.jsx rend « .kanal > .kanal-compose »)` };
+    }
+    // LE FIL, PAS SEULEMENT LA BARRE DE SAISIE. `.kanal-compose` monte avec le
+    // composant ; les messages, eux, arrivent par une requete. Lire le fil tout
+    // de suite, c etait le lire VIDE, sauter la garde d idempotence et deposer
+    // un message de plus dans le canal reel des Sakras et des BÜPs a chaque
+    // lauf. On attend le FAIT : une bulle, ou l etat vide que l ecran rend
+    // quand il n y en a aucune (SakraKanal.jsx l.153).
+    const fil = await abwarten(page, () =>
+      (document.querySelector(".kanal-msgs .kanal-b") || document.querySelector(".kanal-msgs .empty") ? { da: true } : null), null, 20);
+    if (!fil) {
+      return { statut: "BLOCKED", lu: { navigation: wo, segment: seg },
+        grund: "l onglet du canal est monte mais son fil ne rend en 20 s ni bulle (.kanal-msgs .kanal-b) ni etat vide (.kanal-msgs .empty) : impossible de savoir si le message de ce lot est deja au fil, et un envoi a l aveugle en deposerait un second" };
+    }
+
+    const avant = await page.evaluate((m) => {
+      const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+      return {
+        mitglieder_kopf: n((document.querySelector(".kanal-head") || {}).innerText).slice(0, 160),
+        nachrichten: document.querySelectorAll(".kanal-msgs .kanal-b").length,
+        gepinnt: document.querySelectorAll(".kanal-pins .kanal-pin").length,
+        pinbtn_da: !!document.querySelector(".kanal-b .kanal-pinbtn"),
+        meins: [...document.querySelectorAll(".kanal-msgs .kanal-b")].filter((b) => n(b.innerText).includes(m)).length,
+      };
+    }, MARKE);
+
+    // Les deux selecteurs de la barre de composition : (0) les destinataires,
+    // (1) la Baustelle. On lit leurs options AVANT de choisir : un canal sans
+    // Sakra dans le plan n en offre aucune, et c est un fait du monde, pas un
+    // defaut de l ecran.
+    const empfOpt = await optionen(page, ".kanal-compose select.inp", 0);
+    const bstOpt = await optionen(page, ".kanal-compose select.inp", 1);
+    const zielEmpf = (empfOpt || []).find((x) => x.value);
+    const weltName = baustelleName(WELT_KEYS[0] || "");
+    const zielBst = (bstOpt || []).find((x) => x.value && weltName && x.value.includes(weltName))
+      || (bstOpt || []).find((x) => x.value);
+
+    const text = `${MARKE} · Sakra-Kanal: bitte den Leistungsnachweis dieser Baustelle hochladen.`;
+    let gesendet = null;
+    if (avant.meins > 0) {
+      // REZEPTE §7.17 : on ne repose jamais ce qui est la. Le message du lot
+      // existe deja, on le relit et on joue l epingle, qui, elle, est un
+      // aller-retour propre a chaque lauf.
+      gesendet = { neu: false, grund: "le message marque de ce lot est deja au fil : il est relu, pas redepose" };
+    } else {
+      if (zielEmpf) await setzeWert(page, ".kanal-compose select.inp", zielEmpf.value, 0);
+      if (zielBst) await setzeWert(page, ".kanal-compose select.inp", zielBst.value, 1);
+      const champ = await setzeWert(page, ".kanal-compose textarea.inp", text);
+      if (!champ) {
+        return { statut: "BLOCKED", lu: { avant, empfOpt, bstOpt },
+          grund: "la zone de saisie du canal (.kanal-compose textarea.inp) n est pas rendue ou n est pas visible" };
+      }
+      await warten(300);
+      const clic = await klickSel(page, ".kanal-compose button.btn-mini");
+      if (!clic.ok) {
+        return { statut: "BLOCKED", lu: { avant, champ, empfOpt, bstOpt },
+          grund: "le bouton d envoi du canal (.kanal-compose button.btn-mini) est absent ou desactive apres la saisie" };
+      }
+      gesendet = { neu: true, clic, empfaenger: zielEmpf || null, baustelle: zielBst || null };
+    }
+
+    // LA RELECTURE : la bulle du message, telle que le fil la rend.
+    const bulle = await abwarten(page, (m) => {
+      const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+      const b = [...document.querySelectorAll(".kanal-msgs .kanal-b")].filter((x) => n(x.innerText).includes(m)).pop();
+      if (!b) return null;
+      return {
+        von: n((b.querySelector(".kanal-b-von") || {}).innerText),
+        ts: n((b.querySelector(".kanal-b-ts") || {}).innerText),
+        ziele_und_baustelle: n((b.querySelector(".fns") || {}).innerText).slice(0, 200),
+        text: n(b.innerText).slice(0, 300),
+        klasse: String(b.className),
+      };
+    }, MARKE, 25);
+    if (!bulle) {
+      const toasts = await toastsLesen(page);
+      const kollision = toasts.some((t) => KOLLISION.test(t.text));
+      return { statut: kollision ? "BLOCKED" : "FAIL", lu: { avant, gesendet, toasts },
+        grund: kollision
+          ? "collision d ecriture sur state:sakrakanal : la reprise a renonce (REZEPTE §6), ce n est pas l application qui a tort"
+          : `le message « ${MARKE} … » n est pas relu dans le fil (.kanal-msgs .kanal-b) en 25 s apres l envoi` };
+    }
+
+    // « 📌 Anpinnen » : le droit de la fiche (darfPinnen = istKanalRolle).
+    const pinKlick = await page.evaluate((m) => {
+      const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+      const b = [...document.querySelectorAll(".kanal-msgs .kanal-b")].filter((x) => n(x.innerText).includes(m)).pop();
+      const bt = b && b.querySelector(".kanal-pinbtn");
+      if (!bt) return { ok: false, grund: "aucun bouton .kanal-pinbtn sur la bulle : darfPinnen est faux pour ce profil" };
+      bt.scrollIntoView({ block: "center" });
+      const r = bt.getBoundingClientRect();
+      bt.click();
+      return { ok: true, im_bild: r.top < innerHeight && r.bottom > 0 };
+    }, MARKE);
+    let epingle = { ...pinKlick };
+    if (pinKlick.ok) {
+      const pins = await abwarten(page, (m) => {
+        const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+        const p = [...document.querySelectorAll(".kanal-pins .kanal-pin")].find((x) => n(x.innerText).includes(m));
+        return p ? { text: n(p.innerText).slice(0, 220), gesamt: document.querySelectorAll(".kanal-pins .kanal-pin").length } : null;
+      }, MARKE, 20);
+      epingle.pins = pins;
+      // LE PENDANT COTE FIL. Le Schwarzes Brett n est qu une des deux moities :
+      // la bulle elle-meme prend la classe `gepinnt` (SakraKanal.jsx l.131).
+      epingle.bulle_gepinnt = !!(await abwarten(page, (m) => {
+        const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+        const b = [...document.querySelectorAll(".kanal-msgs .kanal-b")].filter((x) => n(x.innerText).includes(m)).pop();
+        return b && /\bgepinnt\b/.test(String(b.className)) ? { klasse: String(b.className) } : null;
+      }, MARKE, 15));
+      // Et on la RETIRE : c est la seule chose que ce geste a le droit de
+      // defaire, parce qu il vient de la poser lui-meme.
+      if (pins) {
+        await page.evaluate((m) => {
+          const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+          const p = [...document.querySelectorAll(".kanal-pins .kanal-pin")].find((x) => n(x.innerText).includes(m));
+          const bt = p && p.querySelector("button.linkbtn");
+          if (bt) bt.click();
+        }, MARKE);
+        epingle.wieder_entfernt = !!(await abwarten(page, (m) => {
+          const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+          const p = [...document.querySelectorAll(".kanal-pins .kanal-pin")].find((x) => n(x.innerText).includes(m));
+          return p ? null : { weg: true };
+        }, MARKE, 15));
+      }
+    }
+
+    await schreibungenAbwarten(page, 30);
+    const zieleText = String((bulle && bulle.ziele_und_baustelle) || "");
+    const lu = { avant, gesendet, bulle, epingle, ziele_text: zieleText,
+      empfaenger_optionen: (empfOpt || []).length, baustellen_optionen: (bstOpt || []).length };
+    // (a) LE DESTINATAIRE ET LA BAUSTELLE, QUI ETAIENT COLLECTES SANS ETRE
+    //     JAMAIS TESTES. `.fns` n est rendu QUE si un destinataire (« → … ») ou
+    //     une Baustelle (« 🚧 … ») est attache (SakraKanal.jsx l.143-149). Sans
+    //     ce test, un message parti « a tous, sans Baustelle » rendait PASS
+    //     pour un fait de la fiche qui n avait pas eu lieu. On ne l exige que
+    //     du message QUE CE LAUF vient d envoyer : un message relu d un lauf
+    //     precedent porte ce que ce lauf-la lui avait mis.
+    if (gesendet && gesendet.neu) {
+      const wollte = !!(gesendet.empfaenger || gesendet.baustelle);
+      if (wollte && !/→|🚧/.test(zieleText)) {
+        return { statut: "FAIL", lu,
+          grund: `le message a ete envoye avec un destinataire et/ou une Baustelle choisis (${(gesendet.empfaenger && gesendet.empfaenger.text) || "aucun destinataire"} · ${(gesendet.baustelle && gesendet.baustelle.value) || "aucune Baustelle"}) et sa bulle ne rend aucune ligne « → … » ni « 🚧 … » : le message est parti a tous et sans rattachement, alors que la fiche promet de viser des destinataires par chips « @ » et de le rattacher a une Baustelle` };
+      }
+      if (!wollte) {
+        lu.warnung = "ni destinataire ni Baustelle n etaient offerts par la barre de composition : le fait « viser un ou plusieurs destinataires et rattacher une Baustelle » n a pas pu etre joue sur ce monde";
+      }
+    }
+    if (!epingle.ok) {
+      return { statut: "FAIL", lu,
+        grund: "le message est au fil mais aucun bouton d epingle (.kanal-pinbtn) n est rendu : la fiche promet « 📌 Anpinnen » au Teamleiter (darfPinnen = istKanalRolle, kanal.js)" };
+    }
+    if (!epingle.pins) {
+      return { statut: "FAIL", lu,
+        grund: "l epingle a ete cliquee et aucune annonce epinglee (.kanal-pins .kanal-pin) ne porte ce message en 20 s : l annonce ne remonte pas en tete du canal" };
+    }
+    if (!epingle.bulle_gepinnt) {
+      return { statut: "FAIL", lu,
+        grund: "l annonce est bien au Schwarzes Brett mais la bulle du fil ne prend pas la classe « gepinnt » en 15 s : les deux moities de l epingle ne tiennent pas ensemble (SakraKanal.jsx l.131)" };
+    }
+    // (b) LE RESIDU. Retirer l epingle etait annonce en en-tete comme acquis ;
+    //     l echec du retrait etait calcule et jamais lu. Une epingle laissee
+    //     reste au Schwarzes Brett du canal REEL.
+    if (!epingle.wieder_entfernt) {
+      return { statut: "FAIL", lu,
+        grund: "l epingle posee par ce lauf n a pas pu etre retiree en 15 s : elle RESTE au Schwarzes Brett du canal des Sakras et des BÜPs. Le geste a bien eu lieu, mais il laisse derriere lui une annonce epinglee qui n appartient pas au monde" };
+    }
+    return { statut: "PASS", lu };
+  },
+
+  // ============================================================
+  //  S60 · LN-Management › RECLAMER UN NACHWEIS (LN anfordern).
+  //
+  //  LA PRECONDITION DE LA FICHE, NOMMEE. Le bouton « 📨 LN anfordern » ne vit
+  //  QUE dans le panneau d une Baustellenbox qui attend encore son LN ET qui a
+  //  DEJA un depot (`box.needsLn && boxHatUpload(box)`, LnManagementView.jsx
+  //  l.732-745) : sans depot, le meme panneau offre « Sakra/Team anschreiben »,
+  //  qui est un autre geste. Quand aucune box de la semaine affichee ne remplit
+  //  cette condition, la recette rend BLOCKED en le disant, et le pupitre
+  //  fabrique la box.
+  //
+  //  LE PICTOGRAMME NE SUFFIT PAS A NOMMER LA COMMANDE. Le panneau SANS depot
+  //  rend, dans la meme `.rowbtns`, un bouton dont le texte commence AUSSI par
+  //  « 📨 » des qu aucun Sakra n est declare (`bz.anTeam ? \`📨 Team
+  //  anschreiben\` : \`⭐ Sakra anschreiben\``, LnManagementView.jsx l.727).
+  //  Prendre la premiere « 📨 » de l ecran, c etait jouer `sakraAnschreiben` —
+  //  un message a toute l equipe, sur des hommes reels — en croyant jouer
+  //  `lnAnfordern`. La box se reconnait donc a son VOISIN UNIQUE : seul le
+  //  panneau du depot porte « 🗄 Aus Datencenter zuordnen » (l.744). On prend
+  //  la `.rowbtns` qui porte « 🗄 », et la « 📨 » DE CELLE-LA.
+  //
+  //  LA PREUVE. `lnAnfordern` ne change pas la liste : il pose (ou relance)
+  //  une reclamation OUVERTE. Deux relectures le disent, et la seconde tranche.
+  //  (1) Le LIBELLE du bouton bascule de « LN anfordern » vers « Erneut
+  //      erinnern » des qu une reclamation ouverte existe. On ne LIT pas ces
+  //      mots (ils sont traduits) : on compare le texte AVANT et APRES le
+  //      clic, ce qui ne depend d aucune langue. Au rejeu, il ne bascule plus :
+  //      cette relecture ne peut donc jamais suffire.
+  //  (2) Le JOURNAL universel porte `ln_angefordert` (« — → offen ») ou
+  //      `ln_anfrage_erinnert` (« Mahnung n → Mahnung n+1 ») dans le domaine
+  //      `ln`. C est la seule preuve possible d une RELANCE, dont l ecran ne
+  //      montre rien de neuf — a condition de la MESURER, pas de la constater.
+  //      On COMPTE ces lignes AVANT le clic et APRES : une lecture qui aurait
+  //      ete vraie avant le geste ne prouve rien (9e forme du faux vert), et
+  //      quatorze jours de campagne en ont ecrit des dizaines. Les deux etats
+  //      se reconnaissent par la colonne « avant → apres » (`.vlf-wandel`), qui
+  //      porte des valeurs BRUTES : aucun catalogue ne les traduit.
+  //
+  //  L AIGUILLE EST NUE. Le titre de la carte vaut « 🛠 <Baustelle> »
+  //  (LnManagementView.jsx l.678) ; le journal, lui, ecrit le titre SANS
+  //  pictogramme (`details.baustelle`). Chercher « 🛠 … » dans le journal ne
+  //  trouvait jamais rien : le pictogramme tombe avant la recherche.
+  // ============================================================
+  "teamleiter-ln-anfordern": async (page, o) => {
+    /** Aller a l ecran LN et ouvrir l onglet qui rend les cartes de box. */
+    const zumLn = async () => {
+      const wo = await zumBereich(page, o, "PLANUNG", "Leistungsnachweise", "ln");
+      if (!wo.ok) return { ok: false, wo, grund: `l ecran LN-Management (vue « ln ») n est pas atteignable par le menu : ${wo.grund}` };
+      const seg = await segmentOeffnen(page, ".plan-toolbar .seg2 button", ".ln-mgmt .ln-card", { sekunden: 10 });
+      if (!seg.ok) return { ok: false, wo, seg, grund: `aucun onglet du LN-Management ne rend de carte de Baustellenbox (.ln-card) : ${seg.grund}` };
+      return { ok: true, wo, seg };
+    };
+
+    /** Les lignes du journal qui portent une reclamation ou une relance POUR
+     *  cette Baustelle. Le domaine et la recherche bornent la lecture ; le
+     *  couple « avant → apres » distingue les deux actes sans lire un mot
+     *  traduit. Rend aussi le compte reel et le plafond d affichage : un
+     *  plafond atteint interdit de conclure a une absence. */
+    const lnSpuren = async (nadel, sekunden) => {
+      const j = await verlaufLesen(page, o, { domaene: "ln", suche: nadel, sekunden });
+      if (!j.ok) return { ok: false, grund: j.grund, treffer: [], anzahl: 0 };
+      const treffer = (j.zeilen || []).filter((z) => {
+        if (!JSON.stringify(z).includes(nadel)) return false;
+        const w = String(z.wandel || "");
+        return /→\s*offen\b/.test(w) || /Mahnung\s*\d+\s*→\s*Mahnung\s*\d+/.test(w);
+      });
+      const gefiltert = String((j.zahl && j.zahl.gefiltert) || "");
+      const zahl = parseInt((gefiltert.match(/\d+/) || ["0"])[0], 10);
+      return { ok: true, treffer: treffer.slice(0, 6), anzahl: treffer.length,
+        gezeigt: (j.zeilen || []).length, gefiltert, gedeckelt: zahl > (j.zeilen || []).length };
+    };
+
+    const hin = await zumLn();
+    if (!hin.ok) return { statut: "BLOCKED", lu: { navigation: hin.wo, segment: hin.seg || null }, grund: hin.grund };
+
+    // La box qui porte le bouton de reclamation : la `.rowbtns` qui porte
+    // « 🗄 » (unique au panneau du depot), et la « 📨 » DE CETTE rangee-la.
+    const box = await abwarten(page, () => {
+      const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+      const nackt = (s) => n(s).replace(/^[^\p{L}\p{N}]+/u, "");
+      const cartes = [...document.querySelectorAll(".ln-mgmt .ln-card")];
+      for (let i = 0; i < cartes.length; i++) {
+        const rb = [...cartes[i].querySelectorAll(".ln-panel .rowbtns")].find((r) =>
+          [...r.querySelectorAll("button.btn-mini")].some((b) => n(b.innerText).startsWith("🗄")));
+        if (!rb) continue;
+        const bt = [...rb.querySelectorAll("button.btn-mini")].find((b) => n(b.innerText).startsWith("📨"));
+        if (!bt) continue;
+        const roh = n((cartes[i].querySelector(".ln-card-t") || {}).innerText);
+        return { idx: i, roh_titel: roh.slice(0, 160), titel: nackt(roh).slice(0, 160), knopf: n(bt.innerText) };
+      }
+      return null;
+    }, null, 12);
+    if (!box) {
+      const lage = await page.evaluate(() => {
+        const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+        return {
+          karten: document.querySelectorAll(".ln-mgmt .ln-card").length,
+          panels: document.querySelectorAll(".ln-mgmt .ln-panel").length,
+          mit_datencenter: [...document.querySelectorAll(".ln-mgmt .ln-panel .rowbtns button.btn-mini")]
+            .filter((b) => n(b.innerText).startsWith("🗄")).length,
+          erster_panel_text: n((document.querySelector(".ln-mgmt .ln-panel") || {}).innerText).slice(0, 220),
+        };
+      });
+      return { statut: "BLOCKED", lu: { navigation: hin.wo, segment: hin.seg, lage },
+        grund: "aucune Baustellenbox de la semaine affichee ne porte le panneau de reclamation (une .rowbtns avec « 🗄 Aus Datencenter zuordnen » ET « 📨 »). Ce panneau n existe que pour une box `needsLn` qui a DEJA un LN depose (LnManagementView.jsx l.732-745) ; les autres n offrent que « Sakra/Team anschreiben », dont le libelle commence AUSSI par « 📨 » quand aucun Sakra n est declare, et qui est un AUTRE geste. Precondition a fabriquer : une box sans LN valide mais avec un depot" };
+    }
+
+    const nadel = (box.titel || "").split("·")[0].trim();
+    if (!nadel) {
+      return { statut: "BLOCKED", lu: { box },
+        grund: "la carte de la box ne rend aucun titre lisible (.ln-card-t vide une fois le pictogramme retire) : sans nom de Baustelle, aucune trace du journal ne peut etre rattachee a ce geste" };
+    }
+
+    // (1) LE COMPTE D AVANT. Sans lui, toute ligne du domaine « ln » ecrite il
+    //     y a quatorze jours declarerait la relance posee.
+    const vorher = await lnSpuren(nadel, 8);
+
+    // Retour a l ecran LN : la lecture du journal a change de vue.
+    const zurueck = await zumLn();
+    if (!zurueck.ok) {
+      return { statut: "BLOCKED", lu: { box, journal_vorher: vorher, navigation: zurueck.wo },
+        grund: `apres la lecture du journal, l ecran LN-Management n est plus atteignable : ${zurueck.grund}` };
+    }
+
+    const clic = await page.evaluate((t) => {
+      const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+      const nackt = (s) => n(s).replace(/^[^\p{L}\p{N}]+/u, "");
+      const c = [...document.querySelectorAll(".ln-mgmt .ln-card")]
+        .find((x) => nackt((x.querySelector(".ln-card-t") || {}).innerText).startsWith(t));
+      const rb = c && [...c.querySelectorAll(".ln-panel .rowbtns")].find((r) =>
+        [...r.querySelectorAll("button.btn-mini")].some((b) => n(b.innerText).startsWith("🗄")));
+      const bt = rb && [...rb.querySelectorAll("button.btn-mini")].find((b) => n(b.innerText).startsWith("📨"));
+      if (!bt) return { ok: false };
+      bt.scrollIntoView({ block: "center" });
+      const r = bt.getBoundingClientRect();
+      const vor = n(bt.innerText);
+      bt.click();
+      return { ok: true, vorher: vor, im_bild: r.top < innerHeight && r.bottom > 0 && r.left < innerWidth && r.right > 0 };
+    }, nadel);
+    if (!clic.ok) {
+      return { statut: "FAIL", lu: { box, journal_vorher: vorher },
+        grund: `la box « ${nadel} » portait son panneau de reclamation au releve et ne le porte plus au clic : la liste s est reordonnee ou le panneau a change entre les deux` };
+    }
+
+    const nachKnopf = await abwarten(page, (t) => {
+      const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+      const nackt = (s) => n(s).replace(/^[^\p{L}\p{N}]+/u, "");
+      const c = [...document.querySelectorAll(".ln-mgmt .ln-card")]
+        .find((x) => nackt((x.querySelector(".ln-card-t") || {}).innerText).startsWith(t));
+      const rb = c && [...c.querySelectorAll(".ln-panel .rowbtns")].find((r) =>
+        [...r.querySelectorAll("button.btn-mini")].some((b) => n(b.innerText).startsWith("🗄")));
+      const bt = rb && [...rb.querySelectorAll("button.btn-mini")].find((b) => n(b.innerText).startsWith("📨"));
+      return bt ? { text: n(bt.innerText) } : null;
+    }, nadel, 20);
+    const toasts = await toastsLesen(page);
+    await schreibungenAbwarten(page, 45);
+
+    // (2) LE COMPTE D APRES.
+    const nachher = await lnSpuren(nadel, 25);
+
+    const gewachsen = vorher.ok && nachher.ok && nachher.anzahl > vorher.anzahl;
+    const lu = {
+      box, nadel, knopf_vorher: clic.vorher, knopf_nachher: nachKnopf && nachKnopf.text,
+      knopf_gewechselt: !!(nachKnopf && nachKnopf.text !== clic.vorher),
+      toasts,
+      journal_vorher: { anzahl: vorher.anzahl, gefiltert: vorher.gefiltert, gedeckelt: vorher.gedeckelt, ok: vorher.ok },
+      journal_nachher: { anzahl: nachher.anzahl, gefiltert: nachher.gefiltert, gedeckelt: nachher.gedeckelt, ok: nachher.ok, zeilen: nachher.treffer },
+      journal_gewachsen: gewachsen,
+    };
+    if (!nachKnopf) {
+      return { statut: "FAIL", lu, grund: "apres le clic, la box ne rend plus son panneau de reclamation (« 🗄 » + « 📨 ») en 20 s : le panneau a disparu au lieu de rendre « Erneut erinnern »" };
+    }
+    if (gewachsen) return { statut: "PASS", lu };
+    if (toasts.some((t) => KOLLISION.test(t.text))) {
+      return { statut: "BLOCKED", lu, grund: "collision d ecriture sur la liste des reclamations : la reprise a renonce (REZEPTE §6)" };
+    }
+    if (!vorher.ok || !nachher.ok) {
+      return { statut: "BLOCKED", lu,
+        grund: `l ecran Verlauf n a pas pu etre lu de part et d autre du geste (${vorher.grund || nachher.grund}) : sans ces deux comptes, la relance ne se prouve pas, et le libelle du bouton ne le peut pas non plus au rejeu` };
+    }
+    if (vorher.gedeckelt || nachher.gedeckelt) {
+      return { statut: "BLOCKED", lu,
+        grund: `le journal filtre rend plus de lignes que l ecran n en affiche (plafond de 150, VerlaufView.jsx l.252) : le compte des traces de « ${nadel} » n est pas fiable, aucun verdict ne se prend sur une liste tronquee` };
+    }
+    return { statut: "FAIL", lu,
+      grund: `le clic a ete pose et le journal du domaine « ln » ne gagne AUCUNE ligne « → offen » ni « Mahnung n → Mahnung n+1 » pour « ${nadel} » (${vorher.anzahl} avant, ${nachher.anzahl} apres) : la reclamation n a pas ete enregistree${lu.knopf_gewechselt ? "" : ", et le libelle du bouton n a pas bascule non plus"}` };
+  },
+
+  // ============================================================
+  //  S60 · ANTRÄGE › DECIDER.
+  //
+  //  Le droit : darfEntscheiden = ["chefin","teamleiter","master"] (App.jsx),
+  //  la Krankmeldung s ouvrant en plus a l Einsatzleitung. L ecran rend une
+  //  liste par etat ; une demande ENCORE OUVERTE porte `.antrag-btns button.ok`
+  //  et `.no`, une demande TRANCHEE porte `.stpill` (classe `g` pour genehmigt,
+  //  `r` sinon). C est la CLASSE qui dit l etat, jamais le libelle d un bouton
+  //  qui PROPOSE l action (2e forme du faux vert).
+  //
+  //  CE QUE CETTE RECETTE FAIT, ET CE QU ELLE NE FAIT PLUS. Elle DECIDE une
+  //  demande trouvee OUVERTE — c est la fonction de la fiche, et une demande
+  //  ouverte n attend rien d autre. Elle ne ROUVRE plus rien : jusqu au 17.09
+  //  elle rouvrait une demande deja tranchee (« → offen ») quand aucune n etait
+  //  ouverte, puis la re-decidait. Le commentaire d alors jurait que « le monde
+  //  revient a son etat » ; le code ne reposait jamais l etat d origine, et
+  //  aucun chemin de sortie ne le pouvait. Sans demande ouverte, le verdict est
+  //  BLOCKED et nomme la precondition.
+  //
+  //  Entre deux demandes ouvertes, elle prefere celle qui n est pas un Urlaub
+  //  (🏖) : accorder un Urlaub decompte le solde de conges d un homme reel. Ce
+  //  decompte est l effet MEME de la fonction, pas un degat collateral — mais
+  //  quand le choix existe, on ne le declenche pas pour rien.
+  // ============================================================
+  "teamleiter-antrag-urlaub": async (page, o) => {
+    const wo = await zumBereich(page, o, "KOMMUNIKATION", "Anträge", "antr");
+    if (!wo.ok) {
+      return { statut: "BLOCKED", lu: { navigation: wo },
+        grund: `l ecran Anträge (vue « antr ») n est pas atteignable par le menu : ${wo.grund}` };
+    }
+    const da = await abwarten(page, () => (document.querySelector(".antrag-row") || document.querySelector(".sec") ? { da: true } : null), null, 20);
+    if (!da) return { statut: "BLOCKED", lu: { navigation: wo }, grund: "l ecran Anträge est atteint mais ne rend aucune section en 20 s" };
+
+    /** L etat de chaque ligne, lu par ses CLASSES. */
+    const zeilenLesen = () => page.evaluate(() => {
+      const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+      return [...document.querySelectorAll(".antrag-row")].map((r, i) => {
+        const pill = r.querySelector(".stpill");
+        return {
+          i,
+          ic: n((r.querySelector(".antrag-ic") || {}).innerText),
+          titel: n((r.querySelector(".antrag-t") || {}).innerText).slice(0, 120),
+          meta: n((r.querySelector(".antrag-m") || {}).innerText).slice(0, 120),
+          offen: !!r.querySelector(".antrag-btns button.ok"),
+          ok_zu: !!(r.querySelector(".antrag-btns button.ok") || {}).disabled,
+          anhang: !!r.querySelector(".antrag-body button.linkbtn"),
+          pille: pill ? n(pill.innerText).slice(0, 40) : null,
+          pille_klasse: pill ? String(pill.className) : null,
+          wieder_offen: !!r.querySelector(".antrag-btns .linkbtn"),
+        };
+      });
+    });
+
+    const avant = await zeilenLesen();
+    const wahl = { wiedergeoeffnet: false, hinweis: "ce lot ne rouvre jamais une demande tranchee" };
+    let ziel = avant.find((z) => z.offen && !z.ok_zu && z.ic !== "🏖")
+      || avant.find((z) => z.offen && !z.ok_zu);
+
+    // (a) Une piece jointe ferme les boutons tant qu elle n a pas ete ouverte
+    //     (« 📎 zuerst öffnen »). On l ouvre : c est le geste que la fiche
+    //     suppose, et il rend les boutons a la decision.
+    if (!ziel) {
+      const verriegelt = avant.find((z) => z.offen && z.ok_zu && z.anhang);
+      if (verriegelt) {
+        await klickSel(page, ".antrag-row .antrag-body button.linkbtn", { nth: 0 });
+        await warten(1500);
+        const neu = await zeilenLesen();
+        ziel = neu.find((z) => z.offen && !z.ok_zu);
+        wahl.anhang_geoeffnet = !!ziel;
+      }
+    }
+
+    // (b) RIEN D OUVERT : LA RECETTE S ARRETE, ELLE NE ROUVRE RIEN.
+    //
+    //     Ce lot rouvrait ici une demande DEJA TRANCHEE par « → offen » puis la
+    //     re-decidait en « genehmigt ». C etait ecraser un objet TROUVE dans le
+    //     monde : « → offen » appelle setStatus(id,"eingereicht") (App.jsx
+    //     l.8572) ; sur un Urlaub genehmigt, ce pas passe par
+    //     `urlaubStornieren` (l.8371-8378) et recredite des jours au compte du
+    //     Mitarbeiter, que la re-approbation redecompte ensuite ; sur une
+    //     demande ABGELEHNT, le refus d un decideur reel devenait un accord
+    //     reel, l homme recevait la cloche, et la garde de la fiche (« refuse
+    //     une seconde decision sur une demande deja tranchee — la premiere fait
+    //     foi ») etait contournee par la porte de reouverture. Rien ne reposait
+    //     l etat d origine, et aucun chemin de sortie — surtout pas un FAIL —
+    //     ne pouvait le reposer.
+    //
+    //     Une precondition qui ne se fabrique pas sans toucher au monde se
+    //     NOMME : un Antrag en attente se depose par le compte du Mitarbeiter,
+    //     pas par celui qui decide.
+    if (!ziel) {
+      return { statut: "BLOCKED", lu: { zeilen: avant.slice(0, 12) },
+        grund: "aucune demande OUVERTE a l ecran Anträge (.antrag-btns button.ok actif). La recette ne rouvre plus une demande deja tranchee : « → offen » defait la decision d un decideur reel et, sur un Urlaub genehmigt, recredite puis redecompte des jours de conges. Precondition a fabriquer hors de cette recette : un Antrag depose par un compte Mitarbeiter et laisse en attente" };
+    }
+
+    // LE GESTE : Genehmigen / Bestätigen sur la ligne choisie.
+    const geklickt = await page.evaluate((i) => {
+      const r = [...document.querySelectorAll(".antrag-row")][i];
+      const b = r && r.querySelector(".antrag-btns button.ok");
+      if (!b || b.disabled) return { ok: false, grund: b ? `bouton ferme : ${b.getAttribute("title") || "sans motif"}` : "aucun bouton .ok sur la ligne" };
+      b.scrollIntoView({ block: "center" });
+      const rc = b.getBoundingClientRect();
+      b.click();
+      return { ok: true, im_bild: rc.top < innerHeight && rc.bottom > 0 };
+    }, ziel.i);
+    if (!geklickt.ok) return { statut: "BLOCKED", lu: { ziel, wahl }, grund: `la decision n est pas offerte sur cette ligne : ${geklickt.grund}` };
+
+    // Une ligne OUVERTE decide sans boite de confirmation (App.jsx l.8532 :
+    // `onClick={()=>setStatus(a.id,"genehmigt")}`, sans `frage`). On regarde
+    // quand meme s il en paraissait une — un geste arrete sur une question ne
+    // rend ni erreur ni compte (10e forme du faux vert) — sans en exiger une.
+    const boite = await frageBestaetigen(page, `${MARKE} · Entscheidung des Teamleiters`, 4);
+
+    // LA RELECTURE : la ligne doit avoir quitte la file des ouvertes et porter
+    // une pastille verte (.stpill.g). La pastille, jamais le bouton.
+    //
+    // DEUX DEMANDES DU MEME HOMME ET DU MEME TYPE PORTENT LE MEME TITRE
+    // (« <nom> · Urlaub / Abwesenheit ») : la cle de relecture prend donc AUSSI
+    // la ligne de meta, qui porte la date de depot et la periode. Sans elle, on
+    // relirait la pastille verte d une AUTRE demande, deja tranchee la veille
+    // (REZEPTE §7.13 : « déjà traitée » se prouve en comptant).
+    const apres = await abwarten(page, (k) => {
+      const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+      const r = [...document.querySelectorAll(".antrag-row")].find((x) => {
+        const t = n((x.querySelector(".antrag-t") || {}).innerText).slice(0, 120);
+        const m = n((x.querySelector(".antrag-m") || {}).innerText).slice(0, 120);
+        return t === k.t && m === k.m;
+      });
+      if (!r) return null;
+      const pill = r.querySelector(".stpill");
+      if (!pill) return null;
+      return { pille: n(pill.innerText).slice(0, 40), klasse: String(pill.className), noch_offen: !!r.querySelector(".antrag-btns button.ok") };
+    }, { t: ziel.titel, m: ziel.meta }, 30);
+    const toasts = await toastsLesen(page);
+    await schreibungenAbwarten(page, 45);
+
+    const lu = { ziel, wahl, boite: boite.boite, boite_valide: boite.valide, apres, toasts };
+    if (!apres) {
+      const kollision = toasts.some((t) => KOLLISION.test(t.text));
+      return { statut: kollision ? "BLOCKED" : "FAIL", lu,
+        grund: kollision
+          ? "collision d ecriture sur state:antraege : la reprise a renonce (REZEPTE §6)"
+          : "la demande decidee ne porte aucune pastille d etat (.stpill) en 30 s : elle est restee dans la file des ouvertes" };
+    }
+    if (!/\bg\b/.test(apres.klasse)) {
+      return { statut: "FAIL", lu,
+        grund: `la demande porte la pastille « ${apres.pille} » de classe « ${apres.klasse} » : la decision n a pas ete enregistree en « genehmigt » (classe attendue « stpill g »)` };
+    }
+    return { statut: "PASS", lu };
+  },
+
+  // ============================================================
+  //  S61 · PROJEKTE › NACHTRAG ERFASSEN & EINREICHEN (sans decider).
+  //
+  //  Le domaine `nachtrag` (roles.js l.715) porte le Teamleiter : il SOUMET.
+  //  Le domaine `nachtrag_entscheiden` (l.716) ne le porte pas : les boutons
+  //  « genehmigt » / « abgelehnt » sont filtres hors de son ecran. La recette
+  //  joue donc le chemin complet qui lui appartient, erfasst → pruefung →
+  //  eingereicht, et RELIT en prime que les deux pas de decision restent
+  //  absents. Ce second fait est la moitie de la fiche.
+  //
+  //  IDEMPOTENCE : le Nachtrag porte un Betreff STABLE. Un rejeu retrouve le
+  //  sien et le pousse jusqu a « eingereicht » sans en creer un second — et,
+  //  s il l y trouve deja, il s ARRETE la. Le nombre de pas « → » offerts est
+  //  ce qui dit l etat : UN seul a « eingereicht » (les deux decisions sont
+  //  filtrees hors de cet ecran pour ce profil), DEUX a « pruefung ». C est
+  //  aussi la relecture du second fait de la fiche : le Teamleiter SOUMET et
+  //  ne decide pas.
+  // ============================================================
+  "teamleiter-nachtrag-einreichen": async (page, o) => {
+    const wo = await zumBereich(page, o, "PROJEKTMANAGEMENT", "Projekte & Nachträge", "projekte");
+    if (!wo.ok) {
+      return { statut: "BLOCKED", lu: { navigation: wo },
+        grund: `l ecran Projekte (vue « projekte ») n est pas atteignable par le menu : ${wo.grund}` };
+    }
+    const liste = await abwarten(page, () => {
+      const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+      const sec = [...document.querySelectorAll("section.sec")].find((s) => n((s.querySelector(".sec-n") || {}).innerText) === "📁");
+      if (!sec) return null;
+      return {
+        kopf: n((sec.querySelector(".sec-t") || {}).innerText).slice(0, 120),
+        projekte: [...sec.querySelectorAll(".kf-item.klickbar")].map((k) => n((k.querySelector(".kf-item-t") || {}).innerText).slice(0, 100)),
+        neu_knopf: !!sec.querySelector(".sec-act button.btn-ghost"),
+      };
+    }, null, 20);
+    if (!liste) {
+      return { statut: "BLOCKED", lu: { navigation: wo },
+        grund: "l ecran Projekte est atteint mais la section « 📁 PROJEKTE & NACHTRÄGE » ne se rend pas en 20 s" };
+    }
+    if (!liste.neu_knopf && !liste.projekte.length) {
+      return { statut: "BLOCKED", lu: { liste },
+        grund: "aucun projet a l ecran ET aucun bouton « ➕ Neues Projekt » : le domaine d ecriture `nachtrag` n est pas accorde a ce profil (roles.js l.715), la fiche promet pourtant qu il SOUMET" };
+    }
+
+    const angelegt = { neu: false };
+    if (!liste.projekte.length) {
+      // La precondition se fabrique a l ecran : le meme domaine d ecriture
+      // ouvre la creation d une Maßnahme.
+      await klickSel(page, "section.sec .sec-act button.btn-ghost", { nth: 0 });
+      await warten(800);
+      await setzeWert(page, ".fgrid input.inp", `${MARKE} Maßnahme`, 0);
+      await setzeWert(page, ".fgrid input.inp", "DB InfraGO", 1);
+      const anlegen = await klickSel(page, ".fgrid .fakt button.btn-dark");
+      if (!anlegen.ok) {
+        return { statut: "BLOCKED", lu: { liste },
+          grund: "le formulaire de creation de projet est ouvert mais son bouton d enregistrement (.fgrid .fakt button.btn-dark) est absent ou desactive" };
+      }
+      angelegt.neu = true;
+      await warten(2500);
+    } else {
+      const ouvre = await klickSel(page, "section.sec .kf-item.klickbar", { nth: 0 });
+      if (!ouvre.ok) {
+        return { statut: "BLOCKED", lu: { liste },
+          grund: "la premiere carte de projet (.kf-item.klickbar) n a pas pu etre ouverte" };
+      }
+      await warten(1800);
+    }
+
+    // ------------------------------------------------------------
+    //  TOUT CE QUI SUIT EST BORNE A LA SECTION « ⚖ NACHTRÄGE » DE LA FICHE.
+    //
+    //  La fiche d un projet porte QUATRE `.fgrid` (« Baustelle von Hand
+    //  zuordnen », « Anforderungen der Maßnahme », « Material (Soll) », la
+    //  Begründung d un candidat) et trois boutons « ➕ », dont un — « ➕
+    //  zuordnen » — ECRIT dans le projet des qu il est clique. Viser
+    //  « .fgrid input.inp » par un rang, c etait ecrire au hasard dans l un
+    //  des quatre. On passe donc par le PICTOGRAMME de la section, « ⚖ », qu
+    //  aucune langue ne traduit, et rien de ce lot ne sort de cette section.
+    // ------------------------------------------------------------
+    const fiche = await abwarten(page, () => {
+      const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+      const zurueck = [...document.querySelectorAll("button.btn-ghost.sm")].some((b) => n(b.innerText).startsWith("←"));
+      if (!zurueck) return null;
+      const sec = [...document.querySelectorAll("section.sec")].find((s) => n((s.querySelector(".sec-n") || {}).innerText) === "⚖");
+      if (!sec) return null;
+      const frei = [...sec.querySelectorAll(".sec-b > .no-print button.btn-ghost.sm")].find((b) => n(b.innerText).startsWith("➕"));
+      return {
+        offen: true,
+        kopf: n((sec.querySelector(".sec-t") || {}).innerText).slice(0, 120),
+        uebersicht: n((sec.querySelector(".sec-act") || {}).innerText).slice(0, 160),
+        frei_knopf: !!frei,
+        nachtraege: sec.querySelectorAll(".kf-liste .kf-item").length,
+      };
+    }, null, 25);
+    if (!fiche) {
+      return { statut: "FAIL", lu: { liste, angelegt },
+        grund: "la fiche du projet ne rend pas sa section « ⚖ NACHTRÄGE » en 25 s (ou le retour « ← Alle Projekte » manque) : la fiche ne s est pas ouverte" };
+    }
+
+    const betreff = `${MARKE} Nachtrag`;
+    /** La ligne de MON Nachtrag, dans la section « ⚖ » et nulle part ailleurs. */
+    const meinZeile = () => page.evaluate((b) => {
+      const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+      const sec = [...document.querySelectorAll("section.sec")].find((s) => n((s.querySelector(".sec-n") || {}).innerText) === "⚖");
+      if (!sec) return null;
+      const it = [...sec.querySelectorAll(".kf-liste .kf-item")].find((x) => n(x.innerText).includes(b));
+      if (!it) return null;
+      const chips = [...it.querySelectorAll(".kf-item-h .kf-chip")].map((c) => ({ text: n(c.innerText), klasse: String(c.className) }));
+      return {
+        nr: chips[0] ? chips[0].text : null,
+        status_text: chips[1] ? chips[1].text : null,
+        status_klasse: chips[1] ? chips[1].klasse : null,
+        titel: n((it.querySelector(".kf-item-t") || {}).innerText).slice(0, 120),
+        kopfzeile: n((it.querySelector(".kf-item-h") || {}).innerText).slice(0, 220),
+        schritte: [...it.querySelectorAll(".kf-lt-akt button.btn-ghost")].map((x) => n(x.innerText)).filter((t) => t.startsWith("→")),
+        karte_klasse: String(it.className),
+      };
+    }, betreff);
+
+    const BETRAG = 1234.56;
+    let erfasst = { neu: false };
+    let zeile = await meinZeile();
+    if (!zeile) {
+      if (!fiche.frei_knopf) {
+        return { statut: "BLOCKED", lu: { liste, fiche },
+          grund: "la section « ⚖ NACHTRÄGE » ne rend pas « ➕ Nachtrag frei erfassen » : le domaine d ecriture `nachtrag` n est pas accorde a ce profil (ProjekteBereich.jsx l.942, `darfSchreiben`), alors que la fiche promet qu il SOUMET" };
+      }
+      // Le bouton « ➕ » de CETTE section, jamais un autre : « ➕ zuordnen »,
+      // deux sections plus haut, ecrirait dans le projet.
+      const auf = await page.evaluate(() => {
+        const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+        const sec = [...document.querySelectorAll("section.sec")].find((s) => n((s.querySelector(".sec-n") || {}).innerText) === "⚖");
+        const b = sec && [...sec.querySelectorAll(".sec-b > .no-print button.btn-ghost.sm")].find((x) => n(x.innerText).startsWith("➕"));
+        if (!b) return false;
+        b.scrollIntoView({ block: "center" }); b.click(); return true;
+      });
+      if (!auf) {
+        return { statut: "BLOCKED", lu: { liste, fiche },
+          grund: "le bouton « ➕ » de la section « ⚖ » etait la au releve et n a plus ete trouve au clic" };
+      }
+      // Le formulaire libre se reconnait a son champ de montant au centime
+      // (`step="0.01"`), le seul du projet : les grilles de Soll travaillent au
+      // demi (`step="0.5"`).
+      const formular = await abwarten(page, () => {
+        const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+        const sec = [...document.querySelectorAll("section.sec")].find((s) => n((s.querySelector(".sec-n") || {}).innerText) === "⚖");
+        const g = sec && [...sec.querySelectorAll(".fgrid")].find((x) => x.querySelector('input.w-betrag[step="0.01"]'));
+        return g ? { felder: g.querySelectorAll("input.inp").length } : null;
+      }, null, 10);
+      if (!formular) {
+        return { statut: "FAIL", lu: { liste, fiche },
+          grund: "le bouton « ➕ Nachtrag frei erfassen » a ete clique et le formulaire libre (une .fgrid portant input.w-betrag[step=\"0.01\"]) ne se monte pas en 10 s" };
+      }
+      const gefuellt = await page.evaluate(({ b, m, be, gr }) => {
+        const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+        const sec = [...document.querySelectorAll("section.sec")].find((s) => n((s.querySelector(".sec-n") || {}).innerText) === "⚖");
+        const g = sec && [...sec.querySelectorAll(".fgrid")].find((x) => x.querySelector('input.w-betrag[step="0.01"]'));
+        if (!g) return null;
+        const pose = (el, v) => {
+          if (!el) return false;
+          const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set;
+          el.scrollIntoView({ block: "center" });
+          el.focus(); setter.call(el, String(v));
+          el.dispatchEvent(new Event("input", { bubbles: true }));
+          el.dispatchEvent(new Event("change", { bubbles: true }));
+          return true;
+        };
+        const f2 = [...g.querySelectorAll("label.f2 input.inp")];
+        return {
+          betreff: pose(f2[0], b),
+          menge: pose(g.querySelector("input.w-menge"), m),
+          betrag: pose(g.querySelector('input.w-betrag[step="0.01"]'), be),
+          begruendung: pose(f2[1], gr),
+        };
+      }, { b: betreff, m: "1", be: String(BETRAG), gr: `${MARKE} · Mehrleistung ausserhalb des Auftrags` });
+      if (!gefuellt || !gefuellt.betreff || !gefuellt.betrag) {
+        return { statut: "FAIL", lu: { liste, fiche, gefuellt },
+          grund: "le formulaire libre du Nachtrag est monte mais ses champs « Betreff » et/ou « Betrag € » ne se laissent pas remplir" };
+      }
+      await warten(400);
+      const erf = await page.evaluate(() => {
+        const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+        const sec = [...document.querySelectorAll("section.sec")].find((s) => n((s.querySelector(".sec-n") || {}).innerText) === "⚖");
+        const g = sec && [...sec.querySelectorAll(".fgrid")].find((x) => x.querySelector('input.w-betrag[step="0.01"]'));
+        const b = g && g.querySelector(".fakt button.btn-dark");
+        if (!b || b.disabled) return { ok: false, grund: b ? "bouton ferme" : "bouton absent" };
+        b.scrollIntoView({ block: "center" });
+        const r = b.getBoundingClientRect();
+        b.click();
+        return { ok: true, im_bild: r.top < innerHeight && r.bottom > 0 };
+      });
+      if (!erf.ok) {
+        return { statut: "BLOCKED", lu: { liste, fiche, gefuellt },
+          grund: `le bouton « ⚖ Erfassen » du formulaire libre est inutilisable : ${erf.grund}` };
+      }
+      erfasst = { neu: true, clic: erf, gefuellt };
+      zeile = await abwarten(page, (b) => {
+        const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+        const sec = [...document.querySelectorAll("section.sec")].find((s) => n((s.querySelector(".sec-n") || {}).innerText) === "⚖");
+        const it = sec && [...sec.querySelectorAll(".kf-liste .kf-item")].find((x) => n(x.innerText).includes(b));
+        return it ? { text: n(it.innerText).slice(0, 300) } : null;
+      }, betreff, 30);
+      if (!zeile) {
+        const toasts = await toastsLesen(page);
+        return { statut: "FAIL", lu: { liste, fiche, erfasst, toasts },
+          grund: `le Nachtrag « ${betreff} » n apparait pas dans la liste de la section « ⚖ » en 30 s apres « Erfassen »` };
+      }
+      zeile = await meinZeile();
+    }
+
+    // LE CHEMIN QUI LUI APPARTIENT : erfasst → pruefung → eingereicht. Les
+    // boutons de pas portent tous « → » et sont deja FILTRES par l ecran
+    // (`naechste.filter(darfEntscheiden || …)`) : on prend celui qui est offert,
+    // deux fois au plus. Les pas de DECISION n existent pas pour ce profil ; si
+    // une boite « Bist du sicher ? » paraissait ici, ce serait la preuve qu il
+    // en a recu un, et on la refermerait sans confirmer.
+    //
+    //  ET ON S ARRETE A « eingereicht », SANS LIRE UN MOT. Le nombre de pas
+    //  offerts distingue les deux etats oranges : a « pruefung » la ligne rend
+    //  DEUX « → » (NACHTRAG_UEBERGANG.pruefung = ["eingereicht","erfasst"]), a
+    //  « eingereicht » un SEUL (["genehmigt","abgelehnt","pruefung"], dont les
+    //  deux decisions sont filtrees hors de l ecran de ce profil —
+    //  `nachtrag_entscheiden` ne porte pas le Teamleiter, roles.js l.723).
+    //  Sans cette borne, la boucle trouvait son propre Nachtrag deja
+    //  « eingereicht » au rejeu, cliquait le premier « → » offert, qui est
+    //  « → zur Prüfung geben », et FAISAIT REGRESSER son propre objet.
+    const amZiel = (z) => /\borange\b/.test(String((z && z.status_klasse) || "")) && ((z && z.schritte) || []).length === 1;
+    const schritte = [];
+    for (let pas = 0; pas < 3; pas++) {
+      const z = await meinZeile();
+      if (!z) break;
+      schritte.push({ pas, status_text: z.status_text, status_klasse: z.status_klasse, angeboten: z.schritte, am_ziel: amZiel(z) });
+      if (amZiel(z)) break;
+      if (!(z.schritte || []).length || pas >= 2) break;
+      const clic = await page.evaluate((b) => {
+        const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+        const sec = [...document.querySelectorAll("section.sec")].find((s) => n((s.querySelector(".sec-n") || {}).innerText) === "⚖");
+        const it = sec && [...sec.querySelectorAll(".kf-liste .kf-item")].find((x) => n(x.innerText).includes(b));
+        const bt = it && [...it.querySelectorAll(".kf-lt-akt button.btn-ghost")].find((x) => n(x.innerText).startsWith("→"));
+        if (!bt) return { ok: false };
+        bt.scrollIntoView({ block: "center" });
+        const r = bt.getBoundingClientRect();
+        const text = n(bt.innerText);
+        bt.click();
+        return { ok: true, text, im_bild: r.top < innerHeight && r.bottom > 0 };
+      }, betreff);
+      if (!clic.ok) break;
+      schritte[schritte.length - 1].geklickt = clic;
+      const boite = await page.evaluate(() => !!document.querySelector(".modal-bg .modal.frage-box"));
+      if (boite) {
+        schritte[schritte.length - 1].unerwartete_frage = true;
+        await klickSel(page, ".modal-bg .m-actions button", { nth: 0 });
+        await warten(600);
+        break;
+      }
+      await warten(2200);
+    }
+
+    await schreibungenAbwarten(page, 45);
+    const schluss = await meinZeile();
+    const toasts = await toastsLesen(page);
+    // Le montant se relit dans la ligne, au format de la maison : « 1234,56 € »
+    // avec un blanc qui peut etre insecable (5e forme du faux vert).
+    const betragStimmt = !!(schluss && hatBetrag(schluss.kopfzeile, BETRAG));
+    const lu = { liste, angelegt, erfasst, schritte, schluss, betrag_erwartet: BETRAG, betrag_gelesen: betragStimmt, toasts };
+
+    if (!schluss) {
+      return { statut: "FAIL", lu, grund: `le Nachtrag « ${betreff} » a disparu de la section « ⚖ » apres les pas de statut` };
+    }
+    // La pastille de statut porte la couleur du cycle : `grau` = erfasst,
+    // `orange` = pruefung ET eingereicht (STATUS_CHIP, ProjekteBereich.jsx
+    // l.41). On exige donc d avoir QUITTE le gris.
+    if (/\bgrau\b/.test(String(schluss.status_klasse || ""))) {
+      return { statut: "FAIL", lu,
+        grund: `le Nachtrag est reste au statut d entree (pastille de classe « ${schluss.status_klasse} », STATUS_CHIP.erfasst = grau) : les pas « zur Prüfung geben » puis « einreichen » n ont pas ete enregistres` };
+    }
+    if (!/\borange\b/.test(String(schluss.status_klasse || ""))) {
+      return { statut: "FAIL", lu,
+        grund: `la pastille du Nachtrag porte la classe « ${schluss.status_klasse} » : ni « pruefung » ni « eingereicht » (orange) ne sont atteints, et un Teamleiter ne peut atteindre aucun autre statut` };
+    }
+    // LA PASTILLE ORANGE NE SUFFIT PAS : elle couvre « pruefung » ET
+    // « eingereicht » (STATUS_CHIP, ProjekteBereich.jsx l.41). Le fait de la
+    // fiche est l ENVOI (cloche « Nachtrag eingereicht » a la GF, repository.js
+    // l.196-200) ; un Nachtrag reste en « pruefung » rendait exactement le meme
+    // vert. Le nombre de pas offerts tranche, sans lire un libelle traduit.
+    if (!amZiel(schluss)) {
+      return { statut: "FAIL", lu,
+        grund: `le Nachtrag porte bien la pastille orange mais sa ligne rend ${(schluss.schritte || []).length} pas « → » au lieu d un seul : il est reste au statut « Prüfung » (deux pas offerts, einreichen et zurück zu erfasst) et n a donc PAS ete eingereicht — aucune cloche n est partie a la Geschäftsführung. Pas offerts : ${(schluss.schritte || []).join(" | ") || "aucun"}` };
+    }
+    if (erfasst.neu && !betragStimmt) {
+      return { statut: "FAIL", lu,
+        grund: `le Nachtrag est bien au circuit mais son montant ne se relit pas : « ${BETRAG.toFixed(2).replace(".", ",")} € » attendu, ligne lue « ${schluss.kopfzeile} »` };
+    }
+    return { statut: "PASS", lu };
+  },
+
+  // ============================================================
+  //  S61 · ENTSCHEIDUNGEN UMSETZEN — un droit sans ecran atteignable.
+  //
+  //  La fiche le dit sans detour : « Aujourd hui, l app ne permet pas au
+  //  Teamleiter d exercer ce droit ». La commande `entscheidungUmsetzen` n est
+  //  rendue que par WirtschaftCockpit, monte dans StatistikBereich, route sous
+  //  ["statzuord","rentab","statkosten","defizit"] (App.jsx l.2683) ; aucune de
+  //  ces quatre vues n est dans DISPO_ALLOW.teamleiter (roles.js l.175).
+  //
+  //  UN ECRAN INTROUVABLE SE PROUVE. On releve les `data-view` que la barre
+  //  laterale offre REELLEMENT a ce compte, groupe par groupe deplie, et on
+  //  rend BLOCKED en nommant les quatre vues manquantes. Si l une d elles
+  //  apparaissait un jour, ce releve le dirait, et le verdict changerait de
+  //  lui-meme.
+  // ============================================================
+  "teamleiter-entscheidung-umsetzen": async (page, o) => {
+    const wo = await zumBereich(page, o, "KOORDINATION", "Koordination", "koord");
+    const views = await menueViews(page);
+    const gesucht = ["statzuord", "rentab", "statkosten", "defizit"];
+    const da = gesucht.filter((v) => views.includes(v));
+    const lu = {
+      navigation: wo,
+      menue_views: views,
+      gesuchte_views: gesucht,
+      gefundene_views: da,
+      kommando: "entscheidungUmsetzen (lib/befehle.metier.js l.312) → entscheidungRepository.statusSetzen",
+      gerendert_von: "src/modules/statistik/components/WirtschaftCockpit.jsx, monte dans StatistikBereich",
+    };
+    if (!views.length) {
+      return { statut: "BLOCKED", lu,
+        grund: "aucune entree de menu lisible (.side-grp-items button[data-view]) : la barre laterale n est pas rendue, le releve ne prouve rien" };
+    }
+    if (!da.length) {
+      return { statut: "BLOCKED", lu,
+        grund: `le menu de ce compte offre ${views.length} vues et AUCUNE des quatre qui montent le Kostenmodell (statzuord, rentab, statkosten, defizit) : le domaine d ecriture « entscheidung » est accorde au Teamleiter (roles.js l.848) et sa fiche de profil le lui promet, mais aucune vue de son menu ne mene a l ecran ou la commande entscheidungUmsetzen est appelee. Defaut de conception nomme par la fiche elle-meme, non corrige a ce jour` };
+    }
+    // Le menu a change : la vue existe, le geste devient jouable, et ce lot ne
+    // le couvre pas encore. On le dit au lieu de fabriquer un vert.
+    return { statut: "BLOCKED", lu,
+      grund: `le menu de ce compte porte desormais ${da.join(", ")} : la vue qui rend « Entscheidungen umsetzen » est atteignable, le defaut que la fiche decrit est corrige, et cette recette doit etre reecrite pour jouer la commande au lieu de constater son absence` };
+  },
+
+  // ============================================================
+  //  S61 · STAMMDATEN › SCHREIBRECHTE.
+  //
+  //  Le droit : DARF_RECHTE_AENDERN = ["master","chefin","teamleiter"]
+  //  (roles.js l.885). L ecran rend les domaines de SCHREIB_BEREICHE, chacun
+  //  avec une case par profil ; `unentziehbar(bereich)` ferme les cases des
+  //  trois profils qui reglent la matrice la ou le standard les porte, et la
+  //  colonne de droite porte « Standard » UNIQUEMENT quand une surcharge
+  //  existe (`eigen`).
+  //
+  //  LE GESTE SE DEFAIT LUI-MEME. On choisit une ligne SANS surcharge (pas de
+  //  lien « Standard » en troisieme colonne), on coche un profil qui n y est
+  //  pas, on RELIT (case cochee, lien « Standard » apparu), puis on clique
+  //  « Standard » : la surcharge disparait, la case revient a son etat, le
+  //  lien s efface. Les deux portes de la fiche (`rechtUmschalten` et
+  //  `rechteStandard`) ont ete franchies, et la matrice ressort intacte.
+  //
+  //  On relit en prime la fermeture des cases `unentziehbar` : la fiche promet
+  //  que le Teamleiter ne peut jamais s exclure lui-meme d un domaine qu il
+  //  tient de droit.
+  // ============================================================
+  "teamleiter-schreibrechte": async (page, o) => {
+    const wo = await zumBereich(page, o, "VERWALTUNG", "Stammdaten", "stamm");
+    if (!wo.ok) {
+      return { statut: "BLOCKED", lu: { navigation: wo },
+        grund: `l ecran Stammdaten (vue « stamm ») n est pas atteignable par le menu : ${wo.grund}. Le droit DARF_RECHTE_AENDERN porte pourtant le Teamleiter (roles.js l.885)` };
+    }
+    // La section se reconnait a son pictogramme « 🔑 », qu aucune langue ne
+    // traduit ; son titre, lui, passe par tt().
+    const sektion = await abwarten(page, () => {
+      const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+      const sec = [...document.querySelectorAll("section.sec")].find((s) => n((s.querySelector(".sec-n") || {}).innerText) === "🔑");
+      if (!sec) return null;
+      const zeilen = [...sec.querySelectorAll("tbody tr")];
+      if (!zeilen.length) return null;
+      return { titel: n((sec.querySelector(".sec-t") || {}).innerText).slice(0, 140), bereiche: zeilen.length };
+    }, null, 25);
+    if (!sektion) {
+      return { statut: "BLOCKED", lu: { navigation: wo },
+        grund: "l ecran Stammdaten est atteint mais ne rend aucune section « 🔑 » avec ses lignes de domaines : `darfRegelnAendern` est faux pour ce compte, ou l ecran ne s est pas monte en 25 s" };
+    }
+
+    /** Une lecture complete de la matrice, par CLASSES et par etats de cases. */
+    const matrixLesen = () => page.evaluate(() => {
+      const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+      const sec = [...document.querySelectorAll("section.sec")].find((s) => n((s.querySelector(".sec-n") || {}).innerText) === "🔑");
+      if (!sec) return null;
+      return [...sec.querySelectorAll("tbody tr")].map((tr, i) => ({
+        i,
+        bereich: n((tr.querySelector("td b") || {}).innerText).slice(0, 80),
+        rollen: [...tr.querySelectorAll("label.lbl")].map((l, j) => ({
+          j,
+          name: n((l.querySelector("span") || {}).innerText),
+          an: !!(l.querySelector("input[type=checkbox]") || {}).checked,
+          zu: !!(l.querySelector("input[type=checkbox]") || {}).disabled,
+        })),
+        eigen: !!tr.querySelector("td:last-child button.linkbtn"),
+      }));
+    });
+
+    const avant = await matrixLesen();
+    if (!avant) return { statut: "FAIL", lu: { sektion }, grund: "la section « 🔑 » a disparu entre son releve et la lecture de sa matrice" };
+
+    // Une ligne SANS surcharge, avec au moins un profil decochable et une case
+    // encore libre : le geste doit pouvoir se defaire integralement.
+    const ziel = avant.find((z) => !z.eigen && z.rollen.some((r) => !r.an && !r.zu));
+    if (!ziel) {
+      return { statut: "BLOCKED", lu: { matrix: avant.slice(0, 6) },
+        grund: "aucune ligne de la matrice n est a la fois SANS surcharge (pas de lien « Standard ») et porteuse d une case libre : le geste ne pourrait pas se defaire, et ce lot ne laisse jamais un reglage derriere lui" };
+    }
+    const rolle = ziel.rollen.find((r) => !r.an && !r.zu);
+
+    const geklickt = await page.evaluate(({ i, j }) => {
+      const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+      const sec = [...document.querySelectorAll("section.sec")].find((s) => n((s.querySelector(".sec-n") || {}).innerText) === "🔑");
+      const tr = sec && [...sec.querySelectorAll("tbody tr")][i];
+      const box = tr && [...tr.querySelectorAll("label.lbl input[type=checkbox]")][j];
+      if (!box || box.disabled) return { ok: false, grund: box ? "case fermee (unentziehbar)" : "case introuvable" };
+      box.scrollIntoView({ block: "center" });
+      const r = box.getBoundingClientRect();
+      box.click();
+      return { ok: true, im_bild: r.top < innerHeight && r.bottom > 0 };
+    }, { i: ziel.i, j: rolle.j });
+    if (!geklickt.ok) {
+      return { statut: "BLOCKED", lu: { ziel, rolle }, grund: `la case du profil « ${rolle.name} » sur le domaine « ${ziel.bereich} » n a pas pu etre basculee : ${geklickt.grund}` };
+    }
+
+    const nach = await abwarten(page, ({ i, j }) => {
+      const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+      const sec = [...document.querySelectorAll("section.sec")].find((s) => n((s.querySelector(".sec-n") || {}).innerText) === "🔑");
+      const tr = sec && [...sec.querySelectorAll("tbody tr")][i];
+      if (!tr) return null;
+      const box = [...tr.querySelectorAll("label.lbl input[type=checkbox]")][j];
+      const eigen = !!tr.querySelector("td:last-child button.linkbtn");
+      return (box && box.checked && eigen) ? { an: true, eigen: true } : null;
+    }, { i: ziel.i, j: rolle.j }, 25);
+    const toastsNach = await toastsLesen(page);
+    await schreibungenAbwarten(page, 45);
+
+    // ET ON REMET LE STANDARD — INCONDITIONNELLEMENT.
+    //
+    //  Ce retour etait suspendu a `nach`, qui n est qu une LECTURE a cap de
+    //  25 s. Une ecriture qui TIENT mais dont le rendu tarde au-dela du cap
+    //  rendait `nach === null` : la recette sautait alors tout le menage et
+    //  rendait FAIL en accusant `rechtUmschalten` de n avoir rien enregistre —
+    //  pendant que la surcharge, elle, restait posee sur un domaine d ecriture
+    //  REEL du staging, avec sa cloche « kritisch » partie au profil touche.
+    //  L en-tete de ce geste jurait le contraire.
+    //
+    //  Le lien « Standard » n existe QUE s il y a une surcharge (`eigen`) :
+    //  cliquer quand il n y en a pas est sans effet, et sa PRESENCE au moment
+    //  du menage est elle-meme un fait a rapporter — c est la preuve que la
+    //  bascule avait bien ete enregistree, meme quand la relecture a manque.
+    //  Le verdict ne se prend qu APRES, jamais avant le menage.
+    const standardKlick = await page.evaluate((i) => {
+      const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+      const sec = [...document.querySelectorAll("section.sec")].find((s) => n((s.querySelector(".sec-n") || {}).innerText) === "🔑");
+      const tr = sec && [...sec.querySelectorAll("tbody tr")][i];
+      const b = tr && tr.querySelector("td:last-child button.linkbtn");
+      if (!b) return { gefunden: false, geklickt: false };
+      b.scrollIntoView({ block: "center" });
+      const r = b.getBoundingClientRect();
+      b.click();
+      return { gefunden: true, geklickt: true, im_bild: r.top < innerHeight && r.bottom > 0 };
+    }, ziel.i);
+    const zurueck = await abwarten(page, ({ i, j }) => {
+      const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+      const sec = [...document.querySelectorAll("section.sec")].find((s) => n((s.querySelector(".sec-n") || {}).innerText) === "🔑");
+      const tr = sec && [...sec.querySelectorAll("tbody tr")][i];
+      if (!tr) return null;
+      const box = [...tr.querySelectorAll("label.lbl input[type=checkbox]")][j];
+      const eigen = !!tr.querySelector("td:last-child button.linkbtn");
+      return (box && !box.checked && !eigen) ? { an: false, eigen: false } : null;
+    }, { i: ziel.i, j: rolle.j }, 25);
+    await schreibungenAbwarten(page, 45);
+
+    // Le journal universel porte `schreibrechte_geaendert` dans le domaine
+    // « stammdaten » : la trace que la fiche nomme.
+    const journal = await verlaufLesen(page, o, { domaene: "stammdaten", suche: "", sekunden: 20 });
+    const lu = {
+      sektion, ziel: { bereich: ziel.bereich, i: ziel.i }, rolle: rolle.name,
+      unentziehbar_zu: ziel.rollen.filter((r) => r.zu).map((r) => r.name),
+      nach_umschalten: nach, standard_klick: standardKlick, nach_standard: zurueck, toasts: toastsNach,
+      // Les deux faits se rapportent SEPAREMENT : « la bascule a-t-elle ete
+      // relue » et « la surcharge a-t-elle ete retiree » ne sont pas la meme
+      // question, et l une ne doit jamais faire taire l autre.
+      bascule_relesen: !!nach,
+      ueberschreibung_entfernt: !!zurueck,
+      journal_stammdaten: (journal.zeilen || []).slice(0, 4), journal_ok: journal.ok,
+    };
+    // LE RESIDU D ABORD : un droit laisse a un profil qui ne l a pas est le
+    // pire des deux etats, et il se dit meme quand le reste va bien.
+    if (!zurueck) {
+      const kollision = toastsNach.some((t) => KOLLISION.test(t.text));
+      return { statut: kollision ? "BLOCKED" : "FAIL", lu,
+        grund: kollision
+          ? `collision d ecriture sur stammdaten.schreibrechte pendant le retour au standard : la reprise a renonce (REZEPTE §6). ATTENTION : la surcharge sur « ${ziel.bereich} » n a PAS ete retiree, le pupitre doit la retirer a la main`
+          : `la ligne « ${ziel.bereich} » ne revient pas a son etat d origine en 25 s (case decochee ET lien « Standard » disparu)${standardKlick.gefunden ? " apres le clic sur « Standard »" : " : aucun lien « Standard » n etait meme rendu au moment du menage"} : une surcharge de droits d ecriture reste posee sur le staging, ce que ce lot ne doit jamais laisser derriere lui` };
+    }
+    if (!nach) {
+      const kollision = toastsNach.some((t) => KOLLISION.test(t.text));
+      if (kollision) {
+        return { statut: "BLOCKED", lu,
+          grund: "collision d ecriture sur stammdaten.schreibrechte : la reprise a renonce (REZEPTE §6). La matrice a bien ete remise au standard" };
+      }
+      return { statut: "FAIL", lu,
+        grund: `la case du profil « ${rolle.name} » sur « ${ziel.bereich} » a ete cochee et l ecran n a relu ni case cochee ni lien « Standard » en 25 s : rechtUmschalten n a rien enregistre (schreibRechteFehler a peut-etre refuse, voir les toasts)${standardKlick.gefunden ? " — mais un lien « Standard » etait bien rendu au moment du menage, donc la surcharge EXISTAIT : c est la relecture qui a manque, pas l ecriture" : ""}. La matrice a ete remise au standard dans tous les cas` };
+    }
+    return { statut: "PASS", lu };
+  },
+
+  // ============================================================
+  //  S62 · VERLAUF › LIRE LE JOURNAL GLOBAL.
+  //
+  //  Une LECTURE se joue comme un geste : on va a l ecran, on relit ce que la
+  //  fiche annonce, et `lu` porte ce qu on a lu. La fiche nomme les compteurs,
+  //  les quatre filtres, les archives depliables et l export CSV, plus les
+  //  dix-sept domaines. On relit les compteurs, la liste des domaines que le
+  //  select offre REELLEMENT (par leur value, jamais leur libelle), le nombre
+  //  d entrees filtrees, et on EXERCE un filtre : le compte doit bouger, sinon
+  //  le filtre est decoratif.
+  // ============================================================
+  "teamleiter-verlauf-lire": async (page, o) => {
+    const wo = await zumBereich(page, o, "PROTOKOLL", "Verlauf (wer hat was getan)", "verlauf");
+    if (!wo.ok) {
+      return { statut: "BLOCKED", lu: { navigation: wo },
+        grund: `l ecran Verlauf (vue « verlauf ») n est pas atteignable par le menu : ${wo.grund}. Le Wortlaut le reserve a l Administrator, la Geschäftsführung et le chef d equipe` };
+    }
+    const grund0 = await abwarten(page, () => {
+      const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+      const w = document.querySelector(".vlf");
+      if (!w || !w.querySelector(".vlf-filter")) return null;
+      return {
+        kopf: n((w.querySelector(".sec-t") || {}).innerText).slice(0, 120),
+        kpis: [...w.querySelectorAll(".kpi")].map((k) => ({
+          wert: n((k.querySelector(".kv") || {}).innerText),
+          was: n((k.querySelector(".kl") || {}).innerText),
+        })),
+        csv_knopf: !!w.querySelector(".sec-act button.btn-ghost"),
+        filter: {
+          bereiche: [...w.querySelectorAll(".vlf-filter select.inp:not(.vlf-einheit) option")].map((x) => x.value),
+          person: !!w.querySelector(".vlf-filter input.inp:not(.vlf-such)"),
+          periode: [...w.querySelectorAll(".vlf-filter select.vlf-einheit option")].map((x) => x.value),
+          suche: !!w.querySelector(".vlf-filter input.vlf-such"),
+          archiv_knopf: [...w.querySelectorAll(".vlf-filter button.btn-ghost")].length,
+        },
+        gefiltert: n((w.querySelector(".vlf-zahl") || {}).innerText).slice(0, 120),
+        tage: [...w.querySelectorAll(".dayblk .dayname")].slice(0, 6).map((d) => n(d.innerText).slice(0, 80)),
+        zeilen: document.querySelectorAll(".vlf-e").length,
+      };
+    }, null, 30);
+    if (!grund0) {
+      return { statut: "FAIL", lu: { navigation: wo },
+        grund: "l ecran Verlauf est atteint mais ne rend ni ses compteurs ni sa barre de filtres (.vlf .vlf-filter) en 30 s" };
+    }
+    if (!grund0.zeilen) {
+      return { statut: "FAIL", lu: { erste_lesung: grund0 },
+        grund: "le journal global ne rend AUCUNE ligne (.vlf-e) : la campagne des quatorze jours en a pourtant ecrit, l ecran ne les montre pas" };
+    }
+
+    // ON EXERCE UN FILTRE : le compte doit bouger. Un filtre qui ne filtre pas
+    // se lit comme un ecran sain.
+    //
+    // MAIS LE COMPTE NE SE PREND PAS SUR LES LIGNES RENDUES. `VerlaufView.jsx`
+    // l.252 et l.364 : `limit = 150`, et `gefiltert.slice(0, limit)`. Apres
+    // quatorze jours de campagne, la lecture sans filtre rend 150 lignes ; si
+    // le domaine choisi en compte lui aussi plus de 150, la lecture filtree en
+    // rend 150 elle aussi, et l egalite des DEUX PLAFONDS se lisait comme
+    // « il ne filtre rien » sur un filtre parfaitement sain. Le compte REEL est
+    // deja a l ecran, dans le `<b>` de `.vlf-zahl` (l.494) : c est lui qu on
+    // lit, et le nombre de lignes rendues ne sert plus qu au rapport.
+    const zaehlen = () => page.evaluate(() => {
+      const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+      const b = document.querySelector(".vlf .vlf-zahl b");
+      const roh = n(b && b.innerText);
+      const m = roh.match(/\d+/);
+      return {
+        echt: m ? parseInt(m[0], 10) : null,
+        // « 500+ » : la fenetre vive est PLEINE, le compte n est qu un plancher.
+        boden: /\+/.test(roh),
+        roh,
+        gerendert: document.querySelectorAll(".vlf-e").length,
+      };
+    });
+    await setzeWert(page, ".vlf-filter select.vlf-einheit", "alle");
+    // La recherche libre est remise a vide : si l ecran est reste monte depuis
+    // un autre geste de ce lot, une aiguille oubliee dans ce champ ferait lire
+    // « sans filtre » une liste deja filtree.
+    await setzeWert(page, ".vlf-filter input.vlf-such", "");
+    await warten(900);
+    const ohneFilter = await zaehlen();
+    const domaene = (grund0.filter.bereiche || []).filter(Boolean)[0] || "";
+    let mitFilter = ohneFilter;
+    if (domaene) {
+      await setzeWert(page, ".vlf-filter select.inp:not(.vlf-einheit)", domaene);
+      await warten(1500);
+      mitFilter = await zaehlen();
+      await setzeWert(page, ".vlf-filter select.inp:not(.vlf-einheit)", "");
+      await warten(600);
+    }
+
+    const lu = {
+      navigation: wo, erste_lesung: grund0,
+      filter_probe: { domaene, ohne_filter: ohneFilter, mit_filter: mitFilter,
+        gemessen_an: ".vlf-zahl (compte reel), jamais le nombre de .vlf-e rendus (plafonne a 150)" },
+      domaenen_angeboten: (grund0.filter.bereiche || []).filter(Boolean),
+    };
+    if (!grund0.filter.suche || !grund0.filter.periode.length || !(grund0.filter.bereiche || []).length) {
+      return { statut: "FAIL", lu,
+        grund: "l ecran rend des lignes mais pas les filtres que la fiche nomme (domaine, personne, periode, recherche libre)" };
+    }
+    if (domaene && (ohneFilter.echt == null || mitFilter.echt == null)) {
+      return { statut: "BLOCKED", lu,
+        grund: `le compte reel des entrees (.vlf-zahl) ne se lit pas (« ${ohneFilter.roh} » / « ${mitFilter.roh} ») : sans lui, seul le nombre de lignes RENDUES resterait, et il est plafonne a 150 — il ne peut pas dire si un filtre filtre` };
+    }
+    if (domaene && (ohneFilter.boden || mitFilter.boden)) {
+      return { statut: "BLOCKED", lu,
+        grund: `la fenetre vive du journal est PLEINE : le compte s affiche en plancher (« ${ohneFilter.roh} » / « ${mitFilter.roh} »). Deux planchers egaux ne prouvent rien, ni dans un sens ni dans l autre` };
+    }
+    if (domaene && mitFilter.echt === ohneFilter.echt && ohneFilter.echt > 0) {
+      return { statut: "FAIL", lu,
+        grund: `le filtre de domaine « ${domaene} » laisse le compte REEL des entrees inchange (${ohneFilter.echt} avec et sans filtre, lu dans .vlf-zahl) : il ne filtre rien` };
+    }
+    return { statut: "PASS", lu };
+  },
+
+  // ============================================================
+  //  S62 · VERLAUF › RICHTIGSTELLUNG D UNE LIGNE.
+  //
+  //  Le droit suit celui de LIRE le journal (darfRichtigstellen). L ecran
+  //  n offre le panneau que sur une ligne qui n est ni depassee ni elle-meme
+  //  une correction : `.vlf-korr-akt` n existe que la. On ouvre le panneau, on
+  //  remplit le MOTIF (obligatoire) et la VALEUR JUSTE (facultative), on
+  //  valide, et on relit DEUX faits que la fiche promet :
+  //    1. une NOUVELLE ligne portant `.vlf-korrektur` (« Korrektur einer
+  //       früheren Eintragung ») ;
+  //    2. la ligne d ORIGINE, intacte, qui porte desormais `.vlf-korrigiert`
+  //       (« später korrigiert ») avec le motif.
+  //  Le journal reste append-only : rien n est efface, et c est ce que ces
+  //  deux classes prouvent.
+  //
+  //  ON NE CORRIGE QUE CE QUE CE LOT A ECRIT. Le journal est append-only : une
+  //  Richtigstellung ne s enleve JAMAIS, l entree visee porte desormais
+  //  « später korrigiert » avec le motif, et le profil qui l avait ecrite
+  //  recoit une cloche. Jusqu au 17.09 cette recette prenait la PREMIERE ligne
+  //  corrigeable venue — une ligne reelle de la campagne, choisie au hasard —
+  //  et lui collait un motif MENSONGER (« le nom etait mal ecrit »). C etait
+  //  defigurer sans retour un objet trouve dans le monde.
+  //
+  //  La ligne visee doit donc porter la MARQUE de ce lot. Celle qui l a
+  //  toujours est `nachtrag_erfasst` : sa valeur « apres » est le Betreff du
+  //  Nachtrag de ce meme lot (projekte/repository.js l.151-152, `nachher:
+  //  neu.betreff`), et le Betreff porte MARKE. Sans elle, BLOCKED : la
+  //  precondition se fabrique en jouant « teamleiter-nachtrag-einreichen »
+  //  d abord, jamais en abimant une ligne du monde.
+  //
+  //  IDEMPOTENCE, POUR DE BON. Elle tient parce que la ligne visee est
+  //  RETROUVEE, pas recomptee : signature (heure, domaine, action) + MARKE,
+  //  relue avant CHAQUE geste sur une liste vive qui grossit. L index de
+  //  position, lui, designait une autre ligne au moindre evenement arrive
+  //  entre le releve et le clic. Le motif et la valeur restant stables, la
+  //  porte reconnait le meme geste (`schonEingetragen`, verlauf/repository.js
+  //  l.124-133) et rend `doppelt` sans ecrire une seconde ligne.
+  // ============================================================
+  "teamleiter-verlauf-richtigstellen": async (page, o) => {
+    const wo = await zumBereich(page, o, "PROTOKOLL", "Verlauf (wer hat was getan)", "verlauf");
+    if (!wo.ok) {
+      return { statut: "BLOCKED", lu: { navigation: wo },
+        grund: `l ecran Verlauf (vue « verlauf ») n est pas atteignable par le menu : ${wo.grund}` };
+    }
+    const bereit = await abwarten(page, () => (document.querySelector(".vlf .vlf-filter") ? { da: true } : null), null, 25);
+    if (!bereit) return { statut: "FAIL", lu: { navigation: wo }, grund: "l ecran Verlauf ne rend pas sa barre de filtres en 25 s" };
+    await setzeWert(page, ".vlf-filter select.vlf-einheit", "alle");
+    // La recherche porte sur l action, le motif, la reference ET les valeurs
+    // avant/apres (konsequenzen.js, `verlaufSuchen`) : la marque de ce lot y
+    // est atteignable, et le plafond d affichage de 150 lignes ne peut plus
+    // cacher la ligne visee.
+    await setzeWert(page, ".vlf-filter input.vlf-such", MARKE);
+    await warten(1200);
+
+    const kandidat = await abwarten(page, (m) => {
+      const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+      for (const z of [...document.querySelectorAll(".vlf-e")]) {
+        // LA MARQUE D ABORD : une ligne du monde n est jamais candidate.
+        if (!n(z.innerText).includes(m)) continue;
+        // Le panneau de correction n existe que sur une ligne corrigeable :
+        // c est la classe qui le dit, pas le libelle du lien.
+        if (!z.querySelector(".vlf-korr-akt")) continue;
+        if (z.querySelector(".vlf-korrektur")) continue;
+        return {
+          zeit: n((z.querySelector(".vlf-zeit") || {}).innerText),
+          bereich: n((z.querySelector(".vlf-dom") || {}).innerText),
+          aktion: n((z.querySelector(".vlf-akt") || {}).innerText),
+          schon_korrigiert: !!z.querySelector(".vlf-korrigiert"),
+          text: n(z.innerText).slice(0, 220),
+        };
+      }
+      return null;
+    }, MARKE, 20);
+    if (!kandidat) {
+      const lage = await page.evaluate((m) => {
+        const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+        return {
+          zeilen: document.querySelectorAll(".vlf-e").length,
+          zeilen_mit_marke: [...document.querySelectorAll(".vlf-e")].filter((z) => n(z.innerText).includes(m)).length,
+          korr_panels: document.querySelectorAll(".vlf-korr-akt").length,
+          korrekturen: document.querySelectorAll(".vlf-korrektur").length,
+        };
+      }, MARKE);
+      return { statut: "BLOCKED", lu: { navigation: wo, lage, marke: MARKE },
+        grund: `aucune ligne du journal PORTANT LA MARQUE « ${MARKE} » n offre le panneau de Richtigstellung (.vlf-korr-akt). Cette recette ne corrige que ce que ce lot a lui-meme ecrit : une correction ne s enleve jamais, et defigurer une ligne reelle de la campagne serait une perte seche. ${lage.korr_panels ? "Le droit « darfRichtigstellen » est bien accorde (des panneaux existent sur d autres lignes) : " : "Aucun panneau de correction n est rendu du tout (droit refuse, ou lignes toutes deja corrigees) ; "}precondition a fabriquer : jouer « teamleiter-nachtrag-einreichen », qui inscrit « nachtrag_erfasst » avec le Betreff marque` };
+    }
+
+    // La signature de la ligne, qui la RETROUVE a chaque geste. L index de
+    // position ne vaut rien sur une liste vive et triee par le temps.
+    const SIG = { marke: MARKE, zeit: kandidat.zeit, bereich: kandidat.bereich, aktion: kandidat.aktion };
+    const GRUND = `${MARKE} · Prüfeintrag dieser Bildschirmprobe — Richtigstellung zum Nachweis der Funktion.`;
+    const RICHTIG = `${MARKE} · Prüfwert (Nachtrag dieser Probe)`;
+
+    const oeffnen = await page.evaluate((s) => {
+      const n = (x) => String(x || "").replace(/\s+/g, " ").trim();
+      const z = [...document.querySelectorAll(".vlf-e")].find((e) => n(e.innerText).includes(s.marke)
+        && n((e.querySelector(".vlf-zeit") || {}).innerText) === s.zeit
+        && n((e.querySelector(".vlf-dom") || {}).innerText) === s.bereich
+        && n((e.querySelector(".vlf-akt") || {}).innerText) === s.aktion);
+      const b = z && z.querySelector(".vlf-korr-akt button.linkbtn");
+      if (!b) return { ok: false };
+      b.scrollIntoView({ block: "center" });
+      const r = b.getBoundingClientRect();
+      b.click();
+      return { ok: true, im_bild: r.top < innerHeight && r.bottom > 0 };
+    }, SIG);
+    if (!oeffnen.ok) {
+      return { statut: "FAIL", lu: { kandidat }, grund: "la ligne marquee etait la au releve et son lien de Richtigstellung n a plus ete retrouve au clic (recherche par signature heure + domaine + action + marque)" };
+    }
+    const felder = await abwarten(page, (s) => {
+      const n = (x) => String(x || "").replace(/\s+/g, " ").trim();
+      const z = [...document.querySelectorAll(".vlf-e")].find((e) => n(e.innerText).includes(s.marke)
+        && n((e.querySelector(".vlf-zeit") || {}).innerText) === s.zeit
+        && n((e.querySelector(".vlf-dom") || {}).innerText) === s.bereich
+        && n((e.querySelector(".vlf-akt") || {}).innerText) === s.aktion);
+      const ins = z ? [...z.querySelectorAll(".vlf-korr-akt input.inp")] : [];
+      return ins.length >= 2 ? { felder: ins.length } : null;
+    }, SIG, 10);
+    if (!felder) {
+      return { statut: "FAIL", lu: { kandidat },
+        grund: "le panneau de Richtigstellung s ouvre sans ses deux champs (motif obligatoire, valeur juste) : .vlf-korr-akt input.inp introuvable" };
+    }
+
+    await page.evaluate(({ s, g, r }) => {
+      const n = (x) => String(x || "").replace(/\s+/g, " ").trim();
+      const z = [...document.querySelectorAll(".vlf-e")].find((e) => n(e.innerText).includes(s.marke)
+        && n((e.querySelector(".vlf-zeit") || {}).innerText) === s.zeit
+        && n((e.querySelector(".vlf-dom") || {}).innerText) === s.bereich
+        && n((e.querySelector(".vlf-akt") || {}).innerText) === s.aktion);
+      const ins = z ? [...z.querySelectorAll(".vlf-korr-akt input.inp")] : [];
+      const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set;
+      [[ins[0], g], [ins[1], r]].forEach(([el, v]) => {
+        if (!el) return;
+        el.focus(); setter.call(el, String(v));
+        el.dispatchEvent(new Event("input", { bubbles: true }));
+        el.dispatchEvent(new Event("change", { bubbles: true }));
+      });
+    }, { s: SIG, g: GRUND, r: RICHTIG });
+    await warten(500);
+
+    const eintragen = await page.evaluate((s) => {
+      const n = (x) => String(x || "").replace(/\s+/g, " ").trim();
+      const z = [...document.querySelectorAll(".vlf-e")].find((e) => n(e.innerText).includes(s.marke)
+        && n((e.querySelector(".vlf-zeit") || {}).innerText) === s.zeit
+        && n((e.querySelector(".vlf-dom") || {}).innerText) === s.bereich
+        && n((e.querySelector(".vlf-akt") || {}).innerText) === s.aktion);
+      if (!z) return { ok: false, grund: "la ligne marquee n est plus retrouvee au moment de valider" };
+      const b = z.querySelector(".vlf-korr-akt button.btn-ghost");
+      if (!b) return { ok: false, grund: "aucun bouton de validation (.vlf-korr-akt button.btn-ghost)" };
+      if (b.disabled) return { ok: false, grund: "bouton de validation ferme : le motif obligatoire n est pas pris" };
+      b.scrollIntoView({ block: "center" });
+      b.click();
+      return { ok: true };
+    }, SIG);
+    if (!eintragen.ok) {
+      return { statut: "BLOCKED", lu: { kandidat, felder }, grund: `la correction n a pas pu etre validee : ${eintragen.grund}` };
+    }
+
+    const toasts = await abwarten(page, () => {
+      const t = [...document.querySelectorAll(".toasts [data-testid=toast]")]
+        .map((x) => ({ typ: x.getAttribute("data-typ") || "", text: (x.innerText || "").replace(/\s+/g, " ").trim().slice(0, 240) }));
+      return t.length ? t : null;
+    }, null, 12) || [];
+    await schreibungenAbwarten(page, 45);
+
+    // LA RELECTURE : la ligne de correction, ET l originale qui la porte.
+    const relu = await abwarten(page, (g) => {
+      const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+      const zeilen = [...document.querySelectorAll(".vlf-e")];
+      const korrektur = zeilen.find((z) => z.querySelector(".vlf-korrektur") && n(z.innerText).includes(g));
+      const original = zeilen.find((z) => z.querySelector(".vlf-korrigiert") && n(z.querySelector(".vlf-korrigiert").innerText).includes(g));
+      if (!korrektur && !original) return null;
+      return {
+        korrektur: korrektur ? { text: n(korrektur.innerText).slice(0, 300), wandel: n((korrektur.querySelector(".vlf-wandel") || {}).innerText).slice(0, 160) } : null,
+        original: original ? { text: n(original.innerText).slice(0, 300), vermerk: n(original.querySelector(".vlf-korrigiert").innerText).slice(0, 200) } : null,
+        korrekturen_gesamt: document.querySelectorAll(".vlf-korrektur").length,
+      };
+    }, GRUND, 35);
+
+    const lu = { kandidat, toasts, relu };
+    if (!relu) {
+      const fehler = toasts.find((t) => t.typ === "err");
+      return { statut: fehler ? "BLOCKED" : "FAIL", lu,
+        grund: fehler
+          ? `la porte a refuse la Richtigstellung : « ${fehler.text} »`
+          : "aucune ligne de correction (.vlf-korrektur) et aucun renvoi sur l originale (.vlf-korrigiert) ne portent ce motif en 35 s : la correction n a pas ete inscrite au journal" };
+    }
+    if (!relu.korrektur) {
+      return { statut: "FAIL", lu,
+        grund: "l entree d origine porte bien « später korrigiert » mais AUCUNE nouvelle ligne .vlf-korrektur n est relue : le journal doit gagner une ligne, jamais en modifier une" };
+    }
+    if (!relu.original) {
+      return { statut: "FAIL", lu,
+        grund: "la ligne de correction est ecrite mais l entree d ORIGINE ne porte pas le renvoi .vlf-korrigiert avec le motif : les deux faits de la fiche ne tiennent pas ensemble" };
+    }
+    return { statut: "PASS", lu };
+  },
+
+  // ============================================================
+  //  S62 · BAUSTELLEN-POSTFACH — le dossier complet d un chantier.
+  //
+  //  Ecran du socle commun (STATS_BASE) : une LECTURE consolidee. La fiche
+  //  nomme ce qu on doit y retrouver : LN et Rechnung, Tankbelege et
+  //  consommation, materiel, photos, Ereignisse, communication. Chaque volet
+  //  se reconnait a son PICTOGRAMME (`✅ ⛽ 📦 📷 ⟲ 💬`), qu aucune langue ne
+  //  traduit.
+  //
+  //  On choisit une Baustelle DU MONDE (datensatz.json, jamais un nom en dur),
+  //  on relit l en-tete (titre, client, adresse, periode), l equipe, et la
+  //  liste des volets rendus. Un ecran atteint et relu est un PASS ; un ecran
+  //  introuvable est un BLOCKED.
+  // ============================================================
+  "teamleiter-postfach": async (page, o) => {
+    const wo = await zumBereich(page, o, "PLANUNG", "Baustellen-Postfach", "postfach");
+    if (!wo.ok) {
+      return { statut: "BLOCKED", lu: { navigation: wo },
+        grund: `l ecran Baustellen-Postfach (vue « postfach ») n est pas atteignable par le menu : ${wo.grund}. Il appartient pourtant au socle commun STATS_BASE (roles.js l.135)` };
+    }
+    const bereit = await abwarten(page, () => {
+      const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+      const sel = document.querySelector(".plan-toolbar select.w-text");
+      if (!sel) return null;
+      return { optionen: [...sel.options].map((x) => n(x.text)).slice(0, 40), gewaehlt: sel.value };
+    }, null, 30);
+    if (!bereit) {
+      const leer = await page.evaluate(() => {
+        const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+        return n((document.querySelector(".content .empty") || {}).innerText).slice(0, 200);
+      });
+      return { statut: "BLOCKED", lu: { navigation: wo, leer },
+        grund: "l ecran est atteint mais ne rend pas son selecteur de chantier (.plan-toolbar select.w-text) en 30 s : aucune Baustelle n est offerte a ce compte" };
+    }
+
+    // Une Baustelle DU MONDE : on prend la premiere de datensatz.json que le
+    // selecteur connaisse, et a defaut la premiere qu il offre.
+    let ziel = null;
+    for (const k of WELT_KEYS) {
+      const nom = baustelleName(k);
+      const opt = await page.evaluate((nm) => {
+        const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+        const sel = document.querySelector(".plan-toolbar select.w-text");
+        if (!sel) return null;
+        const o2 = [...sel.options].find((x) => n(x.text).includes(nm));
+        return o2 ? { value: o2.value, text: n(o2.text) } : null;
+      }, nom);
+      if (opt) { ziel = { ...opt, key: k, weltName: nom }; break; }
+    }
+    if (!ziel) {
+      const erste = await page.evaluate(() => {
+        const sel = document.querySelector(".plan-toolbar select.w-text");
+        const o2 = sel && [...sel.options].find((x) => x.value);
+        return o2 ? { value: o2.value, text: (o2.text || "").replace(/\s+/g, " ").trim() } : null;
+      });
+      if (!erste) {
+        return { statut: "BLOCKED", lu: { navigation: wo, selecteur: bereit },
+          grund: "le selecteur de chantier ne porte aucune option utilisable : aucun Baustellenkasten n existe dans le plan de ce compte" };
+      }
+      ziel = { ...erste, key: null, weltName: null };
+    }
+    await setzeWert(page, ".plan-toolbar select.w-text", ziel.value);
+
+    const dossier = await abwarten(page, (t) => {
+      const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+      const kopf = document.querySelector(".ln-mgmt .ln-card .ln-card-t");
+      if (!kopf) return null;
+      const titre = n(kopf.innerText);
+      if (t && !titre.includes(t)) return null;
+      const volets = [...document.querySelectorAll("section.sec")].map((s) => ({
+        ic: n((s.querySelector(".sec-n") || {}).innerText),
+        titel: n((s.querySelector(".sec-t") || {}).innerText).slice(0, 80),
+      })).filter((x) => x.ic);
+      return {
+        titel: titre.slice(0, 140),
+        fakten: n((document.querySelector(".ln-mgmt .ln-card .ln-card-g") || {}).innerText).slice(0, 220),
+        ln_chip: n((document.querySelector(".ln-mgmt .ln-card .wchip") || {}).innerText).slice(0, 80) || null,
+        team: [...document.querySelectorAll(".ln-mgmt .ln-card .team-pill")].map((p) => n(p.innerText).slice(0, 60)).slice(0, 15),
+        volets,
+        download_knopf: !!document.querySelector(".ln-mgmt .ln-card .kf-lt-akt button"),
+      };
+    }, ziel.weltName ? ziel.weltName.split(" ")[0] : null, 30);
+
+    if (!dossier) {
+      return { statut: "FAIL", lu: { navigation: wo, ziel, selecteur: bereit },
+        grund: `le chantier « ${ziel.text} » a ete choisi et aucune carte de dossier (.ln-mgmt .ln-card .ln-card-t) ne se relit en 30 s` };
+    }
+    // La fiche nomme les volets par leur matiere ; on exige au minimum ceux qui
+    // existent toujours : LN & Rechnung, Kraftstoff, Material, Fotos,
+    // Ereignisse, Kommunikation.
+    const erwartet = ["✅", "⛽", "📦", "📷", "⟲", "💬"];
+    const ic = dossier.volets.map((v) => v.ic);
+    const fehlen = erwartet.filter((x) => !ic.includes(x));
+    const lu = { navigation: wo, ziel, dossier, fehlende_volets: fehlen };
+    if (fehlen.length) {
+      return { statut: "FAIL", lu,
+        grund: `le dossier du chantier ne rend pas tous les volets que la fiche nomme : manquent ${fehlen.join(" ")} (relevé des pictogrammes de section, indépendant de la langue)` };
+    }
+    return { statut: "PASS", lu };
+  },
+
+  // ============================================================
+  //  S62 · BESTÄTIGUNGEN (unbest) — surveiller, sans signer.
+  //
+  //  L ecran `unbest` est dans sa matrice ; l ECRITURE (confirmer
+  //  stellvertretend) appartient au domaine `bestaetigung`, dont le standard
+  //  (master, chefin, einsatzleiter, roles.js l.708) n inclut PAS le
+  //  Teamleiter. Le board LIT ce reglage (App.jsx l.3294) : sans lui, il rend
+  //  la ligne « ⛔ » qui NOMME le domaine et ses detenteurs, le bouton « Alle
+  //  erinnern » n existe pas, et « Rückmeldung erfassen » est ferme AVEC son
+  //  motif dans son `title`.
+  //
+  //  Les DEUX etats sont fideles a la fiche, et la recette les relit tous les
+  //  deux : sans le domaine, elle prouve la surveillance et le refus motive ;
+  //  avec le domaine (si la Geschäftsführung l a accorde), elle prouve que les
+  //  commandes apparaissent. Elle ne SIGNE jamais a la place d un homme, et
+  //  elle ne clique pas le lien WhatsApp, qui sortirait de l application.
+  // ============================================================
+  "teamleiter-unbest-board": async (page, o) => {
+    const wo = await zumBereich(page, o, "KOMMUNIKATION", "Bestätigungen", "unbest");
+    if (!wo.ok) {
+      return { statut: "BLOCKED", lu: { navigation: wo },
+        grund: `l ecran Bestätigungen (vue « unbest ») n est pas atteignable par le menu : ${wo.grund}` };
+    }
+    const board = await abwarten(page, () => {
+      const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+      const ub = document.querySelector(".ub");
+      if (!ub) return null;
+      const sec = [...ub.querySelectorAll("section.sec")];
+      if (!sec.length) return null;
+      const erste = sec[0];
+      return {
+        kopf: n((erste.querySelector(".sec-t") || {}).innerText).slice(0, 140),
+        sektionen: sec.map((s) => ({ ic: n((s.querySelector(".sec-n") || {}).innerText), titel: n((s.querySelector(".sec-t") || {}).innerText).slice(0, 110) })),
+        // Le refus du domaine : la ligne « ⛔ », qui nomme qui detient le droit.
+        refus: (() => { const h = [...erste.querySelectorAll(".sec-b .hint")].find((x) => n(x.innerText).startsWith("⛔")); return h ? n(h.innerText).slice(0, 260) : null; })(),
+        alle_erinnern: !!erste.querySelector(".sec-act button.btn-dark"),
+        zeilen: [...ub.querySelectorAll(".ub-row")].slice(0, 20).map((r) => ({
+          name: n((r.querySelector(".ub-name") || {}).innerText).slice(0, 80),
+          meta: n((r.querySelector(".ub-meta") || {}).innerText).slice(0, 180),
+          ueberfaellig: /(^|\s)late(\s|$)/.test(String(r.className)),
+          relance_chip: (() => { const c = r.querySelector(".kf-chip"); return c ? { text: n(c.innerText).slice(0, 60), klasse: String(c.className) } : null; })(),
+          // TROIS ETATS, JAMAIS DEUX. `!!({}).disabled` vaut `false`, donc un
+          // bouton ABSENT se lisait exactement comme un bouton OUVERT, et
+          // l absence de la commande devenait un droit accorde (le garde-fou
+          // qui cache le manque). « Il n y a pas de bouton » et « le bouton
+          // refuse » sont deux faits differents, et le second est celui que la
+          // fiche promet.
+          ...(() => {
+            const eb = r.querySelector(".ub-btns button.btn-ghost");
+            return {
+              knopf_da: !!eb,
+              knopf_zu: !!eb && !!eb.disabled,
+              knopf_offen: !!eb && !eb.disabled,
+              erfassen_titel: (eb && eb.getAttribute("title")) || null,
+            };
+          })(),
+          // `wartend` (offen + unsicher + neu zu bestätigen) se lit dans les
+          // pastilles de la ligne : `.ub-chip.rot` et `.ub-chip.orange`. Le
+          // refus, lui, porte `rot2`, qui n est pas une attente.
+          wartend_chips: r.querySelectorAll(".ub-name .ub-chip.rot, .ub-name .ub-chip.orange").length,
+          whatsapp: !!r.querySelector("a.btn-wa"),
+        })),
+        leer_zeile: (() => { const h = [...erste.querySelectorAll(".sec-b .hint")].find((x) => n(x.innerText).startsWith("✓")); return h ? n(h.innerText).slice(0, 200) : null; })(),
+      };
+    }, null, 30);
+
+    if (!board) {
+      const keineWoche = await page.evaluate(() => {
+        const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+        return n((document.querySelector(".content") || document.body).innerText).slice(0, 220);
+      });
+      return { statut: "BLOCKED", lu: { navigation: wo, ecran: keineWoche },
+        grund: "l ecran Bestätigungen est atteint mais ne rend aucun board (.ub) en 30 s : l app n a probablement aucune semaine courante a montrer (KeineWoche, App.jsx l.3294)" };
+    }
+
+    // Le droit se lit sur un bouton QUI EXISTE et qui est OUVERT, jamais sur
+    // l absence d un bouton.
+    const ohneKnopf = board.zeilen.filter((z) => !z.knopf_da);
+    const stumm = board.zeilen.filter((z) => z.wartend_chips > 0 && !z.whatsapp);
+    const darfSchreiben = board.alle_erinnern || board.zeilen.some((z) => z.knopf_offen);
+    const lu = { navigation: wo, board, darf_stellvertretend: darfSchreiben,
+      zeilen_ohne_knopf: ohneKnopf.length, zeilen_ohne_relance: stumm.length };
+
+    if (!board.zeilen.length && !board.leer_zeile) {
+      return { statut: "FAIL", lu,
+        grund: "le board ne rend ni ligne de Mitarbeiter (.ub-row) ni la phrase « tout le monde a confirme » : il ne dit rien de l etat des confirmations" };
+    }
+    // TOUT LE MONDE A CONFIRME : il n y a alors aucune ligne, donc aucun bouton
+    // dont la fermeture pourrait dire le droit. L ecran ne ment pas, il n a
+    // simplement rien a surveiller, et c est un etat du MONDE, pas un defaut.
+    if (!board.zeilen.length && board.leer_zeile) {
+      return { statut: "PASS", lu: { ...lu, warum: "aucun Mitarbeiter en attente : le board rend la phrase « tous ont confirme », relue telle quelle" } };
+    }
+    // LE REFUS DOIT EXISTER POUR POUVOIR SE DIRE. Le bouton « Rückmeldung
+    // erfassen » est rendu SANS CONDITION (UnbestaetigtBoard.jsx l.379-382) :
+    // il refuse et il dit pourquoi dans son `title`. S il disparait — il l a
+    // deja fait, le commentaire « S38 : le bouton NE DISPARAIT PLUS » le dit —
+    // la fiche n est plus tenue, et ce n est pas un droit accorde.
+    if (ohneKnopf.length) {
+      return { statut: "FAIL", lu,
+        grund: `${ohneKnopf.length} ligne(s) du board sur ${board.zeilen.length} ne rendent AUCUN bouton « Rückmeldung erfassen » (.ub-btns button.btn-ghost) : la fiche promet un bouton qui refuse ET qui nomme son motif, pas un bouton qui disparait. Premiere ligne concernee : « ${ohneKnopf[0].name} »` };
+    }
+    if (!darfSchreiben && !board.refus) {
+      return { statut: "FAIL", lu,
+        grund: "le domaine `bestaetigung` n est pas accorde a ce profil (les commandes existent et sont toutes fermees) et l ecran ne rend pas la ligne « ⛔ » qui nomme le domaine et ses detenteurs : le refus est muet, alors que la fiche promet qu il se dit" };
+    }
+    // LA SURVEILLANCE A SA COMMANDE : la relance de la fiche est rendue sur
+    // toute ligne qui attend encore une reponse (`z.wartend > 0`, l.376).
+    if (stumm.length) {
+      return { statut: "FAIL", lu,
+        grund: `${stumm.length} ligne(s) portent des pastilles d attente (offen / unsicher / neu zu bestätigen) et ne rendent aucun lien de relance (a.btn-wa) : la fiche donne au Teamleiter de quoi relancer ce qu il surveille. Premiere ligne concernee : « ${stumm[0].name} » (${stumm[0].meta})` };
+    }
+    if (darfSchreiben) {
+      // Le domaine a ete accorde : les commandes existent, et c est l autre
+      // moitie de la fiche. On les RELIT, on ne les actionne pas : signer a la
+      // place d un homme n est pas le geste de cette fonction.
+      return { statut: "PASS", lu: { ...lu, warum: "le domaine `bestaetigung` a ete accorde a ce profil (Schreibrechte) : les commandes de confirmation stellvertretend sont rendues et relues, jamais actionnees" } };
+    }
+    return { statut: "PASS", lu: { ...lu, warum: "etat nominal de la fiche : le Teamleiter LIT le board (qui n a pas confirme, depuis quand, le rang de la relance) et le refus d ecriture nomme le domaine `bestaetigung` et ses detenteurs" } };
+  },
+};

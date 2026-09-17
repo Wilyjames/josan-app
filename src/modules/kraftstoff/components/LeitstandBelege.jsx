@@ -27,9 +27,29 @@ const BEWEGUNG_LABEL = {
   // ligne s'affichait en clé brute (`lohnabzug_storno`) sur le compte du
   // Mitarbeiter, dans les six langues à la fois.
   lohnabzug_storno: "Storno",
+  // 17.09.2026 — le même oubli, sur l'autre écriture de dette du module :
+  // `vorschussFehlend` et sa contre-écriture n'avaient pas de nom ici, et
+  // la ligne du compte s'affichait en clé brute dans les six langues.
+  storno_vorschuss: "Fehlendes Geld",
+  storno_vorschuss_storno: "Storno fehlendes Geld",
   korrektur: "Korrektur",
   auszahlung: "Auszahlung",
 };
+
+// 17.09.2026 — L'HISTORIQUE DES RÉOUVERTURES NE VIVAIT QUE SOUS « ✓ geprüft ».
+// Or rouvrir le contrôle fait justement quitter cette phase : entre la
+// réouverture et la seconde décision, l'écran ne disait plus ni qui avait
+// rouvert, ni pourquoi, ni quel montant avait été retenu — précisément ce
+// dont a besoin celui qui doit trancher une deuxième fois.
+function RevisionsVerlauf({ beleg }) {
+  return (beleg.revisionen || []).map((r) => (
+    <div key={r.id} className="hint">
+      ↩ {tt("Prüfung wieder geöffnet")}
+      {r.betragGeprueft != null ? ` · ${euro(r.betragGeprueft)}` : ""}
+      {" — "}{r.grund}{r.akteur ? " · " + r.akteur : ""}
+      {" "}<span className="fns">{tsLabel(r.ts)}</span>
+    </div>));
+}
 
 // ---------- Prüfung : saisie MA vs OCR côte à côte ----------
 function BelegPruefung({ a, belegPruefen, toast }) {
@@ -298,6 +318,8 @@ function TransaktionsKarte({ a, phase, lt, wer, toast, drole, verlust }) {
         <span className="hint" style={{ margin: 0 }}>{tt("Erinnerung ohne Blockade — neue Anfragen bleiben möglich.")}</span>
       </div>}
       {phase === "beleg_erhalten" && a.beleg &&
+        <RevisionsVerlauf beleg={a.beleg} />}
+      {phase === "beleg_erhalten" && a.beleg &&
         <BelegPruefung a={a} belegPruefen={lt.belegPruefen} toast={toast} />}
       {phase === "abgeschlossen" && a.beleg && (
         <div className="kf-belegok">
@@ -309,13 +331,7 @@ function TransaktionsKarte({ a, phase, lt, wer, toast, drole, verlust }) {
               et une erreur de lecture restait acquise — `freigabeKorrigieren`
               refusait à son tour. Rouvrir ne déplace pas un euro ; c'est la
               nouvelle Prüfung qui rebooke la différence. */}
-          {(a.beleg.revisionen || []).map((r) => (
-            <div key={r.id} className="hint">
-              ↩ {tt("Prüfung wieder geöffnet")}
-              {r.betragGeprueft != null ? ` · ${euro(r.betragGeprueft)}` : ""}
-              {" — "}{r.grund}{r.akteur ? " · " + r.akteur : ""}
-              {" "}<span className="fns">{tsLabel(r.ts)}</span>
-            </div>))}
+          <RevisionsVerlauf beleg={a.beleg} />
           <div className="kf-lt-akt no-print">
             <RevisionKnopf darf={darfRevidieren} toast={toast}
               label="Prüfung wieder öffnen"

@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-11T19:19:22.975Z",
+  "joue_le": "2026-09-13T15:23:49.107Z",
   "rapport": "VT2609-RZ-m13-rz-ma-chat-kollege.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m13 --filtre rz-ma-chat-kollege",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -46,9 +46,15 @@
       ],
       "mesures": {
         "build_beim_start": {
-          "serviert": "C8sNuizA",
-          "seite": "C8sNuizA",
+          "serviert": "AmdIjOH3",
+          "seite": "AmdIjOH3",
           "nachgeladen": 0
+        },
+        "sprache": {
+          "gesetzt": false,
+          "vorher": "de",
+          "nachher": "de",
+          "grund": "déjà dans cette langue"
         },
         "chat_kollege_depart": {
           "ok": true
@@ -147,7 +153,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-11T19:58:30.000Z",
+    "echeance": "2026-09-13T15:47:12.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"

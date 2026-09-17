@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-11T18:30:12.930Z",
+  "joue_le": "2026-09-13T15:57:43.214Z",
   "rapport": "VT2609-RZ-unterkunft-rz-uk-bett-konflikt.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-unterkunft --filtre rz-uk-bett-konflikt",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -9,7 +9,7 @@
     {
       "nom": "rz-uk-bett-konflikt",
       "origine": "VT2609 · famille unterkunft, 30.09 (1/4 : Konflikt de Belegung) — UnterkunftHaeuser.jsx#belegen, logic.js#bettKonflikte",
-      "verdict": "ROUGE",
+      "verdict": "VERT",
       "assertions": [
         {
           "ok": true,
@@ -20,27 +20,66 @@
           "phrase": "écran Unterkunft atteint"
         },
         {
-          "ok": false,
-          "phrase": "exception: Error: Execution context was destroyed, most likely because of a navigation."
+          "ok": true,
+          "phrase": "écran Unterkunft atteint"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-30|unterkunft|0 · Konflikt de Belegung, Auszug, Auszug zurücknehmen ; Problem Mitarbeite : PASS"
         }
       ],
       "mesures": {
         "build_beim_start": {
-          "serviert": "C8sNuizA",
-          "seite": "C8sNuizA",
+          "serviert": "AmdIjOH3",
+          "seite": "AmdIjOH3",
           "nachgeladen": 0
+        },
+        "sprache": {
+          "gesetzt": false,
+          "vorher": "de",
+          "nachher": "de",
+          "grund": "déjà dans cette langue"
         },
         "navi_wahl_unterkunft_unterkunft": {
           "wo": "gruppe",
           "imGruppe": 2,
           "imMenu": 14
+        },
+        "geste:2026-09-30|unterkunft|0:toasts": {
+          "toastsA": [
+            {
+              "typ": "warn",
+              "texte": "⚠ Bett B1 ×7 · 2026-09-30–2026-09-30 · VT2609-TEST Konflikt A 1789236104924 · 2026-09-30–2026-09-30 · VT2609-TEST Konflikt B 1789236104924 · 2026-09-30–2026-09-30 · VT2609-TEST Konflikt A 1789313269411 · 2026-09-30–2026-09-30 · VT2609-TEST Konflikt B 1789313269411 · 2026-09-30–2026-09-30 · VT2609-TEST Konflikt A 1789314491649 · 2026-09-30–2026-09-30 · VT2609-TEST Konflikt B 1789314491649"
+            }
+          ],
+          "toastsB": [
+            {
+              "typ": "warn",
+              "texte": "⚠ Bett B1 ×8 · 2026-09-30–2026-09-30 · VT2609-TEST Konflikt A 1789236104924 · 2026-09-30–… · VT2609-TEST Konflikt B 1789236104924 · 2026-09-30–2026-09-30 · VT2609-TEST Konflikt A 1789313269411 · 2026-09-30–… · VT2609-TEST Konflikt B 1789313269411 · 2026-09-30–2026-09-30 · VT2609-TEST Konflikt A 1789314491649 · 2026-09-30–… · VT2609-TEST Konflikt B 1789314491649 · 2026-09-30–2026-09-30 · VT2609-TEST Konflikt A 1789315078237"
+            }
+          ],
+          "betePoseA": true,
+          "betePoseB": true
+        },
+        "geste:2026-09-30|unterkunft|0": {
+          "statut": "PASS",
+          "lu": {
+            "ligne_B": "VT2609-TEST Konflikt B 1789315078237 🛏 B1 · ⚠ 7 DOPPELT Mi., 30.09.2026 📅 Datum wählen 📅 ↩ auszieht heute",
+            "toastsB": [
+              {
+                "typ": "warn",
+                "texte": "⚠ Bett B1 ×8 · 2026-09-30–2026-09-30 · VT2609-TEST Konflikt A 1789236104924 · 2026-09-30–… · VT2609-TEST Konflikt B 1789236104924 · 2026-09-30–2026-09-30 · VT2609-TEST Konflikt A 1789313269411 · 2026-09-30–… · VT2609-TEST Konflikt B 1789313269411 · 2026-09-30–2026-09-30 · VT2609-TEST Konflikt A 1789314491649 · 2026-09-30–… · VT2609-TEST Konflikt B 1789314491649 · 2026-09-30–2026-09-30 · VT2609-TEST Konflikt A 1789315078237"
+              }
+            ]
+          },
+          "grund": ""
         }
       },
       "console_erreurs": [],
       "ladungen": 3
     }
   ],
-  "verdict": "ROUGE",
+  "verdict": "VERT",
   "kamera": null,
   "sitzung": "VIVANTE",
   "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-unterkunft",
@@ -49,7 +88,7 @@
     "lebt": true,
     "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
     "zustand": "angemeldet",
-    "sekunden": 1,
+    "sekunden": 0,
     "gesehen": {
       "seitenleiste": true,
       "maApp": false,
@@ -58,7 +97,7 @@
       "neuesPasswort": false,
       "keinZugang": false,
       "keinNetz": false,
-      "titel": "? · Guten Morgen 👋 · JOSAN"
+      "titel": "? · Guten Morgen 👋 · ✕"
     },
     "profilwahlDurchschritten": false,
     "lesefehler": null,
@@ -70,7 +109,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-11T19:30:15.000Z",
+    "echeance": "2026-09-13T16:06:43.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"

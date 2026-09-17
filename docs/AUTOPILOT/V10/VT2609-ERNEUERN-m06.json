@@ -1,0 +1,154 @@
+{
+  "joue_le": "2026-09-12T22:08:07.803Z",
+  "rapport": "VT2609-ERNEUERN-m06.json",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-verwaltung --filtre rz-vw-dokument-erneuern",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "rz-vw-dokument-erneuern",
+      "origine": "VT2609 · REZEPTE §7.21(1) — la Verwaltung renouvelle l'examen médical de M06 et M12 le jour de son expiration",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "Administrator actif"
+        },
+        {
+          "ok": true,
+          "phrase": "écran « Dokumente & Scheine » atteint"
+        },
+        {
+          "ok": true,
+          "phrase": "renouvelé"
+        }
+      ],
+      "mesures": {
+        "build_beim_start": {
+          "serviert": "qOUetKp4",
+          "seite": "qOUetKp4",
+          "nachgeladen": 0
+        },
+        "sprache": {
+          "gesetzt": false,
+          "vorher": "de",
+          "nachher": "de",
+          "grund": "déjà dans cette langue"
+        },
+        "navi_wahl_personal_kosten_dokumente_scheine": {
+          "wo": "gruppe",
+          "imGruppe": 7,
+          "imMenu": 24
+        },
+        "erneuern:m06:avant": [
+          {
+            "i": 0,
+            "titre": "🔒 Psychologische Untersuchung",
+            "texte": "🔒 Psychologische Untersuchung LÄUFT AB · 0 TAGE 👤 M06 Andrei Popescu 📅 bis 30.09.26",
+            "chip": "LÄUFT AB · 0 TAGE",
+            "aCrayon": false
+          },
+          {
+            "i": 7,
+            "titre": "🔒 Psychologische Untersuchung",
+            "texte": "🔒 Psychologische Untersuchung ⚠ VORAUSSETZUNG LÄUFT AB · 0 TAGE 🗑 📅 ausgestellt: 15.01.26 ⏳ bis: 30.09.26 ✓ GEPRÜFT · VT2609 VERWALTUNG · PETRA SOMMER · 23.09.2026, 00:00 ? unklar✕ ungültig 🔒 Medizinisch — Inhalt nur im Menü „Medizinische Unterlagen“ (prot",
+            "chip": "⚠ VORAUSSETZUNG",
+            "aCrayon": false
+          }
+        ],
+        "erneuern:m06:apres": [
+          {
+            "i": 0,
+            "titre": "🔒 Psychologische Untersuchung",
+            "texte": "🔒 Psychologische Untersuchung LÄUFT AB · 0 TAGE 👤 M06 Andrei Popescu 📅 bis 30.09.26",
+            "chip": "LÄUFT AB · 0 TAGE",
+            "aCrayon": false
+          },
+          {
+            "i": 8,
+            "titre": "🔒 Psychologische Untersuchung",
+            "texte": "🔒 Psychologische Untersuchung ⚠ VORAUSSETZUNG LÄUFT AB · 0 TAGE 🗑 📅 ausgestellt: 15.01.26 ⏳ bis: 30.09.26 ✓ GEPRÜFT · VT2609 VERWALTUNG · PETRA SOMMER · 23.09.2026, 00:00 ? unklar✕ ungültig 🔒 Medizinisch — Inhalt nur im Menü „Medizinische Unterlagen“ (prot",
+            "chip": "⚠ VORAUSSETZUNG",
+            "aCrayon": false
+          },
+          {
+            "i": 23,
+            "titre": "🔒 Psychologische Untersuchung",
+            "texte": "🔒 Psychologische Untersuchung ⚠ VORAUSSETZUNG GÜLTIG 🗑 📅 ausgestellt: 30.09.26 ⏳ bis: 30.09.27 ⚠ NOCH NICHT KONTROLLIERT ✓ geprüft? unklar✕ ungültig 🔒 Medizinisch — Inhalt nur im Menü „Medizinische Unterlagen“ (protokolliert).",
+            "chip": "⚠ VORAUSSETZUNG",
+            "aCrayon": false
+          }
+        ],
+        "schreibungen_vor_schliessen": {
+          "sekunden": 1.1,
+          "noch_in_flug": 0
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 2
+    }
+  ],
+  "verdict": "VERT",
+  "kamera": null,
+  "sitzung": "VIVANTE",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-verwaltung",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 0,
+    "gesehen": {
+      "seitenleiste": true,
+      "maApp": false,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "? · Guten Tag 👋 · ✕"
+    },
+    "profilwahlDurchschritten": false,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
+    "echeance": "2026-09-12T23:01:51.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_couloir",
+    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
+    "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-vt2609-verwaltung\\JOSAN-COULOIR.json absent)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": false,
+    "durchschritten": false,
+    "durch_die_garde": false
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 3,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 2,
+    "hochrechnung_je_tag": 24,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

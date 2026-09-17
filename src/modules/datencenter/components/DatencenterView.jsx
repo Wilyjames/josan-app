@@ -141,6 +141,36 @@ export default function DatencenterView({ data, toast, drole = "" }) {
       toast && toast(tt("Bearbeitungsstand entfernt — im Verlauf dokumentiert."));
     } catch (e) { toast && toast(tt((e && e.message) || "Entfernen fehlgeschlagen"), "err"); }
   };
+  // ------------------------------------------------------------
+  //  17.09.2026 — POURQUOI CE GESTE NE PEUT PLUS ÊTRE MUET. Le `<select>` de
+  //  la colonne « Stand » lançait `dz.bearbStatusSetzen` sans l'attendre ni
+  //  regarder ce qu'il rendait. Or la porte du domaine `dateien`
+  //  (`dateienRepository.statusSetzen`, R21 ④) REFUSE EN SILENCE un profil
+  //  qui se nomme hors de la matrice : la chaîne rend `null`, rien n'est
+  //  écrit, et l'utilisateur voyait sa ligne garder la valeur choisie le
+  //  temps d'un rendu puis revenir, sans un mot. Le voisin
+  //  `DokumentPruefDialog` fait déjà le geste honnête pour la réclamation
+  //  (« Anforderung nicht gesendet … ») ; c'est la même porte, prise par son
+  //  second appelant. `dz.refresh()` sur le refus repeint la colonne sur
+  //  l'état RÉEL — un contrôle ne reste pas peint sur un fait qui n'a pas eu
+  //  lieu.
+  // ------------------------------------------------------------
+  const standSetzen = async (d, status) => {
+    try {
+      const r = await dz.bearbStatusSetzen(d.id, status, akteur);
+      if (!r) {
+        dz.refresh();
+        // Le motif est dit avec DEUX clefs déjà traduites dans les cinq
+        // langues (« Speichern fehlgeschlagen » + « Keine Berechtigung ») :
+        // une tournure neuve n'aurait parlé qu'allemand, et le refus muet
+        // serait resté muet pour cinq sixièmes de la maison.
+        toast && toast(`${tt("Speichern fehlgeschlagen")} — ${tt("Keine Berechtigung")}`, "warn");
+      }
+    } catch (e) {
+      dz.refresh();
+      toast && toast(tt((e && e.message) || "Speichern fehlgeschlagen"), "err");
+    }
+  };
   const bearbeitenSpeichern = async () => {
     await dz.dokumentSetzen(bearbeiten.id, { name: bearbeiten.name, kategorie: bearbeiten.kategorie }, akteur);
     setBearbeiten(null);
@@ -332,7 +362,7 @@ export default function DatencenterView({ data, toast, drole = "" }) {
                     <td data-l={tt("Von")}>{d.wer || "—"}</td>
                     <td className="no-print" data-l={tt("Stand")}>
                       <select className="inp sm" value={d.bearbStatus || "neu"}
-                        onChange={(e) => dz.bearbStatusSetzen(d.id, e.target.value, akteur)}>
+                        onChange={(e) => standSetzen(d, e.target.value)}>
                         {BEARB_STATUS.map((st) =>
                           <option key={st} value={st}>{bearbMeta(st).ic + " " + tt(bearbMeta(st).label)}</option>)}
                       </select>

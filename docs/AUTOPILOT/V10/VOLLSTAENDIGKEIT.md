@@ -1,4 +1,4 @@
-# V10 · ÉTAT DE LA COMPLÉTUDE (généré le 2026-09-04)
+# V10 · ÉTAT DE LA COMPLÉTUDE (généré le 2026-09-12)
 
 Le garde énumère ce que la fusion doit revendiquer et le compare à la
 table de répartition (ZUTEILUNG.json). ROUGE tant qu'un élément est
@@ -7,16 +7,40 @@ orphelin : la complétude se conquiert, elle ne s'affirme pas.
 | garde | à revendiquer | revendiqués | orphelins | verdict |
 |---|---|---|---|---|
 | G1 · TESTs du ledger A | 100 | 100 | 0 | VERT |
-| G4 · entrées du Wortlaut | 169 | 169 | 0 | VERT |
+| G4 · entrées du Wortlaut | 197 | 169 | 28 | ROUGE |
 | G6 · défauts n155..n<NNN> | 189 | 189 | 0 | VERT |
 | G7 · fins ouvertes (RESERVE) | 30 | 30 | 0 | VERT |
-| G8 · portes d'écriture avec écran | 304 | 304 | 0 | VERT |
+| G8 · portes d'écriture avec écran | 354 | 340 | 14 | ROUGE |
 
 G2 et G3 se vérifient dossier par dossier (formulaire) ; G5 par les
 balayages, quand la répartition aura commencé.
 
-**G8 · un écran par porte** — 304 portes d'écriture, 0 sans écran, 142 sans garde de rôle chez l'appelant, 7 tolérées (docs/AUTOPILOT/V10/G8-BEKANNT.json).
+**G8 · un écran par porte** — 354 portes d'écriture, 14 sans écran, 161 sans garde de rôle chez l'appelant, 7 tolérées (docs/AUTOPILOT/V10/G8-BEKANNT.json).
 
+Portes d'écriture SANS ÉCRAN (G8) :
+
+- `dokumentation/dokumentationRepository.archivieren` — src/modules/dokumentation/repository.js:984
+- `dokumentation/dokumentationRepository.monatArchivieren` — src/modules/dokumentation/repository.js:1033
+- `fahrgemeinschaft/fahrgemeinschaftRepository.mitarbeiterEntfernt` — src/modules/fahrgemeinschaft/repository.js:358
+- `fahrgemeinschaft/fahrgemeinschaftRepository.fahrerAusgefallen` — src/modules/fahrgemeinschaft/repository.js:419
+- `fahrgemeinschaft/fahrgemeinschaftRepository.fahrerZurueck` — src/modules/fahrgemeinschaft/repository.js:449
+- `fahrgemeinschaft/fahrgemeinschaftenRepository.mitarbeiterEntfernt` — src/modules/fahrgemeinschaft/repository.js:869
+- `fahrgemeinschaft/fahrgemeinschaftenRepository.fahrerAusgefallen` — src/modules/fahrgemeinschaft/repository.js:945
+- `fahrgemeinschaft/fahrgemeinschaftenRepository.fahrerZurueck` — src/modules/fahrgemeinschaft/repository.js:981
+- `lohn/lohnRepository.dokumentSperre` — src/modules/lohn/repository.js:431
+- `lohn/lohnRepository.klaerungSperre` — src/modules/lohn/repository.js:460
+- `lohn/lohnRepository.ohneSatzSperre` — src/modules/lohn/repository.js:478
+- `material/materialRepository.mitarbeiterEntfernt` — src/modules/material/repository.js:1792
+- `unterkunft/unterkunftRepository.mitarbeiterEntfernt` — src/modules/unterkunft/repository.js:621
+- `lib/files.js.dateiEntfernen` — src/lib/files.js:100
+
+## G4 · entrées du Wortlaut : orphelins
+
+189 · 190 · 191 · 192 · 193 · 194 · 195 · 196 · 197 · 198 · 199 · 200 · 201 · 202 · 203 · 204 · 205 · 206 · 207 · 208 · 209 · 210 · 211 · 212 · 213 · 214 · 215 · 216
+
+## G8 · portes d'écriture avec écran : orphelins
+
+dokumentation/dokumentationRepository.archivieren · dokumentation/dokumentationRepository.monatArchivieren · fahrgemeinschaft/fahrgemeinschaftRepository.mitarbeiterEntfernt · fahrgemeinschaft/fahrgemeinschaftRepository.fahrerAusgefallen · fahrgemeinschaft/fahrgemeinschaftRepository.fahrerZurueck · fahrgemeinschaft/fahrgemeinschaftenRepository.mitarbeiterEntfernt · fahrgemeinschaft/fahrgemeinschaftenRepository.fahrerAusgefallen · fahrgemeinschaft/fahrgemeinschaftenRepository.fahrerZurueck · lohn/lohnRepository.dokumentSperre · lohn/lohnRepository.klaerungSperre · lohn/lohnRepository.ohneSatzSperre · material/materialRepository.mitarbeiterEntfernt · unterkunft/unterkunftRepository.mitarbeiterEntfernt · lib/files.js.dateiEntfernen
 
 <!-- 03.09.2026 ~21h, COULOIR C (le calcul pur) : QUATRIEME effacement de
      l ANNEXE ci-dessous, par la relance de mesure de ce couloir

@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-11T19:55:55.381Z",
+  "joue_le": "2026-09-12T19:38:31.743Z",
   "rapport": "VT2609-RZ-statistiker-rz-stat-zuordnung.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-statistiker --filtre rz-stat-zuordnung",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -25,36 +25,42 @@
         },
         {
           "ok": true,
-          "phrase": "2026-09-30|statistiker|5 · Affecte la position « Kfz-Steuer » (50 €) à VT2609-B04 Saarbrücken, ma : PASS"
+          "phrase": "2026-10-06|statistiker|0 · Affecte la position « Innenreinigung » (150 €) à VT2609-B07 Kaiserslau : PASS"
         }
       ],
       "mesures": {
         "build_beim_start": {
-          "serviert": "C8sNuizA",
-          "seite": "C8sNuizA",
+          "serviert": "CWr087Vg",
+          "seite": "CWr087Vg",
           "nachgeladen": 0
+        },
+        "sprache": {
+          "gesetzt": false,
+          "vorher": "de",
+          "nachher": "de",
+          "grund": "déjà dans cette langue"
         },
         "navi_wahl_statistik_kosten_zuordnung": {
           "wo": "gruppe",
           "imGruppe": 4,
           "imMenu": 17
         },
-        "stat_zuordnung_ouvrir_2026-09-30|statistiker|5": {
+        "stat_zuordnung_ouvrir_2026-10-06|statistiker|0": {
           "ok": true
         },
-        "stat_zuordnung_choisir_2026-09-30|statistiker|5": {
+        "stat_zuordnung_choisir_2026-10-06|statistiker|0": {
           "ok": true
         },
-        "geste:2026-09-30|statistiker|5": {
+        "geste:2026-10-06|statistiker|0": {
           "statut": "PASS",
           "lu": {
-            "carte": "💶 Kfz-Steuer manuell zugeordnet 50,00 € Steuern & Versicherung (Kfz) 📅 30.09.26 ↗ Fuhrpark 🎯 Vorschlag: Pauschal auf alle Baustellen (nach Einsatztagen) → VT2609-B04 Saarbrücken · Statistiker · 30.09.26 Vorschlag annehmen Manuell zuordnen Ablehnen → pauschal Zurücksetzen",
-            "cartes_nb": 115
+            "carte": "💶 Innenreinigung manuell zugeordnet 150,00 € Freie Kategorie 📅 06.10.26 ↗ Fuhrpark 🎯 Vorschlag: Pauschal auf alle Baustellen (nach Einsatztagen) → VT2609-B07 Kaiserslautern · Statistiker · 06.10.26 Vorschlag annehmen Manuell zuordnen Ablehnen → pauschal Zurücksetzen",
+            "cartes_nb": 123
           },
           "grund": ""
         },
         "schreibungen_vor_schliessen": {
-          "sekunden": 2.5,
+          "sekunden": 1,
           "noch_in_flug": 0
         }
       },
@@ -80,7 +86,7 @@
       "neuesPasswort": false,
       "keinZugang": false,
       "keinNetz": false,
-      "titel": "? · Guten Morgen 👋 · JOSAN"
+      "titel": "? · Guten Morgen 👋 · ✕"
     },
     "profilwahlDurchschritten": false,
     "lesefehler": null,
@@ -92,7 +98,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-11T20:37:32.000Z",
+    "echeance": "2026-09-12T20:19:37.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"

@@ -471,7 +471,14 @@ export function lnBaustellenboxen(week, lnState = {}, sd = null) {
       needsLn: zaehlt && lnStatus !== "akzeptiert",
       needsRe: zaehlt && !reFlag,
       zuordnungTyp: (boxRec && boxRec.typ) || (lnStatus === "akzeptiert" ? "manuell" : "vorschlag"),
-      bestaetigt: !!(boxRec && boxRec.bestaetigt) || lnStatus === "akzeptiert",
+      // La porte `boxZuordnungAufheben` relit `ln[boxKey].bestaetigt` et refuse
+      // tout le reste (« Für diese Baustelle ist kein Leistungszeitraum
+      // bestätigt »). L'écran doit lire LA MÊME CHOSE QU'ELLE, jamais une copie
+      // élargie : `lnStatus === "akzeptiert"` couvre aussi les seuls haken du
+      // plan (import v1, alsErhalten jour par jour), où aucun Leistungszeitraum
+      // n'a jamais été confirmé — le bouton de reprise s'offrait alors pour un
+      // geste que la porte allait refuser.
+      bestaetigt: !!(boxRec && boxRec.bestaetigt),
       // Vorschlag = span de jours zählenden proposé par l'app (von→bis).
       vorschlag: { vonD, bisD, von, bis, tage: zaehlendTage },
     });
@@ -898,6 +905,24 @@ export const VERLAUF_LABEL = {
   rechnung_vorschlag_wiederhergestellt: { label: "Rechnungs-Vorschlag wiederhergestellt", ic: "€", farbe: "blue" },
   tankbeleg_zugeordnet:  { label: "Tankbeleg einem Baustellenkasten zugeordnet", ic: "⛽", farbe: "blue" },
   tankbeleg_aufgehoben:  { label: "Tankbeleg-Zuordnung aufgehoben", ic: "⛽", farbe: "amber" },
+  // Douze actions de ce module écrivaient bien `domaene: "ln"` — donc elles
+  // remontaient dans cet onglet — sans jamais avoir de ligne ici : `verlaufMeta`
+  // retombait sur le nom technique, et l'auditeur lisait « ln_zeitraum_aufgehoben »
+  // en gras. Les libellés sont repris MOT POUR MOT de `verlauf/aktionen.js`, la
+  // table de la maison, pour que les deux journaux nomment le même geste pareil.
+  ln_angefordert:        { label: "Leistungsnachweis angefordert", ic: "📨", farbe: "amber" },
+  ln_anfrage_erinnert:   { label: "An den Leistungsnachweis erinnert", ic: "🔔", farbe: "amber" },
+  ln_anfrage_erledigt:   { label: "Anforderung des Leistungsnachweises erledigt", ic: "✓", farbe: "green" },
+  ln_akzeptanz_zurueckgenommen: { label: "Annahme des Leistungsnachweises zurückgenommen", ic: "↩", farbe: "amber" },
+  ln_entkoppelt:         { label: "Leistungsnachweis entkoppelt", ic: "↔", farbe: "amber" },
+  ln_entfernt:           { label: "Leistungsnachweis entfernt", ic: "🗑", farbe: "amber" },
+  ln_zeitraum_aufgehoben:{ label: "LN-Zeitraum aufgehoben", ic: "↩", farbe: "amber" },
+  datei_wiederhergestellt: { label: "Datei wiederhergestellt", ic: "♻", farbe: "green" },
+  klaerung_gefragt:      { label: "Klärung angefragt", ic: "❓", farbe: "amber" },
+  klaerung_beantwortet:  { label: "Klärung beantwortet", ic: "💬", farbe: "blue" },
+  klaerung_abgeschlossen:{ label: "Klärung abgeschlossen", ic: "✓", farbe: "green" },
+  tankbeleg_zuordnung_freigegeben: { label: "Zuordnung des Tankbelegs freigegeben", ic: "⛽", farbe: "green" },
+  tankbeleg_zuordnung_verworfen:   { label: "Zuordnung des Tankbelegs verworfen", ic: "⛽", farbe: "slate" },
 };
 export const verlaufMeta = (aktion) =>
   VERLAUF_LABEL[aktion] || { label: aktion || "Aktion", ic: "•", farbe: "slate" };

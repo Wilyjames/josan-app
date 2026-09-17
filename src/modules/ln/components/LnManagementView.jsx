@@ -32,7 +32,7 @@ import {
   dateienVonEintrag, ungeleseneDateien, entscheidungGesperrt,
 } from "../management.js";
 // Cahier §3/§4 (Bloc 4.3) : le fil de clarification rattaché à la Schicht.
-import { klaerungRepository, klaerungenFuer, KLAERUNG_QK } from "../klaerung.js";
+import { klaerungRepository, klaerungenFuer, offeneKlaerungen, KLAERUNG_QK } from "../klaerung.js";
 // 04.09.2026 — qui reprend une décision LN : la MÊME liste que la porte.
 import { lnEntscheider } from "../managementRepository.js";
 import { useLnManagement } from "../hooks.js";
@@ -213,6 +213,20 @@ export default function LnManagementView(props) {
 
   if (!week) return <div className="empty">{tt("Keine Woche vorhanden.")}</div>;
 
+  // ============================================================
+  //  17.09.2026 — LE FIL DE DÉCISION QUI QUITTAIT L'ÉCRAN.
+  //  Le fil de Klärung n'est rendu que par `EintragCard`, donc seulement tant
+  //  que la Schicht reste dans la file « ohne LN/RE ». Or la réponse de
+  //  l'Einsatzleitung sonne chez le LN-Management avec `ziel.view = "ln"` et
+  //  la fiche lui demande de CLORE le fil par une décision documentée : si le
+  //  LN a été accepté entre-temps, la carte disparaît, la question reste
+  //  ouverte pour toujours, et la cloche mène à un écran où il n'y a plus
+  //  rien. Ces Schichten-là reviennent ici — les mêmes cartes, le même fil.
+  // ============================================================
+  const klaerNachzuegler = (mgmt.liste || []).filter((e) =>
+    !arbeit.some((a) => a.key === e.key)
+    && offeneKlaerungen(klaerungenFuer(alleKlaerungen, { weekTag: week.tag, bi: e.bi, tag: e.d })).length > 0);
+
   // ------------------------------------------------------------
   //  Test final 10.08 · S-083/S-084 — LE CIRCUIT ÉTAIT BLOQUÉ.
   //
@@ -312,11 +326,23 @@ export default function LnManagementView(props) {
     const ziele = reZuordnungZiele(week, e, lnState, data.stammdaten);
     setZuordZiel(e.key); setZielKey(ziele[0] ? ziele[0].key : "");
   };
+  // ============================================================
+  //  17.09.2026 — UN REFUS DE LA PORTE SE DIT, ET LA SAISIE RESTE.
+  //  Les panneaux de reprise de cet écran (akzeptanzZurueck, entkoppeln,
+  //  boxZuordnungAufheben, dateiLoeschen, dateiWiederherstellen) entourent
+  //  tous leur appel et rendent `toast(err.message, "err")`. Les envois
+  //  ci-dessous ne le faisaient pas, alors que les portes qu'ils appellent
+  //  REFUSENT un mois clos (neuZuordnen, boxNeuZuordnen). Le panneau se
+  //  fermait, rien ne bougeait, et le refus partait en rejet de promesse non
+  //  capté : l'écran mentait par son silence. On dit l'erreur ET on laisse le
+  //  panneau ouvert — ce qui a été saisi attend visiblement son second essai.
+  // ============================================================
   const zuordnenSenden = async (e) => {
     const ziele = reZuordnungZiele(week, e, lnState, data.stammdaten);
     const ziel = ziele.find((z) => z.key === zielKey);
     if (!ziel) return toast && toast(tt("Bitte ein Ziel wählen"), "warn");
-    await mgmt.neuZuordnen(e, ziel);
+    try { await mgmt.neuZuordnen(e, ziel); }
+    catch (err) { return toast && toast(err.message, "err"); }
     setZuordZiel(null);
   };
   const schreibenStart = (e) => { setSchreibZiel(e.key); setSchreibTxt(""); };
@@ -340,7 +366,8 @@ export default function LnManagementView(props) {
   const alleSenden = async () => {
     const von = aVon, bis = aBis;
     if (von == null || bis == null || von > bis) return toast && toast(tt("Bitte einen gültigen Zeitraum wählen"), "warn");
-    await mgmt.zeitraumAufAlleAnwenden(von, bis);
+    try { await mgmt.zeitraumAufAlleAnwenden(von, bis); }
+    catch (err) { return toast && toast(err.message, "err"); }
     setAlleZiel(null);
   };
   // « LN nach A-Nummer anwenden » (Wortlaut §139) — A-Nummer, éventuellement ∩ Zeitraum.
@@ -354,7 +381,8 @@ export default function LnManagementView(props) {
     if (!anrVal) return toast && toast(tt("Bitte eine A-Nummer wählen"), "warn");
     if (anrImZeitraum && (anrVon == null || anrBis == null || anrVon > anrBis))
       return toast && toast(tt("Bitte einen gültigen Zeitraum wählen"), "warn");
-    await mgmt.lnAnrAnwenden(anrVal, anrImZeitraum ? anrVon : null, anrImZeitraum ? anrBis : null);
+    try { await mgmt.lnAnrAnwenden(anrVal, anrImZeitraum ? anrVon : null, anrImZeitraum ? anrBis : null); }
+    catch (err) { return toast && toast(err.message, "err"); }
     setAnrZiel(null);
   };
   // Réassignation d'une box à une autre Baustellenbox.
@@ -365,7 +393,8 @@ export default function LnManagementView(props) {
   const boxZuordnenSenden = async (box) => {
     const ziel = (boxen || []).find((b) => b.key === boxZielKey);
     if (!ziel) return toast && toast(tt("Bitte ein Ziel wählen"), "warn");
-    await mgmt.boxNeuZuordnen(box, ziel);
+    try { await mgmt.boxNeuZuordnen(box, ziel); }
+    catch (err) { return toast && toast(err.message, "err"); }
     setBoxZuordZiel(null);
   };
   // Source (c) : le LN-Manager uploade lui-même le LN de la box.
@@ -375,8 +404,11 @@ export default function LnManagementView(props) {
     ev.target.value = "";
     const box = uploadBox.current;
     if (!f || !box) return;
-    await mgmt.lnSelbstHochladen(box, f);
-    uploadBox.current = null;
+    try { await mgmt.lnSelbstHochladen(box, f); }
+    catch (err) { toast && toast(err.message, "err"); }
+    // La box ciblée se libère dans tous les cas : l'échec se redit au clic
+    // suivant, il ne laisse pas un dépôt armé sur une cible périmée.
+    finally { uploadBox.current = null; }
   };
 
   // -------------------- Carte d'un Baustellen-Tag --------------------
@@ -597,7 +629,12 @@ export default function LnManagementView(props) {
                     <input className="inp w-text" placeholder={tt("Finale Entscheidung …")}
                       value={entschTxt} onChange={(ev) => setEntschTxt(ev.target.value)} />
                     <button className="btn-mini" onClick={async () => {
-                      try { await klaerungRepository.abschliessen(k.id, entschTxt, tt("LN-Management")); setEntschTxt(""); setKorrKlaer(null); toast(tt("Klärung abgeschlossen ✓")); }
+                      // n°159 — un fil se signe d'un NOM, pas d'une qualité. Le
+                      // libellé de rôle passait dans `entschiedenVon` et dans
+                      // la trace, et `tt()` l'aurait de plus traduit : sur un
+                      // poste turc la décision aurait porté un mot turc. C'est
+                      // la personne de la session (`akteur`) qui décide.
+                      try { await klaerungRepository.abschliessen(k.id, entschTxt, akteur); setEntschTxt(""); setKorrKlaer(null); toast(tt("Klärung abgeschlossen ✓")); }
                       catch (err) { toast(err.message, "err"); }
                     }}>{tt("Abschließen")}</button>
                     {korrKlaer === k.id &&
@@ -618,7 +655,7 @@ export default function LnManagementView(props) {
                 <button className="btn-mini" onClick={async () => {
                   try {
                     await klaerungRepository.fragen({ ref: { weekTag: week.tag, bi: e.bi, tag: e.d },
-                      baustelle: e.title, frage: klaerTxt, dateien: klaerDateien }, tt("LN-Management"));
+                      baustelle: e.title, frage: klaerTxt, dateien: klaerDateien }, akteur);
                     setKlaerZiel(null); setKlaerDateien([]);
                     toast(tt("Frage gestellt — die Einsatzleitung ist benachrichtigt."));
                   } catch (err) { toast(err.message, "err"); }
@@ -725,6 +762,15 @@ export default function LnManagementView(props) {
                 title={bNiemand ? tt("Niemand ist für diese Baustelle eingeplant — es kann niemand angeschrieben werden.") : bEmpf}
                 onClick={() => mgmt.sakraAnschreiben(box)}>
                 {bz.anTeam ? `📨 ${tt("Team anschreiben")}` : `⭐ ${tt("Sakra anschreiben")}`}</button>
+              {/* La réclamation formelle vivait dans la SEULE branche « un LN a
+                  déjà été déposé » — elle manquait donc exactement là où elle
+                  sert : le Sakra n'a rien rendu. La fiche ne lui connaît aucune
+                  précondition d'upload (« un chantier attend encore son LN et
+                  le Sakra-Kanal ne suffit pas »). Un simple message se perd
+                  dans un fil ; l'Anfrage, elle, se relance, se voit dans les
+                  Anträge du Mitarbeiter, et se referme seule au dépôt. */}
+              <button className="btn-mini" onClick={() => mgmt.lnAnfordern(box)}>
+                📨 {offeneAnfrage(box) ? tt("Erneut erinnern") : tt("LN anfordern")}</button>
               <button className="linkbtn" onClick={() => lnUploadStart(box)}>🗂 {tt("LN selbst hochladen")}</button>
             </div>
           </div>}
@@ -998,6 +1044,14 @@ export default function LnManagementView(props) {
             : <div className="okrow">✓ <span>{tt("Alle Baustellen dieser Woche haben LN und RE.")}</span></div>}
         </Sec>}
 
+      {/* Les fils restés ouverts sur une Schicht désormais complète : la
+          décision finale se prend ici, sinon nulle part. */}
+      {seg === "offen" && klaerNachzuegler.length > 0 &&
+        <Sec n="❓" t="OFFENE KLÄRUNGEN — SCHICHT BEREITS VOLLSTÄNDIG"
+          sub="Fragen an die Einsatzleitung, deren Schicht LN und RE inzwischen hat. Ein Faden bleibt offen, bis er mit einer Entscheidung geschlossen ist — er verschwindet nicht mit der Baustelle aus der Arbeitsliste.">
+          {klaerNachzuegler.map((e) => EintragCard(e))}
+        </Sec>}
+
       {/* ---------- Bloc 8 (mission 48) : les LN s'appuient sur les données
            VALIDÉES — le Manager voit la présence réelle (Bloc 7), pas
            seulement le planning initial. Lecture seule ; les questions
@@ -1118,7 +1172,15 @@ export default function LnManagementView(props) {
                 const bau = d.baustelle || d.zielBaustelle || "";
                 const extra = [
                   d.wer && `Sakra: ${d.wer}`,
-                  d.grundId && `Grund: ${grundLabel(d.grundId)}`,
+                  d.grundId && `${tt("Grund")}: ${tt(grundLabel(d.grundId))}`,
+                  // Cahier §1 : le Verlauf porte « le motif, lorsqu'il est
+                  // obligatoire ». Quatre portes de cet écran l'exigent
+                  // (Zuordnung aufheben, Akzeptanz zurück, entkoppeln, Datei
+                  // löschen) et l'écrivent au journal — dans `grund`, jamais
+                  // dans `details`. La ligne ne lisait que `details` : le seul
+                  // endroit où se relisait le motif d'une suppression était le
+                  // billet du Papierkorb, qui disparaît à la restauration.
+                  !d.grundId && v.grund && `${tt("Grund")}: ${v.grund}`,
                   d.note && `„${d.note}“`,
                   d.vonBaustelle && d.zielBaustelle && `${d.vonBaustelle} → ${d.zielBaustelle}`,
                   d.anzahl && v.aktion === "ln_abgelehnt" && `${d.anzahl}× abgelehnt`,

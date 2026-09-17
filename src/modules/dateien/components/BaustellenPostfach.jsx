@@ -316,15 +316,25 @@ function AktionenPanel({ kasten, week, weeks, akteur, drole, rechnreg, updateWee
     if (!file) return;
     if (!ziele.length) return toast && toast(keinZielWort(), "warn");
     setBusy(true);
+    // 17.09.2026 — même grief que le ② du n°436, côté DÉPÔT cette fois : trois
+    // portes jouaient sous un seul `catch`, et « Upload fehlgeschlagen » ne
+    // disait pas laquelle avait cédé. Or ici la conséquence diffère du tout au
+    // tout : si la Zuordnung tombe, le Beleg EXISTE (visible au Leitstand) mais
+    // n'entre dans aucun dossier de chantier — il se rattache à la main depuis
+    // « Zuordnung ». L'écran doit nommer le maillon pour que ce geste soit
+    // possible. Le maillon en cours :
+    let schritt = tt("Datei");
     try {
       const pf = await prepFile(file, 1600);
       const fileId = uid();
       await saveFile(fileId, pf);
       const bet = clean(betrag) === "" ? null : parseFloat(String(betrag).replace(",", "."));
       const noteFull = [clean(note), `${tt("Einsatzzeitraum")} ${zeitraumLabel}`].filter(Boolean).join(" · ");
+      schritt = tt("Beleg");
       const { beleg } = await kraftstoffRepository.tankbelegDirektAnlegen({
         dateiId: fileId, belegBetrag: bet, note: clean(note), akteur, von: vD_iso, bis: bD_iso,
       });
+      schritt = tt("Zuordnung");
       await lnManagementRepository.tankbelegMehrfachZuordnen({
         belegId: beleg.id, ziele: ziele.map((z) => ({ baustelleKey: z.key, baustelle: z.title })),
         note: noteFull, modus: zielAnr ? "anr" : "zeitraum", anr: zielAnr || null, zrVon: vD_iso, zrBis: bD_iso, akteur,
@@ -335,7 +345,10 @@ function AktionenPanel({ kasten, week, weeks, akteur, drole, rechnreg, updateWee
       toast && toast(tt("Tankbeleg hinzugefügt") + cibleWort(ziele.length));
       onDone && onDone();
     } catch (e) {
-      toast && toast(tt("Upload fehlgeschlagen") + (e && e.message ? `: ${e.message}` : ""), "err");
+      // L'écran garde ce qui a déjà été fait : on relit avant de rendre la main.
+      qc.invalidateQueries({ queryKey: ["ln", "fuelreq"] });
+      qc.invalidateQueries({ queryKey: ["kraftstoff"] });
+      toast && toast(`${tt("Upload fehlgeschlagen")} (${schritt})${e && e.message ? `: ${e.message}` : ""}`, "err");
     } finally { setBusy(false); }
   };
 
@@ -1177,9 +1190,12 @@ export default function BaustellenPostfach(props) {
             : <div className="fns">{tt("Kein Material geplant.")}</div>}
         </Sec>
 
-        {/* ---------- Material aktuell vor Ort (QR-Verfolgung) ---------- */}
+        {/* ---------- Material aktuell vor Ort (QR-Verfolgung) ----------
+            17.09.2026 — cette section et « FOTOS » portaient le MÊME « 📷 » et
+            se suivent à l'écran : l'œil comme la sonde prenaient l'une pour
+            l'autre. Un pictogramme propre lève l'ambiguïté. */}
         {matVorOrt.length > 0 && (
-          <Sec ic="📷" t="MATERIAL AKTUELL VOR ORT (QR)"
+          <Sec ic="🧰" t="MATERIAL AKTUELL VOR ORT (QR)"
             chip={<span className={"wchip " + (matVorOrt.some((o) => o.ueberfaellig) ? "red" : "amber")}>{matVorOrt.length}</span>}
             sub="Aus dem Lager auf DIESE Baustelle ausgegeben und noch nicht zurück — per QR verfolgt. „⏰“ = Einsatz laut Plan vorbei ODER letzter Stand älter als 7 Tage — dringend zurückholen.">
             <div className="table-scroll tbl-karten"><table className="tbl">

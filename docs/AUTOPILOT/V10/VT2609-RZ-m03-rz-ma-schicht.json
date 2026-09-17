@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-11T19:12:23.680Z",
+  "joue_le": "2026-09-13T06:39:51.679Z",
   "rapport": "VT2609-RZ-m03-rz-ma-schicht.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m03 --filtre rz-ma-schicht",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -17,30 +17,36 @@
         },
         {
           "ok": true,
-          "phrase": "2026-10-04|mitarbeiter|2 · Bestätigung déjà acquise avant ce geste"
+          "phrase": "2026-10-07|einsatzleiter|2 · Bestätigung déjà acquise avant ce geste"
         },
         {
           "ok": true,
-          "phrase": "2026-10-04|mitarbeiter|2 · la Schicht relit « ✓ bestätigt » (pastille lue : « ✓ confirmé »)"
+          "phrase": "2026-10-07|einsatzleiter|2 · la Schicht relit « ✓ bestätigt » (pastille lue : « ✓ confirmé »)"
         },
         {
           "ok": true,
-          "phrase": "2026-10-04|mitarbeiter|2 · Check-in joué (unterwegs oui, vor Ort oui)"
+          "phrase": "2026-10-07|einsatzleiter|2 · Check-in joué (unterwegs oui, vor Ort oui)"
         },
         {
           "ok": true,
-          "phrase": "2026-10-04|mitarbeiter|2 · l'état « 🏁 Feierabend » se relit sur la Schicht (boutons lus : [{\"texte\":\"🚗 en route\",\"on\":false},{\"texte\":\"🟢 sur place\",\"on\":false},{\"texte\":\"🏁 feierabend\",\"on\":true}])"
+          "phrase": "2026-10-07|einsatzleiter|2 · l'état « 🏁 Feierabend » se relit sur la Schicht (boutons lus : [{\"texte\":\"🚗 en route\",\"on\":false},{\"texte\":\"🟢 sur place\",\"on\":false},{\"texte\":\"🏁 feierabend\",\"on\":true}])"
         },
         {
           "ok": true,
-          "phrase": "2026-10-04|mitarbeiter|2 · M03 confirme sa Schicht (B01 06:00-18:00), Check-in, Feierabend ; l'Ei : PASS"
+          "phrase": "2026-10-07|einsatzleiter|2 · Schicht M03 · VT2609-B01 Frankfurt · 150 SA · 08:00-17:16 · Ausgleich  : PASS"
         }
       ],
       "mesures": {
         "build_beim_start": {
-          "serviert": "C8sNuizA",
-          "seite": "C8sNuizA",
+          "serviert": "COVlNF1A",
+          "seite": "COVlNF1A",
           "nachgeladen": 0
+        },
+        "sprache": {
+          "gesetzt": false,
+          "vorher": "de",
+          "nachher": "de",
+          "grund": "déjà dans cette langue"
         },
         "ecran_mitarbeiter": {
           "ok": true
@@ -49,13 +55,16 @@
         "erst_login_ferme": {
           "present": false
         },
-        "geste:2026-10-04|mitarbeiter|2": {
+        "kontext_zerstoert": 1,
+        "geste:2026-10-07|einsatzleiter|2": {
           "statut": "PASS",
           "lu": {
             "avant": {
               "gefunden": true,
+              "jour_quelle": "quantieme",
+              "jours_a_l_ecran": 3,
               "baustelle_lu": "VT2609-B01 Frankfurt",
-              "horaire_lu": "06:00-18:00",
+              "horaire_lu": "08:00-17:16",
               "bst_pill": "✓ confirmé",
               "bst_boutons": [
                 "✕ Refuser"
@@ -77,8 +86,10 @@
             },
             "apres_bestaetigung": {
               "gefunden": true,
+              "jour_quelle": "quantieme",
+              "jours_a_l_ecran": 3,
               "baustelle_lu": "VT2609-B01 Frankfurt",
-              "horaire_lu": "06:00-18:00",
+              "horaire_lu": "08:00-17:16",
               "bst_pill": "✓ confirmé",
               "bst_boutons": [
                 "✕ Refuser"
@@ -100,8 +111,10 @@
             },
             "apres_checkin": {
               "gefunden": true,
+              "jour_quelle": "quantieme",
+              "jours_a_l_ecran": 3,
               "baustelle_lu": "VT2609-B01 Frankfurt",
-              "horaire_lu": "06:00-18:00",
+              "horaire_lu": "08:00-17:16",
               "bst_pill": "✓ confirmé",
               "bst_boutons": [
                 "✕ Refuser"
@@ -123,8 +136,10 @@
             },
             "apres_feierabend": {
               "gefunden": true,
+              "jour_quelle": "quantieme",
+              "jours_a_l_ecran": 3,
               "baustelle_lu": "VT2609-B01 Frankfurt",
-              "horaire_lu": "06:00-18:00",
+              "horaire_lu": "08:00-17:16",
               "bst_pill": "✓ confirmé",
               "bst_boutons": [
                 "✕ Refuser"
@@ -167,7 +182,7 @@
         }
       },
       "console_erreurs": [],
-      "ladungen": 2
+      "ladungen": 3
     }
   ],
   "verdict": "VERT",
@@ -179,7 +194,7 @@
     "lebt": true,
     "grund": "la coquille du Mitarbeiter est rendue (.maapp / nav.tabbar) : l'app ne se rend pas sans session",
     "zustand": "angemeldet_ma",
-    "sekunden": 0,
+    "sekunden": 1,
     "gesehen": {
       "seitenleiste": false,
       "maApp": true,
@@ -200,7 +215,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-11T19:39:37.000Z",
+    "echeance": "2026-09-13T07:39:53.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"
@@ -219,12 +234,12 @@
   },
   "takt_couloir_a_min": 180,
   "ladungen": {
-    "app": 3,
+    "app": 4,
     "garde": 1,
     "fremd": 0,
     "sondes_die_luden": 1,
-    "je_sonde": 2,
-    "hochrechnung_je_tag": 24,
+    "je_sonde": 3,
+    "hochrechnung_je_tag": 32,
     "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
     "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
   }

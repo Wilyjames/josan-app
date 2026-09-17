@@ -634,6 +634,12 @@ export function rezeptSpielen({ tag, profil, rezept, gesten, uhr = null }) {
       : `le lanceur n'a pas joué la recette (exit ${r.status}) : ${lanceur}`;
     lignes.push({
       id: g.id, tag: g.tag, profil_geste: g.profil, spieler: profil, rezept, familie: g.familie, text: g.text, ref: g.ref, params: g.params,
+      // 14.09.2026 — LES ANCRES DU DOCUMENT D ABBILDUNG, telles que la recette
+      // les a nommees en rendant son verdict (gesteErgebnis, sixieme argument).
+      // C est par elles que le registre des 191 pages colore ses 469 lignes :
+      // par identite, et non plus par un rapprochement de mots qui laissait
+      // grises des fonctions reellement jouees.
+      be: (m && Array.isArray(m.be) ? m.be : (Array.isArray(g.be) ? g.be : [])),
       statut, grund: m ? m.grund
         : (saute ? `la recette n'a pas ete JOUEE — le coureur l'a sautee : ${sonde.motif || "sans motif inscrit"}`
           : (sonde ? "la recette n'a pas rendu de verdict pour ce geste" : sansRapport)),

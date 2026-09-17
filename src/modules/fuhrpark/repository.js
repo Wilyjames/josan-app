@@ -673,8 +673,14 @@ const kv = {
     const alt = (S.kfzKosten || []).find((x) => x.id === id) || null;
     await sSet(FUHRPARK_KEY, { ...S, kfzKosten: S.kfzKosten.filter((x) => x.id !== id) });
     await spure({ aktion: "kfz_kosten_geloescht", ref: id,
-      vorher: alt ? (alt.art || alt.titel || null) : null, nachher: null,
+      // `kfzKostenSpeichern` écrit `bezeichnung`, jamais `titel` : le seul
+      // libellé lisible par un homme manquait des deux côtés de la ligne, et
+      // « VT2609-BE-FP4 Loeschprobe » se relisait « sonstiges ». Même forme
+      // que `kfz_kosten_erfasst`, pour que les deux lignes se comparent.
+      vorher: alt ? `${alt.art || "—"} · ${euro(alt.betrag)}${alt.bezeichnung ? ` · ${alt.bezeichnung}` : ""}` : null,
+      nachher: null,
       details: alt ? { fahrzeugId: alt.fahrzeugId || null, art: alt.art || null,
+        bezeichnung: alt.bezeichnung || alt.titel || null,
         betrag: alt.betrag ?? null, datum: alt.datum || null } : { unbekannt: true } });
     return { id };
   },
@@ -857,9 +863,18 @@ const kv = {
     const alt = (S.versicherungen || []).find((x) => x.id === id) || null;
     await sSet(FUHRPARK_KEY,{...S,versicherungen:(S.versicherungen||[]).filter((x)=>x.id!==id)});
     await spure({ aktion: "versicherung_geloescht", ref: id,
-      vorher: alt ? (alt.gesellschaft || alt.nummer || null) : null, nachher: null,
-      details: alt ? { fahrzeugId: alt.fahrzeugId || null, gesellschaft: alt.gesellschaft || null,
-        nummer: alt.nummer || null, gueltigBis: alt.gueltigBis || null } : { unbekannt: true } });
+      // `versicherungSpeichern` écrit `versicherungsnummer`, `von` et `bis` —
+      // jamais `gesellschaft`/`nummer`/`gueltigBis`, que seuls d'anciens
+      // enregistrements importés portent. La ligne sortait donc vide : on
+      // lisait qu'une police avait disparu sans jamais lire LAQUELLE. Les
+      // noms d'avant restent en repli pour ces enregistrements-là.
+      vorher: alt ? `${alt.versicherungsnummer || alt.gesellschaft || alt.nummer || "—"} · ${euro(alt.beitrag)} · ${alt.status || "—"}` : null,
+      nachher: null,
+      details: alt ? { fahrzeugId: alt.fahrzeugId || null, kennzeichen: alt.kennzeichen || null,
+        versicherungsnummer: alt.versicherungsnummer || alt.nummer || null,
+        gesellschaft: alt.gesellschaft || null, beitrag: euro(alt.beitrag),
+        von: alt.von || null, bis: alt.bis || alt.gueltigBis || null,
+        status: alt.status || null } : { unbekannt: true } });
     return {id};
   },
 

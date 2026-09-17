@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-11T19:26:05.139Z",
+  "joue_le": "2026-09-13T15:38:37.866Z",
   "rapport": "VT2609-RZ-m09-rz-ma-fahrgemeinschaft.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m09 --filtre rz-ma-fahrgemeinschaft",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -17,30 +17,68 @@
         },
         {
           "ok": true,
-          "phrase": "2026-10-07|fahrgemeinschaft|1 · Fahrgemeinschaft VT2609-B02 Mannheim · 08:00 · Fahrer M09 (MA-VT 2602) : PASS"
+          "phrase": "2026-10-04|fahrgemeinschaft|0 · Fahrgemeinschaft VT2609-B02 Mannheim · 06:00 · Fahrer M09 (MA-VT 2602) : PASS"
         }
       ],
       "mesures": {
         "build_beim_start": {
-          "serviert": "C8sNuizA",
-          "seite": "C8sNuizA",
+          "serviert": "AmdIjOH3",
+          "seite": "AmdIjOH3",
           "nachgeladen": 0
         },
-        "geste:2026-10-07|fahrgemeinschaft|1": {
+        "sprache": {
+          "gesetzt": false,
+          "vorher": "de",
+          "nachher": "de",
+          "grund": "déjà dans cette langue"
+        },
+        "geste:2026-10-04|fahrgemeinschaft|0": {
           "statut": "PASS",
           "lu": {
             "avant": {
               "gefunden": true,
-              "titel": "🚗 VT2609-B02 Mannheim · 2026-10-07",
+              "titel": "🚗 VT2609-B02 Mannheim · 2026-10-04",
               "chip": {
                 "klasse": "kf-chip blau",
                 "text": "SEN SÜRÜYORSUN"
               },
               "fakten": [
-                "🕓 Kalkış: 07:41",
+                "🕓 Kalkış: 05:41",
                 "📍 Buluşma noktası: Sammelplatz VT2609 Mannheim",
                 "🚙 MA-VT 2602",
-                "🧑‍🤝‍🧑 yolcu: M10 Tobias Reim"
+                "🧑‍🤝‍🧑 yolcu: M10 Tobias Reim, M06 Andrei Popescu"
+              ],
+              "knoepfe": [
+                {
+                  "picto": "✓",
+                  "text": "✓ Geliyorum",
+                  "aus": false
+                },
+                {
+                  "picto": "⚠",
+                  "text": "⚠ Sorun bildir",
+                  "aus": false
+                }
+              ],
+              "privatadressen": [],
+              "texte": "🚗 VT2609-B02 Mannheim · 2026-10-04 SEN SÜRÜYORSUN 🕓 Kalkış: 05:41 📍 Buluşma noktası: Sammelplatz VT2609 Mannheim 🚙 MA-VT 2602 🧑‍🤝‍🧑 yolcu: M10 Tobias Reim, M06 Andrei Popescu ✓ Geliyorum ⚠ Sorun bildir"
+            },
+            "treffpunkt_gelesen": true,
+            "clic": {
+              "ok": true
+            },
+            "apres": {
+              "gefunden": true,
+              "titel": "🚗 VT2609-B02 Mannheim · 2026-10-04",
+              "chip": {
+                "klasse": "kf-chip blau",
+                "text": "SEN SÜRÜYORSUN"
+              },
+              "fakten": [
+                "🕓 Kalkış: 05:41",
+                "📍 Buluşma noktası: Sammelplatz VT2609 Mannheim",
+                "🚙 MA-VT 2602",
+                "🧑‍🤝‍🧑 yolcu: M10 Tobias Reim, M06 Andrei Popescu"
               ],
               "knoepfe": [
                 {
@@ -55,12 +93,16 @@
                 }
               ],
               "privatadressen": [],
-              "texte": "🚗 VT2609-B02 Mannheim · 2026-10-07 SEN SÜRÜYORSUN 🕓 Kalkış: 07:41 📍 Buluşma noktası: Sammelplatz VT2609 Mannheim 🚙 MA-VT 2602 🧑‍🤝‍🧑 yolcu: M10 Tobias Reim ↩ Yine de gelmiyorum ⚠ Sorun bildir"
+              "texte": "🚗 VT2609-B02 Mannheim · 2026-10-04 SEN SÜRÜYORSUN 🕓 Kalkış: 05:41 📍 Buluşma noktası: Sammelplatz VT2609 Mannheim 🚙 MA-VT 2602 🧑‍🤝‍🧑 yolcu: M10 Tobias Reim, M06 Andrei Popescu ↩ Yine de gelmiyorum ⚠ Sorun bildir"
             },
-            "treffpunkt_gelesen": true,
-            "wo": "engagement déjà donné avant ce lauf"
+            "dauer_s": 0,
+            "neu_geladen": false
           },
           "grund": ""
+        },
+        "schreibungen_vor_schliessen": {
+          "sekunden": 1.5,
+          "noch_in_flug": 0
         }
       },
       "console_erreurs": [],
@@ -76,7 +118,7 @@
     "lebt": true,
     "grund": "la coquille du Mitarbeiter est rendue (.maapp / nav.tabbar) : l'app ne se rend pas sans session",
     "zustand": "angemeldet_ma",
-    "sekunden": 0,
+    "sekunden": 1.1,
     "gesehen": {
       "seitenleiste": false,
       "maApp": true,
@@ -97,7 +139,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-11T20:11:20.000Z",
+    "echeance": "2026-09-13T16:38:40.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"

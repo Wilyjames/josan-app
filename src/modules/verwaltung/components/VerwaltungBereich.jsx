@@ -1262,6 +1262,18 @@ function UrlaubTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRueckweg = 
     downloadDataUrl(v.fname || "Urlaubsantrag-Vorlage", f.data);
   };
 
+  // 17.09.2026 — LE RETOUR SE FAISAIT DÉFAIRE PAR L'ÉCRAN QUI L'OFFRE.
+  // `uebertragVerfallAufheben` retire la marque PUIS invalide la requête
+  // « verwaltung » : `vw.urlaubKonto` revient en objet NEUF, l'effet
+  // ci-dessous repart sur cette nouvelle référence et rebooke la marque dans
+  // la seconde — le bandeau réapparaissait avec un horodatage neuf, et le
+  // geste qui dément une péremption bookée sur la mauvaise année ne tenait
+  // que le temps d'un aller-retour réseau. L'année qu'un humain vient de
+  // démentir ne se rebooke donc plus tant que cet écran vit ; le 30.03
+  // suivant — ou un rechargement, si la déchéance est vraiment due — la
+  // repose par le chemin normal.
+  const verfallAufgehoben = useRef(new Set());
+
   // Bloc 10 : « remis à zéro le 30 mars … tracée et ne doit pas être
   // exécutée deux fois » — le verfall lui-même est DÉRIVÉ à la lecture
   // (urlaubRest : idempotent par construction, rien ne s'exécute deux
@@ -1278,6 +1290,7 @@ function UrlaubTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRueckweg = 
     // trace se produisent désormais le MÊME jour (marque anti-double : une
     // seule ligne par année, `uebertragVerfallBuchen`).
     if (isoDay(now) < `${jahr}-03-30`) return;
+    if (verfallAufgehoben.current.has(jahr)) return;
     const betroffene = mitarbeiter
       .filter((m) => { const k = vw.urlaubKonto[m.id]; return k && +k.uebertrag > 0 && !uebertragGueltig(k, now); })
       .map((m) => `${m.name} (${vw.urlaubKonto[m.id].uebertrag})`);
@@ -1565,7 +1578,17 @@ function UrlaubTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRueckweg = 
               okLabel="Aufheben"
               erfolg="Verfall aufgehoben — im Verlauf dokumentiert"
               toast={toast}
-              onGrund={(g) => vw.uebertragVerfallAufheben({ jahr: now.getFullYear(), grund: g, akteur, drole: rolle })} />
+              onGrund={async (g) => {
+                const jahr = now.getFullYear();
+                // La marque se pose AVANT l'appel : le rafraîchissement que la
+                // porte déclenche peut revenir avant nous, et l'effet du
+                // Verfall repartirait alors sans savoir qu'on vient de le
+                // démentir. Un refus de la porte (rôle, mois clos) la retire.
+                verfallAufgehoben.current.add(jahr);
+                try {
+                  return await vw.uebertragVerfallAufheben({ jahr, grund: g, akteur, drole: rolle });
+                } catch (e) { verfallAufgehoben.current.delete(jahr); throw e; }
+              }} />
           </div>
         )}
       </div>
@@ -1720,6 +1743,24 @@ function KostenTab({ vw, mitarbeiter, toast, baustellen = [], akteur, rolle = ""
                 <select className="inp" value={form.fahrzeugId || ""} onChange={(e) => setForm({ ...form, fahrzeugId: e.target.value })}>
                   <option value="">{tt("— kein Fahrzeug —")}</option>
                   {(fp.fahrzeuge || []).map((f) => <option key={f.id} value={f.id}>{f.kennzeichen}{f.name ? " · " + f.name : ""}</option>)}
+                </select></label>
+              {/* 17.09.2026 — LE RAMEAU MA SE LISAIT SANS POUVOIR S'ÉCRIRE.
+                  La colonne « Zuordnung » affiche « 👤 <nom> » et la porte
+                  garde `mitarbeiterId` depuis toujours ; aucun écran de la
+                  Verwaltung ne l'offrait à la saisie. L'option de repli suit
+                  le modèle de la Baustelle : rouvrir une ligne dont l'homme a
+                  quitté la maison ne doit pas effacer son rattachement en
+                  silence. */}
+              <label className="lbl">{tt("Mitarbeiter (optional)")}
+                <select className="inp" value={form.mitarbeiterId || ""} onChange={(e) => setForm({ ...form, mitarbeiterId: e.target.value })}>
+                  {/* Le repli du Fahrzeug a sa clef à lui ; celui du
+                      Mitarbeiter n'en a pas, alors il emprunte « kein
+                      Mitarbeiter genannt », déjà traduit dans les cinq
+                      langues, plutôt que de naître en allemand seul. */}
+                  <option value="">{`— ${tt("kein Mitarbeiter genannt")} —`}</option>
+                  {form.mitarbeiterId && !mitarbeiter.some((m) => m.id === form.mitarbeiterId)
+                    && <option value={form.mitarbeiterId}>{form.mitarbeiterId} · {tt("nicht mehr vorhanden")}</option>}
+                  {mitarbeiter.map((m) => <option key={m.id} value={m.id}>{m.name}</option>)}
                 </select></label>
             </div>
             <div className="kf-lt-akt">
@@ -1958,7 +1999,12 @@ function MedizinischTab({ vw, mitarbeiter, toast, akteur }) {
           <div className="kf-liste" style={{ marginTop: 10 }}>
             {docs.map((d) => {
               return (
-                <div key={d.id} className={"kf-item"}>
+                /* 17.09.2026 — UNE PIÈCE MÉDICALE SE DÉSIGNE. Les corbeilles
+                   voisines portent `data-archiv` / `data-papierkorb` ; ces
+                   cartes-ci ne portaient rien. Deux pièces du même type, sur
+                   le même homme, avec la même échéance étaient indiscernables
+                   — et c'est sur elles qu'on clique « löschen ». */
+                <div key={d.id} className={"kf-item"} data-dokument={d.id}>
                   <div className="kf-item-h">
                     <b className="kf-item-t">🔒 {d.typName}</b>
                     <span className="kf-chip grau">👤 {d.maName}{d.maFehlt ? " · " + tt("nicht mehr vorhanden") : ""}</span>
@@ -1969,8 +2015,13 @@ function MedizinischTab({ vw, mitarbeiter, toast, akteur }) {
                          pouvoir etre löschbar » — suppression confirmée, tracée. */}
                     <button className="linkbtn del no-print" title={tt("Dokument löschen")}
                       onClick={async () => {
+                        // n°360 : la question DIT sur quoi elle porte. Le type
+                        // et le nom ne suffisent pas — un homme peut porter
+                        // deux pièces du même type, et c'est l'échéance qui
+                        // les sépare (le dossier du personnel la nomme déjà).
                         if (!await frage({ titel: tt("Medizinisches Dokument löschen?"),
-                          text: `${d.typName} · ${d.maName}`, wort: tt("LÖSCHEN") })) return;
+                          text: [d.typName, d.maName, d.ablaufAm ? `${tt("bis")} ${tag(d.ablaufAm)}` : ""]
+                            .filter(Boolean).join(" · "), wort: tt("LÖSCHEN") })) return;
                         // 05.09.2026, S39 — le retrait d'une pièce MÉDICALE est
                         // le retrait qui doit le plus être signé : `akteur`
                         // part avec lui, et l'homme reçoit sa cloche.
@@ -2162,8 +2213,15 @@ function PsaKleidungTab({ vw, toast, akteur, rolle = "", darfRueckweg = false })
         <div className="sec-h"><span className="sec-n">🛒</span>
           <span className="sec-t">{tt("BESTELLUNGEN")} ({bestellungen.length})</span>
           <span className="grow" />
+          {/* 17.09.2026 — L'ARTICLE NON PLUS NE SE CHOISIT PAS TOUT SEUL.
+              Même leçon que le S21 du 05.09, deux écrans plus haut : le
+              formulaire s'ouvrait sur le PREMIER article du stock, et la
+              livraison crédite CE stock puis crée sa Kostenposition. Un
+              article qui vient de l'ordre du catalogue n'est pas un article
+              choisi. Ouvert à vide, la porte refuse en nommant ce qui manque
+              (« Artikel wählen oder benennen »). */}
           {!bestForm && <button className="btn-ghost sm no-print" style={{ margin: "0 12px" }}
-            onClick={() => setBestForm({ artikelId: (artikel[0] || {}).id || "", menge: "", lieferant: "", betrag: "", datum: "", status: "offen", notiz: "" })}>＋ {tt("Bestellung")}</button>}
+            onClick={() => setBestForm({ artikelId: "", menge: "", lieferant: "", betrag: "", datum: "", status: "offen", notiz: "" })}>＋ {tt("Bestellung")}</button>}
         </div>
         <div className="sec-b">
           {/* 05.09.2026, premium — les deux tuiles de montants prennent la

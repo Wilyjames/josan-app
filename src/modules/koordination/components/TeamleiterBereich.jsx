@@ -35,6 +35,11 @@ import {
   statusInfo, quelleInfo, prioInfo, istUeberfaellig,
   todosNachRolle, todosSortiert, todosFiltern, todoZusammenfassung, ueberwachung,
   zielStatusInfo, zieleDerPeriode, zielFortschritt, eskalationen,
+  // 17.09.2026 — la règle A1 : l'écran refuse ce que la porte refuse. Le bloc
+  // voisin `MeineZiele` consulte déjà `darfZielMelden` avant de rendre son
+  // bouton ; ici, cinq boutons de verdict s'affichaient sur un Ziel posé par
+  // un autre et ne pouvaient produire qu'un toast d'erreur.
+  darfZielPruefen,
   // 04.09.2026 - R6 : qui defait quoi (« le decideur ou plus haut »).
   darfOrganisationZuruecknehmen,
   // 04.09.2026 (14 h 25) - Wilfrid : un Bericht remonte « au Teamleiter, a la
@@ -530,8 +535,26 @@ export function AufgabeZeile({ t, ko, toast, akteur }) {
   };
   const [msgOpen, setMsgOpen] = useState(false);
   const [msgText, setMsgText] = useState("");
+  // 17.09.2026 — LES DEUX GARDES DE LA PRÜFUNG ÉTAIENT DORMANTES ICI. La porte
+  // (`repository.js`, `todoStatus`) n'applique `darfAufgabePruefen` que si
+  // l'appelant NOMME sa rolle ; cet écran ne la nommait jamais, et le refus
+  // « Nur wer die Aufgabe gegeben hat, kann sie prüfen » — que la fiche
+  // `teamleiter-aufgabe-pruefung` annonce comme la condition du geste — ne se
+  // levait donc nulle part depuis « Alle Aufgaben ». La règle vivait, juste et
+  // lue, et l'appelant ne l'appelait pas.
+  // POURQUOI SEULEMENT CES DEUX VERBES : le cycle de statut (In Bearbeitung,
+  // Blockiert, Weiter, Erledigt, Stornieren) est OUVERT à quiconque voit la
+  // ligne, porteur comme poseur — c'est écrit tel quel dans la fiche
+  // `teamleiter-aufgabe-statut`. Nommer la rolle pour `erledigt` aussi aurait
+  // refermé cette porte-là, que personne n'a demandé de fermer. `akteur` est
+  // bien la rolle de session (App.jsx passe `drole`), comme chez ZieleTab.
   const setStatus = async (status, extra = {}) => {
-    try { await ko.todoStatus({ id: t.id, status, wer: akteur, ...extra }); toast && toast("✓ " + tt("Aufgabe aktualisiert")); }
+    const pruefung = status === "geprueft" || status === "unzureichend";
+    try {
+      await ko.todoStatus({ id: t.id, status, wer: akteur,
+        ...(pruefung ? { rolle: akteur } : {}), ...extra });
+      toast && toast("✓ " + tt("Aufgabe aktualisiert"));
+    }
     catch (e) { toast && toast(tt(e.message), "err"); }
   };
   // 04.09.2026 (20 h 00) — LE RENVOI MOTIVÉ. Même boîte, même règle que du
@@ -609,7 +632,14 @@ export function AufgabeZeile({ t, ko, toast, akteur }) {
           {l.wer ? ` · ${l.wer}` : ""} · {String(l.ts).slice(0, 16).replace("T", " ")}</div>;
       })()}
       <div className="kf-lt-akt taa-akt no-print">
+        {/* 17.09.2026 — `blockiert` sort de cette garde : la reprise d'une tâche
+            bloquée a son propre mot, « Weiter », deux lignes plus bas. Les deux
+            boutons portaient le même ▶ et posaient le même `in_arbeit`, côte à
+            côte, et la fiche `teamleiter-aufgabe-statut` sépare pourtant leurs
+            domaines en toutes lettres (« In Bearbeitung » offen→in_arbeit,
+            « Weiter » blockiert→in_arbeit). Un mot par geste. */}
         {t.status !== "in_arbeit" && t.status !== "erledigt" && t.status !== "geprueft" &&
+          t.status !== "blockiert" &&
           <button className="btn-ghost sm" onClick={() => setStatus("in_arbeit")}>▶ {tt("In Bearbeitung")}</button>}
         {["offen", "zugewiesen", "in_arbeit"].includes(t.status) &&
           <button className="btn-ghost sm" onClick={() => setStatus("blockiert")}>⛔ {tt("Blockiert")}</button>}
@@ -964,7 +994,10 @@ export function zielUnzureichendFrage(z) {
  *  que le banc le RENDE au lieu de lire son texte : « deux boutons sur un Ziel
  *  gemeldet » est une promesse d'écran, elle se mesure à l'écran. Il reçoit ses
  *  Ziele au lieu de les chercher — même patron que `MeineZieleTafel`. */
-export function ZielBlock({ titel, ziele, p, setStatus, loeschen, abschliessen, zurueckgeben }) {
+export function ZielBlock({ titel, ziele, p, setStatus, loeschen, abschliessen, zurueckgeben,
+  // Le repli vaut `ZIEL_POSEUR_STANDARD` : un Ziel sans `gesetztVon` est réputé
+  // posé par le teamleiter, donc le montage le plus pauvre garde ses boutons.
+  akteur = "teamleiter" }) {
   return (
     <section className="sec">
       <div className="sec-h"><span className="sec-n">🎯</span>
@@ -981,6 +1014,12 @@ export function ZielBlock({ titel, ziele, p, setStatus, loeschen, abschliessen, 
         <div className="kf-liste">
           {ziele.map((z) => {
             const si = zielStatusInfo(z.status);
+            // Le VERDICT (prüfen, erreicht, verfehlt, offen) appartient à qui a
+            // posé le Ziel, ou plus haut : c'est la condition que les fiches
+            // `teamleiter-ziel-pruefung` et `teamleiter-ziel-verdict-manuel`
+            // nomment. La corbeille, elle, n'a jamais eu de garde de rôle (sa
+            // propre fiche le dit) : elle reste offerte telle quelle.
+            const darfUrteilen = darfZielPruefen(z, akteur);
             return (
               <div key={z.id} className={"kf-item " + si.farbe}>
                 <div className="kf-item-h">
@@ -1011,13 +1050,13 @@ export function ZielBlock({ titel, ziele, p, setStatus, loeschen, abschliessen, 
                       ils veulent dire quelque chose : quand le service a rendu
                       compte. Abschließen clôt ; Unzureichend rend l'objectif
                       AVEC ce qui manque, et la boucle recommence. */}
-                  {z.status === "gemeldet" && <>
+                  {darfUrteilen && z.status === "gemeldet" && <>
                     <button className="btn-ghost sm" onClick={() => abschliessen(z)}>✓ {tt("Abschließen")}</button>
                     <button className="btn-ghost sm" onClick={() => zurueckgeben(z)}>↩ {tt("Unzureichend")}</button>
                   </>}
-                  {z.status !== "erreicht" && z.status !== "gemeldet" && <button className="btn-ghost sm" onClick={() => setStatus(z.id, "erreicht")}>✓ {tt("erreicht")}</button>}
-                  {z.status !== "verfehlt" && <button className="btn-ghost sm" onClick={() => setStatus(z.id, "verfehlt")}>✗ {tt("verfehlt")}</button>}
-                  {z.status !== "offen" && <button className="btn-ghost sm" onClick={() => setStatus(z.id, "offen")}>↺ {tt("offen")}</button>}
+                  {darfUrteilen && z.status !== "erreicht" && z.status !== "gemeldet" && <button className="btn-ghost sm" onClick={() => setStatus(z.id, "erreicht")}>✓ {tt("erreicht")}</button>}
+                  {darfUrteilen && z.status !== "verfehlt" && <button className="btn-ghost sm" onClick={() => setStatus(z.id, "verfehlt")}>✗ {tt("verfehlt")}</button>}
+                  {darfUrteilen && z.status !== "offen" && <button className="btn-ghost sm" onClick={() => setStatus(z.id, "offen")}>↺ {tt("offen")}</button>}
                   {/* 04.09.2026 — RÈGLE (1) DE WILFRID (audit A1-22 : « Rien du
                       tout »). Un Ziel est l'objectif du jour ou de la semaine
                       d'un service : il disparaît définitivement, et avec lui la
@@ -1134,9 +1173,11 @@ function ZieleTab({ ko, toast, akteur = "teamleiter" }) {
         </div>
       </section>
       <ZielBlock titel="TAGESZIELE HEUTE" ziele={tagZiele} p={pTag} setStatus={setStatus}
-        loeschen={ko.zielLoeschen} abschliessen={abschliessen} zurueckgeben={zurueckgeben} />
+        loeschen={ko.zielLoeschen} abschliessen={abschliessen} zurueckgeben={zurueckgeben}
+        akteur={akteur} />
       <ZielBlock titel="WOCHENZIELE" ziele={wochenZiele} p={pWoche} setStatus={setStatus}
-        loeschen={ko.zielLoeschen} abschliessen={abschliessen} zurueckgeben={zurueckgeben} />
+        loeschen={ko.zielLoeschen} abschliessen={abschliessen} zurueckgeben={zurueckgeben}
+        akteur={akteur} />
     </div>
   );
 }
@@ -1224,7 +1265,10 @@ export function UeberwachungTab({ ko, toast, akteur = "teamleiter",
       `${tt("überfällig")}: ${z.ueberfaellig}`,
       `${tt("kritisch")}: ${z.kritisch}`,
       `${tt("erledigt")}: ${z.erledigt}`,
-      `${tt("gesamt")}: ${z.offen + z.erledigt}`,
+      // `offen + erledigt` ne valait le total que tant que les abandonnées
+      // étaient comptées « offen ». Depuis qu'elles sortent des deux colonnes,
+      // le total se lit où il est écrit.
+      `${tt("gesamt")}: ${z.gesamt}`,
     ].join("\n"),
     gefahr: false,
     okLabel: tt("Schließen"),
@@ -1258,17 +1302,24 @@ export function UeberwachungTab({ ko, toast, akteur = "teamleiter",
         seulement les tâches assignées. */}
     {(() => {
       const jetzt = new Date();
+      // 17.09.2026 — CE TABLEAU COMPTAIT SES QUATRE COLONNES À LA MAIN, et il
+      // rendait donc du même fait un autre compte que les tuiles d'« Alle
+      // Aufgaben ». Trois torts d'un coup : une Aufgabe `geprueft` (la
+      // validation FINALE) tombait dans « offen » ; une `storniert` ou une
+      // `verworfen` aussi, alors qu'elles ne sont ni faites ni ouvertes ; et le
+      // retard se lisait sur `deadline` au lieu de la Frist OPPOSABLE — la
+      // décision 22 de Wilfrid, qui nomme expressément l'Überwachung.
+      // `todoZusammenfassung` porte les trois familles et la décision 22 en un
+      // seul endroit : c'est elle, l'autorité, ici comme ailleurs.
       const proRolle = new Map();
       for (const t of (ko.todos || [])) {
         const r = t.besitzerRolle || "—";
-        const z = proRolle.get(r) || { offen: 0, ueberfaellig: 0, kritisch: 0, erledigt: 0 };
-        if (t.status === "erledigt") z.erledigt++;
-        else { z.offen++;
-          if (t.deadline && new Date(t.deadline) < jetzt) z.ueberfaellig++;
-          if (t.prioritaet === "kritisch") z.kritisch++; }
-        proRolle.set(r, z);
+        if (!proRolle.has(r)) proRolle.set(r, []);
+        proRolle.get(r).push(t);
       }
-      const zeilen = [...proRolle.entries()].sort((a, b) => (b[1].ueberfaellig - a[1].ueberfaellig) || (b[1].offen - a[1].offen));
+      const zeilen = [...proRolle.entries()]
+        .map(([r, liste]) => [r, todoZusammenfassung(liste, jetzt)])
+        .sort((a, b) => (b[1].ueberfaellig - a[1].ueberfaellig) || (b[1].offen - a[1].offen));
       return (
         <section className="sec">
           <div className="sec-h"><span className="sec-n">🏢</span>

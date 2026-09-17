@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-11T18:24:23.699Z",
+  "joue_le": "2026-09-12T17:59:27.856Z",
   "rapport": "VT2609-RZ-material-rz-mat-verlust.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-material --filtre rz-mat-verlust",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -29,28 +29,43 @@
         },
         {
           "ok": true,
+          "phrase": "2026-09-30|material|0 · Verlust : 4 × VT2609 Funkgerät sur VT2609-B04 Saarbrücken, porteur M13 : PASS"
+        },
+        {
+          "ok": true,
           "phrase": "2026-09-30|material|1 · Verlust : 1 × VT2609 Werkzeugkoffer sur VT2609-B06 Nürnberg, porteur M : PASS"
         }
       ],
       "mesures": {
         "build_beim_start": {
-          "serviert": "C8sNuizA",
-          "seite": "C8sNuizA",
+          "serviert": "CWr087Vg",
+          "seite": "CWr087Vg",
           "nachgeladen": 0
+        },
+        "sprache": {
+          "gesetzt": true,
+          "vorher": null,
+          "nachher": "de"
         },
         "navi_wahl_planung_material_qr": {
           "wo": "gruppe",
           "imGruppe": 7,
           "imMenu": 13
         },
-        "journal:2026-09-30|material|1:gewartet_s": 0.3,
+        "journal:2026-09-30|material|0:gewartet_s": 0,
+        "geste:2026-09-30|material|0": {
+          "statut": "PASS",
+          "lu": "30.09.2026, 06:00 · ✖ Verlust · VT2609 Funkgerät · 4 · VT2609-B04 Saarbrücken · M13 Piotr Zieliński · verloren · Verlust — VT2609 Kampagne · Verlust constaté (VT2609 Funkgerät · VT2609-B04 Saarbrücken · porteur M13 Piotr Zieliński) erfasst von p-rolle-material@josan-test.invalid · ✎ Menge 🗑",
+          "grund": ""
+        },
+        "journal:2026-09-30|material|1:gewartet_s": 2.1,
         "geste:2026-09-30|material|1": {
           "statut": "PASS",
           "lu": "30.09.2026, 06:00 · ✖ Verlust · VT2609 Werkzeugkoffer · 1 · VT2609-B06 Nürnberg · M14 Stefan Huber · verloren · Verlust — VT2609 Kampagne · Verlust constaté (VT2609 Werkzeugkoffer · VT2609-B06 Nürnberg · porteur M14 Stefan Huber) erfasst von p-rolle-material@josan-test.invalid · ✎ Menge 🗑",
           "grund": ""
         },
         "schreibungen_vor_schliessen": {
-          "sekunden": 2.6,
+          "sekunden": 1.5,
           "noch_in_flug": 0
         }
       },
@@ -67,7 +82,7 @@
     "lebt": true,
     "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
     "zustand": "angemeldet",
-    "sekunden": 1,
+    "sekunden": 1.1,
     "gesehen": {
       "seitenleiste": true,
       "maApp": false,
@@ -76,7 +91,7 @@
       "neuesPasswort": false,
       "keinZugang": false,
       "keinNetz": false,
-      "titel": "? · Guten Morgen 👋 · JOSAN"
+      "titel": "? · Guten Morgen 👋 · ✕"
     },
     "profilwahlDurchschritten": false,
     "lesefehler": null,
@@ -88,7 +103,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-11T18:27:46.000Z",
+    "echeance": "2026-09-12T18:14:13.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"

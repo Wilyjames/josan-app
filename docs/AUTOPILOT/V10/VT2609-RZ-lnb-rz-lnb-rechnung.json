@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-11T19:15:40.068Z",
+  "joue_le": "2026-09-13T14:28:11.926Z",
   "rapport": "VT2609-RZ-lnb-rz-lnb-rechnung.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-lnb --filtre rz-lnb-rechnung",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -22,9 +22,15 @@
       ],
       "mesures": {
         "build_beim_start": {
-          "serviert": "C8sNuizA",
-          "seite": "C8sNuizA",
+          "serviert": "AmdIjOH3",
+          "seite": "AmdIjOH3",
           "nachgeladen": 0
+        },
+        "sprache": {
+          "gesetzt": false,
+          "vorher": "de",
+          "nachher": "de",
+          "grund": "déjà dans cette langue"
         },
         "geste:2026-10-05|lnb|0": {
           "statut": "PASS",
@@ -45,7 +51,7 @@
     "lebt": true,
     "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
     "zustand": "angemeldet",
-    "sekunden": 0,
+    "sekunden": 1.1,
     "gesehen": {
       "seitenleiste": true,
       "maApp": false,
@@ -54,7 +60,7 @@
       "neuesPasswort": false,
       "keinZugang": false,
       "keinNetz": false,
-      "titel": "? · Guten Morgen 👋 · JOSAN"
+      "titel": "? · Guten Morgen 👋 · ✕"
     },
     "profilwahlDurchschritten": false,
     "lesefehler": null,
@@ -66,7 +72,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-11T20:15:41.000Z",
+    "echeance": "2026-09-13T15:28:13.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"

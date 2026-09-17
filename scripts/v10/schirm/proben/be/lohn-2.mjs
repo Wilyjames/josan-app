@@ -1,0 +1,2252 @@
+// ============================================================
+//  BLOC BE · lohn · lot 2 — 10 fonction(s) du document.
+//
+//  Chaque cle de GESTE est une ANCRE du document d Abbildung. La fonction
+//  joue cette fonction-la a l ecran, RELIT ce qu elle vient de poser, et
+//  rend { statut, lu, grund } : PASS seulement quand l ecran redit le fait,
+//  FAIL quand il le contredit, BLOCKED quand l ecran n offre pas le geste.
+//
+//   S69  lohn-klaerung-geklaert  Klärung › trancher (« geklärt »)
+//   S69  lohn-klaerung-freigeben  Klärung › libérer pour la paie (« für Lohn freigegeben »)
+//   S69  lohn-klaerung-freigabe-zurueck  Klärung › reprendre une libération (« für Lohn freigegeben » → « geklärt »)
+//   S70  lohn-klaerung-verwerfen  Klärung › écarter un cas / le reprendre (corbeille)
+//   S70  lohn-stundenloehne  Konditionen › Stundenlöhne — Grundlohn & Funktionszusatz
+//   S70  lohn-zuschlag-saetze  Konditionen › Zuschlag-Sätze (règles + Lohnart DATEV)
+//   S71  lohn-pausenregeln  Konditionen › Pausenregeln
+//   S71  lohn-absenzen-lohn  Konditionen › Absenzen × Lohn (payé/non payé par Vertragsart)
+//   S71  lohn-konfig-auto  Konditionen › Automatischer Lohn — réglages (v2)
+//   S71  lohn-nachweis-saetze  Konditionen › Nachweis-Sätze (ÜZ/NZ/SZ/FZ imprimés)
+// ============================================================
+//
+//  CE QUI GUIDE CE LOT, ecrit une fois pour les dix gestes.
+//
+//  1. DEUX ECRANS, ET DEUX SEULS. Tout ce lot vit dans « Lohn (automatisch) »
+//     (groupe VERWALTUNG du menu), onglets « Klärung » et « Konditionen »
+//     (LohnBereich.jsx : la barre .plan-toolbar.lohn-bar > .seg2). Les
+//     libelles des onglets passent par tt() et changent de langue avec le
+//     poste ; on les atteint donc par RANG puis on VERIFIE la racine rendue,
+//     qu aucune traduction ne touche :
+//       · Klärung     → .kf-lt.lohn-klr        (KlaerungTab.jsx:153)
+//       · Konditionen → .kf-lt.stk + table.tbl.loehne (LohnBereich.jsx:1717)
+//     Si le rang ne donne pas la racine attendue, on balaie les onglets un a
+//     un : un onglet est une bascule de vue, la cliquer n ecrit rien.
+//
+//  2. ON MESURE L EFFET, JAMAIS LE CLIC.
+//     · « für Lohn freigeben » passe par la boite de la maison (frage(),
+//       KlaerungTab.jsx:406) : le clic n ouvre qu une question. On confirme
+//       DANS la boite (.modal-bg .modal.frage-box .m-actions .btn-prim), puis
+//       on relit la liste.
+//     · « Entscheidung festhalten », « Fall verwerfen » et « Entscheidung
+//       zurücknehmen » ouvrent un FORMULAIRE dans la carte (label.klr-form +
+//       textarea) : le premier clic n ecrit rien non plus. On remplit, on
+//       envoie, on relit.
+//
+//  3. UN STATUT SE LIT DANS SA PASTILLE, OU DANS UN FAIT QUE LA LANGUE NE
+//     TOUCHE PAS. Les cinq statuts sont rendus par tt(f.status) : leur TEXTE
+//     n est pas une preuve. Les preuves de ce lot sont structurelles :
+//       · geklärt              → le fil porte un .klr-msg.fertig dont le
+//                                .klr-msg-t est EXACTEMENT la decision posee
+//                                (seule `geklaert` ecrit `entscheidung`).
+//       · für Lohn freigegeben → la carte SORT de la liste libre
+//                                (offeneFaelle exclut FREI, klaerung.js:62)
+//                                et ne reparait qu avec la case « auch
+//                                freigegebene und verworfene zeigen », en
+//                                portant le bouton de reprise « ↩ ».
+//       · Freigabe reprise     → un .klr-msg.klr-storno portant le motif
+//                                EXACT, et la carte revenue dans la liste libre.
+//       · verworfen            → la pastille .wchip.slate, la seule teinte que
+//                                ce tableau reserve au drapeau `verworfen`
+//                                (KlaerungTab.jsx:274), plus son .klr-storno.
+//     Les pictogrammes des boutons (📨 ✔ 💶 ✕ ↩) ne passent pas par tt() :
+//     ils servent d ancre quand aucune classe ne distingue deux boutons.
+//
+//  4. LE CLIC VISE LA FEUILLE. Aucun clic de ce lot ne passe par un texte :
+//     on retrouve la CARTE par le motif unique qu on y a ecrit, puis le
+//     BOUTON lui-meme dans .klr-akt, et on rend son rectangle a l ecran. Un
+//     bouton hors champ ou desactive est nomme, jamais « clique ».
+//
+//  5. LES PRECONDITIONS SE FABRIQUENT A L ECRAN, ET CHAQUE GESTE FABRIQUE LA
+//     SIENNE. Le lanceur du bloc BE joue les ancres dans l ordre du registre,
+//     pas dans l ordre de cette table : aucune des quatre fonctions Klärung ne
+//     peut supposer qu une autre a deja tourne. Chacune OUVRE donc son propre
+//     cas, par le formulaire « Fall anlegen » de l onglet (jamais par la
+//     base), avec un motif estampille par le lancement, puis le conduit
+//     jusqu au statut dont elle a besoin. Quatre cas naissent donc par lauf.
+//
+//  6. ET AUCUN D EUX NE DOIT RESTER EN TRAVERS DE LA PAIE — CE QUI SE PROUVE,
+//     JAMAIS NE SE PROMET. Un cas de Klärung ouvert RETIENT la cloture du mois
+//     entier (offeneFaelleImMonat, lue par abschluss/logic.js). La precondition
+//     fabriquee est donc rangee par `mitFall`, dans un `finally` commun aux
+//     quatre gestes, joue sur TOUS les chemins de sortie — retours anticipes et
+//     exceptions compris. Le menage prend d abord la porte la MOINS gardee,
+//     `freigeben` (klaerung.js:561 : ni role, ni verrou de mois clos ; elle
+//     exige seulement le statut « geklärt »), et ne se rabat sur « ✕ Fall
+//     verwerfen » — porte gardee par le domaine « abschluss » ET par le mois
+//     clos — qu en dernier recours. Si le cas reste ouvert malgre tout, le
+//     verdict n est JAMAIS un PASS : il devient BLOCKED et NOMME le cas, son
+//     homme et son mois. Rien n est detruit (la corbeille garde le dossier
+//     entier) et aucune donnee de la campagne n est touchee.
+//
+//  7. LES CONDITIONS TOUCHENT L ARGENT DE TOUT LE MONDE : L ALLER ET LE RETOUR
+//     SE PROUVENT TOUS LES DEUX A L ECRAN. Les gestes « Konditionen » lisent
+//     d abord la valeur en place, posent une valeur d essai, relevent les
+//     toasts DANS LA SECONDE (apres un rechargement il n y en a plus jamais),
+//     PROUVENT que la pose a tenu apres un rechargement complet de la page,
+//     puis REPOSENT l originale et RELISENT le retour : un retour non relu rend
+//     FAIL en nommant ce qui reste dans le monde. Et aucune relecture n est
+//     interpretee tant que `schreibungenAbwarten` n a pas dit que l ecriture
+//     etait finie : un rechargement pose sur une ecriture en vol la coupe, et
+//     la valeur ancienne qu on relirait accuserait l application d un geste de
+//     la sonde. Le choix de la valeur d essai est fait pour ne deplacer aucun
+//     euro pendant l aller-retour :
+//       · Stundenlöhne  → RIEN, et c est un BLOCKED. L ecran des Konditionen
+//                         montre les MEMES colonnes de fonction pour les
+//                         quinze hommes : il ne dit nulle part lesquelles CET
+//                         homme exerce. Poser un Festsatz sur une colonne
+//                         qu il exerce remplacerait son Grundlohn (satzHerkunft
+//                         rend alors art « fest », zusatz 0) pour chaque
+//                         Schicht de cette fonction. Le fichier du semis n est
+//                         pas le monde servi : on ne devine pas, on bloque.
+//       · Zuschlag      → le numero de Lohnart d une regle INACTIVE (le
+//                         Samstagszuschlag du monde) : une regle inactive ne
+//                         verse rien, et un numero DATEV ne se calcule pas.
+//                         S il n y a AUCUNE regle inactive a l ecran, le geste
+//                         rend BLOCKED : il ne se rabat pas sur une regle en
+//                         vigueur, dont le numero est la colonne du fichier du
+//                         Steuerberater.
+//       · Pausenregeln  → un palier AJOUTE a 23 h, qu aucune Schicht
+//                         n atteint, retire ensuite par sa LIGNE (son rang) et
+//                         jamais par sa valeur. Si la maison porte deja un
+//                         palier a 23 h, le geste rend BLOCKED : le retrait
+//                         par la valeur aurait pu emporter le sien.
+//       · Absenzen      → la ligne « Werkstudent 80 h », une Vertragsart
+//                         qu aucun des quinze hommes du monde ne porte.
+//       · Lohn-Regeln   → « Ziel-Wochenstunden », un repere d affichage. Les
+//                         deux cases (Zuschläge sur Ausfall, nur bestätigte
+//                         Stunden) et l arrondi du Brutto sont LUS et nommes,
+//                         jamais bascules : ils changent le brut de tous.
+//       · Nachweis      → le pourcentage ÜZ, le seul des quatre qui vit a
+//                         part (sd.nachweisSaetze.uez) ; NZ/SZ/FZ sont les
+//                         regles de Zuschlag elles-memes et ne sont que
+//                         relues, puis confrontees aux regles ACTIVES de la
+//                         table du meme ecran — jamais appariees par un NOM,
+//                         que la maison peut changer, et jamais comptees
+//                         comme un FAIL quand le champ est vide (une regle
+//                         eteinte laisse le champ vide : G10, tranche le
+//                         08.08, comportement voulu).
+// ============================================================
+import {
+  warten, maName, schreibungenAbwarten,
+} from "../_vt2609-kampagne.mjs";
+import { naviZu } from "../_a9-navi.mjs";
+
+// Le tampon de CE lancement : les cas fabriques ici s en servent pour porter
+// un motif unique, relisible, et jamais confondu avec ceux d hier.
+const LAUF = new Date().toISOString().slice(5, 19).replace(/[-:T]/g, "");
+
+// L homme sur lequel les cas de Klärung s ouvrent. Un cas ne porte ni heure
+// ni euro : il nomme une personne et un mois. On prend le premier du monde,
+// par son nom d affichage (jamais ecrit en dur).
+const MA_ID = "m01";
+const MA_NOM = maName(MA_ID);
+
+// La Vertragsart d essai de la grille Absenzen. Le semis n en porte aucune
+// fiche (14 vollzeit_168, 1 teilzeit_100), mais ce fichier-la ne fait pas foi :
+// ce qui garde le geste, c est l ecran — la ligne doit exister ET ne porter
+// AUCUN jeton « abweichend », faute de quoi le geste rend BLOCKED plutot que
+// d effacer un reglage de la maison, et le bouton « Standard » de la ligne
+// remet la regle en place a la fin, ce qui est relu.
+const VERTRAG_PROBE = "Werkstudent 80 h";
+
+// ------------------------------------------------------------
+//  CE QUE CE FICHIER NE LIT PLUS, ET POURQUOI.
+//
+//  Deux constantes se servaient dans `datensatz.json`, le SEMIS de la
+//  campagne : les fonctions exercees par l homme (pour choisir une colonne
+//  « etrangere » dans les Stundenlöhne) et les regles de Zuschlag par leur nom
+//  (pour apparier les Nachweis-Sätze). Le semis n est pas le monde servi : une
+//  fonction ajoutee a cet homme pendant les quatorze jours de campagne, ou une
+//  regle renommee a l ecran, et la sonde jugeait juste sur un monde faux —
+//  dans un cas en ECRIVANT un Festsatz sur une fonction qu il exerce vraiment,
+//  ce qui remplace son Grundlohn pour chacune de ses Schichten de ce code.
+//  Une sonde d ecran lit l ecran ; quand l ecran ne sait pas dire, elle bloque.
+// ------------------------------------------------------------
+
+// ------------------------------------------------------------
+//  LES OUTILS DE CE LOT. Tout ce qui lit vise une classe, jamais un mot.
+// ------------------------------------------------------------
+
+/** Attend qu une lecture de page devienne vraie ; rend la derniere valeur lue.
+ *  REZEPTE §7.7 : on attend le FAIT, pas une duree. */
+async function bisWahr(lire, pruefen, sekunden = 30) {
+  const fin = Date.now() + sekunden * 1000;
+  let letzte = null;
+  for (;;) {
+    try { letzte = await lire(); } catch { letzte = null; }
+    if (letzte != null && pruefen(letzte)) return { ok: true, wert: letzte };
+    if (Date.now() > fin) return { ok: false, wert: letzte };
+    await warten(400);
+  }
+}
+
+/** Les toasts affiches (App.jsx:1892) — le refus d une porte se lit la. */
+const toastsLesen = (page) => page.evaluate(() => [...document.querySelectorAll(".toast")]
+  .map((t) => ({ typ: t.getAttribute("data-typ") || "", text: String(t.textContent || "").replace(/\s+/g, " ").trim() })));
+
+/** Le premier toast d erreur, s il y en a un. */
+const fehlerToast = (liste) => (liste || []).find((t) => t.typ === "err") || null;
+
+/** L ecran « Lohn (automatisch) », par le menu lateral. */
+async function zumLohn(page, o) {
+  const nav = await naviZu(page, o, "VERWALTUNG", "Lohn (automatisch)");
+  if (!nav.ok) return { ok: false, grund: `ecran « Lohn (automatisch) » non atteint : ${nav.grund || "motif absent"}` };
+  const barre = await bisWahr(
+    () => page.evaluate(() => [...document.querySelectorAll(".plan-toolbar.lohn-bar .seg2 button")]
+      .map((b) => String(b.innerText || "").replace(/\s+/g, " ").trim())),
+    (l) => l.length > 0, 20);
+  if (!barre.ok) return { ok: false, grund: "la barre d onglets du module Lohn (.plan-toolbar.lohn-bar .seg2 button) ne se rend pas" };
+  return { ok: true, onglets: barre.wert };
+}
+
+/** Ouvre un onglet du module Lohn par son RANG, et VERIFIE la racine rendue.
+ *  Le libelle est traduit, la racine ne l est pas. Si le rang ne donne pas la
+ *  racine, on balaie les onglets : basculer de vue n ecrit rien. */
+async function ongletOeffnen(page, o, { rang, wurzel, nom }) {
+  const da = () => page.evaluate((w) => !!document.querySelector(w), wurzel);
+  if (await da()) return { ok: true, wo: "deja ouvert" };
+  const klick = (i) => page.evaluate((k) => {
+    const b = [...document.querySelectorAll(".plan-toolbar.lohn-bar .seg2 button")][k];
+    if (!b) return false;
+    b.scrollIntoView({ block: "center" });
+    b.click();
+    return String(b.innerText || "").replace(/\s+/g, " ").trim();
+  }, i);
+  const essai = await klick(rang);
+  if (essai) {
+    const r = await bisWahr(da, (x) => x === true, 12);
+    if (r.ok) return { ok: true, wo: `rang ${rang}`, etikett: essai };
+  }
+  const anzahl = await page.evaluate(() => document.querySelectorAll(".plan-toolbar.lohn-bar .seg2 button").length);
+  for (let i = 0; i < anzahl; i++) {
+    if (i === rang) continue;
+    const e = await klick(i);
+    if (!e) continue;
+    const r = await bisWahr(da, (x) => x === true, 6);
+    if (r.ok) return { ok: true, wo: `balayage, rang ${i}`, etikett: e };
+  }
+  return { ok: false, grund: `onglet « ${nom} » introuvable : aucun des ${anzahl} onglets de .seg2 ne rend « ${wurzel} »` };
+}
+
+/** La recherche globale du module filtre TOUS les onglets. Tant qu elle porte
+ *  un mot, la liste de Klärung montre AUSSI les cas liberes et ecartes
+ *  (KlaerungTab.jsx:114) : la preuve « le cas a quitte la liste libre »
+ *  n existerait plus. On la vide avant chaque geste de cet onglet. */
+const sucheLeeren = (page) => page.evaluate(() => {
+  const el = document.querySelector(".plan-toolbar.lohn-bar input.search");
+  if (!el) return { feld: false };
+  if (!el.value) return { feld: true, war: "" };
+  const war = el.value;
+  const set = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set;
+  set.call(el, "");
+  el.dispatchEvent(new Event("input", { bubbles: true }));
+  el.dispatchEvent(new Event("change", { bubbles: true }));
+  return { feld: true, war };
+});
+
+/** Atteint l onglet Klärung, recherche vidée. */
+async function zurKlaerung(page, o) {
+  const lohn = await zumLohn(page, o);
+  if (!lohn.ok) return lohn;
+  const t = await ongletOeffnen(page, o, { rang: 5, wurzel: ".kf-lt.lohn-klr", nom: "Klärung" });
+  if (!t.ok) return t;
+  await sucheLeeren(page);
+  await warten(400);
+  return { ok: true, onglet: t };
+}
+
+/** Atteint l onglet Konditionen. La racine exige la table des Stundensätze :
+ *  « .kf-lt.stk » seule ne distingue pas cet onglet des autres ecrans de la
+ *  maison qui empruntent la meme classe de territoire. */
+async function zuKonditionen(page, o) {
+  const lohn = await zumLohn(page, o);
+  if (!lohn.ok) return lohn;
+  const t = await ongletOeffnen(page, o, { rang: 6, wurzel: ".kf-lt.stk table.tbl.loehne", nom: "Konditionen" });
+  if (!t.ok) return t;
+  return { ok: true, onglet: t };
+}
+
+/** Recharge la page puis revient a l onglet demande — apres avoir attendu que
+ *  l application ait fini d ecrire (REZEPTE §7.16 : un rechargement pendant
+ *  une ecriture la coupe). */
+async function neuLadenUndZurueck(page, o, ziel) {
+  const w = await schreibungenAbwarten(page, 90);
+  try { await page.reload({ waitUntil: "networkidle2" }); } catch { /* la relecture dira */ }
+  await warten(2500);
+  const r = ziel === "klaerung" ? await zurKlaerung(page, o) : await zuKonditionen(page, o);
+  return { schreibungen: w, zurueck: r };
+}
+
+/** ============================================================
+ *  LE DRAPEAU DES ECRITURES EN VOL NE SE JETTE PAS.
+ *
+ *  `schreibungenAbwarten` rend `ok:false` quand `window.__josanInFlight` n est
+ *  pas retombe a zero dans le delai, ou quand la page ne repond meme plus au
+ *  releve. Le rechargement part quand meme — c est voulu, on veut savoir — mais
+ *  il a alors COUPE l ecriture : la valeur relue est l ancienne, et conclure
+ *  « la valeur ne survit pas au rechargement » ferait accuser l application
+ *  d un geste de la sonde. Un releve impossible n est pas une mesure : on rend
+ *  BLOCKED en nommant le compte et la duree.
+ *
+ *  Rend `null` quand la relecture est interpretable, sinon le verdict tout
+ *  fait, auquel l appelant ajoute ce qu il a deja lu.
+ *  ============================================================ */
+function flugHindernis(wieder, was) {
+  const s = (wieder && wieder.schreibungen) || {};
+  if (s.ok) return null;
+  return {
+    statut: "BLOCKED",
+    lu: { schreibungen: s },
+    grund: `ecriture encore en vol au bout de ${s.sekunden} s (inFlight ${s.inFlight}) : le rechargement l aurait coupee, ${was} n est pas jouable`,
+  };
+}
+
+/** Le verdict de `flugHindernis`, enrichi de ce que l appelant avait deja lu. */
+const mitLu = (verdikt, lu) => ({ ...verdikt, lu: { ...(lu || {}), ...(verdikt.lu || {}) } });
+
+// ------------------------------------------------------------
+//  LA LISTE DES CAS DE KLÄRUNG — ce que la carte porte, sans un seul mot
+//  traduit : les classes, les pastilles, les pictogrammes des boutons.
+// ------------------------------------------------------------
+const faelleLesen = (page) => page.evaluate(() => {
+  const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+  const wurzel = document.querySelector(".kf-lt.lohn-klr");
+  if (!wurzel) return null;
+  return {
+    erledigteSichtbar: !!(wurzel.querySelector(".klr-leiste label.chk input[type=\"checkbox\"]") || {}).checked,
+    sperre: n((wurzel.querySelector(".klr-sperre") || {}).innerText),
+    leer: !!wurzel.querySelector(".klr-leer"),
+    karten: [...wurzel.querySelectorAll(".klr-fall")].map((k) => {
+      const kopf = k.querySelector(".klr-kopf");
+      const faktVon = (etikett) => {
+        const f = [...k.querySelectorAll(".klr-fakten .mv-fakt")]
+          .find((x) => n((x.querySelector("dt") || {}).innerText) === etikett);
+        return f ? n((f.querySelector("dd") || {}).innerText) : null;
+      };
+      return {
+        nummer: n((k.querySelector(".klr-nr") || {}).innerText),
+        name: n((k.querySelector(".uk-name") || {}).innerText),
+        monat: n((k.querySelector(".klr-monat") || {}).innerText),
+        // Le motif d ouverture : le seul champ que CETTE recette a ecrit, donc
+        // le seul par lequel elle reconnait SA carte.
+        grund: n((k.querySelector(".klr-fakt-breit dd") || {}).innerText),
+        fakten: { frist: faktVon("Frist"), quelle: faktVon("Quelle") },
+        // La pastille de statut est la PREMIERE de l en-tete ; son texte est
+        // traduit, sa classe ne l est pas.
+        statusChip: kopf ? n((kopf.querySelector(".wchip") || {}).innerText) : null,
+        chips: kopf ? [...kopf.querySelectorAll(".wchip")].map((c) => ({ text: n(c.innerText), klasse: c.className })) : [],
+        verworfen: !!(kopf && kopf.querySelector(".wchip.slate")),
+        ueberfaellig: !!(kopf && kopf.querySelector(".wchip.red")),
+        // Le fil du cas : question, reponse, decision, reprise, rejet.
+        faden: [...k.querySelectorAll(".klr-faden .klr-msg")].map((m) => ({
+          klasse: m.className,
+          kopf: n((m.querySelector(".klr-msg-k") || {}).innerText),
+          text: n((m.querySelector(".klr-msg-t") || {}).innerText),
+        })),
+        knoepfe: [...k.querySelectorAll(".klr-akt button")].map((b) => ({
+          text: n(b.innerText), aus: !!b.disabled, klasse: b.className,
+        })),
+        formOffen: !!k.querySelector(".klr-akt label.klr-form"),
+      };
+    }),
+  };
+});
+
+/** MA carte, reconnue par le motif estampille du lancement. */
+const meineKarte = (liste, marke) => ((liste && liste.karten) || [])
+  .find((k) => String(k.grund || "").includes(marke)) || null;
+
+/** La case « auch freigegebene und verworfene zeigen » (.klr-leiste label.chk).
+ *  Elle decide de ce que la liste montre : la preuve d une sortie de liste se
+ *  fait case DECOCHEE, la relecture d un cas libere case COCHEE. */
+const erledigteZeigen = (page, an) => page.evaluate((an) => {
+  const el = document.querySelector(".kf-lt.lohn-klr .klr-leiste label.chk input[type=\"checkbox\"]");
+  if (!el) return { ok: false, grund: "la case « auch freigegebene und verworfene zeigen » est absente de la barre (.klr-leiste label.chk)" };
+  if (!!el.checked !== !!an) { el.scrollIntoView({ block: "center" }); el.click(); }
+  return { ok: true, checked: !!el.checked };
+}, an);
+
+// ------------------------------------------------------------
+//  OUVRIR UN CAS, par le formulaire « Fall anlegen » de l onglet.
+//  On ne touche ni la liste des candidats du plan (ses boutons ouvriraient un
+//  cas sur une VRAIE Schicht de la campagne) ni la base : seulement la carte
+//  .klr-neu, dont les trois elements sont uniques et sans un mot traduit.
+// ------------------------------------------------------------
+async function fallAnlegen(page, o, marke) {
+  const grundText = `${marke} ${LAUF} · Bloc BE · Pruefung der Klaerungs-Strecke`;
+  const pose = await page.evaluate(({ nom, grundText }) => {
+    const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+    const karte = document.querySelector(".kf-lt.lohn-klr .klr-neu");
+    if (!karte) return { ok: false, grund: "la carte « Fall anlegen » (.klr-neu) est absente de l onglet Klärung" };
+    const sel = karte.querySelector("select.inp");
+    if (!sel) return { ok: false, grund: "le selecteur de Mitarbeiter (.klr-neu select.inp) est absent" };
+    const opts = [...sel.options].filter((x) => x.value);
+    if (!opts.length) return { ok: false, grund: "le selecteur de Mitarbeiter ne porte aucun nom" };
+    const kurz = String(nom).split(" ")[0];
+    // On ouvre le cas sur l homme NOMME, ou sur personne. Le repli « le
+    // premier de la liste » ouvrait un cas au nom d un salarie que la recette
+    // n avait pas designe — et un cas ouvert retient la cloture de son mois.
+    const opt = opts.find((x) => x.value === nom)
+      || opts.find((x) => n(x.text) === n(nom))
+      || opts.find((x) => String(x.value).includes(kurz));
+    if (!opt) {
+      return {
+        ok: false,
+        optionen: opts.slice(0, 8).map((x) => x.value),
+        grund: `« ${nom} » est absent du selecteur de Mitarbeiter ; l ecran offre : ${opts.slice(0, 5).map((x) => x.value).join(", ")}${opts.length > 5 ? ` … (${opts.length} au total)` : ""}`,
+      };
+    }
+    const setS = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value").set;
+    setS.call(sel, opt.value);
+    sel.dispatchEvent(new Event("change", { bubbles: true }));
+    const ta = karte.querySelector("textarea");
+    if (!ta) return { ok: false, grund: "le champ « Grund » (.klr-neu textarea) est absent" };
+    const setT = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, "value").set;
+    ta.focus();
+    setT.call(ta, grundText);
+    ta.dispatchEvent(new Event("input", { bubbles: true }));
+    ta.dispatchEvent(new Event("change", { bubbles: true }));
+    const b = karte.querySelector(".fakt button");
+    if (!b) return { ok: false, grund: "le bouton « Fall anlegen » (.klr-neu .fakt button) est absent" };
+    if (b.disabled) return { ok: false, grund: "le bouton « Fall anlegen » est desactive" };
+    const r = b.getBoundingClientRect();
+    b.scrollIntoView({ block: "center" });
+    b.click();
+    return { ok: true, gewaehlt: opt.value, knopf: n(b.innerText), rechteck: { x: Math.round(r.x), y: Math.round(r.y), b: Math.round(r.width), h: Math.round(r.height) } };
+  }, { nom: MA_NOM, grundText });
+  if (!pose.ok) return { ok: false, grund: pose.grund, grundText, optionen: pose.optionen || null };
+
+  const da = await bisWahr(() => faelleLesen(page), (l) => !!meineKarte(l, grundText), 45);
+  if (!da.ok) {
+    const t = await toastsLesen(page);
+    const err = fehlerToast(t);
+    return {
+      ok: false, grundText,
+      grund: `le cas ouvert pour ${MA_NOM} ne parait pas dans la liste apres « Fall anlegen »${err ? ` — refus a l ecran : « ${err.text} »` : " — aucun toast d erreur visible"}`,
+      toasts: t,
+    };
+  }
+  return { ok: true, grundText, karte: meineKarte(da.wert, grundText), gewaehlt: pose.gewaehlt };
+}
+
+/** Le bouton d une carte, vise par son pictogramme (jamais traduit). Rend le
+ *  rectangle du bouton : un element hors champ reste « clique » sans effet. */
+const karteKlick = (page, marke, ikone) => page.evaluate(({ marke, ikone }) => {
+  const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+  const karte = [...document.querySelectorAll(".kf-lt.lohn-klr .klr-fall")]
+    .find((k) => n((k.querySelector(".klr-fakt-breit dd") || {}).innerText).includes(marke));
+  if (!karte) return { ok: false, grund: "la carte du cas n est plus dans la liste affichee" };
+  const alle = [...karte.querySelectorAll(".klr-akt button")];
+  const b = alle.find((x) => n(x.innerText).startsWith(ikone) && !x.disabled);
+  if (!b) {
+    return {
+      ok: false,
+      grund: `aucun bouton « ${ikone} » actif sur la carte`,
+      knoepfe: alle.map((x) => ({ text: n(x.innerText), aus: !!x.disabled })),
+    };
+  }
+  b.scrollIntoView({ block: "center" });
+  const r = b.getBoundingClientRect();
+  const sicht = r.width > 0 && r.height > 0 && r.bottom > 0 && r.top < (window.innerHeight || 0);
+  if (!sicht) return { ok: false, grund: `le bouton « ${n(b.innerText)} » n est pas a l ecran (rect ${Math.round(r.x)},${Math.round(r.y)} ${Math.round(r.width)}x${Math.round(r.height)})` };
+  b.click();
+  return { ok: true, label: n(b.innerText), rechteck: { x: Math.round(r.x), y: Math.round(r.y), b: Math.round(r.width), h: Math.round(r.height) } };
+}, { marke, ikone });
+
+/** Le formulaire ouvert DANS une carte : une seule etiquette .klr-form a la
+ *  fois (les trois branches s excluent), et le bouton d envoi est son FRERE
+ *  immediat — jamais un bouton retrouve par son texte. */
+const karteFormular = (page, marke, text) => page.evaluate(({ marke, text }) => {
+  const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+  const karte = [...document.querySelectorAll(".kf-lt.lohn-klr .klr-fall")]
+    .find((k) => n((k.querySelector(".klr-fakt-breit dd") || {}).innerText).includes(marke));
+  if (!karte) return { ok: false, grund: "la carte du cas n est plus dans la liste affichee" };
+  const lab = karte.querySelector(".klr-akt label.klr-form");
+  if (!lab) return { ok: false, grund: "aucun formulaire ouvert sur la carte (label.klr-form absent apres le clic)" };
+  const ta = lab.querySelector("textarea");
+  if (!ta) return { ok: false, grund: "le formulaire ouvert ne porte pas de zone de texte" };
+  const set = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, "value").set;
+  ta.focus();
+  set.call(ta, String(text));
+  ta.dispatchEvent(new Event("input", { bubbles: true }));
+  ta.dispatchEvent(new Event("change", { bubbles: true }));
+  return { ok: true, etikett: n(lab.innerText).slice(0, 120), wert: ta.value };
+}, { marke, text });
+
+/** Le formulaire parait un souffle apres le clic qui l ouvre, et son bouton
+ *  d envoi reste FERME tant que React n a pas repris le motif obligatoire :
+ *  ces deux attentes sont des FAITS, pas des durees devinees. */
+async function karteFormularGeduldig(page, marke, text, sekunden = 8) {
+  const fin = Date.now() + sekunden * 1000;
+  let letzte = { ok: false, grund: "formulaire jamais lu" };
+  for (;;) {
+    letzte = await karteFormular(page, marke, text);
+    if (letzte.ok) return letzte;
+    if (Date.now() > fin) return letzte;
+    await warten(400);
+  }
+}
+
+async function karteSendenGeduldig(page, marke, sekunden = 8) {
+  const fin = Date.now() + sekunden * 1000;
+  let letzte = { ok: false, grund: "bouton d envoi jamais lu" };
+  for (;;) {
+    letzte = await karteFormularSendenRoh(page, marke);
+    if (letzte.ok) return letzte;
+    if (Date.now() > fin) return letzte;
+    await warten(400);
+  }
+}
+
+const karteFormularSendenRoh = (page, marke) => page.evaluate(({ marke }) => {
+  const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+  const karte = [...document.querySelectorAll(".kf-lt.lohn-klr .klr-fall")]
+    .find((k) => n((k.querySelector(".klr-fakt-breit dd") || {}).innerText).includes(marke));
+  if (!karte) return { ok: false, grund: "la carte du cas n est plus dans la liste affichee" };
+  const b = karte.querySelector(".klr-akt label.klr-form + button.btn-mini");
+  if (!b) return { ok: false, grund: "le bouton d envoi du formulaire (label.klr-form + button.btn-mini) est absent" };
+  if (b.disabled) return { ok: false, grund: `le bouton « ${n(b.innerText)} » reste ferme — le motif obligatoire n est pas pris en compte` };
+  b.scrollIntoView({ block: "center" });
+  const r = b.getBoundingClientRect();
+  b.click();
+  return { ok: true, label: n(b.innerText), rechteck: { x: Math.round(r.x), y: Math.round(r.y), b: Math.round(r.width), h: Math.round(r.height) } };
+}, { marke });
+
+// ------------------------------------------------------------
+//  LA BOITE DE LA MAISON (Bestaetigen.jsx) — « für Lohn freigeben » y passe.
+// ------------------------------------------------------------
+const boxLesen = (page) => page.evaluate(() => {
+  const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+  const m = document.querySelector(".modal-bg .modal.frage-box");
+  if (!m) return null;
+  const ok = m.querySelector(".m-actions .btn-prim");
+  return {
+    kopf: n((m.querySelector(".modal-h") || {}).innerText),
+    text: n((m.querySelector(".frage-t") || {}).innerText),
+    details: n((m.querySelector(".frage-det") || {}).innerText),
+    okLabel: n((ok || {}).innerText),
+    okFrei: !!ok && !ok.disabled,
+    hatEingabe: !!m.querySelector(".frage-voll"),
+  };
+});
+
+const boxOk = (page) => page.evaluate(() => {
+  const b = document.querySelector(".modal-bg .modal.frage-box .m-actions .btn-prim");
+  if (!b) return { ok: false, grund: "la boite de confirmation n a pas de bouton primaire" };
+  if (b.disabled) return { ok: false, grund: "le bouton de confirmation est ferme" };
+  b.scrollIntoView({ block: "center" });
+  b.click();
+  return { ok: true };
+});
+
+const boxOffen = (page) => page.evaluate(() => !!document.querySelector(".modal-bg .modal.frage-box"));
+
+// ------------------------------------------------------------
+//  LES QUATRE PAS DU CIRCUIT, ecrits une fois et reutilises comme
+//  PRECONDITION par les gestes qui en ont besoin.
+// ------------------------------------------------------------
+
+/** « Entscheidung festhalten » puis « Speichern » : le cas passe a geklärt.
+ *  Rend la carte relue et le texte de decision effectivement pose. */
+async function schrittGeklaert(page, marke, entscheidung) {
+  const auf = await karteKlick(page, marke, "✔");
+  if (!auf.ok) return { ok: false, grund: `« Entscheidung festhalten » : ${auf.grund}`, knoepfe: auf.knoepfe };
+  await warten(400);
+  const form = await karteFormularGeduldig(page, marke, entscheidung);
+  if (!form.ok) return { ok: false, grund: `« Entscheidung festhalten » : ${form.grund}` };
+  const senden = await karteSendenGeduldig(page, marke);
+  if (!senden.ok) return { ok: false, grund: `« Entscheidung festhalten » : ${senden.grund}` };
+  const r = await bisWahr(() => faelleLesen(page), (l) => {
+    const k = meineKarte(l, marke);
+    return !!(k && (k.faden || []).some((m) => /fertig/.test(m.klasse) && m.text === entscheidung));
+  }, 45);
+  if (!r.ok) {
+    const t = await toastsLesen(page);
+    const err = fehlerToast(t);
+    return {
+      ok: false, karte: meineKarte(r.wert, marke), toasts: t,
+      grund: `la decision posee ne reparait pas dans le fil du cas (.klr-msg.fertig)${err ? ` — refus a l ecran : « ${err.text} »` : " — aucun toast d erreur visible"}`,
+    };
+  }
+  return { ok: true, karte: meineKarte(r.wert, marke), knopf: auf.label, senden: senden.label, etikett: form.etikett };
+}
+
+/** « für Lohn freigeben » : le bouton ouvre la boite, la boite decide. */
+async function schrittFreigeben(page, marke) {
+  const auf = await karteKlick(page, marke, "💶");
+  if (!auf.ok) return { ok: false, grund: `« für Lohn freigeben » : ${auf.grund}`, knoepfe: auf.knoepfe };
+  const box = await bisWahr(() => boxLesen(page), (b) => !!b, 12);
+  if (!box.ok) return { ok: false, grund: "le clic sur « für Lohn freigeben » n a ouvert aucune boite de confirmation (.modal.frage-box)" };
+  const ja = await boxOk(page);
+  if (!ja.ok) return { ok: false, grund: `boite de « für Lohn freigeben » : ${ja.grund}`, box: box.wert };
+  const zu = await bisWahr(() => boxOffen(page), (x) => x === false, 20);
+  const r = await bisWahr(() => faelleLesen(page), (l) => !meineKarte(l, marke), 45);
+  if (!r.ok) {
+    const t = await toastsLesen(page);
+    const err = fehlerToast(t);
+    return {
+      ok: false, box: box.wert, karte: meineKarte(r.wert, marke), toasts: t,
+      grund: `le cas reste dans la liste libre apres la confirmation${err ? ` — refus a l ecran : « ${err.text} »` : " — aucun toast d erreur visible"}`,
+    };
+  }
+  return { ok: true, box: box.wert, boxGeschlossen: zu.ok };
+}
+
+/** « Fall verwerfen » : formulaire a motif obligatoire, puis la corbeille. */
+async function schrittVerwerfen(page, marke, motiv) {
+  const auf = await karteKlick(page, marke, "✕");
+  if (!auf.ok) return { ok: false, grund: `« Fall verwerfen » : ${auf.grund}`, knoepfe: auf.knoepfe };
+  await warten(400);
+  const form = await karteFormularGeduldig(page, marke, motiv);
+  if (!form.ok) return { ok: false, grund: `« Fall verwerfen » : ${form.grund}` };
+  const senden = await karteSendenGeduldig(page, marke);
+  if (!senden.ok) return { ok: false, grund: `« Fall verwerfen » : ${senden.grund}` };
+  const r = await bisWahr(() => faelleLesen(page), (l) => !meineKarte(l, marke), 45);
+  if (!r.ok) {
+    const t = await toastsLesen(page);
+    const err = fehlerToast(t);
+    return {
+      ok: false, karte: meineKarte(r.wert, marke), toasts: t,
+      grund: `le cas ecarte reste dans la liste libre${err ? ` — refus a l ecran : « ${err.text} »` : " — aucun toast d erreur visible"}`,
+    };
+  }
+  return { ok: true, knopf: auf.label, senden: senden.label, etikett: form.etikett };
+}
+
+// ============================================================
+//  LE MENAGE DE LA PRECONDITION — ET LE VERDICT QUI EN DEPEND.
+//
+//  UN CAS DE KLÄRUNG OUVERT RETIENT LA CLOTURE DU MOIS ENTIER. `anlegen`
+//  (klaerung.js) ne demande NI role NI mois ouvert : n importe quel profil
+//  connecte a cet ecran peut en ouvrir un. Le retrait, lui, passe par des
+//  portes gardees — `fallVerwerfen` exige le domaine « abschluss » ET un mois
+//  non clos. Une recette qui fabrique son cas et le range par cette seule
+//  porte laisse donc, sur un mois clos ou sous un profil sans « abschluss »,
+//  un cas OUVERT sur un salarie de la campagne, qui bloque le point
+//  « Lohn-Klärungen erledigt » du Monatsabschluss — et rendait PASS.
+//
+//  Ce qui suit range le cas par la porte la MOINS gardee d abord
+//  (`freigeben` : ni role, ni mois clos, elle exige seulement le statut
+//  « geklärt »), garde « ✕ Fall verwerfen » pour le dernier recours, joue le
+//  menage sur TOUS les chemins de sortie, et INTERDIT le PASS quand le cas
+//  reste ouvert.
+// ============================================================
+
+/** Le cas ne figure plus dans la liste LIBRE — c est-a-dire, mot pour mot,
+ *  qu il ne retient plus la cloture de son mois (`offeneFaelle`). Les deux
+ *  faits sont exiges dans la MEME lecture : une carte lue pendant que la case
+ *  des cas termines est encore cochee ne prouve rien. */
+async function nichtMehrOffen(page, marke, sekunden = 30) {
+  const aus = await erledigteZeigen(page, false);
+  if (!aus.ok) return { ok: false, grund: aus.grund, instrument: true };
+  const r = await bisWahr(() => faelleLesen(page),
+    (l) => l.erledigteSichtbar === false && !meineKarte(l, marke), sekunden);
+  return { ok: r.ok, liste: r.wert };
+}
+
+/** Le contraire : le cas EST dans la liste libre, case decochee, lu d un seul
+ *  coup. C est la preuve « il retient de nouveau le mois ». */
+async function wiederOffenLesen(page, marke, sekunden = 30) {
+  const aus = await erledigteZeigen(page, false);
+  if (!aus.ok) return { ok: false, grund: aus.grund, instrument: true };
+  const r = await bisWahr(() => faelleLesen(page),
+    (l) => l.erledigteSichtbar === false && !!meineKarte(l, marke), sekunden);
+  return { ok: r.ok, liste: r.wert, karte: meineKarte(r.wert, marke) };
+}
+
+/** Le droit « abschluss » se LIT sur les cartes deja a l ecran : avec lui,
+ *  chaque carte porte « ✕ » (cas en cours) ou « ↩ » (cas libere ou ecarte) ;
+ *  sans lui, aucune n en porte (KlaerungTab.jsx : darfZuruecknehmen garde les
+ *  trois boutons). Sans une seule carte, le droit ne se lit nulle part, et on
+ *  le dit au lieu de le supposer. Cette sonde ne clique sur aucune action :
+ *  elle ne fait que basculer la case d affichage, qui n ecrit rien. */
+async function rueckwegSonde(page) {
+  const an = await erledigteZeigen(page, true);
+  if (!an.ok) return { bekannt: false, grund: an.grund };
+  const r = await bisWahr(() => faelleLesen(page), (l) => !!l, 15);
+  await erledigteZeigen(page, false);
+  const karten = ((r.wert || {}).karten) || [];
+  if (!karten.length) {
+    return { bekannt: false, karten: 0, grund: "aucun cas a l ecran : le droit de retrait ne se lit sur aucune carte" };
+  }
+  const darf = karten.some((k) => (k.knoepfe || [])
+    .some((b) => b.text.startsWith("✕") || b.text.startsWith("↩")));
+  return { bekannt: true, darf, karten: karten.length };
+}
+
+/** Range le cas fabrique par CETTE recette, et rend { ok, wie, grund }.
+ *  Ne touche que la carte portant la marque de ce lancement. */
+async function fallAufraeumen(page, marke, motiv) {
+  await sucheLeeren(page);
+  const schon = await nichtMehrOffen(page, marke, 6);
+  if (schon.ok) return { ok: true, wie: "le cas ne figure plus dans la liste des cas ouverts" };
+  if (schon.instrument) return { ok: false, grund: `menage impossible : ${schon.grund}` };
+
+  const versuche = [];
+  const karteJetzt = async () => meineKarte(await faelleLesen(page), marke);
+  const bietet = (k, ikone) => !!(k && (k.knoepfe || []).some((b) => b.text.startsWith(ikone) && !b.aus));
+
+  // 1) « ✔ Entscheidung festhalten » : le statut « geklärt » est la seule
+  //    condition de la porte non gardee qui suit.
+  let k = await karteJetzt();
+  if (bietet(k, "✔")) {
+    const g = await schrittGeklaert(page, marke, motiv);
+    versuche.push({ schritt: "✔ Entscheidung festhalten", ok: g.ok, grund: g.grund || "" });
+  }
+
+  // 2) « 💶 für Lohn freigeben » — klaerung.js:561 : ni role, ni mois clos.
+  k = await karteJetzt();
+  if (bietet(k, "💶")) {
+    const f = await schrittFreigeben(page, marke);
+    versuche.push({ schritt: "💶 für Lohn freigeben", ok: f.ok, grund: f.grund || "" });
+    if (f.ok) {
+      const weg = await nichtMehrOffen(page, marke, 20);
+      if (weg.ok) return { ok: true, wie: "freigegeben (ne retient plus la cloture du mois)", versuche };
+    }
+  }
+
+  // 3) Dernier recours : « ✕ Fall verwerfen », porte gardee — elle peut
+  //    refuser, et le refus est alors NOMME, pas avale.
+  k = await karteJetzt();
+  if (bietet(k, "✕")) {
+    const v = await schrittVerwerfen(page, marke, motiv);
+    versuche.push({ schritt: "✕ Fall verwerfen", ok: v.ok, grund: v.grund || "" });
+    if (v.ok) {
+      const weg = await nichtMehrOffen(page, marke, 20);
+      if (weg.ok) return { ok: true, wie: "verworfen (ne retient plus la cloture du mois)", versuche };
+    }
+  }
+
+  const rest = await nichtMehrOffen(page, marke, 10);
+  if (rest.ok) return { ok: true, wie: "le cas a quitte la liste des cas ouverts", versuche };
+  const letzte = meineKarte(rest.liste, marke);
+  const toasts = await toastsLesen(page);
+  const err = fehlerToast(toasts);
+  return {
+    ok: false, versuche, karte: letzte, toasts,
+    grund: `le cas ${(letzte || {}).nummer || "(sans numero)"} ouvert sur ${(letzte || {}).name || "(nom illisible)"} pour ${(letzte || {}).monat || "(mois illisible)"} reste OUVERT et retient la cloture de ce mois-la`
+      + `${err ? ` — refus a l ecran : « ${err.text} »` : ""}`
+      + ` ; boutons offerts sur sa carte : ${((letzte || {}).knoepfe || []).map((b) => b.text + (b.aus ? " (ferme)" : "")).join(" | ") || "aucun"}`,
+  };
+}
+
+/** Ouvre le cas, joue `arbeit`, puis RANGE — sur tous les chemins de sortie,
+ *  exceptions comprises. Un PASS qui laisse le cas ouvert devient BLOCKED ;
+ *  un FAIL garde son rouge, et le residu est nomme a cote. */
+async function mitFall(page, o, marke, arbeit) {
+  const neu = await fallAnlegen(page, o, marke);
+  if (!neu.ok) {
+    return {
+      statut: "BLOCKED",
+      lu: { toasts: neu.toasts || null, optionen: neu.optionen || null },
+      grund: `precondition manquante : ${neu.grund}`,
+    };
+  }
+  let ergebnis;
+  try {
+    ergebnis = await arbeit(neu);
+  } catch (e) {
+    ergebnis = {
+      statut: "BLOCKED",
+      lu: { fall: neu.karte },
+      grund: `la recette s est interrompue en cours de mesure : ${String((e && e.message) || e).slice(0, 200)}`,
+    };
+  }
+  const auf = await fallAufraeumen(page, neu.grundText,
+    `Aufraeumen ${LAUF}: Pruefungsfall des Bloc BE, nach der Messung geschlossen.`);
+  const lu = {
+    ...(ergebnis && ergebnis.lu && typeof ergebnis.lu === "object" ? ergebnis.lu : { messung: (ergebnis || {}).lu }),
+    aufgeraeumt: auf.ok ? auf.wie : `NON RANGE : ${auf.grund}`,
+    aufraeum_versuche: auf.versuche || null,
+  };
+  if (auf.ok) return { ...ergebnis, lu };
+  if (ergebnis.statut === "FAIL") {
+    return { ...ergebnis, lu, grund: `${ergebnis.grund} — et le menage a echoue : ${auf.grund}` };
+  }
+  return {
+    statut: "BLOCKED",
+    lu,
+    grund: `mesure faite (${ergebnis.statut}${ergebnis.grund ? ` : ${ergebnis.grund}` : ""}), mais ${auf.grund}`,
+  };
+}
+
+// ------------------------------------------------------------
+//  LES CONDITIONS — lecture et ecriture d un champ, avec le focus et le
+//  focusout que React attend (la trace de ces ecrans part a la PERTE DE
+//  FOCUS, pas par caractere : LohnBereich.jsx, helper `spur`).
+// ------------------------------------------------------------
+/** ============================================================
+ *  RETROUVER UN CHAMP DES CONDITIONS, SANS UNE LIGNE DE CODE FABRIQUEE.
+ *
+ *  La premiere ecriture de ce lot passait le chemin du champ sous forme de
+ *  SOURCE, rejouee dans la page par `new Function`. Elle ne pouvait pas
+ *  marcher : la maison sert un `script-src 'self' 'wasm-unsafe-eval'` (voir
+ *  public/_headers) — sans `'unsafe-eval'`, toute compilation faite a
+ *  l interieur de la page est refusee par le navigateur, et les six gestes
+ *  « Konditionen » seraient morts sur une EvalError qui n aurait rien dit de
+ *  l application. Le champ se designe donc par une petite FICHE de donnees
+ *  (`{ art, ... }`), et c est du vrai code, embarque avec la sonde, qui la lit.
+ *  ============================================================ */
+/** Pose une valeur dans un champ des Conditions, designe par sa fiche. Le
+ *  chercheur est ecrit EN TOUTES LETTRES dans la fonction envoyee a la page :
+ *  ce que le lanceur evalue par le protocole echappe a la CSP, ce qu une page
+ *  compilerait elle-meme, non. */
+const feldSetzen = (page, ziel, wert) => page.evaluate(({ ziel, wert }) => {
+  const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+  const sektionen = () => [...document.querySelectorAll(".kf-lt.stk section.sec")];
+  const suchen = (d) => {
+    if (d.art === "loehne") {
+      const t = document.querySelector(".kf-lt.stk table.tbl.loehne");
+      if (!t) return null;
+      const tr = [...t.querySelectorAll("tbody tr")].find((x) => n((x.querySelector("td.b") || {}).innerText) === d.zeile);
+      return tr ? (tr.querySelectorAll("input.inp.cell.lohn")[d.index] || null) : null;
+    }
+    if (d.art === "zuschlag") {
+      const sek = sektionen().find((s) => s.querySelector("input.inp.cell.w-kurz"));
+      if (!sek) return null;
+      const tr = sek.querySelectorAll("tbody tr")[d.i];
+      if (!tr) return null;
+      const m = tr.querySelectorAll("input.w-menge");
+      return m[m.length - 1] || null;
+    }
+    if (d.art === "pause") {
+      const sek = sektionen().find((s) => s.querySelector("table.tbl.schmal"));
+      if (!sek) return null;
+      const tr = sek.querySelectorAll("table.tbl.schmal tbody tr")[d.zeile];
+      return tr ? (tr.querySelectorAll("input.w-menge")[d.k] || null) : null;
+    }
+    if (d.art === "absenz") {
+      const t = document.querySelector(".kf-lt.stk table.absenz-tbl");
+      if (!t) return null;
+      const tr = [...t.querySelectorAll("tbody tr")].find((x) => n((x.querySelector("td.b") || {}).innerText).indexOf(d.label) === 0);
+      return tr ? (tr.querySelectorAll("input[type=\"checkbox\"]")[d.spalte] || null) : null;
+    }
+    if (d.art === "konfig") {
+      const sek = sektionen().find((s) => n((s.querySelector(".sec-n") || {}).innerText) === "⚙");
+      return sek ? (sek.querySelector("input[type=\"number\"]") || null) : null;
+    }
+    if (d.art === "uez") {
+      const sek = sektionen().find((s) => n((s.querySelector(".sec-n") || {}).innerText) === "%" && !s.querySelector("table"));
+      return sek ? (sek.querySelectorAll("label input")[0] || null) : null;
+    }
+    return null;
+  };
+  const el = suchen(ziel);
+  if (!el) return { ok: false, grund: "champ introuvable a l ecran" };
+  const proto = el.tagName === "SELECT" ? HTMLSelectElement.prototype
+    : el.tagName === "TEXTAREA" ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
+  const set = Object.getOwnPropertyDescriptor(proto, "value").set;
+  el.scrollIntoView({ block: "center" });
+  const r = el.getBoundingClientRect();
+  if (!(r.width > 0 && r.height > 0)) return { ok: false, grund: "le champ n a aucune surface a l ecran" };
+  const vorher = el.type === "checkbox" ? !!el.checked : el.value;
+  if (el.type === "checkbox") {
+    if (!!el.checked !== !!wert) el.click();
+    return { ok: true, vorher, nachher: !!el.checked };
+  }
+  el.focus();
+  el.dispatchEvent(new FocusEvent("focusin", { bubbles: true }));
+  set.call(el, String(wert));
+  el.dispatchEvent(new Event("input", { bubbles: true }));
+  el.dispatchEvent(new Event("change", { bubbles: true }));
+  el.blur();
+  el.dispatchEvent(new FocusEvent("focusout", { bubbles: true }));
+  return { ok: true, vorher, nachher: el.value };
+}, { ziel, wert });
+
+/** Lit une valeur par la meme fiche. */
+const feldLesen = (page, ziel) => page.evaluate(({ ziel }) => {
+  const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+  const sektionen = () => [...document.querySelectorAll(".kf-lt.stk section.sec")];
+  const suchen = (d) => {
+    if (d.art === "loehne") {
+      const t = document.querySelector(".kf-lt.stk table.tbl.loehne");
+      if (!t) return null;
+      const tr = [...t.querySelectorAll("tbody tr")].find((x) => n((x.querySelector("td.b") || {}).innerText) === d.zeile);
+      return tr ? (tr.querySelectorAll("input.inp.cell.lohn")[d.index] || null) : null;
+    }
+    if (d.art === "zuschlag") {
+      const sek = sektionen().find((s) => s.querySelector("input.inp.cell.w-kurz"));
+      if (!sek) return null;
+      const tr = sek.querySelectorAll("tbody tr")[d.i];
+      if (!tr) return null;
+      const m = tr.querySelectorAll("input.w-menge");
+      return m[m.length - 1] || null;
+    }
+    if (d.art === "pause") {
+      const sek = sektionen().find((s) => s.querySelector("table.tbl.schmal"));
+      if (!sek) return null;
+      const tr = sek.querySelectorAll("table.tbl.schmal tbody tr")[d.zeile];
+      return tr ? (tr.querySelectorAll("input.w-menge")[d.k] || null) : null;
+    }
+    if (d.art === "absenz") {
+      const t = document.querySelector(".kf-lt.stk table.absenz-tbl");
+      if (!t) return null;
+      const tr = [...t.querySelectorAll("tbody tr")].find((x) => n((x.querySelector("td.b") || {}).innerText).indexOf(d.label) === 0);
+      return tr ? (tr.querySelectorAll("input[type=\"checkbox\"]")[d.spalte] || null) : null;
+    }
+    if (d.art === "konfig") {
+      const sek = sektionen().find((s) => n((s.querySelector(".sec-n") || {}).innerText) === "⚙");
+      return sek ? (sek.querySelector("input[type=\"number\"]") || null) : null;
+    }
+    if (d.art === "uez") {
+      const sek = sektionen().find((s) => n((s.querySelector(".sec-n") || {}).innerText) === "%" && !s.querySelector("table"));
+      return sek ? (sek.querySelectorAll("label input")[0] || null) : null;
+    }
+    return null;
+  };
+  const el = suchen(ziel);
+  if (!el) return null;
+  return el.type === "checkbox" ? !!el.checked : el.value;
+}, { ziel });
+
+// ============================================================
+//  LA TABLE DES GESTES. L ordre suit le circuit du document (ouvrir,
+//  trancher, liberer, reprendre, ecarter, puis les conditions) ; le lanceur,
+//  lui, appelle chaque ancre isolement, et chacune tient debout seule.
+// ============================================================
+export const GESTE = {
+
+  // ------------------------------------------------------------
+  //  S69 · Klärung › trancher (« geklärt »)
+  //
+  //  FICHE : champ « Entscheidung » sur le cas, puis bouton ; la porte
+  //  `lohnKlaerungRepository.geklaert(id, entscheidung, akteur)` passe le
+  //  statut a « geklärt » et documente entscheidung/geklaertVon/geklaertTs.
+  //  Bord : un cas deja libere refuse d etre re-tranche.
+  //
+  //  PREUVE : la decision posee — un texte unique a ce lancement — reparait
+  //  MOT POUR MOT dans le fil du cas, en .klr-msg.fertig. Seule `geklaert`
+  //  ecrit `entscheidung` : aucune autre porte ne peut avoir pose ce bloc.
+  //  Le nom de l auteur et l heure sont relus dans le meme bloc (.klr-zeit).
+  // ------------------------------------------------------------
+  "lohn-klaerung-geklaert": async (page, o) => {
+    const nav = await zurKlaerung(page, o);
+    if (!nav.ok) return { statut: "BLOCKED", lu: null, grund: nav.grund };
+
+    const marke = `BE-LOHN GEKLAERT ${LAUF}`;
+    const entscheidung = `Entscheidung ${LAUF}: Stunden werden bezahlt, Nachweis liegt vor (Bloc BE).`;
+    return mitFall(page, o, marke, async (neu) => {
+      const geklaert = await schrittGeklaert(page, neu.grundText, entscheidung);
+      if (!geklaert.ok) {
+        return {
+          statut: geklaert.knoepfe ? "BLOCKED" : "FAIL",
+          lu: { vorher: neu.karte, nachher: geklaert.karte || null, knoepfe: geklaert.knoepfe || null, toasts: geklaert.toasts || null },
+          grund: geklaert.grund,
+        };
+      }
+
+      // Le fait tient-il apres un rechargement complet ? Une decision est
+      // ecrite dans state:lohnklaerung, pas seulement dans l ecran. Mais un
+      // rechargement pose sur une ecriture en vol la COUPE : le drapeau passe
+      // avant la lecture, sinon le rouge accuse l app d un geste de la sonde.
+      const wieder = await neuLadenUndZurueck(page, o, "klaerung");
+      const flug = flugHindernis(wieder, "la survie de la decision au rechargement");
+      if (flug) return mitLu(flug, { vorDemLaden: geklaert.karte });
+      if (!wieder.zurueck.ok) {
+        return {
+          statut: "BLOCKED",
+          lu: { vorDemLaden: geklaert.karte, schreibungen: wieder.schreibungen },
+          grund: `apres le rechargement : ${wieder.zurueck.grund}`,
+        };
+      }
+      const r = await bisWahr(() => faelleLesen(page), (l) => !!meineKarte(l, neu.grundText), 30);
+      const nachLaden = meineKarte(r.wert, neu.grundText);
+      if (!nachLaden) {
+        return {
+          statut: "FAIL",
+          lu: { vorDemLaden: geklaert.karte, liste: (r.wert || {}).karten },
+          grund: "la carte du cas ne reparait pas apres le rechargement : la decision n a pas ete ecrite dans state:lohnklaerung",
+        };
+      }
+      if (!(nachLaden.faden || []).some((m) => /fertig/.test(m.klasse) && m.text === entscheidung)) {
+        return {
+          statut: "FAIL",
+          lu: { vorDemLaden: geklaert.karte, nachLaden },
+          grund: "la decision ne survit pas au rechargement : le fil du cas ne porte plus le bloc .klr-msg.fertig attendu",
+        };
+      }
+
+      return {
+        statut: "PASS",
+        lu: {
+          fall: { nummer: (geklaert.karte || {}).nummer, name: (geklaert.karte || {}).name, monat: (geklaert.karte || {}).monat },
+          entscheidung_gesetzt: entscheidung,
+          fil_nach_dem_geste: (geklaert.karte || {}).faden,
+          statusChip: (geklaert.karte || {}).statusChip,
+          knopf: geklaert.knopf,
+          senden: geklaert.senden,
+          schreibungen: wieder.schreibungen,
+          nach_dem_neuladen: { faden: nachLaden.faden, statusChip: nachLaden.statusChip },
+        },
+        grund: "",
+      };
+    });
+  },
+
+  // ------------------------------------------------------------
+  //  S69 · Klärung › libérer pour la paie (« für Lohn freigegeben »)
+  //
+  //  FICHE : bouton « für Lohn freigeben » sur un cas « geklärt » ; la porte
+  //  `freigeben(id, akteur)` refuse tout autre statut (« Erst klären, dann
+  //  freigeben »). Le cas ne retient plus la cloture du mois.
+  //
+  //  PREUVE (et ce qu elle evite) : le clic seul n est RIEN — il ouvre la
+  //  boite de la maison (frage(), gefahr:true). On lit la boite, on confirme,
+  //  puis on prouve le fait par la LISTE : un cas libere sort de la liste libre
+  //  (offeneFaelle l exclut) et ne reparait qu avec la case « auch freigegebene
+  //  und verworfene zeigen ». CES DEUX FAITS SEULS font la preuve du statut :
+  //  ils ne dependent d aucun droit.
+  //
+  //  ET CE QUE LE « ↩ » NE PROUVE PAS. Le bouton de reprise naissait, dans la
+  //  lecture de cette recette, « du seul statut FREI ». C est faux :
+  //  KlaerungTab.jsx le rend sous `f.status === FREI && darfZuruecknehmen`, et
+  //  `darfZuruecknehmen` est le domaine « abschluss » de la matrice, que la
+  //  maison peut retirer au profil `lohn` par `sd.schreibrechte`. Son absence
+  //  est donc un DROIT qui manque, pas un statut mal pose : elle rend BLOCKED,
+  //  du meme motif que `lohn-klaerung-freigabe-zurueck` — sans quoi deux gestes
+  //  du meme lot rendaient deux verdicts opposes sur le meme fait.
+  // ------------------------------------------------------------
+  "lohn-klaerung-freigeben": async (page, o) => {
+    const nav = await zurKlaerung(page, o);
+    if (!nav.ok) return { statut: "BLOCKED", lu: null, grund: nav.grund };
+
+    const marke = `BE-LOHN FREIGABE ${LAUF}`;
+    const entscheidung = `Entscheidung ${LAUF}: geklaert, damit die Freigabe gemessen werden kann (Bloc BE).`;
+    return mitFall(page, o, marke, async (neu) => {
+      const vor = await schrittGeklaert(page, neu.grundText, entscheidung);
+      if (!vor.ok) {
+        return {
+          statut: vor.knoepfe ? "BLOCKED" : "FAIL",
+          lu: { karte: vor.karte || neu.karte, knoepfe: vor.knoepfe || null, toasts: vor.toasts || null },
+          grund: `precondition « geklärt » non atteinte : ${vor.grund}`,
+        };
+      }
+
+      const frei = await schrittFreigeben(page, neu.grundText);
+      if (!frei.ok) {
+        return {
+          statut: frei.knoepfe ? "BLOCKED" : "FAIL",
+          lu: { vorher: vor.karte, box: frei.box || null, karte: frei.karte || null, knoepfe: frei.knoepfe || null, toasts: frei.toasts || null },
+          grund: frei.grund,
+        };
+      }
+
+      // Le cas a quitte la liste libre — c est, mot pour mot, « il ne retient
+      // plus la cloture du mois ». On le retrouve maintenant avec la case des
+      // cas termines : rien n a ete detruit.
+      const an = await erledigteZeigen(page, true);
+      if (!an.ok) return { statut: "BLOCKED", lu: { box: frei.box }, grund: an.grund };
+      const wieder = await bisWahr(() => faelleLesen(page),
+        (l) => l.erledigteSichtbar === true && !!meineKarte(l, neu.grundText), 30);
+      const karte = meineKarte(wieder.wert, neu.grundText);
+      await erledigteZeigen(page, false);
+      if (!karte) {
+        return {
+          statut: "FAIL",
+          lu: { box: frei.box, liste: (wieder.wert || {}).karten },
+          grund: "le cas libere ne reparait pas non plus avec la case « auch freigegebene und verworfene zeigen » : il a disparu des deux listes",
+        };
+      }
+      const hatRueckweg = (karte.knoepfe || []).some((b) => b.text.startsWith("↩"));
+      if (!hatRueckweg) {
+        return {
+          statut: "BLOCKED",
+          lu: { box: frei.box, karte, aus_der_offenen_liste: true },
+          grund: "la liberation est prouvee (le cas a quitte la liste libre et reparait avec les cas termines), mais la carte n offre pas le bouton de reprise « ↩ Entscheidung zurücknehmen » : il n existe que pour un role qui a le domaine « abschluss » (KlaerungTab.jsx, darfZuruecknehmen). Ce n est pas le statut qui manque, c est le droit — ce geste-la ne se joue pas sous ce profil",
+        };
+      }
+      return {
+        statut: "PASS",
+        lu: {
+          fall: { nummer: karte.nummer, name: karte.name, monat: karte.monat },
+          boite_de_confirmation: frei.box,
+          aus_der_offenen_liste: true,
+          statusChip_mit_erledigten: karte.statusChip,
+          chips: karte.chips,
+          knoepfe: karte.knoepfe,
+          fil: karte.faden,
+          bleibt: "freigegeben (ne retient plus la cloture du mois)",
+        },
+        grund: "",
+      };
+    });
+  },
+
+  // ------------------------------------------------------------
+  //  S69 · Klärung › reprendre une libération (FREI → « geklärt »)
+  //
+  //  FICHE : domaine `abschluss` (le droit de qui ferme le mois), motif
+  //  obligatoire, refus si le mois est deja clos. La porte NOMME la reprise
+  //  (freigabeZurueckVon/Ts/Grund) sans effacer l ancienne liberation, et le
+  //  cas retient de nouveau la cloture.
+  //
+  //  PREUVE : deux faits, aucun mot traduit. (1) un bloc .klr-msg.klr-storno
+  //  parait dans le fil avec le motif MOT POUR MOT ; (2) la carte REVIENT dans
+  //  la liste libre — et les deux moities de ce second fait (case DECOCHEE et
+  //  carte PRESENTE) sont exigees dans la MEME lecture, faute de quoi la carte
+  //  simplement restee a l ecran suffisait a rendre vert.
+  //  Et parce qu il retient de nouveau le mois, `mitFall` le range ensuite :
+  //  le lauf ne laisse pas la cloture de son mois bloquee derriere lui.
+  // ------------------------------------------------------------
+  "lohn-klaerung-freigabe-zurueck": async (page, o) => {
+    const nav = await zurKlaerung(page, o);
+    if (!nav.ok) return { statut: "BLOCKED", lu: null, grund: nav.grund };
+
+    const marke = `BE-LOHN RUECKNAHME ${LAUF}`;
+    const motiv = `Ruecknahme ${LAUF}: neue Information, die Freigabe war verfrueht (Bloc BE).`;
+    return mitFall(page, o, marke, async (neu) => {
+      const vor = await schrittGeklaert(page, neu.grundText,
+        `Entscheidung ${LAUF}: geklaert vor der Freigabe (Bloc BE).`);
+      if (!vor.ok) {
+        return { statut: vor.knoepfe ? "BLOCKED" : "FAIL", lu: { karte: vor.karte || neu.karte, knoepfe: vor.knoepfe || null },
+          grund: `precondition « geklärt » non atteinte : ${vor.grund}` };
+      }
+      const frei = await schrittFreigeben(page, neu.grundText);
+      if (!frei.ok) {
+        return { statut: frei.knoepfe ? "BLOCKED" : "FAIL", lu: { box: frei.box || null, knoepfe: frei.knoepfe || null },
+          grund: `precondition « für Lohn freigegeben » non atteinte : ${frei.grund}` };
+      }
+
+      // Le chemin du retour ne vit que sur un cas libere, donc dans la liste
+      // qui montre les cas termines. On exige les DEUX faits dans la MEME
+      // lecture : une carte lue avant que React ait repris la case ne dit pas
+      // dans quelle liste elle se trouve.
+      const an = await erledigteZeigen(page, true);
+      if (!an.ok) return { statut: "BLOCKED", lu: null, grund: an.grund };
+      const da = await bisWahr(() => faelleLesen(page),
+        (l) => l.erledigteSichtbar === true && !!meineKarte(l, neu.grundText), 30);
+      const vorher = meineKarte(da.wert, neu.grundText);
+      if (!vorher) {
+        await erledigteZeigen(page, false);
+        return { statut: "FAIL", lu: { liste: (da.wert || {}).karten }, grund: "le cas libere ne reparait pas avec la case « auch freigegebene und verworfene zeigen »" };
+      }
+
+      const auf = await karteKlick(page, neu.grundText, "↩");
+      if (!auf.ok) {
+        await erledigteZeigen(page, false);
+        return {
+          statut: "BLOCKED",
+          lu: { karte: vorher, knoepfe: auf.knoepfe || vorher.knoepfe },
+          grund: `reprise impossible : ${auf.grund}. Le bouton « ↩ Entscheidung zurücknehmen » n existe que pour un role qui a le domaine « abschluss » (KlaerungTab.jsx, darfZuruecknehmen)`,
+        };
+      }
+      await warten(400);
+      const form = await karteFormularGeduldig(page, neu.grundText, motiv);
+      if (!form.ok) { await erledigteZeigen(page, false); return { statut: "BLOCKED", lu: { karte: vorher }, grund: form.grund }; }
+      const senden = await karteSendenGeduldig(page, neu.grundText);
+      if (!senden.ok) { await erledigteZeigen(page, false); return { statut: "BLOCKED", lu: { karte: vorher }, grund: senden.grund }; }
+
+      // (1) le motif est au fil.
+      const mitStorno = await bisWahr(() => faelleLesen(page), (l) => {
+        const k = meineKarte(l, neu.grundText);
+        return !!(k && (k.faden || []).some((m) => /klr-storno/.test(m.klasse) && m.text === motiv));
+      }, 45);
+      const nachher = meineKarte(mitStorno.wert, neu.grundText);
+      if (!mitStorno.ok) {
+        const t = await toastsLesen(page);
+        const err = fehlerToast(t);
+        await erledigteZeigen(page, false);
+        const gesperrt = err && /geschlossen/i.test(err.text);
+        return {
+          statut: gesperrt ? "BLOCKED" : "FAIL",
+          lu: { vorher, nachher, toasts: t },
+          grund: gesperrt
+            ? `la porte refuse : « ${err.text} » (Monatssperre, klaerung.js:271-275)`
+            : `le motif de reprise ne parait pas dans le fil du cas (.klr-msg.klr-storno)${err ? ` — refus a l ecran : « ${err.text} »` : " — aucun toast d erreur visible"}`,
+        };
+      }
+
+      // ============================================================
+      //  (2) LE CAS RETIENT DE NOUVEAU LE MOIS — ET CE FAIT-LA SE LIT DANS UNE
+      //  LECTURE OU LA CASE EST DEJA DECOCHEE.
+      //
+      //  La preuve se faisait juste apres avoir decoche la case, alors que la
+      //  carte etait DEJA affichee : elle aurait ete vraie avant le geste, et
+      //  la seule chose que ce geste promet (« le cas retient de nouveau la
+      //  cloture du mois », offeneFaelleImMonat) n etait jamais mesuree. Les
+      //  deux faits sont maintenant exiges dans la MEME lecture, et l echec de
+      //  l instrument (la case reste cochee) se distingue du rouge de l app.
+      // ============================================================
+      const zurueckInDerListe = await wiederOffenLesen(page, neu.grundText, 30);
+      if (zurueckInDerListe.instrument) {
+        return { statut: "BLOCKED", lu: { nachher }, grund: `defaut d instrument : ${zurueckInDerListe.grund}` };
+      }
+      const offen = zurueckInDerListe.karte;
+      if (!zurueckInDerListe.ok || !offen) {
+        return {
+          statut: "FAIL",
+          lu: { nachher, liste_ohne_erledigte: (zurueckInDerListe.liste || {}).karten, erledigteSichtbar: (zurueckInDerListe.liste || {}).erledigteSichtbar },
+          grund: "la reprise est ecrite au fil, mais le cas ne revient pas dans la liste libre (case des cas termines DECOCHEE) : il ne retient donc plus la cloture du mois, contrairement a ce que la fiche annonce",
+        };
+      }
+
+      return {
+        statut: "PASS",
+        lu: {
+          fall: { nummer: offen.nummer, name: offen.name, monat: offen.monat },
+          motiv_gesetzt: motiv,
+          fil_nach_der_ruecknahme: offen.faden,
+          statusChip: offen.statusChip,
+          alte_freigabe_bleibt_im_dossier: (offen.faden || []).some((m) => /fertig/.test(m.klasse)),
+          zurueck_in_der_offenen_liste: "carte retrouvee dans la MEME lecture ou erledigteSichtbar vaut false",
+          sperre_zeile: (zurueckInDerListe.liste || {}).sperre,
+        },
+        grund: "",
+      };
+    });
+  },
+
+  // ------------------------------------------------------------
+  //  S70 · Klärung › écarter un cas / le reprendre (corbeille)
+  //
+  //  FICHE : « Fall verwerfen » pose un DRAPEAU `verworfen`, jamais un
+  //  sixieme statut et jamais une destruction ; offeneFaelle l exclut aussitot
+  //  des listes d attente. Motif obligatoire, meme droit que la cloture, refus
+  //  si le mois est clos. Retour possible : `verwerfenZuruecknehmen` remet le
+  //  cas dans la file, sans cloche.
+  //
+  //  PREUVE : la fiche nomme DEUX gestes, on joue les deux.
+  //   (1) ecarter → le cas quitte la liste libre ; avec la case des cas
+  //       termines il porte la pastille .wchip.slate (la SEULE teinte que ce
+  //       tableau reserve au drapeau) et un .klr-storno avec le motif exact ;
+  //   (2) reprendre → « ↩ Fall wieder öffnen » le remet dans la liste LIBRE —
+  //       et ce retour se lit dans une lecture ou la case des cas termines est
+  //       DEJA decochee, sans quoi la carte simplement restee a l ecran
+  //       suffisait a rendre vert.
+  //  `mitFall` range ensuite le cas : un cas repris retient de nouveau le mois.
+  //
+  //  ET ON NE FABRIQUE RIEN QU ON NE PUISSE PAS JOUER. Le bouton « ✕ » vient du
+  //  domaine « abschluss » : quand les cartes deja a l ecran disent que ce
+  //  profil ne l a pas, le cas n est meme pas ouvert — un cas ouvert qu on ne
+  //  peut plus refermer retient la cloture de son mois.
+  // ------------------------------------------------------------
+  "lohn-klaerung-verwerfen": async (page, o) => {
+    const nav = await zurKlaerung(page, o);
+    if (!nav.ok) return { statut: "BLOCKED", lu: null, grund: nav.grund };
+
+    // Sonde AVANT d ecrire : elle ne fait que basculer la case d affichage.
+    const recht = await rueckwegSonde(page);
+    if (recht.bekannt && !recht.darf) {
+      return {
+        statut: "BLOCKED",
+        lu: { rueckweg: recht },
+        grund: `aucune des ${recht.karten} cartes de l ecran n offre « ✕ » ni « ↩ » : ce profil n a pas le domaine « abschluss » (KlaerungTab.jsx, darfZuruecknehmen). Le geste ne s ouvre pas un cas qu il ne pourrait plus refermer`,
+      };
+    }
+
+    const marke = `BE-LOHN VERWERFEN ${LAUF}`;
+    const motiv = `Verwerfen ${LAUF}: Fall auf die falsche Person eroeffnet (Bloc BE).`;
+    return mitFall(page, o, marke, async (neu) => {
+      const auf = await karteKlick(page, neu.grundText, "✕");
+      if (!auf.ok) {
+        return {
+          statut: "BLOCKED",
+          lu: { karte: neu.karte, knoepfe: auf.knoepfe, rueckweg: recht },
+          grund: `${auf.grund}. Le bouton « ✕ Fall verwerfen » n existe que pour un role qui a le domaine « abschluss » (KlaerungTab.jsx, darfZuruecknehmen)`,
+        };
+      }
+      await warten(400);
+      const form = await karteFormularGeduldig(page, neu.grundText, motiv);
+      if (!form.ok) return { statut: "BLOCKED", lu: { karte: neu.karte }, grund: form.grund };
+      const senden = await karteSendenGeduldig(page, neu.grundText);
+      if (!senden.ok) return { statut: "BLOCKED", lu: { karte: neu.karte }, grund: senden.grund };
+
+      const weg = await bisWahr(() => faelleLesen(page),
+        (l) => l.erledigteSichtbar === false && !meineKarte(l, neu.grundText), 45);
+      if (!weg.ok) {
+        const t = await toastsLesen(page);
+        const err = fehlerToast(t);
+        const gesperrt = err && /geschlossen/i.test(err.text);
+        return {
+          statut: gesperrt ? "BLOCKED" : "FAIL",
+          lu: { karte: meineKarte(weg.wert, neu.grundText), toasts: t },
+          grund: gesperrt
+            ? `la porte refuse : « ${err.text} » (Monatssperre, klaerung.js:434-464)`
+            : `le cas ecarte reste dans la liste libre${err ? ` — refus a l ecran : « ${err.text} »` : " — aucun toast d erreur visible"}`,
+        };
+      }
+
+      const an = await erledigteZeigen(page, true);
+      if (!an.ok) return { statut: "BLOCKED", lu: null, grund: an.grund };
+      const da = await bisWahr(() => faelleLesen(page),
+        (l) => l.erledigteSichtbar === true && !!meineKarte(l, neu.grundText), 30);
+      const verworfen = meineKarte(da.wert, neu.grundText);
+      if (!verworfen) {
+        await erledigteZeigen(page, false);
+        return {
+          statut: "FAIL",
+          lu: { liste: (da.wert || {}).karten },
+          grund: "le cas ecarte ne reparait pas avec la case « auch freigegebene und verworfene zeigen » : la fiche promet que rien n est detruit",
+        };
+      }
+      const hatSlate = !!verworfen.verworfen;
+      const hatMotiv = (verworfen.faden || []).some((m) => /klr-storno/.test(m.klasse) && m.text === motiv);
+      if (!hatSlate || !hatMotiv) {
+        await erledigteZeigen(page, false);
+        return {
+          statut: "FAIL",
+          lu: { karte: verworfen, pastille_slate: hatSlate, motiv_im_faden: hatMotiv },
+          grund: !hatSlate
+            ? "le cas est sorti des listes d attente mais sa carte ne porte pas la pastille .wchip.slate du drapeau « verworfen »"
+            : "la carte porte le drapeau, mais le motif ecrit ne se relit pas dans son fil (.klr-msg.klr-storno)",
+        };
+      }
+
+      // (2) LE RETOUR — « ↩ Fall wieder öffnen ». La carte est visible ici.
+      const zurueck = await karteKlick(page, neu.grundText, "↩");
+      if (!zurueck.ok) {
+        await erledigteZeigen(page, false);
+        return {
+          statut: "FAIL",
+          lu: { verworfen, knoepfe: zurueck.knoepfe || verworfen.knoepfe },
+          grund: `l ecart est prouve, le retour ne l est pas : ${zurueck.grund} (« ↩ Fall wieder öffnen »)`,
+        };
+      }
+      // Le retour se lit dans la liste LIBRE, case decochee, et le drapeau doit
+      // etre leve DANS LA MEME lecture : la carte d avant le re-rendu porte
+      // encore la pastille slate, et la relire ne prouverait rien.
+      const wieder = await wiederOffenLesen(page, neu.grundText, 45);
+      if (wieder.instrument) {
+        return { statut: "BLOCKED", lu: { verworfen }, grund: `defaut d instrument : ${wieder.grund}` };
+      }
+      const wiederOffen = wieder.karte;
+      if (!wieder.ok || !wiederOffen || wiederOffen.verworfen) {
+        return {
+          statut: "FAIL",
+          lu: { verworfen, wiederOffen, erledigteSichtbar: (wieder.liste || {}).erledigteSichtbar },
+          grund: `l ecart est prouve, le retour ne l est pas : ${!wiederOffen
+            ? "le cas repris ne revient pas dans la liste libre (case des cas termines DECOCHEE) apres « ↩ Fall wieder öffnen »"
+            : "le cas repris porte encore la pastille .wchip.slate : le drapeau n a pas ete leve"}`,
+        };
+      }
+
+      return {
+        statut: "PASS",
+        lu: {
+          fall: { nummer: verworfen.nummer, name: verworfen.name, monat: verworfen.monat },
+          motiv_gesetzt: motiv,
+          verworfen: { chips: verworfen.chips, pastille_slate: true, fil: verworfen.faden, dossier_bleibt: !!verworfen.grund },
+          aus_der_offenen_liste: true,
+          wieder_geoeffnet: { statusChip: wiederOffen.statusChip, chips: wiederOffen.chips, in_der_offenen_liste: "carte retrouvee dans la MEME lecture ou erledigteSichtbar vaut false, drapeau leve" },
+        },
+        grund: "",
+      };
+    });
+  },
+
+  // ------------------------------------------------------------
+  //  S70 · Konditionen › Stundenlöhne — Grundlohn & Funktionszusatz
+  //
+  //  FICHE : table « STUNDENSÄTZE (BRUTTO €/H) — JE MITARBEITER & FUNKTION » ;
+  //  colonne « Std. » = Grundlohn, une colonne par fonction = Festsatz
+  //  optionnel. `setLohnSatz` ecrit sd.loehne[id][key] et la part paie part
+  //  vers la cle serruree state:lohnsaetze. Trace a la PERTE DE FOCUS.
+  //
+  //  ============================================================
+  //  POURQUOI CE GESTE N ECRIT PLUS RIEN, ET RETIENT SON VERT.
+  //
+  //  Il posait un Festsatz de 12,50 €/h sur une colonne de fonction dite
+  //  « etrangere a cet homme ». Cette qualite-la ne venait pas de l ecran :
+  //  elle venait de `datensatz.json`, le SEMIS de la campagne. Le staging, lui,
+  //  a vecu quatorze jours : il suffit qu une fonction ait ete ajoutee a cet
+  //  homme entre-temps pour que la colonne jugee etrangere soit une fonction
+  //  qu il exerce vraiment — et que sa case soit vide PRECISEMENT parce qu il y
+  //  touche son Grundlohn. `setLohnSatz` y ecrit alors un taux explicite, et
+  //  `satzHerkunft` (lib/lohn.js) bascule de « zusammengesetzt » a « fest » :
+  //  12,50 €/h remplacent son Grundlohn — Funktionszusatz compris — pour CHAQUE
+  //  Schicht de cette fonction, dans tous les mois ouverts, et de la vers le
+  //  Lohn-Monat, le Nachweis, le DATEV, le bandeau de cout du plan et la
+  //  Statistik.
+  //
+  //  ET L ECRAN NE SAIT PAS DIRE. La table « STUNDENSÄTZE » rend les MEMES
+  //  colonnes (FUNKTIONEN, le catalogue entier) pour les quinze hommes, et la
+  //  cellule du nom ne porte ni liste ni titre : aucune ligne de cet onglet ne
+  //  dit quelles fonctions CET homme exerce. Une case vide ne le dit pas non
+  //  plus — c est exactement l ambiguite qui rendait le geste dangereux.
+  //
+  //  Donc : on LIT (les colonnes, la ligne, le Grundlohn, l etat des cases),
+  //  on NOMME ce qui manque, et on rend BLOCKED. Un BLOCKED honnete vaut mieux
+  //  qu un vert paye par le Grundlohn d un homme de la campagne. Ce qu il
+  //  faudrait pour rouvrir ce geste est ecrit dans le motif, pour le pupitre.
+  //  ============================================================
+  // ------------------------------------------------------------
+  "lohn-stundenloehne": async (page, o) => {
+    const nav = await zuKonditionen(page, o);
+    if (!nav.ok) return { statut: "BLOCKED", lu: null, grund: nav.grund };
+
+    const zelle = await page.evaluate(({ nom }) => {
+      const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+      const t = document.querySelector(".kf-lt.stk table.tbl.loehne");
+      if (!t) return { ok: false, grund: "la table des Stundensätze (table.tbl.loehne) est absente" };
+      const kopf = [...t.querySelectorAll("thead th")].map((th) => n(th.getAttribute("title") || th.innerText));
+      const zeilen = [...t.querySelectorAll("tbody tr")];
+      const zeile = zeilen.find((tr) => n((tr.querySelector("td.b") || {}).innerText) === n(nom))
+        || zeilen.find((tr) => n((tr.querySelector("td.b") || {}).innerText).startsWith(String(nom).split(" ")[0]));
+      if (!zeile) {
+        return { ok: false, grund: `aucune ligne pour ${nom} dans la table des Stundensätze`, namen: zeilen.slice(0, 5).map((tr) => n((tr.querySelector("td.b") || {}).innerText)) };
+      }
+      const nameZelle = zeile.querySelector("td.b");
+      const felder = [...zeile.querySelectorAll("input.inp.cell.lohn")];
+      // index 0 = « Std. » (le Grundlohn) ; les suivants sont les FONCTIONS,
+      // dans l ordre des en-tetes (th title = le libelle officiel).
+      const fnKopf = kopf.slice(2);
+      // Ce qu on cherche, et qu on ne trouve pas : un endroit de CETTE ligne
+      // qui NOMME les fonctions de cet homme. Si la maison en pose un un jour
+      // (un title, un aria-label, une liste), il se lira ici.
+      const hinweis = n((nameZelle || {}).getAttribute ? (nameZelle.getAttribute("title")
+        || nameZelle.getAttribute("aria-label") || nameZelle.getAttribute("data-funktionen") || "") : "");
+      return {
+        ok: true,
+        zeile: n((nameZelle || {}).innerText),
+        grundlohn: String((felder[0] || {}).value || ""),
+        spalten: fnKopf,
+        besetzte_spalten: fnKopf.map((label, i) => ({ spalte: label, wert: String((felder[i + 1] || {}).value || "") }))
+          .filter((x) => x.wert !== ""),
+        funktionen_am_schirm: hinweis || null,
+        zeilen_im_bild: zeilen.length,
+      };
+    }, { nom: MA_NOM });
+    if (!zelle.ok) return { statut: "BLOCKED", lu: zelle, grund: zelle.grund };
+
+    return {
+      statut: "BLOCKED",
+      lu: {
+        mitarbeiter: zelle.zeile,
+        grundlohn_gelesen: zelle.grundlohn,
+        spalten: zelle.spalten,
+        besetzte_spalten: zelle.besetzte_spalten,
+        funktionen_am_schirm: zelle.funktionen_am_schirm,
+        zeilen_im_bild: zelle.zeilen_im_bild,
+        gelesen_ohne_zu_beruehren: "aucune ecriture : la table a ete lue, rien n a ete pose",
+      },
+      grund: `l onglet Konditionen ne dit pas quelles fonctions « ${zelle.zeile} » exerce : la table des Stundensätze rend les ${zelle.spalten.length} memes colonnes pour les ${zelle.zeilen_im_bild} hommes, et la cellule du nom ne porte aucune liste. Poser un Festsatz sur une colonne qu il exerce remplacerait son Grundlohn (satzHerkunft passerait de « zusammengesetzt » a « fest », Funktionszusatz compris) pour chacune de ses Schichten de ce code, dans tous les mois ouverts — donc dans le Lohn-Monat, le Nachweis, le DATEV et la Statistik. Ce geste n ecrit donc rien. Pour le rouvrir il faut que l ecran nomme les fonctions de l homme (fiche Personal lisible par ce profil, ou la liste posee sur la ligne)`,
+    };
+  },
+
+  // ------------------------------------------------------------
+  //  S70 · Konditionen › Zuschlag-Sätze (règles + Lohnart DATEV)
+  //
+  //  FICHE : table « ZUSCHLAG-SÄTZE » — Aktiv, Bezeichnung, Prozent, Typ,
+  //  von/bis, gültig ab, Lohnart DATEV. `setRegel` GELE d abord les numeros de
+  //  Lohnart (mitFestenLohnarten) : desactiver, supprimer ou reordonner ne
+  //  deplace plus personne. Chaque champ trace a la perte de focus.
+  //
+  //  CE QU ON POSE. Le pourcentage d une regle ACTIVE gouverne a la fois la
+  //  paie et le taux imprime sur le Nachweis : on n y touche pas. On change le
+  //  NUMERO DE LOHNART d une regle INACTIVE (le Samstagszuschlag du monde) :
+  //  une regle inactive ne verse rien, et un numero DATEV n entre dans aucun
+  //  calcul. On prouve apres rechargement, puis on repose le numero d origine —
+  //  et on RELIT ce retour.
+  //
+  //  ET S IL N Y A AUCUNE REGLE INACTIVE ? On rend BLOCKED. Le repli « alors la
+  //  derniere regle de la table » touchait le numero de Lohnart d une regle EN
+  //  VIGUEUR : c est la colonne sur laquelle le Steuerberater construit son
+  //  fichier, et le monde du semis ne fait pas foi — il suffit de reactiver
+  //  `z-sa` pour que ce repli morde.
+  //
+  //  CE QUE LA PREMIERE ECRITURE GRAVE, ET QU ON NE PEUT PAS DEFAIRE. `setRegel`
+  //  passe par `mitFestenLohnarten(regeln)` AVANT d ecrire : toute regle qui ne
+  //  portait pas de numero se voit graver celui que l ecran affichait deja
+  //  (`lohnartFuerRegel` : le sien, ou 8100 + son rang). Aucun numero VISIBLE ne
+  //  change, mais la gravure, elle, reste — reposer un seul champ ne la defait
+  //  pas. Les numeros des regles sont donc nommes AVANT et APRES, pour que le
+  //  rapport la montre au lieu de la taire.
+  // ------------------------------------------------------------
+  "lohn-zuschlag-saetze": async (page, o) => {
+    const nav = await zuKonditionen(page, o);
+    if (!nav.ok) return { statut: "BLOCKED", lu: null, grund: nav.grund };
+
+    const tabelle = await page.evaluate(() => {
+      const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+      const sek = [...document.querySelectorAll(".kf-lt.stk section.sec")]
+        .find((s) => s.querySelector("input.inp.cell.w-kurz"));
+      if (!sek) return { ok: false, grund: "la table « ZUSCHLAG-SÄTZE » est absente (aucune section ne porte input.w-kurz)" };
+      const zeilen = [...sek.querySelectorAll("tbody tr")].map((tr, i) => {
+        const menge = [...tr.querySelectorAll("input.w-menge")];
+        return {
+          i,
+          aktiv: !!(tr.querySelector("input[type=\"checkbox\"]") || {}).checked,
+          name: String((tr.querySelector("input.w-kurz") || {}).value || ""),
+          prozent: String((menge[0] || {}).value || ""),
+          lohnart: String((menge[menge.length - 1] || {}).value || ""),
+          typ: n((tr.querySelectorAll("td")[3] || {}).innerText),
+          kollision: !!tr.querySelector(".wchip.amber"),
+        };
+      });
+      return { ok: true, zeilen, titel: n((sek.querySelector(".sec-t") || {}).innerText) };
+    });
+    if (!tabelle.ok) return { statut: "BLOCKED", lu: tabelle, grund: tabelle.grund };
+    if (!tabelle.zeilen.length) return { statut: "BLOCKED", lu: tabelle, grund: "la table « ZUSCHLAG-SÄTZE » ne porte aucune regle" };
+
+    // AUCUN REPLI SUR UNE REGLE EN VIGUEUR.
+    const ziel = tabelle.zeilen.find((z) => !z.aktiv);
+    if (!ziel) {
+      return {
+        statut: "BLOCKED",
+        lu: { titel: tabelle.titel, regeln: tabelle.zeilen, lohnarten: tabelle.zeilen.map((z) => ({ name: z.name, lohnart: z.lohnart })) },
+        grund: `les ${tabelle.zeilen.length} regles de « ZUSCHLAG-SÄTZE » sont ACTIVES : ce geste ne touche pas le numero de Lohnart d une regle en vigueur — c est la colonne du fichier du Steuerberater. Il faut une regle desactivee a l ecran pour le jouer`,
+      };
+    }
+    const holen = { art: "zuschlag", i: ziel.i };
+    const lohnartenVorher = tabelle.zeilen.map((z) => ({ name: z.name, aktiv: z.aktiv, lohnart: z.lohnart }));
+
+    const original = String(ziel.lohnart || "");
+    const PROBE = String((Number(original) || 8100) + 100);
+    const setzen = await feldSetzen(page, holen, PROBE);
+    if (!setzen.ok) return { statut: "BLOCKED", lu: { tabelle, ziel }, grund: `pose impossible : ${setzen.grund}` };
+    // Les toasts se lisent MAINTENANT : apres un rechargement il n y en a plus.
+    await warten(1200);
+    const toastsNachSetzen = await toastsLesen(page);
+
+    const wieder = await neuLadenUndZurueck(page, o, "konditionen");
+    const flug = flugHindernis(wieder, "la survie du numero de Lohnart au rechargement");
+    if (flug) return mitLu(flug, { regel: ziel, gesetzt: PROBE, toasts: toastsNachSetzen });
+    if (!wieder.zurueck.ok) return { statut: "BLOCKED", lu: { tabelle, ziel, setzen, toasts: toastsNachSetzen }, grund: `apres le rechargement : ${wieder.zurueck.grund}` };
+    const gelesen = await bisWahr(() => feldLesen(page, holen), (v) => v != null, 20);
+    const nachLaden = gelesen.wert;
+
+    if (Number(nachLaden) !== Number(PROBE)) {
+      const err = fehlerToast(toastsNachSetzen);
+      return {
+        statut: "FAIL",
+        lu: { regel: ziel, gesetzt: PROBE, nach_dem_neuladen: nachLaden, toasts_nach_dem_setzen: toastsNachSetzen, lohnarten_vorher: lohnartenVorher },
+        grund: `le numero de Lohnart pose sur « ${ziel.name || "regle sans nom"} » ne survit pas au rechargement : l ecran rend « ${nachLaden} » au lieu de « ${PROBE} »${err ? ` — l ecran avait dit : « ${err.text} »` : " — aucun toast d erreur au moment de la pose"}`,
+      };
+    }
+
+    // ON REPOSE LE NUMERO D ORIGINE — ET ON LE RELIT. Un retour appele n est
+    // pas un retour prouve : refuse, perdu ou coupe par le rechargement, il
+    // laissait un numero DATEV etranger sur une regle de la maison, et le
+    // rapport disait « repose ».
+    const zurueck = await feldSetzen(page, holen, original);
+    await warten(1200);
+    const toastsNachZurueck = await toastsLesen(page);
+    const wieder2 = await neuLadenUndZurueck(page, o, "konditionen");
+    const alleLesen = () => page.evaluate(() => {
+      const sek = [...document.querySelectorAll(".kf-lt.stk section.sec")]
+        .find((s) => s.querySelector("input.inp.cell.w-kurz"));
+      if (!sek) return null;
+      return [...sek.querySelectorAll("tbody tr")].map((tr) => {
+        const menge = [...tr.querySelectorAll("input.w-menge")];
+        return {
+          aktiv: !!(tr.querySelector("input[type=\"checkbox\"]") || {}).checked,
+          name: String((tr.querySelector("input.w-kurz") || {}).value || ""),
+          prozent: String((menge[0] || {}).value || ""),
+          lohnart: String((menge[menge.length - 1] || {}).value || ""),
+        };
+      });
+    });
+    const bleibt = `« ${PROBE} » a la place de « ${original || "(vide)"} » comme numero de Lohnart DATEV de la regle « ${ziel.name || "sans nom"} » (rang ${ziel.i + 1} de la table « ZUSCHLAG-SÄTZE »), a remettre a la main`;
+    const flug2 = flugHindernis(wieder2, "la relecture du retour");
+    if (flug2) {
+      return mitLu({ ...flug2, statut: "FAIL" },
+        { regel: ziel, gesetzt: PROBE, nach_dem_neuladen: nachLaden, wieder_gesetzt: zurueck.ok ? "appele" : `non repose : ${zurueck.grund}`, toasts_nach_dem_zuruecksetzen: toastsNachZurueck });
+    }
+    if (!zurueck.ok || !wieder2.zurueck.ok) {
+      return {
+        statut: "FAIL",
+        lu: { regel: ziel, gesetzt: PROBE, nach_dem_neuladen: nachLaden, lohnarten_vorher: lohnartenVorher, toasts_nach_dem_zuruecksetzen: toastsNachZurueck },
+        grund: `la valeur d essai n a pas pu etre reprise : ${zurueck.ok ? `l onglet n a pas ete regagne (${wieder2.zurueck.grund})` : zurueck.grund}. Reste dans le monde : ${bleibt}`,
+      };
+    }
+    const g2 = await bisWahr(() => feldLesen(page, holen), (v) => v != null, 20);
+    const nachher = await alleLesen();
+    if (String(g2.wert) !== original && Number(g2.wert) !== Number(original)) {
+      return {
+        statut: "FAIL",
+        lu: { regel: ziel, gesetzt: PROBE, nach_dem_neuladen: nachLaden, wieder_gelesen: g2.wert, lohnarten_vorher: lohnartenVorher, regeln_nachher: nachher, toasts_nach_dem_zuruecksetzen: toastsNachZurueck },
+        grund: `valeur d essai non reprise : l ecran rend « ${g2.wert} » au lieu de « ${original || "(vide)"} ». Reste dans le monde : ${bleibt}`,
+      };
+    }
+
+    return {
+      statut: "PASS",
+      lu: {
+        titel: tabelle.titel,
+        regeln_vorher: tabelle.zeilen,
+        regel_gewaehlt: { name: ziel.name, aktiv: ziel.aktiv, lohnart: original },
+        gewaehlt_weil: "regle inactive : elle ne verse rien, et un numero DATEV n entre dans aucun calcul",
+        gesetzt: PROBE,
+        nach_dem_neuladen: nachLaden,
+        wieder_gelesen: g2.wert,
+        lohnarten_vorher: lohnartenVorher,
+        lohnarten_nachher: (nachher || []).map((z) => ({ name: z.name, aktiv: z.aktiv, lohnart: z.lohnart })),
+        gravur_mitFestenLohnarten: "la premiere ecriture GELE le numero de chaque regle (celui que l ecran affichait deja) : comparer les deux listes ci-dessus dit ce qu elle a grave, et cela ne se defait pas en reposant un champ",
+        regeln_nachher: nachher,
+        toasts_nach_dem_setzen: toastsNachSetzen,
+      },
+      grund: "",
+    };
+  },
+
+  // ------------------------------------------------------------
+  //  S71 · Konditionen › Pausenregeln
+  //
+  //  FICHE : table « PAUSENREGELN », trois paliers par defaut (5h30 / 9h45 /
+  //  10h60). `setPause` / `addPause` / `delPause` ecrivent sd.pausenregel ET
+  //  appellent setPausenregel(arr) — la globale qui alimente netMinutes()
+  //  partout, sans attendre un rechargement. Aucun verrou de mois clos ici.
+  //
+  //  CE QU ON POSE. Toucher un palier existant changerait les Netto-Stunden,
+  //  donc les euros, de toutes les Schichten du mois ouvert. On AJOUTE donc un
+  //  palier a 23 h, qu aucune Schicht ne peut atteindre (une journee est bornee
+  //  a 24 h, et netMinutes rend zero sur une saisie impossible) : il s ecrit,
+  //  se relit, et ne peut deduire aucune minute a personne.
+  //
+  //  ON RECONNAIT SA LIGNE PAR SON RANG, JAMAIS PAR SA VALEUR. Le palier ajoute
+  //  prend le DERNIER rang de la table (addPause pousse en fin de liste) : c est
+  //  par ce rang-la qu il se relit et qu il se retire. Le retrait par un `find`
+  //  sur « 23 » tombait sur le palier de la MAISON si elle en portait un a 23 h,
+  //  et `delPause` le supprimait — or `pauseSchreiben` appelle `setPausenregel`,
+  //  la globale qui alimente `netMinutes()` partout : les Netto-Stunden de
+  //  toutes les Schichten de tous les mois ouverts auraient bouge, sans retour.
+  //  Pour la meme raison, un palier a 23 h DEJA present a l ecran rend BLOCKED :
+  //  on ne joue pas ce geste au-dessus d un reglage de la maison.
+  //
+  //  ET LA PREUVE DE PERSISTANCE PORTE SUR LA LIGNE FABRIQUEE : la table doit
+  //  compter un palier de plus ET porter « 23 » a CE rang-la. Chercher « un
+  //  palier a 23 h » quelque part rendait vrai un fait qui l etait deja avant le
+  //  geste. A la fin, les paliers relus sont compares UN A UN a ceux d avant :
+  //  toute divergence est un FAIL, jamais un PASS.
+  //
+  //  UNE RESERVE, ECRITE PARCE QU ELLE EST VRAIE. Quand `sd.pausenregel`
+  //  n existe pas, l ecran affiche trois paliers codes en dur (LohnBereich.jsx)
+  //  et le premier `addPause()` les MATERIALISE dans les Stammdaten. Retirer le
+  //  palier d essai ne defait pas cette materialisation. Elle n ecarte aucune
+  //  minute — les valeurs materialisees sont celles qui s appliquaient deja —
+  //  mais elle reste, et le rapport la nomme au lieu de la taire.
+  // ------------------------------------------------------------
+  "lohn-pausenregeln": async (page, o) => {
+    const nav = await zuKonditionen(page, o);
+    if (!nav.ok) return { statut: "BLOCKED", lu: null, grund: nav.grund };
+
+    const lesen = () => page.evaluate(() => {
+      const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+      const sek = [...document.querySelectorAll(".kf-lt.stk section.sec")]
+        .find((s) => s.querySelector("table.tbl.schmal"));
+      if (!sek) return null;
+      const t = sek.querySelector("table.tbl.schmal");
+      return {
+        titel: n((sek.querySelector(".sec-t") || {}).innerText),
+        hinweis: n((sek.querySelector(".hint") || {}).innerText),
+        stufen: [...t.querySelectorAll("tbody tr")].map((tr) => {
+          const f = [...tr.querySelectorAll("input.w-menge")];
+          return { h: String((f[0] || {}).value || ""), min: String((f[1] || {}).value || ""), hatLoeschen: !!tr.querySelector("td.r button.btn.ghost.sm") };
+        }),
+        // Le bouton « + Stufe hinzufügen » est le seul bouton de la section
+        // hors des lignes de la table.
+        hatHinzufuegen: !!sek.querySelector(".sec-b > button.btn"),
+      };
+    });
+
+    const vorher = await lesen();
+    if (!vorher) return { statut: "BLOCKED", lu: null, grund: "la section « PAUSENREGELN » est absente de l onglet Konditionen (aucune table.tbl.schmal)" };
+    if (!vorher.hatHinzufuegen) {
+      return { statut: "BLOCKED", lu: { vorher }, grund: "la section « PAUSENREGELN » n offre pas le bouton « + Stufe hinzufügen » (.sec-b > button.btn)" };
+    }
+    // LA MAISON PORTE-T-ELLE DEJA UN PALIER A 23 H ? Alors on ne joue pas : sa
+    // presence rendrait la preuve de persistance vraie d avance, et le retrait
+    // pourrait tomber sur SA ligne.
+    const schonDa = vorher.stufen
+      .map((s, i) => ({ rang: i + 1, ...s }))
+      .filter((s) => Number(s.h) === 23);
+    if (schonDa.length) {
+      return {
+        statut: "BLOCKED",
+        lu: { vorher, schon_da: schonDa },
+        grund: `la table « PAUSENREGELN » porte deja un palier a 23 h (rang ${schonDa.map((s) => `${s.rang} : ${s.h} h → ${s.min} min`).join(", rang ")}) : ce geste ajoute un palier a 23 h et le retire ensuite, il ne se joue pas au-dessus d un reglage de la maison`,
+      };
+    }
+
+    const anzahl = vorher.stufen.length;
+    const klick = await page.evaluate(() => {
+      const sek = [...document.querySelectorAll(".kf-lt.stk section.sec")]
+        .find((s) => s.querySelector("table.tbl.schmal"));
+      const b = sek && sek.querySelector(".sec-b > button.btn");
+      if (!b) return { ok: false };
+      b.scrollIntoView({ block: "center" });
+      const r = b.getBoundingClientRect();
+      if (!(r.width > 0 && r.height > 0)) return { ok: false, grund: "le bouton n a aucune surface a l ecran" };
+      b.click();
+      return { ok: true, label: String(b.innerText || "").replace(/\s+/g, " ").trim() };
+    });
+    if (!klick.ok) return { statut: "BLOCKED", lu: { vorher }, grund: klick.grund || "le bouton « + Stufe hinzufügen » n est pas cliquable" };
+
+    const neu = await bisWahr(lesen, (x) => x && x.stufen.length === anzahl + 1, 20);
+    if (!neu.ok) {
+      return { statut: "FAIL", lu: { vorher, nachher: neu.wert }, grund: `« + Stufe hinzufügen » n ajoute pas de ligne : la table porte toujours ${((neu.wert || {}).stufen || []).length} paliers` };
+    }
+
+    // On donne au palier neuf une hauteur qu aucune Schicht n atteint : il
+    // devient une vraie ligne (normPausen ecarte un palier a 0 h), sans
+    // pouvoir deduire une minute a qui que ce soit.
+    const holen = (k) => ({ art: "pause", zeile: anzahl, k });
+    const setH = await feldSetzen(page, holen(0), "23");
+    const setMin = await feldSetzen(page, holen(1), "0");
+    if (!setH.ok || !setMin.ok) {
+      return { statut: "BLOCKED", lu: { vorher, nachher: neu.wert }, grund: `le palier neuf ne se remplit pas : ${(setH.grund || setMin.grund)}` };
+    }
+
+    // Les toasts se lisent MAINTENANT : apres un rechargement il n y en a plus.
+    await warten(1200);
+    const toastsNachSetzen = await toastsLesen(page);
+
+    const wieder = await neuLadenUndZurueck(page, o, "konditionen");
+    const flug = flugHindernis(wieder, "la survie du palier au rechargement");
+    if (flug) return mitLu(flug, { vorher, gesetzt: "23 h / 0 min", toasts_nach_dem_setzen: toastsNachSetzen });
+    if (!wieder.zurueck.ok) return { statut: "BLOCKED", lu: { vorher, gesetzt: "23 h / 0 min", toasts_nach_dem_setzen: toastsNachSetzen }, grund: `apres le rechargement : ${wieder.zurueck.grund}` };
+
+    // LA PREUVE PORTE SUR LA LIGNE FABRIQUEE : un palier de plus, et « 23 » au
+    // rang ou addPause l a pousse.
+    const nachLaden = await bisWahr(lesen,
+      (x) => x && x.stufen.length === anzahl + 1 && Number((x.stufen[anzahl] || {}).h) === 23, 20);
+    if (!nachLaden.ok) {
+      const err = fehlerToast(toastsNachSetzen);
+      const gelesen = (nachLaden.wert || {}).stufen || [];
+      return {
+        statut: "FAIL",
+        lu: { vorher, nach_dem_neuladen: gelesen, erwartet: { rang: anzahl + 1, h: "23" }, toasts_nach_dem_setzen: toastsNachSetzen },
+        grund: `le palier pose a 23 h au rang ${anzahl + 1} ne survit pas au rechargement : la table porte ${gelesen.length} paliers et son rang ${anzahl + 1} vaut « ${((gelesen[anzahl] || {}).h) ?? "(absent)"} »${err ? ` — l ecran avait dit : « ${err.text} »` : " — aucun toast d erreur au moment de la pose"}`,
+      };
+    }
+
+    // ON RETIRE LE PALIER D ESSAI PAR SON RANG — jamais par sa valeur — et on
+    // verifie que c est bien LUI avant de cliquer.
+    const weg = await page.evaluate((rang) => {
+      const sek = [...document.querySelectorAll(".kf-lt.stk section.sec")]
+        .find((s) => s.querySelector("table.tbl.schmal"));
+      if (!sek) return { ok: false, grund: "section absente" };
+      const zeilen = [...sek.querySelectorAll("table.tbl.schmal tbody tr")];
+      const tr = zeilen[rang];
+      if (!tr) return { ok: false, grund: `la table ne porte plus de ligne au rang ${rang + 1} (${zeilen.length} lignes)` };
+      const h = String(((tr.querySelectorAll("input.w-menge")[0]) || {}).value || "");
+      if (Number(h) !== 23) return { ok: false, grund: `la ligne du rang ${rang + 1} ne porte pas le palier d essai mais « ${h} » h : on ne retire rien` };
+      const b = tr.querySelector("td.r button.btn.ghost.sm");
+      if (!b) return { ok: false, grund: "la ligne n offre pas son bouton de retrait" };
+      b.scrollIntoView({ block: "center" });
+      const r = b.getBoundingClientRect();
+      if (!(r.width > 0 && r.height > 0)) return { ok: false, grund: "le bouton de retrait n a aucune surface a l ecran" };
+      b.click();
+      return { ok: true, rang: rang + 1, h };
+    }, anzahl);
+
+    // LA MAISON DOIT RETROUVER SES PALIERS, UN A UN. Un simple « plus de 23 h »
+    // ne dirait pas si une autre ligne a bouge entre-temps.
+    const gleich = (a, b) => a.length === b.length
+      && a.every((s, i) => String(s.h) === String(b[i].h) && String(s.min) === String(b[i].min));
+    const zurueck = weg.ok
+      ? await bisWahr(lesen, (x) => x && gleich(x.stufen, vorher.stufen), 20)
+      : { ok: false, wert: nachLaden.wert };
+    if (!zurueck.ok) {
+      const jetzt = (zurueck.wert || {}).stufen || [];
+      return {
+        statut: "FAIL",
+        lu: { stufen_vorher: vorher.stufen, stufen_jetzt: jetzt, retrait: weg },
+        grund: `le palier d essai n a pas ete repris proprement : la table porte ${jetzt.map((s) => `${s.h}h→${s.min}min`).join(", ") || "(rien)"} au lieu de ${vorher.stufen.map((s) => `${s.h}h→${s.min}min`).join(", ")}${weg.ok ? "" : ` — ${weg.grund}`}. Reste dans le monde : les paliers de pause ci-dessus, qui alimentent netMinutes() pour toutes les Schichten de tous les mois ouverts, a remettre a la main`,
+      };
+    }
+
+    return {
+      statut: "PASS",
+      lu: {
+        titel: vorher.titel,
+        hinweis: vorher.hinweis,
+        stufen_vorher: vorher.stufen,
+        hinzugefuegt: klick.label,
+        stufen_nach_dem_hinzufuegen: (neu.wert || {}).stufen,
+        gesetzt: { rang: anzahl + 1, h: "23", min: "0" },
+        gewaehlt_weil: "aucune Schicht n atteint 23 h brutes : le palier s ecrit et se relit sans deduire une minute a personne",
+        nach_dem_neuladen: (nachLaden.wert || {}).stufen,
+        entfernt: weg,
+        stufen_nachher: (zurueck.wert || {}).stufen,
+        identisch_zu_vorher: true,
+        vorbehalt: "si la maison n avait aucun `sd.pausenregel` propre, le premier « + Stufe hinzufügen » a materialise les trois paliers que l ecran affichait deja ; les valeurs sont les memes, mais la materialisation, elle, ne se defait pas par ce geste",
+        toasts_nach_dem_setzen: toastsNachSetzen,
+      },
+      grund: "",
+    };
+  },
+
+  // ------------------------------------------------------------
+  //  S71 · Konditionen › Absenzen × Lohn (payé/non payé par Vertragsart)
+  //
+  //  FICHE : grille « ABSENZEN & LOHN — WANN WIRD BEZAHLT? (JE VERTRAGSART) »,
+  //  une ligne par Vertragsart, une colonne par categorie payable. Une case
+  //  cochee = paye ; `setAbsenzRegel` ecrit sd.absenzRegeln, et un jeton ambre
+  //  « abweichend » parait des que la ligne s ecarte du standard. Le bouton
+  //  « Standard » efface la ligne entiere et rend la regle de la maison.
+  //
+  //  CE QU ON POSE. La ligne « Werkstudent 80 h » : aucune des quinze fiches
+  //  du monde ne porte cette Vertragsart, donc aucune case de cette ligne ne
+  //  peut changer un euro. On bascule sa case, on prouve le jeton ambre et la
+  //  persistance, puis on appuie sur « Standard » — ce qui joue la seconde
+  //  moitie de la fiche et remet la ligne exactement comme elle etait.
+  // ------------------------------------------------------------
+  "lohn-absenzen-lohn": async (page, o) => {
+    const nav = await zuKonditionen(page, o);
+    if (!nav.ok) return { statut: "BLOCKED", lu: null, grund: nav.grund };
+
+    const lesen = () => page.evaluate((label) => {
+      const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+      const t = document.querySelector(".kf-lt.stk table.absenz-tbl");
+      if (!t) return null;
+      const spalten = [...t.querySelectorAll("thead th")].map((th) => n(th.getAttribute("title") || th.innerText));
+      const zeilen = [...t.querySelectorAll("tbody tr")].map((tr) => ({
+        art: n((tr.querySelector("td.b") || {}).innerText).replace(/\s*abweichend\s*$/i, "").trim(),
+        roh: n((tr.querySelector("td.b") || {}).innerText),
+        abweichend: !!tr.querySelector("td.b .wchip.amber"),
+        kaesten: [...tr.querySelectorAll("input[type=\"checkbox\"]")].map((c) => ({ an: !!c.checked, titel: n(c.getAttribute("title")) })),
+        hatStandard: !!tr.querySelector("td.no-print button.linkbtn"),
+      }));
+      return { spalten, zeilen, ziel: zeilen.find((z) => z.roh.startsWith(label)) || null };
+    }, VERTRAG_PROBE);
+
+    const vorher = await lesen();
+    if (!vorher) return { statut: "BLOCKED", lu: null, grund: "la grille « ABSENZEN & LOHN » est absente de l onglet Konditionen (aucune table.absenz-tbl)" };
+    if (!vorher.ziel) {
+      return { statut: "BLOCKED", lu: { zeilen: vorher.zeilen.map((z) => z.art) }, grund: `la ligne « ${VERTRAG_PROBE} » est absente de la grille : aucune Vertragsart inutilisee par le monde n y est offerte` };
+    }
+    if (vorher.ziel.abweichend) {
+      return { statut: "BLOCKED", lu: { ziel: vorher.ziel }, grund: `la ligne « ${VERTRAG_PROBE} » porte deja le jeton « abweichend » : un geste sur cette ligne effacerait un reglage de la maison, ce que cette recette ne fait pas` };
+    }
+    // Colonne 1 = « Krank » (ZEIT_KATEGORIEN filtrees sur bezahlt : up, krank,
+    // urlaub, feiertag, buero). C est la case que la fiche nomme en exemple.
+    const SPALTE = Math.min(1, Math.max(0, vorher.ziel.kaesten.length - 1));
+    const urWert = vorher.ziel.kaesten[SPALTE] ? vorher.ziel.kaesten[SPALTE].an : null;
+    if (urWert == null) return { statut: "BLOCKED", lu: { ziel: vorher.ziel }, grund: "la ligne ne porte aucune case a cocher" };
+
+    const holen = { art: "absenz", label: VERTRAG_PROBE, spalte: SPALTE };
+
+    const setzen = await feldSetzen(page, holen, !urWert);
+    if (!setzen.ok) return { statut: "BLOCKED", lu: { ziel: vorher.ziel }, grund: `la case ne se bascule pas : ${setzen.grund}` };
+    // Les toasts se lisent MAINTENANT : apres un rechargement il n y en a plus.
+    await warten(1200);
+    const toastsNachSetzen = await toastsLesen(page);
+
+    const mitChip = await bisWahr(lesen, (x) => x && x.ziel && x.ziel.abweichend, 20);
+    if (!mitChip.ok) {
+      return {
+        statut: "FAIL",
+        lu: { vorher: vorher.ziel, nachher: (mitChip.wert || {}).ziel, toasts_nach_dem_setzen: toastsNachSetzen },
+        grund: `la case a ete basculee mais la ligne « ${VERTRAG_PROBE} » ne porte pas le jeton ambre « abweichend » que la fiche annonce (.wchip.amber)`,
+      };
+    }
+
+    const wieder = await neuLadenUndZurueck(page, o, "konditionen");
+    const flug = flugHindernis(wieder, "la survie de la case au rechargement");
+    if (flug) return mitLu(flug, { ziel: (mitChip.wert || {}).ziel, toasts_nach_dem_setzen: toastsNachSetzen });
+    if (!wieder.zurueck.ok) return { statut: "BLOCKED", lu: { ziel: (mitChip.wert || {}).ziel, toasts_nach_dem_setzen: toastsNachSetzen }, grund: `apres le rechargement : ${wieder.zurueck.grund}` };
+    const nachLaden = await bisWahr(lesen, (x) => !!(x && x.ziel), 20);
+    const zielNach = (nachLaden.wert || {}).ziel;
+    if (!zielNach || zielNach.kaesten[SPALTE].an === urWert) {
+      const err = fehlerToast(toastsNachSetzen);
+      return {
+        statut: "FAIL",
+        lu: { vorher: vorher.ziel, nach_dem_neuladen: zielNach, toasts_nach_dem_setzen: toastsNachSetzen },
+        grund: `la case basculee ne survit pas au rechargement${err ? ` — l ecran avait dit : « ${err.text} »` : " — aucun toast d erreur au moment de la pose"}`,
+      };
+    }
+
+    // « Standard » : la seconde moitie de la fiche, et le retour a l etat
+    // d origine dans le meme geste.
+    const standard = await page.evaluate((label) => {
+      const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+      const t = document.querySelector(".kf-lt.stk table.absenz-tbl");
+      if (!t) return { ok: false, grund: "grille absente" };
+      const tr = [...t.querySelectorAll("tbody tr")].find((x) => n((x.querySelector("td.b") || {}).innerText).startsWith(label));
+      if (!tr) return { ok: false, grund: "ligne absente" };
+      const b = tr.querySelector("td.no-print button.linkbtn");
+      if (!b) return { ok: false, grund: "le bouton « Standard » n est pas offert sur cette ligne" };
+      b.scrollIntoView({ block: "center" });
+      b.click();
+      return { ok: true, label: n(b.innerText) };
+    }, VERTRAG_PROBE);
+
+    // LE RETOUR EST LA MOITIE DU VERDICT. Sans le bouton « Standard », ou s il
+    // ne rend pas la ligne a la regle de la maison, la case basculee RESTE dans
+    // `sd.absenzRegeln` : le geste rendait PASS en la laissant, et nommait
+    // « non joue » au milieu de son rapport vert.
+    const bleibt = `la case « ${(vorher.ziel.kaesten[SPALTE] || {}).titel || `colonne ${SPALTE + 1}`} » de la ligne « ${VERTRAG_PROBE} » reste « ${urWert ? "unbezahlt" : "bezahlt"} » au lieu de « ${urWert ? "bezahlt" : "unbezahlt"} », avec le jeton « abweichend » sur la ligne, a remettre a la main par le bouton « Standard »`;
+    if (!standard.ok) {
+      return {
+        statut: "FAIL",
+        lu: { vorher: vorher.ziel, nach_dem_neuladen: zielNach, toasts_nach_dem_setzen: toastsNachSetzen },
+        grund: `la seconde moitie de la fiche ne se joue pas : ${standard.grund}. Reste dans le monde : ${bleibt}`,
+      };
+    }
+    const zurueck = await bisWahr(lesen,
+      (x) => x && x.ziel && !x.ziel.abweichend && x.ziel.kaesten[SPALTE].an === urWert, 20);
+    if (!zurueck.ok) {
+      return {
+        statut: "FAIL",
+        lu: { vorher: vorher.ziel, nach_standard: (zurueck.wert || {}).ziel, standard_knopf: standard.label },
+        grund: `« Standard » ne rend pas la ligne a la regle de la maison : le jeton « abweichend » ou la case restent comme avant le clic. Reste dans le monde : ${bleibt}`,
+      };
+    }
+
+    return {
+      statut: "PASS",
+      lu: {
+        spalten: vorher.spalten,
+        vertragsart: VERTRAG_PROBE,
+        gewaehlt_weil: "ligne sans jeton « abweichend » avant le geste, et rendue au standard par son propre bouton a la fin : aucun reglage de la maison n est efface",
+        spalte: (vorher.ziel.kaesten[SPALTE] || {}).titel,
+        vorher: urWert ? "bezahlt" : "unbezahlt",
+        gesetzt: urWert ? "unbezahlt" : "bezahlt",
+        jeton_abweichend: true,
+        nach_dem_neuladen: zielNach,
+        standard_knopf: standard.label,
+        nach_standard: (zurueck.wert || {}).ziel,
+        toasts_nach_dem_setzen: toastsNachSetzen,
+      },
+      grund: "",
+    };
+  },
+
+  // ------------------------------------------------------------
+  //  S71 · Konditionen › Automatischer Lohn — réglages (v2)
+  //
+  //  FICHE : section « AUTOMATISCHER LOHN — REGELN » — cases
+  //  ausfallBezahltZuschlaege et nurBestaetigt, champ rundung, zielStundenWoche.
+  //  `setKonfig(patch)` passe par la porte `lohnRepository.konfigSetzen` qui
+  //  ECRIT D ABORD et ne temoigne qu ensuite ; si l ecriture echoue, l ecran
+  //  dit « Konditionen nicht gespeichert — die Regel bleibt, wie sie war ».
+  //
+  //  CE QU ON POSE, ET CE QU ON REFUSE DE POSER. Les deux cases et l arrondi
+  //  changent le BRUT de tous les hommes du mois ouvert (la fiche le dit :
+  //  « des dizaines d euros par Schicht ») : ils sont LUS et nommes, jamais
+  //  bascules. Le geste passe par « Ziel-Wochenstunden », un repere
+  //  d affichage, qui traverse la MEME porte : la fonction est donc exercee.
+  // ------------------------------------------------------------
+  "lohn-konfig-auto": async (page, o) => {
+    const nav = await zuKonditionen(page, o);
+    if (!nav.ok) return { statut: "BLOCKED", lu: null, grund: nav.grund };
+
+    const lesen = () => page.evaluate(() => {
+      const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+      const sek = [...document.querySelectorAll(".kf-lt.stk section.sec")]
+        .find((s) => n((s.querySelector(".sec-n") || {}).innerText) === "⚙");
+      if (!sek) return null;
+      const zahl = sek.querySelector("input[type=\"number\"]");
+      return {
+        titel: n((sek.querySelector(".sec-t") || {}).innerText),
+        kaesten: [...sek.querySelectorAll("label.chk")].map((l) => ({
+          an: !!(l.querySelector("input[type=\"checkbox\"]") || {}).checked,
+          text: n(l.innerText),
+        })),
+        rundung: String((sek.querySelector("select.inp") || {}).value || ""),
+        rundungOptionen: [...((sek.querySelector("select.inp") || {}).options || [])].map((x) => x.value),
+        zielStundenWoche: zahl ? String(zahl.value) : null,
+        hinweis: n((sek.querySelector(".hint") || {}).innerText),
+      };
+    });
+
+    const vorher = await lesen();
+    if (!vorher) return { statut: "BLOCKED", lu: null, grund: "la section « AUTOMATISCHER LOHN — REGELN » est absente de l onglet Konditionen (aucune section dont le .sec-n porte « ⚙ »)" };
+    if (vorher.zielStundenWoche == null) {
+      return { statut: "BLOCKED", lu: { vorher }, grund: "la section « AUTOMATISCHER LOHN » n offre pas le champ « Ziel-Wochenstunden » (input[type=number])" };
+    }
+
+    const holen = { art: "konfig" };
+
+    const original = String(vorher.zielStundenWoche || "40");
+    const PROBE = String((Number(original) || 40) + 1);
+    const setzen = await feldSetzen(page, holen, PROBE);
+    if (!setzen.ok) return { statut: "BLOCKED", lu: { vorher }, grund: `le champ « Ziel-Wochenstunden » ne se pose pas : ${setzen.grund}` };
+
+    await warten(1200);
+    const toastsNachSetzen = await toastsLesen(page);
+    const fehler = fehlerToast(toastsNachSetzen)
+      || (toastsNachSetzen || []).find((t) => /nicht gespeichert/i.test(t.text));
+
+    const wieder = await neuLadenUndZurueck(page, o, "konditionen");
+    const flug = flugHindernis(wieder, "la survie de « Ziel-Wochenstunden » au rechargement");
+    if (flug) return mitLu(flug, { vorher, gesetzt: PROBE, toasts: toastsNachSetzen });
+    if (!wieder.zurueck.ok) return { statut: "BLOCKED", lu: { vorher, setzen, toasts: toastsNachSetzen }, grund: `apres le rechargement : ${wieder.zurueck.grund}` };
+    const nachLaden = await bisWahr(lesen, (x) => !!x, 20);
+    const gelesen = (nachLaden.wert || {}).zielStundenWoche;
+
+    if (Number(gelesen) !== Number(PROBE)) {
+      return {
+        statut: "FAIL",
+        lu: { vorher, gesetzt: PROBE, nach_dem_neuladen: nachLaden.wert, toasts: toastsNachSetzen },
+        grund: `« Ziel-Wochenstunden » ne survit pas au rechargement : l ecran rend « ${gelesen} » au lieu de « ${PROBE} »${fehler ? ` — l ecran a dit : « ${fehler.text} »` : " — aucun toast d erreur visible"}`,
+      };
+    }
+
+    // ON REPOSE — ET ON RELIT. Le rapport disait « repose » parce qu il avait
+    // appele la fonction, pas parce que l ecran l avait redit.
+    const zurueck = await feldSetzen(page, holen, original);
+    await warten(1200);
+    const toastsNachZurueck = await toastsLesen(page);
+    const wieder2 = await neuLadenUndZurueck(page, o, "konditionen");
+    const bleibt = `« Ziel-Wochenstunden » a ${PROBE} au lieu de ${original} dans les regles du Lohn automatique, a remettre a la main`;
+    const flug2 = flugHindernis(wieder2, "la relecture du retour");
+    if (flug2) {
+      return mitLu({ ...flug2, statut: "FAIL" },
+        { vorher, gesetzt: PROBE, nach_dem_neuladen: gelesen, toasts_nach_dem_zuruecksetzen: toastsNachZurueck });
+    }
+    if (!zurueck.ok || !wieder2.zurueck.ok) {
+      return {
+        statut: "FAIL",
+        lu: { vorher, gesetzt: PROBE, nach_dem_neuladen: gelesen, toasts_nach_dem_zuruecksetzen: toastsNachZurueck },
+        grund: `la valeur d essai n a pas pu etre reprise : ${zurueck.ok ? `l onglet n a pas ete regagne (${wieder2.zurueck.grund})` : zurueck.grund}. Reste dans le monde : ${bleibt}`,
+      };
+    }
+    const n2 = await bisWahr(lesen, (x) => !!x, 20);
+    const nachher = n2.wert;
+    if (Number((nachher || {}).zielStundenWoche) !== Number(original)) {
+      return {
+        statut: "FAIL",
+        lu: { vorher, gesetzt: PROBE, nach_dem_neuladen: gelesen, wieder_gelesen: (nachher || {}).zielStundenWoche, toasts_nach_dem_zuruecksetzen: toastsNachZurueck },
+        grund: `valeur d essai non reprise : l ecran rend « ${(nachher || {}).zielStundenWoche} » au lieu de « ${original} ». Reste dans le monde : ${bleibt}`,
+      };
+    }
+
+    return {
+      statut: "PASS",
+      lu: {
+        titel: vorher.titel,
+        gelesen_ohne_zu_beruehren: {
+          kaesten: vorher.kaesten,
+          rundung: vorher.rundung,
+          rundungOptionen: vorher.rundungOptionen,
+          warum: "les deux cases et l arrondi changent le brut de tous les hommes du mois ouvert : ils sont lus, jamais bascules",
+        },
+        zielStundenWoche_vorher: original,
+        gesetzt: PROBE,
+        nach_dem_neuladen: gelesen,
+        wieder_gelesen: (nachher || {}).zielStundenWoche,
+        toasts: toastsNachSetzen,
+      },
+      grund: "",
+    };
+  },
+
+  // ------------------------------------------------------------
+  //  S71 · Konditionen › Nachweis-Sätze (ÜZ/NZ/SZ/FZ imprimés)
+  //
+  //  FICHE : section « ZUSCHLÄGE ÜZ · NZ · SZ · FZ (% DES GRUNDLOHNS) ».
+  //  NZ, SZ et FZ ecrivent DIRECTEMENT la regle de Zuschlag correspondante
+  //  (une seule source, decision Wilfrid du 07.08) ; ÜZ vit a part, dans
+  //  sd.nachweisSaetze.uez. Champ vide = standard de la maison.
+  //
+  //  LA LECTURE EST LE VERDICT, et elle porte sa preuve : les trois taux
+  //  NZ/SZ/FZ sont confrontes aux POURCENTAGES lus dans la table des regles de
+  //  Zuschlag du meme ecran. On joue en plus l aller retour d ecriture sur ÜZ,
+  //  le seul des quatre qui ne gouverne pas la paie.
+  //
+  //  ============================================================
+  //  COMMENT ON APPARIE — ET POURQUOI PAS PAR LE NOM.
+  //
+  //  L ecran ne choisit pas la regle par son nom : `satzWert(k)` passe par
+  //  `regelFuer(k)` (LohnBereich.jsx), qui prend la PREMIERE regle dont le
+  //  `typ` correspond (nacht / tag+dimanche / feiertag) ET qui est ACTIVE. La
+  //  sonde appariait, elle, « Nachtzuschlag », « Sonntagszuschlag »,
+  //  « Feiertagszuschlag » par leur Bezeichnung. Deux ruines :
+  //   · une regle DESACTIVEE laisse le champ vide pendant que sa ligne montre
+  //     encore son pourcentage — la sonde criait « une seule source ne tient
+  //     pas », sur un comportement que la fiche documente comme VOULU (G10,
+  //     tranche le 08.08) ;
+  //   · une regle renommee a l ecran (le champ Bezeichnung est libre) rendait
+  //     l appariement `null`, la comparaison sautait en silence, et le geste
+  //     rendait PASS sur la seule chose qu il pretend mesurer.
+  //
+  //  CE QUE LA TABLE REND, ET CE QU ELLE NE REND PAS. Ses colonnes sont Aktiv,
+  //  Bezeichnung, Prozent, Typ, von, bis, gültig ab, Lohnart. Le `typ` n y
+  //  parait que TRADUIT (tt()), et les `tage` n y paraissent pas du tout : le
+  //  dimanche d une regle « tag » ne se lit nulle part. Un seul type se
+  //  reconnait sans un mot : « nacht », la seule ligne qui rende des champs
+  //  d heure `input.w-zeit` en « von » et « bis ».
+  //
+  //  DONC, TROIS REGLES DE JUGEMENT, et aucune supposition :
+  //   · NZ est confronte a la PREMIERE regle ACTIVE a fenetre horaire — c est
+  //     exactement ce que `regelFuer("nz")` choisit ;
+  //   · SZ et FZ, qu on ne sait pas distinguer structurellement, sont juges
+  //     par l invariant que `satzWert` garantit quand meme : un champ NON VIDE
+  //     porte forcement le pourcentage d une regle ACTIVE de la table. S il ne
+  //     correspond a aucune, l ecran se contredit : FAIL ;
+  //   · un champ VIDE n est jamais un FAIL — c est « aucune regle active de ce
+  //     type », que la fiche annonce. Il est nomme dans `lu`, pas puni.
+  //  ============================================================
+  // ------------------------------------------------------------
+  "lohn-nachweis-saetze": async (page, o) => {
+    const nav = await zuKonditionen(page, o);
+    if (!nav.ok) return { statut: "BLOCKED", lu: null, grund: nav.grund };
+
+    const lesen = () => page.evaluate(() => {
+      const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+      const sekt = [...document.querySelectorAll(".kf-lt.stk section.sec")];
+      // La section des quatre taux : elle porte « % » au numero et n a PAS de
+      // table (la table « ZUSCHLAG-SÄTZE » porte le meme numero).
+      const sek = sekt.find((s) => n((s.querySelector(".sec-n") || {}).innerText) === "%" && !s.querySelector("table"));
+      if (!sek) return null;
+      const felder = [...sek.querySelectorAll("label")].map((l) => {
+        const i = l.querySelector("input");
+        return { etikett: n(l.innerText), wert: i ? String(i.value) : null, platzhalter: i ? String(i.placeholder || "") : null };
+      });
+      // La table des regles, pour la confrontation. `nachtFenster` est le SEUL
+      // marqueur de type que la table rende sans un mot traduit : les champs
+      // d heure « von »/« bis » n existent que sur une regle de type « nacht »
+      // (LohnBereich.jsx : r.typ === "nacht" ? <input .w-zeit …/> : "—").
+      const tab = sekt.find((s) => s.querySelector("input.inp.cell.w-kurz"));
+      const regeln = tab ? [...tab.querySelectorAll("tbody tr")].map((tr, i) => {
+        const menge = [...tr.querySelectorAll("input.w-menge")];
+        return {
+          i,
+          aktiv: !!(tr.querySelector("input[type=\"checkbox\"]") || {}).checked,
+          name: String((tr.querySelector("input.w-kurz") || {}).value || ""),
+          prozent: String((menge[0] || {}).value || ""),
+          nachtFenster: !!tr.querySelector("input.w-zeit"),
+          typLabelUebersetzt: n((tr.querySelectorAll("td")[3] || {}).innerText),
+        };
+      }) : null;
+      return { titel: n((sek.querySelector(".sec-t") || {}).innerText), hinweis: n((sek.querySelector(".hint") || {}).innerText), felder, regeln };
+    });
+
+    const gelesen = await lesen();
+    if (!gelesen) return { statut: "BLOCKED", lu: null, grund: "la section « ZUSCHLÄGE ÜZ · NZ · SZ · FZ » est absente de l onglet Konditionen (aucune section « % » sans table)" };
+    if ((gelesen.felder || []).length < 4) {
+      return { statut: "BLOCKED", lu: gelesen, grund: `la section ne porte que ${(gelesen.felder || []).length} champ(s) : les quatre taux ÜZ, NZ, SZ et FZ sont attendus` };
+    }
+
+    // Les quatre champs sont, dans l ordre du composant, ÜZ, NZ, SZ, FZ.
+    const [fUez, fNz, fSz, fFz] = gelesen.felder;
+    const aktive = (gelesen.regeln || []).filter((r) => r.aktiv);
+    const leer = (v) => v == null || String(v).trim() === "";
+
+    // NZ : la selection de l ecran se reproduit ici — la PREMIERE regle ACTIVE
+    // a fenetre horaire, c est-a-dire de type « nacht » (regelFuer("nz")).
+    const nachtRegel = aktive.find((r) => r.nachtFenster) || null;
+    // SZ et FZ : le type ne se lit pas sans traduction, mais l invariant tient
+    // quand meme — un champ non vide porte le pourcentage d une regle ACTIVE.
+    const passtZuAktiver = (wert) => aktive.find((r) => String(r.prozent) === String(wert)) || null;
+
+    const paare = [
+      {
+        satz: "NZ", feldWert: (fNz || {}).wert,
+        wie: "regle ACTIVE a fenetre horaire (typ « nacht »), la premiere de la table — la selection meme de regelFuer(\"nz\")",
+        regel: nachtRegel,
+        stimmt: leer((fNz || {}).wert)
+          ? null
+          : !!(nachtRegel && String(nachtRegel.prozent) === String((fNz || {}).wert)),
+      },
+      ...[["SZ", fSz], ["FZ", fFz]].map(([satz, feld]) => {
+        const treffer = leer((feld || {}).wert) ? null : passtZuAktiver((feld || {}).wert);
+        return {
+          satz, feldWert: (feld || {}).wert,
+          wie: "aucune colonne de la table ne rend le typ ni les tage sans traduction : le champ non vide doit porter le pourcentage d une regle ACTIVE, ce que satzWert garantit",
+          regel: treffer,
+          stimmt: leer((feld || {}).wert) ? null : !!treffer,
+        };
+      }),
+    ];
+
+    const bruch = paare.find((p) => p.stimmt === false);
+    if (bruch) {
+      return {
+        statut: "FAIL",
+        lu: { section: gelesen, aktive_regeln: aktive, paare },
+        grund: bruch.satz === "NZ" && nachtRegel
+          ? `« une seule source » ne tient pas a l ecran : le taux NZ imprime sur le Nachweis vaut « ${bruch.feldWert} » alors que la regle de nuit active « ${nachtRegel.name || "sans nom"} » de la table des Zuschlag-Sätze porte « ${nachtRegel.prozent} »`
+          : `« une seule source » ne tient pas a l ecran : le taux ${bruch.satz} imprime sur le Nachweis vaut « ${bruch.feldWert} », un pourcentage qu aucune regle ACTIVE de la table des Zuschlag-Sätze ne porte (actives : ${aktive.map((r) => `${r.name || "sans nom"} ${r.prozent} %`).join(", ") || "aucune"})`,
+      };
+    }
+
+    // L aller retour sur ÜZ — le seul des quatre qui ne gouverne pas la paie.
+    const holen = { art: "uez" };
+    const original = String((fUez || {}).wert || "");
+    const PROBE = String((Number(original) || 25) + 5);
+    const setzen = await feldSetzen(page, holen, PROBE);
+    if (!setzen.ok) {
+      return {
+        statut: "BLOCKED",
+        lu: { section: gelesen, aktive_regeln: aktive, paare },
+        grund: `les quatre taux sont lus et concordent, mais le champ ÜZ ne se pose pas : ${setzen.grund}`,
+      };
+    }
+    await warten(1200);
+    const toastsNachSetzen = await toastsLesen(page);
+
+    const wieder = await neuLadenUndZurueck(page, o, "konditionen");
+    const flug = flugHindernis(wieder, "la survie du taux ÜZ au rechargement");
+    if (flug) return mitLu(flug, { section: gelesen, paare, gesetzt: PROBE, toasts_nach_dem_setzen: toastsNachSetzen });
+    if (!wieder.zurueck.ok) {
+      return {
+        statut: "BLOCKED",
+        lu: { section: gelesen, paare, gesetzt: PROBE, toasts_nach_dem_setzen: toastsNachSetzen },
+        grund: `apres le rechargement : ${wieder.zurueck.grund}`,
+      };
+    }
+    const g = await bisWahr(() => feldLesen(page, holen), (v) => v != null, 20);
+    if (Number(g.wert) !== Number(PROBE)) {
+      const err = fehlerToast(toastsNachSetzen);
+      return {
+        statut: "FAIL",
+        lu: { section: gelesen, paare, gesetzt: PROBE, nach_dem_neuladen: g.wert, toasts_nach_dem_setzen: toastsNachSetzen },
+        grund: `le taux ÜZ pose ne survit pas au rechargement : l ecran rend « ${g.wert} » au lieu de « ${PROBE} »${err ? ` — l ecran avait dit : « ${err.text} »` : " — aucun toast d erreur au moment de la pose"}`,
+      };
+    }
+
+    // ON REPOSE — ET ON RELIT. Le taux ÜZ s imprime sur le Stundenzettel remis
+    // au salarie : le laisser a 30 % en rendant PASS est exactement ce que
+    // cette recette ne doit plus faire.
+    const zurueck = await feldSetzen(page, holen, original);
+    await warten(1200);
+    const toastsNachZurueck = await toastsLesen(page);
+    const wieder2 = await neuLadenUndZurueck(page, o, "konditionen");
+    const bleibt = `le taux ÜZ a ${PROBE} % au lieu de « ${original || "(vide — standard de la maison)"} » sur le Stundenzettel remis au salarie, a remettre a la main`;
+    const flug2 = flugHindernis(wieder2, "la relecture du retour");
+    if (flug2) {
+      return mitLu({ ...flug2, statut: "FAIL" },
+        { section: gelesen, paare, gesetzt: PROBE, nach_dem_neuladen: g.wert, toasts_nach_dem_zuruecksetzen: toastsNachZurueck });
+    }
+    if (!zurueck.ok || !wieder2.zurueck.ok) {
+      return {
+        statut: "FAIL",
+        lu: { section: gelesen, paare, gesetzt: PROBE, nach_dem_neuladen: g.wert, toasts_nach_dem_zuruecksetzen: toastsNachZurueck },
+        grund: `la valeur d essai n a pas pu etre reprise : ${zurueck.ok ? `l onglet n a pas ete regagne (${wieder2.zurueck.grund})` : zurueck.grund}. Reste dans le monde : ${bleibt}`,
+      };
+    }
+    const g2 = await bisWahr(() => feldLesen(page, holen), (v) => v != null, 20);
+    const wieRueck = String(g2.wert == null ? "" : g2.wert);
+    if (wieRueck !== original && !(leer(wieRueck) && leer(original)) && Number(wieRueck) !== Number(original)) {
+      return {
+        statut: "FAIL",
+        lu: { section: gelesen, paare, gesetzt: PROBE, nach_dem_neuladen: g.wert, wieder_gelesen: g2.wert, toasts_nach_dem_zuruecksetzen: toastsNachZurueck },
+        grund: `valeur d essai non reprise : l ecran rend « ${g2.wert} » au lieu de « ${original || "(vide)"} ». Reste dans le monde : ${bleibt}`,
+      };
+    }
+
+    return {
+      statut: "PASS",
+      lu: {
+        titel: gelesen.titel,
+        hinweis: gelesen.hinweis,
+        saetze: gelesen.felder.map((f) => ({ etikett: f.etikett, wert: f.wert, platzhalter: f.platzhalter })),
+        aktive_regeln: aktive.map((r) => ({ name: r.name, prozent: r.prozent, nachtFenster: r.nachtFenster, typ_uebersetzt: r.typLabelUebersetzt })),
+        eine_quelle: paare.map((p) => ({
+          satz: p.satz,
+          feld: p.feldWert,
+          gepruefte_regel: p.regel ? { name: p.regel.name, prozent: p.regel.prozent } : null,
+          wie_gewaehlt: p.wie,
+          urteil: p.stimmt === null
+            ? "champ vide : aucune regle active de ce type — comportement documente (Bords de la fiche), pas un ecart"
+            : "le champ porte le pourcentage de la regle active",
+        })),
+        uez_schreibprobe: { vorher: original, gesetzt: PROBE, nach_dem_neuladen: g.wert, wieder_gelesen: g2.wert, toasts_nach_dem_setzen: toastsNachSetzen },
+      },
+      grund: "",
+    };
+  },
+};

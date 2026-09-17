@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-11T18:59:12.665Z",
+  "joue_le": "2026-09-12T19:56:10.732Z",
   "rapport": "VT2609-RZ-m04-rz-ma-fahrgemeinschaft.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m04 --filtre rz-ma-fahrgemeinschaft",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -17,30 +17,73 @@
         },
         {
           "ok": true,
-          "phrase": "2026-10-01|fahrgemeinschaft|0 · Fahrgemeinschaft VT2609-B01 Frankfurt · 13:00 · Fahrer M05 (KL-VT 2607 : PASS"
+          "phrase": "2026-10-07|fahrgemeinschaft|0 · Fahrgemeinschaft VT2609-B01 Frankfurt · 08:00 · Fahrer M03 (F-VT 2601) : PASS"
         }
       ],
       "mesures": {
         "build_beim_start": {
-          "serviert": "C8sNuizA",
-          "seite": "C8sNuizA",
+          "serviert": "CWr087Vg",
+          "seite": "CWr087Vg",
           "nachgeladen": 0
         },
-        "geste:2026-10-01|fahrgemeinschaft|0": {
+        "sprache": {
+          "gesetzt": false,
+          "vorher": "de",
+          "nachher": "de",
+          "grund": "déjà dans cette langue"
+        },
+        "geste:2026-10-07|fahrgemeinschaft|0": {
           "statut": "PASS",
           "lu": {
             "avant": {
               "gefunden": true,
-              "titel": "🚗 VT2609-B01 Frankfurt · 2026-10-01",
+              "titel": "🚗 VT2609-B01 Frankfurt · 2026-10-07",
               "chip": {
                 "klasse": "kf-chip blau",
                 "text": "YOU RIDE ALONG"
               },
               "fakten": [
-                "🕓 Departure: 12:44",
+                "🕓 Departure: 07:42",
                 "📍 Meeting point: Sammelplatz VT2609 Frankfurt",
-                "🚙 KL-VT 2607",
-                "👤 Driver: M05 Lukas Brandt"
+                "🚙 F-VT 2601",
+                "👤 Driver: M03 Camille Perrin"
+              ],
+              "knoepfe": [
+                {
+                  "picto": "✓",
+                  "text": "✓ I am coming",
+                  "aus": false
+                },
+                {
+                  "picto": "⚠",
+                  "text": "⚠ Report a problem",
+                  "aus": false
+                },
+                {
+                  "picto": "✗",
+                  "text": "✗ Can't ride along",
+                  "aus": false
+                }
+              ],
+              "privatadressen": [],
+              "texte": "🚗 VT2609-B01 Frankfurt · 2026-10-07 YOU RIDE ALONG 🕓 Departure: 07:42 📍 Meeting point: Sammelplatz VT2609 Frankfurt 🚙 F-VT 2601 👤 Driver: M03 Camille Perrin ✓ I am coming ⚠ Report a problem ✗ Can't ride along"
+            },
+            "treffpunkt_gelesen": true,
+            "clic": {
+              "ok": true
+            },
+            "apres": {
+              "gefunden": true,
+              "titel": "🚗 VT2609-B01 Frankfurt · 2026-10-07",
+              "chip": {
+                "klasse": "kf-chip blau",
+                "text": "YOU RIDE ALONG"
+              },
+              "fakten": [
+                "🕓 Departure: 07:42",
+                "📍 Meeting point: Sammelplatz VT2609 Frankfurt",
+                "🚙 F-VT 2601",
+                "👤 Driver: M03 Camille Perrin"
               ],
               "knoepfe": [
                 {
@@ -60,10 +103,10 @@
                 }
               ],
               "privatadressen": [],
-              "texte": "🚗 VT2609-B01 Frankfurt · 2026-10-01 YOU RIDE ALONG 🕓 Departure: 12:44 📍 Meeting point: Sammelplatz VT2609 Frankfurt 🚙 KL-VT 2607 👤 Driver: M05 Lukas Brandt ↩ Not coming after all ⚠ Report a problem ✗ Can't ride along"
+              "texte": "🚗 VT2609-B01 Frankfurt · 2026-10-07 YOU RIDE ALONG 🕓 Departure: 07:42 📍 Meeting point: Sammelplatz VT2609 Frankfurt 🚙 F-VT 2601 👤 Driver: M03 Camille Perrin ↩ Not coming after all ⚠ Report a problem ✗ Can't ride along"
             },
-            "treffpunkt_gelesen": true,
-            "wo": "engagement déjà donné avant ce lauf"
+            "dauer_s": 1,
+            "neu_geladen": false
           },
           "grund": ""
         }
@@ -81,7 +124,7 @@
     "lebt": true,
     "grund": "la coquille du Mitarbeiter est rendue (.maapp / nav.tabbar) : l'app ne se rend pas sans session",
     "zustand": "angemeldet_ma",
-    "sekunden": 4,
+    "sekunden": 0,
     "gesehen": {
       "seitenleiste": false,
       "maApp": true,
@@ -102,7 +145,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-11T19:39:53.000Z",
+    "echeance": "2026-09-12T19:59:19.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"

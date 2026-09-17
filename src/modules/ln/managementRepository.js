@@ -646,6 +646,29 @@ const _lnManagementRepositoryRoh = {
    *  box) ; le Leistungszeitraum est ensuite posé via boxManuellZuordnen /
    *  boxAkzeptieren. Reste 'hochgeladen' (à prüfen/zuordnen). */
   async lnHochladen({ key, fileId, fname, akteur, baustelle, von, bis, tage }) {
+    const jetzt = new Date().toISOString();
+    // ----------------------------------------------------------
+    //  Cette porte était la SEULE de ce magasin à écrire un rec NEUF : toutes
+    //  ses voisines complètent l'existant (`{ ...alt, … }`). Posée sur un jour
+    //  qui portait déjà un Nachweis — le Baustellen-Postfach et la propagation
+    //  aux chantiers de même A-Nummer le font sans rien demander — elle
+    //  emportait d'un coup le statut, le nom du Sakra qui avait fourni la
+    //  pièce, la trace de sa Prüfung, la référence du fichier, et jusqu'au
+    //  billet de corbeille d'une pièce déjà retirée. La doctrine est écrite
+    //  deux portes plus haut, à `dateiLoeschen` : une pièce qui porte une
+    //  preuve va à la CORBEILLE, jamais au néant, et ce qui est remplacé se dit.
+    // ----------------------------------------------------------
+    const ln0 = await sGet(LN_KEY, {});
+    const alt = ln0[key] || null;
+    const altFile = alt && alt.fileId && alt.fileId !== fileId ? alt.fileId : null;
+    const korb = alt && alt.dateiPapierkorb && alt.dateiPapierkorb.fileId
+      // Le billet déjà posé ne se réécrit pas : deux dépôts successifs ne font
+      // pas disparaître la première pièce retirée.
+      ? alt.dateiPapierkorb
+      : altFile
+        ? { fileId: altFile, fname: (alt && alt.fname) || "",
+            von: akteur || "LN-Management", ts: jetzt, grund: null }
+        : null;
     const rec = {
       st: "hochgeladen",
       quelle: "ln_manager",
@@ -655,10 +678,18 @@ const _lnManagementRepositoryRoh = {
       ...(von ? { von } : {}),
       ...(bis ? { bis } : {}),
       ...(Array.isArray(tage) && tage.length ? { tage } : {}),
-      ts: new Date().toISOString(),
+      ...(korb ? { dateiPapierkorb: korb } : {}),
+      ...(alt ? { ersetzt: { st: alt.st || null, quelle: alt.quelle || null,
+        wer: alt.wer || null, pruefer: alt.pruefer || null,
+        fileId: alt.fileId || null, fname: alt.fname || "",
+        von: akteur || "LN-Management", ts: jetzt } } : {}),
+      ts: jetzt,
     };
     const ln = await setRec(key, rec);
-    await logEreignis({ aktion: "ln_hochgeladen", akteur, ref: key, details: { baustelle, quelle: "ln_manager", von, bis } });
+    await logEreignis({ aktion: "ln_hochgeladen", akteur, ref: key,
+      vorher: (alt && alt.st) || null, nachher: "hochgeladen",
+      details: { baustelle, quelle: "ln_manager", von, bis,
+        ...(alt ? { ersetzt: alt.st || "vorhanden" } : {}) } });
     return { ln, rec };
   },
 
@@ -723,8 +754,17 @@ const _lnManagementRepositoryRoh = {
     const alt = rec || ln0[key] || null;
     const korb = alt && alt.dateiPapierkorb;
     if (!korb || !korb.fileId) throw new Error(ttFor("de", "Keine gelöschte Datei zu diesem Nachweis"));
+    // Le cas habituel vient de `dateiLoeschen` : le rec n'a plus de fileId, et
+    // le billet se vide. Mais depuis que `lnHochladen` met à la corbeille la
+    // pièce qu'il remplace, le rec peut en porter une AUTRE : on ÉCHANGE alors
+    // au lieu de lâcher, sinon le retour de l'ancienne rendrait la nouvelle
+    // introuvable — le mal auquel la corbeille répond.
+    const abgeloest = alt.fileId && alt.fileId !== korb.fileId ? alt.fileId : null;
     const neuRec = { ...alt, fileId: korb.fileId, fname: korb.fname || alt.fname || "",
-      dateiPapierkorb: null,
+      dateiPapierkorb: abgeloest
+        ? { fileId: abgeloest, fname: alt.fname || "", von: akteur || "LN-Management",
+            ts: new Date().toISOString(), grund: null }
+        : null,
       dateiWiederhergestellt: { von: akteur || "LN-Management", ts: new Date().toISOString() } };
     const ln = await setRec(key, neuRec);
     await logEreignis({ aktion: "datei_wiederhergestellt", akteur, ref: key,

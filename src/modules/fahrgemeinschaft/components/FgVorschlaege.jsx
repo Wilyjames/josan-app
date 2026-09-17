@@ -38,7 +38,8 @@ const STATUS_FARBE = { Vorschlag: "blue", "Bestätigt": "green", Abgelehnt: "red
 export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unterkuenfte = [],
   fuehrerscheine = {}, zuordnungen = [], fahrzeuge = [], fahrten = [],
   vorschlaege = [], fahrgemeinschaften = [], regeln = {}, baustellenAdr = {},
-  tagEintraege = [], toast, akteur = "Einsatzleitung", drole = "einsatzleiter" }) {
+  tagEintraege = [], toast, akteur = "Einsatzleitung", drole = "einsatzleiter",
+  schreibRechte = null }) {
   const [zielBs, setZielBs] = useState("");
   const [bestForm, setBestForm] = useState(null); // { vorschlagId, treffpunkt, abfahrtZeit }
   const [laeuft, setLaeuft] = useState(false);
@@ -163,7 +164,10 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
     } catch (e) { toast && toast(e.message, "err"); }
   };
 
-  const darfIchSchreiben = darfSchreiben("fahrgemeinschaft", drole);
+  // La surcharge des Stammdaten (VT10F-G1-003) arrivait jusqu'au Bereich et
+  // s'arrêtait là : sans elle, un droit ouvert ou retiré par la
+  // Geschäftsführung restait sans effet sur cet onglet.
+  const darfIchSchreiben = darfSchreiben("fahrgemeinschaft", drole, schreibRechte);
 
   // ============================================================
   //  04.09.2026, constructeur R6 — LES RETOURS D'UNE DÉCISION.
@@ -412,9 +416,16 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
                     {f.betrag != null && <span className="mono dwert">{euro(f.betrag)}</span>}
                   </div>}
                 <div className="uk-akt kf-lt-akt no-print">
-                  {/* ---- R6 · les quatre retours ---- */}
+                  {/* ---- R6 · les quatre retours ----
+                      17.09.2026, bloc BE — `data-geste` : jusqu'à neuf boutons
+                      de cette rangée ne se distinguaient que par un
+                      pictogramme et un mot TRADUIT, et deux d'entre eux
+                      commencent par « ↩ » sur une carte durchgeführt. Une
+                      mesure d'écran qui vise le libellé tombe sur le mauvais
+                      retour dès que le compte rend le turc ou le polonais.
+                      Le nom du geste ne se traduit pas, lui. */}
                   {darfIchSchreiben && f.status === "Bestätigt" && f.durchgefuehrt &&
-                    <button className="btn-ghost sm"
+                    <button className="btn-ghost sm" data-geste="durchfuehrung-zuruecknehmen"
                       title={tt("Die Fahrt hat doch nicht stattgefunden — die Ersparnis zählt nicht mehr real")}
                       onClick={() => mitGrund("Durchführung zurücknehmen — warum? (Pflicht)",
                         "Zurücknehmen",
@@ -425,7 +436,7 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
                           toast && toast(tt("Durchführung zurückgenommen — die Ersparnis zählt nicht mehr real"));
                         })}>↩ {tt("Durchführung zurücknehmen")}</button>}
                   {darfIchSchreiben && f.status === "Bestätigt" &&
-                    <button className="btn-ghost sm"
+                    <button className="btn-ghost sm" data-geste="bestaetigung-zuruecknehmen"
                       title={tt("Die Bestätigung war ein Irrtum — Fahrer und Mitfahrer werden wieder frei")}
                       onClick={() => mitGrund("Bestätigung zurücknehmen — warum? (Pflicht)",
                         "Bestätigung zurücknehmen",
@@ -434,7 +445,7 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
                           toast && toast(tt("Bestätigung zurückgenommen — alle Beteiligten sind informiert"));
                         })}>↩ {tt("Bestätigung zurücknehmen")}</button>}
                   {darfIchSchreiben && f.status === "Abgelehnt" &&
-                    <button className="btn-ghost sm"
+                    <button className="btn-ghost sm" data-geste="ablehnung-aufheben"
                       title={tt("Die Ablehnung war ein Irrtum — die Fahrgemeinschaft gilt wieder")}
                       onClick={() => mitGrund("Ablehnung aufheben — warum? (Pflicht)", "Ablehnung aufheben",
                         async (grund) => {
@@ -442,7 +453,7 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
                           toast && toast(tt("Ablehnung aufgehoben — die Fahrgemeinschaft gilt wieder"));
                         })}>↩ {tt("Ablehnung aufheben (mit Grund)")}</button>}
                   {darfIchSchreiben && (f.status === "Beendet" || f.status === "Änderung erforderlich") &&
-                    <button className="btn-ghost sm"
+                    <button className="btn-ghost sm" data-geste="wieder-aktivieren"
                       title={tt("Wieder aktivieren — die Regeln 9/10 werden neu geprüft")}
                       onClick={() => mitGrund("Wieder aktivieren — warum? (Pflicht)", "Wieder aktivieren",
                         async (grund) => {
@@ -451,7 +462,7 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
                         })}>↺ {tt("wieder aktivieren")}</button>}
                   {/* Le CONDUCTEUR d'un équipage confirmé — sans dissoudre. */}
                   {darfIchSchreiben && (f.status === "Bestätigt" || f.status === "Änderung erforderlich") &&
-                    <button className="btn-ghost sm"
+                    <button className="btn-ghost sm" data-geste="fahrer-wechseln"
                       title={tt("Fahrer wechseln — der Führerschein wird geprüft, alle werden informiert")}
                       onClick={async () => {
                         const n = await frage({ titel: tt("Neuer Fahrer? (Name aus der Stammliste)"),
@@ -467,8 +478,28 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
                             toast && toast(tt("Fahrer gewechselt — alle Beteiligten sind informiert"));
                           });
                       }}>🔁 {tt("Fahrer wechseln")}</button>}
-                  {f.status === "Bestätigt" && !f.durchgefuehrt &&
-                    <button className="btn-ghost sm" onClick={async () => {
+                  {/* ============================================================
+                      17.09.2026, bloc BE — QUATRE BOUTONS D'ÉCRITURE SANS
+                      GARDE, DANS UNE RANGÉE OÙ LES CINQ AUTRES EN ONT UNE.
+
+                      L'écran `fahrgemeinschaft` est ouvert à des profils qui
+                      ne sont PAS dans les écrivains du domaine (roles.js :
+                      `unterkunft`, `teamleiter` voient le menu ; les écrivains
+                      standard sont master, chefin, einsatzleiter, fuhrpark,
+                      fahrgemeinschaft). Sans garde, un profil en lecture seule
+                      déclarait une économie RÉELLE, changeait un Treffpunkt,
+                      posait un Problem ou dissolvait un équipage.
+
+                      Le document le demande mot pour mot pour deux d'entre eux
+                      — fiches `fg-treffpunkt-aendern` et
+                      `fg-problem-melden-vorschlaege`, « Avant : Domaine
+                      fahrgemeinschaft ». `fg-durchgefuehrt` est muet sur le
+                      domaine et « beenden » n'a pas de fiche : ils suivent
+                      leurs sept voisins de la même rangée, faute de quoi la
+                      même carte obéirait à deux règles de droit.
+                     ============================================================ */}
+                  {darfIchSchreiben && f.status === "Bestätigt" && !f.durchgefuehrt &&
+                    <button className="btn-ghost sm" data-geste="durchgefuehrt" onClick={async () => {
                       try {
                         // §15 : le statut de la Schicht borne la réalité de l'économie.
                         const e = tagEintraege.find((x) => String(x.baustelle || "").trim().toLowerCase()
@@ -478,8 +509,8 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
                         toast && toast(tt("Als durchgeführt markiert — Ersparnis zählt real"));
                       } catch (e) { toast && toast(e.message, "err"); }
                     }}>✓ {tt("durchgeführt")}</button>}
-                  {f.status === "Bestätigt" &&
-                    <button className="btn-ghost sm" title={tt("Treffpunkt / Abfahrt ändern — Beteiligte werden informiert")}
+                  {darfIchSchreiben && f.status === "Bestätigt" &&
+                    <button className="btn-ghost sm" data-geste="treffpunkt-aendern" title={tt("Treffpunkt / Abfahrt ändern — Beteiligte werden informiert")}
                       onClick={async () => {
                         const t1 = await frage({ titel: tt("Neuer Treffpunkt?"),
                           eingabe: { label: tt("Treffpunkt"), vorgabe: f.treffpunkt || "" },
@@ -495,8 +526,8 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
                           toast && toast(tt("Geändert — Beteiligte informiert")); }
                         catch (e) { toast && toast(e.message, "err"); }
                       }}>✏ {tt("ändern")}</button>}
-                  {f.status === "Bestätigt" &&
-                    <button className="btn-ghost sm" onClick={async () => {
+                  {darfIchSchreiben && f.status === "Bestätigt" &&
+                    <button className="btn-ghost sm" data-geste="problem-melden" onClick={async () => {
                       const a = await frage({ titel: tt("Was ist das Problem? (Pflicht)"),
                         eingabe: { label: tt("Problem"), pflicht: true }, okLabel: tt("Melden") });
                       if (!a || !a.ok || !String(a.text).trim()) return;
@@ -524,8 +555,11 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
                       est dû, c'est la question, le nom de l'équipage et le
                       motif — comme partout ailleurs dans ce fichier.
                      ============================================================ */}
-                  {(f.status === "Bestätigt" || f.status === "Problem") &&
-                    <button className="btn-ghost sm"
+                  {/* Le droit passe APRÈS le statut ici, à l'inverse de ses huit
+                      voisins : le banc A1-36 ancre sa lecture sur la condition
+                      de statut mot pour mot. */}
+                  {(f.status === "Bestätigt" || f.status === "Problem") && darfIchSchreiben &&
+                    <button className="btn-ghost sm" data-geste="beenden"
                       title={tt("Die Fahrgemeinschaft löst sich auf — Fahrer und Mitfahrer werden wieder frei")}
                       onClick={() => mitGrund("Fahrgemeinschaft beenden — warum? (Pflicht)", "Beenden",
                         async (grund) => {

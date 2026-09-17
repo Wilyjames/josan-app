@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-11T20:00:33.950Z",
+  "joue_le": "2026-09-13T19:28:06.377Z",
   "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
   "rezept": "rz-frei-gf-kraftstoff-side",
   "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-kraftstoff",
@@ -33,9 +33,9 @@
           "trouve": true,
           "verrou": false,
           "annehmen_offert": true,
-          "boutonsAnnehmen": 2,
+          "boutonsAnnehmen": 5,
           "verrousLus": 0,
-          "offenLus": 2
+          "offenLus": 5
         },
         "vu_go1": true,
         "apres_retrait_sans_reload": {
@@ -44,16 +44,16 @@
           "annehmen_offert": false,
           "boutonsAnnehmen": 0,
           "verrousLus": 0,
-          "offenLus": 2
+          "offenLus": 5
         },
         "vu_go2": true,
         "apres_restauration_sans_reload": {
           "trouve": true,
           "verrou": false,
-          "annehmen_offert": true,
-          "boutonsAnnehmen": 2,
+          "annehmen_offert": false,
+          "boutonsAnnehmen": 0,
           "verrousLus": 0,
-          "offenLus": 2
+          "offenLus": 5
         }
       },
       "console_erreurs": []

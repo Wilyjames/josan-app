@@ -105,18 +105,29 @@ export default function SchwarzesBrett({ leser = {}, darfVerwalten = false, gesa
     } catch (e) { toast && toast(e.message, "err"); }
   };
 
+  //  17.09.2026 — POURQUOI CE try/catch/finally. La porte REFUSE (`rollenSperre`,
+  //  repository.js) dès que la Geschäftsführung retire le domaine `anschlaege`
+  //  à ce profil, et le document nomme ce refus comme un BORD de la fonction
+  //  (« Diese Rolle darf keine Aushänge verwalten »). Sans garde, le rejet
+  //  emportait aussi le `setBusy(false)` qui le suivait : le bouton restait
+  //  désactivé jusqu'au rechargement de la page et rien ne disait pourquoi —
+  //  un refus muet doublé d'une main liée (n°124).
+  //  La saisie n'est vidée que sur un SUCCÈS : la jeter après un échec de
+  //  réseau obligerait à tout retaper, alors que le geste est à reprendre.
   const erstellen = async () => {
     if (!titel.trim() && !text.trim()) { toast && toast(tt("Bitte Titel oder Text eingeben"), "warn"); return; }
     setBusy(true);
-    await an.erstellen({
-      titel, text, zielgruppe,
-      gueltigBis: gueltigBis || null,
-      dateiName: dateiName || null, dateiId: dateiIdRef.current || null,
-    });
-    setBusy(false);
-    setTitel(""); setText(""); setZielgruppe("alle"); setGueltigBis("");
-    setDateiName(""); dateiIdRef.current = null;
-    toast && toast(tt("Anschlag am Schwarzen Brett veröffentlicht"));
+    try {
+      await an.erstellen({
+        titel, text, zielgruppe,
+        gueltigBis: gueltigBis || null,
+        dateiName: dateiName || null, dateiId: dateiIdRef.current || null,
+      });
+      setTitel(""); setText(""); setZielgruppe("alle"); setGueltigBis("");
+      setDateiName(""); dateiIdRef.current = null;
+      toast && toast(tt("Anschlag am Schwarzen Brett veröffentlicht"));
+    } catch (e) { toast && toast(tt(e.message), "err"); }
+    finally { setBusy(false); }
   };
 
   const oeffnenDatei = async (a) => {
@@ -151,8 +162,14 @@ export default function SchwarzesBrett({ leser = {}, darfVerwalten = false, gesa
       eingabe: { label: tt("Grund (Pflicht)"), pflicht: true },
     });
     if (!r.ok) return;
-    await an.loeschen(a.id, r.text);
-    toast && toast(tt("Anschlag gelöscht"));
+    //  17.09.2026 — même porte, même bord que `erstellen` : `rollenSperre`
+    //  refuse aussi le retrait. Sans garde, la boîte se fermait, l'annonce
+    //  restait au Brett et AUCUN mot ne l'expliquait — le pire des silences,
+    //  celui qui suit une confirmation donnée.
+    try {
+      await an.loeschen(a.id, r.text);
+      toast && toast(tt("Anschlag gelöscht"));
+    } catch (e) { toast && toast(tt(e.message), "err"); }
   };
 
   // ============================================================

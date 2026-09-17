@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-11T19:56:28.961Z",
+  "joue_le": "2026-09-13T15:20:30.096Z",
   "rapport": "VT2609-RZ-einsatzleiter-rz-el-durchfuehrung.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-einsatzleiter --filtre rz-el-durchfuehrung",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -17,32 +17,38 @@
         },
         {
           "ok": true,
-          "phrase": "l'écran « Durchführung » de la semaine du 2026-10-01 est ouvert"
+          "phrase": "l'écran « Durchführung » de la semaine du 2026-10-04 est ouvert"
         },
         {
           "ok": true,
-          "phrase": "la liste « BEENDETE SCHICHTEN » porte des Schichten terminées à 19:05 (lu 39)"
+          "phrase": "la liste « BEENDETE SCHICHTEN » porte des Schichten terminées à 18:05 (lu 77)"
         },
         {
           "ok": true,
-          "phrase": "2026-10-01|mitarbeiter|5 · M06 confirme sa Schicht (B02 13:00-19:00), Check-in, Feierabend ; l'Ei : PASS"
+          "phrase": "2026-10-04|mitarbeiter|4 · M06 confirme sa Schicht (B02 06:00-18:00), Check-in, Feierabend ; l'Ei : PASS"
         }
       ],
       "mesures": {
         "build_beim_start": {
-          "serviert": "C8sNuizA",
-          "seite": "C8sNuizA",
+          "serviert": "AmdIjOH3",
+          "seite": "AmdIjOH3",
           "nachgeladen": 0
+        },
+        "sprache": {
+          "gesetzt": false,
+          "vorher": "de",
+          "nachher": "de",
+          "grund": "déjà dans cette langue"
         },
         "rz_gesten": [
           {
-            "id": "2026-10-01|mitarbeiter|5",
-            "tag": "2026-10-01",
+            "id": "2026-10-04|mitarbeiter|4",
+            "tag": "2026-10-04",
             "params": {
               "maId": "m06",
               "baustelle": "B02",
-              "von": "13:00",
-              "bis": "19:00"
+              "von": "06:00",
+              "bis": "18:00"
             }
           }
         ],
@@ -51,7 +57,7 @@
           "gruppen": [
             "STEUERUNG",
             "PLANUNG",
-            "KOMMUNIKATION 8",
+            "KOMMUNIKATION",
             "MEINE AUFGABEN",
             "UNTERKUNFT & FAHRTEN",
             "FUHRPARK",
@@ -72,8 +78,8 @@
             "WhatsApp",
             "Bestätigungen",
             "Durchführung",
-            "Mitteilungen 2",
-            "Anträge 6",
+            "Mitteilungen",
+            "Anträge",
             "Abwesenheiten",
             "Meine Aufgaben",
             "Unterkunft",
@@ -96,14 +102,14 @@
         "rz_uhr_ziel": {
           "enden": [
             {
-              "id": "2026-10-01|mitarbeiter|5",
-              "ende": "2026-10-01T19:00:00+02:00"
+              "id": "2026-10-04|mitarbeiter|4",
+              "ende": "2026-10-04T18:00:00+02:00"
             }
           ],
-          "ziel": "2026-10-01T19:05:00+02:00",
-          "vorher": "2026-10-01T04:00:10.602Z"
+          "ziel": "2026-10-04T18:05:00+02:00",
+          "vorher": "2026-10-04T04:00:05.299Z"
         },
-        "rz_uhr_nach_reload": "2026-10-01T17:05:05.965Z",
+        "rz_uhr_nach_reload": "2026-10-04T16:05:06.084Z",
         "navi_wahl_planung_wochenplan": {
           "wo": "gruppe",
           "imGruppe": 7,
@@ -136,8 +142,7 @@
                 "KW 37 · 07.09-13.09.26",
                 "KW 39 · 21.09-27.09.26",
                 "KW 40 · 28.09-04.10.26",
-                "KW 41 · 05.10-11.10.26",
-                "KW 42 · 12.10-18.10.26"
+                "KW 41 · 05.10-11.10.26"
               ],
               "gewaehlt": 2,
               "leer": false
@@ -148,12 +153,12 @@
         "rz_zeilen_vorher": [
           {
             "i": 0,
-            "name": "M14 Stefan Huber",
-            "kopf": "Mo 28.09.26 · 06:00-19:00 · 🛠 VT2609-B06 Nürnberg",
+            "name": "M06 Andrei Popescu",
+            "kopf": "So 04.10.26 · 06:00-18:00 · 🛠 VT2609-B02 Mannheim",
             "chip": "○ NOCH NICHT BESTÄTIGT",
             "klasse": "kf-item ",
             "knoepfe": [
-              "✓ Durchgeführt 🔒",
+              "✓ Durchgeführt",
               "✗ Nicht durchgeführt"
             ],
             "hat_durchgefuehrt": true
@@ -316,6 +321,18 @@
           },
           {
             "i": 14,
+            "name": "M14 Stefan Huber",
+            "kopf": "Mo 28.09.26 · 06:00-19:00 · 🛠 VT2609-B06 Nürnberg",
+            "chip": "✓ DURCHGEFÜHRT",
+            "klasse": "kf-item gruen",
+            "knoepfe": [
+              "✗ Nicht durchgeführt",
+              "↩ Feststellung zurücknehmen"
+            ],
+            "hat_durchgefuehrt": false
+          },
+          {
+            "i": 15,
             "name": "M01 Jonas Weber",
             "kopf": "Di 29.09.26 · 13:00-19:00 · 🛠 VT2609-B05 Darmstadt",
             "chip": "✓ DURCHGEFÜHRT",
@@ -327,7 +344,7 @@
             "hat_durchgefuehrt": false
           },
           {
-            "i": 15,
+            "i": 16,
             "name": "M04 Oliver Grant",
             "kopf": "Di 29.09.26 · 06:00-17:55 · 🛠 VT2609-B07 Kaiserslautern",
             "chip": "✓ DURCHGEFÜHRT",
@@ -339,7 +356,7 @@
             "hat_durchgefuehrt": false
           },
           {
-            "i": 16,
+            "i": 17,
             "name": "M06 Andrei Popescu",
             "kopf": "Di 29.09.26 · 06:00-18:00 · 🛠 VT2609-B02 Mannheim",
             "chip": "✓ DURCHGEFÜHRT",
@@ -351,7 +368,7 @@
             "hat_durchgefuehrt": false
           },
           {
-            "i": 17,
+            "i": 18,
             "name": "M08 Léa Martin",
             "kopf": "Di 29.09.26 · 06:00-18:00 · 🛠 VT2609-B03 Karlsruhe",
             "chip": "✓ DURCHGEFÜHRT",
@@ -363,7 +380,7 @@
             "hat_durchgefuehrt": false
           },
           {
-            "i": 18,
+            "i": 19,
             "name": "M09 Mehmet Yıldız",
             "kopf": "Di 29.09.26 · 22:00-06:00 · 🛠 VT2609-B02 Mannheim",
             "chip": "✓ DURCHGEFÜHRT",
@@ -375,7 +392,7 @@
             "hat_durchgefuehrt": false
           },
           {
-            "i": 19,
+            "i": 20,
             "name": "M10 Tobias Reim",
             "kopf": "Di 29.09.26 · 06:00-12:00 · 🛠 VT2609-B02 Mannheim",
             "chip": "✓ DURCHGEFÜHRT",
@@ -387,7 +404,7 @@
             "hat_durchgefuehrt": false
           },
           {
-            "i": 20,
+            "i": 21,
             "name": "M10 Tobias Reim",
             "kopf": "Di 29.09.26 · 13:00-19:00 · 🛠 VT2609-B03 Karlsruhe",
             "chip": "✓ DURCHGEFÜHRT",
@@ -399,7 +416,7 @@
             "hat_durchgefuehrt": false
           },
           {
-            "i": 21,
+            "i": 22,
             "name": "M13 Piotr Zieliński",
             "kopf": "Di 29.09.26 · 06:00-18:00 · 🛠 VT2609-B04 Saarbrücken",
             "chip": "✓ DURCHGEFÜHRT",
@@ -411,7 +428,7 @@
             "hat_durchgefuehrt": false
           },
           {
-            "i": 22,
+            "i": 23,
             "name": "M03 Camille Perrin",
             "kopf": "Mi 30.09.26 · 13:00-19:00 · 🛠 VT2609-B01 Frankfurt",
             "chip": "✓ DURCHGEFÜHRT",
@@ -423,20 +440,8 @@
             "hat_durchgefuehrt": false
           },
           {
-            "i": 23,
-            "name": "M04 Oliver Grant",
-            "kopf": "Mi 30.09.26 · 06:00-18:00 · 🛠 VT2609-B07 Kaiserslautern",
-            "chip": "✓ DURCHGEFÜHRT",
-            "klasse": "kf-item gruen",
-            "knoepfe": [
-              "✗ Nicht durchgeführt",
-              "↩ Feststellung zurücknehmen"
-            ],
-            "hat_durchgefuehrt": false
-          },
-          {
             "i": 24,
-            "name": "M05 Lukas Brandt",
+            "name": "M04 Oliver Grant",
             "kopf": "Mi 30.09.26 · 06:00-18:00 · 🛠 VT2609-B07 Kaiserslautern",
             "chip": "✓ DURCHGEFÜHRT",
             "klasse": "kf-item gruen",
@@ -448,7 +453,7 @@
           },
           {
             "i": 25,
-            "name": "M07 Kamil Nowak",
+            "name": "M05 Lukas Brandt",
             "kopf": "Mi 30.09.26 · 06:00-18:00 · 🛠 VT2609-B07 Kaiserslautern",
             "chip": "✓ DURCHGEFÜHRT",
             "klasse": "kf-item gruen",
@@ -460,6 +465,18 @@
           },
           {
             "i": 26,
+            "name": "M07 Kamil Nowak",
+            "kopf": "Mi 30.09.26 · 06:00-18:00 · 🛠 VT2609-B07 Kaiserslautern",
+            "chip": "✓ DURCHGEFÜHRT",
+            "klasse": "kf-item gruen",
+            "knoepfe": [
+              "✗ Nicht durchgeführt",
+              "↩ Feststellung zurücknehmen"
+            ],
+            "hat_durchgefuehrt": false
+          },
+          {
+            "i": 27,
             "name": "M10 Tobias Reim",
             "kopf": "Mi 30.09.26 · 06:00-18:16 · 🛠 VT2609-B03 Karlsruhe",
             "chip": "✓ DURCHGEFÜHRT",
@@ -471,7 +488,7 @@
             "hat_durchgefuehrt": false
           },
           {
-            "i": 27,
+            "i": 28,
             "name": "M01 Jonas Weber",
             "kopf": "Do 01.10.26 · 13:00-19:00 · 🛠 VT2609-B05 Darmstadt",
             "chip": "✓ DURCHGEFÜHRT",
@@ -483,7 +500,7 @@
             "hat_durchgefuehrt": false
           },
           {
-            "i": 28,
+            "i": 29,
             "name": "M02 Emre Kaya",
             "kopf": "Do 01.10.26 · 13:00-19:00 · 🛠 VT2609-B05 Darmstadt",
             "chip": "✓ DURCHGEFÜHRT",
@@ -495,7 +512,19 @@
             "hat_durchgefuehrt": false
           },
           {
-            "i": 29,
+            "i": 30,
+            "name": "M03 Camille Perrin",
+            "kopf": "Do 01.10.26 · 22:00-06:00 · 🛠 VT2609-B01 Frankfurt",
+            "chip": "✓ DURCHGEFÜHRT",
+            "klasse": "kf-item gruen",
+            "knoepfe": [
+              "✗ Nicht durchgeführt",
+              "↩ Feststellung zurücknehmen"
+            ],
+            "hat_durchgefuehrt": false
+          },
+          {
+            "i": 31,
             "name": "M04 Oliver Grant",
             "kopf": "Do 01.10.26 · 13:00-19:00 · 🛠 VT2609-B01 Frankfurt",
             "chip": "✓ DURCHGEFÜHRT",
@@ -507,7 +536,7 @@
             "hat_durchgefuehrt": false
           },
           {
-            "i": 30,
+            "i": 32,
             "name": "M05 Lukas Brandt",
             "kopf": "Do 01.10.26 · 13:00-19:00 · 🛠 VT2609-B01 Frankfurt",
             "chip": "✓ DURCHGEFÜHRT",
@@ -519,7 +548,7 @@
             "hat_durchgefuehrt": false
           },
           {
-            "i": 31,
+            "i": 33,
             "name": "M06 Andrei Popescu",
             "kopf": "Do 01.10.26 · 13:00-19:00 · 🛠 VT2609-B02 Mannheim",
             "chip": "✓ DURCHGEFÜHRT",
@@ -531,7 +560,7 @@
             "hat_durchgefuehrt": false
           },
           {
-            "i": 32,
+            "i": 34,
             "name": "M07 Kamil Nowak",
             "kopf": "Do 01.10.26 · 13:00-19:00 · 🛠 VT2609-B06 Nürnberg",
             "chip": "✓ DURCHGEFÜHRT",
@@ -543,7 +572,7 @@
             "hat_durchgefuehrt": false
           },
           {
-            "i": 33,
+            "i": 35,
             "name": "M08 Léa Martin",
             "kopf": "Do 01.10.26 · 13:00-19:00 · 🛠 VT2609-B03 Karlsruhe",
             "chip": "✓ DURCHGEFÜHRT",
@@ -555,7 +584,7 @@
             "hat_durchgefuehrt": false
           },
           {
-            "i": 34,
+            "i": 36,
             "name": "M10 Tobias Reim",
             "kopf": "Do 01.10.26 · 13:00-19:00 · 🛠 VT2609-B02 Mannheim",
             "chip": "✓ DURCHGEFÜHRT",
@@ -567,7 +596,7 @@
             "hat_durchgefuehrt": false
           },
           {
-            "i": 35,
+            "i": 37,
             "name": "M11 Sarah Collins",
             "kopf": "Do 01.10.26 · 13:00-19:00 · 🛠 VT2609-B03 Karlsruhe",
             "chip": "✓ DURCHGEFÜHRT",
@@ -579,7 +608,7 @@
             "hat_durchgefuehrt": false
           },
           {
-            "i": 36,
+            "i": 38,
             "name": "M12 Ioana Dumitru",
             "kopf": "Do 01.10.26 · 13:00-19:00 · 🛠 VT2609-B04 Saarbrücken",
             "chip": "✓ DURCHGEFÜHRT",
@@ -591,7 +620,7 @@
             "hat_durchgefuehrt": false
           },
           {
-            "i": 37,
+            "i": 39,
             "name": "M13 Piotr Zieliński",
             "kopf": "Do 01.10.26 · 13:00-19:00 · 🛠 VT2609-B04 Saarbrücken",
             "chip": "✓ DURCHGEFÜHRT",
@@ -603,9 +632,441 @@
             "hat_durchgefuehrt": false
           },
           {
-            "i": 38,
+            "i": 40,
+            "name": "M14 Stefan Huber",
+            "kopf": "Do 01.10.26 · 22:00-06:00 · 🛠 VT2609-B06 Nürnberg",
+            "chip": "✓ DURCHGEFÜHRT",
+            "klasse": "kf-item gruen",
+            "knoepfe": [
+              "✗ Nicht durchgeführt",
+              "↩ Feststellung zurücknehmen"
+            ],
+            "hat_durchgefuehrt": false
+          },
+          {
+            "i": 41,
             "name": "M15 Burak Şahin",
             "kopf": "Do 01.10.26 · 13:00-19:00 · 🛠 VT2609-B06 Nürnberg",
+            "chip": "✓ DURCHGEFÜHRT",
+            "klasse": "kf-item gruen",
+            "knoepfe": [
+              "✗ Nicht durchgeführt",
+              "↩ Feststellung zurücknehmen"
+            ],
+            "hat_durchgefuehrt": false
+          },
+          {
+            "i": 42,
+            "name": "M02 Emre Kaya",
+            "kopf": "Fr 02.10.26 · 06:00-18:00 · 🛠 VT2609-B05 Darmstadt",
+            "chip": "✓ DURCHGEFÜHRT",
+            "klasse": "kf-item gruen",
+            "knoepfe": [
+              "✗ Nicht durchgeführt",
+              "↩ Feststellung zurücknehmen"
+            ],
+            "hat_durchgefuehrt": false
+          },
+          {
+            "i": 43,
+            "name": "M06 Andrei Popescu",
+            "kopf": "Fr 02.10.26 · 06:00-18:00 · 🛠 VT2609-B02 Mannheim",
+            "chip": "✓ DURCHGEFÜHRT",
+            "klasse": "kf-item gruen",
+            "knoepfe": [
+              "✗ Nicht durchgeführt",
+              "↩ Feststellung zurücknehmen"
+            ],
+            "hat_durchgefuehrt": false
+          },
+          {
+            "i": 44,
+            "name": "M09 Mehmet Yıldız",
+            "kopf": "Fr 02.10.26 · 13:00-19:00 · 🛠 VT2609-B02 Mannheim",
+            "chip": "✓ DURCHGEFÜHRT",
+            "klasse": "kf-item gruen",
+            "knoepfe": [
+              "✗ Nicht durchgeführt",
+              "↩ Feststellung zurücknehmen"
+            ],
+            "hat_durchgefuehrt": false
+          },
+          {
+            "i": 45,
+            "name": "M11 Sarah Collins",
+            "kopf": "Fr 02.10.26 · 08:00-11:58 · 🛠 VT2609-B07 Kaiserslautern",
+            "chip": "✓ DURCHGEFÜHRT",
+            "klasse": "kf-item gruen",
+            "knoepfe": [
+              "✗ Nicht durchgeführt",
+              "↩ Feststellung zurücknehmen"
+            ],
+            "hat_durchgefuehrt": false
+          },
+          {
+            "i": 46,
+            "name": "M12 Ioana Dumitru",
+            "kopf": "Fr 02.10.26 · 06:00-18:00 · 🛠 VT2609-B04 Saarbrücken",
+            "chip": "✓ DURCHGEFÜHRT",
+            "klasse": "kf-item gruen",
+            "knoepfe": [
+              "✗ Nicht durchgeführt",
+              "↩ Feststellung zurücknehmen"
+            ],
+            "hat_durchgefuehrt": false
+          },
+          {
+            "i": 47,
+            "name": "M15 Burak Şahin",
+            "kopf": "Fr 02.10.26 · 08:00-15:41 · 🛠 VT2609-B06 Nürnberg",
+            "chip": "✓ DURCHGEFÜHRT",
+            "klasse": "kf-item gruen",
+            "knoepfe": [
+              "✗ Nicht durchgeführt",
+              "↩ Feststellung zurücknehmen"
+            ],
+            "hat_durchgefuehrt": false
+          },
+          {
+            "i": 48,
+            "name": "M01 Jonas Weber",
+            "kopf": "Sa 03.10.26 · 06:00-18:00 · 🛠 VT2609-B05 Darmstadt",
+            "chip": "✓ DURCHGEFÜHRT",
+            "klasse": "kf-item gruen",
+            "knoepfe": [
+              "✗ Nicht durchgeführt",
+              "↩ Feststellung zurücknehmen"
+            ],
+            "hat_durchgefuehrt": false
+          },
+          {
+            "i": 49,
+            "name": "M02 Emre Kaya",
+            "kopf": "Sa 03.10.26 · 06:00-18:00 · 🛠 VT2609-B05 Darmstadt",
+            "chip": "✓ DURCHGEFÜHRT",
+            "klasse": "kf-item gruen",
+            "knoepfe": [
+              "✗ Nicht durchgeführt",
+              "↩ Feststellung zurücknehmen"
+            ],
+            "hat_durchgefuehrt": false
+          },
+          {
+            "i": 50,
+            "name": "M03 Camille Perrin",
+            "kopf": "Sa 03.10.26 · 06:00-18:00 · 🛠 VT2609-B01 Frankfurt",
+            "chip": "✓ DURCHGEFÜHRT",
+            "klasse": "kf-item gruen",
+            "knoepfe": [
+              "✗ Nicht durchgeführt",
+              "↩ Feststellung zurücknehmen"
+            ],
+            "hat_durchgefuehrt": false
+          },
+          {
+            "i": 51,
+            "name": "M04 Oliver Grant",
+            "kopf": "Sa 03.10.26 · 06:00-18:00 · 🛠 VT2609-B07 Kaiserslautern",
+            "chip": "✓ DURCHGEFÜHRT",
+            "klasse": "kf-item gruen",
+            "knoepfe": [
+              "✗ Nicht durchgeführt",
+              "↩ Feststellung zurücknehmen"
+            ],
+            "hat_durchgefuehrt": false
+          },
+          {
+            "i": 52,
+            "name": "M05 Lukas Brandt",
+            "kopf": "Sa 03.10.26 · 06:00-18:00 · 🛠 VT2609-B01 Frankfurt",
+            "chip": "✓ DURCHGEFÜHRT",
+            "klasse": "kf-item gruen",
+            "knoepfe": [
+              "✗ Nicht durchgeführt",
+              "↩ Feststellung zurücknehmen"
+            ],
+            "hat_durchgefuehrt": false
+          },
+          {
+            "i": 53,
+            "name": "M06 Andrei Popescu",
+            "kopf": "Sa 03.10.26 · 06:00-18:00 · 🛠 VT2609-B02 Mannheim",
+            "chip": "✓ DURCHGEFÜHRT",
+            "klasse": "kf-item gruen",
+            "knoepfe": [
+              "✗ Nicht durchgeführt",
+              "↩ Feststellung zurücknehmen"
+            ],
+            "hat_durchgefuehrt": false
+          },
+          {
+            "i": 54,
+            "name": "M07 Kamil Nowak",
+            "kopf": "Sa 03.10.26 · 06:00-18:00 · 🛠 VT2609-B06 Nürnberg",
+            "chip": "✓ DURCHGEFÜHRT",
+            "klasse": "kf-item gruen",
+            "knoepfe": [
+              "✗ Nicht durchgeführt",
+              "↩ Feststellung zurücknehmen"
+            ],
+            "hat_durchgefuehrt": false
+          },
+          {
+            "i": 55,
+            "name": "M08 Léa Martin",
+            "kopf": "Sa 03.10.26 · 06:00-18:00 · 🛠 VT2609-B03 Karlsruhe",
+            "chip": "✓ DURCHGEFÜHRT",
+            "klasse": "kf-item gruen",
+            "knoepfe": [
+              "✗ Nicht durchgeführt",
+              "↩ Feststellung zurücknehmen"
+            ],
+            "hat_durchgefuehrt": false
+          },
+          {
+            "i": 56,
+            "name": "M09 Mehmet Yıldız",
+            "kopf": "Sa 03.10.26 · 06:00-18:00 · 🛠 VT2609-B02 Mannheim",
+            "chip": "✓ DURCHGEFÜHRT",
+            "klasse": "kf-item gruen",
+            "knoepfe": [
+              "✗ Nicht durchgeführt",
+              "↩ Feststellung zurücknehmen"
+            ],
+            "hat_durchgefuehrt": false
+          },
+          {
+            "i": 57,
+            "name": "M10 Tobias Reim",
+            "kopf": "Sa 03.10.26 · 06:00-18:00 · 🛠 VT2609-B03 Karlsruhe",
+            "chip": "✓ DURCHGEFÜHRT",
+            "klasse": "kf-item gruen",
+            "knoepfe": [
+              "✗ Nicht durchgeführt",
+              "↩ Feststellung zurücknehmen"
+            ],
+            "hat_durchgefuehrt": false
+          },
+          {
+            "i": 58,
+            "name": "M11 Sarah Collins",
+            "kopf": "Sa 03.10.26 · 06:00-18:00 · 🛠 VT2609-B03 Karlsruhe",
+            "chip": "✓ DURCHGEFÜHRT",
+            "klasse": "kf-item gruen",
+            "knoepfe": [
+              "✗ Nicht durchgeführt",
+              "↩ Feststellung zurücknehmen"
+            ],
+            "hat_durchgefuehrt": false
+          },
+          {
+            "i": 59,
+            "name": "M12 Ioana Dumitru",
+            "kopf": "Sa 03.10.26 · 06:00-18:00 · 🛠 VT2609-B04 Saarbrücken",
+            "chip": "✓ DURCHGEFÜHRT",
+            "klasse": "kf-item gruen",
+            "knoepfe": [
+              "✗ Nicht durchgeführt",
+              "↩ Feststellung zurücknehmen"
+            ],
+            "hat_durchgefuehrt": false
+          },
+          {
+            "i": 60,
+            "name": "M13 Piotr Zieliński",
+            "kopf": "Sa 03.10.26 · 06:00-18:00 · 🛠 VT2609-B04 Saarbrücken",
+            "chip": "✓ DURCHGEFÜHRT",
+            "klasse": "kf-item gruen",
+            "knoepfe": [
+              "✗ Nicht durchgeführt",
+              "↩ Feststellung zurücknehmen"
+            ],
+            "hat_durchgefuehrt": false
+          },
+          {
+            "i": 61,
+            "name": "M14 Stefan Huber",
+            "kopf": "Sa 03.10.26 · 06:00-18:00 · 🛠 VT2609-B06 Nürnberg",
+            "chip": "✓ DURCHGEFÜHRT",
+            "klasse": "kf-item gruen",
+            "knoepfe": [
+              "✗ Nicht durchgeführt",
+              "↩ Feststellung zurücknehmen"
+            ],
+            "hat_durchgefuehrt": false
+          },
+          {
+            "i": 62,
+            "name": "M15 Burak Şahin",
+            "kopf": "Sa 03.10.26 · 06:00-18:00 · 🛠 VT2609-B06 Nürnberg",
+            "chip": "✓ DURCHGEFÜHRT",
+            "klasse": "kf-item gruen",
+            "knoepfe": [
+              "✗ Nicht durchgeführt",
+              "↩ Feststellung zurücknehmen"
+            ],
+            "hat_durchgefuehrt": false
+          },
+          {
+            "i": 63,
+            "name": "M01 Jonas Weber",
+            "kopf": "So 04.10.26 · 06:00-18:00 · 🛠 VT2609-B05 Darmstadt",
+            "chip": "✓ DURCHGEFÜHRT",
+            "klasse": "kf-item gruen",
+            "knoepfe": [
+              "✗ Nicht durchgeführt",
+              "↩ Feststellung zurücknehmen"
+            ],
+            "hat_durchgefuehrt": false
+          },
+          {
+            "i": 64,
+            "name": "M02 Emre Kaya",
+            "kopf": "So 04.10.26 · 06:00-18:00 · 🛠 VT2609-B05 Darmstadt",
+            "chip": "✓ DURCHGEFÜHRT",
+            "klasse": "kf-item gruen",
+            "knoepfe": [
+              "✗ Nicht durchgeführt",
+              "↩ Feststellung zurücknehmen"
+            ],
+            "hat_durchgefuehrt": false
+          },
+          {
+            "i": 65,
+            "name": "M03 Camille Perrin",
+            "kopf": "So 04.10.26 · 06:00-18:00 · 🛠 VT2609-B01 Frankfurt",
+            "chip": "✓ DURCHGEFÜHRT",
+            "klasse": "kf-item gruen",
+            "knoepfe": [
+              "✗ Nicht durchgeführt",
+              "↩ Feststellung zurücknehmen"
+            ],
+            "hat_durchgefuehrt": false
+          },
+          {
+            "i": 66,
+            "name": "M04 Oliver Grant",
+            "kopf": "So 04.10.26 · 08:00-12:00 · 🛠 VT2609-B07 Kaiserslautern",
+            "chip": "✓ DURCHGEFÜHRT",
+            "klasse": "kf-item gruen",
+            "knoepfe": [
+              "✗ Nicht durchgeführt",
+              "↩ Feststellung zurücknehmen"
+            ],
+            "hat_durchgefuehrt": false
+          },
+          {
+            "i": 67,
+            "name": "M05 Lukas Brandt",
+            "kopf": "So 04.10.26 · 06:00-18:00 · 🛠 VT2609-B07 Kaiserslautern",
+            "chip": "✓ DURCHGEFÜHRT",
+            "klasse": "kf-item gruen",
+            "knoepfe": [
+              "✗ Nicht durchgeführt",
+              "↩ Feststellung zurücknehmen"
+            ],
+            "hat_durchgefuehrt": false
+          },
+          {
+            "i": 68,
+            "name": "M07 Kamil Nowak",
+            "kopf": "So 04.10.26 · 06:00-18:00 · 🛠 VT2609-B06 Nürnberg",
+            "chip": "✓ DURCHGEFÜHRT",
+            "klasse": "kf-item gruen",
+            "knoepfe": [
+              "✗ Nicht durchgeführt",
+              "↩ Feststellung zurücknehmen"
+            ],
+            "hat_durchgefuehrt": false
+          },
+          {
+            "i": 69,
+            "name": "M08 Léa Martin",
+            "kopf": "So 04.10.26 · 06:00-18:00 · 🛠 VT2609-B03 Karlsruhe",
+            "chip": "✓ DURCHGEFÜHRT",
+            "klasse": "kf-item gruen",
+            "knoepfe": [
+              "✗ Nicht durchgeführt",
+              "↩ Feststellung zurücknehmen"
+            ],
+            "hat_durchgefuehrt": false
+          },
+          {
+            "i": 70,
+            "name": "M09 Mehmet Yıldız",
+            "kopf": "So 04.10.26 · 06:00-18:00 · 🛠 VT2609-B02 Mannheim",
+            "chip": "✓ DURCHGEFÜHRT",
+            "klasse": "kf-item gruen",
+            "knoepfe": [
+              "✗ Nicht durchgeführt",
+              "↩ Feststellung zurücknehmen"
+            ],
+            "hat_durchgefuehrt": false
+          },
+          {
+            "i": 71,
+            "name": "M10 Tobias Reim",
+            "kopf": "So 04.10.26 · 06:00-18:00 · 🛠 VT2609-B02 Mannheim",
+            "chip": "✓ DURCHGEFÜHRT",
+            "klasse": "kf-item gruen",
+            "knoepfe": [
+              "✗ Nicht durchgeführt",
+              "↩ Feststellung zurücknehmen"
+            ],
+            "hat_durchgefuehrt": false
+          },
+          {
+            "i": 72,
+            "name": "M11 Sarah Collins",
+            "kopf": "So 04.10.26 · 06:00-18:00 · 🛠 VT2609-B03 Karlsruhe",
+            "chip": "✓ DURCHGEFÜHRT",
+            "klasse": "kf-item gruen",
+            "knoepfe": [
+              "✗ Nicht durchgeführt",
+              "↩ Feststellung zurücknehmen"
+            ],
+            "hat_durchgefuehrt": false
+          },
+          {
+            "i": 73,
+            "name": "M12 Ioana Dumitru",
+            "kopf": "So 04.10.26 · 06:00-18:00 · 🛠 VT2609-B04 Saarbrücken",
+            "chip": "✓ DURCHGEFÜHRT",
+            "klasse": "kf-item gruen",
+            "knoepfe": [
+              "✗ Nicht durchgeführt",
+              "↩ Feststellung zurücknehmen"
+            ],
+            "hat_durchgefuehrt": false
+          },
+          {
+            "i": 74,
+            "name": "M13 Piotr Zieliński",
+            "kopf": "So 04.10.26 · 06:00-18:00 · 🛠 VT2609-B04 Saarbrücken",
+            "chip": "✓ DURCHGEFÜHRT",
+            "klasse": "kf-item gruen",
+            "knoepfe": [
+              "✗ Nicht durchgeführt",
+              "↩ Feststellung zurücknehmen"
+            ],
+            "hat_durchgefuehrt": false
+          },
+          {
+            "i": 75,
+            "name": "M14 Stefan Huber",
+            "kopf": "So 04.10.26 · 06:00-18:00 · 🛠 VT2609-B06 Nürnberg",
+            "chip": "✓ DURCHGEFÜHRT",
+            "klasse": "kf-item gruen",
+            "knoepfe": [
+              "✗ Nicht durchgeführt",
+              "↩ Feststellung zurücknehmen"
+            ],
+            "hat_durchgefuehrt": false
+          },
+          {
+            "i": 76,
+            "name": "M15 Burak Şahin",
+            "kopf": "So 04.10.26 · 06:00-18:00 · 🛠 VT2609-B06 Nürnberg",
             "chip": "✓ DURCHGEFÜHRT",
             "klasse": "kf-item gruen",
             "knoepfe": [
@@ -631,7 +1092,7 @@
                   "bis": "18:00"
                 },
                 "differenz": "±0:00",
-                "status": "VORORT"
+                "status": "FEIERABEND"
               },
               {
                 "ri": 1,
@@ -860,10 +1321,10 @@
                 "soll": "06:00–19:00",
                 "ist_felder": 2,
                 "ist": {
-                  "von": "",
-                  "bis": ""
+                  "von": "06:00",
+                  "bis": "19:00"
                 },
-                "differenz": "—",
+                "differenz": "±0:00",
                 "status": "FEIERABEND"
               }
             ]
@@ -883,7 +1344,7 @@
                   "bis": "19:00"
                 },
                 "differenz": "±0:00",
-                "status": "VORORT"
+                "status": "FEIERABEND"
               }
             ]
           },
@@ -902,7 +1363,7 @@
                   "bis": "17:55"
                 },
                 "differenz": "±0:00",
-                "status": "UNTERWEGS"
+                "status": "FEIERABEND"
               }
             ]
           },
@@ -921,7 +1382,7 @@
                   "bis": "18:00"
                 },
                 "differenz": "±0:00",
-                "status": "VORORT"
+                "status": "FEIERABEND"
               }
             ]
           },
@@ -940,7 +1401,7 @@
                   "bis": "18:00"
                 },
                 "differenz": "±0:00",
-                "status": "VORORT"
+                "status": "FEIERABEND"
               }
             ]
           },
@@ -959,7 +1420,7 @@
                   "bis": "06:00"
                 },
                 "differenz": "±0:00",
-                "status": "UNTERWEGS"
+                "status": "FEIERABEND"
               }
             ]
           },
@@ -997,7 +1458,7 @@
                   "bis": "19:00"
                 },
                 "differenz": "±0:00",
-                "status": "VORORT"
+                "status": "FEIERABEND"
               }
             ]
           },
@@ -1016,7 +1477,7 @@
                   "bis": "18:00"
                 },
                 "differenz": "±0:00",
-                "status": "VORORT"
+                "status": "FEIERABEND"
               }
             ]
           },
@@ -1078,7 +1539,7 @@
                   "bis": "18:00"
                 },
                 "differenz": "±0:00",
-                "status": "VORORT"
+                "status": "FEIERABEND"
               }
             ]
           },
@@ -1116,7 +1577,7 @@
                   "bis": ""
                 },
                 "differenz": "—",
-                "status": "FEIERABEND"
+                "status": "VORORT"
               },
               {
                 "ri": 1,
@@ -1197,7 +1658,7 @@
                   "bis": "19:00"
                 },
                 "differenz": "±0:00",
-                "status": "FEIERABEND"
+                "status": "VORORT"
               },
               {
                 "ri": 1,
@@ -1906,36 +2367,45 @@
           }
         ],
         "rz_taten": {
-          "2026-10-01|mitarbeiter|5": {
+          "2026-10-04|mitarbeiter|4": {
             "ok": true,
             "schritte": {
               "ma": "M06 Andrei Popescu",
               "baustelle": "VT2609-B02 Mannheim",
-              "zeit": "13:00-19:00",
+              "zeit": "06:00-18:00",
               "praesenz": {
                 "gefunden": true,
-                "ci": 26,
-                "ri": 1,
+                "ci": 14,
+                "ri": 0,
                 "vorher": {
-                  "von": "13:00",
-                  "bis": "19:00"
+                  "von": "06:00",
+                  "bis": "18:00"
                 },
                 "felder": 2
               },
               "zeile": {
-                "i": 31,
+                "i": 0,
                 "name": "M06 Andrei Popescu",
-                "kopf": "Do 01.10.26 · 13:00-19:00 · 🛠 VT2609-B02 Mannheim",
-                "chip": "✓ DURCHGEFÜHRT"
+                "kopf": "So 04.10.26 · 06:00-18:00 · 🛠 VT2609-B02 Mannheim",
+                "chip": "○ NOCH NICHT BESTÄTIGT"
               },
-              "schon": true,
-              "toasts": []
+              "klick": {
+                "ok": true,
+                "text": "✓ Durchgeführt"
+              },
+              "toast_wartezeit_s": 7.4,
+              "toasts": [
+                {
+                  "typ": "ok",
+                  "text": "✓ Durchgeführt"
+                }
+              ]
             }
           }
         },
         "rz_ruhe_vor_reload": {
           "ok": true,
-          "sekunden": 1.5,
+          "sekunden": 0,
           "inFlight": 0
         },
         "rz_ankunft_nach_reload": {
@@ -1960,8 +2430,7 @@
                 "KW 37 · 07.09-13.09.26",
                 "KW 39 · 21.09-27.09.26",
                 "KW 40 · 28.09-04.10.26",
-                "KW 41 · 05.10-11.10.26",
-                "KW 42 · 12.10-18.10.26"
+                "KW 41 · 05.10-11.10.26"
               ],
               "gewaehlt": 2,
               "leer": false
@@ -1972,18 +2441,6 @@
         "rz_zeilen_nachher": [
           {
             "i": 0,
-            "name": "M14 Stefan Huber",
-            "kopf": "Mo 28.09.26 · 06:00-19:00 · 🛠 VT2609-B06 Nürnberg",
-            "chip": "○ NOCH NICHT BESTÄTIGT",
-            "klasse": "kf-item ",
-            "knoepfe": [
-              "✓ Durchgeführt 🔒",
-              "✗ Nicht durchgeführt"
-            ],
-            "hat_durchgefuehrt": true
-          },
-          {
-            "i": 1,
             "name": "M01 Jonas Weber",
             "kopf": "Mo 28.09.26 · 06:00-18:00 · 🛠 VT2609-B01 Frankfurt",
             "chip": "✓ DURCHGEFÜHRT",
@@ -1995,7 +2452,7 @@
             "hat_durchgefuehrt": false
           },
           {
-            "i": 2,
+            "i": 1,
             "name": "M02 Emre Kaya",
             "kopf": "Mo 28.09.26 · 06:00-16:00 · 🛠 VT2609-B05 Darmstadt",
             "chip": "✓ DURCHGEFÜHRT",
@@ -2007,7 +2464,7 @@
             "hat_durchgefuehrt": false
           },
           {
-            "i": 3,
+            "i": 2,
             "name": "M03 Camille Perrin",
             "kopf": "Mo 28.09.26 · 06:00-18:00 · 🛠 VT2609-B01 Frankfurt",
             "chip": "✓ DURCHGEFÜHRT",
@@ -2019,7 +2476,7 @@
             "hat_durchgefuehrt": false
           },
           {
-            "i": 4,
+            "i": 3,
             "name": "M04 Oliver Grant",
             "kopf": "Mo 28.09.26 · 06:00-18:00 · 🛠 VT2609-B07 Kaiserslautern",
             "chip": "✓ DURCHGEFÜHRT",
@@ -2031,7 +2488,7 @@
             "hat_durchgefuehrt": false
           },
           {
-            "i": 5,
+            "i": 4,
             "name": "M05 Lukas Brandt",
             "kopf": "Mo 28.09.26 · 06:00-18:00 · 🛠 VT2609-B01 Frankfurt",
             "chip": "✓ DURCHGEFÜHRT",
@@ -2043,7 +2500,7 @@
             "hat_durchgefuehrt": false
           },
           {
-            "i": 6,
+            "i": 5,
             "name": "M07 Kamil Nowak",
             "kopf": "Mo 28.09.26 · 06:00-18:05 · 🛠 VT2609-B07 Kaiserslautern",
             "chip": "✓ DURCHGEFÜHRT",
@@ -2055,7 +2512,7 @@
             "hat_durchgefuehrt": false
           },
           {
-            "i": 7,
+            "i": 6,
             "name": "M08 Léa Martin",
             "kopf": "Mo 28.09.26 · 06:00-16:00 · 🛠 VT2609-B03 Karlsruhe",
             "chip": "✓ DURCHGEFÜHRT",
@@ -2067,7 +2524,7 @@
             "hat_durchgefuehrt": false
           },
           {
-            "i": 8,
+            "i": 7,
             "name": "M09 Mehmet Yıldız",
             "kopf": "Mo 28.09.26 · 06:00-17:54 · 🛠 VT2609-B04 Saarbrücken",
             "chip": "✓ DURCHGEFÜHRT",
@@ -2079,7 +2536,7 @@
             "hat_durchgefuehrt": false
           },
           {
-            "i": 9,
+            "i": 8,
             "name": "M10 Tobias Reim",
             "kopf": "Mo 28.09.26 · 06:00-17:56 · 🛠 VT2609-B02 Mannheim",
             "chip": "✓ DURCHGEFÜHRT",
@@ -2091,7 +2548,7 @@
             "hat_durchgefuehrt": false
           },
           {
-            "i": 10,
+            "i": 9,
             "name": "M11 Sarah Collins",
             "kopf": "Mo 28.09.26 · 06:00-12:00 · 🛠 VT2609-B03 Karlsruhe",
             "chip": "✓ DURCHGEFÜHRT",
@@ -2103,7 +2560,7 @@
             "hat_durchgefuehrt": false
           },
           {
-            "i": 11,
+            "i": 10,
             "name": "M11 Sarah Collins",
             "kopf": "Mo 28.09.26 · 13:00-19:00 · 🛠 VT2609-B07 Kaiserslautern",
             "chip": "✓ DURCHGEFÜHRT",
@@ -2115,7 +2572,7 @@
             "hat_durchgefuehrt": false
           },
           {
-            "i": 12,
+            "i": 11,
             "name": "M12 Ioana Dumitru",
             "kopf": "Mo 28.09.26 · 06:00-18:02 · 🛠 VT2609-B04 Saarbrücken",
             "chip": "✓ DURCHGEFÜHRT",
@@ -2127,9 +2584,21 @@
             "hat_durchgefuehrt": false
           },
           {
-            "i": 13,
+            "i": 12,
             "name": "M13 Piotr Zieliński",
             "kopf": "Mo 28.09.26 · 06:00-18:10 · 🛠 VT2609-B04 Saarbrücken",
+            "chip": "✓ DURCHGEFÜHRT",
+            "klasse": "kf-item gruen",
+            "knoepfe": [
+              "✗ Nicht durchgeführt",
+              "↩ Feststellung zurücknehmen"
+            ],
+            "hat_durchgefuehrt": false
+          },
+          {
+            "i": 13,
+            "name": "M14 Stefan Huber",
+            "kopf": "Mo 28.09.26 · 06:00-19:00 · 🛠 VT2609-B06 Nürnberg",
             "chip": "✓ DURCHGEFÜHRT",
             "klasse": "kf-item gruen",
             "knoepfe": [
@@ -2320,6 +2789,18 @@
           },
           {
             "i": 29,
+            "name": "M03 Camille Perrin",
+            "kopf": "Do 01.10.26 · 22:00-06:00 · 🛠 VT2609-B01 Frankfurt",
+            "chip": "✓ DURCHGEFÜHRT",
+            "klasse": "kf-item gruen",
+            "knoepfe": [
+              "✗ Nicht durchgeführt",
+              "↩ Feststellung zurücknehmen"
+            ],
+            "hat_durchgefuehrt": false
+          },
+          {
+            "i": 30,
             "name": "M04 Oliver Grant",
             "kopf": "Do 01.10.26 · 13:00-19:00 · 🛠 VT2609-B01 Frankfurt",
             "chip": "✓ DURCHGEFÜHRT",
@@ -2331,7 +2812,7 @@
             "hat_durchgefuehrt": false
           },
           {
-            "i": 30,
+            "i": 31,
             "name": "M05 Lukas Brandt",
             "kopf": "Do 01.10.26 · 13:00-19:00 · 🛠 VT2609-B01 Frankfurt",
             "chip": "✓ DURCHGEFÜHRT",
@@ -2343,7 +2824,7 @@
             "hat_durchgefuehrt": false
           },
           {
-            "i": 31,
+            "i": 32,
             "name": "M06 Andrei Popescu",
             "kopf": "Do 01.10.26 · 13:00-19:00 · 🛠 VT2609-B02 Mannheim",
             "chip": "✓ DURCHGEFÜHRT",
@@ -2355,7 +2836,7 @@
             "hat_durchgefuehrt": false
           },
           {
-            "i": 32,
+            "i": 33,
             "name": "M07 Kamil Nowak",
             "kopf": "Do 01.10.26 · 13:00-19:00 · 🛠 VT2609-B06 Nürnberg",
             "chip": "✓ DURCHGEFÜHRT",
@@ -2367,7 +2848,7 @@
             "hat_durchgefuehrt": false
           },
           {
-            "i": 33,
+            "i": 34,
             "name": "M08 Léa Martin",
             "kopf": "Do 01.10.26 · 13:00-19:00 · 🛠 VT2609-B03 Karlsruhe",
             "chip": "✓ DURCHGEFÜHRT",
@@ -2379,7 +2860,7 @@
             "hat_durchgefuehrt": false
           },
           {
-            "i": 34,
+            "i": 35,
             "name": "M10 Tobias Reim",
             "kopf": "Do 01.10.26 · 13:00-19:00 · 🛠 VT2609-B02 Mannheim",
             "chip": "✓ DURCHGEFÜHRT",
@@ -2391,7 +2872,7 @@
             "hat_durchgefuehrt": false
           },
           {
-            "i": 35,
+            "i": 36,
             "name": "M11 Sarah Collins",
             "kopf": "Do 01.10.26 · 13:00-19:00 · 🛠 VT2609-B03 Karlsruhe",
             "chip": "✓ DURCHGEFÜHRT",
@@ -2403,7 +2884,7 @@
             "hat_durchgefuehrt": false
           },
           {
-            "i": 36,
+            "i": 37,
             "name": "M12 Ioana Dumitru",
             "kopf": "Do 01.10.26 · 13:00-19:00 · 🛠 VT2609-B04 Saarbrücken",
             "chip": "✓ DURCHGEFÜHRT",
@@ -2415,7 +2896,7 @@
             "hat_durchgefuehrt": false
           },
           {
-            "i": 37,
+            "i": 38,
             "name": "M13 Piotr Zieliński",
             "kopf": "Do 01.10.26 · 13:00-19:00 · 🛠 VT2609-B04 Saarbrücken",
             "chip": "✓ DURCHGEFÜHRT",
@@ -2427,9 +2908,453 @@
             "hat_durchgefuehrt": false
           },
           {
-            "i": 38,
+            "i": 39,
+            "name": "M14 Stefan Huber",
+            "kopf": "Do 01.10.26 · 22:00-06:00 · 🛠 VT2609-B06 Nürnberg",
+            "chip": "✓ DURCHGEFÜHRT",
+            "klasse": "kf-item gruen",
+            "knoepfe": [
+              "✗ Nicht durchgeführt",
+              "↩ Feststellung zurücknehmen"
+            ],
+            "hat_durchgefuehrt": false
+          },
+          {
+            "i": 40,
             "name": "M15 Burak Şahin",
             "kopf": "Do 01.10.26 · 13:00-19:00 · 🛠 VT2609-B06 Nürnberg",
+            "chip": "✓ DURCHGEFÜHRT",
+            "klasse": "kf-item gruen",
+            "knoepfe": [
+              "✗ Nicht durchgeführt",
+              "↩ Feststellung zurücknehmen"
+            ],
+            "hat_durchgefuehrt": false
+          },
+          {
+            "i": 41,
+            "name": "M02 Emre Kaya",
+            "kopf": "Fr 02.10.26 · 06:00-18:00 · 🛠 VT2609-B05 Darmstadt",
+            "chip": "✓ DURCHGEFÜHRT",
+            "klasse": "kf-item gruen",
+            "knoepfe": [
+              "✗ Nicht durchgeführt",
+              "↩ Feststellung zurücknehmen"
+            ],
+            "hat_durchgefuehrt": false
+          },
+          {
+            "i": 42,
+            "name": "M06 Andrei Popescu",
+            "kopf": "Fr 02.10.26 · 06:00-18:00 · 🛠 VT2609-B02 Mannheim",
+            "chip": "✓ DURCHGEFÜHRT",
+            "klasse": "kf-item gruen",
+            "knoepfe": [
+              "✗ Nicht durchgeführt",
+              "↩ Feststellung zurücknehmen"
+            ],
+            "hat_durchgefuehrt": false
+          },
+          {
+            "i": 43,
+            "name": "M09 Mehmet Yıldız",
+            "kopf": "Fr 02.10.26 · 13:00-19:00 · 🛠 VT2609-B02 Mannheim",
+            "chip": "✓ DURCHGEFÜHRT",
+            "klasse": "kf-item gruen",
+            "knoepfe": [
+              "✗ Nicht durchgeführt",
+              "↩ Feststellung zurücknehmen"
+            ],
+            "hat_durchgefuehrt": false
+          },
+          {
+            "i": 44,
+            "name": "M11 Sarah Collins",
+            "kopf": "Fr 02.10.26 · 08:00-11:58 · 🛠 VT2609-B07 Kaiserslautern",
+            "chip": "✓ DURCHGEFÜHRT",
+            "klasse": "kf-item gruen",
+            "knoepfe": [
+              "✗ Nicht durchgeführt",
+              "↩ Feststellung zurücknehmen"
+            ],
+            "hat_durchgefuehrt": false
+          },
+          {
+            "i": 45,
+            "name": "M12 Ioana Dumitru",
+            "kopf": "Fr 02.10.26 · 06:00-18:00 · 🛠 VT2609-B04 Saarbrücken",
+            "chip": "✓ DURCHGEFÜHRT",
+            "klasse": "kf-item gruen",
+            "knoepfe": [
+              "✗ Nicht durchgeführt",
+              "↩ Feststellung zurücknehmen"
+            ],
+            "hat_durchgefuehrt": false
+          },
+          {
+            "i": 46,
+            "name": "M15 Burak Şahin",
+            "kopf": "Fr 02.10.26 · 08:00-15:41 · 🛠 VT2609-B06 Nürnberg",
+            "chip": "✓ DURCHGEFÜHRT",
+            "klasse": "kf-item gruen",
+            "knoepfe": [
+              "✗ Nicht durchgeführt",
+              "↩ Feststellung zurücknehmen"
+            ],
+            "hat_durchgefuehrt": false
+          },
+          {
+            "i": 47,
+            "name": "M01 Jonas Weber",
+            "kopf": "Sa 03.10.26 · 06:00-18:00 · 🛠 VT2609-B05 Darmstadt",
+            "chip": "✓ DURCHGEFÜHRT",
+            "klasse": "kf-item gruen",
+            "knoepfe": [
+              "✗ Nicht durchgeführt",
+              "↩ Feststellung zurücknehmen"
+            ],
+            "hat_durchgefuehrt": false
+          },
+          {
+            "i": 48,
+            "name": "M02 Emre Kaya",
+            "kopf": "Sa 03.10.26 · 06:00-18:00 · 🛠 VT2609-B05 Darmstadt",
+            "chip": "✓ DURCHGEFÜHRT",
+            "klasse": "kf-item gruen",
+            "knoepfe": [
+              "✗ Nicht durchgeführt",
+              "↩ Feststellung zurücknehmen"
+            ],
+            "hat_durchgefuehrt": false
+          },
+          {
+            "i": 49,
+            "name": "M03 Camille Perrin",
+            "kopf": "Sa 03.10.26 · 06:00-18:00 · 🛠 VT2609-B01 Frankfurt",
+            "chip": "✓ DURCHGEFÜHRT",
+            "klasse": "kf-item gruen",
+            "knoepfe": [
+              "✗ Nicht durchgeführt",
+              "↩ Feststellung zurücknehmen"
+            ],
+            "hat_durchgefuehrt": false
+          },
+          {
+            "i": 50,
+            "name": "M04 Oliver Grant",
+            "kopf": "Sa 03.10.26 · 06:00-18:00 · 🛠 VT2609-B07 Kaiserslautern",
+            "chip": "✓ DURCHGEFÜHRT",
+            "klasse": "kf-item gruen",
+            "knoepfe": [
+              "✗ Nicht durchgeführt",
+              "↩ Feststellung zurücknehmen"
+            ],
+            "hat_durchgefuehrt": false
+          },
+          {
+            "i": 51,
+            "name": "M05 Lukas Brandt",
+            "kopf": "Sa 03.10.26 · 06:00-18:00 · 🛠 VT2609-B01 Frankfurt",
+            "chip": "✓ DURCHGEFÜHRT",
+            "klasse": "kf-item gruen",
+            "knoepfe": [
+              "✗ Nicht durchgeführt",
+              "↩ Feststellung zurücknehmen"
+            ],
+            "hat_durchgefuehrt": false
+          },
+          {
+            "i": 52,
+            "name": "M06 Andrei Popescu",
+            "kopf": "Sa 03.10.26 · 06:00-18:00 · 🛠 VT2609-B02 Mannheim",
+            "chip": "✓ DURCHGEFÜHRT",
+            "klasse": "kf-item gruen",
+            "knoepfe": [
+              "✗ Nicht durchgeführt",
+              "↩ Feststellung zurücknehmen"
+            ],
+            "hat_durchgefuehrt": false
+          },
+          {
+            "i": 53,
+            "name": "M07 Kamil Nowak",
+            "kopf": "Sa 03.10.26 · 06:00-18:00 · 🛠 VT2609-B06 Nürnberg",
+            "chip": "✓ DURCHGEFÜHRT",
+            "klasse": "kf-item gruen",
+            "knoepfe": [
+              "✗ Nicht durchgeführt",
+              "↩ Feststellung zurücknehmen"
+            ],
+            "hat_durchgefuehrt": false
+          },
+          {
+            "i": 54,
+            "name": "M08 Léa Martin",
+            "kopf": "Sa 03.10.26 · 06:00-18:00 · 🛠 VT2609-B03 Karlsruhe",
+            "chip": "✓ DURCHGEFÜHRT",
+            "klasse": "kf-item gruen",
+            "knoepfe": [
+              "✗ Nicht durchgeführt",
+              "↩ Feststellung zurücknehmen"
+            ],
+            "hat_durchgefuehrt": false
+          },
+          {
+            "i": 55,
+            "name": "M09 Mehmet Yıldız",
+            "kopf": "Sa 03.10.26 · 06:00-18:00 · 🛠 VT2609-B02 Mannheim",
+            "chip": "✓ DURCHGEFÜHRT",
+            "klasse": "kf-item gruen",
+            "knoepfe": [
+              "✗ Nicht durchgeführt",
+              "↩ Feststellung zurücknehmen"
+            ],
+            "hat_durchgefuehrt": false
+          },
+          {
+            "i": 56,
+            "name": "M10 Tobias Reim",
+            "kopf": "Sa 03.10.26 · 06:00-18:00 · 🛠 VT2609-B03 Karlsruhe",
+            "chip": "✓ DURCHGEFÜHRT",
+            "klasse": "kf-item gruen",
+            "knoepfe": [
+              "✗ Nicht durchgeführt",
+              "↩ Feststellung zurücknehmen"
+            ],
+            "hat_durchgefuehrt": false
+          },
+          {
+            "i": 57,
+            "name": "M11 Sarah Collins",
+            "kopf": "Sa 03.10.26 · 06:00-18:00 · 🛠 VT2609-B03 Karlsruhe",
+            "chip": "✓ DURCHGEFÜHRT",
+            "klasse": "kf-item gruen",
+            "knoepfe": [
+              "✗ Nicht durchgeführt",
+              "↩ Feststellung zurücknehmen"
+            ],
+            "hat_durchgefuehrt": false
+          },
+          {
+            "i": 58,
+            "name": "M12 Ioana Dumitru",
+            "kopf": "Sa 03.10.26 · 06:00-18:00 · 🛠 VT2609-B04 Saarbrücken",
+            "chip": "✓ DURCHGEFÜHRT",
+            "klasse": "kf-item gruen",
+            "knoepfe": [
+              "✗ Nicht durchgeführt",
+              "↩ Feststellung zurücknehmen"
+            ],
+            "hat_durchgefuehrt": false
+          },
+          {
+            "i": 59,
+            "name": "M13 Piotr Zieliński",
+            "kopf": "Sa 03.10.26 · 06:00-18:00 · 🛠 VT2609-B04 Saarbrücken",
+            "chip": "✓ DURCHGEFÜHRT",
+            "klasse": "kf-item gruen",
+            "knoepfe": [
+              "✗ Nicht durchgeführt",
+              "↩ Feststellung zurücknehmen"
+            ],
+            "hat_durchgefuehrt": false
+          },
+          {
+            "i": 60,
+            "name": "M14 Stefan Huber",
+            "kopf": "Sa 03.10.26 · 06:00-18:00 · 🛠 VT2609-B06 Nürnberg",
+            "chip": "✓ DURCHGEFÜHRT",
+            "klasse": "kf-item gruen",
+            "knoepfe": [
+              "✗ Nicht durchgeführt",
+              "↩ Feststellung zurücknehmen"
+            ],
+            "hat_durchgefuehrt": false
+          },
+          {
+            "i": 61,
+            "name": "M15 Burak Şahin",
+            "kopf": "Sa 03.10.26 · 06:00-18:00 · 🛠 VT2609-B06 Nürnberg",
+            "chip": "✓ DURCHGEFÜHRT",
+            "klasse": "kf-item gruen",
+            "knoepfe": [
+              "✗ Nicht durchgeführt",
+              "↩ Feststellung zurücknehmen"
+            ],
+            "hat_durchgefuehrt": false
+          },
+          {
+            "i": 62,
+            "name": "M01 Jonas Weber",
+            "kopf": "So 04.10.26 · 06:00-18:00 · 🛠 VT2609-B05 Darmstadt",
+            "chip": "✓ DURCHGEFÜHRT",
+            "klasse": "kf-item gruen",
+            "knoepfe": [
+              "✗ Nicht durchgeführt",
+              "↩ Feststellung zurücknehmen"
+            ],
+            "hat_durchgefuehrt": false
+          },
+          {
+            "i": 63,
+            "name": "M02 Emre Kaya",
+            "kopf": "So 04.10.26 · 06:00-18:00 · 🛠 VT2609-B05 Darmstadt",
+            "chip": "✓ DURCHGEFÜHRT",
+            "klasse": "kf-item gruen",
+            "knoepfe": [
+              "✗ Nicht durchgeführt",
+              "↩ Feststellung zurücknehmen"
+            ],
+            "hat_durchgefuehrt": false
+          },
+          {
+            "i": 64,
+            "name": "M03 Camille Perrin",
+            "kopf": "So 04.10.26 · 06:00-18:00 · 🛠 VT2609-B01 Frankfurt",
+            "chip": "✓ DURCHGEFÜHRT",
+            "klasse": "kf-item gruen",
+            "knoepfe": [
+              "✗ Nicht durchgeführt",
+              "↩ Feststellung zurücknehmen"
+            ],
+            "hat_durchgefuehrt": false
+          },
+          {
+            "i": 65,
+            "name": "M04 Oliver Grant",
+            "kopf": "So 04.10.26 · 08:00-12:00 · 🛠 VT2609-B07 Kaiserslautern",
+            "chip": "✓ DURCHGEFÜHRT",
+            "klasse": "kf-item gruen",
+            "knoepfe": [
+              "✗ Nicht durchgeführt",
+              "↩ Feststellung zurücknehmen"
+            ],
+            "hat_durchgefuehrt": false
+          },
+          {
+            "i": 66,
+            "name": "M05 Lukas Brandt",
+            "kopf": "So 04.10.26 · 06:00-18:00 · 🛠 VT2609-B07 Kaiserslautern",
+            "chip": "✓ DURCHGEFÜHRT",
+            "klasse": "kf-item gruen",
+            "knoepfe": [
+              "✗ Nicht durchgeführt",
+              "↩ Feststellung zurücknehmen"
+            ],
+            "hat_durchgefuehrt": false
+          },
+          {
+            "i": 67,
+            "name": "M06 Andrei Popescu",
+            "kopf": "So 04.10.26 · 06:00-18:00 · 🛠 VT2609-B02 Mannheim",
+            "chip": "✓ DURCHGEFÜHRT",
+            "klasse": "kf-item gruen",
+            "knoepfe": [
+              "✗ Nicht durchgeführt",
+              "↩ Feststellung zurücknehmen"
+            ],
+            "hat_durchgefuehrt": false
+          },
+          {
+            "i": 68,
+            "name": "M07 Kamil Nowak",
+            "kopf": "So 04.10.26 · 06:00-18:00 · 🛠 VT2609-B06 Nürnberg",
+            "chip": "✓ DURCHGEFÜHRT",
+            "klasse": "kf-item gruen",
+            "knoepfe": [
+              "✗ Nicht durchgeführt",
+              "↩ Feststellung zurücknehmen"
+            ],
+            "hat_durchgefuehrt": false
+          },
+          {
+            "i": 69,
+            "name": "M08 Léa Martin",
+            "kopf": "So 04.10.26 · 06:00-18:00 · 🛠 VT2609-B03 Karlsruhe",
+            "chip": "✓ DURCHGEFÜHRT",
+            "klasse": "kf-item gruen",
+            "knoepfe": [
+              "✗ Nicht durchgeführt",
+              "↩ Feststellung zurücknehmen"
+            ],
+            "hat_durchgefuehrt": false
+          },
+          {
+            "i": 70,
+            "name": "M09 Mehmet Yıldız",
+            "kopf": "So 04.10.26 · 06:00-18:00 · 🛠 VT2609-B02 Mannheim",
+            "chip": "✓ DURCHGEFÜHRT",
+            "klasse": "kf-item gruen",
+            "knoepfe": [
+              "✗ Nicht durchgeführt",
+              "↩ Feststellung zurücknehmen"
+            ],
+            "hat_durchgefuehrt": false
+          },
+          {
+            "i": 71,
+            "name": "M10 Tobias Reim",
+            "kopf": "So 04.10.26 · 06:00-18:00 · 🛠 VT2609-B02 Mannheim",
+            "chip": "✓ DURCHGEFÜHRT",
+            "klasse": "kf-item gruen",
+            "knoepfe": [
+              "✗ Nicht durchgeführt",
+              "↩ Feststellung zurücknehmen"
+            ],
+            "hat_durchgefuehrt": false
+          },
+          {
+            "i": 72,
+            "name": "M11 Sarah Collins",
+            "kopf": "So 04.10.26 · 06:00-18:00 · 🛠 VT2609-B03 Karlsruhe",
+            "chip": "✓ DURCHGEFÜHRT",
+            "klasse": "kf-item gruen",
+            "knoepfe": [
+              "✗ Nicht durchgeführt",
+              "↩ Feststellung zurücknehmen"
+            ],
+            "hat_durchgefuehrt": false
+          },
+          {
+            "i": 73,
+            "name": "M12 Ioana Dumitru",
+            "kopf": "So 04.10.26 · 06:00-18:00 · 🛠 VT2609-B04 Saarbrücken",
+            "chip": "✓ DURCHGEFÜHRT",
+            "klasse": "kf-item gruen",
+            "knoepfe": [
+              "✗ Nicht durchgeführt",
+              "↩ Feststellung zurücknehmen"
+            ],
+            "hat_durchgefuehrt": false
+          },
+          {
+            "i": 74,
+            "name": "M13 Piotr Zieliński",
+            "kopf": "So 04.10.26 · 06:00-18:00 · 🛠 VT2609-B04 Saarbrücken",
+            "chip": "✓ DURCHGEFÜHRT",
+            "klasse": "kf-item gruen",
+            "knoepfe": [
+              "✗ Nicht durchgeführt",
+              "↩ Feststellung zurücknehmen"
+            ],
+            "hat_durchgefuehrt": false
+          },
+          {
+            "i": 75,
+            "name": "M14 Stefan Huber",
+            "kopf": "So 04.10.26 · 06:00-18:00 · 🛠 VT2609-B06 Nürnberg",
+            "chip": "✓ DURCHGEFÜHRT",
+            "klasse": "kf-item gruen",
+            "knoepfe": [
+              "✗ Nicht durchgeführt",
+              "↩ Feststellung zurücknehmen"
+            ],
+            "hat_durchgefuehrt": false
+          },
+          {
+            "i": 76,
+            "name": "M15 Burak Şahin",
+            "kopf": "So 04.10.26 · 06:00-18:00 · 🛠 VT2609-B06 Nürnberg",
             "chip": "✓ DURCHGEFÜHRT",
             "klasse": "kf-item gruen",
             "knoepfe": [
@@ -2455,7 +3380,7 @@
                   "bis": "18:00"
                 },
                 "differenz": "±0:00",
-                "status": "VORORT"
+                "status": "FEIERABEND"
               },
               {
                 "ri": 1,
@@ -2684,10 +3609,10 @@
                 "soll": "06:00–19:00",
                 "ist_felder": 2,
                 "ist": {
-                  "von": "",
-                  "bis": ""
+                  "von": "06:00",
+                  "bis": "19:00"
                 },
-                "differenz": "—",
+                "differenz": "±0:00",
                 "status": "FEIERABEND"
               }
             ]
@@ -2707,7 +3632,7 @@
                   "bis": "19:00"
                 },
                 "differenz": "±0:00",
-                "status": "VORORT"
+                "status": "FEIERABEND"
               }
             ]
           },
@@ -2726,7 +3651,7 @@
                   "bis": "17:55"
                 },
                 "differenz": "±0:00",
-                "status": "UNTERWEGS"
+                "status": "FEIERABEND"
               }
             ]
           },
@@ -2745,7 +3670,7 @@
                   "bis": "18:00"
                 },
                 "differenz": "±0:00",
-                "status": "VORORT"
+                "status": "FEIERABEND"
               }
             ]
           },
@@ -2764,7 +3689,7 @@
                   "bis": "18:00"
                 },
                 "differenz": "±0:00",
-                "status": "VORORT"
+                "status": "FEIERABEND"
               }
             ]
           },
@@ -2783,7 +3708,7 @@
                   "bis": "06:00"
                 },
                 "differenz": "±0:00",
-                "status": "UNTERWEGS"
+                "status": "FEIERABEND"
               }
             ]
           },
@@ -2821,7 +3746,7 @@
                   "bis": "19:00"
                 },
                 "differenz": "±0:00",
-                "status": "VORORT"
+                "status": "FEIERABEND"
               }
             ]
           },
@@ -2840,7 +3765,7 @@
                   "bis": "18:00"
                 },
                 "differenz": "±0:00",
-                "status": "VORORT"
+                "status": "FEIERABEND"
               }
             ]
           },
@@ -2902,7 +3827,7 @@
                   "bis": "18:00"
                 },
                 "differenz": "±0:00",
-                "status": "VORORT"
+                "status": "FEIERABEND"
               }
             ]
           },
@@ -2940,7 +3865,7 @@
                   "bis": ""
                 },
                 "differenz": "—",
-                "status": "FEIERABEND"
+                "status": "VORORT"
               },
               {
                 "ri": 1,
@@ -3021,7 +3946,7 @@
                   "bis": "19:00"
                 },
                 "differenz": "±0:00",
-                "status": "FEIERABEND"
+                "status": "VORORT"
               },
               {
                 "ri": 1,
@@ -3729,21 +4654,21 @@
             ]
           }
         ],
-        "geste:2026-10-01|mitarbeiter|5": {
+        "geste:2026-10-04|mitarbeiter|4": {
           "statut": "PASS",
           "lu": {
             "zeile": {
               "name": "M06 Andrei Popescu",
-              "kopf": "Do 01.10.26 · 13:00-19:00 · 🛠 VT2609-B02 Mannheim",
+              "kopf": "Di 29.09.26 · 06:00-18:00 · 🛠 VT2609-B02 Mannheim",
               "chip": "✓ DURCHGEFÜHRT",
               "klasse": "kf-item gruen"
             },
             "praesenz": {
               "baustelle": "VT2609-B02 Mannheim",
-              "soll": "13:00–19:00",
+              "soll": "06:00–18:00",
               "ist": {
-                "von": "13:00",
-                "bis": "19:00"
+                "von": "06:00",
+                "bis": "18:00"
               },
               "differenz": "±0:00",
               "status": "FEIERABEND"
@@ -3752,7 +4677,7 @@
           "grund": ""
         },
         "rz_verlauf_am_schirm": null,
-        "rz_seitentext": "🔒 Abgeschlossener Monat: September 2026. Eine Änderung daran ist eine Korrektur: Grund ist Pflicht, sie wird im Verlauf als späte Korrektur bzw. Nachtrag geführt — und „Alle als durchgeführt“ lässt diese Schichten aus. ✔ ABSCHLUSS — 92.86 % vollständig 2 NICHT ABSCHLIESSBAR 26 VOLLSTÄNDIG Was am häufigsten fehlt — wenn derselbe Punkt immer wiederkehrt, ist es kein Vergessen, sondern eine Lücke im Ablauf. 2× Ist-Zeiten fehlen — die Schicht zählt sonst 0 Stunden ≠ WAS ANDERS WAR (0) ✓ 28 Schicht(en) genau wie geplant ✓ Alles lief wie geplant — nichts nachzutragen. ❓ KLÄRUNGEN DES LN-MANAGEMENTS (4) 🚧 VT2609-B05 Darmstadt · LN-Management · 28.09., 08:00 ❓ Sonde VT2609 (mise au point) — VT2609"
+        "rz_seitentext": "✔ ABSCHLUSS — 69.23 % vollständig 16 NICHT ABSCHLIESSBAR 36 VOLLSTÄNDIG Was am häufigsten fehlt — wenn derselbe Punkt immer wiederkehrt, ist es kein Vergessen, sondern eine Lücke im Ablauf. 16× Ist-Zeiten fehlen — die Schicht zählt sonst 0 Stunden ≠ WAS ANDERS WAR (0) ✓ 52 Schicht(en) genau wie geplant ✓ Alles lief wie geplant — nichts nachzutragen. ❓ KLÄRUNGEN DES LN-MANAGEMENTS (2) 🚧 VT2609-B01 Frankfurt · LN-Management · 07.10., 08:00 ❓ Sonde VT2609 (mise au point) — VT2609-B01 Frankfurt 07.10.26 : présence de M01 Jonas Weber confirmée ? 💬 Antworten 🚧 VT2609-B01 Frankfurt · LN-Management · 07.10., 08:00 ❓ Sonde VT2609 (mise au point) — VT2609-B01 Frankfurt 07.10.26 : présence de M01 Jo"
       },
       "console_erreurs": [],
       "ladungen": 4
@@ -3767,7 +4692,7 @@
     "lebt": true,
     "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
     "zustand": "angemeldet",
-    "sekunden": 0.1,
+    "sekunden": 0,
     "gesehen": {
       "seitenleiste": true,
       "maApp": false,
@@ -3776,7 +4701,7 @@
       "neuesPasswort": false,
       "keinZugang": false,
       "keinNetz": false,
-      "titel": "? · Guten Morgen 👋 · JOSAN"
+      "titel": "? · Guten Morgen 👋 · ✕"
     },
     "profilwahlDurchschritten": false,
     "lesefehler": null,
@@ -3788,7 +4713,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-11T20:18:18.000Z",
+    "echeance": "2026-09-13T16:15:05.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"

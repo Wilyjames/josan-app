@@ -150,6 +150,8 @@ export function gestenLesen(dir) {
       nachId.set(o.id, {
         id: o.id, tag: o.tag, zeit: o.zeit || "", profil: o.profil_geste || o.profil, statut: o.statut,
         text: String(o.text || ""),
+        // Les ancres que la recette a NOMMÉES en rendant son verdict.
+        be: Array.isArray(o.be) ? o.be.filter(Boolean).map(String) : [],
         lu: o.lu || null,
         suchtext: norm([o.text, o.familie, o.rezept, JSON.stringify(o.ref || {}), JSON.stringify(o.params || {})].join(" ")),
       });
@@ -205,10 +207,40 @@ export function schluesselWorte(fiche) {
     });
 }
 
+/** Les gestes qui ont NOMMÉ cette fonction en rendant leur verdict.
+ *
+ *  LE CANAL D'IDENTITÉ (14.09.2026). Jusqu'ici une ligne se colorait par un
+ *  rapprochement de MOTS entre le titre de la fiche et le texte du geste. Ce
+ *  rapprochement rate deux fois, et les deux ratés se lisaient « nicht
+ *  gespielt », c'est-à-dire comme une absence :
+ *
+ *  · « Leitstand › Anfragen › ✕ Ablehnen » porte quatre gestes PASS de la
+ *    recette `rz-ks-ablehnen`, et se lisait grise : aucun mot de son titre
+ *    n'est assez rare parmi les 469 pour servir de clef.
+ *  · Douze titres du document n'ont AUCUN mot rare (« ADAC › ✎ Bearbeiten »,
+ *    « Vorschläge › ✓ Bestätigen », « Unterkünfte › 🗑 Löschen »…). Ceux-là
+ *    seraient restés gris même joués cent fois : le mot ne pouvait pas les
+ *    atteindre.
+ *
+ *  Une recette sait ce qu'elle vient de jouer. Qu'elle le dise : le sixième
+ *  argument de `gesteErgebnis` porte les ancres, le joueur les inscrit au
+ *  registre, et la couverture se fait par identité. Le mot reste, derrière,
+ *  pour les 796 gestes de la campagne écrits avant ce canal. */
+const GESTEN_NACH_ANKER = new Map();
+for (const g of GESTEN)
+  for (const a of g.be || []) {
+    if (!GESTEN_NACH_ANKER.has(a)) GESTEN_NACH_ANKER.set(a, []);
+    GESTEN_NACH_ANKER.get(a).push(g);
+  }
+
 function zeileVon(fiche) {
   const pool = GESTEN_PRO_PROFIL[fiche.profil] || [];
   const kw = schluesselWorte(fiche);
-  const treffer = pool.filter((g) => kw.some((w) => g.suchtext.includes(w)));
+  // L'identité d'abord, le mot ensuite : une ancre nommée par la recette ne
+  // se discute pas, un mot partagé n'est qu'un indice.
+  const nachAnker = GESTEN_NACH_ANKER.get(fiche.anker) || [];
+  const treffer = nachAnker.length ? nachAnker : pool.filter((g) => kw.some((w) => g.suchtext.includes(w)));
+  const kanal = nachAnker.length ? "anker" : (treffer.length ? "wort" : "");
   const bestanden = treffer.filter((g) => g.statut === "PASS");
   const result = bestanden.length ? "PASS" : (treffer.length ? "FAIL" : "nicht gespielt");
   const zeuge = bestanden[0] || treffer[0] || null;
@@ -234,6 +266,11 @@ function zeileVon(fiche) {
     result,
     // Ce qui permet de relire le rapprochement au lieu de le croire.
     anker: fiche.anker,
+    // Par quel canal cette ligne tient sa couleur : « anker » quand la recette
+    // a nommé la fonction qu'elle jouait, « wort » quand un mot du titre s'est
+    // retrouvé dans le texte d'un geste, vide quand rien ne l'a touchée. Un
+    // lecteur doit pouvoir distinguer une preuve d'un indice.
+    kanal,
     schluessel: kw,
     gesten: treffer.length,
   };
@@ -247,6 +284,12 @@ const SUMME = {
   nichtGespielt: ZEILEN.filter((z) => z.result === "nicht gespielt").length,
   gesten: GESTEN.length,
   seiten: KARTE ? KARTE.seiten : null,
+  // Combien de lignes tiennent leur couleur d'une ancre nommée par la recette,
+  // et combien la tiennent encore d'un mot partagé. La seconde colonne a
+  // vocation à tomber à zéro : elle mesure ce qui reste d'indice dans un
+  // registre qui doit ne porter que des preuves.
+  durchAnker: ZEILEN.filter((z) => z.kanal === "anker").length,
+  durchWort: ZEILEN.filter((z) => z.kanal === "wort").length,
 };
 SUMME.quote = SUMME.funktionen ? Math.round((SUMME.pass / SUMME.funktionen) * 1000) / 10 : 0;
 SUMME.beruehrt = SUMME.funktionen ? Math.round(((SUMME.pass + SUMME.fail) / SUMME.funktionen) * 1000) / 10 : 0;
@@ -308,6 +351,28 @@ describe("SEITEN-ABDECKUNG · ce que Result vaut", () => {
       if (z.result === "nicht gespielt") { expect(z.gesten).toBe(0); expect(z.szenario).toBe(""); }
       else expect(z.gesten, `${z.anker} se dit couverte sans un geste`).toBeGreaterThan(0);
     }
+  });
+
+  it("GARDE — une ancre nommée par une recette existe dans le document", () => {
+    // Une recette qui nommerait une ancre inconnue (faute de frappe, ancre
+    // renommée dans le document) peindrait un vert qui ne se rattache à
+    // AUCUNE ligne de l'écran : le geste serait joué, la case resterait
+    // grise, et rien ne le dirait. On le dit ici.
+    const bekannt = new Set(FICHEN.map((f) => f.anker));
+    const erfunden = [...GESTEN_NACH_ANKER.keys()].filter((a) => !bekannt.has(a));
+    expect(erfunden, `ancres nommées par une recette et absentes du document : ${erfunden.slice(0, 8).join(", ")}`).toEqual([]);
+  });
+
+  it("SAIN — une ancre posée sur un geste se rapporte au PROFIL de la fonction", () => {
+    // Le document range ses 469 fiches par profil. Une recette jouée sous
+    // « lohn » qui nommerait une fonction du « fuhrpark » dirait qu'un rôle
+    // a exercé le droit d'un autre : c'est soit une erreur d'ancre, soit un
+    // défaut de droits — jamais une couverture.
+    const falsch = [];
+    for (const f of FICHEN)
+      for (const g of GESTEN_NACH_ANKER.get(f.anker) || [])
+        if (g.profil !== f.profil) falsch.push(`${f.anker} joué sous ${g.profil} (fiche : ${f.profil}) · ${g.id}`);
+    expect(falsch, falsch.slice(0, 6).join(" | ")).toEqual([]);
   });
 
   it("le taux est rendu tel qu'il est, jamais arrondi vers le haut", () => {

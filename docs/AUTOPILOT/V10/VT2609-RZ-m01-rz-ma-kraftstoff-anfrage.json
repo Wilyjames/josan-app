@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-11T18:38:41.309Z",
+  "joue_le": "2026-09-13T15:14:29.883Z",
   "rapport": "VT2609-RZ-m01-rz-ma-kraftstoff-anfrage.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m01 --filtre rz-ma-kraftstoff-anfrage",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -22,9 +22,15 @@
       ],
       "mesures": {
         "build_beim_start": {
-          "serviert": "C8sNuizA",
-          "seite": "C8sNuizA",
+          "serviert": "AmdIjOH3",
+          "seite": "AmdIjOH3",
           "nachgeladen": 0
+        },
+        "sprache": {
+          "gesetzt": false,
+          "vorher": "de",
+          "nachher": "de",
+          "grund": "déjà dans cette langue"
         },
         "geste:2026-10-01|einsatzleiter|15:etape1_liste": {
           "kfs_schicht_da": true
@@ -32,6 +38,10 @@
         "geste:2026-10-01|einsatzleiter|15:schicht_etat": {
           "trouve": true,
           "duJour": true,
+          "idx": 6,
+          "wie": "la Schicht du jour du geste",
+          "datum_gewaehlt": "2026-10-01",
+          "tag_des_gestes": "2026-10-01",
           "bestaetigt": true,
           "texte": "01.10.26 DONNERSTAG VT2609-B05 Darmstadt 13:00-19:00 · 150 SA"
         },
@@ -47,7 +57,7 @@
           "sperre": null,
           "choisi": "DA-VT 2605 · Transporter Darmstadt 9,8 l/100 km · ⭐ Dir zugeordnet ✓"
         },
-        "geste:2026-10-01|einsatzleiter|15:recap": "Wieder online 2 Änderungen warten — nichts geht verloren, sie werden automatisch gesendet. 2 warten auf dein OK (die Sitzung war abgelaufen, als du sie eingegeben hast) Prüfen & senden M01 Jonas Weber Josan-Bahnbetrieb 🇩🇪 DE 🇫🇷 FR 🇬🇧 EN 🇹🇷 TR 🇵🇱 PL 🇷🇴 RO 🔎 🌙 29 MJ Plan Stunden Chat 2 Material 1 Anträge Profil ‹ Zurück zu den Anträgen ⛽ Meine Anfragen + Neue Anfrage ✓ SCHICHT ✓ START ✓ UMWEGE ✓ FAHRZEUG 5 SENDEN Alles prüfen & senden 🛠 SCHICHT VT2609-B05 Darmstadt · Donnerstag 01.10.26 · 13:00-19:00 ● Bahnhofstraße 1, 64293 Darmstadt ◉ Bahnhofstraße 1, 64293 Darmstadt ↩ … und zur",
+        "geste:2026-10-01|einsatzleiter|15:recap": "Wieder online 1 Änderung wartet — nichts geht verloren, sie werden automatisch gesendet. 1 wartet auf dein OK (die Sitzung war abgelaufen, als du sie eingegeben hast) Prüfen & senden M01 Jonas Weber Josan-Bahnbetrieb 🇩🇪 DE 🇫🇷 FR 🇬🇧 EN 🇹🇷 TR 🇵🇱 PL 🇷🇴 RO 🔎 🌙 100 % Wie im Haus Standard System Gut lesbar Serif Schmal Feste Breite Technisch Geometrisch Elegant Klassisch Buchschrift Zeitung Englische Antiqua Kräftig Weich Ruhig Kompakt Freundlich Schreibmaschine Konsole Plakat Graviert Handschrift Notizzettel 31 MJ Plan Stunden Chat 2 Material 1 Anträge Profil ‹ Zurück zu den Anträgen ",
         "geste:2026-10-01|einsatzleiter|15:meine_anfragen_da": {
           "carte_du_chantier": true
         },
@@ -88,7 +98,7 @@
     "lebt": true,
     "grund": "la coquille du Mitarbeiter est rendue (.maapp / nav.tabbar) : l'app ne se rend pas sans session",
     "zustand": "angemeldet_ma",
-    "sekunden": 1,
+    "sekunden": 0.1,
     "gesehen": {
       "seitenleiste": false,
       "maApp": true,
@@ -97,7 +107,7 @@
       "neuesPasswort": false,
       "keinZugang": false,
       "keinNetz": false,
-      "titel": "Wieder online · 2 Änderungen warten — nichts geht verloren, sie werden automatisch gesendet. · 2 warten auf dein OK (die Sitzung war abgelaufen, als du sie eing"
+      "titel": "Wieder online · 1 Änderung wartet — nichts geht verloren, sie werden automatisch gesendet. · 1 wartet auf dein OK (die Sitzung war abgelaufen, als du sie eingeg"
     },
     "profilwahlDurchschritten": false,
     "lesefehler": null,
@@ -109,7 +119,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-11T19:38:43.000Z",
+    "echeance": "2026-09-13T15:54:14.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"

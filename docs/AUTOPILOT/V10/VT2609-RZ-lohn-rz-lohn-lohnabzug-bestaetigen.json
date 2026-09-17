@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-11T20:14:03.294Z",
+  "joue_le": "2026-09-12T20:07:45.606Z",
   "rapport": "VT2609-RZ-lohn-rz-lohn-lohnabzug-bestaetigen.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-lohn --filtre rz-lohn-lohnabzug-bestaetigen",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -25,34 +25,40 @@
         },
         {
           "ok": true,
-          "phrase": "2026-09-28|kraftstoff|2 · Lohnabzug proposé pour M09 : 100 € ; le Lohn confirme : PASS"
+          "phrase": "2026-09-27|kraftstoff|0 · Lohnabzug proposé pour M03 : 50 € ; le Lohn confirme : PASS"
         }
       ],
       "mesures": {
         "build_beim_start": {
-          "serviert": "C8sNuizA",
-          "seite": "C8sNuizA",
+          "serviert": "CWr087Vg",
+          "seite": "CWr087Vg",
           "nachgeladen": 0
+        },
+        "sprache": {
+          "gesetzt": false,
+          "vorher": "de",
+          "nachher": "de",
+          "grund": "déjà dans cette langue"
         },
         "navi_wahl_verwaltung_lohn_automatisch_": {
           "wo": "gruppe",
           "imGruppe": 4,
           "imMenu": 20
         },
-        "avant_2026-09-28|kraftstoff|2": [
+        "avant_2026-09-27|kraftstoff|0": [
           {
-            "nom": "M09 Mehmet Yıldız",
-            "betrag": "100,00 €",
+            "nom": "M03 Camille Perrin",
+            "betrag": "50,00 €",
             "chip": "✓ ABGEZOGEN",
             "aBoutonBestaetigen": false
           }
         ],
-        "geste:2026-09-28|kraftstoff|2": {
+        "geste:2026-09-27|kraftstoff|0": {
           "statut": "PASS",
           "lu": {
             "ligne": {
-              "nom": "M09 Mehmet Yıldız",
-              "betrag": "100,00 €",
+              "nom": "M03 Camille Perrin",
+              "betrag": "50,00 €",
               "chip": "✓ ABGEZOGEN",
               "aBoutonBestaetigen": false
             },
@@ -74,7 +80,7 @@
     "lebt": true,
     "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
     "zustand": "angemeldet",
-    "sekunden": 0,
+    "sekunden": 1.1,
     "gesehen": {
       "seitenleiste": true,
       "maApp": false,
@@ -83,7 +89,7 @@
       "neuesPasswort": false,
       "keinZugang": false,
       "keinNetz": false,
-      "titel": "? · Guten Morgen 👋 · JOSAN"
+      "titel": "? · Guten Morgen 👋 · ✕"
     },
     "profilwahlDurchschritten": false,
     "lesefehler": null,
@@ -95,7 +101,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-11T20:36:17.000Z",
+    "echeance": "2026-09-12T20:17:39.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"

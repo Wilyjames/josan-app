@@ -1,0 +1,107 @@
+{
+  "joue_le": "2026-09-13T13:36:41.100Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-rentabilitaet-lesen",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-10-07T09:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-rentabilitaet-lesen",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "Administrator actif"
+        },
+        {
+          "ok": true,
+          "phrase": "ecran Statistik atteint"
+        },
+        {
+          "ok": true,
+          "phrase": "la ligne « Summe » de la rentabilite est a l'ecran"
+        },
+        {
+          "ok": true,
+          "phrase": "Lohn lu : 90510,00 € · Erlös : 189300,00 € · Kosten : 133560,00 €"
+        }
+      ],
+      "mesures": {
+        "navi_wahl_steuerung_monat_statistik": {
+          "wo": "gruppe",
+          "imGruppe": 3,
+          "imMenu": 62
+        },
+        "summe_row": [
+          {
+            "lbl": "Summe",
+            "texte": "Summe"
+          },
+          {
+            "lbl": null,
+            "texte": ""
+          },
+          {
+            "lbl": "Erlös",
+            "texte": "189300,00 €"
+          },
+          {
+            "lbl": "Lohn",
+            "texte": "90510,00 €"
+          },
+          {
+            "lbl": "Kraftstoff",
+            "texte": "8200,00 €"
+          },
+          {
+            "lbl": "Material",
+            "texte": "6220,00 €"
+          },
+          {
+            "lbl": "Sonstige",
+            "texte": "26330,00 €"
+          },
+          {
+            "lbl": "Pauschal-Umlage",
+            "texte": "2300,00 €"
+          },
+          {
+            "lbl": "Kosten",
+            "texte": "133560,00 €"
+          },
+          {
+            "lbl": "Gewinn",
+            "texte": "55740,00 €"
+          },
+          {
+            "lbl": "Marge",
+            "texte": "29,4 %"
+          },
+          {
+            "lbl": null,
+            "texte": ""
+          }
+        ],
+        "onglets": [],
+        "par_colonne": {
+          "Summe": "Summe",
+          "Erlös": "189300,00 €",
+          "Lohn": "90510,00 €",
+          "Kraftstoff": "8200,00 €",
+          "Material": "6220,00 €",
+          "Sonstige": "26330,00 €",
+          "Pauschal-Umlage": "2300,00 €",
+          "Kosten": "133560,00 €",
+          "Gewinn": "55740,00 €",
+          "Marge": "29,4 %"
+        }
+      },
+      "console_erreurs": []
+    }
+  ]
+}

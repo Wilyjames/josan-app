@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-11T13:21:35.234Z",
+  "joue_le": "2026-09-12T18:37:38.833Z",
   "rapport": "VT2609-RZ-m15-rz-ma-kraftstoff-anfrage.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m15 --filtre rz-ma-kraftstoff-anfrage",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -21,6 +21,17 @@
         }
       ],
       "mesures": {
+        "build_beim_start": {
+          "serviert": "CWr087Vg",
+          "seite": "CWr087Vg",
+          "nachgeladen": 0
+        },
+        "sprache": {
+          "gesetzt": false,
+          "vorher": "de",
+          "nachher": "de",
+          "grund": "déjà dans cette langue"
+        },
         "geste:2026-10-02|einsatzleiter|8:etape1_liste": {
           "kfs_schicht_da": true
         },
@@ -43,7 +54,7 @@
           "choisi": "AB-VT 2608 · Pritsche Aschaffenburg 8 l/100 km ✓"
         },
         "geste:2026-10-02|einsatzleiter|8:fahrzeug_repli": "AB-VT 2608 · Pritsche Aschaffenburg 8 l/100 km",
-        "geste:2026-10-02|einsatzleiter|8:recap": "M15 Burak Şahin Josan-Bahnbetrieb 🇩🇪 DE 🇫🇷 FR 🇬🇧 EN 🇹🇷 TR 🇵🇱 PL 🇷🇴 RO 🔎 🌙 6 MB Planı Saatler Sohbet Malzeme 1 Talepler Profil ‹ Taleplere geri dön ⛽ Taleplerim + Yeni talep ✓ VARDİYA ✓ BAŞLAT ✓ SAPMALAR ✓ ARAÇ 5 GÖNDER Hepsini kontrol et & gönder 🛠 VARDİYA VT2609-B06 Nürnberg · Cuma 02.10.26 · 08:00-15:41 ● Bahnhofstraße 1, 90443 Nürnberg ◉ Bahnhofstraße 1, 90443 Nürnberg ↩ … ve geri 🚗 ARAÇ Araba · AB-VT 2608 · 8 l/100 km 📏KM ≈ 0 km TAHMİNİ TUTAR 0,00 € 💡 Öneri — sevkiyat tarafından kontrol edilecek 📎 Belge ekle (isteğe bağlı) ⛽ Talebi gönder ‹ Geri ⚠ STAGING · TEST",
+        "geste:2026-10-02|einsatzleiter|8:recap": "M15 Burak Şahin Josan-Bahnbetrieb 🇩🇪 DE 🇫🇷 FR 🇬🇧 EN 🇹🇷 TR 🇵🇱 PL 🇷🇴 RO 🔎 🌙 14 MB Planı Saatler Sohbet 2 Malzeme 1 Talepler Profil ‹ Taleplere geri dön ⛽ Taleplerim + Yeni talep ✓ VARDİYA ✓ BAŞLAT ✓ SAPMALAR ✓ ARAÇ 5 GÖNDER Hepsini kontrol et & gönder 🛠 VARDİYA VT2609-B06 Nürnberg · Cuma 02.10.26 · 08:00-15:41 ● Bahnhofstraße 1, 90443 Nürnberg ◉ Bahnhofstraße 1, 90443 Nürnberg ↩ … ve geri 🚗 ARAÇ Araba · AB-VT 2608 · 8 l/100 km 📏KM ≈ 0 km TAHMİNİ TUTAR 0,00 € 💡 Öneri — sevkiyat tarafından kontrol edilecek 📎 Belge ekle (isteğe bağlı) ⛽ Talebi gönder ‹ Geri ⚠ STAGING · TEST",
         "geste:2026-10-02|einsatzleiter|8:meine_anfragen_da": {
           "carte_du_chantier": true
         },
@@ -72,7 +83,7 @@
         }
       },
       "console_erreurs": [],
-      "ladungen": 1
+      "ladungen": 2
     }
   ],
   "verdict": "VERT",
@@ -84,7 +95,7 @@
     "lebt": true,
     "grund": "la coquille du Mitarbeiter est rendue (.maapp / nav.tabbar) : l'app ne se rend pas sans session",
     "zustand": "angemeldet_ma",
-    "sekunden": 1,
+    "sekunden": 0,
     "gesehen": {
       "seitenleiste": false,
       "maApp": true,
@@ -105,7 +116,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-11T14:13:07.000Z",
+    "echeance": "2026-09-12T19:11:20.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"
@@ -124,12 +135,12 @@
   },
   "takt_couloir_a_min": 180,
   "ladungen": {
-    "app": 2,
+    "app": 3,
     "garde": 1,
     "fremd": 0,
     "sondes_die_luden": 1,
-    "je_sonde": 1,
-    "hochrechnung_je_tag": 16,
+    "je_sonde": 2,
+    "hochrechnung_je_tag": 24,
     "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
     "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
   }

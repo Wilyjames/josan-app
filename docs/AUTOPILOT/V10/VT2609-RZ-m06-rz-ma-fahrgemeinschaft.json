@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-11T19:26:16.710Z",
+  "joue_le": "2026-09-13T15:38:53.067Z",
   "rapport": "VT2609-RZ-m06-rz-ma-fahrgemeinschaft.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m06 --filtre rz-ma-fahrgemeinschaft",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -9,39 +9,117 @@
     {
       "nom": "rz-ma-fahrgemeinschaft",
       "origine": "VT2609 · famille fg-team, pas du Mitarbeiter (App.jsx MaFahrgemeinschaftPanel)",
-      "verdict": "ROUGE",
+      "verdict": "VERT",
       "assertions": [
         {
           "ok": true,
           "phrase": "session Mitarbeiter connectée"
         },
         {
-          "ok": false,
-          "phrase": "2026-10-07|fahrgemeinschaft|1 · Fahrgemeinschaft VT2609-B02 Mannheim · 08:00 · Fahrer M09 (MA-VT 2602) : BLOCKED — l'écran de M06 ne porte aucune Fahrgemeinschaft « VT2609-B02 Mannheim · 2026-10-07 » — elle n'a pas été confirmée par le profil fahrgemeinschaft (premier pas de la famille fg-team) ; cartes lues : 🏠 VT2609-U01 Mannheim"
+          "ok": true,
+          "phrase": "2026-10-04|fahrgemeinschaft|0 · Fahrgemeinschaft VT2609-B02 Mannheim · 06:00 · Fahrer M09 (MA-VT 2602) : PASS"
         }
       ],
       "mesures": {
         "build_beim_start": {
-          "serviert": "C8sNuizA",
-          "seite": "C8sNuizA",
+          "serviert": "AmdIjOH3",
+          "seite": "AmdIjOH3",
           "nachgeladen": 0
         },
-        "geste:2026-10-07|fahrgemeinschaft|1": {
-          "statut": "BLOCKED",
+        "sprache": {
+          "gesetzt": false,
+          "vorher": "de",
+          "nachher": "de",
+          "grund": "déjà dans cette langue"
+        },
+        "geste:2026-10-04|fahrgemeinschaft|0": {
+          "statut": "PASS",
           "lu": {
-            "gefunden": false,
-            "titel": [
-              "🏠 VT2609-U01 Mannheim"
-            ]
+            "avant": {
+              "gefunden": true,
+              "titel": "🚗 VT2609-B02 Mannheim · 2026-10-04",
+              "chip": {
+                "klasse": "kf-chip blau",
+                "text": "MERGI CU ALȚII"
+              },
+              "fakten": [
+                "🕓 Plecare: 05:41",
+                "📍 Punct de întâlnire: Sammelplatz VT2609 Mannheim",
+                "🚙 MA-VT 2602",
+                "👤 Șofer: M09 Mehmet Yıldız"
+              ],
+              "knoepfe": [
+                {
+                  "picto": "✓",
+                  "text": "✓ Vin",
+                  "aus": false
+                },
+                {
+                  "picto": "⚠",
+                  "text": "⚠ Raportează o problemă",
+                  "aus": false
+                },
+                {
+                  "picto": "✗",
+                  "text": "✗ Nu pot merge",
+                  "aus": false
+                }
+              ],
+              "privatadressen": [],
+              "texte": "🚗 VT2609-B02 Mannheim · 2026-10-04 MERGI CU ALȚII 🕓 Plecare: 05:41 📍 Punct de întâlnire: Sammelplatz VT2609 Mannheim 🚙 MA-VT 2602 👤 Șofer: M09 Mehmet Yıldız ✓ Vin ⚠ Raportează o problemă ✗ Nu pot merge"
+            },
+            "treffpunkt_gelesen": true,
+            "clic": {
+              "ok": true
+            },
+            "apres": {
+              "gefunden": true,
+              "titel": "🚗 VT2609-B02 Mannheim · 2026-10-04",
+              "chip": {
+                "klasse": "kf-chip blau",
+                "text": "MERGI CU ALȚII"
+              },
+              "fakten": [
+                "🕓 Plecare: 05:41",
+                "📍 Punct de întâlnire: Sammelplatz VT2609 Mannheim",
+                "🚙 MA-VT 2602",
+                "👤 Șofer: M09 Mehmet Yıldız"
+              ],
+              "knoepfe": [
+                {
+                  "picto": "↩",
+                  "text": "↩ Totuși nu vin",
+                  "aus": false
+                },
+                {
+                  "picto": "⚠",
+                  "text": "⚠ Raportează o problemă",
+                  "aus": false
+                },
+                {
+                  "picto": "✗",
+                  "text": "✗ Nu pot merge",
+                  "aus": false
+                }
+              ],
+              "privatadressen": [],
+              "texte": "🚗 VT2609-B02 Mannheim · 2026-10-04 MERGI CU ALȚII 🕓 Plecare: 05:41 📍 Punct de întâlnire: Sammelplatz VT2609 Mannheim 🚙 MA-VT 2602 👤 Șofer: M09 Mehmet Yıldız ↩ Totuși nu vin ⚠ Raportează o problemă ✗ Nu pot merge"
+            },
+            "dauer_s": 1,
+            "neu_geladen": false
           },
-          "grund": "l'écran de M06 ne porte aucune Fahrgemeinschaft « VT2609-B02 Mannheim · 2026-10-07 » — elle n'a pas été confirmée par le profil fahrgemeinschaft (premier pas de la famille fg-team) ; cartes lues : 🏠 VT2609-U01 Mannheim"
+          "grund": ""
+        },
+        "schreibungen_vor_schliessen": {
+          "sekunden": 1,
+          "noch_in_flug": 0
         }
       },
       "console_erreurs": [],
       "ladungen": 2
     }
   ],
-  "verdict": "ROUGE",
+  "verdict": "VERT",
   "kamera": null,
   "sitzung": "VIVANTE",
   "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m06",
@@ -50,7 +128,7 @@
     "lebt": true,
     "grund": "la coquille du Mitarbeiter est rendue (.maapp / nav.tabbar) : l'app ne se rend pas sans session",
     "zustand": "angemeldet_ma",
-    "sekunden": 0,
+    "sekunden": 0.3,
     "gesehen": {
       "seitenleiste": false,
       "maApp": true,
@@ -71,7 +149,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-11T19:40:23.000Z",
+    "echeance": "2026-09-13T16:14:53.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"

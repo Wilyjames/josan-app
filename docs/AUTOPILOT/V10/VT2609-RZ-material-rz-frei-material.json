@@ -1,0 +1,180 @@
+{
+  "joue_le": "2026-09-13T19:59:15.295Z",
+  "rapport": "VT2609-RZ-material-rz-frei-material.json",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-material --filtre rz-frei-material",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "rz-frei-material",
+      "origine": "VT2609 · gestes libres, profil material (FREIE-GESTEN.md, joué à la main)",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "Administrator actif"
+        },
+        {
+          "ok": true,
+          "phrase": "écran Material-QR atteint"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-09-30|material|2 · Verlust Werkzeugkoffer (B06), Funkgeräte (B04) ; Schaden ATWS-Set (B03 : BLOCKED — 3/3 faits du Drehbuch relus au Journal (aucun n'est reposé : ce sont des gestes de famille, les reposer compterait deux fois la perte). Manque : le navigateur du lanceur n'a pas de lecteur de QR (window.BarcodeDetector absent) : l'écran ne rend alors AUCUN bouton de caméra, donc jamais le message « Kamera nicht verfügbar » — ce cas limite demande un navigateur qui sait lire un QR sans caméra branchée ; le double scan en moins de 10 s n'est pas jouable par la saisie manuelle : la garde vit dans une ref du composant du scanner (MaterialScan.jsx l.28, fenêtre de 5 s et non 10 s) et le premier code reconnu FERME la fenêtre (onErkannt → setScan(false)) ; la ref meurt avec elle, et le second code repart de zéro. Il faut deux images d'une vraie caméra"
+        }
+      ],
+      "mesures": {
+        "build_beim_start": {
+          "serviert": "D7oI3j0T",
+          "seite": "D7oI3j0T",
+          "nachgeladen": 0
+        },
+        "sprache": {
+          "gesetzt": false,
+          "vorher": "de",
+          "nachher": "de",
+          "grund": "déjà dans cette langue"
+        },
+        "navi_wahl_planung_material_qr": {
+          "wo": "gruppe",
+          "imGruppe": 7,
+          "imMenu": 13
+        },
+        "geste:2026-09-30|material|2:onglets": [
+          {
+            "t": "📊 Übersicht",
+            "actif": false
+          },
+          {
+            "t": "✅ Prüfung",
+            "actif": false
+          },
+          {
+            "t": "🤖 Vorschläge",
+            "actif": false
+          },
+          {
+            "t": "📋 Bericht",
+            "actif": false
+          },
+          {
+            "t": "🕓 Journal",
+            "actif": true
+          },
+          {
+            "t": "📦 Artikel",
+            "actif": false
+          }
+        ],
+        "geste:2026-09-30|material|2:journal": {
+          "zeilen": 44,
+          "faits": {
+            "verlust_werkzeugkoffer_b06": "30.09.2026, 06:00 ✖ Verlust VT2609 Werkzeugkoffer 1 VT2609-B06 Nürnberg M14 Stefan Huber verloren · Verlust — VT2609 Kampagne · Verlust constaté (VT2609 Werkzeugkoffer · VT2609-B06 Nürnberg · porteur M14 Stefan Huber) er",
+            "verlust_funkgeraet_b04": "30.09.2026, 06:00 ✖ Verlust VT2609 Funkgerät 4 VT2609-B04 Saarbrücken M13 Piotr Zieliński verloren · Verlust — VT2609 Kampagne · Verlust constaté (VT2609 Funkgerät · VT2609-B04 Saarbrücken · porteur M13 Piotr Zieliński) ",
+            "schaden_atws_b03": "30.09.2026, 06:00 ↩ Rückgabe VT2609 ATWS-Set 1 VT2609-B03 Karlsruhe Lager defekt erfasst von M11 Sarah Collins ✓ Rückgabe freigegeben · p-rolle-material@josan-test.invalid 30.09.2026, 06:00 📎 Foto öffnen ✎ Menge 🗑"
+          }
+        },
+        "geste:2026-09-30|material|2:scan": {
+          "ouvert": true,
+          "kamera_knopf": null,
+          "barcode_detector": false,
+          "code_inconnu_saisi": true,
+          "code_inconnu_toast": [
+            "Kein Artikel zu diesem Code gefunden"
+          ]
+        },
+        "geste:2026-09-30|material|2": {
+          "statut": "BLOCKED",
+          "lu": {
+            "faits": {
+              "verlust_werkzeugkoffer_b06": "30.09.2026, 06:00 ✖ Verlust VT2609 Werkzeugkoffer 1 VT2609-B06 Nürnberg M14 Stefan Huber verloren · Verlust — VT2609 Kampagne · Verlust constaté (VT2609 Werkzeugkoffer · VT2609-B06 Nürnberg · porteur M14 Stefan Huber) er",
+              "verlust_funkgeraet_b04": "30.09.2026, 06:00 ✖ Verlust VT2609 Funkgerät 4 VT2609-B04 Saarbrücken M13 Piotr Zieliński verloren · Verlust — VT2609 Kampagne · Verlust constaté (VT2609 Funkgerät · VT2609-B04 Saarbrücken · porteur M13 Piotr Zieliński) ",
+              "schaden_atws_b03": "30.09.2026, 06:00 ↩ Rückgabe VT2609 ATWS-Set 1 VT2609-B03 Karlsruhe Lager defekt erfasst von M11 Sarah Collins ✓ Rückgabe freigegeben · p-rolle-material@josan-test.invalid 30.09.2026, 06:00 📎 Foto öffnen ✎ Menge 🗑"
+            },
+            "scan": {
+              "ouvert": true,
+              "barcode_detector": false,
+              "kamera_knopf": null,
+              "code_inconnu": [
+                "Kein Artikel zu diesem Code gefunden"
+              ]
+            },
+            "code_inconnu_lu": true,
+            "kamera_lue": false
+          },
+          "grund": "3/3 faits du Drehbuch relus au Journal (aucun n'est reposé : ce sont des gestes de famille, les reposer compterait deux fois la perte). Manque : le navigateur du lanceur n'a pas de lecteur de QR (window.BarcodeDetector absent) : l'écran ne rend alors AUCUN bouton de caméra, donc jamais le message « Kamera nicht verfügbar » — ce cas limite demande un navigateur qui sait lire un QR sans caméra branchée ; le double scan en moins de 10 s n'est pas jouable par la saisie manuelle : la garde vit dans une ref du composant du scanner (MaterialScan.jsx l.28, fenêtre de 5 s et non 10 s) et le premier code reconnu FERME la fenêtre (onErkannt → setScan(false)) ; la ref meurt avec elle, et le second code repart de zéro. Il faut deux images d'une vraie caméra"
+        },
+        "schreibungen_am_ende": {
+          "ok": true,
+          "sekunden": 0,
+          "inFlight": 0
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 3
+    }
+  ],
+  "verdict": "ROUGE",
+  "kamera": null,
+  "sitzung": "VIVANTE",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-material",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 0,
+    "gesehen": {
+      "seitenleiste": true,
+      "maApp": false,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "? · Guten Morgen 👋 · ✕"
+    },
+    "profilwahlDurchschritten": false,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
+    "echeance": "2026-09-13T20:01:39.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_couloir",
+    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
+    "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-vt2609-material\\JOSAN-COULOIR.json absent)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": false,
+    "durchschritten": false,
+    "durch_die_garde": false
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 4,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 3,
+    "hochrechnung_je_tag": 32,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

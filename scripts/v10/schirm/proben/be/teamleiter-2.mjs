@@ -1,0 +1,1806 @@
+// ============================================================
+//  BLOC BE · teamleiter · lot 2 — 10 fonction(s) du document.
+//
+//  Chaque cle de GESTE est une ANCRE du document d Abbildung. La fonction
+//  joue cette fonction-la a l ecran, RELIT ce qu elle vient de poser, et
+//  rend { statut, lu, grund } : PASS seulement quand l ecran redit le fait,
+//  FAIL quand il le contredit, BLOCKED quand l ecran n offre pas le geste.
+//
+//   S57  teamleiter-ziel-pruefung  Ziele › Prüfung (Abschließen / Unzureichend d'une Rückmeldung)
+//   S57  teamleiter-ziel-verdict-manuel  Ziele › erreicht / verfehlt / offen (verdict direct, sans Rückmeldung)
+//   S57  teamleiter-ziel-loeschen  Ziele › 🗑 Ziel löschen
+//   S58  teamleiter-berichte-lesen  Koordination › Berichte der Abteilungen — lesen
+//   S58  teamleiter-berichte-archiv  Koordination › Berichte — archivieren / wiederherstellen
+//   S58  teamleiter-ueberwachung-abteilungen  Überwachung › toutes les Abteilungen (tableau + clic-through)
+//   S58  teamleiter-ueberwachung-zugewiesen  Überwachung › tâches assignées (avancée & Organisation)
+//   S59  teamleiter-eskalation-aufgabe-fallige  Aufgaben › escalade automatique (24 h sans réponse)
+//   S59  teamleiter-praesenz-kontrolle  Durchführung › Präsenz-Kontrolle (l'appel du chantier)
+//   S59  teamleiter-durchfuehrung-abschluss  Durchführung › Schicht durchgeführt / nicht durchgeführt (Ausfall)
+// ============================================================
+//
+//  CE QUI GUIDE CE LOT, ecrit une fois pour les dix gestes.
+//
+//  1. UN STATUT SE LIT DANS SA PASTILLE, JAMAIS DANS UN BOUTON. La ligne d un
+//     Ziel porte SIX boutons dont cinq commencent par un signe (✓ Abschließen,
+//     ✓ erreicht, ✗ verfehlt, ↺ offen, 🗑) : chercher « erreicht » dans la
+//     ligne attraperait le bouton qui PROPOSE le verdict. L etat se lit donc
+//     sur la CLASSE de la carte — `ZielBlock` ecrit `"kf-item " + si.farbe`
+//     (TeamleiterBereich.jsx:985) avec gruen=erreicht, rot=verfehlt,
+//     blau=gemeldet, orange=unzureichend, grau=offen — et jamais sur un mot.
+//     Meme regle cote Durchfuehrung : `DURCH_META` donne green / red / slate
+//     a la pastille (durchfuehrung/logic.js:40-44).
+//
+//  2. LA LANGUE DE L ECRAN N EST PAS UNE PREUVE. Tous ces libelles passent par
+//     tt(). On vise donc une CLASSE, un data-testid ou un SIGNE :
+//       · les sections     → leur `.sec-n` (🎯 🚨 📥 🗂 🏢 👁️ ⚖️ ＋ 📋 ⚖)
+//       · un Ziel          → `.kf-item.<farbe>`, ses `.kf-chip`, ses boutons
+//                            distingues par leur PREMIER signe (✓ ↩ ✗ ↺ 🗑)
+//       · un Bericht       → [data-testid="bericht-status"], ="bericht-gelesen",
+//                            ="bericht-filter"
+//       · la surveillance  → `.koo-tbl table`, `.koo-liste-w`, `.koo-wartet`
+//       · les cloches      → `button.nbell`, `.nc-item.p-kritisch`, `.nc-t`
+//       · la Praesenz      → `.pkx-card`, `.pk-zeile`, `.pk-status .wchip`,
+//                            `.pkx-ist input`, `.pkx-actions`
+//       · la boite         → `.modal-bg .modal.frage-box`, `.m-actions .btn-prim`
+//     Un Ziel, un Bericht et une Baustelle portent en revanche un NOM qui n est
+//     jamais traduit : c est par lui qu on retrouve sa ligne.
+//
+//  3. ON MESURE L EFFET, JAMAIS LE CLIC. Les boites de la maison (frage) que
+//     ce lot traverse : « Ziel als erledigt melden? », « Ziel zurückgeben? »
+//     (Unzureichend), « Ziel abschließen? », « Ziel löschen? » et « Bericht
+//     wiederherstellen? ». Le clic sur le bouton de la ligne n OUVRE
+//     qu une question. Chaque geste confirme DANS la boite, puis relit la
+//     ligne jusqu a ce que le fait paraisse. Et la garde d un champ Pflicht
+//     n est pas seulement LUE, elle est JUGEE : `boxDurchlaufen({pflicht:true})`
+//     echoue quand le bouton `.btn-prim` est deja ouvert AVANT toute saisie
+//     (zielUnzureichendFrage et « Bericht wiederherstellen? » le sont ;
+//     zielMeldenFrage ne l est pas, sa note est facultative — on n invente pas
+//     une obligation que la porte ne pose pas).
+//
+//  4. LES PRECONDITIONS SE FABRIQUENT A L ECRAN, ET ELLES REPARTENT. Quatre de
+//     ces fonctions exigent un objet que le monde des quatorze jours ne porte
+//     pas : un Ziel a juger, un Ziel a rendre, un Ziel a effacer, un Bericht a
+//     lire, ranger et restaurer. Ils naissent ici, par les ecrans de la maison
+//     (Ziele › ＋ Ziel anlegen ; Meine Aufgaben › BERICHT AN DIE LEITUNG),
+//     jamais par la base, et ils portent le tampon LAUF. Le Ziel est pose SUR
+//     l Abteilung « teamleiter » : le meme compte est alors le poseur
+//     (darfZielPruefen) ET le service vise (darfZielMelden, KOORD_UEBER ne
+//     contenant que chefin et master) — c est la seule maniere de jouer la
+//     boucle Rückmeldung → Prüfung sous un seul profil.
+//     A LA FIN DE CHAQUE GESTE, ce qu il a seme repart : les Ziele par leur
+//     🗑 (sinon ils entreraient dans `zielFortschritt`, le taux d atteinte que
+//     la GF relit), les Berichte par « 🗂 Archivieren » — ce profil n a PAS le
+//     🗑 sur un Bericht, c est le bord meme de la fiche, et ranger est le seul
+//     retrait qu il ait. Le rangement est un BEST-EFFORT : il ne change aucun
+//     verdict, et `lu.aufgeraeumt` dit ce qu il a fait.
+//     La DATE de ces objets vient de l horloge de la PAGE, lue a l ecran
+//     (`seitenTag`), jamais d une constante : ZieleTab n affiche que la periode
+//     du jour courant, et un Ziel pose sur un autre jour serait enregistre
+//     puis invisible.
+//
+//  5. AUCUN FAIT DE LA CAMPAGNE N EST TOUCHE (ordre du 13.09 et §7.10 du
+//     contrat : le sol du monde fait foi). Une recette defait ce qu ELLE a
+//     fabrique ; elle n ecrit rien sur un objet TROUVE — ni pour jouer la
+//     fonction, ni pour se fabriquer une precondition, ni pour faire le
+//     menage. Les deux fonctions de la Durchführung n ont, elles, aucun objet
+//     a elles : une Schicht ne se seme pas depuis ces ecrans. Leurs ecritures
+//     tomberaient donc toutes sur le monde des quatorze jours —
+//       · « ✓ Durchgeführt » est la decision qui COMMANDE LA PAIE ;
+//       · « ↩ Feststellung zurücknehmen » ne change pas un etat, il SUPPRIME
+//         l entree (repository.js : `if (status === "offen") delete …`), avec
+//         son auteur, son heure et son motif, que rien ne sait reposer ;
+//       · « 🟢 anwesend » efface le motif d une absence constatee (« Krank
+//         (AU) » ./. « unentschuldigt ») et il n existe aucun etat « sans
+//         constat » a remettre ;
+//       · « 🔒 Kontrolle abschließen » puis « ↩ wieder öffnen » EFFACE l entree
+//         de contrôle trouvee — la confirmation de l Einsatzleiter, son nom et
+//         son horodatage.
+//     Ces deux fonctions RELISENT donc tout ce que la fiche annonce, n ecrivent
+//     rien, et rendent BLOCKED en nommant ce qui manque : une Schicht a elles.
+//     Un BLOCKED honnete vaut mieux qu un vert paye par une donnee detruite.
+// ============================================================
+import { warten, schreibungenAbwarten } from "../_vt2609-kampagne.mjs";
+import { naviZu } from "../_a9-navi.mjs";
+
+// Le tampon de CE lancement : les objets fabriques ici en portent la marque,
+// pour qu un second lancement ne se marche pas dessus et qu aucun objet de la
+// campagne ne soit jamais confondu avec l un d eux.
+const LAUF = new Date().toISOString().slice(5, 19).replace(/[-:T]/g, "");
+// Le jour du lauf BE, tel que le lanceur le pose. Ce n est plus qu un REPLI :
+// la date des objets semes se lit sur l horloge de la PAGE (`seitenTag`), la
+// seule que ZieleTab consulte (`zieleDerPeriode(ko.ziele,"tag",new Date()…)`).
+// Un Ziel pose sur un autre jour que celui de la page est enregistre, puis
+// invisible : la precondition rendrait BLOCKED en laissant un residu derriere
+// elle.
+const TAG_REPLI = "2026-10-07";
+
+const NOM_ZIEL_PRUEF = `BE-TL Ziel Pruefung ${LAUF}`;
+const NOM_ZIEL_URTEIL = `BE-TL Ziel Urteil ${LAUF}`;
+const NOM_ZIEL_LOESCH = `BE-TL Ziel Loeschen ${LAUF}`;
+const NOM_BERICHT_LESEN = `BE-TL Lagebericht lesen ${LAUF}`;
+const NOM_BERICHT_ARCHIV = `BE-TL Lagebericht archivieren ${LAUF}`;
+
+// ------------------------------------------------------------
+//  LES OUTILS DE CE LOT. Tout ce qui lit vise une classe, jamais un mot.
+// ------------------------------------------------------------
+
+/** Attend qu une lecture de page devienne vraie ; rend la derniere valeur lue.
+ *  §7.7 du contrat : on attend le FAIT, jamais une duree devinee. */
+async function bisWahr(lire, pruefen, sekunden = 20) {
+  const fin = Date.now() + sekunden * 1000;
+  let letzte = null;
+  for (;;) {
+    try { letzte = await lire(); } catch { letzte = null; }
+    if (letzte != null && pruefen(letzte)) return { ok: true, wert: letzte };
+    if (Date.now() > fin) return { ok: false, wert: letzte };
+    await warten(400);
+  }
+}
+
+/** Le jour de l HORLOGE DE LA PAGE, en date locale — exactement la clef que
+ *  `periodenKey(iso,"tag")` calcule (getFullYear/getMonth/getDate). C est elle
+ *  qui decide de ce que ZieleTab montre, pas l horloge de ce script. */
+async function seitenTag(page) {
+  try {
+    const t = await page.evaluate(() => {
+      const d = new Date(); const p = (n) => String(n).padStart(2, "0");
+      return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+    });
+    return /^\d{4}-\d{2}-\d{2}$/.test(t) ? t : TAG_REPLI;
+  } catch { return TAG_REPLI; }
+}
+
+/** Atteint un ecran par le menu lateral et rend le verdict de navigation. */
+async function zumSchirm(page, o, gruppe, eintrag, vue) {
+  const r = await naviZu(page, o, gruppe, eintrag, { vue });
+  await warten(700);
+  return r;
+}
+
+const zuKoord = (page, o) => zumSchirm(page, o, "KOORDINATION", "Koordination", "koord");
+const zuZiele = (page, o) => zumSchirm(page, o, "KOORDINATION", "Ziele", "ziele");
+const zuAlleAufgaben = (page, o) => zumSchirm(page, o, "KOORDINATION", "Alle Aufgaben", "todosall");
+const zuUeberwachung = (page, o) => zumSchirm(page, o, "KOORDINATION", "Überwachung", "ueberwachung");
+const zuMeineAufgaben = (page, o) => zumSchirm(page, o, "MEINE AUFGABEN", "Meine Aufgaben", "todos");
+const zuDurchfuehrung = (page, o) => zumSchirm(page, o, "KOMMUNIKATION", "Durchführung", "durchfuehrung");
+
+/** Attend qu une section portant ce signe dans son `.sec-n` soit RENDUE.
+ *  La Koordination s ouvre sur un squelette (`KoordSkelett`) tant que le
+ *  magasin charge : agir avant lui rendrait « section absente » sur un ecran
+ *  parfaitement sain — un rouge d instrument, jamais un defaut de l app. */
+const sektionAbwarten = (page, zeichen, sekunden = 25) => bisWahr(
+  () => page.evaluate((z) => [...document.querySelectorAll("section.sec .sec-n")]
+    .some((x) => (x.innerText || "").includes(z)), zeichen),
+  (x) => x === true, sekunden);
+
+/** L entree active de la barre laterale : son libelle (traduit) et sa vue
+ *  (jamais traduite, posee le 06.09). Quand la vue est la, c est elle qui
+ *  tranche. */
+const aktivesMenue = (page) => page.evaluate(() => {
+  const b = document.querySelector(".side-grp-items button.on");
+  if (!b) return { text: null, vue: null };
+  return {
+    text: (b.innerText || "").replace(/\s+/g, " ").trim().replace(/\s+\d+$/, ""),
+    vue: b.getAttribute("data-view") || null,
+  };
+});
+
+// ---- La boite de la maison (components/Bestaetigen.jsx) -------------------
+
+/** Ce que la personne a sous les yeux dans la boite ouverte. */
+const boxLesen = (page) => page.evaluate(() => {
+  const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+  const m = document.querySelector(".modal-bg .modal.frage-box");
+  if (!m) return null;
+  const ok = m.querySelector(".m-actions .btn-prim");
+  return {
+    kopf: n((m.querySelector(".modal-h") || {}).innerText),
+    text: n((m.querySelector(".frage-t") || {}).innerText),
+    details: n((m.querySelector(".frage-det") || {}).innerText),
+    okLabel: n((ok || {}).innerText),
+    okFrei: !!ok && !ok.disabled,
+    okTitel: ok ? (ok.getAttribute("title") || "") : "",
+    hatEingabe: !!m.querySelector(".frage-voll"),
+  };
+});
+
+/** Pose le texte du champ de la boite (input OU textarea selon `mehrzeilig`). */
+const boxEingabe = (page, wert) => page.evaluate((w) => {
+  const el = document.querySelector(".modal-bg .modal.frage-box .frage-voll");
+  if (!el) return false;
+  const proto = el.tagName === "TEXTAREA" ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
+  Object.getOwnPropertyDescriptor(proto, "value").set.call(el, String(w));
+  el.dispatchEvent(new Event("input", { bubbles: true }));
+  el.dispatchEvent(new Event("change", { bubbles: true }));
+  return true;
+}, wert);
+
+/** Confirme la boite. Rend false si le bouton reste ferme (Pflicht vide). */
+const boxOk = (page) => page.evaluate(() => {
+  const b = document.querySelector(".modal-bg .modal.frage-box .m-actions .btn-prim");
+  if (!b || b.disabled) return false;
+  b.scrollIntoView({ block: "center" }); b.click(); return true;
+});
+
+/** Referme la boite sans rien decider (le bouton gris). */
+const boxAbbrechen = (page) => page.evaluate(() => {
+  const b = document.querySelector(".modal-bg .modal.frage-box .m-actions .btn-ghost");
+  if (!b) return false;
+  b.click(); return true;
+});
+
+const boxOffen = (page) => page.evaluate(() => !!document.querySelector(".modal-bg .modal.frage-box"));
+
+/** Attend l ouverture de la boite, la LIT, y pose son texte s il en faut un,
+ *  confirme, et attend qu elle se referme. Rend tout ce qui a ete lu.
+ *
+ *  `pflicht: true` — la boite declare son champ OBLIGATOIRE (Bestaetigen.jsx
+ *  rend alors `disabled={!frei}`). La garde n est pas seulement lue, elle est
+ *  JUGEE : un bouton de confirmation deja ouvert AVANT toute saisie est un
+ *  defaut, et l appelant le rend en FAIL. Sans ce jugement, la maison pouvait
+ *  cesser de calculer `frei` sans qu aucun geste de ce lot ne bronche — c est
+ *  la forme de S-072, qui a deja coute une accusation ecrite sans motif. */
+async function boxDurchlaufen(page, { eingabe = null, pflicht = false, sekunden = 15 } = {}) {
+  const auf = await bisWahr(() => boxOffen(page), (x) => x === true, sekunden);
+  if (!auf.ok) return { ok: false, grund: "aucune boite de question ne s est ouverte apres le clic" };
+  const gelesen = await boxLesen(page);
+  if (eingabe != null) {
+    if (!gelesen || !gelesen.hatEingabe) {
+      await boxAbbrechen(page);
+      return { ok: false, gelesen, grund: "la boite n offre aucun champ de saisie alors que le geste en exige un" };
+    }
+    // La preuve de la garde : SANS texte, le bouton doit rester ferme.
+    const vorEingabe = gelesen.okFrei;
+    if (pflicht && vorEingabe) {
+      await boxAbbrechen(page);
+      return { ok: false, gelesen, okFreiOhneText: true,
+        grund: "la garde du champ obligatoire ne tient pas : le bouton de confirmation est ouvert avant toute saisie" };
+    }
+    await boxEingabe(page, eingabe);
+    await warten(300);
+    const nachEingabe = await boxLesen(page);
+    const bestaetigt = await boxOk(page);
+    if (!bestaetigt) return { ok: false, gelesen: nachEingabe, grund: "le bouton de confirmation est reste desactive apres la saisie" };
+    const zu = await bisWahr(() => boxOffen(page), (x) => x === false, 15);
+    return { ok: true, gelesen, okFreiOhneText: vorEingabe, okFreiMitText: !!(nachEingabe && nachEingabe.okFrei), geschlossen: zu.ok };
+  }
+  const bestaetigt = await boxOk(page);
+  if (!bestaetigt) return { ok: false, gelesen, grund: `le bouton de confirmation est desactive (titre : « ${(gelesen && gelesen.okTitel) || ""} »)` };
+  const zu = await bisWahr(() => boxOffen(page), (x) => x === false, 15);
+  return { ok: true, gelesen, geschlossen: zu.ok };
+}
+
+// ---- Les Ziele (TeamleiterBereich › ZieleTab) -----------------------------
+
+/** La carte d un Ziel, lue par sa CLASSE et ses jetons — jamais par un mot.
+ *  `farbe` porte l etat : gruen=erreicht, rot=verfehlt, blau=gemeldet,
+ *  orange=unzureichend, grau=offen (logic.js `zielStatusInfo`). */
+const zielLesen = (page, titel) => page.evaluate((t) => {
+  const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+  const FARBEN = ["gruen", "rot", "blau", "orange", "grau"];
+  const karten = [...document.querySelectorAll(".kf-liste .kf-item")]
+    .filter((k) => n((k.querySelector(".kf-item-t") || {}).innerText).includes(t));
+  if (!karten.length) return { da: false, anzahl: 0 };
+  const k = karten[0];
+  const klassen = String(k.className || "").split(/\s+/);
+  const chips = [...k.querySelectorAll(".kf-item-h .kf-chip")].map((c) => ({
+    text: n(c.innerText),
+    farbe: String(c.className || "").replace("kf-chip", "").trim(),
+  }));
+  const knoepfe = [...k.querySelectorAll(".kf-lt-akt button")].map((b) => {
+    const txt = n(b.innerText);
+    return { zeichen: txt.slice(0, 1), text: txt, zu: !!b.disabled };
+  });
+  const gruppen = [...k.querySelectorAll(".kf-item-g")].map((g) => n(g.innerText));
+  return {
+    da: true, anzahl: karten.length,
+    titel: n((k.querySelector(".kf-item-t") || {}).innerText),
+    farbe: FARBEN.find((f) => klassen.includes(f)) || null,
+    statusChip: chips.length ? chips[chips.length - 1] : null,
+    chips,
+    knoepfe,
+    // « 📩 <note de l Abteilung> » et « ↩ Nachzubessern: … » : les deux
+    // phrases que la fiche exige sous les yeux du Teamleiter.
+    rueckmeldung: gruppen.find((g) => g.startsWith("📩")) || null,
+    nachbesserung: n(([...k.querySelectorAll(".hint.orange")][0] || {}).innerText) || null,
+    zeile: n((k.querySelector(".kf-item-z") || {}).innerText),
+    // S74 : « erreicht am … » s ecrit UNE fois et ne se reecrit plus.
+    erreichtAm: /✓/.test(n((k.querySelector(".kf-item-z .fns") || {}).innerText))
+      ? n((k.querySelector(".kf-item-z .fns") || {}).innerText) : null,
+  };
+}, titel);
+
+/** Clique, DANS la carte de ce Ziel, le bouton qui commence par `zeichen`.
+ *  Les cinq signes (✓ ↩ ✗ ↺ 🗑) ne sont jamais traduits, et ils ne sont
+ *  jamais deux a la fois : « ✓ Abschließen » n existe que sur un Ziel
+ *  gemeldet, ou « ✓ erreicht » est justement absent (TeamleiterBereich.jsx
+ *  l.1014-1020). On vise la FEUILLE : ce sont deja des <button>. */
+const zielKnopf = (page, titel, zeichen) => page.evaluate(({ t, z }) => {
+  const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+  const k = [...document.querySelectorAll(".kf-liste .kf-item")]
+    .find((x) => n((x.querySelector(".kf-item-t") || {}).innerText).includes(t));
+  if (!k) return { ok: false, grund: "carte du Ziel introuvable" };
+  const akt = k.querySelector(".kf-lt-akt");
+  if (!akt) return { ok: false, grund: "la barre d actions de la carte est absente" };
+  const kandidaten = [...akt.querySelectorAll("button")]
+    .filter((b) => n(b.innerText).startsWith(z) && !b.disabled && b.getBoundingClientRect().height > 0);
+  const b = kandidaten[0];
+  if (!b) {
+    return { ok: false, grund: `aucun bouton actif commencant par « ${z} » dans la carte`,
+      knoepfe: [...akt.querySelectorAll("button")].map((x) => n(x.innerText) + (x.disabled ? " [zu]" : "")) };
+  }
+  b.scrollIntoView({ block: "center" });
+  const r = b.getBoundingClientRect();
+  // Un clic hors ecran reste « clique » sans effet : on mesure ou il tombe.
+  const sichtbar = r.top >= 0 && r.left >= 0 && r.bottom <= (window.innerHeight || 0) + 1;
+  b.click();
+  return { ok: true, text: n(b.innerText), sichtbar, kasten: { x: Math.round(r.x), y: Math.round(r.y) } };
+}, { t: titel, z: zeichen });
+
+/** Cree un Ziel par l ecran « ＋ Ziel anlegen », ou reutilise celui que ce
+ *  lancement a deja pose (un rejeu ne doit pas en semer deux). */
+async function zielAnlegen(page, o, titel, { periode = "tag", datum = null, rolle = "teamleiter", beschreibung = "" } = {}) {
+  const nav = await zuZiele(page, o);
+  if (!nav.ok) return { ok: false, grund: `ecran Ziele non atteint : ${nav.grund || "?"}` };
+  // L horloge de la PAGE, jamais celle de ce script : ZieleTab ne montre que
+  // la periode du jour courant de la page.
+  const tag = datum || await seitenTag(page);
+  const bereit = await sektionAbwarten(page, "＋");
+  if (!bereit.ok) return { ok: false, grund: "l ecran Ziele reste au squelette : la section « ＋ » (ZIELE — TAG & WOCHE) ne se rend pas" };
+
+  const schon = await zielLesen(page, titel);
+  if (schon.da) return { ok: true, schon: true, gelesen: schon };
+
+  const geoeffnet = await page.evaluate(() => {
+    const sek = [...document.querySelectorAll("section.sec")].find((s) => {
+      const x = s.querySelector(".sec-n");
+      return x && (x.innerText || "").includes("＋");
+    });
+    if (!sek) return { ok: false, grund: "aucune section « ＋ » (ZIELE — TAG & WOCHE) sur l ecran Ziele" };
+    if (sek.querySelector(".koo-form")) return { ok: true, schon: true };
+    const b = sek.querySelector(".sec-h button.koo-sec-btn") || sek.querySelector(".sec-h button");
+    if (!b) return { ok: false, grund: "le bouton « ＋ Ziel anlegen » est absent de l en-tete de section" };
+    b.scrollIntoView({ block: "center" }); b.click();
+    return { ok: true, schon: false };
+  });
+  if (!geoeffnet.ok) return { ok: false, grund: geoeffnet.grund };
+  await warten(500);
+
+  const gefuellt = await page.evaluate(({ titel, periode, datum, rolle, beschreibung }) => {
+    const setze = (el, w) => {
+      const proto = el.tagName === "SELECT" ? HTMLSelectElement.prototype
+        : el.tagName === "TEXTAREA" ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
+      Object.getOwnPropertyDescriptor(proto, "value").set.call(el, String(w));
+      el.dispatchEvent(new Event("input", { bubbles: true }));
+      el.dispatchEvent(new Event("change", { bubbles: true }));
+    };
+    const form = document.querySelector(".koo-form .fp-form");
+    if (!form) return { ok: false, grund: "le formulaire (.koo-form .fp-form) ne s est pas ouvert" };
+    const selects = [...form.querySelectorAll("select")];
+    if (selects.length < 2) return { ok: false, grund: `le formulaire porte ${selects.length} liste(s) deroulante(s), deux sont attendues (Periode, Abteilung)` };
+    // Les OPTIONS portent un libelle traduit et une valeur brute : on vise la valeur.
+    if (![...selects[0].options].some((x) => x.value === periode)) return { ok: false, grund: `la liste « Periode » n offre pas la valeur « ${periode} »` };
+    setze(selects[0], periode);
+    if (![...selects[1].options].some((x) => x.value === rolle)) return { ok: false, grund: `la liste « Abteilung » n offre pas la valeur « ${rolle} »` };
+    setze(selects[1], rolle);
+    const dat = form.querySelector('input[type="date"]');
+    if (!dat) return { ok: false, grund: "le champ « Datum » (input[type=date]) est absent" };
+    setze(dat, datum);
+    const titelFeld = [...form.querySelectorAll("input")].find((i) => i.type !== "date");
+    if (!titelFeld) return { ok: false, grund: "le champ « Titel » est absent du formulaire" };
+    setze(titelFeld, titel);
+    const ta = form.querySelector("textarea");
+    if (ta && beschreibung) setze(ta, beschreibung);
+    return { ok: true, periode, rolle, datum, titel };
+  }, { titel, periode, datum: tag, rolle, beschreibung });
+  if (!gefuellt.ok) return { ok: false, grund: gefuellt.grund };
+  await warten(300);
+
+  const abgeschickt = await page.evaluate(() => {
+    const b = document.querySelector(".koo-form .kf-lt-akt .btn-prim");
+    if (!b || b.disabled) return false;
+    b.scrollIntoView({ block: "center" }); b.click(); return true;
+  });
+  if (!abgeschickt) return { ok: false, grund: "le bouton « Speichern » (.koo-form .kf-lt-akt .btn-prim) est absent ou desactive" };
+
+  // L EFFET, jamais le clic : le formulaire se referme et la carte parait.
+  const da = await bisWahr(() => zielLesen(page, titel), (z) => z.da, 30);
+  await schreibungenAbwarten(page, 45);
+  if (!da.ok) {
+    return { ok: false, tag,
+      grund: `le Ziel « ${titel} » n apparait pas dans la liste apres l enregistrement (jour de la page : ${tag})`,
+      gelesen: da.wert };
+  }
+  return { ok: true, schon: false, tag, gelesen: da.wert };
+}
+
+/** Efface, par le 🗑 de sa carte, un Ziel que CE lot vient de semer — et rien
+ *  d autre : le titre porte le tampon LAUF. Sans ce retrait, les Ziele du banc
+ *  entreraient dans `zielFortschritt`, le taux d atteinte que la GF relit.
+ *  Best-effort : le resultat part dans `lu`, il ne decide d aucun verdict. */
+async function zielAufraeumen(page, o, titel) {
+  try {
+    const nav = await zuZiele(page, o);
+    if (!nav.ok) return { ok: false, grund: `ecran Ziele non atteint : ${nav.grund || "?"}` };
+    const da = await bisWahr(() => zielLesen(page, titel), (z) => z.da, 15);
+    if (!da.ok) return { ok: true, schon_weg: true };
+    const geklickt = await zielKnopf(page, titel, "🗑");
+    if (!geklickt.ok) return { ok: false, grund: geklickt.grund };
+    const box = await boxDurchlaufen(page);
+    if (!box.ok) return { ok: false, grund: box.grund };
+    await schreibungenAbwarten(page, 45);
+    const weg = await bisWahr(() => zielLesen(page, titel), (z) => z.da === false, 20);
+    return { ok: weg.ok, grund: weg.ok ? null : "le Ziel seme par ce lot est toujours dans la liste" };
+  } catch (e) { return { ok: false, grund: String((e && e.message) || e) }; }
+}
+
+/** La Rückmeldung de l Abteilung, depuis SON ecran (« Meine Aufgaben » ›
+ *  MEINE ZIELE). C est la precondition de la Prüfung, et elle n existe nulle
+ *  part ailleurs : la porte `zielStatus` refuse « gemeldet » comme cible
+ *  (« Die Rückmeldung meldet die Abteilung selbst »). */
+async function zielRueckmelden(page, o, titel, notiz) {
+  const nav = await zuMeineAufgaben(page, o);
+  if (!nav.ok) return { ok: false, grund: `ecran « Meine Aufgaben » non atteint : ${nav.grund || "?"}` };
+  const da = await bisWahr(() => zielLesen(page, titel), (z) => z.da, 20);
+  if (!da.ok) {
+    return { ok: false, grund: `le Ziel « ${titel} » n apparait pas dans le bloc MEINE ZIELE du profil : il ne vise peut-etre pas l Abteilung « teamleiter »` };
+  }
+  const geklickt = await zielKnopf(page, titel, "✓");
+  if (!geklickt.ok) return { ok: false, grund: `le bouton « ✓ Erledigt melden » est absent de la tuile : ${geklickt.grund}`, knoepfe: geklickt.knoepfe };
+  const box = await boxDurchlaufen(page, { eingabe: notiz });
+  if (!box.ok) return { ok: false, grund: `la boite « Ziel als erledigt melden? » : ${box.grund}`, box };
+  await schreibungenAbwarten(page, 45);
+  return { ok: true, box: box.gelesen };
+}
+
+// ---- Les Berichte (TodoEcke › BERICHT AN DIE LEITUNG, puis koord) ---------
+
+/** Le rapport existe-t-il DEJA quelque part dans le monde du cockpit ? On le
+ *  cherche la ou il VIT — la liste complete (📥) et l ARCHIV (🗂) — jamais dans
+ *  « Meine Berichte », qui n est qu un accuse de reception tronque aux TROIS
+ *  derniers (TodoEcke.jsx : `.slice(0, 3)`). Chercher la-bas ferait semer un
+ *  second rapport homonyme des que la campagne en porte trois plus recents. */
+async function berichtSuchen(page, o, titel) {
+  const nav = await zuKoord(page, o);
+  if (!nav.ok) return { ok: false, grund: `cockpit Koordination non atteint : ${nav.grund || "?"}` };
+  const bereit = await sektionAbwarten(page, "📥");
+  if (!bereit.ok) return { ok: false, grund: "le cockpit reste au squelette : la section « 📥 » (BERICHTE DER ABTEILUNGEN) ne se rend pas" };
+  const alle = await alleBerichteZeigen(page);
+  if (!alle.ok) return { ok: false, grund: alle.grund };
+  await warten(600);
+  const inListe = await berichtLesen(page, titel, "📥");
+  if (inListe.da) return { ok: true, wo: "📥", gelesen: inListe };
+  const auf = await archivOeffnen(page);
+  if (!auf.ok) return { ok: true, wo: null, archiv_unlesbar: auf.grund };
+  await warten(600);
+  const imArchiv = await berichtLesen(page, titel, "🗂");
+  return { ok: true, wo: imArchiv.da ? "🗂" : null, gelesen: imArchiv.da ? imArchiv : null };
+}
+
+/** Envoie un Bericht depuis le coin « Meine Aufgaben » du profil. Il arrive
+ *  alors dans SON propre bloc « BERICHTE DER ABTEILUNGEN » (koord), qui est
+ *  l ecran vers lequel pointe sa cloche (BERICHT_ZIEL.teamleiter="koord").
+ *  C est LA que l envoi se prouve — pas dans l accuse de reception de
+ *  l auteur, qui ne montre que trois lignes. */
+async function berichtSenden(page, o, titel, text) {
+  // ① Existe-t-il deja ? (rejeu) — la question se pose la ou il vivrait.
+  const vorher = await berichtSuchen(page, o, titel);
+  if (!vorher.ok) return { ok: false, grund: vorher.grund };
+  if (vorher.wo) return { ok: true, schon: true, wo: vorher.wo, gelesen: vorher.gelesen };
+
+  const nav = await zuMeineAufgaben(page, o);
+  if (!nav.ok) return { ok: false, grund: `ecran « Meine Aufgaben » non atteint : ${nav.grund || "?"}` };
+  const bereit = await sektionAbwarten(page, "📤");
+  if (!bereit.ok) return { ok: false, grund: "la section « 📤 » (BERICHT AN DIE LEITUNG) ne se rend pas sur l ecran « Meine Aufgaben »" };
+
+  const geoeffnet = await page.evaluate(() => {
+    const sek = [...document.querySelectorAll("section.sec")].find((s) => {
+      const x = s.querySelector(".sec-n");
+      return x && (x.innerText || "").includes("📤");
+    });
+    if (!sek) return { ok: false, grund: "aucune section « 📤 » (BERICHT AN DIE LEITUNG) sur l ecran « Meine Aufgaben »" };
+    if (sek.querySelector(".fp-form")) return { ok: true, schon: true };
+    const b = sek.querySelector(".sec-h button");
+    if (!b) return { ok: false, grund: "le bouton « ＋ Bericht » est absent de l en-tete de section" };
+    b.scrollIntoView({ block: "center" }); b.click();
+    return { ok: true, schon: false };
+  });
+  if (!geoeffnet.ok) return { ok: false, grund: geoeffnet.grund };
+  await warten(500);
+
+  const gefuellt = await page.evaluate(({ titel, text, datum }) => {
+    const setze = (el, w) => {
+      const proto = el.tagName === "TEXTAREA" ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
+      Object.getOwnPropertyDescriptor(proto, "value").set.call(el, String(w));
+      el.dispatchEvent(new Event("input", { bubbles: true }));
+      el.dispatchEvent(new Event("change", { bubbles: true }));
+    };
+    const sek = [...document.querySelectorAll("section.sec")].find((s) => {
+      const x = s.querySelector(".sec-n");
+      return x && (x.innerText || "").includes("📤");
+    });
+    const form = sek && sek.querySelector(".fp-form");
+    if (!form) return { ok: false, grund: "le formulaire du Bericht ne s est pas ouvert" };
+    const dat = form.querySelector('input[type="date"]');
+    if (dat) setze(dat, datum);
+    const titelFeld = [...form.querySelectorAll("input")].find((i) => i.type !== "date");
+    if (!titelFeld) return { ok: false, grund: "le champ « Titel » est absent du formulaire" };
+    setze(titelFeld, titel);
+    const ta = form.querySelector("textarea");
+    if (!ta) return { ok: false, grund: "le champ « Text » est absent du formulaire" };
+    setze(ta, text);
+    return { ok: true };
+  }, { titel, text, datum: await seitenTag(page) });
+  if (!gefuellt.ok) return { ok: false, grund: gefuellt.grund };
+  await warten(300);
+
+  const abgeschickt = await page.evaluate(() => {
+    const sek = [...document.querySelectorAll("section.sec")].find((s) => {
+      const x = s.querySelector(".sec-n");
+      return x && (x.innerText || "").includes("📤");
+    });
+    const b = sek && sek.querySelector(".kf-lt-akt .btn-prim");
+    if (!b || b.disabled) return false;
+    b.scrollIntoView({ block: "center" }); b.click(); return true;
+  });
+  if (!abgeschickt) return { ok: false, grund: "le bouton « Senden » du Bericht est absent ou desactive" };
+
+  // ② LE FORMULAIRE SE REFERME — `setF(null)` n arrive qu apres un depot
+  // reussi (TodoEcke.jsx `senden`), un refus laisse la saisie et un toast.
+  const zu = await bisWahr(
+    () => page.evaluate(() => {
+      const sek = [...document.querySelectorAll("section.sec")].find((s) => {
+        const x = s.querySelector(".sec-n");
+        return x && (x.innerText || "").includes("📤");
+      });
+      return sek ? !sek.querySelector(".fp-form") : null;
+    }),
+    (x) => x === true, 30);
+  await schreibungenAbwarten(page, 45);
+  if (!zu.ok) return { ok: false, grund: `le formulaire du Bericht « ${titel} » ne se referme pas : la porte a refuse le depot` };
+
+  // ③ L EFFET, LA OU LE RAPPORT VIT VRAIMENT. « Meine Berichte » ne montre
+  // que les TROIS derniers de l Abteilung : un rapport parfaitement enregistre
+  // en sort des que la campagne en porte trois plus recents, et l ecran se
+  // lirait comme un refus. La liste complete du cockpit, elle, les porte tous.
+  const angekommen = await berichtSuchen(page, o, titel);
+  if (!angekommen.ok) return { ok: false, grund: angekommen.grund };
+  if (angekommen.wo !== "📥") {
+    return { ok: false,
+      grund: `le Bericht « ${titel} » n arrive pas dans la liste « BERICHTE DER ABTEILUNGEN » du cockpit apres l envoi${angekommen.wo ? ` (trouve dans « ${angekommen.wo} »)` : ""}` };
+  }
+  return { ok: true, schon: false, wo: "📥", gelesen: angekommen.gelesen };
+}
+
+/** Range le rapport que CE lot a envoye — « 🗂 Archivieren » range sans
+ *  detruire. C est le SEUL retrait que ce profil ait sur un Bericht : la
+ *  corbeille appartient a la GF et a l Administrator, et c est le bord meme de
+ *  la fiche. Best-effort : le resultat part dans `lu`, il ne decide rien. */
+async function berichtAufraeumen(page, o, titel) {
+  try {
+    const wo = await berichtSuchen(page, o, titel);
+    if (!wo.ok) return { ok: false, grund: wo.grund };
+    if (wo.wo !== "📥") return { ok: true, schon_weg: true, wo: wo.wo };
+    const geklickt = await berichtKnopf(page, titel, "📥", "🗂");
+    if (!geklickt.ok) return { ok: false, grund: geklickt.grund };
+    await schreibungenAbwarten(page, 45);
+    const weg = await bisWahr(() => berichtLesen(page, titel, "📥"), (b) => b.da === false, 20);
+    return { ok: weg.ok, wo: "🗂",
+      grund: weg.ok ? null : "le rapport du banc est toujours dans la liste courante apres son rangement" };
+  } catch (e) { return { ok: false, grund: String((e && e.message) || e) }; }
+}
+
+/** Deplie la boite complete des Berichte (« Alle Berichte ») pour que la
+ *  lecture ne depende pas du repli « dernier par Abteilung ». L etat se
+ *  reconnait a la barre de filtres, qui n existe QUE dans ce mode. */
+async function alleBerichteZeigen(page) {
+  return page.evaluate(() => {
+    const sek = [...document.querySelectorAll("section.sec")].find((s) => {
+      const x = s.querySelector(".sec-n");
+      return x && (x.innerText || "").includes("📥");
+    });
+    if (!sek) return { ok: false, grund: "aucune section « 📥 » (BERICHTE DER ABTEILUNGEN)" };
+    if (sek.querySelector('[data-testid="bericht-filter"]')) return { ok: true, schon: true };
+    const b = sek.querySelector(".sec-h button");
+    if (!b) return { ok: false, grund: "le bouton « Alle Berichte » est absent" };
+    b.click();
+    return { ok: true, schon: false };
+  });
+}
+
+/** Deplie le bloc ARCHIV (« ▸ Aufklappen »). */
+async function archivOeffnen(page) {
+  return page.evaluate(() => {
+    const sek = [...document.querySelectorAll("section.sec")].find((s) => {
+      const x = s.querySelector(".sec-n");
+      return x && (x.innerText || "").includes("🗂");
+    });
+    if (!sek) return { ok: false, grund: "aucune section « 🗂 » (ARCHIV) sur le cockpit" };
+    if (sek.querySelector(".sec-b")) return { ok: true, schon: true };
+    const b = sek.querySelector(".sec-h button");
+    if (!b) return { ok: false, grund: "le bouton « ▸ Aufklappen » est absent de l ARCHIV" };
+    b.click();
+    return { ok: true, schon: false };
+  });
+}
+
+/** La carte d un Bericht, dans la boite courante (📥) ou dans l ARCHIV (🗂). */
+const berichtLesen = (page, titel, zeichen) => page.evaluate(({ t, z }) => {
+  const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+  const sek = [...document.querySelectorAll("section.sec")].find((s) => {
+    const x = s.querySelector(".sec-n");
+    return x && (x.innerText || "").includes(z);
+  });
+  if (!sek) return { sektion: false, da: false };
+  const karten = [...sek.querySelectorAll(".kf-item")]
+    .filter((k) => n((k.querySelector(".kf-item-t") || {}).innerText).includes(t));
+  if (!karten.length) return { sektion: true, da: false, kopf: n((sek.querySelector(".sec-t") || {}).innerText) };
+  const k = karten[0];
+  const status = k.querySelector('[data-testid="bericht-status"]');
+  return {
+    sektion: true, da: true, anzahl: karten.length,
+    kopf: n((sek.querySelector(".sec-t") || {}).innerText),
+    titel: n((k.querySelector(".kf-item-t") || {}).innerText),
+    status: status ? { text: n(status.innerText), farbe: String(status.className || "").replace("kf-chip", "").trim() } : null,
+    chips: [...k.querySelectorAll(".kf-item-h .kf-chip")].map((c) => n(c.innerText)),
+    // L accuse de lecture : « 👁 gelesen von … ». Il n existe qu apres la lecture.
+    gelesen: n((k.querySelector('[data-testid="bericht-gelesen"]') || {}).innerText) || null,
+    text: n((k.querySelector(".kf-item-g") || {}).innerText),
+    knoepfe: [...k.querySelectorAll(".kf-lt-akt button")].map((b) => n(b.innerText)),
+  };
+}, { t: titel, z: zeichen });
+
+/** Clique, DANS la carte d un Bericht, le bouton qui commence par `zeichen`
+ *  (📖 Lesen, 🗂 Archivieren, ↩ Wiederherstellen). Ces signes ne sont pas
+ *  traduits ; les libelles, eux, le sont. */
+const berichtKnopf = (page, titel, sektionZeichen, zeichen) => page.evaluate(({ t, s, z }) => {
+  const n = (x) => String(x || "").replace(/\s+/g, " ").trim();
+  const sek = [...document.querySelectorAll("section.sec")].find((x) => {
+    const c = x.querySelector(".sec-n");
+    return c && (c.innerText || "").includes(s);
+  });
+  if (!sek) return { ok: false, grund: `aucune section « ${s} »` };
+  const k = [...sek.querySelectorAll(".kf-item")]
+    .find((x) => n((x.querySelector(".kf-item-t") || {}).innerText).includes(t));
+  if (!k) return { ok: false, grund: `aucune carte « ${t} » dans la section « ${s} »` };
+  const akt = k.querySelector(".kf-lt-akt");
+  if (!akt) return { ok: false, grund: "la barre d actions de la carte est absente" };
+  const b = [...akt.querySelectorAll("button")]
+    .filter((x) => n(x.innerText).startsWith(z) && !x.disabled && x.getBoundingClientRect().height > 0)[0];
+  if (!b) {
+    return { ok: false, grund: `aucun bouton actif commencant par « ${z} » dans la carte`,
+      knoepfe: [...akt.querySelectorAll("button")].map((x) => n(x.innerText)) };
+  }
+  b.scrollIntoView({ block: "center" }); b.click();
+  return { ok: true, text: n(b.innerText) };
+}, { t: titel, s: sektionZeichen, z: zeichen });
+
+// ---- La Durchfuehrung (DurchfuehrungBoard + PraesenzKontrolle) ------------
+
+/** Passe le filtre de « DURCHFÜHRUNG DER SCHICHTEN » sur « Alle » : sans lui,
+ *  seules les lignes encore ouvertes se rendent, et une semaine deja
+ *  constatee paraitrait vide. La section se reconnait a ses quatre Kpi ;
+ *  le bouton voulu est celui qui ne porte PAS la classe `on`. */
+async function alleSchichtenZeigen(page) {
+  return page.evaluate(() => {
+    const sek = [...document.querySelectorAll("section.sec")]
+      .find((s) => s.querySelector(".sec-b .kpis") && s.querySelectorAll(".sec-act button").length === 2
+        && !s.querySelector(".taa-kpi"));
+    if (!sek) return { ok: false, grund: "aucune section « DURCHFÜHRUNG DER SCHICHTEN » (quatre Kpi + deux boutons de filtre)" };
+    const knoepfe = [...sek.querySelectorAll(".sec-act button")];
+    const aus = knoepfe.find((b) => !/(^|\s)on(\s|$)/.test(b.className));
+    if (!aus) return { ok: true, schon: true };
+    aus.click();
+    return { ok: true, schon: false };
+  });
+}
+
+/** Les lignes de « BEENDETE SCHICHTEN », avec leur pastille (green / red /
+ *  slate) et les signes de leurs boutons. */
+const schichtenLesen = (page) => page.evaluate(() => {
+  const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+  const sek = [...document.querySelectorAll("section.sec")].find((s) => {
+    const x = s.querySelector(".sec-n");
+    return x && (x.innerText || "").includes("📋");
+  });
+  if (!sek) return { sektion: false, zeilen: [] };
+  return {
+    sektion: true,
+    kopf: n((sek.querySelector(".sec-t") || {}).innerText),
+    leer: !!sek.querySelector(".empty"),
+    zeilen: [...sek.querySelectorAll(".sec-b > .kf-item")].map((k) => {
+      const chips = [...k.querySelectorAll(".kf-item-h .kf-chip")];
+      const chip = chips[chips.length - 1];
+      return {
+        name: n((k.querySelector(".kf-item-t") || {}).innerText),
+        wo: n((k.querySelector(".kf-item-h .kf-item-g") || {}).innerText),
+        pastille: chip ? String(chip.className || "").replace("kf-chip", "").trim() : null,
+        pastilleText: n((chip || {}).innerText),
+        knoepfe: [...k.querySelectorAll(".kf-lt-akt button")].map((b) => n(b.innerText)),
+      };
+    }),
+  };
+});
+
+/** Clique, DANS la ligne d une Schicht (nom + chantier), le bouton qui
+ *  commence par `zeichen` (✓ Durchgeführt, ✗ Nicht durchgeführt,
+ *  ↩ Feststellung zurücknehmen). */
+const schichtKnopf = (page, name, wo, zeichen) => page.evaluate(({ na, wo, z }) => {
+  const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+  const sek = [...document.querySelectorAll("section.sec")].find((s) => {
+    const x = s.querySelector(".sec-n");
+    return x && (x.innerText || "").includes("📋");
+  });
+  if (!sek) return { ok: false, grund: "section « BEENDETE SCHICHTEN » absente" };
+  const k = [...sek.querySelectorAll(".sec-b > .kf-item")].find((x) =>
+    n((x.querySelector(".kf-item-t") || {}).innerText) === na
+    && n((x.querySelector(".kf-item-h .kf-item-g") || {}).innerText) === wo);
+  if (!k) return { ok: false, grund: `aucune ligne « ${na} · ${wo} »` };
+  const b = [...k.querySelectorAll(".kf-lt-akt button")]
+    .filter((x) => n(x.innerText).startsWith(z) && !x.disabled && x.getBoundingClientRect().height > 0)[0];
+  if (!b) {
+    return { ok: false, grund: `aucun bouton actif commencant par « ${z} » dans la ligne`,
+      knoepfe: [...k.querySelectorAll(".kf-lt-akt button")].map((x) => n(x.innerText) + (x.disabled ? " [zu]" : "")) };
+  }
+  b.scrollIntoView({ block: "center" }); b.click();
+  return { ok: true, text: n(b.innerText) };
+}, { na: name, wo, z: zeichen });
+
+/** Les cartes de la Präsenz-Kontrolle et leurs lignes de personnes. */
+const praesenzLesen = (page) => page.evaluate(() => {
+  const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+  const wurzel = document.querySelector(".pkx");
+  if (!wurzel) return { panel: false, karten: [] };
+  return {
+    panel: true,
+    hinweise: [...wurzel.querySelectorAll(":scope > .hint")].map((h) => n(h.innerText).slice(0, 160)),
+    karten: [...wurzel.querySelectorAll(".pkx-card")].map((k, i) => {
+      const chip = k.querySelector(".pkx-h .wchip");
+      return {
+        i,
+        baustelle: n((k.querySelector(".pkx-h b") || {}).innerText),
+        tag: n((k.querySelector(".pkx-tag") || {}).innerText),
+        statusFarbe: chip ? String(chip.className || "").replace("wchip", "").trim() : null,
+        statusText: n((chip || {}).innerText),
+        bilanz: n((k.querySelector(".pkx-bilanz") || {}).innerText),
+        // S63 : la ligne d avertissement des absents non constates. Sa presence
+        // fait REFUSER la cloture : une carte qui la porte n est pas jouable.
+        warnung: [...k.querySelectorAll(":scope > .fns")].map((f) => n(f.innerText))
+          .find((t) => t.startsWith("⚠")) || null,
+        aktionen: [...k.querySelectorAll(".pkx-actions button")].map((b) => n(b.innerText)),
+        personen: [...k.querySelectorAll(".pk-zeile")].map((z, j) => {
+          const st = z.querySelector(".pk-status .wchip");
+          const diff = z.querySelector(".pk-diff .wchip");
+          return {
+            j,
+            name: n((z.querySelector(".pkx-name b") || {}).innerText),
+            soll: n((z.querySelector(".pk-soll") || {}).innerText),
+            ist: n((z.querySelector(".pk-real") || {}).innerText),
+            istFelder: z.querySelectorAll(".pkx-ist input").length,
+            statusFarbe: st ? String(st.className || "").replace("wchip", "").trim() : null,
+            statusText: n((st || {}).innerText),
+            differenz: diff ? { text: n(diff.innerText), farbe: String(diff.className || "").replace("wchip", "").trim() } : null,
+            grund: n((z.querySelector(".pk-grund") || {}).innerText) || null,
+            geste: [...z.querySelectorAll(".anw-btns button")].map((b) => n(b.innerText)),
+          };
+        }),
+      };
+    }),
+  };
+});
+
+// ============================================================
+//  LA TABLE DES GESTES. L ordre suit celui du document ; chaque geste est
+//  autonome — il atteint son ecran et fabrique lui-meme sa precondition.
+// ============================================================
+export const GESTE = {
+
+  // ----------------------------------------------------------
+  //  S57 · Ziele › Prüfung (Abschließen / Unzureichend)
+  //
+  //  Fiche : un Ziel « 📩 Rückmeldung: erledigt » se tranche par « ✓
+  //  Abschließen » (→ erreicht) ou par « ↩ Unzureichend » avec un champ
+  //  OBLIGATOIRE (« Was ist nachzubessern? »). Les deux moities se jouent
+  //  ici, dans l ordre ou un homme les ferait : on rend d abord l objectif
+  //  (la boucle se rouvre), l Abteilung remelde, puis on le clot.
+  //
+  //  La precondition — un Ziel au statut « gemeldet » — ne peut PAS venir de
+  //  cet ecran : la porte `zielStatus` refuse « gemeldet » comme cible. Elle
+  //  vient donc de l ecran de l Abteilung (« Meine Aufgaben » › MEINE ZIELE),
+  //  le seul qui porte `zielRueckmelden`, et c est pourquoi le Ziel est pose
+  //  SUR l Abteilung « teamleiter ».
+  //
+  //  Ce qui est relu, dans cet ordre : la pastille bleue et la note « 📩 » de
+  //  la Rückmeldung ; puis la pastille orange et la consigne « ↩ Nachzubessern »
+  //  apres le renvoi ; puis la pastille verte apres la cloture. La garde du
+  //  champ Pflicht est mesuree DANS la boite ET JUGEE : un bouton ouvert sans
+  //  texte fait sortir ce geste en FAIL.
+  //
+  //  Le Ziel porte le jour de l HORLOGE DE LA PAGE (sans quoi ZieleTab ne le
+  //  montre pas), et il est EFFACE a la fin par son 🗑 : un objectif du banc
+  //  laisse « erreicht » entrerait dans le taux d atteinte que la GF relit.
+  // ----------------------------------------------------------
+  "teamleiter-ziel-pruefung": async (page, o) => {
+    const titel = NOM_ZIEL_PRUEF;
+    const angelegt = await zielAnlegen(page, o, titel, { beschreibung: "Bloc BE — Prüfung der Rückmeldung." });
+    if (!angelegt.ok) return { statut: "BLOCKED", lu: angelegt, grund: `precondition impossible (Ziel a juger) : ${angelegt.grund}` };
+
+    const gemeldet = await zielRueckmelden(page, o, titel, "Bloc BE — Arbeit erledigt, bitte prüfen.");
+    if (!gemeldet.ok) return { statut: "BLOCKED", lu: { angelegt: angelegt.gelesen, gemeldet }, grund: `precondition impossible (Rückmeldung de l Abteilung) : ${gemeldet.grund}` };
+
+    const nav = await zuZiele(page, o);
+    if (!nav.ok) return { statut: "BLOCKED", lu: nav, grund: `ecran Ziele non atteint : ${nav.grund || "?"}` };
+
+    // ① Le Ziel est-il bien sous les yeux du poseur, en « gemeldet », avec la note ?
+    const beiPoseur = await bisWahr(() => zielLesen(page, titel), (z) => z.da && z.farbe === "blau", 25);
+    const z0 = beiPoseur.wert;
+    if (!beiPoseur.ok) {
+      return { statut: "FAIL", lu: z0,
+        grund: `le Ziel devrait etre « gemeldet » (pastille bleue) chez le poseur, l ecran rend « ${(z0 && z0.farbe) || "rien"} »` };
+    }
+    if (!z0.rueckmeldung) {
+      return { statut: "FAIL", lu: z0, grund: "la note de l Abteilung (« 📩 … ») n est pas affichee sous le Ziel : la Prüfung se ferait a l aveugle (bord de la fiche)" };
+    }
+
+    // ② « ↩ Unzureichend » — le champ est obligatoire, la consigne revient sur la carte.
+    const nachbesserung = "Bloc BE — es fehlt noch der Nachweis der zweiten Schicht.";
+    const zurueck = await zielKnopf(page, titel, "↩");
+    if (!zurueck.ok) return { statut: "BLOCKED", lu: { z0, zurueck }, grund: `le bouton « ↩ Unzureichend » est absent d un Ziel gemeldet : ${zurueck.grund}` };
+    // `pflicht` : « Was ist nachzubessern? » est declare obligatoire par la
+    // porte (zielUnzureichendFrage). La garde est donc JUGEE, pas seulement lue.
+    const boxZurueck = await boxDurchlaufen(page, { eingabe: nachbesserung, pflicht: true });
+    if (!boxZurueck.ok) return { statut: "FAIL", lu: { z0, boxZurueck }, grund: `la boite « Ziel zurückgeben? » : ${boxZurueck.grund}` };
+    await schreibungenAbwarten(page, 45);
+    const nachZurueck = await bisWahr(() => zielLesen(page, titel), (z) => z.da && z.farbe === "orange", 25);
+    const z1 = nachZurueck.wert;
+    if (!nachZurueck.ok) {
+      return { statut: "FAIL", lu: { z0, z1, boxZurueck },
+        grund: `apres « Unzureichend » la pastille devrait etre orange, l ecran rend « ${(z1 && z1.farbe) || "rien"} »` };
+    }
+    if (!z1.nachbesserung || !z1.nachbesserung.includes("Nachweis")) {
+      return { statut: "FAIL", lu: { z0, z1 }, grund: "la consigne de renvoi (« ↩ Nachzubessern: … ») n est pas relue sur la carte" };
+    }
+
+    // ③ L Abteilung remelde, puis « ✓ Abschließen » clot pour de bon.
+    const gemeldet2 = await zielRueckmelden(page, o, titel, "Bloc BE — Nachweis nachgereicht.");
+    if (!gemeldet2.ok) return { statut: "FAIL", lu: { z1, gemeldet2 }, grund: `la boucle ne se rouvre pas : ${gemeldet2.grund}` };
+    const nav2 = await zuZiele(page, o);
+    if (!nav2.ok) return { statut: "BLOCKED", lu: nav2, grund: `ecran Ziele non atteint : ${nav2.grund || "?"}` };
+    const wiederGemeldet = await bisWahr(() => zielLesen(page, titel), (z) => z.da && z.farbe === "blau", 25);
+    if (!wiederGemeldet.ok) {
+      return { statut: "FAIL", lu: { z2: wiederGemeldet.wert },
+        grund: "le Ziel ne repasse pas en « gemeldet » apres la seconde Rückmeldung" };
+    }
+    const ab = await zielKnopf(page, titel, "✓");
+    if (!ab.ok) return { statut: "BLOCKED", lu: { z2: wiederGemeldet.wert, ab }, grund: `le bouton « ✓ Abschließen » est absent : ${ab.grund}` };
+    const boxAb = await boxDurchlaufen(page);
+    if (!boxAb.ok) return { statut: "FAIL", lu: { boxAb }, grund: `la boite « Ziel abschließen? » : ${boxAb.grund}` };
+    await schreibungenAbwarten(page, 45);
+    const nachAb = await bisWahr(() => zielLesen(page, titel), (z) => z.da && z.farbe === "gruen", 25);
+    const z3 = nachAb.wert;
+    if (!nachAb.ok) {
+      return { statut: "FAIL", lu: { z3, boxAb },
+        grund: `apres « Abschließen » la pastille devrait etre verte (erreicht), l ecran rend « ${(z3 && z3.farbe) || "rien"} »` };
+    }
+    if (!z3.erreichtAm) {
+      return { statut: "FAIL", lu: z3, grund: "le jour d atteinte (« ✓ erreicht am … », regle S74) n est pas ecrit sur la carte apres la Prüfung" };
+    }
+    // Le Ziel de ce lot repart : laisse « erreicht », il gonflerait le taux
+    // d atteinte du jour que la GF relit (`zielFortschritt`).
+    const aufgeraeumt = await zielAufraeumen(page, o, titel);
+    return { statut: "PASS", lu: {
+      titel, tag_der_seite: angelegt.tag || null,
+      gemeldet: { farbe: z0.farbe, chip: z0.statusChip, note: z0.rueckmeldung, knoepfe: z0.knoepfe.map((k) => k.text) },
+      boite_zurueckgeben: boxZurueck.gelesen,
+      // La garde du champ Pflicht est JUGEE dans boxDurchlaufen : si le bouton
+      // avait ete ouvert sans texte, ce geste serait deja sorti en FAIL.
+      ok_frei_ohne_text: boxZurueck.okFreiOhneText, ok_frei_mit_text: boxZurueck.okFreiMitText,
+      pflicht_garde_geprueft: true,
+      unzureichend: { farbe: z1.farbe, chip: z1.statusChip, nachbesserung: z1.nachbesserung },
+      boite_abschliessen: boxAb.gelesen,
+      erreicht: { farbe: z3.farbe, chip: z3.statusChip, erreichtAm: z3.erreichtAm },
+      aufgeraeumt,
+    } };
+  },
+
+  // ----------------------------------------------------------
+  //  S57 · Ziele › erreicht / verfehlt / offen (verdict direct)
+  //
+  //  Fiche : les trois verdicts sont accessibles a tout moment, sans
+  //  Rückmeldung, sur toute ligne de Ziel (sauf celui de l etat courant).
+  //  Bord de la fiche, regle S74 : « ↺ offen » sur un Ziel deja « erreicht »
+  //  NE REECRIT PAS `erreichtAm` — le passe ne se reecrit pas. On le mesure :
+  //  la date d atteinte doit survivre au retour a « offen ».
+  // ----------------------------------------------------------
+  "teamleiter-ziel-verdict-manuel": async (page, o) => {
+    const titel = NOM_ZIEL_URTEIL;
+    const angelegt = await zielAnlegen(page, o, titel, { beschreibung: "Bloc BE — Urteil ohne Rückmeldung." });
+    if (!angelegt.ok) return { statut: "BLOCKED", lu: angelegt, grund: `precondition impossible (Ziel a juger) : ${angelegt.grund}` };
+
+    const anfangs = await zielLesen(page, titel);
+    if (!anfangs.da) return { statut: "FAIL", lu: anfangs, grund: "le Ziel cree n est pas relu sur l ecran Ziele" };
+
+    const schritte = [];
+    // Les trois verdicts, chacun relu a sa pastille. « ✓ » vaut ici
+    // « erreicht » : le Ziel n est pas « gemeldet », donc « Abschließen »
+    // n est pas rendu (TeamleiterBereich.jsx l.1014-1018).
+    for (const [zeichen, farbe] of [["✓", "gruen"], ["✗", "rot"], ["↺", "grau"]]) {
+      const geklickt = await zielKnopf(page, titel, zeichen);
+      if (!geklickt.ok) {
+        return { statut: "BLOCKED", lu: { schritte, geklickt },
+          grund: `le bouton « ${zeichen} » est absent de la carte : ${geklickt.grund}` };
+      }
+      await schreibungenAbwarten(page, 45);
+      const nach = await bisWahr(() => zielLesen(page, titel), (z) => z.da && z.farbe === farbe, 25);
+      const zz = nach.wert;
+      schritte.push({ zeichen, knopf: geklickt.text, sichtbar: geklickt.sichtbar,
+        farbe: zz && zz.farbe, chip: zz && zz.statusChip, erreichtAm: zz && zz.erreichtAm });
+      if (!nach.ok) {
+        return { statut: "FAIL", lu: { schritte },
+          grund: `apres « ${(geklickt.text || zeichen)} » la pastille devrait etre « ${farbe} », l ecran rend « ${(zz && zz.farbe) || "rien"} »` };
+      }
+    }
+
+    // Le bord de la fiche : la date d atteinte a survecu aux deux verdicts suivants.
+    const letzter = schritte[schritte.length - 1];
+    if (!letzter.erreichtAm) {
+      return { statut: "FAIL", lu: { schritte },
+        grund: "regle S74 : « ↺ offen » a efface le jour d atteinte, alors qu il ne doit jamais se reecrire" };
+    }
+    // Le Ziel de ce lot repart — il resterait sinon « offen » dans la periode
+    // du jour, avec sa date d atteinte, a chaque lancement.
+    const aufgeraeumt = await zielAufraeumen(page, o, titel);
+    return { statut: "PASS", lu: { titel, tag_der_seite: angelegt.tag || null,
+      anfangs: { farbe: anfangs.farbe, chip: anfangs.statusChip }, schritte,
+      erreicht_am_ueberlebt: letzter.erreichtAm, aufgeraeumt } };
+  },
+
+  // ----------------------------------------------------------
+  //  S57 · Ziele › 🗑 Ziel löschen
+  //
+  //  Fiche : question de danger (« Das Ziel wird endgültig entfernt — auch
+  //  das, was daran schon erreicht war »), puis le Ziel disparait, sans
+  //  corbeille. La carte effacee est celle que CE lot vient de creer : aucun
+  //  objectif de la campagne n est touche (ordre du 13.09).
+  //
+  //  Pour que la phrase de la boite dise vrai — « auch das, was daran schon
+  //  erreicht war » — le Ziel est d abord porte a « erreicht » : on efface
+  //  donc un objectif qui avait bien quelque chose a perdre.
+  // ----------------------------------------------------------
+  "teamleiter-ziel-loeschen": async (page, o) => {
+    const titel = NOM_ZIEL_LOESCH;
+    const angelegt = await zielAnlegen(page, o, titel, { beschreibung: "Bloc BE — Ziel, das gelöscht wird." });
+    if (!angelegt.ok) return { statut: "BLOCKED", lu: angelegt, grund: `precondition impossible (Ziel a effacer) : ${angelegt.grund}` };
+
+    const erreicht = await zielKnopf(page, titel, "✓");
+    if (erreicht.ok) {
+      await schreibungenAbwarten(page, 45);
+      await bisWahr(() => zielLesen(page, titel), (z) => z.da && z.farbe === "gruen", 20);
+    }
+    const vorher = await zielLesen(page, titel);
+
+    const geklickt = await zielKnopf(page, titel, "🗑");
+    if (!geklickt.ok) return { statut: "BLOCKED", lu: { vorher, geklickt }, grund: `le bouton « 🗑 » est absent de la carte : ${geklickt.grund}` };
+    const box = await boxDurchlaufen(page);
+    if (!box.ok) return { statut: "FAIL", lu: { vorher, box }, grund: `la boite « Ziel löschen? » : ${box.grund}` };
+    await schreibungenAbwarten(page, 45);
+
+    // L EFFET : la carte quitte la liste. Une absence seule ne prouverait rien
+    // — elle est prouvante ICI parce que la presence vient d etre lue.
+    const weg = await bisWahr(() => zielLesen(page, titel), (z) => z.da === false, 25);
+    if (!weg.ok) {
+      return { statut: "FAIL", lu: { vorher, nachher: weg.wert }, grund: "le Ziel est toujours dans la liste apres la suppression confirmee" };
+    }
+    return { statut: "PASS", lu: { titel,
+      vorher: { farbe: vorher.farbe, chip: vorher.statusChip, erreichtAm: vorher.erreichtAm },
+      boite: box.gelesen, nachher_da: false } };
+  },
+
+  // ----------------------------------------------------------
+  //  S58 · Koordination › Berichte der Abteilungen — lesen
+  //
+  //  Fiche : le bloc « BERICHTE DER ABTEILUNGEN » vit sur SON cockpit (koord),
+  //  la carte ENTIERE est cliquable, et la boite montre le texte entier plus
+  //  une ligne par Kennzahl. Bord : le Teamleiter n a jamais le 🗑 — la
+  //  suppression reste a la GF et a l Administrator, sur l ecran `berichte`
+  //  que sa matrice ne lui donne pas. LES DEUX MOITIES SONT JUGEES : un 🗑 sur
+  //  la carte est un FAIL, et une entree de menu vers `berichte` aussi.
+  //
+  //  L EFFET d une lecture n est pas la boite : c est l accuse « 👁 gelesen
+  //  von … » qui parait chez l auteur ET sur la carte. Il n existait pas
+  //  avant le clic ; il existe apres.
+  //
+  //  Le rapport est envoye par ce lot, et l envoi se prouve dans la LISTE DU
+  //  COCKPIT, jamais dans « Meine Berichte » (trois lignes, un accuse de
+  //  reception). A la fin, il est range (🗂) : ce profil n a pas d autre
+  //  retrait, et c est justement le bord de la fiche.
+  // ----------------------------------------------------------
+  "teamleiter-berichte-lesen": async (page, o) => {
+    const titel = NOM_BERICHT_LESEN;
+    const gesendet = await berichtSenden(page, o, titel, "Bloc BE — Lage des Tages: alles im Plan, keine Eskalation offen.");
+    if (!gesendet.ok) return { statut: "BLOCKED", lu: gesendet, grund: `precondition impossible (Bericht a lire) : ${gesendet.grund}` };
+
+    const nav = await zuKoord(page, o);
+    if (!nav.ok) return { statut: "BLOCKED", lu: nav, grund: `cockpit Koordination non atteint : ${nav.grund || "?"}` };
+    const bereit = await sektionAbwarten(page, "📥");
+    if (!bereit.ok) return { statut: "BLOCKED", lu: bereit, grund: "le cockpit reste au squelette : la section « 📥 » (BERICHTE DER ABTEILUNGEN) ne se rend pas" };
+    const alle = await alleBerichteZeigen(page);
+    if (!alle.ok) return { statut: "BLOCKED", lu: alle, grund: alle.grund };
+    await warten(600);
+
+    const vorher = await bisWahr(() => berichtLesen(page, titel, "📥"), (b) => b.da, 25);
+    if (!vorher.ok) {
+      return { statut: "FAIL", lu: vorher.wert,
+        grund: `le Bericht « ${titel} » n arrive pas dans le bloc « BERICHTE DER ABTEILUNGEN » du cockpit du Teamleiter` };
+    }
+    const b0 = vorher.wert;
+    // L accuse de lecture ne doit pas exister AVANT la lecture. Sur un rejeu
+    // qui reutilise le rapport d un tour precedent, il est deja la : ce n est
+    // pas un defaut, c est la meme lecture jouee deux fois (11e faux vert :
+    // « rejouer ecrase et duplique »). On ne l accuse que sur un rapport que
+    // CE geste vient d ecrire.
+    if (b0.gelesen && gesendet.schon !== true) {
+      return { statut: "FAIL", lu: b0, grund: "le rapport vient d etre envoye et porte deja l accuse « 👁 gelesen von … » avant toute lecture" };
+    }
+    // Bord de la fiche : pas de corbeille pour ce profil.
+    const hatPapierkorb = (b0.knoepfe || []).some((k) => k.includes("🗑"));
+    if (hatPapierkorb) {
+      return { statut: "FAIL", lu: b0, grund: "la carte offre un bouton 🗑 au Teamleiter, alors que la suppression est reservee a la GF et a l Administrator" };
+    }
+
+    // Le geste : la carte entiere est la porte (klickbar). On clique le
+    // bouton « 📖 » de la ligne, qui appelle exactement la meme lecture.
+    const geklickt = await berichtKnopf(page, titel, "📥", "📖");
+    if (!geklickt.ok) return { statut: "BLOCKED", lu: { b0, geklickt }, grund: `le bouton « 📖 Lesen » est absent : ${geklickt.grund}` };
+    const auf = await bisWahr(() => boxOffen(page), (x) => x === true, 15);
+    if (!auf.ok) return { statut: "FAIL", lu: b0, grund: "aucune boite de lecture ne s ouvre au clic sur le rapport" };
+    const box = await boxLesen(page);
+    await boxOk(page);
+    await bisWahr(() => boxOffen(page), (x) => x === false, 10);
+    await schreibungenAbwarten(page, 45);
+
+    if (!box || !box.details || !box.details.includes("alles im Plan")) {
+      return { statut: "FAIL", lu: { b0, box }, grund: "la boite de lecture ne rend pas le texte entier du rapport" };
+    }
+    // L EFFET relu : l accuse de lecture est ne.
+    const nachher = await bisWahr(() => berichtLesen(page, titel, "📥"), (b) => b.da && !!b.gelesen, 25);
+    if (!nachher.ok) {
+      return { statut: "FAIL", lu: { b0, box, nachher: nachher.wert },
+        grund: "apres la lecture, l accuse « 👁 gelesen von … » n apparait pas sur la carte" };
+    }
+    // La SECONDE moitie du bord, et elle se JUGE : l ecran `berichte` est
+    // celui de la suppression irreversible, « qui emporte la serie
+    // statistique d une Abteilung ». Un Teamleiter a qui la matrice
+    // l ouvrirait aurait la corbeille par la porte d a cote, meme sans 🗑 sur
+    // la carte. Un menu illisible (aucun `data-view`) ne prouve rien et ne
+    // condamne rien : il se dit tel quel.
+    const menue = await page.evaluate(() => [...document.querySelectorAll(".side-grp:not(.mvs-grp) .side-grp-items button")]
+      .map((b) => b.getAttribute("data-view")).filter(Boolean));
+    if (menue.length && menue.includes("berichte")) {
+      return { statut: "FAIL", lu: { b0, menue },
+        grund: "le menu de ce profil porte l entree `berichte` : l ecran de la suppression, reserve a chefin/master, lui est ouvert" };
+    }
+    // Le rapport de ce lot repart : « 🗂 Archivieren » range sans detruire —
+    // c est le seul retrait que ce profil ait, et c est le bord ci-dessus.
+    const aufgeraeumt = await berichtAufraeumen(page, o, titel);
+    return { statut: "PASS", lu: { titel,
+      neu_geschrieben: gesendet.schon !== true,
+      vorher: { status: b0.status, chips: b0.chips, gelesen: b0.gelesen, knoepfe: b0.knoepfe },
+      boite: box,
+      nachher: { status: nachher.wert.status, gelesen: nachher.wert.gelesen },
+      kein_papierkorb: true,
+      menue, menue_hat_berichte: menue.length ? false : null,
+      aufgeraeumt } };
+  },
+
+  // ----------------------------------------------------------
+  //  S58 · Koordination › Berichte — archivieren / wiederherstellen
+  //
+  //  Fiche : « 🗂 Archivieren » range sans detruire (le rapport garde tout son
+  //  contenu et quitte la liste courante) ; depuis le bloc « ARCHIV »,
+  //  « ↩ Wiederherstellen » le rend, avec un motif OBLIGATOIRE et trace.
+  //  Les deux moities se jouent, et chacune se relit dans la liste ou le
+  //  rapport doit desormais etre — jamais dans le bouton qui le propose.
+  // ----------------------------------------------------------
+  "teamleiter-berichte-archiv": async (page, o) => {
+    const titel = NOM_BERICHT_ARCHIV;
+    const gesendet = await berichtSenden(page, o, titel, "Bloc BE — Lage des Tages: alles im Plan, keine Eskalation offen.");
+    if (!gesendet.ok) return { statut: "BLOCKED", lu: gesendet, grund: `precondition impossible (Bericht a ranger) : ${gesendet.grund}` };
+
+    const nav = await zuKoord(page, o);
+    if (!nav.ok) return { statut: "BLOCKED", lu: nav, grund: `cockpit Koordination non atteint : ${nav.grund || "?"}` };
+    const bereit = await sektionAbwarten(page, "📥");
+    if (!bereit.ok) return { statut: "BLOCKED", lu: bereit, grund: "le cockpit reste au squelette : la section « 📥 » (BERICHTE DER ABTEILUNGEN) ne se rend pas" };
+    const alle = await alleBerichteZeigen(page);
+    if (!alle.ok) return { statut: "BLOCKED", lu: alle, grund: alle.grund };
+    await warten(600);
+
+    let vorher = await bisWahr(() => berichtLesen(page, titel, "📥"), (b) => b.da, 25);
+    if (!vorher.ok && gesendet.schon === true) {
+      // Rejeu dans le MEME lancement : ce geste a deja joue et a range son
+      // propre rapport. On le ressort de l ARCHIV — c est son objet, jamais
+      // celui de la campagne — au lieu de lire son rangement comme un refus.
+      const auf0 = await archivOeffnen(page);
+      if (auf0.ok) {
+        await warten(600);
+        const imA = await berichtLesen(page, titel, "🗂");
+        if (imA.da) {
+          const zur0 = await berichtKnopf(page, titel, "🗂", "↩");
+          if (zur0.ok) {
+            await boxDurchlaufen(page, { eingabe: "Bloc BE — Wiederaufnahme des eigenen Prüfberichts.", pflicht: true });
+            await schreibungenAbwarten(page, 45);
+            vorher = await bisWahr(() => berichtLesen(page, titel, "📥"), (b) => b.da, 25);
+          }
+        }
+      }
+    }
+    if (!vorher.ok) return { statut: "FAIL", lu: vorher.wert, grund: `le Bericht « ${titel} » n est pas dans la liste courante avant l archivage` };
+
+    // ① Ranger.
+    const geklickt = await berichtKnopf(page, titel, "📥", "🗂");
+    if (!geklickt.ok) return { statut: "BLOCKED", lu: { vorher: vorher.wert, geklickt }, grund: `le bouton « 🗂 Archivieren » est absent : ${geklickt.grund}` };
+    await schreibungenAbwarten(page, 45);
+    const weg = await bisWahr(() => berichtLesen(page, titel, "📥"), (b) => b.da === false, 25);
+    if (!weg.ok) return { statut: "FAIL", lu: weg.wert, grund: "le rapport archive est toujours dans la liste courante" };
+
+    const auf = await archivOeffnen(page);
+    if (!auf.ok) return { statut: "BLOCKED", lu: auf, grund: auf.grund };
+    await warten(600);
+    const imArchiv = await bisWahr(() => berichtLesen(page, titel, "🗂"), (b) => b.da, 25);
+    if (!imArchiv.ok) {
+      return { statut: "FAIL", lu: imArchiv.wert, grund: "le rapport n apparait pas dans le bloc ARCHIV apres l archivage : range nulle part" };
+    }
+
+    // ② Rendre — le motif est obligatoire, et la garde se mesure dans la boite.
+    const zurueck = await berichtKnopf(page, titel, "🗂", "↩");
+    if (!zurueck.ok) return { statut: "BLOCKED", lu: { imArchiv: imArchiv.wert, zurueck }, grund: `le bouton « ↩ Wiederherstellen » est absent de l ARCHIV : ${zurueck.grund}` };
+    // `pflicht` : le motif est declare obligatoire par la porte
+    // (TeamleiterBereich `wiederherstellen`) — la garde est JUGEE, pas lue.
+    const box = await boxDurchlaufen(page, { eingabe: "Bloc BE — wird für die Quartalsauswertung wieder gebraucht.", pflicht: true });
+    if (!box.ok) return { statut: "FAIL", lu: { box }, grund: `la boite « Bericht wiederherstellen? » : ${box.grund}` };
+    await schreibungenAbwarten(page, 45);
+    const zurueckInListe = await bisWahr(() => berichtLesen(page, titel, "📥"), (b) => b.da, 25);
+    if (!zurueckInListe.ok) {
+      return { statut: "FAIL", lu: zurueckInListe.wert, grund: "le rapport restaure ne revient pas dans la liste courante" };
+    }
+    const nochImArchiv = await berichtLesen(page, titel, "🗂");
+    if (nochImArchiv.da) {
+      return { statut: "FAIL", lu: { archiv: nochImArchiv }, grund: "le rapport restaure est a la fois dans la liste courante et dans l ARCHIV" };
+    }
+    // Le rapport de ce lot repart au rangement — il n appartient qu a lui.
+    const aufgeraeumt = await berichtAufraeumen(page, o, titel);
+    return { statut: "PASS", lu: { titel,
+      vor_archiv: { status: vorher.wert.status, chips: vorher.wert.chips },
+      nach_archiv_in_liste: false,
+      im_archiv: { titel: imArchiv.wert.titel, chips: imArchiv.wert.chips, knoepfe: imArchiv.wert.knoepfe },
+      boite_wiederherstellen: box.gelesen,
+      ok_frei_ohne_text: box.okFreiOhneText, ok_frei_mit_text: box.okFreiMitText,
+      pflicht_garde_geprueft: true,
+      nach_wiederherstellung: { in_liste: true, im_archiv: false, status: zurueckInListe.wert.status },
+      aufgeraeumt } };
+  },
+
+  // ----------------------------------------------------------
+  //  S58 · Überwachung › toutes les Abteilungen (tableau + clic-through)
+  //
+  //  Fiche : une ligne par service, quatre colonnes, TRIEES PAR RETARD
+  //  DECROISSANT ; la ligne entiere est cliquable ; avec la vue `todosall`
+  //  (celle du Teamleiter) le clic pose le filtre Abteilung et navigue vers
+  //  « Alle Aufgaben » DEJA filtre.
+  //
+  //  Trois faits se relisent : le tri annonce (verifie sur les chiffres de
+  //  l ecran lui-meme, sans oracle exterieur), le changement d ecran, et la
+  //  valeur du filtre — dont on compare le LIBELLE de l option choisie au
+  //  libelle de la ligne cliquee, pour que la langue de l ecran n entre pas
+  //  dans la preuve.
+  // ----------------------------------------------------------
+  "teamleiter-ueberwachung-abteilungen": async (page, o) => {
+    const nav = await zuUeberwachung(page, o);
+    if (!nav.ok) return { statut: "BLOCKED", lu: nav, grund: `ecran Überwachung non atteint : ${nav.grund || "?"}` };
+
+    const tabelle = await bisWahr(() => page.evaluate(() => {
+      const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+      const sek = [...document.querySelectorAll("section.sec")].find((s) => {
+        const x = s.querySelector(".sec-n");
+        return x && (x.innerText || "").includes("🏢");
+      });
+      if (!sek) return { sektion: false };
+      const t = sek.querySelector(".koo-tbl table");
+      if (!t) return { sektion: true, kopf: n((sek.querySelector(".sec-t") || {}).innerText), leer: !!sek.querySelector(".empty"), zeilen: [] };
+      return {
+        sektion: true,
+        kopf: n((sek.querySelector(".sec-t") || {}).innerText),
+        spalten: [...t.querySelectorAll("thead th")].map((th) => n(th.innerText)),
+        zeilen: [...t.querySelectorAll("tbody tr")].map((tr) => {
+          const td = [...tr.querySelectorAll("td")];
+          return {
+            abteilung: n((td[0] || {}).innerText),
+            offen: +n((td[1] || {}).innerText) || 0,
+            ueberfaellig: +n((td[2] || {}).innerText) || 0,
+            kritisch: +n((td[3] || {}).innerText) || 0,
+            erledigt: +n((td[4] || {}).innerText) || 0,
+            klickbar: /klickbar/.test(String(tr.className || "")),
+          };
+        }),
+      };
+    }), (x) => x && x.sektion, 25);
+
+    const t0 = tabelle.wert;
+    if (!t0 || !t0.sektion) {
+      return { statut: "BLOCKED", lu: t0, grund: "aucune section « 🏢 » (ÜBERWACHUNG — ALLE ABTEILUNGEN) sur l ecran Überwachung" };
+    }
+    if (!t0.zeilen.length) {
+      return { statut: "BLOCKED", lu: t0, grund: "le tableau des Abteilungen est vide : aucune Aufgabe dans le monde, il n y a rien a ouvrir" };
+    }
+    // Le tri annonce par la fiche, lu sur les chiffres de l ecran.
+    for (let i = 1; i < t0.zeilen.length; i++) {
+      const a = t0.zeilen[i - 1], b = t0.zeilen[i];
+      if (b.ueberfaellig > a.ueberfaellig || (b.ueberfaellig === a.ueberfaellig && b.offen > a.offen)) {
+        return { statut: "FAIL", lu: t0,
+          grund: `le tableau n est pas trie par retard decroissant : « ${a.abteilung} » (${a.ueberfaellig}/${a.offen}) precede « ${b.abteilung} » (${b.ueberfaellig}/${b.offen})` };
+      }
+    }
+    const ziel = t0.zeilen.find((z) => z.abteilung && z.abteilung !== "—" && z.klickbar);
+    if (!ziel) return { statut: "BLOCKED", lu: t0, grund: "aucune ligne d Abteilung nommee et cliquable dans le tableau" };
+
+    const vorher = await aktivesMenue(page);
+    const geklickt = await page.evaluate((lbl) => {
+      const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+      const sek = [...document.querySelectorAll("section.sec")].find((s) => {
+        const x = s.querySelector(".sec-n");
+        return x && (x.innerText || "").includes("🏢");
+      });
+      const tr = sek && [...sek.querySelectorAll(".koo-tbl table tbody tr")]
+        .find((r) => n((r.querySelector("td") || {}).innerText) === lbl);
+      if (!tr) return false;
+      tr.scrollIntoView({ block: "center" }); tr.click();
+      return true;
+    }, ziel.abteilung);
+    if (!geklickt) return { statut: "FAIL", lu: { t0, ziel }, grund: "la ligne du tableau n a pas pu etre cliquee" };
+
+    const gewechselt = await bisWahr(() => aktivesMenue(page),
+      (a) => a.vue === "todosall" || (a.text && a.text !== vorher.text), 25);
+    const nachher = gewechselt.wert;
+    if (!gewechselt.ok) {
+      return { statut: "FAIL", lu: { t0, ziel, vorher, nachher },
+        grund: `le clic sur la ligne « ${ziel.abteilung} » n a change aucun ecran : l entree active reste « ${vorher.text} »` };
+    }
+    const filter = await bisWahr(() => page.evaluate(() => {
+      const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+      const sel = document.querySelector(".taa-filter .taa-f select");
+      if (!sel) return null;
+      const opt = sel.options[sel.selectedIndex];
+      return { wert: sel.value, label: opt ? n(opt.text) : null };
+    }), (f) => f && !!f.wert, 20);
+    const f0 = filter.wert;
+    if (!f0 || !f0.wert) {
+      return { statut: "FAIL", lu: { t0, ziel, nachher, filter: f0 },
+        grund: "l ecran « Alle Aufgaben » s ouvre sans filtre Abteilung pose : le clic n a transporte que la vue" };
+    }
+    if (f0.label !== ziel.abteilung) {
+      return { statut: "FAIL", lu: { ziel, filter: f0 },
+        grund: `le filtre pose vaut « ${f0.label} » alors que la ligne cliquee etait « ${ziel.abteilung} »` };
+    }
+    return { statut: "PASS", lu: { kopf: t0.kopf, spalten: t0.spalten, zeilen: t0.zeilen,
+      tri_par_retard: true, geklickt: ziel.abteilung, vorher, nachher, filter: f0 } };
+  },
+
+  // ----------------------------------------------------------
+  //  S58 · Überwachung › tâches assignées (avancée & Organisation)
+  //
+  //  Fiche : lecture pure. La liste `ueberwachung(ko.todos)` ne retient que
+  //  les taches `quelle==="zugewiesen"`, avec leur statut, leur retard et
+  //  l etat de l Organisation ; le bloc des ecarts Kraftstoff est insere dans
+  //  le meme ecran. Un ecran atteint et relu est un PASS : on relit les deux
+  //  blocs, carte par carte, et l on verifie que la population correspond
+  //  bien a ce que la fiche annonce (chaque carte porte soit un etat
+  //  d Organisation, soit la mention « noch nicht vorgeschlagen »).
+  // ----------------------------------------------------------
+  "teamleiter-ueberwachung-zugewiesen": async (page, o) => {
+    const nav = await zuUeberwachung(page, o);
+    if (!nav.ok) return { statut: "BLOCKED", lu: nav, grund: `ecran Überwachung non atteint : ${nav.grund || "?"}` };
+
+    const gelesen = await bisWahr(() => page.evaluate(() => {
+      const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+      const sekVon = (zeichen) => [...document.querySelectorAll("section.sec")].find((s) => {
+        const x = s.querySelector(".sec-n");
+        return x && (x.innerText || "").includes(zeichen);
+      });
+      const zug = sekVon("👁️");
+      const kraft = sekVon("⚖️");
+      if (!zug) return { sektion: false };
+      return {
+        sektion: true,
+        kopf: n((zug.querySelector(".sec-t") || {}).innerText),
+        hinweis: n((zug.querySelector(".hint") || {}).innerText).slice(0, 200),
+        leer: !!zug.querySelector(".empty"),
+        karten: [...zug.querySelectorAll(".koo-liste-w .kf-item")].map((k) => ({
+          titel: n((k.querySelector(".kf-item-t") || {}).innerText),
+          chips: [...k.querySelectorAll(".kf-item-h .kf-chip")].map((c) => ({
+            text: n(c.innerText), farbe: String(c.className || "").replace("kf-chip", "").trim() })),
+          zeile: n((k.querySelector(".kf-item-z") || {}).innerText),
+          // La classe ne se traduit pas : elle DIT qu aucune Organisation
+          // n a encore ete proposee.
+          wartet: !!k.querySelector(".koo-wartet"),
+          knoepfe: [...k.querySelectorAll(".kf-lt-akt button")].map((b) => n(b.innerText)),
+        })),
+        kraftstoff: kraft ? {
+          kopf: n((kraft.querySelector(".sec-t") || {}).innerText),
+          keine: !!kraft.querySelector(".okrow"),
+          zeilen: [...kraft.querySelectorAll(".kf-liste .kf-item")].map((k) => n(k.innerText).slice(0, 160)),
+        } : null,
+      };
+    }), (x) => x && x.sektion, 25);
+
+    const u = gelesen.wert;
+    if (!u || !u.sektion) {
+      return { statut: "BLOCKED", lu: u, grund: "aucune section « 👁️ » (ÜBERWACHUNG — ZUGEWIESENE AUFGABEN) sur l ecran Überwachung" };
+    }
+    if (!u.kraftstoff) {
+      return { statut: "FAIL", lu: u, grund: "le bloc « ⚖️ KRAFTSTOFF — ABWEICHUNGEN » que la fiche insere dans cet ecran ne se rend pas" };
+    }
+    if (!u.karten.length && !u.leer) {
+      return { statut: "FAIL", lu: u, grund: "la liste est vide et l ecran ne le dit pas (ni carte, ni etat vide nomme)" };
+    }
+    // Ce que la fiche promet de chaque carte : l etat de l Organisation y est
+    // TOUJOURS dit, soit par son statut, soit par « noch nicht vorgeschlagen ».
+    const stumm = u.karten.filter((k) => !k.wartet && !/🗂/.test(k.zeile));
+    if (stumm.length) {
+      return { statut: "FAIL", lu: { ...u, stumm },
+        grund: `${stumm.length} carte(s) ne disent rien de leur Organisation, ni statut ni « noch nicht vorgeschlagen »` };
+    }
+    return { statut: "PASS", lu: { kopf: u.kopf, hinweis: u.hinweis, anzahl: u.karten.length,
+      leer: u.leer, karten: u.karten.slice(0, 12), kraftstoff: u.kraftstoff } };
+  },
+
+  // ----------------------------------------------------------
+  //  S59 · Aufgaben › escalade automatique (24 h sans réponse)
+  //
+  //  Fiche : regle PURE, aucun geste du Teamleiter. Elle DESIGNE les taches
+  //  assignees, encore offen/zugewiesen, SANS organisationStatus, nees depuis
+  //  plus de 24 h — et « une tache qui remonte est nommee dans le radar
+  //  « Aufgabe(n) überfällig » du Cockpit ».
+  //
+  //  CE QUI EST JUGE, ET CE QUI NE L EST PAS — la lecon du 17.09.
+  //
+  //  Le radar du cockpit et la tuile rouge d « Alle Aufgaben » comptent
+  //  `istUeberfaellig` (ouverte + Frist depassee), qui N EST PAS la regle de
+  //  cette fiche. Pire, les deux nombres sortent de la MEME fonction pure
+  //  appliquee au MEME tableau : les comparer etait une assertion vraie par
+  //  construction — un verdict qui ne mesure rien. Ils restent LUS, dans `lu`,
+  //  et ne decident plus de rien.
+  //
+  //  La regle de la fiche, elle, se juge par la CLOCHE, qui est le seul endroit
+  //  ou `eskalationsFaelligeAufgaben` parle a l ecran (KoordinationWaechter →
+  //  aufgabeEskalationNotifikationen : prioritaet « kritisch », le NOM de la
+  //  tache en clair, « seit über 24 Stunden »). Le critere de CHOIX est la
+  //  cloche ; ce qui est VERIFIE est l autre bout — la carte que la cloche
+  //  nomme doit, sur l Überwachung, porter `.koo-wartet` (aucune Organisation)
+  //  et un etat encore ouvert. Les deux bouts viennent de deux chemins de code
+  //  differents : l accord n est pas acquis d avance.
+  //
+  //  ET QUAND AUCUNE CLOCHE N EST ADRESSEE A CE PROFIL, LE GESTE REND BLOCKED.
+  //  La cloche ne part qu au POSEUR de la tache et a la GF ; et l age de 24 h
+  //  ne se lit sur AUCUNE carte de l ecran, ni l horloge de la page ne se
+  //  remonte. Sans cloche, la regle n est pas mesurable ici : le dire vaut
+  //  mieux qu un PASS pose sur trois lectures qui parlent d autre chose.
+  // ----------------------------------------------------------
+  "teamleiter-eskalation-aufgabe-fallige": async (page, o) => {
+    const nav = await zuKoord(page, o);
+    if (!nav.ok) return { statut: "BLOCKED", lu: nav, grund: `cockpit Koordination non atteint : ${nav.grund || "?"}` };
+
+    const radar = await bisWahr(() => page.evaluate(() => {
+      const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+      const sek = [...document.querySelectorAll("section.sec")].find((s) => {
+        const x = s.querySelector(".sec-n");
+        return x && (x.innerText || "").includes("🚨");
+      });
+      if (!sek) return { sektion: false };
+      return {
+        sektion: true,
+        kopf: n((sek.querySelector(".sec-t") || {}).innerText),
+        ruhig: !!sek.querySelector(".okrow"),
+        zeilen: [...sek.querySelectorAll(".esk-liste .kf-item")].map((k) => {
+          const t = n((k.querySelector(".kf-item-t") || {}).innerText);
+          const z = /(\d+)/.exec(t);
+          return { zeichen: t.slice(0, 2).trim(), text: t, zahl: z ? +z[1] : null,
+            schwere: /rot/.test(String(k.className || "")) ? "rot" : "orange",
+            objekte: n((k.querySelector(".kf-item-g") || {}).innerText) || null };
+        }),
+      };
+    }), (x) => x && x.sektion, 25);
+
+    const r = radar.wert;
+    if (!r || !r.sektion) {
+      return { statut: "BLOCKED", lu: r, grund: "aucune section « 🚨 » (ESKALATIONEN & RADAR) sur le cockpit du Teamleiter" };
+    }
+    const uhrZeile = r.zeilen.find((z) => z.text.startsWith("⏰"));
+    const radarZahl = uhrZeile ? uhrZeile.zahl : 0;
+    if (!r.zeilen.length && !r.ruhig) {
+      return { statut: "FAIL", lu: r, grund: "le radar ne porte aucune ligne et n annonce pas non plus l etat calme" };
+    }
+
+    // ② La tuile de retard de l autre ecran. LUE, jamais jugee : elle compte
+    // `istUeberfaellig`, exactement comme le radar, et par la meme fonction —
+    // les opposer serait une tautologie, et ni l une ni l autre n est la regle
+    // de cette fiche.
+    const nav2 = await zuAlleAufgaben(page, o);
+    if (!nav2.ok) return { statut: "BLOCKED", lu: { radar: r, nav2 }, grund: `ecran « Alle Aufgaben » non atteint : ${nav2.grund || "?"}` };
+    const kpi = await bisWahr(() => page.evaluate(() => {
+      const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+      const kachel = [...document.querySelectorAll(".taa-kpis .taa-kpi")]
+        .find((k) => k.querySelector(".ka.rot"));
+      if (!kachel) return null;
+      return { label: n((kachel.querySelector(".kl") || {}).innerText), wert: +n((kachel.querySelector(".kv") || {}).innerText) || 0 };
+    }), (x) => x != null, 20);
+    const k0 = kpi.wert;
+    if (!k0) {
+      return { statut: "FAIL", lu: { radar: r }, grund: "la tuile de retard (.taa-kpi avec .ka.rot) ne se rend pas sur « Alle Aufgaben »" };
+    }
+
+    // ③ LA POPULATION DE L ECRAN — toutes les cartes de l Überwachung, pas
+    // seulement celles qui attendent : c est la cloche qui choisira, et la
+    // carte qu elle nomme doit ENSUITE se reveler « sans Organisation ».
+    const nav3 = await zuUeberwachung(page, o);
+    if (!nav3.ok) return { statut: "BLOCKED", lu: { radar: r, nav3 }, grund: `ecran Überwachung non atteint : ${nav3.grund || "?"}` };
+    const karten = await page.evaluate(() => {
+      const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+      const sek = [...document.querySelectorAll("section.sec")].find((s) => {
+        const x = s.querySelector(".sec-n");
+        return x && (x.innerText || "").includes("👁️");
+      });
+      if (!sek) return [];
+      return [...sek.querySelectorAll(".koo-liste-w .kf-item")].map((k) => {
+        // L en-tete porte, dans cet ordre : l Abteilung (toujours grau), l etat
+        // de la tache, puis — seulement si elle l est — « ⏰ überfällig ».
+        // L etat est donc le DERNIER jeton qui ne commence pas par ⏰.
+        const chips = [...k.querySelectorAll(".kf-item-h .kf-chip")]
+          .filter((c) => !/^⏰/.test(n(c.innerText)));
+        const st = chips[chips.length - 1] || null;
+        return {
+          titel: n((k.querySelector(".kf-item-t") || {}).innerText).replace(/^📌\s*/, ""),
+          // La CLASSE, jamais le mot : gruen/grau = close (erledigt, geprueft,
+          // storniert, verworfen), orange/blau/rot = encore ouverte.
+          statusFarbe: st ? String(st.className || "").replace("kf-chip", "").trim() : null,
+          wartet: !!k.querySelector(".koo-wartet"),
+          organisation: n((k.querySelector(".kf-item-z") || {}).innerText),
+        };
+      });
+    });
+    const ohneOrganisation = karten.filter((k) => k.wartet).map((k) => k.titel);
+
+    const glocke = await page.evaluate(() => {
+      const b = document.querySelector("button.nbell");
+      if (!b) return { da: false };
+      b.click();
+      return { da: true };
+    });
+    let meldungen = [];
+    if (glocke.da) {
+      const gelesen = await bisWahr(() => page.evaluate(() => {
+        const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+        const p = document.querySelector(".nbell-panel");
+        if (!p) return null;
+        return [...p.querySelectorAll(".nc-item")].map((i) => ({
+          titel: n((i.querySelector(".nc-t") || {}).innerText),
+          text: n((i.querySelector(".nc-x") || {}).innerText).slice(0, 200),
+          kritisch: /p-kritisch/.test(String(i.className || "")),
+        }));
+      }), (x) => Array.isArray(x), 15);
+      meldungen = gelesen.wert || [];
+      await page.evaluate(() => { const b = document.querySelector("button.nbell"); if (b) b.click(); });
+      await warten(400);
+    }
+    // La signature de CETTE regle dans la cloche, en trois marques dont aucune
+    // ne se traduit : la priorite `kritisch` (une CLASSE), le NOM de la tache
+    // (jamais traduit), et le delai en chiffres (« über 24 Stunden »). Le
+    // titre, lui, passe par tt() : il ne sert pas de critere.
+    const eskalationen = meldungen
+      .filter((m) => m.kritisch && /\b24\b/.test(m.text))
+      .map((m) => ({ ...m, karte: karten.find((k) => k.titel && m.text.includes(k.titel)) || null }))
+      .filter((m) => m.karte);
+
+    const gelesenes = {
+      radar: { kopf: r.kopf, ruhig: r.ruhig, zeilen: r.zeilen, ueberfaellig_radar: radarZahl },
+      kachel_alle_aufgaben: k0,
+      // Les deux nombres sont LUS, pas opposes : meme regle, meme fonction —
+      // leur accord ne prouverait rien, leur desaccord n est pas jugeable ici.
+      beide_zaehlen_istUeberfaellig: true,
+      ueberwachung: karten.slice(0, 12),
+      ohne_organisation: ohneOrganisation.slice(0, 12),
+      glocke_geoeffnet: glocke.da,
+      kritische_meldungen: meldungen.filter((m) => m.kritisch).slice(0, 8),
+    };
+
+    if (!eskalationen.length) {
+      return { statut: "BLOCKED", lu: gelesenes,
+        grund: "la regle de la fiche (eskalationsFaelligeAufgaben : assignee, encore offen/zugewiesen, SANS Organisation, nee depuis plus de 24 h) n est pas mesurable sur cet ecran : aucune cloche d escalade n est adressee a ce profil — elle ne part qu au POSEUR de la tache et a la GF — et l age de 24 h ne se lit sur aucune carte, ni l horloge de la page ne se remonte. Il manque une Aufgabe POSEE PAR CE PROFIL, assignee, sans Organisation et vieille de plus de 24 h. Le radar et la tuile, eux, comptent `istUeberfaellig`, qui est une autre regle" };
+    }
+
+    // La cloche a choisi ; c est l ECRAN qui est maintenant interroge — deux
+    // chemins de code, et la fiche dit qu ils doivent s accorder.
+    const widerspruch = eskalationen.filter((m) => !m.karte.wartet
+      || ["gruen", "grau"].includes(String(m.karte.statusFarbe || "")));
+    if (widerspruch.length) {
+      const w = widerspruch[0];
+      return { statut: "FAIL", lu: { ...gelesenes, eskalationen, widerspruch },
+        grund: `la cloche escalade « ${w.karte.titel} » comme restee sans reponse, mais l Überwachung la rend ${w.karte.wartet ? "" : `avec une Organisation (« ${w.karte.organisation} ») `}${["gruen", "grau"].includes(String(w.karte.statusFarbe || "")) ? `et son etat n est plus ouvert (pastille « ${w.karte.statusFarbe} ») ` : ""}: la regle designe une tache a laquelle il a ete repondu` };
+    }
+    return { statut: "PASS", lu: { ...gelesenes,
+      eskalationen_die_eine_aufgabe_nennen: eskalationen.slice(0, 8),
+      geprueft: "chaque tache que la cloche escalade est relue sur l Überwachung : aucune Organisation proposee (.koo-wartet) et un etat encore ouvert",
+    } };
+  },
+
+  // ----------------------------------------------------------
+  //  S59 · Durchführung › Präsenz-Kontrolle (l'appel du chantier)
+  //
+  //  Fiche : une carte par Kasten-jour, un statut suggere, 🟢/🔴 par personne,
+  //  les champs « Ist von »/« Ist bis » a la perte de focus, puis
+  //  « ✓ Situation bestätigen » ou « 🔒 Kontrolle abschließen ». Bord n°95 :
+  //  sur une carte fermee, les champs de saisie DISPARAISSENT reellement.
+  //
+  //  CE GESTE NE JOUE RIEN, ET IL DIT POURQUOI (17.09).
+  //
+  //  Les quatre ecritures de cet ecran — 🟢/🔴, « Ist von/bis », « 🔒 Kontrolle
+  //  abschließen », « ↩ wieder öffnen » — tomberaient toutes sur une Schicht de
+  //  la campagne VT2609, et AUCUNE ne se defait. La version d avant pretendait
+  //  le contraire : elle posait une presence sur la premiere ligne venue (donc,
+  //  au repli, sur un homme deja marque absent, dont elle effacait le motif),
+  //  et son commentaire ④ affirmait « la carte est rendue a l etat ou on l a
+  //  trouvee » alors que « ↩ wieder öffnen » SUPPRIME l entree de contrôle
+  //  (kontrolle.js : `if (status === "offen") delete neu[k]`), avec le nom de
+  //  l Einsatzleiter et son horodatage.
+  //
+  //  Ce qui reste, et qui se mesure sans rien ecrire : les cartes, leur statut
+  //  suggere, leur bilan, la ligne ⚠ S63, les six colonnes de chaque personne
+  //  (Soll, Ist, Differenz, Status, motif, gestes offerts) — et LE BORD n°95,
+  //  qui est un fait d ecran sur une carte deja fermee par le monde : ses
+  //  champs de saisie doivent avoir reellement disparu. Le reste rend BLOCKED
+  //  en nommant ce qui manque : une Schicht semee par ce lot.
+  // ----------------------------------------------------------
+  "teamleiter-praesenz-kontrolle": async (page, o) => {
+    const nav = await zuDurchfuehrung(page, o);
+    if (!nav.ok) return { statut: "BLOCKED", lu: nav, grund: `ecran Durchführung non atteint : ${nav.grund || "?"}` };
+
+    const gelesen = await bisWahr(() => praesenzLesen(page), (p) => p && p.panel, 30);
+    const p0 = gelesen.wert;
+    if (!p0 || !p0.panel) {
+      return { statut: "BLOCKED", lu: p0, grund: "le panneau « PRÄSENZ-KONTROLLE — PLAN ⇄ REALITÄT » (.pkx) ne se rend pas sur l ecran Durchführung" };
+    }
+    if (!p0.karten.length) {
+      return { statut: "BLOCKED", lu: p0, grund: "aucune carte de Präsenz-Kontrolle dans la semaine affichee : pas de Schicht comptante a controler" };
+    }
+    // ============================================================
+    //  CE QUI EST LU, ET CE QUI N EST PAS ECRIT.
+    //
+    //  Une carte « fermee » se reconnait a ses BOUTONS, jamais a sa couleur :
+    //  tant que le contrôle n est pas « abgeschlossen », l ecran rend « ✓
+    //  Situation bestätigen » ET « 🔒 Kontrolle abschließen » ; apres, il ne
+    //  reste que « ↩ wieder öffnen ». Sans droit d ecriture, la barre entiere
+    //  disparait — trois cas, trois lectures differentes.
+    // ============================================================
+    const schreibend = p0.karten.filter((k) => k.aktionen.length);
+    const geschlossen = schreibend.filter((k) => !k.aktionen.some((a) => a.startsWith("🔒")));
+    const offene = schreibend.filter((k) => k.aktionen.some((a) => a.startsWith("🔒")));
+
+    // LE BORD n°95, MESURE SANS RIEN ECRIRE. « Sur une carte deja
+    // abgeschlossen, les champs de saisie disparaissent reellement » : c est un
+    // fait d ecran sur une carte que le monde porte DEJA fermee. Avant le
+    // 12.08.2026 le cadenas n etait qu a l ecran et les champs restaient
+    // modifiables — le defaut se relit ici, gratuitement.
+    const leck = geschlossen.filter((k) => k.personen.some((z) => z.istFelder > 0));
+    if (leck.length) {
+      return { statut: "FAIL", lu: { karten: p0.karten, leck },
+        grund: `defaut n°95 : ${leck.length} carte(s) declarees fermees (« ${leck[0].statusText} ») laissent les champs « Ist » saisissables` };
+    }
+
+    // ============================================================
+    //  POURQUOI CE GESTE NE S ECRIT PAS — ordre du 13.09, §7.10 du contrat.
+    //
+    //  Les quatre ecritures de cet ecran tombent TOUTES sur des objets que la
+    //  campagne a poses, et aucune ne se defait :
+    //   · « 🟢 anwesend » sur une ligne deja constatee efface le motif de
+    //     l absence (`anwesenSetzen` : `let grund = vorherStatus === s ?
+    //     vorherGrund : ""`), celui qui distingue « Krank (AU) » d
+    //     « unentschuldigt » et qui part au Lohn et a la Personalakte ;
+    //   · sur une ligne « noch nicht geprüft », elle ecrit un constat de
+    //     presence que personne n avait pris — et il n existe AUCUN etat
+    //     « sans constat » a reposer : le geste serait sans retour ;
+    //   · « Ist von / Ist bis » ecrit dans `state:ist` « exactement ce que le
+    //     Lohn paiera » (fiche, « Et ensuite ») ;
+    //   · « 🔒 Kontrolle abschließen » puis « ↩ wieder öffnen » ne rend pas la
+    //     carte a son etat : `kontrolleRepository.setzen({status:"offen"})`
+    //     SUPPRIME l entree (`delete neu[k]`), avec la confirmation de
+    //     l Einsatzleiter, son nom, son heure et sa bemerkung.
+    //
+    //  La precondition manquante est une carte de Präsenz-Kontrolle SEMEE PAR
+    //  CE LOT — donc une Schicht a lui, qui ne se fabrique pas depuis ces
+    //  ecrans. On le dit, et on n ecrit rien.
+    // ============================================================
+    return { statut: "BLOCKED", lu: {
+      kopf: "PRÄSENZ-KONTROLLE — PLAN ⇄ REALITÄT",
+      hinweise: p0.hinweise,
+      karten_gesamt: p0.karten.length,
+      mit_schreibrecht: schreibend.length,
+      offen: offene.length, abgeschlossen: geschlossen.length,
+      mit_s63_warnung: p0.karten.filter((k) => k.warnung).length,
+      bord_95_ist_felder_weg_auf_geschlossenen_karten: geschlossen.length ? true : null,
+      karten: p0.karten.slice(0, 6).map((k) => ({
+        baustelle: k.baustelle, tag: k.tag, statusText: k.statusText, statusFarbe: k.statusFarbe,
+        bilanz: k.bilanz, warnung: k.warnung, aktionen: k.aktionen,
+        personen: k.personen.slice(0, 8).map((z) => ({
+          name: z.name, soll: z.soll, ist: z.ist, istFelder: z.istFelder,
+          statusText: z.statusText, statusFarbe: z.statusFarbe,
+          differenz: z.differenz, grund: z.grund, geste: z.geste })),
+      })),
+      nicht_gespielt: "🟢/🔴, « Ist von/bis », « 🔒 Kontrolle abschließen » et « ↩ wieder öffnen » : les quatre ecritures de cet ecran tomberaient sur des Schichten de la campagne VT2609 (presence, motif d absence, heures payees, attestation de l Einsatzleiter), et aucune ne se defait — « ↩ wieder öffnen » SUPPRIME l entree de contrôle au lieu de la rendre",
+    }, grund: "aucune carte de Präsenz-Kontrolle semee par ce lot : jouer la fonction ecrirait une presence, une Ist-Zeit et une cloture sur une Schicht de la campagne, et « ↩ wieder öffnen » effacerait la confirmation de l Einsatzleiter au lieu de la reposer. Il manque une Schicht a ce lot — elle ne se fabrique pas depuis cet ecran. L ecran, ses cartes, ses lignes et le bord n°95 sont relus ci-dessus" };
+  },
+
+  // ----------------------------------------------------------
+  //  S59 · Durchführung › Schicht durchgeführt / nicht durchgeführt (Ausfall)
+  //
+  //  Fiche : le constat d apres-Schicht, celui qui commande la paie.
+  //  « Durchgeführt » directement ; « Nicht durchgeführt » avec un motif
+  //  obligatoire (AUSFALL_GRUENDE) et une question de danger qui nomme
+  //  l homme, le jour et le chantier. Bord : « ↩ Feststellung zurücknehmen »
+  //  defait un constat deja tranche, motif obligatoire dans les deux sens.
+  //
+  //  RIEN N EST ECRIT ICI, ET RIEN N EST DEFAIT (17.09). La version d avant
+  //  disait « le monde est rendu tel qu on l a trouve » : c etait faux. Son
+  //  « aller-retour » defaisait un constat de la campagne — et
+  //  `durchfuehrungRepository.setzen` SUPPRIME l entree quand le statut
+  //  redevient `offen` : l auteur, l heure, la provenance (« Erfasst von … »),
+  //  la notiz et le grundId partaient avec elle, et le « ✓ » qui suivait en
+  //  ecrivait un NEUF, signe du banc. Entre les deux, tout echec laissait la
+  //  Schicht ouverte, donc hors paie. Sur une ligne trouvee ENCORE ouverte, le
+  //  « ✓ » ecrivait de surcroit une decision de paie que personne n avait prise.
+  //
+  //  CE QUI SE MESURE SANS ECRIRE se mesure : les lignes et leurs pastilles, le
+  //  bandeau « 🔒 Abgeschlossener Monat », et le formulaire de l Ausfall — ses
+  //  six motifs et la garde qui tient le bouton ferme tant qu aucun motif n est
+  //  choisi (regle S-072) — ouvert, relu, referme, la pastille de la ligne
+  //  RELUE identique. Le verdict est BLOCKED, avec ce qui manque : une Schicht
+  //  semee par ce lot.
+  // ----------------------------------------------------------
+  "teamleiter-durchfuehrung-abschluss": async (page, o) => {
+    const nav = await zuDurchfuehrung(page, o);
+    if (!nav.ok) return { statut: "BLOCKED", lu: nav, grund: `ecran Durchführung non atteint : ${nav.grund || "?"}` };
+
+    const bereit = await sektionAbwarten(page, "📋");
+    if (!bereit.ok) return { statut: "BLOCKED", lu: bereit, grund: "la section « 📋 » (BEENDETE SCHICHTEN) ne se rend pas sur l ecran Durchführung" };
+    const alle = await alleSchichtenZeigen(page);
+    if (!alle.ok) return { statut: "BLOCKED", lu: alle, grund: alle.grund };
+    await warten(800);
+
+    const gelesen = await bisWahr(() => schichtenLesen(page), (s) => s && s.sektion, 30);
+    const s0 = gelesen.wert;
+    if (!s0 || !s0.sektion) {
+      return { statut: "BLOCKED", lu: s0, grund: "aucune section « 📋 » (BEENDETE SCHICHTEN) sur l ecran Durchführung" };
+    }
+    if (!s0.zeilen.length) {
+      return { statut: "BLOCKED", lu: s0, grund: "aucune Schicht terminee dans la semaine affichee : il n y a rien a constater" };
+    }
+    const mitKnopf = s0.zeilen.filter((z) => z.knoepfe.length);
+    if (!mitKnopf.length) {
+      return { statut: "BLOCKED", lu: s0, grund: "aucune ligne ne porte de bouton : le domaine « durchfuehrung » est refuse a ce profil par la matrice des Schreibrechte" };
+    }
+
+    // ============================================================
+    //  AUCUN CONSTAT N EST ECRIT, ET AUCUN N EST DEFAIT (17.09).
+    //
+    //  Les deux ecritures de cette fonction portent sur des Schichten que la
+    //  campagne a jouees, et le « aller-retour » que cette recette pratiquait
+    //  n en etait pas un :
+    //   · « ✓ Durchgeführt » EST la decision qui commande la paie (fiche : « une
+    //     Schicht durchgeführt nourrit les Ist-Zeiten et le Leistungsnachweis »).
+    //     Sur une ligne trouvee ouverte, la recette tranchait a la place de
+    //     celui a qui la decision revenait, et ne la defaisait jamais ;
+    //   · « ↩ Feststellung zurücknehmen » ne change pas un etat, il SUPPRIME
+    //     l entree (durchfuehrung/repository.js : `if (status === "offen")
+    //     { delete schichten[schichtKey]; }`) : akteur, ts, herkunftFelder
+    //     (« Erfasst von … »), notiz et grundId du constat d origine
+    //     disparaissent, et le « ✓ » qui suivait en reecrivait un NEUF, signe
+    //     du banc et date d aujourd hui. Pire, entre les deux, tout echec
+    //     laissait la Schicht `offen` — `durchfuehrungStatus` rend alors
+    //     {zaehlt:false, lohn:false} et la paie de cette Schicht tombait sans
+    //     que personne ne le sache.
+    //
+    //  Il manque donc une Schicht semee par ce lot, qui ne se fabrique pas
+    //  depuis cet ecran. Ce qui se mesure sans rien ecrire se mesure : les
+    //  lignes et leurs pastilles, le bandeau du mois clos, et le formulaire de
+    //  l Ausfall avec sa garde S-072 — qui s ouvre, se lit et se referme sans
+    //  qu une seule valeur ne parte au magasin.
+    // ============================================================
+    const offene = mitKnopf.filter((z) => z.pastille === "slate");
+    const ziel = mitKnopf.find((z) => z.knoepfe.some((k) => k.startsWith("✗"))) || null;
+    // Le bandeau du mois clos, lu AVANT de juger quoi que ce soit : sur un mois
+    // ferme, chaque geste de cet ecran devient une correction a motif, et un
+    // refus de la porte n est pas un defaut de l app (faux-rouge du 17.09).
+    const monatsbanner = await page.evaluate(() => {
+      const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+      return [...document.querySelectorAll(".kf-lt > .hint")].map((h) => n(h.innerText))
+        .find((t) => t.startsWith("🔒")) || null;
+    });
+    if (!ziel) {
+      return { statut: "BLOCKED", lu: { kopf: s0.kopf, zeilen: s0.zeilen.slice(0, 12), monatsbanner },
+        grund: "aucune ligne n offre « ✗ Nicht durchgeführt » : le formulaire du motif, seule partie de cette fonction qui se lise sans rien ecrire, n est pas atteignable" };
+    }
+
+    // Le formulaire de l Ausfall : ouvert, relu, referme sans ecriture.
+    const ausfallAuf = await schichtKnopf(page, ziel.name, ziel.wo, "✗");
+    let ausfall = { formular_gelesen: false, grund: ausfallAuf.grund || null };
+    if (ausfallAuf.ok) {
+      await warten(600);
+      const f = await page.evaluate(({ na, wo }) => {
+        const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+        const sek = [...document.querySelectorAll("section.sec")].find((s) => {
+          const x = s.querySelector(".sec-n");
+          return x && (x.innerText || "").includes("📋");
+        });
+        const k = sek && [...sek.querySelectorAll(".sec-b > .kf-item")].find((x) =>
+          n((x.querySelector(".kf-item-t") || {}).innerText) === na
+          && n((x.querySelector(".kf-item-h .kf-item-g") || {}).innerText) === wo);
+        const form = k && k.querySelector(".kf-lt-form");
+        if (!form) return null;
+        const sel = form.querySelector("select");
+        const speichern = form.querySelector(".kf-lt-akt button");
+        return {
+          label: n((form.querySelector(".kf-k") || {}).innerText),
+          gruende: sel ? [...sel.options].map((x) => ({ wert: x.value, text: n(x.text) })) : [],
+          gewaehlt: sel ? sel.value : null,
+          speichern: speichern ? { text: n(speichern.innerText), zu: !!speichern.disabled,
+            titel: speichern.getAttribute("title") || "" } : null,
+        };
+      }, { na: ziel.name, wo: ziel.wo });
+      if (f) {
+        // La regle S-072 : sans motif, le bouton est ferme et DIT ce qui manque.
+        const gardeOk = !!f.speichern && f.speichern.zu && f.gewaehlt === "";
+        ausfall = { formular_gelesen: true, label: f.label, gruende: f.gruende,
+          garde_ohne_grund: gardeOk, speichern: f.speichern,
+          geschrieben: false,
+          grund: gardeOk ? null : "la garde du motif ne tient pas : le bouton d enregistrement est ouvert alors qu aucun motif n est choisi" };
+      }
+      // On referme sans rien ecrire.
+      await page.evaluate(({ na, wo }) => {
+        const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+        const sek = [...document.querySelectorAll("section.sec")].find((s) => {
+          const x = s.querySelector(".sec-n");
+          return x && (x.innerText || "").includes("📋");
+        });
+        const k = sek && [...sek.querySelectorAll(".sec-b > .kf-item")].find((x) =>
+          n((x.querySelector(".kf-item-t") || {}).innerText) === na
+          && n((x.querySelector(".kf-item-h .kf-item-g") || {}).innerText) === wo);
+        const ab = k && k.querySelector(".kf-lt-form .kf-lt-akt .linkbtn");
+        if (ab) ab.click();
+      }, { na: ziel.name, wo: ziel.wo });
+      await warten(400);
+    }
+    if (ausfall.formular_gelesen && ausfall.garde_ohne_grund === false) {
+      return { statut: "FAIL", lu: { zeile: { name: ziel.name, wo: ziel.wo }, ausfall },
+        grund: "S-072 : le formulaire de l Ausfall accepterait un enregistrement sans motif" };
+    }
+
+    // LA LIGNE EST RENDUE INTACTE : le formulaire n a fait que s ouvrir et se
+    // refermer, aucune valeur n est partie au magasin. On le VERIFIE — une
+    // pastille qui aurait bouge dirait qu une ecriture a eu lieu malgre tout.
+    const endstand = await schichtenLesen(page);
+    const zEnd = endstand.zeilen.find((z) => z.name === ziel.name && z.wo === ziel.wo);
+    if (!zEnd || zEnd.pastille !== ziel.pastille) {
+      return { statut: "FAIL", lu: { ausfall, vorher: ziel, nachher: zEnd },
+        grund: `la ligne « ${ziel.name} · ${ziel.wo} » a change d etat alors que rien ne devait etre ecrit : « ${ziel.pastille} » → « ${(zEnd && zEnd.pastille) || "plus aucune ligne"} »` };
+    }
+    return { statut: "BLOCKED", lu: {
+      kopf: s0.kopf, zeilen_gesamt: s0.zeilen.length,
+      offene_zeilen: offene.length,
+      monatsbanner,
+      zeilen: s0.zeilen.slice(0, 12),
+      zeile_des_formulars: { name: ziel.name, wo: ziel.wo, pastille: ziel.pastille },
+      ausfall_formular: ausfall,
+      ausfall_geschrieben: false,
+      unveraendert: true,
+      nicht_gespielt: "« ✓ Durchgeführt » et « ↩ Feststellung zurücknehmen » : la premiere ECRIT la decision de paie d une Schicht de la campagne, la seconde SUPPRIME le constat d origine (auteur, heure, motif) au lieu de le defaire, et rien ne sait le reposer — « ✗ Nicht durchgeführt » retirerait en plus la paie et poserait une note negative a l homme. Seul le formulaire du motif, qui n ecrit rien tant que « Speichern » n est pas clique, a ete ouvert, relu et referme",
+    }, grund: "aucune Schicht semee par ce lot : constater une Schicht trouvee ecrirait une decision de paie que personne n avait tranchee, et la defaire effacerait l auteur et la date du constat de la campagne (durchfuehrung/repository.js supprime l entree au lieu de la rouvrir). Il manque une Schicht a ce lot — elle ne se fabrique pas depuis cet ecran. Les lignes, leurs pastilles, le bandeau du mois clos, les six motifs de l Ausfall et la garde S-072 sont relus ci-dessus" };
+  },
+};

@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-11T19:17:10.760Z",
+  "joue_le": "2026-09-13T10:17:54.772Z",
   "rapport": "VT2609-RZ-m11-rz-ma-tankbeleg.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m11 --filtre rz-ma-tankbeleg",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -9,48 +9,57 @@
     {
       "nom": "rz-ma-tankbeleg",
       "origine": "VT2609 · famille ma-tankbeleg (Drehbuch, profil mNN) — MeineAnfragen.jsx#BelegUpload",
-      "verdict": "ROUGE",
+      "verdict": "VERT",
       "assertions": [
         {
           "ok": true,
           "phrase": "session Mitarbeiter connectée à l'écran"
         },
         {
-          "ok": false,
-          "phrase": "2026-10-06|mitarbeiter|13 · M11 dépose le Tankbeleg de l'Anfrage nr 12 : 500 € : BLOCKED — aucune carte « VT2609-B03 Karlsruhe » avec un formulaire de Tankbeleg (« Beleg fehlt ») pour M11 Sarah Collins, et aucune carte du 05.10.26 / 05/10/26 ne relit déjà 500,00 € — l'Anfrage n'est peut-être pas encore libérée"
+          "ok": true,
+          "phrase": "2026-10-06|mitarbeiter|13 · M11 dépose le Tankbeleg de l'Anfrage nr 12 : 500 € : PASS"
         }
       ],
       "mesures": {
         "build_beim_start": {
-          "serviert": "C8sNuizA",
-          "seite": "C8sNuizA",
+          "serviert": "D0g6b5vb",
+          "seite": "D0g6b5vb",
           "nachgeladen": 0
         },
-        "geste:2026-10-06|mitarbeiter|13:carte": {
-          "idx": -1,
-          "total": 3,
-          "texte": null
+        "sprache": {
+          "gesetzt": false,
+          "vorher": "de",
+          "nachher": "de",
+          "grund": "déjà dans cette langue"
         },
-        "geste:2026-10-06|mitarbeiter|13:karten_alle": [
-          "🛠 VT2609-B03 Karlsruhe SUBMITTED 05.10.2026 06:00 Thursday 24/09/26 · 06:00-18:00 ● Bahnhofstraße 1, 76137 Karlsruhe ◉ Bahnhofstraße 1, 76137 Karlsruhe ≈ 0 km ⇄ Proposal: 0,00 €",
-          "🛠 VT2609-B03 Karlsruhe SUBMITTED 26.09.2026 06:00 Saturday 26/09/26 · 06:00-18:10 ● Bahnhofstraße 1, 76137 Karlsruhe ◉ Bahnhofstraße 1, 76137 Karlsruhe ≈ 0 km ⇄ Proposal: 0,00 €",
-          "🛠 VT2609-B03 Karlsruhe COMPLETED 24.09.2026 06:00 Thursday 24/09/26 · 06:00-18:00 ● Bahnhofstraße 1, 76137 Karlsruhe ◉ Bahnhofstraße 1, 76137 Karlsruhe ≈ 0 km ⇄ Proposal: 0,00 € ✓ Approved: 335,00 € Sent: 335,00 € 💬 Fu"
-        ],
+        "geste:2026-10-06|mitarbeiter|13:carte": {
+          "idx": 0,
+          "total": 5,
+          "texte": "🛠 VT2609-B03 Karlsruhe ACCEPTED 🧾 FUEL RECEIPT MISSING 05.10.2026 06:00 Sunday 04/10/26 · 06:00-18:00 ● Bahnhofstraße 1, 76137 Karlsruhe ◉ Bahnhofstraße 1, 76137 Karlsruhe ≈ 0 km ⇄ Proposal: 0,00 € ✓ Approved: 500,00 € Sent: 500,00 € 🧾 Fuel receipt missing — please submit photo + amount 📷 Add receipt or PDF WHICH CONSTRUCTION SITE(S) WAS THIS TANK FILLING FOR? VT2609-B03 Karlsruhe ROUTE / NOTE"
+        },
+        "geste:2026-10-06|mitarbeiter|13:carte_apres": {
+          "apres": "🛠 VT2609-B03 Karlsruhe RECEIPT RECEIVED 05.10.2026 06:00 Sunday 04/10/26 · 06:00-18:00 ● Bahnhofstraße 1, 76137 Karlsruhe ◉ Bahnhofstraße 1, 76137 Karlsruhe ≈ 0 km ⇄ Proposal: 0,00 € ✓ Approved: 500,00 € Sent: 500,00 € 💬 Fuel receipt messages (0) ▾ 🧾 Receipt: 500,00 €📎 1➕ Add another receipt",
+          "formulaireParti": true
+        },
         "geste:2026-10-06|mitarbeiter|13": {
-          "statut": "BLOCKED",
+          "statut": "PASS",
           "lu": {
-            "idx": -1,
-            "total": 3,
-            "texte": null
+            "carte": "🛠 VT2609-B03 Karlsruhe RECEIPT RECEIVED 05.10.2026 06:00 Sunday 04/10/26 · 06:00-18:00 ● Bahnhofstraße 1, 76137 Karlsruhe ◉ Bahnhofstraße 1, 76137 Karlsruhe ≈ 0 km ⇄ Proposal: 0,00 € ✓ Approved: 500,00 € Sent: 500,00 € 💬 Fuel receipt messages (0) ▾ 🧾 Receipt: 500,00 €📎 1➕ Add another receipt",
+            "beleg": "500,00 €",
+            "identifiant_ecran": "Mitarbeiter=M11 Sarah Collins · Baustelle=VT2609-B03 Karlsruhe"
           },
-          "grund": "aucune carte « VT2609-B03 Karlsruhe » avec un formulaire de Tankbeleg (« Beleg fehlt ») pour M11 Sarah Collins, et aucune carte du 05.10.26 / 05/10/26 ne relit déjà 500,00 € — l'Anfrage n'est peut-être pas encore libérée"
+          "grund": ""
+        },
+        "schreibungen_vor_schliessen": {
+          "sekunden": 2,
+          "noch_in_flug": 0
         }
       },
       "console_erreurs": [],
       "ladungen": 2
     }
   ],
-  "verdict": "ROUGE",
+  "verdict": "VERT",
   "kamera": null,
   "sitzung": "VIVANTE",
   "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m11",
@@ -80,7 +89,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-11T19:58:15.000Z",
+    "echeance": "2026-09-13T11:10:10.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"

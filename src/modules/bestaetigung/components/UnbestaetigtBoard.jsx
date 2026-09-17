@@ -181,17 +181,51 @@ export default function UnbestaetigtBoard({ week, data, drole, schreibRechte = n
     })) return;
     setBusy(true);
     try {
-      const now = new Date().toISOString(); const add = [];
-      zuErinnern.forEach((z) => { const m = maByName(sd, z.name); if (!m) return;
-        add.push({ id: uid(), maId: m.id, name: z.name, from: "dispo", topic: "allgemein",
-          text: "⏰ " + ttFor(m.sprache || "de", "Wochenplan bestätigen") + " · " + week.tag +
-            ` · ${z.wartend} ` + ttFor(m.sprache || "de", "offen"), ts: now, rd: true, rm: false }); });
+      const now = new Date().toISOString();
+      // ------------------------------------------------------------
+      //  17.09.2026 — UN CRAN D'ESCALADE NE SE MONTE QUE POUR CELUI À QUI
+      //  L'ON A ENVOYÉ QUELQUE CHOSE.
+      //
+      //  La liste `add` sautait déjà les noms que `maByName` ne retrouve pas
+      //  aux Stammdaten — et un tel nom existe : la ligne du board naît du
+      //  PLAN (`unbestaetigteZeilen` parcourt `weekEinsaetze`), donc une
+      //  cellule suffit à la créer, fiche ou pas. `erinnern`, lui, montait
+      //  le cran de TOUS les `zuErinnern`. Ces hommes-là n'ont ni Mitteilung
+      //  ni numéro (`telOf` passe par le même `maByName`) : aucun canal, et
+      //  pourtant la ligne affichait « 2× erinnert », jusqu'à « Eskalation
+      //  Teamleitung » pour des rappels que personne n'a jamais reçus. Le
+      //  toast, lui, comptait les Mitteilungen et taisait l'écart.
+      //
+      //  La fiche ne connaît qu'une seule population : « une App-Mitteilung
+      //  part pour chacun, PUIS erinnern monte le stufe ». On la suit en
+      //  n'inscrivant que les joignables — et on NOMME les autres, pour que
+      //  la Disposition aille compléter les Stammdaten au lieu de croire
+      //  qu'elle a relancé tout le monde.
+      // ------------------------------------------------------------
+      const erreichbar = []; const ohneStamm = [];
+      zuErinnern.forEach((z) => { const m = maByName(sd, z.name);
+        if (m) erreichbar.push({ z, m }); else ohneStamm.push(z.name); });
+      const add = erreichbar.map(({ z, m }) => ({ id: uid(), maId: m.id, name: z.name,
+        from: "dispo", topic: "allgemein",
+        text: "⏰ " + ttFor(m.sprache || "de", "Wochenplan bestätigen") + " · " + week.tag +
+          ` · ${z.wartend} ` + ttFor(m.sprache || "de", "offen"), ts: now, rd: true, rm: false }));
+      //  Les deux phrases qui nomment le reste sont celles que le matériel
+      //  emploie déjà pour un porteur injoignable (MaterialVerfolgung.jsx
+      //  l.1034) : elles vivent dans les cinq langues, et le même écart se
+      //  lit partout de la même façon. Une tournure neuve aurait dit la même
+      //  chose en allemand seul, aux cinq sixièmes de la maison.
+      const rest = ohneStamm.length
+        ? ` · 📵 ${ohneStamm.join(", ")} — ${tt("Keine Kontaktdaten hinterlegt")}`
+        : "";
+      // Personne de joignable : rien n'est parti, rien ne monte, et l'écran
+      // le dit — un « Erinnerung gesendet — 0 MA » se lit comme un succès.
+      if (!add.length) { toast(`${tt("Niemand angesprochen")}${rest}`, "err"); return; }
       setMsgs([...(msgs || []), ...add]);
-      await rueckRepository.erinnern(week.tag, zuErinnern.map((z) => z.name));
+      await rueckRepository.erinnern(week.tag, erreichbar.map(({ z }) => z.name));
       // liens wa.me pré-remplis — un onglet par MA joignable (comme l'envoi legacy)
-      zuErinnern.forEach((z) => { const tel = telOf(z.name);
+      erreichbar.forEach(({ z }) => { const tel = telOf(z.name);
         if (tel) window.open(waLink(tel, erinnerText(z)), "_blank", "noopener"); });
-      toast(`${tt("Erinnerung gesendet")} — ${add.length} MA · Stufe +1`);
+      toast(`${tt("Erinnerung gesendet")} — ${add.length} MA · Stufe +1${rest}`);
       ub.refresh();
     } finally { setBusy(false); }
   };
@@ -373,8 +407,23 @@ export default function UnbestaetigtBoard({ week, data, drole, schreibRechte = n
           <div className="ub-btns no-print">
             {/* Relancer quelqu'un qui a refusé, c'est lui dire qu'on ne l'a pas
                 lu — et le message serait vide, sa liste de Schichten l'étant. */}
-            {z.wartend > 0 && <a className="btn-wa sm" href={waLink(tel, erinnerText(z))} target="_blank" rel="noreferrer"
-              onClick={() => rueckRepository.erinnern(week.tag, [z.name]).then(ub.refresh)}>WhatsApp</a>}
+            {/* 17.09.2026 — SANS NUMÉRO, LE LIEN N'ALLAIT NULLE PART ET LE
+                CRAN MONTAIT QUAND MÊME. `waLink("")` rend `wa.me/?text=…`,
+                c'est-à-dire un WhatsApp SANS destinataire ; le clic ouvrait
+                donc un brouillon adressé à personne, pendant que `erinnern`
+                s'écrivait et poussait la ligne vers « Eskalation
+                Teamleitung ». La relance groupée pose déjà la condition
+                (`if (tel)`), et la fiche ne promet un message que « s'il a
+                un numéro » : la ligne suit la même règle, et le vide laissé
+                se dit au lieu de se taire. L'infobulle est celle que le
+                matériel pose déjà sur un porteur injoignable
+                (MaterialVerfolgung.jsx l.1034) : traduite dans les cinq
+                langues, et le même manque y porte le même nom. */}
+            {z.wartend > 0 && (tel
+              ? <a className="btn-wa sm" href={waLink(tel, erinnerText(z))} target="_blank" rel="noreferrer"
+                  onClick={() => rueckRepository.erinnern(week.tag, [z.name]).then(ub.refresh)}>WhatsApp</a>
+              : <span className="fns" title={tt("Ohne Telefon oder E-Mail kann niemand angeschrieben werden — im Mitarbeiter-Stammblatt nachtragen.")}>
+                  ⚠ {tt("kein Telefon")}</span>)}
             {/* S38 : le bouton NE DISPARAÎT PLUS — il refuse, et il dit pourquoi. */}
             <button className={"btn-ghost sm" + (offenPanel ? " on" : "")}
               disabled={!darf} title={darf ? "" : tt(REFUS_BEST)}

@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-11T18:47:08.942Z",
+  "joue_le": "2026-09-13T13:12:32.230Z",
   "rapport": "VT2609-RZ-m15-rz-ma-schicht.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m15 --filtre rz-ma-schicht",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -17,30 +17,36 @@
         },
         {
           "ok": true,
-          "phrase": "2026-10-01|mitarbeiter|14 · Bestätigung déjà acquise avant ce geste"
+          "phrase": "2026-10-02|einsatzleiter|5 · Bestätigung déjà acquise avant ce geste"
         },
         {
           "ok": true,
-          "phrase": "2026-10-01|mitarbeiter|14 · la Schicht relit « ✓ bestätigt » (pastille lue : « ✓ onaylandı »)"
+          "phrase": "2026-10-02|einsatzleiter|5 · la Schicht relit « ✓ bestätigt » (pastille lue : « ✓ onaylandı »)"
         },
         {
           "ok": true,
-          "phrase": "2026-10-01|mitarbeiter|14 · Check-in joué (unterwegs oui, vor Ort oui)"
+          "phrase": "2026-10-02|einsatzleiter|5 · Check-in joué (unterwegs oui, vor Ort oui)"
         },
         {
           "ok": true,
-          "phrase": "2026-10-01|mitarbeiter|14 · l'état « 🏁 Feierabend » se relit sur la Schicht (boutons lus : [{\"texte\":\"🚗 yolda\",\"on\":false},{\"texte\":\"🟢 sitede\",\"on\":false},{\"texte\":\"🏁 feierabend\",\"on\":true}])"
+          "phrase": "2026-10-02|einsatzleiter|5 · l'état « 🏁 Feierabend » se relit sur la Schicht (boutons lus : [{\"texte\":\"🚗 yolda\",\"on\":false},{\"texte\":\"🟢 sitede\",\"on\":false},{\"texte\":\"🏁 feierabend\",\"on\":true}])"
         },
         {
           "ok": true,
-          "phrase": "2026-10-01|mitarbeiter|14 · M15 confirme sa Schicht (B06 13:00-19:00), Check-in, Feierabend ; l'Ei : PASS"
+          "phrase": "2026-10-02|einsatzleiter|5 · Schicht M15 · VT2609-B06 Nürnberg · 150 SA · 08:00-15:41 · Ausgleich d : PASS"
         }
       ],
       "mesures": {
         "build_beim_start": {
-          "serviert": "C8sNuizA",
-          "seite": "C8sNuizA",
+          "serviert": "C051cQ7K",
+          "seite": "C051cQ7K",
           "nachgeladen": 0
+        },
+        "sprache": {
+          "gesetzt": false,
+          "vorher": "de",
+          "nachher": "de",
+          "grund": "déjà dans cette langue"
         },
         "ecran_mitarbeiter": {
           "ok": true
@@ -49,13 +55,15 @@
         "erst_login_ferme": {
           "present": false
         },
-        "geste:2026-10-01|mitarbeiter|14": {
+        "geste:2026-10-02|einsatzleiter|5": {
           "statut": "PASS",
           "lu": {
             "avant": {
               "gefunden": true,
+              "jour_quelle": "quantieme",
+              "jours_a_l_ecran": 6,
               "baustelle_lu": "VT2609-B06 Nürnberg",
-              "horaire_lu": "13:00-19:00",
+              "horaire_lu": "08:00-15:41",
               "bst_pill": "✓ onaylandı",
               "bst_boutons": [
                 "✕ Reddet"
@@ -63,11 +71,11 @@
               "anw_boutons": [
                 {
                   "texte": "🚗 yolda",
-                  "on": true
+                  "on": false
                 },
                 {
                   "texte": "🟢 sitede",
-                  "on": false
+                  "on": true
                 },
                 {
                   "texte": "🏁 feierabend",
@@ -77,8 +85,10 @@
             },
             "apres_bestaetigung": {
               "gefunden": true,
+              "jour_quelle": "quantieme",
+              "jours_a_l_ecran": 6,
               "baustelle_lu": "VT2609-B06 Nürnberg",
-              "horaire_lu": "13:00-19:00",
+              "horaire_lu": "08:00-15:41",
               "bst_pill": "✓ onaylandı",
               "bst_boutons": [
                 "✕ Reddet"
@@ -86,11 +96,11 @@
               "anw_boutons": [
                 {
                   "texte": "🚗 yolda",
-                  "on": true
+                  "on": false
                 },
                 {
                   "texte": "🟢 sitede",
-                  "on": false
+                  "on": true
                 },
                 {
                   "texte": "🏁 feierabend",
@@ -100,8 +110,10 @@
             },
             "apres_checkin": {
               "gefunden": true,
+              "jour_quelle": "quantieme",
+              "jours_a_l_ecran": 6,
               "baustelle_lu": "VT2609-B06 Nürnberg",
-              "horaire_lu": "13:00-19:00",
+              "horaire_lu": "08:00-15:41",
               "bst_pill": "✓ onaylandı",
               "bst_boutons": [
                 "✕ Reddet"
@@ -123,8 +135,10 @@
             },
             "apres_feierabend": {
               "gefunden": true,
+              "jour_quelle": "quantieme",
+              "jours_a_l_ecran": 6,
               "baustelle_lu": "VT2609-B06 Nürnberg",
-              "horaire_lu": "13:00-19:00",
+              "horaire_lu": "08:00-15:41",
               "bst_pill": "✓ onaylandı",
               "bst_boutons": [
                 "✕ Reddet"
@@ -179,7 +193,7 @@
     "lebt": true,
     "grund": "la coquille du Mitarbeiter est rendue (.maapp / nav.tabbar) : l'app ne se rend pas sans session",
     "zustand": "angemeldet_ma",
-    "sekunden": 0,
+    "sekunden": 1.5,
     "gesehen": {
       "seitenleiste": false,
       "maApp": true,
@@ -200,7 +214,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-11T19:47:10.000Z",
+    "echeance": "2026-09-13T14:12:38.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"

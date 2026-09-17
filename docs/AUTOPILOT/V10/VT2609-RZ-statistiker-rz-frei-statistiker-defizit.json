@@ -1,0 +1,223 @@
+{
+  "joue_le": "2026-09-13T20:37:18.391Z",
+  "rapport": "VT2609-RZ-statistiker-rz-frei-statistiker-defizit.json",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-statistiker --filtre rz-frei-statistiker-defizit",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "rz-frei-statistiker-defizit",
+      "origine": "VT2609 · geste libre, profil statistiker (FREIE-GESTEN.md, joué à la main) — WirtschaftCockpit.jsx",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "Administrator actif"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-10-05|statistiker|1 · Defizit-Analyse B04 ; Simulation −1 000 € Fremdleistung et +2 500 € Me : BLOCKED — Wirtschafts-Regel 2% vom Erlös non posée/relue, ou retour au standard non confirmé. Kostenmodell ändern/Standard herstellen, Sortierung, PeriodSwitch, export PDF/Excel/CSV et écritures DATEV non rejoués (hors budget de cette sonde)"
+        }
+      ],
+      "mesures": {
+        "build_beim_start": {
+          "serviert": "D7oI3j0T",
+          "seite": "D7oI3j0T",
+          "nachgeladen": 0
+        },
+        "sprache": {
+          "gesetzt": false,
+          "vorher": "de",
+          "nachher": "de",
+          "grund": "déjà dans cette langue"
+        },
+        "navi_wahl_statistik_rentabilit_t_je_baustelle": {
+          "wo": "gruppe",
+          "imGruppe": 4,
+          "imMenu": 17
+        },
+        "geste:2026-10-05|statistiker|1:diag_lignes": {
+          "toutesLignes": [
+            {
+              "attr": "VT2609-B04 Saarbrücken",
+              "texte": "▸ VT2609-B04 Saarbrücken 18500,00 € 20521,99 € -2021,99 € -10,9 % — ROT — FEHLT"
+            },
+            {
+              "attr": "VT2609-B07 Kaiserslautern",
+              "texte": "▸ VT2609-B07 Kaiserslautern 18700,00 € 13095,29 € 5604,71 € 30 % — GRÜN — —"
+            },
+            {
+              "attr": "VT2609-B02 Mannheim",
+              "texte": "▸ VT2609-B02 Mannheim 27500,00 € 20104,97 € 7395,03 € 26,9 % — GRÜN — —"
+            },
+            {
+              "attr": "VT2609-B05 Darmstadt",
+              "texte": "▸ VT2609-B05 Darmstadt 21000,00 € 13051,78 € 7948,22 € 37,8 % — GRÜN — —"
+            },
+            {
+              "attr": "VT2609-B03 Karlsruhe",
+              "texte": "▸ VT2609-B03 Karlsruhe 30600,00 € 22499,51 € 8100,49 € 26,5 % — GRÜN — —"
+            },
+            {
+              "attr": "VT2609-B06 Nürnberg",
+              "texte": "▸ VT2609-B06 Nürnberg 38600,00 € 27567,38 € 11032,62 € 28,6 % — GRÜN — —"
+            },
+            {
+              "attr": "VT2609-B01 Frankfurt",
+              "texte": "▸ VT2609-B01 Frankfurt 34400,00 € 18999,08 € 15400,92 € 44,8 % — GRÜN — —"
+            }
+          ],
+          "pageTexte": "STEUERUNG Monat & Statistik Kosten & Erlöse STATISTIK Rentabilität je Baustelle Kosten-Zuordnung Kostenmodell Defizit-Analyse PLANUNG Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter KOMMUNIKATION Mitteilungen MEINE AUFGABEN Meine Aufgaben PROJEKTMANAGEMENT Projekte & Nachträge PROTOKOLL Dokumentation TEAM Mein Konto Showroom 🌙 100 % 🔑 Wie im Haus Standard System Gut lesbar Serif Schmal Feste Breite Technisch Geometrisch Elegant Klassisch Buchschrift Zeitung Englische A"
+        },
+        "geste:2026-10-05|statistiker|1:ouverte": {
+          "ouverte": true,
+          "avantVals": "🚨 WIRTSCHAFTS-ALARME (15) VT2609-B04 SAARBRÜCKEN VT2609-B04 Saarbrücken ist rot — und ohne offene Entscheidung (Regel 13). ▸ Öffnen DOPPELT? frei/kraftstoff · 250,00 € zweimal im selben Monat auf VT2609-B06 Nürnberg ( + kraftstoff_anfrage) — doppelt? DOPPELT? verpflegung/material · 600,00 € zweimal"
+        },
+        "geste:2026-10-05|statistiker|1:massnahmen": {
+          "m1": {
+            "ok": true
+          },
+          "m2": {
+            "ok": true
+          }
+        },
+        "geste:2026-10-05|statistiker|1:sim_lu": "🧪 SIMULATION — ändert NIE die echten Daten MASSNAHME BETRAG (€) Ersparnis (Kosten −) Mehrerlös (+) lohn kraftstoff fuhrpark unterkunft material erloes sonstiges + hinzufügen zurücksetzen vorher: -2021,99 € (-10,9 %) → nachher: 1478,01 € (7 %) ORANGE 1 VT2609 Fremdleistung reduzieren → -1021,99 € · -5,5 % · Rot 2 VT2609 Mehrerlös → 1478,01 € · 7 % · Orange 🧩 betroffene Module: sonstiges, erloes ⚠ operative Risiken vor der Umsetzung mit den Verantwortlichen prüfen",
+        "geste:2026-10-05|statistiker|1:apres_reload": {
+          "navApres": {
+            "ok": true,
+            "aktiv": "Rentabilität je Baustelle",
+            "gewollt": "Rentabilität je Baustelle"
+          },
+          "apresReloadTexte": "▸ VT2609-B04 Saarbrücken 18500,00 € 20521,99 € -2021,99 € -10,9 % — ROT — FEHLT",
+          "identique": true
+        },
+        "geste:2026-10-05|statistiker|1:decision": {
+          "ouvre": true,
+          "decValide": true,
+          "decApres": "✅ ENTSCHEIDUNGSCENTER (1) + Entscheidung vorschlagen VT2609 — Renégocier le contrat de Fremdleistung VORGESCHLAGEN ❗ VT2609 — Défizit B04, coûts de Fremdleistung trop hauts 👤 VT2609 Statistiker 🧩 lohn 🎯 Vertrauen: mittel Nur Geschäftsführung, Administrator und Teamleiter bewegen eine Entscheidung. PROBLEM ENTSCHEIDUNG / MASSNAHME VERANTWORTLICH (PFLICHT) BEREICH lohn kraftstoff fuhrpark unterku",
+          "posee": true
+        },
+        "geste:2026-10-05|statistiker|1:regel": {
+          "ouvre": true,
+          "pose": {
+            "ok": true,
+            "inpTrouve": true
+          },
+          "sauve": true,
+          "apresRegel": "VERWALTUNGS-METHODE keine % vom Erlös Betrag je Schicht Betrag im Monat VERWALTUNGS-WERT Ab",
+          "resetOuvre": false,
+          "motifPose": false,
+          "confirme": false
+        },
+        "geste:2026-10-05|statistiker|1": {
+          "statut": "BLOCKED",
+          "lu": {
+            "ligneB04": {
+              "baustelle": "VT2609-B04 Saarbrücken",
+              "texte": "▸ VT2609-B04 Saarbrücken 18500,00 € 20521,99 € -2021,99 € -10,9 % — ROT — FEHLT"
+            },
+            "simulation": {
+              "m1": {
+                "ok": true
+              },
+              "m2": {
+                "ok": true
+              },
+              "simLu": "🧪 SIMULATION — ändert NIE die echten Daten MASSNAHME BETRAG (€) Ersparnis (Kosten −) Mehrerlös (+) lohn kraftstoff fuhrpark unterkunft material erloes sonstiges + hinzufügen zurücksetzen vorher: -2021,99 € (-10,9 %) → nachher: 1478,01 € (7 %) ORANGE 1 VT2609 Fremdleistung reduzieren → -1021,99 € · -5,5 % · Rot 2 VT2609 Mehrerlös → 1478,01 € · 7 % · Orange 🧩 betroffene Module: sonstiges, erloes ⚠ operative Risiken vor der Umsetzung mit den Verantwortlichen prüfen",
+              "simOk": true
+            },
+            "non_persistant": true,
+            "decision": {
+              "ouvre": true,
+              "decValide": true,
+              "decApres": "✅ ENTSCHEIDUNGSCENTER (1) + Entscheidung vorschlagen VT2609 — Renégocier le contrat de Fremdleistung VORGESCHLAGEN ❗ VT2609 — Défizit B04, coûts de Fremdleistung trop hauts 👤 VT2609 Statistiker 🧩 lohn 🎯 Vertrauen: mittel Nur Geschäftsführung, Administrator und Teamleiter bewegen eine Entscheidung. PROBLEM ENTSCHEIDUNG / MASSNAHME VERANTWORTLICH (PFLICHT) BEREICH lohn kraftstoff fuhrpark unterku",
+              "posee": true
+            },
+            "regel": {
+              "ouvre": true,
+              "pose": {
+                "ok": true,
+                "inpTrouve": true
+              },
+              "sauve": true,
+              "apresRegel": "VERWALTUNGS-METHODE keine % vom Erlös Betrag je Schicht Betrag im Monat VERWALTUNGS-WERT Ab",
+              "resetOuvre": false,
+              "motifPose": false,
+              "confirme": false
+            }
+          },
+          "grund": "Wirtschafts-Regel 2% vom Erlös non posée/relue, ou retour au standard non confirmé. Kostenmodell ändern/Standard herstellen, Sortierung, PeriodSwitch, export PDF/Excel/CSV et écritures DATEV non rejoués (hors budget de cette sonde)"
+        },
+        "schreibungen_vor_schliessen": {
+          "sekunden": 6.6,
+          "noch_in_flug": 0
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 3
+    }
+  ],
+  "verdict": "ROUGE",
+  "kamera": null,
+  "sitzung": "VIVANTE",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-statistiker",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 0.2,
+    "gesehen": {
+      "seitenleiste": true,
+      "maApp": false,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "? · Guten Morgen 👋 · ✕"
+    },
+    "profilwahlDurchschritten": false,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
+    "echeance": "2026-09-13T21:11:48.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_couloir",
+    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
+    "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-vt2609-statistiker\\JOSAN-COULOIR.json absent)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": false,
+    "durchschritten": false,
+    "durch_die_garde": false
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 4,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 3,
+    "hochrechnung_je_tag": 32,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

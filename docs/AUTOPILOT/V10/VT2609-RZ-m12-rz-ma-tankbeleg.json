@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-11T18:47:19.815Z",
+  "joue_le": "2026-09-12T20:16:22.395Z",
   "rapport": "VT2609-RZ-m12-rz-ma-tankbeleg.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m12 --filtre rz-ma-tankbeleg",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -17,36 +17,39 @@
         },
         {
           "ok": true,
-          "phrase": "2026-10-01|mitarbeiter|16 · M12 dépose le Tankbeleg de l'Anfrage nr 15 : 300 € : PASS"
+          "phrase": "2026-10-03|mitarbeiter|16 · M12 dépose le Tankbeleg de l'Anfrage nr 16 : 300 € : PASS"
         }
       ],
       "mesures": {
         "build_beim_start": {
-          "serviert": "C8sNuizA",
-          "seite": "C8sNuizA",
+          "serviert": "CWr087Vg",
+          "seite": "CWr087Vg",
           "nachgeladen": 0
         },
-        "geste:2026-10-01|mitarbeiter|16:carte": {
-          "idx": 1,
+        "sprache": {
+          "gesetzt": false,
+          "vorher": "de",
+          "nachher": "de",
+          "grund": "déjà dans cette langue"
+        },
+        "geste:2026-10-03|mitarbeiter|16:carte": {
+          "idx": -1,
           "total": 2,
-          "texte": "🛠 VT2609-B04 Saarbrücken ACCEPTATĂ 🧾 LIPSEȘTE BONUL PENTRU COMBUSTIBIL 30.09.2026 06:00 Joi 24.09.26 · 06:00-18:00 ● Bahnhofstraße 1, 66111 Saarbrücken ◉ Bahnhofstraße 1, 66111 Saarbrücken ≈ 0 km ⇄ Propunere: 0,00 € ✓ Aprobat: 300,00 € Trimis: 300,00 € 🧾 Lipsește bonul pentru combustibil — te rugăm trimite foto + sumă 📷 Adăugați chitanță sau PDF PENTRU CE ȘANTIER(E) A FOST UMPLUT ACEST REZERVO"
+          "texte": null
         },
-        "geste:2026-10-01|mitarbeiter|16:carte_apres": {
-          "apres": "🛠 VT2609-B04 Saarbrücken BON PRIMIT 30.09.2026 06:00 Joi 24.09.26 · 06:00-18:00 ● Bahnhofstraße 1, 66111 Saarbrücken ◉ Bahnhofstraße 1, 66111 Saarbrücken ≈ 0 km ⇄ Propunere: 0,00 € ✓ Aprobat: 300,00 € Trimis: 300,00 € 💬 Mesaje de primire a combustibilului (0) ▾ 🧾 Bon: 300,00 €📎 1➕ Adaugă un bon ulterior",
-          "formulaireParti": true
-        },
-        "geste:2026-10-01|mitarbeiter|16": {
+        "geste:2026-10-03|mitarbeiter|16:karten_alle": [
+          "🛠 VT2609-B04 Saarbrücken FINALIZATĂ 02.10.2026 06:00 Vineri 02.10.26 · 06:00-18:00 ● Bahnhofstraße 1, 66111 Saarbrücken ◉ Bahnhofstraße 1, 66111 Saarbrücken ≈ 0 km ⇄ Propunere: 0,00 € ✓ Aprobat: 300,00 € Trimis: 300,00 ",
+          "🛠 VT2609-B04 Saarbrücken FINALIZATĂ 30.09.2026 06:00 Joi 24.09.26 · 06:00-18:00 ● Bahnhofstraße 1, 66111 Saarbrücken ◉ Bahnhofstraße 1, 66111 Saarbrücken ≈ 0 km ⇄ Propunere: 0,00 € ✓ Aprobat: 300,00 € Trimis: 300,00 € \ud83d"
+        ],
+        "geste:2026-10-03|mitarbeiter|16": {
           "statut": "PASS",
           "lu": {
-            "carte": "🛠 VT2609-B04 Saarbrücken BON PRIMIT 30.09.2026 06:00 Joi 24.09.26 · 06:00-18:00 ● Bahnhofstraße 1, 66111 Saarbrücken ◉ Bahnhofstraße 1, 66111 Saarbrücken ≈ 0 km ⇄ Propunere: 0,00 € ✓ Aprobat: 300,00 € Trimis: 300,00 € 💬 Mesaje de primire a combustibilului (0) ▾ 🧾 Bon: 300,00 €📎 1➕ Adaugă un bon ulterior",
+            "carte": "🛠 VT2609-B04 Saarbrücken FINALIZATĂ 02.10.2026 06:00 Vineri 02.10.26 · 06:00-18:00 ● Bahnhofstraße 1, 66111 Saarbrücken ◉ Bahnhofstraße 1, 66111 Saarbrücken ≈ 0 km ⇄ Propunere: 0,00 € ✓ Aprobat: 300,00 € Trimis: 300,00 € 💬 Mesaje de primire a combustibilului (0) ▾ 🧾 Bon: 300,00 €📎 1",
             "beleg": "300,00 €",
-            "identifiant_ecran": "Mitarbeiter=M12 Ioana Dumitru · Baustelle=VT2609-B04 Saarbrücken"
+            "deja_depose": true,
+            "identifiant_ecran": "Mitarbeiter=M12 Ioana Dumitru · Baustelle=VT2609-B04 Saarbrücken · Schicht 02.10.26"
           },
           "grund": ""
-        },
-        "schreibungen_vor_schliessen": {
-          "sekunden": 8.4,
-          "noch_in_flug": 0
         }
       },
       "console_erreurs": [],
@@ -83,7 +86,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-11T19:46:34.000Z",
+    "echeance": "2026-09-12T21:04:00.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"

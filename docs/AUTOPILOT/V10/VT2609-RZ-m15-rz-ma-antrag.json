@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-11T11:15:08.880Z",
+  "joue_le": "2026-09-12T17:34:35.745Z",
   "rapport": "VT2609-RZ-m15-rz-ma-antrag.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m15 --filtre rz-ma-antrag",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -21,6 +21,11 @@
         }
       ],
       "mesures": {
+        "build_beim_start": {
+          "serviert": "CWr087Vg",
+          "seite": "CWr087Vg",
+          "nachgeladen": 0
+        },
         "geste:2026-09-29|mitarbeiter|15": {
           "statut": "PASS",
           "lu": {
@@ -32,7 +37,7 @@
         }
       },
       "console_erreurs": [],
-      "ladungen": 1
+      "ladungen": 2
     }
   ],
   "verdict": "VERT",
@@ -44,7 +49,7 @@
     "lebt": true,
     "grund": "la coquille du Mitarbeiter est rendue (.maapp / nav.tabbar) : l'app ne se rend pas sans session",
     "zustand": "angemeldet_ma",
-    "sekunden": 2.6,
+    "sekunden": 1,
     "gesehen": {
       "seitenleiste": false,
       "maApp": true,
@@ -65,7 +70,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-11T12:15:12.000Z",
+    "echeance": "2026-09-12T17:52:58.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"
@@ -84,12 +89,12 @@
   },
   "takt_couloir_a_min": 180,
   "ladungen": {
-    "app": 2,
+    "app": 3,
     "garde": 1,
     "fremd": 0,
     "sondes_die_luden": 1,
-    "je_sonde": 1,
-    "hochrechnung_je_tag": 16,
+    "je_sonde": 2,
+    "hochrechnung_je_tag": 24,
     "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
     "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
   }

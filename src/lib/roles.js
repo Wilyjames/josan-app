@@ -179,7 +179,23 @@ export const DISPO_ALLOW={
  //  Personne ne PERD rien : c'est un ajout en fin de liste, et `allow[0]`
  //  (la vue d'atterrissage, n°156) reste « unterkunft ».
  // ------------------------------------------------------------
- teamleiter:["unterkunft","fahrgemeinschaft","koord","todosall","ziele","ueberwachung","cockpit",...STATS_BASE,"finanzen","fuel","material","matverfolgung","ln","wa","unbest","durchfuehrung","msgs","antr","abwesenheiten","notation","verlauf","projekte","stamm","todos","konto","showroom"],
+ // 17.09.2026, DECISION DE WILFRID (« le teamleiter peut trancher ») — LE DROIT
+ // AVAIT SON HOMME, IL LUI MANQUAIT SON ECRAN. Le domaine « entscheidung » (plus
+ // bas) nomme le Teamleiter, `entscheidungUmsetzen` (befehle.metier.js) le juge
+ // sur ce domaine, et l'ecran qui porte la commande ECRIT SA PROMESSE en toutes
+ // lettres : « Nur Geschaeftsfuehrung, Administrator und Teamleiter bewegen eine
+ // Entscheidung » (WirtschaftCockpit.jsx). Or ce cockpit ne se monte que sous la
+ // vue `rentab` (StatistikBereich.jsx, branche view === "rentab"), qui manquait
+ // ici : `go()` filtrait, et le droit restait adresse a quelqu'un qui ne pouvait
+ // pas l'atteindre. La fiche « teamleiter-entscheidung-umsetzen » du document
+ // d'Abbildung le releve, et le bloc BE l'a mesure a l'ecran.
+ // CE QU'IL GAGNE, NOMME : la Rentabilitaet je Baustelle et le Wirtschafts-
+ // Cockpit du meme ecran. Les CHIFFRES ne sont pas un gain, il a deja
+ // « finanzen » et le socle STATS_BASE. CE QU'IL NE GAGNE PAS : « Regeln
+ // aendern » et la Kosten-Zuordnung restent sous darfSchreiben("kosten", …), ou
+ // il n'est pas. `allow[0]` reste « unterkunft », sa vue d'atterrissage reste
+ // « koord ».
+ teamleiter:["unterkunft","fahrgemeinschaft","koord","todosall","ziele","ueberwachung","cockpit",...STATS_BASE,"finanzen","fuel","material","matverfolgung","ln","wa","unbest","durchfuehrung","msgs","antr","abwesenheiten","notation","verlauf","projekte","stamm","rentab","todos","konto","showroom"],
  // Wortlaut 23.07 (11) : l'Einsatzleitung a accès au FUHRPARK (Übersicht
  // voitures, Führerscheine, protocoles) pour planifier entsprechend.
  // Cahier §9 (Bloc 3, 04.08) : Unterkunft (🏠) + Fahrgemeinschaft — la planification

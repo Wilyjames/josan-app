@@ -58,6 +58,19 @@ export async function anfang(page, o) {
   if (!maison.ok) return false;
   const profil = await page.evaluate(() => ({
     nav: !!document.querySelector(".side-nav"),
+    // 17.09.2026 — LA COQUILLE DU MITARBEITER N A PAS DE BARRE LATERALE, ET LA
+    // GARDE CI-DESSOUS L EXIGEAIT. Un compte mNN rend `.maapp` et sa
+    // `nav.tabbar` (App.jsx l.13060 et l.13154), jamais `.side-nav` : la
+    // branche « compte a profil unique » ne prenait donc JAMAIS pour les
+    // quinze hommes. `assurerAdministrator` etait appele, ne trouvait ni barre
+    // laterale ni bouton Administrator, rendait false, et la recette ecrivait
+    // « Administrator actif » en ROUGE a chaque lauf — un rouge de CADRE qui
+    // masque les vrais, exactement celui que le commentaire du 11.09 decrit
+    // pour les recettes Material. Le lanceur, lui, savait deja lire cette
+    // coquille (gemeinsam.mjs l.259 a l.264) ; cette fonction ne l avait pas
+    // recu. Constat rendu par la flotte qui ecrivait les recettes du bloc BE,
+    // qui a eu raison de ne pas corriger un fichier partage.
+    maApp: !!document.querySelector(".maapp") || !!document.querySelector("nav.tabbar"),
     protokoll: [...document.querySelectorAll(".side-grp-h")].some((b) => /PROTOKOLL/.test((b.innerText || "").trim())),
     // 12.09.2026 — CETTE DETECTION VISAIT UN MOT ALLEMAND, et la langue est
     // devenue propre a chaque POSTE le meme jour (Wortlaut n°208 : « la langue
@@ -67,6 +80,11 @@ export async function anfang(page, o) {
     // compte a profil unique. On vise la CLASSE, qu'aucune langue ne traduit.
     bascule: !!document.querySelector(".side-wechsel"),
   }));
+  if (profil.maApp) {
+    o.mesure("profil_einzig", "mitarbeiter");
+    o.ok(true, "compte Mitarbeiter : la coquille .maapp / nav.tabbar n'a ni barre latérale ni bascule de profil, rien à assurer");
+    return true;
+  }
   if (profil.nav && !profil.protokoll && !profil.bascule) {
     o.mesure("profil_einzig", true);
     o.ok(true, "compte à profil unique : aucune bascule « Profil wechseln », rien à assurer");

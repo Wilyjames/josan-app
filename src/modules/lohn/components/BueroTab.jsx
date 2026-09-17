@@ -23,6 +23,10 @@ import { rechteDienst } from "../../../lib/dienste.js";
 // Q25 (03.09.2026) : qui SAISIT les heures de bureau se lit dans la même
 // matrice — domaine « buero », posé dans roles.js le même matin.
 import { darfSchreiben } from "../../../lib/roles.js";
+// 17.09.2026 (bloc BE) : qui fait SORTIR un fichier de paie de la maison se lit
+// au même domaine que les quatre exports du Lohn-Monat — `lohn_export`, via la
+// lecture qui tient quand la matrice ignore encore le domaine (rechte.js).
+import { darfLohn } from "../rechte.js";
 import DatumFeld from "../../../components/DatumFeld.jsx";
 import { bueroRepository, bueroMonat, bueroLohnMonat, bueroSoll, ventilation, bueroCsvDatev, BUERO_QK } from "../buero.js";
 // n°238 : l'état du mois vient de son autorité, jamais d'un second calcul.
@@ -102,6 +106,25 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
   // ============================================================
   const darfSchliessen = darfBuchen
     && (!drole || rechteDienst.darf("abschluss", drole, schreibRechte));
+  // ============================================================
+  //  17.09.2026 (bloc BE) — LA HUITIÈME PORTE D'EXPORT N'AVAIT PAS DE SERRURE.
+  //
+  //  MESURÉ À LA LECTURE : les deux cartes de saisie et le bloc « prüfen &
+  //  schließen », dans cet écran même, sont sous `darfBuchen` / `darfSchliessen`
+  //  ; le bouton « ⬇ DATEV (Büro) » de l'en-tête, lui, n'avait AUCUNE garde.
+  //  L'Einsatzleitung a le segment « buero » (sa seule vue Lohn, Q23) : elle
+  //  atteignait donc ce bouton et faisait sortir de la maison le CSV des
+  //  salaires de bureau — noms, heures, montants — à son nom dans le Verlauf.
+  //  La fiche du document est explicite pour elle : « elle LIT le Lohn calculé
+  //  […] elle n'écrit RIEN — ni Abzug, ni export, ni taux nominatif ».
+  //
+  //  MÊME DOMAINE QUE LES QUATRE AUTRES, pas un neuf : un export de paie
+  //  appartient à `lohn_export` (décision C5), qu'il parle du chantier ou du
+  //  bureau — deux fichiers, un seul droit. `!drole` reste le repli du fichier
+  //  (montage sans profil, bancs & vue Master) : personne qui porte le droit
+  //  aujourd'hui ne le perd.
+  // ============================================================
+  const darfExportieren = !drole || darfLohn("lohn_export", drole, schreibRechte);
   // ============================================================
   //  n°392 (28.08) — UN ZÉRO QUI ÉTAIT UN REFUS DE DROIT.
   //
@@ -373,7 +396,7 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
           {/* n°143 : le personnel de bureau n'apparaissait NULLE PART dans le
               DATEV — `berechneLohnMonat` ne part que des Einsätze. Son export
               vit ici, séparé, comme son Nachweis. */}
-          <button className="btn-ghost sm no-print"
+          {darfExportieren ? <button className="btn-ghost sm no-print"
             title={tt("Eigener DATEV-Export für die Bürolöhne — getrennt vom Baustellen-Export")}
             onClick={async () => {
               // n°238 : l'état du MOIS (Monatsabschluss), lu au moment d'écrire
@@ -407,6 +430,9 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
               } catch { /* le journal ne retient jamais un fichier déjà parti */ }
               toast && toast(tt("DATEV-Export Büro erzeugt") + ` · ${zeilen}`);
             }}>⬇ {tt("DATEV (Büro)")}</button>
+            /* Le refus se LIT, il ne se devine pas — même phrase, déjà traduite,
+               que les quatre exports du Lohn-Monat (LohnBereich.jsx). */
+            : <span className="hint no-print">{tt("Export nur für die Lohnbuchhaltung")}</span>}
           <input className="inp no-print" type="month" value={monat} onChange={(e) => setMonat(e.target.value)} />
         </div>
         <div className="sec-b">
@@ -671,6 +697,17 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
               Même geste qu'au Monatsabschluss (MonatsAbschluss.jsx#oeffnen),
               mêmes mots : on ne rouvre pas la paie d'un mois autrement dans
               deux écrans. Le motif part au Verlauf avec la ligne du dépôt.
+
+              17.09.2026 (bloc BE) — LA PARITÉ CI-DESSUS N'EST PLUS VRAIE, ET
+              CE COMMENTAIRE NE DOIT PAS LA PROMETTRE. Le 05.09 (S79) a mis une
+              `frage()` devant la réouverture du mois CHANTIER ; celle du BUREAU
+              part toujours au premier clic, gardée par le seul motif non vide.
+              Rien n'est changé ici : la fiche `lohn-buero-abschluss` n'exige
+              que le motif (« motif obligatoire, jamais silencieux »), et les
+              mots du voisin ne se recopient pas tels quels — ils annoncent une
+              cloche au Mitarbeiter que ce geste-ci n'envoie pas (« Aucune
+              cloche directe à ce geste »). La question à poser, et sa phrase,
+              sont au pupitre.
               ============================================================ */}
           {geschlossen && bAbschluss &&
             <div className="uk-karte no-print" style={{ marginTop: 10 }}>

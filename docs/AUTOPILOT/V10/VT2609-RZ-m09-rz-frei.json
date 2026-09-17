@@ -1,0 +1,790 @@
+{
+  "joue_le": "2026-09-13T19:39:27.921Z",
+  "rapport": "VT2609-RZ-m09-rz-frei.json",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m09 --filtre rz-frei",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "mode": "LOKAL",
+  "geplant": 19,
+  "sondes": [
+    {
+      "nom": "rz-frei-einsatzleiter",
+      "origine": "VT2609 · gestes libres, profil einsatzleiter (FREIE-GESTEN.md, joué à la main)",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": false,
+          "phrase": "session Einsatzleitung vivante — aucune barre latérale après la porte de profil"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-09-29|mitarbeiter|18#tausch-m09 · Krank + Arbeit (M02, Klärung AH), UP + Schicht (M03), Tausch (M09), Un : BLOCKED — session absente : aucune barre latérale après la porte de profil"
+        }
+      ],
+      "mesures": {
+        "build_beim_start": {
+          "serviert": "D7oI3j0T",
+          "seite": "D7oI3j0T",
+          "nachgeladen": 0
+        },
+        "sprache": {
+          "gesetzt": false,
+          "vorher": "de",
+          "nachher": "de",
+          "grund": "déjà dans cette langue"
+        },
+        "geste:2026-09-29|mitarbeiter|18#tausch-m09": {
+          "statut": "BLOCKED",
+          "lu": null,
+          "grund": "session absente : aucune barre latérale après la porte de profil"
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 2
+    },
+    {
+      "nom": "rz-frei-fahrgemeinschaft",
+      "origine": "VT2609 · geste libre, profil fahrgemeinschaft (FREIE-GESTEN.md, joué à la main)",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": false,
+          "phrase": "2026-09-29|mitarbeiter|18#tausch-m09 · Krank + Arbeit (M02, Klärung AH), UP + Schicht (M03), Tausch (M09), Un : BLOCKED — la recette s'est terminee sans juger ce geste, et sans constat rouge a citer"
+        }
+      ],
+      "mesures": {
+        "build_beim_start": {
+          "serviert": "D7oI3j0T",
+          "seite": "D7oI3j0T",
+          "nachgeladen": 0
+        },
+        "sprache": {
+          "gesetzt": false,
+          "vorher": "de",
+          "nachher": "de",
+          "grund": "déjà dans cette langue"
+        },
+        "geste:2026-09-29|mitarbeiter|18#tausch-m09": {
+          "statut": "BLOCKED",
+          "lu": null,
+          "grund": "la recette s'est terminee sans juger ce geste, et sans constat rouge a citer"
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 1
+    },
+    {
+      "nom": "rz-frei-gf-f1",
+      "origine": "VT2609 · lot F1, le geste libre du 25.09 de la Geschäftsführung re-mesuré",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session Geschäftsführung connectée"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-09-29|mitarbeiter|18#tausch-m09 · Krank + Arbeit (M02, Klärung AH), UP + Schicht (M03), Tausch (M09), Un : BLOCKED — écran « Mitteilungen » hors d'atteinte : entree « Mitteilungen » absente du groupe « KOMMUNIKATION »"
+        }
+      ],
+      "mesures": {
+        "build_beim_start": {
+          "serviert": "D7oI3j0T",
+          "seite": "D7oI3j0T",
+          "nachgeladen": 0
+        },
+        "sprache": {
+          "gesetzt": false,
+          "vorher": "de",
+          "nachher": "de",
+          "grund": "déjà dans cette langue"
+        },
+        "navi_gruppe_fehlt_kommunikation": [],
+        "kontext_zerstoert": 1,
+        "geste:2026-09-29|mitarbeiter|18#tausch-m09": {
+          "statut": "BLOCKED",
+          "lu": {
+            "sektionen": []
+          },
+          "grund": "écran « Mitteilungen » hors d'atteinte : entree « Mitteilungen » absente du groupe « KOMMUNIKATION »"
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 4
+    },
+    {
+      "nom": "rz-frei-gf-kraftstoff-side",
+      "origine": "",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": false,
+          "phrase": "JOSAN_HANDSHAKE_DIR manquant"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-09-29|mitarbeiter|18#tausch-m09 · Krank + Arbeit (M02, Klärung AH), UP + Schicht (M03), Tausch (M09), Un : BLOCKED — la recette s'est arretee avant de juger ce geste — dernier constat : JOSAN_HANDSHAKE_DIR manquant"
+        }
+      ],
+      "mesures": {
+        "build_beim_start": {
+          "serviert": "D7oI3j0T",
+          "seite": "D7oI3j0T",
+          "nachgeladen": 0
+        },
+        "sprache": {
+          "gesetzt": false,
+          "vorher": "de",
+          "nachher": "de",
+          "grund": "déjà dans cette langue"
+        },
+        "geste:2026-09-29|mitarbeiter|18#tausch-m09": {
+          "statut": "BLOCKED",
+          "lu": null,
+          "grund": "la recette s'est arretee avant de juger ce geste — dernier constat : JOSAN_HANDSHAKE_DIR manquant"
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 1
+    },
+    {
+      "nom": "rz-frei-gf",
+      "origine": "VT2609 · gestes frei du profil chefin/Geschäftsführung (FREIE-GESTEN.md)",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session Geschäftsführung connectée"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-09-29|mitarbeiter|18#tausch-m09 · Krank + Arbeit (M02, Klärung AH), UP + Schicht (M03), Tausch (M09), Un : BLOCKED — écran Stammdaten inatteignable — entree « Stammdaten » absente du groupe « VERWALTUNG »"
+        }
+      ],
+      "mesures": {
+        "build_beim_start": {
+          "serviert": "D7oI3j0T",
+          "seite": "D7oI3j0T",
+          "nachgeladen": 0
+        },
+        "sprache": {
+          "gesetzt": false,
+          "vorher": "de",
+          "nachher": "de",
+          "grund": "déjà dans cette langue"
+        },
+        "navi_gruppe_fehlt_verwaltung": [],
+        "geste:2026-09-29|mitarbeiter|18#tausch-m09": {
+          "statut": "BLOCKED",
+          "lu": null,
+          "grund": "écran Stammdaten inatteignable — entree « Stammdaten » absente du groupe « VERWALTUNG »"
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 2
+    },
+    {
+      "nom": "rz-frei-kraftstoff",
+      "origine": "VT2609 · gestes libres, profil kraftstoff (FREIE-GESTEN.md, joué à la main)",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectée"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-09-29|mitarbeiter|18#tausch-m09 · Krank + Arbeit (M02, Klärung AH), UP + Schicht (M03), Tausch (M09), Un : BLOCKED — la recette s'est terminee sans juger ce geste, et sans constat rouge a citer"
+        }
+      ],
+      "mesures": {
+        "build_beim_start": {
+          "serviert": "D7oI3j0T",
+          "seite": "D7oI3j0T",
+          "nachgeladen": 0
+        },
+        "sprache": {
+          "gesetzt": false,
+          "vorher": "de",
+          "nachher": "de",
+          "grund": "déjà dans cette langue"
+        },
+        "schreibungen_am_ende": {
+          "ok": true,
+          "sekunden": 0,
+          "inFlight": 0
+        },
+        "karten_am_ende": 0,
+        "geste:2026-09-29|mitarbeiter|18#tausch-m09": {
+          "statut": "BLOCKED",
+          "lu": null,
+          "grund": "la recette s'est terminee sans juger ce geste, et sans constat rouge a citer"
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 2
+    },
+    {
+      "nom": "rz-frei-lnb",
+      "origine": "VT2609 · gestes frei du profil lnb (FREIE-GESTEN.md)",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session lnb connectée"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-09-29|mitarbeiter|18#tausch-m09 · Krank + Arbeit (M02, Klärung AH), UP + Schicht (M03), Tausch (M09), Un : BLOCKED — jour 2026-09-29 non couvert par cette sonde manuelle"
+        }
+      ],
+      "mesures": {
+        "build_beim_start": {
+          "serviert": "D7oI3j0T",
+          "seite": "D7oI3j0T",
+          "nachgeladen": 0
+        },
+        "sprache": {
+          "gesetzt": false,
+          "vorher": "de",
+          "nachher": "de",
+          "grund": "déjà dans cette langue"
+        },
+        "geste:2026-09-29|mitarbeiter|18#tausch-m09": {
+          "statut": "BLOCKED",
+          "lu": null,
+          "grund": "jour 2026-09-29 non couvert par cette sonde manuelle"
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 2
+    },
+    {
+      "nom": "rz-frei-lohn-f1",
+      "origine": "VT2609 · lot F1, les deux gestes libres du Lohn re-mesurés (FREIE-GESTEN.md)",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectée"
+        },
+        {
+          "ok": false,
+          "phrase": "Administrator actif"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-09-29|mitarbeiter|18#tausch-m09 · Krank + Arbeit (M02, Klärung AH), UP + Schicht (M03), Tausch (M09), Un : BLOCKED — geste « undefined » inconnu de cette recette"
+        }
+      ],
+      "mesures": {
+        "build_beim_start": {
+          "serviert": "D7oI3j0T",
+          "seite": "D7oI3j0T",
+          "nachgeladen": 0
+        },
+        "sprache": {
+          "gesetzt": false,
+          "vorher": "de",
+          "nachher": "de",
+          "grund": "déjà dans cette langue"
+        },
+        "geste:2026-09-29|mitarbeiter|18#tausch-m09": {
+          "statut": "BLOCKED",
+          "lu": null,
+          "grund": "geste « undefined » inconnu de cette recette"
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 2
+    },
+    {
+      "nom": "rz-frei-lohn",
+      "origine": "VT2609 · gestes libres, profil lohn (FREIE-GESTEN.md, joué à la main)",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectée"
+        },
+        {
+          "ok": false,
+          "phrase": "Administrator actif"
+        },
+        {
+          "ok": false,
+          "phrase": "écran Lohn (automatisch) atteint — entree « Lohn (automatisch) » absente du groupe « VERWALTUNG »"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-09-29|mitarbeiter|18#tausch-m09 · Krank + Arbeit (M02, Klärung AH), UP + Schicht (M03), Tausch (M09), Un : BLOCKED — écran Lohn non atteint : entree « Lohn (automatisch) » absente du groupe « VERWALTUNG »"
+        }
+      ],
+      "mesures": {
+        "build_beim_start": {
+          "serviert": "D7oI3j0T",
+          "seite": "D7oI3j0T",
+          "nachgeladen": 0
+        },
+        "sprache": {
+          "gesetzt": false,
+          "vorher": "de",
+          "nachher": "de",
+          "grund": "déjà dans cette langue"
+        },
+        "navi_gruppe_fehlt_verwaltung": [],
+        "geste:2026-09-29|mitarbeiter|18#tausch-m09": {
+          "statut": "BLOCKED",
+          "lu": null,
+          "grund": "écran Lohn non atteint : entree « Lohn (automatisch) » absente du groupe « VERWALTUNG »"
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 2
+    },
+    {
+      "nom": "rz-frei-master",
+      "origine": "VT2609 · gestes frei du profil master/Administrator (FREIE-GESTEN.md)",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session master connectée"
+        },
+        {
+          "ok": false,
+          "phrase": "Administrator actif (groupe PROTOKOLL visible)"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-09-29|mitarbeiter|18#tausch-m09 · Krank + Arbeit (M02, Klärung AH), UP + Schicht (M03), Tausch (M09), Un : BLOCKED — la recette s'est arretee avant de juger ce geste — dernier constat : Administrator actif (groupe PROTOKOLL visible)"
+        }
+      ],
+      "mesures": {
+        "build_beim_start": {
+          "serviert": "D7oI3j0T",
+          "seite": "D7oI3j0T",
+          "nachgeladen": 0
+        },
+        "sprache": {
+          "gesetzt": false,
+          "vorher": "de",
+          "nachher": "de",
+          "grund": "déjà dans cette langue"
+        },
+        "geste:2026-09-29|mitarbeiter|18#tausch-m09": {
+          "statut": "BLOCKED",
+          "lu": null,
+          "grund": "la recette s'est arretee avant de juger ce geste — dernier constat : Administrator actif (groupe PROTOKOLL visible)"
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 2
+    },
+    {
+      "nom": "rz-frei-material",
+      "origine": "VT2609 · gestes libres, profil material (FREIE-GESTEN.md, joué à la main)",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectée"
+        },
+        {
+          "ok": false,
+          "phrase": "Administrator actif"
+        },
+        {
+          "ok": false,
+          "phrase": "écran Material-QR atteint — entree « Material-QR » absente du groupe « PLANUNG »"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-09-29|mitarbeiter|18#tausch-m09 · Krank + Arbeit (M02, Klärung AH), UP + Schicht (M03), Tausch (M09), Un : BLOCKED — écran Material-QR non atteint : entree « Material-QR » absente du groupe « PLANUNG »"
+        }
+      ],
+      "mesures": {
+        "build_beim_start": {
+          "serviert": "D7oI3j0T",
+          "seite": "D7oI3j0T",
+          "nachgeladen": 0
+        },
+        "sprache": {
+          "gesetzt": false,
+          "vorher": "de",
+          "nachher": "de",
+          "grund": "déjà dans cette langue"
+        },
+        "navi_gruppe_fehlt_planung": [],
+        "geste:2026-09-29|mitarbeiter|18#tausch-m09": {
+          "statut": "BLOCKED",
+          "lu": null,
+          "grund": "écran Material-QR non atteint : entree « Material-QR » absente du groupe « PLANUNG »"
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 2
+    },
+    {
+      "nom": "rz-frei-projektmanager",
+      "origine": "VT2609 · gestes frei du profil projektmanager (FREIE-GESTEN.md, 2026-09-25 et 2026-10-04)",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session projektmanager connectée"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-09-29|mitarbeiter|18#tausch-m09 · Krank + Arbeit (M02, Klärung AH), UP + Schicht (M03), Tausch (M09), Un : BLOCKED — jour 2026-09-29 non couvert par cette sonde manuelle"
+        }
+      ],
+      "mesures": {
+        "build_beim_start": {
+          "serviert": "D7oI3j0T",
+          "seite": "D7oI3j0T",
+          "nachgeladen": 0
+        },
+        "sprache": {
+          "gesetzt": false,
+          "vorher": "de",
+          "nachher": "de",
+          "grund": "déjà dans cette langue"
+        },
+        "geste:2026-09-29|mitarbeiter|18#tausch-m09": {
+          "statut": "BLOCKED",
+          "lu": null,
+          "grund": "jour 2026-09-29 non couvert par cette sonde manuelle"
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 2
+    },
+    {
+      "nom": "rz-frei-statistiker-defizit",
+      "origine": "VT2609 · geste libre, profil statistiker (FREIE-GESTEN.md, joué à la main) — WirtschaftCockpit.jsx",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": false,
+          "phrase": "2026-09-29|mitarbeiter|18#tausch-m09 · Krank + Arbeit (M02, Klärung AH), UP + Schicht (M03), Tausch (M09), Un : BLOCKED — la recette s'est terminee sans juger ce geste, et sans constat rouge a citer"
+        }
+      ],
+      "mesures": {
+        "build_beim_start": {
+          "serviert": "D7oI3j0T",
+          "seite": "D7oI3j0T",
+          "nachgeladen": 0
+        },
+        "sprache": {
+          "gesetzt": false,
+          "vorher": "de",
+          "nachher": "de",
+          "grund": "déjà dans cette langue"
+        },
+        "geste:2026-09-29|mitarbeiter|18#tausch-m09": {
+          "statut": "BLOCKED",
+          "lu": null,
+          "grund": "la recette s'est terminee sans juger ce geste, et sans constat rouge a citer"
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 1
+    },
+    {
+      "nom": "rz-frei-statistiker-erloes",
+      "origine": "VT2609 · geste libre, profil statistiker (FREIE-GESTEN.md, joué à la main) — StatistikBereich.jsx (Rentabilität je Baustelle, ligne Summe)",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": false,
+          "phrase": "2026-09-29|mitarbeiter|18#tausch-m09 · Krank + Arbeit (M02, Klärung AH), UP + Schicht (M03), Tausch (M09), Un : BLOCKED — la recette s'est terminee sans juger ce geste, et sans constat rouge a citer"
+        }
+      ],
+      "mesures": {
+        "build_beim_start": {
+          "serviert": "D7oI3j0T",
+          "seite": "D7oI3j0T",
+          "nachgeladen": 0
+        },
+        "sprache": {
+          "gesetzt": false,
+          "vorher": "de",
+          "nachher": "de",
+          "grund": "déjà dans cette langue"
+        },
+        "geste:2026-09-29|mitarbeiter|18#tausch-m09": {
+          "statut": "BLOCKED",
+          "lu": null,
+          "grund": "la recette s'est terminee sans juger ce geste, et sans constat rouge a citer"
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 1
+    },
+    {
+      "nom": "rz-frei-statistiker-umlage",
+      "origine": "VT2609 · geste libre du profil statistiker (FREIE-GESTEN.md) — StatistikBereich.jsx (EIGENE KOSTEN) et KostenInventar.jsx",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session Statistiker connectée"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-09-29|mitarbeiter|18#tausch-m09 · Krank + Arbeit (M02, Klärung AH), UP + Schicht (M03), Tausch (M09), Un : BLOCKED — écran « Kostenmodell » hors d'atteinte : entree « Kostenmodell » absente du groupe « STATISTIK »"
+        }
+      ],
+      "mesures": {
+        "build_beim_start": {
+          "serviert": "D7oI3j0T",
+          "seite": "D7oI3j0T",
+          "nachgeladen": 0
+        },
+        "sprache": {
+          "gesetzt": false,
+          "vorher": "de",
+          "nachher": "de",
+          "grund": "déjà dans cette langue"
+        },
+        "navi_gruppe_fehlt_statistik": [],
+        "geste:2026-09-29|mitarbeiter|18#tausch-m09": {
+          "statut": "BLOCKED",
+          "lu": {
+            "sektionen": []
+          },
+          "grund": "écran « Kostenmodell » hors d'atteinte : entree « Kostenmodell » absente du groupe « STATISTIK »"
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 3
+    },
+    {
+      "nom": "rz-frei-teamleiter",
+      "origine": "VT2609 · gestes frei du profil teamleiter (FREIE-GESTEN.md)",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session teamleiter connectée"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-09-29|mitarbeiter|18#tausch-m09 · Krank + Arbeit (M02, Klärung AH), UP + Schicht (M03), Tausch (M09), Un : BLOCKED — écran Alle Aufgaben inatteignable — entree « Alle Aufgaben » absente du groupe « KOORDINATION »"
+        }
+      ],
+      "mesures": {
+        "build_beim_start": {
+          "serviert": "D7oI3j0T",
+          "seite": "D7oI3j0T",
+          "nachgeladen": 0
+        },
+        "sprache": {
+          "gesetzt": false,
+          "vorher": "de",
+          "nachher": "de",
+          "grund": "déjà dans cette langue"
+        },
+        "navi_gruppe_fehlt_koordination": [],
+        "geste:2026-09-29|mitarbeiter|18#tausch-m09": {
+          "statut": "BLOCKED",
+          "lu": null,
+          "grund": "écran Alle Aufgaben inatteignable — entree « Alle Aufgaben » absente du groupe « KOORDINATION »"
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 3
+    },
+    {
+      "nom": "rz-frei-unterkunft",
+      "origine": "VT2609 · gestes libres, profil unterkunft (FREIE-GESTEN.md, joué à la main)",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectée"
+        },
+        {
+          "ok": false,
+          "phrase": "Administrator actif"
+        },
+        {
+          "ok": false,
+          "phrase": "écran Unterkunft atteint — entree « Unterkunft » absente du groupe « UNTERKUNFT & FAHRTEN »"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-09-29|mitarbeiter|18#tausch-m09 · Krank + Arbeit (M02, Klärung AH), UP + Schicht (M03), Tausch (M09), Un : BLOCKED — écran Unterkunft non atteint : entree « Unterkunft » absente du groupe « UNTERKUNFT & FAHRTEN »"
+        }
+      ],
+      "mesures": {
+        "build_beim_start": {
+          "serviert": "D7oI3j0T",
+          "seite": "D7oI3j0T",
+          "nachgeladen": 0
+        },
+        "sprache": {
+          "gesetzt": false,
+          "vorher": "de",
+          "nachher": "de",
+          "grund": "déjà dans cette langue"
+        },
+        "navi_gruppe_fehlt_unterkunft & fahrten": [],
+        "geste:2026-09-29|mitarbeiter|18#tausch-m09": {
+          "statut": "BLOCKED",
+          "lu": null,
+          "grund": "écran Unterkunft non atteint : entree « Unterkunft » absente du groupe « UNTERKUNFT & FAHRTEN »"
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 2
+    },
+    {
+      "nom": "rz-frei-verwaltung",
+      "origine": "VT2609 · geste libre du profil verwaltung (FREIE-GESTEN.md, joué à la main)",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session Verwaltung connectée"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-09-29|mitarbeiter|18#tausch-m09 · Krank + Arbeit (M02, Klärung AH), UP + Schicht (M03), Tausch (M09), Un : BLOCKED — écran « Dokumente & Scheine » inatteignable : entree « Dokumente & Scheine » absente du groupe « PERSONAL & KOSTEN »"
+        }
+      ],
+      "mesures": {
+        "build_beim_start": {
+          "serviert": "D7oI3j0T",
+          "seite": "D7oI3j0T",
+          "nachgeladen": 0
+        },
+        "sprache": {
+          "gesetzt": false,
+          "vorher": "de",
+          "nachher": "de",
+          "grund": "déjà dans cette langue"
+        },
+        "navi_gruppe_fehlt_personal & kosten": [],
+        "geste:2026-09-29|mitarbeiter|18#tausch-m09": {
+          "statut": "BLOCKED",
+          "lu": null,
+          "grund": "écran « Dokumente & Scheine » inatteignable : entree « Dokumente & Scheine » absente du groupe « PERSONAL & KOSTEN »"
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 2
+    },
+    {
+      "nom": "rz-frei",
+      "origine": "VT2609 · gestes libres (frei), joués à la main sous compte mNN, contrat §8",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session Mitarbeiter connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-29|mitarbeiter|18#tausch-m09 · Krank + Arbeit (M02, Klärung AH), UP + Schicht (M03), Tausch (M09), Un : PASS"
+        }
+      ],
+      "mesures": {
+        "build_beim_start": {
+          "serviert": "D7oI3j0T",
+          "seite": "D7oI3j0T",
+          "nachgeladen": 0
+        },
+        "sprache": {
+          "gesetzt": false,
+          "vorher": "de",
+          "nachher": "de",
+          "grund": "déjà dans cette langue"
+        },
+        "geste:2026-09-29|mitarbeiter|18#tausch-m09": {
+          "statut": "PASS",
+          "lu": {
+            "schicht": {
+              "ok": true,
+              "texte": "28.09.26 · VT2609-B04 Saarbrücken · 06:00"
+            },
+            "kollege": {
+              "ok": true,
+              "texte": "M01 Jonas Weber"
+            },
+            "apres": [
+              "🔄 Vardiya değişimi MESLEKTAŞIN ONAYINI BEKLİYOR Tausch — test VT2609 (geste libre)"
+            ],
+            "ligne": "🔄 Vardiya değişimi MESLEKTAŞIN ONAYINI BEKLİYOR Tausch — test VT2609 (geste libre)",
+            "ecran": null
+          },
+          "grund": ""
+        },
+        "schreibungen_vor_schliessen": {
+          "sekunden": 2.1,
+          "noch_in_flug": 0
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 2
+    }
+  ],
+  "verdict": "ROUGE",
+  "kamera": null,
+  "sitzung": "VIVANTE",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m09",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la coquille du Mitarbeiter est rendue (.maapp / nav.tabbar) : l'app ne se rend pas sans session",
+    "zustand": "angemeldet_ma",
+    "sekunden": 1,
+    "gesehen": {
+      "seitenleiste": false,
+      "maApp": true,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "M · Günaydın, M09 👋 · M09 Mehmet Yıldız"
+    },
+    "profilwahlDurchschritten": false,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
+    "echeance": "2026-09-13T20:39:30.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_couloir",
+    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
+    "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m09\\JOSAN-COULOIR.json absent)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": false,
+    "durchschritten": false,
+    "durch_die_garde": false
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 39,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 19,
+    "je_sonde": 2,
+    "hochrechnung_je_tag": 312,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

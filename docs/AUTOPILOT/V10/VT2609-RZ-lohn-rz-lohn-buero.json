@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-11T18:22:56.875Z",
+  "joue_le": "2026-09-12T19:33:12.201Z",
   "rapport": "VT2609-RZ-lohn-rz-lohn-buero.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-lohn --filtre rz-lohn-buero",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -25,72 +25,61 @@
         },
         {
           "ok": true,
-          "phrase": "2026-09-30|lohn|0 · Bürotag M03 08:00-12:00, saisi puis CONTRÔLÉ (bloc 15) : PASS"
+          "phrase": "2026-10-06|lohn|0 · Bürotag M14 08:00-12:00, saisi puis CONTRÔLÉ (bloc 15) : PASS"
         }
       ],
       "mesures": {
         "build_beim_start": {
-          "serviert": "C8sNuizA",
-          "seite": "C8sNuizA",
+          "serviert": "CWr087Vg",
+          "seite": "CWr087Vg",
           "nachgeladen": 0
+        },
+        "sprache": {
+          "gesetzt": false,
+          "vorher": "de",
+          "nachher": "de",
+          "grund": "déjà dans cette langue"
         },
         "navi_wahl_verwaltung_lohn_automatisch_": {
           "wo": "gruppe",
           "imGruppe": 4,
           "imMenu": 20
         },
-        "vorher_2026-09-30|lohn|0": {
+        "vorher_2026-10-06|lohn|0": {
           "section": true,
           "table": true,
-          "lignes": [
-            {
-              "tds": [
-                "2026-09-30",
-                "M03 Camille Perrin",
-                "4",
-                "VT2609",
-                "Lohnbüro",
-                "Validieren",
-                "✎ Korrigieren×"
-              ],
-              "valide": false,
-              "chipTexte": null,
-              "aBoutonValider": true
-            }
-          ]
+          "lignes": []
         },
-        "champ_mitarbeiter_2026-09-30|lohn|0": {
+        "champ_mitarbeiter_2026-10-06|lohn|0": {
           "ok": true,
-          "saute": true
+          "texte": "M14 Stefan Huber"
         },
-        "champ_datum_2026-09-30|lohn|0": {
-          "ok": true,
-          "saute": true
+        "champ_datum_2026-10-06|lohn|0": {
+          "ok": true
         },
-        "avant_clic_2026-09-30|lohn|0": {
+        "avant_clic_2026-10-06|lohn|0": {
           "ok": true,
-          "maId": "",
-          "datum": "",
+          "maId": "m14",
+          "datum": "2026-10-06",
           "texteInputs": [
-            "",
-            "",
+            "08:00",
+            "12:00",
             "",
             "VT2609"
           ]
         },
-        "clic_erfassen_2026-09-30|lohn|0": {
-          "ok": true,
-          "saute": true
+        "clic_erfassen_2026-10-06|lohn|0": {
+          "ok": true
         },
-        "toasts_erfassen_2026-09-30|lohn|0": [],
-        "apres_saisie_2026-09-30|lohn|0": {
+        "toasts_erfassen_2026-10-06|lohn|0": [],
+        "apres_saisie_2026-10-06|lohn|0": {
           "section": true,
           "table": true,
           "lignes": [
             {
               "tds": [
-                "2026-09-30",
-                "M03 Camille Perrin",
+                "2026-10-06",
+                "M14 Stefan Huber",
                 "4",
                 "VT2609",
                 "Lohnbüro",
@@ -103,17 +92,17 @@
             }
           ]
         },
-        "clic_validieren_2026-09-30|lohn|0": {
+        "clic_validieren_2026-10-06|lohn|0": {
           "ok": true
         },
-        "apres_controle_2026-09-30|lohn|0": {
+        "apres_controle_2026-10-06|lohn|0": {
           "section": true,
           "table": true,
           "lignes": [
             {
               "tds": [
-                "2026-09-30",
-                "M03 Camille Perrin",
+                "2026-10-06",
+                "M14 Stefan Huber",
                 "4",
                 "VT2609",
                 "Lohnbüro",
@@ -126,12 +115,12 @@
             }
           ]
         },
-        "geste:2026-09-30|lohn|0": {
+        "geste:2026-10-06|lohn|0": {
           "statut": "PASS",
           "lu": {
             "ligne": [
-              "2026-09-30",
-              "M03 Camille Perrin",
+              "2026-10-06",
+              "M14 Stefan Huber",
               "4",
               "VT2609",
               "Lohnbüro",
@@ -141,10 +130,6 @@
             "controle": "✓ LOHNBÜRO"
           },
           "grund": ""
-        },
-        "schreibungen_vor_schliessen": {
-          "sekunden": 2.5,
-          "noch_in_flug": 0
         }
       },
       "console_erreurs": [],
@@ -160,7 +145,7 @@
     "lebt": true,
     "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
     "zustand": "angemeldet",
-    "sekunden": 2.1,
+    "sekunden": 2.2,
     "gesehen": {
       "seitenleiste": true,
       "maApp": false,
@@ -169,7 +154,7 @@
       "neuesPasswort": false,
       "keinZugang": false,
       "keinNetz": false,
-      "titel": "? · Guten Morgen 👋 · JOSAN"
+      "titel": "? · Guten Morgen 👋 · ✕"
     },
     "profilwahlDurchschritten": false,
     "lesefehler": null,
@@ -181,7 +166,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-11T18:28:10.000Z",
+    "echeance": "2026-09-12T20:17:39.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"

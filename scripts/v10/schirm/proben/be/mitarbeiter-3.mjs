@@ -1,0 +1,1383 @@
+// ============================================================
+//  BLOC BE · mitarbeiter · lot 3 — 10 fonction(s) du document.
+//
+//  Chaque cle de GESTE est une ANCRE du document d Abbildung. La fonction
+//  joue cette fonction-la a l ecran, RELIT ce qu elle vient de poser, et
+//  rend { statut, lu, grund } : PASS seulement quand l ecran redit le fait,
+//  FAIL quand il le contredit, BLOCKED quand l ecran n offre pas le geste.
+//
+//   S16  mitarbeiter-sonstige  Anträge › 📝 Sonstiger Antrag
+//   S17  mitarbeiter-tausch  Anträge › 🔄 Schicht-Tausch beantragen
+//   S17  mitarbeiter-tausch-antwort  Anträge › Répondre à une demande de Tausch d'un collègue
+//   S17  mitarbeiter-vorschuss  Anträge › 💶 Vorschuss beantragen
+//   S18  mitarbeiter-checkin  Anträge › 📍 Check-in « Ich bin vor Ort »
+//   S18  mitarbeiter-material-qr  Material › QR-Code scannen & mitnehmen
+//   S18  mitarbeiter-material-zurueck  Material › Zurückbringen (ins Lager) — Foto Pflicht
+//   S18  mitarbeiter-material-uebergabe  Material › Übergabe am Einsatzort bestätigen (annehmen / teilweise / ablehnen)
+//   S19  mitarbeiter-foto  Profil › Profilfoto ändern / entfernen
+//   S19  mitarbeiter-lohnabrechnung  Profil › Lohnabrechnungen herunterladen
+// ============================================================
+//
+//  CE QUE CE LOT A APPRIS DU CODE AVANT D ECRIRE UN SEUL CLIC.
+//
+//  1. LA COQUILLE DU MITARBEITER N EST PAS CELLE DES BUREAUX. Un compte mNN
+//     ne rend ni `nav.side-nav` ni « Profil wechseln » : il rend `.maapp` et
+//     sa `nav.tabbar` (App.jsx l.13568). Cette barre a un ordre FIXE, ecrit
+//     dans un seul tableau : Plan(0) · Stunden(1) · Chat(2) · Material(3) ·
+//     Anträge(4) · Profil(5). On vise cet INDEX, jamais un libelle.
+//
+//  2. LES QUINZE HOMMES NE LISENT PAS L ALLEMAND. `datensatz.json` pose une
+//     `sprache` par homme (M01 de, M02 tr, M03 fr, M04 en, M06 ro, M07 pl…)
+//     et tout `tt()` de l ecran du Mitarbeiter suit cette langue. Le lauf BE
+//     joue le profil « mitarbeiter » sous m01 (SPIELER_VON_PROFIL,
+//     be-lauf.mjs), donc en allemand — mais le pupitre peut le rejouer sous
+//     un autre homme avec `--spieler`. Toutes les prises de ce lot sont donc
+//     des CLASSES CSS, des `data-testid` ou des VALEURS d option (jamais
+//     traduites), et les seuls textes compares sont des DONNEES : le nom d un
+//     article, celui d une Baustelle, et les marqueurs que la recette tape
+//     elle-meme.
+//
+//  3. ON MESURE L EFFET, JAMAIS LE CLIC. Trois gestes de ce lot passent par
+//     une boite `frage()` (le retrait de la photo, l acceptation et le refus
+//     d une Übergabe) : le clic qui l ouvre ne rend ni erreur ni compte. On
+//     confirme DANS la boite (`.modal.frage-box .m-actions .btn-prim`) puis
+//     on relit la liste.
+//
+//  4. UN REFUS DE PORTE N EST PAS UN DEFAUT. L ecran du Mitarbeiter garde
+//     ses « non » ecrits sous le bouton (`[data-testid=antrag-absage]`,
+//     MaSonstigeAntraege.jsx l.270) : la regle « un Vorschuss par homme et
+//     par jour » ou « une Schicht ne porte qu UN echange en cours » y sont
+//     lisibles. Quand l un de ces refus tombe, le geste rend BLOCKED en
+//     citant la phrase exacte : c est un resultat honnete, et le pupitre
+//     rejoue l ancre avec `--uhr <jour suivant>`.
+// ============================================================
+import { writeFileSync, mkdirSync } from "node:fs";
+import { join } from "node:path";
+import { tmpdir } from "node:os";
+import { DATENSATZ, hatBetrag, warten, schreibungenAbwarten } from "../_vt2609-kampagne.mjs";
+
+// ------------------------------------------------------------------
+//  LES OUTILS DE CE LOT. Ils vivent ici et nulle part ailleurs : aucun
+//  fichier partage n est touche par ce travail.
+// ------------------------------------------------------------------
+
+/** PNG 1×1 valide (signature 89 50 4E 47 0D 0A 1A 0A). Deux champs de ce lot
+ *  exigent une image : la photo de la Rückgabe (Pflicht, MaterialMaBereich
+ *  l.463) et le Profilfoto. Le meme fichier sert aux deux, comme dans
+ *  rz-ma-rueckgabe.schirm.mjs. */
+const PNG_B64 = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=";
+function pngDatei(nom) {
+  const dir = join(tmpdir(), "vt2609-be-mitarbeiter-3");
+  mkdirSync(dir, { recursive: true });
+  const p = join(dir, String(nom).replace(/[^a-z0-9]+/gi, "-").toLowerCase() + ".png");
+  writeFileSync(p, Buffer.from(PNG_B64, "base64"));
+  return p;
+}
+
+/** Un marqueur que la recette tape elle-meme : c est une DONNEE, jamais
+ *  passee a `tt()`, donc lisible dans les six langues de l ecran. Il porte
+ *  l heure REELLE de la machine (Date.now() de node, pas l horloge feinte de
+ *  la page) : deux lancements successifs ne se confondent jamais. */
+const marke = (kurz) => `BE-${kurz}-${Date.now().toString(36).toUpperCase()}`;
+
+/** Attend qu une lecture de page rende une valeur vraie, ou rend la derniere
+ *  lue. On ne rend jamais une valeur avant que l ecran ait fini d ecrire. */
+async function bis(page, lecture, { sekunden = 20, pas = 500 } = {}) {
+  const fin = Date.now() + sekunden * 1000;
+  let dernier = null;
+  for (;;) {
+    try { dernier = await lecture(); } catch (e) { dernier = null; }
+    if (dernier) return dernier;
+    if (Date.now() >= fin) return dernier;
+    await warten(pas);
+  }
+}
+
+/** La coquille du Mitarbeiter est-elle la ? On ne navigue que si elle manque :
+ *  une navigation pendant une lecture tue la mesure. */
+async function maSchale(page, o) {
+  const da = () => page.evaluate(() => !!document.querySelector("nav.tabbar") || !!document.querySelector(".maapp"));
+  if (await da().catch(() => false)) return true;
+  await schreibungenAbwarten(page, 60);
+  await page.goto(o.base, { waitUntil: "networkidle2" });
+  return !!(await bis(page, da, { sekunden: 30 }));
+}
+
+/** Ouvre un onglet de la barre du bas par son INDEX (ordre fixe, App.jsx
+ *  l.13568) et rend true seulement si l onglet porte ensuite la classe `on` :
+ *  on mesure l effet du clic, pas le clic. */
+async function tabOeffnen(page, index, { erzwingen = false } = {}) {
+  const etat = await page.evaluate((i) => {
+    const b = [...document.querySelectorAll("nav.tabbar button")];
+    if (!b[i]) return { ok: false, grund: "barre du bas absente ou trop courte", n: b.length };
+    if (!String(b[i].className || "").split(/\s+/).includes("on")) { b[i].scrollIntoView({ block: "center" }); b[i].click(); }
+    return { ok: true, n: b.length };
+  }, index);
+  if (!etat.ok) return etat;
+  await warten(erzwingen ? 300 : 900);
+  const actif = await bis(page, () => page.evaluate((i) => {
+    const b = [...document.querySelectorAll("nav.tabbar button")];
+    return !!b[i] && String(b[i].className || "").split(/\s+/).includes("on");
+  }, index), { sekunden: 10 });
+  return { ok: !!actif, grund: actif ? "" : `l onglet d index ${index} ne prend pas la classe « on » apres le clic` };
+}
+
+/** L ecran « Anträge » remis a sa GRILLE. `bereich` est un etat interne de
+ *  MaAntraege (App.jsx l.14793) : aucune porte ne le remet a null. Mais
+ *  l onglet est un rendu CONDITIONNEL — quitter l onglet demonte le
+ *  composant, y revenir le remonte a zero. C est la seule remise a zero que
+ *  l ecran offre, et c est celle-la qu on emprunte. */
+async function antraegeGrid(page) {
+  const grille = () => page.evaluate(() => !!document.querySelector(".antr-btns")
+    && !!document.querySelector('[data-testid="antrag-sonstige"]'));
+  const t = await tabOeffnen(page, 4);
+  if (!t.ok) return { ok: false, grund: t.grund };
+  if (await grille()) return { ok: true };
+  // Un bereich est ouvert : on sort de l onglet et on y revient.
+  const p = await tabOeffnen(page, 0);
+  if (!p.ok) return { ok: false, grund: p.grund };
+  const r = await tabOeffnen(page, 4);
+  if (!r.ok) return { ok: false, grund: r.grund };
+  const la = await bis(page, grille, { sekunden: 12 });
+  return la ? { ok: true } : { ok: false, grund: "la grille des huit entrees (.antr-btns) ne se rend pas sur l onglet Anträge" };
+}
+
+/** Pose une valeur dans un champ REACT : le setter NATIF du prototype (React
+ *  surveille le sien, et une affectation directe ne le reveille pas), puis
+ *  `input` et `change`.
+ *
+ *  Pourquoi `window.__beSetze` et pas une chaine passee a `eval` : une page
+ *  servie avec une politique de securite de contenu refuse `eval`, et le
+ *  geste mourrait sur une erreur qui ne parlerait pas du geste. La fonction
+ *  est donc DECLAREE dans la page, une fois, par le canal normal de
+ *  puppeteer. On la repose avant chaque usage : un rechargement (le lien
+ *  profond ?mat=) efface `window`. */
+const setzerInstallieren = (page) => page.evaluate(() => {
+  window.__beSetze = (el, wert) => {
+    if (!el) return false;
+    const proto = el.tagName === "SELECT" ? window.HTMLSelectElement.prototype
+      : el.tagName === "TEXTAREA" ? window.HTMLTextAreaElement.prototype : window.HTMLInputElement.prototype;
+    Object.getOwnPropertyDescriptor(proto, "value").set.call(el, String(wert));
+    el.dispatchEvent(new Event("input", { bubbles: true }));
+    el.dispatchEvent(new Event("change", { bubbles: true }));
+    return true;
+  };
+});
+
+/** La boite maison (`.modal.frage-box`, Bestaetigen.jsx l.72) : on tape le
+ *  motif s il est demande, puis on confirme. Rend ce que la boite disait —
+ *  un geste arrete sur une question ne rend ni erreur ni compte, alors on
+ *  nomme ce qu on a confirme. */
+async function frageBestaetigen(page, { text = null, sekunden = 12 } = {}) {
+  const boite = await bis(page, () => page.evaluate(() => {
+    const b = document.querySelector(".modal.frage-box");
+    if (!b) return null;
+    const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+    return { texte: n(b.innerText).slice(0, 220), feld: !!b.querySelector(".inp.frage-voll") };
+  }), { sekunden });
+  if (!boite) return { ok: false, grund: "aucune boite « .modal.frage-box » ne s est ouverte" };
+  if (boite.feld) {
+    await setzerInstallieren(page);
+    await page.evaluate((t) => {
+      window.__beSetze(document.querySelector(".modal.frage-box .inp.frage-voll"), t);
+    }, text || "BE-Grund");
+    await warten(250);
+  }
+  const clique = await page.evaluate(() => {
+    const b = document.querySelector(".modal.frage-box .m-actions button.btn-prim");
+    if (!b) return "bouton_absent";
+    if (b.disabled) return "bouton_desactive";
+    b.scrollIntoView({ block: "center" }); b.click();
+    return "ok";
+  });
+  if (clique !== "ok") return { ok: false, grund: `boite maison : ${clique}`, boite: boite.texte };
+  const fermee = await bis(page, () => page.evaluate(() => !document.querySelector(".modal.frage-box")), { sekunden: 12 });
+  return { ok: !!fermee, boite: boite.texte, grund: fermee ? "" : "la boite maison ne se referme pas apres la confirmation" };
+}
+
+/** Le refus que l ecran GARDE sous le bouton d envoi (S10 du 05.09 :
+ *  « un non qu on ne peut plus relire est un non qui n a pas ete dit »). */
+const absageLesen = (page) => page.evaluate(() => {
+  const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+  const a = document.querySelector('[data-testid="antrag-absage"]');
+  const f = document.querySelector(".kf-lt-akt .fns.neg");
+  return { absage: a ? n(a.innerText) : "", formfehler: f ? n(f.innerText) : "" };
+});
+
+/** La carte de MES demandes qui porte mon marqueur. La couleur du STATUT est
+ *  lue sur la carte elle-meme (`kf-item <farbe>`, MaSonstigeAntraege l.389),
+ *  jamais sur un bouton qui proposerait une action. */
+const kfItemMitMarke = (page, mark) => page.evaluate((m) => {
+  const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+  const el = [...document.querySelectorAll(".kf-item")].find((x) => n(x.innerText).includes(m));
+  if (!el) return null;
+  return {
+    klasse: String(el.className || "").trim(),
+    texte: n(el.innerText).slice(0, 260),
+    chips: [...el.querySelectorAll(".kf-chip")].map((c) => ({ klasse: String(c.className || "").trim(), texte: n(c.innerText) })),
+  };
+}, mark);
+
+/** La ligne de MES Anträge (ecran legacy, `.antr-item`) qui porte mon
+ *  marqueur, avec la pastille de statut (`.st-chip <status>`). */
+const antrItemMitMarke = (page, mark) => page.evaluate((m) => {
+  const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+  const el = [...document.querySelectorAll(".antr-item")].find((x) => n(x.innerText).includes(m));
+  if (!el) return null;
+  const chip = el.querySelector(".st-chip");
+  return {
+    texte: n(el.innerText).slice(0, 260),
+    chipKlasse: chip ? String(chip.className || "").trim() : null,
+    chipTexte: chip ? n(chip.innerText) : null,
+  };
+}, mark);
+
+/** Les cartes de « NOCH BEI MIR » (section `.ma-mat-open`). */
+const meineKarten = (page) => page.evaluate(() => {
+  const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+  const sec = document.querySelector("section.ma-mat-open");
+  if (!sec) return null;
+  return [...sec.querySelectorAll("article.ma-mat-card")].map((k) => {
+    const w = k.querySelector(".okrow.warte span");
+    const b = k.querySelector("button.ma-mat-return");
+    const chiffre = w ? n(w.textContent).match(/^\d+/) : null;
+    return {
+      // `kopf` + `baustelle` sont l IDENTITE de la carte. `kopf` ne bouge pas
+      // quand la ligne « zur Prüfung eingereicht » s ajoute plus bas — un
+      // prefixe du texte ENTIER, lui, bougerait, et la relecture chercherait
+      // une carte qui a change de forme sans changer d objet. Mais `kopf`
+      // SEUL ne suffit pas : voir la Baustelle, juste en dessous.
+      kopf: n((k.querySelector(".ma-mat-card-top") || {}).innerText || ""),
+      // Les cartes de « NOCH BEI MIR » sont une par couple (article,
+      // Baustelle) — `key={m.artikelId+"|"+m.baustelle}`, MaterialMaBereich
+      // l.346 — mais `.ma-mat-card-top` ne porte QUE l article, sa categorie
+      // et la quantite : deux Baustelles du meme article de meme quantite y
+      // sont indiscernables. La Baustelle vit dans `.ma-mat-meta` (l.349,
+      // « 🚧 <nom> »), et c est le couple qui identifie la carte.
+      baustelle: n(((k.querySelector(".ma-mat-meta span") || {}).textContent || "")).replace(/^🚧\s*/, ""),
+      texte: n(k.innerText).slice(0, 300),
+      menge: n((k.querySelector(".ma-mat-qty") || {}).innerText || ""),
+      inPruefung: chiffre ? Number(chiffre[0]) || 0 : 0,
+      retourOffen: !!b && !b.disabled,
+    };
+  });
+});
+
+/** La premiere ligne de « MEIN VERLAUF » — tracabilite, jamais un verdict. */
+const verlaufKopf = (page) => page.evaluate(() => {
+  const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+  const l = document.querySelector(".ma-mat-history-row");
+  return l ? n(l.innerText).slice(0, 200) : null;
+});
+
+/** Ferme la fiche ouverte (`.m-x`) sans rien ecrire. */
+const sheetSchliessen = async (page) => {
+  await page.evaluate(() => {
+    const b = document.querySelector(".modal-bg .m-x");
+    if (b) b.click();
+  }).catch(() => {});
+  await warten(400);
+};
+
+// ------------------------------------------------------------------
+//  MEMOIRE DU LAUF. `mitarbeiter-material-qr` sort un article du Lager ;
+//  `mitarbeiter-material-zurueck` le rend. La seconde n a donc pas a
+//  redecouvrir ce que la premiere vient de poser — et si la premiere n a pas
+//  pu jouer, la seconde retombe sur n importe quelle carte ouverte de
+//  l homme, ce qui reste un geste vrai.
+// ------------------------------------------------------------------
+const MITGENOMMEN = { artikel: null, baustelle: null };
+
+const ARTIKEL = ((DATENSATZ.material || {}).artikel || []).map((a) => ({ id: a.id, name: a.name }));
+
+/** Le debut du texte de l Anliegen : la phrase de la vie reelle que le
+ *  document cite lui-meme (« il me manque un pantalon de travail depuis deux
+ *  semaines »). Le marqueur la suit, pour que la relecture ne confonde ma
+ *  demande avec aucune autre. */
+const ANLIEGEN = "Arbeitshose Groesse 52 fehlt seit zwei Wochen";
+
+/** LE LIBELLE DE LA PASTILLE « kollege », DANS LES SIX LANGUES DE LA MAISON.
+ *  La COULEUR ne suffit pas : `statusInfo` (antraege/logic.js l.195-224) rend
+ *  « orange » pour `kollege`, pour `rueckfrage` ET pour le `default`, qui est
+ *  `beantragt` — c est-a-dire pour l etat meme que le defaut du 11.08 avait
+ *  fait apparaitre a la place. Une regression ou la demande partirait droit a
+ *  la Disposition sans passer par la Zusage du collegue laisserait la carte
+ *  orange : on juge donc sur le MOT, que MaSonstigeAntraege l.399 passe a
+ *  `tt()` (la clef allemande, plus ses cinq traductions de i18n.auto.js). */
+const KOLLEGE_WARTET = [
+  "wartet auf die Zusage des Kollegen",
+  "attend l'accord du collègue",
+  "waiting for the colleague's agreement",
+  "meslektaşın onayını bekliyor",
+  "czeka na zgodę kolegi",
+  "așteaptă acordul colegului",
+];
+
+export const GESTE = {
+  // ============================================================
+  //  S16 · Anträge › 📝 Sonstiger Antrag
+  //
+  //  Quand : le huitieme bouton de la grille (S37 du 05.09), celui de « tout
+  //  le reste ». Avant : le texte de l Anliegen est Pflicht — sans lui ni le
+  //  destinataire, ni le journal, ni la cloche n auraient de contenu.
+  //  Etapes : texte libre (+ piece optionnelle) → « Senden » →
+  //  submit("sonstige", …) avec grund = le texte tape. Cloche ciblee au seul
+  //  dispo:teamleiter.
+  //  RELECTURE : la demande reparait dans « Meine Anträge » de cet ecran
+  //  meme — `.antr-item` portant MON texte, avec sa pastille `st-chip
+  //  eingereicht`. C est la pastille qui dit le statut, jamais un bouton.
+  // ============================================================
+  "mitarbeiter-sonstige": async (page, o, g) => {
+    if (!(await maSchale(page, o))) return { statut: "BLOCKED", lu: null, grund: "coquille du Mitarbeiter (nav.tabbar / .maapp) introuvable" };
+    const grid = await antraegeGrid(page);
+    if (!grid.ok) return { statut: "BLOCKED", lu: null, grund: grid.grund };
+
+    const mark = marke("SONST");
+    const ouvert = await page.evaluate(() => {
+      const b = document.querySelector('[data-testid="antrag-sonstige"]');
+      if (!b) return "bouton_absent";
+      if (b.disabled) return "bouton_desactive:" + (b.getAttribute("title") || "");
+      b.scrollIntoView({ block: "center" }); b.click();
+      return "ok";
+    });
+    if (ouvert !== "ok") return { statut: "BLOCKED", lu: null, grund: `bouton « 📝 Sonstiger Antrag » ([data-testid=antrag-sonstige]) : ${ouvert}` };
+
+    const modal = await bis(page, () => page.evaluate(() => !!document.querySelector('[data-testid="sonstige-text"]')), { sekunden: 12 });
+    if (!modal) return { statut: "BLOCKED", lu: null, grund: "le modal ne rend pas son champ [data-testid=sonstige-text] (AntragModal typ=\"sonstige\")" };
+
+    await setzerInstallieren(page);
+    await page.evaluate((t) => {
+      window.__beSetze(document.querySelector('[data-testid="sonstige-text"]'), t);
+    }, `${ANLIEGEN} ${mark}`);
+    await warten(300);
+
+    const envoye = await page.evaluate(() => {
+      const b = document.querySelector('.modal-bg .modal:not(.frage-box) .m-actions button.btn-prim');
+      if (!b) return "bouton_absent";
+      if (b.disabled) return "bouton_desactive";
+      b.scrollIntoView({ block: "center" }); b.click();
+      return "ok";
+    });
+    if (envoye !== "ok") return { statut: "BLOCKED", lu: null, grund: `bouton « Senden » du modal : ${envoye}` };
+
+    // L effet, jamais le clic : le modal ne se referme que sur un depot
+    // accepte (App.jsx `submit` : setModal(null) apres la porte). S il reste
+    // ouvert, son refus est ECRIT au-dessus du bouton (n°124).
+    const ferme = await bis(page, () => page.evaluate(() => !document.querySelector('.modal-bg .modal:not(.frage-box)')), { sekunden: 25 });
+    if (!ferme) {
+      const fehler = await page.evaluate(() => {
+        const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+        const e = document.querySelector('.modal-bg .modal [role="alert"]');
+        return e ? n(e.innerText) : "";
+      });
+      return { statut: "BLOCKED", lu: { fehler }, grund: fehler ? `le modal refuse le depot : « ${fehler} »` : "le modal ne se referme pas et n ecrit aucun motif" };
+    }
+
+    const ligne = await bis(page, () => antrItemMitMarke(page, mark), { sekunden: 25 });
+    if (!ligne) return { statut: "FAIL", lu: { mark }, grund: `le modal s est referme mais aucune ligne « .antr-item » de « Meine Anträge » ne porte le texte ${mark}` };
+    return { statut: "PASS", lu: { mark, ...ligne } };
+  },
+
+  // ============================================================
+  //  S17 · Anträge › 🔄 Schicht-Tausch beantragen
+  //
+  //  Quand : bouton « 🔄 Schicht-Tausch » (« Eigener Bereich ») →
+  //  MaSonstigeAntraege ansicht="tausch", un module SEPARE de l AntragModal.
+  //  Avant : la Schicht ET le collegue sont Pflicht depuis la decision 37
+  //  (les deux premieres <option> sont des INVITES `disabled`), le motif
+  //  aussi. Une Schicht qui porte deja un echange en cours est refusee AU
+  //  DEPOT, et ce refus reste ecrit sous le bouton.
+  //  Etapes : choisir sa Schicht de la semaine, nommer un collegue, taper le
+  //  motif, « Antrag senden ».
+  //  RELECTURE : la carte nait en `status:"kollege"` — la demande part
+  //  D ABORD chez le collegue. On le lit dans sa PASTILLE, et par son MOT
+  //  (« wartet auf die Zusage des Kollegen », MaSonstigeAntraege l.399) :
+  //  la couleur orange, elle, est aussi celle de `rueckfrage` et de
+  //  `beantragt`, donc celle de l etat que ce defaut-la produirait.
+  // ============================================================
+  "mitarbeiter-tausch": async (page, o, g) => {
+    if (!(await maSchale(page, o))) return { statut: "BLOCKED", lu: null, grund: "coquille du Mitarbeiter (nav.tabbar / .maapp) introuvable" };
+    const grid = await antraegeGrid(page);
+    if (!grid.ok) return { statut: "BLOCKED", lu: null, grund: grid.grund };
+
+    const entre = await page.evaluate(() => {
+      const b = document.querySelector("button.kf-entry.antr-tausch");
+      if (!b) return "bouton_absent";
+      b.scrollIntoView({ block: "center" }); b.click();
+      return "ok";
+    });
+    if (entre !== "ok") return { statut: "BLOCKED", lu: null, grund: "entree « 🔄 Schicht-Tausch » (button.kf-entry.antr-tausch) absente de la grille" };
+
+    const forme = await bis(page, () => page.evaluate(() => {
+      const s = document.querySelector("section.sec.antrag-einzeln.tausch .fp-form");
+      if (!s) return null;
+      const n = (t) => String(t || "").replace(/\s+/g, " ").trim();
+      const sel = [...s.querySelectorAll("select")];
+      return {
+        selects: sel.length,
+        schichten: sel[0] ? [...sel[0].options].filter((x) => !x.disabled).map((x) => ({ v: x.value, t: n(x.text) })) : [],
+        kollegen: sel[1] ? [...sel[1].options].filter((x) => !x.disabled).map((x) => ({ v: x.value, t: n(x.text) })) : [],
+      };
+    }), { sekunden: 15 });
+    if (!forme) return { statut: "BLOCKED", lu: null, grund: "le formulaire « SCHICHT-TAUSCH BEANTRAGEN » (.antrag-einzeln.tausch .fp-form) ne se rend pas" };
+    if (!forme.schichten.length)
+      return { statut: "BLOCKED", lu: forme, grund: "aucune Schicht choisissable cette semaine (le <select> « Welche Schicht » n offre que son invite disabled) : l homme n a pas de Schicht qui a lieu dans la semaine de l horloge" };
+    if (!forme.kollegen.length)
+      return { statut: "BLOCKED", lu: forme, grund: "aucun collegue choisissable (le <select> « Tausch mit » n offre que son invite disabled)" };
+
+    const mark = marke("TAUSCH");
+    await setzerInstallieren(page);
+    const rempli = await page.evaluate((args) => {
+      const s = document.querySelector("section.sec.antrag-einzeln.tausch .fp-form");
+      if (!s) return "formulaire_absent";
+      const sel = [...s.querySelectorAll("select")];
+      const ta = s.querySelector("textarea.inp.ta");
+      if (!sel[0] || !sel[1] || !ta) return "champs_absents";
+      window.__beSetze(sel[0], args.schicht);
+      window.__beSetze(sel[1], args.kollege);
+      window.__beSetze(ta, args.text);
+      return "ok";
+    }, { schicht: forme.schichten[0].v, kollege: forme.kollegen[0].v, text: `Tausch-Wunsch ${mark}` });
+    if (rempli !== "ok") return { statut: "BLOCKED", lu: forme, grund: `formulaire du Tausch : ${rempli}` };
+    await warten(400);
+
+    const envoye = await page.evaluate(() => {
+      const b = document.querySelector('[data-testid="antrag-senden"]');
+      if (!b) return "bouton_absent";
+      if (b.disabled) return "bouton_desactive";
+      b.scrollIntoView({ block: "center" }); b.click();
+      return "ok";
+    });
+    if (envoye === "bouton_desactive") {
+      const r = await absageLesen(page);
+      return { statut: "BLOCKED", lu: r, grund: `« Antrag senden » reste ferme : ${r.formfehler || "aucun motif ecrit a cote du bouton"}` };
+    }
+    if (envoye !== "ok") return { statut: "BLOCKED", lu: null, grund: `« Antrag senden » ([data-testid=antrag-senden]) : ${envoye}` };
+
+    // Deux issues possibles, et une seule des deux est un PASS : la carte
+    // dans « MEINE TAUSCHANTRÄGE », ou le refus du magasin qui RESTE ecrit.
+    const issue = await bis(page, async () => {
+      const carte = await kfItemMitMarke(page, mark);
+      if (carte) return { carte };
+      const r = await absageLesen(page);
+      return r.absage ? { absage: r.absage } : null;
+    }, { sekunden: 30 });
+
+    if (!issue) return { statut: "FAIL", lu: { mark, schicht: forme.schichten[0].t, kollege: forme.kollegen[0].t }, grund: `ni carte dans « MEINE TAUSCHANTRÄGE » ni refus ecrit 30 s apres « Antrag senden » (marqueur ${mark})` };
+    if (issue.absage)
+      return { statut: "BLOCKED", lu: { absage: issue.absage, schicht: forme.schichten[0].t }, grund: `le magasin refuse le depot et le DIT : « ${issue.absage} » (regle attendue : une Schicht ne porte qu UN echange en cours, antraege/repository.js l.329-332)` };
+
+    // LE STATUT SE LIT DANS SA PASTILLE, ET PAR SON MOT. La classe « orange »
+    // de la carte est partagee par `kollege`, `rueckfrage` et `beantragt` :
+    // elle ne distingue pas l avant de l apres du defaut que la fiche decrit
+    // (« on n echange pas la Schicht de quelqu un sans son accord »).
+    const chips = issue.carte.chips || [];
+    const chipKollege = chips.find((c) => KOLLEGE_WARTET.includes(c.texte));
+    const orange = !!chipKollege && String(chipKollege.klasse).split(/\s+/).includes("orange");
+    return {
+      statut: orange ? "PASS" : "FAIL",
+      lu: { mark, schicht: forme.schichten[0].t, kollege: forme.kollegen[0].t, statusChip: chipKollege || null, ...issue.carte },
+      grund: orange ? "" : (chipKollege
+        ? `la pastille dit bien « ${chipKollege.texte} » mais sa classe est « ${chipKollege.klasse} » au lieu d « orange » (statusInfo, antraege/logic.js l.207)`
+        : `la carte existe (classe « ${issue.carte.klasse} ») mais aucune de ses pastilles ne dit « wartet auf die Zusage des Kollegen » : un Tausch qui NOMME un collegue nait « kollege » et part D ABORD chez lui (repository.js l.283-286). Pastilles lues : ${chips.map((c) => `« ${c.texte} » [${c.klasse}]`).join(" · ") || "aucune"}`),
+    };
+  },
+
+  // ============================================================
+  //  S17 · Anträge › Repondre a une demande de Tausch d un collegue
+  //
+  //  Quand : section « 🙋 TAUSCH-ANFRAGEN AN MICH » — un collegue a NOMME cet
+  //  homme pour echanger SA Schicht a lui. Avant : « c est TA Schicht qui
+  //  changerait, sans ta Zusage rien ne se passe » ; un refus exige son
+  //  motif (boite `frage`, `pflicht: true`).
+  //  Etapes : « ✓ Ich tausche mit dir » (`.bst-ok`) ou « ✕ Geht bei mir
+  //  nicht » (`.bst-nein`).
+  //  RELECTURE : sur un oui, l Antrag quitte l etat « kollege » — la carte
+  //  SORT de cette section (le filtre `anMich` exige `status === "kollege"`,
+  //  MaSonstigeAntraege l.285-287). C est cette disparition-la qui prouve
+  //  l ecriture, pas le clic.
+  //
+  //  PRECONDITION HORS DE PORTEE D UN LAUF MONO-COMPTE, et c est dit : cette
+  //  section n existe que si un AUTRE homme a depose un Tausch en nommant
+  //  celui qui joue. Le lauf BE ouvre un seul profil Chrome (be-lauf.mjs,
+  //  SPIELER_VON_PROFIL.mitarbeiter = m01). Quand la section manque, le geste
+  //  rend BLOCKED en nommant exactement ce qu il faut fabriquer.
+  // ============================================================
+  "mitarbeiter-tausch-antwort": async (page, o, g) => {
+    if (!(await maSchale(page, o))) return { statut: "BLOCKED", lu: null, grund: "coquille du Mitarbeiter (nav.tabbar / .maapp) introuvable" };
+    const grid = await antraegeGrid(page);
+    if (!grid.ok) return { statut: "BLOCKED", lu: null, grund: grid.grund };
+
+    const entre = await page.evaluate(() => {
+      const b = document.querySelector("button.kf-entry.antr-tausch");
+      if (!b) return "bouton_absent";
+      b.scrollIntoView({ block: "center" }); b.click();
+      return "ok";
+    });
+    if (entre !== "ok") return { statut: "BLOCKED", lu: null, grund: "entree « 🔄 Schicht-Tausch » (button.kf-entry.antr-tausch) absente de la grille" };
+    await bis(page, () => page.evaluate(() => !!document.querySelector("section.sec.antrag-einzeln.tausch")), { sekunden: 15 });
+
+    /** La section « 🙋 TAUSCH-ANFRAGEN AN MICH » se reconnait a son icone de
+     *  section (`.sec-n` = 🙋, une DONNEE non traduite) et a ses deux
+     *  boutons opposes `.bst-ok` / `.bst-nein`. */
+    const lireAnMich = () => page.evaluate(() => {
+      const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+      const sec = [...document.querySelectorAll("section.sec")].find((s) => {
+        const ic = s.querySelector(".sec-n");
+        return ic && n(ic.innerText) === "🙋" && s.querySelector("button.bst-ok");
+      });
+      if (!sec) return null;
+      const items = [...sec.querySelectorAll(".kf-item")].map((k) => ({
+        titre: n((k.querySelector(".kf-item-t") || {}).innerText || ""),
+        texte: n(k.innerText).slice(0, 240),
+        ja: !!k.querySelector("button.bst-ok:not([disabled])"),
+        nein: !!k.querySelector("button.bst-nein:not([disabled])"),
+      }));
+      return { kopf: n((sec.querySelector(".sec-t") || {}).innerText || ""), items };
+    });
+
+    const sec = await bis(page, lireAnMich, { sekunden: 10 });
+    if (!sec || !sec.items.length)
+      return {
+        statut: "BLOCKED", lu: sec,
+        grund: "aucune demande de Tausch adressee a l homme qui joue : la section « 🙋 TAUSCH-ANFRAGEN AN MICH » n est pas rendue (MaSonstigeAntraege.jsx l.341, `anMich` vide). Pour la jouer il faut qu un COLLEGUE depose d abord un Schicht-Tausch en nommant ce compte (ancre mitarbeiter-tausch, sous un second profil Chrome) : hors de portee d un lauf mono-compte (be-lauf.mjs ouvre le seul profil-vt2609-m01)",
+      };
+    const cible = sec.items.find((x) => x.ja);
+    if (!cible) return { statut: "BLOCKED", lu: sec, grund: "la section « 🙋 TAUSCH-ANFRAGEN AN MICH » est la, mais aucun bouton « ✓ Ich tausche mit dir » (.bst-ok) n est arme" };
+
+    const clique = await page.evaluate((titre) => {
+      const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+      const sec = [...document.querySelectorAll("section.sec")].find((s) => {
+        const ic = s.querySelector(".sec-n");
+        return ic && n(ic.innerText) === "🙋" && s.querySelector("button.bst-ok");
+      });
+      if (!sec) return "section_absente";
+      const k = [...sec.querySelectorAll(".kf-item")].find((x) => n((x.querySelector(".kf-item-t") || {}).innerText || "") === titre);
+      if (!k) return "carte_absente";
+      const b = k.querySelector("button.bst-ok");
+      if (!b || b.disabled) return "bouton_ferme";
+      b.scrollIntoView({ block: "center" }); b.click();
+      return "ok";
+    }, cible.titre);
+    if (clique !== "ok") return { statut: "BLOCKED", lu: cible, grund: `« ✓ Ich tausche mit dir » : ${clique}` };
+
+    // La Zusage ne passe par aucune boite (seul le REFUS en demande une) :
+    // l effet attendu est la sortie de la carte de cette section.
+    const partie = await bis(page, async () => {
+      const s = await lireAnMich();
+      if (!s) return { vide: true };
+      return s.items.some((x) => x.titre === cible.titre) ? null : { reste: s.items.length };
+    }, { sekunden: 30 });
+
+    if (!partie) return { statut: "FAIL", lu: { cible, section: await lireAnMich() }, grund: `apres « ✓ Ich tausche mit dir », la carte « ${cible.titre} » est toujours dans « TAUSCH-ANFRAGEN AN MICH » 30 s plus tard : l Antrag n a pas quitte l etat « kollege »` };
+    return { statut: "PASS", lu: { beantwortet: cible.titre, antwort: "ja", ...partie } };
+  },
+
+  // ============================================================
+  //  S17 · Anträge › 💶 Vorschuss beantragen
+  //
+  //  Quand : bouton « 💶 Vorschuss » (« Eigener Bereich ») →
+  //  MaSonstigeAntraege ansicht="vorschuss". Avant : le montant est Pflicht ;
+  //  un double envoi rapide du meme montant est reconnu, et surtout la
+  //  decision 9 de Wilfrid tient la porte — UN Vorschuss ouvert par homme et
+  //  PAR JOUR (repository.js l.309-310). Ce refus-la nomme le Vorschuss du
+  //  jour, son montant et son heure de Berlin, et il RESTE ecrit.
+  //  Etapes : montant € + motif → « Antrag senden ». Cloches a
+  //  dispo:verwaltung ET dispo:lohn.
+  //  RELECTURE : la carte dans « MEINE VORSCHÜSSE » porte le montant FORMATE
+  //  (« 137,00 € », euro() — l espace avant l euro est INSECABLE, d ou
+  //  `hatBetrag`) et la pastille de statut.
+  // ============================================================
+  "mitarbeiter-vorschuss": async (page, o, g) => {
+    if (!(await maSchale(page, o))) return { statut: "BLOCKED", lu: null, grund: "coquille du Mitarbeiter (nav.tabbar / .maapp) introuvable" };
+    const grid = await antraegeGrid(page);
+    if (!grid.ok) return { statut: "BLOCKED", lu: null, grund: grid.grund };
+
+    const entre = await page.evaluate(() => {
+      const b = document.querySelector("button.kf-entry.antr-vorschuss");
+      if (!b) return "bouton_absent";
+      b.scrollIntoView({ block: "center" }); b.click();
+      return "ok";
+    });
+    if (entre !== "ok") return { statut: "BLOCKED", lu: null, grund: "entree « 💶 Vorschuss » (button.kf-entry.antr-vorschuss) absente de la grille" };
+
+    const forme = await bis(page, () => page.evaluate(() => !!document.querySelector("section.sec.antrag-einzeln.vorschuss .fp-form")), { sekunden: 15 });
+    if (!forme) return { statut: "BLOCKED", lu: null, grund: "le formulaire « VORSCHUSS BEANTRAGEN » (.antrag-einzeln.vorschuss .fp-form) ne se rend pas" };
+
+    // 137 € : un montant qu aucune ligne du monde VT2609 ne porte, pour que
+    // la relecture ne puisse pas confondre ma carte avec une autre.
+    const BETRAG = 137;
+    const mark = marke("VORSCH");
+    await setzerInstallieren(page);
+    const rempli = await page.evaluate((args) => {
+      const s = document.querySelector("section.sec.antrag-einzeln.vorschuss .fp-form");
+      if (!s) return "formulaire_absent";
+      const betrag = [...s.querySelectorAll("input.inp")].find((x) => x.type !== "file");
+      const ta = s.querySelector("textarea.inp.ta");
+      if (!betrag || !ta) return "champs_absents";
+      window.__beSetze(betrag, args.betrag);
+      window.__beSetze(ta, args.text);
+      return "ok";
+    }, { betrag: String(BETRAG), text: `Vorschuss-Grund ${mark}` });
+    if (rempli !== "ok") return { statut: "BLOCKED", lu: null, grund: `formulaire du Vorschuss : ${rempli}` };
+    await warten(400);
+
+    const envoye = await page.evaluate(() => {
+      const b = document.querySelector('[data-testid="antrag-senden"]');
+      if (!b) return "bouton_absent";
+      if (b.disabled) return "bouton_desactive";
+      b.scrollIntoView({ block: "center" }); b.click();
+      return "ok";
+    });
+    if (envoye === "bouton_desactive") {
+      const r = await absageLesen(page);
+      return { statut: "BLOCKED", lu: r, grund: `« Antrag senden » reste ferme : ${r.formfehler || "aucun motif ecrit a cote du bouton"}` };
+    }
+    if (envoye !== "ok") return { statut: "BLOCKED", lu: null, grund: `« Antrag senden » ([data-testid=antrag-senden]) : ${envoye}` };
+
+    const issue = await bis(page, async () => {
+      const carte = await kfItemMitMarke(page, mark);
+      if (carte) return { carte };
+      const r = await absageLesen(page);
+      return r.absage ? { absage: r.absage } : null;
+    }, { sekunden: 30 });
+
+    if (!issue) return { statut: "FAIL", lu: { mark, betrag: BETRAG }, grund: `ni carte dans « MEINE VORSCHÜSSE » ni refus ecrit 30 s apres « Antrag senden » (marqueur ${mark})` };
+    if (issue.absage)
+      return {
+        statut: "BLOCKED", lu: { absage: issue.absage, betrag: BETRAG },
+        grund: `le magasin refuse le depot et le DIT : « ${issue.absage} » (decision 9 de Wilfrid : un Vorschuss ouvert par homme et par jour, repository.js l.309). L homme joue a l horloge du 07.10 ; rejouer l ancre a un autre jour (--uhr 2026-10-08T10:00:00+02:00) ou sous un homme sans Vorschuss ouvert`,
+      };
+
+    const montantLu = hatBetrag(issue.carte.texte, BETRAG);
+    return {
+      statut: montantLu ? "PASS" : "FAIL",
+      lu: { mark, betrag: BETRAG, ...issue.carte },
+      grund: montantLu ? "" : `la carte existe mais ne relit pas « ${BETRAG.toFixed(2).replace(".", ",")} € » : lu « ${issue.carte.texte} »`,
+    };
+  },
+
+  // ============================================================
+  //  S18 · Anträge › 📍 Check-in « Ich bin vor Ort »
+  //
+  //  Quand : bouton « 📍 Check-in » → MaSonstigeAntraege ansicht="checkin",
+  //  la liste des Schichten de la SEMAINE de l horloge, une par une.
+  //  Avant : uniquement une Schicht qui a reellement lieu (schichtFindetStatt)
+  //  et pas deja pointee (schonEingecheckt).
+  //  Etapes : « 📍 Ich bin vor Ort » → checkinBuchen() → horodate au SERVEUR,
+  //  jamais antidate.
+  //  RELECTURE : la meme carte remplace son bouton par `.checkin-ok`, qui
+  //  porte la pastille de ponctualite et l heure. On relit LA carte, par son
+  //  titre (jour + Baustelle, deux DONNEES non traduites).
+  // ============================================================
+  "mitarbeiter-checkin": async (page, o, g) => {
+    if (!(await maSchale(page, o))) return { statut: "BLOCKED", lu: null, grund: "coquille du Mitarbeiter (nav.tabbar / .maapp) introuvable" };
+    const grid = await antraegeGrid(page);
+    if (!grid.ok) return { statut: "BLOCKED", lu: null, grund: grid.grund };
+
+    const entre = await page.evaluate(() => {
+      const b = document.querySelector("button.kf-entry.antr-checkin");
+      if (!b) return "bouton_absent";
+      b.scrollIntoView({ block: "center" }); b.click();
+      return "ok";
+    });
+    if (entre !== "ok") return { statut: "BLOCKED", lu: null, grund: "entree « 📍 Check-in » (button.kf-entry.antr-checkin) absente de la grille" };
+
+    const lire = () => page.evaluate(() => {
+      const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+      const liste = document.querySelector(".kf-liste");
+      const hint = document.querySelector(".kf-lt .hint");
+      if (!liste) return { items: [], hint: hint ? n(hint.innerText) : "" };
+      return {
+        hint: "",
+        items: [...liste.querySelectorAll(".kf-item")].map((k) => ({
+          titre: n((k.querySelector(".kf-item-t") || {}).innerText || ""),
+          gemeldet: n((k.querySelector(".checkin-ok") || {}).innerText || ""),
+          knopf: !!k.querySelector("button.checkin-btn:not([disabled])"),
+        })),
+      };
+    });
+
+    const etat = await bis(page, async () => {
+      const e = await lire();
+      return (e.items.length || e.hint) ? e : null;
+    }, { sekunden: 15 });
+    if (!etat) return { statut: "BLOCKED", lu: null, grund: "l ecran « CHECK-IN — ICH BIN VOR ORT » ne rend ni liste ni phrase d absence" };
+    if (!etat.items.length)
+      return { statut: "BLOCKED", lu: etat, grund: `aucune Schicht pointable dans la semaine de l horloge : l ecran dit « ${etat.hint} » (weekEinsaetze filtre sur le nom de l homme et schichtFindetStatt)` };
+
+    const cible = etat.items.find((x) => x.knopf);
+    if (!cible)
+      return {
+        statut: "BLOCKED", lu: etat,
+        grund: `les ${etat.items.length} Schicht(en) de la semaine portent deja leur Check-in (« ${etat.items[0].gemeldet} ») : le bouton « 📍 Ich bin vor Ort » n est plus offert (schonEingecheckt, antraege/logic.js l.403). La campagne des quatorze jours a pointe ces jours-la par la recette rz-ma-schicht ; pour rejouer l ancre il faut un homme ou une semaine dont une Schicht n est pas encore pointee`,
+      };
+
+    const clique = await page.evaluate((titre) => {
+      const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+      const k = [...document.querySelectorAll(".kf-liste .kf-item")]
+        .find((x) => n((x.querySelector(".kf-item-t") || {}).innerText || "") === titre);
+      if (!k) return "carte_absente";
+      const b = k.querySelector("button.checkin-btn");
+      if (!b || b.disabled) return "bouton_ferme";
+      b.scrollIntoView({ block: "center" }); b.click();
+      return "ok";
+    }, cible.titre);
+    if (clique !== "ok") return { statut: "BLOCKED", lu: cible, grund: `« 📍 Ich bin vor Ort » sur « ${cible.titre} » : ${clique}` };
+
+    const apres = await bis(page, async () => {
+      const e = await lire();
+      const k = e.items.find((x) => x.titre === cible.titre);
+      return k && k.gemeldet ? k : null;
+    }, { sekunden: 30 });
+    if (!apres) return { statut: "FAIL", lu: { cible, etat: await lire() }, grund: `la carte « ${cible.titre} » ne relit aucun « .checkin-ok » 30 s apres le pointage` };
+    return { statut: "PASS", lu: { schicht: cible.titre, gemeldet: apres.gemeldet } };
+  },
+
+  // ============================================================
+  //  S18 · Material › QR-Code scannen & mitnehmen
+  //
+  //  Quand : prendre du materiel au Lager pour un chantier. La fiche nomme
+  //  DEUX entrees pour le meme ecran : le bouton « 📷 QR-Code scannen » en
+  //  tete de l onglet Material, OU « le lien direct ?mat=<id> ouvert par
+  //  l appareil photo natif du telephone ». Un lanceur n a pas de camera :
+  //  on CONSTATE d abord que la porte du scan est rendue et armee
+  //  (`button.ma-mat-scan`), puis on emprunte la seconde entree, celle que la
+  //  fiche nomme elle-meme. Les deux ouvrent la MEME feuille (onErkannt →
+  //  setAktiv, MaterialMaBereich l.402-406 ; openId → setAktiv, l.157-168).
+  //  Avant : l unite ne doit pas etre deja dehors chez quelqu un d autre, et
+  //  l ecran n offre « Mitnehmen » que si l homme ne detient rien de cet
+  //  article (kannNehmen, l.441).
+  //  Etapes : feuille → « ➡ Mitnehmen (auf die Baustelle) » → Baustelle,
+  //  quantite, zustand → « ✓ Mitnehmen » → bewegungBuchen({typ:"ausgabe"}).
+  //  RELECTURE : l article rejoint « NOCH BEI MIR » (une carte de plus,
+  //  portant le nom de l article et la Baustelle) et « MEIN VERLAUF » porte
+  //  la ligne « mitgenommen ».
+  // ============================================================
+  "mitarbeiter-material-qr": async (page, o, g) => {
+    if (!(await maSchale(page, o))) return { statut: "BLOCKED", lu: null, grund: "coquille du Mitarbeiter (nav.tabbar / .maapp) introuvable" };
+    const t = await tabOeffnen(page, 3);
+    if (!t.ok) return { statut: "BLOCKED", lu: null, grund: `onglet « Material » (index 3 de nav.tabbar) : ${t.grund}` };
+
+    const scanPorte = await bis(page, () => page.evaluate(() => {
+      const b = document.querySelector("button.ma-mat-scan");
+      return b ? { da: true, offen: !b.disabled, titre: b.getAttribute("title") || "" } : null;
+    }), { sekunden: 20 });
+    if (!scanPorte) return { statut: "BLOCKED", lu: null, grund: "l onglet Material ne rend pas le bouton « 📷 QR-Code scannen » (button.ma-mat-scan)" };
+    if (!scanPorte.offen) return { statut: "BLOCKED", lu: scanPorte, grund: `le bouton « 📷 QR-Code scannen » est ferme : ${scanPorte.titre || "sans motif ecrit"}` };
+
+    if (!ARTIKEL.length) return { statut: "BLOCKED", lu: null, grund: "le monde VT2609 ne nomme aucun article (datensatz.material.artikel vide)" };
+
+    const avant = (await meineKarten(page)) || [];
+    const essais = [];
+    for (const art of ARTIKEL) {
+      // Le lien profond RECHARGE la page : on attend que l app ait fini
+      // d ecrire avant, sinon le rechargement coupe une ecriture en vol.
+      await schreibungenAbwarten(page, 60);
+      await page.goto(`${String(o.base).replace(/\/$/, "")}/?mat=${encodeURIComponent(art.id)}`, { waitUntil: "networkidle2" });
+      const fiche = await bis(page, () => page.evaluate(() => {
+        const m = document.querySelector(".modal.ma-mat-sheet");
+        if (!m) return null;
+        const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+        const akt = m.querySelector(".kf-lt-akt");
+        const prim = akt && akt.querySelector("button.btn-prim");
+        const refus = [...m.querySelectorAll(".fns")].map((x) => n(x.innerText)).find((x) => x.indexOf("🚫") === 0) || "";
+        return { titre: n((m.querySelector(".modal-h") || {}).innerText || ""), nehmen: !!prim && !prim.disabled, refus };
+      }), { sekunden: 30 });
+      if (!fiche) { essais.push({ artikel: art.name, etat: "feuille absente" }); continue; }
+      if (!fiche.nehmen) { essais.push({ artikel: art.name, etat: fiche.refus || "aucun bouton « ➡ Mitnehmen » (l homme en detient deja, ou l unite est dehors)" }); await sheetSchliessen(page); continue; }
+
+      // « ➡ Mitnehmen (auf die Baustelle) » : le seul `.btn-prim` de la
+      // rangee d actions de la feuille neutre (l.509), jamais son libelle.
+      await page.evaluate(() => {
+        const b = document.querySelector(".modal.ma-mat-sheet .kf-lt-akt button.btn-prim");
+        if (b) b.click();
+      });
+      const form = await bis(page, () => page.evaluate(() => {
+        const f = document.querySelector(".modal.ma-mat-sheet .fp-form");
+        if (!f) return null;
+        const bs = f.querySelector("input[list]");
+        const menge = f.querySelector('input[type="number"]');
+        return bs && menge ? { baustelle: String(bs.value || "").trim() } : null;
+      }), { sekunden: 12 });
+      if (!form) { essais.push({ artikel: art.name, etat: "le formulaire « Mitnehmen » ne se rend pas" }); await sheetSchliessen(page); continue; }
+      if (!form.baustelle) {
+        await sheetSchliessen(page);
+        return { statut: "BLOCKED", lu: { artikel: art.name, essais }, grund: "le champ « Für welche Baustelle? » est vide et aucune Baustelle n est proposee : l homme n est planifie sur aucun chantier (meineBaustellen, MaterialMaBereich l.70-81), et bewegungBuchen refuse un chantier hors plan" };
+      }
+
+      await setzerInstallieren(page);
+      await page.evaluate(() => {
+        const f = document.querySelector(".modal.ma-mat-sheet .fp-form");
+        if (!f) return;
+        window.__beSetze(f.querySelector('input[type="number"]'), "1");
+        const z = f.querySelector("select");
+        if (z) window.__beSetze(z, "einsatzbereit");
+      });
+      await warten(400);
+
+      const envoi = await page.evaluate(() => {
+        const b = document.querySelector(".modal.ma-mat-sheet .fp-form button.btn-prim");
+        if (!b) return "bouton_absent";
+        if (b.disabled) return "bouton_desactive:" + (b.getAttribute("title") || "");
+        b.scrollIntoView({ block: "center" }); b.click();
+        return "ok";
+      });
+      if (envoi !== "ok") { essais.push({ artikel: art.name, etat: `« ✓ Mitnehmen » : ${envoi}` }); await sheetSchliessen(page); continue; }
+
+      // L EFFET : la feuille se referme (buchen → onClose) et une carte de
+      // plus porte cet article et cette Baustelle dans « NOCH BEI MIR ».
+      const carte = await bis(page, async () => {
+        const k = (await meineKarten(page)) || [];
+        return k.find((x) => x.texte.includes(art.name) && x.texte.includes(form.baustelle)) || null;
+      }, { sekunden: 40 });
+      if (!carte) {
+        const err = await page.evaluate(() => {
+          const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+          const e = document.querySelector(".ma-mat-form-error");
+          return e ? n(e.innerText) : "";
+        });
+        return { statut: "FAIL", lu: { artikel: art.name, baustelle: form.baustelle, avant: avant.length, essais, fehler: err }, grund: `« ✓ Mitnehmen » clique, mais aucune carte « ${art.name} · ${form.baustelle} » dans « NOCH BEI MIR » 40 s plus tard${err ? ` (l ecran ecrit : « ${err} »)` : ""}` };
+      }
+      MITGENOMMEN.artikel = art.name;
+      MITGENOMMEN.baustelle = form.baustelle;
+      return {
+        statut: "PASS",
+        lu: { scanPorte: "button.ma-mat-scan rendu et arme", wegDerFiche: `?mat=${art.id}`, artikel: art.name, baustelle: form.baustelle, karte: carte.texte, verlauf: await verlaufKopf(page), essais },
+      };
+    }
+    return { statut: "BLOCKED", lu: { essais }, grund: `aucun des ${ARTIKEL.length} articles du monde n offre « ➡ Mitnehmen » a cet homme (il en detient deja, ou le Lager est vide) : ${essais.map((e) => `${e.artikel} : ${e.etat}`).join(" · ").slice(0, 400)}` };
+  },
+
+  // ============================================================
+  //  S18 · Material › Zurückbringen (ins Lager) — Foto Pflicht
+  //
+  //  Quand : materiel encore chez lui, section « NOCH BEI MIR » →
+  //  « ↩ Ins Lager zurückbringen » (`button.ma-mat-return`) ou rescan du QR.
+  //  Avant : une photo du materiel rendu est PFLICHT (« Foto der Rückgabe ist
+  //  Pflicht », l.463) — sans elle le bouton d envoi reste ferme AVEC son
+  //  motif. La quantite ne peut depasser ce qui lui est attribue moins ce qui
+  //  est deja en cours de verification (rueckMax).
+  //  Etapes : Baustelle, quantite, photo, zustand → « ✓ Zur Prüfung senden ».
+  //  La Baustelle se POSE : la feuille s ouvre par l ARTICLE et preselectionne
+  //  toujours la premiere des Baustelles de cet homme pour cet article, pas
+  //  celle de la carte cliquee.
+  //  RELECTURE : le stock du Lager ne bouge PAS (« erst nach der Freigabe
+  //  durch den Material-Manager ») — la preuve est donc la mention
+  //  « n zur Prüfung eingereicht » qui apparait SUR LA CARTE (`.okrow.warte`),
+  //  et non un compteur de stock.
+  // ============================================================
+  "mitarbeiter-material-zurueck": async (page, o, g) => {
+    if (!(await maSchale(page, o))) return { statut: "BLOCKED", lu: null, grund: "coquille du Mitarbeiter (nav.tabbar / .maapp) introuvable" };
+    const t = await tabOeffnen(page, 3);
+    if (!t.ok) return { statut: "BLOCKED", lu: null, grund: `onglet « Material » (index 3 de nav.tabbar) : ${t.grund}` };
+
+    const cartes = await bis(page, async () => {
+      const k = await meineKarten(page);
+      return k && k.length ? k : null;
+    }, { sekunden: 25 });
+    if (!cartes)
+      return { statut: "BLOCKED", lu: (await meineKarten(page)) || null, grund: "la section « NOCH BEI MIR » ne porte aucune carte : l homme n a rien du Lager chez lui, il n y a rien a rapporter (jouer d abord l ancre mitarbeiter-material-qr)" };
+
+    // On prefere la carte que « mitarbeiter-material-qr » vient de poser :
+    // la creation precede la restitution, et le monde reste tel qu on l a
+    // trouve. A defaut, n importe quelle carte ouverte est un geste vrai.
+    const prefere = (MITGENOMMEN.artikel && MITGENOMMEN.baustelle)
+      ? cartes.find((k) => k.retourOffen && k.texte.includes(MITGENOMMEN.artikel) && k.texte.includes(MITGENOMMEN.baustelle))
+      : null;
+    const cible = prefere || cartes.find((k) => k.retourOffen);
+    if (!cible) return { statut: "BLOCKED", lu: cartes, grund: "toutes les cartes de « NOCH BEI MIR » ont leur bouton « ↩ Ins Lager zurückbringen » ferme (Rückgabe deja en cours de verification pour toute la quantite)" };
+
+    const signature = cible.kopf;
+    if (!signature) return { statut: "BLOCKED", lu: cartes, grund: "la carte de « NOCH BEI MIR » ne rend pas son en-tete (.ma-mat-card-top) : impossible de la retrouver apres l ecriture" };
+    if (!cible.baustelle) return { statut: "BLOCKED", lu: cartes, grund: "la carte de « NOCH BEI MIR » ne rend pas sa Baustelle (.ma-mat-meta) : l en-tete seul ne distingue pas deux cartes du meme article, et la feuille ecrit sur UNE Baustelle" };
+    // La carte se retrouve par le COUPLE (en-tete, Baustelle) : c est la clef
+    // du composant, et l en-tete seul ne l est pas.
+    const gleicheKarte = (k) => k.kopf === signature && k.baustelle === cible.baustelle;
+    const ouvrir = await page.evaluate((args) => {
+      const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+      const k = [...document.querySelectorAll("section.ma-mat-open article.ma-mat-card")]
+        .find((x) => n((x.querySelector(".ma-mat-card-top") || {}).innerText || "") === args.sig
+          && n(((x.querySelector(".ma-mat-meta span") || {}).textContent || "")).replace(/^🚧\s*/, "") === args.bs);
+      if (!k) return "carte_absente";
+      const b = k.querySelector("button.ma-mat-return");
+      if (!b) return "bouton_absent";
+      if (b.disabled) return "bouton_desactive:" + n(b.innerText);
+      b.scrollIntoView({ block: "center" }); b.click();
+      return "ok";
+    }, { sig: signature, bs: cible.baustelle });
+    if (ouvrir !== "ok") return { statut: "BLOCKED", lu: cible, grund: `carte de « NOCH BEI MIR » : ${ouvrir}` };
+
+    // Feuille neutre : le mode « zurueck » est le `.btn-ghost` de la rangee
+    // d actions (l.513), jamais son libelle — il est traduit.
+    const modus = await bis(page, async () => {
+      const r = await page.evaluate(() => {
+        const m = document.querySelector(".modal.ma-mat-sheet");
+        if (!m) return null;
+        const b = m.querySelector(".kf-lt-akt button.btn-ghost");
+        if (!b) return { pret: false, grund: "bouton « ↩ Zurückbringen » absent de la feuille" };
+        if (b.disabled) return { pret: false, grund: "bouton « ↩ Zurückbringen » ferme : " + (b.getAttribute("title") || "sans motif") };
+        b.scrollIntoView({ block: "center" }); b.click();
+        return { pret: true };
+      });
+      return r;
+    }, { sekunden: 15 });
+    if (!modus) { await sheetSchliessen(page); return { statut: "BLOCKED", lu: cible, grund: "la feuille (.modal.ma-mat-sheet) ne s ouvre pas depuis la carte" }; }
+    if (!modus.pret) { await sheetSchliessen(page); return { statut: "BLOCKED", lu: cible, grund: modus.grund }; }
+
+    const form = await bis(page, () => page.evaluate(() => {
+      const f = document.querySelector(".modal.ma-mat-sheet .fp-form");
+      if (!f) return null;
+      const sel = [...f.querySelectorAll("select")];
+      const menge = f.querySelector('input[type="number"]');
+      const datei = f.querySelector('input[type="file"]');
+      if (!sel.length || !menge || !datei) return null;
+      return { baustellen: [...sel[0].options].map((x) => x.value), menge: String(menge.value || "") };
+    }), { sekunden: 12 });
+    if (!form) { await sheetSchliessen(page); return { statut: "BLOCKED", lu: cible, grund: "le formulaire de Rückgabe (.fp-form avec ses deux <select>, sa quantite et son champ photo) ne se rend pas" }; }
+    if (!form.baustellen.includes(cible.baustelle)) {
+      await sheetSchliessen(page);
+      return { statut: "BLOCKED", lu: { cible, form }, grund: `le <select> « Von welcher Baustelle? » n offre pas « ${cible.baustelle} », la Baustelle de la carte cliquee (il offre : ${form.baustellen.join(" · ") || "rien"})` };
+    }
+
+    // ON POSE LA BAUSTELLE DE LA CARTE, on ne la subit pas. La feuille est
+    // ouverte par l ARTICLE : son bouton « ↩ Zurückbringen » preselectionne
+    // toujours `meineDavon[0]` (MaterialMaBereich l.515-517), c est-a-dire la
+    // PREMIERE Baustelle de cet article — pas celle de la carte sur laquelle
+    // l homme a clique. Sans ce geste, un depot parti de la seconde carte
+    // s ecrit sur la premiere, dont le `rueckMax` peut valoir 0 : le bouton
+    // reste ferme et l ancre rendrait « bouton_desactive » sur un ecran ou le
+    // geste etait parfaitement jouable.
+    await setzerInstallieren(page);
+    const gesetzt = await page.evaluate((bs) => {
+      const f = document.querySelector(".modal.ma-mat-sheet .fp-form");
+      if (!f) return "formulaire_absent";
+      const sel = [...f.querySelectorAll("select")];
+      if (!sel[0]) return "select_baustelle_absent";
+      window.__beSetze(sel[0], bs);
+      return "ok";
+    }, cible.baustelle);
+    if (gesetzt !== "ok") { await sheetSchliessen(page); return { statut: "BLOCKED", lu: { cible, form }, grund: `formulaire de Rückgabe : ${gesetzt}` }; }
+    await warten(400);
+    // Garde-fou, pas un verdict : si la feuille n a pas suivi, on s arrete
+    // plutot que d ecrire sur une autre Baustelle que celle qu on a choisie.
+    const steht = await page.evaluate(() => {
+      const s = document.querySelector(".modal.ma-mat-sheet .fp-form select");
+      return s ? String(s.value || "") : null;
+    });
+    if (steht !== cible.baustelle) {
+      await sheetSchliessen(page);
+      return { statut: "BLOCKED", lu: { cible, form, steht }, grund: `la feuille refuse de se poser sur « ${cible.baustelle} » (elle reste sur « ${steht} ») : le depot partirait d une autre Baustelle que la carte cliquee` };
+    }
+
+    await page.evaluate(() => {
+      const f = document.querySelector(".modal.ma-mat-sheet .fp-form");
+      if (!f) return;
+      const sel = [...f.querySelectorAll("select")];
+      window.__beSetze(f.querySelector('input[type="number"]'), "1");
+      if (sel[1]) window.__beSetze(sel[1], "einsatzbereit");
+    });
+    await warten(300);
+
+    // La photo : le bouton d envoi reste ferme sans elle, et il le DIT
+    // (« ohne Foto kann die Rückgabe nicht geprüft werden »).
+    const fermeSansFoto = await page.evaluate(() => {
+      const b = document.querySelector(".modal.ma-mat-sheet .fp-form button.btn-prim");
+      return b ? { ferme: !!b.disabled, motif: b.getAttribute("title") || "" } : null;
+    });
+
+    const champ = await page.$(".modal.ma-mat-sheet .fp-form input[type=file]");
+    if (!champ) { await sheetSchliessen(page); return { statut: "BLOCKED", lu: cible, grund: "champ photo introuvable dans le formulaire de Rückgabe (la photo est Pflicht, le geste est impossible sans lui)" }; }
+    await champ.uploadFile(pngDatei("be-rueckgabe"));
+    await warten(500);
+
+    const envoi = await page.evaluate(() => {
+      const b = document.querySelector(".modal.ma-mat-sheet .fp-form button.btn-prim");
+      if (!b) return "bouton_absent";
+      if (b.disabled) return "bouton_desactive:" + (b.getAttribute("title") || "");
+      b.scrollIntoView({ block: "center" }); b.click();
+      return "ok";
+    });
+    if (envoi !== "ok") { await sheetSchliessen(page); return { statut: "BLOCKED", lu: { cible, fermeSansFoto }, grund: `« ✓ Zur Prüfung senden » : ${envoi}` }; }
+
+    const ziel = (cible.inPruefung || 0) + 1;
+    const apres = await bis(page, async () => {
+      const k = (await meineKarten(page)) || [];
+      const x = k.find(gleicheKarte) || null;
+      return x && x.inPruefung === ziel ? x : null;
+    }, { sekunden: 45 });
+    if (!apres) {
+      const k = (await meineKarten(page)) || [];
+      const x = k.find(gleicheKarte) || null;
+      return { statut: "FAIL", lu: { cible, apres: x, ziel, fermeSansFoto }, grund: `la carte « ${signature} · ${cible.baustelle} » ne relit pas ${ziel} « zur Prüfung eingereicht » 45 s apres l envoi (lu ${x ? x.inPruefung : "carte disparue"}, avant ${cible.inPruefung})` };
+    }
+    return { statut: "PASS", lu: { karte: apres.texte, baustelle: apres.baustelle, inPruefung: apres.inPruefung, fotoPflicht: fermeSansFoto, verlauf: await verlaufKopf(page) } };
+  },
+
+  // ============================================================
+  //  S18 · Material › Übergabe am Einsatzort bestätigen
+  //
+  //  Quand : le Lager a livre du materiel DIRECTEMENT sur chantier, sans
+  //  passage physique du salarie — section « ÜBERGABE AM EINSATZORT
+  //  BESTÄTIGEN ». Avant : la photo du lieu de depose, si elle existe, doit
+  //  avoir ete VUE avant de pouvoir confirmer — et l ecran mesure cela au
+  //  CHARGEMENT de l image (`onLoaded` de <img>, l.206-207 ; l absence de
+  //  fichier debloque aussi), pas a l ouverture de l apercu. La recette
+  //  ouvre quand meme l apercu, parce que c est ce que l homme fait, mais
+  //  elle sait que le verrou ne tient pas a ce clic-la. Un refus complet
+  //  exige un motif dans « Zustand / Besonderheiten ».
+  //  Etapes : trois issues — « ✓ Alles annehmen », « ◐ Nur teilweise … »,
+  //  « ✗ Ablehnen ». Chacune passe par une boite `frage()` : le clic seul ne
+  //  rend ni erreur ni compte, on confirme DANS la boite.
+  //  RELECTURE : la carte quitte la section (la remise a recu sa reponse,
+  //  `uebergabeUnbeantwortet` devient faux) et ce qui a ete accepte alimente
+  //  « NOCH BEI MIR ». On compte les cartes qui portent l en-tete de la
+  //  mienne, avant et apres : le texte entier d une carte se reecrit tout
+  //  seul quand sa photo arrive, et une disparition mesuree dessus serait
+  //  vraie meme si rien n avait ete ecrit.
+  //
+  //  PRECONDITION HORS DE PORTEE D UN LAUF MONO-COMPTE : seule une ecriture
+  //  du profil Material (`bewegungBuchen` avec `uebergabeArt: "depot"`, la
+  //  seule qui rende `uebergabeUnbeantwortet` vrai, material/logic.js l.1213)
+  //  fabrique cette carte. La sortie que le Mitarbeiter fait pour lui-meme
+  //  (ancre mitarbeiter-material-qr) ne porte PAS ce champ et n en cree
+  //  jamais. Quand la section manque, le geste le dit exactement.
+  // ============================================================
+  "mitarbeiter-material-uebergabe": async (page, o, g) => {
+    if (!(await maSchale(page, o))) return { statut: "BLOCKED", lu: null, grund: "coquille du Mitarbeiter (nav.tabbar / .maapp) introuvable" };
+    const t = await tabOeffnen(page, 3);
+    if (!t.ok) return { statut: "BLOCKED", lu: null, grund: `onglet « Material » (index 3 de nav.tabbar) : ${t.grund}` };
+
+    /** Les cartes de remise : celles qui portent `.ma-mat-handover-info`
+     *  (une classe, jamais un libelle traduit).
+     *
+     *  `kopf` (`.ma-mat-card-top`) est l IDENTITE de la carte : nom de
+     *  l article, Baustelle et quantite encore dehors. Le texte ENTIER, lui,
+     *  se REECRIT tout seul — `UebergabeFoto` (MaterialMaBereich l.33-55)
+     *  part sur « Foto wird geladen … » puis remplace cette phrase par le
+     *  bouton de l apercu ou par la ligne « Foto nicht verfügbar … ». Une
+     *  disparition mesuree sur ce texte-la serait vraie meme quand la carte
+     *  n a pas bouge. `laedt` dit si cette mue est encore en cours. */
+    const remises = () => page.evaluate(() => {
+      const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+      return [...document.querySelectorAll("article.ma-mat-card")]
+        .filter((k) => k.querySelector(".ma-mat-handover-info"))
+        .map((k, i) => {
+          const annehmen = k.querySelector("button.ma-mat-return");
+          return {
+            i,
+            kopf: n((k.querySelector(".ma-mat-card-top") || {}).innerText || ""),
+            texte: n(k.innerText).slice(0, 320),
+            menge: n((k.querySelector(".ma-mat-qty") || {}).innerText || ""),
+            laedt: !!k.querySelector(".mat-laedt"),
+            foto: !!k.querySelector("button.mat-foto-btn"),
+            fotoFehlt: !!k.querySelector(".warnrow"),
+            annehmenOffen: !!annehmen && !annehmen.disabled,
+            annehmenMotif: annehmen ? (annehmen.getAttribute("title") || "") : null,
+          };
+        });
+    });
+
+    // ON ATTEND LE FAIT, PAS LE MONTAGE. `section.ma-mat-open` est rendue SANS
+    // CONDITION (MaterialMaBereich l.318) — elle montre meme un squelette
+    // pendant `mat.laedt` : l attendre, c est n attendre rien. La section des
+    // remises, elle, depend de `bewegungen`, qui arrive avec la reponse de
+    // `useMaterial()` ; et l ancre precedente recharge la page (?mat=). On
+    // attend donc que la liste porte une carte ET que la photo de chacune ait
+    // fini de se rendre, avant de declarer la precondition absente.
+    const liste = await bis(page, async () => {
+      const l = await remises();
+      return l.length && l.every((x) => !x.laedt) ? l : null;
+    }, { sekunden: 30 }) || (await remises());
+    if (!liste.length)
+      return {
+        statut: "BLOCKED", lu: { cartes: 0 },
+        grund: "aucune remise en attente 30 s apres l ouverture de l onglet : la section « ÜBERGABE AM EINSATZORT BESTÄTIGEN » n est pas rendue (MaterialMaBereich.jsx l.191, `uebergaben` vide). Elle n existe que pour une ecriture du profil Material portant `uebergabeArt: \"depot\"` et `empfaengerId` = cet homme (material/logic.js l.1213) ; un lauf mono-compte ne peut pas la fabriquer. Precondition a poser par le pupitre sous le profil material, puis rejouer cette ancre",
+      };
+
+    const carte = liste[0];
+    if (carte.laedt)
+      return { statut: "BLOCKED", lu: { carte, cartes: liste.length }, grund: "la photo du lieu de depose de la premiere remise ne finit pas de se charger (« Foto wird geladen … » toujours la 30 s apres) : tant qu elle n a pas rendu, `fotoGeprueft` reste faux et « ✓ Alles annehmen » reste ferme (MaterialMaBereich l.255)" };
+    if (!carte.kopf)
+      return { statut: "BLOCKED", lu: carte, grund: "la carte de remise ne rend pas son en-tete (.ma-mat-card-top) : impossible de la retrouver apres l ecriture sans se fier a un texte qui se reecrit tout seul" };
+
+    // Combien de cartes portent CET en-tete avant le geste : c est ce nombre
+    // qui doit baisser d une unite, et lui seul. Deux remises du meme article
+    // sur la meme Baustelle et de meme quantite auraient le meme en-tete — le
+    // compte les distingue la ou une egalite de texte mentirait.
+    const gleiche = (l) => l.filter((x) => x.kopf === carte.kopf).length;
+    const vorher = gleiche(liste);
+    const motif = `Empfang geprueft ${marke("UEB")}`;
+
+    // 1. la photo du lieu de depose : l homme la regarde avant de confirmer,
+    //    comme la fiche le demande. (Le verrou du bouton, lui, se leve au
+    //    CHARGEMENT de l image — `onLoaded` de <img>, MaterialMaBereich
+    //    l.206-207 — et non a l ouverture de l apercu.)
+    //    L apercu n est PAS un `.modal-bg` : `DateiVorschau` rend un
+    //    `.datei-vorschau-bg` pose en portail sur <body> (DateiVorschau.jsx
+    //    l.116 et l.151). On vise donc sa vraie croix, et on VERIFIE qu il
+    //    s est referme — un voile qu on croit ferme reste sinon au-dessus de
+    //    tout le reste du lauf.
+    let vorschau = null;
+    if (carte.foto) {
+      await page.evaluate((i) => {
+        const k = [...document.querySelectorAll("article.ma-mat-card")].filter((x) => x.querySelector(".ma-mat-handover-info"))[i];
+        const b = k && k.querySelector("button.mat-foto-btn");
+        if (b) b.click();
+      }, carte.i);
+      const offen = await bis(page, () => page.evaluate(() => !!document.querySelector(".datei-vorschau-bg")), { sekunden: 8 });
+      await page.evaluate(() => {
+        const x = document.querySelector(".datei-vorschau-bg .m-x") || document.querySelector(".modal-bg .m-x");
+        if (x) x.click();
+      });
+      const zu = await bis(page, () => page.evaluate(() => !document.querySelector(".datei-vorschau-bg")), { sekunden: 8 });
+      vorschau = { geoeffnet: !!offen, geschlossen: !!zu };
+      if (!zu)
+        return { statut: "BLOCKED", lu: { carte, vorschau }, grund: "l apercu de la photo (.datei-vorschau-bg, portail sur <body>) ne se referme pas : le laisser ouvert poserait un voile au-dessus de toutes les ancres suivantes du lot" };
+    }
+
+    // 2. le motif : Pflicht pour le refus, et de toute facon la trace de ce
+    //    que l homme a constate sur place.
+    await setzerInstallieren(page);
+    await page.evaluate((args) => {
+      const k = [...document.querySelectorAll("article.ma-mat-card")].filter((x) => x.querySelector(".ma-mat-handover-info"))[args.i];
+      const inp = k && [...k.querySelectorAll("label.lbl input.inp")][0];
+      if (inp) window.__beSetze(inp, args.motif);
+    }, { i: carte.i, motif });
+    await warten(400);
+
+    const clique = await page.evaluate((i) => {
+      const k = [...document.querySelectorAll("article.ma-mat-card")].filter((x) => x.querySelector(".ma-mat-handover-info"))[i];
+      if (!k) return "carte_absente";
+      const b = k.querySelector("button.ma-mat-return");
+      if (!b) return "bouton_absent";
+      if (b.disabled) return "bouton_desactive:" + (b.getAttribute("title") || "la photo du lieu de depose n a pas fini de se charger (fotoGeprueft encore faux)");
+      b.scrollIntoView({ block: "center" }); b.click();
+      return "ok";
+    }, carte.i);
+    if (clique !== "ok") return { statut: "BLOCKED", lu: { carte, vorschau }, grund: `« ✓ Alles annehmen » : ${clique}` };
+
+    // 3. la boite : un geste arrete sur une question ne rend rien.
+    const boite = await frageBestaetigen(page, { sekunden: 15 });
+    if (!boite.ok) return { statut: "BLOCKED", lu: { carte, vorschau, boite }, grund: boite.grund };
+
+    // 4. l effet : la remise a recu sa reponse, sa carte quitte la section —
+    //    mesure sur le COMPTE des cartes de cet en-tete, la seule chose qui ne
+    //    bouge pas toute seule pendant les 45 s d attente.
+    const partie = await bis(page, async () => {
+      const l = await remises();
+      const jetzt = gleiche(l);
+      return jetzt < vorher ? { reste: l.length, gleichVorher: vorher, gleichNachher: jetzt } : null;
+    }, { sekunden: 45 });
+    if (!partie) {
+      const l = await remises();
+      return { statut: "FAIL", lu: { carte, vorschau, boite, remises: l, gleichVorher: vorher, gleichNachher: gleiche(l) }, grund: `la carte « ${carte.kopf} » est toujours ${gleiche(l)} fois dans « ÜBERGABE AM EINSATZORT BESTÄTIGEN » 45 s apres la confirmation (${vorher} avant) : la reponse n a pas ete ecrite — le magasin a peut-etre refuse (toast d erreur du catch de uebergabeBestaetigen, MaterialMaBereich l.262)` };
+    }
+    return { statut: "PASS", lu: { angenommen: carte.kopf, menge: carte.menge, vorschau, boite: boite.boite, restRemises: partie.reste, gleichVorher: vorher, gleichNachher: partie.gleichNachher, meineKarten: ((await meineKarten(page)) || []).length } };
+  },
+
+  // ============================================================
+  //  S19 · Profil › Profilfoto ändern / entfernen
+  //
+  //  Quand : section « ☺ PROFILFOTO ». Avant : aucune condition pour le
+  //  depot ; la suppression est protegee par une confirmation irreversible
+  //  (`frage({gefahr:true})`).
+  //  Etapes : « Foto ändern » → compression locale → sSet("foto:"+me.id) ;
+  //  « 🗑 Foto entfernen » → boite → suppression.
+  //  RELECTURE : l Avatar de la section rend une `<img class="av-img">` quand
+  //  la photo existe, et un `<div class="av">` d initiales quand elle manque
+  //  (App.jsx l.528-529). C est cette bascule-la qu on relit, deux fois.
+  //
+  //  CE QUE CETTE RECETTE DEFAIT, ET CE QU ELLE NE TOUCHE PAS. Le retrait
+  //  n est PAS reversible pour un lanceur : `sSet("foto:"+me.id,null)` efface
+  //  la data-URL (App.jsx l.14974) et la recette ne l a jamais lue — elle ne
+  //  releve que la PRESENCE d une `img.av-img`, jamais son contenu. Elle ne
+  //  peut donc rien remettre. Le geste ne se joue ENTIER que sur un homme
+  //  SANS portrait : la recette depose le sien, puis retire exactement celui
+  //  qu elle vient de poser. Si l homme porte deja un portrait — un portrait
+  //  du monde VT2609 — les deux moities sont refusees et l ancre rend
+  //  BLOCKED (ordre du 13.09 : ne pas effacer les donnees de test). Ni
+  //  retrait, ni depot : un depot ECRASERAIT le portrait (sSet sans
+  //  avertissement), ce qui est la meme destruction avec un pas de plus.
+  //  Le seul residu possible est le PNG 1×1 de la recette, sur un homme qui
+  //  n avait pas de portrait, si le retrait echoue apres un depot reussi :
+  //  la moitie ② n est alors pas jouee, le FAIL le dit, et ce residu est une
+  //  donnee de la recette — jamais une donnee du monde.
+  //
+  //  ET ON NE CONCLUT « PAS DE PHOTO » QU APRES AVOIR ATTENDU LE FAIT :
+  //  `FOTO` (App.jsx l.509) est un cache de MODULE, vide apres chaque
+  //  chargement de page ; l Avatar part donc toujours sur les initiales et
+  //  ne bascule qu au retour de `sGet("foto:"+id)` (l.511-515). Une lecture
+  //  qui se contente de trouver la section rend « pas de photo » pour un
+  //  homme qui en a une.
+  // ============================================================
+  "mitarbeiter-foto": async (page, o, g) => {
+    if (!(await maSchale(page, o))) return { statut: "BLOCKED", lu: null, grund: "coquille du Mitarbeiter (nav.tabbar / .maapp) introuvable" };
+    const t = await tabOeffnen(page, 5);
+    if (!t.ok) return { statut: "BLOCKED", lu: null, grund: `onglet « Profil » (index 5 de nav.tabbar) : ${t.grund}` };
+
+    const lire = () => page.evaluate(() => {
+      const s = document.querySelector(".prof-photo");
+      if (!s) return null;
+      return {
+        bild: !!s.querySelector("img.av-img"),
+        initialen: !!s.querySelector("div.av"),
+        aendernDa: !!s.querySelector("label.filebtn input[type=file]"),
+        entfernenDa: !!s.querySelector("button.btn-ghost"),
+      };
+    });
+    // La FENETRE porte sur le FAIT cherche — « cet homme a-t-il un portrait »
+    // — et non sur la presence de la section : elle n est consommee que
+    // lorsque la reponse est « non ».
+    const vorhanden = await bis(page, async () => {
+      const e = await lire();
+      return e && (e.bild || e.entfernenDa) ? e : null;
+    }, { sekunden: 15 });
+    const avant = vorhanden || (await lire());
+    if (!avant) return { statut: "BLOCKED", lu: null, grund: "la section « ☺ PROFILFOTO » (.prof-photo) ne se rend pas sur l onglet Profil" };
+    if (!avant.aendernDa) return { statut: "BLOCKED", lu: avant, grund: "le champ de « Foto ändern » (label.filebtn > input[type=file]) est absent de la section PROFILFOTO" };
+
+    // Rien n est ecrit tant que deux lectures espacees n ont pas dit la meme
+    // chose : le prix d une erreur est ici la perte d une donnee du monde.
+    let zweiteLesung = null;
+    if (!vorhanden) { await warten(2500); zweiteLesung = await lire(); }
+    const hatFoto = !!(vorhanden || (zweiteLesung && (zweiteLesung.bild || zweiteLesung.entfernenDa)));
+
+    if (hatFoto) {
+      return {
+        statut: "BLOCKED",
+        lu: { avant, bestaetigung: zweiteLesung },
+        grund: "l homme qui joue porte DEJA un Profilfoto, et ce portrait n a pas ete depose par cette recette. Le retirer l effacerait definitivement (App.jsx l.14974 : `await sSet(\"foto:\"+me.id,null); delete FOTO[me.id]`) et la recette ne l a jamais lu — elle ne releve que la presence d une « img.av-img », jamais la data-URL — donc elle ne pourrait pas le remettre ; le deposer par-dessus l ecraserait de la meme facon. Ordre du 13.09 : ne pas effacer les donnees de test. Pour jouer les deux moities du geste, rejouer l ancre sous un homme SANS Profilfoto (--spieler)",
+      };
+    }
+
+    const etapes = { avant, bestaetigung: zweiteLesung };
+
+    // ① DEPOSER. Le champ est cache derriere son label : on le remplit
+    //    directement, comme le ferait le selecteur de fichiers du systeme.
+    const champ = await page.$(".prof-photo label.filebtn input[type=file]");
+    if (!champ) return { statut: "BLOCKED", lu: avant, grund: "champ fichier du Profilfoto introuvable" };
+    await champ.uploadFile(pngDatei("be-profilfoto"));
+    const pose = await bis(page, async () => {
+      const e = await lire();
+      return e && e.bild ? e : null;
+    }, { sekunden: 40 });
+    if (!pose) return { statut: "FAIL", lu: { ...etapes, apres: await lire() }, grund: "40 s apres le depot, l Avatar de la section PROFILFOTO ne rend toujours pas d « img.av-img » : la photo n a pas ete enregistree" };
+    etapes.nachAendern = pose;
+    if (!pose.entfernenDa) return { statut: "FAIL", lu: etapes, grund: "la photo est posee et relue, mais le bouton « 🗑 Foto entfernen » ne parait pas (il est conditionne a FOTO[me.id], App.jsx l.14970)" };
+
+    // ② RETIRER — et ce qui part est EXACTEMENT ce que ① vient de poser : le
+    //    bloc n est atteint que par le chemin du depot. C est la troisieme
+    //    porte du meme geste, et elle passe par la boite.
+    const clique = await page.evaluate(() => {
+      const b = document.querySelector(".prof-photo button.btn-ghost");
+      if (!b) return "bouton_absent";
+      if (b.disabled) return "bouton_desactive:" + (b.getAttribute("title") || "");
+      b.scrollIntoView({ block: "center" }); b.click();
+      return "ok";
+    });
+    if (clique !== "ok") return { statut: "FAIL", lu: etapes, grund: `« 🗑 Foto entfernen » : ${clique}` };
+
+    const boite = await frageBestaetigen(page, { sekunden: 15 });
+    if (!boite.ok) return { statut: "BLOCKED", lu: { ...etapes, boite }, grund: boite.grund };
+
+    const apres = await bis(page, async () => {
+      const e = await lire();
+      return e && !e.bild && e.initialen ? e : null;
+    }, { sekunden: 40 });
+    if (!apres) return { statut: "FAIL", lu: { ...etapes, boite, apres: await lire() }, grund: "40 s apres la confirmation, l Avatar rend toujours une photo : le retrait n a pas ete ecrit" };
+    return { statut: "PASS", lu: { ...etapes, boite: boite.boite, nachEntfernen: apres } };
+  },
+
+  // ============================================================
+  //  S19 · Profil › Lohnabrechnungen herunterladen
+  //
+  //  Quand : section « ≡ MEINE LOHNABRECHNUNGEN ». Avant : lecture pure,
+  //  aucune ecriture. Etapes : « Herunterladen » → down(l) → getFile puis
+  //  downloadDataUrl. Bords : aucun bulletin depose → la phrase
+  //  « Noch keine Lohnabrechnungen abgelegt — die Disposition stellt sie hier
+  //  bereit. »
+  //
+  //  COMMENT ON PROUVE UN TELECHARGEMENT. `downloadDataUrl` (lib/files.js
+  //  l.122) fabrique un <a download>, le clique et le retire : il ne laisse
+  //  AUCUNE trace dans le DOM une fois fini. On pose donc, AVANT le geste, un
+  //  ecouteur en phase de CAPTURE sur le document — il observe sans rien
+  //  changer — et on relit le nom de fichier qu il a vu passer. Un toast
+  //  « Datei nicht gefunden » est l autre issue possible : elle contredit, et
+  //  c est un FAIL.
+  // ============================================================
+  "mitarbeiter-lohnabrechnung": async (page, o, g) => {
+    if (!(await maSchale(page, o))) return { statut: "BLOCKED", lu: null, grund: "coquille du Mitarbeiter (nav.tabbar / .maapp) introuvable" };
+    const t = await tabOeffnen(page, 5);
+    if (!t.ok) return { statut: "BLOCKED", lu: null, grund: `onglet « Profil » (index 5 de nav.tabbar) : ${t.grund}` };
+
+    /** La section se reconnait a son SIGNE de section (« ≡ »), qui n est pas
+     *  un mot et n est donc jamais traduit ; il est unique sur cet ecran. */
+    const lire = () => page.evaluate(() => {
+      const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+      const sec = [...document.querySelectorAll("section.sec")].find((s) => {
+        const ic = s.querySelector(".sec-n");
+        return ic && n(ic.innerText) === "≡";
+      });
+      if (!sec) return null;
+      return {
+        kopf: n((sec.querySelector(".sec-t") || {}).innerText || ""),
+        leer: n((sec.querySelector(".empty") || {}).innerText || ""),
+        zeilen: [...sec.querySelectorAll(".drow")].map((d) => ({
+          texte: n(d.innerText).slice(0, 160),
+          knopf: !!d.querySelector("button.linkbtn"),
+        })),
+      };
+    });
+
+    const sec = await bis(page, lire, { sekunden: 25 });
+    if (!sec) return { statut: "BLOCKED", lu: null, grund: "la section « ≡ MEINE LOHNABRECHNUNGEN » ne se rend pas sur l onglet Profil" };
+    if (!sec.zeilen.length)
+      return { statut: "BLOCKED", lu: sec, grund: `aucun bulletin depose : la section dit « ${sec.leer} ». Le geste « Herunterladen » n existe pas tant que la Lohnbuchhaltung n a pas depose de Lohnabrechnung pour cet homme (precondition a poser sous le profil lohn, puis rejouer cette ancre)` };
+
+    const cible = sec.zeilen.find((z) => z.knopf);
+    if (!cible) return { statut: "BLOCKED", lu: sec, grund: "les lignes de bulletins sont la mais aucune ne porte de bouton « Herunterladen » (button.linkbtn)" };
+
+    // L observateur : capture, passif, et il ne touche a rien.
+    await page.evaluate(() => {
+      window.__beDownloads = [];
+      if (!window.__beDlHook) {
+        window.__beDlHook = true;
+        document.addEventListener("click", (e) => {
+          const a = e.target && e.target.closest ? e.target.closest("a[download]") : null;
+          if (a) window.__beDownloads.push({ name: a.getAttribute("download") || "", laenge: String(a.getAttribute("href") || "").length });
+        }, true);
+      }
+    });
+
+    const clique = await page.evaluate((sig) => {
+      const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+      const sec = [...document.querySelectorAll("section.sec")].find((s) => {
+        const ic = s.querySelector(".sec-n");
+        return ic && n(ic.innerText) === "≡";
+      });
+      if (!sec) return "section_absente";
+      const d = [...sec.querySelectorAll(".drow")].find((x) => n(x.innerText).startsWith(sig));
+      if (!d) return "ligne_absente";
+      const b = d.querySelector("button.linkbtn");
+      if (!b || b.disabled) return "bouton_ferme";
+      b.scrollIntoView({ block: "center" }); b.click();
+      return "ok";
+    }, cible.texte.slice(0, 60));
+    if (clique !== "ok") return { statut: "BLOCKED", lu: cible, grund: `« Herunterladen » : ${clique}` };
+
+    const vu = await bis(page, () => page.evaluate(() => {
+      const d = (window.__beDownloads || [])[0];
+      return d ? d : null;
+    }), { sekunden: 30 });
+    if (!vu) {
+      const toast = await page.evaluate(() => {
+        const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+        const el = document.querySelector(".toast, .toasts, [role=status]");
+        return el ? n(el.innerText).slice(0, 160) : "";
+      });
+      return { statut: "FAIL", lu: { zeile: cible.texte, toast }, grund: `aucun telechargement 30 s apres « Herunterladen » (aucun <a download> clique)${toast ? ` ; l ecran ecrit : « ${toast} »` : " ; le fichier est peut-etre introuvable (down() rend « Datei nicht gefunden »)"}` };
+    }
+    return { statut: "PASS", lu: { zeile: cible.texte, datei: vu.name, datenlaenge: vu.laenge, zeilen: sec.zeilen.length } };
+  },
+};

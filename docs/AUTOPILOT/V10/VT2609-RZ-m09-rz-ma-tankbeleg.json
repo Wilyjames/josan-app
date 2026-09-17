@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-11T11:42:53.613Z",
+  "joue_le": "2026-09-12T15:09:04.215Z",
   "rapport": "VT2609-RZ-m09-rz-ma-tankbeleg.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m09 --filtre rz-ma-tankbeleg",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -21,6 +21,11 @@
         }
       ],
       "mesures": {
+        "build_beim_start": {
+          "serviert": "BrHHtdne",
+          "seite": "BrHHtdne",
+          "nachgeladen": 0
+        },
         "geste:2026-09-26|mitarbeiter|14:carte": {
           "idx": 0,
           "total": 3,
@@ -38,10 +43,14 @@
             "identifiant_ecran": "Mitarbeiter=M09 Mehmet Yıldız · Baustelle=VT2609-B02 Mannheim"
           },
           "grund": ""
+        },
+        "schreibungen_vor_schliessen": {
+          "sekunden": 2,
+          "noch_in_flug": 0
         }
       },
       "console_erreurs": [],
-      "ladungen": 1
+      "ladungen": 2
     }
   ],
   "verdict": "VERT",
@@ -53,7 +62,7 @@
     "lebt": true,
     "grund": "la coquille du Mitarbeiter est rendue (.maapp / nav.tabbar) : l'app ne se rend pas sans session",
     "zustand": "angemeldet_ma",
-    "sekunden": 4,
+    "sekunden": 1,
     "gesehen": {
       "seitenleiste": false,
       "maApp": true,
@@ -74,7 +83,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-11T11:47:08.000Z",
+    "echeance": "2026-09-12T15:43:26.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"
@@ -93,12 +102,12 @@
   },
   "takt_couloir_a_min": 180,
   "ladungen": {
-    "app": 2,
+    "app": 3,
     "garde": 1,
     "fremd": 0,
     "sondes_die_luden": 1,
-    "je_sonde": 1,
-    "hochrechnung_je_tag": 16,
+    "je_sonde": 2,
+    "hochrechnung_je_tag": 24,
     "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
     "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
   }

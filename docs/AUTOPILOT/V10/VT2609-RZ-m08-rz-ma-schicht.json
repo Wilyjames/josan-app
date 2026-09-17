@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-11T18:45:54.836Z",
+  "joue_le": "2026-09-12T22:18:43.554Z",
   "rapport": "VT2609-RZ-m08-rz-ma-schicht.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m08 --filtre rz-ma-schicht",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -38,9 +38,15 @@
       ],
       "mesures": {
         "build_beim_start": {
-          "serviert": "C8sNuizA",
-          "seite": "C8sNuizA",
+          "serviert": "qOUetKp4",
+          "seite": "qOUetKp4",
           "nachgeladen": 0
+        },
+        "sprache": {
+          "gesetzt": false,
+          "vorher": "de",
+          "nachher": "de",
+          "grund": "déjà dans cette langue"
         },
         "ecran_mitarbeiter": {
           "ok": true
@@ -54,6 +60,8 @@
           "lu": {
             "avant": {
               "gefunden": true,
+              "jour_quelle": "quantieme",
+              "jours_a_l_ecran": 6,
               "baustelle_lu": "VT2609-B03 Karlsruhe",
               "horaire_lu": "13:00-19:00",
               "bst_pill": "✓ confirmé",
@@ -77,6 +85,8 @@
             },
             "apres_bestaetigung": {
               "gefunden": true,
+              "jour_quelle": "quantieme",
+              "jours_a_l_ecran": 6,
               "baustelle_lu": "VT2609-B03 Karlsruhe",
               "horaire_lu": "13:00-19:00",
               "bst_pill": "✓ confirmé",
@@ -100,6 +110,8 @@
             },
             "apres_checkin": {
               "gefunden": true,
+              "jour_quelle": "quantieme",
+              "jours_a_l_ecran": 6,
               "baustelle_lu": "VT2609-B03 Karlsruhe",
               "horaire_lu": "13:00-19:00",
               "bst_pill": "✓ confirmé",
@@ -123,6 +135,8 @@
             },
             "apres_feierabend": {
               "gefunden": true,
+              "jour_quelle": "quantieme",
+              "jours_a_l_ecran": 6,
               "baustelle_lu": "VT2609-B03 Karlsruhe",
               "horaire_lu": "13:00-19:00",
               "bst_pill": "✓ confirmé",
@@ -179,7 +193,7 @@
     "lebt": true,
     "grund": "la coquille du Mitarbeiter est rendue (.maapp / nav.tabbar) : l'app ne se rend pas sans session",
     "zustand": "angemeldet_ma",
-    "sekunden": 0.2,
+    "sekunden": 1,
     "gesehen": {
       "seitenleiste": false,
       "maApp": true,
@@ -200,7 +214,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-11T19:45:56.000Z",
+    "echeance": "2026-09-12T23:18:45.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"

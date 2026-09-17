@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-11T19:05:43.142Z",
+  "joue_le": "2026-09-12T20:16:43.284Z",
   "rapport": "VT2609-RZ-m07-rz-ma-chat-team.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m07 --filtre rz-ma-chat-team",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -9,7 +9,7 @@
     {
       "nom": "rz-ma-chat-team",
       "origine": "VT2609 · famille chat-team, pas 1 (Drehbuch, profil mNN) — l'homme écrit au chat de groupe et en privé, joint une pièce, édite et supprime sous 30 min, se voit refuser au-delà",
-      "verdict": "VERT",
+      "verdict": "ROUGE",
       "assertions": [
         {
           "ok": true,
@@ -32,7 +32,7 @@
           "phrase": "2026-10-03|mitarbeiter|18 · la pièce jointe se relit sur la bulle (« [VT2609 2026-10-03|mitarbeiter|18] Photo pour ce chantier. »)"
         },
         {
-          "ok": true,
+          "ok": false,
           "phrase": "2026-10-03|mitarbeiter|18 · la bulle fraîche offre ✎ et 🗑 (moins de 30 minutes)"
         },
         {
@@ -58,9 +58,15 @@
       ],
       "mesures": {
         "build_beim_start": {
-          "serviert": "C8sNuizA",
-          "seite": "C8sNuizA",
+          "serviert": "CWr087Vg",
+          "seite": "CWr087Vg",
           "nachgeladen": 0
+        },
+        "sprache": {
+          "gesetzt": false,
+          "vorher": "de",
+          "nachher": "de",
+          "grund": "déjà dans cette langue"
         },
         "chat_team_depart": {
           "ok": true
@@ -75,29 +81,23 @@
           "VT2609-B07 Kaiserslautern ZARCHIWIZOWANE 28.09. · 06:00-18:05 MO · 06:00-18:05 Tylko Ty na tej budowie.",
           "VT2609-B06 Nürnberg ZARCHIWIZOWANE 27.09. · 06:00-18:00 SO · 06:00-18:00 MS M14 MB M15",
           "VT2609-B06 Nürnberg ZARCHIWIZOWANE 1 26.09. · 06:00-17:45 SA · 06:00-17:45 MS M14",
-          "VT2609-B06 Nürnberg ZARCHIWIZOWANE 2 25.09. · 13:00-19:00 FR · 13:00-19:00 MS M14 MB M15",
-          "VT2609-B06 Nürnberg ZARCHIWIZOWANE 1 24.09. · 06:00-18:00 DO · 06:00-18:00 MS M14"
+          "VT2609-B06 Nürnberg ZARCHIWIZOWANE 1 25.09. · 13:00-19:00 FR · 13:00-19:00 MS M14 MB M15",
+          "VT2609-B06 Nürnberg ZARCHIWIZOWANE 24.09. · 06:00-18:00 DO · 06:00-18:00 MS M14"
         ],
         "geste:2026-10-03|mitarbeiter|18:titre_groupe": "VT2609-B06 Nürnberg",
         "geste:2026-10-03|mitarbeiter|18:pastilles_equipe": [
           "MS M14 ✉",
           "MB M15 ✉"
         ],
+        "geste:2026-10-03|mitarbeiter|18:groupe_deja_poste": true,
         "geste:2026-10-03|mitarbeiter|18:titre_prive": {
           "clic_pille": true,
           "titrePrive": "M14 Stefan Huber",
           "attendu": "M14 Stefan Huber",
           "ouvreDirect": true
         },
-        "geste:2026-10-03|mitarbeiter|18:avant_edition": {
-          "mine": true,
-          "texte": "[VT2609 2026-10-03|mitarbeiter|18] Test correction : rendez-vous a 6h30",
-          "editer": true,
-          "supprimer": true,
-          "bearbeite": false,
-          "geloescht": false,
-          "aPieceJointe": false
-        },
+        "geste:2026-10-03|mitarbeiter|18:prive_deja_poste": true,
+        "geste:2026-10-03|mitarbeiter|18:avant_edition": null,
         "geste:2026-10-03|mitarbeiter|18:avant_30min": {
           "mine": true,
           "texte": "[VT2609 2026-10-03|mitarbeiter|18] Message chrono pour la regle des 30 minutes.",
@@ -165,15 +165,7 @@
               }
             },
             "edition": {
-              "avantBoutons": {
-                "mine": true,
-                "texte": "[VT2609 2026-10-03|mitarbeiter|18] Test correction : rendez-vous a 6h30",
-                "editer": true,
-                "supprimer": true,
-                "bearbeite": false,
-                "geloescht": false,
-                "aPieceJointe": false
-              },
+              "avantBoutons": null,
               "apresEdit": {
                 "mine": true,
                 "texte": "[VT2609 2026-10-03|mitarbeiter|18] Correction : rendez-vous a 6h00 (pas 6h30)",
@@ -224,13 +216,13 @@
           "warum": "n°342 (CLOSED) : le canal temps réel `app_state_rt` — souscrit une seule fois pour TOUTE l'app, par src/supabase.js — journalise son refus au niveau error PAR DÉCISION, pour qu'un canal mort cesse de ressembler à un canal vivant. Le filet des 15 s a été mesuré à l'écran en production (RETEST P2, 26.08) : les données passent, rien n'est perdu. La ligne n'accuse donc jamais le code de la sonde qu'elle traverse ; elle reste comptée au rapport, et un canal qui refuse sans arrêt franchit ce plafond et rougit."
         },
         {
-          "zeile": "[realtime] chat:d_b_28-09-04-10-26_b41_m07-kamil-nowak__m14-stefan-huber : Kanal abgewiesen (CHANNEL_ERROR) — Echtzeit tot, Daten laufen nur noch über das 15-s-Netz Unauthorized: You do not have permi @ https://josan-app-staging.josan-cockpit.workers.dev/assets/kanalstatus-BKidPGae.js",
+          "zeile": "[realtime] chat:d_b_28-09-04-10-26_b41_m07-kamil-nowak__m14-stefan-huber : Kanal abgewiesen (TIMED_OUT) — Echtzeit tot, Daten laufen nur noch über das 15-s-Netz  @ https://josan-app-staging.josan-cockpit.workers.dev/assets/kanalstatus-BKidPGae.js",
           "warum": "n°342 (CLOSED) : le canal temps réel `app_state_rt` — souscrit une seule fois pour TOUTE l'app, par src/supabase.js — journalise son refus au niveau error PAR DÉCISION, pour qu'un canal mort cesse de ressembler à un canal vivant. Le filet des 15 s a été mesuré à l'écran en production (RETEST P2, 26.08) : les données passent, rien n'est perdu. La ligne n'accuse donc jamais le code de la sonde qu'elle traverse ; elle reste comptée au rapport, et un canal qui refuse sans arrêt franchit ce plafond et rougit."
         }
       ]
     }
   ],
-  "verdict": "VERT",
+  "verdict": "ROUGE",
   "kamera": null,
   "sitzung": "VIVANTE",
   "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m07",
@@ -260,7 +252,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-11T19:16:59.000Z",
+    "echeance": "2026-09-12T21:09:31.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"

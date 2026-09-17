@@ -92,6 +92,7 @@ import { nimmWennFrei, gib } from "../moteur/schleuse.mjs";
 // donne sont le MEME fait vu de deux cotes ; ils se disent une fois, dans
 // logik.mjs, et la ronde derive le sien du nombre de sondes de proben/.
 import { RONDE_A_TAKT_MIN, SCHIRM_ECLUSE_WARTEN_MIN } from "../moteur/logik.mjs";
+import { kampagneKarteLesen, kampagneCoffreVorhanden, kampagneAnmeldungErlaubt, anmeldenVt2609ImFenster } from "../oeil/vt2609-anmeldung.mjs";
 import { chromePfad, ZAEHLER_QUELLE, serveurLocal, sitzungAmSchirm, sitzungBefund, speicherSchluessel, konsoleSortieren, RAHMEN_KONSOLE_ERWARTET, couloirKarteLesen, anmeldungImFensterErlaubt, klickText, SITZUNG_SCHIRM_SEKUNDEN } from "../gemeinsam.mjs";
 // K-1715 §2 : le geste de connexion et la question « le coffre est-il
 // pose ? » vivent dans le module du coffre, jamais ici (le secret ne
@@ -208,11 +209,35 @@ const uhrQuelle = (offsetMs) => `(() => {
   const RealDate = Date; let offset = ${Math.round(offsetMs)};
   try { const z = sessionStorage.getItem("__josanUhrZiel"); if (z) offset = new RealDate(z).getTime() - RealDate.now(); } catch (e) {}
   const NL = String.fromCharCode(10);
+  // 17.09.2026 — LE GARDE CHERCHAIT UN MORCEAU QUI N EXISTE PLUS.
+  // Il rendait l heure reelle quand l appel venait de « /assets/supabase-* ».
+  // Le decoupage du 13.09 a fondu la bibliotheque d authentification DANS LE
+  // MORCEAU D ENTREE : plus aucun fichier ne porte ce nom, le garde ne s est
+  // plus declenche une seule fois, et toute session ouverte sous l horloge de
+  // test est morte en boucle de rafraichissement (429 dans la console, comme
+  // le 10.09 au soir). Un garde qui vise un NOM DE FICHIER meurt au prochain
+  // decoupage, sans un mot. On demande donc son nom A LA PAGE : le premier
+  // script de type module est le morceau d entree, quel que soit son hachage.
+  let __josanEintritt = null;
+  const __josanEintrittUrl = () => {
+    if (__josanEintritt) return __josanEintritt;
+    try {
+      const b = document.querySelector('script[type="module"][src]');
+      const u = b && b.src ? String(b.src) : "";
+      const i = u.indexOf("/assets/");
+      if (i >= 0) __josanEintritt = u.slice(i);
+    } catch (e) { /* la page n a pas encore de tete */ }
+    return __josanEintritt;
+  };
   const __josanUhrFremd = () => {
     const lim = Error.stackTraceLimit; Error.stackTraceLimit = 8;
     const s = String(new Error().stack || ""); Error.stackTraceLimit = lim;
     const lignes = s.split(NL).slice(1).filter((l) => l.indexOf("__josanUhr") < 0);
-    return lignes.length > 0 && lignes[0].indexOf("/assets/supabase-") >= 0;
+    if (!lignes.length) return false;
+    const premiere = lignes[0];
+    if (premiere.indexOf("/assets/supabase-") >= 0) return true;
+    const e = __josanEintrittUrl();
+    return !!e && premiere.indexOf(e) >= 0;
   };
   const __josanUhrNow = () => RealDate.now() + (__josanUhrFremd() ? 0 : offset);
   function __josanUhrDate(...a) {
@@ -655,6 +680,9 @@ try {
     // rapport les porte meme quand la page de garde a jete.
     let karte = { karte: null, befund: "carte de couloir non lue (la page n'a pas repondu)" };
     let anmeldung = { ja: false, versucht: false, grund: "la page de garde n'a pas pu etre lue : rien n'a ete tente" };
+    // La carte du compte de campagne et son coffre, lus plus bas. Declares ici
+    // pour que le rapport les porte meme si la page de garde reste illisible.
+    let kampagne = { karte: { karte: null, befund: "carte de campagne non lue" }, coffre: { da: false }, erlaubt: { ja: false, code: "nicht_gelesen", grund: "la page de garde n'a pas pu etre lue" } };
     const sonde = await navigateur.newPage();
     await uhrInstallieren(sonde);
     await kameraInstallieren(sonde);
@@ -771,6 +799,12 @@ try {
       // ============================================================
       karte = couloirKarteLesen(PROFIL);
       const coffre = coffreVorhanden();
+      // La carte de campagne se lit TOUJOURS : elle ne coute qu un fichier en
+      // clair, et elle doit figurer au rapport meme quand elle ne sert pas.
+      const kampagneKarte = kampagneKarteLesen(PROFIL);
+      const kampagneCoffre = kampagneCoffreVorhanden();
+      kampagne = { karte: kampagneKarte, coffre: kampagneCoffre,
+        erlaubt: kampagneAnmeldungErlaubt({ profil: PROFIL, zustand: schirm.zustand, karte: kampagneKarte.karte, coffre: kampagneCoffre.da, coffrePfad: kampagneCoffre.datei }) };
       anmeldung = anmeldungImFensterErlaubt({
         profil: PROFIL, zustand: schirm.zustand, karte: karte.karte,
         coffre: coffre.da, coffrePfad: coffre.datei,
@@ -797,6 +831,75 @@ try {
             sprungGrund: "SANS MESURE : le couloir part sans session (K-1715 §1) et la connexion dans la fenetre "
               + `par le coffre n'a PAS abouti — ${geste.grund}. Aucun vert ne se rend sur ce lauf.`,
           };
+        }
+      } else if (kampagne.erlaubt.ja) {
+        // ============================================================
+        //  14.09.2026 — LE COMPTE DE CAMPAGNE SE CONNECTE ICI AUSSI.
+        //
+        //  Les vingt-neuf profils de la campagne VT2609 ne sont ni le
+        //  maitre ni des couloirs : ils ne portent pas de carte de
+        //  couloir, donc `anmeldungImFensterErlaubt` les refuse avec
+        //  « kein_couloir » — et jusqu ici le lauf s arretait la.
+        //
+        //  MESURE DU 14.09 : `vt2609-profile.mjs` ouvre le profil
+        //  `unterkunft` et voit l application ; six secondes plus tard le
+        //  lanceur ouvre le MEME dossier et voit le formulaire. Les deux
+        //  disent vrai : le refresh token de Supabase TOURNE a chaque
+        //  chargement, le premier navigateur le consomme, le second
+        //  arrive avec un jeton depense. C est K-1715 §1 sous un autre
+        //  jour, et la reparation est celle de K-1715 §2 : la session
+        //  nait DANS la fenetre qui mesure, jamais dans une autre.
+        //
+        //  Le droit est tranche par une fonction pure
+        //  (oeil/vt2609-anmeldung.mjs) : il faut une carte de campagne
+        //  qui nomme le compte, le coffre des comptes sur ce poste, et
+        //  un formulaire a l ecran. Un echec ne devient pas un vert : il
+        //  devient SANS MESURE avec son motif.
+        // ============================================================
+        console.log(`  profil : connexion DANS LA FENETRE (campagne) — ${kampagne.erlaubt.grund}`);
+        // ============================================================
+        //  17.09.2026 — UNE SESSION NE PEUT PAS NAITRE SOUS UNE HORLOGE
+        //  QUI MENT, ET C EST LA TROISIEME FOIS QUE CE PIEGE SE PAIE.
+        //
+        //  L horloge de test place la page au jour du geste, vingt jours
+        //  dans le futur ; un garde rend l heure REELLE quand l appel vient
+        //  du morceau `assets/supabase-*` (commentaire du 11.09, apres les
+        //  33 rafraichissements en 8 s et le 429 du 10.09 au soir). Ce
+        //  garde protege un jeton DEJA POSE. Il ne protege pas une session
+        //  qui NAIT : le jeton est emis a l heure reelle et relu a l heure
+        //  feinte, donc perime de vingt jours a la seconde ou il naquit.
+        //  L ecran repart alors sur le formulaire, sans message d erreur.
+        //
+        //  MESURE : la meme soumission reussit en 6 a 8 s sans horloge
+        //  (sonde posee sur chefin puis teamleiter le 14.09) et tient 72 s
+        //  sans un mot avec l horloge. La campagne ne l a jamais rencontre
+        //  parce que ses profils portaient toujours une session ouverte
+        //  d avance ; le jour ou il a fallu en ouvrir une, deux fenetres
+        //  ont perdu leur lauf dessus.
+        //
+        //  On remet donc l heure VRAIE le temps de la connexion, et on
+        //  repose la cible aussitot apres. `setzen` ecrit sa cible dans le
+        //  sessionStorage : elle survit aux rechargements qui suivent.
+        // ============================================================
+        const uhrZiel = UHR || null;
+        if (uhrZiel) {
+          const echt = await sonde.evaluate(() => (window.__josanUhr ? window.__josanUhr.echt() : Date.now()));
+          await sonde.evaluate((iso) => window.__josanUhr && window.__josanUhr.setzen(iso), new Date(echt).toISOString());
+          console.log("  horloge : remise a l'heure REELLE le temps de la connexion (une session ne nait pas sous une horloge qui ment)");
+        }
+        const geste = await anmeldenVt2609ImFenster(sonde, { karte: kampagne.karte.karte, sekunden: 20, aufProfilwahl: durchDieProfilwahl });
+        if (uhrZiel) {
+          await sonde.evaluate((iso) => window.__josanUhr && window.__josanUhr.setzen(iso), uhrZiel);
+          const pose = await sonde.evaluate(() => (window.__josanUhr ? window.__josanUhr.ziel() : null));
+          console.log(`  horloge : reposee au ${pose || uhrZiel}`);
+        }
+        anmeldung = { ...anmeldung, kampagne: true, versucht: true, geste: geste.geste, ergebnis: { lebt: geste.lebt, zustand: geste.zustand, grund: geste.grund, sekunden: geste.sekunden } };
+        if (geste.lebt) {
+          schirm = await sitzungAmSchirm(sonde, { jetonLebt: true, jetonMotif: "session nee dans la fenetre pour un compte de campagne (14.09)", aufProfilwahl: durchDieProfilwahl });
+          console.log(`  profil : apres connexion, l'ecran dit « ${schirm.zustand} » — ${schirm.grund || ""}`);
+        } else {
+          schirm = { ...schirm, lebt: false, ohneMessung: true,
+            sprungGrund: `SANS MESURE : le profil de campagne part sans session et la connexion dans la fenetre n'a PAS abouti — ${geste.grund}. Aucun vert ne se rend sur ce lauf.` };
         }
       } else if (anmeldung.code === "kein_coffre") {
         // 03.09 (soir) — K-1715 §2 · LE CAS QUE §1 VIENT DE CREER, ET QUI

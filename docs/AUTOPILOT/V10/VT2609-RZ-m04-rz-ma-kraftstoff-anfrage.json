@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-11T11:21:09.498Z",
+  "joue_le": "2026-09-12T17:37:45.945Z",
   "rapport": "VT2609-RZ-m04-rz-ma-kraftstoff-anfrage.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m04 --filtre rz-ma-kraftstoff-anfrage",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -21,6 +21,11 @@
         }
       ],
       "mesures": {
+        "build_beim_start": {
+          "serviert": "CWr087Vg",
+          "seite": "CWr087Vg",
+          "nachgeladen": 0
+        },
         "geste:2026-09-29|einsatzleiter|11:etape1_liste": {
           "kfs_schicht_da": true
         },
@@ -43,7 +48,7 @@
           "choisi": "AB-VT 2608 · Pritsche Aschaffenburg 8 l/100 km ✓"
         },
         "geste:2026-09-29|einsatzleiter|11:fahrzeug_repli": "AB-VT 2608 · Pritsche Aschaffenburg 8 l/100 km",
-        "geste:2026-09-29|einsatzleiter|11:recap": "Online again 1 Change awaits — nothing is lost, they are sent automatically. 1 waits for your OK (the session had expired when you entered them) Review & send M04 Oliver Grant Josan-Bahnbetrieb 🇩🇪 DE 🇫🇷 FR 🇬🇧 EN 🇹🇷 TR 🇵🇱 PL 🇷🇴 RO 🔎 🌙 12 MO Plan Hours Chat Equipment 2 Requests Profile ‹ Back to requests ⛽ My requests + New request ✓ SHIFT ✓ START ✓ DETOURS ✓ VEHICLE 5 SEND Check everything & send 🛠 SHIFT VT2609-B07 Kaiserslautern · Tuesday 29/09/26 · 06:00-17:55 ● Bahnhofstraße 1, 60329 Frankfurt ◉ Bahnhofstraße 1, 67655 Kaiserslautern ↩ … and back 🚗 VEHICLE Car · AB-VT 2608 · 8",
+        "geste:2026-09-29|einsatzleiter|11:recap": "M04 Oliver Grant Josan-Bahnbetrieb 🇩🇪 DE 🇫🇷 FR 🇬🇧 EN 🇹🇷 TR 🇵🇱 PL 🇷🇴 RO 🔎 🌙 20 MO Plan Hours Chat Equipment 2 Requests Profile ‹ Back to requests ⛽ My requests + New request ✓ SHIFT ✓ START ✓ DETOURS ✓ VEHICLE 5 SEND Check everything & send 🛠 SHIFT VT2609-B07 Kaiserslautern · Tuesday 29/09/26 · 06:00-17:55 ● Bahnhofstraße 1, 60329 Frankfurt ◉ Bahnhofstraße 1, 67655 Kaiserslautern ↩ … and back 🚗 VEHICLE Car · AB-VT 2608 · 8 l/100 km 📏 KM ≈ 231,8 km ESTIMATED AMOUNT 37,09 € 💡 Proposal — will be checked by dispatch 📎 Attach document (optional) ⛽ Send request ‹ Back ⚠ STAGING · T",
         "geste:2026-09-29|einsatzleiter|11:meine_anfragen_da": {
           "carte_du_chantier": true
         },
@@ -72,7 +77,7 @@
         }
       },
       "console_erreurs": [],
-      "ladungen": 1
+      "ladungen": 2
     }
   ],
   "verdict": "VERT",
@@ -84,7 +89,7 @@
     "lebt": true,
     "grund": "la coquille du Mitarbeiter est rendue (.maapp / nav.tabbar) : l'app ne se rend pas sans session",
     "zustand": "angemeldet_ma",
-    "sekunden": 1,
+    "sekunden": 0,
     "gesehen": {
       "seitenleiste": false,
       "maApp": true,
@@ -93,7 +98,7 @@
       "neuesPasswort": false,
       "keinZugang": false,
       "keinNetz": false,
-      "titel": "Online again · 1 Change awaits — nothing is lost, they are sent automatically. · 1 waits for your OK (the session had expired when you entered them)"
+      "titel": "M · Good morning, M04 👋 · M04 Oliver Grant"
     },
     "profilwahlDurchschritten": false,
     "lesefehler": null,
@@ -105,7 +110,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-11T11:40:41.000Z",
+    "echeance": "2026-09-12T17:40:21.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"
@@ -124,12 +129,12 @@
   },
   "takt_couloir_a_min": 180,
   "ladungen": {
-    "app": 2,
+    "app": 3,
     "garde": 1,
     "fremd": 0,
     "sondes_die_luden": 1,
-    "je_sonde": 1,
-    "hochrechnung_je_tag": 16,
+    "je_sonde": 2,
+    "hochrechnung_je_tag": 24,
     "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
     "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
   }

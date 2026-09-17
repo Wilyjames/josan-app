@@ -674,6 +674,21 @@ export function RechnungZeitraumVorschlag({ fin, setFin, rechnreg, toast, drole 
   // que l'en-tête, et le bouton ↩ ne pourrait pas être prouvé présent pour le
   // Statistiker et absent pour les autres. Aucun appelant d'écran ne la passe.
   const [offen, setOffen] = useState(!!offenVorgabe);
+  /* 17.09.2026 — LA FRAPPE DÉPLAÇAIT L'ARGENT AVANT LA PORTE. Les deux champs
+     de date appelaient `setZ`, donc `setFin`, à CHAQUE caractère : la période
+     entrait dans `state:finanzen` sans le droit, sans le verrou du mois clos,
+     sans motif et sans ligne de Verlauf. Et cette écriture-là suffisait à
+     tout déplacer : `buildGeld` (lib/geld.js) ne lit que `regZeit[nr].von` et
+     `.bis`, jamais `akzeptiert` — l'Erlös d'une facture changeait donc de
+     chantiers dès la frappe, et « ✓ Übernehmen » ne posait plus qu'une
+     étiquette sur un fait accompli. La saisie attend maintenant DANS l'écran
+     (`entwurf`, jamais dans le magasin) que la porte ait dit oui : c'est ce
+     que la fiche promet en toutes lettres (« Rien n'écrit sans l'aval de la
+     porte … donc aucune donnée fantôme ») et ce que l'en-tête plus bas
+     annonçait déjà sans le tenir. L'état se déclare ICI, au-dessus du
+     `return null` qui suit : un hook posé après une sortie anticipée change
+     d'ordre le jour où la première Rechnung arrive. */
+  const [entwurf, setEntwurf] = useState({});
   const F = fin || {};
   const rows = useMemo(() => ausgangNummern(rechnreg), [rechnreg]);
   // 04.09.2026, ronde 7 — LE DROIT SE DEMANDE ICI AUSSI. Ce panneau
@@ -685,6 +700,8 @@ export function RechnungZeitraumVorschlag({ fin, setFin, rechnreg, toast, drole 
   if (!setFin || !rows.length) return null;
   const regZeit = F.regZeit || {};
   const setZ = (nr, patch) => setFin({ ...F, regZeit: { ...regZeit, [nr]: { ...(regZeit[nr] || {}), ...patch } } });
+  const setE = (nr, patch) => setEntwurf((e) => ({ ...e, [nr]: { ...(e[nr] || {}), ...patch } }));
+  const entwurfWeg = (nr) => setEntwurf((e) => { const n = { ...e }; delete n[nr]; return n; });
   /* 04.09.2026, ronde 7 (ronde-6-offen, rang 3) — CE GESTE NE LAISSAIT AUCUNE
      TRACE. Accepter, changer ou défaire un Leistungszeitraum déplace le
      montant d'une facture d'un jeu de chantiers à un autre : de l'argent
@@ -695,11 +712,15 @@ export function RechnungZeitraumVorschlag({ fin, setFin, rechnreg, toast, drole 
      de Verlauf avec l'ancienne période et la nouvelle. L'écran n'écrit
      `setFin` QUE si la porte a dit oui. */
   const uebernehmen = async (r) => {
+    // Ce qui est SOUS LES YEUX de l'homme, pas ce que la facture proposait :
+    // s'il a frappé une borne, c'est celle-là qu'il confirme.
+    const ent = entwurf[r.nr] || {};
     try {
       const neu = await statistikRepository.rechnungZeitraumSetzen({
-        nr: r.nr, von: isoTag(r.von), bis: isoTag(r.bis),
+        nr: r.nr, von: ent.von != null ? ent.von : isoTag(r.von),
+        bis: ent.bis != null ? ent.bis : isoTag(r.bis),
         akteur: akteurName(drole), drole, vorher: regZeit[r.nr] || null });
-      setZ(r.nr, neu);
+      setZ(r.nr, neu); entwurfWeg(r.nr);
       toast && toast(tt("Leistungszeitraum übernommen"));
     } catch (e) { toast && toast(String(e.message || e), "err"); }
   };
@@ -707,6 +728,7 @@ export function RechnungZeitraumVorschlag({ fin, setFin, rechnreg, toast, drole 
    *  un motif dès qu'elle en remplace une déjà acceptée. */
   const aenderungUebernehmen = async (r) => {
     const ov = regZeit[r.nr] || {};
+    const ent = entwurf[r.nr] || {};
     let grund = null;
     if (ov.akzeptiert) {
       const a = await frage({ titel: tt("Grund der Änderung? (Pflicht)"),
@@ -717,9 +739,10 @@ export function RechnungZeitraumVorschlag({ fin, setFin, rechnreg, toast, drole 
     }
     try {
       const neu = await statistikRepository.rechnungZeitraumSetzen({
-        nr: r.nr, von: ov.von || isoTag(r.von), bis: ov.bis || isoTag(r.bis),
+        nr: r.nr, von: ent.von != null ? ent.von : (ov.von || isoTag(r.von)),
+        bis: ent.bis != null ? ent.bis : (ov.bis || isoTag(r.bis)),
         akteur: akteurName(drole), drole, grund, vorher: ov });
-      setZ(r.nr, neu);
+      setZ(r.nr, neu); entwurfWeg(r.nr);
       toast && toast(tt("Leistungszeitraum übernommen"));
     } catch (e) { toast && toast(String(e.message || e), "err"); }
   };
@@ -739,7 +762,7 @@ export function RechnungZeitraumVorschlag({ fin, setFin, rechnreg, toast, drole 
     try {
       await statistikRepository.rechnungZeitraumZuruecksetzen({
         nr, akteur: akteurName(drole), drole, grund: a.text, vorher: regZeit[nr] || null });
-      const n = { ...regZeit }; delete n[nr]; setFin({ ...F, regZeit: n });
+      const n = { ...regZeit }; delete n[nr]; setFin({ ...F, regZeit: n }); entwurfWeg(nr);
       toast && toast(tt("Leistungszeitraum zurückgesetzt"));
     } catch (e) { toast && toast(String(e.message || e), "err"); }
   };
@@ -762,8 +785,15 @@ export function RechnungZeitraumVorschlag({ fin, setFin, rechnreg, toast, drole 
           </tr></thead>
           <tbody>{rows.map((r) => {
             const ov = regZeit[r.nr];
-            const von = (ov && ov.von) || isoTag(r.von);
-            const bis = (ov && ov.bis) || isoTag(r.bis);
+            // La base = ce que porte la facture (période posée, sinon le
+            // Vorschlag automatique) ; l'écran montre par-dessus la frappe en
+            // cours, qui n'a pas encore franchi la porte.
+            const basisVon = (ov && ov.von) || isoTag(r.von);
+            const basisBis = (ov && ov.bis) || isoTag(r.bis);
+            const ent = entwurf[r.nr] || null;
+            const von = ent && ent.von != null ? ent.von : basisVon;
+            const bis = ent && ent.bis != null ? ent.bis : basisBis;
+            const geaendert = von !== basisVon || bis !== basisBis;
             const akz = ov && ov.akzeptiert;
             return (<tr key={r.nr}>
               <td className="b">{r.nr}</td>
@@ -772,12 +802,17 @@ export function RechnungZeitraumVorschlag({ fin, setFin, rechnreg, toast, drole 
               <td className="r tnum">{eur(r.eingNetto != null ? r.eingNetto : r.brutto)}</td>
               <td>
                 <div className="zr-cell">
-                  <DatumFeld className="inp zr-date" value={von} disabled={!darf} onChange={(e) => setZ(r.nr, { von: e.target.value })} />
+                  <DatumFeld className="inp zr-date" value={von} disabled={!darf} onChange={(e) => setE(r.nr, { von: e.target.value })} />
                   <span className="zr-sep"> – </span>
-                  <DatumFeld className="inp zr-date" value={bis} disabled={!darf} onChange={(e) => setZ(r.nr, { bis: e.target.value })} />
+                  <DatumFeld className="inp zr-date" value={bis} disabled={!darf} onChange={(e) => setE(r.nr, { bis: e.target.value })} />
                 </div>
               </td>
-              <td>{akz ? <span className="wchip green">✓ {tt("übernommen")}</span>
+              {/* La pastille ambre « geändert » disait jadis « une période est
+                  entrée sans être confirmée » — elle dit maintenant la même
+                  chose sans que rien ne soit entré : la frappe attend la
+                  porte. Le vert ne revient qu'une fois la porte franchie. */}
+              <td>{geaendert ? <span className="wchip amber">{tt("geändert")}</span>
+                : akz ? <span className="wchip green">✓ {tt("übernommen")}</span>
                 : ov ? <span className="wchip amber">{tt("geändert")}</span>
                 : <span className="wchip slate">{tt("Vorschlag (auto)")}</span>}</td>
               <td className="r">

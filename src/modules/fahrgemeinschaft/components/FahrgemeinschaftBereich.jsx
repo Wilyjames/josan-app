@@ -290,7 +290,7 @@ export default function FahrgemeinschaftBereich({ mitarbeiter = [], baustellen =
           fahrten={unterwegsFahrten} vorschlaege={vorschlaege}
           fahrgemeinschaften={fahrgemeinschaften} regeln={regeln}
           baustellenAdr={baustellenAdr} tagEintraege={tagEintraege}
-          toast={toast} akteur={akteur} drole={drole} />}
+          toast={toast} akteur={akteur} drole={drole} schreibRechte={schreibRechte} />}
 
       {seg === "nichtoptimiert" &&
         <FgNichtOptimiert zusammen={zusammen} leer={leer} doppel={doppel}
@@ -522,6 +522,13 @@ export default function FahrgemeinschaftBereich({ mitarbeiter = [], baustellen =
               <label>{tt("Fahrzeug")}
                 <select className="inp" value={form.fahrzeugId} onChange={(e) => setForm({ ...form, fahrzeugId: e.target.value })}>
                   <option value="">{tt("— Fahrzeug —")}</option>
+                  {/* 17.09.2026, bloc BE — la voiture privée manquait ICI et
+                      seulement ici : le formulaire de correction, vingt lignes
+                      plus haut, l'a toujours offerte, et une Fahrt en privé ne
+                      pouvait donc se saisir qu'en deux temps. `"privat"` est
+                      une valeur de plein droit du module (fahrzeugPruefen la
+                      laisse passer, la Statistik la lit). */}
+                  <option value="privat">{tt("Privatauto")}</option>
                   {/* §12 : ne pas proposer une voiture qui ne peut pas rouler.
                       Elle reste VISIBLE — désactivée et motivée — pour que
                       l'on sache pourquoi elle n'est pas là. */}

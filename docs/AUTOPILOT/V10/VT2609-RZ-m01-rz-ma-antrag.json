@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-11T14:00:22.486Z",
+  "joue_le": "2026-09-12T20:10:13.223Z",
   "rapport": "VT2609-RZ-m01-rz-ma-antrag.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m01 --filtre rz-ma-antrag",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -17,22 +17,33 @@
         },
         {
           "ok": true,
-          "phrase": "2026-10-05|mitarbeiter|0 · M01 : Urlaubsantrag du 05.10. : PASS"
+          "phrase": "2026-10-02|mitarbeiter|0 · M01 : Krankmeldung (AU) du 02.10. : PASS"
         }
       ],
       "mesures": {
-        "geste:2026-10-05|mitarbeiter|0": {
+        "build_beim_start": {
+          "serviert": "CWr087Vg",
+          "seite": "CWr087Vg",
+          "nachgeladen": 0
+        },
+        "sprache": {
+          "gesetzt": false,
+          "vorher": "de",
+          "nachher": "de",
+          "grund": "déjà dans cette langue"
+        },
+        "geste:2026-10-02|mitarbeiter|0": {
           "statut": "PASS",
           "lu": {
             "gefunden": true,
             "iconeOk": true,
-            "texte": "🏖 Urlaub / Abwesenheit Urlaub · 2026-10-05→2026-10-05 EINGEREICHT"
+            "texte": "🤒 Krankmeldung (AU) Krank 2026-10-02 · 2026-10-02→2026-10-02 GENEHMIGT"
           },
           "grund": ""
         }
       },
       "console_erreurs": [],
-      "ladungen": 1
+      "ladungen": 2
     }
   ],
   "verdict": "VERT",
@@ -44,7 +55,7 @@
     "lebt": true,
     "grund": "la coquille du Mitarbeiter est rendue (.maapp / nav.tabbar) : l'app ne se rend pas sans session",
     "zustand": "angemeldet_ma",
-    "sekunden": 1,
+    "sekunden": 0,
     "gesehen": {
       "seitenleiste": false,
       "maApp": true,
@@ -65,7 +76,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-11T14:11:55.000Z",
+    "echeance": "2026-09-12T21:08:59.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"
@@ -84,12 +95,12 @@
   },
   "takt_couloir_a_min": 180,
   "ladungen": {
-    "app": 2,
+    "app": 3,
     "garde": 1,
     "fremd": 0,
     "sondes_die_luden": 1,
-    "je_sonde": 1,
-    "hochrechnung_je_tag": 16,
+    "je_sonde": 2,
+    "hochrechnung_je_tag": 24,
     "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
     "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
   }

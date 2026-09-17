@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-12T08:14:19.833Z",
+  "joue_le": "2026-09-13T16:00:54.996Z",
   "rapport": "VT2609-RZ-kraftstoff-rz-ks-freigabe.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-kraftstoff --filtre rz-ks-freigabe",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -9,7 +9,7 @@
     {
       "nom": "rz-ks-freigabe",
       "origine": "VT2609 · famille ks-freigabe (Drehbuch, profil kraftstoff) — LeitstandAnfragen.jsx",
-      "verdict": "ROUGE",
+      "verdict": "VERT",
       "assertions": [
         {
           "ok": true,
@@ -21,63 +21,51 @@
         },
         {
           "ok": true,
-          "phrase": "2026-09-24|kraftstoff|2 · Anfrage nr 9 libérée : 300 € : PASS"
-        },
-        {
-          "ok": false,
-          "phrase": "2026-09-24|kraftstoff|3 · Anfrage nr 13 libérée : 300 € : BLOCKED — pas de bouton d'acceptation sur la carte « M13 Piotr Zieliński · VT2609-B04 Saarbrücken », et son texte ne relit pas 300,00 € avec le statut « angenommen » — l'Anfrage n'est peut-être plus « eingereicht » sans avoir le bon montant"
+          "phrase": "2026-10-01|kraftstoff|4 · Anfrage nr 19 libérée : 200 € : PASS"
         }
       ],
       "mesures": {
         "build_beim_start": {
-          "serviert": "CIr6hrDI",
-          "seite": "CIr6hrDI",
+          "serviert": "AmdIjOH3",
+          "seite": "AmdIjOH3",
           "nachgeladen": 0
+        },
+        "sprache": {
+          "gesetzt": false,
+          "vorher": "de",
+          "nachher": "de",
+          "grund": "déjà dans cette langue"
         },
         "navi_wahl_planung_kraftstoff": {
           "wo": "gruppe",
           "imGruppe": 6,
           "imMenu": 23
         },
-        "geste:2026-09-24|kraftstoff|2:carte_apres": {
-          "texte": "M11 Sarah Collins ANGENOMMEN 05.10.2026 06:00 🛠 Schicht: VT2609-B03 Karlsruhe · Donnerstag 24/09/26 · 06:00-18:00 ● Bahnhofstraße 1, 76137 Karlsruhe ◉ Bahnhofstraße 1, 76137 Karlsruhe ↩ … und zurück 🚗 Auto · KA-VT 2603 · Pritsche Karlsruhe ≈ 0 km VORSCHLAG 0,00 € FREIGEGEBEN 300,00 € 📝 Freigegeben gemäß Fahrtantrag (VT2609). ✎ Freigegeben — Korrigieren",
+        "geste:2026-10-01|kraftstoff|4:carte_apres": {
+          "texte": "M01 Jonas Weber ANGENOMMEN 06:00 🛠 Schicht: VT2609-B05 Darmstadt · Donnerstag 01.10.26 · 13:00-19:00 ● Bahnhofstraße 1, 64293 Darmstadt ◉ Bahnhofstraße 1, 64293 Darmstadt ↩ … und zurück 🚐 Bus · DA-VT 2605 · Transporter Darmstadt ≈ 0 km VORSCHLAG 0,00 € FREIGEGEBEN 200,00 € 📝 Freigegeben gemäß Fahrtantrag (VT2609). ✎ Freigegeben — Korrigieren",
           "formOffen": false,
           "offen": false,
           "toasts": [
-            "✓ Angenommen — 300,00 €"
+            "✓ Angenommen — 200,00 €"
           ],
-          "dauer_s": 13.1,
+          "dauer_s": 15,
           "neu_geladen_s": []
         },
-        "geste:2026-09-24|kraftstoff|2": {
+        "geste:2026-10-01|kraftstoff|4": {
           "statut": "PASS",
           "lu": {
-            "carte": "M11 Sarah Collins ANGENOMMEN 05.10.2026 06:00 🛠 Schicht: VT2609-B03 Karlsruhe · Donnerstag 24/09/26 · 06:00-18:00 ● Bahnhofstraße 1, 76137 Karlsruhe ◉ Bahnhofstraße 1, 76137 Karlsruhe ↩ … und zurück 🚗 Auto · KA-VT 2603 · Pritsche Karlsruhe ≈ 0 km VORSCHLAG 0,00 € FREIGEGEBEN 300,00 € 📝 Freigegeben gemäß Fahrtantrag (VT2609). ✎ Freigegeben — Korrigieren",
-            "montant_freigegeben": "300,00 €",
-            "identifiant_ecran": "Mitarbeiter=M11 Sarah Collins · Baustelle=VT2609-B03 Karlsruhe"
+            "carte": "M01 Jonas Weber ANGENOMMEN 06:00 🛠 Schicht: VT2609-B05 Darmstadt · Donnerstag 01.10.26 · 13:00-19:00 ● Bahnhofstraße 1, 64293 Darmstadt ◉ Bahnhofstraße 1, 64293 Darmstadt ↩ … und zurück 🚐 Bus · DA-VT 2605 · Transporter Darmstadt ≈ 0 km VORSCHLAG 0,00 € FREIGEGEBEN 200,00 € 📝 Freigegeben gemäß Fahrtantrag (VT2609). ✎ Freigegeben — Korrigieren",
+            "montant_freigegeben": "200,00 €",
+            "identifiant_ecran": "Mitarbeiter=M01 Jonas Weber · Baustelle=VT2609-B05 Darmstadt"
           },
           "grund": ""
-        },
-        "geste:2026-09-24|kraftstoff|3": {
-          "statut": "BLOCKED",
-          "lu": {
-            "idx": 29,
-            "texte": "M13 Piotr Zieliński ABGESCHLOSSEN 06:00 🛠 Schicht: VT2609-B04 Saarbrücken · Donnerstag 24.09.26 · 06:00-18:00 ● Bahnhofstraße 1, 66111 Saarbrücken ◉ Bahnhofstraße 1, 66111 Saarbrücken ↩ … und zurück 🚗 Auto · SB-VT 2604 · Kombi Saarbrücken ≈ 0 km VORSCHLAG 0,00 € FREIGEGEBEN 350,00 € 📝 Freigegeben gemäß Fahrtantrag (VT2609).",
-            "total": 32,
-            "anzahl": 3,
-            "amTag": 1,
-            "offen": false,
-            "andererTag": false,
-            "offene": 0
-          },
-          "grund": "pas de bouton d'acceptation sur la carte « M13 Piotr Zieliński · VT2609-B04 Saarbrücken », et son texte ne relit pas 300,00 € avec le statut « angenommen » — l'Anfrage n'est peut-être plus « eingereicht » sans avoir le bon montant"
         }
       },
       "console_erreurs": [],
       "ladungen": 2
     }
   ],
-  "verdict": "ROUGE",
+  "verdict": "VERT",
   "kamera": null,
   "sitzung": "VIVANTE",
   "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-kraftstoff",
@@ -86,7 +74,7 @@
     "lebt": true,
     "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
     "zustand": "angemeldet",
-    "sekunden": 0.2,
+    "sekunden": 0.1,
     "gesehen": {
       "seitenleiste": true,
       "maApp": false,
@@ -107,7 +95,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-12T09:06:39.000Z",
+    "echeance": "2026-09-13T16:16:33.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"

@@ -1,0 +1,2086 @@
+// ============================================================
+//  BLOC BE · einsatzleiter · lot 2 — 10 fonction(s) du document.
+//
+//  Chaque cle de GESTE est une ANCRE du document d Abbildung. La fonction
+//  joue cette fonction-la a l ecran, RELIT ce qu elle vient de poser, et
+//  rend { statut, lu, grund } : PASS seulement quand l ecran redit le fait,
+//  FAIL quand il le contredit, BLOCKED quand l ecran n offre pas le geste.
+//
+//   S28  einsatzleiter-plan-semaine-copier  Wochenplan — copier la semaine (+7 jours)
+//   S29  einsatzleiter-plan-material-auto  Wochenplan › Kasten — Material posé et colonne « mit Auto »
+//   S29  einsatzleiter-plan-stellungnahme-banner  Wochenplan › Kasten — bandeau Stellungnahme ouverte
+//   S29  einsatzleiter-plan-fuhrpark-lecture  Fuhrpark — lire véhicules et Führerscheine en planifiant
+//   S29  einsatzleiter-quartal-bilanz-lecture  Wochen-Übersicht & Wochenbilanz — lecture, huit blocs sur neuf
+//   S30  einsatzleiter-unbest-board-lecture  Bestätigungen › Unbestätigt-Board — qui n'a pas confirmé
+//   S30  einsatzleiter-unbest-erinnern  Bestätigungen — relancer tous les non-confirmés (⏰ Alle erinnern)
+//   S30  einsatzleiter-unbest-rueckmeldung-erfassen  Bestätigungen — saisir une réponse au nom du Mitarbeiter (stellvertretend)
+//   S31  einsatzleiter-unbest-valider  Bestätigungen — Validieren & übernehmen (appliquer une réponse recueillie)
+//   S31  einsatzleiter-unbest-verwerfen  Bestätigungen — Verwerfen une réponse (écarter, motif obligatoire)
+// ============================================================
+//
+//  ------------------------------------------------------------
+//  LA CHAINE DE CE LOT, ET POURQUOI ELLE EST DANS CET ORDRE.
+//
+//  Les cinq fonctions « Bestätigungen » n ont d objet que s il reste des
+//  hommes QUI N ONT PAS ENCORE CONFIRME. Or la campagne des quatorze jours
+//  a ete jouee jusqu au bout : sur les semaines du 24.09 au 07.10 tout le
+//  monde a repondu, et le board rend « Alle eingeplanten Mitarbeiter haben
+//  ihre Woche bestätigt ». Fabriquer la precondition A L ECRAN, c est
+//  exactement ce que la premiere fonction du lot fait deja : la fiche de
+//  « Woche kopieren → +7 Tage » dit mot pour mot « Chaque homme copié reçoit
+//  une nouvelle cloche de Bestätigung sur la semaine +7 comme s il venait
+//  d être posé ». La copie est donc jouee EN PREMIER, et la semaine qu elle
+//  cree devient la SEMAINE DE TRAVAIL de tout le lot :
+//
+//   1. copier la derniere semaine  → une semaine +7 pleine, tout le monde
+//      « offen » dessus, et aucun chiffre de l oracle VT2609 touche (la
+//      semaine creee tombe APRES le 07.10, hors de la fenetre du cahier) ;
+//   2. mit Auto + Material, sur un Kasten de CETTE semaine ;
+//   3. bandeau Stellungnahme, sur le meme Kasten (l affaire se pose d abord
+//      a l ecran « Notation & Stellungnahme », qui est dans son menu) ;
+//   4. et 5. deux lectures pures (Fuhrpark, Wochen-Übersicht & Bilanz) ;
+//   6. a 10. le board des non confirmes de la semaine de travail.
+//
+//  Chaque fonction est NEANMOINS autonome : `arbeitsWoche()` retrouve la
+//  semaine de travail, et la cree par la copie si le geste 1 n a pas ete
+//  joue. Le pupitre peut donc rejouer une ancre seule.
+//
+//  ------------------------------------------------------------
+//  CE QUI EST LU DANS LE CODE, JAMAIS DEVINE.
+//
+//   · la copie : `.plan-toolbar` > bouton « Woche kopieren → +7 Tage » →
+//     `copyWeek(wi,tuerFuerName)` (App.jsx:1588-1626, 6761). Le toast rend
+//     « Woche kopiert → <tag> » et, s il y a des ecartes, « · ⛔ <nom> … ».
+//     LE BOUTON NE SE PREND PLUS PAR SA PLACE : quatre boutons de cette barre
+//     portent `btn-ghost` (copie, Drucken, Plan als PDF, Excel) et les deux
+//     premiers sont voisins ; « premier btn-ghost » designait « Drucken »
+//     des que le libelle traduit echappait au motif, ouvrait la boite
+//     d impression du navigateur pilote et rendait un rouge faux. On vise
+//     donc le DESSIN de l icone, qu aucune langue ne traduit : `I.copy`
+//     (App.jsx:428) est le seul de la barre a porter
+//     `<rect x=9 y=9 width=12 height=12>`, et `I.print` (App.jsx:427) est
+//     reconnu pour etre ecarte (`<path d="M6 9V3h12v6">`) ;
+//   · UN POSTE OUVERT NE SE LIT PAS SUR UN NOM VIDE. La carte de la mosaique
+//     rend le poste a pourvoir EN TOUTES LETTRES : `<b>{t.nm||tt("(offen)")}
+//     </b>` (App.jsx:3872). Compter les noms vides rendait donc toujours
+//     zero, et choisir un Kasten sur « il y a un nom » retenait une carte
+//     entierement vide. Le compte juste est celui que la carte affiche
+//     elle-meme, en CHIFFRES : `.wm-conf` rend « confirmes / POURVUS »
+//     (App.jsx:3875, `names = team.map(t=>t.nm).filter(Boolean)`), et le
+//     nombre de `.wm-crow` est le nombre de postes. Postes ouverts =
+//     `.wm-crow` moins le denominateur de `.wm-conf` ;
+//   · « mit Auto » : `td.k2-auto input[type=checkbox]` de la ligne d equipe
+//     → `setP(bi,pi,d,"auto",…)` par la branche `mutAuto` (App.jsx:6594,
+//     4670, 5727) ; la carte de la mosaique le redit par `.wm-car` (🚗,
+//     App.jsx:3600) ;
+//   · le Material : le `button.btn-addp` de la section du jour qui n est PAS
+//     dans `.k2-teamwrap` (le premier, lui, est « + Mitarbeiter »,
+//     App.jsx:6600) → `addMat` → `mutMat`, refus nomme si le mois est clos
+//     (`matSperrt`, App.jsx:4716-4723) ; la ligne vit dans
+//     `table.k2-team.k2-mat` (App.jsx:6654) ;
+//   · le bandeau : `.wchip.amber` « ✍ Stellungnahme offen (N) »
+//     (App.jsx:5823-5834) et `<StellungnahmeBanner>` =
+//     `.k2-strip.st-banner` (StellungnahmeBanner.jsx:27-35) ;
+//   · le menu Fuhrpark : `DISPO_ALLOW.einsatzleiter` (roles.js:191) porte
+//     neuf des onze vues ; « fzversicherung » et « fzkosten » manquent —
+//     les deux seuls ecrans du groupe qui portent des euros ;
+//   · la Wochenbilanz : `showSec` (App.jsx:7508) filtre sur
+//     `bilanzAbschnitte(drole)` ; `BILANZ_SECS.einsatzleiter` (roles.js:600)
+//     rend 01,02,03,05,06,07,08,09 — TOUT SAUF le bloc 04, celui des euros ;
+//   · le board : `UnbestaetigtBoard.jsx` en entier (lignes `.ub-row`, file
+//     de validation `.ub-rk`, historique `.ub-hist-i`).
+//
+//  LES SELECTEURS AVANT LES LIBELLES. Le compte de l Einsatzleitung peut
+//  rendre l ecran dans une autre langue que l allemand ; toutes les cibles
+//  de ce lot sont des CLASSES, des `data-view` ou des DESSINS d icone,
+//  jamais un mot traduit.
+//
+//  ET AUCUN VERDICT NE SE PREND PLUS SUR UN TOAST TRADUIT (17.09.2026).
+//  Trois ancres de ce lot jugeaient sur le texte d un toast qui passe par
+//  `tt()` : « Erinnerung gesendet » (UnbestaetigtBoard.jsx:190), « Rückmeldung
+//  erfasst — wartet auf Validierung … » (l.212) et « Schichten übernommen »
+//  (l.249). Sous un compte rendu en turc, en polonais ou en roumain, les
+//  trois rendaient un rouge faux, et l en-tete de ce fichier promettait le
+//  contraire. Ces toasts sont desormais RELEVES dans `lu` et ne pesent plus
+//  dans le verdict : le fait est deja relu ailleurs, et mieux — la montee du
+//  COMPTEUR de rappels pour la relance, l entree dans `.ub-rk` pour la
+//  saisie, la sortie de la file et du board pour la validation.
+//  LE SEUL TOAST DONT CE FICHIER FASSE ENCORE UNE PREUVE est celui de la
+//  copie de semaine : `toast("Woche kopiert → "+tag…)` (App.jsx:1626) est le
+//  seul des quatre a ne PAS passer par `tt()`.
+//
+//  Les seules chaines allemandes qui restent sont des VALEURS (l option
+//  « telefon » du selecteur de canal) et des textes qu on LIT pour les
+//  mesurer, jamais pour decider.
+// ============================================================
+import {
+  warten, texte, norm, schreibungenAbwarten, DATENSATZ,
+} from "../_vt2609-kampagne.mjs";
+import { naviZu } from "../_a9-navi.mjs";
+import {
+  wochenKopf, kartenLesen, karteOeffnen, tagAbschnitt, kastenLesen,
+  kastenSchliessen, feldSetzen, toastsHorchen, toastsHolen,
+} from "../_rz-el-gemeinsam.mjs";
+
+// ------------------------------------------------------------
+//  LE TEMPS QU ON LAISSE A UNE ECRITURE. `schreibFile` repose 400 ms avant
+//  de partir, le voyage fait le reste. En dessous, deux ecritures de la
+//  meme clef volent ensemble et la seconde est refusee (REZEPTE §6).
+// ------------------------------------------------------------
+const SCHREIBEN_MS = 2100;
+
+/** L etat partage par les dix fonctions du lot : la semaine de travail, le
+ *  Kasten ouvert, les noms deja employes. Le montage joue les gestes d un
+ *  profil dans UNE session : ce qu une ancre pose, la suivante le retrouve.
+ *
+ *  `marke` est la MARQUE DE CE LAUF : elle n appartient qu a cette execution
+ *  et sert a nommer ce que la recette fabrique elle-meme (la position de
+ *  Material). Sans elle, une recette ecrivait le nom d un article DU MONDE,
+ *  que la copie de semaine avait deja recopie dans le bloc — et l ancre
+ *  rendait PASS en retrouvant une ligne qu elle n avait pas posee. */
+const ZUSTAND = {
+  woche: null, kasten: null, zuValidieren: null, benutzteNamen: new Set(),
+  marke: new Date().toISOString().replace(/[-:]/g, "").slice(0, 15),
+};
+
+const gleicheTage = (a, b) => Array.isArray(a) && Array.isArray(b) && a.length === 7
+  && b.length === 7 && a.every((x, i) => x === b[i]);
+
+// ------------------------------------------------------------
+//  LA NAVIGATION PAR L ID DE LA VUE.
+//
+//  `data-view` (App.jsx:3072) est le seul nom UNIQUE du menu : deux entrees
+//  portent le libelle « Bestätigungen », et aucun libelle ne survit a un
+//  changement de langue. On ouvre le groupe qui porte l entree (un seul est
+//  ouvert a la fois), on clique, puis ON ATTEND LE FAIT : l entree devient
+//  active (`.on`). Vingt secondes au plus — la lecon du 13.09 (« deux
+//  secondes et demie n etait pas une condition, c etait un pari »).
+//  Repli, si le build servi ne portait pas encore l attribut : `naviZu` par
+//  le libelle, avec le groupe nomme par l appelante.
+// ------------------------------------------------------------
+async function zuVue(page, o, vue, { gruppe = "", label = "" } = {}) {
+  const geklickt = await page.evaluate((v) => {
+    const b = document.querySelector(`.side-grp:not(.mvs-grp) .side-grp-items button[data-view="${v}"]`);
+    if (!b) return "kein-data-view";
+    const grp = b.closest(".side-grp");
+    const h = grp ? grp.querySelector(".side-grp-h") : null;
+    if (h && !b.getClientRects().length) h.click();
+    b.scrollIntoView({ block: "center" });
+    b.click();
+    return "data-view";
+  }, vue);
+  if (geklickt === "kein-data-view") {
+    if (!gruppe || !label) return { ok: false, wie: "kein-data-view", grund: `le menu ne porte aucun bouton data-view="${vue}" et aucun libelle de repli n a ete donne` };
+    const r = await naviZu(page, o, gruppe, label, { vue });
+    return { ok: !!r.ok, wie: "naviZu (libelle)", aktiv: r.aktiv, grund: r.grund };
+  }
+  const fin = Date.now() + 20000;
+  for (;;) {
+    const an = await page.evaluate((v) => {
+      const b = document.querySelector(`.side-grp:not(.mvs-grp) .side-grp-items button[data-view="${v}"]`);
+      const aktiv = document.querySelector(".side-grp-items button.on");
+      return { da: !!b, on: !!(b && b.classList.contains("on")),
+        aktiv: aktiv ? (aktiv.getAttribute("data-view") || "") : null };
+    }, vue);
+    if (an.on) return { ok: true, wie: "data-view", aktiv: vue };
+    if (Date.now() > fin) {
+      return { ok: false, wie: "data-view", aktiv: an.aktiv,
+        grund: an.aktiv === null
+          ? `aucune entree n est active dans la barre laterale apres le clic (attendu data-view="${vue}")`
+          : `l entree active est data-view="${an.aktiv}", pas "${vue}"` };
+    }
+    await o.attendre(400);
+  }
+}
+
+/** Les vues d un groupe du menu, par leur `data-view` : aucun mot traduit.
+ *  `welche` est un id qu on sait appartenir au groupe cherche. */
+const gruppenVues = (page, welche) => page.evaluate((w) => {
+  const grps = [...document.querySelectorAll(".side-grp:not(.mvs-grp)")];
+  const g = grps.find((x) => x.querySelector(`.side-grp-items button[data-view="${w}"]`));
+  if (!g) return null;
+  const h = g.querySelector(".side-grp-h");
+  return {
+    kopf: h ? (h.innerText || "").replace(/\s+/g, " ").trim() : "",
+    vues: [...g.querySelectorAll(".side-grp-items button")].map((b) => b.getAttribute("data-view")).filter(Boolean),
+  };
+}, welche);
+
+// ------------------------------------------------------------
+//  LES TOASTS ET LA BOITE frage().
+//
+//  Un refus de la maison ne laisse rien dans le champ : il passe par un
+//  toast qui vit trois secondes (`[data-testid=toast]`, App.jsx:1892). Et
+//  un geste qui passe par une QUESTION (`frage()`, components/
+//  Bestaetigen.jsx) ne rend ni erreur ni compte tant que la boite n a pas
+//  ete confirmee : mesurer le clic au lieu de l effet donnerait un vert qui
+//  ne veut rien dire.
+// ------------------------------------------------------------
+const toastsJetzt = (page) => page.evaluate(() => [...document.querySelectorAll('[data-testid="toast"]')]
+  .map((t) => ({ typ: t.getAttribute("data-typ") || "", text: (t.innerText || "").replace(/\s+/g, " ").trim() })));
+
+/** Attend qu un toast paraisse (jusqu a `sek`) et rend TOUT ce qui a ete
+ *  attrape par l observateur depuis le dernier releve. */
+async function toastsAbwarten(page, sek = 10) {
+  const fin = Date.now() + sek * 1000;
+  let alle = [];
+  for (;;) {
+    const gefangen = await toastsHolen(page);
+    if (gefangen.length) alle = alle.concat(gefangen);
+    if (alle.length) {
+      // On laisse une courte fenetre au second toast (la maison en emet
+      // parfois deux : le succes, puis l echec d ecriture).
+      await o_warten(300);
+      const nach = await toastsHolen(page);
+      return alle.concat(nach);
+    }
+    if (Date.now() > fin) return alle.concat(await toastsJetzt(page));
+    await o_warten(300);
+  }
+}
+const o_warten = (ms) => warten(ms);
+
+const frageSicht = (page) => page.evaluate(() => {
+  const b = document.querySelector(".frage-box");
+  if (!b) return null;
+  const ok = b.querySelector(".m-actions button.btn-prim");
+  return {
+    titel: ((b.querySelector(".modal-h b") || {}).innerText || "").replace(/\s+/g, " ").trim(),
+    text: ((b.querySelector(".frage-t") || {}).innerText || "").replace(/\s+/g, " ").trim(),
+    details: ((b.querySelector(".frage-det") || {}).innerText || "").replace(/\s+/g, " ").trim(),
+    eingabe: !!b.querySelector(".frage-voll"),
+    ok_label: ok ? (ok.innerText || "").replace(/\s+/g, " ").trim() : null,
+    ok_gesperrt: ok ? !!ok.disabled : null,
+    ok_titel: ok ? (ok.getAttribute("title") || "") : "",
+  };
+});
+
+async function frageAbwarten(page, sek = 12) {
+  const fin = Date.now() + sek * 1000;
+  for (;;) {
+    const f = await frageSicht(page);
+    if (f) return f;
+    if (Date.now() > fin) return null;
+    await warten(300);
+  }
+}
+
+const frageEingeben = (page, text) => page.evaluate((t) => {
+  const el = document.querySelector(".frage-box .frage-voll");
+  if (!el) return false;
+  const proto = el.tagName === "TEXTAREA" ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
+  Object.getOwnPropertyDescriptor(proto, "value").set.call(el, String(t));
+  el.dispatchEvent(new Event("input", { bubbles: true }));
+  el.dispatchEvent(new Event("change", { bubbles: true }));
+  return true;
+}, text);
+
+const frageOk = (page) => page.evaluate(() => {
+  const b = document.querySelector(".frage-box .m-actions button.btn-prim");
+  if (!b || b.disabled) return false;
+  b.scrollIntoView({ block: "center" });
+  b.click();
+  return true;
+});
+
+const frageWeg = (page, sek = 10) => (async () => {
+  const fin = Date.now() + sek * 1000;
+  for (;;) {
+    const da = await page.evaluate(() => !!document.querySelector(".frage-box"));
+    if (!da) return true;
+    if (Date.now() > fin) return false;
+    await warten(300);
+  }
+})();
+
+// ------------------------------------------------------------
+//  LE WOCHENPLAN ET SA SEMAINE.
+// ------------------------------------------------------------
+const zumPlan = (page, o) => zuVue(page, o, "plan", { gruppe: "PLANUNG", label: "Wochenplan" });
+
+/** Choisit l option n° `i` du selecteur de semaine (`.wp select`, valeurs =
+ *  index) et rend l en-tete relu. Les quantiemes des colonnes
+ *  (`.wm-dh .wm-n`) sont des CHIFFRES : la seule lecture de la semaine qui
+ *  ne depende d aucune langue. */
+async function wocheWaehlen(page, o, i) {
+  const gesetzt = await feldSetzen(page, ".wp select", String(i));
+  await o.attendre(1400);
+  return { gesetzt, kopf: await wochenKopf(page) };
+}
+
+const kartenZahl = (page) => page.evaluate(() => document.querySelectorAll(".wm .wm-grid .wm-card").length);
+
+// ------------------------------------------------------------
+//  LES POSTES D UNE COLONNE, POURVUS ET OUVERTS — EN CHIFFRES.
+//
+//  17.09.2026, la lecon du lot. On comptait les postes ouverts en cherchant
+//  un NOM VIDE dans `.wm-ci b`. Ce `<b>` ne peut pas etre vide : il rend
+//  `{t.nm||tt("(offen)")}` (App.jsx:3872). Le compte valait donc zero quoi
+//  qu il arrive — et le meme defaut, a l envers, faisait choisir comme
+//  « Kasten de travail » une carte ou pas un seul poste n etait pourvu.
+//
+//  LE COMPTE JUSTE EST CELUI QUE LA CARTE AFFICHE ELLE-MEME. Son pied porte
+//  `.wm-conf` = « confirmes / POURVUS » (App.jsx:3875), ou le denominateur
+//  est `names.length`, c est-a-dire le nombre de cellules dont `t.nm` n est
+//  pas vide (App.jsx:3812, 3822). Le nombre de `.wm-crow` est, lui, le
+//  nombre de POSTES du jour. Postes ouverts = les uns moins les autres.
+//  Deux chiffres, aucun mot : la mesure survit a toutes les langues.
+//
+//  Le « 🚗 » (`.wm-car`) est releve au passage : c est la marque que le
+//  profil Kraftstoff lira dans sa colonne.
+// ------------------------------------------------------------
+const karteBesetzung = (page, d) => page.evaluate((d) => {
+  const n = (e) => (e ? (e.innerText || "").replace(/\s+/g, " ").trim() : "");
+  const col = [...document.querySelectorAll(".wm .wm-grid > .wm-col")][d];
+  if (!col) return [];
+  return [...col.querySelectorAll(".wm-card")].map((c, i) => {
+    const reihen = c.querySelectorAll(".wm-crow").length;
+    const konf = n(c.querySelector(".wm-conf"));
+    const m = /(\d+)\s*\/\s*(\d+)/.exec(konf);
+    const benannt = m ? +m[2] : null;
+    return {
+      i,
+      titel: n(c.querySelector(".wm-name")),
+      uhrzeit: n(c.querySelector(".wm-meta b")),
+      reihen,
+      konf_text: konf,
+      bestaetigt: m ? +m[1] : null,
+      benannt,
+      // null quand le pied n a pas pu etre lu : on ne devine pas un chiffre.
+      offen: benannt == null ? null : Math.max(0, reihen - benannt),
+      autos: c.querySelectorAll(".wm-car").length,
+    };
+  });
+}, d);
+
+/** Les postes ouverts des sept colonnes de la semaine AFFICHEE. Rend `null`
+ *  quand au moins une carte n a pas rendu son pied `.wm-conf` : un compte
+ *  partiel se lirait comme un compte nul, et c est exactement le defaut
+ *  qu on repare ici. */
+async function offenePosten(page) {
+  const karten = [];
+  for (let d = 0; d < 7; d++) for (const c of await karteBesetzung(page, d)) karten.push({ d, ...c });
+  const unlesbar = karten.filter((c) => c.offen == null);
+  const summe = unlesbar.length ? null : karten.reduce((s, c) => s + c.offen, 0);
+  return {
+    karten: karten.length,
+    posten: karten.reduce((s, c) => s + c.reihen, 0),
+    besetzt: unlesbar.length ? null : karten.reduce((s, c) => s + (c.benannt || 0), 0),
+    offen: summe,
+    unlesbar: unlesbar.length,
+    beispiele: karten.filter((c) => c.offen > 0).slice(0, 6)
+      .map((c) => ({ tag: c.d, titel: c.titel, offen: c.offen, von: c.reihen })),
+  };
+}
+
+/** Toutes les semaines du selecteur, avec leurs quantiemes et le nombre de
+ *  cartes qu elles portent. Trois a cinq options sur le staging : la lecture
+ *  coute quelques secondes et evite de deviner. */
+async function wochenUebersicht(page, o) {
+  const k0 = await wochenKopf(page);
+  const n = (k0.wochen || []).length;
+  const liste = [];
+  for (let i = 0; i < n; i++) {
+    const w = await wocheWaehlen(page, o, i);
+    liste.push({ index: i, tage: w.kopf.tage, kw: w.kopf.kw, karten: await kartenZahl(page) });
+  }
+  return { anzahl: n, liste, zurueck: k0.gewaehlt };
+}
+
+// ------------------------------------------------------------
+//  LA COPIE DE LA SEMAINE — le geste de l ancre 1, et la precondition des
+//  cinq ancres « Bestätigungen ».
+//
+//  LE CHOIX DE LA SOURCE. `copyWeek` REFUSE si la semaine cible existe deja
+//  (« Zielwoche existiert bereits », App.jsx:1592) : on copie donc la
+//  DERNIERE semaine du selecteur qui porte des Kästen. Les semaines y sont
+//  triees par leur lundi ; le +7 de la derniere ne peut pas exister. Si
+//  cette derniere-la n est pas la derniere du selecteur et que la cible
+//  existe quand meme, on retombe sur la toute derniere option et on le DIT.
+//
+//  LE BOUTON, ET POURQUOI SA PLACE NE VAUT RIEN (corrige le 17.09.2026).
+//  `.plan-toolbar` rend, dans l ordre, « Baustelle » (btn-dark), « Woche
+//  kopieren → +7 Tage », « Drucken », « Plan als PDF », « Excel » — et les
+//  QUATRE derniers portent `btn-ghost` (App.jsx:6761-6764). Seuls
+//  « Baustelle » et « Woche kopieren » vivent sous `!nurLesen` : des que le
+//  libelle traduit echappait au motif, ou que le plan etait en lecture
+//  seule, « premier btn-ghost » designait « Drucken »
+//  (`onClick={()=>window.print()}`), ouvrait la boite d impression du
+//  navigateur pilote — bloquante pour la suite du lauf — et l ancre
+//  concluait « aucun toast de copie relu » : un rouge faux.
+//
+//  ON VISE DONC LE DESSIN, QUE PERSONNE NE TRADUIT. `I.copy` (App.jsx:428)
+//  est le seul de la barre a porter `<rect x=9 y=9 width=12 height=12>` ;
+//  `I.print` (App.jsx:427) porte `<path d="M6 9V3h12v6">` et se reconnait
+//  pour etre ECARTE. A defaut d icone, le motif de libelle sert encore, mais
+//  jamais sur le bouton d impression. Et quand ni l un ni l autre ne repond,
+//  on ne clique RIEN : on rend le refus avec la liste des boutons offerts,
+//  et l ancre rend BLOCKED.
+// ------------------------------------------------------------
+const kopierKnopf = (page) => page.evaluate(() => {
+  const bar = document.querySelector(".plan-toolbar");
+  if (!bar) return { ok: false, grund: "la barre d outils du plan (.plan-toolbar) est absente : le plan est-il en lecture seule ?" };
+  const btns = [...bar.querySelectorAll(":scope > button")].filter((b) => !b.disabled && b.getClientRects().length > 0);
+  if (!btns.length) return { ok: false, grund: "aucun bouton actif dans .plan-toolbar" };
+  const n = (e) => (e.innerText || "").replace(/\s+/g, " ").trim();
+  const istKopie = (b) => !!b.querySelector('svg rect[x="9"][y="9"][width="12"][height="12"]');
+  const istDruck = (b) => !!b.querySelector('svg path[d^="M6 9V3"]');
+  const parIkone = btns.find(istKopie);
+  const parWort = btns.find((b) => !istDruck(b) && /kopier|copier|copy|kopyala|copia|kopiuj|\+7/i.test(n(b)));
+  const b = parIkone || parWort;
+  if (!b) {
+    return {
+      ok: false,
+      grund: "aucun bouton de .plan-toolbar ne porte l icone de copie (I.copy, le rect 9/9/12/12) ni un libelle de copie. Le bouton « Woche kopieren → +7 Tage » n existe que sous !nurLesen (App.jsx:6761) : ce plan est-il en lecture seule pour ce profil ? On ne clique aucun voisin par defaut — « Drucken » porte la meme classe et ouvrirait la boite d impression du navigateur.",
+      angeboten: btns.map(n).slice(0, 8),
+    };
+  }
+  if (istDruck(b)) return { ok: false, grund: "le seul candidat trouve est le bouton « Drucken » (icone I.print) : on ne le clique pas", angeboten: btns.map(n).slice(0, 8) };
+  b.scrollIntoView({ block: "center" });
+  b.click();
+  return { ok: true, wie: parIkone ? "icone I.copy" : "libelle (hors bouton d impression)", label: n(b), angeboten: btns.map(n).slice(0, 8) };
+});
+
+/** Joue la copie et rend TOUT ce que l ecran en dit. Ne rend aucun verdict :
+ *  c est l ancre qui juge. */
+async function wocheKopieren(page, o) {
+  const schritte = {};
+  const nav = await zumPlan(page, o);
+  schritte.navigation = nav;
+  if (!nav.ok) return { ok: false, schritte, grund: `le Wochenplan n est pas atteint : ${nav.grund}` };
+  await o.attendre(900);
+
+  const ueb = await wochenUebersicht(page, o);
+  schritte.wochen_vorher = ueb.liste;
+  if (!ueb.anzahl) return { ok: false, schritte, grund: "le selecteur de semaine est vide : aucun plan a copier" };
+
+  const mitKarten = ueb.liste.filter((w) => w.karten > 0);
+  const kandidaten = [];
+  if (mitKarten.length) kandidaten.push(mitKarten[mitKarten.length - 1]);
+  const letzte = ueb.liste[ueb.liste.length - 1];
+  if (!kandidaten.length || kandidaten[0].index !== letzte.index) kandidaten.push(letzte);
+
+  let letzterGrund = "aucune tentative";
+  for (const quelle of kandidaten) {
+    const w = await wocheWaehlen(page, o, quelle.index);
+    if (!gleicheTage(w.kopf.tage, quelle.tage)) {
+      letzterGrund = `la semaine source n° ${quelle.index} ne se reaffiche pas (lu ${JSON.stringify(w.kopf.tage)} au lieu de ${JSON.stringify(quelle.tage)})`;
+      continue;
+    }
+    const vorher = {
+      index: quelle.index, tage: quelle.tage, kw: w.kopf.kw,
+      karten: await kartenZahl(page),
+      spalten: [],
+      posten: await offenePosten(page),
+    };
+    for (let d = 0; d < 7; d++) vorher.spalten.push(await kartenLesen(page, d));
+
+    await toastsHolen(page);                      // la boite part vide : les toasts lus seront CEUX de la copie
+    const knopf = await kopierKnopf(page);
+    schritte.knopf = knopf;
+    if (!knopf.ok) return { ok: false, schritte, grund: knopf.grund };
+    await o.attendre(SCHREIBEN_MS);
+
+    const toasts = await toastsAbwarten(page, 12);
+    const alleTexte = toasts.map((t) => t.text).join(" · ");
+    const kopiert = /kopiert|copi|copied/i.test(alleTexte);
+    const schonDa = /existiert bereits|existe d|already exists/i.test(alleTexte);
+    const nachher = await wochenKopf(page);
+    schritte.versuch = { quelle: vorher.index, toasts, nachher_tage: nachher.tage, wochen: (nachher.wochen || []).length };
+
+    if (schonDa && !kopiert) {
+      letzterGrund = `la semaine cible existe deja : « ${alleTexte.slice(0, 160)} »`;
+      continue;                                    // on tente la derniere option du selecteur
+    }
+    if (gleicheTage(nachher.tage, vorher.tage)) {
+      letzterGrund = `apres le clic, le plan affiche encore la semaine source (${JSON.stringify(nachher.tage)}) : la copie n a pas bascule sur la cible. Toasts : « ${alleTexte.slice(0, 160) || "aucun"} »`;
+      continue;
+    }
+
+    const zielKarten = await kartenZahl(page);
+    const zielPosten = await offenePosten(page);
+    const zielSpalten = [];
+    for (let d = 0; d < 7; d++) zielSpalten.push(await kartenLesen(page, d));
+    const zielIndex = (await wochenKopf(page)).gewaehlt;
+    return {
+      ok: true, schritte,
+      quelle: vorher,
+      ziel: { index: zielIndex, tage: nachher.tage, kw: nachher.kw, karten: zielKarten, spalten: zielSpalten, posten: zielPosten },
+      toasts, alleTexte,
+      wochen_vorher: (ueb.liste || []).length, wochen_nachher: (nachher.wochen || []).length,
+    };
+  }
+  return { ok: false, schritte, grund: letzterGrund };
+}
+
+/** LA SEMAINE DE TRAVAIL DU LOT. Elle est celle que la copie vient de
+ *  creer ; si l ancre 1 n a pas ete jouee, on la cree ici, par le MEME
+ *  geste d ecran. Rend { ok, index, tage, karten } ou un motif. */
+async function arbeitsWoche(page, o) {
+  if (ZUSTAND.woche) {
+    const nav = await zumPlan(page, o);
+    if (!nav.ok) return { ok: false, grund: `le Wochenplan n est pas atteint : ${nav.grund}` };
+    await o.attendre(700);
+    let kopf = await wochenKopf(page);
+    if (!gleicheTage(kopf.tage, ZUSTAND.woche.tage)) {
+      const w = await wocheWaehlen(page, o, ZUSTAND.woche.index);
+      kopf = w.kopf;
+      if (!gleicheTage(kopf.tage, ZUSTAND.woche.tage)) {
+        // L index a bouge (une semaine s est intercalee) : on la cherche.
+        const ueb = await wochenUebersicht(page, o);
+        const treffer = ueb.liste.find((x) => gleicheTage(x.tage, ZUSTAND.woche.tage));
+        if (!treffer) return { ok: false, grund: `la semaine de travail (quantiemes ${JSON.stringify(ZUSTAND.woche.tage)}) n est plus dans le selecteur de semaine` };
+        ZUSTAND.woche.index = treffer.index;
+        await wocheWaehlen(page, o, treffer.index);
+      }
+    }
+    return { ok: true, ...ZUSTAND.woche, wie: "deja ouverte" };
+  }
+  const kop = await wocheKopieren(page, o);
+  if (!kop.ok) return { ok: false, grund: `la semaine de travail n a pas pu etre creee par la copie : ${kop.grund}` };
+  ZUSTAND.woche = { index: kop.ziel.index, tage: kop.ziel.tage, kw: kop.ziel.kw, karten: kop.ziel.karten };
+  return { ok: true, ...ZUSTAND.woche, wie: "creee par la copie (+7)" };
+}
+
+// ------------------------------------------------------------
+//  LE KASTEN DE TRAVAIL : une carte de la semaine qui porte VRAIMENT un
+//  homme nomme. On la retrouve apres un rechargement par son TITRE et ses
+//  HEURES, jamais par son index seul.
+//
+//  17.09.2026 — POURQUOI CETTE FONCTION A CHANGE. Elle retenait la premiere
+//  carte dont une ligne d equipe portait un nom « non vide ». Or le nom d une
+//  carte n est JAMAIS vide : `.wm-ci b` rend `{t.nm||tt("(offen)")}`
+//  (App.jsx:3872). Sur une semaine fraichement copiee — le cas que ce lot
+//  fabrique lui-meme, et ou `copyWeek` vide `pd.gemeldet` pour chaque homme
+//  que la porte ecarte (App.jsx:1607-1609) — elle retenait donc une carte de
+//  postes ouverts, `teamZeilen` relisait des `input` vides, et l ancre
+//  rendait BLOCKED « aucune ligne du jour ne porte de nom » alors que
+//  d autres cartes de la semaine en portaient. Le meme mauvais Kasten
+//  partait ensuite a l ancre Stellungnahme, par `ZUSTAND.kasten`.
+//
+//  DEUX FILTRES, ET LE SECOND EST LE SEUL QUI TRANCHE.
+//   1. sur la mosaique, en chiffres : `karteBesetzung` rend `benannt`, le
+//      denominateur de `.wm-conf` — le nombre de cellules dont le nom n est
+//      pas vide. On garde les cartes ou il est > 0, la mieux pourvue
+//      d abord ;
+//   2. dans le Kasten OUVERT : `teamZeilen` relit les VALEURS des
+//      `input.k2-in.cell`. Le pied de carte compte aussi les
+//      « abgerechnet » ; ce lot ecrit sur `gemeldet`. Une carte qui ne passe
+//      pas ce second filtre est refermee et on essaie la suivante, en
+//      disant a la fin pourquoi chacune a ete ecartee.
+// ------------------------------------------------------------
+async function kastenSuchen(page, o) {
+  const kandidaten = [];
+  for (let d = 0; d < 7; d++) {
+    for (const c of await karteBesetzung(page, d)) {
+      kandidaten.push({ d, i: c.i, titel: c.titel, uhrzeit: c.uhrzeit, benannt: c.benannt, reihen: c.reihen });
+    }
+  }
+  const besetzt = kandidaten.filter((c) => c.benannt > 0).sort((a, b) => b.benannt - a.benannt);
+  if (!besetzt.length) {
+    return {
+      ok: false,
+      grund: kandidaten.length
+        ? `aucune des ${kandidaten.length} carte(s) de la semaine de travail ne porte un poste POURVU : le pied « n/m » de chaque carte rend m = 0 (${kandidaten.filter((c) => c.reihen).length} carte(s) portent pourtant des postes, tous ouverts). Il manque un plan dont les hommes n ont pas ete ecartes par la porte au jour cible.`
+        : "la semaine de travail ne porte aucune carte",
+      kandidaten: kandidaten.slice(0, 8),
+    };
+  }
+  const gepruefte = [];
+  for (const k of besetzt.slice(0, 8)) {
+    const auf = await kastenOeffnen(page, o, k);
+    if (!auf.ok) { gepruefte.push({ ...k, warum: auf.grund }); continue; }
+    const zeilen = await teamZeilen(page, auf.abschnitt) || [];
+    const mitName = zeilen.filter((z) => norm(z.gemeldet));
+    await kastenSchliessen(page);
+    await o.attendre(400);
+    if (mitName.length) {
+      return { ok: true, d: k.d, i: auf.i, titel: k.titel, uhrzeit: k.uhrzeit,
+        benannt: k.benannt, reihen: k.reihen, namen: mitName.length, verworfene: gepruefte };
+    }
+    gepruefte.push({ ...k, warum: `le Kasten ouvert ne rend aucun « gemeldet » sur ce jour (${zeilen.length} ligne(s) lue(s)) : le pied de carte comptait des « abgerechnet »` });
+  }
+  return {
+    ok: false,
+    grund: `aucune des ${gepruefte.length} carte(s) pourvues de la semaine de travail ne rend un nom dans les cellules du jour une fois ouverte : ${gepruefte.slice(0, 3).map((g) => `« ${g.titel} » ${g.uhrzeit} — ${g.warum}`).join(" ; ")}`,
+    gepruefte,
+  };
+}
+
+/** Rouvre le Kasten de travail et rend l index de la section du jour. */
+async function kastenOeffnen(page, o, k) {
+  const s = await kartenLesen(page, k.d);
+  const karte = (s.karten || []).find((c) => norm(c.titel) === norm(k.titel) && norm(c.uhrzeit) === norm(k.uhrzeit))
+    || (s.karten || [])[k.i];
+  if (!karte) return { ok: false, grund: `la colonne n° ${k.d} ne porte plus la carte « ${k.titel} » ${k.uhrzeit}` };
+  if (!await karteOeffnen(page, k.d, karte.i)) return { ok: false, grund: "la carte ne s ouvre pas au clic sur son nom" };
+  await o.attendre(1300);
+  const ab = await tagAbschnitt(page, k.d);
+  if (!ab.ok) return { ok: false, grund: `la section du jour manque au Kasten ouvert : ${ab.grund}` };
+  return { ok: true, i: karte.i, abschnitt: ab.index, karte };
+}
+
+// ------------------------------------------------------------
+//  LA SECTION DU JOUR : l equipe, sa colonne « mit Auto », le Material.
+// ------------------------------------------------------------
+const teamZeilen = (page, ab) => page.evaluate((ab) => {
+  const tg = [...document.querySelectorAll("#k2-detail .k2-day")][ab];
+  if (!tg) return null;
+  return [...tg.querySelectorAll("table.k2-team:not(.k2-mat) tbody tr")].map((tr, i) => {
+    const sel = tr.querySelector("select.k2-in.cell");
+    const inp = [...tr.querySelectorAll("input.k2-in.cell")];
+    const chk = tr.querySelector("td.k2-auto input[type=checkbox]");
+    return {
+      i,
+      funktion: sel ? sel.value : "",
+      gemeldet: inp[0] ? inp[0].value : "",
+      auto: chk ? !!chk.checked : null,
+      auto_gesperrt: chk ? !!chk.disabled : null,
+    };
+  });
+}, ab);
+
+/** Coche (ou decoche) la case « mit Auto » d une ligne. Un `input` de type
+ *  checkbox n obeit qu a un VRAI clic : poser `checked` a la main ne
+ *  declencherait pas le `onChange` de React. */
+const autoSetzen = (page, ab, zeile, wert) => page.evaluate(({ ab, zeile, wert }) => {
+  const tg = [...document.querySelectorAll("#k2-detail .k2-day")][ab];
+  if (!tg) return { ok: false, grund: `la section du jour n° ${ab} manque au Kasten` };
+  const tr = [...tg.querySelectorAll("table.k2-team:not(.k2-mat) tbody tr")][zeile];
+  if (!tr) return { ok: false, grund: `la ligne d equipe n° ${zeile} manque` };
+  const chk = tr.querySelector("td.k2-auto input[type=checkbox]");
+  if (!chk) return { ok: false, grund: "la colonne « mit Auto » (td.k2-auto) manque a la ligne" };
+  if (chk.disabled) return { ok: false, grund: "la case « mit Auto » est fermee (disabled) : ce profil n ecrit pas le plan" };
+  if (!!chk.checked === !!wert) return { ok: true, schon: true };
+  chk.scrollIntoView({ block: "center" });
+  const r = chk.getBoundingClientRect();
+  chk.click();
+  return { ok: true, schon: false, rechteck: { x: Math.round(r.x), y: Math.round(r.y), w: Math.round(r.width), h: Math.round(r.height) } };
+}, { ab, zeile, wert });
+
+const matZeilen = (page, ab) => page.evaluate((ab) => {
+  const tg = [...document.querySelectorAll("#k2-detail .k2-day")][ab];
+  if (!tg) return null;
+  const t = tg.querySelector("table.k2-team.k2-mat");
+  if (!t) return [];
+  return [...t.querySelectorAll("tbody tr")].map((tr, i) => {
+    const name = tr.querySelector('input[list="k2-matnames"]');
+    const mg = [...tr.querySelectorAll("input.mat-mg")];
+    return {
+      i,
+      name: name ? name.value : "",
+      menge: mg[0] ? mg[0].value : "",
+      einheit: mg[1] ? mg[1].value : "",
+      marken: [...tr.querySelectorAll(".wchip")].map((c) => (c.innerText || "").replace(/\s+/g, " ").trim()).slice(0, 3),
+    };
+  });
+}, ab);
+
+/** « + Material » : LE `button.btn-addp` DE LA SECTION QUI N EST PAS DANS
+ *  `.k2-teamwrap`. Le premier, lui, est « + Mitarbeiter » et vit dans le
+ *  cadre de la table d equipe (App.jsx:6600). Viser la classe seule
+ *  ajouterait un homme la ou l on veut une position de materiel. */
+const matAnlegen = (page, ab) => page.evaluate((ab) => {
+  const tg = [...document.querySelectorAll("#k2-detail .k2-day")][ab];
+  if (!tg) return { ok: false, grund: `la section du jour n° ${ab} manque au Kasten` };
+  const b = [...tg.querySelectorAll("button.btn-addp")].find((x) => !x.closest(".k2-teamwrap"));
+  if (!b) return { ok: false, grund: "le bouton « + Material » n est pas offert (droit d ecriture du domaine material ?)" };
+  if (b.disabled) return { ok: false, grund: "le bouton « + Material » est ferme (disabled)" };
+  b.scrollIntoView({ block: "center" });
+  b.click();
+  return { ok: true, label: (b.innerText || "").replace(/\s+/g, " ").trim() };
+}, ab);
+
+const matSetzen = (page, ab, zeile, feld, wert) => page.evaluate(({ ab, zeile, feld, wert }) => {
+  const tg = [...document.querySelectorAll("#k2-detail .k2-day")][ab];
+  if (!tg) return { ok: false, grund: "section du jour absente" };
+  const t = tg.querySelector("table.k2-team.k2-mat");
+  if (!t) return { ok: false, grund: "la table du Material n est pas rendue (aucune position sur ce jour)" };
+  const tr = [...t.querySelectorAll("tbody tr")][zeile];
+  if (!tr) return { ok: false, grund: `la position de Material n° ${zeile} manque` };
+  const el = feld === "name" ? tr.querySelector('input[list="k2-matnames"]')
+    : [...tr.querySelectorAll("input.mat-mg")][feld === "menge" ? 0 : 1];
+  if (!el) return { ok: false, grund: `le champ « ${feld} » manque a la position` };
+  if (el.readOnly) return { ok: false, grund: `le champ « ${feld} » est en lecture seule : ce profil n ecrit pas le Material` };
+  el.scrollIntoView({ block: "center" });
+  el.focus();
+  Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set.call(el, String(wert));
+  el.dispatchEvent(new Event("input", { bubbles: true }));
+  el.dispatchEvent(new Event("change", { bubbles: true }));
+  return { ok: true };
+}, { ab, zeile, feld, wert });
+
+/** Le jeton et le bandeau de Stellungnahme de l en-tete du Kasten ouvert. */
+const stellungnahmeSicht = (page) => page.evaluate(() => {
+  const k = document.querySelector("#k2-detail .bcard.k2") || document.querySelector("#k2-detail");
+  if (!k) return null;
+  const n = (e) => (e ? (e.innerText || "").replace(/\s+/g, " ").trim() : "");
+  const chip = [...k.querySelectorAll(".k2-head .wchip")].find((c) => (c.innerText || "").includes("✍"));
+  const band = k.querySelector(".k2-strip.st-banner");
+  return {
+    chip: chip ? n(chip) : null,
+    chip_titel: chip ? (chip.getAttribute("title") || "") : null,
+    banner: band ? n(band) : null,
+    banner_fett: band ? n(band.querySelector("b")) : null,
+  };
+});
+
+/** La ligne de la carte dans la mosaique : le nom, la fonction, et le 🚗
+ *  (`.wm-car`) que la carte pose quand la cellule porte « mit Auto ». */
+const karteCrew = (page, d, i) => page.evaluate(({ d, i }) => {
+  const col = [...document.querySelectorAll(".wm .wm-grid > .wm-col")][d];
+  const c = col ? [...col.querySelectorAll(".wm-card")][i] : null;
+  if (!c) return null;
+  const n = (e) => (e ? (e.innerText || "").replace(/\s+/g, " ").trim() : "");
+  return {
+    titel: n(c.querySelector(".wm-name")),
+    uhrzeit: n(c.querySelector(".wm-meta b")),
+    crew: [...c.querySelectorAll(".wm-crow")].map((r) => ({
+      nm: n(r.querySelector(".wm-ci b")), fn: n(r.querySelector(".wm-ci em")),
+      auto: !!r.querySelector(".wm-car"),
+    })),
+  };
+}, { d, i });
+
+// ------------------------------------------------------------
+//  LE BOARD « WER HAT NICHT BESTÄTIGT » (UnbestaetigtBoard.jsx).
+// ------------------------------------------------------------
+const zuBestaetigungen = async (page, o) => {
+  const nav = await zuVue(page, o, "unbest", { gruppe: "KOMMUNIKATION", label: "Bestätigungen" });
+  if (!nav.ok) return { ok: false, grund: `l ecran Bestätigungen n est pas atteint : ${nav.grund}` };
+  // La semaine de ce board est celle du WeekPicker, partagee avec le plan.
+  if (ZUSTAND.woche) {
+    const jetzt = await page.evaluate(() => { const s = document.querySelector(".wp select"); return s ? s.selectedIndex : null; });
+    if (jetzt !== ZUSTAND.woche.index) {
+      await feldSetzen(page, ".wp select", String(ZUSTAND.woche.index));
+      await o.attendre(1600);
+    }
+  }
+  const fin = Date.now() + 20000;
+  for (;;) {
+    const da = await page.evaluate(() => !!document.querySelector(".ub"));
+    if (da) break;
+    if (Date.now() > fin) return { ok: false, grund: "le board (.ub) ne se rend pas en 20 s apres l arrivee sur l ecran" };
+    await o.attendre(400);
+  }
+  await o.attendre(600);
+  return { ok: true, woche: await page.evaluate(() => { const s = document.querySelector(".wp select"); return s ? s.selectedIndex : null; }) };
+};
+
+const boardLesen = (page) => page.evaluate(() => {
+  const n = (e) => (e ? (e.innerText || "").replace(/\s+/g, " ").trim() : "");
+  const ub = document.querySelector(".ub");
+  if (!ub) return null;
+  const zeilen = [...ub.querySelectorAll(".ub-row")].map((r) => {
+    const st = r.querySelector(".ub-stufe");
+    const btn = r.querySelector(".ub-btns button");
+    return {
+      name: n(r.querySelector(".ub-name b")),
+      spaet: r.classList.contains("late"),
+      chips: [...r.querySelectorAll(".ub-name .ub-chip")].map(n),
+      // Un statut se lit dans sa PASTILLE, jamais dans le bouton qui propose
+      // l action : `.kf-chip` porte l escalade calculee par `relanceStufe`.
+      eskalation: [...r.querySelectorAll(".ub-meta .kf-chip")].map((c) => ({ text: n(c), klasse: String(c.className || "") })),
+      stufe_text: n(st),
+      stufe_klasse: st ? String(st.className || "") : "",
+      meta: n(r.querySelector(".ub-meta")).slice(0, 220),
+      erfassen_da: !!btn,
+      erfassen_gesperrt: btn ? !!btn.disabled : null,
+      erfassen_titel: btn ? (btn.getAttribute("title") || "") : "",
+      whatsapp_da: !!r.querySelector("a.btn-wa"),
+      panel_offen: !!r.querySelector(".ub-erf"),
+    };
+  });
+  const rueck = [...ub.querySelectorAll(".ub-rk")].map((r) => {
+    const p = r.querySelector(".bst-pill");
+    return {
+      name: n(r.querySelector(".ub-rk-main b")),
+      kopf: n(r.querySelector(".ub-rk-main > div")),
+      pille: p ? n(p) : null,
+      pille_klasse: p ? String(p.className || "") : "",
+      grund: n(r.querySelector(".bst-grund")),
+      meta: n(r.querySelector(".ub-meta")),
+      knoepfe: [...r.querySelectorAll(".ub-btns button")].map((b) => ({ text: n(b), klasse: String(b.className || ""), gesperrt: !!b.disabled })),
+    };
+  });
+  return {
+    zeilen,
+    rueck,
+    historie: [...ub.querySelectorAll(".ub-hist-i")].map((h) => ({ text: n(h), klasse: String(h.className || "") })),
+    hinweise: [...ub.querySelectorAll(".hint")].map(n).slice(0, 6),
+    abschnitte: [...ub.querySelectorAll(".sec .sec-t")].map(n),
+    refus_am_schirm: [...ub.querySelectorAll(".hint")].map(n).some((t) => /⛔/.test(t)),
+  };
+});
+
+/** Relit le board en boucle jusqu a ce que `pruefen(board)` soit vrai, ou
+ *  jusqu au plafond. Doctrine B : la saisie reste, la file reessaie, le
+ *  serveur converge — une ligne peut n arriver qu apres quelques secondes. */
+async function boardAbwarten(page, pruefen, { sekunden = 25, pas = 900 } = {}) {
+  const depart = Date.now();
+  let board = null;
+  for (;;) {
+    board = await boardLesen(page);
+    if (board && pruefen(board)) return { ok: true, board, gewartet_s: Math.round((Date.now() - depart) / 100) / 10 };
+    if (Date.now() - depart > sekunden * 1000) return { ok: false, board, gewartet_s: Math.round((Date.now() - depart) / 100) / 10 };
+    await warten(pas);
+  }
+}
+
+/** Ouvre le panneau « 💬 Rückmeldung erfassen » de la ligne du nom donne. */
+const erfassenOeffnen = (page, name) => page.evaluate((name) => {
+  const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+  const r = [...document.querySelectorAll(".ub .ub-row")].find((x) => n((x.querySelector(".ub-name b") || {}).innerText) === n(name));
+  if (!r) return { ok: false, grund: `aucune ligne au nom de « ${name} » sur le board` };
+  if (r.querySelector(".ub-erf")) return { ok: true, schon: true };
+  const b = r.querySelector(".ub-btns button");
+  if (!b) return { ok: false, grund: "la ligne ne porte aucun bouton « Rückmeldung erfassen »" };
+  if (b.disabled) return { ok: false, grund: `le bouton « Rückmeldung erfassen » est ferme : « ${b.getAttribute("title") || "sans motif"} »` };
+  b.scrollIntoView({ block: "center" });
+  b.click();
+  return { ok: true, schon: false };
+}, name);
+
+const erfassenPanel = (page, name) => page.evaluate((name) => {
+  const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+  const r = [...document.querySelectorAll(".ub .ub-row")].find((x) => n((x.querySelector(".ub-name b") || {}).innerText) === n(name));
+  const p = r ? r.querySelector(".ub-erf") : null;
+  if (!p) return null;
+  const sel = p.querySelector("select.inp");
+  return {
+    kopf: n((p.querySelector(".ub-erf-h") || {}).innerText),
+    quellen: sel ? [...sel.options].map((o) => o.value) : [],
+    quelle: sel ? sel.value : null,
+    grund: (() => { const t = p.querySelector("textarea"); return t ? t.value : null; })(),
+    knoepfe: [...p.querySelectorAll(".ub-erf-row button")].map((b) => ({
+      text: n(b.innerText), klasse: String(b.className || ""), gesperrt: !!b.disabled, titel: b.getAttribute("title") || "" })),
+    schichten: [...p.querySelectorAll(".ub-erf-s")].map((s) => n(s.innerText)).slice(0, 10),
+  };
+}, name);
+
+const panelFeldSetzen = (page, name, was, wert) => page.evaluate(({ name, was, wert }) => {
+  const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+  const r = [...document.querySelectorAll(".ub .ub-row")].find((x) => n((x.querySelector(".ub-name b") || {}).innerText) === n(name));
+  const p = r ? r.querySelector(".ub-erf") : null;
+  if (!p) return { ok: false, grund: "le panneau de saisie n est pas ouvert" };
+  if (was === "quelle") {
+    const sel = p.querySelector("select.inp");
+    if (!sel) return { ok: false, grund: "le selecteur de canal (Quelle) manque au panneau" };
+    const opt = [...sel.options].find((o) => o.value === String(wert));
+    if (!opt) return { ok: false, grund: `le canal « ${wert} » n est pas offert`, angeboten: [...sel.options].map((o) => o.value) };
+    Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value").set.call(sel, opt.value);
+    sel.dispatchEvent(new Event("change", { bubbles: true }));
+    return { ok: true };
+  }
+  const ta = p.querySelector("textarea");
+  if (!ta) return { ok: false, grund: "le champ Grund manque au panneau" };
+  ta.focus();
+  Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, "value").set.call(ta, String(wert));
+  ta.dispatchEvent(new Event("input", { bubbles: true }));
+  ta.dispatchEvent(new Event("change", { bubbles: true }));
+  return { ok: true };
+}, { name, was, wert });
+
+/** Le bouton « ✓ Ganze Woche bestätigt » du panneau (classe `bst-ok`, le
+ *  premier de `.ub-erf-row` — son voisin `bst-nein.solid` est le refus). */
+const ganzeWocheBestaetigen = (page, name) => page.evaluate((name) => {
+  const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+  const r = [...document.querySelectorAll(".ub .ub-row")].find((x) => n((x.querySelector(".ub-name b") || {}).innerText) === n(name));
+  const p = r ? r.querySelector(".ub-erf") : null;
+  if (!p) return { ok: false, grund: "le panneau de saisie n est pas ouvert" };
+  const b = [...p.querySelectorAll(".ub-erf-row button.bst-ok")].filter((x) => !x.classList.contains("mini"))[0];
+  if (!b) return { ok: false, grund: "le bouton « Ganze Woche bestätigt » manque au panneau" };
+  if (b.disabled) return { ok: false, grund: `le bouton « Ganze Woche bestätigt » est ferme : « ${b.getAttribute("title") || "sans motif"} »` };
+  b.scrollIntoView({ block: "center" });
+  b.click();
+  return { ok: true, label: n(b.innerText) };
+}, name);
+
+/** Un bouton de la file de validation : `bst-ok` = Validieren, `bst-nein` =
+ *  Verwerfen. On vise la CLASSE, jamais le libelle, qui est traduit. */
+const rueckKnopf = (page, name, klasse) => page.evaluate(({ name, klasse }) => {
+  const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+  const r = [...document.querySelectorAll(".ub .ub-rk")].find((x) => n((x.querySelector(".ub-rk-main b") || {}).innerText) === n(name));
+  if (!r) return { ok: false, grund: `aucune reponse en attente au nom de « ${name} » dans la file de validation` };
+  const b = r.querySelector(`.ub-btns button.${klasse}`);
+  if (!b) return { ok: false, grund: `la ligne de « ${name} » ne porte pas de bouton .${klasse} (droit d ecriture du domaine bestaetigung ?)` };
+  if (b.disabled) return { ok: false, grund: `le bouton .${klasse} est ferme (disabled)` };
+  b.scrollIntoView({ block: "center" });
+  b.click();
+  return { ok: true, label: n(b.innerText) };
+}, { name, klasse });
+
+// ------------------------------------------------------------
+//  LE NOM D UN HOMME DU BOARD, pris dans le monde joue quand il y est.
+//  `maName` rend le nom d affichage (« M01 Jonas Weber ») ; un nom du board
+//  qui ne serait pas du monde reste utilisable tel quel.
+// ------------------------------------------------------------
+const WELT_NAMEN = new Set((DATENSATZ.mitarbeiter || []).map((m) => m.name));
+const istWeltName = (nom) => WELT_NAMEN.has(norm(nom));
+
+/** Choisit un homme du board que ce lot n a pas encore employe. */
+function naechsterName(board) {
+  const kandidaten = (board.zeilen || [])
+    .filter((z) => z.name && z.erfassen_da && !z.erfassen_gesperrt && !ZUSTAND.benutzteNamen.has(z.name));
+  const ausWelt = kandidaten.find((z) => istWeltName(z.name));
+  const z = ausWelt || kandidaten[0];
+  if (!z) return null;
+  ZUSTAND.benutzteNamen.add(z.name);
+  return z.name;
+}
+
+// ============================================================
+//  LA TABLE DES GESTES. L ordre est celui de la chaine : la creation
+//  precede la modification, et la precondition precede le geste.
+// ============================================================
+export const GESTE = {
+
+  // ----------------------------------------------------------
+  //  S28 · Wochenplan — copier la semaine (+7 jours)
+  //
+  //  LE FAIT A RELIRE : une semaine de plus dans le selecteur, affichee,
+  //  aux quantiemes de la source decales de sept jours, portant le MEME
+  //  nombre de cartes et les MEMES chantiers. Le toast « Woche kopiert →
+  //  <tag> » nomme la cible et, le cas echeant, chaque homme que la porte a
+  //  ecarte au jour d arrivee (« ⛔ … kann nicht eingeplant werden — … ») :
+  //  son poste reste alors ouvert, la carte le dit « (offen) ».
+  //
+  //  ET CE POSTE OUVERT SE COMPTE EN CHIFFRES (17.09.2026). Il etait compte
+  //  en cherchant un nom VIDE dans l equipe de la carte. Ce nom ne peut pas
+  //  etre vide : la carte rend `{t.nm||tt("(offen)")}` (App.jsx:3872). Le
+  //  compte valait donc zero quoi qu il arrive, et le rapport affirmait
+  //  « zero poste ouvert » meme quand la porte en avait ouvert dix — sur le
+  //  fait meme que la fiche met en « Bords ». On compte desormais par le
+  //  pied de carte : `.wm-crow` (les postes) moins le denominateur de
+  //  `.wm-conf` (les postes POURVUS), et on croise avec les ⛔ du toast.
+  //
+  //  LA TRACE `woche_kopiert` part au journal (ecran PROTOKOLL), que
+  //  l Einsatzleitung ne porte pas dans son menu (DISPO_ALLOW.einsatzleiter,
+  //  roles.js:191). On le DIT dans `lu` au lieu de le taire, et le verdict
+  //  ne s appuie que sur ce que CET ecran rend.
+  // ----------------------------------------------------------
+  "einsatzleiter-plan-semaine-copier": async (page, o) => {
+    await toastsHorchen(page);
+    const kop = await wocheKopieren(page, o);
+    if (!kop.ok) {
+      return { statut: "BLOCKED", lu: kop.schritte, grund: kop.grund };
+    }
+    ZUSTAND.woche = { index: kop.ziel.index, tage: kop.ziel.tage, kw: kop.ziel.kw, karten: kop.ziel.karten };
+
+    const titelVon = (spalten) => spalten.flatMap((s) => (s.karten || []).map((c) => `${norm(c.titel)}|${norm(c.uhrzeit)}`));
+    const quelleTitel = titelVon(kop.quelle.spalten);
+    const zielTitel = titelVon(kop.ziel.spalten);
+    const fehlende = quelleTitel.filter((t) => !zielTitel.includes(t));
+    // LE POSTE ECARTE PAR LA PORTE RESTE OUVERT, et c est le bord meme de la
+    // fiche : « Un poste ecarte a la copie n efface pas le Kasten — il reste
+    // ouvert, visible « (offen) », a repourvoir a la main. »
+    // On ne le compte PLUS sur un nom vide (`.wm-ci b` rend « (offen) », il
+    // n est jamais vide : le compte valait toujours zero, et le rapport
+    // affirmait « zero poste ouvert » meme quand la porte en avait ouvert
+    // dix). On le compte sur les CHIFFRES du pied de carte — voir
+    // `karteBesetzung` — et on croise avec les ecartes que le toast nomme.
+    const offeneQuelle = kop.quelle.posten;
+    const offeneZiel = kop.ziel.posten;
+    const abgewiesene = (kop.alleTexte.match(/⛔[^·]*/g) || []).map((s) => s.trim());
+    const neuOffen = (offeneQuelle && offeneZiel && offeneQuelle.offen != null && offeneZiel.offen != null)
+      ? offeneZiel.offen - offeneQuelle.offen : null;
+
+    const lu = {
+      quelle: { tage: kop.quelle.tage, kw: kop.quelle.kw, karten: kop.quelle.karten, posten: offeneQuelle },
+      ziel: { tage: kop.ziel.tage, kw: kop.ziel.kw, karten: kop.ziel.karten, posten: offeneZiel },
+      poste_neu_offen: neuOffen,
+      wochen_im_waehler: kop.wochen_nachher,
+      toasts: kop.toasts,
+      abgewiesene_im_toast: abgewiesene.slice(0, 8),
+      abgewiesene_anzahl: abgewiesene.length,
+      kaesten_nicht_mitgekommen: fehlende.slice(0, 10),
+      knopf: kop.schritte.knopf,
+      verlauf_woche_kopiert: "la ligne part au journal (ecran PROTOKOLL) ; l Einsatzleitung ne porte pas cet ecran dans son menu, elle n est donc pas relisible ici",
+    };
+
+    const fehler = [];
+    // LE COMPTE DOIT ETRE LISIBLE POUR ETRE UNE PREUVE. Un pied de carte
+    // absent rend `offen = null` : on le DIT au lieu de rendre zero.
+    if (!offeneZiel || offeneZiel.offen == null) {
+      fehler.push(`le compte des postes ouverts de la semaine copiee n a pas pu etre lu : ${offeneZiel ? offeneZiel.unlesbar : "?"} carte(s) sans pied « n/m » (.wm-conf)`);
+    } else if (offeneQuelle && offeneQuelle.offen != null) {
+      // Le nombre de postes doit etre le MEME des deux cotes : la copie
+      // n efface aucune ligne, elle n en vide que le nom.
+      if (offeneZiel.posten !== offeneQuelle.posten) {
+        fehler.push(`la semaine copiee porte ${offeneZiel.posten} poste(s) d equipe au lieu des ${offeneQuelle.posten} de la source : la copie a perdu des lignes, pas seulement des noms`);
+      }
+      // LE CROISEMENT AVEC LE TOAST, DANS LA SEULE DIRECTION QUI SOIT SURE.
+      //  · un homme ecarte DOIT laisser un poste ouvert : `copyWeek` vide
+      //    `pd.gemeldet` et `pd.maId` et garde la ligne (App.jsx:1607-1609),
+      //    et la copie a deja vide `pd.abgerechnet` pour toutes les lignes
+      //    (l.1595) — le poste ne peut donc pas se retrouver « pourvu » par
+      //    un autre champ. Le toast qui nomme un ecarte sans qu aucun poste
+      //    ne s ouvre est le defaut que le bord de la fiche interdit.
+      //  · L INVERSE N EST PAS UNE FAUTE, et c est pourquoi il n est pas
+      //    juge : la copie efface `abgerechnet` sur TOUTES les lignes ; une
+      //    ligne de la source qui portait un « abgerechnet » sans
+      //    « gemeldet » comptait pourvue a la source et s ouvre a la cible
+      //    sans qu aucune porte l ait refusee. On le DIT dans `lu`.
+      if (neuOffen <= 0 && abgewiesene.length) {
+        fehler.push(`le toast ecarte ${abgewiesene.length} homme(s) (« ${abgewiesene[0]} ») mais la semaine copiee n ouvre aucun poste de plus que la source : le poste ecarte n a pas ete laisse ouvert`);
+      }
+      if (neuOffen > 0 && !abgewiesene.length) {
+        lu.poste_neu_offen_ohne_toast = `${neuOffen} poste(s) de plus sont ouverts sur la semaine copiee sans qu aucun ⛔ soit nomme. Ce n est pas juge : la copie vide « abgerechnet » sur toutes les lignes (App.jsx:1595), et une ligne de la source qui ne portait QUE ce champ comptait pourvue la-bas et s ouvre ici.`;
+      }
+    }
+    if (gleicheTage(kop.ziel.tage, kop.quelle.tage)) fehler.push("la semaine affichee apres la copie est encore la source");
+    if (!/kopiert|copi|copied/i.test(kop.alleTexte)) fehler.push(`aucun toast de copie relu (lu : « ${kop.alleTexte.slice(0, 140) || "aucun"} »)`);
+    if (kop.ziel.karten !== kop.quelle.karten) {
+      fehler.push(`la semaine copiee porte ${kop.ziel.karten} carte(s) au lieu des ${kop.quelle.karten} de la source`);
+    }
+    if (fehlende.length) fehler.push(`${fehlende.length} Kasten de la source manquent a la cible : ${fehlende.slice(0, 4).join(" ; ")}`);
+    if (fehler.length) return { statut: "FAIL", lu, grund: fehler.join(" ; ") };
+    return { statut: "PASS", lu };
+  },
+
+  // ----------------------------------------------------------
+  //  S29 · Wochenplan › Kasten — Material pose et colonne « mit Auto »
+  //
+  //  DEUX ECRITURES, DEUX BRANCHES : la case « mit Auto » passe par
+  //  `mutAuto` (App.jsx:4670), la ligne de Material par `mutMat`
+  //  (App.jsx:4721), qui refuse en NOMMANT le mois s il est clos. On joue
+  //  les deux sur la semaine de travail — en octobre, donc hors du mois que
+  //  le Drehbuch ferme le 04.10.
+  //
+  //  LE VERDICT SE PREND APRES UN RECHARGEMENT : relire un champ qu on
+  //  vient de remplir ne prouve que React. La case doit revenir cochee du
+  //  serveur, la position de Material doit revenir dans sa table, et la
+  //  CARTE de la mosaique doit porter le 🚗 (`.wm-car`) sur la ligne de
+  //  l homme — c est ce 🚗 que le profil Kraftstoff lira dans SA colonne.
+  //
+  //  17.09.2026 — LE VERDICT PORTE SUR LE CHANGEMENT, PLUS SUR L ETAT.
+  //  Deux fois, cette ancre pouvait rendre PASS SANS AVOIR RIEN ECRIT.
+  //   · « mit Auto » : le repli `vorher.find(z => norm(z.gemeldet))` pouvait
+  //     rendre une ligne DEJA cochee — `copyWeek` recopie `pd.auto` tel quel
+  //     (App.jsx:1594) — et l ancre « relisait » apres rechargement une case
+  //     qui etait vraie avant le geste. Desormais, quand aucune ligne nommee
+  //     n est a `false`, on DECOCHE puis on RECOCHE : deux ecritures, dont la
+  //     premiere est relue dans le DOM avant la seconde. La semaine de
+  //     travail est celle que ce lot vient de creer par la copie (+7), et
+  //     elle seule : ces deux ecritures ne touchent que ce que la recette a
+  //     fabrique. SI LA SECONDE ECHOUE, la ligne reste decochee et l ancre le
+  //     DIT dans son motif — elle ne promet pas une remise en place qu elle
+  //     ne peut pas garantir.
+  //   · le Material : la position portait le nom d un article DU MONDE, que
+  //     la copie de semaine recopie avec le bloc (`JSON.parse(JSON.stringify
+  //     (src.blocks))`). Si la source la portait deja, aucun « + Material »
+  //     n etait clique, aucun champ rempli, et la relecture apres
+  //     rechargement trouvait la ligne : PASS sur zero ecriture. Le nom pose
+  //     n appartient donc plus qu a CETTE execution
+  //     (`VT2609 BE · Probe <horodatage>`) : le retrouver deja present est
+  //     impossible autrement que par un rejeu, et ce cas-la se DIT au lieu de
+  //     se taire.
+  //
+  //  ET L ABSENCE DE MESURE N EST PLUS UNE MESURE REUSSIE. Le 🚗 de la carte
+  //  est annonce comme la preuve du cote Kraftstoff : quand la ligne de
+  //  l homme est introuvable sur la carte, l ancre echoue au lieu de passer
+  //  en silence.
+  // ----------------------------------------------------------
+  "einsatzleiter-plan-material-auto": async (page, o) => {
+    await toastsHorchen(page);
+    const w = await arbeitsWoche(page, o);
+    if (!w.ok) return { statut: "BLOCKED", lu: { woche: w }, grund: w.grund };
+
+    const gesucht = ZUSTAND.kasten || await kastenSuchen(page, o);
+    if (!gesucht.ok) return { statut: "BLOCKED", lu: { woche: w }, grund: gesucht.grund };
+    ZUSTAND.kasten = gesucht;
+
+    const auf = await kastenOeffnen(page, o, gesucht);
+    if (!auf.ok) return { statut: "BLOCKED", lu: { woche: w, kasten: gesucht }, grund: auf.grund };
+    const ab = auf.abschnitt;
+
+    const vorher = await teamZeilen(page, ab);
+    if (!vorher || !vorher.length) {
+      await kastenSchliessen(page);
+      return { statut: "BLOCKED", lu: { woche: w, kasten: gesucht }, grund: "le Kasten ouvert ne porte aucune ligne d equipe sur ce jour" };
+    }
+    const zielFrei = vorher.find((z) => norm(z.gemeldet) && z.auto === false);
+    const ziel = zielFrei || vorher.find((z) => norm(z.gemeldet));
+    if (!ziel) {
+      await kastenSchliessen(page);
+      return { statut: "BLOCKED", lu: { woche: w, kasten: gesucht, zeilen: vorher }, grund: "aucune ligne du jour ne porte de nom : « mit Auto » n a personne a qui s appliquer" };
+    }
+    const schonAuto = ziel.auto === true;
+
+    // 1) LA CASE « mit Auto » — ET UNE ECRITURE QUI SE VOIT.
+    //    Un seul clic quand la ligne est a `false` ; deux quand elle est deja
+    //    cochee, le premier servant de temoin (on relit `false` dans le DOM
+    //    avant de recocher). Sans ce temoin, le `true` relu apres
+    //    rechargement ne prouverait rien : il etait la avant le geste.
+    const autoSchritte = { wie: zielFrei ? "un clic (la ligne etait a false)" : "deux clics (decocher, relire, recocher)" };
+    if (zielFrei) {
+      autoSchritte.setzen = await autoSetzen(page, ab, ziel.i, true);
+      if (!autoSchritte.setzen.ok) {
+        await kastenSchliessen(page);
+        return { statut: "BLOCKED", lu: { woche: w, kasten: gesucht, zeile: ziel, mit_auto: autoSchritte }, grund: `« mit Auto » : ${autoSchritte.setzen.grund}` };
+      }
+      await o.attendre(SCHREIBEN_MS);
+    } else {
+      autoSchritte.aus = await autoSetzen(page, ab, ziel.i, false);
+      if (!autoSchritte.aus.ok) {
+        await kastenSchliessen(page);
+        return { statut: "BLOCKED", lu: { woche: w, kasten: gesucht, zeile: ziel, mit_auto: autoSchritte }, grund: `« mit Auto » (decochage temoin) : ${autoSchritte.aus.grund}` };
+      }
+      await o.attendre(SCHREIBEN_MS);
+      const zwischen = (await teamZeilen(page, ab) || [])[ziel.i] || null;
+      autoSchritte.zwischen = zwischen ? zwischen.auto : null;
+      if (!zwischen || zwischen.auto !== false) {
+        await kastenSchliessen(page);
+        return { statut: "FAIL", lu: { woche: w, kasten: gesucht, zeile: ziel, mit_auto: autoSchritte },
+          grund: `le decochage temoin de « mit Auto » sur « ${ziel.gemeldet} » n a pas pris : la case relue rend ${JSON.stringify(zwischen ? zwischen.auto : null)} au lieu de false. Aucune ecriture ne serait mesurable sur cette ligne.` };
+      }
+      autoSchritte.an = await autoSetzen(page, ab, ziel.i, true);
+      if (!autoSchritte.an.ok) {
+        await kastenSchliessen(page);
+        return { statut: "FAIL", lu: { woche: w, kasten: gesucht, zeile: ziel, mit_auto: autoSchritte },
+          grund: `« mit Auto » a ete decoche sur « ${ziel.gemeldet} » (Kasten « ${gesucht.titel} », jour n° ${gesucht.d} de la semaine ${JSON.stringify(w.tage)}, creee par ce lot) et N A PAS PU ETRE RECOCHE : ${autoSchritte.an.grund}. La ligne reste decochee.` };
+      }
+      await o.attendre(SCHREIBEN_MS);
+    }
+
+    // 2) LA LIGNE DE MATERIAL — sous un nom qui n appartient qu a ce lauf.
+    const matVorher = await matZeilen(page, ab) || [];
+    const artikel = {
+      name: `VT2609 BE · Probe ${ZUSTAND.marke}`,
+      einheit: ((DATENSATZ.material || {}).artikel || [])[0]?.einheit || "Satz",
+    };
+    const schonMat = matVorher.find((m) => norm(m.name) === norm(artikel.name));
+    let matSchritte = { schon_da: !!schonMat, marke: ZUSTAND.marke };
+    if (!schonMat) {
+      const neu = await matAnlegen(page, ab);
+      matSchritte.angelegt = neu;
+      if (!neu.ok) {
+        const toasts = await toastsAbwarten(page, 5);
+        await kastenSchliessen(page);
+        return { statut: "BLOCKED", lu: { woche: w, kasten: gesucht, material: matVorher, toasts }, grund: `Material : ${neu.grund}` };
+      }
+      await o.attendre(900);
+      const nachAdd = await matZeilen(page, ab) || [];
+      const mi = nachAdd.length - 1;
+      if (mi < 0) {
+        const toasts = await toastsAbwarten(page, 6);
+        await kastenSchliessen(page);
+        const monat = toasts.find((t) => /Monat abgeschlossen|abgeschlossen: keine/i.test(t.text || ""));
+        return {
+          statut: "BLOCKED",
+          lu: { woche: w, kasten: gesucht, toasts },
+          grund: monat
+            ? `le mois du jour vise est clos, l app le nomme : « ${monat.text} » (matSperrt, App.jsx:4716)`
+            : "« + Material » a ete clique mais aucune position n est apparue dans table.k2-mat",
+        };
+      }
+      matSchritte.name = await matSetzen(page, ab, mi, "name", artikel.name);
+      matSchritte.menge = await matSetzen(page, ab, mi, "menge", "2");
+      matSchritte.einheit = await matSetzen(page, ab, mi, "einheit", artikel.einheit || "Satz");
+      await o.attendre(SCHREIBEN_MS);
+    }
+
+    const toastsNachSchreiben = await toastsHolen(page);
+
+    // 3) LE RECHARGEMENT : les deux faits reviennent-ils du serveur ?
+    await kastenSchliessen(page);
+    await o.attendre(600);
+    const inFlight = await schreibungenAbwarten(page, 90);
+    await page.reload({ waitUntil: "networkidle2" });
+    await o.attendre(3500);
+    await toastsHorchen(page);
+    const w2 = await arbeitsWoche(page, o);
+    if (!w2.ok) {
+      return { statut: "FAIL", lu: { woche: w, in_flight: inFlight, toasts: toastsNachSchreiben }, grund: `apres rechargement, la semaine de travail n est plus relisible : ${w2.grund}` };
+    }
+    const auf2 = await kastenOeffnen(page, o, gesucht);
+    if (!auf2.ok) {
+      return { statut: "FAIL", lu: { woche: w2, in_flight: inFlight }, grund: `apres rechargement : ${auf2.grund}` };
+    }
+    const nachZeilen = await teamZeilen(page, auf2.abschnitt) || [];
+    const nachMat = await matZeilen(page, auf2.abschnitt) || [];
+    const nachZeile = nachZeilen.find((z) => norm(z.gemeldet) === norm(ziel.gemeldet)) || null;
+    await kastenSchliessen(page);
+    await o.attendre(500);
+    // LA CARTE SE RETROUVE PAR SON TITRE ET SES HEURES, jamais par l index
+    // qu elle avait avant le rechargement : un filtre, un tri ou un Kasten de
+    // plus le deplacent, et la mesure du 🚗 tomberait dans le vide.
+    const spalteNach = await kartenLesen(page, gesucht.d);
+    const karteNach = (spalteNach.karten || [])
+      .find((c) => norm(c.titel) === norm(gesucht.titel) && norm(c.uhrzeit) === norm(gesucht.uhrzeit)) || null;
+    const crew = karteNach ? await karteCrew(page, gesucht.d, karteNach.i) : null;
+    const aufDerKarte = crew && crew.crew
+      ? (crew.crew.find((c) => norm(c.nm) === norm(ziel.gemeldet)) || null) : null;
+
+    const lu = {
+      woche: { tage: w2.tage, kw: w2.kw },
+      kasten: { tag_index: gesucht.d, titel: gesucht.titel, uhrzeit: gesucht.uhrzeit },
+      mit_auto: {
+        mann: ziel.gemeldet, vorher: ziel.auto, schon_gesetzt: schonAuto,
+        schritte: autoSchritte,
+        nach_reload: nachZeile ? nachZeile.auto : null,
+        karte_gefunden: !!karteNach,
+        auf_der_karte: aufDerKarte,
+      },
+      material: { gewollt: artikel.name, schritte: matSchritte, nach_reload: nachMat },
+      toasts: toastsNachSchreiben,
+      in_flight: inFlight,
+      kraftstoff_seite: "la colonne « mit Auto » se relit chez le profil Kraftstoff (Wochenplan en lecture seule) ; ce lauf ne joue pas ce compte, le fait est prouve ici par le 🚗 de la carte — et son ABSENCE de mesure est desormais une faute, pas un silence",
+    };
+
+    const fehler = [];
+    if (!nachZeile) fehler.push(`apres rechargement, aucune ligne au nom de « ${ziel.gemeldet} » dans le Kasten`);
+    else if (nachZeile.auto !== true) fehler.push(`la case « mit Auto » de « ${ziel.gemeldet} » revient a ${JSON.stringify(nachZeile.auto)} au lieu de true`);
+    // L ABSENCE DE MESURE N EST PAS UNE MESURE REUSSIE. `auf_der_karte` a
+    // null se lisait comme « pas de contradiction » et l ancre passait sans
+    // avoir jamais vu le 🚗 qu elle annonce comme preuve.
+    if (!karteNach) {
+      fehler.push(`apres rechargement, la carte « ${gesucht.titel} » ${gesucht.uhrzeit} est introuvable dans la colonne n° ${gesucht.d} : le 🚗 n a pas pu etre relu (lu : ${JSON.stringify((spalteNach.karten || []).map((c) => c.titel).slice(0, 6))})`);
+    } else if (!aufDerKarte) {
+      fehler.push(`la ligne de « ${ziel.gemeldet} » est introuvable sur la carte de la mosaique : le 🚗 (.wm-car) n a pas pu etre relu (equipe lue : ${JSON.stringify((crew && crew.crew || []).map((c) => c.nm).slice(0, 8))})`);
+    } else if (aufDerKarte.auto !== true) {
+      fehler.push("la carte de la mosaique ne porte pas le 🚗 (.wm-car) sur la ligne de cet homme");
+    }
+    const matDa = nachMat.some((m) => norm(m.name) === norm(artikel.name));
+    if (!matDa) fehler.push(`apres rechargement, la table du Material ne porte pas « ${artikel.name} » (lu : ${JSON.stringify(nachMat.map((m) => m.name))})`);
+    if (fehler.length) return { statut: "FAIL", lu, grund: fehler.join(" ; ") };
+    // UN REJEU SE DIT. Le nom pose n appartient qu a cette execution : le
+    // retrouver deja present veut dire que rien n a ete ecrit cette fois-ci.
+    if (schonMat) {
+      return { statut: "FAIL", lu,
+        grund: `la position « ${artikel.name} » etait DEJA dans la table du Material avant le geste : aucune ecriture n a ete faite, et le vert qui suivrait ne prouverait rien. Le nom porte pourtant la marque de ce lauf (${ZUSTAND.marke}) — l ancre est-elle rejouee sur le meme Kasten dans la meme session ?` };
+    }
+    return { statut: "PASS", lu };
+  },
+
+  // ----------------------------------------------------------
+  //  S29 · Wochenplan › Kasten — bandeau Stellungnahme ouverte
+  //
+  //  LA FONCTION EST UNE LECTURE, et sa precondition est une affaire
+  //  OUVERTE sur le chantier. Le monde joue (datensatz.json) n en porte
+  //  aucune : on la pose donc A L ECRAN, par la porte que l Einsatzleitung
+  //  a dans son menu (« Notation & Stellungnahme », `notation`, roles.js:191
+  //  et App.jsx:2034), puis on revient au Kasten LIRE ce que le plan en dit.
+  //
+  //  DEUX CHOSES A RELIRE, PAS UNE : le jeton `.wchip.amber` « ✍
+  //  Stellungnahme offen (N) » de l en-tete, dont le `title` porte les noms
+  //  concernes et la phrase « benannt heißt nicht schuldig », ET le bandeau
+  //  `<StellungnahmeBanner>` (`.k2-strip.st-banner`) qui nomme le Betreff et
+  //  distingue « Schuldfrage offen » de « Verschulden festgestellt ».
+  //
+  //  LE NOM SOUS LEQUEL L AFFAIRE SE POSE EST CELUI DU KASTEN, PAS CELUI DE
+  //  LA CARTE (17.09.2026). La carte de la mosaique affiche le titre DU JOUR
+  //  et retombe sur « — » quand le bloc n en porte aucun :
+  //  `clean(b.titles[d])||b.titles.find(Boolean)||"—"` (App.jsx:3814). Le
+  //  jeton et le bandeau, eux, se calculent sur le titre DU KASTEN :
+  //  `const title=b.titles.find(Boolean)||""` (App.jsx:5827), passe a
+  //  `hatOffeneStellungnahme(st,title)` (App.jsx:5848) et a
+  //  `<StellungnahmeBanner baustelle={title}/>` (App.jsx:5918), qui comparent
+  //  par NOM EXACT (`clean(s.baustelle).toLowerCase() === n`,
+  //  notation/logic.js:322-333) et rendent faux d office sur une chaine vide.
+  //  Poser l affaire sous le titre de la carte faisait donc diverger les deux
+  //  valeurs des qu un bloc portait des titres differents selon le jour, ou
+  //  qu il n en portait aucun : la recette relisait bien son affaire dans la
+  //  liste des ouvertes, revenait au Kasten, n y trouvait ni jeton ni
+  //  bandeau, et rendait FAIL contre une app qui avait raison.
+  //  On lit donc `input.k2-name` DANS LE KASTEN OUVERT (`kastenLesen().titel`)
+  //  et on emploie CETTE valeur. Un titre vide rend BLOCKED, pas FAIL : la
+  //  precondition ne peut pas etre posee, l app n est pas en cause.
+  //
+  //  RIEN N EST EFFACE. L affaire posee reste ouverte dans le staging : le
+  //  rapport la nomme pour que le pupitre la classe s il le veut.
+  // ----------------------------------------------------------
+  "einsatzleiter-plan-stellungnahme-banner": async (page, o) => {
+    await toastsHorchen(page);
+    const w = await arbeitsWoche(page, o);
+    if (!w.ok) return { statut: "BLOCKED", lu: { woche: w }, grund: w.grund };
+    const gesucht = ZUSTAND.kasten || await kastenSuchen(page, o);
+    if (!gesucht.ok) return { statut: "BLOCKED", lu: { woche: w }, grund: gesucht.grund };
+    ZUSTAND.kasten = gesucht;
+
+    // 1) l affaire est-elle deja au Kasten ? Et sous QUEL nom le Kasten la
+    //    cherchera-t-il ? Les deux se lisent dans le Kasten ouvert.
+    const auf0 = await kastenOeffnen(page, o, gesucht);
+    if (!auf0.ok) return { statut: "BLOCKED", lu: { woche: w, kasten: gesucht }, grund: auf0.grund };
+    const sicht0 = await stellungnahmeSicht(page);
+    const kastenName = norm((await kastenLesen(page)).titel || "");
+    await kastenSchliessen(page);
+    await o.attendre(500);
+
+    const schritte = { vorher: sicht0, karte_titel: gesucht.titel, kasten_titel: kastenName };
+    let betreff = null;
+
+    if (!kastenName) {
+      return { statut: "BLOCKED", lu: { woche: w, kasten: gesucht, schritte },
+        grund: `le Kasten de travail n a pas de nom (input.k2-name est vide ; la carte affiche « ${gesucht.titel} », qui est le repli « — » de la mosaique). Le jeton et le bandeau comparent par nom exact et rendent faux d office sur une chaine vide (notation/logic.js:322-333) : la precondition ne peut pas etre posee sur ce Kasten.` };
+    }
+
+    if (!sicht0 || (!sicht0.chip && !sicht0.banner)) {
+      // 2) la poser, a l ecran « Notation & Stellungnahme »
+      const nav = await zuVue(page, o, "notation", { gruppe: "PLANUNG", label: "Notation & Stellungnahme" });
+      schritte.navigation_notation = nav;
+      if (!nav.ok) {
+        return { statut: "BLOCKED", lu: schritte, grund: `la precondition manque et l ecran qui la pose n est pas atteint : ${nav.grund}` };
+      }
+      await o.attendre(1500);
+      const erfassen = await page.evaluate(() => {
+        const b = [...document.querySelectorAll(".sec-h button.btn-ghost")].find((x) => (x.innerText || "").includes("＋"))
+          || [...document.querySelectorAll("button.koo-sec-btn")][0];
+        if (!b) return { ok: false, grund: "l ecran Notation ne porte pas le bouton « ＋ Erfassen »" };
+        b.scrollIntoView({ block: "center" });
+        b.click();
+        return { ok: true, label: (b.innerText || "").replace(/\s+/g, " ").trim() };
+      });
+      schritte.erfassen_knopf = erfassen;
+      if (!erfassen.ok) return { statut: "BLOCKED", lu: schritte, grund: erfassen.grund };
+      await o.attendre(900);
+
+      betreff = `VT2609 BE · Vorfall ${kastenName} (Probe)`;
+      const form = await page.evaluate(({ baustelle, betreff }) => {
+        const f = document.querySelector(".st-formular");
+        if (!f) return { ok: false, grund: "le formulaire « Stellungnahme erfassen » (.st-formular) ne s ouvre pas" };
+        const setz = (el, v) => {
+          const proto = el.tagName === "TEXTAREA" ? HTMLTextAreaElement.prototype
+            : el.tagName === "SELECT" ? HTMLSelectElement.prototype : HTMLInputElement.prototype;
+          el.focus();
+          Object.getOwnPropertyDescriptor(proto, "value").set.call(el, String(v));
+          el.dispatchEvent(new Event("input", { bubbles: true }));
+          el.dispatchEvent(new Event("change", { bubbles: true }));
+        };
+        const eingaben = [...f.querySelectorAll(".fp-form input.inp")];
+        if (eingaben.length < 2) return { ok: false, grund: `le formulaire rend ${eingaben.length} champ(s) texte au lieu de deux (Baustelle, Betreff)` };
+        setz(eingaben[0], baustelle);
+        setz(eingaben[1], betreff);
+        const sel = f.querySelector(".st-verursacher select.inp");
+        let genannt = null;
+        if (sel) {
+          const opt = [...sel.options].find((x) => x.value);
+          if (opt) { setz(sel, opt.value); genannt = (opt.text || "").trim(); }
+        }
+        return { ok: true, baustelle, betreff, genannt, kandidaten: sel ? sel.options.length - 1 : 0 };
+      }, { baustelle: kastenName, betreff });
+      schritte.formular = form;
+      if (!form.ok) return { statut: "BLOCKED", lu: schritte, grund: form.grund };
+      await o.attendre(600);
+
+      await toastsHolen(page);
+      const gespeichert = await page.evaluate(() => {
+        const b = document.querySelector(".st-formular button.btn-prim");
+        if (!b || b.disabled) return false;
+        b.scrollIntoView({ block: "center" });
+        b.click();
+        return true;
+      });
+      schritte.speichern = gespeichert;
+      if (!gespeichert) return { statut: "BLOCKED", lu: schritte, grund: "le bouton « Speichern » du formulaire de Stellungnahme est absent ou ferme" };
+      await o.attendre(SCHREIBEN_MS);
+      schritte.toasts = await toastsAbwarten(page, 12);
+      const angelegt = await page.evaluate((betreff) => {
+        const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+        return [...document.querySelectorAll(".st-liste .kf-item-t")].map((x) => n(x.innerText)).some((t) => t.includes(betreff));
+      }, betreff);
+      schritte.in_der_liste = angelegt;
+      if (!angelegt) {
+        return { statut: "BLOCKED", lu: schritte,
+          grund: `la Stellungnahme « ${betreff} » ne se relit pas dans la liste des affaires ouvertes : la precondition du bandeau n a pas pu etre posee. Toasts : « ${(schritte.toasts || []).map((t) => t.text).join(" · ").slice(0, 160) || "aucun"} »` };
+      }
+      await schreibungenAbwarten(page, 60);
+    }
+
+    // 3) revenir au Kasten et LIRE le bandeau
+    const w2 = await arbeitsWoche(page, o);
+    if (!w2.ok) return { statut: "BLOCKED", lu: schritte, grund: `retour au plan impossible : ${w2.grund}` };
+    const auf = await kastenOeffnen(page, o, gesucht);
+    if (!auf.ok) return { statut: "BLOCKED", lu: schritte, grund: auf.grund };
+    const sicht = await stellungnahmeSicht(page);
+    await kastenSchliessen(page);
+
+    const lu = {
+      kasten: { karte_titel: gesucht.titel, kasten_titel: kastenName, uhrzeit: gesucht.uhrzeit, tag_index: gesucht.d },
+      baustelle_gesetzt: kastenName,
+      chip: sicht ? sicht.chip : null,
+      chip_titel: sicht ? sicht.chip_titel : null,
+      banner: sicht ? sicht.banner : null,
+      banner_betreff: sicht ? sicht.banner_fett : null,
+      betreff_gesetzt: betreff,
+      schritte,
+      nie_beim_mitarbeiter: "decision du 08.08.2026 : la Stellungnahme n est jamais montree au Mitarbeiter ; ce lauf ne la cherche donc pas de son cote",
+    };
+
+    if (!sicht || (!sicht.chip && !sicht.banner)) {
+      return { statut: "FAIL", lu,
+        grund: `le Kasten « ${kastenName} » ne rend ni le jeton « ✍ Stellungnahme offen » (.k2-head .wchip portant « ✍ ») ni le bandeau (.k2-strip.st-banner) alors qu une affaire ouverte porte exactement ce nom de chantier (lu dans input.k2-name, celui-la meme que hatOffeneStellungnahme compare)` };
+    }
+    const fehler = [];
+    if (!sicht.chip) fehler.push("le jeton « ✍ Stellungnahme offen » manque a l en-tete du Kasten (le bandeau, lui, est la)");
+    if (!sicht.banner) fehler.push("le bandeau .k2-strip.st-banner manque (le jeton, lui, est la)");
+    if (sicht.chip && !/✍/.test(sicht.chip)) fehler.push(`le jeton lu ne porte pas « ✍ » : « ${sicht.chip} »`);
+    if (fehler.length) return { statut: "FAIL", lu, grund: fehler.join(" ; ") };
+    return { statut: "PASS", lu };
+  },
+
+  // ----------------------------------------------------------
+  //  S29 · Fuhrpark — lire vehicules et Führerscheine en planifiant
+  //
+  //  UNE LECTURE, et deux faits a relire :
+  //   1. le MENU : neuf des onze vues du groupe FUHRPARK, « Versicherung »
+  //      (fzversicherung) et « Kfz-Kosten » (fzkosten) absentes — les deux
+  //      seuls ecrans du groupe qui portent des euros. On lit les
+  //      `data-view`, jamais les libelles : aucune langue ne les traduit.
+  //   2. le CONTENU : la Fahrzeugliste rend les immatriculations du monde,
+  //      l ecran Führerscheine rend SA TABLE et les noms du monde.
+  //  Rien ne s ecrit : FUHRPARK_SCHREIBT (roles.js:685) ne contient pas ce
+  //  profil, et c est le fait attendu.
+  //
+  //  LE MENU N EST PAS LA PAGE (17.09.2026). `zuVue` conclut sur la classe
+  //  `.on` de l entree du menu, c est-a-dire sur `view===id` (App.jsx:3072) :
+  //  c est l etat du MENU. L ecran Führerscheine n etait prouve QUE par la —
+  //  son texte etait lu, ses noms comptes, et aucune de ces deux mesures
+  //  n entrait dans le verdict. Un squelette, une erreur ou une page vide
+  //  passaient, pendant que la Fahrzeugliste, elle, etait bien contrôlee sur
+  //  son contenu : les deux moities du meme fait etaient mesurees a deux
+  //  poids. Elles le sont desormais au meme.
+  // ----------------------------------------------------------
+  "einsatzleiter-plan-fuhrpark-lecture": async (page, o) => {
+    const plan = await zumPlan(page, o);
+    if (!plan.ok) return { statut: "BLOCKED", lu: { navigation: plan }, grund: `le Wochenplan (d ou elle planifie) n est pas atteint : ${plan.grund}` };
+    await o.attendre(700);
+
+    const grp = await gruppenVues(page, "fzliste");
+    if (!grp) {
+      return { statut: "BLOCKED", lu: { menu: null },
+        grund: "aucun groupe du menu lateral ne porte l entree data-view=\"fzliste\" : le groupe FUHRPARK n est pas dans le menu de ce profil (ou le build servi ne pose pas encore data-view)" };
+    }
+
+    const navListe = await zuVue(page, o, "fzliste", { gruppe: "FUHRPARK", label: "Fahrzeugliste" });
+    if (!navListe.ok) return { statut: "BLOCKED", lu: { menu: grp, navigation: navListe }, grund: `l ecran Fahrzeugliste n est pas atteint : ${navListe.grund}` };
+    await o.attendre(1800);
+    const textListe = await texte(page);
+    const kennzeichen = (DATENSATZ.fahrzeuge || []).map((f) => f.kennzeichen).filter(Boolean);
+    const gelesen = kennzeichen.filter((k) => textListe.includes(k));
+
+    const navFs = await zuVue(page, o, "fzfuehrerschein", { gruppe: "FUHRPARK", label: "Führerscheine" });
+    let textFs = "";
+    let fsAufbau = null;
+    if (navFs.ok) {
+      await o.attendre(1800);
+      textFs = await texte(page);
+      // LE MENU N EST PAS LA PAGE. `zuVue` conclut sur la classe `.on` de
+      // l entree, c est-a-dire sur `view===id` (App.jsx:3072) : l ecran peut
+      // rendre un squelette, une erreur ou rien du tout. On lit donc la
+      // STRUCTURE de la Führerschein-Datenbank — sa table et ses lignes
+      // (FuhrparkBereich.jsx:852-896) — en plus de son contenu.
+      fsAufbau = await page.evaluate(() => {
+        const t = [...document.querySelectorAll("table.tbl")][0];
+        return { tabelle: !!t, zeilen: t ? t.querySelectorAll("tbody tr").length : 0,
+          abschnitte: [...document.querySelectorAll("section.sec")].length };
+      });
+    }
+    const maNamen = (DATENSATZ.mitarbeiter || []).map((m) => m.name);
+    const fsNamen = maNamen.filter((n) => textFs.includes(n));
+
+    const lu = {
+      menu_fuhrpark: { kopf: grp.kopf, vues: grp.vues, anzahl: grp.vues.length },
+      ohne_euro_schirme: {
+        fzversicherung: grp.vues.includes("fzversicherung"),
+        fzkosten: grp.vues.includes("fzkosten"),
+      },
+      fahrzeugliste: {
+        erreicht: navListe.ok, kennzeichen_der_welt: kennzeichen.length,
+        gelesen: gelesen.length, beispiele: gelesen.slice(0, 5),
+        seitentext: textListe.slice(0, 400),
+      },
+      fuehrerscheine: {
+        erreicht: navFs.ok, grund: navFs.ok ? "" : navFs.grund,
+        aufbau: fsAufbau,
+        namen_der_welt: maNamen.length,
+        namen_gelesen: fsNamen.length, beispiele: fsNamen.slice(0, 4),
+        seitentext: textFs.slice(0, 400),
+      },
+      schreibrecht: "FUHRPARK_SCHREIBT = master, chefin, fuhrpark (roles.js:685) : ce profil LIT, il n ecrit pas — les commandes d ecriture y sont neutralisees",
+    };
+
+    const fehler = [];
+    if (grp.vues.length !== 9) fehler.push(`le groupe FUHRPARK rend ${grp.vues.length} entree(s) au lieu de neuf : ${JSON.stringify(grp.vues)}`);
+    if (grp.vues.includes("fzversicherung")) fehler.push("« Versicherung » (fzversicherung) est offerte alors que la matrice ne la donne pas a ce profil");
+    if (grp.vues.includes("fzkosten")) fehler.push("« Kfz-Kosten » (fzkosten) est offerte alors que la matrice ne la donne pas a ce profil");
+    if (!navFs.ok) fehler.push(`l ecran Führerscheine n est pas atteint : ${navFs.grund}`);
+    // LES DEUX MOITIES DU MEME FAIT, MESUREES AU MEME POIDS (17.09.2026).
+    // La Fahrzeugliste etait contrôlee sur son CONTENU ; l ecran
+    // Führerscheine ne l etait que sur la classe `.on` du MENU — son texte
+    // etait lu, ses noms comptes, et rien de tout cela n entrait dans le
+    // verdict. Un ecran vide passait.
+    if (navFs.ok && (!fsAufbau || !fsAufbau.tabelle || !fsAufbau.zeilen)) {
+      fehler.push(`l ecran Führerscheine est actif dans le menu mais ne rend aucune ligne de sa table (lu : ${JSON.stringify(fsAufbau)}) : le menu a bascule, la page non`);
+    }
+    if (navFs.ok && !fsNamen.length) {
+      fehler.push(`l ecran Führerscheine ne rend aucun des ${maNamen.length} noms du monde (la Führerschein-Datenbank liste TOUS les Mitarbeiter, FuhrparkBereich.jsx:896)`);
+    }
+    if (!gelesen.length) fehler.push(`la Fahrzeugliste ne rend aucune des ${kennzeichen.length} immatriculations du monde`);
+    if (fehler.length) return { statut: "FAIL", lu, grund: fehler.join(" ; ") };
+    return { statut: "PASS", lu };
+  },
+
+  // ----------------------------------------------------------
+  //  S29 · Wochen-Übersicht & Wochenbilanz — lecture, huit blocs sur neuf
+  //
+  //  LE FAIT QUI TRANCHE : la Wochenbilanz de ce profil rend HUIT sections
+  //  numerotees, et le bloc 04 (« AUTO · KRAFTSTOFF », le seul de l ecran
+  //  qui porte des euros) n y est PAS. `showSec` (App.jsx:7508) filtre sur
+  //  `bilanzAbschnitte(drole)` ; la matrice decide seule (roles.js:600).
+  //  On lit les numeros dans `.sec-n` — des chiffres, dans toutes les
+  //  langues — jamais les titres.
+  //
+  //  Et la Wochen-Übersicht : la matrice des KW cliquables (`table.matrix`,
+  //  en-tetes `th.kwcol`) avec sa pastille « Übersicht · N MA · M Wochen ».
+  // ----------------------------------------------------------
+  "einsatzleiter-quartal-bilanz-lecture": async (page, o) => {
+    const navQ = await zuVue(page, o, "quartal", { gruppe: "PLANUNG", label: "Wochen-Übersicht" });
+    let uebersicht = null;
+    if (navQ.ok) {
+      await o.attendre(1800);
+      uebersicht = await page.evaluate(() => {
+        const n = (e) => (e ? (e.innerText || "").replace(/\s+/g, " ").trim() : "");
+        const t = document.querySelector("table.matrix");
+        return {
+          tabelle: !!t,
+          kw_spalten: t ? [...t.querySelectorAll("th.kwcol")].map((x) => n(x)).slice(0, 20) : [],
+          zeilen: t ? t.querySelectorAll("tbody tr").length : 0,
+          pille: n(document.querySelector(".plan-toolbar .conf-pill")),
+          archiv: !!document.querySelector(".plan-toolbar button.btn-ghost.sm"),
+        };
+      });
+    }
+
+    const navB = await zuVue(page, o, "bilanz", { gruppe: "PLANUNG", label: "Wochenbilanz" });
+    if (!navB.ok) {
+      return { statut: "BLOCKED", lu: { wochen_uebersicht: uebersicht, navigation_quartal: navQ, navigation_bilanz: navB },
+        grund: `l ecran Wochenbilanz n est pas atteint : ${navB.grund}` };
+    }
+    await o.attendre(2000);
+    const sektionen = await page.evaluate(() => [...document.querySelectorAll("section.sec")]
+      .map((s) => ({
+        n: ((s.querySelector(".sec-n") || {}).innerText || "").replace(/\s+/g, " ").trim(),
+        t: ((s.querySelector(".sec-t") || {}).innerText || "").replace(/\s+/g, " ").trim(),
+      }))
+      .filter((x) => /^\d{2}$/.test(x.n)));
+    const codes = sektionen.map((s) => s.n);
+    const SOLL = ["01", "02", "03", "05", "06", "07", "08", "09"];
+
+    const lu = {
+      wochen_uebersicht: uebersicht,
+      navigation_quartal: navQ,
+      bilanz_abschnitte: sektionen,
+      codes,
+      soll: SOLL,
+      bloc_04_da: codes.includes("04"),
+      seitentext: (await texte(page)).slice(0, 400),
+    };
+
+    const fehler = [];
+    if (!uebersicht || !uebersicht.tabelle) {
+      fehler.push(navQ.ok
+        ? "l ecran Wochen-Übersicht ne rend aucune matrice (table.matrix) : ni KW cliquables ni lignes"
+        : `l ecran Wochen-Übersicht n est pas atteint : ${navQ.grund}`);
+    } else if (!uebersicht.kw_spalten.length) {
+      fehler.push("la Wochen-Übersicht ne rend aucune colonne KW (th.kwcol)");
+    }
+    if (!codes.length) fehler.push("la Wochenbilanz ne rend aucune section numerotee (.sec-n)");
+    if (codes.includes("04")) fehler.push("le bloc 04 (AUTO · KRAFTSTOFF, le seul en euros) est RENDU alors que la matrice le refuse a ce profil");
+    const fehlend = SOLL.filter((c) => !codes.includes(c));
+    if (fehlend.length) fehler.push(`la Wochenbilanz ne rend pas les blocs ${fehlend.join(", ")} (lu : ${codes.join(", ") || "aucun"})`);
+    if (fehler.length) return { statut: "FAIL", lu, grund: fehler.join(" ; ") };
+    return { statut: "PASS", lu };
+  },
+
+  // ----------------------------------------------------------
+  //  S30 · Bestätigungen › Unbestätigt-Board — qui n a pas confirme
+  //
+  //  UNE LECTURE, et ce que la fiche annonce, ligne par ligne : un homme
+  //  par ligne (offen / pendeln / geändert), l anciennete de l envoi, la
+  //  deadline, la `stufe` d escalade, et la pastille que
+  //  `stundenBisNaechste` commande (elle suit LE TEMPS QUI RESTE avant la
+  //  Schicht la plus proche, pas le nombre de rappels).
+  //
+  //  UN STATUT SE LIT DANS SA PASTILLE. Les jetons d escalade sont des
+  //  `.kf-chip` du `.ub-meta` ; le bouton « 💬 Rückmeldung erfassen », lui,
+  //  PROPOSE une action et ne dit rien de l etat. On releve les deux
+  //  separement, et on note aussi si le refus d ecriture (S38) est affiche
+  //  a la place du bouton — ici il ne doit pas l etre.
+  // ----------------------------------------------------------
+  "einsatzleiter-unbest-board-lecture": async (page, o) => {
+    const w = await arbeitsWoche(page, o);
+    if (!w.ok) return { statut: "BLOCKED", lu: { woche: w }, grund: w.grund };
+    const nav = await zuBestaetigungen(page, o);
+    if (!nav.ok) return { statut: "BLOCKED", lu: { woche: w, navigation: nav }, grund: nav.grund };
+
+    const wart = await boardAbwarten(page, (b) => (b.zeilen || []).length > 0, { sekunden: 25 });
+    const board = wart.board;
+    if (!board) return { statut: "BLOCKED", lu: { woche: w }, grund: "le board (.ub) ne se lit pas" };
+
+    const lu = {
+      woche: { tage: w.tage, kw: w.kw, waehler_index: nav.woche },
+      abschnitte: board.abschnitte,
+      zeilen: board.zeilen.slice(0, 12),
+      zeilen_anzahl: board.zeilen.length,
+      offene_rueckmeldungen: board.rueck.length,
+      hinweise: board.hinweise,
+      refus_am_schirm: board.refus_am_schirm,
+      gewartet_s: wart.gewartet_s,
+    };
+
+    if (!board.zeilen.length) {
+      return { statut: "BLOCKED", lu,
+        grund: `aucun Mitarbeiter en attente sur la semaine affichee (quantiemes ${JSON.stringify(w.tage)}) : le board rend « ${(board.hinweise || [])[0] || "Alle eingeplanten Mitarbeiter haben ihre Woche bestätigt"} ». La fonction (une ligne par homme en attente, avec son anciennete et sa stufe) n a pas d objet ; il manque un plan dont les hommes n ont pas encore repondu.` };
+    }
+    const fehler = [];
+    if (board.refus_am_schirm) fehler.push(`le board affiche le refus d ecriture S38 (« ⛔ … ») alors que ce profil detient le domaine bestaetigung : ${JSON.stringify(board.hinweise)}`);
+    const ohneStufe = board.zeilen.filter((z) => !z.stufe_text);
+    if (ohneStufe.length) fehler.push(`${ohneStufe.length} ligne(s) sans jeton de stufe (.ub-stufe)`);
+    const ohneKnopf = board.zeilen.filter((z) => !z.erfassen_da);
+    if (ohneKnopf.length) fehler.push(`${ohneKnopf.length} ligne(s) sans bouton « Rückmeldung erfassen »`);
+    const gesperrt = board.zeilen.filter((z) => z.erfassen_gesperrt);
+    if (gesperrt.length) fehler.push(`${gesperrt.length} bouton(s) « Rückmeldung erfassen » fermes : « ${gesperrt[0].erfassen_titel} »`);
+    if (fehler.length) return { statut: "FAIL", lu, grund: fehler.join(" ; ") };
+    return { statut: "PASS", lu };
+  },
+
+  // ----------------------------------------------------------
+  //  S30 · Bestätigungen — « ⏰ Alle erinnern »
+  //
+  //  LE GESTE PASSE PAR UNE QUESTION : `frage()` nomme tous les
+  //  destinataires (UnbestaetigtBoard.jsx:176-181). Un clic qui ouvre une
+  //  boite ne rend ni erreur ni compte : on CONFIRME, puis on relit.
+  //
+  //  CE QU ON RELIT, ET POURQUOI C EST LE COMPTE (17.09.2026). La `stufe`
+  //  est PLAFONNEE : `stufeFuer = Math.min(3, 1 + rappels)` (rueck.js:34).
+  //  Des le troisieme rappel la classe reste `ub-stufe s3` et ne bouge plus.
+  //  Le second temoin — la simple presence du mot « erinnert » — ne detectait
+  //  que le passage de « aucun rappel » a « au moins un », et ce mot passe
+  //  par `tt()` (UnbestaetigtBoard.jsx:339). Sur un board deja relance deux
+  //  fois — le cas du rejeu de cette ancre seule sur la meme semaine de
+  //  travail, que l en-tete du lot annonce comme permis — un quatrieme
+  //  rappel bel et bien enregistre ne changeait ni la classe ni le mot, et
+  //  l ancre rendait FAIL « aucune ligne ne voit sa stufe monter ».
+  //  ON LIT DONC LE NOMBRE : le jeton rend « Stufe 3 · 4× erinnert »
+  //  (UnbestaetigtBoard.jsx:338-340) et le `4` vient de
+  //  `z.erinnerungen.length`, qui ne plafonne pas. Le « × » est litteral dans
+  //  le gabarit : aucune langue ne le traduit. La classe reste un temoin
+  //  valable pour les stufes 1 et 2, et l un OU l autre suffit.
+  //
+  //  LE TOAST NE JUGE PLUS. « Erinnerung gesendet » passe par `tt()`
+  //  (UnbestaetigtBoard.jsx:190) : sous un compte rendu en turc, en polonais
+  //  ou en roumain, le motif ecrit en dur rendait un rouge faux. Il est
+  //  releve dans `lu`, il ne pese plus dans le verdict.
+  //
+  //  LES ONGLETS wa.me. Pour chaque homme JOIGNABLE, l app ouvre un lien
+  //  wa.me pre-rempli dans un onglet (UnbestaetigtBoard.jsx:192-193). On
+  //  remplace `window.open` par un compteur AVANT le clic : on mesure alors
+  //  exactement ce que la fonction demande d ouvrir, sans laisser quinze
+  //  onglets derriere nous. Le monde VT2609 ne pose aucun telephone sur ses
+  //  quinze Mitarbeiter : la mesure attendue est zero, et c est un fait, pas
+  //  un contournement.
+  // ----------------------------------------------------------
+  "einsatzleiter-unbest-erinnern": async (page, o) => {
+    const w = await arbeitsWoche(page, o);
+    if (!w.ok) return { statut: "BLOCKED", lu: { woche: w }, grund: w.grund };
+    const nav = await zuBestaetigungen(page, o);
+    if (!nav.ok) return { statut: "BLOCKED", lu: { woche: w, navigation: nav }, grund: nav.grund };
+    await toastsHorchen(page);
+
+    const wart = await boardAbwarten(page, (b) => (b.zeilen || []).length > 0, { sekunden: 25 });
+    const vorher = wart.board;
+    if (!vorher || !vorher.zeilen.length) {
+      return { statut: "BLOCKED", lu: { woche: w, board: vorher },
+        grund: `aucun Mitarbeiter en attente sur la semaine affichee : le bouton « ⏰ Alle erinnern » n apparait que s il reste des gens a relancer (zuErinnern.length > 0, UnbestaetigtBoard.jsx:296)` };
+    }
+
+    // Le compteur d onglets wa.me, pose AVANT le clic.
+    await page.evaluate(() => {
+      window.__beWaLinks = [];
+      if (!window.__beOpenOriginal) {
+        window.__beOpenOriginal = window.open;
+        window.open = function (u) { window.__beWaLinks.push(String(u || "")); return null; };
+      }
+    });
+
+    const geklickt = await page.evaluate(() => {
+      const b = document.querySelector(".ub .sec-h .sec-act button.btn-dark");
+      if (!b) return { ok: false, grund: "le bouton « ⏰ Alle erinnern » n est pas offert (personne a relancer, ou domaine bestaetigung refuse)" };
+      if (b.disabled) return { ok: false, grund: "le bouton « ⏰ Alle erinnern » est ferme (disabled)" };
+      b.scrollIntoView({ block: "center" });
+      const r = b.getBoundingClientRect();
+      b.click();
+      return { ok: true, label: (b.innerText || "").replace(/\s+/g, " ").trim(),
+        rechteck: { x: Math.round(r.x), y: Math.round(r.y), w: Math.round(r.width), h: Math.round(r.height) } };
+    });
+    if (!geklickt.ok) {
+      await page.evaluate(() => { if (window.__beOpenOriginal) { window.open = window.__beOpenOriginal; window.__beOpenOriginal = null; } });
+      return { statut: "BLOCKED", lu: { woche: w, board_vorher: vorher.zeilen.slice(0, 8) }, grund: geklickt.grund };
+    }
+
+    const box = await frageAbwarten(page, 12);
+    if (!box) {
+      await page.evaluate(() => { if (window.__beOpenOriginal) { window.open = window.__beOpenOriginal; window.__beOpenOriginal = null; } });
+      return { statut: "FAIL", lu: { woche: w, knopf: geklickt },
+        grund: "le clic sur « ⏰ Alle erinnern » n ouvre aucune boite frage() : la fonction promet une question qui NOMME les destinataires" };
+    }
+    const bestaetigt = await frageOk(page);
+    const zu = await frageWeg(page, 15);
+    await o.attendre(SCHREIBEN_MS);
+    const toasts = await toastsAbwarten(page, 20);
+    const waLinks = await page.evaluate(() => {
+      const l = (window.__beWaLinks || []).slice(0, 6);
+      const n = (window.__beWaLinks || []).length;
+      if (window.__beOpenOriginal) { window.open = window.__beOpenOriginal; window.__beOpenOriginal = null; }
+      return { anzahl: n, beispiele: l };
+    });
+
+    // LE COMPTE DE RAPPELS D UNE LIGNE : « Stufe 3 · 4× erinnert » → 4. Le
+    // « × » est litteral dans le gabarit (UnbestaetigtBoard.jsx:339), le mot
+    // qui le suit est traduit — on ne lit donc que le chiffre. Une ligne sans
+    // rappel ne porte pas la mention du tout : c est zero, pas « inconnu ».
+    const erinnerZahl = (txt) => { const m = /(\d+)\s*×/.exec(String(txt || "")); return m ? +m[1] : 0; };
+    const stufeVon = (b, name) => { const z = (b.zeilen || []).find((x) => x.name === name); return z ? z.stufe_klasse : null; };
+    const zahlVon = (b, name) => { const z = (b.zeilen || []).find((x) => x.name === name); return z ? erinnerZahl(z.stufe_text) : null; };
+    const gestiegen = (b) => (vorher.zeilen || []).some((z) => {
+      const neu = (b.zeilen || []).find((x) => x.name === z.name);
+      if (!neu) return false;
+      // Le COMPTE d abord : il ne plafonne pas. La classe ensuite, qui reste
+      // un temoin valable tant que la stufe n a pas atteint son plafond de 3.
+      return erinnerZahl(neu.stufe_text) > erinnerZahl(z.stufe_text) || neu.stufe_klasse !== z.stufe_klasse;
+    });
+    const nach = await boardAbwarten(page, gestiegen, { sekunden: 30 });
+    const nachher = nach.board;
+
+    const lu = {
+      woche: { tage: w.tage, kw: w.kw },
+      knopf: geklickt,
+      frage: box,
+      bestaetigt,
+      frage_geschlossen: zu,
+      toasts,
+      wa_links: waLinks,
+      vorher: vorher.zeilen.map((z) => ({ name: z.name, stufe: z.stufe_text, klasse: z.stufe_klasse, erinnert: erinnerZahl(z.stufe_text) })),
+      nachher: nachher ? nachher.zeilen.map((z) => ({ name: z.name, stufe: z.stufe_text, klasse: z.stufe_klasse, erinnert: erinnerZahl(z.stufe_text) })) : null,
+      gewartet_s: nach.gewartet_s,
+      stichprobe: vorher.zeilen.length ? {
+        name: vorher.zeilen[0].name,
+        vorher: vorher.zeilen[0].stufe_klasse,
+        vorher_erinnert: erinnerZahl(vorher.zeilen[0].stufe_text),
+        nachher: nachher ? stufeVon(nachher, vorher.zeilen[0].name) : null,
+        nachher_erinnert: nachher ? zahlVon(nachher, vorher.zeilen[0].name) : null,
+      } : null,
+      toast_nicht_beweiskraeftig: "« Erinnerung gesendet » passe par tt() (UnbestaetigtBoard.jsx:190) : le toast est releve ici, il ne pese pas dans le verdict. La preuve est la montee du COMPTE de rappels, qui ne plafonne pas.",
+      andere_seite: "chaque homme recoit une App-Mitteilung dans SA langue (ttFor) ; ce lauf ne joue pas les comptes Mitarbeiter, le fait est prouve ici par la montee du compte de rappels",
+    };
+
+    const fehler = [];
+    if (!bestaetigt) fehler.push("le bouton de confirmation de la boite frage() n a pas pu etre clique (ferme ?)");
+    if (!zu) fehler.push("la boite frage() ne se referme pas apres la confirmation");
+    if (!nach.ok) {
+      fehler.push(`apres la confirmation, aucune ligne du board ne voit son compte de rappels monter (« N× erinnert ») ni sa classe de stufe changer, en ${nach.gewartet_s} s : la relance n est pas enregistree`);
+    }
+    if (fehler.length) return { statut: "FAIL", lu, grund: fehler.join(" ; ") };
+    return { statut: "PASS", lu };
+  },
+
+  // ----------------------------------------------------------
+  //  S30 · Bestätigungen — saisir une reponse au nom du Mitarbeiter
+  //
+  //  RIEN N EST APPLIQUE AU PLAN a ce stade : c est tout le sens de la file
+  //  de validation (befehle.js, `auswirkungen: OHNE`). Le fait a relire
+  //  n est donc PAS un statut vert dans le plan, mais une entree neuve dans
+  //  la section « WHATSAPP-RÜCKMELDUNGEN — VALIDIERUNG EINSATZLEITUNG »
+  //  (`.ub-rk`), au nom de l homme, avec sa pastille, son canal et son
+  //  « erfasst von ».
+  //
+  //  ET LE TOAST NE JUGE PAS. « Rückmeldung erfasst — wartet auf Validierung
+  //  durch die Einsatzleitung » passe par `tt()` (UnbestaetigtBoard.jsx:212) :
+  //  il est releve dans `lu`. Le verdict tient a l entree neuve dans `.ub-rk`,
+  //  a sa pastille verte et au motif qui s y relit.
+  //
+  //  LE CANAL EST UNE VALEUR, PAS UN MOT : on choisit l option `telefon`
+  //  par sa `value` (BESTAETIGUNG_QUELLEN, versionierung.js:183), et on
+  //  ecrit un motif meme s il n est pas exige — la Schicht visee est a
+  //  venir, donc le Mitarbeiter pourrait encore repondre lui-meme.
+  // ----------------------------------------------------------
+  "einsatzleiter-unbest-rueckmeldung-erfassen": async (page, o) => {
+    const w = await arbeitsWoche(page, o);
+    if (!w.ok) return { statut: "BLOCKED", lu: { woche: w }, grund: w.grund };
+    const nav = await zuBestaetigungen(page, o);
+    if (!nav.ok) return { statut: "BLOCKED", lu: { woche: w, navigation: nav }, grund: nav.grund };
+    await toastsHorchen(page);
+
+    const wart = await boardAbwarten(page, (b) => (b.zeilen || []).length > 0, { sekunden: 25 });
+    const vorher = wart.board;
+    if (!vorher || !vorher.zeilen.length) {
+      return { statut: "BLOCKED", lu: { woche: w, board: vorher },
+        grund: "aucun Mitarbeiter en attente sur la semaine affichee : il n y a personne pour qui saisir une reponse" };
+    }
+    const name = naechsterName(vorher);
+    if (!name) {
+      return { statut: "BLOCKED", lu: { woche: w, zeilen: vorher.zeilen.map((z) => z.name) },
+        grund: "aucune ligne du board n offre un bouton « Rückmeldung erfassen » ouvert pour un homme non encore employe par ce lot" };
+    }
+
+    const auf = await erfassenOeffnen(page, name);
+    if (!auf.ok) return { statut: "BLOCKED", lu: { woche: w, name }, grund: auf.grund };
+    await o.attendre(900);
+    const panel = await erfassenPanel(page, name);
+    if (!panel) return { statut: "FAIL", lu: { woche: w, name }, grund: "le clic sur « 💬 Rückmeldung erfassen » n ouvre aucun panneau (.ub-erf)" };
+
+    const quelle = await panelFeldSetzen(page, name, "quelle", "telefon");
+    const grundText = `VT2609 BE · telefonisch bestätigt (Probe ${new Date().toISOString().slice(0, 10)})`;
+    const grundGesetzt = await panelFeldSetzen(page, name, "grund", grundText);
+    await o.attendre(600);
+    const panelNach = await erfassenPanel(page, name);
+
+    const klick = await ganzeWocheBestaetigen(page, name);
+    if (!klick.ok) {
+      return { statut: "BLOCKED", lu: { woche: w, name, panel: panelNach, quelle, grund_gesetzt: grundGesetzt }, grund: klick.grund };
+    }
+    await o.attendre(SCHREIBEN_MS);
+    const toasts = await toastsAbwarten(page, 20);
+    const nach = await boardAbwarten(page, (b) => (b.rueck || []).some((r) => r.name === name), { sekunden: 30 });
+    const nachher = nach.board;
+    const eintrag = nachher ? (nachher.rueck || []).find((r) => r.name === name) : null;
+
+    ZUSTAND.zuValidieren = name;
+
+    const lu = {
+      woche: { tage: w.tage, kw: w.kw },
+      name,
+      panel: { quellen: panel.quellen, kopf: panel.kopf, schichten: panel.schichten,
+        knoepfe: panel.knoepfe, nach_eingabe: panelNach ? { quelle: panelNach.quelle, grund: panelNach.grund } : null },
+      geklickt: klick,
+      toasts,
+      wartet_auf_validierung: eintrag || null,
+      offene_rueckmeldungen_nachher: nachher ? nachher.rueck.length : null,
+      zeile_bleibt_offen: nachher ? (nachher.zeilen || []).some((z) => z.name === name) : null,
+      gewartet_s: nach.gewartet_s,
+      nichts_angewendet: "l erfassen n applique RIEN au plan : la reponse attend la validation (befehle.js, rueckmeldungErfassen)",
+      toast_nicht_beweiskraeftig: "« Rückmeldung erfasst — wartet auf Validierung … » passe par tt() (UnbestaetigtBoard.jsx:212) : le toast est releve ici, il ne pese pas dans le verdict. La preuve est l entree neuve dans la file .ub-rk, sa pastille verte et le motif qui s y relit.",
+      verlauf_whatsapp_rueckmeldung_erfasst: "la ligne est ecrite par le repository ; l ecran Verlauf n est pas dans le menu de ce profil",
+    };
+
+    const fehler = [];
+    if (quelle && quelle.ok === false) fehler.push(`le canal n a pas pu etre pose : ${quelle.grund}`);
+    if (!eintrag) {
+      fehler.push(`apres la saisie, aucune entree au nom de « ${name} » dans la file de validation en ${nach.gewartet_s} s (lu : ${JSON.stringify((nachher && nachher.rueck || []).map((r) => r.name))})`);
+    } else {
+      if (!/gruen|gr[üu]n/i.test(eintrag.pille_klasse)) fehler.push(`la pastille de l entree n est pas verte (« ${eintrag.pille} », classes « ${eintrag.pille_klasse} ») alors que la reponse saisie est « bestätigt »`);
+      if (!eintrag.grund || !eintrag.grund.includes("VT2609 BE")) {
+        fehler.push(`le motif saisi ne se relit pas sur l entree de la file (lu : « ${eintrag.grund || "rien"} »)`);
+      }
+    }
+    if (fehler.length) return { statut: "FAIL", lu, grund: fehler.join(" ; ") };
+    return { statut: "PASS", lu };
+  },
+
+  // ----------------------------------------------------------
+  //  S31 · Bestätigungen — « ✓ Validieren & übernehmen »
+  //
+  //  LE GESTE PASSE PAR UNE QUESTION (frage(), sans mot d irreversibilite :
+  //  la reponse reste revisable). On confirme, puis on relit TROIS faits :
+  //   1. l entree quitte la file de validation ;
+  //   2. elle entre dans « Zuletzt entschieden » avec la classe `validiert` ;
+  //   3. l homme QUITTE le board des non confirmes — sa semaine compte
+  //      desormais comme confirmee dans l app.
+  //  Le troisieme est le seul qui prouve que la reponse a ete APPLIQUEE au
+  //  plan ; les deux premiers ne prouveraient qu un changement d etat de la
+  //  file. Le toast « N Schichten übernommen » passe par `tt()`
+  //  (UnbestaetigtBoard.jsx:249) : il est releve dans `lu`, il ne juge pas —
+  //  sinon un compte rendu en turc ou en polonais rendrait un rouge faux.
+  // ----------------------------------------------------------
+  "einsatzleiter-unbest-valider": async (page, o) => {
+    const w = await arbeitsWoche(page, o);
+    if (!w.ok) return { statut: "BLOCKED", lu: { woche: w }, grund: w.grund };
+    const nav = await zuBestaetigungen(page, o);
+    if (!nav.ok) return { statut: "BLOCKED", lu: { woche: w, navigation: nav }, grund: nav.grund };
+    await toastsHorchen(page);
+
+    const wart = await boardAbwarten(page, (b) => (b.rueck || []).length > 0, { sekunden: 25 });
+    const vorher = wart.board;
+    if (!vorher || !vorher.rueck.length) {
+      return { statut: "BLOCKED", lu: { woche: w, board: vorher },
+        grund: "la file « WHATSAPP-RÜCKMELDUNGEN — VALIDIERUNG EINSATZLEITUNG » est vide : il n y a aucune reponse recueillie a appliquer. La precondition est la fonction « Rückmeldung erfassen », qui se joue juste avant dans ce lot." };
+    }
+    const bevorzugt = ZUSTAND.zuValidieren && vorher.rueck.find((r) => r.name === ZUSTAND.zuValidieren);
+    const eintrag = bevorzugt || vorher.rueck[0];
+    const name = eintrag.name;
+
+    const klick = await rueckKnopf(page, name, "bst-ok");
+    if (!klick.ok) return { statut: "BLOCKED", lu: { woche: w, name, file: vorher.rueck }, grund: klick.grund };
+
+    const box = await frageAbwarten(page, 12);
+    if (!box) {
+      return { statut: "FAIL", lu: { woche: w, name, geklickt: klick },
+        grund: "le clic sur « ✓ Validieren & übernehmen » n ouvre aucune boite frage() : la decision du 04.09 veut la question, meme sans mot d irreversibilite" };
+    }
+    const bestaetigt = await frageOk(page);
+    const zu = await frageWeg(page, 15);
+    await o.attendre(SCHREIBEN_MS);
+    const toasts = await toastsAbwarten(page, 25);
+
+    const nach = await boardAbwarten(page, (b) => !(b.rueck || []).some((r) => r.name === name), { sekunden: 35 });
+    const nachher = nach.board;
+    const historie = nachher ? (nachher.historie || []).filter((h) => h.text.includes(name)) : [];
+    const nochImBoard = nachher ? (nachher.zeilen || []).some((z) => z.name === name) : null;
+
+    const lu = {
+      woche: { tage: w.tage, kw: w.kw },
+      name,
+      eintrag_vorher: eintrag,
+      frage: box,
+      bestaetigt,
+      frage_geschlossen: zu,
+      toasts,
+      file_nachher: nachher ? nachher.rueck.map((r) => r.name) : null,
+      historie,
+      noch_unbestaetigt: nochImBoard,
+      gewartet_s: nach.gewartet_s,
+      andere_seite: "le statut de confirmation de l homme passe vert dans le plan, comme s il avait repondu lui-meme ; la preuve prise ici est sa SORTIE du board des non confirmes",
+      letzte_entscheidung_gilt: "un Mitarbeiter peut toujours repondre lui-meme apres coup et ecraser cette validation (UnbestaetigtBoard.jsx:502)",
+      toast_nicht_beweiskraeftig: "« N Schichten übernommen » passe par tt() (UnbestaetigtBoard.jsx:249) : le toast est releve ici, il ne pese pas dans le verdict. La preuve de l application au plan est la SORTIE de l homme du board des non confirmes, celle de l entree hors de la file, et sa classe « validiert » a l historique.",
+    };
+
+    const fehler = [];
+    if (!bestaetigt) fehler.push("le bouton de confirmation de la boite frage() n a pas pu etre clique");
+    if (!zu) fehler.push("la boite frage() ne se referme pas apres la confirmation");
+    if (!nach.ok) fehler.push(`l entree de « ${name} » est encore dans la file de validation apres ${nach.gewartet_s} s`);
+    if (!historie.some((h) => /validiert/.test(h.klasse))) {
+      fehler.push(`« Zuletzt entschieden » ne porte pas « ${name} » avec la classe « validiert » (lu : ${JSON.stringify((nachher && nachher.historie || []).map((h) => h.klasse))})`);
+    }
+    if (nochImBoard) {
+      fehler.push(`« ${name} » est encore sur le board des non confirmes : la reponse validee n a pas ete appliquee a toutes ses Schichten de la semaine`);
+    }
+    if (fehler.length) return { statut: "FAIL", lu, grund: fehler.join(" ; ") };
+    return { statut: "PASS", lu };
+  },
+
+  // ----------------------------------------------------------
+  //  S31 · Bestätigungen — « ✕ Verwerfen » (motif obligatoire)
+  //
+  //  DEUX FAITS QUI SE PROUVENT ENSEMBLE :
+  //   1. le motif est OBLIGATOIRE — la boite ouvre un champ (`eingabe:
+  //      { pflicht: true }`) et son bouton reste FERME tant qu il est vide.
+  //      On le mesure AVANT de remplir : un refus qu on ne verifie pas est
+  //      un refus qu on suppose.
+  //   2. rien n a change — la reponse quitte la file sans etre appliquee,
+  //      elle entre a l historique en « verworfen », et l homme RESTE sur
+  //      le board des non confirmes, comme si rien n avait ete saisi.
+  //
+  //  LA PRECONDITION est une reponse en attente. La fonction precedente a
+  //  vide la sienne en la validant : on en saisit donc une pour un AUTRE
+  //  homme, par le meme chemin d ecran, avant de la jeter.
+  // ----------------------------------------------------------
+  "einsatzleiter-unbest-verwerfen": async (page, o) => {
+    const w = await arbeitsWoche(page, o);
+    if (!w.ok) return { statut: "BLOCKED", lu: { woche: w }, grund: w.grund };
+    const nav = await zuBestaetigungen(page, o);
+    if (!nav.ok) return { statut: "BLOCKED", lu: { woche: w, navigation: nav }, grund: nav.grund };
+    await toastsHorchen(page);
+
+    const schritte = {};
+    let board = (await boardAbwarten(page, (b) => (b.zeilen || []).length > 0 || (b.rueck || []).length > 0, { sekunden: 25 })).board;
+    if (!board) return { statut: "BLOCKED", lu: { woche: w }, grund: "le board (.ub) ne se lit pas" };
+
+    // La precondition : une reponse en attente dans la file.
+    let name = (board.rueck || []).length ? board.rueck[0].name : null;
+    if (!name) {
+      const kandidat = naechsterName(board);
+      if (!kandidat) {
+        return { statut: "BLOCKED", lu: { woche: w, zeilen: (board.zeilen || []).map((z) => z.name) },
+          grund: "ni reponse en attente dans la file, ni ligne du board ouverte a la saisie : la precondition (une reponse recueillie) ne peut pas etre fabriquee" };
+      }
+      const auf = await erfassenOeffnen(page, kandidat);
+      schritte.panel = auf;
+      if (!auf.ok) return { statut: "BLOCKED", lu: { woche: w, name: kandidat, schritte }, grund: `la precondition n a pas pu etre posee : ${auf.grund}` };
+      await o.attendre(900);
+      schritte.quelle = await panelFeldSetzen(page, kandidat, "quelle", "telefon");
+      schritte.grund = await panelFeldSetzen(page, kandidat, "grund", "VT2609 BE · Rückmeldung zum Verwerfen (Probe)");
+      await o.attendre(600);
+      const klick = await ganzeWocheBestaetigen(page, kandidat);
+      schritte.erfasst = klick;
+      if (!klick.ok) return { statut: "BLOCKED", lu: { woche: w, name: kandidat, schritte }, grund: `la precondition n a pas pu etre posee : ${klick.grund}` };
+      await o.attendre(SCHREIBEN_MS);
+      const nachErf = await boardAbwarten(page, (b) => (b.rueck || []).some((r) => r.name === kandidat), { sekunden: 30 });
+      if (!nachErf.ok) {
+        return { statut: "BLOCKED", lu: { woche: w, name: kandidat, schritte, board: nachErf.board },
+          grund: `la reponse saisie pour « ${kandidat} » n arrive pas dans la file de validation en ${nachErf.gewartet_s} s : rien a ecarter` };
+      }
+      board = nachErf.board;
+      name = kandidat;
+    }
+    const eintragVorher = (board.rueck || []).find((r) => r.name === name) || null;
+    const zeileVorher = (board.zeilen || []).find((z) => z.name === name) || null;
+
+    const klick = await rueckKnopf(page, name, "bst-nein");
+    if (!klick.ok) return { statut: "BLOCKED", lu: { woche: w, name, schritte, file: board.rueck }, grund: klick.grund };
+
+    const box = await frageAbwarten(page, 12);
+    if (!box) {
+      return { statut: "FAIL", lu: { woche: w, name, schritte, geklickt: klick },
+        grund: "le clic sur « ✕ Verwerfen » n ouvre aucune boite frage() : la regle du 04.09 (A1-20) veut la question ET le motif" };
+    }
+    // LE MOTIF EST-IL VRAIMENT OBLIGATOIRE ? On le mesure avant de remplir.
+    const gesperrtOhneGrund = box.ok_gesperrt === true;
+    const ohneGrundVersuch = await frageOk(page);      // doit echouer : le bouton est ferme
+    const grundText = `VT2609 BE · Rückmeldung falsch zugeordnet (Probe ${new Date().toISOString().slice(0, 10)})`;
+    const eingegeben = await frageEingeben(page, grundText);
+    await o.attendre(500);
+    const boxNach = await frageSicht(page);
+    const bestaetigt = await frageOk(page);
+    const zu = await frageWeg(page, 15);
+    await o.attendre(SCHREIBEN_MS);
+    const toasts = await toastsAbwarten(page, 25);
+
+    const nach = await boardAbwarten(page, (b) => !(b.rueck || []).some((r) => r.name === name), { sekunden: 35 });
+    const nachher = nach.board;
+    const historie = nachher ? (nachher.historie || []).filter((h) => h.text.includes(name)) : [];
+    const nochImBoard = nachher ? (nachher.zeilen || []).some((z) => z.name === name) : null;
+
+    const lu = {
+      woche: { tage: w.tage, kw: w.kw },
+      name,
+      precondition: schritte,
+      eintrag_vorher: eintragVorher,
+      zeile_vorher: zeileVorher ? { stufe: zeileVorher.stufe_text, chips: zeileVorher.chips } : null,
+      frage: box,
+      motif_obligatoire: {
+        bouton_ferme_sans_motif: gesperrtOhneGrund,
+        clic_sans_motif_refuse: ohneGrundVersuch === false,
+        titre_du_bouton_ferme: box.ok_titel,
+        champ_de_saisie: box.eingabe,
+        bouton_ouvert_avec_motif: boxNach ? boxNach.ok_gesperrt === false : null,
+      },
+      motif_ecrit: eingegeben ? grundText : null,
+      bestaetigt,
+      frage_geschlossen: zu,
+      toasts,
+      file_nachher: nachher ? nachher.rueck.map((r) => r.name) : null,
+      historie,
+      noch_unbestaetigt: nochImBoard,
+      gewartet_s: nach.gewartet_s,
+      kein_rueckweg: "aucune porte de retour pour un Verwerfen : la file ne repropose jamais l entree, la reponse doit etre ressaisie (UnbestaetigtBoard.jsx:255-282)",
+    };
+
+    const fehler = [];
+    if (!box.eingabe) fehler.push("la boite de « Verwerfen » n ouvre aucun champ de motif alors que le motif est annonce obligatoire");
+    if (!gesperrtOhneGrund) fehler.push("le bouton de confirmation est OUVERT alors qu aucun motif n est saisi : le motif obligatoire ne l est pas");
+    if (ohneGrundVersuch === true) fehler.push("un clic sans motif a ete accepte par le bouton de la boite");
+    if (!eingegeben) fehler.push("le champ de motif de la boite n a pas pu etre rempli");
+    if (!bestaetigt) fehler.push("le bouton de confirmation reste ferme apres la saisie du motif");
+    if (!zu) fehler.push("la boite frage() ne se referme pas apres la confirmation");
+    if (!nach.ok) fehler.push(`l entree de « ${name} » est encore dans la file de validation apres ${nach.gewartet_s} s`);
+    if (!historie.some((h) => /verworfen/.test(h.klasse))) {
+      fehler.push(`« Zuletzt entschieden » ne porte pas « ${name} » avec la classe « verworfen » (lu : ${JSON.stringify((nachher && nachher.historie || []).map((h) => h.klasse))})`);
+    }
+    if (nochImBoard === false) {
+      fehler.push(`« ${name} » a QUITTE le board des non confirmes : un Verwerfen ne doit RIEN appliquer au plan`);
+    }
+    if (fehler.length) return { statut: "FAIL", lu, grund: fehler.join(" ; ") };
+    return { statut: "PASS", lu };
+  },
+};

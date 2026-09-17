@@ -1,0 +1,260 @@
+{
+  "joue_le": "2026-09-13T10:08:57.529Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-ks-m11-putzen",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-kraftstoff",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-10-07T09:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-ks-m11-putzen",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectee"
+        },
+        {
+          "ok": true,
+          "phrase": "ecran Kraftstoff (Leitstand) atteint"
+        },
+        {
+          "ok": true,
+          "phrase": "onglet « ⛽ Anfragen » actif"
+        },
+        {
+          "ok": true,
+          "phrase": "4 carte(s) « M11 Sarah Collins · VT2609-B03 Karlsruhe » — 2 ouverte(s), 2 sur la Schicht du 24/09/26"
+        },
+        {
+          "ok": false,
+          "phrase": "plus aucune Anfrage ouverte sur la Schicht du 24/09/26 — il en reste 1"
+        },
+        {
+          "ok": true,
+          "phrase": "les deux Anfragen ABGESCHLOSSEN de M11 sont intactes (lu : 2)"
+        }
+      ],
+      "mesures": {
+        "navi_wahl_planung_kraftstoff": {
+          "wo": "gruppe",
+          "imGruppe": 6,
+          "imMenu": 23
+        },
+        "avant": [
+          {
+            "i": 0,
+            "chips": [
+              "EINGEREICHT",
+              "UNGEWÖHNLICH",
+              "DIESE STRECKE WURDE FÜR DEN TAG BEREITS VERGÜTET"
+            ],
+            "horodatage": "24.09.2026 06:00",
+            "schicht": "🛠 Schicht: VT2609-B03 Karlsruhe · Donnerstag 24/09/26 · 06:00-18:00",
+            "ouverte": true,
+            "refus_inactif": false,
+            "sur_schicht_fausse": true,
+            "cible": true
+          },
+          {
+            "i": 1,
+            "chips": [
+              "EINGEREICHT",
+              "UNGEWÖHNLICH",
+              "DIESE STRECKE WURDE FÜR DEN TAG BEREITS VERGÜTET"
+            ],
+            "horodatage": "05.10.2026 06:00",
+            "schicht": "🛠 Schicht: VT2609-B03 Karlsruhe · Donnerstag 24/09/26 · 06:00-18:00",
+            "ouverte": true,
+            "refus_inactif": false,
+            "sur_schicht_fausse": true,
+            "cible": true
+          },
+          {
+            "i": 2,
+            "chips": [
+              "ABGESCHLOSSEN"
+            ],
+            "horodatage": "26.09.2026 06:00",
+            "schicht": "🛠 Schicht: VT2609-B03 Karlsruhe · Samstag 26/09/26 · 06:00-18:10",
+            "ouverte": false,
+            "refus_inactif": null,
+            "sur_schicht_fausse": false,
+            "cible": false
+          },
+          {
+            "i": 3,
+            "chips": [
+              "ABGESCHLOSSEN"
+            ],
+            "horodatage": "24.09.2026 06:00",
+            "schicht": "🛠 Schicht: VT2609-B03 Karlsruhe · Donnerstag 24/09/26 · 06:00-18:00",
+            "ouverte": false,
+            "refus_inactif": null,
+            "sur_schicht_fausse": true,
+            "cible": false
+          }
+        ],
+        "refus_0": {
+          "carte": {
+            "i": 0,
+            "chips": [
+              "EINGEREICHT",
+              "UNGEWÖHNLICH",
+              "DIESE STRECKE WURDE FÜR DEN TAG BEREITS VERGÜTET"
+            ],
+            "horodatage": "24.09.2026 06:00",
+            "schicht": "🛠 Schicht: VT2609-B03 Karlsruhe · Donnerstag 24/09/26 · 06:00-18:00",
+            "ouverte": true,
+            "refus_inactif": false,
+            "sur_schicht_fausse": true,
+            "cible": true
+          },
+          "trace": {
+            "idx": 0,
+            "ouvrir": {
+              "ok": true,
+              "texte": "✕ Ablehnen"
+            },
+            "motif": {
+              "ok": true,
+              "pose": 267
+            },
+            "declencher": {
+              "ok": true
+            },
+            "boite": {
+              "texte": "🗑 Anfrage ablehnen? × M11 Sarah Collins · VT2609-B03 Karlsruhe · Donnerstag · 24/09/26 · 0,00 € Ablehnungsgrund: „Doppelte Anfrage mit falscher Schicht-Zuordnung. Für den 05.10.2026 gibt es keine Sch",
+              "okLabel": "Ja, ablehnen",
+              "okAus": false
+            },
+            "valide": true
+          }
+        },
+        "refus_1": {
+          "carte": {
+            "i": 0,
+            "chips": [
+              "EINGEREICHT",
+              "UNGEWÖHNLICH",
+              "DIESE STRECKE WURDE FÜR DEN TAG BEREITS VERGÜTET"
+            ],
+            "horodatage": "24.09.2026 06:00",
+            "schicht": "🛠 Schicht: VT2609-B03 Karlsruhe · Donnerstag 24/09/26 · 06:00-18:00",
+            "ouverte": true,
+            "refus_inactif": true,
+            "sur_schicht_fausse": true,
+            "cible": true
+          },
+          "trace": {
+            "idx": 0,
+            "ouvrir": {
+              "ok": false,
+              "grund": "« ✕ Ablehnen » est INACTIF — un justificatif joint n'a pas ete ouvert (dateiGeprueft)"
+            }
+          }
+        },
+        "refus_2": {
+          "carte": {
+            "i": 0,
+            "chips": [
+              "EINGEREICHT",
+              "UNGEWÖHNLICH",
+              "DIESE STRECKE WURDE FÜR DEN TAG BEREITS VERGÜTET"
+            ],
+            "horodatage": "24.09.2026 06:00",
+            "schicht": "🛠 Schicht: VT2609-B03 Karlsruhe · Donnerstag 24/09/26 · 06:00-18:00",
+            "ouverte": true,
+            "refus_inactif": true,
+            "sur_schicht_fausse": true,
+            "cible": true
+          },
+          "trace": {
+            "idx": 0,
+            "ouvrir": {
+              "ok": false,
+              "grund": "« ✕ Ablehnen » est INACTIF — un justificatif joint n'a pas ete ouvert (dateiGeprueft)"
+            }
+          }
+        },
+        "refus_3": {
+          "carte": {
+            "i": 0,
+            "chips": [
+              "EINGEREICHT",
+              "UNGEWÖHNLICH",
+              "DIESE STRECKE WURDE FÜR DEN TAG BEREITS VERGÜTET"
+            ],
+            "horodatage": "24.09.2026 06:00",
+            "schicht": "🛠 Schicht: VT2609-B03 Karlsruhe · Donnerstag 24/09/26 · 06:00-18:00",
+            "ouverte": true,
+            "refus_inactif": true,
+            "sur_schicht_fausse": true,
+            "cible": true
+          },
+          "trace": {
+            "idx": 0,
+            "ouvrir": {
+              "ok": false,
+              "grund": "« ✕ Ablehnen » est INACTIF — un justificatif joint n'a pas ete ouvert (dateiGeprueft)"
+            }
+          }
+        },
+        "refus_traces": 4,
+        "apres": [
+          {
+            "i": 0,
+            "chips": [
+              "EINGEREICHT",
+              "UNGEWÖHNLICH",
+              "DIESE STRECKE WURDE FÜR DEN TAG BEREITS VERGÜTET"
+            ],
+            "horodatage": "05.10.2026 06:00",
+            "schicht": "🛠 Schicht: VT2609-B03 Karlsruhe · Donnerstag 24/09/26 · 06:00-18:00",
+            "ouverte": true,
+            "refus_inactif": false,
+            "sur_schicht_fausse": true,
+            "cible": true
+          },
+          {
+            "i": 1,
+            "chips": [
+              "ABGESCHLOSSEN"
+            ],
+            "horodatage": "26.09.2026 06:00",
+            "schicht": "🛠 Schicht: VT2609-B03 Karlsruhe · Samstag 26/09/26 · 06:00-18:10",
+            "ouverte": false,
+            "refus_inactif": null,
+            "sur_schicht_fausse": false,
+            "cible": false
+          },
+          {
+            "i": 2,
+            "chips": [
+              "ABGELEHNT"
+            ],
+            "horodatage": "24.09.2026 06:00",
+            "schicht": "🛠 Schicht: VT2609-B03 Karlsruhe · Donnerstag 24/09/26 · 06:00-18:00",
+            "ouverte": false,
+            "refus_inactif": null,
+            "sur_schicht_fausse": true,
+            "cible": false
+          },
+          {
+            "i": 3,
+            "chips": [
+              "ABGESCHLOSSEN"
+            ],
+            "horodatage": "24.09.2026 06:00",
+            "schicht": "🛠 Schicht: VT2609-B03 Karlsruhe · Donnerstag 24/09/26 · 06:00-18:00",
+            "ouverte": false,
+            "refus_inactif": null,
+            "sur_schicht_fausse": true,
+            "cible": false
+          }
+        ]
+      },
+      "console_erreurs": []
+    }
+  ]
+}

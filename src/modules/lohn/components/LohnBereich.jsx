@@ -585,6 +585,16 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
   //  « unwiderruflich » à ce qui ne revient pas — le dire ici serait faux, et
   //  un avertissement faux use celui qui est vrai ailleurs.
   // ============================================================
+  // 17.09.2026 · n°159 — LA PERSONNE D'ABORD, LE SERVICE EN DERNIER RECOURS.
+  // Le domaine `lohn` est ouvert à master, chefin ET lohn : la Geschäftsführung
+  // qui libère un salaire s'inscrivait au Verlauf — et sonnait chez le
+  // Mitarbeiter — sous le nom de la Lohnbuchhaltung, pendant que la question de
+  // la reprise promet juste au-dessus « mit deinem Namen ». Un texte non vide
+  // gagnait avant que la porte n'ait pu regarder la session, exactement le
+  // court-circuit réparé le 03.09 dans `konfigSetzen`. Même geste qu'au
+  // Nachweis (`NachweisTab`) : le nom de session passe devant, et le nom du
+  // service reste le dernier recours quand aucune personne n'est nommée.
+  const freigabeAkteur = () => (verlaufAkteur() || {}).name || tt("Lohnbuchhaltung");
   const freigeben = async (name, auszahlung = null) => {
     // 05.09.2026 · S24 — LE CADENAS PARLE AVANT LA QUESTION. La porte refuse
     // de toute façon (`lohnRepository.dokumentSperre`, seule autorité) ; on ne
@@ -612,7 +622,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
       // la porte ne les recalcule pas. `res` et non `resA` : les Abzüge
       // n'entrent pas dans la question « cette ligne dit-elle un euro vrai ».
       await lohnRepository.freigeben({ monat: mk, mitarbeiterId: maIdVon(name), name,
-        akteur: tt("Lohnbuchhaltung"), drole, schreibRechte, stammdaten: sd, lohnRes: res });
+        akteur: freigabeAkteur(), drole, schreibRechte, stammdaten: sd, lohnRes: res });
       toast && toast(tt("Lohn freigegeben"));
     } catch (e) { toast && toast((e && e.message) || tt("Freigabe fehlgeschlagen"), "err"); }
   };
@@ -624,7 +634,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
     if (!a || !a.ok) return;
     try {
       await lohnRepository.freigabeZuruecknehmen({ monat: mk, mitarbeiterId: maIdVon(name),
-        grund: (a.text || "").trim(), akteur: tt("Lohnbuchhaltung"), drole, schreibRechte });
+        grund: (a.text || "").trim(), akteur: freigabeAkteur(), drole, schreibRechte });
       toast && toast(tt("Lohn-Freigabe zurückgenommen"));
     } catch (e) { toast && toast((e && e.message) || tt("Freigabe fehlgeschlagen"), "err"); }
   };
@@ -1306,7 +1316,13 @@ function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche }) {
   const pdf = async () => {
     try {
       const ma = maByName(sd, name);
-      if (!ma) { toast && toast(tt("Keine Einsätze für diesen Mitarbeiter.")); return; }
+      // 17.09.2026 — « un refus exige son motif » (09.08). Ici l'homme n'a pas
+      // de Stammsatz : envoyer chercher des Einsätze absents fait chercher au
+      // mauvais endroit, et le vrai manque est nommable.
+      // La phrase est celle que le Büro pose déjà sur un homme dont le
+      // Stammsatz a disparu (BueroTab.jsx l.530 et l.829) : même module,
+      // même fait, et elle vit dans les cinq langues.
+      if (!ma) { toast && toast(tt("Nicht mehr in den Stammdaten — die erfassten Stunden bleiben, der Name fehlt.")); return; }
       const [antraege, verwaltung, merk, buero, bkonfig] = await Promise.all([
         sGet("state:antraege", []), sGet("state:verwaltung", {}),
         sGet("state:nachweis", {}), bueroRepository.liste(),
@@ -1338,7 +1354,21 @@ function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche }) {
       // ============================================================
       const monate = alleMonate.filter((m) => istFreiMonat(m));
       const ohneFreigabe = alleMonate.filter((m) => !istFreiMonat(m));
-      if (!monate.length) { toast && toast(tt("Keine Einsätze für diesen Mitarbeiter.")); return; }
+      // 17.09.2026 — LE REFUS NOMMAIT LA MAUVAISE CAUSE. La même phrase
+      // « Keine Einsätze » sortait ici, où l'homme peut avoir des mois entiers
+      // d'Einsätze : ce qui manque alors n'est pas la donnée, c'est la
+      // Freigabe. Les deux cas se distinguent par `alleMonate`, que la
+      // fonction a déjà sous la main, et le compte des mois restés dehors est
+      // dit avec le motif — même correctif qu'au `NachweisTab` (R02/A13).
+      if (!monate.length) {
+        toast && toast(alleMonate.length
+          // « Lohn-Freigabe fehlt » est la clef que le module emploie déjà
+          // pour ce manque précis, et elle est traduite partout : le motif
+          // change bien de nom sans inventer une phrase allemande de plus.
+          ? `${tt("Lohn-Freigabe fehlt")}: ${ohneFreigabe.length} — ${ohneFreigabe.join(", ")}`
+          : tt("Keine Einsätze für diesen Mitarbeiter."));
+        return;
+      }
       // n°223 : la Vorlage-Serie voit aussi les fériés — mêmes sources que l'écran.
       const kategorienVon = (m) => kategorienAusDaten({ monat: m, ma, antraege,
         schulungen: (verwaltung && verwaltung.schulungen) || [], buero,

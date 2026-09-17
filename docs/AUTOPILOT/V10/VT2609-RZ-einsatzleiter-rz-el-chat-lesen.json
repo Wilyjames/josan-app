@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-11T19:19:41.111Z",
+  "joue_le": "2026-09-13T16:28:49.795Z",
   "rapport": "VT2609-RZ-einsatzleiter-rz-el-chat-lesen.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-einsatzleiter --filtre rz-el-chat-lesen",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -21,29 +21,35 @@
         },
         {
           "ok": true,
-          "phrase": "2026-10-06|mitarbeiter|16 · le Bureau relit, sur le fil « VT2609-B04 Saarbrücken », le message de M12 Ioana Dumitru (« [VT2609 2026-10-06|mitarbeiter|16] … »)"
+          "phrase": "2026-09-24|mitarbeiter|18 · le Bureau relit, sur le fil « VT2609-B05 Darmstadt », le message de M01 Jonas Weber (« [VT2609 2026-09-24|mitarbeiter|18] … »)"
         },
         {
           "ok": true,
-          "phrase": "2026-10-06|mitarbeiter|16 · le Bureau relit aussi la réponse de M13 Piotr Zieliński sur le même fil"
+          "phrase": "2026-09-24|mitarbeiter|18 · le Bureau relit aussi la réponse de M02 Emre Kaya sur le même fil"
         },
         {
           "ok": true,
-          "phrase": "2026-10-06|mitarbeiter|16 · M12 écrit au chat d'équipe (B04 06:00-18:00) avec M13 : message de gro : PASS"
+          "phrase": "2026-09-24|mitarbeiter|18 · M01 écrit au chat d'équipe (B05 06:00-18:00) avec M02 : message de gro : PASS"
         }
       ],
       "mesures": {
         "build_beim_start": {
-          "serviert": "C8sNuizA",
-          "seite": "C8sNuizA",
+          "serviert": "AmdIjOH3",
+          "seite": "AmdIjOH3",
           "nachgeladen": 0
+        },
+        "sprache": {
+          "gesetzt": false,
+          "vorher": "de",
+          "nachher": "de",
+          "grund": "déjà dans cette langue"
         },
         "chat_lesen_depart": {
           "ok": true,
           "gruppen": [
             "STEUERUNG",
             "PLANUNG",
-            "KOMMUNIKATION 22",
+            "KOMMUNIKATION",
             "MEINE AUFGABEN",
             "UNTERKUNFT & FAHRTEN",
             "FUHRPARK",
@@ -62,10 +68,10 @@
             "Material-QR",
             "Notation & Stellungnahme",
             "WhatsApp",
-            "Bestätigungen 14",
+            "Bestätigungen",
             "Durchführung",
-            "Mitteilungen 2",
-            "Anträge 6",
+            "Mitteilungen",
+            "Anträge",
             "Abwesenheiten",
             "Meine Aufgaben",
             "Unterkunft",
@@ -92,63 +98,81 @@
         },
         "chat_lesen_navi": {
           "ok": true,
-          "aktiv": "Mitteilungen 2",
+          "aktiv": "Mitteilungen",
           "gewollt": "Mitteilungen"
         },
-        "geste:2026-10-06|mitarbeiter|16:fils_vus": {
+        "geste:2026-09-24|mitarbeiter|18:fils_vus": {
           "ok": true,
           "cartes": [
-            "🏗 VT2609-B01 Frankfurt ARCHIVIERT 📅 05.10. ⏰ 13:00-19:00 Mo 👥 1 Mitarbeiter M03",
-            "🏗 VT2609-B07 Kaiserslautern ARCHIVIERT 📅 05.10. ⏰ 08:00-10:40 Mo 👥 1 Mitarbeiter M05",
-            "🏗 VT2609-B01 Frankfurt AKTIV 📅 06.10. ⏰ 08:00-19:46 Di 👥 1 Mitarbeiter M01",
-            "🏗 VT2609-B05 Darmstadt AKTIV 📅 06.10. ⏰ 06:00-18:00 Di 👥 1 Mitarbeiter M02",
-            "🏗 VT2609-B02 Mannheim AKTIV 📅 06.10. ⏰ 06:00-18:00 Di 👥 1 Mitarbeiter M06",
-            "🏗 VT2609-B07 Kaiserslautern AKTIV 📅 06.10. ⏰ 08:00-17:25 Di 👥 1 Mitarbeiter M07",
-            "🏗 VT2609-B03 Karlsruhe AKTIV 📅 06.10. ⏰ 06:00-18:00 Di 👥 1 Mitarbeiter M08",
-            "🏗 VT2609-B04 Saarbrücken AKTIV 📅 06.10. ⏰ 08:00-17:18 Di 👥 1 Mitarbeiter M09",
-            "🏗 VT2609-B03 Karlsruhe AKTIV 📅 06.10. ⏰ 08:00-12:41 Di 👥 1 Mitarbeiter M10",
-            "🏗 VT2609-B07 Kaiserslautern AKTIV 📅 06.10. ⏰ 06:00-17:40 Di 👥 1 Mitarbeiter M11",
-            "🏗 VT2609-B04 Saarbrücken AKTIV 📅 06.10. ⏰ 06:00-18:00 Di 👥 2 Mitarbeiter M12 M13",
-            "🏗 VT2609-B06 Nürnberg AKTIV 📅 06.10. ⏰ 13:00-19:00 Di 👥 1 Mitarbeiter M14",
-            "🏗 VT2609-B05 Darmstadt AKTIV 📅 07.10. ⏰ 08:00-12:58 Mi 👥 1 Mitarbeiter M01",
-            "🏗 VT2609-B05 Darmstadt AKTIV 📅 07.10. ⏰ 08:00-15:40 Mi 👥 1 Mitarbeiter M02",
-            "🏗 VT2609-B01 Frankfurt AKTIV 📅 07.10. ⏰ 08:00-17:16 Mi 👥 1 Mitarbeiter M03",
-            "🏗 VT2609-B01 Frankfurt AKTIV 📅 07.10. ⏰ 08:00-15:10 Mi 👥 1 Mitarbeiter M04",
-            "🏗 VT2609-B01 Frankfurt AKTIV 📅 07.10. ⏰ 08:00-16:30 Mi 👥 1 Mitarbeiter M05",
-            "🏗 VT2609-B06 Nürnberg AKTIV 📅 07.10. ⏰ 08:00-15:20 Mi 👥 1 Mitarbeiter M07",
-            "🏗 VT2609-B03 Karlsruhe AKTIV 📅 07.10. ⏰ 08:00-16:10 Mi 👥 1 Mitarbeiter M08",
-            "🏗 VT2609-B02 Mannheim AKTIV 📅 07.10. ⏰ 08:00-15:32 Mi 👥 1 Mitarbeiter M09",
-            "🏗 VT2609-B02 Mannheim AKTIV 📅 07.10. ⏰ 08:00-19:11 Mi 👥 1 Mitarbeiter M10",
-            "🏗 VT2609-B03 Karlsruhe AKTIV 📅 07.10. ⏰ 08:00-14:08 Mi 👥 1 Mitarbeiter M11",
-            "🏗 VT2609-B04 Saarbrücken AKTIV 📅 07.10. ⏰ 08:00-17:32 Mi 👥 1 Mitarbeiter M13",
-            "🏗 VT2609-B06 Nürnberg AKTIV 📅 07.10. ⏰ 08:00-14:52 Mi 👥 1 Mitarbeiter M14"
+            "🏗 VT2609-B05 Darmstadt AKTIV 1 NEU 📅 24.09. ⏰ 06:00-18:00 Do 👥 2 Mitarbeiter M01 M02",
+            "🏗 VT2609-B01 Frankfurt AKTIV 📅 24.09. ⏰ 06:00-18:00 Do 👥 2 Mitarbeiter M03 M04",
+            "🏗 VT2609-B01 Frankfurt AKTIV 📅 24.09. ⏰ 13:00-19:00 Do 👥 1 Mitarbeiter M05",
+            "🏗 VT2609-B02 Mannheim AKTIV 📅 24.09. ⏰ 06:00-18:00 Do 👥 1 Mitarbeiter M06",
+            "🏗 VT2609-B06 Nürnberg AKTIV 📅 24.09. ⏰ 06:00-18:00 Do 👥 2 Mitarbeiter M07 M14",
+            "🏗 VT2609-B03 Karlsruhe AKTIV 📅 24.09. ⏰ 06:00-18:00 Do 👥 2 Mitarbeiter M08 M11",
+            "🏗 VT2609-B02 Mannheim AKTIV 📅 24.09. ⏰ 06:00-18:16 Do 👥 1 Mitarbeiter M09",
+            "🏗 VT2609-B02 Mannheim AKTIV 📅 24.09. ⏰ 13:00-19:00 Do 👥 1 Mitarbeiter M10",
+            "🏗 VT2609-B04 Saarbrücken AKTIV 📅 24.09. ⏰ 06:00-18:00 Do 👥 2 Mitarbeiter M12 M13",
+            "🏗 VT2609-B06 Nürnberg AKTIV 📅 24.09. ⏰ 06:00-17:48 Do 👥 1 Mitarbeiter M15",
+            "🏗 VT2609-B01 Frankfurt AKTIV 📅 25.09. ⏰ 06:00-18:12 Fr 👥 1 Mitarbeiter M01",
+            "🏗 VT2609-B05 Darmstadt AKTIV 📅 25.09. ⏰ 13:00-19:00 Fr 👥 1 Mitarbeiter M02",
+            "🏗 VT2609-B01 Frankfurt AKTIV 📅 25.09. ⏰ 06:00-17:52 Fr 👥 1 Mitarbeiter M03",
+            "🏗 VT2609-B01 Frankfurt AKTIV 📅 25.09. ⏰ 13:00-19:00 Fr 👥 1 Mitarbeiter M04",
+            "🏗 VT2609-B07 Kaiserslautern AKTIV 📅 25.09. ⏰ 06:00-18:11 Fr 👥 1 Mitarbeiter M05",
+            "🏗 VT2609-B02 Mannheim AKTIV 📅 25.09. ⏰ 13:00-19:00 Fr 👥 2 Mitarbeiter M06 M09",
+            "🏗 VT2609-B06 Nürnberg AKTIV 📅 25.09. ⏰ 13:00-19:00 Fr 👥 3 Mitarbeiter M07 M14 M15",
+            "🏗 VT2609-B03 Karlsruhe AKTIV 📅 25.09. ⏰ 13:00-19:00 Fr 👥 2 Mitarbeiter M08 M11",
+            "🏗 VT2609-B04 Saarbrücken AKTIV 📅 25.09. ⏰ 13:00-19:00 Fr 👥 2 Mitarbeiter M12 M13",
+            "🏗 VT2609-B05 Darmstadt AKTIV 📅 26.09. ⏰ 06:00-18:16 Sa 👥 1 Mitarbeiter M01",
+            "🏗 VT2609-B05 Darmstadt AKTIV 📅 26.09. ⏰ 06:00-18:01 Sa 👥 1 Mitarbeiter M02",
+            "🏗 VT2609-B01 Frankfurt AKTIV 📅 26.09. ⏰ 06:00-18:00 Sa 👥 1 Mitarbeiter M03",
+            "🏗 VT2609-B01 Frankfurt AKTIV 📅 26.09. ⏰ 06:00-18:04 Sa 👥 1 Mitarbeiter M04",
+            "🏗 VT2609-B01 Frankfurt AKTIV 📅 26.09. ⏰ 06:00-18:05 Sa 👥 1 Mitarbeiter M05",
+            "🏗 VT2609-B02 Mannheim AKTIV 📅 26.09. ⏰ 06:00-17:59 Sa 👥 1 Mitarbeiter M06",
+            "🏗 VT2609-B06 Nürnberg AKTIV 📅 26.09. ⏰ 06:00-17:45 Sa 👥 2 Mitarbeiter M07 M14",
+            "🏗 VT2609-B03 Karlsruhe AKTIV 📅 26.09. ⏰ 06:00-17:47 Sa 👥 1 Mitarbeiter M08",
+            "🏗 VT2609-B02 Mannheim AKTIV 📅 26.09. ⏰ 06:00-18:00 Sa 👥 1 Mitarbeiter M09",
+            "🏗 VT2609-B03 Karlsruhe AKTIV 📅 26.09. ⏰ 06:00-18:10 Sa 👥 1 Mitarbeiter M11",
+            "🏗 VT2609-B04 Saarbrücken AKTIV 📅 26.09. ⏰ 06:00-18:00 Sa 👥 2 Mitarbeiter M12 M13",
+            "🏗 VT2609-B06 Nürnberg AKTIV 📅 26.09. ⏰ 06:00-18:00 Sa 👥 1 Mitarbeiter M15",
+            "🏗 VT2609-B01 Frankfurt AKTIV 📅 27.09. ⏰ 06:00-18:00 So 👥 3 Mitarbeiter M01 M03 M04",
+            "🏗 VT2609-B05 Darmstadt AKTIV 📅 27.09. ⏰ 06:00-18:00 So 👥 1 Mitarbeiter M02",
+            "🏗 VT2609-B07 Kaiserslautern AKTIV 📅 27.09. ⏰ 06:00-18:00 So 👥 1 Mitarbeiter M05",
+            "🏗 VT2609-B02 Mannheim AKTIV 📅 27.09. ⏰ 06:00-18:00 So 👥 2 Mitarbeiter M06 M09",
+            "🏗 VT2609-B06 Nürnberg AKTIV 📅 27.09. ⏰ 06:00-18:00 So 👥 3 Mitarbeiter M07 M14 M15",
+            "🏗 VT2609-B03 Karlsruhe AKTIV 📅 27.09. ⏰ 06:00-18:00 So 👥 3 Mitarbeiter M08 M10 M11",
+            "🏗 VT2609-B04 Saarbrücken AKTIV 📅 27.09. ⏰ 06:00-18:00 So 👥 2 Mitarbeiter M12 M13"
           ],
-          "candidats": 3,
-          "choisie": "🏗 VT2609-B04 Saarbrücken AKTIV 📅 06.10. ⏰ 06:00-18:00 Di 👥 2 Mitarbeiter M12 M13"
+          "candidats": 5,
+          "choisie": "🏗 VT2609-B05 Darmstadt AKTIV 1 NEU 📅 24.09. ⏰ 06:00-18:00 Do 👥 2 Mitarbeiter M01 M02"
         },
-        "geste:2026-10-06|mitarbeiter|16:bureau_lit": {
+        "geste:2026-09-24|mitarbeiter|18:bureau_lit": {
           "luGroupe": {
             "mine": false,
-            "texte": "[VT2609 2026-10-06|mitarbeiter|16] Bonjour equipe, Schicht VT2609-B04 Saarbrücken 06:00-18:00. Merci de confirmer."
+            "texte": "[VT2609 2026-09-24|mitarbeiter|18] Bonjour equipe, Schicht VT2609-B05 Darmstadt 06:00-18:00. Merci de confirmer."
           },
           "luReponse": {
             "mine": false,
-            "texte": "[VT2609 2026-10-06|mitarbeiter|16] Bien recu, a tout a l'heure."
+            "texte": "[VT2609 2026-09-24|mitarbeiter|18] Bien recu, a tout a l'heure."
           }
         },
-        "geste:2026-10-06|mitarbeiter|16": {
+        "geste:2026-09-24|mitarbeiter|18": {
           "statut": "PASS",
           "lu": {
             "luGroupe": {
               "mine": false,
-              "texte": "[VT2609 2026-10-06|mitarbeiter|16] Bonjour equipe, Schicht VT2609-B04 Saarbrücken 06:00-18:00. Merci de confirmer."
+              "texte": "[VT2609 2026-09-24|mitarbeiter|18] Bonjour equipe, Schicht VT2609-B05 Darmstadt 06:00-18:00. Merci de confirmer."
             },
             "luReponse": {
               "mine": false,
-              "texte": "[VT2609 2026-10-06|mitarbeiter|16] Bien recu, a tout a l'heure."
+              "texte": "[VT2609 2026-09-24|mitarbeiter|18] Bien recu, a tout a l'heure."
             }
           },
           "grund": ""
+        },
+        "schreibungen_vor_schliessen": {
+          "sekunden": 2,
+          "noch_in_flug": 0
         }
       },
       "console_erreurs": [],
@@ -179,7 +203,7 @@
       "neuesPasswort": false,
       "keinZugang": false,
       "keinNetz": false,
-      "titel": "? · Guten Morgen 👋 · JOSAN"
+      "titel": "? · Guten Morgen 👋 · ✕"
     },
     "profilwahlDurchschritten": false,
     "lesefehler": null,
@@ -191,7 +215,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-11T20:18:18.000Z",
+    "echeance": "2026-09-13T17:20:10.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"

@@ -160,7 +160,18 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
       fehlschlagGebucht.current.add(b.id);
       mat.fehlschlagVerbuchen(b.id, "System (automatisch)",
         "Übergabe seit 14 Tagen nicht bestätigt — automatisch zurück ins Lager")
-        .catch(() => {});
+        // Doctrine B : un refus ne s'avale pas. L'id était marqué AVANT l'appel
+        // et le `catch` vide effaçait la preuve : mois clos, collision
+        // d'écriture ou session expirée, et la décision que la maison présente
+        // comme automatique n'avait jamais lieu — en silence, plus jamais
+        // représentée tant que l'écran restait monté. L'id ressort du registre
+        // pour que la veille le reprenne, et le motif de la porte se voit.
+        .catch((err) => {
+          fehlschlagGebucht.current.delete(b.id);
+          // Le nom de l'écriture et son échec sont deux clefs déjà traduites
+          // dans les cinq langues ; le motif de la porte suit en clair.
+          toast && toast(`${tt("Fehlschlag-Rückbuchung")} ${tt("fehlgeschlagen")}: ${err.message}`, "err");
+        });
     }
   }, [bewegungen]); // eslint-disable-line react-hooks/exhaustive-deps
 

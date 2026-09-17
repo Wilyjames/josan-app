@@ -25,9 +25,27 @@ export function gestenLesen() {
   try { const l = JSON.parse(brut); return Array.isArray(l) ? l : []; } catch { return []; }
 }
 
-/** Le verdict d'un geste : une mesure `geste:<id>` et une assertion nommée. */
-export function gesteErgebnis(o, g, statut, lu, grund) {
-  o.mesure(`geste:${g.id}`, { statut, lu: lu === undefined ? null : lu, grund: grund || "" });
+/** Le verdict d'un geste : une mesure `geste:<id>` et une assertion nommée.
+ *
+ *  LE SIXIÈME ARGUMENT NOMME LA FONCTION JOUÉE (14.09.2026). Le registre des
+ *  191 pages (src/__tests__/seiten-abdeckung.test.js) colorait ses 469 lignes
+ *  par un RAPPROCHEMENT DE MOTS entre le titre de la fonction et le texte du
+ *  geste. Ce rapprochement rate deux fois : « Leitstand › Anfragen › ✕
+ *  Ablehnen » a quatre gestes PASS de la recette rz-ks-ablehnen et se lit
+ *  « nicht gespielt », parce qu'aucun mot de son titre n'est assez rare ; et
+ *  douze titres du document n'ont AUCUN mot rare, donc resteraient gris même
+ *  joués cent fois. Une recette sait ce qu'elle vient de jouer : qu'elle le
+ *  DISE. `be` est la liste des ancres du document d'Abbildung que ce geste
+ *  vient d'exercer et de relire à l'écran ; le joueur la porte au registre,
+ *  et la couverture se fait par identité au lieu de se faire au mot.
+ *
+ *  Une ancre ne se pose que sur un geste RELU : c'est le même verdict qui
+ *  porte le statut et l'ancre, jamais deux choses séparées. À défaut d'un
+ *  sixième argument, le geste peut porter sa propre liste (`g.be`), posée par
+ *  le joueur quand le lauf entier vise des fonctions nommées. */
+export function gesteErgebnis(o, g, statut, lu, grund, be) {
+  const ankern = [...new Set([].concat(be || g.be || []).filter(Boolean).map(String))];
+  o.mesure(`geste:${g.id}`, { statut, lu: lu === undefined ? null : lu, grund: grund || "", be: ankern });
   o.ok(statut === "PASS", `${g.id} · ${String(g.text || "").slice(0, 70)} : ${statut}${grund ? " — " + grund : ""}`);
 }
 

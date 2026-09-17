@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-11T20:06:14.320Z",
+  "joue_le": "2026-09-13T16:01:47.549Z",
   "rapport": "VT2609-RZ-kraftstoff-rz-ks-beleg-pruefen.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-kraftstoff --filtre rz-ks-beleg-pruefen",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -26,31 +26,45 @@
       ],
       "mesures": {
         "build_beim_start": {
-          "serviert": "C8sNuizA",
-          "seite": "C8sNuizA",
+          "serviert": "AmdIjOH3",
+          "seite": "AmdIjOH3",
           "nachgeladen": 0
+        },
+        "sprache": {
+          "gesetzt": false,
+          "vorher": "de",
+          "nachher": "de",
+          "grund": "déjà dans cette langue"
         },
         "navi_wahl_planung_kraftstoff": {
           "wo": "gruppe",
           "imGruppe": 6,
           "imMenu": 23
         },
+        "geste:2026-10-03|kraftstoff|1:onglet_belege": {
+          "ok": false,
+          "actif": "⛽ Leitstand (Anfragen & Belege)"
+        },
         "geste:2026-10-03|kraftstoff|1:karte_wahl": {
-          "idx": -1,
-          "total": 26,
-          "offen": 0,
-          "parTag": 0,
-          "parBetrag": 0,
-          "texte": null
+          "idx": 0,
+          "total": 27,
+          "offen": 1,
+          "parTag": 1,
+          "parBetrag": 1,
+          "texte": "M01 Jonas Weber 🛠 VT2609-B05 Darmstadt 01.10.2026 06:00 Vorschlag: 0,00 € Freigegeben: 200,00 € Gesendet: 200,00 € 🧾 Beleg: 200,00 € 🔍 Prüfung — du entscheidest, welcher Betrag gilt EINGABE MITARBEITER 200,00 € = OCR GELESEN — ⚠️ 1 Datei(en) ohne lesbaren Betrag — Summe bitte selbst prüfen: vt2609-tankbeleg-19-1789315303980.png 🛠 VT2609-B05 Darmstadt Gesendet: 200,00 € 📎 Beleg 1 ▾ 🎫 vt2609-tankbeleg-19-1789315303980.png — nichts erkannt · ⚠ unsicher: betrag, datum, station, kraftstoff, men"
+        },
+        "geste:2026-10-03|kraftstoff|1:carte_apres": {
+          "texte": "M01 Jonas Weber 🛠 VT2609-B05 Darmstadt 01.10.2026 06:00 Vorschlag: 0,00 € Freigegeben: 200,00 € Gesendet: 200,00 € 🧾 Beleg: 200,00 € ✓ geprüft · 06:00 ↩ Prüfung wieder öffnen 💬 Chat zur Transaktion (0) ▾",
+          "abgeschlossen": true,
+          "pruefungEncore": false
         },
         "geste:2026-10-03|kraftstoff|1": {
           "statut": "PASS",
           "lu": {
-            "texte": "M01 Jonas Weber 🛠 VT2609-B05 Darmstadt 01.10.2026 06:00 Vorschlag: 0,00 € Freigegeben: 200,00 € Gesendet: 200,00 € 🧾 Beleg: 200,00 € ✓ geprüft · 06:00 ↩ Prüfung wieder öffnen 💬 Chat zur Transaktion (0) ▾",
-            "abgeschlossen": true,
-            "anzahl": 2,
-            "amTag": 0,
-            "fertig": 2
+            "carte": "M01 Jonas Weber 🛠 VT2609-B05 Darmstadt 01.10.2026 06:00 Vorschlag: 0,00 € Freigegeben: 200,00 € Gesendet: 200,00 € 🧾 Beleg: 200,00 € ✓ geprüft · 06:00 ↩ Prüfung wieder öffnen 💬 Chat zur Transaktion (0) ▾",
+            "betrag_retenu": "200,00 €",
+            "differenz": "0,00 €",
+            "identifiant_ecran": "Mitarbeiter=M01 Jonas Weber · Baustelle=VT2609-B05 Darmstadt"
           },
           "grund": ""
         }
@@ -77,7 +91,7 @@
       "neuesPasswort": false,
       "keinZugang": false,
       "keinNetz": false,
-      "titel": "? · Guten Morgen 👋 · JOSAN"
+      "titel": "? · Guten Morgen 👋 · ✕"
     },
     "profilwahlDurchschritten": false,
     "lesefehler": null,
@@ -89,7 +103,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-11T20:09:19.000Z",
+    "echeance": "2026-09-13T16:16:33.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"

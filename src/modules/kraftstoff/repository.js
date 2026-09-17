@@ -267,11 +267,43 @@ function lohnRevisionRechtFehler(rolle, schreibRechte) {
     : "Nur die Lohnbuchhaltung darf einen bestätigten Lohnabzug stornieren";
 }
 
+// ------------------------------------------------------------
+//  17.09.2026 — LE VERROU DU MOIS CLOS NE MORDAIT SUR AUCUNE SCHICHT.
+//
+//  `schichtInfo.datum` n'est PAS de l'ISO. Il est écrit AU DÉPÔT par
+//  `dateLabel(s.datum)` (KraftstoffAnfrage.jsx), qui rend « 07.10.26 » : un
+//  libellé d'écran, figé dans l'instantané de la Schicht. La coupe à sept
+//  caractères donnait « 07.10.2 », le test ISO échouait, `monatDerAnfrage`
+//  rendait la chaîne vide — et `monatsTor` sortait à sa première ligne
+//  (« date inconnue : pas un interdit »), sans jamais interroger la clôture.
+//  Conséquence : annehmen, ablehnen, anfrageWiederOeffnen, freigabeKorrigieren,
+//  belegPruefen et pruefungWiederOeffnen n'avaient AUCUN verrou de mois dès
+//  que la demande tenait à une Schicht. Le verrou ne mordait que sur une
+//  Besonderheit, qui n'a pas de `schichtInfo` et retombe sur `createdAt`.
+//  La fiche d'Abbildung de `annehmen` exige pourtant le contraire, mot pour
+//  mot : « Le mois de paie DE LA SCHICHT ne doit pas être clos ».
+//
+//  Pourquoi la lecture du libellé est sans ambiguïté : les six locales de la
+//  maison (de-DE, fr-FR, en-GB, tr-TR, pl-PL, ro-RO) écrivent TOUTES le jour
+//  en premier — aucune n'est en mois-jour. Ce qui ne se lit pas retombe sur
+//  le dépôt, comme avant : le doute ne fabrique pas un mois.
+// ------------------------------------------------------------
+function monatAus(roh) {
+  const s = String(roh || "");
+  if (/^\d{4}-\d{2}/.test(s)) return s.slice(0, 7);
+  // L'année à QUATRE chiffres d'abord : l'alternance inverse mordait « 20 »
+  // dans « 2026 » et rendait l'an 2020 pour une pièce d'octobre 2026.
+  const m = s.match(/^(\d{1,2})[./-](\d{1,2})[./-](\d{4}|\d{2})(?!\d)/);
+  if (!m) return "";
+  const monat = +m[2];
+  if (!(monat >= 1 && monat <= 12)) return "";
+  const jahr = m[3].length === 2 ? 2000 + +m[3] : +m[3];
+  return `${jahr}-${String(monat).padStart(2, "0")}`;
+}
+
 /** Le mois de paie d'une Anfrage : celui de sa Schicht, sinon celui du dépôt. */
 function monatDerAnfrage(a) {
-  const roh = String((a && a.schichtInfo && a.schichtInfo.datum) || (a && a.createdAt) || "");
-  const m = roh.slice(0, 7);
-  return /^\d{4}-\d{2}$/.test(m) ? m : "";
+  return monatAus(a && a.schichtInfo && a.schichtInfo.datum) || monatAus(a && a.createdAt);
 }
 
 /** Le verrou du mois clos — il REFUSE, et il dit lequel.
@@ -773,10 +805,31 @@ const kv = {
     // le retirer (n°129 : la suppression nomme son objet).
     const alt = (S.belege || []).find((b) => b.id === belegId && b.direkt && !b.geloescht) || null;
     const jetzt = new Date().toISOString();
+    // ------------------------------------------------------------
+    //  17.09.2026 — LA PIÈCE REVIENT AUSSI AVEC SON CHANTIER.
+    //
+    //  Le retrait depuis le Baustellen-Postfach coupe le fil vers le
+    //  Baustellenkasten EN DERNIER (`lnManagementRepository.tankbelegAufheben`),
+    //  et cet effacement est SEC : le sidecar `state:tankbelegzuordnung` ne
+    //  garde rien de l'attribution qu'il supprime. La corbeille rendait donc
+    //  un montant qui ne comptait plus nulle part — ni dans les Kosten du
+    //  Baustellenkasten, ni dans `kraftstoffProBaustelle` que le Statistiker
+    //  lit pour la rentabilité — alors que la fiche promet la pièce « visible
+    //  ET COMPTÉE dans les Kosten du chantier auquel elle était liée ».
+    //  On photographie l'attribution ICI, tant qu'elle existe encore : c'est
+    //  le seul instant où le module la voit avant qu'elle ne parte.
+    // ------------------------------------------------------------
+    let zuordnungKorb = null;
+    try {
+      const z = await sGet(TANKBELEG_ZUORDNUNG_KEY, {});
+      if (z && z[belegId] && typeof z[belegId] === "object") zuordnungKorb = z[belegId];
+    } catch (e) { console.warn("[kraftstoff] Zuordnung sichern", e); }
     await sSet(FUELREQ_KEY, { ...S,
       belege: S.belege.map((b) => (b.id === belegId && b.direkt && !b.geloescht
         ? { ...b, geloescht: true, deletedAt: jetzt,
-            geloeschtVon: clean(akteur) || null, loeschGrund: clean(grund) || null }
+            geloeschtVon: clean(akteur) || null, loeschGrund: clean(grund) || null,
+            // Toujours réécrite — une photo périmée ne survit pas à un second retrait.
+            zuordnungPapierkorb: zuordnungKorb }
         : b)) });
     try {
       await logEreignis({ domaene: "kraftstoff", aktion: "tankbeleg_geloescht", ref: belegId,
@@ -833,12 +886,33 @@ const kv = {
       revisionen: [...(alt.revisionen || []), revision], updatedAt: jetzt };
     await sSet(FUELREQ_KEY, { ...S,
       belege: S.belege.map((b) => (b.id === belegId ? neu : b)) });
+    // La pièce est rentrée : on lui rend le chantier que le retrait lui avait
+    // coupé, sauf si un humain en a écrit un autre entre-temps — le dernier
+    // geste humain gagne, même règle que `belegAutoZuordnen`.
+    let zuordnungZurueck = false;
+    try {
+      const korbZ = alt.zuordnungPapierkorb;
+      if (korbZ && typeof korbZ === "object") {
+        const z = await sGet(TANKBELEG_ZUORDNUNG_KEY, {});
+        if (!(z && z[belegId])) {
+          await sSet(TANKBELEG_ZUORDNUNG_KEY, { ...(z || {}), [belegId]: korbZ });
+          zuordnungZurueck = true;
+          // Le sidecar a son propre lecteur : sans ce réveil, les Kosten du
+          // Baustellenkasten restent à leur ancien total jusqu'au rechargement.
+          try { queryClient.invalidateQueries({ queryKey: ["ln", "tankbelegzuordnung"] }); }
+          catch { /* hors React */ }
+        }
+      }
+    } catch (e) { console.warn("[kraftstoff] Zuordnung zurückgeben", e); }
     await logEreignis({ domaene: "kraftstoff", aktion: "tankbeleg_wiederhergestellt",
       akteur: bearbeiter || "Kraftstoff", rolle: rolle || null, ref: belegId,
       vorher: "geloescht", nachher: neu.status || "eingereicht", grund: clean(grund),
       dateien: neu.dateiId ? [neu.dateiId] : undefined,
       details: { betrag: neu.belegBetrag == null ? null : euro(neu.belegBetrag),
         quelle: neu.quelle || "postfach", note: neu.note || null,
+        // Le Verlauf dit si le montant recompte sur un chantier, ou seulement
+        // s'il redevient lisible : les deux ne valent pas la même chose.
+        zuordnung: zuordnungZurueck,
         geloeschtVon: alt.geloeschtVon || null, geloeschtAm: alt.deletedAt || null } });
     // La cloche à celui dont la file regagne une pièce à contrôler.
     await melde({ an: "dispo:kraftstoff", typ: "tankbeleg_wiederhergestellt", prioritaet: "wichtig",
