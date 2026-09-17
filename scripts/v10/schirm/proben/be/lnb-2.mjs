@@ -39,16 +39,19 @@
 //  ensemble.
 //
 //  CE QUI A ETE LU DANS LE CODE, JAMAIS DEVINE :
-//   · LnManagementView l.716-748 : une box « ohne LN » rend DEUX panneaux
-//     EXCLUSIFS. Sans aucun depot (`boxHatUpload` faux, l.325) elle rend
-//     « ⏳ Wartet auf den Leistungsnachweis des Sakra » avec seulement
-//     « ⭐ Sakra anschreiben » et « 🗂 LN selbst hochladen ». Des qu un LN est
-//     depose, elle rend « 🗓 Vorschlag Leistungszeitraum » avec sept boutons,
-//     dont « ✓ Vorschlag akzeptieren », « 🗂 LN selbst hochladen » et
-//     « 📨 LN anfordern » (ou « Erneut erinnern » si une reclamation est deja
-//     ouverte, l.743-744). C est la raison pour laquelle plusieurs ancres de
-//     ce lot commencent par DEPOSER un LN : sans depot, leur bouton n existe
-//     pas a l ecran, et l ecrire autrement serait inventer une porte.
+//   · LnManagementView l.755-800 : une box « ohne LN » rend DEUX panneaux
+//     EXCLUSIFS. Sans aucun depot (`boxHatUpload` faux, l.351) elle rend
+//     « ⏳ Wartet auf den Leistungsnachweis des Sakra » avec TROIS portes :
+//     « ⭐ Sakra anschreiben », « 📨 LN anfordern » (ou « Erneut erinnern »,
+//     l.773-774, depuis 40508e75) et « 🗂 LN selbst hochladen ». Des qu un LN
+//     est depose, elle rend « 🗓 Vorschlag Leistungszeitraum » avec sept
+//     boutons, dont « ✓ Vorschlag akzeptieren », « 🗓 Manuell zuordnen »,
+//     « 🗂 LN selbst hochladen » et le meme « 📨 LN anfordern ». Seuls les
+//     boutons du SECOND panneau prouvent donc un depot ; « LN anfordern » ne
+//     prouve rien, il est dans les deux. Le second tour (17.09) lisait un
+//     depot sur sept boxes qui n offraient que les trois portes du premier
+//     panneau, et quatre ancres rendaient BLOCKED « aucune box VIDE » devant
+//     sept boxes vides : c etait la recette, pas l ecran.
 //   · l.855-891 : une box DEJA zugeordnet (`!needsLn`) sort de la file de
 //     travail et se range dans le `<details class="ln-done">` « Bereits
 //     zugeordnete Boxen anzeigen » (l.986-989). C est la, et seulement la,
@@ -91,19 +94,38 @@
 //  en nommant ce qui manque plutot que de fabriquer un vert.
 //
 //  CE QU AUCUNE ANCRE DE CE LOT N A LE DROIT DE FAIRE, ET LA PORTE QUI
-//  L EN EMPECHE. `managementRepository.lnHochladen` (l.648-663) ecrit un rec
-//  NEUF a la cle : il ne fusionne rien. Deposer sur une box qui porte deja le
-//  Leistungsnachweis d un Sakra EFFACE son `fileId`, son `wer`, son `pruefer`
-//  et son `zeitraum` — et rien ne part au `dateiPapierkorb`, cette retention
-//  n existant que dans `dateiLoeschen`. Le meme trou existe dans
-//  `boxNeuZuordnen` (l.621-641 : `neu[zielBoxKey] = moved`, sans regarder ce
-//  qui s y trouvait). Les quatre ancres qui deposent, et celle qui deplace, ne
-//  travaillent donc QUE sur des boxes dont l ecran prouve qu elles ne portent
-//  aucun depot (`boxOhneDepot`, plus bas) ; le garde-fou est repose une
-//  seconde fois DANS `lnHochladenAufBox`, pour qu aucun appelant futur ne
-//  puisse le contourner. Quand il ne reste aucune box vide, l ancre rend
-//  BLOCKED en le disant : un BLOCKED honnete vaut infiniment mieux qu un vert
-//  paye par un Leistungsnachweis de la campagne detruit.
+//  L EN EMPECHE. `managementRepository.lnHochladen` (l.648-698) ecrit un rec
+//  NEUF a la cle : il ne fusionne rien. Depuis le 17.09 la piece remplacee
+//  part au `dateiPapierkorb` du rec et `ersetzt` en garde le statut et le
+//  Sakra (l.667-690) — mais le Nachweis de la campagne cesse d etre CELUI de
+//  la box, sa Prüfung est perdue, et rien ne le remet a l ecran. Le meme
+//  trou, sans corbeille, existe dans `boxNeuZuordnen` (l.621-641 :
+//  `neu[zielBoxKey] = moved`, sans regarder ce qui s y trouvait). La regle du
+//  17.09 est donc sans exception : NE JAMAIS TOUCHER UNE BOX DE LA CAMPAGNE
+//  QUI PORTE DEJA UN LN. Les ancres qui deposent, et celle qui deplace, ne
+//  travaillent que sur des boxes dont l ecran prouve qu elles ne portent
+//  aucun depot (`boxOhneDepot`) — ou dont l onglet « Dateien » prouve que le
+//  seul depot est le TEMOIN DE CE LOT (`eigeneBox`, plus bas) ; le garde-fou
+//  est repose une seconde fois DANS `lnHochladenAufBox`, pour qu aucun
+//  appelant futur ne puisse le contourner. Quand il ne reste aucune box
+//  libre, l ancre rend BLOCKED en nommant la precondition et le lot qui la
+//  pose : un BLOCKED honnete vaut infiniment mieux qu un vert paye par un
+//  Leistungsnachweis de la campagne detruit.
+//
+//  LA BOX VIDE QUE CES GESTES ATTENDENT, ET QUI LA POSE. La campagne porte un
+//  LN sur chacune de ses boxes. Le lot `einsatzleiter-2`, joue AVANT lnb dans
+//  le balayage, pose un Kasten « BE-EL2 Probekasten 2026-10-07 » le JEUDI
+//  08.10 (semaine du 05 au 11.10, donc APRES le jour du geste) avec des hommes
+//  du monde, un horaire, et SANS LN. `lnBaustellenboxen` (management.js
+//  l.390-397) fait une box de tout bloc qui porte un horaire, sans regarder
+//  la date : cette box est dans la liste « Ohne LN (Zeitraum) » de la semaine
+//  du geste, et c est elle que les ancres de depot cherchent D ABORD
+//  (`depotBoxWaehlen`). Elle n a ni A-Nummer ni jumelle : le depot ne se
+//  propage a rien. Le temoin qu on y pose porte le prefixe du lot
+//  (`vt2609-be-lnb-`, BE-LNB), et c est ce prefixe, lu dans l onglet
+//  « Dateien » (le seul endroit ou l ecran rend le NOM du fichier), qui
+//  permet a une ancre suivante — ou a un rejeu — de reconnaitre SON temoin
+//  d hier et de le reprendre au lieu d exiger une seconde box vide.
 //
 //  CE QUE CE LOT LAISSE DERRIERE LUI, ET QUI EST DIT AU PUPITRE. Chaque ancre
 //  qui touche le monde le REPETE dans `lu.welt_veraendert` : la liste
@@ -176,9 +198,25 @@ const TAG = "2026-10-07";
  *  DIT dans `lu` — une preuve prise ailleurs n est pas la meme preuve. */
 const TAGE_KANDIDATEN = [TAG, "2026-09-30"];
 
+/** LE KASTEN DU LOT VOISIN, ET LE LOT QUI LE POSE. `einsatzleiter-2` (joue
+ *  avant lnb) pose « BE-EL2 Probekasten <jour du geste> » le jeudi 08.10, sans
+ *  LN : c est la box vide que les ancres de depot cherchent d abord, et celle
+ *  que les autres ancres preferent pour ne pas ecrire sur un objet de la
+ *  campagne quand elles ont le choix. Le titre se reconnait par son prefixe. */
+const EIGENE_BOX = "BE-EL2";
+const EL2_KASTEN = `BE-EL2 Probekasten ${TAG}`;
+const EL2_LOT = "einsatzleiter-2";
+/** La precondition que les ancres de depot nomment quand elle manque. */
+const VORAUSSETZUNG_LEERE_BOX = "il manque une Baustellenbox « ohne LN » sans depot etranger dans la semaine du geste "
+  + "(05.10-11.10, jours APRES le 07.10 compris). Cette precondition est posee par le lot "
+  + `${EL2_LOT}, joue AVANT lnb : le Kasten « ${EL2_KASTEN} », jeudi 08.10, avec des hommes du monde et sans LN. `
+  + "Le lot ne depose jamais sur une box de la campagne qui porte deja un LN";
+
 /** La Baustelle preferee de chaque ancre. Aucune n est obligatoire : c est un
  *  ordre de preference qui evite que deux ancres du meme lauf se disputent la
- *  meme carte. `baustelleName` lit le nom d affichage dans le datensatz. */
+ *  meme carte. `baustelleName` lit le nom d affichage dans le datensatz.
+ *  Depuis le 17.09 le Kasten BE-EL2 passe AVANT cette preference partout ou
+ *  la carte se choisit (`karteWaehlen`, `depotBoxWaehlen`). */
 const BEVORZUGT = {
   aufheben: "B07",
   neuZuordnen: "B03",
@@ -220,6 +258,16 @@ const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
  *  Akzeptiert » se lit « ✓ AKZEPTIERT ». Toute comparaison de pastille passe
  *  donc par ici. */
 const bas = (s) => n(s).toLowerCase();
+/** LE TITRE D UNE CARTE PORTE UN PICTOGRAMME EN TETE, LE VERLAUF NON. La
+ *  carte rend « 🛠 VT2609-B01 Frankfurt » (LnManagementView l.433 et l.715) ;
+ *  la ligne du Verlauf rend `details.baustelle` NU (l.1197) ; l onglet
+ *  « Dateien » rend `e.title` nu lui aussi (l.1116). Chercher le titre de la
+ *  carte dans le Verlauf ne trouvait donc JAMAIS rien : « 0 avant, 0 apres »
+ *  sur un geste parfaitement trace (second tour, lnb-sakra-anschreiben, la
+ *  ligne « Sakra angeschrieben · VT2609-B01 Frankfurt » etait sous les yeux
+ *  de la recette). Toute comparaison titre ↔ Verlauf ↔ Dateien passe par ici.
+ *  Une chaine faite du seul pictogramme (« → ») est rendue telle quelle. */
+const ohneBild = (t) => { const s = n(t); const r = s.replace(/^[^\p{L}\p{N}]+/u, ""); return r || s; };
 /** Une marque unique par lauf : elle distingue CE qu on vient d ecrire de ce
  *  que quatorze jours de campagne ont depose avant nous.
  *
@@ -245,7 +293,14 @@ function weltNotiz(lu, satz) {
  *  C est ce rechargement qui fait la difference entre « React affiche » et
  *  « le serveur a garde » (doctrine B). */
 async function neuLaden(page) {
-  const schreibungen = await schreibungenAbwarten(page, 90);
+  // 17.09.2026 — SOUS LE BALAYAGE, HUIT PROFILS ECRIVENT EN MEME TEMPS. Le
+  // magasin serialise par cle (storage.js l.1233-1240) et chaque commande
+  // enchaine Verlauf (state:eventlog) et cloches : une commande met une a
+  // trois minutes a rendre la main, et un rechargement pendant ce temps TUE
+  // la file — le fait n est jamais ecrit, et l ecran est accuse a tort. Deux
+  // minutes, comme les autres lots ; et l appelant lit `schreibungen.ok`
+  // avant de juger un Verlauf muet.
+  const schreibungen = await schreibungenAbwarten(page, 120);
   await page.reload({ waitUntil: "networkidle2" });
   for (let i = 0; i < 80; i++) {
     const da = await page.evaluate(() => !!document.querySelector(".side-nav"));
@@ -253,6 +308,40 @@ async function neuLaden(page) {
     await warten(500);
   }
   return { ok: false, grund: "aucune barre laterale apres le rechargement", schreibungen };
+}
+
+/** LA REPONSE DE LA PORTE, ATTENDUE PAR ELEMENT, AVANT TOUTE RELECTURE.
+ *  Sous le balayage, une commande met une a trois minutes a rendre la main
+ *  (file du magasin, Verlauf, cloches). Les vues de cet ecran n emettent leur
+ *  toast qu APRES `await logEreignis(...)` (hooks.js l.672-675, l.702-705,
+ *  l.657-660) : le toast de succes est donc la preuve que le Verlauf est
+ *  ecrit, et un toast « err »/« warn » est un refus, cite mot pour mot. On
+ *  guette les deux dans la MEME boucle, jusqu a `sekunden`, et on rend TOUT
+ *  ce qui a ete attrape. Une attente a duree fixe de 2,5 s, comme avant,
+ *  lisait un ecran qui n avait pas encore repondu — puis rechargeait
+ *  par-dessus l ecriture. */
+async function porteAbwarten(page, { erfolg, sekunden = 180 } = {}) {
+  const t0 = Date.now();
+  const alle = [];
+  for (;;) {
+    let neu = [];
+    try { neu = await toastsHolen(page); } catch { neu = []; }
+    for (const t of neu) if (t && t.text) alle.push(t);
+    const treffer = erfolg ? alle.find((t) => erfolg.test(t.text)) : null;
+    const fehler = alle.find((t) => /^(err|warn)$/.test(t.typ) && !(erfolg && erfolg.test(t.text)));
+    if (treffer || fehler) {
+      // Une courte fenetre au second toast : la maison en emet parfois deux.
+      await warten(400);
+      try { for (const t of await toastsHolen(page)) if (t && t.text) alle.push(t); } catch { /* rien */ }
+      return { ok: !!treffer, treffer: treffer || null, fehler: fehler || null,
+        toasts: alle, gewartet_s: Math.round((Date.now() - t0) / 100) / 10 };
+    }
+    if (Date.now() - t0 > sekunden * 1000) {
+      return { ok: false, treffer: null, fehler: null, toasts: alle, ausgelaufen: true,
+        gewartet_s: Math.round((Date.now() - t0) / 100) / 10 };
+    }
+    await warten(400);
+  }
 }
 
 /** L ecran « Leistungsnachweise », atteint et MESURE actif.
@@ -518,14 +607,92 @@ const hatKnopf = (karte, muster) => !!karte
  *  panneau « 🗓 Vorschlag Leistungszeitraum » et ses sept boutons. La presence
  *  de « ✓ Vorschlag akzeptieren », « 🗓 Manuell zuordnen » ou « 📨 LN
  *  anfordern / Erneut erinnern » DIT donc qu un depot existe. */
+// 17.09.2026, second tour — « 📨 LN anfordern / Erneut erinnern » NE PROUVE
+// RIEN : depuis 40508e75 il vit dans les DEUX panneaux (LnManagementView
+// l.773-774 pour la box sans depot, l.792-793 pour la box avec depot). Le
+// tenir pour un signe de depot faisait lire `depot:true` sur sept boxes qui
+// n offraient que « ⭐ Sakra anschreiben · 📨 LN anfordern · 🗂 LN selbst
+// hochladen », et quatre ancres rendaient BLOCKED « aucune box VIDE ». Seuls
+// les boutons du panneau « 🗓 Vorschlag Leistungszeitraum » comptent.
 const hatDepot = (karte) => hatKnopf(karte, "Vorschlag akzeptieren")
   || hatKnopf(karte, "Manuell zuordnen")
-  || hatKnopf(karte, "LN anfordern") || hatKnopf(karte, "Erneut erinnern");
+  || hatKnopf(karte, "Zeitraum auf alle Baustellen")
+  || hatKnopf(karte, "Aus Datencenter zuordnen");
 
 /** Une box sur laquelle ce lot a le droit de deposer : encore « ohne LN », et
  *  SANS aucun Nachweis. Y deposer n ecrase rien, parce qu il n y a rien. */
 const boxOhneDepot = (karte) => !!karte && !hatDepot(karte)
   && (hatKnopf(karte, "LN selbst hochladen") || hatKnopf(karte, "🗂"));
+
+/** LES TEMOINS DU LOT, LUS DANS L ONGLET « DATEIEN ». Une box qui porte un
+ *  depot n est pas forcement une box de la campagne : ce lot y a peut-etre
+ *  pose SON temoin a l ancre precedente du meme tour (le Kasten BE-EL2 est
+ *  unique, et trois ancres en ont besoin), ou au tour d hier. L onglet
+ *  « Dateien » (LnManagementView l.1113-1121) rend, jour par jour, le titre NU
+ *  et le NOM du fichier — la seule fenetre de l ecran sur ce nom. Une box est
+ *  au lot quand au moins une de ses lignes porte le prefixe `vt2609-be-lnb-`
+ *  et qu AUCUNE ne porte un fichier etranger. Rend { ok, eigen, fremd }
+ *  (deux Set de titres nus), et revient sur l onglet de travail. */
+async function zeugenLesen(page, { zurueck = "Ohne LN (Zeitraum)" } = {}) {
+  const hin = await reiter(page, "Dateien");
+  if (!hin.ok) return { ok: false, grund: `l onglet « Dateien » n est pas atteint — ${hin.grund}`, eigen: new Set(), fremd: new Set() };
+  await warten(800);
+  const d = await dateienLesen(page);
+  const eigen = new Set(), fremd = new Set();
+  for (const z of (d && d.nachweise) || []) {
+    const t = ohneBild(z.titel);
+    if (z.text.includes(PRAEFIX)) eigen.add(t); else fremd.add(t);
+  }
+  for (const t of fremd) eigen.delete(t);
+  const zur = await reiter(page, zurueck);
+  if (!zur.ok) return { ok: false, grund: `retour sur « ${zurueck} » impossible — ${zur.grund}`, eigen, fremd };
+  return { ok: true, eigen, fremd,
+    zeilen: ((d && d.nachweise) || []).map((z) => z.text.slice(0, 140)) };
+}
+
+/** Une box dont le SEUL depot est le temoin de ce lot : elle porte un depot,
+ *  la pastille de source « 🗂 LN-Management », le statut « eingereicht », et
+ *  l onglet « Dateien » ne lui connait que des fichiers au prefixe du lot.
+ *  Reprendre un tel depot (le remplacer, accepter son Vorschlag) ne touche
+ *  aucun Leistungsnachweis de la campagne. */
+const eigeneBox = (karte, zeugen) => !!karte && !!zeugen && hatDepot(karte)
+  && statusVon(karte) === "eingereicht"
+  && String(quelleChipVon(karte) || "").includes("🗂")
+  && zeugen.eigen.has(ohneBild(karte.titel)) && !zeugen.fremd.has(ohneBild(karte.titel));
+
+/** LA BOX D UN DEPOT, CHOISIE DANS CET ORDRE : (1) une box du Kasten BE-EL2
+ *  (celui que le lot einsatzleiter-2 pose le jeudi 08.10 sans LN), vide
+ *  d abord, portant le seul temoin de ce lot ensuite ; (2) la Baustelle
+ *  preferee de l ancre si elle est libre ; (3) la premiere box libre. Libre
+ *  veut dire : encore « ohne LN », sans depot (ou avec le seul temoin du lot),
+ *  et sans JUMELLE de meme nom dans la semaine qui porte un depot etranger ou
+ *  un Zeitraum confirme — `lnSelbstHochladen` (hooks.js l.616-650) propage le
+ *  rec aux boxes de meme nom et meme A-Nummer sur les memes jours, et l ecran
+ *  ne dit ce rayon qu apres coup. `nurLeer` exige une box sans AUCUN depot
+ *  (la cible d un deplacement : `boxNeuZuordnen` ecrase la cle, l.621-641) ;
+ *  `ausser` ecarte un titre (la box de depart). */
+function depotBoxWaehlen(karten, bevorzugt, zeugen, { nurLeer = false, ausser = null } = {}) {
+  const alle = karten || [];
+  const gleich = (a, b) => ohneBild(a) === ohneBild(b);
+  const fremdBelegt = (x) => (hatDepot(x) && !eigeneBox(x, zeugen))
+    || (statusVon(x) === "akzeptiert" && !ohneLn(x) && !(zeugen && zeugen.eigen.has(ohneBild(x.titel))));
+  const zwillinge = (k) => alle.filter((x) => x !== k && gleich(x.titel, k.titel));
+  const frei = (k) => ohneLn(k) && !fremdBelegt(k)
+    && (boxOhneDepot(k) || (!nurLeer && eigeneBox(k, zeugen)))
+    && !zwillinge(k).some(fremdBelegt)
+    && !(ausser && gleich(k.titel, ausser));
+  const kand = alle.filter(frei);
+  const art = (k) => (boxOhneDepot(k) ? "vide" : "portant le seul temoin de ce lot");
+  const el2 = kand.find((k) => k.titel.includes(EIGENE_BOX) && boxOhneDepot(k))
+    || kand.find((k) => k.titel.includes(EIGENE_BOX));
+  if (el2) return { karte: el2, weg: `Kasten ${EIGENE_BOX} (${art(el2)})`, kandidaten: kand.length };
+  const bev = kand.find((k) => k.titel.includes(bName(bevorzugt)));
+  if (bev) return { karte: bev, weg: `Baustelle preferee ${bName(bevorzugt)} (${art(bev)})`, kandidaten: kand.length };
+  if (kand[0]) return { karte: kand[0], weg: `premiere box libre (${art(kand[0])})`, kandidaten: kand.length };
+  return { karte: null, kandidaten: 0,
+    angeboten: alle.map((k) => ({ titel: k.titel, tag: k.tag, chips: k.chips, depot: hatDepot(k),
+      eigen: eigeneBox(k, zeugen), knoepfe: (k.knoepfe || []).map((b) => b.text) })) };
+}
 
 /** Clique un bouton DE CETTE carte. On vise la carte d abord, le bouton
  *  ensuite : sept Baustellen portent les memes libelles, et un clic qui tombe
@@ -549,18 +716,51 @@ const karteKnopf = (page, titel, muster, idx = null) => page.evaluate((a) => {
       grund: `la carte « ${a.titel} » n offre aucun bouton actif contenant « ${a.muster} »`,
       angeboten: alle.map((x) => ({ text: nn(x.innerText), aus: !!x.disabled })) };
   }
+  // LE RECTANGLE SE LIT APRES LE MOUVEMENT, ET IL SE RE-MESURE.
+  // html{scroll-behavior:smooth} (styles.js l.1006) animait scrollIntoView :
+  // le rectangle lu juste apres etait celui d AVANT le defilement, et la
+  // garde rendait « HORS de la fenetre (466,1794 dans 1280x900) » sur un
+  // bouton parfaitement atteignable (second tour : als-erhalten, anfordern,
+  // klaerung-fragen). Le defilement est instantane depuis ca9757c7, donc
+  // synchrone : la premiere lecture est deja celle d apres. Si malgre tout le
+  // point n est pas dans la fenetre (un conteneur qui defile a part, une
+  // animation encore en cours), on force le defilement du premier ancetre
+  // defilable ET de la page, de la distance qui manque, et on RELIT. La garde
+  // ne s affaiblit pas : sans point dans la fenetre apres cette seconde
+  // mesure, il n y a pas de clic, et le BLOCKED le dit.
   b.scrollIntoView({ block: "center", behavior: "instant" });
-  const r = b.getBoundingClientRect();
-  const imBild = r.x + r.width / 2 > 0 && r.y + r.height / 2 > 0
+  const imFenster = (r) => r.x + r.width / 2 > 0 && r.y + r.height / 2 > 0
     && r.x + r.width / 2 < window.innerWidth && r.y + r.height / 2 < window.innerHeight;
-  if (!imBild) {
-    return { ok: false,
+  let r = b.getBoundingClientRect();
+  let nachgeholt = false;
+  if (!imFenster(r)) {
+    nachgeholt = true;
+    const dy = r.y + r.height / 2 - window.innerHeight / 2;
+    // `scrollTop += dy` serait ANIME lui aussi par html{scroll-behavior:smooth}
+    // (la propriete s applique a tout defilement programme) : seul un
+    // `scrollTo({ behavior: "instant" })` est synchrone, et lisible aussitot.
+    let el = b.parentElement;
+    while (el && el !== document.body) {
+      const st = getComputedStyle(el);
+      if (/(auto|scroll)/.test(st.overflowY) && el.scrollHeight > el.clientHeight + 1) {
+        el.scrollTo({ top: el.scrollTop + dy, left: el.scrollLeft, behavior: "instant" }); break;
+      }
+      el = el.parentElement;
+    }
+    r = b.getBoundingClientRect();
+    if (!imFenster(r)) {
+      window.scrollTo({ top: window.scrollY + r.y + r.height / 2 - window.innerHeight / 2, left: window.scrollX, behavior: "instant" });
+      r = b.getBoundingClientRect();
+    }
+  }
+  if (!imFenster(r)) {
+    return { ok: false, nachgeholt,
       grund: `le bouton « ${nn(b.innerText)} » de « ${a.titel} » est HORS de la fenetre `
-        + `(${Math.round(r.x)},${Math.round(r.y)} dans ${window.innerWidth}x${window.innerHeight}) : `
-        + "un clic hors ecran reste vert sans rien faire" };
+        + `(${Math.round(r.x)},${Math.round(r.y)} dans ${window.innerWidth}x${window.innerHeight}, mesure apres `
+        + "defilement instantane puis defilement force) : un clic hors ecran reste vert sans rien faire" };
   }
   b.click();
-  return { ok: true, text: nn(b.innerText), tag: b.tagName.toLowerCase(),
+  return { ok: true, text: nn(b.innerText), tag: b.tagName.toLowerCase(), nachgeholt,
     karte_index: alleKarten.indexOf(c) };
 }, { titel, muster, idx });
 
@@ -689,7 +889,7 @@ async function verlaufNachLaden(page, o, { tagISO = TAG } = {}) {
 
 /** Une ligne du Verlauf porte-t-elle a la fois `aktion` et `stueck` ? */
 const imVerlauf = (zeilen, aktion, stueck) => (zeilen || [])
-  .find((z) => bas(z.text).includes(bas(aktion)) && (!stueck || z.text.includes(stueck))) || null;
+  .find((z) => bas(z.text).includes(bas(aktion)) && (!stueck || z.text.includes(ohneBild(stueck)))) || null;
 
 // ------------------------------------------------------------
 //  UN COMPTE SE MESURE, UNE PRESENCE NE SE MESURE PAS.
@@ -707,10 +907,15 @@ const imVerlauf = (zeilen, aktion, stueck) => (zeilen || [])
 const verlaufZaehlen = (page, aktion, stueck = null) => page.evaluate((a) => {
   const nn = (s) => String(s || "").replace(/\s+/g, " ").trim();
   const klein = (s) => nn(s).toLowerCase();
+  // Le titre d une carte arrive avec son pictogramme (« 🛠 … ») ; la ligne du
+  // Verlauf rend la Baustelle nue (LnManagementView l.1197). On compare sur le
+  // titre NU, sinon le compte est 0 avant et 0 apres quoi qu il arrive.
+  const s0 = nn(a.stueck || "");
+  const stueck = s0 ? (s0.replace(/^[^\p{L}\p{N}]+/u, "") || s0) : null;
   const rows = [...document.querySelectorAll(".ln-verlauf .ln-vrow")];
   const treffer = rows.filter((r) => klein(r.innerText).includes(klein(a.aktion))
-    && (!a.stueck || nn(r.innerText).includes(a.stueck)));
-  return { gesamt: rows.length, anzahl: treffer.length,
+    && (!stueck || nn(r.innerText).includes(stueck)));
+  return { gesamt: rows.length, anzahl: treffer.length, stueck,
     neueste: treffer.slice(0, 3).map((r) => nn(r.innerText).slice(0, 220)) };
 }, { aktion, stueck });
 
@@ -877,17 +1082,41 @@ const klaerungKnopf = (page, titel, faden, muster, idx = null) => page.evaluate(
       grund: `le fil vise n offre aucun bouton actif contenant « ${a.muster} »`,
       angeboten: alle.map((x) => nn(x.innerText)) };
   }
+  // Meme garde, meme lecon que `karteKnopf` : le rectangle se lit APRES le
+  // defilement instantane, et se re-mesure apres un defilement force avant de
+  // refuser (second tour : « Abschließen HORS de la fenetre (314,2482) »).
   b.scrollIntoView({ block: "center", behavior: "instant" });
-  const r = b.getBoundingClientRect();
-  const mx = r.x + r.width / 2, my = r.y + r.height / 2;
-  if (!(mx > 0 && my > 0 && mx < window.innerWidth && my < window.innerHeight)) {
-    return { ok: false,
+  const imFenster = (r) => r.x + r.width / 2 > 0 && r.y + r.height / 2 > 0
+    && r.x + r.width / 2 < window.innerWidth && r.y + r.height / 2 < window.innerHeight;
+  let r = b.getBoundingClientRect();
+  let nachgeholt = false;
+  if (!imFenster(r)) {
+    nachgeholt = true;
+    const dy = r.y + r.height / 2 - window.innerHeight / 2;
+    // Meme raison que dans `karteKnopf` : `scrollTop +=` serait anime, seul
+    // `scrollTo({ behavior: "instant" })` se lit aussitot.
+    let el = b.parentElement;
+    while (el && el !== document.body) {
+      const st = getComputedStyle(el);
+      if (/(auto|scroll)/.test(st.overflowY) && el.scrollHeight > el.clientHeight + 1) {
+        el.scrollTo({ top: el.scrollTop + dy, left: el.scrollLeft, behavior: "instant" }); break;
+      }
+      el = el.parentElement;
+    }
+    r = b.getBoundingClientRect();
+    if (!imFenster(r)) {
+      window.scrollTo({ top: window.scrollY + r.y + r.height / 2 - window.innerHeight / 2, left: window.scrollX, behavior: "instant" });
+      r = b.getBoundingClientRect();
+    }
+  }
+  if (!imFenster(r)) {
+    return { ok: false, nachgeholt,
       grund: `le bouton « ${nn(b.innerText)} » est HORS de la fenetre `
-        + `(${Math.round(r.x)},${Math.round(r.y)} dans ${window.innerWidth}x${window.innerHeight}) : `
-        + "un clic hors ecran reste vert sans rien faire" };
+        + `(${Math.round(r.x)},${Math.round(r.y)} dans ${window.innerWidth}x${window.innerHeight}, mesure apres `
+        + "defilement instantane puis defilement force) : un clic hors ecran reste vert sans rien faire" };
   }
   b.click();
-  return { ok: true, text: nn(b.innerText) };
+  return { ok: true, text: nn(b.innerText), nachgeholt };
 }, { titel, faden, muster, idx });
 
 /** Le fil reconnu par sa QUESTION — un indice ne survit pas forcement a un
@@ -906,7 +1135,7 @@ const fadenMitFrage = (lesung, stueck) => ((lesung && lesung.faeden) || [])
 //  faire quand `uploadBox.current` est vide, et seul le clic sur le bouton la
 //  remplit.
 // ------------------------------------------------------------
-async function lnHochladenAufBox(page, boxTitel, dateiName, idx = null) {
+async function lnHochladenAufBox(page, boxTitel, dateiName, idx = null, { eigen = false } = {}) {
   const suche = await karteIndex(page, boxTitel, (k) => hatKnopf(k, "LN selbst hochladen") || hatKnopf(k, "🗂"));
   const karte = suche.ok ? suche.karte : karteVon(await kartenLesen(page), boxTitel);
   const i = suche.ok ? suche.i : idx;
@@ -914,23 +1143,24 @@ async function lnHochladenAufBox(page, boxTitel, dateiName, idx = null) {
   if (!hatKnopf(karte, "LN selbst hochladen") && !hatKnopf(karte, "🗂")) {
     return { ok: false, karte,
       grund: `la box « ${boxTitel} » n offre pas « 🗂 LN selbst hochladen » : ce bouton n existe que sur une box « ohne LN » `
-        + `(LnManagementView l.728 et l.740) et celle-ci porte « ${(karte.chips || []).join(" · ")} »` };
+        + `(LnManagementView l.776 et l.789) et celle-ci porte « ${(karte.chips || []).join(" · ")} »` };
   }
   // ==========================================================
   //  LE GARDE-FOU, REPOSE ICI ET PAS SEULEMENT CHEZ L APPELANT.
-  //  `lnHochladen` (managementRepository l.648-663) ecrit un rec NEUF a la
-  //  cle : le `fileId` du Leistungsnachweis deja present, son `wer`, son
-  //  `pruefer` et son `zeitraum` disparaissent, rien ne part au
-  //  `dateiPapierkorb`, et `ln_hochgeladen` ne trace que la NOUVELLE quelle.
-  //  Aucun ecran ne rend ce document. Ce refus est donc definitif : on ne
-  //  depose jamais par-dessus, et l appelant rend BLOCKED.
+  //  `lnHochladen` (managementRepository l.648-698) ecrit un rec NEUF a la
+  //  cle : le Leistungsnachweis present cesse d etre celui de la box, sa
+  //  Prüfung disparait, et seule une corbeille de rec en garde la trace
+  //  (l.667-690). Ce refus est donc definitif pour tout depot ETRANGER : on
+  //  ne depose jamais par-dessus, et l appelant rend BLOCKED. La seule
+  //  exception est un depot dont l onglet « Dateien » prouve qu il est le
+  //  temoin de CE lot (`eigen`, etabli par `eigeneBox`) : le remplacer ne
+  //  touche que nous, et l ancienne piece part au Papierkorb du rec.
   // ==========================================================
-  if (hatDepot(karte)) {
+  if (hatDepot(karte) && !eigen) {
     return { ok: false, karte, verweigert: true,
       grund: `la box « ${boxTitel} » porte DEJA un Leistungsnachweis (elle offre `
-        + `${(karte.knoepfe || []).map((b) => b.text).filter((t) => /Vorschlag akzeptieren|Manuell zuordnen|LN anfordern|Erneut erinnern/.test(t)).join(" · ")}) : `
-        + "deposer par-dessus DETRUIRAIT le Nachweis du Sakra — `lnHochladen` remplace le rec entier et rien "
-        + "ne part a la corbeille. La recette refuse" };
+        + `${(karte.knoepfe || []).map((b) => b.text).filter((t) => /Vorschlag akzeptieren|Manuell zuordnen|Zeitraum auf alle|Aus Datencenter/.test(t)).join(" · ")}) : `
+        + "deposer par-dessus remplacerait le Nachweis du Sakra — `lnHochladen` ecrit un rec neuf. La recette refuse" };
   }
   const vorherQuelle = quelleChipVon(karte);
   const pfad = temoinSchreiben(dateiName);
@@ -945,42 +1175,55 @@ async function lnHochladenAufBox(page, boxTitel, dateiName, idx = null) {
   } catch (e) {
     return { ok: false, karte, grund: `le selecteur de fichier ne s est pas ouvert : ${String((e && e.message) || e).slice(0, 160)}` };
   }
+  // LA PORTE D ABORD, L ECRAN ENSUITE. `lnSelbstHochladen` (hooks.js
+  // l.616-650) n emet son toast « LN hochgeladen · <box> … » qu apres le rec,
+  // le Verlauf, la fermeture de la reclamation et la propagation : sous le
+  // balayage cela prend jusqu a trois minutes, et une boucle de 35 s lisait
+  // un ecran qui n avait pas encore repondu. On attend donc le toast (ou un
+  // refus, cite), et seulement alors on relit la carte.
+  const porte = await porteAbwarten(page, { erfolg: /LN hochgeladen/i, sekunden: 180 });
+  const toasts = porte.toasts.map((t) => t.text);
+  if (porte.fehler) {
+    return { ok: false, pfad, datei: dateiName, angenommen, toasts, porte,
+      grund: `la porte a refuse le depot : « ${porte.fehler.text} »` };
+  }
   // L EFFET, ET C EST UN FAIT NOUVEAU, PAS UN ETAT. La boucle attendait
   // « eingereicht ou le mot Vorschlag » — vrai des le premier tour sur une box
   // qui portait deja un depot, donc AVANT que notre fichier soit ecrit ; elle
   // rendait alors l etat d AVANT, et l ancre echouait sur une ecriture reussie.
   // On exige ce qui n existait pas : la pastille de source « 🗂 »
   // (QuelleChip, l.66-71 · LN_QUELLE_META.ln_manager), absente tant qu aucun
-  // LN n est arrive.
-  await schreibungenAbwarten(page, 60);
+  // LN n est arrive. Sur une box qui portait deja le temoin du lot (`eigen`),
+  // la pastille etait deja la : c est alors le toast de la porte qui fait foi,
+  // et le Verlauf de l appelant qui compte.
   let nach = null, quelle = null;
-  for (let i2 = 0; i2 < 70; i2++) {
-    await warten(500);
+  for (let i2 = 0; i2 < 60; i2++) {
     nach = karteVon(await kartenLesen(page), boxTitel);
     quelle = quelleChipVon(nach);
-    if (nach && statusVon(nach) === "eingereicht" && quelle && quelle.includes("🗂") && quelle !== vorherQuelle) break;
+    if (nach && statusVon(nach) === "eingereicht" && quelle && quelle.includes("🗂")
+      && (eigen || porte.ok || quelle !== vorherQuelle)) break;
+    await warten(500);
   }
   if (!nach || statusVon(nach) !== "eingereicht" || !quelle || !quelle.includes("🗂")) {
     // `ok:true` etait rendu inconditionnellement : `boxBestaetigen` et
     // `lnb-datei-loeschen` enchainaient sur un depot qui n avait peut-etre pas
     // eu lieu.
-    return { ok: false, pfad, datei: dateiName, angenommen, karte_nachher: nach,
+    return { ok: false, pfad, datei: dateiName, angenommen, karte_nachher: nach, toasts, porte,
       quelle_chip: quelle, status: statusVon(nach),
-      grund: `le fichier a ete servi au selecteur, mais apres 35 s la box « ${boxTitel} » ne relit ni la pastille `
-        + `« ⏳ Eingereicht » ni la source « Quelle: 🗂 LN-Management » (lues : `
-        + `${(nach && nach.kopf_chips || []).join(" · ") || "aucune carte"})` };
+      grund: `le fichier a ete servi au selecteur (porte : ${porte.ok ? "toast « LN hochgeladen » recu" : "aucun toast en " + porte.gewartet_s + " s"}), `
+        + `mais la box « ${boxTitel} » ne relit ni la pastille « ⏳ Eingereicht » ni la source « Quelle: 🗂 LN-Management » `
+        + `(lues : ${(nach && nach.kopf_chips || []).join(" · ") || "aucune carte"})` };
   }
   // LE RAYON DU DEPOT, LU DANS LE TOAST. `lnSelbstHochladen` (hooks.js
   // l.616-650) propage le MEME rec a toutes les boxes de meme nom et meme
   // A-Nummer sur le von→bis, par le meme `lnHochladen` remplacant. L ecran ne
   // le dit qu ici : « LN hochgeladen · <box> → N Baustellen (<anr>) ✓ ».
-  const toasts = (await toastsHolen(page)).map((t) => t.text);
   const gruppeToast = toasts.find((t) => /→\s*\d+\s+/.test(t) && /LN/i.test(t)) || null;
   const m = gruppeToast && gruppeToast.match(/→\s*(\d+)\s+/);
   const gruppe = m ? Number(m[1]) : 1;
   return { ok: true, pfad, datei: dateiName, angenommen, karte_nachher: nach,
-    quelle_chip: quelle, status: statusVon(nach), toasts,
-    gruppe_anzahl: gruppe, gruppe_toast: gruppeToast };
+    quelle_chip: quelle, status: statusVon(nach), toasts, porte_ok: porte.ok, porte_s: porte.gewartet_s,
+    eigen_ersetzt: !!eigen, gruppe_anzahl: gruppe, gruppe_toast: gruppeToast };
 }
 
 /** « ✓ Vorschlag akzeptieren » : le Leistungszeitraum de la box est confirme,
@@ -991,17 +1234,24 @@ async function vorschlagAkzeptieren(page, boxTitel) {
   if (!wo.ok) return { ok: false, grund: wo.grund };
   const klick = await karteKnopf(page, boxTitel, "Vorschlag akzeptieren", wo.i);
   if (!klick.ok) return { ok: false, ...klick };
-  for (let i = 0; i < 70; i++) {
+  // Un FAIT, attendu jusqu a trois minutes : sous le balayage la porte met ce
+  // temps a rendre la main, et 35 s accusaient l ecran d une ecriture en cours.
+  let fehler = null;
+  for (let i = 0; i < 360; i++) {
     await warten(500);
+    const toasts = (await toastsHolen(page)).filter((t) => /^(err|warn)$/.test(t.typ));
+    if (toasts.length) { fehler = toasts[0]; break; }
     await zugeordneteZeigen(page);
     const alle = await kartenLesen(page);
     const k = kartenVon(alle, boxTitel).find((x) => statusVon(x) === "akzeptiert" && !ohneLn(x));
     if (k) return { ok: true, klick, karte: k, index: k.i };
   }
   const k = karteVon(await kartenLesen(page), boxTitel);
-  return { ok: false, klick, karte: k,
-    grund: `apres « ✓ Vorschlag akzeptieren », la box « ${boxTitel} » ne relit pas la pastille « Akzeptiert » `
-      + `(pastilles lues : ${(k && k.chips || []).join(" · ") || "aucune carte"})` };
+  return { ok: false, klick, karte: k, fehler,
+    grund: fehler
+      ? `la porte a refuse « ✓ Vorschlag akzeptieren » : « ${fehler.text} »`
+      : `apres « ✓ Vorschlag akzeptieren », la box « ${boxTitel} » ne relit pas la pastille « Akzeptiert » en 3 min `
+        + `(pastilles lues : ${(k && k.chips || []).join(" · ") || "aucune carte"})` };
 }
 
 /** Fabrique une box CONFIRMEE : on depose un LN si la box n en a pas, puis on
@@ -1012,19 +1262,27 @@ async function vorschlagAkzeptieren(page, boxTitel) {
  *  un Leistungszeitraum trouve dans le monde, et le retrait qui suit pouvait
  *  echouer sans que rien ne le remette. On exige desormais une box SANS depot,
  *  on y pose notre propre temoin, et on accepte CE temoin. */
-async function boxBestaetigen(page, boxTitel, dateiName) {
+async function boxBestaetigen(page, boxTitel, dateiName, { eigen = false } = {}) {
   const karten = await kartenLesen(page);
   const karte = karteVon(karten, boxTitel);
   if (!karte) return { ok: false, grund: `aucune Baustellenbox « ${boxTitel} » dans la semaine affichee` };
   if (statusVon(karte) === "akzeptiert" && !ohneLn(karte)) return { ok: true, schon: true, karte };
-  if (hatDepot(karte)) {
+  if (hatDepot(karte) && !eigen) {
     return { ok: false, karte,
       grund: `la box « ${boxTitel} » porte deja un Leistungsnachweis : la confirmer reviendrait a prendre une `
         + "decision de Prüfung au nom du banc sur un document de la campagne, et le retrait qui suit ne peut "
         + "etre garanti dans tous les chemins de sortie. La recette refuse et cherche une box vide" };
   }
-  const hochgeladen = await lnHochladenAufBox(page, boxTitel, dateiName);
-  if (!hochgeladen.ok) return { ok: false, hochgeladen, grund: hochgeladen.grund };
+  // Le temoin est deja la (ancre precedente du meme tour, ou tour d hier) et
+  // l onglet « Dateien » a prouve qu il est a nous : on accepte SON Vorschlag,
+  // sans en deposer un second.
+  let hochgeladen = null;
+  if (hatDepot(karte) && eigen) {
+    hochgeladen = { ok: true, uebernommen: true, karte, gruppe_anzahl: 1 };
+  } else {
+    hochgeladen = await lnHochladenAufBox(page, boxTitel, dateiName, null, { eigen });
+    if (!hochgeladen.ok) return { ok: false, hochgeladen, grund: hochgeladen.grund };
+  }
   const akzeptiert = await vorschlagAkzeptieren(page, boxTitel);
   if (!akzeptiert.ok) return { ok: false, hochgeladen, akzeptiert, grund: akzeptiert.grund };
   return { ok: true, hochgeladen, akzeptiert, karte: akzeptiert.karte, index: akzeptiert.index };
@@ -1034,11 +1292,19 @@ async function boxBestaetigen(page, boxTitel, dateiName) {
  *  `passt`, sinon la premiere carte qui la satisfait. Rend aussi ce qui a ete
  *  ecarte, pour qu un BLOCKED nomme ce que l ecran offrait vraiment. */
 function karteWaehlen(karten, bevorzugt, passt) {
+  // 17.09.2026 — LE KASTEN DU LOT VOISIN D ABORD. Quand une carte du Kasten
+  // « BE-EL2 Probekasten » (pose par einsatzleiter-2, sans LN, hommes du
+  // monde) offre le geste, on la prend AVANT toute Baustelle de la campagne :
+  // un « per WhatsApp erhalten », une Klärung ou une relance y touchent un
+  // objet fabrique pour le balayage, pas l oracle VT2609. La preference par
+  // Baustelle reste le second choix, et n importe quelle carte le troisieme.
+  const el2 = (karten || []).find((k) => k.titel.includes(EIGENE_BOX) && passt(k));
+  if (el2) return { karte: el2, bevorzugt: true, weg: `Kasten ${EIGENE_BOX}` };
   const bevorzugtName = bName(bevorzugt);
   const erste = (karten || []).find((k) => k.titel.includes(bevorzugtName) && passt(k));
-  if (erste) return { karte: erste, bevorzugt: true };
+  if (erste) return { karte: erste, bevorzugt: true, weg: `Baustelle preferee ${bevorzugtName}` };
   const andere = (karten || []).find((k) => passt(k));
-  if (andere) return { karte: andere, bevorzugt: false };
+  if (andere) return { karte: andere, bevorzugt: false, weg: "premiere carte qui offre le geste" };
   return { karte: null, bevorzugt: false,
     angeboten: (karten || []).map((k) => ({ titel: k.titel, tag: k.tag, chips: k.chips })) };
 }
@@ -1076,36 +1342,38 @@ export const GESTE = {
   //  l ecran dit vides, et rend BLOCKED quand il n en reste aucune.
   // ----------------------------------------------------------
   "lnb-ln-hochladen": async (page, o) => {
-    const lu = { anker: "lnb-ln-hochladen", bevorzugt: bName(BEVORZUGT.hochladen) };
+    const lu = { anker: "lnb-ln-hochladen", bevorzugt: bName(BEVORZUGT.hochladen), tag: TAG };
     await toastsHorchen(page);
-    let auf = null, karten = [], wahl = null;
-    for (const tagISO of TAGE_KANDIDATEN) {
-      auf = await aufstellen(page, o, { reiterName: "Ohne LN (Zeitraum)", tagISO });
-      if (!auf.ok) continue;
-      await zugeordneteZeigen(page);
-      karten = await kartenLesen(page);
-      // LE FILTRE PORTE LE REFUS. « 🗂 LN selbst hochladen » existe dans LES
-      // DEUX panneaux (l.728 et l.740) : le prendre seul, c est deposer aussi
-      // bien sur une box vide que sur une box qui porte le Nachweis d un
-      // Sakra — et `lnHochladen` remplace le rec entier. `boxOhneDepot`
-      // exclut les secondes par le temoin d ecran exact et gratuit.
-      wahl = karteWaehlen(karten, BEVORZUGT.hochladen, boxOhneDepot);
-      if (wahl.karte) { lu.woche = auf.woche; lu.tag = tagISO; break; }
-    }
+    // LA SEMAINE DU GESTE, ET ELLE SEULE. Le repli sur la semaine du 29.09 ne
+    // menait qu a des boxes de la campagne qui portent leur LN ; la box vide
+    // que ce geste attend vit dans la semaine du 05.10 (jeudi 08.10, Kasten
+    // BE-EL2), et `lnBaustellenboxen` la liste sans regarder la date.
+    const auf = await aufstellen(page, o, { reiterName: "Ohne LN (Zeitraum)" });
     lu.aufstellung = auf;
-    if (!auf || !auf.ok) return { statut: "BLOCKED", lu, grund: (auf && auf.grund) || "ecran inatteignable" };
+    if (!auf.ok) return { statut: "BLOCKED", lu, grund: auf.grund };
+    lu.woche = auf.woche;
+    // Les temoins deja poses par ce lot, lus dans « Dateien » AVANT de choisir.
+    const zeugen = await zeugenLesen(page);
+    lu.zeugen = { ok: zeugen.ok, eigen: [...zeugen.eigen], fremd: [...zeugen.fremd], grund: zeugen.grund };
+    if (!zeugen.ok) return { statut: "BLOCKED", lu, grund: zeugen.grund };
+    await zugeordneteZeigen(page);
+    const karten = await kartenLesen(page);
     lu.karten = karten.map((k) => ({ titel: k.titel, tag: k.tag, chips: k.chips,
-      depot: hatDepot(k), knoepfe: (k.knoepfe || []).map((b) => b.text) }));
-    if (!wahl || !wahl.karte) {
+      depot: hatDepot(k), eigen: eigeneBox(k, zeugen), knoepfe: (k.knoepfe || []).map((b) => b.text) }));
+    // LE FILTRE PORTE LE REFUS. « 🗂 LN selbst hochladen » existe dans LES
+    // DEUX panneaux : le prendre seul, c est deposer aussi bien sur une box
+    // vide que sur une box qui porte le Nachweis d un Sakra. `depotBoxWaehlen`
+    // ne retient qu une box vide ou une box dont le seul depot est le temoin
+    // de ce lot, le Kasten BE-EL2 d abord.
+    const wahl = depotBoxWaehlen(karten, BEVORZUGT.hochladen, zeugen);
+    lu.box_wahl = { weg: wahl.weg, kandidaten: wahl.kandidaten };
+    if (!wahl.karte) {
+      lu.angeboten = wahl.angeboten;
       return { statut: "BLOCKED", lu,
-        grund: "aucune Baustellenbox VIDE dans les semaines lues : « 🗂 LN selbst hochladen » n est offert que sur une "
-          + "box « ohne LN » (LnManagementView l.728 et l.740), et toutes celles qui l offrent portent deja un depot "
-          + "(elles rendent « ✓ Vorschlag akzeptieren »). Deposer par-dessus DETRUIRAIT le Leistungsnachweis du "
-          + "Sakra — `lnHochladen` (managementRepository l.648-663) ecrit un rec neuf et rien ne part au "
-          + "dateiPapierkorb. Il manque une Baustellenbox sans Nachweis dans la fenetre du lauf" };
+        grund: `aucune Baustellenbox libre dans la semaine « ${auf.woche} » : ${VORAUSSETZUNG_LEERE_BOX}` };
     }
     lu.box = wahl.karte.titel;
-    lu.box_bevorzugt = wahl.bevorzugt;
+    lu.box_eigen = eigeneBox(wahl.karte, zeugen);
     lu.box_index = wahl.karte.i;
     lu.karte_vorher = wahl.karte;
 
@@ -1116,14 +1384,18 @@ export const GESTE = {
     await zugeordneteZeigen(page);
 
     const datei = `${PRAEFIX}hochladen-${Date.now()}.png`;
-    const hoch = await lnHochladenAufBox(page, wahl.karte.titel, datei, lu.box_index);
+    const hoch = await lnHochladenAufBox(page, wahl.karte.titel, datei, lu.box_index, { eigen: lu.box_eigen });
     lu.hochladen = hoch;
     lu.toasts = hoch.toasts || [];
     if (!hoch.ok) {
       return { statut: hoch.verweigert ? "BLOCKED" : (hoch.karte ? "FAIL" : "BLOCKED"), lu, grund: hoch.grund };
     }
-    weltNotiz(lu, `Leistungsnachweis temoin « ${datei} » depose sur la Baustellenbox « ${wahl.karte.titel} » `
-      + "(box qui n en portait aucun) — il reste en place, c est l objet de l ancre");
+    weltNotiz(lu, `Leistungsnachweis temoin « ${datei} » (BE-LNB) depose sur la Baustellenbox « ${wahl.karte.titel} » `
+      + (lu.box_eigen
+        ? "(elle ne portait que le temoin precedent de ce lot, parti au Papierkorb du rec, managementRepository l.667-690)"
+        : "(box qui n en portait aucun)")
+      + " — il reste en place : la fiche ne connait aucune porte qui le retire, seule « 🗑 Datei löschen » (S168) "
+      + "l enverrait a la corbeille, et c est l objet d une autre ancre");
 
     // LE RAYON DU DEPOT, DECLARE. Un seul depot peut reecrire N recs : toutes
     // les boxes de meme nom et meme A-Nummer sur le von→bis
@@ -1133,8 +1405,9 @@ export const GESTE = {
     if ((hoch.gruppe_anzahl || 1) > 1) {
       weltNotiz(lu, `ATTENTION PUPITRE : le depot s est propage a ${hoch.gruppe_anzahl} Baustellenboxen de meme nom `
         + `et meme A-Nummer (toast lu : « ${hoch.gruppe_toast} »). Les boxes soeurs ont recu le MEME rec par le meme `
-        + "`lnHochladen` remplacant : celles qui portaient un Nachweis l ont perdu. La recette ne peut pas borner ce "
-        + "rayon d avance, l ecran ne le dit qu ici");
+        + "`lnHochladen` remplacant : celles qui portaient un Nachweis ne le portent plus (la piece part au Papierkorb "
+        + "du rec, managementRepository l.667-690, sa Prüfung est perdue). La recette ne peut pas borner ce rayon "
+        + "d avance, l ecran ne le dit qu ici — le Kasten BE-EL2 n a ni A-Nummer ni jumelle, ce cas ne le concerne pas");
     }
 
     const nach = hoch.karte_nachher;
@@ -1142,6 +1415,12 @@ export const GESTE = {
     lu.chips_nachher = (nach && nach.kopf_chips) || [];
     lu.quelle_chip = hoch.quelle_chip;
 
+    // RELIRE SANS RECHARGER D ABORD : le toast est venu apres `logEreignis`,
+    // le Verlauf refetche doit deja porter la ligne. Puis la file, puis UN
+    // rechargement, et seulement alors le jugement.
+    const ohneReload = await verlaufStand(page, { aktion: "LN vom LN-Management hochgeladen",
+      stueck: wahl.karte.titel, zurueck: null });
+    lu.verlauf_ohne_reload = ohneReload;
     const verl = await verlaufNachLaden(page, o, { tagISO: lu.tag });
     lu.verlauf = verl;
     if (!verl.ok) return { statut: "FAIL", lu, grund: `le depot se relit a l ecran mais le Verlauf n est pas atteint : ${verl.grund}` };
@@ -1150,10 +1429,16 @@ export const GESTE = {
     lu.verlauf_delta = nachher.anzahl - stand.anzahl;
     lu.verlauf_zeile = imVerlauf(verl.zeilen, "LN vom LN-Management hochgeladen", wahl.karte.titel);
     if (lu.verlauf_delta < 1) {
-      return { statut: "FAIL", lu,
+      const inFlight = verl.geladen && verl.geladen.schreibungen && !verl.geladen.schreibungen.ok;
+      return { statut: inFlight ? "BLOCKED" : "FAIL", lu,
         grund: `apres rechargement, le Verlauf ne porte AUCUNE ligne « LN vom LN-Management hochgeladen » DE PLUS `
-          + `pour « ${wahl.karte.titel} » (${stand.anzahl} avant, ${nachher.anzahl} apres) : le depot n a pas ete `
-          + "garde par le serveur. Une ligne deja presente ne prouve rien, la campagne en a pose avant nous" };
+          + `pour « ${ohneBild(wahl.karte.titel)} » (${stand.anzahl} avant, ${ohneReload.ok ? ohneReload.anzahl : "?"} sans rechargement, `
+          + `${nachher.anzahl} apres)`
+          + (inFlight
+            ? ` : la page ecrivait encore au rechargement (${verl.geladen.schreibungen.inFlight} en vol apres 120 s) — `
+              + "le fait n a peut-etre jamais atteint le serveur, et l ecran ne peut pas en etre accuse"
+            : " : le depot n a pas ete garde par le serveur. Une ligne deja presente ne prouve rien, la campagne "
+              + "en a pose avant nous") };
     }
     return { statut: "PASS", lu };
   },
@@ -1234,17 +1519,29 @@ export const GESTE = {
     if (!klick.ok) return { statut: "BLOCKED", lu, grund: klick.grund };
     weltNotiz(lu, `Schicht « ${wahl.karte.titel} » du ${wahl.karte.tag} marquee « LN per WhatsApp erhalten » `
       + "(st:whatsapp, haken LN pose, LN-Management inscrit comme pruefer, Sakra prevenu, journee facturable) — "
-      + "objet TROUVE dans le monde, et AUCUN ecran ne defait ce geste");
+      + (wahl.karte.titel.includes(EIGENE_BOX)
+        ? `objet du Kasten ${EIGENE_BOX} pose par ${EL2_LOT} pour le balayage, pas de la campagne`
+        : "objet TROUVE dans le monde") + ", et AUCUN ecran ne defait ce geste");
+
+    // LA PORTE D ABORD : `alsErhalten` (hooks.js l.652-660) n emet « LN als
+    // erhalten markiert — Haken gesetzt ✓ » qu apres le rec, le haken, la
+    // cloche au Sakra et le Verlauf. Sous le balayage cela prend des minutes ;
+    // la carte, elle, quitte la file des que React a pose le haken, ce qui ne
+    // dit rien du serveur. On attend le toast (ou le refus), puis on relit.
+    const porte = await porteAbwarten(page, { erfolg: /als erhalten markiert/i, sekunden: 180 });
+    lu.porte = { ok: porte.ok, gewartet_s: porte.gewartet_s, ausgelaufen: !!porte.ausgelaufen,
+      fehler: porte.fehler && porte.fehler.text };
+    lu.toasts = porte.toasts.map((t) => t.text);
+    if (porte.fehler) return { statut: "BLOCKED", lu, grund: `la porte a refuse le marquage : « ${porte.fehler.text} »` };
 
     let nach = null;
-    for (let i = 0; i < 70; i++) {
-      await warten(500);
+    for (let i = 0; i < 20; i++) {
       nach = karteVon(await kartenLesen(page), wahl.karte.titel);
       if (!nach || statusVon(nach) === "akzeptiert") break;
+      await warten(500);
     }
     lu.karte_nachher = nach;
     lu.status_nachher = statusVon(nach);
-    lu.toasts = (await toastsHolen(page)).map((t) => t.text);
 
     // Le serveur, pas React : on recharge et on compte.
     const verl = await verlaufNachLaden(page, o, { tagISO: lu.tag });
@@ -1270,9 +1567,14 @@ export const GESTE = {
     }
 
     if (lu.verlauf_delta < 1) {
-      return { statut: "FAIL", lu,
+      const inFlight = verl.geladen && verl.geladen.schreibungen && !verl.geladen.schreibungen.ok;
+      return { statut: inFlight ? "BLOCKED" : "FAIL", lu,
         grund: `apres rechargement, le Verlauf ne porte aucune ligne « LN als erhalten markiert » DE PLUS pour `
-          + `« ${wahl.karte.titel} » (${stand.anzahl} avant, ${nachher.anzahl} apres) : le marquage n a pas ete garde` };
+          + `« ${ohneBild(wahl.karte.titel)} » (${stand.anzahl} avant, ${nachher.anzahl} apres)`
+          + (inFlight
+            ? ` : la page ecrivait encore au rechargement (${verl.geladen.schreibungen.inFlight} en vol apres 120 s), `
+              + "le fait n a peut-etre jamais atteint le serveur"
+            : ` : le marquage n a pas ete garde (porte : ${lu.porte.ok ? "toast de succes recu" : "aucun toast en " + lu.porte.gewartet_s + " s"})`) };
     }
     if (lu.status_nachher && lu.status_nachher !== "akzeptiert") {
       return { statut: "FAIL", lu,
@@ -1327,39 +1629,55 @@ export const GESTE = {
     const auf = await aufstellen(page, o, { reiterName: "Ohne LN (Zeitraum)" });
     lu.aufstellung = auf;
     if (!auf.ok) return { statut: "BLOCKED", lu, grund: auf.grund };
+    lu.woche = auf.woche;
+    // Les temoins deja poses par ce lot, lus dans « Dateien » AVANT de choisir :
+    // trois ancres de ce lot se partagent l unique Kasten BE-EL2, et un rejeu
+    // doit reconnaitre son fait d hier au lieu d exiger une seconde box vide.
+    const zeugen = await zeugenLesen(page);
+    lu.zeugen = { ok: zeugen.ok, eigen: [...zeugen.eigen], fremd: [...zeugen.fremd], grund: zeugen.grund };
+    if (!zeugen.ok) return { statut: "BLOCKED", lu, grund: zeugen.grund };
     await zugeordneteZeigen(page);
     const karten = await kartenLesen(page);
-    lu.karten = karten.map((k) => ({ titel: k.titel, tag: k.tag, chips: k.chips }));
+    lu.karten = karten.map((k) => ({ titel: k.titel, tag: k.tag, chips: k.chips,
+      depot: hatDepot(k), eigen: eigeneBox(k, zeugen) }));
 
     // ON NE CONFIRME QUE CE QU ON A FABRIQUE. Le filtre acceptait une box qui
     // offrait deja « ✓ Vorschlag akzeptieren » : la precondition se fabriquait
     // alors en prenant une DECISION de Prüfung, au nom du banc, sur le
     // Leistungsnachweis d un Sakra — et si le retrait echouait ensuite, rien
-    // ne le remettait. On exige une box SANS depot : le temoin, le Zeitraum et
-    // le retrait portent tous sur un objet de ce lauf.
-    const wahl = karteWaehlen(karten, BEVORZUGT.aufheben, boxOhneDepot);
+    // ne le remettait. On exige une box SANS depot etranger : le temoin, le
+    // Zeitraum et le retrait portent tous sur un objet de ce lot — vide, ou
+    // portant le seul temoin que ce lot y a deja pose.
+    const wahl = depotBoxWaehlen(karten, BEVORZUGT.aufheben, zeugen);
+    lu.box_wahl = { weg: wahl.weg, kandidaten: wahl.kandidaten };
     if (!wahl.karte) {
+      lu.angeboten = wahl.angeboten;
       return { statut: "BLOCKED", lu,
-        grund: "aucune Baustellenbox VIDE dans la semaine : la precondition de ce geste — un Leistungszeitraum "
-          + "confirme PAR LA PORTE — ne peut se fabriquer que sur une box sans Nachweis, en y deposant un temoin puis "
-          + "en acceptant SON Vorschlag. Confirmer une box qui porte deja le document d un Sakra serait decider a sa "
-          + "place, et le retrait qui suit n est garanti dans aucun chemin de sortie. Il manque une Baustellenbox "
-          + "sans Nachweis dans la fenetre du lauf" };
+        grund: "aucune Baustellenbox libre dans la semaine : la precondition de ce geste — un Leistungszeitraum "
+          + "confirme PAR LA PORTE — ne se fabrique que sur une box sans Nachweis etranger, en y deposant un temoin "
+          + "puis en acceptant SON Vorschlag. Confirmer une box qui porte le document d un Sakra serait decider a sa "
+          + `place. ${VORAUSSETZUNG_LEERE_BOX}` };
     }
     lu.box = wahl.karte.titel;
-    lu.box_bevorzugt = wahl.bevorzugt;
+    lu.box_eigen = eigeneBox(wahl.karte, zeugen);
 
-    const stand = await verlaufStand(page, { aktion: "ln_zeitraum_aufgehoben",
+    // Le Verlauf rend le LIBELLE (management.js l.919 : « LN-Zeitraum
+    // aufgehoben »), plus le nom technique : compter « ln_zeitraum_aufgehoben »
+    // donnait 0 avant et 0 apres sur un retrait parfaitement trace.
+    const stand = await verlaufStand(page, { aktion: "LN-Zeitraum aufgehoben",
       stueck: wahl.karte.titel, zurueck: "Ohne LN (Zeitraum)" });
     lu.verlauf_vorher = stand;
     if (!stand.ok) return { statut: "BLOCKED", lu, grund: stand.grund };
     await zugeordneteZeigen(page);
 
-    const bereit = await boxBestaetigen(page, wahl.karte.titel, `${PRAEFIX}aufheben-${Date.now()}.png`);
+    const bereit = await boxBestaetigen(page, wahl.karte.titel, `${PRAEFIX}aufheben-${Date.now()}.png`, { eigen: lu.box_eigen });
     lu.vorbereitung = bereit;
     if (!bereit.ok) return { statut: "BLOCKED", lu, grund: `precondition non obtenue — ${bereit.grund}` };
-    weltNotiz(lu, `Leistungsnachweis temoin depose puis Leistungszeitraum confirme sur la Baustellenbox `
-      + `« ${wahl.karte.titel} » (box qui n en portait aucun), pour pouvoir jouer le retrait sur un objet de ce lauf`);
+    weltNotiz(lu, (bereit.hochgeladen && bereit.hochgeladen.uebernommen
+      ? "Le temoin (BE-LNB) deja present de ce lot a ete repris, puis son Leistungszeitraum confirme, sur la Baustellenbox "
+      : "Leistungsnachweis temoin (BE-LNB) depose puis Leistungszeitraum confirme sur la Baustellenbox ")
+      + `« ${wahl.karte.titel} » (${wahl.weg}), pour pouvoir jouer le retrait sur un objet de ce lot ; le retrait `
+      + "qui suit est la sortie que la fiche connait, le temoin lui-meme reste (aucune porte de cette fiche ne le retire)");
     if (bereit.hochgeladen && (bereit.hochgeladen.gruppe_anzahl || 1) > 1) {
       weltNotiz(lu, `ATTENTION PUPITRE : ce depot temoin s est propage a ${bereit.hochgeladen.gruppe_anzahl} `
         + `Baustellenboxen de meme nom et meme A-Nummer (toast : « ${bereit.hochgeladen.gruppe_toast} »)`);
@@ -1405,41 +1723,54 @@ export const GESTE = {
         grund: `le bouton « Zurücknehmen » est absent ou ferme apres la saisie du motif — ${senden.grund}` };
     }
 
-    let nach = null;
-    for (let i = 0; i < 90; i++) {
+    // LE FAIT OU LE REFUS, DANS LA MEME BOUCLE, JUSQU A TROIS MINUTES : la
+    // porte serialisee met ce temps sous le balayage, et un toast d erreur ne
+    // vit que quelques secondes — le guetter apres coup, c est le lire quand il
+    // n existe plus.
+    let nach = null, fehler = null;
+    lu.toasts = [];
+    for (let i = 0; i < 360; i++) {
       await warten(500);
+      const neu = await toastsHolen(page);
+      lu.toasts.push(...neu.map((t) => t.text));
+      fehler = neu.find((t) => /^(err|warn)$/.test(t.typ) || /geschlossen|Nur |Pflicht|bestätigt/i.test(t.text)) || null;
+      if (fehler) break;
       await zugeordneteZeigen(page);
       nach = kartenVon(await kartenLesen(page), wahl.karte.titel).find((k) => ohneLn(k)) || null;
       if (nach) break;
     }
     lu.karte_nachher = nach;
-    lu.toasts = (await toastsHolen(page)).map((t) => t.text);
-    const fehler = (lu.toasts || []).find((t) => /geschlossen|Nur |Pflicht|bestätigt/i.test(t));
     if (fehler) {
-      const zu = /geschlossen/i.test(fehler);
+      const zu = /geschlossen/i.test(fehler.text);
       return { statut: "BLOCKED", lu,
-        grund: `la porte a refuse le retrait : « ${fehler} »`
+        grund: `la porte a refuse le retrait : « ${fehler.text} »`
           + (zu ? " (Monatssperre — ce geste touche un mois clos)" : "") };
     }
     if (!nach || !ohneLn(nach)) {
       return { statut: "FAIL", lu,
-        grund: `apres « Zurücknehmen », la box « ${wahl.karte.titel} » ne redescend pas en « ohne LN » `
+        grund: `apres « Zurücknehmen », la box « ${wahl.karte.titel} » ne redescend pas en « ohne LN » en 3 min `
           + `(pastilles lues : ${(nach && nach.chips || []).join(" · ") || "plus aucune carte"})` };
     }
     lu.tage_nachher = (nach.chips || []).filter((c) => bas(c).includes("ln?") || /✓/.test(c));
 
+    const ohneReload = await verlaufStand(page, { aktion: "LN-Zeitraum aufgehoben", stueck: wahl.karte.titel, zurueck: null });
+    lu.verlauf_ohne_reload = ohneReload;
     const verl = await verlaufNachLaden(page, o);
     lu.verlauf = verl;
     if (!verl.ok) return { statut: "FAIL", lu, grund: `le retrait est pose mais le Verlauf n est pas atteint : ${verl.grund}` };
-    const nachher = await verlaufZaehlen(page, "ln_zeitraum_aufgehoben", wahl.karte.titel);
+    const nachher = await verlaufZaehlen(page, "LN-Zeitraum aufgehoben", wahl.karte.titel);
     lu.verlauf_nachher = nachher;
     lu.verlauf_delta = nachher.anzahl - stand.anzahl;
-    lu.verlauf_zeile = imVerlauf(verl.zeilen, "ln_zeitraum_aufgehoben", wahl.karte.titel);
+    lu.verlauf_zeile = imVerlauf(verl.zeilen, "LN-Zeitraum aufgehoben", wahl.karte.titel);
     if (lu.verlauf_delta < 1) {
-      return { statut: "FAIL", lu,
+      const inFlight = verl.geladen && verl.geladen.schreibungen && !verl.geladen.schreibungen.ok;
+      return { statut: inFlight ? "BLOCKED" : "FAIL", lu,
         grund: `les jours sont bien redevenus « ohne LN » a l ecran, mais apres rechargement le Verlauf ne porte aucune `
-          + `ligne « ln_zeitraum_aufgehoben » DE PLUS pour « ${wahl.karte.titel} » (${stand.anzahl} avant, `
-          + `${nachher.anzahl} apres) : le retrait n a pas atteint le serveur` };
+          + `ligne « LN-Zeitraum aufgehoben » (management.js l.919) DE PLUS pour « ${ohneBild(wahl.karte.titel)} » `
+          + `(${stand.anzahl} avant, ${ohneReload.ok ? ohneReload.anzahl : "?"} sans rechargement, ${nachher.anzahl} apres)`
+          + (inFlight
+            ? ` : la page ecrivait encore au rechargement (${verl.geladen.schreibungen.inFlight} en vol apres 120 s)`
+            : " : le retrait n a pas atteint le serveur") };
     }
     return { statut: "PASS", lu };
   },
@@ -1491,39 +1822,52 @@ export const GESTE = {
     const auf = await aufstellen(page, o, { reiterName: "Ohne LN (Zeitraum)" });
     lu.aufstellung = auf;
     if (!auf.ok) return { statut: "BLOCKED", lu, grund: auf.grund };
+    lu.woche = auf.woche;
+    const zeugen = await zeugenLesen(page);
+    lu.zeugen = { ok: zeugen.ok, eigen: [...zeugen.eigen], fremd: [...zeugen.fremd], grund: zeugen.grund };
+    if (!zeugen.ok) return { statut: "BLOCKED", lu, grund: zeugen.grund };
     await zugeordneteZeigen(page);
     const karten = await kartenLesen(page);
-    lu.karten = karten.map((k) => ({ titel: k.titel, tag: k.tag, chips: k.chips }));
+    lu.karten = karten.map((k) => ({ titel: k.titel, tag: k.tag, chips: k.chips,
+      depot: hatDepot(k), eigen: eigeneBox(k, zeugen) }));
     if (karten.length < 2) {
       return { statut: "BLOCKED", lu,
         grund: `la semaine n affiche que ${karten.length} Baustellenbox : une reassignation exige une box de depart ET `
           + "une box d arrivee (LnManagementView l.896 : les cibles sont les autres boxes zaehlend de la semaine)" };
     }
 
-    // LE DEPART EST UNE BOX VIDE : le rec qu on va deplacer sera celui que
-    // cette ancre fabrique. Deplacer le Leistungszeitraum d un Sakra hors de
-    // sa Baustelle, sans jamais l y remettre, serait la meme destruction vue
-    // de l autre bout.
-    const wahl = karteWaehlen(karten, BEVORZUGT.neuZuordnen, boxOhneDepot);
+    // LE DEPART EST UNE BOX DU LOT : vide (le rec deplace sera celui que cette
+    // ancre fabrique) ou portant le seul temoin que ce lot y a deja pose (le
+    // Kasten BE-EL2 est unique et trois ancres se le partagent). Deplacer le
+    // Leistungszeitraum d un Sakra hors de sa Baustelle, sans jamais l y
+    // remettre, serait la destruction vue de l autre bout.
+    const wahl = depotBoxWaehlen(karten, BEVORZUGT.neuZuordnen, zeugen);
+    lu.quelle_wahl = { weg: wahl.weg, kandidaten: wahl.kandidaten };
     if (!wahl.karte) {
+      lu.angeboten = wahl.angeboten;
       return { statut: "BLOCKED", lu,
-        grund: "aucune Baustellenbox VIDE ne peut porter le Leistungszeitraum de depart : toutes celles qui offrent "
-          + "« 🗂 LN selbst hochladen » portent deja un Nachweis. Le lot ne deplace que ce qu il a lui-meme fabrique" };
+        grund: "aucune Baustellenbox du lot ne peut porter le Leistungszeitraum de depart : le lot ne deplace que ce "
+          + `qu il a lui-meme fabrique. ${VORAUSSETZUNG_LEERE_BOX}` };
     }
     lu.quelle = wahl.karte.titel;
+    lu.quelle_eigen = eigeneBox(wahl.karte, zeugen);
 
-    // LA CIBLE, CHOISIE AVANT LE GESTE ET GARDEE. Une autre box, vide elle
-    // aussi : l ecrasement de cle n emportera rien, puisqu il n y a rien.
-    const zielWahl = karteWaehlen(karten, BEVORZUGT.neuZuordnenZiel,
-      (k) => boxOhneDepot(k) && !k.titel.includes(wahl.karte.titel));
+    // LA CIBLE, CHOISIE AVANT LE GESTE ET GARDEE. Une AUTRE box, sans AUCUN
+    // depot (`nurLeer`) : `boxNeuZuordnen` ecrase la cle de la cible, et
+    // l ecrasement n emportera rien puisqu il n y a rien — pas meme un temoin
+    // de ce lot.
+    const zielWahl = depotBoxWaehlen(karten, BEVORZUGT.neuZuordnenZiel, zeugen,
+      { nurLeer: true, ausser: wahl.karte.titel });
+    lu.ziel_wahl = { weg: zielWahl.weg, kandidaten: zielWahl.kandidaten };
     lu.karte_ziel_vorher = zielWahl.karte;
     if (!zielWahl.karte) {
       return { statut: "BLOCKED", lu,
         grund: `aucune AUTRE Baustellenbox vide dans la semaine pour recevoir le Leistungszeitraum de `
           + `« ${wahl.karte.titel} » : `
           + "`boxNeuZuordnen` ECRASE la cle de la cible (managementRepository l.621-641), sans corbeille et sans "
-          + "trace de ce qui a ete perdu, et le lot ne defait pas ce deplacement. Une cible qui porte deja son "
-          + "Leistungszeitraum ne se joue pas. Il manque une seconde Baustellenbox sans Nachweis" };
+          + "trace de ce qui a ete perdu, et le lot ne defait pas ce deplacement. Une cible qui porte deja un "
+          + `Leistungszeitraum ou un depot ne se joue pas. Il manque une SECONDE box sans Nachweis : le lot ${EL2_LOT} `
+          + `n en pose qu une (« ${EL2_KASTEN} », jeudi 08.10), et toutes les boxes de la campagne portent leur LN` };
     }
     lu.ziel_vorgesehen = zielWahl.karte.titel;
     lu.ziel_vorher_ohne_ln = ohneLn(zielWahl.karte);
@@ -1534,11 +1878,13 @@ export const GESTE = {
     if (!stand.ok) return { statut: "BLOCKED", lu, grund: stand.grund };
     await zugeordneteZeigen(page);
 
-    const bereit = await boxBestaetigen(page, wahl.karte.titel, `${PRAEFIX}neu-zuordnen-${Date.now()}.png`);
+    const bereit = await boxBestaetigen(page, wahl.karte.titel, `${PRAEFIX}neu-zuordnen-${Date.now()}.png`, { eigen: lu.quelle_eigen });
     lu.vorbereitung = bereit;
     if (!bereit.ok) return { statut: "BLOCKED", lu, grund: `precondition non obtenue — ${bereit.grund}` };
-    weltNotiz(lu, `Leistungsnachweis temoin depose et Leistungszeitraum confirme sur « ${wahl.karte.titel} » `
-      + "(box vide), pour avoir quelque chose a deplacer qui n appartienne qu a ce lauf");
+    weltNotiz(lu, (bereit.hochgeladen && bereit.hochgeladen.uebernommen
+      ? "Le temoin (BE-LNB) deja present de ce lot a ete repris et son Leistungszeitraum confirme sur "
+      : "Leistungsnachweis temoin (BE-LNB) depose et Leistungszeitraum confirme sur ")
+      + `« ${wahl.karte.titel} » (${wahl.weg}), pour avoir quelque chose a deplacer qui n appartienne qu a ce lot`);
 
     await zugeordneteZeigen(page);
     const woQ = await karteIndex(page, wahl.karte.titel, (k) => hatKnopf(k, "Anderer Baustelle zuordnen"));
@@ -1610,9 +1956,16 @@ export const GESTE = {
     weltNotiz(lu, `Leistungszeitraum (temoin de ce lauf) DEPLACE de « ${wahl.karte.titel} » vers « ${lu.ziel} » — `
       + "le document le decrit comme un aller simple et le lot ne le remet pas");
 
-    let quelleNach = null, zielNach = null;
-    for (let i = 0; i < 90; i++) {
+    // Le fait ou le refus, dans la meme boucle, jusqu a trois minutes (porte
+    // serialisee sous le balayage) ; un toast « err » est un refus cite.
+    let quelleNach = null, zielNach = null, fehler = null;
+    lu.toasts = [];
+    for (let i = 0; i < 360; i++) {
       await warten(500);
+      const neu = await toastsHolen(page);
+      lu.toasts.push(...neu.map((t) => t.text));
+      fehler = neu.find((t) => /^(err|warn)$/.test(t.typ)) || null;
+      if (fehler) break;
       await zugeordneteZeigen(page);
       const alle = await kartenLesen(page);
       quelleNach = kartenVon(alle, wahl.karte.titel).find((k) => ohneLn(k)) || karteVon(alle, wahl.karte.titel);
@@ -1621,7 +1974,9 @@ export const GESTE = {
     }
     lu.karte_quelle_nachher = quelleNach;
     lu.karte_ziel_nachher = zielNach;
-    lu.toasts = (await toastsHolen(page)).map((t) => t.text);
+    if (fehler) {
+      return { statut: "BLOCKED", lu, grund: `la porte a refuse le deplacement : « ${fehler.text} »` };
+    }
 
     if (!quelleNach || !ohneLn(quelleNach)) {
       return { statut: "FAIL", lu,
@@ -1652,11 +2007,14 @@ export const GESTE = {
     lu.verlauf_delta = nachher.anzahl - stand.anzahl;
     lu.verlauf_zeile = imVerlauf(verl.zeilen, "LN neu zugeordnet", lu.ziel);
     if (lu.verlauf_delta < 1) {
-      return { statut: "FAIL", lu,
+      const inFlight = verl.geladen && verl.geladen.schreibungen && !verl.geladen.schreibungen.ok;
+      return { statut: inFlight ? "BLOCKED" : "FAIL", lu,
         grund: `les deux boxes ont change a l ecran, mais apres rechargement le Verlauf ne porte aucune ligne `
-          + `« LN neu zugeordnet » DE PLUS nommant « ${lu.ziel} » (${stand.anzahl} avant, ${nachher.anzahl} apres) : `
-          + "le deplacement n a pas atteint le serveur. Une reassignation de la campagne vers la meme Baustelle "
-          + "aurait suffi a satisfaire une simple presence" };
+          + `« LN neu zugeordnet » DE PLUS nommant « ${lu.ziel} » (${stand.anzahl} avant, ${nachher.anzahl} apres)`
+          + (inFlight
+            ? ` : la page ecrivait encore au rechargement (${verl.geladen.schreibungen.inFlight} en vol apres 120 s)`
+            : " : le deplacement n a pas atteint le serveur. Une reassignation de la campagne vers la meme Baustelle "
+              + "aurait suffi a satisfaire une simple presence") };
     }
     return { statut: "PASS", lu };
   },
@@ -1752,9 +2110,31 @@ export const GESTE = {
     const senden = await karteKnopf(page, wahl.karte.titel, "Senden", wahl.karte.i);
     lu.senden = senden;
     if (!senden.ok) return { statut: "FAIL", lu, grund: `le bouton « Senden » du panneau est introuvable — ${senden.grund}` };
-    await warten(2500);
-    lu.toasts_einzeln = (await toastsHolen(page)).map((t) => t.text);
-    weltNotiz(lu, `Message de relance envoye au(x) Sakra(s) de « ${wahl.karte.titel} » dans leur fil de chat`);
+    // LA PORTE D ABORD (lecon B du 17.09). `sakraAnschreiben` (hooks.js
+    // l.667-676) ecrit les messages, ATTEND `logEreignis` — la file serialisee
+    // de state:eventlog, une a trois minutes sous le balayage — puis seulement
+    // emet « Nachricht gesendet an … » ; un « Kein Mitarbeiter gefunden »
+    // (warn) est son refus. Le second tour attendait 2,5 s, cliquait la relance
+    // groupee, attendait 3 s, puis rechargeait par-dessus la file : rien
+    // n etait ecrit, et l ecran etait accuse (« 0 avant, 0 apres » — d autant
+    // que le compte cherchait le titre AVEC son pictogramme, voir `ohneBild`).
+    const porteEinzeln = await porteAbwarten(page, { erfolg: /Nachricht gesendet/i, sekunden: 180 });
+    lu.porte_einzeln = { ok: porteEinzeln.ok, gewartet_s: porteEinzeln.gewartet_s, ausgelaufen: !!porteEinzeln.ausgelaufen,
+      fehler: porteEinzeln.fehler && porteEinzeln.fehler.text };
+    lu.toasts_einzeln = porteEinzeln.toasts.map((t) => t.text);
+    if (porteEinzeln.fehler) {
+      return { statut: "BLOCKED", lu,
+        grund: `la porte a refuse l envoi unitaire : « ${porteEinzeln.fehler.text} » (hooks.js l.671 : aucun destinataire `
+          + "construit par `sendMitteilung`, un nom absent des Stammdaten ne produit aucun message)" };
+    }
+    weltNotiz(lu, `Message de relance envoye au(x) Sakra(s) de « ${wahl.karte.titel} » dans leur fil de chat`
+      + (porteEinzeln.ok ? ` (porte : « ${porteEinzeln.treffer.text} » apres ${porteEinzeln.gewartet_s} s)` : " (la porte n a rien dit en 3 min)"));
+    // RELIRE SANS RECHARGER : le toast vient apres `logEreignis` et
+    // `verlaufQ.refetch()` ; l onglet Verlauf doit deja porter la ligne.
+    const ohneReloadEinzeln = await verlaufStand(page, { aktion: "Sakra angeschrieben",
+      stueck: wahl.karte.titel, zurueck: "Nach Tag" });
+    lu.verlauf_ohne_reload_einzeln = ohneReloadEinzeln;
+    if (!ohneReloadEinzeln.ok) return { statut: "BLOCKED", lu, grund: ohneReloadEinzeln.grund };
 
     // Le second geste de la meme fiche : la relance GROUPEE.
     const grupp = await page.evaluate(() => {
@@ -1772,8 +2152,12 @@ export const GESTE = {
           + "dans `lu` — mais la relance groupee « ⏰ Fehlende anmahnen » est nommee par la meme fiche, et un PASS qui "
           + "ne la juge pas serait un demi-geste rendu pour un geste entier" };
     }
-    await warten(3000);
-    lu.toasts_sammel = (await toastsHolen(page)).map((t) => t.text);
+    // `anmahnen` (hooks.js l.685-708) : « N Erinnerung(en) gesendet » apres le
+    // Verlauf, ou « Nichts anzumahnen » (warn) quand personne n est trouvable.
+    const porteSammel = await porteAbwarten(page, { erfolg: /Erinnerung\(en\) gesendet|Erinnerung gesendet/i, sekunden: 180 });
+    lu.porte_sammel = { ok: porteSammel.ok, gewartet_s: porteSammel.gewartet_s, ausgelaufen: !!porteSammel.ausgelaufen,
+      fehler: porteSammel.fehler && porteSammel.fehler.text };
+    lu.toasts_sammel = porteSammel.toasts.map((t) => t.text);
     weltNotiz(lu, "Relance GROUPEE declenchee : « ⏰ Fehlende anmahnen » ecrit a TOUTE la liste ouverte de l ecran, "
       + `pas seulement a « ${wahl.karte.titel} » (toast : « ${(lu.toasts_sammel || []).join(" | ") || "aucun"} »)`);
     const nichts = (lu.toasts_sammel || []).find((t) => /Nichts anzumahnen/i.test(t));
@@ -1783,10 +2167,17 @@ export const GESTE = {
           + "n est trouvable, rien n est trace » — mais alors la seconde moitie de cette fonction ne se joue pas dans "
           + "cette fenetre. Il manque un Baustellen-Tag « ohne LN » avec un Sakra identifiable" };
     }
+    if (porteSammel.fehler) {
+      return { statut: "BLOCKED", lu, grund: `la porte a refuse la relance groupee : « ${porteSammel.fehler.text} »` };
+    }
+    const ohneReloadSammel = await verlaufStand(page, { aktion: "Sakra angeschrieben", stueck: "→", zurueck: null });
+    lu.verlauf_ohne_reload_sammel = ohneReloadSammel;
 
+    // PUIS LA FILE, PUIS UN RECHARGEMENT, ET SEULEMENT ALORS LE JUGEMENT.
     const verl = await verlaufNachLaden(page, o, { tagISO: lu.tag });
     lu.verlauf = verl;
     if (!verl.ok) return { statut: "FAIL", lu, grund: `les envois sont partis mais le Verlauf n est pas atteint : ${verl.grund}` };
+    const inFlight = verl.geladen && verl.geladen.schreibungen && !verl.geladen.schreibungen.ok;
     const nachEinzeln = await verlaufZaehlen(page, "Sakra angeschrieben", wahl.karte.titel);
     const nachSammel = await verlaufZaehlen(page, "Sakra angeschrieben", "→");
     lu.verlauf_nachher_einzeln = nachEinzeln;
@@ -1796,18 +2187,24 @@ export const GESTE = {
     lu.verlauf_einzeln = imVerlauf(verl.zeilen, "Sakra angeschrieben", wahl.karte.titel);
     lu.verlauf_sammel = (verl.zeilen || []).find((z) => bas(z.text).includes("sakra angeschrieben") && /→/.test(z.text)) || null;
     if (lu.delta_einzeln < 1) {
-      return { statut: "FAIL", lu,
+      return { statut: inFlight ? "BLOCKED" : "FAIL", lu,
         grund: `apres rechargement, le Verlauf ne porte aucune ligne « Sakra angeschrieben » DE PLUS pour `
-          + `« ${wahl.karte.titel} » (${stand.anzahl} avant, ${nachEinzeln.anzahl} apres) : le message n a pas ete `
-          + "trace (hooks.js l.672 le journalise pourtant a chaque envoi). La campagne a ecrit des dizaines de fois "
-          + "aux memes Sakras : une ligne deja presente n aurait rien prouve" };
+          + `« ${ohneBild(wahl.karte.titel)} » (${stand.anzahl} avant, ${ohneReloadEinzeln.anzahl} sans rechargement, `
+          + `${nachEinzeln.anzahl} apres ; porte : ${lu.porte_einzeln.ok ? "toast de succes recu" : "aucun toast en " + lu.porte_einzeln.gewartet_s + " s"})`
+          + (inFlight
+            ? ` : la page ecrivait encore au rechargement (${verl.geladen.schreibungen.inFlight} en vol apres 120 s), le fait n a peut-etre jamais atteint le serveur`
+            : " : le message n a pas ete trace (hooks.js l.672 le journalise pourtant a chaque envoi). La campagne a ecrit "
+              + "des dizaines de fois aux memes Sakras : une ligne deja presente n aurait rien prouve") };
     }
     if (lu.delta_sammel < 1) {
-      return { statut: "FAIL", lu,
+      return { statut: inFlight ? "BLOCKED" : "FAIL", lu,
         grund: `la relance groupee a ete declenchee, mais le Verlauf ne porte aucune ligne « Sakra angeschrieben » `
-          + `portant « → » DE PLUS (${standSammel.anzahl} avant, ${nachSammel.anzahl} apres) : c est justement la `
-          + "preuve que la fiche reclame — « le detail EXACT des destinataires reellement atteints, jamais un simple "
-          + "compteur » (n°198/n°199, hooks.js l.700-703)" };
+          + `portant « → » DE PLUS (${standSammel.anzahl} avant, ${ohneReloadSammel.ok ? ohneReloadSammel.anzahl : "?"} sans rechargement, `
+          + `${nachSammel.anzahl} apres ; porte : ${lu.porte_sammel.ok ? "toast de succes recu" : "aucun toast en " + lu.porte_sammel.gewartet_s + " s"})`
+          + (inFlight
+            ? ` : la page ecrivait encore au rechargement (${verl.geladen.schreibungen.inFlight} en vol apres 120 s)`
+            : " : c est justement la preuve que la fiche reclame — « le detail EXACT des destinataires reellement "
+              + "atteints, jamais un simple compteur » (n°198/n°199, hooks.js l.700-703)") };
     }
     return { statut: "PASS", lu };
   },
@@ -1856,34 +2253,25 @@ export const GESTE = {
     const karten = await kartenLesen(page);
     lu.karten = karten.map((k) => ({ titel: k.titel, tag: k.tag, chips: k.chips }));
 
-    // Une box qui offre DEJA « LN anfordern » / « Erneut erinnern » porte un
-    // depot : on la prend telle quelle, rien a fabriquer. Sinon il faut le
-    // panneau, donc un depot — et alors seule une box VIDE convient, y
-    // deposer n effacant rien.
+    // « 📨 LN anfordern » / « Erneut erinnern » vit dans LES DEUX panneaux
+    // d une box « ohne LN » depuis 40508e75 (LnManagementView l.773-774 et
+    // l.792-793) : aucun depot n est plus a fabriquer, la reclamation se joue
+    // sur une box vide comme sur une box qui attend sa Zuordnung. On prend le
+    // Kasten BE-EL2 d abord (ses hommes sont des hommes du monde, la porte a
+    // donc qui reclamer), la Baustelle preferee ensuite, n importe quelle box
+    // « ohne LN » enfin.
     const wahl = karteWaehlen(karten, BEVORZUGT.anfordern,
-      (k) => hatKnopf(k, "LN anfordern") || hatKnopf(k, "Erneut erinnern") || boxOhneDepot(k));
+      (k) => hatKnopf(k, "LN anfordern") || hatKnopf(k, "Erneut erinnern"));
+    lu.box_wahl = wahl.weg;
     if (!wahl.karte) {
       return { statut: "BLOCKED", lu,
-        grund: "aucune Baustellenbox « ohne LN » dans la semaine : « 📨 LN anfordern » ne vit que dans le panneau "
-          + "« 🗓 Vorschlag Leistungszeitraum » d une box qui attend encore sa Zuordnung (LnManagementView l.731-748)" };
+        grund: "aucune Baustellenbox « ohne LN » de la semaine n offre « 📨 LN anfordern » / « Erneut erinnern » "
+          + "(LnManagementView l.773-774 et l.792-793 : le bouton vit sur toute box qui attend encore son LN). "
+          + VORAUSSETZUNG_LEERE_BOX };
     }
     lu.box = wahl.karte.titel;
     lu.box_bevorzugt = wahl.bevorzugt;
     lu.box_index = wahl.karte.i;
-
-    // Le panneau qui porte le bouton exige un depot : on le fabrique si
-    // besoin, et seulement sur une box qui n en porte aucun.
-    if (!hatKnopf(wahl.karte, "LN anfordern") && !hatKnopf(wahl.karte, "Erneut erinnern")) {
-      const hoch = await lnHochladenAufBox(page, wahl.karte.titel, `${PRAEFIX}anfordern-${Date.now()}.png`, wahl.karte.i);
-      lu.vorbereitung = hoch;
-      if (!hoch.ok) return { statut: "BLOCKED", lu, grund: `precondition non obtenue — ${hoch.grund}` };
-      weltNotiz(lu, `Leistungsnachweis temoin depose sur « ${wahl.karte.titel} » (box vide) pour ouvrir le panneau `
-        + "qui porte « 📨 LN anfordern »");
-      if ((hoch.gruppe_anzahl || 1) > 1) {
-        weltNotiz(lu, `ATTENTION PUPITRE : ce depot s est propage a ${hoch.gruppe_anzahl} Baustellenboxen de meme nom `
-          + `et meme A-Nummer (toast : « ${hoch.gruppe_toast} »)`);
-      }
-    }
 
     const vorher = karteVon(await kartenLesen(page), wahl.karte.titel);
     lu.karte_vorher = vorher;
@@ -1900,10 +2288,13 @@ export const GESTE = {
     // comptes parleront.
     lu.reklamation_war_offen = lu.knopf_vorher.includes("Erneut");
 
-    const standA = await verlaufStand(page, { aktion: "ln_angefordert",
+    // Le Verlauf rend les LIBELLES (management.js l.913-914 : « Leistungsnachweis
+    // angefordert », « An den Leistungsnachweis erinnert »), plus les noms
+    // techniques : compter « ln_angefordert » donnait 0 avant et 0 apres.
+    const standA = await verlaufStand(page, { aktion: "Leistungsnachweis angefordert",
       stueck: wahl.karte.titel, zurueck: null });
     if (!standA.ok) return { statut: "BLOCKED", lu, grund: standA.grund };
-    const standE = await verlaufZaehlen(page, "ln_anfrage_erinnert", wahl.karte.titel);
+    const standE = await verlaufZaehlen(page, "An den Leistungsnachweis erinnert", wahl.karte.titel);
     lu.verlauf_vorher = { angefordert: standA.anzahl, erinnert: standE.anzahl, gesamt: standA.gesamt };
     const zurueck = await reiter(page, "Ohne LN (Zeitraum)");
     if (!zurueck.ok) return { statut: "BLOCKED", lu, grund: `retour sur « Ohne LN (Zeitraum) » impossible — ${zurueck.grund}` };
@@ -1916,21 +2307,33 @@ export const GESTE = {
       lu.knopf_vorher.includes("Erneut") ? "Erneut erinnern" : "LN anfordern", wo.i);
     lu.klick = klick;
     if (!klick.ok) return { statut: "BLOCKED", lu, grund: klick.grund };
-    await warten(3000);
-    lu.toasts = (await toastsHolen(page)).map((t) => t.text);
+    // LA PORTE D ABORD : `lnAnfordern` (hooks.js l.575-595) n emet « LN
+    // angefordert → … » ou « Erinnerung gesendet → … » qu apres la porte et la
+    // cloche ; « Kein Team … » (warn) est son refus. Trois secondes fixes
+    // lisaient un ecran qui n avait pas encore repondu.
+    const porte1 = await porteAbwarten(page, { erfolg: /LN angefordert|Erinnerung gesendet/i, sekunden: 180 });
+    lu.porte_erste = { ok: porte1.ok, gewartet_s: porte1.gewartet_s, ausgelaufen: !!porte1.ausgelaufen,
+      fehler: porte1.fehler && porte1.fehler.text };
+    lu.toasts = porte1.toasts.map((t) => t.text);
     const keinTeam = (lu.toasts || []).find((t) => /Kein Team/i.test(t));
     if (keinTeam) {
       return { statut: "BLOCKED", lu,
         grund: `la porte refuse : « ${keinTeam} » — la box « ${wahl.karte.titel} » n a personne a reclamer `
           + "(hooks.js l.579-582 : sans `verantwortlicheDerBox`, aucune Anfrage n est creee)" };
     }
+    if (porte1.fehler) return { statut: "BLOCKED", lu, grund: `la porte a refuse la reclamation : « ${porte1.fehler.text} »` };
 
-    weltNotiz(lu, `Reclamation de Leistungsnachweis ouverte sur « ${wahl.karte.titel} » : les destinataires la voient `
-      + "dans LEURS Anträge, onglet « ln », et une cloche leur est posee");
+    weltNotiz(lu, `Reclamation de Leistungsnachweis ouverte sur « ${wahl.karte.titel} » (${wahl.weg}) : les destinataires `
+      + "la voient dans LEURS Anträge, onglet « ln », et une cloche leur est posee");
 
     // Le bord de la fiche : une SECONDE reclamation relance, elle ne duplique pas.
     let zweite = null;
-    const nachEins = karteVon(await kartenLesen(page), wahl.karte.titel);
+    let nachEins = null;
+    for (let i = 0; i < 40; i++) {
+      nachEins = karteVon(await kartenLesen(page), wahl.karte.titel);
+      if (nachEins && (nachEins.knoepfe || []).some((b) => b.text.includes("Erneut erinnern"))) break;
+      await warten(500);
+    }
     lu.knopf_nachher = ((nachEins && nachEins.knoepfe) || [])
       .map((b) => b.text).find((t) => t.includes("LN anfordern") || t.includes("Erneut erinnern")) || null;
     if (lu.knopf_nachher && lu.knopf_nachher.includes("Erneut")) {
@@ -1938,8 +2341,13 @@ export const GESTE = {
       zweite = wo2.ok
         ? await karteKnopf(page, wahl.karte.titel, "Erneut erinnern", wo2.i)
         : { ok: false, grund: wo2.grund };
-      await warten(2500);
-      lu.toasts_erinnerung = (await toastsHolen(page)).map((t) => t.text);
+      if (zweite.ok) {
+        const porte2 = await porteAbwarten(page, { erfolg: /Erinnerung gesendet/i, sekunden: 180 });
+        lu.porte_zweite = { ok: porte2.ok, gewartet_s: porte2.gewartet_s, ausgelaufen: !!porte2.ausgelaufen,
+          fehler: porte2.fehler && porte2.fehler.text };
+        lu.toasts_erinnerung = porte2.toasts.map((t) => t.text);
+        if (porte2.fehler) return { statut: "BLOCKED", lu, grund: `la porte a refuse la relance : « ${porte2.fehler.text} »` };
+      }
     }
     lu.zweite_mahnung = zweite;
     if (!zweite || !zweite.ok) {
@@ -1952,32 +2360,38 @@ export const GESTE = {
     const verl = await verlaufNachLaden(page, o);
     lu.verlauf = verl;
     if (!verl.ok) return { statut: "FAIL", lu, grund: `la reclamation est partie mais le Verlauf n est pas atteint : ${verl.grund}` };
-    const nachA = await verlaufZaehlen(page, "ln_angefordert", wahl.karte.titel);
-    const nachE = await verlaufZaehlen(page, "ln_anfrage_erinnert", wahl.karte.titel);
+    const inFlight = verl.geladen && verl.geladen.schreibungen && !verl.geladen.schreibungen.ok;
+    const nachA = await verlaufZaehlen(page, "Leistungsnachweis angefordert", wahl.karte.titel);
+    const nachE = await verlaufZaehlen(page, "An den Leistungsnachweis erinnert", wahl.karte.titel);
     lu.verlauf_nachher = { angefordert: nachA.anzahl, erinnert: nachE.anzahl, gesamt: nachA.gesamt };
     lu.delta_angefordert = nachA.anzahl - standA.anzahl;
     lu.delta_erinnert = nachE.anzahl - standE.anzahl;
-    lu.verlauf_anfrage = imVerlauf(verl.zeilen, "ln_angefordert", wahl.karte.titel)
-      || imVerlauf(verl.zeilen, "ln_anfrage_erinnert", wahl.karte.titel);
-    lu.verlauf_erinnerung = imVerlauf(verl.zeilen, "ln_anfrage_erinnert", wahl.karte.titel);
+    lu.verlauf_anfrage = imVerlauf(verl.zeilen, "Leistungsnachweis angefordert", wahl.karte.titel)
+      || imVerlauf(verl.zeilen, "An den Leistungsnachweis erinnert", wahl.karte.titel);
+    lu.verlauf_erinnerung = imVerlauf(verl.zeilen, "An den Leistungsnachweis erinnert", wahl.karte.titel);
 
     const erwarteteAnfragen = lu.reklamation_war_offen ? 0 : 1;
     if (lu.delta_angefordert !== erwarteteAnfragen) {
-      return { statut: "FAIL", lu,
-        grund: `le Verlauf compte ${lu.delta_angefordert} ligne(s) « ln_angefordert » de plus pour `
-          + `« ${wahl.karte.titel} » (${standA.anzahl} avant, ${nachA.anzahl} apres), la ou la fiche en attend `
-          + `exactement ${erwarteteAnfragen} : `
-          + (lu.reklamation_war_offen
-            ? "une reclamation etait DEJA ouverte sur cette box avant le geste, les deux clics ne devaient donc "
-              + "produire que des relances"
-            : "deux clics ne doivent jamais produire deux entrees — « une seule entree, un compteur qui monte, "
-              + "jamais un doublon » (anfrageRepository.js l.44-57)") };
+      return { statut: (inFlight && lu.delta_angefordert < erwarteteAnfragen) ? "BLOCKED" : "FAIL", lu,
+        grund: `le Verlauf compte ${lu.delta_angefordert} ligne(s) « Leistungsnachweis angefordert » (ln_angefordert, `
+          + `management.js l.913) de plus pour « ${ohneBild(wahl.karte.titel)} » (${standA.anzahl} avant, ${nachA.anzahl} apres), `
+          + `la ou la fiche en attend exactement ${erwarteteAnfragen} : `
+          + (inFlight && lu.delta_angefordert < erwarteteAnfragen
+            ? `la page ecrivait encore au rechargement (${verl.geladen.schreibungen.inFlight} en vol apres 120 s)`
+            : lu.reklamation_war_offen
+              ? "une reclamation etait DEJA ouverte sur cette box avant le geste, les deux clics ne devaient donc "
+                + "produire que des relances"
+              : "deux clics ne doivent jamais produire deux entrees — « une seule entree, un compteur qui monte, "
+                + "jamais un doublon » (anfrageRepository.js l.44-57)") };
     }
     if (lu.delta_erinnert < 1) {
-      return { statut: "FAIL", lu,
-        grund: `la seconde reclamation a ete cliquee, mais le Verlauf ne porte aucune ligne « ln_anfrage_erinnert » `
-          + `DE PLUS pour « ${wahl.karte.titel} » (${standE.anzahl} avant, ${nachE.anzahl} apres) : la relance n a pas `
-          + "ete tracee, et le compteur `mahnungen` que la fiche annonce ne se prouve nulle part" };
+      return { statut: inFlight ? "BLOCKED" : "FAIL", lu,
+        grund: `la seconde reclamation a ete cliquee, mais le Verlauf ne porte aucune ligne « An den Leistungsnachweis `
+          + `erinnert » (ln_anfrage_erinnert, management.js l.914) DE PLUS pour « ${ohneBild(wahl.karte.titel)} » `
+          + `(${standE.anzahl} avant, ${nachE.anzahl} apres)`
+          + (inFlight
+            ? ` : la page ecrivait encore au rechargement (${verl.geladen.schreibungen.inFlight} en vol apres 120 s)`
+            : " : la relance n a pas ete tracee, et le compteur `mahnungen` que la fiche annonce ne se prouve nulle part") };
     }
 
     // Confirmation, et non preuve : le libelle relu apres rechargement est
@@ -2052,26 +2466,31 @@ export const GESTE = {
     if (!zeile) {
       const aufBox = await aufstellen(page, o, { reiterName: "Ohne LN (Zeitraum)" });
       if (!aufBox.ok) return { statut: "BLOCKED", lu, grund: aufBox.grund };
+      await zugeordneteZeigen(page);
       const karten = await kartenLesen(page);
       // LA PRECAUTION ETAIT A LA SORTIE ET LE TROU A L ENTREE. Cette ancre se
       // donne beaucoup de mal pour ne jeter QUE son propre temoin — et elle
       // fabriquait ce temoin en deposant, peut-etre, par-dessus le
-      // Leistungsnachweis d un Sakra. Le meme `boxOhneDepot` ferme les deux
-      // bouts.
-      const wahl = karteWaehlen(karten, BEVORZUGT.datei, boxOhneDepot);
+      // Leistungsnachweis d un Sakra. On arrive ici SANS aucune ligne au
+      // prefixe du lot dans « Dateien » : aucune box ne porte donc notre
+      // temoin, et seule une box sans AUCUN depot convient (`nurLeer`), le
+      // Kasten BE-EL2 d abord.
+      const zeugen = { ok: true, eigen: new Set(), fremd: new Set(dateien.nachweise.map((z) => ohneBild(z.titel))) };
+      const wahl = depotBoxWaehlen(karten, BEVORZUGT.datei, zeugen, { nurLeer: true });
+      lu.box_wahl = { weg: wahl.weg, kandidaten: wahl.kandidaten };
       if (!wahl.karte) {
         return { statut: "BLOCKED", lu,
-          karten: karten.map((k) => ({ titel: k.titel, chips: k.chips, depot: hatDepot(k) })),
+          karten: karten.map((k) => ({ titel: k.titel, chips: k.chips, depot: hatDepot(k),
+            knoepfe: (k.knoepfe || []).map((b) => b.text) })),
           grund: "aucun fichier temoin de ce lot dans l onglet « Dateien », et aucune Baustellenbox VIDE pour en "
-            + "deposer un : les boxes qui offrent « 🗂 LN selbst hochladen » portent deja un Nachweis, et y deposer "
-            + "detruirait le Leistungsnachweis du Sakra. La recette refuse de mettre a la corbeille — et desormais "
-            + "aussi d ecraser — un Leistungsnachweis de la campagne" };
+            + "deposer un : la recette refuse de mettre a la corbeille — et d ecraser — un Leistungsnachweis de la "
+            + `campagne. ${VORAUSSETZUNG_LEERE_BOX}` };
       }
       const hoch = await lnHochladenAufBox(page, wahl.karte.titel, `${PRAEFIX}korb-${Date.now()}.png`, wahl.karte.i);
       lu.vorbereitung = hoch;
       if (!hoch.ok) return { statut: "BLOCKED", lu, grund: `precondition non obtenue — ${hoch.grund}` };
-      weltNotiz(lu, `Leistungsnachweis temoin depose sur « ${wahl.karte.titel} » (box vide) pour avoir un fichier `
-        + "a mettre a la corbeille qui n appartienne qu a ce lauf");
+      weltNotiz(lu, `Leistungsnachweis temoin (BE-LNB) depose sur « ${wahl.karte.titel} » (${wahl.weg}) pour avoir un `
+        + "fichier a mettre a la corbeille qui n appartienne qu a ce lot");
       if ((hoch.gruppe_anzahl || 1) > 1) {
         weltNotiz(lu, `ATTENTION PUPITRE : ce depot s est propage a ${hoch.gruppe_anzahl} Baustellenboxen de meme nom `
           + `et meme A-Nummer (toast : « ${hoch.gruppe_toast} »)`);
@@ -2113,15 +2532,23 @@ export const GESTE = {
     }
 
     // L effet, relu du serveur : la ligne quitte « LEISTUNGSNACHWEISE » et
-    // apparait sous « 🗑 PAPIERKORB » avec NOTRE motif.
-    let nach = null;
-    for (let i = 0; i < 60; i++) {
+    // apparait sous « 🗑 PAPIERKORB » avec NOTRE motif. Le fait ou le refus,
+    // dans la meme boucle, jusqu a trois minutes (porte serialisee sous le
+    // balayage) ; `dateiLoeschen` (hooks.js l.712-719) n emet « Datei gelöscht
+    // — Nachweis bleibt erhalten » qu apres le rec et le Verlauf.
+    let nach = null, fehler = null;
+    lu.toasts = [];
+    for (let i = 0; i < 360; i++) {
       await warten(500);
+      const neu = await toastsHolen(page);
+      lu.toasts.push(...neu.map((t) => t.text));
+      fehler = neu.find((t) => /^(err|warn)$/.test(t.typ)) || null;
+      if (fehler) break;
       nach = await dateienLesen(page);
       if (nach && (nach.papierkorb || []).some((z) => z.text.includes(name))) break;
     }
     lu.dateien_nachher = nach;
-    lu.toasts = (await toastsHolen(page)).map((t) => t.text);
+    if (fehler) return { statut: "BLOCKED", lu, grund: `la porte a refuse la mise a la corbeille : « ${fehler.text} »` };
     const korbZeile = (nach && nach.papierkorb || []).find((z) => z.text.includes(name)) || null;
     lu.korb_zeile = korbZeile;
     if (!korbZeile) {
@@ -2141,9 +2568,14 @@ export const GESTE = {
     const zurueck = await dateiZeileKnopf(page, name, "Wiederherstellen");
     lu.wiederherstellen = zurueck;
     if (zurueck.ok) {
+      // Meme regle : le fait, jusqu a trois minutes, ou un refus cite.
       let wieder = null;
-      for (let i = 0; i < 60; i++) {
+      for (let i = 0; i < 360; i++) {
         await warten(500);
+        const neu = await toastsHolen(page);
+        lu.toasts.push(...neu.map((t) => t.text));
+        const f = neu.find((t) => /^(err|warn)$/.test(t.typ)) || null;
+        if (f) { lu.wiederherstellen_fehler = f.text; break; }
         wieder = await dateienLesen(page);
         if (wieder && (wieder.nachweise || []).some((z) => z.text.includes(name))) break;
       }
@@ -2263,16 +2695,24 @@ export const GESTE = {
     // LA PREUVE EST LUE LA OU ELLE ARRIVE. Le fil vit dans le panneau de
     // Klärung, bien au-dela des 420 caracteres de `kartenLesen` : on le lit
     // par `klaerungLesen`, sans borne, et on compare la marque ENTIERE.
-    let lesung = null, faden = null;
-    for (let i = 0; i < 60; i++) {
+    // Le fil n est rendu qu apres `klaerungRepository.fragen` et le refetch :
+    // sous le balayage, jusqu a trois minutes. Le fait ou le refus (toast
+    // « err »/« warn », cite) dans la meme boucle.
+    let lesung = null, faden = null, fehler = null;
+    lu.toasts = [];
+    for (let i = 0; i < 360; i++) {
       await warten(500);
+      const neu = await toastsHolen(page);
+      lu.toasts.push(...neu.map((t) => t.text));
+      fehler = neu.find((t) => /^(err|warn)$/.test(t.typ)) || null;
+      if (fehler) break;
       lesung = await klaerungLesen(page, wahl.karte.titel, wahl.karte.i);
       faden = fadenMitFrage(lesung, frageText);
       if (faden) break;
     }
     lu.faeden_nachher = lesung;
     lu.faden = faden;
-    lu.toasts = (await toastsHolen(page)).map((t) => t.text);
+    if (fehler) return { statut: "BLOCKED", lu, grund: `la porte a refuse la question : « ${fehler.text} »` };
     lu.pastille_wartet = !!faden && (faden.chips || []).some((c) => bas(c).includes("wartet auf die einsatzleitung"));
 
     if (!faden) {
@@ -2427,17 +2867,24 @@ export const GESTE = {
     // LA DECISION SE RELIT DANS LE BLOC DE CE FIL, pas n importe ou sur la
     // carte : chercher le texte dans toute la carte rendait PASS alors qu un
     // SECOND fil venait d etre clos par une decision qui ne le concernait pas.
+    // LA PORTE D ABORD : la vue n emet « Klärung abgeschlossen ✓ »
+    // (LnManagementView l.637) qu apres `klaerungRepository.abschliessen`, et
+    // rend l erreur de la porte en toast « err ». Puis le fait, dans le fil.
+    const porte = await porteAbwarten(page, { erfolg: /Klärung abgeschlossen/i, sekunden: 180 });
+    lu.porte = { ok: porte.ok, gewartet_s: porte.gewartet_s, ausgelaufen: !!porte.ausgelaufen,
+      fehler: porte.fehler && porte.fehler.text };
+    lu.toasts = porte.toasts.map((t) => t.text);
+    if (porte.fehler) return { statut: "BLOCKED", lu, grund: `la porte a refuse la cloture : « ${porte.fehler.text} »` };
     let lesung = null, faden = null;
     for (let i = 0; i < 60; i++) {
-      await warten(500);
       lesung = await klaerungLesen(page, gefunden.titel, gefunden.karte_index);
       faden = fadenMitFrage(lesung, abdruck);
       if (faden && faden.text.includes(entscheidung)) break;
       faden = null;
+      await warten(500);
     }
     lu.faeden_nachher = lesung;
     lu.faden_nachher = faden;
-    lu.toasts = (await toastsHolen(page)).map((t) => t.text);
     if (!faden) {
       return { statut: "FAIL", lu,
         grund: `la decision ne se relit pas DANS LE FIL vise de « ${gefunden.titel} » (celui qui porte `
