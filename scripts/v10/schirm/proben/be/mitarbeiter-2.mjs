@@ -182,6 +182,77 @@ const segment = (page, idx) => page.evaluate((i) => {
   b.scrollIntoView({ block: "center" }); b.click(); return true;
 }, idx);
 
+// ------------------------------------------------------------
+//  17.09.2026 — UNE BULLE QUI NE VIENT PAS A CINQ CAUSES, ET L ECRAN N EN
+//  NOMME AUCUNE. Second tour : « le message de groupe est parti mais aucune
+//  bulle me ne le relit ». Le composant (MaChatSchichten.jsx) marque la bulle
+//  de l auteur `me` quand `vonId === me.id` OU `vonName === name` (l.457) ;
+//  en mode tables, `vonId` est `autor_id` (le compte, repository.js l.410),
+//  donc seul le NOM peut la reconnaitre. Et quand `konv.senden` leve (RLS
+//  `ist_teilnehmer`, reseau) ou que le repository ne juge pas l envoi pose,
+//  ChatFil ne dit rien a l ecran : `console.warn("[chat] senden", e)`
+//  (l.386-388) et la main est rendue. Un FAIL qui ne dit que « pas de bulle »
+//  envoie chercher la cause au mauvais endroit. Ces trois aides lisent donc
+//  TOUTES les bulles qui portent la marque (avec ou sans `me`), l etat du
+//  composeur, le mot de refus (`.chat-note[role=alert]`, l.527-531) et le
+//  journal technique du chat, ecoute le temps d un seul envoi.
+// ------------------------------------------------------------
+/** Ecoute `console.warn` de la page. Retire par `chatWarnLoesen`, toujours. */
+const chatWarnHaken = (page) => page.evaluate(() => {
+  window.__beChatWarn = [];
+  if (!console.__beOrigWarn) {
+    console.__beOrigWarn = console.warn;
+    console.warn = function (...a) {
+      try { window.__beChatWarn.push(a.map((x) => (x && x.message) ? String(x.message) : String(x)).join(" ").slice(0, 300)); } catch { /* journal plein */ }
+      return console.__beOrigWarn.apply(console, a);
+    };
+  }
+}).catch(() => {});
+/** Rend les dernieres lignes « [chat] … » et retire le crochet. */
+const chatWarnLoesen = (page) => page.evaluate(() => {
+  if (console.__beOrigWarn) { console.warn = console.__beOrigWarn; delete console.__beOrigWarn; }
+  const w = (window.__beChatWarn || []).filter((x) => String(x).includes("[chat]"));
+  try { delete window.__beChatWarn; } catch { window.__beChatWarn = null; }
+  return w.slice(-5);
+}).catch(() => []);
+/** Ce que l ecran montre quand la bulle attendue ne vient pas. */
+const chatDiagnose = (page, marque) => page.evaluate((c) => {
+  const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+  const alle = [...document.querySelectorAll(".bubbles .bub")].filter((x) => n(x.innerText).includes(c));
+  const ta = document.querySelector(".chat-input .chat-ta");
+  const btn = document.querySelector(".chat-input .sendbtn");
+  const note = document.querySelector('.chat-input .chat-note[role="alert"]');
+  return {
+    bulles_mit_marke: alle.length,
+    ohne_me: alle.filter((x) => !x.classList.contains("me")).map((x) => ({
+      von: n(((x.querySelector(".bub-n") || {}).innerText) || "") || null,
+      texte: n((x.querySelector(".bub-t") || x).innerText).slice(0, 120) })),
+    feld_traegt_marke: ta ? String(ta.value || "").includes(c) : null,
+    feld_zeichen: ta ? String(ta.value || "").length : null,
+    knopf: btn ? n(btn.innerText) : null, knopf_aus: btn ? !!btn.disabled : null,
+    hinweis: note ? n(note.innerText) : null,
+    bulles_gesamt: document.querySelectorAll(".bubbles .bub").length,
+  };
+}, marque).catch(() => null);
+/** Le motif EXACT, tire de la diagnose et du journal. Chacun des cinq cas
+ *  reste un FAIL : l ecran offrait le geste, l a accepte, et ne relit pas ce
+ *  qu il a accepte. L ordre va du plus precis au moins precis. */
+function chatFehlGrund(diag, warnungen, mitarbeiter, was) {
+  const d = diag || {};
+  if (d.ohne_me && d.ohne_me.length) {
+    const b = d.ohne_me[0];
+    return `${was} est relu dans le fil mais SANS la classe « me » : l ecran ne le reconnait pas comme le sien (MaChatSchichten.jsx l.457 : vonId ≠ me.id et vonName « ${b.von || "—"} » ≠ nom affiche « ${mitarbeiter || "?"} »)`;
+  }
+  if (d.hinweis) return `${was} a ete refuse par l ecran apres le clic : « ${d.hinweis} »`;
+  if (warnungen && warnungen.length) {
+    return `${was} n est relu par aucune bulle et l app a ecrit au journal : « ${warnungen[warnungen.length - 1]} » (ChatFil l.386-388 : un envoi qui leve ne dit rien a l ecran)`;
+  }
+  if (d.feld_traegt_marke) return `${was} est reste dans le composeur et aucune bulle ne le porte : l ecran n a pas juge l envoi pose (sendeGelungen) et ne l a pas dit`;
+  const gesamt = d.bulles_gesamt != null ? d.bulles_gesamt : "?";
+  const mit = d.bulles_mit_marke != null ? d.bulles_mit_marke : "?";
+  return `${was} est parti (composeur vide) mais aucune bulle ne le relit dans le fil apres 25 s (${gesamt} bulle(s) au total, ${mit} avec la marque)`;
+}
+
 // La boite `frage()` (motif Pflicht puis OUI) ne sert plus dans ce lot : le
 // seul geste qui la traversait etait le RETRAIT d une signature trouvee, que
 // cette recette ne joue plus (voir mitarbeiter-schwarzes-brett). L aide a ete
@@ -197,7 +268,18 @@ const stufeLesen = (page) => page.evaluate(() => {
   return { stufe: i < 0 ? null : i + 1, dots: dots.length, errbox: e ? String(e.innerText || "").replace(/\s+/g, " ").trim() : null };
 });
 
-/** « Weiter » du stepper, puis relecture de l etape REELLEMENT atteinte. */
+/** « Weiter » du stepper, puis relecture de l etape REELLEMENT atteinte.
+ *
+ *  17.09.2026 — LE STEPPER AVANCAIT ET LA RECETTE LE LISAIT COMME UN REFUS.
+ *  Second tour du bloc BE : `w1:{ok:false, stufe:2, dots:5, errbox:null}` —
+ *  le point ② etait allume, aucun refus a l ecran, et le geste rendait FAIL
+ *  « le stepper n avance pas ». La cause etait dans l instrument : `bis`
+ *  recoit son argument de page en CINQUIEME position (sekunden, pas, arg),
+ *  et l appel ne passait que les secondes. Dans la page, `attendu` valait
+ *  donc `undefined`, `stufe > undefined` est toujours faux, et la sonde ne
+ *  rendait jamais l avance — seulement le refus, quand il y en avait un.
+ *  `von` est desormais passe a la page, et la relecture finale (`stufeLesen`)
+ *  reste : elle dit l etape atteinte quand la sonde echoue vraiment. */
 async function kfsWeiter(page, von) {
   await page.evaluate(() => { const b = document.querySelector(".kfs-weiter"); if (b && !b.disabled) b.click(); });
   const etat = await bis(page, (attendu) => {
@@ -207,7 +289,7 @@ async function kfsWeiter(page, von) {
     const stufe = i < 0 ? null : i + 1;
     if (stufe != null && stufe > attendu) return { stufe, errbox: null };
     return e ? { stufe, errbox: String(e.innerText || "").replace(/\s+/g, " ").trim() } : null;
-  }, 12);
+  }, 12, 400, von);
   if (etat && etat.stufe > von && !etat.errbox) return { ok: true, stufe: etat.stufe };
   const fin = await stufeLesen(page);
   return { ok: false, ...fin };
@@ -516,23 +598,52 @@ export const GESTE = {
     if (!rang.ics) return { statut: "BLOCKED", lu: rang, grund: "le bouton « Wecker laden (.ics) » (.btn-ics) est absent de .wecker-row" };
     if (rang.ics_aus) return { statut: "BLOCKED", lu: rang, grund: "le bouton .btn-ics est present mais desactive" };
 
+    // ------------------------------------------------------------
+    //  17.09.2026 — « Failed to fetch » : LA PORTE CSP, PAS LE FICHIER.
+    //  Second tour : le fichier etait fabrique (nom relu, « Josan_Schichten_
+    //  m01-jonas-weber.ics ») mais `fetch(blob:…)` echouait. La politique de
+    //  la maison (public/_headers l.50) n autorise en `connect-src` que
+    //  'self', Supabase, Nominatim, Photon et OSRM : un fetch vers `blob:` est
+    //  refuse par le navigateur avant tout reseau — meme famille que le
+    //  n°441 (`data:` refuse a la Vorschau). Ce n est pas un defaut de l app,
+    //  c est l instrument qui passait par une porte fermee.
+    //  On ne relit donc plus l URL : on garde l OBJET. `downloadText`
+    //  (lib/files.js l.4) fait `URL.createObjectURL(blob)` puis `a.click()` ;
+    //  on intercepte le premier pour retenir le Blob sous son URL, et le
+    //  second pour ne rien ecrire sur la machine. La lecture passe par
+    //  `Blob.text()` (a defaut FileReader) : aucune requete, aucune CSP, et la
+    //  revocation de l URL 500 ms plus tard ne touche pas l objet retenu.
+    // ------------------------------------------------------------
     let ics = null;
     try {
       await page.evaluate(() => {
         window.__beIcs = null;
+        window.__beBlobs = {};
+        if (!URL.__beOrigCreate) {
+          URL.__beOrigCreate = URL.createObjectURL;
+          URL.createObjectURL = function (obj) {
+            const href = URL.__beOrigCreate.call(URL, obj);
+            if (obj instanceof Blob) window.__beBlobs[href] = obj;
+            return href;
+          };
+        }
         const proto = HTMLAnchorElement.prototype;
         if (!proto.__beOrigClick) {
           proto.__beOrigClick = proto.click;
           proto.click = function () {
             const href = String(this.href || "");
             if (this.download && href.startsWith("blob:")) {
-              const info = { nom: this.download, taille: null, texte: null, leseFehler: null };
+              const blob = (window.__beBlobs || {})[href] || null;
+              const info = { nom: this.download, typ: blob ? String(blob.type || "") : null, taille: blob ? blob.size : null, texte: null,
+                leseFehler: blob ? null : "l URL blob: de l ancre n est passee par aucun URL.createObjectURL vu par la sonde" };
               window.__beIcs = info;
-              // Le fetch part MAINTENANT : l URL du blob est revoquee 500 ms
-              // plus tard par downloadText, une lecture differee la manquerait.
-              fetch(href).then((r) => r.text())
-                .then((t) => { info.texte = t; info.taille = t.length; })
-                .catch((e) => { info.leseFehler = String((e && e.message) || e); });
+              if (blob) {
+                const lire = (typeof blob.text === "function")
+                  ? blob.text()
+                  : new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result || "")); r.onerror = () => rej(r.error || new Error("FileReader")); r.readAsText(blob); });
+                lire.then((t) => { info.texte = String(t || ""); info.taille = info.texte.length; })
+                  .catch((e) => { info.leseFehler = String((e && e.message) || e); });
+              }
               return undefined;
             }
             return proto.__beOrigClick.call(this);
@@ -549,18 +660,28 @@ export const GESTE = {
         const i = window.__beIcs;
         if (!i) return null;
         if (i.texte == null && i.leseFehler == null) return null;
-        return { nom: i.nom, taille: i.taille, leseFehler: i.leseFehler, tete: String(i.texte || "").slice(0, 400) };
+        return { nom: i.nom, typ: i.typ, taille: i.taille, leseFehler: i.leseFehler, tete: String(i.texte || "").slice(0, 400) };
       }, 20);
     } finally {
+      // Les deux crochets sont retires, quel que soit le chemin de sortie :
+      // une porte laissee armee retiendrait les Blobs de tout le reste du lauf.
       await page.evaluate(() => {
         const proto = HTMLAnchorElement.prototype;
         if (proto.__beOrigClick) { proto.click = proto.__beOrigClick; delete proto.__beOrigClick; }
+        if (URL.__beOrigCreate) { URL.createObjectURL = URL.__beOrigCreate; delete URL.__beOrigCreate; }
+        try { delete window.__beBlobs; } catch { window.__beBlobs = null; }
       }).catch(() => {});
     }
     if (!ics || (!ics.tete && !ics.leseFehler)) {
       return { statut: "FAIL", lu: { rang }, grund: "le clic sur « Wecker laden » n a fabrique aucun fichier a telecharger en 20 s" };
     }
     if (ics.leseFehler) return { statut: "FAIL", lu: ics, grund: `le fichier a ete fabrique mais n a pas pu etre relu : ${ics.leseFehler}` };
+    // La fiche promet « un fichier .ics » et le code le nomme ainsi
+    // (App.jsx l.14384 : `Josan_Schichten_<slug>.ics`, type « text/calendar »).
+    // Le nom porte par l ancre `download` est un fait d ecran : on le juge.
+    if (!/\.ics$/i.test(String(ics.nom || ""))) {
+      return { statut: "FAIL", lu: ics, grund: `le fichier propose au telechargement ne s appelle pas « *.ics » mais « ${ics.nom || "(sans nom)"} »` };
+    }
 
     const t = String(ics.tete || "");
     const calendrier = t.startsWith("BEGIN:VCALENDAR");
@@ -650,11 +771,11 @@ export const GESTE = {
     return { statut: "PASS", lu: {
       mitarbeiter: d.mitarbeiter,
       boutons: { ics: rang.ics_texte, erinnerung: rang.notif_texte },
-      kalender: { nom: ics.nom, zeichen: f.laenge, vevents: f.vevents, abgesagt: f.abgesagt || 0,
+      kalender: { nom: ics.nom, typ: ics.typ, zeichen: f.laenge, vevents: f.vevents, abgesagt: f.abgesagt || 0,
         erinnerungen: { "3 Tage": f.trigger_3_tage, "1 Tag": f.trigger_1_tag, "2 Stunden": f.trigger_2_stunden } },
       plan_karten: plan,
       erinnerung,
-      hinweis: "le telechargement a ete INTERCEPTE : rien n a ete ecrit sur la machine, seul le contenu du fichier a ete relu",
+      hinweis: "le telechargement a ete INTERCEPTE : rien n a ete ecrit sur la machine, le Blob a ete retenu a URL.createObjectURL et relu par Blob.text() (aucun fetch : la CSP connect-src de la maison refuse blob:)",
       anker: g.ref && g.ref.anker,
     } };
   },
@@ -921,6 +1042,14 @@ export const GESTE = {
       return { statut: "FAIL", lu: { choix },
         grund: "le fil de groupe ne s ouvre pas apres le clic (.chat-fil-head absent) : `chatRepository.schichtKonvId` n a rendu aucune conversation pour ce Schicht" };
     }
+    // Le fil ouvert doit etre CELUI de la carte cliquee : la tete du fil de
+    // groupe porte `schicht.baustelle` (MaChatSchichten.jsx l.397), la carte
+    // ecrit le meme mot dans `.csk-bst` (l.221). Un fil deja ouvert par un
+    // geste precedent rendrait la tete « ok » en 0 ms sur une autre Baustelle.
+    if (choix.baustelle && !N(filLa.titel).includes(N(choix.baustelle))) {
+      return { statut: "FAIL", lu: { choix, fil: filLa },
+        grund: `le fil ouvert n est pas celui de la carte cliquee : la tete dit « ${filLa.titel} », la carte disait « ${choix.baustelle} »` };
+    }
 
     const marque = `${MARQUE("mitarbeiter-chat-schicht")} ${Date.now()}`;
     const bullesAvec = (contient) => page.evaluate((c) => {
@@ -929,25 +1058,36 @@ export const GESTE = {
     }, contient);
 
     const avantGroupe = await bullesAvec(marque);
-    const envoyeGroupe = await chatEnvoyer(page, `${marque} · Gruppe`);
+    // Le journal technique est ecoute le temps de CET envoi et rendu quel que
+    // soit le chemin : c est le seul endroit ou ChatFil dit qu un envoi a leve.
+    await chatWarnHaken(page);
+    let envoyeGroupe = false, bulleGroupe = null, warnGroupe = [];
+    try {
+      envoyeGroupe = await chatEnvoyer(page, `${marque} · Gruppe`);
+      // La barriere exige une bulle DE PLUS qu avant le geste : sans ce compte,
+      // une bulle laissee par un lauf precedent la satisferait a 0 ms (le faux
+      // vert mesure le 13.09 dans rz-ma-chat-team).
+      if (envoyeGroupe) {
+        bulleGroupe = await bis(page, ({ c, mini }) => {
+          const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+          const b = [...document.querySelectorAll(".bubbles .bub.me")].filter((x) => n(x.innerText).includes(c));
+          if (b.length <= mini) return null;
+          const der = b[b.length - 1];
+          return { ok: true, texte: n((der.querySelector(".bub-t") || der).innerText).slice(0, 180), anzahl: b.length };
+        }, 25, 500, { c: marque, mini: avantGroupe });
+      }
+    } finally {
+      warnGroupe = await chatWarnLoesen(page);
+    }
     if (!envoyeGroupe) {
-      return { statut: "FAIL", lu: { fil: filLa, echec: chatEnvoyer.dernierEchec || null },
+      return { statut: "FAIL", lu: { fil: filLa, echec: chatEnvoyer.dernierEchec || null, warnungen: warnGroupe },
         grund: "le message de groupe n a pas pu etre envoye (le composeur du fil n a jamais accepte le texte ou son bouton est reste inactif)" };
     }
-    // La barriere exige une bulle DE PLUS qu avant le geste : sans ce compte,
-    // une bulle laissee par un lauf precedent la satisferait a 0 ms (le faux
-    // vert mesure le 13.09 dans rz-ma-chat-team).
-    const bulleGroupe = await bis(page, ({ c, mini }) => {
-      const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-      const b = [...document.querySelectorAll(".bubbles .bub.me")].filter((x) => n(x.innerText).includes(c));
-      if (b.length <= mini) return null;
-      const der = b[b.length - 1];
-      return { ok: true, texte: n((der.querySelector(".bub-t") || der).innerText).slice(0, 180), anzahl: b.length };
-    }, 25, 500, { c: marque, mini: avantGroupe });
     const groupeRelu = bulleGroupe && bulleGroupe.ok ? bulleGroupe : null;
     if (!groupeRelu) {
-      return { statut: "FAIL", lu: { fil: filLa, marque },
-        grund: "le message de groupe est parti mais aucune bulle « me » ne le relit dans le fil apres 25 s" };
+      const diag = await chatDiagnose(page, marque);
+      return { statut: "FAIL", lu: { fil: filLa, marque, diagnose: diag, warnungen: warnGroupe },
+        grund: chatFehlGrund(diag, warnGroupe, d.mitarbeiter, "le message de groupe") };
     }
 
     // Le message PRIVE : une pastille de coequipier depuis le fil de groupe.
@@ -1006,20 +1146,29 @@ export const GESTE = {
         }
         else {
           const marqueP = `${marque} · Privat`;
-          const envoyeP = await chatEnvoyer(page, marqueP);
-          if (!envoyeP) prive = { grund: "le message prive n a pas pu etre envoye", echec: chatEnvoyer.dernierEchec || null, fil: tete };
-          else {
-            let relu = null;
-            const fin = Date.now() + 25000;
-            for (;;) {
-              const n2 = await bullesAvec(marqueP);
-              if (n2 >= 1) { relu = { anzahl: n2 }; break; }
-              if (Date.now() > fin) break;
-              await warten(700);
+          // Meme ecoute du journal que pour le groupe : le fil prive passe par
+          // le meme ChatFil et le meme `catch` muet.
+          await chatWarnHaken(page);
+          let envoyeP = false, relu = null, warnP = [];
+          try {
+            envoyeP = await chatEnvoyer(page, marqueP);
+            if (envoyeP) {
+              const fin = Date.now() + 25000;
+              for (;;) {
+                const n2 = await bullesAvec(marqueP);
+                if (n2 >= 1) { relu = { anzahl: n2 }; break; }
+                if (Date.now() > fin) break;
+                await warten(700);
+              }
             }
-            prive = relu
-              ? { partner: tete.titel, unter: tete.unter, bulle: marqueP, bulles_mit_marke: relu.anzahl }
-              : { grund: "le message prive est parti mais aucune bulle « me » ne le relit apres 25 s", fil: tete };
+          } finally {
+            warnP = await chatWarnLoesen(page);
+          }
+          if (!envoyeP) prive = { grund: "le message prive n a pas pu etre envoye", echec: chatEnvoyer.dernierEchec || null, fil: tete, warnungen: warnP };
+          else if (relu) prive = { partner: tete.titel, unter: tete.unter, bulle: marqueP, bulles_mit_marke: relu.anzahl };
+          else {
+            const diag = await chatDiagnose(page, marqueP);
+            prive = { grund: chatFehlGrund(diag, warnP, d.mitarbeiter, "le message prive"), fil: tete, diagnose: diag, warnungen: warnP };
           }
         }
       }
@@ -1132,9 +1281,19 @@ export const GESTE = {
     //  Le seul temoin qui vaille est la pastille de la bulle ECRITE, jamais
     //  le selecteur, qui n est que la porte.
     // ------------------------------------------------------------
-    if (N(bulle.thema_chip) !== N(poseTheme.label)) {
+    //  17.09.2026 — LA PASTILLE EST EN CAPITALES, PAS EN UN AUTRE MOT.
+    //  Second tour : « MATERIAL » au lieu de « Material », FAIL. Les deux
+    //  cotes ecrivent pourtant le meme `TOPICS[t]` (App.jsx l.14935 et l.14949) ;
+    //  c est la feuille de style qui transforme la pastille —
+    //  `.topic-chip{…text-transform:uppercase…}` (styles.js l.972) — et
+    //  `innerText` rend le texte TEL QUE LE CSS LE MONTRE. Un format qui ne
+    //  colle pas se lisait comme une absence (memoire du 11.09). Le fait juge
+    //  est le THEME, pas sa casse : on compare sans la casse ni les blancs, et
+    //  un autre mot reste un FAIL.
+    const schrift = (s) => N(s).toLocaleLowerCase("de").replace(/\s+/g, "");
+    if (schrift(bulle.thema_chip) !== schrift(poseTheme.label)) {
       return { statut: "FAIL", lu: { porte, thema, thema_label: poseTheme.label, thema_chip: bulle.thema_chip, bulle: bulle.texte },
-        grund: `la bulle envoyee porte la pastille de theme « ${bulle.thema_chip || "(aucune)"} » au lieu de « ${poseTheme.label} » : le message ne partira pas vers le destinataire que la fonction promet` };
+        grund: `la bulle envoyee porte la pastille de theme « ${bulle.thema_chip || "(aucune)"} » au lieu de « ${poseTheme.label} » (comparaison sans la casse : la pastille est en capitales par CSS) : le message ne partira pas vers le destinataire que la fonction promet` };
     }
     const note = await page.evaluate(() => {
       const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
@@ -1229,7 +1388,24 @@ export const GESTE = {
     const zuNeu = await kraftstoffBereich(page, o, 1);
     if (!zuNeu.ok) return { statut: "BLOCKED", grund: zuNeu.grund };
 
-    const listeLa = await bis(page, () => (document.querySelector(".kfs-schicht") || document.querySelector(".kfs-list .hint") ? { ok: true } : null), 45);
+    // ------------------------------------------------------------
+    //  LA LISTE DES SCHICHTEN SE LIT UNE FOIS POSEE, PAS PENDANT SON CHARGEMENT.
+    //  `useMeineSchichten` (kraftstoff/hooks.js) parcourt TOUTES les semaines
+    //  du plan avant de rendre ; pendant ce temps KraftstoffAnfrage.jsx l.457
+    //  monte un `.kfs-list .hint` (« Schichten werden geladen … »). L ancienne
+    //  attente se contentait de N IMPORTE QUEL `.hint` dans la liste : elle
+    //  rendait vrai sur celui du chargement, lisait zero carte, et prenait la
+    //  porte « 📦 Material abholen » en disant « aucune Schicht confirmee
+    //  n etait offerte » — alors que la liste n avait pas encore parle.
+    //  Le temoin de la liste VIDE est structurel (l.458-464) : ce hint-la
+    //  porte un `.fns` enfant (l explication de la regle des 3 semaines), le
+    //  hint de chargement n en porte pas. Aucun mot n est lu.
+    // ------------------------------------------------------------
+    const listeLa = await bis(page, () => {
+      if (document.querySelector(".kfs-list .kfs-schicht")) return { ok: true, leer: false };
+      if (document.querySelector(".kfs-list .hint .fns")) return { ok: true, leer: true };
+      return null;
+    }, 45);
     const schichten = await page.evaluate(() => {
       const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
       return [...document.querySelectorAll(".kfs-list .kfs-schicht")].map((c, i) => ({

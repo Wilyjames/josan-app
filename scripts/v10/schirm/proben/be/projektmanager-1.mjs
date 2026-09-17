@@ -1319,9 +1319,27 @@ export const GESTE = {
     await schreibungenAbwarten(page, 60);
 
     // Relecture : on quitte le client, on y revient, la requete a ete refaite.
-    await kundeSetzen("");
-    await warten(500);
-    await kundeSetzen(KATALOG_KUNDE);
+    // Second tour (17.09) : le champ « Kunde » se relisait VIDE apres cette
+    // reprise (kunde:"", spalten:null) et le rouge accusait le prix. Le vidage
+    // lance sa propre recharge, qui peut retomber APRES la nouvelle saisie et
+    // la remettre a vide : on attend que le champ REDISE le client (une
+    // seconde saisie si la premiere est effacee), et un champ qui ne garde
+    // pas sa valeur est nomme pour ce qu il est, jamais comme un prix perdu.
+    const kundeWiederholen = async () => {
+      await kundeSetzen("");
+      await bisWahr(panel, (x) => !x.kunde, 5);
+      await kundeSetzen(KATALOG_KUNDE);
+      let echo = await bisWahr(panel, (x) => x.kunde === KATALOG_KUNDE, 5);
+      if (!echo.ok) {
+        await kundeSetzen(KATALOG_KUNDE);
+        echo = await bisWahr(panel, (x) => x.kunde === KATALOG_KUNDE, 5);
+      }
+      return echo;
+    };
+    const kundeVerloren = (echo) => ({ statut: "FAIL", lu: { erwartet: KATALOG_PREIS, gelesen: echo.wert },
+      grund: `a la relecture, le champ « Kunde » du catalogue ne garde pas « ${KATALOG_KUNDE} » : il se relit « ${(echo.wert && echo.wert.kunde) || ""} » apres deux saisies` });
+    const echo1 = await kundeWiederholen();
+    if (!echo1.ok) return kundeVerloren(echo1);
     const gesetztGelesen = await bisWahr(panel, (x) => x.werte && x.werte.length && Number(x.werte[0].wert) === KATALOG_PREIS, 30);
     if (!gesetztGelesen.ok) {
       return { statut: "FAIL", lu: { erwartet: KATALOG_PREIS, gelesen: gesetztGelesen.wert },
@@ -1332,9 +1350,8 @@ export const GESTE = {
     const geleert = await zelleSetzen(0, "");
     if (!geleert.ok) return { statut: "FAIL", lu: { gelesen: gesetztGelesen.wert }, grund: geleert.grund };
     await schreibungenAbwarten(page, 60);
-    await kundeSetzen("");
-    await warten(500);
-    await kundeSetzen(KATALOG_KUNDE);
+    const echo2 = await kundeWiederholen();
+    if (!echo2.ok) return kundeVerloren(echo2);
     const leerGelesen = await bisWahr(panel, (x) => x.werte && x.werte.length && String(x.werte[0].wert) === "", 30);
     if (!leerGelesen.ok) {
       return { statut: "FAIL", lu: { gelesen: leerGelesen.wert },
@@ -1344,10 +1361,10 @@ export const GESTE = {
     // On repose la valeur : le catalogue de ce lot garde une entree lisible.
     await zelleSetzen(0, KATALOG_PREIS);
     await schreibungenAbwarten(page, 60);
-    await kundeSetzen("");
-    await warten(400);
-    await kundeSetzen(KATALOG_KUNDE);
-    const wieder = await bisWahr(panel, (x) => x.werte && Number(x.werte[0].wert) === KATALOG_PREIS, 30);
+    const echo3 = await kundeWiederholen();
+    const wieder = echo3.ok
+      ? await bisWahr(panel, (x) => x.werte && Number(x.werte[0].wert) === KATALOG_PREIS, 30)
+      : { ok: false, wert: echo3.wert };
 
     return { statut: "PASS", lu: {
       kunde: KATALOG_KUNDE, code, preis: KATALOG_PREIS,

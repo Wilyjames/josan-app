@@ -50,6 +50,16 @@
 //     lisibles. Quand l un de ces refus tombe, le geste rend BLOCKED en
 //     citant la phrase exacte : c est un resultat honnete, et le pupitre
 //     rejoue l ancre avec `--uhr <jour suivant>`.
+//
+//  5. REJOUER NE DOIT PAS DUPLIQUER (17.09, second tour). Ces recettes sont
+//     rejouees plusieurs fois sur le MEME monde. Le Tausch et le Vorschuss
+//     sont des DEPOTS, et le magasin refuse a raison le doublon : la demande
+//     qui « court deja » etait celle que CETTE recette avait deposee la
+//     veille. Les deux gestes cherchent donc D ABORD, dans « Meine … », une
+//     demande encore ouverte qui porte la marque du lot (`marke()`, relue
+//     dans `.kf-item-g`) ; s ils la trouvent, ils la RELISENT et ne
+//     redeposent rien. Une demande ouverte SANS la marque est un objet du
+//     monde (campagne VT2609) : on la nomme, on n y touche pas (13.09).
 // ============================================================
 import { writeFileSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
@@ -232,6 +242,130 @@ const antrItemMitMarke = (page, mark) => page.evaluate((m) => {
   };
 }, mark);
 
+// ------------------------------------------------------------------
+//  REJOUER SANS DUPLIQUER (point 5 de l en-tete).
+//
+//  Le second tour du 17.09 a rendu deux BLOCKED de la forme « rejouer
+//  duplique » : « Für diese Schicht läuft schon ein Antrag » et « Heute
+//  läuft schon ein Vorschuss-Antrag ». Le magasin avait raison : la demande
+//  qui courait etait celle que CE lot avait deposee la veille. La faute
+//  etait dans la recette, qui ne reconnaissait pas sa propre demande.
+//
+//  Comment elle la reconnait : par la MARQUE DU LOT. `marke()` ecrit
+//  `BE-<kurz>-<Date.now() en base 36>` dans le MOTIF de la demande, et la
+//  carte de « Meine … » relit ce motif tel quel dans `.kf-item-g`
+//  (MaSonstigeAntraege l.400, `{a.grund && <div className="kf-item-g">}`) :
+//  une DONNEE, jamais passee a `tt()`, donc lisible dans les six langues.
+// ------------------------------------------------------------------
+
+/** La marque du lot dans un texte relu. Le suffixe est Date.now() en base
+ *  36 majuscule (huit caracteres aujourd hui, jamais moins de six). */
+const markeMuster = (kurz) => new RegExp(`\\bBE-${kurz}-([0-9A-Z]{6,})\\b`);
+
+/** La date REELLE du depot, relue dans la marque elle-meme : son suffixe est
+ *  l instant de la machine qui a joue ce tour-la. C est la seule date que la
+ *  carte porte (elle n affiche ni createdAt ni jour). Nulle si la valeur n a
+ *  pas la forme d un instant plausible : on ne fabrique pas une date. */
+const markeDatum = (m) => {
+  const t = String(m || "").match(/-([0-9A-Z]{6,})$/);
+  const ms = t ? parseInt(t[1], 36) : NaN;
+  if (!Number.isFinite(ms) || ms < Date.UTC(2025, 0, 1) || ms > Date.now() + 86400000) return null;
+  return new Date(ms).toISOString();
+};
+
+/** LES DEUX FINS QUI PARTAGENT LEUR COULEUR AVEC UN ETAT OUVERT. « Ouvert »
+ *  est ici celui de `antragOffen` (logic.js l.84) : tout ce qui n est pas
+ *  abgelehnt, abgezogen, umgesetzt, entfallen — c est cette definition-la que
+ *  la porte du Tausch applique (repository.js l.331). La couleur de la carte
+ *  (`kf-item <farbe>`, statusInfo l.195-224) suffit pour deux fins : « rot »
+ *  = abgelehnt, « grau » = entfallen. Mais « gruen » sert a genehmigt
+ *  (ouvert : le plan ou la coupe attendent) ET a umgesetzt (clos), « blau »
+ *  a pruefung (ouvert) ET a abgezogen (clos). Ces deux fins se lisent donc
+ *  par leur MOT, que l ecran passe a `tt()` — d ou les six langues, comme
+ *  pour KOLLEGE_WARTET. */
+const GESCHLOSSEN_WORTE = [
+  "Im Plan getauscht", "Échangé dans le plan", "Swapped in the plan",
+  "Planda değiştirildi", "Zamienione w planie", "Schimbat în plan",
+  "vom Lohn abgezogen", "déduit du salaire", "deducted from wages",
+  "maaştan düşüldü", "potrącone z wynagrodzenia", "reținut din salariu",
+];
+const karteOffen = (k) => {
+  if (!k) return false;
+  if (k.farbe === "rot" || k.farbe === "grau") return false;
+  return !GESCHLOSSEN_WORTE.includes(k.statusChip ? k.statusChip.texte : "");
+};
+
+/** Les cartes de « MEINE TAUSCHANTRÄGE » / « MEINE VORSCHÜSSE ». La section
+ *  se reconnait a son icone « ≣ » (`.sec-n`, une DONNEE non traduite,
+ *  MaSonstigeAntraege l.383) et ne liste que les demandes de l homme qui
+ *  joue, du plus recent au plus ancien (`antraegeVon`, logic.js l.348).
+ *  La pastille de STATUT est toujours la DERNIERE de l en-tete (l.398-399 :
+ *  le montant, quand il existe, la precede — et il est « grau », comme le
+ *  serait une pastille « entfallen » : la position tranche, pas la classe). */
+const meineAntragKarten = (page) => page.evaluate(() => {
+  const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+  const sec = [...document.querySelectorAll("section.sec")].find((s) => {
+    const ic = s.querySelector(".sec-n");
+    return ic && n(ic.innerText) === "≣";
+  });
+  if (!sec) return [];
+  return [...sec.querySelectorAll(".kf-item")].map((el) => {
+    const chips = [...el.querySelectorAll(".kf-item-h .kf-chip")]
+      .map((c) => ({ klasse: String(c.className || "").trim(), texte: n(c.innerText) }));
+    const klasse = String(el.className || "").trim();
+    return {
+      klasse,
+      farbe: klasse.split(/\s+/).filter((x) => x && x !== "kf-item")[0] || "",
+      texte: n(el.innerText).slice(0, 260),
+      grund: n((el.querySelector(".kf-item-g") || {}).innerText || ""),
+      chips,
+      statusChip: chips.length ? chips[chips.length - 1] : null,
+    };
+  });
+});
+
+/** Attend que la liste de mes demandes soit LA. Elle vient du magasin et se
+ *  rend APRES le formulaire ; lue trop tot, elle est vide, et la recette
+ *  redeposerait — c est exactement le doublon qu on corrige. Sans carte au
+ *  bout de `sekunden`, l homme n en a aucune (la section « ≣ » n existe que
+ *  si `meine.length > 0`), et le geste depose. */
+async function meineAntragKartenAbwarten(page, sekunden = 10) {
+  const k = await bis(page, async () => {
+    const l = await meineAntragKarten(page);
+    return l.length ? l : null;
+  }, { sekunden });
+  return k || [];
+}
+
+/** Parmi MES cartes, celles qui portent la marque de ce lot pour ce geste
+ *  et attendent encore quelqu un : les depots des tours precedents. */
+const vorherigeDepots = (karten, kurz) => {
+  const re = markeMuster(kurz);
+  return (karten || []).map((k) => {
+    const t = String(k.texte || "").match(re);
+    return t ? { ...k, mark: t[0], abgegebenAm: markeDatum(t[0]) } : null;
+  }).filter((k) => k && karteOffen(k));
+};
+
+/** Mes demandes ouvertes qui NE portent PAS la marque du lot : des objets
+ *  du monde (campagne VT2609, saisie a la main). On les nomme, jamais plus. */
+const fremdeOffene = (karten, kurz) => {
+  const re = markeMuster(kurz);
+  return (karten || []).filter((k) => karteOffen(k) && !re.test(String(k.texte || "")));
+};
+
+/** Une carte nommee en une ligne, pour un motif de BLOCKED. */
+const karteNennen = (k) => `« ${k.texte.slice(0, 120)} » [${k.klasse}${k.statusChip ? ` · ${k.statusChip.texte}` : ""}]`;
+
+/** La Schicht qu un depot de ce lot tient, relue dans son motif : la recette
+ *  l ecrit desormais entre crochets a la fin (« Tausch-Wunsch BE-… [<label>] »)
+ *  parce que la carte, elle, ne montre PAS `schichtRef` (l.389-407). Un depot
+ *  d avant cette forme rend null. */
+const schichtImMotiv = (k) => {
+  const t = String((k && k.grund) || "").match(/\[([^\]]+)\]\s*$/);
+  return t ? t[1] : null;
+};
+
 /** Les cartes de « NOCH BEI MIR » (section `.ma-mat-open`). */
 const meineKarten = (page) => page.evaluate(() => {
   const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
@@ -394,6 +528,12 @@ export const GESTE = {
   //  (« wartet auf die Zusage des Kollegen », MaSonstigeAntraege l.399) :
   //  la couleur orange, elle, est aussi celle de `rueckfrage` et de
   //  `beantragt`, donc celle de l etat que ce defaut-la produirait.
+  //  REJEU (point 5) : si « MEINE TAUSCHANTRÄGE » porte deja un depot de ce
+  //  lot encore ouvert et qui attend le collegue, on le RELIT et on ne
+  //  redepose rien. Sinon on vise une Schicht qu aucun de mes depots ouverts
+  //  ne tient (la regle du magasin est « une Schicht, un echange en cours »),
+  //  et la Schicht visee s ecrit dans le motif, pour que le tour suivant
+  //  sache laquelle ce depot tient — la carte ne le montre pas.
   // ============================================================
   "mitarbeiter-tausch": async (page, o, g) => {
     if (!(await maSchale(page, o))) return { statut: "BLOCKED", lu: null, grund: "coquille du Mitarbeiter (nav.tabbar / .maapp) introuvable" };
@@ -425,6 +565,53 @@ export const GESTE = {
     if (!forme.kollegen.length)
       return { statut: "BLOCKED", lu: forme, grund: "aucun collegue choisissable (le <select> « Tausch mit » n offre que son invite disabled)" };
 
+    // LE STATUT SE LIT DANS SA PASTILLE, ET PAR SON MOT. La classe « orange »
+    // de la carte est partagee par `kollege`, `rueckfrage` et `beantragt` :
+    // elle ne distingue pas l avant de l apres du defaut que la fiche decrit
+    // (« on n echange pas la Schicht de quelqu un sans son accord »). Le
+    // meme juge sert au depot du jour et a la relecture d un depot d hier.
+    const chipKollegeVon = (carte) => {
+      const c = ((carte && carte.chips) || []).find((x) => KOLLEGE_WARTET.includes(x.texte));
+      return c && String(c.klasse).split(/\s+/).includes("orange") ? c : null;
+    };
+
+    // AVANT DE DEPOSER : mes depots des tours precedents. La section « ≣ »
+    // vit dans cette vue et arrive du magasin apres le formulaire ; on
+    // l attend, parce que lue vide elle ferait redeposer — le doublon meme
+    // que le magasin refuse.
+    const karten = await meineAntragKartenAbwarten(page, 10);
+    const vorher = vorherigeDepots(karten, "TAUSCH");
+    const wieder = vorher.find((k) => chipKollegeVon(k));
+    if (wieder) {
+      // Le fait que la fiche veut prouver est deja a l ecran, sur MA demande
+      // d un tour precedent, encore ouverte et encore chez le collegue. On la
+      // relit ; on ne fabrique pas un second echange sur la meme case.
+      return {
+        statut: "PASS",
+        lu: {
+          mark: wieder.mark, ausTourVorher: true, abgegebenAm: wieder.abgegebenAm,
+          schicht: schichtImMotiv(wieder) || `${forme.schichten[0].t} (forme d hier : la Schicht n est pas ecrite sur la carte, et la recette visait alors la premiere de la liste)`,
+          kollege: null, statusChip: chipKollegeVon(wieder),
+          klasse: wieder.klasse, texte: wieder.texte, chips: wieder.chips,
+          hinweis: `relecture d un depot du tour precedent (${wieder.abgegebenAm || "date illisible dans la marque"}) ; rien n a ete redepose`,
+        },
+      };
+    }
+
+    // LA SCHICHT QU ON VISE. Regle du magasin : une case du plan (semaine,
+    // bloc, jour) ne porte qu UN echange en cours. Celles que MES depots
+    // ouverts tiennent se lisent dans leur motif (crochets) ; un depot
+    // d avant cette forme visait la premiere de la liste, seul choix que la
+    // recette faisait alors. On prend la premiere Schicht libre de ce point
+    // de vue — c est l autre branche du rejeu : une Schicht qu on sait libre.
+    const belegt = new Set(vorher.map((k) => schichtImMotiv(k) || forme.schichten[0].t));
+    const ziel = forme.schichten.find((s) => !belegt.has(s.t));
+    if (!ziel)
+      return {
+        statut: "BLOCKED", lu: { vorher: vorher.map(karteNennen), schichten: forme.schichten.map((s) => s.t) },
+        grund: `les ${forme.schichten.length} Schicht(en) choisissable(s) sont toutes tenues par un depot de ce lot encore ouvert, et aucun ne dit plus « wartet auf die Zusage des Kollegen » (${vorher.map(karteNennen).join(" · ")}) : la naissance en « kollege » ne se relit plus sur ces cartes, et redeposer sur la meme case serait refuse par le magasin`,
+      };
+
     const mark = marke("TAUSCH");
     await setzerInstallieren(page);
     const rempli = await page.evaluate((args) => {
@@ -437,7 +624,10 @@ export const GESTE = {
       window.__beSetze(sel[1], args.kollege);
       window.__beSetze(ta, args.text);
       return "ok";
-    }, { schicht: forme.schichten[0].v, kollege: forme.kollegen[0].v, text: `Tausch-Wunsch ${mark}` });
+    // La Schicht visee ferme le motif, entre crochets : la carte ne montre
+    // pas `schichtRef`, et le tour suivant doit savoir quelle case ce depot
+    // tient (schichtImMotiv).
+    }, { schicht: ziel.v, kollege: forme.kollegen[0].v, text: `Tausch-Wunsch ${mark} [${ziel.t}]` });
     if (rempli !== "ok") return { statut: "BLOCKED", lu: forme, grund: `formulaire du Tausch : ${rempli}` };
     await warten(400);
 
@@ -463,20 +653,47 @@ export const GESTE = {
       return r.absage ? { absage: r.absage } : null;
     }, { sekunden: 30 });
 
-    if (!issue) return { statut: "FAIL", lu: { mark, schicht: forme.schichten[0].t, kollege: forme.kollegen[0].t }, grund: `ni carte dans « MEINE TAUSCHANTRÄGE » ni refus ecrit 30 s apres « Antrag senden » (marqueur ${mark})` };
-    if (issue.absage)
-      return { statut: "BLOCKED", lu: { absage: issue.absage, schicht: forme.schichten[0].t }, grund: `le magasin refuse le depot et le DIT : « ${issue.absage} » (regle attendue : une Schicht ne porte qu UN echange en cours, antraege/repository.js l.329-332)` };
+    if (!issue) return { statut: "FAIL", lu: { mark, schicht: ziel.t, kollege: forme.kollegen[0].t }, grund: `ni carte dans « MEINE TAUSCHANTRÄGE » ni refus ecrit 30 s apres « Antrag senden » (marqueur ${mark})` };
+    if (issue.absage) {
+      // Le magasin refuse : POUR QUI ? On relit mes cartes, que le magasin
+      // vient de re-rendre. Un depot de ce lot vu seulement maintenant (la
+      // liste est arrivee apres ma premiere lecture) et qui tient bien la
+      // case visee se relit et passe, comme plus haut. Une demande ouverte
+      // SANS la marque est un objet du monde : on la nomme et on s arrete.
+      // Sinon le refus vient d une demande que cet ecran ne montre pas —
+      // celle d un AUTRE homme sur la meme case : la cle du magasin est
+      // semaine|bloc|jour, sans le nom (repository.js l.151-154).
+      const jetzt = await meineAntragKarten(page);
+      const spaet = vorherigeDepots(jetzt, "TAUSCH")
+        .find((k) => chipKollegeVon(k) && (schichtImMotiv(k) || forme.schichten[0].t) === ziel.t);
+      if (spaet)
+        return {
+          statut: "PASS",
+          lu: {
+            mark: spaet.mark, ausTourVorher: true, abgegebenAm: spaet.abgegebenAm, schicht: ziel.t, kollege: null,
+            statusChip: chipKollegeVon(spaet), klasse: spaet.klasse, texte: spaet.texte, chips: spaet.chips,
+            absage: issue.absage,
+            hinweis: `relecture d un depot du tour precedent, vu seulement apres le refus du magasin (« ${issue.absage} ») ; le nouveau depot ${mark} n a pas ete ecrit`,
+          },
+        };
+      const fremd = fremdeOffene(jetzt, "TAUSCH");
+      if (fremd.length)
+        return {
+          statut: "BLOCKED", lu: { absage: issue.absage, schicht: ziel.t, fremde: fremd.map(karteNennen) },
+          grund: `le magasin refuse le depot et le DIT : « ${issue.absage} » ; la case est tenue par une demande qui n est PAS de ce lot — ${fremd.map(karteNennen).join(" · ")} — un objet du monde (campagne VT2609) auquel on ne touche pas (ordre du 13.09)`,
+        };
+      return {
+        statut: "BLOCKED", lu: { absage: issue.absage, schicht: ziel.t, meine: jetzt.map(karteNennen) },
+        grund: `le magasin refuse le depot et le DIT : « ${issue.absage} » (regle : une Schicht ne porte qu UN echange en cours, antraege/repository.js l.329-332) ; aucune de MES demandes ouvertes ne tient cette case, le refus vient d une demande d un autre homme sur la meme case (semaine|bloc|jour), invisible depuis cet ecran`,
+      };
+    }
 
-    // LE STATUT SE LIT DANS SA PASTILLE, ET PAR SON MOT. La classe « orange »
-    // de la carte est partagee par `kollege`, `rueckfrage` et `beantragt` :
-    // elle ne distingue pas l avant de l apres du defaut que la fiche decrit
-    // (« on n echange pas la Schicht de quelqu un sans son accord »).
     const chips = issue.carte.chips || [];
-    const chipKollege = chips.find((c) => KOLLEGE_WARTET.includes(c.texte));
-    const orange = !!chipKollege && String(chipKollege.klasse).split(/\s+/).includes("orange");
+    const chipKollege = chipKollegeVon(issue.carte) || chips.find((c) => KOLLEGE_WARTET.includes(c.texte)) || null;
+    const orange = !!chipKollegeVon(issue.carte);
     return {
       statut: orange ? "PASS" : "FAIL",
-      lu: { mark, schicht: forme.schichten[0].t, kollege: forme.kollegen[0].t, statusChip: chipKollege || null, ...issue.carte },
+      lu: { mark, schicht: ziel.t, kollege: forme.kollegen[0].t, statusChip: chipKollege, ...issue.carte },
       grund: orange ? "" : (chipKollege
         ? `la pastille dit bien « ${chipKollege.texte} » mais sa classe est « ${chipKollege.klasse} » au lieu d « orange » (statusInfo, antraege/logic.js l.207)`
         : `la carte existe (classe « ${issue.carte.klasse} ») mais aucune de ses pastilles ne dit « wartet auf die Zusage des Kollegen » : un Tausch qui NOMME un collegue nait « kollege » et part D ABORD chez lui (repository.js l.283-286). Pastilles lues : ${chips.map((c) => `« ${c.texte} » [${c.klasse}]`).join(" · ") || "aucune"}`),
@@ -587,6 +804,10 @@ export const GESTE = {
   //  RELECTURE : la carte dans « MEINE VORSCHÜSSE » porte le montant FORMATE
   //  (« 137,00 € », euro() — l espace avant l euro est INSECABLE, d ou
   //  `hatBetrag`) et la pastille de statut.
+  //  REJEU (point 5) : si « MEINE VORSCHÜSSE » porte deja un depot de ce lot
+  //  encore ouvert, on le RELIT (montant, pastille, date decodee de la
+  //  marque) et on ne redepose rien — le magasin refuserait de toute facon
+  //  un second Vorschuss du meme jour, et c est le notre qui court.
   // ============================================================
   "mitarbeiter-vorschuss": async (page, o, g) => {
     if (!(await maSchale(page, o))) return { statut: "BLOCKED", lu: null, grund: "coquille du Mitarbeiter (nav.tabbar / .maapp) introuvable" };
@@ -607,6 +828,31 @@ export const GESTE = {
     // 137 € : un montant qu aucune ligne du monde VT2609 ne porte, pour que
     // la relecture ne puisse pas confondre ma carte avec une autre.
     const BETRAG = 137;
+
+    // La relecture d une carte de ce lot : le meme juge pour le depot du
+    // jour et pour un depot d hier — le montant formate, rien de moins.
+    const relesen = (k, extra) => {
+      const montantLu = hatBetrag(k.texte, BETRAG);
+      return {
+        statut: montantLu ? "PASS" : "FAIL",
+        lu: { mark: k.mark, ausTourVorher: true, abgegebenAm: k.abgegebenAm, betrag: BETRAG,
+          statusChip: k.statusChip, klasse: k.klasse, texte: k.texte, chips: k.chips, ...(extra || {}) },
+        grund: montantLu ? "" : `la carte d un tour precedent (${k.mark}) existe mais ne relit pas « ${BETRAG.toFixed(2).replace(".", ",")} € » : lu « ${k.texte} »`,
+      };
+    };
+
+    // AVANT DE DEPOSER : mes depots des tours precedents. La section « ≣ »
+    // vit dans cette vue et arrive du magasin apres le formulaire ; on
+    // l attend, parce que lue vide elle ferait redeposer — et le magasin
+    // refuserait a raison (« un par jour », decision 9). Le plus recent est
+    // en tete (antraegeVon) ; on prefere celui qui relit le montant du lot.
+    const karten = await meineAntragKartenAbwarten(page, 10);
+    const vorher = vorherigeDepots(karten, "VORSCH");
+    if (vorher.length) {
+      const k = vorher.find((x) => hatBetrag(x.texte, BETRAG)) || vorher[0];
+      return relesen(k, { hinweis: `relecture d un depot du tour precedent (${k.abgegebenAm || "date illisible dans la marque"}) ; rien n a ete redepose` });
+    }
+
     const mark = marke("VORSCH");
     await setzerInstallieren(page);
     const rempli = await page.evaluate((args) => {
@@ -643,11 +889,32 @@ export const GESTE = {
     }, { sekunden: 30 });
 
     if (!issue) return { statut: "FAIL", lu: { mark, betrag: BETRAG }, grund: `ni carte dans « MEINE VORSCHÜSSE » ni refus ecrit 30 s apres « Antrag senden » (marqueur ${mark})` };
-    if (issue.absage)
+    if (issue.absage) {
+      // Le magasin refuse : POUR QUI ? La regle du jour ne compte que les
+      // Vorschüsse de CET homme (offenerVorschussAmTag, timeline.js l.366),
+      // donc le Vorschuss qui court est forcement dans MA liste, que le
+      // magasin vient de re-rendre. Un depot de ce lot vu seulement
+      // maintenant (la liste est arrivee apres ma premiere lecture) se relit
+      // et passe, comme plus haut. Une demande ouverte SANS la marque est un
+      // objet du monde : on la nomme et on s arrete. Ni l un ni l autre :
+      // le refus reste ecrit, et on le cite tel quel.
+      const jetzt = await meineAntragKarten(page);
+      const spaet = vorherigeDepots(jetzt, "VORSCH");
+      if (spaet.length) {
+        const k = spaet.find((x) => hatBetrag(x.texte, BETRAG)) || spaet[0];
+        return relesen(k, { absage: issue.absage, hinweis: `relecture d un depot du tour precedent, vu seulement apres le refus du magasin (« ${issue.absage} ») ; le nouveau depot ${mark} n a pas ete ecrit` });
+      }
+      const fremd = fremdeOffene(jetzt, "VORSCH");
+      if (fremd.length)
+        return {
+          statut: "BLOCKED", lu: { absage: issue.absage, betrag: BETRAG, fremde: fremd.map(karteNennen) },
+          grund: `le magasin refuse le depot et le DIT : « ${issue.absage} » ; le Vorschuss du jour n est PAS de ce lot — ${fremd.map(karteNennen).join(" · ")} — un objet du monde (campagne VT2609) auquel on ne touche pas (ordre du 13.09)`,
+        };
       return {
-        statut: "BLOCKED", lu: { absage: issue.absage, betrag: BETRAG },
-        grund: `le magasin refuse le depot et le DIT : « ${issue.absage} » (decision 9 de Wilfrid : un Vorschuss ouvert par homme et par jour, repository.js l.309). L homme joue a l horloge du 07.10 ; rejouer l ancre a un autre jour (--uhr 2026-10-08T10:00:00+02:00) ou sous un homme sans Vorschuss ouvert`,
+        statut: "BLOCKED", lu: { absage: issue.absage, betrag: BETRAG, meine: jetzt.map(karteNennen) },
+        grund: `le magasin refuse le depot et le DIT : « ${issue.absage} » (decision 9 de Wilfrid : un Vorschuss ouvert par homme et par jour, repository.js l.309), mais « MEINE VORSCHÜSSE » ne montre aucun Vorschuss ouvert de cet homme : le refus et l ecran ne disent pas la meme chose. Rejouer l ancre a un autre jour (--uhr 2026-10-08T10:00:00+02:00) ou sous un homme sans Vorschuss ouvert`,
       };
+    }
 
     const montantLu = hatBetrag(issue.carte.texte, BETRAG);
     return {
@@ -909,14 +1176,28 @@ export const GESTE = {
     if (ouvrir !== "ok") return { statut: "BLOCKED", lu: cible, grund: `carte de « NOCH BEI MIR » : ${ouvrir}` };
 
     // Feuille neutre : le mode « zurueck » est le `.btn-ghost` de la rangee
-    // d actions (l.513), jamais son libelle — il est traduit.
+    // d actions (MaterialMaBereich l.565), jamais son libelle — il est traduit.
+    // Les formulaires « nehmen » / « zurueck » ont AUSSI un `.btn-ghost` dans
+    // leur `.kf-lt-akt` : « Abbrechen » (l.592, l.623), classe `.sm`, ferme
+    // pendant `busy` et SANS titre. C est lui que le second tour lisait
+    // « ferme : sans motif » ; le vrai Zurückbringen ferme porte toujours son
+    // titre (l.566). On ne juge donc que la rangee NEUTRE (aucun `.fp-form`
+    // ouvert) et son bouton `:not(.sm)` ; un formulaire encore affiche fait
+    // attendre, pas rendre.
     const modus = await bis(page, async () => {
       const r = await page.evaluate(() => {
+        const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
         const m = document.querySelector(".modal.ma-mat-sheet");
         if (!m) return null;
-        const b = m.querySelector(".kf-lt-akt button.btn-ghost");
-        if (!b) return { pret: false, grund: "bouton « ↩ Zurückbringen » absent de la feuille" };
-        if (b.disabled) return { pret: false, grund: "bouton « ↩ Zurückbringen » ferme : " + (b.getAttribute("title") || "sans motif") };
+        if (m.querySelector(".fp-form")) return null;
+        const akt = m.querySelector(".kf-lt-akt");
+        if (!akt) return null;
+        const b = akt.querySelector("button.btn-ghost:not(.sm)");
+        if (!b) return { pret: false, grund: "bouton « ↩ Zurückbringen » absent de la rangee neutre de la feuille (.kf-lt-akt button.btn-ghost:not(.sm))" };
+        if (b.disabled) {
+          const feuille = n((m.querySelector(".mat-sheet-kompakt") || {}).innerText || "");
+          return { pret: false, grund: "bouton « ↩ Zurückbringen » ferme : " + (n(b.getAttribute("title")) || "sans motif ecrit") + (feuille ? " · la feuille dit : " + feuille : "") };
+        }
         b.scrollIntoView({ block: "center" }); b.click();
         return { pret: true };
       });

@@ -876,9 +876,14 @@ export const GESTE = {
     //    comparer est la seule lecture qui dise ou l avis est REELLEMENT parti :
     //    si la pastille dit « Alle », quinze Mitarbeiter viennent de recevoir
     //    une cloche, et cela doit rougir, fort.
+    //    La pastille passe par un CSS en capitales (« DISPOSITION (ALLE
+    //    PROFILE) ») et innerText rend ce que le CSS montre : on compare sans
+    //    la casse, un autre MOT reste un FAIL (forme connue : un format qui ne
+    //    colle pas se lit comme une absence).
     const zielOption = ((vorher.felder && vorher.felder.zielgruppeOptionen) || []).find((x) => x.wert === ZIELGRUPPE) || null;
     const zielChip = nn(eintrag.zielgruppe);
-    if (zielOption && zielOption.text && zielChip && zielChip !== nn(zielOption.text)) {
+    const ohneKasse = (s) => nn(s).toLocaleLowerCase("de");
+    if (zielOption && zielOption.text && zielChip && ohneKasse(zielChip) !== ohneKasse(zielOption.text)) {
       return { statut: "FAIL", lu: { eintrag, zielgruppe_erwartet: zielOption, zielgruppe_chip: zielChip, gesetzt: pub.gesetzt },
         grund: `l annonce est parue avec la Zielgruppe « ${zielChip} » alors que « ${ZIELGRUPPE} » avait ete pose `
           + `(libelle attendu « ${zielOption.text} »). L avis vise donc une population plus large que voulu : si c est `
