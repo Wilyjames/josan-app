@@ -703,13 +703,25 @@ async function einquartieren(page, haus, { wer, von, bis = "", bettWaehlen = tru
 
   // On attend le formulaire DE CETTE CARTE : une `.fgrid` ouverte sur une
   // autre maison porterait la meme signature et ferait croire au succes.
+  // 17.09 : 40 s, pas 10 — le second tour a joue cette carte pendant une
+  // famine memoire (242 Mo libres) et le re-rendu de la carte a depasse les
+  // dix secondes ; le motif dit desormais si un formulaire s est ouvert
+  // ailleurs (autre carte) ou nulle part.
   const form = await abwarten(page, (t) => {
     const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
     const k = [...document.querySelectorAll(".uk-bereich .uk-karte")]
       .find((x) => n((x.querySelector(".uk-name") || {}).innerText).includes(t));
     return k && k.querySelector(".fgrid input[list=uk-manames]") ? { da: true } : null;
-  }, haus, 10);
-  if (!form) return { ok: false, etappe: "formular", auf, grund: `le formulaire d occupation ne s est pas ouvert sur la carte « ${haus} » apres le clic sur « + einquartieren » (aucun input[list=uk-manames])` };
+  }, haus, 40);
+  if (!form) {
+    const wo = await page.evaluate(() => {
+      const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+      const inp = document.querySelector(".fgrid input[list=uk-manames]");
+      const karte = inp && inp.closest(".uk-karte");
+      return { irgendwo: !!inp, karte: karte ? n((karte.querySelector(".uk-name") || {}).innerText).slice(0, 80) : null, karten: document.querySelectorAll(".uk-bereich .uk-karte").length };
+    });
+    return { ok: false, etappe: "formular", auf, wo, grund: `le formulaire d occupation ne s est pas ouvert sur la carte « ${haus} » 40 s apres le clic sur « + einquartieren » (${wo.irgendwo ? `un formulaire est ouvert sur une AUTRE carte : « ${wo.karte} »` : `aucun input[list=uk-manames] sur la page, ${wo.karten} carte(s)`})` };
+  }
 
   const gesetzt = {
     wer: await feldSetzen(page, { haus, form: "beleg", feld: "input[list=uk-manames]", index: 0, wert: wer }),
