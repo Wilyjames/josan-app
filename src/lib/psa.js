@@ -19,3 +19,9 @@ export const SAFE={"100 SI":["Gleisbereich nur mit Freigabe betreten","Ständige
 "375 HIB":["Anweisungen der Aufsicht strikt folgen",...SAFE_BASE]};
 export function psaFor(sd,fn){fn=normFunktion(fn)||fn;const c=sd&&sd.psa&&sd.psa[fn];if(c&&c.k&&c.k.length)return c.k;return PSA[fn]||PSA_BASE;}
 export function safeFor(sd,fn){fn=normFunktion(fn)||fn;const c=sd&&sd.psa&&sd.psa[fn];if(c&&c.s&&c.s.length)return c.s;return SAFE[fn]||SAFE_BASE;}
+// 17.09.2026 (Zweitfunktion) : la personne qui tient deux fonctions le même
+// jour prépare l'équipement des DEUX — l'union des listes, sans doublon, la
+// première fonction d'abord. Sans seconde fonction, rien ne change.
+const vereint=(a,b)=>[...new Set([...(a||[]),...(b||[])])];
+export function psaFuer(sd,fn,zf){return zf?vereint(psaFor(sd,fn),psaFor(sd,zf)):psaFor(sd,fn);}
+export function safeFuer(sd,fn,zf){return zf?vereint(safeFor(sd,fn),safeFor(sd,zf)):safeFor(sd,fn);}

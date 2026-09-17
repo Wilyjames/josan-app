@@ -170,6 +170,8 @@ describe("PLAN · U0.2 — l'ecran et l'ecriture jugent bien sur le meme context
     // Garde n°1 du dossier : « le cockpit montre vert, l'ecriture refuse ».
     // Deux contextes distincts la rouvriraient sans toucher a la porte.
     expect(SRC).toContain("const tuerKontext=planKontext;");
-    expect(SRC).toContain("darfEingeplantWerden(ma,{datum:dd,funktion,name},tuerKontext)");
+    // 17.09.2026 : la seconde fonction (Zweitfunktion) part avec la première —
+    // même porte, même contexte figé, un argument de plus.
+    expect(SRC).toContain("darfEingeplantWerden(ma,{datum:dd,funktion,name,zweitfunktion},tuerKontext)");
   });
 });

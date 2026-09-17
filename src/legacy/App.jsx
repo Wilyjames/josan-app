@@ -106,7 +106,7 @@ import { downloadText, compressImage, prepFile, saveFile, getFile, downloadDataU
 // ecrire le meme fichier pour le meme mois.
 import { lohnDateiname } from "../lib/export/brand.js";
 import { DROLE_LABEL, DROLE_IC, DROLE_DESC, dpAvatarId, dispoName, dispoVorname, vornameVon, dispoEintragFaellig, ansichtenVon, startAnsicht, darfSchreiben, DARF_RECHTE_AENDERN, SCHREIB_BEREICHE, schreibRollen, schreibRechteFehler, bilanzAbschnitte, TOPICS, TOPIC_C, ROLE_TOPICS, msgTopic, ROLLEN_DEF, DROLE_ORDER, droleListe, maAnsichtAustritt, maAnsichtLesequittung, maAnsichtSchreibrecht, MA_ANSICHT_SPERRWORT, istAdmin, unentziehbar, KEIN_PROFIL, KEIN_PROFIL_TEXT, setSchreibRechteAktuell } from "../lib/roles.js";
-import { statusWirkung, ZUSCHLAG_DEF, ZUSCHLAG_TYP, lohnVoll, setPausenregel, setAusfallBezahltZuschlaege, normSd, isSakraFn, netMinutes, maByName, rateFor, satzHerkunft, kategorienLohn, geldLinie, einsatzAnzeigeTotal, lohnartFuerRegel, mitFestenLohnarten, naechsteFreieLohnart, lohnartKollisionen, lohnartFuerZuschlagName, ZUSCHLAG_LOHNART_BASIS, gueltigAbVon, regelGiltAm } from "../lib/lohn.js";
+import { statusWirkung, ZUSCHLAG_DEF, ZUSCHLAG_TYP, lohnVoll, setPausenregel, setAusfallBezahltZuschlaege, normSd, isSakraFn, isSakraEinsatz, netMinutes, maByName, rateFor, satzHerkunft, kategorienLohn, geldLinie, einsatzAnzeigeTotal, lohnartFuerRegel, mitFestenLohnarten, naechsteFreieLohnart, lohnartKollisionen, lohnartFuerZuschlagName, ZUSCHLAG_LOHNART_BASIS, gueltigAbVon, regelGiltAm } from "../lib/lohn.js";
 // n°168 — « ce qu'un retrait emporte, et ce qu'il laisse » : la règle vit
 // dans son module, lisible par un test sans DOM.
 import { mitarbeiterEntfernen } from "../lib/stammdaten.js";
@@ -133,8 +133,8 @@ import { tagesSpanne } from "../lib/spanne.js";
 import { adminAntwortFehler } from "../lib/kontenFehler.js";
 // S26 (04.09.2026) : « Lädt … » n'est plus le repli d'une fiche introuvable.
 import { maStartZiel } from "../lib/profil-laden.js";
-import { PSA_BASE, PSA, SAFE_BASE, SAFE, psaFor, safeFor } from "../lib/psa.js";
-import { FUNKTIONEN, FUNKTIONS_KATALOG, EINGEBAUTE_CODES, eigeneFunktionPruefen, setEigeneFunktionen, STATUS, statusLabel, einsaetzeImZeitraum, MAT_STATUS, packWeek, unpackWeek, emptyBlock, weekEinsaetze, blockDays, problemSchichten, computeWeek, allEinsaetze, weekIndexForDate, sakraOf, buildAbsences, isAbsent, teamHatSakra, nextShifts, buildICS, weekAuslastung, auslastungStufe, ruheVerstoesse, geplanteSchicht, AUSLASTUNG_SEUIL_H, noteStufe, aktiveBaustellenNamen, istLetzteSchicht, tagHatDaten, tagAmBoard, setDurchfuehrung, setBestaetigungsTor } from "../lib/woche.js";
+import { PSA_BASE, PSA, SAFE_BASE, SAFE, psaFor, safeFor, psaFuer, safeFuer } from "../lib/psa.js";
+import { FUNKTIONEN, FUNKTIONS_KATALOG, EINGEBAUTE_CODES, funktionAnzeige, eigeneFunktionPruefen, setEigeneFunktionen, STATUS, statusLabel, einsaetzeImZeitraum, MAT_STATUS, packWeek, unpackWeek, emptyBlock, weekEinsaetze, blockDays, problemSchichten, computeWeek, allEinsaetze, weekIndexForDate, sakraOf, buildAbsences, isAbsent, teamHatSakra, nextShifts, buildICS, weekAuslastung, auslastungStufe, ruheVerstoesse, geplanteSchicht, AUSLASTUNG_SEUIL_H, noteStufe, aktiveBaustellenNamen, istLetzteSchicht, tagHatDaten, tagAmBoard, setDurchfuehrung, setBestaetigungsTor } from "../lib/woche.js";
 // n°64 : le Treffpunkt est un champ libre — parfois une adresse, parfois un
 // lien de carte très long. Une seule règle décide ce qui s'affiche et où mène
 // le bouton Route, pour les six écrans qui le montrent.
@@ -1600,7 +1600,7 @@ export default function App({account,onSignOut}={}){
     if(typeof tuerFuerNamen==="function")blocks.forEach((b,bi)=>(b.pers||[]).forEach(p=>(p.perDay||[]).forEach((pd,dd)=>{
       const nm=clean(pd&&pd.gemeldet);if(!nm)return;
       const datum=new Date(nmon);datum.setDate(nmon.getDate()+dd);
-      const urteil=tuerFuerNamen(nm,datum,clean(pd.funktion))||{};
+      const urteil=tuerFuerNamen(nm,datum,clean(pd.funktion),clean(pd.zweitfunktion))||{};
       if(urteil.erlaubt!==false)return;
       abgewiesen.push({name:nm,block:bi,tag:dd,gruende:urteil.gruende||[]});
       // Le poste reste ouvert, la personne s'en va : la copie ne doit pas
@@ -3662,8 +3662,8 @@ function Cockpit({data,antraege,msgs,goto,qualis,drole,waState,fin,fuelwk,abschl
       <Sec n="☀" t="HEUTE IM EINSATZ" actions={week&&<button className="linkbtn" onClick={()=>goto("plan",twi)}>{tt("Woche öffnen →")}</button>}>
         {heute.length?heute.map((e,i)=>(<div key={i} className="drow">
           <span className="time-pill">{e.uhrzeit||"—"}</span><span className="b w150">{e.name}</span>
-          <span className="tagfn">{e.funktion}</span><span className="grow fns">{e.baustelle}</span>
-          {isSakraFn(e.funktion)&&<span className="sakra-chip">{tt("⭐ Sakra")}</span>}
+          <span className="tagfn">{funktionAnzeige(e.funktion,e.zweitfunktion)}</span><span className="grow fns">{e.baustelle}</span>
+          {isSakraEinsatz(e)&&<span className="sakra-chip">{tt("⭐ Sakra")}</span>}
           {(()=>{const a=(anwesen||{})[e.id];if(!a)return null;
             const l=a.st==="vorort"?"🟢 vor Ort":a.st==="unterwegs"?"🚗 unterwegs":"🏁 Feierabend";
             // 05.09 (design premium) : ce jeton portait son vert EN LIGNE
@@ -3794,19 +3794,19 @@ function WochenboardGrid({week,conf,bestVon,search,filters,maxH,qualis,arbzg,onO
   const hasFilter=!!(query||F.status||F.kunde||F.ma||F.funktion||F.auto);
   const matchCard=(b,d)=>{const D=b.days[d];const tp=b.pers.map(p=>p.perDay[d]);
     if(query){const hay=[b.titles[d],b.titles.find(Boolean),D.kunde,D.anr,D.tp,D.ap,b.rechnr,
-      ...tp.flatMap(pd=>[pd.gemeldet,pd.abgerechnet,pd.funktion]),...(b.mat||[]).map(m=>m.name)].map(x=>clean(x)).join(" ").toLowerCase();
+      ...tp.flatMap(pd=>[pd.gemeldet,pd.abgerechnet,pd.funktion,pd.zweitfunktion]),...(b.mat||[]).map(m=>m.name)].map(x=>clean(x)).join(" ").toLowerCase();
       if(!hay.includes(query))return false;}
     if(F.status&&clean(D.status)!==F.status)return false;
     if(F.kunde&&clean(D.kunde)!==F.kunde)return false;
     if(F.ma&&!tp.some(pd=>clean(pd.gemeldet)===F.ma||clean(pd.abgerechnet)===F.ma))return false;
-    if(F.funktion&&!tp.some(pd=>clean(pd.funktion)===F.funktion))return false;
+    if(F.funktion&&!tp.some(pd=>clean(pd.funktion)===F.funktion||clean(pd.zweitfunktion)===F.funktion))return false;
     if(F.auto&&!tp.some(pd=>isX(pd.auto)&&(clean(pd.gemeldet)||clean(pd.abgerechnet))))return false;
     return true;};
   const card=(b,bi,d)=>{const D=b.days[d];const sp=span(b);
     // P2 : farbe = tri-état par (Schicht, Person) — règle verte (bestVon),
     // repli sur l'ancien state:conf (semaine entière) sans le module.
     const team=b.pers.map((p,pi)=>({pd:p.perDay[d],pi})).filter(({pd})=>clean(pd.gemeldet)||clean(pd.abgerechnet)||clean(pd.funktion))
-      .map(({pd,pi})=>({fn:clean(pd.funktion),nm:clean(pd.gemeldet||pd.abgerechnet),auto:isX(pd.auto),
+      .map(({pd,pi})=>({fn:funktionAnzeige(clean(pd.funktion),clean(pd.zweitfunktion)),nm:clean(pd.gemeldet||pd.abgerechnet),auto:isX(pd.auto),
         maId:clean(pd.maId)||clean(pd.abMaId),   // n155 : l identifiant voyage avec le nom
         farbe:bestVon?bestVon(bi,d,pi):null}));
     const names=team.map(t=>t.nm).filter(Boolean);const dd=dayDate(week.monday,d);
@@ -4581,8 +4581,10 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
   // n°343 · Wortlaut (171) : le NOM voyage jusqu'a la porte. `ma` seul ne
   // suffit pas — `personDerZelle` rend la personne EFFECTIVE, donc un nom sans
   // dossier pose dans `gemeldet` passait derriere un `abgerechnet` bien reel.
-  const tuer=(ma,dd,funktion,name)=>darfEingeplantWerden(ma,{datum:dd,funktion,name},tuerKontext);
-  const tuerFuerName=(name,dd,funktion)=>tuer(personDerZelle(data.stammdaten,{gemeldet:name}).ma,dd,funktion,name);
+  // 17.09.2026 (Zweitfunktion) : la seconde fonction de la cellule part avec la
+  // première — la porte juge les papiers des DEUX, la paie ne lit que la première.
+  const tuer=(ma,dd,funktion,name,zweitfunktion="")=>darfEingeplantWerden(ma,{datum:dd,funktion,name,zweitfunktion},tuerKontext);
+  const tuerFuerName=(name,dd,funktion,zweitfunktion="")=>tuer(personDerZelle(data.stammdaten,{gemeldet:name}).ma,dd,funktion,name,zweitfunktion);
   const assistCtx=(dd)=>({stammdaten:data.stammdaten,sd:data.stammdaten,noten,
     monatsMinuten:monthH,wochenMinuten:weekH,qualis,arbzg,namen:maNames,abwesenheiten:abs,
     verfuegbar:(n)=>verfAmTag(n,dd),
@@ -4636,7 +4638,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     // disparaissait sans un mot — alors que le panneau « NICHT MOGLICH » qui
     // le nommait s'efface justement quand la ligne redevient vide.
     mut(w=>{const r=teamVomVortagAnwenden(w.blocks[bi],p,d,
-      {darfName:(n,fn)=>tuerFuerName(n,dayDate(week.monday,d),fn)});
+      {darfName:(n,fn,zf)=>tuerFuerName(n,dayDate(week.monday,d),fn,zf)});
       namen=r.namen;abgelehnt=r.abgelehnt;});
     namen.forEach(nm=>{const id=maByName(data.stammdaten,nm)?.id;if(!id)return;
       const key=`${week.tag}:${bi}:${d}:${id}`;
@@ -4938,7 +4940,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     const raus=[];
     (cp.pers||[]).forEach(p=>(p.perDay||[]).forEach((pd,dd)=>{
       const nm=clean(pd&&pd.gemeldet);if(!nm)return;
-      const urteil=tuerFuerName(nm,dayDate(week.monday,dd),clean(pd.funktion))||{};
+      const urteil=tuerFuerName(nm,dayDate(week.monday,dd),clean(pd.funktion),clean(pd.zweitfunktion))||{};
       if(urteil.erlaubt!==false)return;
       raus.push({name:nm,tag:dd,gruende:urteil.gruende||[]});
       // Le poste reste ouvert, la personne s'en va : la duplication ne doit
@@ -5698,8 +5700,8 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     // le texte tapé ; la porte juge le nom complet, une fois.
     if(f==="gemeldet"&&clean(v)&&istNamensPraefix(data.stammdaten,v))return;
     const e=zellenEntscheidung({zelle,feld:f,wert:v,stammdaten:data.stammdaten,
-      tuer:(ma,funktion,name)=>tuer(ma,dayDate(week.monday,d),funktion,name),
-      funktion:zelle.funktion,nurLesen});
+      tuer:(ma,funktion,name,zweitfunktion)=>tuer(ma,dayDate(week.monday,d),funktion,name,zweitfunktion),
+      funktion:zelle.funktion,zweitfunktion:zelle.zweitfunktion,nurLesen});
     if(!e.erlaubt){const txt=zellenRefusText(e,tt,dateLabel);if(txt)toast(txt,"err");return;}
     // n°422 (K-0263, confirmé à l'écran le 29.08) : la pose d'un nom au plan
     // — et son retrait — n'écrivaient AUCUNE ligne au Verlauf. La rubrique A13
@@ -5714,7 +5716,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
       // prévient de nouveau, au lieu de se taire.
       zuweisNotifFreigeben(bi,pi,d,e.entfernt);
       logEreignis({domaene:"plan",aktion:"schicht_entfernt",ref:week.tag,vorher:e.entfernt,nachher:null,
-        details:{woche:week.tag,block:bi,tag:d,baustelle:spurBaustelle(),funktion:zelle.funktion||null}}).catch(()=>{});}
+        details:{woche:week.tag,block:bi,tag:d,baustelle:spurBaustelle(),funktion:zelle.funktion||null,zweitfunktion:zelle.zweitfunktion||null}}).catch(()=>{});}
     if(e.zugewiesen){const key=`${week.tag}:${bi}:${d}:${e.zugewiesen}`;
       // 02.09.2026, agents — « Les deux moitiés du Verlauf du plan ne parlent
       // pas la même langue ». `e.zugewiesen` est un IDENTIFIANT
@@ -5725,7 +5727,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
       // entre au journal, l'identifiant restant dans `details` pour lever
       // l'homonymie sans changer la monnaie de la ligne.
       logEreignis({domaene:"plan",aktion:"schicht_zugewiesen",ref:week.tag,vorher:zelle.gemeldet||null,nachher:e.name||e.zugewiesen,
-        details:{woche:week.tag,block:bi,tag:d,baustelle:spurBaustelle(),funktion:zelle.funktion||null,maId:e.zugewiesen}}).catch(()=>{});
+        details:{woche:week.tag,block:bi,tag:d,baustelle:spurBaustelle(),funktion:zelle.funktion||null,zweitfunktion:zelle.zweitfunktion||null,maId:e.zugewiesen}}).catch(()=>{});
       // 03.09.2026, agents R8/A6 — SYMÉTRIQUE DU RETRAIT. Le registre des
       // retraits (`weekTag:bi:d:pi:maId`) ne se libérait pas davantage : une
       // personne retirée, reposée, puis RETIRÉE une seconde fois ne recevait
@@ -5795,7 +5797,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
       zuweisNotifFreigeben(bi,pi,d,altName);
       const bk=week.blocks[bi];const baustelle=(bk&&(bk.titles[d]||bk.titles.find(Boolean)))||"—";
       logEreignis({domaene:"plan",aktion:"schicht_entfernt",ref:week.tag,vorher:altName,nachher:null,
-        details:{woche:week.tag,block:bi,tag:d,baustelle,funktion:zelle.funktion||null,quelle:"zelle_geleert"}}).catch(()=>{});
+        details:{woche:week.tag,block:bi,tag:d,baustelle,funktion:zelle.funktion||null,zweitfunktion:zelle.zweitfunktion||null,quelle:"zelle_geleert"}}).catch(()=>{});
     }
     mut(w=>{const b=w.blocks[bi];Object.assign(b.pers[pi].perDay[d],leereZelle());
     // JAMAIS de splice au milieu : les Bestätigungen (conf2) sont clées par
@@ -5949,7 +5951,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
               if(!leute.length)return null;
               const zeitOk=!clean(D.uhrzeit)||/^\s*\d{1,2}[:.]\d{2}\s*-\s*\d{1,2}[:.]\d{2}\s*$/.test(D.uhrzeit);
               const personen=leute.map(({pd,pi})=>{const nmw=pd.gemeldet||pd.abgerechnet;
-                return{name:nmw,funktion:pd.funktion,
+                return{name:nmw,funktion:pd.funktion,zweitfunktion:pd.zweitfunktion||"",
                   bestaetigt:best.farbeVonId(`${week.tag}_${bi}_${d}_${pi}`)==="gruen",
                   // U0.2 : le motif vient de la porte — donc exactement celui
                   // que l'ecriture opposerait, mot pour mot.
@@ -5958,7 +5960,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
                   // que de passer pour saine (Wortlaut 171 ⑤ : elle s'affiche,
                   // elle ne se re-ecrit pas).
                   nichtPlanbar:(()=>{const u=tuer(personDerZelle(data.stammdaten,pd).ma,dd,pd.funktion,
-                    clean(pd.abgerechnet)||clean(pd.gemeldet));
+                    clean(pd.abgerechnet)||clean(pd.gemeldet),clean(pd.zweitfunktion));
                     return u.erlaubt?null:sperrText(u.gruende,tt,dateLabel);})(),
                   abwesend:dd?isAbsent(abs,nmw,dd):null,
                   warnung:dd&&expiredCerts(qualis,nmw,dd,clean(pd.maId)||clean(pd.abMaId)).length?tt("Zert. abgelaufen"):null,
@@ -6546,7 +6548,15 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
               const bstFarbe=best.farbeVonId(`${week.tag}_${bi}_${d}_${pi}`); // "gruen"|"orange"|"rot"|null
               return(<tr key={pi}>
                 <td><select className="k2-in cell" value={pd.funktion} onChange={e=>setP(bi,pi,d,"funktion",e.target.value)}>
-                  <option value="">{tt("— Funktion —")}</option>{[...new Set([pd.funktion,...FUNKTIONEN])].filter(Boolean).map(f=><option key={f}>{f}</option>)}</select>{isSakraFn(pd.funktion)&&<span className="sakra-chip">⭐</span>}</td>
+                  <option value="">{tt("— Funktion —")}</option>{[...new Set([pd.funktion,...FUNKTIONEN])].filter(Boolean).map(f=><option key={f}>{f}</option>)}</select>{isSakraEinsatz(pd)&&<span className="sakra-chip">⭐</span>}
+                  {/* 17.09.2026 — ZWEITFUNKTION (décision de Wilfrid) : une personne,
+                      deux fonctions le même jour (« SAS/BAE » dans la Dispo). Le
+                      champ n'apparaît qu'une fois la première fonction posée ; replié
+                      tant qu'il est vide, pour que le Kasten garde sa hauteur. Le Lohn
+                      ne lit que la première ; la porte juge les deux. */}
+                  {clean(pd.funktion)&&(()=>{const zfSelect=<select className="k2-in cell zf" aria-label={tt("＋ Zweitfunktion")} title={tt("Zweitfunktion: dieselbe Person hält am selben Tag eine zweite Funktion. Für den Lohn zählt nur die erste; die Dokumente werden für beide geprüft.")} value={pd.zweitfunktion||""} onChange={e=>setP(bi,pi,d,"zweitfunktion",e.target.value)}>
+                      <option value="">{tt("— keine Zweitfunktion —")}</option>{[...new Set([pd.zweitfunktion,...FUNKTIONEN])].filter(f=>f&&f!==pd.funktion).map(f=><option key={f}>{f}</option>)}</select>;
+                    return clean(pd.zweitfunktion)?zfSelect:<details className="zf-details"><summary>{tt("＋ Zweitfunktion")}</summary>{zfSelect}</details>;})()}</td>
                 <td><StabilesFeld list="k2-manames" className={"k2-in cell"+(bstFarbe?" bst-nm-"+bstFarbe:"")} title={bstFarbe==="gruen"?tt("bestätigt"):bstFarbe==="orange"?tt("unsicher / neu zu bestätigen"):bstFarbe==="rot"?tt("nicht bestätigt"):""} value={pd.gemeldet||""} placeholder={tt("Name …")} onChange={e=>setP(bi,pi,d,"gemeldet",e.target.value)} onBlur={e=>nameEntgangen(bi,pi,d,e.target.value)}/>{auslChip(nmC)}{ruheChip(nmC,week.tag,d)}{noteChip(nmC,pd)}{a&&<span className="wchip red">{a}!</span>}{dbl&&<span className="wchip amber" title={tt("Am selben Tag mehrfach eingeplant")+": "+dblWo}>{tt("Doppel:")} {dayCount[pd.gemeldet+"|"+d]}{tt("×")}</span>}{exp.length>0&&<span className="wchip red" title={exp.join(", ")}>⚠ {tt("Zert. abgelaufen")}</span>}{az.map((w,wj)=><span key={wj} className="wchip amber" title="Arbeitszeitgesetz">⚠ {w}</span>)}</td>
                 <td><input list="k2-manames" className="k2-in cell" value={pd.abgerechnet||""} placeholder={tt("wie gemeldet")} onChange={e=>setP(bi,pi,d,"abgerechnet",e.target.value)}/></td>
                 {/* Wortlaut 45bis : LA COLONNE UNTERKUNFT — remontée automatique
@@ -7571,7 +7581,7 @@ function Bilanz({week,sd,drole}){
         <td className="r" data-lbl={tt("Einsätze")}>{v.count}</td><td className="r pet" data-lbl={tt("Netto h")}>{fmtH(v.net)}</td></tr>))}</tbody></table></div></Sec>}
     {showSec("04")&&<FuelSec week={week} sd={sd}/>}
     {showSec("05")&&<Sec n="05" t="ALLE EINSÄTZE PRO TAG (ABGERECHNET ALS)"><ByDay items={EB} render={(e,i)=>(
-      <div key={i} className="drow"><span className="b w150">{e.name}</span><span className="tagfn">{e.funktion}</span>
+      <div key={i} className="drow"><span className="b w150">{e.name}</span><span className="tagfn">{funktionAnzeige(e.funktion,e.zweitfunktion)}</span>
         <span className="grow fns">{e.baustelle}</span><span className="mono">{e.uhrzeit}</span><span className="pet mono">{fmtH(e.net)}</span></div>)}/></Sec>}
     {/* n°116 : le matériel d'un jour STORNIERT ou AUSFALL n'est plus « im
         Einsatz » — la sortie est annulée (le Material-Bereich le réclame). */}
@@ -9198,7 +9208,7 @@ function LNView({data,week,wi,updateWeek,lnState,setLnState,msgs,setMsgs,toast,d
       //  avant. Ce qui entre, c'est ce que la maison AFFIRME déjà tenir.
       // ============================================================
       if(!team.length&&!rec0&&!isX(D.ln))continue;
-      const sak=team.find(e=>isSakraFn(e.funktion));
+      const sak=team.find(e=>isSakraEinsatz(e));
       // ------------------------------------------------------------
       //  12.08 · DÉFAUT n°96 (suite) — LE n°50 AVAIT UN QUATRIÈME LECTEUR.
       //
@@ -9491,7 +9501,7 @@ function LNView({data,week,wi,updateWeek,lnState,setLnState,msgs,setMsgs,toast,d
     <Sec n="07" t="OHNE LN — DIREKT BEARBEITEN" sub="Je Baustelle: Haken setzen (z. B. per WhatsApp erhalten) oder direkt den Sakra der Schicht anschreiben.">
       {BD.filter(x=>!x.ln).length?BD.filter(x=>!x.ln).map((b,i)=>{
         const team=E.filter(e=>e.block===b.block&&e.tag===b.tag);
-        const sak=team.find(e=>isSakraFn(e.funktion));
+        const sak=team.find(e=>isSakraEinsatz(e));
         return(<div key={i} className="drow"><span className="b w150">{b.name}</span><span>{tt(DAYS_S[b.tag])}</span>
           <span className="grow fns">{b.kunde}{sak?` · ⭐ ${sak.name}`:""}</span>
           {team.length>0&&<button className="linkbtn" onClick={()=>sakraAn(b.name,dayDate(week.monday,b.tag),team,sak?sak.name:"")}>📨 {sak?tt("Sakra anschreiben"):tt("Team anschreiben")}</button>}
@@ -10586,7 +10596,7 @@ function printEinsatzplan(week,sagen){
       +(sp2.durchgehend?"":" ("+sp2.anzahl+" "+tt("Tage")+")")+"</span>":"";
     const days=act.map(d=>{const D=b.days[d];
       const team=(b.pers||[]).map(p=>p.perDay[d]).filter(pd=>(pd.gemeldet||pd.abgerechnet||pd.funktion));
-      const rows=team.map(pd=>"<tr><td>"+(pd.funktion||"—")+"</td><td>"+(pd.gemeldet||"—")+"</td><td>"+(pd.abgerechnet||"<i style=color:#9AA5B2>wie gemeldet</i>")+"</td><td class=c>"+(isX(pd.auto)?"🚗":"")+"</td></tr>").join("");
+      const rows=team.map(pd=>"<tr><td>"+(funktionAnzeige(pd.funktion,pd.zweitfunktion)||"—")+"</td><td>"+(pd.gemeldet||"—")+"</td><td>"+(pd.abgerechnet||"<i style=color:#9AA5B2>wie gemeldet</i>")+"</td><td class=c>"+(isX(pd.auto)?"🚗":"")+"</td></tr>").join("");
       // n°64 : dans le plan imprimé/exporté, une URL de carte de 200 caractères
       // faisait exploser la ligne. Le texte reste, le lien devient un mot.
       const tpT=treffpunktTeile(D.tp);
@@ -10648,7 +10658,7 @@ function printLohnabrechnung(data,sd,name,mk,ist,sagen,kategorien){
     const uz=(L.ist&&L.von&&L.bis)?(L.von+"-"+L.bis):(e.uhrzeit||"—");
     // n°230 : sur la fiche REMISE au salarie, le total d une ligne est la somme
     // de ce que cette ligne imprime — il additionnera lui-meme, a la main.
-    return "<tr><td>"+dateLabel(e.date)+" · <b>"+(e.baustelle||"—")+"</b></td><td>"+(e.funktion||"—")+"</td><td class=r>"+uz+"</td><td class=r>"+hF(L.net)+"</td><td class=r>"+(L.rate?eF(L.rate):"—")+"</td><td class=r>"+eF(geldLinie(L.grund))+"</td><td class=r>"+zt+"</td><td class=r b>"+eF(einsatzAnzeigeTotal(L))+"</td></tr>";
+    return "<tr><td>"+dateLabel(e.date)+" · <b>"+(e.baustelle||"—")+"</b></td><td>"+(funktionAnzeige(e.funktion,e.zweitfunktion)||"—")+"</td><td class=r>"+uz+"</td><td class=r>"+hF(L.net)+"</td><td class=r>"+(L.rate?eF(L.rate):"—")+"</td><td class=r>"+eF(geldLinie(L.grund))+"</td><td class=r>"+zt+"</td><td class=r b>"+eF(einsatzAnzeigeTotal(L))+"</td></tr>";
   }).join("");
   // n°230 : la fiche remise au salarie applique la MEME regle que la porte de
   // la paie et que le Stundenzettel — chaque ligne de Zuschlag du mois arrondie
@@ -11125,7 +11135,7 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
             <td className="r">{open[n]?"▴":"▾"}</td></tr>
           {open[n]&&v.rows.sort((a,b)=>a.date-b.date).map((r,i)=>(<tr key={i} className="lm-det">
             <td className="fns" style={{paddingLeft:22}}>{tt(DAYS_S[r.tag])} {dateLabel(r.date)} · {r.baustelle}{r.wirk.label?` · ${tt(r.wirk.label)}`:""}</td>
-            <td className="r fns">{r.funktion||"—"}</td>
+            <td className="r fns">{funktionAnzeige(r.funktion,r.zweitfunktion)||"—"}</td>
             {/* n°195 : la ligne de detail disait 7:30 sous un parent qui dit 4:00. */}
             <td className="r fns">{(r.L.ist&&r.L.von&&r.L.bis)?`${r.L.von}-${r.L.bis}`:(r.uhrzeit||"—")} · {fmtH(r.L.net)}</td>
             {/* ============================================================
@@ -11267,7 +11277,7 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
           return(<tr key={i}><td className="b">{tt(DAYS_S[e.tag])} {dateLabel(e.date)} · <span className="fns">{e.baustelle}</span>{e.wirk.label&&<span className="wchip amber" style={{marginLeft:6}}>{tt(e.wirk.label)}</span>}</td>
             {/* n°195 : « JEDER EINSATZ MIT ZUSCHLAEGEN » — les heures d une
                 ligne de paie sont celles qui la paient. */}
-            <td>{e.funktion||"—"}</td><td className="r mono">{(L.ist&&L.von&&L.bis)?`${L.von}-${L.bis}`:(e.uhrzeit||"—")} · {fmtH(L.net)}</td>
+            <td>{funktionAnzeige(e.funktion,e.zweitfunktion)||"—"}</td><td className="r mono">{(L.ist&&L.von&&L.bis)?`${L.von}-${L.bis}`:(e.uhrzeit||"—")} · {fmtH(L.net)}</td>
             <td className="r">{L.rate?euro(L.rate):"—"}</td><td className="r">{euro(L.grund)}</td>
             {zuNames.map(z=><td key={z} className="r fns">{zMap[z]?`${zMap[z].h.toFixed(1)}h · ${euro(zMap[z].eur)}`:"–"}</td>)}
             {/* n°230 : ce « Gesamt » est lu a cote des colonnes de Zuschlag
@@ -14259,12 +14269,12 @@ function MaPlan({data,name,wi,setWi,week,me,hinweise,conf,setConf,abs,toast,msgs
             restent : là, le mot est plus court que la date et tout aussi sûr. */}
         <div className="next-top"><span className="next-kick">{dLeft<=0?tt("HEUTE"):dLeft===1?tt("MORGEN"):`${tt(DAYS[(next.start.getDay()+6)%7])} ${dateLabel(next.start)}`} {tt("· NÄCHSTE SCHICHT")}</span>
           <span className="next-count">{fmtCountdown(diff)}</span></div>
-        <div className="next-main"><b>{next.baustelle}</b><span>{next.uhrzeit} · {next.funktion}</span></div>
+        <div className="next-main"><b>{next.baustelle}</b><span>{next.uhrzeit} · {funktionAnzeige(next.funktion,next.zweitfunktion)}</span></div>
         {next.tp&&(()=>{const t=treffpunktTeile(next.tp);return(
           <div className="next-psa soft tp-zeile">📍 {t.text}
             {t.url&&<a className="tp-link" href={t.url} target="_blank" rel="noreferrer">🗺 {tt(treffpunktLinkLabel(t.host))}</a>}
           </div>);})()}
-        {(u==="d1"||u==="today")&&<div className="next-psa">{tt("⚑ Bereitlegen:")} {psaFor(data.stammdaten,next.funktion).slice(0,3).map(tt).join(" · ")} …</div>}
+        {(u==="d1"||u==="today")&&<div className="next-psa">{tt("⚑ Bereitlegen:")} {psaFuer(data.stammdaten,next.funktion,next.zweitfunktion).slice(0,3).map(tt).join(" · ")} …</div>}
         {/* Le seau « d3 » couvre 2 ET 3 jours : la phrase annonçait « In 3 Tagen »
             dans les deux cas — un nombre codé en dur, contredit par le titre de
             sa propre carte. Elle ne dit plus le nombre : il est déjà écrit deux
@@ -14312,7 +14322,7 @@ function MaPlan({data,name,wi,setWi,week,me,hinweise,conf,setConf,abs,toast,msgs
             return(<div key={e.id} id={`mcard-${e.block}-${e.tag}`} className={"mcard"+(!e.wirk.zaehlt?" storno":"")+(e.wirk.zaehlt&&bst.st==="geaendert"?" bst-geaendert":e.wirk.zaehlt&&bst.st==="abgelehnt"?" bst-abgelehnt":"")}>
               <div className="mc-t"><b>{e.baustelle}</b><span className="mc-time">{e.uhrzeit}</span>
                 {e.wirk.label&&<span className={"wchip "+(e.status==="Ausfallschicht bezahlt"?"amber":"red")}>{tt(e.wirk.label)}</span>}</div>
-              <div className="mc-r"><span className="tagfn">{e.funktion}</span><span className="mc-k">{e.kunde}{e.anr?` · ${e.anr}`:""}</span></div>
+              <div className="mc-r"><span className="tagfn">{funktionAnzeige(e.funktion,e.zweitfunktion)}</span><span className="mc-k">{e.kunde}{e.anr?` · ${e.anr}`:""}</span></div>
               {e.tp&&(()=>{const t=treffpunktTeile(e.tp);return(
                 <div className="mc-line tp-zeile">{tt("📍 Treffpunkt:")} {t.text&&<b>{t.text}</b>}
                   {t.url&&<a className="tp-link" href={t.url} target="_blank" rel="noreferrer">🗺 {tt(treffpunktLinkLabel(t.host))}</a>}
@@ -14365,7 +14375,7 @@ function MaPlan({data,name,wi,setWi,week,me,hinweise,conf,setConf,abs,toast,msgs
                   <div className="fns"><b>⭐ {tt("Team melden (Sakra):")}</b> {tt("wer war wirklich da?")}</div>
                   {team.map(k2=>{const a2=anwesen[k2.id];const st2=a2&&(typeof a2==="object"?a2.st:a2);
                     return(<div key={k2.id} className="mc-team-row">
-                      <span>{k2.name} <em className="tagfn">{k2.funktion}</em></span>
+                      <span>{k2.name} <em className="tagfn">{funktionAnzeige(k2.funktion,k2.zweitfunktion)}</em></span>
                       <span className="anw-btns">
                         {/* 05.09.2026 · KONF2, S05 — LA MELDUNG DU SAKRA
                             N'EFFACE PLUS LA QUALIFICATION. Cette porte écrit
@@ -14478,14 +14488,14 @@ function MaPlan({data,name,wi,setWi,week,me,hinweise,conf,setConf,abs,toast,msgs
                   toast(tt("Absage gemeldet — die Einsatzleitung plant um"));}}>{tt("✋ Kann nicht — Einsatzleitung informieren")}</button>}
               <div className="mc-acc">
                 <button className={"acc "+(open[ok+"p"]?"open":"")} onClick={()=>setOpen({...open,[ok+"p"]:!open[ok+"p"]})}>
-                  {tt("🦺 PSA & Kleidung")} <i>{psaFor(data.stammdaten,e.funktion).length}</i><span className="chev">▾</span></button>
-                {open[ok+"p"]&&<><ul className="acc-list">{psaFor(data.stammdaten,e.funktion).map((x,i)=><li key={i}>{tt(x)}</li>)}</ul>
+                  {tt("🦺 PSA & Kleidung")} <i>{psaFuer(data.stammdaten,e.funktion,e.zweitfunktion).length}</i><span className="chev">▾</span></button>
+                {open[ok+"p"]&&<><ul className="acc-list">{psaFuer(data.stammdaten,e.funktion,e.zweitfunktion).map((x,i)=><li key={i}>{tt(x)}</li>)}</ul>
                   <label className="chk" style={{padding:"4px 0 2px 6px"}} title={nurLesen?tt(MA_ANSICHT_SPERRWORT):undefined}><input type="checkbox" checked={!!psaq[e.id]} disabled={nurLesen}
                     onChange={ev=>{if(nurLesen)return sperrHinweis();setPsaq({...psaq,[e.id]:ev.target.checked?{ts:new Date().toISOString(),name}:undefined});}}/>
                     {tt("PSA vollständig — hiermit bestätigt")}  {psaq[e.id]&&"✓"}</label></>}
                 <button className={"acc "+(open[ok+"s"]?"open":"")} onClick={()=>setOpen({...open,[ok+"s"]:!open[ok+"s"]})}>
                   {tt("🛡 Sicherheit")}<span className="chev">▾</span></button>
-                {open[ok+"s"]&&<ul className="acc-list safe">{safeFor(data.stammdaten,e.funktion).map((x,i)=><li key={i}>{tt(x)}</li>)}</ul>}
+                {open[ok+"s"]&&<ul className="acc-list safe">{safeFuer(data.stammdaten,e.funktion,e.zweitfunktion).map((x,i)=><li key={i}>{tt(x)}</li>)}</ul>}
               </div></div>);})}
         </div>);}):<Empty>{tt("Noch keine Wochen geplant.")}</Empty>}
       {week&&!eins.length&&!DAYS.some((_,d)=>isAbsent(abs,name,dayDate(week.monday,d)))&&<Empty>{tt("Diese Woche hast du keine Einsätze — genieß die freie Zeit. 🌿")}</Empty>}
@@ -15338,7 +15348,7 @@ function AntragModal({typ,maName="",onClose,onSubmit,shifts}){
         <label className="lbl">{tt("Welche Schicht?")}</label>
         <select className="inp" value={von} onChange={e=>setVon(e.target.value)}>
           <option value="">{tt("— Schicht wählen —")}</option>
-          {(shifts||[]).map((s,i)=>{const lbl=`${tt(DAYS_S[s.tag])} ${dateLabel(s.start)} · ${s.baustelle} (${s.funktion||"—"})`;
+          {(shifts||[]).map((s,i)=>{const lbl=`${tt(DAYS_S[s.tag])} ${dateLabel(s.start)} · ${s.baustelle} (${funktionAnzeige(s.funktion,s.zweitfunktion)||"—"})`;
             return<option key={i} value={lbl}>{lbl}</option>;})}</select>
         <label className="lbl">{tt("Tausch-Wunsch (mit wem / warum)")}</label>
         <textarea className="inp ta" rows={3} value={detail} onChange={e=>setDetail(e.target.value)} placeholder={tt("z. B. mit Saad tauschen — Familientermin")}/>

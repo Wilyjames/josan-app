@@ -302,7 +302,8 @@ describe("R08 · dupliquer un Kasten decale les index — qui en est prevenu, et
     // `tuerFuerName`, qui seul tient le contexte memoise (U0.2 / garde G1).
     // Aucune seconde regle n'est recopiee dans `dupB` — sinon deux portes
     // pourraient donner deux reponses au meme fait.
-    expect(APP).toContain("const tuerFuerName=(name,dd,funktion)=>");
+    // 17.09.2026 : la Zweitfunktion voyage aussi par cette porte (4e argument, vide par défaut).
+    expect(APP).toContain('const tuerFuerName=(name,dd,funktion,zweitfunktion="")=>');
     expect(dupB).not.toMatch(/darfEingeplantWerden\(/);
   });
 

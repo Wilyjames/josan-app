@@ -157,7 +157,8 @@ export function bestaetigungsStand(e){
 // 14.09.2026 : l'écran des Stammdaten règle le catalogue ; il passe par ici,
 // comme tout ce que `legacy/App.jsx` lit du domaine « semaine ».
 export { FUNKTIONEN, FUNKTIONS_KATALOG, EINGEBAUTE_CODES,
-  eigeneFunktionPruefen, eigeneFunktionen, setEigeneFunktionen } from "./funktionen.js";
+  eigeneFunktionPruefen, eigeneFunktionen, setEigeneFunktionen,
+  funktionAnzeige, funktionenTeilen } from "./funktionen.js";
 import { normFunktion } from "./funktionen.js";
 export const STATUS=["","Erfolgreich","Ausfallschicht bezahlt","Ausfallschicht unbezahlt","Storniert","Problem"];
 // ------------------------------------------------------------
@@ -215,7 +216,12 @@ export function packWeek(w){return {tag:w&&w.tag,monday:revDate(w&&w.monday)?.to
     // exactement le volume qu'elle avait, et une semaine ancienne se relit
     // sans rien perdre. Même doctrine que le materiel (index 5-8).
     p:(b.pers||[]).map(p=>((p&&p.perDay)||[]).map(x=>{const a=[x?.funktion,x?.gemeldet,x?.abgerechnet,x?.auto];
-      if(x?.maId||x?.abMaId)a.push(x?.maId||"",x?.abMaId||"");return a;})),
+      if(x?.maId||x?.abMaId)a.push(x?.maId||"",x?.abMaId||"");
+      // 17.09.2026 : index 6 = Zweitfunktion (une personne, deux fonctions le
+      // même jour). Posé seulement quand il existe, les index 4-5 étant alors
+      // complétés pour que la position reste stable — même doctrine que maId.
+      if(x?.zweitfunktion){while(a.length<6)a.push("");a.push(x.zweitfunktion);}
+      return a;})),
     m:(b.mat||[]).filter(Boolean).map(m=>{const a=[m.tag,m.name,m.menge,m.status,m.standort];
       // n°109 : l'UNITÉ (index 8) — les index 5-7 sont posés dès qu'un
       // champ au-delà existe, pour que la position reste stable.
@@ -275,7 +281,7 @@ export function unpackWeek(x){return {tag:x.tag,monday:x.monday,
     //  forme exacte qu'`unpackWeek` restitue pour une cellule ancienne, pour
     //  que l'aller-retour n'invente rien qui n'était pas stocké.
     // ============================================================
-    pers:(b.p||[]).map(r=>({perDay:sieben((r||[]).map(x=>({funktion:normFunktion((x&&x[0])||""),gemeldet:(x&&x[1])||"",abgerechnet:(x&&x[2])||"",auto:(x&&x[3])||"",...((x&&x.length>4)?{maId:x[4]||"",abMaId:x[5]||""}:{})})),()=>({funktion:"",gemeldet:"",abgerechnet:"",auto:""}))})),
+    pers:(b.p||[]).map(r=>({perDay:sieben((r||[]).map(x=>({funktion:normFunktion((x&&x[0])||""),gemeldet:(x&&x[1])||"",abgerechnet:(x&&x[2])||"",auto:(x&&x[3])||"",...((x&&x.length>4)?{maId:x[4]||"",abMaId:x[5]||""}:{}),...((x&&x.length>6)?{zweitfunktion:normFunktion(x[6]||"")}:{})})),()=>({funktion:"",gemeldet:"",abgerechnet:"",auto:""}))})),
     mat:(b.m||[]).map(a=>{const m={tag:a[0],name:a[1],menge:a[2],status:a[3],standort:a[4]};
       if(a.length>5){m.artikelId=a[5]||"";m.empfaengerId=a[6]||"";m.empfaenger=a[7]||"";}
       m.einheit=a[8]||"";return m;})}))};}
@@ -385,7 +391,10 @@ export function weekEinsaetze(week){const out=[];if(!week)return out;
       // consommateur devait le deviner. abschlussPruefung se rabattait sur
       // `e.tag`, un INDEX DE JOUR : la clé valait « 0|0|0 » au lieu de
       // « KW33|0|0 », et aucun LN déposé n'était jamais retrouvé.
-      const e={id:`${week.tag}_${bi}_${d}_${pi}`,weekTag:week.tag,tag:d,name,gm,ab,funktion:normFunktion(pd.funktion),von,bis,
+      const e={id:`${week.tag}_${bi}_${d}_${pi}`,weekTag:week.tag,tag:d,name,gm,ab,funktion:normFunktion(pd.funktion),
+        // 17.09.2026 : la seconde fonction voyage avec l'Einsatz pour l'ÉCRAN et
+        // le Nachweis ; la paie (`rateFor`, compteurs par code) ne lit que `funktion`.
+        zweitfunktion:normFunktion(pd.zweitfunktion),von,bis,
         net:(von&&bis)?netMinutes(von,bis):0,
         // même garde qu'au-dessus : un bloc peut porter des jours SANS titres
         // (le titre se saisit après l'horaire) — le chantier s'appelle alors « — ».
@@ -566,7 +575,7 @@ export function weekIndexForDate(data,date){const t=date.getTime();
   return data.weeks.findIndex(w=>{const m=revDate(w.monday);if(!m)return false;
     return t>=m.getTime()&&t<m.getTime()+7*86400000;});}
 export function sakraOf(week,bi,d,sd,eins){
-  const list=(eins||weekEinsaetze(week)).filter(x=>x.block===bi&&x.tag===d&&isSakraFn(x.funktion));
+  const list=(eins||weekEinsaetze(week)).filter(x=>x.block===bi&&x.tag===d&&(isSakraFn(x.funktion)||isSakraFn(x.zweitfunktion)));
   if(!list.length)return null;const s=list[0];
   const m=maByName(sd,s.name);return{name:s.name,tel:m?.tel||"",funktion:s.funktion};}
 

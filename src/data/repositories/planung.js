@@ -182,6 +182,8 @@ export function weekToRows(week) {
             // ce que la porte d'ecriture venait de poser.
             const a = [x.funktion || "", x.gemeldet || "", x.abgerechnet || "", x.auto || ""];
             if (x.maId || x.abMaId) a.push(x.maId || "", x.abMaId || "");
+            // 17.09.2026 : index 6 = Zweitfunktion, même doctrine que packWeek.
+            if (x.zweitfunktion) { while (a.length < 6) a.push(""); a.push(x.zweitfunktion); }
             return a;
           }),
           m: matTag.map((m) => [m.name, m.menge, m.status, m.standort, m.einheit || ""]),
@@ -238,7 +240,8 @@ export function rowsToWeek(tag, schichtRows) {
     (x.p || []).forEach((row, pi) => {
       while (b.pers.length <= pi) b.pers.push(leereZeile());
       b.pers[pi].perDay[x.t] = { funktion: row[0] || "", gemeldet: row[1] || "",
-        abgerechnet: row[2] || "", auto: row[3] || "", maId: row[4] || "", abMaId: row[5] || "" };
+        abgerechnet: row[2] || "", auto: row[3] || "", maId: row[4] || "", abMaId: row[5] || "",
+        zweitfunktion: row[6] || "" };
     });
     (x.m || []).forEach((m) => b.mat.push({ tag: x.t, name: m[0], menge: m[1],
       status: m[2], standort: m[3], einheit: m[4] || "" }));

@@ -1,6 +1,10 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+  // 17.09.2026 — Zweitfunktion (une personne, deux fonctions le même jour).
+    "— keine Zweitfunktion —": "— pas de seconde fonction —",
+    "＋ Zweitfunktion": "＋ Seconde fonction",
+    "Zweitfunktion: dieselbe Person hält am selben Tag eine zweite Funktion. Für den Lohn zählt nur die erste; die Dokumente werden für beide geprüft.": "Seconde fonction : la même personne tient une deuxième fonction le même jour. Seule la première compte pour le salaire ; les documents sont contrôlés pour les deux.",
     "Funktion angelegt": "Fonction créée",
     "Funktion entfernt": "Fonction retirée",
   // 14.09.2026 — le catalogue des fonctions se regle dans les Stammdaten.
@@ -7217,6 +7221,10 @@ export default {
     "Zuerst den Dokumenttyp wählen": "Choisir d'abord le type de document",
   },
   "en": {
+  // 17.09.2026 — Zweitfunktion (une personne, deux fonctions le même jour).
+    "— keine Zweitfunktion —": "— no second function —",
+    "＋ Zweitfunktion": "＋ Second function",
+    "Zweitfunktion: dieselbe Person hält am selben Tag eine zweite Funktion. Für den Lohn zählt nur die erste; die Dokumente werden für beide geprüft.": "Second function: the same person holds a second function on the same day. Only the first counts for pay; documents are checked for both.",
     "Funktion angelegt": "Function created",
     "Funktion entfernt": "Function removed",
   // 14.09.2026 — le catalogue des fonctions se regle dans les Stammdaten.
@@ -14428,6 +14436,10 @@ export default {
     "Zuerst den Dokumenttyp wählen": "Choose the document type first",
   },
   "tr": {
+  // 17.09.2026 — Zweitfunktion (une personne, deux fonctions le même jour).
+    "— keine Zweitfunktion —": "— ikinci görev yok —",
+    "＋ Zweitfunktion": "＋ İkinci görev",
+    "Zweitfunktion: dieselbe Person hält am selben Tag eine zweite Funktion. Für den Lohn zählt nur die erste; die Dokumente werden für beide geprüft.": "İkinci görev: aynı kişi aynı gün ikinci bir görev üstlenir. Ücret için yalnızca ilki sayılır; belgeler her ikisi için de kontrol edilir.",
     "Funktion angelegt": "Görev oluşturuldu",
     "Funktion entfernt": "Görev kaldırıldı",
   // 14.09.2026 — le catalogue des fonctions se regle dans les Stammdaten.
@@ -21639,6 +21651,10 @@ export default {
     "Zuerst den Dokumenttyp wählen": "Önce belge türünü seçin",
   },
   "pl": {
+  // 17.09.2026 — Zweitfunktion (une personne, deux fonctions le même jour).
+    "— keine Zweitfunktion —": "— brak drugiej funkcji —",
+    "＋ Zweitfunktion": "＋ Druga funkcja",
+    "Zweitfunktion: dieselbe Person hält am selben Tag eine zweite Funktion. Für den Lohn zählt nur die erste; die Dokumente werden für beide geprüft.": "Druga funkcja: ta sama osoba pełni tego samego dnia drugą funkcję. Do wynagrodzenia liczy się tylko pierwsza; dokumenty są sprawdzane dla obu.",
     "Funktion angelegt": "Funkcja utworzona",
     "Funktion entfernt": "Funkcja usunięta",
   // 14.09.2026 — le catalogue des fonctions se regle dans les Stammdaten.
@@ -28851,6 +28867,10 @@ export default {
     "Zuerst den Dokumenttyp wählen": "Najpierw wybierz typ dokumentu",
   },
   "ro": {
+  // 17.09.2026 — Zweitfunktion (une personne, deux fonctions le même jour).
+    "— keine Zweitfunktion —": "— fără a doua funcție —",
+    "＋ Zweitfunktion": "＋ A doua funcție",
+    "Zweitfunktion: dieselbe Person hält am selben Tag eine zweite Funktion. Für den Lohn zählt nur die erste; die Dokumente werden für beide geprüft.": "A doua funcție: aceeași persoană deține în aceeași zi o a doua funcție. Pentru salariu contează doar prima; documentele se verifică pentru ambele.",
     "Funktion angelegt": "Funcție creată",
     "Funktion entfernt": "Funcție eliminată",
   // 14.09.2026 — le catalogue des fonctions se regle dans les Stammdaten.

@@ -661,6 +661,10 @@ export const normSd=(sd)=>{sd=mitStandardStammdaten(sd||{});const pr=normPausen(
 // Wortlaut 04.08 : le CODE fait foi, plus l'orthographe. 150/175 = le Sakra
 // de l'équipe (300 SAS se sécurise lui-même : il n'est pas le Sakra du chantier).
 export const isSakraFn=(fn)=>{const c=funktionsCode(fn);return c==="150"||c==="175";};
+// 17.09.2026 (Zweitfunktion) : une personne à deux fonctions est le Sakra du
+// chantier si l'UNE des deux l'est — le chantier a bien son Sakra, et le
+// panneau « Dem Team fehlt ein Sakra » ne doit pas le contredire.
+export const isSakraEinsatz=(e)=>!!e&&(isSakraFn(e.funktion)||isSakraFn(e.zweitfunktion));
 // Pause = konfigurierbar via Stammdaten (PAUSENREGEL). Standard: ab 5h→30, ab 9h→45, ab 10h→60.
 // AUDIT 25.07 (scénario « retranchements ») : `d<=0 ⇒ +1440` transformait une
 // heure de fin IDENTIQUE à l'heure de début (07:00-07:00, faute de frappe

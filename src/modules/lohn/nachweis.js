@@ -30,7 +30,7 @@ import { dayDate, isoDay } from "../../lib/dates.js";
 // travail, c'est un nom qu'on n'a pas su reconnaître.
 import { gleicherName } from "../../lib/format.js";
 import { rateFor, zuschlaegeFuer, maByName, satzHerkunft, kategorienLohn, geldLinie, zuschlagPflicht, istEinsatz, ZUSCHLAG_DEF, zuschlagAusserKraftAm, regelStichtag, VMA_DEF, vmaRegelAm, vmaTagesSatz, vmaMonatLinie } from "../../lib/lohn.js";
-import { funktionsCode, funktionsLabel, FUNKTIONS_KATALOG, ZEIT_KATEGORIEN, zeitKategorie } from "../../lib/funktionen.js";
+import { funktionsCode, funktionsLabel, funktionAnzeige, FUNKTIONS_KATALOG, ZEIT_KATEGORIEN, zeitKategorie } from "../../lib/funktionen.js";
 import { vertragMitVolumen, vertragsart, zuschlaegeErlaubt, azkMonat } from "../../lib/vertrag.js";
 
 export const NACHWEIS_SAETZE_STANDARD = { uez: 25, nz: 25, sz: 50, fz: 100 };
@@ -277,6 +277,12 @@ export function nachweisMonat({ monat, name, sd, einsaetze = [], kategorien = []
     // et une fenêtre de nuit qu'on n'a pas atteinte ne se majore pas.
     const { e: eff } = istEinsatz(e, (ist || {})[e.id]);
     const code = funktionsCode(e.funktion);
+    // 17.09.2026 (Zweitfunktion) : la colonne « als » écrit les DEUX fonctions,
+    // « 300 SAS / 250 BE » ; les heures et le Zusatz se comptent sous `code`,
+    // la première — décision de Wilfrid : « la première pour le Lohn ».
+    const zweitCode = funktionsCode(e.zweitfunktion);
+    const als = funktionAnzeige(code ? funktionsLabel(code) : "",
+      zweitCode && zweitCode !== code ? funktionsLabel(zweitCode) : "");
     // n°233 : le Stundenzettel lisait `e.wirk.zuschl` — toujours faux pour un
     // Ausfall bezahlt. Il documentait donc NZ/SZ/FZ à « — » pendant que la
     // ligne de paie et le DATEV les versaient (mesuré : 558,00 € contre
@@ -286,7 +292,7 @@ export function nachweisMonat({ monat, name, sd, einsaetze = [], kategorien = []
     const std = H(eff.net);
     zeilen.push({
       art: "einsatz", datum: isoDay(d), tagKurz: TAGE_KURZ[d.getDay() === 0 ? 6 : d.getDay() - 1],
-      als: code ? funktionsLabel(code) : "", code,
+      als, code, zweitCode: zweitCode && zweitCode !== code ? zweitCode : null,
       von: eff.von || "", bis: eff.bis || "", pause: eff.net && eff.von && eff.bis ? R2(H((parseHMdiff(eff.von, eff.bis)) - eff.net)) : 0,
       // R02 (03.09.2026) : `std` est l'heure de l'ÉCRAN (2 décimales) ; les
       // MINUTES exactes voyagent à côté d'elle, parce que l'argent du

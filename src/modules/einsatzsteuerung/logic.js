@@ -414,7 +414,7 @@ export function schulungAm(quelle, ma, iso) {
  *  `schicht` : { datum, funktion } · `kontext` : tout ce qui est nécessaire,
  *  passé en argument, jamais capturé. */
 export function darfEingeplantWerden(ma, schicht, kontext) {
-  const { datum = null, funktion = null, name = "" } = schicht || {};
+  const { datum = null, funktion = null, name = "", zweitfunktion = null } = schicht || {};
   const k = kontext || {};
   const iso = isoVon(datum);
   const gruende = [];
@@ -496,7 +496,13 @@ export function darfEingeplantWerden(ma, schicht, kontext) {
   // porte l'APPELLE — la dupliquer ici recréerait exactement le problème
   // qu'elle est censée fermer.
   const docs = (k.maDokumente || []).filter((x) => x && x.mitarbeiterId === ma.id);
-  const fn = clean(funktion) ? [clean(funktion)] : funktionenVon(ma, k.maFunktionen);
+  // 17.09.2026 (Zweitfunktion, décision de Wilfrid) : une personne qui tient
+  // deux fonctions le même jour doit avoir les papiers des DEUX — qui travaille
+  // aussi comme Bahnerder a besoin des pièces du Bahnerder. La porte juge donc
+  // la paire ; la paie, elle, ne compte que la première.
+  const fn = clean(funktion)
+    ? [clean(funktion), ...(clean(zweitfunktion) && clean(zweitfunktion) !== clean(funktion) ? [clean(zweitfunktion)] : [])]
+    : funktionenVon(ma, k.maFunktionen);
   // REVUE E0 — DECISION DECLAREE, pas un effet de bord.
   // `planbarGrund` jugeait les documents a la date d'AUJOURD'HUI ; la porte
   // les juge a la date de LA SCHICHT. C'est un changement de regle, et il est
@@ -1509,7 +1515,7 @@ export function bascheVergleich(kandidaten, { alteNoten = {} } = {}) {
 // leeren ») et auraient laissé l'identifiant derrière eux — une case sans
 // nom qui désigne encore quelqu'un. Un champ nouveau ne doit pas obliger à
 // retrouver six littéraux.
-export const leereZelle = () => ({ funktion: "", gemeldet: "", abgerechnet: "", auto: "", maId: "", abMaId: "" });
+export const leereZelle = () => ({ funktion: "", gemeldet: "", abgerechnet: "", auto: "", maId: "", abMaId: "", zweitfunktion: "" });
 export const leereZeile = () => ({ perDay: Array(7).fill(null).map(() => leereZelle()) });
 
 // ------------------------------------------------------------
@@ -3549,10 +3555,45 @@ export function benachrichtigungText(buendel, tt = (x) => x) {
  *  L'appelant applique, affiche et notifie. Il ne re-décide rien. */
 export function zellenEntscheidung({
   zelle = null, feld = "", wert = "", stammdaten = null,
-  tuer = null, funktion = "", nurLesen = false,
+  tuer = null, funktion = "", zweitfunktion = "", nurLesen = false,
 } = {}) {
   const f = clean(feld);
   if (!f) return { erlaubt: false, patch: null, grund: "kein_feld", gruende: [], entfernt: "", zugewiesen: "" };
+
+  // ------------------------------------------------------------
+  //  17.09.2026 — ZWEITFUNKTION : une personne, deux fonctions le même jour.
+  //  Décision de Wilfrid : « pour le Lohn, seule la première compte », et
+  //  l'écran montre les deux. Ce que la cellule garantit ici :
+  //    · une seconde fonction sans première n'existe pas (vider la première
+  //      vide la seconde) ;
+  //    · la seconde n'est jamais la même que la première ;
+  //    · LA FONCTION AUSSI PASSE LA PORTE quand la cellule a déjà quelqu'un.
+  //      Jusqu'ici seule la pose d'un NOM était jugée : poser un homme en
+  //      100 SI puis basculer la cellule en 375 HIB contournait le
+  //      Prüfungsschein HIB. La porte juge désormais la PAIRE de fonctions,
+  //      par le même appel que l'écriture d'un nom (U0.2 : une seule porte).
+  // ------------------------------------------------------------
+  const z0 = zelle || {};
+  const istFunktion = f === "funktion" || f === "zweitfunktion";
+  if (istFunktion) {
+    const neu = clean(wert);
+    const paar = f === "funktion"
+      ? { funktion: neu, zweitfunktion: (!neu || neu === clean(z0.zweitfunktion)) ? "" : clean(z0.zweitfunktion) }
+      : { funktion: clean(z0.funktion), zweitfunktion: (!clean(z0.funktion) || neu === clean(z0.funktion)) ? "" : neu };
+    const patchFn = f === "funktion" ? { funktion: wert } : { zweitfunktion: paar.zweitfunktion };
+    if (paar.zweitfunktion !== clean(z0.zweitfunktion) && f === "funktion") patchFn.zweitfunktion = paar.zweitfunktion;
+    const wer = personDerZelle(stammdaten, { ...z0, ...patchFn }) || {};
+    const nameAlt = clean(wer.name) || clean(z0.abgerechnet) || clean(z0.gemeldet);
+    if (!nurLesen && nameAlt && paar.funktion && typeof tuer === "function") {
+      const urteil = tuer(wer.ma || null, paar.funktion, nameAlt, paar.zweitfunktion) || {};
+      if (urteil.erlaubt === false) {
+        return { erlaubt: false, patch: null, grund: "tuer",
+          gruende: urteil.gruende || [], entfernt: "", zugewiesen: "", name: nameAlt };
+      }
+    }
+    return { erlaubt: true, patch: patchFn, grund: "", gruende: [],
+      entfernt: "", entferntId: "", zugewiesen: "", name: nameAlt };
+  }
 
   // U0.1 : l identifiant AVANT tout le reste. La liste peut rendre
   // « Daniel Hebinger · Hamburg » — qui designe quelqu un sans ambiguite
@@ -3572,7 +3613,9 @@ export function zellenEntscheidung({
     // EFFECTIVE (`abgerechnet` d'abord), un fantôme posé dans `gemeldet`
     // passerait derrière quelqu'un de réel. Le 3ᵉ argument est optionnel :
     // un appelant qui ne le donne pas retrouve exactement l'ancienne porte.
-    const urteil = tuer(ma, funktion, clean(nameNu)) || {};
+    // 17.09.2026 : la seconde fonction de la cellule part avec la première —
+    // la porte juge les papiers des deux (Zweitfunktion).
+    const urteil = tuer(ma, funktion, clean(nameNu), clean(zweitfunktion)) || {};
     if (urteil.erlaubt === false) {
       return { erlaubt: false, patch: null, grund: "tuer",
         gruende: urteil.gruende || [], entfernt: "", zugewiesen: "", name: clean(nameNu) };

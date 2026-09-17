@@ -4,6 +4,7 @@ import { clean, isX, normTel, slug, fmtH } from "./format.js";
 import { DAYS, DAYS_S, excelDate, isoDay, isoWeek, revDate, heuteIso } from "./dates.js";
 import { ROLLEN_DEF } from "./roles.js";
 import { emptyBlock, weekEinsaetze } from "./woche.js";
+import { funktionAnzeige, funktionenTeilen } from "./funktionen.js";
 
 // ---------- Excel Import (liest auch A=Ansprechpartner, R=Treffpunkt) ----------
 // Bloc 27b : App.jsx charge ce fichier À LA DEMANDE (import dynamique) —
@@ -48,7 +49,9 @@ export function parseWorkbook(wb){
       else if(cur&&mk==="D"){for(let d=0;d<7;d++){const b=2+d*9,D=cur.days[d];
         D.ln=vv(ws,b+1,r);D.lo=vv(ws,b+2,r);D.re=vv(ws,b+3,r);D.uhrzeit=vv(ws,b+4,r);D.kunde=vv(ws,b+5,r);D.anr=vv(ws,b+6,r);}}
       else if(cur&&mk==="P"){const row={perDay:[]};
-        for(let d=0;d<7;d++){const b=2+d*9;row.perDay.push({funktion:vv(ws,b,r),gemeldet:vv(ws,b+4,r),abgerechnet:vv(ws,b+5,r),auto:vv(ws,b+7,r)});}
+        // 17.09.2026 : « 300 SAS / 250 BE » dans la cellule fonction = une personne,
+        // deux fonctions (Zweitfunktion). Une écriture simple reste simple.
+        for(let d=0;d<7;d++){const b=2+d*9;const fz=funktionenTeilen(vv(ws,b,r));row.perDay.push({funktion:fz.funktion,zweitfunktion:fz.zweitfunktion,gemeldet:vv(ws,b+4,r),abgerechnet:vv(ws,b+5,r),auto:vv(ws,b+7,r)});}
         cur.pers.push(row);}
       else if(cur&&mk==="A"){for(let d=0;d<7;d++){const b=2+d*9;cur.days[d].ap=pickVal(ws,b,r,"Ansprechpartner");}}
       else if(cur&&mk==="R"){for(let d=0;d<7;d++){const b=2+d*9;cur.days[d].tp=pickVal(ws,b,r,"Treffpunkt");}}
@@ -149,7 +152,7 @@ export function exportWorkbook(data){
         S(addr(c+1,r),D.ln);S(addr(c+2,r),D.lo);S(addr(c+3,r),D.re);S(addr(c+4,r),D.uhrzeit);S(addr(c+5,r),D.kunde);S(addr(c+6,r),D.anr);}r++;
       S(`A${r}`,"F");r++;
       b.pers.forEach(p=>{S(`A${r}`,"P");for(let d=0;d<7;d++){const x=p.perDay[d],c=2+d*9;
-        S(addr(c,r),x.funktion);S(addr(c+4,r),x.gemeldet);S(addr(c+5,r),x.abgerechnet);S(addr(c+7,r),x.auto);}r++;});
+        S(addr(c,r),funktionAnzeige(x.funktion,x.zweitfunktion));S(addr(c+4,r),x.gemeldet);S(addr(c+5,r),x.abgerechnet);S(addr(c+7,r),x.auto);}r++;});
       S(`A${r}`,"A");S(addr(2,r),"Ansprechpartner");
       for(let d=0;d<7;d++){const D=b.days[d];if(D.ap)S(addr(2+d*9+4,r),D.ap);}r++;
       S(`A${r}`,"R");S(addr(2,r),"Treffpunkt");
@@ -164,7 +167,7 @@ export function exportWorkbook(data){
     S(`A${r}`,"■");ws["!ref"]=`A1:BL${r+2}`;
     XLSX.utils.book_append_sheet(wb,ws,w.tag.slice(0,31));});
   const flat=data.weeks.flatMap(w=>weekEinsaetze(w).map(e=>({KW:revDate(w.monday)?isoWeek(revDate(w.monday)):"",Woche:w.tag,
-    Tag:DAYS_S[e.tag],Gemeldet:e.gm,Abgerechnet:e.ab,Funktion:e.funktion,Baustelle:e.baustelle,Uhrzeit:e.uhrzeit,
+    Tag:DAYS_S[e.tag],Gemeldet:e.gm,Abgerechnet:e.ab,Funktion:funktionAnzeige(e.funktion,e.zweitfunktion),Baustelle:e.baustelle,Uhrzeit:e.uhrzeit,
     Treffpunkt:e.tp,Ansprechpartner:e.ap,Kunde:e.kunde,ANr:e.anr,NettoH:fmtH(e.net),Status:e.status})));
   XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(flat),"Einsätze flach");
   XLSX.writeFile(wb,`Josan_Einsatzplanung_${heuteIso()}.xlsx`);}

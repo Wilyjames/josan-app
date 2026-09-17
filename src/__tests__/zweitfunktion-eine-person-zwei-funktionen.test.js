@@ -1,0 +1,334 @@
+// ============================================================
+//  17.09.2026 — ZWEITFUNKTION : une personne, deux fonctions le même jour.
+//
+//  Décision de Wilfrid (17.09.2026), mot pour mot : « ein Feld „Zweitfunktion"
+//  an der Planzeile. Wochenplan und Nachweis zeigen dann „300 SAS / 250 BE".
+//  Für den Lohn zählt nur die erste » ; et, du 16.09 : « c'est 1 personne
+//  qui a 2 fonctions en même temps ». La Dispo écrivait « SAS/BAE ».
+//
+//  Ce que ce banc épingle, un point par étage :
+//    ① l'écriture « 300 SAS / 250 BE » et sa découpe ;
+//    ② la cellule vide connaît le champ, le stockage le garde SANS gonfler
+//       les semaines qui n'en ont pas (index 6, même doctrine que maId) ;
+//    ③ les tables P1 (sidecar) font l'aller-retour sans perte ;
+//    ④ l'Einsatz porte la seconde fonction, normalisée ;
+//    ⑤ LA PORTE juge les papiers des DEUX fonctions ;
+//    ⑥ la décision de cellule : la seconde suit la première, jamais la même,
+//       et la fonction d'une cellule occupée passe la porte ;
+//    ⑦ « Team vom Vortag » recopie la paire ;
+//    ⑧ le classeur Baukasten lit « 300 SAS / 250 BE » ;
+//    ⑨ le Nachweis écrit les deux dans « als », compte les heures sous la
+//       première seulement ;
+//    ⑩ Sakra et PSA regardent les deux fonctions ;
+//    ⑪ l'écran : le second menu, ses textes dans les cinq langues, son style.
+// ============================================================
+import { describe, it, expect, vi } from "vitest";
+import fs from "node:fs";
+import path from "node:path";
+import process from "node:process";
+import * as XLSX from "xlsx";
+import { funktionAnzeige, funktionenTeilen } from "../lib/funktionen.js";
+import { funktionAnzeige as funktionAnzeigeViaWoche, packWeek, unpackWeek, emptyBlock,
+  weekEinsaetze, sakraOf } from "../lib/woche.js";
+import { isSakraEinsatz, normSd, statusWirkung } from "../lib/lohn.js";
+import { psaFor, psaFuer, safeFor, safeFuer } from "../lib/psa.js";
+import { teamVomVortagAnwenden } from "../lib/vortag.js";
+import { parseWorkbook } from "../lib/excel.js";
+import { leereZelle, leereZeile, darfEingeplantWerden, planungsKontext, zellenEntscheidung,
+  sperrText, SPERRE } from "../modules/einsatzsteuerung/logic.js";
+import { weekToRows, rowsToWeek } from "../data/repositories/planung.js";
+import { nachweisMonat } from "../modules/lohn/nachweis.js";
+import auto from "../i18n.auto.js";
+
+const lire = (p) => fs.readFileSync(path.resolve(process.cwd(), p), "utf8");
+
+const NAME = "Zwei Funktionen";
+const MA = { id: "m1", name: NAME };
+const MONTAG = "2026-09-07T00:00:00.000Z";           // lundi 07.09.2026
+const WOCHE = "07.09-13.09.26";
+
+/** Une semaine comme l'écran la produit : un Kasten, le lundi occupé, deux
+ *  lignes — la première tient deux fonctions, la seconde une seule. */
+function woche({ zweit = "250 BE", erste = "300 SAS" } = {}) {
+  const b = emptyBlock();
+  b.titles[0] = "Baustelle Test";
+  b.days[0] = { ...b.days[0], uhrzeit: "06:00-14:00", kunde: "DB Netz", anr: "A1" };
+  b.pers = [leereZeile(), leereZeile()];
+  b.pers[0].perDay[0] = { ...leereZelle(), funktion: erste, zweitfunktion: zweit, gemeldet: NAME, maId: "m1" };
+  b.pers[1].perDay[0] = { ...leereZelle(), funktion: "100 SI", gemeldet: "Eine Funktion" };
+  return { tag: WOCHE, monday: MONTAG, blocks: [b] };
+}
+
+describe("① l'écriture « 300 SAS / 250 BE »", () => {
+  it("affiche les deux, ou la seule qu'il y a — jamais une barre orpheline", () => {
+    expect(funktionAnzeige("300 SAS", "250 BE")).toBe("300 SAS / 250 BE");
+    expect(funktionAnzeige("300 SAS", "")).toBe("300 SAS");
+    expect(funktionAnzeige("300 SAS")).toBe("300 SAS");
+    expect(funktionAnzeige("", "250 BE")).toBe("250 BE");
+    expect(funktionAnzeige("", "")).toBe("");
+    expect(funktionAnzeige(undefined, undefined)).toBe("");
+  });
+  it("se découpe en ses deux fonctions ; une écriture simple reste simple", () => {
+    expect(funktionenTeilen("300 SAS / 250 BE")).toEqual({ funktion: "300 SAS", zweitfunktion: "250 BE" });
+    expect(funktionenTeilen("300 SAS/250 BE")).toEqual({ funktion: "300 SAS", zweitfunktion: "250 BE" });
+    expect(funktionenTeilen("100 SI")).toEqual({ funktion: "100 SI", zweitfunktion: "" });
+    expect(funktionenTeilen("")).toEqual({ funktion: "", zweitfunktion: "" });
+  });
+  it("App.jsx reçoit l'affichage par woche.js, comme le reste du catalogue", () => {
+    expect(funktionAnzeigeViaWoche).toBe(funktionAnzeige);
+  });
+});
+
+describe("② la cellule et son stockage", () => {
+  it("la cellule vide connaît le champ — vider une case vide aussi la seconde fonction", () => {
+    expect(leereZelle()).toHaveProperty("zweitfunktion", "");
+  });
+  it("packWeek pose l'index 6 SEULEMENT quand il existe ; une ligne sans seconde fonction garde son volume", () => {
+    const packed = packWeek(woche());
+    expect(packed.blocks[0].p[0][0]).toEqual(["300 SAS", NAME, "", "", "m1", "", "250 BE"]);
+    expect(packed.blocks[0].p[1][0]).toEqual(["100 SI", "Eine Funktion", "", ""]);
+  });
+  it("sans identifiant, les index 4-5 sont complétés pour que la position reste stable", () => {
+    const w = woche();
+    w.blocks[0].pers[0].perDay[0].maId = "";
+    expect(packWeek(w).blocks[0].p[0][0]).toEqual(["300 SAS", NAME, "", "", "", "", "250 BE"]);
+    const back = unpackWeek(packWeek(w));
+    expect(back.blocks[0].pers[0].perDay[0].zweitfunktion).toBe("250 BE");
+  });
+  it("unpackWeek rend la seconde fonction NORMALISÉE, et n'invente rien pour les autres", () => {
+    const w = woche({ zweit: "BE" });
+    const back = unpackWeek(packWeek(w));
+    expect(back.blocks[0].pers[0].perDay[0].zweitfunktion).toBe("250 BE");
+    expect(back.blocks[0].pers[1].perDay[0]).not.toHaveProperty("zweitfunktion");
+  });
+});
+
+describe("③ les tables P1 (sidecar) — aller-retour sans perte", () => {
+  it("rowsToWeek ∘ weekToRows garde « 250 BE » et ne gonfle pas la ligne voisine", () => {
+    const w = unpackWeek(packWeek(woche()));
+    const back = rowsToWeek(w.tag, weekToRows(w).schichten);
+    expect(packWeek(back)).toEqual(packWeek(w));
+    expect(back.blocks[0].pers[0].perDay[0].zweitfunktion).toBe("250 BE");
+    expect(back.blocks[0].pers[1].perDay[0].zweitfunktion).toBe("");
+  });
+});
+
+describe("④ l'Einsatz porte la seconde fonction", () => {
+  it("weekEinsaetze normalise « BE » en « 250 BE » et laisse vide ce qui est vide", () => {
+    const eins = weekEinsaetze(woche({ zweit: "BE" }));
+    const zwei = eins.find((e) => e.name === NAME);
+    const eine = eins.find((e) => e.name === "Eine Funktion");
+    expect(zwei.funktion).toBe("300 SAS");
+    expect(zwei.zweitfunktion).toBe("250 BE");
+    expect(eine.zweitfunktion).toBe("");
+  });
+});
+
+// ---------- la porte ----------
+const GEPRUEFT = { status: "geprueft", wer: "Verwaltung", am: "2026-01-10T09:00:00.000Z" };
+const TYP_SAS = { id: "t-sas", name: "Prüfungsschein 300 SAS", kategorie: "pruefung",
+  pflicht: false, voraussetzungFuerFunktionen: ["300"], warnungTage: [30, 7] };
+const TYP_BE = { id: "t-be", name: "Prüfungsschein 250 BE Bahnerder", kategorie: "pruefung",
+  pflicht: false, voraussetzungFuerFunktionen: ["250"], warnungTage: [30, 7] };
+const DOK_SAS = { id: "d-sas", mitarbeiterId: "m1", typId: "t-sas",
+  ausgestelltAm: "2026-01-01", ablaufAm: "2027-12-31", deletedAt: null, pruefung: GEPRUEFT };
+const DOK_BE_TOT = { id: "d-be", mitarbeiterId: "m1", typId: "t-be",
+  ausgestelltAm: "2025-01-01", ablaufAm: "2026-08-31", deletedAt: null, pruefung: GEPRUEFT };
+const KONTEXT = planungsKontext({ stammdaten: { mitarbeiter: [MA] },
+  maDokumente: [DOK_SAS, DOK_BE_TOT], dokumentTypen: [TYP_SAS, TYP_BE] });
+const DATUM = new Date("2026-09-17T00:00:00");   // fixe : le banc ne lit pas l'horloge
+
+describe("⑤ la porte juge les papiers des DEUX fonctions", () => {
+  it("comme SAS seul : la porte laisse passer (le Schein SAS tient)", () => {
+    const u = darfEingeplantWerden(MA, { datum: DATUM, funktion: "300 SAS", name: NAME }, KONTEXT);
+    expect(u.erlaubt).toBe(true);
+    expect(u.gruende).toEqual([]);
+  });
+  it("comme SAS + Bahnerder : le Schein BE expiré ferme la porte, et le motif nomme BE", () => {
+    const u = darfEingeplantWerden(MA, { datum: DATUM, funktion: "300 SAS", name: NAME, zweitfunktion: "250 BE" }, KONTEXT);
+    expect(u.erlaubt).toBe(false);
+    expect(u.gruende.map((g) => g.code)).toEqual([SPERRE.DOKUMENT]);
+    expect(u.gruende[0].text).toBe("Prüfungsschein 250 BE Bahnerder");
+    expect(sperrText(u.gruende)).toContain("nicht planbar als BE");
+  });
+  it("la même fonction écrite deux fois ne compte qu'une fois", () => {
+    const u = darfEingeplantWerden(MA, { datum: DATUM, funktion: "300 SAS", name: NAME, zweitfunktion: "300 SAS" }, KONTEXT);
+    expect(u.erlaubt).toBe(true);
+  });
+  it("sans première fonction, la porte juge toutes les fonctions de l'homme — comme avant", () => {
+    const k2 = planungsKontext({ stammdaten: { mitarbeiter: [MA] },
+      maDokumente: [DOK_SAS, DOK_BE_TOT], dokumentTypen: [TYP_SAS, TYP_BE],
+      maFunktionen: { m1: ["300 SAS", "250 BE"] } });
+    expect(darfEingeplantWerden(MA, { datum: DATUM, funktion: "", name: NAME }, k2).erlaubt).toBe(false);
+  });
+});
+
+describe("⑥ la décision de cellule", () => {
+  const SD = { mitarbeiter: [MA] };
+  const besetzt = () => ({ ...leereZelle(), funktion: "300 SAS", gemeldet: NAME, maId: "m1" });
+
+  it("poser la seconde fonction sur une cellule occupée passe la porte AVEC la paire", () => {
+    const tuer = vi.fn(() => ({ erlaubt: true, gruende: [] }));
+    const e = zellenEntscheidung({ zelle: besetzt(), feld: "zweitfunktion", wert: "250 BE", stammdaten: SD, tuer });
+    expect(e.erlaubt).toBe(true);
+    expect(e.patch).toEqual({ zweitfunktion: "250 BE" });
+    expect(tuer).toHaveBeenCalledTimes(1);
+    expect(tuer.mock.calls[0][0]).toMatchObject({ id: "m1" });
+    expect(tuer.mock.calls[0].slice(1)).toEqual(["300 SAS", NAME, "250 BE"]);
+  });
+  it("le refus de la porte arrête l'écriture et nomme la personne", () => {
+    const tuer = () => ({ erlaubt: false, gruende: [{ code: SPERRE.DOKUMENT, text: "Prüfungsschein 250 BE Bahnerder", funktionen: ["250"] }] });
+    const e = zellenEntscheidung({ zelle: besetzt(), feld: "zweitfunktion", wert: "250 BE", stammdaten: SD, tuer });
+    expect(e.erlaubt).toBe(false);
+    expect(e.grund).toBe("tuer");
+    expect(e.patch).toBeNull();
+    expect(e.name).toBe(NAME);
+  });
+  it("la seconde n'est jamais la même que la première", () => {
+    const e = zellenEntscheidung({ zelle: besetzt(), feld: "zweitfunktion", wert: "300 SAS", stammdaten: SD, tuer: () => ({ erlaubt: true }) });
+    expect(e.erlaubt).toBe(true);
+    expect(e.patch).toEqual({ zweitfunktion: "" });
+  });
+  it("vider la première vide la seconde", () => {
+    const zelle = { ...besetzt(), zweitfunktion: "250 BE" };
+    const tuer = vi.fn(() => ({ erlaubt: true }));
+    const e = zellenEntscheidung({ zelle, feld: "funktion", wert: "", stammdaten: SD, tuer });
+    expect(e.erlaubt).toBe(true);
+    expect(e.patch).toEqual({ funktion: "", zweitfunktion: "" });
+    expect(tuer).not.toHaveBeenCalled();
+  });
+  it("changer la première d'une cellule occupée passe la porte avec la seconde qui reste", () => {
+    const zelle = { ...besetzt(), zweitfunktion: "250 BE" };
+    const tuer = vi.fn(() => ({ erlaubt: false, gruende: [{ code: SPERRE.DOKUMENT, text: "Prüfungsschein 375 HIB" }] }));
+    const e = zellenEntscheidung({ zelle, feld: "funktion", wert: "375 HIB", stammdaten: SD, tuer });
+    expect(tuer.mock.calls[0].slice(1)).toEqual(["375 HIB", NAME, "250 BE"]);
+    expect(e.erlaubt).toBe(false);
+    expect(e.grund).toBe("tuer");
+  });
+  it("une cellule SANS personne ne consulte pas la porte — le poste ouvert reste libre", () => {
+    const tuer = vi.fn(() => ({ erlaubt: false }));
+    const e = zellenEntscheidung({ zelle: leereZelle(), feld: "funktion", wert: "100 SI", stammdaten: SD, tuer });
+    expect(e.erlaubt).toBe(true);
+    expect(e.patch).toEqual({ funktion: "100 SI" });
+    expect(tuer).not.toHaveBeenCalled();
+  });
+  it("poser un NOM sur une cellule à deux fonctions emmène la seconde à la porte", () => {
+    const tuer = vi.fn(() => ({ erlaubt: true }));
+    const zelle = { ...leereZelle(), funktion: "300 SAS", zweitfunktion: "250 BE" };
+    const e = zellenEntscheidung({ zelle, feld: "gemeldet", wert: NAME, stammdaten: SD, tuer,
+      funktion: zelle.funktion, zweitfunktion: zelle.zweitfunktion });
+    expect(e.erlaubt).toBe(true);
+    expect(tuer.mock.calls[0].slice(1)).toEqual(["300 SAS", NAME, "250 BE"]);
+  });
+  it("en lecture seule, rien ne passe par la porte", () => {
+    const tuer = vi.fn(() => ({ erlaubt: false }));
+    const e = zellenEntscheidung({ zelle: besetzt(), feld: "zweitfunktion", wert: "250 BE", stammdaten: SD, tuer, nurLesen: true });
+    expect(tuer).not.toHaveBeenCalled();
+    expect(e.patch).toEqual({ zweitfunktion: "250 BE" });
+  });
+});
+
+describe("⑦ « Team vom Vortag » recopie la paire", () => {
+  it("la seconde fonction suit la première, et la porte reçoit les deux", () => {
+    const b = woche().blocks[0];
+    b.days[1] = { ...b.days[1], uhrzeit: "06:00-14:00", kunde: "DB Netz" };
+    const darfName = vi.fn(() => ({ erlaubt: true, gruende: [] }));
+    const r = teamVomVortagAnwenden(b, 0, 1, { darfName });
+    const zu = b.pers[0].perDay[1];
+    expect(zu.funktion).toBe("300 SAS");
+    expect(zu.zweitfunktion).toBe("250 BE");
+    expect(zu.gemeldet).toBe(NAME);
+    expect(r.namen).toContain(NAME);
+    expect(darfName).toHaveBeenCalledWith(NAME, "300 SAS", "250 BE");
+    expect(b.pers[1].perDay[1].zweitfunktion, "la ligne à une fonction n'en reçoit pas").toBeFalsy();
+  });
+});
+
+describe("⑧ le classeur Baukasten", () => {
+  it("lit « 300 SAS / 250 BE » dans la cellule fonction ; une écriture simple reste simple", () => {
+    const ws = XLSX.utils.aoa_to_sheet([
+      [], [], [], [],
+      ["T", "Baustelle Test"],
+      ["D", "", "", "", "", "06:00-14:00", "DB Netz", "A1"],
+      ["P", "300 SAS / 250 BE", "", "", "", NAME, "", "", ""],
+      ["P", "100 SI", "", "", "", "Eine Funktion", "", "", ""],
+      ["■"],
+    ]);
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, ws, WOCHE);
+    const { weeks } = parseWorkbook(wb);
+    const zwei = weeks[0].blocks[0].pers[0].perDay[0];
+    const eine = weeks[0].blocks[0].pers[1].perDay[0];
+    expect(zwei).toMatchObject({ funktion: "300 SAS", zweitfunktion: "250 BE", gemeldet: NAME });
+    expect(eine).toMatchObject({ funktion: "100 SI", zweitfunktion: "" });
+  });
+});
+
+describe("⑨ le Nachweis", () => {
+  const SD = normSd({ mitarbeiter: [{ id: "m1", name: NAME, vertrag: "vollzeit_168" }], loehne: { m1: { std: 16 } } });
+  const schicht = (over = {}) => ({
+    name: NAME, monday: MONTAG, tag: 0, funktion: "300 SAS", von: "07:00", bis: "15:00", net: 450,
+    baustelle: "Baustelle Test", wirk: statusWirkung(""), uhrzeit: "07:00-15:00",
+    date: new Date("2026-09-07T00:00:00.000Z"), ...over,
+  });
+  const nw = nachweisMonat({ monat: "2026-09", name: NAME, sd: SD, einsaetze: [
+    schicht({ zweitfunktion: "250 BE" }),
+    schicht({ tag: 1, funktion: "100 SI", date: new Date("2026-09-08T00:00:00.000Z") }),
+  ] });
+  const zeilen = nw.zeilen.filter((z) => z.art === "einsatz");
+
+  it("« als » écrit les deux fonctions : « 300 SAS / 250 BE »", () => {
+    expect(zeilen[0].als).toBe("300 SAS / 250 BE");
+    expect(zeilen[0].code).toBe("300");
+    expect(zeilen[0].zweitCode).toBe("250");
+    expect(zeilen[1].als).toBe("100 SI");
+    expect(zeilen[1].zweitCode).toBeNull();
+  });
+  it("les heures se comptent sous la PREMIÈRE seulement — « pour le Lohn, la première »", () => {
+    expect(nw.zaehler.funktionen["300"]).toBe(7.5);
+    expect(nw.zaehler.funktionen["250"]).toBe(0);
+    expect(nw.zaehler.funktionen["100"]).toBe(7.5);
+  });
+});
+
+describe("⑩ Sakra et PSA regardent les deux fonctions", () => {
+  it("un Bahnerder qui est aussi Sakra EST le Sakra du chantier", () => {
+    expect(isSakraEinsatz({ funktion: "250 BE", zweitfunktion: "150 SA" })).toBe(true);
+    expect(isSakraEinsatz({ funktion: "250 BE" })).toBe(false);
+    expect(isSakraEinsatz(null)).toBe(false);
+    const w = woche({ erste: "250 BE", zweit: "150 SA" });
+    const sak = sakraOf(w, 0, 0, { mitarbeiter: [{ ...MA, tel: "" }] }, null);
+    expect(sak && sak.name).toBe(NAME);
+  });
+  it("l'équipement est l'union des deux listes, la première d'abord, sans doublon", () => {
+    const a = psaFor(null, "100 SI"), b = psaFor(null, "250 BE");
+    const u = psaFuer(null, "100 SI", "250 BE");
+    expect(u.slice(0, a.length)).toEqual(a);
+    for (const x of b) expect(u).toContain(x);
+    expect(new Set(u).size).toBe(u.length);
+    expect(psaFuer(null, "100 SI", "")).toEqual(psaFor(null, "100 SI"));
+    expect(safeFuer(null, "100 SI", "")).toEqual(safeFor(null, "100 SI"));
+  });
+});
+
+describe("⑪ l'écran", () => {
+  const APP = lire("src/legacy/App.jsx");
+  const STYLES = lire("src/styles.js");
+  it("le Kasten porte le second menu, replié tant qu'il est vide, et l'écrit par setP", () => {
+    expect(APP).toContain('setP(bi,pi,d,"zweitfunktion",e.target.value)');
+    expect(APP).toContain('<details className="zf-details"><summary>{tt("＋ Zweitfunktion")}</summary>');
+    expect(APP).toContain('tt("— keine Zweitfunktion —")');
+    expect(APP).toContain('funktion:zelle.funktion,zweitfunktion:zelle.zweitfunktion,nurLesen');
+  });
+  it("les trois textes existent dans les cinq langues", () => {
+    const keys = ["— keine Zweitfunktion —", "＋ Zweitfunktion",
+      "Zweitfunktion: dieselbe Person hält am selben Tag eine zweite Funktion. Für den Lohn zählt nur die erste; die Dokumente werden für beide geprüft."];
+    for (const lang of ["fr", "en", "tr", "pl", "ro"])
+      for (const k of keys) expect(auto[lang][k], `${lang} · ${k}`).toBeTruthy();
+  });
+  it("le second menu a son style, et sa cible repliée tient les 44 px du pouce", () => {
+    expect(STYLES).toContain(".k2-in.cell.zf{");
+    // `${C.muted}` porte une accolade : on lit la règle telle qu'elle est écrite.
+    expect(STYLES).toContain('.zf-details summary{cursor:pointer;font-size:var(--fs-sm);color:${C.muted};list-style:none;padding:0 4px;min-height:44px');
+  });
+});

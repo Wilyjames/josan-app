@@ -48,11 +48,15 @@ export function teamVomVortagAnwenden(block, p, d, { darfName = null } = {}) {
     // nom = abgerechnet ∥ gemeldet (même sémantique que weekEinsaetze)
     const nameVon = clean(von.abgerechnet) || clean(von.gemeldet);
     if (!nameVon && !clean(von.funktion)) return;
-    if (!clean(zu.funktion)) zu.funktion = von.funktion;
+    if (!clean(zu.funktion)) {
+      zu.funktion = von.funktion;
+      // 17.09.2026 : la Zweitfunktion suit la fonction qu'elle accompagne.
+      if (clean(von.zweitfunktion)) zu.zweitfunktion = von.zweitfunktion;
+    }
     // Ligne déjà pourvue : ce n'est PAS un refus de la porte — on ne la
     // consulte même pas, et personne n'est « écarté ». Comme avant.
     if (clean(zu.gemeldet) || clean(zu.abgerechnet) || !nameVon) return;
-    const urteil = darfName ? darfName(nameVon, clean(von.funktion)) : true;
+    const urteil = darfName ? darfName(nameVon, clean(von.funktion), clean(von.zweitfunktion)) : true;
     const objekt = urteil && typeof urteil === "object";
     if (objekt ? urteil.erlaubt === false : urteil === false) {
       abgelehnt.push({ name: nameVon, gruende: (objekt && urteil.gruende) || [] });

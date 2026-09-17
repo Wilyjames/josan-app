@@ -253,6 +253,24 @@ export function normFunktion(fn) {
   return code ? funktionsLabel(code) : "";
 }
 
+/** L'affichage d'une cellule à une OU deux fonctions : « 300 SAS / 250 BE ».
+ *  Décision de Wilfrid du 17.09.2026 : une personne peut tenir deux fonctions
+ *  le même jour (la Dispo écrivait « SAS/BAE »). L'écran et le Nachweis
+ *  montrent les deux ; la paie ne compte que la PREMIÈRE. Sans seconde
+ *  fonction, l'écriture reste exactement celle d'avant. */
+export const funktionAnzeige = (funktion, zweitfunktion = "") => {
+  const a = String(funktion || "").trim(), b = String(zweitfunktion || "").trim();
+  return a && b ? `${a} / ${b}` : (a || b);
+};
+
+/** Découpe « 300 SAS / 250 BE » (classeur Baukasten, Dispo) en ses deux
+ *  fonctions. Une écriture simple rend une seconde fonction vide ; une
+ *  troisième est ignorée, la maison n'en connaît que deux. */
+export const funktionenTeilen = (text) => {
+  const teile = String(text || "").split("/").map((x) => x.trim()).filter(Boolean);
+  return { funktion: teile[0] || "", zweitfunktion: teile[1] || "" };
+};
+
 /** La fonction est-elle celle du Sakra ? Le Sakra porte la responsabilité de
  *  la sécurité du chantier : plusieurs écrans en dépendent, donc la question
  *  se pose ici une seule fois. */
