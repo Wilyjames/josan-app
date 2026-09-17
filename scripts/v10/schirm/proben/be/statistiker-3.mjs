@@ -1770,7 +1770,12 @@ export const GESTE = {
     const auf = await zumSchirm(page, o, SCHIRM.projekte);
     if (!auf.ok) return { statut: "BLOCKED", grund: auf.grund };
 
-    const liste = await page.evaluate(() => {
+    // LA SECTION ARRIVE APRES L ECRAN. ProjekteBereich est un morceau charge
+    // a la demande (App.jsx:309, `faul`) : lue une seule fois juste apres la
+    // navigation, la section n existait pas encore et le second tour rendait
+    // « ne rend pas sa section 📁 ». On l attend jusqu a 40 s, comme le
+    // Schwarzes Brett dans unterkunft-2.
+    const lireListe = () => page.evaluate(() => {
       const nu = (s) => String(s || "").replace(/\s+/g, " ").trim();
       const s = [...document.querySelectorAll("section.sec")]
         .find((x) => nu((x.querySelector(".sec-n") || {}).innerText).replace(/️/g, "") === "📁");
@@ -1786,9 +1791,19 @@ export const GESTE = {
         text: nu(s.innerText).slice(0, 400),
       };
     });
+    let liste = null;
+    const t0 = Date.now();
+    for (const fin = t0 + 40000; !liste && Date.now() < fin;) {
+      liste = await lireListe();
+      if (!liste) await new Promise((r) => setTimeout(r, 700));
+    }
     if (!liste) {
-      return { statut: "BLOCKED", lu: { sigel: await sigelListe(page) },
-        grund: "l ecran Projekte & Nachträge ne rend pas sa section 📁 PROJEKTE & NACHTRÄGE" };
+      const skelett = await page.evaluate(() => ({
+        skel: !!document.querySelector(".skel-lade"),
+        fehler: String((document.querySelector(".err, .fehler, [role=alert]") || {}).innerText || "").slice(0, 160),
+      }));
+      return { statut: "BLOCKED", lu: { sigel: await sigelListe(page), skelett, gewartet_s: Math.round((Date.now() - t0) / 1000) },
+        grund: `l ecran Projekte & Nachträge ne rend pas sa section 📁 PROJEKTE & NACHTRÄGE apres 40 s (morceau charge a la demande : ${skelett.skel ? "squelette encore affiche" : skelett.fehler ? `bandeau « ${skelett.fehler} »` : "ni squelette ni bandeau"})` };
     }
     if (liste.neuKnopf || liste.neuFormular) {
       return { statut: "FAIL", lu: { liste },
