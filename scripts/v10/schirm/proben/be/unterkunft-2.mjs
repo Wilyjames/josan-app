@@ -73,6 +73,15 @@
 //  qui l interdit ferait rougir dix gestes pour une raison etrangere a l app.
 //  Le resolveur de formulaire et le poseur de valeur sont donc RECOPIES dans
 //  les rares `page.evaluate` qui en ont besoin.
+//
+//  TROISIEME TOUR (17.09) — LA PORTE MET UNE A TROIS MINUTES A RENDRE LA
+//  MAIN sous le balayage, et l ecran ne bouge qu apres sa ligne de Verlauf.
+//  Cinq rouges du second tour venaient de la (25 ou 30 s d attente, puis un
+//  rechargement qui coupait la file), et la lecture d un <details> FERME en
+//  aggravait deux (cellules lues vides). Voir « LA REPONSE DE LA PORTE » plus
+//  bas : chaque geste d ecriture attend le toast par son element, relit sans
+//  recharger, attend la file a zero (120 s, deux releves), recharge UNE fois,
+//  et relit. Un fait qui manque apres ces trois pas est un FAIL nomme.
 // ============================================================
 import { warten, schreibungenAbwarten, uhrSetzen, berlin, hatBetrag, zahl } from "../_vt2609-kampagne.mjs";
 import { naviZu } from "../_a9-navi.mjs";
@@ -157,6 +166,140 @@ const fehlerText = (toasts) => {
 };
 
 // ============================================================
+//  LA REPONSE DE LA PORTE — ATTENDUE PAR ELEMENT, ET LONGTEMPS.
+//
+//  Sous le balayage, huit profils ecrivent en meme temps. Chaque commande de
+//  ce module est UN maillon de la file de sa cle — la methode ENTIERE tient
+//  dans le maillon (`seriellesRepository`, storage.js:1253-1265) — et elle
+//  enchaine : l ecriture du fait, puis une ligne de Verlauf sur
+//  `state:eventlog` que toutes les voies se disputent (dix reprises par
+//  collision, storage.js:1219-1231), puis `invalidiere()` — c est LA que
+//  l ecran se met a jour —, puis des cloches sur `state:notifv2`, et le
+//  toast ne parle qu a la fin (UnterkunftZuordnungen.jsx:91-92,
+//  UnterkunftVertraege.jsx:63-64, repository.js:1050-1060 et 1239-1250).
+//  Une commande met une a trois minutes a rendre la main, et la commande
+//  SUIVANTE sur la meme cle attend derriere elle. Le second tour attendait
+//  25 ou 30 s, accusait l ecran de silence, et son rechargement, lance
+//  pendant ce temps, TUAIT la file : le fait n etait jamais ecrit, et l ecran
+//  etait accuse a tort (lecon etablie le meme jour par einsatzleiter-3 et
+//  mitarbeiter-4).
+//
+//  LES TROIS PAS, dans cet ordre, apres chaque geste d ecriture :
+//   (1) attendre la REPONSE de la porte : un toast, lu par son ELEMENT
+//       (`[data-testid=toast]` et `data-typ`, App.jsx:1920) — « ok » est
+//       l accuse de reception, « err » ou « warn » un refus, cite mot pour
+//       mot ; un silence qui survit aux ecritures retombees est un defaut
+//       nomme (« un refus exige son motif », 09.08) ;
+//   (2) relire le fait SANS recharger ;
+//   (3) attendre la file a zero (`schreibungenAbwarten(page, 120)`, en deux
+//       releves), puis UN rechargement, et seulement alors relire.
+//  Un fait qui manque apres ces trois pas est un FAIL nomme, avec le compte
+//  des ecritures en vol et les toasts dans `lu`.
+//
+//  UN TOAST « ok » VIT 2,6 s (TOAST_MS, App.jsx:2292) : lu par sondage il
+//  peut tomber entre deux releves. On le RETIENT a la naissance de son
+//  element (MutationObserver), par IDENTITE de noeud — deux toasts pareils a
+//  deux instants comptent pour deux (lecon mitarbeiter-4). Un rechargement
+//  efface la guette : chaque geste la rearme AVANT de cliquer, et lit sa
+//  marque (le nombre de toasts deja retenus) pour ne lire que les siens.
+// ============================================================
+async function toastWache(page) {
+  try {
+    return await page.evaluate(() => {
+      if (window.__ukToastWache) return (window.__ukToasts || []).length;
+      window.__ukToasts = [];
+      window.__ukToastGesehen = new WeakSet();
+      const sammeln = () => {
+        for (const t of document.querySelectorAll("[data-testid=toast]")) {
+          if (window.__ukToastGesehen.has(t)) continue;
+          const o = { typ: t.getAttribute("data-typ") || "",
+            text: String(t.innerText || "").replace(/\s+/g, " ").trim().slice(0, 240), zeit: Date.now() };
+          if (!o.text) continue;
+          window.__ukToastGesehen.add(t);
+          window.__ukToasts.push(o);
+        }
+      };
+      window.__ukToastWache = new MutationObserver(sammeln);
+      window.__ukToastWache.observe(document.body, { childList: true, subtree: true, characterData: true });
+      sammeln();
+      return window.__ukToasts.length;
+    });
+  } catch { return 0; }
+}
+
+/** Un refus de porte : le composant passe `e.message` avec le type « err »
+ *  (et « warn » pour un champ vide) — le TYPE est le seul fait que tt() ne
+ *  traduit pas. */
+const istRefus = (t) => !!t && (t.typ === "err" || t.typ === "warn");
+
+/** La reponse de la porte : le premier toast ne apres la marque. On attend
+ *  jusqu a `sekunden` ; si rien ne vient, on regarde si la page ECRIT encore
+ *  et on attend tant qu elle ecrit (120 s au plus), puis `nachlauf` s de plus
+ *  pour le toast qui suit la derniere ecriture. Rend { antwort, toasts, refus,
+ *  stumm, nach_s, schreibungen, wache_fehlt }. `wache_fehlt` dit qu aucune
+ *  guette n etait armee : un silence lu ainsi est un defaut d INSTRUMENT, et
+ *  le `grund` le nomme pour qu on ne l impute pas a l app. */
+async function antwortAbwarten(page, marke, { sekunden = 120, nachlauf = 20 } = {}) {
+  const t0 = Date.now();
+  let wacheFehlt = false;
+  const lesen = async () => {
+    try {
+      const r = await page.evaluate((m) => (window.__ukToasts ? window.__ukToasts.slice(m) : null), marke);
+      if (r === null) { wacheFehlt = true; return []; }
+      return r;
+    } catch { return null; }
+  };
+  const bisToast = async (s) => {
+    const fin = Date.now() + s * 1000;
+    for (;;) {
+      const l = await lesen();
+      if (l && l.length) return l;
+      if (Date.now() > fin) return l || [];
+      await warten(400);
+    }
+  };
+  let toasts = await bisToast(sekunden);
+  let schreibungen = null;
+  if (!toasts.length) {
+    schreibungen = await schreibungenAbwarten(page, 120);
+    toasts = await bisToast(nachlauf);
+  }
+  const antwort = toasts[0] || null;
+  return { antwort, toasts, refus: istRefus(antwort) ? antwort.text : null, stumm: !antwort,
+    nach_s: Math.round((Date.now() - t0) / 1000), schreibungen, wache_fehlt: wacheFehlt };
+}
+
+/** Le mot d un silence : ce que la recette a attendu, et ce qui volait encore. */
+const stummGrund = (geste, a) => `apres « ${geste} », la porte n a rien dit en ${a.nach_s} s : ni accuse (toast data-typ ok) ni refus (err/warn)`
+  + (a.wache_fehlt ? " · la guette des toasts n etait pas armee dans la page (defaut d instrument, pas de l app)" : "")
+  + (a.schreibungen ? ` · ecritures en vol a la fin de l attente : ${a.schreibungen.ok ? "aucune (retombees a zero)" : `${a.schreibungen.inFlight} apres ${a.schreibungen.sekunden} s`}` : "")
+  + ` · toasts lus : ${JSON.stringify(a.toasts).slice(0, 200) || "aucun"}`;
+
+/** Le mot d une reponse, pour un `grund` : l accuse cite, ou le silence. */
+const antwortWort = (a) => (!a || a.stumm) ? "la porte n a rien dit" : `la porte a dit « ${a.antwort.text} » (${a.antwort.typ}, apres ${a.nach_s} s)`;
+
+/** LE COMPTEUR RETOMBE A ZERO ENTRE DEUX ECRITURES D UNE MEME COMMANDE :
+ *  entre deux reprises de collision la file dort 25 a 250 ms sans rien en vol
+ *  (storage.js:1219-1231), et entre le `sGet` et le `sSet` d un maillon rien
+ *  n est compte non plus (`__josanInFlight` ne compte que les `storage.set`
+ *  DEJA partis, gemeinsam.mjs:899-907). Un creux passager ne se lit donc
+ *  pas comme « rien en vol » : on exige DEUX releves a zero separes de
+ *  700 ms (lecon mitarbeiter-4), apres un temps mort qui laisse la commande
+ *  partir. Rend { erster, zweiter, ok, inFlight }. */
+async function schreibungenRuhen(page, sekunden = 120) {
+  await warten(1200);
+  const a = await schreibungenAbwarten(page, sekunden);
+  await warten(700);
+  const b = await schreibungenAbwarten(page, sekunden);
+  return { erster: a, zweiter: b, ok: !!(a && a.ok && b && b.ok), inFlight: b ? b.inFlight : null };
+}
+
+/** Le mot des ecritures avant un rechargement, pour un `grund`. */
+const schreibungenWort = (r) => !r ? "non mesurees"
+  : r.ok ? `aucune (retombees a zero en ${r.erster.sekunden} s puis ${r.zweiter.sekunden} s)`
+    : `${r.inFlight} encore en vol apres ${r.zweiter ? r.zweiter.sekunden : "?"} s — le rechargement a pu couper la file`;
+
+// ============================================================
 //  L HORLOGE — VERIFIEE, JAMAIS REMONTEE.
 //
 //  `heute()` decide le terme qu ecrit ⏹ (`beenden(z.id, heute(), …)`), et
@@ -211,7 +354,7 @@ async function zurAnsicht(page, o, vue, gruppe, eintrag) {
   const clic = await page.evaluate((v) => {
     const b = document.querySelector(`.side-grp-items button[data-view="${v}"]`);
     if (!b) return false;
-    b.scrollIntoView({ block: "center" }); b.click(); return true;
+    b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return true;
   }, vue);
   if (!clic) return { ok: false, grund: `aucune entree de menu ne porte data-view="${vue}"` };
   const r = await bis(page, (v) => {
@@ -243,7 +386,7 @@ async function reiter(page, o, bild, abschnitt) {
     const el = els.find((x) => n(x.innerText).startsWith(b));
     if (!el) return { ok: false, vorhanden: els.map((x) => n(x.innerText)) };
     if (el.classList.contains("on")) return { ok: true, schon: true };
-    el.scrollIntoView({ block: "center" }); el.click();
+    el.scrollIntoView({ block: "center", behavior: "instant" }); el.click();
     return { ok: true, schon: false };
   }, bild);
   if (!clic.ok) return { ok: false, grund: `aucun onglet « ${bild} » dans .uk-bereich .seg2.wide (rendus : ${JSON.stringify(clic.vorhanden || [])})` };
@@ -270,14 +413,18 @@ const zuVertraege = async (page, o) => {
 };
 
 /** Le rechargement : il prouve que l ecriture a QUITTE le navigateur.
- *  On attend d abord que la file soit vide (§7.16 : un rechargement pendant
- *  une ecriture la coupe), puis on revient a l onglet vise. */
+ *  On attend d abord que la file soit vide — en deux releves, 120 s au plus
+ *  (§7.16 : un rechargement pendant une ecriture la coupe ; 90 s ne
+ *  suffisaient pas sous le balayage) —, puis on revient a l onglet vise.
+ *  `schreibungen` dit ce qui volait encore : un fait qui manque ensuite se
+ *  nomme avec ce chiffre, jamais sans. */
 async function neuLaden(page, o, wohin) {
-  const vol = await schreibungenAbwarten(page, 90);
-  await page.reload({ waitUntil: "networkidle2" });
+  const ruhe = await schreibungenRuhen(page, 120);
+  try { await page.reload({ waitUntil: "networkidle2" }); }
+  catch (e) { return { ok: false, schreibungen: ruhe, grund: `le rechargement a echoue : ${String((e && e.message) || e).slice(0, 120)}` }; }
   await warten(1500);
   const nav = wohin === "🏗" ? await zuBaustellen(page, o) : await zuVertraege(page, o);
-  return { ...nav, schreibungen: vol };
+  return { ...nav, schreibungen: ruhe };
 }
 
 // ============================================================
@@ -307,7 +454,7 @@ async function knopfKlicken(page, { sel = null, wurzel = null, bild = null, nth 
       vorhanden: alle.map((b) => n(b.innerText).slice(0, 40)).slice(0, 16) };
     if (el.disabled || el.getAttribute("aria-disabled") === "true")
       return { ok: false, grund: `le bouton « ${n(el.innerText).slice(0, 40)} » est desactive (title : « ${n(el.title)}  »)` };
-    el.scrollIntoView({ block: "center" });
+    el.scrollIntoView({ block: "center", behavior: "instant" });
     const r = el.getBoundingClientRect();
     if (!(r.width > 0 && r.height > 0)) return { ok: false, grund: "le bouton n a aucune surface a l ecran" };
     const cx = Math.round(r.left + r.width / 2), cy = Math.round(r.top + r.height / 2);
@@ -435,13 +582,25 @@ const zuordnungenLesen = (page) => page.evaluate(() => {
         hatBeenden: !!(tds[5] && tds[5].querySelector("button")) });
     }
   }
+  // ============================================================
+  //  UN <details> FERME NE REND PAS SON CONTENU. Chrome saute la mise en
+  //  page de ce qui est sous le resume, et `innerText` — qui lit la MISE EN
+  //  PAGE — rend « » pour chaque cellule. Le second tour lisait ainsi deux
+  //  lignes closes bien reelles comme `{baustelle:"", bis:""}`, n y trouvait
+  //  jamais la sienne et accusait l ecran ; puis, ne reconnaissant pas sa
+  //  Zuordnung d essai close, en fabriquait une deuxieme (« BE-Probe
+  //  Zuordnung 2 »). Les colonnes, elles, sont bien Unterkunft · Baustelle ·
+  //  von · beendet zum · geplant · gestes (UnterkunftZuordnungen.jsx:244-264).
+  //  On lit ces cellules par `textContent`, qui ne depend pas du rendu ; le
+  //  ↺ et son `data-testid` se trouvent de la meme facon, ouvert ou ferme.
+  // ============================================================
   const det = w.querySelector("details.uk-beendete");
   const beendete = det ? [...det.querySelectorAll("table tbody tr")].map((tr) => {
     const tds = [...tr.querySelectorAll("td")];
     const b = tr.querySelector('button[data-testid^="zuordnung-wieder-"]');
-    return { haus: n(tds[0] && tds[0].innerText), baustelle: n(tds[1] && tds[1].innerText),
-      von: n(tds[2] && tds[2].innerText), beendetZum: n(tds[3] && tds[3].innerText),
-      geplant: n(tds[4] && tds[4].innerText),
+    return { haus: n(tds[0] && tds[0].textContent), baustelle: n(tds[1] && tds[1].textContent),
+      von: n(tds[2] && tds[2].textContent), beendetZum: n(tds[3] && tds[3].textContent),
+      geplant: n(tds[4] && tds[4].textContent),
       id: b ? String(b.getAttribute("data-testid")).replace("zuordnung-wieder-", "") : null,
       hatZurueck: !!b };
   }) : [];
@@ -535,7 +694,7 @@ async function feldSetzen(page, rolle, feldSel, nth, wert) {
     const els = [...form.querySelectorAll(feldSel)].filter((e) => e.getClientRects().length > 0);
     const el = els[nth];
     if (!el) return { ok: false, grund: `aucun champ « ${feldSel} » n°${nth} dans le formulaire « ${rolle} » (${els.length} rendu(s))` };
-    el.scrollIntoView({ block: "center" });
+    el.scrollIntoView({ block: "center", behavior: "instant" });
     const proto = el.tagName === "SELECT" ? HTMLSelectElement.prototype
       : el.tagName === "TEXTAREA" ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
     el.focus();
@@ -566,7 +725,7 @@ async function formularSenden(page, rolle) {
     const b = form.querySelector("button.btn-prim");
     if (!b) return { ok: false, grund: `le formulaire « ${rolle} » n a pas de bouton principal (button.btn-prim)` };
     if (b.disabled) return { ok: false, grund: `le bouton du formulaire « ${rolle} » est desactive` };
-    b.scrollIntoView({ block: "center" });
+    b.scrollIntoView({ block: "center", behavior: "instant" });
     const r = b.getBoundingClientRect();
     if (!(r.width > 0 && r.height > 0)) return { ok: false, grund: "le bouton du formulaire n a aucune surface a l ecran" };
     const oben = document.elementFromPoint(Math.round(r.left + r.width / 2), Math.round(r.top + r.height / 2));
@@ -575,9 +734,54 @@ async function formularSenden(page, rolle) {
   }, rolle);
 }
 
-/** UNE ZUORDNUNG D ESSAI, VIVANTE. Elle vise une Baustelle qui n existe pas
- *  et ne prevoit personne : sa part du loyer vaut 0,00 €, donc la clore ou la
- *  rouvrir ne deplace aucun euro des sept chantiers du cahier. */
+/** Ou en est une Zuordnung, a cet instant : dans la table active de sa
+ *  maison, dans « Beendete Zuordnungen », ou nulle part. Le script vit dans
+ *  la page (aucun eval) ; les closes se lisent par `textContent`, parce que
+ *  leur <details> est le plus souvent FERME (voir `zuordnungenLesen`). */
+const lageScript = (nom) => {
+  const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+  const ersterText = (td) => {
+    if (!td) return "";
+    for (const c of td.childNodes) if (c.nodeType === 3 && n(c.nodeValue)) return n(c.nodeValue);
+    return n(td.innerText);
+  };
+  const aktiv = [];
+  for (const k of document.querySelectorAll(".uk-bereich .uk-karte")) {
+    if (!k.querySelector("table tbody tr")) continue;
+    for (const tr of k.querySelectorAll("table tbody tr")) {
+      const tds = [...tr.querySelectorAll("td")];
+      aktiv.push({ baustelle: ersterText(tds[0]), von: n(tds[1] && tds[1].innerText), bis: n(tds[2] && tds[2].innerText) });
+    }
+  }
+  const det = document.querySelector(".uk-bereich details.uk-beendete");
+  const beendete = det ? [...det.querySelectorAll("table tbody tr")].map((tr) => {
+    const tds = [...tr.querySelectorAll("td")];
+    return { baustelle: n(tds[1] && tds[1].textContent), bis: n(tds[3] && tds[3].textContent) };
+  }) : [];
+  const wieder = aktiv.find((z) => z.baustelle === nom) || null;
+  return { nochAktiv: !!wieder, wieder, beendetDa: beendete.some((b) => b.baustelle === nom),
+    beendete: beendete.slice(0, 12), aktiv: aktiv.map((z) => z.baustelle).slice(0, 30),
+    inFlight: typeof window.__josanInFlight === "number" ? window.__josanInFlight : null };
+};
+/** (2) relire SANS recharger. 45 s : l ecran ne bouge qu au `refetch` qui
+ *  suit `invalidiere()`, et la reponse de la porte a deja ete attendue. */
+const beendetAbwarten = (page, name, sekunden = 45) => bis(page, lageScript, name, (x) => !x.nochAktiv && x.beendetDa, sekunden);
+const aktivAbwarten = (page, name, sekunden = 45) => bis(page, lageScript, name, (x) => x.nochAktiv && !x.beendetDa, sekunden);
+
+/** UNE ZUORDNUNG D ESSAI, dans l etat voulu (« aktiv » ou « beendet »). Elle
+ *  vise une Baustelle qui n existe pas et ne prevoit personne : sa part du
+ *  loyer vaut 0,00 €, donc la clore ou la rouvrir ne deplace aucun euro des
+ *  sept chantiers du cahier.
+ *
+ *  REUTILISER AVANT DE FABRIQUER. Le second tour ne reconnaissait pas sa
+ *  propre ligne close (cellules lues vides, <details> ferme) et fabriquait
+ *  « BE-Probe Zuordnung 2 » a chaque passage — derriere une commande encore
+ *  en file, donc invisible 25 s plus tard. Une ligne d essai deja la, active
+ *  ou close, est REPRISE : close alors qu il la faut active, on la rouvre par
+ *  le geste de la maison, motif compris ; active alors qu il la faut close,
+ *  on la clot. On ne fabrique une ligne neuve, sous un nom libre, que s il
+ *  n en existe aucune — ou si le retour est refuse par la porte, qui a ses
+ *  raisons (mois clos, somme des parts) et qu on ne force jamais. */
 async function zuordnungProbeSicherstellen(page, o, { verlangt = "aktiv" } = {}) {
   const nav = await zuBaustellen(page, o);
   if (!nav.ok) return { ok: false, grund: nav.grund };
@@ -591,6 +795,35 @@ async function zuordnungProbeSicherstellen(page, o, { verlangt = "aktiv" } = {})
   let m = meine(lu);
   if (verlangt === "aktiv" && m.aktiv.length) return { ok: true, name: m.aktiv[0].baustelle, lu, wie: "deja la" };
   if (verlangt === "beendet" && m.beendet.length) return { ok: true, name: m.beendet[0].baustelle, id: m.beendet[0].id, lu, wie: "deja la" };
+
+  // Une ligne d essai dans l AUTRE etat : on la fait changer d etat, par le
+  // geste de l ecran, et on attend la porte comme pour le geste mesure.
+  if (verlangt === "beendet" && m.aktiv.length) {
+    const name = m.aktiv[0].baustelle;
+    const zu = await zuordnungBeenden(page, name, "BE-Probe: Vorbedingung fuer « wieder oeffnen » (Bloc BE, Lot 2)");
+    if (!zu.ok) return { ok: false, lu, toasts: zu.toasts || null, grund: `la Zuordnung d essai « ${name} » est active et ne se laisse pas clore : ${zu.grund}` };
+    const da = await beendetAbwarten(page, name);
+    if (!da.ok) return { ok: false, lu: da.lu, toasts: zu.toasts, grund: `« ${name} » : ${antwortWort(zu.antwort)}, mais la ligne n est pas passee dans « Beendete Zuordnungen » en 45 s (lu : ${JSON.stringify(da.lu)})` };
+    lu = await zuordnungenLesen(page);
+    const b = lu.beendete.find((z) => z.baustelle === name);
+    return b ? { ok: true, name, id: b.id, lu, wie: "reprise active, puis close" }
+      : { ok: false, lu, grund: `« ${name} » a quitte la table active mais ne se relit pas dans « Beendete Zuordnungen »` };
+  }
+  let rueckwegGrund = null;
+  if (verlangt === "aktiv" && m.beendet.length) {
+    const z = m.beendet[0];
+    if (!z.hatZurueck) rueckwegGrund = "la ligne close ne porte aucun ↺ (le droit d ecrire est refuse a ce compte)";
+    else {
+      const auf = await zuordnungWiederOeffnen(page, z.id, "BE-Probe: Vorbedingung, die Zuordnung muss aktiv sein (Bloc BE, Lot 2)");
+      if (auf.ok) {
+        const da = await aktivAbwarten(page, z.baustelle);
+        if (da.ok) { lu = await zuordnungenLesen(page); return { ok: true, name: z.baustelle, lu, wie: "reprise close, puis rouverte" }; }
+        rueckwegGrund = `${antwortWort(auf.antwort)}, mais la ligne n est pas revenue dans la table active en 45 s`;
+      } else rueckwegGrund = auf.grund;
+    }
+    // Le retour n a pas eu lieu : on ne force rien, on fabrique une ligne
+    // neuve, et le compte rendu de l ancre dira pourquoi (`vorbedingung`).
+  }
 
   // Rien de reutilisable : on en fabrique une, par le formulaire de l ecran.
   if (!lu.formularDa) return { ok: false, lu, grund: "le formulaire « + Neue Zuordnung » (input[list=ukz-baustellen]) n est pas rendu" };
@@ -615,44 +848,43 @@ async function zuordnungProbeSicherstellen(page, o, { verlangt = "aktiv" } = {})
   };
   const fehlt = Object.entries(poses).find(([, v]) => !v.ok);
   if (fehlt) return { ok: false, lu, poses, grund: `le formulaire « + Neue Zuordnung » : ${fehlt[1].grund}` };
+  // (1) la guette armee AVANT le clic, la reponse de la porte attendue
+  // longtemps — « Anlegen » attend derriere toute commande en file sur la
+  // meme cle ; (2) puis la ligne dans la table.
+  const marke = await toastWache(page);
   const senden = await formularSenden(page, "zuordnung");
   if (!senden.ok) return { ok: false, lu, poses, grund: `« Anlegen » : ${senden.grund}` };
-
-  const kam = await bis(page, (nom) => {
-    const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-    const ersterText = (td) => {
-      if (!td) return "";
-      for (const c of td.childNodes) if (c.nodeType === 3 && n(c.nodeValue)) return n(c.nodeValue);
-      return n(td.innerText);
-    };
-    const lignes = [];
-    for (const k of document.querySelectorAll(".uk-bereich .uk-karte")) {
-      if (!k.querySelector("table tbody tr")) continue;
-      for (const tr of k.querySelectorAll("table tbody tr")) lignes.push(ersterText(tr.querySelector("td")));
-    }
-    return { da: lignes.includes(nom), lignes: lignes.slice(0, 30) };
-  }, name, (x) => x.da, 25);
-  const toasts = await toastsLesen(page);
+  const antwort = await antwortAbwarten(page, marke);
+  if (antwort.refus) return { ok: false, lu, poses, toasts: antwort.toasts, grund: `« Anlegen » : la porte dit « ${antwort.refus} »` };
+  const kam = await aktivAbwarten(page, name);
   if (!kam.ok) {
-    return { ok: false, lu, toasts, grund: `la Zuordnung d essai « ${name} » n apparait pas dans la table 25 s apres « Anlegen »`
-      + (fehlerText(toasts) ? ` · la porte dit : « ${fehlerText(toasts)} »` : " · aucun toast d erreur") };
+    return { ok: false, lu, toasts: antwort.toasts, apres: kam.lu,
+      grund: `la Zuordnung d essai « ${name} » n apparait pas dans la table ${antwort.nach_s + 45} s apres « Anlegen » · `
+        + (antwort.stumm ? stummGrund("Anlegen", antwort) : antwortWort(antwort)) };
   }
   retenu.zuordnung = name;
   lu = await zuordnungenLesen(page);
   m = meine(lu);
   if (verlangt === "beendet") {
     const zu = await zuordnungBeenden(page, name, "BE-Probe: Vorbedingung fuer « wieder oeffnen » (Bloc BE, Lot 2)");
-    if (!zu.ok) return { ok: false, lu, grund: `la Zuordnung d essai est nee mais ne se laisse pas clore : ${zu.grund}` };
+    if (!zu.ok) return { ok: false, lu, toasts: zu.toasts || null, grund: `la Zuordnung d essai est nee mais ne se laisse pas clore : ${zu.grund}` };
+    const da = await beendetAbwarten(page, name);
+    if (!da.ok) return { ok: false, lu: da.lu, toasts: zu.toasts, grund: `« ${name} » : ${antwortWort(zu.antwort)}, mais la ligne n est pas passee dans « Beendete Zuordnungen » en 45 s (lu : ${JSON.stringify(da.lu)})` };
     lu = await zuordnungenLesen(page);
     const b = lu.beendete.find((z) => z.baustelle === name);
     return b ? { ok: true, name, id: b.id, lu, wie: "fabriquee puis close" }
       : { ok: false, lu, grund: `la Zuordnung « ${name} » est close mais n apparait pas dans « Beendete Zuordnungen »` };
   }
-  return { ok: true, name, lu, wie: "fabriquee", haus: wahl.text };
+  return { ok: true, name, lu, wie: "fabriquee", haus: wahl.text, vorbedingung: rueckwegGrund };
 }
 
-/** Le ⏹ d une ligne de Zuordnung, boite comprise. Rend la boite lue. */
+/** Le ⏹ d une ligne de Zuordnung, boite comprise, REPONSE DE LA PORTE
+ *  attendue. Rend { ok, art, boite, klick, toasts, antwort, refus, stumm } :
+ *  `art` dit ce qui a arrete le geste (« klick », « boite », « refus ») ; un
+ *  silence de la porte n arrete pas le geste (`ok` reste vrai, `stumm` le
+ *  dit), c est l ancre qui relit le fait puis tranche. */
 async function zuordnungBeenden(page, name, grund) {
+  const marke = await toastWache(page);
   const clic = await page.evaluate((nom) => {
     const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
     const ersterText = (td) => {
@@ -666,7 +898,7 @@ async function zuordnungBeenden(page, name, grund) {
         const b = tr.querySelector("td.uk-zplan-akt button") || [...tr.querySelectorAll("button")].pop();
         if (!b) return { ok: false, grund: "la ligne ne porte aucun bouton ⏹ (td.uk-zplan-akt button)" };
         if (b.disabled) return { ok: false, grund: "le ⏹ de la ligne est desactive" };
-        b.scrollIntoView({ block: "center" });
+        b.scrollIntoView({ block: "center", behavior: "instant" });
         const r = b.getBoundingClientRect();
         if (!(r.width > 0 && r.height > 0)) return { ok: false, grund: "le ⏹ de la ligne n a aucune surface a l ecran" };
         const oben = document.elementFromPoint(Math.round(r.left + r.width / 2), Math.round(r.top + r.height / 2));
@@ -676,14 +908,45 @@ async function zuordnungBeenden(page, name, grund) {
     }
     return { ok: false, grund: `aucune ligne active ne porte la Baustelle « ${nom} »` };
   }, name);
-  if (!clic.ok) return clic;
+  if (!clic.ok) return { ...clic, art: "klick" };
   const boite = await frageBeantworten(page, grund);
-  if (!boite.ok) return { ok: false, boite: boite.gelesen || null, grund: `la boite « Zuordnung beenden? » : ${boite.grund}` };
-  await warten(600);
-  const toasts = await toastsLesen(page);
-  const err = fehlerText(toasts);
-  if (err) return { ok: false, boite: boite.gelesen, toasts, grund: `la porte refuse : « ${err} »` };
-  return { ok: true, boite: boite.gelesen, klick: clic, toasts };
+  if (!boite.ok) return { ok: false, art: "boite", boite: boite.gelesen || null, grund: `la boite « Zuordnung beenden? » : ${boite.grund}` };
+  const antwort = await antwortAbwarten(page, marke);
+  if (antwort.refus) {
+    return { ok: false, art: "refus", boite: boite.gelesen, klick: clic, toasts: antwort.toasts, refus: antwort.refus,
+      grund: `la porte refuse : « ${antwort.refus} »` };
+  }
+  return { ok: true, boite: boite.gelesen, klick: clic, toasts: antwort.toasts, antwort, stumm: antwort.stumm };
+}
+
+/** Le ↺ d une ligne close, boite comprise, reponse de la porte attendue.
+ *  Meme contrat de retour que `zuordnungBeenden` (`art` : « details »,
+ *  « klick », « boite », « refus »). La liste est un <details> : on l ouvre
+ *  par son resume, comme un doigt, parce qu un clic sur un element sans
+ *  mise en page ne touche rien (7e forme du faux vert). */
+async function zuordnungWiederOeffnen(page, id, grund) {
+  const auf = await page.evaluate(() => {
+    const d = document.querySelector(".uk-bereich details.uk-beendete");
+    if (!d) return { ok: false, grund: "aucune section « Beendete Zuordnungen » (details.uk-beendete) a l ecran" };
+    if (!d.open) { const s = d.querySelector("summary"); if (s) { s.scrollIntoView({ block: "center", behavior: "instant" }); s.click(); } }
+    return { ok: true, offen: d.open };
+  });
+  if (!auf.ok) return { ...auf, art: "details" };
+  await warten(500);
+  const marke = await toastWache(page);
+  // Le ↺ porte l id de SA Zuordnung (`data-testid="zuordnung-wieder-<id>"`,
+  // UnterkunftZuordnungen.jsx:259) : on vise cet attribut, pas un rang dans
+  // le tableau ni un libelle traduit.
+  const clic = await knopfKlicken(page, { sel: `button[data-testid="zuordnung-wieder-${id}"]` });
+  if (!clic.ok) return { ok: false, art: "klick", grund: `le ↺ de la ligne : ${clic.grund}` };
+  const boite = await frageBeantworten(page, grund);
+  if (!boite.ok) return { ok: false, art: "boite", boite: boite.gelesen || null, grund: `la boite « Zuordnung wieder öffnen » : ${boite.grund}` };
+  const antwort = await antwortAbwarten(page, marke);
+  if (antwort.refus) {
+    return { ok: false, art: "refus", boite: boite.gelesen, klick: clic, toasts: antwort.toasts, refus: antwort.refus,
+      grund: `la porte refuse la reouverture : « ${antwort.refus} » (le verrou du mois du terme efface, ou la somme des parts manuelles)` };
+  }
+  return { ok: true, boite: boite.gelesen, klick: clic, toasts: antwort.toasts, antwort, stumm: antwort.stumm };
 }
 
 /** UN VERTRAG D ESSAI. `zustand` vaut « aktiv » ou « beendet ». */
@@ -720,17 +983,20 @@ async function vertragProbeSicherstellen(page, o, { zustand = "aktiv" } = {}) {
     };
     const fehlt = Object.entries(poses).find(([, x]) => !x.ok);
     if (fehlt) return { ok: false, lu, poses, grund: `le formulaire « + Neuer Vertrag » : ${fehlt[1].grund}` };
+    // (1) la reponse de la porte, guette armee avant le clic ; (2) la carte.
+    const marke = await toastWache(page);
     const senden = await formularSenden(page, "vertrag");
     if (!senden.ok) return { ok: false, lu, poses, grund: `« Anlegen » : ${senden.grund}` };
+    const antwort = await antwortAbwarten(page, marke);
+    if (antwort.refus) return { ok: false, lu, poses, toasts: antwort.toasts, grund: `« Anlegen » : la porte dit « ${antwort.refus} »` };
     const kam = await bis(page, (p) => {
       const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
       return { da: [...document.querySelectorAll(".uk-bereich .uk-karte .uk-name")].some((x) => n(x.innerText).includes(p)) };
-    }, partner, (x) => x.da, 25);
-    const toasts = await toastsLesen(page);
+    }, partner, (x) => x.da, 45);
     if (!kam.ok) {
-      return { ok: false, lu, toasts, poses, senden,
-        grund: `le contrat d essai « ${partner} » n apparait pas 25 s apres « Anlegen »`
-          + (fehlerText(toasts) ? ` · la porte dit : « ${fehlerText(toasts)} »` : " · aucun toast d erreur") };
+      return { ok: false, lu, toasts: antwort.toasts, poses, senden,
+        grund: `le contrat d essai « ${partner} » n apparait pas ${antwort.nach_s + 45} s apres « Anlegen » · `
+          + (antwort.stumm ? stummGrund("Anlegen", antwort) : antwortWort(antwort)) };
     }
     retenu.vertrag = partner;
     lu = await vertraegeLesen(page);
@@ -742,10 +1008,14 @@ async function vertragProbeSicherstellen(page, o, { zustand = "aktiv" } = {}) {
   const istBeendet = (x) => x.dim || (x.chips[0] && /slate/.test(x.chips[0].klasse));
   if (zustand === "aktiv" && istBeendet(v)) {
     const r = await vertragUmschalten(page, v.name, "↺", "BE-Probe: Vorbedingung, der Vertrag muss aktiv sein (Bloc BE, Lot 2)");
-    if (!r.ok) return { ok: false, lu, grund: `le contrat d essai est clos et ne se rouvre pas : ${r.grund}` };
+    if (!r.ok) return { ok: false, lu, toasts: r.toasts || null, grund: `le contrat d essai est clos et ne se rouvre pas : ${r.grund}` };
+    const da = await vertragZustandAbwarten(page, v.name, false);
+    if (!da.ok) return { ok: false, lu: da.lu, toasts: r.toasts, grund: `le contrat d essai : ${antwortWort(r.antwort)}, mais sa carte reste rangee 45 s plus tard (lu : ${JSON.stringify(da.lu)})` };
   } else if (zustand === "beendet" && !istBeendet(v)) {
     const r = await vertragUmschalten(page, v.name, "⏹", "BE-Probe: Vorbedingung, der Vertrag muss beendet sein (Bloc BE, Lot 2)");
-    if (!r.ok) return { ok: false, lu, grund: `le contrat d essai est actif et ne se ferme pas : ${r.grund}` };
+    if (!r.ok) return { ok: false, lu, toasts: r.toasts || null, grund: `le contrat d essai est actif et ne se ferme pas : ${r.grund}` };
+    const da = await vertragZustandAbwarten(page, v.name, true);
+    if (!da.ok) return { ok: false, lu: da.lu, toasts: r.toasts, grund: `le contrat d essai : ${antwortWort(r.antwort)}, mais sa carte n est pas rangee 45 s plus tard (lu : ${JSON.stringify(da.lu)})` };
   }
   lu = await vertraegeLesen(page);
   v = meiner(lu);
@@ -753,8 +1023,29 @@ async function vertragProbeSicherstellen(page, o, { zustand = "aktiv" } = {}) {
   return { ok: true, name: v.name, vertrag: v, lu };
 }
 
-/** ⏹ ou ↺ sur la carte d un contrat, boite comprise. */
+/** La carte d un contrat, telle qu elle est a cet instant : rangee ou non,
+ *  pastille, gestes, faits. Script de page, sans eval. */
+const karteScript = (nom) => {
+  const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+  const k = [...document.querySelectorAll(".uk-bereich .uk-karte")]
+    .find((x) => n((x.querySelector(".uk-name") || {}).innerText).includes(nom));
+  if (!k) return { da: false };
+  const chip = k.querySelector(".uk-kopf .wchip");
+  return { da: true, dim: k.classList.contains("uk-karte-dim"),
+    chipKlasse: chip ? n(chip.className) : null, chipText: chip ? n(chip.innerText) : null,
+    akt: [...k.querySelectorAll(".uk-akt button")].map((b) => n(b.innerText)),
+    fakten: n((k.querySelector(".uk-fakten") || {}).innerText).slice(0, 200),
+    inFlight: typeof window.__josanInFlight === "number" ? window.__josanInFlight : null };
+};
+/** (2) relire SANS recharger : la carte rangee (`.uk-karte-dim` + pastille
+ *  `.slate`) ou vivante (ni l un ni l autre, pastille `.green`). */
+const vertragZustandAbwarten = (page, name, beendet, sekunden = 45) => bis(page, karteScript, name,
+  (x) => x.da && (beendet ? (x.dim && /slate/.test(x.chipKlasse || "")) : (!x.dim && /green/.test(x.chipKlasse || ""))), sekunden);
+
+/** ⏹ ou ↺ sur la carte d un contrat, boite comprise, REPONSE DE LA PORTE
+ *  attendue. Meme contrat de retour que `zuordnungBeenden`. */
 async function vertragUmschalten(page, name, bild, grund) {
+  const marke = await toastWache(page);
   const clic = await page.evaluate(({ nom, b }) => {
     const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
     const k = [...document.querySelectorAll(".uk-bereich .uk-karte")]
@@ -764,21 +1055,22 @@ async function vertragUmschalten(page, name, bild, grund) {
     if (!el) return { ok: false, grund: `la carte ne porte aucun bouton « ${b} »`,
       vorhanden: [...k.querySelectorAll(".uk-akt button")].map((x) => n(x.innerText)) };
     if (el.disabled) return { ok: false, grund: `le bouton « ${b} » est desactive` };
-    el.scrollIntoView({ block: "center" });
+    el.scrollIntoView({ block: "center", behavior: "instant" });
     const r = el.getBoundingClientRect();
     if (!(r.width > 0 && r.height > 0)) return { ok: false, grund: `le bouton « ${b} » n a aucune surface a l ecran` };
     const oben = document.elementFromPoint(Math.round(r.left + r.width / 2), Math.round(r.top + r.height / 2));
     el.click();
     return { ok: true, label: n(el.innerText), getroffen: !!oben && (oben === el || el.contains(oben) || oben.contains(el)) };
   }, { nom: name, b: bild });
-  if (!clic.ok) return clic;
+  if (!clic.ok) return { ...clic, art: "klick" };
   const boite = await frageBeantworten(page, grund);
-  if (!boite.ok) return { ok: false, boite: boite.gelesen || null, grund: `la boite de « ${bild} » : ${boite.grund}` };
-  await warten(600);
-  const toasts = await toastsLesen(page);
-  const err = fehlerText(toasts);
-  if (err) return { ok: false, boite: boite.gelesen, toasts, grund: `la porte refuse : « ${err} »` };
-  return { ok: true, boite: boite.gelesen, klick: clic, toasts };
+  if (!boite.ok) return { ok: false, art: "boite", boite: boite.gelesen || null, grund: `la boite de « ${bild} » : ${boite.grund}` };
+  const antwort = await antwortAbwarten(page, marke);
+  if (antwort.refus) {
+    return { ok: false, art: "refus", boite: boite.gelesen, klick: clic, toasts: antwort.toasts, refus: antwort.refus,
+      grund: `la porte refuse : « ${antwort.refus} »` };
+  }
+  return { ok: true, boite: boite.gelesen, klick: clic, toasts: antwort.toasts, antwort, stumm: antwort.stumm };
 }
 
 /** L echeancier du contrat d essai, avec au moins le mois d octobre.
@@ -792,19 +1084,23 @@ async function zahlungProbeSicherstellen(page, o, { mitIst = false } = {}) {
   let z = zeile(v);
   let lu = v.lu;
   if (!z) {
+    // (1) guette armee, clic, reponse de la porte ; (2) la ligne du mois.
+    const marke = await toastWache(page);
     const plan = await vertragUmschaltenOhneFrage(page, v.name, "📅");
     if (!plan.ok) return { ok: false, lu, grund: `« 📅 Zahlungsplan bis heute » : ${plan.grund}` };
+    const antwort = await antwortAbwarten(page, marke);
+    if (antwort.refus) return { ok: false, lu, toasts: antwort.toasts, grund: `« 📅 Zahlungsplan bis heute » : la porte dit « ${antwort.refus} »` };
     const kam = await bis(page, ({ nom, m }) => {
       const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
       const k = [...document.querySelectorAll(".uk-bereich .uk-karte")]
         .find((x) => n((x.querySelector(".uk-name") || {}).innerText).includes(nom));
       const zeilen = k ? [...k.querySelectorAll("table tbody tr")].map((tr) => n((tr.querySelector("td") || {}).innerText)) : [];
       return { da: zeilen.some((t) => t.startsWith(m)), zeilen };
-    }, { nom: v.name, m: monat }, (x) => x.da, 25);
-    const toasts = await toastsLesen(page);
+    }, { nom: v.name, m: monat }, (x) => x.da, 45);
     if (!kam.ok) {
-      return { ok: false, lu, toasts, grund: `aucune echeance « ${monat} » n apparait 25 s apres « 📅 Zahlungsplan bis heute » (lu : ${JSON.stringify(kam.lu)})`
-        + (fehlerText(toasts) ? ` · la porte dit : « ${fehlerText(toasts)} »` : "") };
+      return { ok: false, lu, toasts: antwort.toasts,
+        grund: `aucune echeance « ${monat} » n apparait ${antwort.nach_s + 45} s apres « 📅 Zahlungsplan bis heute » (lu : ${JSON.stringify(kam.lu)}) · `
+          + (antwort.stumm ? stummGrund("📅 Zahlungsplan bis heute", antwort) : antwortWort(antwort)) };
     }
     lu = await vertraegeLesen(page);
     z = zeile({ vertrag: lu.vertraege.find((x) => x.name === v.name) });
@@ -812,14 +1108,13 @@ async function zahlungProbeSicherstellen(page, o, { mitIst = false } = {}) {
   if (!z) return { ok: false, lu, grund: `l echeance « ${monat} » du contrat d essai reste introuvable` };
 
   if (mitIst && !(zahl(z.ist) > 0)) {
+    const marke = await toastWache(page);
     const erf = await zahlungKnopf(page, v.name, monat, "💶");
     if (!erf.ok) return { ok: false, lu, zeile: z, grund: `« 💶 erfassen » : ${erf.grund}` };
     const boite = await frageBeantworten(page, String(ERFASST));
     if (!boite.ok) return { ok: false, lu, zeile: z, grund: `la boite d encaissement : ${boite.grund}` };
-    await warten(800);
-    const toasts = await toastsLesen(page);
-    const err = fehlerText(toasts);
-    if (err) return { ok: false, lu, zeile: z, toasts, grund: `la porte refuse l encaissement d essai : « ${err} »` };
+    const antwort = await antwortAbwarten(page, marke);
+    if (antwort.refus) return { ok: false, lu, zeile: z, toasts: antwort.toasts, grund: `la porte refuse l encaissement d essai : « ${antwort.refus} »` };
     const kam = await bis(page, ({ nom, m }) => {
       const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
       const k = [...document.querySelectorAll(".uk-bereich .uk-karte")]
@@ -827,8 +1122,12 @@ async function zahlungProbeSicherstellen(page, o, { mitIst = false } = {}) {
       const tr = k ? [...k.querySelectorAll("table tbody tr")].find((x) => n((x.querySelector("td") || {}).innerText).startsWith(m)) : null;
       const tds = tr ? [...tr.querySelectorAll("td")] : [];
       return { ist: tds[2] ? n(tds[2].innerText) : null };
-    }, { nom: v.name, m: monat }, (x) => x.ist && x.ist !== "—", 20);
-    if (!kam.ok) return { ok: false, lu, zeile: z, grund: `l acompte d essai de ${ERFASST} € ne se relit pas dans la colonne Ist (lu : ${JSON.stringify(kam.lu)})` };
+    }, { nom: v.name, m: monat }, (x) => x.ist && x.ist !== "—", 45);
+    if (!kam.ok) {
+      return { ok: false, lu, zeile: z, toasts: antwort.toasts,
+        grund: `l acompte d essai de ${ERFASST} € ne se relit pas dans la colonne Ist ${antwort.nach_s + 45} s apres la boite (lu : ${JSON.stringify(kam.lu)}) · `
+          + (antwort.stumm ? stummGrund("💶 erfassen", antwort) : antwortWort(antwort)) };
+    }
     lu = await vertraegeLesen(page);
     z = zeile({ vertrag: lu.vertraege.find((x) => x.name === v.name) });
   }
@@ -846,7 +1145,7 @@ async function vertragUmschaltenOhneFrage(page, name, bild) {
     if (!el) return { ok: false, grund: `la carte ne porte aucun bouton « ${b} »`,
       vorhanden: [...k.querySelectorAll(".uk-akt button")].map((x) => n(x.innerText)) };
     if (el.disabled) return { ok: false, grund: `le bouton « ${b} » est desactive` };
-    el.scrollIntoView({ block: "center" });
+    el.scrollIntoView({ block: "center", behavior: "instant" });
     el.click();
     return { ok: true, label: n(el.innerText) };
   }, { nom: name, b: bild });
@@ -867,7 +1166,7 @@ async function zahlungKnopf(page, name, monat, bild) {
     if (!el) return { ok: false, grund: `la ligne « ${m} » ne porte aucun bouton « ${b} »`,
       vorhanden: [...tr.querySelectorAll("button")].map((x) => n(x.innerText)) };
     if (el.disabled) return { ok: false, grund: `le bouton « ${b} » de la ligne est desactive` };
-    el.scrollIntoView({ block: "center" });
+    el.scrollIntoView({ block: "center", behavior: "instant" });
     const r = el.getBoundingClientRect();
     if (!(r.width > 0 && r.height > 0)) return { ok: false, grund: `le bouton « ${b} » n a aucune surface a l ecran` };
     const oben = document.elementFromPoint(Math.round(r.left + r.width / 2), Math.round(r.top + r.height / 2));
@@ -918,43 +1217,31 @@ export const GESTE = {
     if (!zeile) return { statut: "FAIL", lu: vorher, grund: `la Zuordnung d essai « ${name} » n est pas dans la table active` };
     if (!zeile.hatBeenden) return { statut: "BLOCKED", lu: zeile, grund: "la ligne ne porte aucun bouton ⏹ dans sa derniere cellule (td.uk-zplan-akt button)" };
 
+    // (1) le geste, et la reponse de la porte — attendue longtemps (voir
+    // « LA REPONSE DE LA PORTE ») ; un refus est BLOCKED avec son texte, un
+    // clic ou une boite qui echouent sont FAIL.
     const zu = await zuordnungBeenden(page, name, "BE-Probe: Einsatz beendet, das Haus traegt diesen Anteil nicht mehr (Bloc BE, Lot 2)");
     if (!zu.ok) {
-      return { statut: zu.boite ? "BLOCKED" : "FAIL", lu: { zeile, boite: zu.boite || null, toasts: zu.toasts || null }, grund: zu.grund };
+      return { statut: zu.art === "refus" ? "BLOCKED" : "FAIL", lu: { zeile, boite: zu.boite || null, toasts: zu.toasts || null }, grund: zu.grund };
     }
-
-    const weg = await bis(page, (nom) => {
-      const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-      const ersterText = (td) => {
-        if (!td) return "";
-        for (const c of td.childNodes) if (c.nodeType === 3 && n(c.nodeValue)) return n(c.nodeValue);
-        return n(td.innerText);
-      };
-      const aktiv = [];
-      for (const k of document.querySelectorAll(".uk-bereich .uk-karte")) {
-        if (!k.querySelector("table tbody tr")) continue;
-        for (const tr of k.querySelectorAll("table tbody tr")) aktiv.push(ersterText(tr.querySelector("td")));
-      }
-      const det = document.querySelector(".uk-bereich details.uk-beendete");
-      const beendete = det ? [...det.querySelectorAll("table tbody tr")].map((tr) => {
-        const tds = [...tr.querySelectorAll("td")];
-        return { baustelle: n(tds[1] && tds[1].innerText), bis: n(tds[3] && tds[3].innerText) };
-      }) : [];
-      return { nochAktiv: aktiv.includes(nom), beendetDa: beendete.some((b) => b.baustelle === nom), beendete };
-    }, name, (x) => !x.nochAktiv && x.beendetDa, 30);
+    // (2) relire SANS recharger : la ligne quitte la table active ET paraît
+    // dans les closes (lues par `textContent`, <details> ferme ou non).
+    const weg = await beendetAbwarten(page, name);
     if (!weg.ok) {
-      return { statut: "FAIL", lu: { zeile, boite: zu.boite, apres: weg.lu, toasts: zu.toasts },
-        grund: `30 s apres la confirmation, la Zuordnung « ${name} » n a pas quitte la table active ou n est pas arrivee dans « Beendete Zuordnungen » (lu : ${JSON.stringify(weg.lu)})` };
+      return { statut: "FAIL", lu: { zeile, boite: zu.boite, apres: weg.lu, toasts: zu.toasts, antwort: zu.antwort },
+        grund: `${antwortWort(zu.antwort)}, et 45 s plus tard la Zuordnung « ${name} » n a pas quitte la table active ou n est pas arrivee dans « Beendete Zuordnungen » (lu : ${JSON.stringify(weg.lu)})` };
     }
-
+    // (3) la file a zero, UN rechargement, relire.
     const retour = await neuLaden(page, o, "🏗");
-    if (!retour.ok) return { statut: "FAIL", lu: { name, boite: zu.boite }, grund: `apres rechargement, l onglet Baustellen n est pas revenu : ${retour.grund}` };
+    if (!retour.ok) return { statut: "FAIL", lu: { name, boite: zu.boite, schreibungen: retour.schreibungen }, grund: `apres rechargement, l onglet Baustellen n est pas revenu : ${retour.grund}` };
     const nach = await zuordnungenLesen(page);
     const nochAktiv = nach.aktiv.find((z) => z.baustelle === name);
     const beendet = nach.beendete.find((z) => z.baustelle === name);
     if (nochAktiv || !beendet) {
-      return { statut: "FAIL", lu: { nach_neuladen: { nochAktiv: !!nochAktiv, beendet: beendet || null } },
-        grund: `apres rechargement, « ${name} » ${nochAktiv ? "est de nouveau dans la table active" : "n est plus dans « Beendete Zuordnungen »"} : la cloture n a pas ete ecrite` };
+      return { statut: "FAIL",
+        lu: { nach_neuladen: { nochAktiv: !!nochAktiv, beendet: beendet || null }, vor_neuladen: weg.lu,
+          schreibungen: retour.schreibungen, toasts: zu.toasts, antwort: zu.antwort },
+        grund: `apres rechargement, « ${name} » ${nochAktiv ? "est de nouveau dans la table active" : "n est plus dans « Beendete Zuordnungen »"} alors que l ecran la montrait close avant : la cloture n a pas ete ecrite · ${antwortWort(zu.antwort)} · ecritures en vol avant le rechargement : ${schreibungenWort(retour.schreibungen)}` };
     }
     const heuteDerSeite = await tagDerSeite(page);
     if (heuteDerSeite && beendet.beendetZum !== heuteDerSeite) {
@@ -962,8 +1249,14 @@ export const GESTE = {
         grund: `le terme ecrit est « ${beendet.beendetZum} », alors que ⏹ ecrit heute() `
           + `et que la page tient le ${heuteDerSeite} pour aujourd hui` };
     }
+    // Le fait est ecrit, mais la porte n a pas accuse : un doute reste FAIL.
+    if (zu.stumm) {
+      return { statut: "FAIL", lu: { beendet_zeile: beendet, boite: zu.boite, toasts: zu.toasts, antwort: zu.antwort, schreibungen: retour.schreibungen },
+        grund: `la cloture est ecrite et relue apres rechargement, mais ${stummGrund("⏹ Zuordnung beenden", zu.antwort)} — l ecran doit accuser reception (« Zuordnung beendet ✓ », UnterkunftZuordnungen.jsx:92)` };
+    }
     return { statut: "PASS", lu: {
       baustelle: name, haus: beendet.haus, boite: zu.boite, klick: zu.klick,
+      antwort_der_tuer: zu.antwort.antwort, antwort_nach_s: zu.antwort.nach_s, vorbedingung: bereit.wie,
       aktiv_vorher: vorher.anzahlAktiv, aktiv_nachher: nach.anzahlAktiv,
       beendet_zeile: beendet, hat_zurueck_knopf: beendet.hatZurueck,
       tag_der_seite: heuteDerSeite, motif_obligatoire: zu.boite.pflicht_erzwungen,
@@ -991,15 +1284,7 @@ export const GESTE = {
         grund: `impossible de fabriquer la Zuordnung d essai close a rouvrir : ${bereit.grund}` };
     }
     const name = bereit.name;
-    // La liste est un <details> : on l ouvre par son resume, comme un doigt.
-    const auf = await page.evaluate(() => {
-      const d = document.querySelector(".uk-bereich details.uk-beendete");
-      if (!d) return { ok: false, grund: "aucune section « Beendete Zuordnungen » (details.uk-beendete) a l ecran" };
-      if (!d.open) { const s = d.querySelector("summary"); if (s) { s.scrollIntoView({ block: "center" }); s.click(); } }
-      return { ok: true, offen: d.open, resume: (d.querySelector("summary") || {}).innerText };
-    });
-    if (!auf.ok) return { statut: "BLOCKED", lu: null, grund: auf.grund };
-    await warten(500);
+    // La ligne close se lit <details> ferme ou non (`textContent`).
     const vorher = await zuordnungenLesen(page);
     const zeile = vorher.beendete.find((z) => z.baustelle === name);
     if (!zeile) return { statut: "FAIL", lu: vorher, grund: `« ${name} » n est pas dans « Beendete Zuordnungen »` };
@@ -1008,57 +1293,40 @@ export const GESTE = {
         grund: "la ligne close ne porte aucun ↺ (button[data-testid^=\"zuordnung-wieder-\"]) : `darfSchreiben(\"unterkunft\", drole)` refuse le retour a ce compte" };
     }
 
-    // Le ↺ porte l id de SA Zuordnung (`data-testid="zuordnung-wieder-<id>"`,
-    // UnterkunftZuordnungen.jsx:259) : on vise cet attribut, pas un rang dans
-    // le tableau ni un libelle traduit.
-    const clic = await knopfKlicken(page, { sel: `button[data-testid="zuordnung-wieder-${zeile.id}"]` });
-    if (!clic.ok) return { statut: "FAIL", lu: { zeile }, grund: `le ↺ de la ligne : ${clic.grund}` };
-    const boite = await frageBeantworten(page, "BE-Probe: irrtuemlich beendet, die Baustelle traegt ihren Anteil wieder (Bloc BE, Lot 2)");
-    if (!boite.ok) return { statut: boite.gelesen ? "FAIL" : "BLOCKED", lu: { zeile, boite: boite.gelesen || null }, grund: `la boite « Zuordnung wieder öffnen » : ${boite.grund}` };
-    await warten(700);
-    const toasts = await toastsLesen(page);
-    const err = fehlerText(toasts);
-    if (err) {
-      return { statut: "BLOCKED", lu: { zeile, boite: boite.gelesen, toasts },
-        grund: `la porte refuse la reouverture : « ${err} » (le verrou du mois du terme efface, ou la somme des parts manuelles)` };
+    // (1) le geste (la liste s ouvre par son resume, le ↺ se vise par son
+    // `data-testid`), et la reponse de la porte, attendue longtemps.
+    const auf = await zuordnungWiederOeffnen(page, zeile.id, "BE-Probe: irrtuemlich beendet, die Baustelle traegt ihren Anteil wieder (Bloc BE, Lot 2)");
+    if (!auf.ok) {
+      const statut = auf.art === "refus" || auf.art === "details" ? "BLOCKED"
+        : auf.art === "boite" ? (auf.boite ? "FAIL" : "BLOCKED") : "FAIL";
+      return { statut, lu: { zeile, boite: auf.boite || null, toasts: auf.toasts || null }, grund: auf.grund };
     }
-
-    const zurueck = await bis(page, (nom) => {
-      const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-      const ersterText = (td) => {
-        if (!td) return "";
-        for (const c of td.childNodes) if (c.nodeType === 3 && n(c.nodeValue)) return n(c.nodeValue);
-        return n(td.innerText);
-      };
-      const aktiv = [];
-      for (const k of document.querySelectorAll(".uk-bereich .uk-karte")) {
-        if (!k.querySelector("table tbody tr")) continue;
-        for (const tr of k.querySelectorAll("table tbody tr")) {
-          const tds = [...tr.querySelectorAll("td")];
-          aktiv.push({ baustelle: ersterText(tds[0]), von: n(tds[1] && tds[1].innerText), bis: n(tds[2] && tds[2].innerText) });
-        }
-      }
-      const det = document.querySelector(".uk-bereich details.uk-beendete");
-      const beendete = det ? [...det.querySelectorAll("table tbody tr")].map((tr) => n((tr.querySelectorAll("td")[1] || {}).innerText)) : [];
-      return { wieder: aktiv.find((z) => z.baustelle === nom) || null, nochBeendet: beendete.includes(nom) };
-    }, name, (x) => x.wieder && !x.nochBeendet, 30);
+    // (2) relire SANS recharger.
+    const zurueck = await aktivAbwarten(page, name);
     if (!zurueck.ok) {
-      return { statut: "FAIL", lu: { zeile, boite: boite.gelesen, apres: zurueck.lu, toasts },
-        grund: `30 s apres la confirmation, « ${name} » n est pas revenue dans la table active ou reste dans « Beendete Zuordnungen » (lu : ${JSON.stringify(zurueck.lu)})` };
+      return { statut: "FAIL", lu: { zeile, boite: auf.boite, apres: zurueck.lu, toasts: auf.toasts, antwort: auf.antwort },
+        grund: `${antwortWort(auf.antwort)}, et 45 s plus tard « ${name} » n est pas revenue dans la table active ou reste dans « Beendete Zuordnungen » (lu : ${JSON.stringify(zurueck.lu)})` };
     }
-
+    // (3) la file a zero, UN rechargement, relire.
     const retour = await neuLaden(page, o, "🏗");
-    if (!retour.ok) return { statut: "FAIL", lu: { name }, grund: `apres rechargement, l onglet Baustellen n est pas revenu : ${retour.grund}` };
+    if (!retour.ok) return { statut: "FAIL", lu: { name, schreibungen: retour.schreibungen }, grund: `apres rechargement, l onglet Baustellen n est pas revenu : ${retour.grund}` };
     const nach = await zuordnungenLesen(page);
     const wieder = nach.aktiv.find((z) => z.baustelle === name);
     const nochBeendet = nach.beendete.find((z) => z.baustelle === name);
     if (!wieder || nochBeendet) {
-      return { statut: "FAIL", lu: { nach_neuladen: { wieder: wieder || null, nochBeendet: nochBeendet || null } },
-        grund: `apres rechargement, « ${name} » ${wieder ? "est encore dans « Beendete Zuordnungen »" : "n est pas revenue dans la table active"} : la reouverture n a pas ete ecrite` };
+      return { statut: "FAIL",
+        lu: { nach_neuladen: { wieder: wieder || null, nochBeendet: nochBeendet || null }, vor_neuladen: zurueck.lu,
+          schreibungen: retour.schreibungen, toasts: auf.toasts, antwort: auf.antwort },
+        grund: `apres rechargement, « ${name} » ${wieder ? "est encore dans « Beendete Zuordnungen »" : "n est pas revenue dans la table active"} alors que l ecran la montrait rouverte avant : la reouverture n a pas ete ecrite · ${antwortWort(auf.antwort)} · ecritures en vol avant le rechargement : ${schreibungenWort(retour.schreibungen)}` };
+    }
+    if (auf.stumm) {
+      return { statut: "FAIL", lu: { wieder, boite: auf.boite, toasts: auf.toasts, antwort: auf.antwort, schreibungen: retour.schreibungen },
+        grund: `la reouverture est ecrite et relue apres rechargement, mais ${stummGrund("↺ Zuordnung wieder öffnen", auf.antwort)} — la fiche promet un message de succes qui nomme l effet (« die Baustelle trägt ihren Anteil wieder », UnterkunftZuordnungen.jsx:108)` };
     }
     return { statut: "PASS", lu: {
-      baustelle: name, id: zeile.id, haus: wieder.haus, boite: boite.gelesen,
-      motif_obligatoire: boite.gelesen.pflicht_erzwungen, mehrzeilig: boite.gelesen.mehrzeilig,
+      baustelle: name, id: zeile.id, haus: wieder.haus, boite: auf.boite,
+      antwort_der_tuer: auf.antwort.antwort, antwort_nach_s: auf.antwort.nach_s, vorbedingung: bereit.wie,
+      motif_obligatoire: auf.boite.pflicht_erzwungen, mehrzeilig: auf.boite.mehrzeilig,
       beendet_vorher: { bis: zeile.beendetZum, von: zeile.von },
       aktiv_nachher: { von: wieder.von, bis: wieder.bis, marken: wieder.marken },
       beendete_nachher: nach.anzahlBeendet, nach_neuladen: true,
@@ -1114,29 +1382,37 @@ export const GESTE = {
     };
     const fehlt = Object.entries(poses).find(([, x]) => !x.ok);
     if (fehlt) return { statut: "BLOCKED", lu: { poses }, grund: `le formulaire « + Neuer Vertrag » : ${fehlt[1].grund}` };
+    // (1) guette armee avant le clic, reponse de la porte attendue longtemps.
+    const marke = await toastWache(page);
     const senden = await formularSenden(page, "vertrag");
     if (!senden.ok) return { statut: "BLOCKED", lu: { poses }, grund: `« Anlegen » : ${senden.grund}` };
-
+    const antwort = await antwortAbwarten(page, marke);
+    if (antwort.refus) return { statut: "BLOCKED", lu: { poses, senden, toasts: antwort.toasts }, grund: `la porte refuse la creation : « ${antwort.refus} »` };
+    // (2) relire SANS recharger.
     const kam = await bis(page, (p) => {
       const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
       return { da: [...document.querySelectorAll(".uk-bereich .uk-karte .uk-name")].some((x) => n(x.innerText).includes(p)),
         karten: document.querySelectorAll(".uk-bereich .uk-karte").length };
-    }, partner, (x) => x.da, 30);
-    const toasts = await toastsLesen(page);
+    }, partner, (x) => x.da, 45);
     if (!kam.ok) {
-      const err = fehlerText(toasts);
-      return { statut: err ? "BLOCKED" : "FAIL", lu: { poses, senden, toasts },
-        grund: err ? `la porte refuse la creation : « ${err} »`
-          : `aucune carte ne porte « ${partner} » 30 s apres « Anlegen », et aucun toast d erreur n explique pourquoi` };
+      return { statut: "FAIL", lu: { poses, senden, toasts: antwort.toasts, apres: kam.lu, antwort },
+        grund: `aucune carte ne porte « ${partner} » ${antwort.nach_s + 45} s apres « Anlegen » · `
+          + (antwort.stumm ? stummGrund("Anlegen", antwort) : antwortWort(antwort)) };
     }
-
+    // (3) la file a zero, UN rechargement, relire.
     const retour = await neuLaden(page, o, "📄");
-    if (!retour.ok) return { statut: "FAIL", lu: { partner }, grund: `apres rechargement, l onglet Verträge n est pas revenu : ${retour.grund}` };
+    if (!retour.ok) return { statut: "FAIL", lu: { partner, schreibungen: retour.schreibungen }, grund: `apres rechargement, l onglet Verträge n est pas revenu : ${retour.grund}` };
     const nach = await vertraegeLesen(page);
     const v = nach.vertraege.find((x) => x.name.includes(partner));
     if (!v) {
-      return { statut: "FAIL", lu: { vertraege_vorher: vorher.vertraege.length, vertraege_nachher: nach.vertraege.length, gesucht: partner },
-        grund: `le contrat « ${partner} » a disparu apres rechargement : l ecriture n est pas partie` };
+      return { statut: "FAIL",
+        lu: { vertraege_vorher: vorher.vertraege.length, vertraege_nachher: nach.vertraege.length, gesucht: partner,
+          schreibungen: retour.schreibungen, toasts: antwort.toasts, antwort },
+        grund: `le contrat « ${partner} » a disparu apres rechargement alors que sa carte etait a l ecran : l ecriture n est pas partie · ${antwortWort(antwort)} · ecritures en vol avant le rechargement : ${schreibungenWort(retour.schreibungen)}` };
+    }
+    if (antwort.stumm) {
+      return { statut: "FAIL", lu: { karte: v, toasts: antwort.toasts, antwort, schreibungen: retour.schreibungen },
+        grund: `le contrat est ecrit et relu apres rechargement, mais ${stummGrund("Anlegen", antwort)} — l ecran doit accuser reception (« Vertrag angelegt ✓ », UnterkunftVertraege.jsx:49)` };
     }
     const betragChip = (v.chips.find((c) => hatBetrag(c.text, SOLL)) || {}).text || null;
     const statusChip = v.chips[0] || null;
@@ -1153,6 +1429,7 @@ export const GESTE = {
     retenu.vertrag = partner;
     return { statut: "PASS", lu: {
       partner, haus: wahl.text, haeuser_im_wahlfeld: wahl.anzahl,
+      antwort_der_tuer: antwort.antwort, antwort_nach_s: antwort.nach_s,
       karte: v.name, status_pastille: statusChip, betrag_pastille: betragChip,
       fakten: v.fakten, gesten_der_karte: v.akt,
       vertraege_vorher: vorher.vertraege.length, vertraege_nachher: nach.vertraege.length,
@@ -1188,46 +1465,45 @@ export const GESTE = {
           + (vorher.nurLesen ? " · l ecran dit « Nur lesen » : le droit d ecrire dans le domaine unterkunft est refuse" : "") };
     }
 
+    // (1) le geste, et la reponse de la porte, attendue longtemps : le
+    // second tour lisait le toast 600 ms apres la boite et rechargeait 90 s
+    // plus tard, par-dessus la commande encore en file.
     const zu = await vertragUmschalten(page, name, "⏹", "BE-Probe: Mietende, Wohnung zurueckgegeben (Bloc BE, Lot 2)");
     if (!zu.ok) {
-      return { statut: zu.boite ? "BLOCKED" : "FAIL", lu: { karte: vorher, boite: zu.boite || null, toasts: zu.toasts || null }, grund: zu.grund };
+      return { statut: zu.art === "refus" ? "BLOCKED" : "FAIL", lu: { karte: vorher, boite: zu.boite || null, toasts: zu.toasts || null }, grund: zu.grund };
     }
-
-    const umgestellt = await bis(page, (nom) => {
-      const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-      const k = [...document.querySelectorAll(".uk-bereich .uk-karte")]
-        .find((x) => n((x.querySelector(".uk-name") || {}).innerText).includes(nom));
-      if (!k) return { da: false };
-      const chip = k.querySelector(".uk-kopf .wchip");
-      return { da: true, dim: k.classList.contains("uk-karte-dim"),
-        chipKlasse: chip ? n(chip.className) : null, chipText: chip ? n(chip.innerText) : null,
-        akt: [...k.querySelectorAll(".uk-akt button")].map((b) => n(b.innerText)),
-        fakten: n((k.querySelector(".uk-fakten") || {}).innerText).slice(0, 200) };
-    }, name, (x) => x.da && x.dim && /slate/.test(x.chipKlasse || ""), 30);
+    // (2) relire SANS recharger.
+    const umgestellt = await vertragZustandAbwarten(page, name, true);
     if (!umgestellt.ok) {
-      return { statut: "FAIL", lu: { karte: vorher, boite: zu.boite, apres: umgestellt.lu, toasts: zu.toasts },
-        grund: `30 s apres la confirmation, la carte du contrat ne se range pas (attendu : .uk-karte-dim et une pastille .slate ; lu : ${JSON.stringify(umgestellt.lu)})` };
+      return { statut: "FAIL", lu: { karte: vorher, boite: zu.boite, apres: umgestellt.lu, toasts: zu.toasts, antwort: zu.antwort },
+        grund: `${antwortWort(zu.antwort)}, et 45 s plus tard la carte du contrat ne se range pas (attendu : .uk-karte-dim et une pastille .slate ; lu : ${JSON.stringify(umgestellt.lu)})` };
     }
-
+    // (3) la file a zero, UN rechargement, relire.
     const retour = await neuLaden(page, o, "📄");
-    if (!retour.ok) return { statut: "FAIL", lu: { name }, grund: `apres rechargement, l onglet Verträge n est pas revenu : ${retour.grund}` };
+    if (!retour.ok) return { statut: "FAIL", lu: { name, schreibungen: retour.schreibungen }, grund: `apres rechargement, l onglet Verträge n est pas revenu : ${retour.grund}` };
     const nach = await vertraegeLesen(page);
     const v = nach.vertraege.find((x) => x.name.includes(name) || name.includes(x.name));
     if (!v) {
-      return { statut: "FAIL", lu: { vertraege: nach.vertraege.map((x) => x.name) },
-        grund: `le contrat « ${name} » a DISPARU de l ecran apres sa cloture : la regle 13 promet qu il reste lisible` };
+      return { statut: "FAIL", lu: { vertraege: nach.vertraege.map((x) => x.name), schreibungen: retour.schreibungen, toasts: zu.toasts },
+        grund: `le contrat « ${name} » a DISPARU de l ecran apres sa cloture : la regle 13 promet qu il reste lisible · ecritures en vol avant le rechargement : ${schreibungenWort(retour.schreibungen)}` };
     }
     const statusChip = v.chips[0] || null;
     if (!v.dim || !(statusChip && /slate/.test(statusChip.klasse))) {
-      return { statut: "FAIL", lu: { karte: v }, grund: "apres rechargement le contrat est de nouveau actif : la cloture n a pas ete ecrite" };
+      return { statut: "FAIL", lu: { karte: v, vor_neuladen: umgestellt.lu, schreibungen: retour.schreibungen, toasts: zu.toasts, antwort: zu.antwort },
+        grund: `apres rechargement le contrat est de nouveau actif alors que sa carte etait rangee avant : la cloture n a pas ete ecrite · ${antwortWort(zu.antwort)} · ecritures en vol avant le rechargement : ${schreibungenWort(retour.schreibungen)}` };
     }
     const heuteDerSeite = await tagDerSeite(page);
     if (heuteDerSeite && !v.fakten.includes(heuteDerSeite)) {
       return { statut: "FAIL", lu: { karte: v, tag_der_seite: heuteDerSeite },
         grund: `le terme lu sur la carte ne porte pas le jour de la cloture (${heuteDerSeite}) : « ${v.fakten} »` };
     }
+    if (zu.stumm) {
+      return { statut: "FAIL", lu: { karte: v, boite: zu.boite, toasts: zu.toasts, antwort: zu.antwort, schreibungen: retour.schreibungen },
+        grund: `la cloture est ecrite et relue apres rechargement, mais ${stummGrund("⏹ Vertrag beenden", zu.antwort)} — l ecran doit accuser reception (« Vertrag beendet — bleibt dokumentiert. », UnterkunftVertraege.jsx:64)` };
+    }
     return { statut: "PASS", lu: {
       partner: name, tag_der_seite: heuteDerSeite,
+      antwort_der_tuer: zu.antwort.antwort, antwort_nach_s: zu.antwort.nach_s,
       boite: zu.boite, motif_obligatoire: zu.boite.pflicht_erzwungen,
       karte_geraeumt: v.dim, status_pastille: statusChip,
       fakten: v.fakten, gesten_der_karte: v.akt,
@@ -1264,40 +1540,36 @@ export const GESTE = {
           + "`darfSchreiben(\"unterkunft\", drole)`" };
     }
 
+    // (1) le geste et la reponse de la porte ; (2) relire sans recharger ;
+    // (3) file a zero, UN rechargement, relire.
     const auf = await vertragUmschalten(page, name, "↺", "BE-Probe: irrtuemlich beendet, die Miete laeuft weiter (Bloc BE, Lot 2)");
     if (!auf.ok) {
-      return { statut: auf.boite ? "BLOCKED" : "FAIL", lu: { karte: vorher, boite: auf.boite || null, toasts: auf.toasts || null },
+      return { statut: auf.art === "refus" ? "BLOCKED" : "FAIL", lu: { karte: vorher, boite: auf.boite || null, toasts: auf.toasts || null },
         grund: auf.grund };
     }
-
-    const umgestellt = await bis(page, (nom) => {
-      const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-      const k = [...document.querySelectorAll(".uk-bereich .uk-karte")]
-        .find((x) => n((x.querySelector(".uk-name") || {}).innerText).includes(nom));
-      if (!k) return { da: false };
-      const chip = k.querySelector(".uk-kopf .wchip");
-      return { da: true, dim: k.classList.contains("uk-karte-dim"),
-        chipKlasse: chip ? n(chip.className) : null, chipText: chip ? n(chip.innerText) : null,
-        akt: [...k.querySelectorAll(".uk-akt button")].map((b) => n(b.innerText)),
-        fakten: n((k.querySelector(".uk-fakten") || {}).innerText).slice(0, 200) };
-    }, name, (x) => x.da && !x.dim && /green/.test(x.chipKlasse || ""), 30);
+    const umgestellt = await vertragZustandAbwarten(page, name, false);
     if (!umgestellt.ok) {
-      return { statut: "FAIL", lu: { karte: vorher, boite: auf.boite, apres: umgestellt.lu, toasts: auf.toasts },
-        grund: `30 s apres la confirmation, la carte reste rangee (attendu : plus de .uk-karte-dim et une pastille .green ; lu : ${JSON.stringify(umgestellt.lu)})` };
+      return { statut: "FAIL", lu: { karte: vorher, boite: auf.boite, apres: umgestellt.lu, toasts: auf.toasts, antwort: auf.antwort },
+        grund: `${antwortWort(auf.antwort)}, et 45 s plus tard la carte reste rangee (attendu : plus de .uk-karte-dim et une pastille .green ; lu : ${JSON.stringify(umgestellt.lu)})` };
     }
-
     const retour = await neuLaden(page, o, "📄");
-    if (!retour.ok) return { statut: "FAIL", lu: { name }, grund: `apres rechargement, l onglet Verträge n est pas revenu : ${retour.grund}` };
+    if (!retour.ok) return { statut: "FAIL", lu: { name, schreibungen: retour.schreibungen }, grund: `apres rechargement, l onglet Verträge n est pas revenu : ${retour.grund}` };
     const nach = await vertraegeLesen(page);
     const v = nach.vertraege.find((x) => x.name.includes(name) || name.includes(x.name));
-    if (!v) return { statut: "FAIL", lu: { vertraege: nach.vertraege.map((x) => x.name) }, grund: `le contrat « ${name} » n est plus lisible apres sa reouverture` };
+    if (!v) return { statut: "FAIL", lu: { vertraege: nach.vertraege.map((x) => x.name), schreibungen: retour.schreibungen }, grund: `le contrat « ${name} » n est plus lisible apres sa reouverture · ecritures en vol avant le rechargement : ${schreibungenWort(retour.schreibungen)}` };
     const statusChip = v.chips[0] || null;
     if (v.dim || !(statusChip && /green/.test(statusChip.klasse))) {
-      return { statut: "FAIL", lu: { karte: v }, grund: "apres rechargement le contrat est de nouveau clos : la reouverture n a pas ete ecrite" };
+      return { statut: "FAIL", lu: { karte: v, vor_neuladen: umgestellt.lu, schreibungen: retour.schreibungen, toasts: auf.toasts, antwort: auf.antwort },
+        grund: `apres rechargement le contrat est de nouveau clos alors que sa carte etait vivante avant : la reouverture n a pas ete ecrite · ${antwortWort(auf.antwort)} · ecritures en vol avant le rechargement : ${schreibungenWort(retour.schreibungen)}` };
+    }
+    if (auf.stumm) {
+      return { statut: "FAIL", lu: { karte: v, boite: auf.boite, toasts: auf.toasts, antwort: auf.antwort, schreibungen: retour.schreibungen },
+        grund: `la reouverture est ecrite et relue apres rechargement, mais ${stummGrund("↺ Vertrag wieder öffnen", auf.antwort)}` };
     }
     const heuteDerSeite = await tagDerSeite(page);
     return { statut: "PASS", lu: {
       partner: name, boite: auf.boite, motif_obligatoire: auf.boite.pflicht_erzwungen,
+      antwort_der_tuer: auf.antwort.antwort, antwort_nach_s: auf.antwort.nach_s,
       status_pastille: statusChip, karte_geraeumt: v.dim, tag_der_seite: heuteDerSeite,
       fakten_vorher: vorher.fakten, fakten_nachher: v.fakten,
       terme_efface: !!heuteDerSeite && !v.fakten.includes(heuteDerSeite),
@@ -1353,6 +1625,9 @@ export const GESTE = {
     // ============================================================
     const zielIst = Math.abs(istVorher - KORRIGIERT) < 0.005 ? KORRIGIERT + 25 : KORRIGIERT;
 
+    // (1) guette armee AVANT le ✎ ; la reponse de la porte n arrive qu apres
+    // les deux boites ET la commande entiere (une a trois minutes en file).
+    const marke = await toastWache(page);
     const clic = await zahlungKnopf(page, name, monat, "✎");
     if (!clic.ok) return { statut: "FAIL", lu: vorher, grund: `le ✎ de la ligne : ${clic.grund}` };
     // ① le MONTANT. La boite propose l Ist en place (`vorgabe`), on le remplace.
@@ -1364,14 +1639,12 @@ export const GESTE = {
       return { statut: boite2.gelesen ? "FAIL" : "BLOCKED", lu: { zeile: vorher, boite1: boite1.gelesen, boite2: boite2.gelesen || null },
         grund: `la seconde boite (le motif obligatoire) : ${boite2.grund}` };
     }
-    await warten(700);
-    const toasts = await toastsLesen(page);
-    const err = fehlerText(toasts);
-    if (err) {
-      return { statut: "BLOCKED", lu: { zeile: vorher, boite1: boite1.gelesen, boite2: boite2.gelesen, toasts },
-        grund: `la porte refuse la correction : « ${err} » (verrou du mois clos, ou montant refuse)` };
+    const antwort = await antwortAbwarten(page, marke);
+    if (antwort.refus) {
+      return { statut: "BLOCKED", lu: { zeile: vorher, boite1: boite1.gelesen, boite2: boite2.gelesen, toasts: antwort.toasts },
+        grund: `la porte refuse la correction : « ${antwort.refus} » (verrou du mois clos, ou montant refuse)` };
     }
-
+    // (2) relire SANS recharger.
     const nachher = await bis(page, ({ nom, m }) => {
       const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
       const k = [...document.querySelectorAll(".uk-bereich .uk-karte")]
@@ -1383,21 +1656,39 @@ export const GESTE = {
       return { da: true, monat: n(tds[0].innerText), soll: n(tds[1].innerText), ist: n(tds[2].innerText),
         differenz: n(tds[3].innerText), stand: chip ? n(chip.innerText) : null,
         standKlasse: chip ? n(chip.className) : null };
-    }, { nom: name, m: monat }, (x) => x.da && x.ist && x.ist !== vorher.ist, 30);
+    }, { nom: name, m: monat }, (x) => x.da && x.ist && x.ist !== vorher.ist, 45);
     if (!nachher.ok) {
-      return { statut: "FAIL", lu: { vorher, apres: nachher.lu, boite1: boite1.gelesen, boite2: boite2.gelesen },
-        grund: `30 s apres la confirmation, la colonne Ist de « ${monat} » n a pas bouge (elle porte encore « ${vorher.ist} »)` };
+      return { statut: "FAIL", lu: { vorher, apres: nachher.lu, boite1: boite1.gelesen, boite2: boite2.gelesen, toasts: antwort.toasts, antwort },
+        grund: `${antwortWort(antwort)}, et 45 s plus tard la colonne Ist de « ${monat} » n a pas bouge (elle porte encore « ${vorher.ist} »)` };
     }
-
+    // (3) la file a zero, UN rechargement, relire. La carte et la ligne sont
+    // nommees SEPAREMENT : le second tour rendait le meme mot pour un contrat
+    // disparu et pour une echeance disparue. Le format du mois a ete verifie
+    // dans le composant : la cellule rend `z.monat` tel quel, soit « 2026-10 »
+    // (UnterkunftVertraege.jsx:229 ; `monat` vient de `monthKey`,
+    // repository.js:1296-1298) — jamais « 10/2026 » ni « Okt. 2026 » — donc
+    // une ligne absente est une ecriture absente, pas un format ; les mois
+    // lus sont rendus dans le grund pour que le lecteur puisse en juger.
     const retour = await neuLaden(page, o, "📄");
-    if (!retour.ok) return { statut: "FAIL", lu: { name, monat }, grund: `apres rechargement, l onglet Verträge n est pas revenu : ${retour.grund}` };
+    if (!retour.ok) return { statut: "FAIL", lu: { name, monat, schreibungen: retour.schreibungen }, grund: `apres rechargement, l onglet Verträge n est pas revenu : ${retour.grund}` };
     const nach = await vertraegeLesen(page);
     const v = nach.vertraege.find((x) => x.name.includes(name) || name.includes(x.name));
-    const z = v && v.zahlungen.find((x) => x.monat.startsWith(monat));
-    if (!z) return { statut: "FAIL", lu: { karte: v || null }, grund: `l echeance « ${monat} » n est plus lisible apres rechargement` };
+    if (!v) {
+      return { statut: "FAIL", lu: { vertraege: nach.vertraege.map((x) => x.name), vor_neuladen: nachher.lu, schreibungen: retour.schreibungen, toasts: antwort.toasts, antwort },
+        grund: `la carte du contrat « ${name} » n est plus a l ecran apres rechargement (cartes lues : ${JSON.stringify(nach.vertraege.map((x) => x.name))}) · ${antwortWort(antwort)} · ecritures en vol avant le rechargement : ${schreibungenWort(retour.schreibungen)}` };
+    }
+    const z = v.zahlungen.find((x) => x.monat.startsWith(monat));
+    if (!z) {
+      return { statut: "FAIL", lu: { karte: v, monate_gelesen: v.zahlungen.map((x) => x.monat), vor_neuladen: nachher.lu, schreibungen: retour.schreibungen, toasts: antwort.toasts, antwort },
+        grund: `l echeance « ${monat} » n est plus dans l echeancier de « ${name} » apres rechargement (mois lus : ${JSON.stringify(v.zahlungen.map((x) => x.monat))}) · ${antwortWort(antwort)} · ecritures en vol avant le rechargement : ${schreibungenWort(retour.schreibungen)}` };
+    }
     if (!hatBetrag(z.ist, zielIst)) {
-      return { statut: "FAIL", lu: { zeile: z },
-        grund: `apres rechargement, la colonne Ist porte « ${z.ist} » et non ${zielIst},00 € : la correction n a pas ete ecrite` };
+      return { statut: "FAIL", lu: { zeile: z, vor_neuladen: nachher.lu, schreibungen: retour.schreibungen, toasts: antwort.toasts, antwort },
+        grund: `apres rechargement, la colonne Ist porte « ${z.ist} » et non ${zielIst},00 € alors que l ecran la montrait corrigee avant : la correction n a pas ete ecrite · ${antwortWort(antwort)} · ecritures en vol avant le rechargement : ${schreibungenWort(retour.schreibungen)}` };
+    }
+    if (antwort.stumm) {
+      return { statut: "FAIL", lu: { zeile: z, toasts: antwort.toasts, antwort, schreibungen: retour.schreibungen },
+        grund: `la correction est ecrite et relue apres rechargement, mais ${stummGrund("✎ korrigieren", antwort)}` };
     }
     if (z.soll !== vorher.soll) {
       return { statut: "FAIL", lu: { zeile: z, soll_vorher: vorher.soll },
@@ -1405,6 +1696,7 @@ export const GESTE = {
     }
     return { statut: "PASS", lu: {
       partner: name, monat,
+      antwort_der_tuer: antwort.antwort, antwort_nach_s: antwort.nach_s,
       boite_betrag: boite1.gelesen, boite_grund: boite2.gelesen,
       motif_obligatoire: boite2.gelesen.pflicht_erzwungen,
       vorgabe_war_der_ist: boite1.gelesen.vorgabe,
@@ -1444,42 +1736,47 @@ export const GESTE = {
     }
     const anzahlVorher = (bereit.lu.vertraege.find((x) => x.name === name) || { zahlungen: [] }).zahlungen.length;
 
+    // (1) guette armee avant le 🗑, reponse de la porte attendue longtemps.
+    const marke = await toastWache(page);
     const clic = await zahlungKnopf(page, name, monat, "🗑");
     if (!clic.ok) return { statut: "FAIL", lu: vorher, grund: `le 🗑 de la ligne : ${clic.grund}` };
     const boite = await frageBeantworten(page, "BE-Probe: Faelligkeit versehentlich angelegt (Bloc BE, Lot 2)");
     if (!boite.ok) return { statut: boite.gelesen ? "FAIL" : "BLOCKED", lu: { zeile: vorher, boite: boite.gelesen || null }, grund: `la boite « Fälligkeit löschen » : ${boite.grund}` };
-    await warten(700);
-    const toasts = await toastsLesen(page);
-    const err = fehlerText(toasts);
-    if (err) {
-      return { statut: "BLOCKED", lu: { zeile: vorher, boite: boite.gelesen, toasts },
-        grund: `la porte refuse la suppression : « ${err} » (le verrou du mois clos nomme le mois)` };
+    const antwort = await antwortAbwarten(page, marke);
+    if (antwort.refus) {
+      return { statut: "BLOCKED", lu: { zeile: vorher, boite: boite.gelesen, toasts: antwort.toasts },
+        grund: `la porte refuse la suppression : « ${antwort.refus} » (le verrou du mois clos nomme le mois)` };
     }
-
+    // (2) relire SANS recharger.
     const weg = await bis(page, ({ nom, m }) => {
       const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
       const k = [...document.querySelectorAll(".uk-bereich .uk-karte")]
         .find((x) => n((x.querySelector(".uk-name") || {}).innerText).includes(nom));
       const zeilen = k ? [...k.querySelectorAll("table tbody tr")].map((x) => n((x.querySelector("td") || {}).innerText)) : [];
       return { kartenDa: !!k, zeilen, nochDa: zeilen.some((t) => t.startsWith(m)) };
-    }, { nom: name, m: monat }, (x) => x.kartenDa && !x.nochDa, 30);
+    }, { nom: name, m: monat }, (x) => x.kartenDa && !x.nochDa, 45);
     if (!weg.ok) {
-      return { statut: "FAIL", lu: { zeile: vorher, boite: boite.gelesen, apres: weg.lu, toasts },
-        grund: `30 s apres la confirmation, l echeance « ${monat} » est toujours dans l echeancier (lu : ${JSON.stringify(weg.lu)})` };
+      return { statut: "FAIL", lu: { zeile: vorher, boite: boite.gelesen, apres: weg.lu, toasts: antwort.toasts, antwort },
+        grund: `${antwortWort(antwort)}, et 45 s plus tard l echeance « ${monat} » est toujours dans l echeancier (lu : ${JSON.stringify(weg.lu)})` };
     }
-
+    // (3) la file a zero, UN rechargement, relire.
     const retour = await neuLaden(page, o, "📄");
-    if (!retour.ok) return { statut: "FAIL", lu: { name, monat }, grund: `apres rechargement, l onglet Verträge n est pas revenu : ${retour.grund}` };
+    if (!retour.ok) return { statut: "FAIL", lu: { name, monat, schreibungen: retour.schreibungen }, grund: `apres rechargement, l onglet Verträge n est pas revenu : ${retour.grund}` };
     const nach = await vertraegeLesen(page);
     const v = nach.vertraege.find((x) => x.name.includes(name) || name.includes(x.name));
-    if (!v) return { statut: "FAIL", lu: { vertraege: nach.vertraege.map((x) => x.name) }, grund: `le contrat « ${name} » n est plus lisible apres rechargement` };
+    if (!v) return { statut: "FAIL", lu: { vertraege: nach.vertraege.map((x) => x.name), schreibungen: retour.schreibungen }, grund: `le contrat « ${name} » n est plus lisible apres rechargement · ecritures en vol avant le rechargement : ${schreibungenWort(retour.schreibungen)}` };
     const z = v.zahlungen.find((x) => x.monat.startsWith(monat));
     if (z) {
-      return { statut: "FAIL", lu: { zeile: z },
-        grund: `l echeance « ${monat} » revient apres rechargement : la suppression n a pas ete ecrite` };
+      return { statut: "FAIL", lu: { zeile: z, vor_neuladen: weg.lu, schreibungen: retour.schreibungen, toasts: antwort.toasts, antwort },
+        grund: `l echeance « ${monat} » revient apres rechargement alors que l ecran ne la montrait plus : la suppression n a pas ete ecrite · ${antwortWort(antwort)} · ecritures en vol avant le rechargement : ${schreibungenWort(retour.schreibungen)}` };
+    }
+    if (antwort.stumm) {
+      return { statut: "FAIL", lu: { boite: boite.gelesen, toasts: antwort.toasts, antwort, schreibungen: retour.schreibungen },
+        grund: `la suppression est ecrite et relue apres rechargement, mais ${stummGrund("🗑 Fälligkeit löschen", antwort)}` };
     }
     return { statut: "PASS", lu: {
       partner: name, monat, boite: boite.gelesen,
+      antwort_der_tuer: antwort.antwort, antwort_nach_s: antwort.nach_s,
       motif_obligatoire: boite.gelesen.pflicht_erzwungen, boite_gefahr: boite.gelesen.gefahr,
       betrag_in_der_frage: boite.gelesen.text, soll_vorher: vorher.soll,
       zeilen_vorher: anzahlVorher, zeilen_nachher: v.zahlungen.length,
@@ -1530,7 +1827,7 @@ export const GESTE = {
         if (sec.querySelector(".fgrid")) return { ok: true, schon: true };
         const b = [...sec.querySelectorAll(".uk-fakten button")].find((x) => n(x.innerText).startsWith("✏"));
         if (!b) return { ok: false, grund: "aucun bouton « ✏ » dans le panneau Regeln" };
-        b.scrollIntoView({ block: "center" }); b.click();
+        b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
         return { ok: true, schon: false };
       });
       if (!auf.ok) return auf;
@@ -1538,14 +1835,19 @@ export const GESTE = {
       if (!da.ok) return { ok: false, grund: "le panneau Regeln ne s ouvre pas en formulaire (aucun select portant option[value=\"fern\"]) en 10 s" };
       const pose = await feldSetzen(page, "regeln", 'input[type="number"][min="1"]', 0, String(wert));
       if (!pose.ok) return { ok: false, grund: `le champ « Vertragswarnung Tage vorher » : ${pose.grund}` };
+      // Le formulaire ne se referme qu APRES le retour de la commande
+      // (`regelnSpeichern`, UnterkunftVertraege.jsx:168-172 : await, puis
+      // setRegelForm(null), puis le toast) : on attend la reponse de la
+      // porte, longtemps, puis la fermeture.
+      const marke = await toastWache(page);
       const senden = await formularSenden(page, "regeln");
       if (!senden.ok) return { ok: false, grund: `« Speichern » : ${senden.grund}` };
+      const antwort = await antwortAbwarten(page, marke);
+      if (antwort.refus) return { ok: false, grund: `la porte refuse le reglage : « ${antwort.refus} »`, toasts: antwort.toasts };
       const zu = await bis(page, () => ({ form: !!document.querySelector('.uk-bereich .fgrid select option[value="fern"]') }), null, (x) => !x.form, 20);
-      const toasts = await toastsLesen(page);
-      const err = fehlerText(toasts);
-      if (err) return { ok: false, grund: `la porte refuse le reglage : « ${err} »`, toasts };
-      if (!zu.ok) return { ok: false, grund: "le formulaire des Regeln ne se referme pas apres « Speichern » : la porte n a pas rendu la main", toasts };
-      return { ok: true, toasts };
+      if (!zu.ok) return { ok: false, grund: `le formulaire des Regeln ne se referme pas apres « Speichern » : ${antwortWort(antwort)}, et la porte n a pas rendu la main`, toasts: antwort.toasts };
+      if (antwort.stumm) return { ok: false, grund: `le formulaire s est referme, mais ${stummGrund("Speichern", antwort)} — l ecran doit accuser (« Regeln gespeichert ✓ », UnterkunftVertraege.jsx:172)`, toasts: antwort.toasts };
+      return { ok: true, toasts: antwort.toasts, antwort };
     };
 
     const hin = await setzen(tageNeu);
@@ -1605,6 +1907,31 @@ export const GESTE = {
   "unterkunft-schwarzes-brett": async (page, o) => {
     const nav = await zuMitteilungen(page, o);
     if (!nav.ok) return { statut: "BLOCKED", lu: null, grund: nav.grund };
+    // ============================================================
+    //  LA SECTION ARRIVE APRES LA BARRE. `SchwarzesBrett` est un ecran charge
+    //  a la demande (`faul(() => import(".../SchwarzesBrett.jsx"))`,
+    //  App.jsx:312) monte par MsgsView pour TOUT profil de bureau, sans
+    //  condition de droit ni d Aushang visible (App.jsx:8714-8727 ; le droit
+    //  ne decide que du formulaire, `darfVerwalten`, SchwarzesBrett.jsx:247).
+    //  Tant que son morceau se telecharge, sa place est tenue par un
+    //  squelette `.skel-karte.skel-lade` (FaulerBildschirm.jsx:110-116), et
+    //  `zuMitteilungen` rend la main des que la barre des sujets est la. Le
+    //  second tour lisait la section UNE fois, tout de suite, et concluait a
+    //  son absence : on l attend, 40 s, comme on attend un onglet.
+    // ============================================================
+    const sek = await bis(page, () => ({
+      da: !!document.querySelector("section.anschlaege"),
+      skelett: !!document.querySelector(".skel-lade"),
+      leiste: !!document.querySelector(".msg-toolbar"),
+      fehler: !!document.querySelector(".hint .btn-prim"),
+    }), null, (x) => x.da, 40);
+    if (!sek.ok) {
+      return { statut: "BLOCKED", lu: sek.lu,
+        grund: `aucune section « section.anschlaege » (SCHWARZES BRETT) sur l ecran Mitteilungen en 40 s (lu : ${JSON.stringify(sek.lu)}) — elle se monte pour ce profil sans condition (MsgsView, App.jsx:8714) ; `
+          + (sek.lu && sek.lu.skelett ? "son squelette de chargement est encore la : le morceau `SchwarzesBrett.jsx` (faul, App.jsx:312) n est pas arrive"
+            : sek.lu && sek.lu.fehler ? "un bandeau d erreur avec « Neu laden » est rendu : le morceau n a pas pu etre charge (Grenze, FaulerBildschirm.jsx)"
+              : "ni squelette ni bandeau d erreur : le composant n a pas ete monte") };
+    }
     const vorher = await page.evaluate(() => {
       const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
       const sec = document.querySelector("section.anschlaege");
@@ -1617,7 +1944,7 @@ export const GESTE = {
           : null,
         aushaenge: [...sec.querySelectorAll(".an-item .an-item-titel")].map((x) => n(x.innerText).replace(/^📌\s*/, "")) };
     });
-    if (!vorher) return { statut: "BLOCKED", lu: null, grund: "aucune section « section.anschlaege » (SCHWARZES BRETT) sur l ecran Mitteilungen" };
+    if (!vorher) return { statut: "BLOCKED", lu: sek.lu, grund: "la section « section.anschlaege » (SCHWARZES BRETT) etait rendue puis a disparu avant d etre lue" };
     if (!vorher.formDa) {
       return { statut: "BLOCKED", lu: vorher,
         grund: "la section SCHWARZES BRETT se monte mais ne rend NI champ Titel NI bouton Veröffentlichen (.an-form absent) : `darfSchreiben(\"anschlaege\", drole)` refuse la publication a ce compte, alors que `SCHREIB_BEREICHE.anschlaege.standard` nomme « unterkunft » (roles.js:845-846)" };
@@ -1633,47 +1960,60 @@ export const GESTE = {
     };
     const fehlt = Object.entries(poses).find(([, x]) => !x.ok);
     if (fehlt) return { statut: "BLOCKED", lu: { poses }, grund: `le formulaire du Schwarzes Brett : ${fehlt[1].grund}` };
+    // (1) guette armee avant le clic, reponse de la porte attendue longtemps
+    // (« Anschlag am Schwarzen Brett veröffentlicht », SchwarzesBrett.jsx:128,
+    // ou `e.message` en err) ; (2) l Aushang dans la liste, sans recharger.
+    const marke = await toastWache(page);
     const senden = await formularSenden(page, "brett");
     if (!senden.ok) return { statut: "BLOCKED", lu: { poses }, grund: `« Veröffentlichen » : ${senden.grund}` };
-
+    const antwort = await antwortAbwarten(page, marke);
+    if (antwort.refus) return { statut: "BLOCKED", lu: { titel, poses, toasts: antwort.toasts }, grund: `la porte refuse la publication : « ${antwort.refus} »` };
     const kam = await bis(page, (t) => {
       const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
       const sec = document.querySelector("section.anschlaege");
       const titres = sec ? [...sec.querySelectorAll(".an-item .an-item-titel")].map((x) => n(x.innerText).replace(/^📌\s*/, "")) : [];
       return { da: titres.includes(t), titres: titres.slice(0, 20) };
-    }, titel, (x) => x.da, 30);
-    const toasts = await toastsLesen(page);
+    }, titel, (x) => x.da, 45);
     if (!kam.ok) {
-      const err = fehlerText(toasts);
-      return { statut: err ? "BLOCKED" : "FAIL", lu: { titel, apres: kam.lu, toasts },
-        grund: err ? `la porte refuse la publication : « ${err} »`
-          : `l Aushang « ${titel} » ne paraît pas dans la liste 30 s apres « Veröffentlichen » (lu : ${JSON.stringify(kam.lu)})` };
+      return { statut: "FAIL", lu: { titel, apres: kam.lu, toasts: antwort.toasts, antwort },
+        grund: `l Aushang « ${titel} » ne paraît pas dans la liste ${antwort.nach_s + 45} s apres « Veröffentlichen » (lu : ${JSON.stringify(kam.lu)}) · `
+          + (antwort.stumm ? stummGrund("Veröffentlichen", antwort) : antwortWort(antwort)) };
     }
-
-    const vol = await schreibungenAbwarten(page, 90);
-    await page.reload({ waitUntil: "networkidle2" });
+    // (3) la file a zero (deux releves, 120 s), UN rechargement, relire — la
+    // section se recharge a la demande, on l attend comme a l aller.
+    const ruhe = await schreibungenRuhen(page, 120);
+    try { await page.reload({ waitUntil: "networkidle2" }); }
+    catch (e) { return { statut: "FAIL", lu: { titel, schreibungen: ruhe }, grund: `le rechargement a echoue : ${String((e && e.message) || e).slice(0, 120)}` }; }
     await warten(1500);
     const zurueck = await zuMitteilungen(page, o);
-    if (!zurueck.ok) return { statut: "FAIL", lu: { titel }, grund: `apres rechargement, l ecran Mitteilungen n est pas revenu : ${zurueck.grund}` };
+    if (!zurueck.ok) return { statut: "FAIL", lu: { titel, schreibungen: ruhe }, grund: `apres rechargement, l ecran Mitteilungen n est pas revenu : ${zurueck.grund}` };
     const nach = await bis(page, (t) => {
       const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
       const sec = document.querySelector("section.anschlaege");
-      if (!sec) return { da: false, sec: false };
+      if (!sec) return { da: false, sec: false, skelett: !!document.querySelector(".skel-lade") };
       const item = [...sec.querySelectorAll(".an-item")]
         .find((x) => n((x.querySelector(".an-item-titel") || {}).innerText).replace(/^📌\s*/, "") === t);
       return { sec: true, da: !!item, zeile: item ? n(item.innerText).slice(0, 320) : null,
         anzahl: sec.querySelectorAll(".an-item").length };
-    }, titel, (x) => x.da, 30);
+    }, titel, (x) => x.da, 45);
     if (!nach.ok) {
-      return { statut: "FAIL", lu: { titel, apres_neuladen: nach.lu, schreibungen: vol },
-        grund: `apres rechargement, l Aushang « ${titel} » n est plus au mur : la publication n a pas ete ecrite` };
+      return { statut: "FAIL", lu: { titel, apres_neuladen: nach.lu, vor_neuladen: kam.lu, schreibungen: ruhe, toasts: antwort.toasts, antwort },
+        grund: (nach.lu && !nach.lu.sec
+          ? `apres rechargement, la section SCHWARZES BRETT n est pas revenue en 45 s (lu : ${JSON.stringify(nach.lu)})`
+          : `apres rechargement, l Aushang « ${titel} » n est plus au mur alors que la liste le portait avant : la publication n a pas ete ecrite`)
+          + ` · ${antwortWort(antwort)} · ecritures en vol avant le rechargement : ${schreibungenWort(ruhe)}` };
+    }
+    if (antwort.stumm) {
+      return { statut: "FAIL", lu: { titel, zeile: nach.lu.zeile, toasts: antwort.toasts, antwort, schreibungen: ruhe },
+        grund: `l Aushang est publie et relu apres rechargement, mais ${stummGrund("Veröffentlichen", antwort)} — l ecran doit accuser (SchwarzesBrett.jsx:128)` };
     }
     retenu.aushang = titel;
     return { statut: "PASS", lu: {
       titel, abschnitt: vorher.titel, zielgruppen_im_wahlfeld: vorher.felder && vorher.felder.zielgruppen,
       gewaehlte_zielgruppe: "dispo", gueltig_bis: "2026-10-08",
-      aushaenge_vorher: vorher.aushaenge.length, aushaenge_nachher: nach.lu.anzahl,
-      zeile: nach.lu.zeile, nach_neuladen: true, schreibungen: vol, uhr: zurueck.uhr,
+      antwort_der_tuer: antwort.antwort, antwort_nach_s: antwort.nach_s,
+      abschnitt_gewartet: sek.lu, aushaenge_vorher: vorher.aushaenge.length, aushaenge_nachher: nach.lu.anzahl,
+      zeile: nach.lu.zeile, nach_neuladen: true, schreibungen: ruhe, uhr: zurueck.uhr,
     } };
   },
 
@@ -1736,7 +2076,7 @@ export const GESTE = {
       const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
       const b = document.querySelector(".msgs-list .msgs-item");
       if (!b) return null;
-      b.scrollIntoView({ block: "center" }); b.click();
+      b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
       return { gewaehlt: n(b.innerText).slice(0, 60) };
     });
     await warten(900);
