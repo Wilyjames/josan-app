@@ -407,11 +407,13 @@ async function zielAnlegen(page, o, titel, { periode = "tag", datum = null, roll
   if (!abgeschickt) return { ok: false, grund: "le bouton « Speichern » (.koo-form .kf-lt-akt .btn-prim) est absent ou desactive" };
 
   // L EFFET, jamais le clic : le formulaire se referme et la carte parait.
-  const da = await bisWahr(() => zielLesen(page, titel), (z) => z.da, 30);
-  await schreibungenAbwarten(page, 45);
+  // 17.09 : 240 s, pas 30 — la commande rend la main apres une a trois
+  // minutes sous le balayage, et la carte ne parait qu a son retour.
+  const da = await bisWahr(() => zielLesen(page, titel), (z) => z.da, 240);
+  const vol = await schreibungenAbwarten(page, 60);
   if (!da.ok) {
     return { ok: false, tag,
-      grund: `le Ziel « ${titel} » n apparait pas dans la liste apres l enregistrement (jour de la page : ${tag})`,
+      grund: `le Ziel « ${titel} » n apparait pas dans la liste 240 s apres l enregistrement (jour de la page : ${tag} ; ecritures en vol au verdict : ${vol.inFlight})`,
       gelesen: da.wert };
   }
   return { ok: true, schon: false, tag, gelesen: da.wert };
@@ -550,6 +552,11 @@ async function berichtSenden(page, o, titel, text) {
 
   // ② LE FORMULAIRE SE REFERME — `setF(null)` n arrive qu apres un depot
   // reussi (TodoEcke.jsx `senden`), un refus laisse la saisie et un toast.
+  // 17.09 : sous le balayage la commande met une a trois minutes a rendre
+  // la main (magasin serialise, Verlauf et cloches enchaines) ; 30 s
+  // jugeaient une ecriture encore en file, et le rouge disait « la porte a
+  // refuse » sans qu aucun refus n ait ete lu. On attend jusqu a 240 s, et
+  // le motif dit ce qui restait en vol.
   const zu = await bisWahr(
     () => page.evaluate(() => {
       const sek = [...document.querySelectorAll("section.sec")].find((s) => {
@@ -558,9 +565,9 @@ async function berichtSenden(page, o, titel, text) {
       });
       return sek ? !sek.querySelector(".fp-form") : null;
     }),
-    (x) => x === true, 30);
-  await schreibungenAbwarten(page, 45);
-  if (!zu.ok) return { ok: false, grund: `le formulaire du Bericht « ${titel} » ne se referme pas : la porte a refuse le depot` };
+    (x) => x === true, 240);
+  const vol = await schreibungenAbwarten(page, 60);
+  if (!zu.ok) return { ok: false, grund: `le formulaire du Bericht « ${titel} » ne se referme pas en 240 s : la porte a refuse le depot ou n a pas rendu la main (ecritures en vol au moment du verdict : ${vol.inFlight})` };
 
   // ③ L EFFET, LA OU LE RAPPORT VIT VRAIMENT. « Meine Berichte » ne montre
   // que les TROIS derniers de l Abteilung : un rapport parfaitement enregistre
