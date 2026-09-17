@@ -26,7 +26,10 @@ export const probe = {
   joue: async (page, o) => {
     const gesten = gestenLesen();
     if (!(await anfang(page, o))) {
-      for (const g of gesten) gesteErgebnis(o, g, "BLOCKED", null, "session absente");
+      // 17.09.2026 — le motif de anfang() se rend avec le BLOCKED : un
+      // formulaire de connexion est une session perdue, « aucune barre de
+      // travail en 60s » est une app qui ne s est pas posee (memoire).
+      for (const g of gesten) gesteErgebnis(o, g, "BLOCKED", null, "session absente — " + (anfang.letzterGrund || "motif non rendu par anfang()"));
       return;
     }
     o.mesure("bloc-be", { profil: "lnb", gefragt: gesten.length, bekannt: Object.keys(GESTE).length });

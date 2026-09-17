@@ -53,8 +53,17 @@ export const seitenText = (page) => page.evaluate(() => {
  *  et c'est un fait mesuré (`profil_einzig`), pas un défaut. */
 export async function anfang(page, o) {
   await page.goto(o.base, { waitUntil: "networkidle2" });
-  const maison = await aufDerMaison(page, o);
+  // 17.09.2026 — LE MOTIF NE SE JETTE PLUS, ET L ATTENTE VAUT 60 s. Le master
+  // du second tour a rendu trente-deux « session absente » en 35 s : la
+  // machine etait a 242 Mo libres, l app ne s etait pas posee en 25 s, et
+  // aufDerMaison le DISAIT (« aucune barre de travail en 25s — dernier ecran
+  // lu : … ») ; la recette montee (be-montieren) ne recevait qu un booleen.
+  // Le motif est garde sur la fonction (anfang.letzterGrund) pour que le
+  // BLOCKED nomme ce que l ecran montrait : un formulaire de connexion est
+  // une session perdue, un ecran vide est une machine sans memoire.
+  const maison = await aufDerMaison(page, o, 60);
   o.ok(maison.ok, `session connectée${maison.ok ? "" : " — " + maison.grund}`);
+  anfang.letzterGrund = maison.ok ? "" : maison.grund;
   if (!maison.ok) return false;
   const profil = await page.evaluate(() => ({
     nav: !!document.querySelector(".side-nav"),
