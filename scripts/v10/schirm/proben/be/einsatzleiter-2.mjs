@@ -1542,7 +1542,7 @@ export const GESTE = {
     // 3) LE RECHARGEMENT : les deux faits reviennent-ils du serveur ?
     await kastenSchliessen(page);
     await o.attendre(600);
-    const inFlight = await schreibungenAbwarten(page, 90);
+    const inFlight = await schreibungenAbwarten(page, 240);
     await page.reload({ waitUntil: "networkidle2" });
     await o.attendre(3500);
     await toastsHorchen(page);

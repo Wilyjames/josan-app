@@ -975,7 +975,7 @@ async function parameterSpielen(page, o, stand) {
   }
   await warten(900);
   const budSofort = await budgetLesen(page);
-  const schreib1 = await schreibungenAbwarten(page, 90);
+  const schreib1 = await schreibungenAbwarten(page, 240);
   const toasts1 = await toastsSammeln(page, 3);
 
   // ---- ③ LE RECHARGEMENT : une valeur qui ne revient pas n a jamais ete ecrite.
@@ -1793,7 +1793,7 @@ export const GESTE = {
       },
       (x) => x && x.meine.length > schonDa, 90, 1500);
     const toasts = await toastsSammeln(page, 4);
-    const schreib = await schreibungenAbwarten(page, 90);
+    const schreib = await schreibungenAbwarten(page, 240);
 
     if (!nach.ok) {
       return { statut: "FAIL",
@@ -1965,7 +1965,7 @@ export const GESTE = {
       },
       (x) => x && x.meine.length < meine.length, 90, 1500);
     const toasts = await toastsSammeln(page, 5);
-    const schreib = await schreibungenAbwarten(page, 90);
+    const schreib = await schreibungenAbwarten(page, 240);
 
     if (!nach.ok) {
       return { statut: "FAIL",

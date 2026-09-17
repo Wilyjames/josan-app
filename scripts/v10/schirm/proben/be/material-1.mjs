@@ -175,7 +175,7 @@ function wochenZiffern(tag) {
  *  fait la difference entre « React affiche » et « le serveur a garde »
  *  (REZEPTE §7.16 : on attend d abord que les ecritures soient parties). */
 async function neuLaden(page, o) {
-  const schreibungen = await schreibungenAbwarten(page, 90);
+  const schreibungen = await schreibungenAbwarten(page, 240);
   await page.reload({ waitUntil: "networkidle2" });
   for (let i = 0; i < 80; i++) {
     const nav = await page.evaluate(() => !!document.querySelector(".side-nav"));

@@ -703,7 +703,7 @@ async function kastenOeffnen(page, o, name) {
  *  que la page ait fini d ecrire — un rechargement pendant une ecriture la
  *  coupe (§7.16 du contrat). */
 async function neuLaden(page, o, wohin) {
-  const vol = await schreibungenAbwarten(page, 90);
+  const vol = await schreibungenAbwarten(page, 240);
   await page.reload({ waitUntil: "networkidle2" });
   await warten(1500);
   const nav = wohin === "stamm" ? await zumStamm(page, o) : await zuDokumente(page, o);

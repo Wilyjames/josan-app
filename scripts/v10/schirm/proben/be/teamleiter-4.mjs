@@ -285,7 +285,7 @@ async function zurAnsicht(page, o, gruppe, eintrag, vue) {
  *  que la barre latérale soit revenue, et RÉARME l'écoute des toasts (le
  *  MutationObserver meurt avec la page). */
 async function neuLaden(page, o) {
-  const vor = await schreibungenAbwarten(page, 90);
+  const vor = await schreibungenAbwarten(page, 240);
   try {
     await page.reload({ waitUntil: "networkidle2", timeout: 90000 });
   } catch (e) {

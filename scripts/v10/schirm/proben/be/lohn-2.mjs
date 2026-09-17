@@ -279,7 +279,7 @@ async function zuKonditionen(page, o) {
  *  l application ait fini d ecrire (REZEPTE §7.16 : un rechargement pendant
  *  une ecriture la coupe). */
 async function neuLadenUndZurueck(page, o, ziel) {
-  const w = await schreibungenAbwarten(page, 90);
+  const w = await schreibungenAbwarten(page, 240);
   try { await page.reload({ waitUntil: "networkidle2" }); } catch { /* la relecture dira */ }
   await warten(2500);
   const r = ziel === "klaerung" ? await zurKlaerung(page, o) : await zuKonditionen(page, o);

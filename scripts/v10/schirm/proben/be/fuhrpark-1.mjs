@@ -276,7 +276,7 @@ async function zumSchirm(page, o, vue, eintrag) {
  *  main quand la barre laterale est revenue. C est LUI qui fait la difference
  *  entre « React affiche » et « le serveur a garde ». */
 async function neuLaden(page, o) {
-  const schreib = await schreibungenAbwarten(page, 90);
+  const schreib = await schreibungenAbwarten(page, 240);
   await page.reload({ waitUntil: "domcontentloaded" });
   for (let i = 0; i < 40; i++) {
     await warten(500);

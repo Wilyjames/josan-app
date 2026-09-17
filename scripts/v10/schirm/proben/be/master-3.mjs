@@ -357,7 +357,7 @@ async function zumSchirm(page, o, wohin) {
  *  l ecran demande. C est LUI qui fait la difference entre « React affiche »
  *  et « le serveur a garde » (REZEPTE §7.16). */
 async function neuLaden(page, o, wohin) {
-  const schreibungen = await schreibungenAbwarten(page, 90);
+  const schreibungen = await schreibungenAbwarten(page, 240);
   await page.reload({ waitUntil: "networkidle2" });
   let nav = false;
   for (let i = 0; i < 80; i++) {

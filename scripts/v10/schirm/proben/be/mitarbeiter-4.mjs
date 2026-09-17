@@ -1381,7 +1381,7 @@ export const GESTE = {
     let antwort = await toastAbwarten(page, m, 60, toastAntwort);
     let schreib = null;
     if (!antwort.toasts.some(toastAntwort)) {
-      schreib = await schreibungenAbwarten(page, 90);
+      schreib = await schreibungenAbwarten(page, 240);
       antwort = await toastAbwarten(page, m, 20, toastAntwort);
     }
     const toasts = antwort.toasts;

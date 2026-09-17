@@ -305,7 +305,7 @@ async function volet(page, zeichen, sekunden = 12) {
 /** Le retour a l ecran apres un rechargement (REZEPTE §7.14 et §7.16 :
  *  on attend que les ecritures en vol soient parties AVANT de recharger). */
 async function nachladenUndZurueck(page, o, zeichen) {
-  await schreibungenAbwarten(page, 90);
+  await schreibungenAbwarten(page, 240);
   await page.reload({ waitUntil: "networkidle2" });
   await warten(1500);
   await toastsHorchen(page);

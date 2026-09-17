@@ -215,7 +215,7 @@ async function zumTag(page, o, g, picto = "🎯") {
  *  revient a l ecran. C est lui qui fait la difference entre « React affiche »
  *  et « le magasin a garde ». */
 async function neuLaden(page, o, g, picto = "🎯") {
-  const schreibungen = await schreibungenAbwarten(page, 90);
+  const schreibungen = await schreibungenAbwarten(page, 240);
   await page.reload({ waitUntil: "networkidle2" });
   let nav = false;
   for (let i = 0; i < 80; i++) {

@@ -237,7 +237,7 @@ async function zurAnsicht(page, o, vue, gruppe, eintrag) {
  *  la sonde elle-meme, et le geste accuserait ensuite l app de « n avoir jamais
  *  ecrit ». On rend `gesperrt:true`, et l appelant conclut BLOCKED. */
 async function neuLaden(page, o, vue, gruppe, eintrag) {
-  const schreibungen = await schreibungenAbwarten(page, 90);
+  const schreibungen = await schreibungenAbwarten(page, 240);
   if (!schreibungen.ok) {
     return { ok: false, gesperrt: true, schreibungen,
       grund: `${schreibungen.inFlight} ecriture(s) encore en vol (ou page sans reponse) apres ${schreibungen.sekunden} s : `

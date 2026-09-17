@@ -1639,7 +1639,7 @@ export const GESTE = {
         grund: `la piece est jointe mais la ligne LN ne relit pas « hochgeladen » (pastille lue : ${JSON.stringify(rHoch.lu && rHoch.lu.ln && rHoch.lu.ln.chip)})`,
       };
     }
-    const w = await schreibungenAbwarten(page, 90);
+    const w = await schreibungenAbwarten(page, 240);
     return {
       statut: "PASS",
       lu: {

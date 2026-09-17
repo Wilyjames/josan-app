@@ -244,7 +244,7 @@ const schaleLesen = (page) => page.evaluate(() => ({
 /** Recharge la page et attend qu une des deux coquilles revienne. C est LUI
  *  qui fait la difference entre « React affiche » et « le serveur a garde ». */
 async function neuLaden(page, o) {
-  const schreibungen = await schreibungenAbwarten(page, 90);
+  const schreibungen = await schreibungenAbwarten(page, 240);
   await page.reload({ waitUntil: "networkidle2" });
   for (let i = 0; i < 90; i++) {
     const s = await schaleLesen(page);

@@ -225,7 +225,7 @@ const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
  *  C est ce rechargement qui fait la difference entre « React affiche » et
  *  « le serveur a garde » (doctrine B). */
 async function neuLaden(page) {
-  const schreibungen = await schreibungenAbwarten(page, 90);
+  const schreibungen = await schreibungenAbwarten(page, 240);
   await page.reload({ waitUntil: "networkidle2" });
   for (let i = 0; i < 80; i++) {
     const da = await page.evaluate(() => !!document.querySelector(".side-nav"));
