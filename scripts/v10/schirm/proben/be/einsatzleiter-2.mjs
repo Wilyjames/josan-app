@@ -22,28 +22,60 @@
 //  LA CHAINE DE CE LOT, ET POURQUOI ELLE EST DANS CET ORDRE.
 //
 //  Les cinq fonctions « Bestätigungen » n ont d objet que s il reste des
-//  hommes QUI N ONT PAS ENCORE CONFIRME. Or la campagne des quatorze jours
-//  a ete jouee jusqu au bout : sur les semaines du 24.09 au 07.10 tout le
-//  monde a repondu, et le board rend « Alle eingeplanten Mitarbeiter haben
-//  ihre Woche bestätigt ». Fabriquer la precondition A L ECRAN, c est
-//  exactement ce que la premiere fonction du lot fait deja : la fiche de
-//  « Woche kopieren → +7 Tage » dit mot pour mot « Chaque homme copié reçoit
-//  une nouvelle cloche de Bestätigung sur la semaine +7 comme s il venait
-//  d être posé ». La copie est donc jouee EN PREMIER, et la semaine qu elle
-//  cree devient la SEMAINE DE TRAVAIL de tout le lot :
+//  hommes QUI N ONT PAS ENCORE CONFIRME, et « mit Auto », le Material et la
+//  Stellungnahme n ont de sens que sur un Kasten qui porte un homme. La
+//  campagne des quatorze jours a ete jouee jusqu au bout : sur les semaines
+//  du 24.09 au 07.10 tout le monde a repondu. La precondition se FABRIQUE
+//  donc a l ecran, et c est la regle du 13.09 qui dit comment : le lot pose
+//  SON PROPRE OBJET, marque a son nom, et le relit ; il ne touche jamais un
+//  objet de la campagne de facon irreversible ; rejoue, il reconnait son
+//  fait d hier au lieu de le dupliquer.
 //
-//   1. copier la derniere semaine  → une semaine +7 pleine, tout le monde
-//      « offen » dessus, et aucun chiffre de l oracle VT2609 touche (la
-//      semaine creee tombe APRES le 07.10, hors de la fenetre du cahier) ;
-//   2. mit Auto + Material, sur un Kasten de CETTE semaine ;
+//  LA SEMAINE DE TRAVAIL EST CELLE DU GESTE (`g.tag`, l horloge de test :
+//  le 07.10.2026), c est-a-dire la semaine du 05.10 au 11.10 — une semaine
+//  que le selecteur OFFRE et qui porte des Schichten VT2609 (lundi 05.10 et
+//  mardi 06.10 dans le monde joue ; rien du monde apres le 07.10). Le
+//  Kasten du lot, « BE-EL2 Probekasten <jour du geste> », se pose sur le
+//  PREMIER JOUR QUI SUIT le jour du geste (jeudi 08.10, colonne 3) : ses
+//  Schichten sont A VENIR (la saisie d une reponse n exige alors aucun
+//  motif, la relance a un sens), la colonne ne porte aucune carte du monde,
+//  et elle n est ni la colonne du lot 1 (le jour du geste) ni son second
+//  jour (+2). Les hommes qu on y pose sont des hommes du monde, libres ce
+//  jour la ; chacun recoit par la une Schicht « offen », et c est elle que
+//  le board des non confirmes montre.
+//
+//   1. copier la derniere semaine — l ancre 1 telle que sa fiche la decrit,
+//      jugee sur SES faits ; la semaine copiee n est PLUS la semaine de
+//      travail du lot (voir ci-dessous pourquoi) ;
+//   2. mit Auto + Material, sur le Kasten du lot ;
 //   3. bandeau Stellungnahme, sur le meme Kasten (l affaire se pose d abord
 //      a l ecran « Notation & Stellungnahme », qui est dans son menu) ;
 //   4. et 5. deux lectures pures (Fuhrpark, Wochen-Übersicht & Bilanz) ;
-//   6. a 10. le board des non confirmes de la semaine de travail.
+//   6. a 10. le board des non confirmes de la semaine du geste, sur les
+//      hommes du Kasten du lot et sur eux seuls.
 //
 //  Chaque fonction est NEANMOINS autonome : `arbeitsWoche()` retrouve la
-//  semaine de travail, et la cree par la copie si le geste 1 n a pas ete
-//  joue. Le pupitre peut donc rejouer une ancre seule.
+//  semaine du geste dans le selecteur, `arbeitsKasten()` retrouve le Kasten
+//  du lot par son nom et le pose s il manque. Le pupitre peut donc rejouer
+//  une ancre seule.
+//
+//  POURQUOI LA SEMAINE COPIEE NE PORTE PLUS LE LOT (17.09.2026, 2e tour).
+//  Le lot copiait la derniere semaine du selecteur et travaillait sur la
+//  copie. Au premier tour, la copie de 05.10-11.10 a donne 12.10-18.10 et
+//  tout a passe. Au second, la copie de CETTE copie a donne 19.10-25.10
+//  (le toast le dit, sept semaines au selecteur) — et des l ancre suivante
+//  la semaine n etait plus dans le selecteur : sept BLOCKED d un coup, sur
+//  les quantiemes [19..25]. Le selecteur (App.jsx:2021-2038, `WeekPicker`)
+//  rend `data.weeks` tel quel ; cette liste est REMPLACEE par l index du
+//  serveur a chaque relecture complete (App.jsx:1086-1100 : `tout ||
+//  key === "plan:index"`, le filet des 15 s et chaque `visibilitychange`),
+//  et une semaine que `persistAll` (App.jsx:1356) n a pas reussi a inscrire
+//  dans `plan:index` en sort sans un mot. Travailler sur une semaine qui
+//  n existe que par une ecriture de la recette, c est travailler sur un
+//  objet que le serveur peut reprendre a tout moment ; et une semaine de
+//  plus a chaque tour, apres le cahier, n est de toute facon pas « le fait
+//  d hier reconnu ». La semaine du geste, elle, est offerte par le
+//  selecteur avant que le lot ne fasse quoi que ce soit.
 //
 //  ------------------------------------------------------------
 //  CE QUI EST LU DANS LE CODE, JAMAIS DEVINE.
@@ -119,7 +151,8 @@ import {
 import { naviZu } from "../_a9-navi.mjs";
 import {
   wochenKopf, kartenLesen, karteOeffnen, tagAbschnitt, kastenLesen,
-  kastenSchliessen, feldSetzen, toastsHorchen, toastsHolen,
+  kastenSchliessen, kastenAnlegen, feldSetzen, feldVerlassen, toastsHorchen, toastsHolen,
+  tagIndex, montagVon, wochenTage,
 } from "../_rz-el-gemeinsam.mjs";
 
 // ------------------------------------------------------------
@@ -129,19 +162,53 @@ import {
 // ------------------------------------------------------------
 const SCHREIBEN_MS = 2100;
 
-/** L etat partage par les dix fonctions du lot : la semaine de travail, le
- *  Kasten ouvert, les noms deja employes. Le montage joue les gestes d un
- *  profil dans UNE session : ce qu une ancre pose, la suivante le retrouve.
+/** L etat partage par les dix fonctions du lot : la semaine du geste telle
+ *  que le selecteur l offre, le Kasten du lot, les noms deja employes. Le
+ *  montage joue les gestes d un profil dans UNE session : ce qu une ancre
+ *  pose, la suivante le retrouve — mais chaque valeur est RELUE a l ecran
+ *  avant d etre employee, jamais crue sur parole (un index de selecteur
+ *  bouge des qu une semaine s intercale).
+ *
+ *  `kopie` est ce que l ancre 1 a cree ; elle ne sert qu au rapport. La
+ *  semaine copiee n est plus la semaine de travail (voir l en-tete).
+ *
+ *  `beNamen` : les hommes que CE LOT a poses sur son Kasten. Les cinq
+ *  ancres du board ne saisissent, ne valident et n ecartent que pour eux —
+ *  un homme de la campagne en attente sur la meme semaine n est jamais
+ *  touche, et sa presence se DIT.
  *
  *  `marke` est la MARQUE DE CE LAUF : elle n appartient qu a cette execution
  *  et sert a nommer ce que la recette fabrique elle-meme (la position de
  *  Material). Sans elle, une recette ecrivait le nom d un article DU MONDE,
- *  que la copie de semaine avait deja recopie dans le bloc — et l ancre
- *  rendait PASS en retrouvant une ligne qu elle n avait pas posee. */
+ *  deja present dans le bloc — et l ancre rendait PASS en retrouvant une
+ *  ligne qu elle n avait pas posee. */
 const ZUSTAND = {
-  woche: null, kasten: null, zuValidieren: null, benutzteNamen: new Set(),
+  woche: null, kasten: null, kopie: null, zuValidieren: null,
+  benutzteNamen: new Set(), beNamen: new Set(),
   marke: new Date().toISOString().replace(/[-:]/g, "").slice(0, 15),
 };
+
+// ------------------------------------------------------------
+//  LES CONSTANTES DU LOT. Le jour du geste vient du geste lui-meme
+//  (`g.tag`, pose par le joueur avec l horloge de test) ; le repli est le
+//  dernier jour du cahier. Le nom du Kasten porte ce jour : deux laufs de
+//  jours differents ne se marchent pas dessus, et un rejeu du meme jour
+//  retrouve exactement son objet.
+// ------------------------------------------------------------
+const STANDARD_TAG = "2026-10-07";
+const tagVon = (g) => (g && g.tag) || STANDARD_TAG;
+const titelVon = (g) => `BE-EL2 Probekasten ${tagVon(g)}`;
+/** L horaire du Kasten du lot : `weekEinsaetze` (woche.js:385) ne fait un
+ *  Einsatz d une cellule que si le jour porte un horaire, un client, une
+ *  A-Nr ou un titre ; l horaire donne en plus au board son « temps qui
+ *  reste » (stundenBisNaechste) et a `schichtEnde` sa fin. Le format est
+ *  celui du placeholder du champ (App.jsx:6093, « 07:00-15:00 »). */
+const UHRZEIT = "08:00-16:00";
+/** La colonne du Kasten du lot : le premier jour de la semaine du geste
+ *  qui SUIT le jour du geste (ses Schichten sont a venir), ou le jour
+ *  lui-meme quand c est un dimanche. Jamais la colonne du lot 1 (le jour du
+ *  geste) ni son second jour (+2). */
+const spalteVon = (g) => { const d = tagIndex(tagVon(g)); if (d == null) return 3; return d < 6 ? d + 1 : d; };
 
 const gleicheTage = (a, b) => Array.isArray(a) && Array.isArray(b) && a.length === 7
   && b.length === 7 && a.every((x, i) => x === b[i]);
@@ -513,98 +580,307 @@ async function wocheKopieren(page, o) {
   return { ok: false, schritte, grund: letzterGrund };
 }
 
-/** LA SEMAINE DE TRAVAIL DU LOT. Elle est celle que la copie vient de
- *  creer ; si l ancre 1 n a pas ete jouee, on la cree ici, par le MEME
- *  geste d ecran. Rend { ok, index, tage, karten } ou un motif. */
-async function arbeitsWoche(page, o) {
-  if (ZUSTAND.woche) {
-    const nav = await zumPlan(page, o);
-    if (!nav.ok) return { ok: false, grund: `le Wochenplan n est pas atteint : ${nav.grund}` };
-    await o.attendre(700);
-    let kopf = await wochenKopf(page);
-    if (!gleicheTage(kopf.tage, ZUSTAND.woche.tage)) {
-      const w = await wocheWaehlen(page, o, ZUSTAND.woche.index);
-      kopf = w.kopf;
-      if (!gleicheTage(kopf.tage, ZUSTAND.woche.tage)) {
-        // L index a bouge (une semaine s est intercalee) : on la cherche.
-        const ueb = await wochenUebersicht(page, o);
-        const treffer = ueb.liste.find((x) => gleicheTage(x.tage, ZUSTAND.woche.tage));
-        if (!treffer) return { ok: false, grund: `la semaine de travail (quantiemes ${JSON.stringify(ZUSTAND.woche.tage)}) n est plus dans le selecteur de semaine` };
-        ZUSTAND.woche.index = treffer.index;
-        await wocheWaehlen(page, o, treffer.index);
-      }
-    }
-    return { ok: true, ...ZUSTAND.woche, wie: "deja ouverte" };
+/** LA SEMAINE DE TRAVAIL DU LOT : celle du jour du geste, retrouvee dans
+ *  le selecteur par ses SEPT QUANTIEMES (des chiffres, dans toutes les
+ *  langues), jamais par un index qu on aurait retenu — une semaine qui
+ *  s intercale le decale. Elle n est PAS creee ici : le lot vise une
+ *  semaine que le selecteur offre deja et qui porte des Schichten de la
+ *  campagne ; si elle n y est pas, c est un fait a dire, pas a reparer
+ *  (l app elle-meme cree la semaine courante au demarrage quand elle
+ *  manque, décision 25 du 05.09, App.jsx:940). Rend { ok, index, tage, kw,
+ *  montag } ou un motif qui nomme les semaines offertes. */
+async function arbeitsWoche(page, o, g) {
+  const soll = wochenTage(tagVon(g));
+  const montag = montagVon(tagVon(g));
+  if (soll.length !== 7 || !montag) return { ok: false, grund: `le jour du geste « ${tagVon(g)} » n est pas une date lisible` };
+  const nav = await zumPlan(page, o);
+  if (!nav.ok) return { ok: false, grund: `le Wochenplan n est pas atteint : ${nav.grund}` };
+  await o.attendre(700);
+  let kopf = await wochenKopf(page);
+  if (gleicheTage(kopf.tage, soll)) {
+    ZUSTAND.woche = { index: kopf.gewaehlt, tage: soll, kw: kopf.kw, montag };
+    return { ok: true, ...ZUSTAND.woche, wie: "deja affichee" };
   }
-  const kop = await wocheKopieren(page, o);
-  if (!kop.ok) return { ok: false, grund: `la semaine de travail n a pas pu etre creee par la copie : ${kop.grund}` };
-  ZUSTAND.woche = { index: kop.ziel.index, tage: kop.ziel.tage, kw: kop.ziel.kw, karten: kop.ziel.karten };
-  return { ok: true, ...ZUSTAND.woche, wie: "creee par la copie (+7)" };
+  // L index retenu d abord (un seul changement de selecteur), la liste
+  // entiere ensuite : c est la seule lecture qui ne devine rien.
+  if (ZUSTAND.woche && ZUSTAND.woche.index != null) {
+    const w = await wocheWaehlen(page, o, ZUSTAND.woche.index);
+    if (gleicheTage(w.kopf.tage, soll)) {
+      ZUSTAND.woche = { index: ZUSTAND.woche.index, tage: soll, kw: w.kopf.kw, montag };
+      return { ok: true, ...ZUSTAND.woche, wie: "index retenu" };
+    }
+  }
+  const ueb = await wochenUebersicht(page, o);
+  const treffer = ueb.liste.find((x) => gleicheTage(x.tage, soll));
+  if (!treffer) {
+    return {
+      ok: false,
+      grund: `la semaine du geste (lundi ${montag}, quantiemes ${JSON.stringify(soll)}) n est pas offerte par le selecteur de semaine, qui rend ${ueb.anzahl} option(s) : ${JSON.stringify(ueb.liste.map((x) => x.tage))}. Ce lot ne cree pas de semaine : il vise celle que l app offre au jour de l horloge de test.`,
+      angeboten: ueb.liste,
+    };
+  }
+  const w = await wocheWaehlen(page, o, treffer.index);
+  if (!gleicheTage(w.kopf.tage, soll)) {
+    return { ok: false, grund: `l option n° ${treffer.index} du selecteur rendait ${JSON.stringify(soll)} a la lecture de la liste et ${JSON.stringify(w.kopf.tage)} une fois choisie` };
+  }
+  ZUSTAND.woche = { index: treffer.index, tage: soll, kw: w.kopf.kw, montag };
+  return { ok: true, ...ZUSTAND.woche, wie: `selecteur, option ${treffer.index}` };
 }
 
 // ------------------------------------------------------------
-//  LE KASTEN DE TRAVAIL : une carte de la semaine qui porte VRAIMENT un
-//  homme nomme. On la retrouve apres un rechargement par son TITRE et ses
-//  HEURES, jamais par son index seul.
+//  LE KASTEN DU LOT : « BE-EL2 Probekasten <jour du geste> », sur la
+//  colonne qui suit le jour du geste. On le retrouve par son NOM dans la
+//  mosaique (`.wm-name`), et apres un rechargement par son nom et ses
+//  heures, jamais par un index seul.
 //
-//  17.09.2026 — POURQUOI CETTE FONCTION A CHANGE. Elle retenait la premiere
-//  carte dont une ligne d equipe portait un nom « non vide ». Or le nom d une
-//  carte n est JAMAIS vide : `.wm-ci b` rend `{t.nm||tt("(offen)")}`
-//  (App.jsx:3872). Sur une semaine fraichement copiee — le cas que ce lot
-//  fabrique lui-meme, et ou `copyWeek` vide `pd.gemeldet` pour chaque homme
-//  que la porte ecarte (App.jsx:1607-1609) — elle retenait donc une carte de
-//  postes ouverts, `teamZeilen` relisait des `input` vides, et l ancre
-//  rendait BLOCKED « aucune ligne du jour ne porte de nom » alors que
-//  d autres cartes de la semaine en portaient. Le meme mauvais Kasten
-//  partait ensuite a l ancre Stellungnahme, par `ZUSTAND.kasten`.
+//  POURQUOI UN KASTEN A NOUS, ET PLUS « une carte de la semaine qui porte
+//  un homme » (17.09.2026). Le lot choisissait n importe quelle carte
+//  pourvue de la semaine copiee. Sur la semaine du geste, cette carte est
+//  une carte DE LA CAMPAGNE : y cocher « mit Auto » (irreversible quand la
+//  case etait a false), y poser du Material, poser une Stellungnahme sous
+//  son nom, saisir et valider une reponse pour ses hommes — chacun de ces
+//  gestes ecrit sur un objet de l oracle VT2609. La regle du 13.09 dit :
+//  ses propres objets, marques du lot, relus ; jamais ceux de la campagne.
 //
-//  DEUX FILTRES, ET LE SECOND EST LE SEUL QUI TRANCHE.
-//   1. sur la mosaique, en chiffres : `karteBesetzung` rend `benannt`, le
-//      denominateur de `.wm-conf` — le nombre de cellules dont le nom n est
-//      pas vide. On garde les cartes ou il est > 0, la mieux pourvue
-//      d abord ;
-//   2. dans le Kasten OUVERT : `teamZeilen` relit les VALEURS des
-//      `input.k2-in.cell`. Le pied de carte compte aussi les
-//      « abgerechnet » ; ce lot ecrit sur `gemeldet`. Une carte qui ne passe
-//      pas ce second filtre est refermee et on essaie la suivante, en
-//      disant a la fin pourquoi chacune a ete ecartee.
+//  LES HOMMES DU KASTEN sont des hommes du monde, libres sur cette colonne
+//  (aucune carte du monde ne vit apres le 07.10 dans datensatz.json), poses
+//  par la porte du plan comme au lot 1 : un refus de la porte (document
+//  Pflicht manquant, conge, fonction non planbar) n est pas un defaut, on
+//  essaie le suivant et on garde chaque motif. Chaque homme pose recoit une
+//  Schicht « offen » : c est la ligne que le board des non confirmes rend.
+//
+//  LE REJEU RECONNAIT SON FAIT D HIER. Le Kasten est retrouve par son nom,
+//  jamais repose. Ses hommes d hier, une fois valides par l ancre 3 du
+//  board, ne sont plus « offen » : le pied de la carte le dit en CHIFFRES
+//  (`.wm-conf` = « confirmes / pourvus », App.jsx:3875). Quand il manque
+//  des hommes en attente pour jouer la chaine, on en AJOUTE (des hommes du
+//  monde qui ne sont pas encore sur la carte) — on ne repose ni la carte ni
+//  ceux qui y sont. Quand le monde entier est deja sur la carte, on le dit,
+//  et l ancre rend BLOCKED : le pupitre peut supprimer le Kasten du lot par
+//  sa cascade, jamais la recette.
 // ------------------------------------------------------------
-async function kastenSuchen(page, o) {
-  const kandidaten = [];
-  for (let d = 0; d < 7; d++) {
-    for (const c of await karteBesetzung(page, d)) {
-      kandidaten.push({ d, i: c.i, titel: c.titel, uhrzeit: c.uhrzeit, benannt: c.benannt, reihen: c.reihen });
+
+/** Les cartes de la semaine AFFICHEE qui portent le nom donne, avec leur
+ *  equipe (noms) et le pied « confirmes / pourvus » en chiffres. */
+const eigeneKarten = (page, titel) => page.evaluate((titel) => {
+  const n = (e) => (e ? (e.innerText || "").replace(/\s+/g, " ").trim() : "");
+  const ziel = String(titel || "").replace(/\s+/g, " ").trim();
+  const out = [];
+  [...document.querySelectorAll(".wm .wm-grid > .wm-col")].forEach((col, d) => {
+    [...col.querySelectorAll(".wm-card")].forEach((c, i) => {
+      if (n(c.querySelector(".wm-name")) !== ziel) return;
+      const m = /(\d+)\s*\/\s*(\d+)/.exec(n(c.querySelector(".wm-conf")));
+      out.push({
+        d, i, titel: ziel,
+        uhrzeit: n(c.querySelector(".wm-meta b")),
+        namen: [...c.querySelectorAll(".wm-crow .wm-ci b")].map(n).filter((x) => x && !/^\(/.test(x)),
+        reihen: c.querySelectorAll(".wm-crow").length,
+        bestaetigt: m ? +m[1] : null,
+        benannt: m ? +m[2] : null,
+        offen: m ? Math.max(0, +m[2] - +m[1]) : null,
+      });
+    });
+  });
+  return out;
+}, titel);
+
+/** « + Mitarbeiter » de la section du jour : le `button.btn-addp` qui vit
+ *  dans `.k2-teamwrap` (le cadre de la table d equipe, App.jsx:6600). Le
+ *  bouton « + Material » porte la meme classe, hors du cadre. */
+const zeileAnlegen = (page, ab) => page.evaluate((ab) => {
+  const tg = [...document.querySelectorAll("#k2-detail .k2-day")][ab];
+  if (!tg) return { ok: false, grund: `la section du jour n° ${ab} manque au Kasten` };
+  const tbl = tg.querySelector("table.k2-team:not(.k2-mat)");
+  const wrap = tbl ? tbl.closest(".k2-teamwrap") : null;
+  const b = (wrap || tg).querySelector("button.btn-addp");
+  if (!b || b.disabled || !b.getClientRects().length) return { ok: false, grund: "le bouton « + Mitarbeiter » n est pas offert (droit d ecriture du plan ?)" };
+  b.scrollIntoView({ block: "center" });
+  b.click();
+  return { ok: true };
+}, ab);
+
+/** Les fonctions offertes par le selecteur de la DERNIERE ligne du jour. */
+const funktionenLesen = (page, ab) => page.evaluate((ab) => {
+  const tg = [...document.querySelectorAll("#k2-detail .k2-day")][ab];
+  const zeilen = tg ? [...tg.querySelectorAll("table.k2-team:not(.k2-mat) tbody tr")] : [];
+  const tr = zeilen[zeilen.length - 1];
+  const sel = tr ? tr.querySelector("select.k2-in.cell") : null;
+  return sel ? [...sel.options].map((x) => x.value).filter(Boolean) : [];
+}, ab);
+
+/** Ecrit la fonction ou le nom (« gemeldet ») sur la DERNIERE ligne du
+ *  jour — celle que « + Mitarbeiter » vient d ouvrir. */
+const letzteZeileSetzen = (page, ab, feld, wert) => page.evaluate(({ ab, feld, wert }) => {
+  const tg = [...document.querySelectorAll("#k2-detail .k2-day")][ab];
+  if (!tg) return { ok: false, grund: `la section du jour n° ${ab} manque au Kasten` };
+  const zeilen = [...tg.querySelectorAll("table.k2-team:not(.k2-mat) tbody tr")];
+  const tr = zeilen[zeilen.length - 1];
+  if (!tr) return { ok: false, grund: "aucune ligne de Mitarbeiter dans la section du jour" };
+  const el = feld === "funktion" ? tr.querySelector("select.k2-in.cell") : [...tr.querySelectorAll("input.k2-in.cell")][0];
+  if (!el) return { ok: false, grund: `le champ « ${feld} » manque a la ligne` };
+  el.scrollIntoView({ block: "center" });
+  if (el.tagName === "SELECT") {
+    const opt = [...el.options].find((x) => x.value === String(wert) || (x.text || "").trim() === String(wert));
+    if (!opt) return { ok: false, grund: `la fonction « ${wert} » n est pas offerte par le selecteur` };
+    Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value").set.call(el, opt.value);
+    el.dispatchEvent(new Event("change", { bubbles: true }));
+    return { ok: true };
+  }
+  el.focus();
+  Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set.call(el, String(wert));
+  el.dispatchEvent(new Event("input", { bubbles: true }));
+  el.dispatchEvent(new Event("change", { bubbles: true }));
+  return { ok: true };
+}, { ab, feld, wert });
+
+/** Le blur de la case du nom : `StabilesFeld` rend alors la cellule a la
+ *  verite du magasin. Un nom REFUSE par la porte disparait ici, et c est ce
+ *  silence la qui se lit ensuite. */
+const letzteZeileVerlassen = (page, ab) => page.evaluate((ab) => {
+  const tg = [...document.querySelectorAll("#k2-detail .k2-day")][ab];
+  const zeilen = tg ? [...tg.querySelectorAll("table.k2-team:not(.k2-mat) tbody tr")] : [];
+  const tr = zeilen[zeilen.length - 1];
+  const el = tr ? [...tr.querySelectorAll("input.k2-in.cell")][0] : null;
+  if (!el) return false;
+  if (el.blur) el.blur();
+  el.dispatchEvent(new FocusEvent("blur", { bubbles: false }));
+  return true;
+}, ab);
+
+/** Pose UN homme du monde sur une ligne neuve du jour `d` (section `ab`
+ *  du Kasten OUVERT), en essayant plusieurs candidats et plusieurs
+ *  fonctions : la porte `tuerFuerName` refuse un homme dont le document
+ *  Pflicht manque, qui est en conge ou malade, ou qui n est pas planbar
+ *  pour CETTE fonction. Un refus n est pas un defaut : c est la regle. On
+ *  garde le motif exact de chaque refus. `ausser` : les noms deja sur la
+ *  carte, qu on ne repose pas. */
+async function personSetzen(page, o, ab, d, { ausser = [] } = {}) {
+  const spalte = await kartenLesen(page, d);
+  const belegt = new Set((spalte && spalte.karten ? spalte.karten : []).flatMap((k) => k.team.map((t) => norm(t.nm))).filter(Boolean));
+  const draussen = new Set(ausser.map(norm));
+  const kandidaten = (DATENSATZ.mitarbeiter || [])
+    .map((m) => m.name)
+    .filter((nm) => nm && !belegt.has(norm(nm)) && !draussen.has(norm(nm)))
+    .slice(0, 6);
+  if (!kandidaten.length) return { ok: false, grund: "aucun Mitarbeiter du monde n est libre ce jour la dans la mosaique (tous sont deja sur une carte de la colonne)" };
+  const angelegt = await zeileAnlegen(page, ab);
+  if (!angelegt.ok) return { ok: false, grund: angelegt.grund };
+  await o.attendre(600);
+  const fns = await funktionenLesen(page, ab);
+  if (!fns.length) return { ok: false, grund: "le selecteur de fonction de la ligne neuve n offre aucune valeur" };
+  await toastsHolen(page);
+  const abgewiesen = [];
+  for (const name of kandidaten) {
+    for (const fn of fns.slice(0, 3)) {
+      await letzteZeileSetzen(page, ab, "funktion", fn);
+      await o.attendre(300);
+      const gesetzt = await letzteZeileSetzen(page, ab, "gemeldet", name);
+      if (!gesetzt.ok) return { ok: false, grund: gesetzt.grund, abgewiesen };
+      await o.attendre(300);
+      await letzteZeileVerlassen(page, ab);
+      await o.attendre(1100);
+      const zeilen = await teamZeilen(page, ab) || [];
+      const letzte = zeilen[zeilen.length - 1] || {};
+      const toasts = await toastsHolen(page);
+      if (norm(letzte.gemeldet) === norm(name)) {
+        return { ok: true, name, funktion: fn, abgewiesen, versuche: abgewiesen.length + 1 };
+      }
+      abgewiesen.push({ name, funktion: fn, toasts: toasts.map((t) => t.text).slice(0, 3) });
     }
   }
-  const besetzt = kandidaten.filter((c) => c.benannt > 0).sort((a, b) => b.benannt - a.benannt);
-  if (!besetzt.length) {
-    return {
-      ok: false,
-      grund: kandidaten.length
-        ? `aucune des ${kandidaten.length} carte(s) de la semaine de travail ne porte un poste POURVU : le pied « n/m » de chaque carte rend m = 0 (${kandidaten.filter((c) => c.reihen).length} carte(s) portent pourtant des postes, tous ouverts). Il manque un plan dont les hommes n ont pas ete ecartes par la porte au jour cible.`
-        : "la semaine de travail ne porte aucune carte",
-      kandidaten: kandidaten.slice(0, 8),
-    };
-  }
-  const gepruefte = [];
-  for (const k of besetzt.slice(0, 8)) {
-    const auf = await kastenOeffnen(page, o, k);
-    if (!auf.ok) { gepruefte.push({ ...k, warum: auf.grund }); continue; }
-    const zeilen = await teamZeilen(page, auf.abschnitt) || [];
-    const mitName = zeilen.filter((z) => norm(z.gemeldet));
+  return { ok: false, grund: "la porte du plan a refuse tous les couples (homme, fonction) essayes", abgewiesen };
+}
+
+/** LE KASTEN DU LOT, retrouve par son nom ou pose s il manque, avec au
+ *  moins UN homme nomme et au moins `offen` hommes encore en attente de
+ *  confirmation. Rend { ok, d, i, titel, uhrzeit, namen, benannt,
+ *  bestaetigt, offen, neu, hinzugefuegt } ou un motif. `ZUSTAND.beNamen`
+ *  recoit tous les noms de la carte : ce sont les seuls hommes que les
+ *  ancres du board ont le droit de toucher. */
+async function arbeitsKasten(page, o, g, { offen = 0 } = {}) {
+  const w = await arbeitsWoche(page, o, g);
+  if (!w.ok) return { ok: false, grund: w.grund, woche: w };
+  const titel = titelVon(g);
+  const d = spalteVon(g);
+  const schritte = { woche: { tage: w.tage, kw: w.kw, wie: w.wie }, titel, spalte: d };
+
+  let karten = await eigeneKarten(page, titel);
+  let neu = false;
+  if (!karten.length) {
+    // Poser : la tuile de la colonne ouvre le Kasten neuf ; on le nomme,
+    // on lui donne son horaire, on le referme et on le RELIT dans la
+    // mosaique — c est la relecture qui prouve la pose, pas le clic.
+    const gelegt = await kastenAnlegen(page, d);
+    schritte.gelegt = gelegt;
+    if (!gelegt.ok) return { ok: false, grund: `le Kasten du lot manque et ne peut pas etre pose sur la colonne n° ${d} : ${gelegt.grund}`, schritte };
+    await o.attendre(1500);
+    const benannt = await feldSetzen(page, "#k2-detail input.k2-name", titel);
+    if (benannt !== true) {
+      return { ok: false, grund: "le Kasten neuf ne rend pas le champ « Baustellen-Name » (#k2-detail input.k2-name) : il ne s est pas ouvert apres la pose", schritte };
+    }
+    await o.attendre(250);
+    await feldVerlassen(page, "#k2-detail input.k2-name");
+    await o.attendre(900);
+    schritte.uhrzeit = await feldSetzen(page, "input.k2-in.t", UHRZEIT, { wurzel: "#k2-detail" });
+    if (schritte.uhrzeit === true) { await feldVerlassen(page, "input.k2-in.t", { wurzel: "#k2-detail" }); await o.attendre(600); }
     await kastenSchliessen(page);
-    await o.attendre(400);
-    if (mitName.length) {
-      return { ok: true, d: k.d, i: auf.i, titel: k.titel, uhrzeit: k.uhrzeit,
-        benannt: k.benannt, reihen: k.reihen, namen: mitName.length, verworfene: gepruefte };
-    }
-    gepruefte.push({ ...k, warum: `le Kasten ouvert ne rend aucun « gemeldet » sur ce jour (${zeilen.length} ligne(s) lue(s)) : le pied de carte comptait des « abgerechnet »` });
+    await o.attendre(SCHREIBEN_MS);
+    karten = await eigeneKarten(page, titel);
+    if (!karten.length) return { ok: false, grund: `le Kasten « ${titel} » vient d etre pose sur la colonne n° ${d} mais ne se relit pas dans la mosaique`, schritte };
+    neu = true;
   }
-  return {
-    ok: false,
-    grund: `aucune des ${gepruefte.length} carte(s) pourvues de la semaine de travail ne rend un nom dans les cellules du jour une fois ouverte : ${gepruefte.slice(0, 3).map((g) => `« ${g.titel} » ${g.uhrzeit} — ${g.warum}`).join(" ; ")}`,
-    gepruefte,
-  };
+  let karte = karten.find((k) => k.d === d) || karten[0];
+  schritte.karte_vorher = karte;
+
+  // Les hommes : un au moins, et `offen` encore en attente. Ce qui manque
+  // s ajoute ; rien ne se retire.
+  const hinzugefuegt = [];
+  const abgewiesen = [];
+  // Un pied de carte illisible n est pas un compte : quand la chaine exige
+  // des hommes en attente et que la carte ne dit pas combien elle en a, on
+  // s arrete et on le dit, au lieu de laisser le board trancher plus loin.
+  if (offen > 0 && karte.offen == null) {
+    return { ok: false, grund: `le pied de la carte « ${titel} » (.wm-conf, « confirmes / pourvus ») ne se lit pas : impossible de savoir combien d hommes du lot attendent encore (lu : ${JSON.stringify(karte)})`, schritte };
+  }
+  const fehltName = () => (karte.benannt == null ? karte.namen.length : karte.benannt) < 1;
+  const fehltOffen = () => karte.offen == null ? false : karte.offen < offen;
+  if (fehltName() || fehltOffen()) {
+    const auf = await kastenOeffnen(page, o, karte);
+    if (!auf.ok) return { ok: false, grund: `le Kasten du lot ne s ouvre pas pour y poser un homme : ${auf.grund}`, schritte };
+    for (let versuch = 0; versuch < 4 && (fehltName() || fehltOffen()); versuch++) {
+      const pose = await personSetzen(page, o, auf.abschnitt, karte.d, { ausser: [...karte.namen, ...hinzugefuegt.map((h) => h.name)] });
+      if (!pose.ok) { abgewiesen.push(pose); break; }
+      hinzugefuegt.push({ name: pose.name, funktion: pose.funktion, versuche: pose.versuche });
+      await o.attendre(SCHREIBEN_MS);
+      // On relit la carte a travers le Kasten ouvert : le pied de carte ne
+      // se met a jour qu a la fermeture, on compte donc les lignes nommees.
+      const zeilen = await teamZeilen(page, auf.abschnitt) || [];
+      const namen = zeilen.map((z) => z.gemeldet).filter((x) => norm(x));
+      karte = { ...karte, namen, benannt: namen.length, offen: (karte.offen || 0) + 1 };
+    }
+    await kastenSchliessen(page);
+    await o.attendre(600);
+    const nachher = await eigeneKarten(page, titel);
+    karte = nachher.find((k) => k.d === karte.d) || nachher[0] || karte;
+  }
+  schritte.karte_nachher = karte;
+  schritte.hinzugefuegt = hinzugefuegt;
+  schritte.abgewiesen = abgewiesen;
+
+  karte.namen.forEach((nm) => ZUSTAND.beNamen.add(nm));
+  const ergebnis = { ok: true, d: karte.d, i: karte.i, titel, uhrzeit: karte.uhrzeit,
+    namen: karte.namen, benannt: karte.benannt, bestaetigt: karte.bestaetigt, offen: karte.offen,
+    neu, hinzugefuegt, abgewiesen, schritte };
+  if ((karte.benannt == null ? karte.namen.length : karte.benannt) < 1) {
+    return { ...ergebnis, ok: false,
+      grund: `le Kasten du lot « ${titel} » ne porte aucun homme nomme et aucun n a pu y etre pose : ${abgewiesen.map((a) => a.grund).join(" ; ") || "aucune tentative"}` };
+  }
+  if (karte.offen != null && karte.offen < offen) {
+    return { ...ergebnis, ok: false,
+      grund: `le Kasten du lot « ${titel} » porte ${karte.offen} homme(s) encore en attente de confirmation au lieu des ${offen} qu il faut pour jouer cette chaine (pied de carte « ${karte.bestaetigt}/${karte.benannt} »), et aucun homme de plus n a pu y etre pose : ${abgewiesen.map((a) => a.grund).join(" ; ") || "aucune tentative"}. Ses hommes d hier ont ete valides par un tour precedent ; le pupitre peut supprimer ce Kasten par sa cascade, la recette ne le fait pas.` };
+  }
+  ZUSTAND.kasten = ergebnis;
+  return ergebnis;
 }
 
 /** Rouvre le Kasten de travail et rend l index de la section du jour. */
@@ -778,6 +1054,14 @@ const boardLesen = (page) => page.evaluate(() => {
       name: n(r.querySelector(".ub-name b")),
       spaet: r.classList.contains("late"),
       chips: [...r.querySelectorAll(".ub-name .ub-chip")].map(n),
+      // Le nombre d ATTENTES de la ligne, lu par la CLASSE des puces et leur
+      // chiffre : `rot` = offen, `orange` = unsicher / neu zu bestätigen
+      // (UnbestaetigtBoard.jsx:313-316). `rot2` (abgelehnt) n est pas une
+      // attente, `blau` (neu seit Bestätigung) redit une des autres. Le mot
+      // est traduit, la classe et le chiffre ne le sont pas.
+      wartend: [...r.querySelectorAll(".ub-name .ub-chip")]
+        .filter((c) => c.classList.contains("rot") || c.classList.contains("orange"))
+        .reduce((s, c) => { const m = /(\d+)/.exec(n(c)); return s + (m ? +m[1] : 0); }, 0),
       // Un statut se lit dans sa PASTILLE, jamais dans le bouton qui propose
       // l action : `.kf-chip` porte l escalade calculee par `relanceStufe`.
       eskalation: [...r.querySelectorAll(".ub-meta .kf-chip")].map((c) => ({ text: n(c), klasse: String(c.className || "") })),
@@ -881,20 +1165,38 @@ const panelFeldSetzen = (page, name, was, wert) => page.evaluate(({ name, was, w
   return { ok: true };
 }, { name, was, wert });
 
-/** Le bouton « ✓ Ganze Woche bestätigt » du panneau (classe `bst-ok`, le
- *  premier de `.ub-erf-row` — son voisin `bst-nein.solid` est le refus). */
-const ganzeWocheBestaetigen = (page, name) => page.evaluate((name) => {
+/** Le « ✓ » d UNE Schicht du panneau : la ligne `.ub-erf-s` dont le
+ *  libelle (`schichtLabel` = « Do 08:00-16:00 · <chantier> »,
+ *  UnbestaetigtBoard.jsx:41) porte le nom du Kasten du lot, et son
+ *  `button.bst-ok.mini` (l.499-501) → `erfasse(name, "schicht", …)`.
+ *
+ *  POURQUOI LA SCHICHT ET PAS « Ganze Woche » (17.09.2026). Une reponse
+ *  « woche » couvre TOUTES les Schichten de l homme sur la semaine qui
+ *  comptent — `gedeckteEinsaetze` (rueck.js:152) prend `wirk.zaehlt ||
+ *  unbestaetigt`, donc aussi celles que la campagne a DEJA confirmees ; a la
+ *  validation, `wendeRueckAn` (rueck.js:159) les reecrit (last-write-wins :
+ *  source « telefon », horodatage d aujourd hui) alors qu elles ne sont pas
+ *  a nous. La Schicht du Kasten du lot est le seul objet que la regle du
+ *  13.09 nous laisse ecrire. La fonction est la meme (« ganze Woche ou
+ *  Schicht par Schicht », fiche S30), le fait relu aussi : l entree de la
+ *  file, sa pastille, son motif. */
+const schichtBestaetigen = (page, name, titel) => page.evaluate(({ name, titel }) => {
   const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
   const r = [...document.querySelectorAll(".ub .ub-row")].find((x) => n((x.querySelector(".ub-name b") || {}).innerText) === n(name));
   const p = r ? r.querySelector(".ub-erf") : null;
   if (!p) return { ok: false, grund: "le panneau de saisie n est pas ouvert" };
-  const b = [...p.querySelectorAll(".ub-erf-row button.bst-ok")].filter((x) => !x.classList.contains("mini"))[0];
-  if (!b) return { ok: false, grund: "le bouton « Ganze Woche bestätigt » manque au panneau" };
-  if (b.disabled) return { ok: false, grund: `le bouton « Ganze Woche bestätigt » est ferme : « ${b.getAttribute("title") || "sans motif"} »` };
+  const zeilen = [...p.querySelectorAll(".ub-erf-s")];
+  const meine = zeilen.filter((z) => n(z.innerText).includes(n(titel)));
+  if (!meine.length) {
+    return { ok: false, grund: `aucune Schicht du panneau ne porte le nom du Kasten du lot « ${titel} »`, angeboten: zeilen.map((z) => n(z.innerText)).slice(0, 8) };
+  }
+  const b = meine[0].querySelector("button.bst-ok.mini");
+  if (!b) return { ok: false, grund: "la ligne de la Schicht ne porte pas de « ✓ » (button.bst-ok.mini)" };
+  if (b.disabled) return { ok: false, grund: `le « ✓ » de la Schicht est ferme : « ${b.getAttribute("title") || "sans motif"} »` };
   b.scrollIntoView({ block: "center" });
   b.click();
-  return { ok: true, label: n(b.innerText) };
-}, name);
+  return { ok: true, schicht: n(meine[0].innerText).replace(/[✓✕]/g, "").trim(), mehrere: meine.length };
+}, { name, titel });
 
 /** Un bouton de la file de validation : `bst-ok` = Validieren, `bst-nein` =
  *  Verwerfen. On vise la CLASSE, jamais le libelle, qui est traduit. */
@@ -918,16 +1220,26 @@ const rueckKnopf = (page, name, klasse) => page.evaluate(({ name, klasse }) => {
 const WELT_NAMEN = new Set((DATENSATZ.mitarbeiter || []).map((m) => m.name));
 const istWeltName = (nom) => WELT_NAMEN.has(norm(nom));
 
-/** Choisit un homme du board que ce lot n a pas encore employe. */
+/** Un homme DU KASTEN DU LOT, en attente sur le board, que ce lot n a pas
+ *  encore employe. Jamais un autre : saisir, valider ou ecarter une reponse
+ *  pour un homme de la campagne ecrirait sur ses Schichten a lui (regle du
+ *  13.09). Rend null quand aucun des notres n est offert — l ancre le dit. */
 function naechsterName(board) {
   const kandidaten = (board.zeilen || [])
-    .filter((z) => z.name && z.erfassen_da && !z.erfassen_gesperrt && !ZUSTAND.benutzteNamen.has(z.name));
+    .filter((z) => z.name && z.erfassen_da && !z.erfassen_gesperrt && !ZUSTAND.benutzteNamen.has(z.name))
+    .filter((z) => istBeName(z.name));
   const ausWelt = kandidaten.find((z) => istWeltName(z.name));
   const z = ausWelt || kandidaten[0];
   if (!z) return null;
   ZUSTAND.benutzteNamen.add(z.name);
   return z.name;
 }
+
+/** Les hommes du Kasten du lot se reconnaissent a leur NOM, normalise. */
+const istBeName = (nom) => [...ZUSTAND.beNamen].some((b) => norm(b) === norm(nom));
+/** Les lignes du board qui ne sont PAS a ce lot : des hommes de la
+ *  campagne encore en attente sur cette semaine. */
+const fremdeZeilen = (board) => (board && board.zeilen || []).filter((z) => !istBeName(z.name)).map((z) => z.name);
 
 // ============================================================
 //  LA TABLE DES GESTES. L ordre est celui de la chaine : la creation
@@ -965,7 +1277,10 @@ export const GESTE = {
     if (!kop.ok) {
       return { statut: "BLOCKED", lu: kop.schritte, grund: kop.grund };
     }
-    ZUSTAND.woche = { index: kop.ziel.index, tage: kop.ziel.tage, kw: kop.ziel.kw, karten: kop.ziel.karten };
+    // La semaine copiee est le fait de CETTE ancre, pas la semaine de
+    // travail du lot (voir l en-tete : elle peut sortir du selecteur des
+    // que l index du serveur est relu). On la garde pour le rapport.
+    ZUSTAND.kopie = { index: kop.ziel.index, tage: kop.ziel.tage, kw: kop.ziel.kw, karten: kop.ziel.karten };
 
     const titelVon = (spalten) => spalten.flatMap((s) => (s.karten || []).map((c) => `${norm(c.titel)}|${norm(c.uhrzeit)}`));
     const quelleTitel = titelVon(kop.quelle.spalten);
@@ -1060,12 +1375,13 @@ export const GESTE = {
   //     (App.jsx:1594) — et l ancre « relisait » apres rechargement une case
   //     qui etait vraie avant le geste. Desormais, quand aucune ligne nommee
   //     n est a `false`, on DECOCHE puis on RECOCHE : deux ecritures, dont la
-  //     premiere est relue dans le DOM avant la seconde. La semaine de
-  //     travail est celle que ce lot vient de creer par la copie (+7), et
-  //     elle seule : ces deux ecritures ne touchent que ce que la recette a
-  //     fabrique. SI LA SECONDE ECHOUE, la ligne reste decochee et l ancre le
-  //     DIT dans son motif — elle ne promet pas une remise en place qu elle
-  //     ne peut pas garantir.
+  //     premiere est relue dans le DOM avant la seconde. Le Kasten est celui
+  //     que ce lot a pose lui-meme (« BE-EL2 Probekasten … », voir
+  //     `arbeitsKasten`), et lui seul : ces deux ecritures ne touchent que ce
+  //     que la recette a fabrique, jamais une carte de la campagne. SI LA
+  //     SECONDE ECHOUE, la ligne reste decochee et l ancre le DIT dans son
+  //     motif — elle ne promet pas une remise en place qu elle ne peut pas
+  //     garantir.
   //   · le Material : la position portait le nom d un article DU MONDE, que
   //     la copie de semaine recopie avec le bloc (`JSON.parse(JSON.stringify
   //     (src.blocks))`). Si la source la portait deja, aucun « + Material »
@@ -1081,14 +1397,13 @@ export const GESTE = {
   //  l homme est introuvable sur la carte, l ancre echoue au lieu de passer
   //  en silence.
   // ----------------------------------------------------------
-  "einsatzleiter-plan-material-auto": async (page, o) => {
+  "einsatzleiter-plan-material-auto": async (page, o, g) => {
     await toastsHorchen(page);
-    const w = await arbeitsWoche(page, o);
-    if (!w.ok) return { statut: "BLOCKED", lu: { woche: w }, grund: w.grund };
-
-    const gesucht = ZUSTAND.kasten || await kastenSuchen(page, o);
-    if (!gesucht.ok) return { statut: "BLOCKED", lu: { woche: w }, grund: gesucht.grund };
-    ZUSTAND.kasten = gesucht;
+    // Le Kasten du lot, sur la semaine du geste : retrouve par son nom,
+    // pose s il manque, avec au moins un homme. Rien du monde n est ecrit.
+    const gesucht = await arbeitsKasten(page, o, g);
+    if (!gesucht.ok) return { statut: "BLOCKED", lu: { woche: gesucht.woche || null, kasten: gesucht.schritte || null }, grund: gesucht.grund };
+    const w = ZUSTAND.woche;
 
     const auf = await kastenOeffnen(page, o, gesucht);
     if (!auf.ok) return { statut: "BLOCKED", lu: { woche: w, kasten: gesucht }, grund: auf.grund };
@@ -1189,7 +1504,7 @@ export const GESTE = {
     await page.reload({ waitUntil: "networkidle2" });
     await o.attendre(3500);
     await toastsHorchen(page);
-    const w2 = await arbeitsWoche(page, o);
+    const w2 = await arbeitsWoche(page, o, g);
     if (!w2.ok) {
       return { statut: "FAIL", lu: { woche: w, in_flight: inFlight, toasts: toastsNachSchreiben }, grund: `apres rechargement, la semaine de travail n est plus relisible : ${w2.grund}` };
     }
@@ -1290,13 +1605,13 @@ export const GESTE = {
   //  RIEN N EST EFFACE. L affaire posee reste ouverte dans le staging : le
   //  rapport la nomme pour que le pupitre la classe s il le veut.
   // ----------------------------------------------------------
-  "einsatzleiter-plan-stellungnahme-banner": async (page, o) => {
+  "einsatzleiter-plan-stellungnahme-banner": async (page, o, g) => {
     await toastsHorchen(page);
-    const w = await arbeitsWoche(page, o);
-    if (!w.ok) return { statut: "BLOCKED", lu: { woche: w }, grund: w.grund };
-    const gesucht = ZUSTAND.kasten || await kastenSuchen(page, o);
-    if (!gesucht.ok) return { statut: "BLOCKED", lu: { woche: w }, grund: gesucht.grund };
-    ZUSTAND.kasten = gesucht;
+    // Le Kasten du lot : l affaire se pose sous SON nom, jamais sous celui
+    // d un chantier de la campagne.
+    const gesucht = await arbeitsKasten(page, o, g);
+    if (!gesucht.ok) return { statut: "BLOCKED", lu: { woche: gesucht.woche || null, kasten: gesucht.schritte || null }, grund: gesucht.grund };
+    const w = ZUSTAND.woche;
 
     // 1) l affaire est-elle deja au Kasten ? Et sous QUEL nom le Kasten la
     //    cherchera-t-il ? Les deux se lisent dans le Kasten ouvert.
@@ -1388,7 +1703,7 @@ export const GESTE = {
     }
 
     // 3) revenir au Kasten et LIRE le bandeau
-    const w2 = await arbeitsWoche(page, o);
+    const w2 = await arbeitsWoche(page, o, g);
     if (!w2.ok) return { statut: "BLOCKED", lu: schritte, grund: `retour au plan impossible : ${w2.grund}` };
     const auf = await kastenOeffnen(page, o, gesucht);
     if (!auf.ok) return { statut: "BLOCKED", lu: schritte, grund: auf.grund };
@@ -1608,32 +1923,46 @@ export const GESTE = {
   //  separement, et on note aussi si le refus d ecriture (S38) est affiche
   //  a la place du bouton — ici il ne doit pas l etre.
   // ----------------------------------------------------------
-  "einsatzleiter-unbest-board-lecture": async (page, o) => {
-    const w = await arbeitsWoche(page, o);
-    if (!w.ok) return { statut: "BLOCKED", lu: { woche: w }, grund: w.grund };
+  "einsatzleiter-unbest-board-lecture": async (page, o, g) => {
+    // LA PRECONDITION EST LE KASTEN DU LOT, avec au moins un homme encore en
+    // attente : c est LUI que le board doit rendre. Le pied de sa carte
+    // (« confirmes / pourvus ») dit combien d hommes attendent ; le board
+    // doit en rendre au moins autant qui portent un de nos noms.
+    const k = await arbeitsKasten(page, o, g, { offen: 1 });
+    if (!k.ok) return { statut: "BLOCKED", lu: { woche: k.woche || null, kasten: k.schritte || null }, grund: k.grund };
+    const w = ZUSTAND.woche;
     const nav = await zuBestaetigungen(page, o);
     if (!nav.ok) return { statut: "BLOCKED", lu: { woche: w, navigation: nav }, grund: nav.grund };
 
-    const wart = await boardAbwarten(page, (b) => (b.zeilen || []).length > 0, { sekunden: 25 });
+    const wart = await boardAbwarten(page, (b) => (b.zeilen || []).some((z) => istBeName(z.name)), { sekunden: 25 });
     const board = wart.board;
     if (!board) return { statut: "BLOCKED", lu: { woche: w }, grund: "le board (.ub) ne se lit pas" };
+    const beZeilen = board.zeilen.filter((z) => istBeName(z.name));
 
     const lu = {
       woche: { tage: w.tage, kw: w.kw, waehler_index: nav.woche },
+      kasten: { titel: k.titel, spalte: k.d, namen: k.namen, offen_laut_karte: k.offen, hinzugefuegt: k.hinzugefuegt },
       abschnitte: board.abschnitte,
       zeilen: board.zeilen.slice(0, 12),
       zeilen_anzahl: board.zeilen.length,
+      unsere_zeilen: beZeilen.map((z) => z.name),
+      fremde_zeilen: fremdeZeilen(board),
       offene_rueckmeldungen: board.rueck.length,
       hinweise: board.hinweise,
       refus_am_schirm: board.refus_am_schirm,
       gewartet_s: wart.gewartet_s,
     };
 
+    // La carte compte des hommes en attente ; un board vide, ou sans un seul
+    // des notres, CONTREDIT ce compte : c est un rouge, pas un manque.
     if (!board.zeilen.length) {
-      return { statut: "BLOCKED", lu,
-        grund: `aucun Mitarbeiter en attente sur la semaine affichee (quantiemes ${JSON.stringify(w.tage)}) : le board rend « ${(board.hinweise || [])[0] || "Alle eingeplanten Mitarbeiter haben ihre Woche bestätigt"} ». La fonction (une ligne par homme en attente, avec son anciennete et sa stufe) n a pas d objet ; il manque un plan dont les hommes n ont pas encore repondu.` };
+      return { statut: "FAIL", lu,
+        grund: `le pied de la carte « ${k.titel} » compte ${k.offen} homme(s) non confirme(s) (« ${k.bestaetigt}/${k.benannt} ») et le board de la meme semaine (quantiemes ${JSON.stringify(w.tage)}) ne rend AUCUNE ligne en ${wart.gewartet_s} s : « ${(board.hinweise || [])[0] || "Alle eingeplanten Mitarbeiter haben ihre Woche bestätigt"} »` };
     }
     const fehler = [];
+    if (k.offen != null && beZeilen.length < k.offen) {
+      fehler.push(`la carte du lot compte ${k.offen} homme(s) en attente et le board n en rend que ${beZeilen.length} parmi les notres (${JSON.stringify(k.namen)} ; lu : ${JSON.stringify(board.zeilen.map((z) => z.name))})`);
+    }
     if (board.refus_am_schirm) fehler.push(`le board affiche le refus d ecriture S38 (« ⛔ … ») alors que ce profil detient le domaine bestaetigung : ${JSON.stringify(board.hinweise)}`);
     const ohneStufe = board.zeilen.filter((z) => !z.stufe_text);
     if (ohneStufe.length) fehler.push(`${ohneStufe.length} ligne(s) sans jeton de stufe (.ub-stufe)`);
@@ -1681,18 +2010,29 @@ export const GESTE = {
   //  quinze Mitarbeiter : la mesure attendue est zero, et c est un fait, pas
   //  un contournement.
   // ----------------------------------------------------------
-  "einsatzleiter-unbest-erinnern": async (page, o) => {
-    const w = await arbeitsWoche(page, o);
-    if (!w.ok) return { statut: "BLOCKED", lu: { woche: w }, grund: w.grund };
+  "einsatzleiter-unbest-erinnern": async (page, o, g) => {
+    // Les gens a relancer sont les hommes du Kasten du lot, encore en
+    // attente. Le bouton est UN SEUL pour tout le board : s il y a sur cette
+    // semaine des hommes de la campagne en attente, le clic les relancerait
+    // aussi (cran d escalade, Mitteilung) — un objet de la campagne touche
+    // (regle du 13.09). On ne clique alors pas, et on nomme qui bloque.
+    const k = await arbeitsKasten(page, o, g, { offen: 1 });
+    if (!k.ok) return { statut: "BLOCKED", lu: { woche: k.woche || null, kasten: k.schritte || null }, grund: k.grund };
+    const w = ZUSTAND.woche;
     const nav = await zuBestaetigungen(page, o);
     if (!nav.ok) return { statut: "BLOCKED", lu: { woche: w, navigation: nav }, grund: nav.grund };
     await toastsHorchen(page);
 
-    const wart = await boardAbwarten(page, (b) => (b.zeilen || []).length > 0, { sekunden: 25 });
+    const wart = await boardAbwarten(page, (b) => (b.zeilen || []).some((z) => istBeName(z.name)), { sekunden: 25 });
     const vorher = wart.board;
-    if (!vorher || !vorher.zeilen.length) {
-      return { statut: "BLOCKED", lu: { woche: w, board: vorher },
-        grund: `aucun Mitarbeiter en attente sur la semaine affichee : le bouton « ⏰ Alle erinnern » n apparait que s il reste des gens a relancer (zuErinnern.length > 0, UnbestaetigtBoard.jsx:296)` };
+    if (!vorher || !vorher.zeilen.some((z) => istBeName(z.name))) {
+      return { statut: "BLOCKED", lu: { woche: w, kasten: { titel: k.titel, namen: k.namen, offen: k.offen }, board: vorher },
+        grund: `aucun homme du Kasten du lot (${JSON.stringify(k.namen)}) n est en attente sur le board de la semaine affichee en ${wart.gewartet_s} s, alors que sa carte en compte ${k.offen} : le bouton « ⏰ Alle erinnern » n apparait que s il reste des gens a relancer (zuErinnern.length > 0, UnbestaetigtBoard.jsx:296)` };
+    }
+    const fremde = fremdeZeilen(vorher);
+    if (fremde.length) {
+      return { statut: "BLOCKED", lu: { woche: w, kasten: { titel: k.titel, namen: k.namen }, unsere: vorher.zeilen.filter((z) => istBeName(z.name)).map((z) => z.name), fremde },
+        grund: `« ⏰ Alle erinnern » relance TOUT le board d un seul clic (alleErinnern, UnbestaetigtBoard.jsx:167-198) ; sur cette semaine ${fremde.length} homme(s) qui ne sont pas du lot attendent encore (${JSON.stringify(fremde.slice(0, 6))}) et recevraient un cran d escalade et une Mitteilung. Regle du 13.09 : on ne touche pas un objet de la campagne ; le geste n est pas joue.` };
     }
 
     // Le compteur d onglets wa.me, pose AVANT le clic.
@@ -1755,6 +2095,7 @@ export const GESTE = {
 
     const lu = {
       woche: { tage: w.tage, kw: w.kw },
+      kasten: { titel: k.titel, namen: k.namen },
       knopf: geklickt,
       frage: box,
       bestaetigt,
@@ -1804,24 +2145,35 @@ export const GESTE = {
   //  par sa `value` (BESTAETIGUNG_QUELLEN, versionierung.js:183), et on
   //  ecrit un motif meme s il n est pas exige — la Schicht visee est a
   //  venir, donc le Mitarbeiter pourrait encore repondre lui-meme.
+  //
+  //  LA REPONSE PORTE SUR LA SCHICHT DU KASTEN DU LOT, PAS SUR LA SEMAINE
+  //  (17.09.2026). L homme est un homme du monde : sur cette semaine il peut
+  //  porter des Schichten de la campagne, deja confirmees. « Ganze Woche »
+  //  les couvre toutes (`gedeckteEinsaetze`, rueck.js:152) et la validation
+  //  les reecrirait. On coche le « ✓ » de la seule Schicht qui est a nous —
+  //  c est la meme fonction (« Schicht par Schicht », fiche S30) et le meme
+  //  fait relu : l entree de la file, sa pastille, son motif.
+  //  Le lot demande DEUX hommes en attente sur son Kasten : celui-ci pour
+  //  la validation, l autre pour le Verwerfen qui suit.
   // ----------------------------------------------------------
-  "einsatzleiter-unbest-rueckmeldung-erfassen": async (page, o) => {
-    const w = await arbeitsWoche(page, o);
-    if (!w.ok) return { statut: "BLOCKED", lu: { woche: w }, grund: w.grund };
+  "einsatzleiter-unbest-rueckmeldung-erfassen": async (page, o, g) => {
+    const k = await arbeitsKasten(page, o, g, { offen: 2 });
+    if (!k.ok) return { statut: "BLOCKED", lu: { woche: k.woche || null, kasten: k.schritte || null }, grund: k.grund };
+    const w = ZUSTAND.woche;
     const nav = await zuBestaetigungen(page, o);
     if (!nav.ok) return { statut: "BLOCKED", lu: { woche: w, navigation: nav }, grund: nav.grund };
     await toastsHorchen(page);
 
-    const wart = await boardAbwarten(page, (b) => (b.zeilen || []).length > 0, { sekunden: 25 });
+    const wart = await boardAbwarten(page, (b) => (b.zeilen || []).some((z) => istBeName(z.name)), { sekunden: 25 });
     const vorher = wart.board;
-    if (!vorher || !vorher.zeilen.length) {
-      return { statut: "BLOCKED", lu: { woche: w, board: vorher },
-        grund: "aucun Mitarbeiter en attente sur la semaine affichee : il n y a personne pour qui saisir une reponse" };
+    if (!vorher || !vorher.zeilen.some((z) => istBeName(z.name))) {
+      return { statut: "BLOCKED", lu: { woche: w, kasten: { titel: k.titel, namen: k.namen, offen: k.offen }, board: vorher },
+        grund: `aucun homme du Kasten du lot (${JSON.stringify(k.namen)}) n est en attente sur le board de la semaine affichee en ${wart.gewartet_s} s, alors que sa carte en compte ${k.offen} : il n y a personne A NOUS pour qui saisir une reponse` };
     }
     const name = naechsterName(vorher);
     if (!name) {
-      return { statut: "BLOCKED", lu: { woche: w, zeilen: vorher.zeilen.map((z) => z.name) },
-        grund: "aucune ligne du board n offre un bouton « Rückmeldung erfassen » ouvert pour un homme non encore employe par ce lot" };
+      return { statut: "BLOCKED", lu: { woche: w, kasten: { titel: k.titel, namen: k.namen }, zeilen: vorher.zeilen.map((z) => z.name), fremde: fremdeZeilen(vorher) },
+        grund: "aucune ligne du board n offre un bouton « Rückmeldung erfassen » ouvert pour un homme du Kasten du lot non encore employe par ce lauf (les hommes de la campagne en attente, s il y en a, ne sont pas touches : regle du 13.09)" };
     }
 
     const auf = await erfassenOeffnen(page, name);
@@ -1836,9 +2188,9 @@ export const GESTE = {
     await o.attendre(600);
     const panelNach = await erfassenPanel(page, name);
 
-    const klick = await ganzeWocheBestaetigen(page, name);
+    const klick = await schichtBestaetigen(page, name, k.titel);
     if (!klick.ok) {
-      return { statut: "BLOCKED", lu: { woche: w, name, panel: panelNach, quelle, grund_gesetzt: grundGesetzt }, grund: klick.grund };
+      return { statut: "BLOCKED", lu: { woche: w, name, kasten: { titel: k.titel }, panel: panelNach, quelle, grund_gesetzt: grundGesetzt, angeboten: klick.angeboten || null }, grund: klick.grund };
     }
     await o.attendre(SCHREIBEN_MS);
     const toasts = await toastsAbwarten(page, 20);
@@ -1850,6 +2202,7 @@ export const GESTE = {
 
     const lu = {
       woche: { tage: w.tage, kw: w.kw },
+      kasten: { titel: k.titel, schicht: klick.schicht },
       name,
       panel: { quellen: panel.quellen, kopf: panel.kopf, schichten: panel.schichten,
         knoepfe: panel.knoepfe, nach_eingabe: panelNach ? { quelle: panelNach.quelle, grund: panelNach.grund } : null },
@@ -1893,22 +2246,38 @@ export const GESTE = {
   //  (UnbestaetigtBoard.jsx:249) : il est releve dans `lu`, il ne juge pas —
   //  sinon un compte rendu en turc ou en polonais rendrait un rouge faux.
   // ----------------------------------------------------------
-  "einsatzleiter-unbest-valider": async (page, o) => {
-    const w = await arbeitsWoche(page, o);
-    if (!w.ok) return { statut: "BLOCKED", lu: { woche: w }, grund: w.grund };
+  "einsatzleiter-unbest-valider": async (page, o, g) => {
+    // Le Kasten du lot d abord : c est lui qui dit QUELS noms sont a nous.
+    // Valider une reponse recueillie pour un homme de la campagne ecrirait
+    // sur ses Schichten (regle du 13.09) — on ne prend dans la file que les
+    // entrees des notres.
+    const k = await arbeitsKasten(page, o, g);
+    if (!k.ok) return { statut: "BLOCKED", lu: { woche: k.woche || null, kasten: k.schritte || null }, grund: k.grund };
+    const w = ZUSTAND.woche;
     const nav = await zuBestaetigungen(page, o);
     if (!nav.ok) return { statut: "BLOCKED", lu: { woche: w, navigation: nav }, grund: nav.grund };
     await toastsHorchen(page);
 
-    const wart = await boardAbwarten(page, (b) => (b.rueck || []).length > 0, { sekunden: 25 });
+    const wart = await boardAbwarten(page, (b) => (b.rueck || []).some((r) => istBeName(r.name)), { sekunden: 25 });
     const vorher = wart.board;
     if (!vorher || !vorher.rueck.length) {
-      return { statut: "BLOCKED", lu: { woche: w, board: vorher },
+      return { statut: "BLOCKED", lu: { woche: w, kasten: { titel: k.titel, namen: k.namen }, board: vorher },
         grund: "la file « WHATSAPP-RÜCKMELDUNGEN — VALIDIERUNG EINSATZLEITUNG » est vide : il n y a aucune reponse recueillie a appliquer. La precondition est la fonction « Rückmeldung erfassen », qui se joue juste avant dans ce lot." };
     }
-    const bevorzugt = ZUSTAND.zuValidieren && vorher.rueck.find((r) => r.name === ZUSTAND.zuValidieren);
-    const eintrag = bevorzugt || vorher.rueck[0];
+    const meine = vorher.rueck.filter((r) => istBeName(r.name));
+    if (!meine.length) {
+      return { statut: "BLOCKED", lu: { woche: w, kasten: { titel: k.titel, namen: k.namen }, file: vorher.rueck.map((r) => r.name) },
+        grund: `la file porte ${vorher.rueck.length} reponse(s) en attente, mais aucune pour un homme du Kasten du lot (${JSON.stringify(k.namen)}) : valider celle d un homme de la campagne ecrirait sur ses Schichten a lui (regle du 13.09). La precondition est « Rückmeldung erfassen » sur un des notres.` };
+    }
+    const bevorzugt = ZUSTAND.zuValidieren && meine.find((r) => r.name === ZUSTAND.zuValidieren);
+    const eintrag = bevorzugt || meine[0];
     const name = eintrag.name;
+    // Combien de Schichten cet homme attend-il encore ? Une seule (la notre)
+    // : il doit QUITTER le board. Plusieurs : les autres ne sont pas a nous,
+    // et la preuve de l application devient « la Schicht du lot n est plus
+    // dans sa liste ».
+    const zeileVorher = (vorher.zeilen || []).find((z) => z.name === name) || null;
+    const nurUnsere = zeileVorher ? zeileVorher.wartend <= 1 : null;
 
     const klick = await rueckKnopf(page, name, "bst-ok");
     if (!klick.ok) return { statut: "BLOCKED", lu: { woche: w, name, file: vorher.rueck }, grund: klick.grund };
@@ -1927,11 +2296,29 @@ export const GESTE = {
     const nachher = nach.board;
     const historie = nachher ? (nachher.historie || []).filter((h) => h.text.includes(name)) : [];
     const nochImBoard = nachher ? (nachher.zeilen || []).some((z) => z.name === name) : null;
+    // L homme reste sur le board et il attendait d autres Schichten que la
+    // notre : on ouvre son panneau et on lit si la Schicht du lot y est
+    // encore. C est une lecture ; rien n est saisi.
+    let unsereNochOffen = null;
+    let andereOffen = null;
+    if (nochImBoard && nurUnsere === false) {
+      const auf = await erfassenOeffnen(page, name);
+      if (auf.ok) {
+        await o.attendre(700);
+        const p = await erfassenPanel(page, name);
+        const liste = (p && p.schichten) || [];
+        unsereNochOffen = liste.some((s) => norm(s).includes(norm(k.titel)));
+        andereOffen = liste.filter((s) => !norm(s).includes(norm(k.titel)));
+      }
+    }
 
     const lu = {
       woche: { tage: w.tage, kw: w.kw },
+      kasten: { titel: k.titel },
       name,
       eintrag_vorher: eintrag,
+      wartend_vorher: zeileVorher ? zeileVorher.wartend : null,
+      nur_unsere_schicht: nurUnsere,
       frage: box,
       bestaetigt,
       frage_geschlossen: zu,
@@ -1939,6 +2326,8 @@ export const GESTE = {
       file_nachher: nachher ? nachher.rueck.map((r) => r.name) : null,
       historie,
       noch_unbestaetigt: nochImBoard,
+      unsere_schicht_noch_offen: unsereNochOffen,
+      andere_schichten_offen: andereOffen,
       gewartet_s: nach.gewartet_s,
       andere_seite: "le statut de confirmation de l homme passe vert dans le plan, comme s il avait repondu lui-meme ; la preuve prise ici est sa SORTIE du board des non confirmes",
       letzte_entscheidung_gilt: "un Mitarbeiter peut toujours repondre lui-meme apres coup et ecraser cette validation (UnbestaetigtBoard.jsx:502)",
@@ -1952,8 +2341,15 @@ export const GESTE = {
     if (!historie.some((h) => /validiert/.test(h.klasse))) {
       fehler.push(`« Zuletzt entschieden » ne porte pas « ${name} » avec la classe « validiert » (lu : ${JSON.stringify((nachher && nachher.historie || []).map((h) => h.klasse))})`);
     }
-    if (nochImBoard) {
-      fehler.push(`« ${name} » est encore sur le board des non confirmes : la reponse validee n a pas ete appliquee a toutes ses Schichten de la semaine`);
+    if (nochImBoard && nurUnsere !== false) {
+      fehler.push(`« ${name} » est encore sur le board des non confirmes alors que la Schicht du lot etait la seule qu il attendait (${zeileVorher ? zeileVorher.wartend : "?"} attente(s) lue(s) dans ses puces) : la reponse validee n a pas ete appliquee`);
+    }
+    if (nochImBoard && nurUnsere === false) {
+      // Il attendait aussi des Schichten qui ne sont pas a nous : il reste,
+      // et c est juste. La preuve est alors que LA NOTRE a quitte sa liste.
+      if (unsereNochOffen !== false) {
+        fehler.push(`« ${name} » attendait ${zeileVorher.wartend} Schichten ; apres la validation, la Schicht du Kasten du lot « ${k.titel} » ${unsereNochOffen === null ? "n a pas pu etre relue dans son panneau" : "est encore dans sa liste de Schichten en attente"} : la reponse validee n a pas ete appliquee a la Schicht qu elle visait`);
+      }
     }
     if (fehler.length) return { statut: "FAIL", lu, grund: fehler.join(" ; ") };
     return { statut: "PASS", lu };
@@ -1975,24 +2371,29 @@ export const GESTE = {
   //  vide la sienne en la validant : on en saisit donc une pour un AUTRE
   //  homme, par le meme chemin d ecran, avant de la jeter.
   // ----------------------------------------------------------
-  "einsatzleiter-unbest-verwerfen": async (page, o) => {
-    const w = await arbeitsWoche(page, o);
-    if (!w.ok) return { statut: "BLOCKED", lu: { woche: w }, grund: w.grund };
+  "einsatzleiter-unbest-verwerfen": async (page, o, g) => {
+    // Un homme du Kasten du lot, encore en attente, dont on saisit puis
+    // ecarte la reponse — sur SA Schicht du lot (voir `schichtBestaetigen`).
+    // Une reponse deja en file n est prise que si elle est a un des notres.
+    const k = await arbeitsKasten(page, o, g, { offen: 1 });
+    if (!k.ok) return { statut: "BLOCKED", lu: { woche: k.woche || null, kasten: k.schritte || null }, grund: k.grund };
+    const w = ZUSTAND.woche;
     const nav = await zuBestaetigungen(page, o);
     if (!nav.ok) return { statut: "BLOCKED", lu: { woche: w, navigation: nav }, grund: nav.grund };
     await toastsHorchen(page);
 
-    const schritte = {};
-    let board = (await boardAbwarten(page, (b) => (b.zeilen || []).length > 0 || (b.rueck || []).length > 0, { sekunden: 25 })).board;
-    if (!board) return { statut: "BLOCKED", lu: { woche: w }, grund: "le board (.ub) ne se lit pas" };
+    const schritte = { kasten: { titel: k.titel, namen: k.namen, offen: k.offen } };
+    let board = (await boardAbwarten(page, (b) => (b.zeilen || []).some((z) => istBeName(z.name)) || (b.rueck || []).some((r) => istBeName(r.name)), { sekunden: 25 })).board;
+    if (!board) return { statut: "BLOCKED", lu: { woche: w, schritte }, grund: "le board (.ub) ne se lit pas" };
 
-    // La precondition : une reponse en attente dans la file.
-    let name = (board.rueck || []).length ? board.rueck[0].name : null;
+    // La precondition : une reponse en attente dans la file, pour un des notres.
+    const schonDa = (board.rueck || []).find((r) => istBeName(r.name));
+    let name = schonDa ? schonDa.name : null;
     if (!name) {
       const kandidat = naechsterName(board);
       if (!kandidat) {
-        return { statut: "BLOCKED", lu: { woche: w, zeilen: (board.zeilen || []).map((z) => z.name) },
-          grund: "ni reponse en attente dans la file, ni ligne du board ouverte a la saisie : la precondition (une reponse recueillie) ne peut pas etre fabriquee" };
+        return { statut: "BLOCKED", lu: { woche: w, schritte, zeilen: (board.zeilen || []).map((z) => z.name), file: (board.rueck || []).map((r) => r.name), fremde: fremdeZeilen(board) },
+          grund: `ni reponse en attente dans la file pour un homme du Kasten du lot (${JSON.stringify(k.namen)}), ni ligne du board ouverte a la saisie pour l un d eux : la precondition (une reponse recueillie) ne peut pas etre fabriquee sans toucher un homme de la campagne (regle du 13.09)` };
       }
       const auf = await erfassenOeffnen(page, kandidat);
       schritte.panel = auf;
@@ -2001,7 +2402,7 @@ export const GESTE = {
       schritte.quelle = await panelFeldSetzen(page, kandidat, "quelle", "telefon");
       schritte.grund = await panelFeldSetzen(page, kandidat, "grund", "VT2609 BE · Rückmeldung zum Verwerfen (Probe)");
       await o.attendre(600);
-      const klick = await ganzeWocheBestaetigen(page, kandidat);
+      const klick = await schichtBestaetigen(page, kandidat, k.titel);
       schritte.erfasst = klick;
       if (!klick.ok) return { statut: "BLOCKED", lu: { woche: w, name: kandidat, schritte }, grund: `la precondition n a pas pu etre posee : ${klick.grund}` };
       await o.attendre(SCHREIBEN_MS);
@@ -2043,10 +2444,11 @@ export const GESTE = {
 
     const lu = {
       woche: { tage: w.tage, kw: w.kw },
+      kasten: { titel: k.titel, namen: k.namen },
       name,
       precondition: schritte,
       eintrag_vorher: eintragVorher,
-      zeile_vorher: zeileVorher ? { stufe: zeileVorher.stufe_text, chips: zeileVorher.chips } : null,
+      zeile_vorher: zeileVorher ? { stufe: zeileVorher.stufe_text, chips: zeileVorher.chips, wartend: zeileVorher.wartend } : null,
       frage: box,
       motif_obligatoire: {
         bouton_ferme_sans_motif: gesperrtOhneGrund,
