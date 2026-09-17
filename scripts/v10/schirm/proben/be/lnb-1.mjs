@@ -89,51 +89,70 @@
 //     (classe C, consigne au rapport) — on ne le corrige pas ici, et on s en
 //     sert : le nom brut est un ancrage sur lequel aucune traduction ne pese.
 //
-//  7. LES PRECONDITIONS NE SE PAIENT JAMAIS SUR LE MONDE. Ce lot a besoin,
-//     selon le geste, d un LN « eingereicht », d un LN « akzeptiert », ou
-//     d une Baustellenbox qui offre son panneau « Vorschlag Leistungszeitraum ».
-//     AUCUN des trois ne se fabrique en defaisant quoi que ce soit :
-//       · « eingereicht » : on PREND une carte que l ecran donne deja ainsi.
-//         S il n y en a pas, le geste rend BLOCKED en le disant. La version
-//         precedente de ce fichier reprenait une acceptation de la campagne
-//         (« ↩ Entscheidung zurücknehmen ») pour s en fabriquer une : cette
-//         porte repose `st:"hochgeladen"`, EFFACE `pruefer` et `pruefTs` —
-//         l identite et l horodatage du controleur de VT2609 — et le hook
-//         decoche le haken LN du jour (managementRepository.js:290-299,
-//         hooks.js:281). Cette fabrique est retiree.
-//       · « akzeptiert » : SEULEMENT la carte que ce lot vient d accepter
-//         lui-meme (`SPUR.akzeptiertTitel`). Une carte verte trouvee a
-//         l ecran porte une decision de la campagne : on ne la reprend pas,
-//         on ne la decouple pas, meme quand l ecran en offre le bouton.
-//       · « box avec Vorschlag » : d abord une box qui l offre d elle-meme ;
-//         a defaut, SEULEMENT une box dont CE lancement a pose la Zuordnung
-//         (`SPUR.eigeneBoxen`). La retirer ne rend au monde que ce que le lot
-//         y avait mis : `setHakenTage(bi, [], tage)` (hooks.js:452) ne
-//         decoche alors que des jours qu il avait coches lui-meme.
-//     Le seul outil qui manque vraiment est le DEPOT d un LN par le lot :
-//     « 🗂 LN selbst hochladen » declenche le clic d un `<input type=file>`
-//     cache (LnManagementView.jsx:372 et 922), donc la boite de fichiers du
-//     SYSTEME, que rien dans une recette ne sait remplir ni refermer. Tant
-//     qu elle n est pas pilotable, deux ancres — `lnb-ablehnen` et
-//     `lnb-neu-zuordnen` — ne peuvent pas etre jouees sans ecrire pour
-//     toujours sur un dossier du monde. Elles rendent BLOCKED, apres avoir
-//     relu et consigne tout ce qui se lit SANS ecrire.
+//  7. LES PRECONDITIONS SE FABRIQUENT SUR NOTRE OBJET, JAMAIS SUR LE MONDE.
+//     Ce lot a besoin, selon le geste, d un LN « eingereicht » avec fichier,
+//     d un LN « akzeptiert », ou d une Baustellenbox qui offre son panneau
+//     « Vorschlag Leistungszeitraum ». La campagne VT2609 n en offre aucun :
+//     chaque box porte son LN, la seule carte du 07.10 est « geprüft ». Le lot
+//     FABRIQUE donc les trois, d une seule facon, reversible et idempotente :
+//       · LE DEPOT D UN TEMOIN A NOUS. « 🗂 LN selbst hochladen » ne fait que
+//         cliquer un `<input type=file>` cache (LnManagementView.jsx:401 et
+//         968). Puppeteer INTERCEPTE ce selecteur (`page.waitForFileChooser`,
+//         meme patron que lnb-2 et fuhrpark-3 : aucune fenetre native ne
+//         s ouvre) et lui sert un PNG 1x1 ecrit dans le dossier temporaire du
+//         systeme, jamais un fichier du depot. La porte `lnHochladen`
+//         (managementRepository.js:649-695) ecrit un rec `quelle:"ln_manager"`,
+//         `st:"hochgeladen"` : la carte du jour est « eingereicht » avec un
+//         fichier, et la box offre son Vorschlag (`boxHatUpload`). Le nom du
+//         fichier (`prepFile` garde `file.name`, lib/files.js:16) se relit
+//         dans le bouton « 📎 … » de la carte (LnManagementView.jsx:476) :
+//         c est la MARQUE BE-LNB, et c est par elle que le tour suivant
+//         reconnait SA carte au lieu d en deposer une seconde.
+//       · OU DEPOSER. D abord le Kasten « BE-EL2 Probekasten … » que le lot
+//         einsatzleiter-2 pose le jeudi de la semaine ouverte, sans LN ; a
+//         defaut, une box « ohne LN » de la semaine SANS AUCUN depot. Jamais
+//         une box qui porte un LN ; jamais une box qui porte le depot d un
+//         Sakra (`lnHochladen` REMPLACE le rec de la cle) ; jamais une box dont
+//         une jumelle de meme nom porte un depot etranger (`lnSelbstHochladen`
+//         propage le rec aux boxes de meme nom et meme A-Nummer, hooks.js:641).
+//       · « akzeptiert » : SEULEMENT notre carte, acceptee par ce lot
+//         (`SPUR.akzeptiertTitel`, ou la marque BE-LNB quand le lancement est
+//         neuf). Une carte verte de la campagne porte la decision de son
+//         controleur : la reprendre efface `pruefer`/`pruefTs` et decoche le
+//         haken du jour (managementRepository.js:290-299, hooks.js:281) — on
+//         ne la reprend pas, on ne la decouple pas.
+//       · « box avec Vorschlag » : notre Kasten d abord ; s il est deja
+//         zugeordnet, on retire NOTRE Zuordnung (« ↩ », qui ne decoche que
+//         des jours que nous avions coches) ; s il est vide ou que notre carte
+//         est « akzeptiert », on repasse par la carte ; a defaut une box qui
+//         offre le panneau d elle-meme.
+//     NOTRE CARTE PEUT ETRE DANS TROIS ETATS quand un geste commence, et
+//     chaque etat a son retour a « eingereicht » : « akzeptiert » → reprise de
+//     NOTRE acceptation ; « abgelehnt » → redepot du temoin sur SA box (la
+//     porte remplace notre rec et garde l ancienne piece au Papierkorb) ;
+//     absente → depot. C est `eigeneKarteSichern`, et tous les gestes passent
+//     par elle. Rien de la campagne n est defait pour se donner une ancre.
 //
 //  8. CE QUE CE LOT ECRIT, ET CE QU IL N ECRIT PAS.
-//     · Il ECRIT : une acceptation de LN (`lnb-akzeptieren`) ; sa reprise
-//       (`lnb-akzeptanz-zurueck`) et son decouplage (`lnb-entkoppeln`),
-//       uniquement sur SA PROPRE acceptation ; une Zuordnung de
-//       Leistungszeitraum sur une box qui n en avait pas ; un geste de masse
-//       dont TOUS les chantiers annonces sont encore « ohne LN ».
-//     · Il N ECRIT PAS : aucun refus — `anzahlAblehnungen` est incremente
-//       pour toujours et survit a un redepot (repository.js:92-111), quatre
-//       cloches partent et une carte de Koordination s ouvre sur le nom d un
-//       des quinze Mitarbeiter ; aucune reaffectation d un LN d un jour a un
-//       autre — elle SUPPRIME le rec du jour de depart (managementRepository
-//       .js:475-500) et decoche son haken ; aucune reprise ni aucun
-//       decouplage d une decision trouvee ; aucun retrait d une Zuordnung
-//       qu il n a pas posee ; aucun geste de masse sur une box deja servie,
-//       dont il ecraserait le box rec (hooks.js:417-423).
+//     · Il ECRIT, sur SON objet seulement : le depot d un temoin ; une
+//       acceptation ; sa reprise et son decouplage ; UN REFUS, sur la carte du
+//       Kasten BE-EL2 et sur aucune autre — le refus sonne le Sakra de la carte
+//       (`ma:<id>`), ouvre une entree de Koordination deterministe
+//       (`ln-abgelehnt:<cle>`, managementRepository.js:182-218) et entre dans
+//       la Sakra-Qualitaet de l homme nomme (management.js:790) : sur un
+//       chantier de la campagne, ce serait condamner un des quinze
+//       Mitarbeiter pour une piece qu il n a pas deposee ; une reaffectation
+//       jour → jour SEULEMENT vers un second Baustellen-Tag BE-EL2 — la porte
+//       SUPPRIME le rec du jour de depart et ECRASE celui du jour d arrivee
+//       (managementRepository.js:488-513) : un jour de la campagne en
+//       sortirait fausse a jamais ; une Zuordnung de Leistungszeitraum sur
+//       notre box ; un geste de masse dont TOUS les chantiers annonces sont
+//       encore « ohne LN ».
+//     · Il N ECRIT PAS : aucun refus, aucune reprise, aucun decouplage, aucune
+//       reaffectation d un LN de la campagne ; aucun depot par-dessus la piece
+//       d un Sakra ; aucun retrait d une Zuordnung qu il n a pas posee ; aucun
+//       geste de masse sur une box deja servie, dont il ecraserait le box rec
+//       (hooks.js:417-423).
 //     · LES FENETRES DE ZEITRAUM SE POSENT SUR CE QUE L ECRAN PROPOSE :
 //       von = le PREMIER jour de la box, bis = le DERNIER. Une fenetre plus
 //       etroite ferait decocher par le hook tous les jours laisses dehors
@@ -164,7 +183,22 @@
 //     attentes d apres-ecriture passent desormais par `bisWahrOderFehler`,
 //     qui regarde le FAIT et les TOASTS dans la meme boucle et sort au
 //     premier des deux.
+//
+//  11. SOUS LE BALAYAGE, UNE PORTE MET UNE A TROIS MINUTES A RENDRE LA MAIN
+//     (magasin serialise par cle, Verlauf et cloches enchaines), et un
+//     rechargement pendant ce temps tue la file. Apres CHAQUE ecriture : on
+//     attend la reponse de la porte — le fait a l ecran ou le toast d erreur,
+//     lus par element dans la meme boucle (`bisWahrOderFehler`, borne a
+//     `SCHREIB_WARTE_S`) — SANS recharger, puis `schreibungenAbwarten(page,
+//     120)`, et UN seul rechargement la ou le geste l exige (armer le verrou
+//     de lecture, point « ouvrir-avant-decider »). Tous les defilements de ce
+//     fichier sont `behavior:"instant"` (html{scroll-behavior:smooth} faisait
+//     lire le rectangle d avant le mouvement) ; ce lot ne mesure d ailleurs
+//     aucun rectangle : il clique, puis relit une pastille ou un panneau.
 // ============================================================
+import { tmpdir } from "node:os";
+import { writeFileSync } from "node:fs";
+import { join, basename } from "node:path";
 import { warten, schreibungenAbwarten, DATENSATZ } from "../_vt2609-kampagne.mjs";
 import { naviZu, evaluateGeduldig } from "../_a9-navi.mjs";
 
@@ -172,6 +206,31 @@ import { naviZu, evaluateGeduldig } from "../_a9-navi.mjs";
  *  relisent donc sans se confondre avec ceux d hier. */
 const LAUF = new Date().toISOString().slice(5, 19).replace(/[-:T]/g, "");
 const MARKE = `BE-LNB ${LAUF}`;
+/** Le temps qu on laisse a une porte pour repondre sous le balayage (point
+ *  11) : une commande met une a trois minutes a rendre la main. On sort bien
+ *  avant si le fait parait ou si un toast d erreur parle. */
+const SCHREIB_WARTE_S = 180;
+/** Le Kasten que le lot einsatzleiter-2 pose le jeudi de la semaine ouverte,
+ *  sans LN : « BE-EL2 Probekasten <jour du geste> ». C est la box a viser
+ *  d abord, et la seule ou un refus se joue (point 8). */
+const EIGENE_BOX = "BE-EL2";
+/** Le prefixe des fichiers temoins des lots lnb. Il contient « be-lnb » :
+ *  c est la marque BE-LNB, lue a l ecran dans le nom du fichier. On garde le
+ *  prefixe de lnb-2 (`vt2609-be-lnb-`) pour que l autre lot reconnaisse ce
+ *  depot comme un depot de la famille, et non comme un fichier etranger qui
+ *  lui interdirait la box. */
+const DATEI_PRAEFIX = "vt2609-be-lnb-";
+const traegtMarke = (t) => /be-lnb/i.test(String(t || ""));
+/** Un PNG 1x1 ecrit dans le dossier temporaire du systeme — jamais un
+ *  fichier du depot, jamais un secret. Memes octets que les autres lots BE
+ *  (mitarbeiter-2, rz-ma-tankbeleg) : une seule piece de test. Le nom porte
+ *  le prefixe de la famille, le numero du lot, l ancre et le tampon. */
+const PNG_1PX = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=", "base64");
+function pngSchreiben(anker) {
+  const p = join(tmpdir(), `${DATEI_PRAEFIX}1-${String(anker).replace(/[^a-z0-9]+/gi, "-")}-${LAUF}.png`);
+  writeFileSync(p, PNG_1PX);
+  return p;
+}
 /** Le jour du lauf BE : l horloge de la page y est posee par le lanceur. */
 const TAG_ISO = "2026-10-07";
 /** Les sept Baustellen du monde joue — pour dire, dans `lu`, laquelle des
@@ -230,7 +289,7 @@ async function toastsSammeln(page, sekunden = 6) {
  *
  *  L ordre des tests compte : le fait est examine AVANT l erreur, pour qu un
  *  toast d erreur reste d un geste precedent ne vole pas un succes reel. */
-async function bisWahrOderFehler(page, lire, pruefen, sekunden = 45, pas = 700) {
+async function bisWahrOderFehler(page, lire, pruefen, sekunden = SCHREIB_WARTE_S, pas = 700) {
   const fin = Date.now() + sekunden * 1000;
   const gesehen = new Map();
   let letzte = null;
@@ -443,6 +502,13 @@ const KARTEN_LESER = function () {
       titel: n((el.querySelector(".ln-card-t") || {}).innerText).replace(/^🛠\s*/, ""),
       farbe, status: STATUS[farbe] || "?",
       statusText: chips[0] ? chips[0].text : "",
+      // La pastille de PROVENANCE (QuelleChip, LnManagementView.jsx:66-71) :
+      // un `.wchip` SANS classe de couleur, apres la pastille de statut.
+      // « 🗂 » y dit que le LN vient du LN-Management — donc d un lot lnb.
+      quelle: (chips.slice(1).find((c) => !/\b(green|blue|red|amber)\b/.test(c.klasse)) || {}).text || "",
+      // La ligne Sakra / equipe (le premier `.ln-card-z`) : c est elle qui
+      // nomme qui recevrait la cloche d un refus.
+      sakraZeile: n((el.querySelector(".ln-card-z") || {}).innerText).slice(0, 160),
       ohneLn: chips.slice(1).some((c) => /\bred\b/.test(c.klasse)),
       ohneRe: chips.slice(1).some((c) => /\bamber\b/.test(c.klasse)),
       manuellMarke: chips.slice(1).some((c) => /\bblue\b/.test(c.klasse)),
@@ -505,6 +571,39 @@ const nichtZaehlend = (k) => {
   const g = String((k && k.grau) || "");
   return /Ausfall\s*·\s*unbezahlt/i.test(g) || /Ausfall\s*·\s*Entscheidung/i.test(g) || /\bStorniert\b/i.test(g);
 };
+
+// --- CE QUI EST A NOUS, lu a l ecran et a rien d autre (point 7). ---
+
+/** Le Kasten du lot einsatzleiter-2 : un objet de la suite BE, jamais de la
+ *  campagne. Tout ce qu il porte en LN vient d un lot lnb. */
+const istEigenerKasten = (k) => !!k && String(k.titel || "").includes(EIGENE_BOX);
+
+/** Une carte de JOUR est a nous quand son fichier porte la marque (le nom du
+ *  fichier se lit dans le bouton « 📎 … »), ou quand elle vit sur le Kasten
+ *  BE-EL2 avec la provenance « 🗂 LN-Management ». Une carte de la campagne
+ *  n a ni l une ni l autre : ses pieces viennent des Sakra (🦺) ou des
+ *  Mitarbeiter (👷), et ses chantiers sont les sept de VT2609. */
+const istEigeneKarte = (k) => !!k && (
+  (k.dateien || []).some((d) => traegtMarke(d.text))
+  || (istEigenerKasten(k) && String(k.quelle || "").includes("🗂")));
+
+/** Le rang du panneau d une box qui offre « 🗂 LN selbst hochladen »
+ *  (le panneau « ⏳ Wartet… » d une box vide, ou le panneau de Vorschlag). */
+const hochladenPanel = (k) => (k && k.panel || []).findIndex((p) => p.knoepfe.some((b) => b.text.includes("🗂") && !b.zu));
+
+/** Une box SANS AUCUN depot : encore « ohne LN », pas de panneau de Vorschlag
+ *  (donc aucun jour « eingereicht »/« abgelehnt », `boxHatUpload` faux), et
+ *  la porte de depot offerte. Y deposer n ecrase rien, parce qu il n y a rien. */
+const boxOhneDepot = (k) => !!k && k.ohneLn && vorschlagRang(k) < 0 && hochladenPanel(k) >= 0;
+
+/** Une box dont le depot est LE NOTRE : encore « ohne LN », un depot present
+ *  (panneau de Vorschlag), la provenance « 🗂 » (seuls les lots lnb deposent
+ *  ainsi), et le titre du Kasten BE-EL2 ou d une carte que la file par jour
+ *  vient de reconnaitre comme notre (`eigeneTitel`). Y redeposer remplace
+ *  NOTRE rec — la porte garde l ancienne piece au `dateiPapierkorb`. */
+const boxMitEigenemDepot = (k, eigeneTitel = new Set()) => !!k && k.ohneLn && vorschlagRang(k) >= 0
+  && String(k.quelle || "").includes("🗂")
+  && (istEigenerKasten(k) || eigeneTitel.has(k.titel));
 
 /** Clique un bouton DANS la carte `i` : d abord dans sa barre d actions
  *  (`.ln-card-actions`), sinon dans son panneau `pi`. On vise le
@@ -770,42 +869,233 @@ async function dateienOeffnen(page, karteIdx) {
   };
 }
 
-/** UNE CARTE « eingereicht » QU ON TROUVE — ON N EN FABRIQUE PLUS.
+/** LE DEPOT DE NOTRE TEMOIN SUR UNE BOX (point 7). Vue par Baustellenbox.
  *
- *  Cette fonction reprenait, faute de mieux, l acceptation d un LN
- *  « akzeptiert » : la porte `akzeptanzZuruecknehmen` remet alors
- *  `st:"hochgeladen"` et EFFACE `pruefer`/`pruefTs`
- *  (managementRepository.js:290-299), le hook decoche le haken LN du jour
- *  (`setHaken(e,"ln",false)`, hooks.js:281) et une cloche part au Sakra. Rien,
- *  nulle part dans ce lot, ne reposait cette acceptation — et CINQ gestes
- *  appelaient cette fabrique. C etait defaire une decision de la campagne pour
- *  se donner une ancre : la branche est supprimee.
+ *  Le bouton « 🗂 LN selbst hochladen » ne fait que cliquer l `<input
+ *  type=file>` cache ; on arme `page.waitForFileChooser` AVANT le clic, dans
+ *  le meme `Promise.all`, et on sert le PNG au selecteur intercepte. Aucune
+ *  fenetre native ne s ouvre. `onFilePicked` (LnManagementView.jsx:402-412)
+ *  ne fait rien quand `uploadBox.current` est vide : seul le clic sur LE
+ *  bouton de LA box la remplit — servir l input directement ne deposerait
+ *  rien, et c est pour cela qu on passe par le selecteur.
+ *
+ *  LES GARDES SONT ICI, PAS SEULEMENT CHEZ L APPELANTE : jamais une box qui
+ *  porte un LN, jamais une box qui porte le depot d un autre (la porte
+ *  REMPLACE le rec de la cle — la piece du Sakra partirait au Papierkorb sans
+ *  que rien ne la rende a la campagne).
+ *
+ *  L EFFET SE LIT SUR LA BOX, ET C EST UN FAIT NOUVEAU : « Eingereicht », la
+ *  provenance « 🗂 » et le panneau de Vorschlag — absents tant qu aucun LN
+ *  n est arrive. Le refus se lit dans la meme boucle (point 10) ; le seul
+ *  mot de refus qui n est PAS un toast d erreur est le warn « Keine Schicht
+ *  zum Zuordnen » (hooks.js:619), qu on cherche apres coup. */
+async function boxHochladen(page, o, { titel, anker, eigeneTitel = new Set() }) {
+  const nav = await zuBoxen(page, o);
+  if (!nav.ok) return { ok: false, grund: nav.grund };
+  const vor = await kartenAbwarten(page);
+  const i = vor.karten.findIndex((k) => k.titel === titel);
+  const k = vor.karten[i];
+  if (!k) return { ok: false, grund: `la box « ${titel} » n est plus a l ecran dans « Ohne LN (Zeitraum) »` };
+  if (!k.ohneLn) {
+    return { ok: false, karte: k, grund: `la box « ${titel} » porte deja un LN (« ${k.statusText} », sans pastille « ohne LN ») : ce lot n y depose rien` };
+  }
+  if (vorschlagRang(k) >= 0 && !boxMitEigenemDepot(k, eigeneTitel)) {
+    return { ok: false, karte: k,
+      grund: `la box « ${titel} » porte deja le depot d un autre (provenance « ${k.quelle || "?"} ») : deposer par-dessus remplacerait son rec et emporterait sa piece` };
+  }
+  const pi = hochladenPanel(k);
+  if (pi < 0) {
+    return { ok: false, karte: k, grund: `la box « ${titel} » n offre pas « 🗂 LN selbst hochladen »`,
+      panels: k.panel.map((p) => ({ titel: p.titel, knoepfe: p.knoepfe.map((b) => b.text) })) };
+  }
+  const pfad = pngSchreiben(anker);
+  const datei = basename(pfad);
+  let chooser = null;
+  try {
+    const [ch, clic] = await Promise.all([
+      page.waitForFileChooser({ timeout: 20000 }),
+      karteKlick(page, { i, pi, muster: "🗂", klasse: "linkbtn" }),
+    ]);
+    if (!clic.ok) { try { await ch.cancel(); } catch { /* rien a refermer */ } return { ok: false, karte: k, grund: clic.grund, knoepfe: clic.knoepfe }; }
+    chooser = ch;
+  } catch (e) {
+    return { ok: false, karte: k, pfad, datei, grund: `le selecteur de fichier ne s est pas ouvert apres « 🗂 LN selbst hochladen » : ${String((e && e.message) || e).slice(0, 160)}` };
+  }
+  try { await chooser.accept([pfad]); }
+  catch (e) { return { ok: false, karte: k, pfad, datei, grund: `le selecteur n a pas pris le fichier : ${String((e && e.message) || e).slice(0, 160)}` }; }
+
+  const nach = await bisWahrOderFehler(page, async () => {
+    const e = await kartenLesen(page);
+    return e.karten.find((x) => x.titel === titel) || null;
+  }, (x) => x && x.status === "eingereicht" && String(x.quelle || "").includes("🗂") && vorschlagRang(x) >= 0, SCHREIB_WARTE_S, 900);
+  const schreib = await schreibungenAbwarten(page, 120);
+  if (!nach.ok) {
+    const warn = (nach.toasts || []).find((t) => /Keine Schicht zum Zuordnen/i.test(t)) || null;
+    return { ok: false, pfad, datei, toasts: nach.toasts, schreib, nachher: nach.wert,
+      grund: nach.fehler ? `la porte a refuse : « ${nach.fehler} »`
+        : warn ? `l ecran a refuse : « ${warn} » (la box n a aucun jour zaehlend a servir)`
+        : `le fichier a ete servi au selecteur mais la box « ${titel} » ne relit ni « Eingereicht », ni la provenance « 🗂 », ni le panneau de Vorschlag en ${SCHREIB_WARTE_S} s (lue : « ${nach.wert ? `${nach.wert.statusText} · ${nach.wert.quelle}` : "aucune carte"} »)` };
+  }
+  return { ok: true, pfad, datei, toasts: nach.toasts, schreib, box: nach.wert };
+}
+
+/** LA BOX D UN DEPOT, choisie dans cet ordre : (1) le Kasten BE-EL2 vide ;
+ *  (2) le Kasten BE-EL2 qui ne porte que NOTRE depot (redepot apres un refus) ;
+ *  (3) a defaut, une box « ohne LN » de la semaine SANS AUCUN depot — la
+ *  seule ou deposer n ecrase rien. Jamais une box qui porte un LN, jamais le
+ *  depot d un Sakra, jamais une box dont une JUMELLE de meme nom porte un
+ *  depot etranger ou un LN : `lnSelbstHochladen` (hooks.js:641-645) propage
+ *  le rec aux boxes de meme nom et meme A-Nummer, et l ecran ne dit ce rayon
+ *  qu apres coup. `nurEigenerKasten` n admet que (1) et (2). */
+function depotBoxWaehlen(etat, { eigeneTitel = new Set(), nurEigenerKasten = false } = {}) {
+  const alle = etat.karten || [];
+  const fremdBelegt = (x) => !x.ohneLn || (vorschlagRang(x) >= 0 && !boxMitEigenemDepot(x, eigeneTitel));
+  const zwillingBelegt = (k) => alle.some((x) => x !== k && x.titel === k.titel && fremdBelegt(x));
+  const leer = alle.filter((k) => boxOhneDepot(k) && !zwillingBelegt(k));
+  const eigen = alle.filter((k) => boxMitEigenemDepot(k, eigeneTitel) && !zwillingBelegt(k));
+  const el2Leer = leer.find(istEigenerKasten);
+  if (el2Leer) return { karte: el2Leer, weg: `Kasten ${EIGENE_BOX}, sans aucun depot` };
+  const el2Eigen = eigen.find(istEigenerKasten);
+  if (el2Eigen) return { karte: el2Eigen, weg: `Kasten ${EIGENE_BOX}, portant deja notre seul depot (redepot)` };
+  if (!nurEigenerKasten && leer[0]) return { karte: leer[0], weg: "box « ohne LN » de la semaine ouverte, sans aucun depot" };
+  return {
+    karte: null,
+    grund: nurEigenerKasten
+      ? `aucun Kasten « ${EIGENE_BOX} » vide ou portant notre seul depot dans la semaine ouverte — precondition : le Kasten « ${EIGENE_BOX} Probekasten … » que le lot einsatzleiter-2 pose le jeudi de la semaine ouverte, sans LN`
+      : `aucune box « ohne LN » sans depot dans la semaine ouverte (ni Kasten « ${EIGENE_BOX} »)`,
+    angeboten: alle.slice(0, 12).map((k) => ({ titel: k.titel, tag: k.tag, status: k.status, ohneLn: k.ohneLn, quelle: k.quelle, vorschlag: vorschlagRang(k) >= 0 })),
+  };
+}
+
+/** NOTRE CARTE « eingereicht » AVEC FICHIER, fabriquee s il le faut — toujours
+ *  de facon reversible et idempotente (point 7). Vue par jour a l arrivee.
+ *   1. elle existe deja (marque BE-LNB dans le nom du fichier, ou Kasten BE-EL2
+ *      de provenance 🗂) et elle est « eingereicht » → on la prend ;
+ *   2. elle existe en « akzeptiert » → on reprend NOTRE acceptation (« ↩ ») :
+ *      la porte n efface que notre propre pruefer, et elle redevient
+ *      « eingereicht » ;
+ *   3. elle existe en « abgelehnt » → on redepose le temoin sur SA box ;
+ *   4. elle n existe pas → on depose sur le Kasten BE-EL2 vide, a defaut sur
+ *      une box « ohne LN » sans aucun depot.
+ *  `nurEigenerKasten` : la carte doit vivre sur le Kasten BE-EL2 (le refus).
+ *  Rend { ok, i, karte, etat, vorbedingung } ; `vorbedingung` dit ce qui a
+ *  ete fabrique et par quel chemin, pour que `lu` le redise. */
+async function eigeneKarteSichern(page, o, { anker = "lnb", nurEigenerKasten = false } = {}) {
+  const vorbedingung = { fabriziert: false, wie: null, schritte: [] };
+  const passt = (k) => istEigeneKarte(k) && (!nurEigenerKasten || istEigenerKasten(k));
+  const fertig = (x) => x.k.status === "eingereicht" && x.k.dateien.length > 0;
+  const suchen = async () => {
+    const nav = await zuTagen(page, o);
+    if (!nav.ok) return { ok: false, grund: nav.grund };
+    const etat = await kartenAbwarten(page);
+    if (!etat.geladen) {
+      return { ok: false, etat, grund: "la file par jour ne s est pas chargee : ni carte ni ligne « Alle Baustellen dieser Woche haben LN und RE » en 25 s" };
+    }
+    return { ok: true, etat, eigene: etat.karten.map((k, i) => ({ k, i })).filter((x) => passt(x.k)) };
+  };
+  const gefunden = (s, titel = null) => {
+    const t = (titel && s.eigene.find((x) => fertig(x) && x.k.titel === titel)) || s.eigene.find(fertig);
+    return t ? { ok: true, i: t.i, karte: t.k, etat: s.etat, vorbedingung } : null;
+  };
+
+  let s = await suchen();
+  if (!s.ok) return { ...s, vorbedingung };
+  const schon = gefunden(s);
+  if (schon) {
+    vorbedingung.wie = "eine eigene Karte « eingereicht » mit Datei lag schon vor (Marke BE-LNB, Idempotenz) — nichts wurde geschrieben";
+    return schon;
+  }
+
+  // 2. Notre carte est « akzeptiert » : on reprend NOTRE acceptation.
+  const gruen = s.eigene.find((x) => x.k.status === "akzeptiert" && x.k.dateien.length > 0
+    && x.k.aktionen.some((a) => a.text.includes("↩") && !a.zu));
+  if (gruen) {
+    const r = await akzeptanzZurueckPosieren(page, gruen.i, `${MARKE} · Vorbedingung ${anker}: eigene Annahme zurücknehmen`);
+    vorbedingung.schritte.push({ schritt: "eigene Annahme zurückgenommen", karte: `${gruen.k.titel} · ${gruen.k.tag}`, ok: r.ok, grund: r.grund || null, toasts: r.toasts || null });
+    if (!r.ok) {
+      return { ok: false, etat: s.etat, vorbedingung, monatssperre: !!r.monatssperre,
+        grund: `notre carte « ${gruen.k.titel} · ${gruen.k.tag} » est « akzeptiert » et la reprise de notre acceptation n aboutit pas : ${r.grund}` };
+    }
+    vorbedingung.fabriziert = true;
+    vorbedingung.wie = `die eigene Annahme auf « ${gruen.k.titel} · ${gruen.k.tag} » wurde zurückgenommen — die Karte ist wieder « eingereicht »`;
+    s = await suchen();
+    if (!s.ok) return { ...s, vorbedingung };
+    const wieder = gefunden(s, gruen.k.titel);
+    if (wieder) return wieder;
+    return { ok: false, etat: s.etat, vorbedingung,
+      grund: `la reprise a ete confirmee, mais « ${gruen.k.titel} · ${gruen.k.tag} » ne se relit pas « eingereicht » avec son fichier dans la file par jour` };
+  }
+
+  // 3./4. Depot du temoin — sur la box de notre carte refusee, sinon sur une box libre.
+  const eigeneTitel = new Set(s.eigene.map((x) => x.k.titel));
+  const rot = s.eigene.find((x) => x.k.status === "abgelehnt");
+  const boxNav = await zuBoxen(page, o);
+  if (!boxNav.ok) return { ok: false, vorbedingung, grund: boxNav.grund };
+  const boxen = await kartenAbwarten(page);
+  if (!boxen.geladen) {
+    return { ok: false, etat: boxen, vorbedingung, grund: "la vue par Baustellenbox ne s est pas chargee : ni box ni ligne « Alle Baustellenboxen dieser Woche haben ihren LN-Zeitraum zugeordnet » en 25 s" };
+  }
+  let wahl = null;
+  if (rot) {
+    const b = boxen.karten.find((k) => k.titel === rot.k.titel && boxMitEigenemDepot(k, eigeneTitel));
+    if (b) wahl = { karte: b, weg: `la box de notre carte refusee « ${rot.k.titel} » (redepot par-dessus NOTRE rec)` };
+  }
+  if (!wahl) wahl = depotBoxWaehlen(boxen, { eigeneTitel, nurEigenerKasten });
+  if (!wahl.karte) {
+    return { ok: false, etat: boxen, vorbedingung, angeboten: wahl.angeboten,
+      grund: `aucune carte a nous dans la file par jour (marque BE-LNB) et aucune box ou deposer un temoin : ${wahl.grund}` };
+  }
+  const up = await boxHochladen(page, o, { titel: wahl.karte.titel, anker, eigeneTitel });
+  vorbedingung.schritte.push({ schritt: "eigener Zeuge hochgeladen", box: wahl.karte.titel, weg: wahl.weg, datei: up.datei || null,
+    ok: up.ok, grund: up.grund || null, toasts: up.toasts || null, schreibungen: up.schreib || null });
+  if (!up.ok) {
+    return { ok: false, etat: boxen, vorbedingung, grund: `le depot du temoin sur « ${wahl.karte.titel} » (${wahl.weg}) n aboutit pas : ${up.grund}` };
+  }
+  vorbedingung.fabriziert = true;
+  vorbedingung.wie = `ein eigener Zeuge (PNG 1×1, « ${up.datei} ») wurde per « 🗂 LN selbst hochladen » auf « ${wahl.karte.titel} » abgelegt (${wahl.weg})`;
+  s = await suchen();
+  if (!s.ok) return { ...s, vorbedingung };
+  const neu = gefunden(s, wahl.karte.titel);
+  if (neu) return neu;
+  return { ok: false, etat: s.etat, vorbedingung,
+    grund: `le temoin est depose (la box « ${wahl.karte.titel} » relit « Eingereicht · 🗂 »), mais la file par jour ne rend aucune carte « eingereicht » avec un fichier a la marque BE-LNB sur ce titre — cartes lues : ${s.etat.karten.map((x) => `${x.titel}/${x.status}/${x.dateien.length} Datei(en)`).slice(0, 8).join(", ")}` };
+}
+
+/** UNE CARTE « eingereicht » AVEC FICHIER : la notre d abord, fabriquee s il
+ *  le faut (`eigeneKarteSichern`) ; a defaut, et seulement si `nurEigen` ne
+ *  l interdit pas, une carte que l ecran donne deja ainsi — on la prend, on
+ *  n en fabrique JAMAIS une en reprenant une acceptation de la campagne (la
+ *  porte effacerait `pruefer`/`pruefTs` du controleur de VT2609 et decocherait
+ *  le haken LN du jour, managementRepository.js:290-299, hooks.js:281).
  *
  *  On attend d abord que la file soit REELLEMENT chargee (`kartenAbwarten`) :
  *  conclure « aucune carte eingereicht » sur une lecture prise une image trop
- *  tot etait precisement ce qui declenchait la fabrique.
- *
- *  `meiden` = le titre d une carte a ne pas prendre. */
-async function eingereichtSichern(page, o, { meiden = null } = {}) {
+ *  tot etait precisement ce qui declenchait autrefois une fabrique. */
+async function eingereichtSichern(page, o, { anker = "lnb", nurEigen = false } = {}) {
+  const eigen = await eigeneKarteSichern(page, o, { anker });
+  if (eigen.ok) return { ...eigen, neu: !!eigen.vorbedingung.fabriziert, eigen: true };
+  if (nurEigen) return { ok: false, etat: eigen.etat, vorbedingung: eigen.vorbedingung, grund: eigen.grund };
+
   const nav = await zuTagen(page, o);
   if (!nav.ok) return { ok: false, grund: nav.grund };
   const etat = await kartenAbwarten(page);
   if (!etat.geladen) {
-    return { ok: false, etat,
+    return { ok: false, etat, vorbedingung: eigen.vorbedingung,
       grund: "la file par jour ne s est pas chargee : ni carte ni ligne « Alle Baustellen dieser Woche haben LN und RE » en 25 s" };
   }
-
-  const passt = (k) => k.status === "eingereicht" && k.dateien.length > 0 && (!meiden || k.titel !== meiden);
+  const passt = (k) => k.status === "eingereicht" && k.dateien.length > 0;
   const schon = etat.karten.findIndex(passt);
-  if (schon >= 0) return { ok: true, i: schon, karte: etat.karten[schon], neu: false, etat };
-
+  if (schon >= 0) {
+    return { ok: true, i: schon, karte: etat.karten[schon], neu: false, eigen: false, etat,
+      vorbedingung: { fabriziert: false, wie: "eine vorhandene Karte « eingereicht » der Kampagne — keine eigene Karte ließ sich anlegen: " + (eigen.grund || "?"), schritte: eigen.vorbedingung.schritte } };
+  }
   const ohneDatei = etat.karten.filter((k) => k.status === "eingereicht" && !k.dateien.length).length;
   return {
-    ok: false, etat, refus: null,
-    grund: "aucune carte « eingereicht » avec fichier dans la semaine ouverte"
-      + (meiden ? ` en dehors de « ${meiden} »` : "")
+    ok: false, etat, refus: null, vorbedingung: eigen.vorbedingung,
+    grund: `notre carte n a pas pu etre fabriquee (${eigen.grund || "?"})`
+      + " · et aucune carte « eingereicht » avec fichier dans la semaine ouverte"
       + (ohneDatei ? `, ${ohneDatei} carte(s) « eingereicht » sans fichier` : "")
-      + ` — et ce lot ne s en fabrique plus une en reprenant une acceptation de la campagne (elle effacerait le contrôleur et son horodatage, et décocherait le haken LN du jour)`
+      + ` — ce lot ne s en fabrique pas une en reprenant une acceptation de la campagne (elle effacerait le contrôleur et son horodatage, et décocherait le haken LN du jour)`
       + ` · ${etat.anzahl} carte(s) a l ecran : ${etat.karten.map((x) => `${x.titel}/${x.status}`).slice(0, 8).join(", ")}`,
   };
 }
@@ -839,8 +1129,8 @@ async function akzeptanzZurueckPosieren(page, i, grund) {
   const blau = await bisWahrOderFehler(page, async () => {
     const e = await kartenLesen(page);
     return e.karten.find((x) => gleicheKarte(x, ziel.titel, ziel.tag)) || null;
-  }, (k) => k && k.status === "eingereicht", 45, 900);
-  const schreib = await schreibungenAbwarten(page, 60);
+  }, (k) => k && k.status === "eingereicht", SCHREIB_WARTE_S, 900);
+  const schreib = await schreibungenAbwarten(page, 120);
   if (!blau.ok) {
     return {
       ok: false, toasts: blau.toasts, schreib,
@@ -848,7 +1138,7 @@ async function akzeptanzZurueckPosieren(page, i, grund) {
       pflicht: { vorher: schrieb.vorher, nachher: knopfNach ? knopfNach.knoepfe[0] : null },
       grund: blau.fehler
         ? `la porte a refuse : « ${blau.fehler} »`
-        : "le motif a ete confirme mais la carte ne passe pas a « eingereicht » (pastille bleue) en 45 s",
+        : `le motif a ete confirme mais la carte ne passe pas a « eingereicht » (pastille bleue) en ${SCHREIB_WARTE_S} s`,
     };
   }
   return {
@@ -895,8 +1185,8 @@ async function akzeptierenPosieren(page, i) {
     const e = await kartenLesen(page);
     const same = e.karten.findIndex((x) => gleicheKarte(x, k.titel, k.tag));
     return { e, same, karte: same >= 0 ? e.karten[same] : null };
-  }, (x) => x.e && x.e.da && x.karte && x.karte.status === "akzeptiert", 45, 900);
-  const schreib = await schreibungenAbwarten(page, 60);
+  }, (x) => x.e && x.e.da && x.karte && x.karte.status === "akzeptiert", SCHREIB_WARTE_S, 900);
+  const schreib = await schreibungenAbwarten(page, 120);
   const nachKarte = gruen.wert ? gruen.wert.karte : null;
   const verschwunden = !!(gruen.wert && gruen.wert.same < 0);
   // UNE DISPARITION NE COUVRE PAS UN REFUS. La carte acceptee peut quitter la
@@ -906,7 +1196,7 @@ async function akzeptierenPosieren(page, i) {
     return { ok: false, karte: k, frage, toasts: gruen.toasts, schreib, nachher: nachKarte,
       monatssperre: istMonatssperre(gruen.fehler),
       grund: gruen.fehler ? `la porte a refuse : « ${gruen.fehler} »`
-        : "la question a ete confirmee mais la carte ne porte pas la pastille verte « Akzeptiert » en 45 s" };
+        : `la question a ete confirmee mais la carte ne porte pas la pastille verte « Akzeptiert » en ${SCHREIB_WARTE_S} s` };
   }
   return { ok: true, karte: k, frage, oeffnung, toasts: gruen.toasts, schreib,
     nachher: nachKarte, verschwunden, titel: k.titel, tag: k.tag };
@@ -927,11 +1217,16 @@ async function akzeptierenPosieren(page, i) {
  *  rien. Jusqu a vingt Zuordnungen pouvaient tomber sur les sept Baustellen de
  *  VT2609 pour un seul lot.
  *
- *  Une seule box peut encore etre rouverte : celle dont CE lancement a pose la
- *  Zuordnung (`SPUR.eigeneBoxen`). La retirer ne decoche que des jours que le
- *  lot avait coches lui-meme, et rend la box a l etat exact ou il l a trouvee.
- *  Pour toutes les autres, la precondition manque, et on le DIT. */
-async function vorschlagBoxSichern(page, o, { bevorzugt = null } = {}) {
+ *  DEUX BOXES PEUVENT ETRE ROUVERTES : celle dont CE lancement a pose la
+ *  Zuordnung (`SPUR.eigeneBoxen`), et le Kasten BE-EL2, dont toute Zuordnung
+ *  vient d un lot lnb (hier ou aujourd hui). Les retirer ne decoche que des
+ *  jours que le lot avait coches lui-meme. Et quand notre Kasten n offre
+ *  toujours rien — il est vide, ou notre carte y est « akzeptiert » et le
+ *  haken masque le besoin — on repasse par la carte (`eigeneKarteSichern`,
+ *  point 7) : un depot, ou la reprise de NOTRE acceptation, et la box offre
+ *  son Vorschlag (`needsLn && boxHatUpload`). Pour toutes les autres, la
+ *  precondition manque, et on le DIT. */
+async function vorschlagBoxSichern(page, o, { bevorzugt = null, anker = "box" } = {}) {
   const nav = await zuBoxen(page, o);
   if (!nav.ok) return { ok: false, grund: nav.grund };
   let etat = await kartenAbwarten(page);
@@ -940,17 +1235,20 @@ async function vorschlagBoxSichern(page, o, { bevorzugt = null } = {}) {
       grund: "la vue par Baustellenbox ne s est pas chargee : ni box ni ligne « Alle Baustellenboxen dieser Woche haben ihren LN-Zeitraum zugeordnet » en 25 s" };
   }
 
-  const mitPanel = etat.karten
+  // Notre Kasten d abord, la Baustelle preferee ensuite, puis ce que l ecran offre.
+  const mitPanelVon = (e) => e.karten
     .map((k, i) => ({ k, i, pi: vorschlagRang(k) }))
     .filter((x) => x.pi >= 0);
+  const mitPanel = mitPanelVon(etat);
   if (mitPanel.length) {
+    const eigen = mitPanel.find((x) => istEigenerKasten(x.k));
     const gewollt = bevorzugt ? mitPanel.find((x) => x.k.titel === bevorzugt) : null;
-    const w = gewollt || mitPanel[0];
+    const w = eigen || gewollt || mitPanel[0];
     return { ok: true, i: w.i, pi: w.pi, karte: w.k, neu: false, etat };
   }
 
-  // Les seules candidates : les box que ce lancement a lui-meme zugeordnet.
-  const eigene = etat.karten.filter((k) => SPUR.eigeneBoxen.includes(k.titel)
+  // Les candidates a rouvrir : les box zugeordnet par ce lancement, et notre Kasten.
+  const eigene = etat.karten.filter((k) => (SPUR.eigeneBoxen.includes(k.titel) || istEigenerKasten(k))
     && k.aktionen.some((a) => a.text.includes("↩") && !a.zu));
   const refus = [];
   for (const k of eigene.slice(0, 3)) {
@@ -972,6 +1270,22 @@ async function vorschlagBoxSichern(page, o, { bevorzugt = null } = {}) {
     const wieder = await karteWiederfinden(page, k.titel, null, -1);
     if (wieder.gefunden) await panelsSchliessen(page, wieder.i);
     etat = await kartenLesen(page);
+  }
+
+  // Notre Kasten n offre toujours rien : on repasse par NOTRE carte. Un depot
+  // (Kasten vide) ou la reprise de notre acceptation (haken retire) suffit :
+  // la box est alors « ohne LN » AVEC un depot, et le panneau parait.
+  const karte = await eigeneKarteSichern(page, o, { anker, nurEigenerKasten: true });
+  if (karte.ok) {
+    const zur = await zuBoxen(page, o);
+    if (!zur.ok) return { ok: false, grund: zur.grund };
+    const nach = await bisWahr(() => kartenLesen(page), (e) => e.da && mitPanelVon(e).some((x) => x.k.titel === karte.karte.titel), 30);
+    etat = nach.wert || etat;
+    const w = mitPanelVon(etat).find((x) => x.k.titel === karte.karte.titel);
+    if (w) return { ok: true, i: w.i, pi: w.pi, karte: w.k, neu: true, etat, herkunft: { ueberKarte: karte.vorbedingung } };
+    refus.push(`${karte.karte.titel} : notre carte y est « eingereicht » (${karte.vorbedingung.wie || "vorhanden"}) et la box n offre pourtant pas de Vorschlag`);
+  } else {
+    refus.push(`Kasten ${EIGENE_BOX} : ${karte.grund}`);
   }
   const fremde = etat.karten.filter((k) => k.aktionen.some((a) => a.text.includes("↩") && !a.zu)).length;
   return {
@@ -1018,12 +1332,12 @@ async function zeitraumAufhebenPosieren(page, titel, grund) {
   const weg = await bisWahrOderFehler(page, async () => {
     const r = await rang();
     return r.karte ? { status: r.karte.status, pi: vorschlagRang(r.karte), ohneLn: r.karte.ohneLn } : null;
-  }, (x) => x && (x.pi >= 0 || x.ohneLn), 45, 900);
-  const schreib = await schreibungenAbwarten(page, 60);
+  }, (x) => x && (x.pi >= 0 || x.ohneLn), SCHREIB_WARTE_S, 900);
+  const schreib = await schreibungenAbwarten(page, 120);
   if (!weg.ok) {
     return { ok: false, toasts: weg.toasts, schreib, monatssperre: istMonatssperre(weg.fehler),
       grund: weg.fehler ? `la porte a refuse : « ${weg.fehler} »`
-        : "le motif a ete confirme mais la box ne redevient pas « ohne LN » et n offre aucun Vorschlag en 45 s" };
+        : `le motif a ete confirme mais la box ne redevient pas « ohne LN » et n offre aucun Vorschlag en ${SCHREIB_WARTE_S} s` };
   }
   return { ok: true, toasts: weg.toasts, schreib, nachher: weg.wert, pflicht: schrieb.vorher };
 }
@@ -1135,56 +1449,72 @@ export const GESTE = {
   //
   //  LE VERROU EST EN MEMOIRE, ET LA FICHE LE DIT : « un F5 remet le verrou,
   //  par prudence ». Ce geste s en sert pour l ARMER : il recharge la page
-  //  AVANT de mesurer, apres avoir attendu que les ecritures en vol se
-  //  posent (§7.16). Sans ce rechargement, un lauf qui a deja ouvert ce
-  //  fichier plus tot mesurerait un verrou deja leve et ne prouverait rien.
+  //  AVANT de mesurer. Mais la carte doit EXISTER avant le rechargement — et
+  //  la fabriquer est une ecriture (point 7 : le depot de notre temoin).
+  //  L ordre est donc : la carte (fabriquee ou retrouvee), la reponse de la
+  //  porte lue a l ecran, `schreibungenAbwarten(120)`, puis UN rechargement
+  //  (point 11 : recharger pendant qu une commande est en vol tue la file).
+  //  Sans ce rechargement, un lauf qui a deja ouvert ce fichier plus tot
+  //  mesurerait un verrou deja leve et ne prouverait rien.
   //
   //  La preuve est en trois temps : les deux boutons ETEINTS et leur
   //  infobulle, la puce du fichier qui passe de « 📎 » a « ✓ », puis les deux
   //  boutons ALLUMES. Une absence seule ne prouverait rien.
   // ----------------------------------------------------------
   "lnb-ouvrir-avant-decider": async (page, o) => {
-    // 1. Armer le verrou : les fichiers lus ne vivent que dans la session.
-    const vorSchreib = await schreibungenAbwarten(page, 60);
+    const nav0 = await zuTagen(page, o);
+    if (!nav0.ok) return { statut: "BLOCKED", lu: nav0.lu || nav0, grund: nav0.grund };
+    const woche = await wochePruefen(page);
+
+    // 1. La carte — la notre, fabriquee s il le faut ; a defaut une carte
+    //    « eingereicht » que l ecran donne deja.
+    const ziel0 = await eingereichtSichern(page, o, { anker: "ouvrir-avant-decider" });
+    if (!ziel0.ok) {
+      return { statut: "BLOCKED", lu: { woche, vorbedingung: ziel0.vorbedingung || null, etat: ziel0.etat ? ziel0.etat.karten.slice(0, 8) : null, refus: ziel0.refus || null },
+        grund: ziel0.grund };
+    }
+
+    // 2. Armer le verrou : les fichiers lus ne vivent que dans la session.
+    //    Les ecritures de la precondition se posent d abord, puis UN F5.
+    const vorSchreib = await schreibungenAbwarten(page, 120);
     try { await page.reload({ waitUntil: "networkidle2" }); } catch { /* le rechargement se relit plus bas */ }
     await warten(1500);
     const nav = await zuTagen(page, o);
-    if (!nav.ok) return { statut: "BLOCKED", lu: { vorSchreib, nav: nav.lu || nav }, grund: nav.grund };
-    const woche = await wochePruefen(page);
-
-    const ziel = await eingereichtSichern(page, o);
-    if (!ziel.ok) {
-      return { statut: "BLOCKED", lu: { woche, vorSchreib, etat: ziel.etat ? ziel.etat.karten.slice(0, 8) : null, refus: ziel.refus || null },
-        grund: ziel.grund };
+    if (!nav.ok) return { statut: "BLOCKED", lu: { woche, vorSchreib, vorbedingung: ziel0.vorbedingung, nav: nav.lu || nav }, grund: nav.grund };
+    const etat = await kartenAbwarten(page);
+    const i = etat.karten.findIndex((x) => gleicheKarte(x, ziel0.karte.titel, ziel0.karte.tag));
+    const k = i >= 0 ? etat.karten[i] : null;
+    if (!k || k.status !== "eingereicht" || !k.dateien.length) {
+      return { statut: "BLOCKED", lu: { woche, vorSchreib, vorbedingung: ziel0.vorbedingung, gesucht: `${ziel0.karte.titel} · ${ziel0.karte.tag}`, gelesen: k ? { status: k.status, dateien: k.dateien } : null },
+        grund: `apres le rechargement, la carte « ${ziel0.karte.titel} · ${ziel0.karte.tag} » ${k ? `est « ${k.status} » avec ${k.dateien.length} fichier(s)` : "n est plus dans la file par jour"}` };
     }
-    const k = ziel.karte;
 
-    // 2. L ecran refuse-t-il de decider ? On lit les DEUX boutons, pas un.
+    // 3. L ecran refuse-t-il de decider ? On lit les DEUX boutons, pas un.
     const akz = k.aktionen.find((a) => /btn-mini/.test(a.klasse) && /green/.test(a.klasse));
     const abl = k.aktionen.find((a) => /btn-mini/.test(a.klasse) && /red/.test(a.klasse));
     const vorher = {
-      karte: `${k.titel} · ${k.tag}`, status: k.status,
+      karte: `${k.titel} · ${k.tag}`, status: k.status, eigen: istEigeneKarte(k),
       dateien: k.dateien, hinweis: k.dateiHinweis,
       akzeptieren: akz || null, ablehnen: abl || null,
     };
     if (!akz || !abl) {
-      return { statut: "BLOCKED", lu: { woche, vorher, aktionen: k.aktionen, vorbedingung: { fabriziert: false } },
+      return { statut: "BLOCKED", lu: { woche, vorher, aktionen: k.aktionen, vorbedingung: ziel0.vorbedingung },
         grund: `la carte « ${k.titel} · ${k.tag} » est « ${k.status} » mais n offre pas les deux boutons de decision (btn-mini green / btn-mini red)` };
     }
     if (!akz.zu || !abl.zu) {
-      return { statut: "FAIL", lu: { woche, vorher, vorbedingung: { fabriziert: false } },
+      return { statut: "FAIL", lu: { woche, vorher, vorbedingung: ziel0.vorbedingung },
         grund: `apres un rechargement, le verrou n est pas arme : « ${akz.text} » ${akz.zu ? "est eteint" : "est allume"} et « ${abl.text} » ${abl.zu ? "est eteint" : "est allume"}, alors que ${k.dateien.length} fichier(s) n ont pas ete rouverts` };
     }
 
-    // 3. Ouvrir chaque fichier, puis relire le verrou.
-    const oeffnung = await dateienOeffnen(page, ziel.i);
+    // 4. Ouvrir chaque fichier, puis relire le verrou.
+    const oeffnung = await dateienOeffnen(page, i);
     const nach = await kartenLesen(page);
-    const k2 = nach.karten[ziel.i];
+    const k2 = nach.karten[i];
     const akz2 = k2 ? k2.aktionen.find((a) => /btn-mini/.test(a.klasse) && /green/.test(a.klasse)) : null;
     const abl2 = k2 ? k2.aktionen.find((a) => /btn-mini/.test(a.klasse) && /red/.test(a.klasse)) : null;
     const lu = {
       woche: { text: woche.text, deckt: woche.deckt },
-      vorbedingung: { fabriziert: false, wie: "eine vorhandene Karte « eingereicht » — dieses Los nimmt dafür keine Annahme der Kampagne zurück" },
+      vorbedingung: ziel0.vorbedingung,
       vorher,
       geoeffnet: oeffnung.toasts,
       nachher: k2 ? { dateien: k2.dateien, hinweis: k2.dateiHinweis, akzeptieren: akz2 || null, ablehnen: abl2 || null } : null,
@@ -1220,10 +1550,14 @@ export const GESTE = {
     const nav = await zuTagen(page, o);
     if (!nav.ok) return { statut: "BLOCKED", lu: nav.lu || nav, grund: nav.grund };
     const woche = await wochePruefen(page);
-    const ziel = await eingereichtSichern(page, o);
+    // Notre carte d abord (fabriquee s il le faut, point 7) : c est SON
+    // acceptation que « akzeptanz-zurueck » et « entkoppeln » reprendront.
+    const ziel = await eingereichtSichern(page, o, { anker: "akzeptieren" });
     if (!ziel.ok) {
-      return { statut: "BLOCKED", lu: { woche, etat: ziel.etat ? ziel.etat.karten.slice(0, 8) : null, refus: ziel.refus || null }, grund: ziel.grund };
+      return { statut: "BLOCKED", lu: { woche, vorbedingung: ziel.vorbedingung || null, etat: ziel.etat ? ziel.etat.karten.slice(0, 8) : null, refus: ziel.refus || null }, grund: ziel.grund };
     }
+    // Le Verlauf se photographie APRES la precondition : son eventuel depot
+    // y a deja ecrit sa ligne, et la tete doit bouger pour l acceptation seule.
     const stand = await verlaufStand(page, o);
     const zurueck = await zuTagen(page, o);
     if (!zurueck.ok) return { statut: "BLOCKED", lu: { woche, stand }, grund: zurueck.grund };
@@ -1235,7 +1569,8 @@ export const GESTE = {
     const lu = {
       woche: { text: woche.text, deckt: woche.deckt },
       karte: r.karte ? `${r.karte.titel} · ${r.karte.tag}` : null,
-      vorbedingung: { fabriziert: false, wie: "eine vorhandene Karte « eingereicht » — dieses Los nimmt dafür keine Annahme der Kampagne zurück" },
+      eigen: !!ziel.eigen,
+      vorbedingung: ziel.vorbedingung,
       frage: r.frage || null,
       nachher: r.nachher ? { status: r.nachher.status, statusText: r.nachher.statusText, ohneLn: r.nachher.ohneLn, ohneRe: r.nachher.ohneRe, aktionen: r.nachher.aktionen.map((a) => a.text) } : null,
       ausDerListe: !!r.verschwunden,
@@ -1264,68 +1599,73 @@ export const GESTE = {
   // ----------------------------------------------------------
   //  S164 · Leistungsnachweise › ✕ Ablehnen (motif + note)
   //
-  //  CE GESTE NE CONFIRME PLUS LE REFUS, ET CE N EST PAS UN OUBLI.
+  //  LE REFUS SE JOUE, ET SUR UNE SEULE CARTE : LA NOTRE, SUR LE KASTEN BE-EL2.
   //
-  //  Un refus est l ecriture la plus lourde de l application, et la seule de
-  //  ce module qui ne se defait par AUCUN chemin : la porte incremente
-  //  `anzahlAblehnungen` sur le Nachweis, et ce compteur SURVIT a un redepot
-  //  (repository.js:92-111). Il fausse pour toujours le taux du Mitarbeiter
-  //  dans l onglet « Sakra-Qualitaet » (★). Quatre cloches partent — au Sakra,
-  //  au Teamleiter, a l Einsatzleitung, au Projektmanager — et une entree
-  //  OUVERTE s inscrit a la Koordination (« ln-abgelehnt:<key> »). Or le seul
-  //  LN « eingereicht » que l ecran offre a ce lot est un Leistungsnachweis
-  //  reel de la campagne VT2609, depose par l un des quinze M01-M15. Ce lot
-  //  n a pas le droit de condamner un homme de la campagne pour se donner une
-  //  ancre.
+  //  Un refus est l ecriture la plus lourde de ce module : la porte ecrit
+  //  `st:"abgelehnt"`, incremente `anzahlAblehnungen`, sonne le Sakra de la
+  //  carte (`ma:<id>`, id deterministe `ln-abgelehnt:<cle>`), et depuis S06
+  //  escalade DES LE PREMIER refus — deux cloches `dispo:einsatzleiter` et
+  //  `dispo:projektmanager`, et une entree OUVERTE de Koordination
+  //  (`ln-abgelehnt:<cle>`, managementRepository.js:182-218). Le taux de
+  //  l onglet « Sakra-Qualitaet » (★) est calcule en direct par `e.sakra`
+  //  (management.js:790-796) : il compte ce refus tant que la carte reste
+  //  rouge. Sur un LN de la campagne VT2609, depose par l un des quinze
+  //  M01-M15, ce lot n a pas le droit de condamner un homme pour se donner
+  //  une ancre — et sur une box de la campagne ou il aurait depose lui-meme,
+  //  la cloche tomberait encore chez le Sakra de cette box, pour une piece
+  //  qu il n a pas fournie.
   //
-  //  Le lot pourrait refuser un LN QU IL AURAIT DEPOSE LUI-MEME. Il ne le peut
-  //  pas : « 🗂 LN selbst hochladen » clique un `<input type=file>` cache
-  //  (LnManagementView.jsx:372 et 922), donc la boite de fichiers du systeme,
-  //  que rien dans une recette ne sait remplir ni refermer.
+  //  D ou la regle : `eigeneKarteSichern(nurEigenerKasten)` — notre temoin,
+  //  sur le Kasten « BE-EL2 Probekasten … » du lot einsatzleiter-2 et sur
+  //  aucune autre box. Tout ce que le refus ecrit y reste sur un objet de la
+  //  suite BE, et les identifiants deterministes font qu un rejeu remet a
+  //  jour la meme cloche et la meme entree, jamais une seconde. Sans ce
+  //  Kasten, l ancre rend BLOCKED en le nommant.
   //
-  //  CE QUI SE MESURE QUAND MEME, ET SANS RIEN ECRIRE. `ablehnenSenden`
-  //  (LnManagementView.jsx:284-310) n appelle la porte qu APRES la reponse a
-  //  la boite : `await mgmt.ablehnen(...)` est sa DERNIERE ligne, et un
-  //  « Abbrechen » la saute. Tout ce qui precede est donc gratuit — et c est
-  //  precisement ce que la fiche promet de plus verifiable :
-  //    · le verrou de lecture s applique aussi au refus (`mussOeffnen`) ;
-  //    · le panneau porte la LISTE FERMEE des sept motifs ;
-  //    · la boite EXIGE la note quand le panneau ne l a pas deja
-  //      (`eingabe:{pflicht:true}`), et Bestaetigen.jsx:46 en fait la
-  //      condition du bouton (`textOk`).
-  //  Le lot joue donc jusqu a la boite, relit le Pflicht les mains vides puis
-  //  la note ecrite, et ANNULE.
+  //  CE QUI SE MESURE, dans l ordre de la fiche : le verrou de lecture
+  //  (`mussOeffnen`) ; la LISTE FERMEE des sept motifs ; la boite qui EXIGE
+  //  la note (`eingabe:{pflicht:true}`, bouton ferme les mains vides —
+  //  Bestaetigen.jsx:46, `textOk`) ; la confirmation ; puis la pastille rouge
+  //  de la carte, le bandeau « ✕ Abgelehnt: <motif> „<note>“ » qui porte
+  //  NOTRE note, et la ligne « ✕ » en tete du Verlauf. Un Pflicht deja ouvert
+  //  le champ vide est un FAIL, pas une note dans `lu`.
   //
-  //  SON VERDICT : BLOCKED — l ancre n est pas tenue, le refus n a pas eu
-  //  lieu, et `lu` dit ce qui manque. FAIL si le Pflicht est perce : une note
-  //  obligatoire dont le bouton s ouvre les mains vides est une porte percee,
-  //  pas une note de bas de page.
+  //  LA CARTE RESTE ROUGE a la fin : c est la notre, et l ancre suivante qui
+  //  a besoin d elle « eingereicht » la redepose sur sa box (point 7).
   // ----------------------------------------------------------
   "lnb-ablehnen": async (page, o) => {
     const nav = await zuTagen(page, o);
     if (!nav.ok) return { statut: "BLOCKED", lu: nav.lu || nav, grund: nav.grund };
     const woche = await wochePruefen(page);
-    const MANGEL = "ce lot ne refuse aucun Leistungsnachweis de la campagne : le refus incremente « anzahlAblehnungen » pour toujours (le compteur survit a un redepot), fausse le taux du Mitarbeiter, envoie quatre cloches et ouvre une entree de Koordination. Il ne peut refuser qu un LN qu il aurait depose lui-meme, et « 🗂 LN selbst hochladen » passe par la boite de fichiers du systeme, hors de portee d une recette.";
+    const WARUM = `le refus ne se joue que sur NOTRE carte du Kasten ${EIGENE_BOX} : il sonne le Sakra de la carte (ma:<id>), ouvre une entree de Koordination « ln-abgelehnt:<cle> » et entre dans la Sakra-Qualitaet de l homme nomme — sur un chantier de la campagne, ce serait condamner un des quinze Mitarbeiter pour une piece qu il n a pas deposee`;
 
-    const ziel = await eingereichtSichern(page, o, { meiden: SPUR.akzeptiertTitel });
+    const ziel = await eigeneKarteSichern(page, o, { anker: "ablehnen", nurEigenerKasten: true });
     if (!ziel.ok) {
-      return { statut: "BLOCKED", lu: { woche, etat: ziel.etat ? ziel.etat.karten.slice(0, 8) : null, fehlt: MANGEL }, grund: ziel.grund };
+      return { statut: "BLOCKED", lu: { woche, vorbedingung: ziel.vorbedingung || null, etat: ziel.etat ? ziel.etat.karten.slice(0, 8).map((k) => ({ titel: k.titel, tag: k.tag, status: k.status, quelle: k.quelle, dateien: k.dateien.map((d) => d.text) })) : null },
+        grund: `${WARUM} · precondition : le Kasten « ${EIGENE_BOX} Probekasten … » que le lot einsatzleiter-2 pose le jeudi de la semaine ouverte, sans LN — ${ziel.grund}` };
     }
+    // Le Verlauf se photographie APRES la precondition, AVANT d ouvrir les
+    // fichiers : le marquage « lu » vit dans le composant, qui reste monte
+    // d un onglet a l autre, mais on ne joue pas cet ordre-la au hasard.
+    const stand = await verlaufStand(page, o);
+    const zurueck = await zuTagen(page, o);
+    if (!zurueck.ok) return { statut: "BLOCKED", lu: { woche, stand }, grund: zurueck.grund };
     const wieder = await karteWiederfinden(page, ziel.karte.titel, ziel.karte.tag, ziel.i);
     const i = wieder.i;
     let etat = wieder.etat;
     let k = etat.karten[i];
-    if (!k) return { statut: "BLOCKED", lu: { woche, fehlt: MANGEL }, grund: "la carte visee a disparu de la file avant le geste" };
+    if (!k || !gleicheKarte(k, ziel.karte.titel, ziel.karte.tag)) {
+      return { statut: "BLOCKED", lu: { woche, vorbedingung: ziel.vorbedingung }, grund: `notre carte « ${ziel.karte.titel} · ${ziel.karte.tag} » a disparu de la file avant le geste` };
+    }
 
     // Le verrou de lecture s applique aussi au refus. Ouvrir un fichier ne vit
-    // que dans la session (la fiche : « un F5 remet le verrou ») : rien n est
-    // ecrit dans le monde.
+    // que dans la session : rien n est ecrit dans le monde.
     const abl = k.aktionen.find((a) => /btn-mini/.test(a.klasse) && /red/.test(a.klasse));
     let oeffnung = null;
     if (abl && abl.zu) {
       oeffnung = await dateienOeffnen(page, i);
       if (!oeffnung.ok) {
-        return { statut: "BLOCKED", lu: { woche, karte: `${k.titel} · ${k.tag}`, oeffnung, fehlt: MANGEL },
+        return { statut: "BLOCKED", lu: { woche, karte: `${k.titel} · ${k.tag}`, oeffnung, vorbedingung: ziel.vorbedingung },
           grund: `le verrou « zuerst öffnen » ne se leve pas : ${oeffnung.grund}` };
       }
       etat = await kartenLesen(page); k = etat.karten[i] || k;
@@ -1334,9 +1674,9 @@ export const GESTE = {
     const lu = {
       woche: { text: woche.text, deckt: woche.deckt },
       karte: `${k.titel} · ${k.tag}`,
-      vorbedingung: { fabriziert: false, wie: "eine vorhandene Karte « eingereicht » — dieses Los nimmt dafür keine Annahme der Kampagne zurück" },
+      vorbedingung: ziel.vorbedingung,
+      empfaenger: { sakra: k.sakra || null, zeile: k.sakraZeile, koordination: "ln-abgelehnt:<cle du jour> (id deterministe, besitzerRolle einsatzleiter)" },
       verriegelung: { warZu: !!(abl && abl.zu), nachOeffnung: oeffnung ? oeffnung.nachher : null },
-      nichtBestaetigt: MANGEL,
     };
 
     // 1. Le panneau inline et sa liste fermee de motifs. `ablehnenStart`
@@ -1374,7 +1714,8 @@ export const GESTE = {
       return { statut: "FAIL", lu, grund: "aucune question de la maison apres « Ablehnen & benachrichtigen »" };
     }
 
-    // 3. LE PFLICHT : les mains vides, puis la note ecrite.
+    // 3. LE PFLICHT : les mains vides, puis la note ecrite. Un Pflicht perce
+    //    se juge AVANT de confirmer : on annule alors, on n ecrit pas.
     const vorText = await dialogLesen(page);
     const notiz = `${MARKE} · Zeiten fehlen, bitte Blatt 2 nachreichen`;
     await dialogEingabe(page, notiz);
@@ -1387,32 +1728,57 @@ export const GESTE = {
       mitNotiz: nachText ? { okFrei: nachText.okFrei } : null,
     };
     lu.frageNenntBaustelle = !!(vorText && vorText.text && vorText.text.includes(k.titel));
-
-    // 4. ON ANNULE. C est ici que le lot s arrete, volontairement.
-    const ab = await dialogAbbrechen(page);
-    const zu = await bisWahr(() => dialogOffen(page), (x) => x === false, 10, 300);
-    await panelsSchliessen(page, i);
-    lu.abgebrochen = { geklickt: !!ab, boxGeschlossen: zu.ok };
-    const nachAbbruch = await kartenLesen(page);
-    const kk = nachAbbruch.karten.find((x) => gleicheKarte(x, k.titel, k.tag)) || null;
-    lu.nachAbbruch = kk ? { status: kk.status, statusText: kk.statusText, ablBanner: kk.ablBanner } : "die Karte hat die Arbeitsliste verlassen";
-
     if (vorText && vorText.hatEingabe && vorText.okFrei) {
+      await dialogAbbrechen(page);
+      await bisWahr(() => dialogOffen(page), (x) => x === false, 10, 300);
+      await panelsSchliessen(page, i);
       return { statut: "FAIL", lu,
         grund: "la boite demande une note obligatoire (`eingabe.pflicht`, LnManagementView.jsx:302-304) et son bouton « Ja, ablehnen » est pourtant deja ouvert avec le champ vide : le Pflicht que Bestaetigen.jsx:46 promet (`textOk`) ne tient pas" };
     }
-    if (kk && kk.status === "abgelehnt") {
-      return { statut: "FAIL", lu,
-        grund: `la question a ete ANNULEE et la carte « ${k.titel} · ${k.tag} » porte pourtant la pastille rouge « Abgelehnt » : le refus a ete ecrit sans confirmation` };
-    }
     if (vorText && vorText.hatEingabe && nachText && !nachText.okFrei) {
+      await dialogAbbrechen(page);
+      await bisWahr(() => dialogOffen(page), (x) => x === false, 10, 300);
+      await panelsSchliessen(page, i);
       return { statut: "FAIL", lu,
         grund: "la note obligatoire a ete ecrite et le bouton « Ja, ablehnen » reste ferme : la boite n accepte pas la note que la fiche lui demande" };
     }
-    return {
-      statut: "BLOCKED", lu,
-      grund: `le refus n a pas ete confirme, exprès — ${MANGEL} Ce qui s est relu sans rien ecrire est dans « lu » : le verrou de lecture, la liste fermee des motifs, et le Pflicht de la note (bouton ferme les mains vides, ouvert une fois la note ecrite).`,
-    };
+
+    // 4. ON CONFIRME, sur notre carte. La porte n est appelee qu ici.
+    const ok = await dialogOk(page);
+    if (!ok) {
+      await dialogAbbrechen(page);
+      await panelsSchliessen(page, i);
+      return { statut: "FAIL", lu, grund: "le bouton « Ja, ablehnen » n a pas pu etre clique bien que la note soit ecrite" };
+    }
+    // La file se RETRIE des que le statut change : on suit la carte par son
+    // nom et sa journee. Le refus de la porte se lit dans la meme boucle.
+    const rot = await bisWahrOderFehler(page, async () => {
+      const e = await kartenLesen(page);
+      return e.karten.find((x) => gleicheKarte(x, k.titel, k.tag)) || null;
+    }, (x) => x && x.status === "abgelehnt", SCHREIB_WARTE_S, 900);
+    const schreib = await schreibungenAbwarten(page, 120);
+    lu.toasts = rot.toasts; lu.schreibungen = schreib;
+    lu.nachher = rot.wert ? { status: rot.wert.status, statusText: rot.wert.statusText, ohneLn: rot.wert.ohneLn, ablBanner: rot.wert.ablBanner, aktionen: rot.wert.aktionen.map((a) => a.text) } : null;
+    if (!rot.ok) {
+      if (istMonatssperre(rot.fehler)) return { statut: "BLOCKED", lu, grund: `la porte oppose la Monatssperre : « ${rot.fehler} »` };
+      return { statut: "FAIL", lu, grund: rot.fehler ? `la porte a refuse : « ${rot.fehler} »`
+        : `la question a ete confirmee mais la carte « ${k.titel} · ${k.tag} » ne porte pas la pastille rouge « Abgelehnt » en ${SCHREIB_WARTE_S} s` };
+    }
+    // Le bandeau de rejet porte le motif ET la note (LnManagementView.jsx:463-466).
+    const banner = String(rot.wert.ablBanner || "");
+    if (!banner.includes(MARKE)) {
+      return { statut: "FAIL", lu, grund: `la carte est « Abgelehnt » mais son bandeau ne porte pas la note ecrite (« ${MARKE} … ») : « ${banner || "aucun bandeau"} »` };
+    }
+    const v = await verlaufPruefen(page, o, { muster: k.titel, ic: "✕", stand });
+    lu.verlauf = v;
+    if (!v.ok) return { statut: "FAIL", lu, grund: `le refus ne se relit pas au Verlauf : ${v.grund}` };
+    if (!lu.frageNenntBaustelle) {
+      return { statut: "FAIL", lu, grund: `la question de la maison ne nomme pas la Baustelle « ${k.titel} » : « ${(vorText && vorText.text) || ""} »` };
+    }
+    // Notre carte est rouge : l acceptation posee plus tot n existe plus.
+    if (gleicheKarte(k, SPUR.akzeptiertTitel, SPUR.akzeptiertTag)) { SPUR.akzeptiertTitel = null; SPUR.akzeptiertTag = null; }
+    SPUR.eingereichtTitel = null; SPUR.eingereichtTag = null;
+    return { statut: "PASS", lu };
   },
 
   // ----------------------------------------------------------
@@ -1424,14 +1790,19 @@ export const GESTE = {
   //  efface `pruefer`/`pruefTs`, ecrit `akzeptanzZurueck` et sonne le Sakra.
   //
   //  ON NE REPREND QUE L ACCEPTATION DE CE LOT. La carte visee est celle que
-  //  `lnb-akzeptieren` vient de poser (`SPUR.akzeptiertTitel`) : on connait
-  //  alors son `st` (« geprueft ») et, surtout, on ne defait qu une decision
-  //  nee dans ce lauf. Il n y a PLUS de repli sur « n importe quelle carte
-  //  acceptee qui offre le bouton » : une carte verte trouvee a l ecran porte
-  //  la Pruefung d un controleur de la campagne, que cette porte EFFACE
-  //  (`pruefer`/`pruefTs`, managementRepository.js:290-299) en decochant au
-  //  passage le haken LN du jour. Sans acceptation propre, l ancre rend
-  //  BLOCKED.
+  //  `lnb-akzeptieren` vient de poser (`SPUR.akzeptiertTitel`), ou — quand le
+  //  lancement est neuf — notre carte reconnue a sa marque BE-LNB, verte avec
+  //  son bouton « ↩ » : toute acceptation sur elle vient d un lot lnb, on
+  //  connait son `st` (« geprueft ») et on ne defait qu une decision nee dans
+  //  la suite BE. Il n y a PAS de repli sur « n importe quelle carte acceptee
+  //  qui offre le bouton » : une carte verte de la campagne porte la Pruefung
+  //  d un controleur, que cette porte EFFACE (`pruefer`/`pruefTs`,
+  //  managementRepository.js:290-299) en decochant le haken LN du jour.
+  //
+  //  SANS ACCEPTATION PROPRE, ON LA FABRIQUE : notre carte « eingereicht »
+  //  (`eigeneKarteSichern`, point 7 — deposee s il le faut) est acceptee par
+  //  ce geste lui-meme, puis reprise. Les deux ecritures restent sur notre
+  //  objet. Sans carte a nous, l ancre rend BLOCKED en nommant le Kasten.
   //
   //  DEUX REFUS SE LISENT ET SE DISENT : la Monatssperre (« Der Monat … ist
   //  geschlossen ») rend BLOCKED, et « Dieser LN ist nicht akzeptiert » sur
@@ -1442,24 +1813,46 @@ export const GESTE = {
     const nav = await zuTagen(page, o);
     if (!nav.ok) return { statut: "BLOCKED", lu: nav.lu || nav, grund: nav.grund };
     const woche = await wochePruefen(page);
-    const etat = await kartenAbwarten(page);
+    let etat = await kartenAbwarten(page);
     if (!etat.geladen) return { statut: "BLOCKED", lu: { woche }, grund: "la file par jour ne s est pas chargee : ni carte ni ligne « Alle Baustellen dieser Woche haben LN und RE » en 25 s" };
 
     const hatKnopf = (k) => k.aktionen.some((a) => a.text.includes("↩") && !a.zu);
-    const i = SPUR.akzeptiertTitel
-      ? etat.karten.findIndex((k) => k.status === "akzeptiert" && hatKnopf(k)
-        && gleicheKarte(k, SPUR.akzeptiertTitel, SPUR.akzeptiertTag))
-      : -1;
+    // Notre carte verte : celle que ce lancement a acceptee, ou celle que la
+    // marque BE-LNB designe (elle a alors ete acceptee par un lot lnb hier).
+    const eigenGruen = (k) => k.status === "akzeptiert" && hatKnopf(k)
+      && (gleicheKarte(k, SPUR.akzeptiertTitel, SPUR.akzeptiertTag) || (istEigeneKarte(k) && k.dateien.length > 0));
+    let i = etat.karten.findIndex(eigenGruen);
+    let vorbedingung = { fabriziert: false,
+      wie: i >= 0 && gleicheKarte(etat.karten[i], SPUR.akzeptiertTitel, SPUR.akzeptiertTag)
+        ? "die von DIESEM Lauf akzeptierte Karte" : "eine eigene Karte (Marke BE-LNB) in « Akzeptiert » mit « ↩ »" };
     if (i < 0) {
-      const gruen = etat.karten.filter((k) => k.status === "akzeptiert");
-      return {
-        statut: "BLOCKED",
-        lu: { woche, anzahl: etat.anzahl, ausDiesemLauf: SPUR.akzeptiertTitel ? `${SPUR.akzeptiertTitel} · ${SPUR.akzeptiertTag || "?"}` : null,
-          akzeptierte: gruen.map((k) => ({ titel: k.titel, tag: k.tag, aktionen: k.aktionen.map((a) => a.text) })) },
-        grund: SPUR.akzeptiertTitel
-          ? `la carte « ${SPUR.akzeptiertTitel} · ${SPUR.akzeptiertTag || "?"} », acceptee par CE lot, n est plus a l ecran en « Akzeptiert » avec son bouton « ↩ Entscheidung zurücknehmen » — et ce lot ne reprend aucune autre acceptation : celles qu il trouve sont des Pruefungen de la campagne, dont cette porte efface le controleur et l horodatage`
-          : `aucune acceptation posee par CE lot a reprendre (« lnb-akzeptieren » n a pas abouti). ${gruen.length} carte(s) « Akzeptiert » sont a l ecran, mais elles appartiennent a la campagne : les reprendre effacerait leur controleur et leur horodatage et decocherait le haken LN de leur journee`,
-      };
+      // Fabriquer : notre carte « eingereicht », acceptee par ce geste.
+      const ziel = await eigeneKarteSichern(page, o, { anker: "akzeptanz-zurueck" });
+      if (!ziel.ok) {
+        const gruen = etat.karten.filter((k) => k.status === "akzeptiert");
+        return {
+          statut: "BLOCKED",
+          lu: { woche, anzahl: etat.anzahl, vorbedingung: ziel.vorbedingung || null,
+            akzeptierte: gruen.map((k) => ({ titel: k.titel, tag: k.tag, aktionen: k.aktionen.map((a) => a.text) })) },
+          grund: `aucune acceptation a nous a reprendre, et notre carte n a pas pu etre fabriquee (${ziel.grund}). ${gruen.length} carte(s) « Akzeptiert » sont a l ecran, mais elles appartiennent a la campagne : les reprendre effacerait leur controleur et leur horodatage et decocherait le haken LN de leur journee`,
+        };
+      }
+      const wiederZ = await karteWiederfinden(page, ziel.karte.titel, ziel.karte.tag, ziel.i);
+      const akz = await akzeptierenPosieren(page, wiederZ.i);
+      vorbedingung = { fabriziert: true,
+        wie: `notre carte « ${ziel.karte.titel} · ${ziel.karte.tag} » a ete acceptee par ce geste (st: geprueft) pour pouvoir etre reprise`,
+        karte: ziel.vorbedingung, annahme: { ok: akz.ok, grund: akz.grund || null, toasts: akz.toasts || null, ausDerListe: !!akz.verschwunden } };
+      if (!akz.ok) {
+        if (akz.monatssperre) return { statut: "BLOCKED", lu: { woche, vorbedingung }, grund: `la porte oppose la Monatssperre a l acceptation prealable : ${akz.grund}` };
+        return { statut: "BLOCKED", lu: { woche, vorbedingung }, grund: `l acceptation prealable de notre carte « ${ziel.karte.titel} · ${ziel.karte.tag} » n aboutit pas : ${akz.grund}` };
+      }
+      SPUR.akzeptiertTitel = akz.titel; SPUR.akzeptiertTag = akz.tag;
+      etat = await kartenAbwarten(page);
+      i = etat.karten.findIndex(eigenGruen);
+      if (i < 0) {
+        return { statut: "BLOCKED", lu: { woche, vorbedingung, karten: etat.karten.slice(0, 8).map((k) => ({ titel: k.titel, tag: k.tag, status: k.status, aktionen: k.aktionen.map((a) => a.text) })) },
+          grund: `notre carte « ${akz.titel} · ${akz.tag} » vient d etre acceptee mais ne se relit pas « Akzeptiert » avec « ↩ Entscheidung zurücknehmen » dans la file par jour` };
+      }
     }
     const k = etat.karten[i];
     const stand = await verlaufStand(page, o);
@@ -1471,7 +1864,9 @@ export const GESTE = {
     const lu = {
       woche: { text: woche.text, deckt: woche.deckt },
       karte: `${k.titel} · ${k.tag}`,
+      vorbedingung,
       ausDiesemLauf: gleicheKarte(k, SPUR.akzeptiertTitel, SPUR.akzeptiertTag),
+      eigen: istEigeneKarte(k),
       vorher: { status: k.status, statusText: k.statusText, aktionen: k.aktionen.map((a) => a.text) },
       pflicht: r.pflicht || null,
       nachher: r.karte ? { status: r.karte.status, statusText: r.karte.statusText, ohneLn: r.karte.ohneLn, aktionen: r.karte.aktionen.map((a) => a.text) } : null,
@@ -1515,47 +1910,48 @@ export const GESTE = {
   //  touche. La porte est plus stricte que sa voisine : elle n accepte QUE
   //  `st === "geprueft"`.
   //
-  //  ON DECOUPLE UNIQUEMENT UNE ACCEPTATION DE CE LOT. Le geste accepte
-  //  d abord une carte « eingereicht » trouvee a l ecran — ce qui ecrit
+  //  ON DECOUPLE UNIQUEMENT UNE ACCEPTATION DE CE LOT, SUR NOTRE CARTE. Le
+  //  geste part de notre carte « eingereicht » (`eigeneKarteSichern`, point 7
+  //  — deposee, redeposee ou reprise s il le faut), l ACCEPTE — ce qui ecrit
   //  `geprueft`, l etat exact que la porte exige — puis decouple CETTE
-  //  carte-la. Il n y a plus de repli sur « une carte deja verte » : le
-  //  decouplage repose le LN a « eingereicht » et decoche le haken LN du jour
-  //  (`setHaken(e,"ln",false)`, hooks.js:302). Fait sur une carte trouvee,
-  //  c est defaire la Pruefung d un controleur de la campagne — et c est
-  //  d ailleurs le repli qui courait le refus le plus probable, la porte
-  //  n acceptant ni « whatsapp » ni « excel ». Sans acceptation propre,
-  //  l ancre rend BLOCKED.
+  //  carte-la. Il n y a pas de repli sur « une carte deja verte » ni sur une
+  //  carte « eingereicht » de la campagne : le decouplage repose le LN a
+  //  « eingereicht » et decoche le haken LN du jour (`setHaken(e,"ln",false)`,
+  //  hooks.js:302), et la porte n accepte ni « whatsapp » ni « excel » — sur
+  //  une carte trouvee, ce serait defaire la Pruefung d un controleur de la
+  //  campagne ou courir un refus. Sans carte a nous, l ancre rend BLOCKED en
+  //  nommant le Kasten.
   // ----------------------------------------------------------
   "lnb-entkoppeln": async (page, o) => {
     const nav = await zuTagen(page, o);
     if (!nav.ok) return { statut: "BLOCKED", lu: nav.lu || nav, grund: nav.grund };
     const woche = await wochePruefen(page);
 
-    // 1. UNE CARTE ACCEPTEE PAR CE LOT, DONT ON CONNAIT LE `st`. La porte
-    //    d entkoppeln est plus stricte que sa voisine : elle n accepte QUE
-    //    `st === "geprueft"`, alors que l ecran offre son bouton a tout ce
-    //    qu il rend « Akzeptiert » — y compris un LN recu « per WhatsApp » ou
-    //    une box acceptee par son Leistungszeitraum. On ACCEPTE donc d abord
-    //    une carte « eingereicht » : son `st` est alors « geprueft », et le
-    //    decouplage ne defera qu une decision nee dans ce lauf.
-    const ziel = await eingereichtSichern(page, o);
+    // 1. NOTRE CARTE, ACCEPTEE PAR CE GESTE, DONT ON CONNAIT LE `st`. La
+    //    porte d entkoppeln est plus stricte que sa voisine : elle n accepte
+    //    QUE `st === "geprueft"`, alors que l ecran offre son bouton a tout
+    //    ce qu il rend « Akzeptiert » — y compris un LN recu « per WhatsApp »
+    //    ou une box acceptee par son Leistungszeitraum. On ACCEPTE donc
+    //    d abord notre carte « eingereicht » : son `st` est alors « geprueft »,
+    //    et le decouplage ne defera qu une decision nee dans la suite BE.
+    const ziel = await eigeneKarteSichern(page, o, { anker: "entkoppeln" });
     let vorbereitung = null;
     let etat = await kartenAbwarten(page);
     let i = -1;
     if (ziel.ok) {
       const wieder = await karteWiederfinden(page, ziel.karte.titel, ziel.karte.tag, ziel.i);
       const akz = await akzeptierenPosieren(page, wieder.i);
-      vorbereitung = { wie: "die Karte wurde von DIESEM Lauf akzeptiert (st: geprueft)", ok: akz.ok,
-        grund: akz.grund || null, karte: akz.karte ? `${akz.karte.titel} · ${akz.karte.tag}` : null,
-        ausDerListe: !!akz.verschwunden };
+      vorbereitung = { wie: "unsere Karte wurde von DIESEM Lauf akzeptiert (st: geprueft)", karte: ziel.vorbedingung, ok: akz.ok,
+        grund: akz.grund || null, akzeptiert: akz.karte ? `${akz.karte.titel} · ${akz.karte.tag}` : null,
+        toasts: akz.toasts || null, ausDerListe: !!akz.verschwunden };
       if (akz.ok && akz.titel) { SPUR.akzeptiertTitel = akz.titel; SPUR.akzeptiertTag = akz.tag; }
-      etat = await kartenLesen(page);
+      etat = await kartenAbwarten(page);
       if (akz.ok && akz.titel) {
         const idx = etat.karten.findIndex((x) => gleicheKarte(x, akz.titel, akz.tag));
         if (idx >= 0 && etat.karten[idx].aktionen.some((a) => a.text.includes("⛓") && !a.zu)) i = idx;
       }
     } else {
-      vorbereitung = { wie: "keine Karte « eingereicht » zum Akzeptieren gefunden", ok: false, grund: ziel.grund };
+      vorbereitung = { wie: "keine eigene Karte « eingereicht » — und keine ließ sich anlegen", ok: false, grund: ziel.grund, karte: ziel.vorbedingung || null };
     }
     if (!etat.da) return { statut: "BLOCKED", lu: { woche, vorbereitung }, grund: "la file par jour ne rend aucune carte" };
     if (i < 0) {
@@ -1564,7 +1960,7 @@ export const GESTE = {
       return {
         statut: "BLOCKED",
         lu: { woche, vorbereitung, karten: etat.karten.slice(0, 8).map((k) => ({ titel: k.titel, tag: k.tag, status: k.status, aktionen: k.aktionen.map((a) => a.text) })) },
-        grund: "ce lot n a pas pu accepter lui-meme une carte, et il ne decouple aucune acceptation trouvee"
+        grund: "ce lot n a pas pu accepter sa propre carte, et il ne decouple aucune acceptation trouvee"
           + (fremde ? ` — ${fremde} carte(s) « Akzeptiert » offrent pourtant « ⛓ Baustelle entfallen — entkoppeln », mais leur Pruefung appartient a la campagne : le decouplage la reposerait a « eingereicht » et decocherait le haken LN de leur journee` : " — et aucune carte de la semaine ouverte n offre « ⛓ Baustelle entfallen — entkoppeln »")
           + (vorbereitung && vorbereitung.grund ? ` · precondition : ${vorbereitung.grund}` : ""),
       };
@@ -1597,9 +1993,9 @@ export const GESTE = {
       const e = await kartenLesen(page);
       const same = e.karten.findIndex((x) => gleicheKarte(x, k.titel, k.tag));
       return same >= 0 ? e.karten[same] : null;
-    }, (x) => x && x.status === "eingereicht", 45, 900);
+    }, (x) => x && x.status === "eingereicht", SCHREIB_WARTE_S, 900);
     const toasts = { kurz: blau.toasts, fehler: blau.fehler ? [{ text: blau.fehler }] : [] };
-    const schreib = await schreibungenAbwarten(page, 60);
+    const schreib = await schreibungenAbwarten(page, 120);
 
     const lu = {
       woche: { text: woche.text, deckt: woche.deckt },
@@ -1616,7 +2012,7 @@ export const GESTE = {
       if (/nicht akzeptiert/i.test(fehler)) {
         lu.befund = "l ecran offre « ⛓ entkoppeln » sur une carte que la porte tient pour non acceptee (entkoppeln n accepte que st « geprueft », pas « whatsapp » ni « excel », contrairement a sa voisine)";
       }
-      return { statut: "FAIL", lu, grund: fehler ? `la porte a refuse : « ${fehler} »` : "le motif a ete confirme mais la carte ne redevient pas « Eingereicht » en 45 s" };
+      return { statut: "FAIL", lu, grund: fehler ? `la porte a refuse : « ${fehler} »` : `le motif a ete confirme mais la carte ne redevient pas « Eingereicht » en ${SCHREIB_WARTE_S} s` };
     }
     // Decoupler n est PAS refuser : le bandeau de rejet ne doit pas paraitre.
     if (lu.nachher.ablBanner) {
@@ -1640,55 +2036,61 @@ export const GESTE = {
   // ----------------------------------------------------------
   //  S165 · Leistungsnachweise › Re-Zuordnung (jour → jour)
   //
-  //  CE GESTE NE DEPLACE PLUS DE LN, ET LA RAISON TIENT EN DEUX JOURNEES.
+  //  LE LN DEPLACE EST LE NOTRE, ET LE JOUR D ARRIVEE AUSSI — OU RIEN.
   //
-  //  La porte `neuZuordnen` (managementRepository.js:475-500) SUPPRIME le rec
-  //  de `vonKey` et le recree a `zielKey` ; le hook fait ensuite
-  //  `setHaken(e,"ln",false)` sur le jour de depart (hooks.js:333). Deux
-  //  journees de la campagne sont abimees d un coup : le Baustellen-Tag de
-  //  depart perd le Leistungsnachweis que son Sakra avait depose pendant les
-  //  quatorze jours, et le jour d arrivee — que la recette choisissait
-  //  PRECISEMENT parce qu il n avait pas de LN — recoit le document d un autre
-  //  chantier. Le dossier des deux est fausse.
+  //  La porte `neuZuordnen` (managementRepository.js:488-513) SUPPRIME le rec
+  //  de `vonKey` et ECRASE `zielKey` (`neu[zielKey] = moved`), et le hook
+  //  decoche le haken du jour de depart (hooks.js:333). Sur un jour de la
+  //  campagne, le depart perdrait le Nachweis de son Sakra, et l arrivee —
+  //  qu on choisirait PRECISEMENT parce qu elle n a pas de LN — recevrait le
+  //  document d un autre chantier par-dessus son rec (une Anfrage
+  //  « angefordert », par exemple), que l ecran ne montre pas. Un retour
+  //  serait une SECONDE reaffectation (deux mois a verifier, S99), pas une
+  //  annulation, et ne rendrait pas le rec ecrase.
   //
-  //  UN RETOUR N EST PAS UNE ANNULATION. Ramener le LN serait une SECONDE
-  //  reaffectation, avec ses propres refus possibles (les DEUX mois doivent
-  //  etre ouverts, S99) — et rien ne garantit qu elle aboutisse sur tous les
-  //  chemins de sortie. La fiche note bien qu une cible identique a la source
-  //  est neutre (« unveraendert:true, sans ecriture »), mais l ecran ne
-  //  l offre jamais : `reZuordnungZiele` exclut l entree courante
-  //  (management.js:748). Le lot ne pourrait donc jouer la porte que sur un
-  //  LN qu il aurait DEPOSE lui-meme — et « 🗂 LN selbst hochladen » passe par
-  //  la boite de fichiers du systeme (LnManagementView.jsx:372 et 922), hors
-  //  de portee d une recette.
+  //  D ou la regle : le LN de depart est NOTRE carte (`eigeneKarteSichern`,
+  //  point 7), et la cible est un second Baustellen-Tag du Kasten BE-EL2 —
+  //  un jour de la suite BE, sans LN (`reZuordnungZiele`, management.js:753,
+  //  marque d un « ✓ » final celles qui en ont un). Le panneau annonce ses
+  //  cibles ; on ne prend que celles qui portent « BE-EL2 » et pas de « ✓ ».
+  //  S il n y en a aucune, on referme et on rend BLOCKED en nommant la
+  //  precondition : un second Baustellen-Tag BE-EL2 zaehlend dans la semaine
+  //  ouverte, pose par le lot einsatzleiter-2. On ne s elargit jamais a une
+  //  cible de la campagne pour obtenir un vert.
   //
-  //  CE QUI SE RELIT SANS RIEN ECRIRE : le bouton « ↔ » n existe que sur un LN
-  //  « eingereicht », et le panneau annonce ses CIBLES — les autres
-  //  Baustellen-Tage zaehlenden de la meme semaine, celles qui portent deja un
-  //  LN etant marquees d un « ✓ » final. Ouvrir ce panneau ne pose que des
-  //  useState (`zuordnenStart`) ; on le lit, puis on le referme.
-  //
-  //  SON VERDICT : BLOCKED, en nommant ce qui manque.
+  //  LA PREUVE, quand la cible existe : la carte de depart n a plus notre
+  //  fichier (ou a quitte la file), la carte du jour d arrivee porte notre
+  //  fichier en « eingereicht », et la ligne « ↔ » en tete du Verlauf nomme
+  //  la Baustelle d arrivee. Le LN reste le notre : la marque voyage avec le
+  //  rec (`fname`), et le tour suivant le retrouve ou qu il soit.
   // ----------------------------------------------------------
   "lnb-neu-zuordnen": async (page, o) => {
     const nav = await zuTagen(page, o);
     if (!nav.ok) return { statut: "BLOCKED", lu: nav.lu || nav, grund: nav.grund };
     const woche = await wochePruefen(page);
-    const MANGEL = "ce lot ne reaffecte aucun Leistungsnachweis de la campagne : la porte supprime le rec du jour de depart et decoche son haken LN, et le jour d arrivee recoit le document d un autre chantier. Le retour serait une seconde reaffectation, pas une annulation, et l ecran n offre jamais la cible neutre (reZuordnungZiele exclut l entree courante). Il faudrait un LN depose par le lot lui-meme, et « 🗂 LN selbst hochladen » passe par la boite de fichiers du systeme.";
+    const WARUM = `la porte supprime le rec du jour de depart et ECRASE celui du jour d arrivee : ce lot ne deplace que SON LN, et seulement vers un second Baustellen-Tag « ${EIGENE_BOX} » sans LN`;
 
-    const ziel = await eingereichtSichern(page, o);
+    const ziel = await eigeneKarteSichern(page, o, { anker: "neu-zuordnen" });
     if (!ziel.ok) {
-      return { statut: "BLOCKED", lu: { woche, etat: ziel.etat ? ziel.etat.karten.slice(0, 8) : null, fehlt: MANGEL }, grund: ziel.grund };
+      return { statut: "BLOCKED", lu: { woche, vorbedingung: ziel.vorbedingung || null, etat: ziel.etat ? ziel.etat.karten.slice(0, 8).map((k) => ({ titel: k.titel, tag: k.tag, status: k.status })) : null },
+        grund: `${WARUM} · notre carte n a pas pu etre fabriquee : ${ziel.grund}` };
     }
-    const k = ziel.karte;
-    const wieder = await karteWiederfinden(page, k.titel, k.tag, ziel.i);
+    const stand = await verlaufStand(page, o);
+    const zurueck = await zuTagen(page, o);
+    if (!zurueck.ok) return { statut: "BLOCKED", lu: { woche, stand }, grund: zurueck.grund };
+    const wieder = await karteWiederfinden(page, ziel.karte.titel, ziel.karte.tag, ziel.i);
     const i = wieder.i;
+    const k = wieder.etat.karten[i];
+    if (!k || !gleicheKarte(k, ziel.karte.titel, ziel.karte.tag)) {
+      return { statut: "BLOCKED", lu: { woche, vorbedingung: ziel.vorbedingung }, grund: `notre carte « ${ziel.karte.titel} · ${ziel.karte.tag} » a disparu de la file avant le geste` };
+    }
 
     const lu = {
       woche: { text: woche.text, deckt: woche.deckt },
       vonKarte: `${k.titel} · ${k.tag}`,
       vonStatus: k.status,
-      nichtVerschoben: MANGEL,
+      vonDateien: k.dateien.map((d) => d.text),
+      vorbedingung: ziel.vorbedingung,
     };
 
     // Le bouton « ↔ » n existe que sur un LN « eingereicht » : c est deja une
@@ -1703,9 +2105,7 @@ export const GESTE = {
     if (!auf.ok) return { statut: "FAIL", lu, grund: "le panneau « ↔ An welche Baustelle gehört dieser LN? » ne s ouvre pas" };
     const pi = auf.wert;
 
-    // On LIT la liste des cibles sans en poser aucune : `panelSelect` avec une
-    // valeur ecrirait dans le `<select>`, ce qui ne prouverait rien de toute
-    // facon (une valeur relue dans le DOM que la recette vient d y ecrire).
+    // On LIT la liste des cibles avant d en poser une.
     const cibles = await ev(page, ({ i, pi }) => {
       const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
       const el = [...document.querySelectorAll(".ln-mgmt .ln-card")][i];
@@ -1719,27 +2119,84 @@ export const GESTE = {
       };
     }, { i, pi });
     lu.panel = cibles;
-    if (cibles && cibles.optionen) {
-      const echte = cibles.optionen.filter((x) => x.wert);
-      lu.zieleAngeboten = echte.map((x) => x.text).slice(0, 10);
-      lu.zieleOhneLn = echte.filter((x) => !/✓\s*$/.test(x.text)).map((x) => x.text).slice(0, 10);
-    }
+    const echte = cibles && cibles.optionen ? cibles.optionen.filter((x) => x.wert) : [];
+    lu.zieleAngeboten = echte.map((x) => x.text).slice(0, 10);
+    lu.zieleOhneLn = echte.filter((x) => !/✓\s*$/.test(x.text)).map((x) => x.text).slice(0, 10);
+    // Les cibles A NOUS : « <jour> · <titre> » avec « BE-EL2 » et sans « ✓ ».
+    // Le « ✓ » de `reZuordnungZiele` ne marque que les cibles ACCEPTEES
+    // (`hatLn: lnStatus === "akzeptiert"`, management.js:758) : un jour qui
+    // porte un LN seulement « eingereicht » ou « abgelehnt » passerait pour
+    // libre, et la porte ecraserait son rec. On relit donc la carte de la
+    // cible dans la file par jour : elle doit etre absente ou « angefordert »
+    // sans fichier.
+    const zerlegen = (text) => {
+      const [tag, ...rest] = String(text).split("·").map((s) => s.trim());
+      return { tag, titel: rest.join(" · ").replace(/\s*✓\s*$/, "").trim() };
+    };
+    const belegt = (x) => {
+      const z = zerlegen(x.text);
+      const c = wieder.etat.karten.find((y) => gleicheKarte(y, z.titel, z.tag));
+      return !!c && (c.dateien.length > 0 || c.status !== "angefordert");
+    };
+    const eigene = echte.filter((x) => x.text.includes(EIGENE_BOX) && !/✓\s*$/.test(x.text) && !belegt(x));
+    lu.zieleEigen = eigene.map((x) => x.text);
+    lu.zieleEigenBelegt = echte.filter((x) => x.text.includes(EIGENE_BOX) && !eigene.includes(x)).map((x) => x.text);
 
-    await panelsSchliessen(page, i);
-    const nachher = await kartenLesen(page);
-    const kk = nachher.karten.find((x) => gleicheKarte(x, k.titel, k.tag)) || null;
-    lu.nachAbbruch = kk ? { status: kk.status, statusText: kk.statusText } : "die Karte hat die Arbeitsliste verlassen";
-    if (kk && kk.status !== k.status) {
-      return { statut: "FAIL", lu,
-        grund: `le panneau a seulement ete ouvert puis referme, et la carte « ${k.titel} · ${k.tag} » a change d etat : « ${k.status} » → « ${kk.status} »` };
-    }
     if (!cibles || !cibles.optionen) {
+      await panelsSchliessen(page, i);
       return { statut: "FAIL", lu, grund: "le panneau « ↔ » s ouvre mais ne porte aucune liste de cibles (l ecran dit « Keine andere Baustelle in dieser Woche » quand la semaine n en porte qu une)" };
     }
-    return {
-      statut: "BLOCKED", lu,
-      grund: `la reaffectation n a pas ete jouee, exprès — ${MANGEL} Ce qui s est relu sans rien ecrire est dans « lu » : le bouton « ↔ » n existe que sur ce LN « eingereicht », et le panneau annonce ${(lu.zieleAngeboten || []).length} cible(s), dont ${(lu.zieleOhneLn || []).length} sans LN.`,
-    };
+    if (!eigene.length) {
+      await panelsSchliessen(page, i);
+      const nachher = await kartenLesen(page);
+      const kk = nachher.karten.find((x) => gleicheKarte(x, k.titel, k.tag)) || null;
+      lu.nachAbbruch = kk ? { status: kk.status, statusText: kk.statusText } : "die Karte hat die Arbeitsliste verlassen";
+      if (kk && kk.status !== k.status) {
+        return { statut: "FAIL", lu,
+          grund: `le panneau a seulement ete ouvert puis referme, et la carte « ${k.titel} · ${k.tag} » a change d etat : « ${k.status} » → « ${kk.status} »` };
+      }
+      return {
+        statut: "BLOCKED", lu,
+        grund: `${WARUM} — le panneau annonce ${echte.length} cible(s), dont ${lu.zieleOhneLn.length} sans LN accepte, mais aucune cible « ${EIGENE_BOX} » libre${lu.zieleEigenBelegt.length ? ` (${lu.zieleEigenBelegt.length} cible(s) « ${EIGENE_BOX} » portent deja un LN ou un fichier)` : " : toutes sont des Baustellen-Tage de la campagne"}. Precondition : un second Baustellen-Tag « ${EIGENE_BOX} » zaehlend, sans LN, dans la semaine ouverte, pose par le lot einsatzleiter-2. Ce qui s est relu sans ecrire est dans « lu » : le bouton « ↔ » n existe que sur ce LN « eingereicht », et la liste des cibles.`,
+      };
+    }
+
+    // La cible : notre second jour. Son libelle « <jour> · <titre> » se
+    // decoupe en la journee (le `.ln-card-tag` de la carte d arrivee) et le
+    // titre — c est ainsi qu on la retrouve apres le geste.
+    const zielOpt = eigene[0];
+    const { tag: zielTag, titel: zielTitel } = zerlegen(zielOpt.text);
+    const wahl = await panelSelect(page, { i, pi, rang: 0, wert: zielOpt.wert });
+    if (!wahl.ok) { await panelsSchliessen(page, i); return { statut: "FAIL", lu, grund: `la cible « ${zielOpt.text} » ne se pose pas dans la liste : ${wahl.grund}` }; }
+    lu.ziel = { text: zielOpt.text, tag: zielTag, titel: zielTitel };
+    const senden = await karteKlick(page, { i, pi, klasse: "btn-mini" });
+    if (!senden.ok) { await panelsSchliessen(page, i); return { statut: "FAIL", lu, grund: `le bouton « Verschieben » n est pas cliquable : ${senden.grund}` }; }
+
+    // LE FAIT SE LIT SUR LES DEUX JOURS : le depart n a plus notre fichier,
+    // l arrivee le porte en « eingereicht ». Le refus se lit dans la meme boucle.
+    const nach = await bisWahrOderFehler(page, async () => {
+      const e = await kartenLesen(page);
+      const von = e.karten.find((x) => gleicheKarte(x, k.titel, k.tag)) || null;
+      const an = e.karten.find((x) => gleicheKarte(x, zielTitel, zielTag)) || null;
+      return { von, an };
+    }, (x) => x.an && x.an.status === "eingereicht" && x.an.dateien.some((d) => traegtMarke(d.text))
+      && (!x.von || !x.von.dateien.some((d) => traegtMarke(d.text))), SCHREIB_WARTE_S, 900);
+    const schreib = await schreibungenAbwarten(page, 120);
+    lu.toasts = nach.toasts; lu.schreibungen = schreib;
+    lu.nachher = nach.wert ? {
+      von: nach.wert.von ? { status: nach.wert.von.status, dateien: nach.wert.von.dateien.map((d) => d.text) } : "die Karte hat die Arbeitsliste verlassen",
+      an: nach.wert.an ? { status: nach.wert.an.status, statusText: nach.wert.an.statusText, dateien: nach.wert.an.dateien.map((d) => d.text) } : null,
+    } : null;
+    if (!nach.ok) {
+      if (istMonatssperre(nach.fehler)) return { statut: "BLOCKED", lu, grund: `la porte oppose la Monatssperre : « ${nach.fehler} »` };
+      return { statut: "FAIL", lu, grund: nach.fehler ? `la porte a refuse : « ${nach.fehler} »`
+        : `« Verschieben » a ete clique mais, en ${SCHREIB_WARTE_S} s, la carte d arrivee « ${zielTitel} · ${zielTag} » ne porte pas notre fichier en « eingereicht » ou la carte de depart le porte encore` };
+    }
+    const v = await verlaufPruefen(page, o, { muster: zielTitel, ic: "↔", stand });
+    lu.verlauf = v;
+    if (!v.ok) return { statut: "FAIL", lu, grund: `la reaffectation ne se relit pas au Verlauf : ${v.grund}` };
+    SPUR.eingereichtTitel = zielTitel; SPUR.eingereichtTag = zielTag;
+    return { statut: "PASS", lu };
   },
 
   // ----------------------------------------------------------
@@ -1759,7 +2216,7 @@ export const GESTE = {
   //  panneau de Vorschlag disparait au profit de la ligne « geprüft? ».
   // ----------------------------------------------------------
   "lnb-box-akzeptieren": async (page, o) => {
-    const ziel = await vorschlagBoxSichern(page, o, { bevorzugt: SPUR.eingereichtTitel });
+    const ziel = await vorschlagBoxSichern(page, o, { bevorzugt: SPUR.eingereichtTitel, anker: "box-akzeptieren" });
     if (!ziel.ok) {
       return { statut: "BLOCKED", lu: { etat: ziel.etat ? ziel.etat.karten.slice(0, 8).map((k) => ({ titel: k.titel, tag: k.tag, status: k.status, panels: k.panel.map((p) => p.titel) })) : null, refus: ziel.refus || null }, grund: ziel.grund };
     }
@@ -1783,13 +2240,13 @@ export const GESTE = {
       const e = await kartenLesen(page);
       const kk = e.karten.find((x) => x.titel === k.titel);
       return kk || null;
-    }, (x) => x && x.status === "akzeptiert" && vorschlagRang(x) < 0, 45, 900);
+    }, (x) => x && x.status === "akzeptiert" && vorschlagRang(x) < 0, SCHREIB_WARTE_S, 900);
     const toasts = { kurz: gruen.toasts, fehler: gruen.fehler ? [{ text: gruen.fehler }] : [] };
-    const schreib = await schreibungenAbwarten(page, 60);
+    const schreib = await schreibungenAbwarten(page, 120);
 
     const lu = {
       woche: { text: woche.text, deckt: woche.deckt },
-      vorbedingung: ziel.neu ? { fabriziert: true, wie: "eine Zuordnung, die DIESER Lauf selbst gesetzt hatte, wurde wieder aufgehoben", herkunft: ziel.herkunft } : { fabriziert: false },
+      vorbedingung: ziel.neu ? { fabriziert: true, wie: ziel.herkunft && ziel.herkunft.ueberKarte ? "unsere Box bot kein Vorschlag — über die eigene Karte (Zeuge abgelegt oder eigene Annahme zurückgenommen) wieder geöffnet" : "eine Zuordnung, die ein lnb-Los selbst gesetzt hatte, wurde wieder aufgehoben", herkunft: ziel.herkunft } : { fabriziert: false, eigen: istEigenerKasten(k) },
       vorher,
       nachher: gruen.wert ? { status: gruen.wert.status, statusText: gruen.wert.statusText, tage: gruen.wert.tage, ohneLn: gruen.wert.ohneLn, ohneRe: gruen.wert.ohneRe, aktionen: gruen.wert.aktionen.map((a) => a.text) } : null,
       toasts: toasts.kurz, schreibungen: schreib,
@@ -1798,7 +2255,7 @@ export const GESTE = {
       const fehler = toasts.fehler[0] ? toasts.fehler[0].text : "";
       if (istMonatssperre(fehler)) return { statut: "BLOCKED", lu, grund: `la porte oppose la Monatssperre : « ${fehler} »` };
       return { statut: "FAIL", lu, grund: fehler ? `la porte a refuse : « ${fehler} »`
-        : "le Vorschlag a ete accepte mais la box ne passe pas a « Akzeptiert » sans panneau de Vorschlag en 45 s" };
+        : `le Vorschlag a ete accepte mais la box ne passe pas a « Akzeptiert » sans panneau de Vorschlag en ${SCHREIB_WARTE_S} s` };
     }
     const ambre = (lu.nachher.tage || []).filter((t) => !t.gruen);
     if (ambre.length) {
@@ -1851,7 +2308,7 @@ export const GESTE = {
   //  affiche des pastilles de chantiers couverts, et son bouton est vert.
   // ----------------------------------------------------------
   "lnb-box-manuell": async (page, o) => {
-    const ziel = await vorschlagBoxSichern(page, o);
+    const ziel = await vorschlagBoxSichern(page, o, { anker: "box-manuell" });
     if (!ziel.ok) {
       return { statut: "BLOCKED", lu: { etat: ziel.etat ? ziel.etat.karten.slice(0, 8).map((k) => ({ titel: k.titel, status: k.status, panels: k.panel.map((p) => p.titel) })) : null, refus: ziel.refus || null }, grund: ziel.grund };
     }
@@ -1905,13 +2362,13 @@ export const GESTE = {
     const fertig = await bisWahrOderFehler(page, async () => {
       const e = await kartenLesen(page);
       return e.karten.find((x) => x.titel === k.titel) || null;
-    }, (x) => x && x.status === "akzeptiert" && vorschlagRang(x) < 0, 45, 900);
+    }, (x) => x && x.status === "akzeptiert" && vorschlagRang(x) < 0, SCHREIB_WARTE_S, 900);
     const toasts = { kurz: fertig.toasts, fehler: fertig.fehler ? [{ text: fertig.fehler }] : [] };
-    const schreib = await schreibungenAbwarten(page, 60);
+    const schreib = await schreibungenAbwarten(page, 120);
 
     const lu = {
       woche: { text: woche.text, deckt: woche.deckt },
-      vorbedingung: ziel.neu ? { fabriziert: true, wie: "eine Zuordnung, die DIESER Lauf selbst gesetzt hatte, wurde wieder aufgehoben", herkunft: ziel.herkunft } : { fabriziert: false },
+      vorbedingung: ziel.neu ? { fabriziert: true, wie: ziel.herkunft && ziel.herkunft.ueberKarte ? "unsere Box bot kein Vorschlag — über die eigene Karte (Zeuge abgelegt oder eigene Annahme zurückgenommen) wieder geöffnet" : "eine Zuordnung, die ein lnb-Los selbst gesetzt hatte, wurde wieder aufgehoben", herkunft: ziel.herkunft } : { fabriziert: false, eigen: istEigenerKasten(k) },
       karte: k.titel,
       gewaehlt: { von: von.gewaehlt, bis: bis.gewaehlt, angeboten: (von.optionen || []).map((x) => x.text) },
       tageVorher,
@@ -1922,7 +2379,7 @@ export const GESTE = {
       const fehler = toasts.fehler[0] ? toasts.fehler[0].text : "";
       if (istMonatssperre(fehler)) return { statut: "BLOCKED", lu, grund: `la porte oppose la Monatssperre : « ${fehler} »` };
       return { statut: "FAIL", lu, grund: fehler ? `la porte a refuse : « ${fehler} »`
-        : "la periode a ete posee mais la box ne passe pas a « Akzeptiert » sans panneau de Vorschlag en 45 s" };
+        : `la periode a ete posee mais la box ne passe pas a « Akzeptiert » sans panneau de Vorschlag en ${SCHREIB_WARTE_S} s` };
     }
 
     // LA PREUVE SE JUGE, ELLE NE SE RANGE PAS DANS `lu`.
@@ -2011,7 +2468,7 @@ export const GESTE = {
     /** Un des deux panneaux de masse. `rang` = son rang parmi les `btn-mini`
      *  du panneau de Vorschlag (2 = Zeitraum, 3 = A-Nummer). */
     const modusSpielen = async (rang, art) => {
-      const ziel = await vorschlagBoxSichern(page, o);
+      const ziel = await vorschlagBoxSichern(page, o, { anker: `zeitraum-multi-${art}` });
       if (!ziel.ok) return { ok: false, grund: ziel.grund, refus: ziel.refus || null };
       const stand = await verlaufStand(page, o);
       const zurueck = await zuBoxen(page, o);
@@ -2153,9 +2610,9 @@ export const GESTE = {
         const start = e.karten.find((x) => x.titel === k.titel) || null;
         const betroffen = e.karten.filter((x) => namen.includes(x.titel));
         return { e, start, betroffen };
-      }, (x) => x.start && x.start.tage.length > 0 && x.start.tage.every((t) => t.gruen) && vorschlagRang(x.start) < 0, 45, 900);
+      }, (x) => x.start && x.start.tage.length > 0 && x.start.tage.every((t) => t.gruen) && vorschlagRang(x.start) < 0, SCHREIB_WARTE_S, 900);
       const toasts = { kurz: nach.toasts, fehler: nach.fehler ? [{ text: nach.fehler }] : [] };
-      const schreib = await schreibungenAbwarten(page, 60);
+      const schreib = await schreibungenAbwarten(page, 120);
       const v = await verlaufPruefen(page, o, { ic: "🗓", stand });
 
       const res = {
@@ -2172,7 +2629,7 @@ export const GESTE = {
         const fehler = toasts.fehler[0] ? toasts.fehler[0].text : "";
         if (istMonatssperre(fehler)) return { ...res, monatssperre: true, grund: `la porte oppose la Monatssperre : « ${fehler} »` };
         return { ...res, grund: fehler ? `la porte a refuse : « ${fehler} »`
-          : `la box de depart « ${k.titel} », annoncee dans la portee avec ${namen.length - 1} autre(s) chantier(s), ne porte pas le haken LN sur tous ses jours en 45 s` };
+          : `la box de depart « ${k.titel} », annoncee dans la portee avec ${namen.length - 1} autre(s) chantier(s), ne porte pas le haken LN sur tous ses jours en ${SCHREIB_WARTE_S} s` };
       }
 
       // LA RELECTURE DES DEUX MOITIES.
