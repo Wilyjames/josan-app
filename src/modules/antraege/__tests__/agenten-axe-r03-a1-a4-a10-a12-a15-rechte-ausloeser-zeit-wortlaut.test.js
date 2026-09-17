@@ -35,7 +35,16 @@
 //  ETALON n221 — « le vorschuss tombait sans un mot » : un refus porte son
 //  motif PARTOUT, y compris jusqu'a la cloche du demandeur.
 // ============================================================
-import { describe, it, expect, beforeEach } from "vitest";
+import { describe, it, expect, beforeEach, beforeAll, afterAll, vi } from "vitest";
+
+// 16.09.2026 — CE BANC LISAIT L'HORLOGE RÉELLE PAR LE DÉPÔT (`jetzt()`) et
+// supposait un « aujourd'hui » d'avant le 15.09 : au 16.09, un Vorschuss décidé
+// « maintenant » devenait « fällig erst im Lohn 2026-10 », et la coupe de
+// septembre était refusée pour une raison que le banc n'attendait pas. Sept
+// bancs du module figent déjà leur date ; celui-ci le fait désormais, au
+// dernier jour où la suite entière était verte. Seule `Date` est figée.
+beforeAll(() => { vi.useFakeTimers({ toFake: ["Date"] }); vi.setSystemTime(new Date("2026-09-13T09:00:00.000Z")); });
+afterAll(() => { vi.useRealTimers(); });
 import { MEM, setDemo } from "../../../lib/storage.js";
 import { sonstigeAntraegeRepository } from "../repository.js";
 import { abzugFaelligkeit, naechsteFaelligkeit, abzugStand, zustaendigFuer,

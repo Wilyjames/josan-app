@@ -361,10 +361,21 @@ describe("n436 ④ le sol n'est PROPRE que si NOTRE serveur vit encore", () => {
     await new Promise((res) => s.close(res));
   };
 
+  // 16.09.2026 — « 250 ms » ETAIT UN PARI SUR UNE MACHINE CALME. Le serveur
+  // d'autrui arrivait a 250 ms et l'enfant mort-ne devait etre mort AVANT :
+  // avec quatre fenetres occupees, un `node -e process.exit(7)` met parfois plus
+  // de 250 ms a seulement demarrer, et les deux assertions rougissaient sur une
+  // course, pas sur un defaut (mesure : 91 puis 669 Mo libres sur 7 384). Le
+  // serveur d'autrui arrive desormais A LA MORT de l'enfant — une condition,
+  // pas un delai — et le scenario reste exactement celui du 02.09.
+  const nachDemTod = () => {
+    const p = totgeborener();
+    p.once("exit", () => { fremderKommt(0); });
+    return p;
+  };
+
   it("DEFAUT REPRODUIT : l'ancienne prise declare le sol PROPRE alors que son serveur est MORT", async () => {
-    const uhr = fremderKommt(250);
-    const boden = await alteNahme(totgeborener);
-    clearTimeout(uhr);
+    const boden = await alteNahme(nachDemTod);
     expect(boden.eigen, "elle annonce la propriete...").toBe(true);
     expect(lebtNoch(boden.proc), "...d'un serveur qui n'existe plus").toBe(false);
     // Et c'est le fantome du 02.09 entier : le proprietaire REEL peut tuer
@@ -373,9 +384,10 @@ describe("n436 ④ le sol n'est PROPRE que si NOTRE serveur vit encore", () => {
 
   it("REPARE : solNehmen voit la mort de son enfant et rend le sol EMPRUNTE, avec le motif", async () => {
     await fremderGeht();
-    const uhr = fremderKommt(250);
-    const boden = await solNehmen({ port: PORT, url: URL_SOL, starten: totgeborener, takt: 120, frist: 400 });
-    clearTimeout(uhr);
+    // `frist` est la patience du BANC, pas une regle de l'app : sur une machine
+    // chargee l'enfant met plus de 400 ms a mourir, et la prise rendait alors
+    // « delai » au lieu de « MORT aussitot » — un motif faux pour un vrai fait.
+    const boden = await solNehmen({ port: PORT, url: URL_SOL, starten: nachDemTod, takt: 120, frist: 4000 });
     expect(boden.eigen).toBe(false);
     expect(boden.grund).toMatch(/MORT aussitot/);
     expect(boden.grund, "et le motif nomme le defaut qu'il ferme").toContain("n436");

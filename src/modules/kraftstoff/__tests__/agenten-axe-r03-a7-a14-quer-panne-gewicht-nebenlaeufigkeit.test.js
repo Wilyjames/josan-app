@@ -24,7 +24,16 @@
 //  La coupure est jouee par un magasin qui REFUSE d'ecrire — pas par un mock
 //  du module : les portes reelles restent celles du repository.
 // ============================================================
-import { describe, it, expect, beforeEach, vi } from "vitest";
+import { describe, it, expect, beforeEach, beforeAll, afterAll, vi } from "vitest";
+
+// 16.09.2026 — CE BANC LISAIT L'HORLOGE RÉELLE PAR LE DÉPÔT : le permis du
+// monde de test expire le 15.09.2026, et au 16.09 `zuordnen` refusait à bon
+// droit (« Führerschein abgelaufen seit 15.09.2026 ») un chauffeur que le banc
+// croyait valide — six assertions rouges sans qu'une règle ait changé. Il
+// fige désormais sa date au dernier jour où la suite entière était verte.
+// Seule `Date` est figée : les minuteries restent réelles (mitWiederholung).
+beforeAll(() => { vi.useFakeTimers({ toFake: ["Date"] }); vi.setSystemTime(new Date("2026-09-13T09:00:00.000Z")); });
+afterAll(() => { vi.useRealTimers(); });
 
 // La coupure est un DRAPEAU, hoiste pour que le mock d'import le voie.
 const panne = vi.hoisted(() => ({ an: false }));

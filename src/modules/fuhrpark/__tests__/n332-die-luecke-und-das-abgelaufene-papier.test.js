@@ -48,7 +48,16 @@
 //  (« contrôle avant Zuordnung d'un véhicule »), jamais recopiés de
 //  l'implémentation.
 // ============================================================
-import { describe, it, expect, beforeEach } from "vitest";
+import { describe, it, expect, beforeEach, beforeAll, afterAll, vi } from "vitest";
+
+// 16.09.2026 — CE BANC VIVAIT SUR DEUX HORLOGES : `AUJ` (22.08.2026) pour les
+// fonctions pures, et l'horloge RÉELLE pour le dépôt (`zuordnen` lit
+// `new Date()`). Tant que le vrai jour restait avant le 15.09, les deux se
+// taisaient ; au 16.09 le permis « 2026-09-15 = dans 24 jours » était expiré
+// depuis la veille et ⑪ tombait. Une seule horloge désormais, celle d'`AUJ`,
+// pour tout le fichier. Seule `Date` est figée : les minuteries restent réelles.
+beforeAll(() => { vi.useFakeTimers({ toFake: ["Date"] }); vi.setSystemTime(new Date("2026-08-22T09:00:00")); });
+afterAll(() => { vi.useRealTimers(); });
 import {
   fuehrerscheinStatus, fuehrerscheinSperre, fuehrerscheinSperrText, fahrerOptionLabel,
 } from "../logic.js";

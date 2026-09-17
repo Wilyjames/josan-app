@@ -39,7 +39,15 @@
 //  Tankbeleg de 48,70 € vit sa propre vie. Aucune horloge n'est simulée : les
 //  horodatages sont donnés tels que le magasin les contient.
 // ============================================================
-import { describe, it, expect, beforeEach, vi } from "vitest";
+import { describe, it, expect, beforeEach, beforeAll, afterAll, vi } from "vitest";
+
+// 16.09.2026 — CE BANC POSAIT SES DATES EN DUR (2026-09-11, 14, 15) MAIS LISAIT
+// L'HORLOGE RÉELLE PAR LE DÉPÔT (`jetzt()`) : au 16.09, l'échéance glissait en
+// octobre et sept assertions tombaient. Il fige désormais sa date au dernier
+// jour où la suite entière était verte, comme sept bancs du module. Seule
+// `Date` est figée : les minuteries restent réelles (mitWiederholung).
+beforeAll(() => { vi.useFakeTimers({ toFake: ["Date"] }); vi.setSystemTime(new Date("2026-09-13T09:00:00.000Z")); });
+afterAll(() => { vi.useRealTimers(); });
 import { MEM, setDemo } from "../../../lib/storage.js";
 import { verlaufListe } from "../../../lib/verlauf.js";
 import { abzugFaelligkeit } from "../logic.js";

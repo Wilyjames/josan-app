@@ -16,7 +16,16 @@
 //  du 02.09) ni `abschluss.test.js` : il joue les questions de la BATTERIE
 //  telles qu'elles sont écrites pour ce lieu, une par une.
 // ============================================================
-import { describe, it, expect, beforeEach } from "vitest";
+import { describe, it, expect, beforeEach, beforeAll, afterAll, vi } from "vitest";
+
+// 16.09.2026 — CE BANC LISAIT L'HORLOGE RÉELLE PAR LE DÉPÔT (`laufenderMonat()`)
+// et fermait « le mois courant » sans jamais dire lequel : au 16.09 la règle
+// Q15 rendait « Ein Monat in der Zukunft wird nicht geschlossen » sur le mois
+// que le banc croyait courant. Sept bancs du module figent déjà leur date ;
+// celui-ci le fait désormais, au dernier jour où la suite entière était verte.
+// Seule `Date` est figée : les minuteries restent réelles (mitWiederholung).
+beforeAll(() => { vi.useFakeTimers({ toFake: ["Date"] }); vi.setSystemTime(new Date("2026-09-13T09:00:00.000Z")); });
+afterAll(() => { vi.useRealTimers(); });
 import { readFileSync, readdirSync } from "node:fs";
 import process from "node:process";
 import { MEM, setDemo } from "../../../lib/storage.js";

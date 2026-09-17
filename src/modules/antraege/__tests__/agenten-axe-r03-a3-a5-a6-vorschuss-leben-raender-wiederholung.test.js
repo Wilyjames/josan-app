@@ -19,7 +19,16 @@
 //  `vorschussAbziehen`, par le repository REEL sur le magasin en memoire.
 //  La porte DATEV 2000 (frontiere R1) est LUE en fin de chaine.
 // ============================================================
-import { describe, it, expect, beforeEach } from "vitest";
+import { describe, it, expect, beforeEach, beforeAll, afterAll, vi } from "vitest";
+
+// 16.09.2026 — CE BANC LISAIT L'HORLOGE RÉELLE PAR LE DÉPÔT (`jetzt()`) : au
+// 16.09, un Vorschuss décidé « maintenant » devenait « fällig erst im Lohn
+// 2026-10 » et onze assertions tombaient d'un coup, sans qu'une seule règle
+// ait changé. Sept bancs du module figent déjà leur date ; celui-ci le fait
+// désormais, au dernier jour où la suite entière était verte. Seule `Date`
+// est figée : les minuteries restent réelles (mitWiederholung).
+beforeAll(() => { vi.useFakeTimers({ toFake: ["Date"] }); vi.setSystemTime(new Date("2026-09-13T09:00:00.000Z")); });
+afterAll(() => { vi.useRealTimers(); });
 import { MEM, setDemo } from "../../../lib/storage.js";
 import { sonstigeAntraegeRepository } from "../repository.js";
 import { abzugStand } from "../logic.js";

@@ -112,8 +112,17 @@ describe("K-1761 §1 · la porte « Profil wählen » se traverse, elle ne se co
   it("④ CABLAGE — schirm.mjs passe le rappel aux TROIS portes (les deux gardes et le geste du coffre)", () => {
     const code = sansCommentaires(SCHIRM);
     expect(code, "le rappel existe et clique le profil").toMatch(/klickText\(page,\s*PROFIL_NAME\)/);
+    // 16.09.2026 — LE CHIFFRE « 3 » ÉTAIT UNE PHOTO, PAS LA RÈGLE. La règle est
+    // que CHAQUE porte de session passe le rappel ; le 14.09 la campagne a
+    // ajouté une porte (`anmeldenVt2609ImFenster`) et une prise de session de
+    // plus, toutes deux câblées — et ce banc rendait « expected 5 to be 3 »
+    // sur un câblage complet. On compte donc les portes ET les rappels, et on
+    // exige qu'ils soient aussi nombreux : une porte de plus sans rappel
+    // rougit toujours, une porte de plus câblée ne rougit plus.
+    const portes = (code.match(/\b(?:sitzungAmSchirm|anmeldenImFenster|anmeldenVt2609ImFenster)\(sonde\b/g) || []).length;
     const n = (code.match(/aufProfilwahl:\s*durchDieProfilwahl/g) || []).length;
-    expect(n, "les deux sitzungAmSchirm ET anmeldenImFenster").toBe(3);
+    expect(portes, "au moins les trois portes d'origine").toBeGreaterThanOrEqual(3);
+    expect(n, `chaque porte passe le rappel (${portes} porte(s), ${n} rappel(s))`).toBe(portes);
     expect(code, "le fait est au rapport : rencontree ? traversee ?").toMatch(/rapport\.profilwahl = \{/);
   });
 });

@@ -15,7 +15,15 @@
 //  Ce banc joue les deux portes sur le magasin en mémoire, et REND l'écran
 //  pour vérifier que le bouton apparaît au rôle habilité et à lui seul.
 // ============================================================
-import { describe, it, expect, beforeEach, vi } from "vitest";
+import { describe, it, expect, beforeEach, beforeAll, afterAll, vi } from "vitest";
+
+// 16.09.2026 — CE BANC LISAIT L'HORLOGE RÉELLE PAR LE DÉPÔT (`jetzt()` de la
+// coupe de Vorschuss) et posait ses dates en dur (août 2026) : au 16.09
+// l'échéance glissait et une assertion tombait sans qu'une règle ait changé.
+// Il fige désormais sa date au dernier jour où la suite entière était verte.
+// Seule `Date` est figée : les minuteries restent réelles (mitWiederholung).
+beforeAll(() => { vi.useFakeTimers({ toFake: ["Date"] }); vi.setSystemTime(new Date("2026-09-13T09:00:00.000Z")); });
+afterAll(() => { vi.useRealTimers(); });
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { QueryClientProvider } from "@tanstack/react-query";

@@ -56,7 +56,15 @@
 //  simulée. SOURCE — le dépôt n'a ni jsdom ni testing-library (n°303) : le
 //  branchement de l'écran se prouve sur la source, comme n°297/301/302/303.
 // ============================================================
-import { describe, it, expect, beforeEach, vi } from "vitest";
+import { describe, it, expect, beforeEach, beforeAll, afterAll, vi } from "vitest";
+
+// 16.09.2026 — CE BANC POSAIT SES DATES EN DUR (2026-09-05, 2026-09-11, MONAT
+// 2026-09) MAIS LISAIT L'HORLOGE RÉELLE PAR LE DÉPÔT (`jetzt()`) : au 16.09,
+// « fällig erst im Lohn 2026-10 » et dix assertions rouges sans qu'une règle
+// ait bougé. Il fige désormais sa date au dernier jour où la suite entière
+// était verte, comme sept bancs du module. Seule `Date` est figée.
+beforeAll(() => { vi.useFakeTimers({ toFake: ["Date"] }); vi.setSystemTime(new Date("2026-09-13T09:00:00.000Z")); });
+afterAll(() => { vi.useRealTimers(); });
 import { readFileSync } from "node:fs";
 import { MEM, setDemo } from "../../../lib/storage.js";
 import { verlaufListe } from "../../../lib/verlauf.js";
