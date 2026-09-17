@@ -416,8 +416,21 @@ export const GESTE = {
     }, null, 15);
 
     if (!etat) {
+      // POURQUOI CE BLOCKED EST JUSTE, ET QUI DEVRAIT POSER LE FAIT.
+      // `EinsatzFreigaben` rend null tant qu il n existe AUCUN cas — ni ouvert
+      // ni tranche (AbwesenheitenView.jsx:180). Un cas nait d un SEUL fait :
+      // un Urlaub GENEHMIGT qui recouvre des Schichten deja planifiees
+      // (`einsatzFreigabeAnfordern`, App.jsx:8159 → verwaltung/repository.js:1824).
+      // Ce fait est pose par CELUI QUI APPROUVE le conge — chefin, teamleiter
+      // ou master (App.jsx:8125, urlaub) — jamais par l Einsatzleitung, qui ne
+      // peut que TRANCHER (`darfEinsatzFreigabe`, verwaltung/repository.js:220 ;
+      // domaine roles.js:776). La saisie telephonique de CE lot (①) n y aide
+      // pas : pour l Einsatzleitung un Urlaub reste « eingereicht »
+      // (App.jsx:8256 → sofort=false), donc jamais genehmigt, donc sans
+      // Freigabe. Ce lot ne peut donc pas fabriquer sa propre precondition sans
+      // qu un AUTRE profil approuve d abord un conge chevauchant une Schicht.
       return { statut: "BLOCKED", lu: null,
-        grund: "aucune section « ⚖ » (EINSATZ FREIGEBEN) sur l ecran Abwesenheiten : `einsatzFreigaben()` ne rend ni cas ouvert ni cas tranche, la section rend null (AbwesenheitenView.jsx:180)" };
+        grund: "aucune section « ⚖ » (EINSATZ FREIGEBEN) sur l ecran Abwesenheiten : `EinsatzFreigaben` rend null tant qu il n existe AUCUN cas, ni ouvert ni tranche (AbwesenheitenView.jsx:180). Le cas nait d un Urlaub GENEHMIGT qui recouvre des Schichten planifiees (App.jsx:8159 → verwaltung/repository.js:1824), pose par CELUI QUI APPROUVE le conge — chefin / teamleiter / master (App.jsx:8125), jamais par l Einsatzleitung, qui ne fait que trancher (roles.js:776). Sa propre saisie telephonique n y aide pas : un Urlaub saisi par l Einsatzleitung reste « eingereicht » (App.jsx:8256, sofort=false), jamais genehmigt. Le pupitre doit faire approuver par la GF un conge chevauchant une Schicht avant ce lauf" };
     }
     if (!etat.offen.length) {
       return { statut: "BLOCKED", lu: etat,
@@ -560,8 +573,15 @@ export const GESTE = {
     }, { prefere: ETAT.freigabeNom || null, marke: MARKE }, 15);
 
     if (!etat) {
+      // MEME CAUSE QUE ③ : sans aucun Urlaub GENEHMIGT chevauchant une Schicht,
+      // `EinsatzFreigaben` rend null (AbwesenheitenView.jsx:180). Reprendre
+      // suppose une decision HUMAINE deja posee par ③ (freigegeben/abgelehnt),
+      // et ③ suppose lui-meme un cas « offen ». Ni l un ni l autre n existe tant
+      // qu un profil habilite (chefin / teamleiter / master, App.jsx:8125) n a
+      // pas approuve un conge qui touche une Schicht planifiee. L Einsatzleitung
+      // ne peut pas creer ce fait, elle ne fait que trancher puis reprendre.
       return { statut: "BLOCKED", lu: null,
-        grund: "aucune section « ⚖ » sur l ecran Abwesenheiten : il n y a ni cas ouvert ni cas tranche a reprendre" };
+        grund: "aucune section « ⚖ » sur l ecran Abwesenheiten : `EinsatzFreigaben` rend null sans aucun cas (AbwesenheitenView.jsx:180), il n y a donc ni cas ouvert ni cas tranche a reprendre. Reprendre exige une decision HUMAINE deja posee par ③, laquelle exige un cas « offen » ne d un Urlaub GENEHMIGT sur des Schichten planifiees. Ce conge s approuve par la GF, le teamleiter ou le master (App.jsx:8125), jamais par l Einsatzleitung. Le pupitre doit donc, avant ce lauf, faire approuver un tel conge puis laisser ③ le trancher" };
     }
     if (!etat.choix) {
       return { statut: "BLOCKED", lu: etat,
@@ -904,9 +924,28 @@ export const GESTE = {
       return res;
     };
 
-    // Les jours du monde ou au moins deux hommes partagent un chantier
-    // (derives du cahier ; le selecteur de la section les confirme a l ecran).
-    const jours = ["2026-10-06", "2026-10-04", "2026-10-03", "2026-10-01"];
+    // LE JOUR SE CHOISIT POUR SES CHANCES, ET 07.10 EN A LE PLUS.
+    //
+    // Au deuxieme tour ce lot visait 2026-10-06 : le SEUL chantier de ce jour
+    // ou deux hommes partagent un point de depart est B04 Saarbrücken (m12 et
+    // m13, tous deux 66111 Saarbrücken). Or m12 n a ni Führerschein ni voiture
+    // de service, et la voiture de m13 (fz-04, SB-VT 2604) porte un TÜV echu le
+    // 2026-10-01 : `fgAnalyse` ne trouve donc AUCUN conducteur valable le 06.10
+    // (logic.js:830 le permis au jour du trajet, 840-841 le TÜV du vehicule au
+    // meme jour), le groupe tombe en `ohneFahrer` et jamais en `vorschlaege`.
+    // Aucun Vorschlag confirmable ne peut naitre le 06.10 sans toucher un objet
+    // de la campagne.
+    //
+    // 07.10 porte deja des Vorschläge CALCULES pour B06 Nürnberg et B02
+    // Mannheim (lus tels quels par le profil Fahrgemeinschaft dans « fg-analyse » :
+    // « 🚗 VT2609-B06 Nürnberg » et « 🚗 VT2609-B02 Mannheim »). Leurs conducteurs
+    // — m14 (bus fz-06, TÜV 2027-02-28), m07 (fz-08, TÜV 2027-06-30), m09
+    // (fz-02, TÜV 2027-03-31) — roulent tous encore le 07.10 : les cartes sont
+    // donc CONFIRMABLES, et ce lot en confirme une SANS relancer l analyse (le
+    // chemin ou « rien ne se rend » vivait justement dans l analyse). La boucle
+    // s arrete au premier jour qui offre une Baustelle : 07.10 la porte, les
+    // jours suivants ne sont que des replis si 07.10 se vide d ici le lauf.
+    const jours = ["2026-10-07", "2026-10-06", "2026-10-04", "2026-10-03", "2026-10-01"];
     const essais = [];
     let jour = null, bedarf = null;
     for (const t of jours) {
@@ -989,8 +1028,16 @@ export const GESTE = {
     }, null, 20);
 
     if (!etat || !etat.cartes.length) {
+      // Le panneau « Nicht vorgeschlagen » N EST PAS une promesse
+      // inconditionnelle : FgVorschlaege.jsx:347 ne le rend que si
+      // `letzteAnalyse` porte une liste d exclusion NON VIDE. Son absence
+      // seule n est donc pas un defaut de l app — c est pourquoi ce chemin
+      // reste BLOCKED et non FAIL. Le vrai remede est en amont : viser 07.10,
+      // qui porte des Vorschläge deja confirmables, plutot qu un jour dont
+      // l unique groupe n a pas de conducteur valable (voir le choix des jours).
       return { statut: "BLOCKED", lu: { jour, essais, analyse, etat },
-        grund: `l analyse du ${jour} ne pose aucun Vorschlag : ${(etat && etat.nicht_vorgeschlagen) || "le panneau « Nicht vorgeschlagen — und warum » ne se rend pas non plus"}` };
+        grund: `l analyse du ${jour} ne pose aucun Vorschlag : ${(etat && etat.nicht_vorgeschlagen)
+          || "le panneau « Nicht vorgeschlagen — und warum » ne se rend pas non plus (il est CONDITIONNEL, FgVorschlaege.jsx:347 : il n apparait que si la derniere analyse porte une liste d exclusion non vide ; son absence seule n est pas un defaut de l app)"}` };
     }
     const carte = etat.cartes.find((c) => c.confirmable);
     if (!carte) {
@@ -1163,8 +1210,26 @@ export const GESTE = {
 
     if (!trouve) {
       const totalFahrten = balayage.reduce((s, x) => s + x.fahrten, 0);
+      // LA LECTURE EST JUSTE (verifie a la demande du pupitre). Le selecteur
+      // `.uk-kopf .wchip.red` ancre sur l emoji ⚠ (startsWith), que le
+      // text-transform:uppercase de `.wchip` (styles.js:261) met en capitales
+      // dans le TEXTE (mais l emoji reste l emoji) : la casse ne peut pas
+      // masquer la pastille. La carte lue est bien celle du plan, la ou l app
+      // peint « ⚠ Fahrer fehlt » (FahrgemeinschaftBereich.jsx:341-342). Le
+      // BLOCKED n est donc pas un defaut de mesure.
+      //
+      // POURQUOI IL RESTE JUSTE. La cascade `fahrerAusgefallen`
+      // (fahrgemeinschaft/repository.js:419-427) est appelee UNIQUEMENT depuis
+      // la Durchführung (durchfuehrung/repository.js:412) et ne pose la pastille
+      // que si l homme constate « Nicht durchgeführt » est AUSSI conducteur d une
+      // Fahrt du meme jour. Le lot 3 (einsatzleiter-durch-nicht-durchgefuehrt)
+      // pose bien ce constat de facon REVERSIBLE — mais il le retire aussitot
+      // (« ↩ Feststellung zurücknehmen » puis « ✓ Durchgeführt »,
+      // einsatzleiter-3.mjs:1366-1387) et ne vise jamais la Schicht d un
+      // conducteur : rien ne persiste a lire ici. Le poser depuis CE fichier,
+      // durablement, retirerait de l argent que l oracle attend (lecon du 11.09).
       return { statut: "BLOCKED", lu: { balayage, fahrten_lues: totalFahrten },
-        grund: `aucune Fahrt des quatorze jours (24.09 au 07.10, ${totalFahrten} Fahrten lues) ne porte la pastille rouge « ⚠ Fahrer fehlt ». La cascade ne s appelle que depuis la Durchführung : il faut qu un constat « Nicht durchgeführt » soit pose sur la Schicht d un homme qui est AUSSI conducteur d une Fahrt du meme jour (durchfuehrung/repository.js appelle fahrerAusgefallen). Cette precondition n est pas fabriquee ici : la poser retirerait de l argent que l oracle attend` };
+        grund: `aucune Fahrt des quatorze jours (24.09 au 07.10, ${totalFahrten} Fahrten lues) ne porte la pastille rouge « ⚠ Fahrer fehlt » (lecture juste : .uk-kopf .wchip.red ancree sur l emoji ⚠, que le text-transform:uppercase de .wchip laisse intact, styles.js:261 ; carte du plan, FahrgemeinschaftBereich.jsx:341-342). La cascade ne s appelle que depuis la Durchführung (durchfuehrung/repository.js:412 → fahrgemeinschaft/repository.js:419-427) et n allume la pastille que si l homme « Nicht durchgeführt » est AUSSI conducteur d une Fahrt du meme jour. Le lot 3 pose ce constat REVERSIBLEMENT mais le retire aussitot et ne vise pas un conducteur (einsatzleiter-3.mjs:1366-1387) : rien ne persiste. Le poser durablement depuis ce fichier retirerait de l argent que l oracle attend : BLOCKED reste juste` };
     }
 
     return { statut: "PASS", lu: { jour: trouve.jour, section: trouve.titre, fahrten_du_jour: trouve.fahrten,
