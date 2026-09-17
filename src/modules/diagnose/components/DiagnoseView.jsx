@@ -69,7 +69,12 @@ import {
 // Konzept Optimierung 08.08 §13.2 — les onze contrôles + le partage
 // technique / métier.
 import { diagnose, reparaturPlan } from "../../../lib/diagnose.js";
-import { diagnoseDaten, syncFehlerAusJournal } from "../sammler.js";
+import { diagnoseDaten, syncFehlerAusJournal, kostenFuerDiagnose, rollenFuerDiagnose, referenzenFuerDiagnose } from "../sammler.js";
+// 17.09.2026 — les trois contrôles qui n'avaient jamais reçu leurs données
+// lisent les MÊMES sources que les écrans qui en répondent : le modèle de coûts
+// de la statistique, le parc du Fuhrpark, la liste des accès de l'Administrator.
+import { useStatistik } from "../../statistik/hooks.js";
+import { useFuhrpark } from "../../fuhrpark/hooks.js";
 // 04.09.2026, ronde ABC — les trois lectures qui n'avaient pas d'écran :
 // Sentinelle (les constats, dont le centime de la paie), Datei-Integrität
 // (l'invariant du R21) et la Warteschlange (ce qui n'est pas parti).
@@ -266,6 +271,31 @@ export default function DiagnoseView(props) {
   const lt = useLeitstand({ enabled: true });
   const vw = useVerwaltung();
   const ub = useUnbestaetigt(week, { waState: props.waState });
+  // 17.09.2026 — LES DONNÉES DES CONTRÔLES ①, ④ ET ⑪.
+  //  · le modèle de coûts réglé (statistique) : sans lui, un coût pauschal
+  //    passerait pour « sans chantier » ;
+  //  · le parc : véhicules, affectations ouvertes ;
+  //  · les accès : la liste que l'écran des accès demande à la fonction de
+  //    bord `admin-accounts` — la même, pas une seconde vérité. Cet écran
+  //    n'est routé que pour l'Administrator (App.jsx), qui a ce droit. Un
+  //    échec de lecture laisse `konten` à null : le contrôle se dit alors
+  //    « nicht geprüft » au lieu de passer pour vert.
+  const st = useStatistik();
+  const fp = useFuhrpark();
+  const [konten, setKonten] = useState(null);
+  useEffect(() => {
+    let lebt = true;
+    // Sans client, `konten` reste ce qu'il est (null au départ) : le contrôle
+    // se dira non exécuté. Aucun setState synchrone dans l'effet.
+    if (!supabase || !supabase.functions) return undefined;
+    supabase.functions.invoke("admin-accounts", { body: { action: "list" } })
+      .then(({ data, error }) => {
+        if (!lebt) return;
+        setKonten(!error && data && Array.isArray(data.profiles) ? data.profiles : null);
+      })
+      .catch(() => { if (lebt) setKonten(null); });
+    return () => { lebt = false; };
+  }, [bump]);
 
   const anomalien = useMemo(() => {
     const anfragen = lt.anfragen || [];
@@ -317,12 +347,23 @@ export default function DiagnoseView(props) {
   //      alors « nicht geprüft » au lieu de « en ordre ».
   const autoPruefung = useMemo(() => {
     const snap = speicherSnapshot();
+    // 17.09.2026 — ① références du parc, ④ coûts par leur règle EFFECTIVE,
+    // ⑪ rôles des accès. Chaque helper rend null tant que sa source n'est
+    // pas lue : le contrôle reste alors « nicht geprüft », jamais vert.
+    const verweise = referenzenFuerDiagnose({
+      fahrzeuge: fp && !fp.laedt ? fp.fahrzeuge : null,
+      zuordnungen: fp ? fp.zuordnungen : null,
+      mitarbeiter: props.data && props.data.stammdaten ? props.data.stammdaten.mitarbeiter : null,
+    });
     const daten = diagnoseDaten({
       schluessel: Object.keys(snap),
       istProd: !DEMO && !istGlobalDemo(),
       weeks: props.data && props.data.weeks,
       meldungen: null,      // la cloche est par profil : pas de vue globale ici
-      kosten: null,
+      kosten: vw && !vw.laedt ? kostenFuerDiagnose(vw.kostenPositionen, st && st.einstellungen) : null,
+      referenzen: verweise ? verweise.referenzen : null,
+      vorhandeneIds: verweise ? verweise.vorhandeneIds : null,
+      rollen: rollenFuerDiagnose(konten),
       // 13.09.2026 — ce champ ne partait QUE s'il portait au moins une erreur,
       // et le contrôle ⑧ se disait « nicht geprüft » sur un journal pourtant
       // lu, qui répondait zéro. Zéro est une mesure : la règle (et la nuance
@@ -331,7 +372,7 @@ export default function DiagnoseView(props) {
     });
     return diagnose(daten);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [bump, fehler, props.data]);
+  }, [bump, fehler, props.data, vw.kostenPositionen, vw.laedt, st.einstellungen, fp.fahrzeuge, fp.zuordnungen, fp.laedt, konten]);
 
   // ---- Gesamt-Gesundheit (agrégat worst-wins) ----
   const gesamt = schlimmsteStufe([zus.stufe, warnStufe, speicher.stufe, sync.stufe]);

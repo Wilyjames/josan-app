@@ -112,6 +112,9 @@ export function diagnoseDaten(q = {}) {
   }
   if (q.kosten) daten.kosten = q.kosten;
   if (q.syncFehler) daten.syncFehler = q.syncFehler;
+  // 17.09.2026 — les trois sources qui manquaient depuis le 08.08 (voir plus bas).
+  if (q.referenzen) { daten.referenzen = q.referenzen; daten.vorhandeneIds = q.vorhandeneIds || {}; }
+  if (q.rollen) daten.rollen = q.rollen;
 
   return daten;
 }
@@ -138,4 +141,110 @@ export function syncFehlerAusJournal(fehler) {
   return fehler
     .filter((e) => e && /sync|409|conflict/i.test(e.text || ""))
     .map((e) => ({ schluessel: e.quelle || "—", grund: e.text }));
+}
+
+// ============================================================
+//  17.09.2026 — TROIS CONTRÔLES DE PLUS REÇOIVENT ENFIN LEURS DONNÉES.
+//
+//  Le 13.09, l'écran System-Health annonçait « 6 Prüfung(en) konnten nicht
+//  laufen » : Referenzen, Kosten, Meldungen, Aktionen, Sync, Rollen. Sync est
+//  réparé le jour même (zéro est une mesure). Restaient cinq contrôles écrits,
+//  relus, et jamais appelés — la forme du défaut que cette maison nomme « le
+//  déclencheur manquant ». Trois d'entre eux ont une source HONNÊTE, déjà
+//  chargée ou déjà employée par un autre écran ; ils entrent ici. Les deux
+//  autres restent dits « nicht geprüft », et c'est vrai : les Meldungen sont
+//  par profil (aucune vue globale n'existe), et « Aktionen ohne Verlauf »
+//  exigerait de rapprocher chaque acte de sa ligne de journal — un chantier,
+//  pas un câblage.
+//
+//  LA RÈGLE QUI COMMANDE TOUT CE BLOC : ne jamais produire un constat que la
+//  personne ne pourrait pas défendre à l'écran. Un coût sans chantier n'est un
+//  défaut QUE si sa règle effective est « direkt » ; un compte Mitarbeiter n'a
+//  pas de rôle de Disposition et ne doit pas être compté « sans rôle » ; une
+//  affectation TERMINÉE peut viser un véhicule sorti du parc sans que rien ne
+//  soit cassé. Chaque helper porte sa borne, et son banc la fige.
+// ============================================================
+import { kostenmodell, wirkungFuer } from "../statistik/logic.js";
+import { DISPO_ALLOW } from "../../lib/roles.js";
+
+/**
+ * Les positions de coût, vues par le contrôle ④ (« Kosten ohne Zuordnung »).
+ * Le contrôle ne connaît qu'un champ : `baustelle` vide = non attribuée. Ici
+ * on ne laisse ce champ vide QUE si la règle EFFECTIVE de la position — celle
+ * que la statistique applique vraiment (`wirkungFuer`, plus précis d'abord :
+ * la position, puis le modèle réglé, puis le standard) — est « direkt » et
+ * qu'aucun chantier ni A-Nr n'est nommé. Une position pauschale n'a pas à
+ * nommer de chantier : elle se répartit, et le contrôle la voit attribuée à
+ * sa règle, entre chevrons, pour que la liste dise pourquoi.
+ * Rend `null` si les positions ne sont pas lisibles : contrôle non exécuté.
+ */
+export function kostenFuerDiagnose(positionen, einstellungen) {
+  if (!Array.isArray(positionen)) return null;
+  const modell = kostenmodell(einstellungen || null);
+  return positionen.filter(Boolean).map((kp) => {
+    const wirkung = wirkungFuer(kp, modell);
+    const ziel = clean(kp.baustelle) || clean(kp.zielAnr);
+    return {
+      id: kp.id,
+      betragCt: Math.round((+kp.betrag || 0) * 100),
+      baustelle: ziel || (wirkung === "direkt" ? "" : `⟨${wirkung}⟩`),
+    };
+  });
+}
+
+/**
+ * Les comptes de la Disposition, vus par le contrôle ⑪ (« Rollen »).
+ * Source : la liste que l'écran des accès demande à la fonction de bord
+ * `admin-accounts` (action « list ») — la même, pas une seconde vérité.
+ * Ne comptent que les comptes `role === "disposition"` : un compte
+ * Mitarbeiter n'a pas de `drole` par construction, et le compter « sans
+ * rôle » serait un faux rouge sur toute l'entreprise. Les rôles admis sont
+ * les clés de la matrice DISPO_ALLOW — l'autorité, pas une liste recopiée.
+ * Rend `null` si la liste n'est pas lisible : contrôle non exécuté.
+ */
+export function rollenFuerDiagnose(profiles) {
+  if (!Array.isArray(profiles)) return null;
+  const erlaubt = Object.keys(DISPO_ALLOW);
+  return profiles
+    .filter((p) => p && p.role === "disposition")
+    .map((p) => ({
+      konto: clean(p.email) || String(p.id || "?"),
+      rollen: [p.drole, ...(Array.isArray(p.droles) ? p.droles : [])]
+        .map((r) => clean(r)).filter(Boolean)
+        .filter((r, i, a) => a.indexOf(r) === i),
+      erlaubteRollen: erlaubt,
+    }));
+}
+
+/**
+ * Les références du parc, vues par le contrôle ① (« Verweise ins Leere »).
+ * Deux liens et pas davantage, parce que ce sont les deux que l'écran du
+ * Fuhrpark tient pour vrais à chaque instant : le DÉTENTEUR courant d'un
+ * véhicule (`fahrzeug.mitarbeiterId`) et les affectations OUVERTES
+ * (`zuordnung` sans `bis`), chacune vers son véhicule et son salarié. Une
+ * affectation terminée peut viser un véhicule sorti du parc sans que rien ne
+ * soit cassé : c'est de l'histoire, pas une référence, et on ne la juge pas.
+ * Rend `null` si le parc ou les salariés ne sont pas lisibles.
+ */
+export function referenzenFuerDiagnose({ fahrzeuge, zuordnungen, mitarbeiter }) {
+  if (!Array.isArray(fahrzeuge) || !Array.isArray(mitarbeiter)) return null;
+  const referenzen = [];
+  for (const f of fahrzeuge) {
+    if (f && f.id && f.mitarbeiterId)
+      referenzen.push({ von: `fahrzeug:${f.id}`, feld: "mitarbeiterId", zielTyp: "mitarbeiter", zielId: f.mitarbeiterId });
+  }
+  for (const z of (Array.isArray(zuordnungen) ? zuordnungen : [])) {
+    if (!z || z.bis) continue;
+    if (z.fahrzeugId)
+      referenzen.push({ von: `zuordnung:${z.id}`, feld: "fahrzeugId", zielTyp: "fahrzeug", zielId: z.fahrzeugId });
+    if (z.mitarbeiterId)
+      referenzen.push({ von: `zuordnung:${z.id}`, feld: "mitarbeiterId", zielTyp: "mitarbeiter", zielId: z.mitarbeiterId });
+  }
+  return {
+    referenzen,
+    vorhandeneIds: {
+      fahrzeug: fahrzeuge.filter((f) => f && f.id).map((f) => f.id),
+      mitarbeiter: mitarbeiter.filter((m) => m && m.id).map((m) => m.id),
+    },
+  };
 }
