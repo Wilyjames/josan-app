@@ -28,7 +28,7 @@ import { clean } from "../../lib/format.js";
 import { maPlanbar, funktionenVon, PRUEF_LABEL } from "../verwaltung/logic.js";
 // 11.09.2026 — le motif d'un document dit POUR QUELLE FONCTION il ferme : le
 // sigle vient du catalogue officiel, jamais d'une chaîne recopiée.
-import { funktionsKuerzel } from "../../lib/funktionen.js";
+import { funktionsKuerzel, funktionenTeilen } from "../../lib/funktionen.js";
 // U1.1 : le Befund APPELLE ce qui existe. `maUnterkunftAm` reste chez elle.
 import { maUnterkunftAm } from "../unterkunft/logic.js";
 // U2.3 : la note evenementielle vient du module Notation et y RESTE.
@@ -3577,11 +3577,20 @@ export function zellenEntscheidung({
   const istFunktion = f === "funktion" || f === "zweitfunktion";
   if (istFunktion) {
     const neu = clean(wert);
+    // 17.09.2026, second geste (« ça sort SA/BE ») : le menu du Kasten est UNIQUE
+    // et sa valeur porte la paire entière (« 150 SA / 250 BE ») ou une seule
+    // fonction. Un choix simple EFFACE donc la seconde — c'est ce que l'œil a
+    // choisi. Le champ « zweitfunktion » reste écrivable seul (import, outils).
+    const teile = f === "funktion" ? funktionenTeilen(wert) : null;
     const paar = f === "funktion"
-      ? { funktion: neu, zweitfunktion: (!neu || neu === clean(z0.zweitfunktion)) ? "" : clean(z0.zweitfunktion) }
+      ? { funktion: clean(teile.funktion),
+          zweitfunktion: clean(teile.zweitfunktion) === clean(teile.funktion) ? "" : clean(teile.zweitfunktion) }
       : { funktion: clean(z0.funktion), zweitfunktion: (!clean(z0.funktion) || neu === clean(z0.funktion)) ? "" : neu };
-    const patchFn = f === "funktion" ? { funktion: wert } : { zweitfunktion: paar.zweitfunktion };
-    if (paar.zweitfunktion !== clean(z0.zweitfunktion) && f === "funktion") patchFn.zweitfunktion = paar.zweitfunktion;
+    // Le patch ne porte la seconde que s'il la CHANGE (U6.5 F7 : changer une
+    // fonction sur une cellule sans seconde rend `{ funktion }`, rien de plus).
+    const patchFn = f === "funktion"
+      ? { funktion: teile.funktion, ...(paar.zweitfunktion !== clean(z0.zweitfunktion) ? { zweitfunktion: paar.zweitfunktion } : {}) }
+      : { zweitfunktion: paar.zweitfunktion };
     const wer = personDerZelle(stammdaten, { ...z0, ...patchFn }) || {};
     const nameAlt = clean(wer.name) || clean(z0.abgerechnet) || clean(z0.gemeldet);
     if (!nurLesen && nameAlt && paar.funktion && typeof tuer === "function") {

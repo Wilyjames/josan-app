@@ -1,6 +1,18 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+  // 17.09.2026 — Doppelfunktionen (les paires du menu du plan, « SA/BE »).
+    "Doppelfunktionen": "Doubles fonctions",
+    "DOPPELFUNKTIONEN — PAARE FÜR DAS PLANMENÜ": "DOUBLES FONCTIONS — LES PAIRES DU MENU DU PLAN",
+    "Eine Person kann am selben Tag zwei Funktionen halten. Die Paare hier erscheinen im Funktionsmenü des Wochenplans als ein Eintrag, zum Beispiel SA/BE. Die erste Funktion zählt für den Lohn; die Dokumente werden für beide geprüft.": "Une personne peut tenir deux fonctions le même jour. Les paires réglées ici apparaissent dans le menu Fonction du plan hebdomadaire comme une seule entrée, par exemple SA/BE. La première fonction compte pour le salaire ; les documents sont contrôlés pour les deux.",
+    "Erste Funktion (zählt für den Lohn)": "Première fonction (compte pour le salaire)",
+    "Zweite Funktion": "Seconde fonction",
+    "Im Menü": "Dans le menu",
+    "Paar hinzufügen": "Ajouter une paire",
+    "Paar entfernen": "Retirer la paire",
+    "unvollständig — erscheint noch nicht im Menü": "incomplète — n'apparaît pas encore dans le menu",
+    "Doppelfunktion angelegt": "Double fonction créée",
+    "Doppelfunktion entfernt": "Double fonction retirée",
   // 17.09.2026 — Zweitfunktion (une personne, deux fonctions le même jour).
     "— keine Zweitfunktion —": "— pas de seconde fonction —",
     "＋ Zweitfunktion": "＋ Seconde fonction",
@@ -7221,6 +7233,18 @@ export default {
     "Zuerst den Dokumenttyp wählen": "Choisir d'abord le type de document",
   },
   "en": {
+  // 17.09.2026 — Doppelfunktionen (les paires du menu du plan, « SA/BE »).
+    "Doppelfunktionen": "Double functions",
+    "DOPPELFUNKTIONEN — PAARE FÜR DAS PLANMENÜ": "DOUBLE FUNCTIONS — PAIRS FOR THE PLAN MENU",
+    "Eine Person kann am selben Tag zwei Funktionen halten. Die Paare hier erscheinen im Funktionsmenü des Wochenplans als ein Eintrag, zum Beispiel SA/BE. Die erste Funktion zählt für den Lohn; die Dokumente werden für beide geprüft.": "One person can hold two functions on the same day. The pairs set here appear in the function menu of the weekly plan as a single entry, for example SA/BE. The first function counts for pay; documents are checked for both.",
+    "Erste Funktion (zählt für den Lohn)": "First function (counts for pay)",
+    "Zweite Funktion": "Second function",
+    "Im Menü": "In the menu",
+    "Paar hinzufügen": "Add a pair",
+    "Paar entfernen": "Remove the pair",
+    "unvollständig — erscheint noch nicht im Menü": "incomplete — not yet in the menu",
+    "Doppelfunktion angelegt": "Double function created",
+    "Doppelfunktion entfernt": "Double function removed",
   // 17.09.2026 — Zweitfunktion (une personne, deux fonctions le même jour).
     "— keine Zweitfunktion —": "— no second function —",
     "＋ Zweitfunktion": "＋ Second function",
@@ -14436,6 +14460,18 @@ export default {
     "Zuerst den Dokumenttyp wählen": "Choose the document type first",
   },
   "tr": {
+  // 17.09.2026 — Doppelfunktionen (les paires du menu du plan, « SA/BE »).
+    "Doppelfunktionen": "Çift görevler",
+    "DOPPELFUNKTIONEN — PAARE FÜR DAS PLANMENÜ": "ÇİFT GÖREVLER — PLAN MENÜSÜ İÇİN ÇİFTLER",
+    "Eine Person kann am selben Tag zwei Funktionen halten. Die Paare hier erscheinen im Funktionsmenü des Wochenplans als ein Eintrag, zum Beispiel SA/BE. Die erste Funktion zählt für den Lohn; die Dokumente werden für beide geprüft.": "Bir kişi aynı gün iki görev üstlenebilir. Burada ayarlanan çiftler haftalık planın görev menüsünde tek bir kayıt olarak görünür, örneğin SA/BE. Ücret için ilk görev sayılır; belgeler her ikisi için de kontrol edilir.",
+    "Erste Funktion (zählt für den Lohn)": "Birinci görev (ücret için sayılır)",
+    "Zweite Funktion": "İkinci görev",
+    "Im Menü": "Menüde",
+    "Paar hinzufügen": "Çift ekle",
+    "Paar entfernen": "Çifti kaldır",
+    "unvollständig — erscheint noch nicht im Menü": "eksik — henüz menüde görünmüyor",
+    "Doppelfunktion angelegt": "Çift görev oluşturuldu",
+    "Doppelfunktion entfernt": "Çift görev kaldırıldı",
   // 17.09.2026 — Zweitfunktion (une personne, deux fonctions le même jour).
     "— keine Zweitfunktion —": "— ikinci görev yok —",
     "＋ Zweitfunktion": "＋ İkinci görev",
@@ -21651,6 +21687,18 @@ export default {
     "Zuerst den Dokumenttyp wählen": "Önce belge türünü seçin",
   },
   "pl": {
+  // 17.09.2026 — Doppelfunktionen (les paires du menu du plan, « SA/BE »).
+    "Doppelfunktionen": "Podwójne funkcje",
+    "DOPPELFUNKTIONEN — PAARE FÜR DAS PLANMENÜ": "PODWÓJNE FUNKCJE — PARY DO MENU PLANU",
+    "Eine Person kann am selben Tag zwei Funktionen halten. Die Paare hier erscheinen im Funktionsmenü des Wochenplans als ein Eintrag, zum Beispiel SA/BE. Die erste Funktion zählt für den Lohn; die Dokumente werden für beide geprüft.": "Jedna osoba może tego samego dnia pełnić dwie funkcje. Ustawione tu pary pojawiają się w menu funkcji planu tygodniowego jako jeden wpis, na przykład SA/BE. Do wynagrodzenia liczy się pierwsza funkcja; dokumenty są sprawdzane dla obu.",
+    "Erste Funktion (zählt für den Lohn)": "Pierwsza funkcja (liczy się do wynagrodzenia)",
+    "Zweite Funktion": "Druga funkcja",
+    "Im Menü": "W menu",
+    "Paar hinzufügen": "Dodaj parę",
+    "Paar entfernen": "Usuń parę",
+    "unvollständig — erscheint noch nicht im Menü": "niekompletna — jeszcze nie w menu",
+    "Doppelfunktion angelegt": "Podwójna funkcja utworzona",
+    "Doppelfunktion entfernt": "Podwójna funkcja usunięta",
   // 17.09.2026 — Zweitfunktion (une personne, deux fonctions le même jour).
     "— keine Zweitfunktion —": "— brak drugiej funkcji —",
     "＋ Zweitfunktion": "＋ Druga funkcja",
@@ -28867,6 +28915,18 @@ export default {
     "Zuerst den Dokumenttyp wählen": "Najpierw wybierz typ dokumentu",
   },
   "ro": {
+  // 17.09.2026 — Doppelfunktionen (les paires du menu du plan, « SA/BE »).
+    "Doppelfunktionen": "Funcții duble",
+    "DOPPELFUNKTIONEN — PAARE FÜR DAS PLANMENÜ": "FUNCȚII DUBLE — PERECHI PENTRU MENIUL PLANULUI",
+    "Eine Person kann am selben Tag zwei Funktionen halten. Die Paare hier erscheinen im Funktionsmenü des Wochenplans als ein Eintrag, zum Beispiel SA/BE. Die erste Funktion zählt für den Lohn; die Dokumente werden für beide geprüft.": "O persoană poate deține două funcții în aceeași zi. Perechile setate aici apar în meniul de funcții al planului săptămânal ca o singură intrare, de exemplu SA/BE. Prima funcție contează pentru salariu; documentele se verifică pentru ambele.",
+    "Erste Funktion (zählt für den Lohn)": "Prima funcție (contează pentru salariu)",
+    "Zweite Funktion": "A doua funcție",
+    "Im Menü": "În meniu",
+    "Paar hinzufügen": "Adaugă o pereche",
+    "Paar entfernen": "Elimină perechea",
+    "unvollständig — erscheint noch nicht im Menü": "incompletă — nu apare încă în meniu",
+    "Doppelfunktion angelegt": "Funcție dublă creată",
+    "Doppelfunktion entfernt": "Funcție dublă eliminată",
   // 17.09.2026 — Zweitfunktion (une personne, deux fonctions le même jour).
     "— keine Zweitfunktion —": "— fără a doua funcție —",
     "＋ Zweitfunktion": "＋ A doua funcție",

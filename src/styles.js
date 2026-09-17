@@ -580,12 +580,6 @@ td.r,th.r{white-space:nowrap}
 .k2-team td.k2-auto{white-space:nowrap}
 .wchip.fg{display:inline-flex;align-items:center;gap:2px;white-space:nowrap;overflow-wrap:normal;padding:3px 6px;vertical-align:middle}
 .k2-in.cell{width:100%}
-/* 17.09.2026 — Zweitfunktion : le second menu sous le premier, en retrait ;
-   replié derrière « ＋ Zweitfunktion » tant qu'il est vide, pour que le
-   Kasten garde sa hauteur. La cible du pouce (44 px) est tenue par summary. */
-.k2-in.cell.zf{margin-top:4px;font-size:var(--fs-sm);color:${C.muted}}
-.zf-details{margin-top:2px}.zf-details summary{cursor:pointer;font-size:var(--fs-sm);color:${C.muted};list-style:none;padding:0 4px;min-height:44px;display:flex;align-items:center}
-.zf-details summary::-webkit-details-marker{display:none}.zf-details[open] summary{display:none}
 .k2-team td .wchip{margin-left:6px}
 .k2-subh{display:flex;align-items:center;gap:7px;margin:15px 0 8px;font-size:var(--fs-xxs);text-transform:uppercase;letter-spacing:.5px;color:${C.slate};font-weight:800}
 .k2-mat{min-width:460px}

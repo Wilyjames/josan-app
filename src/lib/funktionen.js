@@ -271,6 +271,53 @@ export const funktionenTeilen = (text) => {
   return { funktion: teile[0] || "", zweitfunktion: teile[1] || "" };
 };
 
+/** « SA/BE » — l'écriture COURTE d'une paire, celle de la Dispo, du menu du
+ *  Wochenplan et de la carte de la mosaïque (Wilfrid, 17.09.2026 : « choisir la
+ *  seconde en bas ne me plaît pas, ça sort SA/BE »). Une fonction seule garde
+ *  son écriture officielle ; le Nachweis garde la forme longue avec les codes. */
+export const funktionKurz = (funktion, zweitfunktion = "") => {
+  const a = funktionsCode(funktion), b = funktionsCode(zweitfunktion);
+  if (a && b && a !== b) return `${funktionsKuerzel(a)}/${funktionsKuerzel(b)}`;
+  return funktionAnzeige(funktion, a && b ? "" : zweitfunktion);
+};
+
+/** Les paires que le menu propose d'un seul geste, en CODES (un sigle peut
+ *  changer, un code non). Sans réglage de la maison : les paires que la Dispo
+ *  écrivait (SA/BAE, SAS/BAE, SI/BAE, HIBA/SIPO, SA/BED, HELFER/BAE). La
+ *  PREMIÈRE compte pour le Lohn. Une liste vide réglée = aucune paire. */
+export const DOPPELFUNKTIONEN_STANDARD = Object.freeze([
+  ["150", "250"], ["300", "250"], ["100", "250"], ["375", "100"], ["150", "400"], ["200", "250"],
+]);
+
+/** La liste stricte : codes connus, jamais la même fonction deux fois, sans
+ *  doublon. Accepte [a, b] ou { erste, zweite }, codes ou écritures. */
+export const normDoppelfunktionen = (liste) => {
+  const out = []; const gesehen = new Set();
+  for (const p of (Array.isArray(liste) ? liste : [])) {
+    const a = funktionsCode(Array.isArray(p) ? p[0] : (p && p.erste));
+    const b = funktionsCode(Array.isArray(p) ? p[1] : (p && p.zweite));
+    if (!a || !b || a === b) continue;
+    const k = `${a}/${b}`;
+    if (gesehen.has(k)) continue;
+    gesehen.add(k); out.push([a, b]);
+  }
+  return out;
+};
+
+/** Les paires en vigueur : celles des Stammdaten si la maison en a réglé,
+ *  sinon le standard. */
+export const doppelfunktionenVon = (sd) =>
+  (Array.isArray(sd && sd.doppelfunktionen) ? normDoppelfunktionen(sd.doppelfunktionen) : DOPPELFUNKTIONEN_STANDARD.map((p) => [...p]));
+
+/** Les entrées du menu : la VALEUR porte les deux fonctions en écriture
+ *  officielle (« 150 SA / 250 BE », ce que la cellule découpe), le LIBELLÉ est
+ *  court (« SA/BE »). */
+export const doppelfunktionOptionen = (sd) => doppelfunktionenVon(sd).map(([a, b]) => ({
+  erste: a, zweite: b,
+  wert: funktionAnzeige(funktionsLabel(a), funktionsLabel(b)),
+  kurz: `${funktionsKuerzel(a)}/${funktionsKuerzel(b)}`,
+}));
+
 /** La fonction est-elle celle du Sakra ? Le Sakra porte la responsabilité de
  *  la sécurité du chantier : plusieurs écrans en dépendent, donc la question
  *  se pose ici une seule fois. */

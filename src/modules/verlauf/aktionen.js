@@ -82,6 +82,8 @@ export const AKTION_LABEL = {
   excel_importiert: "Excel importiert",
   funktion_angelegt: "Funktion angelegt",
   funktion_entfernt: "Funktion entfernt",
+  doppelfunktion_angelegt: "Doppelfunktion angelegt",
+  doppelfunktion_entfernt: "Doppelfunktion entfernt",
   notification_status_korrigiert: "Status der Benachrichtigung korrigiert",
   vorschuss_abzug_storniert: "Vorschuss-Abzug storniert",
   // 04.09.2026 (13 h), session — quatre codes de la ronde ABC sans libelle (superviseur) : la paie d un homme

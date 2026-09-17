@@ -645,6 +645,11 @@ export const normSd=(sd)=>{sd=mitStandardStammdaten(sd||{});const pr=normPausen(
   // Seul `setEigeneFunktionen` est strict — une ligne incomplète n'agit pas.
   funktionen:eigene.map(f=>({code:String(f&&f.code||""),kuerzel:String(f&&f.kuerzel||""),name:String(f&&f.name||"")}))
     .filter(f=>f.code||f.kuerzel),
+  // 17.09.2026 (Doppelfunktionen) : les paires du menu du plan. Une ligne
+  // incomplète reste, comme pour `funktionen` ; seule `doppelfunktionenVon`
+  // (funktionen.js) est stricte. Absente = standard de la Dispo ; vide = aucune.
+  ...(Array.isArray(sd&&sd.doppelfunktionen)?{doppelfunktionen:sd.doppelfunktionen
+    .map(p=>({erste:String((p&&p.erste)||""),zweite:String((p&&p.zweite)||"")})).filter(p=>p.erste||p.zweite)}:{}),
   kunden:(sd&&sd.kunden)||[],mitarbeiter:((sd&&sd.mitarbeiter)||[]).map(normMaFunktionen),
   psa:normFnSchluessel(sd&&sd.psa),
   loehne:Object.fromEntries(Object.entries((sd&&sd.loehne)||{}).map(([id,l])=>[id,normFnSchluessel(l)])),

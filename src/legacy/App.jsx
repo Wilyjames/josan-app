@@ -134,7 +134,7 @@ import { adminAntwortFehler } from "../lib/kontenFehler.js";
 // S26 (04.09.2026) : « Lädt … » n'est plus le repli d'une fiche introuvable.
 import { maStartZiel } from "../lib/profil-laden.js";
 import { PSA_BASE, PSA, SAFE_BASE, SAFE, psaFor, safeFor, psaFuer, safeFuer } from "../lib/psa.js";
-import { FUNKTIONEN, FUNKTIONS_KATALOG, EINGEBAUTE_CODES, funktionAnzeige, eigeneFunktionPruefen, setEigeneFunktionen, STATUS, statusLabel, einsaetzeImZeitraum, MAT_STATUS, packWeek, unpackWeek, emptyBlock, weekEinsaetze, blockDays, problemSchichten, computeWeek, allEinsaetze, weekIndexForDate, sakraOf, buildAbsences, isAbsent, teamHatSakra, nextShifts, buildICS, weekAuslastung, auslastungStufe, ruheVerstoesse, geplanteSchicht, AUSLASTUNG_SEUIL_H, noteStufe, aktiveBaustellenNamen, istLetzteSchicht, tagHatDaten, tagAmBoard, setDurchfuehrung, setBestaetigungsTor } from "../lib/woche.js";
+import { FUNKTIONEN, FUNKTIONS_KATALOG, EINGEBAUTE_CODES, funktionAnzeige, funktionKurz, funktionsLabel, funktionsCode, funktionsKuerzel, DOPPELFUNKTIONEN_STANDARD, doppelfunktionOptionen, eigeneFunktionPruefen, setEigeneFunktionen, STATUS, statusLabel, einsaetzeImZeitraum, MAT_STATUS, packWeek, unpackWeek, emptyBlock, weekEinsaetze, blockDays, problemSchichten, computeWeek, allEinsaetze, weekIndexForDate, sakraOf, buildAbsences, isAbsent, teamHatSakra, nextShifts, buildICS, weekAuslastung, auslastungStufe, ruheVerstoesse, geplanteSchicht, AUSLASTUNG_SEUIL_H, noteStufe, aktiveBaustellenNamen, istLetzteSchicht, tagHatDaten, tagAmBoard, setDurchfuehrung, setBestaetigungsTor } from "../lib/woche.js";
 // n°64 : le Treffpunkt est un champ libre — parfois une adresse, parfois un
 // lien de carte très long. Une seule règle décide ce qui s'affiche et où mène
 // le bouton Route, pour les six écrans qui le montrent.
@@ -3809,7 +3809,7 @@ function WochenboardGrid({week,conf,bestVon,search,filters,maxH,qualis,arbzg,onO
     // P2 : farbe = tri-état par (Schicht, Person) — règle verte (bestVon),
     // repli sur l'ancien state:conf (semaine entière) sans le module.
     const team=b.pers.map((p,pi)=>({pd:p.perDay[d],pi})).filter(({pd})=>clean(pd.gemeldet)||clean(pd.abgerechnet)||clean(pd.funktion))
-      .map(({pd,pi})=>({fn:funktionAnzeige(clean(pd.funktion),clean(pd.zweitfunktion)),nm:clean(pd.gemeldet||pd.abgerechnet),auto:isX(pd.auto),
+      .map(({pd,pi})=>({fn:funktionKurz(clean(pd.funktion),clean(pd.zweitfunktion)),nm:clean(pd.gemeldet||pd.abgerechnet),auto:isX(pd.auto),
         maId:clean(pd.maId)||clean(pd.abMaId),   // n155 : l identifiant voyage avec le nom
         farbe:bestVon?bestVon(bi,d,pi):null}));
     const names=team.map(t=>t.nm).filter(Boolean);const dd=dayDate(week.monday,d);
@@ -6550,16 +6550,17 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
               // « ça doit aussi se montrer sur la grosse carte pendant qu'il planifie ») — live via statusMap.
               const bstFarbe=best.farbeVonId(`${week.tag}_${bi}_${d}_${pi}`); // "gruen"|"orange"|"rot"|null
               return(<tr key={pi}>
-                <td><select className="k2-in cell" value={pd.funktion} onChange={e=>setP(bi,pi,d,"funktion",e.target.value)}>
-                  <option value="">{tt("— Funktion —")}</option>{[...new Set([pd.funktion,...FUNKTIONEN])].filter(Boolean).map(f=><option key={f}>{f}</option>)}</select>{isSakraEinsatz(pd)&&<span className="sakra-chip">⭐</span>}
-                  {/* 17.09.2026 — ZWEITFUNKTION (décision de Wilfrid) : une personne,
-                      deux fonctions le même jour (« SAS/BAE » dans la Dispo). Le
-                      champ n'apparaît qu'une fois la première fonction posée ; replié
-                      tant qu'il est vide, pour que le Kasten garde sa hauteur. Le Lohn
-                      ne lit que la première ; la porte juge les deux. */}
-                  {clean(pd.funktion)&&(()=>{const zfSelect=<select className="k2-in cell zf" aria-label={tt("＋ Zweitfunktion")} title={tt("Zweitfunktion: dieselbe Person hält am selben Tag eine zweite Funktion. Für den Lohn zählt nur die erste; die Dokumente werden für beide geprüft.")} value={pd.zweitfunktion||""} onChange={e=>setP(bi,pi,d,"zweitfunktion",e.target.value)}>
-                      <option value="">{tt("— keine Zweitfunktion —")}</option>{[...new Set([pd.zweitfunktion,...FUNKTIONEN])].filter(f=>f&&f!==pd.funktion).map(f=><option key={f}>{f}</option>)}</select>;
-                    return clean(pd.zweitfunktion)?zfSelect:<details className="zf-details"><summary>{tt("＋ Zweitfunktion")}</summary>{zfSelect}</details>;})()}</td>
+                <td><select className="k2-in cell" value={funktionAnzeige(pd.funktion,pd.zweitfunktion)} onChange={e=>setP(bi,pi,d,"funktion",e.target.value)}>
+                  <option value="">{tt("— Funktion —")}</option>{[...new Set([pd.funktion,...FUNKTIONEN])].filter(Boolean).map(f=><option key={f}>{f}</option>)}
+                  {/* 17.09.2026 — DOPPELFUNKTIONEN (Wilfrid : « choisir la seconde en bas
+                      ne me plaît pas, ça sort SA/BE ») : les paires réglées dans les
+                      Stammdaten entrent dans CE menu comme une entrée. La valeur porte
+                      les deux fonctions (« 150 SA / 250 BE », ce que la cellule découpe),
+                      le libellé est court (« SA/BE »). Un choix simple efface la seconde.
+                      La première compte pour le Lohn, la porte juge les deux. */}
+                  {(()=>{const paare=doppelfunktionOptionen(data.stammdaten);const aktuell=clean(pd.zweitfunktion)?funktionAnzeige(pd.funktion,pd.zweitfunktion):"";
+                    const liste=aktuell&&!paare.some(p=>p.wert===aktuell)?[{wert:aktuell,kurz:funktionKurz(pd.funktion,pd.zweitfunktion)},...paare]:paare;
+                    return liste.length?<optgroup label={tt("Doppelfunktionen")}>{liste.map(p=><option key={p.wert} value={p.wert}>{p.kurz}</option>)}</optgroup>:null;})()}</select>{isSakraEinsatz(pd)&&<span className="sakra-chip">⭐</span>}</td>
                 <td><StabilesFeld list="k2-manames" className={"k2-in cell"+(bstFarbe?" bst-nm-"+bstFarbe:"")} title={bstFarbe==="gruen"?tt("bestätigt"):bstFarbe==="orange"?tt("unsicher / neu zu bestätigen"):bstFarbe==="rot"?tt("nicht bestätigt"):""} value={pd.gemeldet||""} placeholder={tt("Name …")} onChange={e=>setP(bi,pi,d,"gemeldet",e.target.value)} onBlur={e=>nameEntgangen(bi,pi,d,e.target.value)}/>{auslChip(nmC)}{ruheChip(nmC,week.tag,d)}{noteChip(nmC,pd)}{a&&<span className="wchip red">{a}!</span>}{dbl&&<span className="wchip amber" title={tt("Am selben Tag mehrfach eingeplant")+": "+dblWo}>{tt("Doppel:")} {dayCount[pd.gemeldet+"|"+d]}{tt("×")}</span>}{exp.length>0&&<span className="wchip red" title={exp.join(", ")}>⚠ {tt("Zert. abgelaufen")}</span>}{az.map((w,wj)=><span key={wj} className="wchip amber" title="Arbeitszeitgesetz">⚠ {w}</span>)}</td>
                 <td><input list="k2-manames" className="k2-in cell" value={pd.abgerechnet||""} placeholder={tt("wie gemeldet")} onChange={e=>setP(bi,pi,d,"abgerechnet",e.target.value)}/></td>
                 {/* Wortlaut 45bis : LA COLONNE UNTERKUNFT — remontée automatique
@@ -13162,6 +13163,38 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
         <button className="btn-ghost" onClick={()=>{const nr=[...((sd.funktionen)||[]),{code:"",kuerzel:"",name:""}];
           setStammdaten({...sd,funktionen:nr});}}>＋ {tt("Funktion hinzufügen")}</button></div>
       <div className="hint" style={{marginTop:6}}>{tt("Ein Code ist dreistellig und darf keinem der dreizehn Nachweis-Codes gleichen. Eine Zeile wirkt erst, wenn Code und Kürzel stehen — danach wird das Kürzel auch in importierten Plänen wiedererkannt.")}</div></Sec>}
+    {/* 17.09.2026 — DOPPELFUNKTIONEN. Wilfrid, après la Zweitfunktion : « choisir la
+        seconde fonction en bas ne me plaît pas, ça sort SA/BE ». Les paires se
+        règlent ici et entrent dans le menu Funktion du Wochenplan comme UNE
+        entrée (« SA/BE »). Sans réglage : les paires de la Dispo (standard) ;
+        une liste vidée = aucune paire. La première compte pour le Lohn, la porte
+        juge les deux. Codes en mémoire, sigles à l'écran. */}
+    {darfRegelnAendern&&<Sec n="🧩" t="DOPPELFUNKTIONEN — PAARE FÜR DAS PLANMENÜ"
+      sub="Eine Person kann am selben Tag zwei Funktionen halten. Die Paare hier erscheinen im Funktionsmenü des Wochenplans als ein Eintrag, zum Beispiel SA/BE. Die erste Funktion zählt für den Lohn; die Dokumente werden für beide geprüft.">
+      {(()=>{const zeilen=Array.isArray(sd.doppelfunktionen)?sd.doppelfunktionen:DOPPELFUNKTIONEN_STANDARD.map(([a,b])=>({erste:a,zweite:b}));
+        const schreibListe=(nr)=>setStammdaten({...sd,doppelfunktionen:nr});
+        const bekannt=(c)=>!!c&&funktionsLabel(c)!==String(c);
+        const paarText=(p)=>(p&&bekannt(p.erste)&&bekannt(p.zweite)&&p.erste!==p.zweite)?`${funktionsKuerzel(p.erste)}/${funktionsKuerzel(p.zweite)}`:"";
+        return(<>
+      <div className="table-scroll"><table className="tbl">
+        <thead><tr><th>{tt("Erste Funktion (zählt für den Lohn)")}</th><th>{tt("Zweite Funktion")}</th><th>{tt("Im Menü")}</th><th/></tr></thead>
+        <tbody>{zeilen.map((p,i)=>{
+          const schreib=(np)=>{schreibListe(zeilen.map((x,j)=>j===i?np:x));
+            // La trace part UNE fois : quand la paire devient effective.
+            const vorher=paarText(p),nachher=paarText(np);
+            if(!vorher&&nachher)logEreignis({domaene:"stammdaten",aktion:"doppelfunktion_angelegt",
+              ref:`${np.erste}/${np.zweite}`,vorher:"—",nachher}).catch(()=>{});};
+          const wahl=(feld)=>(<select className="inp cell" value={bekannt(p[feld])?funktionsLabel(p[feld]):""}
+            onChange={e=>schreib({...p,[feld]:funktionsCode(e.target.value)||""})}>
+            <option value="">{tt("— Funktion —")}</option>{FUNKTIONEN.map(f=><option key={f}>{f}</option>)}</select>);
+          return(<tr key={"paar"+i}><td>{wahl("erste")}</td><td>{wahl("zweite")}</td>
+            <td><span className="fns">{paarText(p)?<b>{paarText(p)}</b>:tt("unvollständig — erscheint noch nicht im Menü")}</span></td>
+            <td><button className="edp-del" title={tt("Paar entfernen")} onClick={()=>{schreibListe(zeilen.filter((_,j)=>j!==i));
+              if(paarText(p))logEreignis({domaene:"stammdaten",aktion:"doppelfunktion_entfernt",ref:`${p.erste}/${p.zweite}`,
+                vorher:paarText(p),nachher:"—"}).catch(()=>{});}}>{tt("×")}</button></td></tr>);})}
+        </tbody></table></div>
+      <div className="rowbtns" style={{marginTop:8}}>
+        <button className="btn-ghost" onClick={()=>schreibListe([...zeilen,{erste:"",zweite:""}])}>＋ {tt("Paar hinzufügen")}</button></div></>);})()}</Sec>}
     {/* Décision 24.07 (Wortlaut) : « on doit pouvoir einstellen la regle par
         rapport au document .. dans les reglages ». Le régime strict bloque
         d'un coup tout dossier incomplet — c'est pourquoi il se choisit

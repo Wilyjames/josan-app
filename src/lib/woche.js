@@ -158,7 +158,8 @@ export function bestaetigungsStand(e){
 // comme tout ce que `legacy/App.jsx` lit du domaine « semaine ».
 export { FUNKTIONEN, FUNKTIONS_KATALOG, EINGEBAUTE_CODES,
   eigeneFunktionPruefen, eigeneFunktionen, setEigeneFunktionen,
-  funktionAnzeige, funktionenTeilen } from "./funktionen.js";
+  funktionAnzeige, funktionenTeilen, funktionKurz, funktionsLabel, funktionsCode, funktionsKuerzel,
+  DOPPELFUNKTIONEN_STANDARD, doppelfunktionenVon, doppelfunktionOptionen, normDoppelfunktionen } from "./funktionen.js";
 import { normFunktion } from "./funktionen.js";
 export const STATUS=["","Erfolgreich","Ausfallschicht bezahlt","Ausfallschicht unbezahlt","Storniert","Problem"];
 // ------------------------------------------------------------

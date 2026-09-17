@@ -27,7 +27,8 @@ import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
 import * as XLSX from "xlsx";
-import { funktionAnzeige, funktionenTeilen } from "../lib/funktionen.js";
+import { funktionAnzeige, funktionenTeilen, funktionKurz, DOPPELFUNKTIONEN_STANDARD,
+  doppelfunktionenVon, doppelfunktionOptionen, normDoppelfunktionen } from "../lib/funktionen.js";
 import { funktionAnzeige as funktionAnzeigeViaWoche, packWeek, unpackWeek, emptyBlock,
   weekEinsaetze, sakraOf } from "../lib/woche.js";
 import { isSakraEinsatz, normSd, statusWirkung } from "../lib/lohn.js";
@@ -197,13 +198,21 @@ describe("⑥ la décision de cellule", () => {
     expect(e.patch).toEqual({ funktion: "", zweitfunktion: "" });
     expect(tuer).not.toHaveBeenCalled();
   });
-  it("changer la première d'une cellule occupée passe la porte avec la seconde qui reste", () => {
-    const zelle = { ...besetzt(), zweitfunktion: "250 BE" };
+  it("le menu est UNIQUE : une valeur « 375 HIB / 250 BE » pose la paire et passe la porte avec elle", () => {
     const tuer = vi.fn(() => ({ erlaubt: false, gruende: [{ code: SPERRE.DOKUMENT, text: "Prüfungsschein 375 HIB" }] }));
-    const e = zellenEntscheidung({ zelle, feld: "funktion", wert: "375 HIB", stammdaten: SD, tuer });
+    const e = zellenEntscheidung({ zelle: besetzt(), feld: "funktion", wert: "375 HIB / 250 BE", stammdaten: SD, tuer });
     expect(tuer.mock.calls[0].slice(1)).toEqual(["375 HIB", NAME, "250 BE"]);
     expect(e.erlaubt).toBe(false);
     expect(e.grund).toBe("tuer");
+    const ok = zellenEntscheidung({ zelle: besetzt(), feld: "funktion", wert: "375 HIB / 250 BE", stammdaten: SD, tuer: () => ({ erlaubt: true }) });
+    expect(ok.patch).toEqual({ funktion: "375 HIB", zweitfunktion: "250 BE" });
+  });
+  it("un choix SIMPLE dans le menu efface la seconde — c'est ce que l'œil a choisi", () => {
+    const zelle = { ...besetzt(), zweitfunktion: "250 BE" };
+    const tuer = vi.fn(() => ({ erlaubt: true }));
+    const e = zellenEntscheidung({ zelle, feld: "funktion", wert: "375 HIB", stammdaten: SD, tuer });
+    expect(tuer.mock.calls[0].slice(1)).toEqual(["375 HIB", NAME, ""]);
+    expect(e.patch).toEqual({ funktion: "375 HIB", zweitfunktion: "" });
   });
   it("une cellule SANS personne ne consulte pas la porte — le poste ouvert reste libre", () => {
     const tuer = vi.fn(() => ({ erlaubt: false }));
@@ -311,24 +320,70 @@ describe("⑩ Sakra et PSA regardent les deux fonctions", () => {
   });
 });
 
-describe("⑪ l'écran", () => {
+describe("⑪ l'écran — un seul menu, les paires en bas, court dans la carte", () => {
   const APP = lire("src/legacy/App.jsx");
   const STYLES = lire("src/styles.js");
-  it("le Kasten porte le second menu, replié tant qu'il est vide, et l'écrit par setP", () => {
-    expect(APP).toContain('setP(bi,pi,d,"zweitfunktion",e.target.value)');
-    expect(APP).toContain('<details className="zf-details"><summary>{tt("＋ Zweitfunktion")}</summary>');
-    expect(APP).toContain('tt("— keine Zweitfunktion —")');
+  const AKTIONEN = lire("src/modules/verlauf/aktionen.js");
+  it("le menu du Kasten porte la paire comme valeur et les paires réglées en optgroup ; plus de sous-menu", () => {
+    expect(APP).toContain('<select className="k2-in cell" value={funktionAnzeige(pd.funktion,pd.zweitfunktion)} onChange={e=>setP(bi,pi,d,"funktion",e.target.value)}>');
+    expect(APP).toContain('<optgroup label={tt("Doppelfunktionen")}>');
+    expect(APP).toContain('doppelfunktionOptionen(data.stammdaten)');
+    expect(APP).not.toContain('zf-details');
+    expect(APP).not.toContain('setP(bi,pi,d,"zweitfunktion"');
+    expect(STYLES).not.toContain('.k2-in.cell.zf');
     expect(APP).toContain('funktion:zelle.funktion,zweitfunktion:zelle.zweitfunktion,nurLesen');
   });
-  it("les trois textes existent dans les cinq langues", () => {
-    const keys = ["— keine Zweitfunktion —", "＋ Zweitfunktion",
-      "Zweitfunktion: dieselbe Person hält am selben Tag eine zweite Funktion. Für den Lohn zählt nur die erste; die Dokumente werden für beide geprüft."];
+  it("la carte de la mosaïque écrit court (« SA/BE »), le Nachweis garde la forme longue", () => {
+    expect(APP).toContain('fn:funktionKurz(clean(pd.funktion),clean(pd.zweitfunktion))');
+    expect(lire("src/modules/lohn/nachweis.js")).toContain('const als = funktionAnzeige(');
+  });
+  it("les Stammdaten règlent les paires, avec leur trace au Verlauf", () => {
+    expect(APP).toContain('t="DOPPELFUNKTIONEN — PAARE FÜR DAS PLANMENÜ"');
+    expect(APP).toContain('setStammdaten({...sd,doppelfunktionen:nr})');
+    expect(APP).toContain('aktion:"doppelfunktion_angelegt"');
+    expect(APP).toContain('aktion:"doppelfunktion_entfernt"');
+    expect(AKTIONEN).toContain('doppelfunktion_angelegt: "Doppelfunktion angelegt"');
+    expect(AKTIONEN).toContain('doppelfunktion_entfernt: "Doppelfunktion entfernt"');
+  });
+  it("les textes existent dans les cinq langues", () => {
+    const keys = ["Doppelfunktionen", "DOPPELFUNKTIONEN — PAARE FÜR DAS PLANMENÜ",
+      "Erste Funktion (zählt für den Lohn)", "Zweite Funktion", "Im Menü", "Paar hinzufügen", "Paar entfernen",
+      "unvollständig — erscheint noch nicht im Menü", "Doppelfunktion angelegt", "Doppelfunktion entfernt",
+      "Eine Person kann am selben Tag zwei Funktionen halten. Die Paare hier erscheinen im Funktionsmenü des Wochenplans als ein Eintrag, zum Beispiel SA/BE. Die erste Funktion zählt für den Lohn; die Dokumente werden für beide geprüft."];
     for (const lang of ["fr", "en", "tr", "pl", "ro"])
       for (const k of keys) expect(auto[lang][k], `${lang} · ${k}`).toBeTruthy();
   });
-  it("le second menu a son style, et sa cible repliée tient les 44 px du pouce", () => {
-    expect(STYLES).toContain(".k2-in.cell.zf{");
-    // `${C.muted}` porte une accolade : on lit la règle telle qu'elle est écrite.
-    expect(STYLES).toContain('.zf-details summary{cursor:pointer;font-size:var(--fs-sm);color:${C.muted};list-style:none;padding:0 4px;min-height:44px');
+});
+
+describe("⑫ les paires (Doppelfunktionen)", () => {
+  it("sans réglage : les six paires de la Dispo ; une liste vide réglée : aucune", () => {
+    expect(DOPPELFUNKTIONEN_STANDARD).toHaveLength(6);
+    expect(doppelfunktionenVon(null)).toEqual([["150", "250"], ["300", "250"], ["100", "250"], ["375", "100"], ["150", "400"], ["200", "250"]]);
+    expect(doppelfunktionenVon({ doppelfunktionen: [] })).toEqual([]);
+  });
+  it("la liste stricte : codes connus, jamais la même deux fois, sans doublon, écritures acceptées", () => {
+    expect(normDoppelfunktionen([{ erste: "150", zweite: "250" }, ["150 SA", "BE"], { erste: "150", zweite: "150" },
+      { erste: "999", zweite: "250" }, { erste: "", zweite: "250" }, ["SI", "SA"]]))
+      .toEqual([["150", "250"], ["100", "150"]]);
+  });
+  it("les entrées du menu : valeur longue (ce que la cellule découpe), libellé court", () => {
+    const o = doppelfunktionOptionen({ doppelfunktionen: [{ erste: "150", zweite: "250" }] });
+    expect(o).toEqual([{ erste: "150", zweite: "250", wert: "150 SA / 250 BE", kurz: "SA/BE" }]);
+    expect(funktionenTeilen(o[0].wert)).toEqual({ funktion: "150 SA", zweitfunktion: "250 BE" });
+  });
+  it("l'écriture courte : « SA/BE » pour une paire, l'écriture officielle pour une seule", () => {
+    expect(funktionKurz("150 SA", "250 BE")).toBe("SA/BE");
+    expect(funktionKurz("300 SAS", "BE")).toBe("SAS/BE");
+    expect(funktionKurz("150 SA", "")).toBe("150 SA");
+    expect(funktionKurz("150 SA", "150 SA")).toBe("150 SA");
+    expect(funktionKurz("", "")).toBe("");
+  });
+  it("normSd garde une paire incomplète pendant la saisie, et n'invente rien quand rien n'est réglé", () => {
+    const a = normSd({ mitarbeiter: [], doppelfunktionen: [{ erste: "150", zweite: "" }, { erste: "", zweite: "" }, { erste: "300", zweite: "250" }] });
+    expect(a.doppelfunktionen).toEqual([{ erste: "150", zweite: "" }, { erste: "300", zweite: "250" }]);
+    expect(doppelfunktionenVon(a)).toEqual([["300", "250"]]);
+    const b = normSd({ mitarbeiter: [] });
+    expect(b).not.toHaveProperty("doppelfunktionen");
+    expect(doppelfunktionenVon(b)).toHaveLength(6);
   });
 });
