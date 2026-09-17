@@ -74,19 +74,40 @@
 //  verdict est BLOCKED et il NOMME ce qui manque. Un BLOCKED honnete vaut mieux
 //  qu'un vert paye par une donnee detruite.
 //
-//  CE QUE CE LOT REMET EN PLACE APRES LUI. Trois fonctions defont puis
-//  refont une decision de paie (« Nicht durchgeführt », « zurücknehmen », le
-//  geste de masse). Chacune note l'etat d'AVANT, joue son fait, le relit, PUIS
-//  remet la ligne a « Durchgeführt » par la porte de l'application (jamais par
-//  la base) et relit la remise en place — `wiederDurchgefuehrt` joue aussi le
-//  formulaire de correction du mois clos, ou le bouton n'ecrit rien sans motif.
-//  `lu.wiederhergestellt` (ou `schritte.wiederhergestellt`) porte ce second
-//  constat. Quand la remise en place echoue, le verdict le DIT dans son
-//  `grund` : la ligne reste ouverte et attend le pupitre. Ce n'est pas une
-//  note de bas de page.
+//  CE QUE CE LOT REMET EN PLACE APRES LUI. Deux fonctions defont puis
+//  refont une decision de paie (« Nicht durchgeführt », « zurücknehmen ») —
+//  parce que leur fiche EST ce va-et-vient. Chacune note l'etat d'AVANT, joue
+//  son fait, le relit, PUIS remet la ligne a « Durchgeführt » par la porte de
+//  l'application (jamais par la base) et relit la remise en place —
+//  `wiederDurchgefuehrt` joue aussi le formulaire de correction du mois clos,
+//  ou le bouton n'ecrit rien sans motif. `lu.wiederhergestellt` porte ce
+//  second constat. Quand la remise en place echoue, le verdict le DIT dans
+//  son `grund` : la ligne reste ouverte et attend le pupitre. Ce n'est pas
+//  une note de bas de page. Le geste de MASSE, lui, ne defait plus rien : sa
+//  fiche ne le demande pas (voir son en-tete).
+//
+//  DEUX PIEGES DE MESURE, TROUVES AU 2e TOUR (17.09).
+//   · Le defilement est LISSE : `html{scroll-behavior:smooth}` (styles.js
+//     l.1006). Un `scrollIntoView` sans `behavior:"instant"` lance une
+//     animation, et le rectangle lu juste apres est celui d'AVANT le
+//     defilement : « ↩ Feststellung zurücknehmen » se mesurait en y=1192 pour
+//     une fenetre de ~900 px, `elementFromPoint` rendait null, la recette
+//     disait « recouvert par rien ». Tout `scrollIntoView` de ce lot est donc
+//     instantane, et chaque clic mesure verifie que le point tombe DANS la
+//     fenetre avant d'interroger ce qui le recouvre — un clic hors ecran
+//     n'est pas un clic (7e forme du faux vert).
+//   · Les ecritures se SUIVENT. `sSeriell` serialise par cle (storage.js
+//     l.1233-1240) et un constat de Durchführung tient sa file jusqu'a ses
+//     suites : Verlauf (repository.js l.313, sur `state:eventlog` que tous les
+//     profils du balayage se disputent), cloche (l.352), note, Fahrgemeinschaft.
+//     Le toast qui clot la commande (Board l.209-210) arrivait DEUX gestes
+//     plus tard dans le journal du 2e tour ; la remise en place, en file
+//     derriere, atterrissait APRES le verdict. `konstatAbwarten` attend donc
+//     la pastille (le fait) ET le retour de la commande (la file libre) avant
+//     que le geste suivant n'ecrive.
 // ============================================================
 import {
-  warten, texte, verlauf, schreibungenAbwarten, norm,
+  warten, texte, verlauf, norm,
 } from "../_vt2609-kampagne.mjs";
 import { naviZu } from "../_a9-navi.mjs";
 import {
@@ -123,7 +144,7 @@ const klickSicher = (page, opts) => page.evaluate((o) => {
   const txt = t(b);
   if (b.disabled || b.getAttribute("aria-disabled") === "true")
     return { ok: false, grund: `« ${txt} » est désactivé${b.title ? ` (« ${b.title} »)` : ""}`, text: txt, titel: b.title || "" };
-  b.scrollIntoView({ block: "center" });
+  b.scrollIntoView({ block: "center", behavior: "instant" });
   const r = b.getBoundingClientRect();
   if (!(r.width > 0 && r.height > 0)) return { ok: false, grund: `« ${txt} » n'a aucune surface à l'écran`, text: txt };
   const cx = Math.round(r.left + r.width / 2);
@@ -316,30 +337,15 @@ const massenKnopf = (page) => page.evaluate(() => {
   return { da: false };
 });
 
-/** Clic sur le bouton de masse (meme racine que `massenKnopf`). */
-const massenKlick = (page) => page.evaluate(() => {
-  const t = (e) => (e ? (e.innerText || "").replace(/\s+/g, " ").trim() : "");
-  const zonen = [...document.querySelectorAll(".kf-lt-akt")].filter((z) => !z.closest(".kf-item"));
-  for (const z of zonen) {
-    const b = z.querySelector("button.bst-ok");
-    if (!b) continue;
-    if (b.disabled) return { ok: false, grund: `« ${t(b)} » est désactivé` };
-    b.scrollIntoView({ block: "center" });
-    const r = b.getBoundingClientRect();
-    const cx = Math.round(r.left + r.width / 2);
-    const cy = Math.round(r.top + r.height / 2);
-    const dessus = document.elementFromPoint(cx, cy);
-    if (!(dessus === b || b.contains(dessus) || (dessus && dessus.contains(b))))
-      return { ok: false, grund: `« ${t(b)} » est recouvert en ${cx},${cy}` };
-    b.click();
-    return { ok: true, text: t(b) };
-  }
-  return { ok: false, grund: "aucun bouton de masse hors des lignes" };
-});
-
 /** Clic sur un bouton d'une LIGNE de la Durchführung, vise par sa classe.
  *  `art` : "ok" (✓ Durchgeführt), "nein" (✗ Nicht durchgeführt), "zurueck"
- *  (↩ Feststellung zurücknehmen). */
+ *  (↩ Feststellung zurücknehmen).
+ *
+ *  Le defilement est INSTANTANE et le point se verifie DANS la fenetre avant
+ *  `elementFromPoint` : avec le defilement lisse de la maison (styles.js
+ *  l.1006), le rectangle lu apres un `scrollIntoView` anime etait celui
+ *  d'avant le mouvement — y=1192 pour ~900 px de fenetre — et le 2e tour
+ *  disait « recouvert par rien » pour un bouton simplement hors ecran. */
 const zeilenKlick = (page, i, art) => page.evaluate(({ i, art }) => {
   const t = (e) => (e ? (e.innerText || "").replace(/\s+/g, " ").trim() : "");
   const zeilen = [...document.querySelectorAll(".kf-item")]
@@ -353,40 +359,96 @@ const zeilenKlick = (page, i, art) => page.evaluate(({ i, art }) => {
   const mot = art === "ok" ? "✓ Durchgeführt" : art === "nein" ? "✗ Nicht durchgeführt" : "↩ Feststellung zurücknehmen";
   if (!b) return { ok: false, grund: `la ligne « ${t(z.querySelector(".kf-item-t"))} » n'offre pas « ${mot} » (sélecteur ${sel}) : droit refusé, ou l'état de la ligne le retire` };
   if (b.disabled) return { ok: false, grund: `« ${t(b)} » est désactivé sur cette ligne` };
-  b.scrollIntoView({ block: "center" });
+  b.scrollIntoView({ block: "center", behavior: "instant" });
   const r = b.getBoundingClientRect();
+  if (!(r.width > 0 && r.height > 0)) return { ok: false, grund: `« ${t(b)} » n'a aucune surface à l'écran` };
   const cx = Math.round(r.left + r.width / 2);
   const cy = Math.round(r.top + r.height / 2);
+  if (cx < 0 || cy < 0 || cx > window.innerWidth || cy > window.innerHeight)
+    return { ok: false, grund: `« ${t(b)} » tombe hors de la fenêtre même après défilement (${cx},${cy} pour ${window.innerWidth}×${window.innerHeight})` };
   const dessus = document.elementFromPoint(cx, cy);
   if (!(dessus === b || b.contains(dessus) || (dessus && dessus.contains(b))))
     return { ok: false, grund: `« ${t(b)} » est recouvert en ${cx},${cy} par « ${dessus ? (dessus.className || dessus.tagName) : "rien"} »` };
   b.click();
-  return { ok: true, text: t(b) };
+  return { ok: true, text: t(b), rect: { x: cx, y: cy, fenster: `${window.innerWidth}×${window.innerHeight}` } };
 }, { i, art });
 
-/** Relit les lignes jusqu'a ce que celle de `schluessel` porte `stand`, ou le
- *  cap. Doctrine B : une ecriture peut mettre plusieurs secondes a se relire ;
- *  une lecture unique deux secondes apres le clic rend FAIL pour un fait qui
- *  existe. Rend { ok, zeile, gewartet_s, zeilen }. */
-async function standAbwarten(page, schluessel, stand, sekunden = 45) {
+/** Attend qu'une ligne porte `stand` ET que la commande qui l'ecrit rende la
+ *  main. Deux horloges, deux faits :
+ *   · la PASTILLE bascule des `anwenden(neuState)` (repository.js l.279-280),
+ *     juste apres le `sSet` du magasin — c'est le FAIT, et lui seul tranche ;
+ *   · le TOAST (« ✓ <statut> », ou une erreur `typ:"err"`) n'arrive qu'au
+ *     retour de `durchfuehrungAbschliessen` (Board l.209-210), APRES les
+ *     suites du constat : Verlauf (repository.js l.313, file `state:eventlog`
+ *     que tous les profils du balayage se disputent), cloche (l.352), note,
+ *     Fahrgemeinschaft. Au 2e tour, ce toast arrivait DEUX gestes plus tard.
+ *  POURQUOI ATTENDRE LE TOAST. `sSeriell` serialise PAR CLE (storage.js
+ *  l.1233-1240) : tant que ce constat n'a pas rendu la main, le SUIVANT sur
+ *  `state:durchfuehrung` — la remise en place de la recette — ne demarre pas.
+ *  Le 2e tour jugeait a 45 s une ecriture encore en file, rendait « n'a PAS
+ *  pu etre remise en place », et l'ecriture atterrissait apres le verdict :
+ *  la ligne restait ouverte dans le monde, contre la promesse de l'en-tete.
+ *  Un toast « ✓ » d'une commande ANTERIEURE peut arriver pendant l'attente ;
+ *  on ne sait pas le distinguer (le libelle est traduit), on le note. La
+ *  boite aux toasts se vide donc AVANT chaque clic, jamais apres.
+ *  Rend { ok, zeile, pastille_s, toast, toastTyp, toast_s, gewartet_s, toasts,
+ *  zeilen } ; `ok` = la pastille porte `stand`. */
+async function konstatAbwarten(page, schluessel, stand, { sekunden = 240, nachToastSek = 12 } = {}) {
   const depart = Date.now();
-  const fin = depart + sekunden * 1000;
+  const sek = () => Math.round((Date.now() - depart) / 100) / 10;
+  const toasts = [];
   let zeilen = [];
   let zeile = null;
+  let pastille_s = null;
+  let toast = null;
+  let toastTyp = null;
+  let toast_s = null;
   for (;;) {
     zeilen = await durchZeilen(page);
     zeile = zeilen.find((z) => norm(z.name) === norm(schluessel.name) && norm(z.kopf) === norm(schluessel.kopf)) || null;
-    if (zeile && zeile.stand === stand) break;
-    if (Date.now() >= fin) break;
+    if (pastille_s == null && zeile && zeile.stand === stand) pastille_s = sek();
+    for (const x of await toastsHolen(page).catch(() => [])) {
+      const txt = norm(x.text);
+      if (!txt) continue;
+      toasts.push(txt);
+      if (!toast && (/^✓/.test(txt) || x.typ === "err")) { toast = txt; toastTyp = x.typ || ""; toast_s = sek(); }
+    }
+    const jetzt = sek();
+    if (pastille_s != null && toast) break;
+    // La commande a rendu la main : la pastille a eu son delai, on juge.
+    if (toast && jetzt - toast_s >= nachToastSek) break;
+    if (jetzt >= sekunden) break;
     await warten(1000);
   }
   return {
     ok: !!(zeile && zeile.stand === stand),
     zeile,
-    gewartet_s: Math.round((Date.now() - depart) / 100) / 10,
+    pastille_s,
+    toast,
+    toastTyp,
+    toast_s,
+    gewartet_s: sek(),
+    toasts,
     zeilen: zeilen.map((z) => ({ name: z.name, kopf: z.kopf, chip: z.chip, stand: z.stand })).slice(0, 24),
   };
 }
+
+/** Le motif d'un constat qui ne se relit pas, dit avec ce que l'ecran a
+ *  repondu : sans toast, la commande n'a pas rendu la main (file tenue) ; avec
+ *  un toast « ✓ » et une pastille inchangee, c'est le board qui ne se
+ *  rafraichit pas ; avec un toast d'erreur, c'est la porte qui a refuse. */
+const konstatGrund = (k, erwartet) => {
+  const chip = k.zeile ? `« ${k.zeile.chip} »` : "absente";
+  if (!k.toast)
+    return `la ligne se relit ${chip} et non « ${erwartet} » ${k.gewartet_s} s après la validation, et AUCUN toast n'est arrivé : `
+      + "la commande `durchfuehrungAbschliessen` n'a pas rendu la main — l'écriture attend dans la file `sSeriell(state:durchfuehrung)` "
+      + "(src/lib/storage.js:1233-1240), tenue par les suites du constat précédent (Verlauf sur `state:eventlog`, "
+      + "src/modules/durchfuehrung/repository.js:313 ; cloche l.352)";
+  if (k.toastTyp === "err")
+    return `la porte a refusé le constat : « ${k.toast} » (toast d'erreur ${k.toast_s} s après la validation) ; la ligne se relit ${chip}`;
+  return `la commande a rendu la main (« ${k.toast} » à ${k.toast_s} s) mais la ligne se relit encore ${chip} et non « ${erwartet} » `
+    + `${k.gewartet_s} s après la validation : \`anwenden(neuState)\` (src/modules/durchfuehrung/repository.js:280) n'a pas rafraîchi \`df.liste\``;
+};
 
 /** Choisit une ligne du board : la premiere qui porte `stand`, en preferant
  *  les Schichten les plus anciennes de la semaine (leur decision de paie est
@@ -446,7 +508,7 @@ async function wiederDurchgefuehrt(page, schluessel, motif) {
       const b = f ? f.querySelector("button.bst-ok") : null;
       if (!b) return { ok: false, grund: "le bouton « ✓ Korrektur speichern » a disparu" };
       if (b.disabled) return { ok: false, grund: `« ${t(b)} » est resté désactivé malgré le motif` };
-      b.scrollIntoView({ block: "center" });
+      b.scrollIntoView({ block: "center", behavior: "instant" });
       b.click();
       return { ok: true, text: t(b) };
     }, { i: z.i });
@@ -454,13 +516,19 @@ async function wiederDurchgefuehrt(page, schluessel, motif) {
   } else if (korr.da) {
     return { ok: false, wie: "unbekanntes-formular", grund: korr.grund };
   }
-  const fertig = await standAbwarten(page, schluessel, "durchgefuehrt");
+  // La pastille ET le retour de la commande : le geste suivant du lot ecrit
+  // sur la meme file, il ne doit pas se mettre derriere cette remise en place.
+  const fertig = await konstatAbwarten(page, schluessel, "durchgefuehrt");
   return {
     ok: fertig.ok,
     wie: korr.da ? "korrektur-im-abgeschlossenen-monat" : "direkt",
     stand: fertig.zeile ? fertig.zeile.stand : "zeile-weg",
+    pastille_s: fertig.pastille_s,
+    toast: fertig.toast,
+    toast_s: fertig.toast_s,
     gewartet_s: fertig.gewartet_s,
-    grund: fertig.ok ? "" : `la ligne se relit « ${fertig.zeile ? fertig.zeile.chip : "absente"} » et non « ✓ Durchgeführt »`,
+    toasts: fertig.toasts,
+    grund: fertig.ok ? "" : konstatGrund(fertig, "✓ Durchgeführt"),
   };
 }
 
@@ -517,7 +585,7 @@ const istSetzen = (page, ci, ri, idx, wert) => page.evaluate(({ ci, ri, idx, wer
   const r = c ? [...c.querySelectorAll(".pkx-row")][ri] : null;
   const el = r ? [...r.querySelectorAll(".pkx-ist input")][idx] : null;
   if (!el) return false;
-  el.scrollIntoView({ block: "center" });
+  el.scrollIntoView({ block: "center", behavior: "instant" });
   el.focus();
   Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set.call(el, String(wert));
   el.dispatchEvent(new Event("input", { bubbles: true }));
@@ -546,12 +614,27 @@ const klaerungPanels = (page, zeichen) => page.evaluate((zeichen) => {
     panels: [...sec.querySelectorAll(".ln-panel")].map((p, i) => ({
       i,
       kopf: t(p.querySelector(".fns")),
+      // La QUESTION entiere (« ❓ … », Board l.392 et l.422) : c'est elle, avec
+      // l'en-tete, qui identifie un panneau — jamais un prefixe.
+      frage: [...p.children].map(t).find((x) => /^❓/.test(x)) || "",
       text: t(p).slice(0, 400),
       knoepfe: [...p.querySelectorAll("button")].map((b) => ({ txt: t(b), kl: String(b.className) })),
       editor: !!p.querySelector("textarea"),
     })),
   };
 }, zeichen);
+
+/** L'identite d'un panneau de Klärung : son en-tete ET sa question entiere.
+ *
+ *  Le 2e tour comparait `text.slice(0, 120)` — et la coupure tombait AVANT le
+ *  nom du Mitarbeiter (« … 07.10.26 : | présence de M01 … ») : trois Klärungen
+ *  posees par la sonde lnb sur la meme Schicht partageaient ce prefixe, et
+ *  « 3 → 2 » se lisait « encore ouverte ». Deux Klärungen peuvent meme etre
+ *  identiques a la lettre (meme Schicht, meme question, meme minute) : ce
+ *  qu'on relit n'est donc pas « CE panneau a disparu », mais « la section a
+ *  perdu EXACTEMENT UN panneau de cette identite ». */
+const panelIdentitaet = (p) => `${norm(p.kopf)}|${norm(p.frage || p.text)}`;
+const gleicheZaehlen = (abschnitt, id) => (abschnitt && abschnitt.da ? abschnitt.panels.filter((x) => panelIdentitaet(x) === id).length : 0);
 
 /** Ouvre l'editeur d'un panneau de Klärung, y ecrit la reponse, et valide. */
 const klaerungAntworten = (page, zeichen, i, antwort, schritt) => page.evaluate(({ zeichen, i, antwort, schritt }) => {
@@ -564,13 +647,13 @@ const klaerungAntworten = (page, zeichen, i, antwort, schritt) => page.evaluate(
   if (schritt === "oeffnen") {
     const b = [...p.querySelectorAll("button.btn-mini")].find((x) => x.getClientRects().length > 0);
     if (!b) return { ok: false, grund: "aucun bouton « 💬 Antworten » sur ce panneau" };
-    b.scrollIntoView({ block: "center" });
+    b.scrollIntoView({ block: "center", behavior: "instant" });
     b.click();
     return { ok: true, text: t(b) };
   }
   const ta = p.querySelector("textarea");
   if (!ta) return { ok: false, grund: "l'éditeur de réponse ne s'est pas ouvert (aucun textarea dans le panneau)" };
-  ta.scrollIntoView({ block: "center" });
+  ta.scrollIntoView({ block: "center", behavior: "instant" });
   ta.focus();
   Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, "value").set.call(ta, String(antwort));
   ta.dispatchEvent(new Event("input", { bubbles: true }));
@@ -589,7 +672,7 @@ const klaerungSenden = (page, zeichen, i) => page.evaluate(({ zeichen, i }) => {
   const b = p.querySelector(".rowbtns button.btn-mini");
   if (!b) return { ok: false, grund: "aucun bouton « Antworten » dans la rangée d'édition" };
   if (b.disabled) return { ok: false, grund: "le bouton « Antworten » est désactivé" };
-  b.scrollIntoView({ block: "center" });
+  b.scrollIntoView({ block: "center", behavior: "instant" });
   b.click();
   return { ok: true, text: t(b) };
 }, { zeichen, i });
@@ -645,10 +728,14 @@ const antragKlick = (page, i, art) => page.evaluate(({ i, art }) => {
   }
   if (!b) return { ok: false, grund: `cette ligne n'offre pas la porte « ${art} »` };
   if (b.disabled) return { ok: false, grund: `« ${t(b)} » est désactivé${b.title ? ` (« ${b.title} »)` : ""}` };
-  b.scrollIntoView({ block: "center" });
+  b.scrollIntoView({ block: "center", behavior: "instant" });
   const rect = b.getBoundingClientRect();
   const cx = Math.round(rect.left + rect.width / 2);
   const cy = Math.round(rect.top + rect.height / 2);
+  // Hors fenetre, `elementFromPoint` rend null et accuserait « rien » : on le
+  // dit pour ce que c'est, un bouton que le doigt ne peut pas atteindre.
+  if (cx < 0 || cy < 0 || cx > window.innerWidth || cy > window.innerHeight)
+    return { ok: false, grund: `« ${t(b)} » tombe hors de la fenêtre même après défilement (${cx},${cy} pour ${window.innerWidth}×${window.innerHeight})` };
   const dessus = document.elementFromPoint(cx, cy);
   if (!(dessus === b || b.contains(dessus) || (dessus && dessus.contains(b))))
     return { ok: false, grund: `« ${t(b)} » est recouvert en ${cx},${cy}` };
@@ -684,6 +771,13 @@ export const GESTE = {
   //  Schicht confirmee et payee de la campagne : on ne detruit pas de l'argent
   //  que l'oracle attend pour colorer une ligne. S'il n'y a aucun cas ouvert,
   //  le verdict est BLOCKED et il NOMME la precondition.
+  //
+  //  AUCUN AUTRE LOT NE PEUT LA POSER SANS TOUCHER LA CAMPAGNE (verifie le
+  //  17.09). `abwesenheitAbgleichen` ne se declenche que sur une Zuweisung
+  //  deja VERTE de la semaine affichee, et il la fait repasser « pendeln »
+  //  (repository.js l.632-634) : quel que soit le profil qui approuve
+  //  l'absence (teamleiter, chefin) ou la depose (mitarbeiter), l'effet
+  //  modifie une confirmation de la campagne. BLOCKED reste, tel quel.
   // ==========================================================
   "einsatzleiter-unbest-fall-erledigt": async (page, o) => {
     await frageAbbrechen(page);
@@ -889,7 +983,7 @@ export const GESTE = {
       const gewaehlt = await page.evaluate((k) => {
         const r = [...document.querySelectorAll(".wax-row")][k];
         if (!r) return false;
-        r.scrollIntoView({ block: "center" });
+        r.scrollIntoView({ block: "center", behavior: "instant" });
         r.click();
         return true;
       }, k);
@@ -927,10 +1021,12 @@ export const GESTE = {
       const b = z.querySelector("button");
       if (!b) return { ok: false, grund: "cette ligne de jour ne porte aucun bouton" };
       if (b.disabled) return { ok: false, grund: `« ${t(b)} » est désactivé (le jour n'est plus « bestätigt »)` };
-      b.scrollIntoView({ block: "center" });
+      b.scrollIntoView({ block: "center", behavior: "instant" });
       const r = b.getBoundingClientRect();
       const cx = Math.round(r.left + r.width / 2);
       const cy = Math.round(r.top + r.height / 2);
+      if (cx < 0 || cy < 0 || cx > window.innerWidth || cy > window.innerHeight)
+        return { ok: false, grund: `« ${t(b)} » tombe hors de la fenêtre même après défilement (${cx},${cy} pour ${window.innerWidth}×${window.innerHeight})` };
       const dessus = document.elementFromPoint(cx, cy);
       if (!(dessus === b || b.contains(dessus) || (dessus && dessus.contains(b))))
         return { ok: false, grund: `« ${t(b)} » est recouvert en ${cx},${cy}` };
@@ -1041,30 +1137,32 @@ export const GESTE = {
   // ==========================================================
   //  S32 — Durchführung : « Alle offenen als durchgeführt bestätigen »
   //
-  //  LE BORD EST DANS LA FICHE : « aucune Schicht ouverte → le bouton ne
-  //  s'affiche pas » (l.465, `darf && df.bilanz.offen > 0`). La semaine du
-  //  05.10 a ete jouee jusqu'au bout par la campagne : il n'y a normalement
-  //  plus rien d'ouvert. La recette OUVRE donc elle-meme une ligne par la
-  //  porte prevue pour cela — « ↩ Feststellung zurücknehmen », motif
-  //  obligatoire — puis joue le geste de masse, qui la referme.
+  //  LA FICHE, ET SON BORD. « Le cas normal est que tout le monde a fait sa
+  //  Schicht — un clic la confirme d'un coup » ; et son bord : « aucune
+  //  Schicht ouverte → le bouton ne s'affiche pas » (l.465, `darf &&
+  //  df.bilanz.offen > 0`). La fiche ne demande NULLE PART de defaire une
+  //  Feststellung pour fabriquer un lot.
   //
-  //  CE GESTE N'ECRIT PAS QUE SUR LA LIGNE QU'IL A OUVERTE, ET C'EST TOUT LE
-  //  PROBLEME. `alleBestaetigen` (l.262) ecrit sur `machbareOffene`,
-  //  c'est-a-dire TOUTES les lignes encore ouvertes de la semaine. Chacune de
-  //  ces lignes est une decision de paie que le pupitre n'a pas encore prise :
-  //  la trancher pour colorer un carre, puis ne pas savoir la remettre, serait
-  //  detruire la campagne. La recette ne joue donc le geste QUE lorsque la
-  //  seule ligne ouverte est CELLE QU'ELLE VIENT D'OUVRIR — sinon elle rend
-  //  BLOCKED en nommant les lignes etrangeres. Le bilan de la semaine est alors
-  //  vraiment identique avant et apres ; ce qui reste, ce sont deux lignes de
-  //  Verlauf qui disent ce qui a ete fait et pourquoi.
+  //  CE QUE LE 2e TOUR A MONTRE (17.09). La recette rouvrait une ligne
+  //  « Durchgeführt » de la campagne par « ↩ Feststellung zurücknehmen » pour
+  //  faire paraitre le bouton, puis le jouait. Un clic hors ecran l'a arretee
+  //  avant d'ecrire — et a fait relire la regle de ce lot (en-tete, « CE QUE
+  //  CE LOT S'INTERDIT ») : une recette ne rouvre pas un objet trouve dans le
+  //  monde, « ni pour jouer sa fonction, ni pour se fabriquer une
+  //  precondition ». Ce geste la violait.
   //
-  //  ET LE BOUTON PEUT ANNONCER ZERO. Il paraît sous `df.bilanz.offen > 0`
-  //  mais compte `machbareOffene.length`, qui exclut les mois clos : « … (0) »
-  //  fait sortir `alleBestaetigen` sur `if (!offene.length) return;` AVANT
-  //  toute boite. Ce n'est pas un instrument casse, c'est un refus que l'ecran
-  //  affiche en clair dans son bandeau « 🔒 Abgeschlossener Monat » — donc un
-  //  BLOCKED qui le cite, et la ligne preparee est remise en place avant.
+  //  CE QU'IL FAIT DESORMAIS : IL EST IDEMPOTENT. Quand la semaine est
+  //  entierement constatee — l'etat exact que le geste de masse laisse
+  //  derriere lui — il RELIT ce fait sous ses trois noms : aucune ligne
+  //  « Noch nicht bestätigt » (pastille slate), le compteur « Noch offen » a
+  //  zero, et le bouton de masse ABSENT, exactement comme le bord de la fiche
+  //  l'annonce. Un ecran qui se contredit (compteur ou bouton en desaccord
+  //  avec les lignes) est un FAIL. Quand des Schichten sont encore ouvertes,
+  //  ce sont des decisions de paie que le pupitre n'a pas prises :
+  //  `alleBestaetigen` ecrirait sur TOUTES (`machbareOffene`, l.196 et 262)
+  //  et la recette ne saurait pas les remettre — BLOCKED, en les nommant.
+  //  Ce geste n'ECRIT donc jamais ; c'est le prix d'un monde qu'on ne detruit
+  //  pas pour colorer un carre, et il est dit ici et dans son verdict.
   // ==========================================================
   "einsatzleiter-durch-alle-bestaetigen": async (page, o) => {
     await frageAbbrechen(page);
@@ -1072,174 +1170,98 @@ export const GESTE = {
     if (!an.ok) return { statut: "BLOCKED", lu: null, grund: an.grund };
 
     const zeilen = await durchZeilen(page);
-    const kpiVorher = await durchKpis(page);
-    o.mesure("be_el3_masse_vorher", { kpi: kpiVorher, zeilen: zeilen.map((z) => ({ n: z.name, k: z.kopf, s: z.stand })).slice(0, 24) });
+    const kpi = await durchKpis(page);
+    const knopf = await massenKnopf(page);
+    const banner = await monatsBanner(page);
+    o.mesure("be_el3_masse_lesung", { kpi, knopf, banner: banner || null, zeilen: zeilen.map((z) => ({ n: z.name, k: z.kopf, s: z.stand })).slice(0, 24) });
     if (!zeilen.length) {
       return {
         statut: "BLOCKED",
-        lu: { kpi: kpiVorher, seite: (await texte(page)).slice(0, 400) },
+        lu: { kpi, seite: (await texte(page)).slice(0, 400) },
         grund: `la liste « BEENDETE SCHICHTEN » de la semaine du ${TAG} est vide sous le filtre « Alle » : `
           + "aucune Schicht terminée à l'heure de la page, donc aucun lot à confirmer.",
       };
     }
 
-    const schritte = {};
-    const banner = await monatsBanner(page);
-    schritte.abgeschlossener_monat = banner || null;
-
-    // ---- LA GARDE, AVANT D'ECRIRE QUOI QUE CE SOIT. Toute ligne deja ouverte
-    //      est une decision de paie que le pupitre n'a pas prise ; le geste de
-    //      masse la trancherait, et la recette ne saurait pas la remettre (elle
-    //      ne connaît ni son ancien statut ni son motif). On ne joue pas.
-    const fremdeOffene = zeilen.filter((z) => z.stand === "offen");
-    if (fremdeOffene.length) {
+    // ---- LA GARDE. Toute ligne ouverte est une decision de paie que le
+    //      pupitre n'a pas prise ; le geste de masse la trancherait, et la
+    //      recette ne saurait pas la remettre (ni son ancien statut ni son
+    //      motif ne lui sont connus). On ne joue pas, on nomme.
+    const offene = zeilen.filter((z) => z.stand === "offen");
+    if (offene.length) {
       return {
         statut: "BLOCKED",
         lu: {
-          kpi: kpiVorher,
-          schritte,
-          fremde_offene: fremdeOffene.map((z) => `${z.name} · ${z.kopf}`).slice(0, 24),
-          knopf: await massenKnopf(page),
+          kpi,
+          abgeschlossener_monat: banner || null,
+          offene: offene.map((z) => `${z.name} · ${z.kopf}`).slice(0, 24),
+          knopf,
         },
-        grund: `${fremdeOffene.length} Schicht(en) de la semaine du ${TAG} attendent encore une décision du pupitre `
-          + `(${fremdeOffene.map((z) => `${z.name} · ${z.kopf}`).slice(0, 8).join(" · ")}). `
+        grund: `${offene.length} Schicht(en) de la semaine du ${TAG} attendent encore une décision du pupitre `
+          + `(${offene.map((z) => `${z.name} · ${z.kopf}`).slice(0, 8).join(" · ")}). `
           + "« Alle offenen als durchgeführt bestätigen » écrit sur `machbareOffene`, c'est-à-dire sur TOUTES les lignes "
-          + "encore ouvertes (DurchfuehrungBoard.jsx:197,262) — pas seulement sur celle que la recette ouvrirait. "
-          + "Chacune compterait pour le Lohn du mois sous le nom de l'Einsatzleitung, et la recette n'a aucun moyen de "
-          + "les remettre où elles étaient. Le geste n'est joué que lorsque la seule ligne ouverte est celle qu'il a "
-          + "fabriquée lui-même. Précondition : que ces Schichten soient tranchées par le pupitre.",
+          + "encore ouvertes (DurchfuehrungBoard.jsx:196,262). Chacune compterait pour le Lohn du mois sous le nom de "
+          + "l'Einsatzleitung, et la recette n'a aucun moyen de les remettre où elles étaient. La recette ne fabrique "
+          + "pas non plus son propre lot : rouvrir une Feststellung trouvée dans le monde est interdit à ce lot, et la "
+          + "fiche ne le demande pas. Précondition : que ces Schichten soient tranchées par le pupitre."
+          + (knopf.da ? ` Le bouton est bien là (« ${knopf.text} »), il n'a pas été cliqué.` : ""),
       };
     }
 
-    // ---- LA PREPARATION. Aucune ligne n'est ouverte (c'est la garde qui
-    //      precede), donc le bouton de masse n'existe pas encore : on ouvre
-    //      UNE ligne « Durchgeführt » par la porte de la maison.
-    const kandidat = zeileWaehlen(zeilen, "durchgefuehrt");
-    if (!kandidat) {
-      return {
-        statut: "BLOCKED",
-        lu: { kpi: kpiVorher, schritte, zeilen: zeilen.map((z) => ({ n: z.name, k: z.kopf, s: z.stand, chip: z.chip })).slice(0, 24) },
-        grund: "aucune ligne « ✓ Durchgeführt » ne peut être rouverte par « ↩ Feststellung zurücknehmen » pour fabriquer "
-          + "le lot, et aucune Schicht n'est ouverte — le bouton « ✓ Alle offenen als durchgeführt bestätigen » ne "
-          + "s'affiche donc pas (DurchfuehrungBoard.jsx:465).",
-      };
-    }
-    const cz = await zeilenKlick(page, kandidat.i, "zurueck");
-    if (!cz.ok) return { statut: "BLOCKED", lu: { kpi: kpiVorher, schritte, kandidat }, grund: `impossible d'ouvrir une Schicht pour le lot : ${cz.grund}` };
-    const qz = await frageAntworten(page, { text: `${MOTIF} — Vorbereitung des Sammelgestes` });
-    if (!qz.ok) {
-      await frageAbbrechen(page);
-      // Rien n'a été écrit : la boîte n'a pas été validée, la ligne n'a pas bougé.
-      return { statut: "BLOCKED", lu: { kpi: kpiVorher, schritte, kandidat, frage: qz.boite }, grund: `la boîte « ${qz.boite && qz.boite.titel} » du retrait préparatoire n'a pas été validée : ${qz.grund}` };
-    }
-    const offenAb = await standAbwarten(page, kandidat, "offen");
-    schritte.vorbereitung = { zeile: `${kandidat.name} · ${kandidat.kopf}`, clic: cz.text, offen: offenAb.ok, gewartet_s: offenAb.gewartet_s };
-    if (!offenAb.ok) {
-      return {
-        statut: "FAIL",
-        lu: { kpi: kpiVorher, schritte, relu: offenAb.zeile },
-        grund: `la ligne « ${kandidat.name} · ${kandidat.kopf} » ne se relit pas « offen » après le retrait préparatoire `
-          + `(lu « ${offenAb.zeile ? offenAb.zeile.chip : "ligne absente"} »)`,
-      };
-    }
-    const vorbereitet = { ...kandidat, stand: "durchgefuehrt" };
-    await o.attendre(1200);
-
-    // ---- A PARTIR D'ICI, UNE LIGNE DE LA CAMPAGNE EST OUVERTE PAR NOUS.
-    //      Toute sortie passe par `aufgeben`, qui la remet à « Durchgeführt »
-    //      (formulaire de correction compris) et le dit dans le verdict.
-    const aufgeben = async (statut, grund, extra = {}) => {
-      const wieder = await wiederDurchgefuehrt(page, vorbereitet, MOTIF_ZURUECK);
-      schritte.wiederhergestellt = wieder;
-      return {
-        statut,
-        lu: { kpi: kpiVorher, kpi_nachher: await durchKpis(page), schritte, ...extra },
-        grund: grund + (wieder.ok
-          ? " · la ligne préparée a été remise à « ✓ Durchgeführt »."
-          : ` · ⚠ la ligne préparée « ${vorbereitet.name} · ${vorbereitet.kopf} » n'a PAS pu être remise en place `
-            + `(${wieder.grund || "raison non dite"}) : elle reste ouverte et attend le pupitre.`),
-      };
-    };
-
-    const knopf = await massenKnopf(page);
-    schritte.knopf = knopf;
-    if (!knopf.da) {
-      return aufgeben("BLOCKED",
-        "après l'ouverture d'une Schicht, le bouton « ✓ Alle offenen als durchgeführt bestätigen » ne s'affiche toujours pas "
-        + "(il exige `darf && df.bilanz.offen > 0`, DurchfuehrungBoard.jsx:465) : le compte joué n'a pas le domaine « durchfuehrung ».");
-    }
-    // LE COMPTE QUE LE BOUTON ANNONCE, lu AVANT de cliquer. « (0) » = la porte
-    // dit non, et l'écran dit pourquoi dans son bandeau.
-    if (knopf.zahl === 0) {
-      return aufgeben("BLOCKED",
-        `le bouton « ${knopf.text} » annonce zéro Schicht : la ligne rouverte appartient à un mois clos, que `
-        + "`machbareOffene` exclut du lot (DurchfuehrungBoard.jsx:197,465-473). `alleBestaetigen` sort alors sur "
-        + "`if (!offene.length) return;` (l.263) sans ouvrir de boîte — ce n'est pas un instrument muet, c'est un refus "
-        + `de la maison. L'écran l'affiche : « ${banner || "aucun bandeau de mois clos lu, ce qui est contradictoire"} »`);
-    }
-    // La liste a-t-elle bougé sous la sonde entre la garde et le clic ?
-    const zeilenJetzt = await durchZeilen(page);
-    const fremdeJetzt = zeilenJetzt.filter((z) => z.stand === "offen"
-      && !(norm(z.name) === norm(vorbereitet.name) && norm(z.kopf) === norm(vorbereitet.kopf)));
-    if (fremdeJetzt.length || knopf.zahl !== 1) {
-      return aufgeben("BLOCKED",
-        `le lot ne contient pas seulement la ligne préparée : le bouton annonce ${knopf.zahl === null ? "un compte illisible" : knopf.zahl} `
-        + `et l'écran rend ${fremdeJetzt.length} autre(s) Schicht(s) ouverte(s)`
-        + (fremdeJetzt.length ? ` (${fremdeJetzt.map((z) => `${z.name} · ${z.kopf}`).slice(0, 8).join(" · ")})` : "")
-        + ". Le geste de masse trancherait la paie de lignes que la recette n'a pas ouvertes et ne saurait pas remettre.",
-        { fremde_offene: fremdeJetzt.map((z) => `${z.name} · ${z.kopf}`).slice(0, 24) });
-    }
-
-    const clic = await massenKlick(page);
-    if (!clic.ok) return aufgeben("BLOCKED", `« ${knopf.text} » : ${clic.grund}`, { clic });
-    // La boite NOMME les personnes du lot : on la relit avant de confirmer.
-    const q = await frageAntworten(page);
-    schritte.frage = q.boite;
-    if (!q.ok) {
-      await frageAbbrechen(page);
-      return aufgeben("FAIL", `la boîte « ${q.boite && q.boite.titel} » du geste de masse : ${q.grund}`);
-    }
-
-    // L'EFFET : la ligne ouverte revient-elle « Durchgeführt » ? Le COMPTEUR se
-    // mesure, il ne tranche pas (§7.17) : c'est la LIGNE qui porte le verdict.
-    const pruefZeile = vorbereitet;
-    const relu = await standAbwarten(page, pruefZeile, "durchgefuehrt");
-    await schreibungenAbwarten(page, 90);
-    const kpiNachher = await durchKpis(page);
-    const knopfNachher = await massenKnopf(page);
-    const toasts = await toastTexte(page);
-
+    // ---- LA RELECTURE IDEMPOTENTE. Rien n'est ouvert : c'est l'etat que le
+    //      geste de masse laisse. Trois noms du meme fait, lus a trois endroits
+    //      differents de l'ecran — les lignes, le compteur, le bouton.
+    const gruen = zeilen.filter((z) => z.stand === "durchgefuehrt").length;
+    const rot = zeilen.filter((z) => z.stand === "nicht_durchgefuehrt").length;
+    const unbekannt = zeilen.filter((z) => z.stand === "unbekannt");
+    // Les KPI se lisent par POSITION (Board l.452-455 : Beendet · Noch offen ·
+    // Durchgeführt · Nicht durchgeführt) : leur libelle est traduit.
+    const kpiOffen = kpi[1] ? String(kpi[1].v).trim() : null;
     const lu = {
       woche: an.woche.spanne,
-      knopf: knopf.text,
-      frage: q.boite,
-      schritte,
-      kpi_vorher: kpiVorher,
-      kpi_nachher: kpiNachher,
-      massenknopf_nachher: knopfNachher,
-      zeile: { name: pruefZeile.name, kopf: pruefZeile.kopf },
-      zeile_nachher: relu.zeile ? { chip: relu.zeile.chip, klasse: relu.zeile.chipKlasse, stand: relu.zeile.stand } : null,
-      gewartet_s: relu.gewartet_s,
-      toasts,
-      verlauf: await verlauf(page, 4),
+      idempotent: true,
+      zeilen: zeilen.length,
+      durchgefuehrt: gruen,
+      nicht_durchgefuehrt: rot,
+      unbekannt: unbekannt.map((z) => `${z.name} · ${z.kopf} (« ${z.chip} », ${z.chipKlasse})`).slice(0, 8),
+      kpi,
+      kpi_noch_offen: kpiOffen,
+      massenknopf: knopf,
+      abgeschlossener_monat: banner || null,
+      hinweis: "aucune écriture : la semaine est déjà entièrement constatée, la recette relit l'état que le geste de masse "
+        + "laisse (0 ouverte, bouton absent — bord de la fiche) au lieu de rouvrir une Feststellung de la campagne.",
     };
-    o.mesure("be_el3_masse_nachher", lu);
-    if (!relu.ok) {
-      // Le lot n'a pas referme la ligne que la recette avait ouverte : elle la
-      // remet elle-meme, et le FAIL dit si la remise en place a abouti.
-      const wieder = await wiederDurchgefuehrt(page, pruefZeile, MOTIF_ZURUECK);
-      lu.wiederhergestellt = wieder;
+    o.mesure("be_el3_masse_idempotent", lu);
+    if (unbekannt.length) {
+      return {
+        statut: "BLOCKED",
+        lu,
+        grund: `${unbekannt.length} ligne(s) portent une pastille dont la classe n'est aucune des trois de DURCH_META `
+          + `(green/red/slate, src/modules/durchfuehrung/logic.js:40-44) : ${lu.unbekannt.join(" · ")} — le statut ne se lit pas.`,
+      };
+    }
+    if (kpiOffen !== "0") {
       return {
         statut: "FAIL",
         lu,
-        grund: `la ligne « ${pruefZeile.name} · ${pruefZeile.kopf} » se relit « ${relu.zeile ? relu.zeile.chip : "absente"} » `
-          + `et non « ✓ Durchgeführt » ${relu.gewartet_s} s après le geste de masse`
-          + (toasts.length ? ` · l'écran a répondu : « ${toasts.join(" · ").slice(0, 200)} »` : "")
-          + (wieder.ok ? " · la ligne préparée a été remise à « ✓ Durchgeführt » à la main."
-            : ` · ⚠ elle n'a PAS pu être remise en place (${wieder.grund || "raison non dite"}) et reste ouverte.`),
+        grund: `l'écran se contredit : aucune ligne de « BEENDETE SCHICHTEN » n'est « Noch nicht bestätigt » (${gruen} ✓, ${rot} ✗), `
+          + `mais le compteur « Noch offen » affiche « ${kpiOffen === null ? "—" : kpiOffen} » (DurchfuehrungBoard.jsx:453, df.bilanz.offen)`,
       };
     }
-    return { statut: "PASS", lu };
+    if (knopf.da) {
+      return {
+        statut: "FAIL",
+        lu,
+        grund: `le bord de la fiche est violé : aucune Schicht n'est ouverte et le compteur dit 0, mais le bouton `
+          + `« ${knopf.text} » est rendu — il ne devrait paraître que sous \`darf && df.bilanz.offen > 0\` (DurchfuehrungBoard.jsx:465)`,
+      };
+    }
+    return {
+      statut: "PASS",
+      lu,
+      grund: `idempotent : la semaine du ${TAG} est déjà entièrement constatée (${gruen} ✓ Durchgeführt, ${rot} ✗ Nicht durchgeführt), `
+        + "le compteur « Noch offen » vaut 0 et le bouton de masse est absent, comme le bord de la fiche l'annonce — rien n'a été écrit.",
+    };
   },
 
   // ==========================================================
@@ -1340,6 +1362,9 @@ export const GESTE = {
       return b ? { knopf: t(b), aus: !!b.disabled } : { knopf: null };
     }, { i: kandidat.i });
 
+    // On vide la boîte aux toasts AVANT d'enregistrer : ce qui sera lu après
+    // appartient à ce constat — ou à une commande antérieure, et on le dit.
+    await toastTexte(page);
     const cSpeichern = await page.evaluate(({ i }) => {
       const t = (e) => (e ? (e.innerText || "").replace(/\s+/g, " ").trim() : "");
       const zeilen = [...document.querySelectorAll(".kf-item")]
@@ -1348,7 +1373,7 @@ export const GESTE = {
       const b = f ? f.querySelector("button.bst-ok") : null;
       if (!b) return { ok: false, grund: "le bouton d'enregistrement du formulaire a disparu" };
       if (b.disabled) return { ok: false, grund: `« ${t(b)} » est encore désactivé après le choix du motif` };
-      b.scrollIntoView({ block: "center" });
+      b.scrollIntoView({ block: "center", behavior: "instant" });
       b.click();
       return { ok: true, text: t(b) };
     }, { i: kandidat.i });
@@ -1360,30 +1385,46 @@ export const GESTE = {
       return { statut: "FAIL", lu: { kandidat, bord, bordNach, posiert, frage: q.boite }, grund: `la boîte « ${q.boite && q.boite.titel} » : ${q.grund}` };
     }
 
-    const relu = await standAbwarten(page, kandidat, "nicht_durchgefuehrt");
-    const toasts = await toastTexte(page);
+    // LE FAIT (pastille rouge), puis le RETOUR de la commande : la remise en
+    // place écrit sur la même file `state:durchfuehrung`, elle ne doit pas se
+    // mettre derrière ce constat (voir `konstatAbwarten`).
+    const relu = await konstatAbwarten(page, kandidat, "nicht_durchgefuehrt");
 
-    // ---- LA REMISE EN PLACE, par la porte de l'application.
+    // ---- LA REMISE EN PLACE, par la porte de l'application. Chaque pas
+    //      attend la pastille ET le retour de sa commande ; le premier pas qui
+    //      échoue arrête la chaîne et dit pourquoi.
     const wieder = { gewollt: ursprung };
     if (relu.ok) {
       const cz = await zeilenKlick(page, relu.zeile.i, "zurueck");
       wieder.zurueck = cz;
-      if (cz.ok) {
+      if (!cz.ok) {
+        wieder.ok = false;
+        wieder.grund = `« ↩ Feststellung zurücknehmen » : ${cz.grund}`;
+      } else {
         const qz = await frageAntworten(page, { text: MOTIF_ZURUECK });
         wieder.frage = qz.boite;
-        if (!qz.ok) await frageAbbrechen(page);
-        const offen = await standAbwarten(page, kandidat, "offen");
-        wieder.offen = offen.ok;
-        if (offen.ok && ursprung === "durchgefuehrt") {
-          const ck = await zeilenKlick(page, offen.zeile.i, "ok");
-          wieder.bestaetigt = ck;
-          if (ck.ok) {
-            const fertig = await standAbwarten(page, kandidat, "durchgefuehrt");
-            wieder.stand = fertig.ok ? "durchgefuehrt" : (fertig.zeile ? fertig.zeile.stand : "unbekannt");
-            wieder.ok = fertig.ok;
-          } else wieder.ok = false;
-        } else wieder.ok = offen.ok && ursprung === "offen";
-      } else wieder.ok = false;
+        if (!qz.ok) {
+          await frageAbbrechen(page);
+          wieder.ok = false;
+          wieder.grund = `la boîte « ${qz.boite && qz.boite.titel} » du retrait n'a pas été validée : ${qz.grund}`;
+        } else {
+          const offen = await konstatAbwarten(page, kandidat, "offen");
+          wieder.offen = { ok: offen.ok, pastille_s: offen.pastille_s, toast: offen.toast, toast_s: offen.toast_s, gewartet_s: offen.gewartet_s, toasts: offen.toasts };
+          if (!offen.ok) {
+            wieder.ok = false;
+            wieder.grund = `le retrait du constat — ${konstatGrund(offen, "Noch nicht bestätigt")}`;
+          } else if (ursprung === "durchgefuehrt") {
+            // « ✓ Durchgeführt » n'écrit rien sans motif dans un mois clos :
+            // `wiederDurchgefuehrt` joue aussi ce formulaire-là.
+            const zurueck = await wiederDurchgefuehrt(page, kandidat, MOTIF_ZURUECK);
+            wieder.bestaetigt = zurueck;
+            wieder.ok = zurueck.ok;
+            if (!zurueck.ok) wieder.grund = `« ✓ Durchgeführt » — ${zurueck.grund || "raison non dite"}`;
+          } else {
+            wieder.ok = true;
+          }
+        }
+      }
     }
 
     const lu = {
@@ -1395,8 +1436,11 @@ export const GESTE = {
       bord_mit_grund: bordNach,
       frage: q.boite,
       nachher: relu.zeile ? { chip: relu.zeile.chip, klasse: relu.zeile.chipKlasse, stand: relu.zeile.stand, zusatz: relu.zeile.zusatz } : null,
+      pastille_s: relu.pastille_s,
+      toast: relu.toast,
+      toast_s: relu.toast_s,
       gewartet_s: relu.gewartet_s,
-      toasts,
+      toasts: relu.toasts,
       wiederhergestellt: wieder,
       verlauf: await verlauf(page, 4),
     };
@@ -1405,9 +1449,20 @@ export const GESTE = {
       return {
         statut: "FAIL",
         lu,
-        grund: `la ligne « ${kandidat.name} · ${kandidat.kopf} » se relit « ${relu.zeile ? relu.zeile.chip : "absente"} » `
-          + `(classe ${relu.zeile ? relu.zeile.chipKlasse : "—"}) et non « ✗ Nicht durchgeführt » ${relu.gewartet_s} s après l'enregistrement`
-          + (toasts.length ? ` · l'écran a répondu : « ${toasts.join(" · ").slice(0, 200)} »` : ""),
+        grund: `« ${kandidat.name} · ${kandidat.kopf} » : ${konstatGrund(relu, "✗ Nicht durchgeführt")}`
+          + " · si l'écriture atterrit après ce verdict, la ligne restera « ✗ » dans le monde : à relire au tour suivant.",
+      };
+    }
+    // La fonction est prouvée ; si la remise en place a échoué, la ligne de la
+    // campagne n'est plus ce qu'elle était et cela se dit dans le verdict,
+    // pas seulement au fond de `lu` (promesse de l'en-tête du lot).
+    if (wieder.ok === false) {
+      return {
+        statut: "PASS",
+        lu,
+        grund: `⚠ la fonction est prouvée, mais « ${kandidat.name} · ${kandidat.kopf} » n'a PAS été remise à `
+          + `« ${ursprung === "durchgefuehrt" ? "✓ Durchgeführt" : "Noch nicht bestätigt"} » (${wieder.grund || "raison non dite"}) : `
+          + "elle attend le pupitre.",
       };
     }
     return { statut: "PASS", lu };
@@ -1462,6 +1517,9 @@ export const GESTE = {
     }
     const ursprung = kandidat.stand;
 
+    // On vide la boîte aux toasts AVANT le clic : ce qui sera lu après lui
+    // appartient à cette commande — ou à une antérieure, et on le dit.
+    await toastTexte(page);
     const clic = await zeilenKlick(page, kandidat.i, "zurueck");
     if (!clic.ok) return { statut: "BLOCKED", lu: { kandidat }, grund: `« ↩ Feststellung zurücknehmen » : ${clic.grund}` };
 
@@ -1472,8 +1530,14 @@ export const GESTE = {
       return { statut: "FAIL", lu: { kandidat, frage: q.boite }, grund: `la boîte « ${q.boite.titel} » : ${q.grund}` };
     }
 
-    const relu = await standAbwarten(page, kandidat, "offen");
-    const toasts = await toastTexte(page);
+    // LE FAIT (pastille slate) ET LE RETOUR DE LA COMMANDE. Au 2e tour, le
+    // clic était bien posé et la boîte validée, mais l'écriture attendait dans
+    // la file derrière les suites du constat précédent : à 45 s la ligne se
+    // relisait encore verte, et elle a basculé APRÈS le verdict, sans remise
+    // en place — restée ouverte dans le monde. On attend donc la pastille et
+    // le toast qui clôt la commande, avant de remettre en place sur la même
+    // file (voir `konstatAbwarten`).
+    const relu = await konstatAbwarten(page, kandidat, "offen");
 
     // ---- LA REMISE EN PLACE. La ligne était « Durchgeführt » (c'est la seule
     //      que ce geste choisit) : elle le redevient par « ✓ Durchgeführt ».
@@ -1485,17 +1549,22 @@ export const GESTE = {
     if (relu.ok) Object.assign(wieder, await wiederDurchgefuehrt(page, kandidat, MOTIF_ZURUECK));
     else {
       wieder.ok = null;
-      wieder.grund = "le retrait lui-même n'a pas été relu : la ligne n'a pas bougé, il n'y a rien à remettre en place.";
+      wieder.grund = "le retrait lui-même n'a pas été relu : la ligne n'a pas bougé, il n'y a rien à remettre en place — "
+        + "mais si l'écriture atterrit après ce verdict, la ligne restera OUVERTE dans le monde : à relire au tour suivant.";
     }
 
     const lu = {
       woche: an.woche.spanne,
       zeile: { name: kandidat.name, kopf: kandidat.kopf, chip_vorher: kandidat.chip, stand_vorher: ursprung },
+      klick: clic,
       frage: q.boite,
       nachher: relu.zeile ? { chip: relu.zeile.chip, klasse: relu.zeile.chipKlasse, stand: relu.zeile.stand, knoepfe: relu.zeile.knoepfe.map((b) => b.kl) } : null,
       zurueck_knopf_weg: relu.zeile ? !relu.zeile.knoepfe.some((b) => /linkbtn/.test(b.kl)) : null,
+      pastille_s: relu.pastille_s,
+      toast: relu.toast,
+      toast_s: relu.toast_s,
       gewartet_s: relu.gewartet_s,
-      toasts,
+      toasts: relu.toasts,
       wiederhergestellt: wieder,
       verlauf: await verlauf(page, 4),
     };
@@ -1504,9 +1573,9 @@ export const GESTE = {
       return {
         statut: "FAIL",
         lu,
-        grund: `la ligne « ${kandidat.name} · ${kandidat.kopf} » se relit « ${relu.zeile ? relu.zeile.chip : "absente"} » `
-          + `et non « Noch nicht bestätigt » (pastille slate) ${relu.gewartet_s} s après le retrait`
-          + (toasts.length ? ` · l'écran a répondu : « ${toasts.join(" · ").slice(0, 200)} »` : ""),
+        grund: `« ${kandidat.name} · ${kandidat.kopf} » : ${konstatGrund(relu, "Noch nicht bestätigt")}`
+          + ` — le clic sur « ${clic.text} » a été mesuré en ${clic.rect ? `${clic.rect.x},${clic.rect.y} (fenêtre ${clic.rect.fenster})` : "un point non relevé"} `
+          + `et la boîte « ${q.boite.titel} » validée avec son motif.`,
       };
     }
     // La fonction est prouvée ; si la remise en place a échoué, la ligne de la
@@ -1627,7 +1696,7 @@ export const GESTE = {
         const r = c2 ? [...c2.querySelectorAll(".pkx-row")][ri] : null;
         const b = r ? r.querySelector(".anw-btns button") : null;
         if (!b) return { ok: false, grund: "la ligne n'offre aucun bouton de présence (colonne « Aktion » absente)" };
-        b.scrollIntoView({ block: "center" });
+        b.scrollIntoView({ block: "center", behavior: "instant" });
         b.click();
         return { ok: true, text: t(b) };
       }, { ci: karte.ci, ri: zeile.ri });
@@ -1653,10 +1722,12 @@ export const GESTE = {
       const btns = [...c2.querySelectorAll(".pkx-actions button.btn-ghost.sm")];
       if (!btns.length) return { ok: false, grund: "aucune action « ✓ Situation bestätigen » sur cette carte" };
       const b = btns[0];
-      b.scrollIntoView({ block: "center" });
+      b.scrollIntoView({ block: "center", behavior: "instant" });
       const r = b.getBoundingClientRect();
       const cx = Math.round(r.left + r.width / 2);
       const cy = Math.round(r.top + r.height / 2);
+      if (cx < 0 || cy < 0 || cx > window.innerWidth || cy > window.innerHeight)
+        return { ok: false, grund: `« ${t(b)} » tombe hors de la fenêtre même après défilement (${cx},${cy} pour ${window.innerWidth}×${window.innerHeight})` };
       const dessus = document.elementFromPoint(cx, cy);
       if (!(dessus === b || b.contains(dessus) || (dessus && dessus.contains(b))))
         return { ok: false, grund: `« ${t(b)} » est recouvert en ${cx},${cy}` };
@@ -1799,6 +1870,8 @@ export const GESTE = {
     }
 
     const p = vorher.panels[0];
+    const identitaet = panelIdentitaet(p);
+    const gleicheVorher = gleicheZaehlen(vorher, identitaet);
     const oeffnen = await klaerungAntworten(page, "❓", 0, null, "oeffnen");
     if (!oeffnen.ok) return { statut: "BLOCKED", lu: { panel: p }, grund: `« 💬 Antworten » : ${oeffnen.grund}` };
     await warten(900);
@@ -1806,31 +1879,58 @@ export const GESTE = {
     const schreiben = await klaerungAntworten(page, "❓", 0, antwort, "schreiben");
     if (!schreiben.ok) return { statut: "FAIL", lu: { panel: p, oeffnen }, grund: schreiben.grund };
     await warten(400);
+    // La boîte aux toasts se vide AVANT l'envoi : un toast d'une commande
+    // antérieure (« ✓ Noch nicht bestätigt » au 2e tour) ne parle pas de celle-ci.
+    await toastTexte(page);
     const senden = await klaerungSenden(page, "❓", 0);
     if (!senden.ok) return { statut: "FAIL", lu: { panel: p, oeffnen, schreiben }, grund: senden.grund };
 
-    // L'EFFET : `antworten` passe la Klärung à « beantwortet » (ln/klaerung.js
-    // l.100), et `offeneFragen` ne garde que les « offen » : CE panneau doit
-    // quitter la section.
+    // L'EFFET, PAR CONCEPTION. `antworten` passe la Klärung à « beantwortet »
+    // (src/modules/ln/klaerung.js:99-100) — elle n'est PAS close : c'est le
+    // LN-Management qui la clôt par `abschliessen` (l.117-131). Mais cette
+    // section ne garde que les « offen » (DurchfuehrungBoard.jsx:73) : le
+    // panneau QUITTE l'écran de l'Einsatzleitung, qui ne montre ni le statut
+    // « beantwortet » ni le fil de la réponse — ils se relisent sur l'écran
+    // du LN-Management (vue `ln`, que ce compte n'a pas ; c'est le lot lnb qui
+    // les relit). Ce qui se relit ICI, et qui tranche : la section a perdu
+    // EXACTEMENT UN panneau de cette identité, et un seul au total. Le toast
+    // de la fiche (« Beantwortet — das LN-Management ist benachrichtigt ») ne
+    // vient qu'au retour de la commande, qui attend `logEreignis` et `melde`
+    // (klaerung.js:102-111) — deux gestes plus tard au 2e tour : on le note
+    // s'il arrive, on n'en fait pas un verdict.
     let nach = vorher;
+    const toasts = [];
+    let toastBeantwortet = null;
     const depart = Date.now();
-    for (let k = 0; k < 50; k++) {
+    for (let k = 0; k < 100; k++) {
       await warten(900);
       nach = await klaerungPanels(page, "❓");
-      if (!nach.da || !nach.panels.some((x) => x.kopf === p.kopf && x.text.slice(0, 120) === p.text.slice(0, 120))) break;
+      for (const x of await toastsHolen(page).catch(() => [])) {
+        const txt = norm(x.text);
+        if (!txt) continue;
+        toasts.push(txt);
+        if (!toastBeantwortet && /Beantwortet|benachrichtigt/i.test(txt)) toastBeantwortet = txt;
+      }
+      if (gleicheZaehlen(nach, identitaet) === gleicheVorher - 1) break;
     }
-    const toasts = await toastTexte(page);
-    const weg = !nach.da || !nach.panels.some((x) => x.kopf === p.kopf && x.text.slice(0, 120) === p.text.slice(0, 120));
+    const gleicheNachher = gleicheZaehlen(nach, identitaet);
+    const gesamtNachher = nach.da ? nach.panels.length : 0;
+    const weg = gleicheNachher === gleicheVorher - 1 && gesamtNachher === vorher.panels.length - 1;
     const lu = {
       woche: an.woche.spanne,
       abschnitt_vorher: vorher.titel,
-      panel: { kopf: p.kopf, text: p.text },
+      panel: { kopf: p.kopf, frage: p.frage, text: p.text },
+      gleiche_vorher: gleicheVorher,
+      gleiche_nachher: gleicheNachher,
       antwort,
       abschnitt_nachher: nach.da ? nach.titel : null,
       offen_vorher: vorher.panels.length,
-      offen_nachher: nach.da ? nach.panels.length : 0,
+      offen_nachher: gesamtNachher,
+      toast_beantwortet: toastBeantwortet,
       toasts,
       dauer_s: Math.round((Date.now() - depart) / 100) / 10,
+      hinweis: "la Klärung passe « beantwortet » (ln/klaerung.js:99-100), pas « abgeschlossen » ; son statut et la réponse "
+        + "se relisent chez le LN-Management, cet écran ne rend que les « offen » (DurchfuehrungBoard.jsx:73).",
       verlauf: await verlauf(page, 4),
     };
     o.mesure("be_el3_klaerung_ln_nachher", lu);
@@ -1838,8 +1938,11 @@ export const GESTE = {
       return {
         statut: "FAIL",
         lu,
-        grund: `la Klärung « ${p.kopf} » est encore ouverte ${lu.dauer_s} s après l'envoi de la réponse `
-          + `(la section se relit « ${lu.abschnitt_nachher} »)`
+        grund: `la section « KLÄRUNGEN DES LN-MANAGEMENTS » comptait ${gleicheVorher} panneau(x) de l'identité « ${p.kopf} — ${(p.frage || "").slice(0, 140)} » `
+          + `et en compte ${gleicheNachher} (${vorher.panels.length} → ${gesamtNachher} au total) ${lu.dauer_s} s après l'envoi de la réponse : `
+          + (gesamtNachher === vorher.panels.length
+            ? "aucune Klärung n'a quitté les « offen » — `antworten` n'a pas écrit « beantwortet » (src/modules/ln/klaerung.js:99-101) ou le board n'a pas été invalidé (l.112)"
+            : "ce n'est pas le panneau répondu qui a quitté la section")
           + (toasts.length ? ` · l'écran a répondu : « ${toasts.join(" · ").slice(0, 200)} »` : ""),
       };
     }
@@ -1858,6 +1961,15 @@ export const GESTE = {
   //
   //  LA PRÄSENZ-KONTROLLE PORTE LE MEME « ⚖ » dans son en-tête ; elle ne
   //  porte aucun `.ln-panel`, et c'est ce test qui sépare les deux.
+  //
+  //  LA PRECONDITION PEUT VENIR D'UN AUTRE LOT, SANS TOUCHER LA CAMPAGNE.
+  //  `lohn-klaerung-fragen` (proben/be/lohn-1.mjs, S69) ouvre SON PROPRE cas
+  //  (`fallSichern`, marque du lancement) et lui envoie la question : le cas
+  //  passe « Frage gesendet », et `lohnFragen` (Board l.78) ne filtre ni par
+  //  semaine ni par mois — la section paraitrait ici. Ce lot ne le fabrique
+  //  pas lui-meme (l'onglet lui est ferme, et une precondition se pose par
+  //  la recette du profil qui en a la porte) ; il rend BLOCKED en le nommant,
+  //  et le verdict changera de lui-meme quand le lot lohn aura joue avant.
   // ==========================================================
   "einsatzleiter-durch-klaerung-lohn": async (page, o) => {
     await frageAbbrechen(page);
@@ -1880,6 +1992,8 @@ export const GESTE = {
     }
 
     const p = vorher.panels[0];
+    const identitaet = panelIdentitaet(p);
+    const gleicheVorher = gleicheZaehlen(vorher, identitaet);
     const oeffnen = await klaerungAntworten(page, "⚖", 0, null, "oeffnen");
     if (!oeffnen.ok) return { statut: "BLOCKED", lu: { panel: p }, grund: `« 💬 Antworten » : ${oeffnen.grund}` };
     await warten(900);
@@ -1887,28 +2001,36 @@ export const GESTE = {
     const schreiben = await klaerungAntworten(page, "⚖", 0, antwort, "schreiben");
     if (!schreiben.ok) return { statut: "FAIL", lu: { panel: p, oeffnen }, grund: schreiben.grund };
     await warten(400);
+    await toastTexte(page);
     const senden = await klaerungSenden(page, "⚖", 0);
     if (!senden.ok) return { statut: "FAIL", lu: { panel: p, oeffnen, schreiben }, grund: senden.grund };
 
     // L'EFFET : le cas passe « Antwort erhalten » (lohn/klaerung.js l.533) et
-    // quitte `lohnFragen`, qui ne garde que « Frage gesendet ».
+    // quitte `lohnFragen`, qui ne garde que « Frage gesendet ». Meme mesure que
+    // pour le LN-Management : la section perd EXACTEMENT UN panneau de cette
+    // identite (deux cas de la sonde lohn peuvent se ressembler a la lettre).
     let nach = vorher;
+    const toasts = [];
     const depart = Date.now();
-    for (let k = 0; k < 50; k++) {
+    for (let k = 0; k < 100; k++) {
       await warten(900);
       nach = await klaerungPanels(page, "⚖");
-      if (!nach.da || !nach.panels.some((x) => x.kopf === p.kopf && x.text.slice(0, 120) === p.text.slice(0, 120))) break;
+      for (const x of await toastsHolen(page).catch(() => [])) { const txt = norm(x.text); if (txt) toasts.push(txt); }
+      if (gleicheZaehlen(nach, identitaet) === gleicheVorher - 1) break;
     }
-    const toasts = await toastTexte(page);
-    const weg = !nach.da || !nach.panels.some((x) => x.kopf === p.kopf && x.text.slice(0, 120) === p.text.slice(0, 120));
+    const gleicheNachher = gleicheZaehlen(nach, identitaet);
+    const gesamtNachher = nach.da ? nach.panels.length : 0;
+    const weg = gleicheNachher === gleicheVorher - 1 && gesamtNachher === vorher.panels.length - 1;
     const lu = {
       woche: an.woche.spanne,
       abschnitt_vorher: vorher.titel,
-      panel: { kopf: p.kopf, text: p.text },
+      panel: { kopf: p.kopf, frage: p.frage, text: p.text },
+      gleiche_vorher: gleicheVorher,
+      gleiche_nachher: gleicheNachher,
       antwort,
       abschnitt_nachher: nach.da ? nach.titel : null,
       offen_vorher: vorher.panels.length,
-      offen_nachher: nach.da ? nach.panels.length : 0,
+      offen_nachher: gesamtNachher,
       toasts,
       dauer_s: Math.round((Date.now() - depart) / 100) / 10,
       verlauf: await verlauf(page, 4),
@@ -1918,7 +2040,9 @@ export const GESTE = {
       return {
         statut: "FAIL",
         lu,
-        grund: `le cas « ${p.kopf} » est encore au statut « Frage gesendet » ${lu.dauer_s} s après l'envoi de la réponse`
+        grund: `la section « KLÄRUNGEN DES LOHNBÜROS » comptait ${gleicheVorher} cas de l'identité « ${p.kopf} — ${(p.frage || "").slice(0, 140)} » `
+          + `et en compte ${gleicheNachher} (${vorher.panels.length} → ${gesamtNachher} au total) ${lu.dauer_s} s après l'envoi : `
+          + "le cas n'est pas passé « Antwort erhalten » (src/modules/lohn/klaerung.js:533)"
           + (toasts.length ? ` · l'écran a répondu : « ${toasts.join(" · ").slice(0, 200)} »` : ""),
       };
     }
