@@ -61,11 +61,33 @@ const arg = (n, d = null) => { const i = process.argv.indexOf(`--${n}`); return 
 const drapeau = (n) => process.argv.includes(`--${n}`);
 
 const plan = JSON.parse(readFileSync(PLAN, "utf8"));
-// L ordre : les profils les plus legers d abord. Un defaut de forme dans la
-// recette se voit sur vingt fonctions aussi bien que sur quarante-cinq, et il
-// se voit une demi-heure plus tot.
+// ============================================================
+//  L ORDRE DES PROFILS : LES FOURNISSEURS D ABORD, LES DECIDEURS ENSUITE.
+//
+//  Le 17.09, le premier tour jouait les profils du plus leger au plus lourd,
+//  pour voir un defaut de forme une demi-heure plus tot. Mesure : kraftstoff
+//  7/28, avec vingt refus qui disaient tous la meme chose — « aucune Anfrage
+//  marquee BE-KS1 au statut eingereicht », « aucune creance ouverte », « aucune
+//  transaction Beleg fehlt ». Le Leitstand ne fait que DECIDER sur ce qu un
+//  salarie a DEPOSE, et depuis la revue adverse la recette refuse de decider
+//  sur un dossier de la campagne : elle veut sa propre demande, marquee BE.
+//  Or c est le profil mitarbeiter qui la depose, et il passait EN DERNIER,
+//  parce qu il est le plus lourd. Le fournisseur arrivait apres ses
+//  consommateurs. Meme chose pour lnb (aucune carte eingereicht dans la
+//  semaine ouverte) et pour les decisions de la chefin.
+//
+//  Donc : mitarbeiter d abord (Anfragen, Tankbelege, Antraege, Krankmeldungen,
+//  confirmations, chat), einsatzleiter ensuite (Schichten, Durchfuehrung,
+//  constats), puis les autres par taille croissante. --nur-offen fait le
+//  reste : un second tour ne rejoue que ce qui n etait pas vert.
+// ============================================================
+const ZUERST = ["mitarbeiter", "einsatzleiter"];
 const TOUS = [...new Set(plan.zeilen.map((z) => z.profil))]
-  .sort((a, b) => plan.zeilen.filter((z) => z.profil === a).length - plan.zeilen.filter((z) => z.profil === b).length);
+  .sort((a, b) => {
+    const ia = ZUERST.indexOf(a), ib = ZUERST.indexOf(b);
+    if (ia >= 0 || ib >= 0) return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
+    return plan.zeilen.filter((z) => z.profil === a).length - plan.zeilen.filter((z) => z.profil === b).length;
+  });
 
 const gewollt = (arg("profile") || "").split(",").map((s) => s.trim()).filter(Boolean);
 const PROFILE = gewollt.length ? TOUS.filter((p) => gewollt.includes(p)) : TOUS;

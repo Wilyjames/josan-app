@@ -290,7 +290,15 @@ async function zumLnSchirm(page, o) {
 async function reiter(page, label) {
   const r = await page.evaluate((lab) => {
     const nn = (s) => String(s || "").replace(/\s+/g, " ").trim();
-    const ohneBadge = (s) => nn(s).replace(/\s+\d+$/, "");
+    // 17.09.2026 — LE BADGE EST COLLE AU LIBELLE, SANS ESPACE. Mesure du
+    // premier tour des 469 : l ecran offrait « Ohne LN (Zeitraum)52 » et
+    // « Rechnungen52 », et cette fonction ne retirait le compteur que s il
+    // etait precede d un espace (\s+). Cinq fonctions du lot sont sorties
+    // BLOCKED « aucun onglet » alors que l onglet etait sous leurs yeux : la
+    // forme connue « un format qui ne colle pas se lit comme une absence ».
+    // Aucun libelle d onglet de cet ecran ne finit par un chiffre, donc les
+    // chiffres de queue sont TOUJOURS le badge, avec ou sans espace.
+    const ohneBadge = (s) => nn(s).replace(/\s*\d+$/, "");
     const b = [...document.querySelectorAll(".seg2 button")]
       .find((x) => ohneBadge(x.innerText) === nn(lab));
     if (!b) {
@@ -312,7 +320,8 @@ async function reiter(page, label) {
     aktiv = await page.evaluate(() => {
       const nn = (s) => String(s || "").replace(/\s+/g, " ").trim();
       const on = document.querySelector(".seg2 button.on");
-      return on ? nn(on.innerText).replace(/\s+\d+$/, "") : null;
+      // 17.09.2026 — meme badge colle sans espace que dans `ohneBadge` : \s*.
+      return on ? nn(on.innerText).replace(/\s*\d+$/, "") : null;
     });
     if (aktiv && aktiv === n(label)) { await warten(800); return { ok: true, aktiv }; }
   }

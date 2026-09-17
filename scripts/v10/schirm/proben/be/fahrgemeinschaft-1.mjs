@@ -1907,14 +1907,30 @@ async function fahrtenDesTages(page) {
 }
 
 /** Remplit le formulaire (sans le motif du 2e vehicule) et rend ce qui a ete
- *  pose, plus la lecture du formulaire AU REPOS et APRES le chantier. */
-async function fahrtFormularFuellen(page, bs, ort, zeit) {
+ *  pose, plus la lecture du formulaire AU REPOS et APRES le chantier.
+ *  `sekunden` borne l attente du champ du motif apres le remplissage. */
+async function fahrtFormularFuellen(page, bs, ort, zeit, sekunden = 8) {
   const form = await neueFahrtLesen(page);
   if (!form.da) return { ok: false, grund: form.grund, form };
   if (form.selects.length < 2 || form.texte.length < 4) {
     return { ok: false, form,
       grund: `le formulaire « + Neue Fahrt » ne rend pas les champs attendus `
         + `(${form.selects.length} selecteur(s), ${form.texte.length} champ(s) texte au lieu de 2 et 4 au moins)` };
+  }
+  //  LE REPOS N EN EST UN QUE SI LE CHANTIER Y EST VIDE. Mesure du 17.09
+  //  (staging, index-CIuEkZ8H) : la carte de la premiere Fahrt parait des
+  //  l ecriture du blob (broadcast → invalidation), AVANT que `anlegen` ait
+  //  fini d ecrire le Verlauf et vide le formulaire (FahrgemeinschaftBereich.jsx
+  //  l.250). Lu a cet instant, le formulaire portait encore le chantier ET,
+  //  deja, le champ du motif : CINQ champs pris pour « le repos », cinq apres
+  //  le remplissage, et un FAIL qui accusait l application d un champ qu elle
+  //  montrait. Un repos qui porte deja le chantier n est pas une reference.
+  const ruheBaustelle = String(((form.texte.find((x) => x.liste === "fg-baustellen") || form.texte[0]) || {}).wert || "").trim();
+  if (ruheBaustelle) {
+    return { ok: false, form,
+      grund: `le formulaire « + Neue Fahrt » n est pas au repos : le champ du chantier porte deja « ${ruheBaustelle} » `
+        + "(il ne s est pas vide apres la Fahrt precedente, FahrgemeinschaftBereich.jsx l.250) — le nombre de champs "
+        + "libres lu maintenant ne serait pas une reference" };
   }
   //  Le vehicule : la premiere option qui n est pas fermee. Une voiture au
   //  garage ou au TÜV perime reste VISIBLE et desactivee
@@ -1926,16 +1942,48 @@ async function fahrtFormularFuellen(page, bs, ort, zeit) {
   gesetzt.abfahrt = await fahrtFeldSetzen(page, "text", zeit, 1);
   gesetzt.abfahrtsort = await fahrtFeldSetzen(page, "text", ort, 2);
   if (fzFrei.length) gesetzt.fahrzeug = await fahrtFeldSetzen(page, "option", fzFrei[0].text);
-  const nachBaustelle = await neueFahrtLesen(page);
+  //  LE CHAMP DU MOTIF SUIT UN RENDU, PAS LE `dispatchEvent`. Il vient du
+  //  `setForm` du chantier puis d un rendu React : on relit, borne, tant que
+  //  le compte des champs libres n a pas bouge. Passe le delai, l absence est
+  //  la mesure — le verdict ne s en trouve pas affaibli, seulement lu apres
+  //  le rendu et non avant.
+  const t0 = Date.now();
+  let nachBaustelle = await neueFahrtLesen(page);
+  while (nachBaustelle.da && nachBaustelle.texte.length === form.texte.length && Date.now() - t0 < sekunden * 1000) {
+    await warten(300);
+    nachBaustelle = await neueFahrtLesen(page);
+  }
   return { ok: true, form, gesetzt, nachBaustelle,
+    gewartet_s: Math.round((Date.now() - t0) / 100) / 10,
     fahrzeuge_offen: fzFrei.map((x) => x.text),
     fahrzeuge_gesperrt: (fzSelect.optionen || []).filter((x) => x.wert && x.aus).map((x) => x.text),
     //  LE CHAMP DU MOTIF : le formulaire porte QUATRE champs libres au repos
     //  et CINQ quand le motif du deuxieme vehicule parait
-    //  (FahrgemeinschaftBereich.jsx l.555-559). On compte, on n invente pas
-    //  de seuil : la reference est le formulaire au repos, lu a l instant.
+    //  (FahrgemeinschaftBereich.jsx l.557-563). On compte, on n invente pas
+    //  de seuil : la reference est le formulaire au repos (chantier vide,
+    //  verifie plus haut), lu a l instant.
     mehrfeld: nachBaustelle.da && nachBaustelle.texte.length === form.texte.length + 1,
     felder_ruhe: form.texte.length, felder_nach: nachBaustelle.da ? nachBaustelle.texte.length : null };
+}
+
+/** Attend que le formulaire « + Neue Fahrt » soit VIDE (aucun champ libre
+ *  avec une valeur), borne, en ramassant les toasts en chemin : c est le
+ *  signe que « Anlegen » a rendu la main (FahrgemeinschaftBereich.jsx l.250),
+ *  et « Fahrt angelegt ✓ » arrive au meme moment. */
+async function formularLeerAbwarten(page, sekunden = 30) {
+  const vus = new Map();
+  const t0 = Date.now();
+  let form = null;
+  let leer = false;
+  for (;;) {
+    try { for (const t of await toasts(page)) if (t && t.text) vus.set(t.typ + "|" + t.text, t); } catch { /* page occupee */ }
+    try { form = await neueFahrtLesen(page); } catch { form = null; }
+    leer = !!(form && form.da && form.texte.every((x) => !String(x.wert || "").trim()));
+    if (leer || Date.now() - t0 > sekunden * 1000) break;
+    await warten(350);
+  }
+  return { ok: leer, werte: form && form.da ? form.texte.map((x) => x.wert) : null,
+    toasts: [...vus.values()], dauer_s: Math.round((Date.now() - t0) / 100) / 10 };
 }
 
 /** Pose le conducteur puis clique « Anlegen », et attend MA ligne. Rend aussi
@@ -2073,23 +2121,39 @@ async function fahrtLauf(page, o, g, bs, zeit, lu) {
       grund: err ? `l application refuse la creation : ${refus}` : `aucune Fahrt n est apparue a l ecran : ${refus}` };
   }
   lu.erste.angelegt = { fahrer: v1.fahrer, name: v1.karte.name, chips: v1.karte.chips, fakten: v1.karte.fakten };
-  //  Le formulaire doit s etre vide (FahrgemeinschaftBereich.jsx l.250).
-  const leer = await neueFahrtLesen(page);
-  lu.erste.formular_zurueckgesetzt = leer.da ? leer.texte.map((x) => x.wert) : null;
+  //  Le formulaire doit s etre vide (FahrgemeinschaftBereich.jsx l.250) — et
+  //  il se vide APRES la carte, pas avec elle : la carte parait des
+  //  l ecriture du blob, le `setForm` vient quand `anlegen` a aussi ecrit le
+  //  Verlauf. Mesure du 17.09 : lu a 1,1 s, le formulaire portait encore le
+  //  chantier, et le champ du motif avec lui — la seconde Fahrt se mesurait
+  //  contre un « repos » qui n en etait pas un. On attend le vide, borne ;
+  //  s il ne vient pas, « Anlegen » n a pas rendu la main, et on le dit.
+  const zurueck = await formularLeerAbwarten(page, 30);
+  lu.erste.formular_zurueckgesetzt = zurueck.werte;
+  lu.erste.formular_leer_nach_s = zurueck.dauer_s;
+  lu.erste.toasts_nach_anlage = zurueck.toasts.map((t) => t.text);
+  if (!zurueck.ok) {
+    return { statut: "FAIL",
+      grund: `la Fahrt vers « ${bs} » est a l ecran, mais le formulaire « + Neue Fahrt » garde ses valeurs `
+        + `${zurueck.dauer_s} s apres (${(zurueck.werte || []).filter(Boolean).map((x) => `« ${x} »`).join(", ") || "?"}) : `
+        + "le vidage de FahrgemeinschaftBereich.jsx l.250 n est pas venu — « Anlegen » n a pas rendu la main ou a jete "
+        + `apres l ecriture (toasts vus : ${zurueck.toasts.map((t) => `« ${KUERZEN(t.text, 80)} »`).join(", ") || "aucun"})` };
+  }
 
   // ---- ② LA SECONDE : le champ DOIT paraitre, et le refus DOIT venir ----
   const ort2 = `${FAHRT_ORT(g)} #2`;
   lu.zweite = { abfahrtsort: ort2 };
   const f2 = await fahrtFormularFuellen(page, bs, ort2, zeit);
-  lu.zweite.formular = { felder_ruhe: f2.felder_ruhe, felder_nach: f2.felder_nach, ok: f2.ok };
+  lu.zweite.formular = { felder_ruhe: f2.felder_ruhe, felder_nach: f2.felder_nach, gewartet_s: f2.gewartet_s, ok: f2.ok };
   if (!f2.ok) return { statut: "FAIL", grund: `le formulaire n est plus lisible pour la seconde Fahrt : ${f2.grund}` };
   lu.zweite.gesetzt = f2.gesetzt;
   lu.zweite.mehrfahrzeug_feld = { erwartet: true, gelesen: f2.mehrfeld };
   if (!f2.mehrfeld) {
     return { statut: "FAIL",
       grund: `une Fahrt du ${tag} dessert deja « ${bs} », et le champ « Warum ein weiteres Fahrzeug? (Pflicht) » ne `
-        + `parait pas (${f2.felder_nach} champ(s) libre(s), autant qu au repos). Le controle du deuxieme vehicule que `
-        + "la fiche place dans ses Etapes n a alors aucun moyen d etre rempli a l ecran" };
+        + `parait pas (${f2.felder_nach} champ(s) libre(s) ${f2.gewartet_s} s apres le remplissage, contre `
+        + `${f2.felder_ruhe} au repos, chantier vide). Le controle du deuxieme vehicule que la fiche place dans ses `
+        + "Etapes n a alors aucun moyen d etre rempli a l ecran" };
   }
   //  LE BORD, JOUE DANS LE VRAI SENS : « Anlegen » SANS le motif doit etre
   //  refuse, mot pour mot (repository.js l.64-65).

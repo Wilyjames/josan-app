@@ -107,7 +107,15 @@ export async function naviZu(page, o, gruppe, eintrag, opts = {}) {
   //  emprunte la MEME classe `.side-grp-items`, et ses entrees sont des NOMS DE
   //  SALARIES — jamais une entree de navigation.
   const clique = await evaluateGeduldig(page, (e, g, vue) => {
-    const nu = (s) => String(s || "").replace(/\s+/g, " ").trim().replace(/\s+\d+$/, "");
+    // 17.09.2026 — LE BADGE EST COLLE AU LIBELLE, SANS ESPACE. Premier tour
+    // des 469 : l ecran rendait « Ohne LN (Zeitraum)52 », « Rechnungen52 »,
+    // et ce helper, par lequel TOUTES les recettes atteignent leurs ecrans,
+    // ne retirait le compteur que precede d un espace. Une entree de menu qui
+    // porte un badge se lisait alors « absente », et tout le profil rendait
+    // « ecran non atteint » — un rouge de cadre pris pour une session tombee.
+    // Aucun libelle de menu ne finit par un chiffre : \s* retire le badge
+    // dans les deux cas.
+    const nu = (s) => String(s || "").replace(/\s+/g, " ").trim().replace(/\s*\d+$/, "");
     const enTete = (d) => { const h = d.querySelector(".side-grp-h"); return h ? nu(h.innerText).toUpperCase() : ""; };
     const grpEl = [...document.querySelectorAll(".side-grp:not(.mvs-grp)")]
       .find((d) => enTete(d).includes(String(g || "").toUpperCase()));
@@ -157,7 +165,8 @@ export async function naviZu(page, o, gruppe, eintrag, opts = {}) {
   //  qui peine. C'est la regle de la maison — attendre le FAIT, jamais une
   //  duree (REZEPTE §7.7).
   // ============================================================
-  const sansBadge = (s) => String(s || "").replace(/\s+/g, " ").trim().replace(/\s+\d+$/, "");
+  // 17.09.2026 — meme correction que `nu` plus haut : le badge est colle.
+  const sansBadge = (s) => String(s || "").replace(/\s+/g, " ").trim().replace(/\s*\d+$/, "");
   const lireAktiv = () => page.evaluate(() => {
     const b = document.querySelector(".side-grp-items button.on");
     return b ? (b.innerText || "").replace(/\s+/g, " ").trim() : null;

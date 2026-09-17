@@ -110,7 +110,10 @@ const aktivesMenue = (page) => page.evaluate(() => {
   const b = document.querySelector(".side-grp-items button.on");
   if (!b) return { text: null, vue: null };
   return {
-    text: (b.innerText || "").replace(/\s+/g, " ").trim().replace(/\s+\d+$/, ""),
+    // 17.09.2026 — le badge de compte est COLLE au libelle (« Rechnungen52 ») :
+    // \s+ exigeait un espace et lisait l entree comme absente. \s* le retire
+    // dans les deux cas ; aucun libelle de la maison ne finit par un chiffre.
+    text: (b.innerText || "").replace(/\s+/g, " ").trim().replace(/\s*\d+$/, ""),
     vue: b.getAttribute("data-view") || null,
   };
 });
