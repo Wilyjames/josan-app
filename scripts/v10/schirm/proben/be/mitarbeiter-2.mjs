@@ -1335,7 +1335,16 @@ export const GESTE = {
   // ============================================================
   "mitarbeiter-kraftstoff-anfrage": async (page, o, g) => {
     const anker = "mitarbeiter-kraftstoff-anfrage";
-    const marque = MARQUE(anker);
+    // LA SEMENCE DU LOT KRAFTSTOFF (17.09). Le Leitstand (kraftstoff-1.mjs)
+    // ne decide, ne refuse, ne rouvre et ne corrige QUE des Anfragen dont un
+    // texte visible porte « BE-KS1 » : le profil kraftstoff ne peut pas en
+    // deposer lui-meme (KraftstoffAnfrage.jsx), seul un Mitarbeiter le
+    // peut. Ce motif est ecrit dans la Besonderheit et dans chaque detour,
+    // et LeitstandAnfragen.jsx les rend tous deux (l.228, l.235) : la marque
+    // de cette recette porte donc aussi le mot du lot Kraftstoff, et les
+    // vingt ancres du Leitstand se jouent sur cet objet-la, jamais sur un
+    // dossier de la campagne.
+    const marque = `${MARQUE(anker)} · BE-KS1`;
 
     // D abord la liste : la marque y est-elle deja ?
     const liste = await kraftstoffBereich(page, o, 0);
