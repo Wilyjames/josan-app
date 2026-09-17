@@ -210,12 +210,25 @@ async function toastWache(page) {
   return page.evaluate(() => {
     if (window.__beToastWache) return (window.__beToasts || []).length;
     window.__beToasts = [];
+    //  UN TOAST SE COMPTE PAR ÉLÉMENT, PAS PAR TEXTE. La guette dédoublonnait
+    //  autrefois sur (texte, type) pour toute la vie de la page : le second
+    //  « ✓ Bestätigt — gute Fahrt! » d'un même lauf (la paire ✓/↩ puis sa
+    //  remise en état) ou un signalement rejoué dans la même page étaient
+    //  retenus une fois pour toutes, et le geste suivant lisait « aucun toast »
+    //  devant un toast bien réel. Chaque `div[data-testid=toast]` que React
+    //  monte est un nœud neuf (clé = id du toast, App.jsx l.1920) : on le
+    //  retient UNE fois, par identité, et deux toasts identiques à deux
+    //  instants différents comptent pour deux.
+    window.__beToastGesehen = new WeakSet();
     const sammeln = () => {
       for (const t of document.querySelectorAll("[data-testid=toast]")) {
+        if (window.__beToastGesehen.has(t)) continue;
         const o = { typ: t.getAttribute("data-typ") || "",
-          text: String(t.innerText || "").replace(/\s+/g, " ").trim().slice(0, 240) };
+          text: String(t.innerText || "").replace(/\s+/g, " ").trim().slice(0, 240),
+          zeit: Date.now() };
         if (!o.text) continue;
-        if (!window.__beToasts.some((x) => x.text === o.text && x.typ === o.typ)) window.__beToasts.push(o);
+        window.__beToastGesehen.add(t);
+        window.__beToasts.push(o);
       }
     };
     window.__beToastWache = new MutationObserver(sammeln);
@@ -235,6 +248,28 @@ async function toastSeit(page, marke, sekunden = 12) {
     await warten(300);
   }
 }
+
+/** LA MÊME GUETTE, MAIS ELLE NE SE CLÔT QUE SUR LE TOAST DU GESTE. `toastSeit`
+ *  rend au PREMIER toast venu : un avis de sentinelle ou de version aurait
+ *  clos l'attente avant la réponse de la porte. Ici on attend jusqu'à ce
+ *  qu'un toast satisfasse `passt` (ou que le délai tombe), et on rend AUSSI
+ *  le temps mis : sur un staging où trois voies écrivent en même temps, la
+ *  chaîne « Verlauf + cloches » qui précède un toast dure des dizaines de
+ *  secondes (voir ⑦ ci-dessous), et cette durée est une mesure, pas un
+ *  hasard. Rend { toasts, nach_s }. */
+async function toastAbwarten(page, marke, sekunden, passt) {
+  const t0 = Date.now();
+  const fin = t0 + sekunden * 1000;
+  for (;;) {
+    const l = await page.evaluate((m) => (window.__beToasts || []).slice(m), marke);
+    if (l.some(passt) || Date.now() > fin) return { toasts: l, nach_s: Math.round((Date.now() - t0) / 1000) };
+    await warten(400);
+  }
+}
+
+/** Le toast qu'un geste attend : la réponse de sa porte, en bien (« ✓ … »)
+ *  ou en mal (`data-typ` err/warn). Rien d'autre ne clôt la guette. */
+const toastAntwort = (t) => t.typ === "err" || t.typ === "warn" || t.text.startsWith("✓");
 
 /** Un toast que le CODE a préfixé d'un « ✓ » : c'est le seul morceau de ces
  *  messages que `tt()` ne traduit pas (App.jsx l.13679, l.13749, l.13783,
@@ -389,8 +424,17 @@ const fgKlick = (page, karteIndex, picto) => page.evaluate(({ i, p }) => {
 
 /** Attend qu'une carte satisfasse `pruefung` (exprimée côté Node sur l'objet
  *  rendu par `fgKarten`), en la retrouvant par son TITRE : l'index peut
- *  bouger quand une autre carte se rafraîchit. */
-async function fgAbwarten(page, titel, pruefung, sekunden = 60) {
+ *  bouger quand une autre carte se rafraîchit.
+ *
+ *  `neuLaden: false` — NE PAS RECHARGER AU BOUT DU DÉLAI. Un rechargement
+ *  coupe tout ce que la page a encore en main : la file `sSeriell` de la
+ *  clé (storage.js l.1233-1241), les cloches en cours d'envoi, le toast qui
+ *  n'est pas encore venu. Le second tour l'a mesuré : le ✓ attendait dans
+ *  la file derrière le ↩, le rechargement à 75 s a tué la file, et l'écran a
+ *  été accusé de ne pas relire un fait qui n'avait jamais pu s'écrire. Un
+ *  appelant qui n'a pas encore lu ses toasts ni vu retomber les écritures
+ *  passe donc `neuLaden: false`, et recharge lui-même, après. */
+async function fgAbwarten(page, titel, pruefung, sekunden = 60, { neuLaden: darfNeuLaden = true } = {}) {
   const t0 = Date.now();
   const fin = t0 + sekunden * 1000;
   let k = null;
@@ -401,6 +445,7 @@ async function fgAbwarten(page, titel, pruefung, sekunden = 60) {
     if (Date.now() > fin) break;
     await warten(900);
   }
+  if (!darfNeuLaden) return { ok: false, karte: k, dauer_s: Math.round((Date.now() - t0) / 1000), neu: false };
   //  REZEPTE §7.14 : un rafraîchissement manqué se MESURE, il ne se confond
   //  pas avec un fait absent. On recharge une fois, et on le dit.
   await neuLaden(page);
@@ -408,6 +453,42 @@ async function fgAbwarten(page, titel, pruefung, sekunden = 60) {
   k = l.find((x) => x.titel === titel) || null;
   return { ok: !!(k && pruefung(k)), karte: k, dauer_s: Math.round((Date.now() - t0) / 1000), neu: true };
 }
+
+/** UN PICTO DE LA PAIRE, DU CLIC À LA RELECTURE, SANS RIEN COUPER. La porte
+ *  d'un picto ne rend la main qu'après TOUTE sa chaîne : `empfangZurueckziehen`
+ *  (repository.js l.1077-1104) écrit, journalise, invalide (la carte change
+ *  ICI, à 3 s), puis `meldeTeilnehmer` (l.559-580) envoie jusqu'à cinq
+ *  cloches, chacune relisant et réécrivant toute la liste `state:notifv2`
+ *  (notifications/repository.js l.771-790) sous les collisions des autres
+ *  voies ; le toast (App.jsx l.13953, l.13924) ne vient qu'après. Et la porte
+ *  suivante sur la même clé ATTEND dans la file `seriellesRepository(FAHRGN_KEY)`
+ *  (repository.js l.1232-1233). Donc, dans l'ordre : ① le toast de la porte,
+ *  jusqu'à 90 s ; ② la carte, sans recharger ; ③ les écritures retombées ;
+ *  ④ seulement alors, si la carte n'a pas suivi, UN rechargement et une
+ *  dernière lecture. Rend tout ce qui a été mesuré. */
+async function fgPictoRelesen(page, titel, picto, marke) {
+  const ziel = picto === "✓" ? "↩" : "✓";
+  const pruefung = (x) => x.pictos.includes(ziel) && !x.pictos.includes(picto);
+  const t = await toastAbwarten(page, marke, 90, toastAntwort);
+  const bon = toastErfolg(t.toasts), mauvais = toastFehler(t.toasts);
+  let r = await fgAbwarten(page, titel, pruefung, bon ? 20 : 30, { neuLaden: false });
+  const ruhe = await schreibungenRuhen(page, 90);
+  let neu = false;
+  if (!r.ok && !mauvais) {
+    neu = true;
+    await neuLaden(page);
+    r = await fgAbwarten(page, titel, pruefung, 12, { neuLaden: false });
+  }
+  return { ok: r.ok, bon, mauvais, toasts: t.toasts, toast_nach_s: t.nach_s, karte: r.karte,
+    dauer_s: r.dauer_s, neu_geladen: neu, ruhe,
+    pictos_nachher: r.karte ? r.karte.pictos : null, chip_nachher: r.karte ? r.karte.chip : null };
+}
+
+/** Ce que les pictogrammes d'une carte disent, pour un `grund` lisible : « ⚠ »
+ *  est le bouton « Problem melden », TOUJOURS rendu (App.jsx l.13955-13956) ;
+ *  il n'est ni un conflit ni un état. Le seul état lisible est ✓ (aucune
+ *  Zusage de cet homme) contre ↩ (sa Zusage est posée). */
+const pictosWort = (p) => `${(p || []).join(" ") || "aucun"} (⚠ = le bouton « Problem melden », toujours présent ; ✓ = pas de Zusage, ↩ = Zusage posée)`;
 
 // ------------------------------------------------------------
 //  ⑤  LA CLOCHE, sans un mot non plus (NotificationCenter.jsx l.253-258 :
@@ -433,10 +514,86 @@ const glockeLesen = (page) => page.evaluate(() => {
     bestaetigen: !!it.querySelector("button.nc-akt-bestaetigen"),
     ablehnen: !!it.querySelector("button.nc-akt-ablehnen"),
     grundfeld: !!it.querySelector("input.nc-grund"),
+    //  Une ligne peut vivre DANS un groupe (voir `glockeEntfalten`) : on le dit.
+    in_gruppe: !!it.closest(".nc-gruppe"),
   }));
+  const gruppen = [...panel.querySelectorAll(".nc-gruppe")];
   return { offen: true, anzahl: items.length, items,
-    leer: !!panel.querySelector(".nc-leer") };
+    leer: !!panel.querySelector(".nc-leer"),
+    //  Ce que le panneau annonce lui-même : le compte « Zu erledigen »
+    //  (NotificationCenter.jsx l.464, `<i>`), le nombre de groupes rendus et
+    //  ceux encore repliés (un groupe replié n'a AUCUN `.nc-item` sous lui).
+    zu_erledigen: n(((panel.querySelector(".nc-sec i") || {}).innerText) || ""),
+    gruppen: gruppen.length,
+    gruppen_zu: gruppen.filter((g) => !g.querySelector(".nc-item")).length,
+    periode: n(((panel.querySelector(".nc-filter button.on") || {}).innerText) || "") };
 });
+
+/** LE PANNEAU CACHE CE QU'IL REGROUPE, ET LA RECETTE NE LE VOYAIT PAS.
+ *  Le second tour lisait 15 `.nc-item`, tous « erledigt », sous un badge à
+ *  47 : les quinze étaient la section « Infos ». La section « Zu erledigen »
+ *  — celle où vit une Zuweisung non lue, `wichtig` (repository.js l.117,
+ *  logic.js l.216-222) — n'avait AUCUN `.nc-item` dans le DOM : à partir de
+ *  six lignes (GRUPPE_AB, NotificationCenter.jsx l.30, l.330-331) la cloche
+ *  rend des `.nc-gruppe` REPLIÉS, dont les lignes ne se montent qu'une fois
+ *  l'en-tête cliqué (l.285-304 : `offen && g.meldungen.map(...)`). Et la
+ *  période par défaut est « woche » (l.314) ; `ergaenzeOffene` (logic.js
+ *  l.408-413) y remet bien les non-lues, mais on ne joue pas un geste sur une
+ *  fenêtre qu'on n'a pas ouverte en entier.
+ *  On pose donc la période « Alle » — le 4e onglet du `.nc-filter`, par
+ *  POSITION (PERIODEN l.28 : tag, woche, monat, alle ; le libellé est
+ *  traduit) —, puis « einzeln zeigen » (`.nc-modus`, l.465-469) et, s'il
+ *  restait un groupe replié, son en-tête `.nc-gruppe-h`. Et on MESURE
+ *  l'effet : plus aucun groupe replié, des lignes en plus. */
+async function glockeEntfalten(page) {
+  const schritt = (was) => page.evaluate((was) => {
+    const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+    const panel = document.querySelector(".nbell-panel");
+    if (!panel) return { ok: false, grund: "le panneau `.nbell-panel` s'est refermé pendant le dépliage" };
+    const zaehlung = () => ({
+      items: panel.querySelectorAll(".nc-item").length,
+      gruppen: panel.querySelectorAll(".nc-gruppe").length,
+      gruppen_zu: [...panel.querySelectorAll(".nc-gruppe")].filter((g) => !g.querySelector(".nc-item")).length,
+      zu_erledigen: n(((panel.querySelector(".nc-sec i") || {}).innerText) || ""),
+      periode: n(((panel.querySelector(".nc-filter button.on") || {}).innerText) || ""),
+    });
+    if (was === "periode") {
+      const tabs = [...panel.querySelectorAll(".nc-filter button")];
+      const alle = tabs[3] || null;
+      if (!alle) return { ok: false, grund: `le filtre de période ne porte que ${tabs.length} onglet(s), le 4e (« Alle ») est attendu`, ...zaehlung() };
+      const war = /\bon\b/.test(String(alle.className || ""));
+      if (!war) alle.click();
+      return { ok: true, geklickt: !war, ...zaehlung() };
+    }
+    if (was === "modus") {
+      const b = panel.querySelector(".nc-modus");
+      if (b && panel.querySelector(".nc-gruppe")) { b.click(); return { ok: true, geklickt: true, ...zaehlung() }; }
+      return { ok: true, geklickt: false, ...zaehlung() };
+    }
+    if (was === "gruppen") {
+      let k = 0;
+      for (const g of panel.querySelectorAll(".nc-gruppe")) {
+        if (g.querySelector(".nc-item")) continue;
+        const h = g.querySelector(".nc-gruppe-h");
+        if (h) { h.click(); k++; }
+      }
+      return { ok: true, geoeffnet: k, ...zaehlung() };
+    }
+    return { ok: true, ...zaehlung() };
+  }, was);
+  const periode = await schritt("periode");
+  if (!periode.ok) return { ok: false, grund: periode.grund, periode };
+  await warten(700);
+  const modus = await schritt("modus");
+  await warten(700);
+  const gruppen = await schritt("gruppen");
+  await warten(700);
+  const nachher = await schritt("lesen");
+  if (!nachher.ok) return { ok: false, grund: nachher.grund, periode, modus, gruppen };
+  //  L'effet, jamais le clic : il ne reste aucun groupe replié.
+  return { ok: nachher.gruppen_zu === 0, periode, modus, gruppen, nachher,
+    grund: nachher.gruppen_zu === 0 ? null : `${nachher.gruppen_zu} groupe(s) encore replié(s) après le dépliage` };
+}
 
 const glockeKlick = (page, i, kind) => page.evaluate(({ i, kind }) => {
   const panel = document.querySelector(".nbell-panel");
@@ -1168,12 +1325,35 @@ export const GESTE = {
   //  attribué, le bouton reste disponible quand même. »
   //
   //  LA PREUVE N'A QU'UN ENDROIT, ET CE N'EST PAS UN OUBLI : le toast nomme
-  //  EXACTEMENT les destinataires prévenus (App.jsx l.13679-13680, la liste
+  //  EXACTEMENT les destinataires prévenus (App.jsx l.13820-13821, la liste
   //  UNTERKUNFT_PROBLEM_EMPFAENGER lue DANS la liste, jamais recopiée). Le
   //  Mitarbeiter n'a aucun écran qui relise les problèmes signalés : le
   //  traitement vit chez le profil Unterkunft, et §10 interdit de montrer ici
   //  quoi que ce soit de plus. On lit donc le toast, et on lit aussi que la
   //  boîte s'est bien fermée (le geste est allé au bout).
+  //
+  //  ⑦ LE TOAST VIENT APRÈS UNE CHAÎNE, ET LA CHAÎNE EST LONGUE SOUS CHARGE.
+  //  Après un motif validé, `problemMelden` (App.jsx l.13805-13822) n'a que
+  //  deux voix : « ✓ Gemeldet — informiert: … » quand `unterkunftProblemMelden`
+  //  a rendu (l.13820), un toast `err` quand elle a jeté (l.13822). Or cette
+  //  porte (unterkunft/repository.js l.1479-1489) enchaîne une lecture, une
+  //  ligne de Verlauf — `logEreignis` relit et réécrit TOUT `state:eventlog`
+  //  dans sa file `sSeriell` (verlauf.js l.120-146) — puis TROIS cloches,
+  //  chacune relisant et réécrivant toute la liste `state:notifv2` de
+  //  l'entreprise (notifications/repository.js l.771-790) ; deux clés que
+  //  chaque voie du balayage écrit sans cesse, avec dix reprises par
+  //  collision (storage.js l.1219-1231). Le second tour attendait 25 s et a
+  //  accusé l'app de silence : la mesure s'arrêtait avant la réponse.
+  //  On attend donc la RÉPONSE de la porte (bonne ou mauvaise), longtemps ;
+  //  si elle tarde encore, on regarde si la page ÉCRIT toujours
+  //  (`__josanInFlight`) et on prolonge tant qu'elle écrit. Un silence qui
+  //  survit à tout cela, écritures retombées, est alors un vrai défaut de
+  //  l'app — « un refus exige son motif » (09.08) — et il est nommé avec ses
+  //  chiffres.
+  //  Et le signalement d'hier n'y change rien : `kv.sende` ne dédoublonne que
+  //  sur un `id` fourni par l'émetteur (l.782-786), et `unterkunftProblemMelden`
+  //  n'en donne aucun — chaque signalement est une cloche neuve et un toast
+  //  neuf. Il n'y a pas de « déjà dit » silencieux à relire ici.
   // ----------------------------------------------------------
   "mitarbeiter-unterkunft": async (page) => {
     await zumProfil(page);
@@ -1186,25 +1366,42 @@ export const GESTE = {
     const k = await am(page, { picto: "🏠", tun: "klicken", sel: "button", beginnt: "⚠" });
     if (!k.ok) {
       return { statut: "BLOCKED", lu: { sek, klick: k },
-        grund: `le bouton « ⚠ Problem melden » n'est pas actionnable : ${k.grund}. Il devrait exister avec OU sans logement attribué (App.jsx l.13703 et l.13709)` };
+        grund: `le bouton « ⚠ Problem melden » n'est pas actionnable : ${k.grund}. Il devrait exister avec OU sans logement attribué (App.jsx l.13844 et l.13850)` };
     }
     const box = await frageAbwarten(page, 10);
-    if (!box) return { statut: "FAIL", lu: { sek, klick: k }, grund: "le clic sur « ⚠ » n'a ouvert aucune boîte `frage()` en 10 s ; le motif est pourtant Pflicht (App.jsx l.13666-13669)" };
+    if (!box) return { statut: "FAIL", lu: { sek, klick: k }, grund: "le clic sur « ⚠ » n'a ouvert aucune boîte `frage()` en 10 s ; le motif est pourtant Pflicht (App.jsx l.13807-13810)" };
     const f = await frageBoxAusfuellen(page, MOTIF("signalement de problème d'hébergement (chauffage, clés, place, propreté)"));
     if (!f.ok || !f.valide) {
       return { statut: "FAIL", lu: { sek, klick: k, box, f },
         grund: `la boîte de motif ne s'est pas validée : ${f.grund || "le bouton principal `.frage-box .m-actions button.btn-prim` est absent ou resté fermé"}` };
     }
-    const toasts = await toastSeit(page, m, 25);
+    //  ① la réponse de la porte, jusqu'à 60 s ; ② si rien, tant que la page
+    //  écrit encore, on prolonge (jusqu'à 90 s d'écritures), puis 20 s de plus.
+    const t0 = Date.now();
+    let antwort = await toastAbwarten(page, m, 60, toastAntwort);
+    let schreib = null;
+    if (!antwort.toasts.some(toastAntwort)) {
+      schreib = await schreibungenAbwarten(page, 90);
+      antwort = await toastAbwarten(page, m, 20, toastAntwort);
+    }
+    const toasts = antwort.toasts;
+    const toastNachS = Math.round((Date.now() - t0) / 1000);
     const bon = toastErfolg(toasts), mauvais = toastFehler(toasts);
     const zu = await page.evaluate(() => !document.querySelector(".frage-box"));
     const lu = { unterkunft_zugeordnet: zugeordnet, karte: sek.text.slice(0, 260),
-      klick: k, frage: box, motif_validiert: f, toasts, frage_geschlossen: zu,
+      klick: k, frage: box, motif_validiert: f, toasts, toast_nach_s: toastNachS,
+      schreibungen_nach_dem_motiv: schreib, frage_geschlossen: zu,
       empfaenger_aus_dem_toast: bon ? bon.text : null,
       wo: "le Mitarbeiter n'a par doctrine (§10) aucun écran qui relise un problème signalé : le toast qui NOMME les destinataires est la seule relecture que l'app lui offre" };
 
     if (mauvais) return { statut: "FAIL", lu, grund: `l'écran refuse le signalement : « ${mauvais.text} » (toast ${mauvais.typ})` };
-    if (!bon) return { statut: "FAIL", lu, grund: `aucun toast « ✓ Gemeldet — informiert: … » en 25 s après la validation du motif ; toasts lus : ${JSON.stringify(toasts).slice(0, 220) || "aucun"}` };
+    if (!bon) {
+      return { statut: "FAIL", lu,
+        grund: `après la validation du motif (boîte ${zu ? "refermée" : "ENCORE ouverte"}), l'écran n'a rien dit en ${toastNachS} s : ni « ✓ Gemeldet — informiert: … » (App.jsx l.13820) ni un toast d'erreur (l.13822)`
+          + (schreib ? ` ; écritures en vol à la fin de l'attente : ${schreib.ok ? "aucune (retombées à zéro)" : `${schreib.inFlight} encore en vol après ${schreib.sekunden} s`}` : "")
+          + ` ; toasts lus entre-temps : ${JSON.stringify(toasts).slice(0, 220) || "aucun"}. `
+          + `La porte unterkunftProblemMelden (unterkunft/repository.js l.1479-1489) doit rendre ou jeter ; un silence qui survit aux écritures retombées est un défaut de l'app (« un refus exige son motif », 09.08)` };
+    }
     return { statut: "PASS", lu };
   },
 
@@ -1230,9 +1427,17 @@ export const GESTE = {
   //  au pupitre l'engagement qu'il doit remettre — comme la langue de
   //  « mitarbeiter-sprache-notfall ».
   //
-  //  « ⚠ Problem melden » n'écrit qu'un fgProblem (l.13814) : le statut ne
-  //  bouge pas, donc la carte non plus. Sa seule relecture est le toast, qui
-  //  NOMME les destinataires (FG_PROBLEM_EMPFAENGER, l.13749).
+  //  « ⚠ Problem melden » n'écrit qu'un fgProblem (App.jsx l.13955-13956,
+  //  `melden` l.13875-13892) : le statut ne bouge pas, donc la carte non
+  //  plus. Sa seule relecture est le toast, qui NOMME les destinataires
+  //  (FG_PROBLEM_EMPFAENGER, l.13890-13891). Et son picto est TOUJOURS là :
+  //  « ✓ ⚠ » sur une carte ne dit pas un conflit, il dit « pas de Zusage »
+  //  plus le bouton du signalement (voir `pictosWort`).
+  //
+  //  LA PAIRE SE JOUE AU RYTHME DE LA PORTE, PAS DU CLIC. Le second tour a
+  //  cliqué ✓ six secondes après ↩ : le ↩ envoyait encore ses cloches, le ✓
+  //  attendait derrière lui dans la file de la clé, et le rechargement à
+  //  75 s a tout coupé. Le détail et les lignes sont dans `fgPictoRelesen`.
   //
   //  « ✗ KANN NICHT MITFAHREN » NE SE JOUE JAMAIS SUR UN ÉQUIPAGE DU MONDE.
   //  Le bouton appelle `fgProblemRepository.melden()` PUIS
@@ -1264,18 +1469,32 @@ export const GESTE = {
     const rot = (k) => !!(k.chip && /\brot\b/.test(k.chip.klasse));
     const haupt = karten.find((k) => !rot(k)) || karten[0];
     const gespielt = [], offen = [];
+    //  UNE CONTRADICTION N'EST PAS UNE PORTE ABSENTE. Quand un picto a été
+    //  cliqué, son motif validé, et que l'écran ne relit pas le changement
+    //  une fois la porte revenue et les écritures retombées, c'est l'app qui
+    //  a tort : FAIL, jamais BLOCKED. `paarWiderspruch` retient le premier
+    //  cas, avec ses chiffres, pour le verdict.
+    let paarWiderspruch = null;
     //  L'état de départ de la carte : c'est LUI qu'il faudra retrouver.
     const pictosVorher = (haupt.pictos || []).join(" ");
     const lu = { karten: karten.map((k) => ({ titel: k.titel, chip: k.chip, pictos: k.pictos })),
-      gewaehlt: haupt.titel, pictos_vorher: haupt.pictos };
+      gewaehlt: haupt.titel, pictos_vorher: haupt.pictos,
+      //  CE QUE L'ÉCRAN RELIT AVANT TOUT GESTE : un ↩ offert dit que la Zusage
+      //  de cet homme est POSÉE (empfangen[<lui>], App.jsx l.13942) — par un
+      //  tour précédent de cette recette ou par le monde ; un ✓ offert dit
+      //  qu'elle ne l'est pas (l.13920). Le second tour a trouvé « ↩ ⚠ » :
+      //  la Zusage d'hier était là, et l'écran la relisait. On le note, et
+      //  la paire se joue dans l'ordre que cet état impose.
+      zusage_vorher: haupt.pictos.includes("↩") ? "posée — l'écran la relit par le ↩ offert"
+        : haupt.pictos.includes("✓") ? "absente — l'écran offre le ✓" : "illisible : ni ✓ ni ↩" };
 
     // ── ① / ② la paire ✓ / ↩, dans l'ordre que l'état impose ──
     if (rot(haupt)) {
-      offen.push(`✓ Ich komme et ↩ Doch nicht mitfahren : la seule carte disponible est déjà en « Problem » (puce ${haupt.chip.klasse}) ; l'app n'offre alors NI ✓ NI ↩ (les deux exigent status === "Bestätigt", App.jsx l.13779 et l.13801)`);
+      offen.push(`✓ Ich komme et ↩ Doch nicht mitfahren : la seule carte disponible est déjà en « Problem » (puce ${haupt.chip.klasse}) ; l'app n'offre alors NI ✓ NI ↩ (les deux exigent status === "Bestätigt", App.jsx l.13920 et l.13942)`);
     } else {
       const reihe = haupt.pictos.includes("✓") ? ["✓", "↩"] : haupt.pictos.includes("↩") ? ["↩", "✓"] : [];
       if (!reihe.length) {
-        offen.push(`✓ / ↩ : la carte « ${haupt.titel} » ne porte ni ✓ ni ↩ ; pictogrammes lus : ${haupt.pictos.join(" ") || "aucun"}. « ↩ Doch nicht mitfahren » ne se monte que si la porte fahrgemeinschaftenRepository.empfangZurueckziehen existe (App.jsx l.13802)`);
+        offen.push(`✓ / ↩ : la carte « ${haupt.titel} » ne porte ni ✓ ni ↩ ; pictogrammes lus : ${pictosWort(haupt.pictos)}. « ↩ Doch nicht mitfahren » ne se monte que si la porte fahrgemeinschaftenRepository.empfangZurueckziehen existe (App.jsx l.13943)`);
       } else {
         for (const picto of reihe) {
           const m = await toastWache(page);
@@ -1284,7 +1503,7 @@ export const GESTE = {
           const k = await fgKlick(page, aktuell.i, picto);
           if (!k.ok) { offen.push(`${picto} : ${k.grund}`); continue; }
           if (picto === "↩") {
-            //  Le retrait exige un motif Pflicht (App.jsx l.13805-13809).
+            //  Le retrait exige un motif Pflicht (App.jsx l.13946-13950).
             const box = await frageAbwarten(page, 10);
             if (!box) { offen.push("↩ : aucune boîte `frage()` en 10 s alors que le motif est Pflicht"); continue; }
             const f = await frageBoxAusfuellen(page, MOTIF("retrait d'engagement au covoiturage, immédiatement suivi d'un nouvel engagement"));
@@ -1292,14 +1511,32 @@ export const GESTE = {
           }
           //  La preuve : le bouton posé cède la place à l'autre. C'est le seul
           //  signe visible de `empfangen[<lui>]`, et il ne se traduit pas.
-          const ziel = picto === "✓" ? "↩" : "✓";
-          const r = await fgAbwarten(page, haupt.titel, (x) => x.pictos.includes(ziel) && !x.pictos.includes(picto), 75);
-          const t = await toastSeit(page, m, 5);
-          const eintrag = { picto, klick: k, toasts: t, dauer_s: r.dauer_s, neu_geladen: r.neu,
-            pictos_nachher: r.karte ? r.karte.pictos : null, chip_nachher: r.karte ? r.karte.chip : null };
+          //  ET ON NE PASSE AU PICTO SUIVANT QU'UNE FOIS LA PORTE REVENUE : le
+          //  second tour cliquait ✓ six secondes après ↩, pendant que le ↩
+          //  envoyait encore ses cloches ; le ✓ attendait dans la file de la
+          //  clé, le rechargement à 75 s a tué la file, et l'écran a été
+          //  accusé à tort (voir `fgPictoRelesen`).
+          const r = await fgPictoRelesen(page, haupt.titel, picto, m);
+          const eintrag = { picto, klick: k, toasts: r.toasts, toast_nach_s: r.toast_nach_s,
+            dauer_s: r.dauer_s, neu_geladen: r.neu_geladen, ruhe: r.ruhe,
+            pictos_nachher: r.pictos_nachher, chip_nachher: r.chip_nachher };
           (lu.paar = lu.paar || []).push(eintrag);
-          if (r.ok) gespielt.push(picto === "✓" ? "✓ Ich komme (le ✓ a cédé la place au ↩)" : "↩ Doch nicht mitfahren (le ↩ a cédé la place au ✓)");
-          else offen.push(`${picto} : après ${r.dauer_s} s${r.neu ? " et un rechargement" : ""} l'écran ne relit pas le changement ; pictogrammes = ${r.karte ? (r.karte.pictos.join(" ") || "aucun") : "carte disparue"}${t.length ? ` ; toasts : ${JSON.stringify(t).slice(0, 180)}` : " ; aucun toast"}`);
+          if (r.mauvais) {
+            //  L'app a refusé et l'a dit : ce n'est pas un silence, c'est une
+            //  porte fermée avec son motif. Il se lit, il ne se conteste pas ici.
+            offen.push(`${picto} : l'écran refuse — « ${r.mauvais.text} » (toast ${r.mauvais.typ})`);
+          } else if (r.ok) {
+            gespielt.push(picto === "✓" ? "✓ Ich komme (le ✓ a cédé la place au ↩)" : "↩ Doch nicht mitfahren (le ↩ a cédé la place au ✓)");
+          } else {
+            const wort = `${picto} : ${r.bon ? `le toast « ${r.bon.text} » est venu après ${r.toast_nach_s} s` : `aucun toast de la porte en ${r.toast_nach_s} s`}, `
+              + `les écritures ${r.ruhe.ok ? "sont retombées à zéro" : "n'étaient PAS retombées (" + JSON.stringify(r.ruhe.zweiter) + ")"}, `
+              + `et après ${r.dauer_s} s${r.neu_geladen ? " et un rechargement" : ""} l'écran ne relit pas le changement ; pictogrammes = ${r.karte ? pictosWort(r.karte.pictos) : "carte disparue"}`;
+            offen.push(wort);
+            //  Porte revenue (toast ✓) ou silence total avec écritures retombées :
+            //  dans les deux cas l'app a eu tout le temps de relire, et ne le
+            //  fait pas. Un rouge de l'app, à nommer comme tel.
+            if (r.bon || r.ruhe.ok) paarWiderspruch = paarWiderspruch || wort;
+          }
           await zumProfil(page);
         }
       }
@@ -1323,6 +1560,7 @@ export const GESTE = {
         if (!wiederPicto) {
           heimkehr.grund = "aucun des deux boutons de la paire n'est offert pour revenir en arrière";
         } else {
+          const mw = await toastWache(page);
           const kw = await fgKlick(page, jetzt.i, wiederPicto);
           heimkehr.klick = kw;
           if (kw.ok && wiederPicto === "↩") {
@@ -1330,10 +1568,14 @@ export const GESTE = {
             heimkehr.frage = !!box;
             if (box) heimkehr.motif = await frageBoxAusfuellen(page, MOTIF("remise en état de l'engagement au covoiturage après un pas de recette resté à mi-chemin"));
           }
-          const r = await fgAbwarten(page, haupt.titel, (x) => x.pictos.join(" ") === pictosVorher, 60);
-          heimkehr.zurueck = r.ok;
+          //  Même discipline que la paire : la porte d'abord, la carte ensuite,
+          //  les écritures retombées, et seulement alors un rechargement.
+          const r = await fgPictoRelesen(page, haupt.titel, wiederPicto, mw);
+          heimkehr.toasts = r.toasts; heimkehr.toast_nach_s = r.toast_nach_s;
+          heimkehr.neu_geladen = r.neu_geladen; heimkehr.ruhe = r.ruhe;
           jetzt = r.karte || jetzt;
           heimkehr.pictos_jetzt = jetzt ? jetzt.pictos : null;
+          heimkehr.zurueck = !!(jetzt && jetzt.pictos.join(" ") === pictosVorher);
         }
       } else {
         heimkehr.zurueck = !!jetzt;
@@ -1361,12 +1603,16 @@ export const GESTE = {
             const f = await frageBoxAusfuellen(page, MOTIF("signalement sur le covoiturage (retard, point de rendez-vous, véhicule)"));
             if (!f.ok || !f.valide) offen.push(`⚠ Problem melden : la boîte de motif ne s'est pas validée (${f.grund || "bouton principal fermé"})`);
             else {
-              const t = await toastSeit(page, m, 25);
-              lu.problem_toasts = t;
+              //  Même chaîne que l'Unterkunft (⑦) : une écriture, un Verlauf,
+              //  deux cloches (FG_PROBLEM_EMPFAENGER) avant le toast. On attend
+              //  la réponse de la porte, pas le premier toast venu.
+              const a = await toastAbwarten(page, m, 60, toastAntwort);
+              const t = a.toasts;
+              lu.problem_toasts = t; lu.problem_toast_nach_s = a.nach_s;
               const bon = toastErfolg(t), mauvais = toastFehler(t);
               if (bon) gespielt.push("⚠ Problem melden (toast ✓ nommant les destinataires)");
               else if (mauvais) offen.push(`⚠ Problem melden : l'écran refuse — « ${mauvais.text} »`);
-              else offen.push("⚠ Problem melden : aucun toast en 25 s");
+              else offen.push(`⚠ Problem melden : aucun toast de la porte en ${a.nach_s} s après le motif validé (App.jsx l.13890-13892 : ✓ ou err, rien d'autre)`);
             }
           }
         }
@@ -1439,6 +1685,14 @@ export const GESTE = {
     //  07.10 se remet, ou se nomme.
     if (lu.paar_nicht_zurueck) return { statut: "FAIL", lu, grund: lu.paar_nicht_zurueck };
     if (paar >= 2) return { statut: "PASS", lu };
+    //  UN PICTO POSÉ QUE L'ÉCRAN NE RELIT PAS, porte revenue et écritures
+    //  retombées : c'est l'app qui contredit le fait, pas une porte absente.
+    if (paarWiderspruch) {
+      return { statut: "FAIL", lu,
+        grund: `la paire ✓/↩ a été posée et l'écran ne l'a pas relue : ${paarWiderspruch}`
+          + ` (le bouton lit \`empfangen[<lui>]\` sur la carte, App.jsx l.13920 et l.13942 ; la porte est dans la file seriellesRepository(FAHRGN_KEY), repository.js l.1232-1233)`
+          + (offen.length > 1 ? ` ; autres portes non posées : ${offen.filter((x) => x !== paarWiderspruch).join(" ; ")}` : "") };
+    }
     if (gespielt.length) {
       return { statut: "BLOCKED", lu,
         grund: `seule(s) ${gespielt.length} porte(s) sur quatre ont été posées et relues ; la paire réversible ✓/↩ n'a pas pu l'être : ${offen.join(" ; ")}` };
@@ -1507,22 +1761,38 @@ export const GESTE = {
     }
     if (!g.offen) return { statut: "BLOCKED", lu: { badge: auf.badge, g }, grund: "le panneau `.nbell-panel` ne s'est pas ouvert après deux clics sur `button.nbell`" };
 
+    //  LE PANNEAU SE DÉPLIE AVANT DE SE LIRE. Le second tour comptait 15
+    //  lignes sous un badge à 47 : la section « Zu erledigen » était rendue
+    //  en groupes repliés, sans un `.nc-item` dans le DOM, et la recette a
+    //  conclu « aucune notification de Schicht » sur la seule section
+    //  « Infos ». Période « Alle », « einzeln zeigen », en-têtes ouverts —
+    //  puis on relit (voir `glockeEntfalten`).
+    const vorDemEntfalten = { anzahl: g.anzahl, gruppen: g.gruppen, gruppen_zu: g.gruppen_zu, zu_erledigen: g.zu_erledigen, periode: g.periode };
+    const entfaltet = await glockeEntfalten(page);
+    g = await glockeLesen(page);
+    if (!g.offen) return { statut: "BLOCKED", lu: { badge: auf.badge, vorDemEntfalten, entfaltet }, grund: "le panneau `.nbell-panel` s'est refermé pendant le dépliage des groupes" };
+
     //  LES TROIS MARQUES, ET RIEN D'AUTRE : elles suffisent à distinguer une
     //  Schicht d'un accusé générique (seuls `schicht_zuweisung` et
     //  `schicht_aenderung` portent un `ablehnen` au registre, logic.js
     //  l.264-273). `erledigt` ne filtre plus rien — il se mesure.
     const schicht = (g.items || []).filter((it) => it.bestaetigen && it.ablehnen && it.grundfeld);
     const lu = { badge: auf.badge, anzahl: g.anzahl, leer: g.leer,
+      vor_dem_entfalten: vorDemEntfalten, entfaltet,
+      zu_erledigen: g.zu_erledigen, gruppen: g.gruppen, gruppen_zu: g.gruppen_zu, periode: g.periode,
       items: (g.items || []).map((it) => ({ titel: it.titel, erledigt: it.erledigt, vergangen: it.vergangen,
-        bestaetigen: it.bestaetigen, ablehnen: it.ablehnen, grundfeld: it.grundfeld })) };
+        bestaetigen: it.bestaetigen, ablehnen: it.ablehnen, grundfeld: it.grundfeld, in_gruppe: it.in_gruppe })) };
 
     if (!schicht.length) {
       const nurAck = (g.items || []).filter((it) => it.bestaetigen && !it.ablehnen);
+      //  Le dépliage a-t-il vraiment tout montré ? S'il reste un groupe replié,
+      //  on ne peut pas dire « aucune » : on dit ce qui reste caché.
+      const rest = entfaltet.ok ? "" : ` DÉPLIAGE INCOMPLET : ${entfaltet.grund || "?"} — une Zuweisung peut encore y vivre, cette lecture ne vaut pas « aucune ».`;
       return { statut: "BLOCKED", lu,
-        grund: `aucune notification de Schicht ne porte encore le couple ✓/✕ au 07.10 10:00 (ni ouverte, ni déjà lue). `
-          + `La cloche compte ${g.anzahl} notification(s), dont ${(g.items || []).filter((x) => x.vergangen).length} explicitement marquée(s) « Schicht liegt in der Vergangenheit » et ${nurAck.length} portant un simple accusé (« Zur Kenntnis », sans ✕ ni champ de motif) : `
-          + `logic.js#aktionenFuer retire les gestes bestaetigen/ablehnen dès que le jour de la Schicht est révolu (schichtVergangen). `
-          + `Pour jouer l'acte il faut une Schicht planifiée le 07.10 ou après, ENCORE non confirmée, notifiée à ce salarié. `
+        grund: `aucune notification de Schicht ne porte le couple ✓/✕ au 07.10 10:00 (ni ouverte, ni déjà lue), après dépliage du panneau : période « ${g.periode || "?"} », ${g.gruppen} groupe(s) dont ${g.gruppen_zu} replié(s), « Zu erledigen » = ${g.zu_erledigen || "0"}, ${g.anzahl} ligne(s) lues (${vorDemEntfalten.anzahl} avant le dépliage, badge ${auf.badge}).${rest} `
+          + `Parmi elles, ${(g.items || []).filter((x) => x.vergangen).length} marquée(s) « Schicht liegt in der Vergangenheit » et ${nurAck.length} portant un simple accusé (« Zur Kenntnis », sans ✕ ni champ de motif) : `
+          + `logic.js#aktionenFuer retire les gestes bestaetigen/ablehnen dès que le jour de la Schicht est révolu (schichtVergangen, l.332-341 et l.358-359). `
+          + `Pour jouer l'acte il faut une notification schicht_zuweisung ou schicht_aenderung adressée à ce salarié pour une Schicht du 07.10 ou après — elle naît d'une affectation posée par l'Einsatzleitung dans le Wochenplan, un objet de la campagne que ce compte ne peut pas fabriquer. `
           + `Aucun clic n'a été posé : accuser une notification générique aurait écrit un accusé de lecture et l'aurait appelé « Schicht bestätigt »` };
     }
 
@@ -1541,7 +1811,14 @@ export const GESTE = {
     //  posé, NotificationCenter.jsx l.196) et un toast « ✓ » est émis par
     //  onEntscheidung (App.jsx l.13547).
     let nach = await glockeLesen(page);
-    if (!nach.offen) { await glockeOeffnen(page); await warten(1500); nach = await glockeLesen(page); }
+    if (!nach.offen) {
+      //  Un panneau rouvert est un NotificationCenter remonté : période et
+      //  regroupement reviennent à leur défaut. On redéplie avant de relire,
+      //  sinon la ligne se cherche par son rang dans une autre liste.
+      await glockeOeffnen(page); await warten(1500);
+      lu.wieder_entfaltet = await glockeEntfalten(page);
+      nach = await glockeLesen(page);
+    }
     //  ON RETROUVE LA LIGNE PAR SON RANG. Le titre est traduit et rarement
     //  unique : `find(x => x.titel === cible.titel)` relisait la première
     //  ligne de ce libellé, pas forcément la nôtre — faux vert si elle était
