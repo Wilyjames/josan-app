@@ -955,6 +955,16 @@ const PORTEURS_L209 = [
 // l'entete de ce fichier interdit. Elles sont donc ASSUMEES, comme les
 // quatre d'avant (« s'effectue », « documente l'acceptation », « le clic
 // annule », « Pertes et casse ») qui sont elles aussi des formes justes.
+// 17.09.2026 : fr 7 -> 9 — MEME MECANIQUE, MEME VERDICT. Les traductions
+// du 16.09 (70de0d33, cb146ce7 : le catalogue des fonctions et la ligne de
+// journal de l'import) ont fait entrer le participe « importé » au
+// dictionnaire francais. Ce jumeau accentue neuf fait apparaitre deux valeurs
+// ANCIENNES ou « importe » est un VERBE, correctement nu : « Aucun chantier
+// pour l'instant — importe d'abord un plan d'affectation. » (imperatif) et
+// « - peu importe - ». Mesure en rejouant le detecteur sur le dictionnaire du
+// dernier commit vert (4e12067e) puis sur l'actuel : sept candidats, puis
+// neuf, sans qu'une seule de ces deux chaines ait change. Les accentuer
+// serait poser une faute a l'ecran pour verdir un banc. ASSUMEES.
 // A RETENIR, et c'est la vraie lecon : ce plafond est un NOMBRE, et un
 // nombre bouge des qu'une traduction LEGITIME introduit un jumeau accentue
 // neuf, sans qu'aucune faute soit entree au dictionnaire. La digue garde
@@ -989,7 +999,7 @@ const PORTEURS_L209 = [
 // 04.09 (15 h 50, ronde des audits) : fr 10→8 (deux valeurs corrigees), pl 8→9, ro 7→11 — 228 traductions neuves.
 // 04.09 (17 h 15, Ziele recus par les Abteilungen) : tr 19→20 — « Belirleyen » (Gesetzt von) n a pas de signe, a juste titre.
 // 04.09 (21 h, cycle Ziele/Aufgaben) : fr 8→7 — l ancien hint de MeineZiele (sans signe en fr) n est plus emis.
-const PLAFOND = { fr: 7, tr: 19, pl: 8, ro: 11 };
+const PLAFOND = { fr: 9, tr: 19, pl: 8, ro: 11 };
 
 const GF = path.resolve(process.cwd(), "src/modules/koordination/components/GfCockpit.jsx");
 const GF_SOURCE = fs.readFileSync(GF, "utf8");

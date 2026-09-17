@@ -174,7 +174,14 @@ describe("LOHNKERN · la somme des Lohnarten et le Brutto", () => {
     expect(bloc, "l'écrivain de ma.vertrag est introuvable").toBeTruthy();
     expect(bloc).toContain("VERTRAGSARTEN.map(v=><option key={v.id} value={v.id}>");
     // (b) L'IMPORTATEUR de Mitarbeiter ne connaît pas le champ.
-    expect(SRC_EXCEL.toLowerCase()).not.toContain("vertrag");
+    // 17.09.2026 — LE MOT ÉTAIT ENTRÉ DANS UN COMMENTAIRE, PAS DANS LE CODE.
+    // d3a2d4ed explique, en tête de la fusion d'import, que l'ancien `loadFile`
+    // effaçait « le contrat (`vertrag`) » d'une fiche connue — et ce banc, qui
+    // lisait la source entière, prenait la phrase pour un écrivain. La règle
+    // n'a pas changé : aucun CODE de l'importateur ne nomme ce champ. On lit
+    // donc le code seul, commentaires de ligne retirés, comme k1755 le fait.
+    const codeSeul = SRC_EXCEL.replace(/^[ \t]*[/][/].*$/gm, "");
+    expect(codeSeul.toLowerCase(), "le code de l'importateur ne nomme pas `vertrag`").not.toContain("vertrag");
   });
 
   it.each(VERTRAGSARTEN.map((v) => [v.id, v.id === "vollzeit_168" ? 160 : 0]))(
