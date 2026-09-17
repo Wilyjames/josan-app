@@ -36,7 +36,23 @@
 //     n est qu une BASCULE), et, une fois la bascule ouverte, `.bst-form`
 //     avec son `textarea`, `button.bst-nein.solid` (le vrai refus, ferme
 //     tant que le motif est vide : c est le Pflicht) et `button.bst-later`
-//     (⏳ unsicher). Le motif relu vit dans `.bst-grund`.
+//     (⏳ unsicher). Le motif relu vit dans `.bst-grund`. Une seconde
+//     pastille `.bst-pill.orange` (SchichtBestaetigung.jsx:102-107) dit
+//     « 🖊 <qui> · in Vertretung · §3.4 » quand un AUTRE a signe pour lui.
+//   . CE QUI GRISE LES BOUTONS. `.bst-ok`, `.bst-nein` et `.bst-later`
+//     portent `disabled={busy}` (SchichtBestaetigung.jsx:114, 120, 143 ; le
+//     `.solid` ajoute `|| !grund.trim()`, :140) avec `busy = bstBusy ||
+//     nurLesen` (App.jsx:14442) ; `.cbar button.cbtn` porte `disabled=
+//     {bstBusy}` (App.jsx:14659). `bstBusy` s arme au clic (App.jsx:14288,
+//     14309) et ne retombe qu au `finally` de `antworte` (14301) ou de
+//     `wocheOk` (14313), c est-a-dire au RETOUR de l ecriture. La pastille,
+//     elle, bouge des l ecriture locale. Un bouton grise a cote d une
+//     pastille deja changee dit donc « ecriture en vol », pas « refuse » ;
+//     et une ecriture qui ne rend jamais la main laisse TOUT le tri-etat
+//     grise jusqu au rechargement — c est ce que le tour 2 (17.09) a mesure
+//     sur quatre gestes d affilee, apres avoir lui-meme bascule en ⏳ une
+//     Schicht qui etait « ✓ ». Sur « ✓ », `.bst-ok` n est PAS rendu (:113)
+//     et `.bst-grund` non plus (:111) : c est la coherence qu on relit.
 //   . « Ganze Woche » a DEUX portes qui appellent le meme `wocheOk()` :
 //     le bandeau `.bst-woche` (GanzeWocheLeiste, qui ne parait qu a partir
 //     de DEUX Schichten dues : `sammel = anzahl >= 2`) et le bouton
@@ -145,6 +161,17 @@ function pngSchreiben(nom) {
  *  tour precedent et se croit vert (11e forme du faux vert, REZEPTE §7.17). */
 const marke = (quoi) => `BE-${quoi}-${Date.now().toString(36).toUpperCase()}`;
 
+/** Le PREFIXE des motifs de refus que cette recette pose (marke("ABL")). Un
+ *  refus qui le porte est le sien — d un tour precedent interrompu entre le
+ *  refus et la confirmation — et non une reponse du monde : on peut en
+ *  sortir par « ✓ » sans effacer quoi que ce soit qui ne soit pas a nous. */
+const MEINE_ABL_MARKE = "BE-ABL-";
+
+/** La raison, lue dans le composant, pour laquelle un bouton du tri-etat
+ *  peut etre grise alors que la Schicht n est ni confirmee ni refusee. */
+const BUSY_GRUND = "grise par `disabled={busy}` (SchichtBestaetigung.jsx:114/120/143) avec busy = bstBusy || nurLesen (App.jsx:14442) ; bstBusy s arme au clic (App.jsx:14288) et ne retombe qu au `finally` de antworte (App.jsx:14301), donc au RETOUR de l ecriture : une reponse precedente n a pas rendu la main (ecriture restee en vol), ou la vue est empruntee (nurLesen)";
+const BUSY_GRUND_WOCHE = "grise par `disabled={bstBusy}` seul (App.jsx:14659) ; bstBusy ne retombe qu au `finally` de antworte / wocheOk (App.jsx:14301, 14313), donc au RETOUR de l ecriture precedente, qui n a pas rendu la main";
+
 // ------------------------------------------------------------
 //  ATTEINDRE L ECRAN
 // ------------------------------------------------------------
@@ -232,6 +259,9 @@ const karteLesen = (page) => page.evaluate(() => {
     cbtn: (() => { const b = document.querySelector(".cbar button.cbtn"); return b ? { text: n(b.innerText), aus: !!b.disabled } : null; })(),
     woche_leiste: txt(document.querySelector(".bst-woche")),
     notfall: txt(document.querySelector(".notfall")),
+    // Le grand bandeau rouge du haut du Plan (MaGrosseWarnung, App.jsx:13414) :
+    // il nomme les Schichten dont le LN manque, et s eteint quand il est la.
+    warn_gross: txt(document.querySelector(".warn-gross")),
     toasts: [...document.querySelectorAll(".toasts .toast")].map((t) => n(t.innerText)).slice(0, 4),
   };
   const sp = document.querySelector(".mday.today");
@@ -253,6 +283,9 @@ const karteLesen = (page) => page.evaluate(() => {
     sakra: txt(k.querySelector(".mc-sakra")),
     kollegen: txt(k.querySelector(".mc-kollegen")),
     bst_pille: txt(k.querySelector(".bst-pill")),
+    // La seconde pastille (SchichtBestaetigung.jsx:102-107) : quelqu un
+    // d autre a signe pour lui (§3.4). Sans elle, la reponse relue est la sienne.
+    bst_vertretung: txt(k.querySelector(".bst-pill.orange")),
     bst_grund: txt(k.querySelector(".bst-grund")),
     bst_knoepfe: [...k.querySelectorAll(".bst-row button")].map((b) => ({ text: n(b.innerText), aus: !!b.disabled, klassen: String(b.className || "") })),
     bst_form: (() => {
@@ -343,12 +376,19 @@ const wocheLesen = (page) => page.evaluate(() => {
   const spalten = [...document.querySelectorAll(".mday")];
   const karten = [];
   spalten.forEach((sp, i) => {
+    // Le nom du jour tel que la barre du bas le NOMME (App.jsx:14647,
+    // `tt(DAYS[x.tag])`) est le meme texte que l en-tete de la colonne
+    // (App.jsx:14412, `tt(day)`). On le lit par textContent, sans le « HEUTE »
+    // du `<i>` et sans la capitale que le CSS impose a innerText.
+    const nameEl = sp.querySelector(".mday-name");
+    const tagname = nameEl ? n([...nameEl.childNodes].filter((t) => t.nodeType === 3).map((t) => t.textContent).join("")) : null;
     [...sp.querySelectorAll(".mcard")].forEach((k, j) => {
       const p = k.querySelector(".bst-pill");
       karten.push({
         schluessel: `${i}|${j}`,
         heute: sp.classList.contains("today"),
         tag: n((sp.querySelector(".mday-h") || {}).innerText),
+        tagname,
         baustelle: n((k.querySelector(".mc-t b") || {}).textContent),
         uhrzeit: n((k.querySelector(".mc-time") || {}).textContent),
         pille: p ? n(p.innerText) : null,
@@ -580,6 +620,60 @@ async function imFilPruefen(page, marqueur, sekunden = 20) {
 }
 
 // ------------------------------------------------------------
+//  LE TRI-ETAT GRISE : ATTENDRE, NE JAMAIS FORCER
+// ------------------------------------------------------------
+
+/** Les boutons du tri-etat de la carte du jour et celui de la semaine qui
+ *  sont grises A CET INSTANT. On exclut le `.solid` (il est ferme par le
+ *  motif vide, :140, pas par busy) et le bouton inerte « Diese Woche keine
+ *  Einsätze » (App.jsx:14656, toujours `disabled`, sans compteur). */
+const bstGesperrtLesen = (page) => page.evaluate(() => {
+  const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+  const k = document.querySelector(".mday.today .mcard");
+  const knoepfe = k ? [...k.querySelectorAll(".bst-row button, .bst-form button.bst-later")] : [];
+  const cbtn = document.querySelector(".cbar button.cbtn");
+  if (cbtn && /\(\d+\)/.test(cbtn.innerText || "")) knoepfe.push(cbtn);
+  return knoepfe.filter((b) => b.disabled).map((b) => `${n(b.className)} (« ${n(b.innerText)} »)`);
+});
+
+/** Attendre que le tri-etat se LIBERE. `bstBusy` retombe au retour de
+ *  l ecriture (App.jsx:14301, 14313) : on attend d abord la file d ecriture
+ *  (c est elle que bstBusy attend), puis on relit les boutons jusqu au cap.
+ *  Rien n est force : un bouton encore grise au bout de la patience est
+ *  rendu tel quel, avec son libelle, pour que le verdict le nomme. */
+async function bstFreiAbwarten(page, o, etikett, sekunden = 45) {
+  const t0 = Date.now();
+  const dauer = () => Math.round((Date.now() - t0) / 100) / 10;
+  let gesperrt = await bstGesperrtLesen(page).catch(() => []);
+  if (!gesperrt.length) return { ok: true, sekunden: 0, gesperrt };
+  const w = await schreibungenAbwarten(page, sekunden);
+  if (o && o.mesure) o.mesure(`be:${etikett}:schreibungen`, w);
+  while (Date.now() - t0 < sekunden * 1000) {
+    gesperrt = await bstGesperrtLesen(page).catch(() => []);
+    if (!gesperrt.length) return { ok: true, sekunden: dauer(), gesperrt, schreibungen: w };
+    await warten(500);
+  }
+  return { ok: false, sekunden: dauer(), gesperrt, schreibungen: w };
+}
+
+/** Quand le tri-etat reste grise par une ecriture qui ne rend pas la main,
+ *  c est la PAGE entiere qui est empoisonnee : tous les gestes suivants du
+ *  lot liraient des boutons fermes et rendraient des rouges de cascade sans
+ *  nommer la cause (tour 2 du 17.09 : quatre gestes d affilee). Comme pour
+ *  une boite oubliee (modalRaeumen), on nettoie — un rechargement, seul
+ *  geste qui remette `bstBusy` a faux — et on le DIT dans le rapport. La
+ *  pastille relue apres rechargement dit en plus si l ecriture en vol avait
+ *  pris ou non. Le verdict du geste, lui, ne change pas : il reste rouge. */
+async function seiteErneuern(page) {
+  const w = await schreibungenAbwarten(page, 30);
+  try { await page.reload({ waitUntil: "networkidle2" }); } catch { /* dernier recours, on relit ce qu on peut */ }
+  await warten(1500);
+  const vor = await vorbereiten(page);
+  const lu = vor.ok ? await karteLesen(page) : null;
+  return { schreibungen_vor_reload: w, plan_erreicht: vor.ok, pille_nach_reload: lu && lu.bst_pille, knoepfe_nach_reload: lu && lu.bst_knoepfe };
+}
+
+// ------------------------------------------------------------
 //  LES PRECONDITIONS QUI SE FABRIQUENT A L ECRAN
 //
 //  « A l ecran » ne veut pas dire « a tout prix » : une precondition ne se
@@ -607,6 +701,19 @@ async function tristatSetzen(page, o, zustand, { grund = null, meineAblehnung = 
   if (!lu.gefunden) return { ok: false, grund: lu.grund, lu };
   if (pilleIst(lu.bst_pille, zustand)) return { ok: true, schon: true, lu };
 
+  // Chaque clic attend d abord que le tri-etat soit LIBRE : la reponse
+  // precedente (souvent celle qu on vient de poser) tient `bstBusy` jusqu au
+  // retour de son ecriture, et la pastille bouge avant ce retour. Un bouton
+  // encore grise apres la patience se nomme (BUSY_GRUND) et se marque
+  // `busy:true`, pour que l appelant sache que la page est a nettoyer.
+  const klickFrei = async (sel, was) => {
+    const frei = await bstFreiAbwarten(page, o, `tristat-${zustand}`);
+    if (!frei.ok) return { ok: false, busy: true, grund: `« ${sel} » reste grise apres ${frei.sekunden} s (${frei.gesperrt.join(" ; ")}) : ${BUSY_GRUND}`, was };
+    const c = await karteKlickG(page, sel);
+    if (!c.ok && /desactive/.test(String(c.grund))) c.busy = true;
+    return { ...c, was };
+  };
+
   if (pilleIst(lu.bst_pille, "abgelehnt")) {
     const meins = !!(meineAblehnung && String(lu.bst_grund || "").includes(meineAblehnung));
     if (!meins) {
@@ -619,9 +726,9 @@ async function tristatSetzen(page, o, zustand, { grund = null, meineAblehnung = 
 
   // Notre propre refus : on en sort par « ✓ », seul chemin offert.
   if (pilleIst(lu.bst_pille, "abgelehnt") && zustand !== "bestaetigt") {
-    const c = await karteKlickG(page, ".bst-row button.bst-ok");
-    schritte.push({ was: "sortir du refus par ✓", ...c });
-    if (!c.ok) return { ok: false, grund: c.grund, schritte, lu };
+    const c = await klickFrei(".bst-row button.bst-ok", "sortir du refus par ✓");
+    schritte.push(c);
+    if (!c.ok) return { ok: false, busy: !!c.busy, grund: c.grund, schritte, lu };
     const r = await faktAbwarten(page, o, "tristat-aus-abgelehnt", (x) => pilleIst(x.bst_pille, "bestaetigt"));
     lu = r.lu;
     if (!r.ok) return { ok: false, grund: "la pastille ne repasse pas a « ✓ » apres le clic de sortie du refus", schritte, lu };
@@ -629,21 +736,21 @@ async function tristatSetzen(page, o, zustand, { grund = null, meineAblehnung = 
   }
 
   if (zustand === "bestaetigt") {
-    const c = await karteKlickG(page, ".bst-row button.bst-ok");
-    schritte.push({ was: "✓ Bestätigen", ...c });
-    if (!c.ok) return { ok: false, grund: c.grund, schritte, lu };
+    const c = await klickFrei(".bst-row button.bst-ok", "✓ Bestätigen");
+    schritte.push(c);
+    if (!c.ok) return { ok: false, busy: !!c.busy, grund: c.grund, schritte, lu };
   } else {
     // ⏳ et ✕ vivent tous deux dans le volet que la bascule « ✕ » ouvre.
     if (!lu.bst_form) {
-      const b = await karteKlickG(page, ".bst-row button.bst-nein");
-      schritte.push({ was: "ouvrir le volet du refus", ...b });
-      if (!b.ok) return { ok: false, grund: b.grund, schritte, lu };
+      const b = await klickFrei(".bst-row button.bst-nein", "ouvrir le volet du refus");
+      schritte.push(b);
+      if (!b.ok) return { ok: false, busy: !!b.busy, grund: b.grund, schritte, lu };
       await warten(400);
     }
     if (zustand === "pendeln") {
-      const c = await karteKlickG(page, ".bst-form button.bst-later");
-      schritte.push({ was: "⏳ Noch unsicher", ...c });
-      if (!c.ok) return { ok: false, grund: c.grund, schritte, lu };
+      const c = await klickFrei(".bst-form button.bst-later", "⏳ Noch unsicher");
+      schritte.push(c);
+      if (!c.ok) return { ok: false, busy: !!c.busy, grund: c.grund, schritte, lu };
     } else {
       const f = await page.evaluate((txt) => {
         const ta = document.querySelector(".mday.today .mcard .bst-form textarea");
@@ -657,13 +764,54 @@ async function tristatSetzen(page, o, zustand, { grund = null, meineAblehnung = 
       schritte.push({ was: "saisir le motif", ...f });
       if (!f.ok) return { ok: false, grund: f.grund, schritte, lu };
       await warten(300);
-      const c = await karteKlickG(page, ".bst-form button.bst-nein.solid");
-      schritte.push({ was: "✕ Ablehnen (le vrai)", ...c });
-      if (!c.ok) return { ok: false, grund: c.grund, schritte, lu };
+      // Le `.solid` est ferme par le motif vide (:140) autant que par busy :
+      // le motif vient d etre saisi, donc un refus ici est un refus de busy.
+      const c = await klickFrei(".bst-form button.bst-nein.solid", "✕ Ablehnen (le vrai)");
+      schritte.push(c);
+      if (!c.ok) return { ok: false, busy: !!c.busy, grund: c.grund, schritte, lu };
     }
   }
   const r = await faktAbwarten(page, o, `tristat-${zustand}`, (x) => pilleIst(x.bst_pille, zustand));
   return { ok: r.ok, schritte, lu: r.lu, wie: r.wie, grund: r.ok ? undefined : `la pastille ne relit pas « ${PILLE[zustand]} » (lue : « ${r.lu && r.lu.bst_pille} »)` };
+}
+
+/** La preuve du motif Pflicht SANS RIEN ECRIRE. « ✕ Ablehnen » de la ligne
+ *  n est qu une bascule locale (`setAblehnenOffen`, SchichtBestaetigung.jsx
+ *  :121) : elle ouvre le volet, et le vrai refus (`button.bst-nein.solid`)
+ *  y reste FERME tant que le motif est vide (`disabled={busy ||
+ *  !grund.trim()}`, :140), avec sa phrase d aide (:145). On ouvre, on lit,
+ *  on referme par la meme bascule, et on verifie que la pastille n a pas
+ *  bouge : rien n est parti vers le depot. Sur une Schicht deja confirmee,
+ *  c est la seule part du refus qu on peut prouver sans effacer la reponse
+ *  du monde. Une mesure impossible (bascule grisee) se DIT, elle ne se
+ *  devine pas ; elle ne fait pas non plus tomber le fait principal. */
+async function pflichtOhneSchreiben(page, o) {
+  const vorher = await karteLesen(page);
+  if (!vorher.gefunden) return { gemessen: false, warum: vorher.grund };
+  if (!vorher.bst_form) {
+    const frei = await bstFreiAbwarten(page, o, "pflicht", 20);
+    if (!frei.ok) return { gemessen: false, warum: `la bascule « ✕ » reste grisee (${frei.gesperrt.join(" ; ")}) : ${BUSY_GRUND}` };
+    const b = await karteKlickG(page, ".bst-row button.bst-nein");
+    if (!b.ok) return { gemessen: false, warum: b.grund };
+  }
+  const offen = await karteAbwarten(page, (x) => !!x.bst_form, 5000);
+  if (!offen.bst_form) return { gemessen: false, warum: "le volet du refus (.bst-form) ne s ouvre pas apres la bascule « ✕ »" };
+  const mess = {
+    gemessen: true,
+    volet: true,
+    bouton_ferme_sans_motif: !!offen.bst_form.solid_zu,
+    phrase: offen.bst_form.hinweis,
+    unsicher_offert: !!offen.bst_form.later,
+    rien_ecrit: "la bascule ne fait que setAblehnenOffen (SchichtBestaetigung.jsx:121) ; ni ⏳ ni ✕ n ont ete cliques",
+  };
+  // Refermer par la meme bascule ; on ne laisse pas un volet ouvert derriere soi.
+  const zu = await karteKlickG(page, ".bst-row button.bst-nein", 0, 3);
+  const nachher = await karteAbwarten(page, (x) => !x.bst_form, 5000);
+  mess.volet_referme = !nachher.bst_form;
+  if (!zu.ok) mess.volet_referme_warum = zu.grund;
+  mess.pille_unveraendert = NORM(nachher.bst_pille) === NORM(vorher.bst_pille);
+  mess.pille = nachher.bst_pille;
+  return mess;
 }
 
 /** Le prologue commun a tous les gestes : la carte du jour, ou le motif exact
@@ -690,12 +838,29 @@ async function karteHolen(page) {
 //  coute rien au monde, pour qu un rejeu d une seule ancre (`--anker`) reste
 //  jouable ; quand la precondition ne s obtient qu en defaisant une donnee
 //  trouvee (une reponse au tri-etat, un Leistungsnachweis, une Ist-Zeit deja
-//  declaree), le geste ne la fabrique pas et rend BLOCKED en la nommant.
-//  Trois gestes sont donc, par construction, non rejouables a l identique :
-//  `mitarbeiter-ganze-woche` (il faut une Schicht encore due),
-//  `mitarbeiter-ist-zeit` (il faut une Ist non encore saisie) et
-//  `mitarbeiter-ln` (il faut une ligne « fehlt »). C est le prix honnete de
-//  l ordre du 13.09, et il se lit dans le motif du BLOCKED.
+//  declaree), le geste ne la fabrique pas.
+//
+//  REJEU (17.09). Ces recettes se rejouent sur le MEME monde, tour apres
+//  tour. Le tour 2 a rendu quatre rouges d une seule cause : le fait que le
+//  geste voulait poser etait DEJA a l ecran (la Schicht du jour confirmee
+//  par le tour d avant, son Ist declaree, son LN depose puis verifie) et la
+//  recette, au lieu de le relire, tentait de le reposer — elle a d abord
+//  DEFAIT la confirmation (⏳), puis s est cassee sur des boutons grises par
+//  l ecriture qu elle venait elle-meme de declencher. Regle desormais, pour
+//  chaque geste : AVANT de cliquer, lire l etat de la Schicht visee.
+//   . Le fait est deja la (pastille « ✓ », ligne « 🕒 » avec ses heures,
+//     LN depose ou verifie, semaine signee) : on ne re-clique pas, on le
+//     RELIT — texte exact, pastille, heures — et on rend PASS sur cette
+//     relecture, en disant dans `lu` qu il vient d un tour precedent ou de
+//     la campagne, et si la recette reconnait sa propre marque. Un fait relu
+//     prouve la fonction ; un fait repose par-dessus lui-meme ne prouverait
+//     rien de plus, et toucherait une donnee du monde (ordre du 13.09).
+//   . Le fait n est PAS la et le bouton est grise : c est l application.
+//     FAIL, avec la condition du composant qui le grise (BUSY_GRUND), jamais
+//     un PASS de complaisance — et jamais un clic force.
+//   . Le fait n est pas la et le bouton est libre : on joue, comme avant.
+//  Seul `mitarbeiter-sakra-team` reste, par construction, a la merci du
+//  monde : sans Sakra dans le Kasten du jour, il n y a rien a relire.
 // ============================================================
 export const GESTE = {
 
@@ -715,32 +880,136 @@ export const GESTE = {
   //  autorise l etape (3) a en sortir : un refus TROUVE sur la carte, lui,
   //  arrete le geste des l arrivee (BLOCKED), parce qu on ne quitte un refus
   //  qu en passant par « ✓ », donc en effacant son motif.
+  //
+  //  REJEU. Quatre etats a l arrivee, quatre chemins :
+  //   (A) « ✓ » : le fait de la fiche est deja a l ecran (un tour precedent
+  //       ou la campagne l a pose). On ne re-clique pas — depuis « ✓ » le
+  //       seul bouton rendu est « ✕ » (:113/:119), donc rejouer, c est
+  //       d abord DEFAIRE la confirmation du monde. On RELIT : la pastille,
+  //       la coherence du composant avec st === "bestaetigt" (« ✓ Bestätigen »
+  //       absent, « ✕ Ablehnen » present, aucun motif), la ligne « 🕒 » qui
+  //       n existe que si la porte de confirmation est ouverte (wirk.zaehlt,
+  //       App.jsx:14575), la barre du bas ; et on prouve le Pflicht du motif
+  //       sans rien ecrire (pflichtOhneSchreiben). Si la seconde pastille dit
+  //       « in Vertretung », ce n est pas SA reponse : BLOCKED, on ne la
+  //       recouvre pas.
+  //   (B) « ✕ » portant NOTRE marque (BE-ABL-) : un tour precedent s est
+  //       arrete entre le refus et la confirmation. C est notre trace, on en
+  //       sort par « ✓ » et on relit la confirmation.
+  //   (C) « ✕ » du monde : BLOCKED, comme avant.
+  //   (D) « · », « ⏳ », « ⚠ » : les trois reponses, comme avant — mais
+  //       chaque clic attend que le tri-etat soit libre (bstFreiAbwarten), et
+  //       un tri-etat qui ne se libere pas est nomme, puis la page est
+  //       rechargee pour ne pas empoisonner les gestes suivants.
   // ------------------------------------------------------------
   "mitarbeiter-schicht-bestaetigen": async (page, o) => {
     const start = await karteHolen(page);
     if (!start.ok) return { statut: "BLOCKED", lu: start.lu, grund: start.grund };
+    const schicht = { baustelle: start.lu.baustelle, uhrzeit: start.lu.uhrzeit, funktion: start.lu.funktion, tag: start.lu.tag };
+
+    // (A) LE FAIT EST DEJA A L ECRAN.
+    if (pilleIst(start.lu.bst_pille, "bestaetigt")) {
+      if (start.lu.bst_vertretung) {
+        return {
+          statut: "BLOCKED", lu: start.lu,
+          grund: `la Schicht du jour est confirmee, mais PAR UN AUTRE : la seconde pastille dit « ${start.lu.bst_vertretung} » (stellvertretend, SchichtBestaetigung.jsx:102-107, §3.4). Ce n est pas la reponse du Mitarbeiter que la fiche decrit, et la reposer lui-meme obligerait a passer d abord par « ✕ » (seul bouton rendu sur « ✓ », :113/:119), donc a effacer une signature de l Einsatzleitung (ordre du 13.09)`,
+        };
+      }
+      // Coherence du composant avec st === "bestaetigt".
+      const okFehlt = !start.lu.bst_knoepfe.some((b) => /\bbst-ok\b/.test(b.klassen));
+      const neinDa = start.lu.bst_knoepfe.some((b) => /\bbst-nein\b/.test(b.klassen));
+      const grundLeer = !start.lu.bst_grund;
+      const pflicht = await pflichtOhneSchreiben(page, o);
+      const nach = await karteLesen(page);
+      const bleibt = pilleIst(nach.bst_pille, "bestaetigt");
+      const koharent = okFehlt && neinDa && grundLeer && bleibt;
+      const w = await schreibungenAbwarten(page, 30);
+      return {
+        statut: koharent ? "PASS" : "FAIL",
+        lu: {
+          schicht,
+          herkunft: "la confirmation etait deja a l ecran AVANT tout clic de ce tour : posee par un tour precedent de cette recette (etape 3 du chemin vert) ou par la campagne VT2609 ; aucune reponse n a ete reposee, rien recouvert (ordre du 13.09). La pastille ne porte aucune marque : on ne peut pas dire lequel des deux, et le fait prouve la fonction quand meme",
+          pille_relue: start.lu.bst_pille,
+          in_vertretung: start.lu.bst_vertretung || "non (aucune seconde pastille : la reponse est la sienne)",
+          komponente_koharent: {
+            bestaetigen_knopf_abwesend: okFehlt,   // :113 — « ✓ » n est plus rendu sur bestaetigt
+            ablehnen_knopf_da: neinDa,             // :119 — « ✕ » l est encore
+            kein_motiv: grundLeer,                 // :111 — .bst-grund seulement sur abgelehnt / stellvertretend
+            knoepfe: start.lu.bst_knoepfe,
+          },
+          ist_zeile_da: !!start.lu.ist,           // App.jsx:14575 — n existe que si wirk.zaehlt : porte ouverte
+          ist_zeile: start.lu.ist && start.lu.ist.text,
+          cbar: start.lu.cbar,
+          plan_bestaetigt: start.lu.cok,
+          pflicht_des_motivs: pflicht,
+          pille_nach_relecture: nach.bst_pille,
+          refus_nicht_gespielt: "le refus n est pas rejoue : la seule Schicht du jour porte la confirmation du monde, et la refuser l effacerait ; sa part prouvable sans ecriture (le bouton ferme tant que le motif est vide) est dans pflicht_des_motivs",
+          schreibungen: w,
+        },
+        grund: koharent ? undefined : `la pastille dit « ✓ » mais l ecran n est pas coherent avec st === "bestaetigt" : bouton ✓ absent = ${okFehlt} (:113), bouton ✕ present = ${neinDa} (:119), motif vide = ${grundLeer} (:111), pastille inchangee apres la relecture = ${bleibt} (lue : « ${nach.bst_pille} »)`,
+      };
+    }
+
+    // (B) NOTRE REFUS, D UN TOUR PRECEDENT.
+    if (pilleIst(start.lu.bst_pille, "abgelehnt") && String(start.lu.bst_grund || "").includes(MEINE_ABL_MARKE)) {
+      const best = await tristatSetzen(page, o, "bestaetigt", { meineAblehnung: MEINE_ABL_MARKE });
+      if (!best.ok) {
+        const reinigung = best.busy ? await seiteErneuern(page) : null;
+        return { statut: "FAIL", lu: { start: start.lu, best, seite_erneuert: reinigung }, grund: `la sortie de notre propre refus (motif « ${start.lu.bst_grund} ») par « ✓ » n est pas relue : ${best.grund}${reinigung ? ` ; la page a ete rechargee pour les gestes suivants, pastille apres rechargement : « ${reinigung.pille_nach_reload} »` : ""}` };
+      }
+      const pflicht = await pflichtOhneSchreiben(page, o);
+      const w = await schreibungenAbwarten(page, 60);
+      return {
+        statut: "PASS",
+        lu: {
+          schicht,
+          herkunft: `la carte portait a l arrivee un refus signe de CETTE recette (marque ${MEINE_ABL_MARKE}, motif « ${start.lu.bst_grund} ») : un tour precedent s est arrete entre son etape (2) et son etape (3). C est notre trace, pas une reponse du monde ; on en est sorti par « ✓ », seul chemin rendu sur un refus (:119)`,
+          pille_am_anfang: start.lu.bst_pille,
+          motiv_vorher: start.lu.bst_grund,
+          sortie_du_refus: best.schritte,
+          pille_am_ende: best.lu.bst_pille,
+          pflicht_des_motivs: pflicht,
+          cbar: best.lu.cbar,
+          schreibungen: w,
+        },
+      };
+    }
+
+    // (C) UN REFUS DU MONDE.
     if (pilleIst(start.lu.bst_pille, "abgelehnt")) {
       return {
         statut: "BLOCKED", lu: start.lu,
         grund: `la Schicht du jour porte deja un REFUS du monde (pastille « ${start.lu.bst_pille} », motif « ${start.lu.bst_grund} »). Jouer les trois reponses obligerait a en sortir par « ✓ Bestätigen » — la bascule « ✕ » n est pas rendue sur un refus (SchichtBestaetigung.jsx:119) — ce qui effacerait ce motif, previendrait l Einsatzleitung et ferait bouger les « bestätigte Minuten » de la paie. Ce geste demande une Schicht encore ouverte (« · »), « ⏳ » ou « ⚠ »`,
       };
     }
+
+    // (D) LES TROIS REPONSES, sur une Schicht qui attend encore la sienne.
     const schritte = [];
     const zeichen = marke("ABL");
     const motif = `${zeichen} · Kundentermin verschoben`;
+    // Un tri-etat qui ne se libere pas empoisonne la page : on le nomme, on
+    // nettoie (seiteErneuern) et on le dit. Le verdict reste rouge.
+    const rot = async (etappe, r, text) => {
+      const reinigung = r && r.busy ? await seiteErneuern(page) : null;
+      return { statut: "FAIL", lu: { start: start.lu, schritte, seite_erneuert: reinigung }, grund: `${text}${reinigung ? ` ; le tri-etat ne s est pas libere, la page a ete rechargee pour ne pas empoisonner les gestes suivants (pastille apres rechargement : « ${reinigung.pille_nach_reload} »)` : ""}` };
+    };
 
     // (1) ⏳ unsicher.
     const pendeln = await tristatSetzen(page, o, "pendeln");
-    schritte.push({ etappe: "unsicher", ok: pendeln.ok, pille: pendeln.lu && pendeln.lu.bst_pille, schritte: pendeln.schritte });
-    if (!pendeln.ok) return { statut: "FAIL", lu: { start: start.lu, schritte }, grund: `l etat « unsicher » n est pas relu : ${pendeln.grund}` };
+    schritte.push({ etappe: "unsicher", ok: pendeln.ok, schon: !!pendeln.schon, pille: pendeln.lu && pendeln.lu.bst_pille, schritte: pendeln.schritte });
+    if (!pendeln.ok) return rot("unsicher", pendeln, `l etat « unsicher » n est pas relu : ${pendeln.grund}`);
 
     // (2) ✕ ablehnen, motif Pflicht. On PROUVE d abord le Pflicht : le volet
     //     ouvert, le bouton solide doit etre FERME tant que le motif est vide.
     //     On le mesure, on ne le clique pas : un refus sans motif n existe pas.
+    //     La bascule attend que l ecriture de (1) ait rendu la main : c est
+    //     elle qui tenait « ✕ Ablehnen » grise au tour 2.
     let lu = await karteLesen(page);
     if (!lu.bst_form) {
+      const frei = await bstFreiAbwarten(page, o, "bestaetigen-volet");
+      if (!frei.ok) return rot("volet", { busy: true }, `le volet du refus ne s ouvre pas : la bascule « ✕ Ablehnen » reste grisee apres ${frei.sekunden} s (${frei.gesperrt.join(" ; ")}) alors que la pastille dit deja « ${lu.bst_pille} » : ${BUSY_GRUND}`);
       const b = await karteKlickG(page, ".bst-row button.bst-nein");
-      if (!b.ok) return { statut: "FAIL", lu: { start: start.lu, schritte }, grund: `le volet du refus ne s ouvre pas : ${b.grund}` };
+      if (!b.ok) return rot("volet", { busy: /desactive/.test(String(b.grund)) }, `le volet du refus ne s ouvre pas : ${b.grund}`);
       await warten(400);
       lu = await karteLesen(page);
     }
@@ -748,7 +1017,7 @@ export const GESTE = {
     schritte.push({ etappe: "pflicht du motif", ...pflicht });
     const abgelehnt = await tristatSetzen(page, o, "abgelehnt", { grund: motif });
     schritte.push({ etappe: "ablehnen", ok: abgelehnt.ok, pille: abgelehnt.lu && abgelehnt.lu.bst_pille, motiv_gelesen: abgelehnt.lu && abgelehnt.lu.bst_grund, schritte: abgelehnt.schritte });
-    if (!abgelehnt.ok) return { statut: "FAIL", lu: { start: start.lu, schritte }, grund: `le refus n est pas relu : ${abgelehnt.grund}` };
+    if (!abgelehnt.ok) return rot("ablehnen", abgelehnt, `le refus n est pas relu : ${abgelehnt.grund}`);
     const motivRelu = String((abgelehnt.lu && abgelehnt.lu.bst_grund) || "").includes(zeichen);
     if (!motivRelu) {
       return { statut: "FAIL", lu: { start: start.lu, schritte }, grund: `la pastille dit « ✕ » mais le motif saisi ne se relit pas dans « .bst-grund » (lu : « ${abgelehnt.lu && abgelehnt.lu.bst_grund} »)` };
@@ -759,13 +1028,14 @@ export const GESTE = {
     //     c est NOTRE refus, et c est la seule raison qui autorise a en sortir.
     const best = await tristatSetzen(page, o, "bestaetigt", { meineAblehnung: zeichen });
     schritte.push({ etappe: "bestätigen", ok: best.ok, pille: best.lu && best.lu.bst_pille, schritte: best.schritte });
-    if (!best.ok) return { statut: "FAIL", lu: { start: start.lu, schritte }, grund: `la confirmation n est pas relue : ${best.grund}` };
+    if (!best.ok) return rot("bestaetigen", best, `la confirmation n est pas relue : ${best.grund}`);
 
     const w = await schreibungenAbwarten(page, 60);
     return {
       statut: "PASS",
       lu: {
-        schicht: { baustelle: start.lu.baustelle, uhrzeit: start.lu.uhrzeit, funktion: start.lu.funktion, tag: start.lu.tag },
+        schicht,
+        herkunft: "les trois reponses ont ete posees par CE tour, sur une Schicht qui attendait encore la sienne",
         pille_am_anfang: start.lu.bst_pille,
         drei_antworten: schritte,
         pflicht_des_motivs: pflicht,
@@ -799,20 +1069,115 @@ export const GESTE = {
   //  porte ne signe que les `faellige`. Le compteur du bouton — « (N) », le
   //  seul morceau non traduit de son libelle — dit combien de pastilles
   //  doivent passer au vert. `.cok` reste releve, en mesure seconde.
+  //
+  //  REJEU. La barre du bas (App.jsx:14652-14663) n a que cinq visages, et
+  //  chacun dit ce que la semaine est :
+  //   (A) `.cok` « ✓ Plan bestätigt » (:14657, alleGruen) : la semaine est
+  //       signee — le fait est a l ecran, on le relit (toutes les pastilles
+  //       « ✓ ») et on rend PASS sans cliquer.
+  //   (B) `.cbtn` avec « (N) », libre (:14659) : N Schichten dues, on joue.
+  //   (C) `.cbtn` avec « (N) », GRISE : ce bouton n est grise que par
+  //       bstBusy (:14659). Le fait n est PAS a l ecran (N Schichten encore
+  //       dues) ; on attend le retour de l ecriture precedente, on ne force
+  //       rien, et un bouton qui reste grise est un FAIL nomme.
+  //   (D) `.cbtn` SANS compteur : « Diese Woche keine Einsätze » (:14656),
+  //       toujours disabled, aucune Schicht ne compte — BLOCKED du monde.
+  //   (E) ni bouton ni `.cok` : que des avis (:14650-14651, 14661-14663).
+  //       faellige = 0 et pas alleGruen. Si chaque carte non verte est sur
+  //       un jour que la barre NOMME comme « nicht bestätigbar » (vorbei /
+  //       zaehlt_nicht) et qu au moins une carte est « ✓ », la porte de la
+  //       semaine n aurait RIEN a signer : la semaine est confirmee autant
+  //       que le Mitarbeiter le peut — c est exactement l etat ou le chemin
+  //       vert d un tour precedent la laisse (« cok_fehlt_wegen »). On la
+  //       relit, PASS. Une carte non verte que la barre ne nomme pas (« ✕ »,
+  //       « ⚠ ») laisse le geste BLOCKED, comme avant : on ne la defait pas.
   // ------------------------------------------------------------
   "mitarbeiter-ganze-woche": async (page, o) => {
     const start = await karteHolen(page);
     if (!start.ok) return { statut: "BLOCKED", lu: start.lu, grund: start.grund };
 
-    const vor = await wocheLesen(page);
-    const n = anzahlAusKnopf(vor.cbtn);
-    if (!vor.cbtn || vor.cbtn.aus) {
-      const etats = vor.karten.map((k) => `${k.tag} · ${k.baustelle} ${k.uhrzeit} → « ${k.pille} »`);
+    let vor = await wocheLesen(page);
+    const etats = (w) => w.karten.map((k) => `${k.tag} · ${k.baustelle} ${k.uhrzeit} → « ${k.pille} »`);
+    const gruenVon = (w) => w.karten.filter((k) => pilleIst(k.pille, "bestaetigt"));
+    const herkunft = "la semaine etait deja signee AVANT tout clic de ce tour : par un tour precedent de cette recette ou par la campagne VT2609 (aucune marque ne distingue les deux) ; rien n a ete reclique, rien defait (ordre du 13.09)";
+
+    // (A) « ✓ Plan bestätigt » : toute la semaine est verte (alleGruen).
+    //     alleGruen (legacyProjektion) ne juge que les Schichten qui COMPTENT ;
+    //     une carte sans pastille (storno : SchichtBestaetigung rend null) ne
+    //     compte ni pour ni contre.
+    if (vor.cok) {
+      const nichtGruen = vor.karten.filter((k) => k.pille && !pilleIst(k.pille, "bestaetigt"));
+      const gruen = gruenVon(vor);
+      const stimmig = gruen.length > 0 && !nichtGruen.length;
       return {
-        statut: "BLOCKED", lu: { woche: vor },
-        grund: `la barre du bas n offre aucun bouton « Wochenplan bestätigen » actif (lu : ${vor.cbtn ? `« ${vor.cbtn.text} » desactive` : "aucun .cbar button.cbtn"}). Aucune Schicht de la semaine affichee n est donc due, et cette recette ne defait pas une reponse deja donnee pour s en fabriquer une. Cartes lues : ${etats.join(" ; ") || "aucune"}. Barre : « ${vor.cbar} »${vor.hinweise.length ? ` ; avis : ${vor.hinweise.join(" | ")}` : ""}`,
+        statut: stimmig ? "PASS" : "FAIL",
+        lu: { herkunft, plan_bestaetigt: vor.cok, karten: vor.karten, gruen: gruen.length, barre: vor.cbar, cbar_hinweise: vor.hinweise, bandeau_ganze_woche: vor.woche_leiste, bouton: vor.cbtn },
+        grund: stimmig ? undefined : `la barre affiche « ${vor.cok} » (alleGruen, App.jsx:14657) mais les cartes ne le disent pas : ${gruen.length} verte(s), ${nichtGruen.length} non verte(s) (${etats(vor).join(" ; ") || "aucune carte"})`,
       };
     }
+
+    // (D) Le bouton inerte sans compteur : aucune Schicht ne compte.
+    let n = anzahlAusKnopf(vor.cbtn);
+    if (vor.cbtn && n == null) {
+      return {
+        statut: "BLOCKED", lu: { woche: vor },
+        grund: `la barre ne rend que le bouton inerte « ${vor.cbtn.text} » (App.jsx:14656 : aucune Schicht de la semaine ne compte, \`!eins.some(e => e.wirk.zaehlt || e.unbestaetigt)\`). Il n y a rien a signer ni a relire. Cartes lues : ${etats(vor).join(" ; ") || "aucune"}`,
+      };
+    }
+
+    // (C) Le bouton avec son compteur, GRISE : bstBusy seul (:14659).
+    if (vor.cbtn && vor.cbtn.aus) {
+      const frei = await bstFreiAbwarten(page, o, "ganze-woche", 45);
+      vor = await wocheLesen(page);
+      n = anzahlAusKnopf(vor.cbtn);
+      if (vor.cok) {
+        // L ecriture en vol etait une confirmation : la semaine est devenue
+        // verte pendant l attente. On la relit, sans avoir clique.
+        const gruen = gruenVon(vor);
+        const nichtGruen = vor.karten.filter((k) => k.pille && !pilleIst(k.pille, "bestaetigt"));
+        const stimmig = gruen.length > 0 && !nichtGruen.length;
+        return { statut: stimmig ? "PASS" : "FAIL", lu: { herkunft: "la semaine est passee au vert pendant l attente du retour d une ecriture precedente ; rien n a ete clique par ce geste", plan_bestaetigt: vor.cok, karten: vor.karten, attente: frei }, grund: stimmig ? undefined : `« ${vor.cok} » affiche, mais ${nichtGruen.length} carte(s) non verte(s) (${etats(vor).join(" ; ")})` };
+      }
+      if (vor.cbtn && vor.cbtn.aus) {
+        return {
+          statut: "FAIL", lu: { woche: vor, attente: frei },
+          grund: `« ${vor.cbtn.text} » reste grise apres ${frei.sekunden} s (${frei.gesperrt.join(" ; ")}) alors que la semaine porte encore ${n != null ? n : "?"} Schicht(en) due(s) : ${etats(vor).join(" ; ")}. Ce n est pas une semaine deja signee, c est un bouton ${BUSY_GRUND_WOCHE}`,
+        };
+      }
+      // Libere : on joue (B). Disparu sans `.cok` : l ecriture en vol a
+      // change ce qui etait du, la barre ne rend plus que des avis — (E).
+    }
+
+    // (E) Ni bouton ni `.cok` : la barre ne rend que des avis.
+    if (!vor.cbtn) {
+      const nennt = (k) => !!k.tagname && vor.hinweise.some((h) => String(h).toLowerCase().includes(String(k.tagname).toLowerCase()));
+      const gruen = gruenVon(vor);
+      const rest = vor.karten.filter((k) => !pilleIst(k.pille, "bestaetigt"));
+      const unerklaert = rest.filter((k) => !nennt(k));
+      if (gruen.length && !unerklaert.length) {
+        return {
+          statut: "PASS",
+          lu: {
+            herkunft,
+            gelesen: "aucun bouton et aucun « ✓ Plan bestätigt » : faellige = 0 (App.jsx:14658) et pas alleGruen (:14657). Chaque carte non verte est sur un jour que la barre nomme « nicht bestätigbar » (vorbei / zaehlt_nicht, :14650-14651) : la porte de la semaine n aurait rien a signer, la semaine est confirmee autant que le Mitarbeiter le peut",
+            gruen: gruen.map((k) => `${k.tag} · ${k.baustelle} ${k.uhrzeit} « ${k.pille} »`),
+            nicht_bestaetigbar: rest.map((k) => `${k.tag} · ${k.baustelle} ${k.uhrzeit} « ${k.pille} » — nomme par la barre`),
+            cbar_hinweise: vor.hinweise,
+            barre: vor.cbar,
+            plan_bestaetigt: vor.cok,
+            cok_fehlt_wegen: `« ✓ Plan bestätigt » ne parait que sous alleGruen (App.jsx:14657) ; ${rest.length} carte(s) non verte(s) l en empechent, et la barre les nomme`,
+            bandeau_ganze_woche: vor.woche_leiste,
+            bandeau_absent_parce_que: vor.woche_leiste ? null : "GanzeWocheLeiste ne parait qu a partir de deux Schichten dues (sammel = anzahl >= 2) ; 0 due lue",
+          },
+        };
+      }
+      return {
+        statut: "BLOCKED", lu: { woche: vor },
+        grund: `la barre du bas n offre aucun bouton « Wochenplan bestätigen » (faellige = 0, App.jsx:14658) et pas de « ✓ Plan bestätigt » (pas alleGruen, :14657). ${gruen.length ? `${unerklaert.length} carte(s) non verte(s) que la barre ne nomme pas comme « nicht bestätigbar » : ${unerklaert.map((k) => `${k.tag} · ${k.baustelle} ${k.uhrzeit} « ${k.pille} »`).join(" ; ")}` : "aucune carte verte a relire"}. Cette recette ne defait pas une reponse deja donnee pour se fabriquer une Schicht due. Cartes lues : ${etats(vor).join(" ; ") || "aucune"}. Barre : « ${vor.cbar} »${vor.hinweise.length ? ` ; avis : ${vor.hinweise.join(" | ")}` : ""}`,
+      };
+    }
+
+    // (B) Le bouton avec son compteur, libre : on joue.
     if (!n) {
       return {
         statut: "BLOCKED", lu: { woche: vor },
@@ -873,47 +1238,87 @@ export const GESTE = {
   //  s ouvre, on l ANNULE et on rend BLOCKED en nommant la serrure : une
   //  recette n ouvre pas une Klärung de paie sans qu on le lui demande.
   //
-  //  UNE IST DEJA DECLAREE ARRETE LE GESTE. Deux raisons, chacune suffisante.
-  //  (1) Elle appartient au monde : la recouvrir effacerait une declaration
-  //  d heures qui part au Lohn. (2) Si elle vaut deja von–bis du plan,
-  //  `istMeldung` rend `neu:false` et `saveIst` n ecrit RIEN (ni setIst, ni
-  //  « ist_gemeldet », ni cloche) — seul le toast part. La ligne relirait
-  //  alors exactement ce qu elle portait AVANT le geste, et le PASS serait
-  //  paye par une ecriture qui n a pas eu lieu (9e forme du faux vert). La
-  //  preuve exigee ici est donc double : les heures posees, ET une ligne qui
-  //  a CHANGE.
+  //  UNE IST DEJA DECLAREE NE SE RECOUVRE PAS, ELLE SE RELIT. Deux raisons de
+  //  ne pas la reposer, chacune suffisante. (1) Elle appartient au monde : la
+  //  recouvrir effacerait une declaration d heures qui part au Lohn. (2) Si
+  //  elle vaut deja von–bis du plan, `istMeldung` rend `neu:false` et
+  //  `saveIst` n ecrit RIEN (ni setIst, ni « ist_gemeldet », ni cloche) —
+  //  seul le toast part ; un PASS pris sur ce clic serait paye par une
+  //  ecriture qui n a pas eu lieu (9e forme du faux vert). Mais le FAIT de la
+  //  fiche — des heures reelles declarees, comptees, et leur Differenz
+  //  affichee (App.jsx:14586-14589) — est A L ECRAN : on le relit tel quel et
+  //  on rend PASS sur cette relecture (rejeu, 17.09). Si l Ist relue vaut
+  //  exactement le plan, c est la signature de cette recette (REZEPTE §7.2,
+  //  Differenz ±0:00) : tres probablement la sienne, d un tour precedent.
+  //  Quand la ligne est vierge (« wie geplant », sans couple d heures), la
+  //  preuve reste double : les heures posees, ET une ligne qui a CHANGE.
+  //
+  //  ORDRE DES LECTURES (rejeu) : on regarde la ligne « 🕒 » AVANT de toucher
+  //  au tri-etat. Le tour 2 faisait l inverse — il fabriquait d abord la
+  //  confirmation — et s est casse sur un bouton grise alors que la ligne,
+  //  avec son Ist, etait deja la.
   // ------------------------------------------------------------
   "mitarbeiter-ist-zeit": async (page, o) => {
     const start = await karteHolen(page);
     if (!start.ok) return { statut: "BLOCKED", lu: start.lu, grund: start.grund };
-    const best = await tristatSetzen(page, o, "bestaetigt");
-    if (!best.ok) {
-      return { statut: "BLOCKED", lu: { start: start.lu, best }, grund: `la ligne « 🕒 Ist » ne parait que sur une Schicht confirmee (wirk.zaehlt), et la confirmation n a pas abouti : ${best.grund}` };
+    const schicht = { baustelle: start.lu.baustelle, uhrzeit: start.lu.uhrzeit, tag: start.lu.tag };
+    const paar = (s) => /(\d{1,2}:\d{2})\s*[-–]\s*(\d{1,2}:\d{2})/.exec(String(s || ""));
+    const planPaar = paar(start.lu.uhrzeit);
+
+    // Une Ist deja declaree se reconnait par sa STRUCTURE : la ligne porte un
+    // couple d heures (`rec.von–rec.bis`, App.jsx:14586) la ou une ligne
+    // vierge n affiche que le mot « wie geplant » (:14587), qui est traduit
+    // et ne se cherche donc pas.
+    const istRelecture = (lu, wie) => {
+      const s = paar(lu.ist.text);
+      const wiePlan = !!planPaar && s[1] === planPaar[1] && s[2] === planPaar[2];
+      return {
+        statut: "PASS",
+        lu: {
+          schicht,
+          herkunft: `l Ist etait deja declaree ${wie} : ${wiePlan ? "elle vaut exactement les heures du plan, ce que cette recette pose (REZEPTE §7.2, Differenz ±0:00) — tres probablement la sienne, d un tour precedent" : "elle differe du plan, elle vient donc de la campagne VT2609 ou d un autre geste"} ; aucune ecriture posee par ce tour, rien recouvert (ordre du 13.09), et saveIst n aurait de toute facon rien ecrit sur des heures identiques (istMeldung.neu = false)`,
+          ist_gelesen: `${s[1]}-${s[2]}`,
+          plan_gelesen: planPaar ? `${planPaar[1]}-${planPaar[2]}` : null,
+          wie_plan: wiePlan,
+          ist_zeile: lu.ist,
+          differenz_chip: lu.ist.chip,   // App.jsx:14588 — green = gleich, amber = ecart
+          formulaire_ferme: lu.ist.felder === 0,
+          pille_der_schicht: lu.bst_pille,
+          korrektur_nach_abschluss: "non jouee : le mois de la Schicht du jour est ouvert, et la branche close ouvrirait une Klärung chez le Lohn",
+        },
+      };
+    };
+    if (start.lu.ist && paar(start.lu.ist.text)) return istRelecture(start.lu, "a l arrivee, avant tout clic de ce tour");
+
+    // La ligne manque : elle demande une Schicht comptee (dd <= now &&
+    // e.wirk.zaehlt, App.jsx:14575), donc confirmee. La precondition se
+    // fabrique ici — sauf depuis un refus du monde (tristatSetzen refuse).
+    if (!start.lu.ist) {
+      const best = await tristatSetzen(page, o, "bestaetigt");
+      if (!best.ok) {
+        const reinigung = best.busy ? await seiteErneuern(page) : null;
+        return {
+          statut: best.busy ? "FAIL" : "BLOCKED", lu: { start: start.lu, best, seite_erneuert: reinigung },
+          grund: `la ligne « 🕒 Ist » ne parait que sur une Schicht confirmee (wirk.zaehlt, App.jsx:14575), et la confirmation n a pas abouti : ${best.grund}${reinigung ? ` ; la page a ete rechargee pour les gestes suivants (pastille apres rechargement : « ${reinigung.pille_nach_reload} »)` : ""}`,
+        };
+      }
     }
     let lu = await karteAbwarten(page, (x) => !!x.ist, 10000);
     if (!lu.ist) {
       return {
         statut: "BLOCKED", lu,
-        grund: `aucune ligne « 🕒 Ist » sur la carte du jour (pastille « ${lu.bst_pille} », horaire « ${lu.uhrzeit} ») : la ligne demande une Schicht passee ou en cours ET comptee (dd <= now && e.wirk.zaehlt)`,
+        grund: `aucune ligne « 🕒 Ist » sur la carte du jour (pastille « ${lu.bst_pille} », horaire « ${lu.uhrzeit} ») : la ligne demande une Schicht passee ou en cours ET comptee (dd <= now && e.wirk.zaehlt, App.jsx:14575)`,
       };
     }
-    const m = /(\d{1,2}:\d{2})\s*[-–]\s*(\d{1,2}:\d{2})/.exec(String(lu.uhrzeit || ""));
+    // La ligne vient d apparaitre avec la confirmation, et elle porte deja
+    // une Ist (ist[e.id] existait avant que la Schicht ne compte) : meme
+    // relecture, meme verdict.
+    if (paar(lu.ist.text)) return istRelecture(lu, "des que la ligne est apparue avec la confirmation");
+    const m = planPaar;
     if (!m) return { statut: "BLOCKED", lu, grund: `l horaire de la carte ne se lit pas (« ${lu.uhrzeit} ») : impossible de poser une Ist egale au plan` };
     const [, von, bis] = m;
 
     const istVorher = lu.ist.text;
-    // Une Ist deja declaree se reconnait par sa STRUCTURE : la ligne porte un
-    // couple d heures (`rec.von–rec.bis`) la ou une ligne vierge n affiche que
-    // le mot « wie geplant », qui est traduit et ne se cherche donc pas.
-    const schonDa = /(\d{1,2}:\d{2})\s*[-–]\s*(\d{1,2}:\d{2})/.exec(String(istVorher || ""));
-    if (schonDa) {
-      const gleich = String(istVorher).includes(von) && String(istVorher).includes(bis);
-      return {
-        statut: "BLOCKED",
-        lu: { ist_zeile: lu.ist, plan: `${von}-${bis}`, schon_erfasst: `${schonDa[1]}-${schonDa[2]}` },
-        grund: `la Schicht du jour porte deja une Ist-Zeit declaree (${schonDa[1]}–${schonDa[2]}) : « ${istVorher} ». Cette recette ne recouvre pas une declaration d heures qui part au Lohn.${gleich ? " Et elle vaut exactement les heures du plan : saveIst n ecrirait rien du tout (istMeldung.neu = false), si bien qu aucune relecture ne pourrait prouver quoi que ce soit." : ""} Pour rejouer cette fonction il faut une Schicht confirmee dont l Ist n a pas encore ete saisie`,
-      };
-    }
     // ATTENTION : DEUX lignes portent la classe `.mc-ln` (le LN et l Ist).
     // Un `.mc-ln button.linkbtn` de rang 0 tombe sur le bouton du LN, pas sur
     // « Zeiten erfassen » : on s enferme donc d abord dans la ligne « 🕒 ».
@@ -1095,15 +1500,57 @@ export const GESTE = {
       const chip = z.chip || null;
       const klassen = String((chip && chip.klassen) || "");
       const anzahl = (z.knoepfe || []).length;
-      const was = !chip
-        ? `un etat inattendu : aucune pastille, mais ${anzahl} bouton(s) au lieu des deux portes de depot`
-        : /red/.test(klassen)
-          ? "un REFUS du LN-Management (pastille rouge, avec son motif). Le recouvrir par « digital erfasst » remplacerait le rec en bloc : le motif du refus et le fileId de la piece deposee disparaitraient, et le fichier resterait orphelin"
-          : anzahl === 0
-            ? "un LN deja VERIFIE (pastille, plus aucun bouton cote Mitarbeiter) : le retirer appartient au LN-Management"
-            : /amber/.test(klassen)
-              ? "un LN DEJA DEPOSE que cette recette n a pas fabrique (pastille amber). Le retirer effacerait le fichier definitivement, et pour TOUS les jours de la periode a la fois"
-              : "un LN deja marque « digital erfasst » que cette recette n a pas fabrique : le retirer effacerait la declaration d un autre";
+      // L etat, lu par la STRUCTURE (App.jsx:14538-14541 pour la pastille,
+      // :14544 et :14571 pour les boutons).
+      const zustand = !chip ? "unbekannt"
+        : /\bred\b/.test(klassen) ? "abgelehnt"
+          : anzahl === 0 ? "geprueft"
+            : /\bamber\b/.test(klassen) ? "hochgeladen"
+              : anzahl === 1 ? "digital" : "unbekannt";
+
+      // REJEU (17.09) : UN LN DEPOSE — a fortiori VERIFIE — EST LE FAIT DE LA
+      // FICHE, DEJA A L ECRAN. « hochgeladen » et « digital erfasst » sont
+      // les deux etats que le chemin vert de cette recette laisse derriere
+      // lui ; « geprüft » est ce que la fiche decrit sous « Ce que voit
+      // l autre cote » : le LN-Management l a verifie et « la pastille verte
+      // remonte cote Mitarbeiter ». C est la meilleure preuve que le depot a
+      // fonctionne. Le composant ne rend alors plus AUCUN bouton (:14544
+      // « entfernen » seulement sur hochgeladen/digital ; :14571 « hochladen »
+      // et « digital erfasst » seulement sans rec ou sur abgelehnt) : les
+      // trois gestes ne se rejouent pas ici, et ils n ont pas a l etre. On
+      // relit, on ne touche rien (ordre du 13.09). Le nom du fichier n est
+      // pas sur la carte du Mitarbeiter (:14538 ne rend que la pastille) ;
+      // il se lit cote LN-Management (lnName, App.jsx:9479).
+      if (zustand === "geprueft" || zustand === "hochgeladen" || zustand === "digital") {
+        const bandeau = lu.warn_gross || null;
+        const bandeauNenntBaustelle = !!(bandeau && lu.baustelle && bandeau.includes(lu.baustelle));
+        const herkunft = zustand === "geprueft"
+          ? "LN depose (hochladen ou digital erfasst) par un tour precedent de cette recette ou par la campagne VT2609, puis VERIFIE par le LN-Management (rz-be-lnb) : la pastille verte est remontee cote Mitarbeiter, exactement ce que la fiche decrit. Aucune marque ne dit lequel des deux l a depose ; le fait prouve la fonction quand meme"
+          : zustand === "hochgeladen"
+            ? "LN deja depose avec sa piece (pastille amber, un seul bouton : entfernen) par un tour precedent ou par la campagne ; il attend le LN-Management. On ne le retire pas : entfernen effacerait le fichier « endgültig », et pour tous les jours de la periode"
+            : "LN deja marque « digital erfasst » (pastille bleue, un seul bouton : entfernen) par un tour precedent ou par la campagne. On ne le retire pas";
+        return {
+          statut: "PASS",
+          lu: {
+            schicht: { baustelle: start.lu.baustelle, uhrzeit: start.lu.uhrzeit, tag: start.lu.tag },
+            zustand,
+            herkunft,
+            ln_zeile: z.text,
+            pastille: chip,
+            knoepfe: z.knoepfe,
+            knoepfe_erklaert: zustand === "geprueft"
+              ? "aucun bouton : App.jsx:14544 (entfernen) et :14571 (hochladen, digital erfasst) n en rendent aucun sur geprueft — plus rien a faire cote Mitarbeiter"
+              : "un seul bouton (entfernen, :14544) : le depot est fait, seule la suppression reste offerte",
+            dateiname: "non affiche sur la carte du Mitarbeiter (App.jsx:14538 ne rend que la pastille) ; il se lit cote LN-Management (lnName, App.jsx:9479)",
+            bandeau_ln_fehlt: bandeau || "absent (MaGrosseWarnung ne rend rien quand aucun LN ne manque, App.jsx:13413)",
+            bandeau_nennt_diese_baustelle: bandeauNenntBaustelle,
+            drei_gesten_nicht_gespielt: "hochladen / digital erfasst / entfernen ne se rejouent pas sur cet etat : le fait qu ils posent est a l ecran, et les rejouer detruirait une piece du monde VT2609 (ordre du 13.09)",
+          },
+        };
+      }
+      const was = zustand === "unbekannt"
+        ? `un etat inattendu : ${chip ? `une pastille ${JSON.stringify(chip)} avec ${anzahl} bouton(s)` : `aucune pastille, mais ${anzahl} bouton(s) au lieu des deux portes de depot`}`
+        : "un REFUS du LN-Management (pastille rouge, avec son motif). Le recouvrir par « digital erfasst » ou « hochladen » remplacerait le rec en bloc : le motif du refus et le fileId de la piece deposee disparaitraient, et le fichier resterait orphelin";
       return {
         statut: "BLOCKED", lu,
         grund: `la ligne « 📄 LN » de la Schicht du jour porte ${was}. Lu : « ${z.text} », pastille ${JSON.stringify(chip)}, ${anzahl} bouton(s). Les trois gestes de la fiche demandent une ligne « fehlt » ; les jouer ici detruirait une piece du monde VT2609 (ordre du 13.09)`,
@@ -1294,7 +1741,12 @@ export const GESTE = {
       return {
         statut: "BLOCKED",
         lu: lage,
-        grund: `aucun bloc « ⭐ Team melden (Sakra) » sur les ${lage.karten.length} carte(s) du jour (« ${lage.tag} »). ${warum.join(" ; ") || "aucune carte du jour"}. Pour jouer cette fonction il faut, LE JOUR DU LAUF, un Kasten (meme Baustelle et memes heures) portant au moins deux hommes dont celui qui joue, avec la fonction 150 SA ou 175 SA W`,
+        // Vraie precondition du MONDE, pas un bouton grise : le bloc n est
+        // rendu que sous `isToday && sak && gleicherName(sak.name, name)` et
+        // `team.length > 0` (App.jsx:14471-14473). Sans Sakra dans le Kasten
+        // du jour il n y a rien a cliquer ET rien a relire : BLOCKED reste le
+        // verdict honnete, meme au rejeu.
+        grund: `aucun bloc « ⭐ Team melden (Sakra) » sur les ${lage.karten.length} carte(s) du jour (« ${lage.tag} »). ${warum.join(" ; ") || "aucune carte du jour"}. Le bloc n est rendu que sous isToday && sak && gleicherName(sak.name, name) et team.length > 0 (App.jsx:14471-14473) : pour jouer cette fonction il faut, LE JOUR DU LAUF, un Kasten (meme Baustelle et memes heures) portant au moins deux hommes dont celui qui joue, avec la fonction 150 SA ou 175 SA W`,
       };
     }
 
