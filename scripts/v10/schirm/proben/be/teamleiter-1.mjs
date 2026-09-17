@@ -593,6 +593,38 @@ async function aufgabeAnlegen(page, o, { marke, tag, beschreibung, prioritaet = 
   // Le bouton de l en-tete : `.sec-act.taa-kopf-akt` ne porte qu un seul
   // bouton commencant par « ＋ » (les deux autres sont le segment 📅/≣ et la
   // remise a zero des filtres « ✕ »).
+  //
+  // IL N EST RENDU QUE SANS FORMULAIRE OUVERT (TeamleiterBereich.jsx:825,
+  // `{!form && …}`), et sans autre condition : aucun droit ne le cache. Le
+  // second tour rendait sept BLOCKED « aucun bouton actif commencant par ＋ »
+  // parce qu un formulaire `.taa-form` d un geste precedent (ou d un essai
+  // interrompu) etait reste ouvert. On attend d abord l en-tete (l ecran
+  // peut arriver apres la navigation), puis on referme un formulaire ouvert
+  // par son « Abbrechen » (le seul `.btn-ghost.sm` du formulaire, l.483,
+  // ferme tant que `busy`) et on attend que le ＋ revienne.
+  const kopfBereit = await (async () => {
+    const fin = Date.now() + 30000;
+    let lu = null;
+    while (Date.now() < fin) {
+      lu = await page.evaluate(() => {
+        const kopf = document.querySelector(".taa-kopf-akt");
+        if (!kopf) return { kopf: false, form: false, plus: false };
+        const form = document.querySelector(".taa-form");
+        const plus = [...kopf.querySelectorAll("button")].some((b) => !b.disabled && String(b.innerText || "").trim().startsWith("＋"));
+        if (form && !plus) {
+          const ab = form.querySelector("button.btn-ghost.sm");
+          if (ab && !ab.disabled) { ab.scrollIntoView({ block: "center", behavior: "instant" }); ab.click(); return { kopf: true, form: true, plus: false, geschlossen: true }; }
+          return { kopf: true, form: true, plus: false, busy: !!(ab && ab.disabled) };
+        }
+        return { kopf: true, form: !!form, plus };
+      });
+      if (lu.kopf && lu.plus) break;
+      await new Promise((r) => setTimeout(r, 600));
+    }
+    return lu;
+  })();
+  if (!kopfBereit || !kopfBereit.kopf) return { ok: false, grund: "l en-tete « Alle Aufgaben » (.taa-kopf-akt) ne s est pas rendu en 30 s", kopf: kopfBereit };
+  if (!kopfBereit.plus) return { ok: false, grund: `le bouton « ＋ Aufgabe zuweisen » n est pas revenu en 30 s : ${kopfBereit.form ? (kopfBereit.busy ? "un formulaire est ouvert et son « Abbrechen » est ferme (busy : une ecriture n a pas rendu la main)" : "un formulaire .taa-form reste ouvert") : "aucun formulaire ouvert, et pourtant aucun ＋ actif"}`, kopf: kopfBereit };
   const auf = await icKlick(page, ".taa-kopf-akt", IC.plus);
   if (!auf.ok) return { ok: false, grund: `le bouton « ＋ Aufgabe zuweisen » n est pas offert : ${auf.grund}`, nav, auf, titel };
 
