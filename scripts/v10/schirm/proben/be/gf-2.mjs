@@ -1561,23 +1561,32 @@ export const GESTE = {
     }
     await warten(2500);
 
-    const nachtragLesen = () => page.evaluate((betreff) => {
+    // `marke` designe la ligne : par defaut le betreff du temoin BE-GF2 (les
+    // deux verdicts du titre), sinon la liste de fragments que le maillon de
+    // service ⑦ lui passe (numero + betreff d un Nachtrag BE-PM). Meme regle
+    // que `knopfInKarte` : tous les fragments doivent etre dans la ligne.
+    const nachtragLesen = (marke = betreff) => page.evaluate((marke) => {
       const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+      const teile = [].concat(marke).filter(Boolean).map(String);
       const sec = [...document.querySelectorAll("section.sec")]
         .find((s) => /^NACHTR[ÄA]GE/i.test(n(((s.querySelector(".sec-t") || {}).innerText) || "")));
       if (!sec) return { sektion: false };
-      const k = [...sec.querySelectorAll(".kf-liste .kf-item")].find((x) => n(x.innerText).includes(betreff));
+      const k = [...sec.querySelectorAll(".kf-liste .kf-item")].find((x) => teile.every((t) => n(x.innerText).includes(t)));
       if (!k) return { sektion: true, da: false, titel: n(((sec.querySelector(".sec-t") || {}).innerText) || "") };
-      const chips = [...k.querySelectorAll(".kf-item-h .kf-chip")].map((c) => n(c.innerText));
+      const chipEls = [...k.querySelectorAll(".kf-item-h .kf-chip")];
+      const chips = chipEls.map((c) => n(c.innerText));
       return {
         sektion: true, da: true,
         nr: chips[0] || null,
         status: chips[1] || null,
+        // La CLASSE de la pastille (STATUS_CHIP : eingereicht = orange,
+        // genehmigt = gruen) : le mot se traduit, la classe non.
+        statusKlasse: chipEls[1] ? n(chipEls[1].className).replace("kf-chip", "").trim() : null,
         boutons: [...k.querySelectorAll(".kf-lt-akt button")].map((b) => n(b.innerText)).filter(Boolean),
         entscheidzeile: (() => { const f = [...k.querySelectorAll(".fns")].map((x) => n(x.innerText)).find((t) => /^⚖/.test(t)); return f || null; })(),
         texte: n(k.innerText).slice(0, 300),
       };
-    }, betreff);
+    }, marke);
 
     let lu = await nachtragLesen();
     if (!lu.sektion) {
@@ -1628,19 +1637,19 @@ export const GESTE = {
 
     /** Un pas du circuit : le bouton « → <mot> », sa boite quand il tranche,
      *  puis la pastille relue. */
-    const pas = async (wort, erwartet, notiz) => {
+    const pas = async (wort, erwartet, notiz, marke = betreff) => {
       if (notiz) {
-        const p = await feldInKarte(page, { karteSel: ".kf-liste .kf-item", marke: betreff, feldSel: "input.inp", wert: notiz });
+        const p = await feldInKarte(page, { karteSel: ".kf-liste .kf-item", marke, feldSel: "input.inp", wert: notiz });
         if (!p.ok) return { ok: false, grund: `le champ « Grund der Entscheidung » est introuvable : ${p.grund}` };
         await warten(300);
       }
-      const r = await knopfInKarte(page, { karteSel: ".kf-liste .kf-item", marke: betreff, wort });
+      const r = await knopfInKarte(page, { karteSel: ".kf-liste .kf-item", marke, wort });
       if (!r.ok) return { ok: false, grund: `le bouton « → ${wort} » manque sur le Nachtrag (${r.grund})`, clic: r };
       if (notiz) {
         const b = await frageBeantworten(page);
         if (!b.ok) return { ok: false, grund: `« Bist du sicher? » sur « ${wort} » : ${b.grund}`, boite: b.boite };
       }
-      const nach = await bis(nachtragLesen,
+      const nach = await bis(() => nachtragLesen(marke),
         (x) => x.da && String(x.status || "").toLowerCase() === erwartet, 30);
       if (!nach.ok) {
         const toast = await toastLesen(page);
@@ -1698,6 +1707,178 @@ export const GESTE = {
       return { statut: "FAIL", lu: { projekt, etappen, letzter: lu },
         grund: `une seule des deux issues du titre a ete jouee et relue (abgelehnt: ${!!abgelehnt}, genehmigt: ${!!genehmigt})` };
     }
+
+    // ⑦ MAILLON DE SERVICE — la precondition de « pm-nachtrag-abrechnen ».
+    //
+    //  POURQUOI ICI. Le lot projektmanager-1 depose (pm-nachtrag-circuit) un
+    //  Nachtrag « eingereicht » marque BE-PM, puis veut le facturer
+    //  (pm-nachtrag-abrechnen) ; ce dernier pas ne part que de « genehmigt »,
+    //  et accorder est reserve a la Geschäftsführung (SCHREIB_BEREICHE.
+    //  nachtrag_entscheiden = master, chefin). Le compte projektmanager ne
+    //  peut donc jamais fabriquer sa propre precondition : il reste BLOCKED.
+    //  La chefin, elle, est deja sur cet ecran, avec ce droit. Elle accorde
+    //  ici ce que le lot PM cherchera — et RIEN d autre.
+    //
+    //  CE QUI EST PRIS POUR CIBLE, ET CE QUI NE L EST PAS. Seule une ligne
+    //  « eingereicht » dont la Begründung (« 💬 BE-PM <lauf> … ») ou le
+    //  betreff porte « BE-PM », dans les projets dont le titre commence par
+    //  « BE- » (BE_PREFIX du lot PM), les huit premiers : exactement la
+    //  fenetre que pm-nachtrag-abrechnen ouvre. Les Nachträge de la campagne
+    //  (sans marque) et le temoin BE-GF2 de cette recette (betreff
+    //  « BE-GF2 · Nachtrag », Begründung « BE-Lauf 07.10 … ») ne portent pas
+    //  « BE-PM » et ne sont donc jamais vises. pm-nachtrag-abrechnen
+    //  reconnait sa cible par `begruendung.startsWith("BE-PM")` : on note
+    //  pour chaque accord si CE critere est rempli (`abrechnen_findet`), pour
+    //  que le pupitre sache d avance si le rejeu du lot PM la trouvera.
+    //
+    //  CE MAILLON NE JUGE PAS. Les deux verdicts du titre sont rendus plus
+    //  haut ; ce qui echoue ici se consigne dans lu.pm_vorbereitet_fehler et
+    //  ne devient ni un FAIL de la chefin ni un PASS de complaisance. Une
+    //  exception ne fait pas tomber la recette : try/catch, consigne.
+    //  Rejoue, il ne trouve plus rien d « eingereicht » (accorde hier, ou
+    //  deja facture par le lot PM) et rend pm_vorbereitet = [].
+    const PM_MARKE = "BE-PM";
+    const PM_NOTIZ = "BE-Lauf 07.10 — Freigabe für pm-nachtrag-abrechnen (Vorbedingung)";
+    const pmVorbereitet = [];
+    const pmFehler = [];
+    try {
+      /** Toutes les lignes de la section NACHTRÄGE du projet ouvert ; null
+       *  tant que la section n est pas rendue (etage 1, ou projet en cours
+       *  d ouverture). Memes ancres que `nachtraegeLesen` du lot PM, pour
+       *  que ce qu on accorde soit ce qu il relira. */
+      const nachtraegeAlle = () => page.evaluate(() => {
+        const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+        const sec = [...document.querySelectorAll("section.sec")]
+          .find((s) => /^NACHTR[ÄA]GE/i.test(n(((s.querySelector(".sec-t") || {}).innerText) || "")));
+        if (!sec) return null;
+        return [...sec.querySelectorAll(".kf-liste .kf-item")].map((k) => {
+          const chipEls = [...k.querySelectorAll(".kf-item-h .kf-chip")];
+          return {
+            nr: chipEls[0] ? n(chipEls[0].innerText) : null,
+            status: chipEls[1] ? n(chipEls[1].innerText) : null,
+            statusKlasse: chipEls[1] ? n(chipEls[1].className).replace("kf-chip", "").trim() : null,
+            betreff: n((k.querySelector(".kf-item-t") || {}).innerText),
+            // La Begründung, rendue « 💬 <texte> » dans la ligne meta
+            // (ProjekteBereich.jsx) : la seule marque DURABLE du lot PM.
+            begruendung: (() => {
+              const s = [...k.querySelectorAll(".kf-item-z .fns")].map((x) => n(x.innerText)).find((t) => t.startsWith("💬"));
+              return s ? s.replace(/^💬\s*/, "") : "";
+            })(),
+            // Le champ « Grund der Entscheidung » n est rendu QUE devant une
+            // ligne d ou genehmigt/abgelehnt partent — « eingereicht », pour
+            // un profil qui decide. Un temoin de STRUCTURE, qui ne se
+            // traduit pas, la ou le mot de la pastille passe par tt().
+            grundFeld: !!k.querySelector("label.lbl input.inp"),
+            uebergaenge: [...k.querySelectorAll(".kf-lt-akt button")].map((b) => n(b.innerText)).filter((t) => t.startsWith("→")),
+          };
+        });
+      });
+      // « eingereicht » : le mot de la pastille (sans la casse, un CSS la
+      // met en capitales), OU la pastille orange avec le champ de decision
+      // (pruefung est orange aussi, mais n a pas ce champ).
+      const istEingereicht = (z) => /^eingereicht$/i.test(String(z.status || ""))
+        || (z.grundFeld && String(z.statusKlasse || "").split(/\s+/).includes("orange"));
+      const traegtPM = (z) => String(z.begruendung || "").includes(PM_MARKE) || String(z.betreff || "").includes(PM_MARKE);
+
+      /** L etage 1, la liste des projets — sans section NACHTRÄGE et avec
+       *  des cartes cliquables. */
+      const listeDa = () => page.evaluate(() => document.querySelectorAll(".kf-item.klickbar").length > 0
+        && ![...document.querySelectorAll("section.sec .sec-t")].some((t) => /^NACHTR[ÄA]GE/i.test((t.innerText || "").replace(/\s+/g, " ").trim())));
+
+      /** Retour a l etage 1 : le bouton « ← Alle Projekte » de l en-tete du
+       *  projet (la fleche ne se traduit pas, le mot si). A defaut, sortir de
+       *  la vue et y revenir REMONTE le composant (offenId repart a null),
+       *  comme le fait `zurListe` du lot PM. */
+      const zurListe = async () => {
+        await page.evaluate(() => {
+          const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+          const b = [...document.querySelectorAll(".sec-act button")].find((x) => n(x.innerText).startsWith("←"));
+          if (b) { b.scrollIntoView({ block: "center" }); b.click(); }
+        });
+        let da = await bis(listeDa, (x) => x === true, 15, 400);
+        if (!da.ok) {
+          await naviZu(page, o, "MEINE AUFGABEN", "Meine Aufgaben", { vue: "todos" });
+          await warten(600);
+          await ecran(page, o, "PROJEKTMANAGEMENT", "Projekte & Nachträge", 1500);
+          da = await bis(listeDa, (x) => x === true, 15, 400);
+        }
+        return da.ok;
+      };
+
+      /** Les titres des cartes du bloc BE, dans l ordre de l ecran — le meme
+       *  filtre (`startsWith("BE-")`) que pm-nachtrag-abrechnen. */
+      const beProjekte = () => page.evaluate(() => {
+        const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+        return [...document.querySelectorAll(".kf-item.klickbar")]
+          .map((k) => n((k.querySelector(".kf-item-t") || {}).innerText)).filter((t) => t.startsWith("BE-"));
+      });
+
+      /** Ouvre la carte au titre exact et attend la section NACHTRÄGE. */
+      const oeffnen = async (titel) => {
+        const ok = await page.evaluate((t) => {
+          const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+          const k = [...document.querySelectorAll(".kf-item.klickbar")]
+            .find((x) => n((x.querySelector(".kf-item-t") || {}).innerText) === t);
+          if (!k) return false;
+          k.scrollIntoView({ block: "center" }); k.click(); return true;
+        }, titel);
+        if (!ok) return { ok: false, grund: `aucune carte ne porte le titre « ${titel} »` };
+        const auf = await bis(nachtraegeAlle, (x) => Array.isArray(x), 20, 400);
+        return auf.ok ? { ok: true, zeilen: auf.lu }
+          : { ok: false, grund: "la carte est cliquee mais la section NACHTRÄGE ne se rend pas (20 s)" };
+      };
+
+      if (!await zurListe()) {
+        pmFehler.push({ schritt: "zur Liste",
+          grund: "l etage 1 (liste des projets) ne se rend pas, ni apres « ← Alle Projekte » ni apres le detour par Meine Aufgaben" });
+      } else {
+        const fenster = (await beProjekte()).slice(0, 8);
+        for (const titel of fenster) {
+          const auf = await oeffnen(titel);
+          if (!auf.ok) {
+            pmFehler.push({ projekt: titel, schritt: "öffnen", grund: auf.grund });
+            if (!await zurListe()) break;
+            continue;
+          }
+          const ziele = auf.zeilen.filter((z) => istEingereicht(z) && traegtPM(z));
+          for (const z of ziele) {
+            // Le numero ET le betreff designent la ligne : le numero seul
+            // repart a N-001 dans chaque projet, le betreff seul peut se
+            // repeter d un lancement a l autre.
+            const marke = [z.nr, z.betreff].filter(Boolean);
+            const p = await pas("genehmigt", "genehmigt", PM_NOTIZ, marke);
+            if (!p.ok) {
+              pmFehler.push({ projekt: titel, nr: z.nr, betreff: z.betreff, schritt: "genehmigt", grund: p.grund });
+              continue;
+            }
+            // La pastille relue deux fois : le MOT (par `pas`) et la CLASSE
+            // verte de STATUS_CHIP.genehmigt — celle que le lot PM filtre.
+            const nach = await bis(() => nachtragLesen(marke),
+              (x) => x.da && String(x.statusKlasse || "").split(/\s+/).includes("gruen"), 15, 400);
+            pmVorbereitet.push({
+              projekt: titel, nr: z.nr, betreff: z.betreff, begruendung: z.begruendung,
+              status_vorher: z.status,
+              status_nachher: (nach.lu && nach.lu.status) || (p.lu && p.lu.status) || null,
+              klasse_nachher: (nach.lu && nach.lu.statusKlasse) || null,
+              pastille_gruen: nach.ok,
+              abrechnen_findet: String(z.begruendung || "").startsWith(PM_MARKE),
+              notiz: PM_NOTIZ,
+            });
+            if (!nach.ok) {
+              pmFehler.push({ projekt: titel, nr: z.nr, schritt: "Pastille",
+                grund: `le mot dit « ${nach.lu && nach.lu.status} » mais la classe « ${nach.lu && nach.lu.statusKlasse} » n est pas verte (15 s)` });
+            }
+          }
+          if (!await zurListe()) {
+            pmFehler.push({ projekt: titel, schritt: "zur Liste", grund: "retour a l etage 1 impossible apres ce projet" });
+            break;
+          }
+        }
+      }
+    } catch (e) {
+      pmFehler.push({ schritt: "Ausnahme", grund: String((e && e.message) || e).slice(0, 300) });
+    }
+
     return {
       statut: "PASS",
       lu: {
@@ -1709,6 +1890,11 @@ export const GESTE = {
         urteil_2_genehmigt: genehmigt,
         etappen,
         texte: lu.texte,
+        // ⑦ — ce que la chefin a accorde pour le lot PM ; [] quand rien
+        // d « eingereicht » ne portait BE-PM. Les echecs du maillon, s il y
+        // en a, sous pm_vorbereitet_fehler : jamais dans le verdict.
+        pm_vorbereitet: pmVorbereitet,
+        ...(pmFehler.length ? { pm_vorbereitet_fehler: pmFehler } : {}),
       },
     };
   },
