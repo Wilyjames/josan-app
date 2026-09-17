@@ -98,3 +98,13 @@ output/
 # deja deux versions completes pour un fichier que personne ne relit.
 # Les PDF eux-memes restent suivis, ce sont eux qu on envoie.
 docs/handbuch/pdf/*.zip
+
+# 17.09.2026 — deux profils Chrome complets (cookies, Login Data, Local Storage
+# avec le jeton de session) sont partis sur origin par un git add -A. Une sonde
+# qui pose son profil a la racine ne doit plus jamais entrer dans un commit.
+*-WORTBRUCH/
+outputs/
+**/Default/Network/Cookies
+**/Default/Local Storage/
+**/Default/Login Data*
+**/Default/Session Storage/
