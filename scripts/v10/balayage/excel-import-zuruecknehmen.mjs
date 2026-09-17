@@ -247,14 +247,14 @@ export function rueckbauPlan({ index, wochen = {}, stammdaten, sidecars = {}, wa
 
 /** La photo posée AVANT la première écriture : valeur brute ET version de
  *  chaque clé que l'outil va réécrire. `gelesen` : clé → { value, version }. */
-export function photoBauen({ jetzt = new Date(), welt, grund, schluessel, gelesen }) {
+export function photoBauen({ jetzt = new Date(), welt, grund, schluessel, gelesen, tags = TAGS }) {
   const s = {};
   for (const key of schluessel) {
     const g = gelesen[key];
     if (!g) throw new Error(`photo impossible : ${key} n'a pas été lue`);
     s[key] = { value: g.value, version: g.version };
   }
-  return { am: jetzt.toISOString(), welt, grund, werkzeug: WERKZEUG, tags: TAGS, schluessel: s };
+  return { am: jetzt.toISOString(), welt, grund, werkzeug: WERKZEUG, tags, schluessel: s };
 }
 
 /** Une entrée du Verlauf, dans la forme EXACTE de `logEreignis`
@@ -282,18 +282,30 @@ export function eventlogAnhaengen(log, eintrag, max = EVENTLOG_MAX) {
   return { neu, ueberlauf: alle.slice(0, alle.length - neu.length) };
 }
 
+/** Un tag de semaine « jj.mm-jj.mm.aa », et rien d'autre : ce qui ne se lit
+ *  pas ainsi ne désigne aucune semaine et ne s'efface pas d'ici. */
+const TAG_FORM = /^[0-9]{2}[.][0-9]{2}-[0-9]{2}[.][0-9]{2}[.][0-9]{2}$/;
 export function drapeauLesen(argv) {
   const a = argv.slice(2);
   const anwenden = a.includes("--anwenden");
   const wiederaufbau = a.includes("--wiederaufbau");
-  const weltArg = a.find((x) => x.startsWith("--welt="));
-  const welt = weltArg ? weltArg.slice("--welt=".length) : null;
-  const wArg = a.find((x) => x.startsWith("--wiederherstellen="));
-  const wiederherstellen = wArg ? wArg.slice("--wiederherstellen=".length) : null;
+  const wert = (name) => { const x = a.find((y) => y.startsWith(name + "=")); return x ? x.slice(name.length + 1) : null; };
+  const welt = wert("--welt");
+  const wiederherstellen = wert("--wiederherstellen");
+  // 17.09.2026 : « il y a encore la semaine du 31.08 » — la semaine de l'import
+  // du 14.09. L'outil vise par défaut les deux semaines du 16.09 ; --tags et
+  // --import-name/--import-ts le font viser une autre semaine et son entrée.
+  const tagsArg = wert("--tags");
+  const tags = tagsArg == null ? null : tagsArg.split(",").map((t) => t.trim()).filter(Boolean);
+  if (tags && (!tags.length || tags.some((t) => !TAG_FORM.test(t)))) throw new Error(`--tags= attend des tags « jj.mm-jj.mm.aa » séparés par des virgules (lu : « ${tagsArg} »)`);
+  const importName = wert("--import-name");
+  const importTs = wert("--import-ts");
+  if ((importName == null) !== (importTs == null)) throw new Error("--import-name et --import-ts vont ensemble : l'entrée d'import se nomme par son fichier ET son heure");
   if (welt != null && !["prod", "staging"].includes(welt)) throw new Error(`--welt= accepte « prod » ou « staging » (lu : « ${welt} »)`);
   if ((anwenden || wiederherstellen) && !welt) throw new Error("--anwenden et --wiederherstellen exigent --welt=prod ou --welt=staging — aucun monde par défaut");
   if (anwenden && wiederherstellen) throw new Error("--anwenden et --wiederherstellen ne se cumulent pas");
-  return { anwenden, welt: welt || "prod", wiederherstellen, wiederaufbau };
+  if (wiederaufbau && tags) throw new Error("--wiederaufbau ne vaut que pour les deux semaines du 16.09 (pas avec --tags)");
+  return { anwenden, welt: welt || "prod", wiederherstellen, wiederaufbau, tags, importName, importTs };
 }
 
 // ------------------------------------------------------------
@@ -387,11 +399,11 @@ async function ausDateiLesen(datei, tags) {
 // ------------------------------------------------------------
 //  LE COURS DE L'OUTIL
 // ------------------------------------------------------------
-async function lesen(jeton, ref, { wiederaufbau }) {
+async function lesen(jeton, ref, { wiederaufbau, tags = TAGS }) {
   const gelesen = {};
   const merken = (key, z) => { gelesen[key] = z; return z; };
   const idx = merken(PLAN_INDEX, await schluesselLesen(jeton, ref, PLAN_INDEX));
-  const alleTags = wiederaufbau.length ? [...TAGS, ZEUGE] : TAGS;
+  const alleTags = wiederaufbau.length ? [...tags, ZEUGE] : tags;
   const liste = alleTags.map((t) => sqlText("plan:week:" + t)).join(", ");
   const zeilen = await sql(jeton, ref, `select key, value, version from ${APP_STATE} where key in (${liste})`);
   const wochen = {};
@@ -417,7 +429,7 @@ async function lesen(jeton, ref, { wiederaufbau }) {
   };
 }
 
-function berichtDrucken(plan) {
+function berichtDrucken(plan, importName = IMPORT_NAME) {
   console.log(NL + "── CE QUI SERAIT ÉCRIT ──");
   if (plan.bericht.zeuge) console.log(`  témoin ${plan.bericht.zeuge.tag} : relecture ${plan.bericht.zeuge.gleich ? "IDENTIQUE" : "DIFFÉRENTE"} à la base (${plan.bericht.zeuge.basis} caractères)`);
   for (const w of plan.bericht.wochen) {
@@ -425,7 +437,7 @@ function berichtDrucken(plan) {
     if (w.geste === "wiederaufbau") console.log(`  plan:week:${w.tag}  →  RECONSTRUITE depuis le classeur du 14.09 : ${w.neu ? `${w.neu.kaesten} Kasten, ${w.neu.zeilen} lignes, ${w.neu.zellen} cellules` : "?"}   (avant : ${vorher})`);
     else console.log(`  plan:week:${w.tag}  →  VIDE   (avant : ${vorher})`);
   }
-  console.log(`  ${STAMMDATEN_KEY}.imports  →  sans « ${IMPORT_NAME} »` + (plan.bericht.imports ? ` (ts ${plan.bericht.imports.ts}, n=${plan.bericht.imports.n})` : ""));
+  console.log(`  ${STAMMDATEN_KEY}.imports  →  sans « ${importName} »` + (plan.bericht.imports ? ` (ts ${plan.bericht.imports.ts}, n=${plan.bericht.imports.n})` : ""));
   for (const [k, weg] of Object.entries(plan.bericht.sidecars))
     console.log(`  ${k}  →  ${weg.length ? weg.length + " clé(s) retirée(s) : " + weg.join(" · ") : "rien à retirer"}`);
   console.log(`  ${WARUECK_KEY}  →  ${plan.bericht.warueck} retour(s) WhatsApp retiré(s)`);
@@ -436,12 +448,12 @@ function berichtDrucken(plan) {
   }
 }
 
-async function anwendenLauf(jeton, ref, welt, gelesen, plan) {
+async function anwendenLauf(jeton, ref, welt, gelesen, plan, { tags = TAGS, importName = IMPORT_NAME, importTs = IMPORT_TS } = {}) {
   const jetzt = new Date();
   const stempel = jetzt.toISOString().split(":").join("-").split(".").join("-");
   const photoKey = PHOTO_PREFIX + stempel;
   const schluessel = Object.keys(plan.schreiben);
-  const photo = photoBauen({ jetzt, welt, grund: `Import Excel « ${IMPORT_NAME} » du ${IMPORT_TS} repris sur ordre de Wilfrid (16.09.2026)`, schluessel, gelesen });
+  const photo = photoBauen({ jetzt, welt, grund: `Import Excel « ${importName} » du ${importTs} repris sur ordre de Wilfrid (16./17.09.2026)`, schluessel, gelesen, tags });
   const photoText = JSON.stringify(photo);
   await schluesselAnlegen(jeton, ref, photoKey, photoText);
   const relu = await schluesselLesen(jeton, ref, photoKey);
@@ -450,7 +462,7 @@ async function anwendenLauf(jeton, ref, welt, gelesen, plan) {
 
   // L'ordre : les semaines d'abord (ce que l'écran montre), le blob ensuite,
   // les rattachements en dernier. Une collision arrête tout ; la photo rend.
-  const reihenfolge = [...TAGS.map((t) => "plan:week:" + t), STAMMDATEN_KEY, ...SIDECAR_MAP_KEYS, WARUECK_KEY].filter((k) => schluessel.includes(k));
+  const reihenfolge = [...tags.map((t) => "plan:week:" + t), STAMMDATEN_KEY, ...SIDECAR_MAP_KEYS, WARUECK_KEY].filter((k) => schluessel.includes(k));
   for (const key of reihenfolge) {
     const g = gelesen[key];
     await schluesselSchreiben(jeton, ref, key, JSON.stringify(plan.schreiben[key]), g.version);
@@ -458,12 +470,12 @@ async function anwendenLauf(jeton, ref, welt, gelesen, plan) {
   }
   const rekonstruiert = plan.bericht.wochen.filter((w) => w.geste === "wiederaufbau").map((w) => w.tag);
   await spurLegen(jeton, ref, verlaufEintrag({
-    aktion: "excel_import_zurueckgenommen", ref: IMPORT_NAME, jetzt,
-    grund: "Ordre de Wilfrid, 16./17.09.2026 : les deux semaines importées par Excel sont supprimées"
+    aktion: "excel_import_zurueckgenommen", ref: importName, jetzt,
+    grund: `Ordre de Wilfrid, 16./17.09.2026 : la ou les semaines importées par Excel (${tags.join(", ")}) sont supprimées`
       + (rekonstruiert.length ? ` ; ${rekonstruiert.join(", ")} revient du classeur du 14.09` : ""),
     vorher: plan.bericht.wochen.reduce((n, w) => n + w.kaesten, 0),
     nachher: plan.bericht.wochen.reduce((n, w) => n + (w.neu ? w.neu.kaesten : 0), 0),
-    details: { tags: TAGS, wochen: plan.bericht.wochen.map((w) => ({ tag: w.tag, geste: w.geste, vorher: { kaesten: w.kaesten, zeilen: w.zeilen }, nachher: w.neu ? { kaesten: w.neu.kaesten, zeilen: w.neu.zeilen } : { kaesten: 0, zeilen: 0 } })),
+    details: { tags, datei: importName, wochen: plan.bericht.wochen.map((w) => ({ tag: w.tag, geste: w.geste, vorher: { kaesten: w.kaesten, zeilen: w.zeilen }, nachher: w.neu ? { kaesten: w.neu.kaesten, zeilen: w.neu.zeilen } : { kaesten: 0, zeilen: 0 } })),
       imports: plan.bericht.imports, erinner: plan.bericht.sidecars, warueck: plan.bericht.warueck, zeuge: plan.bericht.zeuge, photo: photoKey },
   }));
   console.log(NL + `FAIT sur ${welt === "prod" ? "production" : "staging"}. Retour : --welt=${welt} --wiederherstellen=${stempel}`);
@@ -492,19 +504,23 @@ async function wiederherstellenLauf(jeton, ref, welt, stempel) {
 }
 
 const main = async () => {
-  const { anwenden, welt, wiederherstellen, wiederaufbau } = drapeauLesen(process.argv);
+  const flags = drapeauLesen(process.argv);
+  const { anwenden, welt, wiederherstellen, wiederaufbau } = flags;
+  const tags = flags.tags || TAGS;
+  const importName = flags.importName || IMPORT_NAME;
+  const importTs = flags.importTs || IMPORT_TS;
   const jeton = jetonLesen();
   const ref = refLesen(welt);
   const aufbauTags = wiederaufbau ? WIEDERAUFBAU_OPTION : [];
-  const leerTags = TAGS.filter((t) => !aufbauTags.includes(t));
-  console.log(`monde ${welt} · projet ${ref.slice(0, 4)}… · mode ${wiederherstellen ? "--WIEDERHERSTELLEN" : anwenden ? "--ANWENDEN (la base sera ÉCRITE)" : "lecture (aucune écriture)"} · geste : ${leerTags.join(" + ")} vidée(s)${aufbauTags.length ? ", " + aufbauTags.join(" + ") + " reconstruite(s) depuis le classeur du 14.09" : ""}`);
+  const leerTags = tags.filter((t) => !aufbauTags.includes(t));
+  console.log(`monde ${welt} · projet ${ref.slice(0, 4)}… · mode ${wiederherstellen ? "--WIEDERHERSTELLEN" : anwenden ? "--ANWENDEN (la base sera ÉCRITE)" : "lecture (aucune écriture)"} · geste : ${leerTags.join(" + ")} vidée(s)${aufbauTags.length ? ", " + aufbauTags.join(" + ") + " reconstruite(s) depuis le classeur du 14.09" : ""} · entrée d'import : « ${importName} » du ${importTs}`);
   if (wiederherstellen) { await wiederherstellenLauf(jeton, ref, welt, wiederherstellen); return 0; }
-  const gemessen = await lesen(jeton, ref, { wiederaufbau: aufbauTags });
-  const plan = rueckbauPlan({ ...gemessen, leeren: leerTags, wiederaufbau: aufbauTags });
-  berichtDrucken(plan);
+  const gemessen = await lesen(jeton, ref, { wiederaufbau: aufbauTags, tags });
+  const plan = rueckbauPlan({ ...gemessen, leeren: leerTags, wiederaufbau: aufbauTags, importName, importTs });
+  berichtDrucken(plan, importName);
   if (plan.verweigert.length) return 1;
   if (!anwenden) { console.log(NL + "Lecture seule : RIEN n'a été écrit. Relancer avec --welt=" + welt + " --anwenden pour écrire."); return 0; }
-  await anwendenLauf(jeton, ref, welt, gemessen.gelesen, plan);
+  await anwendenLauf(jeton, ref, welt, gemessen.gelesen, plan, { tags, importName, importTs });
   return 0;
 };
 

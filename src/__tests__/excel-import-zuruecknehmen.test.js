@@ -281,14 +281,39 @@ describe("la photo, le Verlauf, les drapeaux", () => {
     const { neu, ueberlauf } = eventlogAnhaengen(log, { id: "neu" });
     expect(neu.length).toBe(500); expect(neu[499]).toEqual({ id: "neu" }); expect(ueberlauf).toEqual([{ id: "e0" }]);
   });
+  const OHNE = { tags: null, importName: null, importTs: null };
   it("écrire exige un monde ; lire se fait sur prod par défaut ; --wiederaufbau est une option ; les deux gestes ne se cumulent pas", () => {
-    expect(drapeauLesen(["node", "x"])).toEqual({ anwenden: false, welt: "prod", wiederherstellen: null, wiederaufbau: false });
-    expect(drapeauLesen(["node", "x", "--welt=staging", "--wiederaufbau"])).toEqual({ anwenden: false, welt: "staging", wiederherstellen: null, wiederaufbau: true });
+    expect(drapeauLesen(["node", "x"])).toEqual({ anwenden: false, welt: "prod", wiederherstellen: null, wiederaufbau: false, ...OHNE });
+    expect(drapeauLesen(["node", "x", "--welt=staging", "--wiederaufbau"])).toEqual({ anwenden: false, welt: "staging", wiederherstellen: null, wiederaufbau: true, ...OHNE });
     expect(() => drapeauLesen(["node", "x", "--anwenden"])).toThrow(/exigent --welt/);
     expect(() => drapeauLesen(["node", "x", "--wiederherstellen=ts"])).toThrow(/exigent --welt/);
     expect(() => drapeauLesen(["node", "x", "--welt=demo"])).toThrow(/prod » ou « staging/);
     expect(() => drapeauLesen(["node", "x", "--welt=prod", "--anwenden", "--wiederherstellen=ts"])).toThrow(/ne se cumulent pas/);
-    expect(drapeauLesen(["node", "x", "--welt=prod", "--wiederherstellen=2026-09-16T21-00-00-000Z"])).toEqual({ anwenden: false, welt: "prod", wiederherstellen: "2026-09-16T21-00-00-000Z", wiederaufbau: false });
+    expect(drapeauLesen(["node", "x", "--welt=prod", "--wiederherstellen=2026-09-16T21-00-00-000Z"])).toEqual({ anwenden: false, welt: "prod", wiederherstellen: "2026-09-16T21-00-00-000Z", wiederaufbau: false, ...OHNE });
+  });
+  it("--tags et --import-name/--import-ts visent une autre semaine et son entrée (la semaine du 31.08, 17.09)", () => {
+    expect(drapeauLesen(["node", "x", "--tags=31.08-06.09.26", "--import-name=JOSAN_Einsatzplanung_DB_Import.xlsx", "--import-ts=2026-09-14T07:42:56.564Z"]))
+      .toEqual({ anwenden: false, welt: "prod", wiederherstellen: null, wiederaufbau: false, tags: ["31.08-06.09.26"], importName: "JOSAN_Einsatzplanung_DB_Import.xlsx", importTs: "2026-09-14T07:42:56.564Z" });
+    expect(drapeauLesen(["node", "x", "--tags=31.08-06.09.26, 07.09-13.09.26"]).tags).toEqual(["31.08-06.09.26", "07.09-13.09.26"]);
+    expect(() => drapeauLesen(["node", "x", "--tags=semaine"])).toThrow(/jj\.mm-jj\.mm\.aa/);
+    expect(() => drapeauLesen(["node", "x", "--tags="])).toThrow(/jj\.mm-jj\.mm\.aa/);
+    expect(() => drapeauLesen(["node", "x", "--import-name=a.xlsx"])).toThrow(/vont ensemble/);
+    expect(() => drapeauLesen(["node", "x", "--tags=31.08-06.09.26", "--wiederaufbau"])).toThrow(/ne vaut que pour les deux semaines du 16.09/);
+  });
+  it("rueckbauPlan vise la semaine et l'entrée qu'on lui nomme — 31.08 et le classeur du 14.09", () => {
+    const w = weltGemessen();
+    w.wochen["07.09-13.09.26"] = woche("07.09-13.09.26", MONDAY_0709_HEUTE, []);
+    w.wochen["14.09-20.09.26"] = woche("14.09-20.09.26", MONDAY_1409, []);
+    w.stammdaten.imports = [IMPORT_ALT];
+    const plan = rueckbauPlan({ ...w, leeren: ["31.08-06.09.26"], importName: IMPORT_ALT.name, importTs: IMPORT_ALT.ts });
+    expect(plan.verweigert).toEqual([]);
+    expect(plan.schreiben["plan:week:31.08-06.09.26"]).toEqual({ tag: "31.08-06.09.26", monday: MONDAY_3108, blocks: [] });
+    expect(plan.schreiben[STAMMDATEN_KEY].imports).toEqual([]);
+    expect(plan.schreiben["state:erinner"]).toEqual({ "07.09-13.09.26_ephraim okbai": ["2026-09-14T07:44:17.705Z"] });
+    expect(plan.schreiben[WARUECK_KEY].map((r) => r.id)).toEqual(["wr-1", "wr-3"]);
+    expect(plan.schreiben["plan:week:07.09-13.09.26"]).toBeUndefined();
+    const p = photoBauen({ welt: "prod", grund: "t", schluessel: ["plan:week:31.08-06.09.26"], gelesen: { "plan:week:31.08-06.09.26": { value: "x", version: 1 } }, tags: ["31.08-06.09.26"] });
+    expect(p.tags).toEqual(["31.08-06.09.26"]);
   });
   it("sqlText double l'apostrophe et n'invente rien", () => {
     expect(sqlText("l'import")).toBe("'l''import'");
