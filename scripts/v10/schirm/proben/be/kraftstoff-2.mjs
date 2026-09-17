@@ -1024,8 +1024,11 @@ export const GESTE = {
     // ---- Aller : la case bascule a l oppose.
     const k1 = await saldoKlick(page, cible.name, "label.kf-frei-tgl input[type=checkbox]");
     if (!k1.ok) return { statut: "BLOCKED", lu: { ligne: cible.txt }, grund: `la case « Aufrechnung » de « ${cible.name} » n a pas pu etre cliquee : ${k1.grund}` };
+    // 17.09 : 240 s, pas 30 — la case ne se relit qu au retour de la
+    // commande (magasin serialise par cle, une a trois minutes sous le
+    // balayage) ; un rouge qui survit a 240 s est celui de l app.
     const hin = await warteAuf(async () => saldoVon(await saldenLesen(page), cible.name),
-      (s) => !!s && s.aufrechnung === !avant, { sekunden: 30 });
+      (s) => !!s && s.aufrechnung === !avant, { sekunden: 240 });
     const toastHin = await toastsWort(page);
     if (!hin.ok)
       return { statut: "FAIL", lu: { mitarbeiter: cible.name, vorher: avant, gelesen: hin.wert ? { on: hin.wert.aufrechnung, kaestchen: hin.wert.kaestchen } : null, toasts: toastHin, rect: k1.rect },
@@ -1235,11 +1238,13 @@ export const GESTE = {
     // LE DEPART, ET LA PREUVE QUE LA LISTE EST TOUJOURS LA. Quand d autres
     // pieces restent, leur presence prouve que la section est rendue : une
     // liste vide ne peut alors plus se faire passer pour une restauration.
+    // 17.09 : 240 s, pas 45 — la corbeille ne se relit qu au retour de la
+    // commande (le toast « ✓ » etait deja la, la liste pas encore).
     const apres = await warteAuf(() => papierkorbLesen(page),
       (l) => !l.some((c) => c.schluessel === cible.schluessel)
         && l.length === avant - 1
         && andere.every((s) => l.some((c) => c.schluessel === s)),
-      { sekunden: 45 });
+      { sekunden: 240 });
     const toast = await toastsWort(page);
     const fehlerToast = /(^|\| )err:/.test(toast || "");
     if (!apres.ok)

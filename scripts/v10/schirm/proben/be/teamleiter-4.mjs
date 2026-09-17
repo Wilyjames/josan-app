@@ -286,6 +286,15 @@ async function zurAnsicht(page, o, gruppe, eintrag, vue) {
  *  MutationObserver meurt avec la page). */
 async function neuLaden(page, o) {
   const vor = await schreibungenAbwarten(page, 240);
+  // 17.09 : ON NE RECHARGE PAS PAR-DESSUS UNE ECRITURE. Le second tour
+  // rechargeait a 90 s pendant que la publication du Brett attendait encore
+  // dans la file (commande serialisee, Verlauf et cloches enchaines) : la
+  // file mourait avec la page et l avis « n etait pas ecrit au serveur ».
+  // Une page qui ecrit encore apres 240 s se dit, elle ne se recharge pas.
+  if (vor && vor.ok === false) {
+    if (o && typeof o.mesure === "function") o.mesure("be_tl_neu_laden", { schreibungen: vor, nav: null });
+    return { ok: false, schreibungen: vor, grund: `la page ecrit encore apres 240 s (${vor.inFlight} ecriture(s) en vol) : on ne recharge pas par-dessus, le fait ne peut pas etre relu depuis le serveur` };
+  }
   try {
     await page.reload({ waitUntil: "networkidle2", timeout: 90000 });
   } catch (e) {
