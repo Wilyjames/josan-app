@@ -1169,9 +1169,31 @@ export async function baustelleSidecarsLoeschen(plan, { wer = "Disposition", gru
         if (error) throw error;
         tabellenZeilen += (data && data.zeilen) || 0;
       }
-      await supabase.rpc("baustellen_loeschlauf_schliessen", {
-        p_lauf_id: laufId, p_kaesten: noms.length, p_vollstaendig: true, p_unvollstaendig: [],
-      }).catch(() => {});
+      // 24.09.2026 — `.catch()` N EXISTE PAS SUR UN CONSTRUCTEUR SUPABASE, et
+      //  cette ligne a coute cher. `supabase.rpc(...)` ne rend pas une Promise
+      //  mais un `PostgrestFilterBuilder` : un THENABLE, qui porte `then` et
+      //  rien d autre. Ecrire `.catch(...)` dessus leve donc
+      //  « rpc(...).catch is not a function » — non pas quand le serveur
+      //  refuse, mais TOUJOURS, des la premiere execution.
+      //
+      //  CE QUE CA FAISAIT, mesure a l ecran en production le 24.09 : les
+      //  tables etaient DEJA supprimees (la boucle ci-dessus a rendu ses
+      //  comptes), puis cette ligne jetait, et le `catch` de la cascade
+      //  concluait « je n ai pas pu regarder » — `tabellenZeilen = null`, la
+      //  branche marquee TOMBEE, le passage de suppression jamais referme.
+      //  Une suppression reelle etait donc enregistree comme un echec, son
+      //  compte perdu, et la reprise de `OfflineLeiste` la rejouait a CHAQUE
+      //  chargement de page, indefiniment (trois reprises en six secondes,
+      //  mesurees).
+      //
+      //  La forme juste est le `try` : `await` sur un constructeur Supabase ne
+      //  jette pas pour un refus du serveur (il rend `{ data, error }`) ; il ne
+      //  jette que pour le reseau, et c est cela seul qu on voulait absorber.
+      try {
+        await supabase.rpc("baustellen_loeschlauf_schliessen", {
+          p_lauf_id: laufId, p_kaesten: noms.length, p_vollstaendig: true, p_unvollstaendig: [],
+        });
+      } catch { /* refermer le passage est un appui ; son echec ne defait pas la suppression */ }
       await zweigFertig("tabellen", tabellenZeilen);
     }
   } catch (e) {
@@ -1184,7 +1206,15 @@ export async function baustelleSidecarsLoeschen(plan, { wer = "Disposition", gru
     try {
       const { supabase: sb } = await import("../supabase.js").catch(() => ({}));
       if (sb) await sb.rpc("divergenz_setzen", {
-        p_geste: "baustelle_kaskade", p_wer: wer || "Kaskade",
+        // 24.09.2026 — LE MOT DOIT ETRE CELUI DE LA TABLE. `divergenz_marken`
+        //  porte `check (geste in ('werksreset','wiederherstellung','kaskade',
+        //  'demo','manuell'))` depuis la migration k2 du 12.09 ; « baustelle_
+        //  kaskade » n y a jamais figure. L insertion tombait donc sur 23514,
+        //  que PostgREST rend en 400, et la marque qui devait AVERTIR un humain
+        //  d une divergence ne s ecrivait jamais. Le refus etait invisible :
+        //  le `catch` juste en dessous l avale, par conception (« la marque est
+        //  un appui »). Deux silences l un sur l autre.
+        p_geste: "kaskade", p_wer: wer || "Kaskade",
         p_grund: "La cascade n a pas atteint les tables : " + String((e && e.message) || e),
       });
     } catch { /* la marque est un appui ; son échec ne change pas le constat */ }
