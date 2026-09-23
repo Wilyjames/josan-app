@@ -1,0 +1,297 @@
+// ============================================================
+//  V10 · LES SEMOIRS DU BLOC BE : UNE ANCRE VERTE SE REJOUE QUAND SON
+//  CONSOMMATEUR EST ROUGE, ET LE CONDUCTEUR SEME ET RETIRE SOUS CONDITION.
+//
+//  CE QUE LE TOUR 4 (23.09 → 24.09, 298/469) A MESURE. `be-lauf --nur-offen`
+//  ecarte toute ancre deja PASS. Or plusieurs ancres sont des SEMOIRS : leur
+//  geste laisse dans le monde la precondition d une ancre d un autre profil
+//  (pm-nachtrag-circuit → chefin-nachtrag → pm-nachtrag-abrechnen ;
+//  kraftstoff-annehmen → mitarbeiter-kraftstoff-beleg). Le semoir vert ne se
+//  rejouait plus jamais, et le consommateur trouvait la place vide a chaque
+//  tour. Et les semoirs HORS des 469 (tables SAAT : be-hub, ziel-el,
+//  kraftstoff-saat) vivaient dans une constante du conducteur, sans leurs
+//  retraits.
+//
+//  CE QUE CE BANC TIENT.
+//   ① docs/AUTOPILOT/VT2609/BE-SEMOIRE.json ne nomme que des ancres qui
+//     EXISTENT dans BE-PLAN.json, sous leur profil ; chaque entree dit
+//     pourquoi, prouve par le code, et dit si son semoir est idempotent ;
+//   ② la table est sans cycle ;
+//   ③ `zuRejouer` (be-lauf.mjs, pure) rend exactement les ancres PASS dont un
+//     consommateur n est pas PASS, de proche en proche, et rien d autre ;
+//     « à confirmer » et « aktiv: false » n agissent pas ;
+//   ④ sans table, --nur-offen fait ce qu il faisait ;
+//   ⑤ les semoirs SAAT existent dans leur lot, gardent l ordre du conducteur
+//     (be-hub, ziel-el, kraftstoff-saat, puis les retraits en fin de tour), et
+//     `saatFaellig` (pure) ne retire un objet que quand TOUS ses consommateurs
+//     sont PASS, une fois par pose ; leur registre n est pas un BEWEIS.
+// ============================================================
+import { describe, it, expect } from "vitest";
+import { readFileSync, readdirSync } from "node:fs";
+import { join, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+import {
+  zuRejouer, semoireLesen, semoirAktiv, saatFaellig, SEMOIRE_DATEI,
+} from "../../scripts/v10/kampagne/be-lauf.mjs";
+
+const ICI = dirname(fileURLToPath(import.meta.url));
+const RACINE = join(ICI, "..", "..");
+const PLAN = JSON.parse(readFileSync(join(RACINE, "docs", "AUTOPILOT", "VT2609", "BE-PLAN.json"), "utf8"));
+const LOTS = join(RACINE, "scripts", "v10", "schirm", "proben", "be");
+const TABLE = semoireLesen();
+
+const profilVon = new Map(PLAN.zeilen.map((z) => [z.anker, z.profil]));
+const zeilenVon = (profil) => PLAN.zeilen.filter((z) => z.profil === profil).sort((a, b) => (a.pdf || 0) - (b.pdf || 0));
+const PROFILE = [...new Set(PLAN.zeilen.map((z) => z.profil))];
+const schluessel = (s) => { const [p, ...rest] = String(s).split(":"); return { profil: p, anker: rest.join(":") }; };
+
+/** Un registre ou tout est PASS, sauf ce qu on nomme. */
+const registerAlles = (ausser = {}) => {
+  const r = {};
+  for (const z of PLAN.zeilen) r[`${z.profil}:${z.anker}`] = "PASS";
+  return Object.assign(r, ausser);
+};
+
+describe("① la table des semoirs nomme des ancres du plan", () => {
+  it("existe et porte ses deux listes", () => {
+    expect(TABLE, `table absente : ${SEMOIRE_DATEI}`).not.toBeNull();
+    expect(Array.isArray(TABLE.semoire) && TABLE.semoire.length > 0).toBe(true);
+    expect(Array.isArray(TABLE.saat) && TABLE.saat.length > 0).toBe(true);
+  });
+
+  it("chaque semoir et chaque consommateur existe dans BE-PLAN.json, sous SON profil", () => {
+    const fautes = [];
+    const pruefe = (k, wo) => {
+      const { profil, anker } = schluessel(k);
+      if (!profilVon.has(anker)) fautes.push(`${wo} : ${k} — ancre inconnue du plan`);
+      else if (profilVon.get(anker) !== profil) fautes.push(`${wo} : ${k} — l ancre appartient au profil « ${profilVon.get(anker)} »`);
+    };
+    for (const e of TABLE.semoire) for (const k of [e.semoir, ...(e.verbraucher || [])]) pruefe(k, e.semoir);
+    for (const s of TABLE.saat) for (const k of s.verbraucher || []) pruefe(k, `${s.profil}:${s.nom}`);
+    expect(fautes).toEqual([]);
+  });
+
+  it("chaque entree dit pourquoi, avec quelle preuve, sous quel statut, et si son semoir est idempotent", () => {
+    for (const e of TABLE.semoire) {
+      const wer = `${e.semoir} → ${(e.verbraucher || []).join(", ")}`;
+      expect(Array.isArray(e.verbraucher) && e.verbraucher.length > 0, wer).toBe(true);
+      expect(String(e.warum || "").length, `warum vide : ${wer}`).toBeGreaterThan(20);
+      expect(Array.isArray(e.beweis) && e.beweis.length > 0, `aucune preuve : ${wer}`).toBe(true);
+      expect(["prouvé", "à confirmer"], `statut : ${wer}`).toContain(e.statut);
+      expect(typeof e.idempotent, `idempotent : ${wer}`).toBe("boolean");
+      if ("aktiv" in e) expect(typeof e.aktiv, `aktiv : ${wer}`).toBe("boolean");
+      if (e.aktiv === false || (e.statut === "prouvé" && e.idempotent === false)) {
+        expect(String(e.achtung || "").length, `une entree hors service ou non idempotente dit pourquoi : ${wer}`).toBeGreaterThan(20);
+      }
+      expect(e.verbraucher, `un semoir ne se consomme pas lui-meme : ${wer}`).not.toContain(e.semoir);
+    }
+  });
+
+  it("chaque preuve cite un lot qui existe", () => {
+    const fautes = [];
+    const alle = [...TABLE.semoire.map((e) => [e.semoir, e.beweis]), ...TABLE.saat.map((s) => [`${s.profil}:${s.nom}`, s.beweis || []])];
+    for (const [wer, beweise] of alle) for (const b of beweise) {
+      const m = /^(scripts\/[^:]+\.mjs):\d+/.exec(b);
+      if (!m) { fautes.push(`${wer} : preuve sans fichier:ligne — ${b}`); continue; }
+      try { readFileSync(join(RACINE, m[1])); } catch { fautes.push(`${wer} : ${m[1]} n existe pas`); }
+    }
+    expect(fautes).toEqual([]);
+  });
+});
+
+describe("② la table est sans cycle", () => {
+  it("aucun semoir ne depend, de proche en proche, de son propre consommateur", () => {
+    const kanten = new Map();
+    for (const e of TABLE.semoire) kanten.set(e.semoir, [...(kanten.get(e.semoir) || []), ...e.verbraucher]);
+    const etat = new Map(); // 1 = en cours, 2 = fini
+    const zyklen = [];
+    const besuch = (k, pfad) => {
+      if (etat.get(k) === 2) return;
+      if (etat.get(k) === 1) { zyklen.push([...pfad, k].join(" → ")); return; }
+      etat.set(k, 1);
+      for (const v of kanten.get(k) || []) besuch(v, [...pfad, k]);
+      etat.set(k, 2);
+    };
+    for (const k of kanten.keys()) besuch(k, []);
+    expect(zyklen).toEqual([]);
+  });
+});
+
+describe("③ zuRejouer rend les semoirs PASS dont un consommateur n est pas PASS", () => {
+  const T = {
+    semoire: [
+      { semoir: "projektmanager:pm-nachtrag-circuit", verbraucher: ["gf:chefin-nachtrag"], statut: "prouvé", idempotent: false },
+      { semoir: "gf:chefin-nachtrag", verbraucher: ["projektmanager:pm-nachtrag-abrechnen"], statut: "prouvé", idempotent: false },
+      { semoir: "kraftstoff:kraftstoff-annehmen", verbraucher: ["mitarbeiter:mitarbeiter-kraftstoff-beleg"], statut: "prouvé", idempotent: true },
+      { semoir: "mitarbeiter:mitarbeiter-urlaub", verbraucher: ["einsatzleiter:einsatzleiter-freigabe-decider"], statut: "à confirmer", idempotent: true },
+      { semoir: "lohn:lohn-klaerung-fragen", verbraucher: ["einsatzleiter:einsatzleiter-durch-klaerung-lohn"], statut: "prouvé", idempotent: false, aktiv: false },
+    ],
+  };
+
+  it("un consommateur rouge fait rejouer son semoir vert, et le dit", () => {
+    const reg = registerAlles({ "mitarbeiter:mitarbeiter-kraftstoff-beleg": "BLOCKED" });
+    expect(zuRejouer(zeilenVon("kraftstoff"), reg, T))
+      .toEqual([{ profil: "kraftstoff", anker: "kraftstoff-annehmen", fuer: ["mitarbeiter:mitarbeiter-kraftstoff-beleg"] }]);
+  });
+
+  it("un consommateur vert ne fait rien rejouer", () => {
+    expect(zuRejouer(zeilenVon("kraftstoff"), registerAlles(), T)).toEqual([]);
+  });
+
+  it("un semoir qui n est pas PASS n y figure pas : --nur-offen le rejoue deja", () => {
+    const reg = registerAlles({ "kraftstoff:kraftstoff-annehmen": "BLOCKED", "mitarbeiter:mitarbeiter-kraftstoff-beleg": "BLOCKED" });
+    expect(zuRejouer(zeilenVon("kraftstoff"), reg, T)).toEqual([]);
+  });
+
+  it("un consommateur jamais joue compte comme non PASS", () => {
+    const reg = registerAlles();
+    delete reg["mitarbeiter:mitarbeiter-kraftstoff-beleg"];
+    expect(zuRejouer(zeilenVon("kraftstoff"), reg, T).map((x) => x.anker)).toEqual(["kraftstoff-annehmen"]);
+  });
+
+  it("de proche en proche : le semoir d un consommateur vert qui doit lui-meme se rejouer", () => {
+    const reg = registerAlles({ "projektmanager:pm-nachtrag-abrechnen": "BLOCKED" });
+    expect(zuRejouer(zeilenVon("gf"), reg, T)).toEqual([
+      { profil: "gf", anker: "chefin-nachtrag", fuer: ["projektmanager:pm-nachtrag-abrechnen"] },
+    ]);
+    expect(zuRejouer(zeilenVon("projektmanager"), reg, T)).toEqual([
+      { profil: "projektmanager", anker: "pm-nachtrag-circuit", fuer: ["gf:chefin-nachtrag → projektmanager:pm-nachtrag-abrechnen"] },
+    ]);
+  });
+
+  it("« à confirmer » et « aktiv: false » n agissent pas", () => {
+    const reg = registerAlles({
+      "einsatzleiter:einsatzleiter-freigabe-decider": "BLOCKED",
+      "einsatzleiter:einsatzleiter-durch-klaerung-lohn": "BLOCKED",
+    });
+    expect(zuRejouer(zeilenVon("mitarbeiter"), reg, T)).toEqual([]);
+    expect(zuRejouer(zeilenVon("lohn"), reg, T)).toEqual([]);
+    expect(semoirAktiv(T.semoire[3])).toBe(false);
+    expect(semoirAktiv(T.semoire[4])).toBe(false);
+    expect(semoirAktiv(T.semoire[0])).toBe(true);
+  });
+
+  it("le registre se donne en Map ou en objet, en statut ou en ligne entiere", () => {
+    const alsMap = new Map(Object.entries(registerAlles()).map(([k, v]) => [k, { statut: v }]));
+    alsMap.set("mitarbeiter:mitarbeiter-kraftstoff-beleg", { statut: "FAIL", grund: "x" });
+    expect(zuRejouer(zeilenVon("kraftstoff"), alsMap, T).map((x) => x.anker)).toEqual(["kraftstoff-annehmen"]);
+    expect(zuRejouer(zeilenVon("kraftstoff"), alsMap, T.semoire).map((x) => x.anker)).toEqual(["kraftstoff-annehmen"]);
+  });
+
+  it("ne rend jamais une ancre hors de `zeilen`", () => {
+    const reg = registerAlles({ "mitarbeiter:mitarbeiter-kraftstoff-beleg": "FAIL" });
+    const nur = zeilenVon("kraftstoff").filter((z) => z.anker !== "kraftstoff-annehmen");
+    expect(zuRejouer(nur, reg, T)).toEqual([]);
+  });
+
+  it("sur la VRAIE table : un monde tout vert ne rejoue rien, dans aucun profil", () => {
+    for (const p of PROFILE) expect(zuRejouer(zeilenVon(p), registerAlles(), TABLE), p).toEqual([]);
+  });
+
+  it("sur la VRAIE table : chaque consommateur rouge d une entree active fait rejouer son semoir", () => {
+    const aktive = TABLE.semoire.filter(semoirAktiv);
+    expect(aktive.length).toBeGreaterThan(0);
+    for (const e of aktive) {
+      const s = schluessel(e.semoir);
+      for (const v of e.verbraucher) {
+        const treffer = zuRejouer(zeilenVon(s.profil), registerAlles({ [v]: "BLOCKED" }), TABLE).find((x) => x.anker === s.anker);
+        expect(treffer, `${e.semoir} pour ${v}`).toBeTruthy();
+        expect(treffer.fuer, `${e.semoir} pour ${v}`).toContain(v);
+      }
+    }
+  });
+});
+
+describe("④ sans table, --nur-offen fait ce qu il faisait", () => {
+  it("une table absente se lit null, et zuRejouer sans table ne rend rien", () => {
+    expect(semoireLesen(join(RACINE, "docs", "AUTOPILOT", "VT2609", "BE-SEMOIRE-inexistante.json"))).toBeNull();
+    const reg = registerAlles({ "mitarbeiter:mitarbeiter-kraftstoff-beleg": "BLOCKED" });
+    for (const leer of [null, [], { semoire: [] }]) expect(zuRejouer(zeilenVon("kraftstoff"), reg, leer)).toEqual([]);
+  });
+});
+
+describe("⑤ les semoirs SAAT : l ordre du conducteur, et des retraits sous condition", () => {
+  const HUB = TABLE.saat.find((s) => s.profil === "einsatzleiter" && s.nom === "be-hub");
+
+  it("chaque semoir SAAT est exporte par un lot de son profil, et ne porte pas le nom d une ancre", () => {
+    const fautes = [];
+    for (const s of TABLE.saat) {
+      if (!PROFILE.includes(s.profil)) { fautes.push(`${s.profil}:${s.nom} : profil inconnu du plan`); continue; }
+      if (profilVon.has(s.nom)) fautes.push(`${s.profil}:${s.nom} : c est le nom d une ANCRE du plan`);
+      const traeger = readdirSync(LOTS).filter((f) => f.startsWith(`${s.profil}-`) && f.endsWith(".mjs")).filter((f) => {
+        const t = readFileSync(join(LOTS, f), "utf8");
+        const i = t.indexOf("export const SAAT");
+        return i >= 0 && t.indexOf(`"${s.nom}"`, i) > i;
+      });
+      if (!traeger.length) fautes.push(`${s.profil}:${s.nom} : aucun lot be/${s.profil}-*.mjs n exporte SAAT["${s.nom}"]`);
+      if (s.wann != null && !["nach-vorspiel", "ende"].includes(s.wann)) fautes.push(`${s.profil}:${s.nom} : wann « ${s.wann} » inconnu`);
+      for (const p of s.fuer || []) if (!PROFILE.includes(p)) fautes.push(`${s.profil}:${s.nom} : fuer « ${p} » n est pas un profil du plan`);
+      expect(String(s.warum || "").length, `${s.nom} : warum vide`).toBeGreaterThan(20);
+    }
+    expect(fautes).toEqual([]);
+  });
+
+  it("l ordre du conducteur : be-hub, ziel-el, kraftstoff-saat, material-uebergabe-saat apres le Vorspiel, puis ziel-el-abbau et be-hub-abbau en dernier", () => {
+    const tour = { profile: PROFILE, register: registerAlles({ "lnb:lnb-entkoppeln": "BLOCKED", "einsatzleiter:einsatzleiter-todos-ziele-bericht": "BLOCKED" }) };
+    expect(saatFaellig(TABLE.saat, "nach-vorspiel", tour).map((f) => `${f.s.profil}:${f.s.nom}`))
+      .toEqual(["einsatzleiter:be-hub", "teamleiter:ziel-el", "mitarbeiter:kraftstoff-saat", "material:material-uebergabe-saat"]);
+    expect(saatFaellig(TABLE.saat, "ende", tour).map((f) => `${f.s.profil}:${f.s.nom}`))
+      .toEqual(["teamleiter:ziel-el-abbau", "einsatzleiter:be-hub-abbau"]);
+    const letzte = TABLE.saat[TABLE.saat.length - 1];
+    expect(`${letzte.profil}:${letzte.nom}`).toBe("einsatzleiter:be-hub-abbau");
+  });
+
+  it("chaque retrait defait un semoir de la table qui declare ses consommateurs", () => {
+    for (const s of TABLE.saat.filter((x) => x.abbauVon)) {
+      const quelle = TABLE.saat.find((x) => `${x.profil}:${x.nom}` === s.abbauVon);
+      expect(quelle, `${s.nom} defait ${s.abbauVon}`).toBeTruthy();
+      expect((quelle.verbraucher || []).length, `${s.abbauVon} declare ses consommateurs`).toBeGreaterThan(0);
+      expect(s.wann, `${s.nom} se joue en fin de tour`).toBe("ende");
+    }
+  });
+
+  it("un semoir se joue si un de ses profils est du tour ; sinon non, et il le dit", () => {
+    const nurLohn = saatFaellig(TABLE.saat, "nach-vorspiel", { profile: ["lohn"], register: registerAlles({ "lnb:lnb-entkoppeln": "BLOCKED" }) });
+    expect(nurLohn.every((f) => f.jouer === false)).toBe(true);
+    expect(nurLohn[0].warum).toMatch(/n est du tour/);
+    const gf = saatFaellig(TABLE.saat, "nach-vorspiel", { profile: ["gf"], register: registerAlles() });
+    expect(gf.filter((f) => f.jouer).map((f) => f.s.nom)).toEqual(["kraftstoff-saat"]);
+  });
+
+  it("be-hub-abbau attend que TOUS les consommateurs du moyeu soient PASS", () => {
+    expect(HUB.verbraucher.length).toBeGreaterThan(10);
+    for (const v of [HUB.verbraucher[0], HUB.verbraucher[HUB.verbraucher.length - 1], "lnb:lnb-entkoppeln"]) {
+      const f = saatFaellig(TABLE.saat, "ende", { profile: PROFILE, register: registerAlles({ [v]: "BLOCKED" }) })
+        .find((x) => x.s.nom === "be-hub-abbau");
+      expect(f.jouer, `un seul consommateur rouge (${v}) garde le moyeu`).toBe(false);
+      expect(f.warum).toMatch(/pas encore PASS/);
+    }
+    const alles = saatFaellig(TABLE.saat, "ende", { profile: PROFILE, register: registerAlles() }).find((x) => x.s.nom === "be-hub-abbau");
+    expect(alles.jouer).toBe(true);
+  });
+
+  it("un retrait ne se joue qu une fois par pose, et un semoir retire ne se reseme pas tant que tout est vert", () => {
+    const vert = { profile: PROFILE, register: registerAlles() };
+    const stand = new Map([
+      ["einsatzleiter:be-hub", { letzte: { statut: "PASS" }, letzterPass: "2026-09-24T01:00:00.000Z" }],
+      ["einsatzleiter:be-hub-abbau", { letzte: { statut: "PASS" }, letzterPass: "2026-09-24T09:00:00.000Z" }],
+    ]);
+    const abbau = saatFaellig(TABLE.saat, "ende", { ...vert, stand }).find((x) => x.s.nom === "be-hub-abbau");
+    expect(abbau.jouer).toBe(false);
+    expect(abbau.warum).toMatch(/deja retire/);
+    // une pose plus recente que le retrait : il redevient jouable
+    stand.set("einsatzleiter:be-hub", { letzte: { statut: "PASS" }, letzterPass: "2026-09-25T01:00:00.000Z" });
+    expect(saatFaellig(TABLE.saat, "ende", { ...vert, stand }).find((x) => x.s.nom === "be-hub-abbau").jouer).toBe(true);
+    // tout vert : ni be-hub ni ziel-el ne se sement (leur retrait les suit) ; kraftstoff-saat, sans retrait, garde la regle du conducteur
+    const saat = saatFaellig(TABLE.saat, "nach-vorspiel", vert);
+    expect(saat.filter((f) => f.jouer).map((f) => f.s.nom)).toEqual(["kraftstoff-saat", "material-uebergabe-saat"]);
+  });
+
+  it("le registre d un semoir n est pas un BEWEIS : ni le registre des 191 pages ni be-bilan ne le lisent", () => {
+    const lauf = readFileSync(join(RACINE, "scripts", "v10", "kampagne", "be-lauf.mjs"), "utf8");
+    expect(lauf).toContain("`SAAT-BE-${PROFIL}.jsonl`");
+    // seiten-abdeckung.test.js lit /^BEWEIS-.*\.jsonl$/, be-bilan /^BEWEIS-BE-.*\.jsonl$/
+    expect(/^BEWEIS-.*\.jsonl$/.test("SAAT-BE-mitarbeiter.jsonl")).toBe(false);
+    expect(/^BEWEIS-BE-.*\.jsonl$/.test("SAAT-BE-mitarbeiter.jsonl")).toBe(false);
+  });
+});

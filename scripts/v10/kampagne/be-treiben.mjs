@@ -45,12 +45,15 @@
 //    node scripts/v10/kampagne/be-treiben.mjs                     (les quinze profils)
 //    node scripts/v10/kampagne/be-treiben.mjs --profile unterkunft,lnb
 //    node scripts/v10/kampagne/be-treiben.mjs --mit-sitzung       (piege : voir plus haut)
+//    node scripts/v10/kampagne/be-treiben.mjs --ohne-saat         (sans les semoirs SAAT de BE-SEMOIRE.json)
 // ============================================================
 import { spawnSync } from "node:child_process";
 import { readFileSync, writeFileSync, existsSync, unlinkSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { SPIELER_VON_PROFIL } from "./be-lauf.mjs";
+import {
+  SPIELER_VON_PROFIL, SEMOIRE_DATEI, semoireLesen, saatFaellig, saatStand, registerAlle, profileDerTabelle,
+} from "./be-lauf.mjs";
 
 const ICI = dirname(fileURLToPath(import.meta.url));
 const REPO = join(ICI, "..", "..", "..");
@@ -283,33 +286,60 @@ if (!drapeau("ohne-vorspiel") && !vorspiel("Vorspiel").ok) process.exit(4);
 //  la fahrgemeinschaft, kraftstoff, statistiker, teamleiter et le pm ont
 //  besoin — et passe donc EN PREMIER ; `ziel-el` (teamleiter-2) pose le Ziel
 //  « BE-TL Ziel EL » que einsatzleiter-5 consomme, AVANT le profil
-//  einsatzleiter ; `kraftstoff-saat` ensuite. Les `-abbau` ne sont pas ici :
-//  ils se jouent une fois, en fin de campagne, sous condition (BE-SEMOIRE.json,
-//  instrument en cours). Cette table migrera dans ce fichier JSON.
-const SAATEN = [
-  { profil: "einsatzleiter", saat: "be-hub", fuer: ["einsatzleiter", "lnb", "fahrgemeinschaft", "kraftstoff", "statistiker", "teamleiter", "projektmanager", "material", "mitarbeiter"] },
-  { profil: "teamleiter", saat: "ziel-el", fuer: ["einsatzleiter"] },
-  { profil: "mitarbeiter", saat: "kraftstoff-saat", fuer: ["kraftstoff", "mitarbeiter", "gf"] },
-  //  `material-uebergabe-saat` (be/material-2.mjs) depose une remise « am
-  //  Ausgabeort ablegen » NON REPONDUE vers M01 : mitarbeiter-material-
-  //  uebergabe (sous m01) et material-ma-uebergabe-bestaetigen (rejouee sous
-  //  m01 par UMSPIELER) l attendent, et le lot material, joue APRES le
-  //  mitarbeiter, la deposait toujours trop tard.
-  { profil: "material", saat: "material-uebergabe-saat", fuer: ["material", "mitarbeiter"] },
-];
-if (!drapeau("ohne-saat")) for (const s of SAATEN) {
-  if (!s.fuer.some((p) => PROFILE.includes(p))) continue;
-  const aus = join(REPO, "docs", "AUTOPILOT", "local", `saat-${s.saat}.json`);   // docs/AUTOPILOT/local/ est ignore par git
+//  einsatzleiter ; `kraftstoff-saat` ensuite.
+//
+//  24.09.2026 — LA TABLE A MIGRE dans docs/AUTOPILOT/VT2609/BE-SEMOIRE.json,
+//  cle « saat », a cote des semoirs d ANCRES que be-lauf rejoue sous
+//  --nur-offen. Les trois semoirs y sont repris tels quels (profil, nom,
+//  « fuer », dans cet ordre), avec la liste de leurs consommateurs
+//  (« verbraucher ») et deux RETRAITS joues en FIN de tour (« wann »: « ende ») :
+//  ziel-el-abbau, puis be-hub-abbau en tout dernier. Un retrait ne se joue
+//  que si TOUS les consommateurs du semoir qu il defait sont PASS au registre,
+//  une seule fois par pose, et jamais sur un tour incomplet (profil coupe au
+//  cap, mois reste clos, build change) : be-hub-abbau passe par la cascade
+//  du Kasten (baustellenLoeschplan) et emporte ce qui s y rattache. Et un
+//  semoir qui a un retrait ne se seme plus quand tous ses consommateurs sont
+//  PASS. Qui se joue, et pourquoi pas : `saatFaellig` (be-lauf), fonction
+//  pure tenue par le banc v10.be-semoire.
+const SEMOIRE = (() => {
+  try { return semoireLesen(); } catch (e) {
+    console.error(`la table des semoirs ${SEMOIRE_DATEI} ne se lit pas (${e.message}) : aucun semoir SAAT dans ce tour`);
+    return null;
+  }
+})();
+const saatBilan = [];
+
+/** Joue UN semoir SAAT (be-lauf --saat) ; son echec ne coupe rien. */
+function saatSpielen(s, warum) {
+  const aus = join(REPO, "docs", "AUTOPILOT", "local", `saat-${s.nom}.json`);   // docs/AUTOPILOT/local/ est ignore par git
   try { unlinkSync(aus); } catch { /* absent */ }
-  console.log(`\n── Semoir · ${s.saat} sous ${SPIELER_VON_PROFIL[s.profil] || s.profil} (hors des 469 : registre SAAT-BE-${s.profil}.jsonl) ──`);
-  const r = lauf([join(REPO, "scripts", "v10", "kampagne", "be-lauf.mjs"), "--profil", s.profil, "--saat", s.saat, "--ausgabe", aus], 20 * 60);
+  console.log(`\n── Semoir · ${s.profil}:${s.nom} sous ${SPIELER_VON_PROFIL[s.profil] || s.profil} (hors des 469 : registre SAAT-BE-${s.profil}.jsonl) · ${warum} ──`);
+  const r = lauf([join(REPO, "scripts", "v10", "kampagne", "be-lauf.mjs"), "--profil", s.profil, "--saat", s.nom, "--ausgabe", aus], 20 * 60);
   process.stdout.write(String(r.stdout || "").split("\n").map((l) => "   " + l).join("\n") + "\n");
   if (r.stderr && r.stderr.trim()) console.log("   [stderr] " + String(r.stderr).slice(0, 400).replace(/\n/g, "\n   "));
   let z = null;
   try { z = (JSON.parse(readFileSync(aus, "utf8")) || [])[0] || null; } catch { z = null; }
-  console.log(`   semoir ${s.saat} : ${z ? z.statut : "AUCUNE LIGNE"}${z && z.statut !== "PASS" ? " — " + String(z.grund || "").slice(0, 300) : ""}`
-    + `${z && z.statut === "PASS" ? "" : ` — le tour continue ; ${s.fuer.join(", ")} rendront BLOCKED en nommant la semence`}`);
+  const statut = z ? z.statut : "AUCUNE LIGNE";
+  const grund = z ? String(z.grund || "") : `code ${r.status}${r.error ? " — " + String(r.error.message) : ""}`;
+  console.log(`   semoir ${s.nom} : ${statut}${statut !== "PASS" && grund ? " — " + grund.slice(0, 300) : ""}`
+    + `${statut === "PASS" ? "" : s.abbauVon ? " — le tour continue ; l objet reste pose" : " — le tour continue ; ses consommateurs rendront BLOCKED en nommant la semence"}`);
+  saatBilan.push({ profil: s.profil, nom: s.nom, statut, grund });
 }
+
+/** Les semoirs SAAT d un moment du tour (« nach-vorspiel » ou « ende »),
+ *  decides sur le registre de CET instant. */
+function saatenZumMoment(moment) {
+  if (!SEMOIRE || !SEMOIRE.saat.length) return;
+  const profile = profileDerTabelle(SEMOIRE);
+  const faellig = saatFaellig(SEMOIRE.saat, moment, { profile: PROFILE, register: registerAlle(profile), stand: saatStand(profile) });
+  for (const f of faellig) {
+    if (drapeau("ohne-saat")) { console.log(`   semoir ${f.s.profil}:${f.s.nom} saute (--ohne-saat)`); continue; }
+    if (!f.jouer) { console.log(`   semoir ${f.s.profil}:${f.s.nom} non joue : ${f.warum}`); continue; }
+    saatSpielen(f.s, f.warum);
+  }
+}
+
+saatenZumMoment("nach-vorspiel");
 
 /** Les lignes qu un profil vient d ecrire a son registre (horloge de ligne >= depart). */
 function zeilenSeit(profil, seitIso) {
@@ -328,6 +358,7 @@ function zeilenSeit(profil, seitIso) {
 console.log(`CONDUCTEUR BE · ${PROFILE.length} profil(s) : ${PROFILE.join(", ")}`);
 const bilan = [];
 let monatZu = null;   // le profil apres lequel le mois de l horloge n a pas pu etre rendu
+let buildWechsel = false;   // le build servi a change pendant le tour
 for (const profil of PROFILE) {
   const spieler = SPIELER_VON_PROFIL[profil] || profil;
   const n = plan.zeilen.filter((z) => z.profil === profil).length;
@@ -363,14 +394,19 @@ for (const profil of PROFILE) {
   if (r.stderr && r.stderr.trim()) console.log("   [stderr] " + String(r.stderr).slice(0, 400).replace(/\n/g, "\n   "));
   const abgeschnitten = !!(r.error && (r.error.code === "ETIMEDOUT" || /timed? ?out/i.test(String(r.error.message || "")))) || r.signal === "SIGTERM";
   const m = /(\d+)\/(\d+) PASS/.exec(sortie);
+  // 24.09.2026 — les ancres deja PASS que be-lauf a rejouees comme semoirs
+  // d un consommateur rouge (BE-SEMOIRE.json, liste « semoire »). La ligne
+  // s imprime AVANT le jeu : un profil coupe au cap la porte encore.
+  const sm = /^semoirs rejoues : (\d+)/m.exec(sortie);
+  const semoire = sm ? Number(sm[1]) : 0;
   if (abgeschnitten || !m) {
     const z = ausRegister(profil);
     console.error(`   ${abgeschnitten ? `PROFIL COUPE au cap de ${Math.round(CAP_S / 60)} min` : "PAS DE LIGNE DE BILAN dans la sortie"} apres ${dauerMin} min`
       + ` — compte pris dans le registre : ${z.pass}/${z.total} PASS sur les ancres deja ecrites`
       + `${abgeschnitten ? ". Les ancres qui suivaient n ont PAS ete jouees : le prochain tour les reprendra (--nur-offen)." : "."}`);
-    bilan.push({ profil, pass: z.pass, gespielt: z.total, exit: r.status, abgeschnitten, dauerMin });
+    bilan.push({ profil, pass: z.pass, gespielt: z.total, exit: r.status, abgeschnitten, dauerMin, semoire });
   } else {
-    bilan.push({ profil, pass: Number(m[1]), gespielt: Number(m[2]), exit: r.status, abgeschnitten: false, dauerMin });
+    bilan.push({ profil, pass: Number(m[1]), gespielt: Number(m[2]), exit: r.status, abgeschnitten: false, dauerMin, semoire });
   }
 
   // ============================================================
@@ -413,6 +449,7 @@ for (const profil of PROFILE) {
     console.error(`
 LE BUILD A CHANGE PENDANT LE TOUR : ${gedient} devient ${jetzt}. On s'arrete ici.`);
     console.error("Les profils deja joues l ont ete contre l ancien build : les rejouer apres avoir fixe le nouveau (--build-festlegen).");
+    buildWechsel = true;
     break;
   }
 
@@ -440,13 +477,33 @@ LE BUILD A CHANGE PENDANT LE TOUR : ${gedient} devient ${jetzt}. On s'arrete ici
   }
 }
 
+// 24.09.2026 — LES RETRAITS DE FIN DE TOUR (ziel-el-abbau, puis be-hub-abbau),
+// sous leur condition (tous les consommateurs PASS). Jamais sur un tour
+// incomplet : on ne retire rien d un monde qu on n a pas fini de lire.
+const unvollstaendig = monatZu ? `mois clos apres ${monatZu}` : buildWechsel ? "build change"
+  : bilan.some((b) => b.abgeschnitten) ? "profil coupe au cap" : null;
+if (!unvollstaendig) saatenZumMoment("ende");
+else if (SEMOIRE && SEMOIRE.saat.some((s) => s && s.wann === "ende")) console.log(`\n   retraits de fin de tour NON joues : tour incomplet (${unvollstaendig})`);
+
 console.log("\n══ BILAN DU TOUR ══");
 // Un profil coupe porte sa marque DANS le bilan : sans elle, « 12/40 » se lit
 // comme quarante fonctions jugees, alors que la moitie n a pas ete jouee.
 for (const b of bilan) {
   console.log(`   ${b.profil.padEnd(18)} ${String(b.pass).padStart(3)}/${String(b.gespielt).padStart(3)} PASS`
+    + (b.semoire ? ` (dont ${b.semoire} semoir(s) rejoue(s))` : "")
     + (b.dauerMin != null ? `   ${String(b.dauerMin).padStart(3)} min` : "")
     + (b.abgeschnitten ? "   COUPE AU CAP — les ancres suivantes n ont pas ete jouees" : ""));
+}
+// Un semoir rejoue est une ancre deja PASS jouee une fois de plus pour un
+// consommateur : il compte dans « n/m », et le total le dit a part pour qu un
+// vert de semoir ne se lise pas comme une fonction gagnee ce tour.
+const semoireTotal = bilan.reduce((a, b) => a + (b.semoire || 0), 0);
+console.log(`   ${"TOTAL".padEnd(18)} ${String(bilan.reduce((a, b) => a + (b.pass || 0), 0)).padStart(3)}/${String(bilan.reduce((a, b) => a + (b.gespielt || 0), 0)).padStart(3)} PASS, dont ${semoireTotal} semoir(s) rejoue(s)`);
+if (saatBilan.length) {
+  console.log("   semoirs SAAT (hors des 469, registre SAAT-BE-<profil>.jsonl) :");
+  for (const s of saatBilan) console.log(`     ${`${s.profil}:${s.nom}`.padEnd(32)} ${s.statut}${s.statut !== "PASS" && s.grund ? ` — ${s.grund.slice(0, 200)}` : ""}`);
+  const rot = saatBilan.filter((s) => s.statut !== "PASS");
+  if (rot.length) console.error(`\n${rot.length} semoir(s) SAAT sans PASS : ${rot.map((s) => `${s.profil}:${s.nom}`).join(", ")}. Leurs consommateurs ont pu rendre BLOCKED pour cette seule raison ; un retrait rate laisse son objet pose.`);
 }
 const coupes = bilan.filter((b) => b.abgeschnitten);
 if (coupes.length) console.error(`\n${coupes.length} profil(s) coupe(s) au cap : ${coupes.map((b) => b.profil).join(", ")}. Le tour n est PAS complet.`);

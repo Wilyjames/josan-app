@@ -30,12 +30,19 @@
 import { readFileSync, writeFileSync, appendFileSync, existsSync, mkdirSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { rezeptSpielen } from "./spielen.mjs";
+// 24.09.2026 : le coureur (`rezeptSpielen`) se charge DANS le bloc de ligne de
+// commande, plus en tete de module. spielen.mjs lit le Drehbuch et le monde
+// VT2609 et tire qrcode des son import ; les fonctions pures d ici (zuRejouer,
+// saatFaellig, semoireLesen) sont importees par be-treiben et par le banc
+// v10.be-semoire, qui n ont besoin d aucun des trois.
 
 const ICI = dirname(fileURLToPath(import.meta.url));
 const REPO = join(ICI, "..", "..", "..");
 const PLAN = join(REPO, "docs", "AUTOPILOT", "VT2609", "BE-PLAN.json");
 const REGISTRE = join(REPO, "docs", "AUTOPILOT", "VT2609", "PROBE");
+/** La table des semoirs (voir `zuRejouer` et `saatFaellig`). Absente :
+ *  `--nur-offen` fait exactement ce qu il faisait avant elle. */
+export const SEMOIRE_DATEI = join(REPO, "docs", "AUTOPILOT", "VT2609", "BE-SEMOIRE.json");
 
 /** Le profil du DOCUMENT n est pas toujours un compte : « mitarbeiter »
  *  designe quinze hommes. Le joueur par defaut de chaque profil, donc le
@@ -101,7 +108,199 @@ export function gesteVon(z, tag, profil) {
   };
 }
 
+// ============================================================
+//  24.09.2026 — LES SEMOIRS (docs/AUTOPILOT/VT2609/BE-SEMOIRE.json).
+//
+//  CE QUE LE TOUR 4 A MESURE. Plusieurs ancres laissent dans le monde la
+//  precondition d une ancre d un AUTRE profil : pm-nachtrag-circuit depose
+//  le Nachtrag « eingereicht » que chefin-nachtrag accorde et que
+//  pm-nachtrag-abrechnen facture ; kraftstoff-annehmen libere la carte
+//  BE-KS1-A sur laquelle mitarbeiter-kraftstoff-beleg depose son Tankbeleg ;
+//  le Kasten BE-EL2 d einsatzleiter-2 est la seule box que les lots lnb
+//  acceptent. Or `--nur-offen` ecarte toute ancre deja PASS : le semoir vert
+//  ne se rejouait plus jamais, et son consommateur, joue plus tard ou au
+//  tour suivant, trouvait la place vide (objet consomme, repris en fin de
+//  lot, ou monde restaure).
+//
+//  LA REGLE (liste « semoire »). Une ancre PASS est rejouee quand elle est le
+//  semoir d au moins un consommateur dont le DERNIER verdict, lu dans le
+//  registre du profil du consommateur, n est pas PASS. De proche en proche :
+//  un consommateur PASS qui est lui-meme le semoir d une ancre rouge a besoin
+//  de SA precondition, et son propre semoir se rejoue aussi
+//  (pm-nachtrag-circuit pour chefin-nachtrag pour pm-nachtrag-abrechnen).
+//
+//  CE QUE L INSTRUMENT NE FAIT PAS. Il ne juge pas : la ligne d un semoir
+//  rejoue entre au registre comme toute autre, PASS si le geste passe, FAIL
+//  ou BLOCKED honnete sinon (dernier verdict gagne). Il ne garantit pas
+//  l idempotence : c est la recette du semoir qui relit sans reposer, ou
+//  repose et retire ; la table le dit entree par entree (« idempotent »). Et
+//  il n agit que sur les entrees « prouvé » que Wilfrid n a pas mises hors
+//  service (« aktiv »: false) ; « à confirmer » documente, n agit pas.
+//
+//  La liste « saat » (semoirs HORS des 469) est celle du conducteur : voir
+//  `saatFaellig`, et be-treiben pour le moment ou chacun se joue.
+// ============================================================
+
+/** La table des semoirs, ou null si elle manque. Deux formes acceptees : un
+ *  tableau (les semoirs d ancres seuls) ou `{ semoire: [...], saat: [...] }`.
+ *  Une table illisible JETTE : a l appelant de le dire. */
+export function semoireLesen(datei = SEMOIRE_DATEI) {
+  if (!existsSync(datei)) return null;
+  const j = JSON.parse(readFileSync(datei, "utf8"));
+  if (Array.isArray(j)) return { semoire: j, saat: [] };
+  return {
+    semoire: Array.isArray(j && j.semoire) ? j.semoire : [],
+    saat: Array.isArray(j && j.saat) ? j.saat : [],
+  };
+}
+
+/** Une entree de « semoire » qui agit : prouvee, et pas mise hors service. */
+export const semoirAktiv = (e) => !!e && typeof e.semoir === "string" && Array.isArray(e.verbraucher)
+  && e.statut !== "à confirmer" && e.aktiv !== false;
+
+/** Le statut d une cle « profil:ancre » dans un registre donne en Map ou en
+ *  objet, dont la valeur est un statut ou une ligne portant `statut`. */
+const statutIn = (register, key) => {
+  const v = register instanceof Map ? register.get(key) : (register || {})[key];
+  return v && typeof v === "object" ? v.statut : v;
+};
+
+/** LES SEMOIRS A REJOUER, fonction pure.
+ *   zeilen   : les lignes du plan de CE lauf (profil, anker), dans l ordre ;
+ *   register : dernier verdict par « profil:ancre », tous profils confondus
+ *              (Map ou objet ; valeur = statut ou ligne) ;
+ *   semoire  : la table (tableau, ou `{ semoire }`).
+ *  Rend, dans l ordre de `zeilen`, les lignes PASS qui sont le semoir d un
+ *  consommateur non PASS, avec le chemin (« a → b ») de chaque besoin. Une
+ *  ligne qui n est pas PASS n y figure pas : `--nur-offen` la rejoue deja. */
+export function zuRejouer(zeilen, register, semoire) {
+  const liste = Array.isArray(semoire) ? semoire : ((semoire && semoire.semoire) || []);
+  const kanten = new Map();
+  for (const e of liste.filter(semoirAktiv)) kanten.set(e.semoir, [...(kanten.get(e.semoir) || []), ...e.verbraucher]);
+  const memo = new Map();
+  const bedarf = (key, unterwegs) => {
+    if (memo.has(key)) return memo.get(key);
+    if (unterwegs.has(key)) return [];   // garde de cycle : le banc exige une table sans cycle
+    unterwegs.add(key);
+    const aus = [];
+    for (const v of kanten.get(key) || []) {
+      if (statutIn(register, v) !== "PASS") aus.push(v);
+      else for (const weiter of bedarf(v, unterwegs)) aus.push(`${v} → ${weiter}`);
+    }
+    unterwegs.delete(key);
+    const eindeutig = [...new Set(aus)];
+    memo.set(key, eindeutig);
+    return eindeutig;
+  };
+  const rendu = [];
+  for (const z of zeilen || []) {
+    const key = `${z.profil}:${z.anker}`;
+    if (statutIn(register, key) !== "PASS") continue;
+    const fuer = bedarf(key, new Set());
+    if (fuer.length) rendu.push({ profil: z.profil, anker: z.anker, fuer });
+  }
+  return rendu;
+}
+
+/** Le dernier verdict de chaque ancre des profils donnes, cle « profil:ancre »
+ *  (schonGespielt : la meme regle que --nur-offen). */
+export function registerAlle(profile) {
+  const reg = new Map();
+  for (const p of new Set(profile)) for (const [anker, l] of schonGespielt(p)) reg.set(`${p}:${anker}`, l.statut);
+  return reg;
+}
+
+/** Les profils qu une table nomme (semoirs, consommateurs, semoirs SAAT). */
+export function profileDerTabelle(tabelle) {
+  const aus = new Set();
+  const nimm = (k) => { if (typeof k === "string" && k.includes(":")) aus.add(k.split(":")[0]); };
+  for (const e of (tabelle && tabelle.semoire) || []) { nimm(e.semoir); (e.verbraucher || []).forEach(nimm); }
+  for (const s of (tabelle && tabelle.saat) || []) { if (s && s.profil) aus.add(s.profil); (s.verbraucher || []).forEach(nimm); }
+  return [...aus];
+}
+
+/** Le dernier etat de chaque semoir SAAT des profils donnes, cle
+ *  « profil:nom » : la derniere ligne, et l heure du dernier PASS. Lu dans
+ *  PROBE/SAAT-BE-<profil>.jsonl (lignes `id: "SAAT|<profil>|<nom>"`). */
+export function saatStand(profile) {
+  const stand = new Map();
+  for (const p of new Set(profile)) {
+    const datei = join(REGISTRE, `SAAT-BE-${p}.jsonl`);
+    if (!existsSync(datei)) continue;
+    for (const l of readFileSync(datei, "utf8").split("\n")) {
+      if (!l.trim()) continue;
+      let o; try { o = JSON.parse(l); } catch { continue; }
+      const m = /^SAAT\|([^|]+)\|(.+)$/.exec(String((o && o.id) || ""));
+      if (!m) continue;
+      const key = `${m[1]}:${m[2]}`;
+      const alt = stand.get(key) || { letzte: null, letzterPass: null };
+      const zeit = String(o.zeit || "");
+      if (!alt.letzte || zeit >= String(alt.letzte.zeit || "")) alt.letzte = { statut: o.statut, zeit };
+      if (o.statut === "PASS" && (!alt.letzterPass || zeit > alt.letzterPass)) alt.letzterPass = zeit;
+      stand.set(key, alt);
+    }
+  }
+  return stand;
+}
+
+/** LES SEMOIRS SAAT D UN MOMENT DU TOUR, fonction pure, dans l ordre de la
+ *  table. moment : « nach-vorspiel » (defaut d une entree sans `wann`) ou
+ *  « ende ». Chaque semoir du moment porte `jouer` et `warum` :
+ *   · un semoir se joue si un de ses profils `fuer` (a defaut, ceux de ses
+ *     `verbraucher`) est du tour — la regle du conducteur, inchangee ;
+ *   · MAIS un semoir qui a un RETRAIT dans la table ne se seme plus quand
+ *     TOUS ses consommateurs sont PASS : semer ce que le retrait emporterait
+ *     aussitot n a pas d objet (et le moyeu se reposerait a chaque tour) ;
+ *   · un RETRAIT (`abbauVon: "<profil>:<nom>"`) ne se joue que si TOUS les
+ *     consommateurs du semoir nomme sont PASS au registre, et UNE fois :
+ *     pas de second retrait sans nouvelle pose (saatStand).
+ *  register : dernier verdict par « profil:ancre » ; stand : saatStand(). */
+export function saatFaellig(saat, moment, { profile = [], register = new Map(), stand = new Map() } = {}) {
+  const liste = Array.isArray(saat) ? saat : ((saat && saat.saat) || []);
+  const gueltig = liste.filter((s) => s && s.profil && s.nom);
+  const nachName = new Map(gueltig.map((s) => [`${s.profil}:${s.nom}`, s]));
+  const mitAbbau = new Set(gueltig.filter((s) => s.abbauVon).map((s) => s.abbauVon));
+  const offenVon = (s) => (s.verbraucher || []).filter((v) => statutIn(register, v) !== "PASS");
+  const rendu = [];
+  for (const s of gueltig) {
+    if ((s.wann || "nach-vorspiel") !== moment) continue;
+    const key = `${s.profil}:${s.nom}`;
+    if (s.abbauVon) {
+      const quelle = nachName.get(s.abbauVon);
+      if (!quelle) { rendu.push({ s, jouer: false, warum: `retrait d un semoir inconnu de la table (« ${s.abbauVon} »)` }); continue; }
+      const verbraucher = quelle.verbraucher || [];
+      if (!verbraucher.length) { rendu.push({ s, jouer: false, warum: `« ${s.abbauVon} » ne declare aucun consommateur : rien ne dit quand retirer` }); continue; }
+      const offen = offenVon(quelle);
+      if (offen.length) {
+        rendu.push({ s, jouer: false, warum: `${offen.length} consommateur(s) de ${s.abbauVon} pas encore PASS (${offen.slice(0, 3).join(", ")}${offen.length > 3 ? ", …" : ""}) : l objet reste pose` });
+        continue;
+      }
+      const ab = stand.get(key), quellStand = stand.get(s.abbauVon);
+      const abPass = ab && ab.letzterPass, quellPass = quellStand && quellStand.letzterPass;
+      if (abPass && (!quellPass || abPass > quellPass)) {
+        rendu.push({ s, jouer: false, warum: `deja retire (${abPass}) depuis la derniere pose de ${s.abbauVon}${quellPass ? ` (${quellPass})` : ""}` });
+        continue;
+      }
+      rendu.push({ s, jouer: true, warum: `les ${verbraucher.length} consommateur(s) de ${s.abbauVon} sont PASS` });
+      continue;
+    }
+    const fuer = Array.isArray(s.fuer) && s.fuer.length ? s.fuer
+      : [...new Set((s.verbraucher || []).map((v) => String(v).split(":")[0]))];
+    if (fuer.length && !fuer.some((p) => profile.includes(p))) {
+      rendu.push({ s, jouer: false, warum: `aucun de ses profils consommateurs (${fuer.join(", ")}) n est du tour` });
+      continue;
+    }
+    if (mitAbbau.has(key) && (s.verbraucher || []).length && !offenVon(s).length) {
+      rendu.push({ s, jouer: false, warum: `ses ${s.verbraucher.length} consommateur(s) sont PASS et son retrait le suit : rien a semer` });
+      continue;
+    }
+    rendu.push({ s, jouer: true, warum: "semoir du tour" });
+  }
+  return rendu;
+}
+
 if (process.argv[1] && /be-lauf\.mjs$/.test(process.argv[1])) {
+  const { rezeptSpielen } = await import("./spielen.mjs");
   const PROFIL = arg("profil");
   if (!PROFIL) { console.error("il manque --profil <nom du document> (mitarbeiter, fuhrpark, master…)"); process.exit(2); }
   const SPIELER = arg("spieler", SPIELER_VON_PROFIL[PROFIL] || PROFIL);
@@ -154,18 +353,39 @@ if (process.argv[1] && /be-lauf\.mjs$/.test(process.argv[1])) {
 
   let zeilen = planLesen({ profil: PROFIL, anker: arg("anker") });
   if (!zeilen.length) { console.error(`aucune fonction pour le profil « ${PROFIL} » dans ${PLAN}`); process.exit(2); }
+  /** Les semoirs PASS que ce lauf rejoue, et pour qui (ancre → chemins). */
+  const semoirFuer = new Map();
   if (drapeau("nur-offen")) {
     const deja = schonGespielt(PROFIL);
     const vorher = zeilen.length;
-    zeilen = zeilen.filter((z) => !(deja.get(z.anker) && deja.get(z.anker).statut === "PASS"));
-    console.log(`--nur-offen : ${vorher - zeilen.length} fonction(s) deja PASS laissees de cote, ${zeilen.length} a rejouer`);
+    // 24.09.2026 — la table des semoirs, si elle existe : une ancre PASS reste
+    // dans le lauf quand un de ses consommateurs n est pas PASS (zuRejouer).
+    // Une table illisible ne coupe pas le lauf : il fait ce qu il faisait
+    // sans elle, et le DIT.
+    let semoire = null;
+    try { semoire = semoireLesen(); } catch (e) {
+      console.error(`la table des semoirs ${SEMOIRE_DATEI} ne se lit pas (${e.message}) : --nur-offen sans rejeu de semoir`);
+    }
+    const rejouer = semoire
+      ? zuRejouer(zeilen, registerAlle([PROFIL, ...profileDerTabelle(semoire)]), semoire) : [];
+    for (const s of rejouer) semoirFuer.set(s.anker, s.fuer);
+    zeilen = zeilen.filter((z) => semoirFuer.has(z.anker) || !(deja.get(z.anker) && deja.get(z.anker).statut === "PASS"));
+    console.log(`--nur-offen : ${vorher - zeilen.length} fonction(s) deja PASS laissees de cote, ${zeilen.length} a rejouer`
+      + (semoirFuer.size ? `, dont ${semoirFuer.size} semoir(s) deja PASS` : ""));
+    if (semoire) {
+      for (const s of rejouer) console.log(`   ↻ ${s.anker} : semoir rejoue pour ${s.fuer.join(" ; ")}`);
+      // Ligne lue par be-treiben (bilan « dont N semoirs rejoues ») : elle
+      // s imprime AVANT le jeu, un profil coupe au cap la porte encore.
+      console.log(`semoirs rejoues : ${semoirFuer.size}`);
+    }
     if (!zeilen.length) { console.log(`${PROFIL} : tout est deja PASS`); process.exit(0); }
   }
   const gesten = zeilen.map((z) => gesteVon(z, TAG, PROFIL));
+  const semoirMarke = (anker) => (semoirFuer.has(anker) ? `  [semoir rejoue pour ${semoirFuer.get(anker).join(" ; ")}]` : "");
 
   if (drapeau("liste")) {
     console.log(`${zeilen.length} fonction(s) du profil ${PROFIL} — recette ${REZEPT}, joueur ${SPIELER}`);
-    for (const z of zeilen) console.log(`  S${String(z.pdf).padStart(3)}  ${z.art.padEnd(7)} ${z.anker.padEnd(44)} ${z.titel}`);
+    for (const z of zeilen) console.log(`  S${String(z.pdf).padStart(3)}  ${z.art.padEnd(7)} ${z.anker.padEnd(44)} ${z.titel}${semoirMarke(z.anker)}`);
     process.exit(0);
   }
 
@@ -191,9 +411,9 @@ if (process.argv[1] && /be-lauf\.mjs$/.test(process.argv[1])) {
   let pass = 0;
   for (const l of r.lignes) {
     if (l.statut === "PASS") pass++;
-    console.log(`   ${l.statut.padEnd(7)} ${String(l.ref && l.ref.anker || l.id).padEnd(44)} ${String(l.text).slice(0, 60)}${l.statut !== "PASS" ? "  — " + String(l.grund).slice(0, 180) : ""}`);
+    console.log(`   ${l.statut.padEnd(7)} ${String(l.ref && l.ref.anker || l.id).padEnd(44)} ${String(l.text).slice(0, 60)}${l.statut !== "PASS" ? "  — " + String(l.grund).slice(0, 180) : ""}${semoirMarke(l.ref && l.ref.anker)}`);
   }
   console.log(`   registre : ${datei}`);
-  console.log(`${pass}/${r.lignes.length} PASS`);
+  console.log(`${pass}/${r.lignes.length} PASS${semoirFuer.size ? ` (dont ${semoirFuer.size} semoir(s) rejoue(s))` : ""}`);
   process.exit(pass === r.lignes.length ? 0 : 1);
 }
