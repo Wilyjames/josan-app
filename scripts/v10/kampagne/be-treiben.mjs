@@ -278,7 +278,19 @@ if (!drapeau("ohne-vorspiel") && !vorspiel("Vorspiel").ok) process.exit(4);
 //  rendent BLOCKED en nommant la semence, ce qui est honnete. Il n est joue
 //  que si un de ses consommateurs est dans le tour. `--ohne-saat` le saute.
 // ============================================================
-const SAATEN = [{ profil: "mitarbeiter", saat: "kraftstoff-saat", fuer: ["kraftstoff", "mitarbeiter"] }];
+//  24.09, 02 h 30 — L ORDRE DES SEMOIRS EST CELUI DES DEPENDANCES. `be-hub`
+//  (einsatzleiter-2) pose le moyeu BE-EL2 — trois Kasten dont huit ancres LN,
+//  la fahrgemeinschaft, kraftstoff, statistiker, teamleiter et le pm ont
+//  besoin — et passe donc EN PREMIER ; `ziel-el` (teamleiter-2) pose le Ziel
+//  « BE-TL Ziel EL » que einsatzleiter-5 consomme, AVANT le profil
+//  einsatzleiter ; `kraftstoff-saat` ensuite. Les `-abbau` ne sont pas ici :
+//  ils se jouent une fois, en fin de campagne, sous condition (BE-SEMOIRE.json,
+//  instrument en cours). Cette table migrera dans ce fichier JSON.
+const SAATEN = [
+  { profil: "einsatzleiter", saat: "be-hub", fuer: ["einsatzleiter", "lnb", "fahrgemeinschaft", "kraftstoff", "statistiker", "teamleiter", "projektmanager", "material", "mitarbeiter"] },
+  { profil: "teamleiter", saat: "ziel-el", fuer: ["einsatzleiter"] },
+  { profil: "mitarbeiter", saat: "kraftstoff-saat", fuer: ["kraftstoff", "mitarbeiter", "gf"] },
+];
 if (!drapeau("ohne-saat")) for (const s of SAATEN) {
   if (!s.fuer.some((p) => PROFILE.includes(p))) continue;
   const aus = join(REPO, "docs", "AUTOPILOT", "local", `saat-${s.saat}.json`);   // docs/AUTOPILOT/local/ est ignore par git
