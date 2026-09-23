@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-23T18:08:51.624Z",
+  "joue_le": "2026-09-23T19:40:15.632Z",
   "rapport": "VT2609-RZ-m01-rz-be-mitarbeiter.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m01 --filtre rz-be-mitarbeiter",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -20,60 +20,28 @@
           "phrase": "compte Mitarbeiter : la coquille .maapp / nav.tabbar n'a ni barre latérale ni bascule de profil, rien à assurer"
         },
         {
-          "ok": true,
-          "phrase": "BE|mitarbeiter|mitarbeiter-schicht-bestaetigen · Plan › Schicht bestätigen / unsicher / ablehnen : PASS"
-        },
-        {
-          "ok": true,
-          "phrase": "BE|mitarbeiter|mitarbeiter-ganze-woche · Plan › Ganze Woche bestätigen : PASS"
-        },
-        {
-          "ok": true,
-          "phrase": "BE|mitarbeiter|mitarbeiter-ist-zeit · Plan › Ist-Zeit erfassen (et sa correction après clôture) : PASS"
-        },
-        {
-          "ok": true,
-          "phrase": "BE|mitarbeiter|mitarbeiter-ln · Plan › Leistungsnachweis hochladen / digital erfasst / entfernen : PASS"
-        },
-        {
           "ok": false,
           "phrase": "BE|mitarbeiter|mitarbeiter-sakra-team · Plan › Team melden (Sakra) : BLOCKED — aucun bloc « ⭐ Team melden (Sakra) » sur les 1 carte(s) du jour (« 07 Mi MITTWOCHHEUTE »). carte « VT2609-B05 Darmstadt 08:00-12:58 » (fonction 100 SI) : aucun Sakra designe dans ce Kasten (aucune fonction 150 SA ni 175 SA W ce jour la dans ce bloc). Le bloc n est rendu que sous isToday && sak && gleicherName(sak.name, name) et team.length > 0 (App.jsx:14471-14473) : pour jouer cette fonction il faut, LE JOUR DU LAUF, un Kasten (meme Baustelle et memes heures) portant au moins deux hommes dont celui qui joue, avec la fonction 150 SA ou 175 SA W"
         },
         {
-          "ok": true,
-          "phrase": "BE|mitarbeiter|mitarbeiter-wecker · Plan › Wecker laden (.ics) & Browser-Erinnerung : PASS"
-        },
-        {
           "ok": false,
-          "phrase": "BE|mitarbeiter|mitarbeiter-chat-schicht · Chat › Team-Chat par Schicht (groupe et privé) : FAIL — le message de groupe est parti (composeur vide) mais aucune bulle ne le relit dans le fil apres 25 s (2 bulle(s) au total, 0 avec la marque)"
+          "phrase": "BE|mitarbeiter|mitarbeiter-chat-schicht · Chat › Team-Chat par Schicht (groupe et privé) : BLOCKED — le segment « 👥 Schichten » (1er bouton de .seg2.wide) est introuvable sur l onglet Chat"
         },
         {
           "ok": true,
-          "phrase": "BE|mitarbeiter|mitarbeiter-chat-dispo · Chat › Disposition-Chat (par thème) : PASS"
-        },
-        {
-          "ok": false,
-          "phrase": "BE|mitarbeiter|mitarbeiter-kraftstoff-anfrage · Anträge › ⛽ Kraftstoff — Neue Anfrage (Stepper 5 étapes) : FAIL — « Meine Anfragen » ne relit aucune carte neuve apres l envoi (60 s accordees) portant « BE2609 mitarbeiter-kraftstoff-anfrage · BE-KS1 »"
+          "phrase": "BE|mitarbeiter|mitarbeiter-kraftstoff-anfrage · Anträge › ⛽ Kraftstoff — Neue Anfrage (Stepper 5 étapes) : PASS"
         },
         {
           "ok": false,
           "phrase": "BE|mitarbeiter|mitarbeiter-kraftstoff-beleg · Anträge › ⛽ Kraftstoff — Tankbeleg einreichen / nachreichen : BLOCKED — aucune carte de « Meine Anfragen » ne porte le formulaire « 🧾 Tankbeleg fehlt » (.kf-beleg input[type=file]) ni le bouton « ➕ Beleg nachreichen » (.kf-belegok .linkbtn avec ➕). Il faut une Anfrage LIBEREE et payee dont le Beleg manque, ou un Beleg encore « eingereicht » que le gestionnaire n a pas tranche. Au 07.10 la campagne a depose et fait controler tous les Belege du monde : la precondition se fabrique cote Kraftstoff (Freigabe d une Anfrage)"
         },
         {
-          "ok": false,
-          "phrase": "BE|mitarbeiter|mitarbeiter-tausch · Anträge › 🔄 Schicht-Tausch beantragen : FAIL — la carte existe (classe « kf-item orange ») mais aucune de ses pastilles ne dit « wartet auf die Zusage des Kollegen » : un Tausch qui NOMME un collegue nait « kollege » et part D ABORD chez lui (repository.js l.283-286). Pastilles lues : « WARTET AUF DIE ZUSAGE DES KOLLEGEN » [kf-chip orange]"
+          "ok": true,
+          "phrase": "BE|mitarbeiter|mitarbeiter-tausch · Anträge › 🔄 Schicht-Tausch beantragen : PASS"
         },
         {
           "ok": false,
           "phrase": "BE|mitarbeiter|mitarbeiter-tausch-antwort · Anträge › Répondre à une demande de Tausch d'un collègue : BLOCKED — aucune demande de Tausch adressee a l homme qui joue : la section « 🙋 TAUSCH-ANFRAGEN AN MICH » n est pas rendue (MaSonstigeAntraege.jsx l.341, `anMich` vide). Pour la jouer il faut qu un COLLEGUE depose d abord un Schicht-Tausch en nommant ce compte (ancre mitarbeiter-tausch, sous un second profil Chrome) : hors de portee d un lauf mono-compte (be-lauf.mjs ouvre le seul profil-vt2609-m01)"
-        },
-        {
-          "ok": true,
-          "phrase": "BE|mitarbeiter|mitarbeiter-vorschuss · Anträge › 💶 Vorschuss beantragen : PASS"
-        },
-        {
-          "ok": true,
-          "phrase": "BE|mitarbeiter|mitarbeiter-material-zurueck · Material › Zurückbringen (ins Lager) — Foto Pflicht : PASS"
         },
         {
           "ok": false,
@@ -93,15 +61,7 @@
         },
         {
           "ok": true,
-          "phrase": "BE|mitarbeiter|mitarbeiter-unterkunft · Profil › Meine Unterkunft — Problem melden : PASS"
-        },
-        {
-          "ok": false,
-          "phrase": "BE|mitarbeiter|mitarbeiter-fahrgemeinschaft · Profil › Meine Fahrgemeinschaft — Ich komme / Doch nicht / Kann nicht  : BLOCKED — seule(s) 1 porte(s) sur quatre ont été posées et relues ; la paire réversible ✓/↩ n'a pas pu l'être : ↩ : l'écran refuse — « Monat 2026-10 ist geschlossen — Zusage zurückziehen nicht mehr möglich. Erst den Monatsabschluss öffnen. » (toast err) ; ✓ : aucun bouton « ✓ » sur cette carte ; ✗ Kann nicht mitfahren : aucune carte ne porte ce bouton ; il n'existe que pour un PASSAGER (App.jsx l.13847, `!binFahrer`), et ce salarié est conducteur sur toutes ses cartes"
-        },
-        {
-          "ok": true,
-          "phrase": "BE|mitarbeiter|mitarbeiter-cloche · Cloche › Bestätigen/Ablehnen directement depuis la notification : PASS"
+          "phrase": "BE|mitarbeiter|mitarbeiter-fahrgemeinschaft · Profil › Meine Fahrgemeinschaft — Ich komme / Doch nicht / Kann nicht  : PASS"
         },
         {
           "ok": false,
@@ -113,17 +73,17 @@
         },
         {
           "ok": false,
-          "phrase": "BE|mitarbeiter|mitarbeiter-neue-version · Neue Version — le bandeau de mise à jour : BLOCKED — aucun bandeau de mise à jour n'existe dans l'application, et son remplaçant a été mesuré en place sur cette page (service worker enregistré, actif: true, il contrôle la page: true, aucun ouvrier en attente, build servi: bhP0ixiH) : le composant NeueVersionBanner a été retiré le 06.09.2026 (« l'application doit pouvoir s'actualiser sans demander l'avis d'un utilisateur »), et la nouvelle version est prise sans geste (grep public/sw.js : `await self.skipWaiting();` sans condition à l'installation, `await self.clients.claim();` puis `client.navigate(client.url)` à l'activation ; grep src/main.jsx : `navigator.serviceWorker.register(\"/sw.js\")`, `setInterval(pruefen, 60_000)`, `visibilitychange` — interrogation au chargement, toutes les 60 s et au retour au premier plan). Un banc du dépôt exige que le fichier du bandeau reste absent (grep src/__tests__/vt10f/g8/vt10f-client-update-und-kein-jetzt-senden.test.js : `NeueVersionBanner.jsx\"))).toBe(false)`). La fiche du document (05.09.2026) décrit donc un écran d'avant cette décision : il n'y a pas de geste à jouer, et rien à corriger dans l'application. L'écran a été interrogé dans les six langues des joueurs, pas en allemand seul. Provoquer une vraie mise à jour demanderait de déployer pendant le balayage ; provoquer l'écran du morceau périmé (grep src/components/FaulerBildschirm.jsx : `istVeralteterChunk(fehler)`, seule phrase « Neue Version … » encore en vie) demanderait de faire échouer un chargement, donc une volée d'erreurs de console qu'aucune déclaration du lauf BE n'attend — un rouge de cadre qui masquerait les vrais."
+          "phrase": "BE|mitarbeiter|mitarbeiter-neue-version · Neue Version — le bandeau de mise à jour : BLOCKED — aucun bandeau de mise à jour n'existe dans l'application, et son remplaçant a été mesuré en place sur cette page (service worker enregistré, actif: true, il contrôle la page: true, aucun ouvrier en attente, build servi: DNveLhfq) : le composant NeueVersionBanner a été retiré le 06.09.2026 (« l'application doit pouvoir s'actualiser sans demander l'avis d'un utilisateur »), et la nouvelle version est prise sans geste (grep public/sw.js : `await self.skipWaiting();` sans condition à l'installation, `await self.clients.claim();` puis `client.navigate(client.url)` à l'activation ; grep src/main.jsx : `navigator.serviceWorker.register(\"/sw.js\")`, `setInterval(pruefen, 60_000)`, `visibilitychange` — interrogation au chargement, toutes les 60 s et au retour au premier plan). Un banc du dépôt exige que le fichier du bandeau reste absent (grep src/__tests__/vt10f/g8/vt10f-client-update-und-kein-jetzt-senden.test.js : `NeueVersionBanner.jsx\"))).toBe(false)`). La fiche du document (05.09.2026) décrit donc un écran d'avant cette décision : il n'y a pas de geste à jouer, et rien à corriger dans l'application. L'écran a été interrogé dans les six langues des joueurs, pas en allemand seul. Provoquer une vraie mise à jour demanderait de déployer pendant le balayage ; provoquer l'écran du morceau périmé (grep src/components/FaulerBildschirm.jsx : `istVeralteterChunk(fehler)`, seule phrase « Neue Version … » encore en vie) demanderait de faire échouer un chargement, donc une volée d'erreurs de console qu'aucune déclaration du lauf BE n'attend — un rouge de cadre qui masquerait les vrais."
         },
         {
           "ok": false,
-          "phrase": "12 erreur(s) console qu'aucune declaration n'attendait — la premiere : Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen"
+          "phrase": "14 erreur(s) console qu'aucune declaration n'attendait — la premiere : Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen"
         }
       ],
       "mesures": {
         "build_beim_start": {
-          "serviert": "bhP0ixiH",
-          "seite": "bhP0ixiH",
+          "serviert": "DNveLhfq",
+          "seite": "DNveLhfq",
           "nachgeladen": 0
         },
         "sprache": {
@@ -135,148 +95,8 @@
         "profil_einzig": "mitarbeiter",
         "bloc-be": {
           "profil": "mitarbeiter",
-          "gefragt": 24,
+          "gefragt": 14,
           "bekannt": 45
-        },
-        "geste:BE|mitarbeiter|mitarbeiter-schicht-bestaetigen": {
-          "statut": "PASS",
-          "lu": {
-            "schicht": {
-              "baustelle": "VT2609-B05 Darmstadt",
-              "uhrzeit": "08:00-12:58",
-              "funktion": "100 SI",
-              "tag": "07 Mi MITTWOCHHEUTE"
-            },
-            "herkunft": "la confirmation etait deja a l ecran AVANT tout clic de ce tour : posee par un tour precedent de cette recette (etape 3 du chemin vert) ou par la campagne VT2609 ; aucune reponse n a ete reposee, rien recouvert (ordre du 13.09). La pastille ne porte aucune marque : on ne peut pas dire lequel des deux, et le fait prouve la fonction quand meme",
-            "pille_relue": "✓ bestätigt",
-            "in_vertretung": "non (aucune seconde pastille : la reponse est la sienne)",
-            "komponente_koharent": {
-              "bestaetigen_knopf_abwesend": true,
-              "ablehnen_knopf_da": true,
-              "kein_motiv": true,
-              "knoepfe": [
-                {
-                  "text": "✕ Ablehnen",
-                  "aus": false,
-                  "klassen": "bst-nein"
-                }
-              ]
-            },
-            "ist_zeile_da": true,
-            "ist_zeile": "🕒 Ist: 08:00–12:58 · bestätigt DIFFERENZ ±0:00 Zeiten erfassen",
-            "cbar": "🚫 Vorbei — die Einsatzleitung bestätigt: Dienstag",
-            "plan_bestaetigt": null,
-            "pflicht_des_motivs": {
-              "gemessen": true,
-              "volet": true,
-              "bouton_ferme_sans_motif": true,
-              "phrase": "Ohne Grund kann die Einsatzleitung keinen passenden Ersatz suchen. Unsicher? → „Noch unsicher“.",
-              "unsicher_offert": true,
-              "rien_ecrit": "la bascule ne fait que setAblehnenOffen (SchichtBestaetigung.jsx:121) ; ni ⏳ ni ✕ n ont ete cliques",
-              "volet_referme": true,
-              "pille_unveraendert": true,
-              "pille": "✓ bestätigt"
-            },
-            "pille_nach_relecture": "✓ bestätigt",
-            "refus_nicht_gespielt": "le refus n est pas rejoue : la seule Schicht du jour porte la confirmation du monde, et la refuser l effacerait ; sa part prouvable sans ecriture (le bouton ferme tant que le motif est vide) est dans pflicht_des_motivs",
-            "schreibungen": {
-              "ok": true,
-              "sekunden": 0,
-              "inFlight": 0
-            }
-          },
-          "grund": "",
-          "be": [
-            "mitarbeiter-schicht-bestaetigen"
-          ]
-        },
-        "geste:BE|mitarbeiter|mitarbeiter-ganze-woche": {
-          "statut": "PASS",
-          "lu": {
-            "herkunft": "la semaine etait deja signee AVANT tout clic de ce tour : par un tour precedent de cette recette ou par la campagne VT2609 (aucune marque ne distingue les deux) ; rien n a ete reclique, rien defait (ordre du 13.09)",
-            "gelesen": "aucun bouton et aucun « ✓ Plan bestätigt » : faellige = 0 (App.jsx:14658) et pas alleGruen (:14657). Chaque carte non verte est sur un jour que la barre nomme « nicht bestätigbar » (vorbei / zaehlt_nicht, :14650-14651) : la porte de la semaine n aurait rien a signer, la semaine est confirmee autant que le Mitarbeiter le peut",
-            "gruen": [
-              "07 Mi MITTWOCHHEUTE · VT2609-B05 Darmstadt 08:00-12:58 « ✓ bestätigt »"
-            ],
-            "nicht_bestaetigbar": [
-              "06 Di DIENSTAG · VT2609-B01 Frankfurt 08:00-19:46 « · offen » — nomme par la barre"
-            ],
-            "cbar_hinweise": [
-              "🚫 Vorbei — die Einsatzleitung bestätigt: Dienstag"
-            ],
-            "barre": "🚫 Vorbei — die Einsatzleitung bestätigt: Dienstag",
-            "plan_bestaetigt": null,
-            "cok_fehlt_wegen": "« ✓ Plan bestätigt » ne parait que sous alleGruen (App.jsx:14657) ; 1 carte(s) non verte(s) l en empechent, et la barre les nomme",
-            "bandeau_ganze_woche": null,
-            "bandeau_absent_parce_que": "GanzeWocheLeiste ne parait qu a partir de deux Schichten dues (sammel = anzahl >= 2) ; 0 due lue"
-          },
-          "grund": "",
-          "be": [
-            "mitarbeiter-ganze-woche"
-          ]
-        },
-        "geste:BE|mitarbeiter|mitarbeiter-ist-zeit": {
-          "statut": "PASS",
-          "lu": {
-            "schicht": {
-              "baustelle": "VT2609-B05 Darmstadt",
-              "uhrzeit": "08:00-12:58",
-              "tag": "07 Mi MITTWOCHHEUTE"
-            },
-            "herkunft": "l Ist etait deja declaree a l arrivee, avant tout clic de ce tour : elle vaut exactement les heures du plan, ce que cette recette pose (REZEPTE §7.2, Differenz ±0:00) — tres probablement la sienne, d un tour precedent ; aucune ecriture posee par ce tour, rien recouvert (ordre du 13.09), et saveIst n aurait de toute facon rien ecrit sur des heures identiques (istMeldung.neu = false)",
-            "ist_gelesen": "08:00-12:58",
-            "plan_gelesen": "08:00-12:58",
-            "wie_plan": true,
-            "ist_zeile": {
-              "text": "🕒 Ist: 08:00–12:58 · bestätigt DIFFERENZ ±0:00 Zeiten erfassen",
-              "chip": {
-                "text": "Differenz ±0:00",
-                "klassen": "wchip green"
-              },
-              "felder": 0,
-              "knoepfe": [
-                "Zeiten erfassen"
-              ]
-            },
-            "differenz_chip": {
-              "text": "Differenz ±0:00",
-              "klassen": "wchip green"
-            },
-            "formulaire_ferme": true,
-            "pille_der_schicht": "✓ bestätigt",
-            "korrektur_nach_abschluss": "non jouee : le mois de la Schicht du jour est ouvert, et la branche close ouvrirait une Klärung chez le Lohn"
-          },
-          "grund": "",
-          "be": [
-            "mitarbeiter-ist-zeit"
-          ]
-        },
-        "geste:BE|mitarbeiter|mitarbeiter-ln": {
-          "statut": "PASS",
-          "lu": {
-            "schicht": {
-              "baustelle": "VT2609-B05 Darmstadt",
-              "uhrzeit": "08:00-12:58",
-              "tag": "07 Mi MITTWOCHHEUTE"
-            },
-            "zustand": "geprueft",
-            "herkunft": "LN depose (hochladen ou digital erfasst) par un tour precedent de cette recette ou par la campagne VT2609, puis VERIFIE par le LN-Management (rz-be-lnb) : la pastille verte est remontee cote Mitarbeiter, exactement ce que la fiche decrit. Aucune marque ne dit lequel des deux l a depose ; le fait prouve la fonction quand meme",
-            "ln_zeile": "📄 LN: ✓ GEPRÜFT",
-            "pastille": {
-              "text": "✓ geprüft",
-              "klassen": "wchip"
-            },
-            "knoepfe": [],
-            "knoepfe_erklaert": "aucun bouton : App.jsx:14544 (entfernen) et :14571 (hochladen, digital erfasst) n en rendent aucun sur geprueft — plus rien a faire cote Mitarbeiter",
-            "dateiname": "non affiche sur la carte du Mitarbeiter (App.jsx:14538 ne rend que la pastille) ; il se lit cote LN-Management (lnName, App.jsx:9479)",
-            "bandeau_ln_fehlt": "🚨 LEISTUNGSNACHWEIS FEHLT (3) — VT2609-B01 Frankfurt · 2026-09-25 · VT2609-B01 Frankfurt · 2026-09-28 · VT2609-B05 Darmstadt · 2026-10-01 Bitte den LN in der App hochladen — die Warnung bleibt, bis er bearbeitet ist.",
-            "bandeau_nennt_diese_baustelle": true,
-            "drei_gesten_nicht_gespielt": "hochladen / digital erfasst / entfernen ne se rejouent pas sur cet etat : le fait qu ils posent est a l ecran, et les rejouer detruirait une piece du monde VT2609 (ordre du 13.09)"
-          },
-          "grund": "",
-          "be": [
-            "mitarbeiter-ln"
-          ]
         },
         "geste:BE|mitarbeiter|mitarbeiter-sakra-team": {
           "statut": "BLOCKED",
@@ -301,102 +121,39 @@
             "mitarbeiter-sakra-team"
           ]
         },
-        "geste:BE|mitarbeiter|mitarbeiter-wecker": {
-          "statut": "PASS",
-          "lu": {
-            "mitarbeiter": "M01 Jonas Weber",
-            "boutons": {
-              "ics": "⏰ Wecker laden (.ics) 3 Tage · 1 Tag · 2 Std vorher",
-              "erinnerung": "🔕 Browser-Erinnerung antippen"
-            },
-            "kalender": {
-              "nom": "Josan_Schichten_m01-jonas-weber.ics",
-              "typ": "text/calendar",
-              "zeichen": 14981,
-              "vevents": 15,
-              "abgesagt": 0,
-              "erinnerungen": {
-                "3 Tage": true,
-                "1 Tag": true,
-                "2 Stunden": true
-              }
-            },
-            "plan_karten": {
-              "karten": 2,
-              "volle": 1
-            },
-            "erinnerung": {
-              "erlaubnis_vorher": "default",
-              "angetippt": false,
-              "hinweis": "la permission du navigateur est encore « default » : l appuyer ouvrirait une bulle du NAVIGATEUR, qui n est pas un fait d ecran et qu aucune recette ne peut relire ni refermer. La porte est relue armee (bouton present, actif, 🔕), le geste ne la provoque pas."
-            },
-            "hinweis": "le telechargement a ete INTERCEPTE : rien n a ete ecrit sur la machine, le Blob a ete retenu a URL.createObjectURL et relu par Blob.text() (aucun fetch : la CSP connect-src de la maison refuse blob:)",
-            "anker": "mitarbeiter-wecker"
-          },
-          "grund": "",
-          "be": [
-            "mitarbeiter-wecker"
-          ]
-        },
+        "kontext_zerstoert": 1,
         "geste:BE|mitarbeiter|mitarbeiter-chat-schicht": {
-          "statut": "FAIL",
-          "lu": {
-            "fil": {
-              "ok": true,
-              "titel": "VT2609-B05 Darmstadt",
-              "unter": "07.10. · 08:00-12:58"
-            },
-            "marque": "BE2609 mitarbeiter-chat-schicht 1790186961529",
-            "diagnose": {
-              "bulles_mit_marke": 0,
-              "ohne_me": [],
-              "feld_traegt_marke": false,
-              "feld_zeichen": 0,
-              "knopf": "➤",
-              "knopf_aus": true,
-              "hinweis": null,
-              "bulles_gesamt": 2
-            },
-            "warnungen": []
-          },
-          "grund": "le message de groupe est parti (composeur vide) mais aucune bulle ne le relit dans le fil apres 25 s (2 bulle(s) au total, 0 avec la marque)",
+          "statut": "BLOCKED",
+          "lu": null,
+          "grund": "le segment « 👥 Schichten » (1er bouton de .seg2.wide) est introuvable sur l onglet Chat",
           "be": [
             "mitarbeiter-chat-schicht"
           ]
         },
-        "geste:BE|mitarbeiter|mitarbeiter-chat-dispo": {
+        "geste:BE|mitarbeiter|mitarbeiter-kraftstoff-anfrage": {
           "statut": "PASS",
           "lu": {
             "mitarbeiter": "M01 Jonas Weber",
-            "themen_angeboten": [
-              "allgemein",
-              "problem",
-              "lohn",
-              "kraftstoff",
-              "material",
-              "ln"
-            ],
-            "thema_gewaehlt": "material",
-            "thema_label": "Material",
-            "bulle": "BE2609 mitarbeiter-chat-dispo 1790186989697",
-            "thema_chip": "MATERIAL",
-            "bulle_fuss": "MATERIAL07.10., 10:00 ✎ 🗑",
-            "zustaendigkeit": "Das Thema steuert, wer antwortet: Lohn → Lohnbüro · Kraftstoff → Kraftstoff-Verantwortlicher · Material → Materialverwaltung · Allgemein/Problem → Einsatzleitung.",
-            "hinweis": "le theme est relu dans la pastille de la bulle (.topic-chip) et COMPARE au libelle de l option choisie : c est la pastille qui decide, jamais le selecteur, qui n est que la porte",
-            "anker": "mitarbeiter-chat-dispo"
-          },
-          "grund": "",
-          "be": [
-            "mitarbeiter-chat-dispo"
-          ]
-        },
-        "geste:BE|mitarbeiter|mitarbeiter-kraftstoff-anfrage": {
-          "statut": "FAIL",
-          "lu": {
             "weg": {
               "etape1": {
                 "art": "Schicht",
-                "karte": "24.09.26 DONNERSTAG VT2609-B05 Darmstadt 06:00-18:00 · 100 SI"
+                "karte": "01.10.26 DONNERSTAG VT2609-B05 Darmstadt 13:00-19:00 · 150 SA",
+                "datum": "01.10.26",
+                "im_monat_der_uhr": true,
+                "bestaetigte": [
+                  "24.09.26",
+                  "25.09.26",
+                  "26.09.26",
+                  "27.09.26",
+                  "28.09.26",
+                  "29.09.26",
+                  "01.10.26",
+                  "03.10.26",
+                  "04.10.26",
+                  "07.10.26",
+                  "13.10.26",
+                  "14.10.26"
+                ]
               },
               "etape2": {
                 "start": "Rheinstr. 5, 64293 Darmstadt",
@@ -410,19 +167,41 @@
                 "fahrzeug": "DA-VT 2605 · Transporter Darmstadt 9,8 l/100 km · ⭐ Dir zugeordnet ✓"
               }
             },
-            "karten_vorher": 7,
-            "karten_nachher": 2,
-            "karten": [
-              "VT2609 BE · Vorfall VT2609-B04 Saarbrücken (Probe) 💬 ANTWORT STEHT AUS VT2609-B04 SAARBRÜCKEN 07.10.26 ✓ Antwort speichern",
-              "BE-GF2 · Schuldfrage 💬 ANTWORT STEHT AUS VT2609-B01 FRANKFURT 07.10.26 ✓ Antwort speichern"
+            "recap": "🛠 SCHICHT VT2609-B05 Darmstadt · Donnerstag 01.10.26 · 13:00-19:00 ● Rheinstr. 5, 64293 Darmstadt ○ Rheinstr. 5, 64293 Darmstadt — BE2609 mitarbeiter-kraftstoff-anfrage · BE-KS1 ◉ Am Hauptbahnhof 20, 64293 Darmstadt ↩ … und zurück 🚗 FAHRZEUG Bus · DA-VT 2605 · 9,8 l/100 km 📏 KM wird berechnet …",
+            "marke_im_recap": true,
+            "porte": {
+              "antwort_s": 7,
+              "toasts": [
+                "ok: Anfrage gesendet — die Disposition prüft"
+              ]
+            },
+            "karte": "🛠 VT2609-B05 Darmstadt EINGEREICHT 10:05 Donnerstag 01.10.26 · 13:00-19:00 ● Rheinstr. 5, 64293 Darmstadt ○ Rheinstr. 5, 64293 Darmstadt — BE2609 mitarbeiter-kraftstoff-anfrage · BE-KS1 ◉ Am Hauptbahnhof 20, 64293 Darmstadt Berechnung folgt (offline eingereicht)",
+            "eingereicht": true,
+            "zeile": "Berechnung folgt (offline eingereicht)",
+            "umwege": [
+              "BE2609 mitarbeiter-kraftstoff-anfrage · BE-KS1"
             ],
+            "besonderheit": "Donnerstag 01.10.26 · 13:00-19:00",
+            "karten_vorher": 5,
+            "karten_nachher": 6,
+            "nach_neuladen": {
+              "karte": "🛠 VT2609-B05 Darmstadt EINGEREICHT 10:05 Donnerstag 01.10.26 · 13:00-19:00 ● Rheinstr. 5, 64293 Darmstadt ○ Rheinstr. 5, 64293 Darmstadt — BE2609 mitarbeiter-kraftstoff-anfrage · BE-KS1 ◉ Am Hauptbahnhof 20, 64293 Darmstadt Berechnung folgt (offline eingereicht)",
+              "eingereicht": true,
+              "schreibungen": {
+                "ok": true,
+                "sekunden": 0,
+                "inFlight": 0
+              }
+            },
+            "hinweis": "l ecran ne porte aucun numero d Anfrage : la correspondance avec le monde se fait par (Mitarbeiter, Baustelle, jour) et, ici, par le motif du detour",
+            "anker": "mitarbeiter-kraftstoff-anfrage",
             "entwurf": {
               "schluessel": "v2:kraftstoff:entwurf:m01",
               "gefunden": true,
               "wiederhergestellt": true
             }
           },
-          "grund": "« Meine Anfragen » ne relit aucune carte neuve apres l envoi (60 s accordees) portant « BE2609 mitarbeiter-kraftstoff-anfrage · BE-KS1 »",
+          "grund": "",
           "be": [
             "mitarbeiter-kraftstoff-anfrage"
           ]
@@ -431,6 +210,13 @@
           "statut": "BLOCKED",
           "lu": {
             "karten": [
+              {
+                "eingereicht": true,
+                "belegFehlt": false,
+                "belegOk": false,
+                "nachreichen": false,
+                "texte": "🛠 VT2609-B05 Darmstadt EINGEREICHT 10:05 Donnerstag 01.10.26 · 13:00-19:00 ● Rheinstr. 5, 64293 Darmstadt ○ Rheinstr. 5, 64293 Darmstadt — BE2609 mitarbeiter-kraftstoff-anfrage · BE-KS1 ◉ Am Hauptbah"
+              },
               {
                 "eingereicht": false,
                 "belegFehlt": false,
@@ -465,23 +251,9 @@
                 "belegOk": true,
                 "nachreichen": false,
                 "texte": "🛠 VT2609-B05 Darmstadt ABGESCHLOSSEN 24.09.2026 06:00 Donnerstag 24.09.26 · 06:00-18:00 ● Bahnhofstraße 1, 64293 Darmstadt ◉ Bahnhofstraße 1, 64293 Darmstadt ≈ 0 km ⇄ Vorschlag: 0,00 € ✓ Freigegeben:"
-              },
-              {
-                "eingereicht": true,
-                "belegFehlt": false,
-                "belegOk": false,
-                "nachreichen": false,
-                "texte": "VT2609 BE · Vorfall VT2609-B04 Saarbrücken (Probe) 💬 ANTWORT STEHT AUS VT2609-B04 SAARBRÜCKEN 07.10.26 ✓ Antwort speichern"
-              },
-              {
-                "eingereicht": true,
-                "belegFehlt": false,
-                "belegOk": false,
-                "nachreichen": false,
-                "texte": "BE-GF2 · Schuldfrage 💬 ANTWORT STEHT AUS VT2609-B01 FRANKFURT 07.10.26 ✓ Antwort speichern"
               }
             ],
-            "anzahl": 7
+            "anzahl": 6
           },
           "grund": "aucune carte de « Meine Anfragen » ne porte le formulaire « 🧾 Tankbeleg fehlt » (.kf-beleg input[type=file]) ni le bouton « ➕ Beleg nachreichen » (.kf-belegok .linkbtn avec ➕). Il faut une Anfrage LIBEREE et payee dont le Beleg manque, ou un Beleg encore « eingereicht » que le gestionnaire n a pas tranche. Au 07.10 la campagne a depose et fait controler tous les Belege du monde : la precondition se fabrique cote Kraftstoff (Freigabe d une Anfrage)",
           "be": [
@@ -489,22 +261,28 @@
           ]
         },
         "geste:BE|mitarbeiter|mitarbeiter-tausch": {
-          "statut": "FAIL",
+          "statut": "PASS",
           "lu": {
-            "mark": "BE-TAUSCH-MUEF5PKD",
-            "schicht": "07.10.26 · VT2609-B05 Darmstadt · 08:00",
-            "kollege": "BE-Probe Verwaltung",
-            "statusChip": null,
+            "mark": "BE-TAUSCH-MU55FOK3",
+            "ausTourVorher": true,
+            "abgegebenAm": "2026-09-17T06:29:00.819Z",
+            "schicht": "06.10.26 · VT2609-B01 Frankfurt · 08:00 (forme d hier : la Schicht n est pas ecrite sur la carte, et la recette visait alors la premiere de la liste)",
+            "kollege": null,
+            "statusChip": {
+              "klasse": "kf-chip orange",
+              "texte": "WARTET AUF DIE ZUSAGE DES KOLLEGEN"
+            },
             "klasse": "kf-item orange",
-            "texte": "🔄 Schicht-Tausch WARTET AUF DIE ZUSAGE DES KOLLEGEN Tausch-Wunsch BE-TAUSCH-MUEF5PKD [07.10.26 · VT2609-B05 Darmstadt · 08:00]",
+            "texte": "🔄 Schicht-Tausch WARTET AUF DIE ZUSAGE DES KOLLEGEN Tausch-Wunsch BE-TAUSCH-MU55FOK3",
             "chips": [
               {
                 "klasse": "kf-chip orange",
                 "texte": "WARTET AUF DIE ZUSAGE DES KOLLEGEN"
               }
-            ]
+            ],
+            "hinweis": "relecture d un depot du tour precedent (2026-09-17T06:29:00.819Z) ; rien n a ete redepose. Carte et pastille « orange » : la demande attend encore ; nee avec un collegue nomme, seule forme que la porte accepte depuis la decision 37 (`antragFehler`), donc nee « kollege »"
           },
-          "grund": "la carte existe (classe « kf-item orange ») mais aucune de ses pastilles ne dit « wartet auf die Zusage des Kollegen » : un Tausch qui NOMME un collegue nait « kollege » et part D ABORD chez lui (repository.js l.283-286). Pastilles lues : « WARTET AUF DIE ZUSAGE DES KOLLEGEN » [kf-chip orange]",
+          "grund": "",
           "be": [
             "mitarbeiter-tausch"
           ]
@@ -515,53 +293,6 @@
           "grund": "aucune demande de Tausch adressee a l homme qui joue : la section « 🙋 TAUSCH-ANFRAGEN AN MICH » n est pas rendue (MaSonstigeAntraege.jsx l.341, `anMich` vide). Pour la jouer il faut qu un COLLEGUE depose d abord un Schicht-Tausch en nommant ce compte (ancre mitarbeiter-tausch, sous un second profil Chrome) : hors de portee d un lauf mono-compte (be-lauf.mjs ouvre le seul profil-vt2609-m01)",
           "be": [
             "mitarbeiter-tausch-antwort"
-          ]
-        },
-        "geste:BE|mitarbeiter|mitarbeiter-vorschuss": {
-          "statut": "PASS",
-          "lu": {
-            "mark": "BE-VORSCH-MU55GHEV",
-            "ausTourVorher": true,
-            "abgegebenAm": "2026-09-17T06:29:38.215Z",
-            "betrag": 137,
-            "statusChip": {
-              "klasse": "kf-chip gruen",
-              "texte": "GENEHMIGT"
-            },
-            "klasse": "kf-item gruen",
-            "texte": "💶 Vorschuss 137,00 € GENEHMIGT Vorschuss-Grund BE-VORSCH-MU55GHEV",
-            "chips": [
-              {
-                "klasse": "kf-chip grau",
-                "texte": "137,00 €"
-              },
-              {
-                "klasse": "kf-chip gruen",
-                "texte": "GENEHMIGT"
-              }
-            ],
-            "hinweis": "relecture d un depot du tour precedent (2026-09-17T06:29:38.215Z) ; rien n a ete redepose"
-          },
-          "grund": "",
-          "be": [
-            "mitarbeiter-vorschuss"
-          ]
-        },
-        "geste:BE|mitarbeiter|mitarbeiter-material-zurueck": {
-          "statut": "PASS",
-          "lu": {
-            "karte": "🚧 VT2609 Absperrmaterial Absperrung 1 🚧 VT2609-B01 Frankfurt 🕒 seit 07.10.2026, 10:03 ⏳ 1 zur Prüfung eingereicht — Bestand noch unverändert 🚧M-BSPERR Material-QR-Code Antippen zum Öffnen oder Zurückbringen ↩ Rückgabe wird geprüft",
-            "baustelle": "VT2609-B01 Frankfurt",
-            "inPruefung": 1,
-            "fotoPflicht": {
-              "ferme": true,
-              "motif": "Noch ein Foto des Materials — ohne Foto kann die Rückgabe nicht geprüft werden."
-            },
-            "verlauf": "↩ VT2609 ATWS-Set Ausgabe storniert · VT2609-B01 Frankfurt Zustand: einsatzbereit · Storno der Ausgabe — VT2609 · bloc BE (gf) — Storno zur Prüfung der Administrator-Werkzeuge — wird sofort wieder auf"
-          },
-          "grund": "",
-          "be": [
-            "mitarbeiter-material-zurueck"
           ]
         },
         "geste:BE|mitarbeiter|mitarbeiter-material-uebergabe": {
@@ -661,52 +392,8 @@
             "mitarbeiter-passwort"
           ]
         },
-        "geste:BE|mitarbeiter|mitarbeiter-unterkunft": {
-          "statut": "PASS",
-          "lu": {
-            "unterkunft_zugeordnet": true,
-            "karte": "🏠 MEINE UNTERKUNFT Wo du untergebracht bist — Zeitraum und Kontakt. Fragen zur Unterkunft: an die Verwaltung. 🏠 BE-UK belegung 2026-10-07 #1 AKTUELL 📍 Bettenhaus 1, 67655 Kaiserslautern 📆 2026-10-07 → 2026-10-31 ☎ 0631 222222 ⚠ Problem melden",
-            "klick": {
-              "ok": true,
-              "text": "⚠ Problem melden",
-              "sichtbar": true,
-              "rechteck": {
-                "x": 115,
-                "y": 445,
-                "b": 136,
-                "h": 36
-              }
-            },
-            "frage": {
-              "titel": "? Problem in der Unterkunft melden ×",
-              "feld": true,
-              "prim": true
-            },
-            "motif_validiert": {
-              "ok": true,
-              "feld": true,
-              "valide": true
-            },
-            "toasts": [
-              {
-                "typ": "ok",
-                "text": "✓ Gemeldet — informiert: Unterkunft, Verwaltung, Einsatzleitung",
-                "zeit": 1791360244903
-              }
-            ],
-            "toast_nach_s": 49,
-            "schreibungen_nach_dem_motiv": null,
-            "frage_geschlossen": true,
-            "empfaenger_aus_dem_toast": "✓ Gemeldet — informiert: Unterkunft, Verwaltung, Einsatzleitung",
-            "wo": "le Mitarbeiter n'a par doctrine (§10) aucun écran qui relise un problème signalé : le toast qui NOMME les destinataires est la seule relecture que l'app lui offre"
-          },
-          "grund": "",
-          "be": [
-            "mitarbeiter-unterkunft"
-          ]
-        },
         "geste:BE|mitarbeiter|mitarbeiter-fahrgemeinschaft": {
-          "statut": "BLOCKED",
+          "statut": "PASS",
           "lu": {
             "karten": [
               {
@@ -736,13 +423,51 @@
                 },
                 "toasts": [
                   {
-                    "typ": "err",
-                    "text": "Monat 2026-10 ist geschlossen — Zusage zurückziehen nicht mehr möglich. Erst den Monatsabschluss öffnen.",
-                    "zeit": 1791360248092
+                    "typ": "ok",
+                    "text": "✓ Zusage zurückgezogen — der Fahrer ist informiert.",
+                    "zeit": 1791360429689
                   }
                 ],
-                "toast_nach_s": 0,
-                "dauer_s": 30,
+                "toast_nach_s": 20,
+                "dauer_s": 0,
+                "neu_geladen": false,
+                "ruhe": {
+                  "erster": {
+                    "ok": true,
+                    "sekunden": 0,
+                    "inFlight": 0
+                  },
+                  "zweiter": {
+                    "ok": true,
+                    "sekunden": 0,
+                    "inFlight": 0
+                  },
+                  "ok": true
+                },
+                "pictos_nachher": [
+                  "✓",
+                  "⚠"
+                ],
+                "chip_nachher": {
+                  "klasse": "kf-chip blau",
+                  "text": "DU FÄHRST"
+                }
+              },
+              {
+                "picto": "✓",
+                "klick": {
+                  "ok": true,
+                  "text": "✓ Ich komme"
+                },
+                "toasts": [
+                  {
+                    "typ": "ok",
+                    "text": "✓ Bestätigt — gute Fahrt!",
+                    "zeit": 1791360436724
+                  }
+                ],
+                "toast_nach_s": 3,
+                "dauer_s": 0,
                 "neu_geladen": false,
                 "ruhe": {
                   "erster": {
@@ -783,573 +508,23 @@
               {
                 "typ": "ok",
                 "text": "✓ Gemeldet — informiert: Fahrgemeinschaft, Einsatzleitung",
-                "zeit": 1791360289861
+                "zeit": 1791360446172
               }
             ],
             "problem_toast_nach_s": 0,
             "absage_kandidaten": [],
             "gespielt": [
+              "↩ Doch nicht mitfahren (le ↩ a cédé la place au ✓)",
+              "✓ Ich komme (le ✓ a cédé la place au ↩)",
               "⚠ Problem melden (toast ✓ nommant les destinataires)"
             ],
             "nicht_gespielt": [
-              "↩ : l'écran refuse — « Monat 2026-10 ist geschlossen — Zusage zurückziehen nicht mehr möglich. Erst den Monatsabschluss öffnen. » (toast err)",
-              "✓ : aucun bouton « ✓ » sur cette carte",
               "✗ Kann nicht mitfahren : aucune carte ne porte ce bouton ; il n'existe que pour un PASSAGER (App.jsx l.13847, `!binFahrer`), et ce salarié est conducteur sur toutes ses cartes"
             ]
           },
-          "grund": "seule(s) 1 porte(s) sur quatre ont été posées et relues ; la paire réversible ✓/↩ n'a pas pu l'être : ↩ : l'écran refuse — « Monat 2026-10 ist geschlossen — Zusage zurückziehen nicht mehr möglich. Erst den Monatsabschluss öffnen. » (toast err) ; ✓ : aucun bouton « ✓ » sur cette carte ; ✗ Kann nicht mitfahren : aucune carte ne porte ce bouton ; il n'existe que pour un PASSAGER (App.jsx l.13847, `!binFahrer`), et ce salarié est conducteur sur toutes ses cartes",
-          "be": [
-            "mitarbeiter-fahrgemeinschaft"
-          ]
-        },
-        "geste:BE|mitarbeiter|mitarbeiter-cloche": {
-          "statut": "PASS",
-          "lu": {
-            "badge": "50",
-            "anzahl": 50,
-            "leer": false,
-            "vor_dem_entfalten": {
-              "anzahl": 17,
-              "gruppen": 12,
-              "gruppen_zu": 12,
-              "zu_erledigen": "33",
-              "periode": "Woche"
-            },
-            "entfaltet": {
-              "ok": true,
-              "periode": {
-                "ok": true,
-                "geklickt": true,
-                "items": 17,
-                "gruppen": 12,
-                "gruppen_zu": 12,
-                "zu_erledigen": "33",
-                "periode": "Woche"
-              },
-              "modus": {
-                "ok": true,
-                "geklickt": true,
-                "items": 17,
-                "gruppen": 12,
-                "gruppen_zu": 12,
-                "zu_erledigen": "33",
-                "periode": "Alle"
-              },
-              "gruppen": {
-                "ok": true,
-                "geoeffnet": 0,
-                "items": 50,
-                "gruppen": 0,
-                "gruppen_zu": 0,
-                "zu_erledigen": "33",
-                "periode": "Alle"
-              },
-              "nachher": {
-                "ok": true,
-                "items": 50,
-                "gruppen": 0,
-                "gruppen_zu": 0,
-                "zu_erledigen": "33",
-                "periode": "Alle"
-              },
-              "grund": null
-            },
-            "zu_erledigen": "33",
-            "gruppen": 0,
-            "gruppen_zu": 0,
-            "periode": "Alle",
-            "items": [
-              {
-                "titel": "Neuer Aushang am Schwarzen Brett",
-                "erledigt": false,
-                "vergangen": false,
-                "bestaetigen": false,
-                "ablehnen": false,
-                "grundfeld": false,
-                "in_gruppe": false
-              },
-              {
-                "titel": "Neue Mitteilung · Allgemein",
-                "erledigt": false,
-                "vergangen": false,
-                "bestaetigen": false,
-                "ablehnen": false,
-                "grundfeld": false,
-                "in_gruppe": false
-              },
-              {
-                "titel": "Lohn-Freigabe zurückgenommen",
-                "erledigt": false,
-                "vergangen": false,
-                "bestaetigen": false,
-                "ablehnen": false,
-                "grundfeld": false,
-                "in_gruppe": false
-              },
-              {
-                "titel": "Lohn freigegeben",
-                "erledigt": false,
-                "vergangen": false,
-                "bestaetigen": false,
-                "ablehnen": false,
-                "grundfeld": false,
-                "in_gruppe": false
-              },
-              {
-                "titel": "Zusage zurückgezogen — du fährst",
-                "erledigt": false,
-                "vergangen": false,
-                "bestaetigen": false,
-                "ablehnen": false,
-                "grundfeld": false,
-                "in_gruppe": false
-              },
-              {
-                "titel": "Bestätigung zurückgenommen",
-                "erledigt": false,
-                "vergangen": false,
-                "bestaetigen": false,
-                "ablehnen": false,
-                "grundfeld": false,
-                "in_gruppe": false
-              },
-              {
-                "titel": "Stellungnahme abgeschlossen",
-                "erledigt": false,
-                "vergangen": false,
-                "bestaetigen": false,
-                "ablehnen": false,
-                "grundfeld": false,
-                "in_gruppe": false
-              },
-              {
-                "titel": "Zusage zurückgezogen — du fährst",
-                "erledigt": false,
-                "vergangen": false,
-                "bestaetigen": false,
-                "ablehnen": false,
-                "grundfeld": false,
-                "in_gruppe": false
-              },
-              {
-                "titel": "Stellungnahme erbeten",
-                "erledigt": false,
-                "vergangen": false,
-                "bestaetigen": false,
-                "ablehnen": false,
-                "grundfeld": false,
-                "in_gruppe": false
-              },
-              {
-                "titel": "Material übernommen",
-                "erledigt": false,
-                "vergangen": false,
-                "bestaetigen": false,
-                "ablehnen": false,
-                "grundfeld": false,
-                "in_gruppe": false
-              },
-              {
-                "titel": "Unterkunft zugewiesen",
-                "erledigt": false,
-                "vergangen": false,
-                "bestaetigen": false,
-                "ablehnen": false,
-                "grundfeld": false,
-                "in_gruppe": false
-              },
-              {
-                "titel": "Unterkunft zugewiesen",
-                "erledigt": false,
-                "vergangen": false,
-                "bestaetigen": false,
-                "ablehnen": false,
-                "grundfeld": false,
-                "in_gruppe": false
-              },
-              {
-                "titel": "Fahrgemeinschaft bestätigt — du fährst",
-                "erledigt": false,
-                "vergangen": false,
-                "bestaetigen": false,
-                "ablehnen": false,
-                "grundfeld": false,
-                "in_gruppe": false
-              },
-              {
-                "titel": "Neue Schicht zugewiesen",
-                "erledigt": false,
-                "vergangen": false,
-                "bestaetigen": true,
-                "ablehnen": true,
-                "grundfeld": true,
-                "in_gruppe": false
-              },
-              {
-                "titel": "Neue Schicht zugewiesen",
-                "erledigt": false,
-                "vergangen": true,
-                "bestaetigen": false,
-                "ablehnen": false,
-                "grundfeld": false,
-                "in_gruppe": false
-              },
-              {
-                "titel": "Fahrgemeinschaft bestätigt — du fährst",
-                "erledigt": false,
-                "vergangen": false,
-                "bestaetigen": false,
-                "ablehnen": false,
-                "grundfeld": false,
-                "in_gruppe": false
-              },
-              {
-                "titel": "Neue Schicht zugewiesen",
-                "erledigt": false,
-                "vergangen": true,
-                "bestaetigen": false,
-                "ablehnen": false,
-                "grundfeld": false,
-                "in_gruppe": false
-              },
-              {
-                "titel": "Fahrgemeinschaft bestätigt — du fährst",
-                "erledigt": false,
-                "vergangen": false,
-                "bestaetigen": false,
-                "ablehnen": false,
-                "grundfeld": false,
-                "in_gruppe": false
-              },
-              {
-                "titel": "Neue Schicht zugewiesen",
-                "erledigt": false,
-                "vergangen": true,
-                "bestaetigen": false,
-                "ablehnen": false,
-                "grundfeld": false,
-                "in_gruppe": false
-              },
-              {
-                "titel": "Neue Schicht zugewiesen",
-                "erledigt": false,
-                "vergangen": true,
-                "bestaetigen": false,
-                "ablehnen": false,
-                "grundfeld": false,
-                "in_gruppe": false
-              },
-              {
-                "titel": "Kraftstoff freigegeben: 200,00 €",
-                "erledigt": false,
-                "vergangen": false,
-                "bestaetigen": false,
-                "ablehnen": false,
-                "grundfeld": false,
-                "in_gruppe": false
-              },
-              {
-                "titel": "Neue Schicht zugewiesen",
-                "erledigt": false,
-                "vergangen": true,
-                "bestaetigen": false,
-                "ablehnen": false,
-                "grundfeld": false,
-                "in_gruppe": false
-              },
-              {
-                "titel": "Neue Schicht zugewiesen",
-                "erledigt": false,
-                "vergangen": true,
-                "bestaetigen": false,
-                "ablehnen": false,
-                "grundfeld": false,
-                "in_gruppe": false
-              },
-              {
-                "titel": "Neue Schicht zugewiesen",
-                "erledigt": false,
-                "vergangen": true,
-                "bestaetigen": false,
-                "ablehnen": false,
-                "grundfeld": false,
-                "in_gruppe": false
-              },
-              {
-                "titel": "Fahrgemeinschaft bestätigt — du fährst",
-                "erledigt": false,
-                "vergangen": false,
-                "bestaetigen": false,
-                "ablehnen": false,
-                "grundfeld": false,
-                "in_gruppe": false
-              },
-              {
-                "titel": "Neue Schicht zugewiesen",
-                "erledigt": false,
-                "vergangen": true,
-                "bestaetigen": false,
-                "ablehnen": false,
-                "grundfeld": false,
-                "in_gruppe": false
-              },
-              {
-                "titel": "Neuer Aushang am Schwarzen Brett",
-                "erledigt": false,
-                "vergangen": false,
-                "bestaetigen": false,
-                "ablehnen": false,
-                "grundfeld": false,
-                "in_gruppe": false
-              },
-              {
-                "titel": "Material übernommen",
-                "erledigt": false,
-                "vergangen": false,
-                "bestaetigen": false,
-                "ablehnen": false,
-                "grundfeld": false,
-                "in_gruppe": false
-              },
-              {
-                "titel": "Neue Schicht zugewiesen",
-                "erledigt": false,
-                "vergangen": true,
-                "bestaetigen": false,
-                "ablehnen": false,
-                "grundfeld": false,
-                "in_gruppe": false
-              },
-              {
-                "titel": "Neuer Aushang am Schwarzen Brett",
-                "erledigt": false,
-                "vergangen": false,
-                "bestaetigen": false,
-                "ablehnen": false,
-                "grundfeld": false,
-                "in_gruppe": false
-              },
-              {
-                "titel": "Fahrgemeinschaft bestätigt — du fährst",
-                "erledigt": false,
-                "vergangen": false,
-                "bestaetigen": false,
-                "ablehnen": false,
-                "grundfeld": false,
-                "in_gruppe": false
-              },
-              {
-                "titel": "Kraftstoff freigegeben: 200,00 €",
-                "erledigt": false,
-                "vergangen": false,
-                "bestaetigen": false,
-                "ablehnen": false,
-                "grundfeld": false,
-                "in_gruppe": false
-              },
-              {
-                "titel": "Neue Schicht zugewiesen",
-                "erledigt": false,
-                "vergangen": true,
-                "bestaetigen": false,
-                "ablehnen": false,
-                "grundfeld": false,
-                "in_gruppe": false
-              },
-              {
-                "titel": "Schicht erfasst",
-                "erledigt": true,
-                "vergangen": false,
-                "bestaetigen": false,
-                "ablehnen": false,
-                "grundfeld": false,
-                "in_gruppe": false
-              },
-              {
-                "titel": "Vorschuss-Antrag genehmigt",
-                "erledigt": true,
-                "vergangen": false,
-                "bestaetigen": false,
-                "ablehnen": false,
-                "grundfeld": false,
-                "in_gruppe": false
-              },
-              {
-                "titel": "Verrechnung mit dem Lohn aufgehoben",
-                "erledigt": true,
-                "vergangen": false,
-                "bestaetigen": false,
-                "ablehnen": false,
-                "grundfeld": false,
-                "in_gruppe": false
-              },
-              {
-                "titel": "Schicht erfasst",
-                "erledigt": true,
-                "vergangen": false,
-                "bestaetigen": false,
-                "ablehnen": false,
-                "grundfeld": false,
-                "in_gruppe": false
-              },
-              {
-                "titel": "Leistungsnachweis akzeptiert",
-                "erledigt": true,
-                "vergangen": false,
-                "bestaetigen": false,
-                "ablehnen": false,
-                "grundfeld": false,
-                "in_gruppe": false
-              },
-              {
-                "titel": "AU-Bescheinigung fehlt noch",
-                "erledigt": true,
-                "vergangen": false,
-                "bestaetigen": false,
-                "ablehnen": false,
-                "grundfeld": false,
-                "in_gruppe": false
-              },
-              {
-                "titel": "Vorschuss vom Lohn abgezogen",
-                "erledigt": true,
-                "vergangen": false,
-                "bestaetigen": false,
-                "ablehnen": false,
-                "grundfeld": false,
-                "in_gruppe": false
-              },
-              {
-                "titel": "Schicht erfasst",
-                "erledigt": true,
-                "vergangen": false,
-                "bestaetigen": false,
-                "ablehnen": false,
-                "grundfeld": false,
-                "in_gruppe": false
-              },
-              {
-                "titel": "Schicht erfasst",
-                "erledigt": true,
-                "vergangen": false,
-                "bestaetigen": false,
-                "ablehnen": false,
-                "grundfeld": false,
-                "in_gruppe": false
-              },
-              {
-                "titel": "Schicht erfasst",
-                "erledigt": true,
-                "vergangen": false,
-                "bestaetigen": false,
-                "ablehnen": false,
-                "grundfeld": false,
-                "in_gruppe": false
-              },
-              {
-                "titel": "Schicht erfasst",
-                "erledigt": true,
-                "vergangen": false,
-                "bestaetigen": false,
-                "ablehnen": false,
-                "grundfeld": false,
-                "in_gruppe": false
-              },
-              {
-                "titel": "Schicht erfasst",
-                "erledigt": true,
-                "vergangen": false,
-                "bestaetigen": false,
-                "ablehnen": false,
-                "grundfeld": false,
-                "in_gruppe": false
-              },
-              {
-                "titel": "Schicht erfasst",
-                "erledigt": true,
-                "vergangen": false,
-                "bestaetigen": false,
-                "ablehnen": false,
-                "grundfeld": false,
-                "in_gruppe": false
-              },
-              {
-                "titel": "Schicht erfasst",
-                "erledigt": true,
-                "vergangen": false,
-                "bestaetigen": false,
-                "ablehnen": false,
-                "grundfeld": false,
-                "in_gruppe": false
-              },
-              {
-                "titel": "Schicht erfasst",
-                "erledigt": true,
-                "vergangen": false,
-                "bestaetigen": false,
-                "ablehnen": false,
-                "grundfeld": false,
-                "in_gruppe": false
-              },
-              {
-                "titel": "Schicht erfasst",
-                "erledigt": true,
-                "vergangen": false,
-                "bestaetigen": false,
-                "ablehnen": false,
-                "grundfeld": false,
-                "in_gruppe": false
-              },
-              {
-                "titel": "Vorschuss-Antrag genehmigt",
-                "erledigt": true,
-                "vergangen": false,
-                "bestaetigen": false,
-                "ablehnen": false,
-                "grundfeld": false,
-                "in_gruppe": false
-              }
-            ],
-            "ziel": {
-              "i": 13,
-              "titel": "Neue Schicht zugewiesen",
-              "klasse": "nc-item p-wichtig",
-              "erledigt": false,
-              "vergangen": false,
-              "bestaetigen": true,
-              "ablehnen": true,
-              "grundfeld": true,
-              "in_gruppe": false
-            },
-            "klick": {
-              "ok": true,
-              "text": "✓ Bestätigen"
-            },
-            "toasts": [
-              {
-                "typ": "ok",
-                "text": "✓ Schicht bestätigt",
-                "zeit": 1791360303614
-              }
-            ],
-            "erledigt_vorher": false,
-            "zeile_nachher": {
-              "i": 13,
-              "titel": "Neue Schicht zugewiesen",
-              "klasse": "nc-item p-wichtig",
-              "erledigt": false,
-              "vergangen": true,
-              "bestaetigen": false,
-              "ablehnen": false,
-              "grundfeld": false,
-              "in_gruppe": false
-            },
-            "zeile_wiedergefunden": "par son rang",
-            "umgeschaltet": false
-          },
           "grund": "",
           "be": [
-            "mitarbeiter-cloche"
+            "mitarbeiter-fahrgemeinschaft"
           ]
         },
         "geste:BE|mitarbeiter|mitarbeiter-erstlogin": {
@@ -1408,7 +583,7 @@
               "email": null,
               "hint_adresse": false,
               "wortlaut_sprache": null,
-              "text": "M Guten Morgen, M01 👋 M01 Jonas Weber Josan-Bahnbetrieb 🇩🇪 DE 🇫🇷 FR 🇬🇧 EN 🇹🇷 TR 🇵🇱 PL 🇷🇴 RO 🔎 🌙 100 % Wie im Haus Standard System Gut lesbar Serif Schmal Feste Breite Technisch Geometrisch Elegant Klassisch Buchschrift Zeitung Englische Antiqua "
+              "text": "M01 Jonas Weber Josan-Bahnbetrieb 🇩🇪 DE 🇫🇷 FR 🇬🇧 EN 🇹🇷 TR 🇵🇱 PL 🇷🇴 RO 🔎 🌙 100 % Wie im Haus Standard System Gut lesbar Serif Schmal Feste Breite Technisch Geometrisch Elegant Klassisch Buchschrift Zeitung Englische Antiqua Kräftig Weich Ruhig Kom"
             }
           },
           "grund": "le compte du joueur EST relié à une fiche Stammdaten : l'app rend son tabbar de Mitarbeiter (6 tuiles), jamais l'écran « Kein Mitarbeiter-Datensatz ». Cet écran demande un compte `profiles.role = \"mitarbeiter\"` dont NI `mitarbeiter_id` NI l'e-mail ne retrouvent une fiche (grep src/lib/profil-laden.js : `export function maStartZiel`, sortie `return { ziel: \"keine_akte\", name: null }` ; côté App.jsx, `const maOhneAkte=` le calcule et `tt(\"Kein Mitarbeiter-Datensatz\")` le rend), et il ne se rend QUE tant qu'aucune session n'est posée (`const maOhneAkte=!!account&&!session`) : une fois le routage fait, aucune navigation n'y ramène. CETTE PRÉCONDITION N'A AUCUNE CHAÎNE D'ÉCRAN, vérifié porte par porte : la seule porte de toute l'app qui crée un compte de rôle mitarbeiter est « einladen » des Stammdaten (grep App.jsx : `const inviteMA=`, sous isAdmin), et son `callAdmin({action:\"invite\",…})` attache TOUJOURS `mitarbeiter_id:m.id` d'une fiche existante ; produire l'orphelin exigerait de SUPPRIMER ensuite la fiche d'un compte invité, c'est-à-dire casser le monde de la campagne sur un objet qui n'est pas à nous (règle F). Aucun autre lot du balayage ne le sème. Reste l'écriture directe au pupitre (une ligne `profiles` de rôle mitarbeiter, `mitarbeiter_id` orphelin), hors de portée d'une recette. AUCUN NUMÉRO DE LIGNE dans ce motif : App.jsx est réécrit d'heure en heure par une autre fenêtre, les ancres ci-dessus se greppent.",
@@ -1433,17 +608,21 @@
                 "wartend": false,
                 "installiert": false,
                 "build": {
-                  "sw": "bhP0ixiH",
+                  "sw": "DNveLhfq",
                   "cache": "josan-cockpit-v2"
                 }
               },
               "hakenImFenster": []
             }
           },
-          "grund": "aucun bandeau de mise à jour n'existe dans l'application, et son remplaçant a été mesuré en place sur cette page (service worker enregistré, actif: true, il contrôle la page: true, aucun ouvrier en attente, build servi: bhP0ixiH) : le composant NeueVersionBanner a été retiré le 06.09.2026 (« l'application doit pouvoir s'actualiser sans demander l'avis d'un utilisateur »), et la nouvelle version est prise sans geste (grep public/sw.js : `await self.skipWaiting();` sans condition à l'installation, `await self.clients.claim();` puis `client.navigate(client.url)` à l'activation ; grep src/main.jsx : `navigator.serviceWorker.register(\"/sw.js\")`, `setInterval(pruefen, 60_000)`, `visibilitychange` — interrogation au chargement, toutes les 60 s et au retour au premier plan). Un banc du dépôt exige que le fichier du bandeau reste absent (grep src/__tests__/vt10f/g8/vt10f-client-update-und-kein-jetzt-senden.test.js : `NeueVersionBanner.jsx\"))).toBe(false)`). La fiche du document (05.09.2026) décrit donc un écran d'avant cette décision : il n'y a pas de geste à jouer, et rien à corriger dans l'application. L'écran a été interrogé dans les six langues des joueurs, pas en allemand seul. Provoquer une vraie mise à jour demanderait de déployer pendant le balayage ; provoquer l'écran du morceau périmé (grep src/components/FaulerBildschirm.jsx : `istVeralteterChunk(fehler)`, seule phrase « Neue Version … » encore en vie) demanderait de faire échouer un chargement, donc une volée d'erreurs de console qu'aucune déclaration du lauf BE n'attend — un rouge de cadre qui masquerait les vrais.",
+          "grund": "aucun bandeau de mise à jour n'existe dans l'application, et son remplaçant a été mesuré en place sur cette page (service worker enregistré, actif: true, il contrôle la page: true, aucun ouvrier en attente, build servi: DNveLhfq) : le composant NeueVersionBanner a été retiré le 06.09.2026 (« l'application doit pouvoir s'actualiser sans demander l'avis d'un utilisateur »), et la nouvelle version est prise sans geste (grep public/sw.js : `await self.skipWaiting();` sans condition à l'installation, `await self.clients.claim();` puis `client.navigate(client.url)` à l'activation ; grep src/main.jsx : `navigator.serviceWorker.register(\"/sw.js\")`, `setInterval(pruefen, 60_000)`, `visibilitychange` — interrogation au chargement, toutes les 60 s et au retour au premier plan). Un banc du dépôt exige que le fichier du bandeau reste absent (grep src/__tests__/vt10f/g8/vt10f-client-update-und-kein-jetzt-senden.test.js : `NeueVersionBanner.jsx\"))).toBe(false)`). La fiche du document (05.09.2026) décrit donc un écran d'avant cette décision : il n'y a pas de geste à jouer, et rien à corriger dans l'application. L'écran a été interrogé dans les six langues des joueurs, pas en allemand seul. Provoquer une vraie mise à jour demanderait de déployer pendant le balayage ; provoquer l'écran du morceau périmé (grep src/components/FaulerBildschirm.jsx : `istVeralteterChunk(fehler)`, seule phrase « Neue Version … » encore en vie) demanderait de faire échouer un chargement, donc une volée d'erreurs de console qu'aucune déclaration du lauf BE n'attend — un rouge de cadre qui masquerait les vrais.",
           "be": [
             "mitarbeiter-neue-version"
           ]
+        },
+        "schreibungen_vor_schliessen": {
+          "sekunden": 1,
+          "noch_in_flug": 0
         }
       },
       "console_erreurs": [
@@ -1451,27 +630,21 @@
         "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
         "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
         "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
-        "Failed to load resource: net::ERR_NAME_NOT_RESOLVED @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state?key=eq.state%3Aeventlog_archiv&version=eq.4592&select=version",
-        "Failed to load resource: net::ERR_NETWORK_CHANGED @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.state%3Anotifv2",
-        "Failed to load resource: net::ERR_NAME_NOT_RESOLVED @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.state%3Anotifstatus",
-        "Failed to load resource: net::ERR_NAME_NOT_RESOLVED @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state?key=eq.state%3Aeventlog_archiv&version=eq.4592&select=version",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
         "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
         "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
         "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
         "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen"
       ],
-      "ladungen": 5,
+      "ladungen": 7,
       "console_absorbiert": [
         {
-          "zeile": "[realtime] anschlaege : Kanal abgewiesen (CHANNEL_ERROR) — Echtzeit tot, Daten laufen nur noch über das 15-s-Netz Unauthorized: You do not have permissions to read from this Channel topic: anschlaege @ https://josan-app-staging.josan-cockpit.workers.dev/assets/index-bhP0ixiH.js",
-          "warum": "n°342 (CLOSED) : le canal temps réel `app_state_rt` — souscrit une seule fois pour TOUTE l'app, par src/supabase.js — journalise son refus au niveau error PAR DÉCISION, pour qu'un canal mort cesse de ressembler à un canal vivant. Le filet des 15 s a été mesuré à l'écran en production (RETEST P2, 26.08) : les données passent, rien n'est perdu. La ligne n'accuse donc jamais le code de la sonde qu'elle traverse ; elle reste comptée au rapport, et un canal qui refuse sans arrêt franchit ce plafond et rougit."
-        },
-        {
-          "zeile": "[realtime] chat:b_05-10-11-10-26_b12 : Kanal abgewiesen (CHANNEL_ERROR) — Echtzeit tot, Daten laufen nur noch über das 15-s-Netz Unauthorized: You do not have permissions to read from this Channel top @ https://josan-app-staging.josan-cockpit.workers.dev/assets/index-bhP0ixiH.js",
-          "warum": "n°342 (CLOSED) : le canal temps réel `app_state_rt` — souscrit une seule fois pour TOUTE l'app, par src/supabase.js — journalise son refus au niveau error PAR DÉCISION, pour qu'un canal mort cesse de ressembler à un canal vivant. Le filet des 15 s a été mesuré à l'écran en production (RETEST P2, 26.08) : les données passent, rien n'est perdu. La ligne n'accuse donc jamais le code de la sonde qu'elle traverse ; elle reste comptée au rapport, et un canal qui refuse sans arrêt franchit ce plafond et rougit."
-        },
-        {
-          "zeile": "[realtime] app_state_rt : Kanal abgewiesen (CHANNEL_ERROR) — Echtzeit tot, Daten laufen nur noch über das 15-s-Netz socket closed: 1006 @ https://josan-app-staging.josan-cockpit.workers.dev/assets/index-bhP0ixiH.js",
+          "zeile": "[realtime] anschlaege : Kanal abgewiesen (CHANNEL_ERROR) — Echtzeit tot, Daten laufen nur noch über das 15-s-Netz Unauthorized: You do not have permissions to read from this Channel topic: anschlaege @ https://josan-app-staging.josan-cockpit.workers.dev/assets/index-DNveLhfq.js",
           "warum": "n°342 (CLOSED) : le canal temps réel `app_state_rt` — souscrit une seule fois pour TOUTE l'app, par src/supabase.js — journalise son refus au niveau error PAR DÉCISION, pour qu'un canal mort cesse de ressembler à un canal vivant. Le filet des 15 s a été mesuré à l'écran en production (RETEST P2, 26.08) : les données passent, rien n'est perdu. La ligne n'accuse donc jamais le code de la sonde qu'elle traverse ; elle reste comptée au rapport, et un canal qui refuse sans arrêt franchit ce plafond et rougit."
         }
       ]
@@ -1507,7 +680,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-23T19:08:53.000Z",
+    "echeance": "2026-09-23T20:40:16.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"
@@ -1526,12 +699,12 @@
   },
   "takt_couloir_a_min": 180,
   "ladungen": {
-    "app": 6,
+    "app": 8,
     "garde": 1,
     "fremd": 0,
     "sondes_die_luden": 1,
-    "je_sonde": 5,
-    "hochrechnung_je_tag": 48,
+    "je_sonde": 7,
+    "hochrechnung_je_tag": 64,
     "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
     "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
   }

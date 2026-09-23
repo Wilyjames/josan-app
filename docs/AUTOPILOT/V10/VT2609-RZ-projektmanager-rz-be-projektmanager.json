@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-23T18:17:17.579Z",
+  "joue_le": "2026-09-23T19:57:10.638Z",
   "rapport": "VT2609-RZ-projektmanager-rz-be-projektmanager.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-projektmanager --filtre rz-be-projektmanager",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -25,25 +25,21 @@
         },
         {
           "ok": false,
-          "phrase": "BE|projektmanager|pm-katalog-preis · Projekte › Kundenkatalog — prix de vente par code, par client : FAIL — le prix 88 du code 100 ne se relit pas dans le catalogue de « BE-PM Katalog 0923181721 »"
+          "phrase": "BE|projektmanager|pm-katalog-preis · Projekte › Kundenkatalog — prix de vente par code, par client : FAIL — le prix vide ne supprime pas l entree du catalogue : la case du code 100 porte encore « 88 » 240 s apres le blur"
         },
         {
           "ok": false,
           "phrase": "BE|projektmanager|pm-nachtrag-abrechnen · Nachträge › Abrechnet (dernière étape, définitive) : BLOCKED — aucun Nachtrag « genehmigt » portant la marque « BE-PM » dans un projet du bloc BE. Ce pas part du seul statut « genehmigt » (NACHTRAG_UEBERGANG.genehmigt), et seule la Geschäftsführung peut accorder (SCHREIB_BEREICHE.nachtrag_entscheiden = master, chefin). Precondition a fabriquer par le pupitre : faire accorder par le compte chefin le Nachtrag « eingereicht » que pm-nachtrag-circuit vient de deposer — il porte la Begründung « BE-PM … » —, puis rejouer cette ancre seule (be-lauf --profil projektmanager --anker pm-nachtrag-abrechnen). Ce qui est vu et NON pris pour cible reste intact : ni les Nachträge de la campagne, ni le temoin « BE-GF2 » du lot gf-2, qui doit pouvoir etre rejoue — « abgerechnet » est sans retour et sans Papierkorb"
         },
         {
-          "ok": true,
-          "phrase": "BE|projektmanager|pm-aushang-veroeffentlichen · Schwarzes Brett › Veröffentlichen (publier un Aushang) : PASS"
-        },
-        {
           "ok": false,
-          "phrase": "8 erreur(s) console qu'aucune declaration n'attendait — la premiere : Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen"
+          "phrase": "6 erreur(s) console qu'aucune declaration n'attendait — la premiere : Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen"
         }
       ],
       "mesures": {
         "build_beim_start": {
-          "serviert": "bhP0ixiH",
-          "seite": "bhP0ixiH",
+          "serviert": "DNveLhfq",
+          "seite": "DNveLhfq",
           "nachgeladen": 0
         },
         "sprache": {
@@ -54,7 +50,7 @@
         },
         "bloc-be": {
           "profil": "projektmanager",
-          "gefragt": 4,
+          "gefragt": 3,
           "bekannt": 14
         },
         "navi_wahl_projektmanagement_projekte_nachtr_ge": {
@@ -111,14 +107,12 @@
             "pm-baustellen-uebernehmen"
           ]
         },
-        "kontext_zerstoert": 1,
         "geste:BE|projektmanager|pm-katalog-preis": {
           "statut": "FAIL",
           "lu": {
-            "erwartet": 88,
             "gelesen": {
               "kundeFeld": true,
-              "kunde": "BE-PM Katalog 0923181721",
+              "kunde": "BE-PM Katalog 0923195715",
               "spalten": [
                 "100",
                 "150",
@@ -136,7 +130,7 @@
               ],
               "werte": [
                 {
-                  "wert": "",
+                  "wert": "88",
                   "zu": false
                 },
                 {
@@ -188,9 +182,18 @@
                   "zu": false
                 }
               ]
-            }
+            },
+            "geste": {
+              "ok": true,
+              "wert": "",
+              "fokussiert": true,
+              "blur": "natif"
+            },
+            "toasts": [],
+            "inFlight": 0,
+            "wache": true
           },
-          "grund": "le prix 88 du code 100 ne se relit pas dans le catalogue de « BE-PM Katalog 0923181721 »",
+          "grund": "le prix vide ne supprime pas l entree du catalogue : la case du code 100 porte encore « 88 » 240 s apres le blur",
           "be": [
             "pm-katalog-preis"
           ]
@@ -233,52 +236,9 @@
           "be": [
             "pm-nachtrag-abrechnen"
           ]
-        },
-        "geste:BE|projektmanager|pm-aushang-veroeffentlichen": {
-          "statut": "PASS",
-          "lu": {
-            "titel": "BE-PM Aushang BE-PM-0923181721",
-            "text_gesetzt": "Prueflauf BE BE-PM-0923181721 : dieser Aushang gehoert zur Bildschirmpruefung und wird vom selben Lauf wieder entfernt.",
-            "zielgruppe_wert": "dispo",
-            "zielgruppe_optionen": [
-              "alle",
-              "mitarbeiter",
-              "sakra",
-              "dispo"
-            ],
-            "zielgruppe_label_erwartet": "Disposition (alle Profile)",
-            "zielgruppe_selector_vor_klick": "Disposition (alle Profile)",
-            "zielgruppe_chip": "DISPOSITION (ALLE PROFILE)",
-            "gueltig_bis_gesetzt": "2026-10-31",
-            "gueltig_bis_gelesen": "bis 31.10.2026",
-            "gueltig_bis_stimmt": true,
-            "text_gelesen": "Prueflauf BE BE-PM-0923181721 : dieser Aushang gehoert zur Bildschirmpruefung und wird vom selben Lauf wieder entfernt.",
-            "zaehler": "0/14 Disposition",
-            "angesprochen": true,
-            "anzahl_vorher": 0,
-            "anzahl_nach_neuladen": 8,
-            "nach_neuladen_da": true,
-            "schreibungen": {
-              "ok": true,
-              "sekunden": 0,
-              "inFlight": 0
-            },
-            "toasts": [],
-            "rest": "l annonce publiee RESTE au Schwarzen Brett : c est l objet que « pm-aushang-suivi » corrige puis efface. Si ce geste-la n est pas joue (lancement partiel), l Aushang « BE-PM Aushang BE-PM-0923181721 » demeure et doit etre retire a la main. Une vague de cloches de publication est deja partie vers les profils de la Disposition"
-          },
-          "grund": "",
-          "be": [
-            "pm-aushang-veroeffentlichen"
-          ]
-        },
-        "schreibungen_vor_schliessen": {
-          "sekunden": 1,
-          "noch_in_flug": 0
         }
       },
       "console_erreurs": [
-        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
-        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
         "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
         "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
         "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
@@ -298,7 +258,7 @@
     "lebt": true,
     "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
     "zustand": "angemeldet",
-    "sekunden": 1.1,
+    "sekunden": 2,
     "gesehen": {
       "seitenleiste": true,
       "maApp": false,
@@ -319,7 +279,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-23T19:17:18.000Z",
+    "echeance": "2026-09-23T20:57:11.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"

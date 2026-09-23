@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-23T18:14:24.860Z",
+  "joue_le": "2026-09-23T19:48:24.300Z",
   "rapport": "VT2609-RZ-einsatzleiter-rz-be-einsatzleiter.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-einsatzleiter --filtre rz-be-einsatzleiter",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -24,48 +24,40 @@
           "phrase": "BE|einsatzleiter|einsatzleiter-cockpit-ist-zeiten · Cockpit — bestätigen/ablehnen des Ist-Zeiten hors tolérance : BLOCKED — le bloc « IST-ZEITEN BESTÄTIGEN » n est pas rendu, et ce n est PAS un refus de droit : le profil einsatzleiter est l un des trois que la garde accepte (ancre App.jsx `istOffen.length>0&&[\"master\",\"chefin\",\"einsatzleiter\"].includes(drole||\"\")`), si bien que la seule condition qui manque est le compte — aucune entree de `state:ist` n est au statut « offen » (ancre `const istOffen=Object.entries(ist||{})`). QUI PEUT POSER « offen » : cinq chemins ecrivent `state:ist`, mais un seul le pose LIGNE PAR LIGNE a partir d un geste humain — `MaPlan#saveIst` (ancre `const saveIst=async(e,dd,von,bis)=>`), qui calcule `const st=Math.abs(istN-e.net)<=tol?\"ok\":\"offen\"` avec `const tol=+data.stammdaten.istToleranz||15`. Les autres ne sement pas, ils ECRASENT : `useDemo` (ancres `const useDemo=async()=>` et `setIst(S.ist||{})`) depose bien du « offen » — sa graine le porte, ancre `st:\"offen\"` dans src/lib/demoData.js — et il n est derriere aucun role (ancre `onDemo={useDemo}`, bouton « Demo laden » de l ecran de connexion), mais il remplace la totalite du monde et effacerait la campagne VT2609 : chemin INTERDIT par la consigne du 13.09, pas par un droit ; `tabellenWiederherstellen` (src/lib/backup.js) restaure `state:ist` depuis une photo, meme nature. Les deux derniers ne peuvent pas produire « offen » : la Praesenz-Kontrolle pose `st: \"ok\"` EN DUR (ancre `setIst && setIst({ ...ist,` dans PraesenzKontrolle.jsx) et le semis d usine aussi (ancre `quelle: \"saat\"` dans saat.js), dont le panneau exige master ET `?saat=1` (ancre `export function saatSichtbar(rolle, suche)`). Les deux boutons de ce bloc consomment le statut (ancres `setIst({...ist,[id]:{...r,st:\"ok\"}})` et `st:\"abgelehnt\",motiv:`) au lieu de le creer. Or `saveIst` vit dans la vue du Mitarbeiter, a laquelle ce compte n a pas acces : la Mitarbeiter-Ansicht empruntee exige `istAdmin(drole)` (ancre `onViewAsMa&&istAdmin(drole)`), qui ne rend vrai que pour master et chefin (ancre `export function istAdmin(drole){` dans src/lib/roles.js). PRECONDITION, SON PORTEUR ET SON GESTE : un compte mNN, sur son propre Plan, ligne « 🕒 Ist » de la carte (ancre `data-testid=\"mc-ln-ist\"`) puis le bouton `tt(\"Zeiten erfassen\")`, avec un couple von/bis ecarte de PLUS DE 15 MINUTES du plan. Le seul lot du balayage qui passe par cette porte est `mitarbeiter-1` (ancre « mitarbeiter-ist-zeit »), et il ne seme pas : il pose volontairement les heures DU PLAN (REZEPTE §7.2), donc un ecart nul, donc `st:\"ok\"`. LA CHAINE A MONTER, DANS CET ORDRE, car QUATRE conditions doivent tenir ensemble : (1) le mois de la Schicht doit etre OUVERT — sur un mois clos `saveIst` lit `abschlussRepository.istGeschlossen(mon)` et part sur une Klärung de paie (ancre `tt(\"Monat abgeschlossen — Korrektur anfragen?\")`) sans ecrire `state:ist` ; 2026-10 etant clos par accident, il faut que la chefin le rouvre (ancres `tt(\"Monat wieder öffnen\")` et `abschlussRepository.oeffnen({ monat, grund, rolle: drole` dans src/modules/abschluss/components/MonatsAbschluss.jsx, motif obligatoire) ; (2) la Schicht doit etre PASSEE ou du jour et COMPTEE (ancre `dd&&dd<=new Date()&&e.wirk.zaehlt`, qui ouvre la ligne `data-testid=\"mc-ln-ist\"`), sans quoi la ligne « 🕒 Ist » n existe pas sur la carte du Mitarbeiter — le Kasten « BE-EL2 Probekasten 2026-10-07 » ne convient donc pas, il est pose le JEUDI 08.10, donc dans le futur de l horloge de test, ET il porte la marque d un AUTRE lot, que la regle F ne couvre pas ici ; (3) la Schicht doit vivre sur un chantier MARQUE « BE-EL1 » pour que ce lot puisse la decider sans toucher la campagne (voir le garde-fou ci-dessous). Un chantier de ce lot conviendrait (« BE-EL1 Probebaustelle <tag> », pose par « einsatzleiter-plan-kasten-poser » et peuple par « einsatzleiter-plan-equipe-affecter »), mais il est DETRUIT par la derniere ancre du lot (`delB`, qui purge aussi `state:ist` — ancre `for (const key of [\"state:ist\", \"state:anwesen\", \"state:psaq\"])` dans src/lib/baustelleCascade.js) : la semence devrait donc etre plantee et consommee DANS LE MEME balayage, entre l affectation de l homme et la suppression de la Baustelle ; (4) et meme alors, la PORTE DE RETOUR devrait etre rendue a l ecran avant le clic — le groupe `.side-grp.mvs-grp` de la barre laterale (ancre `function MaViewSwitch({list,onPick})`, garde `onViewAsMa&&istAdmin(drole)`) —, parce que le chantier est a ce lot mais l homme et son mois de paie sont ceux de la campagne. Sans cette quatrieme condition l ancre reste BLOCKED meme quand le bloc apparait."
         },
         {
-          "ok": false,
-          "phrase": "BE|einsatzleiter|einsatzleiter-plan-material-auto · Wochenplan › Kasten — Material posé et colonne « mit Auto » : BLOCKED — le Kasten neuf ne rend pas le champ « Baustellen-Name » (#k2-detail input.k2-name) : il ne s est pas ouvert apres la pose"
+          "ok": true,
+          "phrase": "BE|einsatzleiter|einsatzleiter-plan-material-auto · Wochenplan › Kasten — Material posé et colonne « mit Auto » : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "BE|einsatzleiter|einsatzleiter-plan-stellungnahme-banner · Wochenplan › Kasten — bandeau Stellungnahme ouverte : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "BE|einsatzleiter|einsatzleiter-unbest-board-lecture · Bestätigungen › Unbestätigt-Board — qui n'a pas confirmé : PASS"
         },
         {
           "ok": false,
-          "phrase": "BE|einsatzleiter|einsatzleiter-plan-stellungnahme-banner · Wochenplan › Kasten — bandeau Stellungnahme ouverte : BLOCKED — le Kasten neuf ne rend pas le champ « Baustellen-Name » (#k2-detail input.k2-name) : il ne s est pas ouvert apres la pose"
+          "phrase": "BE|einsatzleiter|einsatzleiter-unbest-erinnern · Bestätigungen — relancer tous les non-confirmés (⏰ Alle erinnern) : BLOCKED — « ⏰ Alle erinnern » relance TOUT le board d un seul clic (alleErinnern, UnbestaetigtBoard.jsx:167-198) ; sur cette semaine 1 homme(s) qui ne sont pas du lot attendent encore ([\"M02 Emre Kaya\"]) et recevraient un cran d escalade et une Mitteilung. Regle du 13.09 : on ne touche pas un objet de la campagne ; le geste n est pas joue."
+        },
+        {
+          "ok": true,
+          "phrase": "BE|einsatzleiter|einsatzleiter-unbest-rueckmeldung-erfassen · Bestätigungen — saisir une réponse au nom du Mitarbeiter (stellvertret : PASS"
         },
         {
           "ok": false,
-          "phrase": "BE|einsatzleiter|einsatzleiter-unbest-board-lecture · Bestätigungen › Unbestätigt-Board — qui n'a pas confirmé : BLOCKED — le Kasten neuf ne rend pas le champ « Baustellen-Name » (#k2-detail input.k2-name) : il ne s est pas ouvert apres la pose"
+          "phrase": "BE|einsatzleiter|einsatzleiter-unbest-valider · Bestätigungen — Validieren & übernehmen (appliquer une réponse recueil : FAIL — « M01 Jonas Weber » attendait 2 Schichten ; apres la validation, la Schicht du Kasten du lot « BE-EL2 Probekasten 2026-10-07 » est encore dans sa liste de Schichten en attente : la reponse validee n a pas ete appliquee a la Schicht qu elle visait"
         },
         {
-          "ok": false,
-          "phrase": "BE|einsatzleiter|einsatzleiter-unbest-erinnern · Bestätigungen — relancer tous les non-confirmés (⏰ Alle erinnern) : BLOCKED — le Kasten neuf ne rend pas le champ « Baustellen-Name » (#k2-detail input.k2-name) : il ne s est pas ouvert apres la pose"
-        },
-        {
-          "ok": false,
-          "phrase": "BE|einsatzleiter|einsatzleiter-unbest-rueckmeldung-erfassen · Bestätigungen — saisir une réponse au nom du Mitarbeiter (stellvertret : BLOCKED — le Kasten neuf ne rend pas le champ « Baustellen-Name » (#k2-detail input.k2-name) : il ne s est pas ouvert apres la pose"
-        },
-        {
-          "ok": false,
-          "phrase": "BE|einsatzleiter|einsatzleiter-unbest-valider · Bestätigungen — Validieren & übernehmen (appliquer une réponse recueil : BLOCKED — le Kasten neuf ne rend pas le champ « Baustellen-Name » (#k2-detail input.k2-name) : il ne s est pas ouvert apres la pose"
-        },
-        {
-          "ok": false,
-          "phrase": "BE|einsatzleiter|einsatzleiter-unbest-verwerfen · Bestätigungen — Verwerfen une réponse (écarter, motif obligatoire) : BLOCKED — le Kasten neuf ne rend pas le champ « Baustellen-Name » (#k2-detail input.k2-name) : il ne s est pas ouvert apres la pose"
+          "ok": true,
+          "phrase": "BE|einsatzleiter|einsatzleiter-unbest-verwerfen · Bestätigungen — Verwerfen une réponse (écarter, motif obligatoire) : PASS"
         },
         {
           "ok": false,
           "phrase": "BE|einsatzleiter|einsatzleiter-unbest-fall-erledigt · Bestätigungen — marquer un Planungs-Fall comme résolu : BLOCKED — aucun Planungs-Fall ouvert sur l'écran « Bestätigungen » de la semaine du 2026-10-07 : la section « PLANUNGS-FÄLLE (0) » rend « Keine offenen Planungs-Fälle. » et aucun bloc `.ub-fall`, donc aucun bouton « ✓ Als entschieden markieren ». Ce cas n'a aucune porte de création à l'écran : il est posé par rueckRepository.abwesenheitAbgleichen (src/modules/bestaetigung/repository.js:606), appelée à la lecture du Wochenplan (src/legacy/App.jsx:4361), quand une Zuweisung DÉJÀ bestätigt (verte) porte un Mitarbeiter absent ce jour-là (Urlaub ou Krankmeldung genehmigt, ou state:verf « nein »). Précondition à fabriquer par le pupitre : faire approuver une absence couvrant un jour où l'homme porte une Schicht confirmée, puis ouvrir le Wochenplan de cette semaine."
         },
         {
-          "ok": false,
-          "phrase": "BE|einsatzleiter|einsatzleiter-durch-alle-bestaetigen · Durchführung — « Alle offenen als durchgeführt bestätigen » : BLOCKED — 2 Schicht(en) de la semaine du 2026-10-07 attendent encore une décision du pupitre (M03 Camille Perrin · Mo 05.10.26 · 13:00-19:00 · 🛠 VT2609-B01 Frankfurt · M05 Lukas Brandt · Mo 05.10.26 · 08:00-10:40 · 🛠 VT2609-B07 Kaiserslautern). « Alle offenen als durchgeführt bestätigen » écrit sur `machbareOffene`, c'est-à-dire sur TOUTES les lignes encore ouvertes (DurchfuehrungBoard.jsx:196,262). Chacune compterait pour le Lohn du mois sous le nom de l'Einsatzleitung, et la recette n'a aucun moyen de les remettre où elles étaient. La recette ne fabrique pas non plus son propre lot : rouvrir une Feststellung trouvée dans le monde est interdit à ce lot, et la fiche ne le demande pas. Précondition : que ces Schichten soient tranchées par le pupitre. Le bouton est bien là (« ✓ Alle offenen als durchgeführt bestätigen (0) »), il n'a pas été cliqué."
-        },
-        {
           "ok": true,
-          "phrase": "BE|einsatzleiter|einsatzleiter-durch-zuruecknehmen · Durchführung — « Feststellung zurücknehmen » : PASS"
-        },
-        {
-          "ok": true,
-          "phrase": "BE|einsatzleiter|einsatzleiter-durch-klaerung-ln · Durchführung › Klärungen des LN-Managements — répondre : PASS"
+          "phrase": "BE|einsatzleiter|einsatzleiter-durch-alle-bestaetigen · Durchführung — « Alle offenen als durchgeführt bestätigen » : PASS — idempotent : la semaine du 2026-10-07 est entièrement constatée (13 ✓ Durchgeführt, 0 ✗ Nicht durchgeführt), le compteur « Noch offen » vaut 0 et le bouton de masse est absent, comme le bord de la fiche l'annonce — le geste de masse n'a rien écrit. La recette a d abord REPARE le monde : M03 Camille Perrin · 05.10.2026 · 13:00-19:00 · 🛠 VT2609-B01 Frankfurt (direkt) · M05 Lukas Brandt · 05.10.2026 · 08:00-10:40 · 🛠 VT2609-B07 Kaiserslautern (direkt) remise(s) « Durchgeführt » par le bouton de leur ligne, motif « BE-EL3 Reparatur 23.09 — Feststellung vom Lauf 17.09 zurueckgestellt » si la ligne en demandait un, relue(s) verte(s) apres le rechargement. Ce que ces Feststellungen ont de NEUF face a l original (entree, ts, zugeordnetAm, notiz, ligne de Verlauf, cloche) est dans lu.reparatur.zeilen[].neu."
         },
         {
           "ok": false,
@@ -80,16 +72,12 @@
           "phrase": "BE|einsatzleiter|einsatzleiter-freigabe-zuruecknehmen · Abwesenheiten › Einsatz-Freigabe — reprendre une décision déjà tranché : BLOCKED — aucune section « ⚖ » sur l ecran Abwesenheiten : `EinsatzFreigaben` rend null sans aucun cas (AbwesenheitenView.jsx:180), il n y a donc ni cas ouvert ni cas tranche a reprendre. Reprendre exige une decision HUMAINE deja posee par ③, laquelle exige un cas « offen » ne d un Urlaub GENEHMIGT sur des Schichten planifiees. Ce conge s approuve par la GF, le teamleiter ou le master (App.jsx:8125), jamais par l Einsatzleitung. Le pupitre doit donc, avant ce lauf, faire approuver un tel conge puis laisser ③ le trancher"
         },
         {
-          "ok": false,
-          "phrase": "BE|einsatzleiter|einsatzleiter-fg-vorschlag-valider · Fahrgemeinschaft — valider ou refuser un Vorschlag de covoiturage : BLOCKED — la porte refuse la confirmation : « Monat 2026-10 ist geschlossen — Fahrgemeinschaft bestätigen nicht mehr möglich. Erst den Monatsabschluss öffnen. » (collision des Regles 9/10, vehicule non roulant, ou Vorschlag perime)"
+          "ok": true,
+          "phrase": "BE|einsatzleiter|einsatzleiter-fg-vorschlag-valider · Fahrgemeinschaft — valider ou refuser un Vorschlag de covoiturage : PASS"
         },
         {
           "ok": false,
           "phrase": "BE|einsatzleiter|einsatzleiter-fg-fahrer-fehlt · Fahrgemeinschaft — « Fahrer fehlt » (cascade automatique depuis la Dur : BLOCKED — aucune Fahrt des quatorze jours (24.09 au 07.10, 19 Fahrten lues) ne porte la pastille rouge « ⚠ Fahrer fehlt » (lecture juste : .uk-kopf .wchip.red ancree sur l emoji ⚠, que le text-transform:uppercase de .wchip laisse intact, styles.js:261 ; carte du plan, FahrgemeinschaftBereich.jsx:341-342). La cascade ne s appelle que depuis la Durchführung (durchfuehrung/repository.js:412 → fahrgemeinschaft/repository.js:419-427) et n allume la pastille que si l homme « Nicht durchgeführt » est AUSSI conducteur d une Fahrt du meme jour. Le lot 3 pose ce constat REVERSIBLEMENT mais le retire aussitot et ne vise pas un conducteur (einsatzleiter-3.mjs:1366-1387) : rien ne persiste. Le poser durablement depuis ce fichier retirerait de l argent que l oracle attend : BLOCKED reste juste"
-        },
-        {
-          "ok": true,
-          "phrase": "BE|einsatzleiter|einsatzleiter-todos-meine-aufgaben · Meine Aufgaben — le coin todo (trois sources, répondre avec Frist) : PASS"
         },
         {
           "ok": false,
@@ -97,13 +85,13 @@
         },
         {
           "ok": false,
-          "phrase": "4 erreur(s) console qu'aucune declaration n'attendait — la premiere : Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen"
+          "phrase": "8 erreur(s) console qu'aucune declaration n'attendait — la premiere : Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen"
         }
       ],
       "mesures": {
         "build_beim_start": {
-          "serviert": "bhP0ixiH",
-          "seite": "bhP0ixiH",
+          "serviert": "DNveLhfq",
+          "seite": "DNveLhfq",
           "nachgeladen": 0
         },
         "sprache": {
@@ -114,7 +102,7 @@
         },
         "bloc-be": {
           "profil": "einsatzleiter",
-          "gefragt": 19,
+          "gefragt": 16,
           "bekannt": 44
         },
         "navi_wahl_steuerung_cockpit": {
@@ -141,94 +129,243 @@
           ]
         },
         "geste:BE|einsatzleiter|einsatzleiter-plan-material-auto": {
-          "statut": "BLOCKED",
+          "statut": "PASS",
           "lu": {
-            "woche": null,
+            "woche": {
+              "tage": [
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11
+              ],
+              "kw": "KW 41"
+            },
             "kasten": {
-              "woche": {
-                "tage": [
-                  5,
-                  6,
-                  7,
-                  8,
-                  9,
-                  10,
-                  11
-                ],
-                "kw": "KW 41",
-                "wie": "deja affichee"
-              },
+              "tag_index": 3,
               "titel": "BE-EL2 Probekasten 2026-10-07",
-              "spalte": 3,
-              "gelegt": {
-                "ok": true,
-                "wie": "tuile ＋ Baustelle"
+              "uhrzeit": "08:00-16:00"
+            },
+            "mit_auto": {
+              "mann": "M01 Jonas Weber",
+              "vorher": false,
+              "schon_gesetzt": false,
+              "schritte": {
+                "wie": "un clic (la ligne etait a false)",
+                "setzen": {
+                  "ok": true,
+                  "schon": false,
+                  "rechteck": {
+                    "x": 1153,
+                    "y": 443,
+                    "w": 13,
+                    "h": 13
+                  }
+                }
+              },
+              "nach_reload": true,
+              "karte_gefunden": true,
+              "auf_der_karte": {
+                "nm": "M01 Jonas Weber",
+                "fn": "100 SI",
+                "auto": true
               }
-            }
+            },
+            "material": {
+              "gewollt": "VT2609 BE · Probe 20260923T194829",
+              "schritte": {
+                "schon_da": false,
+                "marke": "20260923T194829",
+                "angelegt": {
+                  "ok": true,
+                  "label": "+ Material"
+                },
+                "name": {
+                  "ok": true
+                },
+                "menge": {
+                  "ok": true
+                },
+                "einheit": {
+                  "ok": true
+                }
+              },
+              "nach_reload": [
+                {
+                  "i": 0,
+                  "name": "VT2609 BE · Probe 20260923T194829",
+                  "menge": "2",
+                  "einheit": "Set",
+                  "marken": [
+                    "NICHT IM BESTAND"
+                  ]
+                }
+              ]
+            },
+            "toasts": [],
+            "in_flight": {
+              "ok": true,
+              "sekunden": 7.1,
+              "inFlight": 0
+            },
+            "kraftstoff_seite": "la colonne « mit Auto » se relit chez le profil Kraftstoff (Wochenplan en lecture seule) ; ce lauf ne joue pas ce compte, le fait est prouve ici par le 🚗 de la carte — et son ABSENCE de mesure est desormais une faute, pas un silence"
           },
-          "grund": "le Kasten neuf ne rend pas le champ « Baustellen-Name » (#k2-detail input.k2-name) : il ne s est pas ouvert apres la pose",
+          "grund": "",
           "be": [
             "einsatzleiter-plan-material-auto"
           ]
         },
         "geste:BE|einsatzleiter|einsatzleiter-plan-stellungnahme-banner": {
-          "statut": "BLOCKED",
+          "statut": "PASS",
           "lu": {
-            "woche": null,
             "kasten": {
-              "woche": {
-                "tage": [
-                  5,
-                  6,
-                  7,
-                  8,
-                  9,
-                  10,
-                  11
-                ],
-                "kw": "KW 41",
-                "wie": "deja affichee"
+              "karte_titel": "BE-EL2 Probekasten 2026-10-07",
+              "kasten_titel": "BE-EL2 Probekasten 2026-10-07",
+              "uhrzeit": "08:00-16:00",
+              "tag_index": 3
+            },
+            "baustelle_gesetzt": "BE-EL2 Probekasten 2026-10-07",
+            "chip": "✍ STELLUNGNAHME OFFEN (1)",
+            "chip_titel": "Betroffen: BE-Probe Verwaltung — benannt heißt nicht schuldig",
+            "banner": "⚠ Offene Stellungnahme: VT2609 BE · Vorfall BE-EL2 Probekasten 2026-10-07 (Probe) — Schuldfrage offen: BE-Probe Verwaltung",
+            "banner_betreff": "Offene Stellungnahme: VT2609 BE · Vorfall BE-EL2 Probekasten 2026-10-07 (Probe)",
+            "betreff_gesetzt": "VT2609 BE · Vorfall BE-EL2 Probekasten 2026-10-07 (Probe)",
+            "schritte": {
+              "vorher": {
+                "chip": null,
+                "chip_titel": null,
+                "banner": null,
+                "banner_fett": null
               },
-              "titel": "BE-EL2 Probekasten 2026-10-07",
-              "spalte": 3,
-              "gelegt": {
+              "karte_titel": "BE-EL2 Probekasten 2026-10-07",
+              "kasten_titel": "BE-EL2 Probekasten 2026-10-07",
+              "navigation_notation": {
                 "ok": true,
-                "wie": "tuile ＋ Baustelle"
-              }
-            }
+                "wie": "data-view",
+                "aktiv": "notation"
+              },
+              "erfassen_knopf": {
+                "ok": true,
+                "label": "＋ Erfassen"
+              },
+              "formular": {
+                "ok": true,
+                "baustelle": "BE-EL2 Probekasten 2026-10-07",
+                "betreff": "VT2609 BE · Vorfall BE-EL2 Probekasten 2026-10-07 (Probe)",
+                "genannt": "BE-Probe Verwaltung",
+                "kandidaten": 15
+              },
+              "speichern": true,
+              "toasts": [
+                {
+                  "typ": "ok",
+                  "text": "✓ Stellungnahme gespeichert"
+                }
+              ],
+              "in_der_liste": true
+            },
+            "nie_beim_mitarbeiter": "decision du 08.08.2026 : la Stellungnahme n est jamais montree au Mitarbeiter ; ce lauf ne la cherche donc pas de son cote"
           },
-          "grund": "le Kasten neuf ne rend pas le champ « Baustellen-Name » (#k2-detail input.k2-name) : il ne s est pas ouvert apres la pose",
+          "grund": "",
           "be": [
             "einsatzleiter-plan-stellungnahme-banner"
           ]
         },
         "geste:BE|einsatzleiter|einsatzleiter-unbest-board-lecture": {
-          "statut": "BLOCKED",
+          "statut": "PASS",
           "lu": {
-            "woche": null,
+            "woche": {
+              "tage": [
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11
+              ],
+              "kw": "KW 41",
+              "waehler_index": 4
+            },
             "kasten": {
-              "woche": {
-                "tage": [
-                  5,
-                  6,
-                  7,
-                  8,
-                  9,
-                  10,
-                  11
-                ],
-                "kw": "KW 41",
-                "wie": "deja affichee"
-              },
               "titel": "BE-EL2 Probekasten 2026-10-07",
               "spalte": 3,
-              "gelegt": {
-                "ok": true,
-                "wie": "tuile ＋ Baustelle"
+              "namen": [
+                "M01 Jonas Weber"
+              ],
+              "offen_laut_karte": 1,
+              "hinzugefuegt": []
+            },
+            "abschnitte": [
+              "WER HAT NICHT BESTÄTIGT (2)",
+              "WHATSAPP-RÜCKMELDUNGEN — VALIDIERUNG EINSATZLEITUNG (0)",
+              "PLANUNGS-FÄLLE (0)"
+            ],
+            "zeilen": [
+              {
+                "name": "M01 Jonas Weber",
+                "spaet": false,
+                "chips": [
+                  "2 offen"
+                ],
+                "wartend": 2,
+                "eskalation": [
+                  {
+                    "text": "⌛ SCHICHT LIEGT IN DER VERGANGENHEIT — NUR DER EINSATZLEITER KANN NOCH NACHTRAGEN",
+                    "klasse": "kf-chip gruen"
+                  }
+                ],
+                "stufe_text": "Stufe 1",
+                "stufe_klasse": "ub-stufe s1",
+                "meta": "📤 Plan noch nicht gesendet Stufe 1 ⌛ SCHICHT LIEGT IN DER VERGANGENHEIT — NUR DER EINSATZLEITER KANN NOCH NACHTRAGEN",
+                "erfassen_da": true,
+                "erfassen_gesperrt": false,
+                "erfassen_titel": "",
+                "whatsapp_da": false,
+                "panel_offen": false
+              },
+              {
+                "name": "M02 Emre Kaya",
+                "spaet": false,
+                "chips": [
+                  "1 offen"
+                ],
+                "wartend": 1,
+                "eskalation": [
+                  {
+                    "text": "⌛ SCHICHT LIEGT IN DER VERGANGENHEIT — NUR DER EINSATZLEITER KANN NOCH NACHTRAGEN",
+                    "klasse": "kf-chip gruen"
+                  }
+                ],
+                "stufe_text": "Stufe 1",
+                "stufe_klasse": "ub-stufe s1",
+                "meta": "📤 Plan noch nicht gesendet Stufe 1 ⌛ SCHICHT LIEGT IN DER VERGANGENHEIT — NUR DER EINSATZLEITER KANN NOCH NACHTRAGEN",
+                "erfassen_da": true,
+                "erfassen_gesperrt": false,
+                "erfassen_titel": "",
+                "whatsapp_da": false,
+                "panel_offen": false
               }
-            }
+            ],
+            "zeilen_anzahl": 2,
+            "unsere_zeilen": [
+              "M01 Jonas Weber"
+            ],
+            "fremde_zeilen": [
+              "M02 Emre Kaya"
+            ],
+            "offene_rueckmeldungen": 0,
+            "hinweise": [
+              "Keine offenen Rückmeldungen.",
+              "Keine offenen Planungs-Fälle.",
+              "Ablauf: Der Einsatzplaner erfasst die WhatsApp-Antwort und validiert sie — sie zählt dann wie eine App-Bestätigung. Es gilt immer die ZULETZT getroffene Entscheidung (WhatsApp oder App); der Mitarbeiter kann jederzeit erneut ändern."
+            ],
+            "refus_am_schirm": false,
+            "gewartet_s": 0
           },
-          "grund": "le Kasten neuf ne rend pas le champ « Baustellen-Name » (#k2-detail input.k2-name) : il ne s est pas ouvert apres la pose",
+          "grund": "",
           "be": [
             "einsatzleiter-unbest-board-lecture"
           ]
@@ -236,123 +373,414 @@
         "geste:BE|einsatzleiter|einsatzleiter-unbest-erinnern": {
           "statut": "BLOCKED",
           "lu": {
-            "woche": null,
+            "woche": {
+              "index": 4,
+              "tage": [
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11
+              ],
+              "kw": "KW 41",
+              "montag": "2026-10-05"
+            },
             "kasten": {
-              "woche": {
-                "tage": [
-                  5,
-                  6,
-                  7,
-                  8,
-                  9,
-                  10,
-                  11
-                ],
-                "kw": "KW 41",
-                "wie": "deja affichee"
-              },
               "titel": "BE-EL2 Probekasten 2026-10-07",
-              "spalte": 3,
-              "gelegt": {
-                "ok": true,
-                "wie": "tuile ＋ Baustelle"
-              }
-            }
+              "namen": [
+                "M01 Jonas Weber"
+              ]
+            },
+            "unsere": [
+              "M01 Jonas Weber"
+            ],
+            "fremde": [
+              "M02 Emre Kaya"
+            ]
           },
-          "grund": "le Kasten neuf ne rend pas le champ « Baustellen-Name » (#k2-detail input.k2-name) : il ne s est pas ouvert apres la pose",
+          "grund": "« ⏰ Alle erinnern » relance TOUT le board d un seul clic (alleErinnern, UnbestaetigtBoard.jsx:167-198) ; sur cette semaine 1 homme(s) qui ne sont pas du lot attendent encore ([\"M02 Emre Kaya\"]) et recevraient un cran d escalade et une Mitteilung. Regle du 13.09 : on ne touche pas un objet de la campagne ; le geste n est pas joue.",
           "be": [
             "einsatzleiter-unbest-erinnern"
           ]
         },
         "geste:BE|einsatzleiter|einsatzleiter-unbest-rueckmeldung-erfassen": {
-          "statut": "BLOCKED",
+          "statut": "PASS",
           "lu": {
-            "woche": null,
+            "woche": {
+              "tage": [
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11
+              ],
+              "kw": "KW 41"
+            },
             "kasten": {
-              "woche": {
-                "tage": [
-                  5,
-                  6,
-                  7,
-                  8,
-                  9,
-                  10,
-                  11
-                ],
-                "kw": "KW 41",
-                "wie": "deja affichee"
-              },
               "titel": "BE-EL2 Probekasten 2026-10-07",
-              "spalte": 3,
-              "gelegt": {
-                "ok": true,
-                "wie": "tuile ＋ Baustelle"
+              "schicht": "Do 08:00-16:00 · BE-EL2 Probekasten 2026-10-07"
+            },
+            "name": "M01 Jonas Weber",
+            "panel": {
+              "quellen": [
+                "app",
+                "whatsapp",
+                "telefon",
+                "manuell",
+                "tausch"
+              ],
+              "kopf": "Antwort des Mitarbeiters übernehmen — wartet danach auf Validierung durch die Einsatzleitung",
+              "schichten": [
+                "Di 08:00-19:46 · VT2609-B01 Frankfurt · vorbei ✓ ✕",
+                "Mi 08:00-12:58 · VT2609-B05 Darmstadt ✓ ✕",
+                "Do 08:00-16:00 · BE-EL2 Probekasten 2026-10-07 ✓ ✕"
+              ],
+              "knoepfe": [
+                {
+                  "text": "✓ Ganze Woche bestätigt",
+                  "klasse": "bst-ok",
+                  "gesperrt": true,
+                  "titel": "Die Schicht ist vorbei — der Mitarbeiter kann nicht mehr selbst antworten. Bitte Grund angeben."
+                },
+                {
+                  "text": "✕ Ganze Woche abgelehnt",
+                  "klasse": "bst-nein solid",
+                  "gesperrt": true,
+                  "titel": "Grund angeben"
+                }
+              ],
+              "nach_eingabe": {
+                "quelle": "telefon",
+                "grund": "VT2609 BE · telefonisch bestätigt (Probe 2026-09-23)"
               }
-            }
+            },
+            "geklickt": {
+              "ok": true,
+              "schicht": "Do 08:00-16:00 · BE-EL2 Probekasten 2026-10-07",
+              "mehrere": 1
+            },
+            "toasts": [
+              {
+                "typ": "ok",
+                "text": "Rückmeldung erfasst — wartet auf Validierung durch die Einsatzleitung"
+              }
+            ],
+            "wartet_auf_validierung": {
+              "name": "M01 Jonas Weber",
+              "kopf": "M01 Jonas Weber · Do 08:00-16:00 · BE-EL2 Probekasten 2026-10-07✓ bestätigt „VT2609 BE · telefonisch bestätigt (Probe 2026-09-23)“",
+              "pille": "✓ bestätigt",
+              "pille_klasse": "bst-pill gruen",
+              "grund": "„VT2609 BE · telefonisch bestätigt (Probe 2026-09-23)“",
+              "meta": "📩 Telefon · empfangen vor 0 min · erfasst von p-rolle-einsatzleiter@josan-test.invalid (07.10., 10:06)",
+              "knoepfe": [
+                {
+                  "text": "✓ Validieren & übernehmen",
+                  "klasse": "bst-ok",
+                  "gesperrt": false
+                },
+                {
+                  "text": "✕ Verwerfen",
+                  "klasse": "bst-nein",
+                  "gesperrt": false
+                }
+              ]
+            },
+            "offene_rueckmeldungen_nachher": 1,
+            "zeile_bleibt_offen": true,
+            "gewartet_s": 0,
+            "nichts_angewendet": "l erfassen n applique RIEN au plan : la reponse attend la validation (befehle.js, rueckmeldungErfassen)",
+            "toast_nicht_beweiskraeftig": "« Rückmeldung erfasst — wartet auf Validierung … » passe par tt() (UnbestaetigtBoard.jsx:212) : le toast est releve ici, il ne pese pas dans le verdict. La preuve est l entree neuve dans la file .ub-rk, sa pastille verte et le motif qui s y relit.",
+            "verlauf_whatsapp_rueckmeldung_erfasst": "la ligne est ecrite par le repository ; l ecran Verlauf n est pas dans le menu de ce profil"
           },
-          "grund": "le Kasten neuf ne rend pas le champ « Baustellen-Name » (#k2-detail input.k2-name) : il ne s est pas ouvert apres la pose",
+          "grund": "",
           "be": [
             "einsatzleiter-unbest-rueckmeldung-erfassen"
           ]
         },
         "geste:BE|einsatzleiter|einsatzleiter-unbest-valider": {
-          "statut": "BLOCKED",
+          "statut": "FAIL",
           "lu": {
-            "woche": null,
+            "woche": {
+              "tage": [
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11
+              ],
+              "kw": "KW 41"
+            },
             "kasten": {
-              "woche": {
-                "tage": [
-                  5,
-                  6,
-                  7,
-                  8,
-                  9,
-                  10,
-                  11
-                ],
-                "kw": "KW 41",
-                "wie": "deja affichee"
+              "titel": "BE-EL2 Probekasten 2026-10-07"
+            },
+            "name": "M01 Jonas Weber",
+            "eintrag_vorher": {
+              "name": "M01 Jonas Weber",
+              "kopf": "M01 Jonas Weber · Do 08:00-16:00 · BE-EL2 Probekasten 2026-10-07✓ bestätigt „VT2609 BE · telefonisch bestätigt (Probe 2026-09-23)“",
+              "pille": "✓ bestätigt",
+              "pille_klasse": "bst-pill gruen",
+              "grund": "„VT2609 BE · telefonisch bestätigt (Probe 2026-09-23)“",
+              "meta": "📩 Telefon · empfangen vor 0 min · erfasst von p-rolle-einsatzleiter@josan-test.invalid (07.10., 10:06)",
+              "knoepfe": [
+                {
+                  "text": "✓ Validieren & übernehmen",
+                  "klasse": "bst-ok",
+                  "gesperrt": false
+                },
+                {
+                  "text": "✕ Verwerfen",
+                  "klasse": "bst-nein",
+                  "gesperrt": false
+                }
+              ]
+            },
+            "wartend_vorher": 2,
+            "nur_unsere_schicht": false,
+            "frage": {
+              "titel": "Rückmeldung übernehmen?",
+              "text": "M01 Jonas Weber · Schicht · bestätigt",
+              "details": "Die Antwort zählt danach wie eine Bestätigung in der App und wird auf den Plan angewendet. Grund: „VT2609 BE · telefonisch bestätigt (Probe 2026-09-23)“ empfangen über: Telefon",
+              "eingabe": false,
+              "eingabe_art": null,
+              "eingabe_label": "",
+              "eingabe_wert": null,
+              "wort_feld": false,
+              "wort": null,
+              "wort_wert": null,
+              "ok_label": "Validieren & übernehmen",
+              "ok_gesperrt": false,
+              "ok_titel": ""
+            },
+            "frage_gefuellt": {
+              "vor": {
+                "titel": "Rückmeldung übernehmen?",
+                "text": "M01 Jonas Weber · Schicht · bestätigt",
+                "details": "Die Antwort zählt danach wie eine Bestätigung in der App und wird auf den Plan angewendet. Grund: „VT2609 BE · telefonisch bestätigt (Probe 2026-09-23)“ empfangen über: Telefon",
+                "eingabe": false,
+                "eingabe_art": null,
+                "eingabe_label": "",
+                "eingabe_wert": null,
+                "wort_feld": false,
+                "wort": null,
+                "wort_wert": null,
+                "ok_label": "Validieren & übernehmen",
+                "ok_gesperrt": false,
+                "ok_titel": ""
               },
-              "titel": "BE-EL2 Probekasten 2026-10-07",
-              "spalte": 3,
-              "gelegt": {
-                "ok": true,
-                "wie": "tuile ＋ Baustelle"
+              "grund_geschrieben": null,
+              "wort_geschrieben": null,
+              "wort_grund": null,
+              "nach": {
+                "titel": "Rückmeldung übernehmen?",
+                "text": "M01 Jonas Weber · Schicht · bestätigt",
+                "details": "Die Antwort zählt danach wie eine Bestätigung in der App und wird auf den Plan angewendet. Grund: „VT2609 BE · telefonisch bestätigt (Probe 2026-09-23)“ empfangen über: Telefon",
+                "eingabe": false,
+                "eingabe_art": null,
+                "eingabe_label": "",
+                "eingabe_wert": null,
+                "wort_feld": false,
+                "wort": null,
+                "wort_wert": null,
+                "ok_label": "Validieren & übernehmen",
+                "ok_gesperrt": false,
+                "ok_titel": ""
+              },
+              "ok": true
+            },
+            "motif_ecrit": null,
+            "bestaetigt": true,
+            "frage_geschlossen": true,
+            "toasts": [
+              {
+                "typ": "ok",
+                "text": "1 Schichten übernommen"
               }
-            }
+            ],
+            "file_nachher": [],
+            "historie": [
+              {
+                "text": "✓ M01 Jonas Weber · Schicht bestätigt — validiert · p-rolle-einsatzleiter@josan-test.invalid · 07.10., 10:06",
+                "klasse": "ub-hist-i validiert"
+              }
+            ],
+            "noch_unbestaetigt": true,
+            "unsere_schicht_noch_offen": true,
+            "andere_schichten_offen": [
+              "Di 08:00-19:46 · VT2609-B01 Frankfurt · vorbei ✓ ✕",
+              "Mi 08:00-12:58 · VT2609-B05 Darmstadt ✓ ✕"
+            ],
+            "gewartet_s": 0,
+            "andere_seite": "le statut de confirmation de l homme passe vert dans le plan, comme s il avait repondu lui-meme ; la preuve prise ici est sa SORTIE du board des non confirmes",
+            "letzte_entscheidung_gilt": "un Mitarbeiter peut toujours repondre lui-meme apres coup et ecraser cette validation (UnbestaetigtBoard.jsx:502)",
+            "toast_nicht_beweiskraeftig": "« N Schichten übernommen » passe par tt() (UnbestaetigtBoard.jsx:249) : le toast est releve ici, il ne pese pas dans le verdict. La preuve de l application au plan est la SORTIE de l homme du board des non confirmes, celle de l entree hors de la file, et sa classe « validiert » a l historique."
           },
-          "grund": "le Kasten neuf ne rend pas le champ « Baustellen-Name » (#k2-detail input.k2-name) : il ne s est pas ouvert apres la pose",
+          "grund": "« M01 Jonas Weber » attendait 2 Schichten ; apres la validation, la Schicht du Kasten du lot « BE-EL2 Probekasten 2026-10-07 » est encore dans sa liste de Schichten en attente : la reponse validee n a pas ete appliquee a la Schicht qu elle visait",
           "be": [
             "einsatzleiter-unbest-valider"
           ]
         },
         "geste:BE|einsatzleiter|einsatzleiter-unbest-verwerfen": {
-          "statut": "BLOCKED",
+          "statut": "PASS",
           "lu": {
-            "woche": null,
+            "woche": {
+              "tage": [
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11
+              ],
+              "kw": "KW 41"
+            },
             "kasten": {
-              "woche": {
-                "tage": [
-                  5,
-                  6,
-                  7,
-                  8,
-                  9,
-                  10,
-                  11
-                ],
-                "kw": "KW 41",
-                "wie": "deja affichee"
-              },
               "titel": "BE-EL2 Probekasten 2026-10-07",
-              "spalte": 3,
-              "gelegt": {
+              "namen": [
+                "M01 Jonas Weber",
+                "M02 Emre Kaya"
+              ]
+            },
+            "name": "M02 Emre Kaya",
+            "precondition": {
+              "kasten": {
+                "titel": "BE-EL2 Probekasten 2026-10-07",
+                "namen": [
+                  "M01 Jonas Weber",
+                  "M02 Emre Kaya"
+                ],
+                "offen": 1
+              },
+              "panel": {
                 "ok": true,
-                "wie": "tuile ＋ Baustelle"
+                "schon": false
+              },
+              "quelle": {
+                "ok": true
+              },
+              "grund": {
+                "ok": true
+              },
+              "erfasst": {
+                "ok": true,
+                "schicht": "Do 08:00-16:00 · BE-EL2 Probekasten 2026-10-07",
+                "mehrere": 1
               }
-            }
+            },
+            "eintrag_vorher": {
+              "name": "M02 Emre Kaya",
+              "kopf": "M02 Emre Kaya · Do 08:00-16:00 · BE-EL2 Probekasten 2026-10-07✓ bestätigt „VT2609 BE · Rückmeldung zum Verwerfen (Probe)“",
+              "pille": "✓ bestätigt",
+              "pille_klasse": "bst-pill gruen",
+              "grund": "„VT2609 BE · Rückmeldung zum Verwerfen (Probe)“",
+              "meta": "📩 Telefon · empfangen vor 0 min · erfasst von p-rolle-einsatzleiter@josan-test.invalid (07.10., 10:06)",
+              "knoepfe": [
+                {
+                  "text": "✓ Validieren & übernehmen",
+                  "klasse": "bst-ok",
+                  "gesperrt": false
+                },
+                {
+                  "text": "✕ Verwerfen",
+                  "klasse": "bst-nein",
+                  "gesperrt": false
+                }
+              ]
+            },
+            "zeile_vorher": {
+              "stufe": "Stufe 1",
+              "chips": [
+                "2 offen"
+              ],
+              "wartend": 2
+            },
+            "frage": {
+              "titel": "Rückmeldung verwerfen?",
+              "text": "M02 Emre Kaya · Schicht · bestätigt",
+              "details": "Die erfasste Antwort des Mitarbeiters wird nicht übernommen und verschwindet aus der Validierung. Dieser Schritt kann nicht rückgängig gemacht werden — die Antwort müsste neu erfasst werden.",
+              "eingabe": true,
+              "eingabe_art": "textarea",
+              "eingabe_label": "Grund (Pflicht)",
+              "eingabe_wert": "",
+              "wort_feld": false,
+              "wort": null,
+              "wort_wert": null,
+              "ok_label": "Rückmeldung verwerfen",
+              "ok_gesperrt": true,
+              "ok_titel": "Bitte das Pflichtfeld ausfüllen"
+            },
+            "motif_obligatoire": {
+              "bouton_ferme_sans_motif": true,
+              "clic_sans_motif_refuse": true,
+              "titre_du_bouton_ferme": "Bitte das Pflichtfeld ausfüllen",
+              "champ_de_saisie": true,
+              "art_du_champ": "textarea",
+              "mot_aussi_demande": null,
+              "bouton_ouvert_avec_motif": true
+            },
+            "frage_gefuellt": {
+              "vor": {
+                "titel": "Rückmeldung verwerfen?",
+                "text": "M02 Emre Kaya · Schicht · bestätigt",
+                "details": "Die erfasste Antwort des Mitarbeiters wird nicht übernommen und verschwindet aus der Validierung. Dieser Schritt kann nicht rückgängig gemacht werden — die Antwort müsste neu erfasst werden.",
+                "eingabe": true,
+                "eingabe_art": "textarea",
+                "eingabe_label": "Grund (Pflicht)",
+                "eingabe_wert": "",
+                "wort_feld": false,
+                "wort": null,
+                "wort_wert": null,
+                "ok_label": "Rückmeldung verwerfen",
+                "ok_gesperrt": true,
+                "ok_titel": "Bitte das Pflichtfeld ausfüllen"
+              },
+              "grund_geschrieben": "VT2609 BE-EL2 · unbest-verwerfen · 2026-10-07 · Probe 20260923T194829",
+              "wort_geschrieben": null,
+              "wort_grund": null,
+              "nach": {
+                "titel": "Rückmeldung verwerfen?",
+                "text": "M02 Emre Kaya · Schicht · bestätigt",
+                "details": "Die erfasste Antwort des Mitarbeiters wird nicht übernommen und verschwindet aus der Validierung. Dieser Schritt kann nicht rückgängig gemacht werden — die Antwort müsste neu erfasst werden.",
+                "eingabe": true,
+                "eingabe_art": "textarea",
+                "eingabe_label": "Grund (Pflicht)",
+                "eingabe_wert": "VT2609 BE-EL2 · unbest-verwerfen · 2026-10-07 · Probe 20260923T194829",
+                "wort_feld": false,
+                "wort": null,
+                "wort_wert": null,
+                "ok_label": "Rückmeldung verwerfen",
+                "ok_gesperrt": false,
+                "ok_titel": ""
+              },
+              "ok": true
+            },
+            "motif_ecrit": "VT2609 BE-EL2 · unbest-verwerfen · 2026-10-07 · Probe 20260923T194829",
+            "bestaetigt": true,
+            "frage_geschlossen": true,
+            "toasts": [
+              {
+                "typ": "ok",
+                "text": "Rückmeldung erfasst — wartet auf Validierung durch die Einsatzleitung"
+              }
+            ],
+            "file_nachher": [],
+            "historie": [
+              {
+                "text": "✕ M02 Emre Kaya · Schicht bestätigt — verworfen · p-rolle-einsatzleiter@josan-test.invalid · 07.10., 10:06",
+                "klasse": "ub-hist-i verworfen"
+              }
+            ],
+            "noch_unbestaetigt": true,
+            "gewartet_s": 3.6,
+            "kein_rueckweg": "aucune porte de retour pour un Verwerfen : la file ne repropose jamais l entree, la reponse doit etre ressaisie (UnbestaetigtBoard.jsx:255-282)"
           },
-          "grund": "le Kasten neuf ne rend pas le champ « Baustellen-Name » (#k2-detail input.k2-name) : il ne s est pas ouvert apres la pose",
+          "grund": "",
           "be": [
             "einsatzleiter-unbest-verwerfen"
           ]
@@ -411,12 +839,12 @@
           ],
           "knopf": {
             "da": true,
-            "text": "✓ Alle offenen als durchgeführt bestätigen (0)",
-            "zahl": 0,
+            "text": "✓ Alle offenen als durchgeführt bestätigen (2)",
+            "zahl": 2,
             "aus": false,
             "hinweis": "Nur die Ausnahmen danach einzeln erfassen."
           },
-          "banner": "🔒 Abgeschlossener Monat: Oktober 2026. Eine Änderung daran ist eine Korrektur: Grund ist Pflicht, sie wird im Verlauf als späte Korrektur bzw. Nachtrag geführt — und „Alle als durchgeführt“ lässt diese Schichten aus.",
+          "banner": null,
           "zeilen": [
             {
               "n": "M03 Camille Perrin",
@@ -485,9 +913,399 @@
             }
           ]
         },
+        "be_el3_reparatur_1709": {
+          "motif": "BE-EL3 Reparatur 23.09 — Feststellung vom Lauf 17.09 zurueckgestellt",
+          "zeilen": [
+            {
+              "soll": "M03 Camille Perrin · 05.10.2026 · 13:00-19:00 · 🛠 VT2609-B01 Frankfurt",
+              "degat": "einsatzleiter-durch-nicht-durchgefuehrt, 17.09 : « ✗ Nicht durchgeführt » pose puis retire, sans le « ✓ » de retour",
+              "gefunden": 1,
+              "vorher": {
+                "kopf": "Mo 05.10.26 · 13:00-19:00 · 🛠 VT2609-B01 Frankfurt",
+                "chip": "○ NOCH NICHT BESTÄTIGT",
+                "stand": "offen",
+                "zusatz": []
+              },
+              "wieder": {
+                "ok": true,
+                "geschrieben": true,
+                "wie": "direkt",
+                "klick": {
+                  "ok": true,
+                  "text": "✓ Durchgeführt",
+                  "schloss": false,
+                  "rect": {
+                    "x": 362,
+                    "y": 450,
+                    "fenster": "1280×900"
+                  }
+                },
+                "speichern": null,
+                "etikett": null,
+                "stand": "durchgefuehrt",
+                "zusatz": [
+                  "Erfasst von Einsatzleitung · 07.10.26"
+                ],
+                "pastille_s": 0,
+                "toast": "✓ Durchgeführt",
+                "toast_s": 5.1,
+                "gewartet_s": 5.1,
+                "toasts": [
+                  "✓ Durchgeführt"
+                ],
+                "grund": ""
+              },
+              "getan": "remise-durchgefuehrt",
+              "neu": {
+                "eintrag": "l entree `schichten[schichtKey]` est NEUVE : le retrait du 17.09 avait supprime l originale (`delete schichten[schichtKey]`)",
+                "ts": "l instant de la reparation, tel que `new Date()` le rend DANS LA PAGE : l horloge de test (07.10.2026 vers 10 h, `setzen` vit hors du morceau d entree), pas l instant du constat de la campagne ; l ecran n en montre que la date",
+                "zugeordnetAm": "le meme instant (`herkunftFelder(akteur, ts)`)",
+                "akteur": "« Einsatzleitung » (`DROLE_LABEL` du compte qui joue) : le meme libelle que l original (« Erfasst von Einsatzleitung · 07.10.26 », lu le 17.09 sur M03), mais c est la recette qui le pose, pas l Einsatzleitung de la campagne",
+                "zugeordnetVon": "le meme libelle (`herkunftFelder`)",
+                "notiz": "vide (mois ouvert : aucun motif demande)",
+                "grundId": "vide, comme tout constat « durchgefuehrt »",
+                "maId": "`maIdVon(name)` du Board (l entree d avant n existe plus pour le transmettre)",
+                "conteneur": "le `ts` du conteneur `dwKey(tag, name)` avance lui aussi",
+                "verlauf": "une ligne `durchfuehrung_durchgefuehrt` (offen → durchgefuehrt) S AJOUTE a celles du 17.09, qui restent",
+                "cloche": "une cloche `schicht_erfasst` (info, id `durchfuehrung-ok:<semaine>:<schichtKey>`) repart au Mitarbeiter, NON LUE ; celle de la campagne avait ete retiree le 17.09 par `ziehOkGlockeZurueck`",
+                "note": "rien : `nimmNoteZurueck` ne trouve plus de penalite (celle de M03 est partie avec le retrait du 17.09)"
+              }
+            },
+            {
+              "soll": "M05 Lukas Brandt · 05.10.2026 · 08:00-10:40 · 🛠 VT2609-B07 Kaiserslautern",
+              "degat": "einsatzleiter-durch-zuruecknehmen, 17.09 : « ↩ » atterri apres le verdict, sans relecture ni retour",
+              "gefunden": 1,
+              "vorher": {
+                "kopf": "Mo 05.10.26 · 08:00-10:40 · 🛠 VT2609-B07 Kaiserslautern",
+                "chip": "○ NOCH NICHT BESTÄTIGT",
+                "stand": "offen",
+                "zusatz": []
+              },
+              "wieder": {
+                "ok": true,
+                "geschrieben": true,
+                "wie": "direkt",
+                "klick": {
+                  "ok": true,
+                  "text": "✓ Durchgeführt",
+                  "schloss": false,
+                  "rect": {
+                    "x": 362,
+                    "y": 450,
+                    "fenster": "1280×900"
+                  }
+                },
+                "speichern": null,
+                "etikett": null,
+                "stand": "durchgefuehrt",
+                "zusatz": [
+                  "Erfasst von Einsatzleitung · 07.10.26"
+                ],
+                "pastille_s": 0,
+                "toast": "✓ Durchgeführt",
+                "toast_s": 5.3,
+                "gewartet_s": 5.3,
+                "toasts": [
+                  "✓ Durchgeführt"
+                ],
+                "grund": ""
+              },
+              "getan": "remise-durchgefuehrt",
+              "neu": {
+                "eintrag": "l entree `schichten[schichtKey]` est NEUVE : le retrait du 17.09 avait supprime l originale (`delete schichten[schichtKey]`)",
+                "ts": "l instant de la reparation, tel que `new Date()` le rend DANS LA PAGE : l horloge de test (07.10.2026 vers 10 h, `setzen` vit hors du morceau d entree), pas l instant du constat de la campagne ; l ecran n en montre que la date",
+                "zugeordnetAm": "le meme instant (`herkunftFelder(akteur, ts)`)",
+                "akteur": "« Einsatzleitung » (`DROLE_LABEL` du compte qui joue) : le meme libelle que l original (« Erfasst von Einsatzleitung · 07.10.26 », lu le 17.09 sur M03), mais c est la recette qui le pose, pas l Einsatzleitung de la campagne",
+                "zugeordnetVon": "le meme libelle (`herkunftFelder`)",
+                "notiz": "vide (mois ouvert : aucun motif demande)",
+                "grundId": "vide, comme tout constat « durchgefuehrt »",
+                "maId": "`maIdVon(name)` du Board (l entree d avant n existe plus pour le transmettre)",
+                "conteneur": "le `ts` du conteneur `dwKey(tag, name)` avance lui aussi",
+                "verlauf": "une ligne `durchfuehrung_durchgefuehrt` (offen → durchgefuehrt) S AJOUTE a celles du 17.09, qui restent",
+                "cloche": "une cloche `schicht_erfasst` (info, id `durchfuehrung-ok:<semaine>:<schichtKey>`) repart au Mitarbeiter, NON LUE ; celle de la campagne avait ete retiree le 17.09 par `ziehOkGlockeZurueck`",
+                "note": "rien : `nimmNoteZurueck` ne trouve plus de penalite (celle de M03 est partie avec le retrait du 17.09)"
+              }
+            }
+          ],
+          "geschrieben": 2,
+          "ok": true,
+          "relu_ohne_neuladen": [
+            {
+              "name": "M03 Camille Perrin",
+              "kopf": "Mo 05.10.26 · 13:00-19:00 · 🛠 VT2609-B01 Frankfurt",
+              "chip": "✓ DURCHGEFÜHRT",
+              "stand": "durchgefuehrt",
+              "zusatz": [
+                "Erfasst von Einsatzleitung · 07.10.26"
+              ]
+            },
+            {
+              "name": "M05 Lukas Brandt",
+              "kopf": "Mo 05.10.26 · 08:00-10:40 · 🛠 VT2609-B07 Kaiserslautern",
+              "chip": "✓ DURCHGEFÜHRT",
+              "stand": "durchgefuehrt",
+              "zusatz": [
+                "Erfasst von Einsatzleitung · 07.10.26"
+              ]
+            }
+          ],
+          "schreibungen": {
+            "ok": true,
+            "sekunden": 0,
+            "inFlight": 0
+          },
+          "nach_neuladen": [
+            {
+              "name": "M03 Camille Perrin",
+              "kopf": "Mo 05.10.26 · 13:00-19:00 · 🛠 VT2609-B01 Frankfurt",
+              "chip": "✓ DURCHGEFÜHRT",
+              "stand": "durchgefuehrt",
+              "zusatz": [
+                "Erfasst von Einsatzleitung · 07.10.26"
+              ]
+            },
+            {
+              "name": "M05 Lukas Brandt",
+              "kopf": "Mo 05.10.26 · 08:00-10:40 · 🛠 VT2609-B07 Kaiserslautern",
+              "chip": "✓ DURCHGEFÜHRT",
+              "stand": "durchgefuehrt",
+              "zusatz": [
+                "Erfasst von Einsatzleitung · 07.10.26"
+              ]
+            }
+          ],
+          "unlesbar": [],
+          "verloren": []
+        },
+        "be_el3_reparatur_1709_neu_geladen": {
+          "nach_neuladen": [
+            {
+              "name": "M03 Camille Perrin",
+              "kopf": "Mo 05.10.26 · 13:00-19:00 · 🛠 VT2609-B01 Frankfurt",
+              "chip": "✓ DURCHGEFÜHRT",
+              "stand": "durchgefuehrt",
+              "zusatz": [
+                "Erfasst von Einsatzleitung · 07.10.26"
+              ]
+            },
+            {
+              "name": "M05 Lukas Brandt",
+              "kopf": "Mo 05.10.26 · 08:00-10:40 · 🛠 VT2609-B07 Kaiserslautern",
+              "chip": "✓ DURCHGEFÜHRT",
+              "stand": "durchgefuehrt",
+              "zusatz": [
+                "Erfasst von Einsatzleitung · 07.10.26"
+              ]
+            }
+          ],
+          "verloren": [],
+          "unlesbar": []
+        },
+        "be_el3_masse_idempotent": {
+          "woche": "Montag 05.10 – Sonntag 11.10.2026",
+          "idempotent": true,
+          "zeilen": 13,
+          "durchgefuehrt": 13,
+          "nicht_durchgefuehrt": 0,
+          "unbekannt": [],
+          "kpi": [
+            {
+              "l": "BEENDET",
+              "v": "13"
+            },
+            {
+              "l": "NOCH OFFEN",
+              "v": "0"
+            },
+            {
+              "l": "DURCHGEFÜHRT",
+              "v": "13"
+            },
+            {
+              "l": "NICHT DURCHGEFÜHRT",
+              "v": "0"
+            }
+          ],
+          "kpi_noch_offen": "0",
+          "massenknopf": {
+            "da": false
+          },
+          "abgeschlossener_monat": null,
+          "reparatur": {
+            "motif": "BE-EL3 Reparatur 23.09 — Feststellung vom Lauf 17.09 zurueckgestellt",
+            "zeilen": [
+              {
+                "soll": "M03 Camille Perrin · 05.10.2026 · 13:00-19:00 · 🛠 VT2609-B01 Frankfurt",
+                "degat": "einsatzleiter-durch-nicht-durchgefuehrt, 17.09 : « ✗ Nicht durchgeführt » pose puis retire, sans le « ✓ » de retour",
+                "gefunden": 1,
+                "vorher": {
+                  "kopf": "Mo 05.10.26 · 13:00-19:00 · 🛠 VT2609-B01 Frankfurt",
+                  "chip": "○ NOCH NICHT BESTÄTIGT",
+                  "stand": "offen",
+                  "zusatz": []
+                },
+                "wieder": {
+                  "ok": true,
+                  "geschrieben": true,
+                  "wie": "direkt",
+                  "klick": {
+                    "ok": true,
+                    "text": "✓ Durchgeführt",
+                    "schloss": false,
+                    "rect": {
+                      "x": 362,
+                      "y": 450,
+                      "fenster": "1280×900"
+                    }
+                  },
+                  "speichern": null,
+                  "etikett": null,
+                  "stand": "durchgefuehrt",
+                  "zusatz": [
+                    "Erfasst von Einsatzleitung · 07.10.26"
+                  ],
+                  "pastille_s": 0,
+                  "toast": "✓ Durchgeführt",
+                  "toast_s": 5.1,
+                  "gewartet_s": 5.1,
+                  "toasts": [
+                    "✓ Durchgeführt"
+                  ],
+                  "grund": ""
+                },
+                "getan": "remise-durchgefuehrt",
+                "neu": {
+                  "eintrag": "l entree `schichten[schichtKey]` est NEUVE : le retrait du 17.09 avait supprime l originale (`delete schichten[schichtKey]`)",
+                  "ts": "l instant de la reparation, tel que `new Date()` le rend DANS LA PAGE : l horloge de test (07.10.2026 vers 10 h, `setzen` vit hors du morceau d entree), pas l instant du constat de la campagne ; l ecran n en montre que la date",
+                  "zugeordnetAm": "le meme instant (`herkunftFelder(akteur, ts)`)",
+                  "akteur": "« Einsatzleitung » (`DROLE_LABEL` du compte qui joue) : le meme libelle que l original (« Erfasst von Einsatzleitung · 07.10.26 », lu le 17.09 sur M03), mais c est la recette qui le pose, pas l Einsatzleitung de la campagne",
+                  "zugeordnetVon": "le meme libelle (`herkunftFelder`)",
+                  "notiz": "vide (mois ouvert : aucun motif demande)",
+                  "grundId": "vide, comme tout constat « durchgefuehrt »",
+                  "maId": "`maIdVon(name)` du Board (l entree d avant n existe plus pour le transmettre)",
+                  "conteneur": "le `ts` du conteneur `dwKey(tag, name)` avance lui aussi",
+                  "verlauf": "une ligne `durchfuehrung_durchgefuehrt` (offen → durchgefuehrt) S AJOUTE a celles du 17.09, qui restent",
+                  "cloche": "une cloche `schicht_erfasst` (info, id `durchfuehrung-ok:<semaine>:<schichtKey>`) repart au Mitarbeiter, NON LUE ; celle de la campagne avait ete retiree le 17.09 par `ziehOkGlockeZurueck`",
+                  "note": "rien : `nimmNoteZurueck` ne trouve plus de penalite (celle de M03 est partie avec le retrait du 17.09)"
+                }
+              },
+              {
+                "soll": "M05 Lukas Brandt · 05.10.2026 · 08:00-10:40 · 🛠 VT2609-B07 Kaiserslautern",
+                "degat": "einsatzleiter-durch-zuruecknehmen, 17.09 : « ↩ » atterri apres le verdict, sans relecture ni retour",
+                "gefunden": 1,
+                "vorher": {
+                  "kopf": "Mo 05.10.26 · 08:00-10:40 · 🛠 VT2609-B07 Kaiserslautern",
+                  "chip": "○ NOCH NICHT BESTÄTIGT",
+                  "stand": "offen",
+                  "zusatz": []
+                },
+                "wieder": {
+                  "ok": true,
+                  "geschrieben": true,
+                  "wie": "direkt",
+                  "klick": {
+                    "ok": true,
+                    "text": "✓ Durchgeführt",
+                    "schloss": false,
+                    "rect": {
+                      "x": 362,
+                      "y": 450,
+                      "fenster": "1280×900"
+                    }
+                  },
+                  "speichern": null,
+                  "etikett": null,
+                  "stand": "durchgefuehrt",
+                  "zusatz": [
+                    "Erfasst von Einsatzleitung · 07.10.26"
+                  ],
+                  "pastille_s": 0,
+                  "toast": "✓ Durchgeführt",
+                  "toast_s": 5.3,
+                  "gewartet_s": 5.3,
+                  "toasts": [
+                    "✓ Durchgeführt"
+                  ],
+                  "grund": ""
+                },
+                "getan": "remise-durchgefuehrt",
+                "neu": {
+                  "eintrag": "l entree `schichten[schichtKey]` est NEUVE : le retrait du 17.09 avait supprime l originale (`delete schichten[schichtKey]`)",
+                  "ts": "l instant de la reparation, tel que `new Date()` le rend DANS LA PAGE : l horloge de test (07.10.2026 vers 10 h, `setzen` vit hors du morceau d entree), pas l instant du constat de la campagne ; l ecran n en montre que la date",
+                  "zugeordnetAm": "le meme instant (`herkunftFelder(akteur, ts)`)",
+                  "akteur": "« Einsatzleitung » (`DROLE_LABEL` du compte qui joue) : le meme libelle que l original (« Erfasst von Einsatzleitung · 07.10.26 », lu le 17.09 sur M03), mais c est la recette qui le pose, pas l Einsatzleitung de la campagne",
+                  "zugeordnetVon": "le meme libelle (`herkunftFelder`)",
+                  "notiz": "vide (mois ouvert : aucun motif demande)",
+                  "grundId": "vide, comme tout constat « durchgefuehrt »",
+                  "maId": "`maIdVon(name)` du Board (l entree d avant n existe plus pour le transmettre)",
+                  "conteneur": "le `ts` du conteneur `dwKey(tag, name)` avance lui aussi",
+                  "verlauf": "une ligne `durchfuehrung_durchgefuehrt` (offen → durchgefuehrt) S AJOUTE a celles du 17.09, qui restent",
+                  "cloche": "une cloche `schicht_erfasst` (info, id `durchfuehrung-ok:<semaine>:<schichtKey>`) repart au Mitarbeiter, NON LUE ; celle de la campagne avait ete retiree le 17.09 par `ziehOkGlockeZurueck`",
+                  "note": "rien : `nimmNoteZurueck` ne trouve plus de penalite (celle de M03 est partie avec le retrait du 17.09)"
+                }
+              }
+            ],
+            "geschrieben": 2,
+            "ok": true,
+            "relu_ohne_neuladen": [
+              {
+                "name": "M03 Camille Perrin",
+                "kopf": "Mo 05.10.26 · 13:00-19:00 · 🛠 VT2609-B01 Frankfurt",
+                "chip": "✓ DURCHGEFÜHRT",
+                "stand": "durchgefuehrt",
+                "zusatz": [
+                  "Erfasst von Einsatzleitung · 07.10.26"
+                ]
+              },
+              {
+                "name": "M05 Lukas Brandt",
+                "kopf": "Mo 05.10.26 · 08:00-10:40 · 🛠 VT2609-B07 Kaiserslautern",
+                "chip": "✓ DURCHGEFÜHRT",
+                "stand": "durchgefuehrt",
+                "zusatz": [
+                  "Erfasst von Einsatzleitung · 07.10.26"
+                ]
+              }
+            ],
+            "schreibungen": {
+              "ok": true,
+              "sekunden": 0,
+              "inFlight": 0
+            },
+            "nach_neuladen": [
+              {
+                "name": "M03 Camille Perrin",
+                "kopf": "Mo 05.10.26 · 13:00-19:00 · 🛠 VT2609-B01 Frankfurt",
+                "chip": "✓ DURCHGEFÜHRT",
+                "stand": "durchgefuehrt",
+                "zusatz": [
+                  "Erfasst von Einsatzleitung · 07.10.26"
+                ]
+              },
+              {
+                "name": "M05 Lukas Brandt",
+                "kopf": "Mo 05.10.26 · 08:00-10:40 · 🛠 VT2609-B07 Kaiserslautern",
+                "chip": "✓ DURCHGEFÜHRT",
+                "stand": "durchgefuehrt",
+                "zusatz": [
+                  "Erfasst von Einsatzleitung · 07.10.26"
+                ]
+              }
+            ],
+            "unlesbar": [],
+            "verloren": []
+          },
+          "hinweis": "le geste de masse n'a rien écrit ; la recette a d'abord remis « Durchgeführt » 2 des ligne(s) qu'elle avait laissées ouvertes le 17.09 (lu.reparatur), la semaine est entièrement constatée, la recette relit l'état que le geste de masse laisse (0 ouverte, bouton absent — bord de la fiche) au lieu de rouvrir une Feststellung de la campagne."
+        },
         "geste:BE|einsatzleiter|einsatzleiter-durch-alle-bestaetigen": {
-          "statut": "BLOCKED",
+          "statut": "PASS",
           "lu": {
+            "woche": "Montag 05.10 – Sonntag 11.10.2026",
+            "idempotent": true,
+            "zeilen": 13,
+            "durchgefuehrt": 13,
+            "nicht_durchgefuehrt": 0,
+            "unbekannt": [],
             "kpi": [
               {
                 "l": "BEENDET",
@@ -495,240 +1313,191 @@
               },
               {
                 "l": "NOCH OFFEN",
-                "v": "2"
+                "v": "0"
               },
               {
                 "l": "DURCHGEFÜHRT",
-                "v": "11"
+                "v": "13"
               },
               {
                 "l": "NICHT DURCHGEFÜHRT",
                 "v": "0"
               }
             ],
-            "abgeschlossener_monat": "🔒 Abgeschlossener Monat: Oktober 2026. Eine Änderung daran ist eine Korrektur: Grund ist Pflicht, sie wird im Verlauf als späte Korrektur bzw. Nachtrag geführt — und „Alle als durchgeführt“ lässt diese Schichten aus.",
-            "offene": [
-              "M03 Camille Perrin · Mo 05.10.26 · 13:00-19:00 · 🛠 VT2609-B01 Frankfurt",
-              "M05 Lukas Brandt · Mo 05.10.26 · 08:00-10:40 · 🛠 VT2609-B07 Kaiserslautern"
-            ],
-            "knopf": {
-              "da": true,
-              "text": "✓ Alle offenen als durchgeführt bestätigen (0)",
-              "zahl": 0,
-              "aus": false,
-              "hinweis": "Nur die Ausnahmen danach einzeln erfassen."
-            }
-          },
-          "grund": "2 Schicht(en) de la semaine du 2026-10-07 attendent encore une décision du pupitre (M03 Camille Perrin · Mo 05.10.26 · 13:00-19:00 · 🛠 VT2609-B01 Frankfurt · M05 Lukas Brandt · Mo 05.10.26 · 08:00-10:40 · 🛠 VT2609-B07 Kaiserslautern). « Alle offenen als durchgeführt bestätigen » écrit sur `machbareOffene`, c'est-à-dire sur TOUTES les lignes encore ouvertes (DurchfuehrungBoard.jsx:196,262). Chacune compterait pour le Lohn du mois sous le nom de l'Einsatzleitung, et la recette n'a aucun moyen de les remettre où elles étaient. La recette ne fabrique pas non plus son propre lot : rouvrir une Feststellung trouvée dans le monde est interdit à ce lot, et la fiche ne le demande pas. Précondition : que ces Schichten soient tranchées par le pupitre. Le bouton est bien là (« ✓ Alle offenen als durchgeführt bestätigen (0) »), il n'a pas été cliqué.",
-          "be": [
-            "einsatzleiter-durch-alle-bestaetigen"
-          ]
-        },
-        "be_el3_zuruecknehmen": {
-          "woche": "Montag 05.10 – Sonntag 11.10.2026",
-          "zeile": {
-            "name": "M01 Jonas Weber",
-            "kopf": "Di 06.10.26 · 08:00-19:46 · 🛠 VT2609-B01 Frankfurt",
-            "chip_vorher": "✓ DURCHGEFÜHRT",
-            "stand_vorher": "durchgefuehrt"
-          },
-          "klick": {
-            "ok": true,
-            "text": "↩ Feststellung zurücknehmen",
-            "rect": {
-              "x": 552,
-              "y": 450,
-              "fenster": "1280×900"
-            }
-          },
-          "frage": {
-            "titel": "Feststellung zurücknehmen?",
-            "text": "M01 Jonas Weber · Di 06.10.26 · 🛠 VT2609-B01 Frankfurt",
-            "details": "Die Schicht wird wieder offen. Die bereits getroffene Entscheidung über den Lohn dieser Schicht fällt damit weg und muss neu getroffen werden.",
-            "feld": true,
-            "felder": 1,
-            "grundFeld": {
-              "art": "textarea",
-              "label": "Grund (Pflicht)",
-              "wert": "",
-              "leer": true
+            "kpi_noch_offen": "0",
+            "massenknopf": {
+              "da": false
             },
-            "wortFeld": null,
-            "okText": "Feststellung zurücknehmen",
-            "okAus": true,
-            "okTitel": "Bitte das Pflichtfeld ausfüllen"
-          },
-          "nachher": {
-            "chip": "○ NOCH NICHT BESTÄTIGT",
-            "klasse": "kf-chip slate",
-            "stand": "offen",
-            "knoepfe": [
-              "bst-ok",
-              "btn-ghost sm"
-            ]
-          },
-          "zurueck_knopf_weg": true,
-          "pastille_s": 2,
-          "toast": "✓ Noch nicht bestätigt",
-          "toast_s": 6.1,
-          "gewartet_s": 6.1,
-          "toasts": [
-            "✓ Noch nicht bestätigt"
-          ],
-          "wiederhergestellt": {
-            "gewollt": "durchgefuehrt",
-            "ok": true,
-            "wie": "korrektur-im-abgeschlossenen-monat",
-            "stand": "durchgefuehrt",
-            "pastille_s": 2.2,
-            "toast": "✓ Durchgeführt",
-            "toast_s": 11.3,
-            "gewartet_s": 11.3,
-            "toasts": [
-              "✓ Durchgeführt"
-            ],
-            "grund": ""
-          },
-          "verlauf": null
-        },
-        "geste:BE|einsatzleiter|einsatzleiter-durch-zuruecknehmen": {
-          "statut": "PASS",
-          "lu": {
-            "woche": "Montag 05.10 – Sonntag 11.10.2026",
-            "zeile": {
-              "name": "M01 Jonas Weber",
-              "kopf": "Di 06.10.26 · 08:00-19:46 · 🛠 VT2609-B01 Frankfurt",
-              "chip_vorher": "✓ DURCHGEFÜHRT",
-              "stand_vorher": "durchgefuehrt"
-            },
-            "klick": {
-              "ok": true,
-              "text": "↩ Feststellung zurücknehmen",
-              "rect": {
-                "x": 552,
-                "y": 450,
-                "fenster": "1280×900"
-              }
-            },
-            "frage": {
-              "titel": "Feststellung zurücknehmen?",
-              "text": "M01 Jonas Weber · Di 06.10.26 · 🛠 VT2609-B01 Frankfurt",
-              "details": "Die Schicht wird wieder offen. Die bereits getroffene Entscheidung über den Lohn dieser Schicht fällt damit weg und muss neu getroffen werden.",
-              "feld": true,
-              "felder": 1,
-              "grundFeld": {
-                "art": "textarea",
-                "label": "Grund (Pflicht)",
-                "wert": "",
-                "leer": true
-              },
-              "wortFeld": null,
-              "okText": "Feststellung zurücknehmen",
-              "okAus": true,
-              "okTitel": "Bitte das Pflichtfeld ausfüllen"
-            },
-            "nachher": {
-              "chip": "○ NOCH NICHT BESTÄTIGT",
-              "klasse": "kf-chip slate",
-              "stand": "offen",
-              "knoepfe": [
-                "bst-ok",
-                "btn-ghost sm"
-              ]
-            },
-            "zurueck_knopf_weg": true,
-            "pastille_s": 2,
-            "toast": "✓ Noch nicht bestätigt",
-            "toast_s": 6.1,
-            "gewartet_s": 6.1,
-            "toasts": [
-              "✓ Noch nicht bestätigt"
-            ],
-            "wiederhergestellt": {
-              "gewollt": "durchgefuehrt",
-              "ok": true,
-              "wie": "korrektur-im-abgeschlossenen-monat",
-              "stand": "durchgefuehrt",
-              "pastille_s": 2.2,
-              "toast": "✓ Durchgeführt",
-              "toast_s": 11.3,
-              "gewartet_s": 11.3,
-              "toasts": [
-                "✓ Durchgeführt"
-              ],
-              "grund": ""
-            },
-            "verlauf": null
-          },
-          "grund": "",
-          "be": [
-            "einsatzleiter-durch-zuruecknehmen"
-          ]
-        },
-        "be_el3_klaerung_ln_vorher": {
-          "da": true,
-          "titel": "KLÄRUNGEN DES LN-MANAGEMENTS (1)",
-          "panels": [
-            {
-              "i": 0,
-              "kopf": "🚧 VT2609-B01 Frankfurt · LN-Management · 07.10., 08:00",
-              "frage": "❓ Sonde VT2609 (mise au point) — VT2609-B01 Frankfurt 07.10.26 : présence de M01 Jonas Weber confirmée ?",
-              "text": "🚧 VT2609-B01 Frankfurt · LN-Management · 07.10., 08:00 ❓ Sonde VT2609 (mise au point) — VT2609-B01 Frankfurt 07.10.26 : présence de M01 Jonas Weber confirmée ? 💬 Antworten",
-              "knoepfe": [
+            "abgeschlossener_monat": null,
+            "reparatur": {
+              "motif": "BE-EL3 Reparatur 23.09 — Feststellung vom Lauf 17.09 zurueckgestellt",
+              "zeilen": [
                 {
-                  "txt": "💬 Antworten",
-                  "kl": "btn-mini no-print"
+                  "soll": "M03 Camille Perrin · 05.10.2026 · 13:00-19:00 · 🛠 VT2609-B01 Frankfurt",
+                  "degat": "einsatzleiter-durch-nicht-durchgefuehrt, 17.09 : « ✗ Nicht durchgeführt » pose puis retire, sans le « ✓ » de retour",
+                  "gefunden": 1,
+                  "vorher": {
+                    "kopf": "Mo 05.10.26 · 13:00-19:00 · 🛠 VT2609-B01 Frankfurt",
+                    "chip": "○ NOCH NICHT BESTÄTIGT",
+                    "stand": "offen",
+                    "zusatz": []
+                  },
+                  "wieder": {
+                    "ok": true,
+                    "geschrieben": true,
+                    "wie": "direkt",
+                    "klick": {
+                      "ok": true,
+                      "text": "✓ Durchgeführt",
+                      "schloss": false,
+                      "rect": {
+                        "x": 362,
+                        "y": 450,
+                        "fenster": "1280×900"
+                      }
+                    },
+                    "speichern": null,
+                    "etikett": null,
+                    "stand": "durchgefuehrt",
+                    "zusatz": [
+                      "Erfasst von Einsatzleitung · 07.10.26"
+                    ],
+                    "pastille_s": 0,
+                    "toast": "✓ Durchgeführt",
+                    "toast_s": 5.1,
+                    "gewartet_s": 5.1,
+                    "toasts": [
+                      "✓ Durchgeführt"
+                    ],
+                    "grund": ""
+                  },
+                  "getan": "remise-durchgefuehrt",
+                  "neu": {
+                    "eintrag": "l entree `schichten[schichtKey]` est NEUVE : le retrait du 17.09 avait supprime l originale (`delete schichten[schichtKey]`)",
+                    "ts": "l instant de la reparation, tel que `new Date()` le rend DANS LA PAGE : l horloge de test (07.10.2026 vers 10 h, `setzen` vit hors du morceau d entree), pas l instant du constat de la campagne ; l ecran n en montre que la date",
+                    "zugeordnetAm": "le meme instant (`herkunftFelder(akteur, ts)`)",
+                    "akteur": "« Einsatzleitung » (`DROLE_LABEL` du compte qui joue) : le meme libelle que l original (« Erfasst von Einsatzleitung · 07.10.26 », lu le 17.09 sur M03), mais c est la recette qui le pose, pas l Einsatzleitung de la campagne",
+                    "zugeordnetVon": "le meme libelle (`herkunftFelder`)",
+                    "notiz": "vide (mois ouvert : aucun motif demande)",
+                    "grundId": "vide, comme tout constat « durchgefuehrt »",
+                    "maId": "`maIdVon(name)` du Board (l entree d avant n existe plus pour le transmettre)",
+                    "conteneur": "le `ts` du conteneur `dwKey(tag, name)` avance lui aussi",
+                    "verlauf": "une ligne `durchfuehrung_durchgefuehrt` (offen → durchgefuehrt) S AJOUTE a celles du 17.09, qui restent",
+                    "cloche": "une cloche `schicht_erfasst` (info, id `durchfuehrung-ok:<semaine>:<schichtKey>`) repart au Mitarbeiter, NON LUE ; celle de la campagne avait ete retiree le 17.09 par `ziehOkGlockeZurueck`",
+                    "note": "rien : `nimmNoteZurueck` ne trouve plus de penalite (celle de M03 est partie avec le retrait du 17.09)"
+                  }
+                },
+                {
+                  "soll": "M05 Lukas Brandt · 05.10.2026 · 08:00-10:40 · 🛠 VT2609-B07 Kaiserslautern",
+                  "degat": "einsatzleiter-durch-zuruecknehmen, 17.09 : « ↩ » atterri apres le verdict, sans relecture ni retour",
+                  "gefunden": 1,
+                  "vorher": {
+                    "kopf": "Mo 05.10.26 · 08:00-10:40 · 🛠 VT2609-B07 Kaiserslautern",
+                    "chip": "○ NOCH NICHT BESTÄTIGT",
+                    "stand": "offen",
+                    "zusatz": []
+                  },
+                  "wieder": {
+                    "ok": true,
+                    "geschrieben": true,
+                    "wie": "direkt",
+                    "klick": {
+                      "ok": true,
+                      "text": "✓ Durchgeführt",
+                      "schloss": false,
+                      "rect": {
+                        "x": 362,
+                        "y": 450,
+                        "fenster": "1280×900"
+                      }
+                    },
+                    "speichern": null,
+                    "etikett": null,
+                    "stand": "durchgefuehrt",
+                    "zusatz": [
+                      "Erfasst von Einsatzleitung · 07.10.26"
+                    ],
+                    "pastille_s": 0,
+                    "toast": "✓ Durchgeführt",
+                    "toast_s": 5.3,
+                    "gewartet_s": 5.3,
+                    "toasts": [
+                      "✓ Durchgeführt"
+                    ],
+                    "grund": ""
+                  },
+                  "getan": "remise-durchgefuehrt",
+                  "neu": {
+                    "eintrag": "l entree `schichten[schichtKey]` est NEUVE : le retrait du 17.09 avait supprime l originale (`delete schichten[schichtKey]`)",
+                    "ts": "l instant de la reparation, tel que `new Date()` le rend DANS LA PAGE : l horloge de test (07.10.2026 vers 10 h, `setzen` vit hors du morceau d entree), pas l instant du constat de la campagne ; l ecran n en montre que la date",
+                    "zugeordnetAm": "le meme instant (`herkunftFelder(akteur, ts)`)",
+                    "akteur": "« Einsatzleitung » (`DROLE_LABEL` du compte qui joue) : le meme libelle que l original (« Erfasst von Einsatzleitung · 07.10.26 », lu le 17.09 sur M03), mais c est la recette qui le pose, pas l Einsatzleitung de la campagne",
+                    "zugeordnetVon": "le meme libelle (`herkunftFelder`)",
+                    "notiz": "vide (mois ouvert : aucun motif demande)",
+                    "grundId": "vide, comme tout constat « durchgefuehrt »",
+                    "maId": "`maIdVon(name)` du Board (l entree d avant n existe plus pour le transmettre)",
+                    "conteneur": "le `ts` du conteneur `dwKey(tag, name)` avance lui aussi",
+                    "verlauf": "une ligne `durchfuehrung_durchgefuehrt` (offen → durchgefuehrt) S AJOUTE a celles du 17.09, qui restent",
+                    "cloche": "une cloche `schicht_erfasst` (info, id `durchfuehrung-ok:<semaine>:<schichtKey>`) repart au Mitarbeiter, NON LUE ; celle de la campagne avait ete retiree le 17.09 par `ziehOkGlockeZurueck`",
+                    "note": "rien : `nimmNoteZurueck` ne trouve plus de penalite (celle de M03 est partie avec le retrait du 17.09)"
+                  }
                 }
               ],
-              "editor": false
-            }
-          ]
-        },
-        "be_el3_klaerung_ln_nachher": {
-          "woche": "Montag 05.10 – Sonntag 11.10.2026",
-          "abschnitt_vorher": "KLÄRUNGEN DES LN-MANAGEMENTS (1)",
-          "panel": {
-            "kopf": "🚧 VT2609-B01 Frankfurt · LN-Management · 07.10., 08:00",
-            "frage": "❓ Sonde VT2609 (mise au point) — VT2609-B01 Frankfurt 07.10.26 : présence de M01 Jonas Weber confirmée ?",
-            "text": "🚧 VT2609-B01 Frankfurt · LN-Management · 07.10., 08:00 ❓ Sonde VT2609 (mise au point) — VT2609-B01 Frankfurt 07.10.26 : présence de M01 Jonas Weber confirmée ? 💬 Antworten"
-          },
-          "gleiche_vorher": 1,
-          "gleiche_nachher": 0,
-          "antwort": "VT2609 · Bloc BE · einsatzleiter-3 · 2026-10-07 — Funktionsprüfung am Bildschirm — die Nacht war durchgehend besetzt; die Ist-Zeiten stehen in der Präsenz-Kontrolle.",
-          "abschnitt_nachher": null,
-          "offen_vorher": 1,
-          "offen_nachher": 0,
-          "toast_beantwortet": null,
-          "toasts": [],
-          "dauer_s": 0.9,
-          "hinweis": "la Klärung passe « beantwortet » (ln/klaerung.js:99-100), pas « abgeschlossen » ; son statut et la réponse se relisent chez le LN-Management, cet écran ne rend que les « offen » (DurchfuehrungBoard.jsx:73).",
-          "verlauf": null
-        },
-        "geste:BE|einsatzleiter|einsatzleiter-durch-klaerung-ln": {
-          "statut": "PASS",
-          "lu": {
-            "woche": "Montag 05.10 – Sonntag 11.10.2026",
-            "abschnitt_vorher": "KLÄRUNGEN DES LN-MANAGEMENTS (1)",
-            "panel": {
-              "kopf": "🚧 VT2609-B01 Frankfurt · LN-Management · 07.10., 08:00",
-              "frage": "❓ Sonde VT2609 (mise au point) — VT2609-B01 Frankfurt 07.10.26 : présence de M01 Jonas Weber confirmée ?",
-              "text": "🚧 VT2609-B01 Frankfurt · LN-Management · 07.10., 08:00 ❓ Sonde VT2609 (mise au point) — VT2609-B01 Frankfurt 07.10.26 : présence de M01 Jonas Weber confirmée ? 💬 Antworten"
+              "geschrieben": 2,
+              "ok": true,
+              "relu_ohne_neuladen": [
+                {
+                  "name": "M03 Camille Perrin",
+                  "kopf": "Mo 05.10.26 · 13:00-19:00 · 🛠 VT2609-B01 Frankfurt",
+                  "chip": "✓ DURCHGEFÜHRT",
+                  "stand": "durchgefuehrt",
+                  "zusatz": [
+                    "Erfasst von Einsatzleitung · 07.10.26"
+                  ]
+                },
+                {
+                  "name": "M05 Lukas Brandt",
+                  "kopf": "Mo 05.10.26 · 08:00-10:40 · 🛠 VT2609-B07 Kaiserslautern",
+                  "chip": "✓ DURCHGEFÜHRT",
+                  "stand": "durchgefuehrt",
+                  "zusatz": [
+                    "Erfasst von Einsatzleitung · 07.10.26"
+                  ]
+                }
+              ],
+              "schreibungen": {
+                "ok": true,
+                "sekunden": 0,
+                "inFlight": 0
+              },
+              "nach_neuladen": [
+                {
+                  "name": "M03 Camille Perrin",
+                  "kopf": "Mo 05.10.26 · 13:00-19:00 · 🛠 VT2609-B01 Frankfurt",
+                  "chip": "✓ DURCHGEFÜHRT",
+                  "stand": "durchgefuehrt",
+                  "zusatz": [
+                    "Erfasst von Einsatzleitung · 07.10.26"
+                  ]
+                },
+                {
+                  "name": "M05 Lukas Brandt",
+                  "kopf": "Mo 05.10.26 · 08:00-10:40 · 🛠 VT2609-B07 Kaiserslautern",
+                  "chip": "✓ DURCHGEFÜHRT",
+                  "stand": "durchgefuehrt",
+                  "zusatz": [
+                    "Erfasst von Einsatzleitung · 07.10.26"
+                  ]
+                }
+              ],
+              "unlesbar": [],
+              "verloren": []
             },
-            "gleiche_vorher": 1,
-            "gleiche_nachher": 0,
-            "antwort": "VT2609 · Bloc BE · einsatzleiter-3 · 2026-10-07 — Funktionsprüfung am Bildschirm — die Nacht war durchgehend besetzt; die Ist-Zeiten stehen in der Präsenz-Kontrolle.",
-            "abschnitt_nachher": null,
-            "offen_vorher": 1,
-            "offen_nachher": 0,
-            "toast_beantwortet": null,
-            "toasts": [],
-            "dauer_s": 0.9,
-            "hinweis": "la Klärung passe « beantwortet » (ln/klaerung.js:99-100), pas « abgeschlossen » ; son statut et la réponse se relisent chez le LN-Management, cet écran ne rend que les « offen » (DurchfuehrungBoard.jsx:73).",
-            "verlauf": null
+            "hinweis": "le geste de masse n'a rien écrit ; la recette a d'abord remis « Durchgeführt » 2 des ligne(s) qu'elle avait laissées ouvertes le 17.09 (lu.reparatur), la semaine est entièrement constatée, la recette relit l'état que le geste de masse laisse (0 ouverte, bouton absent — bord de la fiche) au lieu de rouvrir une Feststellung de la campagne."
           },
-          "grund": "",
+          "grund": "idempotent : la semaine du 2026-10-07 est entièrement constatée (13 ✓ Durchgeführt, 0 ✗ Nicht durchgeführt), le compteur « Noch offen » vaut 0 et le bouton de masse est absent, comme le bord de la fiche l'annonce — le geste de masse n'a rien écrit. La recette a d abord REPARE le monde : M03 Camille Perrin · 05.10.2026 · 13:00-19:00 · 🛠 VT2609-B01 Frankfurt (direkt) · M05 Lukas Brandt · 05.10.2026 · 08:00-10:40 · 🛠 VT2609-B07 Kaiserslautern (direkt) remise(s) « Durchgeführt » par le bouton de leur ligne, motif « BE-EL3 Reparatur 23.09 — Feststellung vom Lauf 17.09 zurueckgestellt » si la ligne en demandait un, relue(s) verte(s) apres le rechargement. Ce que ces Feststellungen ont de NEUF face a l original (entree, ts, zugeordnetAm, notiz, ligne de Verlauf, cloche) est dans lu.reparatur.zeilen[].neu.",
           "be": [
-            "einsatzleiter-durch-klaerung-ln"
+            "einsatzleiter-durch-alle-bestaetigen"
           ]
         },
         "be_el3_klaerung_lohn_vorher": {
@@ -786,10 +1555,10 @@
           "imMenu": 31
         },
         "geste:BE|einsatzleiter|einsatzleiter-fg-vorschlag-valider": {
-          "statut": "BLOCKED",
+          "statut": "PASS",
           "lu": {
             "jour": "2026-10-07",
-            "carte": {
+            "vorschlag": {
               "idx": 0,
               "titre": "🚗 VT2609-B06 Nürnberg",
               "pastilles": [
@@ -802,12 +1571,21 @@
               "confirmable": true,
               "texte": "🚗 VT2609-B06 Nürnberg SEHR GUT GEEIGNET 🕓 08:00 🚪 07:44 2 👥 👤 Fahrer: M14 Stefan Huber 🚐 N-VT 2606 🪑 8 Plätze 🏠 Start: VT2609-U04 Nürnberg 👷 M07 Kamil Nowak (+0 km) 🏠 FAHRSTRECKE ab Fahrer-Startpunkt · Umweg +0 km 2 km ERSPARNIS GESCHÄTZT −2 km · 0,2 L 0,36 € ＋ gleiche Unterkunft ＋ gleiche Anfangszeit ＋ kleiner Umweg (0 km) — gleiche Richtung ＋ Die"
             },
-            "toast": {
-              "texte": "Monat 2026-10 ist geschlossen — Fahrgemeinschaft bestätigen nicht mehr möglich. Erst den Monatsabschluss öffnen.",
-              "typ": "err"
-            }
+            "treffpunkt": "VT2609-BE-EL4 Treffpunkt",
+            "toast": null,
+            "titre_section": "ENTSCHIEDEN AN DIESEM TAG (7)",
+            "carte": "🚗 VT2609-B06 Nürnberg BESTÄTIGT 🕓 07:44 2 👥 👤 Fahrer: M14 Stefan Huber · 🚐 N-VT 2606 📍 Treffpunkt: VT2609-BE-EL4 Treffpunkt 👷 M07 Kamil Nowak ERSPARNIS GESCHÄTZT −2 km · 0,2 L 0,36 € ↩ Bestätigung zurücknehmen 🔁 Fahrer wechseln ✓ durchgeführt ✏ ändern ⚠ Problem melden ⏹ beenden",
+            "pastilles": [
+              "BESTÄTIGT",
+              "🕓 07:44",
+              "2 👥"
+            ],
+            "pastille_verte": [
+              "BESTÄTIGT"
+            ],
+            "note_12": "le dossier valide ne porte plus aucune adresse privee, seul le Treffpunkt reste"
           },
-          "grund": "la porte refuse la confirmation : « Monat 2026-10 ist geschlossen — Fahrgemeinschaft bestätigen nicht mehr möglich. Erst den Monatsabschluss öffnen. » (collision des Regles 9/10, vehicule non roulant, ou Vorschlag perime)",
+          "grund": "",
           "be": [
             "einsatzleiter-fg-vorschlag-valider"
           ]
@@ -899,152 +1677,6 @@
           "imGruppe": 1,
           "imMenu": 31
         },
-        "geste:BE|einsatzleiter|einsatzleiter-todos-meine-aufgaben": {
-          "statut": "PASS",
-          "lu": {
-            "quellen_vorher": {
-              "system_vorschlaege": "SYSTEM-VORSCHLÄGE (1)",
-              "system_karten": 1,
-              "zugewiesen": 4,
-              "selbst": 0
-            },
-            "bereiche": [
-              {
-                "t": "🗒️ Meine Aufgaben (3)",
-                "aktiv": true
-              },
-              {
-                "t": "☀ Mein Arbeitstag (1)",
-                "aktiv": false
-              },
-              {
-                "t": "⏳ Fristen (1)",
-                "aktiv": false
-              }
-            ],
-            "zaehler_vorher": [
-              "OFFEN 3",
-              "ÜBERFÄLLIG 1",
-              "KRITISCH 0",
-              "ERLEDIGT 1"
-            ],
-            "zonen": [
-              "🗒️ MEINE AUFGABEN — Einsatzleitung",
-              "🤖 SYSTEM-VORSCHLÄGE (1)",
-              "🎯 MEINE ZIELE",
-              "🎯 TAGESZIELE HEUTE (0)",
-              "🎯 WOCHENZIELE (0)",
-              "📤 BERICHT AN DIE LEITUNG",
-              "☀️ HEUTE ZU ERLEDIGEN (inkl. überfällig) (1)",
-              "⏳ MIT FRIST — BIS ZUM ERLEDIGEN (0)",
-              "• OHNE FRIST / SONSTIGE (2)",
-              "✓ ERLEDIGT (1)"
-            ],
-            "zyklus": {
-              "anlegen": {
-                "wiederverwendet": false,
-                "gefuellt": {
-                  "titel": "BE-EL5 Kontrollgang Baustelle",
-                  "frist": "2026-10-09",
-                  "prio": "info",
-                  "text": "Vom Bloc BE gesetzt: Kontrollgang, Frist beachten."
-                },
-                "karte": {
-                  "titel": "✍️ BE-EL5 Kontrollgang Baustelle",
-                  "klassen": "kf-item orange",
-                  "farbe": "orange",
-                  "chips": [
-                    "INFO",
-                    "OFFEN"
-                  ],
-                  "meta": "✍️ Selbst erstellt 📅 bis 09.10.26",
-                  "zone": "⏳ MIT FRIST — BIS ZUM ERLEDIGEN (1)",
-                  "knoepfe": [
-                    "▶ In Arbeit",
-                    "✓ Erledigt",
-                    "🗑"
-                  ],
-                  "korb": true
-                }
-              },
-              "in_arbeit": {
-                "titel": "✍️ BE-EL5 Kontrollgang Baustelle",
-                "klassen": "kf-item blau",
-                "farbe": "blau",
-                "chips": [
-                  "INFO",
-                  "IN BEARBEITUNG"
-                ],
-                "meta": "✍️ Selbst erstellt 📅 bis 09.10.26",
-                "zone": "⏳ MIT FRIST — BIS ZUM ERLEDIGEN (1)",
-                "knoepfe": [
-                  "✓ Erledigt",
-                  "🗑"
-                ],
-                "korb": true
-              },
-              "erledigt": {
-                "titel": "✍️ BE-EL5 Kontrollgang Baustelle",
-                "klassen": "kf-item gruen",
-                "farbe": "gruen",
-                "chips": [
-                  "INFO",
-                  "ERLEDIGT"
-                ],
-                "meta": "✍️ Selbst erstellt 📅 bis 09.10.26",
-                "zone": "✓ ERLEDIGT (2)",
-                "knoepfe": [
-                  "↺ Wieder öffnen",
-                  "🗑"
-                ],
-                "korb": true
-              },
-              "organisation": {
-                "ergebnis": "ok",
-                "gespielt": true,
-                "frist": "2026-10-11",
-                "aufgabe": "📌 Sonde VT2609 — préparer l'Abschnitt 1 (einsatzleiter)",
-                "bouton": "📤 An Auftraggeber:in melden",
-                "meta_vorher": "📌 Zugewiesen · von Teamleiter 🗂 Organisation: vorgeschlagen (10.10.26)",
-                "meta_nachher": "📌 Zugewiesen · von Teamleiter 🗂 Organisation: vorgeschlagen (11.10.26)"
-              },
-              "korb": {
-                "frage_titel": "Wirklich löschen?",
-                "bouton": "OK, löschen",
-                "karte_weg": true,
-                "toasts": [
-                  {
-                    "typ": "ok",
-                    "text": "✓ Aufgabe erledigt"
-                  },
-                  {
-                    "typ": "ok",
-                    "text": "✓ Organisation vorgeschlagen — Auftraggeber:in benachrichtigt"
-                  },
-                  {
-                    "typ": "ok",
-                    "text": "✓ Aufgabe gelöscht"
-                  }
-                ],
-                "in_flight": {
-                  "ok": true,
-                  "sekunden": 1.5,
-                  "inFlight": 0
-                }
-              }
-            },
-            "quellen_nachher": {
-              "system_vorschlaege": "SYSTEM-VORSCHLÄGE (1)",
-              "system_karten": 1,
-              "zugewiesen": 4,
-              "selbst": 0
-            }
-          },
-          "grund": "",
-          "be": [
-            "einsatzleiter-todos-meine-aufgaben"
-          ]
-        },
         "geste:BE|einsatzleiter|einsatzleiter-todos-ziele-bericht": {
           "statut": "BLOCKED",
           "lu": {
@@ -1111,9 +1743,13 @@
         "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
         "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
         "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
         "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen"
       ],
-      "ladungen": 2
+      "ladungen": 5
     }
   ],
   "verdict": "ROUGE",
@@ -1125,7 +1761,7 @@
     "lebt": true,
     "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
     "zustand": "angemeldet",
-    "sekunden": 1.2,
+    "sekunden": 2.1,
     "gesehen": {
       "seitenleiste": true,
       "maApp": false,
@@ -1146,7 +1782,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-23T19:14:26.000Z",
+    "echeance": "2026-09-23T20:48:25.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"
@@ -1165,12 +1801,12 @@
   },
   "takt_couloir_a_min": 180,
   "ladungen": {
-    "app": 3,
+    "app": 6,
     "garde": 1,
     "fremd": 0,
     "sondes_die_luden": 1,
-    "je_sonde": 2,
-    "hochrechnung_je_tag": 24,
+    "je_sonde": 5,
+    "hochrechnung_je_tag": 48,
     "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
     "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
   }

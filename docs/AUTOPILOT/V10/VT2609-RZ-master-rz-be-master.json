@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-17T12:43:54.168Z",
+  "joue_le": "2026-09-23T20:47:33.841Z",
   "rapport": "VT2609-RZ-master-rz-be-master.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master --filtre rz-be-master",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -17,137 +17,137 @@
         },
         {
           "ok": false,
-          "phrase": "BE|master|master-demo-globale-on · Diagnose › MASTER-SCHALTER › Demo einschalten : BLOCKED — session absente"
+          "phrase": "BE|master|master-demo-globale-on · Diagnose › MASTER-SCHALTER › Demo einschalten : BLOCKED — session absente — formulaire de connexion — la session du couloir n'est pas vivante"
         },
         {
           "ok": false,
-          "phrase": "BE|master|master-demo-globale-off · Diagnose › MASTER-SCHALTER › Demo AUSSCHALTEN : BLOCKED — session absente"
+          "phrase": "BE|master|master-demo-globale-off · Diagnose › MASTER-SCHALTER › Demo AUSSCHALTEN : BLOCKED — session absente — formulaire de connexion — la session du couloir n'est pas vivante"
         },
         {
           "ok": false,
-          "phrase": "BE|master|master-werksreset · Diagnose › MASTER-SCHALTER › Werksreset ausführen (Sortie d'usine) : BLOCKED — session absente"
+          "phrase": "BE|master|master-werksreset · Diagnose › MASTER-SCHALTER › Werksreset ausführen (Sortie d'usine) : BLOCKED — session absente — formulaire de connexion — la session du couloir n'est pas vivante"
         },
         {
           "ok": false,
-          "phrase": "BE|master|master-auto-pruefungen · Diagnose › AUTOMATISCHE PRÜFUNGEN — les onze auto-contrôles : BLOCKED — session absente"
+          "phrase": "BE|master|master-auto-pruefungen · Diagnose › AUTOMATISCHE PRÜFUNGEN — les onze auto-contrôles : BLOCKED — session absente — formulaire de connexion — la session du couloir n'est pas vivante"
         },
         {
           "ok": false,
-          "phrase": "BE|master|master-journal-leeren · Diagnose › FEHLER & BUGS › Journal leeren : BLOCKED — session absente"
+          "phrase": "BE|master|master-journal-leeren · Diagnose › FEHLER & BUGS › Journal leeren : BLOCKED — session absente — formulaire de connexion — la session du couloir n'est pas vivante"
         },
         {
           "ok": false,
-          "phrase": "BE|master|master-warnungen-bereiche · Diagnose › WARNUNGEN ALLER BEREICHE : BLOCKED — session absente"
+          "phrase": "BE|master|master-warnungen-bereiche · Diagnose › WARNUNGEN ALLER BEREICHE : BLOCKED — session absente — formulaire de connexion — la session du couloir n'est pas vivante"
         },
         {
           "ok": false,
-          "phrase": "BE|master|master-backfill-tables · Diagnose › SYNCHRO › Tables aus KV befüllen (Backfill) : BLOCKED — session absente"
+          "phrase": "BE|master|master-backfill-tables · Diagnose › SYNCHRO › Tables aus KV befüllen (Backfill) : BLOCKED — session absente — formulaire de connexion — la session du couloir n'est pas vivante"
         },
         {
           "ok": false,
-          "phrase": "BE|master|master-lese-umschalter · Diagnose › SYNCHRO › Lese-Umschalter (Team) — bascule KV/Tables par do : BLOCKED — session absente"
+          "phrase": "BE|master|master-lese-umschalter · Diagnose › SYNCHRO › Lese-Umschalter (Team) — bascule KV/Tables par do : BLOCKED — session absente — formulaire de connexion — la session du couloir n'est pas vivante"
         },
         {
           "ok": false,
-          "phrase": "BE|master|master-v2-rollen · Diagnose › SYNCHRO › v2-Rollen simulieren / setzen : BLOCKED — session absente"
+          "phrase": "BE|master|master-v2-rollen · Diagnose › SYNCHRO › v2-Rollen simulieren / setzen : BLOCKED — session absente — formulaire de connexion — la session du couloir n'est pas vivante"
         },
         {
           "ok": false,
-          "phrase": "BE|master|master-lupe-sentinelle · Diagnose › SYSTEM-LUPE › Sentinelle (Konstate) : BLOCKED — session absente"
+          "phrase": "BE|master|master-lupe-sentinelle · Diagnose › SYSTEM-LUPE › Sentinelle (Konstate) : BLOCKED — session absente — formulaire de connexion — la session du couloir n'est pas vivante"
         },
         {
           "ok": false,
-          "phrase": "BE|master|master-lupe-datei · Diagnose › SYSTEM-LUPE › Datei-Integrität : BLOCKED — session absente"
+          "phrase": "BE|master|master-lupe-datei · Diagnose › SYSTEM-LUPE › Datei-Integrität : BLOCKED — session absente — formulaire de connexion — la session du couloir n'est pas vivante"
         },
         {
           "ok": false,
-          "phrase": "BE|master|master-lupe-warteschlange · Diagnose › SYSTEM-LUPE › Warteschlange : BLOCKED — session absente"
+          "phrase": "BE|master|master-lupe-warteschlange · Diagnose › SYSTEM-LUPE › Warteschlange : BLOCKED — session absente — formulaire de connexion — la session du couloir n'est pas vivante"
         },
         {
           "ok": false,
-          "phrase": "BE|master|master-backup-herunterladen · Diagnose › DATENSICHERUNG › Backup herunterladen : BLOCKED — session absente"
+          "phrase": "BE|master|master-backup-herunterladen · Diagnose › DATENSICHERUNG › Backup herunterladen : BLOCKED — session absente — formulaire de connexion — la session du couloir n'est pas vivante"
         },
         {
           "ok": false,
-          "phrase": "BE|master|master-backup-restaurer · Diagnose › DATENSICHERUNG › Aus Datei wiederherstellen : BLOCKED — session absente"
+          "phrase": "BE|master|master-backup-restaurer · Diagnose › DATENSICHERUNG › Aus Datei wiederherstellen : BLOCKED — session absente — formulaire de connexion — la session du couloir n'est pas vivante"
         },
         {
           "ok": false,
-          "phrase": "BE|master|master-backup-rueckgaengig · Diagnose › DATENSICHERUNG › Letzte Wiederherstellung rückgängig : BLOCKED — session absente"
+          "phrase": "BE|master|master-backup-rueckgaengig · Diagnose › DATENSICHERUNG › Letzte Wiederherstellung rückgängig : BLOCKED — session absente — formulaire de connexion — la session du couloir n'est pas vivante"
         },
         {
           "ok": false,
-          "phrase": "BE|master|master-backup-mois-reouvert · Diagnose › DATENSICHERUNG › Stand vor Monats-Wiedereröffnung wiederher : BLOCKED — session absente"
+          "phrase": "BE|master|master-backup-mois-reouvert · Diagnose › DATENSICHERUNG › Stand vor Monats-Wiedereröffnung wiederher : BLOCKED — session absente — formulaire de connexion — la session du couloir n'est pas vivante"
         },
         {
           "ok": false,
-          "phrase": "BE|master|master-dashboards-zuruecksetzen · Diagnose › ADMINISTRATOR-WERKZEUGE › Alle Dashboards zurücksetzen : BLOCKED — session absente"
+          "phrase": "BE|master|master-dashboards-zuruecksetzen · Diagnose › ADMINISTRATOR-WERKZEUGE › Alle Dashboards zurücksetzen : BLOCKED — session absente — formulaire de connexion — la session du couloir n'est pas vivante"
         },
         {
           "ok": false,
-          "phrase": "BE|master|master-baustellen-waisen · Diagnose › ADMINISTRATOR-WERKZEUGE › Verwaiste Baustellendaten löschen : BLOCKED — session absente"
+          "phrase": "BE|master|master-baustellen-waisen · Diagnose › ADMINISTRATOR-WERKZEUGE › Verwaiste Baustellendaten löschen : BLOCKED — session absente — formulaire de connexion — la session du couloir n'est pas vivante"
         },
         {
           "ok": false,
-          "phrase": "BE|master|master-protokolle-leeren · Diagnose › ADMINISTRATOR-WERKZEUGE › Nur Protokolle leeren : BLOCKED — session absente"
+          "phrase": "BE|master|master-protokolle-leeren · Diagnose › ADMINISTRATOR-WERKZEUGE › Nur Protokolle leeren : BLOCKED — session absente — formulaire de connexion — la session du couloir n'est pas vivante"
         },
         {
           "ok": false,
-          "phrase": "BE|master|master-einladen · Mein Konto › Team & Rollen › Einladen : BLOCKED — session absente"
+          "phrase": "BE|master|master-einladen · Mein Konto › Team & Rollen › Einladen : BLOCKED — session absente — formulaire de connexion — la session du couloir n'est pas vivante"
         },
         {
           "ok": false,
-          "phrase": "BE|master|master-rollen-editer · Mein Konto › Team & Rollen › ✎ Rollen (changer les profils d'un compte : BLOCKED — session absente"
+          "phrase": "BE|master|master-rollen-editer · Mein Konto › Team & Rollen › ✎ Rollen (changer les profils d'un compte : BLOCKED — session absente — formulaire de connexion — la session du couloir n'est pas vivante"
         },
         {
           "ok": false,
-          "phrase": "BE|master|master-passwort-reset · Mein Konto › Team & Rollen › Passwort zurücksetzen : BLOCKED — session absente"
+          "phrase": "BE|master|master-passwort-reset · Mein Konto › Team & Rollen › Passwort zurücksetzen : BLOCKED — session absente — formulaire de connexion — la session du couloir n'est pas vivante"
         },
         {
           "ok": false,
-          "phrase": "BE|master|master-aktivieren-deaktivieren · Mein Konto › Team & Rollen › Aktivieren / Deaktivieren : BLOCKED — session absente"
+          "phrase": "BE|master|master-aktivieren-deaktivieren · Mein Konto › Team & Rollen › Aktivieren / Deaktivieren : BLOCKED — session absente — formulaire de connexion — la session du couloir n'est pas vivante"
         },
         {
           "ok": false,
-          "phrase": "BE|master|master-compte-supprimer · Mein Konto › Team & Rollen › Löschen (supprimer un accès) : BLOCKED — session absente"
+          "phrase": "BE|master|master-compte-supprimer · Mein Konto › Team & Rollen › Löschen (supprimer un accès) : BLOCKED — session absente — formulaire de connexion — la session du couloir n'est pas vivante"
         },
         {
           "ok": false,
-          "phrase": "BE|master|master-ma-konto-einladen · Stammdaten › Mitarbeiter › Konto › Einladen (compte du Mitarbeiter) : BLOCKED — session absente"
+          "phrase": "BE|master|master-ma-konto-einladen · Stammdaten › Mitarbeiter › Konto › Einladen (compte du Mitarbeiter) : BLOCKED — session absente — formulaire de connexion — la session du couloir n'est pas vivante"
         },
         {
           "ok": false,
-          "phrase": "BE|master|master-schreibrecht-case · Stammdaten › Schreibrechte › cocher/décocher une case : BLOCKED — session absente"
+          "phrase": "BE|master|master-schreibrecht-case · Stammdaten › Schreibrechte › cocher/décocher une case : BLOCKED — session absente — formulaire de connexion — la session du couloir n'est pas vivante"
         },
         {
           "ok": false,
-          "phrase": "BE|master|master-schreibrecht-standard · Stammdaten › Schreibrechte › Standard (effacer une surcharge) : BLOCKED — session absente"
+          "phrase": "BE|master|master-schreibrecht-standard · Stammdaten › Schreibrechte › Standard (effacer une surcharge) : BLOCKED — session absente — formulaire de connexion — la session du couloir n'est pas vivante"
         },
         {
           "ok": false,
-          "phrase": "BE|master|master-sperrregel · Stammdaten › Nachweise › Sperrregel für die Planung : BLOCKED — session absente"
+          "phrase": "BE|master|master-sperrregel · Stammdaten › Nachweise › Sperrregel für die Planung : BLOCKED — session absente — formulaire de connexion — la session du couloir n'est pas vivante"
         },
         {
           "ok": false,
-          "phrase": "BE|master|master-mitarbeiter-crud · Stammdaten › Mitarbeiter › ajouter / retirer un Mitarbeiter : BLOCKED — session absente"
+          "phrase": "BE|master|master-mitarbeiter-crud · Stammdaten › Mitarbeiter › ajouter / retirer un Mitarbeiter : BLOCKED — session absente — formulaire de connexion — la session du couloir n'est pas vivante"
         },
         {
           "ok": false,
-          "phrase": "BE|master|master-speicher-freigeben · Speicher › libérer les fichiers (LN, AU, Lohn) : BLOCKED — session absente"
+          "phrase": "BE|master|master-speicher-freigeben · Speicher › libérer les fichiers (LN, AU, Lohn) : BLOCKED — session absente — formulaire de connexion — la session du couloir n'est pas vivante"
         },
         {
           "ok": false,
-          "phrase": "BE|master|master-mois-reouvrir · Lohn-Monat › Monat wieder öffnen (réouverture d'un mois clos) : BLOCKED — session absente"
+          "phrase": "BE|master|master-mois-reouvrir · Lohn-Monat › Monat wieder öffnen (réouverture d'un mois clos) : BLOCKED — session absente — formulaire de connexion — la session du couloir n'est pas vivante"
         },
         {
           "ok": false,
-          "phrase": "BE|master|master-personalakte-trennen · Verwaltung › Personalakte trennen (migration automatique, PAS un bouto : BLOCKED — session absente"
+          "phrase": "BE|master|master-personalakte-trennen · Verwaltung › Personalakte trennen (migration automatique, PAS un bouto : BLOCKED — session absente — formulaire de connexion — la session du couloir n'est pas vivante"
         }
       ],
       "mesures": {
         "build_beim_start": {
-          "serviert": "CXVp1X-O",
-          "seite": "CXVp1X-O",
+          "serviert": "DNveLhfq",
+          "seite": "DNveLhfq",
           "nachgeladen": 0
         },
         "sprache": {
@@ -159,7 +159,7 @@
         "geste:BE|master|master-demo-globale-on": {
           "statut": "BLOCKED",
           "lu": null,
-          "grund": "session absente",
+          "grund": "session absente — formulaire de connexion — la session du couloir n'est pas vivante",
           "be": [
             "master-demo-globale-on"
           ]
@@ -167,7 +167,7 @@
         "geste:BE|master|master-demo-globale-off": {
           "statut": "BLOCKED",
           "lu": null,
-          "grund": "session absente",
+          "grund": "session absente — formulaire de connexion — la session du couloir n'est pas vivante",
           "be": [
             "master-demo-globale-off"
           ]
@@ -175,7 +175,7 @@
         "geste:BE|master|master-werksreset": {
           "statut": "BLOCKED",
           "lu": null,
-          "grund": "session absente",
+          "grund": "session absente — formulaire de connexion — la session du couloir n'est pas vivante",
           "be": [
             "master-werksreset"
           ]
@@ -183,7 +183,7 @@
         "geste:BE|master|master-auto-pruefungen": {
           "statut": "BLOCKED",
           "lu": null,
-          "grund": "session absente",
+          "grund": "session absente — formulaire de connexion — la session du couloir n'est pas vivante",
           "be": [
             "master-auto-pruefungen"
           ]
@@ -191,7 +191,7 @@
         "geste:BE|master|master-journal-leeren": {
           "statut": "BLOCKED",
           "lu": null,
-          "grund": "session absente",
+          "grund": "session absente — formulaire de connexion — la session du couloir n'est pas vivante",
           "be": [
             "master-journal-leeren"
           ]
@@ -199,7 +199,7 @@
         "geste:BE|master|master-warnungen-bereiche": {
           "statut": "BLOCKED",
           "lu": null,
-          "grund": "session absente",
+          "grund": "session absente — formulaire de connexion — la session du couloir n'est pas vivante",
           "be": [
             "master-warnungen-bereiche"
           ]
@@ -207,7 +207,7 @@
         "geste:BE|master|master-backfill-tables": {
           "statut": "BLOCKED",
           "lu": null,
-          "grund": "session absente",
+          "grund": "session absente — formulaire de connexion — la session du couloir n'est pas vivante",
           "be": [
             "master-backfill-tables"
           ]
@@ -215,7 +215,7 @@
         "geste:BE|master|master-lese-umschalter": {
           "statut": "BLOCKED",
           "lu": null,
-          "grund": "session absente",
+          "grund": "session absente — formulaire de connexion — la session du couloir n'est pas vivante",
           "be": [
             "master-lese-umschalter"
           ]
@@ -223,7 +223,7 @@
         "geste:BE|master|master-v2-rollen": {
           "statut": "BLOCKED",
           "lu": null,
-          "grund": "session absente",
+          "grund": "session absente — formulaire de connexion — la session du couloir n'est pas vivante",
           "be": [
             "master-v2-rollen"
           ]
@@ -231,7 +231,7 @@
         "geste:BE|master|master-lupe-sentinelle": {
           "statut": "BLOCKED",
           "lu": null,
-          "grund": "session absente",
+          "grund": "session absente — formulaire de connexion — la session du couloir n'est pas vivante",
           "be": [
             "master-lupe-sentinelle"
           ]
@@ -239,7 +239,7 @@
         "geste:BE|master|master-lupe-datei": {
           "statut": "BLOCKED",
           "lu": null,
-          "grund": "session absente",
+          "grund": "session absente — formulaire de connexion — la session du couloir n'est pas vivante",
           "be": [
             "master-lupe-datei"
           ]
@@ -247,7 +247,7 @@
         "geste:BE|master|master-lupe-warteschlange": {
           "statut": "BLOCKED",
           "lu": null,
-          "grund": "session absente",
+          "grund": "session absente — formulaire de connexion — la session du couloir n'est pas vivante",
           "be": [
             "master-lupe-warteschlange"
           ]
@@ -255,7 +255,7 @@
         "geste:BE|master|master-backup-herunterladen": {
           "statut": "BLOCKED",
           "lu": null,
-          "grund": "session absente",
+          "grund": "session absente — formulaire de connexion — la session du couloir n'est pas vivante",
           "be": [
             "master-backup-herunterladen"
           ]
@@ -263,7 +263,7 @@
         "geste:BE|master|master-backup-restaurer": {
           "statut": "BLOCKED",
           "lu": null,
-          "grund": "session absente",
+          "grund": "session absente — formulaire de connexion — la session du couloir n'est pas vivante",
           "be": [
             "master-backup-restaurer"
           ]
@@ -271,7 +271,7 @@
         "geste:BE|master|master-backup-rueckgaengig": {
           "statut": "BLOCKED",
           "lu": null,
-          "grund": "session absente",
+          "grund": "session absente — formulaire de connexion — la session du couloir n'est pas vivante",
           "be": [
             "master-backup-rueckgaengig"
           ]
@@ -279,7 +279,7 @@
         "geste:BE|master|master-backup-mois-reouvert": {
           "statut": "BLOCKED",
           "lu": null,
-          "grund": "session absente",
+          "grund": "session absente — formulaire de connexion — la session du couloir n'est pas vivante",
           "be": [
             "master-backup-mois-reouvert"
           ]
@@ -287,7 +287,7 @@
         "geste:BE|master|master-dashboards-zuruecksetzen": {
           "statut": "BLOCKED",
           "lu": null,
-          "grund": "session absente",
+          "grund": "session absente — formulaire de connexion — la session du couloir n'est pas vivante",
           "be": [
             "master-dashboards-zuruecksetzen"
           ]
@@ -295,7 +295,7 @@
         "geste:BE|master|master-baustellen-waisen": {
           "statut": "BLOCKED",
           "lu": null,
-          "grund": "session absente",
+          "grund": "session absente — formulaire de connexion — la session du couloir n'est pas vivante",
           "be": [
             "master-baustellen-waisen"
           ]
@@ -303,7 +303,7 @@
         "geste:BE|master|master-protokolle-leeren": {
           "statut": "BLOCKED",
           "lu": null,
-          "grund": "session absente",
+          "grund": "session absente — formulaire de connexion — la session du couloir n'est pas vivante",
           "be": [
             "master-protokolle-leeren"
           ]
@@ -311,7 +311,7 @@
         "geste:BE|master|master-einladen": {
           "statut": "BLOCKED",
           "lu": null,
-          "grund": "session absente",
+          "grund": "session absente — formulaire de connexion — la session du couloir n'est pas vivante",
           "be": [
             "master-einladen"
           ]
@@ -319,7 +319,7 @@
         "geste:BE|master|master-rollen-editer": {
           "statut": "BLOCKED",
           "lu": null,
-          "grund": "session absente",
+          "grund": "session absente — formulaire de connexion — la session du couloir n'est pas vivante",
           "be": [
             "master-rollen-editer"
           ]
@@ -327,7 +327,7 @@
         "geste:BE|master|master-passwort-reset": {
           "statut": "BLOCKED",
           "lu": null,
-          "grund": "session absente",
+          "grund": "session absente — formulaire de connexion — la session du couloir n'est pas vivante",
           "be": [
             "master-passwort-reset"
           ]
@@ -335,7 +335,7 @@
         "geste:BE|master|master-aktivieren-deaktivieren": {
           "statut": "BLOCKED",
           "lu": null,
-          "grund": "session absente",
+          "grund": "session absente — formulaire de connexion — la session du couloir n'est pas vivante",
           "be": [
             "master-aktivieren-deaktivieren"
           ]
@@ -343,7 +343,7 @@
         "geste:BE|master|master-compte-supprimer": {
           "statut": "BLOCKED",
           "lu": null,
-          "grund": "session absente",
+          "grund": "session absente — formulaire de connexion — la session du couloir n'est pas vivante",
           "be": [
             "master-compte-supprimer"
           ]
@@ -351,7 +351,7 @@
         "geste:BE|master|master-ma-konto-einladen": {
           "statut": "BLOCKED",
           "lu": null,
-          "grund": "session absente",
+          "grund": "session absente — formulaire de connexion — la session du couloir n'est pas vivante",
           "be": [
             "master-ma-konto-einladen"
           ]
@@ -359,7 +359,7 @@
         "geste:BE|master|master-schreibrecht-case": {
           "statut": "BLOCKED",
           "lu": null,
-          "grund": "session absente",
+          "grund": "session absente — formulaire de connexion — la session du couloir n'est pas vivante",
           "be": [
             "master-schreibrecht-case"
           ]
@@ -367,7 +367,7 @@
         "geste:BE|master|master-schreibrecht-standard": {
           "statut": "BLOCKED",
           "lu": null,
-          "grund": "session absente",
+          "grund": "session absente — formulaire de connexion — la session du couloir n'est pas vivante",
           "be": [
             "master-schreibrecht-standard"
           ]
@@ -375,7 +375,7 @@
         "geste:BE|master|master-sperrregel": {
           "statut": "BLOCKED",
           "lu": null,
-          "grund": "session absente",
+          "grund": "session absente — formulaire de connexion — la session du couloir n'est pas vivante",
           "be": [
             "master-sperrregel"
           ]
@@ -383,7 +383,7 @@
         "geste:BE|master|master-mitarbeiter-crud": {
           "statut": "BLOCKED",
           "lu": null,
-          "grund": "session absente",
+          "grund": "session absente — formulaire de connexion — la session du couloir n'est pas vivante",
           "be": [
             "master-mitarbeiter-crud"
           ]
@@ -391,7 +391,7 @@
         "geste:BE|master|master-speicher-freigeben": {
           "statut": "BLOCKED",
           "lu": null,
-          "grund": "session absente",
+          "grund": "session absente — formulaire de connexion — la session du couloir n'est pas vivante",
           "be": [
             "master-speicher-freigeben"
           ]
@@ -399,7 +399,7 @@
         "geste:BE|master|master-mois-reouvrir": {
           "statut": "BLOCKED",
           "lu": null,
-          "grund": "session absente",
+          "grund": "session absente — formulaire de connexion — la session du couloir n'est pas vivante",
           "be": [
             "master-mois-reouvrir"
           ]
@@ -407,7 +407,7 @@
         "geste:BE|master|master-personalakte-trennen": {
           "statut": "BLOCKED",
           "lu": null,
-          "grund": "session absente",
+          "grund": "session absente — formulaire de connexion — la session du couloir n'est pas vivante",
           "be": [
             "master-personalakte-trennen"
           ]
@@ -435,7 +435,7 @@
       "neuesPasswort": false,
       "keinZugang": false,
       "keinNetz": false,
-      "titel": "? · Guten Tag 👋 · ✕"
+      "titel": "? · Guten Abend 👋 · ✕"
     },
     "profilwahlDurchschritten": false,
     "lesefehler": null,
@@ -447,7 +447,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-17T12:10:55.000Z",
+    "echeance": "2026-09-17T13:44:20.000Z",
     "perime": true,
     "relevable": true,
     "motif": "jeton perime, mais son refresh_token permet de le relever"
@@ -463,8 +463,8 @@
     "ergebnis": {
       "lebt": true,
       "zustand": "seitenleiste",
-      "grund": "session ouverte pour master (barre laterale a l'ecran apres 14 s)",
-      "sekunden": 14.4
+      "grund": "session ouverte pour master (barre laterale a l'ecran apres 15 s)",
+      "sekunden": 14.8
     }
   },
   "profilwahl": {
@@ -475,12 +475,12 @@
   },
   "takt_couloir_a_min": 180,
   "ladungen": {
-    "app": 3,
-    "garde": 1,
+    "app": 4,
+    "garde": 2,
     "fremd": 0,
     "sondes_die_luden": 1,
     "je_sonde": 2,
-    "hochrechnung_je_tag": 24,
+    "hochrechnung_je_tag": 32,
     "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
     "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
   }

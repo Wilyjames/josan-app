@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-23T18:32:22.309Z",
+  "joue_le": "2026-09-23T20:12:10.854Z",
   "rapport": "VT2609-RZ-unterkunft-rz-be-unterkunft.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-unterkunft --filtre rz-be-unterkunft",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -25,33 +25,33 @@
         },
         {
           "ok": false,
-          "phrase": "BE|unterkunft|unterkunft-zuordnung-beenden · Baustellen › ⏹ Zuordnung beenden : BLOCKED — impossible de fabriquer la Zuordnung d essai a clore (le ⏹ ne se joue jamais sur une Zuordnung du monde VT2609, qui porte une part de loyer) : aucune barre laterale (.side-nav) : ce compte ne rend pas le menu des profils de bureau"
+          "phrase": "BE|unterkunft|unterkunft-zuordnung-beenden · Baustellen › ⏹ Zuordnung beenden : BLOCKED — impossible de fabriquer la Zuordnung d essai a clore (le ⏹ ne se joue jamais sur une Zuordnung du monde VT2609, qui porte une part de loyer) : le choix « Unterkunft » du formulaire n offre aucune maison"
         },
         {
           "ok": false,
-          "phrase": "BE|unterkunft|unterkunft-zuordnung-wieder-oeffnen · Baustellen › ↺ Zuordnung wieder öffnen (Beendete Zuordnungen) : BLOCKED — impossible de fabriquer la Zuordnung d essai close a rouvrir : aucune barre laterale (.side-nav) : ce compte ne rend pas le menu des profils de bureau"
+          "phrase": "BE|unterkunft|unterkunft-zuordnung-wieder-oeffnen · Baustellen › ↺ Zuordnung wieder öffnen (Beendete Zuordnungen) : FAIL — la porte a dit « Zuordnung wieder geöffnet — die Baustelle trägt ihren Anteil wieder » (ok, apres 11 s), et 45 s plus tard « BE-Probe Zuordnung » n est pas revenue dans la table active ou reste dans « Beendete Zuordnungen » (lu : {\"nochAktiv\":true,\"wieder\":{\"baustelle\":\"BE-Probe Zuordnung\",\"von\":\"2026-10-07\",\"bis\":\"2026-10-07\"},\"beendetDa\":true,\"beendete\":[{\"baustelle\":\"BE-Probe Zuordnung\",\"bis\":\"2026-10-07\"}],\"aktiv\":[\"VT2609-B02 Mannheim\",\"VT2609-B07 Kaiserslautern\",\"BE-Probe Zuordnung\",\"BE-Probe Zuordnung\",\"VT2609-B03 Karlsruhe\",\"VT2609-B07 Kaiserslautern\",\"VT2609-B04 Saarbrücken\",\"VT2609-B06 Nürnberg\",\"VT2609-B04 Saarbrücken\",\"VT2609-B07 Kaiserslautern\",\"VT2609-B07 Kaiserslautern\"],\"inFlight\":0})"
+        },
+        {
+          "ok": true,
+          "phrase": "BE|unterkunft|unterkunft-vertrag-beenden · Verträge › ⏹ Vertrag beenden : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "BE|unterkunft|unterkunft-zahlung-korrigieren · Verträge › Gezahlten Betrag korrigieren : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "BE|unterkunft|unterkunft-schwarzes-brett · Mitteilungen › Schwarzes Brett — Veröffentlichen : PASS"
         },
         {
           "ok": false,
-          "phrase": "BE|unterkunft|unterkunft-vertrag-beenden · Verträge › ⏹ Vertrag beenden : FAIL — apres rechargement, l onglet Verträge n est pas revenu : aucune barre laterale (.side-nav) : ce compte ne rend pas le menu des profils de bureau"
-        },
-        {
-          "ok": false,
-          "phrase": "BE|unterkunft|unterkunft-zahlung-korrigieren · Verträge › Gezahlten Betrag korrigieren : BLOCKED — impossible de fabriquer l echeance d essai deja encaissee (l argent d une echeance du monde ne se corrige pas pour une recette) : aucune barre laterale (.side-nav) : ce compte ne rend pas le menu des profils de bureau"
-        },
-        {
-          "ok": false,
-          "phrase": "BE|unterkunft|unterkunft-schwarzes-brett · Mitteilungen › Schwarzes Brett — Veröffentlichen : BLOCKED — aucune barre laterale (.side-nav) : ce compte ne rend pas le menu des profils de bureau"
-        },
-        {
-          "ok": false,
-          "phrase": "6 erreur(s) console qu'aucune declaration n'attendait — la premiere : Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen"
+          "phrase": "12 erreur(s) console qu'aucune declaration n'attendait — la premiere : Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen"
         }
       ],
       "mesures": {
         "build_beim_start": {
-          "serviert": "bhP0ixiH",
-          "seite": "bhP0ixiH",
+          "serviert": "DNveLhfq",
+          "seite": "DNveLhfq",
           "nachgeladen": 0
         },
         "sprache": {
@@ -65,7 +65,6 @@
           "gefragt": 6,
           "bekannt": 20
         },
-        "kontext_zerstoert": 1,
         "geste:BE|unterkunft|unterkunft-einquartieren": {
           "statut": "FAIL",
           "lu": {
@@ -75,11 +74,12 @@
             "bis": "2026-10-31",
             "bett_gewaehlt": {
               "ok": true,
-              "gewaehlt": "B3",
+              "gewaehlt": "B4",
               "frei_gefunden": true,
               "belegt": [
                 "B1",
-                "B2"
+                "B2",
+                "B3"
               ],
               "angeboten": [
                 "B1",
@@ -91,10 +91,10 @@
               ]
             },
             "zeile": {
-              "id": "0e25cb6f-fc6e-4fe3-a6ec-39a0fafd2663",
+              "id": "91ff578d-2ac5-42bc-9131-7a6fc0fb715a",
               "wer": "M01 Jonas Weber",
               "wer_warnung": false,
-              "bett": "🛏 B3",
+              "bett": "🛏 B4",
               "bett_warnung": false,
               "von": "2026-10-07",
               "bis": "2026-10-31",
@@ -109,34 +109,351 @@
             "toasts": [],
             "geklickt": "Einquartieren",
             "im_bild": true,
-            "zeilen_vorher": 7,
-            "zeilen_nachher": 8
+            "zeilen_vorher": 8,
+            "zeilen_nachher": 9
           },
           "grund": "le sejour a ete pose avec un terme au 2026-10-31 et sa ligne n offre pas « ↩ auszieht heute » : une occupation en cours doit porter sa porte de sortie (l.514)",
           "be": [
             "unterkunft-einquartieren"
           ]
         },
+        "kontext_zerstoert": 1,
         "geste:BE|unterkunft|unterkunft-zuordnung-beenden": {
           "statut": "BLOCKED",
-          "lu": null,
-          "grund": "impossible de fabriquer la Zuordnung d essai a clore (le ⏹ ne se joue jamais sur une Zuordnung du monde VT2609, qui porte une part de loyer) : aucune barre laterale (.side-nav) : ce compte ne rend pas le menu des profils de bureau",
+          "lu": {
+            "aktiv": [
+              {
+                "haus": "🏠 VT2609-U01 Mannheim",
+                "bilanz": [
+                  "16 GEPLANT · 0 UNTERGEBRACHT · 0/8 FREI",
+                  "16 RESERVIERT, UNGENUTZT"
+                ],
+                "baustelle": "VT2609-B02 Mannheim",
+                "marken": [],
+                "von": "2026-09-01",
+                "bis": "2026-10-31",
+                "geplant": "11",
+                "tatsaechlich": "0",
+                "hatBeenden": true
+              },
+              {
+                "haus": "🏠 VT2609-U01 Mannheim",
+                "bilanz": [
+                  "16 GEPLANT · 0 UNTERGEBRACHT · 0/8 FREI",
+                  "16 RESERVIERT, UNGENUTZT"
+                ],
+                "baustelle": "VT2609-B07 Kaiserslautern",
+                "marken": [],
+                "von": "2026-09-01",
+                "bis": "2026-10-31",
+                "geplant": "5",
+                "tatsaechlich": "0",
+                "hatBeenden": true
+              },
+              {
+                "haus": "🏠 VT2609-U02 Karlsruhe",
+                "bilanz": [
+                  "10 GEPLANT · 0 UNTERGEBRACHT · 0/8 FREI",
+                  "10 RESERVIERT, UNGENUTZT"
+                ],
+                "baustelle": "VT2609-B03 Karlsruhe",
+                "marken": [],
+                "von": "2026-09-01",
+                "bis": "2026-10-31",
+                "geplant": "8",
+                "tatsaechlich": "0",
+                "hatBeenden": true
+              },
+              {
+                "haus": "🏠 VT2609-U02 Karlsruhe",
+                "bilanz": [
+                  "10 GEPLANT · 0 UNTERGEBRACHT · 0/8 FREI",
+                  "10 RESERVIERT, UNGENUTZT"
+                ],
+                "baustelle": "VT2609-B07 Kaiserslautern",
+                "marken": [],
+                "von": "2026-09-01",
+                "bis": "2026-10-31",
+                "geplant": "2",
+                "tatsaechlich": "0",
+                "hatBeenden": true
+              },
+              {
+                "haus": "🏠 VT2609-U03 Saarbrücken",
+                "bilanz": [
+                  "6 GEPLANT · 0 UNTERGEBRACHT · 0/6 FREI",
+                  "6 RESERVIERT, UNGENUTZT"
+                ],
+                "baustelle": "VT2609-B04 Saarbrücken",
+                "marken": [],
+                "von": "2026-09-01",
+                "bis": "2026-10-31",
+                "geplant": "6",
+                "tatsaechlich": "0",
+                "hatBeenden": true
+              },
+              {
+                "haus": "🏠 VT2609-U04 Nürnberg",
+                "bilanz": [
+                  "20 GEPLANT · 0 UNTERGEBRACHT · 0/10 FREI",
+                  "20 RESERVIERT, UNGENUTZT"
+                ],
+                "baustelle": "VT2609-B06 Nürnberg",
+                "marken": [],
+                "von": "2026-09-01",
+                "bis": "2026-10-31",
+                "geplant": "19",
+                "tatsaechlich": "0",
+                "hatBeenden": true
+              },
+              {
+                "haus": "🏠 VT2609-U04 Nürnberg",
+                "bilanz": [
+                  "20 GEPLANT · 0 UNTERGEBRACHT · 0/10 FREI",
+                  "20 RESERVIERT, UNGENUTZT"
+                ],
+                "baustelle": "VT2609-B04 Saarbrücken",
+                "marken": [],
+                "von": "2026-09-01",
+                "bis": "2026-10-31",
+                "geplant": "1",
+                "tatsaechlich": "0",
+                "hatBeenden": true
+              },
+              {
+                "haus": "🏠 BE-UK zuordnung 2026-10-07 #1",
+                "bilanz": [
+                  "4 GEPLANT · 2 UNTERGEBRACHT · 0/4 FREI",
+                  "2 RESERVIERT, UNGENUTZT"
+                ],
+                "baustelle": "VT2609-B07 Kaiserslautern",
+                "marken": [],
+                "von": "2026-10-07",
+                "bis": "2026-10-31",
+                "geplant": "2",
+                "tatsaechlich": "1",
+                "hatBeenden": true
+              },
+              {
+                "haus": "🏠 BE-UK zuordnung 2026-10-07 #1",
+                "bilanz": [
+                  "4 GEPLANT · 2 UNTERGEBRACHT · 0/4 FREI",
+                  "2 RESERVIERT, UNGENUTZT"
+                ],
+                "baustelle": "VT2609-B07 Kaiserslautern",
+                "marken": [],
+                "von": "2026-10-07",
+                "bis": "2026-10-31",
+                "geplant": "2",
+                "tatsaechlich": "1",
+                "hatBeenden": true
+              }
+            ],
+            "beendete": [
+              {
+                "haus": "🏠 VT2609-U01 Mannheim",
+                "baustelle": "BE-Probe Zuordnung",
+                "von": "2026-10-07",
+                "beendetZum": "2026-10-07",
+                "geplant": "0",
+                "id": "159c1835-63b7-4328-80ae-fac68d8fc91a",
+                "hatZurueck": true
+              },
+              {
+                "haus": "🏠 VT2609-U01 Mannheim",
+                "baustelle": "BE-Probe Zuordnung",
+                "von": "2026-10-07",
+                "beendetZum": "2026-10-07",
+                "geplant": "0",
+                "id": "0cc7bf78-ccf0-4193-b7c4-a3906e2e0e11",
+                "hatZurueck": true
+              },
+              {
+                "haus": "🏠 VT2609-U01 Mannheim",
+                "baustelle": "BE-Probe Zuordnung",
+                "von": "2026-10-07",
+                "beendetZum": "2026-10-07",
+                "geplant": "0",
+                "id": "bccf55b9-11c2-470a-a17f-b6a6c85d1569",
+                "hatZurueck": true
+              }
+            ],
+            "beendeteDa": true,
+            "beendeteOffen": false,
+            "anzahlAktiv": 9,
+            "anzahlBeendet": 3,
+            "formularDa": true
+          },
+          "grund": "impossible de fabriquer la Zuordnung d essai a clore (le ⏹ ne se joue jamais sur une Zuordnung du monde VT2609, qui porte une part de loyer) : le choix « Unterkunft » du formulaire n offre aucune maison",
           "be": [
             "unterkunft-zuordnung-beenden"
           ]
         },
         "geste:BE|unterkunft|unterkunft-zuordnung-wieder-oeffnen": {
-          "statut": "BLOCKED",
-          "lu": null,
-          "grund": "impossible de fabriquer la Zuordnung d essai close a rouvrir : aucune barre laterale (.side-nav) : ce compte ne rend pas le menu des profils de bureau",
+          "statut": "FAIL",
+          "lu": {
+            "zeile": {
+              "haus": "🏠 VT2609-U01 Mannheim",
+              "baustelle": "BE-Probe Zuordnung",
+              "von": "2026-10-07",
+              "beendetZum": "2026-10-07",
+              "geplant": "0",
+              "id": "0cc7bf78-ccf0-4193-b7c4-a3906e2e0e11",
+              "hatZurueck": true
+            },
+            "boite": {
+              "da": true,
+              "titel": "Zuordnung wieder öffnen — warum? (Pflicht)",
+              "text": "VT2609-U01 Mannheim · BE-Probe Zuordnung · 2026-10-07 → 2026-10-07",
+              "details": "Eine beendete Zuordnung trägt keinen Anteil der Miete mehr — die Baustelle zahlt nichts, das Haus steht in der Statistik leer. Beim Wiederöffnen gilt wieder das Ende, das vor der Beendigung eingetragen war.",
+              "label": "Grund *",
+              "labels": [
+                "Grund *"
+              ],
+              "bloecke": 1,
+              "feldDa": true,
+              "mehrzeilig": true,
+              "vorgabe": "",
+              "wortFeld": false,
+              "wort": null,
+              "wort_vorgabe": null,
+              "motiv_vor_wort": null,
+              "okLabel": "Wieder öffnen",
+              "ok_gesperrt": true,
+              "ok_titel": "Bitte das Pflichtfeld ausfüllen",
+              "gefahr": true,
+              "nach_eingabe": {
+                "ok_gesperrt": false,
+                "ok_titel": "",
+                "wert": "BE-Probe: irrtuemlich beendet, die Baustelle traegt ihren Anteil wieder [BE2609 · Bloc BE · Lot 2 · unterkunft-zuordnung-wieder-oeffnen · 2026-10-07]",
+                "wort_wert": null
+              },
+              "bestaetigt_mit": "Wieder öffnen",
+              "klick": true,
+              "weiter_gefragt": false,
+              "wort_gesetzt": null,
+              "pflicht_erzwungen": true,
+              "wort_verlangt": null
+            },
+            "apres": {
+              "nochAktiv": true,
+              "wieder": {
+                "baustelle": "BE-Probe Zuordnung",
+                "von": "2026-10-07",
+                "bis": "2026-10-07"
+              },
+              "beendetDa": true,
+              "beendete": [
+                {
+                  "baustelle": "BE-Probe Zuordnung",
+                  "bis": "2026-10-07"
+                }
+              ],
+              "aktiv": [
+                "VT2609-B02 Mannheim",
+                "VT2609-B07 Kaiserslautern",
+                "BE-Probe Zuordnung",
+                "BE-Probe Zuordnung",
+                "VT2609-B03 Karlsruhe",
+                "VT2609-B07 Kaiserslautern",
+                "VT2609-B04 Saarbrücken",
+                "VT2609-B06 Nürnberg",
+                "VT2609-B04 Saarbrücken",
+                "VT2609-B07 Kaiserslautern",
+                "VT2609-B07 Kaiserslautern"
+              ],
+              "inFlight": 0
+            },
+            "toasts": [
+              {
+                "typ": "ok",
+                "text": "Zuordnung wieder geöffnet — die Baustelle trägt ihren Anteil wieder",
+                "zeit": 1791360402710
+              }
+            ],
+            "antwort": {
+              "antwort": {
+                "typ": "ok",
+                "text": "Zuordnung wieder geöffnet — die Baustelle trägt ihren Anteil wieder",
+                "zeit": 1791360402710
+              },
+              "toasts": [
+                {
+                  "typ": "ok",
+                  "text": "Zuordnung wieder geöffnet — die Baustelle trägt ihren Anteil wieder",
+                  "zeit": 1791360402710
+                }
+              ],
+              "refus": null,
+              "stumm": false,
+              "nach_s": 11,
+              "schreibungen": null,
+              "wache_fehlt": false
+            }
+          },
+          "grund": "la porte a dit « Zuordnung wieder geöffnet — die Baustelle trägt ihren Anteil wieder » (ok, apres 11 s), et 45 s plus tard « BE-Probe Zuordnung » n est pas revenue dans la table active ou reste dans « Beendete Zuordnungen » (lu : {\"nochAktiv\":true,\"wieder\":{\"baustelle\":\"BE-Probe Zuordnung\",\"von\":\"2026-10-07\",\"bis\":\"2026-10-07\"},\"beendetDa\":true,\"beendete\":[{\"baustelle\":\"BE-Probe Zuordnung\",\"bis\":\"2026-10-07\"}],\"aktiv\":[\"VT2609-B02 Mannheim\",\"VT2609-B07 Kaiserslautern\",\"BE-Probe Zuordnung\",\"BE-Probe Zuordnung\",\"VT2609-B03 Karlsruhe\",\"VT2609-B07 Kaiserslautern\",\"VT2609-B04 Saarbrücken\",\"VT2609-B06 Nürnberg\",\"VT2609-B04 Saarbrücken\",\"VT2609-B07 Kaiserslautern\",\"VT2609-B07 Kaiserslautern\"],\"inFlight\":0})",
           "be": [
             "unterkunft-zuordnung-wieder-oeffnen"
           ]
         },
         "geste:BE|unterkunft|unterkunft-vertrag-beenden": {
-          "statut": "FAIL",
+          "statut": "PASS",
           "lu": {
-            "name": "📄 VT2609-U01 Mannheim · BE-Probe Vermieter",
+            "partner": "📄 VT2609-U01 Mannheim · BE-Probe Vermieter",
+            "tag_der_seite": "2026-10-07",
+            "antwort_der_tuer": {
+              "typ": "ok",
+              "text": "Vertrag beendet — bleibt dokumentiert.",
+              "zeit": 1791360475436
+            },
+            "antwort_nach_s": 18,
+            "boite": {
+              "da": true,
+              "titel": "Vertrag beenden?",
+              "text": "VT2609-U01 Mannheim · BE-Probe Vermieter",
+              "details": "Der Vertrag bleibt dokumentiert — nur die Laufzeit endet.",
+              "label": "Grund (Pflicht)",
+              "labels": [
+                "Grund (Pflicht)"
+              ],
+              "bloecke": 1,
+              "feldDa": true,
+              "mehrzeilig": false,
+              "vorgabe": "",
+              "wortFeld": false,
+              "wort": null,
+              "wort_vorgabe": null,
+              "motiv_vor_wort": null,
+              "okLabel": "Beenden",
+              "ok_gesperrt": true,
+              "ok_titel": "Bitte das Pflichtfeld ausfüllen",
+              "gefahr": true,
+              "nach_eingabe": {
+                "ok_gesperrt": false,
+                "ok_titel": "",
+                "wert": "BE-Probe: Mietende, Wohnung zurueckgegeben [BE2609 · Bloc BE · Lot 2 · unterkunft-vertrag-beenden · 2026-10-07]",
+                "wort_wert": null
+              },
+              "bestaetigt_mit": "Beenden",
+              "klick": true,
+              "weiter_gefragt": false,
+              "wort_gesetzt": null,
+              "pflicht_erzwungen": true,
+              "wort_verlangt": null
+            },
+            "motif_obligatoire": true,
+            "karte_geraeumt": true,
+            "status_pastille": {
+              "text": "BEENDET",
+              "klasse": "wchip slate"
+            },
+            "fakten": "📆 2026-10-01 → 2026-10-07 💡 Nebenkosten: 55,00 € 🔒 Kaution: 100,00 €",
+            "gesten_der_karte": [
+              "↺ Vertrag wieder öffnen"
+            ],
+            "hat_rueckweg": true,
+            "bleibt_lesbar": true,
+            "nach_neuladen": true,
             "schreibungen": {
               "erster": {
                 "ok": true,
@@ -150,28 +467,196 @@
               },
               "ok": true,
               "inFlight": 0
+            },
+            "uhr": {
+              "tag": "2026-10-07",
+              "gesetzt": false
             }
           },
-          "grund": "apres rechargement, l onglet Verträge n est pas revenu : aucune barre laterale (.side-nav) : ce compte ne rend pas le menu des profils de bureau",
+          "grund": "",
           "be": [
             "unterkunft-vertrag-beenden"
           ]
         },
         "geste:BE|unterkunft|unterkunft-zahlung-korrigieren": {
-          "statut": "BLOCKED",
-          "lu": null,
-          "grund": "impossible de fabriquer l echeance d essai deja encaissee (l argent d une echeance du monde ne se corrige pas pour une recette) : aucune barre laterale (.side-nav) : ce compte ne rend pas le menu des profils de bureau",
+          "statut": "PASS",
+          "lu": {
+            "partner": "📄 VT2609-U01 Mannheim · BE-Probe Vermieter",
+            "monat": "2026-10",
+            "antwort_der_tuer": {
+              "typ": "ok",
+              "text": "Zahlung korrigiert — der Unterschied bleibt lesbar ✓",
+              "zeit": 1791360512998
+            },
+            "antwort_nach_s": 3,
+            "boite_betrag": {
+              "da": true,
+              "titel": "Gezahlten Betrag korrigieren",
+              "text": "2026-10",
+              "details": "Der Soll-Betrag kommt aus dem Vertrag und bleibt unberührt — korrigiert wird nur das, was tatsächlich gezahlt wurde.",
+              "label": "Gezahlt € (Ist) *",
+              "labels": [
+                "Gezahlt € (Ist) *"
+              ],
+              "bloecke": 1,
+              "feldDa": true,
+              "mehrzeilig": false,
+              "vorgabe": "200",
+              "wortFeld": false,
+              "wort": null,
+              "wort_vorgabe": null,
+              "motiv_vor_wort": null,
+              "okLabel": "Weiter",
+              "ok_gesperrt": false,
+              "ok_titel": "",
+              "gefahr": true,
+              "nach_eingabe": {
+                "ok_gesperrt": false,
+                "ok_titel": "",
+                "wert": "150",
+                "wort_wert": null
+              },
+              "bestaetigt_mit": "Weiter",
+              "klick": true,
+              "weiter_gefragt": true,
+              "wort_gesetzt": null,
+              "pflicht_erzwungen": false,
+              "wort_verlangt": null
+            },
+            "boite_grund": {
+              "da": true,
+              "titel": "Warum wird der Betrag korrigiert? (Pflicht)",
+              "text": "200,00 € → 150,00 €",
+              "details": "",
+              "label": "Grund *",
+              "labels": [
+                "Grund *"
+              ],
+              "bloecke": 1,
+              "feldDa": true,
+              "mehrzeilig": false,
+              "vorgabe": "",
+              "wortFeld": false,
+              "wort": null,
+              "wort_vorgabe": null,
+              "motiv_vor_wort": null,
+              "okLabel": "Korrigieren",
+              "ok_gesperrt": true,
+              "ok_titel": "Bitte das Pflichtfeld ausfüllen",
+              "gefahr": true,
+              "nach_eingabe": {
+                "ok_gesperrt": false,
+                "ok_titel": "",
+                "wert": "BE-Probe: Anzahlung falsch eingetippt, 200,00 € statt 150 € [BE2609 · Bloc BE · Lot 2 · unterkunft-zahlung-korrigieren · 2026-10-07]",
+                "wort_wert": null
+              },
+              "bestaetigt_mit": "Korrigieren",
+              "klick": true,
+              "weiter_gefragt": false,
+              "wort_gesetzt": null,
+              "pflicht_erzwungen": true,
+              "wort_verlangt": null
+            },
+            "motif_obligatoire": true,
+            "vorgabe_war_der_ist": "200",
+            "vorher": {
+              "soll": "499,00 €",
+              "ist": "200,00 €",
+              "differenz": "299,00 €",
+              "stand": "TEILBEZAHLT"
+            },
+            "nachher": {
+              "soll": "499,00 €",
+              "ist": "150,00 €",
+              "differenz": "349,00 €",
+              "stand": "TEILBEZAHLT",
+              "standKlasse": "wchip amber"
+            },
+            "gesetzter_ist": 150,
+            "soll_unberuehrt": true,
+            "soll_gelesen": 499,
+            "differenz_stimmt": true,
+            "nach_neuladen": true,
+            "schreibungen": {
+              "erster": {
+                "ok": true,
+                "sekunden": 0,
+                "inFlight": 0
+              },
+              "zweiter": {
+                "ok": true,
+                "sekunden": 0,
+                "inFlight": 0
+              },
+              "ok": true,
+              "inFlight": 0
+            },
+            "uhr": {
+              "tag": "2026-10-07",
+              "gesetzt": false
+            }
+          },
+          "grund": "",
           "be": [
             "unterkunft-zahlung-korrigieren"
           ]
         },
         "geste:BE|unterkunft|unterkunft-schwarzes-brett": {
-          "statut": "BLOCKED",
-          "lu": null,
-          "grund": "aucune barre laterale (.side-nav) : ce compte ne rend pas le menu des profils de bureau",
+          "statut": "PASS",
+          "lu": {
+            "titel": "BE-Probe Bettenplan",
+            "abschnitt": "SCHWARZES BRETT",
+            "zielgruppen_im_wahlfeld": [
+              "alle",
+              "mitarbeiter",
+              "sakra",
+              "dispo"
+            ],
+            "gewaehlte_zielgruppe": "dispo",
+            "gueltig_bis": "2026-10-08",
+            "antwort_der_tuer": {
+              "typ": "ok",
+              "text": "Anschlag am Schwarzen Brett veröffentlicht",
+              "zeit": 1791360524960
+            },
+            "antwort_nach_s": 6,
+            "abschnitt_gewartet": {
+              "da": true,
+              "skelett": false,
+              "leiste": true,
+              "fehler": false
+            },
+            "aushaenge_vorher": 0,
+            "aushaenge_nachher": 9,
+            "zeile": "📌 BE-Probe Bettenplan DISPOSITION (ALLE PROFILE) bis 08.10.2026 ✎ × BE-Probe (VT2609, Bloc BE, Lot 2): Bettenplan der Unterkunft zur Ansicht. Dieser Aushang gehoert zur Bildschirmpruefung und laeuft morgen ab. p-rolle-unterkunft@josan-test.invalid · 07.10. 0/14 Disposition gelesen & verstanden ✓ ▸ 14 ohne Lesebestätig",
+            "nach_neuladen": true,
+            "schreibungen": {
+              "erster": {
+                "ok": true,
+                "sekunden": 1,
+                "inFlight": 0
+              },
+              "zweiter": {
+                "ok": true,
+                "sekunden": 0,
+                "inFlight": 0
+              },
+              "ok": true,
+              "inFlight": 0
+            },
+            "uhr": {
+              "tag": "2026-10-07",
+              "gesetzt": false
+            }
+          },
+          "grund": "",
           "be": [
             "unterkunft-schwarzes-brett"
           ]
+        },
+        "schreibungen_vor_schliessen": {
+          "sekunden": 1.5,
+          "noch_in_flug": 0
         }
       },
       "console_erreurs": [
@@ -180,9 +665,21 @@
         "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
         "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
         "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
         "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen"
       ],
-      "ladungen": 4
+      "ladungen": 6,
+      "console_absorbiert": [
+        {
+          "zeile": "[realtime] anschlaege : Kanal abgewiesen (CHANNEL_ERROR) — Echtzeit tot, Daten laufen nur noch über das 15-s-Netz Unauthorized: You do not have permissions to read from this Channel topic: anschlaege @ https://josan-app-staging.josan-cockpit.workers.dev/assets/index-DNveLhfq.js",
+          "warum": "n°342 (CLOSED) : le canal temps réel `app_state_rt` — souscrit une seule fois pour TOUTE l'app, par src/supabase.js — journalise son refus au niveau error PAR DÉCISION, pour qu'un canal mort cesse de ressembler à un canal vivant. Le filet des 15 s a été mesuré à l'écran en production (RETEST P2, 26.08) : les données passent, rien n'est perdu. La ligne n'accuse donc jamais le code de la sonde qu'elle traverse ; elle reste comptée au rapport, et un canal qui refuse sans arrêt franchit ce plafond et rougit."
+        }
+      ]
     }
   ],
   "verdict": "ROUGE",
@@ -194,7 +691,7 @@
     "lebt": true,
     "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
     "zustand": "angemeldet",
-    "sekunden": 2.2,
+    "sekunden": 1,
     "gesehen": {
       "seitenleiste": true,
       "maApp": false,
@@ -215,7 +712,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-23T19:32:24.000Z",
+    "echeance": "2026-09-23T21:12:11.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"
@@ -234,12 +731,12 @@
   },
   "takt_couloir_a_min": 180,
   "ladungen": {
-    "app": 5,
+    "app": 7,
     "garde": 1,
     "fremd": 0,
     "sondes_die_luden": 1,
-    "je_sonde": 4,
-    "hochrechnung_je_tag": 40,
+    "je_sonde": 6,
+    "hochrechnung_je_tag": 56,
     "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
     "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
   }

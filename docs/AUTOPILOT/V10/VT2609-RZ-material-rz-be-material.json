@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-17T13:32:42.683Z",
+  "joue_le": "2026-09-23T21:38:50.645Z",
   "rapport": "VT2609-RZ-material-rz-be-material.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-material --filtre rz-be-material",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -9,45 +9,3060 @@
     {
       "nom": "rz-be-material",
       "origine": "VT2609 · bloc BE (BE-PLAN.json, profil material)",
-      "verdict": "UEBERSPRUNGEN",
-      "assertions": [],
-      "mesures": {},
-      "console_erreurs": [],
-      "motif": "SANS MESURE : ecran INDECIS apres 311.9 s (etat « unentschieden »), JETON VALIDE dans le profil (jeton encore valide) — l'app n'a pas fini de se poser, la session n'est PAS declaree absente et aucun vert ne se rend sur ce lauf (K-1713)",
-      "ohne_messung": true
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "Administrator actif"
+        },
+        {
+          "ok": false,
+          "phrase": "BE|material|material-woche-position-editer · Material › Woche (bearbeiten) — éditer une position matérielle : FAIL — la position « BE-MAT1 Position 2026-10-07 » a ete posee et relue a l ecran, mais elle n est plus la apres rechargement : l ecriture du plan n a pas ete gardee par le serveur"
+        },
+        {
+          "ok": true,
+          "phrase": "BE|material|material-bedarf-historie · Material › Woche — « Bedarf aus der Historie » (prévision proposée) : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "BE|material|material-message-equipe-jour · Material › Woche — message au jour à l'équipe (MatTeamMsg) : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "BE|material|material-verlauf-filtrable · Material › Verlauf — consulter le journal du matériel (filtrable) : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "BE|material|material-artikel-anlegen · Material › Bestand & Radar — « + Artikel » (créer une fiche d'inventai : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "BE|material|material-artikel-modifier · Material › Bestand & Radar — modifier un article (formulaire ✎ / éditi : PASS"
+        },
+        {
+          "ok": false,
+          "phrase": "BE|material|material-artikel-supprimer · Material › Bestand & Radar — supprimer un article (🗑) : FAIL — le bouton « OK, löschen » reste ferme apres la saisie exigee"
+        },
+        {
+          "ok": true,
+          "phrase": "BE|material|material-nachbestell-radar · Material › Bestand & Radar — NACHBESTELL-RADAR (lecture) : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "BE|material|material-rueckgabe-radar · Material › Bestand & Radar — RÜCKGABE-RADAR (lecture + lien) : PASS"
+        },
+        {
+          "ok": false,
+          "phrase": "BE|material|material-kaskade-storno · Material › Bestand & Radar — kaskade « MATERIAL-AUSGANG ANNULLIERT » : BLOCKED — aucune semaine du selecteur ne porte une Schicht STORNIERT (`st-x`) : la cascade n a aucun fait a montrer. Les cartes rouges ou ambre rencontrees n ont pas ete retenues — `st-r` est aussi la classe d une Schicht seulement KRITISCH, et `st-a` celle d un « Problem » : ni l une ni l autre n est annulee au sens de `niemandVorOrt`, et le statut brut n est pas lisible a l ecran. Le profil `material` ne peut pas poser ce statut (il appartient au Kasten, DISPO_PLAN_SCHREIBT). Precondition a fabriquer par le pupitre : un jour Storniert sur une Baustelle, pose par l Einsatzleitung"
+        },
+        {
+          "ok": false,
+          "phrase": "BE|material|material-engpass-avant-einsatz · Material › Woche — alerte « Materialprüfung vor Einsatz erforderlich » : BLOCKED — l alerte Engpass n a pas pu etre exercee : VT2609-B01 FRANKFURT (article inconnu) : la porte du plan a refuse la position : Keine Berechtigung: Rolle „material“ hat kein Schreibrecht „Einsatztabelle“ — den Plan schreibt die Einsatzplanung · Keine Berechtigung: Rolle „material“ hat kein Schreibrecht „Einsatztabelle“ — den Plan schreibt die Einsatzplanung · Keine Berechtigung: Rolle „material“ hat kein Schreibrecht „Einsatztabelle“ — den Plan schreibt die Einsatzplanung · Keine Berechtigung: Rolle „material“ hat kein Schreibrecht „Einsatztabelle“ — den Plan schreibt die Einsatzplanung ; VT2609-B07 KAISERSLAUTERN (article inconnu) : la porte du plan a refuse la position : Keine Berechtigung: Rolle „material“ hat kein Schreibrecht „Einsatztabelle“ — den Plan schreibt die Einsatzplanung · Keine Berechtigung: Rolle „material“ hat kein Schreibrecht „Einsatztabelle“ — den Plan schreibt die Einsatzplanung · Keine Berechtigung: Rolle „material“ hat kein Schreibrecht „Einsatztabelle“ — den Plan schreibt die Einsatzplanung · Keine Berechtigung: Rolle „material“ hat kein Schreibrecht „Einsatztabelle“ — den Plan schreibt die Einsatzplanung ; VT2609-B01 FRANKFURT (article inconnu) : la porte du plan a refuse la position : Keine Berechtigung: Rolle „material“ hat kein Schreibrecht „Einsatztabelle“ — den Plan schreibt die Einsatzplanung · Keine Berechtigung: Rolle „material“ hat kein Schreibrecht „Einsatztabelle“ — den Plan schreibt die Einsatzplanung · Keine Berechtigung: Rolle „material“ hat kein Schreibrecht „Einsatztabelle“ — den Plan schreibt die Einsatzplanung · Keine Berechtigung: Rolle „material“ hat kein Schreibrecht „Einsatztabelle“ — den Plan schreibt die Einsatzplanung"
+        },
+        {
+          "ok": false,
+          "phrase": "BE|material|material-lage-bestandslage · Material › Lage & Analyse — BESTANDSLAGE (les neuf états réels) : BLOCKED — la porte du plan a refuse la position : Keine Berechtigung: Rolle „material“ hat kein Schreibrecht „Einsatztabelle“ — den Plan schreibt die Einsatzplanung · Keine Berechtigung: Rolle „material“ hat kein Schreibrecht „Einsatztabelle“ — den Plan schreibt die Einsatzplanung · Keine Berechtigung: Rolle „material“ hat kein Schreibrecht „Einsatztabelle“ — den Plan schreibt die Einsatzplanung · Keine Berechtigung: Rolle „material“ hat kein Schreibrecht „Einsatztabelle“ — den Plan schreibt die Einsatzplanung · Keine Berechtigung: Rolle „material“ hat kein Schreibrecht „Einsatztabelle“ — den Plan schreibt die Einsatzplanung"
+        },
+        {
+          "ok": false,
+          "phrase": "BE|material|material-lage-reutilisation · Material › Lage & Analyse — « Vor dem Neu-Ausgeben » (réutilisation) : BLOCKED — un residu marque « BE-MAT2 » d un lancement precedent n a pas pu etre retire : la boite ne se referme pas apres le clic (30 s)"
+        },
+        {
+          "ok": false,
+          "phrase": "BE|material|material-lage-cout-pour-rien · Material › Lage & Analyse — « Was das Material umsonst kostet » (perte : BLOCKED — la porte du plan a refuse la position : Keine Berechtigung: Rolle „material“ hat kein Schreibrecht „Einsatztabelle“ — den Plan schreibt die Einsatzplanung · Keine Berechtigung: Rolle „material“ hat kein Schreibrecht „Einsatztabelle“ — den Plan schreibt die Einsatzplanung · Keine Berechtigung: Rolle „material“ hat kein Schreibrecht „Einsatztabelle“ — den Plan schreibt die Einsatzplanung · Keine Berechtigung: Rolle „material“ hat kein Schreibrecht „Einsatztabelle“ — den Plan schreibt die Einsatzplanung · Keine Berechtigung: Rolle „material“ hat kein Schreibrecht „Einsatztabelle“ — den Plan schreibt die Einsatzplanung"
+        },
+        {
+          "ok": true,
+          "phrase": "BE|material|material-qr-scannen · Material-QR › Scannen — résoudre un code (caméra ou saisie manuelle) : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "BE|material|material-ausgeben-direkt · Material-QR › Artikel — Ausgeben (sortie directe vers un chantier) : PASS"
+        },
+        {
+          "ok": false,
+          "phrase": "BE|material|material-ausgeben-depot · Material-QR › Artikel — Ausgeben « am Ausgabeort ablegen » (remise dif : FAIL — le bouton ferme ne NOMME pas le champ manquant : le champ s appelle « FOTO DES ABLAGEORTS » et le motif dit « ⚠️ Fehlt: Foto des Ablageorts Fehlt: Foto des Ablageorts »"
+        },
+        {
+          "ok": true,
+          "phrase": "BE|material|material-zuruecknehmen-direkt · Material-QR › Artikel — Zurücknehmen (retour direct au comptoir) : PASS"
+        },
+        {
+          "ok": false,
+          "phrase": "BE|material|material-storno-position · QR-Verfolgung › Übersicht — « Ganze Position stornieren » & Journal ›  : BLOCKED — « RÜCKGABEN OFFEN » ne porte aucune carte exactement pour « VT2609 Verbrauchsmaterial » sur « BE-EL2 Probekasten 2026-10-07 » : la position a fermer n est pas a l ecran"
+        },
+        {
+          "ok": false,
+          "phrase": "BE|material|material-storno-aufheben · QR-Verfolgung › Journal — « ↺ Storno aufheben » : BLOCKED — precondition : la boite ne se referme pas apres le clic (30 s)"
+        },
+        {
+          "ok": false,
+          "phrase": "BE|material|material-transferieren · QR-Verfolgung › Übersicht / Bericht — « ⇄ Transferieren » (Baustelle → : FAIL — le Journal contredit le transfert : cible lue « BE-EL2 Probekasten 2026-10-07 » (attendu « BE-EL2 Probekasten 2026-10-07 »), source lue « VT2609-B07 Kaiserslautern » (attendu « VT2609-B07 KAISERSLAUTERN »), Menge lue « 2 » (attendu 2)"
+        },
+        {
+          "ok": false,
+          "phrase": "BE|material|material-sammel-rueckgabe · QR-Verfolgung › Übersicht — Sammel-Rückgabe (retour par exception) : FAIL — le selecteur de Sammel-Rückgabe refuse la Baustelle « VT2609-B01 FRANKFURT »"
+        },
+        {
+          "ok": true,
+          "phrase": "BE|material|material-rueckgabe-freigeben · QR-Verfolgung › Prüfung — « ✓ Freigeben » (une Rückgabe soumise par un : PASS"
+        },
+        {
+          "ok": false,
+          "phrase": "BE|material|material-rueckgabe-ablehnen · QR-Verfolgung › Prüfung — « Ablehnen » (une Rückgabe soumise, refusée) : BLOCKED — aucune Rückgabe n attend en Prüfung (`.mat-pruef-grid article` vide) : la precondition est une Rückgabe deposee AVEC PHOTO par un Mitarbeiter (ancre material-ma-rueckgabe-einreichen, lot material-4, sous un compte mNN) — le profil material ne peut pas la deposer a sa place"
+        },
+        {
+          "ok": false,
+          "phrase": "BE|material|material-rueckgabe-decision-changer · QR-Verfolgung › Prüfung — « ↩ Entscheidung ändern » (démentir une Frei : BLOCKED — les 11 decisions de « Zuletzt entschieden » ont toutes ete prises par le monde joue (aucun « 📝 » ne porte « BE-MAT3 ») : les dementir supprimerait la contre-ecriture d origine, en reposerait une autre a l heure reelle du jour et au nom du banc, effacerait le motif du vrai controleur et enverrait deux cloches a un vrai salarie — la porte ne rend pas la piece, elle la refabrique. Precondition manquante : une decision posee par ce lot (ancre material-rueckgabe-ablehnen, elle-meme suspendue a une Rückgabe marquee deposee par material-ma-rueckgabe-einreichen, lot material-4)"
+        },
+        {
+          "ok": false,
+          "phrase": "BE|material|material-vorschlaege-radar · QR-Verfolgung › Vorschläge — accepter / refuser un Vorschlag du radar : BLOCKED — aucun des 15 Vorschläge ouverts n a ete fabrique par ce lot. Refuser (ou accepter) un Vorschlag du monde joue ecrit une decision que l app ne sait PLUS retirer : pour « nachbestellen » et « ausgeben_geplant » la clef n a aucune composante de temps (logic.js:2302, 2338), l alerte de stock d un article reel de VT2609 serait eteinte pour toujours ; pour « rueckgabe_faellig » la clef couvre l occurrence courante, donc la relance d un materiel vraiment en retard sur un chantier du monde. Precondition manquante : un transfert de ce lot (ancre material-transferieren) dont la Baustelle cible rende l article ÜBERFÄLLIG le jour meme — c est-a-dire une cible dont l Einsatz est deja termine au plan"
+        },
+        {
+          "ok": true,
+          "phrase": "BE|material|material-nicht-angekommen · QR-Verfolgung › Journal — « ⚠ Nicht angekommen » (Fehlschlag) & la vei : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "BE|material|material-fehlschlag-aufheben · QR-Verfolgung › Journal — « ↺ Fehlschlag aufheben » : PASS"
+        },
+        {
+          "ok": false,
+          "phrase": "BE|material|material-menge-korrigieren · QR-Verfolgung › Journal — « ✎ Menge » (corriger la quantité d'une écri : FAIL — boite du nombre (« ➡ Ausgabe » de la cible) : la boite ne s est pas refermee apres la confirmation"
+        },
+        {
+          "ok": false,
+          "phrase": "BE|material|material-annahme-korrigieren · QR-Verfolgung › Journal — « ✎ Doch voll erhalten / Doch abgelehnt / Te : BLOCKED — aucune ligne du Journal ne porte les boutons « ✎ Doch voll erhalten / ✎ Doch abgelehnt / ✎ Teilannahme » : aucune remise « am Ausgabeort ablegen » n a encore ete REPONDUE. La precondition est le geste du Mitarbeiter « Übergabe am Einsatzort bestätigen » (ancre material-ma-uebergabe-bestaetigen, lot material-4, sous un compte mNN) : `uebergabeBestaetigen` est la seule porte qui pose une `annahme`, et elle n existe que dans MaterialMaBereich.jsx — le profil material ne peut pas repondre a la place d un homme"
+        },
+        {
+          "ok": false,
+          "phrase": "BE|material|material-verlust-melden · QR-Verfolgung › Journal — « ✖ Verlust » (l'objet perdu) : FAIL — 1re boite (Menge) : la boite ne se referme pas apres le clic (24 s)"
+        },
+        {
+          "ok": false,
+          "phrase": "BE|material|material-schaden-melden · QR-Verfolgung › Journal — « 💥 Schaden » (matériel détruit sur place) : FAIL — 1re boite (Menge) : la boite ne se referme pas apres le clic (24 s)"
+        },
+        {
+          "ok": false,
+          "phrase": "BE|material|material-journal-supprimer-ligne · QR-Verfolgung › Journal — 🗑 supprimer une ligne / réinitialiser tout  : FAIL — preparation (Menge) : la boite ne se referme pas apres le clic (24 s)"
+        },
+        {
+          "ok": false,
+          "phrase": "BE|material|material-etiketten-qr-einzel · QR-Verfolgung › Artikel — Étiquettes QR & « Individuelle QR-Codes je K : BLOCKED — le panneau « ◈ Individuelle QR-Codes je Kategorie » (`.mat-qr-settings`) n est pas rendu : il l est sous `admin` = istAdmin(drole), donc master ou chefin seulement (MaterialVerfolgung l.1536, App.jsx l.10276). La moitie « impression » de cette fiche est jouee et relue (planche lue, N etiquettes comptees) ; la moitie « interrupteur » demande un rejeu avec --spieler master"
+        },
+        {
+          "ok": false,
+          "phrase": "BE|material|material-ma-mitnehmen · Mitarbeiter › Material — « ➡ Mitnehmen » (scan QR pour prendre) : BLOCKED — coquille Mitarbeiter absente (`nav.tabbar` / `.maapp`). Cet ecran n appartient qu au salarie : la seule porte vers lui depuis un compte Disposition est `MaViewSwitch`, rendue sous `istAdmin(drole)` (App.jsx l.3075 ; roles.js l.504 : master ou chefin), et meme alors la vue est `nurLesen` (`maAnsichtSchreibrecht`, roles.js l.452) et le bouton porte MA_ANSICHT_SPERRWORT. Rejouer avec : be-lauf.mjs --profil material --spieler m01 --anker material-ma-mitnehmen"
+        },
+        {
+          "ok": false,
+          "phrase": "BE|material|material-ma-rueckgabe-einreichen · Mitarbeiter › Material — « Noch bei mir » › « ↩ Ins Lager zurückbringe : BLOCKED — coquille Mitarbeiter absente (`nav.tabbar` / `.maapp`) : la Rückgabe se soumet depuis le telephone du salarie, et la vue empruntee est `nurLesen` (n°303). Rejouer avec : be-lauf.mjs --profil material --spieler m01 --anker material-ma-rueckgabe-einreichen"
+        },
+        {
+          "ok": false,
+          "phrase": "BE|material|material-ma-uebergabe-bestaetigen · Mitarbeiter › Material — « Übergabe am Einsatzort bestätigen » (Alles  : BLOCKED — coquille Mitarbeiter absente (`nav.tabbar` / `.maapp`) : seul le destinataire peut se prononcer sur ce qu il a trouve sur place (n°303). Rejouer avec : be-lauf.mjs --profil material --spieler m01 --anker material-ma-uebergabe-bestaetigen"
+        },
+        {
+          "ok": false,
+          "phrase": "BE|material|material-ma-mein-verlauf · Mitarbeiter › Material — « Mein Verlauf » (lecture personnelle) : BLOCKED — coquille Mitarbeiter absente (`nav.tabbar` / `.maapp`) : « MEIN VERLAUF » est le registre PRIVE du salarie, rendu par `MaterialMaBereich` et nulle part ailleurs (App.jsx l.13624). Rejouer avec : be-lauf.mjs --profil material --spieler m01 --anker material-ma-mein-verlauf"
+        },
+        {
+          "ok": true,
+          "phrase": "BE|material|material-aushang-publier · Mitteilungen › Schwarzes Brett — publier / modifier / supprimer un Aus : PASS"
+        },
+        {
+          "ok": false,
+          "phrase": "BE|material|material-mitarbeiter-entfernt · Cascade — un Mitarbeiter est retiré du Datencenter alors qu'il porte d : BLOCKED — aucune position de « RÜCKGABEN OFFEN » ne porte la pastille ROUGE « 🚪 Empfänger entfernt », et cette ancre ne peut pas la faire naitre : l effet est ecrit par `materialRepository.mitarbeiterEntfernt`, appelee uniquement par la cascade du retrait d un salarie (Datencenter › Mitarbeiter, profils verwaltung / chefin / master). L ecran Material n offre aucun declencheur, et ce lot ne retire aucun des quinze hommes du monde joue (ordre du 13.09). Precondition a fabriquer par le pupitre : une Ausgabe ouverte au nom d un homme d essai, puis le retrait de cet homme au Datencenter ; l effet attendu est ce badge, SANS aucune ligne de Rückgabe (S33 : « rien ne se rend tout seul »)"
+        },
+        {
+          "ok": false,
+          "phrase": "12 erreur(s) console qu'aucune declaration n'attendait — la premiere : Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen"
+        }
+      ],
+      "mesures": {
+        "build_beim_start": {
+          "serviert": "DNveLhfq",
+          "seite": "DNveLhfq",
+          "nachgeladen": 0
+        },
+        "sprache": {
+          "gesetzt": false,
+          "vorher": "de",
+          "nachher": "de",
+          "grund": "déjà dans cette langue"
+        },
+        "bloc-be": {
+          "profil": "material",
+          "gefragt": 40,
+          "bekannt": 40
+        },
+        "navi_wahl_planung_material": {
+          "wo": "data-view",
+          "imGruppe": 7,
+          "imMenu": 13
+        },
+        "geste:BE|material|material-woche-position-editer": {
+          "statut": "FAIL",
+          "lu": {
+            "sofort": {
+              "tag": "2",
+              "tagLabel": "Mi",
+              "datum": "07.10.26",
+              "name": "BE-MAT1 Position 2026-10-07",
+              "menge": "7",
+              "status": "",
+              "statusLabel": "Automatisch: nicht im Bestand",
+              "herkunft": "QR · nicht im Bestand",
+              "standort": "Lager BE-Regal 3",
+              "standortPlatzhalter": "—",
+              "loeschen": true
+            },
+            "toastsNachEingabe": [
+              {
+                "typ": "err",
+                "text": "Keine Berechtigung: Rolle „material“ hat kein Schreibrecht „Einsatztabelle“ — den Plan schreibt die Einsatzplanung"
+              },
+              {
+                "typ": "err",
+                "text": "Keine Berechtigung: Rolle „material“ hat kein Schreibrecht „Einsatztabelle“ — den Plan schreibt die Einsatzplanung"
+              },
+              {
+                "typ": "err",
+                "text": "Keine Berechtigung: Rolle „material“ hat kein Schreibrecht „Einsatztabelle“ — den Plan schreibt die Einsatzplanung"
+              },
+              {
+                "typ": "err",
+                "text": "Keine Berechtigung: Rolle „material“ hat kein Schreibrecht „Einsatztabelle“ — den Plan schreibt die Einsatzplanung"
+              },
+              {
+                "typ": "err",
+                "text": "Keine Berechtigung: Rolle „material“ hat kein Schreibrecht „Einsatztabelle“ — den Plan schreibt die Einsatzplanung"
+              }
+            ],
+            "schreibungen": {
+              "ok": true,
+              "sekunden": 2.6,
+              "inFlight": 0
+            },
+            "zeilenNachLaden": [
+              {
+                "titel": "VT2609-B01 FRANKFURT",
+                "zeilen": []
+              },
+              {
+                "titel": "VT2609-B07 KAISERSLAUTERN",
+                "zeilen": []
+              },
+              {
+                "titel": "VT2609-B01 FRANKFURT",
+                "zeilen": []
+              },
+              {
+                "titel": "VT2609-B05 DARMSTADT",
+                "zeilen": []
+              },
+              {
+                "titel": "VT2609-B02 MANNHEIM",
+                "zeilen": []
+              },
+              {
+                "titel": "VT2609-B07 KAISERSLAUTERN",
+                "zeilen": []
+              },
+              {
+                "titel": "VT2609-B03 KARLSRUHE",
+                "zeilen": []
+              },
+              {
+                "titel": "VT2609-B04 SAARBRÜCKEN",
+                "zeilen": []
+              },
+              {
+                "titel": "VT2609-B03 KARLSRUHE",
+                "zeilen": []
+              },
+              {
+                "titel": "VT2609-B07 KAISERSLAUTERN",
+                "zeilen": []
+              },
+              {
+                "titel": "VT2609-B04 SAARBRÜCKEN",
+                "zeilen": []
+              },
+              {
+                "titel": "VT2609-B06 NÜRNBERG",
+                "zeilen": []
+              },
+              {
+                "titel": "VT2609-B05 DARMSTADT",
+                "zeilen": []
+              },
+              {
+                "titel": "VT2609-B05 DARMSTADT",
+                "zeilen": []
+              },
+              {
+                "titel": "VT2609-B01 FRANKFURT",
+                "zeilen": []
+              },
+              {
+                "titel": "VT2609-B01 FRANKFURT",
+                "zeilen": []
+              },
+              {
+                "titel": "VT2609-B01 FRANKFURT",
+                "zeilen": []
+              },
+              {
+                "titel": "VT2609-B02 MANNHEIM",
+                "zeilen": []
+              },
+              {
+                "titel": "VT2609-B06 NÜRNBERG",
+                "zeilen": []
+              },
+              {
+                "titel": "VT2609-B03 KARLSRUHE",
+                "zeilen": []
+              },
+              {
+                "titel": "VT2609-B02 MANNHEIM",
+                "zeilen": []
+              },
+              {
+                "titel": "VT2609-B02 MANNHEIM",
+                "zeilen": []
+              },
+              {
+                "titel": "VT2609-B03 KARLSRUHE",
+                "zeilen": []
+              },
+              {
+                "titel": "VT2609-B04 SAARBRÜCKEN",
+                "zeilen": []
+              },
+              {
+                "titel": "VT2609-B04 SAARBRÜCKEN",
+                "zeilen": []
+              },
+              {
+                "titel": "VT2609-B06 NÜRNBERG",
+                "zeilen": []
+              },
+              {
+                "titel": "BE-S63-TL PROBE-KASTEN",
+                "zeilen": []
+              },
+              {
+                "titel": "BE-EL2 PROBEKASTEN 2026-10-07",
+                "zeilen": [
+                  "VT2609 BE · Probe 20260923T194829"
+                ]
+              }
+            ]
+          },
+          "grund": "la position « BE-MAT1 Position 2026-10-07 » a ete posee et relue a l ecran, mais elle n est plus la apres rechargement : l ecriture du plan n a pas ete gardee par le serveur",
+          "be": [
+            "material-woche-position-editer"
+          ]
+        },
+        "geste:BE|material|material-bedarf-historie": {
+          "statut": "PASS",
+          "lu": {
+            "baustelle": "VT2609-B01 FRANKFURT",
+            "woche": "KW 41 · 05.10-11.10.26",
+            "vorbedingung": "position « BE-MAT1 Historie 2026-10-07 » semee sur le meme chantier dans la semaine KW 39 · 21.09-27.09.26",
+            "panelKopf": "📋 Vorschlag aus ähnlichen Einsätzen",
+            "vorschlaege": [
+              {
+                "text": "2× BE-MAT1 Historie 2026-10-07",
+                "quelle": "Ø aus 1 ähnlichen Baustelle(n)",
+                "knopf": "+ übernehmen"
+              }
+            ],
+            "alleUebernehmenAngeboten": true,
+            "uebernommen": {
+              "vorschlag": "2× BE-MAT1 Historie 2026-10-07",
+              "quelle": "Ø aus 1 ähnlichen Baustelle(n)",
+              "zeileImPlan": {
+                "name": "BE-MAT1 Historie 2026-10-07",
+                "menge": "2"
+              }
+            },
+            "zeilenVorher": [
+              {
+                "titel": "VT2609-B01 FRANKFURT",
+                "zeilen": []
+              },
+              {
+                "titel": "VT2609-B07 KAISERSLAUTERN",
+                "zeilen": []
+              },
+              {
+                "titel": "VT2609-B01 FRANKFURT",
+                "zeilen": []
+              },
+              {
+                "titel": "VT2609-B05 DARMSTADT",
+                "zeilen": []
+              },
+              {
+                "titel": "VT2609-B02 MANNHEIM",
+                "zeilen": []
+              },
+              {
+                "titel": "VT2609-B07 KAISERSLAUTERN",
+                "zeilen": []
+              },
+              {
+                "titel": "VT2609-B03 KARLSRUHE",
+                "zeilen": []
+              },
+              {
+                "titel": "VT2609-B04 SAARBRÜCKEN",
+                "zeilen": []
+              },
+              {
+                "titel": "VT2609-B03 KARLSRUHE",
+                "zeilen": []
+              },
+              {
+                "titel": "VT2609-B07 KAISERSLAUTERN",
+                "zeilen": []
+              },
+              {
+                "titel": "VT2609-B04 SAARBRÜCKEN",
+                "zeilen": []
+              },
+              {
+                "titel": "VT2609-B06 NÜRNBERG",
+                "zeilen": []
+              },
+              {
+                "titel": "VT2609-B05 DARMSTADT",
+                "zeilen": []
+              },
+              {
+                "titel": "VT2609-B05 DARMSTADT",
+                "zeilen": []
+              },
+              {
+                "titel": "VT2609-B01 FRANKFURT",
+                "zeilen": []
+              },
+              {
+                "titel": "VT2609-B01 FRANKFURT",
+                "zeilen": []
+              },
+              {
+                "titel": "VT2609-B01 FRANKFURT",
+                "zeilen": []
+              },
+              {
+                "titel": "VT2609-B02 MANNHEIM",
+                "zeilen": []
+              },
+              {
+                "titel": "VT2609-B06 NÜRNBERG",
+                "zeilen": []
+              },
+              {
+                "titel": "VT2609-B03 KARLSRUHE",
+                "zeilen": []
+              },
+              {
+                "titel": "VT2609-B02 MANNHEIM",
+                "zeilen": []
+              },
+              {
+                "titel": "VT2609-B02 MANNHEIM",
+                "zeilen": []
+              },
+              {
+                "titel": "VT2609-B03 KARLSRUHE",
+                "zeilen": []
+              },
+              {
+                "titel": "VT2609-B04 SAARBRÜCKEN",
+                "zeilen": []
+              },
+              {
+                "titel": "VT2609-B04 SAARBRÜCKEN",
+                "zeilen": []
+              },
+              {
+                "titel": "VT2609-B06 NÜRNBERG",
+                "zeilen": []
+              },
+              {
+                "titel": "BE-S63-TL PROBE-KASTEN",
+                "zeilen": []
+              },
+              {
+                "titel": "BE-EL2 PROBEKASTEN 2026-10-07",
+                "zeilen": [
+                  "VT2609 BE · Probe 20260923T194829"
+                ]
+              }
+            ],
+            "zeilenNachher": [
+              {
+                "titel": "VT2609-B01 FRANKFURT",
+                "zeilen": [
+                  "BE-MAT1 Historie 2026-10-07"
+                ]
+              },
+              {
+                "titel": "VT2609-B07 KAISERSLAUTERN",
+                "zeilen": []
+              },
+              {
+                "titel": "VT2609-B01 FRANKFURT",
+                "zeilen": []
+              },
+              {
+                "titel": "VT2609-B05 DARMSTADT",
+                "zeilen": []
+              },
+              {
+                "titel": "VT2609-B02 MANNHEIM",
+                "zeilen": []
+              },
+              {
+                "titel": "VT2609-B07 KAISERSLAUTERN",
+                "zeilen": []
+              },
+              {
+                "titel": "VT2609-B03 KARLSRUHE",
+                "zeilen": []
+              },
+              {
+                "titel": "VT2609-B04 SAARBRÜCKEN",
+                "zeilen": []
+              },
+              {
+                "titel": "VT2609-B03 KARLSRUHE",
+                "zeilen": []
+              },
+              {
+                "titel": "VT2609-B07 KAISERSLAUTERN",
+                "zeilen": []
+              },
+              {
+                "titel": "VT2609-B04 SAARBRÜCKEN",
+                "zeilen": []
+              },
+              {
+                "titel": "VT2609-B06 NÜRNBERG",
+                "zeilen": []
+              },
+              {
+                "titel": "VT2609-B05 DARMSTADT",
+                "zeilen": []
+              },
+              {
+                "titel": "VT2609-B05 DARMSTADT",
+                "zeilen": []
+              },
+              {
+                "titel": "VT2609-B01 FRANKFURT",
+                "zeilen": []
+              },
+              {
+                "titel": "VT2609-B01 FRANKFURT",
+                "zeilen": []
+              },
+              {
+                "titel": "VT2609-B01 FRANKFURT",
+                "zeilen": []
+              },
+              {
+                "titel": "VT2609-B02 MANNHEIM",
+                "zeilen": []
+              },
+              {
+                "titel": "VT2609-B06 NÜRNBERG",
+                "zeilen": []
+              },
+              {
+                "titel": "VT2609-B03 KARLSRUHE",
+                "zeilen": []
+              },
+              {
+                "titel": "VT2609-B02 MANNHEIM",
+                "zeilen": []
+              },
+              {
+                "titel": "VT2609-B02 MANNHEIM",
+                "zeilen": []
+              },
+              {
+                "titel": "VT2609-B03 KARLSRUHE",
+                "zeilen": []
+              },
+              {
+                "titel": "VT2609-B04 SAARBRÜCKEN",
+                "zeilen": []
+              },
+              {
+                "titel": "VT2609-B04 SAARBRÜCKEN",
+                "zeilen": []
+              },
+              {
+                "titel": "VT2609-B06 NÜRNBERG",
+                "zeilen": []
+              },
+              {
+                "titel": "BE-S63-TL PROBE-KASTEN",
+                "zeilen": []
+              },
+              {
+                "titel": "BE-EL2 PROBEKASTEN 2026-10-07",
+                "zeilen": [
+                  "VT2609 BE · Probe 20260923T194829"
+                ]
+              }
+            ],
+            "geraeumt": {
+              "uebernommeneZeile": "retiree",
+              "entfernt": 0
+            },
+            "saatGeraeumt": {
+              "entfernt": 1
+            },
+            "hinweis": "la fiche note que l ecran utilise sa variante inline de la prevision, pas `bedarfPrognose` par personne et par fonction : la provenance lue ici le montre (« Ø aus n ähnlichen Baustelle(n) »)"
+          },
+          "grund": "",
+          "be": [
+            "material-bedarf-historie"
+          ]
+        },
+        "navi_wahl_kommunikation_mitteilungen": {
+          "wo": "data-view",
+          "imGruppe": 1,
+          "imMenu": 13
+        },
+        "geste:BE|material|material-message-equipe-jour": {
+          "statut": "PASS",
+          "lu": {
+            "baustelle": "VT2609-B01 FRANKFURT",
+            "woche": "KW 41 · 05.10-11.10.26",
+            "tageAngeboten": [
+              {
+                "wert": "0",
+                "text": "Mo 05.10.26"
+              }
+            ],
+            "tagGewaehlt": "0",
+            "teamPlatzhalter": "An das Team des Tages (1 MA: M03) …",
+            "teamGroesse": 1,
+            "teamVornamen": [
+              "M03"
+            ],
+            "gesendet": "BE-MAT1 Handschuhe mitbringen 2026-10-07 62326",
+            "feldNachSenden": "",
+            "toasts": [
+              {
+                "typ": "ok",
+                "text": "Material-Mitteilung an 1 MA (Mo) gesendet"
+              }
+            ],
+            "geoeffneteFaeden": [
+              {
+                "name": "M03 Camille Perrin",
+                "blasen": 1
+              }
+            ],
+            "imFaden": {
+              "mitarbeiter": "M03 Camille Perrin",
+              "bulle": {
+                "wer": "DISPOSITION",
+                "text": "📦 MATERIAL · VT2609-B01 Frankfurt · Montag 05.10.26: BE-MAT1 Handschuhe mitbringen 2026-10-07 62326",
+                "thema": "MATERIAL"
+              }
+            },
+            "hinweis": "le prefixe « 📦 MATERIAL · » et le sujet de la pastille prouvent que le message est bien `topic:\"material\"`, from:\"dispo\" (fiche S94)"
+          },
+          "grund": "",
+          "be": [
+            "material-message-equipe-jour"
+          ]
+        },
+        "geste:BE|material|material-verlauf-filtrable": {
+          "statut": "PASS",
+          "lu": {
+            "titel": "MATERIAL-VERLAUF — ALLE WOCHEN",
+            "perioden": [
+              "Tag",
+              "Woche",
+              "Monat",
+              "Jahr",
+              "Alle"
+            ],
+            "gesamtEintraege": 61,
+            "ersteZeilen": [
+              {
+                "quelle": "19.10-25.10.26",
+                "zeitpunkt": "Di 20.10.26",
+                "aktion": "Planung",
+                "baustelle": "VT2609-B04 Saarbrücken",
+                "material": "VT2609 BE · Probe 20260917T060623",
+                "menge": "2 Set",
+                "status": "nicht im Bestand",
+                "standort": "—",
+                "doku": "",
+                "foto": false
+              },
+              {
+                "quelle": "12.10-18.10.26",
+                "zeitpunkt": "Di 13.10.26",
+                "aktion": "Planung",
+                "baustelle": "VT2609-B04 Saarbrücken",
+                "material": "VT2609 BE · Probe 20260917T060623",
+                "menge": "2 Set",
+                "status": "nicht im Bestand",
+                "standort": "—",
+                "doku": "",
+                "foto": false
+              },
+              {
+                "quelle": "05.10-11.10.26",
+                "zeitpunkt": "Do 08.10.26",
+                "aktion": "Planung",
+                "baustelle": "BE-EL2 Probekasten 2026-10-07",
+                "material": "VT2609 BE · Probe 20260923T194829",
+                "menge": "2 Set",
+                "status": "nicht im Bestand",
+                "standort": "—",
+                "doku": "",
+                "foto": false
+              }
+            ],
+            "quellen": [
+              "19.10-25.10.26",
+              "12.10-18.10.26",
+              "05.10-11.10.26",
+              "QR"
+            ],
+            "statusProbe": {
+              "gewaehlt": "Rückgabe in Prüfung",
+              "etikett": "Rückgabe in Prüfung",
+              "treffer": 11,
+              "zeilen": 11,
+              "fremdeZeilen": []
+            },
+            "sucheProbe": {
+              "begriff": "VT2609 BE · Probe 20260917T060623",
+              "treffer": 2,
+              "zeilen": 2,
+              "mitBegriff": 2
+            },
+            "bordNichtsGefunden": true,
+            "periodeProbe": {
+              "periode": "Tag [on] · Woche · Monat · Jahr · Alle",
+              "anker": "2026-10-07",
+              "ankerImFeld": "2026-10-07",
+              "treffer": 10,
+              "zeilen": 10,
+              "titel": "MATERIAL-VERLAUF — 07.10.2026",
+              "beispiel": {
+                "quelle": "QR",
+                "zeitpunkt": "QR 07.10.26 10:19",
+                "aktion": "Rückgabe p-rolle-chefin@josan-test.invalid",
+                "baustelle": "VT2609-B01 Frankfurt",
+                "material": "VT2609 ATWS-Set",
+                "menge": "1",
+                "status": "im Lager",
+                "standort": "Lager",
+                "doku": "einsatzbereit · Storno der Ausgabe — VT2609 · bloc BE (gf) — Storno zur Prüfung der Administrator-Werkzeuge — wird sofort wieder aufgehoben",
+                "foto": false
+              },
+              "zeilenOhneLesbaresDatum": 0,
+              "falscherTag": [],
+              "andereTageUnterAlle": 51
+            },
+            "foto": {
+              "geoeffnet": false,
+              "titel": null,
+              "geklickt": true
+            },
+            "hinweis": "le filtre de statut se prouve ligne a ligne (la colonne Status est affichee) ; la recherche porte aussi sur des champs non affiches (wer, notiz), elle se prouve par son bord et par le compte"
+          },
+          "grund": "",
+          "be": [
+            "material-verlauf-filtrable"
+          ]
+        },
+        "geste:BE|material|material-artikel-anlegen": {
+          "statut": "PASS",
+          "lu": {
+            "artikel": "BE-MAT1 Prüfartikel 2026-10-07",
+            "formularFelder": [
+              "Bezeichnung",
+              "Kategorie",
+              "Gruppe",
+              "Einheit",
+              "Gesamtbestand",
+              "Mindestbestand",
+              "Wert € / Einheit",
+              "Standort im Lager",
+              "Lager",
+              "Anzahl Einzel-QR (optional)"
+            ],
+            "bordOhneName": {
+              "toast": "Name ist Pflicht",
+              "formularBleibtOffen": true,
+              "erkannt": true
+            },
+            "toasts": [
+              {
+                "typ": "ok",
+                "text": "✓ Artikel gespeichert"
+              }
+            ],
+            "zeileSofort": {
+              "name": "BE-MAT1 Prüfartikel 2026-10-07",
+              "zelleName": "BE-MAT1 Prüfartikel 2026-10-07",
+              "marken": [],
+              "kategorie": "Werkzeug & Geräte",
+              "gruppe": "BE-Prüfung",
+              "gesamt": "6 Stück",
+              "draussen": "–",
+              "defekt": "–",
+              "verfuegbar": "6",
+              "mindest": "2",
+              "wert": "12,50 €",
+              "standort": "Lager BE-Regal 3",
+              "aktionen": 2
+            },
+            "zeileNachRechargement": {
+              "name": "BE-MAT1 Prüfartikel 2026-10-07",
+              "zelleName": "BE-MAT1 Prüfartikel 2026-10-07",
+              "marken": [],
+              "kategorie": "Werkzeug & Geräte",
+              "gruppe": "BE-Prüfung",
+              "gesamt": "6 Stück",
+              "draussen": "–",
+              "defekt": "–",
+              "verfuegbar": "6",
+              "mindest": "2",
+              "wert": "12,50 €",
+              "standort": "Lager BE-Regal 3",
+              "aktionen": 2
+            },
+            "kacheln": [
+              {
+                "was": "ARTIKEL IM LAGER",
+                "wert": "32"
+              },
+              {
+                "was": "AKTUELL DRAUSSEN",
+                "wert": "47"
+              },
+              {
+                "was": "UNTER MINDEST",
+                "wert": "0"
+              },
+              {
+                "was": "LAGERWERT",
+                "wert": "22975,00 €"
+              }
+            ],
+            "anzahlVorher": 31,
+            "anzahlNachher": 32,
+            "geraeumtVorher": {
+              "weg": []
+            },
+            "hinweis": "l article reste en place pour les ancres S95 (modifier) et S96 (supprimer) : c est cette derniere qui le retire, par le geste que le document decrit"
+          },
+          "grund": "",
+          "be": [
+            "material-artikel-anlegen"
+          ]
+        },
+        "geste:BE|material|material-artikel-modifier": {
+          "statut": "PASS",
+          "lu": {
+            "artikel": "BE-MAT1 Prüfartikel 2026-10-07",
+            "vorher": {
+              "name": "BE-MAT1 Prüfartikel 2026-10-07",
+              "zelleName": "BE-MAT1 Prüfartikel 2026-10-07",
+              "marken": [],
+              "kategorie": "Werkzeug & Geräte",
+              "gruppe": "BE-Prüfung",
+              "gesamt": "6 Stück",
+              "draussen": "–",
+              "defekt": "–",
+              "verfuegbar": "6",
+              "mindest": "2",
+              "wert": "12,50 €",
+              "standort": "Lager BE-Regal 3",
+              "aktionen": 2
+            },
+            "vorbefuellt": [
+              {
+                "etikett": "Bezeichnung",
+                "wert": "BE-MAT1 Prüfartikel 2026-10-07"
+              },
+              {
+                "etikett": "Kategorie",
+                "wert": "werkzeug"
+              },
+              {
+                "etikett": "Gruppe",
+                "wert": "BE-Prüfung"
+              },
+              {
+                "etikett": "Einheit",
+                "wert": "Stück"
+              },
+              {
+                "etikett": "Gesamtbestand",
+                "wert": "6"
+              },
+              {
+                "etikett": "Mindestbestand",
+                "wert": "2"
+              },
+              {
+                "etikett": "Wert € / Einheit",
+                "wert": "12.5"
+              },
+              {
+                "etikett": "Standort im Lager",
+                "wert": "Lager BE-Regal 3"
+              },
+              {
+                "etikett": "Lager",
+                "wert": "baustelle"
+              },
+              {
+                "etikett": "Anzahl Einzel-QR (optional)",
+                "wert": "3"
+              }
+            ],
+            "toasts": [
+              {
+                "typ": "ok",
+                "text": "✓ Artikel gespeichert"
+              }
+            ],
+            "nachRechargement": {
+              "name": "BE-MAT1 Prüfartikel 2026-10-07",
+              "zelleName": "BE-MAT1 Prüfartikel 2026-10-07NACHBESTELLEN",
+              "marken": [
+                "NACHBESTELLEN"
+              ],
+              "kategorie": "Werkzeug & Geräte",
+              "gruppe": "BE-Prüfung",
+              "gesamt": "6 Stück",
+              "draussen": "–",
+              "defekt": "–",
+              "verfuegbar": "6",
+              "mindest": "9",
+              "wert": "33,40 €",
+              "standort": "Lager BE-Regal 9",
+              "aktionen": 2
+            },
+            "pastilleUnterMindest": true,
+            "markenDerZeile": [
+              "NACHBESTELLEN"
+            ],
+            "erscheintImNachbestellRadar": true,
+            "schnellbearbeitung": {
+              "moeglich": false,
+              "befund": "la porte `materialRepository.inventarFeld` (repository.js l.211) est exposee par le hook (src/modules/material/hooks.js l.45) mais AUCUN ecran ne l appelle : dans la table de l INVENTAR, Gesamt, Mindest et Wert sont rendus en texte (`<td class=\"r mono\">`, App.jsx l.10344-10352), sans champ de saisie. L edition rapide decrite par la fiche n a donc pas d ecran ; seule la porte du formulaire est atteignable"
+            },
+            "glockeNichtGelesen": "la fiche annonce « Si bestand passe sous mindest : cloche immediate ». Cette recette EXIGE les deux effets visibles sur l ecran Material (la pastille `.wchip` de la ligne et la reprise au NACHBESTELL-RADAR) mais N A PAS relu la cloche elle-meme : elle vit hors de cet ecran. Le verdict ne porte donc pas sur la notification",
+            "hinweis": "la fiche decrit DEUX portes ; une seule a un ecran, et c est elle qui est jouee"
+          },
+          "grund": "",
+          "be": [
+            "material-artikel-modifier"
+          ]
+        },
+        "geste:BE|material|material-artikel-supprimer": {
+          "statut": "FAIL",
+          "lu": {
+            "zeile": {
+              "name": "BE-MAT1 Prüfartikel 2026-10-07",
+              "zelleName": "BE-MAT1 Prüfartikel 2026-10-07NACHBESTELLEN",
+              "marken": [
+                "NACHBESTELLEN"
+              ],
+              "kategorie": "Werkzeug & Geräte",
+              "gruppe": "BE-Prüfung",
+              "gesamt": "6 Stück",
+              "draussen": "–",
+              "defekt": "–",
+              "verfuegbar": "6",
+              "mindest": "9",
+              "wert": "33,40 €",
+              "standort": "Lager BE-Regal 9",
+              "aktionen": 2
+            },
+            "frage": {
+              "titel": "Artikel wirklich aus dem Inventar entfernen?",
+              "text": "BE-MAT1 Prüfartikel 2026-10-07 · Bestand 6 Stück",
+              "details": "0 Bewegung(en) · 0 Rückgabe(n) verschwinden mit dem Artikel Nur über ein Backup wiederherstellbar. Dieser Schritt ist unwiderruflich.",
+              "wortVerlangt": null,
+              "freitext": true,
+              "okLabel": "OK, löschen",
+              "okGesperrt": true
+            }
+          },
+          "grund": "le bouton « OK, löschen » reste ferme apres la saisie exigee",
+          "be": [
+            "material-artikel-supprimer"
+          ]
+        },
+        "geste:BE|material|material-nachbestell-radar": {
+          "statut": "PASS",
+          "lu": {
+            "titel": "NACHBESTELL-RADAR (1)",
+            "anzahlImTitel": 1,
+            "ausWelt": {
+              "titel": "NACHBESTELL-RADAR (1)",
+              "zahl": 1,
+              "zeilen": [
+                "📦 BE-MAT1 Prüfartikel 2026-10-07 · Verfügbar 6 < Mindest 9 — fehlen 3 Stück"
+              ],
+              "bord": false
+            },
+            "vorbedingung": "le monde porte deja des articles sous leur seuil",
+            "zeilen": [
+              "📦 BE-MAT1 Prüfartikel 2026-10-07 · Verfügbar 6 < Mindest 9 — fehlen 3 Stück"
+            ],
+            "recoupementMitInventar": [
+              {
+                "zeile": "📦 BE-MAT1 Prüfartikel 2026-10-07 · Verfügbar 6 < Mindest 9 — fehlen 3 Stück",
+                "artikel": "BE-MAT1 Prüfartikel 2026-10-07",
+                "verfuegbar": "6",
+                "mindest": "9",
+                "stimmt": true
+              }
+            ],
+            "bordAlleUeberMindest": false,
+            "kacheln": [
+              {
+                "was": "ARTIKEL IM LAGER",
+                "wert": "32"
+              },
+              {
+                "was": "AKTUELL DRAUSSEN",
+                "wert": "47"
+              },
+              {
+                "was": "UNTER MINDEST",
+                "wert": "1"
+              },
+              {
+                "was": "LAGERWERT",
+                "wert": "23100,40 €"
+              }
+            ],
+            "geraeumt": null,
+            "hinweis": "le Verfügbar de la table est `artikelStand().imLager` (Gesamt moins Draußen moins Defekt), recalcule a chaque rendu : c est lui que le radar compare au Mindest, jamais un compteur fige"
+          },
+          "grund": "",
+          "be": [
+            "material-nachbestell-radar"
+          ]
+        },
+        "geste:BE|material|material-rueckgabe-radar": {
+          "statut": "PASS",
+          "lu": {
+            "titel": "RÜCKGABE-RADAR (14) — DRAUSSEN: 290,00 €",
+            "anzahl": 14,
+            "wertDraussenImTitel": "DRAUSSEN: 290,00 €",
+            "zeilen": [
+              {
+                "text": "VT2609 Absperrmaterial · 4 draußen (VT2609-B01 Frankfurt · seit 24.09.26) — letzter Stand älter als 7 Tage",
+                "grund": "letzter Stand älter als 7 Tage"
+              },
+              {
+                "text": "VT2609 Signalmittel · 3 draußen (VT2609-B01 Frankfurt · seit 24.09.26) — letzter Stand älter als 7 Tage",
+                "grund": "letzter Stand älter als 7 Tage"
+              },
+              {
+                "text": "VT2609 Warnmittel · 4 draußen (VT2609-B05 Darmstadt · seit 24.09.26) — letzter Stand älter als 7 Tage",
+                "grund": "letzter Stand älter als 7 Tage"
+              },
+              {
+                "text": "VT2609 Warnmittel · 1 draußen (VT2609-B01 Frankfurt · seit 25.09.26) — letzter Stand älter als 7 Tage",
+                "grund": "letzter Stand älter als 7 Tage"
+              },
+              {
+                "text": "VT2609 Verbrauchsmaterial · 1 draußen (VT2609-B01 Frankfurt · seit 25.09.26) — letzter Stand älter als 7 Tage",
+                "grund": "letzter Stand älter als 7 Tage"
+              },
+              {
+                "text": "VT2609 Verbrauchsmaterial · 4 draußen (VT2609-B02 Mannheim · seit 25.09.26) — letzter Stand älter als 7 Tage",
+                "grund": "letzter Stand älter als 7 Tage"
+              },
+              {
+                "text": "VT2609 Absperrmaterial · 3 draußen (VT2609-B03 Karlsruhe · seit 25.09.26) — letzter Stand älter als 7 Tage",
+                "grund": "letzter Stand älter als 7 Tage"
+              },
+              {
+                "text": "VT2609 Signalmittel · 2 draußen (VT2609-B05 Darmstadt · seit 25.09.26) — letzter Stand älter als 7 Tage",
+                "grund": "letzter Stand älter als 7 Tage"
+              },
+              {
+                "text": "VT2609 Signalmittel · 5 draußen (VT2609-B06 Nürnberg · seit 25.09.26) — letzter Stand älter als 7 Tage",
+                "grund": "letzter Stand älter als 7 Tage"
+              },
+              {
+                "text": "VT2609 Warnmittel · 5 draußen (VT2609-B07 Kaiserslautern · seit 25.09.26) — letzter Stand älter als 7 Tage",
+                "grund": "letzter Stand älter als 7 Tage"
+              },
+              {
+                "text": "VT2609 Verbrauchsmaterial · 1 draußen (VT2609-B03 Karlsruhe · seit 28.09.26) — letzter Stand älter als 7 Tage",
+                "grund": "letzter Stand älter als 7 Tage"
+              },
+              {
+                "text": "VT2609 Verbrauchsmaterial · 4 draußen (VT2609-B04 Saarbrücken · seit 28.09.26) — letzter Stand älter als 7 Tage",
+                "grund": "letzter Stand älter als 7 Tage"
+              }
+            ],
+            "motifs": [
+              "letzter Stand älter als 7 Tage"
+            ],
+            "bordNichtsUeberfaellig": false,
+            "lien": {
+              "vorhanden": false,
+              "grund": "aucun bandeau `.warn-gross` dans l onglet Woche : aucune position materielle du plan ne tombe sur un jour Storniert ou Ausfallschicht, donc le lien n a pas lieu d etre"
+            },
+            "hinweis": "chaque ligne porte son motif en gras (« letzter Stand älter als 7 Tage », « Einsatz laut Plan vorbei », ou les deux) : c est l UNION des deux causes du Wortlaut 160, jamais la seule fin d Einsatz"
+          },
+          "grund": "",
+          "be": [
+            "material-rueckgabe-radar"
+          ]
+        },
+        "navi_wahl_planung_wochenplan": {
+          "wo": "data-view",
+          "imGruppe": 7,
+          "imMenu": 13
+        },
+        "geste:BE|material|material-kaskade-storno": {
+          "statut": "BLOCKED",
+          "lu": {
+            "wochen": [
+              "KW 37 · 07.09-13.09.26",
+              "KW 38 · 14.09-20.09.26",
+              "KW 39 · 21.09-27.09.26",
+              "KW 40 · 28.09-04.10.26",
+              "KW 41 · 05.10-11.10.26",
+              "KW 42 · 12.10-18.10.26",
+              "KW 43 · 19.10-25.10.26"
+            ],
+            "verworfen": []
+          },
+          "grund": "aucune semaine du selecteur ne porte une Schicht STORNIERT (`st-x`) : la cascade n a aucun fait a montrer. Les cartes rouges ou ambre rencontrees n ont pas ete retenues — `st-r` est aussi la classe d une Schicht seulement KRITISCH, et `st-a` celle d un « Problem » : ni l une ni l autre n est annulee au sens de `niemandVorOrt`, et le statut brut n est pas lisible a l ecran. Le profil `material` ne peut pas poser ce statut (il appartient au Kasten, DISPO_PLAN_SCHREIBT). Precondition a fabriquer par le pupitre : un jour Storniert sur une Baustelle, pose par l Einsatzleitung",
+          "be": [
+            "material-kaskade-storno"
+          ]
+        },
+        "geste:BE|material|material-engpass-avant-einsatz": {
+          "statut": "BLOCKED",
+          "lu": {
+            "vorher_karten": 2,
+            "versuche": [
+              {
+                "block": "VT2609-B01 FRANKFURT",
+                "schritt": "article inconnu",
+                "grund": "la porte du plan a refuse la position : Keine Berechtigung: Rolle „material“ hat kein Schreibrecht „Einsatztabelle“ — den Plan schreibt die Einsatzplanung · Keine Berechtigung: Rolle „material“ hat kein Schreibrecht „Einsatztabelle“ — den Plan schreibt die Einsatzplanung · Keine Berechtigung: Rolle „material“ hat kein Schreibrecht „Einsatztabelle“ — den Plan schreibt die Einsatzplanung · Keine Berechtigung: Rolle „material“ hat kein Schreibrecht „Einsatztabelle“ — den Plan schreibt die Einsatzplanung",
+                "menage": {
+                  "entfernt": 0,
+                  "grund": "SUPPRESSION REFUSEE — la boite nomme « BE-MAT1 Prüfartikel 2026-10-07 » et non « BE-MAT2 Unbekannt 2026-10-07 » : la recette ne repond pas a une question qui ne designe pas sa propre ligne",
+                  "fremd": true
+                }
+              },
+              {
+                "block": "VT2609-B07 KAISERSLAUTERN",
+                "schritt": "article inconnu",
+                "grund": "la porte du plan a refuse la position : Keine Berechtigung: Rolle „material“ hat kein Schreibrecht „Einsatztabelle“ — den Plan schreibt die Einsatzplanung · Keine Berechtigung: Rolle „material“ hat kein Schreibrecht „Einsatztabelle“ — den Plan schreibt die Einsatzplanung · Keine Berechtigung: Rolle „material“ hat kein Schreibrecht „Einsatztabelle“ — den Plan schreibt die Einsatzplanung · Keine Berechtigung: Rolle „material“ hat kein Schreibrecht „Einsatztabelle“ — den Plan schreibt die Einsatzplanung",
+                "menage": {
+                  "entfernt": 0,
+                  "grund": "la boite ne se referme pas apres le clic (30 s)",
+                  "fremd": false
+                }
+              },
+              {
+                "block": "VT2609-B01 FRANKFURT",
+                "schritt": "article inconnu",
+                "grund": "la porte du plan a refuse la position : Keine Berechtigung: Rolle „material“ hat kein Schreibrecht „Einsatztabelle“ — den Plan schreibt die Einsatzplanung · Keine Berechtigung: Rolle „material“ hat kein Schreibrecht „Einsatztabelle“ — den Plan schreibt die Einsatzplanung · Keine Berechtigung: Rolle „material“ hat kein Schreibrecht „Einsatztabelle“ — den Plan schreibt die Einsatzplanung · Keine Berechtigung: Rolle „material“ hat kein Schreibrecht „Einsatztabelle“ — den Plan schreibt die Einsatzplanung",
+                "menage": {
+                  "entfernt": 0,
+                  "grund": "la boite ne se referme pas apres le clic (30 s)",
+                  "fremd": false
+                }
+              }
+            ],
+            "gefunden": null,
+            "menage": {
+              "entfernt": 0,
+              "grund": "la boite ne se referme pas apres le clic (30 s)",
+              "fremd": false
+            },
+            "nachher_karten": 3
+          },
+          "grund": "l alerte Engpass n a pas pu etre exercee : VT2609-B01 FRANKFURT (article inconnu) : la porte du plan a refuse la position : Keine Berechtigung: Rolle „material“ hat kein Schreibrecht „Einsatztabelle“ — den Plan schreibt die Einsatzplanung · Keine Berechtigung: Rolle „material“ hat kein Schreibrecht „Einsatztabelle“ — den Plan schreibt die Einsatzplanung · Keine Berechtigung: Rolle „material“ hat kein Schreibrecht „Einsatztabelle“ — den Plan schreibt die Einsatzplanung · Keine Berechtigung: Rolle „material“ hat kein Schreibrecht „Einsatztabelle“ — den Plan schreibt die Einsatzplanung ; VT2609-B07 KAISERSLAUTERN (article inconnu) : la porte du plan a refuse la position : Keine Berechtigung: Rolle „material“ hat kein Schreibrecht „Einsatztabelle“ — den Plan schreibt die Einsatzplanung · Keine Berechtigung: Rolle „material“ hat kein Schreibrecht „Einsatztabelle“ — den Plan schreibt die Einsatzplanung · Keine Berechtigung: Rolle „material“ hat kein Schreibrecht „Einsatztabelle“ — den Plan schreibt die Einsatzplanung · Keine Berechtigung: Rolle „material“ hat kein Schreibrecht „Einsatztabelle“ — den Plan schreibt die Einsatzplanung ; VT2609-B01 FRANKFURT (article inconnu) : la porte du plan a refuse la position : Keine Berechtigung: Rolle „material“ hat kein Schreibrecht „Einsatztabelle“ — den Plan schreibt die Einsatzplanung · Keine Berechtigung: Rolle „material“ hat kein Schreibrecht „Einsatztabelle“ — den Plan schreibt die Einsatzplanung · Keine Berechtigung: Rolle „material“ hat kein Schreibrecht „Einsatztabelle“ — den Plan schreibt die Einsatzplanung · Keine Berechtigung: Rolle „material“ hat kein Schreibrecht „Einsatztabelle“ — den Plan schreibt die Einsatzplanung",
+          "be": [
+            "material-engpass-avant-einsatz"
+          ]
+        },
+        "geste:BE|material|material-lage-bestandslage": {
+          "statut": "BLOCKED",
+          "lu": {
+            "vorher": {
+              "bestandslage": {
+                "titel": "BESTANDSLAGE",
+                "kopf": "145 Einheiten",
+                "kacheln": [
+                  {
+                    "zahl": 145,
+                    "roh": "145",
+                    "farbe": "green",
+                    "wort": "Verfügbar"
+                  },
+                  {
+                    "zahl": 145,
+                    "roh": "145",
+                    "farbe": "green",
+                    "wort": "frei verfügbar"
+                  },
+                  {
+                    "zahl": 0,
+                    "roh": "0",
+                    "farbe": "amber",
+                    "wort": "gebunden"
+                  }
+                ]
+              },
+              "wieder": {
+                "titel": "VOR DEM NEU-AUSGEBEN",
+                "suchfeld": true,
+                "suchwert": "",
+                "quellen": [],
+                "leerText": "",
+                "hinweis": "Bevor etwas Neues rausgeht: was liegt schon draußen? Beim Team, durch eine Stornierung frei geworden, in Rückgabe, ausgegeben und nachweislich unbenutzt, oder auf einer Baustelle nebenan — in dieser Reihenfolge."
+              },
+              "kosten": {
+                "titel": "WAS DAS MATERIAL UMSONST KOSTET",
+                "kopf": "1 Artikel unter Mindestbestand",
+                "gruppen": [
+                  {
+                    "lbl": "UNTER MINDESTBESTAND",
+                    "karten": [
+                      {
+                        "klasse": "kf-item rot",
+                        "titel": "BE-MAT1 Prüfartikel 2026-10-07",
+                        "chips": [
+                          {
+                            "text": "−3",
+                            "klasse": "kf-chip rot"
+                          }
+                        ],
+                        "wert": "",
+                        "text": "BE-MAT1 Prüfartikel 2026-10-07 6 / 9 −3",
+                        "klickbar": false
+                      }
+                    ],
+                    "art": "knapp"
+                  }
+                ],
+                "hinweis": ""
+              }
+            },
+            "menage": {
+              "entfernt": 0,
+              "grund": "SUPPRESSION REFUSEE — la boite nomme « BE-MAT2 Unbekannt 2026-10-07 » et non « VT2609 ATWS-Set » : la recette ne repond pas a une question qui ne designe pas sa propre ligne",
+              "fremd": true
+            }
+          },
+          "grund": "la porte du plan a refuse la position : Keine Berechtigung: Rolle „material“ hat kein Schreibrecht „Einsatztabelle“ — den Plan schreibt die Einsatzplanung · Keine Berechtigung: Rolle „material“ hat kein Schreibrecht „Einsatztabelle“ — den Plan schreibt die Einsatzplanung · Keine Berechtigung: Rolle „material“ hat kein Schreibrecht „Einsatztabelle“ — den Plan schreibt die Einsatzplanung · Keine Berechtigung: Rolle „material“ hat kein Schreibrecht „Einsatztabelle“ — den Plan schreibt die Einsatzplanung · Keine Berechtigung: Rolle „material“ hat kein Schreibrecht „Einsatztabelle“ — den Plan schreibt die Einsatzplanung",
+          "be": [
+            "material-lage-bestandslage"
+          ]
+        },
+        "geste:BE|material|material-lage-reutilisation": {
+          "statut": "BLOCKED",
+          "lu": null,
+          "grund": "un residu marque « BE-MAT2 » d un lancement precedent n a pas pu etre retire : la boite ne se referme pas apres le clic (30 s)",
+          "be": [
+            "material-lage-reutilisation"
+          ]
+        },
+        "geste:BE|material|material-lage-cout-pour-rien": {
+          "statut": "BLOCKED",
+          "lu": null,
+          "grund": "la porte du plan a refuse la position : Keine Berechtigung: Rolle „material“ hat kein Schreibrecht „Einsatztabelle“ — den Plan schreibt die Einsatzplanung · Keine Berechtigung: Rolle „material“ hat kein Schreibrecht „Einsatztabelle“ — den Plan schreibt die Einsatzplanung · Keine Berechtigung: Rolle „material“ hat kein Schreibrecht „Einsatztabelle“ — den Plan schreibt die Einsatzplanung · Keine Berechtigung: Rolle „material“ hat kein Schreibrecht „Einsatztabelle“ — den Plan schreibt die Einsatzplanung · Keine Berechtigung: Rolle „material“ hat kein Schreibrecht „Einsatztabelle“ — den Plan schreibt die Einsatzplanung",
+          "be": [
+            "material-lage-cout-pour-rien"
+          ]
+        },
+        "navi_wahl_planung_material_qr": {
+          "wo": "data-view",
+          "imGruppe": 7,
+          "imMenu": 13
+        },
+        "geste:BE|material|material-qr-scannen": {
+          "statut": "PASS",
+          "lu": {
+            "artikel": "VT2609 Verbrauchsmaterial",
+            "code": "M-BRAUCH",
+            "feuille": {
+              "kopf": "📷 Material scannen",
+              "hinweis": "Am einfachsten: mit der normalen Kamera-App (iPhone & Android) den QR scannen — sie öffnet die App direkt beim Artikel.",
+              "feld": true,
+              "platzhalter": "M-XXXXXX",
+              "wert": "",
+              "kamera": [
+                "Öffnen"
+              ],
+              "oeffnen": {
+                "text": "Öffnen",
+                "gesperrt": true
+              }
+            },
+            "unbekannt": {
+              "toasts": [
+                {
+                  "typ": "err",
+                  "text": "Kein Artikel zu diesem Code gefunden"
+                }
+              ],
+              "zustand": {
+                "scanOffen": true,
+                "sheetOffen": false,
+                "sheetKopf": null
+              }
+            },
+            "bekannt": {
+              "toasts": [],
+              "zustand": {
+                "scanOffen": false,
+                "sheetOffen": true,
+                "sheetKopf": "📦 VT2609 Verbrauchsmaterial"
+              }
+            },
+            "offenNach": {
+              "scan": false,
+              "sheet": true
+            },
+            "doppelscan": "non jouable a la saisie manuelle : la memoire des 5 s est un useRef de MaterialScan, et la feuille est demontee des qu un code est reconnu"
+          },
+          "grund": "",
+          "be": [
+            "material-qr-scannen"
+          ]
+        },
+        "geste:BE|material|material-ausgeben-direkt": {
+          "statut": "PASS",
+          "lu": {
+            "paar": {
+              "artikel": "VT2609 Verbrauchsmaterial",
+              "baustelle": "BE-EL2 Probekasten 2026-10-07",
+              "empfaenger": "M01 Jonas Weber",
+              "code": "M-BRAUCH",
+              "wie": "choisi a l ecran"
+            },
+            "menge": 3,
+            "stand": {
+              "vorher": {
+                "imLager": 40,
+                "draussen": 0,
+                "text": "40 im Lager · 20 draußen"
+              },
+              "nachher": {
+                "imLager": 37,
+                "draussen": 0,
+                "text": "37 im Lager · 23 draußen"
+              }
+            },
+            "buchen": "✓ Ausgabe verbindlich buchen",
+            "gewartet_s": 0,
+            "journal": {
+              "i": 2,
+              "klasse": "",
+              "storniert": false,
+              "fehlgeschlagen": false,
+              "wann": "07.10.2026, 10:04",
+              "aktion": "➡ Ausgabe",
+              "marken": [],
+              "material": "VT2609 Verbrauchsmaterial",
+              "menge": "3",
+              "baustelle": "BE-EL2 Probekasten 2026-10-07",
+              "empfaenger": "M01 Jonas Weber",
+              "doku": "einsatzbereit · BE-MAT2 2026-10-07 erfasst von p-rolle-material@josan-test.invalid",
+              "chips": [],
+              "knoepfe": [
+                {
+                  "text": "↩ Storno",
+                  "gesperrt": false
+                },
+                {
+                  "text": "✎ Menge",
+                  "gesperrt": false
+                },
+                {
+                  "text": "✖ Verlust",
+                  "gesperrt": false
+                },
+                {
+                  "text": "💥 Schaden",
+                  "gesperrt": false
+                },
+                {
+                  "text": "🗑",
+                  "gesperrt": false
+                }
+              ]
+            },
+            "echtzeit": {
+              "material": "📦 VT2609 Verbrauchsmaterial",
+              "menge": "3",
+              "standort": "M01 Jonas Weber",
+              "baustelle": "BE-EL2 Probekasten 2026-10-07",
+              "empfaenger": "M01 Jonas Weber",
+              "letzteBewegung": "Ausgabe",
+              "datum": "07.10.2026",
+              "status": {
+                "text": "ZUGEWIESEN",
+                "klasse": "kf-chip orange"
+              }
+            },
+            "toasts": [
+              {
+                "typ": "ok",
+                "text": "✓ Ausgegeben an BE-EL2 Probekasten 2026-10-07 · 3"
+              }
+            ],
+            "verlauf_universel": "hors portee : bewegungBuchen n appelle pas logEreignis (fiche S99)"
+          },
+          "grund": "",
+          "be": [
+            "material-ausgeben-direkt"
+          ]
+        },
+        "geste:BE|material|material-ausgeben-depot": {
+          "statut": "FAIL",
+          "lu": {
+            "paar": {
+              "artikel": "VT2609 Verbrauchsmaterial",
+              "baustelle": "BE-EL2 Probekasten 2026-10-07",
+              "empfaenger": "M01 Jonas Weber",
+              "code": "M-BRAUCH",
+              "wie": "choisi a l ecran"
+            },
+            "menge": 2,
+            "foto": {
+              "ok": true,
+              "name": "be-mat2-ablageort.png"
+            },
+            "ohne_foto": {
+              "warnungen": [
+                "⚠️ Fehlt: Foto des Ablageorts"
+              ],
+              "buchen": {
+                "text": "✓ Ausgabe verbindlich buchen",
+                "gesperrt": true,
+                "titel": "Fehlt: Foto des Ablageorts"
+              },
+              "feldLabel": "FOTO DES ABLAGEORTS",
+              "feldDa": true
+            },
+            "mit_foto": {
+              "dateiName": "be-mat2-ablageort.png",
+              "warnungen": [],
+              "buchen": {
+                "text": "✓ Ausgabe verbindlich buchen",
+                "gesperrt": false,
+                "titel": ""
+              }
+            },
+            "journal": {
+              "i": 2,
+              "klasse": "",
+              "storniert": false,
+              "fehlgeschlagen": false,
+              "wann": "07.10.2026, 10:04",
+              "aktion": "➡ Ausgabe",
+              "marken": [],
+              "material": "VT2609 Verbrauchsmaterial",
+              "menge": "2",
+              "baustelle": "BE-EL2 Probekasten 2026-10-07",
+              "empfaenger": "M01 Jonas Weber",
+              "doku": "einsatzbereit · BE-MAT2 2026-10-07 erfasst von p-rolle-material@josan-test.invalid 📎 Foto öffnen",
+              "chips": [],
+              "knoepfe": [
+                {
+                  "text": "⚠ Nicht angekommen",
+                  "gesperrt": false
+                },
+                {
+                  "text": "↩ Storno",
+                  "gesperrt": false
+                },
+                {
+                  "text": "✎ Menge",
+                  "gesperrt": false
+                },
+                {
+                  "text": "✖ Verlust",
+                  "gesperrt": false
+                },
+                {
+                  "text": "💥 Schaden",
+                  "gesperrt": false
+                },
+                {
+                  "text": "🗑",
+                  "gesperrt": false
+                }
+              ]
+            },
+            "gewartet_s": 0.1,
+            "echtzeit_unterwegs": {
+              "material": "📦 VT2609 Verbrauchsmaterial",
+              "menge": "2",
+              "standort": "M01 Jonas Weber",
+              "baustelle": "BE-EL2 Probekasten 2026-10-07",
+              "empfaenger": "M01 Jonas Weber",
+              "letzteBewegung": "Ausgabe (Depot)",
+              "datum": "07.10.2026",
+              "status": {
+                "text": "UNTERWEGS",
+                "klasse": "kf-chip orange"
+              }
+            },
+            "stand": {
+              "vorher": {
+                "imLager": 37,
+                "draussen": 0,
+                "text": "37 im Lager · 23 draußen"
+              },
+              "nachher": {
+                "imLager": 35,
+                "draussen": 0,
+                "text": "35 im Lager · 25 draußen"
+              }
+            },
+            "toasts": [
+              {
+                "typ": "ok",
+                "text": "✓ Ausgegeben an BE-EL2 Probekasten 2026-10-07 · 2"
+              }
+            ]
+          },
+          "grund": "le bouton ferme ne NOMME pas le champ manquant : le champ s appelle « FOTO DES ABLAGEORTS » et le motif dit « ⚠️ Fehlt: Foto des Ablageorts Fehlt: Foto des Ablageorts »",
+          "be": [
+            "material-ausgeben-depot"
+          ]
+        },
+        "geste:BE|material|material-zuruecknehmen-direkt": {
+          "statut": "PASS",
+          "lu": {
+            "paar": {
+              "artikel": "VT2609 Verbrauchsmaterial",
+              "baustelle": "BE-EL2 Probekasten 2026-10-07",
+              "empfaenger": "M01 Jonas Weber",
+              "code": "M-BRAUCH",
+              "wie": "choisi a l ecran"
+            },
+            "menge": 1,
+            "precondition": "deja au Journal",
+            "moeglich": 5,
+            "plafond": {
+              "menge": "10",
+              "warnungen": [
+                "⚠️ Rückgabemenge ist höher als die ausgegebene Menge: gewählt 10, möglich 5, zu viel 5."
+              ],
+              "buchen": {
+                "text": "✓ Zurücknehmen",
+                "gesperrt": true,
+                "titel": "Rückgabemenge ist höher als die ausgegebene Menge: gewählt 10, möglich 5, zu viel 5."
+              }
+            },
+            "buchen": "✓ Zurücknehmen",
+            "stand": {
+              "vorher": {
+                "imLager": 35,
+                "draussen": 0,
+                "text": "35 im Lager · 25 draußen"
+              },
+              "nachher": {
+                "imLager": 36,
+                "draussen": 0,
+                "text": "36 im Lager · 24 draußen"
+              }
+            },
+            "journal": {
+              "i": 2,
+              "klasse": "",
+              "storniert": false,
+              "fehlgeschlagen": false,
+              "wann": "07.10.2026, 10:04",
+              "aktion": "↩ Rückgabe",
+              "marken": [],
+              "material": "VT2609 Verbrauchsmaterial",
+              "menge": "1",
+              "baustelle": "BE-EL2 Probekasten 2026-10-07",
+              "empfaenger": "Lager",
+              "doku": "einsatzbereit · BE-MAT2 2026-10-07 erfasst von p-rolle-material@josan-test.invalid",
+              "chips": [],
+              "knoepfe": [
+                {
+                  "text": "✎ Menge",
+                  "gesperrt": false
+                },
+                {
+                  "text": "🗑",
+                  "gesperrt": false
+                }
+              ]
+            },
+            "gewartet_s": 0,
+            "toasts": [
+              {
+                "typ": "ok",
+                "text": "✓ Zurück ins Lager · 1"
+              }
+            ]
+          },
+          "grund": "",
+          "be": [
+            "material-zuruecknehmen-direkt"
+          ]
+        },
+        "geste:BE|material|material-storno-position": {
+          "statut": "BLOCKED",
+          "lu": {
+            "paar": {
+              "artikel": "VT2609 Verbrauchsmaterial",
+              "baustelle": "BE-EL2 Probekasten 2026-10-07",
+              "empfaenger": "M01 Jonas Weber",
+              "code": "M-BRAUCH",
+              "wie": "choisi a l ecran"
+            },
+            "vorher": [
+              {
+                "i": 3,
+                "menge": "2",
+                "wann": "07.10.2026, 10:04"
+              },
+              {
+                "i": 4,
+                "menge": "3",
+                "wann": "07.10.2026, 10:04"
+              }
+            ],
+            "karten": [
+              "📦 VT2609 Absperrmaterial",
+              "📦 VT2609 Signalmittel",
+              "📦 VT2609 Warnmittel",
+              "📦 VT2609 Warnmittel",
+              "📦 VT2609 Verbrauchsmaterial",
+              "📦 VT2609 Verbrauchsmaterial",
+              "📦 VT2609 Absperrmaterial",
+              "📦 VT2609 Signalmittel",
+              "📦 VT2609 Signalmittel",
+              "📦 VT2609 Warnmittel",
+              "📦 VT2609 Verbrauchsmaterial",
+              "📦 VT2609 Verbrauchsmaterial",
+              "📦 VT2609 Verbrauchsmaterial",
+              "📦 VT2609 Verbrauchsmaterial",
+              "📦 VT2609 Verbrauchsmaterial"
+            ]
+          },
+          "grund": "« RÜCKGABEN OFFEN » ne porte aucune carte exactement pour « VT2609 Verbrauchsmaterial » sur « BE-EL2 Probekasten 2026-10-07 » : la position a fermer n est pas a l ecran",
+          "be": [
+            "material-storno-position"
+          ]
+        },
+        "geste:BE|material|material-storno-aufheben": {
+          "statut": "BLOCKED",
+          "lu": {
+            "paar": {
+              "artikel": "VT2609 Verbrauchsmaterial",
+              "baustelle": "BE-EL2 Probekasten 2026-10-07",
+              "empfaenger": "M01 Jonas Weber",
+              "code": "M-BRAUCH",
+              "wie": "choisi a l ecran"
+            },
+            "vorbereitung": {
+              "schon_storniert": 0
+            }
+          },
+          "grund": "precondition : la boite ne se referme pas apres le clic (30 s)",
+          "be": [
+            "material-storno-aufheben"
+          ]
+        },
+        "be:material-transferieren": {
+          "gebucht": {
+            "artikel": "VT2609 Verbrauchsmaterial",
+            "von": "VT2609-B07 KAISERSLAUTERN",
+            "nach": "BE-EL2 Probekasten 2026-10-07",
+            "menge": 2,
+            "empfaenger": "M01 Jonas Weber",
+            "empfaenger_eingeplant": true,
+            "grund": "BE-MAT3 Transfer Nr. 1790199846655 · Materialpruefung 2026-10-07"
+          },
+          "journal_ausgabe": {
+            "i": 3,
+            "wann": "07.10.2026, 10:05",
+            "aktion": "➡ Ausgabe",
+            "typ": "ausgabe",
+            "material": "VT2609 Verbrauchsmaterial",
+            "menge": "2",
+            "baustelle": "BE-EL2 Probekasten 2026-10-07",
+            "empfaenger": "M01 Jonas Weber",
+            "doku": "einsatzbereit · Transfer VT2609-B07 Kaiserslautern → BE-EL2 Probekasten 2026-10-07 — BE-MAT3 Transfer Nr. 1790199846655 · Materialpruefung 2026-10-07 erfasst von p-rolle-material@josan-test.invalid ⇄ TRANSFER",
+            "chips": [
+              "⇄ TRANSFER"
+            ],
+            "aktionChips": [],
+            "storniert": false,
+            "fehlgeschlagen": false,
+            "knoepfe": [
+              {
+                "k": 0,
+                "text": "⚠ Nicht angekommen",
+                "aus": false
+              },
+              {
+                "k": 1,
+                "text": "↩ Storno",
+                "aus": false
+              },
+              {
+                "k": 2,
+                "text": "✎ Menge",
+                "aus": false
+              },
+              {
+                "k": 3,
+                "text": "✖ Verlust",
+                "aus": false
+              },
+              {
+                "k": 4,
+                "text": "💥 Schaden",
+                "aus": false
+              },
+              {
+                "k": 5,
+                "text": "🗑",
+                "aus": false
+              }
+            ]
+          },
+          "journal_rueckgabe": {
+            "i": 2,
+            "wann": "07.10.2026, 10:05",
+            "aktion": "↩ Rückgabe",
+            "typ": "rueckgabe",
+            "material": "VT2609 Verbrauchsmaterial",
+            "menge": "2",
+            "baustelle": "VT2609-B07 Kaiserslautern",
+            "empfaenger": "Lager",
+            "doku": "einsatzbereit · Transfer VT2609-B07 Kaiserslautern → BE-EL2 Probekasten 2026-10-07 — BE-MAT3 Transfer Nr. 1790199846655 · Materialpruefung 2026-10-07 erfasst von p-rolle-material@josan-test.invalid ⇄ TRANSFER",
+            "chips": [
+              "⇄ TRANSFER"
+            ],
+            "aktionChips": [],
+            "storniert": false,
+            "fehlgeschlagen": false,
+            "knoepfe": [
+              {
+                "k": 0,
+                "text": "✎ Menge",
+                "aus": false
+              },
+              {
+                "k": 1,
+                "text": "🗑",
+                "aus": false
+              }
+            ]
+          },
+          "lignes_absentes_avant_le_geste": true,
+          "journal_lignes_avant": 50,
+          "nach_neuladen": true,
+          "schreibungen": {
+            "ok": true,
+            "sekunden": 0,
+            "inFlight": 0
+          }
+        },
+        "geste:BE|material|material-transferieren": {
+          "statut": "FAIL",
+          "lu": {
+            "gebucht": {
+              "artikel": "VT2609 Verbrauchsmaterial",
+              "von": "VT2609-B07 KAISERSLAUTERN",
+              "nach": "BE-EL2 Probekasten 2026-10-07",
+              "menge": 2,
+              "empfaenger": "M01 Jonas Weber",
+              "empfaenger_eingeplant": true,
+              "grund": "BE-MAT3 Transfer Nr. 1790199846655 · Materialpruefung 2026-10-07"
+            },
+            "journal_ausgabe": {
+              "i": 3,
+              "wann": "07.10.2026, 10:05",
+              "aktion": "➡ Ausgabe",
+              "typ": "ausgabe",
+              "material": "VT2609 Verbrauchsmaterial",
+              "menge": "2",
+              "baustelle": "BE-EL2 Probekasten 2026-10-07",
+              "empfaenger": "M01 Jonas Weber",
+              "doku": "einsatzbereit · Transfer VT2609-B07 Kaiserslautern → BE-EL2 Probekasten 2026-10-07 — BE-MAT3 Transfer Nr. 1790199846655 · Materialpruefung 2026-10-07 erfasst von p-rolle-material@josan-test.invalid ⇄ TRANSFER",
+              "chips": [
+                "⇄ TRANSFER"
+              ],
+              "aktionChips": [],
+              "storniert": false,
+              "fehlgeschlagen": false,
+              "knoepfe": [
+                {
+                  "k": 0,
+                  "text": "⚠ Nicht angekommen",
+                  "aus": false
+                },
+                {
+                  "k": 1,
+                  "text": "↩ Storno",
+                  "aus": false
+                },
+                {
+                  "k": 2,
+                  "text": "✎ Menge",
+                  "aus": false
+                },
+                {
+                  "k": 3,
+                  "text": "✖ Verlust",
+                  "aus": false
+                },
+                {
+                  "k": 4,
+                  "text": "💥 Schaden",
+                  "aus": false
+                },
+                {
+                  "k": 5,
+                  "text": "🗑",
+                  "aus": false
+                }
+              ]
+            },
+            "journal_rueckgabe": {
+              "i": 2,
+              "wann": "07.10.2026, 10:05",
+              "aktion": "↩ Rückgabe",
+              "typ": "rueckgabe",
+              "material": "VT2609 Verbrauchsmaterial",
+              "menge": "2",
+              "baustelle": "VT2609-B07 Kaiserslautern",
+              "empfaenger": "Lager",
+              "doku": "einsatzbereit · Transfer VT2609-B07 Kaiserslautern → BE-EL2 Probekasten 2026-10-07 — BE-MAT3 Transfer Nr. 1790199846655 · Materialpruefung 2026-10-07 erfasst von p-rolle-material@josan-test.invalid ⇄ TRANSFER",
+              "chips": [
+                "⇄ TRANSFER"
+              ],
+              "aktionChips": [],
+              "storniert": false,
+              "fehlgeschlagen": false,
+              "knoepfe": [
+                {
+                  "k": 0,
+                  "text": "✎ Menge",
+                  "aus": false
+                },
+                {
+                  "k": 1,
+                  "text": "🗑",
+                  "aus": false
+                }
+              ]
+            },
+            "lignes_absentes_avant_le_geste": true,
+            "journal_lignes_avant": 50,
+            "nach_neuladen": true,
+            "schreibungen": {
+              "ok": true,
+              "sekunden": 0,
+              "inFlight": 0
+            }
+          },
+          "grund": "le Journal contredit le transfert : cible lue « BE-EL2 Probekasten 2026-10-07 » (attendu « BE-EL2 Probekasten 2026-10-07 »), source lue « VT2609-B07 Kaiserslautern » (attendu « VT2609-B07 KAISERSLAUTERN »), Menge lue « 2 » (attendu 2)",
+          "be": [
+            "material-transferieren"
+          ]
+        },
+        "geste:BE|material|material-sammel-rueckgabe": {
+          "statut": "FAIL",
+          "lu": {
+            "ort": "VT2609-B01 FRANKFURT",
+            "liste": {
+              "titel": "RÜCKGABEN OFFEN (15)",
+              "sammelWahl": true,
+              "zeilen": [
+                {
+                  "i": 0,
+                  "name": "VT2609 Absperrmaterial",
+                  "baustelle": "VT2609-B01 FRANKFURT",
+                  "mengeText": "4 draußen · seit 24.09.2026",
+                  "ueberfaellig": true,
+                  "empfaengerEntfernt": false,
+                  "baustelleEntfallen": false,
+                  "inPruefungChips": [
+                    "⏳ 1 IN PRÜFUNG"
+                  ],
+                  "andereChips": [
+                    "📵 M01 JONAS WEBER — KEINE KONTAKTDATEN HINTERLEGT",
+                    "📵 M03 CAMILLE PERRIN — KEINE KONTAKTDATEN HINTERLEGT"
+                  ],
+                  "transferKnopf": true,
+                  "text": "📦 VT2609 Absperrmaterial 🚧 VT2609-B01 FRANKFURT ⏰ ÜBERFÄLLIG ⏳ 1 IN PRÜFUNG 4 draußen · seit 24.09.2026 👤 noch bei M01 Jonas Weber · 1 👤 noch bei M03 Camille Perrin · 3 ↩ Zurücknehmen / Details ✕ Ganze Position storn"
+                },
+                {
+                  "i": 1,
+                  "name": "VT2609 Signalmittel",
+                  "baustelle": "VT2609-B01 FRANKFURT",
+                  "mengeText": "3 draußen · seit 24.09.2026",
+                  "ueberfaellig": true,
+                  "empfaengerEntfernt": false,
+                  "baustelleEntfallen": false,
+                  "inPruefungChips": [],
+                  "andereChips": [
+                    "📵 M03 CAMILLE PERRIN — KEINE KONTAKTDATEN HINTERLEGT"
+                  ],
+                  "transferKnopf": true,
+                  "text": "📦 VT2609 Signalmittel 🚧 VT2609-B01 FRANKFURT ⏰ ÜBERFÄLLIG 3 draußen · seit 24.09.2026 👤 noch bei M03 Camille Perrin · 3 ↩ Zurücknehmen / Details ✕ Ganze Position stornieren ⇄ Transferieren 📵 M03 CAMILLE PERRIN — KEIN"
+                },
+                {
+                  "i": 2,
+                  "name": "VT2609 Warnmittel",
+                  "baustelle": "VT2609-B05 DARMSTADT",
+                  "mengeText": "4 draußen · seit 24.09.2026",
+                  "ueberfaellig": true,
+                  "empfaengerEntfernt": false,
+                  "baustelleEntfallen": false,
+                  "inPruefungChips": [],
+                  "andereChips": [
+                    "📵 M02 EMRE KAYA — KEINE KONTAKTDATEN HINTERLEGT"
+                  ],
+                  "transferKnopf": true,
+                  "text": "📦 VT2609 Warnmittel 🚧 VT2609-B05 DARMSTADT ⏰ ÜBERFÄLLIG 4 draußen · seit 24.09.2026 👤 noch bei M02 Emre Kaya · 4 ↩ Zurücknehmen / Details ✕ Ganze Position stornieren ⇄ Transferieren 📵 M02 EMRE KAYA — KEINE KONTAKTDAT"
+                },
+                {
+                  "i": 3,
+                  "name": "VT2609 Warnmittel",
+                  "baustelle": "VT2609-B01 FRANKFURT",
+                  "mengeText": "1 draußen · seit 25.09.2026",
+                  "ueberfaellig": true,
+                  "empfaengerEntfernt": false,
+                  "baustelleEntfallen": false,
+                  "inPruefungChips": [],
+                  "andereChips": [
+                    "📵 M05 LUKAS BRANDT — KEINE KONTAKTDATEN HINTERLEGT"
+                  ],
+                  "transferKnopf": true,
+                  "text": "📦 VT2609 Warnmittel 🚧 VT2609-B01 FRANKFURT ⏰ ÜBERFÄLLIG 1 draußen · seit 25.09.2026 👤 noch bei M05 Lukas Brandt · 1 ↩ Zurücknehmen / Details ✕ Ganze Position stornieren ⇄ Transferieren 📵 M05 LUKAS BRANDT — KEINE KONT"
+                },
+                {
+                  "i": 4,
+                  "name": "VT2609 Verbrauchsmaterial",
+                  "baustelle": "VT2609-B01 FRANKFURT",
+                  "mengeText": "1 draußen · seit 25.09.2026",
+                  "ueberfaellig": true,
+                  "empfaengerEntfernt": false,
+                  "baustelleEntfallen": false,
+                  "inPruefungChips": [],
+                  "andereChips": [
+                    "📵 M04 OLIVER GRANT — KEINE KONTAKTDATEN HINTERLEGT"
+                  ],
+                  "transferKnopf": true,
+                  "text": "📦 VT2609 Verbrauchsmaterial 🚧 VT2609-B01 FRANKFURT ⏰ ÜBERFÄLLIG 1 draußen · seit 25.09.2026 👤 noch bei M04 Oliver Grant · 1 ↩ Zurücknehmen / Details ✕ Ganze Position stornieren ⇄ Transferieren 📵 M04 OLIVER GRANT — KE"
+                },
+                {
+                  "i": 5,
+                  "name": "VT2609 Verbrauchsmaterial",
+                  "baustelle": "VT2609-B02 MANNHEIM",
+                  "mengeText": "4 draußen · seit 25.09.2026",
+                  "ueberfaellig": true,
+                  "empfaengerEntfernt": false,
+                  "baustelleEntfallen": false,
+                  "inPruefungChips": [],
+                  "andereChips": [
+                    "📵 M09 MEHMET YILDIZ — KEINE KONTAKTDATEN HINTERLEGT"
+                  ],
+                  "transferKnopf": true,
+                  "text": "📦 VT2609 Verbrauchsmaterial 🚧 VT2609-B02 MANNHEIM ⏰ ÜBERFÄLLIG 4 draußen · seit 25.09.2026 👤 noch bei M09 Mehmet Yıldız · 4 ↩ Zurücknehmen / Details ✕ Ganze Position stornieren ⇄ Transferieren 📵 M09 MEHMET YILDIZ — K"
+                },
+                {
+                  "i": 6,
+                  "name": "VT2609 Absperrmaterial",
+                  "baustelle": "VT2609-B03 KARLSRUHE",
+                  "mengeText": "3 draußen · seit 25.09.2026",
+                  "ueberfaellig": true,
+                  "empfaengerEntfernt": false,
+                  "baustelleEntfallen": false,
+                  "inPruefungChips": [],
+                  "andereChips": [
+                    "📵 M08 LÉA MARTIN — KEINE KONTAKTDATEN HINTERLEGT"
+                  ],
+                  "transferKnopf": true,
+                  "text": "📦 VT2609 Absperrmaterial 🚧 VT2609-B03 KARLSRUHE ⏰ ÜBERFÄLLIG 3 draußen · seit 25.09.2026 👤 noch bei M08 Léa Martin · 3 ↩ Zurücknehmen / Details ✕ Ganze Position stornieren ⇄ Transferieren 📵 M08 LÉA MARTIN — KEINE KON"
+                },
+                {
+                  "i": 7,
+                  "name": "VT2609 Signalmittel",
+                  "baustelle": "VT2609-B05 DARMSTADT",
+                  "mengeText": "2 draußen · seit 25.09.2026",
+                  "ueberfaellig": true,
+                  "empfaengerEntfernt": false,
+                  "baustelleEntfallen": false,
+                  "inPruefungChips": [],
+                  "andereChips": [
+                    "📵 M01 JONAS WEBER — KEINE KONTAKTDATEN HINTERLEGT"
+                  ],
+                  "transferKnopf": true,
+                  "text": "📦 VT2609 Signalmittel 🚧 VT2609-B05 DARMSTADT ⏰ ÜBERFÄLLIG 2 draußen · seit 25.09.2026 👤 noch bei M01 Jonas Weber · 2 ↩ Zurücknehmen / Details ✕ Ganze Position stornieren ⇄ Transferieren 📵 M01 JONAS WEBER — KEINE KONT"
+                },
+                {
+                  "i": 8,
+                  "name": "VT2609 Signalmittel",
+                  "baustelle": "VT2609-B06 NÜRNBERG",
+                  "mengeText": "5 draußen · seit 25.09.2026",
+                  "ueberfaellig": true,
+                  "empfaengerEntfernt": false,
+                  "baustelleEntfallen": false,
+                  "inPruefungChips": [],
+                  "andereChips": [
+                    "📵 M07 KAMIL NOWAK — KEINE KONTAKTDATEN HINTERLEGT"
+                  ],
+                  "transferKnopf": true,
+                  "text": "📦 VT2609 Signalmittel 🚧 VT2609-B06 NÜRNBERG ⏰ ÜBERFÄLLIG 5 draußen · seit 25.09.2026 👤 noch bei M07 Kamil Nowak · 5 ↩ Zurücknehmen / Details ✕ Ganze Position stornieren ⇄ Transferieren 📵 M07 KAMIL NOWAK — KEINE KONTA"
+                },
+                {
+                  "i": 9,
+                  "name": "VT2609 Warnmittel",
+                  "baustelle": "VT2609-B07 KAISERSLAUTERN",
+                  "mengeText": "5 draußen · seit 25.09.2026",
+                  "ueberfaellig": true,
+                  "empfaengerEntfernt": false,
+                  "baustelleEntfallen": false,
+                  "inPruefungChips": [],
+                  "andereChips": [
+                    "📵 M04 OLIVER GRANT — KEINE KONTAKTDATEN HINTERLEGT"
+                  ],
+                  "transferKnopf": true,
+                  "text": "📦 VT2609 Warnmittel 🚧 VT2609-B07 KAISERSLAUTERN ⏰ ÜBERFÄLLIG 5 draußen · seit 25.09.2026 👤 noch bei M04 Oliver Grant · 5 ↩ Zurücknehmen / Details ✕ Ganze Position stornieren ⇄ Transferieren 📵 M04 OLIVER GRANT — KEINE"
+                },
+                {
+                  "i": 10,
+                  "name": "VT2609 Verbrauchsmaterial",
+                  "baustelle": "VT2609-B03 KARLSRUHE",
+                  "mengeText": "1 draußen · seit 28.09.2026",
+                  "ueberfaellig": true,
+                  "empfaengerEntfernt": false,
+                  "baustelleEntfallen": false,
+                  "inPruefungChips": [],
+                  "andereChips": [
+                    "📵 M08 LÉA MARTIN — KEINE KONTAKTDATEN HINTERLEGT"
+                  ],
+                  "transferKnopf": true,
+                  "text": "📦 VT2609 Verbrauchsmaterial 🚧 VT2609-B03 KARLSRUHE ⏰ ÜBERFÄLLIG 1 draußen · seit 28.09.2026 👤 noch bei M08 Léa Martin · 1 ↩ Zurücknehmen / Details ✕ Ganze Position stornieren ⇄ Transferieren 📵 M08 LÉA MARTIN — KEINE "
+                },
+                {
+                  "i": 11,
+                  "name": "VT2609 Verbrauchsmaterial",
+                  "baustelle": "VT2609-B04 SAARBRÜCKEN",
+                  "mengeText": "4 draußen · seit 28.09.2026",
+                  "ueberfaellig": true,
+                  "empfaengerEntfernt": false,
+                  "baustelleEntfallen": false,
+                  "inPruefungChips": [],
+                  "andereChips": [
+                    "📵 M12 IOANA DUMITRU — KEINE KONTAKTDATEN HINTERLEGT"
+                  ],
+                  "transferKnopf": true,
+                  "text": "📦 VT2609 Verbrauchsmaterial 🚧 VT2609-B04 SAARBRÜCKEN ⏰ ÜBERFÄLLIG 4 draußen · seit 28.09.2026 👤 noch bei M12 Ioana Dumitru · 4 ↩ Zurücknehmen / Details ✕ Ganze Position stornieren ⇄ Transferieren 📵 M12 IOANA DUMITRU "
+                },
+                {
+                  "i": 12,
+                  "name": "VT2609 Verbrauchsmaterial",
+                  "baustelle": "VT2609-B06 NÜRNBERG",
+                  "mengeText": "2 draußen · seit 28.09.2026",
+                  "ueberfaellig": true,
+                  "empfaengerEntfernt": false,
+                  "baustelleEntfallen": false,
+                  "inPruefungChips": [],
+                  "andereChips": [
+                    "📵 M15 BURAK ŞAHIN — KEINE KONTAKTDATEN HINTERLEGT"
+                  ],
+                  "transferKnopf": true,
+                  "text": "📦 VT2609 Verbrauchsmaterial 🚧 VT2609-B06 NÜRNBERG ⏰ ÜBERFÄLLIG 2 draußen · seit 28.09.2026 👤 noch bei M15 Burak Şahin · 2 ↩ Zurücknehmen / Details ✕ Ganze Position stornieren ⇄ Transferieren 📵 M15 BURAK ŞAHIN — KEINE"
+                },
+                {
+                  "i": 13,
+                  "name": "VT2609 Verbrauchsmaterial",
+                  "baustelle": "VT2609-B07 KAISERSLAUTERN",
+                  "mengeText": "6 draußen · seit 28.09.2026",
+                  "ueberfaellig": true,
+                  "empfaengerEntfernt": false,
+                  "baustelleEntfallen": false,
+                  "inPruefungChips": [],
+                  "andereChips": [
+                    "📵 M05 LUKAS BRANDT — KEINE KONTAKTDATEN HINTERLEGT"
+                  ],
+                  "transferKnopf": true,
+                  "text": "📦 VT2609 Verbrauchsmaterial 🚧 VT2609-B07 KAISERSLAUTERN ⏰ ÜBERFÄLLIG 6 draußen · seit 28.09.2026 👤 noch bei M05 Lukas Brandt · 6 ↩ Zurücknehmen / Details ✕ Ganze Position stornieren ⇄ Transferieren 📵 M05 LUKAS BRANDT"
+                },
+                {
+                  "i": 14,
+                  "name": "VT2609 Verbrauchsmaterial",
+                  "baustelle": "BE-EL2 PROBEKASTEN 2026-10-07",
+                  "mengeText": "6 draußen · seit 07.10.2026",
+                  "ueberfaellig": false,
+                  "empfaengerEntfernt": false,
+                  "baustelleEntfallen": false,
+                  "inPruefungChips": [],
+                  "andereChips": [
+                    "📵 M01 JONAS WEBER — KEINE KONTAKTDATEN HINTERLEGT"
+                  ],
+                  "transferKnopf": true,
+                  "text": "📦 VT2609 Verbrauchsmaterial 🚧 BE-EL2 PROBEKASTEN 2026-10-07 6 draußen · seit 07.10.2026 👤 noch bei M01 Jonas Weber · 6 ↩ Zurücknehmen / Details ✕ Ganze Position stornieren ⇄ Transferieren 📵 M01 JONAS WEBER — KEINE KO"
+                }
+              ]
+            }
+          },
+          "grund": "le selecteur de Sammel-Rückgabe refuse la Baustelle « VT2609-B01 FRANKFURT »",
+          "be": [
+            "material-sammel-rueckgabe"
+          ]
+        },
+        "be:material-rueckgabe-freigeben": {
+          "abschnitt": "RÜCKGABEN PRÜFEN (1)",
+          "karte_vorher": "📸 Vom Mitarbeiter übermittelt — vor der Entscheidung prüfen 📦 VT2609 Absperrmaterial PRÜFUNG 1 Paket 👤 M01 Jonas Weber 🚧 VT2609-B01 Frankfurt 🕒 07.10.2026, 10:02 Zustand bei Rückgabe: einsatzbereit Nachricht des Mitarbeiters: Keine Nachricht ✓ Freigeben × Ablehnen",
+          "signature": {
+            "artikel": "VT2609 Absperrmaterial",
+            "porteur": "M01 Jonas Weber",
+            "chantier": "VT2609-B01 Frankfurt"
+          },
+          "pruefung_vorher": 1,
+          "pruefung_nachher": 0,
+          "entschieden_vorher": 10,
+          "entschieden_nachher": 11,
+          "cartes_vertes_de_cette_signature_avant": 0,
+          "cartes_vertes_de_cette_signature_apres": 1,
+          "pastille": "FREIGEGEBEN",
+          "karte_nachher": "📦 VT2609 Absperrmaterial FREIGEGEBEN 1 Paket 👤 M01 Jonas Weber 🚧 VT2609-B01 Frankfurt ✅ p-rolle-material@josan-test.invalid ↩ Entscheidung ändern",
+          "toast": ""
+        },
+        "geste:BE|material|material-rueckgabe-freigeben": {
+          "statut": "PASS",
+          "lu": {
+            "abschnitt": "RÜCKGABEN PRÜFEN (1)",
+            "karte_vorher": "📸 Vom Mitarbeiter übermittelt — vor der Entscheidung prüfen 📦 VT2609 Absperrmaterial PRÜFUNG 1 Paket 👤 M01 Jonas Weber 🚧 VT2609-B01 Frankfurt 🕒 07.10.2026, 10:02 Zustand bei Rückgabe: einsatzbereit Nachricht des Mitarbeiters: Keine Nachricht ✓ Freigeben × Ablehnen",
+            "signature": {
+              "artikel": "VT2609 Absperrmaterial",
+              "porteur": "M01 Jonas Weber",
+              "chantier": "VT2609-B01 Frankfurt"
+            },
+            "pruefung_vorher": 1,
+            "pruefung_nachher": 0,
+            "entschieden_vorher": 10,
+            "entschieden_nachher": 11,
+            "cartes_vertes_de_cette_signature_avant": 0,
+            "cartes_vertes_de_cette_signature_apres": 1,
+            "pastille": "FREIGEGEBEN",
+            "karte_nachher": "📦 VT2609 Absperrmaterial FREIGEGEBEN 1 Paket 👤 M01 Jonas Weber 🚧 VT2609-B01 Frankfurt ✅ p-rolle-material@josan-test.invalid ↩ Entscheidung ändern",
+            "toast": ""
+          },
+          "grund": "",
+          "be": [
+            "material-rueckgabe-freigeben"
+          ]
+        },
+        "geste:BE|material|material-rueckgabe-ablehnen": {
+          "statut": "BLOCKED",
+          "lu": {
+            "entschieden": 11
+          },
+          "grund": "aucune Rückgabe n attend en Prüfung (`.mat-pruef-grid article` vide) : la precondition est une Rückgabe deposee AVEC PHOTO par un Mitarbeiter (ancre material-ma-rueckgabe-einreichen, lot material-4, sous un compte mNN) — le profil material ne peut pas la deposer a sa place",
+          "be": [
+            "material-rueckgabe-ablehnen"
+          ]
+        },
+        "geste:BE|material|material-rueckgabe-decision-changer": {
+          "statut": "BLOCKED",
+          "lu": {
+            "entschieden": 11,
+            "etrangeres": [
+              {
+                "artikel": "VT2609 Absperrmaterial",
+                "porteur": "M01 Jonas Weber",
+                "chantier": "VT2609-B01 Frankfurt",
+                "pastille": "FREIGEGEBEN"
+              },
+              {
+                "artikel": "VT2609 Signalmittel",
+                "porteur": "M10 Tobias Reim",
+                "chantier": "VT2609-B07 Kaiserslautern",
+                "pastille": "FREIGEGEBEN"
+              },
+              {
+                "artikel": "VT2609 Absperrmaterial",
+                "porteur": "M02 Emre Kaya",
+                "chantier": "VT2609-B05 Darmstadt",
+                "pastille": "FREIGEGEBEN"
+              },
+              {
+                "artikel": "VT2609 Werkzeugkoffer",
+                "porteur": "M11 Sarah Collins",
+                "chantier": "VT2609-B03 Karlsruhe",
+                "pastille": "FREIGEGEBEN"
+              },
+              {
+                "artikel": "VT2609 Funkgerät",
+                "porteur": "M09 Mehmet Yıldız",
+                "chantier": "VT2609-B02 Mannheim",
+                "pastille": "FREIGEGEBEN"
+              },
+              {
+                "artikel": "VT2609 Funkgerät",
+                "porteur": "M09 Mehmet Yıldız",
+                "chantier": "VT2609-B02 Mannheim",
+                "pastille": "FREIGEGEBEN"
+              },
+              {
+                "artikel": "VT2609 Warnmittel",
+                "porteur": "M14 Stefan Huber",
+                "chantier": "VT2609-B06 Nürnberg",
+                "pastille": "FREIGEGEBEN"
+              },
+              {
+                "artikel": "VT2609 Funkgerät",
+                "porteur": "M03 Camille Perrin",
+                "chantier": "VT2609-B01 Frankfurt",
+                "pastille": "FREIGEGEBEN"
+              },
+              {
+                "artikel": "VT2609 Warnmittel",
+                "porteur": "M14 Stefan Huber",
+                "chantier": "VT2609-B06 Nürnberg",
+                "pastille": "FREIGEGEBEN"
+              },
+              {
+                "artikel": "VT2609 BE-Set",
+                "porteur": "M06 Andrei Popescu",
+                "chantier": "VT2609-B02 Mannheim",
+                "pastille": "FREIGEGEBEN"
+              },
+              {
+                "artikel": "VT2609 ATWS-Set",
+                "porteur": "M11 Sarah Collins",
+                "chantier": "VT2609-B03 Karlsruhe",
+                "pastille": "FREIGEGEBEN"
+              }
+            ]
+          },
+          "grund": "les 11 decisions de « Zuletzt entschieden » ont toutes ete prises par le monde joue (aucun « 📝 » ne porte « BE-MAT3 ») : les dementir supprimerait la contre-ecriture d origine, en reposerait une autre a l heure reelle du jour et au nom du banc, effacerait le motif du vrai controleur et enverrait deux cloches a un vrai salarie — la porte ne rend pas la piece, elle la refabrique. Precondition manquante : une decision posee par ce lot (ancre material-rueckgabe-ablehnen, elle-meme suspendue a une Rückgabe marquee deposee par material-ma-rueckgabe-einreichen, lot material-4)",
+          "be": [
+            "material-rueckgabe-decision-changer"
+          ]
+        },
+        "geste:BE|material|material-vorschlaege-radar": {
+          "statut": "BLOCKED",
+          "lu": {
+            "abschnitt": "VORSCHLÄGE DES RADARS (15)",
+            "offen": 15,
+            "jour_de_l_ecran": "07.10.2026",
+            "lignes_du_lot": [
+              {
+                "material": "VT2609 Verbrauchsmaterial",
+                "baustelle": "BE-EL2 Probekasten 2026-10-07"
+              }
+            ],
+            "cartes": [
+              {
+                "typ": "rueckgabe_faellig",
+                "titel": "↩ VT2609 Absperrmaterial von „VT2609-B01 Frankfurt“ zurückholen",
+                "chip": "RÜCKGABE FÄLLIG",
+                "fakten": [
+                  "BAUSTELLE VT2609-B01 Frankfurt",
+                  "MENGE 3",
+                  "DRAUSSEN SEIT 24.09.2026",
+                  "👤 NOCH BEI M03 Camille Perrin · 3"
+                ]
+              },
+              {
+                "typ": "rueckgabe_faellig",
+                "titel": "↩ VT2609 Absperrmaterial von „VT2609-B03 Karlsruhe“ zurückholen",
+                "chip": "RÜCKGABE FÄLLIG",
+                "fakten": [
+                  "BAUSTELLE VT2609-B03 Karlsruhe",
+                  "MENGE 3",
+                  "DRAUSSEN SEIT 25.09.2026",
+                  "👤 NOCH BEI M08 Léa Martin · 3"
+                ]
+              },
+              {
+                "typ": "rueckgabe_faellig",
+                "titel": "↩ VT2609 Signalmittel von „VT2609-B01 Frankfurt“ zurückholen",
+                "chip": "RÜCKGABE FÄLLIG",
+                "fakten": [
+                  "BAUSTELLE VT2609-B01 Frankfurt",
+                  "MENGE 3",
+                  "DRAUSSEN SEIT 24.09.2026",
+                  "👤 NOCH BEI M03 Camille Perrin · 3"
+                ]
+              },
+              {
+                "typ": "rueckgabe_faellig",
+                "titel": "↩ VT2609 Signalmittel von „VT2609-B05 Darmstadt“ zurückholen",
+                "chip": "RÜCKGABE FÄLLIG",
+                "fakten": [
+                  "BAUSTELLE VT2609-B05 Darmstadt",
+                  "MENGE 2",
+                  "DRAUSSEN SEIT 25.09.2026",
+                  "👤 NOCH BEI M01 Jonas Weber · 2"
+                ]
+              },
+              {
+                "typ": "rueckgabe_faellig",
+                "titel": "↩ VT2609 Signalmittel von „VT2609-B06 Nürnberg“ zurückholen",
+                "chip": "RÜCKGABE FÄLLIG",
+                "fakten": [
+                  "BAUSTELLE VT2609-B06 Nürnberg",
+                  "MENGE 5",
+                  "DRAUSSEN SEIT 25.09.2026",
+                  "👤 NOCH BEI M07 Kamil Nowak · 5"
+                ]
+              },
+              {
+                "typ": "rueckgabe_faellig",
+                "titel": "↩ VT2609 Verbrauchsmaterial von „VT2609-B01 Frankfurt“ zurückholen",
+                "chip": "RÜCKGABE FÄLLIG",
+                "fakten": [
+                  "BAUSTELLE VT2609-B01 Frankfurt",
+                  "MENGE 1",
+                  "DRAUSSEN SEIT 25.09.2026",
+                  "👤 NOCH BEI M04 Oliver Grant · 1"
+                ]
+              },
+              {
+                "typ": "rueckgabe_faellig",
+                "titel": "↩ VT2609 Verbrauchsmaterial von „VT2609-B02 Mannheim“ zurückholen",
+                "chip": "RÜCKGABE FÄLLIG",
+                "fakten": [
+                  "BAUSTELLE VT2609-B02 Mannheim",
+                  "MENGE 4",
+                  "DRAUSSEN SEIT 25.09.2026",
+                  "👤 NOCH BEI M09 Mehmet Yıldız · 4"
+                ]
+              },
+              {
+                "typ": "rueckgabe_faellig",
+                "titel": "↩ VT2609 Verbrauchsmaterial von „VT2609-B03 Karlsruhe“ zurückholen",
+                "chip": "RÜCKGABE FÄLLIG",
+                "fakten": [
+                  "BAUSTELLE VT2609-B03 Karlsruhe",
+                  "MENGE 1",
+                  "DRAUSSEN SEIT 28.09.2026",
+                  "👤 NOCH BEI M08 Léa Martin · 1"
+                ]
+              },
+              {
+                "typ": "rueckgabe_faellig",
+                "titel": "↩ VT2609 Verbrauchsmaterial von „VT2609-B04 Saarbrücken“ zurückholen",
+                "chip": "RÜCKGABE FÄLLIG",
+                "fakten": [
+                  "BAUSTELLE VT2609-B04 Saarbrücken",
+                  "MENGE 4",
+                  "DRAUSSEN SEIT 28.09.2026",
+                  "👤 NOCH BEI M12 Ioana Dumitru · 4"
+                ]
+              },
+              {
+                "typ": "rueckgabe_faellig",
+                "titel": "↩ VT2609 Verbrauchsmaterial von „VT2609-B06 Nürnberg“ zurückholen",
+                "chip": "RÜCKGABE FÄLLIG",
+                "fakten": [
+                  "BAUSTELLE VT2609-B06 Nürnberg",
+                  "MENGE 2",
+                  "DRAUSSEN SEIT 28.09.2026",
+                  "👤 NOCH BEI M15 Burak Şahin · 2"
+                ]
+              },
+              {
+                "typ": "rueckgabe_faellig",
+                "titel": "↩ VT2609 Verbrauchsmaterial von „VT2609-B07 Kaiserslautern“ zurückholen",
+                "chip": "RÜCKGABE FÄLLIG",
+                "fakten": [
+                  "BAUSTELLE VT2609-B07 Kaiserslautern",
+                  "MENGE 6",
+                  "DRAUSSEN SEIT 28.09.2026",
+                  "👤 NOCH BEI M05 Lukas Brandt · 6"
+                ]
+              },
+              {
+                "typ": "rueckgabe_faellig",
+                "titel": "↩ VT2609 Warnmittel von „VT2609-B01 Frankfurt“ zurückholen",
+                "chip": "RÜCKGABE FÄLLIG",
+                "fakten": [
+                  "BAUSTELLE VT2609-B01 Frankfurt",
+                  "MENGE 1",
+                  "DRAUSSEN SEIT 25.09.2026",
+                  "👤 NOCH BEI M05 Lukas Brandt · 1"
+                ]
+              },
+              {
+                "typ": "rueckgabe_faellig",
+                "titel": "↩ VT2609 Warnmittel von „VT2609-B05 Darmstadt“ zurückholen",
+                "chip": "RÜCKGABE FÄLLIG",
+                "fakten": [
+                  "BAUSTELLE VT2609-B05 Darmstadt",
+                  "MENGE 4",
+                  "DRAUSSEN SEIT 24.09.2026",
+                  "👤 NOCH BEI M02 Emre Kaya · 4"
+                ]
+              },
+              {
+                "typ": "rueckgabe_faellig",
+                "titel": "↩ VT2609 Warnmittel von „VT2609-B07 Kaiserslautern“ zurückholen",
+                "chip": "RÜCKGABE FÄLLIG",
+                "fakten": [
+                  "BAUSTELLE VT2609-B07 Kaiserslautern",
+                  "MENGE 5",
+                  "DRAUSSEN SEIT 25.09.2026",
+                  "👤 NOCH BEI M04 Oliver Grant · 5"
+                ]
+              },
+              {
+                "typ": "nachbestellen",
+                "titel": "🛒 Nachbestellen: BE-MAT1 Prüfartikel 2026-10-07",
+                "chip": "NACHBESTELLEN",
+                "fakten": [
+                  "IM LAGER 6",
+                  "MINDESTBESTAND 9",
+                  "FEHLMENGE 3"
+                ]
+              }
+            ]
+          },
+          "grund": "aucun des 15 Vorschläge ouverts n a ete fabrique par ce lot. Refuser (ou accepter) un Vorschlag du monde joue ecrit une decision que l app ne sait PLUS retirer : pour « nachbestellen » et « ausgeben_geplant » la clef n a aucune composante de temps (logic.js:2302, 2338), l alerte de stock d un article reel de VT2609 serait eteinte pour toujours ; pour « rueckgabe_faellig » la clef couvre l occurrence courante, donc la relance d un materiel vraiment en retard sur un chantier du monde. Precondition manquante : un transfert de ce lot (ancre material-transferieren) dont la Baustelle cible rende l article ÜBERFÄLLIG le jour meme — c est-a-dire une cible dont l Einsatz est deja termine au plan",
+          "be": [
+            "material-vorschlaege-radar"
+          ]
+        },
+        "be:material-veille-14-tage": {
+          "zeilen_fehlgeschlagen_par_automate": 0,
+          "beispiele": []
+        },
+        "be:material-nicht-angekommen": {
+          "banc": {
+            "motiv": "BE-MAT3 Transfer Nr. 1790199846655 · Materialpruefung 2026-10-07",
+            "wie": "deja pose"
+          },
+          "boite_titel": "Warum ist die Ausgabe nicht angekommen?",
+          "boite_text": "VT2609 Verbrauchsmaterial · 2 · BE-EL2 Probekasten 2026-10-07",
+          "boite_details": "⚠ Transfer: VT2609-B07 Kaiserslautern → BE-EL2 Probekasten 2026-10-07 Ausgabe in Prüfung · Quelle: VT2609-B07 Kaiserslautern",
+          "motif": "BE-MAT3 · Ware am Ablageort nie angekommen (Prüfung 2026-10-07)",
+          "ligne_avant": {
+            "aktion": "➡ Ausgabe",
+            "menge": "2",
+            "baustelle": "BE-EL2 Probekasten 2026-10-07",
+            "fehlgeschlagen": false
+          },
+          "ligne_apres": {
+            "aktion": "➡ AusgabeFEHLGESCHLAGEN",
+            "menge": "2",
+            "baustelle": "BE-EL2 Probekasten 2026-10-07",
+            "fehlgeschlagen": true,
+            "pastille": "FEHLGESCHLAGEN"
+          },
+          "contre_ecriture": {
+            "aktion": "↩ Rückgabe",
+            "menge": "2",
+            "baustelle": "BE-EL2 Probekasten 2026-10-07",
+            "chips": [
+              "FEHLSCHLAG-RÜCKBUCHUNG"
+            ]
+          },
+          "veille_automatique_lignes": 0,
+          "toast": ""
+        },
+        "geste:BE|material|material-nicht-angekommen": {
+          "statut": "PASS",
+          "lu": {
+            "banc": {
+              "motiv": "BE-MAT3 Transfer Nr. 1790199846655 · Materialpruefung 2026-10-07",
+              "wie": "deja pose"
+            },
+            "boite_titel": "Warum ist die Ausgabe nicht angekommen?",
+            "boite_text": "VT2609 Verbrauchsmaterial · 2 · BE-EL2 Probekasten 2026-10-07",
+            "boite_details": "⚠ Transfer: VT2609-B07 Kaiserslautern → BE-EL2 Probekasten 2026-10-07 Ausgabe in Prüfung · Quelle: VT2609-B07 Kaiserslautern",
+            "motif": "BE-MAT3 · Ware am Ablageort nie angekommen (Prüfung 2026-10-07)",
+            "ligne_avant": {
+              "aktion": "➡ Ausgabe",
+              "menge": "2",
+              "baustelle": "BE-EL2 Probekasten 2026-10-07",
+              "fehlgeschlagen": false
+            },
+            "ligne_apres": {
+              "aktion": "➡ AusgabeFEHLGESCHLAGEN",
+              "menge": "2",
+              "baustelle": "BE-EL2 Probekasten 2026-10-07",
+              "fehlgeschlagen": true,
+              "pastille": "FEHLGESCHLAGEN"
+            },
+            "contre_ecriture": {
+              "aktion": "↩ Rückgabe",
+              "menge": "2",
+              "baustelle": "BE-EL2 Probekasten 2026-10-07",
+              "chips": [
+                "FEHLSCHLAG-RÜCKBUCHUNG"
+              ]
+            },
+            "veille_automatique_lignes": 0,
+            "toast": ""
+          },
+          "grund": "",
+          "be": [
+            "material-nicht-angekommen"
+          ]
+        },
+        "be:material-fehlschlag-aufheben": {
+          "banc": {
+            "motiv": "BE-MAT3 Transfer Nr. 1790199846655 · Materialpruefung 2026-10-07",
+            "vorbedingung": "deja fehlgeschlagen"
+          },
+          "boite_titel": "Fehlschlag aufheben — warum?",
+          "boite_details": "Die Gegenbuchung wird zurückgenommen: das Material gilt wieder als unterwegs. Beide Schritte bleiben im Verlauf.",
+          "motif": "BE-MAT3 · Der Empfänger hatte die Ware erhalten, nur nicht bestätigt (2026-10-07)",
+          "ligne_avant": {
+            "fehlgeschlagen": true,
+            "pastilles": [
+              "FEHLGESCHLAGEN"
+            ]
+          },
+          "ligne_apres": {
+            "fehlgeschlagen": false,
+            "pastilles": [],
+            "boutons": [
+              "⚠ Nicht angekommen",
+              "↩ Storno",
+              "✎ Menge",
+              "✖ Verlust",
+              "💥 Schaden",
+              "🗑"
+            ]
+          },
+          "contre_ecritures_avant": 1,
+          "contre_ecritures_apres": 0,
+          "contre_ecriture_retiree": true,
+          "remise_a_nouveau_unterwegs": true,
+          "toast": "Nicht angekommen ✓ · Ausgabe in Prüfung: VT2609-B07 Kaiserslautern"
+        },
+        "geste:BE|material|material-fehlschlag-aufheben": {
+          "statut": "PASS",
+          "lu": {
+            "banc": {
+              "motiv": "BE-MAT3 Transfer Nr. 1790199846655 · Materialpruefung 2026-10-07",
+              "vorbedingung": "deja fehlgeschlagen"
+            },
+            "boite_titel": "Fehlschlag aufheben — warum?",
+            "boite_details": "Die Gegenbuchung wird zurückgenommen: das Material gilt wieder als unterwegs. Beide Schritte bleiben im Verlauf.",
+            "motif": "BE-MAT3 · Der Empfänger hatte die Ware erhalten, nur nicht bestätigt (2026-10-07)",
+            "ligne_avant": {
+              "fehlgeschlagen": true,
+              "pastilles": [
+                "FEHLGESCHLAGEN"
+              ]
+            },
+            "ligne_apres": {
+              "fehlgeschlagen": false,
+              "pastilles": [],
+              "boutons": [
+                "⚠ Nicht angekommen",
+                "↩ Storno",
+                "✎ Menge",
+                "✖ Verlust",
+                "💥 Schaden",
+                "🗑"
+              ]
+            },
+            "contre_ecritures_avant": 1,
+            "contre_ecritures_apres": 0,
+            "contre_ecriture_retiree": true,
+            "remise_a_nouveau_unterwegs": true,
+            "toast": "Nicht angekommen ✓ · Ausgabe in Prüfung: VT2609-B07 Kaiserslautern"
+          },
+          "grund": "",
+          "be": [
+            "material-fehlschlag-aufheben"
+          ]
+        },
+        "geste:BE|material|material-menge-korrigieren": {
+          "statut": "FAIL",
+          "lu": {
+            "ausgabe_avant": {
+              "i": 4,
+              "wann": "07.10.2026, 10:05",
+              "aktion": "➡ Ausgabe",
+              "typ": "ausgabe",
+              "material": "VT2609 Verbrauchsmaterial",
+              "menge": "2",
+              "baustelle": "BE-EL2 Probekasten 2026-10-07",
+              "empfaenger": "M01 Jonas Weber",
+              "doku": "einsatzbereit · Transfer VT2609-B07 Kaiserslautern → BE-EL2 Probekasten 2026-10-07 — BE-MAT3 Transfer Nr. 1790199846655 · Materialpruefung 2026-10-07 erfasst von p-rolle-material@josan-test.invalid ⇄ TRANSFER",
+              "chips": [
+                "⇄ TRANSFER"
+              ],
+              "aktionChips": [],
+              "storniert": false,
+              "fehlgeschlagen": false,
+              "knoepfe": [
+                {
+                  "k": 0,
+                  "text": "⚠ Nicht angekommen",
+                  "aus": false
+                },
+                {
+                  "k": 1,
+                  "text": "↩ Storno",
+                  "aus": false
+                },
+                {
+                  "k": 2,
+                  "text": "✎ Menge",
+                  "aus": false
+                },
+                {
+                  "k": 3,
+                  "text": "✖ Verlust",
+                  "aus": false
+                },
+                {
+                  "k": 4,
+                  "text": "💥 Schaden",
+                  "aus": false
+                },
+                {
+                  "k": 5,
+                  "text": "🗑",
+                  "aus": false
+                }
+              ]
+            },
+            "resultat": {
+              "ok": false,
+              "boite1": {
+                "titel": "Menge dieser Buchung korrigieren",
+                "text": "VT2609 Verbrauchsmaterial · BE-EL2 Probekasten 2026-10-07",
+                "details": "Die Buchung bleibt stehen — die alte Menge bleibt auf der Zeile lesbar, mit Name und Grund.",
+                "label": "Menge *",
+                "eingabe": true,
+                "grundFeld": {
+                  "tag": "input",
+                  "mehrzeilig": false,
+                  "label": "Menge",
+                  "wert": ""
+                },
+                "wortFeld": null,
+                "felder": 1,
+                "okLabel": "Weiter",
+                "okAktiv": false,
+                "okTitel": "Bitte das Pflichtfeld ausfüllen"
+              },
+              "grund": "boite du nombre (« ➡ Ausgabe » de la cible) : la boite ne s est pas refermee apres la confirmation"
+            }
+          },
+          "grund": "boite du nombre (« ➡ Ausgabe » de la cible) : la boite ne s est pas refermee apres la confirmation",
+          "be": [
+            "material-menge-korrigieren"
+          ]
+        },
+        "geste:BE|material|material-annahme-korrigieren": {
+          "statut": "BLOCKED",
+          "lu": {
+            "journal_zeilen": 53,
+            "ausgaben": 34
+          },
+          "grund": "aucune ligne du Journal ne porte les boutons « ✎ Doch voll erhalten / ✎ Doch abgelehnt / ✎ Teilannahme » : aucune remise « am Ausgabeort ablegen » n a encore ete REPONDUE. La precondition est le geste du Mitarbeiter « Übergabe am Einsatzort bestätigen » (ancre material-ma-uebergabe-bestaetigen, lot material-4, sous un compte mNN) : `uebergabeBestaetigen` est la seule porte qui pose une `annahme`, et elle n existe que dans MaterialMaBereich.jsx — le profil material ne peut pas repondre a la place d un homme",
+          "be": [
+            "material-annahme-korrigieren"
+          ]
+        },
+        "geste:BE|material|material-verlust-melden": {
+          "statut": "FAIL",
+          "lu": {
+            "ziel": {
+              "index": 2,
+              "wann": "07.10.2026, 10:06",
+              "aktion": "➡ Ausgabe",
+              "bild": "➡",
+              "material": "BE-MAT4 Verlustprobe 2026-10-07",
+              "menge": "4",
+              "baustelle": "BE-EL2 Probekasten 2026-10-07",
+              "empfaenger": "M01 Jonas Weber",
+              "doku": "einsatzbereit erfasst von p-rolle-material@josan-test.invalid",
+              "storniert": false,
+              "fehlgeschlagen": false,
+              "aktionen": [
+                "↩",
+                "✎",
+                "✖",
+                "💥",
+                "🗑"
+              ]
+            },
+            "box": {
+              "ok": false,
+              "grund": "la boite ne se referme pas apres le clic (24 s)",
+              "gelesen": {
+                "titel": "Material als verloren melden",
+                "text": "BE-MAT4 Verlustprobe 2026-10-07 · BE-EL2 Probekasten 2026-10-07 · 4 draußen",
+                "details": "Das Material verlässt die Baustelle UND den Lagerbestand — es kommt nicht zurück. Der Wert wird abgeschrieben.",
+                "etikett": "Menge *",
+                "wortVerlangt": null,
+                "freitext": true,
+                "freitextWert": "",
+                "okLabel": "Weiter",
+                "okGesperrt": true
+              }
+            },
+            "geschlossen": true
+          },
+          "grund": "1re boite (Menge) : la boite ne se referme pas apres le clic (24 s)",
+          "be": [
+            "material-verlust-melden"
+          ]
+        },
+        "geste:BE|material|material-schaden-melden": {
+          "statut": "FAIL",
+          "lu": {
+            "ziel": {
+              "index": 2,
+              "wann": "07.10.2026, 10:06",
+              "aktion": "➡ Ausgabe",
+              "bild": "➡",
+              "material": "BE-MAT4 Verlustprobe 2026-10-07",
+              "menge": "4",
+              "baustelle": "BE-EL2 Probekasten 2026-10-07",
+              "empfaenger": "M01 Jonas Weber",
+              "doku": "einsatzbereit erfasst von p-rolle-material@josan-test.invalid",
+              "storniert": false,
+              "fehlgeschlagen": false,
+              "aktionen": [
+                "↩",
+                "✎",
+                "✖",
+                "💥",
+                "🗑"
+              ]
+            },
+            "box": {
+              "ok": false,
+              "grund": "la boite ne se referme pas apres le clic (24 s)",
+              "gelesen": {
+                "titel": "Material als beschädigt melden",
+                "text": "BE-MAT4 Verlustprobe 2026-10-07 · BE-EL2 Probekasten 2026-10-07 · 4 draußen",
+                "details": "Das Stück kommt als defekt ins Lager zurück: der Bestand bleibt, der verfügbare Bestand sinkt — es kann nicht wieder ausgegeben werden.",
+                "etikett": "Menge *",
+                "wortVerlangt": null,
+                "freitext": true,
+                "freitextWert": "",
+                "okLabel": "Weiter",
+                "okGesperrt": true
+              }
+            },
+            "geschlossen": true
+          },
+          "grund": "1re boite (Menge) : la boite ne se referme pas apres le clic (24 s)",
+          "be": [
+            "material-schaden-melden"
+          ]
+        },
+        "geste:BE|material|material-journal-supprimer-ligne": {
+          "statut": "FAIL",
+          "lu": {
+            "box": {
+              "ok": false,
+              "grund": "la boite ne se referme pas apres le clic (24 s)",
+              "gelesen": {
+                "titel": "Material als beschädigt melden",
+                "text": "BE-MAT4 Verlustprobe 2026-10-07 · BE-EL2 Probekasten 2026-10-07 · 4 draußen",
+                "details": "Das Stück kommt als defekt ins Lager zurück: der Bestand bleibt, der verfügbare Bestand sinkt — es kann nicht wieder ausgegeben werden.",
+                "etikett": "Menge *",
+                "wortVerlangt": null,
+                "freitext": true,
+                "freitextWert": "",
+                "okLabel": "Weiter",
+                "okGesperrt": true
+              }
+            },
+            "geschlossen": true
+          },
+          "grund": "preparation (Menge) : la boite ne se referme pas apres le clic (24 s)",
+          "be": [
+            "material-journal-supprimer-ligne"
+          ]
+        },
+        "geste:BE|material|material-etiketten-qr-einzel": {
+          "statut": "BLOCKED",
+          "lu": {
+            "artikel": "BE-MAT4 Verlustprobe 2026-10-07",
+            "etikettenKnopf": {
+              "text": "🖨 4 Etiketten auf einmal drucken (Nr. 1–4)",
+              "gesperrt": false,
+              "titel": ""
+            },
+            "angekuendigt": 4,
+            "planche": {
+              "titel": "Material-Etiketten · BE-MAT4 Verlustprobe 2026-10-07",
+              "anzahl": 4,
+              "codes": [
+                "M-D288C3-001",
+                "M-D288C3-002",
+                "M-D288C3-003",
+                "M-D288C3-004"
+              ],
+              "namen": [
+                "📦 BE-MAT4 Verlustprobe 2026-10-07 1",
+                "📦 BE-MAT4 Verlustprobe 2026-10-07 2",
+                "📦 BE-MAT4 Verlustprobe 2026-10-07 3",
+                "📦 BE-MAT4 Verlustprobe 2026-10-07 4"
+              ],
+              "qr": 4
+            },
+            "toolbarKnopf": {
+              "text": "🖨 Etiketten drucken (30)",
+              "gesperrt": false,
+              "titel": ""
+            },
+            "qrSchalter": [],
+            "codePrefix": "M-D288C3"
+          },
+          "grund": "le panneau « ◈ Individuelle QR-Codes je Kategorie » (`.mat-qr-settings`) n est pas rendu : il l est sous `admin` = istAdmin(drole), donc master ou chefin seulement (MaterialVerfolgung l.1536, App.jsx l.10276). La moitie « impression » de cette fiche est jouee et relue (planche lue, N etiquettes comptees) ; la moitie « interrupteur » demande un rejeu avec --spieler master",
+          "be": [
+            "material-etiketten-qr-einzel"
+          ]
+        },
+        "geste:BE|material|material-ma-mitnehmen": {
+          "statut": "BLOCKED",
+          "lu": {
+            "dispo": true,
+            "mitarbeiter": false,
+            "mvs": false,
+            "nurLesen": false,
+            "tabs": []
+          },
+          "grund": "coquille Mitarbeiter absente (`nav.tabbar` / `.maapp`). Cet ecran n appartient qu au salarie : la seule porte vers lui depuis un compte Disposition est `MaViewSwitch`, rendue sous `istAdmin(drole)` (App.jsx l.3075 ; roles.js l.504 : master ou chefin), et meme alors la vue est `nurLesen` (`maAnsichtSchreibrecht`, roles.js l.452) et le bouton porte MA_ANSICHT_SPERRWORT. Rejouer avec : be-lauf.mjs --profil material --spieler m01 --anker material-ma-mitnehmen",
+          "be": [
+            "material-ma-mitnehmen"
+          ]
+        },
+        "geste:BE|material|material-ma-rueckgabe-einreichen": {
+          "statut": "BLOCKED",
+          "lu": {
+            "dispo": true,
+            "mitarbeiter": false,
+            "mvs": false,
+            "nurLesen": false,
+            "tabs": []
+          },
+          "grund": "coquille Mitarbeiter absente (`nav.tabbar` / `.maapp`) : la Rückgabe se soumet depuis le telephone du salarie, et la vue empruntee est `nurLesen` (n°303). Rejouer avec : be-lauf.mjs --profil material --spieler m01 --anker material-ma-rueckgabe-einreichen",
+          "be": [
+            "material-ma-rueckgabe-einreichen"
+          ]
+        },
+        "geste:BE|material|material-ma-uebergabe-bestaetigen": {
+          "statut": "BLOCKED",
+          "lu": {
+            "dispo": true,
+            "mitarbeiter": false,
+            "mvs": false,
+            "nurLesen": false,
+            "tabs": []
+          },
+          "grund": "coquille Mitarbeiter absente (`nav.tabbar` / `.maapp`) : seul le destinataire peut se prononcer sur ce qu il a trouve sur place (n°303). Rejouer avec : be-lauf.mjs --profil material --spieler m01 --anker material-ma-uebergabe-bestaetigen",
+          "be": [
+            "material-ma-uebergabe-bestaetigen"
+          ]
+        },
+        "geste:BE|material|material-ma-mein-verlauf": {
+          "statut": "BLOCKED",
+          "lu": {
+            "dispo": true,
+            "mitarbeiter": false,
+            "mvs": false,
+            "nurLesen": false,
+            "tabs": []
+          },
+          "grund": "coquille Mitarbeiter absente (`nav.tabbar` / `.maapp`) : « MEIN VERLAUF » est le registre PRIVE du salarie, rendu par `MaterialMaBereich` et nulle part ailleurs (App.jsx l.13624). Rejouer avec : be-lauf.mjs --profil material --spieler m01 --anker material-ma-mein-verlauf",
+          "be": [
+            "material-ma-mein-verlauf"
+          ]
+        },
+        "geste:BE|material|material-aushang-publier": {
+          "statut": "PASS",
+          "lu": {
+            "titelPubliziert": "BE-MAT4-AUSHANG-MUEMWQR5",
+            "text": "Rückgabe-Prozedur QR — Prüflauf BE 2026-10-07. Dieser Aushang wird vom Prüflauf wieder entfernt.",
+            "eintragNachPublikation": {
+              "titel": "📌 BE-MAT4-AUSHANG-MUEMWQR5",
+              "zielgruppe": "DISPOSITION (ALLE PROFILE)",
+              "geaendert": null,
+              "text": "Rückgabe-Prozedur QR — Prüflauf BE 2026-10-07. Dieser Aushang wird vom Prüflauf wieder entfernt.",
+              "fuss": "p-rolle-material@josan-test.invalid · 07.10. 0/14 Disposition gelesen & verstanden ✓",
+              "bearbeiten": true,
+              "loeschen": true
+            },
+            "bearbeitenGesperrtOhneGrund": {
+              "gesperrt": true,
+              "titel": "Grund ist Pflicht"
+            },
+            "titelKorrigiert": "BE-MAT4-AUSHANG-MUEMWQR5 (korrigiert)",
+            "aenderGrund": "BE-MAT4-AUSHANG-MUEMWQR5-GRUND",
+            "eintragNachKorrektur": {
+              "titel": "📌 BE-MAT4-AUSHANG-MUEMWQR5 (korrigiert)",
+              "zielgruppe": "DISPOSITION (ALLE PROFILE)",
+              "geaendert": "✎ Geändert am 07.10.2026 · p-rolle-material@josan-test.invalid · BE-MAT4-AUSHANG-MUEMWQR5-GRUND",
+              "text": "Rückgabe-Prozedur QR — Prüflauf BE 2026-10-07. Dieser Aushang wird vom Prüflauf wieder entfernt.",
+              "fuss": "p-rolle-material@josan-test.invalid · 07.10. 0/14 Disposition gelesen & verstanden ✓",
+              "bearbeiten": true,
+              "loeschen": true
+            },
+            "feuilleLoeschen": {
+              "titel": "Diesen Anschlag löschen?",
+              "text": "BE-MAT4-AUSHANG-MUEMWQR5 (korrigiert)",
+              "details": "Der Anschlag verschwindet endgültig vom Brett. Die bereits gegebenen Lesebestätigungen bleiben erhalten — sie datieren eine Tatsache. Zum Korrigieren gibt es ✎ Ändern.",
+              "etikett": "Grund (Pflicht)",
+              "wortVerlangt": null,
+              "freitext": true,
+              "freitextWert": "",
+              "okLabel": "OK, löschen",
+              "okGesperrt": true
+            },
+            "eintraegeVor": 9,
+            "eintraegeNach": 9,
+            "zielgruppeGesetzt": "dispo",
+            "zielgruppeGelesen": "DISPOSITION (ALLE PROFILE)",
+            "hinweis": "seule l annonce publiee par ce lot a ete corrigee puis effacee ; les autres Aushänge du Brett n ont pas ete touches. Les Lesebestätigungen eventuelles ne partent PAS avec l annonce (SchwarzesBrett l.137) : c est pourquoi la Zielgruppe posee est la plus etroite du select",
+            "aufraeumen": {
+              "ok": true,
+              "noetig": false
+            }
+          },
+          "grund": "",
+          "be": [
+            "material-aushang-publier"
+          ]
+        },
+        "geste:BE|material|material-mitarbeiter-entfernt": {
+          "statut": "BLOCKED",
+          "lu": {
+            "titel": "RÜCKGABEN OFFEN (16)",
+            "allesZurueck": false,
+            "positionen": 16,
+            "markierte": 0,
+            "erste": [],
+            "pastille": null,
+            "pastillenGelesen": [
+              "🚧 VT2609-B01 FRANKFURT",
+              "⏰ ÜBERFÄLLIG",
+              "📵 M03 CAMILLE PERRIN — KEINE KONTAKTDATEN HINTERLEGT",
+              "🚧 VT2609-B01 FRANKFURT",
+              "⏰ ÜBERFÄLLIG",
+              "📵 M03 CAMILLE PERRIN — KEINE KONTAKTDATEN HINTERLEGT",
+              "🚧 VT2609-B05 DARMSTADT",
+              "⏰ ÜBERFÄLLIG",
+              "📵 M02 EMRE KAYA — KEINE KONTAKTDATEN HINTERLEGT",
+              "🚧 VT2609-B01 FRANKFURT",
+              "⏰ ÜBERFÄLLIG",
+              "📵 M05 LUKAS BRANDT — KEINE KONTAKTDATEN HINTERLEGT",
+              "🚧 VT2609-B01 FRANKFURT",
+              "⏰ ÜBERFÄLLIG",
+              "📵 M04 OLIVER GRANT — KEINE KONTAKTDATEN HINTERLEGT",
+              "🚧 VT2609-B02 MANNHEIM",
+              "⏰ ÜBERFÄLLIG",
+              "📵 M09 MEHMET YILDIZ — KEINE KONTAKTDATEN HINTERLEGT",
+              "🚧 VT2609-B03 KARLSRUHE",
+              "⏰ ÜBERFÄLLIG"
+            ]
+          },
+          "grund": "aucune position de « RÜCKGABEN OFFEN » ne porte la pastille ROUGE « 🚪 Empfänger entfernt », et cette ancre ne peut pas la faire naitre : l effet est ecrit par `materialRepository.mitarbeiterEntfernt`, appelee uniquement par la cascade du retrait d un salarie (Datencenter › Mitarbeiter, profils verwaltung / chefin / master). L ecran Material n offre aucun declencheur, et ce lot ne retire aucun des quinze hommes du monde joue (ordre du 13.09). Precondition a fabriquer par le pupitre : une Ausgabe ouverte au nom d un homme d essai, puis le retrait de cet homme au Datencenter ; l effet attendu est ce badge, SANS aucune ligne de Rückgabe (S33 : « rien ne se rend tout seul »)",
+          "be": [
+            "material-mitarbeiter-entfernt"
+          ]
+        }
+      },
+      "console_erreurs": [
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen"
+      ],
+      "ladungen": 6,
+      "console_absorbiert": [
+        {
+          "zeile": "[realtime] anschlaege : Kanal abgewiesen (CHANNEL_ERROR) — Echtzeit tot, Daten laufen nur noch über das 15-s-Netz Unauthorized: You do not have permissions to read from this Channel topic: anschlaege @ https://josan-app-staging.josan-cockpit.workers.dev/assets/index-DNveLhfq.js",
+          "warum": "n°342 (CLOSED) : le canal temps réel `app_state_rt` — souscrit une seule fois pour TOUTE l'app, par src/supabase.js — journalise son refus au niveau error PAR DÉCISION, pour qu'un canal mort cesse de ressembler à un canal vivant. Le filet des 15 s a été mesuré à l'écran en production (RETEST P2, 26.08) : les données passent, rien n'est perdu. La ligne n'accuse donc jamais le code de la sonde qu'elle traverse ; elle reste comptée au rapport, et un canal qui refuse sans arrêt franchit ce plafond et rougit."
+        }
+      ]
     }
   ],
-  "verdict": "OHNE MESSUNG",
+  "verdict": "ROUGE",
   "kamera": null,
-  "sitzung": "UNBEKANNT",
+  "sitzung": "VIVANTE",
   "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-material",
   "sitzung_schirm": {
-    "gesetzt": false,
-    "lebt": false,
-    "zustand": "unentschieden",
-    "sekunden": 311.9,
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 2.2,
     "gesehen": {
-      "seitenleiste": false,
+      "seitenleiste": true,
       "maApp": false,
       "profilwahl": false,
       "anmeldeformular": false,
       "neuesPasswort": false,
       "keinZugang": false,
       "keinNetz": false,
-      "titel": "Profil wird geladen … · ⚠ STAGING · TEST"
+      "titel": "? · Guten Morgen 👋 · ✕"
     },
     "profilwahlDurchschritten": false,
-    "lesefehler": "Execution context was destroyed, most likely because of a navigation.",
+    "lesefehler": null,
     "jetonLebt": true,
     "geplant_sekunden": 150,
-    "ohneMessung": true,
-    "grund": "l'ecran n'a pas fini de se poser en 150 s (dernier etat lu : unentschieden, derniere lecture en erreur : Execution context was destroyed, most likely because of a navigation.)",
-    "sprungGrund": "SANS MESURE : ecran INDECIS apres 311.9 s (etat « unentschieden »), JETON VALIDE dans le profil (jeton encore valide) — l'app n'a pas fini de se poser, la session n'est PAS declaree absente et aucun vert ne se rend sur ce lauf (K-1713)"
+    "ohneMessung": false,
+    "sprungGrund": null
   },
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-17T14:32:44.000Z",
+    "echeance": "2026-09-23T22:38:51.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"
@@ -64,24 +3079,14 @@
     "durchschritten": false,
     "durch_die_garde": false
   },
-  "ohne_messung": {
-    "warum": "SANS MESURE : ecran INDECIS apres 311.9 s (etat « unentschieden »), JETON VALIDE dans le profil (jeton encore valide) — l'app n'a pas fini de se poser, la session n'est PAS declaree absente et aucun vert ne se rend sur ce lauf (K-1713)",
-    "uebersprungen": 1,
-    "ohne_objekt": 0,
-    "ohne_objekt_sondes": [],
-    "daumen_ohne_zaehlung": [],
-    "gespielt": 0,
-    "geplant": 1,
-    "fuer_den_leser": "SANS MESURE n'est ni un vert ni un rouge de l'app : c'est un ROUGE D'INSTRUMENT. La Porte (P5/P7) et la ronde du couloir A ne deploient rien sur ce lauf et ne concluent rien de la production."
-  },
   "takt_couloir_a_min": 180,
   "ladungen": {
-    "app": 2,
-    "garde": 2,
+    "app": 7,
+    "garde": 1,
     "fremd": 0,
-    "sondes_die_luden": 0,
-    "je_sonde": 0,
-    "hochrechnung_je_tag": 16,
+    "sondes_die_luden": 1,
+    "je_sonde": 6,
+    "hochrechnung_je_tag": 56,
     "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
     "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
   }

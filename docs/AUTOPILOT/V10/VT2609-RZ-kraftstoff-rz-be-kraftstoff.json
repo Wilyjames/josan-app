@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-17T12:16:51.662Z",
+  "joue_le": "2026-09-23T20:31:05.883Z",
   "rapport": "VT2609-RZ-kraftstoff-rz-be-kraftstoff.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-kraftstoff --filtre rz-be-kraftstoff",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -21,55 +21,55 @@
         },
         {
           "ok": false,
-          "phrase": "BE|kraftstoff|kraftstoff-annehmen · Leitstand › Anfragen › ✓ Annehmen : BLOCKED — aucune Anfrage marquee « BE-KS1 » au statut « eingereicht » ni « abgelehnt » — ce lot ne joue plus ce geste sur un dossier de la campagne VT2609 (il le supprimerait, l ecraserait ou le rouvrirait sans pouvoir le remettre en etat sur un chemin de FAIL). Il faut une semence portant « BE-KS1 » dans un texte visible de la carte : une Kraftstoff-Anfrage deposee COTE MITARBEITER (le profil kraftstoff ne peut pas en deposer, KraftstoffAnfrage.jsx), par exemple en Besonderheit dont le motif contient « BE-KS1 ». Vu au volet Anfragen : 39 carte(s), dont 0 portant la marque."
+          "phrase": "BE|kraftstoff|kraftstoff-annehmen · Leitstand › Anfragen › ✓ Annehmen : BLOCKED — aucune Anfrage de la chaine « BE2609 mitarbeiter-kraftstoff-anfrage · BE-KS1-A » au statut « eingereicht » ni « abgelehnt » — ce lot ne joue ce geste que sur la semence de SA chaine, « BE2609 mitarbeiter-kraftstoff-anfrage · BE-KS1-A », jamais sur un dossier de la campagne VT2609 ni sur la semence d une autre chaine. Elle est deposee cote Mitarbeiter (compte m01), par « 📦 Material abholen » a zero kilometre, par le semoir `SAAT[\"kraftstoff-saat\"]` de be/mitarbeiter-2.mjs que le conducteur joue en tete de tour. Si la carte est la mais dans un autre statut, c est que la chaine l a deja menee plus loin : A est acceptee une fois pour toutes (la fiche : « son argent est deja parti »). Vu au volet Anfragen : 40 carte(s), dont 0 de cette chaine."
         },
         {
           "ok": false,
-          "phrase": "BE|kraftstoff|kraftstoff-ablehnen · Leitstand › Anfragen › ✕ Ablehnen : BLOCKED — aucune Anfrage marquee « BE-KS1 » au statut « eingereicht » ni « abgelehnt » — ce lot ne joue plus ce geste sur un dossier de la campagne VT2609 (il le supprimerait, l ecraserait ou le rouvrirait sans pouvoir le remettre en etat sur un chemin de FAIL). Il faut une semence portant « BE-KS1 » dans un texte visible de la carte : une Kraftstoff-Anfrage deposee COTE MITARBEITER (le profil kraftstoff ne peut pas en deposer, KraftstoffAnfrage.jsx), par exemple en Besonderheit dont le motif contient « BE-KS1 ». Vu au volet Anfragen : 39 carte(s), dont 0 portant la marque."
+          "phrase": "BE|kraftstoff|kraftstoff-ablehnen · Leitstand › Anfragen › ✕ Ablehnen : BLOCKED — aucune Anfrage de la chaine « BE2609 mitarbeiter-kraftstoff-anfrage · BE-KS1-R » au statut « eingereicht » ni « abgelehnt » — ce lot ne joue ce geste que sur la semence de SA chaine, « BE2609 mitarbeiter-kraftstoff-anfrage · BE-KS1-R », jamais sur un dossier de la campagne VT2609 ni sur la semence d une autre chaine. Elle est deposee cote Mitarbeiter (compte m01), par « 📦 Material abholen » a zero kilometre, par le semoir `SAAT[\"kraftstoff-saat\"]` de be/mitarbeiter-2.mjs que le conducteur joue en tete de tour. Si la carte est la mais dans un autre statut, c est que la chaine l a deja menee plus loin : A est acceptee une fois pour toutes (la fiche : « son argent est deja parti »). Vu au volet Anfragen : 40 carte(s), dont 0 de cette chaine."
         },
         {
           "ok": false,
-          "phrase": "BE|kraftstoff|kraftstoff-wieder-oeffnen · Leitstand › Anfragen › ↩ Entscheidung zurücknehmen (rouvrir un refus) : BLOCKED — aucune Anfrage « abgelehnt » PORTANT LA MARQUE « BE-KS1 » a rouvrir (les refus rouges de l ecran sont ceux de la campagne VT2609 : les rouvrir efface leur motif de la carte et laisse la demande ouverte apres le lauf), et aucune demande marquee pour en fabriquer un : aucune Anfrage marquee « BE-KS1 » au statut « eingereicht » ni « abgelehnt » — ce lot ne joue plus ce geste sur un dossier de la campagne VT2609 (il le supprimerait, l ecraserait ou le rouvrirait sans pouvoir le remettre en etat sur un chemin de FAIL). Il faut une semence portant « BE-KS1 » dans un texte visible de la carte : une Kraftstoff-Anfrage deposee COTE MITARBEITER (le profil kraftstoff ne peut pas en deposer, KraftstoffAnfrage.jsx), par exemple en Besonderheit dont le motif contient « BE-KS1 ». Vu au volet Anfragen : 39 carte(s), dont 0 portant la marque."
+          "phrase": "BE|kraftstoff|kraftstoff-wieder-oeffnen · Leitstand › Anfragen › ↩ Entscheidung zurücknehmen (rouvrir un refus) : BLOCKED — aucune Anfrage « abgelehnt » de la chaine « BE2609 mitarbeiter-kraftstoff-anfrage · BE-KS1-R » a rouvrir (les refus rouges de l ecran sont ceux de la campagne VT2609 : les rouvrir efface leur motif de la carte et laisse la demande ouverte apres le lauf), et aucune demande marquee pour en fabriquer un : aucune Anfrage de la chaine « BE2609 mitarbeiter-kraftstoff-anfrage · BE-KS1-R » au statut « eingereicht » ni « abgelehnt » — ce lot ne joue ce geste que sur la semence de SA chaine, « BE2609 mitarbeiter-kraftstoff-anfrage · BE-KS1-R », jamais sur un dossier de la campagne VT2609 ni sur la semence d une autre chaine. Elle est deposee cote Mitarbeiter (compte m01), par « 📦 Material abholen » a zero kilometre, par le semoir `SAAT[\"kraftstoff-saat\"]` de be/mitarbeiter-2.mjs que le conducteur joue en tete de tour. Si la carte est la mais dans un autre statut, c est que la chaine l a deja menee plus loin : A est acceptee une fois pour toutes (la fiche : « son argent est deja parti »). Vu au volet Anfragen : 40 carte(s), dont 0 de cette chaine."
         },
         {
           "ok": false,
-          "phrase": "BE|kraftstoff|kraftstoff-freigabe-korrigieren · Leitstand › Anfragen › ✎ Freigegeben — Korrigieren : BLOCKED — aucune Anfrage « angenommen » PORTANT LA MARQUE « BE-KS1 » avec sa porte « ✎ Freigegeben — Korrigieren » (corriger une Freigabe de la campagne change le versement ET le « Gesendet » du Beleg, et sonne deux fois chez le Mitarbeiter), et aucune demande marquee pour en fabriquer une : aucune Anfrage marquee « BE-KS1 » au statut « eingereicht » ni « abgelehnt » — ce lot ne joue plus ce geste sur un dossier de la campagne VT2609 (il le supprimerait, l ecraserait ou le rouvrirait sans pouvoir le remettre en etat sur un chemin de FAIL). Il faut une semence portant « BE-KS1 » dans un texte visible de la carte : une Kraftstoff-Anfrage deposee COTE MITARBEITER (le profil kraftstoff ne peut pas en deposer, KraftstoffAnfrage.jsx), par exemple en Besonderheit dont le motif contient « BE-KS1 ». Vu au volet Anfragen : 39 carte(s), dont 0 portant la marque."
+          "phrase": "BE|kraftstoff|kraftstoff-freigabe-korrigieren · Leitstand › Anfragen › ✎ Freigegeben — Korrigieren : BLOCKED — aucune Anfrage « angenommen » de la chaine « BE2609 mitarbeiter-kraftstoff-anfrage · BE-KS1-A » avec sa porte « ✎ Freigegeben — Korrigieren » (corriger une Freigabe de la campagne change le versement ET le « Gesendet » du Beleg, et sonne deux fois chez le Mitarbeiter), et aucune demande marquee pour en fabriquer une : aucune Anfrage de la chaine « BE2609 mitarbeiter-kraftstoff-anfrage · BE-KS1-A » au statut « eingereicht » ni « abgelehnt » — ce lot ne joue ce geste que sur la semence de SA chaine, « BE2609 mitarbeiter-kraftstoff-anfrage · BE-KS1-A », jamais sur un dossier de la campagne VT2609 ni sur la semence d une autre chaine. Elle est deposee cote Mitarbeiter (compte m01), par « 📦 Material abholen » a zero kilometre, par le semoir `SAAT[\"kraftstoff-saat\"]` de be/mitarbeiter-2.mjs que le conducteur joue en tete de tour. Si la carte est la mais dans un autre statut, c est que la chaine l a deja menee plus loin : A est acceptee une fois pour toutes (la fiche : « son argent est deja parti »). Vu au volet Anfragen : 40 carte(s), dont 0 de cette chaine."
         },
         {
           "ok": false,
-          "phrase": "BE|kraftstoff|kraftstoff-tankbeleg-pruefen · Leitstand › Belege & Konten › Prüfung (Eingabe behalten / OCR übernehm : BLOCKED — aucune Prüfung ouverte (.kf-pruef) parmi les 27 carte(s) du volet Belege. Ce lot ne rouvre plus le controle d un Tankbeleg deja « ✓ geprüft » de la campagne pour s en fabriquer une : la reouverture laisse le dossier a mi-chemin (Beleg « eingereicht », Anfrage « angenommen », Zuordnung automatique retiree, Mitarbeiter prevenu) et rien ne garantit sa refermeture sur un chemin de FAIL. Il faut un Tankbeleg depose COTE MITARBEITER sur une Anfrage marquee « BE-KS1 »"
+          "phrase": "BE|kraftstoff|kraftstoff-tankbeleg-pruefen · Leitstand › Belege & Konten › Prüfung (Eingabe behalten / OCR übernehm : BLOCKED — aucun Tankbeleg de la chaine « BE2609 mitarbeiter-kraftstoff-anfrage · BE-KS1-A » a controler ni a rouvrir (aucune carte de la chaine au volet Belege ; 0 Prüfung(en) ouverte(s) de la campagne a l ecran, que ce lot ne touche pas). LA PRECONDITION, DANS L ORDRE : (1) la semence deposee par le semoir `SAAT[\"kraftstoff-saat\"]` de be/mitarbeiter-2.mjs ; (2) liberee a 0 € par « kraftstoff-annehmen » ; (3) le Tankbeleg depose par l ancre « mitarbeiter-kraftstoff-beleg » (be/mitarbeiter-2.mjs), qui vise DESORMAIS cette marque et aucune autre carte, au montant exact verse. Le profil mitarbeiter joue avant kraftstoff dans le tour : (3) arrive donc au tour qui SUIT (2)"
         },
         {
           "ok": false,
-          "phrase": "BE|kraftstoff|kraftstoff-pruefung-wieder-oeffnen · Leitstand › Belege › ↩ Prüfung wieder öffnen : BLOCKED — aucun Tankbeleg « ✓ geprüft » PORTANT LA MARQUE « BE-KS1 » avec sa porte « ↩ Prüfung wieder öffnen » (27 carte(s) « ✓ geprüft » a l ecran, toutes de la campagne VT2609). Ce lot ne rouvre plus un dossier clos qui n est pas le sien : la reouverture le laisse a mi-chemin (Beleg « eingereicht », Anfrage « angenommen », Zuordnung automatique retiree, cloche au Mitarbeiter) et rien ne garantit sa refermeture sur un chemin de FAIL. Il faut un Tankbeleg depose COTE MITARBEITER sur une Anfrage marquee « BE-KS1 », puis controle par ce lot"
+          "phrase": "BE|kraftstoff|kraftstoff-pruefung-wieder-oeffnen · Leitstand › Belege › ↩ Prüfung wieder öffnen : BLOCKED — aucun Tankbeleg de la chaine « BE2609 mitarbeiter-kraftstoff-anfrage · BE-KS1-A » a controler ni a rouvrir (aucune carte de la chaine au volet Belege ; 0 Prüfung(en) ouverte(s) de la campagne a l ecran, que ce lot ne touche pas). LA PRECONDITION, DANS L ORDRE : (1) la semence deposee par le semoir `SAAT[\"kraftstoff-saat\"]` de be/mitarbeiter-2.mjs ; (2) liberee a 0 € par « kraftstoff-annehmen » ; (3) le Tankbeleg depose par l ancre « mitarbeiter-kraftstoff-beleg » (be/mitarbeiter-2.mjs), qui vise DESORMAIS cette marque et aucune autre carte, au montant exact verse. Le profil mitarbeiter joue avant kraftstoff dans le tour : (3) arrive donc au tour qui SUIT (2)"
         },
         {
           "ok": false,
-          "phrase": "BE|kraftstoff|kraftstoff-erinnern · Leitstand › Belege › 🔔 Erinnern : BLOCKED — aucune transaction « Beleg fehlt » utilisable, et aucune demande decidable pour en fabriquer une : aucune Anfrage marquee « BE-KS1 » au statut « eingereicht » ni « abgelehnt » — ce lot ne joue plus ce geste sur un dossier de la campagne VT2609 (il le supprimerait, l ecraserait ou le rouvrirait sans pouvoir le remettre en etat sur un chemin de FAIL). Il faut une semence portant « BE-KS1 » dans un texte visible de la carte : une Kraftstoff-Anfrage deposee COTE MITARBEITER (le profil kraftstoff ne peut pas en deposer, KraftstoffAnfrage.jsx), par exemple en Besonderheit dont le motif contient « BE-KS1 ». Vu au volet Anfragen : 39 carte(s), dont 0 portant la marque."
+          "phrase": "BE|kraftstoff|kraftstoff-erinnern · Leitstand › Belege › 🔔 Erinnern : BLOCKED — aucune transaction « Beleg fehlt » de la chaine « BE2609 mitarbeiter-kraftstoff-anfrage · BE-KS1-A » (0 carte(s) en phase « FREIGEGEBEN — BELEG FEHLT » a l ecran, aucune de cette chaine), et aucune demande de cette chaine a liberer : aucune Anfrage de la chaine « BE2609 mitarbeiter-kraftstoff-anfrage · BE-KS1-A » au statut « eingereicht » ni « abgelehnt » — ce lot ne joue ce geste que sur la semence de SA chaine, « BE2609 mitarbeiter-kraftstoff-anfrage · BE-KS1-A », jamais sur un dossier de la campagne VT2609 ni sur la semence d une autre chaine. Elle est deposee cote Mitarbeiter (compte m01), par « 📦 Material abholen » a zero kilometre, par le semoir `SAAT[\"kraftstoff-saat\"]` de be/mitarbeiter-2.mjs que le conducteur joue en tete de tour. Si la carte est la mais dans un autre statut, c est que la chaine l a deja menee plus loin : A est acceptee une fois pour toutes (la fiche : « son argent est deja parti »). Vu au volet Anfragen : 40 carte(s), dont 0 de cette chaine."
         },
         {
           "ok": false,
-          "phrase": "BE|kraftstoff|kraftstoff-belegverlust · Leitstand › Belege › 🚫 Beleg verloren (Belegverlust erfassen) : BLOCKED — aucune transaction « Beleg fehlt » utilisable, et aucune demande decidable pour en fabriquer une : aucune Anfrage marquee « BE-KS1 » au statut « eingereicht » ni « abgelehnt » — ce lot ne joue plus ce geste sur un dossier de la campagne VT2609 (il le supprimerait, l ecraserait ou le rouvrirait sans pouvoir le remettre en etat sur un chemin de FAIL). Il faut une semence portant « BE-KS1 » dans un texte visible de la carte : une Kraftstoff-Anfrage deposee COTE MITARBEITER (le profil kraftstoff ne peut pas en deposer, KraftstoffAnfrage.jsx), par exemple en Besonderheit dont le motif contient « BE-KS1 ». Vu au volet Anfragen : 39 carte(s), dont 0 portant la marque."
+          "phrase": "BE|kraftstoff|kraftstoff-belegverlust · Leitstand › Belege › 🚫 Beleg verloren (Belegverlust erfassen) : BLOCKED — aucune transaction « Beleg fehlt » de la chaine « BE2609 mitarbeiter-kraftstoff-anfrage · BE-KS1-A » (0 carte(s) en phase « FREIGEGEBEN — BELEG FEHLT » a l ecran, aucune de cette chaine), et aucune demande de cette chaine a liberer : aucune Anfrage de la chaine « BE2609 mitarbeiter-kraftstoff-anfrage · BE-KS1-A » au statut « eingereicht » ni « abgelehnt » — ce lot ne joue ce geste que sur la semence de SA chaine, « BE2609 mitarbeiter-kraftstoff-anfrage · BE-KS1-A », jamais sur un dossier de la campagne VT2609 ni sur la semence d une autre chaine. Elle est deposee cote Mitarbeiter (compte m01), par « 📦 Material abholen » a zero kilometre, par le semoir `SAAT[\"kraftstoff-saat\"]` de be/mitarbeiter-2.mjs que le conducteur joue en tete de tour. Si la carte est la mais dans un autre statut, c est que la chaine l a deja menee plus loin : A est acceptee une fois pour toutes (la fiche : « son argent est deja parti »). Vu au volet Anfragen : 40 carte(s), dont 0 de cette chaine."
         },
         {
           "ok": false,
-          "phrase": "BE|kraftstoff|kraftstoff-belegverlust-zuruecknehmen · Leitstand › Belege › ↩ Belegverlust zurücknehmen : BLOCKED — aucune perte reconnue PORTANT LA MARQUE « BE-KS1 » a reprendre (0 bloc(s) « 🚫 » a l ecran, tous de la campagne VT2609 : les reprendre rendrait au Mitarbeiter un badge « Tankbeleg fehlt » qu on lui avait retire et relancerait le Waechter sur un dossier arrete), et impossible d en fabriquer une : aucune transaction « Beleg fehlt » utilisable, et aucune demande decidable pour en fabriquer une : aucune Anfrage marquee « BE-KS1 » au statut « eingereicht » ni « abgelehnt » — ce lot ne joue plus ce geste sur un dossier de la campagne VT2609 (il le supprimerait, l ecraserait ou le rouvrirait sans pouvoir le remettre en etat sur un chemin de FAIL). Il faut une semence portant « BE-KS1 » dans un texte visible de la carte : une Kraftstoff-Anfrage deposee COTE MITARBEITER (le profil kraftstoff ne peut pas en deposer, KraftstoffAnfrage.jsx), par exemple en Besonderheit dont le motif contient « BE-KS1 ». Vu au volet Anfragen : 39 carte(s), dont 0 portant la marque."
+          "phrase": "BE|kraftstoff|kraftstoff-belegverlust-zuruecknehmen · Leitstand › Belege › ↩ Belegverlust zurücknehmen : BLOCKED — aucune transaction « Beleg fehlt » de la chaine « BE2609 mitarbeiter-kraftstoff-anfrage · BE-KS1-A » (0 carte(s) en phase « FREIGEGEBEN — BELEG FEHLT » a l ecran, aucune de cette chaine), et aucune demande de cette chaine a liberer : aucune Anfrage de la chaine « BE2609 mitarbeiter-kraftstoff-anfrage · BE-KS1-A » au statut « eingereicht » ni « abgelehnt » — ce lot ne joue ce geste que sur la semence de SA chaine, « BE2609 mitarbeiter-kraftstoff-anfrage · BE-KS1-A », jamais sur un dossier de la campagne VT2609 ni sur la semence d une autre chaine. Elle est deposee cote Mitarbeiter (compte m01), par « 📦 Material abholen » a zero kilometre, par le semoir `SAAT[\"kraftstoff-saat\"]` de be/mitarbeiter-2.mjs que le conducteur joue en tete de tour. Si la carte est la mais dans un autre statut, c est que la chaine l a deja menee plus loin : A est acceptee une fois pour toutes (la fiche : « son argent est deja parti »). Vu au volet Anfragen : 40 carte(s), dont 0 de cette chaine."
         },
         {
           "ok": false,
-          "phrase": "BE|kraftstoff|kraftstoff-buchung-zuruecknehmen · Leitstand › Belege › ↩ Buchung zurücknehmen (dette « argent manquant » : BLOCKED — aucune dette « ✗ Fehlendes Geld gebucht » PORTANT LA MARQUE « BE-KS1 » a reprendre (0 bloc(s) « ✗ » a l ecran, tous de la campagne VT2609). Ce lot ne la fabrique plus : « ✗ Nicht zurückgezahlt → fehlendes Geld » clot DEFINITIVEMENT la Rückzahlung (deux ecritures, `vorschussFehlend` + `rueckzahlungErledigen`) alors que la porte de retour n en defait qu une, et « ↩ Rückzahlung anfordern » sur un cas reconnu fabriquerait contre un Mitarbeiter une demande de remboursement que rien n annule. Il faut une Rückzahlung OUVERTE semee par la recette, portee en « fehlendes Geld » avec un motif contenant « BE-KS1 » (c est l ancre `kraftstoff-nicht-zurueckgezahlt` du lot 2, ou un semis P-* dedie)"
+          "phrase": "BE|kraftstoff|kraftstoff-buchung-zuruecknehmen · Leitstand › Belege › ↩ Buchung zurücknehmen (dette « argent manquant » : BLOCKED — aucune dette « ✗ Fehlendes Geld gebucht » PORTANT LA MARQUE « BE-KS1 » a reprendre (0 bloc(s) « ✗ » a l ecran, tous de la campagne VT2609). Ce lot ne la fabrique plus : « ✗ Nicht zurückgezahlt → fehlendes Geld » clot DEFINITIVEMENT la Rückzahlung (deux ecritures, `vorschussFehlend` + `rueckzahlungErledigen`) alors que la porte de retour n en defait qu une, et « ↩ Rückzahlung anfordern » sur un cas reconnu fabriquerait contre un Mitarbeiter une demande de remboursement que rien n annule. Il faut une Rückzahlung OUVERTE semee par la recette, portee en « fehlendes Geld » avec un motif contenant « BE-KS1 » (c est l ancre `kraftstoff-nicht-zurueckgezahlt` du lot 2, jouee sous CE MEME profil `kraftstoff`, ou un semis P-* dedie). Et meme semee, elle ne se reprendrait pas aujourd hui : les DEUX portes de cette chaine passent par `monatsTor` — `vorschussFehlend` a l aller et `bewegungStornieren` au retour (grep ces deux noms dans src/modules/kraftstoff/repository.js : chacun appelle `monatsTor`) — or le mois 2026-10 est clos sur ce staging"
         },
         {
-          "ok": false,
-          "phrase": "BE|kraftstoff|kraftstoff-aufrechnung · Leitstand › Belege › Aufrechnung (case à cocher par Mitarbeiter) : FAIL — la case « Aufrechnung » de « M01 Jonas Weber » ne passe pas de true a false en 30.5 s — le monde n a PAS bouge, la bascule n a pas pris"
+          "ok": true,
+          "phrase": "BE|kraftstoff|kraftstoff-aufrechnung · Leitstand › Belege › Aufrechnung (case à cocher par Mitarbeiter) : PASS"
         },
         {
           "ok": false,
           "phrase": "BE|kraftstoff|kraftstoff-lohnabzug-vorschlagen · Leitstand › Belege › 💶 Vom Lohn abziehen (proposer une retenue sur sa : BLOCKED — aucune dette fabricable par ce lot, et les 0 compte(s) negatif(s) lus a l ecran appartiennent au MONDE : une proposition de retenue s y deposerait dans la file de la Lohnbuchhaltung, et ce profil ne pourrait plus l en retirer. aucune creance ouverte (« ⏳ OFFENE RÜCKZAHLUNGEN » : 0 carte(s)) : un cas NEUF nait d une Schicht Storniert/Ausfall ou d un homme retire du plan, c est-a-dire d un geste de l Einsatzleitung, et le profil kraftstoff n a le Wochenplan qu en LECTURE (roles.js l.60, l.233). Ce geste NE FABRIQUE PAS sa creance : rouvrir une quittance de « ✓ ERLEDIGTE » (section absente) la reclorait ensuite d une AUTRE maniere que celle qu elle portait, et ce profil n a pas de porte de retour (« Buchung zurücknehmen » est un autre article) — la campagne VT2609 y perdrait une decision d argent, sans remise en etat possible"
         },
         {
-          "ok": false,
-          "phrase": "BE|kraftstoff|kraftstoff-tankbeleg-papierkorb · Leitstand › Belege › Papierkorb — Tankbeleg wiederherstellen : FAIL — la corbeille ne montre pas le depart de CETTE piece apres « ↩ Wiederherstellen » en 45.7 s (2 piece(s) avant, 2 apres, 1 temoin(s) attendu(s)) ; toasts : ok: ✓ Aufrechnung freigeschaltet — M01 Jonas Weber | err: Monat 2026-09 ist abgeschlossen — zuerst den Monat wieder öffnen"
+          "ok": true,
+          "phrase": "BE|kraftstoff|kraftstoff-tankbeleg-papierkorb · Leitstand › Belege › Papierkorb — Tankbeleg wiederherstellen : PASS"
         },
         {
           "ok": false,
@@ -89,7 +89,7 @@
         },
         {
           "ok": false,
-          "phrase": "BE|kraftstoff|kraftstoff-zuordnung-manuell · Leitstand › Zuordnung › 🛠 Zuordnen (rattacher un Tankbeleg à un chant : BLOCKED — les 27 carte(s) rattachee(s) de l ecran l ont ete par des humains, et aucune carte libre n attend son rattachement. Corriger un rattachement etranger ecraserait sa note explicative et son `herkunft` (qui, quand), que rien ne recopie. Ce qui manque : un Tankbeleg « ohne Zuordnung », « auto » ou « pauschal », ou un rattachement pose par ce lot"
+          "phrase": "BE|kraftstoff|kraftstoff-zuordnung-manuell · Leitstand › Zuordnung › 🛠 Zuordnen (rattacher un Tankbeleg à un chant : BLOCKED — les 27 carte(s) rattachee(s) de l ecran l ont ete par des humains, et aucune carte libre n attend son rattachement. Corriger un rattachement etranger ecraserait sa note explicative et son `herkunft` (qui, quand), que rien ne recopie. Ce qui manque : le Tankbeleg d une semence de la suite (« BE-KS1-A »), un Tankbeleg « ohne Zuordnung » de la campagne (jamais « auto » ni « pauschal » : leur enregistrement serait ecrase puis supprime), ou un rattachement pose par ce lot"
         },
         {
           "ok": false,
@@ -97,21 +97,21 @@
         },
         {
           "ok": false,
-          "phrase": "BE|kraftstoff|kraftstoff-zuordnung-aufheben · Leitstand › Zuordnung › ✕ Zuordnung aufheben : BLOCKED — aucune carte libre a rattacher, et les 27 carte(s) verte(s) de l ecran portent des rattachements HUMAINS. Detacher l un d eux sortirait son montant des Kosten d un chantier de la campagne, et le remettre est impossible : le panneau ne pre-selectionne plus le chantier d origine une fois la Zuordnung levee (LeitstandZuordnung.jsx l.54-58), et ni la note ni le `herkunft` ne se recopient. Ce qui manque : un Tankbeleg « ohne Zuordnung », « auto » ou « pauschal »"
+          "phrase": "BE|kraftstoff|kraftstoff-zuordnung-aufheben · Leitstand › Zuordnung › ✕ Zuordnung aufheben : BLOCKED — aucune carte libre a rattacher, et les 27 carte(s) verte(s) de l ecran portent des rattachements HUMAINS. Detacher l un d eux sortirait son montant des Kosten d un chantier de la campagne, et le remettre est impossible : le panneau ne pre-selectionne plus le chantier d origine une fois la Zuordnung levee (LeitstandZuordnung.jsx l.54-58), et ni la note ni le `herkunft` ne se recopient. Ce qui manque : le Tankbeleg d une semence de la suite (« BE-KS1-A ») ou un Tankbeleg « ohne Zuordnung » de la campagne (jamais « auto » ni « pauschal » : leur enregistrement serait ecrase puis supprime)"
         },
         {
           "ok": false,
-          "phrase": "BE|kraftstoff|kraftstoff-whatsapp-bericht · Kraftstoff › Auswertung › 📲 WhatsApp-Bericht (Woche / Monat) à la Che : BLOCKED — le rapport du MOIS n est pas jouable : aucun mois du selecteur ne porte de semaine calculee — sans mois calcule, moBericht rend null et le bouton ne peut qu avertir (App.jsx : sendWA)"
+          "phrase": "BE|kraftstoff|kraftstoff-whatsapp-bericht · Kraftstoff › Auswertung › 📲 WhatsApp-Bericht (Woche / Monat) à la Che : BLOCKED — aucune semaine du tableau ne porte de kilometres : sans enregistrement chiffre, `moBericht` rend null (`if(!s.n)return null`) et `sendWA` ne fait qu avertir (`Erst berechnen — keine Daten`). 1 semaine(s) encore ouverte(s) portent des Einsatz « mit Auto » (05.10-11.10.26 : 1) : il ne manque que leur calcul. PRECONDITION : une semaine de la campagne CALCULEE ET CHIFFREE (des kilometres, pas un releve a 0,0 km). Elle se pose en deux temps, et aucun des deux n appartient a ce geste : ① a la Planung, des Schichten « mit Auto » sur une semaine ouverte — profil dispo ou einsatzleiter, case « mit Auto » de la Schicht ; ② puis le bouton « berechnen » de la ligne de cette semaine dans Kraftstoff › Auswertung — profil kraftstoff, c est la fonction voisine du document `kraftstoff-auswertung-berechnen`, dont c est precisement l acte mesure. CE GESTE NE LA POSE PLUS LUI-MEME : calculer une semaine ecrit `state:fuelwk[<semaine>]` et aucun ecran ne retire cette entree (« ↻ neu » REMPLACE, `computeFuel` AJOUTE) ; elle pese ensuite sur le Cockpit (`buildGeld(data,fin,{fuelwk`), sur PlanEdit et sur FinanzenView. Une semaine de campagne brulee pour s ouvrir une porte est une destruction, pas une precondition."
         },
         {
           "ok": false,
-          "phrase": "6 erreur(s) console qu'aucune declaration n'attendait — la premiere : Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen"
+          "phrase": "4 erreur(s) console qu'aucune declaration n'attendait — la premiere : Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen"
         }
       ],
       "mesures": {
         "build_beim_start": {
-          "serviert": "CXVp1X-O",
-          "seite": "CXVp1X-O",
+          "serviert": "DNveLhfq",
+          "seite": "DNveLhfq",
           "nachgeladen": 0
         },
         "sprache": {
@@ -120,7 +120,6 @@
           "nachher": "de",
           "grund": "déjà dans cette langue"
         },
-        "kontext_zerstoert": 1,
         "bloc-be": {
           "profil": "kraftstoff",
           "gefragt": 21,
@@ -128,8 +127,12 @@
         },
         "geste:BE|kraftstoff|kraftstoff-annehmen": {
           "statut": "BLOCKED",
-          "lu": null,
-          "grund": "aucune Anfrage marquee « BE-KS1 » au statut « eingereicht » ni « abgelehnt » — ce lot ne joue plus ce geste sur un dossier de la campagne VT2609 (il le supprimerait, l ecraserait ou le rouvrirait sans pouvoir le remettre en etat sur un chemin de FAIL). Il faut une semence portant « BE-KS1 » dans un texte visible de la carte : une Kraftstoff-Anfrage deposee COTE MITARBEITER (le profil kraftstoff ne peut pas en deposer, KraftstoffAnfrage.jsx), par exemple en Besonderheit dont le motif contient « BE-KS1 ». Vu au volet Anfragen : 39 carte(s), dont 0 portant la marque.",
+          "lu": {
+            "karten": 40,
+            "markierte": 1,
+            "chaine_a": []
+          },
+          "grund": "aucune Anfrage de la chaine « BE2609 mitarbeiter-kraftstoff-anfrage · BE-KS1-A » au statut « eingereicht » ni « abgelehnt » — ce lot ne joue ce geste que sur la semence de SA chaine, « BE2609 mitarbeiter-kraftstoff-anfrage · BE-KS1-A », jamais sur un dossier de la campagne VT2609 ni sur la semence d une autre chaine. Elle est deposee cote Mitarbeiter (compte m01), par « 📦 Material abholen » a zero kilometre, par le semoir `SAAT[\"kraftstoff-saat\"]` de be/mitarbeiter-2.mjs que le conducteur joue en tete de tour. Si la carte est la mais dans un autre statut, c est que la chaine l a deja menee plus loin : A est acceptee une fois pour toutes (la fiche : « son argent est deja parti »). Vu au volet Anfragen : 40 carte(s), dont 0 de cette chaine.",
           "be": [
             "kraftstoff-annehmen"
           ]
@@ -137,7 +140,7 @@
         "geste:BE|kraftstoff|kraftstoff-ablehnen": {
           "statut": "BLOCKED",
           "lu": null,
-          "grund": "aucune Anfrage marquee « BE-KS1 » au statut « eingereicht » ni « abgelehnt » — ce lot ne joue plus ce geste sur un dossier de la campagne VT2609 (il le supprimerait, l ecraserait ou le rouvrirait sans pouvoir le remettre en etat sur un chemin de FAIL). Il faut une semence portant « BE-KS1 » dans un texte visible de la carte : une Kraftstoff-Anfrage deposee COTE MITARBEITER (le profil kraftstoff ne peut pas en deposer, KraftstoffAnfrage.jsx), par exemple en Besonderheit dont le motif contient « BE-KS1 ». Vu au volet Anfragen : 39 carte(s), dont 0 portant la marque.",
+          "grund": "aucune Anfrage de la chaine « BE2609 mitarbeiter-kraftstoff-anfrage · BE-KS1-R » au statut « eingereicht » ni « abgelehnt » — ce lot ne joue ce geste que sur la semence de SA chaine, « BE2609 mitarbeiter-kraftstoff-anfrage · BE-KS1-R », jamais sur un dossier de la campagne VT2609 ni sur la semence d une autre chaine. Elle est deposee cote Mitarbeiter (compte m01), par « 📦 Material abholen » a zero kilometre, par le semoir `SAAT[\"kraftstoff-saat\"]` de be/mitarbeiter-2.mjs que le conducteur joue en tete de tour. Si la carte est la mais dans un autre statut, c est que la chaine l a deja menee plus loin : A est acceptee une fois pour toutes (la fiche : « son argent est deja parti »). Vu au volet Anfragen : 40 carte(s), dont 0 de cette chaine.",
           "be": [
             "kraftstoff-ablehnen"
           ]
@@ -145,8 +148,9 @@
         "geste:BE|kraftstoff|kraftstoff-wieder-oeffnen": {
           "statut": "BLOCKED",
           "lu": {
-            "karten": 39,
+            "karten": 40,
             "pastillen": [
+              "orange",
               "orange",
               "orange",
               "orange",
@@ -190,7 +194,7 @@
             "abgelehnte_gesamt": 7,
             "abgelehnte_von_uns": 0
           },
-          "grund": "aucune Anfrage « abgelehnt » PORTANT LA MARQUE « BE-KS1 » a rouvrir (les refus rouges de l ecran sont ceux de la campagne VT2609 : les rouvrir efface leur motif de la carte et laisse la demande ouverte apres le lauf), et aucune demande marquee pour en fabriquer un : aucune Anfrage marquee « BE-KS1 » au statut « eingereicht » ni « abgelehnt » — ce lot ne joue plus ce geste sur un dossier de la campagne VT2609 (il le supprimerait, l ecraserait ou le rouvrirait sans pouvoir le remettre en etat sur un chemin de FAIL). Il faut une semence portant « BE-KS1 » dans un texte visible de la carte : une Kraftstoff-Anfrage deposee COTE MITARBEITER (le profil kraftstoff ne peut pas en deposer, KraftstoffAnfrage.jsx), par exemple en Besonderheit dont le motif contient « BE-KS1 ». Vu au volet Anfragen : 39 carte(s), dont 0 portant la marque.",
+          "grund": "aucune Anfrage « abgelehnt » de la chaine « BE2609 mitarbeiter-kraftstoff-anfrage · BE-KS1-R » a rouvrir (les refus rouges de l ecran sont ceux de la campagne VT2609 : les rouvrir efface leur motif de la carte et laisse la demande ouverte apres le lauf), et aucune demande marquee pour en fabriquer un : aucune Anfrage de la chaine « BE2609 mitarbeiter-kraftstoff-anfrage · BE-KS1-R » au statut « eingereicht » ni « abgelehnt » — ce lot ne joue ce geste que sur la semence de SA chaine, « BE2609 mitarbeiter-kraftstoff-anfrage · BE-KS1-R », jamais sur un dossier de la campagne VT2609 ni sur la semence d une autre chaine. Elle est deposee cote Mitarbeiter (compte m01), par « 📦 Material abholen » a zero kilometre, par le semoir `SAAT[\"kraftstoff-saat\"]` de be/mitarbeiter-2.mjs que le conducteur joue en tete de tour. Si la carte est la mais dans un autre statut, c est que la chaine l a deja menee plus loin : A est acceptee une fois pour toutes (la fiche : « son argent est deja parti »). Vu au volet Anfragen : 40 carte(s), dont 0 de cette chaine.",
           "be": [
             "kraftstoff-wieder-oeffnen"
           ]
@@ -198,19 +202,22 @@
         "geste:BE|kraftstoff|kraftstoff-freigabe-korrigieren": {
           "statut": "BLOCKED",
           "lu": {
-            "karten": 39,
+            "karten": 40,
             "gruene_gesamt": 0,
             "gruene_von_uns": 0
           },
-          "grund": "aucune Anfrage « angenommen » PORTANT LA MARQUE « BE-KS1 » avec sa porte « ✎ Freigegeben — Korrigieren » (corriger une Freigabe de la campagne change le versement ET le « Gesendet » du Beleg, et sonne deux fois chez le Mitarbeiter), et aucune demande marquee pour en fabriquer une : aucune Anfrage marquee « BE-KS1 » au statut « eingereicht » ni « abgelehnt » — ce lot ne joue plus ce geste sur un dossier de la campagne VT2609 (il le supprimerait, l ecraserait ou le rouvrirait sans pouvoir le remettre en etat sur un chemin de FAIL). Il faut une semence portant « BE-KS1 » dans un texte visible de la carte : une Kraftstoff-Anfrage deposee COTE MITARBEITER (le profil kraftstoff ne peut pas en deposer, KraftstoffAnfrage.jsx), par exemple en Besonderheit dont le motif contient « BE-KS1 ». Vu au volet Anfragen : 39 carte(s), dont 0 portant la marque.",
+          "grund": "aucune Anfrage « angenommen » de la chaine « BE2609 mitarbeiter-kraftstoff-anfrage · BE-KS1-A » avec sa porte « ✎ Freigegeben — Korrigieren » (corriger une Freigabe de la campagne change le versement ET le « Gesendet » du Beleg, et sonne deux fois chez le Mitarbeiter), et aucune demande marquee pour en fabriquer une : aucune Anfrage de la chaine « BE2609 mitarbeiter-kraftstoff-anfrage · BE-KS1-A » au statut « eingereicht » ni « abgelehnt » — ce lot ne joue ce geste que sur la semence de SA chaine, « BE2609 mitarbeiter-kraftstoff-anfrage · BE-KS1-A », jamais sur un dossier de la campagne VT2609 ni sur la semence d une autre chaine. Elle est deposee cote Mitarbeiter (compte m01), par « 📦 Material abholen » a zero kilometre, par le semoir `SAAT[\"kraftstoff-saat\"]` de be/mitarbeiter-2.mjs que le conducteur joue en tete de tour. Si la carte est la mais dans un autre statut, c est que la chaine l a deja menee plus loin : A est acceptee une fois pour toutes (la fiche : « son argent est deja parti »). Vu au volet Anfragen : 40 carte(s), dont 0 de cette chaine.",
           "be": [
             "kraftstoff-freigabe-korrigieren"
           ]
         },
         "geste:BE|kraftstoff|kraftstoff-tankbeleg-pruefen": {
           "statut": "BLOCKED",
-          "lu": null,
-          "grund": "aucune Prüfung ouverte (.kf-pruef) parmi les 27 carte(s) du volet Belege. Ce lot ne rouvre plus le controle d un Tankbeleg deja « ✓ geprüft » de la campagne pour s en fabriquer une : la reouverture laisse le dossier a mi-chemin (Beleg « eingereicht », Anfrage « angenommen », Zuordnung automatique retiree, Mitarbeiter prevenu) et rien ne garantit sa refermeture sur un chemin de FAIL. Il faut un Tankbeleg depose COTE MITARBEITER sur une Anfrage marquee « BE-KS1 »",
+          "lu": {
+            "karten": 27,
+            "der_kette": []
+          },
+          "grund": "aucun Tankbeleg de la chaine « BE2609 mitarbeiter-kraftstoff-anfrage · BE-KS1-A » a controler ni a rouvrir (aucune carte de la chaine au volet Belege ; 0 Prüfung(en) ouverte(s) de la campagne a l ecran, que ce lot ne touche pas). LA PRECONDITION, DANS L ORDRE : (1) la semence deposee par le semoir `SAAT[\"kraftstoff-saat\"]` de be/mitarbeiter-2.mjs ; (2) liberee a 0 € par « kraftstoff-annehmen » ; (3) le Tankbeleg depose par l ancre « mitarbeiter-kraftstoff-beleg » (be/mitarbeiter-2.mjs), qui vise DESORMAIS cette marque et aucune autre carte, au montant exact verse. Le profil mitarbeiter joue avant kraftstoff dans le tour : (3) arrive donc au tour qui SUIT (2)",
           "be": [
             "kraftstoff-tankbeleg-pruefen"
           ]
@@ -219,39 +226,9 @@
           "statut": "BLOCKED",
           "lu": {
             "karten": 27,
-            "phasen": [
-              "abgeschlossen",
-              "abgeschlossen",
-              "abgeschlossen",
-              "abgeschlossen",
-              "abgeschlossen",
-              "abgeschlossen",
-              "abgeschlossen",
-              "abgeschlossen",
-              "abgeschlossen",
-              "abgeschlossen",
-              "abgeschlossen",
-              "abgeschlossen",
-              "abgeschlossen",
-              "abgeschlossen",
-              "abgeschlossen",
-              "abgeschlossen",
-              "abgeschlossen",
-              "abgeschlossen",
-              "abgeschlossen",
-              "abgeschlossen",
-              "abgeschlossen",
-              "abgeschlossen",
-              "abgeschlossen",
-              "abgeschlossen",
-              "abgeschlossen",
-              "abgeschlossen",
-              "abgeschlossen"
-            ],
-            "geprueft_gesamt": 27,
-            "geprueft_von_uns": 0
+            "der_kette": []
           },
-          "grund": "aucun Tankbeleg « ✓ geprüft » PORTANT LA MARQUE « BE-KS1 » avec sa porte « ↩ Prüfung wieder öffnen » (27 carte(s) « ✓ geprüft » a l ecran, toutes de la campagne VT2609). Ce lot ne rouvre plus un dossier clos qui n est pas le sien : la reouverture le laisse a mi-chemin (Beleg « eingereicht », Anfrage « angenommen », Zuordnung automatique retiree, cloche au Mitarbeiter) et rien ne garantit sa refermeture sur un chemin de FAIL. Il faut un Tankbeleg depose COTE MITARBEITER sur une Anfrage marquee « BE-KS1 », puis controle par ce lot",
+          "grund": "aucun Tankbeleg de la chaine « BE2609 mitarbeiter-kraftstoff-anfrage · BE-KS1-A » a controler ni a rouvrir (aucune carte de la chaine au volet Belege ; 0 Prüfung(en) ouverte(s) de la campagne a l ecran, que ce lot ne touche pas). LA PRECONDITION, DANS L ORDRE : (1) la semence deposee par le semoir `SAAT[\"kraftstoff-saat\"]` de be/mitarbeiter-2.mjs ; (2) liberee a 0 € par « kraftstoff-annehmen » ; (3) le Tankbeleg depose par l ancre « mitarbeiter-kraftstoff-beleg » (be/mitarbeiter-2.mjs), qui vise DESORMAIS cette marque et aucune autre carte, au montant exact verse. Le profil mitarbeiter joue avant kraftstoff dans le tour : (3) arrive donc au tour qui SUIT (2)",
           "be": [
             "kraftstoff-pruefung-wieder-oeffnen"
           ]
@@ -259,15 +236,18 @@
         "geste:BE|kraftstoff|kraftstoff-erinnern": {
           "statut": "BLOCKED",
           "lu": null,
-          "grund": "aucune transaction « Beleg fehlt » utilisable, et aucune demande decidable pour en fabriquer une : aucune Anfrage marquee « BE-KS1 » au statut « eingereicht » ni « abgelehnt » — ce lot ne joue plus ce geste sur un dossier de la campagne VT2609 (il le supprimerait, l ecraserait ou le rouvrirait sans pouvoir le remettre en etat sur un chemin de FAIL). Il faut une semence portant « BE-KS1 » dans un texte visible de la carte : une Kraftstoff-Anfrage deposee COTE MITARBEITER (le profil kraftstoff ne peut pas en deposer, KraftstoffAnfrage.jsx), par exemple en Besonderheit dont le motif contient « BE-KS1 ». Vu au volet Anfragen : 39 carte(s), dont 0 portant la marque.",
+          "grund": "aucune transaction « Beleg fehlt » de la chaine « BE2609 mitarbeiter-kraftstoff-anfrage · BE-KS1-A » (0 carte(s) en phase « FREIGEGEBEN — BELEG FEHLT » a l ecran, aucune de cette chaine), et aucune demande de cette chaine a liberer : aucune Anfrage de la chaine « BE2609 mitarbeiter-kraftstoff-anfrage · BE-KS1-A » au statut « eingereicht » ni « abgelehnt » — ce lot ne joue ce geste que sur la semence de SA chaine, « BE2609 mitarbeiter-kraftstoff-anfrage · BE-KS1-A », jamais sur un dossier de la campagne VT2609 ni sur la semence d une autre chaine. Elle est deposee cote Mitarbeiter (compte m01), par « 📦 Material abholen » a zero kilometre, par le semoir `SAAT[\"kraftstoff-saat\"]` de be/mitarbeiter-2.mjs que le conducteur joue en tete de tour. Si la carte est la mais dans un autre statut, c est que la chaine l a deja menee plus loin : A est acceptee une fois pour toutes (la fiche : « son argent est deja parti »). Vu au volet Anfragen : 40 carte(s), dont 0 de cette chaine.",
           "be": [
             "kraftstoff-erinnern"
           ]
         },
         "geste:BE|kraftstoff|kraftstoff-belegverlust": {
           "statut": "BLOCKED",
-          "lu": null,
-          "grund": "aucune transaction « Beleg fehlt » utilisable, et aucune demande decidable pour en fabriquer une : aucune Anfrage marquee « BE-KS1 » au statut « eingereicht » ni « abgelehnt » — ce lot ne joue plus ce geste sur un dossier de la campagne VT2609 (il le supprimerait, l ecraserait ou le rouvrirait sans pouvoir le remettre en etat sur un chemin de FAIL). Il faut une semence portant « BE-KS1 » dans un texte visible de la carte : une Kraftstoff-Anfrage deposee COTE MITARBEITER (le profil kraftstoff ne peut pas en deposer, KraftstoffAnfrage.jsx), par exemple en Besonderheit dont le motif contient « BE-KS1 ». Vu au volet Anfragen : 39 carte(s), dont 0 portant la marque.",
+          "lu": {
+            "kette": "BE2609 mitarbeiter-kraftstoff-anfrage · BE-KS1-A",
+            "vorbedingungen": []
+          },
+          "grund": "aucune transaction « Beleg fehlt » de la chaine « BE2609 mitarbeiter-kraftstoff-anfrage · BE-KS1-A » (0 carte(s) en phase « FREIGEGEBEN — BELEG FEHLT » a l ecran, aucune de cette chaine), et aucune demande de cette chaine a liberer : aucune Anfrage de la chaine « BE2609 mitarbeiter-kraftstoff-anfrage · BE-KS1-A » au statut « eingereicht » ni « abgelehnt » — ce lot ne joue ce geste que sur la semence de SA chaine, « BE2609 mitarbeiter-kraftstoff-anfrage · BE-KS1-A », jamais sur un dossier de la campagne VT2609 ni sur la semence d une autre chaine. Elle est deposee cote Mitarbeiter (compte m01), par « 📦 Material abholen » a zero kilometre, par le semoir `SAAT[\"kraftstoff-saat\"]` de be/mitarbeiter-2.mjs que le conducteur joue en tete de tour. Si la carte est la mais dans un autre statut, c est que la chaine l a deja menee plus loin : A est acceptee une fois pour toutes (la fiche : « son argent est deja parti »). Vu au volet Anfragen : 40 carte(s), dont 0 de cette chaine.",
           "be": [
             "kraftstoff-belegverlust"
           ]
@@ -275,10 +255,9 @@
         "geste:BE|kraftstoff|kraftstoff-belegverlust-zuruecknehmen": {
           "statut": "BLOCKED",
           "lu": {
-            "verluste_gesamt": 0,
-            "verluste_von_uns": 0
+            "kette": "BE2609 mitarbeiter-kraftstoff-anfrage · BE-KS1-A"
           },
-          "grund": "aucune perte reconnue PORTANT LA MARQUE « BE-KS1 » a reprendre (0 bloc(s) « 🚫 » a l ecran, tous de la campagne VT2609 : les reprendre rendrait au Mitarbeiter un badge « Tankbeleg fehlt » qu on lui avait retire et relancerait le Waechter sur un dossier arrete), et impossible d en fabriquer une : aucune transaction « Beleg fehlt » utilisable, et aucune demande decidable pour en fabriquer une : aucune Anfrage marquee « BE-KS1 » au statut « eingereicht » ni « abgelehnt » — ce lot ne joue plus ce geste sur un dossier de la campagne VT2609 (il le supprimerait, l ecraserait ou le rouvrirait sans pouvoir le remettre en etat sur un chemin de FAIL). Il faut une semence portant « BE-KS1 » dans un texte visible de la carte : une Kraftstoff-Anfrage deposee COTE MITARBEITER (le profil kraftstoff ne peut pas en deposer, KraftstoffAnfrage.jsx), par exemple en Besonderheit dont le motif contient « BE-KS1 ». Vu au volet Anfragen : 39 carte(s), dont 0 portant la marque.",
+          "grund": "aucune transaction « Beleg fehlt » de la chaine « BE2609 mitarbeiter-kraftstoff-anfrage · BE-KS1-A » (0 carte(s) en phase « FREIGEGEBEN — BELEG FEHLT » a l ecran, aucune de cette chaine), et aucune demande de cette chaine a liberer : aucune Anfrage de la chaine « BE2609 mitarbeiter-kraftstoff-anfrage · BE-KS1-A » au statut « eingereicht » ni « abgelehnt » — ce lot ne joue ce geste que sur la semence de SA chaine, « BE2609 mitarbeiter-kraftstoff-anfrage · BE-KS1-A », jamais sur un dossier de la campagne VT2609 ni sur la semence d une autre chaine. Elle est deposee cote Mitarbeiter (compte m01), par « 📦 Material abholen » a zero kilometre, par le semoir `SAAT[\"kraftstoff-saat\"]` de be/mitarbeiter-2.mjs que le conducteur joue en tete de tour. Si la carte est la mais dans un autre statut, c est que la chaine l a deja menee plus loin : A est acceptee une fois pour toutes (la fiche : « son argent est deja parti »). Vu au volet Anfragen : 40 carte(s), dont 0 de cette chaine.",
           "be": [
             "kraftstoff-belegverlust-zuruecknehmen"
           ]
@@ -291,29 +270,36 @@
             "offene_rueckzahlungen": 0,
             "erkannte_faelle": 0
           },
-          "grund": "aucune dette « ✗ Fehlendes Geld gebucht » PORTANT LA MARQUE « BE-KS1 » a reprendre (0 bloc(s) « ✗ » a l ecran, tous de la campagne VT2609). Ce lot ne la fabrique plus : « ✗ Nicht zurückgezahlt → fehlendes Geld » clot DEFINITIVEMENT la Rückzahlung (deux ecritures, `vorschussFehlend` + `rueckzahlungErledigen`) alors que la porte de retour n en defait qu une, et « ↩ Rückzahlung anfordern » sur un cas reconnu fabriquerait contre un Mitarbeiter une demande de remboursement que rien n annule. Il faut une Rückzahlung OUVERTE semee par la recette, portee en « fehlendes Geld » avec un motif contenant « BE-KS1 » (c est l ancre `kraftstoff-nicht-zurueckgezahlt` du lot 2, ou un semis P-* dedie)",
+          "grund": "aucune dette « ✗ Fehlendes Geld gebucht » PORTANT LA MARQUE « BE-KS1 » a reprendre (0 bloc(s) « ✗ » a l ecran, tous de la campagne VT2609). Ce lot ne la fabrique plus : « ✗ Nicht zurückgezahlt → fehlendes Geld » clot DEFINITIVEMENT la Rückzahlung (deux ecritures, `vorschussFehlend` + `rueckzahlungErledigen`) alors que la porte de retour n en defait qu une, et « ↩ Rückzahlung anfordern » sur un cas reconnu fabriquerait contre un Mitarbeiter une demande de remboursement que rien n annule. Il faut une Rückzahlung OUVERTE semee par la recette, portee en « fehlendes Geld » avec un motif contenant « BE-KS1 » (c est l ancre `kraftstoff-nicht-zurueckgezahlt` du lot 2, jouee sous CE MEME profil `kraftstoff`, ou un semis P-* dedie). Et meme semee, elle ne se reprendrait pas aujourd hui : les DEUX portes de cette chaine passent par `monatsTor` — `vorschussFehlend` a l aller et `bewegungStornieren` au retour (grep ces deux noms dans src/modules/kraftstoff/repository.js : chacun appelle `monatsTor`) — or le mois 2026-10 est clos sur ce staging",
           "be": [
             "kraftstoff-buchung-zuruecknehmen"
           ]
         },
         "geste:BE|kraftstoff|kraftstoff-aufrechnung": {
-          "statut": "FAIL",
+          "statut": "PASS",
           "lu": {
+            "vorbedingung": "aucune : le compte existait au volet « 🧾 Belege & Konten »",
             "mitarbeiter": "M01 Jonas Weber",
-            "vorher": true,
-            "gelesen": {
+            "saldo": "0,00 €",
+            "aufrechnung_vorher": false,
+            "nach_dem_umschalten": {
               "on": true,
-              "kaestchen": true
+              "dauer_s": 7.9
             },
-            "toasts": "",
-            "rect": {
-              "x": 1113,
-              "y": 1854,
-              "w": 13,
-              "h": 13
-            }
+            "wieder_hergestellt": {
+              "on": false,
+              "versuche": 1,
+              "dauer_s": 6.3
+            },
+            "kaestchen_releve": {
+              "nach_dem_umschalten": true,
+              "wieder_hergestellt": false
+            },
+            "toasts": "ok: Aufrechnung gestoppt — M01 Jonas Weber || ok: ✓ Aufrechnung freigeschaltet — M01 Jonas Weber",
+            "zeile": "M01 Jonas Weber 0,00 € Verlauf (0) ▾ Aufrechnung",
+            "bemerkung": "la porte est jouee dans les DEUX sens et le retour est MESURE ; le temoin est la classe « on » du label, seule source du modele"
           },
-          "grund": "la case « Aufrechnung » de « M01 Jonas Weber » ne passe pas de true a false en 30.5 s — le monde n a PAS bouge, la bascule n a pas pris",
+          "grund": "",
           "be": [
             "kraftstoff-aufrechnung"
           ]
@@ -329,17 +315,21 @@
           ]
         },
         "geste:BE|kraftstoff|kraftstoff-tankbeleg-papierkorb": {
-          "statut": "FAIL",
+          "statut": "PASS",
           "lu": {
             "vorbedingung": "aucune : la corbeille portait deja une piece — ce geste n en fabrique pas",
-            "piece": "🧾 42,50 € BE-KS3 0917104621 10:03 entfernt von Kraftstoff ↩ Tankbeleg wiederherstellen",
-            "papierkorb_vorher": 2,
-            "papierkorb_nachher": 2,
-            "andere_noch_lesbar": 1,
-            "andere_vorher": 1,
-            "toasts": "ok: ✓ Aufrechnung freigeschaltet — M01 Jonas Weber | err: Monat 2026-09 ist abgeschlossen — zuerst den Monat wieder öffnen"
+            "piece": "🧾 0,07 € BE-LNB3 POSTFACH 2026-10-07 10:09 entfernt von LN-Management — BE-LNB3 lnb-postfach-dokument menage du Tankbeleg d essai au dossier 2026-10-07 ↩ Tankbeleg wiederherstellen",
+            "motif_relu": "BE-KS2 Tankbeleg wiederhergestellt 2026-10-07 #k5unjmuw-1",
+            "papierkorb_vorher": 4,
+            "papierkorb_nachher": 3,
+            "papierkorb_stabil": 3,
+            "section_verschwunden": false,
+            "beweisform": "3 autre(s) piece(s) toujours lisible(s) apres le geste : la liste etait bien rendue, l absence de la piece visee est un FAIT",
+            "toasts": "ok: ↩ Tankbeleg wiederhergestellt",
+            "dauer_s": 6.6,
+            "zuordnung_nach_wiederherstellung": "non mesuree : la piece etait deja dans la corbeille avant ce lauf, et ce geste ne coupe plus de Zuordnung pour se fabriquer une precondition"
           },
-          "grund": "la corbeille ne montre pas le depart de CETTE piece apres « ↩ Wiederherstellen » en 45.7 s (2 piece(s) avant, 2 apres, 1 temoin(s) attendu(s)) ; toasts : ok: ✓ Aufrechnung freigeschaltet — M01 Jonas Weber | err: Monat 2026-09 ist abgeschlossen — zuerst den Monat wieder öffnen",
+          "grund": "",
           "be": [
             "kraftstoff-tankbeleg-papierkorb"
           ]
@@ -429,7 +419,7 @@
               "🛠 VT2609-B06 Nürnberg · M15 Burak Şahin · 03.10.26 🧾 Beleg: 500,00 € 📎 Beleg-Foto ▾"
             ]
           },
-          "grund": "les 27 carte(s) rattachee(s) de l ecran l ont ete par des humains, et aucune carte libre n attend son rattachement. Corriger un rattachement etranger ecraserait sa note explicative et son `herkunft` (qui, quand), que rien ne recopie. Ce qui manque : un Tankbeleg « ohne Zuordnung », « auto » ou « pauschal », ou un rattachement pose par ce lot",
+          "grund": "les 27 carte(s) rattachee(s) de l ecran l ont ete par des humains, et aucune carte libre n attend son rattachement. Corriger un rattachement etranger ecraserait sa note explicative et son `herkunft` (qui, quand), que rien ne recopie. Ce qui manque : le Tankbeleg d une semence de la suite (« BE-KS1-A »), un Tankbeleg « ohne Zuordnung » de la campagne (jamais « auto » ni « pauschal » : leur enregistrement serait ecrase puis supprime), ou un rattachement pose par ce lot",
           "be": [
             "kraftstoff-zuordnung-manuell"
           ]
@@ -515,7 +505,7 @@
               "🛠 VT2609-B06 Nürnberg · M15 Burak Şahin · 03.10.26 🧾 Beleg: 500,00 € 📎 Beleg-Foto ▾"
             ]
           },
-          "grund": "aucune carte libre a rattacher, et les 27 carte(s) verte(s) de l ecran portent des rattachements HUMAINS. Detacher l un d eux sortirait son montant des Kosten d un chantier de la campagne, et le remettre est impossible : le panneau ne pre-selectionne plus le chantier d origine une fois la Zuordnung levee (LeitstandZuordnung.jsx l.54-58), et ni la note ni le `herkunft` ne se recopient. Ce qui manque : un Tankbeleg « ohne Zuordnung », « auto » ou « pauschal »",
+          "grund": "aucune carte libre a rattacher, et les 27 carte(s) verte(s) de l ecran portent des rattachements HUMAINS. Detacher l un d eux sortirait son montant des Kosten d un chantier de la campagne, et le remettre est impossible : le panneau ne pre-selectionne plus le chantier d origine une fois la Zuordnung levee (LeitstandZuordnung.jsx l.54-58), et ni la note ni le `herkunft` ne se recopient. Ce qui manque : le Tankbeleg d une semence de la suite (« BE-KS1-A ») ou un Tankbeleg « ohne Zuordnung » de la campagne (jamais « auto » ni « pauschal » : leur enregistrement serait ecrase puis supprime)",
           "be": [
             "kraftstoff-zuordnung-aufheben"
           ]
@@ -528,33 +518,72 @@
         "geste:BE|kraftstoff|kraftstoff-whatsapp-bericht": {
           "statut": "BLOCKED",
           "lu": {
-            "woche": {
-              "zeile": "12.10-18.10.26",
-              "marken": {
-                "haus": true,
-                "kw": true,
-                "km": true,
-                "liter": true,
-                "wa": true,
-                "monatszeile": true,
-                "woche": true,
-                "betrag": true
+            "zeilen": [
+              {
+                "woche": "07.09-13.09.26",
+                "einsaetze": "0",
+                "km": "–",
+                "berechnet": false
+              },
+              {
+                "woche": "14.09-20.09.26",
+                "einsaetze": "0",
+                "km": "–",
+                "berechnet": false
+              },
+              {
+                "woche": "21.09-27.09.26",
+                "einsaetze": "0",
+                "km": "–",
+                "berechnet": false
+              },
+              {
+                "woche": "28.09-04.10.26",
+                "einsaetze": "0",
+                "km": "–",
+                "berechnet": false
+              },
+              {
+                "woche": "05.10-11.10.26",
+                "einsaetze": "1",
+                "km": "–",
+                "berechnet": false
+              },
+              {
+                "woche": "12.10-18.10.26",
+                "einsaetze": "0",
+                "km": "0.0",
+                "berechnet": true
+              },
+              {
+                "woche": "19.10-25.10.26",
+                "einsaetze": "0",
+                "km": "–",
+                "berechnet": false
               }
-            },
-            "monatsWahl": {
-              "ok": false,
-              "grund": "aucun mois du selecteur ne porte de semaine calculee",
-              "liste": {
-                "anzahl": 2,
-                "gewaehlt": 1,
-                "labels": [
-                  "September 2026",
-                  "Oktober 2026"
-                ]
+            ],
+            "offene_mit_autos": [
+              {
+                "woche": "05.10-11.10.26",
+                "einsaetze": "1"
               }
+            ],
+            "nicht_angefasst": "aucun clic : la recette n a rien ecrit a ce tour",
+            "spur": {
+              "geschrieben": false,
+              "semence": null,
+              "saat_bleibt": null,
+              "berechnete_wochen": [
+                {
+                  "woche": "12.10-18.10.26",
+                  "einsaetze": "0",
+                  "km": "0.0",
+                  "kosten": "0,00 €"
+                }
+              ]
             }
           },
-          "grund": "le rapport du MOIS n est pas jouable : aucun mois du selecteur ne porte de semaine calculee — sans mois calcule, moBericht rend null et le bouton ne peut qu avertir (App.jsx : sendWA)",
+          "grund": "aucune semaine du tableau ne porte de kilometres : sans enregistrement chiffre, `moBericht` rend null (`if(!s.n)return null`) et `sendWA` ne fait qu avertir (`Erst berechnen — keine Daten`). 1 semaine(s) encore ouverte(s) portent des Einsatz « mit Auto » (05.10-11.10.26 : 1) : il ne manque que leur calcul. PRECONDITION : une semaine de la campagne CALCULEE ET CHIFFREE (des kilometres, pas un releve a 0,0 km). Elle se pose en deux temps, et aucun des deux n appartient a ce geste : ① a la Planung, des Schichten « mit Auto » sur une semaine ouverte — profil dispo ou einsatzleiter, case « mit Auto » de la Schicht ; ② puis le bouton « berechnen » de la ligne de cette semaine dans Kraftstoff › Auswertung — profil kraftstoff, c est la fonction voisine du document `kraftstoff-auswertung-berechnen`, dont c est precisement l acte mesure. CE GESTE NE LA POSE PLUS LUI-MEME : calculer une semaine ecrit `state:fuelwk[<semaine>]` et aucun ecran ne retire cette entree (« ↻ neu » REMPLACE, `computeFuel` AJOUTE) ; elle pese ensuite sur le Cockpit (`buildGeld(data,fin,{fuelwk`), sur PlanEdit et sur FinanzenView. Une semaine de campagne brulee pour s ouvrir une porte est une destruction, pas une precondition.",
           "be": [
             "kraftstoff-whatsapp-bericht"
           ]
@@ -564,11 +593,9 @@
         "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
         "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
         "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
-        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
-        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
         "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen"
       ],
-      "ladungen": 3
+      "ladungen": 2
     }
   ],
   "verdict": "ROUGE",
@@ -601,7 +628,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-17T13:16:52.000Z",
+    "echeance": "2026-09-23T21:31:07.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"
@@ -620,12 +647,12 @@
   },
   "takt_couloir_a_min": 180,
   "ladungen": {
-    "app": 4,
+    "app": 3,
     "garde": 1,
     "fremd": 0,
     "sondes_die_luden": 1,
-    "je_sonde": 3,
-    "hochrechnung_je_tag": 32,
+    "je_sonde": 2,
+    "hochrechnung_je_tag": 24,
     "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
     "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
   }
