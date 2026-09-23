@@ -438,6 +438,26 @@ function queueTablesWrite(tag, week) {
 //  déplacée, un homme ajouté, une heure changée : refusés comme avant.
 // ------------------------------------------------------------
 const LN_SPALTE = /^blocks\.\d+\.(rechnr|days\.\d+\.(re|ln))$/;
+// ------------------------------------------------------------
+//  24.09.2026 · VT2609 — LA COLONNE DÉDIÉE DU MATERIAL-MANAGERS.
+//  roles.js (19.07, l.574-581) le dit déjà : `MATERIAL_SCHREIBT` est un
+//  SUR-ENSEMBLE de `DISPO_PLAN_SCHREIBT` qui ajoute « material » — « dans
+//  PlanEdit, le Material-Manager édite SA mosaïque matériel même si le reste
+//  du plan lui est en lecture seule ». `kannMaterial` (App.jsx) l'affiche
+//  ainsi : le champ d'une position `week.blocks[bi].mat[mi]` reste éditable
+//  pour le rôle `material`. Mais cette porte-ci ne connaissait, comme au
+//  10.09, que la matrice `plan` : la même frontière que le 11.09 avait déjà
+//  cassée pour `lnb`, jamais réparée pour `material` (measuré tour 4,
+//  BE|material|material-woche-position-editer — la position posée et relue
+//  à l'écran n'est plus là après rechargement : cinq toasts « Rolle
+//  „material“ hat kein Schreibrecht „Einsatztabelle“ »). Même geste que la
+//  colonne LN : un profil qui n'a pas `plan` mais qui a `material` peut
+//  écrire la semaine SI, ET SEULEMENT SI, la différence avec la semaine du
+//  magasin tient dans SES lignes — les positions de `blocks.N.mat` — et rien
+//  d'autre. Une Schicht déplacée, un homme ajouté, une heure changée :
+//  refusés comme avant.
+// ------------------------------------------------------------
+const MATERIAL_SPALTE = /^blocks\.\d+\.mat\.\d+(\.[a-zA-Z]+)?$/;
 /** Chemins (a.b.0.c) qui diffèrent entre deux valeurs JSON — feuilles seulement. */
 export function pfadeGeaendert(alt, neu, pfad = "", out = []) {
   const istObj = (x) => x && typeof x === "object";
@@ -452,11 +472,17 @@ async function planRechtFehler(tag, week) {
   if (!drole) return null;
   const rechte = schreibRechteAktuell();
   if (darfSchreiben("plan", drole, rechte)) return null;
-  if (tag && week && darfSchreiben("ln", drole, rechte)) {
+  if (tag && week && (darfSchreiben("ln", drole, rechte) || darfSchreiben("material", drole, rechte))) {
     const alt = await kv.readWeek(tag);
     if (alt) {
       const pfade = pfadeGeaendert(unpackWeek(packWeek(alt)), unpackWeek(packWeek(week)));
-      if (pfade.length && pfade.every((p) => LN_SPALTE.test(p))) return null;
+      const spalte = darfSchreiben("material", drole, rechte) && !darfSchreiben("ln", drole, rechte)
+        ? MATERIAL_SPALTE
+        : darfSchreiben("ln", drole, rechte) && !darfSchreiben("material", drole, rechte)
+          ? LN_SPALTE
+          : null;
+      if (spalte && pfade.length && pfade.every((p) => spalte.test(p))) return null;
+      if (!spalte && pfade.length && pfade.every((p) => LN_SPALTE.test(p) || MATERIAL_SPALTE.test(p))) return null;
     }
   }
   return `Keine Berechtigung: Rolle „${drole}“ hat kein Schreibrecht „Einsatztabelle“ — den Plan schreibt die Einsatzplanung`;

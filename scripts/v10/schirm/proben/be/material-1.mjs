@@ -1974,7 +1974,13 @@ export const GESTE = {
     const frage = await modalAbwarten(page, 15);
     if (!frage) return { statut: "FAIL", lu: { zeile }, grund: "le 🗑 n ouvre aucune boite de confirmation : l article partirait sans question" };
     const nenntZiel = String(frage.text || "").includes(name) || String(frage.titel || "").includes(name);
-    const bestaetigt = await modalBestaetigen(page, { sekunden: 5 });
+    // 24.09.2026 (contre-verification, tour 4) — LA BOITE EXIGE UN MOTIF
+    // (App.jsx#invLoeschen : `eingabe:{label:"Grund der Löschung", pflicht:true}`)
+    // ET CE GESTE NE LE TAPAIT PAS : `modalBestaetigen` sans `freitext` laisse
+    // le champ Pflicht vide, le bouton « OK, löschen » reste ferme (comme
+    // REZEPTE l exige), et le lauf le lisait comme un defaut de l app. La
+    // saisie manquait cote recette — l app faisait exactement ce qu elle doit.
+    const bestaetigt = await modalBestaetigen(page, { freitext: `${PRAEFIX} Löschung ${tagVon(g)}`, sekunden: 5 });
     if (!bestaetigt.ok) return { statut: "FAIL", lu: { zeile, frage }, grund: bestaetigt.grund };
 
     let nach = null;

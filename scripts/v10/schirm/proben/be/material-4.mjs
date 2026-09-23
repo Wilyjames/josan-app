@@ -456,10 +456,21 @@ async function modalJa(page, { erwartet = null, freitext = null, sekunden = 12 }
     return true;
   });
   if (!geklickt) return { ok: false, grund: "le bouton primaire de la boite n est pas cliquable", gelesen };
+  // 24.09.2026 (contre-verification, tour 4) — UNE BOITE EN CHASSE UNE AUTRE
+  // DANS LE MEME EMPLACEMENT. `perteMelden` (be/material-4.mjs) et la
+  // preparation de material-journal-supprimer-ligne enchainent TROIS
+  // `modalJa()` (Menge, Grund, Empfänger) : la boite suivante s ouvre des que
+  // la precedente se resout, dans le MEME `.modal-bg .modal.frage-box`.
+  // `!document.querySelector(...)` ne voit donc JAMAIS la PREMIERE boite se
+  // refermer sur une chaine de trois — la boite du motif occupe deja la
+  // place, et le geste rendait « la boite ne se referme pas » sur un
+  // enchainement qui, lui, avait parfaitement avance. On compare desormais
+  // la SIGNATURE lue avant le clic (`gesagt`, deja calculee plus haut) : elle
+  // a « ferme » des qu une AUTRE boite (ou aucune) occupe l emplacement.
   for (let i = 0; i < 60; i++) {
     await warten(400);
-    const nochDa = await page.evaluate(() => !!document.querySelector(".modal-bg .modal.frage-box"));
-    if (!nochDa) return { ok: true, gelesen };
+    const jetzt = await modalLesen(page);
+    if (!jetzt || boxText(jetzt) !== gesagt) return { ok: true, gelesen };
   }
   return { ok: false, grund: "la boite ne se referme pas apres le clic (24 s)", gelesen };
 }

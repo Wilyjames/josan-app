@@ -1241,11 +1241,19 @@ const offenePositionen = (page) => page.evaluate(() => {
  *  retrait du pictogramme — la normalisation exacte que `paarWaehlen` fait
  *  deja pour son garde `belegt`. Rendre plusieurs cartes n est pas un detail :
  *  l appelant doit alors s arreter, pas prendre « la premiere ». */
+// 24.09.2026 (contre-verification, tour 4) — CAPITALES CSS SUR LA CARTE.
+// `.kf-chip.blau` est un badge : sa classe le met en capitales, et
+// `c.text` relit donc « BE-EL2 PROBEKASTEN 2026-10-07 » quand `paar.baustelle`
+// (choisi dans un <select>/<input list>, jamais un badge) porte sa casse
+// naturelle. Comparer les deux tels quels ne trouvait AUCUNE carte — « la
+// position a fermer n est pas a l ecran » — alors que « RÜCKGABEN OFFEN »
+// la portait bel et bien (material-sammel-rueckgabe, meme tour, la relit).
+const memeBaustelle = (a, b) => String(a || "").trim().toUpperCase() === String(b || "").trim().toUpperCase();
 function kartenZuPaar(positionen, paar) {
   return ((positionen && positionen.karten) || []).filter((k) => {
     if (String(k.titel || "").replace(/^📦\s*/, "").trim() !== paar.artikel) return false;
     return k.chips.some((c) => /blau/.test(c.klasse)
-      && String(c.text || "").replace(/^🚧\s*/, "").trim() === paar.baustelle);
+      && memeBaustelle(String(c.text || "").replace(/^🚧\s*/, "").trim(), paar.baustelle));
   });
 }
 
@@ -2288,7 +2296,16 @@ export const GESTE = {
       return { statut: "FAIL", lu,
         grund: "le champ de la photo n a AUCUN libelle a l ecran : le motif de la serrure ne peut nommer aucune case a remplir" };
     }
-    if (!sperrgrund.includes(dateiLabel)) {
+    // 24.09.2026 (contre-verification, tour 4) — CAPITALES CSS, PAS UN SILENCE
+    // DE LA SERRURE. `dateiLabel` vient de `.closest("label.lbl").innerText` :
+    // la classe `.lbl` MET EN CAPITALES (memoire du 23.09, "capitales CSS"),
+    // et l ecran relit « FOTO DES ABLAGEORTS ». `sperrgrund` vient du `title`
+    // du bouton (attribut brut, jamais transforme par le CSS) : « Fehlt: Foto
+    // des Ablageorts », casse naturelle de `tt()`. Le `.includes()` case-
+    // sensible comparait donc une capture d ecran a une capture d attribut, et
+    // rougissait un motif qui NOMME deja le bon champ. On compare en capitales
+    // des deux cotes, jamais le texte brut, jamais un mot francais en dur.
+    if (!sperrgrund.toUpperCase().includes(dateiLabel.toUpperCase())) {
       return { statut: "FAIL", lu,
         grund: `le bouton ferme ne NOMME pas le champ manquant : le champ s appelle « ${dateiLabel} » et le motif dit « ${sperrgrund.trim() || "rien"} »` };
     }
@@ -2635,5 +2652,65 @@ export const GESTE = {
         grund: `la position ${paar.artikel} / ${paar.baustelle} n est pas revenue dans « RÜCKGABEN OFFEN » : la levee n a pas remis le materiel dehors` };
     }
     return { statut: "PASS", lu };
+  },
+};
+
+// ============================================================
+//  LE SEMOIR DE L UEBERGABE : HORS DES ANCRES, JOUE PAR LE CONDUCTEUR.
+//
+//  POURQUOI (24.09.2026, tour 4). Quatre ancres attendent une remise « am
+//  Ausgabeort ablegen » NON REPONDUE, adressee a un salarie :
+//   · mitarbeiter-material-uebergabe (profil mitarbeiter, sous m01) — BLOCKED
+//     « aucune remise en attente 30 s apres l ouverture » ;
+//   · material-ma-uebergabe-bestaetigen (ce document, rejoue sous m01) — la
+//     MEME fonction, vue du cote Material ;
+//   · material-ma-rueckgabe-einreichen / material-ma-mein-verlauf en aval,
+//     une fois la remise acceptee.
+//  Le conducteur joue mitarbeiter AVANT material (be-treiben.mjs, l ordre
+//  « les fournisseurs d abord ») : sans semoir, le lot material qui la
+//  depose (material-ausgeben-depot) arrive TOUJOURS trop tard pour le tour du
+//  salarie qui la consomme. Meme geste que `kraftstoff-saat`
+//  (be/mitarbeiter-2.mjs) : la table SAAT se joue en tete de tour, hors des
+//  469, avant tous les profils.
+//
+//  LA FORME. Idempotent par la marque `notizVon(g)` au Journal : si une
+//  remise « ➡ » a notre marque existe deja (quel que soit son etat — deja
+//  repondue par un tour precedent, ou encore en attente), elle est RELUE,
+//  rien n est repose. Sinon, meme porte que `material-ausgeben-depot`
+//  (`unserPaar` + `ausgabeBuchen(...,{uebergabe:"depot"})`) : une Ausgabe
+//  « am Ausgabeort ablegen » avec photo, adressee au meme couple
+//  article × Baustelle × Empfänger que le reste du lot. PASS : la marque
+//  se relit au Journal apres le rechargement (ou deja la en arrivant).
+// ============================================================
+export const SAAT = {
+  "material-uebergabe-saat": async (page, o, g) => {
+    const auf = await zumQr(page, o);
+    if (!auf.ok) return { statut: "BLOCKED", grund: auf.grund };
+    const journalAuf = await qrReiter(page, QR.journal);
+    if (!journalAuf.ok) return { statut: "BLOCKED", grund: journalAuf.grund };
+    await warten(700);
+    const avant = await journalLesen(page);
+    if (!avant) return { statut: "BLOCKED", grund: "le Journal ne rend aucune table `table.tbl.mv-journal`" };
+    const dejaLa = avant.find((z) => z.aktion.startsWith("➡") && z.doku.includes(notizVon(g)));
+    if (dejaLa) {
+      return { statut: "PASS", lu: { wiedergelesen: true, zeile: dejaLa } };
+    }
+
+    const paar = await unserPaar(page, o, g);
+    if (!paar.ok) return { statut: "BLOCKED", grund: paar.grund };
+    const menge = 2;
+    const gebucht = await ausgabeBuchen(page, g, paar.paar, { menge, uebergabe: "depot" });
+    if (!gebucht.ok) {
+      return { statut: (gebucht.gesperrt || gebucht.blockiert) ? "BLOCKED" : "FAIL",
+        lu: { paar: paar.paar, vorFoto: gebucht.vorFoto || null }, grund: gebucht.grund };
+    }
+    const passt = (z) => z.aktion.startsWith("➡") && z.material === paar.paar.artikel
+      && z.baustelle === paar.paar.baustelle && z.doku.includes(notizVon(g));
+    const { treffer, gewartet_s } = await journalAbwarten(page, passt, 25);
+    if (!treffer.length) {
+      return { statut: "FAIL", lu: { paar: paar.paar, menge, gewartet_s },
+        grund: `la porte « bewegungBuchen » a ete franchie mais aucune ligne « ➡ » portant la marque « ${notizVon(g)} » ne parait au Journal apres ${gewartet_s}s` };
+    }
+    return { statut: "PASS", lu: { paar: paar.paar, menge, deposee: treffer[0], toasts: gebucht.toasts } };
   },
 };

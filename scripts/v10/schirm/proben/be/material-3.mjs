@@ -481,13 +481,24 @@ async function modalAntworten(page, text, { titelMuss = null, anker = null, g = 
         + (leer.length ? " — " + leer.join(" ; ") : " — les " + (b.felder || 0) + " champ(s) sont pourtant relus remplis")
         + ". On ne force pas un clic sur un bouton desactive : la boite a ete ANNULEE" };
   }
+  // 24.09.2026 (contre-verification, tour 4) — UNE BOITE EN CHASSE UNE AUTRE
+  // DANS LE MEME EMPLACEMENT. `zahlUndGrund` (MaterialVerfolgung.jsx l.635)
+  // enchaine DEUX `frage()` (le NOMBRE, puis le MOTIF) : la seconde s ouvre
+  // des que la premiere se resout, dans le MEME `.modal.frage-box`. Attendre
+  // que « aucune boite » ne reste, comme ici, ne voit donc JAMAIS la boite
+  // du nombre se refermer sur un geste en deux temps — la boite du motif
+  // occupe deja la place. On compare desormais la SIGNATURE de la boite lue
+  // avant le clic (titel+text+label) : elle a « ferme » des qu une AUTRE
+  // boite (ou aucune) occupe l emplacement, meme si une chaine se poursuit.
+  const vorherSig = `${vorher.titel}|${vorher.text}|${vorher.label}`;
   await page.evaluate(() => {
     const b = document.querySelector(".modal.frage-box .m-actions .btn-prim");
     if (b && !b.disabled) b.click();
   });
   for (let i = 0; i < 30; i++) {
     await warten(300);
-    if (!(await modalLesen(page))) {
+    const jetzt = await modalLesen(page);
+    if (!jetzt || `${jetzt.titel}|${jetzt.text}|${jetzt.label}` !== vorherSig) {
       return { ok: true, boite: vorher, gefuellt, motif: vorher.eingabe ? motiv : null };
     }
   }
@@ -1122,8 +1133,19 @@ export const GESTE = {
     }
     const chipsOk = paar.ausgabe.chips.some((c) => c.startsWith("⇄"))
       && paar.rueckgabe.chips.some((c) => c.startsWith("⇄"));
-    const zielOk = nn(paar.ausgabe.baustelle) === nn(t.ziel);
-    const quelleOk = nn(paar.rueckgabe.baustelle) === nn(t.quelle);
+    // 24.09.2026 (contre-verification, tour 4) — CAPITALES CSS ENTRE DEUX
+    // ECRANS. `t.quelle` (transferBuchen l.805) vient de « RÜCKGABEN OFFEN »
+    // (carte `.kf-chip.blau`, mise en capitales par sa classe — voir
+    // `offenePositionen`) ; `paar.rueckgabe.baustelle` vient du Journal
+    // (cellule `<td>` nue, casse naturelle). `nn()` ne normalise que les
+    // espaces : la MEME Baustelle relue aux deux endroits ne s egalait donc
+    // jamais par la casse (mesure : « Kaiserslautern » vs « KAISERSLAUTERN »).
+    // `t.ziel` vient d un datalist deja en casse naturelle — inchange par ce
+    // geste, la comparaison en capitales des deux cotes reste sans effet sur
+    // lui. `nn()` garde son sens partout ailleurs dans ce fichier.
+    const gleicheBaustelle = (a, b) => nn(a).toUpperCase() === nn(b).toUpperCase();
+    const zielOk = gleicheBaustelle(paar.ausgabe.baustelle, t.ziel);
+    const quelleOk = gleicheBaustelle(paar.rueckgabe.baustelle, t.quelle);
     const mengeOk = (ersteZahl(paar.ausgabe.menge) || 0) === t.menge;
     // LA FRAICHEUR : les deux lignes relues etaient-elles ABSENTES du releve
     // d avant le geste ? Sans cette question, une paire deja au tableau
@@ -1189,7 +1211,13 @@ export const GESTE = {
         .find((x) => n((x.querySelector(".sec-n") || {}).innerText) === "↩");
       const sel = sec && sec.querySelector("select.w-text");
       if (!sel) return false;
-      const op = [...sel.options].find((x) => x.value === ort);
+      // 24.09.2026 (contre-verification, tour 4) — CAPITALES CSS : `ort` est
+      // lu sur la carte « RÜCKGABEN OFFEN » (`.kf-chip.blau`, en capitales),
+      // les `<option>` du selecteur portent la Baustelle en casse naturelle.
+      // Comparer les valeurs telles quelles ne trouvait AUCUNE option — « le
+      // selecteur refuse la Baustelle » — alors qu elle y etait, sous un
+      // autre habit visuel.
+      const op = [...sel.options].find((x) => n(x.value).toUpperCase() === n(ort).toUpperCase());
       if (!op) return false;
       const setter = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value").set;
       setter.call(sel, op.value);

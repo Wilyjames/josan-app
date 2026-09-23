@@ -290,6 +290,12 @@ const SAATEN = [
   { profil: "einsatzleiter", saat: "be-hub", fuer: ["einsatzleiter", "lnb", "fahrgemeinschaft", "kraftstoff", "statistiker", "teamleiter", "projektmanager", "material", "mitarbeiter"] },
   { profil: "teamleiter", saat: "ziel-el", fuer: ["einsatzleiter"] },
   { profil: "mitarbeiter", saat: "kraftstoff-saat", fuer: ["kraftstoff", "mitarbeiter", "gf"] },
+  //  `material-uebergabe-saat` (be/material-2.mjs) depose une remise « am
+  //  Ausgabeort ablegen » NON REPONDUE vers M01 : mitarbeiter-material-
+  //  uebergabe (sous m01) et material-ma-uebergabe-bestaetigen (rejouee sous
+  //  m01 par UMSPIELER) l attendent, et le lot material, joue APRES le
+  //  mitarbeiter, la deposait toujours trop tard.
+  { profil: "material", saat: "material-uebergabe-saat", fuer: ["material", "mitarbeiter"] },
 ];
 if (!drapeau("ohne-saat")) for (const s of SAATEN) {
   if (!s.fuer.some((p) => PROFILE.includes(p))) continue;
@@ -365,6 +371,39 @@ for (const profil of PROFILE) {
     bilan.push({ profil, pass: z.pass, gespielt: z.total, exit: r.status, abgeschnitten, dauerMin });
   } else {
     bilan.push({ profil, pass: Number(m[1]), gespielt: Number(m[2]), exit: r.status, abgeschnitten: false, dauerMin });
+  }
+
+  // ============================================================
+  //  24.09.2026 — LE REJEU SOUS UN AUTRE COMPTE (UMSPIELER).
+  //  Quatre ancres du document « material » decrivent un geste du SALARIE
+  //  (Mitarbeiter › Material) : la fiche vit dans le profil material
+  //  (BE-PLAN.json), mais l ecran n existe que sous la coquille Mitarbeiter
+  //  (nav.tabbar / .maapp), jamais sous un compte Disposition — mesure tour 4,
+  //  les quatre rendent BLOCKED « coquille Mitarbeiter absente » et NOMMENT
+  //  deja le rejeu qu il leur faut : « be-lauf.mjs --profil material
+  //  --spieler m01 --anker … ». Ce sont de VRAIES fonctions des 469 (pas un
+  //  semoir) : le rejeu ecrit dans le MEME registre BEWEIS-BE-material.jsonl,
+  //  --nur-offen les saute des qu elles sont PASS. L ordre du plan pose
+  //  « Mitnehmen » avant « Rückgabe einreichen » : la seconde trouve ainsi de
+  //  quoi rendre sans dependre d une autre ancre. `--ohne-umspieler` le saute.
+  // ============================================================
+  const UMSPIELER = { material: { spieler: "m01",
+    anker: ["material-ma-mitnehmen", "material-ma-rueckgabe-einreichen",
+      "material-ma-uebergabe-bestaetigen", "material-ma-mein-verlauf"] } };
+  if (UMSPIELER[profil] && !drapeau("ohne-umspieler")) {
+    const u = UMSPIELER[profil];
+    console.log(`\n   ↺ rejeu de ${u.anker.length} ancre(s) du profil ${profil} sous ${u.spieler} : ${u.anker.join(", ")}`);
+    const ru = lauf([join(REPO, "scripts", "v10", "kampagne", "be-lauf.mjs"),
+      "--profil", profil, "--spieler", u.spieler, "--anker", u.anker.join(","), "--nur-offen"], CAP_S);
+    process.stdout.write(String(ru.stdout || "").split("\n").map((l) => "   " + l).join("\n") + "\n");
+    if (ru.stderr && ru.stderr.trim()) console.log("   [stderr] " + String(ru.stderr).slice(0, 400).replace(/\n/g, "\n   "));
+    const mu = /(\d+)\/(\d+) PASS/.exec(String(ru.stdout || ""));
+    const dernier = bilan[bilan.length - 1];
+    if (mu && dernier && dernier.profil === profil) {
+      dernier.pass += Number(mu[1]); dernier.gespielt += Number(mu[2]);
+    } else if (!mu) {
+      console.error(`   rejeu sous ${u.spieler} : PAS DE LIGNE DE BILAN dans la sortie — non compte`);
+    }
   }
 
   // Un deploiement qui traverse un lauf le coupe : mieux vaut s arreter avec ce
