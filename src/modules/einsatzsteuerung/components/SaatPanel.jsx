@@ -194,7 +194,7 @@ export default function SaatPanel({ data, setStammdaten, week, wi, updateWeek,
       // c'est précisément le défaut n°151 que cette campagne a fermé.
       const alle = await unterkunftRepository.liste();
       const haus = alle.find((u) => clean(u.name) === SAAT_UNTERKUNFT.name);
-      if (haus) { await unterkunftRepository.loeschen(haus.id, "saat-panel"); sagen("Unterkunft entfernt"); }
+      if (haus) { await unterkunftRepository.loeschen(haus.id, "saat-panel", "Prüfdaten (Saat) purgiert"); sagen("Unterkunft entfernt"); }
 
       if (bi >= 0) {
         setIst(istOhneSaat(ist, week.tag, bi));
@@ -240,7 +240,7 @@ export default function SaatPanel({ data, setStammdaten, week, wi, updateWeek,
           // qui nomme un fantome), vu depuis le Fuhrpark.
           await fuhrparkRepository.zuordnen({ fahrzeugId: fz.id, mitarbeiterId: null,
             mitarbeiterName: "", akteur: "saat-panel" });
-          await fuhrparkRepository.loeschen(fz.id, "saat-panel");
+          await fuhrparkRepository.loeschen(fz.id, "saat-panel", { grund: "Prüfdaten (Saat) purgiert" });
         }
       }
       for (const code of SAAT_FAHRER) {

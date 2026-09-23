@@ -373,11 +373,14 @@ function FahrzeuglisteTab({ fp, mitarbeiter, toast, akteur }) {
     // que la cascade elle-même — et quand rien ne pend au véhicule, elle le dit
     // au lieu de menacer dans le vide.
     const umfang = fahrzeugKaskadeUmfang(fp, f.id);
-    if(!await frage({titel:tt("Fahrzeug wirklich löschen?"),text:f.kennzeichen+(f.name?" · "+f.name:""),
+    // 23.09.2026 (Gate Sweep ⑤) — et le MOTIF, que la porte exige depuis le
+    // 17.09 : la voiture emporte ses coûts, ses assurances et ses papiers.
+    const antwortFz=await frage({titel:tt("Fahrzeug wirklich löschen?"),text:f.kennzeichen+(f.name?" · "+f.name:""),
       details:fahrzeugKaskadeText(umfang, tt)
         +" "+tt("Es gibt keinen Papierkorb für Fahrzeuge.")+" "+tt("Dieser Schritt ist unwiderruflich."),
       gefahr:true,okLabel:tt("Ja, Fahrzeug löschen"),
-      wort:tt("LÖSCHEN")}))return;
+      wort:tt("LÖSCHEN"),eingabe:{label:tt("Grund (Pflicht)"),pflicht:true}});
+    if(!antwortFz||!antwortFz.ok)return;
     // 03.09.2026, R12/A13 — la corbeille signait « System » : l'akteur du
     // profil courant part avec le geste (n°129, la suppression NOMME son objet
     // ET son auteur ; la facade repository.loeschen(id, akteur) le porte).
@@ -392,7 +395,7 @@ function FahrzeuglisteTab({ fp, mitarbeiter, toast, akteur }) {
     // aurait cru la voiture effacée. Le motif du dépôt est celui qu'on lit :
     // même geste que `tuZuordnen` douze cartes plus bas.
     try {
-      await fp.loeschen({ id: f.id, akteur });
+      await fp.loeschen({ id: f.id, akteur, grund: String(antwortFz.text || "").trim() });
       toast && toast(tt("Fahrzeug gelöscht"));
     } catch (e) { toast && toast(tt(e.message), "err"); }};
 
@@ -1000,14 +1003,17 @@ function FahrzeugPostfach({ f, fp, wer, artStart, toast, onClose, drole = "" }) 
     // 04.09.2026 (règle 1) — audit A2-30 : la boîte ne nommait NI le document
     // NI ce qu'on perd. Un Fahrzeugschein, un protocole signé, une facture :
     // rien de tout cela ne revient (§0.3, aucune corbeille côté Fuhrpark).
-    if (!await frage({
+    // 23.09.2026 (Gate Sweep ⑤) — le MOTIF, que la porte exige depuis le 17.09.
+    const a = await frage({
       titel: tt("Dokument wirklich aus dem Fahrzeugpostfach entfernen?"),
       text: `${d.titel || d.dateiName || tt("Dokument")} · ${f.kennzeichen}`,
       details: tt("Die Datei wird endgültig gelöscht und kann nur über ein Backup zurückgeholt werden.")
         + " " + tt("Dieser Schritt ist unwiderruflich."),
       gefahr: true, okLabel: tt("Ja, Dokument entfernen"),
-    })) return;
-    await fp.fahrzeugDokumentLoeschen(d.id);
+      eingabe: { label: tt("Grund (Pflicht)"), pflicht: true },
+    });
+    if (!a || !a.ok) return;
+    await fp.fahrzeugDokumentLoeschen({ id: d.id, grund: String(a.text || "").trim() });
     toast && toast(tt("Dokument entfernt"));
   };
   return (
@@ -1521,7 +1527,7 @@ function EreignisseTab({ fp, toast }) {
     // porte un COÛT qui compte dans les statistiques du parc. La boîte nomme
     // maintenant l'objet, son montant, et dit que rien ne revient.
     const kosten = Number(e && e.kosten) || 0;
-    if (!await frage({
+    const antwortEr = await frage({
       titel: tt("Ereignis wirklich entfernen?"),
       text: `${tt(ereignisTypLabel(e.typ))} · ${e.kennzeichen || ""} · ${tagLbl(e.datum)}`
         + (kosten > 0 ? " · " + euro(kosten) : ""),
@@ -1529,8 +1535,11 @@ function EreignisseTab({ fp, toast }) {
         ? tt("Die Kosten dieses Ereignisses zählen danach nicht mehr in der Fuhrpark-Statistik.") + " "
         : "") + tt("Dieser Schritt ist unwiderruflich."),
       gefahr: true, okLabel: tt("Ja, Ereignis entfernen"),
-    })) return;
-    await fp.ereignisLoeschen(e.id);
+      // 23.09.2026 (Gate Sweep ⑤) — le MOTIF, que la porte exige depuis le 17.09.
+      eingabe: { label: tt("Grund (Pflicht)"), pflicht: true },
+    });
+    if (!antwortEr || !antwortEr.ok) return;
+    await fp.ereignisLoeschen({ id: e.id, grund: String(antwortEr.text || "").trim() });
     toast && toast(tt("Ereignis entfernt"));
   };
   const filePick = () => fileRef.current && fileRef.current.click();
@@ -1817,15 +1826,18 @@ function VersicherungTab({ fp, toast }) {
   const loeschen=async(v)=>{
     const summeV=(Number(v.beitrag)||0)+(Number(v.beitragBisJanuar)||0);
     const fz=byId.get(v.fahrzeugId);
-    if(!await frage({
+    // 23.09.2026 (Gate Sweep ⑤) — le MOTIF, que la porte exige depuis le 17.09.
+    const a=await frage({
       titel:tt("Versicherungsvertrag wirklich löschen?"),
       text:`${fz?.kennzeichen||v.kennzeichen||"—"} · ${v.versicherungsnummer||tt("ohne Nummer")}`
         +(summeV>0?" · "+euro(summeV):""),
       details:tt("Der Vertrag und seine Beiträge verschwinden aus der Fuhrpark-Auswertung.")
         +" "+tt("Dieser Schritt ist unwiderruflich."),
       gefahr:true,okLabel:tt("Ja, Vertrag löschen"),
-    }))return;
-    await fp.versicherungLoeschen(v.id);toast&&toast(tt("Versicherung gelöscht"));};
+      eingabe:{label:tt("Grund (Pflicht)"),pflicht:true},
+    });
+    if(!a||!a.ok)return;
+    await fp.versicherungLoeschen({id:v.id,grund:String(a.text||"").trim()});toast&&toast(tt("Versicherung gelöscht"));};
   return <section className="sec">
     <div className="sec-h"><span className="sec-n">🛡️</span><span className="sec-t">{tt("FAHRZEUGVERSICHERUNG")} ({rows.length})</span><span className="grow"/>
       {!form&&<button className="btn-ghost sm no-print" style={{margin:"0 12px"}} onClick={()=>setForm({fahrzeugId:fp.fahrzeuge[0]?.id||"",kennzeichen:fp.fahrzeuge[0]?.kennzeichen||"",versicherungsnummer:"",von:"",bis:"",beitrag:"",status:"aktiv",beitragBisJanuar:"",statusBisJanuar:""})}>＋ {tt("Versicherung")}</button>}</div>
@@ -1873,15 +1885,18 @@ function KfzKostenTab({ fp, toast }) {
   // titre seul. Le montant part avec elle de toutes les additions du parc.
   const loeschen = async (p) => {
     const fz = (fp.fahrzeuge || []).find((x) => x.id === p.fahrzeugId) || null;
-    if (!await frage({
+    // 23.09.2026 (Gate Sweep ⑤) — le MOTIF, que la porte exige depuis le 17.09.
+    const a = await frage({
       titel: tt("Kostenposition wirklich entfernen?"),
       text: `${tt(kfzKostenArtLabel(p.art))} · ${fz ? fz.kennzeichen : (p.kennzeichen || "—")}`
         + ` · ${euro(Number(p.betrag) || 0)}` + (p.datum ? " · " + tagLbl(p.datum) : ""),
       details: tt("Der Betrag zählt danach in keiner Kfz-Kosten-Summe mehr mit.")
         + " " + tt("Dieser Schritt ist unwiderruflich."),
       gefahr: true, okLabel: tt("Ja, Kostenposition entfernen"),
-    })) return;
-    await fp.kfzKostenLoeschen(p.id);
+      eingabe: { label: tt("Grund (Pflicht)"), pflicht: true },
+    });
+    if (!a || !a.ok) return;
+    await fp.kfzKostenLoeschen({ id: p.id, grund: String(a.text || "").trim() });
     toast && toast(tt("Kostenposition entfernt"));
   };
 

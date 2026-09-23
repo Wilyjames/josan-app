@@ -144,7 +144,10 @@ describe("NOTATION · la question vient AVANT l'acte", () => {
 
   it("A1-28 · remettre le barème de TOUTE la maison au standard", () => {
     const b = bloc('titel: tt("Bewertungsregeln auf Standard zurücksetzen?")');
-    expect(b).toMatch(/frage\(\{[\s\S]*?\}\)\) return;[\s\S]*?await onReset\(\)/);
+    // 23.09.2026 (Gate Sweep ⑤) — la boîte demande le MOTIF (`eingabe`) : la
+    // garde lit `a.ok`, et l'acte emporte le mot. Même ordre.
+    expect(b).toMatch(/frage\(\{[\s\S]*?\}\);\s*\n\s*if \(!a \|\| !a\.ok\) return;[\s\S]*?await onReset\(a\.text\.trim\(\)\)/);
+    expect(b, "le motif est exigé").toMatch(/eingabe: \{[^}]*pflicht: true/);
     expect(b, "acte qui emporte beaucoup → mot à saisir").toMatch(/wort: tt\("ZURÜCKSETZEN"\)/);
     expect(b, "et il est irréversible").toMatch(/unwiderruflich/);
     expect(b, "n°145").toMatch(/okLabel: tt\(/);

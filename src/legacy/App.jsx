@@ -9737,8 +9737,16 @@ function KraftstoffFuelView(props){
     queryClient.invalidateQueries({queryKey:["kraftstoff"]});
     queryClient.invalidateQueries({queryKey:["ln","fuelreq"]});
   };
+  // 23.09.2026 (Gate Sweep ⑤) — LA QUESTION DANS LA PORTE, comme le hook du
+  // LN-Management (ln/hooks.js#tankbelegAufheben) : le Leitstand appelle cette
+  // enveloppe, pas le hook, et partait sans boîte ni motif — que la porte
+  // exige depuis le 17.09.
   const tbAufheben=async(belegId,baustelle)=>{
-    await lnManagementRepository.tankbelegAufheben({belegId,baustelle,akteur:wer});
+    const a=await frage({titel:tt("Zuordnung des Tankbelegs aufheben?"),text:baustelle||"—",
+      details:tt("Der Tankbeleg zählt danach nicht mehr zu dieser Baustelle. Die Kosten verschwinden aus ihrer Auswertung. Der Beleg selbst bleibt erhalten und kann neu zugeordnet werden."),
+      gefahr:true,okLabel:tt("Zuordnung aufheben"),eingabe:{label:tt("Grund"),pflicht:true}});
+    if(!a||!a.ok)return;
+    await lnManagementRepository.tankbelegAufheben({belegId,baustelle,akteur:wer,grund:String(a.text||"").trim()});
     tbZuordnungQ.refetch();
     queryClient.invalidateQueries({queryKey:["kraftstoff"]});
     queryClient.invalidateQueries({queryKey:["ln","fuelreq"]});
@@ -11500,7 +11508,9 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
     ziele.forEach(z=>{const key=`${z.wtag}|${z.bi}`;
       const p=nr
         ?rechnungRepository.bestaetigen({key,nr,betrag,akteur,baustelle:z.title,manuell:true,...zr})
-        :rechnungRepository.aufheben({key,akteur,baustelle:z.title});
+        // 23.09.2026 (Gate Sweep ⑤) — cascade du geste Statistik : son motif
+        // est ce geste lui-même (même forme que l'Austritt, « Austritt »).
+        :rechnungRepository.aufheben({key,akteur,baustelle:z.title,grund:"In der Statistik manuell entfernt"});
       // n°82 : ne jamais annoncer ce qui n'a pas eu lieu. Le rattachement est
       // deja ecrit ; si le journal echoue, on le DIT au lieu de se taire.
       p.catch(e=>{console.warn("[statistik] Zuordnungs-Audit",e);
@@ -11551,7 +11561,7 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
     rechnungRepository.list().then(alle=>{
       const rec=(alle||{})[key];
       if(rec&&clean(rec.nr||"")&&clean(rec.nr)===clean(nr||""))
-        return rechnungRepository.aufheben({key,akteur,baustelle:z.title});
+        return rechnungRepository.aufheben({key,akteur,baustelle:z.title,grund:"In der Statistik manuell entfernt"});
       return logEreignis({domaene:"ln",aktion:"rechnung_manuell_entfernt",akteur,ref:key,
         details:{baustelle:z.title,nr:clean(nr||"")}});})
       .catch(e=>{console.warn("[statistik] manuelle Rechnung entfernt — Verlauf",e);

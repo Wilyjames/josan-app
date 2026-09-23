@@ -43,12 +43,12 @@ describe("§E-1 · tankbelegAufheben — la question vit dans la porte", () => {
     const porte = HOOKS.indexOf("lnManagementRepository.tankbelegAufheben({", i);
     expect(boite).toBeGreaterThan(0);
     expect(boite).toBeLessThan(porte);
-    expect(HOOKS.slice(boite, porte)).toContain("if (!ja) return;");
+    expect(HOOKS.slice(boite, porte)).toContain("if (!ja || !ja.ok) return;");
   });
 
   it("elle nomme la Baustelle et dit ce qui sort de son décompte", () => {
     const i = HOOKS.indexOf("const tankbelegAufheben = async (b) => {");
-    const bloc = HOOKS.slice(i, HOOKS.indexOf("if (!ja) return;", i));
+    const bloc = HOOKS.slice(i, HOOKS.indexOf("if (!ja || !ja.ok) return;", i));
     expect(bloc).toContain("b.baustelle");
     expect(bloc).toContain("verschwinden aus ihrer Auswertung");
     expect(bloc).toContain("gefahr: true");
@@ -56,7 +56,7 @@ describe("§E-1 · tankbelegAufheben — la question vit dans la porte", () => {
 
   it("PAS de mot d'irréversibilité : le Beleg survit et se réattribue", () => {
     const i = HOOKS.indexOf("const tankbelegAufheben = async (b) => {");
-    const bloc = HOOKS.slice(i, HOOKS.indexOf("if (!ja) return;", i));
+    const bloc = HOOKS.slice(i, HOOKS.indexOf("if (!ja || !ja.ok) return;", i));
     expect(bloc).not.toMatch(/unwiderruflich|endgültig|rückgängig gemacht/);
     expect(bloc, "et la boîte doit DIRE que le Beleg reste").toContain("bleibt erhalten");
   });
@@ -73,12 +73,12 @@ describe("§E-1 · rechnungAufheben — même porte, même garde", () => {
     expect(boite, "les coches RE partent AVANT le dépôt : la garde passe avant les deux")
       .toBeLessThan(setz);
     expect(boite).toBeLessThan(porte);
-    expect(HOOKS.slice(boite, setz)).toContain("if (!ja) return;");
+    expect(HOOKS.slice(boite, setz)).toContain("if (!ja || !ja.ok) return;");
   });
 
   it("elle nomme la Baustelle, la Rechnung, et l'effet sur l'Erlös", () => {
     const i = HOOKS.indexOf("const rechnungAufheben = async (e) => {");
-    const bloc = HOOKS.slice(i, HOOKS.indexOf("if (!ja) return;", i));
+    const bloc = HOOKS.slice(i, HOOKS.indexOf("if (!ja || !ja.ok) return;", i));
     expect(bloc).toContain("e.title");
     expect(bloc).toContain("e.rechnr");
     expect(bloc).toContain("RE-Häkchen");

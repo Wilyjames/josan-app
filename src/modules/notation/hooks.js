@@ -45,7 +45,7 @@ export function useNotation() {
       regelnEigen: !!daten.regelnEigen,
       refresh,
       regelnSpeichern: aktion((a) => notationRepository.regelnSpeichern(a)),
-      regelnZuruecksetzen: aktion(() => notationRepository.regelnZuruecksetzen()),
+      regelnZuruecksetzen: aktion((grund) => notationRepository.regelnZuruecksetzen(grund)),
       bewertungHinzufuegen: aktion((a) => notationRepository.bewertungHinzufuegen(a)),
       bewertungEinmalig: aktion((a) => notationRepository.bewertungEinmalig(a)),
       puenktlichkeitBuchen: aktion((a) => notationRepository.puenktlichkeitBuchen(a)),

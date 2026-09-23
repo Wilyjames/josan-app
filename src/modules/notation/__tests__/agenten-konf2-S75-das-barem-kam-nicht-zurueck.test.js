@@ -170,7 +170,8 @@ describe("S75/KONF2 ② — le ↺ Standard a désormais un chemin d'échec, et 
     // que l'appel rompt. C'est tout le défaut, et il se lit dans la source.
     const code = codeSeul(ECRAN);
     const bloc = code.slice(code.indexOf("Bewertungsregeln auf Standard zurücksetzen?"));
-    const i = bloc.indexOf("await onReset()");
+    // 23.09.2026 (Gate Sweep ⑤) — l'appel porte désormais le motif de la boîte.
+    const i = bloc.indexOf("await onReset(a.text.trim())");
     expect(i, "le geste existe").toBeGreaterThan(-1);
     expect(bloc.slice(i, i + 300), "et il se termine par la fermeture du panneau").toContain("setOffen(false)");
   });
@@ -180,16 +181,16 @@ describe("S75/KONF2 ② — le ↺ Standard a désormais un chemin d'échec, et 
     const i = code.indexOf('okLabel: tt("Ja, auf Standard zurücksetzen")');
     expect(i, "le bloc du bouton ↺ Standard").toBeGreaterThan(-1);
     const bloc = code.slice(i, i + 700);
-    expect(bloc, "l'appel est encadré").toMatch(/try \{[\s\S]*const neu = await onReset\(\)/);
+    expect(bloc, "l'appel est encadré").toMatch(/try \{[\s\S]*const neu = await onReset\(a\.text\.trim\(\)\)/);
     expect(bloc, "et l'échec se dit — clef déjà traduite dans les six langues")
       .toMatch(/catch \(e\)[\s\S]*tt\("Nicht gespeichert"\)[\s\S]*"err"/);
   });
 
   it("et le formulaire se resynchronise sur ce que la porte a rendu, au lieu de garder l'ancien chiffre", () => {
     const code = codeSeul(ECRAN);
-    expect(code, "le panneau reprend la réponse de la porte").toMatch(/const neu = await onReset\(\);\s*\n\s*if \(neu\) setR\(neu\);/);
+    expect(code, "le panneau reprend la réponse de la porte").toMatch(/const neu = await onReset\(a\.text\.trim\(\)\);\s*\n\s*if \(neu\) setR\(neu\);/);
     expect(code, "et l'emballage la rend au lieu de la jeter")
-      .toMatch(/onReset=\{async \(\) => \{ const neu = await no\.regelnZuruecksetzen\(\); await ladeRegelVerlauf\(\); return neu; \}\}/);
+      .toMatch(/onReset=\{async \(grund\) => \{ const neu = await no\.regelnZuruecksetzen\(grund\); await ladeRegelVerlauf\(\); return neu; \}\}/);
   });
 
   it("le voisin « Speichern » gardait déjà le sien — c'est l'asymétrie qui était le défaut", () => {

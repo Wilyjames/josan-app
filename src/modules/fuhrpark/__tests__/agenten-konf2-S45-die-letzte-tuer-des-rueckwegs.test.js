@@ -190,7 +190,7 @@ describe("S45 · LA TROISIÈME PORTE DU RETOUR — effacer LA VOITURE", () => {
     // ... et le site d'appel de la carte n'a PAS bougé : le banc voisin
     // agenten-bauD-bestaetigung-kacheln-felder lit `await fp.loeschen(` dans
     // le corps de `loeschen=async(f)=>{`, il reste vert.
-    expect(BEREICH).toContain("await fp.loeschen({ id: f.id, akteur })");
+    expect(BEREICH).toContain("await fp.loeschen({ id: f.id, akteur, grund: String(antwortFz.text || \"\").trim() })");
     // Étage 2, le hook : l'objet complet part en TROISIÈME argument.
     expect(HOOKS).toContain("fuhrparkRepository.loeschen(a.id, a.akteur, a)");
     expect(HOOKS, "la forme courte loeschen(id) est intacte")
@@ -225,7 +225,7 @@ describe("S45 · LA TROISIÈME PORTE DU RETOUR — effacer LA VOITURE", () => {
     // effacée. Le motif du dépôt est celui qu'on lit.
     const i = BEREICH.indexOf("function FahrzeuglisteTab");
     const bloc = BEREICH.slice(i, BEREICH.indexOf("\nfunction ", i + 10));
-    expect(bloc).toContain("await fp.loeschen({ id: f.id, akteur })");
+    expect(bloc).toContain("await fp.loeschen({ id: f.id, akteur, grund: String(antwortFz.text || \"\").trim() })");
     expect(bloc, "le succès se dit").toContain('toast && toast(tt("Fahrzeug gelöscht"))');
     expect(bloc, "et le refus AUSSI, avec le motif du dépôt")
       .toContain('catch (e) { toast && toast(tt(e.message), "err"); }');

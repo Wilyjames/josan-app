@@ -9,6 +9,7 @@ export default {
     "Aufenthalt beendet": "Séjour terminé",
     "Aufenthalt läuft weiter": "Le séjour continue",
   // 23.09.2026 — Gate Sweep, suite : motifs, cloches et lignes du Verlauf.
+    "Vorschlag ablehnen?": "Refuser la proposition ?",
     "z. B. falsche Datei hochgeladen": "p. ex. mauvais fichier téléversé",
     "Mitfahrer bestätigt": "Passager confirmé",
     "Tankbeleg-Zuordnung freigegeben": "Affectation du justificatif de carburant validée",
@@ -7271,6 +7272,7 @@ export default {
     "Aufenthalt beendet": "Stay ended",
     "Aufenthalt läuft weiter": "The stay continues",
   // 23.09.2026 — Gate Sweep, suite : motifs, cloches et lignes du Verlauf.
+    "Vorschlag ablehnen?": "Reject the proposal?",
     "z. B. falsche Datei hochgeladen": "e.g. wrong file uploaded",
     "Mitfahrer bestätigt": "Passenger confirmed",
     "Tankbeleg-Zuordnung freigegeben": "Fuel receipt allocation approved",
@@ -14528,6 +14530,7 @@ export default {
     "Aufenthalt beendet": "Konaklama sona erdi",
     "Aufenthalt läuft weiter": "Konaklama devam ediyor",
   // 23.09.2026 — Gate Sweep, suite : motifs, cloches et lignes du Verlauf.
+    "Vorschlag ablehnen?": "Öneri reddedilsin mi?",
     "z. B. falsche Datei hochgeladen": "örn. yanlış dosya yüklendi",
     "Mitfahrer bestätigt": "Yolcu onaylandı",
     "Tankbeleg-Zuordnung freigegeben": "Yakıt fişi ataması onaylandı",
@@ -21785,6 +21788,7 @@ export default {
     "Aufenthalt beendet": "Pobyt zakończony",
     "Aufenthalt läuft weiter": "Pobyt trwa dalej",
   // 23.09.2026 — Gate Sweep, suite : motifs, cloches et lignes du Verlauf.
+    "Vorschlag ablehnen?": "Odrzucić propozycję?",
     "z. B. falsche Datei hochgeladen": "np. przesłano zły plik",
     "Mitfahrer bestätigt": "Pasażer potwierdzony",
     "Tankbeleg-Zuordnung freigegeben": "Przypisanie paragonu za paliwo zatwierdzone",
@@ -29043,6 +29047,7 @@ export default {
     "Aufenthalt beendet": "Ședere încheiată",
     "Aufenthalt läuft weiter": "Șederea continuă",
   // 23.09.2026 — Gate Sweep, suite : motifs, cloches et lignes du Verlauf.
+    "Vorschlag ablehnen?": "Respingi propunerea?",
     "z. B. falsche Datei hochgeladen": "de ex. fișier greșit încărcat",
     "Mitfahrer bestätigt": "Pasager confirmat",
     "Tankbeleg-Zuordnung freigegeben": "Alocarea bonului de carburant aprobată",

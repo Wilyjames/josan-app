@@ -769,9 +769,13 @@ export function useLnManagement(data, week, wi, opts = {}) {
         details: tt("Der Tankbeleg zählt danach nicht mehr zu dieser Baustelle. Die Kosten verschwinden aus ihrer Auswertung. Der Beleg selbst bleibt erhalten und kann neu zugeordnet werden."),
         gefahr: true,
         okLabel: tt("Zuordnung aufheben"),
+        // 23.09.2026 (Gate Sweep ⑤) — la porte exige le MOTIF depuis le 17.09 :
+        // ce qui détache de l'argent d'un chantier dit pourquoi. Avec
+        // `eingabe`, la boîte répond `{ ok, text }` (un objet : on lit `ok`).
+        eingabe: { label: tt("Grund"), pflicht: true },
       });
-      if (!ja) return;
-      await lnManagementRepository.tankbelegAufheben({ belegId: b.belegId, akteur: ref.current.akteur, baustelle: b.baustelle });
+      if (!ja || !ja.ok) return;
+      await lnManagementRepository.tankbelegAufheben({ belegId: b.belegId, akteur: ref.current.akteur, baustelle: b.baustelle, grund: String(ja.text || "").trim() });
       tbZuordnungQ.refetch();
       verlaufQ.refetch();
       toast && toast(tt("Tankbeleg-Zuordnung aufgehoben"));
@@ -842,10 +846,21 @@ export function useLnManagement(data, week, wi, opts = {}) {
     };
     // Refuser un Vorschlag auto (Wortlaut : « le ln manager doit pouvoir
     // refuser »). N'attribue rien (pas de rechnr / RE) : marque abgelehnt + audit.
+    // 23.09.2026 (Gate Sweep ⑤) — UN REFUS EXIGE SON MOTIF (décision du 09.08),
+    // et la porte le réclame depuis le 17.09 : ce refus partait d'un clic nu.
+    // La proposition refusée reste visible ; celui qui la reprendra lit POURQUOI.
     const rechnungVorschlagAblehnen = async (e) => {
+      const a = await frage({
+        titel: tt("Vorschlag ablehnen?"),
+        text: [e.title || "—", e.vorschlag && e.vorschlag.nr ? tt("Rechnung") + " " + e.vorschlag.nr : ""]
+          .filter(Boolean).join(" · "),
+        okLabel: tt("Vorschlag ablehnen"),
+        eingabe: { label: tt("Grund (Pflicht)"), pflicht: true },
+      });
+      if (!a || !a.ok) return;
       await rechnungRepository.ablehnen({ key: e.key,
         nr: e.vorschlag && e.vorschlag.nr, betrag: e.vorschlag && e.vorschlag.betrag,
-        akteur: ref.current.akteur, baustelle: e.title });
+        akteur: ref.current.akteur, baustelle: e.title, grund: String(a.text || "").trim() });
       zuordnungQ.refetch();
       verlaufQ.refetch();
       toast && toast(tt("Vorschlag abgelehnt — nichts zugeordnet"));
@@ -883,10 +898,12 @@ export function useLnManagement(data, week, wi, opts = {}) {
         details: tt("Die Rechnungsnummer und die RE-Häkchen dieser Baustelle werden entfernt. Der Erlös zählt danach nicht mehr zu dieser Baustelle. Die Rechnung selbst bleibt im Ausgang und kann neu zugeordnet werden."),
         gefahr: true,
         okLabel: tt("Zuordnung aufheben"),
+        // 23.09.2026 (Gate Sweep ⑤) — le MOTIF, que la porte exige depuis le 17.09.
+        eingabe: { label: tt("Grund"), pflicht: true },
       });
-      if (!ja) return;
+      if (!ja || !ja.ok) return;
       setRechnung(e, "", false);
-      await rechnungRepository.aufheben({ key: e.key, akteur: ref.current.akteur, baustelle: e.title });
+      await rechnungRepository.aufheben({ key: e.key, akteur: ref.current.akteur, baustelle: e.title, grund: String(ja.text || "").trim() });
       zuordnungQ.refetch();
       verlaufQ.refetch();
       toast && toast(tt("Rechnungs-Zuordnung aufgehoben"));

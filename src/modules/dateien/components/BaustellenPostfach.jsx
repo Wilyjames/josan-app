@@ -908,15 +908,19 @@ export default function BaustellenPostfach(props) {
     if (!kannSchreiben || !kasten) return;
     const summe = rechnungen.reduce((s, r) => s + (Number(r.brutto != null ? r.brutto : r.betrag) || 0), 0);
     const nrn = rechnungen.map((r) => r.nr).filter(Boolean).join(", ") || clean(kasten.rechnr) || "—";
-    if (!await frage({
+    // 23.09.2026 (Gate Sweep ⑤) — et le MOTIF, que la porte exige depuis le
+    // 17.09. Avec `eingabe`, la boîte répond `{ ok, text }`.
+    const a = await frage({
       titel: tt("Rechnungs-Zuordnung dieser Baustelle wirklich entfernen?"),
       text: `${kasten.title || "—"} · ${tt("Rechnung")} ${nrn}${summe > 0 ? " · " + eur(summe) : ""}`,
       gefahr: true,
       details: tt("Die Rechnung bleibt im Rechnungsausgang bestehen — nur ihre Zuordnung zu dieser Baustelle verschwindet, zusammen mit den RE-Haken aller Einsatztage. Dieser Schritt ist unwiderruflich: die Zuordnung muss von Hand neu gesetzt werden."),
       okLabel: tt("Ja, Zuordnung entfernen"),
-    })) return;
+      eingabe: { label: tt("Grund"), pflicht: true },
+    });
+    if (!a || !a.ok) return;
     try {
-      await rechnungRepository.aufheben({ key: `${kasten.weekTag}|${kasten.bi}`, akteur, baustelle: kasten.title });
+      await rechnungRepository.aufheben({ key: `${kasten.weekTag}|${kasten.bi}`, akteur, baustelle: kasten.title, grund: String(a.text || "").trim() });
       updateWeek(kasten.wi, (ww) => { const b = ww.blocks[kasten.bi]; if (!b) return; b.rechnr = ""; b.days.forEach((D) => { if (D) D.re = ""; }); });
       toast && toast(tt("Rechnungs-Zuordnung entfernt"));
     } catch (e) { toast && toast(tt("Löschen fehlgeschlagen") + (e && e.message ? `: ${e.message}` : ""), "err"); }
@@ -982,7 +986,7 @@ export default function BaustellenPostfach(props) {
       if (belegObj && belegObj.direkt) {
         // ① la pièce entre au Papierkorb — c'est seulement maintenant que le
         //    journal a le droit de dire « au Papierkorb ».
-        await kraftstoffRepository.tankbelegDirektLoeschen({ belegId: b.belegId, akteur });
+        await kraftstoffRepository.tankbelegDirektLoeschen({ belegId: b.belegId, akteur, grund: belegGrund });
         // ② sa pièce jointe est détachée et gardée (n°430 : rien n'est effacé).
         if (belegObj.dateiId) {
           schritt = tt("Datei");

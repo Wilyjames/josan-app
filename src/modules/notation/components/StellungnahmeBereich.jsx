@@ -275,15 +275,20 @@ function RegelnPanel({ regeln, eigen, onSave, onReset, toast, verlauf, onVerlauf
             où il ne s'interpose plus entre une question et sa conséquence.
             (Même correctif que S34 dans App.jsx, 06.09.) */}
         {eigen && <button className="btn-ghost sm" onClick={async () => {
-          if (!await frage({
+          // 23.09.2026 (Gate Sweep ⑤) — et le MOTIF, que la porte exige
+          // désormais : le barème de toute la maison change, le journal dit
+          // pourquoi. Avec `eingabe`, la boîte répond `{ ok, text }`.
+          const a = await frage({
             titel: tt("Bewertungsregeln auf Standard zurücksetzen?"),
             text: tt("Das eigene Bewertungsschema des Betriebs"),
             details: tt("Die eigenen Regeln gehen verloren — dieser Schritt ist unwiderruflich."),
             gefahr: true, wort: tt("ZURÜCKSETZEN"),
             okLabel: tt("Ja, auf Standard zurücksetzen"),
-          })) return;
+            eingabe: { label: tt("Grund (Pflicht)"), pflicht: true },
+          });
+          if (!a || !a.ok) return;
           try {
-            const neu = await onReset();
+            const neu = await onReset(a.text.trim());
             if (neu) setR(neu);
             toast && toast("✓ " + tt("Standard wiederhergestellt"));
             setOffen(false);
@@ -730,7 +735,7 @@ export default function StellungnahmeBereich({ toast, akteur = "einsatzleiter", 
           <RegelnPanel regeln={regeln} eigen={no.regelnEigen} toast={toast}
             verlauf={regelVerlauf} onVerlauf={ladeRegelVerlauf}
             onSave={async (r) => { await no.regelnSpeichern(r); await ladeRegelVerlauf(); }}
-            onReset={async () => { const neu = await no.regelnZuruecksetzen(); await ladeRegelVerlauf(); return neu; }} />
+            onReset={async (grund) => { const neu = await no.regelnZuruecksetzen(grund); await ladeRegelVerlauf(); return neu; }} />
           {form && <Formular week={week} mitarbeiter={mitarbeiter} akteur={akteur} onSave={save} onClose={() => setForm(false)} />}
           {/* 05.09.2026 — l'état vide a une FORME (langue de design premium,
               §7). Le mot ne bouge pas : la surface, elle, dit « rien ici ». */}
