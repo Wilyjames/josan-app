@@ -50,12 +50,18 @@
 //                                 section `.sec-n` « ⛽ » (les Tankbelege)
 //       · Fuhrpark en lecture   → `fieldset[disabled]` et son bandeau « 👁 »
 //
-//  3. ON MESURE L EFFET, JAMAIS LE CLIC. Le bouton « ＋ Kfz-Kosten » du
-//     Fuhrpark est cense ne RIEN faire, et cela ne se prouve pas en le voyant
-//     inerte : on le CLIQUE, puis on constate qu aucun formulaire ne s ouvre.
-//     Inversement, un bouton RENDU ne prouve pas une porte vivante : voir le
-//     point 7, ou le 🗑 du Tankbeleg est rendu a ce profil et jette a chaque
-//     fois. Un droit lu a l ecran n est pas une porte mesuree.
+//  3. ON MESURE L EFFET, JAMAIS LE CLIC — ET UN EFFET EST UNE DIFFERENCE.
+//     Le bouton « ＋ Kfz-Kosten » du Fuhrpark est cense ne RIEN faire, et cela
+//     ne se prouve pas en le voyant inerte : on le CLIQUE, puis on constate
+//     qu aucun formulaire ne s ouvre. Depuis le 23.09 cela ne suffit plus :
+//     une boite au motif vide NE SE FERME PLUS d elle-meme et reste posee, si
+//     bien qu une boite laissee par un geste voisin se lirait comme la reponse
+//     de ce clic-ci. On lit donc la scene AVANT le clic, et on n impute au
+//     clic que ce qui n y etait pas. Inversement, un bouton RENDU ne prouve
+//     pas une porte MESUREE : voir le point 7, ou le 🗑 du Tankbeleg est rendu
+//     a ce profil et ou sa porte repond desormais, sans que ce lot l ait
+//     jamais jouee a l ecran. Un droit lu a l ecran n est pas une porte
+//     mesuree, et une porte lue dans src/ non plus.
 //
 //  4. UN BOUTON INERTE PAR SON FIELDSET N EST PAS `disabled`. `<fieldset
 //     disabled>` rend ses descendants inertes SANS poser l attribut sur eux :
@@ -117,11 +123,10 @@
 //       point 7 dit pourquoi. Les deux fonctions du Postfach constatent la
 //       scene EN LECTURE et rendent BLOCKED avant le premier clic.
 //
-//  7. LE DEPOT DU POSTFACH NE SE JOUE PAS : SA PORTE DE RETOUR EST RENDUE,
-//     ELLE N EST PAS VIVANTE. C est la regle du 23.09 (« un refaire qui ecrit
-//     des donnees neuves n est pas un retour »), appliquee a son cas le plus
-//     dur : ici il n y a meme pas de refaire, la porte JETTE.
-//     Ce que le depot ECRIT, et qu on ne sait pas reprendre :
+//  7. LE DEPOT DU POSTFACH NE SE JOUE PAS — ET LA RAISON A CHANGE LE 23.09.
+//     C est la regle du 23.09 (« un refaire qui ecrit des donnees neuves n est
+//     pas un retour »), et trois faits relus dans src/ ce jour meme.
+//     Ce que le depot ECRIT :
 //       ① `state:fuelreq.belege[]` — un Beleg neuf, `direkt:true`,
 //          `quelle:"postfach"`, avec `belegBetrag` 42,5, son `dateiId`,
 //          `erfasstVon` et son `createdAt` du jour
@@ -131,23 +136,40 @@
 //          Zeitraum (ancre `tankbelegMehrfachZuordnen({`), c est-a-dire
 //          42,50 € qui entrent dans les Kosten Kraftstoff de chantiers de la
 //          campagne et dans `kraftstoffProBaustelle` du Statistiker.
-//     Et la porte de retour que l ecran REND (le 🗑 de la ligne) ne les
-//     retire ni l un ni l autre : `delTankbeleg` (BaustellenPostfach.jsx,
-//     ancre `const delTankbeleg =`) demande bien un motif a la boite, puis
-//     appelle `kraftstoffRepository.tankbelegDirektLoeschen({ belegId, akteur })`
-//     SANS le lui passer, alors que ce repository commence par
-//     `if (!clean(grund)) throw new Error("Grund ist Pflicht")`
-//     (repository.js, ancre `async tankbelegDirektLoeschen(`). Le maillon ①
-//     jette donc a tous les coups, le `catch` rend « Löschen fehlgeschlagen
-//     (Papierkorb) », et le maillon ③ `tankbelegAufheben` — le seul qui
-//     couperait l attribution — n est JAMAIS atteint. Aucun banc ne le voit :
-//     les quatre bancs qui couvrent ce retrait appellent le repository
-//     directement, avec un `grund`, jamais `delTankbeleg`.
-//     Constater le 🗑 rendu, c est donc constater le DROIT, pas la porte : le
-//     lot ne peut pas fabriquer ici une piece a lui et la reprendre, et poser
-//     42,50 € irreprenables sur un chantier de la campagne a chaque lancement
-//     — sous n importe quelle couleur — detruirait le monde joue. Les deux
-//     fonctions rendent BLOCKED, et leur motif nomme la precondition.
+//     LA PORTE DE RETOUR N EST PAS MORTE, ET CE LOT L A ECRIT MORTE. Le motif
+//     de BLOCKED accusait `delTankbeleg` de perdre son motif en chemin. RELU
+//     DANS src/ LE 23.09, geste par geste, c est faux : `delTankbeleg`
+//     (BaustellenPostfach.jsx, ancre `const delTankbeleg =`) demande le motif
+//     a la boite (`eingabe: { label: tt("Grund"), pflicht: true }`) et le
+//     passe AUX TROIS maillons — `tankbelegDirektLoeschen({ belegId, akteur,
+//     grund: belegGrund })`, `tankbelegDateiLoeschen({ …, grund: belegGrund })`,
+//     `tankbelegAufheben({ …, grund: belegGrund })`. Et « ✕ Zuordnung
+//     aufheben » du LN-Management (src/modules/ln/hooks.js, ancre
+//     `const tankbelegAufheben =`) passe lui aussi `grund: String(ja.text ||
+//     "").trim()`. Les deux gardes `if (!clean(grund)) throw new Error("Grund
+//     ist Pflicht")` (kraftstoff/repository.js) et `if (!sauber(grund)) throw`
+//     (ln/managementRepository.js) sont donc SATISFAITS, pas heurtes. Un motif
+//     faux coute une heure a qui le lit et ne prouve rien : celui-la envoyait
+//     le pupitre corriger dans src/ ce qui y est deja fait.
+//     CE QUI BLOQUE DESORMAIS, ET QUI SE MESURE :
+//       ⓐ LE DEPOT EXIGE UN FICHIER. `addTankbeleg` commence par
+//          `if (!file) return;` puis `saveFile(fileId, pf)` : le Beleg naît de
+//          la piece jointe. Ce lot ne fabrique plus aucun fichier temoin — il
+//          n a donc rien a deposer, et cela ne se repare pas dans src/ ;
+//       ⓑ LE RETRAIT EST UNE CORBEILLE, PAS UN EFFACEMENT.
+//          `tankbelegDirektLoeschen` marque `{ geloescht:true, deletedAt,
+//          loeschGrund, zuordnungPapierkorb }` et LAISSE le Beleg dans
+//          `state:fuelreq.belege[]` (n°430 : rien n est efface). Il reste
+//          rendu par la section « PAPIERKORB — TANKBELEGE » du Leitstand
+//          (src/modules/kraftstoff/components/LeitstandBelege.jsx). L argent
+//          quitte bien le chantier, mais la piece reste : un residu de plus
+//          par lancement dans le monde joue, et aucun ecran ne le detruit ;
+//       ⓒ CETTE PORTE N A JAMAIS ETE JOUEE A L ECRAN PAR CE LOT. Une porte
+//          lue dans le code n est pas une porte mesuree (10.08) : on ne pose
+//          pas 42,50 € sur un chantier de la campagne sur la foi d une
+//          lecture de src/.
+//     Les deux fonctions rendent donc BLOCKED, et leur motif nomme ces trois
+//     faits au lieu d accuser une porte qui repond.
 //     LA SECONDE VARIANTE NE SE JOUE PAS NON PLUS, pour l autre raison : le
 //     Beleg issu d une Anfrage du Mitarbeiter (dont seule la Zuordnung est
 //     levee) est une piece de la campagne, et la reposer ecrirait une
@@ -235,8 +257,9 @@ async function toastsSammeln(page, sekunden = 8) {
 //  LA BOITE DE CONFIRMATION DU RETRAIT N EST PLUS LUE PAR CE LOT.
 //
 //  Elle ne s ouvre que par le 🗑 d une ligne de Tankbeleg, et ce 🗑 n est
-//  plus clique : le point 7 de l en-tete dit pourquoi (la porte jette, et la
-//  piece a retirer aurait de toute facon ete posee par un depot irreprenable).
+//  plus clique : le point 7 de l en-tete dit pourquoi (le lot n a plus de
+//  fichier temoin a deposer, et la piece a retirer serait donc une piece de la
+//  campagne).
 //  Tout ce qui servait a la lire et a y repondre est parti avec elle :
 //  `boxLesen`, `boxOffen`, `boxAbwarten`, `boxOk`, `boxZumachen`,
 //  `boxGrundSetzen`, `enthaelt`, et les deux tables de traduction BOX_DIREKT
@@ -262,7 +285,145 @@ async function toastsSammeln(page, sekunden = 8) {
 //  BOX_DIREKT (qui ne porte que le NOUVEAU libelle, « Papierkorb ») ni ce
 //  repli : le geste sortait en « unbekannt ». Direction sure, mais faux rouge
 //  possible, et un verdict qui se decidait bien sur un mot que tt() traduit.
+//
+//  23.09 — LE MOTIF DEVIENT OBLIGATOIRE PARTOUT, ET CE LOT NE REPOND TOUJOURS
+//  A AUCUNE BOITE. Les gestes destructeurs de la maison gagnent un champ Grund
+//  Pflicht : une boite dont le motif reste vide NE SE FERME PAS, elle reste
+//  posee sur l ecran. Aucun des huit gestes de ce lot n ouvre de boite :
+//    · les deux gestes du Postfach s arretent AVANT le premier clic (point 7) ;
+//      le 🗑 du Tankbeleg n est pas clique, et la boite « Rechnungs-Zuordnung
+//      dieser Baustelle wirklich entfernen? » du meme ecran n est pas une des
+//      huit ancres du document, donc elle n est jamais ouverte non plus ;
+//    · « ✕ Zuordnung aufheben » du Leitstand appartient a un autre lot : ici il
+//      n est que CITE, dans le motif du BLOCKED ;
+//    · les autres gestes ne cliquent que des onglets, des lignes, « berechnen »,
+//      les deux sorties WhatsApp, deux champs de parametres et le « ＋ » inerte
+//      du Fuhrpark. Aucun n est destructeur.
+//  On n ajoute donc PAS de remplisseur : la regle ci-dessus vaut aussi pour
+//  lui. Ce qui est ajoute est un LECTEUR, `frageLesen`, qui NOMME une boite
+//  posee sur l ecran — parce qu une boite ouverte change ce que ces gestes
+//  mesurent : la scene du Postfach se lirait au travers d un voile, et le « ＋
+//  Kfz-Kosten » du Fuhrpark est justement un clic dont tout le verdict tient a
+//  « rien ne s est ouvert ».
+//  ET UN SECOND OUTIL, `frageSchliessen`, QUI REFERME SANS VALIDER. Il ne sert
+//  qu a une boite que CE LOT vient d ouvrir : si le « ＋ » du Fuhrpark repond
+//  (c est un FAIL), la boite qu il pose doit partir avant que la main soit
+//  rendue, sinon son voile `.modal-bg` fait echouer tout ce qui joue apres,
+//  pour une raison qui n est pas la sienne. Une boite trouvee DEJA posee en
+//  arrivant, elle, appartient a un autre : elle se nomme, elle ne se ferme pas.
+//
+//  ET LE REMPLISSAGE, ECRIT ICI POUR LE JOUR OU LA PORTE SERA VIVANTE (il ne
+//  s ecrit pas a l aveugle : Bestaetigen.jsx le dicte).
+//    · les deux champs vivent dans `.frage-blk` et portent la meme classe
+//      `.inp.frage-voll`. Ils se distinguent SANS un mot de langue : le MOTIF
+//      est un `textarea`, ou un `input` SANS `autocapitalize="characters"`, et
+//      son bloc vient toujours en premier dans le DOM ; le MOT est toujours un
+//      `input` AVEC `autocapitalize="characters"` et son `placeholder` EST le
+//      mot a taper ;
+//    · ce sont des champs CONTROLES par React : poser `.value` ne suffit pas.
+//      Il faut le setter natif du prototype (`HTMLTextAreaElement` ou
+//      `HTMLInputElement`) puis un `input` qui bouillonne — le geste exact est
+//      `feldSetzen` de `_rz-el-gemeinsam.mjs` ;
+//    · dans le motif on ecrit la MARQUE du lot, son ancre et le jour joue
+//      (`${MARKE}`, l ancre du geste, le jour de l horloge de test) : le champ
+//      obligatoire devient une trace, et au tour suivant la recette retrouve
+//      SON propre geste dans le Verlauf au lieu d en poser un second ;
+//    · le bouton primaire n est libre qu une fois les DEUX satisfaits
+//      (`const frei = wortStimmt(...) && textOk`). On ne force jamais un clic
+//      sur un bouton `disabled` : s il reste ferme apres qu on a rempli tout ce
+//      que la boite demande, on rend le fait — le champ reste vide, et le
+//      `title` du bouton ferme dit lequel.
 // ------------------------------------------------------------
+
+/** UNE BOITE DE CONFIRMATION POSEE SUR L ECRAN, LUE PAR SA STRUCTURE.
+ *  Rend null quand il n y en a aucune ; sinon ce que la boite demande. Rien
+ *  n est juge sur un mot : la maison parle six langues et tout le texte de la
+ *  boite passe par tt(). On vise les classes, les attributs et l ordre du DOM
+ *  (src/components/Bestaetigen.jsx).
+ *
+ *  `okFrei` ne se lit QU APRES avoir rempli ce que la boite demande : lu
+ *  avant, il ne dit que « le motif est encore vide » et serait un faux rouge
+ *  (la « porte en deux temps » du 17.09). Ce lot ne remplit rien, donc il ne
+ *  conclut rien de `okFrei` : il le rapporte. */
+const frageLesen = (page) => ev(page, () => {
+  const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+  const bg = [...document.querySelectorAll('.modal-bg[role="dialog"]')]
+    .find((x) => x.querySelector(".modal.frage-box"));
+  if (!bg) return null;
+  const box = bg.querySelector(".modal.frage-box");
+  //  LE DISCRIMINATEUR, ET IL NE DEPEND D AUCUNE LANGUE : le champ du MOT est
+  //  le seul `input` a porter autocapitalize="characters" ; tout autre
+  //  `.inp.frage-voll` (textarea compris) est le champ du MOTIF.
+  const istWort = (el) => el.tagName === "INPUT"
+    && String(el.getAttribute("autocapitalize") || "").toLowerCase() === "characters";
+  const feld = (el) => (el ? {
+    art: el.tagName.toLowerCase(),
+    label: el.getAttribute("aria-label") || "",
+    platzhalter: el.getAttribute("placeholder") || "",
+    gefuellt: !!String(el.value || "").trim(),
+  } : null);
+  const voll = [...box.querySelectorAll(".frage-blk .inp.frage-voll")];
+  const ok = box.querySelector(".m-actions button.btn-prim");
+  return {
+    titel: n((box.querySelector(".modal-h b") || {}).innerText),
+    text: n((box.querySelector("p.frage-t") || {}).innerText).slice(0, 300),
+    detail: n((box.querySelector(".hint.frage-det") || {}).innerText).slice(0, 300),
+    //  Le bloc du motif vient TOUJOURS avant celui du mot : `find` sur l ordre
+    //  du DOM suffit, et deux champs peuvent coexister.
+    grundFeld: feld(voll.find((el) => !istWort(el))),
+    wortFeld: feld(voll.find(istWort)),
+    okFrei: !!(ok && !ok.disabled && !ok.matches(":disabled")),
+    //  Ce que l app dit elle-meme du bouton ferme : « le mot » ou « le champ
+    //  obligatoire ». C est la phrase a citer dans un motif de rouge.
+    okTitel: ok ? (ok.getAttribute("title") || "") : null,
+  };
+});
+
+/** REFERMER, SANS LA VALIDER, UNE BOITE QUE CE LOT VIENT D OUVRIR.
+ *
+ *  POURQUOI CELA EXISTE DEPUIS LE 23.09. Une boite dont le motif reste vide ne
+ *  se ferme plus d elle-meme : son bouton primaire est `disabled` tant que le
+ *  champ est vide (Bestaetigen.jsx, ancre `const textOk =`). Rendre la main en
+ *  la laissant posee pose un voile `.modal-bg` sur toute la page, et TOUT ce
+ *  qui joue ensuite echoue pour une raison qui n est pas la sienne — un seul
+ *  abandon peut condamner le reste du lot, et le rouge suivant accuserait un
+ *  ecran innocent.
+ *
+ *  On referme par les DEUX portes que le composant offre, dans l ordre de sa
+ *  preference : le bouton NON primaire de `.m-actions` (c est « Abbrechen »,
+ *  rendu en premier et jamais `disabled`), sinon la touche Echap que le
+ *  composant ecoute lui-meme (ancre `e.key === "Escape"`). Aucune des deux
+ *  n ecrit quoi que ce soit. ON NE VISE JAMAIS LE LIBELLE : il est traduit en
+ *  six langues, et un verdict ne se decide pas sur un mot que tt() traduit.
+ *
+ *  CE GESTE NE VAUT QUE POUR UNE BOITE QUE CE LOT A OUVERTE. Une boite deja
+ *  posee en arrivant appartient a un autre : « Abbrechen » annulerait SON
+ *  geste. Celle-la se NOMME (voir `postfachLage`), elle ne se ferme pas. */
+async function frageSchliessen(page) {
+  const parKnopf = await ev(page, () => {
+    const m = document.querySelector(".modal.frage-box");
+    if (!m) return "aucune boite";
+    const b = [...m.querySelectorAll(".m-actions button")]
+      .find((x) => !x.classList.contains("btn-prim") && !x.disabled && !x.matches(":disabled"));
+    if (!b) return "aucun bouton d abandon";
+    b.click();
+    return "ferme par le bouton d abandon";
+  });
+  if (parKnopf === "aucune boite" || parKnopf === "ferme par le bouton d abandon") {
+    await warten(250);
+    const reste = await ev(page, () => !!document.querySelector(".modal.frage-box"));
+    if (!reste) return { ok: true, wie: parKnopf };
+  }
+  //  Repli : la touche que le composant ecoute lui-meme.
+  try { await page.keyboard.press("Escape"); } catch { /* le clavier peut manquer : on le dit juste en dessous */ }
+  await warten(250);
+  const nochDa = await ev(page, () => !!document.querySelector(".modal.frage-box"));
+  return nochDa
+    ? { ok: false, wie: parKnopf,
+      grund: "la boite reste POSEE apres le bouton d abandon et apres Echap : ce qui joue ensuite sur cette page"
+        + " le fera sous son voile `.modal-bg`, et son rouge ne sera pas le sien" }
+    : { ok: true, wie: "ferme par Echap" };
+}
 
 /** Le texte d une `section.sec` designee par le caractere de son `.sec-n`.
  *  `anfang` = true : le `.sec-n` COMMENCE par ce caractere (les emojis a
@@ -1062,50 +1223,67 @@ const tankbelegeLesen = (page) => ev(page, () => {
 //  puis le reprenait par le 🗑 de sa ligne. Les deux sont partis, et avec eux
 //  le fichier temoin, le clic sur le 🗑 et la lecture de la boite.
 //
-//  POURQUOI. La regle du 23.09 dit qu un « refaire » qui ecrit des donnees
-//  neuves n est pas un retour. Ici c est le cas extreme : il n y a meme pas de
-//  refaire, LA PORTE DE RETOUR JETTE. Le 🗑 est bien RENDU a ce profil
-//  (`canTank && kannSchreiben`, BaustellenPostfach.jsx, ancre
-//  `title={tt("Tankbeleg entfernen")}`), mais ce qu il appelle ne peut pas
-//  aboutir :
-//    · `delTankbeleg` demande un motif a la boite (`eingabe: { label:
-//      tt("Grund"), pflicht: true }`), le recoit dans `belegGrund`, le passe a
-//      `tankbelegDateiLoeschen` et a `tankbelegAufheben`, ET L OUBLIE au
-//      premier maillon : `tankbelegDirektLoeschen({ belegId, akteur })` ;
-//    · ce repository commence par `if (!clean(grund)) throw new
-//      Error("Grund ist Pflicht")` (src/modules/kraftstoff/repository.js,
-//      ancre `async tankbelegDirektLoeschen(`).
-//  Le maillon ① jette donc a tous les coups, le `catch` rend « Löschen
-//  fehlgeschlagen (Papierkorb) », et le maillon ③ — `tankbelegAufheben`, le
-//  seul qui couperait l attribution au chantier — n est JAMAIS atteint. Ni le
-//  Beleg ni sa Zuordnung ne bougent.
+//  CE QUI ETAIT ECRIT ICI ETAIT FAUX, ET C EST LE PREMIER A CORRIGER.
+//  Ce bloc affirmait que « LA PORTE DE RETOUR JETTE » : `delTankbeleg` aurait
+//  recu le motif de la boite puis l aurait oublie en appelant
+//  `tankbelegDirektLoeschen({ belegId, akteur })`, et « ✕ Zuordnung aufheben »
+//  du LN-Management aurait perdu le sien de la meme facon. LES DEUX GESTES ONT
+//  ETE RELUS DANS src/ LE 23.09, PAR LEUR NOM, ET LES DEUX PASSENT LEUR MOTIF :
+//    · src/modules/dateien/components/BaustellenPostfach.jsx, ancre
+//      `const delTankbeleg =` : la boite demande `eingabe: { label:
+//      tt("Grund"), pflicht: true }`, la reponse est lue dans `belegGrund`, et
+//      les TROIS maillons la recoivent — `tankbelegDirektLoeschen({ belegId,
+//      akteur, grund: belegGrund })`, puis `tankbelegDateiLoeschen({ …, grund:
+//      belegGrund })`, puis `tankbelegAufheben({ …, grund: belegGrund })` ;
+//    · src/modules/ln/hooks.js, ancre `const tankbelegAufheben =` : meme boite
+//      a motif obligatoire, puis `lnManagementRepository.tankbelegAufheben({
+//      belegId, akteur, baustelle, grund: String(ja.text || "").trim() })`.
+//  Les deux gardes que ce bloc citait comme le couperet — `if (!clean(grund))
+//  throw new Error("Grund ist Pflicht")` (src/modules/kraftstoff/repository.js,
+//  ancre `async tankbelegDirektLoeschen(`) et `if (!sauber(grund)) throw`
+//  (src/modules/ln/managementRepository.js, ancre `async tankbelegAufheben(`)
+//  — sont donc SATISFAITS, pas heurtes. Le 🗑 est rendu a ce profil (`canTank
+//  && kannSchreiben`, ancre `title={tt("Tankbeleg entfernen")}`) ET ce qu il
+//  appelle aboutit. Un motif de BLOCKED est lu par un humain qui ira chercher
+//  au bon endroit : celui-la l envoyait reparer dans src/ un defaut inexistant.
 //
-//  ET LA SECONDE PORTE EST MORTE DE LA MEME FACON. Le seul autre ecran qui
-//  detache un Tankbeleg de son chantier est « ✕ Zuordnung aufheben » du
-//  LN-Management (LnManagementView.jsx). Son geste (src/modules/ln/hooks.js,
-//  ancre `const tankbelegAufheben =`) pose bien la question, puis appelle
-//  `lnManagementRepository.tankbelegAufheben({ belegId, akteur, baustelle })`
-//  sans `grund`, alors que ce repository exige lui aussi
-//  `if (!sauber(grund)) throw new Error("Grund ist Pflicht")`
-//  (src/modules/ln/managementRepository.js, ancre `async tankbelegAufheben(`).
-//  AUCUN ECRAN DE L APP, SOUS AUCUN PROFIL, NE REPREND DONC CE QUE LE DEPOT
-//  POSE. Aucun banc ne le voit : les bancs qui couvrent ces retraits appellent
-//  les repositories directement, avec un `grund`, jamais les gestes d ecran.
+//  CE QUI BLOQUE VRAIMENT, ET QUI A ETE MESURE.
+//    ⓐ LE DEPOT N A PLUS RIEN A DEPOSER. `addTankbeleg` (meme fichier) ouvre
+//      par `if (!file) return;` et le Beleg naît de `saveFile(fileId, pf)` :
+//      sans piece jointe, rien ne part. Le fichier temoin a ete retire de ce
+//      lot le 23.09, et il ne se refabrique pas a la legere — plus rien ici
+//      n ecrit sur le disque.
+//    ⓑ LE RETRAIT EST UNE CORBEILLE, PAS UN EFFACEMENT.
+//      `tankbelegDirektLoeschen` photographie l attribution
+//      (`zuordnungPapierkorb`) puis marque le Beleg `{ geloescht: true,
+//      deletedAt, loeschGrund }` SANS le retirer de `state:fuelreq.belege[]`
+//      (n°430 : rien n est efface). Il reste rendu par la section
+//      « PAPIERKORB — TANKBELEGE » du Leitstand
+//      (src/modules/kraftstoff/components/LeitstandBelege.jsx, dont le bouton
+//      appelle `tankbelegWiederherstellen({ belegId, grund })`). L argent
+//      quitte bien le chantier, mais la piece reste : un residu de plus dans
+//      la corbeille du monde joue a chaque lancement, qu aucun ecran ne detruit.
+//    ⓒ ET CE LOT N A JAMAIS JOUE CETTE PORTE A L ECRAN. Tout ce qui precede
+//      est une lecture de src/, pas une mesure : un verdict ne se rend pas sur
+//      un fichier lu (10.08). C est pour cela que rien ne devient vert ici, et
+//      le motif du BLOCKED le dit au lieu de le taire.
 //
-//  CE QUE CELA COUTAIT AU TOUR D AVANT. La recette constatait le 🗑 rendu et
-//  en concluait qu elle saurait reprendre : elle constatait le DROIT, pas la
-//  porte. Elle deposait, le retrait echouait, elle rendait FAIL avec un motif
-//  juste — et laissait 42,50 € de plus dans les Kosten Kraftstoff d un
-//  chantier VT2609 A CHAQUE LANCEMENT. Le garde `restMarkiert` ne les voyait
-//  jamais : la marque porte l horodatage du lancement, donc chaque tour ne se
-//  reconnait que lui-meme. Un rouge honnete paye par la memoire d une donnee
-//  reelle reste une destruction.
+//  CE QUE CELA COUTAIT AU TOUR D AVANT, ET CE QUI RESTE VRAI. La recette
+//  constatait le 🗑 rendu et en concluait qu elle saurait reprendre : elle
+//  constatait le DROIT, pas la porte. Elle deposait a chaque lancement, et ce
+//  qu elle posait n etait retrouve par aucun tour suivant — le garde
+//  `restMarkiert` cherche la MARQUE, qui porte l horodatage du lancement, donc
+//  chaque tour ne se reconnait que lui-meme. Cette accumulation-la ne depend
+//  d aucun defaut de l app : elle tient a la recette, et elle demeure. Un
+//  rouge honnete paye par la memoire d une donnee reelle reste une
+//  destruction.
 //
 //  CE QUI SE LIT ENCORE, ET POURQUOI C EST UTILE. On va jusqu a la scene, on
 //  relit le dossier, le panneau de depot, les modes offerts, la pastille de
 //  cible et les lignes de Tankbelege avec leur 🗑 : c est la preuve que le
 //  droit est bien ouvert a ce profil et que l ecran offre le geste. Ce qui
-//  manque n est pas un droit, c est une porte vivante. Aucune de ces lectures
+//  manque n est ni un droit ni une porte : c est une piece a soi, et une
+//  mesure de cette porte a l ecran. Aucune de ces lectures
 //  n ecrit : le seul clic possible ici est celui du segment « ⛽ Tankbeleg »
 //  du panneau, qui ne change qu un etat de React — il fait paraitre la
 //  pastille « 🎯 n Baustelle(n) », et ce nombre est justement ce qu il faut
@@ -1115,7 +1293,8 @@ const tankbelegeLesen = (page) => ev(page, () => {
 /** LA SCENE DU POSTFACH, LUE SANS RIEN POSER.
  *  Rend `{ lu, hindernis }` : `hindernis` non nul quand l ecran n offre meme
  *  pas la scene (le BLOCKED parle alors de cela), nul quand la scene est
- *  complete (le BLOCKED parle alors de la porte de retour morte). */
+ *  complete (le BLOCKED parle alors de la piece qui manque et de la porte
+ *  jamais mesuree — voir `postfachMotif`). */
 async function postfachLage(page, o) {
   const wo = await zumPostfach(page, o);
   if (!wo.ok) return { lu: wo.lu || wo.nav || null, hindernis: wo.grund };
@@ -1123,6 +1302,21 @@ async function postfachLage(page, o) {
   const gewaehlt = await baustelleWaehlen(page, baustelleName("B01"));
   if (!gewaehlt.ok) return { lu: { gewaehlt }, hindernis: `le dossier du chantier : ${gewaehlt.grund}` };
   await warten(2000);
+
+  //  AUCUNE BOITE NE DOIT COUVRIR LA SCENE (23.09). Depuis que le motif est
+  //  obligatoire, une boite dont le Grund reste vide ne se ferme pas : elle
+  //  reste posee. Ce lot n en ouvre aucune, mais lire le dossier au travers
+  //  d un voile laisse par un geste voisin donnerait une scene fausse. On ne
+  //  la ferme pas — elle ne nous appartient pas, et « Abbrechen » annulerait
+  //  le geste d un autre — on la NOMME.
+  const voile = await frageLesen(page);
+  if (voile) {
+    return { lu: { gewaehlt, frage: voile },
+      hindernis: "une boite de confirmation est restee posee sur l ecran"
+        + ` (titre « ${voile.titel} », motif ${voile.grundFeld ? (voile.grundFeld.gefuellt ? "rempli" : "VIDE") : "non demande"},`
+        + ` bouton primaire ${voile.okFrei ? "ouvert" : `ferme : « ${voile.okTitel || "?"} »`}) :`
+        + " la scene du Baustellen-Postfach ne se lit pas au travers, et cette boite n est pas de ce lot" };
+  }
 
   const panneau = await bisWahr(() => depotLesen(page), (x) => !!x && !!x.dateiEingabe, 25);
   if (!panneau.wert) {
@@ -1171,16 +1365,22 @@ async function postfachLage(page, o) {
       papierkorb_knopf_gerendert: mitPapierkorb,
       //  LA DIFFERENCE QUI FAIT TOUT LE VERDICT, ECRITE NOIR SUR BLANC.
       recht_gelesen: "le mode ⛽ du panneau et le 🗑 des lignes sont rendus : canTank && kannSchreiben est VRAI pour ce profil",
-      tor_gemessen: "non : la porte de retour n a pas ete jouee, et elle ne peut pas aboutir (voir grund)",
+      keine_frage_offen: "aucune .modal.frage-box n etait posee sur l ecran : la scene ci-dessus a ete lue a nu, sans voile",
+      tor_gemessen: "non : la porte de retour n a PAS ete jouee a l ecran par ce lot. Elle est lue vivante dans src/"
+        + " (delTankbeleg passe son grund aux trois maillons), et une porte lue n est pas une porte mesuree",
       nichts_geschrieben: "aucun fichier envoye, aucun champ de depot rempli, aucun 🗑 clique : le monde est intact",
     },
   };
 }
 
-/** LE MOTIF DU BLOCKED, EN TROIS POINTS, POUR LES DEUX FONCTIONS DU POSTFACH.
+/** LE MOTIF DU BLOCKED, POUR LES DEUX FONCTIONS DU POSTFACH.
  *  (a) ce que le depot ecrirait de neuf, en nommant les champs ;
+ *  (a bis) ce que le retrait reprendrait vraiment, et ce qu il laisserait —
+ *      c est ici que vivait, jusqu au 23.09, une accusation FAUSSE contre
+ *      `delTankbeleg` et `ln/hooks.js` ; elle est remplacee par ce qui a ete
+ *      relu dans src/, pour que personne n aille reparer un defaut inexistant ;
  *  (b) la precondition qui rendrait le geste jouable ;
- *  (c) quel profil et quel geste la poseraient. */
+ *  (c) qui la pose — et c est desormais une decision, plus un correctif. */
 const postfachMotif = (lage, kopf) => {
   const pan = (lage && lage.lu && lage.lu.panneau) || {};
   const n = pan.ziele_gezaehlt || 0;
@@ -1188,38 +1388,40 @@ const postfachMotif = (lage, kopf) => {
   const betrag = TEMOIN_BETRAG.toFixed(2);
   return [
     kopf,
-    "(a) CE QUE LE DEPOT ECRIRAIT DE NEUF, ET QUE RIEN NE REPRENDRAIT :"
+    "(a) CE QUE LE DEPOT ECRIRAIT DE NEUF :"
       + ` un Beleg neuf dans state:fuelreq.belege[] — id, direkt:true, quelle:"postfach", belegBetrag ${betrag},`
       + " dateiId, erfasstVon, createdAt a l horodatage du jour, von/bis (repository.js, ancre"
       + " `async tankbelegDirektAnlegen(`) ; ET une attribution neuve dans state:tankbelegzuordnung[belegId]"
       + " — note, modus, zrVon, zrBis, akteur (BaustellenPostfach.jsx, ancre `tankbelegMehrfachZuordnen({`) —"
       + ` vers ${n ? n + " chantier(s)" : "le ou les chantiers"} que la pastille « ${pan.ziel || "🎯"} » annonce`
       + ` pour l Einsatzzeitraum du dossier « ${dossier} » : ${betrag} € entrent dans leurs Kosten Kraftstoff`
-      + " et dans le `kraftstoffProBaustelle` que le Statistiker relit."
-      + " LE RETRAIT, LUI, N ECRIRAIT RIEN : `delTankbeleg` passe `{ belegId, akteur }` a"
-      + " `tankbelegDirektLoeschen` SANS le motif qu il vient pourtant de recevoir, et ce repository"
-      + " commence par `if (!clean(grund)) throw new Error(\"Grund ist Pflicht\")` — le maillon ① jette,"
-      + " le `catch` rend « Löschen fehlgeschlagen (Papierkorb) », et le maillon ③ `tankbelegAufheben`,"
-      + " qui couperait l attribution, n est jamais atteint. Le seul autre ecran qui detache un Tankbeleg,"
-      + " « ✕ Zuordnung aufheben » du LN-Management, perd son motif de la meme facon (ln/hooks.js, ancre"
-      + " `const tankbelegAufheben =`, contre le `if (!sauber(grund)) throw` du managementRepository)."
-      + ` A chaque lancement, ${betrag} € de plus resteraient sur un chantier de la campagne, et la marque`
-      + " de la recette portant l horodatage du lancement, aucun tour ne verrait ceux d avant.",
-    "(b) LA PRECONDITION QUI RENDRAIT LE GESTE JOUABLE : une piece que CE LOT fabrique, marque, et SAIT"
-      + " reprendre. Les deux premiers points sont deja tenus ; c est le troisieme qui manque, et il ne"
-      + " manque pas au monde, il manque a l app — que `delTankbeleg` passe son `belegGrund` a"
-      + " `tankbelegDirektLoeschen` comme il le passe deja a `tankbelegDateiLoeschen` et a"
-      + " `tankbelegAufheben`. Tant que ce maillon jette, aucune piece deposee par le Postfach n est"
-      + " reprenable par aucun ecran : il n existe donc AUCUN objet d essai sur lequel ce geste pourrait se"
-      + " jouer sans laisser de l argent dans le monde joue.",
-    "(c) QUI LA POSE : aucun profil de la campagne, et c est la le fait a rapporter. Ce n est pas une donnee"
-      + " qui manque, c est un motif perdu en chemin dans deux gestes d ecran : la correction va dans"
-      + " src/modules/dateien/components/BaustellenPostfach.jsx (ancre `const delTankbeleg =`) et dans"
-      + " src/modules/ln/hooks.js (ancre `const tankbelegAufheben =`) — decision de conception, elle reste"
-      + " au pupitre. Une fois faite, ce lot redevient autonome : il depose sa piece marquee, la relit, la"
-      + " reprend lui-meme, et son vert depend du succes RELU de ce retrait. En attendant, une piece laissee"
-      + " par un tour precedent ne se retire que hors ecran (son entree de state:tankbelegzuordnung, puis son"
-      + " Beleg dans state:fuelreq) : geste de pupitre.",
+      + " et dans le `kraftstoffProBaustelle` que le Statistiker relit.",
+    "(a bis) CE QUE LE RETRAIT REPRENDRAIT, ET CE QU IL LAISSERAIT. Ce motif accusait jusqu au 23.09"
+      + " `delTankbeleg` de passer `{ belegId, akteur }` a `tankbelegDirektLoeschen` SANS son motif, donc de"
+      + " se heurter au `if (!clean(grund)) throw new Error(\"Grund ist Pflicht\")` du repository — ET C EST"
+      + " FAUX. Relu dans src/ : BaustellenPostfach.jsx (ancre `const delTankbeleg =`) passe"
+      + " `grund: belegGrund` AUX TROIS maillons (`tankbelegDirektLoeschen`, `tankbelegDateiLoeschen`,"
+      + " `tankbelegAufheben`), et ln/hooks.js (ancre `const tankbelegAufheben =`) passe"
+      + " `grund: String(ja.text || \"\").trim()` : les deux gardes sont satisfaites. RIEN N EST DONC A"
+      + " CORRIGER DANS src/ DE CE COTE-LA. Ce que le retrait laisse, en revanche, se lit dans"
+      + " `async tankbelegDirektLoeschen(` : il marque `{ geloescht:true, deletedAt, loeschGrund,"
+      + " zuordnungPapierkorb }` et GARDE le Beleg dans state:fuelreq.belege[] (n°430 : rien n est efface)."
+      + " L argent quitterait le chantier, mais la piece resterait dans la section « PAPIERKORB —"
+      + " TANKBELEGE » du Leitstand (LeitstandBelege.jsx) : un residu de plus par lancement, qu aucun ecran"
+      + " ne detruit, et que la marque de la recette ne retrouve pas (elle porte l horodatage du lancement).",
+    "(b) LA PRECONDITION QUI RENDRAIT LE GESTE JOUABLE : une piece que CE LOT fabrique, marque et sait"
+      + " reprendre. Ce qui manque n est plus une porte, c est la piece elle-meme : le depot naît d un"
+      + " FICHIER (`addTankbeleg` ouvre par `if (!file) return;` puis `saveFile(fileId, pf)`), et ce lot"
+      + " n ecrit plus rien sur le disque depuis le 23.09. Et quand bien meme : la porte de retour n a"
+      + " JAMAIS ete jouee a l ecran ici — elle est lue vivante dans src/, ce qui n est pas une mesure"
+      + " (10.08). On ne pose pas de l argent sur un chantier de la campagne sur la foi d une lecture.",
+    "(c) QUI LA POSE : personne au pupitre, et c est le fait a rapporter. Ce BLOCKED ne demande plus aucun"
+      + " correctif dans src/ ; il demande une decision sur le monde joue — accepter qu un lancement laisse"
+      + " un Tankbeleg de plus dans la corbeille de la campagne, et rendre a ce lot un fichier temoin, ou"
+      + " bien laisser ces deux fonctions hors du jeu. Tant que la decision n est pas prise, le lot va"
+      + " jusqu a la scene, prouve que le droit est ouvert (mode « ⛽ Tankbeleg » et 🗑 rendus) et s arrete"
+      + " la. Une piece laissee par un tour precedent ne se retire que hors ecran (son entree de"
+      + " state:tankbelegzuordnung, puis son Beleg dans state:fuelreq) : geste de pupitre.",
   ].join(" ");
 };
 
@@ -2376,15 +2578,17 @@ export const GESTE = {
   //
   //  IL NE SE JOUE PAS, ET IL DIT POURQUOI. Ce que le depot ecrit n est pas
   //  une piece d essai : c est un Beleg neuf et une attribution neuve, donc
-  //  42,50 € qui entrent dans les Kosten Kraftstoff d un chantier VT2609 — et
-  //  la porte de retour que l ecran rend ne peut pas aboutir (le bloc « LA
-  //  SCENE DU POSTFACH SE LIT » le demontre maillon par maillon). Un objet
-  //  qu on ne sait pas reprendre ne se pose pas : BLOCKED avant le premier
-  //  clic, et le motif nomme (a) ce qui serait ecrit, (b) la precondition,
-  //  (c) qui peut la poser.
+  //  42,50 € qui entrent dans les Kosten Kraftstoff d un chantier VT2609. Et
+  //  il n y a rien a deposer : le depot naît d un FICHIER (`addTankbeleg`
+  //  ouvre par `if (!file) return;`) et ce lot n en fabrique plus. Le bloc
+  //  « LA SCENE DU POSTFACH SE LIT » dit le reste, et corrige au passage ce
+  //  que ce commentaire affirmait de faux jusqu au 23.09 : la porte de retour
+  //  n est PAS morte, elle n a simplement jamais ete jouee a l ecran ici.
+  //  BLOCKED avant le premier clic, et le motif nomme (a) ce qui serait ecrit,
+  //  (a bis) ce que le retrait reprendrait et laisserait, (b) la precondition,
+  //  (c) qui decide.
   //
-  //  CE N EST PAS UN ECHEC DE LA MESURE, C EST SON RESULTAT. La fonction du
-  //  document reste injouable tant que ce maillon jette ; le dire est plus
+  //  CE N EST PAS UN ECHEC DE LA MESURE, C EST SON RESULTAT. Le dire est plus
   //  utile qu un vert paye par de l argent laisse sur un chantier reel.
   // ----------------------------------------------------------
   "kraftstoff-postfach-hochladen": async (page, o) => {
@@ -2393,8 +2597,8 @@ export const GESTE = {
     return { statut: "BLOCKED", lu: lage.lu,
       grund: postfachMotif(lage,
         "LE DEPOT N EST PAS JOUE : l ecran l offre (le mode « ⛽ Tankbeleg » et le 🗑 des lignes sont rendus),"
-        + " mais il n existe aucune facon de reprendre ce qu il poserait, et ce qu il poserait est de l argent"
-        + " sur un chantier de la campagne.") };
+        + " mais ce lot n a plus de fichier temoin a envoyer, et ce qu il poserait est de l argent sur un"
+        + " chantier de la campagne dont la reprise n a jamais ete mesuree a l ecran.") };
   },
 
   // ----------------------------------------------------------
@@ -2404,11 +2608,14 @@ export const GESTE = {
   //
   //  ① LE BELEG DIREKT. Pour le retirer sans toucher a la campagne, il
   //     faudrait d abord en deposer un a soi — et c est precisement ce que le
-  //     geste voisin ne peut plus faire : le depot ecrit dans le monde ce que
-  //     nul ecran ne reprend. Jouer le retrait sur une piece fabriquee
-  //     reviendrait a fabriquer d abord un residu permanent pour avoir de quoi
-  //     cliquer. Et le retrait lui-meme ne peut pas aboutir : `delTankbeleg`
-  //     perd le motif au premier maillon.
+  //     geste voisin ne peut plus faire : il n a plus de fichier a envoyer, et
+  //     ce qu il poserait laisserait de toute facon un residu permanent dans
+  //     la corbeille (`geloescht:true` et le Beleg garde, n°430). Jouer le
+  //     retrait reviendrait donc a fabriquer d abord ce residu pour avoir de
+  //     quoi cliquer. QUANT AU RETRAIT LUI-MEME, il n est PAS casse : ce
+  //     commentaire a accuse `delTankbeleg` de perdre son motif jusqu au
+  //     23.09, et la relecture de src/ le dement (voir le bloc « LA SCENE DU
+  //     POSTFACH SE LIT »). Il n a simplement jamais ete joue a l ecran ici.
   //  ② LE BELEG D UNE ANFRAGE DU MITARBEITER (seule la Zuordnung est levee).
   //     C est une piece de la campagne : la detacher retire de l argent que
   //     l oracle attend, et la REPOSER ecrirait une attribution NEUVE (ts du
@@ -2418,7 +2625,8 @@ export const GESTE = {
   //
   //  Ce qui se mesure quand meme, et qui vaut d etre ecrit : le droit EST
   //  ouvert (le 🗑 est rendu sur les lignes du dossier) et l ecran propose
-  //  bien le geste. Ce qui manque est une porte vivante, pas un droit.
+  //  bien le geste. Ce qui manque n est ni le droit ni la porte : c est une
+  //  piece a soi sur laquelle jouer, et la mesure de cette porte a l ecran.
   // ----------------------------------------------------------
   "kraftstoff-postfach-entfernen": async (page, o) => {
     const lage = await postfachLage(page, o);
@@ -2432,7 +2640,7 @@ export const GESTE = {
     return { statut: "BLOCKED", lu,
       grund: postfachMotif(lage,
         "LE RETRAIT N EST PAS JOUE. Sur une piece de la campagne il est interdit (voir `lu.zweite_variante`) ;"
-        + " sur une piece a soi il faudrait d abord la deposer, et ce depot est justement ce qui ne se reprend pas.") };
+        + " sur une piece a soi il faudrait d abord la deposer, et le depot n a plus de fichier a envoyer.") };
   },
 
   // ----------------------------------------------------------
@@ -2452,8 +2660,13 @@ export const GESTE = {
   //      le fieldset), jamais la page entiere : la barre de la maison vit
   //      dehors et ses boutons ont le droit de repondre.
   //      Sur Kfz-Kosten, le bouton « ＋ Kfz-Kosten » est visible :
-  //      on le CLIQUE, et on prouve qu il ne se passe rien — aucun formulaire
-  //      ne s ouvre. C est la mesure de l EFFET, pas du clic.
+  //      on le CLIQUE, et on prouve qu il ne se passe rien — ni formulaire, ni
+  //      boite de confirmation. C est la mesure de l EFFET, pas du clic.
+  //      ET L EFFET EST UNE DIFFERENCE : depuis le 23.09 une boite au motif
+  //      vide reste posee, donc la scene est lue AVANT le clic (formulaire et
+  //      boite). Ce qui etait deja la n est pas impute a ce geste, et ce que
+  //      ce geste ouvre est referme avant de rendre la main — sans quoi le
+  //      voile `.modal-bg` ferait rougir tout ce qui joue ensuite.
   // ----------------------------------------------------------
   "kraftstoff-fuhrpark-lecture": async (page, o) => {
     const ECRANS = [
@@ -2551,6 +2764,38 @@ export const GESTE = {
       return { statut: "FAIL", lu: { gesehen, kosten },
         grund: "l ecran « KFZ-KOSTEN » ne rend pas le bouton « ＋ Kfz-Kosten » que la fiche decrit comme visible et grise" };
     }
+    //  ------------------------------------------------------------------
+    //  L ETAT D AVANT. SANS LUI, « LE CLIC A OUVERT » N EST PAS UNE MESURE.
+    //
+    //  Tout le verdict de ce geste tient a « rien ne s est ouvert ». Une
+    //  ouverture ne se lit donc pas dans une PRESENCE, mais dans une
+    //  DIFFERENCE — et depuis le 23.09 la difference est la seule lecture
+    //  honnete : une boite au motif vide ne se ferme plus d elle-meme, si bien
+    //  qu une boite posee par un geste voisin serait imputee a ce clic-ci et
+    //  rougirait un Fuhrpark parfaitement inerte.
+    //  Deux faits d avant, et ils se traitent differemment :
+    //    · le FORMULAIRE deja rendu (`kosten.formularVorher`) est un fait de
+    //      CET ecran : il rougit, mais avec sa vraie cause, pas avec le clic ;
+    //    · une BOITE deja posee n appartient pas a ce lot. Son voile
+    //      `.modal-bg` recevrait le clic a la place du bouton, et le geste ne
+    //      mesurerait plus rien. On ne la ferme pas — « Abbrechen » annulerait
+    //      le geste d un autre — on la NOMME, et on ne clique pas.
+    //  ------------------------------------------------------------------
+    if (kosten.formularVorher) {
+      return { statut: "FAIL", lu: { gesehen, kosten },
+        grund: "le formulaire de saisie (`.kf-item.blau`) de « KFZ-KOSTEN » est rendu AVANT tout clic :"
+          + " l ecran du Fuhrpark n est pas en lecture seule pour ce profil. Rien n a ete clique ici" };
+    }
+    const frageVorKlick = await frageLesen(page);
+    if (frageVorKlick) {
+      return { statut: "BLOCKED", lu: { gesehen, kosten, frage_vor_klick: frageVorKlick },
+        grund: `une boite de confirmation etait DEJA posee sur l ecran AVANT le clic (titre « ${frageVorKlick.titel} »,`
+          + ` motif ${frageVorKlick.grundFeld ? (frageVorKlick.grundFeld.gefuellt ? "rempli" : "VIDE") : "non demande"},`
+          + ` bouton primaire ${frageVorKlick.okFrei ? "ouvert" : `ferme : « ${frageVorKlick.okTitel || "?"} »`}) :`
+          + " depuis le 23.09 une boite au motif vide ne se ferme plus d elle-meme, et son voile `.modal-bg` aurait recu le clic"
+          + " a la place du bouton. Cette boite n est pas de ce lot : on ne la ferme pas, on la nomme. Le « ＋ Kfz-Kosten »"
+          + " n a PAS ete clique, donc rien ne peut lui etre impute" };
+    }
     // On CLIQUE quand meme, et on mesure que rien ne s ouvre.
     await ev(page, () => {
       const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
@@ -2570,9 +2815,36 @@ export const GESTE = {
       };
     });
     const toasts = await toastsSammeln(page, 3);
+    //  « RIEN NE S OUVRE » SE MESURE AUSSI HORS DE LA SECTION. Le formulaire se
+    //  cherche dans la section « 💶 » ; une boite de confirmation, elle, se rend
+    //  au-dessus de toute la page. Depuis le 23.09 elle reste ouverte tant que
+    //  son motif est vide : une boite vue ici, alors qu il n y en avait AUCUNE
+    //  juste avant (`frageVorKlick` est nul, sinon on n aurait pas clique),
+    //  c est un ecran qui a repondu — donc un Fuhrpark qui n est pas inerte
+    //  pour ce profil.
+    const frageNachKlick = await frageLesen(page);
+    //  ELLE EST A NOUS, DONC ON LA REFERME AVANT DE RENDRE LA MAIN. Un rouge
+    //  qui abandonne une boite posee met un voile `.modal-bg` sur la page :
+    //  tout ce qui joue ensuite echoue pour une raison qui n est pas la sienne,
+    //  et un seul abandon peut condamner le reste du lot. On ferme par le
+    //  bouton d abandon, sinon par Echap — jamais par le bouton primaire, qui
+    //  validerait le geste. Le resultat de la fermeture est RAPPORTE : si la
+    //  boite resiste, le pupitre doit le savoir.
+    const frageGeschlossen = frageNachKlick ? await frageSchliessen(page) : null;
+    const schliessWort = frageGeschlossen
+      ? (frageGeschlossen.ok ? frageGeschlossen.wie : (frageGeschlossen.grund || "fermeture impossible"))
+      : "aucune boite a refermer";
     if (nachKlick.formular) {
-      return { statut: "FAIL", lu: { gesehen, kosten, nachKlick },
-        grund: "le clic sur « ＋ Kfz-Kosten » a OUVERT le formulaire de saisie : l ecran du Fuhrpark n est pas inerte pour ce profil" };
+      return { statut: "FAIL", lu: { gesehen, kosten, nachKlick, frage: frageNachKlick, frage_geschlossen: frageGeschlossen },
+        grund: "le clic sur « ＋ Kfz-Kosten » a OUVERT le formulaire de saisie (il n etait pas rendu avant le clic) :"
+          + " l ecran du Fuhrpark n est pas inerte pour ce profil" };
+    }
+    if (frageNachKlick) {
+      return { statut: "FAIL", lu: { gesehen, kosten, nachKlick, frage: frageNachKlick, frage_geschlossen: frageGeschlossen },
+        grund: `le clic sur « ＋ Kfz-Kosten » a OUVERT une boite de confirmation (titre « ${frageNachKlick.titel} »)`
+          + " alors qu aucune n etait posee juste avant ce clic : le bouton que la fiche decrit comme gris a bel et bien"
+          + " repondu, l ecran du Fuhrpark n est pas inerte pour ce profil. Rien n a ete valide (ni motif saisi, ni bouton"
+          + ` primaire clique) et la boite a ete refermee : ${schliessWort}` };
     }
 
     const parc = gesehen.find((x) => x.vue === "fzliste");
@@ -2595,7 +2867,15 @@ export const GESTE = {
         kfz_kosten: {
           titel: kosten.titel, summen: kosten.summen, zeilen: kosten.zeilen,
           knopf: kosten.knopf,
+          //  L AVANT ET L APRES, COTE A COTE : c est la DIFFERENCE qui est
+          //  lue, pas la seule absence d apres. Sans la ligne « vor_klick »,
+          //  un ecran nettoye par un geste voisin et un ecran reellement
+          //  inerte rendraient le meme rapport.
+          vor_klick_kein_formular: !kosten.formularVorher,
+          vor_klick_keine_frage: !frageVorKlick,
           nach_klick_kein_formular: !nachKlick.formular,
+          nach_klick_keine_frage: !frageNachKlick,
+          frage_geschlossen: schliessWort,
           toasts: toasts.alle.map((t) => t.text),
         },
         detail: gesehen.map((x) => ({
