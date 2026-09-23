@@ -44,7 +44,11 @@
 //     · « Entscheidung festhalten », « Fall verwerfen » et « Entscheidung
 //       zurücknehmen » ouvrent un FORMULAIRE dans la carte (label.klr-form +
 //       textarea) : le premier clic n ecrit rien non plus. On remplit, on
-//       envoie, on relit.
+//       envoie par le bouton DU FORMULAIRE, on relit.
+//     · Depuis le 23.09.2026, la reponse de chaque porte s attend par ELEMENT
+//       (effet, formulaire referme, ou toast « err » capte par une guette
+//       armee AVANT le clic) : un refus vit 9 s a l ecran, et la relecture le
+//       cherchait apres 45 s (voir `antwortAbwarten`, `antwortUrteil`).
 //
 //  3. UN STATUT SE LIT DANS SA PASTILLE, OU DANS UN FAIT QUE LA LANGUE NE
 //     TOUCHE PAS. Les cinq statuts sont rendus par tt(f.status) : leur TEXTE
@@ -205,6 +209,169 @@ const toastsLesen = (page) => page.evaluate(() => [...document.querySelectorAll(
 /** Le premier toast d erreur, s il y en a un. */
 const fehlerToast = (liste) => (liste || []).find((t) => t.typ === "err") || null;
 
+// ------------------------------------------------------------
+//  23.09.2026 — LE REFUS ETAIT MORT QUAND ON VENAIT LE LIRE.
+//
+//  Rouge mesure a 19:03 : « lohn-klaerung-verwerfen — le cas ecarte reste
+//  dans la liste libre — aucun toast d erreur visible », formulaire d ecart
+//  encore OUVERT, son bouton « Verwerfen » actif, aucune ecriture. Le code dit
+//  pourquoi, sans rien deviner :
+//    · `lohnKlaerungRepository.fallVerwerfen` (klaerung.js) appelle
+//      `monatVerriegelt(f.monat)` AVANT d ecrire, et le mois 2026-10 est clos
+//      sur le staging : la porte leve « Der Monat 2026-10 ist geschlossen. … » ;
+//    · le bouton du formulaire (KlaerungTab.jsx) l attrape et fait
+//      `toast(tt(e.message), "err")` SANS refermer le formulaire — exactement
+//      la carte relue ;
+//    · un toast « err » vit `TOAST_MS.err` = 9 s (App.jsx), et cette recette
+//      lisait les toasts APRES une attente de 45 s. Le refus etait dit, en
+//      toutes lettres, trente-six secondes avant qu on vienne le chercher.
+//    · `geklaert` et `freigeben` n appellent pas `monatVerriegelt` : c est pour
+//      cela que le menage a pu ecrire sur ce meme cas d octobre.
+//  Ce n etait donc pas un refus muet de l application : c etait l instrument.
+//
+//  LA REGLE DE CE FICHIER DESORMAIS (patron de be/gf-2.mjs et
+//  be/verwaltung-2.mjs) :
+//    · une GUETTE (MutationObserver + WeakSet) est armee AVANT le clic : tout
+//      toast ne depuis la marque est garde, meme mort a l ecran ;
+//    · on attend la reponse de la porte par ELEMENT — l effet dans la liste,
+//      le formulaire referme (le composant ne le referme qu apres une porte
+//      qui a rendu la main), ou un toast « err » — jusqu a ANTWORT_S ; si rien
+//      n est venu et que la page ECRIT ENCORE (`__josanInFlight`), on prolonge
+//      jusqu au plafond HART_S, plus NACHLAUF_S apres que la file est retombee ;
+//    · aucun verdict ne se decide sur un mot que `tt()` traduit : le verrou du
+//      mois se reconnait a la CLEF de mois « AAAA-MM » que `monatVerriegelt`
+//      glisse dans sa phrase, et qu aucune des six langues ne touche.
+// ------------------------------------------------------------
+const ANTWORT_S = 120;       // la reponse de la porte, sous le balayage
+const NACHLAUF_S = 30;       // apres que la file d ecriture est retombee a zero
+const NACHLESEN_S = 90;      // formulaire referme sans refus : la relecture de React Query
+const HART_S = 300;          // plafond dur d une seule attente
+
+/** Arme la guette des toasts (une fois par page) et rend le RANG a partir
+ *  duquel lire. `null` = la page ne repond pas : la lecture le dira. */
+async function toastWache(page) {
+  try {
+    return await page.evaluate(() => {
+      if (window.__lohn2ToastWache) return (window.__lohn2Toasts || []).length;
+      window.__lohn2Toasts = [];
+      window.__lohn2ToastGesehen = new WeakSet();
+      const sammeln = () => {
+        for (const t of document.querySelectorAll(".toast")) {
+          if (window.__lohn2ToastGesehen.has(t)) continue;
+          const text = String(t.textContent || "").replace(/\s+/g, " ").trim().slice(0, 300);
+          if (!text) continue;
+          window.__lohn2ToastGesehen.add(t);
+          window.__lohn2Toasts.push({ typ: t.getAttribute("data-typ") || "", text, zeit: Date.now() });
+        }
+      };
+      window.__lohn2ToastWache = new MutationObserver(sammeln);
+      window.__lohn2ToastWache.observe(document.body, { childList: true, subtree: true, characterData: true });
+      sammeln();
+      return window.__lohn2Toasts.length;
+    });
+  } catch { return null; }
+}
+
+/** Les toasts nes depuis le rang. `null` = la guette n est pas armee dans CETTE
+ *  page (rechargement, page neuve) : un silence lu ainsi est un defaut
+ *  d INSTRUMENT, jamais un refus muet de l application. */
+const toastsSeit = async (page, rang) => {
+  if (rang == null) return null;
+  try { return await page.evaluate((m) => (window.__lohn2Toasts ? window.__lohn2Toasts.slice(m) : null), rang); }
+  catch { return null; }
+};
+
+/** Le compte des ecritures en vol (pose par le lanceur) ; -1 = releve impossible. */
+const inFlightLesen = async (page) => {
+  try { return await page.evaluate(() => (typeof window.__josanInFlight === "number" ? window.__josanInFlight : 0)); }
+  catch { return -1; }
+};
+
+/** La clef de mois « AAAA-MM » d un refus. `monatVerriegelt` (klaerung.js) est
+ *  la seule garde de ce circuit qui glisse une clef de mois dans sa phrase ;
+ *  une date « AAAA-MM-JJ » n est pas une clef de mois et ne compte pas. */
+const MONAT_KLEF = /(?<![\d-])(20\d{2}-(?:0[1-9]|1[0-2]))(?![\d-])/;
+const monatImRefus = (t) => {
+  const m = String((t && t.text) || "").match(MONAT_KLEF);
+  return m ? m[1] : null;
+};
+
+/** Attend la reponse de la porte par ELEMENT, sans recharger.
+ *  `effekt(liste, karte)` est le fait promis ; `formular` dit que le geste est
+ *  parti d un formulaire de carte, que le composant ne referme qu apres une
+ *  porte qui a rendu la main sans lever.
+ *  Rend { art: "effekt" | "refus" | "form_zu" | "zeit", ... }. */
+async function antwortAbwarten(page, marke, rang, { effekt, formular = false } = {}) {
+  const t0 = Date.now();
+  const dauer = () => Math.round((Date.now() - t0) / 100) / 10;
+  let liste = null; let karte = null; let toasts = null;
+  let formZuSeit = null; let nullSeit = null; let inFlight = null;
+  for (;;) {
+    try { liste = await faelleLesen(page); } catch { liste = null; }
+    toasts = await toastsSeit(page, rang);
+    karte = meineKarte(liste, marke);
+    if (liste && effekt(liste, karte)) return { art: "effekt", liste, karte, toasts, sekunden: dauer() };
+    const refus = fehlerToast(toasts);
+    if (refus) return { art: "refus", refus, liste, karte, toasts, sekunden: dauer() };
+    if (formular && formZuSeit == null && liste && karte && !karte.formOffen) formZuSeit = Date.now();
+    const jetzt = Date.now();
+    if (formZuSeit != null && jetzt - formZuSeit > NACHLESEN_S * 1000) {
+      return { art: "form_zu", liste, karte, toasts, sekunden: dauer() };
+    }
+    if (jetzt - t0 > ANTWORT_S * 1000) {
+      inFlight = await inFlightLesen(page);
+      if (inFlight === 0) { if (nullSeit == null) nullSeit = jetzt; } else nullSeit = null;
+      const fertig = jetzt - t0 > HART_S * 1000
+        || (inFlight === 0 && jetzt - nullSeit > NACHLAUF_S * 1000)
+        || inFlight < 0;
+      if (fertig) {
+        return { art: formZuSeit != null ? "form_zu" : "zeit", liste, karte, toasts, inFlight, sekunden: dauer() };
+      }
+    }
+    await warten(500);
+  }
+}
+
+/** Ce que la relecture garde d une attente (pour `lu`). */
+const antwortKurz = (a) => (a ? {
+  art: a.art, sekunden: a.sekunden, inFlight: a.inFlight == null ? null : a.inFlight,
+  toasts_seit_dem_klick: a.toasts,
+} : null);
+
+/** Le verdict d une attente qui n a pas rendu l effet. `porte` nomme la porte
+ *  et ses gardes (fichier et fonction), `fehlt` le fait qui manque. */
+function antwortUrteil(a, { porte, fehlt }) {
+  if (a.art === "refus") {
+    const monat = monatImRefus(a.refus);
+    if (monat) {
+      return {
+        statut: "BLOCKED",
+        grund: `la porte refuse : « ${a.refus.text} » — ${porte} → monatVerriegelt (klaerung.js, abschlussRepository.istGeschlossen) : le mois ${monat} est CLOS dans le monde servi. Le refus est la regle de la fiche, pas un defaut de l ecran ; le geste ne se joue qu apres « Monat wieder öffnen » sur ${monat}`,
+      };
+    }
+    return { statut: "FAIL", grund: `${fehlt} — la porte refuse a l ecran (toast err capte ${a.sekunden} s apres le clic) : « ${a.refus.text} » (${porte})` };
+  }
+  if (a.toasts == null) {
+    return { statut: "BLOCKED", grund: `defaut d instrument : la guette des toasts n etait pas armee dans cette page — ${fehlt}, et le silence ne se lit pas` };
+  }
+  if (!a.liste) {
+    return { statut: "BLOCKED", grund: `l onglet Klärung (.kf-lt.lohn-klr) n est plus a l ecran au bout de ${a.sekunden} s — ${fehlt}, et une liste absente ne se lit pas` };
+  }
+  if (a.art === "form_zu") {
+    return { statut: "FAIL", grund: `${fehlt} — ${porte} a rendu la main SANS refus (formulaire referme, aucun toast err depuis le clic) mais la liste relue ${NACHLESEN_S} s plus tard ne montre pas l effet` };
+  }
+  if (a.inFlight < 0) {
+    return { statut: "BLOCKED", grund: `la page ne repond plus au releve des ecritures au bout de ${a.sekunden} s — ${fehlt}, et rien ne se conclut d une page figee` };
+  }
+  if (a.inFlight > 0) {
+    return { statut: "BLOCKED", grund: `ecriture encore en vol au bout de ${a.sekunden} s (inFlight ${a.inFlight}, plafond ${HART_S} s) — ${fehlt}, et une ecriture qui n a pas fini n est pas un refus` };
+  }
+  return {
+    statut: "FAIL",
+    grund: `${fehlt} — refus MUET : ${a.sekunden} s apres le clic, aucune ecriture en vol, ${a.karte && a.karte.formOffen ? "le formulaire est encore OUVERT" : "rien n a bouge sur la carte"} et aucun toast n est ne depuis le clic (guette armee AVANT le clic) : ${porte} n a ni ecrit ni refuse a l ecran`,
+  };
+}
+
 /** L ecran « Lohn (automatisch) », par le menu lateral. */
 async function zumLohn(page, o) {
   const nav = await naviZu(page, o, "VERWALTUNG", "Lohn (automatisch)");
@@ -354,7 +521,12 @@ const faelleLesen = (page) => page.evaluate(() => {
         statusChip: kopf ? n((kopf.querySelector(".wchip") || {}).innerText) : null,
         chips: kopf ? [...kopf.querySelectorAll(".wchip")].map((c) => ({ text: n(c.innerText), klasse: c.className })) : [],
         verworfen: !!(kopf && kopf.querySelector(".wchip.slate")),
-        ueberfaellig: !!(kopf && kopf.querySelector(".wchip.red")),
+        // « überfällig » est une pastille rouge QUI SUIT celle du statut : la
+        // premiere pastille est rouge aussi quand le statut est « Klärung
+        // erforderlich » (STATUS_FARBE), et la lire rendait « en retard » un
+        // cas sans Frist (23.09.2026, rouge de lohn-klaerung-verwerfen).
+        ueberfaellig: !!(kopf && [...kopf.querySelectorAll(".wchip")].slice(1)
+          .some((c) => c.classList.contains("red"))),
         // Le fil du cas : question, reponse, decision, reprise, rejet.
         faden: [...k.querySelectorAll(".klr-faden .klr-msg")].map((m) => ({
           klasse: m.className,
@@ -392,6 +564,8 @@ const erledigteZeigen = (page, an) => page.evaluate((an) => {
 // ------------------------------------------------------------
 async function fallAnlegen(page, o, marke) {
   const grundText = `${marke} ${LAUF} · Bloc BE · Pruefung der Klaerungs-Strecke`;
+  // La guette AVANT le clic : un refus de `anlegen` vit 9 s a l ecran.
+  const rang = await toastWache(page);
   const pose = await page.evaluate(({ nom, grundText }) => {
     const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
     const karte = document.querySelector(".kf-lt.lohn-klr .klr-neu");
@@ -427,24 +601,26 @@ async function fallAnlegen(page, o, marke) {
     const b = karte.querySelector(".fakt button");
     if (!b) return { ok: false, grund: "le bouton « Fall anlegen » (.klr-neu .fakt button) est absent" };
     if (b.disabled) return { ok: false, grund: "le bouton « Fall anlegen » est desactive" };
-    const r = b.getBoundingClientRect();
+    // Le rectangle se lit APRES le defilement, et le clic ne part que si le
+    // bouton est dans la fenetre : un clic hors ecran reste « vert ».
     b.scrollIntoView({ block: "center", behavior: "instant" });
+    const r = b.getBoundingClientRect();
+    const sicht = r.width > 0 && r.height > 0 && r.bottom > 0 && r.top < (window.innerHeight || 0);
+    if (!sicht) return { ok: false, grund: `le bouton « Fall anlegen » n est pas a l ecran (rect ${Math.round(r.x)},${Math.round(r.y)} ${Math.round(r.width)}x${Math.round(r.height)})` };
     b.click();
     return { ok: true, gewaehlt: opt.value, knopf: n(b.innerText), rechteck: { x: Math.round(r.x), y: Math.round(r.y), b: Math.round(r.width), h: Math.round(r.height) } };
   }, { nom: MA_NOM, grundText });
   if (!pose.ok) return { ok: false, grund: pose.grund, grundText, optionen: pose.optionen || null };
 
-  const da = await bisWahr(() => faelleLesen(page), (l) => !!meineKarte(l, grundText), 45);
-  if (!da.ok) {
-    const t = await toastsLesen(page);
-    const err = fehlerToast(t);
-    return {
-      ok: false, grundText,
-      grund: `le cas ouvert pour ${MA_NOM} ne parait pas dans la liste apres « Fall anlegen »${err ? ` — refus a l ecran : « ${err.text} »` : " — aucun toast d erreur visible"}`,
-      toasts: t,
-    };
+  const a = await antwortAbwarten(page, grundText, rang, { effekt: (l, k) => !!k });
+  if (a.art !== "effekt") {
+    const u = antwortUrteil(a, {
+      porte: "KlaerungTab.jsx « Fall anlegen » → lohnKlaerungRepository.anlegen (klaerung.js)",
+      fehlt: `le cas ouvert pour ${MA_NOM} ne parait pas dans la liste apres « Fall anlegen »`,
+    });
+    return { ok: false, grundText, grund: u.grund, toasts: a.toasts, antwort: antwortKurz(a) };
   }
-  return { ok: true, grundText, karte: meineKarte(da.wert, grundText), gewaehlt: pose.gewaehlt };
+  return { ok: true, grundText, karte: a.karte, gewaehlt: pose.gewaehlt, antwort: antwortKurz(a) };
 }
 
 /** Le bouton d une carte, vise par son pictogramme (jamais traduit). Rend le
@@ -526,9 +702,26 @@ const karteFormularSendenRoh = (page, marke) => page.evaluate(({ marke }) => {
   if (b.disabled) return { ok: false, grund: `le bouton « ${n(b.innerText)} » reste ferme — le motif obligatoire n est pas pris en compte` };
   b.scrollIntoView({ block: "center", behavior: "instant" });
   const r = b.getBoundingClientRect();
+  const sicht = r.width > 0 && r.height > 0 && r.bottom > 0 && r.top < (window.innerHeight || 0);
+  if (!sicht) return { ok: false, grund: `le bouton d envoi « ${n(b.innerText)} » n est pas a l ecran (rect ${Math.round(r.x)},${Math.round(r.y)} ${Math.round(r.width)}x${Math.round(r.height)})` };
   b.click();
   return { ok: true, label: n(b.innerText), rechteck: { x: Math.round(r.x), y: Math.round(r.y), b: Math.round(r.width), h: Math.round(r.height) } };
 }, { marke });
+
+/** Referme le formulaire reste ouvert apres un refus, par son « Abbrechen »
+ *  (le .linkbtn qui suit le bouton d envoi) : ce bouton n ecrit rien, et un
+ *  formulaire oublie ouvert ferait viser le mauvais champ au geste suivant. */
+const formularSchliessen = (page, marke) => page.evaluate(({ marke }) => {
+  const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+  const karte = [...document.querySelectorAll(".kf-lt.lohn-klr .klr-fall")]
+    .find((k) => n((k.querySelector(".klr-fakt-breit dd") || {}).innerText).includes(marke));
+  if (!karte) return { ok: false, grund: "carte absente" };
+  const b = karte.querySelector(".klr-akt label.klr-form + button.btn-mini + button.linkbtn");
+  if (!b) return { ok: false, grund: "aucun formulaire ouvert" };
+  b.scrollIntoView({ block: "center", behavior: "instant" });
+  b.click();
+  return { ok: true };
+}, { marke }).catch(() => ({ ok: false, grund: "page indisponible" }));
 
 // ------------------------------------------------------------
 //  LA BOITE DE LA MAISON (Bestaetigen.jsx) — deux gestes de ce lot y passent :
@@ -673,70 +866,86 @@ const boxOffen = (page) => page.evaluate(() => !!document.querySelector(".modal-
 /** « Entscheidung festhalten » puis « Speichern » : le cas passe a geklärt.
  *  Rend la carte relue et le texte de decision effectivement pose. */
 async function schrittGeklaert(page, marke, entscheidung) {
+  const rang = await toastWache(page);
   const auf = await karteKlick(page, marke, "✔");
-  if (!auf.ok) return { ok: false, grund: `« Entscheidung festhalten » : ${auf.grund}`, knoepfe: auf.knoepfe };
+  if (!auf.ok) return { ok: false, stufe: "knopf", grund: `« Entscheidung festhalten » : ${auf.grund}`, knoepfe: auf.knoepfe };
   await warten(400);
   const form = await karteFormularGeduldig(page, marke, entscheidung);
-  if (!form.ok) return { ok: false, grund: `« Entscheidung festhalten » : ${form.grund}` };
+  if (!form.ok) return { ok: false, stufe: "formular", grund: `« Entscheidung festhalten » : ${form.grund}` };
   const senden = await karteSendenGeduldig(page, marke);
-  if (!senden.ok) return { ok: false, grund: `« Entscheidung festhalten » : ${senden.grund}` };
-  const r = await bisWahr(() => faelleLesen(page), (l) => {
-    const k = meineKarte(l, marke);
-    return !!(k && (k.faden || []).some((m) => /fertig/.test(m.klasse) && m.text === entscheidung));
-  }, 45);
-  if (!r.ok) {
-    const t = await toastsLesen(page);
-    const err = fehlerToast(t);
-    return {
-      ok: false, karte: meineKarte(r.wert, marke), toasts: t,
-      grund: `la decision posee ne reparait pas dans le fil du cas (.klr-msg.fertig)${err ? ` — refus a l ecran : « ${err.text} »` : " — aucun toast d erreur visible"}`,
-    };
+  if (!senden.ok) return { ok: false, stufe: "senden", grund: `« Entscheidung festhalten » : ${senden.grund}` };
+  const a = await antwortAbwarten(page, marke, rang, {
+    formular: true,
+    effekt: (l, k) => !!(k && (k.faden || []).some((m) => /fertig/.test(m.klasse) && m.text === entscheidung)),
+  });
+  if (a.art !== "effekt") {
+    const u = antwortUrteil(a, {
+      porte: "KlaerungTab.jsx « ✔ Speichern » → lohnKlaerungRepository.geklaert (klaerung.js)",
+      fehlt: "la decision posee ne reparait pas dans le fil du cas (.klr-msg.fertig)",
+    });
+    if (a.art === "refus") await formularSchliessen(page, marke);
+    return { ok: false, stufe: "antwort", statut: u.statut, karte: a.karte, toasts: a.toasts, antwort: antwortKurz(a), grund: u.grund };
   }
-  return { ok: true, karte: meineKarte(r.wert, marke), knopf: auf.label, senden: senden.label, etikett: form.etikett };
+  return { ok: true, karte: a.karte, knopf: auf.label, senden: senden.label, etikett: form.etikett, antwort: antwortKurz(a) };
 }
 
 /** « für Lohn freigeben » : le bouton ouvre la boite, la boite decide.
  *  Cette boite-la ne demande aucun champ aujourd hui ; `boxOk` remplit
  *  neanmoins tout ce qu elle demanderait, motif comme mot. */
 async function schrittFreigeben(page, marke) {
+  const rang = await toastWache(page);
   const auf = await karteKlick(page, marke, "💶");
-  if (!auf.ok) return { ok: false, grund: `« für Lohn freigeben » : ${auf.grund}`, knoepfe: auf.knoepfe };
+  if (!auf.ok) return { ok: false, stufe: "knopf", grund: `« für Lohn freigeben » : ${auf.grund}`, knoepfe: auf.knoepfe };
   const box = await bisWahr(() => boxLesen(page), (b) => !!b, 12);
-  if (!box.ok) return { ok: false, grund: "le clic sur « für Lohn freigeben » n a ouvert aucune boite de confirmation (.modal.frage-box)" };
+  if (!box.ok) return { ok: false, stufe: "box", grund: "le clic sur « für Lohn freigeben » n a ouvert aucune boite de confirmation (.modal.frage-box)" };
   const ja = await boxOk(page, boxNotiz("lohn-klaerung-freigeben", "für Lohn freigeben"));
-  if (!ja.ok) return { ok: false, grund: `boite de « für Lohn freigeben » : ${ja.grund}`, box: ja.box || box.wert, gefuellt: ja.gefuellt || null };
+  if (!ja.ok) return { ok: false, stufe: "box", grund: `boite de « für Lohn freigeben » : ${ja.grund}`, box: ja.box || box.wert, gefuellt: ja.gefuellt || null };
   const zu = await bisWahr(() => boxOffen(page), (x) => x === false, 20);
-  const r = await bisWahr(() => faelleLesen(page), (l) => !meineKarte(l, marke), 45);
-  if (!r.ok) {
-    const t = await toastsLesen(page);
-    const err = fehlerToast(t);
-    return {
-      ok: false, box: box.wert, karte: meineKarte(r.wert, marke), toasts: t,
-      grund: `le cas reste dans la liste libre apres la confirmation${err ? ` — refus a l ecran : « ${err.text} »` : " — aucun toast d erreur visible"}`,
-    };
+  // Le fait : le cas quitte la liste LIBRE — case des cas termines decochee
+  // dans la MEME lecture, sans quoi la carte restee a l ecran ne dit rien.
+  const a = await antwortAbwarten(page, marke, rang, {
+    effekt: (l, k) => l.erledigteSichtbar === false && !k,
+  });
+  if (a.art !== "effekt") {
+    const u = antwortUrteil(a, {
+      porte: "boite « 💶 für Lohn freigeben » → lohnKlaerungRepository.freigeben (klaerung.js)",
+      fehlt: "le cas reste dans la liste libre apres la confirmation",
+    });
+    return { ok: false, stufe: "antwort", statut: u.statut, box: box.wert, karte: a.karte, toasts: a.toasts, antwort: antwortKurz(a), grund: u.grund };
   }
-  return { ok: true, box: box.wert, boxGeschlossen: zu.ok, boxGefuellt: ja.gefuellt || null };
+  return { ok: true, box: box.wert, boxGeschlossen: zu.ok, boxGefuellt: ja.gefuellt || null, antwort: antwortKurz(a) };
 }
 
-/** « Fall verwerfen » : formulaire a motif obligatoire, puis la corbeille. */
+/** « ✕ Fall verwerfen » : le bouton de la carte OUVRE un formulaire (aucune
+ *  ecriture), on y tape le motif obligatoire, puis on presse le bouton d envoi
+ *  DU FORMULAIRE (label.klr-form + button.btn-mini, « Verwerfen »), et on
+ *  attend la reponse de `fallVerwerfen` par element. Rend `stufe` pour que
+ *  l appelant sache OU le geste s est arrete. */
 async function schrittVerwerfen(page, marke, motiv) {
+  const rang = await toastWache(page);
   const auf = await karteKlick(page, marke, "✕");
-  if (!auf.ok) return { ok: false, grund: `« Fall verwerfen » : ${auf.grund}`, knoepfe: auf.knoepfe };
+  if (!auf.ok) return { ok: false, stufe: "knopf", grund: `« Fall verwerfen » : ${auf.grund}`, knoepfe: auf.knoepfe };
   await warten(400);
   const form = await karteFormularGeduldig(page, marke, motiv);
-  if (!form.ok) return { ok: false, grund: `« Fall verwerfen » : ${form.grund}` };
+  if (!form.ok) return { ok: false, stufe: "formular", grund: `« Fall verwerfen » : ${form.grund}` };
   const senden = await karteSendenGeduldig(page, marke);
-  if (!senden.ok) return { ok: false, grund: `« Fall verwerfen » : ${senden.grund}` };
-  const r = await bisWahr(() => faelleLesen(page), (l) => !meineKarte(l, marke), 45);
-  if (!r.ok) {
-    const t = await toastsLesen(page);
-    const err = fehlerToast(t);
+  if (!senden.ok) return { ok: false, stufe: "senden", grund: `« Fall verwerfen » : ${senden.grund}` };
+  const a = await antwortAbwarten(page, marke, rang, {
+    formular: true,
+    effekt: (l, k) => l.erledigteSichtbar === false && !k,
+  });
+  if (a.art !== "effekt") {
+    const u = antwortUrteil(a, {
+      porte: "KlaerungTab.jsx, bouton d envoi du formulaire d ecart → lohnKlaerungRepository.fallVerwerfen (klaerung.js : torWache « lohn », rolleFehler « abschluss », motif clean(grund), monatVerriegelt)",
+      fehlt: "le cas ecarte reste dans la liste libre",
+    });
+    if (a.art === "refus") await formularSchliessen(page, marke);
     return {
-      ok: false, karte: meineKarte(r.wert, marke), toasts: t,
-      grund: `le cas ecarte reste dans la liste libre${err ? ` — refus a l ecran : « ${err.text} »` : " — aucun toast d erreur visible"}`,
+      ok: false, stufe: "antwort", statut: u.statut, karte: a.karte, toasts: a.toasts,
+      antwort: antwortKurz(a), senden: { label: senden.label, rechteck: senden.rechteck }, grund: u.grund,
     };
   }
-  return { ok: true, knopf: auf.label, senden: senden.label, etikett: form.etikett };
+  return { ok: true, knopf: auf.label, senden: senden.label, rechteck: senden.rechteck, etikett: form.etikett, antwort: antwortKurz(a) };
 }
 
 // ============================================================
@@ -1056,7 +1265,7 @@ export const GESTE = {
       const geklaert = await schrittGeklaert(page, neu.grundText, entscheidung);
       if (!geklaert.ok) {
         return {
-          statut: geklaert.knoepfe ? "BLOCKED" : "FAIL",
+          statut: geklaert.statut || (geklaert.knoepfe ? "BLOCKED" : "FAIL"),
           lu: { vorher: neu.karte, nachher: geklaert.karte || null, knoepfe: geklaert.knoepfe || null, toasts: geklaert.toasts || null },
           grund: geklaert.grund,
         };
@@ -1143,7 +1352,7 @@ export const GESTE = {
       const vor = await schrittGeklaert(page, neu.grundText, entscheidung);
       if (!vor.ok) {
         return {
-          statut: vor.knoepfe ? "BLOCKED" : "FAIL",
+          statut: vor.statut || (vor.knoepfe ? "BLOCKED" : "FAIL"),
           lu: { karte: vor.karte || neu.karte, knoepfe: vor.knoepfe || null, toasts: vor.toasts || null },
           grund: `precondition « geklärt » non atteinte : ${vor.grund}`,
         };
@@ -1152,7 +1361,7 @@ export const GESTE = {
       const frei = await schrittFreigeben(page, neu.grundText);
       if (!frei.ok) {
         return {
-          statut: frei.knoepfe ? "BLOCKED" : "FAIL",
+          statut: frei.statut || (frei.knoepfe ? "BLOCKED" : "FAIL"),
           lu: { vorher: vor.karte, box: frei.box || null, karte: frei.karte || null, knoepfe: frei.knoepfe || null, toasts: frei.toasts || null },
           grund: frei.grund,
         };
@@ -1225,12 +1434,12 @@ export const GESTE = {
       const vor = await schrittGeklaert(page, neu.grundText,
         `Entscheidung ${LAUF}: geklaert vor der Freigabe (Bloc BE).`);
       if (!vor.ok) {
-        return { statut: vor.knoepfe ? "BLOCKED" : "FAIL", lu: { karte: vor.karte || neu.karte, knoepfe: vor.knoepfe || null },
+        return { statut: vor.statut || (vor.knoepfe ? "BLOCKED" : "FAIL"), lu: { karte: vor.karte || neu.karte, knoepfe: vor.knoepfe || null },
           grund: `precondition « geklärt » non atteinte : ${vor.grund}` };
       }
       const frei = await schrittFreigeben(page, neu.grundText);
       if (!frei.ok) {
-        return { statut: frei.knoepfe ? "BLOCKED" : "FAIL", lu: { box: frei.box || null, knoepfe: frei.knoepfe || null },
+        return { statut: frei.statut || (frei.knoepfe ? "BLOCKED" : "FAIL"), lu: { box: frei.box || null, knoepfe: frei.knoepfe || null },
           grund: `precondition « für Lohn freigegeben » non atteinte : ${frei.grund}` };
       }
 
@@ -1248,6 +1457,10 @@ export const GESTE = {
         return { statut: "FAIL", lu: { liste: (da.wert || {}).karten }, grund: "le cas libere ne reparait pas avec la case « auch freigegebene und verworfene zeigen »" };
       }
 
+      // La guette des toasts AVANT le clic : `freigabeZuruecknehmen` refuse
+      // par un toast « err » de 9 s (verrou du mois compris), et la relecture
+      // qui suit peut durer bien plus que cela sous le balayage.
+      const rang = await toastWache(page);
       const auf = await karteKlick(page, neu.grundText, "↩");
       if (!auf.ok) {
         await erledigteZeigen(page, false);
@@ -1263,23 +1476,24 @@ export const GESTE = {
       const senden = await karteSendenGeduldig(page, neu.grundText);
       if (!senden.ok) { await erledigteZeigen(page, false); return { statut: "BLOCKED", lu: { karte: vorher }, grund: senden.grund }; }
 
-      // (1) le motif est au fil.
-      const mitStorno = await bisWahr(() => faelleLesen(page), (l) => {
-        const k = meineKarte(l, neu.grundText);
-        return !!(k && (k.faden || []).some((m) => /klr-storno/.test(m.klasse) && m.text === motiv));
-      }, 45);
-      const nachher = meineKarte(mitStorno.wert, neu.grundText);
-      if (!mitStorno.ok) {
-        const t = await toastsLesen(page);
-        const err = fehlerToast(t);
+      // (1) le motif est au fil — attendu par ELEMENT (l effet, le formulaire
+      // referme, ou le refus capte par la guette), jamais par une duree seule.
+      const mitStorno = await antwortAbwarten(page, neu.grundText, rang, {
+        formular: true,
+        effekt: (l, k) => !!(k && (k.faden || []).some((m) => /klr-storno/.test(m.klasse) && m.text === motiv)),
+      });
+      const nachher = mitStorno.karte;
+      if (mitStorno.art !== "effekt") {
+        const u = antwortUrteil(mitStorno, {
+          porte: "KlaerungTab.jsx, bouton d envoi du formulaire de reprise → lohnKlaerungRepository.freigabeZuruecknehmen (klaerung.js : rolleFehler « abschluss », motif clean(grund), monatVerriegelt)",
+          fehlt: "le motif de reprise ne parait pas dans le fil du cas (.klr-msg.klr-storno)",
+        });
+        if (mitStorno.art === "refus") await formularSchliessen(page, neu.grundText);
         await erledigteZeigen(page, false);
-        const gesperrt = err && /geschlossen/i.test(err.text);
         return {
-          statut: gesperrt ? "BLOCKED" : "FAIL",
-          lu: { vorher, nachher, toasts: t },
-          grund: gesperrt
-            ? `la porte refuse : « ${err.text} » (Monatssperre, klaerung.js:271-275)`
-            : `le motif de reprise ne parait pas dans le fil du cas (.klr-msg.klr-storno)${err ? ` — refus a l ecran : « ${err.text} »` : " — aucun toast d erreur visible"}`,
+          statut: u.statut,
+          lu: { vorher, nachher, antwort: antwortKurz(mitStorno), senden: { label: senden.label, rechteck: senden.rechteck } },
+          grund: u.grund,
         };
       }
 
@@ -1336,11 +1550,22 @@ export const GESTE = {
   //   (1) ecarter → le cas quitte la liste libre ; avec la case des cas
   //       termines il porte la pastille .wchip.slate (la SEULE teinte que ce
   //       tableau reserve au drapeau) et un .klr-storno avec le motif exact ;
+  //       relu sans recharger, PUIS apres schreibungenAbwarten(240) et un
+  //       seul rechargement ;
   //   (2) reprendre → « ↩ Fall wieder öffnen » le remet dans la liste LIBRE —
   //       et ce retour se lit dans une lecture ou la case des cas termines est
   //       DEJA decochee, sans quoi la carte simplement restee a l ecran
   //       suffisait a rendre vert.
   //  `mitFall` range ensuite le cas : un cas repris retient de nouveau le mois.
+  //
+  //  23.09.2026 — LE ROUGE DE 19:03 ETAIT L INSTRUMENT. « le cas ecarte reste
+  //  dans la liste libre — aucun toast d erreur visible », formulaire encore
+  //  ouvert : `fallVerwerfen` avait REFUSE par `monatVerriegelt` (2026-10 clos
+  //  sur le staging), le composant l avait dit par un toast « err » de 9 s, et
+  //  la recette ne lisait les toasts qu au bout de 45 s. La guette est armee
+  //  avant le clic ; un refus qui nomme la clef de mois rend BLOCKED en citant
+  //  la porte, tout autre refus rend FAIL, un silence sans ecriture en vol
+  //  rend FAIL « refus muet » en nommant la porte (voir `antwortUrteil`).
   //
   //  ET ON NE FABRIQUE RIEN QU ON NE PUISSE PAS JOUER. Le bouton « ✕ » vient du
   //  domaine « abschluss » : quand les cartes deja a l ecran disent que ce
@@ -1364,75 +1589,116 @@ export const GESTE = {
     const marke = `BE-LOHN VERWERFEN ${LAUF}`;
     const motiv = `Verwerfen ${LAUF}: Fall auf die falsche Person eroeffnet (Bloc BE).`;
     return mitFall(page, o, marke, async (neu) => {
-      const auf = await karteKlick(page, neu.grundText, "✕");
-      if (!auf.ok) {
+      // ----------------------------------------------------------
+      //  (1) L ECART. `schrittVerwerfen` clique « ✕ Fall verwerfen » (qui
+      //  OUVRE le formulaire et n ecrit rien), tape le motif, presse le bouton
+      //  d envoi DU FORMULAIRE (label.klr-form + button.btn-mini), puis attend
+      //  la reponse de `fallVerwerfen` par ELEMENT, guette des toasts armee
+      //  avant le clic : un refus « err » vit 9 s, il n est plus perdu.
+      // ----------------------------------------------------------
+      const ecart = await schrittVerwerfen(page, neu.grundText, motiv);
+      if (!ecart.ok) {
+        if (ecart.stufe === "knopf") {
+          return {
+            statut: "BLOCKED",
+            lu: { karte: neu.karte, knoepfe: ecart.knoepfe, rueckweg: recht },
+            grund: `${ecart.grund}. Le bouton « ✕ Fall verwerfen » n existe que pour un role qui a le domaine « abschluss » (KlaerungTab.jsx, darfZuruecknehmen)`,
+          };
+        }
+        if (ecart.stufe !== "antwort") return { statut: "BLOCKED", lu: { karte: neu.karte }, grund: ecart.grund };
         return {
-          statut: "BLOCKED",
-          lu: { karte: neu.karte, knoepfe: auf.knoepfe, rueckweg: recht },
-          grund: `${auf.grund}. Le bouton « ✕ Fall verwerfen » n existe que pour un role qui a le domaine « abschluss » (KlaerungTab.jsx, darfZuruecknehmen)`,
-        };
-      }
-      await warten(400);
-      const form = await karteFormularGeduldig(page, neu.grundText, motiv);
-      if (!form.ok) return { statut: "BLOCKED", lu: { karte: neu.karte }, grund: form.grund };
-      const senden = await karteSendenGeduldig(page, neu.grundText);
-      if (!senden.ok) return { statut: "BLOCKED", lu: { karte: neu.karte }, grund: senden.grund };
-
-      const weg = await bisWahr(() => faelleLesen(page),
-        (l) => l.erledigteSichtbar === false && !meineKarte(l, neu.grundText), 45);
-      if (!weg.ok) {
-        const t = await toastsLesen(page);
-        const err = fehlerToast(t);
-        const gesperrt = err && /geschlossen/i.test(err.text);
-        return {
-          statut: gesperrt ? "BLOCKED" : "FAIL",
-          lu: { karte: meineKarte(weg.wert, neu.grundText), toasts: t },
-          grund: gesperrt
-            ? `la porte refuse : « ${err.text} » (Monatssperre, klaerung.js:434-464)`
-            : `le cas ecarte reste dans la liste libre${err ? ` — refus a l ecran : « ${err.text} »` : " — aucun toast d erreur visible"}`,
+          statut: ecart.statut,
+          lu: { karte: ecart.karte, antwort: ecart.antwort, senden: ecart.senden },
+          grund: ecart.grund,
         };
       }
 
-      const an = await erledigteZeigen(page, true);
-      if (!an.ok) return { statut: "BLOCKED", lu: null, grund: an.grund };
-      const da = await bisWahr(() => faelleLesen(page),
-        (l) => l.erledigteSichtbar === true && !!meineKarte(l, neu.grundText), 30);
-      const verworfen = meineKarte(da.wert, neu.grundText);
-      if (!verworfen) {
+      // Relu SANS recharger : avec la case des cas termines, la carte porte la
+      // pastille .wchip.slate et le motif exact dans son .klr-storno. On attend
+      // les TROIS faits ensemble (React Query relit la liste apres la porte),
+      // puis on juge la derniere lecture : rien n est ramolli, un manque qui
+      // survit a l attente reste un FAIL.
+      const verworfenLesen = async () => {
+        const an = await erledigteZeigen(page, true);
+        if (!an.ok) return { instrument: true, grund: an.grund };
+        const da = await bisWahr(() => faelleLesen(page), (l) => {
+          const k = meineKarte(l, neu.grundText);
+          return l.erledigteSichtbar === true && !!k && k.verworfen
+            && (k.faden || []).some((m) => /klr-storno/.test(m.klasse) && m.text === motiv);
+        }, 45);
+        const karte = meineKarte(da.wert, neu.grundText);
+        return {
+          karte, liste: da.wert,
+          hatSlate: !!(karte && karte.verworfen),
+          hatMotiv: !!(karte && (karte.faden || []).some((m) => /klr-storno/.test(m.klasse) && m.text === motiv)),
+        };
+      };
+      const vorLaden = await verworfenLesen();
+      if (vorLaden.instrument) return { statut: "BLOCKED", lu: { antwort: ecart.antwort }, grund: vorLaden.grund };
+      if (!vorLaden.karte) {
         await erledigteZeigen(page, false);
         return {
           statut: "FAIL",
-          lu: { liste: (da.wert || {}).karten },
+          lu: { antwort: ecart.antwort, liste: (vorLaden.liste || {}).karten },
           grund: "le cas ecarte ne reparait pas avec la case « auch freigegebene und verworfene zeigen » : la fiche promet que rien n est detruit",
         };
       }
-      const hatSlate = !!verworfen.verworfen;
-      const hatMotiv = (verworfen.faden || []).some((m) => /klr-storno/.test(m.klasse) && m.text === motiv);
-      if (!hatSlate || !hatMotiv) {
+      if (!vorLaden.hatSlate || !vorLaden.hatMotiv) {
         await erledigteZeigen(page, false);
         return {
           statut: "FAIL",
-          lu: { karte: verworfen, pastille_slate: hatSlate, motiv_im_faden: hatMotiv },
-          grund: !hatSlate
+          lu: { antwort: ecart.antwort, karte: vorLaden.karte, pastille_slate: vorLaden.hatSlate, motiv_im_faden: vorLaden.hatMotiv },
+          grund: !vorLaden.hatSlate
             ? "le cas est sorti des listes d attente mais sa carte ne porte pas la pastille .wchip.slate du drapeau « verworfen »"
             : "la carte porte le drapeau, mais le motif ecrit ne se relit pas dans son fil (.klr-msg.klr-storno)",
         };
       }
+      const verworfen = vorLaden.karte;
 
-      // (2) LE RETOUR — « ↩ Fall wieder öffnen ». La carte est visible ici.
-      //  23.09.2026 : ce bouton n agit plus au clic. Rouvrir un cas re-bloque
-      //  la cloture du mois, donc la porte exige un motif et la boite de la
-      //  maison le demande (KlaerungTab.jsx, `eingabe.pflicht`). On ouvre, on
-      //  remplit avec la marque de ce lot — le motif rejoint le fil du cas et
-      //  s y relit au tour suivant — on valide, et on attend que la boite se
-      //  ferme AVANT de juger la liste.
+      // L ecart tient-il hors de l ecran ? On laisse la page finir d ecrire
+      // (schreibungenAbwarten, 240 s), UN rechargement, puis la meme lecture.
+      // Un rechargement pose sur une ecriture en vol la couperait : le drapeau
+      // passe avant, sinon le rouge accuserait l app d un geste de la sonde.
+      const geladen = await neuLadenUndZurueck(page, o, "klaerung");
+      const flug = flugHindernis(geladen, "la survie de l ecart au rechargement");
+      if (flug) return mitLu(flug, { verworfen, antwort: ecart.antwort });
+      if (!geladen.zurueck.ok) {
+        return {
+          statut: "BLOCKED",
+          lu: { verworfen, schreibungen: geladen.schreibungen },
+          grund: `apres le rechargement : ${geladen.zurueck.grund}`,
+        };
+      }
+      const nachLaden = await verworfenLesen();
+      if (nachLaden.instrument) return { statut: "BLOCKED", lu: { verworfen }, grund: nachLaden.grund };
+      if (!nachLaden.karte || !nachLaden.hatSlate || !nachLaden.hatMotiv) {
+        await erledigteZeigen(page, false);
+        return {
+          statut: "FAIL",
+          lu: { verworfen, nachLaden: nachLaden.karte, pastille_slate: nachLaden.hatSlate, motiv_im_faden: nachLaden.hatMotiv, schreibungen: geladen.schreibungen },
+          grund: !nachLaden.karte
+            ? "l ecart ne survit pas au rechargement : la carte du cas ne reparait pas, meme avec la case des cas termines"
+            : !nachLaden.hatSlate
+              ? "l ecart ne survit pas au rechargement : la carte ne porte plus la pastille .wchip.slate"
+              : "l ecart ne survit pas au rechargement : le motif ne se relit plus dans le fil (.klr-msg.klr-storno)",
+        };
+      }
+
+      // ----------------------------------------------------------
+      //  (2) LE RETOUR — « ↩ Fall wieder öffnen ». Ce bouton n agit pas au
+      //  clic depuis le 23.09.2026 : rouvrir un cas re-bloque la cloture du
+      //  mois, la porte exige un motif et la boite de la maison le demande
+      //  (KlaerungTab.jsx, `eingabe.pflicht`). La guette des toasts est
+      //  re-armee (le rechargement l a emportee) AVANT le clic.
+      // ----------------------------------------------------------
+      const rang = await toastWache(page);
       const zurueck = await karteKlick(page, neu.grundText, "↩");
       if (!zurueck.ok) {
         await erledigteZeigen(page, false);
         return {
           statut: "FAIL",
-          lu: { verworfen, knoepfe: zurueck.knoepfe || verworfen.knoepfe },
-          grund: `l ecart est prouve, le retour ne l est pas : ${zurueck.grund} (« ↩ Fall wieder öffnen »)`,
+          lu: { verworfen: nachLaden.karte, knoepfe: zurueck.knoepfe || nachLaden.karte.knoepfe },
+          grund: `l ecart est prouve (et survit au rechargement), le retour ne l est pas : ${zurueck.grund} (« ↩ Fall wieder öffnen »)`,
         };
       }
       const wiederMotiv = boxNotiz("lohn-klaerung-verwerfen", "Fall wieder oeffnen");
@@ -1441,7 +1707,7 @@ export const GESTE = {
         await erledigteZeigen(page, false);
         return {
           statut: "FAIL",
-          lu: { verworfen, knopf: zurueck.label },
+          lu: { verworfen: nachLaden.karte, knopf: zurueck.label },
           grund: "le clic sur « ↩ Fall wieder öffnen » n ouvre aucune boite de confirmation (.modal-bg .modal.frage-box), alors que la porte exige desormais un motif",
         };
       }
@@ -1450,40 +1716,50 @@ export const GESTE = {
         await erledigteZeigen(page, false);
         return {
           statut: "FAIL",
-          lu: { verworfen, box: wieJa.box || wieBox.wert, gefuellt: wieJa.gefuellt || null },
+          lu: { verworfen: nachLaden.karte, box: wieJa.box || wieBox.wert, gefuellt: wieJa.gefuellt || null },
           grund: `l ecart est prouve, le retour ne l est pas : boite de « ↩ Fall wieder öffnen » — ${wieJa.grund}`,
         };
       }
       const wieZu = await bisWahr(() => boxOffen(page), (x) => x === false, 20);
-      // Le retour se lit dans la liste LIBRE, case decochee, et le drapeau doit
-      // etre leve DANS LA MEME lecture : la carte d avant le re-rendu porte
-      // encore la pastille slate, et la relire ne prouverait rien.
-      const wieder = await wiederOffenLesen(page, neu.grundText, 45);
-      if (wieder.instrument) {
-        return { statut: "BLOCKED", lu: { verworfen }, grund: `defaut d instrument : ${wieder.grund}` };
-      }
-      const wiederOffen = wieder.karte;
-      if (!wieder.ok || !wiederOffen || wiederOffen.verworfen) {
+      // Le retour se lit dans la liste LIBRE : on decoche la case (bascule de
+      // vue, aucune ecriture), et la carte doit y REVENIR, drapeau leve, dans
+      // une lecture ou la case est deja decochee. Tant que la porte n a pas
+      // ecrit, la carte ecartee n est pas dans cette liste : sa presence ne
+      // peut venir que du geste.
+      const aus = await erledigteZeigen(page, false);
+      if (!aus.ok) return { statut: "BLOCKED", lu: { verworfen }, grund: `defaut d instrument : ${aus.grund}` };
+      const wieder = await antwortAbwarten(page, neu.grundText, rang, {
+        effekt: (l, k) => l.erledigteSichtbar === false && !!k && !k.verworfen,
+      });
+      if (wieder.art !== "effekt") {
+        const u = antwortUrteil(wieder, {
+          porte: "boite « ↩ Fall wieder öffnen » → lohnKlaerungRepository.verwerfenZuruecknehmen (klaerung.js : rolleFehler « abschluss », motif clean(grund), monatVerriegelt)",
+          fehlt: "l ecart est prouve, le retour ne l est pas : le cas repris ne revient pas dans la liste libre (case des cas termines DECOCHEE), drapeau leve",
+        });
         return {
-          statut: "FAIL",
-          lu: { verworfen, wiederOffen, erledigteSichtbar: (wieder.liste || {}).erledigteSichtbar },
-          grund: `l ecart est prouve, le retour ne l est pas : ${!wiederOffen
-            ? "le cas repris ne revient pas dans la liste libre (case des cas termines DECOCHEE) apres « ↩ Fall wieder öffnen »"
-            : "le cas repris porte encore la pastille .wchip.slate : le drapeau n a pas ete leve"}`,
+          statut: u.statut,
+          lu: { verworfen, wiederOffen: wieder.karte, antwort: antwortKurz(wieder), box: { kopf: (wieJa.box || {}).kopf, geschlossen: wieZu.ok } },
+          grund: u.grund,
         };
       }
+      const wiederOffen = wieder.karte;
 
       return {
         statut: "PASS",
         lu: {
           fall: { nummer: verworfen.nummer, name: verworfen.name, monat: verworfen.monat },
           motiv_gesetzt: motiv,
+          ecart: {
+            knopf: ecart.knopf, senden: ecart.senden, rechteck: ecart.rechteck, antwort: ecart.antwort,
+          },
           verworfen: { chips: verworfen.chips, pastille_slate: true, fil: verworfen.faden, dossier_bleibt: !!verworfen.grund },
           aus_der_offenen_liste: true,
+          nach_dem_neuladen: { chips: nachLaden.karte.chips, pastille_slate: true, motiv_im_faden: true, schreibungen: geladen.schreibungen },
           wieder_geoeffnet: {
             statusChip: wiederOffen.statusChip, chips: wiederOffen.chips,
             box: { kopf: (wieJa.box || {}).kopf || (wieBox.wert || {}).kopf, okLabel: (wieJa.box || {}).okLabel, geschlossen: wieZu.ok },
             motiv_gesetzt: wiederMotiv,
+            antwort: antwortKurz(wieder),
             in_der_offenen_liste: "carte retrouvee dans la MEME lecture ou erledigteSichtbar vaut false, drapeau leve",
           },
         },
