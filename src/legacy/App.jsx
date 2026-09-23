@@ -9368,6 +9368,13 @@ function LNView({data,week,wi,updateWeek,lnState,setLnState,msgs,setMsgs,toast,d
     // décision, et cela ne se fait que par la porte qui parle.
     if(r.rec&&r.rec.st==="geprueft"&&st!=="geprueft"){
       akzeptanzZurueck(r).catch(e=>console.warn("[ln] akzeptanz-zurueck",e));return;}
+    // 24.09.2026 — un LN accepté HORS APP (« per WhatsApp erhalten », import
+    // Excel) se reprend par la même porte : motif, trace, rôle, verrou du
+    // mois. Mesuré sur le staging (B05 · 06.10) : « fehlt » effaçait son rec
+    // sans un mot au Verlauf, « hochgeladen »/« digital » le réécrivait sans
+    // trace. akzeptanzZuruecknehmen accepte ces deux états depuis le 11.09.
+    if(r.rec&&(r.rec.st==="whatsapp"||r.rec.st==="excel")&&(!st||st==="hochgeladen"||st==="digital")){
+      akzeptanzZurueck(r).catch(e=>console.warn("[ln] akzeptanz-zurueck",e));return;}
     if((st==="geprueft"||st==="abgelehnt")&&lnMustRead(r))return toast("Bitte zuerst den Nachweis öffnen","warn");
     // ============================================================
     //  05.09.2026 · S06 — LE SECOND CHEMIN MUET DU MÊME ÉCRAN.

@@ -23,7 +23,7 @@ import { C } from "../../../styles.js";
 import { DAYS_S, dateLabel } from "../../../lib/dates.js";
 import { getFile, downloadDataUrl } from "../../../lib/files.js";
 import { euroOderStrich } from "../../../lib/format.js";
-import { LN_STATUS_META, quelleMeta, lnFehltGesamt } from "../logic.js";
+import { LN_STATUS_META, quelleMeta, lnFehltGesamt, lnRecAkzeptiert } from "../logic.js";
 import {
   ABLEHNUNG_GRUENDE, reZuordnungZiele, telHref, mailHref, verlaufMeta, grundLabel,
   wochenTage, boxenImZeitraum, boxenNachAnr, anrDerBoxen,
@@ -514,7 +514,13 @@ export default function LnManagementView(props) {
               « à prüfen », le haken tombe, le Sakra est prévenu — et le motif
               reste au Verlauf.
               ============================================================ */}
-          {e.lnStatus === "akzeptiert" && darfEntscheidungZurueck && zurueckZiel !== e.key &&
+          {/* 24.09.2026 — « akzeptiert » à l'écran ne veut pas dire accepté
+              dans le rec : la croix du plan ou une box confirmée à la main le
+              peignent aussi. Le bouton ne s'offre que là où la porte dira oui
+              (`lnRecAkzeptiert`, la liste même de akzeptanzZuruecknehmen) ;
+              ailleurs l'acceptation se défait là où elle a été posée (la box :
+              « ↩ Zeitraum-Zuordnung aufheben »). */}
+          {e.lnStatus === "akzeptiert" && darfEntscheidungZurueck && zurueckZiel !== e.key && lnRecAkzeptiert(e.rec) &&
             <button className="linkbtn" onClick={() => { setZurueckZiel(e.key); setZurueckGrund(""); }}>
               ↩ {tt("Entscheidung zurücknehmen")}</button>}
           {/* ============================================================
@@ -524,7 +530,9 @@ export default function LnManagementView(props) {
               confondre reviendrait à faire porter à un homme la faute d'un
               chantier annulé.
               ============================================================ */}
-          {e.lnStatus === "akzeptiert" && darfEntscheidungZurueck && entkZiel !== e.key &&
+          {/* 24.09.2026 — même règle : `entkoppeln` n'accepte que `geprueft`
+              (managementRepository.js), le bouton ne s'offre pas ailleurs. */}
+          {e.lnStatus === "akzeptiert" && darfEntscheidungZurueck && entkZiel !== e.key && !!e.rec && e.rec.st === "geprueft" &&
             <button className="linkbtn" onClick={() => { setEntkZiel(e.key); setEntkGrund(""); }}>
               ⛓ {tt("Baustelle entfallen — entkoppeln")}</button>}
           {e.needsRe &&

@@ -20,6 +20,7 @@ import { logEreignis as logEreignisLib, verlaufListe, EVENTLOG_KEY } from "../..
 import { queryClient } from "../../data/queryClient.js";
 import { LN_KEY } from "./repository.js";
 import { grundLabel, boxKey, kaestenDerWoche } from "./management.js";
+import { lnRecAkzeptiert } from "./logic.js";
 import { demoPreviewDataUrl } from "../../lib/files.js";
 import { clean as sauber } from "../../lib/format.js";
 import { notificationsRepository } from "../notifications/repository.js";
@@ -307,8 +308,9 @@ const _lnManagementRepositoryRoh = {
     // LN-Management hors app était donc irréprenable, et l'écran le promettait quand même. La
     // reprise rend un LN numérique à « hochgeladen » (le fichier reste) et un LN reçu hors app à
     // « angefordert » (st vide : rien n'a jamais été déposé dans l'app).
-    const AKZEPTIERT = ["geprueft", "whatsapp", "excel"];
-    if (!alt || !AKZEPTIERT.includes(alt.st)) throw new Error(ttFor("de", "Dieser LN ist nicht akzeptiert"));
+    // 24.09.2026 : la liste vit dans logic.js, que l'écran lit aussi pour
+    // n'offrir ce bouton que là où cette porte l'acceptera.
+    if (!lnRecAkzeptiert(alt)) throw new Error(ttFor("de", "Dieser LN ist nicht akzeptiert"));
     const mv = await lnMonatVerriegelt(monat);
     if (mv) throw new Error(mv);
     const jetzt = new Date().toISOString();

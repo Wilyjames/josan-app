@@ -135,6 +135,18 @@ export function mapStatus(rec, planX = false) {
   }
 }
 
+/** 24.09.2026 — LES ÉTATS D'UN REC QUI SONT UNE ACCEPTATION, et eux seuls.
+ *  Une carte peut paraître « akzeptiert » sans que son rec le soit : par la
+ *  croix du plan (`planX`, ci-dessus) ou par la Zuordnung confirmée de sa
+ *  box. Mesuré sur le staging : la carte « B01 · 05.10 » affichait
+ *  « ✓ AKZEPTIERT » et offrait « ↩ Entscheidung zurücknehmen », mais son rec
+ *  était `hochgeladen` (l'acceptation avait déjà été reprise, la box restait
+ *  confirmée à la main) — et la porte refusait « Dieser LN ist nicht
+ *  akzeptiert » à chaque clic. Seuls ces trois états se reprennent par
+ *  `akzeptanzZuruecknehmen` ; managementRepository.js lit cette même liste. */
+export const LN_AKZEPTIERT_ST = ["geprueft", "whatsapp", "excel"];
+export const lnRecAkzeptiert = (rec) => !!rec && LN_AKZEPTIERT_ST.includes(rec.st);
+
 // ------------------------------------------------------------
 //  Éligibilité & Schichten du Sakra
 // ------------------------------------------------------------
