@@ -13,10 +13,14 @@
 // ============================================================
 import { gestenLesen, gesteErgebnis, warten } from "./_vt2609-kampagne.mjs";
 import { anfang } from "./_vt2609-gemeinsam.mjs";
-import { GESTE as L1 } from "./be/fahrgemeinschaft-1.mjs";
-import { GESTE as L2 } from "./be/fahrgemeinschaft-2.mjs";
+import * as M1 from "./be/fahrgemeinschaft-1.mjs";
+import * as M2 from "./be/fahrgemeinschaft-2.mjs";
 
-const GESTE = Object.assign({}, L1, L2);
+const GESTE = Object.assign({}, M1.GESTE, M2.GESTE);
+// Les SEMOIRS des lots (table SAAT, facultative) : des gestes qui ne prouvent
+// aucune fonction du document ; be-lauf les joue par `--saat <nom>` et les
+// inscrit dans SAAT-BE-<profil>.jsonl, jamais dans BEWEIS ni dans les 469.
+const SAAT = Object.assign({}, M1.SAAT || {}, M2.SAAT || {});
 
 export const probe = {
   nom: "rz-be-fahrgemeinschaft",
@@ -34,7 +38,7 @@ export const probe = {
     o.mesure("bloc-be", { profil: "fahrgemeinschaft", gefragt: gesten.length, bekannt: Object.keys(GESTE).length });
     for (const g of gesten) {
       const anker = (g.params && g.params.anker) || (g.be || [])[0] || "";
-      const f = GESTE[anker];
+      const f = GESTE[anker] || SAAT[anker];
       if (typeof f !== "function") {
         gesteErgebnis(o, g, "BLOCKED", null, `aucune recette pour l'ancre ${anker} : le lot qui la porte n'est pas ecrit`);
         continue;

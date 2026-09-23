@@ -58,8 +58,16 @@ export const GESTE = {};
     neu++;
   }
 
-  const imports = lots.map((l, i) => `import { GESTE as L${i + 1} } from "./be/${profil}-${l.nr}.mjs";`).join("\n");
-  const fusion = lots.map((l, i) => `L${i + 1}`).join(", ");
+  // 23.09.2026 — LES LOTS S IMPORTENT EN ESPACE DE NOMS : un lot peut exporter,
+  // a cote de GESTE, une table SAAT de SEMOIRS (des gestes qui ne prouvent
+  // aucune fonction du document mais posent, marques et idempotents, la
+  // precondition d une ancre d un AUTRE profil : les semences Kraftstoff
+  // « BE-KS1-A/R/V » de mitarbeiter-2, par exemple). `import { SAAT }` d un
+  // lot qui ne l exporte pas casserait TOUTE la recette du profil ; le
+  // namespace rend `undefined`, et `|| {}` suffit.
+  const imports = lots.map((l, i) => `import * as M${i + 1} from "./be/${profil}-${l.nr}.mjs";`).join("\n");
+  const fusion = lots.map((l, i) => `M${i + 1}.GESTE`).join(", ");
+  const fusionSaat = lots.map((l, i) => `M${i + 1}.SAAT || {}`).join(", ");
   const recette = `// ============================================================
 //  BLOC BE · ${profil} — la recette qui joue les ${lots.reduce((a, l) => a + l.anker.length, 0)} fonctions du document.
 //
@@ -78,6 +86,10 @@ import { anfang } from "./_vt2609-gemeinsam.mjs";
 ${imports}
 
 const GESTE = Object.assign({}, ${fusion});
+// Les SEMOIRS des lots (table SAAT, facultative) : des gestes qui ne prouvent
+// aucune fonction du document ; be-lauf les joue par \`--saat <nom>\` et les
+// inscrit dans SAAT-BE-<profil>.jsonl, jamais dans BEWEIS ni dans les 469.
+const SAAT = Object.assign({}, ${fusionSaat});
 
 export const probe = {
   nom: "rz-be-${profil}",
@@ -95,7 +107,7 @@ export const probe = {
     o.mesure("bloc-be", { profil: "${profil}", gefragt: gesten.length, bekannt: Object.keys(GESTE).length });
     for (const g of gesten) {
       const anker = (g.params && g.params.anker) || (g.be || [])[0] || "";
-      const f = GESTE[anker];
+      const f = GESTE[anker] || SAAT[anker];
       if (typeof f !== "function") {
         gesteErgebnis(o, g, "BLOCKED", null, \`aucune recette pour l'ancre \${anker} : le lot qui la porte n'est pas ecrit\`);
         continue;
