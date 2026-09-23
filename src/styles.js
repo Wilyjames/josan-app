@@ -939,7 +939,15 @@ td.r,th.r{white-space:nowrap}
  .shell{grid-template-columns:1fr;display:block}
  .main{padding-bottom:86px}
  .content{padding-bottom:96px}
- .side{position:fixed;bottom:0;top:auto;left:0;right:0;z-index:60;height:auto;flex-direction:row;align-items:center;padding:6px 8px calc(6px + env(safe-area-inset-bottom));overflow-x:auto;gap:4px;border-top:1px solid rgba(255,255,255,.08);box-shadow:0 -8px 24px rgba(10,20,35,.35)}
+ /* Ici vivait une règle ".side{position:fixed;bottom:0;top:auto;left:0;right:0;z-index:60;…;overflow-x:auto;gap:4px}"
+    (barre de navigation en bas d'écran, du premier commit). Retirée le 23.09.2026 : code mort, comme sa sœur du
+    bloc @media(max-width:820px). L'aside est toujours rendu avec les deux classes "side no-print" (App.jsx), et
+    dans ce même intervalle de largeur la règle ".side.no-print" du tiroir, dans le second bloc
+    @media(max-width:1020px) plus bas, pose ses quatorze propriétés avec deux classes contre une (son
+    "overflow:hidden" couvre "overflow-x"). Morte depuis l'arrivée du tiroir mobile (commit e0c31dca). Vérifié hors
+    ligne par simulation de cascade (93 largeurs de 240 à 1100 px, tiroir ouvert et fermé, thème clair et sombre,
+    raccourcis overflow, gap, padding et border décomposés) : aucune valeur calculée ne change ; témoin positif,
+    retirer le tiroir en change 6 232. */
  .side-brand{display:none}
  .side-nav{display:flex;flex-direction:row;flex:1;overflow-x:auto}
  .side-grp{display:flex;margin:0}
