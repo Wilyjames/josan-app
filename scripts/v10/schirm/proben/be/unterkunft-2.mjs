@@ -26,12 +26,21 @@
 //  du monde VT2609.
 //
 //  Le lot fabrique ses propres pieces, a l ecran, avant de s en servir :
-//   · une Zuordnung d essai sur une Baustelle qui n existe pas (« BE-Probe
-//     Zuordnung … »), du 07.10 au 07.10, ZERO personne prevue. Zero tete
-//     veut dire zero poids dans `aufteilungJeBaustelle` (methode
-//     « personen », logic.js:1273) : sa part du loyer vaut 0,00 €, donc
-//     aucun euro ne quitte les sept Baustellen du cahier. Clore ou rouvrir
-//     CETTE ligne ne deplace rien.
+//   · (24.09) une MAISON d essai « BE-UK zuordnung-l2 <jour> #n » (0 € par
+//     mois, aucun contrat), et SUR ELLE une Zuordnung d essai sur une
+//     Baustelle qui n existe pas (« BE-UK L2 Probe-Zuordnung <jour> »), du
+//     07.10 au 31.10, ZERO personne prevue. Zero tete veut dire zero poids
+//     dans `aufteilungJeBaustelle` (methode « personen », logic.js:1273), et
+//     la maison ne coute rien : aucun euro ne bouge. Les deux ancres de
+//     Zuordnung DETRUISENT cette maison a la fin de leur geste (🗑, qui
+//     emporte ses Zuordnungen en cascade) et relisent son absence apres
+//     rechargement : un PASS depend de la relecture de son retrait.
+//     AVANT le 24.09, la Zuordnung d essai se posait sur la PREMIERE maison
+//     du choix — VT2609-U01 Mannheim, une maison du monde — et n etait
+//     jamais retiree : trois lignes « BE-Probe Zuordnung » y vivent (ids
+//     159c1835…, 0cc7bf78…, bccf55b9…), dont deux rouvertes par le tour 4 ;
+//     `altlastSchliessen` les referme (etat d avant le tour 4), aucune porte
+//     ne les supprime.
 //   · un Vertrag d essai (« BE-Probe Vermieter … ») sur la premiere maison
 //     de la liste, 444,00 € de Miete et 55,00 € de Nebenkosten, du 01.10 AU
 //     01.10. Le monde VT2609 ne pose AUCUN contrat (welt.js:218-240 seme les
@@ -85,6 +94,9 @@
 // ============================================================
 import { warten, schreibungenAbwarten, uhrSetzen, berlin, hatBetrag, zahl } from "../_vt2609-kampagne.mjs";
 import { naviZu } from "../_a9-navi.mjs";
+// 24.09 — la maison d essai qui s en va (lot 1) : porte de retour mesuree
+// avant de poser, maison marquee, retrait relu apres rechargement.
+import { hausTuerMessen, hausProbeAnlegen, hausProbeRueckbau, mitRueckbau } from "./unterkunft-1.mjs";
 
 // ---------- le jour du lauf et les chiffres d essai ----------
 /** Le jour de la campagne. Le lanceur pose deja l horloge ; chaque geste la
@@ -106,14 +118,27 @@ const ERFASST = 200;                    // un acompte, donc « Teilbezahlt »
 const KORRIGIERT = 150;                 // le meme acompte, mal saisi puis repris
 
 // ---------- les noms de nos pieces d essai ----------
+/** Le nom des Zuordnungen d essai AVANT le 24.09 : il ne sert plus qu a
+ *  retrouver les trois lignes laissees sur VT2609-U01 (`altlastSchliessen`). */
 const PROBE_ZUORDNUNG = "BE-Probe Zuordnung";
+/** 24.09 — la maison d essai des deux ancres de Zuordnung (lot 1 :
+ *  `BE-UK <marke> <jour> #<rang>`), et la Baustelle d essai, MARQUEE dans un
+ *  texte visible : la ligne, la boite, les cloches « Unterkunft zugeordnet »
+ *  et « … wieder offen » la nomment. Jamais un vrai chantier : la Baustelle
+ *  n est dans aucune liste, elle ne couvre aucun besoin. */
+const PROBE_HAUS_MARKE = "zuordnung-l2";
+const PROBE_HAUS_PRAEFIX = `BE-UK ${PROBE_HAUS_MARKE} ${UHR_TAG}`;
+const PROBE_ZUORDNUNG_L2 = `BE-UK L2 Probe-Zuordnung ${UHR_TAG}`;
+/** Le terme de la Zuordnung d essai : le ⏹ le remplace par le jour, le ↺
+ *  doit le RESTAURER (`beendetVorherBis`) — c est ce qui se relit. */
+const PROBE_ZUORDNUNG_BIS = "2026-10-31";
 const PROBE_PARTNER = "BE-Probe Vermieter";
 const PROBE_AUSHANG = "BE-Probe Bettenplan";
 const PROBE_CHAT = "BE-Probe Unterkunft: Bettenplan geprüft (VT2609, Bloc BE)";
 /** Les noms reellement retenus au lauf : deux lignes du meme nom ne se
  *  designeraient plus l une de l autre au rejeu (lecon « rejouer ecrase et
  *  duplique »). */
-const retenu = { zuordnung: null, vertrag: null, aushang: null };
+const retenu = { vertrag: null, aushang: null };
 
 const nn = (s) => String(s || "").replace(/\s+/g, " ").trim();
 
@@ -351,11 +376,34 @@ async function uhrSichern(page) {
 //  courante. `naviZu` reste le repli si le build servi n a pas l attribut.
 // ============================================================
 async function zurAnsicht(page, o, vue, gruppe, eintrag) {
+  // ============================================================
+  //  24.09 — LA BARRE SE LISAIT UNE FOIS, SANS ATTENDRE. Le tour 3 a rendu
+  //  CINQ verdicts « aucune barre laterale » en moins d une seconde chacun :
+  //  deux en tete du lot, puis, apres le rechargement de vertrag-beenden,
+  //  trois de suite. La coquille (`nav.side-nav`, App.jsx) n est montee
+  //  qu apres l ecran de demarrage (`.boot`, tant que `!loaded`) et
+  //  « Lädt … » (`.laedt`, tant que la session s attribue) ; un second jeu
+  //  d ecran tournait en parallele (famine memoire) et ces deux ecrans ont
+  //  dure plus longtemps que les 1,5 s de `neuLaden`. Le tour 4, joue seul,
+  //  a passe la meme porte partout. Le defaut d instrument etait l attente
+  //  NULLE : on attend l element, 240 s, et le motif dit ce que l ecran
+  //  montrait a la place.
+  // ============================================================
+  const schale = await bis(page, () => ({
+    nav: !!document.querySelector(".side-nav"),
+    boot: !!document.querySelector(".boot"),
+    laedt: !!document.querySelector(".laedt"),
+    anmeldung: !!document.querySelector("input[type=password]"),
+  }), null, (x) => x.nav, 240, 500);
+  if (!schale.ok) {
+    return { ok: false, grund: `aucune barre laterale (.side-nav) en 240 s — l ecran montre : ${JSON.stringify(schale.lu)}`
+      + " (boot = demarrage de l app, laedt = session en attribution, anmeldung = formulaire de connexion)" };
+  }
   const etat = await page.evaluate((v) => {
     const b = document.querySelector(`.side-grp-items button[data-view="${v}"]`);
     return { da: !!b, on: !!(b && b.classList.contains("on")), nav: !!document.querySelector(".side-nav") };
   }, vue);
-  if (!etat.nav) return { ok: false, grund: "aucune barre laterale (.side-nav) : ce compte ne rend pas le menu des profils de bureau" };
+  if (!etat.nav) return { ok: false, grund: "la barre laterale (.side-nav) a disparu entre deux lectures : la page se recharge" };
   if (etat.da && etat.on) return { ok: true, wie: "deja active" };
   if (!etat.da) {
     const r = await naviZu(page, o, gruppe, eintrag);
@@ -437,7 +485,8 @@ const zuVertraege = async (page, o) => {
  *  `schreibungen` dit ce qui volait encore : un fait qui manque ensuite se
  *  nomme avec ce chiffre, jamais sans. */
 async function neuLaden(page, o, wohin) {
-  const ruhe = await schreibungenRuhen(page, 120);
+  // 24.09 : 240 s, la regle commune du bloc BE.
+  const ruhe = await schreibungenRuhen(page, 240);
   try { await page.reload({ waitUntil: "networkidle2" }); }
   catch (e) { return { ok: false, schreibungen: ruhe, grund: `le rechargement a echoue : ${String((e && e.message) || e).slice(0, 120)}` }; }
   await warten(1500);
@@ -894,148 +943,331 @@ async function formularSenden(page, rolle) {
   }, rolle);
 }
 
-/** Ou en est une Zuordnung, a cet instant : dans la table active de sa
- *  maison, dans « Beendete Zuordnungen », ou nulle part. Le script vit dans
- *  la page (aucun eval) ; les closes se lisent par `textContent`, parce que
- *  leur <details> est le plus souvent FERME (voir `zuordnungenLesen`). */
-const lageScript = (nom) => {
+// ============================================================
+//  24.09 — LA ZUORDNUNG D ESSAI, SUR UNE MAISON D ESSAI, ET SON RETRAIT.
+//
+//  CE QUE LE TOUR 4 A MESURE (registre BEWEIS-BE-unterkunft, 23.09 20 h 21) :
+//   · `zuordnung-wieder-oeffnen` FAIL — la porte a dit « Zuordnung wieder
+//     geöffnet — die Baustelle trägt ihren Anteil wieder » (ok, 11 s), et la
+//     table active portait bien la ligne rouverte (`nochAktiv: true`) ; mais
+//     « Beendete Zuordnungen » portait ENCORE une ligne du meme nom
+//     (`beendetDa: true`) : TROIS Zuordnungen « BE-Probe Zuordnung » vivaient
+//     sur VT2609-U01 Mannheim (159c1835…, 0cc7bf78…, bccf55b9…), nees des
+//     tours precedents, quand les closes se lisaient vides sous un <details>
+//     ferme et que `freierName` rendait trois fois le meme nom. La recette
+//     jugeait PAR LE NOM : l app avait rouvert la bonne ligne, l instrument
+//     ne pouvait pas le voir.
+//   · `zuordnung-beenden` BLOCKED — meme cause en amont : la precondition a
+//     rouvert 159c1835 (reponse ok), a attendu « plus aucune close de ce
+//     nom » (impossible, il en restait deux), puis a voulu en fabriquer une
+//     quatrieme et n a pas trouve d option de maison dans le formulaire, lu
+//     UNE fois, sans attente, apres 45 s d ecran mouvant.
+//   · Et les deux posaient sur une maison DU MONDE (la premiere option du
+//     choix), sans jamais rien retirer.
+//
+//  LA CONCEPTION, DESORMAIS :
+//   ① la porte de retour finale (le 🗑 d une maison) est MESUREE avant de
+//     poser (`hausTuerMessen`, lot 1) ; sans elle, rien n est pose ;
+//   ② les restes d un tour coupe (maisons « BE-UK zuordnung-l2 <jour> »)
+//     sont detruits d abord ;
+//   ③ une maison d essai neuve, puis SUR ELLE une Zuordnung d essai (0 tete,
+//     07.10 → 31.10, Baustelle marquee) ; la ligne se designe par SA maison
+//     et SA Baustelle — uniques par construction — et, close, par l id que
+//     porte son ↺ ;
+//   ④ le geste mesure, relu sans recharger (par element, 240 s), puis la
+//     file a zero, UN rechargement, relu ;
+//   ⑤ le retrait : le 🗑 de la maison (cascade des Zuordnungen), relu sur
+//     l onglet Unterkünfte apres rechargement, puis sur l onglet Baustellen
+//     (ni ligne active ni ligne close de cette maison).
+// ============================================================
+
+/** La lecture d UNE Zuordnung d essai : les lignes actives de la carte de
+ *  SA maison qui portent SA Baustelle, et les lignes closes (lues par
+ *  `textContent`, <details> ferme ou non) de cette maison et de cette
+ *  Baustelle, avec l id de leur ↺. Script de page, sans eval. */
+const probeLageScript = ({ haus, name }) => {
   const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
   const ersterText = (td) => {
     if (!td) return "";
     for (const c of td.childNodes) if (c.nodeType === 3 && n(c.nodeValue)) return n(c.nodeValue);
     return n(td.innerText);
   };
-  const aktiv = [];
-  for (const k of document.querySelectorAll(".uk-bereich .uk-karte")) {
-    if (!k.querySelector("table tbody tr")) continue;
-    for (const tr of k.querySelectorAll("table tbody tr")) {
+  const w = document.querySelector(".uk-bereich");
+  if (!w) return { bereich: false };
+  const karte = [...w.querySelectorAll(".uk-karte")]
+    .find((k) => k.querySelector("table tbody tr") && n((k.querySelector(".uk-name") || {}).innerText).includes(haus)) || null;
+  const aktiv = karte ? [...karte.querySelectorAll("table tbody tr")]
+    .filter((tr) => ersterText(tr.querySelector("td")) === name)
+    .map((tr) => {
       const tds = [...tr.querySelectorAll("td")];
-      aktiv.push({ baustelle: ersterText(tds[0]), von: n(tds[1] && tds[1].innerText), bis: n(tds[2] && tds[2].innerText) });
-    }
-  }
-  const det = document.querySelector(".uk-bereich details.uk-beendete");
-  const beendete = det ? [...det.querySelectorAll("table tbody tr")].map((tr) => {
+      const felder = [...tr.querySelectorAll("input")].map((i) => String(i.value));
+      return { von: n(tds[1] && tds[1].innerText), bis: n(tds[2] && tds[2].innerText),
+        geplant: felder[0] != null ? felder[0] : null, tatsaechlich: felder[1] != null ? felder[1] : null,
+        marken: [...tr.querySelectorAll(".wchip")].map((c) => n(c.innerText)),
+        hatBeenden: !!(tds[5] && tds[5].querySelector("button")) };
+    }) : [];
+  const det = w.querySelector("details.uk-beendete");
+  const beendet = det ? [...det.querySelectorAll("table tbody tr")].map((tr) => {
     const tds = [...tr.querySelectorAll("td")];
-    return { baustelle: n(tds[1] && tds[1].textContent), bis: n(tds[3] && tds[3].textContent) };
-  }) : [];
-  const wieder = aktiv.find((z) => z.baustelle === nom) || null;
-  return { nochAktiv: !!wieder, wieder, beendetDa: beendete.some((b) => b.baustelle === nom),
-    beendete: beendete.slice(0, 12), aktiv: aktiv.map((z) => z.baustelle).slice(0, 30),
+    const b = tr.querySelector('button[data-testid^="zuordnung-wieder-"]');
+    return { haus: n(tds[0] && tds[0].textContent), baustelle: n(tds[1] && tds[1].textContent),
+      von: n(tds[2] && tds[2].textContent), beendetZum: n(tds[3] && tds[3].textContent),
+      id: b ? String(b.getAttribute("data-testid")).replace("zuordnung-wieder-", "") : null, hatZurueck: !!b };
+  }).filter((z) => z.haus.includes(haus) && z.baustelle === name) : [];
+  return { bereich: true, karteDa: !!karte, aktiv, beendet,
+    formularDa: !!w.querySelector('input[list="ukz-baustellen"]'),
     inFlight: typeof window.__josanInFlight === "number" ? window.__josanInFlight : null };
 };
-/** (2) relire SANS recharger. 45 s : l ecran ne bouge qu au `refetch` qui
- *  suit `invalidiere()`, et la reponse de la porte a deja ete attendue. */
-const beendetAbwarten = (page, name, sekunden = 45) => bis(page, lageScript, name, (x) => !x.nochAktiv && x.beendetDa, sekunden);
-const aktivAbwarten = (page, name, sekunden = 45) => bis(page, lageScript, name, (x) => x.nochAktiv && !x.beendetDa, sekunden);
+const probeLage = (page, haus, name) => page.evaluate(probeLageScript, { haus, name });
 
-/** UNE ZUORDNUNG D ESSAI, dans l etat voulu (« aktiv » ou « beendet »). Elle
- *  vise une Baustelle qui n existe pas et ne prevoit personne : sa part du
- *  loyer vaut 0,00 €, donc la clore ou la rouvrir ne deplace aucun euro des
- *  sept chantiers du cahier.
- *
- *  REUTILISER AVANT DE FABRIQUER. Le second tour ne reconnaissait pas sa
- *  propre ligne close (cellules lues vides, <details> ferme) et fabriquait
- *  « BE-Probe Zuordnung 2 » a chaque passage — derriere une commande encore
- *  en file, donc invisible 25 s plus tard. Une ligne d essai deja la, active
- *  ou close, est REPRISE : close alors qu il la faut active, on la rouvre par
- *  le geste de la maison, motif compris ; active alors qu il la faut close,
- *  on la clot. On ne fabrique une ligne neuve, sous un nom libre, que s il
- *  n en existe aucune — ou si le retour est refuse par la porte, qui a ses
- *  raisons (mois clos, somme des parts) et qu on ne force jamais. */
-async function zuordnungProbeSicherstellen(page, o, { verlangt = "aktiv" } = {}) {
-  const nav = await zuBaustellen(page, o);
-  if (!nav.ok) return { ok: false, grund: nav.grund };
-  let lu = await zuordnungenLesen(page);
-  if (!lu) return { ok: false, grund: "l onglet Baustellen ne rend aucun .uk-bereich" };
-
-  const meine = (l) => ({
-    aktiv: l.aktiv.filter((z) => z.baustelle.startsWith(PROBE_ZUORDNUNG)),
-    beendet: l.beendete.filter((z) => z.baustelle.startsWith(PROBE_ZUORDNUNG)),
+/** LA MAISON D ESSAI ET SA ZUORDNUNG, dans l etat voulu (« aktiv » ou
+ *  « beendet »). Rend { ok, haus, name, id?, tuer, vorab, grund } ; `haus`
+ *  est rendu des que la maison existe, pour que l ancre la retire meme
+ *  quand la suite echoue. */
+async function zuordnungProbeBauen(page, o, { verlangt = "aktiv" } = {}) {
+  const name = PROBE_ZUORDNUNG_L2;
+  // ① la porte de retour finale, AVANT de poser.
+  const tuer = await hausTuerMessen(page, o);
+  if (!tuer.ok) return { ok: false, tuer, grund: `porte de retour absente, rien n a ete pose : ${tuer.grund}` };
+  // ② les restes d un tour coupe.
+  const vorab = await hausProbeRueckbau(page, o, PROBE_HAUS_PRAEFIX,
+    motiv("vorbedingung", "BE-Probe: Rest eines unterbrochenen Laufs, vor der neuen Probe-Zuordnung entfernt"));
+  if (!vorab.ok) return { ok: false, tuer: tuer.lu, vorab, grund: `une maison d essai d un tour precedent ne se laisse pas retirer, rien de neuf n est pose : ${vorab.grund}` };
+  // ③ la maison d essai.
+  const h = await hausProbeAnlegen(page, o, PROBE_HAUS_MARKE, UHR_TAG, {
+    adresse: "Probeweg 2, 67655 Kaiserslautern", kontakt: "0631 777777", km: 1, plaetze: 2, kostenMonat: 0,
+    notiz: `${SPUR} · Haus der Probe-Zuordnung, wird im selben Geste wieder entfernt`,
   });
-  let m = meine(lu);
-  if (verlangt === "aktiv" && m.aktiv.length) return { ok: true, name: m.aktiv[0].baustelle, lu, wie: "deja la" };
-  if (verlangt === "beendet" && m.beendet.length) return { ok: true, name: m.beendet[0].baustelle, id: m.beendet[0].id, lu, wie: "deja la" };
+  if (!h.ok) return { ok: false, tuer: tuer.lu, vorab: vorab.geloescht, grund: `la maison d essai n a pas pu etre creee : ${h.grund}` };
+  const haus = h.name;
+  const basis = { tuer: tuer.lu, vorab: vorab.geloescht, haus };
 
-  // Une ligne d essai dans l AUTRE etat : on la fait changer d etat, par le
-  // geste de l ecran, et on attend la porte comme pour le geste mesure.
-  if (verlangt === "beendet" && m.aktiv.length) {
-    const name = m.aktiv[0].baustelle;
-    const zu = await zuordnungBeenden(page, name, motiv("vorbedingung/unterkunft-zuordnung-wieder-oeffnen", "BE-Probe: Vorbedingung fuer « wieder oeffnen »"));
-    if (!zu.ok) return { ok: false, lu, toasts: zu.toasts || null, grund: `la Zuordnung d essai « ${name} » est active et ne se laisse pas clore : ${zu.grund}` };
-    const da = await beendetAbwarten(page, name);
-    if (!da.ok) return { ok: false, lu: da.lu, toasts: zu.toasts, grund: `« ${name} » : ${antwortWort(zu.antwort)}, mais la ligne n est pas passee dans « Beendete Zuordnungen » en 45 s (lu : ${JSON.stringify(da.lu)})` };
-    lu = await zuordnungenLesen(page);
-    const b = lu.beendete.find((z) => z.baustelle === name);
-    return b ? { ok: true, name, id: b.id, lu, wie: "reprise active, puis close" }
-      : { ok: false, lu, grund: `« ${name} » a quitte la table active mais ne se relit pas dans « Beendete Zuordnungen »` };
-  }
-  let rueckwegGrund = null;
-  if (verlangt === "aktiv" && m.beendet.length) {
-    const z = m.beendet[0];
-    if (!z.hatZurueck) rueckwegGrund = "la ligne close ne porte aucun ↺ (le droit d ecrire est refuse a ce compte)";
-    else {
-      const auf = await zuordnungWiederOeffnen(page, z.id, motiv("vorbedingung/unterkunft-zuordnung-beenden", "BE-Probe: Vorbedingung, die Zuordnung muss aktiv sein"));
-      if (auf.ok) {
-        const da = await aktivAbwarten(page, z.baustelle);
-        if (da.ok) { lu = await zuordnungenLesen(page); return { ok: true, name: z.baustelle, lu, wie: "reprise close, puis rouverte" }; }
-        rueckwegGrund = `${antwortWort(auf.antwort)}, mais la ligne n est pas revenue dans la table active en 45 s`;
-      } else rueckwegGrund = auf.grund;
-    }
-    // Le retour n a pas eu lieu : on ne force rien, on fabrique une ligne
-    // neuve, et le compte rendu de l ancre dira pourquoi (`vorbedingung`).
-  }
-
-  // Rien de reutilisable : on en fabrique une, par le formulaire de l ecran.
-  if (!lu.formularDa) return { ok: false, lu, grund: "le formulaire « + Neue Zuordnung » (input[list=ukz-baustellen]) n est pas rendu" };
-  const name = retenu.zuordnung && !m.aktiv.length && !m.beendet.length
-    ? retenu.zuordnung
-    : freierName([...lu.aktiv.map((z) => z.baustelle), ...lu.beendete.map((z) => z.baustelle)], PROBE_ZUORDNUNG);
-  const wahl = await page.evaluate(() => {
+  // ④ la Zuordnung d essai, par le formulaire « + Neue Zuordnung ».
+  const nav = await zuBaustellen(page, o);
+  if (!nav.ok) return { ok: false, ...basis, grund: `onglet Baustellen non atteint : ${nav.grund}` };
+  // La maison se choisit par la VALEUR de son option (son id), trouvee par
+  // son NOM — jamais « la premiere option », qui etait une maison du monde.
+  // Attendue par element (240 s) : la carte vient d etre ecrite sur l autre
+  // onglet, et l ecran ne se repeint qu apres `invalidiere()`.
+  const wahl = await bis(page, (t) => {
+    const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
     const a = document.querySelector('input[list="ukz-baustellen"]');
     const f = a && a.closest(".fgrid");
     const sel = f && f.querySelector("select.inp");
-    const opt = sel ? [...sel.options].find((x) => x.value) : null;
-    return opt ? { wert: opt.value, text: (opt.text || "").replace(/\s+/g, " ").trim() } : null;
-  });
-  if (!wahl) return { ok: false, lu, grund: "le choix « Unterkunft » du formulaire n offre aucune maison" };
+    if (!sel) return { formular: !!a, auswahl: false };
+    const opt = [...sel.options].find((x) => x.value && n(x.text).includes(t));
+    return { formular: true, auswahl: true, wert: opt ? opt.value : null, text: opt ? n(opt.text) : null,
+      optionen: sel.options.length };
+  }, haus, (x) => !!x.wert, 240, 500);
+  if (!wahl.ok) {
+    return { ok: false, ...basis, lu: wahl.lu,
+      grund: `le choix « Unterkunft » du formulaire « + Neue Zuordnung » ne propose pas la maison d essai « ${haus} » en 240 s (lu : ${JSON.stringify(wahl.lu)})` };
+  }
   const poses = {
-    unterkunft: await feldSetzen(page, "zuordnung", "select.inp", 0, wahl.wert),
+    unterkunft: await feldSetzen(page, "zuordnung", "select.inp", 0, wahl.lu.wert),
     baustelle: await feldSetzen(page, "zuordnung", 'input[list="ukz-baustellen"]', 0, name),
     von: await feldSetzen(page, "zuordnung", 'input[type="date"]', 0, UHR_TAG),
-    bis: await feldSetzen(page, "zuordnung", 'input[type="date"]', 1, UHR_TAG),
+    bis: await feldSetzen(page, "zuordnung", 'input[type="date"]', 1, PROBE_ZUORDNUNG_BIS),
     geplant: await feldSetzen(page, "zuordnung", 'input[type="number"]', 0, "0"),
     tatsaechlich: await feldSetzen(page, "zuordnung", 'input[type="number"]', 1, "0"),
   };
   const fehlt = Object.entries(poses).find(([, v]) => !v.ok);
-  if (fehlt) return { ok: false, lu, poses, grund: `le formulaire « + Neue Zuordnung » : ${fehlt[1].grund}` };
-  // (1) la guette armee AVANT le clic, la reponse de la porte attendue
-  // longtemps — « Anlegen » attend derriere toute commande en file sur la
-  // meme cle ; (2) puis la ligne dans la table.
+  if (fehlt) return { ok: false, ...basis, poses, grund: `le formulaire « + Neue Zuordnung » : ${fehlt[1].grund}` };
   const marke = await toastWache(page);
   const senden = await formularSenden(page, "zuordnung");
-  if (!senden.ok) return { ok: false, lu, poses, grund: `« Anlegen » : ${senden.grund}` };
+  if (!senden.ok) return { ok: false, ...basis, poses, grund: `« Anlegen » : ${senden.grund}` };
   const antwort = await antwortAbwarten(page, marke);
-  if (antwort.refus) return { ok: false, lu, poses, toasts: antwort.toasts, grund: `« Anlegen » : la porte dit « ${antwort.refus} »` };
-  const kam = await aktivAbwarten(page, name);
+  if (antwort.refus) return { ok: false, ...basis, poses, toasts: antwort.toasts, grund: `« Anlegen » : la porte dit « ${antwort.refus} »` };
+  const kam = await bis(page, probeLageScript, { haus, name }, (x) => x.aktiv.length === 1, 240);
   if (!kam.ok) {
-    return { ok: false, lu, toasts: antwort.toasts, apres: kam.lu,
-      grund: `la Zuordnung d essai « ${name} » n apparait pas dans la table ${antwort.nach_s + 45} s apres « Anlegen » · `
+    return { ok: false, ...basis, toasts: antwort.toasts, apres: kam.lu,
+      grund: `la Zuordnung d essai « ${name} » n apparait pas sous « ${haus} » ${antwort.nach_s + 240} s apres « Anlegen » · `
         + (antwort.stumm ? stummGrund("Anlegen", antwort) : antwortWort(antwort)) };
   }
-  retenu.zuordnung = name;
-  lu = await zuordnungenLesen(page);
-  m = meine(lu);
-  if (verlangt === "beendet") {
-    const zu = await zuordnungBeenden(page, name, motiv("vorbedingung/unterkunft-zuordnung-wieder-oeffnen", "BE-Probe: Vorbedingung fuer « wieder oeffnen »"));
-    if (!zu.ok) return { ok: false, lu, toasts: zu.toasts || null, grund: `la Zuordnung d essai est nee mais ne se laisse pas clore : ${zu.grund}` };
-    const da = await beendetAbwarten(page, name);
-    if (!da.ok) return { ok: false, lu: da.lu, toasts: zu.toasts, grund: `« ${name} » : ${antwortWort(zu.antwort)}, mais la ligne n est pas passee dans « Beendete Zuordnungen » en 45 s (lu : ${JSON.stringify(da.lu)})` };
-    lu = await zuordnungenLesen(page);
-    const b = lu.beendete.find((z) => z.baustelle === name);
-    return b ? { ok: true, name, id: b.id, lu, wie: "fabriquee puis close" }
-      : { ok: false, lu, grund: `la Zuordnung « ${name} » est close mais n apparait pas dans « Beendete Zuordnungen »` };
+  if (verlangt === "aktiv") return { ok: true, ...basis, name, angelegt: antwort.antwort, wie: "fabriquee" };
+
+  // « beendet » : la precondition de ↺ se pose par le ⏹ de la maison, motif
+  // marque, reponse de la porte attendue.
+  const zu = await zuordnungBeenden(page, name,
+    motiv("vorbedingung/unterkunft-zuordnung-wieder-oeffnen", "BE-Probe: Vorbedingung fuer « wieder oeffnen »"), haus);
+  if (!zu.ok) return { ok: false, ...basis, toasts: zu.toasts || null, grund: `la Zuordnung d essai est nee mais ne se laisse pas clore : ${zu.grund}` };
+  const da = await bis(page, probeLageScript, { haus, name }, (x) => x.aktiv.length === 0 && x.beendet.length === 1 && !!x.beendet[0].id, 240);
+  if (!da.ok) {
+    return { ok: false, ...basis, toasts: zu.toasts, apres: da.lu,
+      grund: `« ${name} » : ${antwortWort(zu.antwort)}, mais la ligne n est pas passee dans « Beendete Zuordnungen » en 240 s (lu : ${JSON.stringify(da.lu)})` };
   }
-  return { ok: true, name, lu, wie: "fabriquee", haus: wahl.text, vorbedingung: rueckwegGrund };
+  return { ok: true, ...basis, name, id: da.lu.beendet[0].id, beendetZum: da.lu.beendet[0].beendetZum, wie: "fabriquee puis close" };
+}
+
+/** LE RETRAIT : le 🗑 de la maison d essai (lot 1 : relu absent sur
+ *  l onglet Unterkünfte apres rechargement), puis la relecture de la
+ *  CASCADE sur l onglet Baustellen : ni ligne active ni ligne close de la
+ *  maison. */
+async function zuordnungProbeRueckbau(page, o, name, anker) {
+  const r = await hausProbeRueckbau(page, o, PROBE_HAUS_PRAEFIX,
+    motiv(anker, "BE-Probe: Probe-Zuordnung beendet, Probe-Haus mit seinen Zuordnungen entfernt"));
+  if (!r.ok) return r;
+  const nav = await zuBaustellen(page, o);
+  if (!nav.ok) return { ...r, ok: false, grund: `la maison d essai est retiree, mais l onglet Baustellen n est pas atteint pour relire la cascade : ${nav.grund}` };
+  const l = await bis(page, probeLageScript, { haus: PROBE_HAUS_PRAEFIX, name }, (x) => x.bereich, 30);
+  const rest = l.lu || {};
+  if (!l.ok || rest.karteDa || (rest.aktiv || []).length || (rest.beendet || []).length) {
+    return { ...r, ok: false, kaskade: rest,
+      grund: `la maison d essai est retiree, mais l onglet Baustellen porte encore sa Zuordnung (lu : ${JSON.stringify(rest)}) : la cascade de loeschen n a pas emporte la ligne` };
+  }
+  return { ...r, kaskade: { karteDa: false, aktiv: 0, beendet: 0 } };
+}
+
+/** LES RESTES D AVANT LE 24.09 SUR UNE MAISON DU MONDE. Trois Zuordnungen
+ *  « BE-Probe Zuordnung » (0 tete, 07.10 → 07.10) vivent sur VT2609-U01
+ *  Mannheim ; le tour 4 en a rouvert deux. Aucune porte ne supprime une
+ *  Zuordnung : on REFERME les actives (etat d avant le tour 4), motif
+ *  marque. Porte de retour mesuree avant : le ↺ des closes (meme matrice).
+ *  Ne decide d aucun verdict : le compte rendu va dans `lu.altlast`. */
+async function altlastSchliessen(page, o) {
+  const nav = await zuBaustellen(page, o);
+  if (!nav.ok) return { gemacht: false, grund: `onglet Baustellen non atteint : ${nav.grund}` };
+  const zaehlen = () => page.evaluate((nom) => {
+    const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+    const ersterText = (td) => {
+      if (!td) return "";
+      for (const c of td.childNodes) if (c.nodeType === 3 && n(c.nodeValue)) return n(c.nodeValue);
+      return n(td.innerText);
+    };
+    let aktiv = 0;
+    for (const k of document.querySelectorAll(".uk-bereich .uk-karte"))
+      for (const tr of k.querySelectorAll("table tbody tr")) if (ersterText(tr.querySelector("td")) === nom) aktiv++;
+    const rueck = !!document.querySelector('.uk-bereich details.uk-beendete button[data-testid^="zuordnung-wieder-"]');
+    return { aktiv, rueckwegDa: rueck };
+  }, PROBE_ZUORDNUNG);
+  const vorher = await zaehlen();
+  if (!vorher.aktiv) return { gemacht: false, vorher };
+  if (!vorher.rueckwegDa) return { gemacht: false, vorher, grund: "aucun ↺ rendu sur les closes : la porte de retour d un ⏹ n est pas mesurable, on ne ferme rien" };
+  const schritte = [];
+  for (let i = 0; i < 4; i++) {
+    const jetzt = await zaehlen();
+    if (!jetzt.aktiv) break;
+    const zu = await zuordnungBeenden(page, PROBE_ZUORDNUNG,
+      motiv("altlast/unterkunft-zuordnung-beenden", "BE-Probe: Altlast der Rezeptur (17.09 bis 23.09) wieder geschlossen, Stand vor dem vierten Lauf"));
+    const weniger = zu.ok ? await bis(page, (nom) => {
+      const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+      let a = 0;
+      for (const tr of document.querySelectorAll(".uk-bereich .uk-karte table tbody tr")) {
+        const td = tr.querySelector("td");
+        const t = td ? [...td.childNodes].filter((c) => c.nodeType === 3).map((c) => n(c.nodeValue)).find(Boolean) || n(td.innerText) : "";
+        if (t === nom) a++;
+      }
+      return { aktiv: a };
+    }, PROBE_ZUORDNUNG, (x) => x.aktiv < jetzt.aktiv, 240) : { ok: false };
+    schritte.push({ ok: !!zu.ok && weniger.ok, antwort: zu.antwort ? zu.antwort.antwort : null, grund: zu.ok ? null : zu.grund });
+    if (!zu.ok || !weniger.ok) break;
+  }
+  const nachher = await zaehlen();
+  return { gemacht: true, vorher, nachher, schritte };
+}
+
+/** LE ⏹ MESURE sur la Zuordnung d essai de `bau` (active). (1) le geste et
+ *  la reponse de la porte ; (2) relu SANS recharger, par element, 240 s ;
+ *  (3) la file a zero, UN rechargement, relu. Ne retire rien : le retrait
+ *  est l affaire de l ancre. */
+async function zuordnungBeendenMessen(page, o, bau) {
+  const { haus, name } = bau;
+  const vorher = await probeLage(page, haus, name);
+  const zeile = (vorher.aktiv || [])[0] || null;
+  if (!zeile) return { statut: "FAIL", lu: { vorher }, grund: `la Zuordnung d essai « ${name} » n est pas dans la table active de « ${haus} »` };
+  if (!zeile.hatBeenden) return { statut: "BLOCKED", lu: { zeile }, grund: "la ligne ne porte aucun bouton ⏹ dans sa derniere cellule (td.uk-zplan-akt button)" };
+
+  const zu = await zuordnungBeenden(page, name, motiv("unterkunft-zuordnung-beenden", "BE-Probe: Einsatz beendet, das Haus traegt diesen Anteil nicht mehr"), haus);
+  if (!zu.ok) {
+    return { statut: zu.art === "refus" ? "BLOCKED" : "FAIL", lu: { zeile, boite: zu.boite || null, toasts: zu.toasts || null }, grund: zu.grund };
+  }
+  const weg = await bis(page, probeLageScript, { haus, name }, (x) => x.aktiv.length === 0 && x.beendet.length === 1, 240);
+  if (!weg.ok) {
+    return { statut: "FAIL", lu: { zeile, boite: zu.boite, apres: weg.lu, toasts: zu.toasts, antwort: zu.antwort },
+      grund: `${antwortWort(zu.antwort)}, et 240 s plus tard la Zuordnung d essai n a pas quitte la table active de « ${haus} » ou n est pas arrivee dans « Beendete Zuordnungen » (lu : ${JSON.stringify(weg.lu)})` };
+  }
+  const retour = await neuLaden(page, o, "🏗");
+  if (!retour.ok) return { statut: "FAIL", lu: { haus, name, boite: zu.boite, schreibungen: retour.schreibungen }, grund: `apres rechargement, l onglet Baustellen n est pas revenu : ${retour.grund}` };
+  const nach = await bis(page, probeLageScript, { haus, name }, (x) => x.bereich && x.formularDa, 60);
+  const l = nach.lu || {};
+  const beendet = (l.beendet || [])[0] || null;
+  if ((l.aktiv || []).length || !beendet) {
+    return { statut: "FAIL",
+      lu: { nach_neuladen: l, vor_neuladen: weg.lu, schreibungen: retour.schreibungen, toasts: zu.toasts, antwort: zu.antwort },
+      grund: `apres rechargement, la Zuordnung d essai ${(l.aktiv || []).length ? "est de nouveau dans la table active" : "n est plus dans « Beendete Zuordnungen »"} alors que l ecran la montrait close avant : la cloture n a pas ete ecrite · ${antwortWort(zu.antwort)} · ecritures en vol avant le rechargement : ${schreibungenWort(retour.schreibungen)}` };
+  }
+  const heuteDerSeite = await tagDerSeite(page);
+  if (heuteDerSeite && beendet.beendetZum !== heuteDerSeite) {
+    return { statut: "FAIL", lu: { beendet, tag_der_seite: heuteDerSeite },
+      grund: `le terme ecrit est « ${beendet.beendetZum} », alors que ⏹ ecrit heute() et que la page tient le ${heuteDerSeite} pour aujourd hui` };
+  }
+  if (!beendet.hatZurueck) {
+    return { statut: "FAIL", lu: { beendet }, grund: "la ligne close ne porte pas son ↺ : la fiche promet « se voit dans la liste Beendete Zuordnungen, avec son ↺ »" };
+  }
+  if (zu.stumm) {
+    return { statut: "FAIL", lu: { beendet, boite: zu.boite, toasts: zu.toasts, antwort: zu.antwort, schreibungen: retour.schreibungen },
+      grund: `la cloture est ecrite et relue apres rechargement, mais ${stummGrund("⏹ Zuordnung beenden", zu.antwort)} — l ecran doit accuser reception (« Zuordnung beendet ✓ », UnterkunftZuordnungen.jsx:92)` };
+  }
+  return { statut: "PASS", lu: {
+    haus, baustelle: name, zeile_vorher: zeile, boite: zu.boite, klick: zu.klick,
+    antwort_der_tuer: zu.antwort.antwort, antwort_nach_s: zu.antwort.nach_s,
+    motif_obligatoire: zu.boite && zu.boite.pflicht_erzwungen,
+    beendet_zeile: beendet, tag_der_seite: heuteDerSeite, terme_vorher: zeile.bis,
+    nach_neuladen: true, schreibungen: retour.schreibungen, uhr: retour.uhr, tuer: bau.tuer,
+  } };
+}
+
+/** LE ↺ MESURE sur la Zuordnung d essai close de `bau` (id connu). Meme
+ *  grammaire que le ⏹ ; en plus, le terme restaure (31.10) se relit. */
+async function zuordnungWiederOeffnenMessen(page, o, bau) {
+  const { haus, name, id } = bau;
+  const vorher = await probeLage(page, haus, name);
+  const zeile = (vorher.beendet || []).find((z) => z.id === id) || null;
+  if (!zeile) return { statut: "FAIL", lu: { vorher, id }, grund: `la Zuordnung d essai close ${id} n est pas dans « Beendete Zuordnungen »` };
+  if (!zeile.hatZurueck) {
+    return { statut: "BLOCKED", lu: { zeile },
+      grund: "la ligne close ne porte aucun ↺ (button[data-testid^=\"zuordnung-wieder-\"]) : `darfSchreiben(\"unterkunft\", drole)` refuse le retour a ce compte" };
+  }
+  const auf = await zuordnungWiederOeffnen(page, id, motiv("unterkunft-zuordnung-wieder-oeffnen", "BE-Probe: irrtuemlich beendet, die Baustelle traegt ihren Anteil wieder"));
+  if (!auf.ok) {
+    const statut = auf.art === "refus" || auf.art === "details" ? "BLOCKED"
+      : auf.art === "boite" ? (auf.boite ? "FAIL" : "BLOCKED") : "FAIL";
+    return { statut, lu: { zeile, boite: auf.boite || null, toasts: auf.toasts || null }, grund: auf.grund };
+  }
+  const zurueck = await bis(page, probeLageScript, { haus, name }, (x) => x.aktiv.length === 1 && x.beendet.length === 0, 240);
+  if (!zurueck.ok) {
+    return { statut: "FAIL", lu: { zeile, boite: auf.boite, apres: zurueck.lu, toasts: auf.toasts, antwort: auf.antwort },
+      grund: `${antwortWort(auf.antwort)}, et 240 s plus tard la Zuordnung d essai ${id} n est pas revenue dans la table active de « ${haus} » ou reste dans « Beendete Zuordnungen » (lu : ${JSON.stringify(zurueck.lu)})` };
+  }
+  const retour = await neuLaden(page, o, "🏗");
+  if (!retour.ok) return { statut: "FAIL", lu: { haus, name, schreibungen: retour.schreibungen }, grund: `apres rechargement, l onglet Baustellen n est pas revenu : ${retour.grund}` };
+  const nach = await bis(page, probeLageScript, { haus, name }, (x) => x.bereich && x.formularDa, 60);
+  const l = nach.lu || {};
+  const wieder = (l.aktiv || [])[0] || null;
+  if (!wieder || (l.beendet || []).length) {
+    return { statut: "FAIL",
+      lu: { nach_neuladen: l, vor_neuladen: zurueck.lu, schreibungen: retour.schreibungen, toasts: auf.toasts, antwort: auf.antwort },
+      grund: `apres rechargement, la Zuordnung d essai ${wieder ? "est encore dans « Beendete Zuordnungen »" : "n est pas revenue dans la table active"} alors que l ecran la montrait rouverte avant : la reouverture n a pas ete ecrite · ${antwortWort(auf.antwort)} · ecritures en vol avant le rechargement : ${schreibungenWort(retour.schreibungen)}` };
+  }
+  // « Restaure le bis exact d avant la cloture (beendetVorherBis) — ne
+  // reecrit pas l histoire » : la ligne rouverte doit relire le 31.10.
+  if (wieder.bis !== PROBE_ZUORDNUNG_BIS) {
+    return { statut: "FAIL", lu: { wieder, beendet_vorher: zeile },
+      grund: `la ligne rouverte relit le terme « ${wieder.bis} » au lieu du ${PROBE_ZUORDNUNG_BIS} qu elle portait avant la cloture : wiederOeffnen doit restaurer beendetVorherBis` };
+  }
+  if (auf.stumm) {
+    return { statut: "FAIL", lu: { wieder, boite: auf.boite, toasts: auf.toasts, antwort: auf.antwort, schreibungen: retour.schreibungen },
+      grund: `la reouverture est ecrite et relue apres rechargement, mais ${stummGrund("↺ Zuordnung wieder öffnen", auf.antwort)} — la fiche promet un message de succes qui nomme l effet (« die Baustelle trägt ihren Anteil wieder », UnterkunftZuordnungen.jsx:108)` };
+  }
+  return { statut: "PASS", lu: {
+    haus, baustelle: name, id, boite: auf.boite,
+    antwort_der_tuer: auf.antwort.antwort, antwort_nach_s: auf.antwort.nach_s, vorbedingung: bau.wie,
+    motif_obligatoire: auf.boite && auf.boite.pflicht_erzwungen, mehrzeilig: auf.boite && auf.boite.mehrzeilig,
+    beendet_vorher: { bis: zeile.beendetZum, von: zeile.von },
+    aktiv_nachher: { von: wieder.von, bis: wieder.bis, marken: wieder.marken },
+    terme_restaure: wieder.bis === PROBE_ZUORDNUNG_BIS, nach_neuladen: true,
+    schreibungen: retour.schreibungen, uhr: retour.uhr, tuer: bau.tuer,
+  } };
 }
 
 /** Le ⏹ d une ligne de Zuordnung, boite comprise, REPONSE DE LA PORTE
@@ -1043,9 +1275,11 @@ async function zuordnungProbeSicherstellen(page, o, { verlangt = "aktiv" } = {})
  *  `art` dit ce qui a arrete le geste (« klick », « boite », « refus ») ; un
  *  silence de la porte n arrete pas le geste (`ok` reste vrai, `stumm` le
  *  dit), c est l ancre qui relit le fait puis tranche. */
-async function zuordnungBeenden(page, name, grund) {
+async function zuordnungBeenden(page, name, grund, haus = null) {
   const marke = await toastWache(page);
-  const clic = await page.evaluate((nom) => {
+  // 24.09 : `haus` borne la recherche a la carte de CETTE maison — une
+  // Baustelle du meme nom sur une autre maison ne recoit jamais le clic.
+  const clic = await page.evaluate(({ nom, haus }) => {
     const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
     const ersterText = (td) => {
       if (!td) return "";
@@ -1053,6 +1287,7 @@ async function zuordnungBeenden(page, name, grund) {
       return n(td.innerText);
     };
     for (const k of document.querySelectorAll(".uk-bereich .uk-karte")) {
+      if (haus && !n((k.querySelector(".uk-name") || {}).innerText).includes(haus)) continue;
       for (const tr of k.querySelectorAll("table tbody tr")) {
         if (ersterText(tr.querySelector("td")) !== nom) continue;
         const b = tr.querySelector("td.uk-zplan-akt button") || [...tr.querySelectorAll("button")].pop();
@@ -1066,8 +1301,8 @@ async function zuordnungBeenden(page, name, grund) {
         return { ok: true, label: n(b.innerText), getroffen: !!oben && (oben === b || b.contains(oben) || oben.contains(b)) };
       }
     }
-    return { ok: false, grund: `aucune ligne active ne porte la Baustelle « ${nom} »` };
-  }, name);
+    return { ok: false, grund: `aucune ligne active ne porte la Baustelle « ${nom} »${haus ? ` sur la carte « ${haus} »` : ""}` };
+  }, { nom: name, haus });
   if (!clic.ok) return { ...clic, art: "klick" };
   const boite = await frageBeantworten(page, grund);
   if (!boite.ok) return { ok: false, art: "boite", boite: boite.gelesen || null, grund: `la boite « Zuordnung beenden? » : ${boite.grund}` };
@@ -1361,67 +1596,25 @@ export const GESTE = {
   //  ≥ debut) ; « Et ensuite : se voit dans la liste Beendete Zuordnungen,
   //  avec son ↺ ».
   //
-  //  CE QUI FAIT LE VERT : la ligne QUITTE la table active de sa maison ET
-  //  paraît dans « Beendete Zuordnungen » avec son terme du jour et son ↺,
-  //  APRES RECHARGEMENT. Le toast ne prouve rien : il parle avant l ecriture.
+  //  CE QUI FAIT LE VERT (24.09) : sur la maison d essai, la ligne d essai
+  //  QUITTE la table active et paraît dans « Beendete Zuordnungen » avec le
+  //  terme du jour et son ↺, sans recharger PUIS apres rechargement ; ET le
+  //  retrait (le 🗑 de la maison d essai) relu absent apres rechargement, sur
+  //  les deux onglets. Le toast ne prouve rien seul : il parle avant
+  //  l ecriture.
   // ------------------------------------------------------------
   "unterkunft-zuordnung-beenden": async (page, o) => {
-    const bereit = await zuordnungProbeSicherstellen(page, o, { verlangt: "aktiv" });
-    if (!bereit.ok) {
-      return { statut: "BLOCKED", lu: bereit.lu || null,
-        grund: `impossible de fabriquer la Zuordnung d essai a clore (le ⏹ ne se joue jamais sur une Zuordnung du monde VT2609, qui porte une part de loyer) : ${bereit.grund}` };
+    const anker = "unterkunft-zuordnung-beenden";
+    const altlast = await altlastSchliessen(page, o);
+    const bau = await zuordnungProbeBauen(page, o, { verlangt: "aktiv" });
+    if (!bau.ok && !bau.haus && !bau.vorab) {
+      // la porte de retour manquait : rien n a ete pose, rien a retirer.
+      return { statut: "BLOCKED", lu: { tuer: bau.tuer || null, altlast }, grund: bau.grund };
     }
-    const name = bereit.name;
-    const vorher = await zuordnungenLesen(page);
-    const zeile = vorher.aktiv.find((z) => z.baustelle === name);
-    if (!zeile) return { statut: "FAIL", lu: vorher, grund: `la Zuordnung d essai « ${name} » n est pas dans la table active` };
-    if (!zeile.hatBeenden) return { statut: "BLOCKED", lu: zeile, grund: "la ligne ne porte aucun bouton ⏹ dans sa derniere cellule (td.uk-zplan-akt button)" };
-
-    // (1) le geste, et la reponse de la porte — attendue longtemps (voir
-    // « LA REPONSE DE LA PORTE ») ; un refus est BLOCKED avec son texte, un
-    // clic ou une boite qui echouent sont FAIL.
-    const zu = await zuordnungBeenden(page, name, motiv("unterkunft-zuordnung-beenden", "BE-Probe: Einsatz beendet, das Haus traegt diesen Anteil nicht mehr"));
-    if (!zu.ok) {
-      return { statut: zu.art === "refus" ? "BLOCKED" : "FAIL", lu: { zeile, boite: zu.boite || null, toasts: zu.toasts || null }, grund: zu.grund };
-    }
-    // (2) relire SANS recharger : la ligne quitte la table active ET paraît
-    // dans les closes (lues par `textContent`, <details> ferme ou non).
-    const weg = await beendetAbwarten(page, name);
-    if (!weg.ok) {
-      return { statut: "FAIL", lu: { zeile, boite: zu.boite, apres: weg.lu, toasts: zu.toasts, antwort: zu.antwort },
-        grund: `${antwortWort(zu.antwort)}, et 45 s plus tard la Zuordnung « ${name} » n a pas quitte la table active ou n est pas arrivee dans « Beendete Zuordnungen » (lu : ${JSON.stringify(weg.lu)})` };
-    }
-    // (3) la file a zero, UN rechargement, relire.
-    const retour = await neuLaden(page, o, "🏗");
-    if (!retour.ok) return { statut: "FAIL", lu: { name, boite: zu.boite, schreibungen: retour.schreibungen }, grund: `apres rechargement, l onglet Baustellen n est pas revenu : ${retour.grund}` };
-    const nach = await zuordnungenLesen(page);
-    const nochAktiv = nach.aktiv.find((z) => z.baustelle === name);
-    const beendet = nach.beendete.find((z) => z.baustelle === name);
-    if (nochAktiv || !beendet) {
-      return { statut: "FAIL",
-        lu: { nach_neuladen: { nochAktiv: !!nochAktiv, beendet: beendet || null }, vor_neuladen: weg.lu,
-          schreibungen: retour.schreibungen, toasts: zu.toasts, antwort: zu.antwort },
-        grund: `apres rechargement, « ${name} » ${nochAktiv ? "est de nouveau dans la table active" : "n est plus dans « Beendete Zuordnungen »"} alors que l ecran la montrait close avant : la cloture n a pas ete ecrite · ${antwortWort(zu.antwort)} · ecritures en vol avant le rechargement : ${schreibungenWort(retour.schreibungen)}` };
-    }
-    const heuteDerSeite = await tagDerSeite(page);
-    if (heuteDerSeite && beendet.beendetZum !== heuteDerSeite) {
-      return { statut: "FAIL", lu: { beendet, tag_der_seite: heuteDerSeite },
-        grund: `le terme ecrit est « ${beendet.beendetZum} », alors que ⏹ ecrit heute() `
-          + `et que la page tient le ${heuteDerSeite} pour aujourd hui` };
-    }
-    // Le fait est ecrit, mais la porte n a pas accuse : un doute reste FAIL.
-    if (zu.stumm) {
-      return { statut: "FAIL", lu: { beendet_zeile: beendet, boite: zu.boite, toasts: zu.toasts, antwort: zu.antwort, schreibungen: retour.schreibungen },
-        grund: `la cloture est ecrite et relue apres rechargement, mais ${stummGrund("⏹ Zuordnung beenden", zu.antwort)} — l ecran doit accuser reception (« Zuordnung beendet ✓ », UnterkunftZuordnungen.jsx:92)` };
-    }
-    return { statut: "PASS", lu: {
-      baustelle: name, haus: beendet.haus, boite: zu.boite, klick: zu.klick,
-      antwort_der_tuer: zu.antwort.antwort, antwort_nach_s: zu.antwort.nach_s, vorbedingung: bereit.wie,
-      aktiv_vorher: vorher.anzahlAktiv, aktiv_nachher: nach.anzahlAktiv,
-      beendet_zeile: beendet, hat_zurueck_knopf: beendet.hatZurueck,
-      tag_der_seite: heuteDerSeite, motif_obligatoire: zu.boite.pflicht_erzwungen,
-      nach_neuladen: true, schreibungen: retour.schreibungen, uhr: retour.uhr,
-    } };
+    const urteil = bau.ok ? await zuordnungBeendenMessen(page, o, bau)
+      : { statut: "BLOCKED", lu: { bau }, grund: `impossible de poser la Zuordnung d essai du lot (jamais sur une Zuordnung du monde VT2609, qui porte une part de loyer) : ${bau.grund}` };
+    const rueck = await zuordnungProbeRueckbau(page, o, PROBE_ZUORDNUNG_L2, anker);
+    return mitRueckbau(urteil, rueck, { altlast });
   },
 
   // ------------------------------------------------------------
@@ -1433,65 +1626,22 @@ export const GESTE = {
   //  RESTAURE le `bis` d avant la cloture (`beendetVorherBis`) et refuse si
   //  le mois du terme efface est clos.
   //
-  //  CE QUI FAIT LE VERT : la ligne quitte « Beendete Zuordnungen » et
-  //  revient dans la table active de sa maison, APRES RECHARGEMENT, avec le
-  //  terme qu elle portait avant la cloture.
+  //  CE QUI FAIT LE VERT (24.09) : sur la maison d essai, la ligne close
+  //  (designee par l id de SON ↺, jamais par un nom que trois lignes du
+  //  monde portaient) quitte « Beendete Zuordnungen » et revient dans la
+  //  table active avec le terme d AVANT la cloture (31.10), sans recharger
+  //  PUIS apres rechargement ; ET le retrait de la maison d essai relu.
   // ------------------------------------------------------------
   "unterkunft-zuordnung-wieder-oeffnen": async (page, o) => {
-    const bereit = await zuordnungProbeSicherstellen(page, o, { verlangt: "beendet" });
-    if (!bereit.ok) {
-      return { statut: "BLOCKED", lu: bereit.lu || null,
-        grund: `impossible de fabriquer la Zuordnung d essai close a rouvrir : ${bereit.grund}` };
+    const anker = "unterkunft-zuordnung-wieder-oeffnen";
+    const bau = await zuordnungProbeBauen(page, o, { verlangt: "beendet" });
+    if (!bau.ok && !bau.haus && !bau.vorab) {
+      return { statut: "BLOCKED", lu: { tuer: bau.tuer || null }, grund: bau.grund };
     }
-    const name = bereit.name;
-    // La ligne close se lit <details> ferme ou non (`textContent`).
-    const vorher = await zuordnungenLesen(page);
-    const zeile = vorher.beendete.find((z) => z.baustelle === name);
-    if (!zeile) return { statut: "FAIL", lu: vorher, grund: `« ${name} » n est pas dans « Beendete Zuordnungen »` };
-    if (!zeile.hatZurueck) {
-      return { statut: "BLOCKED", lu: zeile,
-        grund: "la ligne close ne porte aucun ↺ (button[data-testid^=\"zuordnung-wieder-\"]) : `darfSchreiben(\"unterkunft\", drole)` refuse le retour a ce compte" };
-    }
-
-    // (1) le geste (la liste s ouvre par son resume, le ↺ se vise par son
-    // `data-testid`), et la reponse de la porte, attendue longtemps.
-    const auf = await zuordnungWiederOeffnen(page, zeile.id, motiv("unterkunft-zuordnung-wieder-oeffnen", "BE-Probe: irrtuemlich beendet, die Baustelle traegt ihren Anteil wieder"));
-    if (!auf.ok) {
-      const statut = auf.art === "refus" || auf.art === "details" ? "BLOCKED"
-        : auf.art === "boite" ? (auf.boite ? "FAIL" : "BLOCKED") : "FAIL";
-      return { statut, lu: { zeile, boite: auf.boite || null, toasts: auf.toasts || null }, grund: auf.grund };
-    }
-    // (2) relire SANS recharger.
-    const zurueck = await aktivAbwarten(page, name);
-    if (!zurueck.ok) {
-      return { statut: "FAIL", lu: { zeile, boite: auf.boite, apres: zurueck.lu, toasts: auf.toasts, antwort: auf.antwort },
-        grund: `${antwortWort(auf.antwort)}, et 45 s plus tard « ${name} » n est pas revenue dans la table active ou reste dans « Beendete Zuordnungen » (lu : ${JSON.stringify(zurueck.lu)})` };
-    }
-    // (3) la file a zero, UN rechargement, relire.
-    const retour = await neuLaden(page, o, "🏗");
-    if (!retour.ok) return { statut: "FAIL", lu: { name, schreibungen: retour.schreibungen }, grund: `apres rechargement, l onglet Baustellen n est pas revenu : ${retour.grund}` };
-    const nach = await zuordnungenLesen(page);
-    const wieder = nach.aktiv.find((z) => z.baustelle === name);
-    const nochBeendet = nach.beendete.find((z) => z.baustelle === name);
-    if (!wieder || nochBeendet) {
-      return { statut: "FAIL",
-        lu: { nach_neuladen: { wieder: wieder || null, nochBeendet: nochBeendet || null }, vor_neuladen: zurueck.lu,
-          schreibungen: retour.schreibungen, toasts: auf.toasts, antwort: auf.antwort },
-        grund: `apres rechargement, « ${name} » ${wieder ? "est encore dans « Beendete Zuordnungen »" : "n est pas revenue dans la table active"} alors que l ecran la montrait rouverte avant : la reouverture n a pas ete ecrite · ${antwortWort(auf.antwort)} · ecritures en vol avant le rechargement : ${schreibungenWort(retour.schreibungen)}` };
-    }
-    if (auf.stumm) {
-      return { statut: "FAIL", lu: { wieder, boite: auf.boite, toasts: auf.toasts, antwort: auf.antwort, schreibungen: retour.schreibungen },
-        grund: `la reouverture est ecrite et relue apres rechargement, mais ${stummGrund("↺ Zuordnung wieder öffnen", auf.antwort)} — la fiche promet un message de succes qui nomme l effet (« die Baustelle trägt ihren Anteil wieder », UnterkunftZuordnungen.jsx:108)` };
-    }
-    return { statut: "PASS", lu: {
-      baustelle: name, id: zeile.id, haus: wieder.haus, boite: auf.boite,
-      antwort_der_tuer: auf.antwort.antwort, antwort_nach_s: auf.antwort.nach_s, vorbedingung: bereit.wie,
-      motif_obligatoire: auf.boite.pflicht_erzwungen, mehrzeilig: auf.boite.mehrzeilig,
-      beendet_vorher: { bis: zeile.beendetZum, von: zeile.von },
-      aktiv_nachher: { von: wieder.von, bis: wieder.bis, marken: wieder.marken },
-      beendete_nachher: nach.anzahlBeendet, nach_neuladen: true,
-      schreibungen: retour.schreibungen, uhr: retour.uhr,
-    } };
+    const urteil = bau.ok ? await zuordnungWiederOeffnenMessen(page, o, bau)
+      : { statut: "BLOCKED", lu: { bau }, grund: `impossible de poser la Zuordnung d essai close a rouvrir : ${bau.grund}` };
+    const rueck = await zuordnungProbeRueckbau(page, o, PROBE_ZUORDNUNG_L2, anker);
+    return mitRueckbau(urteil, rueck);
   },
 
   // ------------------------------------------------------------

@@ -57,6 +57,23 @@
 //     habitants du monde sont M06 a M15, welt.js l.252) : aucun double loyer
 //     ne nait, et la cloche « Unterkunft zugewiesen » part a l homme, ce qui
 //     est exactement ce que la fiche annonce.
+//     24.09 — SAUF `einquartieren`, qui ne laisse plus rien : voir le point 9.
+//
+//  9) (24.09) UN PASS DEPEND DE LA RELECTURE DE SON RETRAIT. Quatre tours ont
+//     pose QUATRE sejours de M01 sur « BE-UK belegung 2026-10-07 #1 » (B1 a
+//     B4, un par tour, jamais retires) et quatre cloches « Unterkunft
+//     zugewiesen » chez M01. `einquartieren` pose desormais SA maison (« BE-UK
+//     einquartieren <jour> #n », 0 € par mois, aucun contrat), y loge un NOM
+//     LIBRE marque (« BE-UK Gast <jour> »), relit la ligne, recharge, la
+//     relit, puis DETRUIT la maison par son 🗑 et relit son absence apres un
+//     second rechargement. Le nom libre est voulu : la fiche l autorise (« un
+//     salarie (ou un nom libre) »), et la cloche qu il fait naitre,
+//     « Belegung ohne Mitarbeiter-Konto » (trois profils), est EXACTEMENT
+//     celle que `loeschen` retire (n°359 : « seuls les gestes qui retirent
+//     l occupation retirent la cloche : loeschen … »), alors que « Unterkunft
+//     zugewiesen » d un salarie n a pas d id que la maison retire — elle
+//     resterait chez l homme apres le retrait. La porte de retour (le 🗑) est
+//     MESUREE avant de poser (`hausTuerMessen`) ; sans elle, rien n est pose.
 //
 //  4) LE LIT SE CHOISIT LIBRE, IL NE SE DEVINE PAS. `einquartieren` prend le
 //     premier lit de `bettenListe(u)` qu AUCUNE ligne de la carte n occupe
@@ -104,13 +121,20 @@
 //     poste depuis le 12.09.
 //
 //  CE QUE LE LOT LAISSE DERRIERE LUI : six maisons de recette (la septieme,
-//  celle de `loeschen`, se detruit elle-meme), quatre sejours M01 a M04, un
-//  encaissement de 111,00 €, une maison a 222,00 € restee due, et une
-//  Zuordnung de 2 tetes sur VT2609-B07. Rien de tout cela ne touche le plan,
-//  la paie, ni un montant que l oracle attend des Baustellen.
+//  celle de `loeschen`, se detruit elle-meme, et depuis le 24.09 celle
+//  d `einquartieren` aussi), trois sejours M02 a M04, un encaissement de
+//  111,00 €, une maison a 222,00 € restee due, et une Zuordnung de 2 tetes
+//  sur VT2609-B07. Rien de tout cela ne touche le plan, la paie, ni un
+//  montant que l oracle attend des Baustellen. RESTE D AVANT LE 24.09 : les
+//  quatre sejours de M01 (B1 a B4) sur « BE-UK belegung 2026-10-07 #1 », que
+//  plus aucun geste ne pose ; aucune porte ne retire UNE occupation (seul le
+//  🗑 de la maison entiere les emporte, avec M02 a M04).
 // ============================================================
 import { warten, schreibungenAbwarten, maName, baustelleName, hatBetrag } from "../_vt2609-kampagne.mjs";
 import { naviZu } from "../_a9-navi.mjs";
+// 24.09 — le guetteur de toasts partage (arme AVANT le clic, survit aux
+// rechargements) : un refus de la porte vit 2,6 s, un sondage le rate.
+import { toastsHorchen, toastsHolen } from "../_rz-el-gemeinsam.mjs";
 
 // ------------------------------------------------------------
 //  LES PICTOGRAMMES DE TETE, en points de code : ils ne dependent ni de
@@ -276,9 +300,25 @@ async function zuBaustellen(page, o) {
  *  champ, pas notre frappe. §7.16 du contrat : on ne recharge jamais par
  *  dessus une ecriture en vol. */
 async function neuLadenUndZurueck(page, o, wohin = "haeuser") {
-  const ecritures = await schreibungenAbwarten(page, 60);
-  await page.reload({ waitUntil: "networkidle2" });
+  // 24.09 : 240 s, la regle commune du bloc BE (une commande de ce module met
+  // une a trois minutes a rendre la main sous le balayage ; 60 s rechargeait
+  // encore par dessus une ecriture en file).
+  const ecritures = await schreibungenAbwarten(page, 240);
+  try { await page.reload({ waitUntil: "networkidle2" }); }
+  catch (e) { return { ecritures, zurueck: { ok: false, grund: `le rechargement a echoue : ${String((e && e.message) || e).slice(0, 120)}` } }; }
   await warten(2500);
+  // 24.09 — LA COQUILLE D ABORD. Apres un rechargement, l app passe par son
+  // ecran de demarrage (`.boot`) puis par « Lädt … » (`.laedt`) avant de
+  // monter la coquille ; sous famine memoire, bien plus que 2,5 s. Le tour 3
+  // a lu cette attente comme « aucune barre laterale » et a rendu cinq
+  // verdicts en moins d une seconde chacun. On attend l element, 240 s.
+  const schale = await abwarten(page, () => ((document.querySelector(".side-nav") || document.querySelector(".uk-bereich"))
+    ? { da: true } : null), null, 240);
+  if (!schale) {
+    const sieht = await page.evaluate(() => ({ boot: !!document.querySelector(".boot"), laedt: !!document.querySelector(".laedt"),
+      anmeldung: !!document.querySelector("input[type=password]") })).catch(() => null);
+    return { ecritures, zurueck: { ok: false, grund: `apres le rechargement, ni coquille (.side-nav) ni ecran Unterkunft en 240 s — l ecran montre : ${JSON.stringify(sieht)}` } };
+  }
   const zurueck = wohin === "baustellen" ? await zuBaustellen(page, o) : await zuHaeusern(page, o);
   return { ecritures, zurueck };
 }
@@ -743,7 +783,8 @@ async function hausAnlegen(page, o, felder) {
   const klick = await formKlickPrim(page, { form: "neu" });
   if (!klick.ok) return { ok: false, etappe: "speichern", nav, gesetzt, klick, grund: klick.grund };
 
-  let karte = await karteAbwarten(page, felder.name, (k) => k.da, 25);
+  // 24.09 : attente PAR ELEMENT jusqu a 240 s (regle du bloc BE).
+  let karte = await karteAbwarten(page, felder.name, (k) => k.da, 240);
   let toasts = await toastsLesen(page);
   if (!karte.ok && kollision(toasts)) {
     // §6 du contrat : une collision d ecriture n est pas un defaut de l app.
@@ -754,7 +795,7 @@ async function hausAnlegen(page, o, felder) {
   }
   if (!karte.ok) {
     return { ok: false, etappe: "relecture", nav, gesetzt, vorher, klick, toasts, karte: karte.karte,
-      grund: `« ${klick.geklickt} » a ete clique et aucune carte « ${felder.name} » n a ete relue en 25 s sur l onglet Unterkünfte`
+      grund: `« ${klick.geklickt} » a ete clique et aucune carte « ${felder.name} » n a ete relue en 240 s sur l onglet Unterkünfte`
         + (toasts.length ? ` — toasts : ${JSON.stringify(toasts).slice(0, 220)}` : " — aucun toast") };
   }
   const ecritures = await schreibungenAbwarten(page, 45);
@@ -790,6 +831,163 @@ async function hausSicherstellen(page, o, marke, tag, felder = {}) {
 }
 
 // ------------------------------------------------------------
+//  24.09 — LA MAISON D ESSAI QUI S EN VA.
+//
+//  Le quatrieme tour a montre ce que coute un geste pose sans retrait : quatre
+//  sejours de M01 sur « BE-UK belegung 2026-10-07 #1 », un par tour, et trois
+//  Zuordnungen « BE-Probe Zuordnung » posees sur une maison DU MONDE
+//  (VT2609-U01 Mannheim), dont deux rouvertes par le tour 4. Regle du bloc
+//  BE : un PASS depend de la RELECTURE de son retrait.
+//
+//  LA SEULE PORTE QUI RETIRE SANS RIEN LAISSER est le 🗑 de la maison :
+//  `unterkunftRepository.loeschen` (repository.js, ancre
+//  `async loeschen(id, akteur, grund)`) emporte en cascade les Belegungen
+//  et les Zuordnungen de la maison, retire les cloches `uk-belegt-namenlos`,
+//  `uk-haus-doppelt` et `uk-kap` qu elles avaient posees, et ne connait AUCUN
+//  verrou de mois (le mois d octobre peut etre clos, elle passe). Aucune
+//  porte ne retire UNE occupation ni UNE Zuordnung. Les gestes qui en posent
+//  une posent donc LEUR maison, marquee dans son nom, et la detruisent dans
+//  le meme geste.
+//
+//  Ces outils sont EXPORTES : le lot 2 s en sert pour ses deux ancres de
+//  Zuordnung. L espace de noms importe par la recette montee ne lit que
+//  `GESTE` et `SAAT` (be-montieren.mjs) ; ces exports n y changent rien.
+// ------------------------------------------------------------
+
+/** LA PORTE DE RETOUR, MESUREE AVANT DE POSER (lecon du 17.09 : un geste qui
+ *  ne sait pas se defaire ne se pose pas). Le 🗑 d une carte ne depend que de
+ *  `darfIchSchreiben` (UnterkunftHaeuser.jsx, bloc `.uk-akt`), le meme pour
+ *  toutes les cartes : on le LIT sur une carte deja la, sans cliquer. */
+export async function hausTuerMessen(page, o) {
+  const nav = await zuHaeusern(page, o);
+  if (!nav.ok) return { ok: false, grund: `ecran Unterkünfte non atteint : ${nav.grund}` };
+  const r = await page.evaluate((korb) => {
+    const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+    const karten = [...document.querySelectorAll(".uk-bereich .uk-karte")];
+    for (const k of karten) {
+      const b = [...k.querySelectorAll(".uk-akt button")].find((x) => n(x.innerText).startsWith(korb));
+      if (b) return { da: true, aktiv: !b.disabled, karte: n((k.querySelector(".uk-name") || {}).innerText).slice(0, 80) };
+    }
+    return { da: false, karten: karten.length, mit_aktionen: karten.filter((k) => k.querySelector(".uk-akt")).length };
+  }, IC.korb);
+  if (!r.da) {
+    return { ok: false, lu: r, grund: `aucune carte de l onglet Unterkünfte n offre « 🗑 Löschen » (${r.karten} carte(s), ${r.mit_aktionen} avec un bloc d actions) : une maison d essai ne pourrait pas etre retiree, donc rien n est pose` };
+  }
+  if (!r.aktiv) return { ok: false, lu: r, grund: `« 🗑 Löschen » est rendu DESACTIVE sur « ${r.karte} » : une maison d essai ne pourrait pas etre retiree, donc rien n est pose` };
+  return { ok: true, lu: r };
+}
+
+/** Les maisons dont le nom porte ce prefixe, telles que l onglet les montre
+ *  (le nom seul, sans le « · <Typ> » du titre de carte). */
+export async function hausReste(page, o, praefix) {
+  const nav = await zuHaeusern(page, o);
+  if (!nav.ok) return { ok: false, namen: [], grund: `ecran Unterkünfte non atteint : ${nav.grund}` };
+  const namen = await page.evaluate((p) => {
+    const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+    return [...document.querySelectorAll(".uk-bereich .uk-karte .uk-name")]
+      .map((x) => n(x.innerText)).filter((x) => x.includes(p))
+      .map((x) => x.slice(x.indexOf(p)).split(" · ")[0].trim());
+  }, praefix);
+  return { ok: true, namen };
+}
+
+/** La maison d essai d un geste : `BE-UK <marke> <jour> #<rang>`, 0 € par
+ *  mois, aucun contrat — elle n ajoute aucun euro a aucune statistique. */
+export async function hausProbeAnlegen(page, o, marke, tag, felder = {}) {
+  const nav = await zuHaeusern(page, o);
+  if (!nav.ok) return { ok: false, grund: `ecran Unterkünfte non atteint : ${nav.grund}` };
+  const nom = await hausNameBauen(page, marke, tag);
+  const angelegt = await hausAnlegen(page, o, { kostenMonat: 0, ...felder, name: nom.name });
+  return angelegt.ok ? { ok: true, name: nom.name, karte: angelegt.karte, klick: angelegt.klick, ecritures: angelegt.ecritures }
+    : { ok: false, name: nom.name, etappe: angelegt.etappe, grund: angelegt.grund, anlegen: angelegt };
+}
+
+/** Le 🗑 d UNE maison, boite comprise (le mot a taper ET le motif), relu
+ *  SANS recharger (la carte quitte la liste, attendue par element 240 s),
+ *  puis les ecritures a zero (240 s), UN rechargement, et la relecture de
+ *  l absence. Un refus de la porte (toast `err`/`warn`, lu par le guetteur
+ *  arme AVANT le clic) est cite mot pour mot. */
+export async function hausProbeLoeschen(page, o, name, grund) {
+  const nav = await zuHaeusern(page, o);
+  if (!nav.ok) return { ok: false, etappe: "ecran", grund: `ecran Unterkünfte non atteint : ${nav.grund}` };
+  const vorher = await karteLesen(page, name);
+  if (!vorher.da) return { ok: true, schon_weg: true };
+  await toastsHorchen(page);
+  await toastsHolen(page);
+  const klick = await karteKlick(page, name, IC.korb);
+  if (!klick.ok) return { ok: false, etappe: "klick", klick, grund: `« 🗑 Löschen » n est pas offert sur « ${name} » : ${klick.grund}` };
+  const boite = await frageBestaetigen(page, grund, 20);
+  if (!boite.valide) {
+    return { ok: false, etappe: "boite", boite: boite.boite ? { titel: boite.boite.titel, bloecke: boite.boite.bloecke } : null,
+      gefuellt: boite.gefuellt || null,
+      grund: boite.boite ? `la boite « ${boite.boite.titel} » ne se valide pas : ${boite.grund}` : boite.grund };
+  }
+  const weg = await abwarten(page, (t) => {
+    const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+    const karten = [...document.querySelectorAll(".uk-bereich .uk-karte")];
+    return karten.some((x) => n((x.querySelector(".uk-name") || {}).innerText).includes(t)) ? null : { karten: karten.length };
+  }, name, 240);
+  const toasts = await toastsHolen(page).catch(() => []);
+  const refus = (toasts || []).find((t) => t.typ === "err" || t.typ === "warn") || null;
+  if (!weg) {
+    return { ok: false, etappe: "relecture", toasts,
+      grund: `la boite « ${boite.boite && boite.boite.titel} » a ete validee (mot et motif) et la carte « ${name} » est toujours la 240 s plus tard`
+        + (refus ? ` — la porte a dit « ${refus.text} »` : " — aucun refus de la porte") };
+  }
+  const zurueck = await neuLadenUndZurueck(page, o, "haeuser");
+  if (!zurueck.zurueck.ok) {
+    return { ok: false, etappe: "neuladen", toasts, schreibungen: zurueck.ecritures,
+      grund: `la carte « ${name} » a quitte la liste, mais apres rechargement l onglet Unterkünfte n est pas revenu : ${zurueck.zurueck.grund}` };
+  }
+  const nach = await karteLesen(page, name);
+  if (nach.da) {
+    return { ok: false, etappe: "nach-neuladen", toasts, schreibungen: zurueck.ecritures,
+      grund: `apres rechargement la carte « ${name} » est REVENUE : la suppression n a pas ete ecrite (ecritures en vol avant le rechargement : ${JSON.stringify(zurueck.ecritures)})` };
+  }
+  return { ok: true, toasts, wort: ((boite.gefuellt && boite.gefuellt.gesetzt) || []).filter((x) => x.art === "wort").map((x) => x.verlangt)[0] || null,
+    boite_titel: boite.boite && boite.boite.titel, schreibungen: zurueck.ecritures };
+}
+
+/** LE RETRAIT D UN GESTE : toutes les maisons du prefixe (celle du geste, et
+ *  celle d un tour coupe avant son retrait), detruites une par une, puis la
+ *  relecture qu il n en reste AUCUNE. `nichts` dit qu il n y avait rien a
+ *  retirer — un geste PASS qui n a rien laisse a retirer est un non-sens, et
+ *  `mitRueckbau` le refuse. */
+export async function hausProbeRueckbau(page, o, praefix, grund) {
+  const reste = await hausReste(page, o, praefix);
+  if (!reste.ok) return { ok: false, geloescht: [], grund: reste.grund };
+  const geloescht = [];
+  for (const name of reste.namen) {
+    const r = await hausProbeLoeschen(page, o, name, grund);
+    geloescht.push({ haus: name, ok: r.ok, schon_weg: !!r.schon_weg, etappe: r.etappe || null, grund: r.grund || null,
+      wort: r.wort || null, toasts: r.toasts || null, schreibungen: r.schreibungen || null });
+    if (!r.ok) {
+      return { ok: false, geloescht,
+        grund: `la maison d essai « ${name} » n a pas pu etre retiree : ${r.grund} — reste au monde ; a la main : Unterkunft › Unterkünfte › carte « ${name} » › 🗑 Löschen, taper le mot que la boite demande et un motif` };
+    }
+  }
+  const danach = await hausReste(page, o, praefix);
+  if (!danach.ok) return { ok: false, geloescht, grund: `relecture finale impossible : ${danach.grund}` };
+  if (danach.namen.length) return { ok: false, geloescht, grund: `apres le retrait, l onglet Unterkünfte montre encore : ${JSON.stringify(danach.namen)}` };
+  return { ok: true, geloescht, nichts: !geloescht.some((x) => !x.schon_weg) };
+}
+
+/** Le verdict d un geste ET de son retrait. Le retrait se joue TOUJOURS,
+ *  meme apres un FAIL : un rouge ne laisse pas sa maison au monde. */
+export function mitRueckbau(urteil, rueck, extra = {}) {
+  const basis = urteil.lu && typeof urteil.lu === "object" && !Array.isArray(urteil.lu) ? urteil.lu : { geste: urteil.lu === undefined ? null : urteil.lu };
+  const lu = { ...basis, ...extra, rueckbau: rueck };
+  if (urteil.statut === "PASS") {
+    if (!rueck || !rueck.ok) return { statut: "FAIL", lu, grund: `le geste est prouve, mais son RETRAIT ne se relit pas : ${(rueck && rueck.grund) || "retrait non joue"}` };
+    if (rueck.nichts) return { statut: "FAIL", lu, grund: "le geste est prouve, mais le retrait n a trouve AUCUNE maison d essai a detruire : le geste n aurait rien pose ?" };
+    return { statut: "PASS", lu };
+  }
+  const fin = !rueck ? " · rien n avait ete pose" : rueck.ok ? " · retrait fait et relu apres rechargement : aucune maison d essai ne reste"
+    : ` · ET LE RETRAIT A ECHOUE : ${rueck.grund}`;
+  return { statut: urteil.statut, lu, grund: `${urteil.grund}${fin}` };
+}
+
+// ------------------------------------------------------------
 //  LES SEJOURS — poser, lire, cliquer, dater.
 // ------------------------------------------------------------
 
@@ -804,13 +1002,13 @@ async function einquartieren(page, haus, { wer, von, bis = "", bettWaehlen = tru
   // 17.09 : 40 s, pas 10 — le second tour a joue cette carte pendant une
   // famine memoire (242 Mo libres) et le re-rendu de la carte a depasse les
   // dix secondes ; le motif dit desormais si un formulaire s est ouvert
-  // ailleurs (autre carte) ou nulle part.
+  // ailleurs (autre carte) ou nulle part. 24.09 : 240 s, la regle commune.
   const form = await abwarten(page, (t) => {
     const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
     const k = [...document.querySelectorAll(".uk-bereich .uk-karte")]
       .find((x) => n((x.querySelector(".uk-name") || {}).innerText).includes(t));
     return k && k.querySelector(".fgrid input[list=uk-manames]") ? { da: true } : null;
-  }, haus, 40);
+  }, haus, 240);
   if (!form) {
     const wo = await page.evaluate(() => {
       const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
@@ -818,7 +1016,7 @@ async function einquartieren(page, haus, { wer, von, bis = "", bettWaehlen = tru
       const karte = inp && inp.closest(".uk-karte");
       return { irgendwo: !!inp, karte: karte ? n((karte.querySelector(".uk-name") || {}).innerText).slice(0, 80) : null, karten: document.querySelectorAll(".uk-bereich .uk-karte").length };
     });
-    return { ok: false, etappe: "formular", auf, wo, grund: `le formulaire d occupation ne s est pas ouvert sur la carte « ${haus} » 40 s apres le clic sur « + einquartieren » (${wo.irgendwo ? `un formulaire est ouvert sur une AUTRE carte : « ${wo.karte} »` : `aucun input[list=uk-manames] sur la page, ${wo.karten} carte(s)`})` };
+    return { ok: false, etappe: "formular", auf, wo, grund: `le formulaire d occupation ne s est pas ouvert sur la carte « ${haus} » 240 s apres le clic sur « + einquartieren » (${wo.irgendwo ? `un formulaire est ouvert sur une AUTRE carte : « ${wo.karte} »` : `aucun input[list=uk-manames] sur la page, ${wo.karten} carte(s)`})` };
   }
 
   const gesetzt = {
@@ -865,14 +1063,15 @@ async function einquartieren(page, haus, { wer, von, bis = "", bettWaehlen = tru
   const klick = await formKlickPrim(page, { haus, form: "beleg" });
   if (!klick.ok) return { ok: false, etappe: "speichern", auf, gesetzt, klick, grund: klick.grund };
 
+  // 24.09 : attente PAR ELEMENT jusqu a 240 s (regle du bloc BE).
   const relu = await karteAbwarten(page, haus,
     (k) => k.da && (k.belegungen || []).length > vorZeilen.length
-      && (k.belegungen || []).some((b) => String(b.wer || "").includes(wer)), 25);
+      && (k.belegungen || []).some((b) => String(b.wer || "").includes(wer)), 240);
   const toasts = await toastsLesen(page);
   if (!relu.ok) {
     return { ok: false, etappe: "relecture", auf, gesetzt, klick, toasts, karte: relu.karte,
       zeilen_vorher: vorZeilen.length,
-      grund: `« ${klick.geklickt} » a ete clique et la carte « ${haus} » ne relit aucune nouvelle ligne pour « ${wer} » en 25 s`
+      grund: `« ${klick.geklickt} » a ete clique et la carte « ${haus} » ne relit aucune nouvelle ligne pour « ${wer} » en 240 s`
         + (toasts.length ? ` — toasts : ${JSON.stringify(toasts).slice(0, 220)}` : " — aucun toast") };
   }
   const zeilen = (relu.karte.belegungen || []).filter((b) => String(b.wer || "").includes(wer));
@@ -946,6 +1145,67 @@ async function zeileDatumSetzen(page, haus, belegungId, feld, wert) {
   }, { t: haus, id: belegungId, rang: feld === "von" ? 0 : 1, v: wert });
   await warten(1200);
   return r;
+}
+
+/** 24.09 — LE GESTE « + einquartieren » MESURE SUR LA MAISON D ESSAI.
+ *  (1) le geste, guetteur de toasts arme AVANT le clic ; (2) la ligne nee,
+ *  relue SANS recharger (attente par element, 240 s, dans `einquartieren`) ;
+ *  (3) les ecritures a zero (240 s), UN rechargement, et la MEME ligne relue
+ *  par son id — ses champs de date sont alors repeints par le magasin, pas
+ *  par notre frappe. Ne retire rien : le retrait est l affaire de l ancre. */
+async function einquartierenMessen(page, o, hausName, tag) {
+  const wer = `BE-UK Gast ${tag}`;
+  const bis = monatsEnde(tag);
+  await toastsHorchen(page);
+  await toastsHolen(page);
+  const pose = await einquartieren(page, hausName, { wer, von: tag, bis, bettWaehlen: true });
+  const toasts = await toastsHolen(page).catch(() => []);
+  if (!pose.ok) {
+    const bloque = /n est pas offert|ne s est pas ouvert|n offre pas|aucun lit|ferme/.test(String(pose.grund || ""));
+    const refus = (toasts || []).find((t) => t.typ === "err" || t.typ === "warn");
+    return { statut: bloque ? "BLOCKED" : "FAIL", lu: { haus: hausName, wer, von: tag, bis, toasts, ...pose },
+      grund: pose.grund + (refus ? ` — la porte a dit « ${refus.text} »` : "") };
+  }
+  const bettWert = pose.gesetzt.bett && pose.gesetzt.bett.gewaehlt;
+  // LA GRAMMAIRE DE LA LIGNE, telle que l app la declare (cellule d actions
+  // de la ligne, UnterkunftHaeuser.jsx, ancre `{darfIchSchreiben && (!b.bis`) :
+  // terme vide ⇒ « ↩ auszieht heute » ; terme pose ⇒ « ↺ Auszug zurücknehmen ».
+  const pruefen = (z, wann) => {
+    if (!z) return `${wann}, la carte « ${hausName} » ne porte aucune ligne pour « ${wer} »`;
+    if (z.von !== tag) return `${wann}, la ligne relit « von = ${z.von} » au lieu du ${tag} saisi`;
+    if (z.bis !== bis) return `${wann}, la ligne relit « bis = ${z.bis || "offen"} » au lieu du ${bis} saisi`;
+    if (bettWert && !String(z.bett || "").includes(bettWert)) {
+      return `${wann}, le lit « ${bettWert} » a ete choisi et la colonne 🛏 relit « ${z.bett} » (S98 : le lit etait ecrit et nulle part lu)`;
+    }
+    const kn = (z.knoepfe || []).map((b) => String(b.text || ""));
+    const aus = kn.some((t) => t.startsWith(IC.aus));
+    const kreis = kn.some((t) => t.startsWith(IC.kreis));
+    if (!kreis || aus) {
+      return `${wann}, le sejour porte un terme (${z.bis}) et sa ligne offre ${JSON.stringify(kn)} : la grammaire de l ecran veut « ↺ Auszug zurücknehmen » seul des qu un terme est pose (et « ↩ auszieht heute » seul quand il est vide)`;
+    }
+    if (!z.felder_editierbar) return `${wann}, les dates de la ligne sont rendues en TEXTE : le terme ne se corrige pas a l ecran pour ce compte`;
+    return null;
+  };
+  const z = pose.zeile;
+  const lu = { haus: hausName, wer, von: tag, bis, bett_gewaehlt: pose.gesetzt.bett, zeile: z, toasts,
+    geklickt: pose.klick.geklickt, im_bild: pose.klick.im_bild,
+    zeilen_vorher: pose.zeilen_vorher, zeilen_nachher: (pose.karte.belegungen || []).length };
+  const f1 = pruefen(z, "sans recharger");
+  if (f1) return { statut: "FAIL", lu, grund: f1 };
+
+  const zurueck = await neuLadenUndZurueck(page, o, "haeuser");
+  lu.schreibungen = zurueck.ecritures;
+  if (!zurueck.zurueck.ok) return { statut: "FAIL", lu, grund: `apres rechargement, l onglet Unterkünfte n est pas revenu : ${zurueck.zurueck.grund}` };
+  const nach = await karteAbwarten(page, hausName, (k) => (k.belegungen || []).some((b) => b.id === z.id), 240);
+  const zNach = (nach.karte && (nach.karte.belegungen || []).find((b) => b.id === z.id)) || null;
+  lu.zeile_nach_neuladen = zNach;
+  if (!zNach) {
+    return { statut: "FAIL", lu,
+      grund: `apres rechargement, la ligne de sejour ${z.id} n existe plus sur « ${hausName} » : l occupation n a pas quitte le navigateur (ecritures en vol avant le rechargement : ${JSON.stringify(zurueck.ecritures)})` };
+  }
+  const f2 = pruefen(zNach, "apres rechargement");
+  if (f2) return { statut: "FAIL", lu, grund: f2 };
+  return { statut: "PASS", lu };
 }
 
 // ------------------------------------------------------------
@@ -1113,47 +1373,53 @@ export const GESTE = {
   //  S135 · + einquartieren — loger quelqu un.
   //
   //  Le seul geste de cette carte qui passe par la MATRICE (commande
-  //  `unterkunftZuordnen`). On loge M01, sur un lit LIBRE, du jour au 31.10,
-  //  et on relit la LIGNE nee : son occupant, son lit, ses deux dates. La
-  //  ligne est NEUVE, donc ses champs de date naissent avec la valeur du
-  //  magasin — c est le seul cas de ce lot ou la relecture d un champ non
-  //  controle prouve quelque chose (voir le point 5 de l en-tete).
+  //  `unterkunftZuordnen`). On loge un NOM LIBRE marque, sur un lit LIBRE,
+  //  du jour au 31.10, dans une maison posee pour ce geste, et on relit la
+  //  LIGNE nee : son occupant, son lit, ses deux dates, et la porte que sa
+  //  grammaire lui donne ; puis la meme ligne APRES RECHARGEMENT ; puis le
+  //  RETRAIT (le 🗑 de la maison) et son absence apres rechargement.
+  //
+  //  24.09 — LE ROUGE DES TOURS 1 A 4 ETAIT UNE ASSERTION DE RECETTE, PAS UN
+  //  DEFAUT DE L APP. L ancienne ligne exigeait « ↩ auszieht heute » sur un
+  //  sejour pose AVEC un terme (31.10). La cellule d actions de la ligne
+  //  (UnterkunftHaeuser.jsx, ancre `{darfIchSchreiben && (!b.bis`) rend
+  //  « ↩ auszieht heute » quand `b.bis` est VIDE, et « ↺ Auszug
+  //  zurücknehmen » des qu il y a un terme — deux boutons exclusifs, dont la
+  //  presence EST l etat (point 6). La fiche d `unterkunft-auszieht-heute`
+  //  le dit aussi : « la Belegung doit avoir un `bis` vide ». Les quatre
+  //  tours ont relu exactement cela (« ↺ Auszug zurücknehmen » sur B1, B2,
+  //  B3, B4). On mesure donc la grammaire que l app declare : terme pose
+  //  ⇒ « ↺ » present et « ↩ » absent. Qu un sejour dont le terme est a
+  //  VENIR offre aussi « ↩ » est une question de conception, posee a part
+  //  (rapport du 24.09, « DÉCISION ») : elle ne se tranche pas ici.
   // ============================================================
   "unterkunft-einquartieren": async (page, o, g) => {
     const tag = (g && g.tag) || await heuteIso(page);
-    const haus = await hausSicherstellen(page, o, "belegung", tag, {
-      adresse: "Bettenhaus 1, 67655 Kaiserslautern", kontakt: "0631 222222",
-      km: 7, plaetze: 6, kostenMonat: 0, notiz: `${HERKUNFT} · Haus der vier Aufenthalte`,
+    const praefix = `BE-UK einquartieren ${tag}`;
+    const motif = (satz) => grundMitMarke("einquartieren", tag, satz);
+
+    // ① LA PORTE DE RETOUR, MESUREE AVANT DE POSER — sans elle, rien.
+    const tuer = await hausTuerMessen(page, o);
+    if (!tuer.ok) return { statut: "BLOCKED", lu: { tuer }, grund: `porte de retour absente, rien n a ete pose : ${tuer.grund}` };
+
+    // ② LES RESTES D UN TOUR COUPE avant son retrait : nos propres maisons de
+    // ce jour, detruites AVANT de poser (jamais rejouees par dessus).
+    const vorab = await hausProbeRueckbau(page, o, praefix, motif("Rest eines unterbrochenen Laufs, vor dem neuen Aufenthalt entfernt"));
+    if (!vorab.ok) return { statut: "BLOCKED", lu: { tuer: tuer.lu, vorab }, grund: `une maison d essai d un tour precedent ne se laisse pas retirer, rien de neuf n est pose : ${vorab.grund}` };
+
+    // ③ LA MAISON DE CE GESTE, puis ④ le geste mesure.
+    const haus = await hausProbeAnlegen(page, o, "einquartieren", tag, {
+      adresse: "Probeweg 1, 67655 Kaiserslautern", kontakt: "0631 222222",
+      km: 7, plaetze: 2, kostenMonat: 0, notiz: `${HERKUNFT} · Probe-Aufenthalt, wird im selben Geste wieder entfernt`,
     });
-    if (!haus.ok) return { statut: "BLOCKED", lu: haus, grund: `precondition absente — aucune maison ou loger : ${haus.grund}` };
+    const urteil = haus.ok
+      ? await einquartierenMessen(page, o, haus.name, tag)
+      : { statut: "BLOCKED", lu: { haus }, grund: `precondition absente — la maison d essai n a pas pu etre creee : ${haus.grund}` };
 
-    const wer = maName("m01");
-    const bis = "2026-10-31";
-    const pose = await einquartieren(page, haus.name, { wer, von: tag, bis, bettWaehlen: true });
-    if (!pose.ok) {
-      const bloque = /n est pas offert|ne s est pas ouvert|n offre pas|aucun lit|ferme/.test(String(pose.grund || ""));
-      return { statut: bloque ? "BLOCKED" : "FAIL", lu: { haus: haus.name, wer, von: tag, bis, ...pose }, grund: pose.grund };
-    }
-
-    const z = pose.zeile;
-    const lu = { haus: haus.name, wer, von: tag, bis, bett_gewaehlt: pose.gesetzt.bett,
-      zeile: z, toasts: pose.toasts, geklickt: pose.klick.geklickt, im_bild: pose.klick.im_bild,
-      zeilen_vorher: pose.zeilen_vorher, zeilen_nachher: (pose.karte.belegungen || []).length };
-    if (!z) return { statut: "FAIL", lu, grund: `la carte compte une ligne de plus mais aucune ne porte « ${wer} »` };
-    if (z.von !== tag) {
-      return { statut: "FAIL", lu, grund: `la ligne nee relit « von = ${z.von} » au lieu du ${tag} saisi` };
-    }
-    if (z.bis !== bis) {
-      return { statut: "FAIL", lu, grund: `la ligne nee relit « bis = ${z.bis || "offen"} » au lieu du ${bis} saisi` };
-    }
-    const bettWert = pose.gesetzt.bett && pose.gesetzt.bett.gewaehlt;
-    if (bettWert && !String(z.bett || "").includes(bettWert)) {
-      return { statut: "FAIL", lu, grund: `le lit « ${bettWert} » a ete choisi et la colonne 🛏 de la ligne relit « ${z.bett} » (S98 : le lit etait ecrit et nulle part lu)` };
-    }
-    if (!(z.knoepfe || []).some((b) => String(b.text || "").startsWith(IC.aus))) {
-      return { statut: "FAIL", lu, grund: `le sejour a ete pose avec un terme au ${bis} et sa ligne n offre pas « ↩ auszieht heute » : une occupation en cours doit porter sa porte de sortie (l.514)` };
-    }
-    return { statut: "PASS", lu };
+    // ⑤ LE RETRAIT, joue meme apres un rouge : toute maison du prefixe, puis
+    // la relecture qu il n en reste aucune.
+    const rueck = await hausProbeRueckbau(page, o, praefix, motif("Probe-Aufenthalt beendet, Haus und Belegung entfernt"));
+    return mitRueckbau(urteil, rueck, { tuer: tuer.lu, vorab_geloescht: vorab.geloescht });
   },
 
   // ============================================================
