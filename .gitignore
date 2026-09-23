@@ -108,3 +108,6 @@ outputs/
 **/Default/Local Storage/
 **/Default/Login Data*
 **/Default/Session Storage/
+
+# 23.09.2026 : sortie du Vorspiel de be-treiben (ligne entiere du verdict chefin-monat-oeffnen), regeneree a chaque tour
+docs/AUTOPILOT/VT2609/PROBE/.vorspiel-monat.json
