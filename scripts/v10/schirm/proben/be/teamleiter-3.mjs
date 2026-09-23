@@ -812,7 +812,17 @@ export const GESTE = {
     const hin = await zumLn();
     if (!hin.ok) return { statut: "BLOCKED", lu: { navigation: hin.wo, segment: hin.seg || null }, grund: hin.grund };
 
-    const box = (await boxAbwarten(null, 12)).wert;
+    // 24.09.2026 — LA BOX DU MOYEU, PAR SON TITRE, ET AUCUNE AUTRE. La recette
+    // prenait la premiere box de l ecran qui offrait le bouton : une box de la
+    // campagne aurait recu une reclamation (cloche `ln_angefordert` chez ses
+    // hommes, « kritisch » des la premiere relance), que ce profil ne peut
+    // pas reprendre — la reclamation ne se ferme qu a l arrivee d un LN
+    // (`lnAnfrageRepository.erledigen`), et le Teamleiter n a pas la porte de
+    // depot. La cible est l Anforderungskasten que le lot einsatzleiter-2
+    // pose le vendredi, sans m01, et que les lots lnb ne servent jamais
+    // (contrat du 24.09). Attente par element, 240 s.
+    const ANF_TITEL = "BE-EL2 Anforderungskasten";
+    const box = (await boxAbwarten(ANF_TITEL, 240)).wert;
     if (!box) {
       const lage = await page.evaluate(() => {
         const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
@@ -828,7 +838,7 @@ export const GESTE = {
         };
       });
       return { statut: "BLOCKED", lu: { navigation: hin.wo, segment: hin.seg, lage },
-        grund: "aucune Baustellenbox de la semaine affichee ne porte de bouton de reclamation (un `button.btn-mini` commencant par « 📨 » et SANS attribut title, dans une `.ln-panel .rowbtns`). Ce bouton n existe que sur une box `needsLn`, avec ou sans depot (LnManagementView.jsx l.772 et l.789) ; « 📨 Team anschreiben », qui commence par le meme pictogramme, porte toujours un `title` et est un AUTRE geste. Precondition a fabriquer : une box de la semaine affichee qui attend encore son LN" };
+        grund: "aucune box « BE-EL2 Anforderungskasten » (moyeu du lot einsatzleiter-2, vendredi, sans m01, jamais servie par les lots lnb) ne porte de bouton de reclamation en 240 s — precondition : la mesure « be_el2_hub » du lot einsatzleiter-2. Detail du bouton cherche : (un `button.btn-mini` commencant par « 📨 » et SANS attribut title, dans une `.ln-panel .rowbtns`). Ce bouton n existe que sur une box `needsLn`, avec ou sans depot (LnManagementView.jsx l.772 et l.789) ; « 📨 Team anschreiben », qui commence par le meme pictogramme, porte toujours un `title` et est un AUTRE geste. Precondition a fabriquer : une box de la semaine affichee qui attend encore son LN" };
     }
 
     const nadel = (box.titel || "").split("·")[0].trim();
@@ -872,8 +882,8 @@ export const GESTE = {
     // (B) La porte peut mettre une a trois minutes sous le balayage : on
     // attend son toast par element avant de relire, et on ne recharge pas.
     const toasts = await toastAbwarten(page, 200);
-    const nachKnopf = (await boxAbwarten(nadel, 20)).wert;
-    await schreibungenAbwarten(page, 120);
+    const nachKnopf = (await boxAbwarten(nadel, 240)).wert;
+    await schreibungenAbwarten(page, 240);
 
     // (2) LE COMPTE D APRES.
     const nachher = await lnSpuren(nadel, 25);
@@ -890,8 +900,16 @@ export const GESTE = {
       journal_gewachsen: gewachsen,
     };
     if (!nachKnopf) {
-      return { statut: "FAIL", lu, grund: "apres le clic, la box ne rend plus son bouton de reclamation (« 📨 » sans title) en 20 s : le panneau a disparu au lieu de rendre « Erneut erinnern »" };
+      return { statut: "FAIL", lu, grund: "apres le clic, la box ne rend plus son bouton de reclamation (« 📨 » sans title) en 240 s : le panneau a disparu au lieu de rendre « Erneut erinnern »" };
     }
+    // LE RETRAIT N EST PAS A CE PROFIL, ET ON LE DIT (24.09.2026). Une
+    // reclamation ne se ferme qu a l arrivee d un LN sur sa box
+    // (`lnAnfrageRepository.erledigen`, appele par le depot) ; le Teamleiter
+    // n a pas la porte de depot (domaine `ln` : master, chefin, lnb), et la
+    // cascade du Kasten ne purge pas `state:lnanfragen`. Le residu est donc
+    // nomme : une reclamation ouverte sur l Anforderungskasten du moyeu, et
+    // ses cloches chez l homme qui y est pose.
+    lu.rueckweg = "reclamation ouverte sur « BE-EL2 Anforderungskasten » : elle ne se ferme que par un depot LN (profil ln) ; ni ce profil ni la cascade du Kasten ne la retirent";
     if (gewachsen) return { statut: "PASS", lu };
     if (toasts.some((t) => KOLLISION.test(t.text))) {
       return { statut: "BLOCKED", lu, grund: "collision d ecriture sur la liste des reclamations : la reprise a renonce (REZEPTE §6)" };

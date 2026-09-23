@@ -179,6 +179,33 @@ function betragAus(txt) {
 
 const gleich = (a, b) => a != null && b != null && Math.abs(Number(a) - Number(b)) < 0.005;
 
+/** LA CHAINE « S » (BE-KS1-S) — DANGER CONNU DU 24.09.2026, PAS ENCORE SEMEE.
+ *
+ *  `sorgeFuerOffeneRueckzahlung` (frei[0], puis soldees[0] en repli) et
+ *  « ↩ Rückzahlung anfordern » (faelle[0]) prenaient JUSQU ICI la premiere
+ *  creance, la premiere quittance ou le premier cas trouve a l ecran, SANS
+ *  filtrer par proprietaire : ce sont des objets de la campagne VT2609, donc
+ *  de l argent reel (un Vorschuss verse, une retenue proposee, un
+ *  remboursement deja encaisse). Une carte de la campagne s y trouve aussi
+ *  souvent qu une carte de ce lot, et rien ne les distinguait.
+ *
+ *  La semence prevue (hors de ce lot, plan a Wilfrid) est la chaine
+ *  « BE-KS1-S » : un Vorschlag non nul sur la Schicht BE-EL2 du 09.10 de m01,
+ *  accepte, puis la Schicht passee « Storniert » par l einsatzleiter
+ *  (`.k2-foot select.st-sel`) — ce Storno fait naitre le « cas reconnu », donc
+ *  la creance. Tant qu elle n est pas posee, AUCUNE carte ne doit passer ce
+ *  filtre : `S_BETRAG` reste `null` et `nurKetteS` rend toujours faux, ce qui
+ *  BLOQUE plutot que de saisir un objet trouve. */
+const S_MITARBEITER = "m01";
+// A renseigner UNE SEULE FOIS la chaine BE-KS1-S posee : le montant exact de
+// la Freigabe marquee (celle du Vorschlag accepte sur BE-EL2 09.10). Tant
+// qu il vaut `null`, `nurKetteS` ne peut jamais correspondre a une carte.
+const S_BETRAG = null;
+/** Une carte (creance, quittance ou cas reconnu) est-elle CELLE de la chaine
+ *  S, et elle seule ? Nom ET montant, tous les deux : un homonyme ou un
+ *  montant qui coincide par hasard ne suffit pas. */
+const nurKetteS = (c) => !!c && c.name === S_MITARBEITER && S_BETRAG != null && gleich(c.betrag, S_BETRAG);
+
 /** Relit en boucle jusqu a ce que `pruefung` soit vraie, ou jusqu au cap. Une
  *  ecriture Kraftstoff passe par le journal puis l archive : la carte peut
  *  mettre des dizaines de secondes a bouger (REZEPTE §7.14). */
@@ -791,14 +818,26 @@ async function wiederOeffnenTun(page, o, karte, grundText) {
  *  Rend { ok, karte, artAlt, vorbedingung, grund }. */
 async function sorgeFuerOffeneRueckzahlung(page, o, g, { was = "Vorbedingung", ausser = [], darfWiederOeffnen = false } = {}) {
   const alles = await rueckAlles(page);
-  const frei = (alles.offen || []).filter((c) => !ausser.includes(`${c.name}|${c.betrag}`));
+  // 24.09.2026 — LE FILTRE PAR PROPRIETAIRE, AVANT TOUTE AUTRE CHOSE. Une
+  // creance ouverte de la campagne n est PAS un objet que ce lot peut
+  // trancher au hasard : c est de l argent reel d un salarie que ce lot n a
+  // pas seme. Seule la creance de la chaine S (nom + montant de la Freigabe
+  // marquee) est prise ; s il y en a plusieurs, c est une ambiguite qui
+  // refuse aussi (unicite exigee) plutot qu un choix au hasard.
+  const brut = (alles.offen || []).filter((c) => !ausser.includes(`${c.name}|${c.betrag}`));
+  const frei = brut.filter(nurKetteS);
+  if (frei.length > 1)
+    return { ok: false, alles,
+      grund: `${frei.length} creance(s) ouverte(s) portent A LA FOIS le nom « ${S_MITARBEITER} » et le montant de la chaine S :`
+        + " l unicite exigee par ce filtre n est pas respectee, et ce lot ne devine pas laquelle est la sienne — BLOCKED plutot qu un choix au hasard" };
   if (frei.length)
     return { ok: true, karte: frei[0], artAlt: null, gefertigt: false,
-      vorbedingung: "aucune : une creance etait deja ouverte" };
+      vorbedingung: "aucune : la creance de la chaine « BE-KS1-S » (nom + montant de la Freigabe marquee) etait deja ouverte" };
 
-  const manque = `aucune creance ouverte (« ⏳ OFFENE RÜCKZAHLUNGEN » : ${(alles.offen || []).length} carte(s))`
+  const manque = `aucune creance ouverte DE LA CHAINE « BE-KS1-S » (« ⏳ OFFENE RÜCKZAHLUNGEN » : ${brut.length} carte(s), toutes du monde ou d une autre chaine)`
     + ` : un cas NEUF nait d une Schicht Storniert/Ausfall ou d un homme retire du plan, c est-a-dire d un geste de l Einsatzleitung,`
-    + ` et le profil kraftstoff n a le Wochenplan qu en LECTURE (roles.js l.60, l.233)`;
+    + ` et le profil kraftstoff n a le Wochenplan qu en LECTURE (roles.js l.60, l.233). Ce lot ne prend plus JAMAIS la premiere creance trouvee :`
+    + ` une creance de la campagne est de l argent reel qu il n a pas seme (danger releve le 24.09.2026)`;
 
   if (!darfWiederOeffnen)
     return { ok: false, alles,
@@ -818,9 +857,17 @@ async function sorgeFuerOffeneRueckzahlung(page, o, g, { was = "Vorbedingung", a
       grund: `${manque}, et aucune quittance rouvrable ET reclosable a l identique dans « ✓ ERLEDIGTE »`
         + ` (${alles.erledigt === null ? "section absente, donc aucune creance soldee" : alles.erledigt.length + " carte(s), sans bouton « ↩ » ou sans maniere lisible sur la pastille verte"})` };
 
-  // La marque du lot d abord : revenir sur son propre objet.
+  // La marque du lot d abord : revenir sur son propre objet. 24.09.2026 —
+  // A DEFAUT, JAMAIS soldees[0] : rouvrir une quittance de la campagne
+  // rappelle un salarie pour un argent deja rentre. Seule la chaine S est un
+  // repli acceptable ; sans elle, BLOCKED.
   const meine = soldees.filter((c) => (c.historie || []).some((h) => h.includes(PRAEFIX)));
-  const cible = meine[0] || soldees[0];
+  const cible = meine[0] || soldees.find(nurKetteS) || null;
+  if (!cible)
+    return { ok: false, alles,
+      grund: `${manque}, et aucune quittance DE CE LOT NI DE LA CHAINE « BE-KS1-S » n est rouvrable ET reclosable a l identique`
+        + ` dans « ✓ ERLEDIGTE » (${soldees.length} quittance(s) rouvrable(s) au total, toutes du monde ou d une autre chaine —`
+        + " danger releve le 24.09.2026 : ce lot ne rouvre plus une quittance au hasard)" };
   const grundText = motiv(g, `${was} wieder geoeffnet`);
   const r = await wiederOeffnenTun(page, o, cible, grundText);
   if (!r.ok) return { ok: false, grund: `la porte « ↩ Rückzahlung wieder öffnen » n a pas rendu la creance de « ${cible.name} » a la file : ${r.grund}` };
@@ -1439,16 +1486,27 @@ export const GESTE = {
     if (!prep.ok) return { statut: "BLOCKED", grund: prep.grund };
 
     const vorher = await rueckAlles(page);
-    const faelle = vorher.faelle || [];
+    const tousLesFaelle = vorher.faelle || [];
+    // 24.09.2026 — MEME DANGER, MEME FILTRE que sorgeFuerOffeneRueckzahlung.
+    // « faelle[0] » (ou « octobre d abord ») prenait N IMPORTE QUEL cas
+    // reconnu, y compris ceux de la campagne VT2609 : declencher « ↩
+    // Rückzahlung anfordern » dessus fabrique une demande de remboursement
+    // contre un salarie que rien de ce lot n a decide. Seul le cas de la
+    // chaine S est vise ; ambigu ou absent, BLOCKED.
+    const faelle = tousLesFaelle.filter(nurKetteS);
+    if (faelle.length > 1)
+      return { statut: "BLOCKED", lu: { erkannte_faelle_gesamt: tousLesFaelle.length, erkannte_faelle_chaine_s: faelle.length },
+        grund: `${faelle.length} cas reconnus portent A LA FOIS le nom « ${S_MITARBEITER} » et le montant de la chaine S :`
+          + " l unicite exigee par ce filtre n est pas respectee — BLOCKED plutot qu un choix au hasard sur un cas de la campagne" };
     if (!faelle.length)
-      return { statut: "BLOCKED", lu: { erkannte_faelle: 0, offene: (vorher.offen || []).length, erledigte: vorher.erledigt === null ? null : vorher.erledigt.length },
-        grund: "la section « 🔎 ERKANNTE FÄLLE — GELD MUSS ZURÜCK » est vide (« Kein offener Fall — alles sauber. ») :"
+      return { statut: "BLOCKED", lu: { erkannte_faelle: tousLesFaelle.length, erkannte_faelle_chaine_s: 0, offene: (vorher.offen || []).length, erledigte: vorher.erledigt === null ? null : vorher.erledigt.length },
+        grund: `aucun cas reconnu DE LA CHAINE « BE-KS1-S » (${tousLesFaelle.length} cas au total, tous du monde ou d une autre chaine) :`
           + " un cas nait d une Schicht Storniert / Ausfallschicht, d un homme retire du plan, d un Kasten supprime ou d une Schicht « nicht durchgeführt »,"
           + " c est-a-dire d un geste de l Einsatzleitung ou de la Durchführung — le profil kraftstoff n a le Wochenplan qu en LECTURE (roles.js l.60, l.233)."
+          + " Ce lot ne prend plus JAMAIS le premier cas trouve : un cas de la campagne est de l argent reel qu il n a pas seme (danger releve le 24.09.2026)."
           + " Un cas deja demande ou deja solde ne reapparait jamais ici (logic.js l.1283)" };
 
-    // Octobre d abord quand le choix existe : le mois de septembre est clos.
-    const cible = faelle.find((c) => /\.10\.(?:26|2026)\b/.test(c.txt)) || faelle[0];
+    const cible = faelle[0];
     if (cible.betrag == null)
       return { statut: "FAIL", lu: { carte: cible.txt }, grund: "la carte du cas reconnu ne porte aucun montant lisible dans sa pastille rouge" };
 
@@ -1703,9 +1761,16 @@ export const GESTE = {
           + ` Ce qui manque : une Rückzahlung deja soldee, c est-a-dire un cycle mene a son terme par la Verwaltung` };
 
     // La marque du lot d abord : revenir sur son propre objet plutot que d en
-    // toucher un neuf.
+    // toucher un neuf. 24.09.2026 — A DEFAUT, JAMAIS soldees[0] : rouvrir une
+    // quittance de la campagne rappelle un salarie pour un argent deja
+    // rentre. Seule la chaine S est un repli acceptable ; sans elle, BLOCKED.
     const meine = soldees.filter((c) => (c.historie || []).some((h) => h.includes(PRAEFIX)));
-    const cible = meine[0] || soldees[0];
+    const cible = meine[0] || soldees.find(nurKetteS) || null;
+    if (!cible)
+      return { statut: "BLOCKED", lu: { offen: (alles.offen || []).length, erledigt: alles.erledigt === null ? null : alles.erledigt.length, soldees_rouvrables: soldees.length },
+        grund: `aucune quittance DE CE LOT NI DE LA CHAINE « BE-KS1-S » n est rouvrable ET reclosable a l identique`
+          + ` (${soldees.length} quittance(s) rouvrable(s) au total dans « ✓ ERLEDIGTE », toutes du monde ou d une autre chaine —`
+          + " danger releve le 24.09.2026 : ce lot ne rouvre plus une quittance au hasard, une reouverture rappelle un salarie pour un argent deja rentre)" };
     const artAlt = cible.art;
     const historieVorher = cible.historie.length;
     const grundText = motiv(g, "Rueckzahlung wieder geoeffnet");

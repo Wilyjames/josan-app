@@ -2607,6 +2607,13 @@ export const GESTE = {
           + (toasts.length ? ` · l'écran a répondu : « ${toasts.join(" · ").slice(0, 200)} »` : ""),
       };
     }
+    // LE RETRAIT N EST PAS A CE PROFIL, ET ON LE DIT. Une reponse envoyee ne
+    // se reprend pas depuis la Durchführung ; le cas « BE-LOHN-S68 » est un
+    // objet du lot lohn-1, qui le referme lui-meme (« geklärt », puis « für
+    // Lohn freigeben » ou « ✕ Fall verwerfen », lohn-2 `fallAufraeumen`).
+    // Tant qu il reste ouvert il retient la Freigabe et la cloture d octobre
+    // (klaerung.js#offeneFaelleImMonat) : c est ecrit ici pour le pupitre.
+    lu.rueckweg = `cas « ${LOHN_MARKE} » du lot lohn-1 : sa fermeture appartient au profil lohn (lohn-2, fallAufraeumen), pas a l Einsatzleitung`;
     return { statut: "PASS", lu };
   },
 
@@ -2652,18 +2659,48 @@ export const GESTE = {
       };
     }
 
-    const p = vorher.panels[0];
+    // 24.09.2026 — ON NE REPOND QU AU CAS DU LOT LOHN. La recette prenait le
+    // PREMIER panneau de la section : un cas de la campagne au statut
+    // « Frage gesendet » aurait recu une reponse ecrite par la sonde, et
+    // l Einsatzleitung n a aucune porte pour la reprendre. Le cas du lot
+    // lohn-1 porte une marque STABLE dans sa question (« BE-LOHN-S68 »,
+    // `lohn-klaerung-fragen`) : c est elle, et elle seule, qui designe la
+    // cible — relue dans l identite du panneau (question entiere + texte).
+    const LOHN_MARKE = "BE-LOHN-S68";
+    const pi = vorher.panels.findIndex((x) => `${x.frage || ""} ${x.text || ""}`.includes(LOHN_MARKE));
+    if (pi < 0) {
+      return {
+        statut: "BLOCKED",
+        lu: { woche: an.woche.spanne, panels: vorher.panels.map((x) => ({ kopf: x.kopf, frage: x.frage })) },
+        grund: `la section « KLÄRUNGEN DES LOHNBÜROS » porte ${vorher.panels.length} cas, mais AUCUN ne porte la marque « ${LOHN_MARKE} » `
+          + "du lot lohn-1 (`lohn-klaerung-fragen`, cas stable de `fallSichern`) : ce sont des cas de la campagne, et y repondre "
+          + "ecrirait une reponse de l Einsatzleitung que ce profil ne peut pas reprendre. Precondition : le lot lohn joue "
+          + "« lohn-klaerung-fragen » (cas « BE-LOHN-S68 » au statut « Frage gesendet »), au tour precedent puisque lohn passe apres einsatzleiter.",
+      };
+    }
+    const p = vorher.panels[pi];
     const identitaet = panelIdentitaet(p);
     const gleicheVorher = gleicheZaehlen(vorher, identitaet);
-    const oeffnen = await klaerungAntworten(page, "⚖", 0, null, "oeffnen");
+    const oeffnen = await klaerungAntworten(page, "⚖", pi, null, "oeffnen");
     if (!oeffnen.ok) return { statut: "BLOCKED", lu: { panel: p }, grund: `« 💬 Antworten » : ${oeffnen.grund}` };
-    await warten(900);
-    const antwort = `${MOTIF} — die Schicht wurde geleistet, die Feststellung ist in der Durchführung nachgetragen.`;
-    const schreiben = await klaerungAntworten(page, "⚖", 0, antwort, "schreiben");
+    // L editeur s attend par element (le textarea du panneau), 240 s au plus.
+    const editeurDa = await (async () => {
+      const t0 = Date.now();
+      for (;;) {
+        const s = await klaerungPanels(page, "⚖");
+        const q = s.da ? s.panels.find((x) => panelIdentitaet(x) === identitaet && x.editor) : null;
+        if (q) return true;
+        if (Date.now() - t0 > 240000) return false;
+        await warten(500);
+      }
+    })();
+    if (!editeurDa) return { statut: "FAIL", lu: { panel: p, oeffnen }, grund: "« 💬 Antworten » a ete clique et l editeur de reponse (textarea) ne parait pas en 240 s" };
+    const antwort = `${MOTIF} · ${LOHN_MARKE} — die Schicht wurde geleistet, die Feststellung ist in der Durchführung nachgetragen.`;
+    const schreiben = await klaerungAntworten(page, "⚖", pi, antwort, "schreiben");
     if (!schreiben.ok) return { statut: "FAIL", lu: { panel: p, oeffnen }, grund: schreiben.grund };
     await warten(400);
     await toastTexte(page);
-    const senden = await klaerungSenden(page, "⚖", 0);
+    const senden = await klaerungSenden(page, "⚖", pi);
     if (!senden.ok) return { statut: "FAIL", lu: { panel: p, oeffnen, schreiben }, grund: senden.grund };
 
     // L'EFFET : le cas passe « Antwort erhalten » (lohn/klaerung.js l.533) et
@@ -2673,7 +2710,8 @@ export const GESTE = {
     let nach = vorher;
     const toasts = [];
     const depart = Date.now();
-    for (let k = 0; k < 100; k++) {
+    // Attente par element, 240 s au plus (regle du bloc BE, 24.09).
+    while (Date.now() - depart < 240000) {
       await warten(900);
       nach = await klaerungPanels(page, "⚖");
       for (const x of await toastsHolen(page).catch(() => [])) { const txt = norm(x.text); if (txt) toasts.push(txt); }
@@ -2972,3 +3010,10 @@ export const GESTE = {
     return { statut: "PASS", lu };
   },
 };
+
+// 24.09.2026 — LES PORTES DE LA DURCHFÜHRUNG, PRETEES AU LOT 4. L ancre
+// « einsatzleiter-fg-fahrer-fehlt » pose et retire un constat sur la Schicht
+// de SON Kasten d essai : elle passe par les memes mesures que ce lot (clic
+// mesure, boite remplie, pastille ET toast attendus), au lieu d en recopier
+// une seconde version qui deriverait.
+export { zumDurchBrett, durchZeilen, zeilenKlick, konstatAbwarten, konstatGrund, frageAntworten, frageAbbrechen };

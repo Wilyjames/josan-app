@@ -225,6 +225,13 @@ const N = (s) => String(s || "").replace(/\s+/g, " ").trim();
 /** Le mot de passage des motifs et des noms de ce lot : le Verlauf du staging
  *  doit se relire sans deviner qui a ecrit quoi. */
 const MARKE = "VT2609 BE verwaltung";
+/** 24.09.2026 — LA DECISION N°33 DU PUPITRE, NOMMEE LA OU ELLE BLOQUE. Semer une
+ *  piece a echeance proche (m15, « VT2609-BE-DOK4 ») rendrait la fonction
+ *  jouable, mais la cloche « Dokument läuft ab — bitte neues Dokument
+ *  hochladen » (id `unterlage-angefordert:<dokId>`) resterait pour toujours
+ *  dans la messagerie d un homme reel : rien ne l efface. Rien n est seme ni
+ *  reclame ici avant la decision. */
+const ENTSCHEIDUNG_33 = "DECISION DU PUPITRE n°33 (rapport de conception) : semer une piece BE a echeance proche sur m15 laisserait dans sa messagerie une cloche « Dokument läuft ab » que rien n efface — a trancher par Wilfrid";
 const MOTIF = (quoi) => `${MARKE} — ${quoi}`;
 
 /** Les toasts affiches (App.jsx : `data-testid="toast"`, `data-typ`). */
@@ -1289,11 +1296,19 @@ export const GESTE = {
           fenster_tage: ABLAUF_FENSTER_TAGE, bilanz: dz.bilanz,
           pruefung_reiter: abgelaufen.reiter ? abgelaufen.label : null,
           abgelaufen_gelistet: (abgelaufen.eintraege || []).map((e) => `${e.name} · ${e.zeile}`) },
-        grund: mitTraeger
+        grund: `${ENTSCHEIDUNG_33}. ` + (mitTraeger
           ? `les ${mitTraeger} piece(s) a porteur ouvertes ici sont toutes VALIDES (echeances lues : ${mitDatum.map((g) => g.gueltig_bis || "ohne Ablaufdatum").join(", ")}) : reclamer l une d elles enverrait a un homme reel la cloche « Dokument läuft ab — bitte neues Dokument hochladen » (titre ecrit en dur ; chercher ce titre dans datencenter/repository.js) sur un papier qui ne se perime pas encore. Le « Quand » de la fiche est une echeance passee ou proche (${ABLAUF_FENSTER_TAGE} jours). ${abgelaufen.reiter ? `L onglet « ${abgelaufen.label} » de la section PRÜFUNG nomme ${(abgelaufen.eintraege || []).length} piece(s) echue(s), mais aucune d elles n a de porteur (traegerVon exige herkunft.view === "stamm")` : "La section PRÜFUNG ne rend AUCUN onglet « ⏳ abgelaufen » : aucune piece de la maison n est echue"}. La precondition — un Schein echu ou proche de l etre, PORTE par un Mitarbeiter — n existe pas dans ce monde ; elle se seme dans la Personalakte (Dokumente & Scheine › ＋ Dokument, champ « Ablaufdatum »), et ce lot ne la fabrique pas : un document non controle BLOQUE la planification et la liberation du salaire de cet homme (chercher la garde des documents manquants dans VerwaltungBereich), donc il casserait la campagne pour les autres lots`
-          : `aucune des ${geprueft.length} pieces ouvertes ne rend le bouton [data-testid^="pruef-anfordern-"] : le centre ne montre, sous ce compte et en portee « Ganzes Haus », aucune piece dont l origine soit la Personalakte (traegerVon exige herkunft.view === "stamm") — sans porteur, le bouton n existe pas` };
+          : `aucune des ${geprueft.length} pieces ouvertes ne rend le bouton [data-testid^="pruef-anfordern-"] : le centre ne montre, sous ce compte et en portee « Ganzes Haus », aucune piece dont l origine soit la Personalakte (traegerVon exige herkunft.view === "stamm") — sans porteur, le bouton n existe pas`) };
     }
 
+    // 24.09.2026 — DECISION N°33 EN ATTENTE : aucune reclamation sur une piece
+    // qui n est pas un objet du bloc BE. Une piece de la campagne arrivee a
+    // echeance ferait partir la cloche ineffacable chez son porteur reel.
+    if (!/BE-DOK/.test(`${JSON.stringify(ziel)} ${JSON.stringify(dialog || {})}`)) {
+      await pruefDialogSchliessen(page);
+      return { statut: "BLOCKED", lu: { ziel, dialog, faelligkeit, wie_gefunden: wieGefunden },
+        grund: `${ENTSCHEIDUNG_33}. La piece a echeance trouvee (« ${ziel.name} », ${faelligkeit && faelligkeit.tage != null ? `${faelligkeit.tage} jour(s)` : "echeance lue"}) n est pas un objet du bloc BE : elle n est pas reclamee.` };
+    }
     const grund = MOTIF("reclamation de la piece a son porteur, controle d ecran");
     const t0 = await toasts(page);
     const clic = await page.evaluate(() => {

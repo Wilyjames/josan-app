@@ -222,6 +222,10 @@ import { naviZu } from "../_a9-navi.mjs";
 /** Le marqueur des objets que ce lot fabrique pour avoir quelque chose a
  *  juger. Stable a dessein : rejouer le lot ne doit pas doubler les lignes. */
 const MARKE = "BE-GF2";
+/** 24.09.2026 — LA DECISION N°4 DU PUPITRE (meme question que la n°3 du lot
+ *  einsatzleiter-4) : accorder un Urlaub sur la Schicht du moyeu BE-EL2
+ *  decompte un jour du compte de conges de m01 et change sa paie d octobre. */
+const ENTSCHEIDUNG_4 = "DECISION DU PUPITRE n°4 (rapport de conception, avec la n°3) : semer un Urlaub GENEHMIGT sur la Schicht du moyeu BE-EL2 decompte un jour du compte de conges de m01 et change sa paie d octobre jusqu a son retour — a trancher par Wilfrid avant tout semis";
 
 /** Le numero du lancement — meme forme que chez le lot PM (projektmanager-1
  *  `LAUF`). Il ne sert QUE la ou l objet fabrique finit dans un etat sans
@@ -2492,7 +2496,7 @@ export const GESTE = {
     let lu = erst.lu;
     if (!lu.da) {
       return { statut: "BLOCKED", lu,
-        grund: "la section « EINSATZ FREIGEBEN — GENEHMIGTER URLAUB TRIFFT GEPLANTE SCHICHT » n'est pas rendue en 40 s"
+        grund: ENTSCHEIDUNG_4 + ". la section « EINSATZ FREIGEBEN — GENEHMIGTER URLAUB TRIFFT GEPLANTE SCHICHT » n'est pas rendue en 40 s"
           + (lu.skelett ? " (le squelette de chargement est encore a l'ecran)" : " (l'ecran est rendu, la section n'existe simplement pas)")
           + ". CE N'EST PAS UN DEFAUT : `EinsatzFreigaben` rend `null` tant qu'aucune Freigabe n'existe (AbwesenheitenView.jsx, chercher `if (!offen.length && !entschieden.length) return null`), et `urlaubFreigaben` est ECRIT par une seule porte — `einsatzFreigabeAnfordern` (verwaltung/repository.js), appelee depuis src/legacy/App.jsx a l endroit ou `freigabeAnfordern` lit `einsaetzeImZeitraum` (greppable par ces deux noms) quand un Urlaub-Antrag est GENEHMIGT pour un homme qui a des Schichten planifiees dans la periode (`einsaetzeImZeitraum`)."
           + " CE LOT NE PEUT PAS LA SEMER : approuver un Urlaub decompte les jours de conges d'un homme reel (`urlaubVerbuchen`) et sort ensuite un homme de ses Schichten — c'est le monde de la campagne, pas un objet du lot (ordre du 13.09)."
@@ -2527,11 +2531,19 @@ export const GESTE = {
 
     // Precondition fabriquee a l'ecran, du cote qui ne bouge rien.
     if (!ziel) {
-      const auf = (lu.offen || []).find((k) => k.kannEntscheiden);
+      // 24.09.2026 — SEUL LE CAS DU MOYEU SE TRANCHE (decision n°4 en attente) :
+      // m01 sur une Schicht du Probekasten BE-EL2. Un conge de la campagne
+      // n est jamais decide ici, meme « du cote qui ne bouge rien » : la
+      // reprise efface le motif et le nom du decideur d origine.
+      const istHubFall = (k) => String(k.texte || "").includes("M01 Jonas Weber") && /BE-EL2/.test(String(k.texte || ""));
+      const auf = (lu.offen || []).find((k) => k.kannEntscheiden && istHubFall(k));
       if (!auf) {
         const fremde = (lu.entschieden || []).filter((z) => z.rueckweg).length;
+        const offeneFremde = (lu.offen || []).filter((k) => k.kannEntscheiden).length;
         return { statut: "BLOCKED", lu,
-          grund: "aucune demande ouverte n'offre ses deux boutons de decision : le lot n'a rien a trancher, donc rien a reprendre."
+          grund: ENTSCHEIDUNG_4 + ". "
+            + (offeneFremde ? `${offeneFremde} demande(s) ouverte(s) offrent leurs boutons, mais aucune n est celle du moyeu (M01 Jonas Weber sur une Schicht « BE-EL2 ») : des conges de la campagne, que ce lot ne tranche pas. ` : "")
+            + "aucune demande ouverte du moyeu n'offre ses deux boutons de decision : le lot n'a rien a trancher, donc rien a reprendre."
             + (fremde
               ? ` ${fremde} decision(s) tranchee(s) portent bien « ↩ Entscheidung zurücknehmen », mais AUCUNE ne porte la marque « ${MARKE} » : ce sont des decisions du monde. Les reprendre effacerait leur motif et le nom de leur decideur (einsatzFreigabeZurueckziehen remet grund, entschiedenVon et entschiedenAm a null) sans qu'aucun geste puisse les reposer a l'identique — interdit du 13.09.`
               : "")

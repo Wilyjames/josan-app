@@ -54,15 +54,35 @@
 //     L absence telephonique (①) est posee les 12 et 13.10, la Belegung (⑤)
 //     du 08 au 10.10 : hors de la fenetre 24.09 au 07.10, donc hors des
 //     comptes de l oracle.
-//     LE CHOIX N EXISTE PAS POUR ⑦ : un Vorschlag de covoiturage ne se
-//     calcule que sur un jour ou des hommes partagent deja un chantier, donc
-//     DANS la campagne. La FG confirmee y reste, et la fiche dit ce qu elle
-//     change (moins de Tank-Anfragen le jour meme, une ligne de Statistik).
-//     Ce lot ne pretend donc PAS laisser le monde joue tel qu il l a trouve —
-//     il pose des faits neufs, marques et retrouvables, et n en defait aucun.
+//     24.09.2026 — LE CHOIX EXISTE DESORMAIS POUR ⑦ ET ⑧. Le moyeu du lot 2
+//     (`beHubSichern`) pose le Probekasten BE-EL2 le jeudi qui suit le jour
+//     du geste, avec m01 (fz-05) et m02 confirmes : ⑦ y confirme puis RETIRE
+//     sa Fahrgemeinschaft, et ⑧ seme sur son propre Kasten d essai un jour
+//     passe, lit la cascade, puis retire constat, Fahrt et Kasten. Aucune des
+//     deux ne touche plus un equipage de la campagne, et chaque PASS depend
+//     de la relecture de son retrait, apres un rechargement.
 // ============================================================
-import { warten, maName, schreibungenAbwarten } from "../_vt2609-kampagne.mjs";
+import { warten, maName, schreibungenAbwarten, norm, DATENSATZ } from "../_vt2609-kampagne.mjs";
 import { naviZu } from "../_a9-navi.mjs";
+import { kastenSchliessen, kartenLesen, tagIndex } from "../_rz-el-gemeinsam.mjs";
+// 24.09.2026 — le moyeu du bloc BE (lot 2) et les portes de la Durchführung
+// (lot 3) : les lignes 5 et 6 du rapport de conception s y appuient au lieu
+// d en recopier une seconde version.
+import {
+  BE_HUB, beKastenPosieren, bePersonImTag, beKastenLoeschen, arbeitsWoche, eigeneKarten, kastenOeffnen, spaltenTag,
+} from "./einsatzleiter-2.mjs";
+import {
+  zumDurchBrett, durchZeilen, zeilenKlick, konstatAbwarten, konstatGrund, frageAntworten, frageAbbrechen,
+} from "./einsatzleiter-3.mjs";
+
+/** 24.09.2026 — LA DECISION N°3/4 DU PUPITRE, NOMMEE PARTOUT OU ELLE BLOQUE.
+ *  Un cas « offen » d Einsatz-Freigabe ne nait que d un Urlaub GENEHMIGT sur
+ *  une Schicht planifiee ; accorder ce conge decompte un jour du Urlaubskonto
+ *  d un homme REEL (`urlaubVerbuchen`) et change sa paie d octobre jusqu a
+ *  son retour. Tant que Wilfrid n a pas tranche, ce lot ne decide et ne
+ *  reprend AUCUN cas qui ne soit pas celui du moyeu (m01, sa Schicht du
+ *  Probekasten BE-EL2), et le motif le dit. */
+const ENTSCHEIDUNG_3 = "DECISION DU PUPITRE n°3 (ligne 3 et 4 du rapport de conception) : accorder un Urlaub sur une Schicht du moyeu BE-EL2 decompte un jour du compte de conges de m01 et change sa paie d octobre — a trancher par Wilfrid avant tout semis";
 
 /** La marque de ce lot : elle rend chaque ecriture retrouvable, et le rejeu
  *  idempotent (on relit sa propre trace au lieu d en poser une seconde). */
@@ -287,6 +307,223 @@ async function zurSeite(page, o, gruppe, eintrag, vue) {
 
 /** Le n-ieme onglet d un `.seg2.wide` (position, jamais libelle). */
 const onglet = (page, idx) => klickSel(page, ".seg2.wide button", idx);
+
+// ------------------------------------------------------------
+//  24.09.2026 — LES OUTILS DES LIGNES 5 ET 6 (Fahrgemeinschaft sur le moyeu,
+//  « Fahrer fehlt » seme puis retire). Attente par element, 240 s au plus.
+// ------------------------------------------------------------
+const SEK = 240;
+
+/** Attend qu une fonction asynchrone rende une valeur vraie, 240 s au plus. */
+async function warteAufNode(pruef, { sekunden = SEK, pas = 700 } = {}) {
+  const t0 = Date.now();
+  let wert = null;
+  for (;;) {
+    try { wert = await pruef(); } catch { wert = null; }
+    if (wert) return { ok: true, wert, s: Math.round((Date.now() - t0) / 100) / 10 };
+    if (Date.now() - t0 > sekunden * 1000) return { ok: false, wert, s: Math.round((Date.now() - t0) / 100) / 10 };
+    await warten(pas);
+  }
+}
+
+/** La plaque du vehicule que le jeu de donnees donne a m01 (fz-05). */
+const FZ_M01 = (() => {
+  const z = (DATENSATZ.fahrzeugZuordnung || []).find((x) => x.maId === "m01");
+  const f = z ? (DATENSATZ.fahrzeuge || []).find((x) => x.id === z.fahrzeugId) : null;
+  return f ? f.kennzeichen : null;
+})();
+
+/** Les cartes d une section de la Fahrgemeinschaft, reperee par l EMOJI de
+ *  son `.sec-n`. Les pastilles se lisent par leur CLASSE (le texte est mis en
+ *  capitales par `.wchip`) ; la carte « + Neue Fahrt » est ecartee. */
+const fgKarten = (page, emoji) => page.evaluate((e) => {
+  const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+  const sec = [...document.querySelectorAll("section.sec")].find((x) => n((x.querySelector(".sec-n") || {}).innerText) === e);
+  if (!sec) return null;
+  return {
+    karten: [...sec.querySelectorAll(".uk-karte")].map((c, i) => ({
+      i,
+      titel: n((c.querySelector(".uk-name") || {}).innerText),
+      chips: [...c.querySelectorAll(".uk-kopf .wchip")].map((w) => ({ t: n(w.innerText), k: String(w.className || ""), title: w.getAttribute("title") || "" })),
+      text: n(c.textContent).slice(0, 800),
+      fakten: [...c.querySelectorAll(".uk-fakten span")].map((s) => n(s.textContent)),
+      warn: n((c.querySelector(".warnrow") || {}).textContent),
+      confirmable: !!(c.querySelector(".uk-akt .btn-dark") && !c.querySelector(".uk-akt .btn-dark").disabled),
+      simulation: [...c.querySelectorAll(".uk-kopf .wchip")].some((w) => /simulation/i.test(n(w.innerText))),
+      zuruecknehmen: !!c.querySelector('[data-geste="bestaetigung-zuruecknehmen"]'),
+    })).filter((k) => !k.titel.startsWith("+")),
+  };
+}, emoji);
+
+/** Le statut d une FG traitee se lit dans SA pastille (la premiere). */
+const istGruen = (k) => !!(k && k.chips && k.chips[0] && /\bgreen\b/.test(k.chips[0].k));
+
+/** « ↩ Bestätigung zurücknehmen » sur la carte « ✓ » qui porte `treff`, motif
+ *  obligatoire ; relu quand la pastille quitte le vert ET que la ligne du
+ *  retrait porte le motif. */
+async function fgZuruecknehmen(page, treff, motif) {
+  const klick = await page.evaluate((treff) => {
+    const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+    const sec = [...document.querySelectorAll("section.sec")].find((x) => n((x.querySelector(".sec-n") || {}).innerText) === "✓");
+    const c = sec && [...sec.querySelectorAll(".uk-karte")].find((x) => n(x.textContent).includes(treff));
+    const b = c && c.querySelector('[data-geste="bestaetigung-zuruecknehmen"]');
+    if (!b || b.disabled) return { ok: false, grund: "la carte ne porte pas « ↩ Bestätigung zurücknehmen » (data-geste) actif" };
+    b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
+    return { ok: true };
+  }, treff);
+  if (!klick.ok) return { ok: false, grund: klick.grund };
+  const box = await frageBeantworten(page, motif, "fg-bestaetigung-zuruecknehmen");
+  if (!box.ouverte || !box.confirme) return { ok: false, grund: `la boite du retrait : ${box.raison || "elle ne s ouvre pas"}`, box };
+  const weg = await warteAufNode(async () => {
+    const k = ((await fgKarten(page, "✓")) || { karten: [] }).karten.find((x) => x.text.includes(treff));
+    return k && !istGruen(k) && k.warn.includes(motif.slice(0, 40)) ? k : null;
+  });
+  return weg.ok ? { ok: true, nach_s: weg.s, chips: weg.wert.chips, warn: weg.wert.warn }
+    : { ok: false, grund: `la carte « ${treff} » reste verte, ou sans le motif du retrait, ${weg.s} s apres la confirmation` };
+}
+
+/** L onglet « Fahrten » au jour `tag`, et ses cartes. */
+async function fahrtenAmTag(page, o, tag) {
+  const nav = await zurSeite(page, o, "UNTERKUNFT & FAHRTEN", "Fahrgemeinschaft", "fahrgemeinschaft");
+  if (!nav.ok) return { ok: false, grund: `ecran Fahrgemeinschaft non atteint : ${nav.grund}`, karten: [] };
+  if (!await onglet(page, 1)) return { ok: false, grund: "le deuxieme onglet (.seg2.wide, Fahrten) est absent", karten: [] };
+  const feld = await warteAuf(page, () => !!document.querySelector(".kf-lt-akt input[type=date]"), null, SEK);
+  if (!feld) return { ok: false, grund: "le champ de jour de l onglet Fahrten ne parait pas", karten: [] };
+  await setzeFeld(page, ".kf-lt-akt input[type=date]", tag, 0);
+  const sec = await warteAuf(page, () => {
+    const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+    const s = [...document.querySelectorAll("section.sec")].find((x) => n((x.querySelector(".sec-n") || {}).innerText) === "🚗");
+    return !!(s && [...s.querySelectorAll(".uk-karte .uk-name")].some((x) => n(x.innerText).startsWith("+")));
+  }, null, SEK);
+  if (!sec) return { ok: false, grund: "la section « 🚗 » et sa carte « + Neue Fahrt » ne se rendent pas", karten: [] };
+  await warten(800);
+  return { ok: true, karten: ((await fgKarten(page, "🚗")) || { karten: [] }).karten };
+}
+
+/** Attend, sur l onglet « Fahrten » du jour `tag`, que `pruef(cartes)` rende
+ *  une valeur : la liste se relit chaque seconde, et l ecran se rouvre toutes
+ *  les trente secondes (une liste qui ne se rafraichirait pas seule ne doit
+ *  pas se lire comme une absence). 240 s au plus. */
+async function fahrtKarteAbwarten(page, o, tag, pruef, { sekunden = SEK } = {}) {
+  const t0 = Date.now();
+  let geoeffnet = 0;
+  let wert = null;
+  for (;;) {
+    if (Date.now() - geoeffnet > 30000) { await fahrtenAmTag(page, o, tag); geoeffnet = Date.now(); }
+    const karten = ((await fgKarten(page, "🚗")) || { karten: [] }).karten;
+    try { wert = pruef(karten); } catch { wert = null; }
+    if (wert) return { ok: true, wert, s: Math.round((Date.now() - t0) / 100) / 10 };
+    if (Date.now() - t0 > sekunden * 1000) return { ok: false, wert, s: Math.round((Date.now() - t0) / 100) / 10 };
+    await warten(1000);
+  }
+}
+
+/** Pose une valeur dans le formulaire « + Neue Fahrt » (meme lecture que le
+ *  lot fahrgemeinschaft-1 : `list=fg-baustellen`, `type=number`, champs
+ *  libres par leur ordre, selecteurs par le contenu de leurs options). */
+const fahrtFeld = (page, was, wert, idx = 0) => page.evaluate(({ was, wert, idx }) => {
+  const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+  const sec = [...document.querySelectorAll("section.sec")].find((s) => n((s.querySelector(".sec-n") || {}).innerText) === "🚗");
+  const c = sec && [...sec.querySelectorAll(".uk-karte")].find((x) => n((x.querySelector(".uk-name") || {}).innerText).startsWith("+"));
+  if (!c) return { ok: false, grund: "la carte « + Neue Fahrt » n est pas rendue" };
+  const poser = (el, v) => {
+    el.scrollIntoView({ block: "center", behavior: "instant" });
+    el.focus();
+    const proto = el.tagName === "SELECT" ? HTMLSelectElement.prototype : HTMLInputElement.prototype;
+    Object.getOwnPropertyDescriptor(proto, "value").set.call(el, String(v));
+    if (el.tagName !== "SELECT") el.dispatchEvent(new Event("input", { bubbles: true }));
+    el.dispatchEvent(new Event("change", { bubbles: true }));
+    return { ok: true, gelesen: String(el.value || "") };
+  };
+  if (was === "baustelle") {
+    const el = c.querySelector('.fgrid input[list="fg-baustellen"]');
+    return el ? poser(el, wert) : { ok: false, grund: "le champ du chantier (input[list=fg-baustellen]) manque" };
+  }
+  if (was === "plaetze") {
+    const el = c.querySelector('.fgrid input[type="number"]');
+    return el ? poser(el, wert) : { ok: false, grund: "le champ des places manque" };
+  }
+  if (was === "text") {
+    const el = [...c.querySelectorAll('.fgrid input:not([type="number"])')][idx];
+    return el ? poser(el, wert) : { ok: false, grund: `le champ libre n° ${idx + 1} manque` };
+  }
+  for (const s of [...c.querySelectorAll(".fgrid select")]) {
+    const op = [...s.options].find((x) => n(x.text) === n(wert) || n(x.text).startsWith(n(wert)));
+    if (!op) continue;
+    if (op.disabled) return { ok: false, grund: `l option « ${n(op.text)} » est fermee` };
+    return poser(s, op.value);
+  }
+  return { ok: false, grund: `aucun selecteur du formulaire n offre « ${wert} »` };
+}, { was, wert, idx });
+
+/** La Fahrt de `fahrer` vers `titel` au jour `tag`, posee par le formulaire
+ *  et relue par sa carte (chantier, point de depart, « 👤 » du conducteur). */
+async function fahrtAnlegen(page, o, tag, titel, ort, fahrer, kennzeichen) {
+  const fg = await fahrtenAmTag(page, o, tag);
+  if (!fg.ok) return { ok: false, grund: fg.grund };
+  const schon = fg.karten.find((k) => k.titel.includes(titel) && k.text.includes(ort));
+  if (schon) return { ok: true, schon: true, fakten: schon.fakten };
+  const gesetzt = {
+    baustelle: await fahrtFeld(page, "baustelle", titel),
+    plaetze: await fahrtFeld(page, "plaetze", "3"),
+    abfahrt: await fahrtFeld(page, "text", "05:30", 1),
+    ort: await fahrtFeld(page, "text", ort, 2),
+    fahrzeug: await fahrtFeld(page, "option", kennzeichen),
+    fahrer: await fahrtFeld(page, "option", fahrer),
+  };
+  const fehlt = Object.entries(gesetzt).filter(([, v]) => !v.ok);
+  if (fehlt.length) return { ok: false, gesetzt, grund: `le formulaire refuse : ${fehlt.map(([k, v]) => `${k} — ${v.grund}`).join(" ; ")}` };
+  await warten(400);
+  const klick = await page.evaluate(() => {
+    const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+    const sec = [...document.querySelectorAll("section.sec")].find((s) => n((s.querySelector(".sec-n") || {}).innerText) === "🚗");
+    const c = sec && [...sec.querySelectorAll(".uk-karte")].find((x) => n((x.querySelector(".uk-name") || {}).innerText).startsWith("+"));
+    const b = c && c.querySelector(".fakt button.btn-prim");
+    if (!b || b.disabled) return { ok: false, grund: "le bouton « Anlegen » est absent ou ferme" };
+    b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
+    return { ok: true };
+  });
+  if (!klick.ok) return { ok: false, gesetzt, grund: klick.grund };
+  const da = await warteAufNode(async () => {
+    const t = await toastLesen(page);
+    if (t && t.typ === "err") return { refus: t.texte };
+    const k = ((await fgKarten(page, "🚗")) || { karten: [] }).karten.find((x) => x.titel.includes(titel) && x.text.includes(ort));
+    return k && k.fakten.some((f) => f.startsWith("👤") && f.includes(fahrer)) ? { karte: k } : null;
+  });
+  if (!da.ok) return { ok: false, gesetzt, grund: `la Fahrt « ${titel} » ne se relit pas avec son conducteur en ${da.s} s` };
+  if (da.wert.refus) return { ok: false, gesetzt, grund: `la porte refuse la Fahrt : « ${da.wert.refus} »` };
+  return { ok: true, schon: false, fakten: da.wert.karte.fakten, chips: da.wert.karte.chips };
+}
+
+/** Met au Papierkorb (🗑, motif) chaque Fahrt du jour affiche dont le chantier
+ *  porte `titel`, et relit sa disparition. Les Fahrten de la campagne ne sont
+ *  jamais visees : leur chantier ne porte pas ce nom. */
+async function fahrtenLoeschen(page, titel, motif) {
+  const schritte = [];
+  for (let tour = 0; tour < 4; tour++) {
+    const vorher = ((await fgKarten(page, "🚗")) || { karten: [] }).karten.filter((k) => k.titel.includes(titel));
+    if (!vorher.length) return { ok: true, schritte };
+    const klick = await page.evaluate((titel) => {
+      const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+      const sec = [...document.querySelectorAll("section.sec")].find((s) => n((s.querySelector(".sec-n") || {}).innerText) === "🚗");
+      const c = sec && [...sec.querySelectorAll(".uk-karte")].find((x) => n((x.querySelector(".uk-name") || {}).innerText).includes(titel));
+      const b = c && [...c.querySelectorAll(".uk-akt button")].find((x) => n(x.innerText) === "🗑");
+      if (!b || b.disabled) return { ok: false, grund: "la carte n offre pas « 🗑 » actif" };
+      b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
+      return { ok: true };
+    }, titel);
+    if (!klick.ok) return { ok: false, schritte, grund: klick.grund };
+    const box = await frageBeantworten(page, motif, "fg-fahrer-fehlt/fahrt-entfernen");
+    if (!box.ouverte || !box.confirme) return { ok: false, schritte, grund: `la boite du 🗑 : ${box.raison || "elle ne s ouvre pas"}` };
+    const weg = await warteAufNode(async () => {
+      const k = ((await fgKarten(page, "🚗")) || { karten: [] }).karten.filter((x) => x.titel.includes(titel));
+      return k.length < vorher.length ? true : null;
+    });
+    schritte.push({ weg: weg.ok, s: weg.s });
+    if (!weg.ok) return { ok: false, schritte, grund: `la Fahrt « ${titel} » est encore a l ecran ${weg.s} s apres le 🗑` };
+  }
+  return { ok: false, schritte, grund: "des Fahrten d essai restent apres quatre retraits" };
+}
 
 export const GESTE = {
 
@@ -539,13 +776,24 @@ export const GESTE = {
       // Freigabe. Ce lot ne peut donc pas fabriquer sa propre precondition sans
       // qu un AUTRE profil approuve d abord un conge chevauchant une Schicht.
       return { statut: "BLOCKED", lu: null,
-        grund: "aucune section « ⚖ » (EINSATZ FREIGEBEN) sur l ecran Abwesenheiten : `EinsatzFreigaben` rend null tant qu il n existe AUCUN cas, ni ouvert ni tranche (AbwesenheitenView.jsx:180). Le cas nait d un Urlaub GENEHMIGT qui recouvre des Schichten planifiees (App.jsx:8159 → verwaltung/repository.js:1824), pose par CELUI QUI APPROUVE le conge — chefin / teamleiter / master (App.jsx:8125), jamais par l Einsatzleitung, qui ne fait que trancher (roles.js:776). Sa propre saisie telephonique n y aide pas : un Urlaub saisi par l Einsatzleitung reste « eingereicht » (App.jsx:8256, sofort=false), jamais genehmigt. Le pupitre doit faire approuver par la GF un conge chevauchant une Schicht avant ce lauf" };
+        grund: `${ENTSCHEIDUNG_3}. `
+          + "aucune section « ⚖ » (EINSATZ FREIGEBEN) sur l ecran Abwesenheiten : `EinsatzFreigaben` rend null tant qu il n existe AUCUN cas, ni ouvert ni tranche (AbwesenheitenView.jsx:180). Le cas nait d un Urlaub GENEHMIGT qui recouvre des Schichten planifiees (App.jsx:8159 → verwaltung/repository.js:1824), pose par CELUI QUI APPROUVE le conge — chefin / teamleiter / master (App.jsx:8125), jamais par l Einsatzleitung, qui ne fait que trancher (roles.js:776). Sa propre saisie telephonique n y aide pas : un Urlaub saisi par l Einsatzleitung reste « eingereicht » (App.jsx:8256, sofort=false), jamais genehmigt." };
     }
     if (!etat.offen.length) {
       return { statut: "BLOCKED", lu: etat,
-        grund: "la section « ⚖ » ne porte aucun cas « offen » : la precondition est un Urlaub GENEHMIGT qui recouvre des Schichten planifiees, et l Einsatzleitung ne peut pas l approuver elle meme (App.jsx:8086, urlaub = chefin / teamleiter / master). Le pupitre doit faire approuver un conge par la GF avant ce lauf" };
+        grund: `${ENTSCHEIDUNG_3}. `
+          + "la section « ⚖ » ne porte aucun cas « offen » : la precondition est un Urlaub GENEHMIGT qui recouvre des Schichten planifiees, et l Einsatzleitung ne peut pas l approuver elle meme (App.jsx:8086, urlaub = chefin / teamleiter / master)." };
     }
-    const cas = etat.offen.find((k) => k.boutons);
+    // 24.09.2026 — SEUL LE CAS DU MOYEU SE TRANCHE. Un cas de la campagne
+    // n est jamais pris : le decider ecrirait une decision de l Einsatzleitung
+    // sur le conge d un homme reel, que seule une reprise a motif defait —
+    // et la reprise efface le nom du decideur d origine.
+    const istHubFall = (k) => norm(k.texte).includes(norm(BE_HUB.m01)) && /BE-EL2/.test(k.texte + " " + (k.schichten || []).join(" "));
+    const cas = etat.offen.find((k) => k.boutons && istHubFall(k));
+    if (!cas && etat.offen.some((k) => k.boutons)) {
+      return { statut: "BLOCKED", lu: { offen: etat.offen.map((k) => k.texte.slice(0, 160)) },
+        grund: `${ENTSCHEIDUNG_3}. La section porte ${etat.offen.length} cas « offen », mais AUCUN n est celui du moyeu (${BE_HUB.m01} sur une Schicht « BE-EL2 ») : ce sont des conges de la campagne, et ce lot ne les tranche pas.` };
+    }
     if (!cas) {
       return { statut: "BLOCKED", lu: etat,
         grund: "le cas ouvert se lit mais ne porte ni « ✓ Freigeben » (.bst-ok) ni « ✕ Ablehnen » (.bst-nein) : `darfEinsatzFreigabe` refuse ce profil et l ecran rend « Entscheidung: Einsatzleitung » a la place des boutons (AbwesenheitenView.jsx:238-241)" };
@@ -698,11 +946,11 @@ export const GESTE = {
       // pas approuve un conge qui touche une Schicht planifiee. L Einsatzleitung
       // ne peut pas creer ce fait, elle ne fait que trancher puis reprendre.
       return { statut: "BLOCKED", lu: null,
-        grund: "aucune section « ⚖ » sur l ecran Abwesenheiten : `EinsatzFreigaben` rend null sans aucun cas (AbwesenheitenView.jsx:180), il n y a donc ni cas ouvert ni cas tranche a reprendre. Reprendre exige une decision HUMAINE deja posee par ③, laquelle exige un cas « offen » ne d un Urlaub GENEHMIGT sur des Schichten planifiees. Ce conge s approuve par la GF, le teamleiter ou le master (App.jsx:8125), jamais par l Einsatzleitung. Le pupitre doit donc, avant ce lauf, faire approuver un tel conge puis laisser ③ le trancher" };
+        grund: `${ENTSCHEIDUNG_3}. ` + "aucune section « ⚖ » sur l ecran Abwesenheiten : `EinsatzFreigaben` rend null sans aucun cas (AbwesenheitenView.jsx:180), il n y a donc ni cas ouvert ni cas tranche a reprendre. Reprendre exige une decision HUMAINE deja posee par ③, laquelle exige un cas « offen » ne d un Urlaub GENEHMIGT sur des Schichten planifiees. Ce conge s approuve par la GF, le teamleiter ou le master (App.jsx:8125), jamais par l Einsatzleitung. Le pupitre doit donc, avant ce lauf, faire approuver un tel conge puis laisser ③ le trancher" };
     }
     if (!etat.choix) {
       return { statut: "BLOCKED", lu: etat,
-        grund: `aucune ligne tranchee ne porte a la fois « ↩ Entscheidung zurücknehmen » ET le motif marque « ${MARKE} » de l ancre einsatzleiter-freigabe-decider. Ce qui manque : une decision POSEE PAR CE LOT a reprendre. Les decisions de la campagne se lisent bien, mais elles ne sont pas a nous : les rouvrir defairait un arbitrage du monde joue, ce que cette recette s interdit. Le pupitre doit faire approuver par la GF un conge qui recouvre des Schichten planifiees, pour que ③ ait un cas « offen » a trancher avant ④` };
+        grund: `${ENTSCHEIDUNG_3}. aucune ligne tranchee ne porte a la fois « ↩ Entscheidung zurücknehmen » ET le motif marque « ${MARKE} » de l ancre einsatzleiter-freigabe-decider. Ce qui manque : une decision POSEE PAR CE LOT a reprendre. Les decisions de la campagne se lisent bien, mais elles ne sont pas a nous : les rouvrir defairait un arbitrage du monde joue, ce que cette recette s interdit. Le pupitre doit faire approuver par la GF un conge qui recouvre des Schichten planifiees, pour que ③ ait un cas « offen » a trancher avant ④` };
     }
 
     // Le nom de l homme : premiere suite de mots apres le signe de la ligne.
@@ -981,377 +1229,411 @@ export const GESTE = {
   },
 
   // ============================================================
-  //  ⑦ FAHRGEMEINSCHAFT — VALIDER UN VORSCHLAG (FgVorschlaege.jsx:143-153,
-  //     318-333 ; fahrgemeinschaft/repository.js:583-628).
+  //  ⑦ FAHRGEMEINSCHAFT — VALIDER UN VORSCHLAG, SUR LE MOYEU BE (24.09.2026).
   //
-  //  LE VORSCHLAG SE FABRIQUE A L ECRAN. « 🔄 Analyse aktualisieren » est le
-  //  seul geste de l app qui pose des Vorschläge (fgVorschlagRepository.
-  //  speichern) : on choisit d abord un JOUR ou deux hommes au moins partagent
-  //  une Baustelle (le selecteur du jour, `baustellenMitBedarf`, ne propose
-  //  rien sinon), on analyse, puis on confirme.
+  //  CE QUI A CHANGE, ET POURQUOI. Jusqu au 23.09 cette ancre confirmait un
+  //  Vorschlag DE LA CAMPAGNE (07.10, B06 Nürnberg ou B02 Mannheim) et le
+  //  laissait confirme : un fait neuf sur l equipage d hommes reels, que
+  //  l en-tete assumait (« LE CHOIX N EXISTE PAS POUR ⑦ »). Le choix existe
+  //  desormais : le moyeu du lot 2 (`beHubSichern`) pose, le jeudi qui suit
+  //  le jour du geste, le Probekasten BE-EL2 avec m01 (conducteur, fz-05) et
+  //  m02 (meme point de depart, 64293 Darmstadt), leurs Schichten confirmees
+  //  a leur place. Aucune Schicht du monde ne vit apres le 07.10 : l analyse
+  //  de ce jour et de ce chantier ne peut rendre qu un Vorschlag du moyeu.
   //
-  //  §4 : UNE SIMULATION NE SE CONFIRME PAS. Un Vorschlag qui contient des
-  //  Schichten non confirmees porte la pastille « Simulation » et son bouton
-  //  est DESACTIVE. `klickSel` ecarte les boutons desactives : on ne fabrique
-  //  pas un vert sur un bouton mort, on nomme la cause.
-  //
-  //  RELECTURE : la carte des FG TRAITEES du jour (section « ✓ ») porte le
-  //  statut dans sa pastille verte, avec le Treffpunkt, l heure et l equipage.
-  //
-  //  §4 AUSSI ICI : la marque `VT2609-BE-EL4` se cherche dans la section « ✓ »
-  //  AVANT toute analyse. Une FG confirmee au lauf precedent retire son
-  //  Vorschlag source de la file ; sans cette garde, le lauf suivant
-  //  reanalysait, reconfirmait, et se faisait refuser par les Regles 9/10.
-  //  LES CARTES SE VISENT PAR LEUR POSITION, jamais par leur titre : « 🚗
-  //  {baustelle} » est porte par toutes les cartes du meme chantier.
+  //  LE GESTE, PUIS SON RETRAIT — ET LE PASS DEPEND DES DEUX :
+  //   1. le jour du moyeu dans le champ de date, le Probekasten dans le
+  //      selecteur de la section « 🎯 » (par son NOM), « 🔄 Analyse » ;
+  //   2. la carte du Probekasten (m01 conducteur de preference), non
+  //      Simulation, « ✓ Bestätigen », Treffpunkt MARQUE et unique a ce lauf ;
+  //   3. la carte de la section « ✓ » qui porte ce Treffpunkt : pastille VERTE ;
+  //   4. « ↩ Bestätigung zurücknehmen » (vise par `data-geste`, jamais par son
+  //      libelle), motif obligatoire marque : la pastille quitte le vert et la
+  //      ligne « ↩ … » porte le motif ;
+  //   5. `schreibungenAbwarten(page, 240)`, UN rechargement, et la carte relue
+  //      porte toujours le retrait : le serveur l a garde.
+  //  Chaque attente se fait par element, 240 s au plus. Une confirmation
+  //  marquee laissee VERTE par un lauf interrompu est d abord retiree (c est
+  //  notre objet), puis le geste se rejoue en entier.
   // ============================================================
   "einsatzleiter-fg-vorschlag-valider": async (page, o, g) => {
-    const nav = await zurSeite(page, o, "UNTERKUNFT & FAHRTEN", "Fahrgemeinschaft", "fahrgemeinschaft");
-    if (!nav.ok) return { statut: "BLOCKED", lu: nav, grund: `ecran Fahrgemeinschaft non atteint : ${nav.grund}` };
-    await onglet(page, 0);            // ① Vorschläge
-    await warten(1200);
+    const tag = spaltenTag(g, BE_HUB.spalte(g));
+    const probe = BE_HUB.titel(g);
+    const lauf = new Date().toISOString().replace(/[-:]/g, "").slice(4, 15);
+    const treff = `${MARKE} Treffpunkt ${lauf}`;
+    const motif = `${spur("einsatzleiter-fg-vorschlag-valider")} — Probe-Fahrgemeinschaft des Moyeu BE, Bestätigung zurückgenommen`;
+    const lu = { tag, probe, treff };
 
-    // Le Treffpunkt marque : il sert D ABORD de marque d idempotence, et
-    // ensuite seulement de preuve du geste.
-    const treff = `${MARKE} Treffpunkt`;
-
-    // Une seule lecture de l ecran, faite deux fois : `strict` refuse de rendre
-    // une valeur tant que la section n a rien de decidable (ni marque de ce
-    // lot, ni Baustelle au selecteur), ce qui transforme le temps devine en
-    // ATTENTE D UN FAIT. Options et cartes sortent du MEME evaluate : elles
-    // viennent du meme rendu, donc du meme jour — c est ce qui interdit de
-    // lire « 0 Vorschlag » pour un jour qui EN A, et de relancer alors une
-    // analyse qui REMPLACE ce que le lauf precedent a pose
-    // (fgVorschlagRepository.speichern, repository.js:594-605).
-    const lireFg = ({ marke, strict }) => {
-      const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-      const secs = [...document.querySelectorAll("section.sec")];
-      const sec = secs.find((x) => n((x.querySelector(".sec-n") || {}).innerText) === "🎯");
-      if (!sec) return null;
-      const traitees = secs.find((x) => n((x.querySelector(".sec-n") || {}).innerText) === "✓");
-      const marque = traitees
-        ? [...traitees.querySelectorAll(".uk-karte")].find((c) => n(c.innerText).includes(marke))
-        : null;
-      const sel = sec.querySelector(".sec-h select");
-      const res = { options: sel ? [...sel.options].map((opt) => ({ v: opt.value, t: n(opt.text) })) : [],
-        cartes: sec.querySelectorAll(".uk-karte").length,
-        deja: marque ? n(marque.innerText).slice(0, 420) : null,
-        deja_verte: marque ? [...marque.querySelectorAll(".uk-kopf .wchip.green")].map((w) => n(w.innerText)) : [] };
-      if (strict && !res.deja && !res.options.some((x) => x.v)) return null;
-      return res;
+    const zumTag = async () => {
+      const nav = await zurSeite(page, o, "UNTERKUNFT & FAHRTEN", "Fahrgemeinschaft", "fahrgemeinschaft");
+      if (!nav.ok) return { ok: false, grund: `ecran Fahrgemeinschaft non atteint : ${nav.grund}` };
+      await onglet(page, 0);
+      const feld = await warteAuf(page, () => !!document.querySelector(".kf-lt-akt input[type=date]"), null, SEK);
+      if (!feld) return { ok: false, grund: "le champ de jour (.kf-lt-akt input[type=date]) ne parait pas" };
+      await setzeFeld(page, ".kf-lt-akt input[type=date]", tag, 0);
+      const sec = await warteAuf(page, () => !![...document.querySelectorAll("section.sec .sec-n")].find((x) => (x.innerText || "").trim() === "🎯"), null, SEK);
+      return sec ? { ok: true } : { ok: false, grund: "la section « 🎯 » ne se rend pas apres le choix du jour" };
     };
+    const unsere = async () => ((await fgKarten(page, "✓")) || { karten: [] }).karten.filter((k) => k.text.includes(`${MARKE} Treffpunkt`));
 
-    // LE JOUR SE CHOISIT POUR SES CHANCES, ET 07.10 EN A LE PLUS.
-    //
-    // Au deuxieme tour ce lot visait 2026-10-06 : le SEUL chantier de ce jour
-    // ou deux hommes partagent un point de depart est B04 Saarbrücken (m12 et
-    // m13, tous deux 66111 Saarbrücken). Or m12 n a ni Führerschein ni voiture
-    // de service, et la voiture de m13 (fz-04, SB-VT 2604) porte un TÜV echu le
-    // 2026-10-01 : `fgAnalyse` ne trouve donc AUCUN conducteur valable le 06.10
-    // (logic.js:830 le permis au jour du trajet, 840-841 le TÜV du vehicule au
-    // meme jour), le groupe tombe en `ohneFahrer` et jamais en `vorschlaege`.
-    // Aucun Vorschlag confirmable ne peut naitre le 06.10 sans toucher un objet
-    // de la campagne.
-    //
-    // 07.10 porte deja des Vorschläge CALCULES pour B06 Nürnberg et B02
-    // Mannheim (lus tels quels par le profil Fahrgemeinschaft dans « fg-analyse » :
-    // « 🚗 VT2609-B06 Nürnberg » et « 🚗 VT2609-B02 Mannheim »). Leurs conducteurs
-    // — m14 (bus fz-06, TÜV 2027-02-28), m07 (fz-08, TÜV 2027-06-30), m09
-    // (fz-02, TÜV 2027-03-31) — roulent tous encore le 07.10 : les cartes sont
-    // donc CONFIRMABLES, et ce lot en confirme une SANS relancer l analyse (le
-    // chemin ou « rien ne se rend » vivait justement dans l analyse). La boucle
-    // s arrete au premier jour qui offre une Baustelle : 07.10 la porte, les
-    // jours suivants ne sont que des replis si 07.10 se vide d ici le lauf.
-    const jours = ["2026-10-07", "2026-10-06", "2026-10-04", "2026-10-03", "2026-10-01"];
-    const essais = [];
-    let jour = null, bedarf = null;
-    for (const t of jours) {
-      const poseDatum = await setzeFeld(page, ".kf-lt-akt input[type=date]", t, 0);
-      let lu = await warteAuf(page, lireFg, { marke: treff, strict: true }, 8);
-      if (!lu) lu = await page.evaluate(lireFg, { marke: treff, strict: false });
-      essais.push({ jour: t, pose: poseDatum, options: lu && lu.options, cartes: lu && lu.cartes,
-        marque_du_lot: !!(lu && lu.deja) });
-      // 4. LE REJEU NE DUPLIQUE PAS — et c etait le SEUL geste d ecriture de ce
-      //    lot sans garde de marque, alors que l en-tete §4 la promettait pour
-      //    tous. Au deuxieme lauf, la confirmation du lauf 1 a RETIRE le
-      //    Vorschlag source (repository.js:694) : l analyse se rejouait, un
-      //    Vorschlag neuf paraissait, et `pruefeKollision` (Regles 9/10,
-      //    repository.js:673) refusait l homme deja pris dans la FG du lauf 1.
-      //    Un lot vert au lauf 1 devenait rouge au lauf 2 sans qu une ligne de
-      //    l app ait bouge.
-      if (lu && lu.deja) {
-        return { statut: "PASS", lu: { deja_pose_dans_un_lauf_precedent: true, jour: t,
-          treffpunkt: treff, carte: lu.deja, pastille_verte: lu.deja_verte, essais } };
-      }
-      if (lu && lu.options.some((x) => x.v)) { jour = t; bedarf = lu; break; }
-    }
-    if (!jour) {
-      return { statut: "BLOCKED", lu: { essais },
-        grund: "aucun des quatre jours essayes ne propose de Baustelle au selecteur de la section « 🎯 » : `baustellenMitBedarf` ne trouve nulle part deux hommes sur un meme chantier, il n y a donc rien a regrouper" };
-    }
+    const hin = await zumTag();
+    if (!hin.ok) return { statut: "BLOCKED", lu, grund: hin.grund };
 
-    // On n analyse que s il n y a pas deja un Vorschlag du jour a l ecran :
-    // rejouer l analyse REMPLACERAIT ce que le lauf precedent a pose. Le zero
-    // se confirme une seconde fois, a distance du re-rendu : une seule lecture
-    // a zero ne distingue pas « rien a proposer » de « pas encore peint ».
-    let analyse = null;
-    if (!bedarf.cartes) {
-      await warten(1400);
-      const encore = await page.evaluate(lireFg, { marke: treff, strict: false });
-      if (encore && encore.cartes) {
-        bedarf = encore;
-        essais.push({ jour, relecture_du_zero: true, cartes: encore.cartes });
+    // ⓪ Ce qu un lauf interrompu aurait laisse VERT : notre objet, retire.
+    const liegengeblieben = (await unsere()).filter((k) => istGruen(k) && k.zuruecknehmen);
+    if (liegengeblieben.length) {
+      lu.vorlauf = [];
+      for (const k of liegengeblieben) {
+        const treffer = k.text.match(new RegExp(`${MARKE} Treffpunkt \\S+`));
+        const r = await fgZuruecknehmen(page, treffer ? treffer[0] : `${MARKE} Treffpunkt`, motif);
+        lu.vorlauf.push(r);
+        if (!r.ok) return { statut: "BLOCKED", lu, grund: `une confirmation marquee d un lauf precedent est restee VERTE et ne se retire pas : ${r.grund}` };
       }
     }
-    if (!bedarf.cartes) {
-      const clic = await page.evaluate(() => {
-        const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-        const sec = [...document.querySelectorAll("section.sec")]
-          .find((x) => n((x.querySelector(".sec-n") || {}).innerText) === "🎯");
-        const b = sec && [...sec.querySelectorAll(".sec-h button")].find((x) => !x.disabled);
-        if (!b) return false;
-        b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return true;
-      });
-      if (!clic) {
-        return { statut: "BLOCKED", lu: { jour, essais },
-          grund: "le bouton « 🔄 Analyse aktualisieren » de la section « 🎯 » est absent ou desactive (aucune Baustelle choisie)" };
-      }
-      await warten(3500);
-      analyse = await toastLesen(page);
-    }
 
-    const etat = await warteAuf(page, () => {
+    // ① Le Probekasten dans le selecteur, puis l analyse.
+    const wahl = await page.evaluate((probe) => {
       const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-      const sec = [...document.querySelectorAll("section.sec")]
-        .find((x) => n((x.querySelector(".sec-n") || {}).innerText) === "🎯");
+      const sec = [...document.querySelectorAll("section.sec")].find((x) => n((x.querySelector(".sec-n") || {}).innerText) === "🎯");
+      const sel = sec && sec.querySelector(".sec-h select");
+      if (!sel) return { ok: false, grund: "la section « 🎯 » ne porte aucun selecteur de Baustelle" };
+      const opt = [...sel.options].find((x) => n(x.text).includes(probe));
+      if (!opt) return { ok: false, grund: `le selecteur ne propose pas « ${probe} »`, angeboten: [...sel.options].map((x) => n(x.text)) };
+      Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value").set.call(sel, opt.value);
+      sel.dispatchEvent(new Event("change", { bubbles: true }));
+      return { ok: true, option: n(opt.text) };
+    }, probe);
+    lu.wahl = wahl;
+    if (!wahl.ok) {
+      return { statut: "BLOCKED", lu,
+        grund: `${wahl.grund} (jour ${tag}) : \`baustellenMitBedarf\` ne l offre que si deux hommes au moins y partagent un depart. Precondition : le moyeu du lot einsatzleiter-2 (m01 et m02 sur « ${probe} », confirmes) — voir la mesure « be_el2_hub » du meme lauf` };
+    }
+    await warten(600);
+    const analyse = await page.evaluate(() => {
+      const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+      const sec = [...document.querySelectorAll("section.sec")].find((x) => n((x.querySelector(".sec-n") || {}).innerText) === "🎯");
+      const b = sec && [...sec.querySelectorAll(".sec-h button")].find((x) => !x.disabled);
+      if (!b) return false;
+      b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return true;
+    });
+    if (!analyse) return { statut: "BLOCKED", lu, grund: "le bouton « 🔄 Analyse aktualisieren » reste ferme apres le choix du Probekasten" };
+    const karten = await warteAuf(page, (probe) => {
+      const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+      const sec = [...document.querySelectorAll("section.sec")].find((x) => n((x.querySelector(".sec-n") || {}).innerText) === "🎯");
       if (!sec) return null;
-      // L INDEX, ET PAS LE TITRE. `uk-name` vaut « 🚗 {baustelle} » pour TOUS
-      // les Vorschläge de la meme Baustelle du meme jour (FgVorschlaege.jsx:228,
-      // un id par CONDUCTEUR, repository.js:601) : retrouver la carte par son
-      // titre faisait tomber le clic sur la voisine — une Simulation au bouton
-      // desactive, et un FAIT « introuvable ou desactive » alors qu une carte
-      // confirmable existait deux lignes plus bas.
-      const cartes = [...sec.querySelectorAll(".uk-karte")].map((c, i) => ({
-        idx: i,
-        titre: n((c.querySelector(".uk-name") || {}).innerText),
-        pastilles: [...c.querySelectorAll(".uk-kopf .wchip")].map((w) => n(w.innerText)),
-        simulation: [...c.querySelectorAll(".uk-kopf .wchip")].some((w) => /simulation/i.test(n(w.innerText))),
-        confirmable: !!(c.querySelector(".uk-akt .btn-dark") && !c.querySelector(".uk-akt .btn-dark").disabled),
-        texte: n(c.innerText).slice(0, 360),
-      }));
-      const pourquoiPas = sec.querySelector(".ln-panel");
-      return { cartes, nicht_vorgeschlagen: pourquoiPas ? n(pourquoiPas.innerText).slice(0, 700) : null,
-        vide: !!sec.querySelector(".fg-empty") };
-    }, null, 20);
-
-    if (!etat || !etat.cartes.length) {
-      // Le panneau « Nicht vorgeschlagen » N EST PAS une promesse
-      // inconditionnelle : FgVorschlaege.jsx:347 ne le rend que si
-      // `letzteAnalyse` porte une liste d exclusion NON VIDE. Son absence
-      // seule n est donc pas un defaut de l app — c est pourquoi ce chemin
-      // reste BLOCKED et non FAIL. Le vrai remede est en amont : viser 07.10,
-      // qui porte des Vorschläge deja confirmables, plutot qu un jour dont
-      // l unique groupe n a pas de conducteur valable (voir le choix des jours).
-      return { statut: "BLOCKED", lu: { jour, essais, analyse, etat },
-        grund: `l analyse du ${jour} ne pose aucun Vorschlag : ${(etat && etat.nicht_vorgeschlagen)
-          || "le panneau « Nicht vorgeschlagen — und warum » ne se rend pas non plus (il est CONDITIONNEL, FgVorschlaege.jsx:347 : il n apparait que si la derniere analyse porte une liste d exclusion non vide ; son absence seule n est pas un defaut de l app)"}` };
+      const k = [...sec.querySelectorAll(".uk-karte")].filter((c) => n((c.querySelector(".uk-name") || {}).innerText).includes(probe));
+      const warum = sec.querySelector(".ln-panel");
+      return k.length || warum ? { anzahl: k.length, warum: warum ? n(warum.innerText).slice(0, 500) : null } : null;
+    }, probe, SEK);
+    lu.analyse = karten;
+    const vorschlaege = ((await fgKarten(page, "🎯")) || { karten: [] }).karten.filter((k) => k.titel.includes(probe));
+    const confirmables = vorschlaege.filter((k) => k.confirmable && !k.simulation);
+    const karte = confirmables.find((k) => k.text.includes(BE_HUB.m01)) || confirmables[0] || null;
+    if (!karte) {
+      return { statut: "BLOCKED", lu: { ...lu, vorschlaege },
+        grund: vorschlaege.length
+          ? `les ${vorschlaege.length} Vorschlag(e) du Probekasten sont des SIMULATIONS (bouton ferme) : les Schichten de m01 et m02 ne sont pas confirmees. Precondition : le moyeu du lot einsatzleiter-2 (confirmation a leur place) — voir « be_el2_hub »`
+          : `l analyse du ${tag} ne rend aucun Vorschlag pour « ${probe} »${karten && karten.warum ? ` : ${karten.warum}` : ""}` };
     }
-    const carte = etat.cartes.find((c) => c.confirmable);
-    if (!carte) {
-      return { statut: "BLOCKED", lu: { jour, etat },
-        grund: `les ${etat.cartes.length} Vorschlag(e) du ${jour} sont tous des SIMULATIONS (§4 : des Schichten non confirmees ne produisent jamais une FG definitive) : le bouton « ✓ Bestätigen » est desactive` };
-    }
+    lu.vorschlag = { titel: karte.titel, fakten: karte.fakten };
 
-    // Les trois gestes visent la MEME carte, par sa position dans la section
-    // « 🎯 » : l ordre ne bouge pas entre la lecture et le clic (ouvrir le
-    // formulaire ne fait que poser `bestForm`, un etat local, il ne retrie
-    // rien). Le titre, lui, n est pas un nom.
+    // ② Confirmer, Treffpunkt marque.
     const ouvre = await page.evaluate((idx) => {
       const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-      const sec = [...document.querySelectorAll("section.sec")]
-        .find((x) => n((x.querySelector(".sec-n") || {}).innerText) === "🎯");
-      const c = sec && [...sec.querySelectorAll(".uk-karte")][idx];
-      const b = c && c.querySelector(".uk-akt .btn-dark");
+      const sec = [...document.querySelectorAll("section.sec")].find((x) => n((x.querySelector(".sec-n") || {}).innerText) === "🎯");
+      const b = sec && [...sec.querySelectorAll(".uk-karte")][idx] && [...sec.querySelectorAll(".uk-karte")][idx].querySelector(".uk-akt .btn-dark");
       if (!b || b.disabled) return false;
       b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return true;
-    }, carte.idx);
-    if (!ouvre) return { statut: "FAIL", lu: { jour, etat, carte }, grund: "le bouton « ✓ Bestätigen » de la carte choisie est introuvable ou desactive au moment du clic" };
-    await warten(900);
-
-    // Le formulaire de confirmation : Treffpunkt (jamais une adresse privee,
-    // §12) et heure de depart, tous deux pre-remplis par l app. On pose le
-    // Treffpunkt marque, pour que la relecture prouve que c est BIEN ce geste.
-    const pose = await warteAuf(page, (idx) => {
+    }, karte.i);
+    if (!ouvre) return { statut: "FAIL", lu, grund: "le bouton « ✓ Bestätigen » de la carte choisie est introuvable ou ferme au moment du clic" };
+    const feld = await warteAuf(page, (idx) => {
       const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-      const sec = [...document.querySelectorAll("section.sec")]
-        .find((x) => n((x.querySelector(".sec-n") || {}).innerText) === "🎯");
+      const sec = [...document.querySelectorAll("section.sec")].find((x) => n((x.querySelector(".sec-n") || {}).innerText) === "🎯");
       const c = sec && [...sec.querySelectorAll(".uk-karte")][idx];
-      const inp = c && c.querySelector(".uk-akt .w-kurz");
-      return inp ? true : null;
-    }, carte.idx, 8);
-    // SANS MARQUE POSEE, LA RELECTURE NE PEUT RIEN PROUVER. `fgFehler`
-    // n exige PAS de Treffpunkt : confirmer ici quand meme creerait une FG
-    // « Bestätigt » avec le Treffpunkt par defaut, que la carte tranchee ne
-    // rend meme pas (FgVorschlaege.jsx:392, le bloc « 📍 » ne parait que si le
-    // champ est rempli) — la relecture chercherait alors une marque absente et
-    // rendrait FAIL en accusant la porte, pour une confirmation qui a eu lieu
-    // et qui resterait non tracee dans le monde. Mieux vaut ne pas ecrire.
-    if (!pose) {
-      return { statut: "BLOCKED", lu: { jour, etat, carte },
-        grund: "le champ Treffpunkt (.uk-akt .w-kurz) ne s est pas ouvert apres « ✓ Bestätigen » : la marque de ce lot ne peut pas etre posee, le geste n est donc PAS joue (une confirmation sans marque ne serait relisible par rien)" };
-    }
-    const marque = await page.evaluate(({ idx, treff }) => {
+      return !!(c && c.querySelector(".uk-akt .w-kurz"));
+    }, karte.i, SEK);
+    if (!feld) return { statut: "BLOCKED", lu, grund: "le champ Treffpunkt ne s ouvre pas : la marque ne peut pas etre posee, rien n est confirme" };
+    const gesetzt = await page.evaluate(({ idx, treff }) => {
       const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-      const sec = [...document.querySelectorAll("section.sec")]
-        .find((x) => n((x.querySelector(".sec-n") || {}).innerText) === "🎯");
+      const sec = [...document.querySelectorAll("section.sec")].find((x) => n((x.querySelector(".sec-n") || {}).innerText) === "🎯");
       const c = sec && [...sec.querySelectorAll(".uk-karte")][idx];
       const inp = c && c.querySelector(".uk-akt .w-kurz");
       if (!inp) return false;
-      const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set;
-      setter.call(inp, treff);
+      Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set.call(inp, treff);
       inp.dispatchEvent(new Event("input", { bubbles: true }));
       inp.dispatchEvent(new Event("change", { bubbles: true }));
       return true;
-    }, { idx: carte.idx, treff });
-    if (!marque) {
-      return { statut: "BLOCKED", lu: { jour, etat, carte },
-        grund: "le champ Treffpunkt s est ouvert puis a disparu avant la pose de la marque : rien n a ete confirme" };
-    }
+    }, { idx: karte.i, treff });
+    if (!gesetzt) return { statut: "BLOCKED", lu, grund: "le champ Treffpunkt a disparu avant la pose de la marque : rien n est confirme" };
     await warten(300);
-
-    const valide = await page.evaluate((idx) => {
+    const bestaetigt = await page.evaluate((idx) => {
       const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-      const sec = [...document.querySelectorAll("section.sec")]
-        .find((x) => n((x.querySelector(".sec-n") || {}).innerText) === "🎯");
+      const sec = [...document.querySelectorAll("section.sec")].find((x) => n((x.querySelector(".sec-n") || {}).innerText) === "🎯");
       const c = sec && [...sec.querySelectorAll(".uk-karte")][idx];
       const b = c && c.querySelector(".uk-akt .btn-prim");
       if (!b || b.disabled) return false;
       b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return true;
-    }, carte.idx);
-    if (!valide) return { statut: "FAIL", lu: { jour, carte, pose: marque }, grund: "le bouton « ✓ Bestätigen » du formulaire (.uk-akt .btn-prim) est introuvable ou desactive" };
-    await warten(2000);
-    const toast = await toastLesen(page);
-    if (toast && toast.typ === "err") {
-      return { statut: "BLOCKED", lu: { jour, carte, toast },
-        grund: `la porte refuse la confirmation : « ${toast.texte} » (collision des Regles 9/10, vehicule non roulant, ou Vorschlag perime)` };
+    }, karte.i);
+    if (!bestaetigt) return { statut: "FAIL", lu, grund: "le bouton « ✓ Bestätigen » du formulaire est introuvable ou ferme" };
+
+    // ③ La pastille verte, par element.
+    const gruen = await warteAufNode(async () => {
+      const t = await toastLesen(page);
+      if (t && t.typ === "err") return { refus: t.texte };
+      const k = (await unsere()).find((x) => x.text.includes(treff));
+      return k && istGruen(k) ? { karte: k } : null;
+    });
+    if (!gruen.ok || gruen.wert.refus) {
+      return { statut: gruen.wert && gruen.wert.refus ? "BLOCKED" : "FAIL", lu,
+        grund: gruen.wert && gruen.wert.refus
+          ? `la porte refuse la confirmation : « ${gruen.wert.refus} »`
+          : `aucune carte « ✓ » ne porte le Treffpunkt « ${treff} » avec une pastille verte en ${gruen.s} s` };
+    }
+    lu.bestaetigt = { chips: gruen.wert.karte.chips, fakten: gruen.wert.karte.fakten };
+
+    // ④ Le retrait, par sa porte, avec son motif.
+    const zurueck = await fgZuruecknehmen(page, treff, motif);
+    lu.zurueck = zurueck;
+    if (!zurueck.ok) {
+      return { statut: "FAIL", lu,
+        grund: `la confirmation est posee et relue VERTE, mais son retrait ne se relit pas : ${zurueck.grund}. LA FG « ${treff} » RESTE CONFIRMEE sur le Probekasten (objet du moyeu) — a retirer au pupitre par « ↩ Bestätigung zurücknehmen »` };
     }
 
-    // 3. LA RELECTURE SE FAIT DANS LA PASTILLE de la carte tranchee, pas dans
-    //    le bouton qui proposait le geste.
-    const apres = await warteAuf(page, (treff) => {
-      const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-      const sec = [...document.querySelectorAll("section.sec")]
-        .find((x) => n((x.querySelector(".sec-n") || {}).innerText) === "✓");
-      if (!sec) return null;
-      const c = [...sec.querySelectorAll(".uk-karte")].find((x) => n(x.innerText).includes(treff));
-      if (!c) return null;
-      const verte = [...c.querySelectorAll(".uk-kopf .wchip.green")].map((w) => n(w.innerText));
-      return { titre_section: n((sec.querySelector(".sec-t") || {}).innerText),
-        carte: n(c.innerText).slice(0, 420),
-        pastilles: [...c.querySelectorAll(".uk-kopf .wchip")].map((w) => n(w.innerText)),
-        pastille_verte: verte };
-    }, treff, 30);
-
-    if (!apres) {
-      return { statut: "FAIL", lu: { jour, carte, toast, treff },
-        grund: `aucune carte de la section « ✓ » (FG tranchees du jour) ne porte le Treffpunkt « ${treff} » apres 30 s : la confirmation n est pas relue a l ecran` };
+    // ⑤ Un seul rechargement, puis la relecture qui fait foi.
+    lu.schreibungen = await schreibungenAbwarten(page, SEK);
+    await page.reload({ waitUntil: "networkidle2" });
+    const seite = await warteAuf(page, () => !!document.querySelector(".side-nav"), null, 60);
+    if (!seite) return { statut: "FAIL", lu, grund: "aucune barre laterale apres le rechargement : le retrait n a pas pu etre relu" };
+    const zurueckTag = await zumTag();
+    if (!zurueckTag.ok) return { statut: "FAIL", lu, grund: `apres rechargement : ${zurueckTag.grund}` };
+    const nachLaden = await warteAufNode(async () => (await unsere()).find((x) => x.text.includes(treff)) || null, { sekunden: 60 });
+    lu.nach_neuladen = nachLaden.wert ? { chips: nachLaden.wert.chips, warn: nachLaden.wert.warn } : null;
+    if (!nachLaden.ok) return { statut: "FAIL", lu, grund: `apres rechargement, la carte « ${treff} » n est plus dans la section « ✓ » : l etat du serveur ne se relit pas` };
+    if (istGruen(nachLaden.wert) || !nachLaden.wert.warn.includes(motif.slice(0, 40))) {
+      return { statut: "FAIL", lu,
+        grund: `apres rechargement, la carte « ${treff} » ${istGruen(nachLaden.wert) ? "est de nouveau VERTE" : "ne porte plus le motif du retrait"} : le serveur n a pas garde le retrait` };
     }
-    if (!apres.pastille_verte.length) {
-      return { statut: "FAIL", lu: { jour, carte, apres },
-        grund: `la carte confirmee se relit mais aucune pastille VERTE (.wchip.green) n y porte son statut : ${JSON.stringify(apres.pastilles)}` };
-    }
-    await schreibungenAbwarten(page, 60);
-    return { statut: "PASS", lu: { jour, vorschlag: carte, treffpunkt: treff,
-      toast: toast && toast.texte, ...apres,
-      note_12: "le dossier valide ne porte plus aucune adresse privee, seul le Treffpunkt reste" } };
+    lu.laesst_im_monde = "une Fahrgemeinschaft du moyeu (Probekasten BE-EL2, jour du moyeu) au statut « Änderung erforderlich », motif du retrait lisible ; les cloches de confirmation et de retrait chez m01 et m02";
+    return { statut: "PASS", lu };
   },
 
   // ============================================================
-  //  ⑧ FAHRGEMEINSCHAFT — « FAHRER FEHLT » (fahrgemeinschaft/repository.js:
-  //     419-443 et 858-925 ; appelee par durchfuehrung/repository.js).
+  //  ⑧ FAHRGEMEINSCHAFT — « FAHRER FEHLT », SEME, LU, RETIRE (24.09.2026).
   //
-  //  AUCUN BOUTON NE PORTE CE FAIT : c est une cascade posee par le constat
-  //  « Nicht durchgeführt ». Ce qui se LIT, et que la fiche annonce, c est la
-  //  Fahrt qui reste avec ses passagers et qui DIT qu il lui manque un
-  //  conducteur : `f.fahrerFehlt` peint une pastille rouge « ⚠ Fahrer fehlt »
-  //  dans l en-tete de la carte (FahrgemeinschaftBereich.jsx:341-342), avec le
-  //  motif en `title`.
+  //  AUCUN BOUTON NE PORTE CE FAIT : c est la cascade `fahrerAusgefallen`
+  //  que pose le constat « ✗ Nicht durchgeführt » (durchfuehrung/
+  //  repository.js, `fahrerAusfall`) sur la Schicht d un homme qui conduit une
+  //  Fahrt LE MEME JOUR. Son inverse existe : rendre le constat rend le
+  //  conducteur (`fahrerWiederDa` → `fahrerZurueck`, qui ne rend QUE ce que
+  //  la cascade a retire).
   //
-  //  L onglet « Fahrten » ne montre QUE le jour choisi (l.106) : on balaie
-  //  donc les quatorze jours de la campagne. Une pastille trouvee est un PASS.
-  //
-  //  SI RIEN N EST TROUVE, ON N INVENTE PAS LE FAIT. Poser « Nicht
-  //  durchgeführt » sur la Schicht d un conducteur pour declencher la cascade
-  //  retirerait de l argent que l oracle attend (la lecon du 11.09, 1 039,50 €
-  //  perdus a Saarbrücken) : on rend BLOCKED en nommant exactement la
-  //  precondition que le pupitre doit fabriquer.
+  //  CE LOT LA FABRIQUE SUR SES PROPRES OBJETS, ET LES RETIRE :
+  //   1. un Kasten « BE-EL4 Fahrerprobe <jour> » sur un jour PASSE de la
+  //      semaine du geste ou m01 n a aucune carte (le constat n existe que
+  //      pour une Schicht terminee), 06:00-08:00, m01 dessus ;
+  //   2. une Fahrt manuelle de ce jour vers ce chantier, conducteur m01,
+  //      vehicule fz-05 ;
+  //   3. « ✗ Nicht durchgeführt » sur SA Schicht (motif « sonstiges », note
+  //      marquee), relu par la pastille ET le toast ;
+  //   4. LA FONCTION : la carte de la Fahrt porte « ⚠ Fahrer fehlt » ;
+  //   5. le constat retire (« ↩ Feststellung zurücknehmen », motif marque) :
+  //      la ligne redevient « offen », la pastille ⚠ disparait et m01 redevient
+  //      conducteur ;
+  //   6. la Fahrt au Papierkorb (🗑, motif), le Kasten par son « × » (mot
+  //      LÖSCHEN, motif) ;
+  //   7. `schreibungenAbwarten(page, 240)`, UN rechargement : ni le Kasten ni
+  //      la Fahrt ne reviennent.
+  //  Le PASS exige les sept. Un jour ou m01 conduit une Fahrt de la campagne
+  //  est ecarte AVANT toute ecriture : la cascade la toucherait aussi.
+  //  CE QUE LE MONDE GARDE : les lignes de Verlauf des gestes, les cloches
+  //  « neue Schicht / Baustelle geloescht » chez m01, la Fahrt au Papierkorb.
   // ============================================================
   "einsatzleiter-fg-fahrer-fehlt": async (page, o, g) => {
-    const nav = await zurSeite(page, o, "UNTERKUNFT & FAHRTEN", "Fahrgemeinschaft", "fahrgemeinschaft");
-    if (!nav.ok) return { statut: "BLOCKED", lu: nav, grund: `ecran Fahrgemeinschaft non atteint : ${nav.grund}` };
-    const ongletLa = await onglet(page, 1);     // ② Fahrten
-    if (!ongletLa) return { statut: "BLOCKED", lu: null, grund: "le deuxieme onglet du module Fahrgemeinschaft (.seg2.wide button, position 2) est absent" };
-    await warten(1400);
+    const titel = `BE-EL4 Fahrerprobe ${(g && g.tag) || SPIELTAG}`;
+    const ort = `${MARKE} Abfahrt Fahrerprobe`;
+    const m01 = BE_HUB.m01;
+    const motif = `${spur("einsatzleiter-fg-fahrer-fehlt")} — Probe des Moyeu BE`;
+    const lu = { titel, fahrer: m01, fahrzeug: FZ_M01 };
+    if (!FZ_M01) return { statut: "BLOCKED", lu, grund: "le jeu de donnees ne donne aucun vehicule a m01 (fahrzeugZuordnung) : pas de Fahrt a poser" };
 
-    const jours = [];
-    for (let d = new Date(Date.UTC(2026, 8, 24)); d <= new Date(Date.UTC(2026, 9, 7)); d.setUTCDate(d.getUTCDate() + 1))
-      jours.push(d.toISOString().slice(0, 10));
-
-    const balayage = [];
-    let trouve = null;
-    for (const t of jours) {
-      await setzeFeld(page, ".kf-lt-akt input[type=date]", t, 0);
-      await warten(1100);
-      const lu = await page.evaluate(() => {
-        const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-        const sec = [...document.querySelectorAll("section.sec")]
-          .find((x) => n((x.querySelector(".sec-n") || {}).innerText) === "🚗");
-        if (!sec) return { section: false, fahrten: 0, manquants: [] };
-        const cartes = [...sec.querySelectorAll(".uk-karte")];
-        const manquants = cartes.map((c) => {
-          // 3. LE STATUT SE LIT DANS SA PASTILLE : `.uk-kopf .wchip.red` dont
-          //    le texte commence par « ⚠ ». Le libelle, lui, est traduit.
-          const p = [...c.querySelectorAll(".uk-kopf .wchip.red")].find((w) => n(w.innerText).startsWith("⚠"));
-          if (!p) return null;
-          return { pastille: n(p.innerText), motif: p.getAttribute("title") || null,
-            carte: n(c.innerText).slice(0, 380),
-            titre: n((c.querySelector(".uk-name") || {}).innerText),
-            passagers: [...c.querySelectorAll(".uk-fakten span")].map((s) => n(s.innerText)).filter((s) => s.startsWith("👷")) };
-        }).filter(Boolean);
-        return { section: true, titre: n((sec.querySelector(".sec-t") || {}).innerText),
-          fahrten: cartes.length, manquants };
-      });
-      balayage.push({ jour: t, fahrten: lu.fahrten, sans_fahrer: lu.manquants.length });
-      if (lu.manquants.length) { trouve = { jour: t, ...lu }; break; }
+    // ⓪ Le jour : passe, dans la semaine du geste, sans carte de m01.
+    const w = await arbeitsWoche(page, o, g);
+    if (!w.ok) return { statut: "BLOCKED", lu, grund: `Wochenplan : ${w.grund}` };
+    const heute = tagIndex((g && g.tag) || SPIELTAG);
+    const kandidaten = [heute - 1, heute - 2, heute - 3].filter((d) => d >= 0);
+    let d = null;
+    const gesehen = [];
+    for (const x of kandidaten) {
+      const s = await kartenLesen(page, x);
+      const belegt = (s.karten || []).filter((k) => !k.titel.includes(titel)).some((k) => (k.team || []).some((t) => norm(t.nm) === norm(m01)));
+      gesehen.push({ spalte: x, tag: spaltenTag(g, x), m01_belegt: belegt });
+      if (!belegt) { d = x; break; }
     }
+    lu.tage = gesehen;
+    if (d == null) return { statut: "BLOCKED", lu, grund: `m01 porte une carte de la campagne chacun des jours passes essayes (${gesehen.map((x) => x.tag).join(", ")}) : une Schicht d essai le meme jour serait une double affectation` };
+    const tag = spaltenTag(g, d);
+    lu.tag = tag;
 
-    if (!trouve) {
-      const totalFahrten = balayage.reduce((s, x) => s + x.fahrten, 0);
-      // LA LECTURE EST JUSTE (verifie a la demande du pupitre). Le selecteur
-      // `.uk-kopf .wchip.red` ancre sur l emoji ⚠ (startsWith), que le
-      // text-transform:uppercase de `.wchip` (styles.js:261) met en capitales
-      // dans le TEXTE (mais l emoji reste l emoji) : la casse ne peut pas
-      // masquer la pastille. La carte lue est bien celle du plan, la ou l app
-      // peint « ⚠ Fahrer fehlt » (FahrgemeinschaftBereich.jsx:341-342). Le
-      // BLOCKED n est donc pas un defaut de mesure.
-      //
-      // POURQUOI IL RESTE JUSTE. La cascade `fahrerAusgefallen`
-      // (fahrgemeinschaft/repository.js:419-427) est appelee UNIQUEMENT depuis
-      // la Durchführung (durchfuehrung/repository.js:412) et ne pose la pastille
-      // que si l homme constate « Nicht durchgeführt » est AUSSI conducteur d une
-      // Fahrt du meme jour. Le lot 3 (einsatzleiter-durch-nicht-durchgefuehrt)
-      // pose bien ce constat de facon REVERSIBLE — mais il le retire aussitot
-      // (« ↩ Feststellung zurücknehmen » puis « ✓ Durchgeführt »,
-      // einsatzleiter-3.mjs:1366-1387) et ne vise jamais la Schicht d un
-      // conducteur : rien ne persiste a lire ici. Le poser depuis CE fichier,
-      // durablement, retirerait de l argent que l oracle attend (lecon du 11.09).
-      return { statut: "BLOCKED", lu: { balayage, fahrten_lues: totalFahrten },
-        grund: `aucune Fahrt des quatorze jours (24.09 au 07.10, ${totalFahrten} Fahrten lues) ne porte la pastille rouge « ⚠ Fahrer fehlt » (lecture juste : .uk-kopf .wchip.red ancree sur l emoji ⚠, que le text-transform:uppercase de .wchip laisse intact, styles.js:261 ; carte du plan, FahrgemeinschaftBereich.jsx:341-342). La cascade ne s appelle que depuis la Durchführung (durchfuehrung/repository.js:412 → fahrgemeinschaft/repository.js:419-427) et n allume la pastille que si l homme « Nicht durchgeführt » est AUSSI conducteur d une Fahrt du meme jour. Le lot 3 pose ce constat REVERSIBLEMENT mais le retire aussitot et ne vise pas un conducteur (einsatzleiter-3.mjs:1366-1387) : rien ne persiste. Le poser durablement depuis ce fichier retirerait de l argent que l oracle attend : BLOCKED reste juste` };
+    // ⓪ bis — un jour ou m01 CONDUIT deja une Fahrt de la campagne est ecarte.
+    const fg0 = await fahrtenAmTag(page, o, tag);
+    if (!fg0.ok) return { statut: "BLOCKED", lu, grund: fg0.grund };
+    const fremdeFahrt = fg0.karten.filter((k) => !k.titel.includes(titel)).find((k) => k.fakten.some((f) => f.startsWith("👤") && f.includes(m01)));
+    if (fremdeFahrt) return { statut: "BLOCKED", lu, grund: `m01 conduit deja la Fahrt de la campagne « ${fremdeFahrt.titel} » le ${tag} : le constat la toucherait aussi (la cascade vise toutes ses Fahrten du jour). Aucun jour d essai sur ce lauf` };
+
+    // Le menage, sur TOUS les chemins de sortie apres la premiere ecriture.
+    const aufraeumen = async () => {
+      const r = {};
+      const fg = await fahrtenAmTag(page, o, tag);
+      r.fahrt = fg.ok ? await fahrtenLoeschen(page, titel, `${motif} — Probe-Fahrt entfernt`) : { ok: false, grund: fg.grund };
+      r.kasten = await beKastenLoeschen(page, o, g, titel, `${motif} — Probe-Kasten entfernt`);
+      return r;
+    };
+    const mitMenage = async (ergebnis) => {
+      lu.menage = await aufraeumen();
+      if (!(lu.menage.fahrt.ok && lu.menage.kasten.ok)) {
+        return { ...ergebnis, statut: ergebnis.statut === "PASS" ? "FAIL" : ergebnis.statut, lu,
+          grund: `${ergebnis.grund ? ergebnis.grund + " — " : ""}ATTENTION : le menage n est pas complet (Fahrt : ${lu.menage.fahrt.ok ? "retiree" : lu.menage.fahrt.grund} ; Kasten : ${lu.menage.kasten.ok ? "retire" : lu.menage.kasten.grund}). A retirer au pupitre : la Fahrt « ${titel} » du ${tag} (🗑) et le Kasten « ${titel} » (×).` };
+      }
+      return { ...ergebnis, lu };
+    };
+
+    // ① Le Kasten d essai et m01 dessus.
+    const w1 = await arbeitsWoche(page, o, g);
+    if (!w1.ok) return { statut: "BLOCKED", lu, grund: `Wochenplan : ${w1.grund}` };
+    const k = await beKastenPosieren(page, o, g, titel, d, { uhrzeit: "06:00-08:00" });
+    lu.kasten = { ok: k.ok, neu: k.neu, grund: k.grund || "" };
+    if (!k.ok) return mitMenage({ statut: "BLOCKED", grund: `Kasten d essai : ${k.grund}` });
+    const karten = (await eigeneKarten(page, titel)).filter((x) => x.d === d);
+    const auf = karten.length ? await kastenOeffnen(page, o, karten[0]) : { ok: false, grund: "carte absente" };
+    if (!auf.ok) return mitMenage({ statut: "BLOCKED", grund: `le Kasten d essai ne s ouvre pas : ${auf.grund}` });
+    const p = await bePersonImTag(page, o, d, [m01]);
+    await kastenSchliessen(page);
+    lu.person = p;
+    if (!p.ok) return mitMenage({ statut: "BLOCKED", grund: `m01 ne se pose pas sur le Kasten d essai : ${p.grund}` });
+
+    // ② La Fahrt de m01 vers ce chantier, ce jour-la.
+    const f = await fahrtAnlegen(page, o, tag, titel, ort, m01, FZ_M01);
+    lu.fahrt = f;
+    if (!f.ok) return mitMenage({ statut: "BLOCKED", grund: `la Fahrt d essai ne se pose pas : ${f.grund}` });
+
+    // ③ Le constat « Nicht durchgeführt » sur SA Schicht.
+    const an = await zumDurchBrett(page, o);
+    if (!an.ok) return mitMenage({ statut: "BLOCKED", grund: `Durchführung : ${an.grund}` });
+    const zeile = await warteAufNode(async () => (await durchZeilen(page)).find((z) => norm(z.name) === norm(m01) && z.kopf.includes(titel)) || null);
+    if (!zeile.ok) return mitMenage({ statut: "BLOCKED", grund: `la Schicht d essai de m01 (« ${titel} », ${tag}) ne parait pas dans « BEENDETE SCHICHTEN » en ${zeile.s} s` });
+    const schluessel = { name: zeile.wert.name, kopf: zeile.wert.kopf };
+    lu.zeile_vorher = { chip: zeile.wert.chip, stand: zeile.wert.stand };
+    const c1 = await zeilenKlick(page, zeile.wert.i, "nein");
+    if (!c1.ok) return mitMenage({ statut: "BLOCKED", grund: `« ✗ Nicht durchgeführt » : ${c1.grund}` });
+    const form = await warteAuf(page, ({ name, titel }) => {
+      const t = (e) => (e ? (e.innerText || "").replace(/\s+/g, " ").trim() : "");
+      const z = [...document.querySelectorAll(".kf-item")].find((x) => /^👤/.test(t(x.querySelector(".kf-item-t")))
+        && t(x.querySelector(".kf-item-t")).includes(name) && t(x.querySelector(".kf-item-g")).includes(titel));
+      return !!(z && z.querySelector(".kf-lt-form select.inp"));
+    }, { name: m01, titel }, SEK);
+    if (!form) return mitMenage({ statut: "FAIL", grund: "le formulaire du motif ne s ouvre pas apres « ✗ Nicht durchgeführt »" });
+    const pose = await page.evaluate(({ name, titel, notiz }) => {
+      const t = (e) => (e ? (e.innerText || "").replace(/\s+/g, " ").trim() : "");
+      const z = [...document.querySelectorAll(".kf-item")].find((x) => /^👤/.test(t(x.querySelector(".kf-item-t")))
+        && t(x.querySelector(".kf-item-t")).includes(name) && t(x.querySelector(".kf-item-g")).includes(titel));
+      const f = z && z.querySelector(".kf-lt-form");
+      const s = f && f.querySelector("select.inp");
+      if (!s) return { ok: false, grund: "le selecteur du motif a disparu" };
+      const opt = [...s.options].find((x) => x.value === "sonstiges");
+      if (!opt) return { ok: false, grund: `le catalogue des motifs ne porte pas « sonstiges » (${[...s.options].map((x) => x.value).join(", ")})` };
+      Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value").set.call(s, opt.value);
+      s.dispatchEvent(new Event("change", { bubbles: true }));
+      const ta = f.querySelector("textarea");
+      if (ta) {
+        Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, "value").set.call(ta, notiz);
+        ta.dispatchEvent(new Event("input", { bubbles: true }));
+        ta.dispatchEvent(new Event("change", { bubbles: true }));
+      }
+      return { ok: true };
+    }, { name: m01, titel, notiz: `${motif} — wird unmittelbar zurückgenommen` });
+    if (!pose.ok) return mitMenage({ statut: "FAIL", grund: pose.grund });
+    await warten(500);
+    const speichern = await page.evaluate(({ name, titel }) => {
+      const t = (e) => (e ? (e.innerText || "").replace(/\s+/g, " ").trim() : "");
+      const z = [...document.querySelectorAll(".kf-item")].find((x) => /^👤/.test(t(x.querySelector(".kf-item-t")))
+        && t(x.querySelector(".kf-item-t")).includes(name) && t(x.querySelector(".kf-item-g")).includes(titel));
+      const b = z && z.querySelector(".kf-lt-form button.bst-ok");
+      if (!b || b.disabled) return { ok: false, grund: "le bouton d enregistrement du motif est absent ou ferme" };
+      b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
+      return { ok: true };
+    }, { name: m01, titel });
+    if (!speichern.ok) return mitMenage({ statut: "FAIL", grund: speichern.grund });
+    const q1 = await frageAntworten(page, { text: motif, anker: "fg-fahrer-fehlt/festhalten" });
+    if (!q1.ok) { await frageAbbrechen(page); return mitMenage({ statut: "FAIL", grund: `la boite du constat : ${q1.grund}` }); }
+    const konstat = await konstatAbwarten(page, schluessel, "nicht_durchgefuehrt");
+    lu.konstat = { ok: konstat.ok, pastille_s: konstat.pastille_s, toast: konstat.toast };
+    if (!konstat.ok) return mitMenage({ statut: "FAIL", grund: konstatGrund(konstat, "✗ Nicht durchgeführt") });
+
+    // ④ LA FONCTION : la pastille « ⚠ Fahrer fehlt » sur la Fahrt d essai.
+    const fehlt = await fahrtKarteAbwarten(page, o, tag, (karten) => {
+      const kk = karten.find((x) => x.titel.includes(titel) && x.text.includes(ort));
+      const pastille = kk ? kk.chips.find((c) => /\bred\b/.test(c.k) && c.t.startsWith("⚠")) : null;
+      return pastille ? { karte: kk, pastille } : null;
+    });
+    lu.fahrer_fehlt = fehlt.wert ? { pastille: fehlt.wert.pastille, fakten: fehlt.wert.karte.fakten } : null;
+    const funktion = fehlt.ok;
+
+    // ⑤ Le constat retire : la ligne « offen », le conducteur rendu.
+    const an2 = await zumDurchBrett(page, o);
+    const z2 = an2.ok ? (await durchZeilen(page)).find((x) => norm(x.name) === norm(schluessel.name) && norm(x.kopf) === norm(schluessel.kopf)) : null;
+    let zurueckOk = false;
+    if (z2) {
+      const c2 = await zeilenKlick(page, z2.i, "zurueck");
+      if (c2.ok) {
+        const q2 = await frageAntworten(page, { text: `${motif} — Feststellung zurückgenommen`, anker: "fg-fahrer-fehlt/zuruecknehmen" });
+        if (q2.ok) {
+          const offen = await konstatAbwarten(page, schluessel, "offen");
+          lu.zurueck = { ok: offen.ok, pastille_s: offen.pastille_s, toast: offen.toast };
+          zurueckOk = offen.ok;
+        } else { await frageAbbrechen(page); lu.zurueck = { ok: false, grund: q2.grund }; }
+      } else lu.zurueck = { ok: false, grund: c2.grund };
+    } else lu.zurueck = { ok: false, grund: an2.ok ? "la ligne du constat n est plus dans la liste" : an2.grund };
+    const rendu = zurueckOk ? await fahrtKarteAbwarten(page, o, tag, (karten) => {
+      const kk = karten.find((x) => x.titel.includes(titel) && x.text.includes(ort));
+      if (!kk) return null;
+      const encore = kk.chips.some((c) => /\bred\b/.test(c.k) && c.t.startsWith("⚠"));
+      return !encore && kk.fakten.some((x) => x.startsWith("👤") && x.includes(m01)) ? kk : null;
+    }) : { ok: false, s: 0 };
+    lu.fahrer_zurueck = rendu.ok;
+
+    // ⑥ ⑦ Le menage, puis UN rechargement.
+    const menage = await aufraeumen();
+    lu.menage = menage;
+    lu.schreibungen = await schreibungenAbwarten(page, SEK);
+    await page.reload({ waitUntil: "networkidle2" });
+    const seite = await warteAuf(page, () => !!document.querySelector(".side-nav"), null, 60);
+    let reste = null;
+    if (seite) {
+      const w2 = await arbeitsWoche(page, o, g);
+      const kastenReste = w2.ok ? (await eigeneKarten(page, titel)).length : null;
+      const fg = await fahrtenAmTag(page, o, tag);
+      const fahrtReste = fg.ok ? fg.karten.filter((x) => x.titel.includes(titel)).length : null;
+      reste = { kasten: kastenReste, fahrt: fahrtReste };
     }
+    lu.nach_neuladen = reste;
+    const sauber = menage.fahrt.ok && menage.kasten.ok && reste && reste.kasten === 0 && reste.fahrt === 0;
 
-    return { statut: "PASS", lu: { jour: trouve.jour, section: trouve.titre, fahrten_du_jour: trouve.fahrten,
-      cartes_sans_conducteur: trouve.manquants, balayage,
-      note: "le trajet reste, les passagers restent inscrits, et la carte DIT qu il manque un conducteur ; la cloche, elle, part au seul profil Fahrgemeinschaft (celui qui peut poser fahrerWechseln), jamais a l Einsatzleitung" } };
+    if (!funktion) {
+      return { statut: "FAIL", lu,
+        grund: `le constat « ✗ Nicht durchgeführt » est relu sur la Schicht de m01 (${tag}), et la Fahrt d essai qu il conduit ne porte pas « ⚠ Fahrer fehlt » en ${fehlt.s} s : la cascade fahrerAusgefallen ne s est pas vue`
+          + (sauber ? "" : ` — ET LE MENAGE N EST PAS COMPLET (${JSON.stringify(reste)})`) };
+    }
+    if (!zurueckOk || !rendu.ok) {
+      return { statut: "FAIL", lu,
+        grund: `la pastille « ⚠ Fahrer fehlt » est relue, mais le retrait ${!zurueckOk ? "du constat ne se relit pas" : "ne rend pas m01 comme conducteur"} (${JSON.stringify(lu.zurueck)})`
+          + (sauber ? "" : ` — ET LE MENAGE N EST PAS COMPLET (${JSON.stringify(reste)})`) };
+    }
+    if (!sauber) {
+      return { statut: "FAIL", lu,
+        grund: `la fonction et son retrait sont relus, mais le menage ne l est pas apres rechargement (${JSON.stringify(reste)} ; Fahrt : ${menage.fahrt.ok ? "ok" : menage.fahrt.grund} ; Kasten : ${menage.kasten.ok ? "ok" : menage.kasten.grund}). A retirer au pupitre : la Fahrt « ${titel} » du ${tag} et le Kasten « ${titel} »` };
+    }
+    lu.laesst_im_monde = "les lignes de Verlauf du constat, de son retrait, de la Fahrt et de la cascade du Kasten ; la Fahrt au Papierkorb ; les cloches « neue Schicht » puis « Baustelle gelöscht » chez m01";
+    return { statut: "PASS", lu };
   },
 
   // ============================================================

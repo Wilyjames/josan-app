@@ -1281,21 +1281,33 @@ export const GESTE = {
       bericht = { ...bericht, gesendet: false, wiederverwendet: true };
     }
 
-    // ---- ② LA RÜCKMELDUNG, si un Ziel de cette Abteilung l attend.
-    if (!ziele.meldbar.length) {
+    // ---- ② LA RÜCKMELDUNG, sur le SEUL Ziel du bloc BE.
+    //
+    // 24.09.2026 — LE PREMIER BOUTON N EST PLUS UNE CIBLE. La recette cliquait
+    // le premier « ✓ Erledigt melden » de l ecran : un Ziel de la campagne
+    // aurait recu une Rückmeldung que ce profil ne peut pas reprendre (aucune
+    // porte de retrait cote Abteilung : `zielRueckmelden` n a pas d inverse,
+    // seul le poseur tranche). La cible est desormais le Ziel que le lot
+    // teamleiter-2 seme pour cette Abteilung sous un nom fixe, « BE-TL Ziel
+    // EL » (contrat du 24.09) ; son RETRAIT appartient au poseur, qui le
+    // supprime a son tour suivant quand cette ancre est PASS.
+    const ZIEL_MARKE = "BE-TL Ziel EL";
+    const unsere = (ziele.meldbar || []).filter((t) => t.includes(ZIEL_MARKE));
+    if (!unsere.length) {
       return { statut: "BLOCKED", lu: { ziele, bericht },
-        grund: "les blocs « 🎯 » sont lus et le Bericht est envoyé puis relu (voir lu.bericht), mais aucun Ziel de l'Abteilung « einsatzleiter » n'offre « ✓ Erledigt melden » : "
-          + `${ziele.kacheln_gesamt} tuile(s) au total, aucune avec darfZielMelden && status ∈ {offen, unzureichend}. `
-          + "La précondition se pose depuis KOORDINATION › Ziele (vue « ziele », réservée à master/chefin/teamleiter — absente du menu de ce profil)" };
+        grund: "les blocs « 🎯 » sont lus et le Bericht est envoyé puis relu (voir lu.bericht), mais aucun Ziel « " + ZIEL_MARKE + " » n'offre « ✓ Erledigt melden » : "
+          + `${ziele.kacheln_gesamt} tuile(s) au total, ${(ziele.meldbar || []).length} meldbar dont aucune du bloc BE (les Ziele de la campagne ne sont pas touches). `
+          + "Précondition : le semoir SAAT « ziel-el » du lot teamleiter-2 (`zielAnlegen(page, o, « BE-TL Ziel EL <jour> », { rolle: \"einsatzleiter\" })`, KOORDINATION › Ziele), à jouer sous le compte teamleiter AVANT le profil einsatzleiter" };
     }
 
     const avant = ziele.bloecke;
-    const clic = await evaluateGeduldig(page, () => {
+    const clic = await evaluateGeduldig(page, (marke) => {
       const n2 = (s) => String(s || "").replace(/\s+/g, " ").trim();
       const secs = [...document.querySelectorAll("section.sec")]
         .filter((s) => n2((s.querySelector(".sec-n") || {}).innerText) === "🎯");
       for (const s of secs)
         for (const k of s.querySelectorAll(".kf-liste .kf-item")) {
+          if (!n2((k.querySelector(".kf-item-t") || {}).innerText).includes(marke)) continue;
           const b = [...k.querySelectorAll(".kf-lt-akt button.btn-ghost")]
             .find((x) => !x.disabled && x.getBoundingClientRect().height > 0);
           if (!b) continue;
@@ -1308,7 +1320,7 @@ export const GESTE = {
             im_bild: r.top >= 0 && r.bottom <= window.innerHeight };
         }
       return { ok: false };
-    });
+    }, ZIEL_MARKE);
     if (!clic.ok) return { statut: "FAIL", lu: { ziele, bericht }, grund: "le bouton « ✓ Erledigt melden » était lu sur une tuile et n'a pas pu être cliqué au geste suivant" };
 
     const frage = await frageJa(page, {
@@ -1342,11 +1354,27 @@ export const GESTE = {
           if (gleicherTitel(k.titel, clic.ziel))
             if (!k.melden && k.blaue_chips > clic.blaue_chips_vorher) return { z, kachel: k };
       return null;
-    }, 45, 1200);
-    await schreibungenAbwarten(page);
+    }, 240, 1200);
+    await schreibungenAbwarten(page, 240);
     if (!nachher) {
       return { statut: "FAIL", lu: { ziele_vorher: avant, ziele_nachher: await zieleLesen(), bericht, clic, frage },
-        grund: `45 s après la Rückmeldung, la tuile « ${clic.ziel} » n'a pas perdu son bouton « Erledigt melden » et gagné sa pastille bleue « Rückmeldung: erledigt / wartet auf Prüfung »` };
+        grund: `240 s après la Rückmeldung, la tuile « ${clic.ziel} » n'a pas perdu son bouton « Erledigt melden » et gagné sa pastille bleue « Rückmeldung: erledigt / wartet auf Prüfung »` };
+    }
+    // 24.09.2026 — UN seul rechargement, apres que les ecritures sont parties :
+    // la Rückmeldung doit se relire cote serveur (pastille bleue, bouton parti).
+    await page.reload({ waitUntil: "domcontentloaded" });
+    const seite = await bisWahr(() => evaluateGeduldig(page, () => (document.querySelector(".side-nav") ? true : null)), 60, 500);
+    const nav2 = seite ? await zuMeineAufgaben(page, o) : { ok: false, grund: "aucune barre laterale apres le rechargement" };
+    const gehalten = nav2.ok ? await bisWahr(async () => {
+      const z = await zieleLesen();
+      for (const b of z.bloecke)
+        for (const k of b.kacheln)
+          if (gleicherTitel(k.titel, clic.ziel) && !k.melden && k.blaue_chips > clic.blaue_chips_vorher) return { z, kachel: k };
+      return null;
+    }, 240, 1200) : null;
+    if (!gehalten) {
+      return { statut: "FAIL", lu: { ziele_vorher: avant, kachel_vor_neuladen: nachher.kachel, navi: nav2, bericht, clic },
+        grund: `apres rechargement, la tuile « ${clic.ziel} » ne porte plus la Rückmeldung (pastille bleue, bouton parti) : le serveur ne l a pas gardee${nav2.ok ? "" : ` (${nav2.grund || "ecran non atteint"})`}` };
     }
 
     return { statut: "PASS", lu: {
@@ -1356,6 +1384,11 @@ export const GESTE = {
       ziele_nachher: nachher.z.bloecke,
       bericht: { titel: berichtTitel, tag: heute, gesendet: bericht.gesendet,
         wiederverwendet: !!bericht.wiederverwendet, zeile: bericht.meiner },
+      // Le retrait n est pas a ce profil : la Rückmeldung n a pas d inverse
+      // cote Abteilung. Le Ziel « BE-TL Ziel EL » est supprime par son poseur
+      // (teamleiter-2, SAAT « ziel-el-abbau ») des que cette ancre est PASS.
+      nach_neuladen: gehalten.kachel,
+      rueckweg: "Ziel « BE-TL Ziel EL » : supprime par son poseur, semoir SAAT « ziel-el-abbau » du lot teamleiter-2, joue quand cette ancre est PASS. Le Bericht « BE-EL5 Lage des Tages <jour> » reste dans « Meine Berichte » et chez la Leitung (reutilise au rejeu, jamais double)",
     } };
   },
 };

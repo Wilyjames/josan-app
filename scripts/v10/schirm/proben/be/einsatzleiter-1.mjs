@@ -787,6 +787,16 @@ const istBlockLesen = (page) => page.evaluate(() => {
  *  rien a traduire. */
 const BE_MARKE = /\bBE-EL1\b/;
 
+/** 24.09.2026 — LA DECISION N°1 DU PUPITRE, NOMMEE LA OU ELLE BLOQUE. La garde
+ *  `rueckwegIstZeiten` exige la Mitarbeiter-Ansicht (`istAdmin` : master et
+ *  chefin seulement) : pour l Einsatzleitung elle ne s ouvre jamais, et
+ *  l ancre reste BLOCKED quoi qu on seme. Il faut que Wilfrid dise si le « × »
+ *  du Kasten marque (cascade `baustellenLoeschplan`, qui purge `state:ist`)
+ *  vaut porte de retour, et s il accepte qu une Schicht d essai payee de m01
+ *  traverse le lot lohn d un tour. Tant qu il n a pas tranche, rien n est
+ *  seme ni clique ici. */
+const ENTSCHEIDUNG_1 = "DECISION DU PUPITRE n°1 (rapport de conception) : la porte de retour d une Ist-Zeit confirmee n existe pas pour l Einsatzleitung (Mitarbeiter-Ansicht = master/chefin) ; accepter le « × » du Kasten BE comme retrait, et une Schicht d essai payee de m01 pendant un tour, est a trancher par Wilfrid";
+
 /** LA PORTE DE RETOUR DU BLOC IST, CONSTATEE A L ECRAN (regle 2).
  *
  *  Le seul chemin qui repose « offen » sur une ligne est `MaPlan#saveIst`
@@ -1228,7 +1238,7 @@ export const GESTE = {
         lu: { ...bloc,
           rolle_in_der_garde: "einsatzleiter — l un des trois roles acceptes par la garde du bloc, donc le droit passe",
           fehlende_bedingung: "istOffen.length > 0 (ancre `const istOffen=Object.entries(ist||{})`)" },
-        grund: "le bloc « IST-ZEITEN BESTÄTIGEN » n est pas rendu, et ce n est PAS un refus de droit : le profil "
+        grund: `${ENTSCHEIDUNG_1}. ` + "le bloc « IST-ZEITEN BESTÄTIGEN » n est pas rendu, et ce n est PAS un refus de droit : le profil "
           + "einsatzleiter est l un des trois que la garde accepte (ancre App.jsx "
           + "`istOffen.length>0&&[\"master\",\"chefin\",\"einsatzleiter\"].includes(drole||\"\")`), si bien que la seule "
           + "condition qui manque est le compte — aucune entree de `state:ist` n est au statut « offen » (ancre "
@@ -1301,7 +1311,7 @@ export const GESTE = {
       return { statut: "BLOCKED",
         lu: { zeilen: bloc.zeilen.map((z) => ({ name: z.name, ort: z.ort, plan: z.plan })),
           marke_gesucht: String(BE_MARKE) },
-        grund: `le bloc porte ${bloc.zeilen.length} ligne(s), mais AUCUNE sur un chantier marque « BE-EL1 » (la marque `
+        grund: `${ENTSCHEIDUNG_1}. le bloc porte ${bloc.zeilen.length} ligne(s), mais AUCUNE sur un chantier marque « BE-EL1 » (la marque `
           + "de ce lot) : elles appartiennent a la campagne VT2609, ou a un lot voisin dont ce lot n est pas le "
           + "fabricant. Ce lot ne les decide pas. Confirmer, c est faire entrer des "
           + "heures dans la paie d une personne reelle — l app l ecrit elle-meme sous le titre du bloc "
@@ -1350,7 +1360,7 @@ export const GESTE = {
         lu: { rueckweg,
           meineZeilen: meine.map((z) => ({ name: z.name, ort: z.ort, plan: z.plan })),
           marke_gesucht: String(BE_MARKE) },
-        grund: `le bloc porte ${meine.length} ligne(s) marquee(s) « BE-EL1 », mais RIEN N A ETE CLIQUE : la porte de `
+        grund: `${ENTSCHEIDUNG_1}. le bloc porte ${meine.length} ligne(s) marquee(s) « BE-EL1 », mais RIEN N A ETE CLIQUE : la porte de `
           + "retour n est pas rendue a ce profil, et elle a ete cherchee A L ECRAN avant tout geste. Confirmer une "
           + "Ist-Zeit fait entrer des heures dans le Lohn d une personne reelle de la campagne (l app l ecrit sous le "
           + "titre du bloc, « Bestätigte Ist-Zeiten fließen in den Lohn. », et dans le detail de sa question, ancre "

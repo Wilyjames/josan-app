@@ -1547,239 +1547,137 @@ export const GESTE = {
   },
 
   // ----------------------------------------------------------
-  //  S158 · Kosten & Erlöse (Finanzen) › Rechnungs-Nr. am Kasten setzen /
-  //         manuelle Rechnung erfassen.
+  //  S158 · Kosten & Erlöse (Finanzen) › Rechnungs-Nr. am Kasten setzen.
   //
-  //  CETTE ANCRE RESTE BLOCKED, ET LE MOTIF N EST PAS UNE PORTE ABSENTE.
-  //  Les deux voies que le titre nomme sont bien la, atteignables et
-  //  ouvertes a ce profil (la fiche le dit : « Aucune garde de darfSchreiben
-  //  propre a ce module — le seul filtre est l acces a la vue finanzen »).
-  //  Elles sont pourtant INJOUABLES sans toucher au monde :
+  //  24.09.2026 — L ANCRE SE JOUE, ET SUR UN OBJET DU BLOC BE SEULEMENT.
   //
-  //   · `setKasten(r, nr)` ecrit `blocks[bi].rechnr` PUIS appelle `reSync`
-  //     (App.jsx l.11697-11705) ;
-  //   · la saisie manuelle `add()` ecrit dans `fin.rechnungen` PUIS appelle
-  //     le MEME `reSync` (l.11336) ;
-  //   · `reSync` (l.11676-11681) ne complete pas : il RECALCULE. Pour chaque
-  //     jour du Kasten, il pose la croix « RE » si une facture le couvre et
-  //     la RETIRE sinon. Le commentaire du code l assume : « une croix RE
-  //     posee a la main sans aucune facture derriere ne survit pas a une
-  //     saisie de facture sur ce bloc ».
+  //  Jusqu ici elle restait BLOCKED, et le motif etait juste : `setKasten`
+  //  (App.jsx, ancre `const setKasten=(r,nr)=>`) ecrit `blocks[bi].rechnr`
+  //  PUIS appelle `reSync`, qui RECALCULE la croix « RE » de chaque jour du
+  //  Kasten a partir des seules factures qui le couvrent — les croix RE que
+  //  le module LN a posees sur les Kästen de la campagne auraient ete
+  //  retirees, et le Statistiker n a pas la vue `ln` pour les relever avant.
   //
-  //  Le Kasten de la campagne VT2609 porte les croix RE que le module LN a
-  //  posees pendant quatorze jours. Un geste de cette ancre les recalculerait
-  //  toutes ; retirer ensuite notre propre saisie ne les REPOSERAIT pas, et
-  //  le Statistiker n a pas la vue `ln` pour les photographier avant. Une
-  //  recette n a pas le droit d ecraser, defaire ou rouvrir un objet trouve
-  //  dans le monde, ni pour jouer la fonction, ni pour faire le menage.
+  //  LA CIBLE EST DESORMAIS UNE CARTE DU MOYEU (lot einsatzleiter-2), dans cet
+  //  ordre : l Anforderungskasten (aucun LN, aucune facture : `reSync` n y a
+  //  rien a retirer), puis le Zielkasten, puis le Probekasten — et seulement
+  //  une carte dont le champ « Rechnungs-Nr. (Kasten) » est VIDE, si bien que
+  //  le retrait rend exactement l etat trouve. Une carte de la campagne n est
+  //  jamais visee. La voie manuelle (`add()`) n est PAS jouee : elle ecrirait
+  //  dans `fin.rechnungen`, le registre que les Erlöse de tout le monde lisent.
   //
-  //  CE QUI EST QUAND MEME JOUE, ET RELU : on va a l ecran, on ouvre
-  //  l onglet « Baustellen », on lit la carte d un Kasten entiere — le champ
-  //  « Rechnungs-Nr. (Kasten) » et sa valeur, la pastille du registre
-  //  (« ✓ im Register » / « nicht im Register » / « STORNIERT »), les
-  //  propositions « Vorschlag: Nr. … übernehmen », la ligne « 2 · Manuell »
-  //  et le formulaire qu elle deplie. `lu` porte tout cela : la fonction est
-  //  ATTEIGNABLE et COMPLETE a l ecran, et le rapport dit ce qui manquerait
-  //  au pupitre pour la jouer (un ecran, ou une porte, qui rende les croix
-  //  RE d un bloc avant de les recalculer).
-  //
-  //  ET LE FORMULAIRE SE REFERME PAR L IDENTITE, JAMAIS PAR LE RANG. Le
-  //  nettoyage prenait le DERNIER `button.linkbtn` du formulaire deplie.
-  //  C etait juste par chance : le voisin immediat de ce clic est « speichern
-  //  ✓ », donc `add()`, donc `reSync` — la seule ecriture que toute cette
-  //  ancre existe pour ne PAS faire. Deux lignes de JSX interverties et le
-  //  nettoyage devenait la destruction. La recette exige maintenant deux liens
-  //  exactement et une marque d annulation sur le dernier ; sinon elle ne
-  //  clique RIEN et laisse le formulaire deplie, ce qui n ecrit pas une ligne.
+  //  LE GESTE, SON RETRAIT, ET LE PASS DEPEND DES DEUX :
+  //   1. « BE-ST-RE-<lauf> » dans le champ, blur (`onBlur` → `setKasten`) :
+  //      la puce « Nr. … nicht im Register » de LA carte porte ce numero ;
+  //   2. le champ vide, blur : la puce disparait ;
+  //   3. `schreibungenAbwarten(page, 240)`, UN rechargement : le champ de la
+  //      carte relu est vide et aucune puce ne porte le numero.
+  //  Chaque attente se fait par element, 240 s au plus.
   // ----------------------------------------------------------
   "statistiker-finanzen-rechnung": async (page, o) => {
     await anfangLot(page);
-    const auf = await zumSchirm(page, o, SCHIRM.finanzen);
-    if (!auf.ok) return { statut: "BLOCKED", grund: auf.grund };
+    const lauf = new Date().toISOString().replace(/[-:]/g, "").slice(4, 15);
+    const nr = `BE-ST-RE-${lauf}`;
+    const REIHE = ["BE-EL2 Anforderungskasten", "BE-EL2 Zielkasten", "BE-EL2 Probekasten"];
+    const lu = { nr, reihenfolge: REIHE };
 
-    // L onglet « Baustellen » est le premier de `.seg2` (App.jsx l.11608) :
-    // on le vise par sa POSITION, jamais par son libelle, qui se traduit.
-    const reiter = await page.evaluate(() => {
-      const nu = (s) => String(s || "").replace(/\s+/g, " ").trim();
-      const seg = document.querySelector(".seg2");
-      if (!seg) return { ok: false, grund: "la barre d onglets (.seg2) de l ecran Kosten & Erlöse n est pas rendue" };
-      const b = [...seg.querySelectorAll("button")];
-      if (!b.length) return { ok: false, grund: "la barre d onglets de Kosten & Erlöse ne porte aucun bouton" };
-      const alle = b.map((x) => ({ text: nu(x.innerText), on: x.classList.contains("on") }));
-      if (!b[0].classList.contains("on")) { b[0].scrollIntoView({ block: "center", behavior: "instant" }); b[0].click(); }
-      return { ok: true, reiter: alle };
-    });
-    if (!reiter.ok) return { statut: "BLOCKED", grund: reiter.grund };
-    await warten(1200);
-
-    const gelesen = await page.evaluate(() => {
-      const nu = (s) => String(s || "").replace(/\s+/g, " ").trim();
-      const karten = [...document.querySelectorAll(".bst-card")];
-      const eine = (c) => {
-        const reihen = [...c.querySelectorAll(".bst-r")];
-        const auto = reihen[0] || null;
-        const feld = auto && auto.querySelector("input.inp.cell");
-        const manuell = reihen.find((r) => r.querySelector("button.linkbtn") && !r.querySelector("input.inp.cell")) || reihen[1] || null;
-        return {
-          titel: nu((c.querySelector(".bst-h .b") || {}).innerText),
-          kopf: nu((c.querySelector(".bst-h .fns") || {}).innerText).slice(0, 220),
-          chips: [...c.querySelectorAll(".bst-h .wchip")].map((x) => nu(x.innerText)),
-          storno: nu((c.querySelector(".bst-storno") || {}).innerText).slice(0, 200) || null,
-          kastenFeld: feld ? { da: true, wert: feld.value || "", platzhalter: feld.placeholder || "", aus: !!feld.disabled } : { da: false },
-          registerChip: auto ? [...auto.querySelectorAll(".wchip")].map((x) => ({ text: nu(x.innerText), klassen: String(x.className) })) : [],
-          vorschlaege: auto ? [...auto.querySelectorAll("button.linkbtn")].map((x) => nu(x.innerText)) : [],
-          manuellZeile: manuell ? nu(manuell.innerText).slice(0, 200) : null,
-          manuellKnopf: !!(manuell && manuell.querySelector("button.linkbtn")),
-          tage: [...c.querySelectorAll("table.tbl.bst-days tbody tr")].length,
-        };
-      };
-      return {
-        kpis: [...document.querySelectorAll(".kpis .kpi")].map((k) => nu(k.innerText).replace(/\s+/g, " ")).slice(0, 8),
-        anzahl: karten.length,
-        karten: karten.slice(0, 3).map(eine),
-        leer: !!document.querySelector(".sec .empty"),
-      };
-    });
-
-    if (!gelesen.anzahl) {
-      return { statut: "BLOCKED", lu: { reiter: reiter.reiter, gelesen },
-        grund: "l onglet « Baustellen » de Kosten & Erlöse ne rend aucune carte `.bst-card` : aucune Baustelle dans la periode affichee, la fonction n a rien sur quoi se poser" };
-    }
-    const erste = gelesen.karten[0];
-    if (!erste.kastenFeld.da) {
-      return { statut: "BLOCKED", lu: { reiter: reiter.reiter, gelesen },
-        grund: "la carte d un Kasten ne porte AUCUN champ « Rechnungs-Nr. (Kasten) » : la premiere des deux voies du titre n existe pas a l ecran" };
-    }
-
-    // Le formulaire manuel se deplie sur un lien : le DEPLIER ne pose rien,
-    // n envoie rien, et permet de lire les champs que la fonction demande.
-    const formular = await page.evaluate(() => {
-      const nu = (s) => String(s || "").replace(/\s+/g, " ").trim();
-      const c = document.querySelector(".bst-card");
-      if (!c) return { ok: false, grund: "plus aucune carte a l ecran" };
-      const reihen = [...c.querySelectorAll(".bst-r")];
-      const manuell = reihen.find((r) => r.querySelector("button.linkbtn") && !r.querySelector("input.inp.cell"));
-      const b = manuell && manuell.querySelector("button.linkbtn");
-      if (!b) return { ok: false, grund: "la ligne « 2 · Manuell » ne porte aucun lien pour deplier le formulaire" };
-      b.scrollIntoView({ block: "center", behavior: "instant" });
-      b.click();
-      return { ok: true, label: nu(b.innerText) };
-    });
-    let felder = null;
-    let schliessen = null;
-    if (formular.ok) {
-      await warten(700);
-      felder = await page.evaluate(() => {
-        const nu = (s) => String(s || "").replace(/\s+/g, " ").trim();
-        const f = document.querySelector(".bst-card .ist-form");
-        if (!f) return null;
-        return {
-          eingaben: [...f.querySelectorAll("input")].map((i) => ({ typ: i.type || "text", marke: nu(i.placeholder || i.getAttribute("aria-label") || i.title || "") })),
-          knoepfe: [...f.querySelectorAll("button.linkbtn")].map((b) => nu(b.innerText)),
-        };
+    const oeffnen = async () => {
+      const auf = await zumSchirm(page, o, SCHIRM.finanzen);
+      if (!auf.ok) return { ok: false, grund: auf.grund };
+      const reiter = await page.evaluate(() => {
+        const seg = document.querySelector(".seg2");
+        const b = seg ? [...seg.querySelectorAll("button")] : [];
+        if (!b.length) return { ok: false, grund: "la barre d onglets (.seg2) de Kosten & Erlöse n est pas rendue" };
+        if (!b[0].classList.contains("on")) { b[0].scrollIntoView({ block: "center", behavior: "instant" }); b[0].click(); }
+        return { ok: true };
       });
-      // ON REFERME PAR L IDENTITE, JAMAIS PAR LE RANG.
-      // Ce nettoyage prenait le DERNIER `button.linkbtn` du formulaire. Le tri
-      // est juste aujourd hui — `BstManuell` (App.jsx l.11355-11356) rend
-      // « speichern ✓ » puis « abbrechen » — mais le voisin immediat de ce
-      // clic est `add()` : il ecrit dans `fin.rechnungen`, appelle
-      // `propagateNr`, puis `reSync`, c est-a-dire EXACTEMENT l ecriture que
-      // cette ancre refuse de faire, et qui recalculerait les croix « RE » des
-      // quatorze jours de Kasten poses par le module LN. Un bouton ajoute
-      // apres « abbrechen », ou les deux lignes du JSX inversees, retournait ce
-      // nettoyage en ecriture destructrice sur un objet du monde, en silence.
-      // On exige donc un formulaire qui ressemble a celui qu on connait — deux
-      // liens exactement — ET un dernier lien qui porte la marque visuelle de
-      // l annulation (`style={{color:C.slate}}`, l.11356 ; « speichern ✓ » n a
-      // aucun style en ligne). Au moindre doute on ne clique RIEN : laisser le
-      // formulaire deplie n ecrit pas une ligne, il se replie tout seul au
-      // prochain changement de vue.
-      const zu = await page.evaluate(() => {
-        const nu = (s) => String(s || "").replace(/\s+/g, " ").trim();
-        const f = document.querySelector(".bst-card .ist-form");
-        if (!f) return { ok: false, grund: "le formulaire manuel n est plus rendu" };
-        const liens = [...f.querySelectorAll("button.linkbtn")];
-        const beschreibung = liens.map((b) => ({ text: nu(b.innerText), stil: b.getAttribute("style") || "" }));
-        if (liens.length !== 2) {
-          return { ok: false, geklickt: false, knoepfe: beschreibung,
-            grund: `le formulaire manuel porte ${liens.length} lien(s) et non 2 : la recette ne clique rien plutot que de risquer « speichern ✓ »` };
-        }
-        const letzter = liens[1];
-        if (!/color/i.test(letzter.getAttribute("style") || "")) {
-          return { ok: false, geklickt: false, knoepfe: beschreibung,
-            grund: "le dernier lien du formulaire ne porte pas la marque d annulation (`style` avec une couleur) : la recette ne clique rien" };
-        }
-        letzter.scrollIntoView({ block: "center", behavior: "instant" });
-        letzter.click();
-        return { ok: true, geklickt: true, knoepfe: beschreibung, label: nu(letzter.innerText) };
-      }).catch((e) => ({ ok: false, geklickt: false, grund: String((e && e.message) || e) }));
-      await warten(400);
-      // Le formulaire s est-il vraiment referme ? On le RELIT, on ne le suppose
-      // pas — et s il est reste ouvert, on le dit dans le rapport.
-      const nochOffen = await page.evaluate(() => !!document.querySelector(".bst-card .ist-form")).catch(() => null);
-      schliessen = { ...zu, formularNochOffen: nochOffen };
+      if (!reiter.ok) return reiter;
+      const karten = await warteBis(() => page.evaluate(() => document.querySelectorAll(".bst-card").length), (n) => n > 0, { sekunden: 240 });
+      return karten.ok ? { ok: true, wo: auf.wo } : { ok: false, grund: "l onglet « Baustellen » ne rend aucune carte .bst-card en 240 s" };
+    };
+    /** Les cartes du moyeu, avec la valeur de leur champ et les puces de
+     *  leur rangee « 1 · Automatisch ». Aucun libelle n y decide. */
+    const moyeuLesen = () => page.evaluate((reihe) => {
+      const nu = (s) => String(s || "").replace(/\s+/g, " ").trim();
+      return [...document.querySelectorAll(".bst-card")].map((c, i) => {
+        const titel = nu((c.querySelector(".bst-h .b") || {}).innerText);
+        const r = c.querySelector(".bst-r");
+        const feld = r && r.querySelector("input.inp.cell");
+        return { i, titel, rang: reihe.findIndex((t) => titel.includes(t)),
+          wert: feld ? String(feld.value || "") : null, feld: !!feld, aus: feld ? !!feld.disabled : null,
+          chips: r ? [...r.querySelectorAll(".wchip")].map((w) => nu(w.textContent)) : [] };
+      }).filter((k) => k.rang >= 0);
+    }, REIHE);
+    /** Ecrit `wert` dans le champ de la carte `titel`, puis le blur que
+     *  `onBlur` attend. La carte se retrouve par son TITRE, jamais par son rang. */
+    const setzen = (titel, wert) => page.evaluate(({ titel, wert }) => {
+      const nu = (s) => String(s || "").replace(/\s+/g, " ").trim();
+      const c = [...document.querySelectorAll(".bst-card")].find((x) => nu((x.querySelector(".bst-h .b") || {}).innerText) === titel);
+      const feld = c && c.querySelector(".bst-r input.inp.cell");
+      if (!feld || feld.disabled) return { ok: false, grund: "le champ « Rechnungs-Nr. (Kasten) » est absent ou ferme sur la carte" };
+      feld.scrollIntoView({ block: "center", behavior: "instant" });
+      feld.focus();
+      Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set.call(feld, String(wert));
+      feld.dispatchEvent(new Event("input", { bubbles: true }));
+      feld.dispatchEvent(new Event("change", { bubbles: true }));
+      feld.blur();
+      return { ok: true };
+    }, { titel, wert });
+
+    const auf = await oeffnen();
+    if (!auf.ok) return { statut: "BLOCKED", lu, grund: auf.grund };
+    const vorher = await moyeuLesen();
+    lu.moyeu_vorher = vorher;
+    const ziel = vorher.filter((k) => k.feld && !k.aus && k.wert === "").sort((a, b) => a.rang - b.rang)[0] || null;
+    if (!ziel) {
+      return { statut: "BLOCKED", lu,
+        grund: vorher.length
+          ? `les cartes du moyeu (${vorher.map((k) => `${k.titel} : « ${k.wert} »`).join(" · ")}) portent toutes deja une Rechnungs-Nr. ou un champ ferme : poser puis vider rendrait un etat qui n est pas celui trouve`
+          : "aucune carte du moyeu « BE-EL2 … » n est rendue dans « Kosten & Erlöse › Baustellen » : precondition, le moyeu du lot einsatzleiter-2 (Anforderungskasten avec un homme, voir « be_el2_hub »). Les cartes de la campagne ne sont jamais visees : `reSync` y retirerait les croix RE du module LN" };
+    }
+    lu.karte = ziel.titel;
+
+    // ① poser, relire la puce qui porte le numero.
+    await toasts(page);
+    const s1 = await setzen(ziel.titel, nr);
+    if (!s1.ok) return { statut: "BLOCKED", lu, grund: s1.grund };
+    const gesetzt = await warteBis(moyeuLesen, (l) => (l.find((k) => k.titel === ziel.titel) || { chips: [] }).chips.some((c) => c.includes(nr)), { sekunden: 240 });
+    lu.gesetzt = { gewartet_s: gesetzt.gewartet_s, chips: ((gesetzt.letzte || []).find((k) => k.titel === ziel.titel) || {}).chips, toasts: toastText(await toasts(page)) };
+    if (!gesetzt.ok) {
+      const rest = await setzen(ziel.titel, "");
+      return { statut: "FAIL", lu: { ...lu, menage: rest },
+        grund: `la Rechnungs-Nr. « ${nr} » a ete saisie sur « ${ziel.titel} » et aucune puce de la carte ne la redit en ${gesetzt.gewartet_s} s (toasts : ${lu.gesetzt.toasts || "aucun"}) ; le champ a ete revide par la meme porte` };
     }
 
-    return { statut: "BLOCKED", lu: {
-      schirm: auf.wo,
-      reiter: reiter.reiter,
-      kpis: gelesen.kpis,
-      baustellenKarten: gelesen.anzahl,
-      karte: erste,
-      manuellesFormular: felder,
-      // Comment le formulaire a ete referme — ou pourquoi il ne l a pas ete.
-      // Une recette qui laisse un formulaire deplie n a rien ecrit ; une
-      // recette qui clique un lien au hasard, si.
-      formularGeschlossen: schliessen,
-      // Les deux voies EXISTENT et sont ouvertes : ce n est pas un droit qui
-      // manque, c est la reversibilite.
-      voieAutomatisch: erste.kastenFeld,
-      voieManuell: { knopf: erste.manuellKnopf, geoeffnet: !!felder },
-    },
-    grund: "les deux voies du titre sont a l ecran et ouvertes a ce profil, mais aucune des deux n est jouable sans toucher au monde :"
-      + " `setKasten` comme la saisie manuelle appellent `reSync` (App.jsx l.11676-11681), qui RECALCULE la croix « RE » de chaque jour du Kasten"
-      + " a partir des seules factures qui le couvrent, et la RETIRE aux jours qu aucune facture ne couvre."
-      + " Les Kasten de la campagne VT2609 portent quatorze jours de croix RE posees par le module LN ; le retrait de notre propre saisie ne les reposerait pas,"
-      + " et le Statistiker n a pas la vue `ln` pour les relever avant le geste. La recette refuse donc d ecrire plutot que de payer un vert avec des donnees de test detruites"
-      + " (ordre du 13.09). Ce qui manque au pupitre pour la jouer : un releve des croix RE du bloc avant le geste, ou un compte qui porte a la fois `finanzen` et `ln`.",
-    };
+    // ② vider, relire la disparition.
+    const s2 = await setzen(ziel.titel, "");
+    if (!s2.ok) return { statut: "FAIL", lu, grund: `le numero « ${nr} » est pose et ne peut plus etre retire : ${s2.grund}. A retirer au pupitre sur « ${ziel.titel} »` };
+    const weg = await warteBis(moyeuLesen, (l) => {
+      const k = l.find((x) => x.titel === ziel.titel);
+      return !!k && !k.chips.some((c) => c.includes(nr));
+    }, { sekunden: 240 });
+    lu.geleert = { gewartet_s: weg.gewartet_s, toasts: toastText(await toasts(page)) };
+    if (!weg.ok) return { statut: "FAIL", lu, grund: `le champ a ete vide, et la carte « ${ziel.titel} » porte encore une puce « ${nr} » ${weg.gewartet_s} s apres : le retrait ne se relit pas` };
+
+    // ③ un seul rechargement, et la relecture qui fait foi.
+    const schreib = await schreibungenAbwarten(page, 240);
+    await page.reload({ waitUntil: "domcontentloaded" });
+    const seite = await warteBis(() => page.evaluate(() => !!document.querySelector(".side-nav")).catch(() => false), (x) => x, { sekunden: 60, pas: 500 });
+    lu.schreibungen = schreib;
+    if (!seite.ok) return { statut: "FAIL", lu, grund: "la barre laterale ne revient pas apres le rechargement : l etat final ne se relit pas" };
+    const wieder = await oeffnen();
+    if (!wieder.ok) return { statut: "FAIL", lu, grund: `apres rechargement : ${wieder.grund}` };
+    const end = await warteBis(moyeuLesen, (l) => !!l.find((x) => x.titel === ziel.titel), { sekunden: 240 });
+    const k = (end.letzte || []).find((x) => x.titel === ziel.titel);
+    lu.nach_neuladen = k || null;
+    if (!k) return { statut: "FAIL", lu, grund: `apres rechargement, la carte « ${ziel.titel} » n est plus rendue : l etat final ne se relit pas` };
+    if (k.wert !== "" || k.chips.some((c) => c.includes(nr))) {
+      return { statut: "FAIL", lu, grund: `apres rechargement, la carte « ${ziel.titel} » porte encore « ${k.wert} » ou une puce « ${nr} » : le serveur n a pas garde le retrait` };
+    }
+    lu.laesst_im_monde = "deux lignes de Verlauf (Zuordnung posee, puis retiree : `auditZuordnung`) ; les croix RE de la carte du moyeu recalculees par `reSync` (aucune facture ne la couvre : aucune croix)";
+    return { statut: "PASS", lu };
   },
 
-  // ----------------------------------------------------------
-  //  S159 · Wochenbilanz › lire les neuf blocs (dont le bloc 04).
-  //
-  //  Fiche : `BILANZ_SECS.statistiker = ["01".."09"]` (roles.js l.601) — les
-  //  NEUF blocs, comme master et chefin, y compris le bloc 04
-  //  « AUTO · KRAFTSTOFF », le seul de l ecran qui porte des euros de
-  //  carburant, et que la matrice REFUSE explicitement a l Einsatzleitung.
-  //  Lecture pure ; « un profil non tranche dans BILANZ_SECS retomberait sur
-  //  RIEN (jamais sur tout) — mais le Statistiker EST nommement tranche ».
-  //
-  //  LE VERDICT SE LIT DANS LES NUMEROS, QUI NE SE TRADUISENT PAS. Chaque
-  //  bloc est un `<Sec n="0x">` (App.jsx l.455) : son `.sec-n` porte le
-  //  chiffre, son `.sec-t` le titre traduit. On compte donc les neuf
-  //  chiffres, et le verdict NOMME celui qui manquerait — c est exactement
-  //  la mesure qui a revele, le 03.09, que neuf profils lisaient des blocs
-  //  qui ne leur revenaient pas.
-  //
-  //  LES EUROS DU BLOC 04 sont une MESURE, pas le verdict : ils dependent
-  //  des Anfragen genehmigt de la semaine affichee (« Kosten = freigegebener
-  //  Betrag ») et des km calcules. La recette parcourt donc, en LECTURE
-  //  seule, les semaines du selecteur jusqu a en trouver une dont le bloc 04
-  //  porte un montant, et rapporte laquelle. Changer de semaine n ecrit
-  //  rien : `setWi` est un etat d affichage.
-  //
-  //  ET CETTE MESURE SE PREND DANS LES CHIFFRES, PAS DANS LA PROSE. Elle
-  //  lisait `innerText` de la SECTION entiere — or `Sec` (App.jsx l.455-458)
-  //  range `.sec-sub` a l interieur de la `<section>`, et le sous-titre du
-  //  bloc 04 (l.7653) porte « Kosten = Liter × 2,00 € » EN DUR, par
-  //  `euro(sd.preis)`. Le texte de la section contenait donc toujours un
-  //  montant en euros, semaine vide ou non : la mesure etait vraie au premier
-  //  coup, le parcours des semaines etait du code mort, et le rapport
-  //  affirmait « le Statistiker voit les euros de carburant de cette
-  //  semaine-la » sur la foi d un mode d emploi. Les euros se lisent
-  //  maintenant dans la colonne « Kosten » du tableau (`td.pet`), la ou ils
-  //  sont des DONNEES.
   // ----------------------------------------------------------
   "statistiker-bilanz": async (page, o) => {
     await anfangLot(page);

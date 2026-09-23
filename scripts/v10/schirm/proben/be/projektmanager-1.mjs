@@ -128,6 +128,14 @@ const LAUF = new Date().toISOString().slice(5, 19).replace(/[-:T]/g, "");
 // sur une ligne. Le lot gf-2 porte « BE-GF2 », la campagne n en porte
 // aucune : un objet sans marque BE-PM n appartient pas a cette recette.
 const MARKE = "BE-PM";
+/** 24.09.2026 — LA DECISION N°19 DU PUPITRE, NOMMEE LA OU ELLE BLOQUE. La vignette
+ *  « übernehmen » n existe que pour une Baustelle au plan dont le Kunde est
+ *  celui du projet. Le moyeu du lot einsatzleiter-2 ne pose le Kunde « BE-PM
+ *  Kunde » que s il est DEJA au Kundenstamm : l ecrire neuf ferait reecrire
+ *  l objet Stammdaten entier par `kundeMerken` (App.jsx). Et ce lot donne a
+ *  son projet un Kunde qui change a chaque lancement (`${MARKE} Kunde ${LAUF}`).
+ *  Rien n est code ici avant la decision. */
+const ENTSCHEIDUNG_19 = "DECISION DU PUPITRE n°19 (rapport de conception) : le Kunde « BE-PM Kunde » doit exister au Kundenstamm (ou Wilfrid accepte que le moyeu l y ajoute par kundeMerken, qui reecrit l objet Stammdaten entier), et le projet de ce lot doit porter ce Kunde stable au lieu de « BE-PM Kunde <lancement> »";
 const NOM_PROJEKT = `${MARKE} Massnahme ${LAUF}`;
 const PNR_PROJEKT = `${MARKE}-${LAUF}`;
 const SHARE_ID = `SHARE-${LAUF}`;
@@ -1039,7 +1047,7 @@ export const GESTE = {
     if (!vorher) return { statut: "BLOCKED", lu: null, grund: "aucune section « 🛠 » (BAUSTELLEN DES PROJEKTS) dans le projet ouvert" };
     if (!vorher.vorschlaege.length) {
       return { statut: "BLOCKED", lu: { vorher, projekt: p.titel, kopf, welt_kunden: WELT_KUNDEN },
-        grund: `aucune vignette « übernehmen » : le bloc « Passende Baustellen dieses Kunden » est vide, donc le plan ne porte aucune Baustelle de ce client qui ne soit deja rattachee a ce projet. C est le cas ATTENDU sur le monde VT2609 : ses sept chantiers portent ${WELT_KUNDEN.length} clients, tous de la campagne, et ce lot refuse de donner l un d eux a son projet (point 6 de l en-tete). Precondition qui manque, et que seul le pupitre peut poser : une Baustelle au plan dont le Kunde n appartient pas a la campagne` };
+        grund: `${ENTSCHEIDUNG_19}. aucune vignette « übernehmen » : le bloc « Passende Baustellen dieses Kunden » est vide, donc le plan ne porte aucune Baustelle de ce client qui ne soit deja rattachee a ce projet. C est le cas ATTENDU sur le monde VT2609 : ses sept chantiers portent ${WELT_KUNDEN.length} clients, tous de la campagne, et ce lot refuse de donner l un d eux a son projet (point 6 de l en-tete). Precondition qui manque, et que seul le pupitre peut poser : une Baustelle au plan dont le Kunde n appartient pas a la campagne` };
     }
 
     const ziel = vorher.vorschlaege[0];

@@ -349,7 +349,13 @@ const EINDEUTIGE_TITEL = new Set(WELT_RECHNUNGEN.filter((r) => ANZAHL_RECHNUNGEN
  *  deja de precondition a lnb-1 et lnb-2, et son titre porte `BE-EL2`. */
 const EIGENE_BOX = "BE-EL2";
 const EL2_LOT = "einsatzleiter-2";
-const istEigenerKasten = (titel) => nl(titel).includes(nl(EIGENE_BOX));
+/** 24.09.2026 — LE CONTRAT DU MOYEU : trois Kästen portent « BE-EL2 » (Probe-,
+ *  Ziel- et Anforderungskasten) et chacun a son role ; une Rechnung de ce lot
+ *  ne se rattache qu au Probekasten. Le Zielkasten doit rester vide pour
+ *  lnb-box-neu-zuordnen, et l Anforderungskasten reste a
+ *  teamleiter-ln-anfordern (et a la carte Finanzen de statistiker-3). */
+const EIGENE_QUELLE = "BE-EL2 Probekasten";
+const istEigenerKasten = (titel) => nl(titel).includes(nl(EIGENE_QUELLE));
 
 /** Les points (b) et (c) du motif, identiques pour les trois portes qui
  *  ecrivent une Zuordnung de Rechnung : ce qu il faudrait pour que le geste

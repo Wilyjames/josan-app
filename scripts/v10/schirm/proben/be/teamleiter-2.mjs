@@ -113,6 +113,8 @@
 //     rien, et rendent BLOCKED en nommant ce qui manque : une Schicht a elles.
 //     Un BLOCKED honnete vaut mieux qu un vert paye par une donnee detruite.
 // ============================================================
+import { readFileSync, existsSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import { warten, schreibungenAbwarten } from "../_vt2609-kampagne.mjs";
 import { naviZu } from "../_a9-navi.mjs";
 
@@ -133,6 +135,40 @@ const NOM_ZIEL_URTEIL = `BE-TL Ziel Urteil ${LAUF}`;
 const NOM_ZIEL_LOESCH = `BE-TL Ziel Loeschen ${LAUF}`;
 const NOM_BERICHT_LESEN = `BE-TL Lagebericht lesen ${LAUF}`;
 const NOM_BERICHT_ARCHIV = `BE-TL Lagebericht archivieren ${LAUF}`;
+
+// ------------------------------------------------------------
+//  24.09.2026 — LE ZIEL « BE-TL Ziel EL », SEME PAR CE LOT POUR UN AUTRE.
+//  L ancre einsatzleiter-todos-ziele-bericht (lot einsatzleiter-5) lit les
+//  Ziele de SON Abteilung et en rend un « ✓ Erledigt melden » ; elle ne
+//  touche qu un Ziel dont le titre porte « BE-TL Ziel EL ». Le seul profil
+//  qui puisse le poser pour l Abteilung einsatzleiter est celui qui a
+//  « ＋ Ziel anlegen » : le teamleiter. Le semoir vit donc ici, dans la table
+//  SAAT (fin de fichier), et son retrait aussi : l Abteilung n a aucun
+//  retrait de sa Rückmeldung, le poseur seul a le 🗑.
+// ------------------------------------------------------------
+const ZIEL_EL = (tag) => `BE-TL Ziel EL ${tag}`;
+const ZIEL_EL_KONSUMENT = { profil: "einsatzleiter", anker: "einsatzleiter-todos-ziele-bericht" };
+const ZIEL_SEK = 240;
+/** Le dernier verdict d une ancre, lu dans le registre append-only de son
+ *  profil (docs/AUTOPILOT/VT2609/PROBE/BEWEIS-BE-<profil>.jsonl). Rend null
+ *  quand le registre manque ou ne nomme pas l ancre. Lecture seule. */
+function letzterVerdikt(profil, anker) {
+  try {
+    const datei = fileURLToPath(new URL(`../../../../../docs/AUTOPILOT/VT2609/PROBE/BEWEIS-BE-${profil}.jsonl`, import.meta.url));
+    if (!existsSync(datei)) return null;
+    let letzte = null;
+    for (const zeile of readFileSync(datei, "utf8").split("\n")) {
+      if (!zeile.trim()) continue;
+      let x = null;
+      try { x = JSON.parse(zeile); } catch { continue; }
+      const a = (x && ((x.ref && x.ref.anker) || x.anker)) || null;
+      if (a === anker) letzte = x.statut || null;
+    }
+    return letzte;
+  } catch { return null; }
+}
+/** 24.09.2026 — LA DECISION N°30 DU PUPITRE, NOMMEE LA OU ELLE BLOQUE. */
+const ENTSCHEIDUNG_30 = "DECISION DU PUPITRE n°30 (rapport de conception) : une Aufgabe ne peut avoir plus de 24 h que si elle est posee a une AUTRE horloge — be-lauf fixe la page a `${TAG}T10:00:00+02:00` a chaque lancement, et `createdAt` est pris a cette horloge. Il faut autoriser une passe de semis `be-lauf --profil teamleiter --uhr 2026-10-06T08:00:00+02:00` (ou jouer cette ancre a une horloge posterieure) : a trancher par Wilfrid";
 
 // ------------------------------------------------------------
 //  LES OUTILS DE CE LOT. Tout ce qui lit vise une classe, jamais un mot.
@@ -562,6 +598,102 @@ async function zielRueckmelden(page, o, titel, notiz) {
   if (!box.ok) return { ok: false, grund: `la boite « Ziel als erledigt melden? » : ${box.grund}`, box };
   await schreibungenAbwarten(page, 45);
   return { ok: true, box: box.gelesen };
+}
+
+/** 24.09.2026 — LE SEMOIR « ziel-el » : un Ziel « BE-TL Ziel EL <jour> »
+ *  OUVERT (offen ou unzureichend), Abteilung einsatzleiter, periode Tag, au
+ *  jour de l horloge de la page. S il est la et ouvert : relu, rien d ecrit.
+ *  S il est « gemeldet » ou clos (la Rückmeldung d un tour precedent a ete
+ *  faite, mais le consommateur n est pas PASS) : il est retire par son 🗑
+ *  puis repose, pour qu une Rückmeldung neuve soit possible. Chaque pas se
+ *  relit par element (240 s), puis UN rechargement, et le Ziel doit se relire
+ *  apres lui. Si l ancre consommatrice est deja PASS au registre, rien n est
+ *  pose. */
+/** Le 🗑 du poseur sur le Ziel du semoir, motif marque, et son absence relue
+ *  par element (240 s). Rend { ok, grund }. */
+async function zielWeg(page, titel, anker) {
+  const geklickt = await zielKnopf(page, titel, "🗑");
+  if (!geklickt.ok) return { ok: false, grund: `le 🗑 du Ziel « ${titel} » : ${geklickt.grund}` };
+  const box = await boxDurchlaufen(page, { anker });
+  if (!box.ok) return { ok: false, box, grund: `la boite « Ziel löschen? » : ${box.grund}` };
+  const weg = await bisWahr(() => zielLesen(page, titel), (z) => z.da === false, ZIEL_SEK);
+  return weg.ok ? { ok: true } : { ok: false, grund: `le Ziel « ${titel} » est encore dans la liste ${ZIEL_SEK} s apres son retrait` };
+}
+
+async function zielElSaeen(page, o) {
+  const verdikt = letzterVerdikt(ZIEL_EL_KONSUMENT.profil, ZIEL_EL_KONSUMENT.anker);
+  const nav = await zuZiele(page, o);
+  if (!nav.ok) return { statut: "BLOCKED", lu: nav, grund: `ecran Ziele non atteint : ${nav.grund || "?"}` };
+  // La liste se lit une fois la section posee : une absence lue trop tot
+  // ne prouve rien.
+  await sektionAbwarten(page, "＋", 60);
+  const tag = await seitenTag(page);
+  const titel = ZIEL_EL(tag);
+  const lu = { titel, tag, konsument: `${ZIEL_EL_KONSUMENT.profil}/${ZIEL_EL_KONSUMENT.anker} : ${verdikt || "sans verdict"}` };
+  const da = await bisWahr(() => zielLesen(page, titel), (z) => z.da, 20);
+  lu.vorher = da.ok ? { farbe: da.wert.farbe } : null;
+  if (verdikt === "PASS") {
+    return { statut: "PASS", lu: { ...lu, wie: "consommateur deja PASS : rien n est pose (le retrait est « ziel-el-abbau »)" } };
+  }
+  const offen = da.ok && ["grau", "orange"].includes(da.wert.farbe);
+  if (offen) return { statut: "PASS", lu: { ...lu, wie: "Ziel deja pose et encore ouvert : relu, rien d ecrit" } };
+  if (da.ok) {
+    const weg = await zielWeg(page, titel, "ziel-el-neu");
+    lu.alt_entfernt = weg;
+    if (!weg.ok) return { statut: "FAIL", lu, grund: `le Ziel « ${titel} » d un tour precedent (« ${da.wert.farbe} ») ne part pas : ${weg.grund}` };
+  }
+  const neu = await zielAnlegen(page, o, titel, { periode: "tag", datum: tag, rolle: "einsatzleiter",
+    beschreibung: "Bloc BE — Tagesziel fuer die Einsatzleitung (Semis ; Rueckmeldung durch einsatzleiter-5, Rueckbau durch teamleiter-2)." });
+  lu.anlegen = neu;
+  if (!neu.ok) return { statut: "FAIL", lu, grund: `le Ziel « ${titel} » ne se pose pas : ${neu.grund || "?"}` };
+  const gesehen = await bisWahr(() => zielLesen(page, titel), (z) => z.da, ZIEL_SEK);
+  if (!gesehen.ok) return { statut: "FAIL", lu, grund: `le Ziel « ${titel} » ne se relit pas dans la liste ${ZIEL_SEK} s apres sa pose` };
+  lu.schreibungen = await schreibungenAbwarten(page, ZIEL_SEK);
+  await page.reload({ waitUntil: "domcontentloaded" });
+  const seite = await bisWahr(() => page.evaluate(() => !!document.querySelector(".side-nav")), (x) => x === true, 60);
+  if (!seite.ok) return { statut: "FAIL", lu, grund: "la barre laterale ne revient pas apres le rechargement : le Ziel ne se relit pas" };
+  const nav2 = await zuZiele(page, o);
+  if (!nav2.ok) return { statut: "FAIL", lu, grund: `ecran Ziele non atteint apres le rechargement : ${nav2.grund || "?"}` };
+  const gehalten = await bisWahr(() => zielLesen(page, titel), (z) => z.da, ZIEL_SEK);
+  lu.nach_neuladen = gehalten.wert || null;
+  if (!gehalten.ok) return { statut: "FAIL", lu, grund: `apres rechargement, le Ziel « ${titel} » ne se relit plus : le serveur ne l a pas garde` };
+  return { statut: "PASS", lu: { ...lu, wie: "Ziel pose pour l Abteilung einsatzleiter et relu apres rechargement" } };
+}
+
+/** 24.09.2026 — LE RETRAIT « ziel-el-abbau » : le 🗑 du poseur (motif
+ *  marque), l absence relue par element (240 s), puis UN rechargement et
+ *  l absence relue encore. A jouer quand l ancre consommatrice est PASS ; si
+ *  elle ne l est pas, le retrait n est PAS fait (il lui oterait sa
+ *  precondition) et le semoir rend BLOCKED en le disant. */
+async function zielElAbbauen(page, o) {
+  const verdikt = letzterVerdikt(ZIEL_EL_KONSUMENT.profil, ZIEL_EL_KONSUMENT.anker);
+  const nav = await zuZiele(page, o);
+  if (!nav.ok) return { statut: "BLOCKED", lu: nav, grund: `ecran Ziele non atteint : ${nav.grund || "?"}` };
+  // La liste se lit une fois la section posee : une absence lue trop tot
+  // ne prouve rien.
+  await sektionAbwarten(page, "＋", 60);
+  const tag = await seitenTag(page);
+  const titel = ZIEL_EL(tag);
+  const lu = { titel, tag, konsument: `${ZIEL_EL_KONSUMENT.profil}/${ZIEL_EL_KONSUMENT.anker} : ${verdikt || "sans verdict"}` };
+  if (verdikt !== "PASS") {
+    return { statut: "BLOCKED", lu, grund: `l ancre consommatrice ${ZIEL_EL_KONSUMENT.anker} n est pas PASS au registre (« ${verdikt || "absente"} ») : retirer le Ziel lui oterait sa precondition` };
+  }
+  const da = await bisWahr(() => zielLesen(page, titel), (z) => z.da, 20);
+  if (da.ok) {
+    const weg = await zielWeg(page, titel, "ziel-el-abbau");
+    if (!weg.ok) return { statut: "FAIL", lu: { ...lu, weg }, grund: weg.grund };
+    lu.entfernt = true;
+  } else lu.schon_weg = true;
+  lu.schreibungen = await schreibungenAbwarten(page, ZIEL_SEK);
+  await page.reload({ waitUntil: "domcontentloaded" });
+  const seite = await bisWahr(() => page.evaluate(() => !!document.querySelector(".side-nav")), (x) => x === true, 60);
+  if (!seite.ok) return { statut: "FAIL", lu, grund: "la barre laterale ne revient pas apres le rechargement : l absence ne se relit pas" };
+  const nav2 = await zuZiele(page, o);
+  if (!nav2.ok) return { statut: "FAIL", lu, grund: `ecran Ziele non atteint apres le rechargement : ${nav2.grund || "?"}` };
+  await sektionAbwarten(page, "＋", 60);
+  const weg2 = await bisWahr(() => zielLesen(page, titel), (z) => z.da === false, ZIEL_SEK);
+  if (!weg2.ok) return { statut: "FAIL", lu, grund: `apres rechargement, le Ziel « ${titel} » est revenu : le serveur n a pas garde le retrait` };
+  return { statut: "PASS", lu: { ...lu, wie: "Ziel retire par son poseur et absent apres rechargement" } };
 }
 
 // ---- Les Berichte (TodoEcke › BERICHT AN DIE LEITUNG, puis koord) ---------
@@ -1509,6 +1641,8 @@ export const GESTE = {
   //  mieux qu un PASS pose sur trois lectures qui parlent d autre chose.
   // ----------------------------------------------------------
   "teamleiter-eskalation-aufgabe-fallige": async (page, o) => {
+    // 24.09.2026 — CETTE ANCRE ATTEND LA DECISION N°30 (voir ENTSCHEIDUNG_30) :
+    // elle n est pas codee plus avant ; son BLOCKED nomme la decision.
     const nav = await zuKoord(page, o);
     if (!nav.ok) return { statut: "BLOCKED", lu: nav, grund: `cockpit Koordination non atteint : ${nav.grund || "?"}` };
 
@@ -1637,7 +1771,7 @@ export const GESTE = {
 
     if (!eskalationen.length) {
       return { statut: "BLOCKED", lu: gelesenes,
-        grund: "la regle de la fiche (eskalationsFaelligeAufgaben : assignee, encore offen/zugewiesen, SANS Organisation, nee depuis plus de 24 h) n est pas mesurable sur cet ecran : aucune cloche d escalade n est adressee a ce profil — elle ne part qu au POSEUR de la tache et a la GF — et l age de 24 h ne se lit sur aucune carte, ni l horloge de la page ne se remonte. Il manque une Aufgabe POSEE PAR CE PROFIL, assignee, sans Organisation et vieille de plus de 24 h. Le radar et la tuile, eux, comptent `istUeberfaellig`, qui est une autre regle" };
+        grund: `${ENTSCHEIDUNG_30}. ` + "la regle de la fiche (eskalationsFaelligeAufgaben : assignee, encore offen/zugewiesen, SANS Organisation, nee depuis plus de 24 h) n est pas mesurable sur cet ecran : aucune cloche d escalade n est adressee a ce profil — elle ne part qu au POSEUR de la tache et a la GF — et l age de 24 h ne se lit sur aucune carte, ni l horloge de la page ne se remonte. Il manque une Aufgabe POSEE PAR CE PROFIL, assignee, sans Organisation et vieille de plus de 24 h. Le radar et la tuile, eux, comptent `istUeberfaellig`, qui est une autre regle" };
     }
 
     // La cloche a choisi ; c est l ECRAN qui est maintenant interroge — deux
@@ -1925,5 +2059,22 @@ export const GESTE = {
       unveraendert: true,
       nicht_gespielt: "« ✓ Durchgeführt » et « ↩ Feststellung zurücknehmen » : la premiere ECRIT la decision de paie d une Schicht de la campagne, la seconde SUPPRIME le constat d origine (auteur, heure, motif) au lieu de le defaire, et rien ne sait le reposer — « ✗ Nicht durchgeführt » retirerait en plus la paie et poserait une note negative a l homme. Seul le formulaire du motif, qui n ecrit rien tant que « Speichern » n est pas clique, a ete ouvert, relu et referme",
     }, grund: "aucune Schicht semee par ce lot : constater une Schicht trouvee ecrirait une decision de paie que personne n avait tranchee, et la defaire effacerait l auteur et la date du constat de la campagne (durchfuehrung/repository.js supprime l entree au lieu de la rouvrir). Il manque une Schicht a ce lot — elle ne se fabrique pas depuis cet ecran. Les lignes, leurs pastilles, le bandeau du mois clos, les six motifs de l Ausfall et la garde S-072 sont relus ci-dessus" };
+  },
+};
+
+// ============================================================
+//  LES SEMOIRS DU LOT (24.09.2026) — table SAAT, jamais comptee dans les 469.
+//  « ziel-el » se joue sous le compte teamleiter AVANT le profil
+//  einsatzleiter (le conducteur joue einsatzleiter en deuxieme) ;
+//  « ziel-el-abbau » quand einsatzleiter-todos-ziele-bericht est PASS.
+// ============================================================
+export const SAAT = {
+  "ziel-el": async (page, o) => {
+    try { return await zielElSaeen(page, o); }
+    catch (e) { return { statut: "FAIL", lu: null, grund: String((e && e.message) || e).slice(0, 220) }; }
+  },
+  "ziel-el-abbau": async (page, o) => {
+    try { return await zielElAbbauen(page, o); }
+    catch (e) { return { statut: "FAIL", lu: null, grund: String((e && e.message) || e).slice(0, 220) }; }
   },
 };
