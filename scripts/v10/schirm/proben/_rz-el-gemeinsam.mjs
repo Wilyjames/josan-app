@@ -113,23 +113,52 @@ export function endeIso(tag, von, bis, plusMinuten = 0) {
 //  ce collecteur, une recette lirait « la cellule est vide » et ne saurait
 //  jamais dire POURQUOI. Le conteneur est `.toasts` (App.jsx l.1826).
 // ------------------------------------------------------------
-export async function toastsHorchen(page) {
-  return page.evaluate(() => {
-    if (window.__rzToastsAn) return true;
-    window.__rzToasts = [];
-    const nimm = (el) => {
-      if (!el || el.nodeType !== 1 || !el.matches || !el.matches("[data-testid=toast]")) return;
-      window.__rzToasts.push({ typ: el.getAttribute("data-typ") || "", text: (el.innerText || "").replace(/\s+/g, " ").trim() });
-    };
+/** LE GUETTEUR LUI-MEME, pose DANS la page. Idempotent : deux appels ne
+ *  fabriquent qu un observateur. Il s arme aussi quand le document n a pas
+ *  encore de `body` — c est le cas lorsqu il est pose AVANT les scripts de la
+ *  page (voir `toastsHorchen`). */
+function rzToastWache() {
+  if (window.__rzToastsAn) return true;
+  window.__rzToastsAn = true;                 // pose TOUT DE SUITE : un second appel ne doublera pas l observateur
+  window.__rzToasts = [];
+  const nimm = (el) => {
+    if (!el || el.nodeType !== 1 || !el.matches || !el.matches("[data-testid=toast]")) return;
+    window.__rzToasts.push({ typ: el.getAttribute("data-typ") || "", text: (el.innerText || "").replace(/\s+/g, " ").trim() });
+  };
+  const beobachten = () => {
+    const wurzel = document.body || document.documentElement;
+    if (!wurzel) { document.addEventListener("DOMContentLoaded", beobachten, { once: true }); return; }
     new MutationObserver((muts) => {
       for (const m of muts) for (const n of m.addedNodes) {
         nimm(n);
         if (n.querySelectorAll) for (const e of n.querySelectorAll("[data-testid=toast]")) nimm(e);
       }
-    }).observe(document.body, { childList: true, subtree: true });
-    window.__rzToastsAn = true;
-    return true;
-  });
+    }).observe(wurzel, { childList: true, subtree: true });
+  };
+  beobachten();
+  return true;
+}
+
+/** 23.09.2026 — LE GUETTEUR SURVIT DESORMAIS AUX RECHARGEMENTS, ET C EST LE
+ *  MOTIF D ECHEC QUI Y GAGNE. `window.__rzToastsAn` vit DANS la page : un
+ *  `page.reload()` le rend `undefined`, l observateur meurt avec l ancien
+ *  document, et rien ne le rearmait — tout `toastsHolen` posterieur a un
+ *  rechargement rendait une liste VIDE, en silence. Une recette lisait alors
+ *  « aucun toast » la ou la porte avait REFUSE, et son motif d echec ne
+ *  pouvait plus dire POURQUOI : precisement sur les chemins les plus
+ *  dangereux, ceux ou une remise en etat n est pas partie. (Constat d un
+ *  contre-verificateur du bloc BE, 23.09.)
+ *  On pose donc le guetteur AVANT tout script de la page, pour CHAQUE
+ *  document a venir, une seule fois par page, et on l arme aussi tout de
+ *  suite pour le document courant. */
+export async function toastsHorchen(page) {
+  if (!page.__rzToastsInstalliert) {
+    page.__rzToastsInstalliert = true;
+    // Une page trop ancienne (ou un pilote sans cette porte) ne doit pas faire
+    // tomber la recette : l armement direct ci-dessous suffit alors, comme avant.
+    try { await page.evaluateOnNewDocument(rzToastWache); } catch { /* on garde le seul armement direct */ }
+  }
+  return page.evaluate(rzToastWache);
 }
 /** Les toasts vus depuis le dernier appel (et vide la boîte). */
 export async function toastsHolen(page) {
