@@ -22,7 +22,10 @@
 //
 //  Les dix fonctions vivent dans `StatistikBereich.jsx` (plus son panneau
 //  `KostenInventar.jsx`) et se distribuent sur trois entrees du groupe
-//  « STATISTIK » du menu lateral (App.jsx l.2047) :
+//  « STATISTIK » du menu lateral. UNE ANCRE, PAS UN NUMERO : `src/legacy/App.jsx`
+//  est reecrit en permanence par une autre fenetre, et « l.2047 » — ecrit ici
+//  le 17.09 — designait deja autre chose le 23.09. La ligne se retrouve par
+//  `grep -n '"STATISTIK",\[\["rentab"' src/legacy/App.jsx` :
 //   · « Kosten-Zuordnung » (vue `statzuord`) porte DEUX moities sur le meme
 //     ecran : en haut le 🧮 KOSTEN-INVENTAR (une ligne par categorie, le
 //     selecteur de Wirkung et le bouton ↺ Standard), en bas la file 📥
@@ -71,15 +74,22 @@
 //  une decision d humain effacee.
 //   · `kostenmodell-aendern` pose une Wirkung non standard sur UNE categorie
 //     choisie parmi celles qui sont DEJA au standard (aucun reglage d un
-//     humain n est donc perdu) et RETIENT cette ligne dans l etat du lot
-//     (`LOT.kostenmodell`, plus bas). Elle ne la ramene pas elle-meme : le
-//     reglage doit rester lisible pour que sa jumelle ait quelque chose a
-//     defaire, et l en-tete de l ancre le dit sans le maquiller en neutralite ;
+//     humain n est donc perdu), le relit apres rechargement, puis LE DEFAIT
+//     ELLE-MEME par « ↺ Standard » — et son PASS depend de ce retour relu.
+//     23.09.2026 : elle le laissait en place « pour que sa jumelle ait quelque
+//     chose a defaire ». Mais une jumelle est une AUTRE ancre, qui peut etre
+//     BLOCKED ou sautee ; entre-temps une categorie entiere de couts du monde
+//     restait repartie autrement sur un rapport VERT. Le retour est complet
+//     parce que la categorie etait AU STANDARD avant : « ↺ Standard » SUPPRIME
+//     la cle et rend exactement l etat de depart ;
 //   · `kostenmodell-standard` ne ramene au standard QUE la ligne que le lot a
 //     reglee. La porte `kostenmodellZuruecksetzen` SUPPRIME la cle au lieu de
-//     recopier une valeur (repository.js l.192-205) : prendre la premiere
+//     recopier une valeur (ancre : `grep -n "async kostenmodellZuruecksetzen"
+//     src/modules/statistik/repository.js` — le numero ecrit ici le 17.09
+//     pointait deja ailleurs le 23.09) : prendre la premiere
 //     ligne venue effacerait sans retour le reglage d un humain — et
-//     `kostenInventar` trie par montant DECROISSANT (logic.js l.327), donc
+//     `kostenInventar` trie par montant DECROISSANT (ancre :
+//     `grep -n "b.summe - a.summe" src/modules/statistik/logic.js`), donc
 //     « la premiere venue » est justement la plus chere. Si le lot n a rien
 //     regle, l ancre se fabrique sa propre precondition sur la categorie la
 //     MOINS chere deja au standard ; si elle n y arrive pas, elle rend
@@ -89,17 +99,23 @@
 //     (`BE-ST1 Zuordnung` et `BE-ST1 Masse`), et non sur les couts du monde ;
 //     elles sont retirees a la fin de `alle-zuruecksetzen` ;
 //   · `alle-annehmen` et `alle-zuruecksetzen` sont, eux, des gestes du TOUT :
-//     l application n en offre AUCUNE variante sur une selection
-//     (StatistikBereich.jsx l.415-484). « Annehmen » est neutre au centime
-//     pres — `effektiveZuordnung` (logic.js l.381-406) rend exactement le
-//     meme chantier pour « vorschlag » et pour « bestaetigt ». « Alle
+//     l application n en offre AUCUNE variante sur une selection (ancre :
+//     `grep -n "Alle Vorschläge annehmen" src/modules/statistik/components/StatistikBereich.jsx`).
+//     « Annehmen » est neutre au centime pres — `effektiveZuordnung` rend le
+//     meme chantier pour « vorschlag » et pour « bestaetigt » —, mais il
+//     REFERME des Vorschläge que des humains avaient laisses ouverts : il
+//     photographie donc lui aussi, constate sa porte de retour AVANT, et
+//     ROUVRE apres coup exactement ce qu il a ferme. « Alle
 //     zurücksetzen », lui, RAMENE au Vorschlag automatique des positions qui
 //     etaient « bestaetigt », « manuell » ou « abgelehnt » : la ou de l argent
 //     avait ete deplace a la main, il revient. L ancre photographie donc LES
 //     DEUX files AVANT de defaire, refuse de jouer tant que chaque decision
-//     photographiee n est pas reposable (titre non ambigu, statut lisible,
-//     cible manuelle effectivement proposee par le selecteur), puis repose
-//     tout CARTE PAR CARTE. Jamais un bouton de masse pour restaurer :
+//     photographiee n est pas reposable (SIGNATURE complete — le titre seul
+//     ne designe rien, voir `signatur` —, statut lisible, cible manuelle
+//     effectivement proposee par le selecteur, et pas deux cartes jumelles
+//     portant des decisions differentes), puis repose tout CARTE PAR CARTE,
+//     par groupe de signature et par compte. Jamais un bouton de masse pour
+//     restaurer :
 //     « ⚡ Alle Vorschläge annehmen » deciderait aussi des positions que des
 //     humains avaient laissees OUVERTES. Ce que la restauration n a pas pu
 //     reposer est NOMME dans `lu.wiederherstellung`, jamais tu ;
@@ -112,7 +128,7 @@
 //     vierge, les deux ancres rendent BLOCKED.
 //
 //  UNE FRAPPE DE DATE ECRIT DEJA. `setZ` appelle `setFin` a chaque `onChange`
-//  des deux champs (StatistikBereich.jsx l.687), donc SANS porte, et
+//  des deux champs (ancre : `grep -n "const setZ"` dans StatistikBereich.jsx), donc SANS porte, et
 //  `buildGeld` (lib/geld.js l.216) ne regarde que `F.regZeit[nr].von/bis` :
 //  l Erlös d une facture change de chantiers des la frappe, avant tout clic.
 //  C est pour cela que les deux ancres du Leistungszeitraum n ecrivent que
@@ -367,7 +383,7 @@ const sektionLesen = (page, sigel) => page.evaluate((sigel) => {
  *   · `wahl` — la valeur du `<select>` : c est la Wirkung REGLEE de la
  *     categorie (`modellWirkung`), celle que le geste pose ;
  *   · `standardKnopf` — le bouton « ↺ Standard » n existe QUE si la ligne
- *     n est PAS au standard (KostenInventar.jsx l.175-179) : sa presence est
+ *     n est PAS au standard (ancre : `grep -n "ki-reset"` dans KostenInventar.jsx) : sa presence est
  *     donc le temoin le plus sur du reglage, plus sur que le mot du select ;
  *   · `ergebnis` — la colonne « Ergebnis », qui dit ce que le moteur fera
  *     VRAIMENT de ces euros (`wirkung`, priorite du plus precis) : elle peut
@@ -399,10 +415,24 @@ const inventarLesen = (page) => page.evaluate(() => {
  *  reposera sa valeur d avant des le prochain rendu (la question est
  *  asynchrone, et un « non » ne change aucune prop) — on ne lit donc JAMAIS
  *  le select juste apres ce geste, on lit l etat APRES la confirmation. */
-const wirkungWaehlen = (page, i, wirkung) => page.evaluate(({ i, wirkung }) => {
+const wirkungWaehlen = (page, i, wirkung, erwarteteKategorie = null) => page.evaluate(({ i, wirkung, erwarteteKategorie }) => {
+  const nu = (s) => String(s || "").replace(/\s+/g, " ").trim();
   const t = document.querySelector(".ki-tabelle");
   const z = t && [...t.querySelectorAll(".ki-zeile")][i];
-  if (!z) return { ok: false, grund: `la ligne n° ${i} de l inventaire n existe plus` };
+  if (!z) return { ok: false, verschoben: true, grund: `la ligne n° ${i} de l inventaire n existe plus` };
+  // L IDENTITE RELUE DANS LE MEME EVALUATE QUE LE GESTE (REZEPTE §7.20).
+  // `kostenInventar` trie par montant DECROISSANT (ancre :
+  // `grep -n "b.summe - a.summe" src/modules/statistik/logic.js`) et huit
+  // profils ecrivent des couts pendant la manche : l ordre des lignes BOUGE.
+  // Un index nu ferait tomber ce `change` — qui redistribue des milliers
+  // d euros — sur une autre categorie que celle qui a ete choisie. Le meme
+  // soin que les cartes de Zuordnung ont recu le 23.09 (`karteGesteAn`).
+  const ist = nu((z.querySelector(".ki-kat b") || {}).innerText);
+  if (erwarteteKategorie != null && ist !== nu(erwarteteKategorie)) {
+    return { ok: false, verschoben: true, ist, erwartet: nu(erwarteteKategorie),
+      grund: `la ligne n° ${i} de l inventaire porte « ${ist} » et non « ${nu(erwarteteKategorie)} »`
+        + " (le tableau s est reordonne entre la lecture et le geste) : la Wirkung n a PAS ete posee" };
+  }
   const sel = z.querySelector("select.ki-wahl");
   if (!sel) return { ok: false, grund: "la ligne de l inventaire ne porte aucun selecteur de Wirkung" };
   if (sel.disabled) return { ok: false, grund: "le selecteur de Wirkung est ferme (domaine « kosten » refuse a ce profil ?)" };
@@ -413,21 +443,40 @@ const wirkungWaehlen = (page, i, wirkung) => page.evaluate(({ i, wirkung }) => {
   sel.scrollIntoView({ block: "center", behavior: "instant" });
   setter.call(sel, wirkung);
   sel.dispatchEvent(new Event("change", { bubbles: true }));
-  return { ok: true, vorher: null };
-}, { i, wirkung });
+  return { ok: true, vorher: null, kategorie: ist };
+}, { i, wirkung, erwarteteKategorie });
 
-/** Clique « ↺ Standard » sur la ligne n° `i`. */
-const standardKlicken = (page, i) => page.evaluate((i) => {
+/** Clique « ↺ Standard » sur la ligne n° `i`, identite relue dans le MEME
+ *  evaluate. Ce bouton-la est le plus dangereux de l ecran : la porte SUPPRIME
+ *  la cle (ancre : `grep -n "async kostenmodellZuruecksetzen"
+ *  src/modules/statistik/repository.js`), donc un clic tombe sur la mauvaise
+ *  ligne efface SANS RETOUR le reglage d un humain — et comme le tri est
+ *  decroissant, la ligne d a cote est la plus chere. */
+const standardKlicken = (page, i, erwarteteKategorie = null) => page.evaluate(({ i, erwarteteKategorie }) => {
+  const nu = (s) => String(s || "").replace(/\s+/g, " ").trim();
   const t = document.querySelector(".ki-tabelle");
   const z = t && [...t.querySelectorAll(".ki-zeile")][i];
-  if (!z) return { ok: false, grund: `la ligne n° ${i} de l inventaire n existe plus` };
+  if (!z) return { ok: false, verschoben: true, grund: `la ligne n° ${i} de l inventaire n existe plus` };
+  const ist = nu((z.querySelector(".ki-kat b") || {}).innerText);
+  if (erwarteteKategorie != null && ist !== nu(erwarteteKategorie)) {
+    return { ok: false, verschoben: true, ist, erwartet: nu(erwarteteKategorie),
+      grund: `la ligne n° ${i} de l inventaire porte « ${ist} » et non « ${nu(erwarteteKategorie)} »`
+        + " (le tableau s est reordonne entre la lecture et le geste) : « ↺ Standard » n a PAS ete clique" };
+  }
   const b = z.querySelector(".ki-status button.ki-reset");
-  if (!b) return { ok: false, grund: "le bouton « ↺ Standard » est absent de la ligne : elle est deja au standard, ou le droit d ecriture est refuse" };
-  if (b.disabled) return { ok: false, grund: "le bouton « ↺ Standard » est ferme (envoi en cours ?)" };
+  if (!b) return { ok: false, ist, grund: "le bouton « ↺ Standard » est absent de la ligne : elle est deja au standard, ou le droit d ecriture est refuse" };
+  if (b.disabled) return { ok: false, ist, grund: "le bouton « ↺ Standard » est ferme (envoi en cours ?)" };
   b.scrollIntoView({ block: "center", behavior: "instant" });
   b.click();
-  return { ok: true };
-}, i);
+  return { ok: true, kategorie: ist };
+}, { i, erwarteteKategorie });
+
+/** LA LIGNE DE L INVENTAIRE SE RELIT PAR SA CATEGORIE, JAMAIS PAR SON INDEX.
+ *  Le tri est par montant DECROISSANT et huit profils ecrivent des couts
+ *  pendant la manche : `inv[i]` apres un rechargement complet de page peut
+ *  designer une AUTRE categorie, et le verdict serait prononce sur elle. */
+const zeileNachKategorie = (inv, kategorie) =>
+  (inv || []).find((z) => String(z.kategorie || "") === String(kategorie || "")) || null;
 
 /** Une Wirkung differente de celle que la ligne porte deja. */
 const andereWirkung = (z) =>
@@ -437,7 +486,7 @@ const andereWirkung = (z) =>
   || null;
 
 /** FABRIQUE LA PRECONDITION DE « ↺ Standard », au lieu de l emprunter.
- *  Le bouton n existe que hors standard (KostenInventar.jsx l.175-179), et la
+ *  Le bouton n existe que hors standard (ancre : `grep -n "ki-reset"` dans KostenInventar.jsx), et la
  *  porte EFFACE la cle : ramener au standard une categorie reglee par un
  *  humain detruirait son reglage sans retour. L ancre pose donc elle-meme une
  *  Wirkung non standard sur la categorie la MOINS chere qui est DEJA au
@@ -456,7 +505,7 @@ async function standardVorbereiten(page, inventar) {
   if (!neueWirkung) {
     return { ok: false, grund: `la ligne « ${ziel.kategorie} » ne propose aucune Wirkung differente de « ${ziel.wahl} »` };
   }
-  const gewaehlt = await wirkungWaehlen(page, ziel.i, neueWirkung);
+  const gewaehlt = await wirkungWaehlen(page, ziel.i, neueWirkung, ziel.kategorie);
   if (!gewaehlt.ok) return { ok: false, grund: gewaehlt.grund };
   const boite = await frageAbwarten(page);
   if (!boite.ok) {
@@ -464,17 +513,17 @@ async function standardVorbereiten(page, inventar) {
   }
   const ja = await frageBestaetigen(page);
   if (!ja.ok) { await frageAbbrechen(page); return { ok: false, grund: ja.grund }; }
-  const da = await warteBis(async () => {
-    const inv = await inventarLesen(page);
-    return inv ? inv[ziel.i] : null;
-  }, (z) => !!z && z.wahl === neueWirkung && z.standardKnopf, { sekunden: 45 });
+  const da = await warteBis(async () => zeileNachKategorie(await inventarLesen(page), ziel.kategorie),
+    (z) => !!z && z.wahl === neueWirkung && z.standardKnopf, { sekunden: 45 });
   if (!da.ok) {
     const ts = await toastsHolen(page).catch(() => []);
     return { ok: false,
       grund: `la ligne « ${ziel.kategorie} » ne porte pas le reglage preparatoire 45 s apres la confirmation`
         + (ts.length ? ` ; l ecran dit : « ${ts.map((t) => t.text).join(" | ")} »` : "") };
   }
-  return { ok: true, zeile: da.letzte, i: ziel.i, kategorie: ziel.kategorie,
+  // `i` est celui de la ligne RELUE, pas celui de la photo : le tableau a pu
+  // se reordonner pendant la confirmation.
+  return { ok: true, zeile: da.letzte, i: da.letzte.i, kategorie: ziel.kategorie,
     vorherWirkung: ziel.wahl, neueWirkung };
 }
 
@@ -524,12 +573,46 @@ const kartenLesen = (page, sigel) => page.evaluate((sigel) => {
       quelle: zeilen[3] || null,
       zielzeile: ziel,
       zielOhneHerkunft: zielRein,
+      // LE MORCEAU QUI NE BOUGE PAS QUAND LA DECISION TOMBE. « 🎯 Vorschlag:
+      // X » est ecrit pour TOUTES les cartes ; « → Ziel » et
+      // « → Pauschal-Umlage » ne s ajoutent que pour « manuell » et
+      // « abgelehnt » (StatistikBereich.jsx l.622-626). C est donc la partie
+      // AVANT la premiere fleche — et elle seule — qui peut servir a
+      // reconnaitre une carte APRES un « Alle Zuordnungen zurücksetzen ».
+      vorschlagRein: (() => { const p = zielRein.indexOf(" → "); return nu(p >= 0 ? zielRein.slice(0, p) : zielRein); })(),
       // `→ X` n est pas traduit : c est le nom de la Baustelle visee par une
       // decision manuelle, ou le mot de la Pauschal-Umlage pour un refus.
       nachPfeil: pfeil >= 0 ? nu(zielRein.slice(pfeil + 3)) : null,
       gewaehlt: (() => { const c = k.querySelector(".st-wahl input[type=checkbox]"); return c ? !!c.checked : null; })(),
       knoepfe: [...k.querySelectorAll(".st-actions button")].map((b) => ({ text: nu(b.innerText), klassen: String(b.className) })),
       manuellOffen: !!k.querySelector(".st-actions select"),
+      // LE SEUL MORCEAU DU `.kf-item-g` QUI PEUT VRAIMENT MANQUER. Le gabarit
+      // ecrit « 🎯 {tt("Vorschlag")}: <b>{kp.vorschlag.label}</b> » (ancre :
+      // `grep -n "kf-item-g" src/modules/statistik/components/StatistikBereich.jsx`) :
+      // le TEXTE du noeud vaut donc « 🎯 Vorschlag: », non vide, meme quand le
+      // label est vide. C est le contenu du `<b>` — et lui seul — qui dit si la
+      // carte NOMME son Vorschlag automatique.
+      vorschlagLabel: (() => { const g2 = gEl && gEl.querySelector("b"); return nu(g2 && g2.innerText); })(),
+      // LA PORTE DE RETOUR, MESUREE SANS LA JOUER (REGLE 2). « Zurücksetzen »
+      // n est rendu que sur une carte DEJA decidee (`erledigt &&` dans le JSX,
+      // meme ancre) : une carte OUVERTE ne le porte jamais. C est pour cela
+      // qu une ancre qui REFERME des Vorschläge du monde doit prouver la porte
+      // ailleurs — sur une carte decidee — avant de toucher a quoi que ce soit.
+      zurueckKnopf: (() => {
+        const b2 = k.querySelector(".st-actions button.btn.ghost");
+        return b2 ? { da: true, aus: !!b2.disabled } : { da: false, aus: null };
+      })(),
+      // LA STRUCTURE, PAS LE TEXTE. Combien de `span` le `.kf-item-z` a
+      // rendus — QUATRE sur une carte complete (montant, categorie, date,
+      // source) — et si le `.kf-item-g` existe. C est sur cette preuve de
+      // MAISON que `signaturVollstaendig` refuse une carte qu on ne saurait
+      // plus retrouver apres le geste : un champ vide ne dit pas tout seul
+      // s il est vide ou ABSENT, et aucun des six morceaux ne peut etre vide
+      // sur une carte bien rendue (`kostenPositionLabel` retombe sur « — »,
+      // `kostenKategorieLabel` sur la cle brute, `kostenQuelleLabel` sur
+      // « Verwaltung », et `🎯 Vorschlag: <b>` porte toujours un label).
+      zeilenZahl: zeilen.length,
+      hatZiel: !!gEl,
     };
   });
 }, sigel);
@@ -550,6 +633,97 @@ async function karteVon(page, sigel, teil) {
   if (!alle) return { sektion: false, karte: null, alle: null };
   return { sektion: true, karte: alle.find((k) => k.titel.includes(teil)) || null, alle };
 }
+
+// ------------------------------------------------------------
+//  LA SIGNATURE D UNE CARTE — LE TITRE SEUL NE DESIGNE RIEN
+// ------------------------------------------------------------
+//  17.09.2026 · le BLOCKED du second tour sur `alle-zuruecksetzen` disait :
+//  « 17 decision(s) portent un titre que la recette ne saurait pas viser sans
+//  ambiguite (« Leasingrate Oktober » ; « Kfz-Versicherung Q4 » ;
+//  « Leasingrate Oktober ») ». Ce n etait pas un defaut de l ecran : c est le
+//  titre qui n est pas une cle. `kostenPositionLabel` (logic.js l.980-988)
+//  rend la `bezeichnung` NUE, et `kostenAusFuhrpark` (hooks.js l.59) la
+//  recopie telle quelle du Fuhrpark. Le monde VT2609 porte donc TROIS
+//  « Leasingrate Oktober » (fz-01, fz-03, fz-05) et HUIT « Kfz-Versicherung
+//  Q4 », un par vehicule — et la carte ne montre jamais le vehicule
+//  (`grep -n "kf-item-t" src/modules/statistik/components/StatistikBereich.jsx`
+//  n affiche que le label).
+//  23.09.2026 · LES CHIFFRES ETAIENT FAUX, ET UN COMMENTAIRE DE RECETTE SE
+//  LIT COMME UNE MESURE. Comptes refaits sur le monde
+//  (`grep -c "Kfz-Versicherung Q4" src/__tests__/vt2609/welt/generieren.mjs`) :
+//  HUIT « Kfz-Versicherung Q4 » (et non neuf), en trois montants — cinq a
+//  100 €, deux a 110 €, un a 120 € ; trois « Leasingrate Oktober » a 300 € ;
+//  et HUIT « Kfz-Steuer », dont SIX a 50 € le 30.09.2026. Le plus gros groupe
+//  de cartes rigoureusement identiques a l ecran n est donc PAS
+//  « Kfz-Versicherung Q4 » mais « Kfz-Steuer · 50,00 € · 30.09.2026 » : SIX.
+//  Et aucune carte de Fuhrpark ne peut montrer « → B01 » pour la Baustelle du
+//  monde : `kostenAusFuhrpark` force `baustelle: null`
+//  (`grep -n "verteilungsregel: \"pro_kopf_tag\"" src/modules/statistik/hooks.js`),
+//  donc la fleche n apparait QUE derriere une decision « manuell » ou un
+//  refus (voir `.kf-item-g` dans StatistikBereich.jsx).
+//
+//  CE QUI DISTINGUE VRAIMENT DEUX CARTES, c est le titre PLUS les quatre
+//  lignes du `.kf-item-z` (montant, categorie, date, source) PLUS le
+//  Vorschlag automatique lu avant la fleche. Ces six morceaux sont ecrits
+//  pour toute carte, decidee ou non : ils survivent au « Alle Zuordnungen
+//  zurücksetzen », alors que « → Ziel » disparait avec la decision.
+//
+//  ET QUAND LA SIGNATURE ELLE-MEME SE REPETE ? Alors les cartes sont
+//  INTERCHANGEABLES pour tout ce qui lit de l argent : meme euro, meme jour,
+//  meme categorie, meme Vorschlag. Reposer « bestätigt » sur l une ou sur
+//  l autre donne le MEME monde. La recette s autorise donc a reposer par
+//  COMPTE dans un groupe de signature — mais seulement si toutes les
+//  decisions de ce groupe partagent le MEME statut et la MEME cible : deux
+//  cartes jumelles envoyees a la main vers deux chantiers differents, elles,
+//  ne se rejouent pas a pile ou face, et l ancre rend BLOCKED (voir 1a).
+const kurzTitel = (t) => String(t || "").replace(/^💶\s*/, "").replace(/\s+/g, " ").trim();
+const nuText = (s) => String(s == null ? "" : s).replace(/\s+/g, " ").trim();
+/** Les six morceaux, dans un ordre fixe. */
+function signaturTeile(k) {
+  return { titel: kurzTitel(k.titel), betrag: nuText(k.betrag), kategorie: nuText(k.kategorie),
+    datum: nuText(k.datum), quelle: nuText(k.quelle), vorschlag: nuText(k.vorschlagRein) };
+}
+const signatur = (k) => Object.values(signaturTeile(k)).join(" ¦ ");
+/** La signature est-elle assez remplie pour reconnaitre la carte apres coup ?
+ *  23.09.2026 — LE REFUS NE COUVRAIT QUE TROIS DES SIX MORCEAUX. Il exigeait
+ *  titre + montant + date, alors que c est la signature ENTIERE qui forme les
+ *  groupes, et c est l appartenance a un groupe qui autorise a reposer « par
+ *  compte » (1a). Une carte dont le `.kf-item-g` ne rend pas, ou dont le
+ *  `.kf-item-z` ne porte pas ses quatre `span`, passait donc le refus puis se
+ *  groupait avec n importe quelle autre au meme titre, au meme euro et au
+ *  meme jour — deux cartes de categories ou de Vorschläge DIFFERENTS jugees
+ *  interchangeables, et un euro repose au hasard. On exige desormais les six.
+ *  23.09.2026, SUITE — TROIS DES CONDITIONS AJOUTEES N ECARTAIENT RIEN, ET LE
+ *  COMMENTAIRE LES SURVENDAIT. `t.vorschlag` est le TEXTE du `.kf-item-g`, que
+ *  le gabarit ouvre toujours par « 🎯 Vorschlag: » : il reste truthy meme quand
+ *  le label est vide. `k.zeilenZahl === 4` et `k.hatZiel` sont, eux,
+ *  structurellement toujours vrais — le `.kf-item-z` rend quatre `<span>` en
+ *  dur et le `.kf-item-g` est ecrit sans condition (ancre :
+ *  `grep -n "kf-item-z" src/modules/statistik/components/StatistikBereich.jsx`).
+ *  Ces trois-la sont donc des GARDES DE STRUCTURE : elles disent « la carte est
+ *  bien rendue », non « la carte se nomme ». Le morceau qui peut VRAIMENT
+ *  manquer est le label porte par le `<b>` : c est lui qu on exige en plus, et
+ *  c est lui qui rend ce refus reel (REZEPTE §7.4 — le doute reste rouge). */
+const signaturVollstaendig = (k) => {
+  const t = signaturTeile(k);
+  return !!(t.titel && t.betrag && t.kategorie && t.datum && t.quelle && t.vorschlag
+    && nuText(k.vorschlagLabel)
+    && k.zeilenZahl === 4 && k.hatZiel);
+};
+/** Les cartes d une section qui portent la signature `sig` (null si la
+ *  section n est pas rendue). */
+async function kartenMitSignatur(page, sigel, sig) {
+  const alle = await kartenLesen(page, sigel);
+  if (!alle) return null;
+  return alle.filter((k) => signatur(k) === sig);
+}
+/** La carte `k` porte-t-elle la decision `d` ? Le statut se lit dans la
+ *  CLASSE de la pastille (jamais dans un bouton — l en-tete du fichier le
+ *  dit) ; pour une affectation manuelle, la cible nommee apres la fleche doit
+ *  concorder elle aussi. Pour un refus, le mot apres la fleche est traduit
+ *  (« Pauschal-Umlage ») : on ne le compare pas. */
+const passtZuEntscheidung = (k, d) => statusVonChip(k.chipKlassen) === d.status
+  && (d.status !== "manuell" || nuText(k.nachPfeil) === nuText(d.ziel));
 
 /** Le geste d une carte, vise par la CLASSE de son bouton (les libelles se
  *  traduisent, les classes non — StatistikBereich.jsx l.631-653). */
@@ -610,6 +784,103 @@ const manuellBaustelle = (page, sigel, teil, name) => page.evaluate(({ sigel, te
   return { ok: true, gewaehlt: nu(opt.value) };
 }, { sigel, teil, name });
 
+// ------------------------------------------------------------
+//  VISER UNE CARTE PAR SA PLACE, ET VERIFIER SON IDENTITE AVANT DE CLIQUER
+// ------------------------------------------------------------
+//  `karteGeste` vise par `titel.includes(teil)` et clique la PREMIERE carte
+//  qui repond. Sur les huit « Kfz-Versicherung Q4 » du monde, ce geste
+//  deplacerait de l argent sur une ligne qu on n a pas choisie. Les deux
+//  fonctions ci-dessous visent donc la carte n° `index` de la section, et
+//  RELISENT son identite (les six morceaux de la signature) DANS LE MEME
+//  evaluate, juste avant le clic : un rendu de React survenu entre la lecture
+//  et le geste ne peut plus faire tomber le clic ailleurs — il rend
+//  `verschoben:true` et RIEN n est joue (REZEPTE §7.20).
+/** La carte n° `index` de la section `sigel`, son identite relue et comparee a
+ *  `erwartet` (les six morceaux de la signature), puis le geste `selektor`. */
+const karteGesteAn = (page, sigel, index, selektor, { manuellModus = false, erwartet = null } = {}) =>
+  page.evaluate(({ sigel, index, selektor, manuellModus, erwartet }) => {
+    const nu = (s) => String(s || "").replace(/\s+/g, " ").trim();
+    const ohne = (s) => nu(s).replace(/️/g, "");
+    // La MEME lecture que `kartenLesen`, faite ici pour qu elle soit dans le
+    // meme evaluate que le clic : c est ca qui empeche le geste de glisser.
+    const liesIdentitaet = (k) => {
+      const zeilen = [...k.querySelectorAll(".kf-item-z span")].map((x) => nu(x.innerText));
+      const gEl = k.querySelector(".kf-item-g");
+      let rein = "";
+      if (gEl) { const c = gEl.cloneNode(true); const f = c.querySelector(".fns"); if (f) f.remove(); rein = nu(c.innerText || c.textContent); }
+      const p = rein.indexOf(" → ");
+      return {
+        titel: nu((k.querySelector(".kf-item-t") || {}).innerText).replace(/^\u{1F4B6}\s*/u, "").trim(),
+        betrag: zeilen[0] || "", kategorie: zeilen[1] || "", datum: zeilen[2] || "", quelle: zeilen[3] || "",
+        vorschlag: nu(p >= 0 ? rein.slice(0, p) : rein),
+      };
+    };
+    const s = [...document.querySelectorAll("section.sec")]
+      .find((x) => ohne((x.querySelector(".sec-n") || {}).innerText) === ohne(sigel));
+    if (!s) return { ok: false, grund: `section « ${sigel} » absente de l ecran` };
+    const karten = [...s.querySelectorAll(".kf-liste .kf-item")];
+    const k = karten[index];
+    if (!k) return { ok: false, verschoben: true, grund: `la section « ${sigel} » ne porte plus de carte n° ${index} (${karten.length} carte(s))` };
+    const ist = liesIdentitaet(k);
+    if (erwartet) {
+      const anders = Object.keys(erwartet).filter((f) => nu(erwartet[f]) !== nu(ist[f]));
+      if (anders.length) {
+        return { ok: false, verschoben: true, ist, erwartet,
+          grund: `la carte n° ${index} de « ${sigel} » n est plus celle qui a ete lue (${anders.join(", ")} different) : le geste n a PAS ete joue` };
+      }
+    }
+    const actions = k.querySelector(".st-actions");
+    if (!actions) return { ok: false, ist, grund: `la carte n° ${index} n offre aucune action (droit « kosten » refuse ?)` };
+    const imManuell = !!actions.querySelector("select");
+    if (imManuell !== !!manuellModus) {
+      return { ok: false, ist, grund: imManuell
+        ? `la carte n° ${index} est en mode manuel (un selecteur de Baustelle est ouvert) : le geste demande ne s y trouve pas`
+        : `la carte n° ${index} n est pas en mode manuel : aucun selecteur de Baustelle n est ouvert` };
+    }
+    const b = actions.querySelector(selektor);
+    if (!b) {
+      return { ok: false, ist, grund: `le bouton « ${selektor} » est absent de la carte n° ${index}`,
+        vorhanden: [...actions.querySelectorAll("button")].map((x) => ({ text: nu(x.innerText), klassen: String(x.className) })) };
+    }
+    if (b.disabled) return { ok: false, ist, grund: `le bouton « ${selektor} » de la carte n° ${index} est ferme` };
+    b.scrollIntoView({ block: "center", behavior: "instant" });
+    b.click();
+    return { ok: true, label: nu(b.innerText), ist };
+  }, { sigel, index, selektor, manuellModus, erwartet });
+
+/** En mode manuel : pose la Baustelle dans le `select` de la carte n° `index`,
+ *  identite verifiee de la meme facon, dans le meme evaluate. */
+const manuellBaustelleAn = (page, sigel, index, name, erwartet = null) =>
+  page.evaluate(({ sigel, index, name, erwartet }) => {
+    const nu = (s) => String(s || "").replace(/\s+/g, " ").trim();
+    const ohne = (s) => nu(s).replace(/️/g, "");
+    const liesTitel = (k) => nu((k.querySelector(".kf-item-t") || {}).innerText).replace(/^\u{1F4B6}\s*/u, "").trim();
+    const s = [...document.querySelectorAll("section.sec")]
+      .find((x) => ohne((x.querySelector(".sec-n") || {}).innerText) === ohne(sigel));
+    const k = s && [...s.querySelectorAll(".kf-liste .kf-item")][index];
+    if (!k) return { ok: false, verschoben: true, grund: `la carte n° ${index} de « ${sigel} » n est plus la` };
+    const zeilen = [...k.querySelectorAll(".kf-item-z span")].map((x) => nu(x.innerText));
+    const ist = { titel: liesTitel(k), betrag: zeilen[0] || "", datum: zeilen[2] || "" };
+    if (erwartet) {
+      const anders = ["titel", "betrag", "datum"].filter((f) => erwartet[f] != null && nu(erwartet[f]) !== nu(ist[f]));
+      if (anders.length) {
+        return { ok: false, verschoben: true, ist,
+          grund: `la carte n° ${index} n est plus celle qui a ete lue (${anders.join(", ")} different) : la Baustelle n a PAS ete posee` };
+      }
+    }
+    const sel = k.querySelector(".st-actions select");
+    if (!sel) return { ok: false, ist, grund: `la carte n° ${index} n est pas en mode manuel (aucun selecteur de Baustelle)` };
+    const opt = [...sel.options].find((x) => nu(x.value) === nu(name)) || [...sel.options].find((x) => nu(x.value).includes(nu(name)));
+    if (!opt) {
+      return { ok: false, ist, grund: `la Baustelle « ${name} » n est pas proposee par le selecteur`,
+        angeboten: [...sel.options].map((x) => nu(x.value)).slice(0, 12) };
+    }
+    const setter = Object.getOwnPropertyDescriptor(window.HTMLSelectElement.prototype, "value").set;
+    setter.call(sel, opt.value);
+    sel.dispatchEvent(new Event("change", { bubbles: true }));
+    return { ok: true, gewaehlt: nu(opt.value), ist };
+  }, { sigel, index, name, erwartet });
+
 /** Les noms que le selecteur du mode manuel propose, LUS SANS RIEN DECIDER.
  *  Ouvrir le mode manuel puis l annuler n ecrit rien : `setManuell` est un
  *  etat local du composant (StatistikBereich.jsx l.591, l.648), aucune porte
@@ -635,6 +906,116 @@ async function baustellenAngebot(page, sigel, teil) {
   await warten(400);
   if (!namen) return { ok: false, grund: `le selecteur de Baustelle ne s est pas ouvert sur la carte « ${teil} »` };
   return { ok: true, namen };
+}
+
+/** La meme lecture, mais sur la carte n° `index` — la seule facon d ouvrir le
+ *  mode manuel d une carte dont le titre est porte par plusieurs lignes du
+ *  monde (« Kfz-Versicherung Q4 »). Elle n ecrit toujours rien : ouvrir puis
+ *  « Abbrechen » ne touche que `setManuell`, un etat local
+ *  (StatistikBereich.jsx l.591, l.648). */
+async function baustellenAngebotAn(page, sigel, index, erwartet = null) {
+  const auf = await karteGesteAn(page, sigel, index, KARTE_GESTE.manuell, { manuellModus: false, erwartet });
+  if (!auf.ok) return { ok: false, grund: auf.grund };
+  await warten(500);
+  const namen = await page.evaluate(({ sigel, index }) => {
+    const nu = (s) => String(s || "").replace(/\s+/g, " ").trim();
+    const ohne = (s) => nu(s).replace(/️/g, "");
+    const s = [...document.querySelectorAll("section.sec")]
+      .find((x) => ohne((x.querySelector(".sec-n") || {}).innerText) === ohne(sigel));
+    const k = s && [...s.querySelectorAll(".kf-liste .kf-item")][index];
+    const sel = k && k.querySelector(".st-actions select");
+    return sel ? [...sel.options].map((x) => nu(x.value)) : null;
+  }, { sigel, index }).catch(() => null);
+  // « Abbrechen » : en mode manuel, c est le seul `button.btn.ghost` de la rangee.
+  await karteGesteAn(page, sigel, index, KARTE_GESTE.zuruecksetzen, { manuellModus: true }).catch(() => null);
+  await warten(400);
+  if (!namen) return { ok: false, grund: `le selecteur de Baustelle ne s est pas ouvert sur la carte n° ${index} de « ${sigel} »` };
+  return { ok: true, namen };
+}
+
+// ------------------------------------------------------------
+//  UN RENDU DE REACT N EST PAS UN REFUS — ON RELIT, ET ON REESSAIE UNE FOIS
+// ------------------------------------------------------------
+//  23.09.2026 · `verschoben:true` ETAIT FATAL. `karteGesteAn` et
+//  `manuellBaustelleAn` rendent `verschoben:true` quand la carte n° `index`
+//  n est plus celle qui a ete lue — et dans ce cas ils n ont RIEN joue (le
+//  `return` precede le `b.click()` / le `setter.call`). C est une course de
+//  RENDU, pas un refus de la porte : huit profils ecrivent en meme temps sur
+//  le monde VT2609 et la file se reordonne toute seule pendant les deux
+//  aller-retours que la remise en etat fait avant chaque clic. Sans reessai,
+//  la decision partait dans `wieder.offen` et le monde restait ampute pour
+//  une seconde de React. On relit donc la file, on reprend la carte de la
+//  MEME signature, et on rejoue UNE seule fois — une seule, pour qu une carte
+//  vraiment partie reste rouge et ne tourne pas en boucle.
+//
+//  `waehle` dit LAQUELLE des cartes de la signature reprendre : hors mode
+//  manuel celle qui n a pas de `select` ouvert, en mode manuel celle qui en a
+//  un. Reprendre `karten[0]` a l aveugle enverrait la suite d une sequence
+//  manuelle sur une carte jumelle restee fermee, et `karteGesteAn` la
+//  refuserait pour un faux motif (« n est pas en mode manuel »).
+const OHNE_MANUELL = (ks) => ks.find((k) => !k.manuellOffen) || null;
+const IM_MANUELL = (ks) => ks.find((k) => k.manuellOffen) || null;
+/** Dans la section ✅ : une carte « bestätigt » (pastille verte), la seule que
+ *  la remise en etat de `alle-annehmen` ait le droit de rouvrir. */
+const NUR_BESTAETIGT = (ks) => ks.find((k) => !k.manuellOffen && statusVonChip(k.chipKlassen) === "bestaetigt") || null;
+/** Joue `spiel(index)` sur une carte de signature `sig` dans `sigel`, et le
+ *  rejoue une fois si la carte a bouge entre la lecture et le clic. */
+async function mitNachlesen(page, sigel, sig, waehle, spiel) {
+  const nimm = async () => waehle((await kartenMitSignatur(page, sigel, sig)) || []);
+  const k1 = await nimm();
+  if (!k1) return { ok: false, karte: null, grund: `aucune carte de cette signature ne se presente dans « ${sigel} » dans l etat attendu` };
+  const r1 = await spiel(k1.i);
+  if (r1 && r1.ok) return { ...r1, karte: k1 };
+  // Seul `verschoben` se rejoue : un bouton absent, ferme ou hors mode est un
+  // fait de l ecran, pas une course, et le relire ne le changerait pas.
+  if (!r1 || !r1.verschoben) return { ...(r1 || { ok: false, grund: "le geste n a rendu aucune reponse" }), karte: k1 };
+  await warten(1200);
+  const k2 = await nimm();
+  if (!k2) {
+    return { ok: false, karte: null, nachgelesen: true,
+      grund: `la carte a bouge pendant le geste (${r1.grund}) et, apres relecture, aucune carte de cette signature ne se presente plus dans « ${sigel} » dans l etat attendu` };
+  }
+  const r2 = await spiel(k2.i);
+  if (r2 && r2.ok) return { ...r2, karte: k2, nachgelesen: true };
+  return { ...(r2 || { ok: false, grund: "le geste n a rendu aucune reponse" }), karte: k2, nachgelesen: true,
+    grund: `${(r2 && r2.grund) || "le geste n a rendu aucune reponse"} (deja relu et rejoue une fois apres « ${r1.grund} »)` };
+}
+
+// ------------------------------------------------------------
+//  CE QUE LA PORTE A DIT, LU SANS UN SEUL MOT DE LANGUE
+// ------------------------------------------------------------
+//  23.09.2026 · `/übersprungen/i` ETAIT AVEUGLE POUR CINQ COMPTES SUR SIX.
+//  Le toast de « Alle Zuordnungen zurücksetzen » s ecrit ainsi — ancre
+//  greppable : `grep -n "Zuordnungen zurückgesetzt" src/modules/statistik/components/StatistikBereich.jsx` :
+//      tt("Zuordnungen zurückgesetzt") + ` (${(r.zurueck||[]).length})`
+//        + [` · ⚠ ${gesperrt} ${tt("im abgeschlossenen Monat übersprungen")}`]
+//        + [` · ⚠ ${tt("Server noch nicht zurückgesetzt — bitte melden")}`]
+//  SEULS LES MOTS PASSENT PAR `tt`, et celui-la est traduit en six langues
+//  (`grep -n "im abgeschlossenen Monat übersprungen" src/i18n.auto.js` :
+//  « ignorées — mois clôturé », « skipped — month closed », « kapatılmış ayda
+//  atlandı », « pominięto — miesiąc zamknięty », « omise — luna închisă ») :
+//  chercher le mot ALLEMAND, c est ne rien voir sur cinq comptes.
+//  LES DEUX NOMBRES, eux, sont ecrits en dur, comme la parenthese et le
+//  « · ⚠ ». On lit donc la MAISON, pas la langue :
+//   · `(N)` = le nombre de decisions REELLEMENT defaites ;
+//   · `⚠ <nombre>` = le nombre de positions sautees par le verrou du mois.
+//     Le second avertissement (serveur) porte un « ⚠ » suivi d un MOT, jamais
+//     d un chiffre : les deux ne se confondent pas.
+//  `gesperrt: 0` est une MESURE (« la porte n a saute aucune position »),
+//  `gesperrt: null` un aveu (« la porte n a rien chiffre »).
+/** Les deux nombres du toast de la porte, ou `null` quand elle n a pas parle. */
+function porteGesagt(toasts) {
+  let zurueck = null; let gesperrt = null; let satz = null;
+  for (const t of (toasts || [])) {
+    const txt = String((t && t.text) || "");
+    const mZ = txt.match(/\((\d+)\)/);
+    const mG = txt.match(/⚠\s*(\d+)/);
+    if (!mZ && !mG) continue;
+    if (mZ) zurueck = Number(mZ[1]);
+    gesperrt = mG ? Number(mG[1]) : (mZ ? 0 : gesperrt);
+    satz = txt;
+  }
+  return { zurueck, gesperrt, satz };
 }
 
 /** La cible `name` est-elle proposee ? MEME regle que `manuellBaustelle` :
@@ -679,8 +1060,18 @@ const massenLeiste = (page) => page.evaluate(() => {
     hinweis: nu((leiste.querySelector(".fns") || {}).innerText) || null };
 });
 
-/** Clique le n° `nth` bouton de classe `art` de la barre de masse. */
-const massenKlick = (page, art, nth) => page.evaluate(({ art, nth }) => {
+/** Clique le n° `nth` bouton de classe `art` de la barre de masse.
+ *  LE BOUTON DIT COMBIEN DE POSITIONS IL EMPORTE, ET ON LE LIT AVANT DE
+ *  CLIQUER (REGLE 3, 23.09.2026). Chacun des quatre libelles finit par le
+ *  nombre qu il va traiter — `({offen.length})` pour les deux gestes globaux,
+ *  `({gewaehlt.length})` pour les deux gestes de selection (ancre :
+ *  `grep -n "Auswahl ablehnen → pauschal" src/modules/statistik/components/StatistikBereich.jsx`).
+ *  Ce nombre vient d un etat LOCAL du composant : une carte cochee par un
+ *  passage precedent sans rechargement, ou une file qui a bouge depuis la
+ *  photo, et le geste emporte des positions que la recette n a ni
+ *  photographiees ni prevu de reposer. `erwarteteZahl` est donc relu DANS LE
+ *  MEME evaluate que le clic ; s il ne concorde pas, rien n est clique. */
+const massenKlick = (page, art, nth, erwarteteZahl = null) => page.evaluate(({ art, nth, erwarteteZahl }) => {
   const nu = (s) => String(s || "").replace(/\s+/g, " ").trim();
   const s = [...document.querySelectorAll("section.sec")]
     .find((x) => nu((x.querySelector(".sec-n") || {}).innerText) === "📥");
@@ -689,10 +1080,27 @@ const massenKlick = (page, art, nth) => page.evaluate(({ art, nth }) => {
   const b = [...leiste.querySelectorAll(`button.btn.${art}`)][nth];
   if (!b) return { ok: false, grund: `le bouton de masse « ${art} » n° ${nth} est absent de la barre` };
   if (b.disabled) return { ok: false, grund: `le bouton de masse « ${art} » n° ${nth} est ferme (un geste de masse est deja en cours)` };
+  const label = nu(b.innerText);
+  // Le nombre entre parentheses, en fin de libelle : un chiffre ne se traduit pas.
+  const m = /\((\d+)\)\s*$/.exec(label);
+  const gezaehlt = m ? Number(m[1]) : null;
+  if (erwarteteZahl != null) {
+    if (gezaehlt == null) {
+      return { ok: false, verschoben: true, label,
+        grund: `le bouton de masse « ${art} » n° ${nth} n annonce aucun nombre entre parentheses (« ${label} ») :`
+          + ` impossible de constater avant le clic qu il n emporte que les ${erwarteteZahl} position(s) prevue(s)` };
+    }
+    if (gezaehlt !== erwarteteZahl) {
+      return { ok: false, verschoben: true, label, gezaehlt,
+        grund: `le bouton de masse « ${art} » n° ${nth} annonce ${gezaehlt} position(s) et la recette n en a prevu`
+          + ` que ${erwarteteZahl} (« ${label} ») : le lot n a pas photographie les autres et ne saurait pas les`
+          + " reposer. Aucun clic n a ete pose" };
+    }
+  }
   b.scrollIntoView({ block: "center", behavior: "instant" });
   b.click();
-  return { ok: true, label: nu(b.innerText) };
-}, { art, nth });
+  return { ok: true, label, gezaehlt };
+}, { art, nth, erwarteteZahl });
 
 /** Le bouton « ↩ Alle Zuordnungen zurücksetzen » : unique `button.btn.ghost`
  *  pose directement dans le corps de la section ✅ (l.575-578). */
@@ -896,18 +1304,40 @@ const rechnungZeilen = (page) => page.evaluate(() => {
   };
 });
 
-/** Pose une date (0 = von, 1 = bis) sur la ligne n° `i`.
+/** UNE LIGNE DE FACTURE SE VISE PAR SON NUMERO, JAMAIS PAR SA PLACE
+ *  (REGLE 3, 23.09.2026). Les deux gestes ci-dessous ECRIVENT sur une
+ *  Rechnung REELLE de la campagne, et ils visaient la ligne par son INDEX,
+ *  lu dans un aller-retour precedent. Or le tableau se retrie (le statut de
+ *  la ligne change des la premiere frappe) et huit profils ecrivent en meme
+ *  temps : entre la lecture de l index et le clic, la place n° `i` peut
+ *  porter une AUTRE facture — possiblement l une de celles que la recette
+ *  avait justement ecartees parce qu un humain y avait saisi sa periode. Le
+ *  nettoyage, lui, vise le `nr` d origine : la facture abimee ne serait ni
+ *  reparee ni nommee. La ligne est donc retrouvee PAR SON `nr` DANS LE MEME
+ *  evaluate que l ecriture, comme `karteGesteAn` le fait avec `erwartet`.
+ *
+ *  Pose une date (0 = von, 1 = bis) sur la facture `nr`.
  *  ATTENTION, ET C EST UN CONSTAT, PAS UN CONTOURNEMENT : ce geste ecrit
- *  DEJA dans `state:finanzen` (`setZ` appelle `setFin`, l.687) sans passer
- *  par la porte. Voir la note de defaut en fin de fichier. */
-const rechnungDatum = (page, i, welche, iso) => page.evaluate(({ i, welche, iso }) => {
+ *  DEJA dans `state:finanzen` (`setZ` appelle `setFin`) sans passer par la
+ *  porte. Voir la note de defaut en fin de fichier. */
+const rechnungDatum = (page, nr, welche, iso) => page.evaluate(({ nr, welche, iso }) => {
   const nu = (s) => String(s || "").replace(/\s+/g, " ").trim();
   const s = [...document.querySelectorAll("section.sec")]
     .find((x) => nu((x.querySelector(".sec-n") || {}).innerText) === "🗓");
-  const tr = s && [...s.querySelectorAll("table.tbl tbody tr")][i];
-  if (!tr) return { ok: false, grund: `la ligne n° ${i} du tableau des Rechnungen n existe plus` };
+  const trs = s ? [...s.querySelectorAll("table.tbl tbody tr")] : [];
+  const nrVon = (tr) => nu((tr.querySelectorAll("td")[0] || {}).innerText);
+  const treffer = trs.filter((tr) => nrVon(tr) === nr);
+  if (!treffer.length) {
+    return { ok: false, verschoben: true, gesehen: trs.map(nrVon).slice(0, 12),
+      grund: `la Rechnung ${nr} n est plus dans le tableau 🗓 : aucune date n a ete posee` };
+  }
+  if (treffer.length > 1) {
+    return { ok: false, verschoben: true,
+      grund: `${treffer.length} lignes du tableau 🗓 portent le numero ${nr} : la recette ne sait pas sur laquelle elle ecrirait` };
+  }
+  const tr = treffer[0];
   const el = [...tr.querySelectorAll("input[type=date]")][welche];
-  if (!el) return { ok: false, grund: `le champ de date n° ${welche} est absent de la ligne` };
+  if (!el) return { ok: false, grund: `le champ de date n° ${welche} est absent de la ligne ${nr}` };
   if (el.disabled) return { ok: false, grund: "le champ de date est ferme : domaine « kosten » refuse a ce profil" };
   const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value").set;
   el.scrollIntoView({ block: "center", behavior: "instant" });
@@ -915,28 +1345,38 @@ const rechnungDatum = (page, i, welche, iso) => page.evaluate(({ i, welche, iso 
   setter.call(el, iso);
   el.dispatchEvent(new Event("input", { bubbles: true }));
   el.dispatchEvent(new Event("change", { bubbles: true }));
-  return { ok: true, gelesen: el.value };
-}, { i, welche, iso });
+  return { ok: true, gelesen: el.value, platz: trs.indexOf(tr) };
+}, { nr, welche, iso });
 
 /** Clique le bouton `art` (« ok » = confirmer, « ghost » = defaire) de la
- *  ligne n° `i`. */
-const rechnungKnopf = (page, i, art) => page.evaluate(({ i, art }) => {
+ *  facture `nr` — retrouvee par son numero dans le meme evaluate. */
+const rechnungKnopf = (page, nr, art) => page.evaluate(({ nr, art }) => {
   const nu = (s) => String(s || "").replace(/\s+/g, " ").trim();
   const s = [...document.querySelectorAll("section.sec")]
     .find((x) => nu((x.querySelector(".sec-n") || {}).innerText) === "🗓");
-  const tr = s && [...s.querySelectorAll("table.tbl tbody tr")][i];
-  if (!tr) return { ok: false, grund: `la ligne n° ${i} du tableau des Rechnungen n existe plus` };
+  const trs = s ? [...s.querySelectorAll("table.tbl tbody tr")] : [];
+  const nrVon = (tr) => nu((tr.querySelectorAll("td")[0] || {}).innerText);
+  const treffer = trs.filter((tr) => nrVon(tr) === nr);
+  if (!treffer.length) {
+    return { ok: false, verschoben: true, gesehen: trs.map(nrVon).slice(0, 12),
+      grund: `la Rechnung ${nr} n est plus dans le tableau 🗓 : aucun bouton n a ete clique` };
+  }
+  if (treffer.length > 1) {
+    return { ok: false, verschoben: true,
+      grund: `${treffer.length} lignes du tableau 🗓 portent le numero ${nr} : la recette ne sait pas laquelle elle cliquerait` };
+  }
+  const tr = treffer[0];
   const b = tr.querySelector(`button.btn.${art}.sm`);
   if (!b) {
-    return { ok: false, grund: `le bouton « ${art} » est absent de la ligne n° ${i}`,
+    return { ok: false, grund: `le bouton « ${art} » est absent de la ligne ${nr}`,
       vorhanden: [...tr.querySelectorAll("button")].map((x) => ({ text: nu(x.innerText), klassen: String(x.className) })),
       hinweis: nu((tr.querySelector(".fns") || {}).innerText) || null };
   }
-  if (b.disabled) return { ok: false, grund: `le bouton « ${art} » de la ligne n° ${i} est ferme` };
+  if (b.disabled) return { ok: false, grund: `le bouton « ${art} » de la ligne ${nr} est ferme` };
   b.scrollIntoView({ block: "center", behavior: "instant" });
   b.click();
-  return { ok: true, label: nu(b.innerText) };
-}, { i, art });
+  return { ok: true, label: nu(b.innerText), platz: trs.indexOf(tr) };
+}, { nr, art });
 
 /** La ligne `nr`, relue. */
 async function rechnungZeile(page, nr) {
@@ -945,12 +1385,37 @@ async function rechnungZeile(page, nr) {
   return { tabelle: t, zeile: t.zeilen.find((z) => z.nr === nr) || null };
 }
 
-/** Le mot que la porte rend quand le mois est clos (repository.js l.131). */
-const istMonatssperre = (txt) => /abgeschlossen/i.test(String(txt || ""));
+/** UN REFUS DE LA PORTE SE LIT DANS LE TYPE DU TOAST, PAS DANS SA LANGUE.
+ *  23.09.2026 — CE VERDICT TENAIT SUR UN MOT ALLEMAND, ET SON COMMENTAIRE ETAIT
+ *  FAUX SUR LE MECANISME. Il disait « un message d exception brut, non traduit
+ *  par `tt` » ; or `toastText` fait passer TOUT toast par `tt()`, y compris un
+ *  `Error.message` (ancre : `grep -n "export const toastText" src/legacy/App.jsx`).
+ *  Le detecteur `/abgeschlossen/i` ne survivait que par accident : le message
+ *  de `monatsWache` est COMPOSE (« Monat 2026-09 ist abgeschlossen — … », ancre :
+ *  `grep -n "ist abgeschlossen" src/modules/statistik/repository.js`) et aucune
+ *  clef du catalogue ne l attrape AUJOURD HUI. Le jour ou le banc i18n l ajoute,
+ *  quatre verdicts de ce lot basculent en silence.
+ *
+ *  CE QU ON LIT A LA PLACE, ET QUI NE SE TRADUIT PAS : le TYPE du toast. Toutes
+ *  les portes de ce module renvoient leur refus par
+ *  `catch (e) { toast(String(e.message || e), "err") }` (ancre :
+ *  `grep -n "toast(String(e.message" src/modules/statistik/components/StatistikBereich.jsx`),
+ *  et le gabarit pose ce type dans un attribut : `data-typ={t.type}` (ancre :
+ *  `grep -n "data-testid=\"toast\"" src/legacy/App.jsx`). Le guetteur le
+ *  recopie dans `typ` (`_rz-el-gemeinsam.mjs`). Un `typ === "err"` est donc un
+ *  REFUS NOMME par la maison, dans les six langues.
+ *
+ *  ET ON N INVENTE PAS LA CAUSE. Ce helper dit « la porte a refuse », jamais
+ *  « le mois est clos » : le motif CITE le refus mot pour mot et laisse le
+ *  pupitre lire la raison. Un refus nomme est BLOCKED, jamais FAIL
+ *  (REZEPTE §7.4). */
+const porteRefuse = (toasts) => (toasts || []).filter((t) => String((t && t.typ) || "") === "err");
+/** Le texte des refus, pour le motif. */
+const refusText = (toasts) => porteRefuse(toasts).map((t) => t.text).join(" | ");
 
 /** RETIRE DU MONDE L ENTREE QUE CE LOT A POSEE sur la facture `nr`.
  *  La frappe d une date ecrit `state:finanzen` sans porte (`setZ` appelle
- *  `setFin`, StatistikBereich.jsx l.687) et `buildGeld` (lib/geld.js l.216) ne
+ *  `setFin`, ancre : `grep -n "const setZ"` dans StatistikBereich.jsx) et `buildGeld` (lib/geld.js l.216) ne
  *  regarde que `von`/`bis` : l Erlös a deja change de chantiers. Seul
  *  « ↩ zurücksetzen » SUPPRIME la cle et rend a la facture son Vorschlag
  *  automatique — reposer des dates n y suffirait pas.
@@ -968,7 +1433,7 @@ async function zeitraumEntfernen(page, o, nr) {
   if (!r.zeile) return { ok: false, grund: `la ligne ${nr} est introuvable : la periode posee par la recette n a pas pu etre retiree` };
   const hatGhost = r.zeile.knoepfe.some((b) => /\bghost\b/.test(b.klassen));
   if (/slate/.test(r.zeile.statusKlassen) && !hatGhost) return { ok: true, schon_weg: true };
-  const klick = await rechnungKnopf(page, r.zeile.i, "ghost");
+  const klick = await rechnungKnopf(page, nr, "ghost");
   if (!klick.ok) return { ok: false, grund: `le bouton ↩ de la ligne ${nr} est hors d atteinte : ${klick.grund}` };
   const boite = await frageAbwarten(page);
   if (!boite.ok) return { ok: false, grund: `la boite de « zurücksetzen » ne s est pas ouverte sur la ligne ${nr} pendant le nettoyage` };
@@ -1086,6 +1551,55 @@ const exportKnoepfe = (page) => page.evaluate(() => {
   return [...akt.querySelectorAll("button.btn")].map((b, i) => ({ i, text: nu(b.innerText), titel: b.title || "", aus: !!b.disabled }));
 });
 
+// ------------------------------------------------------------
+//  LES TROIS PHRASES D UN EXPORT, DANS LES SIX LANGUES
+// ------------------------------------------------------------
+//  23.09.2026 · UN VERDICT SE DECIDAIT SUR UN MOT ALLEMAND, ET C ETAIT LE PLUS
+//  couteux du lot : `/fehlgeschlagen/i` et `/Keine .* im Zeitraum/i`. Les trois
+//  phrases passent par `tt()` (ancre :
+//  `grep -n "Export fehlgeschlagen" src/modules/statistik/components/StatistikBereich.jsx`)
+//  et le catalogue les porte dans les cinq autres langues (ancre :
+//  `grep -n "Export fehlgeschlagen" src/i18n.auto.js`). Sous un profil qui n est
+//  pas en allemand, un export CASSE rendait donc `fehler = false`, `stumm =
+//  false` — et l ancre rendait PASS sur cinq exports morts.
+//
+//  ET LE TYPE DU TOAST NE TRANCHE PAS ICI, contrairement aux portes. Les cinq
+//  exports appellent `ctx.toast(msg)` SANS second argument, et le defaut est
+//  « ok » (ancre : `grep -n "const toast=useCallback" src/legacy/App.jsx`) :
+//  succes, echec et periode vide portent le MEME `data-typ`. Il ne reste donc
+//  que la voie que la REGLE 3 autorise en second : accepter les six
+//  traductions en les LISTANT.
+//
+//  ON EXIGE UN TEMOIN POSITIF, PAS L ABSENCE D UN NEGATIF. L ancienne forme
+//  disait « ok = un toast est venu ET il ne dit pas fehlgeschlagen » : n importe
+//  quel toast d un autre coin de l app aurait suffi. On demande desormais la
+//  phrase de SUCCES de CET export-la.
+const N6 = (s) => String(s == null ? "" : s).replace(/\s+/g, " ").trim().toLowerCase();
+/** La phrase de succes de chacun des cinq exports, six langues (l ordre des
+ *  cinq suit celui des boutons dans le JSX). */
+const EXPORT_ERFOLG = [
+  ["PDF exportiert", "PDF exporté", "PDF exported", "PDF dışa aktarıldı", "Wyeksportowano do pliku PDF", "PDF exportat"],
+  ["Excel exportiert", "Excel exporté", "Excel exported", "Excel dışa aktarıldı", "Wyeksportowano do Excela", "Excel exportat"],
+  ["CSV exportiert", "CSV exporté", "CSV exported", "CSV dışa aktarıldı", "Wyeksportowano plik CSV", "CSV exportat"],
+  ["DATEV-Buchungen exportiert", "Réservations DATEV exportées", "DATEV bookings exported",
+    "DATEV rezervasyonları dışa aktarıldı", "Wyeksportowano rezerwacje DATEV", "Rezervările DATEV au fost exportate"],
+  ["DATEV-Lohn exportiert", "Salaires DATEV exportés", "DATEV wages exported",
+    "DATEV'in maaşları ihraç edildi", "DATEV płace wyeksportowane", "Salariile DATEV au fost exportate"],
+];
+/** « Export fehlgeschlagen », six langues. */
+const EXPORT_FEHLER = ["Export fehlgeschlagen", "Échec de l'exportation", "Export failed",
+  "Dışa aktarma başarısız oldu", "Eksport nie powiódł się", "Exportul nu a reușit"];
+/** Les deux « Keine … im Zeitraum », six langues chacune. */
+const EXPORT_LEER = [
+  "Keine Lohn-Daten im Zeitraum.", "Aucune donnée salariale sur la période.", "No wage data in the period.",
+  "Döneme ait ücret verisi yok.", "Brak danych o wynagrodzeniach w tym okresie.",
+  "Nu există date privind salariile în perioada respectivă.",
+  "Keine Buchungen im Zeitraum.", "Aucune réservation sur la période.", "No bookings during the period.",
+  "Dönem içerisinde rezervasyon yapılmamaktadır.", "Brak rezerwacji w tym okresie.", "Fără rezervări în perioada.",
+];
+/** L un des textes lus contient-il l une des phrases listees ? */
+const sagtEine = (texte, saetze) => (texte || []).some((t) => (saetze || []).some((p) => N6(t).includes(N6(p))));
+
 const exportKlick = (page, i) => page.evaluate((i) => {
   const nu = (s) => String(s || "").replace(/\s+/g, " ").trim();
   const s = [...document.querySelectorAll("section.sec")]
@@ -1120,20 +1634,35 @@ export const GESTE = {
   //  deplace de vrais euros entre les Baustellen le temps que la paire de
   //  fonctions se joue.
   //
-  //  CE QU ELLE LAISSE DERRIERE ELLE, ET IL FAUT LE DIRE. Cette ancre NE
-  //  RANGE PAS elle-meme : son effet doit rester lisible, et c est sa jumelle
-  //  « ↺ Standard » qui le defait. Jouee seule, elle laisse donc une categorie
-  //  hors standard — une categorie qui etait au standard avant elle, jamais le
-  //  reglage de quelqu un d autre. La ligne est inscrite dans `LOT.kostenmodell`
-  //  pour que sa jumelle sache exactement laquelle lui appartient.
+  //  ELLE RANGE DERRIERE ELLE, ET SON VERT EN DEPEND (23.09.2026). Elle ne
+  //  rangeait pas : « son effet doit rester lisible, c est sa jumelle qui le
+  //  defait ». Mais une jumelle est une AUTRE ancre — elle peut etre BLOCKED,
+  //  sautee, ou jouee dans une autre manche —, et pendant ce temps une
+  //  categorie entiere de couts du monde VT2609 reste repartie autrement sur
+  //  un rapport VERT. C est la forme meme qui a casse le monde le 17.09.
+  //  L ancre pose donc, relit, puis DEFAIT par « ↺ Standard », et ne rend PASS
+  //  que si ce retour est relu. Le retour est COMPLET, et c est ce qui
+  //  l autorise : la categorie etait AU STANDARD avant, et la porte SUPPRIME
+  //  la cle au lieu de recopier une valeur — l etat rendu est l etat de
+  //  depart, pas une photo reecrite. Sa jumelle n y perd rien : `LOT.kostenmodell`
+  //  vide, elle FABRIQUE sa precondition au lieu d emprunter.
   //
-  //  CE QU ELLE RELIT — trois faits, pas un :
+  //  CE QU ELLE RELIT — quatre faits, pas un :
   //   1. le `<select>` porte la nouvelle Wirkung ;
   //   2. le bouton « ↺ Standard » APPARAIT sur la ligne : il n existe que si
-  //      la categorie n est plus au standard, c est le temoin le plus sur ;
-  //   3. la pastille d en-tete « n angepasst » a monte d un cran.
-  //  Puis la page est RECHARGEE et les trois faits relus : c est le seul
+  //      la categorie n est plus au standard, c est le temoin le plus sur —
+  //      et c est aussi la PORTE DE RETOUR constatee, rendue et ouverte ;
+  //   3. la pastille d en-tete « n angepasst » a monte d un cran ;
+  //   4. apres le retour, le bouton DISPARAIT de nouveau.
+  //  La page est RECHARGEE entre 3 et 4, et les faits relus : c est le seul
   //  temoin que le serveur a garde le reglage.
+  //
+  //  ET LA LIGNE SE VISE PAR SA CATEGORIE, JAMAIS PAR SON INDEX. Le tableau
+  //  trie par montant DECROISSANT (ancre : `grep -n "b.summe - a.summe"
+  //  src/modules/statistik/logic.js`) et huit profils ecrivent des couts
+  //  pendant la manche : `inv[i]` apres un rechargement peut designer une
+  //  AUTRE categorie. `wirkungWaehlen` et `standardKlicken` relisent donc le
+  //  `.ki-kat b` DANS LE MEME evaluate que le clic.
   // ----------------------------------------------------------
   "statistiker-kostenmodell-aendern": async (page, o, g) => {
     await anfangLot(page);
@@ -1163,21 +1692,25 @@ export const GESTE = {
         grund: `la ligne « ${ziel.kategorie} » ne propose aucune Wirkung differente de « ${ziel.wahl} »` };
     }
 
-    const gewaehlt = await wirkungWaehlen(page, ziel.i, neueWirkung);
+    const gewaehlt = await wirkungWaehlen(page, ziel.i, neueWirkung, ziel.kategorie);
     if (!gewaehlt.ok) return { statut: "BLOCKED", lu: { ziel }, grund: gewaehlt.grund };
 
     const boite = await frageAbwarten(page);
     if (!boite.ok) {
       return { statut: "FAIL", lu: { ziel, neueWirkung },
-        grund: "le changement de Wirkung n a ouvert AUCUNE boite de confirmation : ce selecteur deplace des milliers d euros sur un `onChange` (KostenInventar.jsx l.71-85)" };
+        grund: "le changement de Wirkung n a ouvert AUCUNE boite de confirmation : ce selecteur deplace des milliers"
+          + " d euros sur un `onChange` (ancre : `grep -n \"const aendern = async\" src/modules/statistik/components/KostenInventar.jsx`)" };
     }
     const ja = await frageBestaetigen(page);
     if (!ja.ok) { await frageAbbrechen(page); return { statut: "FAIL", lu: { ziel, neueWirkung, frage: boite.letzte }, grund: ja.grund }; }
 
+    // ON RELIT PAR LA CATEGORIE, PAS PAR L INDEX : le tri est par montant
+    // decroissant et huit profils ecrivent des couts pendant la manche
+    // (voir `zeileNachKategorie`).
     const posiert = await warteBis(
       async () => {
         const inv = await inventarLesen(page);
-        return { zeile: inv ? inv[ziel.i] : null, kopf: await sektionLesen(page, SEK.inventar) };
+        return { zeile: zeileNachKategorie(inv, ziel.kategorie), kopf: await sektionLesen(page, SEK.inventar) };
       },
       (x) => !!x.zeile && x.zeile.wahl === neueWirkung && x.zeile.standardKnopf,
       { sekunden: 45 });
@@ -1194,34 +1727,93 @@ export const GESTE = {
     if (!neu.ok) return { statut: "FAIL", lu: { ziel, neueWirkung, nachSofort: posiert.letzte.zeile }, grund: neu.grund };
     const auf2 = await zumSchirm(page, o, SCHIRM.zuordnung);
     if (!auf2.ok) return { statut: "FAIL", lu: { ziel, neueWirkung }, grund: auf2.grund };
-    const nachLaden = await warteBis(async () => {
-      const inv = await inventarLesen(page);
-      return inv ? inv[ziel.i] : null;
-    }, (z) => !!z && z.wahl === neueWirkung && z.standardKnopf, { sekunden: 30 });
+    const nachLaden = await warteBis(async () => zeileNachKategorie(await inventarLesen(page), ziel.kategorie),
+      (z) => !!z && z.wahl === neueWirkung && z.standardKnopf, { sekunden: 30 });
     if (!nachLaden.ok) {
+      // Le reglage n a pas tenu : il n y a donc rien a defaire, et on ne
+      // laisse pas le monde touche. Pas de remise en etat a juger ici.
       return { statut: "FAIL",
         lu: { ziel, neueWirkung, nachSofort: posiert.letzte.zeile, nachLaden: nachLaden.letzte, schreibungen: neu.schreibungen },
         grund: `la Wirkung « ${neueWirkung} » a ete relue a l ecran puis a disparu au rechargement : l ecriture n a pas ete gardee` };
     }
     const kopfNachher = await sektionLesen(page, SEK.inventar);
 
-    // L ETAT DU LOT : cette ligne, et elle seule, appartient desormais a la
-    // recette. Sa jumelle « ↺ Standard » n a le droit de defaire que celle-la.
-    LOT.kostenmodell = { i: ziel.i, kategorie: ziel.kategorie,
-      vorherWirkung: ziel.wahl, neueWirkung };
+    // ----------------------------------------------------------
+    //  LA REMISE EN ETAT, ET LE VERDICT QUI EN DEPEND (REGLE 1).
+    //  23.09.2026 — CETTE ANCRE NE RANGEAIT PAS, ET C ETAIT ECRIT COMME UNE
+    //  DOCTRINE : « son effet doit rester lisible, c est sa jumelle qui le
+    //  defait ». Mais une jumelle est une AUTRE ancre : elle peut etre
+    //  BLOCKED, sautee, ou jouee dans une autre manche. Entre-temps une
+    //  categorie entiere de couts du monde VT2609 reste repartie autrement,
+    //  sur un rapport VERT. C est exactement la forme qui a casse le monde le
+    //  17.09 (un mois de paie clos qui n a pas ete rouvert).
+    //  L ancre defait donc elle-meme ce qu elle vient de poser, et son PASS
+    //  depend du SUCCES RELU de ce retour. La jumelle, elle, n y perd rien :
+    //  quand `LOT.kostenmodell` est vide, elle FABRIQUE sa precondition
+    //  (`standardVorbereiten`) au lieu d emprunter le reglage d un humain.
+    //  Le retour est complet, et c est ce qui l autorise : la categorie etait
+    //  AU STANDARD avant le geste, et « ↺ Standard » SUPPRIME la cle — l etat
+    //  rendu est donc exactement l etat de depart, pas une valeur reecrite.
+    //  La PORTE DE RETOUR A ETE CONSTATEE : `nachLaden.letzte.standardKnopf`
+    //  dit que le bouton est rendu sur cette ligne (REGLE 2).
+    // ----------------------------------------------------------
+    const heim = { noetig: true, ok: false, grund: null, standardWirkung: null };
+    if (!nachLaden.letzte.standardKnopf) {
+      heim.grund = "le bouton « ↺ Standard » n est pas rendu sur la ligne apres le reglage : la porte de retour manque";
+    } else {
+      const kh = await standardKlicken(page, nachLaden.letzte.i, ziel.kategorie);
+      if (!kh.ok) heim.grund = kh.grund;
+      else {
+        const bh = await frageAbwarten(page);
+        if (!bh.ok) heim.grund = "« ↺ Standard » n a ouvert aucune boite de confirmation pendant la remise en etat";
+        else {
+          const jh = await frageBestaetigen(page, GRUND("Prüfeinstellung wieder auf Standard"));
+          if (!jh.ok) { await frageAbbrechen(page); heim.grund = jh.grund; }
+          else {
+            const zurueck = await warteBis(async () => zeileNachKategorie(await inventarLesen(page), ziel.kategorie),
+              (z) => !!z && !z.standardKnopf, { sekunden: 60, pas: 1000 });
+            heim.ok = zurueck.ok;
+            heim.standardWirkung = zurueck.letzte ? zurueck.letzte.wahl : null;
+            if (!zurueck.ok) {
+              const ts2 = await toastsHolen(page).catch(() => []);
+              heim.grund = `la ligne porte toujours « ↺ Standard » 60 s apres la confirmation`
+                + (ts2.length ? ` ; l ecran dit : « ${ts2.map((t) => t.text).join(" | ")} »` : "");
+            }
+          }
+        }
+      }
+    }
+    if (!heim.ok) {
+      // LE MONDE RESTE TOUCHE : on le NOMME, et on dit ou le reparer a la main.
+      LOT.kostenmodell = { i: nachLaden.letzte.i, kategorie: ziel.kategorie,
+        vorherWirkung: ziel.wahl, neueWirkung };
+      return { statut: "FAIL",
+        lu: { kategorie: ziel.kategorie, vorherWirkung: ziel.wahl, neueWirkung,
+          nachRechargement: nachLaden.letzte, aufraeumen: heim, toasts },
+        grund: `la fonction a ete jouee et relue, MAIS la categorie « ${ziel.kategorie} » (${nachLaden.letzte.betrag},`
+          + ` ${nachLaden.letzte.unterzeile || "—"}) RESTE reglee sur « ${neueWirkung} » au lieu de son standard :`
+          + ` tous les couts de cette categorie continuent d etre repartis autrement sur les Baustellen du monde VT2609.`
+          + ` La remise en etat a echoue : ${heim.grund}.`
+          + " LE PUPITRE DOIT LA REPARER A LA MAIN : Statistik › Kosten-Zuordnung › panneau « 🧮 KOSTEN-INVENTAR » ›"
+          + ` ligne « ${ziel.kategorie} » › bouton « ↺ Standard » › motif obligatoire.` };
+    }
+    // Le reglage du lot est consomme : plus rien ne lui appartient ici, et sa
+    // jumelle fabriquera sa propre precondition.
+    LOT.kostenmodell = null;
 
     return { statut: "PASS", lu: {
       kategorie: ziel.kategorie,
-      zeile: ziel.i,
+      zeile: nachLaden.letzte.i,
       vorherWirkung: ziel.wahl,
       neueWirkung,
-      bleibtStehen: "le reglage reste en place : c est « ↺ Standard » (ancre jumelle) qui le defait, et cette ligne est inscrite dans l etat du lot",
       frage: boite.letzte,
       nachSofort: posiert.letzte.zeile,
       nachRechargement: nachLaden.letzte,
       standardKnopfErschienen: !ziel.standardKnopf && !!nachLaden.letzte.standardKnopf,
       kopfChipsVorher: kopfVorher ? kopfVorher.chips.map((c) => c.text) : null,
       kopfChipsNachher: kopfNachher ? kopfNachher.chips.map((c) => c.text) : null,
+      // La remise en etat est RELUE, et c est d elle que depend ce vert.
+      aufraeumen: { ok: true, was: `categorie « ${ziel.kategorie} » ramenee au standard (« ${heim.standardWirkung} »), bouton « ↺ Standard » disparu` },
       toasts, schreibungen: neu.schreibungen, gewartet_s: posiert.gewartet_s,
     } };
   },
@@ -1278,8 +1870,9 @@ export const GESTE = {
           grund: "aucun reglage de CE LOT a ramener au standard, et la precondition ne se fabrique pas : "
             + v.grund
             + " — la recette ne ramene JAMAIS au standard un reglage qu elle n a pas pose : la porte"
-            + " `kostenmodellZuruecksetzen` (repository.js l.192-205) SUPPRIME la cle, et la valeur d un humain"
-            + " ne se retrouverait nulle part" };
+            + " `kostenmodellZuruecksetzen` SUPPRIME la cle au lieu de recopier une valeur (ancre :"
+            + " `grep -n \"async kostenmodellZuruecksetzen\" src/modules/statistik/repository.js`), et la valeur"
+            + " d un humain ne se retrouverait nulle part" };
       }
       vorbereitet.ok = true;
       vorbereitet.kategorie = v.kategorie;
@@ -1289,20 +1882,29 @@ export const GESTE = {
       LOT.kostenmodell = { i: v.i, kategorie: v.kategorie, vorherWirkung: v.vorherWirkung, neueWirkung: v.neueWirkung };
     }
 
-    const klick = await standardKlicken(page, ziel.i);
+    // LA CATEGORIE, PAS L INDEX : ce bouton EFFACE la cle, et le tableau se
+    // reordonne sous les ecritures des huit autres profils. Un clic tombe sur
+    // la ligne d a cote detruirait le reglage d un humain — et cette ligne-la
+    // est la plus chere (tri decroissant).
+    const klick = await standardKlicken(page, ziel.i, ziel.kategorie);
     if (!klick.ok) return { statut: "BLOCKED", lu: { ziel }, grund: klick.grund };
     const boite = await frageAbwarten(page);
     if (!boite.ok) {
       return { statut: "FAIL", lu: { ziel },
-        grund: "« ↺ Standard » n a ouvert aucune boite de confirmation : le retour au standard deplace les memes euros que le reglage, dans l autre sens (KostenInventar.jsx l.113-123)" };
+        grund: "« ↺ Standard » n a ouvert aucune boite de confirmation : le retour au standard deplace les memes"
+          + " euros que le reglage, dans l autre sens (ancre : `grep -n \"const aufStandard = async\" src/modules/statistik/components/KostenInventar.jsx`)" };
     }
-    const ja = await frageBestaetigen(page);
+    // 23.09.2026 — LA BOITE DEMANDE DESORMAIS UN MOTIF, ET LA RECETTE N EN
+    // DONNAIT AUCUN. `aufStandard` a recu `eingabe: { label: "Grund (Pflicht)",
+    // pflicht: true }` (Gate Sweep ⑤ ; ancre :
+    // `grep -n "eingabe: { label: tt(\"Grund (Pflicht)\")" src/modules/statistik/components/KostenInventar.jsx`).
+    // Sans motif, `frageBestaetigen` refusait le bouton ferme et l ancre
+    // rougissait pour un defaut de RECETTE, pas d application.
+    const ja = await frageBestaetigen(page, GRUND("Kostenmodell auf Standard zurücksetzen"));
     if (!ja.ok) { await frageAbbrechen(page); return { statut: "FAIL", lu: { ziel, frage: boite.letzte }, grund: ja.grund }; }
 
-    const posiert = await warteBis(async () => {
-      const inv = await inventarLesen(page);
-      return inv ? inv[ziel.i] : null;
-    }, (z) => !!z && !z.standardKnopf, { sekunden: 45 });
+    const posiert = await warteBis(async () => zeileNachKategorie(await inventarLesen(page), ziel.kategorie),
+      (z) => !!z && !z.standardKnopf, { sekunden: 45 });
     const toasts = await toastsHolen(page).catch(() => []);
     if (!posiert.ok) {
       return { statut: "FAIL", lu: { ziel, nachher: posiert.letzte, frage: boite.letzte, toasts },
@@ -1314,13 +1916,17 @@ export const GESTE = {
     if (!neu.ok) return { statut: "FAIL", lu: { ziel, nachSofort: posiert.letzte }, grund: neu.grund };
     const auf2 = await zumSchirm(page, o, SCHIRM.zuordnung);
     if (!auf2.ok) return { statut: "FAIL", lu: { ziel }, grund: auf2.grund };
-    const nachLaden = await warteBis(async () => {
-      const inv = await inventarLesen(page);
-      return inv ? inv[ziel.i] : null;
-    }, (z) => !!z && !z.standardKnopf, { sekunden: 30 });
+    const nachLaden = await warteBis(async () => zeileNachKategorie(await inventarLesen(page), ziel.kategorie),
+      (z) => !!z && !z.standardKnopf, { sekunden: 30 });
     if (!nachLaden.ok) {
+      // LE MONDE RESTE TOUCHE : la categorie que CETTE ancre (ou sa jumelle)
+      // a reglee porte encore une Wirkung non standard. On le nomme.
       return { statut: "FAIL", lu: { ziel, nachSofort: posiert.letzte, nachLaden: nachLaden.letzte, schreibungen: neu.schreibungen },
-        grund: "le retour au standard a ete relu a l ecran puis le bouton « ↺ Standard » est revenu au rechargement : l effacement n a pas ete garde" };
+        grund: `le retour au standard a ete relu a l ecran puis le bouton « ↺ Standard » est revenu au rechargement :`
+          + ` l effacement n a pas ete garde, et la categorie « ${ziel.kategorie} » reste reglee sur`
+          + ` « ${nachLaden.letzte ? nachLaden.letzte.wahl : "—"} ».`
+          + " LE PUPITRE DOIT LA RAMENER A LA MAIN : Statistik › Kosten-Zuordnung › panneau « 🧮 KOSTEN-INVENTAR » ›"
+          + ` ligne « ${ziel.kategorie} » › bouton « ↺ Standard » › motif obligatoire.` };
     }
     const kopfNachher = await sektionLesen(page, SEK.inventar);
     // Le reglage du lot est consomme : plus rien ne lui appartient ici.
@@ -1328,7 +1934,7 @@ export const GESTE = {
 
     return { statut: "PASS", lu: {
       kategorie: ziel.kategorie,
-      zeile: ziel.i,
+      zeile: nachLaden.letzte.i,
       herkunftDerZeile: vorbereitet.noetig
         ? "precondition fabriquee par cette ancre (categorie la moins chere deja au standard)"
         : "reglage pose par l ancre jumelle statistiker-kostenmodell-aendern",
@@ -1447,19 +2053,85 @@ export const GESTE = {
     if (!r.ok) return { statut: "FAIL", lu: { schritte, ablehnen: r }, grund: `« Ablehnen → pauschal » : ${r.grund}` };
     schritte.push(r);
 
-    // 4. REMISE EN ETAT : la carte repart en Vorschlag ouvert. Elle sert de
-    //    matiere a `statistiker-alle-annehmen` juste apres.
+    // 4. REMISE EN ETAT : la carte repart en Vorschlag ouvert, puis la
+    //    POSITION elle-meme est retiree a la fin de cette ancre (REGLE 4).
+    //    Elle ne sert plus de matiere a `statistiker-alle-annehmen` : cette
+    //    ancre-la fabrique la sienne par `positionSichern`, qui est
+    //    idempotente et reconnait une position laissee par un tour precedent
+    //    au lieu d en empiler une seconde.
+    //    23.09.2026 — CE CHEMIN RENDAIT « PASS » SANS MEME UN MOTIF. La remise
+    //    en etat echouait, la carte restait decidee « abgelehnt →
+    //    Pauschal-Umlage » dans la file du monde, et le champ `warnung`
+    //    racontait l echec pendant que le statut restait VERT : au pupitre la
+    //    ligne etait verte ET muette. Un PASS depend desormais du SUCCES RELU
+    //    de sa remise en etat (REGLE 1), et le motif NOMME l objet reste casse
+    //    et le geste qui le repare.
     const z = await spiele("zuruecksetzen", "vorschlag");
     if (!z.ok) {
-      return { statut: "PASS", lu: { schritte, aufraeumen: { ok: false, grund: z.grund },
-        warnung: `la carte d essai reste en « abgelehnt » : ${z.grund}` } };
+      const refus = (z.toasts || []).map((t) => t.text);
+      return { statut: "FAIL",
+        lu: { schritte, aufraeumen: { ok: false, grund: z.grund }, toasts: refus },
+        grund: `les trois decisions ont ete jouees et relues, MAIS la carte d essai « ${POS_EINZELN} »`
+          + ` (${POS_BETRAG},00 €, categorie Verwaltung, date ${tagVon(g)}) RESTE decidee`
+          + ` « abgelehnt → Pauschal-Umlage » dans la file de la Kosten-Zuordnung : son euro ne va plus`
+          + ` a « ${BS_VORSCHLAG} » mais a la Pauschal-Umlage, et l ancre suivante`
+          + ` (statistiker-alle-annehmen) n aura pas de Vorschlag ouvert a prendre.`
+          + ` La remise en etat a echoue : ${z.grund}`
+          + (refus.length ? ` ; l ecran dit : « ${refus.join(" | ")} »` : "")
+          + ". LE PUPITRE DOIT LA REPARER A LA MAIN : Statistik › Kosten-Zuordnung › section"
+          + ` « ✅ BEREITS ZUGEORDNET » › carte « ${POS_EINZELN} » › bouton « Zurücksetzen »`
+          + " (`button.btn.ghost` de la rangee `.st-actions`) ; la position elle-meme se retire ensuite"
+          + " depuis Statistik › Kostenmodell › section « 📋 EIGENE KOSTEN » › « Löschen »." };
     }
     schritte.push(z);
 
-    // Le serveur a-t-il garde le dernier etat ? Un rechargement tranche.
+    // Le serveur a-t-il garde le dernier etat ? Un rechargement tranche — ET
+    // IL TRANCHE VRAIMENT DEPUIS LE 23.09.2026. `neu`, `auf2` et `nachLaden`
+    // etaient calcules puis RAPPORTES dans `lu.nachRechargement` sans entrer
+    // dans un seul predicat : c etait la seule ancre ecrivante du lot dont le
+    // vert ne dependait pas du rechargement, quand les huit autres rendent
+    // FAIL si le serveur n a pas garde. La carte doit revenir OUVERTE apres
+    // le F5 : c est la preuve que la remise en etat a atteint le magasin et
+    // n est pas restee dans le rendu de React.
     const neu = await neuLaden(page);
     const auf2 = neu.ok ? await zumSchirm(page, o, SCHIRM.zuordnung) : { ok: false, grund: neu.grund };
-    const nachLaden = auf2.ok ? await warteBis(wo, (x) => !!x.karte, { sekunden: 30 }) : null;
+    const nachLaden = auf2.ok
+      ? await warteBis(wo, (x) => !!x.karte && statusVonChip(x.karte.chipKlassen) === "vorschlag", { sekunden: 30 })
+      : null;
+    if (!nachLaden || !nachLaden.ok) {
+      const gelesen = nachLaden && nachLaden.letzte && nachLaden.letzte.karte
+        ? `« ${nachLaden.letzte.karte.chip} » (classes « ${nachLaden.letzte.karte.chipKlassen} »)`
+        : "carte introuvable";
+      const wegX = await positionEntfernen(page, o, POS_EINZELN).catch(() => ({ ok: false, grund: "non tentee" }));
+      return { statut: "FAIL",
+        lu: { schritte, nachRechargement: gelesen, rechargementOk: !!neu.ok, ecranOk: !!auf2.ok,
+          aufraeumen: { position: wegX.ok ? "retiree" : `non retiree : ${wegX.grund}` },
+          schreibungen: neu.schreibungen },
+        grund: `les trois decisions ont ete jouees et relues, et la carte « ${POS_EINZELN} » est revenue en`
+          + ` Vorschlag ouvert a l ecran, MAIS elle ne l est plus apres rechargement : elle dit ${gelesen}`
+          + (neu.ok ? (auf2.ok ? "" : ` (l ecran Kosten-Zuordnung n a pas pu etre rouvert : ${auf2.grund})`) : ` (le rechargement lui-meme a echoue : ${neu.grund})`)
+          + ". La remise en etat n a donc pas atteint le magasin. LE PUPITRE DOIT VERIFIER LA CARTE A LA MAIN :"
+          + " Statistik › Kosten-Zuordnung › section « ✅ BEREITS ZUGEORDNET » › bouton « Zurücksetzen »"
+          + " (`button.btn.ghost` de la rangee `.st-actions`)." };
+    }
+
+    // LE LOT RETIRE CE QU IL A POSE (REGLE 4). Le retrait etait delegue a
+    // l etape 4 de `statistiker-alle-zuruecksetzen`, qui a une dizaine de
+    // sorties BLOCKED avant d y arriver et que le conducteur ne rejoue que si
+    // elle n est pas PASS : personne ne garantissait le nettoyage, et la
+    // position de 1,00 € faussait la Rentabilität d une Baustelle REELLE.
+    const weg = await positionEntfernen(page, o, POS_EINZELN);
+    if (!weg.ok) {
+      return { statut: "FAIL",
+        lu: { schritte, aufraeumen: { karteWiederOffen: true, position: { ok: false, grund: weg.grund } } },
+        grund: `les trois decisions ont ete jouees, relues, et la carte est revenue en Vorschlag ouvert, MAIS la`
+          + ` position d essai « ${POS_EINZELN} » (${POS_BETRAG},00 €, categorie Verwaltung, date ${tagVon(g)},`
+          + ` Baustelle « ${BS_VORSCHLAG} ») RESTE dans le monde VT2609 et fausse la Rentabilität de cette`
+          + ` Baustelle tant qu elle y est. Le retrait a echoue : ${weg.grund}.`
+          + " LE PUPITRE DOIT LA SUPPRIMER A LA MAIN : Statistik › Kostenmodell › section « 📋 EIGENE KOSTEN »"
+          + " › carte de la position › bouton « Löschen » (`button.btn.ghost` de la rangee `.st-actions`)"
+          + " › motif obligatoire." };
+    }
 
     return { statut: "PASS", lu: {
       position: POS_EINZELN,
@@ -1472,9 +2144,16 @@ export const GESTE = {
       schritte: schritte.map((s) => ({ geste: s.art || "vorbereitung", pastille: s.karte ? s.karte.chip : null,
         klassen: s.karte ? s.karte.chipKlassen : null, ziel: s.karte ? s.karte.zielzeile : null,
         sektion: s.karte ? s.karte.sektion : null, gewartet_s: s.gewartet_s, toasts: (s.toasts || []).map((t) => t.text) })),
-      nachRechargement: nachLaden && nachLaden.letzte && nachLaden.letzte.karte
+      nachRechargement: nachLaden.letzte && nachLaden.letzte.karte
         ? { chip: nachLaden.letzte.karte.chip, klassen: nachLaden.letzte.karte.chipKlassen, sektion: nachLaden.letzte.sigel }
         : null,
+      // LE MONDE NE GARDE RIEN DE CE LOT. La decision est defaite (la carte
+      // est revenue en « Vorschlag offen », et le rechargement le confirme) ET
+      // la position de cout est retiree par cette ancre meme : plus aucune
+      // delegation a une ancre voisine qui peut ne jamais se jouer.
+      zurueckgelassen: { position: null,
+        was: `« ${POS_EINZELN} » a ete retiree de 📋 EIGENE KOSTEN par cette ancre meme`
+          + (weg.schon_weg ? " (elle n y etait deja plus)" : "") },
       schreibungen: neu.schreibungen,
     } };
   },
@@ -1486,17 +2165,33 @@ export const GESTE = {
   //  commande que la decision unitaire — celles d un mois clos sont SAUTEES
   //  et comptees a part dans le toast, jamais avalees.
   //
-  //  CE GESTE EST NEUTRE AU CENTIME PRES, et c est pourquoi la recette
-  //  l accepte sur le monde entier : `effektiveZuordnung` (logic.js l.381-406)
-  //  rend exactement le meme chantier pour « vorschlag » et pour
-  //  « bestaetigt ». Confirmer ce que l app propose ne deplace aucun euro ;
-  //  cela fige seulement une decision.
+  //  NEUTRE AU CENTIME PRES N EST PAS NEUTRE POUR LE MONDE (23.09.2026).
+  //  La recette jouait ce bouton sur le monde entier au motif que
+  //  `effektiveZuordnung` rend le meme chantier pour « vorschlag » et pour
+  //  « bestaetigt » (ancre : `grep -n "function effektiveZuordnung"
+  //  src/modules/statistik/logic.js`) : vrai de l ARGENT, faux du RESTE. Chaque
+  //  Vorschlag que des humains avaient laisse OUVERT se retrouve decide, avec
+  //  sa ligne de Verlauf au nom du Statistiker, et leur file de relecture est
+  //  videe. C est un geste qui REFERME des objets de la campagne, donc la
+  //  REGLE 2 s y applique — l en-tete de `alle-zuruecksetzen` refuse d ailleurs
+  //  ce meme bouton comme outil de restauration, pour exactement cette raison.
   //
-  //  CE QU ON RELIT : le toast recapitulatif (« Alle Vorschläge übernommen
-  //  (N) », et le compte des positions sautees quand il y en a), la carte
-  //  d essai passee de 📥 a ✅ avec une pastille VERTE, et le compteur des
-  //  deux sections. Le compteur est une MESURE, pas le verdict (REZEPTE
-  //  §7.17) : le fait est la carte nommee qui a bascule.
+  //  CE QUE LA RECETTE FAIT DESORMAIS, DANS L ORDRE :
+  //   1. la PHOTO des DEUX files. Un Vorschlag ouvert dont la signature est
+  //      incomplete rend BLOCKED : on ne ferme pas ce qu on ne saurait pas
+  //      retrouver ;
+  //   2. la PORTE DE RETOUR CONSTATEE AVANT TOUT GESTE, et sans rien ecrire :
+  //      « Zurücksetzen » n est rendu que sur une carte DEJA decidee, on le lit
+  //      donc sur une carte de ✅. Aucune ne le montre et la file ouverte porte
+  //      des cartes du monde ? BLOCKED, precondition nommee ;
+  //   3. le geste, et sa relecture : la carte d essai passe de 📥 a ✅ avec une
+  //      pastille VERTE. Le toast recapitulatif et les compteurs des deux
+  //      sections sont des MESURES, pas le verdict (REZEPTE §7.17) ;
+  //   4. la REMISE EN ETAT : pour chaque signature, ✅ porte maintenant `jetzt`
+  //      cartes « bestätigt » contre `vorherB` avant — la difference, et elle
+  //      seule, est ce que CE geste a ferme, et c est exactement ce nombre qui
+  //      est rouvert. Les cartes que ✅ portait deja ne sont jamais touchees.
+  //      Ce qui n a pas pu etre rouvert est un FAIL qui le NOMME.
   // ----------------------------------------------------------
   "statistiker-alle-annehmen": async (page, o, g) => {
     await anfangLot(page);
@@ -1523,14 +2218,144 @@ export const GESTE = {
 
     const vorherOffen = await sektionLesen(page, SEK.vorschlaege);
     const vorherErledigt = await sektionLesen(page, SEK.erledigt);
+
+    // ----------------------------------------------------------
+    //  1. LA PHOTO DE LA FILE OUVERTE — ON SAURA LA ROUVRIR, OU ON NE JOUE PAS.
+    //  23.09.2026 (REGLE 2) — CE GESTE REFERME DES OBJETS DE LA CAMPAGNE, et
+    //  la recette le jouait sans photo et sans remise en etat. « Neutre au
+    //  centime pres » est vrai de l ARGENT (`effektiveZuordnung` rend le meme
+    //  chantier pour « vorschlag » et « bestaetigt » — ancre :
+    //  `grep -n "function effektiveZuordnung" src/modules/statistik/logic.js`),
+    //  mais pas du MONDE : chaque Vorschlag que des humains avaient laisse
+    //  OUVERT se retrouve decide, avec sa ligne de Verlauf au nom du
+    //  Statistiker, et leur file de relecture est videe. L en-tete de
+    //  `alle-zuruecksetzen` le dit d ailleurs mot pour mot pour refuser ce
+    //  meme bouton comme outil de restauration.
+    //  On photographie donc les DEUX files avant, on prouve la porte de
+    //  retour, on joue, puis on ROUVRE exactement ce que ce geste a ferme.
+    // ----------------------------------------------------------
+    const fotoOffen = await kartenLesen(page, SEK.vorschlaege);
+    const fotoErledigt = await kartenLesen(page, SEK.erledigt);
+    if (!fotoOffen || !fotoErledigt) {
+      return { statut: "BLOCKED", lu: { offenLesbar: !!fotoOffen, erledigtLesbar: !!fotoErledigt },
+        grund: "l une des deux files de la Kosten-Zuordnung ne se lit pas : sans la photo des DEUX sections, la"
+          + " recette ne saurait pas distinguer les Vorschläge que ce geste vient de fermer de ceux qui etaient"
+          + " deja decides, et ne pourrait donc pas rouvrir les premiers sans toucher aux seconds" };
+    }
+    const eigeneKarte = (k) => kurzTitel(k.titel).includes(POS_EINZELN) || kurzTitel(k.titel).includes(POS_MASSE);
+    const fremdeOffen = fotoOffen.filter((k) => !eigeneKarte(k));
+    const unlesbarOffen = fotoOffen.filter((k) => !signaturVollstaendig(k)).map((k) => kurzTitel(k.titel));
+    if (unlesbarOffen.length) {
+      return { statut: "BLOCKED", lu: { offen: fotoOffen.length, unlesbar: unlesbarOffen },
+        grund: `${unlesbarOffen.length} Vorschlag/Vorschläge ouverts n exposent pas assez de leur carte pour etre`
+          + " retrouves apres le geste (l un des morceaux de la signature — titre, montant, categorie, date,"
+          + " source, label du Vorschlag — n est pas lu) :"
+          + ` « ${unlesbarOffen.slice(0, 3).join(" » ; « ")} ». Fermer sans pouvoir rouvrir est exclu` };
+    }
+    /** Les Vorschläge ouverts ranges par SIGNATURE, et ce que ✅ portait deja
+     *  de cette signature en « bestätigt » : c est la difference d apres le
+     *  geste qui dit exactement combien de cartes CE geste a fermees. */
+    const offeneGruppen = new Map();
+    for (const k of fotoOffen) {
+      const sig = signatur(k);
+      if (!offeneGruppen.has(sig)) {
+        offeneGruppen.set(sig, { sig, teile: signaturTeile(k), titel: kurzTitel(k.titel), zahl: 0,
+          eigen: eigeneKarte(k),
+          vorherB: fotoErledigt.filter((x) => signatur(x) === sig && statusVonChip(x.chipKlassen) === "bestaetigt").length });
+      }
+      offeneGruppen.get(sig).zahl += 1;
+    }
+
+    // 1a. LA CARTE QU ON ROUVRIRA DOIT ETRE LA NOTRE, ET RIEN A L ECRAN NE LE
+    //     DIT QUAND ✅ EN PORTE DEJA UNE PAREILLE (23.09.2026).
+    //     La remise en etat choisit sa carte par `NUR_BESTAETIGT` : la
+    //     PREMIERE carte VERTE de la signature. Tant que ✅ n en portait
+    //     AUCUNE de cette signature avant le geste (`vorherB === 0`), toute
+    //     carte verte de cette signature est forcement une que CE geste vient
+    //     de fermer — et une carte qui etait « Vorschlag offen » n a aucune
+    //     cle dans `zuordnungen` : la rouvrir (`zuordnungSetzen` avec
+    //     `status: "vorschlag"`, qui fait `delete zuordnungen[kostenId]` —
+    //     ancre : `grep -n "async zuordnungSetzen" src/modules/statistik/repository.js`)
+    //     rend EXACTEMENT l etat de depart, l absence de cle.
+    //     Mais si ✅ en portait deja une, le choix devient un tirage : la
+    //     carte verte qu on supprime peut etre celle qu un HUMAIN avait
+    //     confirmee, et `delete` emporte avec elle son `zugeordnetVon`, son
+    //     `zugeordnetAm` et son `ts` (ancre :
+    //     `grep -n "export function herkunftFelder" src/lib/herkunft.js`).
+    //     Le compte resterait juste, le monde non — et la perte est
+    //     INVISIBLE a l ecran : la carte ne montre ni auteur ni date de
+    //     decision (`grep -n "zugeordnetVon" src/modules/statistik/components/StatistikBereich.jsx`
+    //     ne rend rien). On ne joue pas.
+    const nichtUnterscheidbar = [...offeneGruppen.values()].filter((gr) => !gr.eigen && gr.vorherB > 0);
+    if (nichtUnterscheidbar.length) {
+      return { statut: "BLOCKED",
+        lu: { offeneVorschlaege: fotoOffen.length, entschieden: fotoErledigt.length,
+          gruppen: nichtUnterscheidbar.map((gr) => ({ titel: gr.titel, teile: gr.teile,
+            offenVorher: gr.zahl, schonBestaetigt: gr.vorherB })) },
+        grund: `« ⚡ Alle Vorschläge annehmen » fermerait ${nichtUnterscheidbar.reduce((s, gr) => s + gr.zahl, 0)}`
+          + ` Vorschlag/Vorschläge du monde VT2609 dont la section ✅ porte DEJA une carte « bestätigt » de la`
+          + ` meme signature (${nichtUnterscheidbar.slice(0, 3).map((gr) => `« ${gr.titel} » · ${gr.teile.betrag} · ${gr.teile.datum} : ${gr.vorherB} deja decidee(s)`).join(" ; ")}).`
+          + " (a) CE QUE LE RETOUR ECRIRAIT DE NEUF : la remise en etat rouvre une carte VERTE choisie par sa"
+          + " seule signature, et rouvrir passe par `zuordnungSetzen` avec `status: \"vorschlag\"`, c est-a-dire"
+          + " `delete zuordnungen[kostenId]` — les champs `zugeordnetVon`, `zugeordnetAm` et `ts` de la carte"
+          + " choisie sont DETRUITS. Comme l ecran ne montre ni l auteur ni la date d une Zuordnung, rien ne"
+          + " distingue la carte qu un humain a confirmee de celle que ce geste vient de fermer : la recette"
+          + " effacerait la decision de l humain et laisserait la sienne, sans que personne puisse le relire."
+          + " (b) PRECONDITION POUR QUE LE GESTE SE JOUE : aucune carte deja « bestätigt » ne partage la"
+          + " signature d un Vorschlag reste ouvert (titre, montant, categorie, date, source, label du"
+          + " Vorschlag) — ou la file ouverte ne porte que les positions fabriquees et marquees par ce lot"
+          + " (« BE-ST1 … »), auquel cas le geste ne referme que ses propres objets."
+          + " (c) QUI LA POSE : le Statistiker ou la GF (domaine « kosten » en ecriture), en decidant"
+          + " d abord ces Vorschläge-la carte par carte dans Statistik › Kosten-Zuordnung › section"
+          + " « 📥 KOSTEN-ZUORDNUNG — VORSCHLÄGE » › « Vorschlag annehmen » — ce qui les retire de la file"
+          + " ouverte et rend le geste de masse sans effet sur eux ; a defaut, c est une decision de"
+          + " conception pour Wilfrid (la carte ne montre aujourd hui aucun identifiant qui permettrait de"
+          + " retrouver LA sienne). Aucun geste n a ete pose." };
+    }
+
+    // 1b. LA PORTE DE RETOUR, CONSTATEE SANS RIEN ECRIRE (REGLE 2).
+    //     « Zurücksetzen » n est rendu que sur une carte DEJA decidee
+    //     (`erledigt &&` dans le JSX) : on ne peut donc pas le lire sur une
+    //     carte ouverte. On le lit sur une carte de ✅ — n importe laquelle —
+    //     et cette lecture ne touche a rien. Si aucune carte decidee ne le
+    //     montre, la recette ne peut pas PROUVER avant le geste qu elle saura
+    //     rouvrir : elle ne joue pas. L exception est le cas ou la file
+    //     ouverte ne porte QUE les positions fabriquees par ce lot : aucun
+    //     objet de la campagne n est alors referme.
+    const tuerZeuge = fotoErledigt.find((k) => k.zurueckKnopf && k.zurueckKnopf.da && !k.zurueckKnopf.aus) || null;
+    if (fremdeOffen.length && !tuerZeuge) {
+      return { statut: "BLOCKED",
+        lu: { offeneVorschlaege: fotoOffen.length, davonAusDerWelt: fremdeOffen.length,
+          entschieden: fotoErledigt.length,
+          knoepfeGesehen: fotoErledigt.slice(0, 3).map((k) => ({ titel: kurzTitel(k.titel), zurueckKnopf: k.zurueckKnopf })) },
+        grund: `« ⚡ Alle Vorschläge annehmen » fermerait ${fremdeOffen.length} Vorschlag/Vorschläge que des humains`
+          + " ont laisses OUVERTS sur le monde VT2609, et la recette ne peut pas constater AVANT de jouer que la"
+          + " porte de retour existe : aucune carte de la section ✅ n offre un bouton « Zurücksetzen » rendu et"
+          + " ouvert (`button.btn.ghost` de la rangee `.st-actions`)."
+          + " PRECONDITION : au moins une Zuordnung deja decidee, sous un compte qui a le domaine « kosten » en"
+          + " ecriture — c est elle qui montre la porte. Aucun geste n a ete pose." };
+    }
+
     const leiste = await massenLeiste(page);
     if (!leiste || !leiste.da) {
       return { statut: "BLOCKED", lu: { leiste, offen: vorherOffen },
         grund: "la barre des gestes de masse (.st-massen) n est pas rendue : aucun Vorschlag ouvert, ou domaine « kosten » refuse a ce profil" };
     }
 
-    const klick = await massenKlick(page, "ok", 0);
-    if (!klick.ok) return { statut: "BLOCKED", lu: { leiste }, grund: klick.grund };
+    // LE BOUTON ANNONCE COMBIEN DE VORSCHLÄGE IL VA FERMER, ET CE NOMBRE DOIT
+    // ETRE CELUI DE LA PHOTO. Toute la remise en etat est calculee sur
+    // `fotoOffen` : si la file a bouge entre la photo et le clic (un autre
+    // profil a depose un cout, ou en a decide un), le geste fermerait des
+    // cartes que la recette n a pas photographiees et ne saurait pas rouvrir.
+    // Le nombre est relu dans le MEME evaluate que le clic.
+    const klick = await massenKlick(page, "ok", 0, fotoOffen.length);
+    if (!klick.ok) {
+      return { statut: "BLOCKED", lu: { leiste, fotografiert: fotoOffen.length, knopf: klick.label || null },
+        grund: klick.verschoben
+          ? `${klick.grund} — la photo des deux files, sur laquelle toute la remise en etat est calculee, ne`
+            + " decrit donc plus la file ouverte : fermer sans pouvoir rouvrir est exclu"
+          : klick.grund };
+    }
     const boite = await frageAbwarten(page);
     if (!boite.ok) {
       return { statut: "FAIL", lu: { leiste },
@@ -1548,11 +2373,136 @@ export const GESTE = {
     const toasts = await toastsHolen(page).catch(() => []);
     const nachherOffen = await sektionLesen(page, SEK.vorschlaege);
     const nachherErledigt = await sektionLesen(page, SEK.erledigt);
+    // ----------------------------------------------------------
+    //  LA REMISE EN ETAT — CE QUE CE GESTE A FERME EST ROUVERT.
+    //  Elle se joue sur TOUS les chemins de sortie, y compris quand la carte
+    //  d essai n a pas bascule : la porte boucle position par position, et
+    //  elle a pu fermer les Vorschläge du monde tout en ratant le notre.
+    //
+    //  ON ROUVRE PAR LE COMPTE, PAS PAR UN TITRE. Pour chaque signature de la
+    //  photo : ✅ porte maintenant `jetzt` cartes « bestätigt », il en portait
+    //  `vorherB` avant — la difference, et elle seule, est ce que CE geste a
+    //  ferme. A l interieur d une signature les cartes sont interchangeables
+    //  (meme euro, meme jour, meme categorie, meme Vorschlag : voir `signatur`),
+    //  donc rouvrir l une ou l autre rend le MEME monde. Les cartes que ✅
+    //  portait deja ne sont jamais touchees.
+    // ----------------------------------------------------------
+    await schreibungenAbwarten(page, 240).catch(() => null);
+    await warten(5000);
+    const wieder = { gruppen: [], offenGeblieben: [], verwechselbar: [] };
+    for (const gr of offeneGruppen.values()) {
+      const inErledigt = async () => ((await kartenMitSignatur(page, SEK.erledigt, gr.sig)) || [])
+        .filter((k) => statusVonChip(k.chipKlassen) === "bestaetigt").length;
+      const jetzt = await inErledigt();
+      // LE PLAFOND EST LA PHOTO, PAS LA DIFFERENCE. Huit profils ecrivent en
+      // meme temps : si l un d eux confirme une carte de cette signature
+      // pendant la manche, `jetzt - vorherB` compte SA decision en plus de la
+      // notre, et rouvrir « la difference » defairait le geste d un autre. Ce
+      // geste-ci ne peut avoir ferme, au plus, que les cartes que la photo
+      // montrait OUVERTES : on ne rouvre jamais au-dela de ce nombre.
+      const geschlossen = Math.min(gr.zahl, Math.max(0, jetzt - gr.vorherB));
+      const eintrag = { titel: gr.titel, sig: gr.sig, teile: gr.teile, offenVorher: gr.zahl,
+        bestaetigtVorher: gr.vorherB, bestaetigtNachher: jetzt, geschlossen, wiederGeoeffnet: 0,
+        ...(jetzt - gr.vorherB > gr.zahl
+          ? { hinweis: `✅ a gagne ${jetzt - gr.vorherB} carte(s) « bestätigt » de cette signature alors que la photo`
+            + ` n en montrait que ${gr.zahl} ouvertes : un autre profil a decide pendant la manche, et la recette`
+            + " ne defait pas son geste — elle ne rouvre que ce qu elle a pu fermer" }
+          : {}) };
+      // ET CE CAS-LA NE SE RAPPORTE PLUS DANS UN `hinweis` QUE PERSONNE NE LIT
+      // SUR UNE LIGNE VERTE (23.09.2026). Le refus pose avant le geste ecarte
+      // les signatures deja decidees AVANT la photo ; celui-ci attrape l autre
+      // moitie du meme risque : un profil qui a confirme une carte de cette
+      // signature PENDANT la manche. Le compte reste plafonne, mais le CHOIX
+      // de la carte verte redevient un tirage, et `delete zuordnungen[id]`
+      // emporterait le `zugeordnetVon` de cet autre profil. La recette ne peut
+      // pas laisser les cartes fermees non plus : elle rouvre le compte qu elle
+      // a ferme, et elle DIT que le choix n etait plus prouvable.
+      if (jetzt - gr.vorherB > gr.zahl) {
+        wieder.verwechselbar.push({ titel: gr.titel, teile: gr.teile, offenVorher: gr.zahl,
+          bestaetigtVorher: gr.vorherB, bestaetigtNachher: jetzt });
+      }
+      for (let n = 0; n < geschlossen; n++) {
+        const sollDanach = jetzt - 1 - n;
+        const r = await mitNachlesen(page, SEK.erledigt, gr.sig, NUR_BESTAETIGT,
+          (idx) => karteGesteAn(page, SEK.erledigt, idx, KARTE_GESTE.zuruecksetzen, { erwartet: gr.teile }));
+        if (!r.ok) { eintrag.grund = r.grund; break; }
+        const ab = await warteBis(inErledigt, (x) => x <= sollDanach, { sekunden: 90, pas: 1000 });
+        if (!ab.ok) {
+          // UN REFUS SE CITE MOT POUR MOT : sans le toast, ce rapport dirait
+          // « rien ne s est passe » sans pouvoir dire pourquoi.
+          eintrag.toasts = (await toastsHolen(page).catch(() => [])).map((t) => t.text);
+          eintrag.grund = `la section ✅ porte toujours ${ab.letzte} carte(s) « bestätigt » de cette signature`
+            + ` au lieu des ${sollDanach} attendues, 90 s apres « Zurücksetzen »`
+            + (eintrag.toasts.length ? ` ; l ecran dit : « ${eintrag.toasts.join(" | ")} »` : "");
+          break;
+        }
+        eintrag.wiederGeoeffnet += 1;
+      }
+      wieder.gruppen.push(eintrag);
+      if (eintrag.wiederGeoeffnet < eintrag.geschlossen) wieder.offenGeblieben.push(eintrag);
+    }
+    const zuVielGeschlossen = wieder.offenGeblieben
+      .reduce((s, e) => s + (e.geschlossen - e.wiederGeoeffnet), 0);
+
     if (!fertig.ok) {
       return { statut: "FAIL",
-        lu: { frage: boite.letzte, vorherOffen, nachherOffen, vorherErledigt, nachherErledigt, toasts },
+        lu: { frage: boite.letzte, vorherOffen, nachherOffen, vorherErledigt, nachherErledigt, toasts,
+          wiederherstellung: wieder },
         grund: `la carte « ${POS_EINZELN} » n est pas passee en « bestätigt » dans la section ✅ 240 s apres « Alle Vorschläge annehmen »`
-          + (toasts.length ? ` ; l ecran dit : « ${toasts.map((t) => t.text).join(" | ")} »` : "") };
+          + (toasts.length ? ` ; l ecran dit : « ${toasts.map((t) => t.text).join(" | ")} »` : "")
+          + (zuVielGeschlossen
+            ? ` — ET, EN PLUS, ${zuVielGeschlossen} Vorschlag/Vorschläge du monde VT2609 RESTENT fermes en`
+              + ` « bestätigt » : ${wieder.offenGeblieben.map((e) => `« ${e.titel} » (${e.teile.betrag} · ${e.teile.datum}) : ${e.grund || "non rouvert"}`).join(" | ")}.`
+              + " LE PUPITRE DOIT LES ROUVRIR A LA MAIN : Statistik › Kosten-Zuordnung › section"
+              + " « ✅ BEREITS ZUGEORDNET » › carte › bouton « Zurücksetzen » (`button.btn.ghost` de `.st-actions`)."
+            : "") };
+    }
+    if (zuVielGeschlossen) {
+      // LE MONDE RESTE AMPUTE : des Vorschläge que des humains avaient laisses
+      // ouverts portent desormais une decision au nom du Statistiker.
+      return { statut: "FAIL",
+        lu: { frage: boite.letzte, vorherOffen, nachherOffen, vorherErledigt, nachherErledigt,
+          toasts: toasts.map((t) => t.text), wiederherstellung: wieder },
+        grund: `le geste de masse a ete joue et relu, MAIS ${zuVielGeschlossen} Vorschlag/Vorschläge du monde VT2609`
+          + " que ce geste a fermes n ont PAS pu etre rouverts : "
+          + wieder.offenGeblieben.map((e) => `« ${e.titel} » (${e.teile.betrag} · ${e.teile.kategorie} · ${e.teile.datum} ;`
+            + ` ${e.geschlossen - e.wiederGeoeffnet} sur ${e.geschlossen}) : ${e.grund || "non rouvert"}`).join(" | ")
+          + ". Ils portent desormais une decision « bestätigt » au nom du Statistiker alors que des humains les"
+          + " avaient laisses OUVERTS. LE PUPITRE DOIT LES ROUVRIR A LA MAIN : Statistik › Kosten-Zuordnung ›"
+          + " section « ✅ BEREITS ZUGEORDNET » › la carte nommee ci-dessus › bouton « Zurücksetzen »"
+          + " (`button.btn.ghost` de la rangee `.st-actions`)." };
+    }
+    if (wieder.verwechselbar.length) {
+      return { statut: "FAIL",
+        lu: { frage: boite.letzte, vorherOffen, nachherOffen, vorherErledigt, nachherErledigt,
+          toasts: toasts.map((t) => t.text), wiederherstellung: wieder },
+        grund: `le geste de masse a ete joue, relu, et le bon NOMBRE de Vorschläge a ete rouvert, MAIS pour`
+          + ` ${wieder.verwechselbar.length} signature(s) le CHOIX de la carte rouverte n etait plus prouvable : `
+          + wieder.verwechselbar.map((e) => `« ${e.titel} » (${e.teile.betrag} · ${e.teile.datum} : ✅ en portait`
+            + ` ${e.bestaetigtVorher} avant, ${e.bestaetigtNachher} apres, pour ${e.offenVorher} carte(s) ouverte(s)`
+            + " sur la photo)").join(" | ")
+          + ". Un autre profil a confirme une carte de cette signature PENDANT la manche, et l ecran ne montre"
+          + " ni l auteur ni la date d une Zuordnung : rouvrir une carte verte (`delete zuordnungen[id]`) a pu"
+          + " effacer SA decision — son `zugeordnetVon` et son `zugeordnetAm` — au lieu de la notre. LE PUPITRE"
+          + " DOIT RELIRE CES POSITIONS DANS LE VERLAUF (domaine « statistik », action"
+          + " « kosten_zuordnung ») et reposer la decision de son auteur dans Statistik › Kosten-Zuordnung." };
+    }
+
+    // L ANCRE RETIRE SA PROPRE POSITION (REGLE 4) : le retrait etait delegue a
+    // l etape 4 de `statistiker-alle-zuruecksetzen`, qui ne se joue plus.
+    const wegPos = await positionEntfernen(page, o, POS_EINZELN);
+    if (!wegPos.ok) {
+      return { statut: "FAIL",
+        lu: { frage: boite.letzte, vorherOffen, nachherOffen, vorherErledigt, nachherErledigt,
+          toasts: toasts.map((t) => t.text), wiederherstellung: wieder,
+          aufraeumen: { position: { ok: false, grund: wegPos.grund } } },
+        grund: `le geste de masse a ete joue, relu, et tous les Vorschläge fermes ont ete rouverts, MAIS la`
+          + ` position d essai « ${POS_EINZELN} » (${POS_BETRAG},00 €, categorie Verwaltung, date ${tagVon(g)},`
+          + ` Baustelle « ${BS_VORSCHLAG} ») RESTE dans le monde VT2609 et fausse la Rentabilität de cette`
+          + ` Baustelle tant qu elle y est. Le retrait a echoue : ${wegPos.grund}.`
+          + " LE PUPITRE DOIT LA SUPPRIMER A LA MAIN : Statistik › Kostenmodell › section « 📋 EIGENE KOSTEN »"
+          + " › carte de la position › bouton « Löschen » (`button.btn.ghost` de la rangee `.st-actions`)"
+          + " › motif obligatoire." };
     }
 
     return { statut: "PASS", lu: {
@@ -1563,10 +2513,33 @@ export const GESTE = {
       offenNachher: nachherOffen ? nachherOffen.zahl : null,
       erledigtVorher: vorherErledigt ? vorherErledigt.zahl : null,
       erledigtNachher: nachherErledigt ? nachherErledigt.zahl : null,
-      // Le toast nomme les positions d un mois clos qui ont ete SAUTEES : le
-      // fiche l annonce, et c est une mesure honnete, pas un defaut.
+      // LA PORTE DE RETOUR, CONSTATEE AVANT LE GESTE (REGLE 2) : une carte
+      // deja decidee montrait « Zurücksetzen » rendu et ouvert.
+      rueckwegVorAbGeprueft: tuerZeuge
+        ? { karte: kurzTitel(tuerZeuge.titel), knopf: tuerZeuge.zurueckKnopf }
+        : { karte: null, hinweis: "la file ouverte ne portait que les positions fabriquees par ce lot : aucun objet de la campagne n a ete referme" },
+      // LA REMISE EN ETAT, RELUE, ET C EST D ELLE QUE DEPEND CE VERT.
+      wiederherstellung: {
+        signaturGruppen: offeneGruppen.size,
+        geschlossen: wieder.gruppen.reduce((s, e) => s + e.geschlossen, 0),
+        wiederGeoeffnet: wieder.gruppen.reduce((s, e) => s + e.wiederGeoeffnet, 0),
+        offenGeblieben: [],
+        vollstaendig: true,
+        gruppen: wieder.gruppen.map((e) => ({ titel: e.titel, teile: e.teile, offenVorher: e.offenVorher,
+          geschlossen: e.geschlossen, wiederGeoeffnet: e.wiederGeoeffnet })),
+      },
+      // Le toast CHIFFRE les positions d un mois clos qui ont ete SAUTEES :
+      // la fiche l annonce, et c est une mesure honnete, pas un defaut. Le
+      // toast de « Alle Vorschläge annehmen » a la meme forme que celui de la
+      // remise a zero (`grep -n "Alle Vorschläge übernommen" src/modules/statistik/components/StatistikBereich.jsx`) :
+      // on lit ses NOMBRES, pas son mot allemand (voir `porteGesagt`).
       toasts: toasts.map((t) => t.text),
-      uebersprungen: toasts.some((t) => /übersprungen/i.test(t.text)),
+      uebersprungen: porteGesagt(toasts).gesperrt,
+      // LE MONDE NE GARDE RIEN DE CE LOT : la position d essai est retiree ici
+      // meme, par l ancre qui l a posee, et ce vert en depend.
+      zurueckgelassen: { position: null,
+        was: `« ${POS_EINZELN} » a ete retiree de 📋 EIGENE KOSTEN par cette ancre meme`
+          + (wegPos.schon_weg ? " (elle n y etait deja plus)" : "") },
       gewartet_s: fertig.gewartet_s,
     } };
   },
@@ -1625,8 +2598,17 @@ export const GESTE = {
         grund: "la case cochee n a pas fait apparaitre les deux gestes de la SELECTION (« Auswahl übernehmen » / « Auswahl ablehnen ») dans la barre de masse" };
     }
 
-    // `warn[1]` = « Auswahl ablehnen → pauschal » (l ordre du JSX, l.536-545).
-    const klick = await massenKlick(page, "warn", 1);
+    // `warn[1]` = « Auswahl ablehnen → pauschal » (l ordre du JSX, jamais un
+    // libelle traduit).
+    // 23.09.2026 — LE BOUTON DIT COMBIEN IL EMPORTE, ET PERSONNE NE LE LISAIT.
+    // La recette constatait `leisteMit.warn.length >= 2` (les deux gestes de
+    // selection sont apparus) et cliquait. Or le nombre du libelle vient de
+    // `gewaehlt.length`, un etat LOCAL du composant : une carte du monde
+    // cochee par un passage precedent sans rechargement serait partie a la
+    // Pauschal-Umlage avec la notre, sans photo et sans remise en etat
+    // prevue. On exige donc UNE position — la notre — dans le meme evaluate
+    // que le clic.
+    const klick = await massenKlick(page, "warn", 1, 1);
     if (!klick.ok) { await karteWaehlen(page, POS_MASSE, false); return { statut: "BLOCKED", lu: { leisteMit }, grund: klick.grund }; }
     const boite = await frageAbwarten(page);
     if (!boite.ok) {
@@ -1637,7 +2619,8 @@ export const GESTE = {
       await frageAbbrechen(page);
       await karteWaehlen(page, POS_MASSE, false);
       return { statut: "FAIL", lu: { frage: boite.letzte },
-        grund: "la boite de « Ablehnen → pauschal » ne demande AUCUN motif : la fiche et la porte (repository.js l.363) l exigent tous deux" };
+        grund: "la boite de « Ablehnen → pauschal » ne demande AUCUN motif : la fiche et la porte l exigent tous deux"
+          + " (ancre : `grep -n \"async zuordnungenEntscheiden\" src/modules/statistik/repository.js`)" };
     }
     const ja = await frageBestaetigen(page, GRUND("Auswahl ablehnen → Pauschal-Umlage"));
     if (!ja.ok) { await frageAbbrechen(page); await karteWaehlen(page, POS_MASSE, false); return { statut: "FAIL", lu: { frage: boite.letzte }, grund: ja.grund }; }
@@ -1654,10 +2637,65 @@ export const GESTE = {
     }
 
     // REMISE EN ETAT : la position repart en Vorschlag ouvert.
+    // 23.09.2026 — `wieder.ok` ETAIT CALCULE ET N ENTRAIT DANS AUCUN PREDICAT.
+    // Il n allait que dans `lu.wiederOffen`, et le `statut: "PASS"` etait
+    // ecrit en dur juste en dessous : la position d essai pouvait rester
+    // « abgelehnt → Pauschal-Umlage » dans la file du monde sans un seul mot
+    // d avertissement. Un PASS depend desormais de ce retour relu (REGLE 1).
     const zurueck = await karteGeste(page, SEK.erledigt, POS_MASSE, KARTE_GESTE.zuruecksetzen);
     const wieder = zurueck.ok
       ? await warteBis(() => karteVon(page, SEK.vorschlaege, POS_MASSE), (x) => !!x.karte, { sekunden: 60 })
-      : { ok: false, letzte: null };
+      : { ok: false, letzte: null, grund: zurueck.grund };
+    if (!wieder.ok) {
+      const refus = (await toastsHolen(page).catch(() => [])).map((t) => t.text);
+      // La case reste cochee sur une carte qui n est pas revenue : on essaie
+      // quand meme, et on le dit si ca ne prend pas.
+      const decoche = await karteWaehlen(page, POS_MASSE, false).catch(() => ({ ok: false, grund: "carte absente de la file ouverte" }));
+      return { statut: "FAIL",
+        lu: { frage: boite.letzte, pastille: { text: abgelehnt.letzte.karte.chip, klassen: abgelehnt.letzte.karte.chipKlassen },
+          aufraeumen: { ok: false, grund: zurueck.ok ? "la carte n est pas revenue dans 📥 en 60 s" : zurueck.grund },
+          auswahlGeloescht: !!decoche.ok, toasts: toasts.map((t) => t.text), refusNachher: refus },
+        grund: `le refus de masse a ete joue et relu, MAIS la position « ${POS_MASSE} » (${POS_BETRAG},00 €,`
+          + ` categorie Verwaltung, date ${tagVon(g)}) RESTE decidee « abgelehnt → Pauschal-Umlage » :`
+          + ` son euro ne va plus a « ${BS_VORSCHLAG} » mais a la Pauschal-Umlage.`
+          + ` La remise en etat a echoue : ${zurueck.ok ? "la carte n est pas revenue dans la file des Vorschläge 60 s apres « Zurücksetzen »" : zurueck.grund}`
+          + (refus.length ? ` ; l ecran dit : « ${refus.join(" | ")} »` : "")
+          + ". LE PUPITRE DOIT LA REPARER A LA MAIN : Statistik › Kosten-Zuordnung › section"
+          + ` « ✅ BEREITS ZUGEORDNET » › carte « ${POS_MASSE} » › bouton « Zurücksetzen »`
+          + " (`button.btn.ghost` de la rangee `.st-actions`) ; la position elle-meme se retire ensuite"
+          + " depuis Statistik › Kostenmodell › section « 📋 EIGENE KOSTEN » › « Löschen »." };
+    }
+    // LA CASE RESTAIT COCHEE SUR LE CHEMIN VERT. `karteWaehlen(…, false)` etait
+    // appele sur TOUS les chemins d echec et sur aucun chemin de reussite : la
+    // carte revenait dans 📥 avec sa selection, et le geste de masse suivant
+    // (ou un humain) l aurait emportee sans le vouloir. On decoche ici, une
+    // fois la carte revenue — avant, elle n est pas dans la section 📥 que
+    // `karteWaehlen` interroge.
+    const decoche = await karteWaehlen(page, POS_MASSE, false).catch(() => ({ ok: false, grund: "la case n a pas ete relue" }));
+
+    // CHAQUE ANCRE RETIRE CE QU ELLE A POSE (23.09.2026, REGLE 4). Le retrait
+    // de la position d essai etait delegue a l etape 4 de
+    // `statistiker-alle-zuruecksetzen` — et cette ancre-la a une dizaine de
+    // sorties BLOCKED avant d y arriver, le conducteur ne rejouant que les
+    // non-PASS. Rien ne garantissait donc que quiconque nettoie : une position
+    // de cout de 1,00 € restait sur une Baustelle REELLE et faussait sa
+    // Rentabilität. Ce lot retire desormais la sienne, ici, et le verdict en
+    // depend : un vert qui laisse un euro sur un chantier du monde ne vaut rien.
+    const weg = await positionEntfernen(page, o, POS_MASSE);
+    if (!weg.ok) {
+      return { statut: "FAIL",
+        lu: { position: POS_MASSE, frage: boite.letzte,
+          pastille: { text: abgelehnt.letzte.karte.chip, klassen: abgelehnt.letzte.karte.chipKlassen },
+          aufraeumen: { karteWiederOffen: true, auswahlGeloescht: !!decoche.ok, position: { ok: false, grund: weg.grund } },
+          toasts: toasts.map((t) => t.text) },
+        grund: `le refus de masse a ete joue, relu, et la carte est revenue en Vorschlag ouvert, MAIS la position`
+          + ` d essai « ${POS_MASSE} » (${POS_BETRAG},00 €, categorie Verwaltung, date ${tagVon(g)}, Baustelle`
+          + ` « ${BS_VORSCHLAG} ») RESTE dans le monde VT2609 et fausse la Rentabilität de cette Baustelle`
+          + ` tant qu elle y est. Le retrait a echoue : ${weg.grund}.`
+          + " LE PUPITRE DOIT LA SUPPRIMER A LA MAIN : Statistik › Kostenmodell › section « 📋 EIGENE KOSTEN »"
+          + " › carte de la position › bouton « Löschen » (`button.btn.ghost` de la rangee `.st-actions`)"
+          + " › motif obligatoire." };
+    }
 
     return { statut: "PASS", lu: {
       position: POS_MASSE,
@@ -1673,6 +2711,15 @@ export const GESTE = {
       pastille: { text: abgelehnt.letzte.karte.chip, klassen: abgelehnt.letzte.karte.chipKlassen },
       zielzeile: abgelehnt.letzte.karte.zielzeile,
       toasts: toasts.map((t) => t.text),
+      // La remise en etat est RELUE, et c est d elle que depend ce vert.
+      aufraeumen: { ok: true, was: `« ${POS_MASSE} » revenue dans 📥 en Vorschlag ouvert`,
+        auswahlGeloescht: !!decoche.ok,
+        auswahlGrund: decoche.ok ? null : decoche.grund },
+      // LE MONDE NE GARDE RIEN DE CE LOT : la position d essai est retiree ici
+      // meme, par l ancre qui l a posee, et ce vert en depend.
+      zurueckgelassen: { position: null,
+        was: `« ${POS_MASSE} » a ete retiree de 📋 EIGENE KOSTEN par cette ancre meme`
+          + (weg.schon_weg ? " (elle n y etait deja plus)" : "") },
       wiederOffen: wieder.ok,
       gewartet_s: abgelehnt.gewartet_s,
     } };
@@ -1690,20 +2737,67 @@ export const GESTE = {
   //  l application n en offre AUCUNE variante sur une selection. Une position
   //  qui etait « bestaetigt », « manuell » ou « abgelehnt » revient a son
   //  Vorschlag automatique : la ou un humain avait pose une cible a la main,
-  //  l argent repart ailleurs. La recette fait donc, dans l ordre :
-  //   1. la PHOTO des DEUX files — celle des decisions (titre, montant, date,
-  //      pastille, cible nommee apres la fleche) ET celle des Vorschläge
-  //      encore ouverts, qui devront rester ouverts. Puis TROIS refus avant
-  //      tout clic : un titre qui designerait deux cartes apres le geste, une
-  //      pastille dont la classe ne dit aucun statut, ou une cible manuelle
-  //      que le selecteur de Baustelle ne propose pas rendent BLOCKED. La
-  //      liste des noms proposes est lue en ouvrant le mode manuel d UNE
-  //      carte et en l ANNULANT : `setManuell` est un etat local, ce geste
-  //      n ecrit rien (StatistikBereich.jsx l.591) ;
+  //  l argent repart ailleurs.
+  //
+  //  23.09.2026 — ET « DEFAIRE PUIS REFAIRE » N EST PAS UN RETOUR : C EST UNE
+  //  DESTRUCTION. La recette ci-dessous defaisait les dix-sept decisions de la
+  //  campagne puis les reposait une par une, et se declarait verte quand le
+  //  compte tombait juste. Or le compte ne mesure pas ce que le refaire ECRIT.
+  //  `zuordnungenZuruecksetzen` fait `delete zuordnungen[id]` : le
+  //  `zugeordnetVon`, le `zugeordnetAm` et le `ts` de chaque decision sont
+  //  detruits des le premier geste. Et la porte de retour, `zuordnungSetzen`,
+  //  ne les rend pas — elle en ECRIT de neufs :
+  //  `{ status, baustelle, ts: new Date().toISOString(), ...herkunftFelder(akteur) }`
+  //  (ancres : `grep -n "async zuordnungSetzen" src/modules/statistik/repository.js`
+  //  et `grep -n "export function herkunftFelder" src/lib/herkunft.js`). Apres
+  //  un tour « reussi », TOUTES les decisions de la campagne portent le nom du
+  //  Statistiker et la date de la manche, plus deux lignes de Verlauf chacune.
+  //  Le predicat de reprise, `passtZuEntscheidung`, ne regarde que le statut et
+  //  la cible : la perte lui est structurellement invisible — comme elle l est
+  //  a l ecran, ou la carte ne montre ni auteur ni date de decision
+  //  (`grep -n "zugeordnetVon" src/modules/statistik/components/StatistikBereich.jsx`
+  //  ne rend rien).
+  //  LE GESTE NE SE JOUE DONC PLUS DES QUE ✅ PORTE UNE DECISION DU MONDE :
+  //  refus AVANT le premier clic, precondition nommee. Il reste joue — et tout
+  //  ce qui suit reste vrai — quand ✅ ne porte QUE les positions fabriquees et
+  //  marquees par ce lot, c est-a-dire quand le geste global ne peut emporter
+  //  que ses propres objets. Ne pas chercher a rendre cette ancre verte :
+  //  chercher a la rendre VRAIE (voir docs/AUTOPILOT/VT2609/BE-BEFUNDE/offene-anker.json).
+  //  Quand elle joue, la recette fait, dans l ordre :
+  //   1. la PHOTO des DEUX files — celle des decisions (SIGNATURE : titre,
+  //      montant, categorie, date, source, Vorschlag ; plus la pastille et la
+  //      cible nommee apres la fleche) ET celle des Vorschläge encore
+  //      ouverts, qui devront rester ouverts. Puis QUATRE refus avant tout
+  //      clic : une signature incomplete (montant ou date non lus), deux
+  //      cartes rigoureusement identiques a l ecran portant des decisions
+  //      DIFFERENTES, une pastille dont la classe ne dit aucun statut, ou une
+  //      cible manuelle que le selecteur de Baustelle ne propose pas rendent
+  //      BLOCKED. La liste des noms proposes est lue en ouvrant le mode
+  //      manuel d UNE carte — visee par sa PLACE, identite verifiee — et en
+  //      l ANNULANT : `setManuell` est un etat local, ce geste n ecrit rien
+  //      (StatistikBereich.jsx l.591) ;
+  //      LE TITRE SEUL NE DESIGNE RIEN. C est ce que le second tour a mesure
+  //      le 17.09 (« 17 decision(s) portent un titre que la recette ne
+  //      saurait pas viser sans ambiguite ») : le monde VT2609 porte trois
+  //      « Leasingrate Oktober » et HUIT « Kfz-Versicherung Q4 », une par
+  //      vehicule, et la carte ne montre jamais le vehicule (ancre :
+  //      `grep -n "kf-item-t" src/modules/statistik/components/StatistikBereich.jsx`
+  //      n affiche que `kostenPositionLabel`, logic.js, qui rend la
+  //      `bezeichnung` nue — a une reserve pres, sans effet sur les couts du
+  //      Fuhrpark : ce label ajoute ` [quelle]` quand `kp.abgeleitet` est
+  //      vrai, et aucun cout de Fuhrpark ne l est). Le refus etait juste ;
+  //      c est la CLE qui etait fausse ;
   //   2. le geste lui-meme, et sa relecture : la section ✅ se vide (ou ne
   //      garde que les positions d un mois clos, nommees par le toast) et les
   //      cartes reviennent dans 📥 avec une pastille GRISE ;
-  //   3. la REMISE EN ETAT, CARTE PAR CARTE et dans le statut photographie.
+  //   3. la REMISE EN ETAT, CARTE PAR CARTE et dans le statut photographie,
+  //      par groupe de signature et PAR COMPTE — dans un groupe les cartes
+  //      portent le meme euro, le meme jour, la meme categorie et le meme
+  //      Vorschlag : reposer la decision sur l une ou sur l autre laisse le
+  //      monde identique pour tout ce qui lit de l argent, et le refus 1a a
+  //      deja ecarte le cas ou ce ne serait pas vrai. Ce qui est RESTE decide
+  //      dans ✅ (mois clos saute par la porte, repository.js l.293-296) est
+  //      compte d abord et n est PAS repose : ce serait une decision de plus.
   //      Aucun bouton de masse : « ⚡ Alle Vorschläge annehmen » boucle sur
   //      TOUT ce qui est ouvert (l.415-439) et confirmerait aussi les
   //      Vorschläge que des humains avaient laisses ouverts, sans qu aucune
@@ -1723,9 +2817,13 @@ export const GESTE = {
     // une, sans jamais toucher a un cout du monde.
     let erledigt = await sektionLesen(page, SEK.erledigt);
     if (!erledigt) return { statut: "BLOCKED", grund: "la section ✅ BEREITS ZUGEORDNET n est pas rendue sur l ecran Kosten-Zuordnung" };
+    // Ce que CETTE ancre a pose elle-meme, et qu elle devra retirer sur tous
+    // ses chemins de sortie (REGLE 4 : personne d autre ne le fera).
+    let selbstGelegt = false;
     if (!erledigt.zahl) {
       const pos = await positionSichern(page, o, g, POS_EINZELN);
       if (!pos.ok) return { statut: "BLOCKED", grund: `aucune decision a defaire, et la position d essai ne se fabrique pas : ${pos.grund}` };
+      selbstGelegt = true;
       const auf2 = await zumSchirm(page, o, SCHIRM.zuordnung);
       if (!auf2.ok) return { statut: "BLOCKED", grund: auf2.grund };
       const off = await warteBis(() => karteVon(page, SEK.vorschlaege, POS_EINZELN), (x) => !!x.karte, { sekunden: 45 });
@@ -1748,72 +2846,188 @@ export const GESTE = {
         grund: "l une des deux files de la Kosten-Zuordnung ne se lit pas : sans la photo des DEUX sections,"
           + " le geste defait des decisions que la recette ne saurait pas distinguer des Vorschläge deja ouverts" };
     }
-    const kurz = (t) => String(t || "").replace(/^💶\s*/, "");
-    const zuRetten = foto.map((k) => ({ titel: kurz(k.titel), betrag: k.betrag, datum: k.datum, chip: k.chip,
-      status: statusVonChip(k.chipKlassen), ziel: k.nachPfeil }));
+    const kurz = kurzTitel;
+    // La photo porte desormais la SIGNATURE de chaque carte, pas son titre :
+    // le titre seul ne designe rien (voir `signatur`, plus haut).
+    const zuRetten = foto.map((k) => ({ titel: kurz(k.titel), sig: signatur(k), teile: signaturTeile(k),
+      betrag: k.betrag, datum: k.datum, kategorie: k.kategorie, quelle: k.quelle, chip: k.chip,
+      index: k.i, status: statusVonChip(k.chipKlassen), ziel: k.nachPfeil }));
     const offenVorher = await sektionLesen(page, SEK.vorschlaege);
 
-    // 1a. UN TITRE QUI EN DESIGNE DEUX NE SE REPOSE PAS. Apres le geste, les
-    //     cartes decidees retombent dans 📥 a cote de celles qui y etaient
-    //     deja, et `karteGeste` vise par `titel.includes(teil)` : un titre qui
-    //     attrape plus d une carte ferait reposer la decision sur la mauvaise.
-    const alleTitel = [...foto, ...fotoOffen].map((k) => kurz(k.titel));
-    const mehrdeutig = zuRetten
-      .filter((d) => alleTitel.filter((t) => t.includes(d.titel)).length !== 1)
-      .map((d) => d.titel);
-    if (mehrdeutig.length) {
-      return { statut: "BLOCKED", lu: { erledigt, mehrdeutig, entschieden: zuRetten.length, offen: fotoOffen.length },
-        grund: `${mehrdeutig.length} decision(s) portent un titre que la recette ne saurait pas viser sans ambiguite`
-          + ` apres le geste (« ${mehrdeutig.slice(0, 3).join(" » ; « ")} ») : defaire sans pouvoir reposer est exclu` };
+    // 1—. LE REFUS QUI PRECEDE TOUS LES AUTRES : CE GESTE NE SE JOUE PAS SUR
+    //     UNE DECISION DU MONDE (23.09.2026). Voir l en-tete : le geste
+    //     detruit `zugeordnetVon`/`zugeordnetAm`/`ts` et la seule porte de
+    //     retour en ECRIT de neufs. Le refus est pose ICI, avant les lectures
+    //     de 1a/1b/1c et avant le premier clic — 1c ouvre le mode manuel d une
+    //     carte, et meme un etat local ne se touche pas sur un geste qu on ne
+    //     jouera pas.
+    const eigenePosition = (t) => {
+      const s = kurz(t);
+      return s.includes(POS_EINZELN) || s.includes(POS_MASSE);
+    };
+    const fremdEntschieden = zuRetten.filter((d) => !eigenePosition(d.titel));
+    if (fremdEntschieden.length) {
+      // Si l ancre avait fabrique sa propre position (✅ etait vide a
+      // l arrivee), elle la retire ici : elle ne delegue son menage a personne.
+      const selbstWeg = selbstGelegt
+        ? await positionEntfernen(page, o, POS_EINZELN).catch((e) => ({ ok: false, grund: String((e && e.message) || e) }))
+        : null;
+      return { statut: "BLOCKED",
+        lu: { entschieden: zuRetten.length, davonAusDerWelt: fremdEntschieden.length,
+          eigenePositionen: zuRetten.length - fremdEntschieden.length,
+          betroffene: fremdEntschieden.slice(0, 5).map((d) => ({ titel: d.titel, chip: d.chip, ziel: d.ziel,
+            betrag: d.betrag, datum: d.datum })),
+          selbstGelegtePositionEntfernt: selbstWeg ? !!selbstWeg.ok : null,
+          selbstGelegteGrund: selbstWeg && !selbstWeg.ok ? selbstWeg.grund : null },
+        grund: `« ↩ Alle Zuordnungen zurücksetzen » emporterait les ${zuRetten.length} decision(s) que porte la`
+          + ` section ✅, dont ${fremdEntschieden.length} appartiennent au monde VT2609 (par exemple`
+          + ` ${fremdEntschieden.slice(0, 3).map((d) => `« ${d.titel} » · ${d.betrag || "—"} · ${d.chip}${d.ziel ? " → " + d.ziel : ""}`).join(" ; ")})`
+          + " — le geste est GLOBAL, l application n offre aucune variante sur une selection."
+          + " (a) CE QUE LE RETOUR ECRIRAIT DE NEUF, CHAMP PAR CHAMP : defaire fait"
+          + " `delete zuordnungen[kostenId]` (`zuordnungenZuruecksetzen`), ce qui DETRUIT `zugeordnetVon`,"
+          + " `zugeordnetAm` et `ts` de chaque decision ; refaire passe par `zuordnungSetzen`, qui compose"
+          + " `{ status, baustelle, ts: new Date().toISOString(), ...herkunftFelder(akteur) }` : `zugeordnetVon`"
+          + " deviendrait le compte de cette sonde, `zugeordnetAm` et `ts` le jour de la manche, et chaque"
+          + " position gagnerait deux lignes de Verlauf (`kosten_zuordnung`) plus la ligne de recapitulatif du"
+          + " geste de masse. L objet ne serait pas revenu : sa memoire aurait ete remplacee — et ni la recette"
+          + " (`passtZuEntscheidung` ne lit que le statut et la cible) ni l ecran (la carte ne montre ni auteur"
+          + " ni date) ne pourraient le constater."
+          + " (b) PRECONDITION POUR QUE LE GESTE SE JOUE : la section ✅ ne porte QUE des decisions posees par"
+          + " CE lot sur ses propres positions marquees (« BE-ST1 Zuordnung », « BE-ST1 Masse ») — alors le"
+          + " geste global n emporte que des objets fabriques ici, et les reposer avec l horodatage du jour ne"
+          + " remplace la memoire de personne."
+          + " (c) QUI POSERAIT CETTE PRECONDITION : aucun profil de la campagne ne le peut sans detruire ce"
+          + " qu il faut preserver — c est le pupitre (compte `master`) sur un monde ou aucune decision de"
+          + " Zuordnung n a encore ete prise (sortie d usine du staging, ou lot joue avant la campagne). A"
+          + " defaut, c est une decision de conception pour Wilfrid : un « Auswahl zurücksetzen » sur les"
+          + " cases a cocher, comme en ont deja les deux gestes de refus, rendrait cette fonction jouable sans"
+          + " toucher au monde. Aucun geste n a ete pose."
+          + (selbstWeg && !selbstWeg.ok
+            ? ` ATTENTION : la position d essai « ${POS_EINZELN} » fabriquee par cette ancre n a pas pu etre`
+              + ` retiree (${selbstWeg.grund}) — a supprimer depuis Statistik › Kostenmodell › section`
+              + " « 📋 EIGENE KOSTEN » › « Löschen »."
+            : "") };
+    }
+
+    // A PARTIR D ICI, ✅ NE PORTE QUE LES POSITIONS DE CE LOT — le refus
+    // ci-dessus l a etabli. C est donc a CETTE ancre de les retirer sur TOUS
+    // ses chemins de sortie, et non a une voisine qui pourrait ne jamais se
+    // jouer : le conducteur ne rejoue que les non-PASS (REGLE 4). Le chemin
+    // vert a son etape 4, dont le verdict depend ; pour tous les autres, le
+    // retrait est TENTE et son resultat DIT dans `lu.aufgeraeumt`, sans
+    // changer un verdict deja prononce.
+    // `eigeneKostenLoeschen` emporte aussi la Zuordnung liee (« Retire aussi
+    // une eventuelle decision de Zuordnung liee (pas d orphelin) », ancre :
+    // `grep -n "async eigeneKostenLoeschen" src/modules/statistik/repository.js`) :
+    // retirer la position suffit a rendre le monde net.
+    const schluss = async (res) => {
+      const rest = {};
+      for (const bez of [POS_EINZELN, POS_MASSE]) {
+        const w = await positionEntfernen(page, o, bez)
+          .catch((e) => ({ ok: false, grund: String((e && e.message) || e) }));
+        rest[bez] = w.ok ? (w.schon_weg ? "n existait pas" : "retiree") : `non retiree : ${w.grund}`;
+      }
+      return { ...res, lu: { ...(res.lu || {}), aufgeraeumt: rest } };
+    };
+
+    // 1a. CE QUI NE SE REPOSE PAS, ET CE QUI SE REPOSE PAR COMPTE.
+    //     ANCIENNE REGLE (17.09, second tour) : « un titre qui attrape plus
+    //     d une carte ferait reposer la decision sur la mauvaise » — et les
+    //     17 decisions du monde tombaient toutes dedans, parce que le monde
+    //     VT2609 porte trois « Leasingrate Oktober » et neuf
+    //     « Kfz-Versicherung Q4 ». Le refus etait juste ; la CLE etait
+    //     fausse. Deux cartes ne se confondent que si leurs SIX morceaux
+    //     concordent — et alors elles portent le meme euro, le meme jour, la
+    //     meme categorie et le meme Vorschlag : reposer un « bestätigt » sur
+    //     l une ou sur l autre laisse le monde IDENTIQUE pour tout ce qui lit
+    //     de l argent (`effektiveZuordnung`, logic.js l.381-406 ; `buildGeld`
+    //     ne connait que betrag/datum/kategorie/Baustelle). La recette repose
+    //     donc PAR COMPTE a l interieur d un groupe de signature.
+    //     DEUX REFUS RESTENT :
+    //      · une signature incomplete (montant ou date non lus) — on ne
+    //        saurait plus retrouver la carte apres le geste ;
+    //      · un groupe de signature dont les decisions ne partagent PAS le
+    //        meme statut et la meme cible : la, le choix de la carte compte
+    //        (l une irait en B02, l autre en B05), et on ne joue pas un
+    //        deplacement d argent a pile ou face.
+    const unlesbar = foto.filter((k) => !signaturVollstaendig(k)).map((k) => kurz(k.titel));
+    if (unlesbar.length) {
+      return schluss({ statut: "BLOCKED", lu: { erledigt, unlesbar, entschieden: zuRetten.length },
+        grund: `${unlesbar.length} decision(s) n exposent pas assez de la carte pour etre retrouvees apres le geste`
+          + ` (l un des six morceaux qui forment la signature — titre, montant, categorie, date, source, Vorschlag —`
+          + ` n est pas lu, ou la carte ne rend pas ses quatre lignes et sa ligne de cible :`
+          + ` « ${unlesbar.slice(0, 3).join(" » ; « ")} ») : defaire sans pouvoir reposer est exclu` });
+    }
+    /** Les decisions rangees par signature — l ordre de la photo est garde. */
+    const gruppen = new Map();
+    for (const d of zuRetten) {
+      if (!gruppen.has(d.sig)) gruppen.set(d.sig, { sig: d.sig, teile: d.teile, titel: d.titel, decisions: [] });
+      gruppen.get(d.sig).decisions.push(d);
+    }
+    const geteilt = [...gruppen.values()].filter((gr) => gr.decisions.length > 1);
+    const uneinig = geteilt.filter((gr) => {
+      const art = (d) => `${d.status}→${d.status === "manuell" ? nuText(d.ziel) : ""}`;
+      return new Set(gr.decisions.map(art)).size > 1;
+    });
+    if (uneinig.length) {
+      return schluss({ statut: "BLOCKED",
+        lu: { erledigt, uneinig: uneinig.map((gr) => ({ titel: gr.titel, teile: gr.teile,
+          entscheidungen: gr.decisions.map((d) => ({ chip: d.chip, status: d.status, ziel: d.ziel })) })) },
+        grund: `${uneinig.length} groupe(s) de cartes rigoureusement identiques a l ecran (meme titre, meme montant,`
+          + ` meme date, meme categorie, meme Vorschlag) portent des decisions DIFFERENTES`
+          + ` (« ${uneinig[0].titel} » : ${uneinig[0].decisions.map((d) => d.chip + (d.ziel ? " → " + d.ziel : "")).join(" / ")}) :`
+          + " apres le geste rien ne dirait plus laquelle va ou, et un euro ne se repose pas a pile ou face" });
     }
     // 1b. UN STATUT ILLISIBLE NE SE REPOSE PAS NON PLUS.
     const ohneStatus = zuRetten.filter((d) => !d.status).map((d) => d.titel);
     if (ohneStatus.length) {
-      return { statut: "BLOCKED", lu: { erledigt, ohneStatus, foto },
+      return schluss({ statut: "BLOCKED", lu: { erledigt, ohneStatus, foto },
         grund: `${ohneStatus.length} decision(s) portent une pastille dont la classe ne dit aucun des quatre statuts`
-          + ` (« ${ohneStatus.slice(0, 3).join(" » ; « ")} ») : la recette ne saurait pas les remettre dans leur etat` };
+          + ` (« ${ohneStatus.slice(0, 3).join(" » ; « ")} ») : la recette ne saurait pas les remettre dans leur etat` });
     }
     // 1c. LA CIBLE D UNE DECISION MANUELLE DOIT ETRE PROPOSEE PAR LE
     //     SELECTEUR, sinon `manuellBaustelle` la refusera au moment de la
-    //     reposer. On ouvre le mode manuel sur UNE carte et on l ANNULE :
-    //     aucun ecrit, et la liste des noms est lue avant tout dommage.
+    //     reposer. On ouvre le mode manuel sur UNE carte — visee par sa PLACE,
+    //     identite verifiee — et on l ANNULE : aucun ecrit, et la liste des
+    //     noms est lue avant tout dommage.
     const manuelle = zuRetten.filter((d) => d.status === "manuell");
     const angebot = { gelesen: false, namen: null };
     if (manuelle.length) {
-      const a = await baustellenAngebot(page, SEK.erledigt, manuelle[0].titel);
+      const a = await baustellenAngebotAn(page, SEK.erledigt, manuelle[0].index, manuelle[0].teile);
       if (!a.ok) {
-        return { statut: "BLOCKED", lu: { erledigt, manuelle: manuelle.length, grundAngebot: a.grund },
+        return schluss({ statut: "BLOCKED", lu: { erledigt, manuelle: manuelle.length, grundAngebot: a.grund },
           grund: `le selecteur de Baustelle ne se laisse pas lire (${a.grund}) : impossible de prouver que les`
-            + ` ${manuelle.length} affectation(s) manuelles du monde pourraient etre reposees apres le geste` };
+            + ` ${manuelle.length} affectation(s) manuelles pourraient etre reposees apres le geste` });
       }
       angebot.gelesen = true;
       angebot.namen = a.namen;
       const unerreichbar = manuelle.filter((d) => !angebotKennt(a.namen, d.ziel))
         .map((d) => ({ titel: d.titel, ziel: d.ziel }));
       if (unerreichbar.length) {
-        return { statut: "BLOCKED",
+        return schluss({ statut: "BLOCKED",
           lu: { erledigt, unerreichbar, angeboten: a.namen.slice(0, 12) },
           grund: `${unerreichbar.length} affectation(s) manuelles visent une Baustelle que le selecteur ne propose pas`
             + ` (${unerreichbar.slice(0, 3).map((x) => `« ${x.titel} » → « ${x.ziel} »`).join(" ; ")}) :`
-            + " defaire les rendrait irrecuperables a l ecran" };
+            + " defaire les rendrait irrecuperables a l ecran" });
       }
     }
 
     // 2. LE GESTE.
     const klick = await alleZuruecksetzenKlick(page);
-    if (!klick.ok) return { statut: "BLOCKED", lu: { erledigt, foto: foto.length }, grund: klick.grund };
+    if (!klick.ok) return schluss({ statut: "BLOCKED", lu: { erledigt, foto: foto.length }, grund: klick.grund });
     const boite = await frageAbwarten(page);
     if (!boite.ok) {
-      return { statut: "FAIL", lu: { erledigt },
-        grund: "« ↩ Alle Zuordnungen zurücksetzen » n a ouvert aucune boite de confirmation" };
+      return schluss({ statut: "FAIL", lu: { erledigt },
+        grund: "« ↩ Alle Zuordnungen zurücksetzen » n a ouvert aucune boite de confirmation" });
     }
     if (!boite.letzte.hatEingabe) {
       await frageAbbrechen(page);
-      return { statut: "FAIL", lu: { frage: boite.letzte },
-        grund: "la boite de « Alle Zuordnungen zurücksetzen » ne demande AUCUN motif : la fiche et la porte (repository.js l.257-310) l exigent" };
+      return schluss({ statut: "FAIL", lu: { frage: boite.letzte },
+        grund: "la boite de « Alle Zuordnungen zurücksetzen » ne demande AUCUN motif : la fiche et la porte l exigent"
+          + " (ancre : `grep -n \"zuordnungenZuruecksetzen\" src/modules/statistik/repository.js`)" });
     }
     const ja = await frageBestaetigen(page, GRUND("Alle Zuordnungen zurücksetzen"));
-    if (!ja.ok) { await frageAbbrechen(page); return { statut: "FAIL", lu: { frage: boite.letzte }, grund: ja.grund }; }
+    if (!ja.ok) { await frageAbbrechen(page); return schluss({ statut: "FAIL", lu: { frage: boite.letzte }, grund: ja.grund }); }
 
     const geleert = await warteBis(
       async () => ({ erl: await sektionLesen(page, SEK.erledigt), off: await sektionLesen(page, SEK.vorschlaege) }),
@@ -1822,26 +3036,56 @@ export const GESTE = {
     const toasts = await toastsHolen(page).catch(() => []);
     if (!geleert.ok) {
       // TOUTES LES POSITIONS PEUVENT ETRE DANS UN MOIS CLOS : la porte les
-      // saute une par une et les NOMME. Rien ne bouge alors a l ecran, et ce
+      // saute une par une et les COMPTE. Rien ne bouge alors a l ecran, et ce
       // n est pas l application qui a tort — c est le verrou du
       // Monatsabschluss qui fait son travail. Un refus nomme est BLOCKED,
       // jamais FAIL (REZEPTE §7.4 et §7.23).
-      const gesperrt = toasts.some((t) => /übersprungen/i.test(t.text) || istMonatssperre(t.text));
-      return { statut: gesperrt ? "BLOCKED" : "FAIL",
+      // 23.09.2026 — CE VERDICT SE DECIDAIT SUR UN MOT ALLEMAND. Les quinze
+      // hommes et les profils de la campagne parlent six langues, et
+      // « übersprungen » est traduit dans les cinq autres (voir `porteGesagt`) :
+      // le meme ecran rendait donc BLOCKED en allemand et FAIL en francais.
+      // On lit desormais les DEUX NOMBRES du toast : BLOCKED seulement si la
+      // porte dit elle-meme qu elle n a RIEN defait (`(0)`) et qu elle a saute
+      // au moins une position (`⚠ N`). Quand elle n a RIEN chiffre, le dernier
+      // recours n est plus un mot allemand mais le TYPE du toast : un
+      // `data-typ="err"` est un refus nomme par la maison, dans les six langues
+      // (voir `porteRefuse`).
+      const porte = porteGesagt(toasts);
+      const refus = porteRefuse(toasts);
+      const gesperrt = (porte.zurueck === 0 && porte.gesperrt > 0)
+        || (porte.zurueck == null && refus.length > 0);
+      return schluss({ statut: gesperrt ? "BLOCKED" : "FAIL",
         lu: { frage: boite.letzte, erledigtVorher: erledigt.zahl, offenVorher: offenVorher ? offenVorher.zahl : null,
-          nachher: geleert.letzte, toasts: toasts.map((t) => t.text), zuRetten: zuRetten.length },
+          nachher: geleert.letzte, toasts: toasts.map((t) => t.text), porte, zuRetten: zuRetten.length },
         grund: gesperrt
-          ? `aucune des ${erledigt.zahl} decisions n a pu etre defaite : toutes portent un cout d un mois clos — l ecran dit « ${toasts.map((t) => t.text).join(" | ")} »`
+          ? (porte.zurueck === 0
+            // LA PORTE A CHIFFRE : on peut nommer la cause, elle l a dite.
+            ? `aucune des ${erledigt.zahl} decisions n a pu etre defaite : la porte dit elle-meme en avoir defait 0`
+              + ` et saute ${porte.gesperrt} position(s) d un mois clos — l ecran dit « ${toasts.map((t) => t.text).join(" | ")} »`
+            // ELLE N A RIEN CHIFFRE : on cite son refus et on n invente pas sa
+            // cause (un mot allemand ne la dirait qu a un compte sur six).
+            : `aucune des ${erledigt.zahl} decisions n a pu etre defaite et la porte n a CHIFFRE aucun saut :`
+              + ` elle a refuse (toast de type « err ») en disant « ${refusText(toasts)} » — la cause n est pas mesuree ici,`
+              + " le pupitre la lit dans ce refus")
           : `la section ✅ comptait ${erledigt.zahl} decision(s) et n a pas diminue 240 s apres « Alle Zuordnungen zurücksetzen »`
-            + (toasts.length ? ` ; l ecran dit : « ${toasts.map((t) => t.text).join(" | ")} »` : "") };
+            + (toasts.length ? ` ; l ecran dit : « ${toasts.map((t) => t.text).join(" | ")} »` : "") });
     }
     // Une carte nommee, relue GRISE dans la file : le compteur mesure, la
-    // carte prouve.
+    // carte prouve. On la cherche par sa SIGNATURE et non par son titre —
+    // « Leasingrate Oktober » en designerait trois, et la premiere venue
+    // pourrait etre une carte qui etait DEJA ouverte avant le geste.
     const zeuge = zuRetten[0]
-      ? await warteBis(() => karteVon(page, SEK.vorschlaege, zuRetten[0].titel), (x) => !!x.karte, { sekunden: 60 })
+      ? await warteBis(
+        () => kartenMitSignatur(page, SEK.vorschlaege, zuRetten[0].sig),
+        (x) => !!x && x.some((k) => statusVonChip(k.chipKlassen) === "vorschlag"),
+        { sekunden: 60 })
       : { ok: false, letzte: null };
+    const zeugenKarte = zeuge.ok && zeuge.letzte
+      ? (zeuge.letzte.find((k) => statusVonChip(k.chipKlassen) === "vorschlag") || null)
+      : null;
 
-    // 3. LA REMISE EN ETAT — CARTE PAR CARTE, JAMAIS PAR UN BOUTON DE MASSE.
+    // 3. LA REMISE EN ETAT — PAR SIGNATURE, CARTE PAR CARTE, JAMAIS PAR UN
+    //    BOUTON DE MASSE.
     //    « ⚡ Alle Vorschläge annehmen » boucle sur TOUT ce qui est ouvert
     //    (StatistikBereich.jsx l.415-439) : il confirmerait aussi les
     //    Vorschläge que des humains avaient laisses ouverts exprès, chacun
@@ -1849,68 +3093,283 @@ export const GESTE = {
     //    de les rouvrir. On ne repose donc QUE ce que la photo de la section ✅
     //    portait, chacun dans SON statut ; les cartes photographiees ouvertes
     //    ne recoivent aucun geste.
-    const wieder = { einzeln: [], offen: [],
+    //
+    //    ON REPOSE PAR GROUPE DE SIGNATURE ET PAR COMPTE. A l interieur d un
+    //    groupe les cartes sont interchangeables (voir 1a), et 1a a deja
+    //    refuse le cas ou elles ne le seraient pas. Ce qu il faut rendre au
+    //    monde, c est donc le NOMBRE de decisions de chaque statut, pas une
+    //    carte nommee. Et on compte d abord ce que la section ✅ porte ENCORE
+    //    pour cette signature : la porte saute les positions d un mois clos
+    //    (repository.js l.293-296) et celles-la n ont jamais quitte leur
+    //    statut — les « reposer » ecrirait une decision de plus.
+    const wieder = { einzeln: [], offen: [], uebersprungen: [],
       unberuehrtGelassen: fotoOffen.map((k) => kurz(k.titel)) };
-    for (const d of zuRetten) {
-      const teil = d.titel;
-      const wo = (await karteVon(page, SEK.erledigt, teil)).karte
-        ? SEK.erledigt : (await karteVon(page, SEK.vorschlaege, teil)).karte ? SEK.vorschlaege : null;
-      if (!wo) { wieder.offen.push({ ...d, grund: "carte introuvable apres le reset" }); continue; }
-      if (d.status === "bestaetigt") {
-        const r = await karteGeste(page, wo, teil, KARTE_GESTE.annehmen);
-        if (!r.ok) { wieder.offen.push({ ...d, grund: r.grund }); continue; }
-      } else if (d.status === "abgelehnt") {
-        const r = await karteGeste(page, wo, teil, KARTE_GESTE.ablehnen);
-        if (!r.ok) { wieder.offen.push({ ...d, grund: r.grund }); continue; }
-      } else {
-        if (!d.ziel) { wieder.offen.push({ ...d, grund: "la cible de l affectation manuelle n a pas ete lue dans la photo" }); continue; }
-        const r = await karteGeste(page, wo, teil, KARTE_GESTE.manuell);
-        if (!r.ok) { wieder.offen.push({ ...d, grund: r.grund }); continue; }
-        await warten(400);
-        const bs = await manuellBaustelle(page, wo, teil, d.ziel);
-        if (!bs.ok) { wieder.offen.push({ ...d, grund: bs.grund }); continue; }
-        const zu = await karteGeste(page, wo, teil, "button.btn.ok", { manuellModus: true });
-        if (!zu.ok) { wieder.offen.push({ ...d, grund: zu.grund }); continue; }
+    // 23.09.2026 — « MOIS CLOS » ETAIT UNE SUPPOSITION, PAS UNE MESURE. Une
+    // carte encore dans ✅ etait declaree « position d un mois clos » et sa
+    // decision ABANDONNEE. Or dix-sept decisions partent en asynchrone et
+    // l attente qui precede ne demande qu UNE position defaite : une carte qui
+    // n a pas fini de retomber etait comptee comme verrouillee et perdue.
+    // On laisse donc la section respirer et on RELIT avant de conclure, et le
+    // seul « mois clos » qu on affirme est celui que la porte a DIT elle-meme
+    // (`gesperrt.push` dans `zuordnungenZuruecksetzen` — ancre :
+    // `grep -n "zuordnungenZuruecksetzen" src/modules/statistik/repository.js`) ;
+    // sinon on nomme ce qu on a vu, sans inventer la cause.
+    //
+    // 23.09.2026, SUITE — DEUX CORRECTIONS DE PLUS SUR CE MEME COMPTE.
+    //  · LA MESURE SE PREND UNE FOIS, AVANT LE PREMIER REPOSE. Elle etait
+    //    prise groupe par groupe, DANS la boucle qui repose : les decisions
+    //    deja reposees polluaient donc le compte des groupes suivants. Une
+    //    position RECURRENTE se demultiplie a l ecran en autant de cartes que
+    //    d occurrences, avec des DATES differentes (donc des signatures
+    //    differentes, donc des groupes separes) mais le MEME id — et la
+    //    decision porte sur l id : « MEME id que la ligne source → la
+    //    decision de Zuordnung s applique a chaque occurrence » le dit mot
+    //    pour mot (ancre : `grep -n "expandRecurring" src/modules/statistik/logic.js`).
+    //    Reposer l occurrence d octobre reposait donc AUSSI celle de
+    //    novembre, qui reapparaissait dans ✅ et se faisait etiqueter « mois
+    //    clos » alors que rien n etait verrouille. La photo unique, prise
+    //    avant tout repose, ne peut plus etre polluee par notre propre geste.
+    //  · ON ATTEND LES ECRITURES AVANT DE PHOTOGRAPHIER. Dix-sept decisions
+    //    partent en asynchrone et huit profils ecrivent en meme temps : cinq
+    //    secondes ne valent rien contre une file qui met une a trois minutes
+    //    (lecon B). `schreibungenAbwarten` compte `window.__josanInFlight` ;
+    //    la respiration de cinq secondes reste APRES lui, pour le dernier
+    //    rendu de React.
+    const porte = porteGesagt(toasts);
+    await schreibungenAbwarten(page, 240).catch(() => null);
+    await warten(5000);
+    const nochDaAlle = (await kartenLesen(page, SEK.erledigt)) || [];
+    /** Par signature : combien de cartes portent ENCORE la decision de la
+     *  photo, mesure UNE fois, avant que la recette n ait repose quoi que ce
+     *  soit. */
+    const schonJe = new Map();
+    for (const gr of gruppen.values()) {
+      schonJe.set(gr.sig, nochDaAlle
+        .filter((k) => signatur(k) === gr.sig && passtZuEntscheidung(k, gr.decisions[0])).length);
+    }
+    // Le BUDGET que la porte s attribue elle-meme : elle a chiffre les
+    // positions qu elle a sautees. Tant qu il reste du budget, une carte
+    // encore decidee EST un saut de la porte ; au-dela, ce n en est pas un, et
+    // on ne le fait pas croire.
+    let gesperrtRest = porte.gesperrt;
+    for (const gr of gruppen.values()) {
+      const basis = schonJe.get(gr.sig) || 0;
+      let schon = basis;   // decisions jamais defaites, a ne PAS reposer
+      let gelegt = 0;      // decisions que CETTE recette a reposees pour ce groupe
+      for (const d of gr.decisions) {
+        if (schon > 0) {
+          schon -= 1;
+          const ausPorte = gesperrtRest != null && gesperrtRest > 0;
+          if (ausPorte) gesperrtRest -= 1;
+          wieder.uebersprungen.push({ titel: d.titel, sig: gr.sig, teile: gr.teile, chip: d.chip, ziel: d.ziel,
+            quelle: gesperrtRest == null ? "nicht_gemessen" : (ausPorte ? "porte" : "ueber_dem_zaehler"),
+            grund: gesperrtRest == null
+              ? "cette decision est encore dans ✅ apres relecture : elle n a pas ete defaite, et la reposer en ecrirait une seconde. La porte n a CHIFFRE aucun saut dans son toast : la cause n est pas mesuree (mois clos probable)"
+              : ausPorte
+                ? `la porte a CHIFFRE ${porte.gesperrt} position(s) sautee(s) dans son toast : position d un mois clos, la decision n a pas ete defaite et la reposer en ecrirait une seconde`
+                : `cette decision est encore dans ✅ apres relecture, AU-DELA des ${porte.gesperrt} saut(s) que la porte a chiffres : le verrou du mois n est donc PAS la cause. Elle n a pas ete defaite (une occurrence recurrente partageant l id d une decision deja reposee, ou une ecriture d un autre profil pendant la manche) et la reposer en ecrirait une seconde` });
+          continue;
+        }
+        // Le compte AVANT le geste : c est lui — et non un titre — qui dira
+        // que la decision est bien reposee sur une carte de plus. Il est lu
+        // AVANT de chercher la carte ouverte, parce qu il sert aussi a
+        // distinguer « la carte n est pas revenue » de « la decision est deja
+        // revenue toute seule » (occurrence recurrente, voir plus haut).
+        const vorher = ((await kartenMitSignatur(page, SEK.erledigt, gr.sig)) || [])
+          .filter((k) => passtZuEntscheidung(k, d)).length;
+        const offene = (await kartenMitSignatur(page, SEK.vorschlaege, gr.sig)) || [];
+        const karte = OHNE_MANUELL(offene);
+        if (!karte) {
+          // ✅ en porte-t-il DEJA plus que ce que la recette y a mis ? Alors
+          // la decision est revenue sans nous — l occurrence d une position
+          // recurrente dont une autre occurrence vient d etre reposee. Le
+          // monde a ce qu il doit avoir : ce n est pas une perte.
+          const soll = basis + gelegt;   // lu AVANT d incrementer : sinon le motif cite le compte d apres
+          if (vorher > soll) {
+            gelegt += 1;
+            wieder.einzeln.push({ titel: d.titel, sig: gr.sig, teile: gr.teile, chip: d.chip, ziel: d.ziel,
+              wieder: true, mitgezogen: true,
+              grund: `aucune carte de cette signature n etait ouverte, mais ✅ en porte ${vorher} au lieu des ${soll} attendus :`
+                + " la decision est revenue d elle-meme, une autre occurrence de la MEME position recurrente ayant ete reposee (meme id, dates differentes)" });
+            continue;
+          }
+          wieder.offen.push({ ...d,
+            grund: `aucune carte de cette signature n est revenue dans la file des Vorschläge, et ✅ n en porte que ${vorher} (attendu ${soll})` });
+          continue;
+        }
+        // 23.09.2026 — CHAQUE GESTE PASSE PAR `mitNachlesen`. Un
+        // `verschoben:true` (la carte n° `index` n est plus celle qui a ete
+        // lue) n avait aucun reessai : la decision partait dans `wieder.offen`
+        // et le monde restait ampute pour un rendu de React arrive entre les
+        // DEUX aller-retours que cette boucle fait avant le clic. Or ce cas
+        // n a RIEN joue : le relire et le rejouer une fois ne peut pas
+        // doubler une ecriture.
+        if (d.status === "bestaetigt" || d.status === "abgelehnt") {
+          const sel = d.status === "bestaetigt" ? KARTE_GESTE.annehmen : KARTE_GESTE.ablehnen;
+          const r = await mitNachlesen(page, SEK.vorschlaege, gr.sig, OHNE_MANUELL,
+            (i) => karteGesteAn(page, SEK.vorschlaege, i, sel, { erwartet: gr.teile }));
+          if (!r.ok) { wieder.offen.push({ ...d, grund: r.grund }); continue; }
+        } else {
+          if (!d.ziel) { wieder.offen.push({ ...d, grund: "la cible de l affectation manuelle n a pas ete lue dans la photo" }); continue; }
+          const r = await mitNachlesen(page, SEK.vorschlaege, gr.sig, OHNE_MANUELL,
+            (i) => karteGesteAn(page, SEK.vorschlaege, i, KARTE_GESTE.manuell, { erwartet: gr.teile }));
+          if (!r.ok) { wieder.offen.push({ ...d, grund: r.grund }); continue; }
+          await warten(400);
+          // Si la suite echoue, on REFERME le mode manuel avant de passer a la
+          // decision suivante du groupe : une rangee laissee ouverte ferait
+          // refuser tous les gestes suivants sur cette carte (« elle est en
+          // mode manuel »), et le groupe entier paraitrait irrecuperable.
+          // « Abbrechen » ne touche que `setManuell`, un etat local du
+          // composant (ancre : `grep -n "Abbrechen" src/modules/statistik/components/StatistikBereich.jsx`) :
+          // il n ecrit rien.
+          // LA SUITE DE LA SEQUENCE SE REPREND PAR `IM_MANUELL`, jamais par un
+          // index fige : parmi six cartes jumelles, seule celle dont le
+          // `select` est ouvert est la notre, et reprendre « la premiere de la
+          // signature » enverrait « Zuordnen » sur une jumelle restee fermee —
+          // que `karteGesteAn` refuserait pour un faux motif.
+          const abbrechen = () => mitNachlesen(page, SEK.vorschlaege, gr.sig, IM_MANUELL,
+            (i) => karteGesteAn(page, SEK.vorschlaege, i, KARTE_GESTE.zuruecksetzen, { manuellModus: true })).catch(() => null);
+          const bs = await mitNachlesen(page, SEK.vorschlaege, gr.sig, IM_MANUELL,
+            (i) => manuellBaustelleAn(page, SEK.vorschlaege, i, d.ziel, gr.teile));
+          if (!bs.ok) { await abbrechen(); wieder.offen.push({ ...d, grund: bs.grund }); continue; }
+          const zu = await mitNachlesen(page, SEK.vorschlaege, gr.sig, IM_MANUELL,
+            (i) => karteGesteAn(page, SEK.vorschlaege, i, "button.btn.ok", { manuellModus: true, erwartet: gr.teile }));
+          if (!zu.ok) { await abbrechen(); wieder.offen.push({ ...d, grund: zu.grund }); continue; }
+        }
+        // 90 s : huit profils ecrivent en meme temps et le magasin serialise
+        // par cle (ancre : `grep -n "sSeriell" src/lib/storage.js`) — une
+        // decision qui tarde n est pas une decision perdue (REZEPTE §7.14).
+        const zurueck = await warteBis(
+          () => kartenMitSignatur(page, SEK.erledigt, gr.sig),
+          (x) => !!x && x.filter((k) => passtZuEntscheidung(k, d)).length > vorher,
+          { sekunden: 90, pas: 1000 });
+        if (zurueck.ok) {
+          gelegt += 1;
+          // 23.09.2026 — LA SIGNATURE REVIENT DANS LE RAPPORT. Cette ligne ne
+          // gardait que titre/chip/cible : quand trois groupes partagent un
+          // titre (« Kfz-Versicherung Q4 » a 100, 110 et 120 €), le pupitre
+          // ne pouvait plus dire LAQUELLE avait ete reposee. `sig` et `teile`
+          // sont exactement ce qui les distingue.
+          wieder.einzeln.push({ titel: d.titel, sig: gr.sig, teile: gr.teile,
+            chip: d.chip, ziel: d.ziel, wieder: true });
+        } else {
+          const gesehen = (zurueck.letzte || []).map((k) => k.chip + (k.nachPfeil ? " → " + k.nachPfeil : ""));
+          // UN REFUS SE CITE MOT POUR MOT. Quand la porte dit non (mois clos,
+          // droit retire), elle ne le dit QUE dans un toast de trois secondes :
+          // sans lui ce rapport dirait « rien ne s est passe » sans pouvoir
+          // dire pourquoi (REZEPTE §7.4).
+          const refus = (await toastsHolen(page).catch(() => [])).map((t) => t.text);
+          wieder.offen.push({ ...d, toasts: refus,
+            grund: `la section ✅ ne porte toujours pas « ${d.chip}${d.ziel ? " → " + d.ziel : ""} » pour cette carte`
+              + ` 90 s apres le geste ; elle dit « ${gesehen.join(" | ") || "aucune carte de cette signature"} »`
+              + (refus.length ? ` ; l ecran dit : « ${refus.join(" | ")} »` : "") });
+        }
       }
-      const zurueck = await warteBis(
-        async () => (await karteVon(page, SEK.erledigt, teil)).karte,
-        (k) => !!k && statusVonChip(k.chipKlassen) === d.status,
-        { sekunden: 60, pas: 1000 });
-      if (zurueck.ok) wieder.einzeln.push({ ...d, wieder: true });
-      else wieder.offen.push({ ...d, grund: `la pastille dit « ${zurueck.letzte ? zurueck.letzte.chip : "carte absente"} » au lieu de « ${d.chip} »` });
     }
 
     // 4. LE RETRAIT DES DEUX POSITIONS FABRIQUEES PAR CE LOT.
+    //    23.09.2026 — CE NETTOYAGE S ECRIVAIT EN TOUTES LETTRES PUIS N ETAIT
+    //    JAMAIS JUGE : « non retiree : … » partait dans `lu.aufgeraeumt` et le
+    //    PASS n en dependait pas. Deux positions de cout fabriquees pouvaient
+    //    donc rester dans le monde VT2609 sur un rapport vert — et elles
+    //    faussent ensuite la Rentabilität de « ${BS_VORSCHLAG} ». Le verdict
+    //    en depend desormais (REGLE 1).
     const aufgeraeumt = {};
+    const nichtEntfernt = [];
     for (const bez of [POS_EINZELN, POS_MASSE]) {
       const w = await positionEntfernen(page, o, bez);
       aufgeraeumt[bez] = w.ok ? (w.schon_weg ? "n existait pas" : "retiree") : `non retiree : ${w.grund}`;
+      if (!w.ok) nichtEntfernt.push({ bez, grund: w.grund });
     }
 
+    // 23.09.2026 — LE VERDICT DEPEND DE LA REMISE EN ETAT, IL NE LA COMMENTE PLUS.
+    //  Ce geste remet a zero TOUTES les affectations du monde VT2609 puis les
+    //  repose une par une. `alleWieder` etait calcule et ne servait qu a
+    //  ajouter une phrase d avertissement a un `statut: "PASS"` ecrit en dur :
+    //  une recette pouvait donc amputer dix-sept decisions de la campagne et
+    //  rendre VERT. Tant que l ancre restait BLOCKED cela ne coutait rien ;
+    //  depuis qu elle joue le geste, c est la forme meme qui a casse le monde
+    //  le 17.09 (un mois de paie clos, un Storno non leve). Une decision non
+    //  reposee est desormais un FAIL qui la NOMME, pour que le pupitre sache
+    //  exactement quoi remettre a la main.
     const alleWieder = !wieder.offen.length;
+    if (!alleWieder) {
+      return { statut: "FAIL", lu: {
+        wiederherstellung: { zuRetten: zuRetten.length, wiederhergestellt: wieder.einzeln.length,
+          offenGeblieben: wieder.offen, nichtDefahren: wieder.uebersprungen,
+          unberuehrtGelassen: wieder.unberuehrtGelassen },
+        toasts: toasts.map((t) => t.text), aufgeraeumt,
+      },
+      grund: `la remise a zero a ete jouee et relue, MAIS ${wieder.offen.length} decision(s) du monde VT2609 n ont PAS pu etre reposees : `
+        + wieder.offen.map((d) => `« ${d.titel} » (${d.chip || "?"}${d.ziel ? " → " + d.ziel : ""}) : ${d.grund}`).join(" | ")
+        + ". Ces affectations RESTENT DEFAITES : le pupitre doit les reposer a la main, carte par carte, dans"
+        + " Statistik › Kosten-Zuordnung › section « 📥 KOSTEN-ZUORDNUNG — VORSCHLÄGE » (boutons"
+        + " « Vorschlag annehmen » / « Manuell zuordnen » / « Ablehnen → pauschal » de la rangee `.st-actions`)."
+        + (nichtEntfernt.length
+          ? ` DE PLUS, ${nichtEntfernt.length} position(s) d essai fabriquee(s) par ce lot n ont pas pu etre retirees :`
+            + ` ${nichtEntfernt.map((x) => `« ${x.bez} » (${x.grund})`).join(" ; ")} — a supprimer depuis`
+            + " Statistik › Kostenmodell › section « 📋 EIGENE KOSTEN » › « Löschen »."
+          : "") };
+    }
+    if (nichtEntfernt.length) {
+      // LE MONDE GARDE DES POSITIONS QUI NE LUI APPARTIENNENT PAS.
+      return { statut: "FAIL", lu: {
+        wiederherstellung: { zuRetten: zuRetten.length, wiederhergestellt: wieder.einzeln.length,
+          offenGeblieben: [], nichtDefahren: wieder.uebersprungen,
+          unberuehrtGelassen: wieder.unberuehrtGelassen },
+        toasts: toasts.map((t) => t.text), aufgeraeumt,
+      },
+      grund: `la remise a zero a ete jouee, relue et TOUTES les decisions reposees, MAIS ${nichtEntfernt.length}`
+        + ` position(s) de cout fabriquee(s) par ce lot restent dans le monde VT2609 : `
+        + nichtEntfernt.map((x) => `« ${x.bez} » (${POS_BETRAG},00 €, categorie Verwaltung, Baustelle « ${BS_VORSCHLAG} ») : ${x.grund}`).join(" | ")
+        + ". Elles faussent la Rentabilität de cette Baustelle tant qu elles y sont. LE PUPITRE DOIT LES"
+        + " SUPPRIMER A LA MAIN : Statistik › Kostenmodell › section « 📋 EIGENE KOSTEN » › carte de la position"
+        + " › bouton « Löschen » (`button.btn.ghost` de la rangee `.st-actions`) › motif obligatoire." };
+    }
     return { statut: "PASS", lu: {
       frage: boite.letzte,
       erledigtVorher: erledigt.zahl,
       erledigtNachher: geleert.letzte.erl ? geleert.letzte.erl.zahl : null,
       offenVorher: offenVorher ? offenVorher.zahl : null,
       offenNachher: geleert.letzte.off ? geleert.letzte.off.zahl : null,
-      zeugenkarte: zeuge.ok && zeuge.letzte.karte
-        ? { titel: zeuge.letzte.karte.titel, chip: zeuge.letzte.karte.chip, klassen: zeuge.letzte.karte.chipKlassen }
+      zeugenkarte: zeugenKarte
+        ? { titel: zeugenKarte.titel, chip: zeugenKarte.chip, klassen: zeugenKarte.chipKlassen,
+          signatur: zuRetten[0] ? zuRetten[0].sig : null }
         : null,
-      gesperrtImToast: toasts.some((t) => /übersprungen/i.test(t.text)),
+      // LE NOMBRE, PAS LE MOT : le libelle du saut est traduit en six langues
+      // et un `/übersprungen/i` ne voyait rien sur cinq comptes sur six (voir
+      // `porteGesagt`). `0` est une mesure, `null` un aveu.
+      gesperrtImToast: porte.gesperrt,
+      porteSatz: porte.satz,
       toasts: toasts.map((t) => t.text),
       wiederherstellung: {
         zuRetten: zuRetten.length,
         karteFuerKarte: true,
+        // Ce que la recette a du reconnaitre pour pouvoir defaire : combien
+        // de groupes de cartes identiques a l ecran, et combien de cartes
+        // dans le plus gros. Sur le monde VT2609 c est « Kfz-Steuer ·
+        // 50,00 € · 30.09.2026 » qui en compte SIX — et non
+        // « Kfz-Versicherung Q4 », dont les HUIT cartes se repartissent sur
+        // trois montants (cinq a 100 €, deux a 110 €, une a 120 €) et forment
+        // donc trois groupes. Le chiffre est MESURE, pas suppose :
+        // `grep -n "Kfz-Steuer" src/__tests__/vt2609/welt/generieren.mjs`.
+        signaturGruppen: gruppen.size,
+        groessteGruppe: Math.max(0, ...[...gruppen.values()].map((gr) => gr.decisions.length)),
         baustellenAngebotGelesen: angebot.gelesen,
         wiederhergestellt: wieder.einzeln.length,
         offenGeblieben: wieder.offen,
+        nichtDefahren: wieder.uebersprungen,
         unberuehrtGelassen: wieder.unberuehrtGelassen,
-        vollstaendig: alleWieder,
+        // Sur ce chemin `alleWieder` vaut necessairement `true` : le `if
+        // (!alleWieder)` ci-dessus a deja rendu FAIL. On l ecrit en dur pour
+        // que personne ne relise une condition morte comme si elle pouvait
+        // encore se declencher — c etait le residu de l ancienne forme, et le
+        // `...(alleWieder ? {} : { warnung })` qui suivait donnait a croire
+        // qu un vert pouvait encore porter un avertissement.
+        vollstaendig: true,
       },
       aufgeraeumt,
       gewartet_s: geleert.gewartet_s,
-      ...(alleWieder ? {} : { warnung: "des decisions manuelles ou refusees du monde n ont pas pu etre reposees : voir wiederherstellung.offenGeblieben" }),
     } };
   },
 
@@ -1924,7 +3383,8 @@ export const GESTE = {
   //
   //  ELLE NE TRAVAILLE QUE SUR UNE FACTURE VIERGE, ET ELLE NE LAISSE RIEN.
   //  Frapper une date ecrit `state:finanzen` SANS passer par la porte (`setZ`
-  //  appelle `setFin`, l.687) et `buildGeld` (lib/geld.js l.216) ne regarde
+  //  appelle `setFin`, ancre : `grep -n "const setZ"` dans StatistikBereich.jsx)
+  //  et `buildGeld` (ancre : `grep -n "F.regZeit" src/lib/geld.js`) ne regarde
   //  que `von`/`bis` : l Erlös a deja change de chantiers avant le moindre
   //  clic. Sur une facture dont un humain a saisi la periode, cette frappe
   //  ecraserait ses bornes sans retour possible a l ecran. L ancre ne prend
@@ -1968,7 +3428,7 @@ export const GESTE = {
     // nettoyage (« ↩ zurücksetzen », qui SUPPRIME la cle) rend exactement
     // l etat de depart. Sur une ligne deja saisie par un humain, la frappe
     // ecraserait ses bornes des le premier `onChange` (`setZ` → `setFin`,
-    // StatistikBereich.jsx l.687, sans porte) et la porte du retour ne rend
+    // ancre : `grep -n "const setZ"` dans StatistikBereich.jsx, sans porte) et la porte du retour ne rend
     // jamais l ancienne valeur : elle ne la laisse qu au Verlauf.
     const frei = t0.zeilen.filter((z) => /slate/.test(z.statusKlassen));
     if (!frei.length) {
@@ -1987,23 +3447,45 @@ export const GESTE = {
     // TOUT CE QUI SUIT ECRIT. `geschrieben` s allume avant la premiere
     // ecriture possible, et `schluss` retire l entree sur TOUS les chemins de
     // sortie — PASS compris : la facture ne garde pas une periode d essai.
+    //
+    // 23.09.2026 — `schluss` ENRICHISSAIT `lu` ET NE TOUCHAIT JAMAIS
+    // `res.statut`. Les deux sorties vertes de cette ancre passent par lui :
+    // quand `zeitraumEntfernen` echouait, le champ `warnung` RACONTAIT l echec
+    // pendant que le statut restait PASS. Une periode d essai 2026-10-01/07
+    // restait alors posee sur une VRAIE Rechnung de la campagne — et ce n est
+    // pas une etiquette : `buildGeld` ne regarde que `F.regZeit[nr].von/bis`,
+    // jamais `akzeptiert` (ancre : `grep -n "F.regZeit" src/lib/geld.js`),
+    // donc l Erlös de cette facture a deja change de chantiers. Un PASS depend
+    // desormais du SUCCES RELU de ce retrait (REGLE 1), et le motif NOMME la
+    // facture restee cassee ET le geste qui la repare.
     let geschrieben = false;
     const schluss = async (res) => {
       if (!geschrieben) return res;
       const w = await zeitraumEntfernen(page, o, nr);
-      const aufraeumen = w.ok
-        ? { ok: true, was: w.schon_weg ? "rien a retirer (la ligne etait deja revenue au Vorschlag)" : `periode d essai retiree de la Rechnung ${nr}` }
-        : { ok: false, grund: w.grund };
-      const lu = { ...(res.lu || {}), aufraeumen };
-      if (!w.ok) lu.warnung = `la periode d essai posee sur la Rechnung ${nr} n a PAS pu etre retiree : ${w.grund}`;
-      return { ...res, lu };
+      if (w.ok) {
+        return { ...res,
+          lu: { ...(res.lu || {}),
+            aufraeumen: { ok: true, was: w.schon_weg ? "rien a retirer (la ligne etait deja revenue au Vorschlag)" : `periode d essai retiree de la Rechnung ${nr}` } } };
+      }
+      const reste = `la periode d essai ${LZ_VON} – ${LZ_BIS} RESTE posee sur la Rechnung ${nr}`
+        + ` (client « ${ziel.kunde || "—"} », A-Nr « ${ziel.anr || "—"} », ${ziel.betrag || "—"}) :`
+        + " son Erlös est redistribue sur les Baustellen de cette periode tant qu elle y est"
+        + " (`buildGeld` lit `F.regZeit[nr]` sans regarder `akzeptiert` — ancre :"
+        + " `grep -n \"F.regZeit\" src/lib/geld.js`)."
+        + ` Le retrait a echoue : ${w.grund}.`
+        + " LE PUPITRE DOIT LA RETIRER A LA MAIN : Statistik › Rentabilität je Baustelle › section"
+        + ` « 🗓 RECHNUNGEN — LEISTUNGSZEITRAUM » (la deplier par le bouton de son en-tete) › ligne ${nr}`
+        + " › bouton « ↩ zurücksetzen » (`button.btn.ghost.sm`) › motif obligatoire.";
+      return { ...res, statut: "FAIL",
+        lu: { ...(res.lu || {}), aufraeumen: { ok: false, grund: w.grund }, warnung: reste },
+        grund: res.grund ? `${res.grund} — ET, EN PLUS : ${reste}` : reste };
     };
 
     // MOITIE 1 — « ✓ Übernehmen » sur la periode proposee telle quelle.
     geschrieben = true;
-    const uebernehmen = { versucht: true, ok: false, monatssperre: false, toasts: [], vorschlag: { von: ziel.von, bis: ziel.bis } };
+    const uebernehmen = { versucht: true, ok: false, porteHatRefuse: false, refus: null, toasts: [], vorschlag: { von: ziel.von, bis: ziel.bis } };
     {
-      const k = await rechnungKnopf(page, ziel.i, "ok");
+      const k = await rechnungKnopf(page, nr, "ok");
       if (!k.ok) { uebernehmen.grund = k.grund; }
       else {
         const gruen = await warteBis(() => rechnungZeile(page, nr),
@@ -2011,21 +3493,26 @@ export const GESTE = {
         const ts = await toastsHolen(page).catch(() => []);
         uebernehmen.ok = gruen.ok;
         uebernehmen.toasts = ts.map((x) => x.text);
-        uebernehmen.monatssperre = ts.some((x) => istMonatssperre(x.text));
+        // LE REFUS SE LIT DANS LE TYPE DU TOAST, PAS DANS SA LANGUE (voir
+        // `porteRefuse`). Ceci est une MESURE rapportee, pas un verdict : la
+        // fiche annonce elle-meme que septembre est clos et que les huit
+        // Rechnungen du monde commencent le 24.09.
+        uebernehmen.porteHatRefuse = porteRefuse(ts).length > 0;
+        uebernehmen.refus = uebernehmen.porteHatRefuse ? refusText(ts) : null;
         uebernehmen.statusDanach = gruen.letzte && gruen.letzte.zeile ? gruen.letzte.zeile.status : null;
-        if (!gruen.ok && !uebernehmen.monatssperre) uebernehmen.grund = "la pastille n est pas passee au vert et aucun refus n a ete dit";
+        if (!gruen.ok && !uebernehmen.porteHatRefuse) uebernehmen.grund = "la pastille n est pas passee au vert et aucun refus n a ete dit";
       }
     }
 
     // MOITIE 2 — « ändern » : une periode d OCTOBRE, hors du mois clos.
-    const vonPose = await rechnungDatum(page, ziel.i, 0, LZ_VON);
+    const vonPose = await rechnungDatum(page, nr, 0, LZ_VON);
     if (!vonPose.ok) return schluss({ statut: "BLOCKED", lu: { ziel, uebernehmen }, grund: vonPose.grund });
     await warten(400);
-    const bisPose = await rechnungDatum(page, ziel.i, 1, LZ_BIS);
+    const bisPose = await rechnungDatum(page, nr, 1, LZ_BIS);
     if (!bisPose.ok) return schluss({ statut: "BLOCKED", lu: { ziel, uebernehmen }, grund: bisPose.grund });
     await warten(700);
 
-    const k2 = await rechnungKnopf(page, ziel.i, "ok");
+    const k2 = await rechnungKnopf(page, nr, "ok");
     if (!k2.ok) {
       return schluss({ statut: "BLOCKED", lu: { ziel, uebernehmen, nr },
         grund: `le bouton de confirmation de la ligne ${nr} est hors d atteinte apres la saisie des dates : ${k2.grund}` });
@@ -2046,11 +3533,17 @@ export const GESTE = {
     const toasts = await toastsHolen(page).catch(() => []);
     if (!fertig.ok) {
       const z = fertig.letzte && fertig.letzte.zeile;
-      const sperre = toasts.some((x) => istMonatssperre(x.text));
-      if (sperre) {
+      // UN REFUS NOMME EST BLOCKED — et il se reconnait au TYPE du toast, pas
+      // a un mot allemand (voir `porteRefuse`). On CITE le refus et on n en
+      // nomme pas la cause : la garde du mois clos n est qu une des raisons que
+      // `rechnungZeitraumSetzen` peut donner (ancre :
+      // `grep -n "async rechnungZeitraumSetzen" src/modules/statistik/repository.js`).
+      const refus = porteRefuse(toasts);
+      if (refus.length) {
         return schluss({ statut: "BLOCKED",
-          lu: { nr, ziel, uebernehmen, frage, zeileDanach: z, toasts: toasts.map((x) => x.text) },
-          grund: `la porte refuse le Leistungszeitraum : « ${toasts.map((x) => x.text).join(" | ")} » — le mois de la periode est clos (Monatsabschluss), et la garde porte sur LES DEUX bornes` });
+          lu: { nr, ziel, uebernehmen, frage, zeileDanach: z, toasts: toasts.map((x) => x.text), refus: refusText(toasts) },
+          grund: `la porte refuse le Leistungszeitraum ${LZ_VON} – ${LZ_BIS} sur la Rechnung ${nr} : « ${refusText(toasts)} »`
+            + " (toast de type « err » : un refus nomme par la maison, dans les six langues)" });
       }
       return schluss({ statut: "FAIL",
         lu: { nr, ziel, uebernehmen, frage, zeileDanach: z, toasts: toasts.map((x) => x.text), erwartet: { von: LZ_VON, bis: LZ_BIS } },
@@ -2100,7 +3593,7 @@ export const GESTE = {
   //
   //  ELLE NE DEFAIT QUE SA PROPRE PERIODE. Le bouton ↩ n est rendu que pour
   //  une facture qui porte une entree `regZeit` (`darf && ov`,
-  //  StatistikBereich.jsx l.788), donc une periode qu un HUMAIN a saisie :
+  //  ancre : `grep -n "darf && ov"` dans StatistikBereich.jsx), donc une periode qu un HUMAIN a saisie :
   //  prendre cette ligne-la effacerait sa decision pour de bon — la porte
   //  retire la periode de la facture et ne la laisse qu au Verlauf, l ecran
   //  ne la rendra plus. L ancre part donc TOUJOURS d une ligne vierge
@@ -2125,7 +3618,7 @@ export const GESTE = {
     }
     // LA PRECONDITION SE FABRIQUE, ELLE NE S EMPRUNTE PAS. Une ligne qui
     // porte deja le bouton ↩ est une facture dont un HUMAIN a saisi la
-    // periode (`darf && ov`, StatistikBereich.jsx l.788) : l effacer serait
+    // periode (`darf && ov`, ancre : `grep -n "darf && ov"` dans StatistikBereich.jsx) : l effacer serait
     // sans retour a l ecran — la porte ne rend pas l ancienne valeur, elle ne
     // la laisse qu au Verlauf. L ancre ne prend donc QU une ligne vierge
     // (pastille « slate », aucune entree `regZeit`) et y pose elle-meme, en
@@ -2136,32 +3629,48 @@ export const GESTE = {
         lu: { zeilen: t.zeilen.length, status: t.zeilen.map((z) => ({ nr: z.nr, status: z.status })) },
         grund: "aucune facture ne porte encore le Vorschlag automatique (pastille « slate ») : toutes les "
           + `${t.zeilen.length} ligne(s) portent une periode posee a la main par un humain, et la recette ne`
-          + " defait pas une decision qu elle n a pas prise — la porte `rechnungZeitraumZuruecksetzen`"
-          + " (repository.js l.418-441) retire la periode de la facture pour de bon" };
+          + " defait pas une decision qu elle n a pas prise — la porte `rechnungZeitraumZuruecksetzen` retire la"
+          + " periode de la facture pour de bon (ancre : `grep -n \"async rechnungZeitraumZuruecksetzen\" src/modules/statistik/repository.js`)" };
     }
     const kand = frei.slice().sort((a, b) => (zahl(a.betrag) || 0) - (zahl(b.betrag) || 0))[0];
     const vorbereitet = { noetig: true, ok: null, rechnung: kand.nr };
     // Des la premiere frappe, l entree existe : tout chemin de sortie qui ne
     // passe pas par le ↩ de la fonction doit la retirer.
+    // 23.09.2026 — MEME FAUTE QUE CHEZ SA JUMELLE : `schluss` enrichissait `lu`
+    // et ne touchait jamais `res.statut`. Un echec du retrait laissait une
+    // periode preparatoire sur une VRAIE Rechnung de la campagne, et l ancre
+    // rendait VERT avec un champ `warnung` que personne ne lit sur une ligne
+    // verte. Le verdict en depend desormais (REGLE 1).
     let geschrieben = false;
     const schluss = async (res) => {
       if (!geschrieben) return res;
       const w = await zeitraumEntfernen(page, o, kand.nr);
-      const aufraeumen = w.ok
-        ? { ok: true, was: w.schon_weg ? "rien a retirer (la fonction a deja rendu la ligne au Vorschlag)" : `periode preparatoire retiree de la Rechnung ${kand.nr}` }
-        : { ok: false, grund: w.grund };
-      const lu = { ...(res.lu || {}), aufraeumen };
-      if (!w.ok) lu.warnung = `la periode preparatoire posee sur la Rechnung ${kand.nr} n a PAS pu etre retiree : ${w.grund}`;
-      return { ...res, lu };
+      if (w.ok) {
+        return { ...res,
+          lu: { ...(res.lu || {}),
+            aufraeumen: { ok: true, was: w.schon_weg ? "rien a retirer (la fonction a deja rendu la ligne au Vorschlag)" : `periode preparatoire retiree de la Rechnung ${kand.nr}` } } };
+      }
+      const reste = `la periode preparatoire ${LZ_VON} – ${LZ_BIS} RESTE posee sur la Rechnung ${kand.nr}`
+        + ` (client « ${kand.kunde || "—"} », A-Nr « ${kand.anr || "—"} », ${kand.betrag || "—"}) :`
+        + " son Erlös est redistribue sur les Baustellen de cette periode tant qu elle y est"
+        + " (`buildGeld` lit `F.regZeit[nr]` sans regarder `akzeptiert` — ancre :"
+        + " `grep -n \"F.regZeit\" src/lib/geld.js`)."
+        + ` Le retrait a echoue : ${w.grund}.`
+        + " LE PUPITRE DOIT LA RETIRER A LA MAIN : Statistik › Rentabilität je Baustelle › section"
+        + ` « 🗓 RECHNUNGEN — LEISTUNGSZEITRAUM » (la deplier par le bouton de son en-tete) › ligne ${kand.nr}`
+        + " › bouton « ↩ zurücksetzen » (`button.btn.ghost.sm`) › motif obligatoire.";
+      return { ...res, statut: "FAIL",
+        lu: { ...(res.lu || {}), aufraeumen: { ok: false, grund: w.grund }, warnung: reste },
+        grund: res.grund ? `${res.grund} — ET, EN PLUS : ${reste}` : reste };
     };
     geschrieben = true;
-    const v = await rechnungDatum(page, kand.i, 0, LZ_VON);
+    const v = await rechnungDatum(page, kand.nr, 0, LZ_VON);
     if (!v.ok) return schluss({ statut: "BLOCKED", lu: { kand }, grund: v.grund });
     await warten(400);
-    const b = await rechnungDatum(page, kand.i, 1, LZ_BIS);
+    const b = await rechnungDatum(page, kand.nr, 1, LZ_BIS);
     if (!b.ok) return schluss({ statut: "BLOCKED", lu: { kand }, grund: b.grund });
     await warten(700);
-    const k = await rechnungKnopf(page, kand.i, "ok");
+    const k = await rechnungKnopf(page, kand.nr, "ok");
     if (!k.ok) return schluss({ statut: "BLOCKED", lu: { kand }, grund: `la periode preparatoire ne se confirme pas : ${k.grund}` });
     const bo = await frageAbwarten(page, 5);
     if (bo.ok) {
@@ -2174,17 +3683,18 @@ export const GESTE = {
     vorbereitet.ok = da.ok;
     vorbereitet.toasts = ts.map((x) => x.text);
     if (!da.ok) {
-      const sperre = ts.some((x) => istMonatssperre(x.text));
-      return schluss({ statut: sperre ? "BLOCKED" : "FAIL", lu: { kand, vorbereitet },
-        grund: sperre
-          ? `impossible de poser la periode a defaire : « ${ts.map((x) => x.text).join(" | ")} »`
+      // Le TYPE du toast, jamais son mot (voir `porteRefuse`).
+      const refus = porteRefuse(ts);
+      return schluss({ statut: refus.length ? "BLOCKED" : "FAIL", lu: { kand, vorbereitet, refus: refusText(ts) },
+        grund: refus.length
+          ? `impossible de poser la periode preparatoire sur la Rechnung ${kand.nr} : la porte refuse en disant « ${refusText(ts)} »`
           : `la periode preparatoire n a pas pris sur la Rechnung ${kand.nr} : le geste « zurücksetzen » n a rien a defaire` });
     }
     const ziel = da.letzte.zeile;
     const nr = ziel.nr;
     const vorher = { von: ziel.von, bis: ziel.bis, status: ziel.status, klassen: ziel.statusKlassen };
 
-    const klick = await rechnungKnopf(page, ziel.i, "ghost");
+    const klick = await rechnungKnopf(page, nr, "ghost");
     if (!klick.ok) return schluss({ statut: "BLOCKED", lu: { nr, vorher }, grund: klick.grund });
     const boite = await frageAbwarten(page);
     if (!boite.ok) {
@@ -2194,7 +3704,8 @@ export const GESTE = {
     if (!boite.letzte.hatEingabe) {
       await frageAbbrechen(page);
       return schluss({ statut: "FAIL", lu: { nr, frage: boite.letzte },
-        grund: "la boite de « Leistungszeitraum zurücksetzen » ne demande AUCUN motif : la fiche et la porte (repository.js l.418-441) l exigent" });
+        grund: "la boite de « Leistungszeitraum zurücksetzen » ne demande AUCUN motif : la fiche et la porte l exigent"
+          + " (ancre : `grep -n \"async rechnungZeitraumZuruecksetzen\" src/modules/statistik/repository.js`)" });
     }
     const ja = await frageBestaetigen(page, GRUND("Leistungszeitraum zurücksetzen"));
     if (!ja.ok) { await frageAbbrechen(page); return schluss({ statut: "FAIL", lu: { nr, frage: boite.letzte }, grund: ja.grund }); }
@@ -2205,11 +3716,13 @@ export const GESTE = {
     const toasts = await toastsHolen(page).catch(() => []);
     if (!zurueck.ok) {
       const z = zurueck.letzte && zurueck.letzte.zeile;
-      const sperre = toasts.some((x) => istMonatssperre(x.text));
-      return schluss({ statut: sperre ? "BLOCKED" : "FAIL",
-        lu: { nr, vorher, frage: boite.letzte, zeileDanach: z, toasts: toasts.map((x) => x.text) },
-        grund: sperre
-          ? `la porte refuse le retour au Vorschlag : « ${toasts.map((x) => x.text).join(" | ")} » — l ancienne periode touche un mois clos`
+      // Le TYPE du toast, jamais son mot (voir `porteRefuse`), et on ne nomme
+      // pas la cause : c est le refus cite qui la porte.
+      const refus = porteRefuse(toasts);
+      return schluss({ statut: refus.length ? "BLOCKED" : "FAIL",
+        lu: { nr, vorher, frage: boite.letzte, zeileDanach: z, toasts: toasts.map((x) => x.text), refus: refusText(toasts) },
+        grund: refus.length
+          ? `la porte refuse le retour au Vorschlag sur la Rechnung ${nr} : « ${refusText(toasts)} »`
           : `la ligne ${nr} dit « ${z ? z.status : "ligne absente"} » au lieu de « Vorschlag (auto) » 60 s apres la confirmation` });
     }
 
@@ -2375,10 +3888,20 @@ export const GESTE = {
     const ueberlebt = !!nachLaden && nachLaden.aktivIndex === 2;
 
     // REMISE EN ETAT : la preference de l onglet retrouve sa valeur d arrivee.
+    // CE N EST PAS UN FAIT DU MONDE — `statistik:periode` vit dans le
+    // `sessionStorage` de CET onglet. L ANCRE ETAIT FAUSSE (23.09.2026) : la
+    // chaine n est pas dans le composant, elle vit dans la logique, sous un
+    // nom (`grep -n "PERIODE_MERK_KEY" src/modules/statistik/logic.js` —
+    // `export const PERIODE_MERK_KEY = "statistik:periode"`). Rien n en sort
+    // vers le serveur ni vers les autres profils. Ce retour est donc RAPPORTE
+    // comme une mesure, et il ne commande pas le verdict : ce qu il touche, la
+    // manche suivante le repose de toute facon.
     let zurueckGesetzt = null;
+    let zurueckGesetztOk = null;
     if (start.aktivIndex >= 0) {
       await periodeKlick(page, start.aktivIndex);
       const r = await warteBis(() => periodeLesen(page), (p) => !!p && p.aktivIndex === start.aktivIndex, { sekunden: 20, pas: 400 });
+      zurueckGesetztOk = r.ok;
       zurueckGesetzt = r.ok ? r.letzte.aktiv : null;
     }
 
@@ -2405,6 +3928,8 @@ export const GESTE = {
       nachRechargement: { aktiv: nachLaden.aktiv, titel: nachLaden.titel, gemerkt: nachLaden.gemerkt },
       ueberlebtF5: ueberlebt,
       zurueckGesetztAuf: zurueckGesetzt,
+      zurueckGesetztOk,
+      keinWeltfakt: "cette ancre n ecrit que `statistik:periode` dans le sessionStorage de l onglet : rien du monde VT2609 n est touche",
       schreibungen: neu.schreibungen,
     } };
   },
@@ -2412,7 +3937,8 @@ export const GESTE = {
   // ----------------------------------------------------------
   //  S153 · Rentabilität › Exports (PDF/Excel Premium, CSV, DATEV).
   //  Fiche : cinq boutons — « PDF », « Excel », « CSV », « DATEV Buchungen »,
-  //  « DATEV Lohn » (l.1046-1055). Aucune garde de role sur le bouton :
+  //  « DATEV Lohn » (ancre : `grep -n "sec-act" src/modules/statistik/components/StatistikBereich.jsx`).
+  //  Aucune garde de role sur le bouton :
   //  tout profil qui atteint l onglet exporte ce qu il voit. Rien n est
   //  ecrit dans l app : ce sont des telechargements locaux, et AUCUNE ligne
   //  de Verlauf n est posee (lecture, pas ecriture).
@@ -2426,8 +3952,22 @@ export const GESTE = {
   //  Zeitraum » / « Keine Buchungen im Zeitraum » quand la periode affichee
   //  est vide. La recette pose donc la periode sur « Jahr » (le tableau
   //  porte alors des lignes, et on le VERIFIE avant de cliquer), puis elle
-  //  exige des cinq boutons un toast qui n est pas un echec. Un bouton
-  //  cliqué sans toast n est pas un export : c est un clic.
+  //  exige de chacun des cinq boutons SA phrase de succes.
+  //
+  //  23.09.2026 — DEUX CORRECTIONS ICI, ET LA PREMIERE ETAIT COUTEUSE.
+  //   · LES TROIS PHRASES PASSENT PAR `tt()`. Le verdict se decidait sur
+  //     `/fehlgeschlagen/i` et `/Keine .* im Zeitraum/i` : sous un profil qui
+  //     n est pas en allemand, cinq exports CASSES rendaient PASS. Le type du
+  //     toast ne tranche pas non plus (les exports appellent `ctx.toast(msg)`
+  //     sans type, et le defaut est « ok ») : on LISTE donc les six
+  //     traductions, ce que la REGLE 3 autorise en second recours. Voir
+  //     `EXPORT_ERFOLG`, `EXPORT_FEHLER`, `EXPORT_LEER`.
+  //   · LE TEMOIN EST POSITIF. « Un toast est venu et il ne dit pas d echec »
+  //     acceptait n importe quel toast d un autre coin de l app. On exige la
+  //     phrase de succes de CET export-la.
+  //  Un bouton clique sans AUCUN toast ne rend plus FAIL mais BLOCKED : le
+  //  guetteur peut manquer un toast, et un verdict ne se pose pas sur la seule
+  //  absence d une trace de trois secondes.
   // ----------------------------------------------------------
   "statistiker-rentab-export": async (page, o, g) => {
     await anfangLot(page);
@@ -2459,18 +3999,37 @@ export const GESTE = {
       if (!k.ok) { ergebnisse.push({ i, name: NAMEN[i], label: knoepfe[i].text, ok: false, grund: k.grund, toasts: [] }); continue; }
       // Le PDF et l Excel fabriquent un document complet : on laisse le temps
       // au fait, on ne devine pas une duree (REZEPTE §7.7).
-      const gesagt = await warteBis(() => toastsHolen(page).catch(() => []), (l) => l.length > 0, { sekunden: 45, pas: 700 });
-      const texte = (gesagt.letzte || []).map((t) => t.text);
-      const fehler = texte.some((t) => /fehlgeschlagen/i.test(t));
-      const leer = texte.some((t) => /Keine .* im Zeitraum/i.test(t));
+      // ON ACCUMULE LES TOASTS AU LIEU DE NE GARDER QUE LE DERNIER LOT :
+      // `toastsHolen` VIDE la boite a chaque appel, et le lot precedent etait
+      // jete. On s arrete des qu une des trois phrases de la fiche est lue.
+      const texte = [];
+      const t0 = Date.now();
+      let gewartet_s = 0;
+      for (;;) {
+        const lot = await toastsHolen(page).catch(() => []);
+        for (const t of lot) texte.push(t.text);
+        gewartet_s = Math.round((Date.now() - t0) / 100) / 10;
+        if (sagtEine(texte, EXPORT_ERFOLG[i]) || sagtEine(texte, EXPORT_FEHLER) || sagtEine(texte, EXPORT_LEER)) break;
+        if (Date.now() - t0 > 45 * 1000) break;
+        await warten(700);
+      }
+      // LES SIX TRADUCTIONS, LISTEES (REGLE 3) — et un temoin POSITIF pour le
+      // succes, non l absence d un mot d echec.
+      const erfolg = sagtEine(texte, EXPORT_ERFOLG[i]);
+      const fehler = sagtEine(texte, EXPORT_FEHLER);
+      const leer = sagtEine(texte, EXPORT_LEER);
       ergebnisse.push({ i, name: NAMEN[i], label: knoepfe[i].text, titel: knoepfe[i].titel,
-        ok: gesagt.ok && !fehler, fehler, leer, toasts: texte, gewartet_s: gesagt.gewartet_s });
+        ok: erfolg && !fehler, erfolg, fehler, leer, toasts: texte, gewartet_s });
       await warten(800);
     }
 
     const stumm = ergebnisse.filter((r) => !r.toasts.length);
     const kaputt = ergebnisse.filter((r) => r.fehler);
     const leerDoch = ergebnisse.filter((r) => r.leer);
+    // Un toast est venu, mais aucune des trois phrases de la fiche : ni succes,
+    // ni echec, ni periode vide. C est un ecran qui dit autre chose, et ca se
+    // rapporte MOT POUR MOT au lieu d etre range dans « ok ».
+    const unbekannt = ergebnisse.filter((r) => r.toasts.length && !r.erfolg && !r.fehler && !r.leer);
 
     // On repose la periode d arrivee : cette preference appartient a l onglet.
     if (start && start.aktivIndex >= 0 && start.aktivIndex !== 3) {
@@ -2480,16 +4039,35 @@ export const GESTE = {
 
     if (kaputt.length) {
       return { statut: "FAIL", lu: { zeilen, ergebnisse },
-        grund: `${kaputt.length} export(s) rendent « Export fehlgeschlagen » : ${kaputt.map((r) => r.name).join(", ")}` };
-    }
-    if (stumm.length) {
-      return { statut: "FAIL", lu: { zeilen, ergebnisse },
-        grund: `${stumm.length} bouton(s) d export ne disent RIEN en 45 s (ni succes, ni echec, ni periode vide) : ${stumm.map((r) => r.name).join(", ")}`
-          + " — un bouton clique sans effet lisible n est pas un export" };
+        grund: `${kaputt.length} export(s) rendent la phrase d echec de la maison (« Export fehlgeschlagen » et ses cinq`
+          + ` traductions) : ${kaputt.map((r) => `${r.name} — « ${r.toasts.join(" | ")} »`).join(" ; ")}` };
     }
     if (leerDoch.length && zeilen > 0) {
       return { statut: "FAIL", lu: { zeilen, ergebnisse, summe: tabelle ? tabelle.summe : null },
-        grund: `${leerDoch.map((r) => r.name).join(", ")} dit « Keine … im Zeitraum » alors que le tableau de la MEME periode porte ${zeilen} Baustelle(n)` };
+        grund: `${leerDoch.map((r) => `${r.name} — « ${r.toasts.join(" | ")} »`).join(" ; ")} :`
+          + ` l ecran dit « Keine … im Zeitraum » (ou l une de ses cinq traductions) alors que le tableau de la MEME`
+          + ` periode porte ${zeilen} Baustelle(n)` };
+    }
+    if (unbekannt.length) {
+      return { statut: "FAIL", lu: { zeilen, ergebnisse },
+        grund: `${unbekannt.length} export(s) laissent un toast qui n est AUCUNE des trois phrases que la fiche annonce`
+          + ` (succes, « Export fehlgeschlagen », « Keine … im Zeitraum », six langues listees dans la recette) :`
+          + ` ${unbekannt.map((r) => `${r.name} — « ${r.toasts.join(" | ")} »`).join(" ; ")}` };
+    }
+    if (stumm.length) {
+      // 23.09.2026 — CE VERDICT REPOSAIT SUR UN TOAST ABSENT, ET RIEN D AUTRE.
+      // Un export ne laisse aucune trace ailleurs qu a l ecran (le fichier tombe
+      // dans le dossier de telechargement, que ce lot n ouvre pas), et le
+      // guetteur de toasts peut en MANQUER un : son etat vit dans
+      // `window.__rzToasts` et ne survit pas de lui-meme a un rechargement
+      // (ancre : `grep -n "__rzToastsAn" scripts/v10/schirm/proben/_rz-el-gemeinsam.mjs`).
+      // « Silence » et « toast manque » ne se distinguent pas ici : le doute
+      // reste rouge, mais il reste BLOCKED — non mesure — et non FAIL, qui
+      // affirmerait un fait que l instrument ne peut pas etablir.
+      return { statut: "BLOCKED", lu: { zeilen, ergebnisse },
+        grund: `${stumm.length} bouton(s) d export n ont laisse AUCUN toast en 45 s : ${stumm.map((r) => r.name).join(", ")}.`
+          + " L effet d un export n est lisible qu au toast, et l instrument ne distingue pas un export muet d un"
+          + " toast manque par le guetteur : ces fonctions ne sont pas mesurees." };
     }
 
     return { statut: "PASS", lu: {
@@ -2497,7 +4075,10 @@ export const GESTE = {
       baustellenImZeitraum: zeilen,
       summe: tabelle ? tabelle.summe : null,
       knoepfe: knoepfe.map((k) => k.text),
-      exporte: ergebnisse.map((r) => ({ name: r.name, label: r.label, toasts: r.toasts, gewartet_s: r.gewartet_s })),
+      // Le temoin est POSITIF : chacun des cinq a rendu SA phrase de succes,
+      // reconnue dans les six langues.
+      exporte: ergebnisse.map((r) => ({ name: r.name, label: r.label, erfolgssatzGelesen: r.erfolg,
+        toasts: r.toasts, gewartet_s: r.gewartet_s })),
       keinVerlauf: "aucune trace attendue : la fiche dit qu un export est une lecture, pas une ecriture",
       periodeZurueck: start ? start.aktiv : null,
     } };
@@ -2508,7 +4089,7 @@ export const GESTE = {
 //  CE QUE LA LECTURE DU CODE A FAIT APPARAITRE, ET QUI N EST PAS CORRIGE ICI
 //  (une recette ne touche pas a l application — REZEPTE §4.4).
 //
-//  1. `RechnungZeitraumVorschlag`, StatistikBereich.jsx l.687 et 775-777 :
+//  1. `RechnungZeitraumVorschlag`, ancre : `grep -n "const setZ"` dans StatistikBereich.jsx et 775-777 :
 //     les DEUX champs de date d une facture ecrivent `state:finanzen` a
 //     chaque frappe (`setZ` appelle `setFin` directement), SANS passer par
 //     `statistikRepository.rechnungZeitraumSetzen`, donc sans garde du mois

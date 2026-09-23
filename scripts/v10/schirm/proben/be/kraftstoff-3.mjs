@@ -50,12 +50,12 @@
 //                                 section `.sec-n` « ⛽ » (les Tankbelege)
 //       · Fuhrpark en lecture   → `fieldset[disabled]` et son bandeau « 👁 »
 //
-//  3. ON MESURE L EFFET, JAMAIS LE CLIC. Deux gestes de ce lot passent par une
-//     porte qui ne rend rien par elle-meme : le retrait d un Tankbeleg ouvre
-//     la boite de la maison (`frage()`, `.modal-bg .modal.frage-box`) et il
-//     faut y repondre AVANT de relire la liste ; le bouton « ＋ Kfz-Kosten »
-//     du Fuhrpark, lui, est cense ne RIEN faire, et cela se prouve en cliquant
-//     puis en constatant qu aucun formulaire ne s ouvre.
+//  3. ON MESURE L EFFET, JAMAIS LE CLIC. Le bouton « ＋ Kfz-Kosten » du
+//     Fuhrpark est cense ne RIEN faire, et cela ne se prouve pas en le voyant
+//     inerte : on le CLIQUE, puis on constate qu aucun formulaire ne s ouvre.
+//     Inversement, un bouton RENDU ne prouve pas une porte vivante : voir le
+//     point 7, ou le 🗑 du Tankbeleg est rendu a ce profil et jette a chaque
+//     fois. Un droit lu a l ecran n est pas une porte mesuree.
 //
 //  4. UN BOUTON INERTE PAR SON FIELDSET N EST PAS `disabled`. `<fieldset
 //     disabled>` rend ses descendants inertes SANS poser l attribut sur eux :
@@ -86,7 +86,24 @@
 //       calculees, le geste rend BLOCKED : « ↻ neu » appelle `calcFuelWeek`,
 //       qui remplace `state:fuelwk[wt]` sans garder l ancien, et une route
 //       manquante y ecrit 0,0 km. Un releve de la campagne ne se recalcule
-//       pas depuis une recette (ordre du 13.09) ;
+//       pas depuis une recette (ordre du 13.09).
+//       CE CALCUL NE SE DEFAIT PAS, ET AUCUN REJEU N EN CONSOMME UN SECOND.
+//       La porte de retour a ete cherchee avant de poser et elle N EXISTE
+//       PAS : aucun ecran ne retire une entree de `state:fuelwk`. Deux choses
+//       en decoulent, et elles sont des regles du lot, pas des intentions :
+//       ① des qu une semaine du tableau porte de VRAIS kilometres — le fait
+//          que ce geste pose, deja pose — la recette NE CLIQUE PLUS et rend
+//          BLOCKED (`mitKilometern`). Sans ce garde, N rejeux = N semaines de
+//          campagne brulees, sur de l argent ;
+//          Ce garde ne vaut QUE pour `kraftstoff-auswertung-berechnen`, dont
+//          la fiche demande precisement de calculer une semaine : c est l acte
+//          mesure, pas une semence. Le rapport WhatsApp, lui, NE SEME PLUS
+//          RIEN — il exigeait une semaine chiffree et se la fabriquait en
+//          calculant une semaine de la campagne qu aucun ecran ne decalcule ;
+//          il rend desormais BLOCKED en nommant cette precondition ;
+//       ② ce qui a malgre tout ete pose par le calcul est DECLARE au pupitre
+//          dans `lu.saat_bleibt`, sur TOUS les chemins — PASS, FAIL et
+//          BLOCKED — avec le geste manuel qui le retire ;
 //     · l adresse d un chantier et le budget mensuel (`app:stammdaten`) : ce
 //       sont des objets TROUVES. Ils sont poses, relus APRES un rechargement
 //       de page, puis REMIS a la valeur trouvee — par un `finally` qui joue
@@ -96,21 +113,46 @@
 //       pupitre. La recette ne promet donc pas que la maison finit toujours
 //       dans l etat trouve : elle promet de tout tenter, de le verifier, et de
 //       le DIRE quand elle n y arrive pas ;
-//     · un Tankbeleg direkt de 42,50 € marque au tampon du lancement : il est
-//       cree par la fonction `hochladen` dans un dossier NOMME (jamais « le
-//       premier de la liste ») et retire par la fonction `entfernen`, qui va
-//       le rechercher dans les autres dossiers plutot que de l abandonner.
-//       Aucune piece de la campagne n est touchee.
+//     · le Tankbeleg direkt de 42,50 € : IL N EST PLUS DEPOSE DU TOUT, et le
+//       point 7 dit pourquoi. Les deux fonctions du Postfach constatent la
+//       scene EN LECTURE et rendent BLOCKED avant le premier clic.
 //
-//  7. CE QUE CE LOT NE JOUE PAS, ET POURQUOI. La fiche de « 🗑 Tankbeleg
-//     entfernen » decrit DEUX cas : le Beleg direkt (qui part au Papierkorb
-//     avec sa piece) et le Beleg issu d une Anfrage du Mitarbeiter (dont seule
-//     la Zuordnung est levee). Le second detacherait de son chantier une piece
-//     de la campagne, donc de l argent que l oracle attend : il n est PAS joue
-//     (ordre du 13.09, « ne pas effacer les donnees de test »). Le geste joue
-//     le cas direkt, relit la boite pour VERIFIER qu elle nomme bien ce
-//     cas-la, et `lu` dit en toutes lettres que l autre variante est laissee
-//     au pupitre.
+//  7. LE DEPOT DU POSTFACH NE SE JOUE PAS : SA PORTE DE RETOUR EST RENDUE,
+//     ELLE N EST PAS VIVANTE. C est la regle du 23.09 (« un refaire qui ecrit
+//     des donnees neuves n est pas un retour »), appliquee a son cas le plus
+//     dur : ici il n y a meme pas de refaire, la porte JETTE.
+//     Ce que le depot ECRIT, et qu on ne sait pas reprendre :
+//       ① `state:fuelreq.belege[]` — un Beleg neuf, `direkt:true`,
+//          `quelle:"postfach"`, avec `belegBetrag` 42,5, son `dateiId`,
+//          `erfasstVon` et son `createdAt` du jour
+//          (repository.js, ancre `async tankbelegDirektAnlegen(`) ;
+//       ② `state:tankbelegzuordnung[belegId]` — l attribution a un ou
+//          PLUSIEURS chantiers VT2609, avec sa note, son modus et son
+//          Zeitraum (ancre `tankbelegMehrfachZuordnen({`), c est-a-dire
+//          42,50 € qui entrent dans les Kosten Kraftstoff de chantiers de la
+//          campagne et dans `kraftstoffProBaustelle` du Statistiker.
+//     Et la porte de retour que l ecran REND (le 🗑 de la ligne) ne les
+//     retire ni l un ni l autre : `delTankbeleg` (BaustellenPostfach.jsx,
+//     ancre `const delTankbeleg =`) demande bien un motif a la boite, puis
+//     appelle `kraftstoffRepository.tankbelegDirektLoeschen({ belegId, akteur })`
+//     SANS le lui passer, alors que ce repository commence par
+//     `if (!clean(grund)) throw new Error("Grund ist Pflicht")`
+//     (repository.js, ancre `async tankbelegDirektLoeschen(`). Le maillon ①
+//     jette donc a tous les coups, le `catch` rend « Löschen fehlgeschlagen
+//     (Papierkorb) », et le maillon ③ `tankbelegAufheben` — le seul qui
+//     couperait l attribution — n est JAMAIS atteint. Aucun banc ne le voit :
+//     les quatre bancs qui couvrent ce retrait appellent le repository
+//     directement, avec un `grund`, jamais `delTankbeleg`.
+//     Constater le 🗑 rendu, c est donc constater le DROIT, pas la porte : le
+//     lot ne peut pas fabriquer ici une piece a lui et la reprendre, et poser
+//     42,50 € irreprenables sur un chantier de la campagne a chaque lancement
+//     — sous n importe quelle couleur — detruirait le monde joue. Les deux
+//     fonctions rendent BLOCKED, et leur motif nomme la precondition.
+//     LA SECONDE VARIANTE NE SE JOUE PAS NON PLUS, pour l autre raison : le
+//     Beleg issu d une Anfrage du Mitarbeiter (dont seule la Zuordnung est
+//     levee) est une piece de la campagne, et la reposer ecrirait une
+//     attribution NEUVE (ts du jour, herkunftFelder de la sonde) — ce n est
+//     pas un retour, c est un remplacement de sa memoire.
 //
 //  8. SEPTEMBRE EST PROBABLEMENT CLOS, ET AUCUN GESTE DE CE LOT NE LE TOUCHE.
 //     Le calcul d une semaine EXIGE une semaine non calculee et renonce sinon ;
@@ -121,15 +163,12 @@
 //
 //  9. CE QUI COMPTE DANS LE VERDICT, ET CE QUI NE COMPTE PAS. Toute mesure
 //     ecrite dans `lu` et nommee par la fiche pese sur le statut : la touche
-//     Entree du Bericht, les QUATRE periodes du PeriodSwitch, le mot de la
-//     boite avant un retrait, les TROIS sorties du rapport WhatsApp, le
+//     Entree du Bericht, les QUATRE periodes du PeriodSwitch, les TROIS
+//     sorties du rapport WhatsApp, le
 //     bandeau « 👁 » et l inertie REELLE des controles du Fuhrpark. Une
 //     lecture qui ne change jamais aucune couleur n est pas une preuve, c est
 //     une decoration : elle n a rien a faire dans une recette.
 // ============================================================
-import { mkdirSync, writeFileSync } from "node:fs";
-import { dirname, join, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 import {
   warten, schreibungenAbwarten, hatBetrag, zahl, baustelleName, DATENSATZ,
 } from "../_vt2609-kampagne.mjs";
@@ -140,23 +179,12 @@ import { naviZu, evaluateGeduldig } from "../_a9-navi.mjs";
  *  campagne. */
 const LAUF = new Date().toISOString().slice(5, 19).replace(/[-:T]/g, "");
 const MARKE = `BE-KS3 ${LAUF}`;
-/** Le montant du Tankbeleg temoin. Il n appartient a aucune Anfrage du monde. */
+/** Le montant qu un Tankbeleg temoin porterait. Il ne sera pas depose (point 7
+ *  de l en-tete) : il ne sert plus qu a chiffrer, dans le motif du BLOCKED, ce
+ *  que le depot ferait entrer dans les Kosten Kraftstoff d un chantier VT2609.
+ *  LE FICHIER TEMOIN N EST PLUS FABRIQUE NON PLUS : plus rien ici n ecrit sur
+ *  le disque ni ne sert de piece jointe. */
 const TEMOIN_BETRAG = 42.5;
-
-const ICI = dirname(fileURLToPath(import.meta.url));
-/** `scripts/v10/tmp` — le dossier de travail des sondes (gitignore). */
-const TMP = resolve(ICI, "..", "..", "..", "tmp");
-const TEMOIN_NAME = "vt2609-be-ks3-tankbeleg.png";
-/** Un PNG d un pixel : la piece jointe du Tankbeleg temoin. */
-const PNG_1PX = Buffer.from(
-  "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=",
-  "base64");
-function temoinSchreiben() {
-  mkdirSync(TMP, { recursive: true });
-  const p = join(TMP, TEMOIN_NAME);
-  writeFileSync(p, PNG_1PX);
-  return p;
-}
 
 // ------------------------------------------------------------
 //  LES OUTILS DE CE LOT. Tout ce qui lit vise une classe ou un emoji, jamais
@@ -180,7 +208,9 @@ async function bisWahr(lire, pruefen, sekunden = 20, pas = 400) {
   }
 }
 
-/** Les toasts visibles (App.jsx l.1892 : `.toasts > [data-testid=toast]`). */
+/** Les toasts visibles (src/legacy/App.jsx, ancre `.toasts` et son enfant
+ *  `[data-testid="toast"]` — le numero de ligne est faux dans l heure, la
+ *  fenetre voisine reecrit ce fichier en permanence). */
 const toastsLesen = (page) => ev(page, () => [...document.querySelectorAll('[data-testid="toast"]')]
   .map((t) => ({ text: (t.innerText || "").replace(/\s+/g, " ").trim(), typ: t.getAttribute("data-typ") || "" })));
 
@@ -201,31 +231,38 @@ async function toastsSammeln(page, sekunden = 8) {
   return { alle, fehler: alle.filter((t) => t.typ === "err"), warnungen: alle.filter((t) => t.typ === "warn") };
 }
 
-/** Ce que la boite de la maison a sous les yeux (Bestaetigen.jsx). */
-const boxLesen = (page) => ev(page, () => {
-  const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-  const m = document.querySelector(".modal-bg .modal.frage-box");
-  if (!m) return null;
-  const ok = m.querySelector(".m-actions .btn-prim");
-  return {
-    kopf: n((m.querySelector(".modal-h") || {}).innerText),
-    text: n((m.querySelector(".frage-t") || {}).innerText),
-    details: n((m.querySelector(".frage-det") || {}).innerText).slice(0, 400),
-    okLabel: n((ok || {}).innerText),
-    okFrei: !!ok && !ok.disabled,
-    hatEingabe: !!m.querySelector(".frage-voll"),
-  };
-});
-
-const boxOffen = (page) => ev(page, () => !!document.querySelector(".modal-bg .modal.frage-box"));
-/** La boite nait apres un `await` de React : on la guette, on ne la suppose pas. */
-const boxAbwarten = (page, sekunden = 10) => bisWahr(() => boxOffen(page), (x) => x === true, sekunden, 300);
-/** Confirme la boite. Rend false si le bouton reste ferme (champ Pflicht vide). */
-const boxOk = (page) => ev(page, () => {
-  const b = document.querySelector(".modal-bg .modal.frage-box .m-actions .btn-prim");
-  if (!b || b.disabled) return false;
-  b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return true;
-});
+// ------------------------------------------------------------
+//  LA BOITE DE CONFIRMATION DU RETRAIT N EST PLUS LUE PAR CE LOT.
+//
+//  Elle ne s ouvre que par le 🗑 d une ligne de Tankbeleg, et ce 🗑 n est
+//  plus clique : le point 7 de l en-tete dit pourquoi (la porte jette, et la
+//  piece a retirer aurait de toute facon ete posee par un depot irreprenable).
+//  Tout ce qui servait a la lire et a y repondre est parti avec elle :
+//  `boxLesen`, `boxOffen`, `boxAbwarten`, `boxOk`, `boxZumachen`,
+//  `boxGrundSetzen`, `enthaelt`, et les deux tables de traduction BOX_DIREKT
+//  et BOX_ZUORDNUNG. On ne garde pas dans une recette un outil dont le seul
+//  usage est un geste qu on s interdit : il serait rebranche un jour sans que
+//  personne relise le point 7.
+//
+//  CE QUI DOIT REVENIR AVEC LE GESTE, LE JOUR OU LA PORTE SERA VIVANTE :
+//  la boite porte un champ Grund OBLIGATOIRE — `eingabe: { label: tt("Grund"),
+//  pflicht: true }` sans `vorgabe` — donc le bouton primaire est FERME tant
+//  que rien n est saisi (Bestaetigen.jsx, ancres `const textOk =` puis
+//  `const frei =`) : lire `okFrei` avant d avoir ecrit le motif est un faux
+//  rouge, c est la « porte en deux temps » du 17.09. Et le `details` de la
+//  boite passe par tt() : il se reconnait dans les six langues, jamais sur un
+//  mot allemand.
+//
+//  UNE PREUVE ECRITE ICI ETAIT FAUSSE, ET ELLE EST RETIREE AVEC LE RESTE.
+//  Le repli `/unwiderruflich/i` etait justifie par un commentaire qui
+//  affirmait le mot « jamais traduit, absent de src/i18n.auto.js ». Il y
+//  parait soixante fois, et surtout l ANCIEN libelle du cas direkt — celui
+//  qui porte ce mot — a ses versions fr, en, tr, pl et ro. Sur un staging qui
+//  sert encore cet ancien texte, un profil non allemand ne declenchait ni
+//  BOX_DIREKT (qui ne porte que le NOUVEAU libelle, « Papierkorb ») ni ce
+//  repli : le geste sortait en « unbekannt ». Direction sure, mais faux rouge
+//  possible, et un verdict qui se decidait bien sur un mot que tt() traduit.
+// ------------------------------------------------------------
 
 /** Le texte d une `section.sec` designee par le caractere de son `.sec-n`.
  *  `anfang` = true : le `.sec-n` COMMENCE par ce caractere (les emojis a
@@ -408,25 +445,9 @@ async function baustelleWaehlen(page, teil) {
   }, teil);
 }
 
-/** Les libelles du selecteur de Baustelle, dans l ordre. */
-const baustellenListe = (page) => ev(page, () => {
-  const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-  const sel = [...document.querySelectorAll(".plan-toolbar select.inp")][0];
-  if (!sel) return null;
-  return [...sel.options].map((o) => ({ text: n(o.text), key: o.value }));
-});
-
-/** Choisit le dossier a la position `i` du selecteur (pour le balayage). */
-const baustelleNachRang = (page, i) => ev(page, (k) => {
-  const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-  const sel = [...document.querySelectorAll(".plan-toolbar select.inp")][0];
-  const o = sel ? sel.options[k] : null;
-  if (!o) return { ok: false, grund: `aucune option au rang ${k}` };
-  const setter = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value").set;
-  setter.call(sel, o.value);
-  sel.dispatchEvent(new Event("change", { bubbles: true }));
-  return { ok: true, gewaehlt: n(o.text) };
-}, i);
+//  Le balayage des autres dossiers (`baustellenListe`, `baustelleNachRang`)
+//  est parti avec la piece temoin : il ne servait qu a retrouver un Tankbeleg
+//  depose ailleurs pour le reprendre, et plus rien n est depose.
 
 // ------------------------------------------------------------
 //  LE BLOC-NOTES DE `window.open` (voir le point 5 de l en-tete).
@@ -559,9 +580,23 @@ const wochenLesen = (page) => ev(page, () => {
   const zeilen = [...t.querySelectorAll("tbody tr")].map((tr, i) => {
     const td = [...tr.querySelectorAll("td")];
     const knoepfe = [...tr.querySelectorAll("button.linkbtn")].map((b) => ({ text: n(b.innerText), zu: !!b.disabled }));
+    //  LE TAG DE LA SEMAINE SE LIT SANS SON ETIQUETTE D ANOMALIE.
+    //  La premiere cellule rend le tag PUIS, au-dessus de +30 % de la moyenne
+    //  des semaines calculees, un `<span class="wchip red">` (chercher
+    //  `wchip red` dans la ligne du tableau de KraftstoffView). Lu d un bloc,
+    //  `woche` valait alors « 05.10-11.10.26 Anomalie + 45 % » : la marque
+    //  `msgW.includes(zeile.woche)` du rapport de semaine ne pouvait QUE
+    //  tomber a faux, alors que le message porte bien le tag — un faux rouge
+    //  de FORMAT, et la raison pour laquelle cette marque etait lue puis
+    //  jetee. On retire le chip et on garde ce qu il disait a cote.
+    const t0 = td[0] ? td[0].cloneNode(true) : null;
+    const chip = t0 ? t0.querySelector(".wchip") : null;
+    const anomalie = chip ? n(chip.textContent) : "";
+    if (chip) chip.remove();
     return {
       i,
-      woche: n((td[0] || {}).innerText),
+      woche: t0 ? n(t0.textContent) : "",
+      anomalie,
       einsaetze: n((td[1] || {}).innerText),
       km: n((td[2] || {}).innerText),
       liter: n((td[3] || {}).innerText),
@@ -574,22 +609,197 @@ const wochenLesen = (page) => ev(page, () => {
   return { da: true, anzahl: zeilen.length, zeilen, kopf: n((sek.querySelector(".sec-sub") || {}).innerText).slice(0, 220) };
 });
 
-/** Clique le bouton `rang` (0 = berechnen, 1 = 📲 Bericht) de la ligne `i`. */
-const wochenKnopf = (page, i, rang) => ev(page, ({ k, r }) => {
+/** CLIQUE LE BOUTON `rang` (0 = berechnen, 1 = 📲 Bericht) DE LA LIGNE `i` —
+ *  APRES AVOIR RELU L IDENTITE DE CETTE LIGNE, DANS LE MEME `evaluate`.
+ *
+ *  REGLE 2 DU BLOC BE : on ne vise jamais une ligne par son seul index quand
+ *  le geste ecrit. Huit profils jouent en meme temps sur le staging, et ce
+ *  tableau-la bouge tout seul : une Schicht posee ailleurs fait naitre une
+ *  semaine, et toutes les lignes en dessous glissent d un rang. Entre la
+ *  lecture qui a choisi `i` et le clic, le rang 3 peut donc etre une AUTRE
+ *  semaine — et « berechnen » ecrit `state:fuelwk` sans retour possible.
+ *  `erwartet` est le tag de la semaine choisie : il est recompare ICI, dans le
+ *  meme tour de boucle du navigateur que le clic, comme `karteGesteAn` le fait
+ *  deja ailleurs. Rien ne separe le controle du geste, donc rien ne peut
+ *  s intercaler entre les deux.
+ *  `erwartet` vide = lecture pure (aucun appelant n a le droit de l omettre
+ *  quand il ecrit : le seul qui le fait est le rapport WhatsApp, qui n ecrit
+ *  rien — `window.open` et rien d autre). */
+const wochenKnopf = (page, i, rang, erwartet = "") => ev(page, ({ k, r, w }) => {
   const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
   const sek = [...document.querySelectorAll("section.sec")]
     .find((x) => n((x.querySelector(".sec-n") || {}).innerText) === "↔");
   const t = sek && sek.querySelector("table.tbl");
   const tr = t ? [...t.querySelectorAll("tbody tr")][k] : null;
   if (!tr) return { ok: false, grund: `aucune ligne au rang ${k} du tableau des semaines` };
+  //  L IDENTITE DE LA LIGNE, RELUE COMME `wochenLesen` LA LIT (le chip
+  //  d anomalie est retire de la cellule avant comparaison, sinon un « +45 % »
+  //  apparu entre-temps ferait echouer un controle parfaitement juste).
+  const td0 = tr.querySelector("td");
+  const kopie = td0 ? td0.cloneNode(true) : null;
+  const chip = kopie ? kopie.querySelector(".wchip") : null;
+  if (chip) chip.remove();
+  const jetzt = kopie ? n(kopie.textContent) : "";
+  if (w && jetzt !== w) {
+    return { ok: false, verschoben: true, gelesen: jetzt, erwartet: w,
+      grund: `la ligne au rang ${k} porte maintenant la semaine « ${jetzt} » et non « ${w} » :`
+        + " le tableau a bouge entre la lecture et le clic (une Schicht posee par un autre profil fait naitre"
+        + " une semaine et decale les rangs). Rien n a ete clique" };
+  }
   const b = [...tr.querySelectorAll("button.linkbtn")][r];
-  if (!b) return { ok: false, grund: `la ligne ${k} ne porte pas de bouton au rang ${r}` };
-  if (b.disabled || b.matches(":disabled")) return { ok: false, grund: `le bouton « ${n(b.innerText)} » de la ligne ${k} est inerte` };
+  if (!b) return { ok: false, grund: `la ligne ${k} (« ${jetzt} ») ne porte pas de bouton au rang ${r}` };
+  if (b.disabled || b.matches(":disabled")) return { ok: false, grund: `le bouton « ${n(b.innerText)} » de la ligne ${k} (« ${jetzt} ») est inerte` };
   b.scrollIntoView({ block: "center", behavior: "instant" });
   const r1 = b.getBoundingClientRect();
   b.click();
-  return { ok: true, label: n(b.innerText), sichtbar: r1.width > 0 && r1.height > 0 && r1.top < (window.innerHeight + r1.height) };
-}, { k: i, r: rang });
+  return { ok: true, label: n(b.innerText), woche: jetzt,
+    sichtbar: r1.width > 0 && r1.height > 0 && r1.top < (window.innerHeight + r1.height) };
+}, { k: i, r: rang, w: erwartet });
+
+// ------------------------------------------------------------
+//  CALCULER UNE SEMAINE — LE MEME GESTE POUR DEUX FONCTIONS.
+//
+//  `berechnen` n est pas seulement la fonction du milieu de ce lot : c est la
+//  SEULE semence du rapport mensuel. `moBericht(mk)` rend `null` des que
+//  `monthSum(mk).n` vaut 0, et `sendWA(null)` se contente alors d un toast
+//  d avertissement. Les deux gestes partagent donc ce code, au lieu d en
+//  tenir deux versions qui finissent par diverger.
+//
+//  LES ANCRES DE SRC, ET POURQUOI PAS DES NUMEROS DE LIGNE. src/legacy/App.jsx
+//  est reecrit d heure en heure : un numero ecrit ici est faux avant d etre
+//  relu. Tout ce fichier cite donc des ancres que l on retrouve par grep —
+//  `const monthSum=(mk)=>` et sa branche `if(pt)` … `if(treffer)n++` ;
+//  `const moBericht=(mk)=>` et son `if(!s.n)return null` ; `const sendWA=` et
+//  son `Erst berechnen — keine Daten` ; et, dans src/lib/geld.js,
+//  `export async function calcFuelWeek` qui finit par
+//  `setFuelwk({...fuelwk,[wt]:rec})`.
+// ------------------------------------------------------------
+
+/** Les semaines ENCORE OUVERTES qui portent vraiment des Einsatze « mit Auto ».
+ *
+ *  POURQUOI PAS « LA DERNIERE OUVERTE », CE QUE CE LOT FAISAIT.
+ *  C est la cause du rouge du second tour, et elle se lit dans le monde : le
+ *  tableau des semaines va PLUS LOIN que la campagne (la derniere ligne lue
+ *  etait « 12.10-18.10.26 », posterieure a l horloge de test du 07.10), et ces
+ *  semaines-la ne portent AUCUN Einsatz « mit Auto ». `calcFuelWeek`
+ *  (src/lib/geld.js) y ecrit alors un enregistrement a zero dont le
+ *  `proTag` est un objet VIDE — et un tel enregistrement ne compte dans AUCUN
+ *  mois : `monthSum` entre dans la branche `if(pt)` (un objet vide est
+ *  truthy), n y trouve aucun jour, `treffer` reste faux, et la branche de
+ *  repli du lundi (`else if`) n est jamais atteinte. La section « MONATS-BERICHT AN DIE
+ *  CHEFIN » restait donc vide pour les DEUX mois du selecteur (September 2026,
+ *  Oktober 2026), `moBericht` rendait null, et le rapport du mois etait
+ *  injouable. Ce n est pas l application qui a failli : c est la recette qui
+ *  avait choisi une semaine ou il n y a rien a mesurer.
+ *
+ *  La derniere ouverte QUI PORTE DES EINSATZE, elle, prouve la fonction de la
+ *  fiche (« calcul de route reelle … sur toutes les Schichten mit Auto ») et
+ *  remplit le mois ou tombent ses jours. */
+const offeneMitAutos = (zeilen) => (zeilen || [])
+  .filter((z) => !z.berechnet && Number(zahl(z.einsaetze) || 0) > 0);
+
+/** LES SEMAINES BRULEES : calculees, portant des Einsatze « mit Auto », et
+ *  rendant QUAND MEME 0,0 km.
+ *
+ *  POURQUOI CETTE LECTURE EXISTE. Sans elle, le lot n etait pas rejouable : un
+ *  calcul qui retombe a 0,0 km rend BLOCKED, mais la semaine reste `berechnet`
+ *  POUR TOUJOURS — aucun ecran de l app ne retire une entree de `state:fuelwk`
+ *  (KraftstoffView n offre que « ↻ neu », qui REMPLACE ; FinanzenView que son
+ *  `computeFuel`, qui AJOUTE). Au tour suivant `offeneMitAutos` ecartait la
+ *  semaine brulee et en consommait une neuve : N rejeux = N semaines de la
+ *  campagne marquees calculees a 0,0 km, et le geste voisin
+ *  `kraftstoff-auswertung-berechnen`, qui exige une semaine ENCORE OUVERTE
+ *  portant des Auto-Einsatze, se voyait priver de sa precondition une a une.
+ *
+ *  CE QU ELLE PROUVE, ET CE QU ELLE NE PROUVE PAS. Une semaine QUI AVAIT DE
+ *  QUOI ROULER et qui rend 0 km dit que la route n a pas ete rendue (geocodeur
+ *  muet, ou adresses de chantier manquantes) : recommencer sur une autre
+ *  semaine reapprendrait la meme chose en brulant une piece de plus. C est
+ *  aussi la marque de CE lot au tour d avant (lecon « rejouer ne duplique
+ *  pas ») : on la RELIT et on rend le meme verdict, sans rien ecrire.
+ *  Une semaine calculee a 0 km SANS Einsatz « mit Auto » (le residu du premier
+ *  tour, « 12.10-18.10.26 ») ne dit rien du geocodeur et ne bloque donc rien :
+ *  elle n a jamais eu de route a demander. */
+const verbrannteWochen = (zeilen) => (zeilen || [])
+  .filter((z) => z.berechnet && Number(zahl(z.einsaetze) || 0) > 0 && Number(zahl(z.km) || 0) === 0);
+
+/** LES SEMAINES QUI PORTENT VRAIMENT DES KILOMETRES — c est-a-dire LE FAIT QUE
+ *  « berechnen » POSE, DEJA POSE.
+ *
+ *  POURQUOI CETTE LECTURE PESE MAINTENANT SUR LES DEUX GESTES.
+ *  `verbrannteWochen` ne captait que l ECHEC (calculee, des Einsatze, 0 km).
+ *  Sur le chemin du SUCCES le garde etait vide : `offeneMitAutos` rendait une
+ *  semaine NEUVE et la recette calculait UNE SEMAINE DE CAMPAGNE DE PLUS a
+ *  chaque rejeu. N rejeux = N entrees `state:fuelwk`, et il n existe AUCUNE
+ *  porte de retour — verifie dans src/ : `export async function calcFuelWeek`
+ *  (src/lib/geld.js) finit par `setFuelwk({...fuelwk,[wt]:rec})` qui REMPLACE,
+ *  `computeFuel` de FinanzenView AJOUTE, et rien n efface une cle. C est la
+ *  forme « rejouer ecrase et duplique » sur de l argent de la campagne.
+ *
+ *  Depuis le 23.09, un seul geste de ce lot calcule encore : `berechnen`,
+ *  dont c est l acte mesure, et ce garde l empeche de BRULER deux fois. Le
+ *  rapport WhatsApp, lui, ne calcule plus rien — il se sert de cette meme
+ *  lecture pour savoir s il a de quoi jouer, et rend BLOCKED sinon en nommant
+ *  sa precondition. Une semaine a 0,0 km n en est pas une : le
+ *  motif `\d+[.,]\d+ km` avale « 0.0 km » et un tel releve ne compte dans
+ *  aucun mois (App.jsx, `const monthSum=`, branche `if(pt)`). */
+const mitKilometern = (zeilen) => (zeilen || [])
+  .filter((z) => z.berechnet && Number(zahl(z.km) || 0) > 0);
+
+/** Le mot qui nomme une semaine brulee dans un motif — les memes chiffres pour
+ *  les deux gestes, pour qu un rejeu rende exactement le verdict du tour
+ *  precedent au lieu d en fabriquer un nouveau. */
+const verbranntGrund = (v) => `la semaine ${v.woche} est DEJA calculee avec ${v.einsaetze} Einsatz(e) « mit Auto »`
+  + ` et rend « ${v.km} » km : aucune route n a ete rendue pour elle (geocodeur muet ou adresses de chantier`
+  + " manquantes — calcFuelWeek compte alors `fails` et ecrit 0). Calculer UNE AUTRE semaine reapprendrait"
+  + " la meme chose en marquant une semaine de plus de la campagne a 0,0 km, sans retour possible :"
+  + " aucun ecran ne retire une entree de state:fuelwk. Le geste s arrete ici et rend le meme verdict"
+  + " qu au tour precedent (ordre du 13.09 : ne pas abimer les donnees de test)."
+  + " Au pupitre de trancher l autre lecture : si ces 0 km sont legitimes (tous les Einsatze de la semaine a la"
+  + " meme adresse), la fonction reste a mesurer a la main sur une autre semaine — la recette ne consomme pas"
+  + " une piece de la campagne pour en decider seule";
+
+/** Joue « berechnen » sur une ligne ENCORE OUVERTE et attend le FAIT : le
+ *  bouton quitte « berechne … » ET les trois colonnes cessent d afficher « – ».
+ *  Le calcul interroge une route par Einsatz, et le magasin serialise par cle
+ *  sous le balayage : l attente est large (240 s), puis `schreibungenAbwarten`
+ *  laisse la file se vider avant que l appelant relise quoi que ce soit.
+ *
+ *  N ECRIT JAMAIS SUR UNE SEMAINE DEJA CALCULEE (ordre du 13.09) :
+ *  `calcFuelWeek` finit par `setFuelwk({...fuelwk,[wt]:rec})` sans condition,
+ *  l ancien releve ne serait garde nulle part, et une route manquante y
+ *  ecrirait 0,0 km. Le garde ci-dessous le redit meme si l appelant se trompe. */
+async function wocheRechnen(page, ziel) {
+  if (!ziel) return { ok: false, grund: "aucune semaine a calculer" };
+  if (ziel.berechnet) {
+    return { ok: false,
+      grund: `la semaine ${ziel.woche} est DEJA calculee : « ↻ neu » ecraserait le releve d une semaine`
+        + " de la campagne (calcFuelWeek remplace state:fuelwk[wt] sans garder l ancien) — refus de la recette" };
+  }
+  //  LE SEUL GESTE D ECRITURE QUI VISE UNE LIGNE : son identite est recomparee
+  //  DANS le meme evaluate que le clic (regle 2). `ziel.woche` est le tag lu
+  //  par `wochenLesen` ; si le tableau a bouge entre-temps, rien n est clique.
+  const klick = await wochenKnopf(page, ziel.i, 0, ziel.woche);
+  if (!klick.ok) return { ok: false, klick, grund: `le bouton de calcul de la semaine ${ziel.woche} : ${klick.grund}` };
+  //  ET ON RELIT L EFFET SUR LA SEMAINE PAR SON TAG, PAS PAR SON RANG : le
+  //  rang peut glisser pendant les 240 s d attente, et on mesurerait alors le
+  //  calcul d une voisine.
+  const nach = await bisWahr(
+    async () => {
+      const t = await wochenLesen(page);
+      const z = t && (t.zeilen.find((x) => x.woche === ziel.woche) || null);
+      return z ? { z, laeuft: !!(z.knopfRechnen && z.knopfRechnen.zu) } : null;
+    },
+    (x) => x && !x.laeuft && x.z.berechnet, 240, 1500);
+  const toasts = await toastsSammeln(page, 3);
+  const schreib = await schreibungenAbwarten(page, 60);
+  const z = nach.wert ? nach.wert.z : null;
+  return {
+    ok: !!(z && z.berechnet), klick, z, toasts, schreib,
+    grund: z && z.berechnet ? ""
+      : `la semaine ${ziel.woche} a ete envoyee au calcul mais ses colonnes km / Liter / Kosten restent « – » apres 240 s`,
+  };
+}
 
 // ------------------------------------------------------------
 //  LES DEUX PARAMETRES (adresse de chantier, budget mensuel), ET LEUR
@@ -628,23 +838,37 @@ const adressenLesen = (page) => ev(page, () => {
  *  tabulation : l ecriture se declenche sur le `onBlur`, jamais sur la frappe
  *  (App.jsx : `onBlur={e=>{if(clean(...)!==clean(...))setAdr(...)}}` — reposer
  *  la valeur trouvee n ecrit donc rien du tout). */
-async function adresseSchreiben(page, i, wert) {
-  const r = await ev(page, ({ k, w }) => {
+async function adresseSchreiben(page, i, wert, erwartet = "") {
+  //  REGLE 2 : CE GESTE ECRIT, DONC IL RELIT L IDENTITE DE SA LIGNE DANS LE
+  //  MEME `evaluate` QUE L ECRITURE. `sd.baustellenAdr` est indexe par le NOM
+  //  du chantier : viser un rang, c est accepter d ecrire l adresse d un autre
+  //  chantier si le tableau a gagne une ligne entre la lecture et la saisie —
+  //  et le `finally` reposerait alors la valeur d origine sur le mauvais, en
+  //  laissant le vrai defigure. Le nom attendu est recompare ici, a l instant
+  //  du clic ; sans lui, on n ecrit pas.
+  const r = await ev(page, ({ k, w, b }) => {
     const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
     const sek = [...document.querySelectorAll("section.sec")]
       .find((x) => n((x.querySelector(".sec-n") || {}).innerText) === "📍");
     const t = sek && sek.querySelector("table.tbl");
     const tr = t ? [...t.querySelectorAll("tbody tr")][k] : null;
-    const inp = tr && tr.querySelector("input.inp.cell");
-    if (!inp) return { ok: false, grund: `la ligne ${k} ne porte pas de champ d adresse` };
+    if (!tr) return { ok: false, grund: `aucune ligne au rang ${k} du tableau des adresses` };
+    const jetzt = n((tr.querySelector("td") || {}).innerText);
+    if (b && jetzt !== b) {
+      return { ok: false, verschoben: true, gelesen: jetzt, erwartet: b,
+        grund: `la ligne au rang ${k} porte maintenant le chantier « ${jetzt} » et non « ${b} » :`
+          + " le tableau des adresses a bouge entre la lecture et l ecriture. Rien n a ete saisi" };
+    }
+    const inp = tr.querySelector("input.inp.cell");
+    if (!inp) return { ok: false, grund: `la ligne ${k} (« ${jetzt} ») ne porte pas de champ d adresse` };
     if (inp.matches(":disabled")) return { ok: false, grund: "le champ d adresse est inerte (droit canParam refuse)" };
     inp.scrollIntoView({ block: "center", behavior: "instant" });
     inp.focus();
     const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set;
     setter.call(inp, String(w));
     inp.dispatchEvent(new Event("input", { bubbles: true }));
-    return { ok: true, imFeld: inp.value };
-  }, { k: i, w: wert });
+    return { ok: true, imFeld: inp.value, baustelle: jetzt };
+  }, { k: i, w: wert, b: erwartet });
   if (!r.ok) return r;
   await page.keyboard.press("Tab");
   await warten(900);
@@ -711,7 +935,7 @@ async function parameterZurueck(page, o, stand) {
         if (!zeile) {
           z.adresse = { ok: false, wieder: s.alt, baustelle: s.baustelle, grund: `la ligne « ${s.baustelle} » n est plus dans le tableau des adresses` };
         } else {
-          const r = await adresseSchreiben(page, zeile.i, s.alt);
+          const r = await adresseSchreiben(page, zeile.i, s.alt, s.baustelle);
           z.adresse = { ok: false, gesetzt: r, wieder: s.alt, baustelle: s.baustelle };
         }
       }
@@ -830,21 +1054,174 @@ const tankbelegeLesen = (page) => ev(page, () => {
   };
 });
 
-/** Le 🗑 de la ligne `i` de la section des Tankbelege. */
-const tankbelegLoeschenKlick = (page, i) => ev(page, (k) => {
-  const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-  const sek = [...document.querySelectorAll("section.sec")]
-    .find((x) => n((x.querySelector(".sec-n") || {}).innerText) === "⛽");
-  const d = sek ? [...sek.querySelectorAll(".sec-b > .drow")][k] : null;
-  if (!d) return { ok: false, grund: `aucune ligne de Tankbeleg au rang ${k}` };
-  const b = [...d.querySelectorAll("button.linkbtn")].find((x) => n(x.innerText).includes("🗑"));
-  if (!b) return { ok: false, grund: "la ligne ne porte pas de bouton 🗑 (DARF_TANK ou le droit dateien manque)" };
-  b.scrollIntoView({ block: "center", behavior: "instant" });
-  const r = b.getBoundingClientRect();
-  if (!(r.width > 0 && r.height > 0)) return { ok: false, grund: "le bouton 🗑 n a aucune surface a l ecran" };
-  b.click();
-  return { ok: true, titel: n(b.getAttribute("title")) };
-}, i);
+// ------------------------------------------------------------
+//  LA SCENE DU POSTFACH SE LIT ; ELLE NE SE JOUE PAS.
+//
+//  Ce bloc portait, jusqu au 23.09, `temoinAblegen` et `temoinLoeschen` : le
+//  lot deposait un Tankbeleg direkt de 42,50 € marque au tampon du lancement,
+//  puis le reprenait par le 🗑 de sa ligne. Les deux sont partis, et avec eux
+//  le fichier temoin, le clic sur le 🗑 et la lecture de la boite.
+//
+//  POURQUOI. La regle du 23.09 dit qu un « refaire » qui ecrit des donnees
+//  neuves n est pas un retour. Ici c est le cas extreme : il n y a meme pas de
+//  refaire, LA PORTE DE RETOUR JETTE. Le 🗑 est bien RENDU a ce profil
+//  (`canTank && kannSchreiben`, BaustellenPostfach.jsx, ancre
+//  `title={tt("Tankbeleg entfernen")}`), mais ce qu il appelle ne peut pas
+//  aboutir :
+//    · `delTankbeleg` demande un motif a la boite (`eingabe: { label:
+//      tt("Grund"), pflicht: true }`), le recoit dans `belegGrund`, le passe a
+//      `tankbelegDateiLoeschen` et a `tankbelegAufheben`, ET L OUBLIE au
+//      premier maillon : `tankbelegDirektLoeschen({ belegId, akteur })` ;
+//    · ce repository commence par `if (!clean(grund)) throw new
+//      Error("Grund ist Pflicht")` (src/modules/kraftstoff/repository.js,
+//      ancre `async tankbelegDirektLoeschen(`).
+//  Le maillon ① jette donc a tous les coups, le `catch` rend « Löschen
+//  fehlgeschlagen (Papierkorb) », et le maillon ③ — `tankbelegAufheben`, le
+//  seul qui couperait l attribution au chantier — n est JAMAIS atteint. Ni le
+//  Beleg ni sa Zuordnung ne bougent.
+//
+//  ET LA SECONDE PORTE EST MORTE DE LA MEME FACON. Le seul autre ecran qui
+//  detache un Tankbeleg de son chantier est « ✕ Zuordnung aufheben » du
+//  LN-Management (LnManagementView.jsx). Son geste (src/modules/ln/hooks.js,
+//  ancre `const tankbelegAufheben =`) pose bien la question, puis appelle
+//  `lnManagementRepository.tankbelegAufheben({ belegId, akteur, baustelle })`
+//  sans `grund`, alors que ce repository exige lui aussi
+//  `if (!sauber(grund)) throw new Error("Grund ist Pflicht")`
+//  (src/modules/ln/managementRepository.js, ancre `async tankbelegAufheben(`).
+//  AUCUN ECRAN DE L APP, SOUS AUCUN PROFIL, NE REPREND DONC CE QUE LE DEPOT
+//  POSE. Aucun banc ne le voit : les bancs qui couvrent ces retraits appellent
+//  les repositories directement, avec un `grund`, jamais les gestes d ecran.
+//
+//  CE QUE CELA COUTAIT AU TOUR D AVANT. La recette constatait le 🗑 rendu et
+//  en concluait qu elle saurait reprendre : elle constatait le DROIT, pas la
+//  porte. Elle deposait, le retrait echouait, elle rendait FAIL avec un motif
+//  juste — et laissait 42,50 € de plus dans les Kosten Kraftstoff d un
+//  chantier VT2609 A CHAQUE LANCEMENT. Le garde `restMarkiert` ne les voyait
+//  jamais : la marque porte l horodatage du lancement, donc chaque tour ne se
+//  reconnait que lui-meme. Un rouge honnete paye par la memoire d une donnee
+//  reelle reste une destruction.
+//
+//  CE QUI SE LIT ENCORE, ET POURQUOI C EST UTILE. On va jusqu a la scene, on
+//  relit le dossier, le panneau de depot, les modes offerts, la pastille de
+//  cible et les lignes de Tankbelege avec leur 🗑 : c est la preuve que le
+//  droit est bien ouvert a ce profil et que l ecran offre le geste. Ce qui
+//  manque n est pas un droit, c est une porte vivante. Aucune de ces lectures
+//  n ecrit : le seul clic possible ici est celui du segment « ⛽ Tankbeleg »
+//  du panneau, qui ne change qu un etat de React — il fait paraitre la
+//  pastille « 🎯 n Baustelle(n) », et ce nombre est justement ce qu il faut
+//  dire, car un seul depot peut accrocher PLUSIEURS chantiers de la campagne.
+// ------------------------------------------------------------
+
+/** LA SCENE DU POSTFACH, LUE SANS RIEN POSER.
+ *  Rend `{ lu, hindernis }` : `hindernis` non nul quand l ecran n offre meme
+ *  pas la scene (le BLOCKED parle alors de cela), nul quand la scene est
+ *  complete (le BLOCKED parle alors de la porte de retour morte). */
+async function postfachLage(page, o) {
+  const wo = await zumPostfach(page, o);
+  if (!wo.ok) return { lu: wo.lu || wo.nav || null, hindernis: wo.grund };
+
+  const gewaehlt = await baustelleWaehlen(page, baustelleName("B01"));
+  if (!gewaehlt.ok) return { lu: { gewaehlt }, hindernis: `le dossier du chantier : ${gewaehlt.grund}` };
+  await warten(2000);
+
+  const panneau = await bisWahr(() => depotLesen(page), (x) => !!x && !!x.dateiEingabe, 25);
+  if (!panneau.wert) {
+    return { lu: { gewaehlt },
+      hindernis: "le panneau « ➕ DOKUMENT HINZUFÜGEN » n est pas rendu : kannSchreiben est faux"
+        + " (updateWeek absent, ou darfSchreiben(\"dateien\", kraftstoff) refuse)" };
+  }
+  const p = panneau.wert;
+  const modeTank = (p.modi || []).find((m) => m.label.startsWith("⛽"));
+  if (!modeTank) {
+    return { lu: { gewaehlt, panneau: p },
+      hindernis: `le panneau ne propose pas le mode « ⛽ Tankbeleg » (modes rendus : ${JSON.stringify((p.modi || []).map((m) => m.label))})` };
+  }
+  //  LE SEUL CLIC DE CETTE FONCTION, ET IL N ECRIT RIEN.
+  if (!modeTank.aktiv) {
+    await ev(page, () => {
+      const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+      const sek = [...document.querySelectorAll("section.sec")]
+        .find((x) => n((x.querySelector(".sec-n") || {}).innerText) === "➕");
+      const b = sek ? [...sek.querySelectorAll(".seg button")].find((x) => n(x.innerText).startsWith("⛽")) : null;
+      if (b) b.click();
+    });
+    await warten(700);
+  }
+  const nachModus = (await depotLesen(page)) || p;
+  const zielText = nachModus.ziel ? nachModus.ziel.text : null;
+  const zielZahl = Number((/(\d+)/.exec(zielText || "") || [])[1] || 0);
+
+  const tb = await tankbelegeLesen(page);
+  const mitPapierkorb = tb ? tb.zeilen.filter((z) => z.hatPapierkorb).length : 0;
+
+  return {
+    hindernis: null,
+    lu: {
+      dossier: gewaehlt.gewaehlt || baustelleName("B01"),
+      panneau: {
+        modi_angeboten: (nachModus.modi || []).map((m) => m.label),
+        nur_tankbeleg: (nachModus.modi || []).length === 1,
+        ziel: zielText,
+        ziel_titel: nachModus.ziel ? nachModus.ziel.titel : null,
+        ziele_gezaehlt: zielZahl,
+        zeitraum: (nachModus.zeitraum || []).filter((z) => z.art !== "file").map((z) => z.wert),
+        datei_eingabe: !!p.dateiEingabe,
+      },
+      tankbelege: tb ? { anzahl: tb.anzahl, chip: tb.chip, kpis: tb.kpis, zeilen: tb.zeilen.slice(0, 5) } : null,
+      papierkorb_knopf_gerendert: mitPapierkorb,
+      //  LA DIFFERENCE QUI FAIT TOUT LE VERDICT, ECRITE NOIR SUR BLANC.
+      recht_gelesen: "le mode ⛽ du panneau et le 🗑 des lignes sont rendus : canTank && kannSchreiben est VRAI pour ce profil",
+      tor_gemessen: "non : la porte de retour n a pas ete jouee, et elle ne peut pas aboutir (voir grund)",
+      nichts_geschrieben: "aucun fichier envoye, aucun champ de depot rempli, aucun 🗑 clique : le monde est intact",
+    },
+  };
+}
+
+/** LE MOTIF DU BLOCKED, EN TROIS POINTS, POUR LES DEUX FONCTIONS DU POSTFACH.
+ *  (a) ce que le depot ecrirait de neuf, en nommant les champs ;
+ *  (b) la precondition qui rendrait le geste jouable ;
+ *  (c) quel profil et quel geste la poseraient. */
+const postfachMotif = (lage, kopf) => {
+  const pan = (lage && lage.lu && lage.lu.panneau) || {};
+  const n = pan.ziele_gezaehlt || 0;
+  const dossier = (lage && lage.lu && lage.lu.dossier) || baustelleName("B01");
+  const betrag = TEMOIN_BETRAG.toFixed(2);
+  return [
+    kopf,
+    "(a) CE QUE LE DEPOT ECRIRAIT DE NEUF, ET QUE RIEN NE REPRENDRAIT :"
+      + ` un Beleg neuf dans state:fuelreq.belege[] — id, direkt:true, quelle:"postfach", belegBetrag ${betrag},`
+      + " dateiId, erfasstVon, createdAt a l horodatage du jour, von/bis (repository.js, ancre"
+      + " `async tankbelegDirektAnlegen(`) ; ET une attribution neuve dans state:tankbelegzuordnung[belegId]"
+      + " — note, modus, zrVon, zrBis, akteur (BaustellenPostfach.jsx, ancre `tankbelegMehrfachZuordnen({`) —"
+      + ` vers ${n ? n + " chantier(s)" : "le ou les chantiers"} que la pastille « ${pan.ziel || "🎯"} » annonce`
+      + ` pour l Einsatzzeitraum du dossier « ${dossier} » : ${betrag} € entrent dans leurs Kosten Kraftstoff`
+      + " et dans le `kraftstoffProBaustelle` que le Statistiker relit."
+      + " LE RETRAIT, LUI, N ECRIRAIT RIEN : `delTankbeleg` passe `{ belegId, akteur }` a"
+      + " `tankbelegDirektLoeschen` SANS le motif qu il vient pourtant de recevoir, et ce repository"
+      + " commence par `if (!clean(grund)) throw new Error(\"Grund ist Pflicht\")` — le maillon ① jette,"
+      + " le `catch` rend « Löschen fehlgeschlagen (Papierkorb) », et le maillon ③ `tankbelegAufheben`,"
+      + " qui couperait l attribution, n est jamais atteint. Le seul autre ecran qui detache un Tankbeleg,"
+      + " « ✕ Zuordnung aufheben » du LN-Management, perd son motif de la meme facon (ln/hooks.js, ancre"
+      + " `const tankbelegAufheben =`, contre le `if (!sauber(grund)) throw` du managementRepository)."
+      + ` A chaque lancement, ${betrag} € de plus resteraient sur un chantier de la campagne, et la marque`
+      + " de la recette portant l horodatage du lancement, aucun tour ne verrait ceux d avant.",
+    "(b) LA PRECONDITION QUI RENDRAIT LE GESTE JOUABLE : une piece que CE LOT fabrique, marque, et SAIT"
+      + " reprendre. Les deux premiers points sont deja tenus ; c est le troisieme qui manque, et il ne"
+      + " manque pas au monde, il manque a l app — que `delTankbeleg` passe son `belegGrund` a"
+      + " `tankbelegDirektLoeschen` comme il le passe deja a `tankbelegDateiLoeschen` et a"
+      + " `tankbelegAufheben`. Tant que ce maillon jette, aucune piece deposee par le Postfach n est"
+      + " reprenable par aucun ecran : il n existe donc AUCUN objet d essai sur lequel ce geste pourrait se"
+      + " jouer sans laisser de l argent dans le monde joue.",
+    "(c) QUI LA POSE : aucun profil de la campagne, et c est la le fait a rapporter. Ce n est pas une donnee"
+      + " qui manque, c est un motif perdu en chemin dans deux gestes d ecran : la correction va dans"
+      + " src/modules/dateien/components/BaustellenPostfach.jsx (ancre `const delTankbeleg =`) et dans"
+      + " src/modules/ln/hooks.js (ancre `const tankbelegAufheben =`) — decision de conception, elle reste"
+      + " au pupitre. Une fois faite, ce lot redevient autonome : il depose sa piece marquee, la relit, la"
+      + " reprend lui-meme, et son vert depend du succes RELU de ce retrait. En attendant, une piece laissee"
+      + " par un tour precedent ne se retire que hors ecran (son entree de state:tankbelegzuordnung, puis son"
+      + " Beleg dans state:fuelreq) : geste de pupitre.",
+  ].join(" ");
+};
 
 // ------------------------------------------------------------
 //  LIRE UN ECRAN DU FUHRPARK EN NUR-LESEN.
@@ -919,7 +1296,7 @@ async function parameterSpielen(page, o, stand) {
   //  entre la frappe et la tabulation, une sortie de la recette laisserait une
   //  valeur posee sans que rien ne sache la remettre.
   stand.adresse = { baustelle: ziel.baustelle, alt: altAdresse, gesetzt: neuAdresse };
-  const gesetzt = await adresseSchreiben(page, ziel.i, neuAdresse);
+  const gesetzt = await adresseSchreiben(page, ziel.i, neuAdresse, ziel.baustelle);
   if (!gesetzt.ok) {
     // Rien n est parti : le champ n a pas accepte la frappe.
     stand.adresse = null;
@@ -1285,7 +1662,8 @@ export const GESTE = {
         kopf: a.kopf, kopfZahl: a.kopfZahl, kopfStimmt,
         anzahl: a.anzahl,
         summen: a.summen,
-        sortiert: true,
+        // Recompte, jamais ecrit en dur : c est la mesure qui a decide du vert.
+        sortiert,
         absolute: werte.slice(0, 10),
         ohneBegruendung: a.posten.filter((p) => p.ohneBegruendung).map((p) => ({ wer: p.wer, differenz: p.differenz, text: p.ohneText })),
         mitNotiz: a.posten.filter((p) => !p.ohneBegruendung).slice(0, 6).map((p) => ({ wer: p.wer, baustelle: p.baustelle, vorschlag: p.vorschlag, gesendet: p.gesendet, differenz: p.differenz, notiz: p.notiz })),
@@ -1317,6 +1695,15 @@ export const GESTE = {
   //  TOUS les Einsatz sont « ohne Route », le geste rend BLOCKED en le disant :
   //  l enregistrement est valide, mais la route que la fiche decrit n a pas ete
   //  calculee, et ce n est pas l application qui a failli.
+  //
+  //  ET IL NE BRULE JAMAIS UNE SECONDE SEMAINE. Le garde `verbrannteWochen` ne
+  //  captait que l ECHEC du tour d avant ; sur le chemin du SUCCES il etait
+  //  vide, et le geste consommait une semaine de campagne DE PLUS a chaque
+  //  rejeu — N rejeux = N entrees `state:fuelwk`, sur de l argent, sans aucune
+  //  porte de retour. Des qu une semaine du tableau porte de VRAIS kilometres
+  //  (`mitKilometern`), le fait que ce geste pose est deja pose : la recette ne
+  //  clique pas et rend BLOCKED. Et ce que l ecriture laisse malgre tout dans
+  //  le monde est declare dans `lu.saat_bleibt`, sur TOUS les chemins.
   // ----------------------------------------------------------
   "kraftstoff-auswertung-berechnen": async (page, o) => {
     const wo = await zurAuswertung(page, o, 1, "↔");
@@ -1340,35 +1727,132 @@ export const GESTE = {
       //  la Summe du mois et la barre « X % verbraucht ». Ordre du 13.09 :
       //  « ne pas effacer les donnees de test ».
       return { statut: "BLOCKED",
-        lu: { wochen: zeilen.length, berechnet: zeilen.length, letzte: zeilen.slice(-3) },
+        lu: { wochen: zeilen.length, berechnet: zeilen.length, letzte: zeilen.slice(-3), nichts_geschrieben: true, saat_bleibt: null },
         grund: `les ${zeilen.length} semaines du tableau sont DEJA calculees : « ↻ neu » ecraserait le releve d une semaine de la campagne`
           + " (calcFuelWeek remplace state:fuelwk[wt] sans garder l ancien, et une route manquante y ecrit 0,0 km)."
           + " Le geste demande une semaine encore non calculee ; il reste au pupitre (ordre du 13.09)" };
     }
-    const ziel = offen[offen.length - 1];
-    const neuRechnung = true;
+    //  UNE SEMAINE SANS EINSATZ « MIT AUTO » N EST PAS UNE MESURE — ET ELLE
+    //  ABIME LA FONCTION SUIVANTE. Le tableau depasse la campagne (l horloge
+    //  de test est au 07.10, la derniere ligne allait au 18.10) ; sur une
+    //  telle semaine `calcFuelWeek` n a aucune route a demander et ecrit un
+    //  enregistrement a zero dont le `proTag` est vide. Les trois colonnes
+    //  cesseraient d afficher « – », la relecture dirait « berechnet », et le
+    //  vert dirait qu une route a ete calculee alors qu il n y avait rien a
+    //  calculer. Pire : ce releve ne compte dans aucun mois (`const monthSum=`,
+    //  branche `if(pt)` sans aucun jour du mois), ce qui laissait la section « M »
+    //  vide et rendait `kraftstoff-whatsapp-bericht` injouable au second tour.
+    //
+    //  ET D ABORD : ON NE BRULE PAS UNE SECONDE SEMAINE POUR REAPPRENDRE LA
+    //  MEME CHOSE. Si un tour precedent a deja calcule une semaine qui avait
+    //  des Einsatze « mit Auto » et n a rendu aucun kilometre, le verdict est
+    //  connu et il ne change pas : on le relit et on le rend, sans ecrire.
+    //  C est ce qui rend ce geste REJOUABLE — voir `verbrannteWochen`.
+    const verbrannt = verbrannteWochen(zeilen);
+    if (verbrannt.length) {
+      const v = verbrannt[verbrannt.length - 1];
+      return { statut: "BLOCKED",
+        lu: { ausTourVorher: true, verbrannt: verbrannt.map((z) => ({ woche: z.woche, einsaetze: z.einsaetze, km: z.km, kosten: z.kosten })),
+          offen_mit_autos: offeneMitAutos(zeilen).map((z) => ({ woche: z.woche, einsaetze: z.einsaetze })),
+          nichts_geschrieben: true, saat_bleibt: null,
+          nicht_angefasst: "aucun clic : la recette n a rien ecrit a ce tour" },
+        grund: verbranntGrund(v) };
+    }
+    const mitAutos = offeneMitAutos(zeilen);
+    //  ET LE FAIT EST-IL DEJA POSE ? — LE GARDE QUI MANQUAIT SUR LE CHEMIN DU
+    //  SUCCES. `verbrannteWochen` ne captait que l ECHEC. Quand le tour
+    //  precedent avait REUSSI (km > 0), le garde etait vide, `offeneMitAutos`
+    //  rendait une semaine NEUVE, et la recette brulait UNE SEMAINE DE
+    //  CAMPAGNE DE PLUS a chaque rejeu : N rejeux = N entrees `state:fuelwk`,
+    //  sur de l argent, sans aucune porte de retour (verifie dans src/ :
+    //  `export async function calcFuelWeek` REMPLACE, `computeFuel` AJOUTE,
+    //  rien n efface). C est « rejouer ecrase et duplique », en pire : ici le
+    //  rejeu CONSOMME.
+    //
+    //  POURQUOI BLOCKED ET PAS PASS. Le fait relu n a pas ete pose par CE
+    //  tour, et rien a l ecran ne dit qui l a pose — la campagne ou un
+    //  lancement precedent. Un PASS le presenterait comme le resultat du geste
+    //  joue a l instant : c est exactement le faux vert du rejeu. On rend donc
+    //  BLOCKED, on NE CLIQUE PAS, et on dit au pupitre ce qu il faut pour
+    //  remesurer.
+    const schonGerechnet = mitKilometern(zeilen);
+    if (schonGerechnet.length) {
+      const d = schonGerechnet[schonGerechnet.length - 1];
+      return { statut: "BLOCKED",
+        lu: { ausTourVorher: true,
+          schon_gerechnet: schonGerechnet.map((z) => ({ woche: z.woche, einsaetze: z.einsaetze, km: z.km, liter: z.liter, kosten: z.kosten })),
+          offen_mit_autos: mitAutos.map((z) => ({ woche: z.woche, einsaetze: z.einsaetze })),
+          nichts_geschrieben: true,
+          saat_bleibt: null,
+          nicht_angefasst: "aucun clic : la recette n a rien ecrit a ce tour" },
+        grund: `le fait que ce geste pose est DEJA pose dans le monde : la semaine ${d.woche} porte ${d.km} km,`
+          + ` ${d.liter} l et ${d.kosten} et son bouton dit « ↻ neu ». Calculer une AUTRE semaine consommerait une`
+          + " semaine de campagne de plus, definitivement : aucun ecran de l app ne retire une entree de"
+          + " state:fuelwk (KraftstoffView n offre que « ↻ neu », qui REMPLACE ; FinanzenView que son computeFuel,"
+          + " qui AJOUTE). Et un vert pose sur un releve que CE tour n a pas ecrit dirait le contraire de ce qui"
+          + " s est passe. POUR REMESURER LA FONCTION : effacer les cles de state:fuelwk dans le magasin du monde"
+          + " joue (geste de pupitre, aucun ecran ne le fait), ou poser a la Planung une semaine neuve"
+          + " portant des Schichten « mit Auto » et rejouer sur un monde ou aucune semaine n a encore roule" };
+    }
 
-    const klick = await wochenKnopf(page, ziel.i, 0);
-    if (!klick.ok) return { statut: "BLOCKED", lu: { ziel, klick }, grund: `le bouton de calcul de la semaine ${ziel.woche} : ${klick.grund}` };
+    if (!mitAutos.length) {
+      return { statut: "BLOCKED",
+        lu: { wochen: zeilen.length, nichts_geschrieben: true, saat_bleibt: null,
+          offen: offen.map((z) => ({ woche: z.woche, einsaetze: z.einsaetze })) },
+        grund: `les ${offen.length} semaine(s) encore ouverte(s) du tableau ne portent AUCUN Einsatz « mit Auto »`
+          + " (colonne « Auto-Einsätze » a 0) : calcFuelWeek n y aurait aucune route a demander et ecrirait un"
+          + " enregistrement a zero, au proTag vide, qui ne prouve pas la fonction de la fiche et ne compte dans"
+          + " aucun mois (App.jsx : monthSum, branche `if(pt)`)."
+          + " Precondition : une semaine de la campagne encore non calculee portant des Schichten « mit Auto »"
+          + " — elle se pose a la Planung (profil dispo / einsatzleiter : un Einsatz coche « mit Auto »)" };
+    }
+    const ziel = mitAutos[mitAutos.length - 1];
 
-    // On attend le FAIT : le bouton quitte l etat « berechne … » ET la ligne
-    // porte des chiffres. Le calcul interroge une route par Einsatz : large.
-    const nach = await bisWahr(
-      async () => {
-        const t = await wochenLesen(page);
-        const z = t && t.zeilen[ziel.i];
-        return z ? { z, laeuft: !!(z.knopfRechnen && z.knopfRechnen.zu) } : null;
-      },
-      (x) => x && !x.laeuft && x.z.berechnet, 240, 1500);
-    const toasts = await toastsSammeln(page, 3);
-    const schreib = await schreibungenAbwarten(page, 60);
+    //  LE GESTE QUI ECRIT NE SE TAIT SUR AUCUN CHEMIN.
+    //  L ecriture EST l acte principal de cette fonction, et elle ne se defait
+    //  pas. La declaration de ce qui reste pose voyage donc avec le verdict —
+    //  PASS, FAIL et BLOCKED compris — parce que c est la seule chose qui dira
+    //  demain ce que cette recette a laisse dans le monde VT2609. Elle est
+    //  armee AVANT le clic : si la porte ecrit puis que l ecran ne redit rien,
+    //  la trace existe quand meme.
+    const saatBleibt = {
+      schluessel: `state:fuelwk["${ziel.woche}"]`,
+      bleibt_im_welt: true,
+      einsaetze_mit_auto: ziel.einsaetze,
+      warum_keine_ruecknahme: "aucun ecran de l app ne retire une entree de state:fuelwk : KraftstoffView n offre"
+        + " que « ↻ neu » (qui REMPLACE) et FinanzenView que son computeFuel (qui AJOUTE). La porte de retour a"
+        + " ete cherchee avant de poser ; elle n existe pas",
+      wirkt_auch_auf: "buildGeld du Cockpit (`buildGeld(data,fin,{fuelwk`), le cout carburant de la semaine dans"
+        + " PlanEdit et les chiffres Kraftstoff de FinanzenView",
+      ruecknahme_von_hand: `effacer la cle « ${ziel.woche} » de state:fuelwk dans le magasin du monde joue`
+        + " — geste de pupitre, aucun ecran ne le fait",
+      nur_einmal: "une seule semaine par monde : le garde `mitKilometern` empeche le tour suivant d en consommer une autre",
+    };
 
-    const z = nach.wert ? nach.wert.z : null;
+    const lauf = await wocheRechnen(page, ziel);
+    if (!lauf.klick || !lauf.klick.ok) {
+      //  LE CLIC N A PAS PORTE : rien n est parti, la declaration le dit.
+      return { statut: "BLOCKED", lu: { ziel, klick: lauf.klick || null, nichts_geschrieben: true, saat_bleibt: null }, grund: lauf.grund };
+    }
+    const toasts = lauf.toasts || { alle: [], fehler: [], warnungen: [] };
+    const schreib = lauf.schreib;
+    const z = lauf.z;
     if (!z || !z.berechnet) {
-      return { statut: "FAIL", lu: { vorher: ziel, nachher: z, toasts: toasts.alle, schreib },
-        grund: `la semaine ${ziel.woche} a ete envoyee au calcul mais ses colonnes km / Liter / Kosten restent « – » apres 240 s` };
+      //  LE CLIC EST PARTI ET L ECRAN NE REDIT RIEN : la porte a pu ecrire
+      //  quand meme. C est le chemin ou la declaration compte LE PLUS.
+      return { statut: "FAIL", lu: { vorher: ziel, nachher: z, toasts: toasts.alle, schreib, saat_bleibt: saatBleibt, saat_ungewiss: true }, grund: lauf.grund };
     }
     const knopfWort = z.knopfRechnen ? z.knopfRechnen.text : "";
+    //  POURQUOI CE MOTIF ALLEMAND EST LE SEUL QU ON S AUTORISE, ET SA PREUVE.
+    //  Le toast vient de src/lib/geld.js, ancre `export async function
+    //  calcFuelWeek`, derniere ligne : `toast&&toast(\`Kraftstoff ${...}: ...
+    //  ${fails} ohne Route\`)`. C est un gabarit COMPOSE a l execution : le
+    //  `toastText` de src/legacy/App.jsx le passe bien a `tt()`, mais tt() ne
+    //  traduit que des cles du dictionnaire et rend tel quel ce qu il n y
+    //  trouve pas. Verifie le 23.09 : aucune cle de src/i18n.auto.js ne
+    //  contient « ohne Route » hormis « Strecke(n) ohne Route — km ggf.
+    //  unvollständig », qui est le texte du RAPPORT WhatsApp, pas ce toast.
+    //  Ces deux mots survivent donc aux six etages de langue.
     const toastRechnung = toasts.alle.find((t) => /Kraftstoff/i.test(t.text) && /km/.test(t.text));
 
     //  « 0.0 » N EST PAS « – », ET CE N EST PAS UNE MESURE.
@@ -1385,7 +1869,8 @@ export const GESTE = {
       return { statut: "BLOCKED",
         lu: { woche: z.woche, vorher: { km: ziel.km, liter: ziel.liter, kosten: ziel.kosten },
           nachher: { km: z.km, liter: z.liter, kosten: z.kosten, einsaetze: z.einsaetze },
-          toast: toastRechnung ? toastRechnung.text : null, ohne_route: ohneRoute, schreibungen: schreib },
+          toast: toastRechnung ? toastRechnung.text : null, ohne_route: ohneRoute, schreibungen: schreib,
+          saat_bleibt: saatBleibt },
         grund: `la semaine ${z.woche} a bien ete calculee mais AUCUNE route n a ete rendue`
           + ` (${ohneRoute}/${einsaetze || "?"} « ohne Route », km lu « ${z.km} ») :`
           + " l enregistrement vaut 0,0 km / 0,0 l / 0,00 € — le geocodeur ou les adresses de chantier manquent,"
@@ -1396,7 +1881,16 @@ export const GESTE = {
       statut: "PASS",
       lu: {
         woche: z.woche,
-        neu_berechnet: neuRechnung,
+        //  MESURE, PAS LITTERAL. `neu_berechnet: true` etait ecrit en dur dans
+        //  un rapport de preuve : vrai par construction (garde de
+        //  `wocheRechnen`), mais un rapport ne doit porter que ce qui a ete LU.
+        //  Le fait se lit a l ecran : les trois colonnes quittent « – » et le
+        //  bouton passe de « berechnen » a « ↻ neu ».
+        neu_berechnet: {
+          spalten_vorher: { km: ziel.km, liter: ziel.liter, kosten: ziel.kosten },
+          war_offen: !ziel.berechnet,
+          ist_berechnet: !!z.berechnet,
+        },
         vorher: { km: ziel.km, liter: ziel.liter, kosten: ziel.kosten, knopf: ziel.knopfRechnen ? ziel.knopfRechnen.text : "" },
         nachher: { km: z.km, liter: z.liter, kosten: z.kosten, einsaetze: z.einsaetze, knopf: knopfWort },
         // Le bouton dit « ↻ neu » des qu un enregistrement existe : c est la
@@ -1406,6 +1900,10 @@ export const GESTE = {
         ohne_route: toastRechnung && /ohne Route/i.test(toastRechnung.text) ? toastRechnung.text : null,
         fehler_toasts: toasts.fehler.map((t) => t.text),
         schreibungen: schreib,
+        //  CE QUE CE VERT LAISSE DANS LE MONDE. Un PASS n exempte pas de le
+        //  dire : la semaine calculee reste, et personne ne peut la retirer
+        //  depuis un ecran.
+        saat_bleibt: saatBleibt,
       },
     };
   },
@@ -1424,37 +1922,160 @@ export const GESTE = {
   //  null et le bouton ne peut qu avertir), et le « Kopieren » doit laisser
   //  son toast — le presse-papiers n etant pas lisible, c est son seul effet
   //  mesurable.
+  //
+  //  CE QUE LE SECOND TOUR A APPRIS (17.09). Le geste rendait BLOCKED « aucun
+  //  mois du selecteur ne porte de semaine calculee » avec, sous les yeux, une
+  //  semaine bel et bien calculee : « 12.10-18.10.26 ». Cette semaine-la est
+  //  posterieure a l horloge de test (07.10) et ne porte aucun Einsatz
+  //  « mit Auto » ; son releve vaut 0,0 km et son `proTag` est VIDE, si bien
+  //  qu il ne compte dans aucun mois (`const monthSum=`, branche `if(pt)`
+  //  sans aucun jour du mois : `treffer` reste faux). La recette avait
+  //  donc a la fois rapporte une semaine qui ne mesure rien et exige un mois
+  //  qu elle venait elle-meme de rendre impossible. Elle choisit desormais la
+  //  derniere semaine CALCULEE QUI A ROULE, et, si aucune n existe, elle SEME
+  //  la sienne en calculant une semaine encore ouverte qui porte des Einsatze
+  //  — une case vide qu on remplit, jamais un releve qu on ecrase.
   // ----------------------------------------------------------
   "kraftstoff-whatsapp-bericht": async (page, o) => {
     const wo = await zurAuswertung(page, o, 1, "↔");
     if (!wo.ok) return { statut: "BLOCKED", lu: wo.lu || wo.nav || null, grund: wo.grund };
 
-    const t = await bisWahr(() => wochenLesen(page), (x) => !!x && x.da && x.anzahl > 0, 25);
-    if (!t.wert || !t.wert.anzahl) {
-      return { statut: "BLOCKED", lu: t.wert, grund: "le tableau des semaines est vide : aucune ligne ne porte le bouton « 📲 Bericht »" };
+    const tabelleLesen = async () => {
+      const r = await bisWahr(() => wochenLesen(page), (x) => !!x && x.da && x.anzahl > 0, 25);
+      return r.wert && r.wert.anzahl ? r.wert : null;
+    };
+    let tab = await tabelleLesen();
+    if (!tab) {
+      return { statut: "BLOCKED", lu: null, grund: "le tableau des semaines est vide : aucune ligne ne porte le bouton « 📲 Bericht »" };
     }
-    const berechnet = t.wert.zeilen.filter((z) => z.berechnet);
-    if (!berechnet.length) {
-      return { statut: "BLOCKED", lu: { zeilen: t.wert.zeilen.slice(0, 4) },
-        grund: "aucune semaine n est calculee : sans enregistrement, sendWA rend le toast « Erst berechnen — keine Daten » et n ouvre rien"
-          + " (la fonction kraftstoff-auswertung-berechnen doit avoir joue avant)" };
+
+    //  LA TRACE DE CE QUE CE GESTE FAIT AU MONDE — SUR TOUS LES CHEMINS.
+    //  Depuis le 23.09, la reponse est « rien » : ce geste n ecrit plus nulle
+    //  part (voir plus bas, il ne seme plus sa semaine). `spur` reste, et il
+    //  le DIT sur chaque sortie plutot que de se taire : `geschrieben` a faux
+    //  est une mesure, pas une absence de mesure. Il porte aussi la liste des
+    //  semaines deja calculees, que le pupitre lit pour savoir ce que les
+    //  tours d avant ont laisse.
+    const spur = { geschrieben: false, semence: null, saat_bleibt: null, berechnete_wochen: [] };
+    const spurAuffrischen = () => {
+      spur.berechnete_wochen = tab.zeilen.filter((z) => z.berechnet)
+        .map((z) => ({ woche: z.woche, einsaetze: z.einsaetze, km: z.km, kosten: z.kosten }));
+    };
+    const mitSpur = (lu) => ({ ...(lu || {}), spur });
+    spurAuffrischen();
+    /** Les semaines qui portent VRAIMENT des kilometres. Une semaine calculee a
+     *  0,0 km (aucun Einsatz « mit Auto », ou aucune route rendue) fait un
+     *  rapport de semaine qui passe tous les motifs sans rien mesurer, et elle
+     *  ne compte dans aucun mois — voir `offeneMitAutos`. */
+    const mitZahlen = (x) => mitKilometern(x.zeilen);
+
+    //  CE GESTE NE SEME PLUS RIEN, ET C EST LE CHANGEMENT DU 23.09.
+    //
+    //  Il lui faut une semaine CHIFFREE pour que le rapport ait quelque chose
+    //  a dire (`moBericht` rend null sans elle : `if(!s.n)return null`). Quand
+    //  il n en trouvait pas, il s en fabriquait une : il cliquait
+    //  « berechnen » sur une semaine encore ouverte de la campagne. Cette
+    //  semence etait posee EN CONNAISSANCE DE CAUSE — la recette ecrivait
+    //  elle-meme, dans `warum_keine_ruecknahme`, que la porte de retour avait
+    //  ete cherchee et qu elle n existait pas — puis le chemin continuait et
+    //  pouvait finir en PASS.
+    //
+    //  DEUX RAISONS DE NE PLUS LE FAIRE, ET ELLES SE SUFFISENT CHACUNE.
+    //  ① Ce n est pas l acte que la fiche mesure. La fiche demande le rapport
+    //     WhatsApp ; calculer une semaine est la fiche VOISINE. Un geste ne
+    //     fabrique pas sa precondition en jouant un autre acte sur le monde.
+    //  ② L ecriture est irreversible : aucun ecran ne retire une entree de
+    //     `state:fuelwk` (KraftstoffView n offre que « ↻ neu », qui REMPLACE,
+    //     et FinanzenView que son `computeFuel`, qui AJOUTE), et ce releve
+    //     pese ailleurs — `buildGeld(data,fin,{fuelwk` du Cockpit, le cout
+    //     carburant de la semaine dans PlanEdit, les chiffres de FinanzenView.
+    //     Une semaine de campagne brulee ne revient pas.
+    //  La difference avec `kraftstoff-auswertung-berechnen`, qui ecrit le meme
+    //  magasin et garde son PASS, tient en une phrase : la-bas, calculer EST
+    //  l acte que la fiche demande de jouer.
+    //
+    //  CE QUI REMPLACE LA SEMENCE : un BLOCKED qui nomme sa precondition. Le
+    //  geste savait deja l ecrire deux lignes plus bas, quand aucune semaine
+    //  ouverte ne portait d Einsatz « mit Auto » ; il l ecrit maintenant dans
+    //  les deux cas. Et il continue de distinguer les semaines DEJA brulees
+    //  par un tour precedent (`verbrannteWochen`), pour que le pupitre sache
+    //  ce qui traine dans le monde sans que la recette y ajoute quoi que ce
+    //  soit.
+    if (!mitZahlen(tab).length) {
+      const verbrannt = verbrannteWochen(tab.zeilen);
+      const offen = offeneMitAutos(tab.zeilen);
+      const precondition = "PRECONDITION : une semaine de la campagne CALCULEE ET CHIFFREE (des kilometres, pas un"
+        + " releve a 0,0 km). Elle se pose en deux temps, et aucun des deux n appartient a ce geste :"
+        + " ① a la Planung, des Schichten « mit Auto » sur une semaine ouverte — profil dispo ou einsatzleiter,"
+        + " case « mit Auto » de la Schicht ; ② puis le bouton « berechnen » de la ligne de cette semaine dans"
+        + " Kraftstoff › Auswertung — profil kraftstoff, c est la fonction voisine du document"
+        + " `kraftstoff-auswertung-berechnen`, dont c est precisement l acte mesure."
+        + " CE GESTE NE LA POSE PLUS LUI-MEME : calculer une semaine ecrit `state:fuelwk[<semaine>]` et aucun ecran"
+        + " ne retire cette entree (« ↻ neu » REMPLACE, `computeFuel` AJOUTE) ; elle pese ensuite sur le Cockpit"
+        + " (`buildGeld(data,fin,{fuelwk`), sur PlanEdit et sur FinanzenView. Une semaine de campagne brulee pour"
+        + " s ouvrir une porte est une destruction, pas une precondition.";
+      if (verbrannt.length) {
+        //  UN TOUR PRECEDENT A DEJA BRULE UNE SEMAINE : on le DIT, on ne
+        //  recommence pas. Ce residu ne vient plus de ce geste, mais il est
+        //  dans le monde et le pupitre doit le lire.
+        return { statut: "BLOCKED",
+          lu: mitSpur({ ausTourVorher: true,
+            verbrannt: verbrannt.map((z) => ({ woche: z.woche, einsaetze: z.einsaetze, km: z.km, kosten: z.kosten })),
+            nicht_angefasst: "aucun clic : la recette n a rien ecrit a ce tour",
+            rest_aus_tour_vorher: "ces semaines calculees a 0,0 km ont ete posees par un lancement precedent de ce lot,"
+              + " avant la regle du 23.09 ; aucun ecran ne les retire, elles restent au pupitre" }),
+          grund: `${verbranntGrund(verbrannt[verbrannt.length - 1])}. Sans semaine chiffree, moBericht rend null`
+            + " (`if(!s.n)return null`) et le bouton du mois ne peut qu avertir (`Erst berechnen — keine Daten`). "
+            + precondition };
+      }
+      return { statut: "BLOCKED",
+        lu: mitSpur({
+          zeilen: tab.zeilen.map((z) => ({ woche: z.woche, einsaetze: z.einsaetze, km: z.km, berechnet: z.berechnet })),
+          offene_mit_autos: offen.map((z) => ({ woche: z.woche, einsaetze: z.einsaetze })),
+          nicht_angefasst: "aucun clic : la recette n a rien ecrit a ce tour",
+        }),
+        grund: "aucune semaine du tableau ne porte de kilometres : sans enregistrement chiffre, `moBericht` rend null"
+          + " (`if(!s.n)return null`) et `sendWA` ne fait qu avertir (`Erst berechnen — keine Daten`)."
+          + (offen.length
+            ? ` ${offen.length} semaine(s) encore ouverte(s) portent des Einsatz « mit Auto » (`
+              + offen.map((z) => `${z.woche} : ${z.einsaetze}`).join(" · ")
+              + ") : il ne manque que leur calcul. "
+            : " Aucune semaine encore ouverte ne porte d Einsatz « mit Auto ». ")
+          + precondition };
     }
-    const zeile = berechnet[berechnet.length - 1];
+    const zahlreich = mitZahlen(tab);
+    //  ON RAPPORTE LA SEMAINE QUI A ROULE, pas la derniere ligne du tableau :
+    //  un rapport de 0,0 km satisfait tous les motifs (« 0.0 km », « 0,00 € »)
+    //  sans rien prouver du message que la fiche decrit (km, litres, €,
+    //  comparaison a la semaine precedente).
+    const zeile = zahlreich[zahlreich.length - 1];
 
     await wodkaSetzen(page);
     try {
       // ① Le rapport de la SEMAINE.
-      const klick = await wochenKnopf(page, zeile.i, 1);
-      if (!klick.ok) return { statut: "BLOCKED", lu: { zeile, klick }, grund: `le bouton « 📲 Bericht » de la semaine ${zeile.woche} : ${klick.grund}` };
+      //  Ce clic n ecrit rien (`sendWA` ne fait qu ouvrir WhatsApp), mais il
+      //  DECIDE de quelle semaine parle le message, et le verdict se joue
+      //  ensuite sur `msgW.includes(zeile.woche)` : un rang qui a glisse
+      //  rapporterait la voisine et rendrait un rouge parfaitement faux. On
+      //  relit donc le tag dans le meme evaluate que le clic.
+      const klick = await wochenKnopf(page, zeile.i, 1, zeile.woche);
+      if (!klick.ok) return { statut: "BLOCKED", lu: mitSpur({ zeile, klick }), grund: `le bouton « 📲 Bericht » de la semaine ${zeile.woche} : ${klick.grund}` };
       const rufeW = await bisWahr(() => wodkaLesen(page), (x) => Array.isArray(x) && x.length > 0, 12);
       const toastsW = await toastsSammeln(page, 3);
       if (!rufeW.ok) {
-        return { statut: "FAIL", lu: { zeile, toasts: toastsW.alle },
+        return { statut: "FAIL", lu: mitSpur({ zeile, toasts: toastsW.alle }),
           grund: "« 📲 Bericht » a ete clique et aucune adresse n a ete ouverte (window.open jamais appele)"
             + (toastsW.warnungen.length ? ` — l ecran a rendu : ${toastsW.warnungen.map((x) => x.text).join(" / ")}` : "") };
       }
       const urlW = rufeW.wert[0].url;
       const msgW = waTextVon(urlW);
+      //  LES MARQUES DU RAPPORT DE SEMAINE.
+      //  Aucune ne cite un mot allemand : tout le message passe par `tt()`
+      //  depuis Q23, SAUF le nom de la maison, « KW », « km », « l », « % » et
+      //  les chiffres — les termes que le garde i18n laisse tels quels. On ne
+      //  pese donc QUE ces invariants, et le lot reste juste quel que soit
+      //  l etage de langue du profil qui le joue.
+      const kostenZahl = zahl(zeile.kosten);
       const wochenMarken = {
         haus: /JOSAN-BAHNBETRIEB/.test(msgW),
         kw: /\bKW \d{2}\b/.test(msgW),
@@ -1462,8 +2083,16 @@ export const GESTE = {
         liter: /\d+[.,]\d+ l\b/.test(msgW),
         wa: /^https:\/\/wa\.me\//.test(urlW),
         monatszeile: /📅/.test(msgW),
+        //  Le tag de la semaine, maintenant qu il se lit sans son etiquette
+        //  d anomalie (voir `wochenLesen`) : l ecran du tableau contre l ecran
+        //  du message, sur la MEME piece.
         woche: msgW.includes(zeile.woche),
-        betrag: hatBetrag(msgW, zahl(zeile.kosten)),
+        //  Le montant relu dans la cellule « Kosten » de la meme ligne, au
+        //  format d `euro()` et quel que soit le blanc devant le € — c est le
+        //  recoupement ecran contre ecran qui coute le moins et prouve le plus.
+        //  Il n a de sens que si la cellule porte un nombre : la semaine
+        //  choisie a roule, mais on ne pese jamais un « 0,00 € » par defaut.
+        betrag: kostenZahl != null && kostenZahl > 0 ? hatBetrag(msgW, kostenZahl) : null,
       };
 
       // ② Le rapport du MOIS.
@@ -1511,9 +2140,19 @@ export const GESTE = {
         return { ok: false, grund: "aucun mois du selecteur ne porte de semaine calculee", liste };
       })();
       if (!monatsWahl.ok) {
-        return { statut: "BLOCKED", lu: { woche: { zeile: zeile.woche, marken: wochenMarken }, monatsWahl },
+        //  CE BLOCKED A CHANGE DE SENS. Tant que la recette choisissait la
+        //  DERNIERE ligne du tableau, il disait seulement qu elle avait
+        //  calcule une semaine vide. Maintenant que la semaine rapportee est
+        //  TROUVEE dans le monde et qu elle a roule, un selecteur toujours
+        //  vide voudrait dire que l ecran contredit son propre tableau : on le
+        //  dit avec les chiffres sous les yeux, pour que le pupitre puisse
+        //  trancher sans rejouer.
+        return { statut: "BLOCKED",
+          lu: mitSpur({ woche: { zeile: zeile.woche, km: zeile.km, marken: wochenMarken }, monatsWahl }),
           grund: `le rapport du MOIS n est pas jouable : ${monatsWahl.grund}`
-            + " — sans mois calcule, moBericht rend null et le bouton ne peut qu avertir (App.jsx : sendWA)" };
+            + ` — alors que la semaine « ${zeile.woche} » porte ${zeile.km} km dans le meme tableau ;`
+            + " sans mois calcule, moBericht rend null (`if(!s.n)return null`) et le bouton ne peut qu avertir"
+            + " (`Erst berechnen — keine Daten`)" };
       }
       const klickM = await ev(page, () => {
         const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
@@ -1566,11 +2205,30 @@ export const GESTE = {
       ]);
       const neueToastsK = toastsK.alle.filter((x) => !schonGesehen.has(`${x.typ}|${x.text}`));
 
-      const wochenOk = wochenMarken.wa && wochenMarken.haus && wochenMarken.kw && wochenMarken.km;
+      //  CE QUI PESE, ET POURQUOI CHAQUE MARQUE Y EST ENTREE.
+      //  Le verdict ne tenait qu a `wa`, `haus`, `kw`, `km` : le montant, les
+      //  litres, la ligne du mois et le tag etaient calcules puis JETES. Sur
+      //  une semaine a 0,0 km, `km` valait deja vrai — le motif `\d+[.,]\d+ km`
+      //  avale « 0.0 km ». Maintenant que la semaine choisie a roule, chacune
+      //  de ces marques est un fait de l ecran a recouper, et pas une opinion :
+      //  `betrag` relit la cellule « Kosten » de la meme ligne, `liter` la
+      //  ligne « ⛽ … l » que le gabarit ecrit toujours, `monatszeile` la ligne
+      //  « 📅 » que Q23 a rendue obligatoire (les trois branches de
+      //  `monatsZeile` en posent une), `woche` le tag du tableau.
+      //  `betrag` vaut `null` quand la cellule ne porte pas de nombre : on ne
+      //  pese pas ce qu on n a pas lu, et on ne l appelle pas vrai non plus.
+      const mussStimmen = ["wa", "haus", "kw", "km", "liter", "monatszeile", "woche"];
+      const fehlende = mussStimmen.filter((k) => !wochenMarken[k]);
+      if (wochenMarken.betrag === false) fehlende.push("betrag");
+      const wochenOk = !fehlende.length;
       if (!wochenOk) {
-        return { statut: "FAIL", lu: { url_anfang: urlW.slice(0, 60), nachricht: msgW.slice(0, 400), marken: wochenMarken, monat },
-          grund: "l adresse ouverte par « 📲 Bericht » ne porte pas le message attendu (maison, KW, km) : "
-            + JSON.stringify(wochenMarken) };
+        return { statut: "FAIL",
+          lu: mitSpur({ url_anfang: urlW.slice(0, 60), nachricht: msgW.slice(0, 400), marken: wochenMarken,
+            fehlende, kosten_im_tableau: zeile.kosten, km_im_tableau: zeile.km, monat }),
+          grund: `l adresse ouverte par « 📲 Bericht » de la semaine ${zeile.woche} ne porte pas le message attendu ;`
+            + ` marques absentes : ${fehlende.join(", ")} — lu : ${JSON.stringify(wochenMarken)}`
+            + (fehlende.includes("betrag")
+              ? ` (la cellule « Kosten » de la ligne dit « ${zeile.kosten} » et le message ne le reprend pas)` : "") };
       }
       //  LES TROIS PORTES SONT JOUEES : LES TROIS PESENT.
       //  Le verdict ne tenait qu a la semaine. Un mois qui n ouvre rien — le
@@ -1578,22 +2236,22 @@ export const GESTE = {
       //  laissaient le vert intact, alors que ce sont les deux sorties que la
       //  Chefin recoit vraiment.
       if (!klickM.ok) {
-        return { statut: "FAIL", lu: { woche: { zeile: zeile.woche, marken: wochenMarken }, monat, monatsWahl },
+        return { statut: "FAIL", lu: mitSpur({ woche: { zeile: zeile.woche, marken: wochenMarken }, monat, monatsWahl }),
           grund: `le bouton « WhatsApp Monats-Bericht » n a pas pu etre joue : ${klickM.grund}` };
       }
       if (!monat.geoeffnet) {
-        return { statut: "FAIL", lu: { woche: { zeile: zeile.woche, marken: wochenMarken }, monat, monatsWahl },
+        return { statut: "FAIL", lu: mitSpur({ woche: { zeile: zeile.woche, marken: wochenMarken }, monat, monatsWahl }),
           grund: `le bouton « WhatsApp Monats-Bericht » a ete clique sur un mois qui porte des chiffres (${monatsWahl.monat})`
             + " et AUCUNE adresse n a ete ouverte (window.open jamais appele)"
             + (monat.warnungen && monat.warnungen.length ? ` — l ecran a dit : ${monat.warnungen.join(" / ")}` : "") };
       }
       if (!monat.marken.wa || !monat.marken.haus) {
-        return { statut: "FAIL", lu: { monat, monatsWahl },
+        return { statut: "FAIL", lu: mitSpur({ monat, monatsWahl }),
           grund: "l adresse ouverte par le rapport du mois ne porte pas le message attendu (wa.me, en-tete de la maison) : "
             + JSON.stringify(monat.marken) };
       }
       if (!klickK.ok) {
-        return { statut: "FAIL", lu: { woche: { zeile: zeile.woche, marken: wochenMarken }, monat, kopieren: { versucht: klickK } },
+        return { statut: "FAIL", lu: mitSpur({ woche: { zeile: zeile.woche, marken: wochenMarken }, monat, kopieren: { versucht: klickK } }),
           grund: `le repli « Kopieren » de la section « M » n a pas pu etre joue : ${klickK.grund}` };
       }
       if (!neueToastsK.length) {
@@ -1602,26 +2260,37 @@ export const GESTE = {
         //  l avertissement « Erst Wochen berechnen »). Aucun toast NOUVEAU = le
         //  bouton n a rien fait et ne l a pas dit.
         return { statut: "FAIL",
-          lu: { woche: { zeile: zeile.woche, marken: wochenMarken }, monat,
-            kopieren: { versucht: klickK, toasts: toastsK.alle.map((x) => x.text), schon_gesehen: [...schonGesehen] } },
+          lu: mitSpur({ woche: { zeile: zeile.woche, marken: wochenMarken }, monat,
+            kopieren: { versucht: klickK, toasts: toastsK.alle.map((x) => x.text), schon_gesehen: [...schonGesehen] } }),
           grund: "le repli « Kopieren » a ete clique et l ecran n a rendu AUCUN toast nouveau en 6 s :"
             + " ni « Bericht kopiert », ni l avertissement — rien ne dit que le rapport est parti quelque part" };
       }
       return {
         statut: "PASS",
-        lu: {
+        lu: mitSpur({
           window_open_aufgezeichnet: true,
           warum: "un onglet wa.me ouvert emmenerait la session hors de la maison ; l enregistreur garde l adresse et le message, puis rend null",
           woche: {
-            zeile: zeile.woche, kosten_im_tableau: zeile.kosten,
+            zeile: zeile.woche, km_im_tableau: zeile.km, kosten_im_tableau: zeile.kosten,
             url_anfang: urlW.slice(0, 48), marken: wochenMarken,
             nachricht: msgW.slice(0, 400),
+            gewaehlt_weil: "derniere semaine CALCULEE qui porte des kilometres (une semaine a 0,0 km ne prouve rien)",
           },
           monat: { ...monat, sektion: monatSek ? monatSek.titel : null, wahl: monatsWahl },
           kopieren: { versucht: klickK, toasts: toastsK.alle.map((x) => x.text), neue_toasts: neueToastsK.map((x) => x.text) },
           nichts_gesendet: "waLink ne fait qu ouvrir WhatsApp avec le texte pre-rempli ; rien ne part de l app",
-        },
+        }),
       };
+    } catch (e) {
+      //  UNE EXCEPTION NE DOIT PAS EMPORTER LA DECLARATION.
+      //  Le geste n ecrit plus rien depuis le 23.09, mais il pose un
+      //  enregistreur sur `window.open` : une erreur qui remonterait au
+      //  lanceur laisserait la page avec cet enregistreur en place, et la
+      //  recette suivante mesurerait un faux. Le `finally` le retire ; ce
+      //  `catch` existe pour que le pupitre lise OU le chemin s est rompu.
+      return { statut: "FAIL", lu: mitSpur({ abbruch: String((e && e.message) || e) }),
+        grund: `la recette s est interrompue : ${String((e && e.message) || e)}`
+          + " — rien n a ete ecrit dans le monde par ce geste (il ne seme plus : voir `lu.spur.geschrieben`)" };
     } finally {
       await wodkaLoesen(page).catch(() => null);
     }
@@ -1671,12 +2340,26 @@ export const GESTE = {
       nicht_zurueckgestellt: offen,
     };
     if (offen.length) {
+      //  UNE REMISE RATEE EST UN FAIL, PAS UN BLOCKED (regle 1).
+      //  BLOCKED veut dire « l ecran n offre pas le geste » ; il se lirait au
+      //  pupitre comme une fonction non mesurable. Or la fonction A ETE
+      //  mesuree — c est la MAISON qui reste sale. Le motif nomme la valeur a
+      //  remettre, le chantier, et ce que l ecran rend aujourd hui, pour que
+      //  la reparation se fasse sans relire le code. Ces deux parametres sont
+      //  des objets TROUVES dans le monde, jamais des pieces fabriquees par le
+      //  lot : la nuance qui excuse un objet d essai laisse ne s applique pas.
+      //  Et c est FAIL quel qu ait ete le verdict du geste : `offen` n est
+      //  jamais peuple sans qu une ecriture ait eu lieu, donc meme un BLOCKED
+      //  en cours de route laisse ici une maison sale.
       return {
-        statut: ergebnis.statut === "PASS" ? "BLOCKED" : ergebnis.statut,
+        statut: "FAIL",
         lu,
         grund: [ergebnis.grund,
           `LA MAISON N EST PAS DANS L ETAT TROUVE — ${offen.join(" · ")}`
-          + " (ordre du 13.09 : ces valeurs RESTENT a remettre par le pupitre)"].filter(Boolean).join(" — "),
+          + " (ordre du 13.09 : ces valeurs RESTENT a remettre par le pupitre, a la main :"
+          + " Kraftstoff › Auswertung › onglet « 📍 » pour l adresse du chantier nomme,"
+          + " onglet « Verlauf & Bericht » › section « M » › champ « Monats-Budget € » pour le budget)"]
+          .filter(Boolean).join(" — "),
       };
     }
     return { statut: ergebnis.statut, lu, grund: ergebnis.grund || "" };
@@ -1691,310 +2374,65 @@ export const GESTE = {
   //  panneau ne lui rend donc qu UN mode (« ⛽ Tankbeleg »), et c est une
   //  preuve en soi : on la relit.
   //
-  //  Le fichier passe par le `<input type=file>` cache du panneau, servi
-  //  directement (uploadFile) : c est la meme porte que le clic sur
-  //  « 📎 Tankbeleg hochladen » declenche, sans passer par le selecteur de
-  //  fichiers du systeme, que personne ne peut piloter.
+  //  IL NE SE JOUE PAS, ET IL DIT POURQUOI. Ce que le depot ecrit n est pas
+  //  une piece d essai : c est un Beleg neuf et une attribution neuve, donc
+  //  42,50 € qui entrent dans les Kosten Kraftstoff d un chantier VT2609 — et
+  //  la porte de retour que l ecran rend ne peut pas aboutir (le bloc « LA
+  //  SCENE DU POSTFACH SE LIT » le demontre maillon par maillon). Un objet
+  //  qu on ne sait pas reprendre ne se pose pas : BLOCKED avant le premier
+  //  clic, et le motif nomme (a) ce qui serait ecrit, (b) la precondition,
+  //  (c) qui peut la poser.
   //
-  //  Deux portes jouent a la suite (tankbelegDirektAnlegen puis
-  //  tankbelegMehrfachZuordnen) et l ecran ne redit le fait qu a la fin : la
-  //  ligne parait dans « ⛽ KRAFTSTOFF & TANKBELEGE » avec son montant et sa
-  //  note. C est cette ligne qu on attend, jamais le toast seul.
+  //  CE N EST PAS UN ECHEC DE LA MESURE, C EST SON RESULTAT. La fonction du
+  //  document reste injouable tant que ce maillon jette ; le dire est plus
+  //  utile qu un vert paye par de l argent laisse sur un chantier reel.
   // ----------------------------------------------------------
   "kraftstoff-postfach-hochladen": async (page, o) => {
-    const wo = await zumPostfach(page, o);
-    if (!wo.ok) return { statut: "BLOCKED", lu: wo.lu || wo.nav || null, grund: wo.grund };
-
-    const gewaehlt = await baustelleWaehlen(page, baustelleName("B01"));
-    if (!gewaehlt.ok) return { statut: "BLOCKED", lu: gewaehlt, grund: `le dossier du chantier : ${gewaehlt.grund}` };
-    await warten(2000);
-
-    const panneau = await bisWahr(() => depotLesen(page), (x) => !!x && !!x.dateiEingabe, 25);
-    if (!panneau.wert) {
-      return { statut: "BLOCKED", lu: { gewaehlt },
-        grund: "le panneau « ➕ DOKUMENT HINZUFÜGEN » n est pas rendu : kannSchreiben est faux"
-          + " (updateWeek absent, ou darfSchreiben(\"dateien\", kraftstoff) refuse)" };
-    }
-    const p = panneau.wert;
-    // Le mode « ⛽ Tankbeleg » : seul mode ouvert a ce profil, et deja actif.
-    const modeTank = (p.modi || []).find((m) => m.label.startsWith("⛽"));
-    if (!modeTank) {
-      return { statut: "BLOCKED", lu: p,
-        grund: `le panneau ne propose pas le mode « ⛽ Tankbeleg » (modes rendus : ${JSON.stringify((p.modi || []).map((m) => m.label))})` };
-    }
-    if (!modeTank.aktiv) {
-      await ev(page, () => {
-        const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-        const sek = [...document.querySelectorAll("section.sec")]
-          .find((x) => n((x.querySelector(".sec-n") || {}).innerText) === "➕");
-        const b = sek ? [...sek.querySelectorAll(".seg button")].find((x) => n(x.innerText).startsWith("⛽")) : null;
-        if (b) b.click();
-      });
-      await warten(700);
-    }
-    const nachModus = await depotLesen(page);
-    if (!nachModus || !nachModus.ziel) {
-      return { statut: "BLOCKED", lu: { p, nachModus }, grund: "le panneau ne rend pas la pastille de cible « 🎯 n Baustelle(n) »" };
-    }
-    const zielZahl = Number((/(\d+)/.exec(nachModus.ziel.text) || [])[1] || 0);
-    if (!zielZahl) {
-      return { statut: "BLOCKED", lu: nachModus,
-        grund: `aucune cible pour l Einsatzzeitraum propose : « ${nachModus.ziel.text} » (${nachModus.ziel.titel || "sans motif"})` };
-    }
-
-    const vorher = await tankbelegeLesen(page);
-    if (!vorher) return { statut: "BLOCKED", lu: nachModus, grund: "la section « ⛽ KRAFTSTOFF & TANKBELEGE » du dossier n est pas rendue" };
-    const schonDa = vorher.zeilen.filter((z) => z.text.includes(MARKE)).length;
-
-    // Le montant et la note : la note porte le tampon du lancement, c est par
-    // elle qu on retrouvera CETTE piece et aucune autre.
-    const felder = await ev(page, ({ betrag, note }) => {
-      const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-      const sek = [...document.querySelectorAll("section.sec")]
-        .find((x) => n((x.querySelector(".sec-n") || {}).innerText) === "➕");
-      if (!sek) return { ok: false, grund: "panneau absent" };
-      const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set;
-      const bel = sek.querySelector("input.num.w-betrag");
-      const not = [...sek.querySelectorAll("input.inp.w-text")].filter((x) => x.type !== "file").pop();
-      if (!bel) return { ok: false, grund: "le champ « Betrag (€) » (input.num.w-betrag) est absent" };
-      bel.focus(); setter.call(bel, String(betrag)); bel.dispatchEvent(new Event("input", { bubbles: true }));
-      if (not) { not.focus(); setter.call(not, String(note)); not.dispatchEvent(new Event("input", { bubbles: true })); }
-      return { ok: true, betrag: bel.value, note: not ? not.value : null, notizFeld: !!not };
-    }, { betrag: String(TEMOIN_BETRAG).replace(".", ","), note: MARKE });
-    if (!felder.ok) return { statut: "BLOCKED", lu: { nachModus, felder }, grund: `les champs du Tankbeleg : ${felder.grund}` };
-
-    const pfad = temoinSchreiben();
-    //  LE RANG DE L ENTREE DE FICHIER, PAS LA PREMIERE VENUE. L ecran peut
-    //  porter d autres `input[type=file]` (apercu, importateur) : on demande a
-    //  la page LEQUEL appartient au panneau « ➕ », et on sert celui-la.
-    const rangDatei = await ev(page, () => {
-      const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-      const sek = [...document.querySelectorAll("section.sec")]
-        .find((x) => n((x.querySelector(".sec-n") || {}).innerText) === "➕");
-      if (!sek) return -1;
-      const alle = [...document.querySelectorAll('input[type="file"]')];
-      return alle.findIndex((x) => sek.contains(x));
-    });
-    const eingaben = await page.$$('input[type="file"]');
-    const eingabe = rangDatei >= 0 ? eingaben[rangDatei] : null;
-    if (!eingabe) {
-      return { statut: "BLOCKED", lu: { nachModus, felder, dateiEingaben: eingaben.length, rangDatei },
-        grund: "le <input type=file> du depot (BaustellenPostfach.jsx : tbFile, cache dans la section « ➕ ») est introuvable a l ecran" };
-    }
-    await eingabe.uploadFile(pfad);
-
-    // On attend LA LIGNE, jamais le toast seul : deux portes jouent a la suite.
-    const nach = await bisWahr(
-      async () => {
-        const t = await tankbelegeLesen(page);
-        if (!t) return null;
-        const meine = t.zeilen.filter((z) => z.text.includes(MARKE));
-        return { t, meine };
-      },
-      (x) => x && x.meine.length > schonDa, 90, 1500);
-    const toasts = await toastsSammeln(page, 4);
-    const schreib = await schreibungenAbwarten(page, 240);
-
-    if (!nach.ok) {
-      return { statut: "FAIL",
-        lu: { vorher, nachher: nach.wert ? nach.wert.t : null, felder, ziel: nachModus.ziel, toasts: toasts.alle, schreib, datei: { pfad, name: TEMOIN_NAME } },
-        grund: `le Tankbeleg de ${String(TEMOIN_BETRAG).replace(".", ",")} € marque « ${MARKE} » n apparait pas dans « ⛽ KRAFTSTOFF & TANKBELEGE » apres 90 s`
-          + (toasts.fehler.length ? ` — l ecran a dit : ${toasts.fehler.map((x) => x.text).join(" / ")}` : "") };
-    }
-    const meine = nach.wert.meine[nach.wert.meine.length - 1];
-    //  ON COMPARE DES NOMBRES, PAS DES CHAINES.
-    //  La ligne est ecrite par le `eur` local du Postfach :
-    //  `toLocaleString(activeLocale(), …) + " €"`. La virgule decimale n est
-    //  garantie que pour une locale qui en emploie une ; sous une locale a
-    //  point, la ligne rend « 42.50 € » et `hatBetrag` — qui cherche
-    //  litteralement « 42,50 » suivi d un blanc et d un € — rendait FAIL en
-    //  accusant l application d avoir mal enregistre un montant parfaitement
-    //  enregistre. C est la forme que la maison a deja payee trois fois : « un
-    //  format qui ne colle pas se lit comme une absence ». `zahl` lit les deux
-    //  ecritures ; `hatBetrag` ne sert plus qu a la redaction du rapport.
-    const gelesenerBetrag = zahl(meine.betrag);
-    const betragStimmt = gelesenerBetrag != null && Math.abs(gelesenerBetrag - TEMOIN_BETRAG) < 0.005;
-    const komma = hatBetrag(meine.betrag, TEMOIN_BETRAG) || hatBetrag(meine.text, TEMOIN_BETRAG);
-    if (!betragStimmt) {
-      return { statut: "FAIL", lu: { zeile: meine, gelesen: gelesenerBetrag, nachher: nach.wert.t, toasts: toasts.alle },
-        grund: `la ligne du Tankbeleg parait mais son montant ne vaut pas ${TEMOIN_BETRAG.toFixed(2)} €`
-          + ` (lu a l ecran : « ${meine.betrag} », compris comme ${gelesenerBetrag == null ? "rien" : gelesenerBetrag})` };
-    }
-
-    return {
-      statut: "PASS",
-      lu: {
-        baustelle: nachModus.ziel.text,
-        ziele: nachModus.ziel.titel,
-        zeitraum: (nachModus.zeitraum || []).filter((z) => z.art !== "file").map((z) => z.wert),
-        modi_angeboten: (nachModus.modi || []).map((m) => m.label),
-        nur_tankbeleg: (nachModus.modi || []).length === 1,
-        datei: { name: TEMOIN_NAME, octets: PNG_1PX.length },
-        gesetzt: felder,
-        zeile: meine,
-        betrag: { erwartet: TEMOIN_BETRAG, gelesen: gelesenerBetrag, wie_geschrieben: meine.betrag, schreibweise_mit_komma: komma },
-        tankbelege_vorher: vorher.anzahl, tankbelege_nachher: nach.wert.t.anzahl,
-        kpis_nachher: nach.wert.t.kpis,
-        chip_kraftstoff: nach.wert.t.chip,
-        toasts: toasts.alle.map((t) => `${t.typ}:${t.text}`),
-        schreibungen: schreib,
-        marke: MARKE,
-        bleibt: "cette piece est retiree par la fonction suivante (kraftstoff-postfach-entfernen) ; elle n appartient a aucune Anfrage de la campagne",
-      },
-    };
+    const lage = await postfachLage(page, o);
+    if (lage.hindernis) return { statut: "BLOCKED", lu: lage.lu, grund: lage.hindernis };
+    return { statut: "BLOCKED", lu: lage.lu,
+      grund: postfachMotif(lage,
+        "LE DEPOT N EST PAS JOUE : l ecran l offre (le mode « ⛽ Tankbeleg » et le 🗑 des lignes sont rendus),"
+        + " mais il n existe aucune facon de reprendre ce qu il poserait, et ce qu il poserait est de l argent"
+        + " sur un chantier de la campagne.") };
   },
 
   // ----------------------------------------------------------
   //  S131 · Baustellen-Postfach › 🗑 Tankbeleg entfernen
   //
-  //  Le point 7 de l en-tete dit pourquoi seule la variante DIREKT est jouee.
-  //  La fiche insiste sur un point precis (correctif A2-13 du 04.09) : la
-  //  boite de confirmation DIT LEQUEL des deux gestes va avoir lieu, jamais le
-  //  meme mot pour les deux. On relit donc le texte de la boite AVANT de
-  //  confirmer, et CE QU ON Y LIT DECIDE : la boite qui nomme la Zuordnung
-  //  levee sur une piece deposee direkt est refermee et rend FAIL ; celle qui
-  //  ne nomme ni l un ni l autre est refermee et rend BLOCKED. On ne confirme
-  //  pas un retrait dont on n a pas lu la portee.
+  //  La fiche decrit DEUX cas, et AUCUN DES DEUX ne se joue.
   //
-  //  Le bord que la fiche signale comme « a corriger » (le mot
-  //  « unwiderruflich » alors que la piece part au Papierkorb) a ete corrige
-  //  depuis : la boite parle desormais du Papierkorb. `lu` porte le texte
-  //  exact, pour que le pupitre voie lequel des deux etats le staging sert.
+  //  ① LE BELEG DIREKT. Pour le retirer sans toucher a la campagne, il
+  //     faudrait d abord en deposer un a soi — et c est precisement ce que le
+  //     geste voisin ne peut plus faire : le depot ecrit dans le monde ce que
+  //     nul ecran ne reprend. Jouer le retrait sur une piece fabriquee
+  //     reviendrait a fabriquer d abord un residu permanent pour avoir de quoi
+  //     cliquer. Et le retrait lui-meme ne peut pas aboutir : `delTankbeleg`
+  //     perd le motif au premier maillon.
+  //  ② LE BELEG D UNE ANFRAGE DU MITARBEITER (seule la Zuordnung est levee).
+  //     C est une piece de la campagne : la detacher retire de l argent que
+  //     l oracle attend, et la REPOSER ecrirait une attribution NEUVE (ts du
+  //     jour, note et herkunftFelder de la sonde) — un remplacement de sa
+  //     memoire, pas un retour. La regle du 23.09 l interdit, et l ordre du
+  //     13.09 (« ne pas effacer les donnees de test ») disait deja non.
+  //
+  //  Ce qui se mesure quand meme, et qui vaut d etre ecrit : le droit EST
+  //  ouvert (le 🗑 est rendu sur les lignes du dossier) et l ecran propose
+  //  bien le geste. Ce qui manque est une porte vivante, pas un droit.
   // ----------------------------------------------------------
   "kraftstoff-postfach-entfernen": async (page, o) => {
-    const wo = await zumPostfach(page, o);
-    if (!wo.ok) return { statut: "BLOCKED", lu: wo.lu || wo.nav || null, grund: wo.grund };
-    const gewaehlt = await baustelleWaehlen(page, baustelleName("B01"));
-    if (!gewaehlt.ok) return { statut: "BLOCKED", lu: gewaehlt, grund: `le dossier du chantier : ${gewaehlt.grund}` };
-    await warten(2000);
-
-    let vorher = await bisWahr(() => tankbelegeLesen(page), (x) => !!x, 25);
-    if (!vorher.wert) return { statut: "BLOCKED", lu: null, grund: "la section « ⛽ KRAFTSTOFF & TANKBELEGE » du dossier n est pas rendue" };
-    let meine = vorher.wert.zeilen.filter((z) => z.text.includes(MARKE));
-    //  LA PIECE QUE LA RECETTE A FABRIQUEE SE REPREND LA OU ELLE EST.
-    //  Si le depot a atterri ailleurs (dossier renomme, liste servie dans un
-    //  autre ordre), l abandonner laisserait 42,50 € dans les Kosten
-    //  Kraftstoff d un chantier VT2609 — un montant que l oracle n attend pas.
-    //  On BALAYE donc les autres dossiers, EN LECTURE, a la recherche de la
-    //  seule marque de ce lancement. Aucun autre Beleg n est touche.
-    let gesucht = null;
-    if (!meine.length) {
-      const liste = await baustellenListe(page);
-      const besucht = [];
-      for (let i = 0; liste && i < liste.length && i < 40; i++) {
-        const w = await baustelleNachRang(page, i);
-        if (!w.ok) continue;
-        await warten(1400);
-        const t = await bisWahr(() => tankbelegeLesen(page), (x) => !!x, 12);
-        const treffer = t.wert ? t.wert.zeilen.filter((z) => z.text.includes(MARKE)) : [];
-        besucht.push({ dossier: w.gewaehlt, tankbelege: t.wert ? t.wert.anzahl : null, marke: treffer.length });
-        if (treffer.length) { vorher = t; meine = treffer; gesucht = { gefunden: true, dossier: w.gewaehlt, besucht }; break; }
-      }
-      if (!gesucht) gesucht = { gefunden: false, besucht };
-    }
-    if (!meine.length) {
-      return { statut: "BLOCKED", lu: { tankbelege: vorher.wert.anzahl, zeilen: vorher.wert.zeilen.slice(0, 5), gesucht },
-        grund: `aucune ligne marquee « ${MARKE} » dans le dossier, ni dans aucun autre dossier du selecteur :`
-          + " la piece temoin n a pas ete deposee"
-          + " (la fonction kraftstoff-postfach-hochladen doit avoir joue avant, dans le MEME lancement)."
-          + " Aucune piece de la campagne n est retiree a la place : le cas « Beleg d une Anfrage MA » reste au pupitre (§7 de l en-tete du lot)" };
-    }
-    const ziel = meine[meine.length - 1];
-    if (!ziel.hatPapierkorb) {
-      return { statut: "BLOCKED", lu: ziel,
-        grund: "la ligne du Tankbeleg ne porte pas le bouton 🗑 : DARF_TANK ou le droit d ecriture « dateien » manque a ce profil" };
-    }
-
-    const klick = await tankbelegLoeschenKlick(page, ziel.i);
-    if (!klick.ok) return { statut: "BLOCKED", lu: { ziel, klick }, grund: `le bouton 🗑 : ${klick.grund}` };
-
-    const da = await boxAbwarten(page, 12);
-    if (!da.ok) {
-      return { statut: "FAIL", lu: { ziel, klick },
-        grund: "le 🗑 a ete clique et aucune boite de confirmation (.modal-bg .modal.frage-box) ne s ouvre : le retrait se ferait sans question" };
-    }
-    const box = await boxLesen(page);
-    // La boite doit NOMMER le cas direkt (la piece part avec son fichier), pas
-    // le cas de la simple Zuordnung levee. Les deux mots qui les separent sont
-    // « Papierkorb » (ou « unwiderruflich », le texte d avant le 04.09) d un
-    // cote, « Zuordnung … aufgehoben » de l autre.
-    const direktWort = /Papierkorb|unwiderruflich|vollständig gelöscht/i.test(box ? box.details : "");
-    const zuordnungWort = /nur die Zuordnung/i.test(box ? box.details : "");
-    const betragInBox = box ? hatBetrag(box.text, TEMOIN_BETRAG) : false;
-    const zumachen = () => ev(page, () => {
-      const b = document.querySelector(".modal-bg .modal.frage-box .m-actions .btn-ghost");
-      if (b) { b.click(); return true; }
-      return false;
-    });
-
-    if (!box || !box.okFrei) {
-      await zumachen();
-      return { statut: "FAIL", lu: { ziel, box },
-        grund: "la boite de confirmation s ouvre mais son bouton de confirmation reste ferme" };
-    }
-    //  ON NE CONFIRME PAS UNE SUPPRESSION DONT ON N A PAS LU LA PORTEE.
-    //  L en-tete du lot (point 7) promet que la boite est RELUE pour verifier
-    //  qu elle nomme le cas direkt — le correctif A2-13 du 04.09 tient a ce
-    //  que les deux branches ne partagent jamais le meme mot
-    //  (BaustellenPostfach.jsx, `delTankbeleg`). Ces trois lectures ne
-    //  partaient que dans `lu`, et `boxOk` confirmait quoi qu elles disent :
-    //  les deux textes auraient pu redevenir un seul sans que rien ne rougisse.
-    if (zuordnungWort) {
-      await zumachen();
-      return { statut: "FAIL", lu: { ziel, box, nennt_die_zuordnung: true },
-        grund: "la boite nomme le cas « seule la Zuordnung est levee » alors que la piece visee est un Beleg DIREKT"
-          + " depose par ce lancement : les deux branches ne disent plus laquelle va avoir lieu (correctif A2-13 du 04.09)."
-          + " Rien n a ete confirme" };
-    }
-    if (!direktWort) {
-      await zumachen();
-      return { statut: "BLOCKED", lu: { ziel, box },
-        grund: "la boite ne nomme NI le Papierkorb (cas direkt) NI la Zuordnung levee (cas Anfrage MA) :"
-          + " le texte a change, ou le poste rend une autre langue que celle des deux motifs cherches."
-          + " On ne confirme pas un retrait dont on n a pas lu la portee ; la boite a ete refermee et rien n a ete supprime" };
-    }
-    const bestaetigt = await boxOk(page);
-    if (!bestaetigt) return { statut: "FAIL", lu: { ziel, box }, grund: "le bouton de confirmation de la boite n a pas pu etre clique" };
-
-    // L EFFET : la ligne quitte le dossier, et le compteur des Tankbelege baisse.
-    const nach = await bisWahr(
-      async () => {
-        const t = await tankbelegeLesen(page);
-        if (!t) return null;
-        return { t, meine: t.zeilen.filter((z) => z.text.includes(MARKE)) };
-      },
-      (x) => x && x.meine.length < meine.length, 90, 1500);
-    const toasts = await toastsSammeln(page, 5);
-    const schreib = await schreibungenAbwarten(page, 240);
-
-    if (!nach.ok) {
-      return { statut: "FAIL",
-        lu: { ziel, box, vorher: vorher.wert.anzahl, nachher: nach.wert ? nach.wert.t.anzahl : null, toasts: toasts.alle, schreib },
-        grund: `la confirmation a ete donnee mais la ligne « ${MARKE} » est toujours dans « ⛽ KRAFTSTOFF & TANKBELEGE » apres 90 s`
-          + (toasts.fehler.length ? ` — l ecran a dit : ${toasts.fehler.map((x) => x.text).join(" / ")}` : "") };
-    }
-
-    return {
-      statut: "PASS",
-      lu: {
-        zeile_entfernt: { wer: ziel.wer, betrag: ziel.betrag, note: ziel.note },
-        box: {
-          kopf: box.kopf, text: box.text, details: box.details, okLabel: box.okLabel,
-          nennt_den_fall_direkt: direktWort,
-          nennt_die_zuordnung: zuordnungWort,
-          betrag_in_der_box: betragInBox,
-        },
-        dossier_gesucht: gesucht,
-        tankbelege_vorher: vorher.wert.anzahl,
-        tankbelege_nachher: nach.wert.t.anzahl,
-        kpis_nachher: nach.wert.t.kpis,
-        chip_kraftstoff: nach.wert.t.chip,
-        toasts: toasts.alle.map((t) => `${t.typ}:${t.text}`),
-        schreibungen: schreib,
-        nicht_gespielt: "la seconde variante (Beleg issu d une Anfrage MA : seule la Zuordnung est levee) detacherait de l argent"
-          + " que l oracle attend sur un chantier de la campagne ; elle reste au pupitre (ordre du 13.09)",
-      },
+    const lage = await postfachLage(page, o);
+    if (lage.hindernis) return { statut: "BLOCKED", lu: lage.lu, grund: lage.hindernis };
+    const lu = {
+      ...lage.lu,
+      zweite_variante: "le Beleg issu d une Anfrage du Mitarbeiter (seule la Zuordnung levee) n est pas joue non plus :"
+        + " c est une piece de la campagne, et la reposer ecrirait une attribution NEUVE (ts du jour, note et"
+        + " herkunftFelder de la sonde) au lieu de rendre celle qui existait",
     };
+    return { statut: "BLOCKED", lu,
+      grund: postfachMotif(lage,
+        "LE RETRAIT N EST PAS JOUE. Sur une piece de la campagne il est interdit (voir `lu.zweite_variante`) ;"
+        + " sur une piece a soi il faudrait d abord la deposer, et ce depot est justement ce qui ne se reprend pas.") };
   },
 
   // ----------------------------------------------------------
@@ -2145,9 +2583,14 @@ export const GESTE = {
         atteints: erreicht.length,
         ohne_bandeau: ohneBandeau.map((x) => x.eintrag),
         bandeau: (erreicht.find((x) => x.bandeau) || {}).bandeau,
-        fieldset_partout: true,
-        bandeau_partout: true,
-        alles_inert_im_bereich: true,
+        //  MESURE, PAS LITTERAL : ces trois faits se recomptent sur `gesehen`
+        //  au lieu d etre ecrits en dur. Ils sont vrais par construction (les
+        //  gardes au-dessus rendent FAIL sinon), mais un rapport de preuve ne
+        //  doit porter que ce qui a ete LU — un garde deplace un jour, et le
+        //  litteral resterait vrai tout seul.
+        fieldset_partout: erreicht.every((x) => x.fieldset),
+        bandeau_partout: erreicht.every((x) => !!x.bandeau),
+        alles_inert_im_bereich: erreicht.every((x) => !(x.bereichSteuerung > 0) || x.bereichInert === x.bereichSteuerung),
         parc: parc ? { sektionen: parc.sektionen, zeilen: parc.zeilen, controles: parc.steuerung, inertes: parc.inert } : null,
         kfz_kosten: {
           titel: kosten.titel, summen: kosten.summen, zeilen: kosten.zeilen,

@@ -22,7 +22,8 @@
 //
 //  ① LE STATUT SE LIT DANS SA PASTILLE, JAMAIS DANS UN BOUTON. La ligne d une
 //    PSA-Bestellung porte a la fois le bouton « 📦 geliefert » (rendu tant que
-//    la commande n est PAS livree, VerwaltungBereich.jsx l.2220) et, quand elle
+//    la commande n est PAS livree — chercher `📦` et `psaStatusInfo` dans
+//    VerwaltungBereich.jsx, le numero de ligne serait faux dans l heure) et, quand elle
 //    l est, la pastille « geliefert » en vert. Chercher le mot « geliefert »
 //    dans le texte de la ligne attrape le BOUTON qui propose l acte, c est a
 //    dire l inverse du fait. Cette recette lit donc la CLASSE de la pastille du
@@ -45,14 +46,28 @@
 //    donc la VALEUR de l option (« ausbildung », « direkt », « krank »), que
 //    `setzeWert` reconnait par son dernier repli et qu aucune langue ne touche.
 //
-//  ③ LE FORMAT DE DATE DE CET ECRAN EST A DEUX CHIFFRES D ANNEE. `tag()` de
-//    VerwaltungBereich.jsx appelle `dateLabel` (lib/dates.js l.9), qui demande
-//    `year: "2-digit"` : l ecran ecrit « 07.10.26 », pas « 07.10.2026 ». Chercher
-//    la forme longue se lirait comme une absence. On accepte les deux graphies
-//    (`tagLabelsVon`), et la date n est jamais seule a trancher.
+//  ③ LE FORMAT DE DATE DE CET ECRAN EST A DEUX CHIFFRES D ANNEE, ET IL CHANGE
+//    DE SEPARATEUR AVEC LA LANGUE. `tag()` de VerwaltungBereich.jsx appelle
+//    `dateLabel` (chercher `export function dateLabel` dans src/lib/dates.js),
+//    qui demande `year: "2-digit"` ET passe par `activeLocale()` : l ecran
+//    ecrit « 07.10.26 » en allemand et « 07/10/26 » en français. Chercher la
+//    forme longue, ou la seule forme a points, se lirait comme une absence.
+//    `tagLabelsVon` rend les QUATRE graphies (`07.10.2026`, `07.10.26`,
+//    `07/10/2026`, `07/10/26`), et la date n est jamais seule a trancher.
+//    23.09 — LA COUVERTURE EST COMPLETE, ET C EST VERIFIE, PAS SUPPOSE.
+//    `LOCALES` (src/i18n.js, chercher `const LOCALES=`) fait correspondre
+//    de→de-DE, fr→fr-FR, en→en-GB, tr→tr-TR, pl→pl-PL, ro→ro-RO. Les six
+//    rendent le JOUR EN PREMIER : points pour de/tr/pl/ro, barres obliques
+//    pour fr et en-GB. Aucune des six n ecrit « 10/07/26 » — il aurait fallu
+//    `en-US`, que cette table ne sert jamais. Un contre-verificateur a soupconne
+//    l inverse le 23.09 ; la mesure le refute.
 //
-//  ④ LES MONTANTS PORTENT LEUR ESPACE. `euro()` ecrit « 12,34 € » ; `hatBetrag`
-//    lit la virgule allemande quel que soit le blanc devant l euro.
+//  ④ LES MONTANTS PORTENT LEUR ESPACE, ET LEUR FRONTIERE GAUCHE. `euro()`
+//    ecrit « 12,34 € » avec un blanc insecable : on lit la virgule allemande
+//    quel que soit ce blanc. Mais un montant se lit AUSSI par sa gauche :
+//    « 112,34 € » contient « 12,34 € », et « 130,47 € » contient « 0,47 € ».
+//    Tous les montants de ce lot passent donc par `betragGenau`, jamais par
+//    `hatBetrag` du helper commun, qui n a pas cette ancre (voir ⑫ ②).
 //
 //  ⑤ UN GESTE QUI PASSE PAR UNE QUESTION N EST PAS FINI AU CLIC. Retrait d une
 //    Kostenposition, retrait d un PSA-Artikel, retour d une livraison, suppression
@@ -111,9 +126,196 @@
 //    Aucune Schicht, aucun jour de paie, aucune rentabilite de chantier du
 //    cahier n est deplacee de façon durable : la seule ecriture qui touchait la
 //    rentabilite (Verpflegung) est reprise avant la fin du geste.
+//
+//  ⑩ 17.09.2026 — LES CINQ ROUGES DU SECOND TOUR ONT UNE SEULE FAMILLE : LA
+//    RECETTE NE LISAIT PAS LA REPONSE DE LA PORTE, ET ELLE JUGEAIT TROP TOT.
+//
+//    ① ON N ENTENDAIT PAS LE REFUS. `toasts(page)` ne releve que ce qui est a
+//      l ecran AU MOMENT DU RELEVE ; un toast vit 2,6 s et la recette relevait
+//      45 a 60 s apres le clic. Le rapport le prouve : `toasts_storno: []`
+//      avec `schreibungen.inFlight = 0` — plus rien n ecrivait, donc la porte
+//      avait deja refuse, et son mot etait perdu. Chaque geste d ecriture arme
+//      desormais une guette (`toastWache`, MutationObserver + WeakSet) AVANT
+//      le clic et cite le refus MOT POUR MOT. Ce qui etait un FAIL contre
+//      l ecran devient un BLOCKED qui nomme la garde.
+//
+//    ② ON JUGEAIT UNE ECRITURE ENCORE EN FILE. Les attentes de 45 s des trois
+//      gestes medicaux sortaient rouges alors que le depot ETAIT arrive : le
+//      geste suivant trouvait l echeance 2027-10-07 deja prise. Les attentes
+//      passent a 180 s par `faktAbwarten`, qui sonde, laisse la file du
+//      magasin retomber a zero (`schreibungenAbwarten`), puis sonde encore.
+//      Jamais de rechargement : une page qui ecrit encore perd son ecriture.
+//
+//    ③ ON POSAIT UN FAIT SANS VERIFIER SA PORTE DE RETOUR, ET LE MONDE EST
+//      RESTE CASSE (regle F de Wilfrid). `kostenWiederherstellen`
+//      (repository.js:2479) et `psaLieferungStornieren` (repository.js:2713)
+//      passent par `monatsWache` sur la DATE DE LA PIECE ; le mois 2026-10 a
+//      ete clos par un autre lot PENDANT le balayage, entre l aller et le
+//      retour. La Kostenposition d essai est restee au Papierkorb, la
+//      livraison est restee « geliefert » avec 99 € dans un mois clos. Les
+//      pieces qu un geste devra defaire se datent donc au 16.11.2026
+//      (`RUECK_TAG`), hors des mois que la campagne cloture — et comme
+//      `kostenSpeichern` (l.2390) et `psaBestellungLiefern` (l.2670)
+//      franchissent DEJA la meme garde a l aller, un aller reussi vaut preuve
+//      que le retour est ouvert.
+//
+//    ④ ON NE RECONNAISSAIT PAS SON PROPRE DEPOT D HIER (regle E). Chaque tour
+//      qui lisait sa piece medicale « absente » a 45 s en reposait une au tour
+//      suivant : trois dossiers Art. 9 de plus sur M15. La reparation du 17.09
+//      faisait RELIRE « la sienne » (porteur + echeance de la serie d essai)
+//      et rendre PASS dessus ; le 23.09 l a DEFAITE — voir ⑫ ① : ce couple ne
+//      distingue pas une carte de la sonde d une carte du monde. Les deux
+//      gestes a corbeille, eux, reprennent bien le residu du tour precedent
+//      et le NOMMENT quand la porte refuse encore : la, la piece porte une
+//      marque de texte que la sonde a ecrite elle-meme.
+//
+//  ⑪ 23.09.2026 — CONTRE-VERIFICATION DE CETTE REPARATION. Elle etait juste
+//    sur les cinq rouges qu elle visait (verifie dans src : `kostenSpeichern`,
+//    `kostenLoeschen` et `kostenWiederherstellen` franchissent la MEME
+//    `monatsWache` sur la date de la PIECE ; `psaBestellungLiefern` la franchit
+//    sur `b.datum` et pose sa Kostenposition a cette date, que
+//    `psaLieferungStornieren` relit ensuite : dater au 16.11 fait donc de
+//    l aller la preuve du retour). Cinq choses lui manquaient :
+//     ① « verwaltung-verpflegung-baustelle » n ecoutait la porte NULLE PART —
+//       et c est le seul geste qui pose de l argent sur un chantier du cahier,
+//       date au jour de l horloge de test donc dans un mois que la campagne
+//       cloture. Guette armee aux deux clics ; refus cite ; et la PASTILLE du
+//       chantier, qui etait relevee sans jamais etre jugee, doit maintenant
+//       revenir a sa valeur d avant, sinon FAIL qui nomme l argent reste.
+//     ② « verwaltung-medizinisch-loeschen » SUPPRIMAIT une carte trouvee des
+//       lors que M15 portait une echeance de la serie d essai. Rien ne
+//       distingue une telle carte d un G25 du monde. Le geste depose de
+//       nouveau TOUJOURS la sienne, et il vise par `data-dokument` — l identite
+//       que l ecran donne depuis le 17.09 et que la sonde jetait.
+//     ③ quatre gestes rendaient FAIL sur un refus CITE. Un refus qui nomme un
+//       mois est une cloture que ce lot ne peut pas lever : BLOCKED, mois nomme.
+//     ④ le controle de la Kostenposition apres un storno s effaçait quand
+//       l ecran Kosten n etait pas atteignable (court-circuit booleen) : c est
+//       un BLOCKED, pas un PASS, et l etat d AVANT est desormais exige avant
+//       de livrer quoi que ce soit.
+//     ⑤ deux motifs envoyaient le pupitre a
+//       « src/modules/lohn/components/MonatsAbschluss.jsx:419-433 » : ce
+//       fichier N EXISTE PAS (le composant vit dans `src/modules/abschluss`).
+//
+//  ⑫ 23.09.2026 — TROISIEME TOUR : LE LOT SE CONTREDISAIT, ET LA
+//    CONTRADICTION TOMBAIT DU COTE DU VERT. Six reparations, dans cet ordre
+//    de gravite.
+//     ① LE PASS SUR UNE CARTE TROUVEE EST SUPPRIME. « medizinisch-hochladen »
+//       rendait PASS sur une carte medicale reconnue au SEUL couple porteur +
+//       echeance de la serie d essai, pendant que « medizinisch-loeschen »
+//       declarait ce meme predicat insuffisant et refusait pour cela de
+//       toucher la carte. La carte n affiche que 🔒 type, 👤 porteur et
+//       ⏳ echeance : un G25 du monde expirant en octobre 2027 rendait donc
+//       PASS a un geste qui n avait rien ecrit. Le chemin est retire ; la
+//       carte trouvee est NOMMEE, et le geste juge sur la sienne.
+//     ② LE SEUL 🗑 QUI TOMBE SUR DE L ARGENT DU CAHIER NE VISE PLUS PAR UNE
+//       SOUS-CHAINE. `auch: ["0,47"]` est un `includes` : « 130,47 € » le
+//       satisfait. Une position de Verpflegung du monde sur B01 pouvait
+//       devenir la cible UNIQUE et partir au Papierkorb. Voir `betragRe` et
+//       `auchRe` : frontiere gauche exigee, et le verdict juge par
+//       `betragGenau` parce que `hatBetrag` du helper commun a le meme trou.
+//     ③ LA PORTE DE RETOUR SE CONSTATE AVANT DE POSER, ET PAS SEULEMENT SA
+//       GARDE DE MOIS. Le 17.09 avait prouve que `kostenSpeichern` et
+//       `psaBestellungLiefern` franchissent la meme `monatsWache` que leurs
+//       retours : vrai, mais incomplet. `rueckwegRolleWache` n est appelee
+//       QUE par `kostenWiederherstellen` et `psaLieferungStornieren`
+//       (chercher ces trois noms dans src/modules/verwaltung/repository.js) :
+//       la garde de ROLE du retour n est franchie par AUCUN aller. « ＋
+//       Verpflegung » et « psa-livraison » lisent donc a l ecran, AVANT de
+//       poser, qu un bouton de retour leur est rendu ; sinon BLOCKED, rien
+//       n est ecrit. C est d autant plus vrai pour la livraison que sa
+//       Kostenposition nait `verteilungsregel: "pro_kopf_tag"` et
+//       `baustelle: null` (chercher `psaBestellungLiefern`) : elle se repand
+//       sur toute la campagne, ce n est pas un objet isole.
+//     ④ UN MOIS DANS UN REFUS N EST PLUS UNE DATE COMPLETE. `\b` apres « 11 »
+//       est satisfait par le tiret : « 2026-11-16 » se lisait « 2026-11 », et
+//       ce lot ECRIT des pieces au 16.11.2026. Un refus citant une date
+//       complete aurait fait passer quatre gestes de FAIL a BLOCKED. Le motif
+//       exige maintenant qu aucun chiffre ne suive le mois.
+//     ⑤ LE REPLI DE LA PREUVE D ARCHIVAGE NE DEMANDE PLUS UNE DATE QUE
+//       L ARCHIVE N ECRIT PAS. La carte archivee ne rend que 🗃 type, la
+//       pastille « entfernt · <date de retrait> » et son bouton de retour
+//       (chercher `data-archiv=`) : exiger l echeance dans son texte rendait
+//       FAIL a coup sur, en accusant l app d une destruction imaginaire.
+//     ⑥ UN RETOUR RATE RESTE FAIL MEME QUAND L ECRAN DE PREUVE MANQUE, et
+//       chaque sortie qui laisse une piece derriere elle la NOMME avec le
+//       geste qui la repare a la main.
+//
+//  ⑬ 23.09.2026 — QUATRIEME TOUR : UN ECHEC RANGE DANS `lu` EST UN ECHEC
+//    CACHE, ET UN INSTRUMENT MUET REND UN GESTE INJOUABLE. Cinq reparations.
+//
+//     ① LE RESIDU DE LA LIVRAISON PSA GOUVERNE LE VERDICT. Quand un tour
+//       precedent laissait une commande « geliefert » et que la reprise de ce
+//       tour-ci echouait, l echec allait dans `lu.rueckstand` et le geste
+//       continuait jusqu au PASS. Le pupitre lit un statut, pas un champ de
+//       trace. Et ce residu-la n est PAS « son propre objet d essai » : la
+//       commande et le stock portent la marque du lot, mais la Kostenposition
+//       que `psaBestellungLiefern` pose avec elle nait
+//       « verteilungsregel: pro_kopf_tag » et « baustelle: null » — 99 €
+//       repandus sur TOUTE la campagne, dans la rentabilite du Statistiker.
+//       Remise en etat ratee au sens plein : FAIL, motif qui nomme chaque
+//       Lieferant, le montant, la date et le geste manuel — et surtout, sortie
+//       AVANT de booker quoi que ce soit, sinon on empile un second residu.
+//       Les residus sont desormais TOUS repris et TOUS nommes, plus seulement
+//       `rest[0]`.
+//
+//     ② LE RETOUR DES KOSTEN NE S EMPILE PLUS. Meme forme, gravite moindre :
+//       une piece du Papierkorb est INERTE (`kostenPapierkorb` est un tableau
+//       separe ; `kostenSumme(vw.kostenPositionen)` et le Statistiker
+//       — `(vw.kostenPositionen || []).map(ausVerwaltung)`, statistik/hooks.js —
+//       ne lisent que l autre). Aucun euro du cahier n est faux : ce n est
+//       donc pas un FAIL. Mais reposer une piece a chaque tour pour la
+//       retirer faisait grossir la corbeille d une ligne par tour. Le geste
+//       reprend chaque residu par son `data-testid` (identite, jamais rang),
+//       et s il en reste un il rend BLOCKED sans rien poser, en disant ce que
+//       rejouer ECRIRAIT, la precondition, et qui la pose.
+//
+//     ③ LA SUPPRESSION MEDICALE NE POUVAIT PAS ABOUTIR, ET ELLE DEPOSAIT UNE
+//       PIECE ART. 9 PAR TOUR SANS JAMAIS LA REPRENDRE. `frageWort` ecrivait
+//       le mot dans le PREMIER `.frage-voll` de la boite ; or `Bestaetigen.jsx`
+//       rend le bloc `eingabe` AVANT le bloc `wort` et les deux champs
+//       partagent cette classe. Le mot tombait dans le Grund, le bouton
+//       restait ferme, et le motif accusait « la confirmation forte » — qui
+//       marche tres bien. Le mot va maintenant dans le bloc qui porte un <b>,
+//       le motif dans l autre, et les deux verrous de `frei` tombent ensemble.
+//       C est la seule ancre du lot qui ne retirait pas ce qu elle posait.
+//
+//     ④ HUIT BOUTONS SE VISAIENT PAR UN MOT QUE tt() TRADUIT. « Speichern »,
+//       « Abbrechen », « Erfassen », « Kostenposition », « PSA-Artikel »,
+//       « Bestellung », « Hochladen », « Abwesenheit erfassen » : tous
+//       traduits dans les cinq autres langues, donc tous ces gestes sortaient
+//       BLOCKED hors allemand, en accusant une app qui rendait le bouton. Ce
+//       n est jamais un faux vert, mais c est un faux rouge : le tableau
+//       `WORTE` liste les six graphies, tirees de src/i18n.auto.js, l allemand
+//       d abord.
+//
+//     ④bis LA SEULE EXCEPTION ASSUMEE A « CHAQUE ANCRE RETIRE CE QU ELLE A
+//       POSE », ECRITE ICI POUR QU ON N AIT PLUS A LA REDECOUVRIR. Les deux
+//       ancres medicales de LECTURE (« hochladen », et « oeffnen » quand M15
+//       ne porte aucune piece) laissent leur carte derriere elles. Ce n est
+//       PAS une delegation a une autre ancre — « medizinisch-loeschen »
+//       depose et retire la SIENNE, il ne ramasse jamais celle des voisines.
+//       C est une dette declaree, et elle est preferable au retrait : retirer
+//       une piece medicale, c est l ARCHIVER (`dokumentLoeschen` pose
+//       `deletedAt`) et sonner le salarie une fois de plus par tour, pour
+//       prouver un fait qui est deja prouve par la relecture. La serie de
+//       vingt-cinq echeances borne la dette et rend BLOCKED en appelant le
+//       pupitre quand elle s epuise. Les ancres qui posent de l ARGENT, elles,
+//       reprennent toutes ce qu elles ont pose, sans exception.
+//
+//     ⑤ DEUX JUSTIFICATIONS FAUSSES DONT LA CONCLUSION TENAIT. `null >= 0`
+//       vaut TRUE : ce n est pas ce test qui ferme la porte de l essai a vide
+//       (voir le geste de Verpflegung pour la vraie raison, mesuree des deux
+//       cotes). Et le temoin du 🗑 releve avant de poser est une CEINTURE, pas
+//       la porte : le 🗑 des Kosten est rendu sans aucune condition de role.
+//       Se croire garde par ce qui ne garde rien, c est etre expose le jour ou
+//       le vrai verrou bouge.
 // ============================================================
 import {
-  warten, tagLabelsVon, hatBetrag, zahl, eur,
+  // `hatBetrag` n est plus importe : il n ancre pas le montant a gauche
+  // (voir `betragGenau` plus bas), et un lot qui garde les deux finit par
+  // rappeler le mauvais.
+  warten, tagLabelsVon, zahl, eur,
   maName, baustelleName, schreibungenAbwarten,
 } from "../_vt2609-kampagne.mjs";
 import { naviZu } from "../_a9-navi.mjs";
@@ -132,13 +334,59 @@ const KOST_BEZ = `${MARKE} Ausbildung (Kostenposition)`;
 const KOST_BEZ_LAUF = `${KOST_BEZ} #${LAUF}`;        // ce que CE lauf ecrit et relit
 const KOST_BETRAG = 12.34;
 const KORB_BEZ = `${MARKE} Kostenposition zum Entfernen`;
+const KORB_BEZ_LAUF = `${KORB_BEZ} #${LAUF}`;        // la piece que CE lauf retire puis ramene
 const KORB_BETRAG = 9.99;
+
+/** LE JOUR DES PIECES QU IL FAUDRA DEFAIRE (17.09.2026, apres l accident).
+ *
+ *  MESURE. Au second tour, deux gestes de ce lot ont DEFAIT ce qu ils venaient
+ *  de poser et la porte a REFUSE le retour : la Kostenposition d essai est
+ *  restee au Papierkorb, la livraison PSA est restee « geliefert » avec ses
+ *  99 € dans la rentabilite d octobre. Cause exacte, et elle n est pas dans
+ *  l ecran : `kostenWiederherstellen` (repository.js:2479) et
+ *  `psaLieferungStornieren` (repository.js:2713) appellent tous deux
+ *  `monatsWache` sur la DATE DE LA PIECE, et le mois 2026-10 a ete clos par un
+ *  autre lot PENDANT le balayage — entre le retrait (12,5 s, passe) et le
+ *  retour (refuse). Le retrait, lui, avait franchi la meme garde une minute
+ *  plus tot : la fenetre etait ouverte a l aller, fermee au retour.
+ *
+ *  DECISION (regle F : verifier la porte de RETOUR avant de poser). Une piece
+ *  que le geste devra defaire ne se date plus dans un mois que la campagne
+ *  peut clore sous elle. Elle se date au 16.11.2026 — hors des quatorze jours
+ *  du cahier, hors des mois que le Lohn cloture (2026-09, 2026-10), le meme
+ *  jour que la saisie telephonique de ce lot. Et le controle est GRATUIT :
+ *  `kostenSpeichern` (repository.js:2390) et `psaBestellungLiefern`
+ *  (repository.js:2670) passent DEJA par `monatsWache` sur cette date — si le
+ *  mois etait clos, l ALLER serait refuse et rien ne serait pose. Poser reussi
+ *  vaut donc preuve que la porte de retour est ouverte. */
+const RUECK_TAG = "2026-11-16";
 /** Le montant de Verpflegung est la SEULE marque possible de cette ligne : sa
  *  designation (« Verpflegung <chantier> ») est fabriquee par l app, pas par
  *  nous. Il tient sous l euro, et il est propre a ce lauf — c est par lui que
  *  le geste retrouve SA position pour la reprendre. */
 const VPF_BETRAG = Number((0.11 + (Number(LAUF) % 89) / 100).toFixed(2));
 const VPF_CENT = VPF_BETRAG.toFixed(2).replace(".", ",");  // « 0,47 », tel que l ecrit euro()
+
+/** L EXPRESSION ANCREE DU MONTANT, ET POURQUOI ELLE REMPLACE LE TEXTE NU.
+ *
+ *  MESURE (23.09). Le seul 🗑 de ce lot qui tombe sur de l argent du cahier
+ *  visait sa ligne par `auch: [VPF_CENT]`, c est a dire par la sous-chaine
+ *  « 0,47 » cherchee avec `includes`. « 10,47 € », « 20,47 € » et
+ *  « 130,47 € » la contiennent toutes : sur le chantier B01 du cahier, une
+ *  position de Verpflegung du monde a l un de ces montants devenait la cible
+ *  UNIQUE tant que la ligne du lauf n etait pas arrivee, et partait au
+ *  Papierkorb avec un motif signe de la sonde. Un montant se lit avec sa
+ *  frontiere gauche, jamais autrement.
+ *
+ *  `hatBetrag` du helper commun (_vt2609-gemeinsam.mjs, chercher
+ *  `export const hatBetrag`) souffre du meme defaut d ancre a gauche : son
+ *  motif est « 0,47[espaces]*€ », que « 10,47 € » satisfait. Le helper est
+ *  partage et ne se touche pas depuis ici ; ce lot juge donc ses propres
+ *  montants avec `betragGenau`, qui exige qu aucun chiffre, point ni virgule
+ *  ne precede le nombre. */
+const betragRe = (n) => `(^|[^0-9.,])${Number(n).toFixed(2).replace(".", ",")}\\s*€`;
+const betragGenau = (txt, n) => new RegExp(betragRe(n)).test(String(txt || "").replace(/\s+/g, " "));
+const VPF_RE = betragRe(VPF_BETRAG);
 const ART_KORB = `${MARKE} Schutzhandschuhe`;        // l article du geste « corbeille »
 const ART_LIEFER = `${MARKE} Warnweste`;             // l article du geste « livraison »
 const LIEFERANT = `${MARKE} Lieferant ${LAUF}`;      // la marque de la commande de CE lauf
@@ -229,12 +477,32 @@ function op(page, b) {
       // Un identifiant ne se traduit pas, ne se trie pas et ne se confond pas
       // avec la carte voisine du meme type — c est par lui qu on prouve qu une
       // piece NEUVE est arrivee la, et non qu il y en avait deja une.
-      datenId: e.getAttribute ? (e.getAttribute("data-archiv") || e.getAttribute("data-papierkorb") || null) : null,
+      // 23.09 — LA CARTE MEDICALE PORTE SON IDENTITE DEPUIS LE 17.09, ET ON LA
+      // JETAIT. `data-dokument={d.id}` a ete ajoute a la carte de la section 🔒
+      // (VerwaltungBereich.jsx, chercher `data-dokument=`) exactement pour ce
+      // probleme : « deux pieces du meme type, sur le meme homme, avec la meme
+      // echeance etaient indiscernables — et c est sur elles qu on clique
+      // löschen ». La carte archivee porte `data-archiv` avec LE MEME id : la
+      // preuve d archivage se fait donc sur une identite, plus sur une date.
+      datenId: e.getAttribute ? (e.getAttribute("data-archiv") || e.getAttribute("data-papierkorb") || e.getAttribute("data-dokument") || null) : null,
       // Le titre de la ligne : le nom de la carte (`.kf-item-t`) ou la première
       // cellule. C est lui qui nomme la pièce quand le reste de la ligne
       // porte des pastilles et des boutons.
       titel: N(((e.querySelector(".kf-item-t") || e.querySelector("td") || {}).innerText) || "")
         .replace(/^[^\p{L}\p{N}]+/u, "").slice(0, 80),
+      // 23.09 — LE STOCK SE LIT DANS SA CELLULE, PAS DANS LE TEXTE DE LA
+      // LIGNE. La cellule « Bestand » s ecrit `{a.bestand} {a.einheit}`
+      // (VerwaltungBereich.jsx, chercher `data-lbl={tt("Bestand")}`) : l unite
+      // est une DONNEE, elle ne passe par aucun tt(), et un article cree
+      // ailleurs qu ici peut porter « Set » ou « Stk ». Un motif a unites
+      // figees (« Stück|Paar|St. ») rendrait alors « aucun chiffre lisible »
+      // sur une ligne parfaitement lisible. Cette cellule est la seule du
+      // tableau a porter a la fois `mono` et `b` — le nom de l article n a que
+      // `b`, le minimum n a que `r mono`.
+      bestandZelle: (() => {
+        const td = e.querySelector ? e.querySelector("td.mono.b") : null;
+        return td ? N(td.innerText).slice(0, 40) : null;
+      })(),
       knoepfe: [...e.querySelectorAll("button")].filter(sichtbar).map((b2) => N(b2.innerText).slice(0, 40)),
       testids: [...e.querySelectorAll("[data-testid]")].map((b2) => b2.getAttribute("data-testid")),
       chips: chipsVon(e),
@@ -251,12 +519,30 @@ function op(page, b) {
     /** LE FILTRE D UNE LIGNE : le texte principal, ET les temoins qu on exige
      *  EN PLUS. Une cible choisie sur deux criteres doit se relire sur les
      *  deux : chercher « l echeance seule » dans une liste qui rend les pieces
-     *  de TOUS les salaries tient un geste rouge pour la carte d un voisin. */
-    const passt = (e, treffer, auch) => {
+     *  de TOUS les salaries tient un geste rouge pour la carte d un voisin.
+     *
+     *  23.09 — UN TEMOIN DE TEXTE NU EST UNE SOUS-CHAINE, ET CELA A FAILLI
+     *  COUTER UNE LIGNE D ARGENT DU CAHIER. `auch: ["0,47"]` servait a viser
+     *  la position de Verpflegung de CE lauf pour la 🗑 ; or `includes` ne
+     *  connait aucune frontiere : « 10,47 € », « 20,47 € » et « 130,47 € » la
+     *  satisfont toutes. Quand la position du lauf n est pas encore arrivee,
+     *  une ligne du monde a « 130,47 € » devenait la cible UNIQUE et partait
+     *  au Papierkorb. `auchRe` existe pour cela : le temoin s y ecrit comme
+     *  une EXPRESSION ancree, jamais comme un morceau de texte. */
+    const passt = (e, treffer, auch, auchRe) => {
       const t = N(e.innerText);
       if (treffer && !t.includes(treffer)) return false;
-      return (auch || []).every((a) => t.includes(a));
+      if (!(auch || []).every((a) => t.includes(a))) return false;
+      return (auchRe || []).every((r) => { try { return new RegExp(r).test(t); } catch { return false; } });
     };
+
+    /** VISER UNE PIECE PAR SON IDENTITE, PAS PAR SON TEXTE. Le seul argument
+     *  qui prouve qu une carte est CELLE QUE LA SONDE VIENT DE DEPOSER est son
+     *  identifiant : aucune langue ne le touche, aucune homonymie ne le
+     *  partage, et la carte archivee le reprend sous `data-archiv`. */
+    const identVon = (e) => (e.getAttribute
+      ? (e.getAttribute("data-dokument") || e.getAttribute("data-archiv") || e.getAttribute("data-papierkorb") || null)
+      : null);
 
     /** Le clic vise la FEUILLE, jamais l emballage, et jamais un bouton ferme. */
     const klickFeuille = (kandidaten) => {
@@ -320,7 +606,8 @@ function op(page, b) {
         // nombre reel de lignes qui repondent, `zeilen` n en est qu un extrait.
         // Compter sur un extrait ferait lire une absence la ou la liste est
         // seulement plus longue que le plafond.
-        if (b.treffer || (b.auch || []).length) zs = zs.filter((e) => passt(e, b.treffer, b.auch));
+        if (b.treffer || (b.auch || []).length || (b.auchRe || []).length) zs = zs.filter((e) => passt(e, b.treffer, b.auch, b.auchRe));
+        if (b.ident) zs = zs.filter((e) => identVon(e) === b.ident);
         return { da: true, n: zs.length, zeilen: zs.map(zeileVon).slice(0, b.max || 12) };
       }
 
@@ -369,8 +656,11 @@ function op(page, b) {
       case "zeileKnopf": {
         const w = wurzel(b.spec);
         if (!w) return { ok: false, grund: "section absente", sektionen: sektionsListe() };
-        let zs = zeilenVon(w, b.zeilenSel).filter((e) => passt(e, b.treffer, b.auch));
-        if (!zs.length) return { ok: false, grund: `aucune ligne ne porte « ${[b.treffer, ...(b.auch || [])].filter(Boolean).join(" » et « ")} »`, gesehen: zeilenVon(w, b.zeilenSel).map((e) => N(e.innerText).slice(0, 90)).slice(0, 12) };
+        let zs = zeilenVon(w, b.zeilenSel).filter((e) => passt(e, b.treffer, b.auch, b.auchRe));
+        // L IDENTITE PASSE AVANT LE TEXTE : quand la sonde sait QUELLE piece
+        // elle vise, aucune homonymie ne peut plus deplacer le clic.
+        if (b.ident) zs = zs.filter((e) => identVon(e) === b.ident);
+        if (!zs.length) return { ok: false, grund: `aucune ligne ne porte ${b.ident ? `l identifiant « ${b.ident} »` : `« ${[b.treffer, ...(b.auch || []), ...(b.auchRe || [])].filter(Boolean).join(" » et « ")} »`}`, gesehen: zeilenVon(w, b.zeilenSel).map((e) => N(e.innerText).slice(0, 90)).slice(0, 12) };
         // Deux corbeilles voisines peuvent porter le même nom d article (celle
         // des PSA-Artikel et celle des Bestellungen) : quand la cible se nomme
         // par son `data-testid`, seules les lignes qui le portent comptent.
@@ -379,7 +669,7 @@ function op(page, b) {
             .some((x) => String(x.getAttribute("data-testid") || "").startsWith(b.testidPraefix)));
           if (mitId.length) zs = mitId;
         }
-        if (zs.length > 1 && !b.mehrfachOk) return { ok: false, grund: `${zs.length} lignes portent « ${[b.treffer, ...(b.auch || [])].filter(Boolean).join(" » et « ")} » : la cible n est pas unique`, gesehen: zs.map((e) => N(e.innerText).slice(0, 90)) };
+        if (zs.length > 1 && !b.mehrfachOk) return { ok: false, grund: `${zs.length} lignes portent « ${[b.treffer, ...(b.auch || []), ...(b.auchRe || [])].filter(Boolean).join(" » et « ")} » : la cible n est pas unique`, gesehen: zs.map((e) => N(e.innerText).slice(0, 90)) };
         const z = zs[0];
         const tous = boutons(z);
         const kand = b.testidPraefix
@@ -433,15 +723,47 @@ function op(page, b) {
         return { ok: true, gelesen: el.value };
       }
 
+      // 23.09, QUATRIEME TOUR — LE MOT PARTAIT DANS LE CHAMP DU MOTIF, ET
+      // « medizinisch-loeschen » NE POUVAIT PAS ABOUTIR.
+      //
+      // MESURE. `src/components/Bestaetigen.jsx` rend le bloc `eingabe` AVANT
+      // le bloc `wort`, et les DEUX champs portent la meme classe
+      // `.frage-voll` (chercher `className="inp frage-voll"` : il y en a trois
+      // occurrences, textarea comprise). La suppression d une piece medicale
+      // passe `wort: tt("LÖSCHEN")` ET `eingabe: { label: tt("Grund"),
+      // pflicht: true }` (VerwaltungBereich.jsx, chercher
+      // `Medizinisches Dokument löschen?`) : `querySelector(".frage-voll")`
+      // rendait donc le champ du MOTIF. Le mot y tombait, `wortEingabe`
+      // restait vide, `const frei = wortStimmt(wort, wortEingabe) && textOk`
+      // gardait le bouton ferme, et le geste sortait BLOCKED « la confirmation
+      // forte n a pas abouti » — en accusant une confirmation qui fonctionne
+      // parfaitement. Consequence invisible : chaque tour deposait une piece
+      // Art. 9 de plus sur M15 sans jamais la reprendre.
+      //
+      // CE QUI VISE JUSTE. Le bloc du mot est le SEUL dont le `.frage-lbl`
+      // porte un <b> (« Zum Bestätigen dieses Wort eingeben: <b>LÖSCHEN</b> » ;
+      // le libelle du motif, lui, ne reçoit qu un « * » de `labelZusatz`). On
+      // remplit ce champ-la avec le mot, et le champ de l autre bloc avec le
+      // motif : les deux verrous de `frei` tombent ensemble ou pas du tout.
       case "frageWort": {
         const f = frageBox();
         if (!f) return { ok: false, grund: "aucune boîte de question n est ouverte" };
-        const wortB = [...f.querySelectorAll(".frage-lbl b")].map((x) => N(x.innerText)).filter(Boolean)[0];
+        const bloecke = [...f.querySelectorAll(".frage-blk")].filter((bl) => bl.querySelector(".frage-voll"));
+        const wortBlk = bloecke.find((bl) => bl.querySelector(".frage-lbl b"));
+        const wortB = wortBlk ? N(wortBlk.querySelector(".frage-lbl b").innerText) : null;
         if (!wortB) return { ok: false, grund: "la boîte ne demande aucun mot de sécurité", text: N(f.innerText).slice(0, 300) };
-        const el = f.querySelector(".frage-voll");
+        const el = wortBlk.querySelector(".frage-voll");
         if (!el) return { ok: false, grund: "la boîte demande un mot mais n offre aucun champ" };
+        // Le motif obligatoire ferme le bouton tout autant que le mot absent.
+        const grundBlk = bloecke.find((bl) => bl !== wortBlk);
+        let grundFeld = null;
+        if (grundBlk && b.grund) {
+          const gEl = grundBlk.querySelector(".frage-voll");
+          if (gEl) { setzeWert(gEl, b.grund); grundFeld = gEl.value; }
+        }
         setzeWert(el, wortB);
-        return { ok: true, wort: wortB, gelesen: el.value };
+        return { ok: true, wort: wortB, gelesen: el.value,
+          grundFeld, felder: bloecke.length, grundVerlangt: !!grundBlk };
       }
 
       case "frageOk": {
@@ -524,8 +846,10 @@ function op(page, b) {
 // ---------- les petits noms, pour que les gestes se lisent ----------
 const sektion = (page, spec, max) => op(page, { op: "sektion", spec, max });
 const sektionen = (page) => op(page, { op: "sektionen" });
-const zeilen = (page, spec, treffer, zeilenSel, max, auch) => op(page, { op: "zeilen", spec, treffer, zeilenSel, max, auch });
-const knopf = (page, spec, txt, extra) => op(page, { op: "knopf", spec, txt, ...(extra || {}) });
+const zeilen = (page, spec, treffer, zeilenSel, max, auch, auchRe) => op(page, { op: "zeilen", spec, treffer, zeilenSel, max, auch, auchRe });
+// Le raccourci `knopf` a disparu au profit de `knopfWort` (voir le tableau
+// WORTE plus bas) : garder les deux, c est rappeler le mauvais un jour de
+// fatigue et rendre BLOCKED sur un écran qui parlait français.
 const zeileKnopf = (page, spec, treffer, txt, extra) => op(page, { op: "zeileKnopf", spec, treffer, txt, ...(extra || {}) });
 const feld = (page, spec, label, wert, nth) => op(page, { op: "feld", spec, label, wert, nth });
 const labels = (page, spec) => op(page, { op: "labels", spec });
@@ -533,6 +857,57 @@ const detailsAuf = (page, spec, treffer) => op(page, { op: "detailsAuf", spec, t
 const frageLesen = (page) => op(page, { op: "frageLesen" });
 const frageOk = (page) => op(page, { op: "frageOk" });
 const toasts = (page) => op(page, { op: "toasts" });
+
+// ============================================================
+//  LES HUIT LIBELLES DE BOUTON, DANS LES SIX LANGUES.
+//
+//  POURQUOI CE TABLEAU EXISTE (23.09, quatrième tour). L en-tête ② dit qu un
+//  bouton se vise par son pictogramme et non par son mot, et c est vrai des
+//  boutons de LIGNE (🗑, ✎, 🔓, 📦) et des boutons de RETOUR (data-testid).
+//  Restaient huit boutons de formulaire ou de section qui n ont ni l un ni
+//  l autre : « Speichern », « Abbrechen », « Erfassen », « Kostenposition »,
+//  « PSA-Artikel », « Bestellung », « Hochladen », « Abwesenheit erfassen ».
+//  Ils passent tous par `tt()` à l écran (VerwaltungBereich.jsx, chercher
+//  `>{tt("Speichern")}` et `＋ {tt("PSA-Artikel")}`) et les cinq langues les
+//  traduisent toutes : hors allemand, chacun de ces gestes sortait BLOCKED
+//  « l écran n offre pas … » en accusant une app qui rendait parfaitement le
+//  bouton. Ce n est jamais un faux vert, mais c est un faux rouge, et la
+//  règle offrait la troisième voie : LISTER LES SIX GRAPHIES.
+//
+//  LES VALEURS SORTENT DE src/i18n.auto.js, pas d une traduction faite ici.
+//  L allemand reste essayé EN PREMIER : sur un écran allemand, rien ne change
+//  et aucun appel de plus n est fait. `gesehen` du dernier essai est conservé
+//  pour que le motif dise ce que la section rendait vraiment.
+// ============================================================
+const WORTE = {
+  "Speichern": ["Enregistrer", "Save", "Kaydet", "Zapisz", "Salvează"],
+  "Abbrechen": ["Annuler", "Cancel", "İptal", "Anuluj", "Anulează"],
+  "Erfassen": ["Capturer", "Capture", "Yakala", "Przechwytywanie", "Captură"],
+  "Kostenposition": ["Élément de coût", "Cost item", "Maliyet kalemi", "Pozycja kosztowa", "Element de cost"],
+  "PSA-Artikel": ["Articles EPI", "PPE items", "KKD öğeleri", "Artykuły ochrony osobistej", "articole EIP"],
+  "Bestellung": ["Commande", "Order", "Sipariş", "Zamów", "Comanda"],
+  "Hochladen": ["Télécharger", "Upload", "Yükle", "Prześlij", "Încărcați"],
+  "Abwesenheit erfassen": ["Enregistrer les absences", "Record absence", "Devamsızlığı kaydet", "Rekordowa nieobecność", "Înregistrează absența"],
+};
+
+/** Clique un bouton par son libellé, dans n importe laquelle des six langues.
+ *  Rend la graphie qui a répondu (`wort`) : le pupitre voit dans quelle langue
+ *  l écran parlait, et un motif d échec cite les six. */
+async function knopfWort(page, spec, wort, extra) {
+  const varianten = [wort, ...(WORTE[wort] || [])];
+  let letzte = null;
+  for (const v of varianten) {
+    // `op` directement : passer par `knopf` ferait de ce helper son propre
+    // appelant le jour où l on renommerait les points d appel.
+    const r = await op(page, { op: "knopf", spec, txt: v, ...(extra || {}) });
+    if (r.ok) return { ...r, wort: v };
+    letzte = r;
+  }
+  return { ok: false, wort: null,
+    grund: `aucun bouton actif parmi les ${varianten.length} graphies de « ${wort} » (${varianten.join(" / ")})`
+      + ((letzte && letzte.grund) ? ` · dernier essai : ${letzte.grund}` : ""),
+    gesehen: (letzte && letzte.gesehen) || null };
+}
 
 /** Repond a la `frage()` de la maison : le motif d abord, la validation ensuite.
  *  Un motif obligatoire laisse le bouton FERME tant qu il est vide ; le refus
@@ -548,15 +923,22 @@ async function frageMitGrund(page, grund) {
 }
 
 /** Repond a une `frage()` protegee par un MOT a retaper (« LÖSCHEN »). Le mot
- *  se LIT dans la boite : il est traduit avec elle (« SİL » en turc). */
-async function frageMitWort(page) {
+ *  se LIT dans la boite : il est traduit avec elle (« SİL » en turc).
+ *
+ *  23.09 — ET LE MOTIF PART AVEC LUI. La boite de la suppression medicale
+ *  demande les DEUX (`wort` + `eingabe.pflicht`) : `frei` n ouvre le bouton
+ *  que lorsque le mot est juste ET le motif rempli. Repondre au mot seul
+ *  laissait le bouton ferme et la recette concluait a une confirmation qui
+ *  « n aboutit pas ». */
+async function frageMitWort(page, grund) {
   const box = await frageLesen(page);
   if (!box.da) return { ok: false, grund: "aucune boîte de question ne s est ouverte après le clic" };
-  const pose = await op(page, { op: "frageWort" });
+  const pose = await op(page, { op: "frageWort", grund });
   if (!pose.ok) return { ok: false, grund: pose.grund, box };
   await warten(250);
   const ok = await frageOk(page);
-  return { ok: ok.ok, grund: ok.grund || "", box, wort: pose.wort };
+  return { ok: ok.ok, grund: ok.grund || "", box, wort: pose.wort,
+    grundFeld: pose.grundFeld, grundVerlangt: pose.grundVerlangt };
 }
 
 /** Attend un FAIT, jamais une duree : `lire()` doit rendre une valeur vraie.
@@ -570,6 +952,160 @@ async function bisFakt(lire, sekunden = 30, pas = 800) {
     if (Date.now() - t0 > sekunden * 1000) return { ok: false, wert: w, sekunden: Math.round((Date.now() - t0) / 100) / 10 };
     await warten(pas);
   }
+}
+
+// ============================================================
+//  LA REPONSE DE LA PORTE, RAMASSEE PAR ELEMENT.
+//
+//  POURQUOI CE BLOC EXISTE (mesure du 17.09, second tour). Les cinq rouges de
+//  ce lot accusaient l ECRAN, et dans les cinq cas la porte avait REPONDU :
+//  on ne l ecoutait pas. `toasts(page)` ne releve que ce qui est a l ecran AU
+//  MOMENT DU RELEVE ; un toast vit 2,6 s et la recette relevait 45 a 60 s
+//  apres le clic. Le rapport le dit noir sur blanc : `toasts_storno: []` avec
+//  `schreibungen.inFlight = 0` — plus rien n ecrivait, donc la porte avait
+//  deja refuse, et son mot etait perdu.
+//
+//  La guette s arme AVANT le clic et retient chaque toast PAR IDENTITE DE
+//  NOEUD (MutationObserver + WeakSet) : deux toasts au meme texte a deux
+//  instants comptent pour deux. Ce que rend `toastWache` est la MARQUE — le
+//  nombre de toasts deja retenus — et on ne lit ensuite que ceux d apres.
+//  (Patron de be/unterkunft-2.mjs l.206 et be/mitarbeiter-4.mjs ; le magasin
+//  de la page porte ici un nom propre au lot pour ne pas se melanger.)
+// ============================================================
+async function toastWache(page) {
+  try {
+    return await page.evaluate(() => {
+      if (window.__vw3ToastWache) return (window.__vw3Toasts || []).length;
+      window.__vw3Toasts = [];
+      window.__vw3ToastGesehen = new WeakSet();
+      const sammeln = () => {
+        for (const t of document.querySelectorAll("[data-testid=toast]")) {
+          if (window.__vw3ToastGesehen.has(t)) continue;
+          const txt = String(t.innerText || "").replace(/\s+/g, " ").trim().slice(0, 240);
+          if (!txt) continue;
+          window.__vw3ToastGesehen.add(t);
+          window.__vw3Toasts.push({ typ: t.getAttribute("data-typ") || "", text: txt, zeit: Date.now() });
+        }
+      };
+      window.__vw3ToastWache = new MutationObserver(sammeln);
+      window.__vw3ToastWache.observe(document.body, { childList: true, subtree: true, characterData: true });
+      sammeln();
+      return window.__vw3Toasts.length;
+    });
+  } catch { return 0; }
+}
+
+/** UN REFUS SE RECONNAIT A SON TYPE, PAS A SON TEXTE. Le composant passe
+ *  `e.message` avec « err » (chercher `toast(` dans RueckwegKnopf.jsx, et
+ *  `Medizinisches Dokument gespeichert` dans VerwaltungBereich.jsx),
+ *  et « warn » pour un champ obligatoire vide : le TYPE est le seul fait que
+ *  `tt()` ne traduit pas. */
+const istRefus = (t) => !!t && (t.typ === "err" || t.typ === "warn");
+
+/** LE MOIS CLOS SE RECONNAIT A SON MOIS, PAS A UN MOT D ALLEMAND (23.09).
+ *
+ *  POURQUOI CE TEST EXISTE. Quatre gestes de ce lot rendaient FAIL quand la
+ *  porte avait REFUSE en toutes lettres : accuser l ecran d un fait que la
+ *  maison a explicitement refuse de poser est exactement le faux rouge que le
+ *  17.09 devait clore, et il restait dans « kosten-erfassen »,
+ *  « medizinisch-hochladen », « psa-artikel » et « psa-bestellung-anlegen ».
+ *
+ *  COMMENT ON LE RECONNAIT SANS PARLER ALLEMAND. `monatsWache` (chercher
+ *  `async function monatsWache` dans src/modules/verwaltung/repository.js) est
+ *  la SEULE porte de ce domaine dont le refus porte un mois « AAAA-MM », et
+ *  ce mois est interpole DANS la phrase : la phrase passe par tt() et change
+ *  de langue, le mois non. Un refus qui nomme un mois est une cloture que ce
+ *  lot ne peut pas lever — donc BLOCKED, et le mois est nomme au pupitre.
+ *  Tout AUTRE refus reste FAIL, mot pour mot : un verdict ne se ramollit pas.
+ *
+ *  23.09 — UN MOIS N EST PAS UNE DATE COMPLETE, ET LE `\b` NE LE SAVAIT PAS.
+ *  Dans « 2026-11-16 », la frontiere de mot apres « 11 » est satisfaite par
+ *  le tiret : la regex rendait « 2026-11 ». Ce lot ECRIT des pieces au
+ *  16.11.2026 (`RUECK_TAG`) ; un refus qui citerait cette date aurait ete
+ *  classe cloture de mois, et quatre gestes seraient passes de FAIL a
+ *  BLOCKED — un verdict ramolli par une virgule de regex. Le mois ne compte
+ *  donc que si aucun chiffre ne le suit, avec ou sans tiret. */
+const monatAus = (t) => (String(t || "").match(/\b\d{4}-(?:0[1-9]|1[0-2])(?!-?\d)/) || [])[0] || null;
+const istMonatsWache = (t) => !!monatAus(t);
+
+/** Le geste qui rouvre un mois, nomme par une ANCRE et non par un numero de
+ *  ligne (leçon I). Les deux motifs du lot envoyaient le pupitre a
+ *  « src/modules/lohn/components/MonatsAbschluss.jsx:419-433 » : CE FICHIER
+ *  N EXISTE PAS — le composant vit dans le module `abschluss`. */
+const MONAT_OEFFNEN = "sa réouverture est un geste de la Geschäftsführung sur « Monatsabschluss » : "
+  + "src/modules/abschluss/components/MonatsAbschluss.jsx, lien « Monat wieder öffnen » puis bouton « Öffnen » "
+  + "(deux temps, motif obligatoire — chercher `const oeffnen = async` et `abschlussRepository.oeffnen`)";
+
+/** Le verdict d un refus CITE. Une cloture de mois est une garde que ce lot ne
+ *  peut pas lever : l ecran n offre pas le geste, donc BLOCKED, le mois nomme.
+ *  Tout autre refus reste FAIL — un verdict ne se ramollit pas sous pretexte
+ *  que la porte a parle. */
+const refusVerdikt = (refus) => (istMonatsWache(refus) ? "BLOCKED" : "FAIL");
+const refusWort = (refus) => (istMonatsWache(refus)
+  ? ` — le mois ${monatAus(refus)} est clos et ce lot ne peut pas lever cette garde (monatsWache) ; ${MONAT_OEFFNEN}. La garde passe AVANT l écriture : rien n a été posé, donc rien à reprendre`
+  : "");
+
+/** Ce que la porte a dit apres la marque. On attend `sekunden` ; si rien ne
+ *  vient, on regarde si la page ECRIT ENCORE (la file du magasin serialise par
+ *  cle, et huit profils se disputent state:verwaltung), puis on laisse
+ *  `nachlauf` secondes de plus au toast qui suit la derniere ecriture. */
+async function antwortAbwarten(page, marke, { sekunden = 120, nachlauf = 25 } = {}) {
+  const t0 = Date.now();
+  let wacheFehlt = false;
+  const lesen = async () => {
+    try {
+      const r = await page.evaluate((m) => (window.__vw3Toasts ? window.__vw3Toasts.slice(m) : null), marke);
+      if (r === null) { wacheFehlt = true; return []; }
+      return r;
+    } catch { return []; }
+  };
+  const bisToast = async (s) => {
+    const fin = Date.now() + s * 1000;
+    for (;;) {
+      const l = await lesen();
+      if (l && l.length) return l;
+      if (Date.now() > fin) return l || [];
+      await warten(400);
+    }
+  };
+  let toasts = await bisToast(sekunden);
+  let schreibungen = null;
+  if (!toasts.length) {
+    schreibungen = await schreibungenAbwarten(page, 240);
+    toasts = await bisToast(nachlauf);
+  }
+  const antwort = toasts[0] || null;
+  return { antwort, toasts, refus: istRefus(antwort) ? antwort.text : null, stumm: !antwort,
+    nach_s: Math.round((Date.now() - t0) / 1000), schreibungen, wache_fehlt: wacheFehlt };
+}
+
+/** Le mot d une reponse, pour un `grund` : l accuse cite, ou le silence nomme
+ *  avec ce qui volait encore — un silence lu sans guette armee est un defaut
+ *  d INSTRUMENT, et le motif doit le dire pour qu on ne l impute pas a l app. */
+const antwortWort = (a) => (!a || a.stumm)
+  ? `la porte n a rien dit en ${a ? a.nach_s : "?"} s (ni accusé « ok », ni refus « err/warn »)`
+    + (a && a.wache_fehlt ? " · la guette des toasts n était pas armée dans la page (défaut d instrument, pas de l app)" : "")
+    + (a && a.schreibungen ? ` · écritures en vol à la fin de l attente : ${a.schreibungen.ok ? "aucune (retombées à zéro)" : `${a.schreibungen.inFlight} après ${a.schreibungen.sekunden} s`}` : "")
+  : `la porte a dit « ${a.antwort.text} » (${a.antwort.typ}, après ${a.nach_s} s)`;
+
+/** ATTENDRE UN FAIT LONGTEMPS, SANS RECHARGER (leçon B du 17.09).
+ *
+ *  Les attentes de 45 et 60 s de ce lot jugeaient une ecriture ENCORE EN FILE :
+ *  la preuve est que la piece medicale deposee par « hochladen » a 45,1 s
+ *  ETAIT LA quand le geste suivant a cherche son echeance (`echeances_prises:
+ *  ["2027-10-07"]` du rapport). On sonde donc court, puis on laisse la file du
+ *  magasin retomber a zero, puis on sonde encore — et le temps reellement
+ *  attendu reste dans la preuve. Jamais de rechargement : une page qui ecrit
+ *  encore perd son ecriture au rechargement. */
+async function faktAbwarten(page, lire, sekunden = 180) {
+  const erst = await bisFakt(lire, Math.min(45, sekunden), 900);
+  if (erst.ok) return erst;
+  const schreibungen = await schreibungenAbwarten(page, 240);
+  const rest = sekunden - erst.sekunden;
+  if (rest <= 0) return { ...erst, schreibungen };
+  const zweit = await bisFakt(lire, rest, 1500);
+  return { ok: zweit.ok, wert: zweit.wert, schreibungen,
+    sekunden: Math.round((erst.sekunden + zweit.sekunden) * 10) / 10 };
 }
 
 /** Atteint un ecran par le menu lateral, PUIS attend que sa section se rende.
@@ -596,8 +1132,8 @@ const datumDrin = (txt, iso) => tagLabelsVon(iso).some((l) => String(txt || "").
  *  donc qu a deux choses : chercher une piece dont on sait qu elle est UNIQUE
  *  (le jeton `LAUF` la rend telle), ou constater une presence dont l identite
  *  n entre pas dans le verdict. Jamais a prouver qu on vient d ecrire. */
-async function zeileSuchen(page, spec, treffer, zeilenSel, auch) {
-  const r = await zeilen(page, spec, treffer, zeilenSel, 12, auch);
+async function zeileSuchen(page, spec, treffer, zeilenSel, auch, auchRe) {
+  const r = await zeilen(page, spec, treffer, zeilenSel, 12, auch, auchRe);
   return r.da && r.n ? r.zeilen[0] : null;
 }
 
@@ -610,7 +1146,7 @@ async function zeileSuchen(page, spec, treffer, zeilenSel, auch) {
  *  gestes qui ont besoin d une position a eux. */
 async function kostenAnlegen(page, { bezeichnung, betrag, datum }) {
   const spur = { bezeichnung, betrag };
-  const ouvre = await knopf(page, Z_KOSTEN, "Kostenposition");
+  const ouvre = await knopfWort(page, Z_KOSTEN, "Kostenposition");
   if (!ouvre.ok) return { ok: false, grund: `l écran n offre pas « ＋ Kostenposition » : ${ouvre.grund}`, spur, gesehen: ouvre.gesehen };
   await warten(700);
   spur.formular = await labels(page, Z_KOSTEN_FORM);
@@ -631,18 +1167,28 @@ async function kostenAnlegen(page, { bezeichnung, betrag, datum }) {
   const fehlt = Object.entries(spur.felder).filter(([, v]) => !v.ok).map(([k, v]) => `${k} (${v.grund})`);
   if (fehlt.length) return { ok: false, grund: `le formulaire de coût n a pas reçu : ${fehlt.join(" ; ")}`, spur };
   await warten(300);
-  const speichern = await knopf(page, Z_KOSTEN_FORM, "Speichern");
+  // LA GUETTE S ARME AVANT LE CLIC. `kostenSpeichern` passe par `monatsWache`
+  // (repository.js:2390) : un mois clos refuse ici, et le refus ne vit que
+  // 2,6 s a l ecran. Sans la guette, la recette lisait « aucun toast » une
+  // minute plus tard et accusait le tableau de ne pas rendre la ligne.
+  const marke = await toastWache(page);
+  const speichern = await knopfWort(page, Z_KOSTEN_FORM, "Speichern");
   if (!speichern.ok) return { ok: false, grund: `le formulaire n offre pas « Speichern » : ${speichern.grund}`, spur };
-  const attente = await bisFakt(() => zeileSuchen(page, Z_KOSTEN, bezeichnung), 45);
+  const antwort = await antwortAbwarten(page, marke);
+  spur.antwort = { text: antwort.antwort && antwort.antwort.text, typ: antwort.antwort && antwort.antwort.typ, nach_s: antwort.nach_s };
+  if (antwort.refus) return { ok: false, refus: antwort.refus, spur, grund: `la porte refuse la saisie du coût, mot pour mot : « ${antwort.refus} »` };
+  const attente = await faktAbwarten(page, () => zeileSuchen(page, Z_KOSTEN, bezeichnung), 180);
   spur.sekunden = attente.sekunden;
-  spur.toasts = await toasts(page);
-  if (!attente.ok) return { ok: false, grund: `la ligne « ${bezeichnung} » ne se relit pas dans le tableau des coûts après ${attente.sekunden} s`, spur };
+  spur.schreibungen = attente.schreibungen || null;
+  if (!attente.ok) return { ok: false, grund: `la ligne « ${bezeichnung} » ne se relit pas dans le tableau des coûts après ${attente.sekunden} s · ${antwortWort(antwort)}`, spur };
   return { ok: true, zeile: attente.wert, spur };
 }
 
 /** REPREND LA POSITION DE VERPFLEGUNG QUE CE GESTE VIENT DE POSER.
  *
- *  POURQUOI CE RETRAIT EXISTE. `vpfSpeichern` (VerwaltungBereich.jsx l.1590)
+ *  POURQUOI CE RETRAIT EXISTE. `vpfSpeichern` (chercher `const vpfSpeichern`
+ *  dans src/modules/verwaltung/components/VerwaltungBereich.jsx — un numero de
+ *  ligne serait faux dans l heure, ce fichier est reecrit en permanence)
  *  ecrit une vraie Kostenposition, kategorie « verpflegung », verteilung
  *  « direkt », SUR UN CHANTIER DU CAHIER : l argent entre dans la rentabilite
  *  que le Statistiker calcule, et chaque rejeu en rajoutait. La designation
@@ -654,33 +1200,70 @@ async function kostenAnlegen(page, { bezeichnung, betrag, datum }) {
  *  repondent — un rejeu tombe sur le meme centime — la recette ne touche a
  *  RIEN et le dit : mieux vaut un residu nomme qu une ligne d argent trouvee
  *  qui part a la corbeille. */
-async function verpflegungZuruecknehmen(page, name) {
+async function verpflegungZuruecknehmen(page, name, v0) {
   const treffer = `Verpflegung ${name}`;
+  const chipJetzt = async () => {
+    const r = (await op(page, { op: "vpfZeilen" })).find((x) => x.name === name) || {};
+    return { chip: r.chip || null, wert: zahl(r.chip) || 0 };
+  };
   // Rien a reprendre, rien a dire : quand la porte a refuse (montant vide,
   // erreur de la maison), le tableau ne porte aucune ligne au montant du lauf.
   // On l ecrit APRES avoir laissé les ecritures en vol se poser, sinon une
   // absence lue trop tot ferait sortir la sonde en laissant la piece arriver.
-  const vorher = await zeilen(page, Z_KOSTEN, treffer, null, 6, [VPF_CENT]);
-  if (vorher.da && vorher.n === 0) return { ok: true, nichts: true, grund: "" };
-  const klick = await zeileKnopf(page, Z_KOSTEN, treffer, "🗑", { auch: [VPF_CENT] });
+  const vorher = await zeilen(page, Z_KOSTEN, treffer, null, 6, null, [VPF_RE]);
+  if (vorher.da && vorher.n === 0) {
+    // 23.09 — « RIEN A REPRENDRE » NE SE DECLARE PAS SUR UN FILTRE DE TEXTE.
+    // La pastille du chantier est la LECTURE D ARGENT de cet ecran
+    // (`vpfSumme`, somme des Kostenpositionen « verpflegung » de la Baustelle) :
+    // si elle a monte, la position EST dans la rentabilite, meme quand la
+    // ligne echappe au filtre « Verpflegung <chantier> · 0,47 € ». Sans ce
+    // controle, la sonde rendait « rien a reprendre » puis PASS, et laissait
+    // l argent sur un chantier du cahier — la faute la plus grave du chantier.
+    const c = await chipJetzt();
+    if (Math.abs(c.wert - v0) < 0.005) return { ok: true, nichts: true, chip: c.chip, grund: "" };
+    return { ok: false, chip: c.chip,
+      grund: `aucune ligne « ${treffer} · ${VPF_CENT} € » au tableau des coûts, MAIS la pastille du chantier lit « ${c.chip} » au lieu de ${eur(v0)} : ${eur(c.wert - v0)} sont entrés dans la rentabilité de « ${name} » et la sonde ne sait plus quelle ligne les porte. À reprendre à la main : écran Kosten, ligne « ${treffer} », 🗑 avec motif` };
+  }
+  // LE CLIC DESTRUCTIF VISE PAR UNE EXPRESSION ANCREE, JAMAIS PAR UNE
+  // SOUS-CHAINE (23.09). Voir `betragRe` : « 0,47 » cherche avec `includes`
+  // attrapait « 130,47 € », donc une position du monde sur un chantier du
+  // cahier. Le montant se lit desormais avec sa frontiere gauche et son €.
+  const klick = await zeileKnopf(page, Z_KOSTEN, treffer, "🗑", { auchRe: [VPF_RE] });
   if (!klick.ok) return { ok: false, klick, grund: `la ligne « ${treffer} · ${VPF_CENT} € » ne se laisse pas viser : ${klick.grund}` };
   await warten(700);
+  // LA GUETTE AVANT LA CONFIRMATION. `kostenLoeschen` franchit `monatsWache`
+  // sur la DATE DE LA PIECE, et `vpfSpeichern` date au jour de l horloge de
+  // test (VerwaltungBereich.jsx, `vpfSpeichern` → `datum: heuteIso()`) : la
+  // reprise tombe donc dans le mois que la campagne cloture. Un refus vit
+  // 2,6 s ; sans guette, la sonde concluait « la position est encore au
+  // tableau » et accusait l ecran d un retrait que la porte avait refuse.
+  const marke = await toastWache(page);
   const antwort = await frageMitGrund(page, `${MARKE} reprise de la position posée par la sonde (verwaltung-verpflegung-baustelle, lauf ${LAUF})`);
   if (!antwort.ok) return { ok: false, box: antwort.box, grund: `la question du retrait n a pas abouti : ${antwort.grund}` };
-  const weg = await bisFakt(async () => {
-    const r = await zeilen(page, Z_KOSTEN, treffer, null, 6, [VPF_CENT]);
-    return r.da && r.n === 0 ? true : null;
-  }, 45);
+  const rep = await antwortAbwarten(page, marke, { sekunden: 90 });
+  if (rep.refus) return { ok: false, refus: rep.refus,
+    grund: `la porte refuse la reprise, mot pour mot : « ${rep.refus} »`
+      + (istMonatsWache(rep.refus) ? ` — le mois ${monatAus(rep.refus)} est clos et ${MONAT_OEFFNEN}` : "") };
+  // Le fait de la reprise se lit DES DEUX COTES : la ligne a quitté le tableau
+  // ET la pastille du chantier est redescendue à sa valeur d avant le geste.
+  const weg = await faktAbwarten(page, async () => {
+    const r = await zeilen(page, Z_KOSTEN, treffer, null, 6, null, [VPF_RE]);
+    if (!(r.da && r.n === 0)) return null;
+    const c = await chipJetzt();
+    return Math.abs(c.wert - v0) < 0.005 ? c : null;
+  }, 120);
+  const c = await chipJetzt();
   return weg.ok
-    ? { ok: true, sekunden: weg.sekunden }
-    : { ok: false, sekunden: weg.sekunden, grund: `la position est encore au tableau ${weg.sekunden} s après le retrait confirmé` };
+    ? { ok: true, sekunden: weg.sekunden, chip: c.chip }
+    : { ok: false, sekunden: weg.sekunden, chip: c.chip,
+      grund: `${weg.sekunden} s après le retrait confirmé, le chantier « ${name} » lit encore la pastille « ${c.chip} » au lieu de ${eur(v0)} (ligne « ${treffer} · ${VPF_CENT} € ») · ${antwortWort(rep)}` };
 }
 
 /** L article PSA `name` existe-t-il au stock ? Sinon on le cree a l ecran. */
 async function psaArtikelSichern(page, name, { bestand, mindest }) {
   const da = await zeileSuchen(page, Z_BESTAND, name);
   if (da) return { ok: true, zeile: da, schon_da: true };
-  const ouvre = await knopf(page, Z_BESTAND, "PSA-Artikel");
+  const ouvre = await knopfWort(page, Z_BESTAND, "PSA-Artikel");
   if (!ouvre.ok) return { ok: false, grund: `l écran n offre pas « ＋ PSA-Artikel » : ${ouvre.grund}`, gesehen: ouvre.gesehen };
   await warten(700);
   const form = await labels(page, Z_BESTAND_FORM);
@@ -694,22 +1277,33 @@ async function psaArtikelSichern(page, name, { bestand, mindest }) {
   const fehlt = Object.entries(felder).filter(([, v]) => !v.ok).map(([k, v]) => `${k} (${v.grund})`);
   if (fehlt.length) return { ok: false, grund: `le formulaire d article n a pas reçu : ${fehlt.join(" ; ")}`, form, felder };
   await warten(300);
-  const speichern = await knopf(page, Z_BESTAND_FORM, "Speichern");
+  const marke = await toastWache(page);
+  const speichern = await knopfWort(page, Z_BESTAND_FORM, "Speichern");
   if (!speichern.ok) return { ok: false, grund: `le formulaire d article n offre pas « Speichern » : ${speichern.grund}`, form };
-  const attente = await bisFakt(() => zeileSuchen(page, Z_BESTAND, name), 45);
-  if (!attente.ok) return { ok: false, grund: `l article « ${name} » ne se relit pas au stock après ${attente.sekunden} s`, form, felder, toasts: await toasts(page) };
-  return { ok: true, zeile: attente.wert, sekunden: attente.sekunden, form, felder };
+  const antwort = await antwortAbwarten(page, marke);
+  if (antwort.refus) return { ok: false, refus: antwort.refus, form, felder, grund: `la porte refuse l article PSA, mot pour mot : « ${antwort.refus} »` };
+  const attente = await faktAbwarten(page, () => zeileSuchen(page, Z_BESTAND, name), 180);
+  if (!attente.ok) return { ok: false, grund: `l article « ${name} » ne se relit pas au stock après ${attente.sekunden} s · ${antwortWort(antwort)}`, form, felder };
+  return { ok: true, zeile: attente.wert, sekunden: attente.sekunden, form, felder, antwort: antwort.antwort };
 }
 
 /** Le nombre nu d une cellule de stock (« 8 Stück » → 8). */
+/** LE STOCK D UNE LIGNE D ARTICLE : sa CELLULE d abord, son texte ensuite.
+ *  La cellule ne porte que le chiffre et l unite, donc le premier nombre y est
+ *  le stock a coup sur. Le repli par le texte reste pour les listes qui ne
+ *  rendent pas de cellule (corbeilles en `.kf-item`), et il garde les unites
+ *  que ce lot ecrit lui-meme. Un nombre pris dans le texte entier serait faux :
+ *  « VT2609-BE Warnweste » commence par un nombre. */
 const bestandVon = (zeile) => {
+  const zelle = String((zeile && zeile.bestandZelle) || "").match(/(\d+)/);
+  if (zelle) return Number(zelle[1]);
   const m = String((zeile && zeile.text) || "").match(/(\d+)\s*(Stück|Paar|St\.)/);
   return m ? Number(m[1]) : null;
 };
 
 /** Ouvre le formulaire de commande, le remplit, l enregistre, et rend la ligne. */
 async function bestellungAnlegen(page, { artikel, menge, lieferant, betrag, datum }) {
-  const ouvre = await knopf(page, Z_BESTELL, "Bestellung");
+  const ouvre = await knopfWort(page, Z_BESTELL, "Bestellung");
   if (!ouvre.ok) return { ok: false, grund: `l écran n offre pas « ＋ Bestellung » : ${ouvre.grund}`, gesehen: ouvre.gesehen };
   await warten(700);
   const form = await labels(page, Z_BESTELL_FORM);
@@ -730,21 +1324,24 @@ async function bestellungAnlegen(page, { artikel, menge, lieferant, betrag, datu
   const fehlt = Object.entries(felder).filter(([, v]) => !v.ok).map(([k, v]) => `${k} (${v.grund})`);
   if (fehlt.length) return { ok: false, grund: `le formulaire de commande n a pas reçu : ${fehlt.join(" ; ")}`, form, felder };
   await warten(300);
-  const speichern = await knopf(page, Z_BESTELL_FORM, "Speichern");
+  const marke = await toastWache(page);
+  const speichern = await knopfWort(page, Z_BESTELL_FORM, "Speichern");
   if (!speichern.ok) return { ok: false, grund: `le formulaire de commande n offre pas « Speichern » : ${speichern.grund}`, form };
+  const antwort = await antwortAbwarten(page, marke);
+  if (antwort.refus) return { ok: false, refus: antwort.refus, form, felder, grund: `la porte refuse la commande, mot pour mot : « ${antwort.refus} »` };
   // LA RELECTURE CHERCHE LA COMMANDE DE CE LAUF, PAS UNE COMMANDE DU MEME NOM.
   // `bestRows` se trie `localeCompare` sur `datum` et tous les laufs ecrivent
   // le meme jour : chercher l article rendait la ligne du PREMIER passage — une
   // mesure deja vraie AVANT le clic, et un statut relu sur une ligne que le
   // geste n a pas creee. Le Lieferant, lui, porte le jeton du lauf : aucune
   // autre ligne de la maison ne peut l ecrire.
-  const attente = await bisFakt(async () => {
+  const attente = await faktAbwarten(page, async () => {
     const r = await zeilen(page, Z_BESTELL, lieferant, null, 6, [artikel]);
     const z = r.da && r.n === 1 ? r.zeilen[0] : null;
-    return z && hatBetrag(z.text, betrag) ? z : null;
-  }, 45);
-  if (!attente.ok) return { ok: false, grund: `la commande « ${artikel} · ${lieferant} · ${eur(betrag)} » ne se relit pas dans la liste après ${attente.sekunden} s`, form, felder, toasts: await toasts(page) };
-  return { ok: true, zeile: attente.wert, sekunden: attente.sekunden, form, felder };
+    return z && betragGenau(z.text, betrag) ? z : null;
+  }, 180);
+  if (!attente.ok) return { ok: false, grund: `la commande « ${artikel} · ${lieferant} · ${eur(betrag)} » ne se relit pas dans la liste après ${attente.sekunden} s · ${antwortWort(antwort)}`, form, felder };
+  return { ok: true, zeile: attente.wert, sekunden: attente.sekunden, form, felder, antwort: antwort.antwort };
 }
 
 /** LES CARTES MEDICALES QUI PORTENT CETTE ECHEANCE, COMPTEES DANS LA PAGE.
@@ -753,7 +1350,7 @@ async function bestellungAnlegen(page, { artikel, menge, lieferant, betrag, datu
  *  doit preceder la troncature : au-dela du plafond, un filtre applique apres
  *  coup lit une absence la ou la liste est seulement plus longue. ② La section
  *  🔒 rend les pieces medicales de TOUS les salaries (`docs` ne filtre que sur
- *  la categorie, VerwaltungBereich.jsx l.1946-1954) : deux hommes peuvent
+ *  la categorie — chercher `const docs =` dans VerwaltungBereich.jsx) : deux hommes peuvent
  *  porter la meme echeance, et `auch` sert a exiger le porteur EN PLUS.
  *  L ecran date sur deux chiffres d annee : on essaie les deux graphies. */
 async function medKartenMitDatum(page, ablauf, auch) {
@@ -792,12 +1389,36 @@ async function freieAblauf(page, reihe) {
     grund: `les ${reihe.length} échéances d essai (${reihe[0]} à ${reihe[reihe.length - 1]}) sont toutes portées par une pièce déjà présente. Une pièce médicale TROUVÉE ne se supprime pas et ne se réutilise pas : il faut que le pupitre ramasse les pièces d essai de ${maName(MED_MA)} avant de rejouer` };
 }
 
+/** LA PIECE QUE CE LOT A DEPOSEE A UN TOUR PRECEDENT (leçon E du 17.09).
+ *
+ *  POURQUOI. Ce lot rejoue sur LE MEME monde. Le second tour a depose trois
+ *  documents Art. 9 de plus sur M15 — 2027-10-07, 2027-10-08, 2028-10-07 —
+ *  parce que chaque geste, voyant son propre depot « absent » a 45 s, en
+ *  reposait un au tour suivant sur l echeance libre d apres. Un dossier
+ *  medical n est pas un bac a sable : on cherche d abord LA NOTRE.
+ *
+ *  COMMENT ELLE SE RECONNAIT. Le formulaire medical n offre aucun champ libre
+ *  (Mitarbeiter, Dokumenttyp, Ausgestellt am, Ablaufdatum) : la seule marque
+ *  possible est le couple PORTEUR + ECHEANCE DE LA SERIE D ESSAI. Une piece du
+ *  monde ne porte pas une echeance d octobre 2027/2028 choisie ici, et si deux
+ *  cartes repondent a la meme echeance la fonction le DIT au lieu de choisir. */
+async function unsereMedKarte(page, reihe) {
+  for (const iso of reihe) {
+    const r = await medKartenMitDatum(page, iso, [maName(MED_MA)]);
+    if (!r.da) return { ok: false, grund: "la section 🔒 MEDIZINISCHE UNTERLAGEN ne se rend pas" };
+    if (r.n === 1) return { ok: true, ablauf: iso, karte: r.zeilen[0] };
+    if (r.n > 1) return { ok: false, mehrdeutig: true, ablauf: iso, n: r.n,
+      grund: `${r.n} cartes de ${maName(MED_MA)} portent l échéance d essai ${iso} : la sonde ne peut plus dire laquelle est la sienne` };
+  }
+  return { ok: false, keine: true };
+}
+
 /** Depose un document medical sur M15 avec l echeance donnee, et rend la carte
  *  relue. Le formulaire s ouvre VIDE depuis S21 : Mitarbeiter et Dokumenttyp
  *  doivent etre explicitement choisis, sinon la porte refuse avant d ecrire. */
 async function medDokumentAnlegen(page, { ablauf, datum }) {
   const spur = {};
-  const ouvre = await knopf(page, Z_MED, "Hochladen");
+  const ouvre = await knopfWort(page, Z_MED, "Hochladen");
   if (!ouvre.ok) {
     const s = await sektion(page, Z_MED, 1200);
     return { ok: false, blockiert: true, spur: { ...spur, sektion: s },
@@ -825,15 +1446,26 @@ async function medDokumentAnlegen(page, { ablauf, datum }) {
   await feld(page, Z_MED_FORM, "Ablaufdatum", ablauf, 3);
   await warten(300);
   spur.garde_nach_wahl = (await labels(page, Z_MED_FORM)).gesperrt;
-  const speichern = await knopf(page, Z_MED_FORM, "Speichern");
+  // LA GUETTE AVANT LE CLIC. `speichern` (chercher
+  // `Medizinisches Dokument gespeichert` dans VerwaltungBereich.jsx)
+  // accuse « ✓ Medizinisches Dokument gespeichert » des que la porte a rendu,
+  // et rend le refus tel quel en « err ». C est ce mot-la qui manquait : le
+  // second tour a rendu trois FAIL a 45 s avec `toasts: []`, alors que le
+  // depot etait bien arrive (le geste suivant a trouve l echeance 2027-10-07
+  // deja prise). On ecoute la porte, puis on laisse l ecran venir.
+  const marke = await toastWache(page);
+  const speichern = await knopfWort(page, Z_MED_FORM, "Speichern");
   if (!speichern.ok) return { ok: false, spur, grund: `« Speichern » reste hors d atteinte après un choix complet : ${speichern.grund}` };
+  const antwort = await antwortAbwarten(page, marke);
+  spur.antwort = { text: antwort.antwort && antwort.antwort.text, typ: antwort.antwort && antwort.antwort.typ, nach_s: antwort.nach_s };
+  if (antwort.refus) return { ok: false, refus: antwort.refus, spur, grund: `la porte refuse le dépôt médical, mot pour mot : « ${antwort.refus} »` };
   // La carte se reconnaît à SON échéance, pas au nom seul : M15 peut déjà
   // porter une autre pièce médicale, et prendre « la première du porteur »
   // relirait la voisine au lieu de celle qu on vient de déposer.
-  const attente = await bisFakt(() => medKarteSuchen(page, ablauf), 45);
+  const attente = await faktAbwarten(page, () => medKarteSuchen(page, ablauf), 180);
   spur.sekunden = attente.sekunden;
-  spur.toasts = await toasts(page);
-  if (!attente.ok) return { ok: false, spur, grund: `la pièce médicale de ${maName(MED_MA)} (échéance ${ablauf}) ne se relit pas dans « MEDIZINISCHE UNTERLAGEN » après ${attente.sekunden} s` };
+  spur.schreibungen = attente.schreibungen || null;
+  if (!attente.ok) return { ok: false, spur, grund: `la pièce médicale de ${maName(MED_MA)} (échéance ${ablauf}) ne se relit pas dans « MEDIZINISCHE UNTERLAGEN » après ${attente.sekunden} s · ${antwortWort(antwort)}` };
   return { ok: true, karte: attente.wert, spur };
 }
 
@@ -867,6 +1499,29 @@ async function archivZeilen(page) {
     ids: (r.zeilen || []).map((z) => z.datenId).filter(Boolean) };
 }
 
+/** LES TEMOINS DE LA PORTE DE RETOUR, LUS A L ECRAN (regle F, 23.09).
+ *
+ *  POURQUOI CETTE LECTURE EXISTE. La reparation du 17.09 tenait un aller
+ *  reussi pour la preuve que le retour est ouvert. C est vrai de la garde de
+ *  MOIS — `kostenSpeichern` et `psaBestellungLiefern` franchissent la meme
+ *  `monatsWache` que `kostenWiederherstellen` et `psaLieferungStornieren` —
+ *  et FAUX de la garde de ROLE : `rueckwegRolleWache` (chercher ce nom dans
+ *  src/modules/verwaltung/repository.js) n est appelee QUE par les deux
+ *  retours. Aucun aller ne la franchit, donc aucun aller ne la prouve.
+ *
+ *  CE QU ON LIT A LA PLACE. `RueckwegKnopf` ne rend RIEN hors de
+ *  VERWALTUNG_RUECKWEG_ROLLEN : la simple PRESENCE d un de ses `data-testid`
+ *  sur une ligne quelconque de l ecran prouve que ce profil a le droit du
+ *  retour. Les trois testids sortent du meme composant et du meme jeu de
+ *  roles, donc n importe lequel vaut temoin. Un `data-testid` ne se traduit
+ *  pas : aucune langue ne deplace cette mesure. */
+const RUECKWEG_TESTIDS = /^(psa-lieferung-zurueck-|psa-artikel-zurueck-|kosten-zurueck-)/;
+async function rueckwegZeugen(page, spec, sel) {
+  const r = await zeilen(page, spec, null, sel, 60);
+  return (r.zeilen || []).flatMap((z) => z.testids || [])
+    .filter((t) => RUECKWEG_TESTIDS.test(String(t || "")));
+}
+
 // ============================================================
 //  LA TABLE DES GESTES. L ordre suit la creation puis la modification puis la
 //  suppression, mais AUCUN geste ne suppose que son voisin a tourne.
@@ -877,12 +1532,15 @@ export const GESTE = {
   //  S87 · Anträge › « ☎ Abwesenheit erfassen »
   //
   //  CE QUE LA FICHE PROMET, ET QUI EST LE VRAI FAIT A MESURER : sous le profil
-  //  Verwaltung, `darfEntscheiden` ne rend JAMAIS vrai (App.jsx l.8086-8088, ni
+  //  Verwaltung, `darfEntscheiden` ne rend JAMAIS vrai (chercher `const darfEntscheiden=`
+//  dans src/legacy/App.jsx : ni
   //  pour « krank » ni pour les autres), donc `sofort` vaut faux et l entree
   //  NAIT « eingereicht ». Le geste ne se prouve donc pas en voyant une ligne
   //  quelque part : il se prouve en lisant DANS QUEL GROUPE elle est nee. Le
   //  groupe « Offen » est le seul dont le pictogramme de section vaut « ! »
-  //  (App.jsx l.8445) — un reperage qu aucune traduction ne deplace.
+  //  (chercher `darfEntscheiden(a.typ)` et le groupe Offen dans src/legacy/App.jsx)
+//  — un reperage qu aucune traduction ne deplace. Un numero de ligne serait
+//  faux dans l heure : ce fichier est reecrit en permanence.
   //
   //  LA PERIODE EST HORS DU CAHIER (16.11.2026) : une absence posee dans les
   //  quatorze jours deplacerait une Schicht, un jour de paie et l oracle. Sur
@@ -904,7 +1562,7 @@ export const GESTE = {
       const schon = await op(page, { op: "antragZeilen", treffer: notiz });
       if (schon.n) { versuche.push({ tag, ausgang: "déjà posée par un lauf précédent", zeile: schon.zeilen[0].text }); continue; }
 
-      const ouvre = await knopf(page, Z_TELEFON, "Abwesenheit erfassen");
+      const ouvre = await knopfWort(page, Z_TELEFON, "Abwesenheit erfassen");
       if (!ouvre.ok) return { statut: "BLOCKED", lu: { ...lu, versuche, sektion: await sektion(page, Z_TELEFON, 900) },
         grund: `la section ☎ n offre pas « Abwesenheit erfassen » : ${ouvre.grund}` };
       await warten(700);
@@ -912,7 +1570,7 @@ export const GESTE = {
       const form = { sel: ".tel-form" };
       // « Art » est une liste deroulante dont les options s ecrivent
       // « 🤒 {tt("Krankmeldung (AU)")} » : le libelle change de langue, la
-      // valeur non (App.jsx l.8452). On passe donc « krank », que le dernier
+      // valeur non (chercher `teTyp` dans src/legacy/App.jsx). On passe « krank », que le dernier
       // repli de `setzeWert` reconnait partout.
       const felder = {
         mitarbeiter: await feld(page, form, "Mitarbeiter", maName(ABW_MA), 0),
@@ -926,7 +1584,7 @@ export const GESTE = {
         grund: `le formulaire téléphonique n a pas reçu : ${fehlt.join(" ; ")}` };
       await warten(300);
 
-      const erfassen = await knopf(page, { sel: ".tel-akt" }, "Erfassen");
+      const erfassen = await knopfWort(page, { sel: ".tel-akt" }, "Erfassen");
       if (!erfassen.ok) return { statut: "BLOCKED", lu: { ...lu, versuche, felder },
         grund: `le formulaire n offre pas « ☎ Erfassen » : ${erfassen.grund}` };
 
@@ -964,7 +1622,7 @@ export const GESTE = {
         lu.versuche = versuche;
         return { statut: "FAIL", lu, grund: `« Erfassen » cliqué, aucune ligne portant « ${notiz} » en ${attente.sekunden} s, et aucun message d erreur à l écran` };
       }
-      await knopf(page, { sel: ".tel-akt" }, "Abbrechen");
+      await knopfWort(page, { sel: ".tel-akt" }, "Abbrechen");
       await warten(400);
     }
     lu.versuche = versuche;
@@ -997,6 +1655,13 @@ export const GESTE = {
 
     const pose = await kostenAnlegen(page, { bezeichnung: KOST_BEZ_LAUF, betrag: KOST_BETRAG, datum: tag });
     lu.saisie = pose.spur;
+    // 23.09 — UN REFUS CITE N EST PAS UN DEFAUT DE L ECRAN. La piece est datee
+    // du jour du cahier (2026-10) et `kostenSpeichern` franchit `monatsWache` :
+    // quand le mois est clos, la porte refuse en nommant le mois, et ce lot ne
+    // peut pas lever cette garde. Rendre FAIL revenait a accuser l app d un
+    // fait qu elle a explicitement refuse de poser.
+    if (!pose.ok && pose.refus)
+      return { statut: refusVerdikt(pose.refus), lu, grund: pose.grund + refusWort(pose.refus) };
     if (!pose.ok) return { statut: pose.spur && pose.spur.formular ? "FAIL" : "BLOCKED", lu, grund: pose.grund };
 
     const nach = await zeilen(page, Z_KOSTEN, KOST_BEZ_LAUF);
@@ -1008,7 +1673,7 @@ export const GESTE = {
     const manque = [];
     if (nach.n !== vorher.n + 1) manque.push(`le tableau porte ${nach.n} ligne(s) « ${KOST_BEZ_LAUF} » au lieu de ${vorher.n + 1}`);
     if (!String(pose.zeile.text).includes(LAUF)) manque.push(`la ligne relue ne porte pas le jeton de ce lauf (#${LAUF}) : « ${String(pose.zeile.text).slice(0, 160)} »`);
-    if (!hatBetrag(pose.zeile.text, KOST_BETRAG)) manque.push(`la ligne n écrit pas ${eur(KOST_BETRAG)} : « ${String(pose.zeile.text).slice(0, 160)} »`);
+    if (!betragGenau(pose.zeile.text, KOST_BETRAG)) manque.push(`la ligne n écrit pas ${eur(KOST_BETRAG)} : « ${String(pose.zeile.text).slice(0, 160)} »`);
     if (!datumDrin(pose.zeile.text, tag)) manque.push(`la ligne ne porte pas la date du ${tag} (ni « ${tagLabelsVon(tag)[0]} » ni « ${tagLabelsVon(tag)[1]} »)`);
     return manque.length
       ? { statut: "FAIL", lu, grund: manque.join(" ; ") }
@@ -1058,9 +1723,66 @@ export const GESTE = {
     lu.chip_vorher = ziel.chip;
     const v0 = zahl(ziel.chip) || 0;
 
-    // Le bord annonce par la fiche : un champ vide est refusé, rien n est écrit.
-    // `zahl("")` rend null et `!(null >= 0)` ferme la porte : cet essai ne pose
-    // donc rien, et la pastille relue le prouve.
+    // ---- LA PORTE DE RETOUR SE CONSTATE AVANT DE POSER L ARGENT (regle F).
+    //  Ce geste ecrit une Kostenposition « verpflegung / direkt » SUR UN
+    //  CHANTIER DU CAHIER : elle entre dans la rentabilite que le Statistiker
+    //  calcule. La seule porte qui la reprend est le 🗑 de la ligne, suivi d un
+    //  motif obligatoire. Deux choses doivent etre vraies AVANT le clic, et
+    //  aucune ne se devine apres :
+    //   ① le 🗑 est rendu a ce profil sur les lignes de Kosten. `kostenLoeschen`
+    //      (chercher `async kostenLoeschen` dans
+    //      src/modules/verwaltung/repository.js) ne franchit PAS la garde de
+    //      role du retour, donc rien a l aller ne prouve le retour : on le lit
+    //      a l ecran, sur les lignes deja presentes ;
+    //      23.09 — ET C EST UNE CEINTURE, PAS LA PORTE. Le controle ne parle
+    //      que si le tableau porte DEJA une ligne ; tableau vide, aucun temoin,
+    //      et on pose quand meme. C est assume, et la structure le garantit :
+    //      le 🗑 de chaque ligne de Kosten est rendu SANS aucune condition de
+    //      role (VerwaltungBereich.jsx, `<button className="linkbtn"
+    //      title={tt("Entfernen")} onClick={() => loeschen(p.id)}>🗑</button>`),
+    //      `kostenLoeschen` n appelle PAS `rueckwegRolleWache`, et sa
+    //      `monatsWache` porte sur la date de la piece — la meme que
+    //      `kostenSpeichern` vient de franchir a l aller. Des que la ligne du
+    //      lauf arrive, son 🗑 est la. Ne pas confondre les deux, sinon on
+    //      croira un jour que ce controle protege ce qu il ne protege pas ;
+    //   ② aucune ligne ne porte deja « Verpflegung <chantier> · <montant du
+    //      lauf> ». Sinon la cible ne serait plus unique apres le depot — la
+    //      reprise refuserait d elle-meme — et l argent de la sonde resterait.
+    const kostenZeilen = await zeilen(page, Z_KOSTEN, null, null, 12);
+    lu.rueckweg_bezeugt = !!(kostenZeilen.da && (kostenZeilen.zeilen || [])
+      .some((z) => (z.knoepfe || []).some((k) => String(k).includes("🗑"))));
+    if (kostenZeilen.da && (kostenZeilen.n || 0) > 0 && !lu.rueckweg_bezeugt)
+      return { statut: "BLOCKED", lu,
+        grund: `les ${kostenZeilen.n} ligne(s) du tableau des coûts n offrent aucun 🗑 à ce profil : la porte qui reprendrait la position de Verpflegung n est pas rendue. Rien n est posé — ce geste écrit un vrai montant dans la rentabilité d un chantier du cahier et ne le fait pas sans savoir le reprendre. Précondition : un rôle qui rend le 🗑 des Kostenpositionen (écran Kosten, ligne, 🗑 avec motif)` };
+    const schonDa = await zeilen(page, Z_KOSTEN, `Verpflegung ${ziel.name}`, null, 6, null, [VPF_RE]);
+    lu.gleiche_zeile_vorher = schonDa.da ? schonDa.n : null;
+    if (schonDa.da && schonDa.n > 0)
+      return { statut: "BLOCKED", lu,
+        grund: `le tableau des coûts porte déjà ${schonDa.n} ligne(s) « Verpflegung ${ziel.name} » à ${eur(VPF_BETRAG)} — le montant qui sert de marque à ce lauf n est pas libre. Poser la position rendrait la reprise impossible (cible non unique) et laisserait ${eur(VPF_BETRAG)} dans la rentabilité de ce chantier du cahier : rien n est posé. Au pupitre de ramasser ces lignes (écran Kosten, 🗑 avec motif) avant de rejouer` };
+
+    // Le bord annoncé par la fiche : un champ vide est refusé, rien n est écrit.
+    //
+    // 23.09, QUATRIÈME TOUR — LA CONCLUSION TENAIT, LA RAISON ÉTAIT FAUSSE.
+    // Le commentaire disait : « `zahl("")` rend null et `!(null >= 0)` ferme
+    // la porte ». En JavaScript `null >= 0` vaut TRUE (coercition
+    // relationnelle) : ce test-là ne ferme rien du tout. Se croire protégé par
+    // une garde qui n existe pas, c est poser de l argent sur un chantier du
+    // cahier le jour où le VRAI verrou bougera.
+    //
+    // CE QUI FERME VRAIMENT, vérifié des deux côtés :
+    //  ① au premier rendu, `vpf[b]` est `undefined` (`useState({})` dans
+    //    VerwaltungBereich.jsx). Son `zahl` local est
+    //    `(s) => (clean(String(s)) === "" ? null : parseFloat(...))` :
+    //    `String(undefined)` vaut « undefined », donc `parseFloat` rend NaN,
+    //    `NaN >= 0` est faux, et `vpfSpeichern` sort sur le toast
+    //    « Betrag angeben » sans rien appeler ;
+    //  ② si l état valait "" — c est le cas APRÈS une sauvegarde réussie,
+    //    `setVpf((x) => ({ ...x, [b]: "" }))` — le composant laisserait bien
+    //    passer `betrag: null`, mais `kostenFehler`
+    //    (src/modules/verwaltung/logic.js, `if (x.betrag == null …) return
+    //    "Betrag ist Pflicht"`) refuse AVANT toute écriture, et le refus
+    //    remonte en toast « err ».
+    // Dans les deux cas rien n est posé, et la pastille relue le prouve.
     const leer = await op(page, { op: "vpfKnopf", name: ziel.name });
     lu.leerer_versuch = { klick: leer, toasts: leer.ok ? (await warten(600), await toasts(page)) : null,
       chip: leer.ok ? ((await op(page, { op: "vpfZeilen" })).find((r) => r.name === ziel.name) || {}).chip : null };
@@ -1070,10 +1792,27 @@ export const GESTE = {
     if (!setzen.ok) return { statut: "BLOCKED", lu, grund: `la ligne « ${ziel.name} » n accepte pas de montant : ${setzen.grund}` };
     await warten(300);
 
+    // LA GUETTE S ARME AVANT LE CLIC (23.09). C est le SEUL geste d ecriture du
+    // lot qui n ecoutait pas la porte, et c est celui qui pose de l argent sur
+    // un chantier du cahier. `vpfSpeichern` (VerwaltungBereich.jsx, chercher
+    // `const vpfSpeichern`) rend son refus en « err » et date la piece au jour
+    // de l horloge de test — donc dans un mois que la campagne cloture : un
+    // mois clos refuse ICI, et sans guette la sonde lisait une pastille immobile
+    // et accusait l ecran. Un refus n ecrit rien (kostenSpeichern franchit
+    // `monatsWache` AVANT d ecrire) : rien ne reste derriere.
+    const markeV = await toastWache(page);
     const plus = await op(page, { op: "vpfKnopf", name: ziel.name });
     lu.klick = plus;
     // AVANT ce clic, rien n est ecrit : un refus ici ne laisse rien derriere.
     if (!plus.ok) return { statut: "BLOCKED", lu, grund: `la ligne « ${ziel.name} » n offre pas le bouton « ＋ » : ${plus.grund}` };
+    const repV = await antwortAbwarten(page, markeV, { sekunden: 90 });
+    lu.antwort = repV.antwort;
+    if (repV.refus)
+      return { statut: istMonatsWache(repV.refus) ? "BLOCKED" : "FAIL", lu,
+        grund: `la porte refuse la saisie de Verpflegung, mot pour mot : « ${repV.refus} »`
+          + (istMonatsWache(repV.refus)
+            ? `. Le mois ${monatAus(repV.refus)} est clos et ce lot ne peut pas lever cette garde (kostenSpeichern › monatsWache) ; ${MONAT_OEFFNEN}. Rien n a été posé : la garde passe avant l écriture, donc rien à reprendre`
+            : ". Rien n a été posé : la garde de la porte passe avant l écriture") };
 
     // ---- A PARTIR D ICI, DE L ARGENT PEUT ETRE POSE : chaque sortie passe
     //      par `fertig`, qui reprend la position avant de rendre son verdict.
@@ -1085,7 +1824,7 @@ export const GESTE = {
     lu.toasts = await toasts(page);
     const jetzt = (await op(page, { op: "vpfZeilen" })).find((x) => x.name === ziel.name) || {};
     lu.chip_nachher = jetzt.chip;
-    lu.tabellenzeile = (await zeileSuchen(page, Z_KOSTEN, `Verpflegung ${ziel.name}`, null, [VPF_CENT]) || {}).text || null;
+    lu.tabellenzeile = (await zeileSuchen(page, Z_KOSTEN, `Verpflegung ${ziel.name}`, null, null, [VPF_RE]) || {}).text || null;
 
     /** Le verdict ne sort jamais sans avoir tenté la reprise, et la reprise
      *  ratée change le verdict : une position laissée dans la rentabilité d un
@@ -1094,9 +1833,15 @@ export const GESTE = {
       // Une ecriture en vol abandonnee arrive quand meme : on la laisse se
       // poser AVANT de decider s il y a quelque chose a reprendre.
       lu.schreibungen = await schreibungenAbwarten(page, 60);
-      lu.ruecknahme = await verpflegungZuruecknehmen(page, ziel.name);
+      lu.ruecknahme = await verpflegungZuruecknehmen(page, ziel.name, v0);
       lu.chip_nach_ruecknahme = ((await op(page, { op: "vpfZeilen" })).find((x) => x.name === ziel.name) || {}).chip || null;
       lu.bilanz = { chip: [lu.chip_vorher, lu.chip_nachher, lu.chip_nach_ruecknahme] };
+      // LE BILAN SE JUGE, IL NE SE RANGE PAS. La pastille d arrivee etait
+      // relevee dans `lu` et n entrait dans AUCUN verdict : un retrait qui
+      // rendait « ok » sans que l argent soit reparti sortait en PASS.
+      if (lu.ruecknahme.ok && Math.abs((zahl(lu.chip_nach_ruecknahme) || 0) - v0) >= 0.005)
+        return { statut: "FAIL", lu,
+          grund: `${statut === "PASS" ? "le fait mesuré est juste" : grund} — MAIS la pastille de « ${ziel.name} » lit « ${lu.chip_nach_ruecknahme} » au lieu de ${eur(v0)} après la reprise : de l argent de la sonde reste dans la rentabilité de ce chantier du cahier. À reprendre à la main : écran Kosten, ligne « Verpflegung ${ziel.name} · ${VPF_CENT} € », 🗑 avec motif` };
       if (!lu.ruecknahme.ok)
         return { statut: "FAIL", lu,
           grund: `${statut === "PASS" ? "le fait mesuré est juste" : grund} — MAIS la sonde n a pas pu reprendre SA position « Verpflegung ${ziel.name} · ${VPF_CENT} € » : ${lu.ruecknahme.grund}. ${eur(VPF_BETRAG)} restent dans la rentabilité de ce chantier et attendent le pupitre` };
@@ -1105,7 +1850,9 @@ export const GESTE = {
 
     if (!attente.ok)
       return fertig("FAIL", `la pastille de « ${ziel.name} » lit « ${jetzt.chip || "aucune"} » au lieu de ${eur(v0 + VPF_BETRAG)} après ${attente.sekunden} s`);
-    if (!lu.tabellenzeile || !hatBetrag(lu.tabellenzeile, VPF_BETRAG))
+    // Le verdict aussi juge par l expression ancree : `hatBetrag` du helper
+    // commun tient « 130,47 € » pour « 0,47 € » (voir `betragRe`).
+    if (!lu.tabellenzeile || !betragGenau(lu.tabellenzeile, VPF_BETRAG))
       return fertig("FAIL", `la pastille a bougé mais le tableau des coûts ne porte pas la ligne « Verpflegung ${ziel.name} » à ${eur(VPF_BETRAG)}`);
     return fertig("PASS", "");
   },
@@ -1118,35 +1865,152 @@ export const GESTE = {
   //  corbeille, la rend avec motif, et la relit dans le tableau.
   // ------------------------------------------------------------
   "verwaltung-kosten-loeschen-retour": async (page, o, g) => {
-    const tag = g.tag || "2026-10-07";
-    const lu = {};
+    void g;
+    const lu = { tag_der_probe: RUECK_TAG };
     const nav = await zumSchirm(page, o, "PERSONAL & KOSTEN", "Kosten", Z_KOSTEN);
     if (!nav.ok) return { statut: "BLOCKED", lu: { sektionen: await sektionen(page) }, grund: nav.grund };
 
-    // ① la pièce à retirer : on la fabrique si elle n est pas là.
-    let ziel = await zeileSuchen(page, Z_KOSTEN, KORB_BEZ);
+    // ⓪ CE QUE LE TOUR PRECEDENT A LAISSE AU PANIER (leçon E + F). La pièce du
+    //    second tour est restée dans le Papierkorb : son retour a été refusé
+    //    parce qu elle était datée du 07.10 et que 2026-10 a été clos entre le
+    //    retrait et le retour. On essaie de la ramener — c est une pièce de ce
+    //    lot, marquée — et si la porte refuse encore, on NOMME le résidu au
+    //    lieu de le cacher. Le geste continue ensuite sur une pièce neuve.
+    lu.papierkorb_details = await detailsAuf(page, Z_KOSTEN, "🗑");
+    await warten(500);
+    const alt = await zeilen(page, Z_KOSTEN, KORB_BEZ, "details .kf-item", 6);
+    lu.rueckstand_im_korb = alt.da ? alt.n : null;
+    // CHAQUE RÉSIDU EST REPRIS, ET CHACUN SE VISE PAR SON IDENTITÉ (23.09,
+    // quatrième tour). La version d avant abandonnait dès qu il y en avait
+    // DEUX (« la cible ne serait pas unique ») : le compte montait d une par
+    // tour et plus rien n était jamais repris. Le bouton de retour de chaque
+    // ligne porte `data-testid="kosten-zurueck-<id>"` : en passant le testid
+    // COMPLET là où `zeileKnopf` attend un préfixe, la ligne se choisit par
+    // son identité, dans le même evaluate que le clic — jamais par son rang.
+    const restKorbZeilen = (alt.da ? alt.zeilen || [] : [])
+      .filter((z) => !String(z.text).includes(LAUF));
+    if (restKorbZeilen.length) {
+      lu.rueckstaende = [];
+      for (const z of restKorbZeilen.slice(0, 4)) {
+        const tid = (z.testids || []).find((t) => /^kosten-zurueck-/.test(String(t || ""))) || null;
+        const eintrag = { testid: tid, zeile: String(z.text).slice(0, 120), weg: false };
+        if (!tid) {
+          eintrag.ausgang = "aucun bouton « ↩ Wiederherstellen » sur cette ligne : elle n est pas reprise, elle est nommée";
+          lu.rueckstaende.push(eintrag); continue;
+        }
+        const k = await zeileKnopf(page, Z_KOSTEN, KORB_BEZ, null, { zeilenSel: "details .kf-item", testidPraefix: tid });
+        if (!k.ok) {
+          eintrag.ausgang = `le bouton de retour n a pas pu être cliqué : ${k.grund}`;
+          lu.rueckstaende.push(eintrag); continue;
+        }
+        await warten(700);
+        const m0 = await toastWache(page);
+        const a0 = await frageMitGrund(page, `${MARKE} reprise du résidu laissé par un tour précédent (bloc BE, verwaltung-kosten-loeschen-retour)`);
+        const r0 = a0.ok ? await antwortAbwarten(page, m0, { sekunden: 60 }) : null;
+        eintrag.refus = (r0 && r0.refus) || null;
+        const zu = a0.ok && !(r0 && r0.refus)
+          ? await faktAbwarten(page, async () => {
+            await detailsAuf(page, Z_KOSTEN, "🗑");
+            const nn = await zeilen(page, Z_KOSTEN, KORB_BEZ, "details .kf-item", 6);
+            return nn.da && !(nn.zeilen || []).some((x) => (x.testids || []).includes(tid)) ? true : null;
+          }, 90)
+          : { ok: false };
+        eintrag.weg = !!zu.ok;
+        eintrag.ausgang = zu.ok
+          ? "revenue au tableau des coûts"
+          : `RESTE au Papierkorb · ${(r0 && r0.refus) ? `la porte dit « ${r0.refus} »` : (a0.ok ? antwortWort(r0) : a0.grund)}`;
+        lu.rueckstaende.push(eintrag);
+      }
+      await detailsAuf(page, Z_KOSTEN, "🗑");
+      await warten(400);
+      const bleibt = lu.rueckstaende.filter((x) => !x.weg);
+      lu.rueckstand = bleibt.length
+        ? `${bleibt.length} pièce(s) d essai de ce lot RESTENT au Papierkorb`
+        : `les ${lu.rueckstaende.length} pièce(s) laissées par les tours précédents sont revenues au tableau`;
+      // ET LE GESTE NE SE REJOUE PAS PAR-DESSUS (idempotence, 23.09).
+      //
+      // POURQUOI CE N EST PAS UN FAIL. Une pièce du Papierkorb est INERTE :
+      // `kostenPapierkorb` est un tableau séparé de `kostenPositionen`
+      // (repository.js, `async kostenLoeschen`), `kostenSumme` et le radar de
+      // l écran ne lisent que `kostenPositionen` (VerwaltungBereich.jsx,
+      // `const summe = kostenSumme(vw.kostenPositionen)`), et le Statistiker
+      // consolide la même liste (`(vw.kostenPositionen || []).map(ausVerwaltung)`,
+      // src/modules/statistik/hooks.js). Aucun euro du cahier n est faussé :
+      // ce qui reste est une pièce d essai marquée, que le pupitre ramasse.
+      //
+      // POURQUOI CE N EST PAS UN PASS NON PLUS. Rejouer poserait une pièce de
+      // plus, la retirerait, et laisserait un SECOND résidu — la corbeille
+      // grossirait d une ligne par tour, ce qu aucune trace ne compenserait.
+      // Le geste s arrête donc AVANT de rien poser, et il dit ce qui manque.
+      if (bleibt.length)
+        return { statut: "BLOCKED", lu,
+          grund: `${bleibt.length} pièce(s) d essai « ${KORB_BEZ} » d un tour précédent restent au Papierkorb des Kostenpositionen : `
+            + bleibt.map((x) => `« ${x.zeile} » (${x.ausgang})`).join(" ; ")
+            + `. (a) CE QUE REJOUER ÉCRIRAIT : une Kostenposition d essai de plus (${eur(KORB_BETRAG)}, datée du ${RUECK_TAG}), aussitôt retirée, donc un SECOND résidu dans la corbeille — une ligne de plus par tour, sans fin. Rien n est posé. (b) PRÉCONDITION pour rejouer : la corbeille des Kostenpositionen ne doit porter aucune pièce « ${KORB_BEZ} », c est-à-dire que celles qui y dorment doivent pouvoir revenir. (c) QUI LA POSE : un rôle de VERWALTUNG_RUECKWEG_ROLLEN (master, chefin, verwaltung) sur l écran Kosten, corbeille 🗑 « Papierkorb — entfernte Kostenpositionen », « ↩ Wiederherstellen » avec motif`
+            + ((bleibt.map((x) => monatAus(x.refus)).filter(Boolean)[0])
+              ? ` — et d abord la Geschäftsführung, car le mois ${bleibt.map((x) => monatAus(x.refus)).filter(Boolean)[0]} est clos (kostenWiederherstellen › monatsWache sur la date de la pièce) : ${MONAT_OEFFNEN}`
+              : "") };
+    }
+
+    // ⓪bis LA PORTE DE RETOUR, LUE AVANT DE RETIRER QUOI QUE CE SOIT (regle F).
+    //  `kostenLoeschen` ne franchit PAS `rueckwegRolleWache` ; seul
+    //  `kostenWiederherstellen` l appelle (chercher ces deux noms dans
+    //  src/modules/verwaltung/repository.js). Un retrait reussi ne prouve donc
+    //  rien du retour cote ROLE, et c est ainsi qu une piece d essai peut
+    //  rester au Papierkorb. Quand la corbeille porte deja des lignes, elle
+    //  DIT si le bouton est rendu a ce profil : on le lit, et on ne retire
+    //  rien si la reponse est non.
+    //  PORTEE : l objet de ce geste est une piece que la sonde vient de creer,
+    //  jamais un objet du cahier ; quand la corbeille est vide, aucun temoin
+    //  n existe, et la sonde continue en assumant que le pire residu possible
+    //  est SA propre piece — nommee en toutes lettres sur chaque sortie.
+    const korbZeilen = await zeilen(page, Z_KOSTEN, null, "details .kf-item", 60);
+    lu.papierkorb_n = korbZeilen.da ? korbZeilen.n : null;
+    lu.rueckweg_bezeugt = korbZeilen.da
+      ? (korbZeilen.zeilen || []).flatMap((z) => z.testids || []).filter((t) => RUECKWEG_TESTIDS.test(String(t || ""))).length
+      : null;
+    if (korbZeilen.da && korbZeilen.n > 0 && !lu.rueckweg_bezeugt)
+      return { statut: "BLOCKED", lu,
+        grund: `les ${korbZeilen.n} ligne(s) déjà présentes au Papierkorb des Kostenpositionen n offrent aucun bouton « ↩ Wiederherstellen » (data-testid « kosten-zurueck-… ») : RueckwegKnopf ne rend RIEN hors de VERWALTUNG_RUECKWEG_ROLLEN, et « 🗑 entfernen » ne franchit pas cette garde-là. Rien n est retiré : la pièce d essai n irait pas au Papierkorb pour y rester. Précondition pour rejouer : un rôle de VERWALTUNG_RUECKWEG_ROLLEN (master, chefin, verwaltung)` };
+
+    // ① la pièce à retirer : DATÉE HORS DES MOIS QUE LA CAMPAGNE CLÔT, et
+    //    marquée du jeton du lauf (deux pièces du même nom rendraient la cible
+    //    non unique dès qu un résidu est revenu au tableau).
+    let ziel = await zeileSuchen(page, Z_KOSTEN, KORB_BEZ_LAUF);
     if (!ziel) {
-      const pose = await kostenAnlegen(page, { bezeichnung: KORB_BEZ, betrag: KORB_BETRAG, datum: tag });
+      const pose = await kostenAnlegen(page, { bezeichnung: KORB_BEZ_LAUF, betrag: KORB_BETRAG, datum: RUECK_TAG });
       lu.vorbereitung = pose.spur;
-      if (!pose.ok) return { statut: "BLOCKED", lu, grund: `la pièce à retirer n a pas pu être posée : ${pose.grund}` };
+      // UN REFUS ICI EST UNE BONNE NOUVELLE : `kostenSpeichern` passe par
+      // `monatsWache` (repository.js:2390). Le mois du retour étant le mois de
+      // la pièce, un aller refusé veut dire que le retour l aurait été aussi —
+      // et RIEN n a été posé. On n a pas cassé le monde pour le découvrir.
+      if (!pose.ok)
+        return { statut: "BLOCKED", lu,
+          grund: pose.refus
+            ? `la porte refuse déjà de POSER la pièce d essai du ${RUECK_TAG} : « ${pose.refus} ». Le retour passe par la même garde de mois (kostenWiederherstellen, repository.js:2479) : rien n a été retiré, donc rien ne reste en corbeille`
+            : `la pièce à retirer n a pas pu être posée : ${pose.grund}` };
       ziel = pose.zeile;
     }
     lu.zeile_vorher = ziel.text;
 
     // ② le retrait : la question nomme la pièce et exige son motif.
-    const korb = await zeileKnopf(page, Z_KOSTEN, KORB_BEZ, "🗑");
+    const korb = await zeileKnopf(page, Z_KOSTEN, KORB_BEZ_LAUF, "🗑");
     lu.klick_entfernen = korb;
     if (!korb.ok) return { statut: "BLOCKED", lu, grund: `la ligne n offre pas 🗑 : ${korb.grund}` };
     await warten(700);
+    const marke1 = await toastWache(page);
     const antwort = await frageMitGrund(page, `${MARKE} retrait d essai (bloc BE, fonction verwaltung-kosten-loeschen-retour)`);
     lu.frage_entfernen = antwort.box;
     if (!antwort.ok) return { statut: "BLOCKED", lu, grund: `la question du retrait n a pas abouti : ${antwort.grund}` };
     if (antwort.box && !String(antwort.box.text).includes(KORB_BEZ))
       lu.frage_nennt_die_piece = false;
+    const rep1 = await antwortAbwarten(page, marke1);
+    lu.antwort_entfernen = rep1.antwort;
+    if (rep1.refus) return { statut: "BLOCKED", lu, grund: `la porte refuse le retrait, mot pour mot : « ${rep1.refus} ». La pièce reste au tableau : rien à remettre en place` };
 
-    const weg = await bisFakt(async () => ((await zeilen(page, Z_KOSTEN, KORB_BEZ)).n === 0 ? true : null), 45);
+    const weg = await faktAbwarten(page, async () => ((await zeilen(page, Z_KOSTEN, KORB_BEZ_LAUF)).n === 0 ? true : null), 180);
     lu.verschwunden_sekunden = weg.sekunden;
-    if (!weg.ok) return { statut: "FAIL", lu, grund: `la ligne « ${KORB_BEZ} » est encore dans le tableau ${weg.sekunden} s après le retrait confirmé`, toasts: await toasts(page) };
+    if (!weg.ok) return { statut: "FAIL", lu, grund: `la ligne « ${KORB_BEZ_LAUF} » est encore dans le tableau ${weg.sekunden} s après le retrait confirmé · ${antwortWort(rep1)}` };
 
     // ③ la corbeille : la pièce y est lisible, avec son montant.
     // LE SUMMARY EST TRADUIT, SON PICTOGRAMME NON : « 🗑 {tt("Papierkorb —
@@ -1154,36 +2018,49 @@ export const GESTE = {
     // FERMÉ hors allemand — ses `.kf-item` mesurent alors 0×0, `sichtbar` les
     // rejette, et la recette accusait l app de ne pas archiver une pièce
     // qu elle avait parfaitement rangée.
-    lu.papierkorb_details = await detailsAuf(page, Z_KOSTEN, "🗑");
+    await detailsAuf(page, Z_KOSTEN, "🗑");
     await warten(500);
-    const imKorb = await bisFakt(() => zeileSuchen(page, Z_KOSTEN, KORB_BEZ, "details .kf-item"), 25);
+    const imKorb = await faktAbwarten(page, () => zeileSuchen(page, Z_KOSTEN, KORB_BEZ_LAUF, "details .kf-item"), 90);
     lu.im_papierkorb = imKorb.wert ? imKorb.wert.text : null;
+    // UNE SORTIE QUI LAISSE UNE PIECE LA NOMME (regle A). Ces deux chemins
+    // rendaient FAIL en decrivant l ecran et en se taisant sur le fait que la
+    // piece d essai reste au Papierkorb : le pupitre devait relire le code
+    // pour savoir quoi ramasser.
+    const restKorb = `RESTE POSÉ : « ${KORB_BEZ_LAUF} » (${eur(KORB_BETRAG)}, datée du ${RUECK_TAG}) a quitté le tableau des coûts. À ramener à la main : écran Kosten, corbeille 🗑 « Papierkorb — entfernte Kostenpositionen », bouton « ↩ Wiederherstellen » avec motif`;
     if (!imKorb.ok)
-      return { statut: "FAIL", lu, grund: `la pièce a quitté le tableau mais ne se relit pas dans « Papierkorb — entfernte Kostenpositionen »` };
-    if (!hatBetrag(imKorb.wert.text, KORB_BETRAG))
-      return { statut: "FAIL", lu, grund: `la pièce est dans la corbeille mais son montant ne s y lit pas : attendu ${eur(KORB_BETRAG)}, lu « ${String(imKorb.wert.text).slice(0, 140)} »` };
+      return { statut: "FAIL", lu, grund: `la pièce a quitté le tableau mais ne se relit pas dans « Papierkorb — entfernte Kostenpositionen » après ${imKorb.sekunden} s — ${restKorb}` };
+    if (!betragGenau(imKorb.wert.text, KORB_BETRAG))
+      return { statut: "FAIL", lu, grund: `la pièce est dans la corbeille mais son montant ne s y lit pas : attendu ${eur(KORB_BETRAG)}, lu « ${String(imKorb.wert.text).slice(0, 140)} » — ${restKorb}` };
 
     // ④ le retour : le bouton n existe QUE pour un rôle habilité.
     lu.testids_im_korb = imKorb.wert.testids;
-    const retour = await zeileKnopf(page, Z_KOSTEN, KORB_BEZ, null, { zeilenSel: "details .kf-item", testidPraefix: "kosten-zurueck-" });
+    const retour = await zeileKnopf(page, Z_KOSTEN, KORB_BEZ_LAUF, null, { zeilenSel: "details .kf-item", testidPraefix: "kosten-zurueck-" });
     lu.klick_retour = retour;
     if (!retour.ok)
       return { statut: "BLOCKED", lu,
-        grund: `la corbeille n offre aucun bouton « ↩ Wiederherstellen » (data-testid « kosten-zurueck-… ») : RueckwegKnopf ne rend RIEN quand le rôle de la session n est pas dans VERWALTUNG_RUECKWEG_ROLLEN (master, chefin, verwaltung). Détail : ${retour.grund}` };
+        grund: `la corbeille n offre aucun bouton « ↩ Wiederherstellen » (data-testid « kosten-zurueck-… ») : RueckwegKnopf ne rend RIEN quand le rôle de la session n est pas dans VERWALTUNG_RUECKWEG_ROLLEN (master, chefin, verwaltung). Détail : ${retour.grund}. ${restKorb}` };
     await warten(700);
+    const marke2 = await toastWache(page);
     const antwort2 = await frageMitGrund(page, `${MARKE} retour d essai (bloc BE, fonction verwaltung-kosten-loeschen-retour)`);
     lu.frage_retour = antwort2.box;
     if (!antwort2.ok) return { statut: "BLOCKED", lu, grund: `la question du retour n a pas abouti : ${antwort2.grund}` };
+    // LE MOT DE LA PORTE, ENFIN ENTENDU. Au second tour, ce retour a été refusé
+    // (« Monat 2026-10 ist abgeschlossen — erst den Monat wieder öffnen ») et la
+    // recette, qui relevait les toasts 45 s plus tard, n a vu qu un tableau muet.
+    const rep2 = await antwortAbwarten(page, marke2);
+    lu.antwort_retour = rep2.antwort;
+    if (rep2.refus)
+      return { statut: "BLOCKED", lu,
+        grund: `le retour est refusé par la porte, mot pour mot : « ${rep2.refus} ». La pièce d essai du ${RUECK_TAG} (« ${KORB_BEZ_LAUF} », ${eur(KORB_BETRAG)}) reste au Papierkorb des Kostenpositionen : ce lot ne peut pas lever cette garde (chercher \`async kostenWiederherstellen\` puis \`monatsWache\` dans src/modules/verwaltung/repository.js). ${istMonatsWache(rep2.refus) ? `Le mois ${monatAus(rep2.refus)} est clos : ${MONAT_OEFFNEN}` : "À ramener à la main : écran Kosten, corbeille 🗑, bouton « ↩ Wiederherstellen » avec motif"}` };
 
-    const zurueck = await bisFakt(async () => {
-      const z = await zeileSuchen(page, Z_KOSTEN, KORB_BEZ);
-      return z && hatBetrag(z.text, KORB_BETRAG) ? z : null;
-    }, 45);
+    const zurueck = await faktAbwarten(page, async () => {
+      const z = await zeileSuchen(page, Z_KOSTEN, KORB_BEZ_LAUF);
+      return z && betragGenau(z.text, KORB_BETRAG) ? z : null;
+    }, 180);
     lu.retour_sekunden = zurueck.sekunden;
     lu.zeile_nachher = zurueck.wert ? zurueck.wert.text : null;
-    lu.toasts = await toasts(page);
     if (!zurueck.ok)
-      return { statut: "FAIL", lu, grund: `le retour a été confirmé mais la ligne « ${KORB_BEZ} » à ${eur(KORB_BETRAG)} ne revient pas dans le tableau après ${zurueck.sekunden} s` };
+      return { statut: "FAIL", lu, grund: `le retour a été confirmé mais la ligne « ${KORB_BEZ_LAUF} » à ${eur(KORB_BETRAG)} ne revient pas dans le tableau après ${zurueck.sekunden} s · ${antwortWort(rep2)} — ${restKorb}` };
     return { statut: "PASS", lu };
   },
 
@@ -1212,6 +2089,35 @@ export const GESTE = {
     lu.karten_vorher = vorher.n;
     lu.kopf_vorher = (await sektion(page, Z_MED, 200)).titel;
 
+    // ⓪ CE QUE LES TOURS PRÉCÉDENTS ONT LAISSÉ : ON LE NOMME, ON NE JUGE PAS
+    //    DESSUS (23.09, et c est un demi-tour assumé).
+    //
+    //    LE 17.09 AVAIT INTRODUIT UN CHEMIN `ausTourVorher` : quand une carte
+    //    de M15 portait une échéance de la série d essai, le geste la RELISAIT
+    //    et rendait PASS sans rien écrire. L intention était juste (ne pas
+    //    déposer un second dossier Art. 9 à chaque tour) ; le prédicat, non.
+    //    Le formulaire médical n offre AUCUN champ libre et la carte n affiche
+    //    que trois choses — 🔒 type, 👤 porteur, ⏳ échéance (chercher
+    //    `data-dokument=` dans VerwaltungBereich.jsx) : RIEN n y distingue une
+    //    pièce de la sonde d un G25 ou d un Bahnarzt du monde VT2609 qui
+    //    expirerait entre le 07 et le 31 octobre 2027. Le fichier le disait
+    //    déjà en toutes lettres vingt lignes plus loin, dans
+    //    « verwaltung-medizinisch-loeschen » (« rien ne prouve qu elle est de
+    //    la sonde et non du monde »), et refusait pour cette raison de la
+    //    toucher : deux gestes du même lot ne peuvent pas trancher à l inverse
+    //    sur le MÊME prédicat, et surtout pas dans le sens du vert.
+    //
+    //    CE QUI LE REMPLACE. La carte trouvée est NOMMÉE dans `lu.rueckstand`
+    //    et rien d autre ; le geste dépose ensuite la sienne sur la première
+    //    échéance que PERSONNE ne porte, et c est sur ELLE seule qu il juge.
+    //    Le prix est une pièce de plus par tour sur M15 ; la série de
+    //    vingt-cinq échéances le borne, et son épuisement rend BLOCKED en
+    //    appelant le pupitre (`freieAblauf`) — exactement ce que l en-tête ⑦
+    //    et ⑨ annoncent comme dette.
+    const unser = await unsereMedKarte(page, MED_REIHE_LESEN);
+    if (unser.ok || unser.mehrdeutig)
+      lu.rueckstand = `une carte de ${maName(MED_MA)} porte déjà l échéance d essai ${unser.ablauf} : elle n est ni reprise ni jugée — rien ne prouve qu elle est de la sonde et non du monde. Au pupitre de ramasser les pièces d essai de ${maName(MED_MA)} (écran « Medizin. Unterlagen »)`;
+
     const frei = await freieAblauf(page, MED_REIHE_LESEN);
     lu.echeances_prises = frei.belegt;
     if (!frei.ok) return { statut: "BLOCKED", lu, grund: frei.grund };
@@ -1219,6 +2125,7 @@ export const GESTE = {
 
     const pose = await medDokumentAnlegen(page, { ablauf: frei.ablauf, datum: tag });
     lu.saisie = pose.spur;
+    if (!pose.ok && pose.refus) return { statut: refusVerdikt(pose.refus), lu, grund: pose.grund + refusWort(pose.refus) };
     if (!pose.ok) return { statut: pose.blockiert ? "BLOCKED" : "FAIL", lu, grund: pose.grund };
 
     const nach = await zeilen(page, Z_MED, null, ".kf-liste > .kf-item");
@@ -1289,25 +2196,32 @@ export const GESTE = {
     // chaque carte du porteur (pastille « 👤 »), plusieurs réponses sont
     // admises, et ce geste n a pas besoin de choisir laquelle : il prouve que
     // l ACCÈS est journalisé, pas quel document a été ouvert.
-    const marke = maName(MED_MA);
-    lu.cible = marke;
-    const klick = await zeileKnopf(page, Z_MED, marke, "🔓", { zeilenSel: ".kf-liste > .kf-item", mehrfachOk: true });
+    const ziel = maName(MED_MA);
+    lu.cible = ziel;
+    // `oeffnen` (chercher `Zugriff protokolliert` dans VerwaltungBereich.jsx) accuse « 🔒 Zugriff
+    // protokolliert (DSGVO) » et rend son refus en « err » : la guette s arme
+    // AVANT le clic, sinon le mot est perdu 2,6 s plus tard.
+    const toastMarke = await toastWache(page);
+    const klick = await zeileKnopf(page, Z_MED, ziel, "🔓", { zeilenSel: ".kf-liste > .kf-item", mehrfachOk: true });
     lu.klick = klick;
     if (!klick.ok) return { statut: "BLOCKED", lu, grund: `la carte n offre pas « 🔓 Öffnen (protokolliert) » : ${klick.grund}` };
+    const rep = await antwortAbwarten(page, toastMarke);
+    lu.antwort = rep.antwort;
+    if (rep.refus)
+      return { statut: "BLOCKED", lu, grund: `la porte refuse l ouverture, mot pour mot : « ${rep.refus} »` };
 
-    const attente = await bisFakt(async () => {
+    const attente = await faktAbwarten(page, async () => {
       const p = await zeilen(page, Z_PROTOKOLL, null, "tbody tr");
       return p.da && p.n > protoVor.n ? p : null;
-    }, 45);
+    }, 180);
     lu.sekunden = attente.sekunden;
-    lu.toasts = await toasts(page);
     const jetzt = await zeilen(page, Z_PROTOKOLL, null, "tbody tr");
     lu.protokoll_nachher = jetzt.n;
     lu.protokoll_erste_nachher = jetzt.n ? jetzt.zeilen[0].text : null;
 
     if (!attente.ok)
       return { statut: "FAIL", lu,
-        grund: `« 🔓 Öffnen » cliqué, mais le ZUGRIFFSPROTOKOLL compte toujours ${jetzt.n} ligne(s) après ${attente.sekunden} s : l accès n a pas été journalisé` };
+        grund: `« 🔓 Öffnen » cliqué, mais le ZUGRIFFSPROTOKOLL compte toujours ${jetzt.n} ligne(s) après ${attente.sekunden} s : l accès n a pas été journalisé · ${antwortWort(rep)}` };
     if (!String(lu.protokoll_erste_nachher || "").includes(maName(MED_MA)))
       return { statut: "FAIL", lu,
         grund: `la ligne neuve du protocole ne nomme pas ${maName(MED_MA)} : « ${String(lu.protokoll_erste_nachher).slice(0, 160)} »` };
@@ -1350,36 +2264,67 @@ export const GESTE = {
     const nav = await zumSchirm(page, o, "PERSONAL & KOSTEN", "Medizin. Unterlagen", Z_MED);
     if (!nav.ok) return { statut: "BLOCKED", lu: { sektionen: await sektionen(page) }, grund: nav.grund };
 
-    // ① l échéance de CE lauf : la première que personne ne porte.
+    // ① LA PIÈCE QUE CE GESTE RETIRE EST TOUJOURS LA SIENNE, DÉPOSÉE ICI.
+    //    Un tour qui échoue sur la relecture laisse sa pièce vivante dans le
+    //    dossier ; la série de vingt-cinq échéances borne cette dette, et son
+    //    épuisement rend BLOCKED en appelant le pupitre. C est le prix à payer,
+    //    et il est mille fois moindre que l autre.
+    //    23.09 — CE QUE LA REPARATION DU 17.09 AVAIT INVERSE, ET POURQUOI ON
+    //    LE REMET A L ENDROIT. Elle faisait reprendre ici, pour la SUPPRIMER,
+    //    « la carte de ce lot au tour precedent », reconnue au seul couple
+    //    porteur + echeance de la serie d essai. Or le formulaire medical
+    //    n offre AUCUN champ libre et la carte n affiche que trois choses
+    //    (🔒 type, 👤 porteur, ⏳ echeance, VerwaltungBereich.jsx, chercher
+    //    `data-dokument=`) : RIEN n y distingue une piece de la sonde d un G25
+    //    ou d un Bahnarzt du monde VT2609 qui expirerait en octobre 2028. La
+    //    supprimer, c est l archiver (`dokumentLoeschen` pose `deletedAt`),
+    //    sonner le salarie, et rendre M15 nicht planbar si le type est un
+    //    Voraussetzungstyp. La regle ⑦ de l en-tete et le ① de ce geste le
+    //    disaient deja en toutes lettres ; le code faisait le contraire.
+    //    Ce geste depose donc TOUJOURS la sienne, sur une echeance que
+    //    PERSONNE ne porte, et il NOMME le residu des tours precedents au lieu
+    //    de le supprimer pour s en debarrasser.
+    const rueckstand = await unsereMedKarte(page, MED_REIHE_LOESCHEN);
+    if (rueckstand.ok || rueckstand.mehrdeutig)
+      lu.rueckstand = `une pièce d essai de ce lot dort encore sur ${maName(MED_MA)} (échéance ${rueckstand.ablauf}) : elle n est PAS reprise — rien ne prouve qu elle est de la sonde et non du monde. Au pupitre de la ramasser`;
     const frei = await freieAblauf(page, MED_REIHE_LOESCHEN);
     lu.echeances_prises = frei.belegt;
     if (!frei.ok)
       return { statut: "BLOCKED", lu,
         grund: `la pièce à retirer ne peut pas être fabriquée sans toucher au monde : ${frei.grund}` };
-    lu.ablauf = frei.ablauf;
-
     // ② la pièce est DÉPOSÉE ICI. Aucune carte trouvée n est jamais reprise.
     const pose = await medDokumentAnlegen(page, { ablauf: frei.ablauf, datum: tag });
     lu.vorbereitung = pose.spur;
+    if (!pose.ok && pose.refus) return { statut: refusVerdikt(pose.refus), lu, grund: `la pièce à retirer n a pas pu être déposée : ${pose.grund}${refusWort(pose.refus)}` };
     if (!pose.ok) return { statut: pose.blockiert ? "BLOCKED" : "FAIL", lu, grund: `la pièce à retirer n a pas pu être déposée : ${pose.grund}` };
-    lu.karte = pose.karte.text;
+    const ablauf = frei.ablauf;
+    const karte = pose.karte;
     lu.typ = (pose.spur && pose.spur.typ) || pose.karte.titel || null;
+    lu.ablauf = ablauf;
+    lu.karte = karte.text;
+    // L IDENTITE DE LA PIECE QU ON VIENT DE DEPOSER. C est la seule preuve que
+    // le 🗑 tombera sur la carte de la sonde, et c est le MEME id que l archive
+    // reprend sous `data-archiv` : la preuve d archivage cesse de reposer sur
+    // une date qui peut s ecrire de deux façons.
+    lu.dokument_id = karte.datenId || null;
 
-    const mit = await medKartenMitDatum(page, frei.ablauf);
+    const mit = await medKartenMitDatum(page, ablauf);
     lu.karten_mit_ablauf = mit.n;
     if (mit.n !== 1)
       return { statut: "BLOCKED", lu,
-        grund: `${mit.n} carte(s) portent l échéance ${frei.ablauf} après le dépôt, alors que cette date était libre : la sonde ne peut plus prouver que le 🗑 tomberait sur SA pièce, et une pièce médicale trouvée ne se supprime pas` };
+        grund: `${mit.n} carte(s) portent l échéance ${ablauf}, alors que ce lot n en a posé qu une : la sonde ne peut plus prouver que le 🗑 tomberait sur SA pièce, et une pièce médicale trouvée ne se supprime pas` };
 
     const vorher = await zeilen(page, Z_MED, null, ".kf-liste > .kf-item");
     lu.karten_vorher = vorher.n;
 
     // La graphie que la carte écrit VRAIMENT (l écran date sur deux chiffres
     // d année) : c est elle qui servira de cible et de témoin.
-    const cible = tagLabelsVon(frei.ablauf).find((m) => String(pose.karte.text).includes(m)) || null;
-    if (!cible)
+    const cible = tagLabelsVon(ablauf).find((m) => String(karte.text).includes(m)) || null;
+    // L IDENTITE SUFFIT ; LA GRAPHIE N EST QUE LE REPLI. Exiger la date quand
+    // l écran donne un identifiant bloquerait un geste parfaitement visable.
+    if (!cible && !lu.dokument_id)
       return { statut: "BLOCKED", lu,
-        grund: `la carte déposée n écrit son échéance dans aucune des graphies connues (« ${String(pose.karte.text).slice(0, 160)} ») : sans elle, le 🗑 ne peut pas viser à coup sûr LA pièce de la sonde` };
+        grund: `la carte de la sonde ne porte aucun identifiant (data-dokument) et n écrit son échéance dans aucune des graphies connues (« ${String(karte.text).slice(0, 160)} ») : le 🗑 ne peut viser à coup sûr LA pièce de la sonde` };
     lu.cible = cible;
 
     // ③ l archive AVANT le geste : la preuve sera une carte qui n y est pas.
@@ -1395,28 +2340,42 @@ export const GESTE = {
     if (!zurueckMed.ok) return { statut: "BLOCKED", lu, grund: `retour sur « Medizin. Unterlagen » impossible après la lecture de l archive : ${zurueckMed.grund}` };
 
     // ④ le retrait : la cible porte l échéance ET le porteur.
-    const klick = await zeileKnopf(page, Z_MED, cible, "🗑", { zeilenSel: ".kf-liste > .kf-item", auch: [maName(MED_MA)] });
+    // LA CIBLE EST L IDENTITE QUAND L ECRAN LA DONNE, LE TEXTE SEULEMENT SINON.
+    const klick = await zeileKnopf(page, Z_MED, lu.dokument_id ? null : cible, "🗑",
+      lu.dokument_id
+        ? { zeilenSel: ".kf-liste > .kf-item", ident: lu.dokument_id }
+        : { zeilenSel: ".kf-liste > .kf-item", auch: [maName(MED_MA)] });
     lu.klick = klick;
     if (!klick.ok) return { statut: "BLOCKED", lu, grund: `la carte médicale n offre pas 🗑 : ${klick.grund}` };
     await warten(700);
 
-    const antwort = await frageMitWort(page);
+    const marke = await toastWache(page);
+    const antwort = await frageMitWort(page, `${MARKE} retrait de la pièce d essai déposée par ce lot (bloc BE, fonction verwaltung-medizinisch-loeschen)`);
     lu.frage = antwort.box;
     lu.wort = antwort.wort;
+    // LE MOTIF EST LE SECOND VERROU DE CETTE BOITE, et il était ignoré : la
+    // trace dit désormais s il a été demandé et ce qui y a été écrit.
+    lu.frage_grund = { verlangt: antwort.grundVerlangt, gelesen: antwort.grundFeld };
     if (!antwort.ok) return { statut: "BLOCKED", lu, grund: `la confirmation forte n a pas abouti : ${antwort.grund}` };
+    const rep = await antwortAbwarten(page, marke);
+    lu.antwort = rep.antwort;
+    if (rep.refus)
+      return { statut: "BLOCKED", lu,
+        grund: `la porte refuse le retrait de la pièce médicale, mot pour mot : « ${rep.refus} ». La carte reste dans le dossier : rien à remettre en place` };
 
     // ⑤ la disparition, relue sur LES DEUX critères de la sélection, et comptée
     //    dans la page (aucun plafond ne peut faire lire une absence).
-    const weg = await bisFakt(async () => {
-      const r = await zeilen(page, Z_MED, cible, ".kf-liste > .kf-item", 6, [maName(MED_MA)]);
+    const weg = await faktAbwarten(page, async () => {
+      const r = lu.dokument_id
+        ? await op(page, { op: "zeilen", spec: Z_MED, zeilenSel: ".kf-liste > .kf-item", max: 6, ident: lu.dokument_id })
+        : await zeilen(page, Z_MED, cible, ".kf-liste > .kf-item", 6, [maName(MED_MA)]);
       return r.da && r.n === 0 ? r : null;
-    }, 45);
+    }, 180);
     lu.sekunden = weg.sekunden;
     lu.karten_nachher = (await zeilen(page, Z_MED, null, ".kf-liste > .kf-item")).n;
-    lu.toasts = await toasts(page);
     if (!weg.ok)
       return { statut: "FAIL", lu,
-        grund: `le mot de sécurité a été saisi et validé, mais la carte de ${maName(MED_MA)} d échéance ${frei.ablauf} est encore dans « MEDIZINISCHE UNTERLAGEN » après ${weg.sekunden} s` };
+        grund: `le mot de sécurité a été saisi et validé, mais la carte de ${maName(MED_MA)} d échéance ${ablauf} est encore dans « MEDIZINISCHE UNTERLAGEN » après ${weg.sekunden} s · ${antwortWort(rep)}` };
 
     // ⑥ la seconde moitié du fait : la pièce est ARCHIVÉE, pas détruite — et
     //    c est LA NÔTRE qui est arrivée là, sur une identité que l archive ne
@@ -1427,17 +2386,32 @@ export const GESTE = {
       return { statut: "BLOCKED", lu,
         grund: `la carte a bien disparu de la liste médicale, mais l écran « Dokumente & Scheine » n a pas pu être atteint pour prouver qu elle est archivée : ${navDok.grund}. L écran de preuve est hors d atteinte — ce n est pas un défaut d archivage de l app` };
     }
-    const archiv = await bisFakt(async () => {
+    // LA PREUVE D ARCHIVAGE PORTE SUR L IDENTITE, PAS SUR LA DATE. La carte
+    // archivee reprend `data-archiv={d.id}` — le MEME id que le
+    // `data-dokument` de la carte medicale : on exige donc CELUI-LA, et non
+    // « une carte neuve qui porte la même échéance ».
+    // LE REPLI NE DEMANDE PLUS UNE DATE QUE L ARCHIVE N ECRIT PAS (23.09).
+    // Quand `data-dokument` manque, l ancienne preuve de repli exigeait « une
+    // carte NEUVE de l archive dont le texte contient l echeance ». Or la
+    // carte archivee ne rend QUE le type, la pastille « entfernt · <date de
+    // retrait> » et son bouton de retour (chercher `data-archiv=` dans
+    // VerwaltungBereich.jsx) : l echeance n y figure nulle part. Ce repli
+    // rendait donc FAIL a coup sur, avec un motif accusant l app de detruire
+    // une piece qu elle avait parfaitement archivee. Sans identifiant, la
+    // preuve se reduit a ce que l archive peut vraiment montrer : une
+    // IDENTITE neuve, absente du releve pris avant le clic.
+    const archiv = await faktAbwarten(page, async () => {
       const r = await archivZeilen(page);
-      return (r.zeilen || []).find((z) => z.datenId && !bekannt.has(z.datenId) && String(z.text).includes(cible)) || null;
-    }, 25);
+      return (r.zeilen || []).find((z) => z.datenId && !bekannt.has(z.datenId)
+        && (lu.dokument_id ? z.datenId === lu.dokument_id : true)) || null;
+    }, 120);
     const jetztArchiv = await archivZeilen(page);
     lu.archiv_nachher = { n: jetztArchiv.n, ids: jetztArchiv.ids.slice(0, 60) };
     lu.archiv_zeile = archiv.wert ? archiv.wert.text : null;
     lu.archiv_neue_id = archiv.wert ? archiv.wert.datenId : null;
     if (!archiv.ok)
       return { statut: "FAIL", lu,
-        grund: `la carte a quitté la liste médicale, mais aucune carte NEUVE portant l échéance ${cible} ne se relit dans « 🗃 Archivierte Dokumente » du dossier de ${maName(MED_MA)} (${vorArchiv.n} carte(s) avant, ${jetztArchiv.n} après) : un retrait doit archiver, jamais détruire` };
+        grund: `la carte a quitté la liste médicale, mais ${lu.dokument_id ? `la pièce « ${lu.dokument_id} »` : "aucune identité NEUVE"} ne se relit pas dans « 🗃 Archivierte Dokumente » du dossier de ${maName(MED_MA)} (${vorArchiv.n} carte(s) avant, ${jetztArchiv.n} après) : un retrait doit archiver, jamais détruire` };
     return { statut: "PASS", lu };
   },
 
@@ -1458,6 +2432,7 @@ export const GESTE = {
     // ① l article
     const art = await psaArtikelSichern(page, ART_KORB, { bestand: 8, mindest: 2 });
     lu.artikel = { schon_da: !!art.schon_da, zeile: art.zeile && art.zeile.text, form: art.form, felder: art.felder, sekunden: art.sekunden };
+    if (!art.ok && art.refus) return { statut: refusVerdikt(art.refus), lu, grund: art.grund + refusWort(art.refus) };
     if (!art.ok) return { statut: art.form ? "FAIL" : "BLOCKED", lu, grund: art.grund };
     const b0 = bestandVon(art.zeile);
     lu.bestand_vorher = b0;
@@ -1465,9 +2440,28 @@ export const GESTE = {
     // Le formulaire d article doit être refermé : tant qu il est ouvert, il est
     // la boîte bleue de sa section et c est LUI qu on remplirait ensuite.
     const offen = await labels(page, Z_BESTAND_FORM);
-    if (offen.da) { await knopf(page, Z_BESTAND_FORM, "Abbrechen"); await warten(500); }
+    if (offen.da) { await knopfWort(page, Z_BESTAND_FORM, "Abbrechen"); await warten(500); }
+
+    // ①bis LA PORTE DE RETOUR, LUE AVANT LE RETRAIT (regle F, 23.09).
+    //  `psaArtikelLoeschen` ne franchit pas `rueckwegRolleWache` ; seul le
+    //  retour l appelle. Quand la corbeille des PSA-Artikel porte deja des
+    //  lignes, elle dit si le bouton est rendu a ce profil : on le lit, et on
+    //  ne retire rien si la reponse est non. Corbeille vide : aucun temoin, et
+    //  l objet risque est l article que la sonde vient de creer, jamais un
+    //  objet du cahier — chaque sortie le nomme.
+    await detailsAuf(page, Z_BESTELL, "🗑");
+    await warten(400);
+    const psaKorbZeilen = await zeilen(page, Z_BESTELL, null, "details .kf-item", 60);
+    lu.psa_papierkorb_n = psaKorbZeilen.da ? psaKorbZeilen.n : null;
+    lu.rueckweg_bezeugt = psaKorbZeilen.da
+      ? (psaKorbZeilen.zeilen || []).flatMap((z) => z.testids || []).filter((t) => RUECKWEG_TESTIDS.test(String(t || ""))).length
+      : null;
+    if (psaKorbZeilen.da && psaKorbZeilen.n > 0 && !lu.rueckweg_bezeugt)
+      return { statut: "BLOCKED", lu,
+        grund: `les ${psaKorbZeilen.n} ligne(s) déjà présentes dans les corbeilles du volet PSA n offrent aucun bouton de retour (data-testid « psa-artikel-zurueck-… » / « psa-lieferung-zurueck-… ») : RueckwegKnopf ne rend RIEN hors de VERWALTUNG_RUECKWEG_ROLLEN, et le 🗑 ne franchit pas cette garde-là. Rien n est retiré. Précondition pour rejouer : un rôle de VERWALTUNG_RUECKWEG_ROLLEN (master, chefin, verwaltung)` };
 
     // ② le retrait, motif obligatoire
+    const restArt = `RESTE POSÉ : l article d essai « ${ART_KORB} » (stock ${b0}) a quitté le stock PSA. À ramener à la main : écran PSA & Kleidung, corbeille 🗑 « Papierkorb — entfernte PSA-Artikel », bouton « ↩ Wiederherstellen » avec motif`;
     const korb = await zeileKnopf(page, Z_BESTAND, ART_KORB, "🗑");
     lu.klick_entfernen = korb;
     if (!korb.ok) return { statut: "BLOCKED", lu, grund: `la ligne de stock n offre pas 🗑 : ${korb.grund}` };
@@ -1487,14 +2481,14 @@ export const GESTE = {
     const imKorb = await bisFakt(() => zeileSuchen(page, Z_BESTELL, ART_KORB, "details .kf-item"), 25);
     lu.im_papierkorb = imKorb.wert ? imKorb.wert.text : null;
     if (!imKorb.ok)
-      return { statut: "FAIL", lu, grund: `l article a quitté le stock mais ne se relit pas dans « Papierkorb — entfernte PSA-Artikel »` };
+      return { statut: "FAIL", lu, grund: `l article a quitté le stock mais ne se relit pas dans « Papierkorb — entfernte PSA-Artikel » — ${restArt}` };
 
     // ③ le retour : l article revient avec SON stock
     const retour = await zeileKnopf(page, Z_BESTELL, ART_KORB, null, { zeilenSel: "details .kf-item", testidPraefix: "psa-artikel-zurueck-" });
     lu.klick_retour = retour;
     if (!retour.ok)
       return { statut: "BLOCKED", lu,
-        grund: `la corbeille n offre aucun bouton « ↩ Wiederherstellen » (data-testid « psa-artikel-zurueck-… ») : RueckwegKnopf ne rend RIEN hors des rôles VERWALTUNG_RUECKWEG_ROLLEN. Détail : ${retour.grund}` };
+        grund: `la corbeille n offre aucun bouton « ↩ Wiederherstellen » (data-testid « psa-artikel-zurueck-… ») : RueckwegKnopf ne rend RIEN hors des rôles VERWALTUNG_RUECKWEG_ROLLEN. Détail : ${retour.grund}. ${restArt}` };
     await warten(700);
     const a2 = await frageMitGrund(page, `${MARKE} retour d essai (bloc BE, fonction verwaltung-psa-artikel)`);
     lu.frage_retour = a2.box;
@@ -1512,7 +2506,7 @@ export const GESTE = {
     lu.toasts = await toasts(page);
     if (!zurueck.ok)
       return { statut: "FAIL", lu,
-        grund: `le retour a été confirmé, mais « ${ART_KORB} » lit un stock de ${lu.bestand_nachher} au lieu de ${b0} après ${zurueck.sekunden} s` };
+        grund: `le retour a été confirmé, mais « ${ART_KORB} » lit un stock de ${lu.bestand_nachher} au lieu de ${b0} après ${zurueck.sekunden} s — ${restArt}` };
     return { statut: "PASS", lu };
   },
 
@@ -1542,7 +2536,7 @@ export const GESTE = {
     lu.artikel = { schon_da: !!art.schon_da, zeile: art.zeile && art.zeile.text };
     if (!art.ok) return { statut: "BLOCKED", lu, grund: `aucun article à commander, et sa création a échoué : ${art.grund}` };
     const offen = await labels(page, Z_BESTAND_FORM);
-    if (offen.da) { await knopf(page, Z_BESTAND_FORM, "Abbrechen"); await warten(500); }
+    if (offen.da) { await knopfWort(page, Z_BESTAND_FORM, "Abbrechen"); await warten(500); }
 
     const vorher = await zeilen(page, Z_BESTELL, ART_KORB);
     lu.bestellungen_vorher = vorher.n;
@@ -1554,6 +2548,7 @@ export const GESTE = {
 
     const best = await bestellungAnlegen(page, { artikel: ART_KORB, menge: 3, lieferant: LIEFERANT, betrag: BEST_BETRAG, datum: tag });
     lu.saisie = { form: best.form, felder: best.felder, sekunden: best.sekunden };
+    if (!best.ok && best.refus) return { statut: refusVerdikt(best.refus), lu, grund: best.grund + refusWort(best.refus) };
     if (!best.ok) return { statut: best.form ? "FAIL" : "BLOCKED", lu, grund: best.grund };
 
     const nach = await zeilen(page, Z_BESTELL, ART_KORB);
@@ -1568,7 +2563,7 @@ export const GESTE = {
     if (lu.mit_marke_nachher !== 1) manque.push(`${lu.mit_marke_nachher} ligne(s) portent le Lieferant « ${LIEFERANT} » au lieu d une seule : la commande de ce lauf n est plus identifiable`);
     if (!String(best.zeile.text).includes(LAUF)) manque.push(`la ligne relue ne porte pas le jeton de ce lauf (${LAUF}) : « ${String(best.zeile.text).slice(0, 160)} »`);
     if (nach.n !== vorher.n + 1) manque.push(`la liste porte ${nach.n} commande(s) « ${ART_KORB} » au lieu de ${vorher.n + 1}`);
-    if (!hatBetrag(best.zeile.text, BEST_BETRAG)) manque.push(`la ligne n écrit pas ${eur(BEST_BETRAG)}`);
+    if (!betragGenau(best.zeile.text, BEST_BETRAG)) manque.push(`la ligne n écrit pas ${eur(BEST_BETRAG)}`);
     const klasse = String((lu.status_chip || {}).klasse || "");
     if (!klasse) manque.push("la ligne ne porte aucune pastille de statut : le statut est illisible");
     else if (/gruen/.test(klasse)) manque.push(`la commande naît « geliefert » (pastille ${klasse}) : aucune commande ne doit être créée livrée`);
@@ -1584,14 +2579,19 @@ export const GESTE = {
   //  sur l écran PSA, la ligne de coût sur l écran Kosten.
   // ------------------------------------------------------------
   "verwaltung-psa-livraison": async (page, o, g) => {
-    const tag = g.tag || "2026-10-07";
-    const lu = {};
+    void g;
+    const lu = { tag_der_probe: RUECK_TAG };
     const kostenZeile = `PSA-Bestellung: ${ART_LIEFER}`;
     const kostenLesen = async () => {
       const n = await zumSchirm(page, o, "PERSONAL & KOSTEN", "Kosten", Z_KOSTEN);
       if (!n.ok) return { ok: false, grund: n.grund };
       const r = await zeilen(page, Z_KOSTEN, kostenZeile);
-      return { ok: true, n: r.n, zeilen: (r.zeilen || []).map((z) => z.text).slice(0, 4) };
+      // Au passage, un temoin de la porte de retour : le Papierkorb des
+      // Kostenpositionen porte `kosten-zurueck-…` quand le role l autorise, et
+      // c est le MEME jeu de roles que le storno de la livraison.
+      await detailsAuf(page, Z_KOSTEN, "🗑");
+      const zeugen = await rueckwegZeugen(page, Z_KOSTEN, "details .kf-item");
+      return { ok: true, n: r.n, zeilen: (r.zeilen || []).map((z) => z.text).slice(0, 4), rueckweg_zeugen: zeugen.length };
     };
     const zurueckZuPsa = async () => zumSchirm(page, o, "PERSONAL & KOSTEN", "PSA & Kleidung", Z_BESTELL);
 
@@ -1603,54 +2603,196 @@ export const GESTE = {
     lu.artikel = { schon_da: !!art.schon_da, zeile: art.zeile && art.zeile.text };
     if (!art.ok) return { statut: "BLOCKED", lu, grund: `aucun article à livrer, et sa création a échoué : ${art.grund}` };
     const offenForm = await labels(page, Z_BESTAND_FORM);
-    if (offenForm.da) { await knopf(page, Z_BESTAND_FORM, "Abbrechen"); await warten(500); }
-    const b0 = bestandVon(art.zeile);
-    lu.bestand_vorher = b0;
+    if (offenForm.da) { await knopfWort(page, Z_BESTAND_FORM, "Abbrechen"); await warten(500); }
+    lu.bestand_beim_ankommen = bestandVon(art.zeile);
 
-    let zeile = await zeileSuchen(page, Z_BESTELL, ART_LIEFER);
-    const liefernOffen = zeile && !/gruen/.test(String((zeile.statusChip || {}).klasse || ""));
-    if (!liefernOffen) {
-      // Le Lieferant porte le jeton du lauf : sans lui, la relecture de la
-      // commande neuve tomberait sur celle d un passage precedent (meme article,
-      // meme jour, meme montant), et la livraison se jouerait sur une autre ligne.
-      const best = await bestellungAnlegen(page, { artikel: ART_LIEFER, menge: LIEFER_MENGE, lieferant: LIEFERANT, betrag: LIEFER_BETRAG, datum: tag });
-      lu.vorbereitung = { form: best.form, felder: best.felder };
-      if (!best.ok) return { statut: "BLOCKED", lu, grund: `aucune commande ouverte à livrer, et sa création a échoué : ${best.grund}` };
-      zeile = best.zeile;
+    // ①bis CE QUE LES TOURS PRÉCÉDENTS ONT LAISSÉ EN « GELIEFERT », ET
+    //     POURQUOI CELA GOUVERNE LE VERDICT (23.09, quatrième tour).
+    //
+    //     MESURE. Au second tour, le storno a été refusé et la commande est
+    //     restée livrée. Ce tour-ci essayait de la reprendre, RANGEAIT l échec
+    //     dans `lu.rueckstand`, puis continuait jusqu au PASS. Le pupitre lit
+    //     un statut, pas un champ de trace : un vert sortait pendant que le
+    //     monde restait amputé.
+    //
+    //     POURQUOI CE RÉSIDU-LÀ N EST PAS « SON PROPRE OBJET D ESSAI ». La
+    //     commande et le stock, oui : ils portent la marque du lot. Mais
+    //     `psaBestellungLiefern` pose AUSSI une Kostenposition
+    //     « verteilungsregel: "pro_kopf_tag" », « baustelle: null » (chercher
+    //     `async psaBestellungLiefern` dans src/modules/verwaltung/repository.js) :
+    //     ces 99 € ne dorment pas dans un coin, ils se répartissent sur TOUTE
+    //     la campagne et pèsent sur la rentabilité que le Statistiker calcule.
+    //     C est de l argent du cahier faussé, donc une remise en état ratée au
+    //     sens plein : FAIL, motif qui NOMME ce qui reste et le geste qui le
+    //     répare — jamais un PASS.
+    //
+    //     ET ON NE LIVRE RIEN DE PLUS TANT QU IL RESTE. Poser une commande
+    //     neuve et la booker par-dessus un résidu empilerait un second
+    //     « pro_kopf_tag » : la sortie se fait AVANT `bestellungAnlegen`.
+    const alteZeilen = await zeilen(page, Z_BESTELL, ART_LIEFER, null, 8);
+    const rest = (alteZeilen.zeilen || []).filter((z) => /gruen/.test(String((z.statusChip || {}).klasse || "")) && !String(z.text).includes(LAUF));
+    lu.geliefert_aus_fruheren_touren = rest.length;
+    if (rest.length) {
+      // CHAQUE RÉSIDU EST REPRIS ET NOMMÉ, PAS SEULEMENT LE PREMIER. La
+      // version d avant ne traitait que `rest[0]` et ne rendait qu un compte :
+      // les autres restaient invisibles au pupitre, qui ne pouvait pas savoir
+      // combien de fois aller cliquer.
+      lu.rueckstaende = [];
+      for (const z of rest.slice(0, 4)) {
+        const token = (String(z.text).match(new RegExp(MARKE + " Lieferant \\d+")) || [])[0] || null;
+        const eintrag = { token, zeile: String(z.text).slice(0, 140), weg: false };
+        if (!token) {
+          eintrag.ausgang = "aucun jeton de lauf lisible : la ligne n est pas reprise, elle est nommée";
+          lu.rueckstaende.push(eintrag); continue;
+        }
+        // L ARTICLE EST EXIGE EN PLUS DU JETON (23.09). Un meme lauf pose deux
+        // commandes sous le MEME Lieferant : celle-ci sur « Warnweste », et
+        // celle de « verwaltung-psa-bestellung-anlegen » sur
+        // « Schutzhandschuhe ». Viser le jeton seul rendait DEUX lignes, donc
+        // « la cible n est pas unique », et le résidu n était jamais repris —
+        // avec un motif qui accusait un bouton manquant.
+        const k = await zeileKnopf(page, Z_BESTELL, token, null, { auch: [ART_LIEFER], testidPraefix: "psa-lieferung-zurueck-" });
+        if (!k.ok) {
+          eintrag.ausgang = `sans bouton de retour visible : ${k.grund}`;
+          lu.rueckstaende.push(eintrag); continue;
+        }
+        await warten(700);
+        const m0 = await toastWache(page);
+        const a0 = await frageMitGrund(page, `${MARKE} reprise du résidu laissé par un tour précédent (bloc BE, verwaltung-psa-livraison)`);
+        const r0 = a0.ok ? await antwortAbwarten(page, m0, { sekunden: 60 }) : null;
+        eintrag.refus = (r0 && r0.refus) || null;
+        const weg0 = a0.ok && !(r0 && r0.refus)
+          ? await faktAbwarten(page, async () => {
+            const zz = await zeileSuchen(page, Z_BESTELL, token, null, [ART_LIEFER]);
+            return zz && !/gruen/.test(String((zz.statusChip || {}).klasse || "")) ? zz : null;
+          }, 90)
+          : { ok: false };
+        eintrag.weg = !!weg0.ok;
+        eintrag.ausgang = weg0.ok
+          ? "repassé à « bestellt » : stock et Kostenposition rendus"
+          : `RESTE « geliefert » · ${(r0 && r0.refus) ? `la porte dit « ${r0.refus} »` : (a0.ok ? antwortWort(r0) : a0.grund)}`;
+        lu.rueckstaende.push(eintrag);
+      }
+      await zurueckZuPsa();
+      const bleibt = lu.rueckstaende.filter((x) => !x.weg);
+      lu.rueckstand_lieferant = lu.rueckstaende.map((x) => x.token).filter(Boolean);
+      lu.rueckstand = bleibt.length
+        ? `${bleibt.length} livraison(s) d essai restent « geliefert » après la tentative de reprise`
+        : `les ${lu.rueckstaende.length} livraison(s) laissées par les tours précédents sont reprises`;
+      if (bleibt.length) {
+        const monat = bleibt.map((x) => monatAus(x.refus)).filter(Boolean)[0] || null;
+        return { statut: "FAIL", lu,
+          grund: `${bleibt.length} livraison(s) d essai laissée(s) « geliefert » par un tour précédent de ce lot n ont pas pu être reprises : `
+            + bleibt.map((x) => `« ${x.token || x.zeile} » (${x.ausgang})`).join(" ; ")
+            + `. RESTE POSÉ pour chacune : +${LIEFER_MENGE} au stock de « ${ART_LIEFER} » ET une Kostenposition « ${kostenZeile} » de ${eur(LIEFER_BETRAG)} qui naît « verteilungsregel: pro_kopf_tag » avec « baustelle: null » — cet argent-là se répartit sur TOUTE la campagne, il ne dort pas dans un coin. Rien n est booké ce tour-ci : livrer une commande de plus empilerait un second « pro_kopf_tag ». À défaire à la main, pour chaque Lieferant nommé : écran PSA & Kleidung, sa ligne, « ↩ Lieferung zurücknehmen » avec motif, sous un rôle de VERWALTUNG_RUECKWEG_ROLLEN (master, chefin, verwaltung)`
+            + (monat ? `. Le mois ${monat} est clos et c est lui qui ferme le retour (psaLieferungStornieren › monatsWache sur la date de la Kostenposition) : ${MONAT_OEFFNEN}` : "") };
+      }
     }
+
+    // ①ter LA COMMANDE DE CE LAUF, DATÉE HORS DES MOIS QUE LA CAMPAGNE CLÔT.
+    //    `psaBestellungLiefern` pose la Kostenposition à la DATE DE LA
+    //    COMMANDE (repository.js:2676) et `psaLieferungStornieren` juge le mois
+    //    de CETTE Kostenposition (repository.js:2713) : une commande datée du
+    //    07.10 rendait le retour tributaire d une clôture que ce lot ne
+    //    contrôle pas. Datée du 16.11.2026, l aller et le retour passent la
+    //    même garde — et l aller la franchit EN PREMIER (repository.js:2670),
+    //    donc un refus arrive avant que quoi que ce soit ne soit posé.
+    //    On ne reprend jamais une commande trouvée : elle serait celle d un
+    //    autre, ou celle d un tour dont on ne connaît pas l état.
+    const best = await bestellungAnlegen(page, { artikel: ART_LIEFER, menge: LIEFER_MENGE, lieferant: LIEFERANT, betrag: LIEFER_BETRAG, datum: RUECK_TAG });
+    lu.vorbereitung = { form: best.form, felder: best.felder, sekunden: best.sekunden };
+    if (!best.ok) return { statut: "BLOCKED", lu, grund: `aucune commande ouverte à livrer, et sa création a échoué : ${best.grund}` };
+    const zeile = best.zeile;
     lu.zeile_vorher = zeile.text;
     lu.status_vorher = zeile.statusChip;
+    // LE STOCK DE DÉPART SE RELIT ICI, PAS AVANT. La reprise d un résidu
+    // ci-dessus a pu le faire redescendre de cinq : mesurer avant la reprise
+    // donnerait un « attendu » que le retour ne pourrait jamais atteindre.
+    const stockVor = await zeileSuchen(page, Z_BESTAND, ART_LIEFER);
+    const b0 = bestandVon(stockVor);
+    lu.bestand_vorher = b0;
+    if (b0 == null)
+      return { statut: "BLOCKED", lu, grund: `la ligne de stock de « ${ART_LIEFER} » n écrit aucun chiffre lisible : « ${String((stockVor || {}).text || "").slice(0, 160)} »` };
 
+    // L ETAT D AVANT EST UNE PRECONDITION, PAS UNE TRACE (23.09). Tout le
+    // verdict d argent de ce geste est un ECART entre trois relevés de l écran
+    // Kosten ; quand le premier manque, `(lu.kosten_vorher.n || 0)` valait zéro
+    // et un résidu déjà présent suffisait à rendre le retour rouge — ou la
+    // livraison verte. Rien n est encore livré ici : on s arrête avant de poser.
     lu.kosten_vorher = await kostenLesen();
+    if (!lu.kosten_vorher.ok)
+      return { statut: "BLOCKED", lu,
+        grund: `l écran Kosten, où la Kostenposition de la livraison se prouve, n est pas atteignable AVANT le geste : ${lu.kosten_vorher.grund}. Rien n a été livré : la commande « ${LIEFERANT} » reste « bestellt »` };
     nav = await zurueckZuPsa();
     if (!nav.ok) return { statut: "BLOCKED", lu, grund: `retour sur « PSA & Kleidung » impossible : ${nav.grund}` };
 
+    // ---- LA PORTE DE RETOUR SE CONSTATE AVANT DE BOOKER (regle F, 23.09).
+    //  « Buchen » ne touche pas qu a notre article : `psaBestellungLiefern`
+    //  pose une Kostenposition en `verteilungsregel: "pro_kopf_tag"` avec
+    //  `baustelle: null` (chercher `psaBestellungLiefern` dans
+    //  src/modules/verwaltung/repository.js) — elle se repartit sur TOUTE la
+    //  campagne, ce n est pas un objet isole. Or `rueckwegRolleWache` n est
+    //  franchie par AUCUN aller : seul le storno la passe. La garde de mois,
+    //  elle, est bien prouvee par l aller (meme `monatsWache`, date du
+    //  16.11.2026) — c est la garde de ROLE qui manquait, et c est celle-la
+    //  qu on lit ici, a l ecran, sur un `data-testid` de RueckwegKnopf.
+    //  Sans temoin : on ne booke pas, et le motif dit ce qu il faudrait.
+    await detailsAuf(page, Z_BESTELL, "🗑");
+    await warten(400);
+    const zeugenPsa = [
+      ...(await rueckwegZeugen(page, Z_BESTELL, null)),
+      ...(await rueckwegZeugen(page, Z_BESTELL, "details .kf-item")),
+      ...(await rueckwegZeugen(page, Z_BESTAND, null)),
+    ];
+    lu.rueckweg_bezeugt = zeugenPsa.length
+      ? zeugenPsa.slice(0, 3)
+      : ((lu.kosten_vorher || {}).rueckweg_zeugen ? [`${(lu.kosten_vorher || {}).rueckweg_zeugen} × kosten-zurueck-… (Papierkorb des Kostenpositionen)`] : null);
+    if (!lu.rueckweg_bezeugt)
+      return { statut: "BLOCKED", lu,
+        grund: `aucun bouton de retour (data-testid « psa-lieferung-zurueck-… », « psa-artikel-zurueck-… » ou « kosten-zurueck-… ») n est rendu à ce profil sur les écrans « PSA & Kleidung » et « Kosten » : rien ne prouve que le storno de la livraison lui sera ouvert. RueckwegKnopf ne rend RIEN hors de VERWALTUNG_RUECKWEG_ROLLEN, et « Buchen » ne franchit pas cette garde-là (seul psaLieferungStornieren appelle rueckwegRolleWache). Rien n est booké : la commande « ${LIEFERANT} » reste « bestellt », ni stock ni Kostenposition « pro_kopf_tag » n entrent dans la campagne. Précondition pour rejouer : un rôle de VERWALTUNG_RUECKWEG_ROLLEN, ou une ligne déjà livrée / une corbeille non vide qui montre le bouton` };
+
     // ② la livraison : une question SANS motif, bouton « Buchen ».
-    const buchen = await zeileKnopf(page, Z_BESTELL, ART_LIEFER, "📦");
+    //    LA CIBLE EST LE LIEFERANT, PAS L ARTICLE. Plusieurs commandes du même
+    //    article peuvent cohabiter (résidus, tours voisins) : viser le nom de
+    //    l article rendait la cible non unique, ou pire, livrait la commande
+    //    d un autre tour. Le jeton du lauf n est écrit que par CE passage.
+    const buchen = await zeileKnopf(page, Z_BESTELL, LIEFERANT, "📦", { auch: [ART_LIEFER] });
     lu.klick_buchen = buchen;
     if (!buchen.ok) return { statut: "BLOCKED", lu, grund: `la ligne n offre pas « 📦 geliefert » : ${buchen.grund}` };
     await warten(700);
     const frage = await frageLesen(page);
     lu.frage_buchen = frage;
     if (!frage.da) return { statut: "BLOCKED", lu, grund: "le clic sur « 📦 geliefert » n a ouvert aucune boîte de confirmation : le geste s arrête sans rien poser ni rien dire" };
+    const markeB = await toastWache(page);
     const ok = await frageOk(page);
     if (!ok.ok) return { statut: "BLOCKED", lu, grund: `la confirmation « Buchen » n a pas abouti : ${ok.grund}` };
+    // `psaBestellungLiefern` franchit `monatsWache` sur la date de la commande
+    // (repository.js:2670) : un refus ICI veut dire que le storno serait refusé
+    // aussi — et rien n est encore posé, donc rien ne reste à défaire.
+    const repB = await antwortAbwarten(page, markeB);
+    lu.antwort_buchen = repB.antwort;
+    if (repB.refus)
+      return { statut: "BLOCKED", lu,
+        grund: `la porte refuse la livraison, mot pour mot : « ${repB.refus} ». Rien n a été booké : ni stock, ni Kostenposition, donc rien à reprendre` };
 
-    const geliefert = await bisFakt(async () => {
+    const meineZeile = async () => {
+      const r = await zeilen(page, Z_BESTELL, LIEFERANT, null, 4, [ART_LIEFER]);
+      return r.da && r.n === 1 ? r.zeilen[0] : null;
+    };
+    const geliefert = await faktAbwarten(page, async () => {
       const z = await zeileSuchen(page, Z_BESTAND, ART_LIEFER);
-      const bz = await zeileSuchen(page, Z_BESTELL, ART_LIEFER);
+      const bz = await meineZeile();
       const grun = bz && /gruen/.test(String((bz.statusChip || {}).klasse || ""));
-      return z && bestandVon(z) === (b0 || 0) + LIEFER_MENGE && grun ? { stock: z, best: bz } : null;
-    }, 60);
+      return z && bestandVon(z) === b0 + LIEFER_MENGE && grun ? { stock: z, best: bz } : null;
+    }, 180);
     lu.lieferung_sekunden = geliefert.sekunden;
     const nachStock = await zeileSuchen(page, Z_BESTAND, ART_LIEFER);
-    const nachBest = await zeileSuchen(page, Z_BESTELL, ART_LIEFER);
+    const nachBest = await meineZeile();
     lu.bestand_nach_lieferung = bestandVon(nachStock);
     lu.status_nach_lieferung = nachBest && nachBest.statusChip;
-    lu.toasts_lieferung = await toasts(page);
     if (!geliefert.ok)
       return { statut: "FAIL", lu,
-        grund: `après « Buchen » : stock ${lu.bestand_nach_lieferung} (attendu ${(b0 || 0) + LIEFER_MENGE}), pastille de statut « ${JSON.stringify(lu.status_nach_lieferung)} » (attendue gruen) après ${geliefert.sekunden} s` };
+        grund: `après « Buchen » : stock ${lu.bestand_nach_lieferung} (attendu ${b0 + LIEFER_MENGE}), pastille de statut « ${JSON.stringify(lu.status_nach_lieferung)} » (attendue gruen) après ${geliefert.sekunden} s · ${antwortWort(repB)}` };
 
     lu.kosten_nach_lieferung = await kostenLesen();
     nav = await zurueckZuPsa();
@@ -1658,39 +2800,66 @@ export const GESTE = {
     if (!lu.kosten_nach_lieferung.ok || lu.kosten_nach_lieferung.n <= (lu.kosten_vorher.n || 0))
       return { statut: "FAIL", lu,
         grund: `la livraison a monté le stock mais aucune Kostenposition « ${kostenZeile} » n apparaît à l écran Kosten (${(lu.kosten_vorher || {}).n} avant, ${(lu.kosten_nach_lieferung || {}).n} après)` };
-    if (!(lu.kosten_nach_lieferung.zeilen || []).some((t) => hatBetrag(t, LIEFER_BETRAG)))
+    if (!(lu.kosten_nach_lieferung.zeilen || []).some((t) => betragGenau(t, LIEFER_BETRAG)))
       return { statut: "FAIL", lu, grund: `la Kostenposition créée par la livraison n écrit pas ${eur(LIEFER_BETRAG)} : ${JSON.stringify(lu.kosten_nach_lieferung.zeilen)}` };
 
     // ③ le retour : les deux gestes se défont, et rien de plus.
-    const storno = await zeileKnopf(page, Z_BESTELL, ART_LIEFER, null, { testidPraefix: "psa-lieferung-zurueck-" });
+    const storno = await zeileKnopf(page, Z_BESTELL, LIEFERANT, null, { auch: [ART_LIEFER], testidPraefix: "psa-lieferung-zurueck-" });
     lu.klick_storno = storno;
     if (!storno.ok)
       return { statut: "BLOCKED", lu,
-        grund: `la livraison est posée mais la ligne n offre aucun « ↩ Lieferung zurücknehmen » (data-testid « psa-lieferung-zurueck-… ») : RueckwegKnopf ne rend RIEN hors des rôles VERWALTUNG_RUECKWEG_ROLLEN. Détail : ${storno.grund}` };
+        grund: `la livraison est posée mais la ligne n offre aucun « ↩ Lieferung zurücknehmen » (data-testid « psa-lieferung-zurueck-… ») : RueckwegKnopf ne rend RIEN hors des rôles VERWALTUNG_RUECKWEG_ROLLEN. La commande reste « geliefert » (Lieferant « ${LIEFERANT} ») : le prochain tour la reprendra. Détail : ${storno.grund}` };
     await warten(700);
+    const markeS = await toastWache(page);
     const a3 = await frageMitGrund(page, `${MARKE} retour de livraison d essai (bloc BE, fonction verwaltung-psa-livraison)`);
     lu.frage_storno = a3.box;
     if (!a3.ok) return { statut: "BLOCKED", lu, grund: `la question du retour de livraison n a pas abouti : ${a3.grund}` };
+    // LE MOT DE LA PORTE, ENFIN ENTENDU. Au second tour, ce retour a été refusé
+    // (`psaLieferungStornieren` › `monatsWache` sur la date de la Kostenposition,
+    // repository.js:2713) et la recette, qui relevait les toasts 60 s plus tard,
+    // n a vu qu une pastille verte : elle a accusé l écran d un fait que la
+    // porte avait explicitement refusé de poser.
+    const repS = await antwortAbwarten(page, markeS);
+    lu.antwort_storno = repS.antwort;
+    if (repS.refus)
+      return { statut: "BLOCKED", lu,
+        grund: `le retour de livraison est refusé par la porte, mot pour mot : « ${repS.refus} ». La commande « ${LIEFERANT} » reste « geliefert » — +${LIEFER_MENGE} au stock de « ${ART_LIEFER} » et une Kostenposition « ${kostenZeile} » de ${eur(LIEFER_BETRAG)} datée du ${RUECK_TAG} — et ce lot ne peut pas lever cette garde (chercher \`async psaLieferungStornieren\` puis \`monatsWache\` dans src/modules/verwaltung/repository.js). ${istMonatsWache(repS.refus) ? `Le mois ${monatAus(repS.refus)} est clos : ${MONAT_OEFFNEN}` : "À défaire à la main : écran PSA & Kleidung, ligne du Lieferant, « ↩ Lieferung zurücknehmen » avec motif"}` };
 
-    const zurueck = await bisFakt(async () => {
+    const zurueck = await faktAbwarten(page, async () => {
       const z = await zeileSuchen(page, Z_BESTAND, ART_LIEFER);
-      const bz = await zeileSuchen(page, Z_BESTELL, ART_LIEFER);
+      const bz = await meineZeile();
       const nichtGruen = bz && !/gruen/.test(String((bz.statusChip || {}).klasse || ""));
       return z && bestandVon(z) === b0 && nichtGruen ? { stock: z, best: bz } : null;
-    }, 60);
+    }, 180);
     lu.storno_sekunden = zurueck.sekunden;
     const endStock = await zeileSuchen(page, Z_BESTAND, ART_LIEFER);
-    const endBest = await zeileSuchen(page, Z_BESTELL, ART_LIEFER);
+    const endBest = await meineZeile();
     lu.bestand_nach_storno = bestandVon(endStock);
     lu.status_nach_storno = endBest && endBest.statusChip;
-    lu.toasts_storno = await toasts(page);
     lu.kosten_nach_storno = await kostenLesen();
     await zurueckZuPsa();
 
     const manque = [];
-    if (!zurueck.ok) manque.push(`stock ${lu.bestand_nach_storno} au lieu de ${b0}, pastille « ${JSON.stringify(lu.status_nach_storno)} » (attendue blau/orange) après ${zurueck.sekunden} s`);
-    if (lu.kosten_nach_storno.ok && lu.kosten_nach_storno.n !== (lu.kosten_vorher.n || 0))
-      manque.push(`les lignes de coût « ${kostenZeile} » comptent ${lu.kosten_nach_storno.n} au lieu de ${lu.kosten_vorher.n} : le retour n a pas retiré la position créée`);
+    // UN RETOUR QUI N A PAS PRIS LAISSE LE MONDE AMPUTE, ET LE MOTIF LE NOMME
+    // (leçon H). Il disait seulement ce que l écran lisait ; il dit maintenant
+    // ce qui reste posé, et le geste qui le défait à la main.
+    if (!zurueck.ok) manque.push(`stock ${lu.bestand_nach_storno} au lieu de ${b0}, pastille « ${JSON.stringify(lu.status_nach_storno)} » (attendue blau/orange) après ${zurueck.sekunden} s · ${antwortWort(repS)} — RESTE POSÉ : la commande « ${LIEFERANT} » sur « ${ART_LIEFER} » (+${LIEFER_MENGE} au stock, Kostenposition « ${kostenZeile} » de ${eur(LIEFER_BETRAG)} datée du ${RUECK_TAG}). À défaire à la main : écran PSA & Kleidung, ligne du Lieferant « ${LIEFERANT} », « ↩ Lieferung zurücknehmen » avec motif`);
+    // L ECRAN DE PREUVE HORS D ATTEINTE N EST PAS UNE PREUVE (23.09). Le
+    // contrôle s effaçait de lui-même quand `kostenLesen` échouait — un
+    // court-circuit booléen qui rendait PASS sans avoir rien relu, alors que le
+    // symétrique, après la livraison, traitait le même silence en FAIL.
+    // UN RETOUR RATE RESTE FAIL, MEME QUAND L ECRAN DE PREUVE MANQUE (23.09).
+    // Ce contrôle rendait BLOCKED dans tous les cas : quand le stock n était
+    // PAS revenu, un écran Kosten injoignable transformait un monde amputé —
+    // +5 au stock et une Kostenposition « pro_kopf_tag » sur toute la
+    // campagne — en « geste non offert ». L écran manquant n excuse que la
+    // moitié qu il devait prouver ; ce que la sonde a DÉJÀ mesuré comme cassé
+    // reste FAIL.
+    if (!lu.kosten_nach_storno.ok)
+      return { statut: zurueck.ok ? "BLOCKED" : "FAIL", lu,
+        grund: `${manque.join(" ; ") || "le stock et la pastille sont revenus"} — ET l écran Kosten n est pas atteignable pour prouver que la Kostenposition « ${kostenZeile} » de ${eur(LIEFER_BETRAG)} a bien quitté la rentabilité : ${lu.kosten_nach_storno.grund}. La moitié « argent » du retour reste non relue` };
+    if (lu.kosten_nach_storno.n !== (lu.kosten_vorher.n || 0))
+      manque.push(`les lignes de coût « ${kostenZeile} » comptent ${lu.kosten_nach_storno.n} au lieu de ${lu.kosten_vorher.n} : le retour n a pas retiré la position créée — ${eur(LIEFER_BETRAG)} restent dans la rentabilité, à retirer à la main sur l écran Kosten (🗑 avec motif)`);
     lu.bilanz = {
       bestand: [b0, lu.bestand_nach_lieferung, lu.bestand_nach_storno],
       kosten: [(lu.kosten_vorher || {}).n, (lu.kosten_nach_lieferung || {}).n, (lu.kosten_nach_storno || {}).n],
