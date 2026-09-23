@@ -770,7 +770,14 @@ td.r,th.r{white-space:nowrap}
 @media(max-width:820px){
  .login{grid-template-columns:1fr}.lg-brand{padding:34px 24px}.lg-brand h1{font-size:42px}
  .shell{grid-template-columns:1fr}
- .side{position:fixed;bottom:0;top:auto;height:auto;width:100%;flex-direction:row;align-items:center;padding:6px 8px calc(6px + env(safe-area-inset-bottom));z-index:40;box-shadow:0 -6px 20px rgba(16,19,25,.25)}
+ /* Ici vivait une règle ".side{position:fixed;bottom:0;top:auto;height:auto;width:100%;flex-direction:row;…}"
+    (barre de navigation en bas d'écran). Retirée le 23.09.2026 : code mort. L'aside est toujours rendu avec les
+    deux classes "side no-print" (App.jsx), et sur toute la plage 0 à 820 px la règle ".side.no-print" du tiroir,
+    dans le bloc @media(max-width:1020px) plus bas, la supplantait entièrement : elle pose les dix mêmes propriétés
+    avec deux classes contre une, plus !important sur position et flex-direction, sous une requête qui ne dépend
+    que de la largeur. Morte depuis l'arrivée du tiroir mobile (commit e0c31dca). Vérifié hors ligne par simulation
+    de cascade (93 largeurs de 240 à 1100 px, tiroir ouvert et fermé, thème clair et sombre) : aucune valeur
+    calculée ne change ; témoin positif, retirer le tiroir en change 5 560. */
  .side-brand,.side-foot .mode-pill,.side-out span{display:none}
  .side-nav{flex-direction:row;flex:1;gap:2px;overflow-x:auto}
  .side-nav button{flex-direction:column;gap:3px;font-size:var(--fs-3xs);padding:7px 6px;min-width:58px}
