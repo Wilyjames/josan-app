@@ -427,7 +427,18 @@ const karteOffen = (k) => {
  *  joue, du plus recent au plus ancien (`antraegeVon`, logic.js l.348).
  *  La pastille de STATUT est toujours la DERNIERE de l en-tete (l.398-399 :
  *  le montant, quand il existe, la precede — et il est « grau », comme le
- *  serait une pastille « entfallen » : la position tranche, pas la classe). */
+ *  serait une pastille « entfallen » : la position tranche, pas la classe).
+ *
+ *  24.09.2026 (contre-verification) — LA PASTILLE SE LIT PAR `textContent`,
+ *  ICI AUSSI. `kfItemMitMarke` a recu la lecon du tour 3 ; cette lecture-ci
+ *  ne l avait pas, et c est ELLE que `karteOffen` juge : `.kf-chip` porte
+ *  `text-transform:uppercase` (styles.js), `innerText` rendait « VOM LOHN
+ *  ABGEZOGEN » / « IM PLAN GETAUSCHT », que `GESCHLOSSEN_WORTE` (casse de
+ *  `statusInfo`) ne contient pas. Une carte CLOSE comptait donc ouverte :
+ *  un Vorschuss deja coupe au salaire se relisait comme depot en cours
+ *  (PASS sans depot), et un Tausch deja inscrit au plan tenait sa case dans
+ *  `belegt`. Mesure au registre (BEWEIS-BE-mitarbeiter, 23.09 19:48Z) : la
+ *  pastille y est relue « WARTET AUF DIE ZUSAGE DES KOLLEGEN ». */
 const meineAntragKarten = (page) => page.evaluate(() => {
   const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
   const sec = [...document.querySelectorAll("section.sec")].find((s) => {
@@ -437,13 +448,13 @@ const meineAntragKarten = (page) => page.evaluate(() => {
   if (!sec) return [];
   return [...sec.querySelectorAll(".kf-item")].map((el) => {
     const chips = [...el.querySelectorAll(".kf-item-h .kf-chip")]
-      .map((c) => ({ klasse: String(c.className || "").trim(), texte: n(c.innerText) }));
+      .map((c) => ({ klasse: String(c.className || "").trim(), texte: n(c.textContent) }));
     const klasse = String(el.className || "").trim();
     return {
       klasse,
       farbe: klasse.split(/\s+/).filter((x) => x && x !== "kf-item")[0] || "",
       texte: n(el.innerText).slice(0, 260),
-      grund: n((el.querySelector(".kf-item-g") || {}).innerText || ""),
+      grund: n((el.querySelector(".kf-item-g") || {}).textContent || ""),
       chips,
       statusChip: chips.length ? chips[chips.length - 1] : null,
     };
@@ -461,6 +472,56 @@ async function meineAntragKartenAbwarten(page, sekunden = 10) {
     return l.length ? l : null;
   }, { sekunden });
   return k || [];
+}
+
+/** 24.09.2026 (contre-verification) — UNE LISTE PAS ENCORE RENDUE N EST PAS
+ *  UNE LISTE VIDE. La section « ≣ » n existe que si `meine.length > 0` et
+ *  rien dans le DOM ne dit « la lecture est revenue, elle est vide » : dix
+ *  secondes sans elle valaient « aucun depot », alors que la lecture du
+ *  magasin (`uebersicht`, qui passe d abord par `schichtenAbgleichen`) prend
+ *  sous le balayage le meme temps qu une ecriture. Lue trop tot, la liste
+ *  faisait redeposer — le doublon meme que le point 5 interdit.
+ *
+ *  Ce qui dit COMBIEN attendre : le miroir de l appareil
+ *  (`localStorage["spiegel:state:sonstige_antraege"]`, storage.js `spiegel`,
+ *  pose a chaque lecture ou ecriture reussie). On n y lit que des DONNEES —
+ *  la marque que la recette a tapee, le nom de l homme que l en-tete
+ *  `.ma-name` affiche (App.jsx, coquille du Mitarbeiter) — jamais un mot de
+ *  `tt()`, et on n en tire AUCUN verdict : seulement la duree d attente, et
+ *  le refus de deposer a l aveugle. */
+const spiegelKenntDepot = (page, kurz) => page.evaluate((k) => {
+  const n = (s) => String(s || "").replace(/\s+/g, " ").trim().toLowerCase();
+  const re = new RegExp("\\bBE-" + k + "-[0-9A-Z]{6,}\\b");
+  const wer = n((document.querySelector(".maapp .ma-name") || {}).textContent || "");
+  let alle = 0, eigene = 0, gelesen = false;
+  for (const schl of ["spiegel:state:sonstige_antraege", "spiegel:demo:state:sonstige_antraege"]) {
+    let s = null;
+    try { const v = localStorage.getItem(schl); s = v ? JSON.parse(v) : null; } catch (e) { s = null; }
+    if (!s || !Array.isArray(s.antraege)) continue;
+    gelesen = true;
+    for (const a of s.antraege) {
+      if (!a || a.geloescht || !re.test(String(a.grund || ""))) continue;
+      alle++;
+      if (wer && n(a.name) === wer) eigene++;
+    }
+  }
+  return gelesen ? { alle, eigene, wer: wer || null } : null;
+}, kurz);
+
+/** Mes cartes, attendues aussi longtemps que le miroir dit qu il y a quelque
+ *  chose a attendre. `blind` : le miroir connait un depot de ce lot pour cet
+ *  homme, la liste ne s est pas rendue dans ANTWORT_S, et le miroir — relu
+ *  apres l attente, donc rafraichi si la lecture est revenue — le connait
+ *  toujours. Deposer serait alors ecrire a l aveugle : l appelant s arrete. */
+async function meineDepotsAbwarten(page, kurz) {
+  const zaehlen = async () => { try { return await spiegelKenntDepot(page, kurz); } catch (e) { return null; } };
+  const vorher = await zaehlen();
+  const treffer = (sp) => !!sp && (sp.wer ? sp.eigene > 0 : sp.alle > 0);
+  const sekunden = treffer(vorher) ? ANTWORT_S : 10;
+  const karten = await meineAntragKartenAbwarten(page, sekunden);
+  if (karten.length || !treffer(vorher)) return { karten, sekunden, spiegel: vorher, blind: false };
+  const nachher = await zaehlen();
+  return { karten, sekunden, spiegel: vorher, spiegelNachher: nachher, blind: treffer(nachher) };
 }
 
 /** Parmi MES cartes, celles qui portent la marque de ce lot pour ce geste
@@ -612,9 +673,48 @@ const FARBE_BEDEUTUNG = {
  *  (`tauschKollegeAntwort`) ou de la Disposition. */
 const NAISSANCE_KOLLEGE = "collegue relu dans le <select> « Tausch mit » avant l envoi + garde `antragFehler` (pas de Tausch sans `zielMitarbeiterId`) + regle de naissance de `antragStellen` (`zielMitarbeiterId` ⇒ \"kollege\") + carte neuve orange : la demande est nee « kollege » et attend la Zusage du collegue";
 
+/** 24.09.2026 (contre-verification) — CE QUE LE DEPOT LAISSE DANS LE MONDE,
+ *  ecrit dans chaque PASS du Tausch. Le verdict ne change pas ; il cesse de
+ *  taire son residu. Lu dans le code, pas suppose. */
+const RUECKSTAND_TAUSCH = "le depot reste ouvert : l ecran du Mitarbeiter n offre AUCUNE porte de retrait (MaSonstigeAntraege.jsx : ni retrait ni suppression ; seuls le collegue nomme — `tauschKollegeAntwort` — ou l Einsatzleitung — `antragBearbeiten` — le ferment, et aucune recette BE ne le fait) ; tant qu il court, la case semaine|bloc|jour est refusee a TOUT homme du meme bloc (antraege/repository.js : `schichtSchluessel` ne porte pas le nom, `SCHICHT_HAT_SCHON_ANTRAG`), le collegue nomme porte une carte « TAUSCH-ANFRAGEN AN MICH » et une cloche `tausch_anfrage`, dispo:verwaltung une cloche `antrag_neu`";
+
+/** 24.09.2026 (contre-verification) — UN RECHARGEMENT NE PROUVE PAS LE
+ *  SERVEUR TANT QUE LA FILE HORS LIGNE PORTE LA CLE. `sSet` (storage.js),
+ *  sur une ecriture tombee pour le reseau, met la valeur en file
+ *  (`localStorage["ausstand:schreiben"]`, une entree par cle, cause `netz`)
+ *  et REND LA MAIN SANS ERREUR ; au rechargement, `sGet` sert d ABORD cette
+ *  entree (`ausstandWert`, « ce qui attend encore de partir est ce que la
+ *  personne doit revoir ») avant la valeur du serveur. La carte se relit
+ *  donc apres le rechargement meme quand le serveur ne l a jamais recue.
+ *  `window.__josanInFlight` retombe a zero des que `window.storage.set` a
+ *  echoue : il ne le voit pas.
+ *
+ *  On relit la file comme `ausstandWert` la lit : une entree retenue
+ *  (`HALTEGRUENDE` = sitzung, kollision, verweigert) ou signee d un autre
+ *  compte (`window.storage.kontoId()`) n est PAS servie ; toute autre l est.
+ *  Des DONNEES de l app, aucun mot traduit. */
+const warteschlangeLesen = (page) => page.evaluate(() => {
+  let o = null;
+  try { o = JSON.parse(localStorage.getItem("ausstand:schreiben") || "{}") || {}; } catch (e) { return { lesbar: false, serviert: 0, eintraege: [] }; }
+  let konto = null;
+  try {
+    const f = window.storage && window.storage.kontoId;
+    const id = typeof f === "function" ? f.call(window.storage) : null;
+    konto = typeof id === "string" && id ? id : null;
+  } catch (e) { konto = null; }
+  const HALTE = ["sitzung", "kollision", "verweigert"];
+  const eintraege = Object.keys(o)
+    .filter((k) => k === "state:sonstige_antraege" || k.endsWith(":state:sonstige_antraege"))
+    .map((k) => ({ key: k, grund: String((o[k] && o[k].grund) || ""), konto: (o[k] && o[k].konto) || null, ts: (o[k] && o[k].ts) || null }));
+  const serviert = eintraege.filter((e) => !HALTE.includes(e.grund) && !(e.konto && konto && e.konto !== konto)).length;
+  return { lesbar: true, serviert, eintraege };
+});
+
 /** Apres LE rechargement : la carte portant `mark` se relit-elle encore, et
  *  toujours orange ? `weg` dit que le chemin jusqu a la liste n a pas pu
- *  etre refait (la preuve manque : BLOCKED), sans `weg` c est la carte. */
+ *  etre refait (la preuve manque : BLOCKED), sans `weg` c est la carte.
+ *  `inFile` (24.09) : la carte se relit, mais la file hors ligne sert encore
+ *  la cle — elle peut venir de l appareil et non du serveur (BLOCKED). */
 async function tauschNachNeuladen(page, o, mark) {
   // La coquille d abord, 60 s : sans elle `maSchale` referait un `goto`,
   // soit un SECOND chargement de la page.
@@ -632,9 +732,19 @@ async function tauschNachNeuladen(page, o, mark) {
   const carte = await bis(page, () => kfItemMitMarke(page, mark), { sekunden: ANTWORT_S, pas: 700 });
   if (!carte) return { ok: false, grund: `aucune carte de « MEINE TAUSCHANTRÄGE » ne porte ${mark} ${ANTWORT_S} s apres le rechargement` };
   const chip = statusOrange(carte);
-  return chip
-    ? { ok: true, klasse: carte.klasse, status_klasse: chip.klasse, status_wort: chip.texte }
-    : { ok: false, grund: `apres le rechargement, la carte ${mark} n est plus orange (carte « ${carte.klasse} », pastille « ${carte.statusChip ? carte.statusChip.klasse : "aucune"} ») — ${FARBE_BEDEUTUNG[carte.farbe] || "couleur inconnue"}` };
+  if (!chip)
+    return { ok: false, grund: `apres le rechargement, la carte ${mark} n est plus orange (carte « ${carte.klasse} », pastille « ${carte.statusChip ? carte.statusChip.klasse : "aucune"} ») — ${FARBE_BEDEUTUNG[carte.farbe] || "couleur inconnue"}` };
+  // La file doit s etre VIDEE de cette cle : le rejeu de demarrage de l app
+  // peut la faire partir juste apres le rechargement, on lui laisse le meme
+  // delai qu a une ecriture. Illisible = pas de preuve, jamais un zero.
+  const file = await bis(page, async () => {
+    const w = await warteschlangeLesen(page);
+    return w && w.lesbar && w.serviert === 0 ? w : null;
+  }, { sekunden: ANTWORT_S, pas: 1000 }) || (await warteschlangeLesen(page).catch(() => null));
+  if (!file || !file.lesbar || file.serviert > 0)
+    return { ok: false, inFile: true, warteschlange: file,
+      grund: `la carte ${mark} se relit orange apres le rechargement, mais la file hors ligne de l appareil (localStorage « ausstand:schreiben ») ${file && file.lesbar ? `sert encore la cle state:sonstige_antraege ${ANTWORT_S} s plus tard (${JSON.stringify(file.eintraege)})` : "n a pas pu etre relue"} : \`sGet\` sert cette entree avant le serveur (storage.js, \`ausstandWert\`), la carte peut venir de l appareil et non du serveur` };
+  return { ok: true, klasse: carte.klasse, status_klasse: chip.klasse, status_wort: chip.texte, warteschlange: file };
 }
 
 export const GESTE = {
@@ -699,6 +809,13 @@ export const GESTE = {
 
     const ligne = await bis(page, () => antrItemMitMarke(page, mark), { sekunden: 25 });
     if (!ligne) return { statut: "FAIL", lu: { mark }, grund: `le modal s est referme mais aucune ligne « .antr-item » de « Meine Anträge » ne porte le texte ${mark}` };
+    // 24.09 : « C est la pastille qui dit le statut » — l en-tete le promettait,
+    // le juge ne la lisait pas. La CLASSE de la pastille est le statut-machine
+    // (`className={"st-chip "+a.status}`, App.jsx MaAntraege) ; un depot du
+    // Mitarbeiter nait `status:"eingereicht"` (App.jsx, `submit`). Aucun mot.
+    const eingereicht = String(ligne.chipKlasse || "").split(/\s+/).includes("eingereicht");
+    if (!eingereicht)
+      return { statut: "FAIL", lu: { mark, ...ligne }, grund: `la ligne ${mark} est dans « Meine Anträge » mais sa pastille n est pas « st-chip eingereicht » : classe lue « ${ligne.chipKlasse || "aucune pastille"} » — un depot du Mitarbeiter nait « eingereicht » (App.jsx, \`submit\`)` };
     return { statut: "PASS", lu: { mark, ...ligne } };
   },
 
@@ -776,21 +893,34 @@ export const GESTE = {
     // vit dans cette vue et arrive du magasin apres le formulaire ; on
     // l attend, parce que lue vide elle ferait redeposer — le doublon meme
     // que le magasin refuse.
-    const karten = await meineAntragKartenAbwarten(page, 10);
+    const liste = await meineDepotsAbwarten(page, "TAUSCH");
+    if (liste.blind)
+      return {
+        statut: "BLOCKED", lu: { liste_s: liste.sekunden, spiegel: liste.spiegel, spiegelNachher: liste.spiegelNachher },
+        grund: `le miroir de l appareil (localStorage « spiegel:state:sonstige_antraege ») porte encore un depot « BE-TAUSCH-… » de cet homme, et « MEINE TAUSCHANTRÄGE » (section « ≣ ») ne s est pas rendue en ${liste.sekunden} s : deposer maintenant serait ecrire a l aveugle — le doublon que le point 5 interdit. Rien n a ete envoye`,
+      };
+    const karten = liste.karten;
     const vorher = vorherigeDepots(karten, "TAUSCH");
     const wieder = vorher.find((k) => chipKollegeVon(k));
     if (wieder) {
       // Le fait que la fiche veut prouver est deja a l ecran, sur MA demande
-      // d un tour precedent, encore ouverte et encore chez le collegue. On la
-      // relit ; on ne fabrique pas un second echange sur la meme case.
+      // d un tour precedent, encore ouverte. « orange » = kollege, beantragt
+      // (le collegue a dit oui) OU rueckfrage : la classe ne dit PAS qu elle
+      // est encore chez le collegue, seulement qu elle attend quelqu un. On
+      // la relit ; on ne fabrique pas un second echange sur la meme case.
+      // 24.09 : les AUTRES depots ouverts du lot sont nommes — deux cartes
+      // BE-TAUSCH ouvertes sont le doublon que ce point 5 devait empecher.
       return {
         statut: "PASS",
         lu: {
           mark: wieder.mark, ausTourVorher: true, abgegebenAm: wieder.abgegebenAm,
           schicht: schichtImMotiv(wieder) || `${forme.schichten[0].t} (forme d hier : la Schicht n est pas ecrite sur la carte, et la recette visait alors la premiere de la liste)`,
-          kollege: null, statusChip: chipKollegeVon(wieder),
+          kollege: null, statusChip: chipKollegeVon(wieder), ...wortInfo(wieder.statusChip),
           klasse: wieder.klasse, texte: wieder.texte, chips: wieder.chips,
-          hinweis: `relecture d un depot du tour precedent (${wieder.abgegebenAm || "date illisible dans la marque"}) ; rien n a ete redepose. Carte et pastille « orange » : la demande attend encore ; nee avec un collegue nomme, seule forme que la porte accepte depuis la decision 37 (\`antragFehler\`), donc nee « kollege »`,
+          liste_s: liste.sekunden,
+          weitereOffeneDepots: vorher.filter((k) => k !== wieder).map(karteNennen),
+          rueckstand: RUECKSTAND_TAUSCH,
+          hinweis: `relecture d un depot du tour precedent (${wieder.abgegebenAm || "date illisible dans la marque"}) ; rien n a ete redepose. Carte et pastille « orange » : la demande attend encore quelqu un (kollege, beantragt ou rueckfrage — la classe ne les separe pas) ; nee avec un collegue nomme, seule forme que la porte accepte depuis la decision 37 (\`antragFehler\`), donc nee « kollege » — preuve lue dans le CODE, pas a l ecran`,
         },
       };
     }
@@ -881,7 +1011,10 @@ export const GESTE = {
       // Sinon le refus vient d une demande que cet ecran ne montre pas —
       // celle d un AUTRE homme sur la meme case : la cle du magasin est
       // semaine|bloc|jour, sans le nom (repository.js l.151-154).
-      const jetzt = await meineAntragKarten(page);
+      // 24.09 : la liste s ATTEND ici aussi (elle rend la main des qu elle
+      // porte une carte) — lue une seule fois, pas encore rendue, elle
+      // imputait a « un autre homme » un refus cause par NOTRE depot d hier.
+      const jetzt = await meineAntragKartenAbwarten(page, ANTWORT_S);
       const spaet = vorherigeDepots(jetzt, "TAUSCH")
         .find((k) => chipKollegeVon(k) && (schichtImMotiv(k) || forme.schichten[0].t) === ziel.t);
       if (spaet)
@@ -928,11 +1061,14 @@ export const GESTE = {
     try { await page.reload({ waitUntil: "networkidle2" }); } catch { /* la relecture suivante tranche */ }
     lu.nach_neuladen = await tauschNachNeuladen(page, o, mark);
     if (!lu.nach_neuladen.ok) {
-      return { statut: lu.nach_neuladen.weg ? "BLOCKED" : "FAIL", lu,
-        grund: lu.nach_neuladen.weg
+      return { statut: (lu.nach_neuladen.weg || lu.nach_neuladen.inFile) ? "BLOCKED" : "FAIL", lu,
+        grund: lu.nach_neuladen.inFile
+          ? lu.nach_neuladen.grund
+          : lu.nach_neuladen.weg
           ? `la carte ${mark} se relisait orange avant le rechargement, mais le chemin jusqu a « MEINE TAUSCHANTRÄGE » n a pas pu etre refait apres lui : ${lu.nach_neuladen.grund}`
           : `la carte ${mark} se relisait orange AVANT le rechargement, plus APRES : ${lu.nach_neuladen.grund}` };
     }
+    lu.rueckstand = RUECKSTAND_TAUSCH;
     return { statut: "PASS", lu, grund: "" };
   },
 
@@ -1067,12 +1203,25 @@ export const GESTE = {
 
     // La relecture d une carte de ce lot : le meme juge pour le depot du
     // jour et pour un depot d hier — le montant formate, rien de moins.
+    // 24.09.2026 (contre-verification) — CE QUE LA PORTE DU JOUR COMPTE.
+    // `offenerVorschussAmTag` (timeline.js) ne refuse un second depot que
+    // devant un Vorschuss VORSCHUSS_UNENTSCHIEDEN (beantragt · pruefung ·
+    // rueckfrage) du MEME jour de Berlin. « gruen » (genehmigt) est ouvert
+    // pour `antragOffen`, mais NE TIENT PAS cette porte : relire un tel depot
+    // n est pas « eviter un refus », c est ne pas rejouer le geste. Mesure au
+    // registre : PASS du 23.09 18:14Z sur BE-VORSCH-MU55GHEV, pastille
+    // « kf-chip gruen ». Le verdict ne change pas ici (choix de conception,
+    // a Wilfrid) ; le rapport cesse de le taire.
+    const tagestuer = (k) => (k.farbe === "gruen"
+      ? "NON : « gruen » = genehmigt — la porte du jour (`offenerVorschussAmTag`, VORSCHUSS_UNENTSCHIEDEN = beantragt · pruefung · rueckfrage) ne le compte pas, un nouveau depot serait accepte ; ce PASS relit un depot DECIDE, il ne rejoue pas le geste"
+      : `seulement s il a ete depose le meme jour de Berlin que l horloge de la page (« ${k.farbe} » = ${k.farbe === "blau" ? "pruefung" : "beantragt ou rueckfrage"}) — la carte ne montre pas sa date de depot, et la marque porte l heure de la MACHINE (${k.abgegebenAm || "illisible"}), pas celle de la page`);
     const relesen = (k, extra) => {
       const montantLu = hatBetrag(k.texte, BETRAG);
       return {
         statut: montantLu ? "PASS" : "FAIL",
         lu: { mark: k.mark, ausTourVorher: true, abgegebenAm: k.abgegebenAm, betrag: BETRAG,
-          statusChip: k.statusChip, klasse: k.klasse, texte: k.texte, chips: k.chips, ...(extra || {}) },
+          statusChip: k.statusChip, klasse: k.klasse, texte: k.texte, chips: k.chips,
+          tagestuer: tagestuer(k), ...(extra || {}) },
         grund: montantLu ? "" : `la carte d un tour precedent (${k.mark}) existe mais ne relit pas « ${BETRAG.toFixed(2).replace(".", ",")} € » : lu « ${k.texte} »`,
       };
     };
@@ -1082,7 +1231,13 @@ export const GESTE = {
     // l attend, parce que lue vide elle ferait redeposer — et le magasin
     // refuserait a raison (« un par jour », decision 9). Le plus recent est
     // en tete (antraegeVon) ; on prefere celui qui relit le montant du lot.
-    const karten = await meineAntragKartenAbwarten(page, 10);
+    const liste = await meineDepotsAbwarten(page, "VORSCH");
+    if (liste.blind)
+      return {
+        statut: "BLOCKED", lu: { betrag: BETRAG, liste_s: liste.sekunden, spiegel: liste.spiegel, spiegelNachher: liste.spiegelNachher },
+        grund: `le miroir de l appareil (localStorage « spiegel:state:sonstige_antraege ») porte encore un depot « BE-VORSCH-… » de cet homme, et « MEINE VORSCHÜSSE » (section « ≣ ») ne s est pas rendue en ${liste.sekunden} s : deposer maintenant serait ecrire a l aveugle un second Vorschuss. Rien n a ete envoye`,
+      };
+    const karten = liste.karten;
     const vorher = vorherigeDepots(karten, "VORSCH");
     if (vorher.length) {
       const k = vorher.find((x) => hatBetrag(x.texte, BETRAG)) || vorher[0];
@@ -1122,9 +1277,13 @@ export const GESTE = {
       if (carte) return { carte };
       const r = await absageLesen(page);
       return r.absage ? { absage: r.absage } : null;
-    }, { sekunden: 30 });
+    // 24.09 : la MEME porte que le Tausch (`antragStellen` ecrit, trace, puis
+    // sonne DEUX fois pour un Vorschuss : verwaltung ET lohn) — la lecon du
+    // tour 3 (240 s par element) vaut ici ; 30 s rendaient un FAIL pour une
+    // ecriture encore en route, relue ensuite comme « depot d hier ».
+    }, { sekunden: ANTWORT_S, pas: 700 });
 
-    if (!issue) return { statut: "FAIL", lu: { mark, betrag: BETRAG }, grund: `ni carte dans « MEINE VORSCHÜSSE » ni refus ecrit 30 s apres « Antrag senden » (marqueur ${mark})` };
+    if (!issue) return { statut: "FAIL", lu: { mark, betrag: BETRAG }, grund: `ni carte dans « MEINE VORSCHÜSSE » ni refus ecrit ${ANTWORT_S} s apres « Antrag senden » (marqueur ${mark})` };
     if (issue.absage) {
       // Le magasin refuse : POUR QUI ? La regle du jour ne compte que les
       // Vorschüsse de CET homme (offenerVorschussAmTag, timeline.js l.366),
@@ -1134,7 +1293,10 @@ export const GESTE = {
       // et passe, comme plus haut. Une demande ouverte SANS la marque est un
       // objet du monde : on la nomme et on s arrete. Ni l un ni l autre :
       // le refus reste ecrit, et on le cite tel quel.
-      const jetzt = await meineAntragKarten(page);
+      // 24.09 : la liste s ATTEND (elle rend la main des qu elle porte une
+      // carte) — lue une seule fois avant son rendu, elle faisait dire « le
+      // refus et l ecran ne disent pas la meme chose » a tort.
+      const jetzt = await meineAntragKartenAbwarten(page, ANTWORT_S);
       const spaet = vorherigeDepots(jetzt, "VORSCH");
       if (spaet.length) {
         const k = spaet.find((x) => hatBetrag(x.texte, BETRAG)) || spaet[0];
@@ -1152,11 +1314,22 @@ export const GESTE = {
       };
     }
 
+    // 24.09 : LE MONTANT ET LA NAISSANCE. `antragStellen` fait naitre un
+    // Vorschuss « beantragt » (seul un Tausch nommant un collegue nait
+    // autrement) et `statusInfo` le peint « orange » — carte ET pastille de
+    // statut, par leur CLASSE, jamais par le mot. Une carte NEUVE d une autre
+    // couleur contredit la porte : FAIL. (L en-tete promettait deja « et la
+    // pastille de statut » ; le juge ne la regardait pas.)
     const montantLu = hatBetrag(issue.carte.texte, BETRAG);
+    const neuOrange = statusOrange(issue.carte);
     return {
-      statut: montantLu ? "PASS" : "FAIL",
+      statut: montantLu && neuOrange ? "PASS" : "FAIL",
       lu: { mark, betrag: BETRAG, ...issue.carte },
-      grund: montantLu ? "" : `la carte existe mais ne relit pas « ${BETRAG.toFixed(2).replace(".", ",")} € » : lu « ${issue.carte.texte} »`,
+      grund: !montantLu
+        ? `la carte existe mais ne relit pas « ${BETRAG.toFixed(2).replace(".", ",")} € » : lu « ${issue.carte.texte} »`
+        : !neuOrange
+        ? `la carte ${mark} relit bien « ${BETRAG.toFixed(2).replace(".", ",")} € » mais n est pas nee « beantragt » : carte « ${issue.carte.klasse} », pastille de statut « ${issue.carte.statusChip ? issue.carte.statusChip.klasse : "aucune"} » — ${FARBE_BEDEUTUNG[issue.carte.farbe] || "couleur inconnue"} (antraege/repository.js, \`async antragStellen\` : un Vorschuss nait « beantragt », orange)`
+        : "",
     };
   },
 
