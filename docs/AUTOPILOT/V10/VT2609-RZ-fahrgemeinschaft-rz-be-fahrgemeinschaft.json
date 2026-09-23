@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-17T06:42:59.303Z",
+  "joue_le": "2026-09-23T18:23:40.874Z",
   "rapport": "VT2609-RZ-fahrgemeinschaft-rz-be-fahrgemeinschaft.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-fahrgemeinschaft --filtre rz-be-fahrgemeinschaft",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -9,63 +9,605 @@
     {
       "nom": "rz-be-fahrgemeinschaft",
       "origine": "VT2609 · bloc BE (BE-PLAN.json, profil fahrgemeinschaft)",
-      "verdict": "UEBERSPRUNGEN",
-      "assertions": [],
-      "mesures": {},
-      "console_erreurs": [],
-      "motif": "SANS MESURE : le profil de campagne part sans session et la connexion dans la fenetre n'a PAS abouti — le formulaire tient encore 60 s apres la soumission, sans message d'erreur (ecran : « Deutsch Français English Türkçe Polski Română Josan Cockpit Willkommen zurück. Planung · Sicherheit · Team — alles im Bl »). Aucun vert ne se rend sur ce lauf.",
-      "ohne_messung": true
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "Administrator actif"
+        },
+        {
+          "ok": false,
+          "phrase": "BE|fahrgemeinschaft|fg-analyse · Vorschläge › Analyse aktualisieren (calcul des propositions) : BLOCKED — le selecteur de chantier n offre rien le 2026-10-07 : aucune Baustelle ne reunit deux hommes ce jour la (baustellenMitBedarf). Sans chantier choisi le bouton d analyse reste ferme (S38) : la fonction n a pas d objet, et la precondition est le PLAN du jour, pose par l Einsatzleitung."
+        },
+        {
+          "ok": false,
+          "phrase": "BE|fahrgemeinschaft|fg-bestaetigen · Vorschläge › ✓ Bestätigen : BLOCKED — rien a confirmer : aucune des 4 Baustelle(s) VIERGES du 2026-10-07 ne produit une proposition CONFIRMABLE (sur 6 offertes ; les autres portent deja des propositions et ne seront pas recalculees) ; non proposes : « Nicht vorgeschlagen — und warum 🚗 UNTERWEGS M01 Jonas Weber fährt an diesem Tag schon mit 🚗 UNTERWEGS M02 Emre Kaya fährt an diesem Tag schon mit ». La recette ne reprend JAMAIS une proposition qu elle n a pas calculee elle meme dans la seconde, et elle ne defait aucun equipage du monde pour se fabriquer une precondition."
+        },
+        {
+          "ok": false,
+          "phrase": "BE|fahrgemeinschaft|fg-ablehnen · Vorschläge › ✗ Ablehnen : BLOCKED — rien a refuser : aucune des 4 Baustelle(s) VIERGES du 2026-10-07 ne produit une proposition CONFIRMABLE (sur 6 offertes ; les autres portent deja des propositions et ne seront pas recalculees) ; non proposes : « Nicht vorgeschlagen — und warum 🚗 UNTERWEGS M01 Jonas Weber fährt an diesem Tag schon mit 🚗 UNTERWEGS M02 Emre Kaya fährt an diesem Tag schon mit ». La recette ne refuse QUE des propositions qu elle vient de calculer elle meme."
+        },
+        {
+          "ok": false,
+          "phrase": "BE|fahrgemeinschaft|fg-bestaetigung-aufheben · Vorschläge › ↩ Bestätigung zurücknehmen : BLOCKED — mon equipage manque et ne peut pas etre fabrique : aucune des 4 Baustelle(s) VIERGES du 2026-10-07 ne produit une proposition CONFIRMABLE (sur 6 offertes ; les autres portent deja des propositions et ne seront pas recalculees) ; non proposes : « Nicht vorgeschlagen — und warum 🚗 UNTERWEGS M01 Jonas Weber fährt an diesem Tag schon mit 🚗 UNTERWEGS M02 Emre Kaya fährt an diesem Tag schon mit »"
+        },
+        {
+          "ok": false,
+          "phrase": "BE|fahrgemeinschaft|fg-ablehnung-aufheben · Vorschläge › ↩ Ablehnung aufheben : BLOCKED — aucun refus de la recette a lever, et impossible d en poser un : aucune des 4 Baustelle(s) VIERGES du 2026-10-07 ne produit une proposition CONFIRMABLE (sur 6 offertes ; les autres portent deja des propositions et ne seront pas recalculees) ; non proposes : « Nicht vorgeschlagen — und warum 🚗 UNTERWEGS M01 Jonas Weber fährt an diesem Tag schon mit 🚗 UNTERWEGS M02 Emre Kaya fährt an diesem Tag schon mit ». La recette ne leve JAMAIS un refus trouve dans le monde : c est une decision humaine de la campagne."
+        },
+        {
+          "ok": false,
+          "phrase": "BE|fahrgemeinschaft|fg-fahrer-wechseln · Vorschläge › 🔁 Fahrer wechseln : BLOCKED — mon equipage manque et ne peut pas etre fabrique : aucune des 4 Baustelle(s) VIERGES du 2026-10-07 ne produit une proposition CONFIRMABLE (sur 6 offertes ; les autres portent deja des propositions et ne seront pas recalculees) ; non proposes : « Nicht vorgeschlagen — und warum 🚗 UNTERWEGS M01 Jonas Weber fährt an diesem Tag schon mit 🚗 UNTERWEGS M02 Emre Kaya fährt an diesem Tag schon mit »"
+        },
+        {
+          "ok": false,
+          "phrase": "BE|fahrgemeinschaft|fg-treffpunkt-aendern · Vorschläge › ✏ ändern (Treffpunkt / Abfahrtszeit) : BLOCKED — mon equipage manque et ne peut pas etre fabrique : aucune des 4 Baustelle(s) VIERGES du 2026-10-07 ne produit une proposition CONFIRMABLE (sur 6 offertes ; les autres portent deja des propositions et ne seront pas recalculees) ; non proposes : « Nicht vorgeschlagen — und warum 🚗 UNTERWEGS M01 Jonas Weber fährt an diesem Tag schon mit 🚗 UNTERWEGS M02 Emre Kaya fährt an diesem Tag schon mit »"
+        },
+        {
+          "ok": false,
+          "phrase": "BE|fahrgemeinschaft|fg-problem-melden-vorschlaege · Vorschläge › ⚠ Problem melden : BLOCKED — mon equipage manque et ne peut pas etre fabrique : aucune des 4 Baustelle(s) VIERGES du 2026-10-07 ne produit une proposition CONFIRMABLE (sur 6 offertes ; les autres portent deja des propositions et ne seront pas recalculees) ; non proposes : « Nicht vorgeschlagen — und warum 🚗 UNTERWEGS M01 Jonas Weber fährt an diesem Tag schon mit 🚗 UNTERWEGS M02 Emre Kaya fährt an diesem Tag schon mit »"
+        },
+        {
+          "ok": false,
+          "phrase": "BE|fahrgemeinschaft|fg-durchgefuehrt · Vorschläge › ✓ durchgeführt / ↩ Durchführung zurücknehmen : BLOCKED — mon equipage manque et ne peut pas etre fabrique : aucune des 4 Baustelle(s) VIERGES du 2026-10-07 ne produit une proposition CONFIRMABLE (sur 6 offertes ; les autres portent deja des propositions et ne seront pas recalculees) ; non proposes : « Nicht vorgeschlagen — und warum 🚗 UNTERWEGS M01 Jonas Weber fährt an diesem Tag schon mit 🚗 UNTERWEGS M02 Emre Kaya fährt an diesem Tag schon mit »"
+        },
+        {
+          "ok": false,
+          "phrase": "BE|fahrgemeinschaft|fg-fahrt-anlegen · Fahrten › + Fahrt anlegen (manuelle) : BLOCKED — l application refuse la creation : M03 Camille Perrin : Monat 2026-10 ist geschlossen — Fahrt anlegen nicht mehr möglich. Erst den Monatsabschluss öffnen."
+        },
+        {
+          "ok": false,
+          "phrase": "6 erreur(s) console qu'aucune declaration n'attendait — la premiere : Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen"
+        }
+      ],
+      "mesures": {
+        "build_beim_start": {
+          "serviert": "bhP0ixiH",
+          "seite": "bhP0ixiH",
+          "nachgeladen": 0
+        },
+        "sprache": {
+          "gesetzt": false,
+          "vorher": "de",
+          "nachher": "de",
+          "grund": "déjà dans cette langue"
+        },
+        "bloc-be": {
+          "profil": "fahrgemeinschaft",
+          "gefragt": 10,
+          "bekannt": 18
+        },
+        "navi_wahl_unterkunft_fahrten_fahrgemeinschaft": {
+          "wo": "gruppe",
+          "imGruppe": 2,
+          "imMenu": 16
+        },
+        "kontext_zerstoert": 1,
+        "geste:BE|fahrgemeinschaft|fg-analyse": {
+          "statut": "BLOCKED",
+          "lu": {
+            "tag": "2026-10-07",
+            "baustellen_angeboten": [],
+            "warum": {
+              "panel": null,
+              "vide": null
+            }
+          },
+          "grund": "le selecteur de chantier n offre rien le 2026-10-07 : aucune Baustelle ne reunit deux hommes ce jour la (baustellenMitBedarf). Sans chantier choisi le bouton d analyse reste ferme (S38) : la fonction n a pas d objet, et la precondition est le PLAN du jour, pose par l Einsatzleitung.",
+          "be": [
+            "fg-analyse"
+          ]
+        },
+        "navi_gruppe_fehlt_unterkunft & fahrten": [],
+        "geste:BE|fahrgemeinschaft|fg-bestaetigen": {
+          "statut": "BLOCKED",
+          "lu": {
+            "tag": "2026-10-07",
+            "analysen": [
+              {
+                "baustelle": "VT2609-B01 Frankfurt",
+                "lauf": true,
+                "fertig": true,
+                "grund": ""
+              },
+              {
+                "baustelle": "VT2609-B03 Karlsruhe",
+                "lauf": true,
+                "fertig": true,
+                "grund": ""
+              },
+              {
+                "baustelle": "VT2609-B04 Saarbrücken",
+                "lauf": true,
+                "fertig": true,
+                "grund": ""
+              },
+              {
+                "baustelle": "VT2609-B05 Darmstadt",
+                "lauf": true,
+                "fertig": true,
+                "grund": ""
+              }
+            ],
+            "baustellen_angeboten": [
+              "VT2609-B01 Frankfurt (3 👷)",
+              "VT2609-B02 Mannheim (3 👷)",
+              "VT2609-B03 Karlsruhe (2 👷)",
+              "VT2609-B04 Saarbrücken (2 👷)",
+              "VT2609-B05 Darmstadt (2 👷)",
+              "VT2609-B06 Nürnberg (2 👷)"
+            ],
+            "warum": {
+              "panel": "Nicht vorgeschlagen — und warum 🚗 UNTERWEGS M01 Jonas Weber fährt an diesem Tag schon mit 🚗 UNTERWEGS M02 Emre Kaya fährt an diesem Tag schon mit",
+              "vide": null
+            }
+          },
+          "grund": "rien a confirmer : aucune des 4 Baustelle(s) VIERGES du 2026-10-07 ne produit une proposition CONFIRMABLE (sur 6 offertes ; les autres portent deja des propositions et ne seront pas recalculees) ; non proposes : « Nicht vorgeschlagen — und warum 🚗 UNTERWEGS M01 Jonas Weber fährt an diesem Tag schon mit 🚗 UNTERWEGS M02 Emre Kaya fährt an diesem Tag schon mit ». La recette ne reprend JAMAIS une proposition qu elle n a pas calculee elle meme dans la seconde, et elle ne defait aucun equipage du monde pour se fabriquer une precondition.",
+          "be": [
+            "fg-bestaetigen"
+          ]
+        },
+        "geste:BE|fahrgemeinschaft|fg-ablehnen": {
+          "statut": "BLOCKED",
+          "lu": {
+            "tag": "2026-10-07",
+            "analysen": [
+              {
+                "baustelle": "VT2609-B01 Frankfurt",
+                "lauf": true,
+                "fertig": true,
+                "grund": ""
+              },
+              {
+                "baustelle": "VT2609-B03 Karlsruhe",
+                "lauf": true,
+                "fertig": true,
+                "grund": ""
+              },
+              {
+                "baustelle": "VT2609-B04 Saarbrücken",
+                "lauf": true,
+                "fertig": true,
+                "grund": ""
+              },
+              {
+                "baustelle": "VT2609-B05 Darmstadt",
+                "lauf": true,
+                "fertig": true,
+                "grund": ""
+              }
+            ],
+            "baustellen_angeboten": [
+              "VT2609-B01 Frankfurt (3 👷)",
+              "VT2609-B02 Mannheim (3 👷)",
+              "VT2609-B03 Karlsruhe (2 👷)",
+              "VT2609-B04 Saarbrücken (2 👷)",
+              "VT2609-B05 Darmstadt (2 👷)",
+              "VT2609-B06 Nürnberg (2 👷)"
+            ],
+            "punkt": null,
+            "klick": null,
+            "box": null,
+            "toasts": null
+          },
+          "grund": "rien a refuser : aucune des 4 Baustelle(s) VIERGES du 2026-10-07 ne produit une proposition CONFIRMABLE (sur 6 offertes ; les autres portent deja des propositions et ne seront pas recalculees) ; non proposes : « Nicht vorgeschlagen — und warum 🚗 UNTERWEGS M01 Jonas Weber fährt an diesem Tag schon mit 🚗 UNTERWEGS M02 Emre Kaya fährt an diesem Tag schon mit ». La recette ne refuse QUE des propositions qu elle vient de calculer elle meme.",
+          "be": [
+            "fg-ablehnen"
+          ]
+        },
+        "geste:BE|fahrgemeinschaft|fg-bestaetigung-aufheben": {
+          "statut": "BLOCKED",
+          "lu": {
+            "ok": false,
+            "grund": "mon equipage manque et ne peut pas etre fabrique : aucune des 4 Baustelle(s) VIERGES du 2026-10-07 ne produit une proposition CONFIRMABLE (sur 6 offertes ; les autres portent deja des propositions et ne seront pas recalculees) ; non proposes : « Nicht vorgeschlagen — und warum 🚗 UNTERWEGS M01 Jonas Weber fährt an diesem Tag schon mit 🚗 UNTERWEGS M02 Emre Kaya fährt an diesem Tag schon mit »",
+            "analysen": [
+              {
+                "baustelle": "VT2609-B01 Frankfurt",
+                "lauf": true,
+                "fertig": true,
+                "grund": ""
+              },
+              {
+                "baustelle": "VT2609-B03 Karlsruhe",
+                "lauf": true,
+                "fertig": true,
+                "grund": ""
+              },
+              {
+                "baustelle": "VT2609-B04 Saarbrücken",
+                "lauf": true,
+                "fertig": true,
+                "grund": ""
+              },
+              {
+                "baustelle": "VT2609-B05 Darmstadt",
+                "lauf": true,
+                "fertig": true,
+                "grund": ""
+              }
+            ],
+            "angeboten": [
+              "VT2609-B01 Frankfurt (3 👷)",
+              "VT2609-B02 Mannheim (3 👷)",
+              "VT2609-B03 Karlsruhe (2 👷)",
+              "VT2609-B04 Saarbrücken (2 👷)",
+              "VT2609-B05 Darmstadt (2 👷)",
+              "VT2609-B06 Nürnberg (2 👷)"
+            ]
+          },
+          "grund": "mon equipage manque et ne peut pas etre fabrique : aucune des 4 Baustelle(s) VIERGES du 2026-10-07 ne produit une proposition CONFIRMABLE (sur 6 offertes ; les autres portent deja des propositions et ne seront pas recalculees) ; non proposes : « Nicht vorgeschlagen — und warum 🚗 UNTERWEGS M01 Jonas Weber fährt an diesem Tag schon mit 🚗 UNTERWEGS M02 Emre Kaya fährt an diesem Tag schon mit »",
+          "be": [
+            "fg-bestaetigung-aufheben"
+          ]
+        },
+        "geste:BE|fahrgemeinschaft|fg-ablehnung-aufheben": {
+          "statut": "BLOCKED",
+          "lu": {
+            "tag": "2026-10-07",
+            "fabrication": {
+              "ok": false,
+              "grund": "aucune des 4 Baustelle(s) VIERGES du 2026-10-07 ne produit une proposition CONFIRMABLE (sur 6 offertes ; les autres portent deja des propositions et ne seront pas recalculees) ; non proposes : « Nicht vorgeschlagen — und warum 🚗 UNTERWEGS M01 Jonas Weber fährt an diesem Tag schon mit 🚗 UNTERWEGS M02 Emre Kaya fährt an diesem Tag schon mit »",
+              "baustelle": null,
+              "analysen": [
+                {
+                  "baustelle": "VT2609-B01 Frankfurt",
+                  "lauf": true,
+                  "fertig": true,
+                  "grund": ""
+                },
+                {
+                  "baustelle": "VT2609-B03 Karlsruhe",
+                  "lauf": true,
+                  "fertig": true,
+                  "grund": ""
+                },
+                {
+                  "baustelle": "VT2609-B04 Saarbrücken",
+                  "lauf": true,
+                  "fertig": true,
+                  "grund": ""
+                },
+                {
+                  "baustelle": "VT2609-B05 Darmstadt",
+                  "lauf": true,
+                  "fertig": true,
+                  "grund": ""
+                }
+              ]
+            }
+          },
+          "grund": "aucun refus de la recette a lever, et impossible d en poser un : aucune des 4 Baustelle(s) VIERGES du 2026-10-07 ne produit une proposition CONFIRMABLE (sur 6 offertes ; les autres portent deja des propositions et ne seront pas recalculees) ; non proposes : « Nicht vorgeschlagen — und warum 🚗 UNTERWEGS M01 Jonas Weber fährt an diesem Tag schon mit 🚗 UNTERWEGS M02 Emre Kaya fährt an diesem Tag schon mit ». La recette ne leve JAMAIS un refus trouve dans le monde : c est une decision humaine de la campagne.",
+          "be": [
+            "fg-ablehnung-aufheben"
+          ]
+        },
+        "geste:BE|fahrgemeinschaft|fg-fahrer-wechseln": {
+          "statut": "BLOCKED",
+          "lu": {
+            "ok": false,
+            "grund": "mon equipage manque et ne peut pas etre fabrique : aucune des 4 Baustelle(s) VIERGES du 2026-10-07 ne produit une proposition CONFIRMABLE (sur 6 offertes ; les autres portent deja des propositions et ne seront pas recalculees) ; non proposes : « Nicht vorgeschlagen — und warum 🚗 UNTERWEGS M01 Jonas Weber fährt an diesem Tag schon mit 🚗 UNTERWEGS M02 Emre Kaya fährt an diesem Tag schon mit »",
+            "analysen": [
+              {
+                "baustelle": "VT2609-B01 Frankfurt",
+                "lauf": true,
+                "fertig": true,
+                "grund": ""
+              },
+              {
+                "baustelle": "VT2609-B03 Karlsruhe",
+                "lauf": true,
+                "fertig": true,
+                "grund": ""
+              },
+              {
+                "baustelle": "VT2609-B04 Saarbrücken",
+                "lauf": true,
+                "fertig": true,
+                "grund": ""
+              },
+              {
+                "baustelle": "VT2609-B05 Darmstadt",
+                "lauf": true,
+                "fertig": true,
+                "grund": ""
+              }
+            ],
+            "angeboten": [
+              "VT2609-B01 Frankfurt (3 👷)",
+              "VT2609-B02 Mannheim (3 👷)",
+              "VT2609-B03 Karlsruhe (2 👷)",
+              "VT2609-B04 Saarbrücken (2 👷)",
+              "VT2609-B05 Darmstadt (2 👷)",
+              "VT2609-B06 Nürnberg (2 👷)"
+            ]
+          },
+          "grund": "mon equipage manque et ne peut pas etre fabrique : aucune des 4 Baustelle(s) VIERGES du 2026-10-07 ne produit une proposition CONFIRMABLE (sur 6 offertes ; les autres portent deja des propositions et ne seront pas recalculees) ; non proposes : « Nicht vorgeschlagen — und warum 🚗 UNTERWEGS M01 Jonas Weber fährt an diesem Tag schon mit 🚗 UNTERWEGS M02 Emre Kaya fährt an diesem Tag schon mit »",
+          "be": [
+            "fg-fahrer-wechseln"
+          ]
+        },
+        "geste:BE|fahrgemeinschaft|fg-treffpunkt-aendern": {
+          "statut": "BLOCKED",
+          "lu": {
+            "ok": false,
+            "grund": "mon equipage manque et ne peut pas etre fabrique : aucune des 4 Baustelle(s) VIERGES du 2026-10-07 ne produit une proposition CONFIRMABLE (sur 6 offertes ; les autres portent deja des propositions et ne seront pas recalculees) ; non proposes : « Nicht vorgeschlagen — und warum 🚗 UNTERWEGS M01 Jonas Weber fährt an diesem Tag schon mit 🚗 UNTERWEGS M02 Emre Kaya fährt an diesem Tag schon mit »",
+            "analysen": [
+              {
+                "baustelle": "VT2609-B01 Frankfurt",
+                "lauf": true,
+                "fertig": true,
+                "grund": ""
+              },
+              {
+                "baustelle": "VT2609-B03 Karlsruhe",
+                "lauf": true,
+                "fertig": true,
+                "grund": ""
+              },
+              {
+                "baustelle": "VT2609-B04 Saarbrücken",
+                "lauf": true,
+                "fertig": true,
+                "grund": ""
+              },
+              {
+                "baustelle": "VT2609-B05 Darmstadt",
+                "lauf": true,
+                "fertig": true,
+                "grund": ""
+              }
+            ],
+            "angeboten": [
+              "VT2609-B01 Frankfurt (3 👷)",
+              "VT2609-B02 Mannheim (3 👷)",
+              "VT2609-B03 Karlsruhe (2 👷)",
+              "VT2609-B04 Saarbrücken (2 👷)",
+              "VT2609-B05 Darmstadt (2 👷)",
+              "VT2609-B06 Nürnberg (2 👷)"
+            ]
+          },
+          "grund": "mon equipage manque et ne peut pas etre fabrique : aucune des 4 Baustelle(s) VIERGES du 2026-10-07 ne produit une proposition CONFIRMABLE (sur 6 offertes ; les autres portent deja des propositions et ne seront pas recalculees) ; non proposes : « Nicht vorgeschlagen — und warum 🚗 UNTERWEGS M01 Jonas Weber fährt an diesem Tag schon mit 🚗 UNTERWEGS M02 Emre Kaya fährt an diesem Tag schon mit »",
+          "be": [
+            "fg-treffpunkt-aendern"
+          ]
+        },
+        "geste:BE|fahrgemeinschaft|fg-problem-melden-vorschlaege": {
+          "statut": "BLOCKED",
+          "lu": {
+            "ok": false,
+            "grund": "mon equipage manque et ne peut pas etre fabrique : aucune des 4 Baustelle(s) VIERGES du 2026-10-07 ne produit une proposition CONFIRMABLE (sur 6 offertes ; les autres portent deja des propositions et ne seront pas recalculees) ; non proposes : « Nicht vorgeschlagen — und warum 🚗 UNTERWEGS M01 Jonas Weber fährt an diesem Tag schon mit 🚗 UNTERWEGS M02 Emre Kaya fährt an diesem Tag schon mit »",
+            "analysen": [
+              {
+                "baustelle": "VT2609-B01 Frankfurt",
+                "lauf": true,
+                "fertig": true,
+                "grund": ""
+              },
+              {
+                "baustelle": "VT2609-B03 Karlsruhe",
+                "lauf": true,
+                "fertig": true,
+                "grund": ""
+              },
+              {
+                "baustelle": "VT2609-B04 Saarbrücken",
+                "lauf": true,
+                "fertig": true,
+                "grund": ""
+              },
+              {
+                "baustelle": "VT2609-B05 Darmstadt",
+                "lauf": true,
+                "fertig": true,
+                "grund": ""
+              }
+            ],
+            "angeboten": [
+              "VT2609-B01 Frankfurt (3 👷)",
+              "VT2609-B02 Mannheim (3 👷)",
+              "VT2609-B03 Karlsruhe (2 👷)",
+              "VT2609-B04 Saarbrücken (2 👷)",
+              "VT2609-B05 Darmstadt (2 👷)",
+              "VT2609-B06 Nürnberg (2 👷)"
+            ]
+          },
+          "grund": "mon equipage manque et ne peut pas etre fabrique : aucune des 4 Baustelle(s) VIERGES du 2026-10-07 ne produit une proposition CONFIRMABLE (sur 6 offertes ; les autres portent deja des propositions et ne seront pas recalculees) ; non proposes : « Nicht vorgeschlagen — und warum 🚗 UNTERWEGS M01 Jonas Weber fährt an diesem Tag schon mit 🚗 UNTERWEGS M02 Emre Kaya fährt an diesem Tag schon mit »",
+          "be": [
+            "fg-problem-melden-vorschlaege"
+          ]
+        },
+        "geste:BE|fahrgemeinschaft|fg-durchgefuehrt": {
+          "statut": "BLOCKED",
+          "lu": {
+            "ok": false,
+            "grund": "mon equipage manque et ne peut pas etre fabrique : aucune des 4 Baustelle(s) VIERGES du 2026-10-07 ne produit une proposition CONFIRMABLE (sur 6 offertes ; les autres portent deja des propositions et ne seront pas recalculees) ; non proposes : « Nicht vorgeschlagen — und warum 🚗 UNTERWEGS M01 Jonas Weber fährt an diesem Tag schon mit 🚗 UNTERWEGS M02 Emre Kaya fährt an diesem Tag schon mit »",
+            "analysen": [
+              {
+                "baustelle": "VT2609-B01 Frankfurt",
+                "lauf": true,
+                "fertig": true,
+                "grund": ""
+              },
+              {
+                "baustelle": "VT2609-B03 Karlsruhe",
+                "lauf": true,
+                "fertig": true,
+                "grund": ""
+              },
+              {
+                "baustelle": "VT2609-B04 Saarbrücken",
+                "lauf": true,
+                "fertig": true,
+                "grund": ""
+              },
+              {
+                "baustelle": "VT2609-B05 Darmstadt",
+                "lauf": true,
+                "fertig": true,
+                "grund": ""
+              }
+            ],
+            "angeboten": [
+              "VT2609-B01 Frankfurt (3 👷)",
+              "VT2609-B02 Mannheim (3 👷)",
+              "VT2609-B03 Karlsruhe (2 👷)",
+              "VT2609-B04 Saarbrücken (2 👷)",
+              "VT2609-B05 Darmstadt (2 👷)",
+              "VT2609-B06 Nürnberg (2 👷)"
+            ]
+          },
+          "grund": "mon equipage manque et ne peut pas etre fabrique : aucune des 4 Baustelle(s) VIERGES du 2026-10-07 ne produit une proposition CONFIRMABLE (sur 6 offertes ; les autres portent deja des propositions et ne seront pas recalculees) ; non proposes : « Nicht vorgeschlagen — und warum 🚗 UNTERWEGS M01 Jonas Weber fährt an diesem Tag schon mit 🚗 UNTERWEGS M02 Emre Kaya fährt an diesem Tag schon mit »",
+          "be": [
+            "fg-durchgefuehrt"
+          ]
+        },
+        "geste:BE|fahrgemeinschaft|fg-fahrt-anlegen": {
+          "statut": "BLOCKED",
+          "lu": {
+            "tag": "2026-10-07",
+            "baustelle": "BE-FG1 Probefahrt 2026-10-07",
+            "abfahrt": "05:15",
+            "fahrten_vorher": [
+              "🚗 BE-FG2 WIEDER 2026-10-07",
+              "🚗 BE-FG2 EINSTEIGEN 2026-10-07",
+              "🚗 BE-FG2 AUSSTEIGEN 2026-10-07",
+              "🚗 BE-FG2 OPTIMIERUNG 2026-10-07",
+              "🚗 BE-FG2 OPTIMIERUNG 2026-10-07"
+            ],
+            "erste": {
+              "abfahrtsort": "BE-FG1 Abfahrt 2026-10-07 #1",
+              "formular": {
+                "felder_ruhe": 4,
+                "felder_nach": 4,
+                "ok": true
+              },
+              "gesetzt": {
+                "baustelle": {
+                  "ok": true,
+                  "gelesen": "BE-FG1 Probefahrt 2026-10-07"
+                },
+                "plaetze": {
+                  "ok": true,
+                  "gelesen": "3"
+                },
+                "abfahrt": {
+                  "ok": true,
+                  "gelesen": "05:15"
+                },
+                "abfahrtsort": {
+                  "ok": true,
+                  "gelesen": "BE-FG1 Abfahrt 2026-10-07 #1"
+                },
+                "fahrzeug": {
+                  "ok": true,
+                  "gelesen": "privat"
+                }
+              },
+              "mehrfahrzeug_feld": {
+                "erwartet": false,
+                "gelesen": false
+              },
+              "versuche": [
+                {
+                  "fahrer": "M03 Camille Perrin",
+                  "ok": false,
+                  "dauer_s": 45.3,
+                  "fehler": "Monat 2026-10 ist geschlossen — Fahrt anlegen nicht mehr möglich. Erst den Monatsabschluss öffnen.",
+                  "klick": {
+                    "ok": true,
+                    "text": "Anlegen",
+                    "sichtbar": true
+                  },
+                  "toasts": [
+                    {
+                      "typ": "err",
+                      "text": "Monat 2026-10 ist geschlossen — Fahrt anlegen nicht mehr möglich. Erst den Monatsabschluss öffnen."
+                    }
+                  ]
+                }
+              ]
+            },
+            "fahrzeuge_offen": [
+              "Privatauto",
+              "AB-VT 2608",
+              "DA-VT 2605",
+              "F-VT 2601",
+              "KA-VT 2603",
+              "MA-VT 2602",
+              "N-VT 2606"
+            ],
+            "fahrzeuge_gesperrt": [
+              "KL-VT 2607 — TÜV abgelaufen — Fahrzeug darf nicht genutzt/zugeordnet werden (erst neuen TÜV eintragen)",
+              "SB-VT 2604 — TÜV abgelaufen — Fahrzeug darf nicht genutzt/zugeordnet werden (erst neuen TÜV eintragen)"
+            ],
+            "aufraeumen": {
+              "ok": true,
+              "offen": 0,
+              "schritte": [],
+              "entfernt": 0
+            }
+          },
+          "grund": "l application refuse la creation : M03 Camille Perrin : Monat 2026-10 ist geschlossen — Fahrt anlegen nicht mehr möglich. Erst den Monatsabschluss öffnen.",
+          "be": [
+            "fg-fahrt-anlegen"
+          ]
+        }
+      },
+      "console_erreurs": [
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen"
+      ],
+      "ladungen": 3
     }
   ],
-  "verdict": "OHNE MESSUNG",
+  "verdict": "ROUGE",
   "kamera": null,
-  "sitzung": "UNBEKANNT",
+  "sitzung": "VIVANTE",
   "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-fahrgemeinschaft",
   "sitzung_schirm": {
     "gesetzt": true,
-    "lebt": false,
-    "grund": "le formulaire de connexion TIENT : l'app n'a aucune session, quoi que porte le jeton du disque",
-    "zustand": "anmeldeformular",
-    "sekunden": 32.6,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 1,
     "gesehen": {
-      "seitenleiste": false,
+      "seitenleiste": true,
       "maApp": false,
       "profilwahl": false,
-      "anmeldeformular": true,
+      "anmeldeformular": false,
       "neuesPasswort": false,
       "keinZugang": false,
       "keinNetz": false,
-      "titel": "Deutsch · Français · English"
+      "titel": "? · Guten Morgen 👋 · ✕"
     },
     "profilwahlDurchschritten": false,
     "lesefehler": null,
     "jetonLebt": true,
     "geplant_sekunden": 150,
-    "ohneMessung": true,
-    "sprungGrund": "SANS MESURE : le profil de campagne part sans session et la connexion dans la fenetre n'a PAS abouti — le formulaire tient encore 60 s apres la soumission, sans message d'erreur (ecran : « Deutsch Français English Türkçe Polski Română Josan Cockpit Willkommen zurück. Planung · Sicherheit · Team — alles im Bl »). Aucun vert ne se rend sur ce lauf."
+    "ohneMessung": false,
+    "sprungGrund": null
   },
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-13T16:19:17.000Z",
-    "perime": true,
+    "echeance": "2026-09-23T19:23:42.000Z",
+    "perime": false,
     "relevable": true,
-    "motif": "jeton perime, mais son refresh_token permet de le relever"
+    "motif": "jeton encore valide"
   },
   "anmeldung_im_fenster": {
     "ja": false,
     "code": "kein_couloir",
     "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
-    "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-vt2609-fahrgemeinschaft\\JOSAN-COULOIR.json absent)",
-    "kampagne": true,
-    "versucht": true,
-    "geste": "abgewiesen",
-    "ergebnis": {
-      "lebt": false,
-      "zustand": "anmeldeformular",
-      "grund": "le formulaire tient encore 60 s apres la soumission, sans message d'erreur (ecran : « Deutsch Français English Türkçe Polski Română Josan Cockpit Willkommen zurück. Planung · Sicherheit · Team — alles im Bl »)",
-      "sekunden": 60.3
-    }
+    "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-vt2609-fahrgemeinschaft\\JOSAN-COULOIR.json absent)"
   },
   "profilwahl": {
     "name": "Administrator",
@@ -73,24 +615,14 @@
     "durchschritten": false,
     "durch_die_garde": false
   },
-  "ohne_messung": {
-    "warum": "SANS MESURE : le profil de campagne part sans session et la connexion dans la fenetre n'a PAS abouti — le formulaire tient encore 60 s apres la soumission, sans message d'erreur (ecran : « Deutsch Français English Türkçe Polski Română Josan Cockpit Willkommen zurück. Planung · Sicherheit · Team — alles im Bl »). Aucun vert ne se rend sur ce lauf.",
-    "uebersprungen": 1,
-    "ohne_objekt": 0,
-    "ohne_objekt_sondes": [],
-    "daumen_ohne_zaehlung": [],
-    "gespielt": 0,
-    "geplant": 1,
-    "fuer_den_leser": "SANS MESURE n'est ni un vert ni un rouge de l'app : c'est un ROUGE D'INSTRUMENT. La Porte (P5/P7) et la ronde du couloir A ne deploient rien sur ce lauf et ne concluent rien de la production."
-  },
   "takt_couloir_a_min": 180,
   "ladungen": {
-    "app": 1,
+    "app": 4,
     "garde": 1,
     "fremd": 0,
-    "sondes_die_luden": 0,
-    "je_sonde": 0,
-    "hochrechnung_je_tag": 8,
+    "sondes_die_luden": 1,
+    "je_sonde": 3,
+    "hochrechnung_je_tag": 32,
     "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
     "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
   }

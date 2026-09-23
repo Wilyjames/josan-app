@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-17T06:51:21.334Z",
+  "joue_le": "2026-09-17T12:16:51.662Z",
   "rapport": "VT2609-RZ-kraftstoff-rz-be-kraftstoff.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-kraftstoff --filtre rz-be-kraftstoff",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -9,45 +9,599 @@
     {
       "nom": "rz-be-kraftstoff",
       "origine": "VT2609 · bloc BE (BE-PLAN.json, profil kraftstoff)",
-      "verdict": "UEBERSPRUNGEN",
-      "assertions": [],
-      "mesures": {},
-      "console_erreurs": [],
-      "motif": "SANS MESURE : ecran INDECIS apres 309.2 s (etat « unentschieden »), JETON VALIDE dans le profil (jeton encore valide) — l'app n'a pas fini de se poser, la session n'est PAS declaree absente et aucun vert ne se rend sur ce lauf (K-1713)",
-      "ohne_messung": true
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "Administrator actif"
+        },
+        {
+          "ok": false,
+          "phrase": "BE|kraftstoff|kraftstoff-annehmen · Leitstand › Anfragen › ✓ Annehmen : BLOCKED — aucune Anfrage marquee « BE-KS1 » au statut « eingereicht » ni « abgelehnt » — ce lot ne joue plus ce geste sur un dossier de la campagne VT2609 (il le supprimerait, l ecraserait ou le rouvrirait sans pouvoir le remettre en etat sur un chemin de FAIL). Il faut une semence portant « BE-KS1 » dans un texte visible de la carte : une Kraftstoff-Anfrage deposee COTE MITARBEITER (le profil kraftstoff ne peut pas en deposer, KraftstoffAnfrage.jsx), par exemple en Besonderheit dont le motif contient « BE-KS1 ». Vu au volet Anfragen : 39 carte(s), dont 0 portant la marque."
+        },
+        {
+          "ok": false,
+          "phrase": "BE|kraftstoff|kraftstoff-ablehnen · Leitstand › Anfragen › ✕ Ablehnen : BLOCKED — aucune Anfrage marquee « BE-KS1 » au statut « eingereicht » ni « abgelehnt » — ce lot ne joue plus ce geste sur un dossier de la campagne VT2609 (il le supprimerait, l ecraserait ou le rouvrirait sans pouvoir le remettre en etat sur un chemin de FAIL). Il faut une semence portant « BE-KS1 » dans un texte visible de la carte : une Kraftstoff-Anfrage deposee COTE MITARBEITER (le profil kraftstoff ne peut pas en deposer, KraftstoffAnfrage.jsx), par exemple en Besonderheit dont le motif contient « BE-KS1 ». Vu au volet Anfragen : 39 carte(s), dont 0 portant la marque."
+        },
+        {
+          "ok": false,
+          "phrase": "BE|kraftstoff|kraftstoff-wieder-oeffnen · Leitstand › Anfragen › ↩ Entscheidung zurücknehmen (rouvrir un refus) : BLOCKED — aucune Anfrage « abgelehnt » PORTANT LA MARQUE « BE-KS1 » a rouvrir (les refus rouges de l ecran sont ceux de la campagne VT2609 : les rouvrir efface leur motif de la carte et laisse la demande ouverte apres le lauf), et aucune demande marquee pour en fabriquer un : aucune Anfrage marquee « BE-KS1 » au statut « eingereicht » ni « abgelehnt » — ce lot ne joue plus ce geste sur un dossier de la campagne VT2609 (il le supprimerait, l ecraserait ou le rouvrirait sans pouvoir le remettre en etat sur un chemin de FAIL). Il faut une semence portant « BE-KS1 » dans un texte visible de la carte : une Kraftstoff-Anfrage deposee COTE MITARBEITER (le profil kraftstoff ne peut pas en deposer, KraftstoffAnfrage.jsx), par exemple en Besonderheit dont le motif contient « BE-KS1 ». Vu au volet Anfragen : 39 carte(s), dont 0 portant la marque."
+        },
+        {
+          "ok": false,
+          "phrase": "BE|kraftstoff|kraftstoff-freigabe-korrigieren · Leitstand › Anfragen › ✎ Freigegeben — Korrigieren : BLOCKED — aucune Anfrage « angenommen » PORTANT LA MARQUE « BE-KS1 » avec sa porte « ✎ Freigegeben — Korrigieren » (corriger une Freigabe de la campagne change le versement ET le « Gesendet » du Beleg, et sonne deux fois chez le Mitarbeiter), et aucune demande marquee pour en fabriquer une : aucune Anfrage marquee « BE-KS1 » au statut « eingereicht » ni « abgelehnt » — ce lot ne joue plus ce geste sur un dossier de la campagne VT2609 (il le supprimerait, l ecraserait ou le rouvrirait sans pouvoir le remettre en etat sur un chemin de FAIL). Il faut une semence portant « BE-KS1 » dans un texte visible de la carte : une Kraftstoff-Anfrage deposee COTE MITARBEITER (le profil kraftstoff ne peut pas en deposer, KraftstoffAnfrage.jsx), par exemple en Besonderheit dont le motif contient « BE-KS1 ». Vu au volet Anfragen : 39 carte(s), dont 0 portant la marque."
+        },
+        {
+          "ok": false,
+          "phrase": "BE|kraftstoff|kraftstoff-tankbeleg-pruefen · Leitstand › Belege & Konten › Prüfung (Eingabe behalten / OCR übernehm : BLOCKED — aucune Prüfung ouverte (.kf-pruef) parmi les 27 carte(s) du volet Belege. Ce lot ne rouvre plus le controle d un Tankbeleg deja « ✓ geprüft » de la campagne pour s en fabriquer une : la reouverture laisse le dossier a mi-chemin (Beleg « eingereicht », Anfrage « angenommen », Zuordnung automatique retiree, Mitarbeiter prevenu) et rien ne garantit sa refermeture sur un chemin de FAIL. Il faut un Tankbeleg depose COTE MITARBEITER sur une Anfrage marquee « BE-KS1 »"
+        },
+        {
+          "ok": false,
+          "phrase": "BE|kraftstoff|kraftstoff-pruefung-wieder-oeffnen · Leitstand › Belege › ↩ Prüfung wieder öffnen : BLOCKED — aucun Tankbeleg « ✓ geprüft » PORTANT LA MARQUE « BE-KS1 » avec sa porte « ↩ Prüfung wieder öffnen » (27 carte(s) « ✓ geprüft » a l ecran, toutes de la campagne VT2609). Ce lot ne rouvre plus un dossier clos qui n est pas le sien : la reouverture le laisse a mi-chemin (Beleg « eingereicht », Anfrage « angenommen », Zuordnung automatique retiree, cloche au Mitarbeiter) et rien ne garantit sa refermeture sur un chemin de FAIL. Il faut un Tankbeleg depose COTE MITARBEITER sur une Anfrage marquee « BE-KS1 », puis controle par ce lot"
+        },
+        {
+          "ok": false,
+          "phrase": "BE|kraftstoff|kraftstoff-erinnern · Leitstand › Belege › 🔔 Erinnern : BLOCKED — aucune transaction « Beleg fehlt » utilisable, et aucune demande decidable pour en fabriquer une : aucune Anfrage marquee « BE-KS1 » au statut « eingereicht » ni « abgelehnt » — ce lot ne joue plus ce geste sur un dossier de la campagne VT2609 (il le supprimerait, l ecraserait ou le rouvrirait sans pouvoir le remettre en etat sur un chemin de FAIL). Il faut une semence portant « BE-KS1 » dans un texte visible de la carte : une Kraftstoff-Anfrage deposee COTE MITARBEITER (le profil kraftstoff ne peut pas en deposer, KraftstoffAnfrage.jsx), par exemple en Besonderheit dont le motif contient « BE-KS1 ». Vu au volet Anfragen : 39 carte(s), dont 0 portant la marque."
+        },
+        {
+          "ok": false,
+          "phrase": "BE|kraftstoff|kraftstoff-belegverlust · Leitstand › Belege › 🚫 Beleg verloren (Belegverlust erfassen) : BLOCKED — aucune transaction « Beleg fehlt » utilisable, et aucune demande decidable pour en fabriquer une : aucune Anfrage marquee « BE-KS1 » au statut « eingereicht » ni « abgelehnt » — ce lot ne joue plus ce geste sur un dossier de la campagne VT2609 (il le supprimerait, l ecraserait ou le rouvrirait sans pouvoir le remettre en etat sur un chemin de FAIL). Il faut une semence portant « BE-KS1 » dans un texte visible de la carte : une Kraftstoff-Anfrage deposee COTE MITARBEITER (le profil kraftstoff ne peut pas en deposer, KraftstoffAnfrage.jsx), par exemple en Besonderheit dont le motif contient « BE-KS1 ». Vu au volet Anfragen : 39 carte(s), dont 0 portant la marque."
+        },
+        {
+          "ok": false,
+          "phrase": "BE|kraftstoff|kraftstoff-belegverlust-zuruecknehmen · Leitstand › Belege › ↩ Belegverlust zurücknehmen : BLOCKED — aucune perte reconnue PORTANT LA MARQUE « BE-KS1 » a reprendre (0 bloc(s) « 🚫 » a l ecran, tous de la campagne VT2609 : les reprendre rendrait au Mitarbeiter un badge « Tankbeleg fehlt » qu on lui avait retire et relancerait le Waechter sur un dossier arrete), et impossible d en fabriquer une : aucune transaction « Beleg fehlt » utilisable, et aucune demande decidable pour en fabriquer une : aucune Anfrage marquee « BE-KS1 » au statut « eingereicht » ni « abgelehnt » — ce lot ne joue plus ce geste sur un dossier de la campagne VT2609 (il le supprimerait, l ecraserait ou le rouvrirait sans pouvoir le remettre en etat sur un chemin de FAIL). Il faut une semence portant « BE-KS1 » dans un texte visible de la carte : une Kraftstoff-Anfrage deposee COTE MITARBEITER (le profil kraftstoff ne peut pas en deposer, KraftstoffAnfrage.jsx), par exemple en Besonderheit dont le motif contient « BE-KS1 ». Vu au volet Anfragen : 39 carte(s), dont 0 portant la marque."
+        },
+        {
+          "ok": false,
+          "phrase": "BE|kraftstoff|kraftstoff-buchung-zuruecknehmen · Leitstand › Belege › ↩ Buchung zurücknehmen (dette « argent manquant » : BLOCKED — aucune dette « ✗ Fehlendes Geld gebucht » PORTANT LA MARQUE « BE-KS1 » a reprendre (0 bloc(s) « ✗ » a l ecran, tous de la campagne VT2609). Ce lot ne la fabrique plus : « ✗ Nicht zurückgezahlt → fehlendes Geld » clot DEFINITIVEMENT la Rückzahlung (deux ecritures, `vorschussFehlend` + `rueckzahlungErledigen`) alors que la porte de retour n en defait qu une, et « ↩ Rückzahlung anfordern » sur un cas reconnu fabriquerait contre un Mitarbeiter une demande de remboursement que rien n annule. Il faut une Rückzahlung OUVERTE semee par la recette, portee en « fehlendes Geld » avec un motif contenant « BE-KS1 » (c est l ancre `kraftstoff-nicht-zurueckgezahlt` du lot 2, ou un semis P-* dedie)"
+        },
+        {
+          "ok": false,
+          "phrase": "BE|kraftstoff|kraftstoff-aufrechnung · Leitstand › Belege › Aufrechnung (case à cocher par Mitarbeiter) : FAIL — la case « Aufrechnung » de « M01 Jonas Weber » ne passe pas de true a false en 30.5 s — le monde n a PAS bouge, la bascule n a pas pris"
+        },
+        {
+          "ok": false,
+          "phrase": "BE|kraftstoff|kraftstoff-lohnabzug-vorschlagen · Leitstand › Belege › 💶 Vom Lohn abziehen (proposer une retenue sur sa : BLOCKED — aucune dette fabricable par ce lot, et les 0 compte(s) negatif(s) lus a l ecran appartiennent au MONDE : une proposition de retenue s y deposerait dans la file de la Lohnbuchhaltung, et ce profil ne pourrait plus l en retirer. aucune creance ouverte (« ⏳ OFFENE RÜCKZAHLUNGEN » : 0 carte(s)) : un cas NEUF nait d une Schicht Storniert/Ausfall ou d un homme retire du plan, c est-a-dire d un geste de l Einsatzleitung, et le profil kraftstoff n a le Wochenplan qu en LECTURE (roles.js l.60, l.233). Ce geste NE FABRIQUE PAS sa creance : rouvrir une quittance de « ✓ ERLEDIGTE » (section absente) la reclorait ensuite d une AUTRE maniere que celle qu elle portait, et ce profil n a pas de porte de retour (« Buchung zurücknehmen » est un autre article) — la campagne VT2609 y perdrait une decision d argent, sans remise en etat possible"
+        },
+        {
+          "ok": false,
+          "phrase": "BE|kraftstoff|kraftstoff-tankbeleg-papierkorb · Leitstand › Belege › Papierkorb — Tankbeleg wiederherstellen : FAIL — la corbeille ne montre pas le depart de CETTE piece apres « ↩ Wiederherstellen » en 45.7 s (2 piece(s) avant, 2 apres, 1 temoin(s) attendu(s)) ; toasts : ok: ✓ Aufrechnung freigeschaltet — M01 Jonas Weber | err: Monat 2026-09 ist abgeschlossen — zuerst den Monat wieder öffnen"
+        },
+        {
+          "ok": false,
+          "phrase": "BE|kraftstoff|kraftstoff-rueckzahlung-anfordern · Leitstand › Rückzahlungen › ↩ Rückzahlung anfordern : BLOCKED — la section « 🔎 ERKANNTE FÄLLE — GELD MUSS ZURÜCK » est vide (« Kein offener Fall — alles sauber. ») : un cas nait d une Schicht Storniert / Ausfallschicht, d un homme retire du plan, d un Kasten supprime ou d une Schicht « nicht durchgeführt », c est-a-dire d un geste de l Einsatzleitung ou de la Durchführung — le profil kraftstoff n a le Wochenplan qu en LECTURE (roles.js l.60, l.233). Un cas deja demande ou deja solde ne reapparait jamais ici (logic.js l.1283)"
+        },
+        {
+          "ok": false,
+          "phrase": "BE|kraftstoff|kraftstoff-rueckzahlung-erledigen · Leitstand › Rückzahlungen › ✓ Zurückgezahlt / ⚖ Mit Lohn aufgerechnet : BLOCKED — aucune creance ouverte (« ⏳ OFFENE RÜCKZAHLUNGEN » : 0 carte(s)) : un cas NEUF nait d une Schicht Storniert/Ausfall ou d un homme retire du plan, c est-a-dire d un geste de l Einsatzleitung, et le profil kraftstoff n a le Wochenplan qu en LECTURE (roles.js l.60, l.233), et aucune quittance rouvrable ET reclosable a l identique dans « ✓ ERLEDIGTE » (section absente, donc aucune creance soldee)"
+        },
+        {
+          "ok": false,
+          "phrase": "BE|kraftstoff|kraftstoff-nicht-zurueckgezahlt · Leitstand › Rückzahlungen › ✗ Nicht zurückgezahlt → fehlendes Geld : BLOCKED — aucune creance ouverte (« ⏳ OFFENE RÜCKZAHLUNGEN » : 0 carte(s)) : un cas NEUF nait d une Schicht Storniert/Ausfall ou d un homme retire du plan, c est-a-dire d un geste de l Einsatzleitung, et le profil kraftstoff n a le Wochenplan qu en LECTURE (roles.js l.60, l.233). Ce geste NE FABRIQUE PAS sa creance : rouvrir une quittance de « ✓ ERLEDIGTE » (section absente) la reclorait ensuite d une AUTRE maniere que celle qu elle portait, et ce profil n a pas de porte de retour (« Buchung zurücknehmen » est un autre article) — la campagne VT2609 y perdrait une decision d argent, sans remise en etat possible"
+        },
+        {
+          "ok": false,
+          "phrase": "BE|kraftstoff|kraftstoff-rueckzahlung-wieder-oeffnen · Leitstand › Rückzahlungen › ↩ Rückzahlung wieder öffnen : BLOCKED — aucune quittance rouvrable ET reclosable a l identique (« ✓ ERLEDIGTE RÜCKZAHLUNGEN » : section absente, donc aucune). Ce geste NE FABRIQUE PAS sa quittance : solder une des 0 creance(s) ouverte(s) de l ecran ferait dire a l application qu un argent est rentre, enverrait au salarie « Rückzahlung verbucht … Danke! » et sortirait la creance de la file de recouvrement — un cas de la campagne perdu pour rien. Ce qui manque : une Rückzahlung deja soldee, c est-a-dire un cycle mene a son terme par la Verwaltung"
+        },
+        {
+          "ok": false,
+          "phrase": "BE|kraftstoff|kraftstoff-zuordnung-manuell · Leitstand › Zuordnung › 🛠 Zuordnen (rattacher un Tankbeleg à un chant : BLOCKED — les 27 carte(s) rattachee(s) de l ecran l ont ete par des humains, et aucune carte libre n attend son rattachement. Corriger un rattachement etranger ecraserait sa note explicative et son `herkunft` (qui, quand), que rien ne recopie. Ce qui manque : un Tankbeleg « ohne Zuordnung », « auto » ou « pauschal », ou un rattachement pose par ce lot"
+        },
+        {
+          "ok": false,
+          "phrase": "BE|kraftstoff|kraftstoff-zuordnung-auto · Leitstand › Zuordnung › 🔗 Vorschlag übernehmen / Alle automatischen V : BLOCKED — aucune carte au statut « auto » (pastille bleue) : la section « 🔗 AUTOMATISCH ZUORDENBAR (SCHICHT · MITARBEITER MIT AUTO) » n existe que si un Tankbeleg se rattache par la Schicht du Mitarbeiter mit Auto ou par le nom/adresse d un Baustellenkasten charge (logic.js, tankbelegAutoBaustelle)"
+        },
+        {
+          "ok": false,
+          "phrase": "BE|kraftstoff|kraftstoff-zuordnung-aufheben · Leitstand › Zuordnung › ✕ Zuordnung aufheben : BLOCKED — aucune carte libre a rattacher, et les 27 carte(s) verte(s) de l ecran portent des rattachements HUMAINS. Detacher l un d eux sortirait son montant des Kosten d un chantier de la campagne, et le remettre est impossible : le panneau ne pre-selectionne plus le chantier d origine une fois la Zuordnung levee (LeitstandZuordnung.jsx l.54-58), et ni la note ni le `herkunft` ne se recopient. Ce qui manque : un Tankbeleg « ohne Zuordnung », « auto » ou « pauschal »"
+        },
+        {
+          "ok": false,
+          "phrase": "BE|kraftstoff|kraftstoff-whatsapp-bericht · Kraftstoff › Auswertung › 📲 WhatsApp-Bericht (Woche / Monat) à la Che : BLOCKED — le rapport du MOIS n est pas jouable : aucun mois du selecteur ne porte de semaine calculee — sans mois calcule, moBericht rend null et le bouton ne peut qu avertir (App.jsx : sendWA)"
+        },
+        {
+          "ok": false,
+          "phrase": "6 erreur(s) console qu'aucune declaration n'attendait — la premiere : Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen"
+        }
+      ],
+      "mesures": {
+        "build_beim_start": {
+          "serviert": "CXVp1X-O",
+          "seite": "CXVp1X-O",
+          "nachgeladen": 0
+        },
+        "sprache": {
+          "gesetzt": false,
+          "vorher": "de",
+          "nachher": "de",
+          "grund": "déjà dans cette langue"
+        },
+        "kontext_zerstoert": 1,
+        "bloc-be": {
+          "profil": "kraftstoff",
+          "gefragt": 21,
+          "bekannt": 28
+        },
+        "geste:BE|kraftstoff|kraftstoff-annehmen": {
+          "statut": "BLOCKED",
+          "lu": null,
+          "grund": "aucune Anfrage marquee « BE-KS1 » au statut « eingereicht » ni « abgelehnt » — ce lot ne joue plus ce geste sur un dossier de la campagne VT2609 (il le supprimerait, l ecraserait ou le rouvrirait sans pouvoir le remettre en etat sur un chemin de FAIL). Il faut une semence portant « BE-KS1 » dans un texte visible de la carte : une Kraftstoff-Anfrage deposee COTE MITARBEITER (le profil kraftstoff ne peut pas en deposer, KraftstoffAnfrage.jsx), par exemple en Besonderheit dont le motif contient « BE-KS1 ». Vu au volet Anfragen : 39 carte(s), dont 0 portant la marque.",
+          "be": [
+            "kraftstoff-annehmen"
+          ]
+        },
+        "geste:BE|kraftstoff|kraftstoff-ablehnen": {
+          "statut": "BLOCKED",
+          "lu": null,
+          "grund": "aucune Anfrage marquee « BE-KS1 » au statut « eingereicht » ni « abgelehnt » — ce lot ne joue plus ce geste sur un dossier de la campagne VT2609 (il le supprimerait, l ecraserait ou le rouvrirait sans pouvoir le remettre en etat sur un chemin de FAIL). Il faut une semence portant « BE-KS1 » dans un texte visible de la carte : une Kraftstoff-Anfrage deposee COTE MITARBEITER (le profil kraftstoff ne peut pas en deposer, KraftstoffAnfrage.jsx), par exemple en Besonderheit dont le motif contient « BE-KS1 ». Vu au volet Anfragen : 39 carte(s), dont 0 portant la marque.",
+          "be": [
+            "kraftstoff-ablehnen"
+          ]
+        },
+        "geste:BE|kraftstoff|kraftstoff-wieder-oeffnen": {
+          "statut": "BLOCKED",
+          "lu": {
+            "karten": 39,
+            "pastillen": [
+              "orange",
+              "orange",
+              "orange",
+              "orange",
+              "orange",
+              "grau",
+              "grau",
+              "rot",
+              "rot",
+              "rot",
+              "grau",
+              "grau",
+              "grau",
+              "grau",
+              "rot",
+              "grau",
+              "grau",
+              "rot",
+              "grau",
+              "grau",
+              "grau",
+              "grau",
+              "grau",
+              "grau",
+              "grau",
+              "grau",
+              "grau",
+              "grau",
+              "grau",
+              "grau",
+              "grau",
+              "rot",
+              "grau",
+              "grau",
+              "rot",
+              "grau",
+              "grau",
+              "grau",
+              "grau"
+            ],
+            "abgelehnte_gesamt": 7,
+            "abgelehnte_von_uns": 0
+          },
+          "grund": "aucune Anfrage « abgelehnt » PORTANT LA MARQUE « BE-KS1 » a rouvrir (les refus rouges de l ecran sont ceux de la campagne VT2609 : les rouvrir efface leur motif de la carte et laisse la demande ouverte apres le lauf), et aucune demande marquee pour en fabriquer un : aucune Anfrage marquee « BE-KS1 » au statut « eingereicht » ni « abgelehnt » — ce lot ne joue plus ce geste sur un dossier de la campagne VT2609 (il le supprimerait, l ecraserait ou le rouvrirait sans pouvoir le remettre en etat sur un chemin de FAIL). Il faut une semence portant « BE-KS1 » dans un texte visible de la carte : une Kraftstoff-Anfrage deposee COTE MITARBEITER (le profil kraftstoff ne peut pas en deposer, KraftstoffAnfrage.jsx), par exemple en Besonderheit dont le motif contient « BE-KS1 ». Vu au volet Anfragen : 39 carte(s), dont 0 portant la marque.",
+          "be": [
+            "kraftstoff-wieder-oeffnen"
+          ]
+        },
+        "geste:BE|kraftstoff|kraftstoff-freigabe-korrigieren": {
+          "statut": "BLOCKED",
+          "lu": {
+            "karten": 39,
+            "gruene_gesamt": 0,
+            "gruene_von_uns": 0
+          },
+          "grund": "aucune Anfrage « angenommen » PORTANT LA MARQUE « BE-KS1 » avec sa porte « ✎ Freigegeben — Korrigieren » (corriger une Freigabe de la campagne change le versement ET le « Gesendet » du Beleg, et sonne deux fois chez le Mitarbeiter), et aucune demande marquee pour en fabriquer une : aucune Anfrage marquee « BE-KS1 » au statut « eingereicht » ni « abgelehnt » — ce lot ne joue plus ce geste sur un dossier de la campagne VT2609 (il le supprimerait, l ecraserait ou le rouvrirait sans pouvoir le remettre en etat sur un chemin de FAIL). Il faut une semence portant « BE-KS1 » dans un texte visible de la carte : une Kraftstoff-Anfrage deposee COTE MITARBEITER (le profil kraftstoff ne peut pas en deposer, KraftstoffAnfrage.jsx), par exemple en Besonderheit dont le motif contient « BE-KS1 ». Vu au volet Anfragen : 39 carte(s), dont 0 portant la marque.",
+          "be": [
+            "kraftstoff-freigabe-korrigieren"
+          ]
+        },
+        "geste:BE|kraftstoff|kraftstoff-tankbeleg-pruefen": {
+          "statut": "BLOCKED",
+          "lu": null,
+          "grund": "aucune Prüfung ouverte (.kf-pruef) parmi les 27 carte(s) du volet Belege. Ce lot ne rouvre plus le controle d un Tankbeleg deja « ✓ geprüft » de la campagne pour s en fabriquer une : la reouverture laisse le dossier a mi-chemin (Beleg « eingereicht », Anfrage « angenommen », Zuordnung automatique retiree, Mitarbeiter prevenu) et rien ne garantit sa refermeture sur un chemin de FAIL. Il faut un Tankbeleg depose COTE MITARBEITER sur une Anfrage marquee « BE-KS1 »",
+          "be": [
+            "kraftstoff-tankbeleg-pruefen"
+          ]
+        },
+        "geste:BE|kraftstoff|kraftstoff-pruefung-wieder-oeffnen": {
+          "statut": "BLOCKED",
+          "lu": {
+            "karten": 27,
+            "phasen": [
+              "abgeschlossen",
+              "abgeschlossen",
+              "abgeschlossen",
+              "abgeschlossen",
+              "abgeschlossen",
+              "abgeschlossen",
+              "abgeschlossen",
+              "abgeschlossen",
+              "abgeschlossen",
+              "abgeschlossen",
+              "abgeschlossen",
+              "abgeschlossen",
+              "abgeschlossen",
+              "abgeschlossen",
+              "abgeschlossen",
+              "abgeschlossen",
+              "abgeschlossen",
+              "abgeschlossen",
+              "abgeschlossen",
+              "abgeschlossen",
+              "abgeschlossen",
+              "abgeschlossen",
+              "abgeschlossen",
+              "abgeschlossen",
+              "abgeschlossen",
+              "abgeschlossen",
+              "abgeschlossen"
+            ],
+            "geprueft_gesamt": 27,
+            "geprueft_von_uns": 0
+          },
+          "grund": "aucun Tankbeleg « ✓ geprüft » PORTANT LA MARQUE « BE-KS1 » avec sa porte « ↩ Prüfung wieder öffnen » (27 carte(s) « ✓ geprüft » a l ecran, toutes de la campagne VT2609). Ce lot ne rouvre plus un dossier clos qui n est pas le sien : la reouverture le laisse a mi-chemin (Beleg « eingereicht », Anfrage « angenommen », Zuordnung automatique retiree, cloche au Mitarbeiter) et rien ne garantit sa refermeture sur un chemin de FAIL. Il faut un Tankbeleg depose COTE MITARBEITER sur une Anfrage marquee « BE-KS1 », puis controle par ce lot",
+          "be": [
+            "kraftstoff-pruefung-wieder-oeffnen"
+          ]
+        },
+        "geste:BE|kraftstoff|kraftstoff-erinnern": {
+          "statut": "BLOCKED",
+          "lu": null,
+          "grund": "aucune transaction « Beleg fehlt » utilisable, et aucune demande decidable pour en fabriquer une : aucune Anfrage marquee « BE-KS1 » au statut « eingereicht » ni « abgelehnt » — ce lot ne joue plus ce geste sur un dossier de la campagne VT2609 (il le supprimerait, l ecraserait ou le rouvrirait sans pouvoir le remettre en etat sur un chemin de FAIL). Il faut une semence portant « BE-KS1 » dans un texte visible de la carte : une Kraftstoff-Anfrage deposee COTE MITARBEITER (le profil kraftstoff ne peut pas en deposer, KraftstoffAnfrage.jsx), par exemple en Besonderheit dont le motif contient « BE-KS1 ». Vu au volet Anfragen : 39 carte(s), dont 0 portant la marque.",
+          "be": [
+            "kraftstoff-erinnern"
+          ]
+        },
+        "geste:BE|kraftstoff|kraftstoff-belegverlust": {
+          "statut": "BLOCKED",
+          "lu": null,
+          "grund": "aucune transaction « Beleg fehlt » utilisable, et aucune demande decidable pour en fabriquer une : aucune Anfrage marquee « BE-KS1 » au statut « eingereicht » ni « abgelehnt » — ce lot ne joue plus ce geste sur un dossier de la campagne VT2609 (il le supprimerait, l ecraserait ou le rouvrirait sans pouvoir le remettre en etat sur un chemin de FAIL). Il faut une semence portant « BE-KS1 » dans un texte visible de la carte : une Kraftstoff-Anfrage deposee COTE MITARBEITER (le profil kraftstoff ne peut pas en deposer, KraftstoffAnfrage.jsx), par exemple en Besonderheit dont le motif contient « BE-KS1 ». Vu au volet Anfragen : 39 carte(s), dont 0 portant la marque.",
+          "be": [
+            "kraftstoff-belegverlust"
+          ]
+        },
+        "geste:BE|kraftstoff|kraftstoff-belegverlust-zuruecknehmen": {
+          "statut": "BLOCKED",
+          "lu": {
+            "verluste_gesamt": 0,
+            "verluste_von_uns": 0
+          },
+          "grund": "aucune perte reconnue PORTANT LA MARQUE « BE-KS1 » a reprendre (0 bloc(s) « 🚫 » a l ecran, tous de la campagne VT2609 : les reprendre rendrait au Mitarbeiter un badge « Tankbeleg fehlt » qu on lui avait retire et relancerait le Waechter sur un dossier arrete), et impossible d en fabriquer une : aucune transaction « Beleg fehlt » utilisable, et aucune demande decidable pour en fabriquer une : aucune Anfrage marquee « BE-KS1 » au statut « eingereicht » ni « abgelehnt » — ce lot ne joue plus ce geste sur un dossier de la campagne VT2609 (il le supprimerait, l ecraserait ou le rouvrirait sans pouvoir le remettre en etat sur un chemin de FAIL). Il faut une semence portant « BE-KS1 » dans un texte visible de la carte : une Kraftstoff-Anfrage deposee COTE MITARBEITER (le profil kraftstoff ne peut pas en deposer, KraftstoffAnfrage.jsx), par exemple en Besonderheit dont le motif contient « BE-KS1 ». Vu au volet Anfragen : 39 carte(s), dont 0 portant la marque.",
+          "be": [
+            "kraftstoff-belegverlust-zuruecknehmen"
+          ]
+        },
+        "geste:BE|kraftstoff|kraftstoff-buchung-zuruecknehmen": {
+          "statut": "BLOCKED",
+          "lu": {
+            "schulden_gesamt": 0,
+            "schulden_von_uns": 0,
+            "offene_rueckzahlungen": 0,
+            "erkannte_faelle": 0
+          },
+          "grund": "aucune dette « ✗ Fehlendes Geld gebucht » PORTANT LA MARQUE « BE-KS1 » a reprendre (0 bloc(s) « ✗ » a l ecran, tous de la campagne VT2609). Ce lot ne la fabrique plus : « ✗ Nicht zurückgezahlt → fehlendes Geld » clot DEFINITIVEMENT la Rückzahlung (deux ecritures, `vorschussFehlend` + `rueckzahlungErledigen`) alors que la porte de retour n en defait qu une, et « ↩ Rückzahlung anfordern » sur un cas reconnu fabriquerait contre un Mitarbeiter une demande de remboursement que rien n annule. Il faut une Rückzahlung OUVERTE semee par la recette, portee en « fehlendes Geld » avec un motif contenant « BE-KS1 » (c est l ancre `kraftstoff-nicht-zurueckgezahlt` du lot 2, ou un semis P-* dedie)",
+          "be": [
+            "kraftstoff-buchung-zuruecknehmen"
+          ]
+        },
+        "geste:BE|kraftstoff|kraftstoff-aufrechnung": {
+          "statut": "FAIL",
+          "lu": {
+            "mitarbeiter": "M01 Jonas Weber",
+            "vorher": true,
+            "gelesen": {
+              "on": true,
+              "kaestchen": true
+            },
+            "toasts": "",
+            "rect": {
+              "x": 1113,
+              "y": 1854,
+              "w": 13,
+              "h": 13
+            }
+          },
+          "grund": "la case « Aufrechnung » de « M01 Jonas Weber » ne passe pas de true a false en 30.5 s — le monde n a PAS bouge, la bascule n a pas pris",
+          "be": [
+            "kraftstoff-aufrechnung"
+          ]
+        },
+        "geste:BE|kraftstoff|kraftstoff-lohnabzug-vorschlagen": {
+          "statut": "BLOCKED",
+          "lu": {
+            "negative_konten_der_welt": []
+          },
+          "grund": "aucune dette fabricable par ce lot, et les 0 compte(s) negatif(s) lus a l ecran appartiennent au MONDE : une proposition de retenue s y deposerait dans la file de la Lohnbuchhaltung, et ce profil ne pourrait plus l en retirer. aucune creance ouverte (« ⏳ OFFENE RÜCKZAHLUNGEN » : 0 carte(s)) : un cas NEUF nait d une Schicht Storniert/Ausfall ou d un homme retire du plan, c est-a-dire d un geste de l Einsatzleitung, et le profil kraftstoff n a le Wochenplan qu en LECTURE (roles.js l.60, l.233). Ce geste NE FABRIQUE PAS sa creance : rouvrir une quittance de « ✓ ERLEDIGTE » (section absente) la reclorait ensuite d une AUTRE maniere que celle qu elle portait, et ce profil n a pas de porte de retour (« Buchung zurücknehmen » est un autre article) — la campagne VT2609 y perdrait une decision d argent, sans remise en etat possible",
+          "be": [
+            "kraftstoff-lohnabzug-vorschlagen"
+          ]
+        },
+        "geste:BE|kraftstoff|kraftstoff-tankbeleg-papierkorb": {
+          "statut": "FAIL",
+          "lu": {
+            "vorbedingung": "aucune : la corbeille portait deja une piece — ce geste n en fabrique pas",
+            "piece": "🧾 42,50 € BE-KS3 0917104621 10:03 entfernt von Kraftstoff ↩ Tankbeleg wiederherstellen",
+            "papierkorb_vorher": 2,
+            "papierkorb_nachher": 2,
+            "andere_noch_lesbar": 1,
+            "andere_vorher": 1,
+            "toasts": "ok: ✓ Aufrechnung freigeschaltet — M01 Jonas Weber | err: Monat 2026-09 ist abgeschlossen — zuerst den Monat wieder öffnen"
+          },
+          "grund": "la corbeille ne montre pas le depart de CETTE piece apres « ↩ Wiederherstellen » en 45.7 s (2 piece(s) avant, 2 apres, 1 temoin(s) attendu(s)) ; toasts : ok: ✓ Aufrechnung freigeschaltet — M01 Jonas Weber | err: Monat 2026-09 ist abgeschlossen — zuerst den Monat wieder öffnen",
+          "be": [
+            "kraftstoff-tankbeleg-papierkorb"
+          ]
+        },
+        "geste:BE|kraftstoff|kraftstoff-rueckzahlung-anfordern": {
+          "statut": "BLOCKED",
+          "lu": {
+            "erkannte_faelle": 0,
+            "offene": 0,
+            "erledigte": null
+          },
+          "grund": "la section « 🔎 ERKANNTE FÄLLE — GELD MUSS ZURÜCK » est vide (« Kein offener Fall — alles sauber. ») : un cas nait d une Schicht Storniert / Ausfallschicht, d un homme retire du plan, d un Kasten supprime ou d une Schicht « nicht durchgeführt », c est-a-dire d un geste de l Einsatzleitung ou de la Durchführung — le profil kraftstoff n a le Wochenplan qu en LECTURE (roles.js l.60, l.233). Un cas deja demande ou deja solde ne reapparait jamais ici (logic.js l.1283)",
+          "be": [
+            "kraftstoff-rueckzahlung-anfordern"
+          ]
+        },
+        "geste:BE|kraftstoff|kraftstoff-rueckzahlung-erledigen": {
+          "statut": "BLOCKED",
+          "lu": {
+            "sektionen": {
+              "offen": 0,
+              "erledigt": null
+            }
+          },
+          "grund": "aucune creance ouverte (« ⏳ OFFENE RÜCKZAHLUNGEN » : 0 carte(s)) : un cas NEUF nait d une Schicht Storniert/Ausfall ou d un homme retire du plan, c est-a-dire d un geste de l Einsatzleitung, et le profil kraftstoff n a le Wochenplan qu en LECTURE (roles.js l.60, l.233), et aucune quittance rouvrable ET reclosable a l identique dans « ✓ ERLEDIGTE » (section absente, donc aucune creance soldee)",
+          "be": [
+            "kraftstoff-rueckzahlung-erledigen"
+          ]
+        },
+        "geste:BE|kraftstoff|kraftstoff-nicht-zurueckgezahlt": {
+          "statut": "BLOCKED",
+          "lu": null,
+          "grund": "aucune creance ouverte (« ⏳ OFFENE RÜCKZAHLUNGEN » : 0 carte(s)) : un cas NEUF nait d une Schicht Storniert/Ausfall ou d un homme retire du plan, c est-a-dire d un geste de l Einsatzleitung, et le profil kraftstoff n a le Wochenplan qu en LECTURE (roles.js l.60, l.233). Ce geste NE FABRIQUE PAS sa creance : rouvrir une quittance de « ✓ ERLEDIGTE » (section absente) la reclorait ensuite d une AUTRE maniere que celle qu elle portait, et ce profil n a pas de porte de retour (« Buchung zurücknehmen » est un autre article) — la campagne VT2609 y perdrait une decision d argent, sans remise en etat possible",
+          "be": [
+            "kraftstoff-nicht-zurueckgezahlt"
+          ]
+        },
+        "geste:BE|kraftstoff|kraftstoff-rueckzahlung-wieder-oeffnen": {
+          "statut": "BLOCKED",
+          "lu": {
+            "offen": 0,
+            "erledigt": null
+          },
+          "grund": "aucune quittance rouvrable ET reclosable a l identique (« ✓ ERLEDIGTE RÜCKZAHLUNGEN » : section absente, donc aucune). Ce geste NE FABRIQUE PAS sa quittance : solder une des 0 creance(s) ouverte(s) de l ecran ferait dire a l application qu un argent est rentre, enverrait au salarie « Rückzahlung verbucht … Danke! » et sortirait la creance de la file de recouvrement — un cas de la campagne perdu pour rien. Ce qui manque : une Rückzahlung deja soldee, c est-a-dire un cycle mene a son terme par la Verwaltung",
+          "be": [
+            "kraftstoff-rueckzahlung-wieder-oeffnen"
+          ]
+        },
+        "geste:BE|kraftstoff|kraftstoff-zuordnung-manuell": {
+          "statut": "BLOCKED",
+          "lu": {
+            "karten": 27,
+            "status": [
+              "manuell",
+              "manuell",
+              "manuell",
+              "manuell",
+              "manuell",
+              "manuell",
+              "manuell",
+              "manuell",
+              "manuell",
+              "manuell",
+              "manuell",
+              "manuell",
+              "manuell",
+              "manuell",
+              "manuell",
+              "manuell",
+              "manuell",
+              "manuell",
+              "manuell",
+              "manuell",
+              "manuell",
+              "manuell",
+              "manuell",
+              "manuell",
+              "manuell",
+              "manuell",
+              "manuell"
+            ],
+            "fremde_manuelle": [
+              "🛠 VT2609-B07 Kaiserslautern · M07 Kamil Nowak · 06.10.26 🧾 Beleg: 300,00 € 📎 Beleg-Foto ▾",
+              "🛠 VT2609-B03 Karlsruhe · M11 Sarah Collins · 06.10.26 🧾 Beleg: 500,00 € 📎 Beleg-Foto ▾",
+              "🛠 VT2609-B02 Mannheim · M10 Tobias Reim · 03.10.26 🧾 Beleg: 300,00 € 📎 Beleg-Foto ▾",
+              "🛠 VT2609-B04 Saarbrücken · M12 Ioana Dumitru · 03.10.26 🧾 Beleg: 300,00 € 📎 Beleg-Foto ▾",
+              "🛠 VT2609-B06 Nürnberg · M15 Burak Şahin · 03.10.26 🧾 Beleg: 500,00 € 📎 Beleg-Foto ▾"
+            ]
+          },
+          "grund": "les 27 carte(s) rattachee(s) de l ecran l ont ete par des humains, et aucune carte libre n attend son rattachement. Corriger un rattachement etranger ecraserait sa note explicative et son `herkunft` (qui, quand), que rien ne recopie. Ce qui manque : un Tankbeleg « ohne Zuordnung », « auto » ou « pauschal », ou un rattachement pose par ce lot",
+          "be": [
+            "kraftstoff-zuordnung-manuell"
+          ]
+        },
+        "geste:BE|kraftstoff|kraftstoff-zuordnung-auto": {
+          "statut": "BLOCKED",
+          "lu": {
+            "karten": 27,
+            "status": [
+              "manuell",
+              "manuell",
+              "manuell",
+              "manuell",
+              "manuell",
+              "manuell",
+              "manuell",
+              "manuell",
+              "manuell",
+              "manuell",
+              "manuell",
+              "manuell",
+              "manuell",
+              "manuell",
+              "manuell",
+              "manuell",
+              "manuell",
+              "manuell",
+              "manuell",
+              "manuell",
+              "manuell",
+              "manuell",
+              "manuell",
+              "manuell",
+              "manuell",
+              "manuell",
+              "manuell"
+            ],
+            "massenknopf": null
+          },
+          "grund": "aucune carte au statut « auto » (pastille bleue) : la section « 🔗 AUTOMATISCH ZUORDENBAR (SCHICHT · MITARBEITER MIT AUTO) » n existe que si un Tankbeleg se rattache par la Schicht du Mitarbeiter mit Auto ou par le nom/adresse d un Baustellenkasten charge (logic.js, tankbelegAutoBaustelle)",
+          "be": [
+            "kraftstoff-zuordnung-auto"
+          ]
+        },
+        "geste:BE|kraftstoff|kraftstoff-zuordnung-aufheben": {
+          "statut": "BLOCKED",
+          "lu": {
+            "karten": 27,
+            "status": [
+              "manuell",
+              "manuell",
+              "manuell",
+              "manuell",
+              "manuell",
+              "manuell",
+              "manuell",
+              "manuell",
+              "manuell",
+              "manuell",
+              "manuell",
+              "manuell",
+              "manuell",
+              "manuell",
+              "manuell",
+              "manuell",
+              "manuell",
+              "manuell",
+              "manuell",
+              "manuell",
+              "manuell",
+              "manuell",
+              "manuell",
+              "manuell",
+              "manuell",
+              "manuell",
+              "manuell"
+            ],
+            "fremde_manuelle": [
+              "🛠 VT2609-B07 Kaiserslautern · M07 Kamil Nowak · 06.10.26 🧾 Beleg: 300,00 € 📎 Beleg-Foto ▾",
+              "🛠 VT2609-B03 Karlsruhe · M11 Sarah Collins · 06.10.26 🧾 Beleg: 500,00 € 📎 Beleg-Foto ▾",
+              "🛠 VT2609-B02 Mannheim · M10 Tobias Reim · 03.10.26 🧾 Beleg: 300,00 € 📎 Beleg-Foto ▾",
+              "🛠 VT2609-B04 Saarbrücken · M12 Ioana Dumitru · 03.10.26 🧾 Beleg: 300,00 € 📎 Beleg-Foto ▾",
+              "🛠 VT2609-B06 Nürnberg · M15 Burak Şahin · 03.10.26 🧾 Beleg: 500,00 € 📎 Beleg-Foto ▾"
+            ]
+          },
+          "grund": "aucune carte libre a rattacher, et les 27 carte(s) verte(s) de l ecran portent des rattachements HUMAINS. Detacher l un d eux sortirait son montant des Kosten d un chantier de la campagne, et le remettre est impossible : le panneau ne pre-selectionne plus le chantier d origine une fois la Zuordnung levee (LeitstandZuordnung.jsx l.54-58), et ni la note ni le `herkunft` ne se recopient. Ce qui manque : un Tankbeleg « ohne Zuordnung », « auto » ou « pauschal »",
+          "be": [
+            "kraftstoff-zuordnung-aufheben"
+          ]
+        },
+        "navi_wahl_planung_kraftstoff": {
+          "wo": "data-view",
+          "imGruppe": 6,
+          "imMenu": 23
+        },
+        "geste:BE|kraftstoff|kraftstoff-whatsapp-bericht": {
+          "statut": "BLOCKED",
+          "lu": {
+            "woche": {
+              "zeile": "12.10-18.10.26",
+              "marken": {
+                "haus": true,
+                "kw": true,
+                "km": true,
+                "liter": true,
+                "wa": true,
+                "monatszeile": true,
+                "woche": true,
+                "betrag": true
+              }
+            },
+            "monatsWahl": {
+              "ok": false,
+              "grund": "aucun mois du selecteur ne porte de semaine calculee",
+              "liste": {
+                "anzahl": 2,
+                "gewaehlt": 1,
+                "labels": [
+                  "September 2026",
+                  "Oktober 2026"
+                ]
+              }
+            }
+          },
+          "grund": "le rapport du MOIS n est pas jouable : aucun mois du selecteur ne porte de semaine calculee — sans mois calcule, moBericht rend null et le bouton ne peut qu avertir (App.jsx : sendWA)",
+          "be": [
+            "kraftstoff-whatsapp-bericht"
+          ]
+        }
+      },
+      "console_erreurs": [
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen"
+      ],
+      "ladungen": 3
     }
   ],
-  "verdict": "OHNE MESSUNG",
+  "verdict": "ROUGE",
   "kamera": null,
-  "sitzung": "UNBEKANNT",
+  "sitzung": "VIVANTE",
   "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-kraftstoff",
   "sitzung_schirm": {
-    "gesetzt": false,
-    "lebt": false,
-    "zustand": "unentschieden",
-    "sekunden": 309.2,
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 2.1,
     "gesehen": {
-      "seitenleiste": false,
+      "seitenleiste": true,
       "maApp": false,
       "profilwahl": false,
       "anmeldeformular": false,
       "neuesPasswort": false,
       "keinZugang": false,
       "keinNetz": false,
-      "titel": "JOSAN · COCKPIT · WIRD GELADEN"
+      "titel": "? · Guten Morgen 👋 · ✕"
     },
     "profilwahlDurchschritten": false,
-    "lesefehler": "Execution context was destroyed, most likely because of a navigation.",
+    "lesefehler": null,
     "jetonLebt": true,
     "geplant_sekunden": 150,
-    "ohneMessung": true,
-    "grund": "l'ecran n'a pas fini de se poser en 150 s (dernier etat lu : unentschieden, derniere lecture en erreur : Execution context was destroyed, most likely because of a navigation.)",
-    "sprungGrund": "SANS MESURE : ecran INDECIS apres 309.2 s (etat « unentschieden »), JETON VALIDE dans le profil (jeton encore valide) — l'app n'a pas fini de se poser, la session n'est PAS declaree absente et aucun vert ne se rend sur ce lauf (K-1713)"
+    "ohneMessung": false,
+    "sprungGrund": null
   },
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-17T07:51:36.000Z",
+    "echeance": "2026-09-17T13:16:52.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"
@@ -64,24 +618,14 @@
     "durchschritten": false,
     "durch_die_garde": false
   },
-  "ohne_messung": {
-    "warum": "SANS MESURE : ecran INDECIS apres 309.2 s (etat « unentschieden »), JETON VALIDE dans le profil (jeton encore valide) — l'app n'a pas fini de se poser, la session n'est PAS declaree absente et aucun vert ne se rend sur ce lauf (K-1713)",
-    "uebersprungen": 1,
-    "ohne_objekt": 0,
-    "ohne_objekt_sondes": [],
-    "daumen_ohne_zaehlung": [],
-    "gespielt": 0,
-    "geplant": 1,
-    "fuer_den_leser": "SANS MESURE n'est ni un vert ni un rouge de l'app : c'est un ROUGE D'INSTRUMENT. La Porte (P5/P7) et la ronde du couloir A ne deploient rien sur ce lauf et ne concluent rien de la production."
-  },
   "takt_couloir_a_min": 180,
   "ladungen": {
-    "app": 2,
-    "garde": 2,
+    "app": 4,
+    "garde": 1,
     "fremd": 0,
-    "sondes_die_luden": 0,
-    "je_sonde": 0,
-    "hochrechnung_je_tag": 16,
+    "sondes_die_luden": 1,
+    "je_sonde": 3,
+    "hochrechnung_je_tag": 32,
     "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
     "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
   }

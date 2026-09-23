@@ -1,0 +1,2399 @@
+{
+  "joue_le": "2026-09-17T12:24:05.597Z",
+  "rapport": "VT2609-RZ-statistiker-rz-be-statistiker.json",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-statistiker --filtre rz-be-statistiker",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "rz-be-statistiker",
+      "origine": "VT2609 · bloc BE (BE-PLAN.json, profil statistiker)",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "Administrator actif"
+        },
+        {
+          "ok": true,
+          "phrase": "BE|statistiker|statistiker-kostenmodell-aendern · Kosten-Inventar › Wirkung einer Kategorie ändern (Kosten-Zuordnung › p : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "BE|statistiker|statistiker-kostenmodell-standard · Kosten-Inventar › Auf Standard zurücksetzen : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "BE|statistiker|statistiker-vorschlag-entscheiden · Kosten-Zuordnung › un Vorschlag : annehmen / manuell zuordnen / ablehn : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "BE|statistiker|statistiker-alle-annehmen · Kosten-Zuordnung › Alle offenen Vorschläge annehmen : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "BE|statistiker|statistiker-masse-ablehnen · Kosten-Zuordnung › Auswahl ou Alle ablehnen → Pauschal-Umlage : PASS"
+        },
+        {
+          "ok": false,
+          "phrase": "BE|statistiker|statistiker-alle-zuruecksetzen · Kosten-Zuordnung › Alle Zuordnungen zurücksetzen : BLOCKED — 17 decision(s) portent un titre que la recette ne saurait pas viser sans ambiguite apres le geste (« Leasingrate Oktober » ; « Kfz-Versicherung Q4 » ; « Leasingrate Oktober ») : defaire sans pouvoir reposer est exclu"
+        },
+        {
+          "ok": true,
+          "phrase": "BE|statistiker|statistiker-leistungszeitraum · Rentabilität › Rechnungen — Leistungszeitraum übernehmen / ändern : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "BE|statistiker|statistiker-leistungszeitraum-reset · Rentabilität › Rechnungen — Leistungszeitraum zurücksetzen : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "BE|statistiker|statistiker-periode · Rentabilität / Defizit-Analyse › Zeitraum wählen (Tag/Woche/Monat/Jahr : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "BE|statistiker|statistiker-rentab-export · Rentabilität › Exports (PDF/Excel Premium, CSV, DATEV) : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "BE|statistiker|statistiker-rentab-analysieren · Rentabilität › « Analysieren » / « Details » (ouvrir la Defizit-Analys : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "BE|statistiker|statistiker-alarme · Wirtschafts-Cockpit › lire et ouvrir une alarme : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "BE|statistiker|statistiker-pilotage · Wirtschafts-Cockpit › ouvrir une ligne du Baustellen-Pilotage : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "BE|statistiker|statistiker-entscheidung-vorschlagen · Wirtschafts-Cockpit › Entscheidung vorschlagen : PASS"
+        },
+        {
+          "ok": false,
+          "phrase": "BE|statistiker|statistiker-entscheidung-korrigieren · Wirtschafts-Cockpit › Vorschlag korrigieren (avant qu'un humain n'ait  : BLOCKED — l ecran n offre le bloc d actions sur AUCUNE Entscheidung : le bouton « ✏ Vorschlag korrigieren » est rendu dans `{darfEntscheiden && …}` (darfSchreiben(\"entscheidung\", drole)), et le domaine « entscheidung » n est pas accorde au statistiker (roles.js l.855). La porte `entscheidungRepository.korrigieren`, elle, n exige aucun droit : c est l ecran qui ferme. La fiche decrit pourtant une fonction DU statistiker (« une faute de frappe dans une proposition qu il vient de faire »). Defaut de l application, releve au rapport, non corrige ici — et la recette ne fabrique AUCUNE proposition, puisqu elle ne pourrait ni la corriger ni la retirer"
+        },
+        {
+          "ok": true,
+          "phrase": "BE|statistiker|statistiker-wirtschaftsregeln-aendern · Wirtschafts-Cockpit › Wirtschafts-Regeln ändern (seuils Grün/Orange, V : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "BE|statistiker|statistiker-wirtschaftsregeln-reset · Wirtschafts-Cockpit › Wirtschafts-Regeln auf Standard zurücksetzen : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "BE|statistiker|statistiker-simulation · Wirtschafts-Cockpit › Simulation (§L, « ändert nie die echten Daten ») : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "BE|statistiker|statistiker-eigene-kosten-erfassen · Kostenmodell › Eigene Kosten erfassen : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "BE|statistiker|statistiker-eigene-kosten-korrigieren · Kostenmodell › Eigene Kosten korrigieren : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "BE|statistiker|statistiker-eigene-kosten-loeschen · Kostenmodell › Eigene Kosten löschen (→ Papierkorb) : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "BE|statistiker|statistiker-eigene-kosten-wiederherstellen · Kostenmodell › Eigene Kosten wiederherstellen : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "BE|statistiker|statistiker-remontees · Kostenmodell › Remontées aus den Abteilungen (lecture) : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "BE|statistiker|statistiker-defizit · Defizit-Analyse › choisir une Baustelle et lire les Maßnahmen chiffrée : PASS"
+        },
+        {
+          "ok": false,
+          "phrase": "BE|statistiker|statistiker-finanzen-rechnung · Kosten & Erlöse (Finanzen) › Rechnungs-Nr. am Kasten setzen / manuelle : BLOCKED — les deux voies du titre sont a l ecran et ouvertes a ce profil, mais aucune des deux n est jouable sans toucher au monde : `setKasten` comme la saisie manuelle appellent `reSync` (App.jsx l.11676-11681), qui RECALCULE la croix « RE » de chaque jour du Kasten a partir des seules factures qui le couvrent, et la RETIRE aux jours qu aucune facture ne couvre. Les Kasten de la campagne VT2609 portent quatorze jours de croix RE posees par le module LN ; le retrait de notre propre saisie ne les reposerait pas, et le Statistiker n a pas la vue `ln` pour les relever avant le geste. La recette refuse donc d ecrire plutot que de payer un vert avec des donnees de test detruites (ordre du 13.09). Ce qui manque au pupitre pour la jouer : un releve des croix RE du bloc avant le geste, ou un compte qui porte a la fois `finanzen` et `ln`."
+        },
+        {
+          "ok": true,
+          "phrase": "BE|statistiker|statistiker-bilanz · Wochenbilanz › lire les neuf blocs (dont le bloc 04, Kraftstoff en eur : PASS"
+        },
+        {
+          "ok": false,
+          "phrase": "BE|statistiker|statistiker-projekte-lecture · Projekte & Nachträge › lecture seule : BLOCKED — l ecran Projekte & Nachträge ne rend pas sa section 📁 PROJEKTE & NACHTRÄGE"
+        },
+        {
+          "ok": true,
+          "phrase": "BE|statistiker|statistiker-mitteilungen · Mitteilungen › un onglet sans sujet assigné : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "BE|statistiker|statistiker-socle-lecture · Wochenplan, Baustellen-Postfach, Datencenter › lecture seule (le socle : PASS"
+        },
+        {
+          "ok": false,
+          "phrase": "32 erreur(s) console qu'aucune declaration n'attendait — la premiere : Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen"
+        }
+      ],
+      "mesures": {
+        "build_beim_start": {
+          "serviert": "CXVp1X-O",
+          "seite": "CXVp1X-O",
+          "nachgeladen": 0
+        },
+        "sprache": {
+          "gesetzt": false,
+          "vorher": "de",
+          "nachher": "de",
+          "grund": "déjà dans cette langue"
+        },
+        "bloc-be": {
+          "profil": "statistiker",
+          "gefragt": 29,
+          "bekannt": 29
+        },
+        "navi_wahl_statistik_kosten_zuordnung": {
+          "wo": "data-view",
+          "imGruppe": 4,
+          "imMenu": 17
+        },
+        "geste:BE|statistiker|statistiker-kostenmodell-aendern": {
+          "statut": "PASS",
+          "lu": {
+            "kategorie": "Verwaltung",
+            "zeile": 10,
+            "vorherWirkung": "pauschal_tage",
+            "neueWirkung": "pauschal_schichten",
+            "bleibtStehen": "le reglage reste en place : c est « ↺ Standard » (ancre jumelle) qui le defait, et cette ligne est inscrite dans l etat du lot",
+            "frage": {
+              "titel": "Kostenmodell ändern?",
+              "text": "Verwaltung: Pauschal auf alle Baustellen (nach Einsatztagen) → Pauschal auf alle Baustellen (nach Schichten)",
+              "details": "2 Position(en) · 251,00 € — werden ab sofort anders auf die Baustellen verteilt. Alle Auswertungen dieses Zeitraums ändern sich.",
+              "hatEingabe": false,
+              "knoepfe": [
+                {
+                  "text": "Abbrechen",
+                  "klassen": "btn-ghost",
+                  "aus": false
+                },
+                {
+                  "text": "Kostenmodell ändern",
+                  "klassen": "btn-prim",
+                  "aus": false
+                }
+              ],
+              "ganz": "🗑 Kostenmodell ändern? × Verwaltung: Pauschal auf alle Baustellen (nach Einsatztagen) → Pauschal auf alle Baustellen (nach Schichten) 2 Position(en) · 251,00 € — werden ab sofort anders auf die Baustellen verteilt. Alle Auswertungen dieses Zeitraums ändern sich. Abbrechen Kostenmodell ändern"
+            },
+            "nachSofort": {
+              "i": 10,
+              "kategorie": "Verwaltung",
+              "unterzeile": "2 Position(en)",
+              "wahl": "pauschal_schichten",
+              "wahlAus": true,
+              "optionen": [
+                "pauschal_tage",
+                "pauschal_umsatz",
+                "pauschal_schichten",
+                "pauschal_gleich",
+                "direkt",
+                "aufteilen",
+                "nicht_umlegen"
+              ],
+              "standardKnopf": true,
+              "eigeneRegel": "2× eigene Regel",
+              "ergebnis": "Pauschal auf alle Baustellen (nach Schichten)",
+              "betrag": "251,00 €"
+            },
+            "nachRechargement": {
+              "i": 10,
+              "kategorie": "Verwaltung",
+              "unterzeile": "2 Position(en)",
+              "wahl": "pauschal_schichten",
+              "wahlAus": false,
+              "optionen": [
+                "pauschal_tage",
+                "pauschal_umsatz",
+                "pauschal_schichten",
+                "pauschal_gleich",
+                "direkt",
+                "aufteilen",
+                "nicht_umlegen"
+              ],
+              "standardKnopf": true,
+              "eigeneRegel": "2× eigene Regel",
+              "ergebnis": "Pauschal auf alle Baustellen (nach Schichten)",
+              "betrag": "251,00 €"
+            },
+            "standardKnopfErschienen": true,
+            "kopfChipsVorher": [
+              "2026",
+              "46614,00 €"
+            ],
+            "kopfChipsNachher": [
+              "2026",
+              "46614,00 €",
+              "1 ANGEPASST"
+            ],
+            "toasts": [],
+            "schreibungen": {
+              "ok": true,
+              "sekunden": 6.1,
+              "inFlight": 0
+            },
+            "gewartet_s": 2.5
+          },
+          "grund": "",
+          "be": [
+            "statistiker-kostenmodell-aendern"
+          ]
+        },
+        "geste:BE|statistiker|statistiker-kostenmodell-standard": {
+          "statut": "PASS",
+          "lu": {
+            "kategorie": "Verwaltung",
+            "zeile": 10,
+            "herkunftDerZeile": "reglage pose par l ancre jumelle statistiker-kostenmodell-aendern",
+            "vorbereitet": {
+              "noetig": false,
+              "ok": null,
+              "grund": null,
+              "kategorie": null
+            },
+            "vorherWirkung": "pauschal_schichten",
+            "standardWirkung": "pauschal_tage",
+            "frage": {
+              "titel": "Auf Standard zurücksetzen?",
+              "text": "Verwaltung: Pauschal auf alle Baustellen (nach Schichten) → Pauschal auf alle Baustellen (nach Einsatztagen)",
+              "details": "2 Position(en) · 251,00 € — werden ab sofort anders auf die Baustellen verteilt. Alle Auswertungen dieses Zeitraums ändern sich.",
+              "hatEingabe": false,
+              "knoepfe": [
+                {
+                  "text": "Abbrechen",
+                  "klassen": "btn-ghost",
+                  "aus": false
+                },
+                {
+                  "text": "Auf Standard zurücksetzen",
+                  "klassen": "btn-prim",
+                  "aus": false
+                }
+              ],
+              "ganz": "🗑 Auf Standard zurücksetzen? × Verwaltung: Pauschal auf alle Baustellen (nach Schichten) → Pauschal auf alle Baustellen (nach Einsatztagen) 2 Position(en) · 251,00 € — werden ab sofort anders auf die Baustellen verteilt. Alle Auswertungen dieses Zeitraums ändern sich. Abbrechen Auf Standard zurücksetzen"
+            },
+            "standardKnopfVerschwunden": true,
+            "nachSofort": {
+              "i": 10,
+              "kategorie": "Verwaltung",
+              "unterzeile": "2 Position(en)",
+              "wahl": "pauschal_tage",
+              "wahlAus": true,
+              "optionen": [
+                "pauschal_tage",
+                "pauschal_umsatz",
+                "pauschal_schichten",
+                "pauschal_gleich",
+                "direkt",
+                "aufteilen",
+                "nicht_umlegen"
+              ],
+              "standardKnopf": false,
+              "eigeneRegel": "2× eigene Regel",
+              "ergebnis": "Pauschal auf alle Baustellen (nach Einsatztagen)",
+              "betrag": "251,00 €"
+            },
+            "nachRechargement": {
+              "i": 10,
+              "kategorie": "Verwaltung",
+              "unterzeile": "2 Position(en)",
+              "wahl": "pauschal_tage",
+              "wahlAus": false,
+              "optionen": [
+                "pauschal_tage",
+                "pauschal_umsatz",
+                "pauschal_schichten",
+                "pauschal_gleich",
+                "direkt",
+                "aufteilen",
+                "nicht_umlegen"
+              ],
+              "standardKnopf": false,
+              "eigeneRegel": "2× eigene Regel",
+              "ergebnis": "Pauschal auf alle Baustellen (nach Einsatztagen)",
+              "betrag": "251,00 €"
+            },
+            "kopfChipsVorher": [
+              "2026",
+              "46614,00 €",
+              "1 ANGEPASST"
+            ],
+            "kopfChipsNachher": [
+              "2026",
+              "46614,00 €"
+            ],
+            "toasts": [],
+            "schreibungen": {
+              "ok": true,
+              "sekunden": 12.9,
+              "inFlight": 0
+            },
+            "gewartet_s": 2.1
+          },
+          "grund": "",
+          "be": [
+            "statistiker-kostenmodell-standard"
+          ]
+        },
+        "navi_wahl_statistik_kostenmodell": {
+          "wo": "data-view",
+          "imGruppe": 4,
+          "imMenu": 17
+        },
+        "geste:BE|statistiker|statistiker-vorschlag-entscheiden": {
+          "statut": "PASS",
+          "lu": {
+            "position": "BE-ST1 Zuordnung",
+            "betragErwartet": 1,
+            "betragAmSchirm": "1,00 €",
+            "betragStimmt": true,
+            "vorschlagBaustelle": "VT2609-B01 Frankfurt",
+            "manuellBaustelle": "VT2609-B02 Mannheim",
+            "anfangsStatus": "vorschlag",
+            "schritte": [
+              {
+                "geste": "annehmen",
+                "pastille": "bestätigt",
+                "klassen": "kf-chip gruen",
+                "ziel": "🎯 Vorschlag: VT2609-B01 Frankfurt · Statistiker · 07.10.26",
+                "sektion": "✅",
+                "gewartet_s": 2.4,
+                "toasts": []
+              },
+              {
+                "geste": "manuell",
+                "pastille": "manuell zugeordnet",
+                "klassen": "kf-chip blau",
+                "ziel": "🎯 Vorschlag: VT2609-B01 Frankfurt → VT2609-B02 Mannheim · Statistiker · 07.10.26",
+                "sektion": "✅",
+                "gewartet_s": 12.2,
+                "toasts": [
+                  "Zuordnung gespeichert · Die Position verlässt die Rentabilität dieser Baustelle"
+                ]
+              },
+              {
+                "geste": "ablehnen",
+                "pastille": "abgelehnt (pauschal)",
+                "klassen": "kf-chip orange",
+                "ziel": "🎯 Vorschlag: VT2609-B01 Frankfurt → Pauschal-Umlage · Statistiker · 07.10.26",
+                "sektion": "✅",
+                "gewartet_s": 22.2,
+                "toasts": [
+                  "Zuordnung gespeichert · Die Rentabilität von VT2609-B02 Mannheim ändert sich"
+                ]
+              },
+              {
+                "geste": "zuruecksetzen",
+                "pastille": "Vorschlag offen",
+                "klassen": "kf-chip grau",
+                "ziel": "🎯 Vorschlag: VT2609-B01 Frankfurt",
+                "sektion": "📥",
+                "gewartet_s": 19.9,
+                "toasts": [
+                  "Zuordnung gespeichert · Die Position verlässt die Rentabilität dieser Baustelle"
+                ]
+              }
+            ],
+            "nachRechargement": {
+              "chip": "Vorschlag offen",
+              "klassen": "kf-chip grau",
+              "sektion": "📥"
+            },
+            "schreibungen": {
+              "ok": true,
+              "sekunden": 0,
+              "inFlight": 0
+            }
+          },
+          "grund": "",
+          "be": [
+            "statistiker-vorschlag-entscheiden"
+          ]
+        },
+        "geste:BE|statistiker|statistiker-alle-annehmen": {
+          "statut": "PASS",
+          "lu": {
+            "frage": {
+              "titel": "Alle offenen Vorschläge übernehmen?",
+              "text": "107 Vorschlag/Vorschläge",
+              "details": null,
+              "hatEingabe": false,
+              "knoepfe": [
+                {
+                  "text": "Abbrechen",
+                  "klassen": "btn-ghost",
+                  "aus": false
+                },
+                {
+                  "text": "Übernehmen",
+                  "klassen": "btn-prim",
+                  "aus": false
+                }
+              ],
+              "ganz": "? Alle offenen Vorschläge übernehmen? × 107 Vorschlag/Vorschläge Abbrechen Übernehmen"
+            },
+            "zeugenkarte": {
+              "titel": "💶 BE-ST1 Zuordnung",
+              "chip": "bestätigt",
+              "klassen": "kf-chip gruen",
+              "sektion": "✅"
+            },
+            "offenVorher": 107,
+            "offenNachher": 106,
+            "erledigtVorher": 21,
+            "erledigtNachher": 22,
+            "toasts": [],
+            "uebersprungen": false,
+            "gewartet_s": 3.3
+          },
+          "grund": "",
+          "be": [
+            "statistiker-alle-annehmen"
+          ]
+        },
+        "geste:BE|statistiker|statistiker-masse-ablehnen": {
+          "statut": "PASS",
+          "lu": {
+            "position": "BE-ST1 Masse",
+            "leisteOhneAuswahl": {
+              "da": true,
+              "ok": [
+                {
+                  "text": "⚡ Alle Vorschläge annehmen (107)",
+                  "aus": false
+                }
+              ],
+              "warn": [
+                {
+                  "text": "🚫 Alle ablehnen → pauschal (107)",
+                  "aus": false
+                }
+              ],
+              "ghost": [],
+              "hinweis": "Einzelne Positionen ankreuzen, um nur diese zu entscheiden."
+            },
+            "leisteMitAuswahl": {
+              "da": true,
+              "ok": [
+                {
+                  "text": "⚡ Alle Vorschläge annehmen (107)",
+                  "aus": false
+                },
+                {
+                  "text": "✅ Auswahl übernehmen (1)",
+                  "aus": false
+                }
+              ],
+              "warn": [
+                {
+                  "text": "🚫 Alle ablehnen → pauschal (107)",
+                  "aus": false
+                },
+                {
+                  "text": "🚫 Auswahl ablehnen → pauschal (1)",
+                  "aus": false
+                }
+              ],
+              "ghost": [
+                {
+                  "text": "Auswahl aufheben",
+                  "aus": false
+                }
+              ],
+              "hinweis": null
+            },
+            "knopfAlleAblehnen": "🚫 Alle ablehnen → pauschal (107)",
+            "knopfAuswahlAblehnen": "🚫 Auswahl ablehnen → pauschal (1)",
+            "gespielt": "Auswahl ablehnen → pauschal (1 Position)",
+            "frage": {
+              "titel": "Ausgewählte Kosten ablehnen → Pauschal-Umlage?",
+              "text": "1 Kostenposition(en)",
+              "details": "Der Betrag verlässt die vorgeschlagene Baustelle und wird pauschal umgelegt.",
+              "hatEingabe": true,
+              "knoepfe": [
+                {
+                  "text": "Abbrechen",
+                  "klassen": "btn-ghost",
+                  "aus": false
+                },
+                {
+                  "text": "Ablehnen → pauschal",
+                  "klassen": "btn-prim",
+                  "aus": true
+                }
+              ],
+              "ganz": "🗑 Ausgewählte Kosten ablehnen → Pauschal-Umlage? × 1 Kostenposition(en) Der Betrag verlässt die vorgeschlagene Baustelle und wird pauschal umgelegt. Grund (Pflicht) Abbrechen Ablehnen → pauschal"
+            },
+            "motivPflicht": true,
+            "pastille": {
+              "text": "abgelehnt (pauschal)",
+              "klassen": "kf-chip orange"
+            },
+            "zielzeile": "🎯 Vorschlag: VT2609-B01 Frankfurt → Pauschal-Umlage · Statistiker · 07.10.26",
+            "toasts": [
+              "Kosten erfasst"
+            ],
+            "wiederOffen": true,
+            "gewartet_s": 42.1
+          },
+          "grund": "",
+          "be": [
+            "statistiker-masse-ablehnen"
+          ]
+        },
+        "geste:BE|statistiker|statistiker-alle-zuruecksetzen": {
+          "statut": "BLOCKED",
+          "lu": {
+            "erledigt": {
+              "titel": "BEREITS ZUGEORDNET (24)",
+              "zahl": 24,
+              "chips": [],
+              "leer": false,
+              "text": "✅ BEREITS ZUGEORDNET (24) ↩ Alle Zuordnungen zurücksetzen (24) 💶 Innenreinigung manuell zugeordnet 150,00 € Freie Kategorie 📅 06.10.26 ↗ Fuhrpark 🎯 Vorschlag: Pauschal auf alle Baustellen (nach Einsatztagen) → VT2609-B07 Kaiserslautern · Statistiker · 06.10.26 Vorschlag annehmen Manuell zuordnen Ablehnen → pauschal Zurücksetzen 💶 Bremsen hinten manuell zugeordnet 250,00 € Freie Kategorie 📅 05.10.26 ↗ Fuhrpark 🎯 Vorschlag: Pauschal auf alle Baustellen (nach Einsatztagen) → VT2609-B07 Kaiserslautern · Statistiker · 05.10.26 Vorschlag annehmen Manuell zuordnen Ablehnen → pauschal Zurücksetzen 💶 Reparatur nach Panne — Getriebe manuell zugeordnet 2200,00 € Freie Kategorie 📅 02.10.26 ↗ Fuhrpark 🎯 Vorschlag: Pauschal auf alle Baustellen (nach Einsatztagen) → VT2609-B06 Nürnberg · Statistiker · 02.10.26 Vorschlag annehmen Manuell zuordnen Ablehnen → pauschal Zurücksetzen 💶 Leasingrate "
+            },
+            "mehrdeutig": [
+              "Leasingrate Oktober",
+              "Kfz-Versicherung Q4",
+              "Leasingrate Oktober",
+              "Leasingrate Oktober",
+              "Kfz-Versicherung Q4",
+              "Kfz-Versicherung Q4",
+              "Kfz-Versicherung Q4",
+              "Kfz-Versicherung Q4",
+              "Kfz-Versicherung Q4",
+              "Kfz-Versicherung Q4",
+              "Kfz-Versicherung Q4",
+              "Kfz-Steuer",
+              "Kfz-Steuer",
+              "Kfz-Steuer",
+              "Kfz-Steuer",
+              "Kfz-Steuer",
+              "Kfz-Steuer"
+            ],
+            "entschieden": 24,
+            "offen": 105
+          },
+          "grund": "17 decision(s) portent un titre que la recette ne saurait pas viser sans ambiguite apres le geste (« Leasingrate Oktober » ; « Kfz-Versicherung Q4 » ; « Leasingrate Oktober ») : defaire sans pouvoir reposer est exclu",
+          "be": [
+            "statistiker-alle-zuruecksetzen"
+          ]
+        },
+        "navi_wahl_statistik_rentabilit_t_je_baustelle": {
+          "wo": "data-view",
+          "imGruppe": 4,
+          "imMenu": 17
+        },
+        "geste:BE|statistiker|statistiker-leistungszeitraum": {
+          "statut": "PASS",
+          "lu": {
+            "rechnung": "RE-VT2609-9003-N1",
+            "kunde": "AVG Karlsruhe",
+            "anr": "A-VT2609-9003",
+            "betrag": "2600,00 €",
+            "vorschlag": {
+              "von": "2026-09-29",
+              "bis": "2026-10-07"
+            },
+            "uebernehmen": {
+              "versucht": true,
+              "ok": false,
+              "monatssperre": true,
+              "toasts": [
+                "Zuordnung gespeichert · Die Position verlässt die Rentabilität dieser Baustelle",
+                "Monat 2026-09 ist abgeschlossen — dieser Betrag ist bezahlt und bleibt stehen. Zuerst den Monat wieder öffnen (Lohn · Monatsabschluss)."
+              ],
+              "vorschlag": {
+                "von": "2026-09-29",
+                "bis": "2026-10-07"
+              },
+              "statusDanach": "VORSCHLAG (AUTO)"
+            },
+            "aendern": {
+              "von": "2026-10-01",
+              "bis": "2026-10-07",
+              "grundVerlangt": false,
+              "frage": null
+            },
+            "pastille": {
+              "text": "✓ ÜBERNOMMEN",
+              "klassen": "wchip green"
+            },
+            "nachRechargement": {
+              "von": "2026-10-01",
+              "bis": "2026-10-07",
+              "status": "✓ ÜBERNOMMEN",
+              "klassen": "wchip green"
+            },
+            "toasts": [
+              "Leistungszeitraum übernommen"
+            ],
+            "schreibungen": {
+              "ok": true,
+              "sekunden": 0,
+              "inFlight": 0
+            },
+            "gewartet_s": 13.2,
+            "aufraeumen": {
+              "ok": true,
+              "was": "periode d essai retiree de la Rechnung RE-VT2609-9003-N1"
+            }
+          },
+          "grund": "",
+          "be": [
+            "statistiker-leistungszeitraum"
+          ]
+        },
+        "geste:BE|statistiker|statistiker-leistungszeitraum-reset": {
+          "statut": "PASS",
+          "lu": {
+            "rechnung": "RE-VT2609-9003-N1",
+            "vorbereitet": {
+              "noetig": true,
+              "ok": true,
+              "rechnung": "RE-VT2609-9003-N1",
+              "toasts": [
+                "Leistungszeitraum übernommen"
+              ]
+            },
+            "periodeVorher": {
+              "von": "2026-10-01",
+              "bis": "2026-10-07",
+              "status": "✓ ÜBERNOMMEN",
+              "klassen": "wchip green"
+            },
+            "frage": {
+              "titel": "Leistungszeitraum zurücksetzen?",
+              "text": "Rechnung RE-VT2609-9003-N1 — Der automatische Vorschlag gilt wieder — der Erlös verteilt sich neu.",
+              "details": "Der von Hand gesetzte Zeitraum wird endgültig aus dieser Rechnung entfernt — er bleibt nur im Verlauf und muss sonst neu eingegeben werden.",
+              "hatEingabe": true,
+              "knoepfe": [
+                {
+                  "text": "Abbrechen",
+                  "klassen": "btn-ghost",
+                  "aus": false
+                },
+                {
+                  "text": "Leistungszeitraum zurücksetzen",
+                  "klassen": "btn-prim",
+                  "aus": true
+                }
+              ],
+              "ganz": "🗑 Leistungszeitraum zurücksetzen? × Rechnung RE-VT2609-9003-N1 — Der automatische Vorschlag gilt wieder — der Erlös verteilt sich neu. Der von Hand gesetzte Zeitraum wird endgültig aus dieser Rechnung entfernt — er bleibt nur im Verlauf und muss sonst neu eingegeben werden. Grund (Pflicht) Abbrechen Leistungszeitraum zurücksetzen"
+            },
+            "motivPflicht": true,
+            "pastilleDanach": {
+              "text": "VORSCHLAG (AUTO)",
+              "klassen": "wchip slate"
+            },
+            "knopfVerschwunden": true,
+            "vorschlagWieder": {
+              "von": "2026-09-29",
+              "bis": "2026-10-07"
+            },
+            "nachRechargement": {
+              "status": "VORSCHLAG (AUTO)",
+              "klassen": "wchip slate"
+            },
+            "toasts": [
+              "Leistungszeitraum zurückgesetzt"
+            ],
+            "schreibungen": {
+              "ok": true,
+              "sekunden": 0,
+              "inFlight": 0
+            },
+            "gewartet_s": 29.5,
+            "aufraeumen": {
+              "ok": true,
+              "was": "rien a retirer (la fonction a deja rendu la ligne au Vorschlag)"
+            }
+          },
+          "grund": "",
+          "be": [
+            "statistiker-leistungszeitraum-reset"
+          ]
+        },
+        "navi_wahl_statistik_defizit_analyse": {
+          "wo": "data-view",
+          "imGruppe": 4,
+          "imMenu": 17
+        },
+        "geste:BE|statistiker|statistiker-periode": {
+          "statut": "PASS",
+          "lu": {
+            "startPeriode": "Jahr",
+            "vierPerioden": [
+              {
+                "i": 0,
+                "label": "Tag",
+                "titel": "07.10.2026",
+                "gemerkt": "tag"
+              },
+              {
+                "i": 1,
+                "label": "Woche",
+                "titel": "KW 41/2026",
+                "gemerkt": "woche"
+              },
+              {
+                "i": 2,
+                "label": "Monat",
+                "titel": "Oktober 2026",
+                "gemerkt": "monat"
+              },
+              {
+                "i": 3,
+                "label": "Jahr",
+                "titel": "2026",
+                "gemerkt": "jahr"
+              }
+            ],
+            "navigation": {
+              "wocheTitel": "KW 41/2026",
+              "zurueckTitel": "KW 40/2026",
+              "vorZurueckGleich": true,
+              "heuteGleich": true
+            },
+            "sortierung": {
+              "optionen": [
+                "gewinn",
+                "erloes",
+                "kosten",
+                "marge",
+                "name"
+              ],
+              "geprueft": [
+                {
+                  "wert": "name",
+                  "zeilen": 7,
+                  "ersteZeile": "VT2609-B01 Frankfurt",
+                  "geordnet": true
+                },
+                {
+                  "wert": "erloes",
+                  "zeilen": 7,
+                  "ersteZeile": "VT2609-B06 Nürnberg",
+                  "geordnet": true
+                }
+              ],
+              "tabelleLeer": false
+            },
+            "geteilterZustand": {
+              "schirm": "Defizit-Analyse",
+              "aktiv": "Monat",
+              "titel": "Oktober 2026",
+              "gleichWieRentab": true
+            },
+            "nachRechargement": {
+              "aktiv": "Monat",
+              "titel": "Oktober 2026",
+              "gemerkt": "monat"
+            },
+            "ueberlebtF5": true,
+            "zurueckGesetztAuf": "Jahr",
+            "schreibungen": {
+              "ok": true,
+              "sekunden": 4.1,
+              "inFlight": 0
+            }
+          },
+          "grund": "",
+          "be": [
+            "statistiker-periode"
+          ]
+        },
+        "geste:BE|statistiker|statistiker-rentab-export": {
+          "statut": "PASS",
+          "lu": {
+            "periode": "Jahr",
+            "baustellenImZeitraum": 7,
+            "summe": [
+              "Summe",
+              "",
+              "189300,00 €",
+              "90510,00 €",
+              "8400,00 €",
+              "7050,00 €",
+              "26332,00 €",
+              "4833,00 €",
+              "137125,00 €",
+              "52175,00 €",
+              "27,6 %",
+              ""
+            ],
+            "knoepfe": [
+              "PDF",
+              "Excel",
+              "CSV",
+              "DATEV Buchungen",
+              "DATEV Lohn"
+            ],
+            "exporte": [
+              {
+                "name": "PDF",
+                "label": "PDF",
+                "toasts": [
+                  "PDF exportiert"
+                ],
+                "gewartet_s": 0.7
+              },
+              {
+                "name": "Excel",
+                "label": "Excel",
+                "toasts": [
+                  "Excel exportiert"
+                ],
+                "gewartet_s": 1.6
+              },
+              {
+                "name": "CSV",
+                "label": "CSV",
+                "toasts": [
+                  "CSV exportiert"
+                ],
+                "gewartet_s": 0
+              },
+              {
+                "name": "DATEV Buchungen",
+                "label": "DATEV Buchungen",
+                "toasts": [
+                  "✓ DATEV-Buchungen exportiert (137)"
+                ],
+                "gewartet_s": 0
+              },
+              {
+                "name": "DATEV Lohn",
+                "label": "DATEV Lohn",
+                "toasts": [
+                  "✓ DATEV-Lohn exportiert (15)"
+                ],
+                "gewartet_s": 0
+              }
+            ],
+            "keinVerlauf": "aucune trace attendue : la fiche dit qu un export est une lecture, pas une ecriture",
+            "periodeZurueck": "Jahr"
+          },
+          "grund": "",
+          "be": [
+            "statistiker-rentab-export"
+          ]
+        },
+        "geste:BE|statistiker|statistiker-rentab-analysieren": {
+          "statut": "PASS",
+          "lu": {
+            "auswahl_vorher": "VT2609-B04 Saarbrücken",
+            "defaut_der_defizit_analyse": "VT2609-B04 Saarbrücken",
+            "zeile": {
+              "i": 1,
+              "baustelle": "VT2609-B07 Kaiserslautern",
+              "kunde": "DB InfraGO · RB Südwest",
+              "gewinn": "▲ 5563,60 €",
+              "marge": "29,8 %",
+              "defizit": false,
+              "knopf": "Details",
+              "knopfAus": false
+            },
+            "knopf": {
+              "erwartet": "Details (ligne beneficiaire)",
+              "gelesen": "Details",
+              "rect": {
+                "x": 1167,
+                "y": 434,
+                "w": 65,
+                "h": 31
+              }
+            },
+            "schirm_gewechselt": "DEFIZIT-ANALYSE",
+            "auswahl_nachher": "VT2609-B07 Kaiserslautern",
+            "optionen": [
+              "VT2609-B04 Saarbrücken",
+              "VT2609-B07 Kaiserslautern",
+              "VT2609-B05 Darmstadt",
+              "VT2609-B02 Mannheim",
+              "VT2609-B03 Karlsruhe",
+              "VT2609-B06 Nürnberg",
+              "VT2609-B01 Frankfurt"
+            ],
+            "verdikt": "✅ Profitabel — Gewinn 5563,60 € (Marge 29,8 %) Vergleich mit 1 Baustellen desselben Kunden",
+            "gesamtuebersicht": [],
+            "wartezeit_s": 0
+          },
+          "grund": "",
+          "be": [
+            "statistiker-rentab-analysieren"
+          ]
+        },
+        "geste:BE|statistiker|statistiker-alarme": {
+          "statut": "PASS",
+          "lu": {
+            "periode": "celle que l ecran portait",
+            "titel": "WIRTSCHAFTS-ALARME (14)",
+            "alarme": [
+              {
+                "i": 0,
+                "chip": "DOPPELT?",
+                "chipKlassen": "wchip red",
+                "prio": "wichtig",
+                "text": "frei/kraftstoff · 250,00 € zweimal im selben Monat auf VT2609-B06 Nürnberg ( + kraftstoff_anfrage) — doppelt?",
+                "klickbar": false,
+                "oeffnenZeichen": false,
+                "titel": null
+              },
+              {
+                "i": 1,
+                "chip": "DOPPELT?",
+                "chipKlassen": "wchip red",
+                "prio": "wichtig",
+                "text": "verpflegung/material · 600,00 € zweimal im selben Monat auf VT2609-B04 Saarbrücken ( + material_ausgabe) — doppelt?",
+                "klickbar": false,
+                "oeffnenZeichen": false,
+                "titel": null
+              },
+              {
+                "i": 2,
+                "chip": "DOPPELT?",
+                "chipKlassen": "wchip red",
+                "prio": "wichtig",
+                "text": "verpflegung/unterkunft · 600,00 € zweimal im selben Monat auf VT2609-B03 Karlsruhe ( + unterkunft) — doppelt?",
+                "klickbar": false,
+                "oeffnenZeichen": false,
+                "titel": null
+              },
+              {
+                "i": 3,
+                "chip": "DOPPELT?",
+                "chipKlassen": "wchip red",
+                "prio": "wichtig",
+                "text": "leasing/kraftstoff · 300,00 € zweimal im selben Monat auf VT2609-B01 Frankfurt ( + kraftstoff_anfrage) — doppelt?",
+                "klickbar": false,
+                "oeffnenZeichen": false,
+                "titel": null
+              },
+              {
+                "i": 4,
+                "chip": "DOPPELT?",
+                "chipKlassen": "wchip red",
+                "prio": "wichtig",
+                "text": "verpflegung/kraftstoff · 400,00 € zweimal im selben Monat auf VT2609-B02 Mannheim ( + kraftstoff_anfrage) — doppelt?",
+                "klickbar": false,
+                "oeffnenZeichen": false,
+                "titel": null
+              },
+              {
+                "i": 5,
+                "chip": "DOPPELT?",
+                "chipKlassen": "wchip red",
+                "prio": "wichtig",
+                "text": "steuern/kraftstoff · 300,00 € zweimal im selben Monat auf VT2609-B02 Mannheim ( + kraftstoff_anfrage) — doppelt?",
+                "klickbar": false,
+                "oeffnenZeichen": false,
+                "titel": null
+              },
+              {
+                "i": 6,
+                "chip": "DOPPELT?",
+                "chipKlassen": "wchip red",
+                "prio": "wichtig",
+                "text": "verpflegung/kraftstoff · 200,00 € zweimal im selben Monat auf VT2609-B05 Darmstadt ( + kraftstoff_anfrage) — doppelt?",
+                "klickbar": false,
+                "oeffnenZeichen": false,
+                "titel": null
+              },
+              {
+                "i": 7,
+                "chip": "DOPPELT?",
+                "chipKlassen": "wchip red",
+                "prio": "wichtig",
+                "text": "psa_kleidung/kraftstoff · 200,00 € zweimal im selben Monat auf VT2609-B05 Darmstadt ( + kraftstoff_anfrage) — doppelt?",
+                "klickbar": false,
+                "oeffnenZeichen": false,
+                "titel": null
+              },
+              {
+                "i": 8,
+                "chip": "DOPPELT?",
+                "chipKlassen": "wchip red",
+                "prio": "wichtig",
+                "text": "frei/kraftstoff · 300,00 € zweimal im selben Monat auf VT2609-B07 Kaiserslautern ( + kraftstoff_anfrage) — doppelt?",
+                "klickbar": false,
+                "oeffnenZeichen": false,
+                "titel": null
+              },
+              {
+                "i": 9,
+                "chip": "DOPPELT?",
+                "chipKlassen": "wchip red",
+                "prio": "wichtig",
+                "text": "fremdleistung/kraftstoff · 500,00 € zweimal im selben Monat auf VT2609-B06 Nürnberg ( + kraftstoff_anfrage) — doppelt?",
+                "klickbar": false,
+                "oeffnenZeichen": false,
+                "titel": null
+              },
+              {
+                "i": 10,
+                "chip": "DOPPELT?",
+                "chipKlassen": "wchip red",
+                "prio": "wichtig",
+                "text": "material/kraftstoff · 300,00 € zweimal im selben Monat auf VT2609-B01 Frankfurt (material_ausgabe + kraftstoff_anfrage) — doppelt?",
+                "klickbar": false,
+                "oeffnenZeichen": false,
+                "titel": null
+              },
+              {
+                "i": 11,
+                "chip": "DOPPELT?",
+                "chipKlassen": "wchip red",
+                "prio": "wichtig",
+                "text": "material/kraftstoff · 300,00 € zweimal im selben Monat auf VT2609-B03 Karlsruhe (material_ausgabe + kraftstoff_anfrage) — doppelt?",
+                "klickbar": false,
+                "oeffnenZeichen": false,
+                "titel": null
+              },
+              {
+                "i": 12,
+                "chip": "DOPPELT?",
+                "chipKlassen": "wchip red",
+                "prio": "wichtig",
+                "text": "material/kraftstoff · 400,00 € zweimal im selben Monat auf VT2609-B06 Nürnberg (material_ausgabe + kraftstoff_anfrage) — doppelt?",
+                "klickbar": false,
+                "oeffnenZeichen": false,
+                "titel": null
+              },
+              {
+                "i": 13,
+                "chip": "DOPPELT?",
+                "chipKlassen": "wchip red",
+                "prio": "wichtig",
+                "text": "material/kraftstoff · 300,00 € zweimal im selben Monat auf VT2609-B07 Kaiserslautern (material_ausgabe + kraftstoff_anfrage) — doppelt?",
+                "klickbar": false,
+                "oeffnenZeichen": false,
+                "titel": null
+              }
+            ],
+            "wichtig": 14,
+            "info": 0,
+            "geoeffnet": false,
+            "bemerkung": "aucune alarme ne nomme une Baustelle du tableau : les lignes presentes sont globales ou orphelines, et l ecran a raison de ne leur donner aucun bouton (« une alerte globale reste un texte, sans faux bouton », l.593)",
+            "keine_eigene_entscheidung_auf_rot": "les ancres …-vorschlagen et …-korrigieren de ce lot ne posent aucune proposition sur une ligne rouge : ce silence n est pas de leur fait",
+            "rote_zeilen": [
+              "VT2609-B04 Saarbrücken: 1 OFFEN"
+            ],
+            "baustellen_im_tableau": [
+              "VT2609-B04 Saarbrücken",
+              "VT2609-B07 Kaiserslautern",
+              "VT2609-B02 Mannheim",
+              "VT2609-B05 Darmstadt",
+              "VT2609-B03 Karlsruhe",
+              "VT2609-B06 Nürnberg",
+              "VT2609-B01 Frankfurt"
+            ]
+          },
+          "grund": "",
+          "be": [
+            "statistiker-alarme"
+          ]
+        },
+        "geste:BE|statistiker|statistiker-pilotage": {
+          "statut": "PASS",
+          "lu": {
+            "vorbedingung": "aucune : aucune ligne n etait depliee",
+            "periode": "celle que l ecran portait",
+            "titel": "BAUSTELLEN-PILOTAGE — 🔴 1 · 🟠 0 · ⚪ 0 · 🟢 6",
+            "zeilen": 7,
+            "geoeffnet": "VT2609-B04 Saarbrücken",
+            "zeile": {
+              "i": 0,
+              "baustelle": "VT2609-B04 Saarbrücken",
+              "offen": false,
+              "erloes": 18500,
+              "kosten": 20571.32,
+              "ergebnis": -2071.32,
+              "marge": "-11,2 %",
+              "prognose": "—",
+              "status": "rot",
+              "statusWort": "ROT",
+              "statusGruende": "Marge -11,2 % unter 5 %",
+              "potenzial": "—",
+              "entscheidung": "1 OFFEN",
+              "entscheidungKlassen": "wchip blue"
+            },
+            "reihenfolge": {
+              "erwartet": "rot, orange, unvollstaendig, gruen",
+              "gesehen": [
+                "VT2609-B04 Saarbrücken: rot",
+                "VT2609-B07 Kaiserslautern: gruen",
+                "VT2609-B02 Mannheim: gruen",
+                "VT2609-B05 Darmstadt: gruen",
+                "VT2609-B03 Karlsruhe: gruen",
+                "VT2609-B06 Nürnberg: gruen",
+                "VT2609-B01 Frankfurt: gruen"
+              ],
+              "sortiert": true
+            },
+            "detail": {
+              "titel": "KOSTENSTRUKTUR & ERLÖSE — VT2609-B04 Saarbrücken",
+              "kennzahlen": [
+                "Deckungsbeitrag: -1355,32 €",
+                "Kosten je Schicht: 857,14 €",
+                "Kosten je Einsatztag: 1714,28 €",
+                "Erlös je Schicht: 770,83 €",
+                "Kosten je Mitarbeiterstunde: 87,12 €",
+                "Erlös je Mitarbeiterstunde: 78,35 €"
+              ],
+              "erloesstufen": [
+                "💰 Erlöse fakturiert: 18500,00 €",
+                "✅ davon eingegangen: 18500,00 €",
+                "⏳ offene Forderungen: 0,00 €"
+              ],
+              "kostenstruktur_zeilen": 6,
+              "ursachen": {
+                "titel": "URSACHEN — VT2609-B04 Saarbrücken",
+                "qualitaet": "DATENQUALITÄT: 70 %",
+                "zeilen": [
+                  "HAUPTURSACHE Sonstige: +2694,71 € über Plan — Median vergleichbarer Baustellen: 1029,06 € · strukturell",
+                  "NEBENURSACHE Unterkunft: +900,00 € über Plan — Median vergleichbarer Baustellen: 1000,00 € · strukturell"
+                ],
+                "leer": false
+              },
+              "entscheidungscenter": {
+                "titel": "ENTSCHEIDUNGSCENTER (1)",
+                "leer": false,
+                "vorschlagKnopf": true,
+                "neuFormOffen": false
+              },
+              "simulation": {
+                "titel": "SIMULATION — ändert NIE die echten Daten",
+                "simOffen": false
+              }
+            }
+          },
+          "grund": "",
+          "be": [
+            "statistiker-pilotage"
+          ]
+        },
+        "geste:BE|statistiker|statistiker-entscheidung-vorschlagen": {
+          "statut": "PASS",
+          "lu": {
+            "vorbedingung": "la ligne « VT2609-B07 Kaiserslautern » (statut gruen) a ete depliee ; 0 decision(s) y vivaient deja, aucune n a ete touchee",
+            "warum_diese_zeile": "la cible n est pas la premiere ligne rouge : une proposition y eteindrait l alarme « rot ohne Entscheidung » pour toujours. Ligne retenue : « VT2609-B07 Kaiserslautern » (statut gruen, colonne Entscheidung « — »)",
+            "baustelle": "VT2609-B07 Kaiserslautern",
+            "gepostet": {
+              "problem": "BE-ST2 Prüfung der Funktion « Entscheidung vorschlagen » (2026-10-07)",
+              "massnahme": "BE-ST2 Maßnahme 2026-10-07 #1",
+              "verantwortlich": "BE-ST2 Statistiker (BE-Lauf)",
+              "bereich": "sonstiges",
+              "potenzialKosten": "10",
+              "vertrauen": "niedrig",
+              "frist": "2026-10-31"
+            },
+            "in_den_feldern_gelesen": {
+              "massnahme": "BE-ST2 Maßnahme 2026-10-07 #1",
+              "frist": "2026-10-31"
+            },
+            "bereiche_im_formular": [
+              "lohn",
+              "kraftstoff",
+              "fuhrpark",
+              "unterkunft",
+              "material",
+              "erloes",
+              "sonstiges"
+            ],
+            "pastille": "blue (VORGESCHLAGEN)",
+            "potenzial_chip_10_eur": true,
+            "chips": [
+              "VORGESCHLAGEN",
+              "POTENZIAL: 10,00 €"
+            ],
+            "fakten": [
+              "❗ BE-ST2 Prüfung der Funktion « Entscheidung vorschlagen » (2026-10-07)",
+              "👤 BE-ST2 Statistiker (BE-Lauf)",
+              "📅 2026-10-31",
+              "🧩 sonstiges",
+              "🎯 Vertrauen: niedrig"
+            ],
+            "zaehler": {
+              "vorher": 0,
+              "nachher": 1
+            },
+            "nach_neuladen": {
+              "massnahme": "BE-ST2 Maßnahme 2026-10-07 #1",
+              "pastille": "blue (VORGESCHLAGEN)",
+              "fakten": [
+                "❗ BE-ST2 Prüfung der Funktion « Entscheidung vorschlagen » (2026-10-07)",
+                "👤 BE-ST2 Statistiker (BE-Lauf)",
+                "📅 2026-10-31",
+                "🧩 sonstiges",
+                "🎯 Vertrauen: niedrig"
+              ]
+            },
+            "pilotage_spalte_entscheidung": {
+              "vorher": "—",
+              "nachher": "1 OFFEN"
+            },
+            "cloche": "le domaine « sonstiges » adresse la cloche a l einsatzleiter (BEREICH_DROLE, entscheidungen.js l.78-79) ; le titre porte le nom de la Baustelle",
+            "bleibt_im_monde": "une proposition ne disparait jamais et le Statistiker n a pas le domaine « entscheidung » pour la refuser : elle reste, marquee BE-ST2 et datee",
+            "wartezeit_s": 2.1
+          },
+          "grund": "",
+          "be": [
+            "statistiker-entscheidung-vorschlagen"
+          ]
+        },
+        "geste:BE|statistiker|statistiker-entscheidung-korrigieren": {
+          "statut": "BLOCKED",
+          "lu": {
+            "baustelle": "VT2609-B07 Kaiserslautern",
+            "recht_gelesen_auf": "VT2609-B07 Kaiserslautern",
+            "bloc_der_rechte": "WirtschaftCockpit.jsx l.735 : `{darfEntscheiden && <div className=\"uk-akt no-print\">…}` — le bouton « ✏ Vorschlag korrigieren » (l.747-752) vit DANS ce bloc",
+            "matrice": "roles.js l.855 : domaine « entscheidung » = master, chefin, teamleiter — le statistiker n y est pas",
+            "karten": [
+              {
+                "massnahme": "BE-ST2 Maßnahme 2026-10-07 #1",
+                "pastille": "blue",
+                "knoepfe": [],
+                "hinweis": "Nur Geschäftsführung, Administrator und Teamleiter bewegen eine Entscheidung."
+              }
+            ]
+          },
+          "grund": "l ecran n offre le bloc d actions sur AUCUNE Entscheidung : le bouton « ✏ Vorschlag korrigieren » est rendu dans `{darfEntscheiden && …}` (darfSchreiben(\"entscheidung\", drole)), et le domaine « entscheidung » n est pas accorde au statistiker (roles.js l.855). La porte `entscheidungRepository.korrigieren`, elle, n exige aucun droit : c est l ecran qui ferme. La fiche decrit pourtant une fonction DU statistiker (« une faute de frappe dans une proposition qu il vient de faire »). Defaut de l application, releve au rapport, non corrige ici — et la recette ne fabrique AUCUNE proposition, puisqu elle ne pourrait ni la corriger ni la retirer",
+          "be": [
+            "statistiker-entscheidung-korrigieren"
+          ]
+        },
+        "geste:BE|statistiker|statistiker-wirtschaftsregeln-aendern": {
+          "statut": "PASS",
+          "lu": {
+            "regeln_vorher": [
+              "🟢 Grün ab Marge: 12 %",
+              "🟠 Orange ab Marge: 5 %",
+              "📊 Qualitäts-Schwelle: 70 %",
+              "🗂 Verwaltungskosten: 2 % vom Erlös"
+            ],
+            "werte_vorher_aus_dem_formular": {
+              "margeGruen": 12,
+              "margeOrange": 5,
+              "qualitaetMin": 70,
+              "verwaltungWert": 2,
+              "verwaltungMethode": "prozent_erloes"
+            },
+            "panel_rundet_den_gruen_schwellwert": false,
+            "geaendert": {
+              "feld": "margeGruen",
+              "von": 12,
+              "auf": 12.5
+            },
+            "unveraendert": {
+              "margeOrange": 5,
+              "qualitaetMin": 70,
+              "verwaltungMethode": "prozent_erloes",
+              "verwaltungWert": 2
+            },
+            "panneau_nach_dem_speichern": [
+              "🟢 Grün ab Marge: 12,5 %",
+              "🟠 Orange ab Marge: 5 %",
+              "📊 Qualitäts-Schwelle: 70 %",
+              "🗂 Verwaltungskosten: 2 % vom Erlös"
+            ],
+            "toasts": "ok: Regeln gespeichert ✓",
+            "nach_neuladen": [
+              "🟢 Grün ab Marge: 12,5 %",
+              "🟠 Orange ab Marge: 5 %",
+              "📊 Qualitäts-Schwelle: 70 %",
+              "🗂 Verwaltungskosten: 2 % vom Erlös"
+            ],
+            "warum_nur_gruen": "abaisser « Orange ab Marge » repeindrait des Baustellen en rouge, et une Baustelle rouge sans Entscheidung envoie une cloche « wichtig » a la GF et au Statistiker (§P) ; monter le vert ne cree aucune alarme",
+            "schreibungen": {
+              "ok": true,
+              "sekunden": 0,
+              "inFlight": 0
+            },
+            "wiederherstellung": {
+              "auf": 12,
+              "gelesen_im_formular": {
+                "margeGruen": 12,
+                "margeOrange": 5,
+                "qualitaetMin": 70,
+                "verwaltungWert": 2,
+                "verwaltungMethode": "prozent_erloes"
+              },
+              "vollstaendig": true
+            }
+          },
+          "grund": "",
+          "be": [
+            "statistiker-wirtschaftsregeln-aendern"
+          ]
+        },
+        "geste:BE|statistiker|statistiker-wirtschaftsregeln-reset": {
+          "statut": "PASS",
+          "lu": {
+            "vorbedingung": "aucune : les cinq reglages differaient deja du standard de la maison (Grün 12 % / Orange 5 % / Qualität 70 % / Verwaltung « prozent_erloes » 2 contre 12 / 5 / 70 / « keine » 0)",
+            "standard_des_hauses": {
+              "margeGruen": 12,
+              "margeOrange": 5,
+              "qualitaetMin": 70,
+              "verwaltungMethode": "keine",
+              "verwaltungWert": 0
+            },
+            "werte_vorher_aus_dem_formular": {
+              "margeGruen": 12,
+              "margeOrange": 5,
+              "qualitaetMin": 70,
+              "verwaltungWert": 2,
+              "verwaltungMethode": "prozent_erloes"
+            },
+            "ecart_fabrique": null,
+            "regeln_vor_dem_retour": [
+              "🟢 Grün ab Marge: 12 %",
+              "🟠 Orange ab Marge: 5 %",
+              "📊 Qualitäts-Schwelle: 70 %",
+              "🗂 Verwaltungskosten: 2 % vom Erlös"
+            ],
+            "frage": {
+              "titel": "Wirtschafts-Regeln auf Standard zurücksetzen?",
+              "zeichen": "🗑",
+              "text": "Grün ab Marge: 12 % · Orange ab Marge: 5 % · Qualitäts-Schwelle: 70 %",
+              "details": "Die vier Schwellen werden mit dem Haus-Standard überschrieben. Das Überschreiben ist endgültig: der alte Stand steht nur noch im Verlauf und müsste von Hand neu eingegeben werden.",
+              "eingabe_pflicht": true,
+              "zeigt_die_aktuellen_werte": true
+            },
+            "grund_gepostet": "BE-ST2 Wirtschafts-Regeln auf Standard 2026-10-07 — Nachweis der Funktion (BE-Lauf statistiker Los 2)",
+            "regeln_nachher": [
+              "🟢 Grün ab Marge: 12 %",
+              "🟠 Orange ab Marge: 5 %",
+              "📊 Qualitäts-Schwelle: 70 %",
+              "🗂 Verwaltungskosten: 2 % vom Erlös"
+            ],
+            "nach_neuladen": [
+              "🟢 Grün ab Marge: 12 %",
+              "🟠 Orange ab Marge: 5 %",
+              "📊 Qualitäts-Schwelle: 70 %",
+              "🗂 Verwaltungskosten: keine"
+            ],
+            "fuenf_werte_nach_dem_retour": {
+              "margeGruen": 12,
+              "margeOrange": 5,
+              "qualitaetMin": 70,
+              "verwaltungWert": 0,
+              "verwaltungMethode": "keine"
+            },
+            "toasts": "",
+            "cloche": "la porte envoie « Wirtschafts-Regeln auf Standard zurückgesetzt » a dispo:statistiker ET dispo:chefin (STATISTIK_ALARM_EMPFAENGER) ; elle n est pas relisible sous ce profil depuis cet ecran",
+            "nicht_wiederherstellbar": "`prognoseHorizontTage` : l effacement l emporte comme le reste, aucun champ de l ecran ne le rend et aucune photographie ne peut le relever. Il n est lu nulle part dans le code (seule autre occurrence : le semis de la demo-monde), la perte est donc inerte — mais elle est reelle et se nomme ici",
+            "wartezeit_s": 0,
+            "wiederherstellung": {
+              "noetig": true,
+              "gefunden": {
+                "margeGruen": 12,
+                "margeOrange": 5,
+                "qualitaetMin": 70,
+                "verwaltungWert": 2,
+                "verwaltungMethode": "prozent_erloes"
+              },
+              "gelesen_im_formular": {
+                "margeGruen": 12,
+                "margeOrange": 5,
+                "qualitaetMin": 70,
+                "verwaltungWert": 2,
+                "verwaltungMethode": "prozent_erloes"
+              },
+              "vollstaendig": true,
+              "bemerkung": "les cinq reglages trouves dans le monde — les trois seuils, la Verwaltungs-Methode et son montant — ont ete reposes par « ✏ Regeln ändern »"
+            }
+          },
+          "grund": "",
+          "be": [
+            "statistiker-wirtschaftsregeln-reset"
+          ]
+        },
+        "geste:BE|statistiker|statistiker-simulation": {
+          "statut": "PASS",
+          "lu": {
+            "baustelle": "VT2609-B04 Saarbrücken",
+            "massnahme": "BE-ST2 Simulation · 100 € · Ersparnis (Kosten −) · sonstiges",
+            "vorher_eur": -2071.32,
+            "nachher_eur": -1971.32,
+            "rechnung": "-2071.32 + 100 = -1971.32",
+            "vorher_text": "vorher: -2071,32 € (-11,2 %)",
+            "nachher_text": "→ nachher: -1971,32 € (-10,7 %)",
+            "status_nachher": "rot (ROT)",
+            "schritte": [
+              "1 BE-ST2 Simulation → -1971,32 € · -10,7 % · Rot"
+            ],
+            "module": "🧩 betroffene Module: sonstiges ⚠ operative Risiken vor der Umsetzung mit den Verantwortlichen prüfen",
+            "stimmt_mit_pilotage_zeile": true,
+            "nichts_geschrieben": {
+              "zeile_vorher": {
+                "ergebnis": -2071.32,
+                "kosten": 20571.32,
+                "erloes": 18500
+              },
+              "zeile_nach_neuladen": {
+                "ergebnis": -2071.32,
+                "kosten": 20571.32,
+                "erloes": 18500
+              },
+              "schreibungen_vor_dem_neuladen": {
+                "ok": true,
+                "sekunden": 9.6,
+                "inFlight": 0
+              }
+            },
+            "liste_nach_neuladen_leer": true
+          },
+          "grund": "",
+          "be": [
+            "statistiker-simulation"
+          ]
+        },
+        "geste:BE|statistiker|statistiker-eigene-kosten-erfassen": {
+          "statut": "PASS",
+          "lu": {
+            "vorbedingung": "14 position(s) vivaient deja dans 📋 EIGENE KOSTEN, aucune n a ete touchee",
+            "formular_im_neuzustand": {
+              "korrektur_modus_am_anfang": false,
+              "zurueckgesetzt": false,
+              "bemerkung": "« Speichern » n a ouvert aucune boite de question : c est la preuve qu aucun identifiant n etait charge et que la position a ete CREEE"
+            },
+            "gepostet": {
+              "kategorie": "fremdleistung",
+              "bezeichnung": "BE-ST2 Fremdleistung 2026-10-07 #1",
+              "betrag": "1,00 €",
+              "datum": "2026-10-07",
+              "baustelle": "VT2609-B01 Frankfurt",
+              "verteilung": "direkt",
+              "rhythmus": "einmalig"
+            },
+            "warum_fremdleistung": "categorie hors paie (lib/lohn.js#LOHN_KOSTEN_KATEGORIEN) : la serrure du mois clos ne la ferme pas, et la date est en octobre de toute facon",
+            "karte": {
+              "titel": "💶 BE-ST2 Fremdleistung 2026-10-07 #1",
+              "chip": "1,00 €",
+              "kategorie": "Fremdleistung",
+              "datum": "📅 07.10.26",
+              "wirkung": "🎯 VT2609-B01 Frankfurt",
+              "rhythmus": null
+            },
+            "betrag_gelesen": "1,00 €",
+            "zaehler": {
+              "vorher": 14,
+              "nachher": 15
+            },
+            "toasts": "",
+            "nach_neuladen": {
+              "titel": "💶 BE-ST2 Fremdleistung 2026-10-07 #1",
+              "chip": "1,00 €",
+              "wirkung": "🎯 VT2609-B01 Frankfurt"
+            },
+            "bleibt_im_monde": "la position reste en place : elle est la preuve du geste, et son effacement appartient a l ancre statistiker-eigene-kosten-loeschen (lot 3)",
+            "wartezeit_s": 3.8
+          },
+          "grund": "",
+          "be": [
+            "statistiker-eigene-kosten-erfassen"
+          ]
+        },
+        "geste:BE|statistiker|statistiker-eigene-kosten-korrigieren": {
+          "statut": "PASS",
+          "lu": {
+            "vorbedingung": "aucune : une position de ce lot attendait deja sa correction",
+            "position": "BE-ST2 Fremdleistung 2026-10-07 #1",
+            "betrag_vorher": "1,00 €",
+            "betrag_nachher": "1,50 €",
+            "formular_vorbefuellt": {
+              "bezeichnung": "BE-ST2 Fremdleistung 2026-10-07 #1",
+              "betrag": "1",
+              "datum": "2026-10-07",
+              "korrektur_modus": true,
+              "knopf": "✏ Korrektur speichern"
+            },
+            "frage": {
+              "titel": "Grund der Korrektur? (Pflicht)",
+              "text": "Der Betrag ist bereits in der Rentabilität. Die Korrektur bleibt im Verlauf sichtbar.",
+              "eingabe_pflicht": true
+            },
+            "grund_gepostet": "BE-ST2 Korrektur des Betrags 2026-10-07 — Nachweis der Funktion (BE-Lauf statistiker Los 2)",
+            "verschmelzung": {
+              "karten_vorher": 15,
+              "karten_nachher": 15,
+              "bemerkung": "le nombre de positions n a pas bouge : la porte a fusionne sur le meme id, elle n a pas ajoute de ligne"
+            },
+            "datum_unveraendert": {
+              "vorher": "📅 07.10.26",
+              "nachher": "📅 07.10.26"
+            },
+            "wirkung_unveraendert": {
+              "vorher": "🎯 VT2609-B01 Frankfurt",
+              "nachher": "🎯 VT2609-B01 Frankfurt"
+            },
+            "toasts": "ok: Position im Formular geöffnet — oben korrigieren.",
+            "nach_neuladen": {
+              "titel": "💶 BE-ST2 Fremdleistung 2026-10-07 #1",
+              "chip": "1,50 €"
+            },
+            "wartezeit_s": 3.6
+          },
+          "grund": "",
+          "be": [
+            "statistiker-eigene-kosten-korrigieren"
+          ]
+        },
+        "geste:BE|statistiker|statistiker-eigene-kosten-loeschen": {
+          "statut": "PASS",
+          "lu": {
+            "position": "BE-ST3 Loeschen",
+            "vorbedingung": [
+              "fabriquee a l ecran (1,00 €, sans Baustelle)"
+            ],
+            "karteVorher": {
+              "i": 15,
+              "titel": "💶 BE-ST3 Loeschen",
+              "klassen": "kf-item blau",
+              "chip": "1,00 €",
+              "chipKlassen": "kf-chip blau",
+              "zeilen": [
+                "Verwaltung",
+                "📅 07.10.26",
+                "∅ Nicht umlegen (Gemeinkosten, keine Baustelle)"
+              ],
+              "fuss": null,
+              "knoepfe": [
+                {
+                  "text": "✏ Bearbeiten",
+                  "klassen": "btn sm",
+                  "aus": false
+                },
+                {
+                  "text": "Löschen",
+                  "klassen": "btn ghost sm",
+                  "aus": false
+                }
+              ]
+            },
+            "frage": {
+              "titel": "Diese Kostenposition löschen?",
+              "text": "BE-ST3 Loeschen · 1,00 € · 07.10.26",
+              "details": "Die Position verlässt die Rentabilität. Sie bleibt im Papierkorb und kann mit Grund zurückgeholt werden.",
+              "motivPflicht": true,
+              "nenntBetrag": true
+            },
+            "karteImPapierkorb": {
+              "i": 0,
+              "titel": "🗑 BE-ST3 Loeschen",
+              "klassen": "kf-item st-papierkorb",
+              "chip": "1,00 €",
+              "chipKlassen": "kf-chip grau",
+              "zeilen": [
+                "Verwaltung",
+                "📅 07.10.26",
+                "🎯 Pauschal / global"
+              ],
+              "fuss": "👤 Statistiker · 07.10.26 · BE-Lauf statistiker Los 3 · Eigene Kosten löschen · Nachweis der Funktion",
+              "knoepfe": [
+                {
+                  "text": "↩ Wiederherstellen",
+                  "klassen": "btn ok sm",
+                  "aus": false
+                }
+              ]
+            },
+            "korbFuss": "👤 Statistiker · 07.10.26 · BE-Lauf statistiker Los 3 · Eigene Kosten löschen · Nachweis der Funktion",
+            "betragImPapierkorb": true,
+            "papierkorbVorher": null,
+            "papierkorbNachher": {
+              "titel": "PAPIERKORB — GELÖSCHTE EIGENE KOSTEN (1)",
+              "zahl": 1
+            },
+            "toasts": "Kosten erfasst",
+            "schreibungen": {
+              "ok": true,
+              "sekunden": 8.7,
+              "inFlight": 0
+            },
+            "gewartet_s": 19,
+            "hinterlassen": "« BE-ST3 Loeschen » reste dans 🗑 PAPIERKORB (objet fabrique par ce lot, 1,00 €, sans Baustelle et « nicht umlegen »)"
+          },
+          "grund": "",
+          "be": [
+            "statistiker-eigene-kosten-loeschen"
+          ]
+        },
+        "geste:BE|statistiker|statistiker-eigene-kosten-wiederherstellen": {
+          "statut": "PASS",
+          "lu": {
+            "position": "BE-ST3 Zurueck",
+            "vorbedingung": [
+              "fabriquee a l ecran (1,00 €, sans Baustelle)",
+              "mise a la corbeille (position fabriquee par ce lot)"
+            ],
+            "karteImPapierkorb": {
+              "i": 1,
+              "titel": "🗑 BE-ST3 Zurueck",
+              "klassen": "kf-item st-papierkorb",
+              "chip": "1,00 €",
+              "chipKlassen": "kf-chip grau",
+              "zeilen": [
+                "Verwaltung",
+                "📅 07.10.26",
+                "🎯 Pauschal / global"
+              ],
+              "fuss": "👤 Statistiker · 07.10.26 · BE-Lauf statistiker Los 3 · Vorbedingung — eigene Prüfposition in den Papierkorb · Nachweis der Funktion",
+              "knoepfe": [
+                {
+                  "text": "↩ Wiederherstellen",
+                  "klassen": "btn ok sm",
+                  "aus": false
+                }
+              ]
+            },
+            "karteVorLoeschung": {
+              "i": 15,
+              "titel": "💶 BE-ST3 Zurueck",
+              "klassen": "kf-item blau",
+              "chip": "1,00 €",
+              "chipKlassen": "kf-chip blau",
+              "zeilen": [
+                "Verwaltung",
+                "📅 07.10.26",
+                "∅ Nicht umlegen (Gemeinkosten, keine Baustelle)"
+              ],
+              "fuss": null,
+              "knoepfe": [
+                {
+                  "text": "✏ Bearbeiten",
+                  "klassen": "btn sm",
+                  "aus": false
+                },
+                {
+                  "text": "Löschen",
+                  "klassen": "btn ghost sm",
+                  "aus": false
+                }
+              ]
+            },
+            "frage": {
+              "titel": "Position wiederherstellen?",
+              "text": "BE-ST3 Zurueck · 1,00 €",
+              "details": "Der Betrag zählt wieder in der Rentabilität mit.",
+              "motivPflicht": true,
+              "nenntBetrag": true
+            },
+            "karteZurueck": {
+              "i": 15,
+              "titel": "💶 BE-ST3 Zurueck",
+              "klassen": "kf-item blau",
+              "chip": "1,00 €",
+              "chipKlassen": "kf-chip blau",
+              "zeilen": [
+                "Verwaltung",
+                "📅 07.10.26",
+                "∅ Nicht umlegen (Gemeinkosten, keine Baustelle)"
+              ],
+              "fuss": null,
+              "knoepfe": [
+                {
+                  "text": "✏ Bearbeiten",
+                  "klassen": "btn sm",
+                  "aus": false
+                },
+                {
+                  "text": "Löschen",
+                  "klassen": "btn ghost sm",
+                  "aus": false
+                }
+              ]
+            },
+            "betragZurueck": true,
+            "zeilenGleich": true,
+            "vergleichVollstaendig": true,
+            "ausPapierkorbVerschwunden": true,
+            "zuordnungNachRueckgabe": {
+              "gemessen": true,
+              "titel": "💶 BE-ST3 Zurueck",
+              "chip": "Vorschlag offen",
+              "chipKlassen": "kf-chip grau",
+              "zeilen": [
+                "1,00 €",
+                "Verwaltung",
+                "📅 07.10.26",
+                "↗ Statistiker (selbst)"
+              ]
+            },
+            "eigeneVorher": {
+              "titel": "EIGENE KOSTEN (15)",
+              "zahl": 15
+            },
+            "eigeneNachher": {
+              "titel": "EIGENE KOSTEN (16)",
+              "zahl": 16
+            },
+            "toasts": "Kosten erfasst | Gelöscht — im Papierkorb",
+            "schreibungen": {
+              "ok": true,
+              "sekunden": 12.7,
+              "inFlight": 0
+            },
+            "gewartet_s": 20.2,
+            "hinterlassen": "« BE-ST3 Zurueck » reste dans 📋 EIGENE KOSTEN (objet fabrique par ce lot, 1,00 €, sans Baustelle et « nicht umlegen » : il ne compte dans la rentabilite d aucun chantier)"
+          },
+          "grund": "",
+          "be": [
+            "statistiker-eigene-kosten-wiederherstellen"
+          ]
+        },
+        "geste:BE|statistiker|statistiker-remontees": {
+          "statut": "PASS",
+          "lu": {
+            "sektion": {
+              "titel": "KOSTEN AUS DEN ABTEILUNGEN (42)",
+              "zahl": 42,
+              "leer": false
+            },
+            "hinweis": "Von der Verwaltung erfasste Kosten (Steuern, PSA, Verpflegung, Ausbildung, Leasing …) — hier nur zur Ansicht; Zuordnung im Reiter Kosten-Zuordnung.",
+            "kartenGelesen": 42,
+            "aktionsknoepfe": 0,
+            "nurLesen": true,
+            "beispiele": [
+              {
+                "titel": "💶 Verpflegung B06",
+                "betrag": "1200,00 €",
+                "zeilen": [
+                  "Verpflegung",
+                  "📅 30.09.26",
+                  "🎯 VT2609-B06 Nürnberg"
+                ]
+              },
+              {
+                "titel": "💶 Ausbildung B06",
+                "betrag": "440,00 €",
+                "zeilen": [
+                  "Ausbildung",
+                  "📅 05.10.26",
+                  "🎯 VT2609-B06 Nürnberg"
+                ]
+              },
+              {
+                "titel": "💶 Leasing Container B06",
+                "betrag": "300,00 €",
+                "zeilen": [
+                  "Leasing (Fahrzeuge)",
+                  "📅 01.10.26",
+                  "🎯 VT2609-B06 Nürnberg"
+                ]
+              },
+              {
+                "titel": "💶 Sonstiges B06",
+                "betrag": "250,00 €",
+                "zeilen": [
+                  "Freie Kategorie",
+                  "📅 06.10.26",
+                  "🎯 VT2609-B06 Nürnberg"
+                ]
+              },
+              {
+                "titel": "💶 Verpflegung B04",
+                "betrag": "600,00 €",
+                "zeilen": [
+                  "Verpflegung",
+                  "📅 30.09.26",
+                  "🎯 VT2609-B04 Saarbrücken"
+                ]
+              },
+              {
+                "titel": "💶 Ausbildung B04",
+                "betrag": "400,00 €",
+                "zeilen": [
+                  "Ausbildung",
+                  "📅 05.10.26",
+                  "🎯 VT2609-B04 Saarbrücken"
+                ]
+              },
+              {
+                "titel": "💶 Unterkunft Sonderkosten B04",
+                "betrag": "400,00 €",
+                "zeilen": [
+                  "Unterkunft",
+                  "📅 02.10.26",
+                  "🎯 VT2609-B04 Saarbrücken"
+                ]
+              },
+              {
+                "titel": "💶 PSA & Kleidung B04",
+                "betrag": "200,00 €",
+                "zeilen": [
+                  "PSA & Kleidung",
+                  "📅 06.10.26",
+                  "🎯 VT2609-B04 Saarbrücken"
+                ]
+              }
+            ],
+            "abgleichMitZuordnung": {
+              "gemessen": true,
+              "karten": 131,
+              "fehlende": 0,
+              "alleWiedergefunden": true
+            },
+            "zuordnung": {
+              "karten": 131,
+              "quellen": [
+                "Statistiker (selbst)",
+                "Verwaltung",
+                "Kraftstoff",
+                "Material",
+                "Unterkunft",
+                "Fuhrpark"
+              ]
+            },
+            "n414": {
+              "anwendbar": true,
+              "erfuellt": true,
+              "quellen": [
+                "Statistiker (selbst)",
+                "Verwaltung",
+                "Kraftstoff",
+                "Material",
+                "Unterkunft",
+                "Fuhrpark"
+              ]
+            }
+          },
+          "grund": "",
+          "be": [
+            "statistiker-remontees"
+          ]
+        },
+        "geste:BE|statistiker|statistiker-defizit": {
+          "statut": "PASS",
+          "lu": {
+            "weg": "carte de la liste 🚨 (le geste de la fiche)",
+            "baustelle": "VT2609-B04 Saarbrücken",
+            "vorherGewaehlt": "VT2609-B07 Kaiserslautern",
+            "zweiterNachweis": "classe « on » de la carte 🚨 (peinte par React depuis l etat `sel`)",
+            "verdictVorher": "✅ Profitabel — Gewinn 5563,60 € (Marge 29,8 %) Vergleich mit 1 Baustellen desselben Kunden",
+            "zeichenGeprueft": 7,
+            "zeichenVerletzungen": 0,
+            "uebersicht": {
+              "chips": [
+                "Netto-Ergebnis: 52173,50 €",
+                "Gesamt-Fehlbetrag: -2071,32 €",
+                "defizitär: 1",
+                "profitabel: 6",
+                "Ø Marge: 27,6 %",
+                "Saarbahn GmbH",
+                "-2071,32 €"
+              ],
+              "defizitaere": 1,
+              "leer": false
+            },
+            "verdict": {
+              "text": "⚠️ Defizitär — Fehlbetrag 2071,32 € (Erlös 18500,00 € − Kosten 20571,32 €) Vergleich mit 6 Baustellen",
+              "klassen": "st-verdict neg"
+            },
+            "verdictZweig": "defizitär",
+            "gewinnDerZeile": -2071.32,
+            "posten": [
+              {
+                "posten": "Lohn",
+                "betrag": "11911,60 €",
+                "anteil": "57.9 %",
+                "median": "13949,20 €",
+                "abweichung": "-2037,60 € (-14.6 %)",
+                "ueber": false
+              },
+              {
+                "posten": "Sonstige",
+                "betrag": "3723,77 €",
+                "anteil": "18.1 %",
+                "median": "1029,81 €",
+                "abweichung": "+2693,97 € (+261.6 %)",
+                "ueber": true
+              },
+              {
+                "posten": "Unterkunft",
+                "betrag": "1900,00 €",
+                "anteil": "9.2 %",
+                "median": "1000,00 €",
+                "abweichung": "+900,00 € (+90 %)",
+                "ueber": true
+              },
+              {
+                "posten": "Kraftstoff",
+                "betrag": "1200,00 €",
+                "anteil": "5.8 %",
+                "median": "1200,00 €",
+                "abweichung": "0,00 € (0 %)",
+                "ueber": false
+              },
+              {
+                "posten": "Kfz",
+                "betrag": "1019,81 €",
+                "anteil": "5 %",
+                "median": "1194,89 €",
+                "abweichung": "-175,08 € (-14.7 %)",
+                "ueber": false
+              },
+              {
+                "posten": "Material",
+                "betrag": "816,14 €",
+                "anteil": "4 %",
+                "median": "1073,87 €",
+                "abweichung": "-257,73 € (-24 %)",
+                "ueber": false
+              }
+            ],
+            "postenUeberMedian": [
+              "Sonstige",
+              "Unterkunft"
+            ],
+            "massnahmen": [
+              {
+                "text": "💡 Sonstige liegt 261.6 % über dem Median (1.029,81 €) vergleichbarer Baustellen — Senkung um 2.693,97 € bringt näher zum Break-even. Größter Anteil: Fremdleistung (2.400,00 €).",
+                "betrag": "2693,97 €"
+              },
+              {
+                "text": "💡 Unterkunft liegt 90 % über dem Median (1.000,00 €) vergleichbarer Baustellen — Senkung um 900,00 € bringt näher zum Break-even. Größter Anteil: Unterkunft & Miete (1.900,00 €).",
+                "betrag": "900,00 €"
+              }
+            ],
+            "keineHebel": false,
+            "periode": "2026",
+            "nurLesen": true
+          },
+          "grund": "",
+          "be": [
+            "statistiker-defizit"
+          ]
+        },
+        "navi_wahl_steuerung_kosten_erl_se": {
+          "wo": "data-view",
+          "imGruppe": 2,
+          "imMenu": 17
+        },
+        "geste:BE|statistiker|statistiker-finanzen-rechnung": {
+          "statut": "BLOCKED",
+          "lu": {
+            "schirm": "Kosten & Erlöse",
+            "reiter": [
+              {
+                "text": "Baustellen",
+                "on": true
+              },
+              {
+                "text": "Überblick",
+                "on": false
+              },
+              {
+                "text": "Zeit & Trend",
+                "on": false
+              },
+              {
+                "text": "Rentabilität",
+                "on": false
+              },
+              {
+                "text": "Bericht",
+                "on": false
+              },
+              {
+                "text": "Stammdaten",
+                "on": false
+              }
+            ],
+            "kpis": [
+              "54 BAUSTELLEN IN DER PERIODE",
+              "52 MIT ERLÖS",
+              "2 NOCH OHNE ERLÖS",
+              "83217,04 € ERLÖS DER PERIODE"
+            ],
+            "baustellenKarten": 54,
+            "karte": {
+              "titel": "VT2609-B01 Frankfurt",
+              "kopf": "05.10-11.10.26 · 05.10.26–05.10.26 · DB InfraGO · RB Mitte · A-VT2609-9001 · 5.5 h",
+              "chips": [
+                "⬇ 807,17 €",
+                "⬆ 0,00 €",
+                "GEWINN 807,17 €"
+              ],
+              "storno": null,
+              "kastenFeld": {
+                "da": true,
+                "wert": "",
+                "platzhalter": "z. B. 26001",
+                "aus": false
+              },
+              "registerChip": [],
+              "vorschlaege": [
+                "Vorschlag: Nr. RE-VT2609-9001 (34400,00 €) übernehmen"
+              ],
+              "manuellZeile": "2 · Manuell: Betrag für Einsatzzeitraum eintragen …",
+              "manuellKnopf": true,
+              "tage": 1
+            },
+            "manuellesFormular": {
+              "eingaben": [
+                {
+                  "typ": "text",
+                  "marke": "Rechnungs-Nr."
+                },
+                {
+                  "typ": "number",
+                  "marke": "Betrag € netto"
+                },
+                {
+                  "typ": "date",
+                  "marke": "Zeitraum von"
+                },
+                {
+                  "typ": "date",
+                  "marke": "Zeitraum bis"
+                },
+                {
+                  "typ": "checkbox",
+                  "marke": ""
+                }
+              ],
+              "knoepfe": [
+                "speichern ✓",
+                "abbrechen"
+              ]
+            },
+            "formularGeschlossen": {
+              "ok": true,
+              "geklickt": true,
+              "knoepfe": [
+                {
+                  "text": "speichern ✓",
+                  "stil": ""
+                },
+                {
+                  "text": "abbrechen",
+                  "stil": "color: rgb(95, 101, 111);"
+                }
+              ],
+              "label": "abbrechen",
+              "formularNochOffen": false
+            },
+            "voieAutomatisch": {
+              "da": true,
+              "wert": "",
+              "platzhalter": "z. B. 26001",
+              "aus": false
+            },
+            "voieManuell": {
+              "knopf": true,
+              "geoeffnet": true
+            }
+          },
+          "grund": "les deux voies du titre sont a l ecran et ouvertes a ce profil, mais aucune des deux n est jouable sans toucher au monde : `setKasten` comme la saisie manuelle appellent `reSync` (App.jsx l.11676-11681), qui RECALCULE la croix « RE » de chaque jour du Kasten a partir des seules factures qui le couvrent, et la RETIRE aux jours qu aucune facture ne couvre. Les Kasten de la campagne VT2609 portent quatorze jours de croix RE posees par le module LN ; le retrait de notre propre saisie ne les reposerait pas, et le Statistiker n a pas la vue `ln` pour les relever avant le geste. La recette refuse donc d ecrire plutot que de payer un vert avec des donnees de test detruites (ordre du 13.09). Ce qui manque au pupitre pour la jouer : un releve des croix RE du bloc avant le geste, ou un compte qui porte a la fois `finanzen` et `ln`.",
+          "be": [
+            "statistiker-finanzen-rechnung"
+          ]
+        },
+        "navi_wahl_planung_wochenbilanz": {
+          "wo": "data-view",
+          "imGruppe": 5,
+          "imMenu": 17
+        },
+        "geste:BE|statistiker|statistiker-bilanz": {
+          "statut": "PASS",
+          "lu": {
+            "bloecke": [
+              {
+                "n": "01",
+                "t": "WOCHENÜBERSICHT"
+              },
+              {
+                "n": "02",
+                "t": "STUNDEN PRO FUNKTION"
+              },
+              {
+                "n": "03",
+                "t": "MITARBEITER DER WOCHE (ABGERECHNET ALS)"
+              },
+              {
+                "n": "04",
+                "t": "AUTO · KRAFTSTOFF"
+              },
+              {
+                "n": "05",
+                "t": "ALLE EINSÄTZE PRO TAG (ABGERECHNET ALS)"
+              },
+              {
+                "n": "06",
+                "t": "MATERIAL IM EINSATZ"
+              },
+              {
+                "n": "07",
+                "t": "OHNE LEISTUNGSNACHWEIS (LN)"
+              },
+              {
+                "n": "08",
+                "t": "OHNE RECHNUNGSFREIGABE (RE)"
+              },
+              {
+                "n": "09",
+                "t": "DOPPELSCHICHTEN (GEMELDET ALS)"
+              }
+            ],
+            "anzahl": 9,
+            "neunVonNeun": true,
+            "blockVierTitel": "AUTO · KRAFTSTOFF",
+            "blockVierText": "04 AUTO · KRAFTSTOFF Angezeigte km = HIN- & RÜCKFAHRT (Straßenroute OpenStreetMap × 2) · Liter = km × 8 l/100 (Bus 12 l/100) · Kosten = Liter × 2,00 € · Start je Zeile frei änderbar (nur hier — Stammdaten bleibt unberührt) · km manuell überschreibbar (Eingabe = Hin+Rück) · GENEHMIGTE ANFRAGEN überschreiben ihre Zeile: km inkl. Umwege, echter Start & Ziel, Kosten = freigegebener Betrag Kein Auto-Ei",
+            "blockVierKostenZellen": [],
+            "eurosImBlock04": false,
+            "wocheMitEuro": null,
+            "besuchteWochen": [
+              "KW 37 · 07.09-13.09.26",
+              "KW 38 · 14.09-20.09.26",
+              "KW 39 · 21.09-27.09.26",
+              "KW 40 · 28.09-04.10.26",
+              "KW 42 · 12.10-18.10.26",
+              "KW 43 · 19.10-25.10.26"
+            ],
+            "woche": {
+              "wert": "4",
+              "label": "KW 41 · 05.10-11.10.26",
+              "anzahl": 7
+            },
+            "erstesBlockText": "01 WOCHENÜBERSICHT 27 BAUSTELLEN-TAGE 27 SCHICHTEN 215:54 NETTO-STUNDEN 14 MITARBEITER 26 ERFOLGREICH 0 KRITISCH 23 OHNE LN 0 DOPPEL (GEMELDET)",
+            "nurLesen": true
+          },
+          "grund": "",
+          "be": [
+            "statistiker-bilanz"
+          ]
+        },
+        "navi_wahl_projektmanagement_projekte_nachtr_ge": {
+          "wo": "data-view",
+          "imGruppe": 1,
+          "imMenu": 17
+        },
+        "geste:BE|statistiker|statistiker-projekte-lecture": {
+          "statut": "BLOCKED",
+          "lu": {
+            "sigel": []
+          },
+          "grund": "l ecran Projekte & Nachträge ne rend pas sa section 📁 PROJEKTE & NACHTRÄGE",
+          "be": [
+            "statistiker-projekte-lecture"
+          ]
+        },
+        "navi_wahl_kommunikation_mitteilungen": {
+          "wo": "data-view",
+          "imGruppe": 1,
+          "imMenu": 17
+        },
+        "geste:BE|statistiker|statistiker-mitteilungen": {
+          "statut": "PASS",
+          "lu": {
+            "schirm": "Mitteilungen",
+            "msgsLayout": false,
+            "msgsListe": false,
+            "fadenZahl": 0,
+            "blasen": 0,
+            "sektionen": 3,
+            "echteSektionen": 2,
+            "hinweise": [
+              "Nur Lesen — für das Schreiben im Baustellen-Chat fehlt dir das Recht.",
+              "Für dieses Profil sind keine Mitarbeiter-Themen freigegeben — die Mitteilungen der Mitarbeiter laufen über die zuständigen Profile. Aushänge am Schwarzen Brett und der Showroom stehen dir offen."
+            ],
+            "erklaerungDa": true,
+            "schwarzesBrett": false,
+            "seitenanfang": "💬 BAUSTELLEN-CHAT Ein Faden pro Baustelle dieser Woche — derselbe Faden, den das Team auf dem Handy liest. Nur Lesen — für das Schreiben im Baustellen-Chat fehlt dir das Recht. 🏗 VT2609-B05 Darmstadt AKTIV 📅 07.10. ⏰ 08:00-12:58 Mi 👥 1 Mitarbeiter M01 🏗 V"
+          },
+          "grund": "",
+          "be": [
+            "statistiker-mitteilungen"
+          ]
+        },
+        "navi_wahl_planung_wochenplan": {
+          "wo": "data-view",
+          "imGruppe": 5,
+          "imMenu": 17
+        },
+        "navi_wahl_planung_baustellen_postfach": {
+          "wo": "data-view",
+          "imGruppe": 5,
+          "imMenu": 17
+        },
+        "navi_wahl_planung_datencenter": {
+          "wo": "data-view",
+          "imGruppe": 5,
+          "imMenu": 17
+        },
+        "geste:BE|statistiker|statistiker-socle-lecture": {
+          "statut": "PASS",
+          "lu": {
+            "plan": {
+              "erreicht": true,
+              "woche": "KW 41 · 05.10-11.10.26",
+              "kaesten": 0,
+              "zeilen": 0,
+              "schloss": "🔒 Nur Lesen — der Wochenplan wird von der Einsatzplanung gepflegt. Änderungen nimmst du in deinem eigenen Bereich vor.",
+              "neueBaustelle": 0,
+              "neuerMitarbeiter": 0,
+              "loeschKnoepfe": 0,
+              "text": "Drucken 📄 Plan als PDF ✓ 12/14 bestätigt · 189:10 h 🔒 Nur Lesen — der Wochenplan wird von der Einsatzplanung gepflegt. Änderungen nimmst du in deinem eigenen Bereich vor. 🔍 ⚙ Filter 0 Planungsquali"
+            },
+            "postfach": {
+              "erreicht": true,
+              "baustellen": 169,
+              "gewaehlt": "VT2609-B01 Frankfurt · 24.09.26 · DB InfraGO · RB Mitte",
+              "kopf": "🛠 VT2609-B01 Frankfurt",
+              "sigel": [
+                "✅",
+                "⛽",
+                "📦",
+                "🧰",
+                "📷",
+                "⟲",
+                "💬"
+              ],
+              "hinzufuegen": false,
+              "abschnitte": 7,
+              "leer": null
+            },
+            "datencenter": {
+              "erreicht": true,
+              "titel": "DATENCENTER (42)",
+              "kpis": [
+                "1 NEU",
+                "0 IN BEARBEITUNG",
+                "41 BEARBEITET",
+                "0 ARCHIVIERT"
+              ],
+              "kopfKnoepfe": [
+                "⇅ Kategorien ordnen",
+                "🗑 Papierkorb"
+              ],
+              "zeilen": 42,
+              "statusWahlen": 42
+            },
+            "dreiSchirme": [
+              "plan",
+              "postfach",
+              "datencenter"
+            ],
+            "schreibenGeschlossen": {
+              "plan": true,
+              "postfach": true,
+              "datencenter_statuswahlen": 42
+            },
+            "nurLesen": true
+          },
+          "grund": "",
+          "be": [
+            "statistiker-socle-lecture"
+          ]
+        }
+      },
+      "console_erreurs": [
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen"
+      ],
+      "ladungen": 16
+    }
+  ],
+  "verdict": "ROUGE",
+  "kamera": null,
+  "sitzung": "VIVANTE",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-statistiker",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 3.1,
+    "gesehen": {
+      "seitenleiste": true,
+      "maApp": false,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "? · Guten Morgen 👋 · ✕"
+    },
+    "profilwahlDurchschritten": false,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
+    "echeance": "2026-09-17T13:24:07.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_couloir",
+    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
+    "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-vt2609-statistiker\\JOSAN-COULOIR.json absent)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": false,
+    "durchschritten": false,
+    "durch_die_garde": false
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 17,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 16,
+    "hochrechnung_je_tag": 136,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

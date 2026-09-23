@@ -1,0 +1,191 @@
+{
+  "joue_le": "2026-09-23T17:02:31.794Z",
+  "rapport": "VT2609-RZ-lohn-rz-be-lohn.json",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-lohn --filtre rz-be-lohn",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "rz-be-lohn",
+      "origine": "VT2609 · bloc BE (BE-PLAN.json, profil lohn)",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "Administrator actif"
+        },
+        {
+          "ok": false,
+          "phrase": "BE|lohn|lohn-klaerung-verwerfen · Klärung › écarter un cas / le reprendre (corbeille) : FAIL — le cas ecarte reste dans la liste libre — aucun toast d erreur visible"
+        },
+        {
+          "ok": false,
+          "phrase": "4 erreur(s) console qu'aucune declaration n'attendait — la premiere : Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen"
+        }
+      ],
+      "mesures": {
+        "build_beim_start": {
+          "serviert": "bhP0ixiH",
+          "seite": "bhP0ixiH",
+          "nachgeladen": 0
+        },
+        "sprache": {
+          "gesetzt": false,
+          "vorher": "de",
+          "nachher": "de",
+          "grund": "déjà dans cette langue"
+        },
+        "bloc-be": {
+          "profil": "lohn",
+          "gefragt": 1,
+          "bekannt": 39
+        },
+        "navi_wahl_verwaltung_lohn_automatisch_": {
+          "wo": "gruppe",
+          "imGruppe": 4,
+          "imMenu": 20
+        },
+        "geste:BE|lohn|lohn-klaerung-verwerfen": {
+          "statut": "FAIL",
+          "lu": {
+            "karte": {
+              "nummer": "K-2026-10-001",
+              "name": "M01 Jonas Weber",
+              "monat": "Oktober 2026",
+              "grund": "BE-LOHN VERWERFEN 0923170239 0923170239 · Bloc BE · Pruefung der Klaerungs-Strecke",
+              "fakten": {
+                "frist": null,
+                "quelle": null
+              },
+              "statusChip": "KLÄRUNG ERFORDERLICH",
+              "chips": [
+                {
+                  "text": "KLÄRUNG ERFORDERLICH",
+                  "klasse": "wchip red"
+                }
+              ],
+              "verworfen": false,
+              "ueberfaellig": true,
+              "faden": [],
+              "knoepfe": [
+                {
+                  "text": "📨 Frage an Einsatzleitung",
+                  "aus": false,
+                  "klasse": "btn-mini"
+                },
+                {
+                  "text": "✔ Entscheidung festhalten",
+                  "aus": false,
+                  "klasse": "btn-mini"
+                },
+                {
+                  "text": "Verwerfen",
+                  "aus": false,
+                  "klasse": "btn-mini"
+                },
+                {
+                  "text": "Abbrechen",
+                  "aus": false,
+                  "klasse": "linkbtn"
+                }
+              ],
+              "formOffen": true
+            },
+            "toasts": [],
+            "aufgeraeumt": "freigegeben (ne retient plus la cloture du mois)",
+            "aufraeum_versuche": [
+              {
+                "schritt": "✔ Entscheidung festhalten",
+                "ok": true,
+                "grund": ""
+              },
+              {
+                "schritt": "💶 für Lohn freigeben",
+                "ok": true,
+                "grund": ""
+              }
+            ]
+          },
+          "grund": "le cas ecarte reste dans la liste libre — aucun toast d erreur visible",
+          "be": [
+            "lohn-klaerung-verwerfen"
+          ]
+        },
+        "schreibungen_vor_schliessen": {
+          "sekunden": 6.6,
+          "noch_in_flug": 0
+        }
+      },
+      "console_erreurs": [
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen"
+      ],
+      "ladungen": 2
+    }
+  ],
+  "verdict": "ROUGE",
+  "kamera": null,
+  "sitzung": "VIVANTE",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-lohn",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 3.3,
+    "gesehen": {
+      "seitenleiste": true,
+      "maApp": false,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "? · Guten Morgen 👋 · ✕"
+    },
+    "profilwahlDurchschritten": false,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
+    "echeance": "2026-09-23T17:37:58.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_couloir",
+    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
+    "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-vt2609-lohn\\JOSAN-COULOIR.json absent)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": false,
+    "durchschritten": false,
+    "durch_die_garde": false
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 3,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 2,
+    "hochrechnung_je_tag": 24,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

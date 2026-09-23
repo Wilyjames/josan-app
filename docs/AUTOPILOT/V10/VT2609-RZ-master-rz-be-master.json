@@ -1,0 +1,487 @@
+{
+  "joue_le": "2026-09-17T12:43:54.168Z",
+  "rapport": "VT2609-RZ-master-rz-be-master.json",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master --filtre rz-be-master",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "rz-be-master",
+      "origine": "VT2609 · bloc BE (BE-PLAN.json, profil master)",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": false,
+          "phrase": "session connectée — formulaire de connexion — la session du couloir n'est pas vivante"
+        },
+        {
+          "ok": false,
+          "phrase": "BE|master|master-demo-globale-on · Diagnose › MASTER-SCHALTER › Demo einschalten : BLOCKED — session absente"
+        },
+        {
+          "ok": false,
+          "phrase": "BE|master|master-demo-globale-off · Diagnose › MASTER-SCHALTER › Demo AUSSCHALTEN : BLOCKED — session absente"
+        },
+        {
+          "ok": false,
+          "phrase": "BE|master|master-werksreset · Diagnose › MASTER-SCHALTER › Werksreset ausführen (Sortie d'usine) : BLOCKED — session absente"
+        },
+        {
+          "ok": false,
+          "phrase": "BE|master|master-auto-pruefungen · Diagnose › AUTOMATISCHE PRÜFUNGEN — les onze auto-contrôles : BLOCKED — session absente"
+        },
+        {
+          "ok": false,
+          "phrase": "BE|master|master-journal-leeren · Diagnose › FEHLER & BUGS › Journal leeren : BLOCKED — session absente"
+        },
+        {
+          "ok": false,
+          "phrase": "BE|master|master-warnungen-bereiche · Diagnose › WARNUNGEN ALLER BEREICHE : BLOCKED — session absente"
+        },
+        {
+          "ok": false,
+          "phrase": "BE|master|master-backfill-tables · Diagnose › SYNCHRO › Tables aus KV befüllen (Backfill) : BLOCKED — session absente"
+        },
+        {
+          "ok": false,
+          "phrase": "BE|master|master-lese-umschalter · Diagnose › SYNCHRO › Lese-Umschalter (Team) — bascule KV/Tables par do : BLOCKED — session absente"
+        },
+        {
+          "ok": false,
+          "phrase": "BE|master|master-v2-rollen · Diagnose › SYNCHRO › v2-Rollen simulieren / setzen : BLOCKED — session absente"
+        },
+        {
+          "ok": false,
+          "phrase": "BE|master|master-lupe-sentinelle · Diagnose › SYSTEM-LUPE › Sentinelle (Konstate) : BLOCKED — session absente"
+        },
+        {
+          "ok": false,
+          "phrase": "BE|master|master-lupe-datei · Diagnose › SYSTEM-LUPE › Datei-Integrität : BLOCKED — session absente"
+        },
+        {
+          "ok": false,
+          "phrase": "BE|master|master-lupe-warteschlange · Diagnose › SYSTEM-LUPE › Warteschlange : BLOCKED — session absente"
+        },
+        {
+          "ok": false,
+          "phrase": "BE|master|master-backup-herunterladen · Diagnose › DATENSICHERUNG › Backup herunterladen : BLOCKED — session absente"
+        },
+        {
+          "ok": false,
+          "phrase": "BE|master|master-backup-restaurer · Diagnose › DATENSICHERUNG › Aus Datei wiederherstellen : BLOCKED — session absente"
+        },
+        {
+          "ok": false,
+          "phrase": "BE|master|master-backup-rueckgaengig · Diagnose › DATENSICHERUNG › Letzte Wiederherstellung rückgängig : BLOCKED — session absente"
+        },
+        {
+          "ok": false,
+          "phrase": "BE|master|master-backup-mois-reouvert · Diagnose › DATENSICHERUNG › Stand vor Monats-Wiedereröffnung wiederher : BLOCKED — session absente"
+        },
+        {
+          "ok": false,
+          "phrase": "BE|master|master-dashboards-zuruecksetzen · Diagnose › ADMINISTRATOR-WERKZEUGE › Alle Dashboards zurücksetzen : BLOCKED — session absente"
+        },
+        {
+          "ok": false,
+          "phrase": "BE|master|master-baustellen-waisen · Diagnose › ADMINISTRATOR-WERKZEUGE › Verwaiste Baustellendaten löschen : BLOCKED — session absente"
+        },
+        {
+          "ok": false,
+          "phrase": "BE|master|master-protokolle-leeren · Diagnose › ADMINISTRATOR-WERKZEUGE › Nur Protokolle leeren : BLOCKED — session absente"
+        },
+        {
+          "ok": false,
+          "phrase": "BE|master|master-einladen · Mein Konto › Team & Rollen › Einladen : BLOCKED — session absente"
+        },
+        {
+          "ok": false,
+          "phrase": "BE|master|master-rollen-editer · Mein Konto › Team & Rollen › ✎ Rollen (changer les profils d'un compte : BLOCKED — session absente"
+        },
+        {
+          "ok": false,
+          "phrase": "BE|master|master-passwort-reset · Mein Konto › Team & Rollen › Passwort zurücksetzen : BLOCKED — session absente"
+        },
+        {
+          "ok": false,
+          "phrase": "BE|master|master-aktivieren-deaktivieren · Mein Konto › Team & Rollen › Aktivieren / Deaktivieren : BLOCKED — session absente"
+        },
+        {
+          "ok": false,
+          "phrase": "BE|master|master-compte-supprimer · Mein Konto › Team & Rollen › Löschen (supprimer un accès) : BLOCKED — session absente"
+        },
+        {
+          "ok": false,
+          "phrase": "BE|master|master-ma-konto-einladen · Stammdaten › Mitarbeiter › Konto › Einladen (compte du Mitarbeiter) : BLOCKED — session absente"
+        },
+        {
+          "ok": false,
+          "phrase": "BE|master|master-schreibrecht-case · Stammdaten › Schreibrechte › cocher/décocher une case : BLOCKED — session absente"
+        },
+        {
+          "ok": false,
+          "phrase": "BE|master|master-schreibrecht-standard · Stammdaten › Schreibrechte › Standard (effacer une surcharge) : BLOCKED — session absente"
+        },
+        {
+          "ok": false,
+          "phrase": "BE|master|master-sperrregel · Stammdaten › Nachweise › Sperrregel für die Planung : BLOCKED — session absente"
+        },
+        {
+          "ok": false,
+          "phrase": "BE|master|master-mitarbeiter-crud · Stammdaten › Mitarbeiter › ajouter / retirer un Mitarbeiter : BLOCKED — session absente"
+        },
+        {
+          "ok": false,
+          "phrase": "BE|master|master-speicher-freigeben · Speicher › libérer les fichiers (LN, AU, Lohn) : BLOCKED — session absente"
+        },
+        {
+          "ok": false,
+          "phrase": "BE|master|master-mois-reouvrir · Lohn-Monat › Monat wieder öffnen (réouverture d'un mois clos) : BLOCKED — session absente"
+        },
+        {
+          "ok": false,
+          "phrase": "BE|master|master-personalakte-trennen · Verwaltung › Personalakte trennen (migration automatique, PAS un bouto : BLOCKED — session absente"
+        }
+      ],
+      "mesures": {
+        "build_beim_start": {
+          "serviert": "CXVp1X-O",
+          "seite": "CXVp1X-O",
+          "nachgeladen": 0
+        },
+        "sprache": {
+          "gesetzt": false,
+          "vorher": "de",
+          "nachher": "de",
+          "grund": "déjà dans cette langue"
+        },
+        "geste:BE|master|master-demo-globale-on": {
+          "statut": "BLOCKED",
+          "lu": null,
+          "grund": "session absente",
+          "be": [
+            "master-demo-globale-on"
+          ]
+        },
+        "geste:BE|master|master-demo-globale-off": {
+          "statut": "BLOCKED",
+          "lu": null,
+          "grund": "session absente",
+          "be": [
+            "master-demo-globale-off"
+          ]
+        },
+        "geste:BE|master|master-werksreset": {
+          "statut": "BLOCKED",
+          "lu": null,
+          "grund": "session absente",
+          "be": [
+            "master-werksreset"
+          ]
+        },
+        "geste:BE|master|master-auto-pruefungen": {
+          "statut": "BLOCKED",
+          "lu": null,
+          "grund": "session absente",
+          "be": [
+            "master-auto-pruefungen"
+          ]
+        },
+        "geste:BE|master|master-journal-leeren": {
+          "statut": "BLOCKED",
+          "lu": null,
+          "grund": "session absente",
+          "be": [
+            "master-journal-leeren"
+          ]
+        },
+        "geste:BE|master|master-warnungen-bereiche": {
+          "statut": "BLOCKED",
+          "lu": null,
+          "grund": "session absente",
+          "be": [
+            "master-warnungen-bereiche"
+          ]
+        },
+        "geste:BE|master|master-backfill-tables": {
+          "statut": "BLOCKED",
+          "lu": null,
+          "grund": "session absente",
+          "be": [
+            "master-backfill-tables"
+          ]
+        },
+        "geste:BE|master|master-lese-umschalter": {
+          "statut": "BLOCKED",
+          "lu": null,
+          "grund": "session absente",
+          "be": [
+            "master-lese-umschalter"
+          ]
+        },
+        "geste:BE|master|master-v2-rollen": {
+          "statut": "BLOCKED",
+          "lu": null,
+          "grund": "session absente",
+          "be": [
+            "master-v2-rollen"
+          ]
+        },
+        "geste:BE|master|master-lupe-sentinelle": {
+          "statut": "BLOCKED",
+          "lu": null,
+          "grund": "session absente",
+          "be": [
+            "master-lupe-sentinelle"
+          ]
+        },
+        "geste:BE|master|master-lupe-datei": {
+          "statut": "BLOCKED",
+          "lu": null,
+          "grund": "session absente",
+          "be": [
+            "master-lupe-datei"
+          ]
+        },
+        "geste:BE|master|master-lupe-warteschlange": {
+          "statut": "BLOCKED",
+          "lu": null,
+          "grund": "session absente",
+          "be": [
+            "master-lupe-warteschlange"
+          ]
+        },
+        "geste:BE|master|master-backup-herunterladen": {
+          "statut": "BLOCKED",
+          "lu": null,
+          "grund": "session absente",
+          "be": [
+            "master-backup-herunterladen"
+          ]
+        },
+        "geste:BE|master|master-backup-restaurer": {
+          "statut": "BLOCKED",
+          "lu": null,
+          "grund": "session absente",
+          "be": [
+            "master-backup-restaurer"
+          ]
+        },
+        "geste:BE|master|master-backup-rueckgaengig": {
+          "statut": "BLOCKED",
+          "lu": null,
+          "grund": "session absente",
+          "be": [
+            "master-backup-rueckgaengig"
+          ]
+        },
+        "geste:BE|master|master-backup-mois-reouvert": {
+          "statut": "BLOCKED",
+          "lu": null,
+          "grund": "session absente",
+          "be": [
+            "master-backup-mois-reouvert"
+          ]
+        },
+        "geste:BE|master|master-dashboards-zuruecksetzen": {
+          "statut": "BLOCKED",
+          "lu": null,
+          "grund": "session absente",
+          "be": [
+            "master-dashboards-zuruecksetzen"
+          ]
+        },
+        "geste:BE|master|master-baustellen-waisen": {
+          "statut": "BLOCKED",
+          "lu": null,
+          "grund": "session absente",
+          "be": [
+            "master-baustellen-waisen"
+          ]
+        },
+        "geste:BE|master|master-protokolle-leeren": {
+          "statut": "BLOCKED",
+          "lu": null,
+          "grund": "session absente",
+          "be": [
+            "master-protokolle-leeren"
+          ]
+        },
+        "geste:BE|master|master-einladen": {
+          "statut": "BLOCKED",
+          "lu": null,
+          "grund": "session absente",
+          "be": [
+            "master-einladen"
+          ]
+        },
+        "geste:BE|master|master-rollen-editer": {
+          "statut": "BLOCKED",
+          "lu": null,
+          "grund": "session absente",
+          "be": [
+            "master-rollen-editer"
+          ]
+        },
+        "geste:BE|master|master-passwort-reset": {
+          "statut": "BLOCKED",
+          "lu": null,
+          "grund": "session absente",
+          "be": [
+            "master-passwort-reset"
+          ]
+        },
+        "geste:BE|master|master-aktivieren-deaktivieren": {
+          "statut": "BLOCKED",
+          "lu": null,
+          "grund": "session absente",
+          "be": [
+            "master-aktivieren-deaktivieren"
+          ]
+        },
+        "geste:BE|master|master-compte-supprimer": {
+          "statut": "BLOCKED",
+          "lu": null,
+          "grund": "session absente",
+          "be": [
+            "master-compte-supprimer"
+          ]
+        },
+        "geste:BE|master|master-ma-konto-einladen": {
+          "statut": "BLOCKED",
+          "lu": null,
+          "grund": "session absente",
+          "be": [
+            "master-ma-konto-einladen"
+          ]
+        },
+        "geste:BE|master|master-schreibrecht-case": {
+          "statut": "BLOCKED",
+          "lu": null,
+          "grund": "session absente",
+          "be": [
+            "master-schreibrecht-case"
+          ]
+        },
+        "geste:BE|master|master-schreibrecht-standard": {
+          "statut": "BLOCKED",
+          "lu": null,
+          "grund": "session absente",
+          "be": [
+            "master-schreibrecht-standard"
+          ]
+        },
+        "geste:BE|master|master-sperrregel": {
+          "statut": "BLOCKED",
+          "lu": null,
+          "grund": "session absente",
+          "be": [
+            "master-sperrregel"
+          ]
+        },
+        "geste:BE|master|master-mitarbeiter-crud": {
+          "statut": "BLOCKED",
+          "lu": null,
+          "grund": "session absente",
+          "be": [
+            "master-mitarbeiter-crud"
+          ]
+        },
+        "geste:BE|master|master-speicher-freigeben": {
+          "statut": "BLOCKED",
+          "lu": null,
+          "grund": "session absente",
+          "be": [
+            "master-speicher-freigeben"
+          ]
+        },
+        "geste:BE|master|master-mois-reouvrir": {
+          "statut": "BLOCKED",
+          "lu": null,
+          "grund": "session absente",
+          "be": [
+            "master-mois-reouvrir"
+          ]
+        },
+        "geste:BE|master|master-personalakte-trennen": {
+          "statut": "BLOCKED",
+          "lu": null,
+          "grund": "session absente",
+          "be": [
+            "master-personalakte-trennen"
+          ]
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 2
+    }
+  ],
+  "verdict": "ROUGE",
+  "kamera": null,
+  "sitzung": "VIVANTE",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 0,
+    "gesehen": {
+      "seitenleiste": true,
+      "maApp": false,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "? · Guten Tag 👋 · ✕"
+    },
+    "profilwahlDurchschritten": false,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
+    "echeance": "2026-09-17T12:10:55.000Z",
+    "perime": true,
+    "relevable": true,
+    "motif": "jeton perime, mais son refresh_token permet de le relever"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_couloir",
+    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
+    "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master\\JOSAN-COULOIR.json absent)",
+    "kampagne": true,
+    "versucht": true,
+    "geste": "angemeldet",
+    "ergebnis": {
+      "lebt": true,
+      "zustand": "seitenleiste",
+      "grund": "session ouverte pour master (barre laterale a l'ecran apres 14 s)",
+      "sekunden": 14.4
+    }
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": false,
+    "durchschritten": false,
+    "durch_die_garde": false
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 3,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 2,
+    "hochrechnung_je_tag": 24,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

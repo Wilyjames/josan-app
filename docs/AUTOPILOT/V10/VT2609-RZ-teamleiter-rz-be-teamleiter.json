@@ -1,0 +1,163 @@
+{
+  "joue_le": "2026-09-23T17:03:58.817Z",
+  "rapport": "VT2609-RZ-teamleiter-rz-be-teamleiter.json",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-teamleiter --filtre rz-be-teamleiter",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "rz-be-teamleiter",
+      "origine": "VT2609 · bloc BE (BE-PLAN.json, profil teamleiter)",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "Administrator actif"
+        },
+        {
+          "ok": true,
+          "phrase": "BE|teamleiter|teamleiter-ziel-loeschen · Ziele › 🗑 Ziel löschen : PASS"
+        },
+        {
+          "ok": false,
+          "phrase": "4 erreur(s) console qu'aucune declaration n'attendait — la premiere : Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen"
+        }
+      ],
+      "mesures": {
+        "build_beim_start": {
+          "serviert": "bhP0ixiH",
+          "seite": "bhP0ixiH",
+          "nachgeladen": 0
+        },
+        "sprache": {
+          "gesetzt": false,
+          "vorher": "de",
+          "nachher": "de",
+          "grund": "déjà dans cette langue"
+        },
+        "bloc-be": {
+          "profil": "teamleiter",
+          "gefragt": 1,
+          "bekannt": 32
+        },
+        "navi_wahl_koordination_ziele": {
+          "wo": "data-view",
+          "imGruppe": 4,
+          "imMenu": 33
+        },
+        "geste:BE|teamleiter|teamleiter-ziel-loeschen": {
+          "statut": "PASS",
+          "lu": {
+            "titel": "BE-TL Ziel Loeschen 0923170404",
+            "vorher": {
+              "farbe": "grau",
+              "chip": {
+                "text": "OFFEN",
+                "farbe": "grau"
+              },
+              "erreichtAm": null
+            },
+            "boite": {
+              "kopf": "🗑 Ziel löschen? ×",
+              "text": "BE-TL Ziel Loeschen 0923170404",
+              "details": "Das Ziel wird endgültig entfernt — auch das, was daran schon erreicht war.",
+              "okLabel": "OK, löschen",
+              "okFrei": false,
+              "okTitel": "Bitte das Pflichtfeld ausfüllen",
+              "hatEingabe": true,
+              "grundFeld": {
+                "art": "input",
+                "label": "Grund der Löschung (Pflicht)",
+                "gefuellt": false
+              },
+              "wortFeld": null
+            },
+            "grund_der_loeschung": "BE-TL · teamleiter-ziel-loeschen · 2026-10-07 · BE2609 Lauf 0923170404",
+            "ok_frei_ohne_text": false,
+            "ok_frei_mit_text": true,
+            "pflicht_garde_geprueft": true,
+            "nachher_da": false
+          },
+          "grund": "",
+          "be": [
+            "teamleiter-ziel-loeschen"
+          ]
+        },
+        "schreibungen_vor_schliessen": {
+          "sekunden": 3.1,
+          "noch_in_flug": 0
+        }
+      },
+      "console_erreurs": [
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen"
+      ],
+      "ladungen": 2
+    }
+  ],
+  "verdict": "ROUGE",
+  "kamera": null,
+  "sitzung": "VIVANTE",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-teamleiter",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 3.1,
+    "gesehen": {
+      "seitenleiste": true,
+      "maApp": false,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "? · Guten Morgen 👋 · ✕"
+    },
+    "profilwahlDurchschritten": false,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
+    "echeance": "2026-09-23T17:43:15.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_couloir",
+    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
+    "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-vt2609-teamleiter\\JOSAN-COULOIR.json absent)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": false,
+    "durchschritten": false,
+    "durch_die_garde": false
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 3,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 2,
+    "hochrechnung_je_tag": 24,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

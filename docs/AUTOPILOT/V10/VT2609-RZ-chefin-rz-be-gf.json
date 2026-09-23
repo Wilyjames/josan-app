@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-16T20:19:09.066Z",
+  "joue_le": "2026-09-23T18:37:11.152Z",
   "rapport": "VT2609-RZ-chefin-rz-be-gf.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-chefin --filtre rz-be-gf",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -13,7 +13,7 @@
       "assertions": [],
       "mesures": {},
       "console_erreurs": [],
-      "motif": "SANS MESURE : le profil de campagne part sans session et la connexion dans la fenetre n'a PAS abouti — apres soumission, l'ecran dit « anmeldeformular » — le formulaire de connexion TIENT : l'app n'a aucune session, quoi que porte le jeton du disque. Aucun vert ne se rend sur ce lauf.",
+      "motif": "SANS MESURE : ecran INDECIS apres 312.3 s (etat « unentschieden »), JETON VALIDE dans le profil (jeton encore valide) — l'app n'a pas fini de se poser, la session n'est PAS declaree absente et aucun vert ne se rend sur ce lauf (K-1713)",
       "ohne_messung": true
     }
   ],
@@ -22,32 +22,32 @@
   "sitzung": "UNBEKANNT",
   "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-chefin",
   "sitzung_schirm": {
-    "gesetzt": true,
+    "gesetzt": false,
     "lebt": false,
-    "grund": "le formulaire de connexion TIENT : l'app n'a aucune session, quoi que porte le jeton du disque",
-    "zustand": "anmeldeformular",
-    "sekunden": 317.6,
+    "zustand": "unentschieden",
+    "sekunden": 312.3,
     "gesehen": {
       "seitenleiste": false,
       "maApp": false,
       "profilwahl": false,
-      "anmeldeformular": true,
+      "anmeldeformular": false,
       "neuesPasswort": false,
       "keinZugang": false,
       "keinNetz": false,
-      "titel": "Deutsch · Français · English"
+      "titel": "JOSAN · COCKPIT · WIRD GELADEN"
     },
     "profilwahlDurchschritten": false,
     "lesefehler": "Execution context was destroyed, most likely because of a navigation.",
     "jetonLebt": true,
     "geplant_sekunden": 150,
     "ohneMessung": true,
-    "sprungGrund": "SANS MESURE : le profil de campagne part sans session et la connexion dans la fenetre n'a PAS abouti — apres soumission, l'ecran dit « anmeldeformular » — le formulaire de connexion TIENT : l'app n'a aucune session, quoi que porte le jeton du disque. Aucun vert ne se rend sur ce lauf."
+    "grund": "l'ecran n'a pas fini de se poser en 150 s (dernier etat lu : unentschieden, derniere lecture en erreur : Execution context was destroyed, most likely because of a navigation.)",
+    "sprungGrund": "SANS MESURE : ecran INDECIS apres 312.3 s (etat « unentschieden »), JETON VALIDE dans le profil (jeton encore valide) — l'app n'a pas fini de se poser, la session n'est PAS declaree absente et aucun vert ne se rend sur ce lauf (K-1713)"
   },
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-16T21:19:12.000Z",
+    "echeance": "2026-09-23T19:37:13.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"
@@ -56,16 +56,7 @@
     "ja": false,
     "code": "kein_couloir",
     "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
-    "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-vt2609-chefin\\JOSAN-COULOIR.json absent)",
-    "kampagne": true,
-    "versucht": true,
-    "geste": "angemeldet",
-    "ergebnis": {
-      "lebt": false,
-      "zustand": "anmeldeformular",
-      "grund": "apres soumission, l'ecran dit « anmeldeformular » — le formulaire de connexion TIENT : l'app n'a aucune session, quoi que porte le jeton du disque",
-      "sekunden": 51
-    }
+    "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-vt2609-chefin\\JOSAN-COULOIR.json absent)"
   },
   "profilwahl": {
     "name": "Administrator",
@@ -74,7 +65,7 @@
     "durch_die_garde": false
   },
   "ohne_messung": {
-    "warum": "SANS MESURE : le profil de campagne part sans session et la connexion dans la fenetre n'a PAS abouti — apres soumission, l'ecran dit « anmeldeformular » — le formulaire de connexion TIENT : l'app n'a aucune session, quoi que porte le jeton du disque. Aucun vert ne se rend sur ce lauf.",
+    "warum": "SANS MESURE : ecran INDECIS apres 312.3 s (etat « unentschieden »), JETON VALIDE dans le profil (jeton encore valide) — l'app n'a pas fini de se poser, la session n'est PAS declaree absente et aucun vert ne se rend sur ce lauf (K-1713)",
     "uebersprungen": 1,
     "ohne_objekt": 0,
     "ohne_objekt_sondes": [],

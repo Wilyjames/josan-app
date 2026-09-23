@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-17T09:15:27.548Z",
+  "joue_le": "2026-09-23T18:17:17.579Z",
   "rapport": "VT2609-RZ-projektmanager-rz-be-projektmanager.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-projektmanager --filtre rz-be-projektmanager",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -20,36 +20,12 @@
           "phrase": "Administrator actif"
         },
         {
-          "ok": true,
-          "phrase": "BE|projektmanager|pm-projekt-anlegen · Projekte › Neues Projekt (créer une Maßnahme) : PASS"
-        },
-        {
           "ok": false,
           "phrase": "BE|projektmanager|pm-baustellen-uebernehmen · Projekte › Baustellen übernehmen (rattacher les numéros du plan) : BLOCKED — aucune vignette « übernehmen » : le bloc « Passende Baustellen dieses Kunden » est vide, donc le plan ne porte aucune Baustelle de ce client qui ne soit deja rattachee a ce projet. C est le cas ATTENDU sur le monde VT2609 : ses sept chantiers portent 6 clients, tous de la campagne, et ce lot refuse de donner l un d eux a son projet (point 6 de l en-tete). Precondition qui manque, et que seul le pupitre peut poser : une Baustelle au plan dont le Kunde n appartient pas a la campagne"
         },
         {
-          "ok": true,
-          "phrase": "BE|projektmanager|pm-projekt-bearbeiten · Projekte › Soll, Budget, Preise, Ist-Korrektur : PASS"
-        },
-        {
-          "ok": true,
-          "phrase": "BE|projektmanager|pm-katalog-preis · Projekte › Kundenkatalog — prix de vente par code, par client : PASS"
-        },
-        {
-          "ok": true,
-          "phrase": "BE|projektmanager|pm-projekt-loeschen · Projekte › Projekt löschen (avec ses Nachträge) : PASS"
-        },
-        {
-          "ok": true,
-          "phrase": "BE|projektmanager|pm-nachtrag-candidat · Nachträge › « Als Nachtrag erfassen » (le candidat détecté par la mach : PASS"
-        },
-        {
-          "ok": true,
-          "phrase": "BE|projektmanager|pm-nachtrag-circuit · Nachträge › Faire avancer le circuit (Prüfung → Eingereicht) : PASS"
-        },
-        {
-          "ok": true,
-          "phrase": "BE|projektmanager|pm-nachtrag-decision · Nachträge › La décision du client — ce que le Projektmanager voit sans : PASS"
+          "ok": false,
+          "phrase": "BE|projektmanager|pm-katalog-preis · Projekte › Kundenkatalog — prix de vente par code, par client : FAIL — le prix 88 du code 100 ne se relit pas dans le catalogue de « BE-PM Katalog 0923181721 »"
         },
         {
           "ok": false,
@@ -57,33 +33,17 @@
         },
         {
           "ok": true,
-          "phrase": "BE|projektmanager|pm-pdf-export · Projekte / Nachträge › Export PDF : PASS"
+          "phrase": "BE|projektmanager|pm-aushang-veroeffentlichen · Schwarzes Brett › Veröffentlichen (publier un Aushang) : PASS"
         },
         {
           "ok": false,
-          "phrase": "BE|projektmanager|pm-aushang-veroeffentlichen · Schwarzes Brett › Veröffentlichen (publier un Aushang) : FAIL — l annonce est parue avec la Zielgruppe « DISPOSITION (ALLE PROFILE) » alors que « dispo » avait ete pose (libelle attendu « Disposition (alle Profile) »). L avis vise donc une population plus large que voulu : si c est « Alle » ou « Alle Mitarbeiter », une cloche vient de partir vers chacun des quinze Mitarbeiter du monde VT2609 (anschlagEmpfaenger, logic.js l.71-93), et rien ne la retracte"
-        },
-        {
-          "ok": true,
-          "phrase": "BE|projektmanager|pm-aushang-suivi · Schwarzes Brett › Ändern / Löschen / Lesung zurücknehmen / Erinnern : PASS"
-        },
-        {
-          "ok": true,
-          "phrase": "BE|projektmanager|pm-postfach-lecture · Baustellen-Postfach › Consulter (sans écrire) : PASS"
-        },
-        {
-          "ok": true,
-          "phrase": "BE|projektmanager|pm-rentabilitaet · Rentabilität je Baustelle (lecture, écran partagé avec le Statistiker) : PASS"
-        },
-        {
-          "ok": false,
-          "phrase": "3 erreur(s) console qu'aucune declaration n'attendait — la premiere : Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen"
+          "phrase": "8 erreur(s) console qu'aucune declaration n'attendait — la premiere : Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen"
         }
       ],
       "mesures": {
         "build_beim_start": {
-          "serviert": "CvgSCSZC",
-          "seite": "CvgSCSZC",
+          "serviert": "bhP0ixiH",
+          "seite": "bhP0ixiH",
           "nachgeladen": 0
         },
         "sprache": {
@@ -94,7 +54,7 @@
         },
         "bloc-be": {
           "profil": "projektmanager",
-          "gefragt": 14,
+          "gefragt": 4,
           "bekannt": 14
         },
         "navi_wahl_projektmanagement_projekte_nachtr_ge": {
@@ -102,125 +62,35 @@
           "imGruppe": 1,
           "imMenu": 13
         },
-        "geste:BE|projektmanager|pm-projekt-anlegen": {
-          "statut": "PASS",
-          "lu": {
-            "titel": "BE-PM Massnahme 0917091532",
-            "pnr": "BE-PM-0917091532",
-            "kunde": {
-              "kunde": "BE-PM Kunde 0917091532",
-              "herkunft": "client NEUF : tous les groupes du Baustellen-Register appartiennent au monde des quatorze jours",
-              "weltKunde": false,
-              "ausgeschlagen": [
-                "AVG Karlsruhe",
-                "DB InfraGO · RB Mitte",
-                "DB InfraGO · RB Süd",
-                "DB InfraGO · RB Südwest",
-                "HEAG mobilo",
-                "Saarbahn GmbH"
-              ],
-              "hinweis": "un client de la campagne aurait rendu « Baustellen übernehmen » jouable, mais en annexant les numeros et les chantiers du plan a un projet de recette, sans retour (ordre du 13.09)"
-            },
-            "bord": {
-              "geklickt": true,
-              "leer_vorher": {
-                "titel": "",
-                "pnr": ""
-              },
-              "refus": "Titel oder Projekt-Nr angeben",
-              "karten_vorher": 9,
-              "karten_nach_dem_bord": 9,
-              "hinweis": "formulaire vide : la porte refuse, le dit par un toast « err » pose apres un silence complet de l aire des toasts, et ne cree rien"
-            },
-            "kopf": {
-              "titel": "BE-PM Massnahme 0917091532",
-              "fakten": [
-                "💼 BE-PM Kunde 0917091532",
-                "📋 Projekt: BE-PM-0917091532",
-                "🔗 Share-ID: SHARE-0917091532",
-                "🗂 SAP: SAP-0917091532",
-                "📆 2026-09-01 → 2026-12-31"
-              ],
-              "zahlen": [
-                "BUDGET 20000,00 €",
-                "SOLL —",
-                "IST 0,0 h",
-                "ABWEICHUNG —",
-                "VERBRAUCHT 0,00 €",
-                "REST 20000,00 €"
-              ],
-              "jauge": "0 % · Rest: 20000,00 €",
-              "knoepfe": [
-                "📄 PDF",
-                "🗑 Löschen",
-                "← Alle Projekte"
-              ]
-            },
-            "karte": {
-              "titel": "BE-PM Massnahme 0917091532",
-              "chips": [
-                {
-                  "text": "BE-PM Kunde 0917091532",
-                  "klasse": "blau"
-                },
-                {
-                  "text": "📋 BE-PM-0917091532",
-                  "klasse": "grau"
-                },
-                {
-                  "text": "0 % Budget",
-                  "klasse": "gruen"
-                }
-              ],
-              "meta": [
-                "BUDGET 20000,00 €",
-                "SOLL —",
-                "IST 0,0 h",
-                "ABWEICHUNG —"
-              ],
-              "zeile": "📁 BE-PM Massnahme 0917091532 BE-PM Kunde 0917091532 📋 BE-PM-0917091532 0 % Budget 0,00 € 0 Schichten · 0,0 h BUDGET 20000,00 € SOLL — IST 0,0 h ABWEICHUNG — 0 % · Rest: 20000,00 €"
-            },
-            "toasts": [
-              {
-                "typ": "ok",
-                "text": "Projekt angelegt ✓"
-              }
-            ]
-          },
-          "grund": "",
-          "be": [
-            "pm-projekt-anlegen"
-          ]
-        },
         "geste:BE|projektmanager|pm-baustellen-uebernehmen": {
           "statut": "BLOCKED",
           "lu": {
             "vorher": {
               "zugeordnet": [
-                "📋 BE-PM-0917091532"
+                "📋 BE-PM-0917100639"
               ],
               "vorschlaege": [],
               "handFeld": true
             },
-            "projekt": "BE-PM Massnahme 0917091532",
+            "projekt": "BE-PM Massnahme 0917100639",
             "kopf": {
-              "titel": "BE-PM Massnahme 0917091532",
+              "titel": "BE-PM Massnahme 0917100639",
               "fakten": [
-                "💼 BE-PM Kunde 0917091532",
-                "📋 Projekt: BE-PM-0917091532",
-                "🔗 Share-ID: SHARE-0917091532",
-                "🗂 SAP: SAP-0917091532",
+                "💼 BE-PM Kunde 0917100639",
+                "📋 Projekt: BE-PM-0917100639",
+                "🔗 Share-ID: SHARE-0917100639",
+                "🗂 SAP: SAP-0917100639",
                 "📆 2026-09-01 → 2026-12-31"
               ],
               "zahlen": [
-                "BUDGET 20000,00 €",
-                "SOLL —",
-                "IST 0,0 h",
-                "ABWEICHUNG —",
-                "VERBRAUCHT 0,00 €",
-                "REST 20000,00 €"
+                "BUDGET 24000,00 €",
+                "SOLL 10,0 h",
+                "IST 40,0 h",
+                "ABWEICHUNG +30,0 h",
+                "VERBRAUCHT 2000,00 €",
+                "REST 22000,00 €"
               ],
-              "jauge": "0 % · Rest: 20000,00 €",
+              "jauge": "8 % · Rest: 22000,00 €",
               "knoepfe": [
                 "📄 PDF",
                 "🗑 Löschen",
@@ -241,271 +111,88 @@
             "pm-baustellen-uebernehmen"
           ]
         },
-        "geste:BE|projektmanager|pm-projekt-bearbeiten": {
-          "statut": "PASS",
+        "kontext_zerstoert": 1,
+        "geste:BE|projektmanager|pm-katalog-preis": {
+          "statut": "FAIL",
           "lu": {
-            "projekt": "BE-PM Massnahme 0917091532",
-            "code": "100",
-            "schritte": [
-              {
-                "was": "budget",
-                "ok": true,
-                "wert": "24000"
-              },
-              {
-                "was": "soll_h",
-                "code": "100",
-                "ok": true,
-                "wert": "10",
-                "fokussiert": true
-              },
-              {
-                "was": "preis",
-                "code": "100",
-                "ok": true,
-                "wert": "50",
-                "fokussiert": true
-              },
-              {
-                "was": "ist_korrektur",
-                "code": "100",
-                "ok": true,
-                "wert": "40",
-                "fokussiert": true
-              }
-            ],
+            "erwartet": 88,
             "gelesen": {
-              "budget": "24000",
-              "soll": {
-                "wert": "10",
-                "platzhalter": "—",
-                "klasse": "inp cell w-menge",
-                "zu": false
-              },
-              "preis": {
-                "wert": "50",
-                "platzhalter": "—",
-                "klasse": "inp cell w-betrag",
-                "zu": false
-              },
-              "ist": {
-                "wert": "40",
-                "platzhalter": "·",
-                "klasse": "inp cell w-menge ueber korr",
-                "zu": false
-              }
-            },
-            "kopf_zahlen": [
-              "BUDGET 24000,00 €",
-              "SOLL 10,0 h",
-              "IST 40,0 h",
-              "ABWEICHUNG +30,0 h",
-              "VERBRAUCHT 2000,00 €",
-              "REST 22000,00 €"
-            ],
-            "jauge": "8 % · Rest: 22000,00 €",
-            "soll_summe_der_tabelle": "10,0 h",
-            "budget_rahmen": {
-              "saisi": 24000,
-              "nachtraege_genehmigt_oder_abgerechnet": 0,
-              "erwartet": 24000
-            },
-            "erwartet": {
-              "budget": 24000,
-              "soll_h": 10,
-              "preis": 50,
-              "ist_h": 40
+              "kundeFeld": true,
+              "kunde": "BE-PM Katalog 0923181721",
+              "spalten": [
+                "100",
+                "150",
+                "175",
+                "200",
+                "225",
+                "250",
+                "275",
+                "300",
+                "325",
+                "350",
+                "375",
+                "400",
+                "425"
+              ],
+              "werte": [
+                {
+                  "wert": "",
+                  "zu": false
+                },
+                {
+                  "wert": "",
+                  "zu": false
+                },
+                {
+                  "wert": "",
+                  "zu": false
+                },
+                {
+                  "wert": "",
+                  "zu": false
+                },
+                {
+                  "wert": "",
+                  "zu": false
+                },
+                {
+                  "wert": "",
+                  "zu": false
+                },
+                {
+                  "wert": "",
+                  "zu": false
+                },
+                {
+                  "wert": "",
+                  "zu": false
+                },
+                {
+                  "wert": "",
+                  "zu": false
+                },
+                {
+                  "wert": "",
+                  "zu": false
+                },
+                {
+                  "wert": "",
+                  "zu": false
+                },
+                {
+                  "wert": "",
+                  "zu": false
+                },
+                {
+                  "wert": "",
+                  "zu": false
+                }
+              ]
             }
           },
-          "grund": "",
-          "be": [
-            "pm-projekt-bearbeiten"
-          ]
-        },
-        "geste:BE|projektmanager|pm-katalog-preis": {
-          "statut": "PASS",
-          "lu": {
-            "kunde": "BE-PM Katalog 0917091532",
-            "code": "100",
-            "preis": 88,
-            "spalten": [
-              "100",
-              "150",
-              "175",
-              "200",
-              "225",
-              "250",
-              "275",
-              "300",
-              "325",
-              "350",
-              "375",
-              "400",
-              "425"
-            ],
-            "gesetzt": {
-              "wert": "88",
-              "zu": false
-            },
-            "nach_leeren": {
-              "wert": "",
-              "zu": false
-            },
-            "wieder_gesetzt": 88,
-            "hinweis": "client dedie au bloc BE : aucun projet de la campagne ne prend ce prix comme defaut"
-          },
-          "grund": "",
+          "grund": "le prix 88 du code 100 ne se relit pas dans le catalogue de « BE-PM Katalog 0923181721 »",
           "be": [
             "pm-katalog-preis"
-          ]
-        },
-        "geste:BE|projektmanager|pm-projekt-loeschen": {
-          "statut": "PASS",
-          "lu": {
-            "geloescht": "BE-PM Loeschprobe 0917091532",
-            "nachtrag_vorher": "N-001",
-            "nachtraege_gezaehlt": 1,
-            "box": {
-              "kopf": "🗑 Projekt wirklich löschen? ×",
-              "text": "BE-PM Loeschprobe 0917091532",
-              "details": "1 Nachtrag/Nachträge · 0 zugeordnete Baustelle(n) bleiben bestehen Dieser Schritt ist unwiderruflich: das Projekt und seine Nachträge kommen nicht in den Papierkorb. Die Löschung wird im Verlauf protokolliert.",
-              "okLabel": "OK, löschen"
-            },
-            "bord": {
-              "ohne_alles": false,
-              "nur_wort": false,
-              "mit_wort_und_grund": true
-            },
-            "toasts": [
-              {
-                "typ": "ok",
-                "text": "Projekt gelöscht ✓"
-              }
-            ],
-            "kaskade": "la boite annonce les Nachträge emportes ; aucun ecran ne rend un Nachtrag sans son projet, la cascade elle-meme n est donc pas relisible ici (repository.js:106-111)"
-          },
-          "grund": "",
-          "be": [
-            "pm-projekt-loeschen"
-          ]
-        },
-        "geste:BE|projektmanager|pm-nachtrag-candidat": {
-          "statut": "PASS",
-          "lu": {
-            "projekt": "BE-PM Massnahme 0917091532",
-            "kandidat": {
-              "typ": "Stunden über Soll",
-              "betreff": "Funktion 100: 40 h geleistet, 10 h vereinbart",
-              "betrag": "1500,00 €"
-            },
-            "erwarteter_betrag": 1500,
-            "begruendung_gesetzt": true,
-            "zeile": {
-              "nr": "N-001",
-              "status": "erfasst",
-              "statusKlasse": "grau",
-              "karteKlasse": "grau",
-              "betreff": "Funktion 100: 40 h geleistet, 10 h vereinbart",
-              "betrag": "1500,00 €",
-              "begruendung": "BE-PM 0917091532 : ecart releve par la machine, erfasst a la main",
-              "uebergaenge": [
-                "→ zur Prüfung geben"
-              ],
-              "pdfKnopf": true,
-              "grundFeld": false,
-              "entscheidung": null,
-              "zeile": "N-001 erfasst Funktion 100: 40 h geleistet, 10 h vereinbart 1500,00 € 30 h Stunden über Soll 💬 BE-PM 0917091532 : ecart releve par la machine, erfasst a la main 📄 PDF (für den Kunden) → zur Prüfung geben"
-            },
-            "kandidaten_vorher": 1,
-            "kandidaten_nachher": 0,
-            "nachtraege_vorher": 0,
-            "toasts": [
-              {
-                "typ": "ok",
-                "text": "Nachtrag erfasst ✓"
-              }
-            ]
-          },
-          "grund": "",
-          "be": [
-            "pm-nachtrag-candidat"
-          ]
-        },
-        "geste:BE|projektmanager|pm-nachtrag-circuit": {
-          "statut": "PASS",
-          "lu": {
-            "projekt": "BE-PM Massnahme 0917091532",
-            "nr": "N-001",
-            "frei_erfasst": null,
-            "pas_1": {
-              "geklickt": "→ zur Prüfung geben",
-              "angeboten": [
-                "→ zur Prüfung geben"
-              ],
-              "status": "pruefung",
-              "klasse": "orange"
-            },
-            "pas_2": {
-              "geklickt": "→ einreichen",
-              "angeboten": [
-                "→ einreichen",
-                "→ zurück zu erfasst"
-              ],
-              "status": "eingereicht",
-              "klasse": "orange"
-            },
-            "nach_relecture": {
-              "nr": "N-001",
-              "status": "eingereicht",
-              "statusKlasse": "orange",
-              "karteKlasse": "orange",
-              "betreff": "Funktion 100: 40 h geleistet, 10 h vereinbart",
-              "betrag": "1500,00 €",
-              "begruendung": "BE-PM 0917091532 : ecart releve par la machine, erfasst a la main",
-              "uebergaenge": [
-                "→ zur Prüfung geben"
-              ],
-              "pdfKnopf": true,
-              "grundFeld": false,
-              "entscheidung": null,
-              "zeile": "N-001 eingereicht Funktion 100: 40 h geleistet, 10 h vereinbart 1500,00 € 30 h Stunden über Soll 💬 BE-PM 0917091532 : ecart releve par la machine, erfasst a la main 📄 PDF (für den Kunden) → zur Prüfung geben"
-            },
-            "toasts": [
-              {
-                "typ": "ok",
-                "text": "Gespeichert ✓ · Solange der Kunde nicht zugestimmt hat, ist das eine Forderung — kein Erlös"
-              },
-              {
-                "typ": "ok",
-                "text": "Gespeichert ✓ · Solange der Kunde nicht zugestimmt hat, ist das eine Forderung — kein Erlös"
-              }
-            ]
-          },
-          "grund": "",
-          "be": [
-            "pm-nachtrag-circuit"
-          ]
-        },
-        "geste:BE|projektmanager|pm-nachtrag-decision": {
-          "statut": "PASS",
-          "lu": {
-            "projekt": "BE-PM Massnahme 0917091532",
-            "nr": "N-001",
-            "status": "eingereicht",
-            "klasse": "orange",
-            "uebergaenge_angeboten": [
-              "→ zur Prüfung geben"
-            ],
-            "erwartet": "une seule transition (le retour a la Prüfung) ; genehmigt et abgelehnt ne sont pas proposes",
-            "grund_feld": false,
-            "pdf_knopf": true,
-            "uebersicht": "0,00 € genehmigt, 1500,00 € noch offen",
-            "zeile": "N-001 eingereicht Funktion 100: 40 h geleistet, 10 h vereinbart 1500,00 € 30 h Stunden über Soll 💬 BE-PM 0917091532 : ecart releve par la machine, erfasst a la main 📄 PDF (für den Kunden) → zur Prüfung geben",
-            "hinweis": "la cloche de la decision (nachtrag_entschieden, puis nachtrag_abrechenbar) arrive par la Geschäftsführung : elle n est pas posee ici, et rien n a ete cliquee sur cette ligne"
-          },
-          "grund": "",
-          "be": [
-            "pm-nachtrag-decision"
           ]
         },
         "geste:BE|projektmanager|pm-nachtrag-abrechnen": {
@@ -526,14 +213,20 @@
                 "projekt": "BE-PM Massnahme 0917091532",
                 "gelesen": true,
                 "genehmigt": []
+              },
+              {
+                "projekt": "BE-PM Massnahme 0917100639",
+                "gelesen": true,
+                "genehmigt": []
               }
             ],
             "be_projekte": [
               "BE-PM Massnahme 0917070430",
               "BE-PM Massnahme 0917070430",
-              "BE-PM Massnahme 0917091532"
+              "BE-PM Massnahme 0917091532",
+              "BE-PM Massnahme 0917100639"
             ],
-            "projekte_gesamt": 10,
+            "projekte_gesamt": 12,
             "marke_verlangt": "BE-PM"
           },
           "grund": "aucun Nachtrag « genehmigt » portant la marque « BE-PM » dans un projet du bloc BE. Ce pas part du seul statut « genehmigt » (NACHTRAG_UEBERGANG.genehmigt), et seule la Geschäftsführung peut accorder (SCHREIB_BEREICHE.nachtrag_entscheiden = master, chefin). Precondition a fabriquer par le pupitre : faire accorder par le compte chefin le Nachtrag « eingereicht » que pm-nachtrag-circuit vient de deposer — il porte la Begründung « BE-PM … » —, puis rejouer cette ancre seule (be-lauf --profil projektmanager --anker pm-nachtrag-abrechnen). Ce qui est vu et NON pris pour cible reste intact : ni les Nachträge de la campagne, ni le temoin « BE-GF2 » du lot gf-2, qui doit pouvoir etre rejoue — « abgerechnet » est sans retour et sans Papierkorb",
@@ -541,332 +234,59 @@
             "pm-nachtrag-abrechnen"
           ]
         },
-        "geste:BE|projektmanager|pm-pdf-export": {
+        "geste:BE|projektmanager|pm-aushang-veroeffentlichen": {
           "statut": "PASS",
           "lu": {
-            "projekt": "BE-PM Massnahme 0917091532",
-            "projekt_pdf": {
-              "toasts": [
-                {
-                  "typ": "ok",
-                  "text": "PDF exportiert"
-                }
-              ],
-              "dateien": [
-                "Josan_Projekt_BE-PM-0917091532_2026-10-07.pdf"
-              ]
-            },
-            "nachtrag_pdf": {
-              "gespielt": true,
-              "nr": "N-001",
-              "toasts": [
-                {
-                  "typ": "ok",
-                  "text": "PDF exportiert"
-                }
-              ],
-              "dateien": [
-                "Josan_Nachtrag_BE-PM-0917091532-N-001_2026-10-07.pdf"
-              ]
-            },
-            "ablage": {
-              "ok": true,
-              "wie": "Page.setDownloadBehavior",
-              "ordner": "C:\\Users\\wilfr\\AppData\\Local\\Temp\\josan-be-pm-pdf"
-            },
-            "neue_dateien": [
-              "Josan_Projekt_BE-PM-0917091532_2026-10-07.pdf",
-              "Josan_Nachtrag_BE-PM-0917091532-N-001_2026-10-07.pdf"
+            "titel": "BE-PM Aushang BE-PM-0923181721",
+            "text_gesetzt": "Prueflauf BE BE-PM-0923181721 : dieser Aushang gehoert zur Bildschirmpruefung und wird vom selben Lauf wieder entfernt.",
+            "zielgruppe_wert": "dispo",
+            "zielgruppe_optionen": [
+              "alle",
+              "mitarbeiter",
+              "sakra",
+              "dispo"
             ],
-            "hinweis": "chaque export a ete juge sur SON fichier : un document depose dans le dossier apres un clic dont l aire des toasts etait vide"
+            "zielgruppe_label_erwartet": "Disposition (alle Profile)",
+            "zielgruppe_selector_vor_klick": "Disposition (alle Profile)",
+            "zielgruppe_chip": "DISPOSITION (ALLE PROFILE)",
+            "gueltig_bis_gesetzt": "2026-10-31",
+            "gueltig_bis_gelesen": "bis 31.10.2026",
+            "gueltig_bis_stimmt": true,
+            "text_gelesen": "Prueflauf BE BE-PM-0923181721 : dieser Aushang gehoert zur Bildschirmpruefung und wird vom selben Lauf wieder entfernt.",
+            "zaehler": "0/14 Disposition",
+            "angesprochen": true,
+            "anzahl_vorher": 0,
+            "anzahl_nach_neuladen": 8,
+            "nach_neuladen_da": true,
+            "schreibungen": {
+              "ok": true,
+              "sekunden": 0,
+              "inFlight": 0
+            },
+            "toasts": [],
+            "rest": "l annonce publiee RESTE au Schwarzen Brett : c est l objet que « pm-aushang-suivi » corrige puis efface. Si ce geste-la n est pas joue (lancement partiel), l Aushang « BE-PM Aushang BE-PM-0923181721 » demeure et doit etre retire a la main. Une vague de cloches de publication est deja partie vers les profils de la Disposition"
           },
           "grund": "",
-          "be": [
-            "pm-pdf-export"
-          ]
-        },
-        "geste:BE|projektmanager|pm-aushang-veroeffentlichen": {
-          "statut": "FAIL",
-          "lu": {
-            "eintrag": {
-              "titel": "📌 BE-PM Aushang BE-PM-0917091532",
-              "zielgruppe": "DISPOSITION (ALLE PROFILE)",
-              "gueltig": "bis 31.10.2026",
-              "text": "Prueflauf BE BE-PM-0917091532 : dieser Aushang gehoert zur Bildschirmpruefung und wird vom selben Lauf wieder entfernt.",
-              "geaendert": null,
-              "fuss": "p-rolle-projektmanager@josan-test.invalid · 07.10. 0/14 Disposition gelesen & verstanden ✓",
-              "autorZeile": "p-rolle-projektmanager@josan-test.invalid · 07.10.",
-              "zaehler": "0/14 Disposition",
-              "gelesen": false,
-              "zurueckKnopf": false,
-              "lesenKnopf": true,
-              "bearbeiten": true,
-              "loeschen": true,
-              "offeneZeile": "▸ 14 ohne Lesebestätigung",
-              "erinnernKnopf": true,
-              "offeneNamen": null
-            },
-            "zielgruppe_erwartet": {
-              "wert": "dispo",
-              "text": "Disposition (alle Profile)"
-            },
-            "zielgruppe_chip": "DISPOSITION (ALLE PROFILE)",
-            "gesetzt": {
-              "titel": true,
-              "text": true,
-              "zielgruppe": true,
-              "gueltigBis": true,
-              "zielgruppeLabel": "Disposition (alle Profile)"
-            }
-          },
-          "grund": "l annonce est parue avec la Zielgruppe « DISPOSITION (ALLE PROFILE) » alors que « dispo » avait ete pose (libelle attendu « Disposition (alle Profile) »). L avis vise donc une population plus large que voulu : si c est « Alle » ou « Alle Mitarbeiter », une cloche vient de partir vers chacun des quinze Mitarbeiter du monde VT2609 (anschlagEmpfaenger, logic.js l.71-93), et rien ne la retracte",
           "be": [
             "pm-aushang-veroeffentlichen"
           ]
         },
-        "geste:BE|projektmanager|pm-aushang-suivi": {
-          "statut": "PASS",
-          "lu": {
-            "vorbereitung": "deja publie par ce lancement",
-            "vor_allem": {
-              "titel": "📌 BE-PM Aushang BE-PM-0917091532",
-              "zaehler": "0/14 Disposition",
-              "gelesen": false
-            },
-            "aendern_ohne_grund": {
-              "gesperrt": true,
-              "titel": "Grund ist Pflicht"
-            },
-            "bearbGesetzt": {
-              "titel": true,
-              "text": true,
-              "grund": true
-            },
-            "aendern_mit_grund": {
-              "grund_im_feld": "Datum korrigiert (Prueflauf BE-PM-0917091532)",
-              "gesperrt": false,
-              "titel": ""
-            },
-            "aendern": {
-              "titel": "📌 BE-PM Aushang BE-PM-0917091532 (korrigiert)",
-              "zeile": "✎ Geändert am 07.10.2026 · p-rolle-projektmanager@josan-test.invalid · Datum korrigiert (Prueflauf BE-PM-0917091532)"
-            },
-            "zaehler_vor_unterschrift": "0/14 Disposition",
-            "unterschrift": {
-              "pastille_verte": true,
-              "zaehler_vorher": "0/14 Disposition",
-              "zaehler": "1/14 Disposition"
-            },
-            "ruecknahme": {
-              "boite_titel": "Lesebestätigung zurücknehmen?",
-              "boite_details": "Die bereits gegebene Unterschrift „gelesen & verstanden“ wird endgültig entfernt. Sie kann nur durch ein erneutes Bestätigen wieder entstehen — mit dem heutigen Datum, nicht mit dem alten.",
-              "grund_pflicht": true,
-              "ok_gesperrt_vor_grund": true,
-              "pastille_verte_apres": false,
-              "zaehler_vor_unterschrift": "0/14 Disposition",
-              "zaehler_mit_unterschrift": "1/14 Disposition",
-              "zaehler_apres": "0/14 Disposition"
-            },
-            "erinnern": {
-              "angeboten": true,
-              "zeile_offene": "▸ 14 ohne Lesebestätigung",
-              "namen": "Administrator · Einsatzleitung · Fahrgemeinschaft · Fuhrpark · Geschäftsführung · Kraftstoff · LN-Management · Lohnbuchhaltung · Materialwirtschaft · Projektmanager · Statistiker · Teamleiter · Unterkunft · Verwaltung",
-              "ohne_namen": false,
-              "toasts": [
-                {
-                  "typ": "ok",
-                  "text": "Anschlag am Schwarzen Brett veröffentlicht"
-                }
-              ]
-            },
-            "loeschen": {
-              "boite_titel": "Diesen Anschlag löschen?",
-              "boite_text": "BE-PM Aushang BE-PM-0917091532 (korrigiert)",
-              "boite_details": "Der Anschlag verschwindet endgültig vom Brett. Die bereits gegebenen Lesebestätigungen bleiben erhalten — sie datieren eine Tatsache. Zum Korrigieren gibt es ✎ Ändern.",
-              "grund_pflicht": true,
-              "aus_der_liste": true,
-              "anzahl_nachher": 4
-            },
-            "nach_neuladen_abwesend": true,
-            "aufraeumen": {
-              "ok": true,
-              "wie": "rien a retirer"
-            },
-            "rest": "de chaque acte d ecriture REELLEMENT joue, une vague de cloches survit a l annonce effacee — il y en a trois en tout, une par acte : la publication (anschlagNotif, hooks.js l.134), la correction (anschlag_geaendert:<id>:<adresse>, hooks.js l.179-180) et la relance (anschlag_erinnerung:<id>:<adresse>, hooks.js l.45-46). `loeschen` (repository.js l.251-307) n en retracte aucune et l id change a chaque lancement : elles s empilent au lieu de se remplacer. Residu borne a la Disposition, aucun Mitarbeiter touche — la cible « dispo » a ete posee ET relue (voir zielgruppe_chip)"
-          },
-          "grund": "",
-          "be": [
-            "pm-aushang-suivi"
-          ]
-        },
-        "geste:BE|projektmanager|pm-postfach-lecture": {
-          "statut": "PASS",
-          "lu": {
-            "kasten": "🛠 VT2609-B01 Frankfurt",
-            "auswahl": "VT2609-B01 Frankfurt · 24.09.26 · DB InfraGO · RB Mitte",
-            "baustellen_im_waehler": 142,
-            "kopfzeile": "DB InfraGO · RB Mitte · A-VT2609-9001 · 24.09.26",
-            "chips": [
-              "OFFEN"
-            ],
-            "nummern": [
-              "OFFEN"
-            ],
-            "team": [
-              "👷 M03 Camille Perrin · 150 SA",
-              "👷 M04 Oliver Grant · 175 SA W"
-            ],
-            "volets": [
-              "✅ LEISTUNGSNACHWEISE & RECHNUNG · OHNE LN: 1 · OHNE RE: 1",
-              "⛽ KRAFTSTOFF & TANKBELEGE · 0,00 €",
-              "📦 MATERIAL · 0",
-              "📷 MATERIAL AKTUELL VOR ORT (QR) · 5",
-              "📷 FOTOS · 0",
-              "⟲ EREIGNISSE · 1",
-              "💬 KOMMUNIKATION"
-            ],
-            "ln_kopf": [
-              "TAG",
-              "A-NR.",
-              "STATUS",
-              "LN",
-              "RE",
-              "DATEI",
-              "ZUGEORDNET VON"
-            ],
-            "ln_zeilen": [
-              [
-                "Do 24.09.26",
-                "A-VT2609-9001",
-                "Erfolgreich",
-                "—",
-                "—",
-                "—",
-                "—"
-              ]
-            ],
-            "ln_anzahl": 1,
-            "kraftstoff_kopf": null,
-            "kraftstoff_zeilen": null,
-            "material": "0",
-            "fotos": "5",
-            "ereignisse": "1",
-            "dokument_hinzufuegen_sichtbar": false,
-            "datei_eingaben": 0,
-            "download_angeboten": true
-          },
-          "grund": "",
-          "be": [
-            "pm-postfach-lecture"
-          ]
-        },
-        "geste:BE|projektmanager|pm-rentabilitaet": {
-          "statut": "PASS",
-          "lu": {
-            "sektionen": [
-              "🚨 WIRTSCHAFTS-ALARME (14)",
-              "🎛 BAUSTELLEN-PILOTAGE — 🔴 1 · 🟠 0 · ⚪ 0 · 🟢 6",
-              "⚙ WIRTSCHAFTS-REGELN",
-              "🗓 RECHNUNGEN — LEISTUNGSZEITRAUM (VORSCHLAG)",
-              "📈 RENTABILITÄT JE BAUSTELLE"
-            ],
-            "periode_knoepfe": [
-              "Tag",
-              "Woche",
-              "Monat",
-              "Jahr"
-            ],
-            "periode_aktiv_index": 3,
-            "periode_titel": "2026",
-            "versuche": [
-              {
-                "periode": 3,
-                "zeilen": 7
-              }
-            ],
-            "spalten": [
-              "BAUSTELLE",
-              "KUNDE",
-              "ERLÖS",
-              "LOHN",
-              "KRAFTSTOFF",
-              "MATERIAL",
-              "SONSTIGE",
-              "PAUSCHAL-UMLAGE",
-              "KOSTEN",
-              "GEWINN",
-              "MARGE",
-              ""
-            ],
-            "zeilen_gesamt": 7,
-            "baustellen_gelesen": [
-              "VT2609-B04 Saarbrücken",
-              "VT2609-B07 Kaiserslautern",
-              "VT2609-B05 Darmstadt",
-              "VT2609-B02 Mannheim",
-              "VT2609-B03 Karlsruhe",
-              "VT2609-B06 Nürnberg",
-              "VT2609-B01 Frankfurt"
-            ],
-            "baustellen_aus_der_welt": [
-              "VT2609-B01 Frankfurt",
-              "VT2609-B02 Mannheim",
-              "VT2609-B03 Karlsruhe",
-              "VT2609-B04 Saarbrücken",
-              "VT2609-B05 Darmstadt",
-              "VT2609-B06 Nürnberg",
-              "VT2609-B07 Kaiserslautern"
-            ],
-            "erste_zeile": [
-              "VT2609-B04 Saarbrücken",
-              "Saarbahn GmbH",
-              "18500,00 €",
-              "11911,60 €",
-              "1200,00 €",
-              "816,14 €",
-              "5927,58 €",
-              "707,27 €",
-              "20562,59 €",
-              "▼ -2062,59 €",
-              "-11,1 %",
-              "Analysieren"
-            ],
-            "summe": [
-              "Summe",
-              "",
-              "189300,00 €",
-              "90510,00 €",
-              "8400,00 €",
-              "6950,00 €",
-              "26331,00 €",
-              "4833,00 €",
-              "137024,00 €",
-              "52276,00 €",
-              "27,6 %",
-              ""
-            ],
-            "pauschal_umlage": "🔁 Pauschal-Umlage: 4833,00 € auf 7 Baustellen verteilt — davon Besondere Fahrten (Kraftstoff) 0,00 € + globale Kosten 4833,00 € (Schlüssel: 4833,00 € pro Kopf & Tag)",
-            "ohne_lohnkosten": null,
-            "aus_agregat": "ℹ Lohnkosten aus der hinterlegten Summe je Baustelle (07.10.2026, 09:00)"
-          },
-          "grund": "",
-          "be": [
-            "pm-rentabilitaet"
-          ]
+        "schreibungen_vor_schliessen": {
+          "sekunden": 1,
+          "noch_in_flug": 0
         }
       },
       "console_erreurs": [
         "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
         "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
-        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen"
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen"
       ],
-      "ladungen": 3,
-      "console_absorbiert": [
-        {
-          "zeile": "[realtime] anschlaege : Kanal abgewiesen (CHANNEL_ERROR) — Echtzeit tot, Daten laufen nur noch über das 15-s-Netz Unauthorized: You do not have permissions to read from this Channel topic: anschlaege @ https://josan-app-staging.josan-cockpit.workers.dev/assets/index-CvgSCSZC.js",
-          "warum": "n°342 (CLOSED) : le canal temps réel `app_state_rt` — souscrit une seule fois pour TOUTE l'app, par src/supabase.js — journalise son refus au niveau error PAR DÉCISION, pour qu'un canal mort cesse de ressembler à un canal vivant. Le filet des 15 s a été mesuré à l'écran en production (RETEST P2, 26.08) : les données passent, rien n'est perdu. La ligne n'accuse donc jamais le code de la sonde qu'elle traverse ; elle reste comptée au rapport, et un canal qui refuse sans arrêt franchit ce plafond et rougit."
-        }
-      ]
+      "ladungen": 4
     }
   ],
   "verdict": "ROUGE",
@@ -878,7 +298,7 @@
     "lebt": true,
     "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
     "zustand": "angemeldet",
-    "sekunden": 2.1,
+    "sekunden": 1.1,
     "gesehen": {
       "seitenleiste": true,
       "maApp": false,
@@ -899,7 +319,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-17T10:15:29.000Z",
+    "echeance": "2026-09-23T19:17:18.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"
@@ -918,12 +338,12 @@
   },
   "takt_couloir_a_min": 180,
   "ladungen": {
-    "app": 4,
+    "app": 5,
     "garde": 1,
     "fremd": 0,
     "sondes_die_luden": 1,
-    "je_sonde": 3,
-    "hochrechnung_je_tag": 32,
+    "je_sonde": 4,
+    "hochrechnung_je_tag": 40,
     "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
     "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
   }

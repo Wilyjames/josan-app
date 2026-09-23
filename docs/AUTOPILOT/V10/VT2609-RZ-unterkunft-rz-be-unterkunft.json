@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-17T06:44:43.939Z",
+  "joue_le": "2026-09-23T18:32:22.309Z",
   "rapport": "VT2609-RZ-unterkunft-rz-be-unterkunft.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-unterkunft --filtre rz-be-unterkunft",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -9,45 +9,213 @@
     {
       "nom": "rz-be-unterkunft",
       "origine": "VT2609 · bloc BE (BE-PLAN.json, profil unterkunft)",
-      "verdict": "UEBERSPRUNGEN",
-      "assertions": [],
-      "mesures": {},
-      "console_erreurs": [],
-      "motif": "sonde d'ecran authentifie SAUTEE : « Keine Verbindung zum Server » : l'ecran de travail est hors d'atteinte, la session n'y est pour rien (etat « kein_netz » apres 6.1 s ; le jeton du disque dit « vivant », il ne decide rien — n°379)",
-      "ohne_messung": true
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "Administrator actif"
+        },
+        {
+          "ok": false,
+          "phrase": "BE|unterkunft|unterkunft-einquartieren · Unterkünfte › + einquartieren (loger une équipe) : FAIL — le sejour a ete pose avec un terme au 2026-10-31 et sa ligne n offre pas « ↩ auszieht heute » : une occupation en cours doit porter sa porte de sortie (l.514)"
+        },
+        {
+          "ok": false,
+          "phrase": "BE|unterkunft|unterkunft-zuordnung-beenden · Baustellen › ⏹ Zuordnung beenden : BLOCKED — impossible de fabriquer la Zuordnung d essai a clore (le ⏹ ne se joue jamais sur une Zuordnung du monde VT2609, qui porte une part de loyer) : aucune barre laterale (.side-nav) : ce compte ne rend pas le menu des profils de bureau"
+        },
+        {
+          "ok": false,
+          "phrase": "BE|unterkunft|unterkunft-zuordnung-wieder-oeffnen · Baustellen › ↺ Zuordnung wieder öffnen (Beendete Zuordnungen) : BLOCKED — impossible de fabriquer la Zuordnung d essai close a rouvrir : aucune barre laterale (.side-nav) : ce compte ne rend pas le menu des profils de bureau"
+        },
+        {
+          "ok": false,
+          "phrase": "BE|unterkunft|unterkunft-vertrag-beenden · Verträge › ⏹ Vertrag beenden : FAIL — apres rechargement, l onglet Verträge n est pas revenu : aucune barre laterale (.side-nav) : ce compte ne rend pas le menu des profils de bureau"
+        },
+        {
+          "ok": false,
+          "phrase": "BE|unterkunft|unterkunft-zahlung-korrigieren · Verträge › Gezahlten Betrag korrigieren : BLOCKED — impossible de fabriquer l echeance d essai deja encaissee (l argent d une echeance du monde ne se corrige pas pour une recette) : aucune barre laterale (.side-nav) : ce compte ne rend pas le menu des profils de bureau"
+        },
+        {
+          "ok": false,
+          "phrase": "BE|unterkunft|unterkunft-schwarzes-brett · Mitteilungen › Schwarzes Brett — Veröffentlichen : BLOCKED — aucune barre laterale (.side-nav) : ce compte ne rend pas le menu des profils de bureau"
+        },
+        {
+          "ok": false,
+          "phrase": "6 erreur(s) console qu'aucune declaration n'attendait — la premiere : Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen"
+        }
+      ],
+      "mesures": {
+        "build_beim_start": {
+          "serviert": "bhP0ixiH",
+          "seite": "bhP0ixiH",
+          "nachgeladen": 0
+        },
+        "sprache": {
+          "gesetzt": false,
+          "vorher": "de",
+          "nachher": "de",
+          "grund": "déjà dans cette langue"
+        },
+        "bloc-be": {
+          "profil": "unterkunft",
+          "gefragt": 6,
+          "bekannt": 20
+        },
+        "kontext_zerstoert": 1,
+        "geste:BE|unterkunft|unterkunft-einquartieren": {
+          "statut": "FAIL",
+          "lu": {
+            "haus": "BE-UK belegung 2026-10-07 #1",
+            "wer": "M01 Jonas Weber",
+            "von": "2026-10-07",
+            "bis": "2026-10-31",
+            "bett_gewaehlt": {
+              "ok": true,
+              "gewaehlt": "B3",
+              "frei_gefunden": true,
+              "belegt": [
+                "B1",
+                "B2"
+              ],
+              "angeboten": [
+                "B1",
+                "B2",
+                "B3",
+                "B4",
+                "B5",
+                "B6"
+              ]
+            },
+            "zeile": {
+              "id": "0e25cb6f-fc6e-4fe3-a6ec-39a0fafd2663",
+              "wer": "M01 Jonas Weber",
+              "wer_warnung": false,
+              "bett": "🛏 B3",
+              "bett_warnung": false,
+              "von": "2026-10-07",
+              "bis": "2026-10-31",
+              "felder_editierbar": true,
+              "knoepfe": [
+                {
+                  "text": "↺ Auszug zurücknehmen",
+                  "zu": false
+                }
+              ]
+            },
+            "toasts": [],
+            "geklickt": "Einquartieren",
+            "im_bild": true,
+            "zeilen_vorher": 7,
+            "zeilen_nachher": 8
+          },
+          "grund": "le sejour a ete pose avec un terme au 2026-10-31 et sa ligne n offre pas « ↩ auszieht heute » : une occupation en cours doit porter sa porte de sortie (l.514)",
+          "be": [
+            "unterkunft-einquartieren"
+          ]
+        },
+        "geste:BE|unterkunft|unterkunft-zuordnung-beenden": {
+          "statut": "BLOCKED",
+          "lu": null,
+          "grund": "impossible de fabriquer la Zuordnung d essai a clore (le ⏹ ne se joue jamais sur une Zuordnung du monde VT2609, qui porte une part de loyer) : aucune barre laterale (.side-nav) : ce compte ne rend pas le menu des profils de bureau",
+          "be": [
+            "unterkunft-zuordnung-beenden"
+          ]
+        },
+        "geste:BE|unterkunft|unterkunft-zuordnung-wieder-oeffnen": {
+          "statut": "BLOCKED",
+          "lu": null,
+          "grund": "impossible de fabriquer la Zuordnung d essai close a rouvrir : aucune barre laterale (.side-nav) : ce compte ne rend pas le menu des profils de bureau",
+          "be": [
+            "unterkunft-zuordnung-wieder-oeffnen"
+          ]
+        },
+        "geste:BE|unterkunft|unterkunft-vertrag-beenden": {
+          "statut": "FAIL",
+          "lu": {
+            "name": "📄 VT2609-U01 Mannheim · BE-Probe Vermieter",
+            "schreibungen": {
+              "erster": {
+                "ok": true,
+                "sekunden": 0,
+                "inFlight": 0
+              },
+              "zweiter": {
+                "ok": true,
+                "sekunden": 0,
+                "inFlight": 0
+              },
+              "ok": true,
+              "inFlight": 0
+            }
+          },
+          "grund": "apres rechargement, l onglet Verträge n est pas revenu : aucune barre laterale (.side-nav) : ce compte ne rend pas le menu des profils de bureau",
+          "be": [
+            "unterkunft-vertrag-beenden"
+          ]
+        },
+        "geste:BE|unterkunft|unterkunft-zahlung-korrigieren": {
+          "statut": "BLOCKED",
+          "lu": null,
+          "grund": "impossible de fabriquer l echeance d essai deja encaissee (l argent d une echeance du monde ne se corrige pas pour une recette) : aucune barre laterale (.side-nav) : ce compte ne rend pas le menu des profils de bureau",
+          "be": [
+            "unterkunft-zahlung-korrigieren"
+          ]
+        },
+        "geste:BE|unterkunft|unterkunft-schwarzes-brett": {
+          "statut": "BLOCKED",
+          "lu": null,
+          "grund": "aucune barre laterale (.side-nav) : ce compte ne rend pas le menu des profils de bureau",
+          "be": [
+            "unterkunft-schwarzes-brett"
+          ]
+        }
+      },
+      "console_erreurs": [
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen"
+      ],
+      "ladungen": 4
     }
   ],
-  "verdict": "OHNE MESSUNG",
+  "verdict": "ROUGE",
   "kamera": null,
-  "sitzung": "ABSENTE",
+  "sitzung": "VIVANTE",
   "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-unterkunft",
   "sitzung_schirm": {
     "gesetzt": true,
-    "lebt": false,
-    "grund": "« Keine Verbindung zum Server » : l'ecran de travail est hors d'atteinte, la session n'y est pour rien",
-    "zustand": "kein_netz",
-    "sekunden": 6.1,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 2.2,
     "gesehen": {
-      "seitenleiste": false,
+      "seitenleiste": true,
       "maApp": false,
       "profilwahl": false,
       "anmeldeformular": false,
       "neuesPasswort": false,
       "keinZugang": false,
-      "keinNetz": true,
-      "titel": "📡 · Keine Verbindung zum Server · Dein Konto ist in Ordnung — nur die Verbindung fehlt. Bitte Internet prüfen und erneut versuchen."
+      "keinNetz": false,
+      "titel": "? · Guten Morgen 👋 · ✕"
     },
     "profilwahlDurchschritten": false,
     "lesefehler": null,
     "jetonLebt": true,
     "geplant_sekunden": 150,
     "ohneMessung": false,
-    "sprungGrund": "sonde d'ecran authentifie SAUTEE : « Keine Verbindung zum Server » : l'ecran de travail est hors d'atteinte, la session n'y est pour rien (etat « kein_netz » apres 6.1 s ; le jeton du disque dit « vivant », il ne decide rien — n°379)"
+    "sprungGrund": null
   },
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-17T06:53:22.000Z",
+    "echeance": "2026-09-23T19:32:24.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"
@@ -64,24 +232,14 @@
     "durchschritten": false,
     "durch_die_garde": false
   },
-  "ohne_messung": {
-    "warum": "sonde d'ecran authentifie SAUTEE : « Keine Verbindung zum Server » : l'ecran de travail est hors d'atteinte, la session n'y est pour rien (etat « kein_netz » apres 6.1 s ; le jeton du disque dit « vivant », il ne decide rien — n°379)",
-    "uebersprungen": 1,
-    "ohne_objekt": 0,
-    "ohne_objekt_sondes": [],
-    "daumen_ohne_zaehlung": [],
-    "gespielt": 0,
-    "geplant": 1,
-    "fuer_den_leser": "SANS MESURE n'est ni un vert ni un rouge de l'app : c'est un ROUGE D'INSTRUMENT. La Porte (P5/P7) et la ronde du couloir A ne deploient rien sur ce lauf et ne concluent rien de la production."
-  },
   "takt_couloir_a_min": 180,
   "ladungen": {
-    "app": 1,
+    "app": 5,
     "garde": 1,
     "fremd": 0,
-    "sondes_die_luden": 0,
-    "je_sonde": 0,
-    "hochrechnung_je_tag": 8,
+    "sondes_die_luden": 1,
+    "je_sonde": 4,
+    "hochrechnung_je_tag": 40,
     "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
     "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
   }

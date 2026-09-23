@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-17T06:06:16.747Z",
+  "joue_le": "2026-09-23T18:14:24.860Z",
   "rapport": "VT2609-RZ-einsatzleiter-rz-be-einsatzleiter.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-einsatzleiter --filtre rz-be-einsatzleiter",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -21,95 +21,43 @@
         },
         {
           "ok": false,
-          "phrase": "BE|einsatzleiter|einsatzleiter-cockpit-ist-zeiten · Cockpit — bestätigen/ablehnen des Ist-Zeiten hors tolérance : BLOCKED — le bloc « IST-ZEITEN BESTÄTIGEN » n est pas rendu : `istOffen` est vide, aucune entree de state:ist n est au statut « offen ». Seule la saisie d un Mitarbeiter (MaPlan#saveIst) cree ce statut, et seulement au dela de ±istToleranz (15 min) ; la Praesenz-Kontrolle de l Einsatzleiter ecrit toujours st:\"ok\", et le profil einsatzleiter n a pas la Mitarbeiter-Ansicht. Precondition a fabriquer par le pupitre : sous un compte mNN, saisir une Ist-Zeit ecartee de plus de 15 min du plan sur une Schicht d octobre."
+          "phrase": "BE|einsatzleiter|einsatzleiter-cockpit-ist-zeiten · Cockpit — bestätigen/ablehnen des Ist-Zeiten hors tolérance : BLOCKED — le bloc « IST-ZEITEN BESTÄTIGEN » n est pas rendu, et ce n est PAS un refus de droit : le profil einsatzleiter est l un des trois que la garde accepte (ancre App.jsx `istOffen.length>0&&[\"master\",\"chefin\",\"einsatzleiter\"].includes(drole||\"\")`), si bien que la seule condition qui manque est le compte — aucune entree de `state:ist` n est au statut « offen » (ancre `const istOffen=Object.entries(ist||{})`). QUI PEUT POSER « offen » : cinq chemins ecrivent `state:ist`, mais un seul le pose LIGNE PAR LIGNE a partir d un geste humain — `MaPlan#saveIst` (ancre `const saveIst=async(e,dd,von,bis)=>`), qui calcule `const st=Math.abs(istN-e.net)<=tol?\"ok\":\"offen\"` avec `const tol=+data.stammdaten.istToleranz||15`. Les autres ne sement pas, ils ECRASENT : `useDemo` (ancres `const useDemo=async()=>` et `setIst(S.ist||{})`) depose bien du « offen » — sa graine le porte, ancre `st:\"offen\"` dans src/lib/demoData.js — et il n est derriere aucun role (ancre `onDemo={useDemo}`, bouton « Demo laden » de l ecran de connexion), mais il remplace la totalite du monde et effacerait la campagne VT2609 : chemin INTERDIT par la consigne du 13.09, pas par un droit ; `tabellenWiederherstellen` (src/lib/backup.js) restaure `state:ist` depuis une photo, meme nature. Les deux derniers ne peuvent pas produire « offen » : la Praesenz-Kontrolle pose `st: \"ok\"` EN DUR (ancre `setIst && setIst({ ...ist,` dans PraesenzKontrolle.jsx) et le semis d usine aussi (ancre `quelle: \"saat\"` dans saat.js), dont le panneau exige master ET `?saat=1` (ancre `export function saatSichtbar(rolle, suche)`). Les deux boutons de ce bloc consomment le statut (ancres `setIst({...ist,[id]:{...r,st:\"ok\"}})` et `st:\"abgelehnt\",motiv:`) au lieu de le creer. Or `saveIst` vit dans la vue du Mitarbeiter, a laquelle ce compte n a pas acces : la Mitarbeiter-Ansicht empruntee exige `istAdmin(drole)` (ancre `onViewAsMa&&istAdmin(drole)`), qui ne rend vrai que pour master et chefin (ancre `export function istAdmin(drole){` dans src/lib/roles.js). PRECONDITION, SON PORTEUR ET SON GESTE : un compte mNN, sur son propre Plan, ligne « 🕒 Ist » de la carte (ancre `data-testid=\"mc-ln-ist\"`) puis le bouton `tt(\"Zeiten erfassen\")`, avec un couple von/bis ecarte de PLUS DE 15 MINUTES du plan. Le seul lot du balayage qui passe par cette porte est `mitarbeiter-1` (ancre « mitarbeiter-ist-zeit »), et il ne seme pas : il pose volontairement les heures DU PLAN (REZEPTE §7.2), donc un ecart nul, donc `st:\"ok\"`. LA CHAINE A MONTER, DANS CET ORDRE, car QUATRE conditions doivent tenir ensemble : (1) le mois de la Schicht doit etre OUVERT — sur un mois clos `saveIst` lit `abschlussRepository.istGeschlossen(mon)` et part sur une Klärung de paie (ancre `tt(\"Monat abgeschlossen — Korrektur anfragen?\")`) sans ecrire `state:ist` ; 2026-10 etant clos par accident, il faut que la chefin le rouvre (ancres `tt(\"Monat wieder öffnen\")` et `abschlussRepository.oeffnen({ monat, grund, rolle: drole` dans src/modules/abschluss/components/MonatsAbschluss.jsx, motif obligatoire) ; (2) la Schicht doit etre PASSEE ou du jour et COMPTEE (ancre `dd&&dd<=new Date()&&e.wirk.zaehlt`, qui ouvre la ligne `data-testid=\"mc-ln-ist\"`), sans quoi la ligne « 🕒 Ist » n existe pas sur la carte du Mitarbeiter — le Kasten « BE-EL2 Probekasten 2026-10-07 » ne convient donc pas, il est pose le JEUDI 08.10, donc dans le futur de l horloge de test, ET il porte la marque d un AUTRE lot, que la regle F ne couvre pas ici ; (3) la Schicht doit vivre sur un chantier MARQUE « BE-EL1 » pour que ce lot puisse la decider sans toucher la campagne (voir le garde-fou ci-dessous). Un chantier de ce lot conviendrait (« BE-EL1 Probebaustelle <tag> », pose par « einsatzleiter-plan-kasten-poser » et peuple par « einsatzleiter-plan-equipe-affecter »), mais il est DETRUIT par la derniere ancre du lot (`delB`, qui purge aussi `state:ist` — ancre `for (const key of [\"state:ist\", \"state:anwesen\", \"state:psaq\"])` dans src/lib/baustelleCascade.js) : la semence devrait donc etre plantee et consommee DANS LE MEME balayage, entre l affectation de l homme et la suppression de la Baustelle ; (4) et meme alors, la PORTE DE RETOUR devrait etre rendue a l ecran avant le clic — le groupe `.side-grp.mvs-grp` de la barre laterale (ancre `function MaViewSwitch({list,onPick})`, garde `onViewAsMa&&istAdmin(drole)`) —, parce que le chantier est a ce lot mais l homme et son mois de paie sont ceux de la campagne. Sans cette quatrieme condition l ancre reste BLOCKED meme quand le bloc apparait."
         },
         {
           "ok": false,
-          "phrase": "BE|einsatzleiter|einsatzleiter-plan-semaine-naviguer · Wochenplan › WeekPicker — choisir la semaine : FAIL — le selecteur ne ramene pas sur la semaine du 2026-10-07 : aucun champ de date pour créer la semaine"
+          "phrase": "BE|einsatzleiter|einsatzleiter-plan-material-auto · Wochenplan › Kasten — Material posé et colonne « mit Auto » : BLOCKED — le Kasten neuf ne rend pas le champ « Baustellen-Name » (#k2-detail input.k2-name) : il ne s est pas ouvert apres la pose"
         },
         {
           "ok": false,
-          "phrase": "BE|einsatzleiter|einsatzleiter-plan-kasten-poser · Wochenplan › Kasten — poser une nouvelle case de chantier : BLOCKED — ecran Wochenplan non atteint : entree « Wochenplan » absente du groupe « PLANUNG »"
+          "phrase": "BE|einsatzleiter|einsatzleiter-plan-stellungnahme-banner · Wochenplan › Kasten — bandeau Stellungnahme ouverte : BLOCKED — le Kasten neuf ne rend pas le champ « Baustellen-Name » (#k2-detail input.k2-name) : il ne s est pas ouvert apres la pose"
         },
         {
           "ok": false,
-          "phrase": "BE|einsatzleiter|einsatzleiter-plan-kasten-nommer · Wochenplan › Kasten — nommer le chantier et son adresse : BLOCKED — ecran Wochenplan non atteint : entree « Wochenplan » absente du groupe « PLANUNG »"
+          "phrase": "BE|einsatzleiter|einsatzleiter-unbest-board-lecture · Bestätigungen › Unbestätigt-Board — qui n'a pas confirmé : BLOCKED — le Kasten neuf ne rend pas le champ « Baustellen-Name » (#k2-detail input.k2-name) : il ne s est pas ouvert apres la pose"
         },
         {
-          "ok": true,
-          "phrase": "BE|einsatzleiter|einsatzleiter-plan-equipe-affecter · Wochenplan › Kasten — affecter un homme à une cellule (l'équipe) : PASS"
+          "ok": false,
+          "phrase": "BE|einsatzleiter|einsatzleiter-unbest-erinnern · Bestätigungen — relancer tous les non-confirmés (⏰ Alle erinnern) : BLOCKED — le Kasten neuf ne rend pas le champ « Baustellen-Name » (#k2-detail input.k2-name) : il ne s est pas ouvert apres la pose"
         },
         {
-          "ok": true,
-          "phrase": "BE|einsatzleiter|einsatzleiter-plan-jour-desactiver · Wochenplan › Kasten — désactiver un jour : PASS"
+          "ok": false,
+          "phrase": "BE|einsatzleiter|einsatzleiter-unbest-rueckmeldung-erfassen · Bestätigungen — saisir une réponse au nom du Mitarbeiter (stellvertret : BLOCKED — le Kasten neuf ne rend pas le champ « Baustellen-Name » (#k2-detail input.k2-name) : il ne s est pas ouvert apres la pose"
         },
         {
-          "ok": true,
-          "phrase": "BE|einsatzleiter|einsatzleiter-plan-schicht-supprimer · Wochenplan › Kasten — supprimer un jour de Schicht (miniature ×) : PASS"
+          "ok": false,
+          "phrase": "BE|einsatzleiter|einsatzleiter-unbest-valider · Bestätigungen — Validieren & übernehmen (appliquer une réponse recueil : BLOCKED — le Kasten neuf ne rend pas le champ « Baustellen-Name » (#k2-detail input.k2-name) : il ne s est pas ouvert apres la pose"
         },
         {
-          "ok": true,
-          "phrase": "BE|einsatzleiter|einsatzleiter-plan-kasten-dupliquer · Wochenplan › Kasten — dupliquer un Kasten : PASS"
-        },
-        {
-          "ok": true,
-          "phrase": "BE|einsatzleiter|einsatzleiter-plan-baustelle-supprimer · Wochenplan › Kasten — supprimer une Baustelle entière (delB, cascade) : PASS"
-        },
-        {
-          "ok": true,
-          "phrase": "BE|einsatzleiter|einsatzleiter-plan-semaine-copier · Wochenplan — copier la semaine (+7 jours) : PASS"
-        },
-        {
-          "ok": true,
-          "phrase": "BE|einsatzleiter|einsatzleiter-plan-material-auto · Wochenplan › Kasten — Material posé et colonne « mit Auto » : PASS"
-        },
-        {
-          "ok": true,
-          "phrase": "BE|einsatzleiter|einsatzleiter-plan-stellungnahme-banner · Wochenplan › Kasten — bandeau Stellungnahme ouverte : PASS"
-        },
-        {
-          "ok": true,
-          "phrase": "BE|einsatzleiter|einsatzleiter-plan-fuhrpark-lecture · Fuhrpark — lire véhicules et Führerscheine en planifiant : PASS"
-        },
-        {
-          "ok": true,
-          "phrase": "BE|einsatzleiter|einsatzleiter-quartal-bilanz-lecture · Wochen-Übersicht & Wochenbilanz — lecture, huit blocs sur neuf : PASS"
-        },
-        {
-          "ok": true,
-          "phrase": "BE|einsatzleiter|einsatzleiter-unbest-board-lecture · Bestätigungen › Unbestätigt-Board — qui n'a pas confirmé : PASS"
-        },
-        {
-          "ok": true,
-          "phrase": "BE|einsatzleiter|einsatzleiter-unbest-erinnern · Bestätigungen — relancer tous les non-confirmés (⏰ Alle erinnern) : PASS"
-        },
-        {
-          "ok": true,
-          "phrase": "BE|einsatzleiter|einsatzleiter-unbest-rueckmeldung-erfassen · Bestätigungen — saisir une réponse au nom du Mitarbeiter (stellvertret : PASS"
-        },
-        {
-          "ok": true,
-          "phrase": "BE|einsatzleiter|einsatzleiter-unbest-valider · Bestätigungen — Validieren & übernehmen (appliquer une réponse recueil : PASS"
-        },
-        {
-          "ok": true,
-          "phrase": "BE|einsatzleiter|einsatzleiter-unbest-verwerfen · Bestätigungen — Verwerfen une réponse (écarter, motif obligatoire) : PASS"
+          "ok": false,
+          "phrase": "BE|einsatzleiter|einsatzleiter-unbest-verwerfen · Bestätigungen — Verwerfen une réponse (écarter, motif obligatoire) : BLOCKED — le Kasten neuf ne rend pas le champ « Baustellen-Name » (#k2-detail input.k2-name) : il ne s est pas ouvert apres la pose"
         },
         {
           "ok": false,
           "phrase": "BE|einsatzleiter|einsatzleiter-unbest-fall-erledigt · Bestätigungen — marquer un Planungs-Fall comme résolu : BLOCKED — aucun Planungs-Fall ouvert sur l'écran « Bestätigungen » de la semaine du 2026-10-07 : la section « PLANUNGS-FÄLLE (0) » rend « Keine offenen Planungs-Fälle. » et aucun bloc `.ub-fall`, donc aucun bouton « ✓ Als entschieden markieren ». Ce cas n'a aucune porte de création à l'écran : il est posé par rueckRepository.abwesenheitAbgleichen (src/modules/bestaetigung/repository.js:606), appelée à la lecture du Wochenplan (src/legacy/App.jsx:4361), quand une Zuweisung DÉJÀ bestätigt (verte) porte un Mitarbeiter absent ce jour-là (Urlaub ou Krankmeldung genehmigt, ou state:verf « nein »). Précondition à fabriquer par le pupitre : faire approuver une absence couvrant un jour où l'homme porte une Schicht confirmée, puis ouvrir le Wochenplan de cette semaine."
         },
         {
-          "ok": true,
-          "phrase": "BE|einsatzleiter|einsatzleiter-wa-rueckmeldung · WhatsApp-Rückmeldung — envoyer le plan, relancer, marquer bestätigt, r : PASS"
-        },
-        {
           "ok": false,
-          "phrase": "BE|einsatzleiter|einsatzleiter-durch-alle-bestaetigen · Durchführung — « Alle offenen als durchgeführt bestätigen » : BLOCKED — impossible d'ouvrir une Schicht pour le lot : « ↩ Feststellung zurücknehmen » est recouvert en 552,1322 par « rien »"
-        },
-        {
-          "ok": true,
-          "phrase": "BE|einsatzleiter|einsatzleiter-durch-nicht-durchgefuehrt · Durchführung — « Nicht durchgeführt » (Schicht non payée, motif obliga : PASS"
+          "phrase": "BE|einsatzleiter|einsatzleiter-durch-alle-bestaetigen · Durchführung — « Alle offenen als durchgeführt bestätigen » : BLOCKED — 2 Schicht(en) de la semaine du 2026-10-07 attendent encore une décision du pupitre (M03 Camille Perrin · Mo 05.10.26 · 13:00-19:00 · 🛠 VT2609-B01 Frankfurt · M05 Lukas Brandt · Mo 05.10.26 · 08:00-10:40 · 🛠 VT2609-B07 Kaiserslautern). « Alle offenen als durchgeführt bestätigen » écrit sur `machbareOffene`, c'est-à-dire sur TOUTES les lignes encore ouvertes (DurchfuehrungBoard.jsx:196,262). Chacune compterait pour le Lohn du mois sous le nom de l'Einsatzleitung, et la recette n'a aucun moyen de les remettre où elles étaient. La recette ne fabrique pas non plus son propre lot : rouvrir une Feststellung trouvée dans le monde est interdit à ce lot, et la fiche ne le demande pas. Précondition : que ces Schichten soient tranchées par le pupitre. Le bouton est bien là (« ✓ Alle offenen als durchgeführt bestätigen (0) »), il n'a pas été cliqué."
         },
         {
           "ok": true,
@@ -117,71 +65,27 @@
         },
         {
           "ok": true,
-          "phrase": "BE|einsatzleiter|einsatzleiter-praesenz-kontrolle · Durchführung › Präsenz-Kontrolle — Plan ⇄ Realität : PASS"
+          "phrase": "BE|einsatzleiter|einsatzleiter-durch-klaerung-ln · Durchführung › Klärungen des LN-Managements — répondre : PASS"
         },
         {
           "ok": false,
-          "phrase": "BE|einsatzleiter|einsatzleiter-durch-klaerung-ln · Durchführung › Klärungen des LN-Managements — répondre : FAIL — la Klärung « 🚧 VT2609-B01 Frankfurt · LN-Management · 07.10., 08:00 » est encore ouverte 47.3 s après l'envoi de la réponse (la section se relit « KLÄRUNGEN DES LN-MANAGEMENTS (3) ») · l'écran a répondu : « Beantwortet — das LN-Management ist benachrichtigt. »"
+          "phrase": "BE|einsatzleiter|einsatzleiter-durch-klaerung-lohn · Durchführung › Klärungen des Lohnbüros — répondre (Bloc 13) : BLOCKED — aucune section « KLÄRUNGEN DES LOHNBÜROS » sur l'écran Durchführung de la semaine du 2026-10-07 : elle ne se rend que sous `darf && lohnFragen.length > 0`, et `lohnFragen` ne garde que les cas au statut « Frage gesendet » (DurchfuehrungBoard.jsx:78 et 412). L'Einsatzleitung n'a aucune porte pour ouvrir un tel cas : il est posé depuis le module Lohn, onglet « Klärung », par le Lohnbüro (src/modules/lohn/klaerung.js), et cet onglet lui est fermé (nurSuivi, LohnBereich.jsx:1471). Précondition à fabriquer par le pupitre : un cas Lohn-Klärung envoyé sous le profil « lohn » vers l'Einsatzleitung. Sections lues à l'écran : ✔ ABSCHLUSS — 100 % vollständig · ≠ WAS ANDERS WAR (0) · ✓ DURCHFÜHRUNG DER SCHICHTEN · 📋 BEENDETE SCHICHTEN (13) · ⚖ PRÄSENZ-KONTROLLE — PLAN ⇄ REALITÄT"
         },
         {
           "ok": false,
-          "phrase": "BE|einsatzleiter|einsatzleiter-durch-klaerung-lohn · Durchführung › Klärungen des Lohnbüros — répondre (Bloc 13) : BLOCKED — aucune section « KLÄRUNGEN DES LOHNBÜROS » sur l'écran Durchführung de la semaine du 2026-10-07 : elle ne se rend que sous `darf && lohnFragen.length > 0`, et `lohnFragen` ne garde que les cas au statut « Frage gesendet » (DurchfuehrungBoard.jsx:78 et 412). L'Einsatzleitung n'a aucune porte pour ouvrir un tel cas : il est posé depuis le module Lohn, onglet « Klärung », par le Lohnbüro (src/modules/lohn/klaerung.js), et cet onglet lui est fermé (nurSuivi, LohnBereich.jsx:1471). Précondition à fabriquer par le pupitre : un cas Lohn-Klärung envoyé sous le profil « lohn » vers l'Einsatzleitung. Sections lues à l'écran : ✔ ABSCHLUSS — 100 % vollständig · ≠ WAS ANDERS WAR (0) · ❓ KLÄRUNGEN DES LN-MANAGEMENTS (3) · ✓ DURCHFÜHRUNG DER SCHICHTEN · 📋 BEENDETE SCHICHTEN (13) · ⚖ PRÄSENZ-KONTROLLE — PLAN ⇄ REALITÄT"
-        },
-        {
-          "ok": true,
-          "phrase": "BE|einsatzleiter|einsatzleiter-antr-krank-decider · Anträge — décider une Krankmeldung (seule exception d'Anträge qu'elle  : PASS"
-        },
-        {
-          "ok": true,
-          "phrase": "BE|einsatzleiter|einsatzleiter-antr-urlaub-voir · Anträge — voir un Urlaub ou un Tausch (sans pouvoir décider) : PASS"
-        },
-        {
-          "ok": true,
-          "phrase": "BE|einsatzleiter|einsatzleiter-antr-telephonique · Anträge — saisir une absence signalée par téléphone (« Telefonisch gem : PASS"
-        },
-        {
-          "ok": true,
-          "phrase": "BE|einsatzleiter|einsatzleiter-antr-au-fehlt · Anträge — AU manquante encore visible (le dossier reste ouvert) : PASS"
+          "phrase": "BE|einsatzleiter|einsatzleiter-freigabe-decider · Abwesenheiten › Einsatz-Freigabe — décider si l'homme sort de ses Schi : BLOCKED — aucune section « ⚖ » (EINSATZ FREIGEBEN) sur l ecran Abwesenheiten : `EinsatzFreigaben` rend null tant qu il n existe AUCUN cas, ni ouvert ni tranche (AbwesenheitenView.jsx:180). Le cas nait d un Urlaub GENEHMIGT qui recouvre des Schichten planifiees (App.jsx:8159 → verwaltung/repository.js:1824), pose par CELUI QUI APPROUVE le conge — chefin / teamleiter / master (App.jsx:8125), jamais par l Einsatzleitung, qui ne fait que trancher (roles.js:776). Sa propre saisie telephonique n y aide pas : un Urlaub saisi par l Einsatzleitung reste « eingereicht » (App.jsx:8256, sofort=false), jamais genehmigt. Le pupitre doit faire approuver par la GF un conge chevauchant une Schicht avant ce lauf"
         },
         {
           "ok": false,
-          "phrase": "BE|einsatzleiter|einsatzleiter-freigabe-decider · Abwesenheiten › Einsatz-Freigabe — décider si l'homme sort de ses Schi : BLOCKED — aucune section « ⚖ » (EINSATZ FREIGEBEN) sur l ecran Abwesenheiten : `einsatzFreigaben()` ne rend ni cas ouvert ni cas tranche, la section rend null (AbwesenheitenView.jsx:180)"
+          "phrase": "BE|einsatzleiter|einsatzleiter-freigabe-zuruecknehmen · Abwesenheiten › Einsatz-Freigabe — reprendre une décision déjà tranché : BLOCKED — aucune section « ⚖ » sur l ecran Abwesenheiten : `EinsatzFreigaben` rend null sans aucun cas (AbwesenheitenView.jsx:180), il n y a donc ni cas ouvert ni cas tranche a reprendre. Reprendre exige une decision HUMAINE deja posee par ③, laquelle exige un cas « offen » ne d un Urlaub GENEHMIGT sur des Schichten planifiees. Ce conge s approuve par la GF, le teamleiter ou le master (App.jsx:8125), jamais par l Einsatzleitung. Le pupitre doit donc, avant ce lauf, faire approuver un tel conge puis laisser ③ le trancher"
         },
         {
           "ok": false,
-          "phrase": "BE|einsatzleiter|einsatzleiter-freigabe-zuruecknehmen · Abwesenheiten › Einsatz-Freigabe — reprendre une décision déjà tranché : BLOCKED — aucune section « ⚖ » sur l ecran Abwesenheiten : il n y a ni cas ouvert ni cas tranche a reprendre"
-        },
-        {
-          "ok": true,
-          "phrase": "BE|einsatzleiter|einsatzleiter-uk-bett-zuweisen · Unterkunft — assigner un lit pour une période (belegen) : PASS"
-        },
-        {
-          "ok": true,
-          "phrase": "BE|einsatzleiter|einsatzleiter-uk-vertraege · Unterkunft › Verträge & Zahlungen — suivre l'échéancier : PASS"
+          "phrase": "BE|einsatzleiter|einsatzleiter-fg-vorschlag-valider · Fahrgemeinschaft — valider ou refuser un Vorschlag de covoiturage : BLOCKED — la porte refuse la confirmation : « Monat 2026-10 ist geschlossen — Fahrgemeinschaft bestätigen nicht mehr möglich. Erst den Monatsabschluss öffnen. » (collision des Regles 9/10, vehicule non roulant, ou Vorschlag perime)"
         },
         {
           "ok": false,
-          "phrase": "BE|einsatzleiter|einsatzleiter-fg-vorschlag-valider · Fahrgemeinschaft — valider ou refuser un Vorschlag de covoiturage : BLOCKED — l analyse du 2026-10-06 ne pose aucun Vorschlag : le panneau « Nicht vorgeschlagen — und warum » ne se rend pas non plus"
-        },
-        {
-          "ok": false,
-          "phrase": "BE|einsatzleiter|einsatzleiter-fg-fahrer-fehlt · Fahrgemeinschaft — « Fahrer fehlt » (cascade automatique depuis la Dur : BLOCKED — aucune Fahrt des quatorze jours (24.09 au 07.10, 14 Fahrten lues) ne porte la pastille rouge « ⚠ Fahrer fehlt ». La cascade ne s appelle que depuis la Durchführung : il faut qu un constat « Nicht durchgeführt » soit pose sur la Schicht d un homme qui est AUSSI conducteur d une Fahrt du meme jour (durchfuehrung/repository.js appelle fahrerAusgefallen). Cette precondition n est pas fabriquee ici : la poser retirerait de l argent que l oracle attend"
-        },
-        {
-          "ok": true,
-          "phrase": "BE|einsatzleiter|einsatzleiter-msgs-envoyer · Mitteilungen — écrire à un Mitarbeiter / diffuser à tous : PASS"
-        },
-        {
-          "ok": true,
-          "phrase": "BE|einsatzleiter|einsatzleiter-brett-publier · Mitteilungen › Schwarzes Brett — publier un Anschlag : PASS"
-        },
-        {
-          "ok": false,
-          "phrase": "BE|einsatzleiter|einsatzleiter-lohn-suivi-lecture · Lohn (automatisch) — suivi Büro/Baustelle, en lecture, jamais le taux  : FAIL — l'en-tête « 🏢 BÜRO-STUNDEN » offre à ce profil un bouton d'export ([\"⬇ DATEV (Büro)\"]) alors que la fiche écrit « SANS AUCUN bouton d'écriture — les quatre boutons d'export (CSV/DATEV/PDF/Excel) […] réservés à [\"master\",\"chefin\",\"lohn\"] — elle n'y figure pas » : « ⬇ DATEV (Büro) » (BueroTab.jsx:376-409) n'a aucune garde de rôle, il fabrique un CSV de paie et écrit { domaene:\"lohn\", aktion:\"export_datev\" } au Verlauf"
-        },
-        {
-          "ok": true,
-          "phrase": "BE|einsatzleiter|einsatzleiter-postfach-foto · Baustellen-Postfach — ajouter/valider une photo de chantier : PASS"
+          "phrase": "BE|einsatzleiter|einsatzleiter-fg-fahrer-fehlt · Fahrgemeinschaft — « Fahrer fehlt » (cascade automatique depuis la Dur : BLOCKED — aucune Fahrt des quatorze jours (24.09 au 07.10, 19 Fahrten lues) ne porte la pastille rouge « ⚠ Fahrer fehlt » (lecture juste : .uk-kopf .wchip.red ancree sur l emoji ⚠, que le text-transform:uppercase de .wchip laisse intact, styles.js:261 ; carte du plan, FahrgemeinschaftBereich.jsx:341-342). La cascade ne s appelle que depuis la Durchführung (durchfuehrung/repository.js:412 → fahrgemeinschaft/repository.js:419-427) et n allume la pastille que si l homme « Nicht durchgeführt » est AUSSI conducteur d une Fahrt du meme jour. Le lot 3 pose ce constat REVERSIBLEMENT mais le retire aussitot et ne vise pas un conducteur (einsatzleiter-3.mjs:1366-1387) : rien ne persiste. Le poser durablement depuis ce fichier retirerait de l argent que l oracle attend : BLOCKED reste juste"
         },
         {
           "ok": true,
@@ -193,13 +97,13 @@
         },
         {
           "ok": false,
-          "phrase": "6 erreur(s) console qu'aucune declaration n'attendait — la premiere : Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen"
+          "phrase": "4 erreur(s) console qu'aucune declaration n'attendait — la premiere : Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen"
         }
       ],
       "mesures": {
         "build_beim_start": {
-          "serviert": "DXqcCyOF",
-          "seite": "DXqcCyOF",
+          "serviert": "bhP0ixiH",
+          "seite": "bhP0ixiH",
           "nachgeladen": 0
         },
         "sprache": {
@@ -210,7 +114,7 @@
         },
         "bloc-be": {
           "profil": "einsatzleiter",
-          "gefragt": 43,
+          "gefragt": 19,
           "bekannt": 44
         },
         "navi_wahl_steuerung_cockpit": {
@@ -226,1681 +130,237 @@
               "HEUTE IM EINSATZ",
               "WARNUNGEN & KONFLIKTE",
               "WOCHEN-ABSCHLUSS · 05.10-11.10.26",
-              "TREND — LETZTE 5 WOCHEN"
-            ]
+              "TREND — LETZTE 7 WOCHEN"
+            ],
+            "rolle_in_der_garde": "einsatzleiter — l un des trois roles acceptes par la garde du bloc, donc le droit passe",
+            "fehlende_bedingung": "istOffen.length > 0 (ancre `const istOffen=Object.entries(ist||{})`)"
           },
-          "grund": "le bloc « IST-ZEITEN BESTÄTIGEN » n est pas rendu : `istOffen` est vide, aucune entree de state:ist n est au statut « offen ». Seule la saisie d un Mitarbeiter (MaPlan#saveIst) cree ce statut, et seulement au dela de ±istToleranz (15 min) ; la Praesenz-Kontrolle de l Einsatzleiter ecrit toujours st:\"ok\", et le profil einsatzleiter n a pas la Mitarbeiter-Ansicht. Precondition a fabriquer par le pupitre : sous un compte mNN, saisir une Ist-Zeit ecartee de plus de 15 min du plan sur une Schicht d octobre.",
+          "grund": "le bloc « IST-ZEITEN BESTÄTIGEN » n est pas rendu, et ce n est PAS un refus de droit : le profil einsatzleiter est l un des trois que la garde accepte (ancre App.jsx `istOffen.length>0&&[\"master\",\"chefin\",\"einsatzleiter\"].includes(drole||\"\")`), si bien que la seule condition qui manque est le compte — aucune entree de `state:ist` n est au statut « offen » (ancre `const istOffen=Object.entries(ist||{})`). QUI PEUT POSER « offen » : cinq chemins ecrivent `state:ist`, mais un seul le pose LIGNE PAR LIGNE a partir d un geste humain — `MaPlan#saveIst` (ancre `const saveIst=async(e,dd,von,bis)=>`), qui calcule `const st=Math.abs(istN-e.net)<=tol?\"ok\":\"offen\"` avec `const tol=+data.stammdaten.istToleranz||15`. Les autres ne sement pas, ils ECRASENT : `useDemo` (ancres `const useDemo=async()=>` et `setIst(S.ist||{})`) depose bien du « offen » — sa graine le porte, ancre `st:\"offen\"` dans src/lib/demoData.js — et il n est derriere aucun role (ancre `onDemo={useDemo}`, bouton « Demo laden » de l ecran de connexion), mais il remplace la totalite du monde et effacerait la campagne VT2609 : chemin INTERDIT par la consigne du 13.09, pas par un droit ; `tabellenWiederherstellen` (src/lib/backup.js) restaure `state:ist` depuis une photo, meme nature. Les deux derniers ne peuvent pas produire « offen » : la Praesenz-Kontrolle pose `st: \"ok\"` EN DUR (ancre `setIst && setIst({ ...ist,` dans PraesenzKontrolle.jsx) et le semis d usine aussi (ancre `quelle: \"saat\"` dans saat.js), dont le panneau exige master ET `?saat=1` (ancre `export function saatSichtbar(rolle, suche)`). Les deux boutons de ce bloc consomment le statut (ancres `setIst({...ist,[id]:{...r,st:\"ok\"}})` et `st:\"abgelehnt\",motiv:`) au lieu de le creer. Or `saveIst` vit dans la vue du Mitarbeiter, a laquelle ce compte n a pas acces : la Mitarbeiter-Ansicht empruntee exige `istAdmin(drole)` (ancre `onViewAsMa&&istAdmin(drole)`), qui ne rend vrai que pour master et chefin (ancre `export function istAdmin(drole){` dans src/lib/roles.js). PRECONDITION, SON PORTEUR ET SON GESTE : un compte mNN, sur son propre Plan, ligne « 🕒 Ist » de la carte (ancre `data-testid=\"mc-ln-ist\"`) puis le bouton `tt(\"Zeiten erfassen\")`, avec un couple von/bis ecarte de PLUS DE 15 MINUTES du plan. Le seul lot du balayage qui passe par cette porte est `mitarbeiter-1` (ancre « mitarbeiter-ist-zeit »), et il ne seme pas : il pose volontairement les heures DU PLAN (REZEPTE §7.2), donc un ecart nul, donc `st:\"ok\"`. LA CHAINE A MONTER, DANS CET ORDRE, car QUATRE conditions doivent tenir ensemble : (1) le mois de la Schicht doit etre OUVERT — sur un mois clos `saveIst` lit `abschlussRepository.istGeschlossen(mon)` et part sur une Klärung de paie (ancre `tt(\"Monat abgeschlossen — Korrektur anfragen?\")`) sans ecrire `state:ist` ; 2026-10 etant clos par accident, il faut que la chefin le rouvre (ancres `tt(\"Monat wieder öffnen\")` et `abschlussRepository.oeffnen({ monat, grund, rolle: drole` dans src/modules/abschluss/components/MonatsAbschluss.jsx, motif obligatoire) ; (2) la Schicht doit etre PASSEE ou du jour et COMPTEE (ancre `dd&&dd<=new Date()&&e.wirk.zaehlt`, qui ouvre la ligne `data-testid=\"mc-ln-ist\"`), sans quoi la ligne « 🕒 Ist » n existe pas sur la carte du Mitarbeiter — le Kasten « BE-EL2 Probekasten 2026-10-07 » ne convient donc pas, il est pose le JEUDI 08.10, donc dans le futur de l horloge de test, ET il porte la marque d un AUTRE lot, que la regle F ne couvre pas ici ; (3) la Schicht doit vivre sur un chantier MARQUE « BE-EL1 » pour que ce lot puisse la decider sans toucher la campagne (voir le garde-fou ci-dessous). Un chantier de ce lot conviendrait (« BE-EL1 Probebaustelle <tag> », pose par « einsatzleiter-plan-kasten-poser » et peuple par « einsatzleiter-plan-equipe-affecter »), mais il est DETRUIT par la derniere ancre du lot (`delB`, qui purge aussi `state:ist` — ancre `for (const key of [\"state:ist\", \"state:anwesen\", \"state:psaq\"])` dans src/lib/baustelleCascade.js) : la semence devrait donc etre plantee et consommee DANS LE MEME balayage, entre l affectation de l homme et la suppression de la Baustelle ; (4) et meme alors, la PORTE DE RETOUR devrait etre rendue a l ecran avant le clic — le groupe `.side-grp.mvs-grp` de la barre laterale (ancre `function MaViewSwitch({list,onPick})`, garde `onViewAsMa&&istAdmin(drole)`) —, parce que le chantier est a ce lot mais l homme et son mois de paie sont ceux de la campagne. Sans cette quatrieme condition l ancre reste BLOCKED meme quand le bloc apparait.",
           "be": [
             "einsatzleiter-cockpit-ist-zeiten"
+          ]
+        },
+        "geste:BE|einsatzleiter|einsatzleiter-plan-material-auto": {
+          "statut": "BLOCKED",
+          "lu": {
+            "woche": null,
+            "kasten": {
+              "woche": {
+                "tage": [
+                  5,
+                  6,
+                  7,
+                  8,
+                  9,
+                  10,
+                  11
+                ],
+                "kw": "KW 41",
+                "wie": "deja affichee"
+              },
+              "titel": "BE-EL2 Probekasten 2026-10-07",
+              "spalte": 3,
+              "gelegt": {
+                "ok": true,
+                "wie": "tuile ＋ Baustelle"
+              }
+            }
+          },
+          "grund": "le Kasten neuf ne rend pas le champ « Baustellen-Name » (#k2-detail input.k2-name) : il ne s est pas ouvert apres la pose",
+          "be": [
+            "einsatzleiter-plan-material-auto"
+          ]
+        },
+        "geste:BE|einsatzleiter|einsatzleiter-plan-stellungnahme-banner": {
+          "statut": "BLOCKED",
+          "lu": {
+            "woche": null,
+            "kasten": {
+              "woche": {
+                "tage": [
+                  5,
+                  6,
+                  7,
+                  8,
+                  9,
+                  10,
+                  11
+                ],
+                "kw": "KW 41",
+                "wie": "deja affichee"
+              },
+              "titel": "BE-EL2 Probekasten 2026-10-07",
+              "spalte": 3,
+              "gelegt": {
+                "ok": true,
+                "wie": "tuile ＋ Baustelle"
+              }
+            }
+          },
+          "grund": "le Kasten neuf ne rend pas le champ « Baustellen-Name » (#k2-detail input.k2-name) : il ne s est pas ouvert apres la pose",
+          "be": [
+            "einsatzleiter-plan-stellungnahme-banner"
+          ]
+        },
+        "geste:BE|einsatzleiter|einsatzleiter-unbest-board-lecture": {
+          "statut": "BLOCKED",
+          "lu": {
+            "woche": null,
+            "kasten": {
+              "woche": {
+                "tage": [
+                  5,
+                  6,
+                  7,
+                  8,
+                  9,
+                  10,
+                  11
+                ],
+                "kw": "KW 41",
+                "wie": "deja affichee"
+              },
+              "titel": "BE-EL2 Probekasten 2026-10-07",
+              "spalte": 3,
+              "gelegt": {
+                "ok": true,
+                "wie": "tuile ＋ Baustelle"
+              }
+            }
+          },
+          "grund": "le Kasten neuf ne rend pas le champ « Baustellen-Name » (#k2-detail input.k2-name) : il ne s est pas ouvert apres la pose",
+          "be": [
+            "einsatzleiter-unbest-board-lecture"
+          ]
+        },
+        "geste:BE|einsatzleiter|einsatzleiter-unbest-erinnern": {
+          "statut": "BLOCKED",
+          "lu": {
+            "woche": null,
+            "kasten": {
+              "woche": {
+                "tage": [
+                  5,
+                  6,
+                  7,
+                  8,
+                  9,
+                  10,
+                  11
+                ],
+                "kw": "KW 41",
+                "wie": "deja affichee"
+              },
+              "titel": "BE-EL2 Probekasten 2026-10-07",
+              "spalte": 3,
+              "gelegt": {
+                "ok": true,
+                "wie": "tuile ＋ Baustelle"
+              }
+            }
+          },
+          "grund": "le Kasten neuf ne rend pas le champ « Baustellen-Name » (#k2-detail input.k2-name) : il ne s est pas ouvert apres la pose",
+          "be": [
+            "einsatzleiter-unbest-erinnern"
+          ]
+        },
+        "geste:BE|einsatzleiter|einsatzleiter-unbest-rueckmeldung-erfassen": {
+          "statut": "BLOCKED",
+          "lu": {
+            "woche": null,
+            "kasten": {
+              "woche": {
+                "tage": [
+                  5,
+                  6,
+                  7,
+                  8,
+                  9,
+                  10,
+                  11
+                ],
+                "kw": "KW 41",
+                "wie": "deja affichee"
+              },
+              "titel": "BE-EL2 Probekasten 2026-10-07",
+              "spalte": 3,
+              "gelegt": {
+                "ok": true,
+                "wie": "tuile ＋ Baustelle"
+              }
+            }
+          },
+          "grund": "le Kasten neuf ne rend pas le champ « Baustellen-Name » (#k2-detail input.k2-name) : il ne s est pas ouvert apres la pose",
+          "be": [
+            "einsatzleiter-unbest-rueckmeldung-erfassen"
+          ]
+        },
+        "geste:BE|einsatzleiter|einsatzleiter-unbest-valider": {
+          "statut": "BLOCKED",
+          "lu": {
+            "woche": null,
+            "kasten": {
+              "woche": {
+                "tage": [
+                  5,
+                  6,
+                  7,
+                  8,
+                  9,
+                  10,
+                  11
+                ],
+                "kw": "KW 41",
+                "wie": "deja affichee"
+              },
+              "titel": "BE-EL2 Probekasten 2026-10-07",
+              "spalte": 3,
+              "gelegt": {
+                "ok": true,
+                "wie": "tuile ＋ Baustelle"
+              }
+            }
+          },
+          "grund": "le Kasten neuf ne rend pas le champ « Baustellen-Name » (#k2-detail input.k2-name) : il ne s est pas ouvert apres la pose",
+          "be": [
+            "einsatzleiter-unbest-valider"
+          ]
+        },
+        "geste:BE|einsatzleiter|einsatzleiter-unbest-verwerfen": {
+          "statut": "BLOCKED",
+          "lu": {
+            "woche": null,
+            "kasten": {
+              "woche": {
+                "tage": [
+                  5,
+                  6,
+                  7,
+                  8,
+                  9,
+                  10,
+                  11
+                ],
+                "kw": "KW 41",
+                "wie": "deja affichee"
+              },
+              "titel": "BE-EL2 Probekasten 2026-10-07",
+              "spalte": 3,
+              "gelegt": {
+                "ok": true,
+                "wie": "tuile ＋ Baustelle"
+              }
+            }
+          },
+          "grund": "le Kasten neuf ne rend pas le champ « Baustellen-Name » (#k2-detail input.k2-name) : il ne s est pas ouvert apres la pose",
+          "be": [
+            "einsatzleiter-unbest-verwerfen"
           ]
         },
         "navi_wahl_planung_wochenplan": {
           "wo": "gruppe",
           "imGruppe": 7,
           "imMenu": 31
-        },
-        "kontext_zerstoert": 1,
-        "geste:BE|einsatzleiter|einsatzleiter-plan-semaine-naviguer": {
-          "statut": "FAIL",
-          "lu": {
-            "start": {
-              "da": true,
-              "zurueck": {
-                "da": true,
-                "gesperrt": false
-              },
-              "vor": {
-                "da": true,
-                "gesperrt": true
-              },
-              "index": 4,
-              "anzahl": 5
-            },
-            "pfeil": {
-              "versucht": true,
-              "richtung": "‹ semaine precedente",
-              "tageVorher": [
-                5,
-                6,
-                7,
-                8,
-                9,
-                10,
-                11
-              ],
-              "tageNachher": [
-                28,
-                29,
-                30,
-                1,
-                2,
-                3,
-                4
-              ],
-              "indexVorher": 4,
-              "indexErwartet": 3,
-              "indexNachher": 3,
-              "bewegt": true
-            },
-            "zurueck": {
-              "ok": false,
-              "wie": "aucun champ de date pour créer la semaine",
-              "kopf": {
-                "da": false,
-                "kw": "",
-                "spanne": "",
-                "tage": [],
-                "wochen": [],
-                "gewaehlt": null,
-                "leer": false
-              }
-            }
-          },
-          "grund": "le selecteur ne ramene pas sur la semaine du 2026-10-07 : aucun champ de date pour créer la semaine",
-          "be": [
-            "einsatzleiter-plan-semaine-naviguer"
-          ]
-        },
-        "navi_gruppe_fehlt_planung": [],
-        "geste:BE|einsatzleiter|einsatzleiter-plan-kasten-poser": {
-          "statut": "BLOCKED",
-          "lu": null,
-          "grund": "ecran Wochenplan non atteint : entree « Wochenplan » absente du groupe « PLANUNG »",
-          "be": [
-            "einsatzleiter-plan-kasten-poser"
-          ]
-        },
-        "geste:BE|einsatzleiter|einsatzleiter-plan-kasten-nommer": {
-          "statut": "BLOCKED",
-          "lu": null,
-          "grund": "ecran Wochenplan non atteint : entree « Wochenplan » absente du groupe « PLANUNG »",
-          "be": [
-            "einsatzleiter-plan-kasten-nommer"
-          ]
-        },
-        "geste:BE|einsatzleiter|einsatzleiter-plan-equipe-affecter": {
-          "statut": "PASS",
-          "lu": {
-            "name": "M15 Burak Şahin",
-            "funktion": "100 SI",
-            "versuche": 1,
-            "abgewiesen": [],
-            "zeileNachNeuladen": {
-              "funktion": "100 SI",
-              "gemeldet": "M15 Burak Şahin",
-              "abgerechnet": "",
-              "marken": [
-                "Σ 7:30 H/W"
-              ]
-            },
-            "teamInDerMosaik": [
-              "M15 Burak Şahin"
-            ],
-            "titel": "BE-EL1 Probebaustelle 2026-10-07",
-            "tag": 2,
-            "hinweis": "la pose neuve declenche `schichtZuweisungNotif` vers ma:<id> (« Neue Schicht zugewiesen — bitte bestätigen ») ; cette cloche se relit sous le compte du Mitarbeiter, pas ici."
-          },
-          "grund": "",
-          "be": [
-            "einsatzleiter-plan-equipe-affecter"
-          ]
-        },
-        "geste:BE|einsatzleiter|einsatzleiter-plan-jour-desactiver": {
-          "statut": "PASS",
-          "lu": {
-            "titel": "BE-EL1 Probebaustelle 2026-10-07",
-            "jourDesactive": 4,
-            "jourIntact": 2,
-            "personPosee": "M01 Jonas Weber",
-            "personRefus": null,
-            "frage": {
-              "titel": "Tag deaktivieren?",
-              "text": "1 eingeplante Person(en) werden von diesem Tag entfernt.",
-              "details": "M01 Jonas Weber",
-              "wortVerlangt": null,
-              "freitext": false,
-              "okLabel": "Tag deaktivieren",
-              "okGesperrt": false,
-              "abbrechenLabel": "Abbrechen"
-            },
-            "frageAngezeigt": true,
-            "klausel_gespielt": true,
-            "bordLaut_fiche": "un homme etait pose sur ce jour et la boite l a nomme : c est la clause centrale de la fiche, jouee",
-            "tageVorher": [
-              2,
-              4
-            ],
-            "tageNachher": [
-              2
-            ],
-            "kartenVorher": [
-              2,
-              4
-            ],
-            "kartenNachher": [
-              2
-            ]
-          },
-          "grund": "",
-          "be": [
-            "einsatzleiter-plan-jour-desactiver"
-          ]
-        },
-        "geste:BE|einsatzleiter|einsatzleiter-plan-schicht-supprimer": {
-          "statut": "PASS",
-          "lu": {
-            "titel": "BE-EL1 Probebaustelle 2026-10-07",
-            "jourSupprime": 2,
-            "joursRestants": [
-              0
-            ],
-            "frage": {
-              "titel": "Diese Schicht wirklich löschen?",
-              "text": "Mittwoch · BE-EL1 Probebaustelle 2026-10-07 · 07:00-15:00",
-              "details": "1 eingeplante Person(en) werden entfernt und benachrichtigt: M15 Burak Şahin · Kein Material an diesem Tag · Die Baustelle selbst bleibt bestehen — nur dieser Tag wird geleert. · Dieser Schritt ist unwiderruflich.",
-              "wortVerlangt": null,
-              "freitext": false,
-              "okLabel": "OK, Schicht löschen",
-              "okGesperrt": false,
-              "abbrechenLabel": "Abbrechen"
-            },
-            "unwiderruflich": true,
-            "toasts": [
-              "🗑 Schicht gelöscht — BE-EL1 Probebaustelle 2026-10-07"
-            ],
-            "hinweis": "la boite nomme le jour, le titre, les personnes retirees et les lignes de materiel datees de ce jour ; la garde du mois clos est posee deux fois (au clic et dans delSchichtAusfuehren rappele par la boite)."
-          },
-          "grund": "",
-          "be": [
-            "einsatzleiter-plan-schicht-supprimer"
-          ]
-        },
-        "geste:BE|einsatzleiter|einsatzleiter-plan-kasten-dupliquer": {
-          "statut": "PASS",
-          "lu": {
-            "titel": "BE-EL1 Probebaustelle 2026-10-07",
-            "kartenVorher": [
-              {
-                "tag": 0,
-                "team": [
-                  "(offen)"
-                ]
-              }
-            ],
-            "kartenNachher": [
-              {
-                "tag": 0,
-                "team": [
-                  "(offen)"
-                ]
-              },
-              {
-                "tag": 0,
-                "team": [
-                  "(offen)"
-                ]
-              }
-            ],
-            "frage": {
-              "titel": "Baustellenkasten duplizieren?",
-              "text": "BE-EL1 Probebaustelle 2026-10-07",
-              "details": "Die Kopie wird direkt daneben eingefügt. Chat-Threads und Bestätigungen der folgenden Kästen rücken mit — sie behalten ihre Baustelle, aber die Nummerierung ändert sich.",
-              "wortVerlangt": null,
-              "freitext": false,
-              "okLabel": "Duplizieren",
-              "okGesperrt": false,
-              "abbrechenLabel": "Abbrechen"
-            },
-            "nennt_verschub": true,
-            "toastsAbgewiesene": [],
-            "person": {
-              "ok": false,
-              "wie": "verweigert",
-              "tag": 0,
-              "grund": "la porte du plan a refuse tous les couples (homme, fonction) essayes",
-              "abgewiesen": [
-                {
-                  "name": "M01 Jonas Weber",
-                  "funktion": "100 SI",
-                  "toasts": [
-                    "⛔ M01 Jonas Weber kann nicht eingeplant werden — Urlaub genehmigt · 05.10.26"
-                  ]
-                },
-                {
-                  "name": "M01 Jonas Weber",
-                  "funktion": "150 SA",
-                  "toasts": [
-                    "⛔ M01 Jonas Weber kann nicht eingeplant werden — Urlaub genehmigt · 05.10.26"
-                  ]
-                },
-                {
-                  "name": "M01 Jonas Weber",
-                  "funktion": "175 SA W",
-                  "toasts": [
-                    "⛔ M01 Jonas Weber kann nicht eingeplant werden — Urlaub genehmigt · 05.10.26"
-                  ]
-                },
-                {
-                  "name": "M02 Emre Kaya",
-                  "funktion": "100 SI",
-                  "toasts": [
-                    "⛔ M02 Emre Kaya kann nicht eingeplant werden — Urlaub genehmigt · 05.10.26"
-                  ]
-                },
-                {
-                  "name": "M02 Emre Kaya",
-                  "funktion": "150 SA",
-                  "toasts": [
-                    "⛔ M02 Emre Kaya kann nicht eingeplant werden — Urlaub genehmigt · 05.10.26"
-                  ]
-                },
-                {
-                  "name": "M02 Emre Kaya",
-                  "funktion": "175 SA W",
-                  "toasts": [
-                    "⛔ M02 Emre Kaya kann nicht eingeplant werden — Urlaub genehmigt · 05.10.26"
-                  ]
-                },
-                {
-                  "name": "M04 Oliver Grant",
-                  "funktion": "100 SI",
-                  "toasts": [
-                    "⛔ M04 Oliver Grant kann nicht eingeplant werden — Krank · 05.10.26"
-                  ]
-                },
-                {
-                  "name": "M04 Oliver Grant",
-                  "funktion": "150 SA",
-                  "toasts": [
-                    "⛔ M04 Oliver Grant kann nicht eingeplant werden — Krank · 05.10.26"
-                  ]
-                },
-                {
-                  "name": "M04 Oliver Grant",
-                  "funktion": "175 SA W",
-                  "toasts": [
-                    "⛔ M04 Oliver Grant kann nicht eingeplant werden — Krank · 05.10.26"
-                  ]
-                },
-                {
-                  "name": "M06 Andrei Popescu",
-                  "funktion": "100 SI",
-                  "toasts": [
-                    "⛔ M06 Andrei Popescu kann nicht eingeplant werden — Urlaub genehmigt · 05.10.26"
-                  ]
-                },
-                {
-                  "name": "M06 Andrei Popescu",
-                  "funktion": "150 SA",
-                  "toasts": [
-                    "⛔ M06 Andrei Popescu kann nicht eingeplant werden — Urlaub genehmigt · 05.10.26"
-                  ]
-                },
-                {
-                  "name": "M06 Andrei Popescu",
-                  "funktion": "175 SA W",
-                  "toasts": [
-                    "⛔ M06 Andrei Popescu kann nicht eingeplant werden — Urlaub genehmigt · 05.10.26"
-                  ]
-                },
-                {
-                  "name": "M07 Kamil Nowak",
-                  "funktion": "100 SI",
-                  "toasts": [
-                    "⛔ M07 Kamil Nowak kann nicht eingeplant werden — Urlaub genehmigt · 05.10.26"
-                  ]
-                },
-                {
-                  "name": "M07 Kamil Nowak",
-                  "funktion": "150 SA",
-                  "toasts": [
-                    "⛔ M07 Kamil Nowak kann nicht eingeplant werden — Urlaub genehmigt · 05.10.26"
-                  ]
-                },
-                {
-                  "name": "M07 Kamil Nowak",
-                  "funktion": "175 SA W",
-                  "toasts": [
-                    "⛔ M07 Kamil Nowak kann nicht eingeplant werden — Urlaub genehmigt · 05.10.26"
-                  ]
-                },
-                {
-                  "name": "M08 Léa Martin",
-                  "funktion": "100 SI",
-                  "toasts": [
-                    "⛔ M08 Léa Martin kann nicht eingeplant werden — Urlaub genehmigt · 05.10.26"
-                  ]
-                },
-                {
-                  "name": "M08 Léa Martin",
-                  "funktion": "150 SA",
-                  "toasts": [
-                    "⛔ M08 Léa Martin kann nicht eingeplant werden — Urlaub genehmigt · 05.10.26"
-                  ]
-                },
-                {
-                  "name": "M08 Léa Martin",
-                  "funktion": "175 SA W",
-                  "toasts": [
-                    "⛔ M08 Léa Martin kann nicht eingeplant werden — Urlaub genehmigt · 05.10.26"
-                  ]
-                }
-              ]
-            },
-            "tuerKlausel_gespielt": false,
-            "andereBaustellenVorher": [
-              {
-                "d": 0,
-                "titel": [
-                  "VT2609-B01 Frankfurt",
-                  "VT2609-B07 Kaiserslautern",
-                  "BE-EL1 Probebaustelle 2026-10-07"
-                ]
-              },
-              {
-                "d": 1,
-                "titel": [
-                  "VT2609-B01 Frankfurt",
-                  "VT2609-B05 Darmstadt",
-                  "VT2609-B02 Mannheim",
-                  "VT2609-B07 Kaiserslautern",
-                  "VT2609-B03 Karlsruhe",
-                  "VT2609-B04 Saarbrücken",
-                  "VT2609-B03 Karlsruhe",
-                  "VT2609-B07 Kaiserslautern",
-                  "VT2609-B04 Saarbrücken",
-                  "VT2609-B06 Nürnberg"
-                ]
-              },
-              {
-                "d": 2,
-                "titel": [
-                  "VT2609-B05 Darmstadt",
-                  "VT2609-B05 Darmstadt",
-                  "VT2609-B01 Frankfurt",
-                  "VT2609-B01 Frankfurt",
-                  "VT2609-B01 Frankfurt",
-                  "VT2609-B02 Mannheim",
-                  "VT2609-B06 Nürnberg",
-                  "VT2609-B03 Karlsruhe",
-                  "VT2609-B02 Mannheim",
-                  "VT2609-B02 Mannheim",
-                  "VT2609-B03 Karlsruhe",
-                  "VT2609-B04 Saarbrücken",
-                  "VT2609-B04 Saarbrücken",
-                  "VT2609-B06 Nürnberg"
-                ]
-              },
-              {
-                "d": 3,
-                "titel": []
-              },
-              {
-                "d": 4,
-                "titel": []
-              },
-              {
-                "d": 5,
-                "titel": []
-              },
-              {
-                "d": 6,
-                "titel": []
-              }
-            ],
-            "andereBaustellenNachher": [
-              {
-                "d": 0,
-                "titel": [
-                  "VT2609-B01 Frankfurt",
-                  "VT2609-B07 Kaiserslautern",
-                  "BE-EL1 Probebaustelle 2026-10-07",
-                  "BE-EL1 Probebaustelle 2026-10-07"
-                ]
-              },
-              {
-                "d": 1,
-                "titel": [
-                  "VT2609-B01 Frankfurt",
-                  "VT2609-B05 Darmstadt",
-                  "VT2609-B02 Mannheim",
-                  "VT2609-B07 Kaiserslautern",
-                  "VT2609-B03 Karlsruhe",
-                  "VT2609-B04 Saarbrücken",
-                  "VT2609-B03 Karlsruhe",
-                  "VT2609-B07 Kaiserslautern",
-                  "VT2609-B04 Saarbrücken",
-                  "VT2609-B06 Nürnberg"
-                ]
-              },
-              {
-                "d": 2,
-                "titel": [
-                  "VT2609-B05 Darmstadt",
-                  "VT2609-B05 Darmstadt",
-                  "VT2609-B01 Frankfurt",
-                  "VT2609-B01 Frankfurt",
-                  "VT2609-B01 Frankfurt",
-                  "VT2609-B02 Mannheim",
-                  "VT2609-B06 Nürnberg",
-                  "VT2609-B03 Karlsruhe",
-                  "VT2609-B02 Mannheim",
-                  "VT2609-B02 Mannheim",
-                  "VT2609-B03 Karlsruhe",
-                  "VT2609-B04 Saarbrücken",
-                  "VT2609-B04 Saarbrücken",
-                  "VT2609-B06 Nürnberg"
-                ]
-              },
-              {
-                "d": 3,
-                "titel": []
-              },
-              {
-                "d": 4,
-                "titel": []
-              },
-              {
-                "d": 5,
-                "titel": []
-              },
-              {
-                "d": 6,
-                "titel": []
-              }
-            ],
-            "andereBaustellenUnveraendert": true,
-            "hinweis": "ce Kasten est le DERNIER bloc de la semaine (addForDay pousse en fin de `week.blocks`), donc le `splice(bi+1,0,cp)` n a aucun bloc suivant a renumeroter : `chatRepository.bloeckeVerschieben` et `bestaetigungRepository.bloeckeVerschieben` sont appeles mais ne deplacent rien. Le decalage lui meme ne se relit pas a cet ecran. Ce qui se relit, et qui est JUGE ci-dessus, c est que les autres Baustellen de la semaine affichee restent a leur place. ATTENTION : aucun nom n a pu etre garanti sur le Kasten source (la porte du plan a refuse tous les couples (homme, fonction) essayes) — la clause de la porte n a PAS ete exercee par ce lauf."
-          },
-          "grund": "",
-          "be": [
-            "einsatzleiter-plan-kasten-dupliquer"
-          ]
-        },
-        "geste:BE|einsatzleiter|einsatzleiter-plan-baustelle-supprimer": {
-          "statut": "PASS",
-          "lu": {
-            "titel": "BE-EL1 Probebaustelle 2026-10-07",
-            "kartenVorher": [
-              0,
-              0
-            ],
-            "kartenNachher": 0,
-            "frage": {
-              "titel": "Baustelle wirklich vollständig löschen?",
-              "text": "BE-EL1 Probebaustelle 2026-10-07",
-              "details": "2 Baustellenkasten · Material/QR · Rückgaben · LN · Dateien · Zuordnungen · Benachrichtigungen Diese Löschung betrifft die ganze Anwendung und kann nur über ein Backup wiederhergestellt werden. Dieser Schritt ist unwiderruflich. Klassierte Dokumente werden nicht gelöscht: sie werden archiviert und bleiben im Datencenter lesbar.",
-              "okLabel": "OK, löschen"
-            },
-            "wortVerlangt": "LÖSCHEN",
-            "knopfGesperrtOhneWort": true,
-            "knopfOffenMitWort": true,
-            "nennt_backup": true,
-            "nennt_unwiderruflich": true,
-            "nennt_archiv": true,
-            "toasts": [
-              "⏳ BE-EL1 Probebaustelle 2026-10-07 wird gelöscht …"
-            ],
-            "fremdeBaustellenUnveraendert": true,
-            "fremdeVorher": "VT2609-B01 Frankfurt|VT2609-B07 Kaiserslautern//VT2609-B01 Frankfurt|VT2609-B05 Darmstadt|VT2609-B02 Mannheim|VT2609-B07 Kaiserslautern|VT2609-B03 Karlsruhe|VT2609-B04 Saarbrücken|VT2609-B03 Karlsruhe|VT2609-B07 Kaiserslautern|VT2609-B04 Saarbrücken|VT2609-B06 Nürnberg//VT2609-B05 Darmstadt|VT2609-B05 Darmstadt|VT2609-B01 Frankfurt|VT2609-B01 Frankfurt|VT2609-B01 Frankfurt|VT2609-B02 Mannheim|VT2609-B06 Nürnberg|VT2609-B03 Karlsruhe|VT2609-B02 Mannheim|VT2609-B02 Mannheim|VT2609-B03 Karlsruhe|VT2609-B04 Saarbrücken|VT2609-B04 Saarbrücken|VT2609-B06 Nürnberg////////",
-            "fremdeNachher": "VT2609-B01 Frankfurt|VT2609-B07 Kaiserslautern//VT2609-B01 Frankfurt|VT2609-B05 Darmstadt|VT2609-B02 Mannheim|VT2609-B07 Kaiserslautern|VT2609-B03 Karlsruhe|VT2609-B04 Saarbrücken|VT2609-B03 Karlsruhe|VT2609-B07 Kaiserslautern|VT2609-B04 Saarbrücken|VT2609-B06 Nürnberg//VT2609-B05 Darmstadt|VT2609-B05 Darmstadt|VT2609-B01 Frankfurt|VT2609-B01 Frankfurt|VT2609-B01 Frankfurt|VT2609-B02 Mannheim|VT2609-B06 Nürnberg|VT2609-B03 Karlsruhe|VT2609-B02 Mannheim|VT2609-B02 Mannheim|VT2609-B03 Karlsruhe|VT2609-B04 Saarbrücken|VT2609-B04 Saarbrücken|VT2609-B06 Nürnberg////////",
-            "hinweis": "cette ancre fait aussi le menage du lot : la Baustelle « BE-EL1 Probebaustelle 2026-10-07 » n existe que pour lui, et la cascade la cherche par NOM dans toutes les semaines (baustellenLoeschplan). Que le monde VT2609 n ait pas ete touche n est plus une promesse d en tete : `fremdeBaustellenUnveraendert` est JUGE ci-dessus, et un ecart rend FAIL. Ce verdict ne porte cependant que sur la semaine affichee, la seule que la mosaique rende. La cloche `baustelleGeloeschtNotif` (priorite kritisch) part vers chaque homme qui portait un nom sur ce Kasten ; elle se relit sous le compte du Mitarbeiter, pas ici."
-          },
-          "grund": "",
-          "be": [
-            "einsatzleiter-plan-baustelle-supprimer"
-          ]
-        },
-        "geste:BE|einsatzleiter|einsatzleiter-plan-semaine-copier": {
-          "statut": "PASS",
-          "lu": {
-            "quelle": {
-              "tage": [
-                5,
-                6,
-                7,
-                8,
-                9,
-                10,
-                11
-              ],
-              "kw": "KW 41",
-              "karten": 26,
-              "posten": {
-                "karten": 26,
-                "posten": 33,
-                "besetzt": 27,
-                "offen": 6,
-                "unlesbar": 0,
-                "beispiele": [
-                  {
-                    "tag": 1,
-                    "titel": "VT2609-B02 Mannheim",
-                    "offen": 1,
-                    "von": 2
-                  },
-                  {
-                    "tag": 1,
-                    "titel": "VT2609-B04 Saarbrücken",
-                    "offen": 1,
-                    "von": 3
-                  },
-                  {
-                    "tag": 2,
-                    "titel": "VT2609-B02 Mannheim",
-                    "offen": 2,
-                    "von": 3
-                  },
-                  {
-                    "tag": 2,
-                    "titel": "VT2609-B04 Saarbrücken",
-                    "offen": 2,
-                    "von": 3
-                  }
-                ]
-              }
-            },
-            "ziel": {
-              "tage": [
-                12,
-                13,
-                14,
-                15,
-                16,
-                17,
-                18
-              ],
-              "kw": "KW 42",
-              "karten": 26,
-              "posten": {
-                "karten": 26,
-                "posten": 33,
-                "besetzt": 27,
-                "offen": 6,
-                "unlesbar": 0,
-                "beispiele": [
-                  {
-                    "tag": 1,
-                    "titel": "VT2609-B02 Mannheim",
-                    "offen": 1,
-                    "von": 2
-                  },
-                  {
-                    "tag": 1,
-                    "titel": "VT2609-B04 Saarbrücken",
-                    "offen": 1,
-                    "von": 3
-                  },
-                  {
-                    "tag": 2,
-                    "titel": "VT2609-B02 Mannheim",
-                    "offen": 2,
-                    "von": 3
-                  },
-                  {
-                    "tag": 2,
-                    "titel": "VT2609-B04 Saarbrücken",
-                    "offen": 2,
-                    "von": 3
-                  }
-                ]
-              }
-            },
-            "poste_neu_offen": 0,
-            "wochen_im_waehler": 6,
-            "toasts": [
-              {
-                "typ": "ok",
-                "text": "Woche kopiert → 12.10-18.10.26"
-              }
-            ],
-            "abgewiesene_im_toast": [],
-            "abgewiesene_anzahl": 0,
-            "kaesten_nicht_mitgekommen": [],
-            "knopf": {
-              "ok": true,
-              "wie": "icone I.copy",
-              "label": "Woche kopieren → +7 Tage",
-              "angeboten": [
-                "Baustelle",
-                "Woche kopieren → +7 Tage",
-                "Drucken",
-                "📄 Plan als PDF",
-                "📊 Excel (Baukasten)"
-              ]
-            },
-            "verlauf_woche_kopiert": "la ligne part au journal (ecran PROTOKOLL) ; l Einsatzleitung ne porte pas cet ecran dans son menu, elle n est donc pas relisible ici"
-          },
-          "grund": "",
-          "be": [
-            "einsatzleiter-plan-semaine-copier"
-          ]
-        },
-        "geste:BE|einsatzleiter|einsatzleiter-plan-material-auto": {
-          "statut": "PASS",
-          "lu": {
-            "woche": {
-              "tage": [
-                12,
-                13,
-                14,
-                15,
-                16,
-                17,
-                18
-              ],
-              "kw": "KW 42"
-            },
-            "kasten": {
-              "tag_index": 1,
-              "titel": "VT2609-B04 Saarbrücken",
-              "uhrzeit": "06:00-18:00"
-            },
-            "mit_auto": {
-              "mann": "M13 Piotr Zieliński",
-              "vorher": false,
-              "schon_gesetzt": false,
-              "schritte": {
-                "wie": "un clic (la ligne etait a false)",
-                "setzen": {
-                  "ok": true,
-                  "schon": false,
-                  "rechteck": {
-                    "x": 1152,
-                    "y": 514,
-                    "w": 13,
-                    "h": 13
-                  }
-                }
-              },
-              "nach_reload": true,
-              "karte_gefunden": true,
-              "auf_der_karte": {
-                "nm": "M13 Piotr Zieliński",
-                "fn": "425 WS HFE",
-                "auto": true
-              }
-            },
-            "material": {
-              "gewollt": "VT2609 BE · Probe 20260917T060623",
-              "schritte": {
-                "schon_da": false,
-                "marke": "20260917T060623",
-                "angelegt": {
-                  "ok": true,
-                  "label": "+ Material"
-                },
-                "name": {
-                  "ok": true
-                },
-                "menge": {
-                  "ok": true
-                },
-                "einheit": {
-                  "ok": true
-                }
-              },
-              "nach_reload": [
-                {
-                  "i": 0,
-                  "name": "VT2609 BE · Probe 20260917T060623",
-                  "menge": "2",
-                  "einheit": "Set",
-                  "marken": [
-                    "NICHT IM BESTAND"
-                  ]
-                }
-              ]
-            },
-            "toasts": [],
-            "in_flight": {
-              "ok": true,
-              "sekunden": 0,
-              "inFlight": 0
-            },
-            "kraftstoff_seite": "la colonne « mit Auto » se relit chez le profil Kraftstoff (Wochenplan en lecture seule) ; ce lauf ne joue pas ce compte, le fait est prouve ici par le 🚗 de la carte — et son ABSENCE de mesure est desormais une faute, pas un silence"
-          },
-          "grund": "",
-          "be": [
-            "einsatzleiter-plan-material-auto"
-          ]
-        },
-        "geste:BE|einsatzleiter|einsatzleiter-plan-stellungnahme-banner": {
-          "statut": "PASS",
-          "lu": {
-            "kasten": {
-              "karte_titel": "VT2609-B04 Saarbrücken",
-              "kasten_titel": "VT2609-B04 Saarbrücken",
-              "uhrzeit": "06:00-18:00",
-              "tag_index": 1
-            },
-            "baustelle_gesetzt": "VT2609-B04 Saarbrücken",
-            "chip": "✍ STELLUNGNAHME OFFEN (1)",
-            "chip_titel": "Betroffen: M01 Jonas Weber — benannt heißt nicht schuldig",
-            "banner": "⚠ Offene Stellungnahme: VT2609 BE · Vorfall VT2609-B04 Saarbrücken (Probe) — Schuldfrage offen: M01 Jonas Weber",
-            "banner_betreff": "Offene Stellungnahme: VT2609 BE · Vorfall VT2609-B04 Saarbrücken (Probe)",
-            "betreff_gesetzt": "VT2609 BE · Vorfall VT2609-B04 Saarbrücken (Probe)",
-            "schritte": {
-              "vorher": {
-                "chip": null,
-                "chip_titel": null,
-                "banner": null,
-                "banner_fett": null
-              },
-              "karte_titel": "VT2609-B04 Saarbrücken",
-              "kasten_titel": "VT2609-B04 Saarbrücken",
-              "navigation_notation": {
-                "ok": true,
-                "wie": "data-view",
-                "aktiv": "notation"
-              },
-              "erfassen_knopf": {
-                "ok": true,
-                "label": "＋ Erfassen"
-              },
-              "formular": {
-                "ok": true,
-                "baustelle": "VT2609-B04 Saarbrücken",
-                "betreff": "VT2609 BE · Vorfall VT2609-B04 Saarbrücken (Probe)",
-                "genannt": "M01 Jonas Weber",
-                "kandidaten": 14
-              },
-              "speichern": true,
-              "toasts": [
-                {
-                  "typ": "ok",
-                  "text": "✓ Stellungnahme gespeichert"
-                }
-              ],
-              "in_der_liste": true
-            },
-            "nie_beim_mitarbeiter": "decision du 08.08.2026 : la Stellungnahme n est jamais montree au Mitarbeiter ; ce lauf ne la cherche donc pas de son cote"
-          },
-          "grund": "",
-          "be": [
-            "einsatzleiter-plan-stellungnahme-banner"
-          ]
-        },
-        "geste:BE|einsatzleiter|einsatzleiter-plan-fuhrpark-lecture": {
-          "statut": "PASS",
-          "lu": {
-            "menu_fuhrpark": {
-              "kopf": "FUHRPARK",
-              "vues": [
-                "fzliste",
-                "fzzuord",
-                "fzprotokoll",
-                "fzpostfach",
-                "fzfuehrerschein",
-                "fzadac",
-                "fzwartung",
-                "fzereignis",
-                "fzfahrten"
-              ],
-              "anzahl": 9
-            },
-            "ohne_euro_schirme": {
-              "fzversicherung": false,
-              "fzkosten": false
-            },
-            "fahrzeugliste": {
-              "erreicht": true,
-              "kennzeichen_der_welt": 8,
-              "gelesen": 8,
-              "beispiele": [
-                "F-VT 2601",
-                "MA-VT 2602",
-                "KA-VT 2603",
-                "SB-VT 2604",
-                "DA-VT 2605"
-              ],
-              "seitentext": "👁 Nur-Lese-Zugriff: Du siehst den kompletten Fuhrpark, kannst aber nichts ändern. 💡 WAS DER FUHRPARK UNNÖTIG KOSTET (8) Vorschläge aus den eigenen Zahlen des Fuhrparks — entschieden wird hier, nicht automatisch. N-VT 2606 N-VT 2606: 2300,00 €/Monat ohne gefahrene Kilometer → stilllegen, abgeben oder umsetzen 2300,00 €/MONAT KA-VT 2603 KA-VT 2603: 420,00 €/Monat ohne gefahrene Kilometer → stillle"
-            },
-            "fuehrerscheine": {
-              "erreicht": true,
-              "grund": "",
-              "aufbau": {
-                "tabelle": true,
-                "zeilen": 15,
-                "abschnitte": 1
-              },
-              "namen_der_welt": 15,
-              "namen_gelesen": 15,
-              "beispiele": [
-                "M01 Jonas Weber",
-                "M02 Emre Kaya",
-                "M03 Camille Perrin",
-                "M04 Oliver Grant"
-              ],
-              "seitentext": "👁 Nur-Lese-Zugriff: Du siehst den kompletten Fuhrpark, kannst aber nichts ändern. 🪪 FÜHRERSCHEIN-DATENBANK (8/15) Der Führerschein JEDES Mitarbeiters wird hier geprüft und erfasst — ohne gültigen Führerschein keine Fahrzeug-Übernahme (auch nicht per QR). 8 FAHRBEREIT 7 OHNE FÜHRERSCHEIN MITARBEITER NR. KLASSE GÜLTIG BIS STATUS AUTO M01 Jonas Weber FS-VT2609-M01 B 31.12.2029 GÜLTIG — ✎ M02 Emre K"
-            },
-            "schreibrecht": "FUHRPARK_SCHREIBT = master, chefin, fuhrpark (roles.js:685) : ce profil LIT, il n ecrit pas — les commandes d ecriture y sont neutralisees"
-          },
-          "grund": "",
-          "be": [
-            "einsatzleiter-plan-fuhrpark-lecture"
-          ]
-        },
-        "geste:BE|einsatzleiter|einsatzleiter-quartal-bilanz-lecture": {
-          "statut": "PASS",
-          "lu": {
-            "wochen_uebersicht": {
-              "tabelle": true,
-              "kw_spalten": [
-                "KW37 07.09-13.09.26",
-                "KW38 14.09-20.09.26",
-                "KW39 21.09-27.09.26",
-                "KW40 28.09-04.10.26",
-                "KW41 05.10-11.10.26",
-                "KW42 12.10-18.10.26",
-                "＋ KW43 19.10-25.10.26",
-                "＋ KW44 26.10-01.11.26",
-                "＋ KW45 02.11-08.11.26",
-                "＋ KW46 09.11-15.11.26",
-                "＋ KW47 16.11-22.11.26",
-                "＋ KW48 23.11-29.11.26",
-                "＋ KW49 30.11-06.12.26",
-                "＋ KW50 07.12-13.12.26",
-                "＋ KW51 14.12-20.12.26",
-                "＋ KW52 21.12-27.12.26",
-                "＋ KW53 28.12-03.01.27",
-                "＋ KW1 04.01-10.01.27",
-                "… +12"
-              ],
-              "zeilen": 16,
-              "pille": "Übersicht · 15 MA · 6 Wochen",
-              "archiv": false
-            },
-            "navigation_quartal": {
-              "ok": true,
-              "wie": "data-view",
-              "aktiv": "quartal"
-            },
-            "bilanz_abschnitte": [
-              {
-                "n": "01",
-                "t": "WOCHENÜBERSICHT"
-              },
-              {
-                "n": "02",
-                "t": "STUNDEN PRO FUNKTION"
-              },
-              {
-                "n": "03",
-                "t": "MITARBEITER DER WOCHE (ABGERECHNET ALS)"
-              },
-              {
-                "n": "05",
-                "t": "ALLE EINSÄTZE PRO TAG (ABGERECHNET ALS)"
-              },
-              {
-                "n": "06",
-                "t": "MATERIAL IM EINSATZ"
-              },
-              {
-                "n": "07",
-                "t": "OHNE LEISTUNGSNACHWEIS (LN)"
-              },
-              {
-                "n": "08",
-                "t": "OHNE RECHNUNGSFREIGABE (RE)"
-              },
-              {
-                "n": "09",
-                "t": "DOPPELSCHICHTEN (GEMELDET ALS)"
-              }
-            ],
-            "codes": [
-              "01",
-              "02",
-              "03",
-              "05",
-              "06",
-              "07",
-              "08",
-              "09"
-            ],
-            "soll": [
-              "01",
-              "02",
-              "03",
-              "05",
-              "06",
-              "07",
-              "08",
-              "09"
-            ],
-            "bloc_04_da": false,
-            "seitentext": "01 WOCHENÜBERSICHT 26 BAUSTELLEN-TAGE 27 SCHICHTEN 215:54 NETTO-STUNDEN 14 MITARBEITER 0 ERFOLGREICH 0 KRITISCH 26 OHNE LN 0 DOPPEL (GEMELDET) 02 STUNDEN PRO FUNKTION 100 SI 79:59 · 11× 375 HIB 33:00 · 3× 175 SA W ⭐ 27:53 · 4× 150 SA ⭐ 24:58 · 3× 400 ATWS B 21:40 · 2× 425 WS HFE 11:00 · 1× 200 ARB 6:24 · 1× 325 BÜP 5:30 · 1× 275 MO LF 5:30 · 1× 03 MITARBEITER DER WOCHE (ABGERECHNET ALS) Name = Spa"
-          },
-          "grund": "",
-          "be": [
-            "einsatzleiter-quartal-bilanz-lecture"
-          ]
-        },
-        "geste:BE|einsatzleiter|einsatzleiter-unbest-board-lecture": {
-          "statut": "PASS",
-          "lu": {
-            "woche": {
-              "tage": [
-                12,
-                13,
-                14,
-                15,
-                16,
-                17,
-                18
-              ],
-              "kw": "KW 42",
-              "waehler_index": 5
-            },
-            "abschnitte": [
-              "WER HAT NICHT BESTÄTIGT (14)",
-              "WHATSAPP-RÜCKMELDUNGEN — VALIDIERUNG EINSATZLEITUNG (0)",
-              "PLANUNGS-FÄLLE (0)"
-            ],
-            "zeilen": [
-              {
-                "name": "M01 Jonas Weber",
-                "spaet": false,
-                "chips": [
-                  "2 offen"
-                ],
-                "eskalation": [],
-                "stufe_text": "Stufe 1",
-                "stufe_klasse": "ub-stufe s1",
-                "meta": "📤 Plan noch nicht gesendet Stufe 1",
-                "erfassen_da": true,
-                "erfassen_gesperrt": false,
-                "erfassen_titel": "",
-                "whatsapp_da": true,
-                "panel_offen": false
-              },
-              {
-                "name": "M02 Emre Kaya",
-                "spaet": false,
-                "chips": [
-                  "2 offen"
-                ],
-                "eskalation": [],
-                "stufe_text": "Stufe 1",
-                "stufe_klasse": "ub-stufe s1",
-                "meta": "📤 Plan noch nicht gesendet Stufe 1",
-                "erfassen_da": true,
-                "erfassen_gesperrt": false,
-                "erfassen_titel": "",
-                "whatsapp_da": true,
-                "panel_offen": false
-              },
-              {
-                "name": "M03 Camille Perrin",
-                "spaet": false,
-                "chips": [
-                  "2 offen"
-                ],
-                "eskalation": [],
-                "stufe_text": "Stufe 1",
-                "stufe_klasse": "ub-stufe s1",
-                "meta": "📤 Plan noch nicht gesendet Stufe 1",
-                "erfassen_da": true,
-                "erfassen_gesperrt": false,
-                "erfassen_titel": "",
-                "whatsapp_da": true,
-                "panel_offen": false
-              },
-              {
-                "name": "M05 Lukas Brandt",
-                "spaet": false,
-                "chips": [
-                  "2 offen"
-                ],
-                "eskalation": [],
-                "stufe_text": "Stufe 1",
-                "stufe_klasse": "ub-stufe s1",
-                "meta": "📤 Plan noch nicht gesendet Stufe 1",
-                "erfassen_da": true,
-                "erfassen_gesperrt": false,
-                "erfassen_titel": "",
-                "whatsapp_da": true,
-                "panel_offen": false
-              },
-              {
-                "name": "M06 Andrei Popescu",
-                "spaet": false,
-                "chips": [
-                  "2 offen"
-                ],
-                "eskalation": [],
-                "stufe_text": "Stufe 1",
-                "stufe_klasse": "ub-stufe s1",
-                "meta": "📤 Plan noch nicht gesendet Stufe 1",
-                "erfassen_da": true,
-                "erfassen_gesperrt": false,
-                "erfassen_titel": "",
-                "whatsapp_da": true,
-                "panel_offen": false
-              },
-              {
-                "name": "M07 Kamil Nowak",
-                "spaet": false,
-                "chips": [
-                  "2 offen"
-                ],
-                "eskalation": [],
-                "stufe_text": "Stufe 1",
-                "stufe_klasse": "ub-stufe s1",
-                "meta": "📤 Plan noch nicht gesendet Stufe 1",
-                "erfassen_da": true,
-                "erfassen_gesperrt": false,
-                "erfassen_titel": "",
-                "whatsapp_da": true,
-                "panel_offen": false
-              },
-              {
-                "name": "M08 Léa Martin",
-                "spaet": false,
-                "chips": [
-                  "2 offen"
-                ],
-                "eskalation": [],
-                "stufe_text": "Stufe 1",
-                "stufe_klasse": "ub-stufe s1",
-                "meta": "📤 Plan noch nicht gesendet Stufe 1",
-                "erfassen_da": true,
-                "erfassen_gesperrt": false,
-                "erfassen_titel": "",
-                "whatsapp_da": true,
-                "panel_offen": false
-              },
-              {
-                "name": "M09 Mehmet Yıldız",
-                "spaet": false,
-                "chips": [
-                  "2 offen"
-                ],
-                "eskalation": [],
-                "stufe_text": "Stufe 1",
-                "stufe_klasse": "ub-stufe s1",
-                "meta": "📤 Plan noch nicht gesendet Stufe 1",
-                "erfassen_da": true,
-                "erfassen_gesperrt": false,
-                "erfassen_titel": "",
-                "whatsapp_da": true,
-                "panel_offen": false
-              },
-              {
-                "name": "M10 Tobias Reim",
-                "spaet": false,
-                "chips": [
-                  "2 offen"
-                ],
-                "eskalation": [],
-                "stufe_text": "Stufe 1",
-                "stufe_klasse": "ub-stufe s1",
-                "meta": "📤 Plan noch nicht gesendet Stufe 1",
-                "erfassen_da": true,
-                "erfassen_gesperrt": false,
-                "erfassen_titel": "",
-                "whatsapp_da": true,
-                "panel_offen": false
-              },
-              {
-                "name": "M11 Sarah Collins",
-                "spaet": false,
-                "chips": [
-                  "2 offen"
-                ],
-                "eskalation": [],
-                "stufe_text": "Stufe 1",
-                "stufe_klasse": "ub-stufe s1",
-                "meta": "📤 Plan noch nicht gesendet Stufe 1",
-                "erfassen_da": true,
-                "erfassen_gesperrt": false,
-                "erfassen_titel": "",
-                "whatsapp_da": true,
-                "panel_offen": false
-              },
-              {
-                "name": "M12 Ioana Dumitru",
-                "spaet": false,
-                "chips": [
-                  "2 offen"
-                ],
-                "eskalation": [],
-                "stufe_text": "Stufe 1",
-                "stufe_klasse": "ub-stufe s1",
-                "meta": "📤 Plan noch nicht gesendet Stufe 1",
-                "erfassen_da": true,
-                "erfassen_gesperrt": false,
-                "erfassen_titel": "",
-                "whatsapp_da": true,
-                "panel_offen": false
-              },
-              {
-                "name": "M13 Piotr Zieliński",
-                "spaet": false,
-                "chips": [
-                  "2 offen"
-                ],
-                "eskalation": [],
-                "stufe_text": "Stufe 1",
-                "stufe_klasse": "ub-stufe s1",
-                "meta": "📤 Plan noch nicht gesendet Stufe 1",
-                "erfassen_da": true,
-                "erfassen_gesperrt": false,
-                "erfassen_titel": "",
-                "whatsapp_da": true,
-                "panel_offen": false
-              }
-            ],
-            "zeilen_anzahl": 14,
-            "offene_rueckmeldungen": 0,
-            "hinweise": [
-              "Keine offenen Rückmeldungen.",
-              "Keine offenen Planungs-Fälle.",
-              "Ablauf: Der Einsatzplaner erfasst die WhatsApp-Antwort und validiert sie — sie zählt dann wie eine App-Bestätigung. Es gilt immer die ZULETZT getroffene Entscheidung (WhatsApp oder App); der Mitarbeiter kann jederzeit erneut ändern."
-            ],
-            "refus_am_schirm": false,
-            "gewartet_s": 0
-          },
-          "grund": "",
-          "be": [
-            "einsatzleiter-unbest-board-lecture"
-          ]
-        },
-        "geste:BE|einsatzleiter|einsatzleiter-unbest-erinnern": {
-          "statut": "PASS",
-          "lu": {
-            "woche": {
-              "tage": [
-                12,
-                13,
-                14,
-                15,
-                16,
-                17,
-                18
-              ],
-              "kw": "KW 42"
-            },
-            "knopf": {
-              "ok": true,
-              "label": "⏰ Alle erinnern (14)",
-              "rechteck": {
-                "x": 1067,
-                "y": 94,
-                "w": 172,
-                "h": 39
-              }
-            },
-            "frage": {
-              "titel": "Unbestätigte erinnern?",
-              "text": "14 Mitarbeiter erhalten eine Erinnerung per App-Mitteilung.",
-              "details": "M01 Jonas Weber, M02 Emre Kaya, M03 Camille Perrin, M05 Lukas Brandt, M06 Andrei Popescu, M07 Kamil Nowak, M08 Léa Martin, M09 Mehmet Yıldız, M10 Tobias Reim, M11 Sarah Collins, M12 Ioana Dumitru, M13 Piotr Zieliński, M14 Stefan Huber, M04 Oliver Grant",
-              "eingabe": false,
-              "ok_label": "Erinnern",
-              "ok_gesperrt": false,
-              "ok_titel": ""
-            },
-            "bestaetigt": true,
-            "frage_geschlossen": true,
-            "toasts": [
-              {
-                "typ": "ok",
-                "text": "Erinnerung gesendet — 14 MA · Stufe +1"
-              }
-            ],
-            "wa_links": {
-              "anzahl": 0,
-              "beispiele": []
-            },
-            "vorher": [
-              {
-                "name": "M01 Jonas Weber",
-                "stufe": "Stufe 1",
-                "klasse": "ub-stufe s1",
-                "erinnert": 0
-              },
-              {
-                "name": "M02 Emre Kaya",
-                "stufe": "Stufe 1",
-                "klasse": "ub-stufe s1",
-                "erinnert": 0
-              },
-              {
-                "name": "M03 Camille Perrin",
-                "stufe": "Stufe 1",
-                "klasse": "ub-stufe s1",
-                "erinnert": 0
-              },
-              {
-                "name": "M05 Lukas Brandt",
-                "stufe": "Stufe 1",
-                "klasse": "ub-stufe s1",
-                "erinnert": 0
-              },
-              {
-                "name": "M06 Andrei Popescu",
-                "stufe": "Stufe 1",
-                "klasse": "ub-stufe s1",
-                "erinnert": 0
-              },
-              {
-                "name": "M07 Kamil Nowak",
-                "stufe": "Stufe 1",
-                "klasse": "ub-stufe s1",
-                "erinnert": 0
-              },
-              {
-                "name": "M08 Léa Martin",
-                "stufe": "Stufe 1",
-                "klasse": "ub-stufe s1",
-                "erinnert": 0
-              },
-              {
-                "name": "M09 Mehmet Yıldız",
-                "stufe": "Stufe 1",
-                "klasse": "ub-stufe s1",
-                "erinnert": 0
-              },
-              {
-                "name": "M10 Tobias Reim",
-                "stufe": "Stufe 1",
-                "klasse": "ub-stufe s1",
-                "erinnert": 0
-              },
-              {
-                "name": "M11 Sarah Collins",
-                "stufe": "Stufe 1",
-                "klasse": "ub-stufe s1",
-                "erinnert": 0
-              },
-              {
-                "name": "M12 Ioana Dumitru",
-                "stufe": "Stufe 1",
-                "klasse": "ub-stufe s1",
-                "erinnert": 0
-              },
-              {
-                "name": "M13 Piotr Zieliński",
-                "stufe": "Stufe 1",
-                "klasse": "ub-stufe s1",
-                "erinnert": 0
-              },
-              {
-                "name": "M14 Stefan Huber",
-                "stufe": "Stufe 1",
-                "klasse": "ub-stufe s1",
-                "erinnert": 0
-              },
-              {
-                "name": "M04 Oliver Grant",
-                "stufe": "Stufe 1",
-                "klasse": "ub-stufe s1",
-                "erinnert": 0
-              }
-            ],
-            "nachher": [
-              {
-                "name": "M01 Jonas Weber",
-                "stufe": "Stufe 2 · 1× erinnert",
-                "klasse": "ub-stufe s2",
-                "erinnert": 1
-              },
-              {
-                "name": "M02 Emre Kaya",
-                "stufe": "Stufe 2 · 1× erinnert",
-                "klasse": "ub-stufe s2",
-                "erinnert": 1
-              },
-              {
-                "name": "M03 Camille Perrin",
-                "stufe": "Stufe 2 · 1× erinnert",
-                "klasse": "ub-stufe s2",
-                "erinnert": 1
-              },
-              {
-                "name": "M05 Lukas Brandt",
-                "stufe": "Stufe 2 · 1× erinnert",
-                "klasse": "ub-stufe s2",
-                "erinnert": 1
-              },
-              {
-                "name": "M06 Andrei Popescu",
-                "stufe": "Stufe 2 · 1× erinnert",
-                "klasse": "ub-stufe s2",
-                "erinnert": 1
-              },
-              {
-                "name": "M07 Kamil Nowak",
-                "stufe": "Stufe 2 · 1× erinnert",
-                "klasse": "ub-stufe s2",
-                "erinnert": 1
-              },
-              {
-                "name": "M08 Léa Martin",
-                "stufe": "Stufe 2 · 1× erinnert",
-                "klasse": "ub-stufe s2",
-                "erinnert": 1
-              },
-              {
-                "name": "M09 Mehmet Yıldız",
-                "stufe": "Stufe 2 · 1× erinnert",
-                "klasse": "ub-stufe s2",
-                "erinnert": 1
-              },
-              {
-                "name": "M10 Tobias Reim",
-                "stufe": "Stufe 2 · 1× erinnert",
-                "klasse": "ub-stufe s2",
-                "erinnert": 1
-              },
-              {
-                "name": "M11 Sarah Collins",
-                "stufe": "Stufe 2 · 1× erinnert",
-                "klasse": "ub-stufe s2",
-                "erinnert": 1
-              },
-              {
-                "name": "M12 Ioana Dumitru",
-                "stufe": "Stufe 2 · 1× erinnert",
-                "klasse": "ub-stufe s2",
-                "erinnert": 1
-              },
-              {
-                "name": "M13 Piotr Zieliński",
-                "stufe": "Stufe 2 · 1× erinnert",
-                "klasse": "ub-stufe s2",
-                "erinnert": 1
-              },
-              {
-                "name": "M14 Stefan Huber",
-                "stufe": "Stufe 2 · 1× erinnert",
-                "klasse": "ub-stufe s2",
-                "erinnert": 1
-              },
-              {
-                "name": "M04 Oliver Grant",
-                "stufe": "Stufe 2 · 1× erinnert",
-                "klasse": "ub-stufe s2",
-                "erinnert": 1
-              }
-            ],
-            "gewartet_s": 0,
-            "stichprobe": {
-              "name": "M01 Jonas Weber",
-              "vorher": "ub-stufe s1",
-              "vorher_erinnert": 0,
-              "nachher": "ub-stufe s2",
-              "nachher_erinnert": 1
-            },
-            "toast_nicht_beweiskraeftig": "« Erinnerung gesendet » passe par tt() (UnbestaetigtBoard.jsx:190) : le toast est releve ici, il ne pese pas dans le verdict. La preuve est la montee du COMPTE de rappels, qui ne plafonne pas.",
-            "andere_seite": "chaque homme recoit une App-Mitteilung dans SA langue (ttFor) ; ce lauf ne joue pas les comptes Mitarbeiter, le fait est prouve ici par la montee du compte de rappels"
-          },
-          "grund": "",
-          "be": [
-            "einsatzleiter-unbest-erinnern"
-          ]
-        },
-        "geste:BE|einsatzleiter|einsatzleiter-unbest-rueckmeldung-erfassen": {
-          "statut": "PASS",
-          "lu": {
-            "woche": {
-              "tage": [
-                12,
-                13,
-                14,
-                15,
-                16,
-                17,
-                18
-              ],
-              "kw": "KW 42"
-            },
-            "name": "M01 Jonas Weber",
-            "panel": {
-              "quellen": [
-                "app",
-                "whatsapp",
-                "telefon",
-                "manuell",
-                "tausch"
-              ],
-              "kopf": "Antwort des Mitarbeiters übernehmen — wartet danach auf Validierung durch die Einsatzleitung",
-              "schichten": [
-                "Di 08:00-19:46 · VT2609-B01 Frankfurt ✓ ✕",
-                "Mi 08:00-12:58 · VT2609-B05 Darmstadt ✓ ✕"
-              ],
-              "knoepfe": [
-                {
-                  "text": "✓ Ganze Woche bestätigt",
-                  "klasse": "bst-ok",
-                  "gesperrt": false,
-                  "titel": ""
-                },
-                {
-                  "text": "✕ Ganze Woche abgelehnt",
-                  "klasse": "bst-nein solid",
-                  "gesperrt": true,
-                  "titel": "Grund angeben"
-                }
-              ],
-              "nach_eingabe": {
-                "quelle": "telefon",
-                "grund": "VT2609 BE · telefonisch bestätigt (Probe 2026-09-17)"
-              }
-            },
-            "geklickt": {
-              "ok": true,
-              "label": "✓ Ganze Woche bestätigt"
-            },
-            "toasts": [
-              {
-                "typ": "ok",
-                "text": "Rückmeldung erfasst — wartet auf Validierung durch die Einsatzleitung"
-              }
-            ],
-            "wartet_auf_validierung": {
-              "name": "M01 Jonas Weber",
-              "kopf": "M01 Jonas Weber · Ganze Woche✓ bestätigt „VT2609 BE · telefonisch bestätigt (Probe 2026-09-17)“",
-              "pille": "✓ bestätigt",
-              "pille_klasse": "bst-pill gruen",
-              "grund": "„VT2609 BE · telefonisch bestätigt (Probe 2026-09-17)“",
-              "meta": "📩 Telefon · empfangen vor 0 min · erfasst von p-rolle-einsatzleiter@josan-test.invalid (07.10., 10:08)",
-              "knoepfe": [
-                {
-                  "text": "✓ Validieren & übernehmen",
-                  "klasse": "bst-ok",
-                  "gesperrt": false
-                },
-                {
-                  "text": "✕ Verwerfen",
-                  "klasse": "bst-nein",
-                  "gesperrt": false
-                }
-              ]
-            },
-            "offene_rueckmeldungen_nachher": 1,
-            "zeile_bleibt_offen": true,
-            "gewartet_s": 1,
-            "nichts_angewendet": "l erfassen n applique RIEN au plan : la reponse attend la validation (befehle.js, rueckmeldungErfassen)",
-            "toast_nicht_beweiskraeftig": "« Rückmeldung erfasst — wartet auf Validierung … » passe par tt() (UnbestaetigtBoard.jsx:212) : le toast est releve ici, il ne pese pas dans le verdict. La preuve est l entree neuve dans la file .ub-rk, sa pastille verte et le motif qui s y relit.",
-            "verlauf_whatsapp_rueckmeldung_erfasst": "la ligne est ecrite par le repository ; l ecran Verlauf n est pas dans le menu de ce profil"
-          },
-          "grund": "",
-          "be": [
-            "einsatzleiter-unbest-rueckmeldung-erfassen"
-          ]
-        },
-        "geste:BE|einsatzleiter|einsatzleiter-unbest-valider": {
-          "statut": "PASS",
-          "lu": {
-            "woche": {
-              "tage": [
-                12,
-                13,
-                14,
-                15,
-                16,
-                17,
-                18
-              ],
-              "kw": "KW 42"
-            },
-            "name": "M01 Jonas Weber",
-            "eintrag_vorher": {
-              "name": "M01 Jonas Weber",
-              "kopf": "M01 Jonas Weber · Ganze Woche✓ bestätigt „VT2609 BE · telefonisch bestätigt (Probe 2026-09-17)“",
-              "pille": "✓ bestätigt",
-              "pille_klasse": "bst-pill gruen",
-              "grund": "„VT2609 BE · telefonisch bestätigt (Probe 2026-09-17)“",
-              "meta": "📩 Telefon · empfangen vor 0 min · erfasst von p-rolle-einsatzleiter@josan-test.invalid (07.10., 10:08)",
-              "knoepfe": [
-                {
-                  "text": "✓ Validieren & übernehmen",
-                  "klasse": "bst-ok",
-                  "gesperrt": false
-                },
-                {
-                  "text": "✕ Verwerfen",
-                  "klasse": "bst-nein",
-                  "gesperrt": false
-                }
-              ]
-            },
-            "frage": {
-              "titel": "Rückmeldung übernehmen?",
-              "text": "M01 Jonas Weber · Ganze Woche · bestätigt",
-              "details": "Die Antwort zählt danach wie eine Bestätigung in der App und wird auf den Plan angewendet. Grund: „VT2609 BE · telefonisch bestätigt (Probe 2026-09-17)“ empfangen über: Telefon",
-              "eingabe": false,
-              "ok_label": "Validieren & übernehmen",
-              "ok_gesperrt": false,
-              "ok_titel": ""
-            },
-            "bestaetigt": true,
-            "frage_geschlossen": true,
-            "toasts": [
-              {
-                "typ": "ok",
-                "text": "2 Schichten übernommen"
-              }
-            ],
-            "file_nachher": [],
-            "historie": [
-              {
-                "text": "✓ M01 Jonas Weber · Ganze Woche bestätigt — validiert · p-rolle-einsatzleiter@josan-test.invalid · 07.10., 10:08",
-                "klasse": "ub-hist-i validiert"
-              }
-            ],
-            "noch_unbestaetigt": false,
-            "gewartet_s": 0.9,
-            "andere_seite": "le statut de confirmation de l homme passe vert dans le plan, comme s il avait repondu lui-meme ; la preuve prise ici est sa SORTIE du board des non confirmes",
-            "letzte_entscheidung_gilt": "un Mitarbeiter peut toujours repondre lui-meme apres coup et ecraser cette validation (UnbestaetigtBoard.jsx:502)",
-            "toast_nicht_beweiskraeftig": "« N Schichten übernommen » passe par tt() (UnbestaetigtBoard.jsx:249) : le toast est releve ici, il ne pese pas dans le verdict. La preuve de l application au plan est la SORTIE de l homme du board des non confirmes, celle de l entree hors de la file, et sa classe « validiert » a l historique."
-          },
-          "grund": "",
-          "be": [
-            "einsatzleiter-unbest-valider"
-          ]
-        },
-        "geste:BE|einsatzleiter|einsatzleiter-unbest-verwerfen": {
-          "statut": "PASS",
-          "lu": {
-            "woche": {
-              "tage": [
-                12,
-                13,
-                14,
-                15,
-                16,
-                17,
-                18
-              ],
-              "kw": "KW 42"
-            },
-            "name": "M02 Emre Kaya",
-            "precondition": {
-              "panel": {
-                "ok": true,
-                "schon": false
-              },
-              "quelle": {
-                "ok": true
-              },
-              "grund": {
-                "ok": true
-              },
-              "erfasst": {
-                "ok": true,
-                "label": "✓ Ganze Woche bestätigt"
-              }
-            },
-            "eintrag_vorher": {
-              "name": "M02 Emre Kaya",
-              "kopf": "M02 Emre Kaya · Ganze Woche✓ bestätigt „VT2609 BE · Rückmeldung zum Verwerfen (Probe)“",
-              "pille": "✓ bestätigt",
-              "pille_klasse": "bst-pill gruen",
-              "grund": "„VT2609 BE · Rückmeldung zum Verwerfen (Probe)“",
-              "meta": "📩 Telefon · empfangen vor 0 min · erfasst von p-rolle-einsatzleiter@josan-test.invalid (07.10., 10:08)",
-              "knoepfe": [
-                {
-                  "text": "✓ Validieren & übernehmen",
-                  "klasse": "bst-ok",
-                  "gesperrt": false
-                },
-                {
-                  "text": "✕ Verwerfen",
-                  "klasse": "bst-nein",
-                  "gesperrt": false
-                }
-              ]
-            },
-            "zeile_vorher": {
-              "stufe": "Stufe 2 · 1× erinnert",
-              "chips": [
-                "2 offen"
-              ]
-            },
-            "frage": {
-              "titel": "Rückmeldung verwerfen?",
-              "text": "M02 Emre Kaya · Ganze Woche · bestätigt",
-              "details": "Die erfasste Antwort des Mitarbeiters wird nicht übernommen und verschwindet aus der Validierung. Dieser Schritt kann nicht rückgängig gemacht werden — die Antwort müsste neu erfasst werden.",
-              "eingabe": true,
-              "ok_label": "Rückmeldung verwerfen",
-              "ok_gesperrt": true,
-              "ok_titel": "Bitte das Pflichtfeld ausfüllen"
-            },
-            "motif_obligatoire": {
-              "bouton_ferme_sans_motif": true,
-              "clic_sans_motif_refuse": true,
-              "titre_du_bouton_ferme": "Bitte das Pflichtfeld ausfüllen",
-              "champ_de_saisie": true,
-              "bouton_ouvert_avec_motif": true
-            },
-            "motif_ecrit": "VT2609 BE · Rückmeldung falsch zugeordnet (Probe 2026-09-17)",
-            "bestaetigt": true,
-            "frage_geschlossen": true,
-            "toasts": [
-              {
-                "typ": "ok",
-                "text": "Rückmeldung erfasst — wartet auf Validierung durch die Einsatzleitung"
-              }
-            ],
-            "file_nachher": [],
-            "historie": [
-              {
-                "text": "✕ M02 Emre Kaya · Ganze Woche bestätigt — verworfen · p-rolle-einsatzleiter@josan-test.invalid · 07.10., 10:08",
-                "klasse": "ub-hist-i verworfen"
-              }
-            ],
-            "noch_unbestaetigt": true,
-            "gewartet_s": 0.9,
-            "kein_rueckweg": "aucune porte de retour pour un Verwerfen : la file ne repropose jamais l entree, la reponse doit etre ressaisie (UnbestaetigtBoard.jsx:255-282)"
-          },
-          "grund": "",
-          "be": [
-            "einsatzleiter-unbest-verwerfen"
-          ]
         },
         "navi_wahl_kommunikation_best_tigungen": {
           "wo": "data-view",
@@ -1925,270 +385,12 @@
             "einsatzleiter-unbest-fall-erledigt"
           ]
         },
-        "navi_wahl_kommunikation_whatsapp": {
-          "wo": "data-view",
-          "imGruppe": 6,
-          "imMenu": 31
-        },
-        "be_el3_wa_bar": {
-          "da": true,
-          "knoepfe": [
-            {
-              "txt": "📨 Plan an alle senden",
-              "kl": "btn-dark"
-            },
-            {
-              "txt": "⏰ Unbestätigte erinnern (14)",
-              "kl": "btn-ghost"
-            },
-            {
-              "txt": "Alle Texte kopieren",
-              "kl": "btn-ghost"
-            },
-            {
-              "txt": "TXT",
-              "kl": "btn-ghost"
-            }
-          ],
-          "fortschritt": "0 /14 gesendet 0 /14 bestätigt",
-          "leute": [
-            {
-              "name": "M01 Jonas Weber",
-              "marke": "offen",
-              "punkt": "wax-dot"
-            },
-            {
-              "name": "M02 Emre Kaya",
-              "marke": "offen",
-              "punkt": "wax-dot"
-            },
-            {
-              "name": "M03 Camille Perrin",
-              "marke": "offen",
-              "punkt": "wax-dot"
-            },
-            {
-              "name": "M04 Oliver Grant",
-              "marke": "offen",
-              "punkt": "wax-dot"
-            },
-            {
-              "name": "M05 Lukas Brandt",
-              "marke": "offen",
-              "punkt": "wax-dot"
-            },
-            {
-              "name": "M06 Andrei Popescu",
-              "marke": "offen",
-              "punkt": "wax-dot"
-            },
-            {
-              "name": "M07 Kamil Nowak",
-              "marke": "offen",
-              "punkt": "wax-dot"
-            },
-            {
-              "name": "M08 Léa Martin",
-              "marke": "offen",
-              "punkt": "wax-dot"
-            },
-            {
-              "name": "M09 Mehmet Yıldız",
-              "marke": "offen",
-              "punkt": "wax-dot"
-            },
-            {
-              "name": "M10 Tobias Reim",
-              "marke": "offen",
-              "punkt": "wax-dot"
-            },
-            {
-              "name": "M11 Sarah Collins",
-              "marke": "offen",
-              "punkt": "wax-dot"
-            },
-            {
-              "name": "M12 Ioana Dumitru",
-              "marke": "offen",
-              "punkt": "wax-dot"
-            },
-            {
-              "name": "M13 Piotr Zieliński",
-              "marke": "offen",
-              "punkt": "wax-dot"
-            },
-            {
-              "name": "M14 Stefan Huber",
-              "marke": "offen",
-              "punkt": "wax-dot"
-            }
-          ]
-        },
-        "be_el3_wa_tagruecknahme": {
-          "woche": "Montag 05.10 – Sonntag 11.10.2026",
-          "schritte": {
-            "plan_senden": {
-              "clic": "📨 Plan an alle senden",
-              "frage": {
-                "titel": "Einsatzplan an alle Eingeplanten senden?",
-                "text": "14 eingeplante Mitarbeiter erhalten eine App-Mitteilung.",
-                "details": "M01 Jonas Weber, M02 Emre Kaya, M03 Camille Perrin, M04 Oliver Grant, M05 Lukas Brandt, M06 Andrei Popescu, M07 Kamil Nowak, M08 Léa Martin, M09 Mehmet Yıldız, M10 Tobias Reim, M11 Sarah Collins, M12 Ioana Dumitru, M13 Piotr Zieliński, M14 Stefan Huber",
-                "feld": false,
-                "okText": "Senden",
-                "okAus": false,
-                "okTitel": ""
-              },
-              "bestaetigt": true,
-              "grund": "",
-              "toasts": [
-                "Rückmeldung verworfen — nichts wurde geändert",
-                "Plan an 14 Mitarbeiter gesendet (In-App-Mitteilung)"
-              ]
-            },
-            "erinnern": {
-              "clic": "⏰ Unbestätigte erinnern (14)",
-              "frage": {
-                "titel": "Unbestätigte erinnern?",
-                "text": "14 Mitarbeiter erhalten eine Erinnerung per App-Mitteilung.",
-                "details": "M01 Jonas Weber, M02 Emre Kaya, M03 Camille Perrin, M04 Oliver Grant, M05 Lukas Brandt, M06 Andrei Popescu, M07 Kamil Nowak, M08 Léa Martin, M09 Mehmet Yıldız, M10 Tobias Reim, M11 Sarah Collins, M12 Ioana Dumitru, M13 Piotr Zieliński, M14 Stefan Huber",
-                "feld": false,
-                "okText": "Erinnern",
-                "okAus": false,
-                "okTitel": ""
-              },
-              "bestaetigt": true,
-              "toasts": [
-                "Erinnerung an 14 MA gesendet"
-              ]
-            },
-            "tag_zuruecknehmen": {
-              "name": "M01 Jonas Weber",
-              "tag": "Dienstag",
-              "index": 0,
-              "clic": "↩ Tag zurücknehmen",
-              "frage": {
-                "titel": "Bestätigung dieses Tages zurücknehmen?",
-                "text": "M01 Jonas Weber · Dienstag — nur dieser Tag geht auf « offen » zurück. Die übrige Woche bleibt bestätigt.",
-                "details": "",
-                "feld": true,
-                "okText": "Zurücknehmen",
-                "okAus": true,
-                "okTitel": "Bitte das Pflichtfeld ausfüllen"
-              },
-              "bestaetigt": true,
-              "grund": ""
-            }
-          },
-          "mann": "M01 Jonas Weber",
-          "tag": "Dienstag",
-          "index": 0,
-          "vorher": {
-            "status": "bestätigt",
-            "klasse": "wax-tagst st-bestaetigt"
-          },
-          "nachher": {
-            "tag": "Dienstag",
-            "status": "offen",
-            "klasse": "wax-tagst st-offen",
-            "knopfAus": true
-          },
-          "andere_tage": [
-            "0:Dienstag:offen",
-            "1:Mittwoch:bestätigt"
-          ],
-          "toasts": [],
-          "dauer_s": 2.3,
-          "hinweis": "le jour retiré reste « offen » : seule l'app du Mitarbeiter peut le re-confirmer (la Bestätigung est une promesse, pas une décision de paie)."
-        },
-        "geste:BE|einsatzleiter|einsatzleiter-wa-rueckmeldung": {
-          "statut": "PASS",
-          "lu": {
-            "woche": "Montag 05.10 – Sonntag 11.10.2026",
-            "schritte": {
-              "plan_senden": {
-                "clic": "📨 Plan an alle senden",
-                "frage": {
-                  "titel": "Einsatzplan an alle Eingeplanten senden?",
-                  "text": "14 eingeplante Mitarbeiter erhalten eine App-Mitteilung.",
-                  "details": "M01 Jonas Weber, M02 Emre Kaya, M03 Camille Perrin, M04 Oliver Grant, M05 Lukas Brandt, M06 Andrei Popescu, M07 Kamil Nowak, M08 Léa Martin, M09 Mehmet Yıldız, M10 Tobias Reim, M11 Sarah Collins, M12 Ioana Dumitru, M13 Piotr Zieliński, M14 Stefan Huber",
-                  "feld": false,
-                  "okText": "Senden",
-                  "okAus": false,
-                  "okTitel": ""
-                },
-                "bestaetigt": true,
-                "grund": "",
-                "toasts": [
-                  "Rückmeldung verworfen — nichts wurde geändert",
-                  "Plan an 14 Mitarbeiter gesendet (In-App-Mitteilung)"
-                ]
-              },
-              "erinnern": {
-                "clic": "⏰ Unbestätigte erinnern (14)",
-                "frage": {
-                  "titel": "Unbestätigte erinnern?",
-                  "text": "14 Mitarbeiter erhalten eine Erinnerung per App-Mitteilung.",
-                  "details": "M01 Jonas Weber, M02 Emre Kaya, M03 Camille Perrin, M04 Oliver Grant, M05 Lukas Brandt, M06 Andrei Popescu, M07 Kamil Nowak, M08 Léa Martin, M09 Mehmet Yıldız, M10 Tobias Reim, M11 Sarah Collins, M12 Ioana Dumitru, M13 Piotr Zieliński, M14 Stefan Huber",
-                  "feld": false,
-                  "okText": "Erinnern",
-                  "okAus": false,
-                  "okTitel": ""
-                },
-                "bestaetigt": true,
-                "toasts": [
-                  "Erinnerung an 14 MA gesendet"
-                ]
-              },
-              "tag_zuruecknehmen": {
-                "name": "M01 Jonas Weber",
-                "tag": "Dienstag",
-                "index": 0,
-                "clic": "↩ Tag zurücknehmen",
-                "frage": {
-                  "titel": "Bestätigung dieses Tages zurücknehmen?",
-                  "text": "M01 Jonas Weber · Dienstag — nur dieser Tag geht auf « offen » zurück. Die übrige Woche bleibt bestätigt.",
-                  "details": "",
-                  "feld": true,
-                  "okText": "Zurücknehmen",
-                  "okAus": true,
-                  "okTitel": "Bitte das Pflichtfeld ausfüllen"
-                },
-                "bestaetigt": true,
-                "grund": ""
-              }
-            },
-            "mann": "M01 Jonas Weber",
-            "tag": "Dienstag",
-            "index": 0,
-            "vorher": {
-              "status": "bestätigt",
-              "klasse": "wax-tagst st-bestaetigt"
-            },
-            "nachher": {
-              "tag": "Dienstag",
-              "status": "offen",
-              "klasse": "wax-tagst st-offen",
-              "knopfAus": true
-            },
-            "andere_tage": [
-              "0:Dienstag:offen",
-              "1:Mittwoch:bestätigt"
-            ],
-            "toasts": [],
-            "dauer_s": 2.3,
-            "hinweis": "le jour retiré reste « offen » : seule l'app du Mitarbeiter peut le re-confirmer (la Bestätigung est une promesse, pas une décision de paie)."
-          },
-          "grund": "",
-          "be": [
-            "einsatzleiter-wa-rueckmeldung"
-          ]
-        },
         "navi_wahl_kommunikation_durchf_hrung": {
           "wo": "data-view",
           "imGruppe": 6,
           "imMenu": 31
         },
-        "be_el3_masse_vorher": {
+        "be_el3_masse_lesung": {
           "kpi": [
             {
               "l": "BEENDET",
@@ -2196,27 +398,35 @@
             },
             {
               "l": "NOCH OFFEN",
-              "v": "0"
+              "v": "2"
             },
             {
               "l": "DURCHGEFÜHRT",
-              "v": "13"
+              "v": "11"
             },
             {
               "l": "NICHT DURCHGEFÜHRT",
               "v": "0"
             }
           ],
+          "knopf": {
+            "da": true,
+            "text": "✓ Alle offenen als durchgeführt bestätigen (0)",
+            "zahl": 0,
+            "aus": false,
+            "hinweis": "Nur die Ausnahmen danach einzeln erfassen."
+          },
+          "banner": "🔒 Abgeschlossener Monat: Oktober 2026. Eine Änderung daran ist eine Korrektur: Grund ist Pflicht, sie wird im Verlauf als späte Korrektur bzw. Nachtrag geführt — und „Alle als durchgeführt“ lässt diese Schichten aus.",
           "zeilen": [
             {
               "n": "M03 Camille Perrin",
               "k": "Mo 05.10.26 · 13:00-19:00 · 🛠 VT2609-B01 Frankfurt",
-              "s": "durchgefuehrt"
+              "s": "offen"
             },
             {
               "n": "M05 Lukas Brandt",
               "k": "Mo 05.10.26 · 08:00-10:40 · 🛠 VT2609-B07 Kaiserslautern",
-              "s": "durchgefuehrt"
+              "s": "offen"
             },
             {
               "n": "M01 Jonas Weber",
@@ -2285,272 +495,65 @@
               },
               {
                 "l": "NOCH OFFEN",
-                "v": "0"
+                "v": "2"
               },
               {
                 "l": "DURCHGEFÜHRT",
-                "v": "13"
+                "v": "11"
               },
               {
                 "l": "NICHT DURCHGEFÜHRT",
                 "v": "0"
               }
             ],
-            "schritte": {
-              "abgeschlossener_monat": null
-            },
-            "kandidat": {
-              "i": 0,
-              "name": "M03 Camille Perrin",
-              "kopf": "Mo 05.10.26 · 13:00-19:00 · 🛠 VT2609-B01 Frankfurt",
-              "chip": "✓ DURCHGEFÜHRT",
-              "chipKlasse": "kf-chip green",
-              "stand": "durchgefuehrt",
-              "zusatz": [
-                "Erfasst von Einsatzleitung · 05.10.26"
-              ],
-              "knoepfe": [
-                {
-                  "txt": "✗ Nicht durchgeführt",
-                  "kl": "btn-ghost sm",
-                  "aus": false
-                },
-                {
-                  "txt": "↩ Feststellung zurücknehmen",
-                  "kl": "linkbtn",
-                  "aus": false
-                }
-              ],
-              "formOffen": false
+            "abgeschlossener_monat": "🔒 Abgeschlossener Monat: Oktober 2026. Eine Änderung daran ist eine Korrektur: Grund ist Pflicht, sie wird im Verlauf als späte Korrektur bzw. Nachtrag geführt — und „Alle als durchgeführt“ lässt diese Schichten aus.",
+            "offene": [
+              "M03 Camille Perrin · Mo 05.10.26 · 13:00-19:00 · 🛠 VT2609-B01 Frankfurt",
+              "M05 Lukas Brandt · Mo 05.10.26 · 08:00-10:40 · 🛠 VT2609-B07 Kaiserslautern"
+            ],
+            "knopf": {
+              "da": true,
+              "text": "✓ Alle offenen als durchgeführt bestätigen (0)",
+              "zahl": 0,
+              "aus": false,
+              "hinweis": "Nur die Ausnahmen danach einzeln erfassen."
             }
           },
-          "grund": "impossible d'ouvrir une Schicht pour le lot : « ↩ Feststellung zurücknehmen » est recouvert en 552,1322 par « rien »",
+          "grund": "2 Schicht(en) de la semaine du 2026-10-07 attendent encore une décision du pupitre (M03 Camille Perrin · Mo 05.10.26 · 13:00-19:00 · 🛠 VT2609-B01 Frankfurt · M05 Lukas Brandt · Mo 05.10.26 · 08:00-10:40 · 🛠 VT2609-B07 Kaiserslautern). « Alle offenen als durchgeführt bestätigen » écrit sur `machbareOffene`, c'est-à-dire sur TOUTES les lignes encore ouvertes (DurchfuehrungBoard.jsx:196,262). Chacune compterait pour le Lohn du mois sous le nom de l'Einsatzleitung, et la recette n'a aucun moyen de les remettre où elles étaient. La recette ne fabrique pas non plus son propre lot : rouvrir une Feststellung trouvée dans le monde est interdit à ce lot, et la fiche ne le demande pas. Précondition : que ces Schichten soient tranchées par le pupitre. Le bouton est bien là (« ✓ Alle offenen als durchgeführt bestätigen (0) »), il n'a pas été cliqué.",
           "be": [
             "einsatzleiter-durch-alle-bestaetigen"
-          ]
-        },
-        "be_el3_nicht_durchgefuehrt": {
-          "woche": "Montag 05.10 – Sonntag 11.10.2026",
-          "zeile": {
-            "name": "M03 Camille Perrin",
-            "kopf": "Mo 05.10.26 · 13:00-19:00 · 🛠 VT2609-B01 Frankfurt",
-            "chip_vorher": "✓ DURCHGEFÜHRT",
-            "stand_vorher": "durchgefuehrt"
-          },
-          "bord_ohne_grund": {
-            "etikett": "GRUND (PFLICHT — DIE SCHICHT WIRD NICHT VERGÜTET)",
-            "knopf": "✓ Zuerst einen Grund wählen",
-            "aus": true,
-            "titel": "Zuerst einen Grund wählen",
-            "auswahl_leer": true
-          },
-          "gruende": [
-            {
-              "v": "",
-              "l": "— Grund wählen —"
-            },
-            {
-              "v": "nicht_erschienen",
-              "l": "Nicht erschienen (ohne Abmeldung)"
-            },
-            {
-              "v": "krank",
-              "l": "Krank gemeldet"
-            },
-            {
-              "v": "verspaetet_weg",
-              "l": "Zu spät — Einsatz nicht angetreten"
-            },
-            {
-              "v": "ersetzt",
-              "l": "Durch andere Person ersetzt"
-            },
-            {
-              "v": "storniert",
-              "l": "Einsatz kurzfristig storniert"
-            },
-            {
-              "v": "sonstiges",
-              "l": "Sonstiges"
-            }
-          ],
-          "gewaehlt": {
-            "ok": true,
-            "grundWert": "sonstiges",
-            "grundText": "Sonstiges",
-            "notiz": "VT2609 · Bloc BE — Funktionsprüfung am Bildschirm — wird unmittelbar zurückgenommen"
-          },
-          "bord_mit_grund": {
-            "knopf": "✓ Speichern & Mitarbeiter informieren",
-            "aus": false
-          },
-          "frage": {
-            "titel": "Schicht als nicht durchgeführt festhalten?",
-            "text": "M03 Camille Perrin · Mo 05.10.26 · 🛠 VT2609-B01 Frankfurt",
-            "details": "Die Schicht wird nicht vergütet. Der Mitarbeiter wird benachrichtigt. Grund: Sonstiges",
-            "feld": false,
-            "okText": "Nicht durchgeführt festhalten",
-            "okAus": false,
-            "okTitel": ""
-          },
-          "nachher": {
-            "chip": "✗ NICHT DURCHGEFÜHRT",
-            "klasse": "kf-chip red",
-            "stand": "nicht_durchgefuehrt",
-            "zusatz": [
-              "⛔ Sonstiges · 📝 „VT2609 · Bloc BE — Funktionsprüfung am Bildschirm — wird unmittelbar zurückgenommen“ · Einsatzleitung · 07.10.26"
-            ]
-          },
-          "gewartet_s": 2.8,
-          "toasts": [
-            "M01 Jonas Weber · Dienstag — Bestätigung zurückgenommen"
-          ],
-          "wiederhergestellt": {
-            "gewollt": "durchgefuehrt",
-            "zurueck": {
-              "ok": true,
-              "text": "↩ Feststellung zurücknehmen"
-            },
-            "frage": {
-              "titel": "Feststellung zurücknehmen?",
-              "text": "M03 Camille Perrin · Mo 05.10.26 · 🛠 VT2609-B01 Frankfurt",
-              "details": "Die Schicht wird wieder offen. Die bereits getroffene Entscheidung über den Lohn dieser Schicht fällt damit weg und muss neu getroffen werden.",
-              "feld": true,
-              "okText": "Feststellung zurücknehmen",
-              "okAus": true,
-              "okTitel": "Bitte das Pflichtfeld ausfüllen"
-            },
-            "offen": true,
-            "bestaetigt": {
-              "ok": true,
-              "text": "✓ Durchgeführt"
-            },
-            "stand": "durchgefuehrt",
-            "ok": true
-          },
-          "verlauf": null
-        },
-        "geste:BE|einsatzleiter|einsatzleiter-durch-nicht-durchgefuehrt": {
-          "statut": "PASS",
-          "lu": {
-            "woche": "Montag 05.10 – Sonntag 11.10.2026",
-            "zeile": {
-              "name": "M03 Camille Perrin",
-              "kopf": "Mo 05.10.26 · 13:00-19:00 · 🛠 VT2609-B01 Frankfurt",
-              "chip_vorher": "✓ DURCHGEFÜHRT",
-              "stand_vorher": "durchgefuehrt"
-            },
-            "bord_ohne_grund": {
-              "etikett": "GRUND (PFLICHT — DIE SCHICHT WIRD NICHT VERGÜTET)",
-              "knopf": "✓ Zuerst einen Grund wählen",
-              "aus": true,
-              "titel": "Zuerst einen Grund wählen",
-              "auswahl_leer": true
-            },
-            "gruende": [
-              {
-                "v": "",
-                "l": "— Grund wählen —"
-              },
-              {
-                "v": "nicht_erschienen",
-                "l": "Nicht erschienen (ohne Abmeldung)"
-              },
-              {
-                "v": "krank",
-                "l": "Krank gemeldet"
-              },
-              {
-                "v": "verspaetet_weg",
-                "l": "Zu spät — Einsatz nicht angetreten"
-              },
-              {
-                "v": "ersetzt",
-                "l": "Durch andere Person ersetzt"
-              },
-              {
-                "v": "storniert",
-                "l": "Einsatz kurzfristig storniert"
-              },
-              {
-                "v": "sonstiges",
-                "l": "Sonstiges"
-              }
-            ],
-            "gewaehlt": {
-              "ok": true,
-              "grundWert": "sonstiges",
-              "grundText": "Sonstiges",
-              "notiz": "VT2609 · Bloc BE — Funktionsprüfung am Bildschirm — wird unmittelbar zurückgenommen"
-            },
-            "bord_mit_grund": {
-              "knopf": "✓ Speichern & Mitarbeiter informieren",
-              "aus": false
-            },
-            "frage": {
-              "titel": "Schicht als nicht durchgeführt festhalten?",
-              "text": "M03 Camille Perrin · Mo 05.10.26 · 🛠 VT2609-B01 Frankfurt",
-              "details": "Die Schicht wird nicht vergütet. Der Mitarbeiter wird benachrichtigt. Grund: Sonstiges",
-              "feld": false,
-              "okText": "Nicht durchgeführt festhalten",
-              "okAus": false,
-              "okTitel": ""
-            },
-            "nachher": {
-              "chip": "✗ NICHT DURCHGEFÜHRT",
-              "klasse": "kf-chip red",
-              "stand": "nicht_durchgefuehrt",
-              "zusatz": [
-                "⛔ Sonstiges · 📝 „VT2609 · Bloc BE — Funktionsprüfung am Bildschirm — wird unmittelbar zurückgenommen“ · Einsatzleitung · 07.10.26"
-              ]
-            },
-            "gewartet_s": 2.8,
-            "toasts": [
-              "M01 Jonas Weber · Dienstag — Bestätigung zurückgenommen"
-            ],
-            "wiederhergestellt": {
-              "gewollt": "durchgefuehrt",
-              "zurueck": {
-                "ok": true,
-                "text": "↩ Feststellung zurücknehmen"
-              },
-              "frage": {
-                "titel": "Feststellung zurücknehmen?",
-                "text": "M03 Camille Perrin · Mo 05.10.26 · 🛠 VT2609-B01 Frankfurt",
-                "details": "Die Schicht wird wieder offen. Die bereits getroffene Entscheidung über den Lohn dieser Schicht fällt damit weg und muss neu getroffen werden.",
-                "feld": true,
-                "okText": "Feststellung zurücknehmen",
-                "okAus": true,
-                "okTitel": "Bitte das Pflichtfeld ausfüllen"
-              },
-              "offen": true,
-              "bestaetigt": {
-                "ok": true,
-                "text": "✓ Durchgeführt"
-              },
-              "stand": "durchgefuehrt",
-              "ok": true
-            },
-            "verlauf": null
-          },
-          "grund": "",
-          "be": [
-            "einsatzleiter-durch-nicht-durchgefuehrt"
           ]
         },
         "be_el3_zuruecknehmen": {
           "woche": "Montag 05.10 – Sonntag 11.10.2026",
           "zeile": {
-            "name": "M03 Camille Perrin",
-            "kopf": "Mo 05.10.26 · 13:00-19:00 · 🛠 VT2609-B01 Frankfurt",
+            "name": "M01 Jonas Weber",
+            "kopf": "Di 06.10.26 · 08:00-19:46 · 🛠 VT2609-B01 Frankfurt",
             "chip_vorher": "✓ DURCHGEFÜHRT",
             "stand_vorher": "durchgefuehrt"
           },
+          "klick": {
+            "ok": true,
+            "text": "↩ Feststellung zurücknehmen",
+            "rect": {
+              "x": 552,
+              "y": 450,
+              "fenster": "1280×900"
+            }
+          },
           "frage": {
             "titel": "Feststellung zurücknehmen?",
-            "text": "M03 Camille Perrin · Mo 05.10.26 · 🛠 VT2609-B01 Frankfurt",
+            "text": "M01 Jonas Weber · Di 06.10.26 · 🛠 VT2609-B01 Frankfurt",
             "details": "Die Schicht wird wieder offen. Die bereits getroffene Entscheidung über den Lohn dieser Schicht fällt damit weg und muss neu getroffen werden.",
             "feld": true,
+            "felder": 1,
+            "grundFeld": {
+              "art": "textarea",
+              "label": "Grund (Pflicht)",
+              "wert": "",
+              "leer": true
+            },
+            "wortFeld": null,
             "okText": "Feststellung zurücknehmen",
             "okAus": true,
             "okTitel": "Bitte das Pflichtfeld ausfüllen"
@@ -2565,18 +568,25 @@
             ]
           },
           "zurueck_knopf_weg": true,
-          "gewartet_s": 2.8,
+          "pastille_s": 2,
+          "toast": "✓ Noch nicht bestätigt",
+          "toast_s": 6.1,
+          "gewartet_s": 6.1,
           "toasts": [
-            "✓ Nicht durchgeführt",
-            "✓ Noch nicht bestätigt",
-            "✓ Durchgeführt"
+            "✓ Noch nicht bestätigt"
           ],
           "wiederhergestellt": {
             "gewollt": "durchgefuehrt",
             "ok": true,
-            "wie": "direkt",
+            "wie": "korrektur-im-abgeschlossenen-monat",
             "stand": "durchgefuehrt",
-            "gewartet_s": 3.2,
+            "pastille_s": 2.2,
+            "toast": "✓ Durchgeführt",
+            "toast_s": 11.3,
+            "gewartet_s": 11.3,
+            "toasts": [
+              "✓ Durchgeführt"
+            ],
             "grund": ""
           },
           "verlauf": null
@@ -2586,16 +596,33 @@
           "lu": {
             "woche": "Montag 05.10 – Sonntag 11.10.2026",
             "zeile": {
-              "name": "M03 Camille Perrin",
-              "kopf": "Mo 05.10.26 · 13:00-19:00 · 🛠 VT2609-B01 Frankfurt",
+              "name": "M01 Jonas Weber",
+              "kopf": "Di 06.10.26 · 08:00-19:46 · 🛠 VT2609-B01 Frankfurt",
               "chip_vorher": "✓ DURCHGEFÜHRT",
               "stand_vorher": "durchgefuehrt"
             },
+            "klick": {
+              "ok": true,
+              "text": "↩ Feststellung zurücknehmen",
+              "rect": {
+                "x": 552,
+                "y": 450,
+                "fenster": "1280×900"
+              }
+            },
             "frage": {
               "titel": "Feststellung zurücknehmen?",
-              "text": "M03 Camille Perrin · Mo 05.10.26 · 🛠 VT2609-B01 Frankfurt",
+              "text": "M01 Jonas Weber · Di 06.10.26 · 🛠 VT2609-B01 Frankfurt",
               "details": "Die Schicht wird wieder offen. Die bereits getroffene Entscheidung über den Lohn dieser Schicht fällt damit weg und muss neu getroffen werden.",
               "feld": true,
+              "felder": 1,
+              "grundFeld": {
+                "art": "textarea",
+                "label": "Grund (Pflicht)",
+                "wert": "",
+                "leer": true
+              },
+              "wortFeld": null,
               "okText": "Feststellung zurücknehmen",
               "okAus": true,
               "okTitel": "Bitte das Pflichtfeld ausfüllen"
@@ -2610,18 +637,25 @@
               ]
             },
             "zurueck_knopf_weg": true,
-            "gewartet_s": 2.8,
+            "pastille_s": 2,
+            "toast": "✓ Noch nicht bestätigt",
+            "toast_s": 6.1,
+            "gewartet_s": 6.1,
             "toasts": [
-              "✓ Nicht durchgeführt",
-              "✓ Noch nicht bestätigt",
-              "✓ Durchgeführt"
+              "✓ Noch nicht bestätigt"
             ],
             "wiederhergestellt": {
               "gewollt": "durchgefuehrt",
               "ok": true,
-              "wie": "direkt",
+              "wie": "korrektur-im-abgeschlossenen-monat",
               "stand": "durchgefuehrt",
-              "gewartet_s": 3.2,
+              "pastille_s": 2.2,
+              "toast": "✓ Durchgeführt",
+              "toast_s": 11.3,
+              "gewartet_s": 11.3,
+              "toasts": [
+                "✓ Durchgeführt"
+              ],
               "grund": ""
             },
             "verlauf": null
@@ -2631,402 +665,14 @@
             "einsatzleiter-durch-zuruecknehmen"
           ]
         },
-        "be_el3_praesenz_vorher": [
-          {
-            "b": "VT2609-B01 Frankfurt",
-            "t": "Mo 05.10.26",
-            "st": "VOM SAKRA GEMELDET",
-            "offen": true,
-            "n": 1
-          },
-          {
-            "b": "VT2609-B07 Kaiserslautern",
-            "t": "Mo 05.10.26",
-            "st": "VOM SAKRA GEMELDET",
-            "offen": true,
-            "n": 1
-          },
-          {
-            "b": "VT2609-B01 Frankfurt",
-            "t": "Di 06.10.26",
-            "st": "VOM SAKRA GEMELDET",
-            "offen": true,
-            "n": 1
-          },
-          {
-            "b": "VT2609-B05 Darmstadt",
-            "t": "Di 06.10.26",
-            "st": "VOM SAKRA GEMELDET",
-            "offen": true,
-            "n": 1
-          },
-          {
-            "b": "VT2609-B02 Mannheim",
-            "t": "Di 06.10.26",
-            "st": "VOM SAKRA GEMELDET",
-            "offen": true,
-            "n": 1
-          },
-          {
-            "b": "VT2609-B07 Kaiserslautern",
-            "t": "Di 06.10.26",
-            "st": "VOM SAKRA GEMELDET",
-            "offen": true,
-            "n": 1
-          },
-          {
-            "b": "VT2609-B03 Karlsruhe",
-            "t": "Di 06.10.26",
-            "st": "VOM SAKRA GEMELDET",
-            "offen": true,
-            "n": 1
-          },
-          {
-            "b": "VT2609-B04 Saarbrücken",
-            "t": "Di 06.10.26",
-            "st": "VOM SAKRA GEMELDET",
-            "offen": true,
-            "n": 1
-          },
-          {
-            "b": "VT2609-B03 Karlsruhe",
-            "t": "Di 06.10.26",
-            "st": "VOM SAKRA GEMELDET",
-            "offen": true,
-            "n": 1
-          },
-          {
-            "b": "VT2609-B07 Kaiserslautern",
-            "t": "Di 06.10.26",
-            "st": "VOM SAKRA GEMELDET",
-            "offen": true,
-            "n": 1
-          },
-          {
-            "b": "VT2609-B04 Saarbrücken",
-            "t": "Di 06.10.26",
-            "st": "VOM SAKRA GEMELDET",
-            "offen": true,
-            "n": 2
-          },
-          {
-            "b": "VT2609-B06 Nürnberg",
-            "t": "Di 06.10.26",
-            "st": "VOM SAKRA GEMELDET",
-            "offen": true,
-            "n": 1
-          },
-          {
-            "b": "VT2609-B05 Darmstadt",
-            "t": "Mi 07.10.26",
-            "st": "VOM SAKRA GEMELDET",
-            "offen": true,
-            "n": 1
-          },
-          {
-            "b": "VT2609-B05 Darmstadt",
-            "t": "Mi 07.10.26",
-            "st": "VOM SAKRA GEMELDET",
-            "offen": true,
-            "n": 1
-          },
-          {
-            "b": "VT2609-B01 Frankfurt",
-            "t": "Mi 07.10.26",
-            "st": "IN KLÄRUNG",
-            "offen": true,
-            "n": 1
-          },
-          {
-            "b": "VT2609-B01 Frankfurt",
-            "t": "Mi 07.10.26",
-            "st": "VOM SAKRA GEMELDET",
-            "offen": true,
-            "n": 1
-          },
-          {
-            "b": "VT2609-B01 Frankfurt",
-            "t": "Mi 07.10.26",
-            "st": "VOM SAKRA GEMELDET",
-            "offen": true,
-            "n": 1
-          },
-          {
-            "b": "VT2609-B02 Mannheim",
-            "t": "Mi 07.10.26",
-            "st": "VOM SAKRA GEMELDET",
-            "offen": true,
-            "n": 1
-          },
-          {
-            "b": "VT2609-B06 Nürnberg",
-            "t": "Mi 07.10.26",
-            "st": "VOM SAKRA GEMELDET",
-            "offen": true,
-            "n": 1
-          },
-          {
-            "b": "VT2609-B03 Karlsruhe",
-            "t": "Mi 07.10.26",
-            "st": "VOM SAKRA GEMELDET",
-            "offen": true,
-            "n": 1
-          }
-        ],
-        "be_el3_praesenz_nachher": {
-          "woche": "Montag 05.10 – Sonntag 11.10.2026",
-          "karte": {
-            "baustelle": "VT2609-B01 Frankfurt",
-            "tag": "Mo 05.10.26"
-          },
-          "schritte": {
-            "karte": {
-              "baustelle": "VT2609-B01 Frankfurt",
-              "tag": "Mo 05.10.26",
-              "status": "VOM SAKRA GEMELDET"
-            },
-            "person": "M03 Camille Perrin",
-            "soll": {
-              "von": "13:00",
-              "bis": "19:00",
-              "roh": "13:00–19:00"
-            },
-            "differenz_vorher": {
-              "text": "±0:00",
-              "klasse": "wchip green",
-              "leer": false
-            },
-            "ist_geschrieben": false,
-            "anwesend": {
-              "ok": true,
-              "text": "🟢 anwesend"
-            },
-            "bestaetigen": {
-              "ok": true,
-              "text": "✓ Situation bestätigen",
-              "alle": [
-                "✓ Situation bestätigen",
-                "🔒 Kontrolle abschließen"
-              ]
-            }
-          },
-          "vorher": {
-            "status": "VOM SAKRA GEMELDET",
-            "klasse": "wchip blue",
-            "zeile": {
-              "name": "M03 Camille Perrin",
-              "soll": "13:00–19:00",
-              "ist": {
-                "von": "13:00",
-                "bis": "19:00"
-              },
-              "status": "FEIERABEND"
-            }
-          },
-          "nachher": {
-            "status": "VOM EINSATZLEITER BESTÄTIGT",
-            "klasse": "wchip green",
-            "kopf": "VT2609-B01 Frankfurt Mo 05.10.26 VOM EINSATZLEITER BESTÄTIGT p-rolle-einsatzleiter@josan-test.invalid · 07.10.2026, 10:10",
-            "bilanz": "geplant: 1 · Ersatz: 0 · abwesend: 0 · mit Ist-Zeit: 1",
-            "aktionen": [
-              "✓ Situation bestätigen",
-              "🔒 Kontrolle abschließen",
-              "↩ wieder öffnen"
-            ],
-            "wieder_oeffnen_da": true,
-            "zeile": {
-              "name": "M03 Camille Perrin",
-              "soll": "13:00–19:00",
-              "felder_im_dom": {
-                "von": "13:00",
-                "bis": "19:00"
-              },
-              "differenz": "±0:00",
-              "differenzKlasse": "wchip green",
-              "differenzLeer": false,
-              "status": "ANWESEND",
-              "anw": [
-                {
-                  "txt": "🟢 anwesend",
-                  "an": true
-                },
-                {
-                  "txt": "🔴 abwesend",
-                  "an": false
-                }
-              ]
-            }
-          },
-          "toasts": [
-            "✓ Noch nicht bestätigt",
-            "✓ Durchgeführt",
-            "Gespeichert — im Verlauf dokumentiert"
-          ],
-          "dauer_s": 3.7,
-          "hinweis": "« 🔒 Kontrolle abschließen » n'est PAS joué : il verrouille les Ist-Zeiten et les présences vers le Lohn (PraesenzKontrolle.jsx:212-218). La même porte (`entscheiden` → kontrolleRepository.setzen) est exercée par « ✓ Situation bestätigen ».",
-          "verlauf": null,
-          "ist_urteil": {
-            "gemessen": false,
-            "grund": "les Ist-Zeiten de « M03 Camille Perrin » étaient déjà celles du plan : la recette n'a rien écrit, donc elle ne prouve rien de `state:ist` ce tour-ci. Le verdict porte sur la décision de contrôle seule.",
-            "vorher": {
-              "text": "±0:00",
-              "klasse": "wchip green",
-              "leer": false
-            }
-          }
-        },
-        "geste:BE|einsatzleiter|einsatzleiter-praesenz-kontrolle": {
-          "statut": "PASS",
-          "lu": {
-            "woche": "Montag 05.10 – Sonntag 11.10.2026",
-            "karte": {
-              "baustelle": "VT2609-B01 Frankfurt",
-              "tag": "Mo 05.10.26"
-            },
-            "schritte": {
-              "karte": {
-                "baustelle": "VT2609-B01 Frankfurt",
-                "tag": "Mo 05.10.26",
-                "status": "VOM SAKRA GEMELDET"
-              },
-              "person": "M03 Camille Perrin",
-              "soll": {
-                "von": "13:00",
-                "bis": "19:00",
-                "roh": "13:00–19:00"
-              },
-              "differenz_vorher": {
-                "text": "±0:00",
-                "klasse": "wchip green",
-                "leer": false
-              },
-              "ist_geschrieben": false,
-              "anwesend": {
-                "ok": true,
-                "text": "🟢 anwesend"
-              },
-              "bestaetigen": {
-                "ok": true,
-                "text": "✓ Situation bestätigen",
-                "alle": [
-                  "✓ Situation bestätigen",
-                  "🔒 Kontrolle abschließen"
-                ]
-              }
-            },
-            "vorher": {
-              "status": "VOM SAKRA GEMELDET",
-              "klasse": "wchip blue",
-              "zeile": {
-                "name": "M03 Camille Perrin",
-                "soll": "13:00–19:00",
-                "ist": {
-                  "von": "13:00",
-                  "bis": "19:00"
-                },
-                "status": "FEIERABEND"
-              }
-            },
-            "nachher": {
-              "status": "VOM EINSATZLEITER BESTÄTIGT",
-              "klasse": "wchip green",
-              "kopf": "VT2609-B01 Frankfurt Mo 05.10.26 VOM EINSATZLEITER BESTÄTIGT p-rolle-einsatzleiter@josan-test.invalid · 07.10.2026, 10:10",
-              "bilanz": "geplant: 1 · Ersatz: 0 · abwesend: 0 · mit Ist-Zeit: 1",
-              "aktionen": [
-                "✓ Situation bestätigen",
-                "🔒 Kontrolle abschließen",
-                "↩ wieder öffnen"
-              ],
-              "wieder_oeffnen_da": true,
-              "zeile": {
-                "name": "M03 Camille Perrin",
-                "soll": "13:00–19:00",
-                "felder_im_dom": {
-                  "von": "13:00",
-                  "bis": "19:00"
-                },
-                "differenz": "±0:00",
-                "differenzKlasse": "wchip green",
-                "differenzLeer": false,
-                "status": "ANWESEND",
-                "anw": [
-                  {
-                    "txt": "🟢 anwesend",
-                    "an": true
-                  },
-                  {
-                    "txt": "🔴 abwesend",
-                    "an": false
-                  }
-                ]
-              }
-            },
-            "toasts": [
-              "✓ Noch nicht bestätigt",
-              "✓ Durchgeführt",
-              "Gespeichert — im Verlauf dokumentiert"
-            ],
-            "dauer_s": 3.7,
-            "hinweis": "« 🔒 Kontrolle abschließen » n'est PAS joué : il verrouille les Ist-Zeiten et les présences vers le Lohn (PraesenzKontrolle.jsx:212-218). La même porte (`entscheiden` → kontrolleRepository.setzen) est exercée par « ✓ Situation bestätigen ».",
-            "verlauf": null,
-            "ist_urteil": {
-              "gemessen": false,
-              "grund": "les Ist-Zeiten de « M03 Camille Perrin » étaient déjà celles du plan : la recette n'a rien écrit, donc elle ne prouve rien de `state:ist` ce tour-ci. Le verdict porte sur la décision de contrôle seule.",
-              "vorher": {
-                "text": "±0:00",
-                "klasse": "wchip green",
-                "leer": false
-              }
-            }
-          },
-          "grund": "",
-          "be": [
-            "einsatzleiter-praesenz-kontrolle"
-          ]
-        },
         "be_el3_klaerung_ln_vorher": {
           "da": true,
-          "titel": "KLÄRUNGEN DES LN-MANAGEMENTS (4)",
+          "titel": "KLÄRUNGEN DES LN-MANAGEMENTS (1)",
           "panels": [
             {
               "i": 0,
               "kopf": "🚧 VT2609-B01 Frankfurt · LN-Management · 07.10., 08:00",
-              "text": "🚧 VT2609-B01 Frankfurt · LN-Management · 07.10., 08:00 ❓ Sonde VT2609 (mise au point) — VT2609-B01 Frankfurt 07.10.26 : présence de M01 Jonas Weber confirmée ? 💬 Antworten",
-              "knoepfe": [
-                {
-                  "txt": "💬 Antworten",
-                  "kl": "btn-mini no-print"
-                }
-              ],
-              "editor": false
-            },
-            {
-              "i": 1,
-              "kopf": "🚧 VT2609-B01 Frankfurt · LN-Management · 07.10., 08:00",
-              "text": "🚧 VT2609-B01 Frankfurt · LN-Management · 07.10., 08:00 ❓ Sonde VT2609 (mise au point) — VT2609-B01 Frankfurt 07.10.26 : présence de M01 Jonas Weber confirmée ? 💬 Antworten",
-              "knoepfe": [
-                {
-                  "txt": "💬 Antworten",
-                  "kl": "btn-mini no-print"
-                }
-              ],
-              "editor": false
-            },
-            {
-              "i": 2,
-              "kopf": "🚧 VT2609-B05 Darmstadt · LN-Management · 28.09., 08:00",
-              "text": "🚧 VT2609-B05 Darmstadt · LN-Management · 28.09., 08:00 ❓ Sonde VT2609 (mise au point) — VT2609-B05 Darmstadt 24.09.26 : présence de M01 Jonas Weber confirmée ? 💬 Antworten",
-              "knoepfe": [
-                {
-                  "txt": "💬 Antworten",
-                  "kl": "btn-mini no-print"
-                }
-              ],
-              "editor": false
-            },
-            {
-              "i": 3,
-              "kopf": "🚧 VT2609-B01 Frankfurt · LN-Management · 07.10., 08:00",
+              "frage": "❓ Sonde VT2609 (mise au point) — VT2609-B01 Frankfurt 07.10.26 : présence de M01 Jonas Weber confirmée ?",
               "text": "🚧 VT2609-B01 Frankfurt · LN-Management · 07.10., 08:00 ❓ Sonde VT2609 (mise au point) — VT2609-B01 Frankfurt 07.10.26 : présence de M01 Jonas Weber confirmée ? 💬 Antworten",
               "knoepfe": [
                 {
@@ -3040,41 +686,47 @@
         },
         "be_el3_klaerung_ln_nachher": {
           "woche": "Montag 05.10 – Sonntag 11.10.2026",
-          "abschnitt_vorher": "KLÄRUNGEN DES LN-MANAGEMENTS (4)",
+          "abschnitt_vorher": "KLÄRUNGEN DES LN-MANAGEMENTS (1)",
           "panel": {
             "kopf": "🚧 VT2609-B01 Frankfurt · LN-Management · 07.10., 08:00",
+            "frage": "❓ Sonde VT2609 (mise au point) — VT2609-B01 Frankfurt 07.10.26 : présence de M01 Jonas Weber confirmée ?",
             "text": "🚧 VT2609-B01 Frankfurt · LN-Management · 07.10., 08:00 ❓ Sonde VT2609 (mise au point) — VT2609-B01 Frankfurt 07.10.26 : présence de M01 Jonas Weber confirmée ? 💬 Antworten"
           },
-          "antwort": "VT2609 · Bloc BE — Funktionsprüfung am Bildschirm — die Nacht war durchgehend besetzt; die Ist-Zeiten stehen in der Präsenz-Kontrolle.",
-          "abschnitt_nachher": "KLÄRUNGEN DES LN-MANAGEMENTS (3)",
-          "offen_vorher": 4,
-          "offen_nachher": 3,
-          "toasts": [
-            "Beantwortet — das LN-Management ist benachrichtigt."
-          ],
-          "dauer_s": 47.3,
+          "gleiche_vorher": 1,
+          "gleiche_nachher": 0,
+          "antwort": "VT2609 · Bloc BE · einsatzleiter-3 · 2026-10-07 — Funktionsprüfung am Bildschirm — die Nacht war durchgehend besetzt; die Ist-Zeiten stehen in der Präsenz-Kontrolle.",
+          "abschnitt_nachher": null,
+          "offen_vorher": 1,
+          "offen_nachher": 0,
+          "toast_beantwortet": null,
+          "toasts": [],
+          "dauer_s": 0.9,
+          "hinweis": "la Klärung passe « beantwortet » (ln/klaerung.js:99-100), pas « abgeschlossen » ; son statut et la réponse se relisent chez le LN-Management, cet écran ne rend que les « offen » (DurchfuehrungBoard.jsx:73).",
           "verlauf": null
         },
         "geste:BE|einsatzleiter|einsatzleiter-durch-klaerung-ln": {
-          "statut": "FAIL",
+          "statut": "PASS",
           "lu": {
             "woche": "Montag 05.10 – Sonntag 11.10.2026",
-            "abschnitt_vorher": "KLÄRUNGEN DES LN-MANAGEMENTS (4)",
+            "abschnitt_vorher": "KLÄRUNGEN DES LN-MANAGEMENTS (1)",
             "panel": {
               "kopf": "🚧 VT2609-B01 Frankfurt · LN-Management · 07.10., 08:00",
+              "frage": "❓ Sonde VT2609 (mise au point) — VT2609-B01 Frankfurt 07.10.26 : présence de M01 Jonas Weber confirmée ?",
               "text": "🚧 VT2609-B01 Frankfurt · LN-Management · 07.10., 08:00 ❓ Sonde VT2609 (mise au point) — VT2609-B01 Frankfurt 07.10.26 : présence de M01 Jonas Weber confirmée ? 💬 Antworten"
             },
-            "antwort": "VT2609 · Bloc BE — Funktionsprüfung am Bildschirm — die Nacht war durchgehend besetzt; die Ist-Zeiten stehen in der Präsenz-Kontrolle.",
-            "abschnitt_nachher": "KLÄRUNGEN DES LN-MANAGEMENTS (3)",
-            "offen_vorher": 4,
-            "offen_nachher": 3,
-            "toasts": [
-              "Beantwortet — das LN-Management ist benachrichtigt."
-            ],
-            "dauer_s": 47.3,
+            "gleiche_vorher": 1,
+            "gleiche_nachher": 0,
+            "antwort": "VT2609 · Bloc BE · einsatzleiter-3 · 2026-10-07 — Funktionsprüfung am Bildschirm — die Nacht war durchgehend besetzt; die Ist-Zeiten stehen in der Präsenz-Kontrolle.",
+            "abschnitt_nachher": null,
+            "offen_vorher": 1,
+            "offen_nachher": 0,
+            "toast_beantwortet": null,
+            "toasts": [],
+            "dauer_s": 0.9,
+            "hinweis": "la Klärung passe « beantwortet » (ln/klaerung.js:99-100), pas « abgeschlossen » ; son statut et la réponse se relisent chez le LN-Management, cet écran ne rend que les « offen » (DurchfuehrungBoard.jsx:73).",
             "verlauf": null
           },
-          "grund": "la Klärung « 🚧 VT2609-B01 Frankfurt · LN-Management · 07.10., 08:00 » est encore ouverte 47.3 s après l'envoi de la réponse (la section se relit « KLÄRUNGEN DES LN-MANAGEMENTS (3) ») · l'écran a répondu : « Beantwortet — das LN-Management ist benachrichtigt. »",
+          "grund": "",
           "be": [
             "einsatzleiter-durch-klaerung-ln"
           ]
@@ -3084,7 +736,6 @@
           "abschnitte": [
             "✔ ABSCHLUSS — 100 % vollständig",
             "≠ WAS ANDERS WAR (0)",
-            "❓ KLÄRUNGEN DES LN-MANAGEMENTS (3)",
             "✓ DURCHFÜHRUNG DER SCHICHTEN",
             "📋 BEENDETE SCHICHTEN (13)",
             "⚖ PRÄSENZ-KONTROLLE — PLAN ⇄ REALITÄT"
@@ -3097,561 +748,15 @@
             "abschnitte": [
               "✔ ABSCHLUSS — 100 % vollständig",
               "≠ WAS ANDERS WAR (0)",
-              "❓ KLÄRUNGEN DES LN-MANAGEMENTS (3)",
               "✓ DURCHFÜHRUNG DER SCHICHTEN",
               "📋 BEENDETE SCHICHTEN (13)",
               "⚖ PRÄSENZ-KONTROLLE — PLAN ⇄ REALITÄT"
             ],
             "woche": "Montag 05.10 – Sonntag 11.10.2026"
           },
-          "grund": "aucune section « KLÄRUNGEN DES LOHNBÜROS » sur l'écran Durchführung de la semaine du 2026-10-07 : elle ne se rend que sous `darf && lohnFragen.length > 0`, et `lohnFragen` ne garde que les cas au statut « Frage gesendet » (DurchfuehrungBoard.jsx:78 et 412). L'Einsatzleitung n'a aucune porte pour ouvrir un tel cas : il est posé depuis le module Lohn, onglet « Klärung », par le Lohnbüro (src/modules/lohn/klaerung.js), et cet onglet lui est fermé (nurSuivi, LohnBereich.jsx:1471). Précondition à fabriquer par le pupitre : un cas Lohn-Klärung envoyé sous le profil « lohn » vers l'Einsatzleitung. Sections lues à l'écran : ✔ ABSCHLUSS — 100 % vollständig · ≠ WAS ANDERS WAR (0) · ❓ KLÄRUNGEN DES LN-MANAGEMENTS (3) · ✓ DURCHFÜHRUNG DER SCHICHTEN · 📋 BEENDETE SCHICHTEN (13) · ⚖ PRÄSENZ-KONTROLLE — PLAN ⇄ REALITÄT",
+          "grund": "aucune section « KLÄRUNGEN DES LOHNBÜROS » sur l'écran Durchführung de la semaine du 2026-10-07 : elle ne se rend que sous `darf && lohnFragen.length > 0`, et `lohnFragen` ne garde que les cas au statut « Frage gesendet » (DurchfuehrungBoard.jsx:78 et 412). L'Einsatzleitung n'a aucune porte pour ouvrir un tel cas : il est posé depuis le module Lohn, onglet « Klärung », par le Lohnbüro (src/modules/lohn/klaerung.js), et cet onglet lui est fermé (nurSuivi, LohnBereich.jsx:1471). Précondition à fabriquer par le pupitre : un cas Lohn-Klärung envoyé sous le profil « lohn » vers l'Einsatzleitung. Sections lues à l'écran : ✔ ABSCHLUSS — 100 % vollständig · ≠ WAS ANDERS WAR (0) · ✓ DURCHFÜHRUNG DER SCHICHTEN · 📋 BEENDETE SCHICHTEN (13) · ⚖ PRÄSENZ-KONTROLLE — PLAN ⇄ REALITÄT",
           "be": [
             "einsatzleiter-durch-klaerung-lohn"
-          ]
-        },
-        "navi_wahl_kommunikation_antr_ge": {
-          "wo": "data-view",
-          "imGruppe": 6,
-          "imMenu": 31
-        },
-        "be_el3_antraege_vorher": [
-          {
-            "g": "OFFEN (4)",
-            "ic": "🤒",
-            "t": "M02 Emre Kaya · Krankmeldung (AU)",
-            "e": true
-          },
-          {
-            "g": "OFFEN (4)",
-            "ic": "🤒",
-            "t": "M06 Andrei Popescu · Krankmeldung (AU)",
-            "e": true
-          },
-          {
-            "g": "OFFEN (4)",
-            "ic": "🤒",
-            "t": "M11 Sarah Collins · Krankmeldung (AU)",
-            "e": true
-          },
-          {
-            "g": "OFFEN (4)",
-            "ic": "🤒",
-            "t": "M05 Lukas Brandt · Krankmeldung (AU)",
-            "e": true
-          },
-          {
-            "g": "GENEHMIGT (30)",
-            "ic": "🤒",
-            "t": "M10 Tobias Reim · Krankmeldung (AU)",
-            "e": false
-          },
-          {
-            "g": "GENEHMIGT (30)",
-            "ic": "🤒",
-            "t": "M06 Andrei Popescu · Krankmeldung (AU)",
-            "e": false
-          },
-          {
-            "g": "GENEHMIGT (30)",
-            "ic": "🏖",
-            "t": "M15 Burak Şahin · Urlaub / Abwesenheit",
-            "e": false
-          },
-          {
-            "g": "GENEHMIGT (30)",
-            "ic": "🤒",
-            "t": "M05 Lukas Brandt · Krankmeldung (AU)",
-            "e": false
-          },
-          {
-            "g": "GENEHMIGT (30)",
-            "ic": "🤒",
-            "t": "M07 Kamil Nowak · Krankmeldung (AU)",
-            "e": false
-          },
-          {
-            "g": "GENEHMIGT (30)",
-            "ic": "🤒",
-            "t": "M11 Sarah Collins · Krankmeldung (AU)",
-            "e": false
-          },
-          {
-            "g": "GENEHMIGT (30)",
-            "ic": "🤒",
-            "t": "M14 Stefan Huber · Krankmeldung (AU)",
-            "e": false
-          },
-          {
-            "g": "GENEHMIGT (30)",
-            "ic": "🤒",
-            "t": "M15 Burak Şahin · Krankmeldung (AU)",
-            "e": false
-          },
-          {
-            "g": "GENEHMIGT (30)",
-            "ic": "🤒",
-            "t": "M02 Emre Kaya · Krankmeldung (AU)",
-            "e": false
-          },
-          {
-            "g": "GENEHMIGT (30)",
-            "ic": "🤒",
-            "t": "M08 Léa Martin · Krankmeldung (AU)",
-            "e": false
-          },
-          {
-            "g": "GENEHMIGT (30)",
-            "ic": "🤒",
-            "t": "M09 Mehmet Yıldız · Krankmeldung (AU)",
-            "e": false
-          },
-          {
-            "g": "GENEHMIGT (30)",
-            "ic": "🤒",
-            "t": "M12 Ioana Dumitru · Krankmeldung (AU)",
-            "e": false
-          },
-          {
-            "g": "GENEHMIGT (30)",
-            "ic": "🤒",
-            "t": "M01 Jonas Weber · Krankmeldung (AU)",
-            "e": false
-          },
-          {
-            "g": "GENEHMIGT (30)",
-            "ic": "🤒",
-            "t": "M03 Camille Perrin · Krankmeldung (AU)",
-            "e": false
-          },
-          {
-            "g": "GENEHMIGT (30)",
-            "ic": "🤒",
-            "t": "M13 Piotr Zieliński · Krankmeldung (AU)",
-            "e": false
-          },
-          {
-            "g": "GENEHMIGT (30)",
-            "ic": "🏖",
-            "t": "M01 Jonas Weber · Urlaub / Abwesenheit",
-            "e": false
-          },
-          {
-            "g": "GENEHMIGT (30)",
-            "ic": "🏖",
-            "t": "M02 Emre Kaya · Urlaub / Abwesenheit",
-            "e": false
-          },
-          {
-            "g": "GENEHMIGT (30)",
-            "ic": "🤒",
-            "t": "M04 Oliver Grant · Krankmeldung (AU)",
-            "e": false
-          },
-          {
-            "g": "GENEHMIGT (30)",
-            "ic": "🏖",
-            "t": "M06 Andrei Popescu · Urlaub / Abwesenheit",
-            "e": false
-          },
-          {
-            "g": "GENEHMIGT (30)",
-            "ic": "🏖",
-            "t": "M07 Kamil Nowak · Urlaub / Abwesenheit",
-            "e": false
-          },
-          {
-            "g": "GENEHMIGT (30)",
-            "ic": "🏖",
-            "t": "M08 Léa Martin · Urlaub / Abwesenheit",
-            "e": false
-          },
-          {
-            "g": "GENEHMIGT (30)",
-            "ic": "🏖",
-            "t": "M09 Mehmet Yıldız · Urlaub / Abwesenheit",
-            "e": false
-          },
-          {
-            "g": "GENEHMIGT (30)",
-            "ic": "🏖",
-            "t": "M10 Tobias Reim · Urlaub / Abwesenheit",
-            "e": false
-          },
-          {
-            "g": "GENEHMIGT (30)",
-            "ic": "🏖",
-            "t": "M11 Sarah Collins · Urlaub / Abwesenheit",
-            "e": false
-          },
-          {
-            "g": "GENEHMIGT (30)",
-            "ic": "🏖",
-            "t": "M12 Ioana Dumitru · Urlaub / Abwesenheit",
-            "e": false
-          },
-          {
-            "g": "GENEHMIGT (30)",
-            "ic": "🏖",
-            "t": "M13 Piotr Zieliński · Urlaub / Abwesenheit",
-            "e": false
-          }
-        ],
-        "be_el3_antrag_krank": {
-          "schritte": {},
-          "zeile": {
-            "gruppe": "OFFEN (4)",
-            "titel": "M02 Emre Kaya · Krankmeldung (AU)",
-            "meta": "24.9.2026 · 2026-09-24 → 2026-09-24",
-            "detail": "Krank 2026-09-24",
-            "pill": ""
-          },
-          "geklickt": "Bestätigen",
-          "nachher": {
-            "gruppe": "GENEHMIGT (31)",
-            "pill": "GENEHMIGT",
-            "pillKlasse": "stpill g",
-            "entscheidbar": false,
-            "links": [
-              "→ ablehnen",
-              "→ stornieren",
-              "→ offen"
-            ]
-          },
-          "gruppen": [
-            "OFFEN (3)",
-            "GENEHMIGT (31)"
-          ],
-          "toasts": [
-            "Antrag genehmigt"
-          ],
-          "dauer_s": 1.1,
-          "verlauf": null
-        },
-        "geste:BE|einsatzleiter|einsatzleiter-antr-krank-decider": {
-          "statut": "PASS",
-          "lu": {
-            "schritte": {},
-            "zeile": {
-              "gruppe": "OFFEN (4)",
-              "titel": "M02 Emre Kaya · Krankmeldung (AU)",
-              "meta": "24.9.2026 · 2026-09-24 → 2026-09-24",
-              "detail": "Krank 2026-09-24",
-              "pill": ""
-            },
-            "geklickt": "Bestätigen",
-            "nachher": {
-              "gruppe": "GENEHMIGT (31)",
-              "pill": "GENEHMIGT",
-              "pillKlasse": "stpill g",
-              "entscheidbar": false,
-              "links": [
-                "→ ablehnen",
-                "→ stornieren",
-                "→ offen"
-              ]
-            },
-            "gruppen": [
-              "OFFEN (3)",
-              "GENEHMIGT (31)"
-            ],
-            "toasts": [
-              "Antrag genehmigt"
-            ],
-            "dauer_s": 1.1,
-            "verlauf": null
-          },
-          "grund": "",
-          "be": [
-            "einsatzleiter-antr-krank-decider"
-          ]
-        },
-        "be_el3_antrag_urlaub_lesung": {
-          "bandeau": "Einsatzleiter-Zugriff: nur Urlaub / Abwesenheit und Krankmeldungen (inkl. AU-Download & Entscheidung). Vorschüsse und Gespräche bearbeitet die Chefin.",
-          "alle_hinweise": [
-            "Einsatzleiter-Zugriff: nur Urlaub / Abwesenheit und Krankmeldungen (inkl. AU-Download & Entscheidung). Vorschüsse und Gespräche bearbeitet die Chefin.",
-            "Bestätigte Krankmeldungen und genehmigte Urlaube fließen automatisch in die Planung ein: Abwesende werden bei der Zuweisung markiert und im Cockpit gewarnt.",
-            "Eigener Tausch-Bereich — zuständig ist die Einsatzleitung.",
-            "Eigener Vorschuss-Bereich — die Entscheidung treffen Geschäftsführung oder Teamleiter.",
-            "Keine offenen Vorschüsse.",
-            "„Ich bin vor Ort“ der Mitarbeiter — die Pünktlichkeit fließt in die objektive Note ein.",
-            "Noch keine Check-ins."
-          ],
-          "gruppen": [
-            "OFFEN (3)",
-            "GENEHMIGT (31)"
-          ],
-          "urlaube": [
-            {
-              "gruppe": "GENEHMIGT (31)",
-              "titel": "M15 Burak Şahin · Urlaub / Abwesenheit",
-              "meta": "28.9.2026 · 2026-09-28 → 2026-09-28",
-              "pill": "GENEHMIGT",
-              "entscheidbar": false,
-              "links": [],
-              "hinweis": "",
-              "knoepfe": []
-            },
-            {
-              "gruppe": "GENEHMIGT (31)",
-              "titel": "M01 Jonas Weber · Urlaub / Abwesenheit",
-              "meta": "5.10.2026 · 2026-10-05 → 2026-10-05",
-              "pill": "GENEHMIGT",
-              "entscheidbar": false,
-              "links": [],
-              "hinweis": "",
-              "knoepfe": []
-            },
-            {
-              "gruppe": "GENEHMIGT (31)",
-              "titel": "M02 Emre Kaya · Urlaub / Abwesenheit",
-              "meta": "5.10.2026 · 2026-10-05 → 2026-10-05",
-              "pill": "GENEHMIGT",
-              "entscheidbar": false,
-              "links": [],
-              "hinweis": "",
-              "knoepfe": []
-            },
-            {
-              "gruppe": "GENEHMIGT (31)",
-              "titel": "M06 Andrei Popescu · Urlaub / Abwesenheit",
-              "meta": "5.10.2026 · 2026-10-05 → 2026-10-05",
-              "pill": "GENEHMIGT",
-              "entscheidbar": false,
-              "links": [],
-              "hinweis": "",
-              "knoepfe": []
-            },
-            {
-              "gruppe": "GENEHMIGT (31)",
-              "titel": "M07 Kamil Nowak · Urlaub / Abwesenheit",
-              "meta": "5.10.2026 · 2026-10-05 → 2026-10-05",
-              "pill": "GENEHMIGT",
-              "entscheidbar": false,
-              "links": [],
-              "hinweis": "",
-              "knoepfe": []
-            },
-            {
-              "gruppe": "GENEHMIGT (31)",
-              "titel": "M08 Léa Martin · Urlaub / Abwesenheit",
-              "meta": "5.10.2026 · 2026-10-05 → 2026-10-05",
-              "pill": "GENEHMIGT",
-              "entscheidbar": false,
-              "links": [],
-              "hinweis": "",
-              "knoepfe": []
-            },
-            {
-              "gruppe": "GENEHMIGT (31)",
-              "titel": "M09 Mehmet Yıldız · Urlaub / Abwesenheit",
-              "meta": "5.10.2026 · 2026-10-05 → 2026-10-05",
-              "pill": "GENEHMIGT",
-              "entscheidbar": false,
-              "links": [],
-              "hinweis": "",
-              "knoepfe": []
-            },
-            {
-              "gruppe": "GENEHMIGT (31)",
-              "titel": "M10 Tobias Reim · Urlaub / Abwesenheit",
-              "meta": "5.10.2026 · 2026-10-05 → 2026-10-05",
-              "pill": "GENEHMIGT",
-              "entscheidbar": false,
-              "links": [],
-              "hinweis": "",
-              "knoepfe": []
-            },
-            {
-              "gruppe": "GENEHMIGT (31)",
-              "titel": "M11 Sarah Collins · Urlaub / Abwesenheit",
-              "meta": "5.10.2026 · 2026-10-05 → 2026-10-05",
-              "pill": "GENEHMIGT",
-              "entscheidbar": false,
-              "links": [],
-              "hinweis": "",
-              "knoepfe": []
-            },
-            {
-              "gruppe": "GENEHMIGT (31)",
-              "titel": "M12 Ioana Dumitru · Urlaub / Abwesenheit",
-              "meta": "5.10.2026 · 2026-10-05 → 2026-10-05",
-              "pill": "GENEHMIGT",
-              "entscheidbar": false,
-              "links": [],
-              "hinweis": "",
-              "knoepfe": []
-            }
-          ],
-          "tausch_in_dieser_liste": 0,
-          "vorschuss_in_dieser_liste": 0,
-          "tausch_hinweis": "`sees()` (App.jsx:8258) écarte « tausch » et « vorschuss » de cette liste : ils vivent dans la section dédiée SonstigeAntraegeBereich, rendue juste en dessous (App.jsx:3354).",
-          "krank_entscheidbar": 3,
-          "seite": "Einsatzleiter-Zugriff: nur Urlaub / Abwesenheit und Krankmeldungen (inkl. AU-Download & Entscheidung). Vorschüsse und Gespräche bearbeitet die Chefin. ☎ TELEFONISCH GEMELDET — ABSENZ ERFASSEN Jemand ruft an (krank, verhindert)? Hier erfasst das Büro die Abwesenheit von–bis. Krankmeldungen gelten sofort (auch Einsatzleitung); Urlaub gilt sofort bei GF/Teamleiter — sonst wartet er als offener Antrag. Der Mitarbeiter wird in seinen Mitteilungen informiert. ☎ Abwesenheit erfassen ! OFFEN (3) 🤒 M06 "
-        },
-        "geste:BE|einsatzleiter|einsatzleiter-antr-urlaub-voir": {
-          "statut": "PASS",
-          "lu": {
-            "bandeau": "Einsatzleiter-Zugriff: nur Urlaub / Abwesenheit und Krankmeldungen (inkl. AU-Download & Entscheidung). Vorschüsse und Gespräche bearbeitet die Chefin.",
-            "alle_hinweise": [
-              "Einsatzleiter-Zugriff: nur Urlaub / Abwesenheit und Krankmeldungen (inkl. AU-Download & Entscheidung). Vorschüsse und Gespräche bearbeitet die Chefin.",
-              "Bestätigte Krankmeldungen und genehmigte Urlaube fließen automatisch in die Planung ein: Abwesende werden bei der Zuweisung markiert und im Cockpit gewarnt.",
-              "Eigener Tausch-Bereich — zuständig ist die Einsatzleitung.",
-              "Eigener Vorschuss-Bereich — die Entscheidung treffen Geschäftsführung oder Teamleiter.",
-              "Keine offenen Vorschüsse.",
-              "„Ich bin vor Ort“ der Mitarbeiter — die Pünktlichkeit fließt in die objektive Note ein.",
-              "Noch keine Check-ins."
-            ],
-            "gruppen": [
-              "OFFEN (3)",
-              "GENEHMIGT (31)"
-            ],
-            "urlaube": [
-              {
-                "gruppe": "GENEHMIGT (31)",
-                "titel": "M15 Burak Şahin · Urlaub / Abwesenheit",
-                "meta": "28.9.2026 · 2026-09-28 → 2026-09-28",
-                "pill": "GENEHMIGT",
-                "entscheidbar": false,
-                "links": [],
-                "hinweis": "",
-                "knoepfe": []
-              },
-              {
-                "gruppe": "GENEHMIGT (31)",
-                "titel": "M01 Jonas Weber · Urlaub / Abwesenheit",
-                "meta": "5.10.2026 · 2026-10-05 → 2026-10-05",
-                "pill": "GENEHMIGT",
-                "entscheidbar": false,
-                "links": [],
-                "hinweis": "",
-                "knoepfe": []
-              },
-              {
-                "gruppe": "GENEHMIGT (31)",
-                "titel": "M02 Emre Kaya · Urlaub / Abwesenheit",
-                "meta": "5.10.2026 · 2026-10-05 → 2026-10-05",
-                "pill": "GENEHMIGT",
-                "entscheidbar": false,
-                "links": [],
-                "hinweis": "",
-                "knoepfe": []
-              },
-              {
-                "gruppe": "GENEHMIGT (31)",
-                "titel": "M06 Andrei Popescu · Urlaub / Abwesenheit",
-                "meta": "5.10.2026 · 2026-10-05 → 2026-10-05",
-                "pill": "GENEHMIGT",
-                "entscheidbar": false,
-                "links": [],
-                "hinweis": "",
-                "knoepfe": []
-              },
-              {
-                "gruppe": "GENEHMIGT (31)",
-                "titel": "M07 Kamil Nowak · Urlaub / Abwesenheit",
-                "meta": "5.10.2026 · 2026-10-05 → 2026-10-05",
-                "pill": "GENEHMIGT",
-                "entscheidbar": false,
-                "links": [],
-                "hinweis": "",
-                "knoepfe": []
-              },
-              {
-                "gruppe": "GENEHMIGT (31)",
-                "titel": "M08 Léa Martin · Urlaub / Abwesenheit",
-                "meta": "5.10.2026 · 2026-10-05 → 2026-10-05",
-                "pill": "GENEHMIGT",
-                "entscheidbar": false,
-                "links": [],
-                "hinweis": "",
-                "knoepfe": []
-              },
-              {
-                "gruppe": "GENEHMIGT (31)",
-                "titel": "M09 Mehmet Yıldız · Urlaub / Abwesenheit",
-                "meta": "5.10.2026 · 2026-10-05 → 2026-10-05",
-                "pill": "GENEHMIGT",
-                "entscheidbar": false,
-                "links": [],
-                "hinweis": "",
-                "knoepfe": []
-              },
-              {
-                "gruppe": "GENEHMIGT (31)",
-                "titel": "M10 Tobias Reim · Urlaub / Abwesenheit",
-                "meta": "5.10.2026 · 2026-10-05 → 2026-10-05",
-                "pill": "GENEHMIGT",
-                "entscheidbar": false,
-                "links": [],
-                "hinweis": "",
-                "knoepfe": []
-              },
-              {
-                "gruppe": "GENEHMIGT (31)",
-                "titel": "M11 Sarah Collins · Urlaub / Abwesenheit",
-                "meta": "5.10.2026 · 2026-10-05 → 2026-10-05",
-                "pill": "GENEHMIGT",
-                "entscheidbar": false,
-                "links": [],
-                "hinweis": "",
-                "knoepfe": []
-              },
-              {
-                "gruppe": "GENEHMIGT (31)",
-                "titel": "M12 Ioana Dumitru · Urlaub / Abwesenheit",
-                "meta": "5.10.2026 · 2026-10-05 → 2026-10-05",
-                "pill": "GENEHMIGT",
-                "entscheidbar": false,
-                "links": [],
-                "hinweis": "",
-                "knoepfe": []
-              }
-            ],
-            "tausch_in_dieser_liste": 0,
-            "vorschuss_in_dieser_liste": 0,
-            "tausch_hinweis": "`sees()` (App.jsx:8258) écarte « tausch » et « vorschuss » de cette liste : ils vivent dans la section dédiée SonstigeAntraegeBereich, rendue juste en dessous (App.jsx:3354).",
-            "krank_entscheidbar": 3,
-            "seite": "Einsatzleiter-Zugriff: nur Urlaub / Abwesenheit und Krankmeldungen (inkl. AU-Download & Entscheidung). Vorschüsse und Gespräche bearbeitet die Chefin. ☎ TELEFONISCH GEMELDET — ABSENZ ERFASSEN Jemand ruft an (krank, verhindert)? Hier erfasst das Büro die Abwesenheit von–bis. Krankmeldungen gelten sofort (auch Einsatzleitung); Urlaub gilt sofort bei GF/Teamleiter — sonst wartet er als offener Antrag. Der Mitarbeiter wird in seinen Mitteilungen informiert. ☎ Abwesenheit erfassen ! OFFEN (3) 🤒 M06 "
-          },
-          "grund": "",
-          "be": [
-            "einsatzleiter-antr-urlaub-voir"
-          ]
-        },
-        "geste:BE|einsatzleiter|einsatzleiter-antr-telephonique": {
-          "statut": "PASS",
-          "lu": {
-            "mitarbeiter": "M15 Burak Şahin",
-            "art": "krank",
-            "von": "2026-10-12",
-            "bis": "2026-10-13",
-            "notiz": "VT2609-BE-EL4 telefonisch",
-            "toast": "Erfasst — gilt sofort und fließt in die Planung ein",
-            "ligne": "🤒 M15 Burak Şahin · Krankmeldung (AU) telefonisch gemeldet — erfasst von Einsatzleitung · VT2609-BE-EL4 telefonisch 7.10.2026 · 2026-10-12 → 2026-10-13 GENEHMIGT → ablehnen → stornieren → offen",
-            "groupe": "GENEHMIGT (32)",
-            "essais": [
-              {
-                "maId": "m15",
-                "nom": "M15 Burak Şahin",
-                "champs": {
-                  "mitarbeiter": "M15 Burak Şahin",
-                  "art": "krank",
-                  "von": true,
-                  "bis": true,
-                  "notiz": true
-                },
-                "formulaire_ferme": true,
-                "toast": {
-                  "texte": "Erfasst — gilt sofort und fließt in die Planung ein",
-                  "typ": "ok"
-                },
-                "motif_du_refus": null
-              }
-            ]
-          },
-          "grund": "",
-          "be": [
-            "einsatzleiter-antr-telephonique"
           ]
         },
         "navi_wahl_kommunikation_abwesenheiten": {
@@ -3659,95 +764,10 @@
           "imGruppe": 6,
           "imMenu": 31
         },
-        "geste:BE|einsatzleiter|einsatzleiter-antr-au-fehlt": {
-          "statut": "PASS",
-          "lu": {
-            "titre": "KRANKMELDUNG OHNE AU-BESCHEINIGUNG (17)",
-            "lignes": [
-              {
-                "texte": "🤒 M02 Emre Kaya · 24.09.26 – 24.09.26 · 13 Tage ohne AU ERINNERT · 7 TAGE 📎 AU nachreichen",
-                "porte_de_depot": true
-              },
-              {
-                "texte": "🤒 M10 Tobias Reim · 25.09.26 – 25.09.26 · 12 Tage ohne AU ERINNERT · 7 TAGE 📎 AU nachreichen",
-                "porte_de_depot": true
-              },
-              {
-                "texte": "🤒 M06 Andrei Popescu · 28.09.26 – 28.09.26 · 9 Tage ohne AU ERINNERT · 7 TAGE 📎 AU nachreichen",
-                "porte_de_depot": true
-              },
-              {
-                "texte": "🤒 M05 Lukas Brandt · 29.09.26 – 29.09.26 · 8 Tage ohne AU ERINNERT · 7 TAGE 📎 AU nachreichen",
-                "porte_de_depot": true
-              },
-              {
-                "texte": "🤒 M07 Kamil Nowak · 29.09.26 – 29.09.26 · 8 Tage ohne AU ERINNERT · 7 TAGE 📎 AU nachreichen",
-                "porte_de_depot": true
-              },
-              {
-                "texte": "🤒 M11 Sarah Collins · 29.09.26 – 29.09.26 · 8 Tage ohne AU ERINNERT · 7 TAGE 📎 AU nachreichen",
-                "porte_de_depot": true
-              },
-              {
-                "texte": "🤒 M14 Stefan Huber · 29.09.26 – 29.09.26 · 8 Tage ohne AU ERINNERT · 7 TAGE 📎 AU nachreichen",
-                "porte_de_depot": true
-              },
-              {
-                "texte": "🤒 M15 Burak Şahin · 29.09.26 – 29.09.26 · 8 Tage ohne AU ERINNERT · 7 TAGE 📎 AU nachreichen",
-                "porte_de_depot": true
-              },
-              {
-                "texte": "🤒 M02 Emre Kaya · 30.09.26 – 30.09.26 · 7 Tage ohne AU ERINNERT · 7 TAGE 📎 AU nachreichen",
-                "porte_de_depot": true
-              },
-              {
-                "texte": "🤒 M08 Léa Martin · 30.09.26 – 30.09.26 · 7 Tage ohne AU ERINNERT · 7 TAGE 📎 AU nachreichen",
-                "porte_de_depot": true
-              },
-              {
-                "texte": "🤒 M09 Mehmet Yıldız · 30.09.26 – 30.09.26 · 7 Tage ohne AU ERINNERT · 7 TAGE 📎 AU nachreichen",
-                "porte_de_depot": true
-              },
-              {
-                "texte": "🤒 M12 Ioana Dumitru · 30.09.26 – 30.09.26 · 7 Tage ohne AU ERINNERT · 7 TAGE 📎 AU nachreichen",
-                "porte_de_depot": true
-              },
-              {
-                "texte": "🤒 M01 Jonas Weber · 02.10.26 – 02.10.26 · 5 Tage ohne AU ERINNERT · 3 TAGE 📎 AU nachreichen",
-                "porte_de_depot": true
-              },
-              {
-                "texte": "🤒 M03 Camille Perrin · 02.10.26 – 02.10.26 · 5 Tage ohne AU ERINNERT · 3 TAGE 📎 AU nachreichen",
-                "porte_de_depot": true
-              },
-              {
-                "texte": "🤒 M13 Piotr Zieliński · 02.10.26 – 02.10.26 · 5 Tage ohne AU ERINNERT · 3 TAGE 📎 AU nachreichen",
-                "porte_de_depot": true
-              },
-              {
-                "texte": "🤒 M04 Oliver Grant · 05.10.26 – 05.10.26 · 2 Tage ohne AU 📎 AU nachreichen",
-                "porte_de_depot": true
-              },
-              {
-                "texte": "🤒 M15 Burak Şahin · 12.10.26 – 13.10.26 · 0 Tage ohne AU 📎 AU nachreichen",
-                "porte_de_depot": true
-              }
-            ],
-            "hinweis": "Die Krankmeldung gilt — die AU darf nachgereicht werden. Nichts wird blockiert und nichts einbehalten; erinnert wird nach 3, 7 und 14 Tagen. Diese Liste zeigt AUCH vergangene Zeiträume: ein Vorgang ohne Beleg verschwindet nicht, weil das Datum vorbei ist.",
-            "dossiers": 17,
-            "avec_porte_de_depot": 17,
-            "ligne_de_la_saisie_telefonique": "🤒 M15 Burak Şahin · 29.09.26 – 29.09.26 · 8 Tage ohne AU ERINNERT · 7 TAGE 📎 AU nachreichen",
-            "note": "la Krankmeldung posee par l ancre einsatzleiter-antr-telephonique est bien reclamee ici"
-          },
-          "grund": "",
-          "be": [
-            "einsatzleiter-antr-au-fehlt"
-          ]
-        },
         "geste:BE|einsatzleiter|einsatzleiter-freigabe-decider": {
           "statut": "BLOCKED",
           "lu": null,
-          "grund": "aucune section « ⚖ » (EINSATZ FREIGEBEN) sur l ecran Abwesenheiten : `einsatzFreigaben()` ne rend ni cas ouvert ni cas tranche, la section rend null (AbwesenheitenView.jsx:180)",
+          "grund": "aucune section « ⚖ » (EINSATZ FREIGEBEN) sur l ecran Abwesenheiten : `EinsatzFreigaben` rend null tant qu il n existe AUCUN cas, ni ouvert ni tranche (AbwesenheitenView.jsx:180). Le cas nait d un Urlaub GENEHMIGT qui recouvre des Schichten planifiees (App.jsx:8159 → verwaltung/repository.js:1824), pose par CELUI QUI APPROUVE le conge — chefin / teamleiter / master (App.jsx:8125), jamais par l Einsatzleitung, qui ne fait que trancher (roles.js:776). Sa propre saisie telephonique n y aide pas : un Urlaub saisi par l Einsatzleitung reste « eingereicht » (App.jsx:8256, sofort=false), jamais genehmigt. Le pupitre doit faire approuver par la GF un conge chevauchant une Schicht avant ce lauf",
           "be": [
             "einsatzleiter-freigabe-decider"
           ]
@@ -3755,106 +775,9 @@
         "geste:BE|einsatzleiter|einsatzleiter-freigabe-zuruecknehmen": {
           "statut": "BLOCKED",
           "lu": null,
-          "grund": "aucune section « ⚖ » sur l ecran Abwesenheiten : il n y a ni cas ouvert ni cas tranche a reprendre",
+          "grund": "aucune section « ⚖ » sur l ecran Abwesenheiten : `EinsatzFreigaben` rend null sans aucun cas (AbwesenheitenView.jsx:180), il n y a donc ni cas ouvert ni cas tranche a reprendre. Reprendre exige une decision HUMAINE deja posee par ③, laquelle exige un cas « offen » ne d un Urlaub GENEHMIGT sur des Schichten planifiees. Ce conge s approuve par la GF, le teamleiter ou le master (App.jsx:8125), jamais par l Einsatzleitung. Le pupitre doit donc, avant ce lauf, faire approuver un tel conge puis laisser ③ le trancher",
           "be": [
             "einsatzleiter-freigabe-zuruecknehmen"
-          ]
-        },
-        "navi_wahl_unterkunft_fahrten_unterkunft": {
-          "wo": "data-view",
-          "imGruppe": 2,
-          "imMenu": 31
-        },
-        "geste:BE|einsatzleiter|einsatzleiter-uk-bett-zuweisen": {
-          "statut": "PASS",
-          "lu": {
-            "maison": "🏠 VT2609-U01 Mannheim · Pension",
-            "mitarbeiter": "M15 Burak Şahin",
-            "von": "2026-10-08",
-            "bis": "2026-10-10",
-            "bett_demande": "B1",
-            "toast": null,
-            "ligne": "M15 Burak Şahin 🛏 B1 · ⚠ 4 DOPPELT Do., 08.10.2026 📅 Sa., 10.10.2026 📅 ↺ Auszug zurücknehmen",
-            "bett": "🛏 B1 · ⚠ 4 DOPPELT",
-            "dates": [
-              "2026-10-08",
-              "2026-10-10"
-            ],
-            "regle_15": "un lit deja pris ALERTE et ne bloque pas : la ligne existe dans tous les cas, le conflit se lit dans sa puce rouge"
-          },
-          "grund": "",
-          "be": [
-            "einsatzleiter-uk-bett-zuweisen"
-          ]
-        },
-        "geste:BE|einsatzleiter|einsatzleiter-uk-vertraege": {
-          "statut": "PASS",
-          "lu": {
-            "titre": "VERTRÄGE (2)",
-            "vertraege": [
-              {
-                "nom": "📄 VT2609-U01 Mannheim · VT2609-TEST Vertrag Campagne",
-                "pastilles": [
-                  "AKTIV",
-                  "800,00 €/MONAT"
-                ],
-                "faits": [
-                  "📆 2026-07-01 → offen"
-                ],
-                "echeancier": [
-                  {
-                    "monat": "2026-07",
-                    "soll": "800,00 €",
-                    "ist": "800,00 €",
-                    "differenz": "—",
-                    "stand": "BEZAHLT"
-                  },
-                  {
-                    "monat": "2026-08",
-                    "soll": "800,00 €",
-                    "ist": "350,00 €",
-                    "differenz": "450,00 €",
-                    "stand": "TEILBEZAHLT"
-                  },
-                  {
-                    "monat": "2026-09",
-                    "soll": "800,00 €",
-                    "ist": "—",
-                    "differenz": "800,00 €",
-                    "stand": "ÜBERFÄLLIG"
-                  },
-                  {
-                    "monat": "2026-10",
-                    "soll": "800,00 €",
-                    "ist": "—",
-                    "differenz": "800,00 €",
-                    "stand": "ÜBERFÄLLIG"
-                  }
-                ]
-              },
-              {
-                "nom": "📄 VT2609-U01 Mannheim · BE-Probe Vermieter",
-                "pastilles": [
-                  "AKTIV",
-                  "499,00 €/MONAT",
-                  "✂ KÜNDBAR BIS 2026-09-01"
-                ],
-                "faits": [
-                  "📆 2026-10-01 → 2026-10-01",
-                  "💡 Nebenkosten: 55,00 €",
-                  "🔒 Kaution: 100,00 €"
-                ],
-                "echeancier": []
-              }
-            ],
-            "vide": false,
-            "contrats": 2,
-            "lignes_d_echeancier": 4,
-            "note": "l echeancier se relit contrat par contrat, avec Monat / Soll / Ist / Differenz et le Stand lu dans sa pastille"
-          },
-          "grund": "",
-          "be": [
-            "einsatzleiter-uk-vertraege"
           ]
         },
         "navi_wahl_unterkunft_fahrten_fahrgemeinschaft": {
@@ -3865,40 +788,26 @@
         "geste:BE|einsatzleiter|einsatzleiter-fg-vorschlag-valider": {
           "statut": "BLOCKED",
           "lu": {
-            "jour": "2026-10-06",
-            "essais": [
-              {
-                "jour": "2026-10-06",
-                "pose": true,
-                "options": [
-                  {
-                    "v": "VT2609-B04 Saarbrücken",
-                    "t": "VT2609-B04 Saarbrücken (3 👷)"
-                  },
-                  {
-                    "v": "VT2609-B03 Karlsruhe",
-                    "t": "VT2609-B03 Karlsruhe (2 👷)"
-                  },
-                  {
-                    "v": "VT2609-B07 Kaiserslautern",
-                    "t": "VT2609-B07 Kaiserslautern (2 👷)"
-                  }
-                ],
-                "cartes": 0,
-                "marque_du_lot": false
-              }
-            ],
-            "analyse": {
-              "texte": "⚠ Bett B1 ×5 · 2026-10-08–2026-10-10 · VT2609-TEST Konflikt B 1789236104924 · 2026-10-08–2026-10-10 · VT2609-TEST Konflikt B 1789313269411 · 2026-10-08–2026-10-10 · VT2609-TEST Konflikt B 1789314491649 · 2026-10-08–2026-10-10 · VT2609-TEST ",
-              "typ": "warn"
+            "jour": "2026-10-07",
+            "carte": {
+              "idx": 0,
+              "titre": "🚗 VT2609-B06 Nürnberg",
+              "pastilles": [
+                "SEHR GUT GEEIGNET",
+                "🕓 08:00",
+                "🚪 07:44",
+                "2 👥"
+              ],
+              "simulation": false,
+              "confirmable": true,
+              "texte": "🚗 VT2609-B06 Nürnberg SEHR GUT GEEIGNET 🕓 08:00 🚪 07:44 2 👥 👤 Fahrer: M14 Stefan Huber 🚐 N-VT 2606 🪑 8 Plätze 🏠 Start: VT2609-U04 Nürnberg 👷 M07 Kamil Nowak (+0 km) 🏠 FAHRSTRECKE ab Fahrer-Startpunkt · Umweg +0 km 2 km ERSPARNIS GESCHÄTZT −2 km · 0,2 L 0,36 € ＋ gleiche Unterkunft ＋ gleiche Anfangszeit ＋ kleiner Umweg (0 km) — gleiche Richtung ＋ Die"
             },
-            "etat": {
-              "cartes": [],
-              "nicht_vorgeschlagen": null,
-              "vide": true
+            "toast": {
+              "texte": "Monat 2026-10 ist geschlossen — Fahrgemeinschaft bestätigen nicht mehr möglich. Erst den Monatsabschluss öffnen.",
+              "typ": "err"
             }
           },
-          "grund": "l analyse du 2026-10-06 ne pose aucun Vorschlag : le panneau « Nicht vorgeschlagen — und warum » ne se rend pas non plus",
+          "grund": "la porte refuse la confirmation : « Monat 2026-10 ist geschlossen — Fahrgemeinschaft bestätigen nicht mehr möglich. Erst den Monatsabschluss öffnen. » (collision des Regles 9/10, vehicule non roulant, ou Vorschlag perime)",
           "be": [
             "einsatzleiter-fg-vorschlag-valider"
           ]
@@ -3974,154 +883,15 @@
               },
               {
                 "jour": "2026-10-07",
-                "fahrten": 1,
+                "fahrten": 6,
                 "sans_fahrer": 0
               }
             ],
-            "fahrten_lues": 14
+            "fahrten_lues": 19
           },
-          "grund": "aucune Fahrt des quatorze jours (24.09 au 07.10, 14 Fahrten lues) ne porte la pastille rouge « ⚠ Fahrer fehlt ». La cascade ne s appelle que depuis la Durchführung : il faut qu un constat « Nicht durchgeführt » soit pose sur la Schicht d un homme qui est AUSSI conducteur d une Fahrt du meme jour (durchfuehrung/repository.js appelle fahrerAusgefallen). Cette precondition n est pas fabriquee ici : la poser retirerait de l argent que l oracle attend",
+          "grund": "aucune Fahrt des quatorze jours (24.09 au 07.10, 19 Fahrten lues) ne porte la pastille rouge « ⚠ Fahrer fehlt » (lecture juste : .uk-kopf .wchip.red ancree sur l emoji ⚠, que le text-transform:uppercase de .wchip laisse intact, styles.js:261 ; carte du plan, FahrgemeinschaftBereich.jsx:341-342). La cascade ne s appelle que depuis la Durchführung (durchfuehrung/repository.js:412 → fahrgemeinschaft/repository.js:419-427) et n allume la pastille que si l homme « Nicht durchgeführt » est AUSSI conducteur d une Fahrt du meme jour. Le lot 3 pose ce constat REVERSIBLEMENT mais le retire aussitot et ne vise pas un conducteur (einsatzleiter-3.mjs:1366-1387) : rien ne persiste. Le poser durablement depuis ce fichier retirerait de l argent que l oracle attend : BLOCKED reste juste",
           "be": [
             "einsatzleiter-fg-fahrer-fehlt"
-          ]
-        },
-        "navi_wahl_kommunikation_mitteilungen": {
-          "wo": "data-view",
-          "imGruppe": 6,
-          "imMenu": 31
-        },
-        "geste:BE|einsatzleiter|einsatzleiter-msgs-envoyer": {
-          "statut": "PASS",
-          "lu": {
-            "destinataire": "M01 Jonas Weber",
-            "texte": "VT2609-BE-EL4 Mitteilung an den Mitarbeiter",
-            "bulle": {
-              "texte": "EINSATZLEITUNG VT2609-BE-EL4 Mitteilung an den Mitarbeiter ALLGEMEIN10:13 ✎ bearbeiten 🗑 löschen",
-              "auteur": "EINSATZLEITUNG",
-              "sujet": "ALLGEMEIN"
-            },
-            "sujets_lisibles": [
-              "Alle",
-              "Allgemein",
-              "Problem"
-            ],
-            "bouton_an_alle": [],
-            "an_alle_absent": true,
-            "note": "« 📢 An ALLE » est ABSENT, et c est la regle : allTopics demande les six sujets, l Einsatzleitung n en lit que deux (roles.js:651)"
-          },
-          "grund": "",
-          "be": [
-            "einsatzleiter-msgs-envoyer"
-          ]
-        },
-        "geste:BE|einsatzleiter|einsatzleiter-brett-publier": {
-          "statut": "PASS",
-          "lu": {
-            "titre": "VT2609-BE-EL4 Anschlag",
-            "corps": "VT2609-BE-EL4 Der Unterkunftsplan hat sich geändert, bitte am Schwarzen Brett bestätigen.",
-            "toast": null,
-            "texte": "📌 VT2609-BE-EL4 Anschlag ALLE ✎ × VT2609-BE-EL4 Der Unterkunftsplan hat sich geändert, bitte am Schwarzen Brett bestätigen. p-rolle-einsatzleiter@josan-test.invalid · 07.10. 0/15 gelesen · 0/14 Disposition gelesen & verstanden ✓ ▸ 29 ohne Lesebestätigung 🔔 Erinnern",
-            "titre_lu": "📌 VT2609-BE-EL4 Anschlag",
-            "zielgruppe": "ALLE",
-            "anschlaege_avant": [
-              "📌 Sonde VT2609 — consigne de sécurité (test campagne)",
-              "📌 VT2609 Sicherheitsanweisung (Kampagne, 25.09)"
-            ],
-            "note": "l accuse de lecture se compte par PERSONNE (doctrine n°54), jamais par role partage"
-          },
-          "grund": "",
-          "be": [
-            "einsatzleiter-brett-publier"
-          ]
-        },
-        "navi_wahl_verwaltung_lohn_automatisch_": {
-          "wo": "gruppe",
-          "imGruppe": 1,
-          "imMenu": 31
-        },
-        "geste:BE|einsatzleiter|einsatzleiter-lohn-suivi-lecture": {
-          "statut": "FAIL",
-          "lu": {
-            "kopf_knoepfe": [
-              "⬇ DATEV (Büro)"
-            ],
-            "segmente": [
-              {
-                "t": "Büro",
-                "aktiv": true
-              }
-            ],
-            "aktives_segment": "Büro",
-            "schreib_karten": [],
-            "alle_karten": [],
-            "ventilation_kopf": [
-              "MITARBEITER",
-              "BAUSTELLE (H)",
-              "BAUSTELLE (€)",
-              "BÜRO (H)",
-              "BÜRO (€)",
-              "BÜRO-SOLL"
-            ],
-            "ventilation_zeilen": [
-              [
-                "Kein Eintrag in diesem Monat."
-              ]
-            ],
-            "ventilation_zahl": 1,
-            "hinweise": [
-              "🔒 Stundensätze bleiben der Lohnbuchhaltung vorbehalten — die Euro-Spalten der Verfolgung bleiben lesbar.",
-              "ℹ Erst nach Monatsabschluss sichtbar",
-              "ℹ Stunden gerundet angezeigt — der Lohn rechnet mit der exakten Dauer."
-            ],
-            "taux_verrouille": true,
-            "sektionen": [
-              {
-                "ic": "🏢",
-                "t": "BÜRO-STUNDEN · Oktober 2026"
-              }
-            ],
-            "monat": "2026-10"
-          },
-          "grund": "l'en-tête « 🏢 BÜRO-STUNDEN » offre à ce profil un bouton d'export ([\"⬇ DATEV (Büro)\"]) alors que la fiche écrit « SANS AUCUN bouton d'écriture — les quatre boutons d'export (CSV/DATEV/PDF/Excel) […] réservés à [\"master\",\"chefin\",\"lohn\"] — elle n'y figure pas » : « ⬇ DATEV (Büro) » (BueroTab.jsx:376-409) n'a aucune garde de rôle, il fabrique un CSV de paie et écrit { domaene:\"lohn\", aktion:\"export_datev\" } au Verlauf",
-          "be": [
-            "einsatzleiter-lohn-suivi-lecture"
-          ]
-        },
-        "navi_wahl_planung_baustellen_postfach": {
-          "wo": "gruppe",
-          "imGruppe": 7,
-          "imMenu": 31
-        },
-        "navi_wahl_planung_datencenter": {
-          "wo": "gruppe",
-          "imGruppe": 7,
-          "imMenu": 31
-        },
-        "geste:BE|einsatzleiter|einsatzleiter-postfach-foto": {
-          "statut": "PASS",
-          "lu": {
-            "baustelle": "VT2609-B01 Frankfurt · 24.09.26 · DB InfraGO · RB Mitte",
-            "segmente_angeboten": [
-              "📷 Foto"
-            ],
-            "notiz": "BE-EL5 Baustellen-Foto 554D7N",
-            "datei": "be-el5-foto-554D7N.png",
-            "foto_im_postfach": {
-              "vignette_titel": "be-el5-foto-554D7N.png",
-              "bloc_text": "📷 VORSCHAU be-el5-foto-554D7N.png BE-EL5 Baustellen-Foto 554D7N 👤 Einsatzleitung 🗑 entfernen ↪ verschieben",
-              "zaehler": "1",
-              "fotos_gesamt": 1
-            },
-            "datencenter_vorher": "neu",
-            "datencenter_nachher": {
-              "stand": "bearbeitet",
-              "stand_weg": true,
-              "zeile": "📷 BAUSTELLEN-FOTOS be-el5-foto-554D7N.png VT2609-B01 Frankfurt 07.10.26 Einsatzleitung ● Neu ◐ In Bearbeitung ✓ Bearbeitet 📦 Archiviert 👁 Ansehen 🔍 Prüfen ✎"
-            }
-          },
-          "grund": "",
-          "be": [
-            "einsatzleiter-postfach-foto"
           ]
         },
         "navi_wahl_meine_aufgaben_meine_aufgaben": {
@@ -4135,7 +905,7 @@
             "quellen_vorher": {
               "system_vorschlaege": "SYSTEM-VORSCHLÄGE (1)",
               "system_karten": 1,
-              "zugewiesen": 3,
+              "zugewiesen": 4,
               "selbst": 0
             },
             "bereiche": [
@@ -4148,7 +918,7 @@
                 "aktiv": false
               },
               {
-                "t": "⏳ Fristen (3)",
+                "t": "⏳ Fristen (1)",
                 "aktiv": false
               }
             ],
@@ -4156,7 +926,7 @@
               "OFFEN 3",
               "ÜBERFÄLLIG 1",
               "KRITISCH 0",
-              "ERLEDIGT 0"
+              "ERLEDIGT 1"
             ],
             "zonen": [
               "🗒️ MEINE AUFGABEN — Einsatzleitung",
@@ -4167,7 +937,8 @@
               "📤 BERICHT AN DIE LEITUNG",
               "☀️ HEUTE ZU ERLEDIGEN (inkl. überfällig) (1)",
               "⏳ MIT FRIST — BIS ZUM ERLEDIGEN (0)",
-              "• OHNE FRIST / SONSTIGE (2)"
+              "• OHNE FRIST / SONSTIGE (2)",
+              "✓ ERLEDIGT (1)"
             ],
             "zyklus": {
               "anlegen": {
@@ -4221,7 +992,7 @@
                   "ERLEDIGT"
                 ],
                 "meta": "✍️ Selbst erstellt 📅 bis 09.10.26",
-                "zone": "✓ ERLEDIGT (1)",
+                "zone": "✓ ERLEDIGT (2)",
                 "knoepfe": [
                   "↺ Wieder öffnen",
                   "🗑"
@@ -4231,22 +1002,41 @@
               "organisation": {
                 "ergebnis": "ok",
                 "gespielt": true,
-                "frist": "2026-10-10",
+                "frist": "2026-10-11",
                 "aufgabe": "📌 Sonde VT2609 — préparer l'Abschnitt 1 (einsatzleiter)",
                 "bouton": "📤 An Auftraggeber:in melden",
-                "meta_vorher": "📌 Zugewiesen · von Teamleiter",
-                "meta_nachher": "📌 Zugewiesen · von Teamleiter 🗂 Organisation: vorgeschlagen (10.10.26)"
+                "meta_vorher": "📌 Zugewiesen · von Teamleiter 🗂 Organisation: vorgeschlagen (10.10.26)",
+                "meta_nachher": "📌 Zugewiesen · von Teamleiter 🗂 Organisation: vorgeschlagen (11.10.26)"
               },
               "korb": {
                 "frage_titel": "Wirklich löschen?",
                 "bouton": "OK, löschen",
-                "karte_weg": true
+                "karte_weg": true,
+                "toasts": [
+                  {
+                    "typ": "ok",
+                    "text": "✓ Aufgabe erledigt"
+                  },
+                  {
+                    "typ": "ok",
+                    "text": "✓ Organisation vorgeschlagen — Auftraggeber:in benachrichtigt"
+                  },
+                  {
+                    "typ": "ok",
+                    "text": "✓ Aufgabe gelöscht"
+                  }
+                ],
+                "in_flight": {
+                  "ok": true,
+                  "sekunden": 1.5,
+                  "inFlight": 0
+                }
               }
             },
             "quellen_nachher": {
               "system_vorschlaege": "SYSTEM-VORSCHLÄGE (1)",
               "system_karten": 1,
-              "zugewiesen": 3,
+              "zugewiesen": 4,
               "selbst": 0
             }
           },
@@ -4307,21 +1097,8 @@
                 ],
                 "text": "📄 BE-EL5 Lage des Tages 2026-10-07 ● NEU ☀ TAGESBERICHT 07.10.2026"
               },
-              "gesendet": true,
-              "gefuellt": {
-                "titel": "BE-EL5 Lage des Tages 2026-10-07",
-                "datum": "2026-10-07",
-                "periode": [
-                  {
-                    "t": "☀ Tagesbericht",
-                    "aktiv": true
-                  },
-                  {
-                    "t": "🗓 Wochenbericht",
-                    "aktiv": false
-                  }
-                ]
-              }
+              "gesendet": false,
+              "wiederverwendet": true
             }
           },
           "grund": "les blocs « 🎯 » sont lus et le Bericht est envoyé puis relu (voir lu.bericht), mais aucun Ziel de l'Abteilung « einsatzleiter » n'offre « ✓ Erledigt melden » : 0 tuile(s) au total, aucune avec darfZielMelden && status ∈ {offen, unzureichend}. La précondition se pose depuis KOORDINATION › Ziele (vue « ziele », réservée à master/chefin/teamleiter — absente du menu de ce profil)",
@@ -4334,17 +1111,9 @@
         "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
         "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
         "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
-        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
-        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
         "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen"
       ],
-      "ladungen": 9,
-      "console_absorbiert": [
-        {
-          "zeile": "[realtime] anschlaege : Kanal abgewiesen (CHANNEL_ERROR) — Echtzeit tot, Daten laufen nur noch über das 15-s-Netz Unauthorized: You do not have permissions to read from this Channel topic: anschlaege @ https://josan-app-staging.josan-cockpit.workers.dev/assets/index-DXqcCyOF.js",
-          "warum": "n°342 (CLOSED) : le canal temps réel `app_state_rt` — souscrit une seule fois pour TOUTE l'app, par src/supabase.js — journalise son refus au niveau error PAR DÉCISION, pour qu'un canal mort cesse de ressembler à un canal vivant. Le filet des 15 s a été mesuré à l'écran en production (RETEST P2, 26.08) : les données passent, rien n'est perdu. La ligne n'accuse donc jamais le code de la sonde qu'elle traverse ; elle reste comptée au rapport, et un canal qui refuse sans arrêt franchit ce plafond et rougit."
-        }
-      ]
+      "ladungen": 2
     }
   ],
   "verdict": "ROUGE",
@@ -4356,7 +1125,7 @@
     "lebt": true,
     "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
     "zustand": "angemeldet",
-    "sekunden": 2.5,
+    "sekunden": 1.2,
     "gesehen": {
       "seitenleiste": true,
       "maApp": false,
@@ -4377,7 +1146,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-17T07:06:19.000Z",
+    "echeance": "2026-09-23T19:14:26.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"
@@ -4396,12 +1165,12 @@
   },
   "takt_couloir_a_min": 180,
   "ladungen": {
-    "app": 10,
+    "app": 3,
     "garde": 1,
     "fremd": 0,
     "sondes_die_luden": 1,
-    "je_sonde": 9,
-    "hochrechnung_je_tag": 80,
+    "je_sonde": 2,
+    "hochrechnung_je_tag": 24,
     "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
     "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
   }
