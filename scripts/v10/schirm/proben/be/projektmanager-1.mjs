@@ -1263,7 +1263,12 @@ export const GESTE = {
         kundeFeld: !!kf.querySelector(".kf-item-h input.inp"),
         kunde: (kf.querySelector(".kf-item-h input.inp") || {}).value || "",
         spalten: t ? [...t.querySelectorAll("thead th")].map((th) => n(th.innerText)) : null,
-        werte: t ? [...t.querySelectorAll("tbody td input")].map((i) => ({ wert: i.value, zu: !!i.disabled })) : null,
+        // `standard` = l attribut `value` que React tient a jour avec la prop
+        // `defaultValue` (react-dom 19.2.7, setDefaultValue) : c est ce que la
+        // requete a relu du magasin. `wert` = ce que la case PEINT. Les deux
+        // divergent quand la case a ete montee sur une valeur non vide (voir
+        // « LA GUETTE » plus bas) : on lit les deux, on ne juge que leur accord.
+        werte: t ? [...t.querySelectorAll("tbody td input")].map((i) => ({ wert: i.value, standard: i.defaultValue, zu: !!i.disabled })) : null,
       };
     }, IC);
 
@@ -1341,11 +1346,28 @@ export const GESTE = {
     //  secondes que l ancienne lecture lui laissait. La guette
     //  (MutationObserver + WeakSet, patron de be/lohn-2.mjs) s arme donc
     //  AVANT chaque geste et garde tout toast ne depuis, meme deja eteint.
-    //  L effet se lit dans la case REMONTEE au retour du client : non
-    //  controlee et sans focus, elle suit chaque nouvelle `defaultValue` que
-    //  React lui donne tant que personne n y a tape. Des que la porte a ecrit
-    //  et que `invalidiere()` a refait la requete, le prix y parait sans autre
-    //  geste. On attend CE fait, ou un refus, jusqu a ANTWORT_S.
+    //  L effet se lit dans la case REMONTEE au retour du client.
+    //
+    //  24.09.2026 (tour 4) — LA CASE REMONTEE NE SUIT PAS TOUJOURS LE MAGASIN.
+    //  Le tour 4 a rendu ③ rouge : « la case du code 100 porte encore « 88 »
+    //  240 s apres le blur », geste natif, aucun toast, rien en vol. La phrase
+    //  qui tenait lieu de preuve ici (« elle suit chaque nouvelle
+    //  `defaultValue` tant que personne n y a tape ») est FAUSSE pour une case
+    //  montee sur une valeur non vide : react-dom 19.2.7 `initInput` fait
+    //  `element.value = value` des que la valeur initiale differe de celle de
+    //  l element neuf, ce qui leve le drapeau « dirty » du DOM ; ensuite
+    //  `updateInput` → `setDefaultValue` ne touche plus que l attribut
+    //  `value` (`node.defaultValue`), et la case garde ce qu elle peint. Or
+    //  `kundeWiederholen` remonte la table ~0,2 s apres le blur, bien avant
+    //  que `katalogSetzen` (sSeriell, sSet, logEreignis, PUIS invalidiere) ait
+    //  refait la requete : en ③ la case renait donc sur « 88 » perime et n en
+    //  bouge plus. En ① et ④ elle renait vide (non dirty) et suit : c est
+    //  pour cela que seul ③ mentait.
+    //  On lit donc AUSSI l attribut (`standard`, ce que la requete a relu) :
+    //  quand il dit le fait attendu et que la case peint autre chose, la case
+    //  est perimee — on la REMONTE (au plus trois fois, comptees) et on juge
+    //  sur la case neuve. L effet exige l ACCORD des deux : ce que l ecran
+    //  peint et ce que la requete a relu.
     // ------------------------------------------------------------
     const ANTWORT_S = 240;
     const wacheArmen = () => page.evaluate(() => {
@@ -1374,19 +1396,29 @@ export const GESTE = {
       const t0 = Date.now();
       const dauer = () => Math.round((Date.now() - t0) / 100) / 10;
       let kundeNeu = 0;
+      let remontiert = 0;
       for (;;) {
         let lu = null;
         try { lu = await panel(); } catch { lu = null; }
         const toasts = await toastsSeit(rang);
-        if (lu && lu.kunde === KATALOG_KUNDE && lu.werte && lu.werte.length && pruefen(String(lu.werte[0].wert))) {
-          return { art: "effekt", lu, toasts, sekunden: dauer(), kundeNeu };
+        const z = lu && lu.kunde === KATALOG_KUNDE && lu.werte && lu.werte.length ? lu.werte[0] : null;
+        if (z && pruefen(String(z.wert)) && String(z.standard) === String(z.wert)) {
+          return { art: "effekt", lu, toasts, sekunden: dauer(), kundeNeu, remontiert };
         }
-        if (istKollision(toasts)) return { art: "kollision", lu, toasts, sekunden: dauer(), kundeNeu };
+        if (istKollision(toasts)) return { art: "kollision", lu, toasts, sekunden: dauer(), kundeNeu, remontiert };
         const refus = fehlerToast(toasts);
-        if (refus) return { art: "refus", refus, lu, toasts, sekunden: dauer(), kundeNeu };
+        if (refus) return { art: "refus", refus, lu, toasts, sekunden: dauer(), kundeNeu, remontiert };
         if (Date.now() - t0 > ANTWORT_S * 1000) {
           const inFlight = await page.evaluate(() => (typeof window.__josanInFlight === "number" ? window.__josanInFlight : 0)).catch(() => -1);
-          return { art: "zeit", lu, toasts, sekunden: dauer(), kundeNeu, inFlight, wache: rang != null };
+          return { art: "zeit", lu, toasts, sekunden: dauer(), kundeNeu, remontiert, inFlight, wache: rang != null };
+        }
+        // La requete a relu le fait attendu (`standard`) et la case peint
+        // encore l ancien : case perimee (drapeau dirty, voir « LA GUETTE »).
+        // On la remonte ; le verdict se prend sur la case neuve.
+        if (z && pruefen(String(z.standard)) && !pruefen(String(z.wert)) && remontiert < 3) {
+          remontiert++;
+          await kundeWiederholen();
+          continue;
         }
         // Le champ « Kunde » retombe parfois a vide (second tour, 17.09) : on
         // le redit, on le COMPTE, et le verdict ne se prend que sur la case de
@@ -1438,7 +1470,7 @@ export const GESTE = {
     if (a1.art !== "effekt") {
       if (a1.lu && a1.lu.kunde !== KATALOG_KUNDE) return kundeVerloren({ wert: a1.lu });
       return { statut: "FAIL", lu: { erwartet: KATALOG_PREIS, geste: gesetzt, gelesen: a1.lu, toasts: a1.toasts,
-        inFlight: a1.inFlight, wache: a1.wache, kunde_neu_gesetzt: a1.kundeNeu },
+        inFlight: a1.inFlight, wache: a1.wache, kunde_neu_gesetzt: a1.kundeNeu, remontiert: a1.remontiert },
         grund: `le prix ${KATALOG_PREIS} du code ${code} ne se relit pas dans le catalogue de « ${KATALOG_KUNDE} »`
           + ` — ${ANTWORT_S} s apres le blur, aucun refus lu${a1.wache ? "" : " (guette NON armee : silence d instrument)"}` };
     }
@@ -1458,7 +1490,8 @@ export const GESTE = {
     const echoL = await kundeWiederholen();
     if (!echoL.ok) return kundeVerloren(echoL);
     const gesetztGelesen = await bisWahr(panel,
-      (x) => x.kunde === KATALOG_KUNDE && x.werte && x.werte.length && Number(x.werte[0].wert) === KATALOG_PREIS, ANTWORT_S);
+      (x) => x.kunde === KATALOG_KUNDE && x.werte && x.werte.length && Number(x.werte[0].wert) === KATALOG_PREIS
+        && String(x.werte[0].standard) === String(x.werte[0].wert), ANTWORT_S);
     if (!gesetztGelesen.ok) {
       if (gesetztGelesen.wert && gesetztGelesen.wert.kunde !== KATALOG_KUNDE) return kundeVerloren(gesetztGelesen);
       return { statut: "FAIL", lu: { erwartet: KATALOG_PREIS, vor_dem_laden: a1.lu, gelesen: gesetztGelesen.wert, schreibungen: vol1 },
@@ -1480,29 +1513,67 @@ export const GESTE = {
     }
     if (a2.art !== "effekt") {
       if (a2.lu && a2.lu.kunde !== KATALOG_KUNDE) return kundeVerloren({ wert: a2.lu });
-      return { statut: "FAIL", lu: { gelesen: a2.lu, geste: geleert, toasts: a2.toasts, inFlight: a2.inFlight, wache: a2.wache },
+      return { statut: "FAIL", lu: { gelesen: a2.lu, geste: geleert, toasts: a2.toasts, inFlight: a2.inFlight, wache: a2.wache, remontiert: a2.remontiert },
         grund: `le prix vide ne supprime pas l entree du catalogue : la case du code ${code} porte encore « ${a2.lu && a2.lu.werte ? a2.lu.werte[0].wert : "?"} »`
           + ` ${ANTWORT_S} s apres le blur` };
     }
     await schreibungenAbwarten(page, 240);
 
     // ④ On repose la valeur : le catalogue de ce lot garde une entree lisible.
+    // 24.09.2026 — UN PASS DEPEND DE LA RELECTURE DE SA REMISE EN ETAT. Cette
+    // etape rendait PASS quoi qu il arrive : geste refuse, champ « Kunde »
+    // perdu, prix jamais revenu — `wieder_gesetzt: null` dans `lu`, et le vert
+    // quand meme. Elle se juge maintenant comme ① : l effet a l ecran, puis
+    // UN rechargement apres la fin des ecritures, et le prix relu du magasin.
     const rang3 = await wacheArmen();
     const wiederGeste = await zelleSetzen(0, KATALOG_PREIS);
+    if (!wiederGeste.ok) {
+      return { statut: "FAIL", lu: { nach_leeren: a2.lu && a2.lu.werte[0] },
+        grund: `la remise en etat ne se joue pas : ${wiederGeste.grund} — le catalogue de « ${KATALOG_KUNDE} » reste sans prix pour le code ${code}` };
+    }
     const echo3 = await kundeWiederholen();
-    const wieder = wiederGeste.ok && echo3.ok
-      ? await antwortAbwarten(rang3, (w) => Number(w) === KATALOG_PREIS)
-      : { art: "kunde", lu: echo3.wert };
-    await schreibungenAbwarten(page, 240);
+    if (!echo3.ok) return kundeVerloren(echo3);
+    const wieder = await antwortAbwarten(rang3, (w) => Number(w) === KATALOG_PREIS);
+    if (wieder.art === "kollision") return kollision(wieder);
+    if (wieder.art !== "effekt") {
+      if (wieder.lu && wieder.lu.kunde !== KATALOG_KUNDE) return kundeVerloren({ wert: wieder.lu });
+      return { statut: "FAIL", lu: { geste: wiederGeste, gelesen: wieder.lu, toasts: wieder.toasts, sekunden: wieder.sekunden,
+        inFlight: wieder.inFlight, wache: wieder.wache, remontiert: wieder.remontiert },
+        grund: wieder.art === "refus"
+          ? `la remise en etat (prix ${KATALOG_PREIS} repose sur le code ${code}) est refusee : « ${wieder.refus.text} »`
+          : `la remise en etat ne se relit pas : le prix ${KATALOG_PREIS} repose sur le code ${code} ne revient pas dans la case `
+            + `${ANTWORT_S} s apres le blur${wieder.wache ? "" : " (guette NON armee : silence d instrument)"}` };
+    }
+    const vol3 = await schreibungenAbwarten(page, 240);
+    await page.reload({ waitUntil: "domcontentloaded" });
+    const seite3 = await bisWahr(() => page.evaluate(() => !!document.querySelector(".side-nav")), (x) => x === true, 20);
+    if (!seite3.ok) {
+      return { statut: "BLOCKED", lu: { vor_dem_laden: wieder.lu, schreibungen: vol3 },
+        grund: "apres la remise en etat, la barre laterale n est pas revenue 20 s apres le rechargement" };
+    }
+    const liste3 = await zurListe(page, o);
+    if (!liste3.ok) return { statut: "BLOCKED", lu: liste3.w || null, grund: `apres le rechargement de la remise en etat : ${liste3.grund}` };
+    const echoW = await kundeWiederholen();
+    if (!echoW.ok) return kundeVerloren(echoW);
+    const wiederGelesen = await bisWahr(panel,
+      (x) => x.kunde === KATALOG_KUNDE && x.werte && x.werte.length && Number(x.werte[0].wert) === KATALOG_PREIS
+        && String(x.werte[0].standard) === String(x.werte[0].wert), ANTWORT_S);
+    if (!wiederGelesen.ok) {
+      if (wiederGelesen.wert && wiederGelesen.wert.kunde !== KATALOG_KUNDE) return kundeVerloren(wiederGelesen);
+      return { statut: "FAIL", lu: { erwartet: KATALOG_PREIS, vor_dem_laden: wieder.lu, gelesen: wiederGelesen.wert, schreibungen: vol3 },
+        grund: `la remise en etat (prix ${KATALOG_PREIS}, code ${code}) se relisait avant le rechargement et plus apres : `
+          + `state:kundenkataloge ne l a pas gardee pour « ${KATALOG_KUNDE} »` };
+    }
 
     return { statut: "PASS", lu: {
       kunde: KATALOG_KUNDE, code, preis: KATALOG_PREIS,
       spalten: spalten.slice(0, 13),
       gesetzt: gesetztGelesen.wert && gesetztGelesen.wert.werte[0],
       nach_leeren: a2.lu && a2.lu.werte[0],
-      wieder_gesetzt: wieder.art === "effekt" ? KATALOG_PREIS : null,
-      antwort_s: { setzen: a1.sekunden, leeren: a2.sekunden, wieder: wieder.sekunden == null ? null : wieder.sekunden },
-      blur: { setzen: gesetzt.blur, leeren: geleert.blur },
+      wieder_gesetzt: wiederGelesen.wert && wiederGelesen.wert.werte[0],
+      antwort_s: { setzen: a1.sekunden, leeren: a2.sekunden, wieder: wieder.sekunden },
+      remontiert: { setzen: a1.remontiert, leeren: a2.remontiert, wieder: wieder.remontiert },
+      blur: { setzen: gesetzt.blur, leeren: geleert.blur, wieder: wiederGeste.blur },
       hinweis: "client dedie au bloc BE : aucun projet de la campagne ne prend ce prix comme defaut",
     } };
   },

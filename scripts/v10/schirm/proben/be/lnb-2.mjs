@@ -205,6 +205,20 @@ const TAGE_KANDIDATEN = [TAG, "2026-09-30"];
  *  campagne quand elles ont le choix. Le titre se reconnait par son prefixe. */
 const EIGENE_BOX = "BE-EL2";
 const EL2_KASTEN = `BE-EL2 Probekasten ${TAG}`;
+/** 24.09.2026 — LES KASTEN BE-EL2 ONT CHACUN UN ROLE. `includes(EIGENE_BOX)`
+ *  reste la garde « objet de la suite BE, pas de la campagne » ; il ne choisit
+ *  plus. Le lot des chaines pose, a cote du Probekasten, un « Zielkasten »
+ *  (cible d un deplacement : doit rester SANS depot) et un
+ *  « Anforderungskasten » (la box reclamee : doit rester « ohne LN »).
+ *  `depotBoxWaehlen` preferant une box VIDE a notre temoin, et
+ *  `karteWaehlen` prenant « la premiere carte BE-EL2 », le depot et le
+ *  « per WhatsApp erhalten » auraient consomme ces deux boxes avant les
+ *  ancres qui les attendent. Titres compares sans pictogramme ni casse. */
+const PROBE_KASTEN = "BE-EL2 Probekasten";
+const ZIEL_KASTEN = "BE-EL2 Zielkasten";
+const ANFORDERUNGS_KASTEN = "BE-EL2 Anforderungskasten";
+const istKasten = (titel, name) => String(titel || "").replace(/^[^\p{L}\p{N}]+/u, "").replace(/\s+/g, " ").trim()
+  .toLowerCase().startsWith(name.toLowerCase());
 const EL2_LOT = "einsatzleiter-2";
 /** La precondition que les ancres de depot nomment quand elle manque. */
 const VORAUSSETZUNG_LEERE_BOX = "il manque une Baustellenbox « ohne LN » sans depot etranger dans la semaine du geste "
@@ -671,7 +685,7 @@ const eigeneBox = (karte, zeugen) => !!karte && !!zeugen && hatDepot(karte)
  *  ne dit ce rayon qu apres coup. `nurLeer` exige une box sans AUCUN depot
  *  (la cible d un deplacement : `boxNeuZuordnen` ecrase la cle, l.621-641) ;
  *  `ausser` ecarte un titre (la box de depart). */
-function depotBoxWaehlen(karten, bevorzugt, zeugen, { nurLeer = false, ausser = null } = {}) {
+function depotBoxWaehlen(karten, bevorzugt, zeugen, { nurLeer = false, ausser = null, kasten = PROBE_KASTEN } = {}) {
   const alle = karten || [];
   const gleich = (a, b) => ohneBild(a) === ohneBild(b);
   const fremdBelegt = (x) => (hatDepot(x) && !eigeneBox(x, zeugen))
@@ -683,9 +697,11 @@ function depotBoxWaehlen(karten, bevorzugt, zeugen, { nurLeer = false, ausser = 
     && !(ausser && gleich(k.titel, ausser));
   const kand = alle.filter(frei);
   const art = (k) => (boxOhneDepot(k) ? "vide" : "portant le seul temoin de ce lot");
-  const el2 = kand.find((k) => k.titel.includes(EIGENE_BOX) && boxOhneDepot(k))
-    || kand.find((k) => k.titel.includes(EIGENE_BOX));
-  if (el2) return { karte: el2, weg: `Kasten ${EIGENE_BOX} (${art(el2)})`, kandidaten: kand.length };
+  // 24.09.2026 — LE KASTEN DU ROLE, ET LUI SEUL : le Probekasten pour un
+  // depot, le Zielkasten pour la cible d un deplacement (`kasten`).
+  const el2 = kand.find((k) => istKasten(k.titel, kasten) && boxOhneDepot(k))
+    || kand.find((k) => istKasten(k.titel, kasten));
+  if (el2) return { karte: el2, weg: `Kasten ${kasten} (${art(el2)})`, kandidaten: kand.length };
   // 23.09.2026 — LES REPLIS (2) ET (3) SONT SUPPRIMES : la Baustelle preferee
   // (B06) et « la premiere box libre » sont des boxes de la CAMPAGNE. Y
   // deposer est destructeur — `hooks.js#lnSelbstHochladen` ferme la
@@ -698,7 +714,7 @@ function depotBoxWaehlen(karten, bevorzugt, zeugen, { nurLeer = false, ausser = 
   // `bevorzugt` reste dans la signature pour les appelants, il ne choisit plus.
   void bName; void bevorzugt;
   return { karte: null, kandidaten: kand.length,
-    grund: `aucune box du Kasten « ${EIGENE_BOX} » libre dans la semaine (${kand.length} box(es) de la campagne seraient libres, mais on n emprunte plus une box de la campagne depuis le 23.09 : y deposer fermerait sa reclamation et reecrirait ses jumelles)`,
+    grund: `aucune box du Kasten « ${kasten} … » libre dans la semaine (${kand.length} box(es) libres ailleurs, mais on n emprunte plus une box de la campagne depuis le 23.09 — y deposer fermerait sa reclamation et reecrirait ses jumelles — ni un Kasten BE-EL2 d un autre role)`,
     angeboten: alle.map((k) => ({ titel: k.titel, tag: k.tag, chips: k.chips, depot: hatDepot(k),
       eigen: eigeneBox(k, zeugen), knoepfe: (k.knoepfe || []).map((b) => b.text) })) };
 }
@@ -1381,15 +1397,26 @@ async function boxBestaetigen(page, boxTitel, dateiName, { eigen = false } = {})
 /** La premiere Baustelle de la liste de preference dont la carte satisfait
  *  `passt`, sinon la premiere carte qui la satisfait. Rend aussi ce qui a ete
  *  ecarte, pour qu un BLOCKED nomme ce que l ecran offrait vraiment. */
-function karteWaehlen(karten, bevorzugt, passt) {
+function karteWaehlen(karten, bevorzugt, passt, { kasten = null, meiden = [], nurEigen = false } = {}) {
   // 17.09.2026 — LE KASTEN DU LOT VOISIN D ABORD. Quand une carte du Kasten
   // « BE-EL2 Probekasten » (pose par einsatzleiter-2, sans LN, hommes du
   // monde) offre le geste, on la prend AVANT toute Baustelle de la campagne :
   // un « per WhatsApp erhalten », une Klärung ou une relance y touchent un
   // objet fabrique pour le balayage, pas l oracle VT2609. La preference par
   // Baustelle reste le second choix, et n importe quelle carte le troisieme.
-  const el2 = (karten || []).find((k) => k.titel.includes(EIGENE_BOX) && passt(k));
+  // 24.09.2026 — ET LE KASTEN DU ROLE : `kasten` passe en tete (le
+  // Anforderungskasten pour la reclamation), `meiden` ecarte les Kasten dont
+  // un autre geste a besoin intacts, et `nurEigen` interdit la campagne
+  // (geste irreversible : aucune porte ne le defait).
+  const el2Kand = (karten || []).filter((k) => k.titel.includes(EIGENE_BOX) && passt(k)
+    && !meiden.some((m) => istKasten(k.titel, m)));
+  const el2 = (kasten && el2Kand.find((k) => istKasten(k.titel, kasten)))
+    || el2Kand.find((k) => istKasten(k.titel, PROBE_KASTEN)) || el2Kand[0];
   if (el2) return { karte: el2, bevorzugt: true, weg: `Kasten ${EIGENE_BOX}` };
+  if (nurEigen) {
+    return { karte: null, bevorzugt: false, nurEigen: true,
+      angeboten: (karten || []).map((k) => ({ titel: k.titel, tag: k.tag, chips: k.chips })) };
+  }
   const bevorzugtName = bName(bevorzugt);
   const erste = (karten || []).find((k) => k.titel.includes(bevorzugtName) && passt(k));
   if (erste) return { karte: erste, bevorzugt: true, weg: `Baustelle preferee ${bevorzugtName}` };
@@ -1460,7 +1487,7 @@ export const GESTE = {
     if (!wahl.karte) {
       lu.angeboten = wahl.angeboten;
       return { statut: "BLOCKED", lu,
-        grund: `aucune Baustellenbox libre dans la semaine « ${auf.woche} » : ${VORAUSSETZUNG_LEERE_BOX}` };
+        grund: `aucune Baustellenbox libre dans la semaine « ${(auf.woche && auf.woche.woche) || "?"} » : ${VORAUSSETZUNG_LEERE_BOX}` };
     }
     lu.box = wahl.karte.titel;
     lu.box_eigen = eigeneBox(wahl.karte, zeugen);
@@ -1575,12 +1602,30 @@ export const GESTE = {
       auf = await aufstellen(page, o, { reiterName: "Nach Tag", tagISO });
       if (!auf.ok) continue;
       karten = await kartenLesen(page);
-      wahl = karteWaehlen(karten, BEVORZUGT.erhalten, (k) => hatKnopf(k, "per WhatsApp erhalten"));
+      // 24.09.2026 (tour 4) — PLUS SUR LA CAMPAGNE (`nurEigen`). Le Probekasten
+      // porte notre temoin des les premieres ancres : son jour n offre plus le
+      // bouton, et `karteWaehlen` retombait sur la Baustelle preferee. Au tour
+      // 4, « 🛠 VT2609-B05 Darmstadt » du Di 06.10.26 a ete marque ainsi
+      // (Verlauf +1, toast « LN als erhalten markiert — Haken gesetzt ✓ ») :
+      // st « whatsapp », pruefer LN-Management, cloche au Sakra — et AUCUNE
+      // porte ne le defait (managementRepository.alsErhalten, hooks.js
+      // alsErhalten). Meme classe que le depot supprime le 23.09. Le
+      // Zielkasten et l Anforderungskasten sont ecartes : le haken les sortirait
+      // de « ohne LN ». Sans jour BE-EL2 qui offre le bouton : BLOCKED.
+      wahl = karteWaehlen(karten, BEVORZUGT.erhalten, (k) => hatKnopf(k, "per WhatsApp erhalten"),
+        { meiden: [ZIEL_KASTEN, ANFORDERUNGS_KASTEN], nurEigen: true });
       if (wahl.karte) { lu.woche = auf.woche; lu.tag = tagISO; break; }
     }
     lu.aufstellung = auf;
     if (!auf || !auf.ok) return { statut: "BLOCKED", lu, grund: (auf && auf.grund) || "ecran inatteignable" };
     lu.karten = karten.map((k) => ({ titel: k.titel, tag: k.tag, chips: k.chips }));
+    if (wahl && !wahl.karte && wahl.nurEigen) {
+      return { statut: "BLOCKED", lu,
+        grund: `aucun Baustellen-Tag d un Kasten « ${EIGENE_BOX} » (hors Zielkasten et Anforderungskasten) n offre `
+          + "« 📱 per WhatsApp erhalten ✓ » : le geste est irreversible (st « whatsapp », haken, pruefer, cloche au Sakra ; "
+          + "aucune porte ne le defait) et ne se joue plus sur un jour de la campagne. Precondition : un jour BE-EL2 "
+          + "« ohne LN » dont le Nachweis n est pas « eingereicht » (le Probekasten porte le temoin des ancres de depot)" };
+    }
     if (!wahl || !wahl.karte) {
       return { statut: "BLOCKED", lu,
         grund: "aucune carte de l onglet « Nach Tag » n offre « 📱 per WhatsApp erhalten ✓ » : ce bouton n existe que sur "
@@ -1947,7 +1992,7 @@ export const GESTE = {
     // l ecrasement n emportera rien puisqu il n y a rien — pas meme un temoin
     // de ce lot.
     const zielWahl = depotBoxWaehlen(karten, BEVORZUGT.neuZuordnenZiel, zeugen,
-      { nurLeer: true, ausser: wahl.karte.titel });
+      { nurLeer: true, ausser: wahl.karte.titel, kasten: ZIEL_KASTEN });
     lu.ziel_wahl = { weg: zielWahl.weg, kandidaten: zielWahl.kandidaten };
     lu.karte_ziel_vorher = zielWahl.karte;
     if (!zielWahl.karte) {
@@ -1956,8 +2001,9 @@ export const GESTE = {
           + `« ${wahl.karte.titel} » : `
           + "`boxNeuZuordnen` ECRASE la cle de la cible (managementRepository l.621-641), sans corbeille et sans "
           + "trace de ce qui a ete perdu, et le lot ne defait pas ce deplacement. Une cible qui porte deja un "
-          + `Leistungszeitraum ou un depot ne se joue pas. Il manque une SECONDE box sans Nachweis : le lot ${EL2_LOT} `
-          + `n en pose qu une (« ${EL2_KASTEN} », jeudi 08.10), et toutes les boxes de la campagne portent leur LN` };
+          + `Leistungszeitraum ou un depot ne se joue pas. Il manque la box cible « ${ZIEL_KASTEN} … », vide et sans jumelle `
+          + `servie, dans la semaine du geste : le lot ${EL2_LOT} ne pose que « ${EL2_KASTEN} », et aucune box de la campagne `
+          + "ni aucun autre Kasten BE-EL2 n est prise a sa place" };
     }
     lu.ziel_vorgesehen = zielWahl.karte.titel;
     lu.ziel_vorher_ohne_ln = ohneLn(zielWahl.karte);
@@ -2009,11 +2055,20 @@ export const GESTE = {
       if (!el) return { ok: false, grund: "le panneau « ↔ An welche Baustelle gehört dieser LN? » n offre aucun selecteur" };
       const opts = [...el.options].map((o) => ({ value: o.value, text: nn(o.text) }));
       const frei = opts.filter((o) => !/✓$/.test(o.text));
-      const opt = frei.find((o) => o.text.includes(a.ziel)) || frei[0];
+      // 24.09.2026 — LA CIBLE CHOISIE, OU RIEN. `a.ziel` est le titre de la
+      // CARTE (« 🛠 BE-EL2 … », `.ln-card-t`, LnManagementView l.715) ; le
+      // libelle de l option n a pas de pictogramme (`${z.title} · …`, l.948).
+      // `o.text.includes(a.ziel)` ne trouvait donc JAMAIS la cible choisie, et
+      // `|| frei[0]` prenait la premiere box « sans ✓ » de la liste — une box de
+      // la campagne des qu elle vient avant — sur laquelle `boxNeuZuordnen`
+      // ecrit `neu[zielBoxKey] = moved` (managementRepository l.700-708). On
+      // compare sans pictogramme, et il n y a plus de repli.
+      const zielNu = nn(a.ziel).replace(/^[^\p{L}\p{N}]+/u, "");
+      const opt = frei.find((o) => o.text.startsWith(zielNu + " ·") || o.text === zielNu);
       if (!opt) {
         return { ok: false, optionen: opts.map((o) => o.text),
-          grund: "toutes les Baustellenboxen proposees comme cible portent deja leur Leistungszeitraum "
-            + "(suffixe « ✓ » = !needsLn, l.903) : aucune ne peut etre ecrasee sans detruire un rec" };
+          grund: `la cible choisie « ${zielNu} » n est pas offerte sans « ✓ » par le selecteur (suffixe « ✓ » = !needsLn, l.903) : `
+            + "aucune autre box ne la remplace — `boxNeuZuordnen` ecrase la cle de la cible" };
       }
       el.scrollIntoView({ block: "center", behavior: "instant" });
       Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value").set.call(el, opt.value);
@@ -2033,7 +2088,12 @@ export const GESTE = {
     // depot. Le suffixe du libelle et la carte doivent dire la meme chose.
     const zielKarte = karteVon(await kartenLesen(page), lu.ziel);
     lu.karte_ziel_vorher = zielKarte;
-    if (!zielKarte || !ohneLn(zielKarte) || hatDepot(zielKarte)) {
+    if (!zielKarte || !istKasten(zielKarte.titel, ZIEL_KASTEN)) {
+      return { statut: "BLOCKED", lu,
+        grund: `la cible retenue par le selecteur « ${lu.ziel} » n est pas le Kasten « ${ZIEL_KASTEN} … » choisi `
+          + `(« ${zielWahl.karte.titel} ») : « Verschieben » ecraserait la cle d une box qui n est pas au lot. Le geste n est pas joue` };
+    }
+    if (!ohneLn(zielKarte) || hatDepot(zielKarte)) {
       return { statut: "BLOCKED", lu,
         grund: `la cible retenue « ${lu.ziel} » n est pas une box vide a l ecran `
           + `(pastilles : ${(zielKarte && zielKarte.kopf_chips || []).join(" · ") || "carte introuvable"}) : `
@@ -2351,7 +2411,7 @@ export const GESTE = {
     // donc qui reclamer), la Baustelle preferee ensuite, n importe quelle box
     // « ohne LN » enfin.
     const wahl = karteWaehlen(karten, BEVORZUGT.anfordern,
-      (k) => hatKnopf(k, "LN anfordern") || hatKnopf(k, "Erneut erinnern"));
+      (k) => hatKnopf(k, "LN anfordern") || hatKnopf(k, "Erneut erinnern"), { kasten: ANFORDERUNGS_KASTEN });
     lu.box_wahl = wahl.weg;
     if (!wahl.karte) {
       return { statut: "BLOCKED", lu,

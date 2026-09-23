@@ -677,14 +677,38 @@ const nichtZaehlend = (k) => {
  *  campagne. Tout ce qu il porte en LN vient d un lot lnb. */
 const istEigenerKasten = (k) => !!k && String(k.titel || "").includes(EIGENE_BOX);
 
-/** Une carte de JOUR est a nous quand son fichier porte la marque (le nom du
- *  fichier se lit dans le bouton « 📎 … »), ou quand elle vit sur le Kasten
- *  BE-EL2 avec la provenance « 🗂 LN-Management ». Une carte de la campagne
- *  n a ni l une ni l autre : ses pieces viennent des Sakra (🦺) ou des
- *  Mitarbeiter (👷), et ses chantiers sont les sept de VT2609. */
-const istEigeneKarte = (k) => !!k && (
+/** 24.09.2026 — LES KASTEN BE-EL2 ONT CHACUN UN ROLE. `includes("BE-EL2")`
+ *  dit « objet de la suite BE, pas de la campagne » et reste la garde de
+ *  propriete. Il ne CHOISIT plus : le lot des chaines pose, a cote du
+ *  « Probekasten », un « Zielkasten » (la cible d un deplacement, qui doit
+ *  rester SANS LN) et un « Anforderungskasten » (la box qu on reclame, qui
+ *  doit rester « ohne LN »). Un depot sur l un d eux — et le depot prefere
+ *  une box VIDE a notre propre temoin — detruirait la precondition de
+ *  l ancre qui l attend. Le depot et les decisions vont au Probekasten ; la
+ *  cible d un deplacement au Zielkasten ; l Anforderungskasten a personne. */
+const PROBE_KASTEN = "BE-EL2 Probekasten";
+const ZIEL_KASTEN = "BE-EL2 Zielkasten";
+const ANFORDERUNGS_KASTEN = "BE-EL2 Anforderungskasten";
+const istKasten = (titel, name) => String(titel || "").replace(/^[^\p{L}\p{N}]+/u, "").toLowerCase()
+  .startsWith(name.toLowerCase());
+const istProbeKasten = (k) => !!k && istKasten(k.titel, PROBE_KASTEN);
+
+/** Une carte de JOUR est a nous quand elle vit sur un Kasten BE-EL2 ET que
+ *  son fichier porte la marque (le nom du fichier se lit dans le bouton
+ *  « 📎 … ») ou sa provenance est « 🗂 LN-Management ».
+ *
+ *  24.09.2026 (tour 4) — LA MARQUE SEULE NE SUFFIT PLUS. Le tour 3 (23.09,
+ *  18:38, avant 79084441) a depose « vt2609-be-lnb-1-ouvrir-avant-decider-
+ *  0923183847.png » sur la box de CAMPAGNE « VT2609-B01 Frankfurt » (repli
+ *  « box ohne LN sans depot », supprime depuis). Au tour 4, cette carte du
+ *  05.10 a ete reconnue « a nous » par sa seule marque, et « lnb-akzeptieren »
+ *  l a ACCEPTEE (Verlauf : « ✓ LN akzeptiert · VT2609-B01 Frankfurt Sakra: M03
+ *  Camille Perrin ») — st « geprueft », pruefer LN-Management, cloche au
+ *  Sakra de la campagne. Un fichier a notre marque sur un jour de la campagne
+ *  est un RESIDU a signaler au pupitre, jamais une carte a nous. */
+const istEigeneKarte = (k) => !!k && istEigenerKasten(k) && (
   (k.dateien || []).some((d) => traegtMarke(d.text))
-  || (istEigenerKasten(k) && String(k.quelle || "").includes("🗂")));
+  || String(k.quelle || "").includes("🗂"));
 
 /** Le rang du panneau d une box qui offre « 🗂 LN selbst hochladen »
  *  (le panneau « ⏳ Wartet… » d une box vide, ou le panneau de Vorschlag). */
@@ -1052,10 +1076,14 @@ function depotBoxWaehlen(etat, { eigeneTitel = new Set(), nurEigenerKasten = fal
   const zwillingBelegt = (k) => alle.some((x) => x !== k && x.titel === k.titel && fremdBelegt(x));
   const leer = alle.filter((k) => boxOhneDepot(k) && !zwillingBelegt(k));
   const eigen = alle.filter((k) => boxMitEigenemDepot(k, eigeneTitel) && !zwillingBelegt(k));
-  const el2Leer = leer.find(istEigenerKasten);
-  if (el2Leer) return { karte: el2Leer, weg: `Kasten ${EIGENE_BOX}, sans aucun depot` };
-  const el2Eigen = eigen.find(istEigenerKasten);
-  if (el2Eigen) return { karte: el2Eigen, weg: `Kasten ${EIGENE_BOX}, portant deja notre seul depot (redepot)` };
+  // 24.09.2026 — LE PROBEKASTEN SEUL. `istEigenerKasten` attrape aussi le
+  // Zielkasten et l Anforderungskasten ; et `leer` passant AVANT `eigen`, le
+  // depot aurait pris une de ces boxes vides plutot que le Probekasten qui
+  // porte deja notre temoin — detruisant la precondition de l ancre qui l attend.
+  const el2Leer = leer.find(istProbeKasten);
+  if (el2Leer) return { karte: el2Leer, weg: `Kasten ${PROBE_KASTEN}, sans aucun depot` };
+  const el2Eigen = eigen.find(istProbeKasten);
+  if (el2Eigen) return { karte: el2Eigen, weg: `Kasten ${PROBE_KASTEN}, portant deja notre seul depot (redepot)` };
   // 23.09.2026 — PLUS AUCUN REPLI SUR UNE BOX DE LA CAMPAGNE. Le cas (3) posait
   // le temoin sur « une box ohne LN de la semaine, sans depot » quand BE-EL2
   // manquait. C est DESTRUCTEUR : `hooks.js#lnSelbstHochladen` ferme la
@@ -1070,7 +1098,7 @@ function depotBoxWaehlen(etat, { eigeneTitel = new Set(), nurEigenerKasten = fal
   void leer; void nurEigenerKasten;
   return {
     karte: null,
-    grund: `aucun Kasten « ${EIGENE_BOX} » vide ou portant notre seul depot dans la semaine ouverte — precondition : le Kasten « ${EIGENE_BOX} Probekasten … » que le lot einsatzleiter-2 pose le jeudi de la semaine ouverte, sans LN. Aucune box de la campagne n est empruntee (repli supprime le 23.09) : y deposer fermerait sa reclamation et reecrirait ses jumelles (hooks.js#lnSelbstHochladen, gleicheBaustellenLnRec)`,
+    grund: `aucun Kasten « ${PROBE_KASTEN} … » vide ou portant notre seul depot dans la semaine ouverte — precondition : le Kasten « ${PROBE_KASTEN} … » que le lot einsatzleiter-2 pose le jeudi de la semaine ouverte, sans LN. Aucune box de la campagne n est empruntee (repli supprime le 23.09) : y deposer fermerait sa reclamation et reecrirait ses jumelles (hooks.js#lnSelbstHochladen, gleicheBaustellenLnRec) ; le Zielkasten et l Anforderungskasten gardent leur role`,
     angeboten: alle.slice(0, 12).map((k) => ({ titel: k.titel, tag: k.tag, status: k.status, ohneLn: k.ohneLn, quelle: k.quelle, vorschlag: vorschlagRang(k) >= 0 })),
   };
 }
@@ -1354,11 +1382,20 @@ async function vorschlagBoxSichern(page, o, { bevorzugt = null, anker = "box" } 
   const mitPanelVon = (e) => e.karten
     .map((k, i) => ({ k, i, pi: vorschlagRang(k) }))
     .filter((x) => x.pi >= 0);
-  const mitPanel = mitPanelVon(etat);
+  // 24.09.2026 (tour 4) — PLUS NI « BAUSTELLE PREFEREE » NI « PREMIERE BOX ».
+  // `eigen || gewollt || mitPanel[0]` prenait, des que notre Kasten n offrait
+  // plus de Vorschlag, la box preferee (SPUR.eingereichtTitel, qui peut nommer
+  // un chantier de la campagne) ou la premiere box qui en offre un. Au tour 4,
+  // « lnb-box-manuell » est parti ainsi sur « VT2609-B01 Frankfurt »
+  // (vorbedingung `eigen:false`) et la porte a repondu « LN-Zeitraum manuell
+  // zugeordnet · VT2609-B01 Frankfurt (1 Tage) ✓ » : box rec {typ:"manuell",
+  // bestaetigt:true} et haken sur un jour de la campagne
+  // (hooks.js#boxManuellZuordnen). Seules nos boxes (Kasten BE-EL2) se
+  // prennent ; la preference ne departage qu elles.
+  const mitPanel = mitPanelVon(etat).filter((x) => istEigenerKasten(x.k) && !istKasten(x.k.titel, ANFORDERUNGS_KASTEN));
   if (mitPanel.length) {
-    const eigen = mitPanel.find((x) => istEigenerKasten(x.k));
     const gewollt = bevorzugt ? mitPanel.find((x) => x.k.titel === bevorzugt) : null;
-    const w = eigen || gewollt || mitPanel[0];
+    const w = gewollt || mitPanel.find((x) => istProbeKasten(x.k)) || mitPanel[0];
     return { ok: true, i: w.i, pi: w.pi, karte: w.k, neu: false, etat };
   }
 
@@ -1665,9 +1702,16 @@ export const GESTE = {
     const nav = await zuTagen(page, o);
     if (!nav.ok) return { statut: "BLOCKED", lu: nav.lu || nav, grund: nav.grund };
     const woche = await wochePruefen(page);
-    // Notre carte d abord (fabriquee s il le faut, point 7) : c est SON
-    // acceptation que « akzeptanz-zurueck » et « entkoppeln » reprendront.
-    const ziel = await eingereichtSichern(page, o, { anker: "akzeptieren" });
+    // Notre carte (fabriquee s il le faut, point 7) : c est SON acceptation
+    // que « akzeptanz-zurueck » et « entkoppeln » reprendront.
+    // 24.09.2026 — ET ELLE SEULE (`nurEigen`). Sans ce drapeau,
+    // `eingereichtSichern` retombait sur « la premiere carte « eingereicht »
+    // avec fichier » de la CAMPAGNE, et l ACCEPTAIT : st « geprueft », le
+    // LN-Management inscrit comme pruefer, le haken du jour, une cloche au
+    // Sakra (hooks.js#akzeptieren → managementRepository.akzeptieren,
+    // notifySakra) — la Prüfung d un Nachweis que personne n a ouvert, sur un
+    // objet de l oracle VT2609. Sans carte a nous : BLOCKED qui nomme le Kasten.
+    const ziel = await eingereichtSichern(page, o, { anker: "akzeptieren", nurEigen: true });
     if (!ziel.ok) {
       return { statut: "BLOCKED", lu: { woche, vorbedingung: ziel.vorbedingung || null, etat: ziel.etat ? ziel.etat.karten.slice(0, 8) : null, refus: ziel.refus || null }, grund: ziel.grund };
     }
@@ -2260,7 +2304,13 @@ export const GESTE = {
       const c = wieder.etat.karten.find((y) => gleicheKarte(y, z.titel, z.tag));
       return !!c && (c.dateien.length > 0 || c.status !== "angefordert");
     };
-    const eigene = echte.filter((x) => x.text.includes(EIGENE_BOX) && !/✓\s*$/.test(x.text) && !belegt(x));
+    // 24.09.2026 — L ANFORDERUNGSKASTEN N EST PAS UNE CIBLE : y deplacer notre
+    // LN le ferait « eingereicht » et lnb-2 « lnb-ln-anfordern » perdrait la
+    // seule box BE-EL2 « ohne LN » qu on lui a posee. Le Zielkasten passe en
+    // tete (c est son role), un autre jour BE-EL2 libre ensuite.
+    const eigene = echte.filter((x) => x.text.includes(EIGENE_BOX) && !/✓\s*$/.test(x.text) && !belegt(x)
+      && !istKasten(zerlegen(x.text).titel, ANFORDERUNGS_KASTEN))
+      .sort((a, b) => Number(istKasten(zerlegen(b.text).titel, ZIEL_KASTEN)) - Number(istKasten(zerlegen(a.text).titel, ZIEL_KASTEN)));
     lu.zieleEigen = eigene.map((x) => x.text);
     lu.zieleEigenBelegt = echte.filter((x) => x.text.includes(EIGENE_BOX) && !eigene.includes(x)).map((x) => x.text);
 
@@ -2683,9 +2733,27 @@ export const GESTE = {
             + (art === "anr" && gewaehlt.imZeitraum ? " · la borne « Nur im Einsatzzeitraum » reste posee : la retirer etendrait le geste a toutes les Baustellen portant cette A-Nummer, dont les box recs seraient ecrases" : "") };
       }
       // Les titres annonces : « 🛠 VT2609-B01 Frankfurt · 3 Tage » → le nom.
+      // 24.09.2026 (tour 4) — EN CAPITALES. Les pastilles `.wchip` sont
+      // peintes en capitales par la feuille de style, et `innerText` rend ce
+      // qui est peint : le tour 4 a lu « BE-EL2 PROBEKASTEN 2026-10-07 », que
+      // `x.titel === nom` ne retrouvait jamais sur la carte « BE-EL2
+      // Probekasten 2026-10-07 » — d ou « absent de l ecran » et un FAIL
+      // d instrument. Toute comparaison nom ↔ titre passe par `gleicherName`.
+      const gleicherName = (a, b) => String(a || "").toLowerCase() === String(b || "").toLowerCase();
       const namen = (angekuendigt.chantiers || [])
         .map((t) => t.replace(/^🛠\s*/, "").split("·")[0].trim())
         .filter(Boolean);
+      const angekuendigtVon = (titel) => namen.some((nom) => gleicherName(nom, titel));
+      // UN GESTE DE MASSE NE PART QUE SUR NOS BOXES. « Ohne LN » ne suffit pas :
+      // une box de la campagne sans LN recevrait un box rec
+      // {typ:"manuell", bestaetigt:true} et le haken LN sur ses jours
+      // (hooks.js#zeitraumAufAlleAnwenden) — une journee de VT2609 declaree
+      // couverte par un Nachweis que personne n a fourni.
+      const fremdAngekuendigt = [...new Set(namen)].filter((nom) => !nom.toUpperCase().includes(EIGENE_BOX));
+      if (fremdAngekuendigt.length) {
+        return { ok: false, angekuendigt, gewaehlt,
+          grund: `la portee annoncee contient ${fremdAngekuendigt.length} chantier(s) qui ne sont pas des Kasten « ${EIGENE_BOX} » : ${fremdAngekuendigt.join(", ")}. La passe de masse y poserait un box rec confirme et le haken LN : ce lot n ecrit pas sur la campagne` };
+      }
       // Le compte que le bouton annonce entre parentheses : « ✓ Auf alle
       // anwenden (n) » (LnManagementView.jsx:830). C est le nombre de boxes
       // que la porte va toucher, dit par l ecran lui-meme.
@@ -2709,11 +2777,11 @@ export const GESTE = {
       // ce lot n ecrase pas ce qu il n a pas pose.
       const schonBedient = [];
       for (const nom of [...new Set(namen)]) {
-        const karten = foto.karten.filter((x) => x.titel === nom);
+        const karten = foto.karten.filter((x) => gleicherName(x.titel, nom));
         if (!karten.length) { schonBedient.push(`${nom} (annonce par le panneau, absent de l ecran : son etat ne peut pas etre verifie)`); continue; }
         for (const x of karten) if (!x.ohneLn) schonBedient.push(`${nom} · ${x.tag} (« ${x.statusText || x.status} », deja servie)`);
       }
-      const vorherStatus = [...vorherAlle.values()].filter((x) => namen.includes(x.titel));
+      const vorherStatus = [...vorherAlle.values()].filter((x) => angekuendigtVon(x.titel));
       if (schonBedient.length) {
         return { ok: false, angekuendigt, gewaehlt, vorher: vorherStatus,
           grund: `la portee annoncee (${namen.length} chantier(s)) contient ${schonBedient.length} box qui n est plus « ohne LN » : ${schonBedient.join(" · ")}. La passe de masse ecrirait un box rec {typ:"manuell", bestaetigt:true} par-dessus le leur, et ce lot n ecrase pas une Zuordnung qu il n a pas posee.` };
@@ -2730,7 +2798,7 @@ export const GESTE = {
       const nach = await bisWahrOderFehler(page, async () => {
         const e = await kartenLesen(page);
         const start = e.karten.find((x) => x.titel === k.titel) || null;
-        const betroffen = e.karten.filter((x) => namen.includes(x.titel));
+        const betroffen = e.karten.filter((x) => angekuendigtVon(x.titel));
         return { e, start, betroffen };
       }, (x) => x.start && x.start.tage.length > 0 && x.start.tage.every((t) => t.gruen) && vorschlagRang(x.start) < 0, SCHREIB_WARTE_S, 900);
       const toasts = { kurz: nach.toasts, fehler: nach.fehler ? [{ text: nach.fehler }] : [] };
@@ -2764,13 +2832,13 @@ export const GESTE = {
       const geaendert = [];
       for (const [key, alt] of vorherAlle) {
         const neu = nachAlle.get(key);
-        if (!neu) { if (!namen.includes(alt.titel)) nichtAngesagt.push(`${alt.titel} · ${alt.tag} : la carte a quitte l ecran`); continue; }
+        if (!neu) { if (!angekuendigtVon(alt.titel)) nichtAngesagt.push(`${alt.titel} · ${alt.tag} : la carte a quitte l ecran`); continue; }
         if (!anders(alt, neu)) continue;
         geaendert.push({ titel: alt.titel, tag: alt.tag, vorher: `${alt.status} [${alt.tage}]`, nachher: `${neu.status} [${neu.tage}]` });
-        if (!namen.includes(alt.titel)) nichtAngesagt.push(`${alt.titel} · ${alt.tag} : « ${alt.status} [${alt.tage}] » → « ${neu.status} [${neu.tage}] »`);
+        if (!angekuendigtVon(alt.titel)) nichtAngesagt.push(`${alt.titel} · ${alt.tag} : « ${alt.status} [${alt.tage}] » → « ${neu.status} [${neu.tage}] »`);
       }
       const unberuehrt = [...new Set(namen)].filter((nom) => {
-        const betroffen = [...vorherAlle.values()].filter((x) => x.titel === nom);
+        const betroffen = [...vorherAlle.values()].filter((x) => gleicherName(x.titel, nom));
         return betroffen.length > 0 && betroffen.every((alt) => !anders(alt, nachAlle.get(`${alt.titel}|${alt.tag}`)));
       });
       res.wirkung = {
@@ -2788,7 +2856,12 @@ export const GESTE = {
       }
       if (!v.ok) return { ...res, grund: `le geste de masse ne se relit pas au Verlauf : ${v.grund}` };
       // Les boxes que CE lot vient de servir : les seules qu il pourra rouvrir.
-      for (const nom of new Set(namen)) if (!SPUR.eigeneBoxen.includes(nom)) SPUR.eigeneBoxen.push(nom);
+      // Le TITRE de la carte, pas le nom en capitales de la pastille :
+      // `vorschlagBoxSichern` compare `SPUR.eigeneBoxen` a `k.titel`.
+      for (const nom of new Set(namen)) {
+        const t = (foto.karten.find((x) => gleicherName(x.titel, nom)) || {}).titel || nom;
+        if (!SPUR.eigeneBoxen.includes(t)) SPUR.eigeneBoxen.push(t);
+      }
       return { ...res, ok: true };
     };
 
@@ -2812,7 +2885,7 @@ export const GESTE = {
     // pourquoi dans son infobulle), et la portee que ce lot refuse parce
     // qu elle deborderait sur des boxes deja servies. Dans ces cas l ancre
     // n est pas tenue — elle n est pas contredite non plus.
-    const nichtGespielt = (g) => /Vorschlag Leistungszeitraum|aucune Baustellenbox|est eteint|deja servie|Monatssperre|n annonce aucun chantier/.test(g);
+    const nichtGespielt = (g) => /Vorschlag Leistungszeitraum|aucune Baustellenbox|est eteint|deja servie|Monatssperre|n annonce aucun chantier|ne sont pas des Kasten/.test(g);
     const beide = nichtGespielt(zGrund) && nichtGespielt(aGrund);
     return {
       statut: beide ? "BLOCKED" : "FAIL", lu,
