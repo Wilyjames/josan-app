@@ -29,7 +29,7 @@ import { fileURLToPath } from "node:url";
 import {
   SCHRIFT_STUFEN, SCHRIFT_STANDARD, SCHRIFTEN, schriftVon,
   naechsteStufe, stufeVerschieben, fsVariablen, normUi, schriftAnwenden,
-  UI_LOKAL_KEY, UI_LOKALE_FELDER, lokaleAnzeige, lokaleAnzeigeSchreiben,
+  UI_LOKALE_FELDER, lokaleAnzeige, lokaleAnzeigeSchreiben,
   lokaleAnzeigeLoeschen, ohneAnzeige, mitLokalerAnzeige, UI_STANDARD_FELDER,
 } from "../ui-schrift.js";
 import { FS_SKALA, css } from "../../styles.js";

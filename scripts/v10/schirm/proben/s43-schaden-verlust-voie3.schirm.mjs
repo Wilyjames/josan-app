@@ -12,7 +12,7 @@ const corps = (page) => page.evaluate(() => (document.body.innerText || "").repl
 
 async function frapperInputVisible(page, o, matcherFn, texte) {
   const pos = await page.evaluate((fnSrc) => {
-    // eslint-disable-next-line no-eval
+     
     const matcher = eval(fnSrc);
     const el = matcher();
     if (!el) return null;

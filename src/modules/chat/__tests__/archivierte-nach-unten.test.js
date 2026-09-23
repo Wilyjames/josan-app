@@ -27,7 +27,7 @@ describe("Mitteilungen · les chats archivés vont tout en bas", () => {
     // Lundi de la semaine : le bloc 0 est fini (lundi seul), le bloc 1 court encore (mercredi).
     const monday = new Date(2026, 8, 21, 0, 0, 0); // 21.09.2026
     const heute = new Date(2026, 8, 23, 0, 0, 0);  // mercredi 23.09
-    const tag = (i) => ({ uhrzeit: "06:00-18:00", kunde: "", anr: "", ln: "", status: "", kritisch: "", tp: "", ap: "" });
+    const tag = () => ({ uhrzeit: "06:00-18:00", kunde: "", anr: "", ln: "", status: "", kritisch: "", tp: "", ap: "" });
     const block = (title, tage, name) => {
       const days = Array.from({ length: 7 }, () => ({ uhrzeit: "" }));
       const titles = Array.from({ length: 7 }, () => "");

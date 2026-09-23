@@ -133,7 +133,7 @@ import { tagesSpanne } from "../lib/spanne.js";
 import { adminAntwortFehler } from "../lib/kontenFehler.js";
 // S26 (04.09.2026) : « Lädt … » n'est plus le repli d'une fiche introuvable.
 import { maStartZiel } from "../lib/profil-laden.js";
-import { PSA_BASE, PSA, SAFE_BASE, SAFE, psaFor, safeFor, psaFuer, safeFuer } from "../lib/psa.js";
+import { PSA_BASE, PSA, SAFE_BASE, SAFE, psaFuer, safeFuer } from "../lib/psa.js";
 import { FUNKTIONEN, FUNKTIONS_KATALOG, EINGEBAUTE_CODES, funktionAnzeige, funktionKurz, funktionsLabel, funktionsCode, funktionsKuerzel, DOPPELFUNKTIONEN_STANDARD, doppelfunktionOptionen, eigeneFunktionPruefen, setEigeneFunktionen, STATUS, statusLabel, einsaetzeImZeitraum, MAT_STATUS, packWeek, unpackWeek, emptyBlock, weekEinsaetze, blockDays, problemSchichten, computeWeek, allEinsaetze, weekIndexForDate, sakraOf, buildAbsences, isAbsent, teamHatSakra, nextShifts, buildICS, weekAuslastung, auslastungStufe, ruheVerstoesse, geplanteSchicht, AUSLASTUNG_SEUIL_H, noteStufe, aktiveBaustellenNamen, istLetzteSchicht, tagHatDaten, tagAmBoard, setDurchfuehrung, setBestaetigungsTor } from "../lib/woche.js";
 // n°64 : le Treffpunkt est un champ libre — parfois une adresse, parfois un
 // lien de carte très long. Une seule règle décide ce qui s'affiche et où mène
@@ -472,7 +472,7 @@ function StammTextFeld({wert="",anzeigen=(v)=>String(v??""),normalisieren=(v)=>v
   useEffect(()=>{if(text===extern)return;const el=ref.current;
     if(!el||(typeof document!=="undefined"&&document.activeElement===el))return;
     const t=setTimeout(()=>{if(ref.current&&document.activeElement!==ref.current)speichern({target:ref.current});},120);
-    return()=>clearTimeout(t);},[text]); // eslint-disable-line react-hooks/exhaustive-deps
+    return()=>clearTimeout(t);},[text]);  
   // 10.09.2026 — la valeur se lit dans l'ÉVÉNEMENT, pas dans la fermeture :
   // un `blur` qui suit la frappe dans la même microtâche (sondes d'écran,
   // navigateur lent) voyait encore l'ancien `text` et n'enregistrait rien —

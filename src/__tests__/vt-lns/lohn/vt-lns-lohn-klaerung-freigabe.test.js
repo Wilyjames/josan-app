@@ -266,7 +266,7 @@ describe("③ Freigabe · accordée, refusée, reprise, re-donnée", () => {
   it("un Pflichtdokument retiré BLOQUE la Freigabe — décision 13, et le refus nomme la pièce", async () => {
     const dok = (Q.uebersicht.maDokumente || [])
       .find((d) => d.mitarbeiterId === "nw02" && !d.deletedAt);
-    await alsAkteur(AKTEURE.verwaltung, () => verwaltungRepository.dokumentLoeschen(dok.id, { akteur: AKTEURE.verwaltung.name, grund: "VT-LNS · Prüfung der Sperre" , grund: "Banc: geprüfte Löschung" }));
+    await alsAkteur(AKTEURE.verwaltung, () => verwaltungRepository.dokumentLoeschen(dok.id, { akteur: AKTEURE.verwaltung.name, grund: "VT-LNS · Prüfung der Sperre" }));
     const sperre = await lohnRepository.dokumentSperre({ mitarbeiterId: "nw02" });
     expect(sperre, "un texte rouge n'est pas un verrou : la PORTE doit refuser")
       .toBe(ORAKEL_LOHN.freigabe.dokument);

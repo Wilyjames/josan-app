@@ -31,7 +31,6 @@ const DATEN = DEMANDE === "alle" ? JALONS : DEMANDE ? [DEMANDE] : [phaseBis("A1"
 
 async function zwischenstand(bis) {
   const W = await mondeMitLohn(bis);
-  const b = basis(W);
   const o = { _: `L'état du monde AU ${bis}, dérivé par les moteurs (jamais posé). Le monde est incomplet à cette date : ces nombres ne sont pas ceux du cahier, ils sont ce que les moteurs rendent ce jour-là.`,
     erzeugt: new Date().toISOString(), runId: DATENSATZ.runId, bis, monate: MONATE };
 

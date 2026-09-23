@@ -818,7 +818,7 @@ const _chatRepositoryRoh = {
     // dix pour la direction) fois les hommes au registre.
     let index = [];
     try { const i = await sGet("state:chatindex", []); if (Array.isArray(i)) index = i; } catch { index = []; }
-    let mitarbeiter = [];
+    let mitarbeiter;
     try {
       const sd = await sGet(STAMMDATEN_KEY, null);
       mitarbeiter = (sd && Array.isArray(sd.mitarbeiter)) ? sd.mitarbeiter : [];

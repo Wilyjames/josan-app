@@ -142,7 +142,7 @@ function fuhrparkRechtFehler(rolle, schreibRechte) {
 async function monatsWache(datum, was) {
   const monat = String(datum || "").slice(0, 7);
   if (!/^\d{4}-\d{2}$/.test(monat)) return;
-  let zu = false;
+  let zu;
   try { zu = !!(await abschlussRepository.istGeschlossen(monat)); }
   catch { return; }
   if (zu) throw new Error(`Monat ${monat} ist geschlossen — ${was} nicht mehr moeglich. Erst den Monatsabschluss oeffnen.`);

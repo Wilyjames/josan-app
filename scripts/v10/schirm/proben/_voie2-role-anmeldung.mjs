@@ -83,6 +83,6 @@ export async function connecterCommeRole(page, o, mail) {
   } catch (e) {
     return { ok: false, grund: `exception: ${String(e).slice(0, 200)}` };
   } finally {
-    // eslint-disable-next-line no-unused-vars
+     
   }
 }

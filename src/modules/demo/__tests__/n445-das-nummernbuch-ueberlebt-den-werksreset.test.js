@@ -52,7 +52,7 @@ describe("n°445 · le carnet à souches survit à la sortie d'usine", () => {
   it("① avant la sortie d'usine : les numéros se suivent", () => {
     let a = normArchiv(null);
     const un = poser(a, "verwaltung", "2026-09", "Septembre"); a = un.archiv;
-    const deux = poser(a, "verwaltung", "2026-10", "Octobre"); a = deux.archiv;
+    const deux = poser(a, "verwaltung", "2026-10", "Octobre");
     expect(un.eintrag.nummer).toMatch(/-0001$/);
     expect(deux.eintrag.nummer).toMatch(/-0002$/);
   });

@@ -1,10 +1,11 @@
 // Wortlaut n°204 : les deux défauts trouvés par la console sont corrigés. Le
 // second était ici — l'aperçu demandait au réseau une pièce qu'il avait déjà
 // en main (« Fetch API cannot load data:application/pdf… »).
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
 import { tt } from "../i18n.js";
 import { downloadDataUrl } from "../lib/files.js";
+import { dataUrlZuBlob } from "../lib/data-url.js";
 
 function dateiTyp(file) {
   const typ = String((file && file.type) || "").toLowerCase();
@@ -14,74 +15,37 @@ function dateiTyp(file) {
   return treffer ? treffer[1].toLowerCase() : "application/octet-stream";
 }
 
-// ============================================================
-//  12.09.2026 — « corrige » (Wilfrid) : L'APERÇU DEMANDAIT AU RÉSEAU CE QU'IL
-//  AVAIT DÉJÀ EN MAIN.
-//
-//  MESURÉ EN PRODUCTION (build CGclL3Mh, recette rz-fixed-im-rahmen) :
-//    « Fetch API cannot load data:application/pdf;… » @ DateiVorschau
-//  `fetch(file.data)` sur une data-URL est une requête RÉSEAU aux yeux du
-//  navigateur, et notre `connect-src` (public/_headers) ne permet pas `data:`.
-//  Quand elle est refusée, le composant posait `url: ""` et l'écran restait sur
-//  « PDF wird geladen … » : la pièce arrivée dans la cloche ne s'ouvrait pas.
-//  Le geste réussissait ailleurs — une page servie par le Service Worker depuis
-//  son cache ne porte pas l'en-tête — donc le même clic marchait ou non selon
-//  d'où venait la page. C'est le pire des défauts : intermittent et invisible.
-//
-//  LE REMÈDE SUPPRIME LA QUESTION AU LIEU D'OUVRIR UNE PERMISSION. Une data-URL
-//  porte ses octets : on les DÉCODE, ici, sans réseau. Rien à demander au CSP,
-//  rien qui dépende du cache, et le même chemin pour tout le monde.
-// ============================================================
-/** Les octets d'une data-URL, décodés sur place. `null` si ce n'en est pas une
- *  ou si elle est illisible — l'appelant retombe alors sur son message d'attente
- *  plutôt que de monter un aperçu vide. */
-export function dataUrlZuBlob(dataUrl) {
-  const s = String(dataUrl || "");
-  const komma = s.indexOf(",");
-  if (!/^data:/i.test(s) || komma < 0) return null;
-  const kopf = s.slice(5, komma);
-  const typ = (kopf.split(";")[0] || "application/octet-stream").trim() || "application/octet-stream";
-  const roh = s.slice(komma + 1);
-  try {
-    if (/;base64/i.test(kopf)) {
-      const bin = atob(roh);
-      const bytes = new Uint8Array(bin.length);
-      for (let i = 0; i < bin.length; i += 1) bytes[i] = bin.charCodeAt(i);
-      return new Blob([bytes], { type: typ });
-    }
-    // data-URL non encodée (rare, mais légale) : le texte est pourcent-encodé.
-    return new Blob([decodeURIComponent(roh)], { type: typ });
-  } catch { return null; }
-}
-
 /** Aperçu intégré pour éviter les onglets vides et les pop-ups bloqués. */
 export default function DateiVorschau({ file, name, onClose }) {
-  const [objekt, setObjekt] = useState({ fuer: null, url: "" });
-  const objektUrl = objekt.fuer === file ? objekt.url : ""; // URL du PDF COURANT uniquement
+  // 24.09.2026 — L'URL SE CALCULE, ELLE NE SE POSE PLUS DANS UN ÉTAT.
+  //  Le décodage d'une data-URL est SYNCHRONE depuis le n°441 : plus rien
+  //  n'attend le réseau. Garder un `useState` posé depuis un effet faisait
+  //  donc deux rendus au lieu d'un, dont le premier montrait « PDF wird
+  //  geladen … » pour une pièce déjà entièrement là, et la règle
+  //  `set-state-in-effect` le disait. La valeur est dérivée du `file` : elle
+  //  se calcule au rendu, et l'effet ne garde que ce qui lui revient
+  //  vraiment, la RESTITUTION de l'URL. Le message d'attente reste pour le
+  //  seul cas qui l'appelle encore : une data-URL illisible, qui rend "".
   const [miniBild, setMiniBild] = useState(false);
   const typ = dateiTyp(file);
   const titel = (file && file.name) || name || tt("Dokument");
   const istBild = typ.startsWith("image/");
   const istPdf = typ.includes("pdf");
-
-  useEffect(() => {
-    let aktiv = true;
-    let url = "";
-    if (file && file.data && istPdf) {
-      // Aucun `fetch` : les octets sont déjà là (voir l'en-tête de ce fichier).
-      const blob = dataUrlZuBlob(file.data);
-      if (blob) {
-        url = URL.createObjectURL(blob);
-        setObjekt({ fuer: file, url });
-      } else {
-        setObjekt({ fuer: file, url: "" });
-      }
-    }
-    return () => {
-      aktiv = false;
-      if (url) URL.revokeObjectURL(url);
-    };
+  const objektUrl = useMemo(() => {
+    if (!(file && file.data && istPdf)) return "";
+    // Aucun `fetch` : les octets sont déjà là (voir l'en-tête de ce fichier).
+    const blob = dataUrlZuBlob(file.data);
+    return blob ? URL.createObjectURL(blob) : "";
   }, [file, istPdf]);
+
+  //  La contrepartie du calcul ci-dessus : chaque URL fabriquée est rendue au
+  //  navigateur quand elle change, et à la fermeture. Le drapeau « aktiv » qui
+  //  vivait ici ne servait plus depuis que le décodage est synchrone : il
+  //  n'était jamais relu, et un garde qu'on ne lit pas ne garde rien.
+  useEffect(() => {
+    if (!objektUrl) return undefined;
+    return () => URL.revokeObjectURL(objektUrl);
+  }, [objektUrl]);
 
   useEffect(() => {
     const taste = (e) => { if (e.key === "Escape") onClose && onClose(); };

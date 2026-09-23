@@ -409,7 +409,7 @@ async function gesteGateSweep(page, o, g) {
   // 11.09 (F3) : ce geste est RÉSERVÉ AU PUPITRE, qui le joue en dernier avec
   // rz-master-gate-sweep. Rien n'est touché ici, pas même la Diagnose.
   return gesteErgebnis(o, g, "BLOCKED", null, "réservé au pupitre (dernier chantier) : joué avec rz-master-gate-sweep, non touché ici");
-  // eslint-disable-next-line no-unreachable
+   
   // Deux gestes de CETTE ligne sont des opérations de BANC, jamais jouables
   // à l'écran (aucun composant ne porte « 604 portes », « 191 pages » ni un
   // manifeste VT2609 — recherché dans tout src/, seul le générateur du

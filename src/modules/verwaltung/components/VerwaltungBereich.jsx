@@ -649,8 +649,19 @@ function DokumentTypen({ vw, toast, einstellungen = null, akteur, rolle = "", da
 
 function MaDokumente({ vw, maId, mitarbeiter, toast, akteur, rolle = "", darfRueckweg = false,
   einstellungen = null }) {
-  const ma = mitarbeiter.find((m) => m.id === maId) || {};
-  const fn = funktionenVon(ma, vw.maFunktionen);
+  //  Le repli `|| {}` fabriquait un objet NEUF a chaque rendu, ce qui faisait
+  //  changer la dependance ci-dessous a chaque fois : la memorisation ne
+  //  memorisait rien. Elle tient dans son propre memo.
+  const ma = useMemo(() => mitarbeiter.find((m) => m.id === maId) || {}, [mitarbeiter, maId]);
+  // 24.09.2026 — CETTE LISTE EST UNE COPIE, ET C'EST DOUBLEMENT UTILE.
+  //  `funktionenVon` rend la liste DU MAGASIN telle quelle, sans copie : le
+  //  composant tenait donc une reference vivante sur l'etat, que n'importe
+  //  quel appelant pourrait modifier sous lui. Le compilateur React le voyait
+  //  et refusait d'optimiser tout le composant, en nommant precisement cette
+  //  dependance (« may be modified later ») pour le memo de `lage` en dessous.
+  //  Une copie memorisee ferme les deux : la valeur devient suivie, et l'ecran
+  //  ne partage plus son tableau avec le magasin.
+  const fn = useMemo(() => [...funktionenVon(ma, vw.maFunktionen)], [ma, vw.maFunktionen]);
   const docs = useMemo(() => dokumenteVon(vw.maDokumente, vw.dokumentTypen, maId, new Date()),
     [vw.maDokumente, vw.dokumentTypen, maId]);
   // 04.09.2026, ronde 7 — LES ARCHIVÉS SE VOIENT ENFIN. `dokumentLoeschen`

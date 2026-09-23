@@ -104,7 +104,7 @@ async function ecrireChampType(page, selecteur, valeur) {
   return page.evaluate((sel, val, setFn) => {
     const el = document.querySelector(sel);
     if (!el) return false;
-    // eslint-disable-next-line no-eval
+     
     (0, eval)(setFn)(el, val);
     return true;
   }, selecteur, valeur, setNativeValue);

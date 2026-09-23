@@ -11,7 +11,7 @@ const boutons = (page) => page.evaluate(() => [...document.querySelectorAll("but
 
 async function frapperVisible(page, o, elGetterSrc, texte, effacerAvant) {
   const pos = await page.evaluate((fnSrc) => {
-    // eslint-disable-next-line no-eval
+     
     const el = eval(fnSrc)();
     if (!el) return null;
     el.scrollIntoView({ block: "center" }); el.focus();

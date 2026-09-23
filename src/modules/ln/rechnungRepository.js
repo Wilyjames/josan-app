@@ -79,7 +79,7 @@ async function meldeZuordnung({ key, nr, betrag, baustelle, akteur }) {
 async function rechnungMonatVerriegelt(datum) {
   const m = String(datum || "").slice(0, 7);
   if (!/^\d{4}-\d{2}$/.test(m)) return null;
-  let zu = false;
+  let zu;
   try { zu = !!(await abschlussRepository.istGeschlossen(m)); }
   catch { return null; }
   return zu ? `Monat ${m} ist geschlossen — die Rechnungs-Zuordnung lässt sich nicht mehr ändern. Erst den Monatsabschluss öffnen.` : null;

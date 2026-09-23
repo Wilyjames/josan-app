@@ -75,7 +75,7 @@ const kv = {
     // pas une preuve de faute.
     const wo = /^(\d{2})\.(\d{2})-\d{2}\.\d{2}\.(\d{2})/.exec(String(key || ""));
     if (wo) {
-      let zu = false;
+      let zu;
       try { zu = !!(await abschlussRepository.istGeschlossen(`20${wo[3]}-${wo[2]}`)); }
       catch { zu = false; }
       if (zu) throw new Error(`Monat 20${wo[3]}-${wo[2]} ist geschlossen — kein Leistungsnachweis mehr. Erst den Monatsabschluss öffnen.`);

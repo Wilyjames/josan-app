@@ -430,8 +430,8 @@ const kv = {
     // decision restait au sidecar. On relit AVANT de reserver quoi que ce
     // soit ; rejuger autrement reste possible, c'est le meme mot qui ne l'est
     // plus (la re-decision est visible au journal, `vorher → nachher`).
-    const frueher = ((norm(await sGet(MATERIAL_KEY, null)).vorschlagEntscheidungen || {})
-      [vorschlag.key]) || null;
+    const entscheidungen = norm(await sGet(MATERIAL_KEY, null)).vorschlagEntscheidungen || {};
+    const frueher = entscheidungen[vorschlag.key] || null;
     if (frueher && frueher.status === status) return { key: vorschlag.key, status };
     if (status === "akzeptiert" && !bereitsGebucht) {
       if (a.typ === "rueckgabe" || a.typ === "ausgabe") {

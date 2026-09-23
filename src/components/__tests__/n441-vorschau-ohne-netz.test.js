@@ -22,7 +22,7 @@ import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
 import { describe, it, expect } from "vitest";
-import { dataUrlZuBlob } from "../DateiVorschau.jsx";
+import { dataUrlZuBlob } from "../../lib/data-url.js";
 
 const lies = (p) => fs.readFileSync(path.resolve(process.cwd(), p), "utf8");
 

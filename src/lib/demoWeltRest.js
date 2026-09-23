@@ -117,7 +117,7 @@ async function fahrgemeinschaften(l) {
         umwegGesamt: mitfahrer.length, kmReferenz: 40, kmFahrgemeinschaft: 42, kmErsparnis: 38, liter: 3, betrag: 6,
       }, AKTEUR);
       n += 1;
-    } catch (e) { /* une collision ou une règle : on passe à l'équipage suivant */ }
+    } catch { /* une collision ou une règle : on passe à l'équipage suivant */ }
   }
   return n ? `${n} bestätigt` : "keine Schicht zu zweit";
 }
@@ -167,7 +167,7 @@ async function durchfuehrung(l) {
         status: "durchgefuehrt", grundId: "", notiz: "", akteur: "Einsatzleitung", rolle: "einsatzleiter",
         baustelle: x.baustelle, datumLabel: x.datum, schichtDatum: x.datum });
       n += 1;
-    } catch (e) { /* une Schicht qui refuse (statut, garde) ne bloque pas les autres */ }
+    } catch { /* une Schicht qui refuse (statut, garde) ne bloque pas les autres */ }
   }
   return n ? `${n} Schichten` : "keine";
 }
@@ -209,7 +209,7 @@ async function projekte(l) {
     if (ps[0]) {
       const n1 = await projekteRepository.nachtragErfassen({ projektId: ps[0].id, ref: "st:100", typ: "stunden",
         betreff: "Funktion 100: 48 h geleistet, 40 h vereinbart", menge: 8, einheit: "h", betrag: 0, begruendung: "Zusätzliche Sperrung am Freitag" }, "Projektmanager");
-      try { await projekteRepository.nachtragStatus(n1.id, "eingereicht", "Projektmanager"); } catch (e) { /* statut : la porte décide */ }
+      try { await projekteRepository.nachtragStatus(n1.id, "eingereicht", "Projektmanager"); } catch { /* statut : la porte décide */ }
       await projekteRepository.nachtragErfassen({ projektId: ps[0].id, typ: "material", betreff: "2 × Funkgerät zusätzlich", menge: 2, einheit: "Stk", betrag: 180, begruendung: "Zweiter Sicherungsposten" }, "Projektmanager");
       aus.push("2 Nachträge");
     }

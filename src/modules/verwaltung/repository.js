@@ -1355,7 +1355,7 @@ const kv = {
     // ============================================================
     const abgeleitete = [];
     if (generisch) {
-      let sd = null;
+      let sd;
       try { sd = await sGet(STAMMDATEN_KEY, null); } catch { sd = null; }
       const leute = (sd && sd.mitarbeiter) || [];
       const typJeFunktion = new Map();
@@ -1371,8 +1371,12 @@ const kv = {
         for (const k of funktionsSchluessel(funktionenVon(ma, S.maFunktionen || {}))) {
           const t = typJeFunktion.get(k);
           if (!t || lebend(d.mitarbeiterId, t.id) || abgeleitete.some((x) => x.mitarbeiterId === d.mitarbeiterId && x.typId === t.id)) continue;
-          const { id: _id, typId: _typ, ...rest } = d;
-          abgeleitete.push({ ...rest, id: uid(), typId: t.id, abgeleitetVon: d.id, createdAt: jetzt, updatedAt: jetzt });
+          // 24.09.2026 — LA MISE A L ECART ETAIT REDONDANTE. On retirait `id`
+          //  et `typId` par deconstruction pour les reposer aussitot dans le
+          //  meme objet : les deux clefs qui suivent l etalement les ecrasent
+          //  de toute facon. Deux liaisons jamais lues en moins, et le meme
+          //  objet a la sortie, champ pour champ.
+          abgeleitete.push({ ...d, id: uid(), typId: t.id, abgeleitetVon: d.id, createdAt: jetzt, updatedAt: jetzt });
         }
       }
       if (abgeleitete.length) maDokumente = [...maDokumente, ...abgeleitete];
