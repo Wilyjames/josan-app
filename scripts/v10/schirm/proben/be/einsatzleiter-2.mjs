@@ -30,6 +30,11 @@
 //  SON PROPRE OBJET, marque a son nom, et le relit ; il ne touche jamais un
 //  objet de la campagne de facon irreversible ; rejoue, il reconnait son
 //  fait d hier au lieu de le dupliquer.
+//  (24.09.2026 : « tout le monde a repondu » est FAUX sur la semaine du
+//  geste. Tour 4, board du 05.10-11.10 : M01 et M02 attendaient encore une
+//  Schicht de la campagne. D ou `farbenLesen` : ces hommes ne se posent pas
+//  sur notre Kasten, et « ⏰ Alle erinnern » ne se joue pas tant qu ils
+//  attendent.)
 //
 //  LA SEMAINE DE TRAVAIL EST CELLE DU GESTE (`g.tag`, l horloge de test :
 //  le 07.10.2026), c est-a-dire la semaine du 05.10 au 11.10 — une semaine
@@ -181,10 +186,19 @@ const SCHREIBEN_MS = 2100;
  *  et sert a nommer ce que la recette fabrique elle-meme (la position de
  *  Material). Sans elle, une recette ecrivait le nom d un article DU MONDE,
  *  deja present dans le bloc — et l ancre rendait PASS en retrouvant une
- *  ligne qu elle n avait pas posee. */
+ *  ligne qu elle n avait pas posee.
+ *
+ *  `fremdOffen` (24.09.2026, contre-verification du tour 4) : les hommes qui
+ *  portent, sur une carte de la semaine qui N EST PAS le Kasten du lot, une
+ *  Schicht encore non confirmee (nom en `bst-nm-rot` ou `bst-nm-orange`,
+ *  App.jsx:3875, couleur de `best.farbeVonId`). Un tel homme pose sur NOTRE
+ *  Kasten reste un homme de la campagne pour tout geste qui vaut pour
+ *  l homme entier (« ⏰ Alle erinnern »). `beOffen` : les hommes dont le nom
+ *  est encore rouge ou orange sur NOTRE carte — ceux dont la Schicht du lot
+ *  attend une reponse. `null` : pas encore lu, ou illisible. */
 const ZUSTAND = {
   woche: null, kasten: null, kopie: null, zuValidieren: null,
-  benutzteNamen: new Set(), beNamen: new Set(),
+  benutzteNamen: new Set(), beNamen: new Set(), fremdOffen: null, beOffen: null,
   marke: new Date().toISOString().replace(/[-:]/g, "").slice(0, 15),
 };
 
@@ -803,9 +817,80 @@ async function arbeitsWoche(page, o, g) {
 //  des hommes en attente pour jouer la chaine, on en AJOUTE (des hommes du
 //  monde qui ne sont pas encore sur la carte) — on ne repose ni la carte ni
 //  ceux qui y sont. Quand le monde entier est deja sur la carte, on le dit,
-//  et l ancre rend BLOCKED : le pupitre peut supprimer le Kasten du lot par
-//  sa cascade, jamais la recette.
+//  et l ancre rend BLOCKED.
+//
+//  24.09.2026 — CE KASTEN NE SE SUPPRIME PAS, NI PAR LA RECETTE NI PAR LE
+//  PUPITRE. Le motif disait « le pupitre peut supprimer le Kasten du lot par
+//  sa cascade ». Or `delB` (App.jsx:4984) passe par `baustellenLoeschplan`
+//  (baustelleCascade.js:120), qui vise le NOM dans TOUTES les semaines, puis
+//  efface ce qui s y rattache (baustelleCascade.js:698-964) : les LN deposes
+//  et acceptes par lnb-1/lnb-2 (`state:ln`), les Ist, les reponses (`conf2`),
+//  la Durchfuehrung, les Fahrten et Anfragen Kraftstoff qui le nomment, les
+//  Tankbeleg-Zuordnungen, la Stellungnahme posee par ce lot. Les profils qui
+//  jouent APRES einsatzleiter (lnb, material, kraftstoff, fahrgemeinschaft)
+//  y ont pose leurs objets : une cascade detruirait leurs preconditions et
+//  leurs preuves. Quand plus aucun homme libre ne reste a ajouter, la suite
+//  est une decision du pupitre, pas une suppression.
 // ------------------------------------------------------------
+
+/** LES COULEURS DE CONFIRMATION DE LA SEMAINE AFFICHEE, lues sur les noms de
+ *  la mosaique (`bst-nm-gruen|orange|rot`, App.jsx:3875 ; FARBE,
+ *  bestaetigung/logic.js:230). Des classes, aucun mot. Rend :
+ *   · `fremd` : les hommes non confirmes (rouge ou orange) sur une carte qui
+ *     N EST PAS celle qui porte `titel` — une Schicht de la campagne ou d un
+ *     autre lot qui attend encore ;
+ *   · `eigen` : les hommes non confirmes sur NOTRE carte — ceux dont la
+ *     Schicht du lot attend encore une reponse.
+ *
+ *  TANT QUE LES CONFIRMATIONS NE SONT PAS CHARGEES, TOUT EST ROUGE :
+ *  `useBestaetigung` part de `{ conf: {}, conf2: {} }` (bestaetigung/
+ *  hooks.js:32) et chaque Schicht y vaut « offen ». Une lecture a cet
+ *  instant rendrait tout le monde « en attente ». On attend donc qu au moins
+ *  UN nom de la semaine soit VERT (la campagne a des Schichten confirmees
+ *  sur 05.10-07.10), 15 s au plus ; sinon on rend `null` : ne pas savoir se
+ *  dit, et ne se confond pas avec « personne n attend ». */
+async function farbenLesen(page, o, titel) {
+  const fin = Date.now() + 15000;
+  for (;;) {
+    const r = await page.evaluate((titel) => {
+      const n = (e) => (e ? (e.innerText || "").replace(/\s+/g, " ").trim() : "");
+      const ziel = String(titel || "").replace(/\s+/g, " ").trim();
+      const fremd = new Set();
+      const eigen = new Set();
+      let gruen = 0;
+      for (const c of document.querySelectorAll(".wm .wm-grid > .wm-col .wm-card")) {
+        const unser = n(c.querySelector(".wm-name")) === ziel;
+        for (const b of c.querySelectorAll(".wm-crow .wm-ci b")) {
+          const m = /\bbst-nm-(gruen|orange|rot)\b/.exec(String(b.className || ""));
+          if (!m) continue;
+          if (m[1] === "gruen") { gruen++; continue; }
+          const nm = n(b);
+          if (!nm || /^\(/.test(nm)) continue;
+          (unser ? eigen : fremd).add(nm);
+        }
+      }
+      return { gruen, fremd: [...fremd], eigen: [...eigen] };
+    }, titel);
+    if (r.gruen > 0) return { fremd: r.fremd, eigen: r.eigen };
+    if (Date.now() > fin) return null;
+    await o.attendre(500);
+  }
+}
+const imSatz = (satz, nom) => !!satz && [...satz].some((b) => norm(b) === norm(nom));
+const istFremdOffen = (nom) => imSatz(ZUSTAND.fremdOffen, nom);
+
+/** La couleur du nom `name` sur la carte `titel` de la colonne `d` (plan
+ *  affiche). */
+const farbeAufKarte = (page, d, titel, name) => page.evaluate(({ d, titel, name }) => {
+  const n = (e) => (e ? (e.innerText || "").replace(/\s+/g, " ").trim() : "");
+  const col = [...document.querySelectorAll(".wm .wm-grid > .wm-col")][d];
+  const c = col ? [...col.querySelectorAll(".wm-card")].find((x) => n(x.querySelector(".wm-name")) === n({ innerText: titel })) : null;
+  if (!c) return { karte: false, zeile: false };
+  const b = [...c.querySelectorAll(".wm-crow .wm-ci b")].find((x) => n(x) === n({ innerText: name }));
+  if (!b) return { karte: true, zeile: false };
+  const m = /\bbst-nm-(gruen|orange|rot)\b/.exec(String(b.className || ""));
+  return { karte: true, zeile: true, farbe: m ? m[1] : "" };
+}, { d, titel, name });
 
 /** Les cartes de la semaine AFFICHEE qui portent le nom donne, avec leur
  *  equipe (noms) et le pied « confirmes / pourvus » en chiffres. */
@@ -900,16 +985,31 @@ const letzteZeileVerlassen = (page, ab) => page.evaluate((ab) => {
  *  Pflicht manque, qui est en conge ou malade, ou qui n est pas planbar
  *  pour CETTE fonction. Un refus n est pas un defaut : c est la regle. On
  *  garde le motif exact de chaque refus. `ausser` : les noms deja sur la
- *  carte, qu on ne repose pas. */
+ *  carte, qu on ne repose pas.
+ *
+ *  24.09.2026 — PAS UN HOMME QUI ATTEND ENCORE SUR UNE CARTE DE LA CAMPAGNE.
+ *  Tour 4 : le lot a pose M01 puis M02, qui portaient chacun, sur la meme
+ *  semaine, une Schicht de la campagne non confirmee (board : M01 « 2
+ *  offen », M02 « 1 offen »). Une fois sur NOTRE carte, ils devenaient « des
+ *  notres » (`istBeName`) : la garde de « ⏰ Alle erinnern », qui relance
+ *  l homme entier, aurait laisse passer au tour suivant un rappel et un cran
+ *  d escalade sur leurs Schichten de la campagne. On les ecarte donc ici
+ *  (`ZUSTAND.fremdOffen`, lu par `arbeitsKasten`). Et les fonctions essayees
+ *  sont d abord CELLES DE L HOMME (`funktionen` du monde) : la porte juge les
+ *  papiers de la fonction posee (`darfEingeplantWerden`, einsatzsteuerung/
+ *  logic.js:416), et une fonction qu il ne tient pas n est qu un refus de
+ *  plus. */
 async function personSetzen(page, o, ab, d, { ausser = [] } = {}) {
   const spalte = await kartenLesen(page, d);
   const belegt = new Set((spalte && spalte.karten ? spalte.karten : []).flatMap((k) => k.team.map((t) => norm(t.nm))).filter(Boolean));
   const draussen = new Set(ausser.map(norm));
+  const fremd = ZUSTAND.fremdOffen ? [...ZUSTAND.fremdOffen].map(norm) : [];
   const kandidaten = (DATENSATZ.mitarbeiter || [])
-    .map((m) => m.name)
-    .filter((nm) => nm && !belegt.has(norm(nm)) && !draussen.has(norm(nm)))
+    .filter((m) => m && m.name && !belegt.has(norm(m.name)) && !draussen.has(norm(m.name)) && !fremd.includes(norm(m.name)))
     .slice(0, 6);
-  if (!kandidaten.length) return { ok: false, grund: "aucun Mitarbeiter du monde n est libre ce jour la dans la mosaique (tous sont deja sur une carte de la colonne)" };
+  if (!kandidaten.length) {
+    return { ok: false, grund: `aucun Mitarbeiter du monde n est libre ce jour la : ils sont deja sur une carte de la colonne, ou ils attendent encore une confirmation sur une carte de la campagne de cette semaine (${JSON.stringify(ZUSTAND.fremdOffen || [])})` };
+  }
   const angelegt = await zeileAnlegen(page, ab);
   if (!angelegt.ok) return { ok: false, grund: angelegt.grund };
   await o.attendre(600);
@@ -917,8 +1017,10 @@ async function personSetzen(page, o, ab, d, { ausser = [] } = {}) {
   if (!fns.length) return { ok: false, grund: "le selecteur de fonction de la ligne neuve n offre aucune valeur" };
   await toastsHolen(page);
   const abgewiesen = [];
-  for (const name of kandidaten) {
-    for (const fn of fns.slice(0, 3)) {
+  for (const ma of kandidaten) {
+    const name = ma.name;
+    const eigene = (ma.funktionen || []).filter((f) => fns.includes(f));
+    for (const fn of (eigene.length ? eigene : fns).slice(0, 3)) {
       await letzteZeileSetzen(page, ab, "funktion", fn);
       await o.attendre(300);
       const gesetzt = await letzteZeileSetzen(page, ab, "gemeldet", name);
@@ -1164,28 +1266,47 @@ async function kastenNeuOeffnen(page, o, g, d) {
   s.gewartet_s = sek();
 
   // 4. La preuve : c est le Kasten NEUF, et aucun autre.
+  //    24.09.2026 : « nom vide, puce du jour allumee » ne distingue pas un
+  //    Kasten neuf d un Kasten deja la et sans nom (une pose interrompue d un
+  //    tour precedent, ou celle d un autre lot sur la meme colonne : le lot
+  //    teamleiter pose « BE-S63-TL Probe-Kasten » le meme jeudi 08.10).
+  //    `addForDay` ajoute la carte ET ouvre le detail dans le meme geste
+  //    (App.jsx:4787) : la colonne doit donc porter une carte de plus.
+  const vorN = vor.spalte ? vor.spalte.karten.length : null;
+  const nachN = jetzt.spalte ? jetzt.spalte.karten.length : null;
   if (jetzt.detail && jetzt.detail.name_feld) {
-    if (jetzt.detail.name !== "" || jetzt.detail.tag_an !== true) {
+    const neueKarte = vorN != null && nachN != null && nachN > vorN;
+    if (jetzt.detail.name !== "" || jetzt.detail.tag_an !== true || !neueKarte) {
       const puce = jetzt.detail.tag_an === true ? "allumee" : jetzt.detail.tag_an === false ? "ETEINTE" : `illisible (${jetzt.detail.puces} puce(s))`;
-      return { ok: false, schritte: s, grund: `un Kasten s est ouvert apres le clic, mais ce n est pas un Kasten neuf de la colonne n° ${d} : #k2-detail rend ${jetzt.detail.id || "(sans id)"}, nom « ${jetzt.detail.name} », puce du jour ${puce}. La recette n y ecrit rien.` };
+      return { ok: false, schritte: s, grund: `un Kasten s est ouvert apres le clic, mais ce n est pas un Kasten neuf de la colonne n° ${d} : #k2-detail rend ${jetzt.detail.id || "(sans id)"}, nom « ${jetzt.detail.name} », puce du jour ${puce}, ${vorN == null ? "?" : vorN} carte(s) dans la colonne avant le clic et ${nachN == null ? "?" : nachN} apres. La recette n y ecrit rien.` };
     }
     return { ok: true, id: jetzt.detail.id, schritte: s };
   }
 
   // 5. Rien ne s est ouvert : on dit ce qu on voit.
-  const vorN = vor.spalte ? vor.spalte.karten.length : null;
-  const nachN = jetzt.spalte ? jetzt.spalte.karten.length : null;
   const spalte = `colonne n° ${d} (${s.tag || "jour illisible"}, quantieme « ${(jetzt.spalte && jetzt.spalte.quantieme) || "?"} ») : ${vorN == null ? "?" : vorN} carte(s) avant le clic, ${nachN == null ? "?" : nachN} apres, ${jetzt.spalte ? jetzt.spalte.kacheln : "?"} tuile(s) ouverte(s)`;
   const detail = jetzt.detail ? `#k2-detail est la (${jetzt.detail.id || "sans id"}) mais sans input.k2-name` : "#k2-detail est absent";
   const punkt = `clic mesure en ${klick.rect.x},${klick.rect.y} (fenetre ${klick.rect.fenster}), recu par ${klick.getroffen}`;
   const alle = toasts.map((t) => `[${t.typ || "?"} a ${t.s} s] ${t.text}`).join(" · ") || "aucun";
   const err = toasts.filter((t) => t.typ === "err");
-  if (err.length) {
-    return { ok: false, schritte: s, grund: `la porte du plan a REFUSE la pose : toast d erreur ${err[0].s} s apres le clic, « ${err[0].text} ». `
+  // 24.09.2026 — UN TOAST ROUGE N EST PAS FORCEMENT CELUI DU MOIS. Le refus
+  // de `monatSperrt` NOMME le mois : `${monthLabel(m)} — …` (App.jsx:4372),
+  // et `monthLabel` rend le mois ET L ANNEE dans toutes les langues
+  // (lib/dates.js:196, `year:"numeric"`). D autres toasts `err` peuvent
+  // tomber dans la fenetre sans rapport avec la pose (le rapprochement des
+  // absences, App.jsx:4391 ; un echec d ecriture). On n accuse le mois clos
+  // que sur un toast qui porte l annee du jour ; sinon on cite, sans conclure.
+  const jahr = s.tag ? s.tag.slice(0, 4) : "";
+  const monatErr = err.filter((t) => jahr && String(t.text || "").includes(jahr));
+  if (monatErr.length) {
+    return { ok: false, schritte: s, grund: `la porte du plan a REFUSE la pose : toast d erreur ${monatErr[0].s} s apres le clic, « ${monatErr[0].text} ». `
       + "`addForDay` n a qu un refus qui parle, `monatSperrt(d)` : le jour tombe dans un mois CLOS (`monatZu`, lu par `abschlussRepository.istGeschlossen`) ; "
       + "l autre garde, `nurLesen`, se tait et aurait ferme la tuile. "
       + `Rien n a ete ecrit — ${spalte} ; ${detail} ; ${punkt}. Toasts : ${alle}. `
       + `Precondition : rouvrir le mois ${s.tag ? s.tag.slice(0, 7) : "de ce jour"} (Monatsabschluss : « Monat wieder öffnen », motif obligatoire, puis « Öffnen » ; profils master, chefin, lohn). La recette ne rouvre pas un mois.` };
+  }
+  if (err.length && !(vorN != null && nachN != null && nachN > vorN)) {
+    return { ok: false, schritte: s, grund: `aucun Kasten ne s est ouvert en ${s.gewartet_s} s, et un toast d erreur est tombe ${err[0].s} s apres le clic, « ${err[0].text} », qui ne nomme pas l annee ${jahr || "du jour"} : ce n est pas le refus de \`monatSperrt\` (qui nomme le mois et l annee, App.jsx:4372), la recette ne conclut donc pas au mois clos — ${spalte} ; ${detail} ; ${punkt}. Toasts : ${alle}.` };
   }
   if (vorN != null && nachN != null && nachN > vorN) {
     const nachKlick = s.karte_geklickt
@@ -1208,8 +1329,16 @@ async function arbeitsKasten(page, o, g, { offen = 0 } = {}) {
   const titel = titelVon(g);
   const d = spalteVon(g);
   const schritte = { woche: { tage: w.tage, kw: w.kw, wie: w.wie }, titel, spalte: d };
+  // Les hommes qui attendent encore sur une carte de la campagne de cette
+  // semaine (voir `farbenLesen`) : lus ICI, sur le plan, avant toute pose ;
+  // `personSetzen` les ecarte, « ⏰ Alle erinnern » les tient pour etrangers
+  // meme s ils sont aussi sur notre carte.
+  const farben = await farbenLesen(page, o, titel);
+  ZUSTAND.fremdOffen = farben ? new Set(farben.fremd) : null;
+  schritte.fremd_offen = farben ? farben.fremd : null;
 
   let karten = await eigeneKarten(page, titel);
+  if (karten.length > 1) schritte.gleichnamige_karten = karten.map((k) => ({ d: k.d, i: k.i, uhrzeit: k.uhrzeit, namen: k.namen }));
   let neu = false;
   if (!karten.length) {
     // Poser : la tuile de la colonne ouvre le Kasten neuf ; on le nomme,
@@ -1230,8 +1359,13 @@ async function arbeitsKasten(page, o, g, { offen = 0 } = {}) {
     await o.attendre(250);
     await feldVerlassen(page, "input.k2-name", { wurzel });
     await o.attendre(900);
-    schritte.uhrzeit = await feldSetzen(page, "input.k2-in.t", UHRZEIT, { wurzel: "#k2-detail" });
-    if (schritte.uhrzeit === true) { await feldVerlassen(page, "input.k2-in.t", { wurzel: "#k2-detail" }); await o.attendre(600); }
+    // 24.09.2026 : l horaire s ecrit dans le MEME Kasten prouve que le nom
+    // (`wurzel`), jamais dans « le premier `input.k2-in.t` de #k2-detail ».
+    // L horaire est de la paie (`setDay`, App.jsx:5412-5418) : si le detail
+    // avait change entre le nom et l horaire, il serait tombe sur les
+    // heures d un Kasten qui n est pas a nous.
+    schritte.uhrzeit = await feldSetzen(page, "input.k2-in.t", UHRZEIT, { wurzel });
+    if (schritte.uhrzeit === true) { await feldVerlassen(page, "input.k2-in.t", { wurzel }); await o.attendre(600); }
     await kastenSchliessen(page);
     await o.attendre(SCHREIBEN_MS);
     karten = await eigeneKarten(page, titel);
@@ -1277,6 +1411,13 @@ async function arbeitsKasten(page, o, g, { offen = 0 } = {}) {
   schritte.abgewiesen = abgewiesen;
 
   karte.namen.forEach((nm) => ZUSTAND.beNamen.add(nm));
+  // Qui, sur NOTRE carte, attend encore : relu APRES les ajouts (les
+  // couleurs sont chargees depuis la premiere lecture, la seconde est
+  // immediate). `naechsterName` ne choisit que parmi eux.
+  const farbenNach = (hinzugefuegt.length || neu) ? await farbenLesen(page, o, titel) : farben;
+  ZUSTAND.beOffen = farbenNach ? new Set(farbenNach.eigen) : null;
+  if (farbenNach) ZUSTAND.fremdOffen = new Set(farbenNach.fremd);
+  schritte.be_offen = farbenNach ? farbenNach.eigen : null;
   const ergebnis = { ok: true, d: karte.d, i: karte.i, titel, uhrzeit: karte.uhrzeit,
     namen: karte.namen, benannt: karte.benannt, bestaetigt: karte.bestaetigt, offen: karte.offen,
     neu, hinzugefuegt, abgewiesen, schritte };
@@ -1286,7 +1427,7 @@ async function arbeitsKasten(page, o, g, { offen = 0 } = {}) {
   }
   if (karte.offen != null && karte.offen < offen) {
     return { ...ergebnis, ok: false,
-      grund: `le Kasten du lot « ${titel} » porte ${karte.offen} homme(s) encore en attente de confirmation au lieu des ${offen} qu il faut pour jouer cette chaine (pied de carte « ${karte.bestaetigt}/${karte.benannt} »), et aucun homme de plus n a pu y etre pose : ${abgewiesen.map((a) => a.grund).join(" ; ") || "aucune tentative"}. Ses hommes d hier ont ete valides par un tour precedent ; le pupitre peut supprimer ce Kasten par sa cascade, la recette ne le fait pas.` };
+      grund: `le Kasten du lot « ${titel} » porte ${karte.offen} homme(s) encore en attente de confirmation au lieu des ${offen} qu il faut pour jouer cette chaine (pied de carte « ${karte.bestaetigt}/${karte.benannt} »), et aucun homme de plus n a pu y etre pose : ${abgewiesen.map((a) => a.grund).join(" ; ") || "aucune tentative"}. Ses hommes d hier ont ete valides par un tour precedent. NE PAS supprimer ce Kasten par sa cascade (\`delB\` efface par nom, dans toutes les semaines, les LN, Ist, reponses, Fahrten et pieces que lnb, material, kraftstoff et fahrgemeinschaft y ont poses, baustelleCascade.js:698-964). Quand aucun homme libre ne reste a ajouter, la suite est une decision du pupitre, pas une suppression.` };
   }
   ZUSTAND.kasten = ergebnis;
   return ergebnis;
@@ -1295,8 +1436,13 @@ async function arbeitsKasten(page, o, g, { offen = 0 } = {}) {
 /** Rouvre le Kasten de travail et rend l index de la section du jour. */
 async function kastenOeffnen(page, o, k) {
   const s = await kartenLesen(page, k.d);
+  // 24.09.2026 : le repli se fait par le NOM, plus par l index. `[k.i]`
+  // ouvrait la carte qui occupe cette place quand l horaire relu differait
+  // (echo du serveur sur `08:00-16:00`) — et la colonne du jeudi 08.10 porte
+  // aussi « BE-S63-TL Probe-Kasten » du lot teamleiter : `personSetzen`,
+  // « mit Auto » et le Material auraient ecrit dans le Kasten d un autre.
   const karte = (s.karten || []).find((c) => norm(c.titel) === norm(k.titel) && norm(c.uhrzeit) === norm(k.uhrzeit))
-    || (s.karten || [])[k.i];
+    || (s.karten || []).find((c) => norm(c.titel) === norm(k.titel));
   if (!karte) return { ok: false, grund: `la colonne n° ${k.d} ne porte plus la carte « ${k.titel} » ${k.uhrzeit}` };
   if (!await karteOeffnen(page, k.d, karte.i)) return { ok: false, grund: "la carte ne s ouvre pas au clic sur son nom" };
   await o.attendre(1300);
@@ -1634,9 +1780,15 @@ const istWeltName = (nom) => WELT_NAMEN.has(norm(nom));
  *  pour un homme de la campagne ecrirait sur ses Schichten a lui (regle du
  *  13.09). Rend null quand aucun des notres n est offert — l ancre le dit. */
 function naechsterName(board) {
+  // 24.09.2026 : un homme du lot peut rester sur le board pour une Schicht
+  // de la campagne alors que la NOTRE est deja confirmee (tour 4 : M01,
+  // valide sur notre Kasten, « 1 offen » ailleurs). Saisir pour lui
+  // viserait une Schicht deja verte. Quand la couleur de notre carte est
+  // lue (`ZUSTAND.beOffen`), on ne prend que ceux qui y attendent encore.
   const kandidaten = (board.zeilen || [])
     .filter((z) => z.name && z.erfassen_da && !z.erfassen_gesperrt && !ZUSTAND.benutzteNamen.has(z.name))
-    .filter((z) => istBeName(z.name));
+    .filter((z) => istBeName(z.name))
+    .filter((z) => !ZUSTAND.beOffen || imSatz(ZUSTAND.beOffen, z.name));
   const ausWelt = kandidaten.find((z) => istWeltName(z.name));
   const z = ausWelt || kandidaten[0];
   if (!z) return null;
@@ -1891,12 +2043,20 @@ export const GESTE = {
       if (mi < 0) {
         const toasts = await toastsAbwarten(page, 6);
         await kastenSchliessen(page);
-        const monat = toasts.find((t) => /Monat abgeschlossen|abgeschlossen: keine/i.test(t.text || ""));
+        // 24.09.2026 : le refus se reconnait a sa CLASSE (`data-typ="err"`) et
+        // a l ANNEE que `monthLabel` met dans toutes les langues
+        // (`${monthLabel(m)} — …`, App.jsx:4749 ; lib/dates.js:196), plus a
+        // un mot allemand qui passe par tt() : sous un compte turc ou
+        // polonais, le motif disait « aucune position n est apparue » la ou
+        // l app avait nomme le mois clos.
+        const jahr = String((w && w.montag) || "").slice(0, 4);
+        const monat = toasts.find((t) => t.typ === "err" && jahr && String(t.text || "").includes(jahr))
+          || toasts.find((t) => /Monat abgeschlossen|abgeschlossen: keine/i.test(t.text || ""));
         return {
           statut: "BLOCKED",
           lu: { woche: w, kasten: gesucht, toasts },
           grund: monat
-            ? `le mois du jour vise est clos, l app le nomme : « ${monat.text} » (matSperrt, App.jsx:4716)`
+            ? `le mois du jour vise est clos, l app le nomme : « ${monat.text} » (matSperrt, App.jsx:4746-4750)`
             : "« + Material » a ete clique mais aucune position n est apparue dans table.k2-mat",
         };
       }
@@ -2445,6 +2605,24 @@ export const GESTE = {
       return { statut: "BLOCKED", lu: { woche: w, kasten: { titel: k.titel, namen: k.namen }, unsere: vorher.zeilen.filter((z) => istBeName(z.name)).map((z) => z.name), fremde },
         grund: `« ⏰ Alle erinnern » relance TOUT le board d un seul clic (alleErinnern, UnbestaetigtBoard.jsx:167-198) ; sur cette semaine ${fremde.length} homme(s) qui ne sont pas du lot attendent encore (${JSON.stringify(fremde.slice(0, 6))}) et recevraient un cran d escalade et une Mitteilung. Regle du 13.09 : on ne touche pas un objet de la campagne ; le geste n est pas joue.` };
     }
+    // 24.09.2026 — UN HOMME DU LOT PEUT ETRE AUSSI UN HOMME DE LA CAMPAGNE.
+    // La relance vaut pour l HOMME ENTIER : le message liste toutes ses
+    // Schichten ouvertes de la semaine (`erinnerText`, UnbestaetigtBoard.jsx:
+    // 164-168) et `rueckRepository.erinnern(week.tag, noms)` monte SON cran
+    // (l.224). Tour 4 : M01, pose sur notre Kasten, attendait aussi une
+    // Schicht de la campagne (« 2 offen ») ; M02, ajoute ensuite, de meme.
+    // Au tour suivant tous deux sont « des notres » par le nom, et la garde
+    // ci-dessus ne voyait plus personne d etranger. On lit donc, sur le plan,
+    // qui attend encore sur une carte QUI N EST PAS la notre (`fremdOffen`,
+    // lu par `arbeitsKasten`) — et on ne relance pas si l un d eux est sur le
+    // board. Illisible : on ne relance pas non plus.
+    const gemischt = (vorher.zeilen || []).filter((z) => istBeName(z.name) && istFremdOffen(z.name)).map((z) => z.name);
+    if (ZUSTAND.fremdOffen === null || gemischt.length) {
+      return { statut: "BLOCKED", lu: { woche: w, kasten: { titel: k.titel, namen: k.namen }, unsere: vorher.zeilen.filter((z) => istBeName(z.name)).map((z) => z.name), gemischt, fremd_offen: ZUSTAND.fremdOffen ? [...ZUSTAND.fremdOffen] : null },
+        grund: ZUSTAND.fremdOffen === null
+          ? "« ⏰ Alle erinnern » relance l homme entier ; l etat de confirmation des cartes de la campagne de cette semaine ne se lit pas sur le plan (aucun nom vert bst-nm-gruen en 15 s : les confirmations ne sont pas chargees, tout y est encore rouge) : on ne peut pas prouver qu aucun homme du lot n attend aussi une Schicht de la campagne, le geste n est pas joue"
+          : `« ⏰ Alle erinnern » relance l homme entier (erinnerText et rueckRepository.erinnern, UnbestaetigtBoard.jsx:164-168, 224) ; ${JSON.stringify(gemischt)} sont sur le Kasten du lot MAIS attendent aussi une Schicht de la campagne sur cette semaine (nom en rouge ou orange sur une autre carte du plan) : la relance porterait sur cette Schicht-la et monterait leur cran. Regle du 13.09 : le geste n est pas joue.` };
+    }
 
     // Le compteur d onglets wa.me, pose AVANT le clic.
     await page.evaluate(() => {
@@ -2666,23 +2844,59 @@ export const GESTE = {
     // Valider une reponse recueillie pour un homme de la campagne ecrirait
     // sur ses Schichten (regle du 13.09) — on ne prend dans la file que les
     // entrees des notres.
-    const k = await arbeitsKasten(page, o, g);
+    //
+    // 24.09.2026 — L ANCRE FABRIQUE SA PRECONDITION, COMME « Verwerfen ».
+    // Elle attendait la reponse saisie par « Rückmeldung erfassen » dans le
+    // meme tour. Or `--nur-offen` ne rejoue que ce qui n est pas PASS : au
+    // tour 5, « erfassen » (PASS au tour 4) ne joue pas, la file est vide, et
+    // cette ancre rendait BLOCKED « la precondition est Rückmeldung erfassen »
+    // — la promesse de l en-tete (« chaque fonction est NEANMOINS autonome »)
+    // ne tenait pas. Sans reponse des notres en file, on en saisit une, par
+    // le meme chemin d ecran, sur la Schicht du lot d un homme qui l attend
+    // encore (`naechsterName`, qui lit la couleur de NOTRE carte).
+    const k = await arbeitsKasten(page, o, g, { offen: 1 });
     if (!k.ok) return { statut: "BLOCKED", lu: { woche: k.woche || null, kasten: k.schritte || null }, grund: k.grund };
     const w = ZUSTAND.woche;
     const nav = await zuBestaetigungen(page, o);
     if (!nav.ok) return { statut: "BLOCKED", lu: { woche: w, navigation: nav }, grund: nav.grund };
     await toastsHorchen(page);
 
-    const wart = await boardAbwarten(page, (b) => (b.rueck || []).some((r) => istBeName(r.name)), { sekunden: 25 });
-    const vorher = wart.board;
-    if (!vorher || !vorher.rueck.length) {
-      return { statut: "BLOCKED", lu: { woche: w, kasten: { titel: k.titel, namen: k.namen }, board: vorher },
-        grund: "la file « WHATSAPP-RÜCKMELDUNGEN — VALIDIERUNG EINSATZLEITUNG » est vide : il n y a aucune reponse recueillie a appliquer. La precondition est la fonction « Rückmeldung erfassen », qui se joue juste avant dans ce lot." };
-    }
-    const meine = vorher.rueck.filter((r) => istBeName(r.name));
+    const wart = await boardAbwarten(page, (b) => (b.rueck || []).some((r) => istBeName(r.name)) || (b.zeilen || []).some((z) => istBeName(z.name)), { sekunden: 25 });
+    let vorher = wart.board;
+    if (!vorher) return { statut: "BLOCKED", lu: { woche: w, kasten: { titel: k.titel, namen: k.namen } }, grund: "le board (.ub) ne se lit pas" };
+    const vorbedingung = { fabriziert: false };
+    let meine = (vorher.rueck || []).filter((r) => istBeName(r.name));
     if (!meine.length) {
-      return { statut: "BLOCKED", lu: { woche: w, kasten: { titel: k.titel, namen: k.namen }, file: vorher.rueck.map((r) => r.name) },
-        grund: `la file porte ${vorher.rueck.length} reponse(s) en attente, mais aucune pour un homme du Kasten du lot (${JSON.stringify(k.namen)}) : valider celle d un homme de la campagne ecrirait sur ses Schichten a lui (regle du 13.09). La precondition est « Rückmeldung erfassen » sur un des notres.` };
+      const kandidat = naechsterName(vorher);
+      if (!kandidat) {
+        return { statut: "BLOCKED", lu: { woche: w, kasten: { titel: k.titel, namen: k.namen }, file: (vorher.rueck || []).map((r) => r.name), zeilen: (vorher.zeilen || []).map((z) => z.name), be_offen: ZUSTAND.beOffen ? [...ZUSTAND.beOffen] : null },
+          grund: `ni reponse des notres dans la file, ni homme du Kasten du lot (${JSON.stringify(k.namen)}) dont la Schicht du lot attende encore sur le board : la precondition (une reponse recueillie) ne peut pas etre fabriquee sans toucher un homme de la campagne (regle du 13.09)` };
+      }
+      vorbedingung.name = kandidat;
+      const auf = await erfassenOeffnen(page, kandidat);
+      vorbedingung.panel = auf;
+      if (!auf.ok) return { statut: "BLOCKED", lu: { woche: w, vorbedingung }, grund: `la precondition n a pas pu etre posee : ${auf.grund}` };
+      await o.attendre(900);
+      vorbedingung.quelle = await panelFeldSetzen(page, kandidat, "quelle", "telefon");
+      vorbedingung.grund = await panelFeldSetzen(page, kandidat, "grund", `VT2609 BE · telefonisch bestätigt (Probe ${new Date().toISOString().slice(0, 10)})`);
+      await o.attendre(600);
+      const erf = await schichtBestaetigen(page, kandidat, k.titel);
+      vorbedingung.erfasst = erf;
+      if (!erf.ok) return { statut: "BLOCKED", lu: { woche: w, vorbedingung }, grund: `la precondition n a pas pu etre posee : ${erf.grund}` };
+      await o.attendre(SCHREIBEN_MS);
+      const nachErf = await boardAbwarten(page, (b) => (b.rueck || []).some((r) => r.name === kandidat), { sekunden: 30 });
+      if (!nachErf.ok) {
+        return { statut: "BLOCKED", lu: { woche: w, vorbedingung, board: nachErf.board },
+          grund: `la reponse saisie pour « ${kandidat} » n arrive pas dans la file de validation en ${nachErf.gewartet_s} s : rien a valider` };
+      }
+      vorher = nachErf.board;
+      vorbedingung.fabriziert = true;
+      ZUSTAND.zuValidieren = kandidat;
+      meine = (vorher.rueck || []).filter((r) => istBeName(r.name));
+    }
+    if (!meine.length) {
+      return { statut: "BLOCKED", lu: { woche: w, kasten: { titel: k.titel, namen: k.namen }, file: (vorher.rueck || []).map((r) => r.name), vorbedingung },
+        grund: `la file porte ${(vorher.rueck || []).length} reponse(s) en attente, mais aucune pour un homme du Kasten du lot (${JSON.stringify(k.namen)}) : valider celle d un homme de la campagne ecrirait sur ses Schichten a lui (regle du 13.09).` };
     }
     const bevorzugt = ZUSTAND.zuValidieren && meine.find((r) => r.name === ZUSTAND.zuValidieren);
     const eintrag = bevorzugt || meine[0];
@@ -2714,19 +2928,32 @@ export const GESTE = {
     const nachher = nach.board;
     const historie = nachher ? (nachher.historie || []).filter((h) => h.text.includes(name)) : [];
     const nochImBoard = nachher ? (nachher.zeilen || []).some((z) => z.name === name) : null;
-    // L homme reste sur le board et il attendait d autres Schichten que la
-    // notre : on ouvre son panneau et on lit si la Schicht du lot y est
-    // encore. C est une lecture ; rien n est saisi.
-    let unsereNochOffen = null;
-    let andereOffen = null;
-    if (nochImBoard && nurUnsere === false) {
-      const auf = await erfassenOeffnen(page, name);
-      if (auf.ok) {
-        await o.attendre(700);
-        const p = await erfassenPanel(page, name);
-        const liste = (p && p.schichten) || [];
-        unsereNochOffen = liste.some((s) => norm(s).includes(norm(k.titel)));
-        andereOffen = liste.filter((s) => !norm(s).includes(norm(k.titel)));
+    // 24.09.2026 — LE PANNEAU N EST PAS LA LISTE DES ATTENTES. L ancre ouvrait
+    // « Rückmeldung erfassen » et concluait « la Schicht du lot est encore en
+    // attente » des que son libelle y figurait. Or le panneau rend
+    // `alleVon(name)` = `weekEinsaetze(week).filter(e => (e.wirk.zaehlt ||
+    // e.unbestaetigt) && …)` (UnbestaetigtBoard.jsx:144-145, 480-492) : TOUTES
+    // les Schichten qui comptent, CONFIRMEES COMPRISES. Tour 4 le montre :
+    // M01 portait « 2 offen » et son panneau trois Schichten. Une Schicht
+    // validee y reste : l ancre rendait FAIL sur une validation reussie.
+    // On mesure donc en CHIFFRES, comme le reste du board : le nombre
+    // d attentes de la ligne (`wartend`, puces rot/orange) doit BAISSER ; et
+    // sur le plan, le nom de l homme sur NOTRE carte doit passer au vert
+    // (`bst-nm-gruen`, App.jsx:3875) — c est l application au plan elle-meme.
+    const zeileNach = nochImBoard ? (nachher.zeilen || []).find((z) => z.name === name) || null : null;
+    const gesunken = nochImBoard && zeileVorher && zeileNach ? zeileNach.wartend < zeileVorher.wartend : null;
+    let planFarbe = null;
+    if (bestaetigt) {
+      const w2 = await arbeitsWoche(page, o, g);
+      if (w2.ok) {
+        const fin = Date.now() + 25000;
+        for (;;) {
+          planFarbe = await farbeAufKarte(page, k.d, k.titel, name);
+          if ((planFarbe && planFarbe.farbe === "gruen") || Date.now() > fin) break;
+          await o.attendre(800);
+        }
+      } else {
+        planFarbe = { nicht_gelesen: w2.grund };
       }
     }
 
@@ -2734,8 +2961,11 @@ export const GESTE = {
       woche: { tage: w.tage, kw: w.kw },
       kasten: { titel: k.titel },
       name,
+      vorbedingung,
       eintrag_vorher: eintrag,
       wartend_vorher: zeileVorher ? zeileVorher.wartend : null,
+      wartend_nachher: zeileNach ? zeileNach.wartend : (nochImBoard === false ? 0 : null),
+      plan_farbe: planFarbe,
       nur_unsere_schicht: nurUnsere,
       frage: box,
       frage_gefuellt: antwort.gefuellt,
@@ -2746,8 +2976,6 @@ export const GESTE = {
       file_nachher: nachher ? nachher.rueck.map((r) => r.name) : null,
       historie,
       noch_unbestaetigt: nochImBoard,
-      unsere_schicht_noch_offen: unsereNochOffen,
-      andere_schichten_offen: andereOffen,
       gewartet_s: nach.gewartet_s,
       andere_seite: "le statut de confirmation de l homme passe vert dans le plan, comme s il avait repondu lui-meme ; la preuve prise ici est sa SORTIE du board des non confirmes",
       letzte_entscheidung_gilt: "un Mitarbeiter peut toujours repondre lui-meme apres coup et ecraser cette validation (UnbestaetigtBoard.jsx:502)",
@@ -2765,10 +2993,16 @@ export const GESTE = {
     }
     if (nochImBoard && nurUnsere === false) {
       // Il attendait aussi des Schichten qui ne sont pas a nous : il reste,
-      // et c est juste. La preuve est alors que LA NOTRE a quitte sa liste.
-      if (unsereNochOffen !== false) {
-        fehler.push(`« ${name} » attendait ${zeileVorher.wartend} Schichten ; apres la validation, la Schicht du Kasten du lot « ${k.titel} » ${unsereNochOffen === null ? "n a pas pu etre relue dans son panneau" : "est encore dans sa liste de Schichten en attente"} : la reponse validee n a pas ete appliquee a la Schicht qu elle visait`);
+      // et c est juste. La preuve est alors que son compte d attentes BAISSE.
+      if (gesunken !== true) {
+        fehler.push(`« ${name} » attendait ${zeileVorher.wartend} Schicht(en) ; apres la validation sa ligne en compte ${zeileNach ? zeileNach.wartend : "?"} (puces rot/orange) : le compte n a pas baisse, la reponse validee n a pas ete appliquee a la Schicht qu elle visait`);
       }
+    }
+    // Le plan, quand il se lit : le nom sur NOTRE carte doit etre vert. Une
+    // carte ou une ligne introuvable se dit dans `lu` ; une couleur lue qui
+    // reste rouge ou orange 25 s est une contradiction.
+    if (planFarbe && planFarbe.zeile && planFarbe.farbe !== "gruen") {
+      fehler.push(`sur le plan, « ${name} » reste « ${planFarbe.farbe || "sans couleur"} » sur la carte « ${k.titel} » 25 s apres la validation : la Schicht du lot n est pas confirmee dans le plan`);
     }
     if (fehler.length) return { statut: "FAIL", lu, grund: fehler.join(" ; ") };
     return { statut: "PASS", lu };
