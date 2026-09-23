@@ -82,11 +82,26 @@
 import { writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { warten, hatBetrag, eur, DATENSATZ } from "../_vt2609-kampagne.mjs";
+import { warten, hatBetrag, eur, DATENSATZ, schreibungenAbwarten } from "../_vt2609-kampagne.mjs";
 import {
   MA_TAB, maTab, chatEnvoyer, klickIcone,
   modalSelect, modalTextarea, modalDatum, modalSenden,
 } from "../_vt2609-frei-gemeinsam.mjs";
+import { toastsHorchen, toastsHolen } from "../_rz-el-gemeinsam.mjs";
+
+// ------------------------------------------------------------
+//  23.09.2026 (tour 3) — UNE ECRITURE MET UNE A TROIS MINUTES A RENDRE LA
+//  MAIN SOUS LE BALAYAGE. Les trois attentes de 25 s (chat) et de 60 s + 60 s
+//  (Kraftstoff) etaient celles d avant cette lecon : la porte n avait pas
+//  encore repondu, et la recette concluait « rien ne se relit ». On attend
+//  desormais la reponse PAR ELEMENT jusqu a 240 s, on relit SANS recharger,
+//  puis `schreibungenAbwarten(page, 240)` et UN seul rechargement, apres
+//  lequel le fait doit se relire encore : c est lui qui distingue « React
+//  affiche » de « le serveur a garde ». Aucun verdict n est ramolli : une
+//  file encore en vol apres 240 s rend BLOCKED (on ne recharge pas par-dessus
+//  une ecriture), jamais PASS.
+// ------------------------------------------------------------
+const ANTWORT_S = 240;
 
 const N = (s) => String(s || "").replace(/\s+/g, " ").trim();
 /** La marque que ce lot laisse dans le monde : stable par ancre, pour qu un
@@ -240,21 +255,87 @@ const chatDiagnose = (page, marque) => page.evaluate((c) => {
 }, marque).catch(() => null);
 /** Le motif EXACT, tire de la diagnose et du journal. Chacun des cinq cas
  *  reste un FAIL : l ecran offrait le geste, l a accepte, et ne relit pas ce
- *  qu il a accepte. L ordre va du plus precis au moins precis. */
-function chatFehlGrund(diag, warnungen, mitarbeiter, was) {
+ *  qu il a accepte. L ordre va du plus precis au moins precis.
+ *
+ *  23.09.2026 (tour 3) — LE CINQUIEME CAS N EST PAS UN REFUS MUET. Lu dans le
+ *  code : le composeur ne se vide QUE sur `verdikt.gesendet` (ChatFil,
+ *  `setTxt((jetzt) => brouillonNachSenden(t, jetzt))`), donc un composeur vide
+ *  dit que la porte a REPONDU OUI. Un refus de la porte ne se tait pas : la
+ *  RLS `nachrichten_insert` (42501) et un 403 du magasin LEVENT, et ChatFil
+ *  ecrit `console.warn("[chat] senden", e)` en gardant le texte — ce sont les
+ *  cas 3 et 4. Ce qui manquait apres 25 s, c est la RELECTURE : le fil se
+ *  relit par `chatRepository.nachrichten`, et `seriellesRepository("chat:schreiben", …)`
+ *  est pose SANS `nurLesen` — la lecture du fil fait la queue derriere les
+ *  lectures et ecritures que `invalidate()` declenche a chaque envoi (badges
+ *  `bilanz`, `meineAbteilungsFaeden`, cloches). `sekunden` dit donc l attente
+ *  REELLE, pour qu un rouge ne cite jamais l attente d un autre tour. */
+function chatFehlGrund(diag, warnungen, mitarbeiter, was, sekunden = ANTWORT_S) {
   const d = diag || {};
   if (d.ohne_me && d.ohne_me.length) {
     const b = d.ohne_me[0];
-    return `${was} est relu dans le fil mais SANS la classe « me » : l ecran ne le reconnait pas comme le sien (MaChatSchichten.jsx l.457 : vonId ≠ me.id et vonName « ${b.von || "—"} » ≠ nom affiche « ${mitarbeiter || "?"} »)`;
+    return `${was} est relu dans le fil mais SANS la classe « me » : l ecran ne le reconnait pas comme le sien (MaChatSchichten.jsx, \`const mine = (michId && m.vonId === michId) || (!!name && m.vonName === name)\` : vonId ≠ me.id et vonName « ${b.von || "—"} » ≠ nom affiche « ${mitarbeiter || "?"} »)`;
   }
   if (d.hinweis) return `${was} a ete refuse par l ecran apres le clic : « ${d.hinweis} »`;
   if (warnungen && warnungen.length) {
-    return `${was} n est relu par aucune bulle et l app a ecrit au journal : « ${warnungen[warnungen.length - 1]} » (ChatFil l.386-388 : un envoi qui leve ne dit rien a l ecran)`;
+    return `${was} n est relu par aucune bulle et l app a ecrit au journal : « ${warnungen[warnungen.length - 1]} » (ChatFil, \`console.warn("[chat] senden", e)\` : un envoi qui leve ne dit rien a l ecran)`;
   }
-  if (d.feld_traegt_marke) return `${was} est reste dans le composeur et aucune bulle ne le porte : l ecran n a pas juge l envoi pose (sendeGelungen) et ne l a pas dit`;
+  if (d.feld_traegt_marke) return `${was} est reste dans le composeur apres ${sekunden} s et aucune bulle ne le porte : l ecran n a pas juge l envoi pose (sendeGelungen) et ne l a pas dit (bouton d envoi : « ${d.knopf || "?"} »${d.knopf_aus ? ", ferme" : ""})`;
   const gesamt = d.bulles_gesamt != null ? d.bulles_gesamt : "?";
   const mit = d.bulles_mit_marke != null ? d.bulles_mit_marke : "?";
-  return `${was} est parti (composeur vide) mais aucune bulle ne le relit dans le fil apres 25 s (${gesamt} bulle(s) au total, ${mit} avec la marque)`;
+  return `${was} est parti (composeur vide : la porte a repondu oui, sendeGelungen) mais aucune bulle ne le relit dans le fil apres ${sekunden} s (${gesamt} bulle(s) au total, ${mit} avec la marque) : la relecture \`chatRepository.nachrichten\` n est pas revenue`;
+}
+
+/** La bulle qui porte `c`, attendue PAR ELEMENT jusqu a `sekunden`. Deux
+ *  reponses de la porte closent l attente plus tot, et chacune est citee
+ *  telle quelle : le mot de refus que ChatFil pose sous le composeur
+ *  (`.chat-note[role=alert]`) et la ligne « [chat] senden » que ChatFil
+ *  ecrit quand l envoi leve (ecoutee par `chatWarnHaken`). `mini` est le
+ *  compte de bulles marquees AVANT le geste : une bulle d un lauf precedent
+ *  ne satisfait jamais l attente. */
+const bulleAbwarten = (page, c, mini, sekunden = ANTWORT_S) => bis(page, ({ c, mini }) => {
+  const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+  const b = [...document.querySelectorAll(".bubbles .bub.me")].filter((x) => n(x.innerText).includes(c));
+  if (b.length > mini) {
+    const der = b[b.length - 1];
+    return { ok: true, texte: n((der.querySelector(".bub-t") || der).innerText).slice(0, 180), anzahl: b.length };
+  }
+  const note = document.querySelector('.chat-input .chat-note[role="alert"]');
+  if (note) return { refus: n(note.innerText) };
+  const w = (window.__beChatWarn || []).filter((x) => String(x).includes("[chat] senden"));
+  if (w.length) return { leve: w[w.length - 1] };
+  return null;
+}, sekunden, 700, { c, mini });
+
+/** Rouvre, APRES le rechargement, le fil de groupe de la carte choisie, et
+ *  relit la bulle `c` : le serveur l a-t-il gardee ? La carte est retrouvee
+ *  par sa Baustelle (`.csk-bst`, une DONNEE), jamais par sa position. */
+async function gruppeNachNeuladen(page, o, baustelle, c) {
+  // `weg` : le chemin jusqu au fil n a pas pu etre refait (la preuve manque,
+  // BLOCKED) ; sans `weg`, le fil est ouvert et c est la bulle qui manque.
+  // La coquille d abord, 60 s : sans elle `maDepart` referait un `goto`, soit
+  // un SECOND chargement de la page.
+  await tabbarDa(page, 60);
+  const d = await maDepart(page, o, MA_TAB.chat, "Chat");
+  if (!d.ok) return { ok: false, weg: true, grund: d.grund };
+  if (!(await segment(page, 0))) return { ok: false, weg: true, grund: "le segment « 👥 Schichten » est introuvable apres le rechargement" };
+  const karte = await bis(page, (bst) => {
+    const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+    const k = [...document.querySelectorAll(".chat-schicht-karte")]
+      .find((x) => !bst || n((x.querySelector(".csk-bst") || {}).innerText) === bst);
+    if (!k) return null;
+    k.scrollIntoView({ block: "center", behavior: "instant" }); k.click(); return { ok: true };
+  }, 60, 700, N(baustelle));
+  if (!karte || !karte.ok) return { ok: false, weg: true, grund: `la carte « ${baustelle} » (.chat-schicht-karte) n est pas revenue 60 s apres le rechargement` };
+  const fil = await bis(page, (bst) => {
+    const h = document.querySelector(".chat-fil-head");
+    if (!h || !document.querySelector(".chat-team-liste")) return null;
+    const t = String(((h.querySelector(".cfh-titel b") || {}).innerText) || "").replace(/\s+/g, " ").trim();
+    return !bst || t.includes(bst) ? { ok: true, titel: t } : null;
+  }, 60, 700, N(baustelle));
+  if (!fil || !fil.ok) return { ok: false, weg: true, grund: `le fil de groupe « ${baustelle} » ne s ouvre pas 60 s apres le rechargement` };
+  const b = await bulleAbwarten(page, c, 0);
+  return b && b.ok ? { ok: true, titel: fil.titel, anzahl: b.anzahl }
+    : { ok: false, grund: `apres le rechargement, aucune bulle « me » du fil « ${fil.titel} » ne porte « ${c} » en ${ANTWORT_S} s${b && b.refus ? ` (mot a l ecran : « ${b.refus} »)` : ""}` };
 }
 
 // ------------------------------------------------------------
@@ -480,10 +561,19 @@ const kfsFeld = (page, index, valeur) => page.evaluate(({ i, v }) => {
  *     sur un texte tronque : `belegok` porte ce bloc ENTIER, `texte` ne sert
  *     qu au rapport.
  *  `nachformular` dit que le formulaire de nachreichen est encore OUVERT :
- *  une carte en vol ne se relit pas. */
+ *  une carte en vol ne se relit pas.
+ *
+ *  23.09.2026 (tour 3) — ET SEULEMENT LES CARTES DE « MEINE ANFRAGEN ».
+ *  L onglet Anträge monte AUSSI `MaStellungnahme` (App.jsx,
+ *  `{tab==="antr"&&<MaStellungnahme`), dont les cartes sont des `.kf-item`
+ *  dans une `.kf-liste`, avec une pastille orange tant que la reponse manque.
+ *  Lues sans portee, elles comptaient parmi « Meine Anfragen » : au tour 3,
+ *  7 cartes avant l envoi = 5 Anfragen + 2 Stellungnahmen, et 2 apres = les
+ *  deux Stellungnahmen seules, pendant que le stepper etait encore a
+ *  l ecran. La portee est `.kf-bereich`, la racine de KraftstoffBereich. */
 const kfKarten = (page) => page.evaluate(() => {
   const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-  return [...document.querySelectorAll(".kf-item")].map((c, i) => ({
+  return [...document.querySelectorAll(".kf-bereich .kf-item")].map((c, i) => ({
     i,
     texte: n(c.innerText).slice(0, 420),
     eingereicht: !!c.querySelector(".kf-chip.orange"),
@@ -496,8 +586,28 @@ const kfKarten = (page) => page.evaluate(() => {
     nachformular: !!c.querySelector(".kf-belegok .kf-beleg"),
     freigegeben: n(((c.querySelector(".kf-frei") || {}).innerText) || ""),
     zeile: n(((c.querySelector(".kf-item-z") || {}).innerText) || ""),
+    // 23.09.2026 — OU LA MARQUE VIT SUR LA CARTE, lu dans MeineAnfragen.jsx :
+    // le motif de chaque detour dans `.kf-pt.umweg em` (« — <grund> », rendu
+    // par `routenPunkte(a)`), et le motif d une Besonderheit dans
+    // `.kf-item-g`. Deux DONNEES tapees par la recette, jamais passees a
+    // `tt()`, et lues ENTIERES : `texte` est coupe a 420 caracteres.
+    umwegGruende: [...c.querySelectorAll(".kf-pt.umweg em")].map((e) => n(e.textContent).replace(/^—\s*/, "")),
+    besonderheit: n(((c.querySelector(".kf-item-g") || {}).textContent) || ""),
   }));
 });
+
+/** La carte porte-t-elle la marque, par l un de ses deux champs libres ? */
+const karteTraegt = (k, marque) => !!k && (
+  (k.umwegGruende || []).some((x) => x.includes(marque))
+  || String(k.besonderheit || "").includes(marque)
+  || String(k.texte || "").includes(marque));
+
+/** « Meine Anfragen » est-elle POSEE ? Evaluee DANS la page (par `bis`) :
+ *  la liste est montee DANS `.kf-bereich` (la `.kf-liste` de MaStellungnahme
+ *  vit sur le meme onglet), son squelette `.kf-laden` est parti, et elle
+ *  porte soit des cartes, soit son etat vide `.empty`. */
+const listeGeladen = () => (document.querySelector(".kf-bereich .kf-liste") && !document.querySelector(".kf-bereich .kf-laden")
+  && (document.querySelector(".kf-bereich .kf-liste .kf-item") || document.querySelector(".kf-bereich .kf-liste .empty")) ? { ok: true } : null);
 
 /** La GRILLE des Anträge (`.antr-btns` et ses tuiles) est-elle a l ecran ?
  *
@@ -1262,20 +1372,14 @@ export const GESTE = {
     // soit le chemin : c est le seul endroit ou ChatFil dit qu un envoi a leve.
     await chatWarnHaken(page);
     let envoyeGroupe = false, bulleGroupe = null, warnGroupe = [];
+    const t0Groupe = Date.now();
     try {
       envoyeGroupe = await chatEnvoyer(page, `${marque} · Gruppe`);
       // La barriere exige une bulle DE PLUS qu avant le geste : sans ce compte,
       // une bulle laissee par un lauf precedent la satisferait a 0 ms (le faux
-      // vert mesure le 13.09 dans rz-ma-chat-team).
-      if (envoyeGroupe) {
-        bulleGroupe = await bis(page, ({ c, mini }) => {
-          const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-          const b = [...document.querySelectorAll(".bubbles .bub.me")].filter((x) => n(x.innerText).includes(c));
-          if (b.length <= mini) return null;
-          const der = b[b.length - 1];
-          return { ok: true, texte: n((der.querySelector(".bub-t") || der).innerText).slice(0, 180), anzahl: b.length };
-        }, 25, 500, { c: marque, mini: avantGroupe });
-      }
+      // vert mesure le 13.09 dans rz-ma-chat-team). 240 s par element, pas
+      // 25 s : la relecture du fil fait la queue derriere les ecritures.
+      if (envoyeGroupe) bulleGroupe = await bulleAbwarten(page, marque, avantGroupe);
     } finally {
       warnGroupe = await chatWarnLoesen(page);
     }
@@ -1284,10 +1388,11 @@ export const GESTE = {
         grund: "le message de groupe n a pas pu etre envoye (le composeur du fil n a jamais accepte le texte ou son bouton est reste inactif)" };
     }
     const groupeRelu = bulleGroupe && bulleGroupe.ok ? bulleGroupe : null;
+    const attenteGroupe = Math.round((Date.now() - t0Groupe) / 1000);
     if (!groupeRelu) {
       const diag = await chatDiagnose(page, marque);
-      return { statut: "FAIL", lu: { fil: filLa, marque, diagnose: diag, warnungen: warnGroupe },
-        grund: chatFehlGrund(diag, warnGroupe, d.mitarbeiter, "le message de groupe") };
+      return { statut: "FAIL", lu: { fil: filLa, marque, diagnose: diag, warnungen: warnGroupe, attente_s: attenteGroupe, porte: bulleGroupe },
+        grund: chatFehlGrund(diag, warnGroupe, d.mitarbeiter, "le message de groupe", attenteGroupe) };
     }
 
     // Le message PRIVE : une pastille de coequipier depuis le fil de groupe.
@@ -1325,6 +1430,10 @@ export const GESTE = {
         //  Le temoin propre au fil direct : `.chat-team-liste` n est rendu QUE
         //  pour le fil de groupe. Le fil prive est donc la tete SANS la liste
         //  d equipe, et son titre porte le nom du coequipier vise.
+        //  23.09.2026 : 240 s, pas 20. `direktOeffnen` passe par la MEME file
+        //  serialisee « chat:schreiben » que tout le chat, et la bulle de
+        //  groupe qui vient d arriver y a pousse `alsGelesen` (une ecriture) et
+        //  le rangement des cloches : l ouverture attend derriere eux.
         // ------------------------------------------------------------
         const tete = await bis(page, (vorname) => {
           const h = document.querySelector(".chat-fil-head");
@@ -1338,11 +1447,11 @@ export const GESTE = {
           if (!t || !u) return null;
           const passt = !vorname || t.toLowerCase().includes(String(vorname).toLowerCase());
           return passt ? { ok: true, titel: t, unter: u, platzhalter: place } : { titel: t, unter: u, falscherPartner: true };
-        }, 20, 500, p0.vorname || "");
+        }, ANTWORT_S, 500, p0.vorname || "");
         if (!tete || !tete.ok) {
           prive = tete && tete.falscherPartner
             ? { grund: `le fil ouvert ne porte pas le coequipier vise : la tete dit « ${tete.titel} », la pastille cliquee disait « ${p0.vorname || p0.texte} »`, fil: tete }
-            : { grund: "le fil prive ne s ouvre pas apres le clic sur la pastille : la liste d equipe (.chat-team-liste) est toujours a l ecran, donc le fil affiche reste celui du GROUPE (`direktOeffnen` n a rendu aucune conversation)" };
+            : { grund: `le fil prive ne s ouvre pas ${ANTWORT_S} s apres le clic sur la pastille : la liste d equipe (.chat-team-liste) est toujours a l ecran, donc le fil affiche reste celui du GROUPE (\`direktOeffnen\` n a rendu aucune conversation)` };
         }
         else {
           const marqueP = `${marque} · Privat`;
@@ -1350,39 +1459,58 @@ export const GESTE = {
           // le meme ChatFil et le meme `catch` muet.
           await chatWarnHaken(page);
           let envoyeP = false, relu = null, warnP = [];
+          const t0P = Date.now();
           try {
             envoyeP = await chatEnvoyer(page, marqueP);
             if (envoyeP) {
-              const fin = Date.now() + 25000;
-              for (;;) {
-                const n2 = await bullesAvec(marqueP);
-                if (n2 >= 1) { relu = { anzahl: n2 }; break; }
-                if (Date.now() > fin) break;
-                await warten(700);
-              }
+              const r = await bulleAbwarten(page, marqueP, 0);
+              if (r && r.ok) relu = { anzahl: r.anzahl };
             }
           } finally {
             warnP = await chatWarnLoesen(page);
           }
+          const attenteP = Math.round((Date.now() - t0P) / 1000);
           if (!envoyeP) prive = { grund: "le message prive n a pas pu etre envoye", echec: chatEnvoyer.dernierEchec || null, fil: tete, warnungen: warnP };
-          else if (relu) prive = { partner: tete.titel, unter: tete.unter, bulle: marqueP, bulles_mit_marke: relu.anzahl };
+          else if (relu) prive = { partner: tete.titel, unter: tete.unter, bulle: marqueP, bulles_mit_marke: relu.anzahl, attente_s: attenteP };
           else {
             const diag = await chatDiagnose(page, marqueP);
-            prive = { grund: chatFehlGrund(diag, warnP, d.mitarbeiter, "le message prive"), fil: tete, diagnose: diag, warnungen: warnP };
+            prive = { grund: chatFehlGrund(diag, warnP, d.mitarbeiter, "le message prive", attenteP), fil: tete, diagnose: diag, warnungen: warnP, attente_s: attenteP };
           }
         }
       }
     }
 
-    const statut = prive && prive.grund && !/nur du eingeplant|desarmees/.test(prive.grund) ? "FAIL" : "PASS";
-    return { statut, lu: {
+    const lu = {
       mitarbeiter: d.mitarbeiter,
       fils: cartes.liste.map((c) => `${c.baustelle} (${c.archiviert ? "archiviert" : "aktiv"}, ${c.team.length} Kolleg:innen)`),
       fil_gewaehlt: { baustelle: choix.baustelle, titel: filLa.titel, unter: filLa.unter },
-      gruppe: { gesendet: `${marque} · Gruppe`, bulles_mit_marke: groupeRelu.anzahl },
+      gruppe: { gesendet: `${marque} · Gruppe`, bulles_mit_marke: groupeRelu.anzahl, attente_s: attenteGroupe },
       privat: prive,
       anker: g.ref && g.ref.anker,
-    }, grund: statut === "PASS" ? "" : (prive && prive.grund) || "" };
+    };
+    if (prive && prive.grund && !/nur du eingeplant|desarmees/.test(prive.grund)) {
+      return { statut: "FAIL", lu, grund: prive.grund };
+    }
+
+    // UN SEUL RECHARGEMENT, APRES QUE LA FILE S EST VIDEE. Le fil de groupe
+    // doit se relire apres lui : c est la preuve que le serveur a garde le
+    // message, et pas seulement que React l a affiche. On ne recharge JAMAIS
+    // par-dessus une ecriture en vol : ce serait couper l envoi, puis
+    // reprocher a l app de l avoir perdu.
+    lu.schreibungen = await schreibungenAbwarten(page, ANTWORT_S);
+    if (!lu.schreibungen.ok) {
+      return { statut: "BLOCKED", lu,
+        grund: `le fil relit a l ecran ce qui a ete envoye, mais la page a encore ${lu.schreibungen.inFlight} ecriture(s) en vol apres ${ANTWORT_S} s (\`window.__josanInFlight\`) : la preuve apres rechargement couperait l ecriture. Rien n a ete recharge ; rejouer la fonction une fois la file videe` };
+    }
+    try { await page.reload({ waitUntil: "networkidle2" }); } catch { /* la relecture suivante tranche */ }
+    lu.nach_neuladen = await gruppeNachNeuladen(page, o, choix.baustelle, `${marque} · Gruppe`);
+    if (!lu.nach_neuladen.ok) {
+      return { statut: lu.nach_neuladen.weg ? "BLOCKED" : "FAIL", lu,
+        grund: lu.nach_neuladen.weg
+          ? `le message de groupe se relisait avant le rechargement, mais le chemin jusqu au fil n a pas pu etre refait apres lui : ${lu.nach_neuladen.grund}`
+          : `le message de groupe se relisait AVANT le rechargement (${groupeRelu.anzahl} bulle(s), apres ${attenteGroupe} s) mais plus APRES : ${lu.nach_neuladen.grund}` };
+    }
+    return { statut: "PASS", lu, grund: "" };
   },
 
   // ============================================================
@@ -1549,9 +1677,13 @@ export const GESTE = {
     // D abord la liste : la marque y est-elle deja ?
     const liste = await kraftstoffBereich(page, o, 0);
     if (!liste.ok) return { statut: "BLOCKED", lu: liste.schirm || null, grund: liste.grund };
-    await bis(page, () => (document.querySelector(".kf-saldo") || document.querySelector(".kf-item") || document.querySelector(".empty") ? { ok: true } : null), 20);
+    // La liste POSEE, pas le solde : `.kf-saldo` est rendu des le montage,
+    // pendant que `.kf-laden` dit encore « Wird geladen … » (MeineAnfragen.jsx).
+    // Lue a ce moment-la, la liste est vide, la marque d un tour precedent
+    // n y est pas, et la recette deposerait une seconde Anfrage.
+    await bis(page, listeGeladen, 45);
     const avant = await kfKarten(page);
-    const deja = avant.find((k) => k.texte.includes(marque));
+    const deja = avant.find((k) => karteTraegt(k, marque));
     if (deja) {
       return { statut: "PASS", lu: {
         wiedergelesen: true, karte: deja.texte, eingereicht: deja.eingereicht,
@@ -1619,9 +1751,29 @@ export const GESTE = {
       const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
       return [...document.querySelectorAll(".kfs-list .kfs-schicht")].map((c, i) => ({
         i, texte: n(c.innerText).slice(0, 140), unbestaetigt: n(c.innerText).includes("⛔"), aus: !!c.disabled,
+        // La date de la carte (`dateLabel(s.datum)`, lib/dates.js) : une DONNEE,
+        // mais au format de la LOCALE — « jj.mm.aa » en de/tr/pl/ro. Sous une
+        // autre langue la preference ci-dessous ne reconnait rien et la
+        // recette reprend la premiere Schicht, comme avant.
+        datum: n((c.querySelector(".kfs-sd b") || {}).textContent),
       }));
     });
-    const bonne = schichten.find((s) => !s.unbestaetigt && !s.aus) || null;
+    // ------------------------------------------------------------
+    //  23.09.2026 (tour 3) — LA SCHICHT DU MOIS DE L HORLOGE D ABORD.
+    //  L etape ① offre « les Schichten des 3 dernieres semaines et toutes les
+    //  suivantes », sans rien marquer d un mois deja clos ; la porte
+    //  `kraftstoff.einreichen` refuse ensuite par `monatsTor(monatDerAnfrage(…))`
+    //  toute Schicht d un mois arrete — par un toast seul. Au tour 3 la recette
+    //  prenait la PREMIERE, du 24.09.26, et septembre 2026 se lisait deja clos
+    //  au staging le 17.09 (« Monat 2026-09 ist abgeschlossen », preuves BE
+    //  kraftstoff et statistiker). On prefere donc une Schicht confirmee du
+    //  mois de l horloge de la PAGE ; a defaut la premiere, comme avant — et
+    //  si la porte refuse, son mot est cite plus bas, jamais contourne.
+    // ------------------------------------------------------------
+    const uhr = await page.evaluate(() => { const d = new Date(); return { mm: String(d.getMonth() + 1).padStart(2, "0"), jj: String(d.getFullYear()).slice(-2) }; }).catch(() => null);
+    const imUhrMonat = (s) => { const m = /^\d{2}\.(\d{2})\.(\d{2})$/.exec(s.datum || ""); return !!(uhr && m && m[1] === uhr.mm && m[2] === uhr.jj); };
+    const bestaetigte = schichten.filter((s) => !s.unbestaetigt && !s.aus);
+    const bonne = bestaetigte.find(imUhrMonat) || bestaetigte[0] || null;
 
     const weg = { etape1: null };
     if (bonne) {
@@ -1631,7 +1783,8 @@ export const GESTE = {
         c.scrollIntoView({ block: "center", behavior: "instant" }); c.click(); return true;
       }, bonne.i);
       if (!ok) return { statut: "FAIL", lu: { schichten }, grund: "la carte de Schicht confirmee n a pas pu etre cliquee a l etape ①" };
-      weg.etape1 = { art: "Schicht", karte: bonne.texte };
+      weg.etape1 = { art: "Schicht", karte: bonne.texte, datum: bonne.datum,
+        im_monat_der_uhr: imUhrMonat(bonne), bestaetigte: bestaetigte.map((s) => s.datum) };
     } else {
       // La porte que la fiche nomme : « 📦 Material abholen » (Besonderheit).
       const opt = await page.evaluate(() => {
@@ -1740,6 +1893,27 @@ export const GESTE = {
     if (!recap || !recap.ok) return { statut: "FAIL", lu: weg, grund: "l etape ⑤ ne rend aucun recapitulatif (.kfs-recap)" };
     const marqueAuRecap = recap.texte.includes(marque);
 
+    // ------------------------------------------------------------
+    //  23.09.2026 (tour 3) — LA REPONSE DE LA PORTE SE GUETTE AVANT LE CLIC.
+    //  Lu dans KraftstoffAnfrage.jsx (`const senden = async`) : `.errbox` ne
+    //  porte que les controles LOCAUX (etapes, adresses `adressePruefen`). Le
+    //  refus du MAGASIN (`kraftstoff.einreichen` : mois clos `monatsTor`,
+    //  Schicht `torPruefen`, TÜV `tuevTor`, destinataire absent) sort par le
+    //  seul `toast(tt(err.message), "err")`, et l ecran reste sur l etape ⑤
+    //  SANS un mot. Le oui est un toast `ok` qui vit 2,6 s, puis `onFertig`
+    //  qui remonte « Meine Anfragen ». L ancienne attente ne lisait que
+    //  `.errbox`, et se closait sur N IMPORTE QUEL `.kf-item` — ceux de
+    //  MaStellungnahme, sur le meme onglet, la closaient a l instant —, puis
+    //  cherchait 60 s une carte dans une liste que l ecran n avait pas encore
+    //  rendue : sous le balayage, `einreichen` (magasin serialise, puis
+    //  cloche `dispo:kraftstoff`, puis Verlauf) met une a trois minutes, et
+    //  un refus du magasin s y lisait lui aussi « aucune carte ». Le guetteur
+    //  est donc arme AVANT le clic, chaque sonde est bornee a `.kf-bereich`,
+    //  et l attente se clot sur l ELEMENT qui repond, jusqu a 240 s.
+    // ------------------------------------------------------------
+    await toastsHorchen(page);
+    await toastsHolen(page);   // vide la boite : seuls les toasts de CE clic comptent
+
     const envoye = await page.evaluate(() => {
       const b = document.querySelector(".kfs-body .btn-prim");
       if (!b || b.disabled) return false;
@@ -1747,42 +1921,111 @@ export const GESTE = {
     });
     if (!envoye) return { statut: "FAIL", lu: { weg, recap: recap.texte }, grund: "le bouton « ⛽ Anfrage senden » (.kfs-body .btn-prim) est absent ou desactive a l etape ⑤" };
 
-    const conclusion = await bis(page, () => {
-      const e = document.querySelector(".errbox");
-      if (e) return { refus: String(e.innerText || "").replace(/\s+/g, " ").trim() };
-      if (document.querySelector(".kf-saldo") || document.querySelector(".kf-item")) return { ok: true };
-      return null;
-    }, 60);
-    if (conclusion && conclusion.refus) {
-      return { statut: "FAIL", lu: { weg, refus: conclusion.refus },
-        grund: `l envoi est refuse par l ecran : « ${conclusion.refus} »` };
+    const t0 = Date.now();
+    const toasts = [];
+    let porte = null, ecran = null;
+    for (;;) {
+      toasts.push(...(await toastsHolen(page).catch(() => [])));
+      const err = toasts.find((t) => t.typ === "err");
+      if (err) { porte = { refus: err.text, quelle: "toast data-typ=err" }; break; }
+      ecran = await page.evaluate(() => {
+        const e = document.querySelector(".kf-bereich .errbox");
+        const b = document.querySelector(".kfs-body .btn-prim");
+        const dots = [...document.querySelectorAll(".kfs-dot")];
+        const i = dots.findIndex((d) => d.classList.contains("on"));
+        return {
+          errbox: e ? String(e.innerText || "").replace(/\s+/g, " ").trim() : null,
+          stepper: !!document.querySelector(".kfs-body"),
+          stufe: i < 0 ? null : i + 1,
+          liste: !!document.querySelector(".kf-bereich .kf-liste"),
+          knopf_aus: b ? !!b.disabled : null,
+        };
+      }).catch(() => null);
+      if (ecran && ecran.errbox) { porte = { refus: ecran.errbox, quelle: "errbox" }; break; }
+      if (ecran && ecran.liste && !ecran.stepper) { porte = { ja: true }; break; }
+      // Le renvoi MUET : une Schicht qui a perdu sa confirmation entre le
+      // choix et l envoi (`bestaetigungFehlt`) ramene le stepper a l etape ①
+      // sans toast ni `.errbox`. Le point allume le dit, pas un mot.
+      if (ecran && ecran.stepper && ecran.stufe != null && ecran.stufe < 5) {
+        porte = { refus: `l ecran est revenu a l etape ${ecran.stufe} sans toast ni .errbox (renvoi muet de \`senden\`, p. ex. \`bestaetigungFehlt\` sur la Schicht choisie)`, quelle: "stepper" };
+        break;
+      }
+      if (Date.now() - t0 > ANTWORT_S * 1000) break;
+      await warten(700);
+    }
+    const antwortS = Math.round((Date.now() - t0) / 1000);
+    const toastsLu = toasts.map((t) => `${t.typ}: ${t.text}`);
+    if (!porte) {
+      return { statut: "FAIL", lu: { weg, toasts: toastsLu, ecran, attente_s: antwortS },
+        grund: `la porte n a pas repondu ${ANTWORT_S} s apres « ⛽ Anfrage senden » : aucun toast d erreur${toastsLu.length ? ` (toasts vus : ${toastsLu.join(" | ")})` : ""}, aucun .errbox, et « Meine Anfragen » n est pas revenue (etape ${(ecran && ecran.stufe) || "?"}, bouton d envoi ${ecran && ecran.knopf_aus ? "ferme : l envoi est encore en vol" : "rouvert sans suite"})` };
+    }
+    if (porte.refus) {
+      const qui = porte.quelle === "errbox" ? "l ecran (.errbox)"
+        : porte.quelle === "stepper" ? "l ecran (stepper)" : "le magasin (toast data-typ=err)";
+      return { statut: "FAIL", lu: { weg, refus: porte.refus, quelle: porte.quelle, toasts: toastsLu, attente_s: antwortS },
+        grund: `l envoi est refuse par ${qui} apres ${antwortS} s : « ${porte.refus} »` };
     }
 
-    // La RELECTURE : la carte, sa pastille, dans « Meine Anfragen ».
+    // La RELECTURE SANS RECHARGER : la carte, sa pastille, dans « Meine
+    // Anfragen », par element et jusqu a 240 s. La marque se cherche la ou la
+    // carte la rend (voir `karteTraegt`), jamais dans un texte tronque.
     let karten = [], neue = null;
-    const fin = Date.now() + 60000;
+    const fin = Date.now() + ANTWORT_S * 1000;
     for (;;) {
       karten = await kfKarten(page);
       neue = marqueAuRecap
-        ? karten.find((k) => k.texte.includes(marque)) || null
+        ? karten.find((k) => karteTraegt(k, marque)) || null
         : (karten.length > avant.length ? karten[0] : null);
       if (neue || Date.now() > fin) break;
       await warten(1500);
     }
     if (!neue) {
-      return { statut: "FAIL", lu: { weg, karten_vorher: avant.length, karten_nachher: karten.length, karten: karten.slice(0, 3).map((k) => k.texte.slice(0, 200)) },
-        grund: `« Meine Anfragen » ne relit aucune carte neuve apres l envoi (60 s accordees)${marqueAuRecap ? ` portant « ${marque} »` : ""}` };
+      return { statut: "FAIL", lu: { weg, toasts: toastsLu, antwort_s: antwortS, karten_vorher: avant.length, karten_nachher: karten.length, karten: karten.slice(0, 3).map((k) => ({ texte: k.texte.slice(0, 200), umwege: k.umwegGruende, besonderheit: k.besonderheit })) },
+        grund: `la porte a repondu oui (la liste « Meine Anfragen » est revenue apres ${antwortS} s${toasts.some((t) => t.typ === "ok") ? ", toast ok vu" : ""}) mais aucune carte ne porte ${marqueAuRecap ? `« ${marque} » (ni en .kf-pt.umweg em, ni en .kf-item-g)` : "de plus qu avant l envoi"} apres ${ANTWORT_S} s supplementaires` };
     }
     if (!neue.eingereicht) {
       return { statut: "FAIL", lu: { weg, karte: neue.texte },
         grund: "la carte parait mais sa pastille n est pas orange (kf-chip.orange = eingereicht) : le statut pose n est pas celui que la porte promet" };
     }
 
+    // UN SEUL RECHARGEMENT, file videe d abord : la carte doit se relire
+    // apres lui, sinon React l affichait sans que le serveur l ait gardee.
+    const schreibungen = await schreibungenAbwarten(page, ANTWORT_S);
+    if (!schreibungen.ok) {
+      return { statut: "BLOCKED", lu: { weg, karte: neue.texte, schreibungen },
+        grund: `la carte se relit a l ecran, mais la page a encore ${schreibungen.inFlight} ecriture(s) en vol apres ${ANTWORT_S} s (\`window.__josanInFlight\`) : la preuve apres rechargement couperait l ecriture. Rien n a ete recharge ; rejouer la fonction une fois la file videe (la marque la fera RELIRE, pas redeposer)` };
+    }
+    try { await page.reload({ waitUntil: "networkidle2" }); } catch { /* la relecture suivante tranche */ }
+    await tabbarDa(page, 60);
+    const retour = await kraftstoffBereich(page, o, 0);
+    if (!retour.ok) {
+      return { statut: "BLOCKED", lu: { weg, karte: neue.texte, schreibungen },
+        grund: `la carte se relisait avant le rechargement, mais « Meine Anfragen » n a pas pu etre rouverte apres lui : ${retour.grund}` };
+    }
+    await bis(page, listeGeladen, 60);
+    let apres = [], gardee = null;
+    const fin2 = Date.now() + ANTWORT_S * 1000;
+    for (;;) {
+      apres = await kfKarten(page);
+      gardee = marqueAuRecap
+        ? apres.find((k) => karteTraegt(k, marque)) || null
+        : (apres.length > avant.length ? apres[0] : null);
+      if (gardee || Date.now() > fin2) break;
+      await warten(1500);
+    }
+    if (!gardee) {
+      return { statut: "FAIL", lu: { weg, karte_avant_rechargement: neue.texte, karten_nach_neuladen: apres.length, schreibungen },
+        grund: `la carte se relisait AVANT le rechargement mais plus APRES (${ANTWORT_S} s accordees) : le serveur n a pas garde l Anfrage que l ecran avait affichee` };
+    }
+
     return { statut: "PASS", lu: {
       mitarbeiter: mNom, weg, recap: recap.texte,
       marke_im_recap: marqueAuRecap,
+      porte: { antwort_s: antwortS, toasts: toastsLu },
       karte: neue.texte, eingereicht: neue.eingereicht, zeile: neue.zeile,
+      umwege: neue.umwegGruende, besonderheit: neue.besonderheit,
       karten_vorher: avant.length, karten_nachher: karten.length,
+      nach_neuladen: { karte: gardee.texte, eingereicht: gardee.eingereicht, schreibungen },
       hinweis: "l ecran ne porte aucun numero d Anfrage : la correspondance avec le monde se fait par (Mitarbeiter, Baustelle, jour) et, ici, par le motif du detour",
       anker,
     } };

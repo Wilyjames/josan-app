@@ -1056,12 +1056,21 @@ function depotBoxWaehlen(etat, { eigeneTitel = new Set(), nurEigenerKasten = fal
   if (el2Leer) return { karte: el2Leer, weg: `Kasten ${EIGENE_BOX}, sans aucun depot` };
   const el2Eigen = eigen.find(istEigenerKasten);
   if (el2Eigen) return { karte: el2Eigen, weg: `Kasten ${EIGENE_BOX}, portant deja notre seul depot (redepot)` };
-  if (!nurEigenerKasten && leer[0]) return { karte: leer[0], weg: "box « ohne LN » de la semaine ouverte, sans aucun depot" };
+  // 23.09.2026 — PLUS AUCUN REPLI SUR UNE BOX DE LA CAMPAGNE. Le cas (3) posait
+  // le temoin sur « une box ohne LN de la semaine, sans depot » quand BE-EL2
+  // manquait. C est DESTRUCTEUR : `hooks.js#lnSelbstHochladen` ferme la
+  // reclamation de la campagne (`lnAnfrageRepository.erledigen` : status
+  // erledigt, erledigtAm, erledigtGrund), et `lnHochladen` reecrit par
+  // `gleicheBaustellenLnRec` toutes les boxes de meme nom et meme A-Nummer, y
+  // compris celles qui portent un LN de Sakra (`ersetzt`, Papierkorb : la
+  // Prüfung est perdue). Aucune porte ne retire un enregistrement `state:ln`.
+  // Seul le Kasten BE-EL2 convient ; s il manque, c est une precondition
+  // (einsatzleiter-2 le pose), jamais une box a emprunter. `nurEigenerKasten`
+  // ne change plus rien : il est toujours vrai.
+  void leer; void nurEigenerKasten;
   return {
     karte: null,
-    grund: nurEigenerKasten
-      ? `aucun Kasten « ${EIGENE_BOX} » vide ou portant notre seul depot dans la semaine ouverte — precondition : le Kasten « ${EIGENE_BOX} Probekasten … » que le lot einsatzleiter-2 pose le jeudi de la semaine ouverte, sans LN`
-      : `aucune box « ohne LN » sans depot dans la semaine ouverte (ni Kasten « ${EIGENE_BOX} »)`,
+    grund: `aucun Kasten « ${EIGENE_BOX} » vide ou portant notre seul depot dans la semaine ouverte — precondition : le Kasten « ${EIGENE_BOX} Probekasten … » que le lot einsatzleiter-2 pose le jeudi de la semaine ouverte, sans LN. Aucune box de la campagne n est empruntee (repli supprime le 23.09) : y deposer fermerait sa reclamation et reecrirait ses jumelles (hooks.js#lnSelbstHochladen, gleicheBaustellenLnRec)`,
     angeboten: alle.slice(0, 12).map((k) => ({ titel: k.titel, tag: k.tag, status: k.status, ohneLn: k.ohneLn, quelle: k.quelle, vorschlag: vorschlagRang(k) >= 0 })),
   };
 }

@@ -107,6 +107,11 @@ function pngDatei(nom) {
  *  la page) : deux lancements successifs ne se confondent jamais. */
 const marke = (kurz) => `BE-${kurz}-${Date.now().toString(36).toUpperCase()}`;
 
+/** 23.09.2026 (tour 3) — sous le balayage, une ecriture met une a trois
+ *  minutes a rendre la main : la reponse de la porte s attend PAR ELEMENT
+ *  jusqu a 240 s, jamais sur un delai d avant cette lecon. */
+const ANTWORT_S = 240;
+
 /** LA TRACE QU ON LAISSE DANS UN CHAMP DE MOTIF. Depuis le 23.09.2026 les
  *  boites des gestes destructeurs exigent un motif : ce champ obligatoire
  *  devient la meilleure trace que la recette puisse laisser. On y met la
@@ -322,16 +327,30 @@ const absageLesen = (page) => page.evaluate(() => {
 });
 
 /** La carte de MES demandes qui porte mon marqueur. La couleur du STATUT est
- *  lue sur la carte elle-meme (`kf-item <farbe>`, MaSonstigeAntraege l.389),
- *  jamais sur un bouton qui proposerait une action. */
+ *  lue sur la carte elle-meme (`kf-item <farbe>`, MaSonstigeAntraege.jsx,
+ *  `className={"kf-item " + st.farbe}`), jamais sur un bouton qui proposerait
+ *  une action.
+ *
+ *  23.09.2026 (tour 3) — LE MOT D UNE PASTILLE SE LIT PAR `textContent`.
+ *  `.kf-chip` porte `text-transform:uppercase` (styles.js), et `innerText`
+ *  rend le texte TEL QUE L ECRAN LE PEINT : « WARTET AUF DIE ZUSAGE DES
+ *  KOLLEGEN ». Compare a la phrase de `statusInfo` en casse normale, il ne
+ *  valait jamais rien — c est tout le FAIL du tour 3. Le mot ne sert plus
+ *  qu au rapport ; le verdict se lit dans la CLASSE (voir `statusOrange`). */
 const kfItemMitMarke = (page, mark) => page.evaluate((m) => {
   const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
   const el = [...document.querySelectorAll(".kf-item")].find((x) => n(x.innerText).includes(m));
   if (!el) return null;
+  const klasse = String(el.className || "").trim();
+  const chips = [...el.querySelectorAll(".kf-chip")].map((c) => ({ klasse: String(c.className || "").trim(), texte: n(c.textContent) }));
+  const kopf = [...el.querySelectorAll(".kf-item-h .kf-chip")].map((c) => ({ klasse: String(c.className || "").trim(), texte: n(c.textContent) }));
   return {
-    klasse: String(el.className || "").trim(),
+    klasse,
+    farbe: klasse.split(/\s+/).filter((x) => x && x !== "kf-item")[0] || "",
     texte: n(el.innerText).slice(0, 260),
-    chips: [...el.querySelectorAll(".kf-chip")].map((c) => ({ klasse: String(c.className || "").trim(), texte: n(c.innerText) })),
+    grund: n((el.querySelector(".kf-item-g") || {}).textContent || ""),
+    chips,
+    statusChip: kopf.length ? kopf[kopf.length - 1] : null,
   };
 }, mark);
 
@@ -544,7 +563,16 @@ const ANLIEGEN = "Arbeitshose Groesse 52 fehlt seit zwei Wochen";
  *  fait apparaitre a la place. Une regression ou la demande partirait droit a
  *  la Disposition sans passer par la Zusage du collegue laisserait la carte
  *  orange : on juge donc sur le MOT, que MaSonstigeAntraege l.399 passe a
- *  `tt()` (la clef allemande, plus ses cinq traductions de i18n.auto.js). */
+ *  `tt()` (la clef allemande, plus ses cinq traductions de i18n.auto.js).
+ *
+ *  23.09.2026 (tour 3) — CE MOT NE JUGE PLUS RIEN. Il n a jamais rien juge :
+ *  `.kf-chip` est peinte en capitales (`text-transform:uppercase`, styles.js)
+ *  et `innerText` rendait « WARTET AUF DIE ZUSAGE DES KOLLEGEN », que
+ *  `includes()` ne trouvait dans aucune des six phrases — le FAIL du tour 3
+ *  ne venait que de la. Ordre du 23.09 : aucun verdict sur un mot que `tt()`
+ *  traduit. Le verdict se lit dans la CLASSE (`statusOrange`) et la naissance
+ *  « kollege » se prouve par la PORTE (`NAISSANCE_KOLLEGE`) ; la liste ne
+ *  sert plus qu au rapport, sur le `textContent` de la pastille. */
 const KOLLEGE_WARTET = [
   "wartet auf die Zusage des Kollegen",
   "attend l'accord du collègue",
@@ -553,6 +581,61 @@ const KOLLEGE_WARTET = [
   "czeka na zgodę kolegi",
   "așteaptă acordul colegului",
 ];
+
+/** L ETAT D UNE DEMANDE, LU DANS SA CLASSE. `statusInfo` (antraege/logic.js,
+ *  `export function statusInfo`) donne « orange » aux trois etats OUVERTS qui
+ *  attendent quelqu un — `kollege`, `beantragt`, `rueckfrage` —, « gruen » a
+ *  genehmigt/umgesetzt, « blau » a pruefung/abgezogen, « rot » a abgelehnt,
+ *  « grau » a entfallen. La CARTE (`kf-item <farbe>`) et sa PASTILLE DE
+ *  STATUT (la derniere de l en-tete) doivent porter toutes deux « orange ».
+ *  Rend la pastille, ou null. */
+const statusOrange = (carte) => {
+  if (!carte || carte.farbe !== "orange") return null;
+  const c = carte.statusChip;
+  return c && String(c.klasse).split(/\s+/).includes("orange") ? c : null;
+};
+const FARBE_BEDEUTUNG = {
+  gruen: "« gruen » = genehmigt ou umgesetzt : la demande est deja decidee",
+  blau: "« blau » = pruefung ou abgezogen : elle est deja chez la Disposition",
+  rot: "« rot » = abgelehnt",
+  grau: "« grau » = entfallen",
+};
+
+/** CE QUE LA CLASSE NE SEPARE PAS, LA PORTE LE SEPARE. Lu dans le code :
+ *  `antragFehler` (antraege/logic.js) refuse un Tausch sans collegue nomme
+ *  (`if (!x.zielMitarbeiterId) return …`, decision 37), au formulaire ET au
+ *  magasin (`antragStellen` l appelle avant tout) ; et `antragStellen` fait
+ *  naitre `status: (a.typ === "tausch" && a.zielMitarbeiterId) ? "kollege" : "beantragt"`.
+ *  Une carte NEUVE, portant la marque de CE depot, orange, avec le collegue
+ *  RELU dans le formulaire juste avant l envoi, est donc nee « kollege ».
+ *  `beantragt` et `rueckfrage` ne viennent qu APRES une reponse du collegue
+ *  (`tauschKollegeAntwort`) ou de la Disposition. */
+const NAISSANCE_KOLLEGE = "collegue relu dans le <select> « Tausch mit » avant l envoi + garde `antragFehler` (pas de Tausch sans `zielMitarbeiterId`) + regle de naissance de `antragStellen` (`zielMitarbeiterId` ⇒ \"kollege\") + carte neuve orange : la demande est nee « kollege » et attend la Zusage du collegue";
+
+/** Apres LE rechargement : la carte portant `mark` se relit-elle encore, et
+ *  toujours orange ? `weg` dit que le chemin jusqu a la liste n a pas pu
+ *  etre refait (la preuve manque : BLOCKED), sans `weg` c est la carte. */
+async function tauschNachNeuladen(page, o, mark) {
+  // La coquille d abord, 60 s : sans elle `maSchale` referait un `goto`,
+  // soit un SECOND chargement de la page.
+  await bis(page, () => page.evaluate(() => !!document.querySelector("nav.tabbar") || !!document.querySelector(".maapp")), { sekunden: 60 });
+  if (!(await maSchale(page, o))) return { ok: false, weg: true, grund: "coquille du Mitarbeiter introuvable apres le rechargement" };
+  const grid = await antraegeGrid(page);
+  if (!grid.ok) return { ok: false, weg: true, grund: grid.grund };
+  const entre = await page.evaluate(() => {
+    const b = document.querySelector("button.kf-entry.antr-tausch");
+    if (!b) return false;
+    b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
+    return true;
+  });
+  if (!entre) return { ok: false, weg: true, grund: "entree « 🔄 Schicht-Tausch » (button.kf-entry.antr-tausch) absente apres le rechargement" };
+  const carte = await bis(page, () => kfItemMitMarke(page, mark), { sekunden: ANTWORT_S, pas: 700 });
+  if (!carte) return { ok: false, grund: `aucune carte de « MEINE TAUSCHANTRÄGE » ne porte ${mark} ${ANTWORT_S} s apres le rechargement` };
+  const chip = statusOrange(carte);
+  return chip
+    ? { ok: true, klasse: carte.klasse, status_klasse: chip.klasse, status_wort: chip.texte }
+    : { ok: false, grund: `apres le rechargement, la carte ${mark} n est plus orange (carte « ${carte.klasse} », pastille « ${carte.statusChip ? carte.statusChip.klasse : "aucune"} ») — ${FARBE_BEDEUTUNG[carte.farbe] || "couleur inconnue"}` };
+}
 
 export const GESTE = {
   // ============================================================
@@ -631,10 +714,17 @@ export const GESTE = {
   //  Etapes : choisir sa Schicht de la semaine, nommer un collegue, taper le
   //  motif, « Antrag senden ».
   //  RELECTURE : la carte nait en `status:"kollege"` — la demande part
-  //  D ABORD chez le collegue. On le lit dans sa PASTILLE, et par son MOT
-  //  (« wartet auf die Zusage des Kollegen », MaSonstigeAntraege l.399) :
-  //  la couleur orange, elle, est aussi celle de `rueckfrage` et de
-  //  `beantragt`, donc celle de l etat que ce defaut-la produirait.
+  //  D ABORD chez le collegue. 23.09.2026 (tour 3) : on le lit dans la
+  //  CLASSE de la carte et de sa pastille (`statusOrange`), jamais dans le
+  //  mot, que `tt()` traduit et que la feuille peint en capitales ; et ce
+  //  que la classe ne separe pas (kollege / beantragt / rueckfrage), la
+  //  PORTE le separe (`NAISSANCE_KOLLEGE`) : le collegue est relu dans le
+  //  formulaire avant l envoi, et le magasin ne fait naitre un Tausch
+  //  nommant un collegue qu en « kollege ». La fiche d Abbildung du 05.09
+  //  decrit encore une branche « — egal — » sans collegue (status
+  //  beantragt) : la decision 37 (06.09) l a retiree des deux <select> et de
+  //  `antragFehler`, elle n existe plus a l ecran — la recette joue la seule
+  //  forme que l app offre, celle AVEC collegue.
   //  REJEU (point 5) : si « MEINE TAUSCHANTRÄGE » porte deja un depot de ce
   //  lot encore ouvert et qui attend le collegue, on le RELIT et on ne
   //  redepose rien. Sinon on vise une Schicht qu aucun de mes depots ouverts
@@ -672,15 +762,15 @@ export const GESTE = {
     if (!forme.kollegen.length)
       return { statut: "BLOCKED", lu: forme, grund: "aucun collegue choisissable (le <select> « Tausch mit » n offre que son invite disabled)" };
 
-    // LE STATUT SE LIT DANS SA PASTILLE, ET PAR SON MOT. La classe « orange »
-    // de la carte est partagee par `kollege`, `rueckfrage` et `beantragt` :
-    // elle ne distingue pas l avant de l apres du defaut que la fiche decrit
-    // (« on n echange pas la Schicht de quelqu un sans son accord »). Le
-    // meme juge sert au depot du jour et a la relecture d un depot d hier.
-    const chipKollegeVon = (carte) => {
-      const c = ((carte && carte.chips) || []).find((x) => KOLLEGE_WARTET.includes(x.texte));
-      return c && String(c.klasse).split(/\s+/).includes("orange") ? c : null;
-    };
+    // LE STATUT SE LIT DANS SA CLASSE (23.09.2026, tour 3). L ancien juge
+    // cherchait le MOT de la pastille dans `innerText`, que la feuille peint
+    // en capitales : il ne le trouvait jamais. Le meme juge sert au depot du
+    // jour et a la relecture d un depot d hier : la carte et sa pastille de
+    // statut portent « orange » (`statusOrange`). Pour un depot d hier, la
+    // naissance en « kollege » tient a la meme porte que pour celui du jour
+    // (voir `NAISSANCE_KOLLEGE`) ; la classe dit qu il attend encore.
+    const chipKollegeVon = (carte) => statusOrange(carte);
+    const wortInfo = (chip) => (chip ? { status_wort: chip.texte, status_wort_bekannt: KOLLEGE_WARTET.includes(chip.texte) } : {});
 
     // AVANT DE DEPOSER : mes depots des tours precedents. La section « ≣ »
     // vit dans cette vue et arrive du magasin apres le formulaire ; on
@@ -700,7 +790,7 @@ export const GESTE = {
           schicht: schichtImMotiv(wieder) || `${forme.schichten[0].t} (forme d hier : la Schicht n est pas ecrite sur la carte, et la recette visait alors la premiere de la liste)`,
           kollege: null, statusChip: chipKollegeVon(wieder),
           klasse: wieder.klasse, texte: wieder.texte, chips: wieder.chips,
-          hinweis: `relecture d un depot du tour precedent (${wieder.abgegebenAm || "date illisible dans la marque"}) ; rien n a ete redepose`,
+          hinweis: `relecture d un depot du tour precedent (${wieder.abgegebenAm || "date illisible dans la marque"}) ; rien n a ete redepose. Carte et pastille « orange » : la demande attend encore ; nee avec un collegue nomme, seule forme que la porte accepte depuis la decision 37 (\`antragFehler\`), donc nee « kollege »`,
         },
       };
     }
@@ -716,7 +806,7 @@ export const GESTE = {
     if (!ziel)
       return {
         statut: "BLOCKED", lu: { vorher: vorher.map(karteNennen), schichten: forme.schichten.map((s) => s.t) },
-        grund: `les ${forme.schichten.length} Schicht(en) choisissable(s) sont toutes tenues par un depot de ce lot encore ouvert, et aucun ne dit plus « wartet auf die Zusage des Kollegen » (${vorher.map(karteNennen).join(" · ")}) : la naissance en « kollege » ne se relit plus sur ces cartes, et redeposer sur la meme case serait refuse par le magasin`,
+        grund: `les ${forme.schichten.length} Schicht(en) choisissable(s) sont toutes tenues par un depot de ce lot encore ouvert, et aucun n est plus « orange » (carte et pastille de statut) : ${vorher.map(karteNennen).join(" · ")} — ces demandes sont deja chez la Disposition ou decidees (« gruen » / « blau »), et redeposer sur la meme case serait refuse par le magasin`,
       };
 
     const mark = marke("TAUSCH");
@@ -738,6 +828,23 @@ export const GESTE = {
     if (rempli !== "ok") return { statut: "BLOCKED", lu: forme, grund: `formulaire du Tausch : ${rempli}` };
     await warten(400);
 
+    // LE COLLEGUE NOMME, RELU DANS LE FORMULAIRE AVANT L ENVOI : la moitie
+    // du fait que la fiche decrit (« si un collegue est nomme »). Le <select>
+    // « Tausch mit » est CONTROLE par React : une valeur que l etat n a pas
+    // prise retombe sur l invite vide au rendu suivant. Sa valeur et le nom
+    // de l option choisie sont des DONNEES (un id, un nom), jamais traduites.
+    const kollegeImFormular = await page.evaluate(() => {
+      const s = document.querySelector("section.sec.antrag-einzeln.tausch .fp-form");
+      const sel = s ? [...s.querySelectorAll("select")][1] : null;
+      if (!sel) return null;
+      const opt = sel.options[sel.selectedIndex];
+      return { wert: String(sel.value || ""), name: opt ? String(opt.text || "").replace(/\s+/g, " ").trim() : "" };
+    });
+    if (!kollegeImFormular || kollegeImFormular.wert !== forme.kollegen[0].v) {
+      return { statut: "BLOCKED", lu: { forme, kollegeImFormular },
+        grund: `le collegue choisi (« ${forme.kollegen[0].t} ») n a pas tenu dans le <select> « Tausch mit » : valeur relue « ${(kollegeImFormular && kollegeImFormular.wert) || ""} ». Rien n a ete envoye` };
+    }
+
     const envoye = await page.evaluate(() => {
       const b = document.querySelector('[data-testid="antrag-senden"]');
       if (!b) return "bouton_absent";
@@ -752,15 +859,19 @@ export const GESTE = {
     if (envoye !== "ok") return { statut: "BLOCKED", lu: null, grund: `« Antrag senden » ([data-testid=antrag-senden]) : ${envoye}` };
 
     // Deux issues possibles, et une seule des deux est un PASS : la carte
-    // dans « MEINE TAUSCHANTRÄGE », ou le refus du magasin qui RESTE ecrit.
+    // dans « MEINE TAUSCHANTRÄGE », ou le refus du magasin qui RESTE ecrit
+    // (`[data-testid=antrag-absage]`, il survit au toast). Par element,
+    // jusqu a 240 s : `antragStellen` ecrit, puis trace, puis sonne deux fois.
+    const t0 = Date.now();
     const issue = await bis(page, async () => {
       const carte = await kfItemMitMarke(page, mark);
       if (carte) return { carte };
       const r = await absageLesen(page);
       return r.absage ? { absage: r.absage } : null;
-    }, { sekunden: 30 });
+    }, { sekunden: ANTWORT_S, pas: 700 });
+    const antwortS = Math.round((Date.now() - t0) / 1000);
 
-    if (!issue) return { statut: "FAIL", lu: { mark, schicht: ziel.t, kollege: forme.kollegen[0].t }, grund: `ni carte dans « MEINE TAUSCHANTRÄGE » ni refus ecrit 30 s apres « Antrag senden » (marqueur ${mark})` };
+    if (!issue) return { statut: "FAIL", lu: { mark, schicht: ziel.t, kollege: kollegeImFormular.name }, grund: `ni carte dans « MEINE TAUSCHANTRÄGE » ni refus ecrit ${ANTWORT_S} s apres « Antrag senden » (marqueur ${mark})` };
     if (issue.absage) {
       // Le magasin refuse : POUR QUI ? On relit mes cartes, que le magasin
       // vient de re-rendre. Un depot de ce lot vu seulement maintenant (la
@@ -791,20 +902,38 @@ export const GESTE = {
         };
       return {
         statut: "BLOCKED", lu: { absage: issue.absage, schicht: ziel.t, meine: jetzt.map(karteNennen) },
-        grund: `le magasin refuse le depot et le DIT : « ${issue.absage} » (regle : une Schicht ne porte qu UN echange en cours, antraege/repository.js l.329-332) ; aucune de MES demandes ouvertes ne tient cette case, le refus vient d une demande d un autre homme sur la meme case (semaine|bloc|jour), invisible depuis cet ecran`,
+        grund: `le magasin refuse le depot et le DIT : « ${issue.absage} » (regle : une Schicht ne porte qu UN echange en cours, antraege/repository.js, \`throw new Error(SCHICHT_HAT_SCHON_ANTRAG)\`) ; aucune de MES demandes ouvertes ne tient cette case, le refus vient d une demande d un autre homme sur la meme case (semaine|bloc|jour), invisible depuis cet ecran`,
       };
     }
 
-    const chips = issue.carte.chips || [];
-    const chipKollege = chipKollegeVon(issue.carte) || chips.find((c) => KOLLEGE_WARTET.includes(c.texte)) || null;
-    const orange = !!chipKollegeVon(issue.carte);
-    return {
-      statut: orange ? "PASS" : "FAIL",
-      lu: { mark, schicht: ziel.t, kollege: forme.kollegen[0].t, statusChip: chipKollege, ...issue.carte },
-      grund: orange ? "" : (chipKollege
-        ? `la pastille dit bien « ${chipKollege.texte} » mais sa classe est « ${chipKollege.klasse} » au lieu d « orange » (statusInfo, antraege/logic.js l.207)`
-        : `la carte existe (classe « ${issue.carte.klasse} ») mais aucune de ses pastilles ne dit « wartet auf die Zusage des Kollegen » : un Tausch qui NOMME un collegue nait « kollege » et part D ABORD chez lui (repository.js l.283-286). Pastilles lues : ${chips.map((c) => `« ${c.texte} » [${c.klasse}]`).join(" · ") || "aucune"}`),
-    };
+    // LE VERDICT, PAR CLASSE. La carte NEUVE (sa marque est celle de CE
+    // depot) et sa pastille de statut portent « orange » ; avec le collegue
+    // relu plus haut, la porte ne laisse qu une naissance : « kollege ».
+    const carte = issue.carte;
+    const lu = { mark, schicht: ziel.t, kollege: kollegeImFormular.name, kollegeId: kollegeImFormular.wert,
+      antwort_s: antwortS, ...carte, ...wortInfo(carte.statusChip), beweis: NAISSANCE_KOLLEGE };
+    if (!chipKollegeVon(carte)) {
+      return { statut: "FAIL", lu,
+        grund: `la carte ${mark} existe mais n attend pas la Zusage du collegue : carte « ${carte.klasse} », pastille de statut « ${carte.statusChip ? carte.statusChip.klasse : "aucune"} » — ${FARBE_BEDEUTUNG[carte.farbe] || "couleur inconnue"}. Un Tausch qui NOMME un collegue nait « kollege », orange (antraege/logic.js, \`statusInfo\`, \`case "kollege"\`), et part D ABORD chez lui (antraege/repository.js, \`async antragStellen\`)` };
+    }
+
+    // UN SEUL RECHARGEMENT, file videe d abord : la carte doit se relire
+    // apres lui, toujours orange — sinon React l affichait sans que le
+    // serveur l ait gardee. On ne recharge jamais par-dessus une ecriture.
+    lu.schreibungen = await schreibungenAbwarten(page, ANTWORT_S);
+    if (!lu.schreibungen.ok) {
+      return { statut: "BLOCKED", lu,
+        grund: `la carte ${mark} se relit orange a l ecran, mais la page a encore ${lu.schreibungen.inFlight} ecriture(s) en vol apres ${ANTWORT_S} s (\`window.__josanInFlight\`) : la preuve apres rechargement couperait l ecriture. Rien n a ete recharge ; le tour suivant RELIRA ce depot (rejeu, point 5) au lieu d en poser un second` };
+    }
+    try { await page.reload({ waitUntil: "networkidle2" }); } catch { /* la relecture suivante tranche */ }
+    lu.nach_neuladen = await tauschNachNeuladen(page, o, mark);
+    if (!lu.nach_neuladen.ok) {
+      return { statut: lu.nach_neuladen.weg ? "BLOCKED" : "FAIL", lu,
+        grund: lu.nach_neuladen.weg
+          ? `la carte ${mark} se relisait orange avant le rechargement, mais le chemin jusqu a « MEINE TAUSCHANTRÄGE » n a pas pu etre refait apres lui : ${lu.nach_neuladen.grund}`
+          : `la carte ${mark} se relisait orange AVANT le rechargement, plus APRES : ${lu.nach_neuladen.grund}` };
+    }
+    return { statut: "PASS", lu, grund: "" };
   },
 
   // ============================================================

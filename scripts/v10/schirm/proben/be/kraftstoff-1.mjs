@@ -2389,7 +2389,10 @@ export const GESTE = {
     const v = await volet(page, VOLET.belege);
     if (!v.ok) return { statut: "BLOCKED", grund: v.grund };
 
-    const pret = await sorgeFuerFehlendenBeleg(page, o, g, { was: "Vorbedingung Erinnerung" });
+    // 23.09 : `nurEigene` — la relance fait monter `erinnerungsStufe`, qui compte
+    // pour une retenue sur salaire, et AUCUNE porte ne le fait redescendre : on
+    // ne relance que la transaktion marquee du lot, jamais une carte trouvee.
+    const pret = await sorgeFuerFehlendenBeleg(page, o, g, { was: "Vorbedingung Erinnerung", nurEigene: true });
     if (!pret.ok) return { statut: "BLOCKED", grund: pret.grund };
 
     const avant = pret.carte.erinnertN;
@@ -2980,8 +2983,13 @@ export const GESTE = {
 
     const liste = await belegeLesen(page);
     const alleSchulden = liste.filter((c) => c.bloecke.some((b) => b.zeichen === "✗" && b.revKnopf.length));
+    // 23.09 : le bloc « ✗ Fehlendes Geld gebucht » est POSE par kraftstoff-2
+    // (kraftstoff-nicht-zurueckgezahlt, marque « BE-KS2 »), et ce lot-ci
+    // cherchait « BE-KS1 » : la chaine ne pouvait jamais se fermer. Les deux
+    // marques du bloc BE sont acceptees ; une dette de la campagne, jamais.
+    const MARKEN = /BE-KS[12]\b/;
     const cible = alleSchulden.find((c) => c.bloecke.some((b) => b.zeichen === "✗"
-      && b.revKnopf.length && String(b.txt || "").includes(PRAEFIX))) || null;
+      && b.revKnopf.length && MARKEN.test(String(b.txt || "")))) || null;
 
     if (!cible) {
       // On REGARDE le volet Rückzahlungen pour dire au pupitre ce qui s y

@@ -686,10 +686,19 @@ function depotBoxWaehlen(karten, bevorzugt, zeugen, { nurLeer = false, ausser = 
   const el2 = kand.find((k) => k.titel.includes(EIGENE_BOX) && boxOhneDepot(k))
     || kand.find((k) => k.titel.includes(EIGENE_BOX));
   if (el2) return { karte: el2, weg: `Kasten ${EIGENE_BOX} (${art(el2)})`, kandidaten: kand.length };
-  const bev = kand.find((k) => k.titel.includes(bName(bevorzugt)));
-  if (bev) return { karte: bev, weg: `Baustelle preferee ${bName(bevorzugt)} (${art(bev)})`, kandidaten: kand.length };
-  if (kand[0]) return { karte: kand[0], weg: `premiere box libre (${art(kand[0])})`, kandidaten: kand.length };
-  return { karte: null, kandidaten: 0,
+  // 23.09.2026 — LES REPLIS (2) ET (3) SONT SUPPRIMES : la Baustelle preferee
+  // (B06) et « la premiere box libre » sont des boxes de la CAMPAGNE. Y
+  // deposer est destructeur — `hooks.js#lnSelbstHochladen` ferme la
+  // reclamation de la campagne (`lnAnfrageRepository.erledigen`), et
+  // `lnHochladen` reecrit par `gleicheBaustellenLnRec` les boxes de meme nom
+  // et meme A-Nummer, y compris celles qui portent un LN de Sakra (`ersetzt`,
+  // Papierkorb : la Prüfung est perdue) ; aucune porte ne retire un
+  // enregistrement `state:ln`. Seul le Kasten BE-EL2 convient : s il manque,
+  // c est une precondition (einsatzleiter-2 le pose), pas une box a emprunter.
+  // `bevorzugt` reste dans la signature pour les appelants, il ne choisit plus.
+  void bName; void bevorzugt;
+  return { karte: null, kandidaten: kand.length,
+    grund: `aucune box du Kasten « ${EIGENE_BOX} » libre dans la semaine (${kand.length} box(es) de la campagne seraient libres, mais on n emprunte plus une box de la campagne depuis le 23.09 : y deposer fermerait sa reclamation et reecrirait ses jumelles)`,
     angeboten: alle.map((k) => ({ titel: k.titel, tag: k.tag, chips: k.chips, depot: hatDepot(k),
       eigen: eigeneBox(k, zeugen), knoepfe: (k.knoepfe || []).map((b) => b.text) })) };
 }
@@ -1447,7 +1456,7 @@ export const GESTE = {
     // ne retient qu une box vide ou une box dont le seul depot est le temoin
     // de ce lot, le Kasten BE-EL2 d abord.
     const wahl = depotBoxWaehlen(karten, BEVORZUGT.hochladen, zeugen);
-    lu.box_wahl = { weg: wahl.weg, kandidaten: wahl.kandidaten };
+    lu.box_wahl = { weg: wahl.weg, kandidaten: wahl.kandidaten, grund: wahl.grund || null };
     if (!wahl.karte) {
       lu.angeboten = wahl.angeboten;
       return { statut: "BLOCKED", lu,
@@ -1730,7 +1739,7 @@ export const GESTE = {
     // Zeitraum et le retrait portent tous sur un objet de ce lot — vide, ou
     // portant le seul temoin que ce lot y a deja pose.
     const wahl = depotBoxWaehlen(karten, BEVORZUGT.aufheben, zeugen);
-    lu.box_wahl = { weg: wahl.weg, kandidaten: wahl.kandidaten };
+    lu.box_wahl = { weg: wahl.weg, kandidaten: wahl.kandidaten, grund: wahl.grund || null };
     if (!wahl.karte) {
       lu.angeboten = wahl.angeboten;
       return { statut: "BLOCKED", lu,
@@ -1923,7 +1932,7 @@ export const GESTE = {
     // Leistungszeitraum d un Sakra hors de sa Baustelle, sans jamais l y
     // remettre, serait la destruction vue de l autre bout.
     const wahl = depotBoxWaehlen(karten, BEVORZUGT.neuZuordnen, zeugen);
-    lu.quelle_wahl = { weg: wahl.weg, kandidaten: wahl.kandidaten };
+    lu.quelle_wahl = { weg: wahl.weg, kandidaten: wahl.kandidaten, grund: wahl.grund || null };
     if (!wahl.karte) {
       lu.angeboten = wahl.angeboten;
       return { statut: "BLOCKED", lu,
@@ -2558,7 +2567,7 @@ export const GESTE = {
       // Kasten BE-EL2 d abord.
       const zeugen = { ok: true, eigen: new Set(), fremd: new Set(dateien.nachweise.map((z) => ohneBild(z.titel))) };
       const wahl = depotBoxWaehlen(karten, BEVORZUGT.datei, zeugen, { nurLeer: true });
-      lu.box_wahl = { weg: wahl.weg, kandidaten: wahl.kandidaten };
+      lu.box_wahl = { weg: wahl.weg, kandidaten: wahl.kandidaten, grund: wahl.grund || null };
       if (!wahl.karte) {
         return { statut: "BLOCKED", lu,
           karten: karten.map((k) => ({ titel: k.titel, chips: k.chips, depot: hatDepot(k),

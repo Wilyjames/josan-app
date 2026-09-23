@@ -1496,7 +1496,10 @@ export const GESTE = {
       abbruchband: abbruchVorher,
       wieder_auf_diagnose: zurueckZuDiagnose.ok,
       schreibungen: zurueck.schreibungen,
-      gewartet_s: geaendert.gewartet_s,
+      // 23.09 : `geaendert` n existait pas (ReferenceError au moment meme ou le
+      // geste reussissait, transforme en FAIL par be-montieren) ; l attente
+      // s appelle `fertig`, plus haut.
+      gewartet_s: fertig.gewartet_s,
     } };
   },
 
