@@ -82,7 +82,7 @@
 import { writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { warten, hatBetrag, eur, DATENSATZ, schreibungenAbwarten } from "../_vt2609-kampagne.mjs";
+import { warten, eur, DATENSATZ, schreibungenAbwarten } from "../_vt2609-kampagne.mjs";
 import {
   MA_TAB, maTab, chatEnvoyer, klickIcone,
   modalSelect, modalTextarea, modalDatum, modalSenden,
@@ -168,6 +168,21 @@ async function maDepart(page, o, idx, nom = "") {
   if (!etat.ok) return { ok: false, grund: etat.grund };
   const okTab = await maTab(page, idx);
   if (!okTab) return { ok: false, grund: `l onglet ${nom || "#" + idx} (bouton ${idx + 1} de nav.tabbar) est introuvable` };
+  // 24.09.2026 (contre-verification, tour 4) — LE CLIC N EST PAS L EFFET.
+  // `maTab` rend `true` des que le bouton est clique ; sous le balayage le
+  // rendu suit parfois de plusieurs secondes, et la sonde suivante (un
+  // `.seg2.wide` lu une seule fois) concluait « introuvable » : BLOCKED
+  // `mitarbeiter-chat-schicht` au tour 4, sans rien dire de l ecran. L onglet
+  // actif porte `on` (App.jsx, nav.tabbar : `className={tab===id?"on":""}`) :
+  // c est lui qu on attend.
+  const aktiv = await bis(page, (i) => {
+    const b = document.querySelectorAll("nav.tabbar button")[i];
+    return b && b.classList.contains("on") ? { ok: true } : null;
+  }, 60, 400, idx);
+  if (!aktiv || !aktiv.ok) {
+    const ecran = await page.evaluate(() => String((document.body && document.body.innerText) || "").replace(/\s+/g, " ").slice(0, 200)).catch(() => "");
+    return { ok: false, grund: `l onglet ${nom || "#" + idx} (bouton ${idx + 1} de nav.tabbar) a ete clique mais n est pas devenu actif (classe « on ») en 60 s, l ecran montre : « ${ecran} »` };
+  }
   await warten(400);
   return { ok: true, mitarbeiter: etat.nom };
 }
@@ -192,14 +207,76 @@ const antraegeZeilen = (page) => page.evaluate(() => {
   }));
 });
 
-/** Les deux boutons du segment d un ecran (`.seg2.wide`), par POSITION. */
-const segment = (page, idx) => page.evaluate((i) => {
-  const s = document.querySelector(".seg2.wide");
-  if (!s) return false;
-  const b = [...s.querySelectorAll(":scope > button")][i];
-  if (!b) return false;
-  b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return true;
-}, idx);
+/** Les deux boutons du segment d un ecran (`.seg2.wide`), par POSITION.
+ *  24.09.2026 : ATTENDU jusqu a `sekunden`, plus lu une seule fois (tour 4 :
+ *  « segment introuvable » juste apres le clic sur l onglet Chat). */
+const segment = async (page, idx, sekunden = 30) => {
+  const r = await bis(page, (i) => {
+    const s = document.querySelector(".seg2.wide");
+    if (!s) return null;
+    const b = [...s.querySelectorAll(":scope > button")][i];
+    if (!b) return null;
+    b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return { ok: true };
+  }, sekunden, 500, idx);
+  return !!(r && r.ok);
+};
+
+// ------------------------------------------------------------
+//  24.09.2026 (contre-verification) — LA FILE LOCALE SERT LA SAISIE COMME
+//  SI LE SERVEUR L AVAIT GARDEE, ET UN RECHARGEMENT NE CHANGE RIEN.
+//  Lu dans src/lib/storage.js : quand `window.storage.set` echoue pour une
+//  autre cause qu une collision, `sSet` met la valeur dans
+//  `localStorage["ausstand:schreiben"]` et RESOUT (cause « netz »), ou la
+//  met en file puis leve (« verweigert », 403). `sGet` sert ensuite la
+//  valeur en file (`ausstandWert`, hors causes d arret) AVANT celle du
+//  serveur, et la file survit au rechargement. Une carte ou une bulle relue
+//  apres rechargement peut donc venir du navigateur seul. `__josanInFlight`
+//  est alors a zero (la promesse est reglee). Et `setAntraege` / `setMsgs`
+//  (App.jsx) posent l etat React AVANT l ecriture : la ligne s affiche meme
+//  quand le serveur refuse. Un succes de `sSet` retire l entree de sa cle
+//  (`ausstandErledigt`) : une entree restee sur la cle apres que l ecriture
+//  est reglee dit donc que CETTE ecriture n est pas au serveur.
+// ------------------------------------------------------------
+const AUSSTAND_HALT = ["sitzung", "kollision", "verweigert"];   // storage.js HALTEGRUENDE
+/** Les entrees de la file locale dont la cle repond a `muster`. */
+const ausstandLesen = (page, muster) => page.evaluate((m) => {
+  const re = new RegExp(m);
+  let o;
+  try { o = JSON.parse(localStorage.getItem("ausstand:schreiben") || "{}") || {}; } catch { return { lesbar: false, eintraege: [] }; }
+  return { lesbar: true, eintraege: Object.entries(o).filter(([k]) => re.test(k))
+    .map(([k, v]) => ({ key: k, grund: (v && v.grund) || "netz", ts: (v && v.ts) || null })) };
+}, muster.source).catch(() => ({ lesbar: false, eintraege: [] }));
+/** Le verdict de la file : `null` quand rien n attend, sinon { statut, grund }.
+ *  `vorher` : ne compter que les entrees nees ou reecrites depuis ce releve
+ *  (les cles du chat sont une par fil). `nurGedient` : ne compter que ce que
+ *  `sGet` sert a l ecran (hors causes d arret) — pour une RELECTURE sans
+ *  ecriture de la recette. */
+function ausstandUrteil(nachher, was, { vorher = null, nurGedient = false, zusatz = "" } = {}) {
+  if (!nachher || !nachher.lesbar) {
+    return { statut: "BLOCKED", ausstand: nachher || null,
+      grund: `${was} : la file locale d ecritures (localStorage « ausstand:schreiben ») n a pas pu etre relue ; sans elle rien ne distingue « le serveur a garde » de « le navigateur attend encore »` };
+  }
+  const alt = new Map(((vorher && vorher.eintraege) || []).map((e) => [e.key, e.ts]));
+  const offen = nachher.eintraege
+    .filter((e) => !vorher || !alt.has(e.key) || alt.get(e.key) !== e.ts)
+    .filter((e) => !nurGedient || !AUSSTAND_HALT.includes(e.grund));
+  if (!offen.length) return null;
+  const refus = offen.some((e) => e.grund === "verweigert" || e.grund === "kollision");
+  return { statut: refus ? "FAIL" : "BLOCKED", ausstand: offen,
+    grund: `${was} se relit a l ecran, mais la file locale d ecritures tient encore ${offen.map((e) => `« ${e.key} » (${e.grund})`).join(", ")} (src/lib/storage.js : sSet met en file, sGet sert la file, aussi apres un rechargement). `
+      + (refus ? "Le serveur a REFUSE l ecriture et l ecran l affiche quand meme" : "Le serveur ne l a pas recue : ce que l ecran relit vient du navigateur, pas du serveur")
+      + (zusatz ? ` ${zusatz}` : "") };
+}
+/** Deux releves a zero, separes, apres un temps mort : entre l appel et le
+ *  `window.storage.set`, la file par cle tient la valeur et le compteur vaut
+ *  zero (lecon de mitarbeiter-4, `schreibungenRuhen`). */
+async function schreibRuhe(page, sekunden = ANTWORT_S) {
+  await warten(1200);
+  const a = await schreibungenAbwarten(page, sekunden);
+  if (!a.ok) return a;
+  await warten(700);
+  return schreibungenAbwarten(page, sekunden);
+}
 
 // ------------------------------------------------------------
 //  17.09.2026 — UNE BULLE QUI NE VIENT PAS A CINQ CAUSES, ET L ECRAN N EN
@@ -308,8 +385,17 @@ const bulleAbwarten = (page, c, mini, sekunden = ANTWORT_S) => bis(page, ({ c, m
 
 /** Rouvre, APRES le rechargement, le fil de groupe de la carte choisie, et
  *  relit la bulle `c` : le serveur l a-t-il gardee ? La carte est retrouvee
- *  par sa Baustelle (`.csk-bst`, une DONNEE), jamais par sa position. */
-async function gruppeNachNeuladen(page, o, baustelle, c) {
+ *  par sa Baustelle (`.csk-bst`, une DONNEE), jamais par sa position.
+ *
+ *  24.09.2026 (contre-verification) — ET PAR SA LIGNE DE JOURS. Un fil est
+ *  UN KASTEN (semaine × block : `maBaustellen`, chat/logic.js,
+ *  `baustelleKonvId(s.weekTag, s.block)`), et la carte n ecrit que le NOM de
+ *  la Baustelle : m01 porte des Schichten VT2609-B05 sur trois semaines
+ *  (tour 4, `bestaetigte`). La premiere carte « B05 » apres le rechargement
+ *  pouvait etre une autre semaine que celle ou la bulle a ete ecrite, et le
+ *  FAIL accusait le serveur. `.csk-meta` (zeitraum · Tage · uhrzeit, une
+ *  DONNEE) distingue les semaines. */
+async function gruppeNachNeuladen(page, o, baustelle, c, meta = "") {
   // `weg` : le chemin jusqu au fil n a pas pu etre refait (la preuve manque,
   // BLOCKED) ; sans `weg`, le fil est ouvert et c est la bulle qui manque.
   // La coquille d abord, 60 s : sans elle `maDepart` referait un `goto`, soit
@@ -318,21 +404,24 @@ async function gruppeNachNeuladen(page, o, baustelle, c) {
   const d = await maDepart(page, o, MA_TAB.chat, "Chat");
   if (!d.ok) return { ok: false, weg: true, grund: d.grund };
   if (!(await segment(page, 0))) return { ok: false, weg: true, grund: "le segment « 👥 Schichten » est introuvable apres le rechargement" };
-  const karte = await bis(page, (bst) => {
+  const karte = await bis(page, ({ bst, meta }) => {
     const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
     const k = [...document.querySelectorAll(".chat-schicht-karte")]
-      .find((x) => !bst || n((x.querySelector(".csk-bst") || {}).innerText) === bst);
+      .find((x) => (!bst || n((x.querySelector(".csk-bst") || {}).innerText) === bst)
+        && (!meta || n((x.querySelector(".csk-meta") || {}).innerText) === meta));
     if (!k) return null;
     k.scrollIntoView({ block: "center", behavior: "instant" }); k.click(); return { ok: true };
-  }, 60, 700, N(baustelle));
-  if (!karte || !karte.ok) return { ok: false, weg: true, grund: `la carte « ${baustelle} » (.chat-schicht-karte) n est pas revenue 60 s apres le rechargement` };
+  }, 60, 700, { bst: N(baustelle), meta: N(meta) });
+  if (!karte || !karte.ok) return { ok: false, weg: true, grund: `la carte « ${baustelle} » (${meta || "sans ligne de jours"}) (.chat-schicht-karte) n est pas revenue 60 s apres le rechargement` };
+  // `schichtKonvId` passe par la file serialisee « chat:schreiben » (hors
+  // `nurLesen`, chat/repository.js) : 240 s, comme avant le rechargement.
   const fil = await bis(page, (bst) => {
     const h = document.querySelector(".chat-fil-head");
     if (!h || !document.querySelector(".chat-team-liste")) return null;
     const t = String(((h.querySelector(".cfh-titel b") || {}).innerText) || "").replace(/\s+/g, " ").trim();
     return !bst || t.includes(bst) ? { ok: true, titel: t } : null;
-  }, 60, 700, N(baustelle));
-  if (!fil || !fil.ok) return { ok: false, weg: true, grund: `le fil de groupe « ${baustelle} » ne s ouvre pas 60 s apres le rechargement` };
+  }, ANTWORT_S, 700, N(baustelle));
+  if (!fil || !fil.ok) return { ok: false, weg: true, grund: `le fil de groupe « ${baustelle} » ne s ouvre pas ${ANTWORT_S} s apres le rechargement` };
   const b = await bulleAbwarten(page, c, 0);
   return b && b.ok ? { ok: true, titel: fil.titel, anzahl: b.anzahl }
     : { ok: false, grund: `apres le rechargement, aucune bulle « me » du fil « ${fil.titel} » ne porte « ${c} » en ${ANTWORT_S} s${b && b.refus ? ` (mot a l ecran : « ${b.refus} »)` : ""}` };
@@ -580,6 +669,10 @@ const kfKarten = (page) => page.evaluate(() => {
     belegFehlt: !!c.querySelector(".kf-beleg input[type=file]"),
     belegOk: !!c.querySelector(".kf-belegok"),
     belegok: n(((c.querySelector(".kf-belegok") || {}).innerText) || ""),
+    // Le montant DU Beleg, et lui seul : `<b>{euro(a.beleg.belegBetrag)}</b>`,
+    // premier enfant `b` du bloc (MeineAnfragen.jsx). Le bloc entier porte
+    // aussi l OCR, l ecart et les lignes de revision, autant de montants.
+    belegBetragText: n(((c.querySelector(".kf-belegok > b") || {}).textContent) || ""),
     anhaenge: [...c.querySelectorAll(".kf-belegok .linkbtn")]
       .filter((b) => String(b.innerText || "").includes("📎")).length,
     nachreichen: [...c.querySelectorAll(".kf-belegok .linkbtn")].some((b) => String(b.innerText || "").includes("➕")),
@@ -704,6 +797,10 @@ async function antragStellen(page, o, { anker, icone, marque, remplir }) {
     dejaLa = avant.find((z) => z.texte.includes(marque));
   }
   if (dejaLa) {
+    // La relecture d un depot d hier : la liste vient de `sGet("state:antraege")`,
+    // qui sert la file locale avant le serveur (voir `ausstandUrteil`).
+    const file = ausstandUrteil(await ausstandLesen(page, /state:antraege$/), `la demande « ${marque} » deja au dossier`, { nurGedient: true });
+    if (file) return { statut: file.statut, lu: { wiedergelesen: true, zeile: dejaLa.texte.slice(0, 260), ausstand: file.ausstand }, grund: file.grund };
     return { statut: "PASS", lu: {
       wiedergelesen: true, zeile: dejaLa.texte.slice(0, 260), pastille: dejaLa.chip,
       pastille_klasse: dejaLa.chipKlasse,
@@ -837,10 +934,27 @@ async function antragStellen(page, o, { anker, icone, marque, remplir }) {
       grund: `la modale s est fermee mais aucune ligne de .antr-list ne porte « ${marque} » apres 30 s` };
   }
   const pastilleOk = /eingereicht/i.test(ligne.chipKlasse);
-  return { statut: pastilleOk ? "PASS" : "FAIL", lu: {
+  const luLigne = {
     zeile: ligne.texte.slice(0, 260), pastille: ligne.chip, pastille_klasse: ligne.chipKlasse,
     icone_de_la_ligne: ligne.texte.includes(icone), toast, anker,
-  }, grund: pastilleOk ? "" : `la ligne existe mais sa pastille n est pas « eingereicht » (classe lue : « ${ligne.chipKlasse} »)` };
+  };
+  if (!pastilleOk) {
+    return { statut: "FAIL", lu: luLigne, grund: `la ligne existe mais sa pastille n est pas « eingereicht » (classe lue : « ${ligne.chipKlasse} »)` };
+  }
+  // 24.09.2026 (contre-verification) — LA LIGNE EST L ETAT REACT, PAS LE
+  // SERVEUR. `setAntraege` (App.jsx) pose l etat AVANT `spiegelSchreiben` ;
+  // sur un 403 la porte rend `ok:false` et `submit` referme la modale SANS
+  // toast (`if(!tor.ok||tor.doppelt){setModal(null);return;}`) : la ligne
+  // orange reste a l ecran pour une demande que le serveur a refusee. On
+  // attend que l ecriture soit reglee, puis on lit la file locale de SA cle.
+  const ruhe = await schreibRuhe(page, ANTWORT_S);
+  if (!ruhe.ok) {
+    return { statut: "BLOCKED", lu: { ...luLigne, schreibungen: ruhe },
+      grund: `la ligne « ${marque} » s affiche, mais la page a encore ${ruhe.inFlight} ecriture(s) en vol apres ${ANTWORT_S} s : le serveur n a pas encore repondu` };
+  }
+  const file = ausstandUrteil(await ausstandLesen(page, /state:antraege$/), `la demande « ${marque} »`);
+  if (file) return { statut: file.statut, lu: { ...luLigne, ausstand: file.ausstand }, grund: file.grund };
+  return { statut: "PASS", lu: luLigne, grund: "" };
 }
 
 /** Une date libre : le premier jour candidat qu aucune ligne d Antrag du
@@ -914,6 +1028,24 @@ const entwurfOeter = (page, k) => page.evaluate((k) => { try { localStorage.remo
 const entwurfSetzen = (page, k, v) => page.evaluate(({ k, v }) => {
   try { localStorage.setItem(k, v); return localStorage.getItem(k) === v; } catch { return false; }
 }, { k, v }).catch(() => false);
+
+/** 24.09.2026 (contre-verification) — REMETTRE CE QUI ETAIT LA, ET SEULEMENT
+ *  CELA. Le stepper ecrit sa cle des le montage et la reecrit apres chaque
+ *  envoi (brouillon vide + clientRequestId neuf), et un envoi REFUSE laisse
+ *  le brouillon de la recette a l etape ⑤, marque « BE2609 … ». Le tour
+ *  suivant le « trouvait » (tour 4 : `entwurf.gefunden: true`) et le
+ *  REPOSAIT : le reste d un tour de la recette etait rendu au Mitarbeiter
+ *  comme son brouillon, et reviendrait a chaque tour. Un brouillon qui porte
+ *  la marque de ce lot est donc ote, pas repose ; sans brouillon trouve, la
+ *  cle est otee (c est l etat trouve). Seul le brouillon du Mitarbeiter est
+ *  repose. */
+async function entwurfZurueck(page, k, alt) {
+  if (!k) return { wiederhergestellt: null };
+  const eigenerRest = alt != null && String(alt).includes(MARQUE(KS_ANKER));
+  if (alt != null && !eigenerRest) return { wiederhergestellt: await entwurfSetzen(page, k, alt) };
+  await entwurfOeter(page, k);
+  return { wiederhergestellt: (await entwurfLesen(page, k)) == null, geloescht: true, eigenerRest };
+}
 
 /** UN depot par le stepper, sous `marque`, relu SANS recharger.
  *
@@ -1030,14 +1162,32 @@ async function ksAnfrageStellen(page, o, { marque, startAdresse, entwurfCle }) {
   }, 20);
   if (!recap || !recap.ok) return { ok: false, statut: "FAIL", lu: { weg }, grund: "l etape ⑤ ne rend aucun recapitulatif (.kfs-recap)" };
   const marqueAuRecap = recap.texte.includes(marque);
+  // 24.09.2026 (contre-verification) — SANS LA MARQUE, RIEN NE PART. Le motif
+  // de la Besonderheit est rendu au recapitulatif (`.kf-v`,
+  // KraftstoffAnfrage.jsx) : s il n y est pas, l ecran ne redit pas ce qui a
+  // ete tape, et une Anfrage envoyee quand meme ne se reconnaitrait plus. Le
+  // repli « une carte de plus qu avant » prenait alors `karten[0]` — une
+  // carte sans marque, eventuellement de la campagne — et un rejeu deposait
+  // une seconde demande. Il est retire.
+  if (!marqueAuRecap) {
+    return { ok: false, statut: "FAIL", lu: { weg, recap: recap.texte },
+      grund: `le recapitulatif ne redit pas la marque « ${marque} » tapee a l etape ① : envoyer poserait une Anfrage que ni la relecture ni un rejeu ne reconnaitraient. Rien n a ete envoye` };
+  }
 
   // LE VORSCHLAG DOIT ETRE NUL. Il se calcule apres l entree dans l etape
-  // (`schaetzeRoute`, en ligne) : on l attend 60 s. « — » ensuite veut dire
-  // « aucune route calculee » (hors ligne) : le Leitstand liberera 0 € quand
-  // meme. Un montant NON NUL arrete tout AVANT l envoi : la semence ne
-  // partirait pas a 0 €, et de l argent bougerait.
+  // (`schaetzeRoute`, en ligne). « — » APRES le calcul veut dire « aucune
+  // route calculee » : le Leitstand liberera 0 € quand meme. Un montant NON
+  // NUL arrete tout AVANT l envoi : la semence ne partirait pas a 0 €, et de
+  // l argent bougerait.
+  // 24.09.2026 (contre-verification) : 240 s, pas 60. Pendant le calcul
+  // `.kf-vv` porte aussi « — » ; envoyer a ce moment enregistre une Anfrage
+  // SANS km (`route` nul) que l ecran nomme « Berechnung folgt (offline
+  // eingereicht) » alors que la page est en ligne — c est ce que porte la
+  // carte BE-KS1 du tour 4 (recap « KM wird berechnet … »). Geocodage et
+  // route passent par Nominatim et OSRM, trois adresses : sous le balayage
+  // une minute ne suffit pas.
   let vs = null;
-  const vsFin = Date.now() + 60000;
+  const vsFin = Date.now() + ANTWORT_S * 1000;
   for (;;) {
     vs = await vorschlagLesen(page).catch(() => null);
     if ((vs && vs.wert != null) || Date.now() > vsFin) break;
@@ -1101,14 +1251,12 @@ async function ksAnfrageStellen(page, o, { marque, startAdresse, entwurfCle }) {
       grund: `l envoi de la semence « ${marque} » est refuse par ${qui} apres ${antwortS} s : « ${porte.refus} »` };
   }
 
-  // La relecture SANS recharger, par element et jusqu a 240 s.
+  // La relecture SANS recharger, par element et jusqu a 240 s, PAR LA MARQUE.
   let karten = [], neue = null;
   const fin = Date.now() + ANTWORT_S * 1000;
   for (;;) {
     karten = await kfKarten(page);
-    neue = marqueAuRecap
-      ? karten.find((k) => karteTraegt(k, marque)) || null
-      : (karten.length > avant.length ? karten[0] : null);
+    neue = karten.find((k) => karteTraegt(k, marque)) || null;
     if (neue || Date.now() > fin) break;
     await warten(1500);
   }
@@ -1133,6 +1281,14 @@ async function ksNachNeuladen(page, o, marken) {
     return { ok: false, statut: "BLOCKED", schreibungen,
       grund: `la page a encore ${schreibungen.inFlight} ecriture(s) en vol apres ${ANTWORT_S} s (\`window.__josanInFlight\`) : la preuve apres rechargement couperait l ecriture. Rien n a ete recharge ; rejouer une fois la file videe (les marques font RELIRE, pas redeposer)` };
   }
+  // 24.09.2026 (contre-verification) — LE RECHARGEMENT NE PROUVE RIEN SI LA
+  // FILE LOCALE TIENT `state:fuelreq` : `uebersicht` lit par `sGet`, qui sert
+  // la valeur en file avant celle du serveur, aussi apres le rechargement.
+  // Toutes les ecritures sont reglees : une entree restee sur la cle dit que
+  // la derniere n est pas au serveur. Le Leitstand (un AUTRE profil Chrome)
+  // ne verrait pas ces semences, et la relecture de m01 les montrerait.
+  const file = ausstandUrteil(await ausstandLesen(page, /state:fuelreq$/), `les Anfragen ${marken.map((m) => `« ${m} »`).join(", ")}`);
+  if (file) return { ok: false, statut: file.statut, schreibungen, ausstand: file.ausstand, grund: file.grund };
   try { await page.reload({ waitUntil: "networkidle2" }); } catch { /* la relecture suivante tranche */ }
   await tabbarDa(page, 60);
   const retour = await kraftstoffBereich(page, o, 0);
@@ -1613,7 +1769,12 @@ export const GESTE = {
   "mitarbeiter-chat-schicht": async (page, o, g) => {
     const d = await maDepart(page, o, MA_TAB.chat, "Chat");
     if (!d.ok) return { statut: "BLOCKED", grund: d.grund };
-    if (!(await segment(page, 0))) return { statut: "BLOCKED", grund: "le segment « 👥 Schichten » (1er bouton de .seg2.wide) est introuvable sur l onglet Chat" };
+    if (!(await segment(page, 0))) {
+      // Tour 4 : ce BLOCKED partait avec `lu: null`. Il dit desormais ce que
+      // l ecran montrait.
+      const ecran = await page.evaluate(() => String((document.querySelector(".macontent") || document.body).innerText || "").replace(/\s+/g, " ").slice(0, 240)).catch(() => "");
+      return { statut: "BLOCKED", lu: { ecran }, grund: "le segment « 👥 Schichten » (1er bouton de .seg2.wide) est introuvable 30 s apres que l onglet Chat est devenu actif" };
+    }
     await warten(900);
 
     const cartes = await bis(page, () => {
@@ -1645,10 +1806,15 @@ export const GESTE = {
       if (!h) return null;
       const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
       return { ok: true, titel: n((h.querySelector(".cfh-titel b") || {}).innerText), unter: n((h.querySelector(".cfh-titel .fns") || {}).innerText) };
-    }, 20);
+    }, ANTWORT_S);
+    // 24.09.2026 (contre-verification) : 240 s, pas 20. `schichtKonvId` n est
+    // PAS dans `nurLesen` (chat/repository.js, seriellesRepository
+    // « chat:schreiben ») : il fait la meme queue que `direktOeffnen`, deja
+    // porte a 240 s pour cette raison. A 20 s, un fil lent se lisait comme
+    // « aucune conversation », et le fil s ouvrait ensuite sous l ancre suivante.
     if (!filLa || !filLa.ok) {
       return { statut: "FAIL", lu: { choix },
-        grund: "le fil de groupe ne s ouvre pas apres le clic (.chat-fil-head absent) : `chatRepository.schichtKonvId` n a rendu aucune conversation pour ce Schicht" };
+        grund: `le fil de groupe ne s ouvre pas ${ANTWORT_S} s apres le clic (.chat-fil-head absent) : \`chatRepository.schichtKonvId\` n a rendu aucune conversation pour ce Schicht` };
     }
     // Le fil ouvert doit etre CELUI de la carte cliquee : la tete du fil de
     // groupe porte `schicht.baustelle` (MaChatSchichten.jsx l.397), la carte
@@ -1666,6 +1832,9 @@ export const GESTE = {
     }, contient);
 
     const avantGroupe = await bullesAvec(marque);
+    // La file locale AVANT les deux envois : les cles du chat sont une par fil
+    // (`chat:konv:<id>`), seules comptent celles que CES envois font naitre.
+    const ausstandVorher = await ausstandLesen(page, /chat:konv:/);
     // Le journal technique est ecoute le temps de CET envoi et rendu quel que
     // soit le chemin : c est le seul endroit ou ChatFil dit qu un envoi a leve.
     await chatWarnHaken(page);
@@ -1786,8 +1955,14 @@ export const GESTE = {
       privat: prive,
       anker: g.ref && g.ref.anker,
     };
-    if (prive && prive.grund && !/nur du eingeplant|desarmees/.test(prive.grund)) {
-      return { statut: "FAIL", lu, grund: prive.grund };
+    if (prive && prive.grund) {
+      // 24.09.2026 (contre-verification) — LA FICHE DIT « GROUPE ET PRIVE ».
+      // Sans coequipier, la moitie privee n est pas jouee : c etait un PASS
+      // sur la moitie de la fonction. C est une precondition (un Kasten ou il
+      // n est pas seul), pas un defaut : BLOCKED, la bulle de groupe dans `lu`.
+      const vorbedingung = /nur du eingeplant|desarmees/.test(prive.grund);
+      return { statut: vorbedingung ? "BLOCKED" : "FAIL", lu,
+        grund: vorbedingung ? `le message de groupe se relit, mais la moitie « privé » de la fonction n a pas pu etre jouee : ${prive.grund}` : prive.grund };
     }
 
     // UN SEUL RECHARGEMENT, APRES QUE LA FILE S EST VIDEE. Le fil de groupe
@@ -1800,8 +1975,16 @@ export const GESTE = {
       return { statut: "BLOCKED", lu,
         grund: `le fil relit a l ecran ce qui a ete envoye, mais la page a encore ${lu.schreibungen.inFlight} ecriture(s) en vol apres ${ANTWORT_S} s (\`window.__josanInFlight\`) : la preuve apres rechargement couperait l ecriture. Rien n a ete recharge ; rejouer la fonction une fois la file videe` };
     }
+    // 24.09.2026 (contre-verification) — ET LA FILE LOCALE DOIT ETRE MUETTE
+    // sur les fils de CES envois (voir `ausstandUrteil`) : en mode KV, `sGet`
+    // servirait la bulle en file apres le rechargement, et la preuve serait
+    // celle du navigateur. Cela couvre aussi le message PRIVE, qui n a pas de
+    // relecture apres rechargement.
+    const file = ausstandUrteil(await ausstandLesen(page, /chat:konv:/), "le message de groupe ou le message prive", { vorher: ausstandVorher,
+      zusatz: "(En mode « tables », c est le miroir KV du message qui n est pas parti : Q31, il garde les cles d envoi.)" });
+    if (file) { lu.ausstand = file.ausstand; return { statut: file.statut, lu, grund: file.grund }; }
     try { await page.reload({ waitUntil: "networkidle2" }); } catch { /* la relecture suivante tranche */ }
-    lu.nach_neuladen = await gruppeNachNeuladen(page, o, choix.baustelle, `${marque} · Gruppe`);
+    lu.nach_neuladen = await gruppeNachNeuladen(page, o, choix.baustelle, `${marque} · Gruppe`, choix.meta);
     if (!lu.nach_neuladen.ok) {
       return { statut: lu.nach_neuladen.weg ? "BLOCKED" : "FAIL", lu,
         grund: lu.nach_neuladen.weg
@@ -1872,6 +2055,10 @@ export const GESTE = {
     }
 
     const marque = `${MARQUE("mitarbeiter-chat-dispo")} ${Date.now()}`;
+    // 24.09.2026 (contre-verification) : le guetteur de toasts AVANT le clic —
+    // une collision sur `state:msgs` ne parle que par un toast `err`.
+    await toastsHorchen(page);
+    await toastsHolen(page);
     const envoye = await chatEnvoyer(page, marque);
     if (!envoye) {
       return { statut: "FAIL", lu: { porte, echec: chatEnvoyer.dernierEchec || null },
@@ -1927,6 +2114,30 @@ export const GESTE = {
       return h[h.length - 1] || null;
     });
 
+    // ------------------------------------------------------------
+    //  24.09.2026 (contre-verification) — LA BULLE EST L ETAT REACT, PAS LE
+    //  SERVEUR. `sendDispo` (App.jsx) appelle `setMsgs`, qui fait
+    //  `setMsgsS(v)` PUIS `spiegelSchreiben("state:msgs", v)` (l.1234) : la
+    //  bulle et sa pastille sont a l ecran avant la moindre ecriture, et le
+    //  PASS partait a cet instant. Une collision dit ensuite « deine Änderung
+    //  wurde NICHT gespeichert » par un toast `err` (l.1214) ; un echec reseau
+    //  met la valeur en file locale et resout. On attend donc que l ecriture
+    //  soit reglee, puis on lit les deux bouches.
+    // ------------------------------------------------------------
+    const ruhe = await schreibRuhe(page, ANTWORT_S);
+    const nachToasts = await toastsHolen(page).catch(() => []);
+    const errT = nachToasts.filter((t) => t.typ === "err");
+    if (errT.length) {
+      return { statut: "FAIL", lu: { porte, thema, bulle: bulle.texte, toasts: nachToasts.map((t) => `${t.typ}: ${t.text}`) },
+        grund: `la bulle s affiche (etat React), mais l ecran dit ensuite : « ${errT[errT.length - 1].text} »` };
+    }
+    if (!ruhe.ok) {
+      return { statut: "BLOCKED", lu: { porte, thema, bulle: bulle.texte, schreibungen: ruhe },
+        grund: `la bulle s affiche, mais la page a encore ${ruhe.inFlight} ecriture(s) en vol apres ${ANTWORT_S} s : le serveur n a pas encore repondu pour « state:msgs »` };
+    }
+    const file = ausstandUrteil(await ausstandLesen(page, /state:msgs$/), "le message a la Disposition");
+    if (file) return { statut: file.statut, lu: { porte, thema, bulle: bulle.texte, ausstand: file.ausstand }, grund: file.grund };
+
     return { statut: "PASS", lu: {
       mitarbeiter: d.mitarbeiter, themen_angeboten: porte.themen, thema_gewaehlt: thema,
       thema_label: poseTheme.label,
@@ -1971,10 +2182,20 @@ export const GESTE = {
     // D abord la liste POSEE : la marque y est-elle deja ?
     const liste = await kraftstoffBereich(page, o, 0);
     if (!liste.ok) return { statut: "BLOCKED", lu: liste.schirm || null, grund: liste.grund };
-    await bis(page, listeGeladen, 45);
+    // 24.09.2026 (contre-verification) : le verdict de `listeGeladen` etait
+    // jete. Une liste encore en `.kf-laden` apres 45 s rendait zero carte, la
+    // marque « absente », et la recette deposait une SECONDE « BE-KS1-B ».
+    const posee = await bis(page, listeGeladen, ANTWORT_S);
+    if (!posee || !posee.ok) {
+      return { statut: "BLOCKED", lu: { marque },
+        grund: `« Meine Anfragen » n est pas posee ${ANTWORT_S} s apres l ouverture (squelette .kf-laden ou liste absente dans .kf-bereich) : chercher la marque dans une liste qui n a pas parle ferait deposer un doublon. Rien n a ete envoye` };
+    }
     const avant = await kfKarten(page);
     const deja = avant.find((k) => karteTraegt(k, marque));
     if (deja) {
+      // La liste vient de `sGet("state:fuelreq")`, qui sert la file locale.
+      const file = ausstandUrteil(await ausstandLesen(page, /state:fuelreq$/), `l Anfrage « ${marque} » deja au dossier`, { nurGedient: true });
+      if (file) return { statut: file.statut, lu: { wiedergelesen: true, marque, karte: deja.texte, ausstand: file.ausstand }, grund: file.grund };
       return { statut: "PASS", lu: {
         wiedergelesen: true, marque, karte: deja.texte, eingereicht: deja.eingereicht,
         besonderheit: deja.besonderheit, umwege: deja.umwegGruende,
@@ -2006,7 +2227,7 @@ export const GESTE = {
       } else {
         const nach = await ksNachNeuladen(page, o, [marque]);
         if (!nach.ok) {
-          ergebnis = { statut: nach.statut, lu: { weg: d.weg, karte: d.neue.texte, schreibungen: nach.schreibungen, gefunden: nach.gefunden || null },
+          ergebnis = { statut: nach.statut, lu: { weg: d.weg, karte: d.neue.texte, schreibungen: nach.schreibungen, gefunden: nach.gefunden || null, ausstand: nach.ausstand || null },
             grund: `la carte « ${marque} » se relisait AVANT le rechargement ; ${nach.grund}` };
         } else {
           const gardee = nach.gefunden[marque];
@@ -2024,7 +2245,7 @@ export const GESTE = {
         }
       }
     } finally {
-      if (entwurfCle && entwurfAlt != null) entwurf.wiederhergestellt = await entwurfSetzen(page, entwurfCle, entwurfAlt);
+      Object.assign(entwurf, await entwurfZurueck(page, entwurfCle, entwurfAlt));
     }
     if (ergebnis) ergebnis.lu = { ...(ergebnis.lu || {}), entwurf };
     return ergebnis;
@@ -2067,7 +2288,13 @@ export const GESTE = {
     const markeA = KS_MARKE("A");
     const b = await kraftstoffBereich(page, o, 0);
     if (!b.ok) return { statut: "BLOCKED", lu: b.schirm || null, grund: b.grund };
-    await bis(page, listeGeladen, 45);
+    // 24.09.2026 (contre-verification) : liste non posee = zero carte = un
+    // BLOCKED « la semence n est pas deposee » qui accusait le semoir a tort.
+    const posee = await bis(page, listeGeladen, ANTWORT_S);
+    if (!posee || !posee.ok) {
+      return { statut: "BLOCKED", lu: { marque: markeA },
+        grund: `« Meine Anfragen » n est pas posee ${ANTWORT_S} s apres l ouverture (squelette .kf-laden ou liste absente dans .kf-bereich) : la carte « ${markeA} » ne peut etre ni trouvee ni dite absente` };
+    }
     const karten = await kfKarten(page);
     const unsere = karten.filter((k) => karteTraegt(k, markeA));
     const unsereLesen = async () => (await kfKarten(page)).find((k) => karteTraegt(k, markeA)) || null;
@@ -2119,16 +2346,26 @@ export const GESTE = {
 
       // Le montant se relit dans le BLOC du Beleg de CETTE carte, retrouvee
       // par sa marque, jusqu a 240 s (la porte est serialisee sous le balayage).
+      // 24.09.2026 (contre-verification) — LE MONTANT DU BELEG, BORNE.
+      // `hatBetrag(t, 0)` est `/0,00[ ]*€/` sans borne a gauche : « 10,00 € »
+      // ou « 20,00 € » le satisfont, et le bloc entier porte d autres montants
+      // (OCR, ecart, revisions). Pour la chaine A (0,00 €) un montant faux
+      // pouvait passer. On lit le seul `b` du Beleg et on compare le NOMBRE.
+      const betragVon = (t) => {
+        const m = String(t || "").replace(/[−–]/g, "-").match(/-?\d[\d.]*,\d{2}/);
+        return m ? Number(m[0].replace(/\./g, "").replace(",", ".")) : null;
+      };
+      const betragGleich = (k) => { const v = k ? betragVon(k.belegBetragText) : null; return v != null && Math.abs(v - betrag) < 0.005; };
       let apres = null;
       const fin = Date.now() + ANTWORT_S * 1000;
       for (;;) {
         apres = await unsereLesen();
-        if (apres && !apres.belegFehlt && apres.belegOk && hatBetrag(apres.belegok, betrag)) break;
+        if (apres && !apres.belegFehlt && apres.belegOk && betragGleich(apres)) break;
         if (Date.now() > fin) break;
         await warten(1200);
       }
-      if (!apres || apres.belegFehlt || !apres.belegOk || !hatBetrag(apres.belegok, betrag)) {
-        return { statut: "FAIL", lu: { vorher: zuBeleg.texte, nachher: apres ? apres.texte : null, belegok: apres ? apres.belegok : null, betrag: eur(betrag) },
+      if (!apres || apres.belegFehlt || !apres.belegOk || !betragGleich(apres)) {
+        return { statut: "FAIL", lu: { vorher: zuBeleg.texte, nachher: apres ? apres.texte : null, belegok: apres ? apres.belegok : null, beleg_betrag: apres ? apres.belegBetragText : null, betrag: eur(betrag) },
           grund: `la carte « BE-KS1-A » ne relit pas le Beleg de ${eur(betrag)} apres l envoi (${ANTWORT_S} s accordees) : le formulaire « Tankbeleg fehlt » devait ceder la place au bloc .kf-belegok` };
       }
       return { statut: "PASS", lu: {
@@ -2343,12 +2580,24 @@ export const SAAT = {
     const marken = SAAT_KETTEN.map(KS_MARKE);
     const liste = await kraftstoffBereich(page, o, 0);
     if (!liste.ok) return { statut: "BLOCKED", lu: liste.schirm || null, grund: liste.grund };
-    await bis(page, listeGeladen, 45);
+    // 24.09.2026 (contre-verification) : sans liste posee, les trois marques
+    // se lisaient « absentes » et le semoir redeposait A, R et V en double.
+    const posee = await bis(page, listeGeladen, ANTWORT_S);
+    if (!posee || !posee.ok) {
+      return { statut: "BLOCKED", lu: { marken },
+        grund: `« Meine Anfragen » n est pas posee ${ANTWORT_S} s apres l ouverture (squelette .kf-laden ou liste absente dans .kf-bereich) : chercher les marques dans une liste qui n a pas parle ferait redeposer les semences. Rien n a ete envoye` };
+    }
     const avant = await kfKarten(page);
     const schon = Object.fromEntries(marken.map((m) => [m, avant.find((k) => karteTraegt(k, m)) || null]));
     const fehlen = marken.filter((m) => !schon[m]);
     const relu = marken.filter((m) => schon[m]).map((m) => ({ marque: m, karte: schon[m].texte, eingereicht: schon[m].eingereicht }));
-    if (!fehlen.length) return { statut: "PASS", lu: { wiedergelesen: true, semences: relu } };
+    if (!fehlen.length) {
+      // Relues par `sGet("state:fuelreq")`, qui sert la file locale : le
+      // Leitstand, sur un autre profil Chrome, ne verrait pas une semence en file.
+      const file = ausstandUrteil(await ausstandLesen(page, /state:fuelreq$/), `les semences ${marken.map((m) => `« ${m} »`).join(", ")}`, { nurGedient: true });
+      if (file) return { statut: file.statut, lu: { wiedergelesen: true, semences: relu, ausstand: file.ausstand }, grund: file.grund };
+      return { statut: "PASS", lu: { wiedergelesen: true, semences: relu } };
+    }
 
     const mNom = liste.mitarbeiter || "";
     const ma = maDuMonde(mNom);
@@ -2380,10 +2629,10 @@ export const SAAT = {
           ? { statut: "PASS", lu: { relu, deposes,
               nach_neuladen: Object.fromEntries(marken.map((m) => [m, nach.gefunden[m].texte])),
               schreibungen: nach.schreibungen } }
-          : { statut: nach.statut, lu: { relu, deposes, gefunden: nach.gefunden || null, schreibungen: nach.schreibungen }, grund: nach.grund };
+          : { statut: nach.statut, lu: { relu, deposes, gefunden: nach.gefunden || null, schreibungen: nach.schreibungen, ausstand: nach.ausstand || null }, grund: nach.grund };
       }
     } finally {
-      if (entwurfCle && entwurfAlt != null) entwurf.wiederhergestellt = await entwurfSetzen(page, entwurfCle, entwurfAlt);
+      Object.assign(entwurf, await entwurfZurueck(page, entwurfCle, entwurfAlt));
     }
     ergebnis.lu = { ...(ergebnis.lu || {}), entwurf };
     return ergebnis;
