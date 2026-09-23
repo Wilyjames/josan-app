@@ -117,6 +117,24 @@ const retenu = { zuordnung: null, vertrag: null, aushang: null };
 
 const nn = (s) => String(s || "").replace(/\s+/g, " ").trim();
 
+// ============================================================
+//  LA MARQUE DU LOT DANS LE MOTIF.
+//
+//  Le champ obligatoire des boites destructrices n est pas une formalite a
+//  remplir pour ouvrir le bouton : c est la SEULE trace que la recette laisse
+//  derriere elle, dans le Verlauf et sur les cartes. On y ecrit donc la marque
+//  du lot, l ANCRE jouee et le JOUR joue. Au tour suivant, une recette
+//  reconnait SON propre geste au lieu d en poser un second — c est exactement
+//  l idempotence que ces lots viennent de recevoir (lecon « rejouer ecrase et
+//  duplique »).
+//
+//  Le motif est un TEXTE LIBRE, jamais un critere de verdict : aucune lecture
+//  d ecran ne le compare. Il est ecrit pour l humain qui relira le Verlauf.
+// ============================================================
+const SPUR = "BE2609 · Bloc BE · Lot 2";
+/** Le motif d un geste destructeur : sa raison, puis la marque du lot. */
+const motiv = (anker, was) => `${was} [${SPUR} · ${anker} · ${UHR_TAG}]`;
+
 /** Un nom libre : `basis`, puis « basis 2 », « basis 3 » …
  *
  *  LA COMPARAISON EST UN `includes`, PAS UNE EGALITE. Une carte de contrat
@@ -475,8 +493,103 @@ async function knopfKlicken(page, { sel = null, wurzel = null, bild = null, nth 
 //  fiches : le bouton principal est-il FERME tant que le champ est vide, et
 //  s ouvre-t-il apres ? C est le seul fait qui prouve « Pflicht » a l ecran ;
 //  le libelle « (Pflicht) », lui, est traduit.
+//
+//  DEUX CHAMPS PEUVENT COEXISTER, ET ILS PORTENT LA MEME CLASSE.
+//  `Bestaetigen.jsx` rend le champ du MOTIF (`eingabe`, l. 104-112) et le
+//  champ du MOT de securite (`wort`, l. 120-124) avec le MEME `inp frage-voll`,
+//  chacun dans son `.frage-blk`. Leurs libelles passent tous deux par tt() et
+//  sortent en six langues : aucun mot allemand ne peut servir a les separer.
+//  Le seul discriminant qui ne depende d aucune langue est la BALISE et un
+//  ATTRIBUT :
+//    · le MOTIF est un `textarea.frage-voll` (quand `eingabe.mehrzeilig`), ou
+//      un `input.frage-voll` SANS `autocapitalize="characters"` ;
+//    · le MOT est TOUJOURS un `input.frage-voll` AVEC
+//      `autocapitalize="characters"`, et son `placeholder` EST le mot a taper
+//      (l. 124) — on n a donc jamais a deviner ce qu il faut y ecrire.
+//  Dans le DOM le bloc du motif vient toujours avant celui du mot : on RELEVE
+//  cet ordre (`motiv_vor_wort`) pour le compte rendu, mais on ne choisit
+//  jamais un champ par son rang — un rang se deplace, un attribut non.
+//
+//  `frei` exige les DEUX (`wortStimmt(wort, …) && textOk`, l. 46-47) : on
+//  remplit donc tout ce que la boite demande AVANT de regarder le bouton. Et
+//  si le bouton reste ferme apres cela, c est un FAIT QU ON DIT — on ne force
+//  pas un clic sur un bouton desactive, on ne parle pas au magasin
+//  par-dessus l ecran : le `grund` nomme le champ reste vide et recopie le
+//  `title` du bouton, qui dit lui-meme CE QUI MANQUE (l. 146-149).
 // ============================================================
+
+/** Pose une valeur dans UN champ de la boite, par le setter natif du
+ *  prototype puis un `input` qui bouillonne : ces champs sont CONTROLES par
+ *  React (`value={freitext}` / `value={wortEingabe}`), et une affectation de
+ *  `.value` ne passerait jamais par leur `onChange`.
+ *
+ *  Le resolveur est RECOPIE dans la page (aucun eval, aucune fonction passee
+ *  en chaine : une CSP qui l interdit ferait rougir dix gestes pour une raison
+ *  etrangere a l app). */
+async function frageFeldSetzen(page, rolle, wert) {
+  return page.evaluate(({ rolle, wert }) => {
+    const m = document.querySelector(".modal.frage-box");
+    if (!m) return { ok: false, grund: "la boite s est refermee avant la saisie" };
+    const el = rolle === "wort"
+      ? m.querySelector('input.frage-voll[autocapitalize="characters"]')
+      : (m.querySelector("textarea.frage-voll")
+        || [...m.querySelectorAll("input.frage-voll")].find((e) => e.getAttribute("autocapitalize") !== "characters")
+        || null);
+    if (!el) return { ok: false, grund: `aucun champ « ${rolle} » dans la boite` };
+    el.scrollIntoView({ block: "center", behavior: "instant" });
+    const proto = el.tagName === "TEXTAREA" ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
+    el.focus();
+    Object.getOwnPropertyDescriptor(proto, "value").set.call(el, String(wert));
+    el.dispatchEvent(new Event("input", { bubbles: true }));
+    el.dispatchEvent(new Event("change", { bubbles: true }));
+    return { ok: true, wert: String(el.value), tag: el.tagName };
+  }, { rolle, wert });
+}
+
+/** REFERMER LA BOITE QUAND ON RENONCE (23.09.2026).
+ *
+ *  Depuis que les boites de suppression exigent un motif, une boite dont le
+ *  champ reste vide NE SE FERME PLUS D ELLE-MEME : son bouton principal est
+ *  `disabled` tant que `textOk` est faux (Bestaetigen.jsx, ancre
+ *  `const textOk =`). Chaque chemin d abandon de `frageBeantworten` rendait
+ *  la main sans rien refermer : la modale restait posee sur la page, son
+ *  voile `.modal-bg` couvrait tout, et les gestes SUIVANTS du lot rougissaient
+ *  les uns apres les autres pour une raison qui n etait pas la leur — un lot
+ *  entier perdu sur un seul abandon.
+ *
+ *  On referme donc par les DEUX portes que le composant offre, dans l ordre
+ *  de sa preference : le bouton non principal de `.m-actions` (c est
+ *  « Abbrechen », rendu en premier et jamais `disabled`, Bestaetigen.jsx
+ *  ancre `{!geheimnis && (`), sinon la touche Echap, que le composant ecoute
+ *  (ancre `e.key === "Escape"`). Aucune des deux n ecrit quoi que ce soit.
+ *  On ne vise JAMAIS le libelle : il est traduit en six langues. */
+async function frageSchliessen(page) {
+  const parKnopf = await page.evaluate(() => {
+    const m = document.querySelector(".modal.frage-box");
+    if (!m) return "aucune boite";
+    const b = [...m.querySelectorAll(".m-actions button")].find((x) => !x.classList.contains("btn-prim") && !x.disabled);
+    if (!b) return "aucun bouton d abandon";
+    b.click();
+    return "ferme par le bouton d abandon";
+  });
+  if (parKnopf === "aucune boite" || parKnopf === "ferme par le bouton d abandon") {
+    await warten(250);
+    const reste = await page.evaluate(() => !!document.querySelector(".modal.frage-box"));
+    if (!reste) return { ok: true, wie: parKnopf };
+  }
+  // Repli : la touche que le composant ecoute lui-meme.
+  try { await page.keyboard.press("Escape"); } catch { /* le clavier peut manquer : on le dit plus bas */ }
+  await warten(250);
+  const nochDa = await page.evaluate(() => !!document.querySelector(".modal.frage-box"));
+  return nochDa
+    ? { ok: false, wie: parKnopf, grund: "la boite reste POSEE apres le bouton d abandon et apres Echap : les gestes suivants de ce lot joueront sous son voile" }
+    : { ok: true, wie: "ferme par Echap" };
+}
+
 async function frageBeantworten(page, eingabe, { sekunden = 10 } = {}) {
+  // Tout abandon referme la boite avant de rendre la main : voir
+  // `frageSchliessen`. Sans cela, un seul renoncement condamne le reste du lot.
+  const aufgeben = async (r) => ({ ...r, boite_geschlossen: await frageSchliessen(page) });
   const da = await bis(page, () => ({ offen: !!document.querySelector(".modal.frage-box") }), null, (x) => x.offen, sekunden);
   if (!da.ok) return { ok: false, grund: `aucune boite « .modal.frage-box » ne s est ouverte en ${sekunden} s` };
   const vorher = await page.evaluate(() => {
@@ -484,45 +597,86 @@ async function frageBeantworten(page, eingabe, { sekunden = 10 } = {}) {
     const m = document.querySelector(".modal.frage-box");
     if (!m) return { da: false };
     const ok = m.querySelector(".m-actions .btn-prim");
-    const feld = m.querySelector("textarea.frage-voll") || m.querySelector("input.frage-voll");
+    // LE MOT : l attribut, jamais le libelle ni le rang.
+    const wortFeld = m.querySelector('input.frage-voll[autocapitalize="characters"]');
+    // LE MOTIF : le textarea, ou le premier input QUI N EST PAS le champ du mot.
+    const feld = m.querySelector("textarea.frage-voll")
+      || [...m.querySelectorAll("input.frage-voll")].find((e) => e.getAttribute("autocapitalize") !== "characters")
+      || null;
     return { da: true,
       titel: n((m.querySelector(".modal-h b") || {}).innerText),
       text: n((m.querySelector(".frage-t") || {}).innerText).slice(0, 200),
       details: n((m.querySelector(".frage-det") || {}).innerText).slice(0, 400),
       label: n((m.querySelector(".frage-lbl") || {}).innerText).slice(0, 120),
+      labels: [...m.querySelectorAll(".frage-blk .frage-lbl")].map((x) => n(x.innerText).slice(0, 120)),
+      bloecke: m.querySelectorAll(".frage-blk").length,
       feldDa: !!feld, mehrzeilig: !!(feld && feld.tagName === "TEXTAREA"),
       vorgabe: feld ? String(feld.value || "") : null,
-      wortFeld: [...m.querySelectorAll("input.frage-voll")].some((e) => n(e.placeholder)),
+      // Le champ du mot, et LE MOT LUI-MEME : c est son placeholder.
+      wortFeld: !!wortFeld, wort: wortFeld ? String(wortFeld.placeholder || "") : null,
+      wort_vorgabe: wortFeld ? String(wortFeld.value || "") : null,
+      // L ordre du DOM, releve mais jamais utilise pour choisir.
+      motiv_vor_wort: (feld && wortFeld)
+        ? !!(feld.compareDocumentPosition(wortFeld) & Node.DOCUMENT_POSITION_FOLLOWING) : null,
       okLabel: ok ? n(ok.innerText) : null,
       ok_gesperrt: !!(ok && ok.disabled),
+      ok_titel: ok ? n(ok.title) : null,
       gefahr: n((m.querySelector(".antrag-ic") || {}).innerText) === "🗑",
     };
   });
   if (!vorher.da) return { ok: false, grund: "la boite s est refermee avant d etre lue" };
+  // ---- ① le MOTIF (`eingabe`) ----
   if (eingabe != null) {
-    if (!vorher.feldDa) return { ok: false, gelesen: vorher, grund: "la boite n offre aucun champ de saisie (.frage-voll) alors que la fiche en attend un" };
-    const pose = await page.evaluate((v) => {
-      const m = document.querySelector(".modal.frage-box");
-      const el = m && (m.querySelector("textarea.frage-voll") || m.querySelector("input.frage-voll"));
-      if (!el) return false;
-      const proto = el.tagName === "TEXTAREA" ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
-      el.focus();
-      Object.getOwnPropertyDescriptor(proto, "value").set.call(el, String(v));
-      el.dispatchEvent(new Event("input", { bubbles: true }));
-      el.dispatchEvent(new Event("change", { bubbles: true }));
-      return true;
-    }, String(eingabe));
-    if (!pose) return { ok: false, gelesen: vorher, grund: "le champ de la boite n a pas pu recevoir sa valeur" };
+    if (!vorher.feldDa) {
+      return await aufgeben({ ok: false, gelesen: vorher,
+        grund: "la boite n offre aucun champ de saisie libre (« textarea.frage-voll », ou « input.frage-voll » sans autocapitalize=\"characters\") alors que la fiche en attend un"
+          + (vorher.wortFeld ? ` — le seul champ rendu est celui du MOT a taper (placeholder « ${vorher.wort} »), et on n y ecrit pas un motif` : "") });
+    }
+    const pose = await frageFeldSetzen(page, "motiv", String(eingabe));
+    if (!pose.ok) return await aufgeben({ ok: false, gelesen: vorher, grund: `le champ libre de la boite n a pas pu recevoir sa valeur : ${pose.grund}` });
     await warten(400);   // React rouvre le bouton apres la saisie
   }
+  // ---- ② le MOT de securite (`wort`), quand la boite en exige un ----
+  //  Il coexiste avec le motif (Notation « Standard », Fuhrpark « Fahrzeug
+  //  löschen ») : `frei` exige les deux, donc on remplit les deux.
+  let wortPose = null;
+  if (vorher.wortFeld) {
+    if (!vorher.wort) {
+      return await aufgeben({ ok: false, gelesen: vorher,
+        grund: "la boite exige un mot de securite, mais son champ ne porte aucun placeholder : le mot a taper n est lisible nulle part a l ecran (Bestaetigen.jsx:124)" });
+    }
+    wortPose = await frageFeldSetzen(page, "wort", vorher.wort);
+    if (!wortPose.ok) return await aufgeben({ ok: false, gelesen: vorher, grund: `le champ du mot « ${vorher.wort} » n a pas pu recevoir sa valeur : ${wortPose.grund}` });
+    await warten(400);
+  }
   const nachher = await page.evaluate(() => {
+    const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
     const m = document.querySelector(".modal.frage-box");
     const ok = m && m.querySelector(".m-actions .btn-prim");
-    const feld = m && (m.querySelector("textarea.frage-voll") || m.querySelector("input.frage-voll"));
-    return { ok_gesperrt: !!(ok && ok.disabled), wert: feld ? String(feld.value || "") : null };
+    const wortFeld = m && m.querySelector('input.frage-voll[autocapitalize="characters"]');
+    const feld = m && (m.querySelector("textarea.frage-voll")
+      || [...m.querySelectorAll("input.frage-voll")].find((e) => e.getAttribute("autocapitalize") !== "characters")
+      || null);
+    return { ok_gesperrt: !!(ok && ok.disabled), ok_titel: ok ? n(ok.title) : null,
+      wert: feld ? String(feld.value || "") : null,
+      wort_wert: wortFeld ? String(wortFeld.value || "") : null };
   });
+  // ============================================================
+  //  LE BOUTON FERME EST UN FAIT, PAS UN OBSTACLE A CONTOURNER.
+  //  Tout ce que la boite demandait a ete rempli. S il reste ferme, on ne
+  //  clique pas dessus et on n appelle pas la porte du magasin par-dessus
+  //  l ecran : on RAPPORTE, en citant le champ reste vide et le `title` du
+  //  bouton, qui nomme lui-meme ce qui manque (Bestaetigen.jsx:146-149).
+  // ============================================================
+  if (nachher.ok_gesperrt) {
+    return await aufgeben({ ok: false, gelesen: { ...vorher, nach_eingabe: nachher },
+      grund: `le bouton « ${vorher.okLabel} » de la boite « ${vorher.titel} » reste DESACTIVE apres avoir rempli tout ce qu elle demande`
+        + ` (champ libre : ${vorher.feldDa ? `« ${nachher.wert} »` : "aucun"}`
+        + (vorher.wortFeld ? ` · mot : « ${nachher.wort_wert} » pour le mot demande « ${vorher.wort} »` : " · aucun mot exige")
+        + `) · le bouton dit pourquoi : « ${nachher.ok_titel || "(aucun title)"} »` });
+  }
   const clic = await knopfKlicken(page, { sel: ".modal.frage-box .m-actions .btn-prim" });
-  if (!clic.ok) return { ok: false, gelesen: { ...vorher, nach_eingabe: nachher }, grund: `le bouton principal de la boite : ${clic.grund}` };
+  if (!clic.ok) return await aufgeben({ ok: false, gelesen: { ...vorher, nach_eingabe: nachher }, grund: `le bouton principal de la boite : ${clic.grund}` });
   // ============================================================
   //  « REFERMEE » NE VEUT PAS DIRE « PLUS AUCUNE BOITE ».
   //
@@ -540,7 +694,13 @@ async function frageBeantworten(page, eingabe, { sekunden = 10 } = {}) {
   }, vorher.titel, (x) => !x.offen || x.titel !== x.vorher, 15);
   const gelesen = { ...vorher, nach_eingabe: nachher, bestaetigt_mit: clic.label, klick: clic.getroffen,
     weiter_gefragt: !!(weg.ok && weg.lu && weg.lu.offen),
-    pflicht_erzwungen: vorher.ok_gesperrt === true && nachher.ok_gesperrt === false };
+    wort_gesetzt: wortPose ? wortPose.wert : null,
+    // « Pflicht » ne se prouve qu ainsi : ferme avant la saisie, ouvert apres.
+    // Avec un mot exige, le verrou de depart peut venir des DEUX champs : on
+    // rend donc aussi `wort_verlangt`, pour que le lecteur n impute pas au
+    // motif seul un bouton que le mot fermait aussi.
+    pflicht_erzwungen: vorher.ok_gesperrt === true && nachher.ok_gesperrt === false,
+    wort_verlangt: vorher.wortFeld ? vorher.wort : null };
   return { ok: weg.ok, gelesen,
     grund: weg.ok ? undefined : "la boite est restee ouverte, inchangee, apres le clic sur son bouton principal" };
 }
@@ -800,7 +960,7 @@ async function zuordnungProbeSicherstellen(page, o, { verlangt = "aktiv" } = {})
   // geste de l ecran, et on attend la porte comme pour le geste mesure.
   if (verlangt === "beendet" && m.aktiv.length) {
     const name = m.aktiv[0].baustelle;
-    const zu = await zuordnungBeenden(page, name, "BE-Probe: Vorbedingung fuer « wieder oeffnen » (Bloc BE, Lot 2)");
+    const zu = await zuordnungBeenden(page, name, motiv("vorbedingung/unterkunft-zuordnung-wieder-oeffnen", "BE-Probe: Vorbedingung fuer « wieder oeffnen »"));
     if (!zu.ok) return { ok: false, lu, toasts: zu.toasts || null, grund: `la Zuordnung d essai « ${name} » est active et ne se laisse pas clore : ${zu.grund}` };
     const da = await beendetAbwarten(page, name);
     if (!da.ok) return { ok: false, lu: da.lu, toasts: zu.toasts, grund: `« ${name} » : ${antwortWort(zu.antwort)}, mais la ligne n est pas passee dans « Beendete Zuordnungen » en 45 s (lu : ${JSON.stringify(da.lu)})` };
@@ -814,7 +974,7 @@ async function zuordnungProbeSicherstellen(page, o, { verlangt = "aktiv" } = {})
     const z = m.beendet[0];
     if (!z.hatZurueck) rueckwegGrund = "la ligne close ne porte aucun ↺ (le droit d ecrire est refuse a ce compte)";
     else {
-      const auf = await zuordnungWiederOeffnen(page, z.id, "BE-Probe: Vorbedingung, die Zuordnung muss aktiv sein (Bloc BE, Lot 2)");
+      const auf = await zuordnungWiederOeffnen(page, z.id, motiv("vorbedingung/unterkunft-zuordnung-beenden", "BE-Probe: Vorbedingung, die Zuordnung muss aktiv sein"));
       if (auf.ok) {
         const da = await aktivAbwarten(page, z.baustelle);
         if (da.ok) { lu = await zuordnungenLesen(page); return { ok: true, name: z.baustelle, lu, wie: "reprise close, puis rouverte" }; }
@@ -866,7 +1026,7 @@ async function zuordnungProbeSicherstellen(page, o, { verlangt = "aktiv" } = {})
   lu = await zuordnungenLesen(page);
   m = meine(lu);
   if (verlangt === "beendet") {
-    const zu = await zuordnungBeenden(page, name, "BE-Probe: Vorbedingung fuer « wieder oeffnen » (Bloc BE, Lot 2)");
+    const zu = await zuordnungBeenden(page, name, motiv("vorbedingung/unterkunft-zuordnung-wieder-oeffnen", "BE-Probe: Vorbedingung fuer « wieder oeffnen »"));
     if (!zu.ok) return { ok: false, lu, toasts: zu.toasts || null, grund: `la Zuordnung d essai est nee mais ne se laisse pas clore : ${zu.grund}` };
     const da = await beendetAbwarten(page, name);
     if (!da.ok) return { ok: false, lu: da.lu, toasts: zu.toasts, grund: `« ${name} » : ${antwortWort(zu.antwort)}, mais la ligne n est pas passee dans « Beendete Zuordnungen » en 45 s (lu : ${JSON.stringify(da.lu)})` };
@@ -1007,12 +1167,12 @@ async function vertragProbeSicherstellen(page, o, { zustand = "aktiv" } = {}) {
 
   const istBeendet = (x) => x.dim || (x.chips[0] && /slate/.test(x.chips[0].klasse));
   if (zustand === "aktiv" && istBeendet(v)) {
-    const r = await vertragUmschalten(page, v.name, "↺", "BE-Probe: Vorbedingung, der Vertrag muss aktiv sein (Bloc BE, Lot 2)");
+    const r = await vertragUmschalten(page, v.name, "↺", motiv("vorbedingung/unterkunft-vertrag-beenden", "BE-Probe: Vorbedingung, der Vertrag muss aktiv sein"));
     if (!r.ok) return { ok: false, lu, toasts: r.toasts || null, grund: `le contrat d essai est clos et ne se rouvre pas : ${r.grund}` };
     const da = await vertragZustandAbwarten(page, v.name, false);
     if (!da.ok) return { ok: false, lu: da.lu, toasts: r.toasts, grund: `le contrat d essai : ${antwortWort(r.antwort)}, mais sa carte reste rangee 45 s plus tard (lu : ${JSON.stringify(da.lu)})` };
   } else if (zustand === "beendet" && !istBeendet(v)) {
-    const r = await vertragUmschalten(page, v.name, "⏹", "BE-Probe: Vorbedingung, der Vertrag muss beendet sein (Bloc BE, Lot 2)");
+    const r = await vertragUmschalten(page, v.name, "⏹", motiv("vorbedingung/unterkunft-vertrag-wieder-oeffnen", "BE-Probe: Vorbedingung, der Vertrag muss beendet sein"));
     if (!r.ok) return { ok: false, lu, toasts: r.toasts || null, grund: `le contrat d essai est actif et ne se ferme pas : ${r.grund}` };
     const da = await vertragZustandAbwarten(page, v.name, true);
     if (!da.ok) return { ok: false, lu: da.lu, toasts: r.toasts, grund: `le contrat d essai : ${antwortWort(r.antwort)}, mais sa carte n est pas rangee 45 s plus tard (lu : ${JSON.stringify(da.lu)})` };
@@ -1220,7 +1380,7 @@ export const GESTE = {
     // (1) le geste, et la reponse de la porte — attendue longtemps (voir
     // « LA REPONSE DE LA PORTE ») ; un refus est BLOCKED avec son texte, un
     // clic ou une boite qui echouent sont FAIL.
-    const zu = await zuordnungBeenden(page, name, "BE-Probe: Einsatz beendet, das Haus traegt diesen Anteil nicht mehr (Bloc BE, Lot 2)");
+    const zu = await zuordnungBeenden(page, name, motiv("unterkunft-zuordnung-beenden", "BE-Probe: Einsatz beendet, das Haus traegt diesen Anteil nicht mehr"));
     if (!zu.ok) {
       return { statut: zu.art === "refus" ? "BLOCKED" : "FAIL", lu: { zeile, boite: zu.boite || null, toasts: zu.toasts || null }, grund: zu.grund };
     }
@@ -1295,7 +1455,7 @@ export const GESTE = {
 
     // (1) le geste (la liste s ouvre par son resume, le ↺ se vise par son
     // `data-testid`), et la reponse de la porte, attendue longtemps.
-    const auf = await zuordnungWiederOeffnen(page, zeile.id, "BE-Probe: irrtuemlich beendet, die Baustelle traegt ihren Anteil wieder (Bloc BE, Lot 2)");
+    const auf = await zuordnungWiederOeffnen(page, zeile.id, motiv("unterkunft-zuordnung-wieder-oeffnen", "BE-Probe: irrtuemlich beendet, die Baustelle traegt ihren Anteil wieder"));
     if (!auf.ok) {
       const statut = auf.art === "refus" || auf.art === "details" ? "BLOCKED"
         : auf.art === "boite" ? (auf.boite ? "FAIL" : "BLOCKED") : "FAIL";
@@ -1468,7 +1628,7 @@ export const GESTE = {
     // (1) le geste, et la reponse de la porte, attendue longtemps : le
     // second tour lisait le toast 600 ms apres la boite et rechargeait 90 s
     // plus tard, par-dessus la commande encore en file.
-    const zu = await vertragUmschalten(page, name, "⏹", "BE-Probe: Mietende, Wohnung zurueckgegeben (Bloc BE, Lot 2)");
+    const zu = await vertragUmschalten(page, name, "⏹", motiv("unterkunft-vertrag-beenden", "BE-Probe: Mietende, Wohnung zurueckgegeben"));
     if (!zu.ok) {
       return { statut: zu.art === "refus" ? "BLOCKED" : "FAIL", lu: { karte: vorher, boite: zu.boite || null, toasts: zu.toasts || null }, grund: zu.grund };
     }
@@ -1542,7 +1702,7 @@ export const GESTE = {
 
     // (1) le geste et la reponse de la porte ; (2) relire sans recharger ;
     // (3) file a zero, UN rechargement, relire.
-    const auf = await vertragUmschalten(page, name, "↺", "BE-Probe: irrtuemlich beendet, die Miete laeuft weiter (Bloc BE, Lot 2)");
+    const auf = await vertragUmschalten(page, name, "↺", motiv("unterkunft-vertrag-wieder-oeffnen", "BE-Probe: irrtuemlich beendet, die Miete laeuft weiter"));
     if (!auf.ok) {
       return { statut: auf.art === "refus" ? "BLOCKED" : "FAIL", lu: { karte: vorher, boite: auf.boite || null, toasts: auf.toasts || null },
         grund: auf.grund };
@@ -1634,7 +1794,8 @@ export const GESTE = {
     const boite1 = await frageBeantworten(page, String(zielIst));
     if (!boite1.ok) return { statut: boite1.gelesen ? "FAIL" : "BLOCKED", lu: { zeile: vorher, boite1: boite1.gelesen || null }, grund: `la premiere boite (le montant) : ${boite1.grund}` };
     // ② le MOTIF, question a part entiere : la boite de la maison n a qu un champ.
-    const boite2 = await frageBeantworten(page, `BE-Probe: Anzahlung falsch eingetippt, ${vorher.ist} statt ${zielIst} € (Bloc BE, Lot 2)`);
+    const boite2 = await frageBeantworten(page,
+      motiv("unterkunft-zahlung-korrigieren", `BE-Probe: Anzahlung falsch eingetippt, ${vorher.ist} statt ${zielIst} €`));
     if (!boite2.ok) {
       return { statut: boite2.gelesen ? "FAIL" : "BLOCKED", lu: { zeile: vorher, boite1: boite1.gelesen, boite2: boite2.gelesen || null },
         grund: `la seconde boite (le motif obligatoire) : ${boite2.grund}` };
@@ -1740,7 +1901,8 @@ export const GESTE = {
     const marke = await toastWache(page);
     const clic = await zahlungKnopf(page, name, monat, "🗑");
     if (!clic.ok) return { statut: "FAIL", lu: vorher, grund: `le 🗑 de la ligne : ${clic.grund}` };
-    const boite = await frageBeantworten(page, "BE-Probe: Faelligkeit versehentlich angelegt (Bloc BE, Lot 2)");
+    const boite = await frageBeantworten(page,
+      motiv("unterkunft-faelligkeit-loeschen", "BE-Probe: Faelligkeit versehentlich angelegt"));
     if (!boite.ok) return { statut: boite.gelesen ? "FAIL" : "BLOCKED", lu: { zeile: vorher, boite: boite.gelesen || null }, grund: `la boite « Fälligkeit löschen » : ${boite.grund}` };
     const antwort = await antwortAbwarten(page, marke);
     if (antwort.refus) {

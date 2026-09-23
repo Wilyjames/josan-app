@@ -36,6 +36,11 @@
 //       KlaerungTab.jsx:406) : le clic n ouvre qu une question. On confirme
 //       DANS la boite (.modal-bg .modal.frage-box .m-actions .btn-prim), puis
 //       on relit la liste.
+//     · « ↩ Fall wieder öffnen » y passe AUSSI depuis le 23.09.2026, et sa
+//       boite exige un MOTIF (`eingabe.pflicht`) : le bouton primaire reste
+//       ferme tant que le champ est vide. `boxOk` remplit ce que la boite
+//       demande — motif et, le cas echeant, mot a retaper — avant de valider,
+//       et NOMME le champ reste vide plutot que de forcer un bouton ferme.
 //     · « Entscheidung festhalten », « Fall verwerfen » et « Entscheidung
 //       zurücknehmen » ouvrent un FORMULAIRE dans la carte (label.klr-form +
 //       textarea) : le premier clic n ecrit rien non plus. On remplit, on
@@ -143,6 +148,10 @@ import { naviZu } from "../_a9-navi.mjs";
 // Le tampon de CE lancement : les cas fabriques ici s en servent pour porter
 // un motif unique, relisible, et jamais confondu avec ceux d hier.
 const LAUF = new Date().toISOString().slice(5, 19).replace(/[-:T]/g, "");
+
+// Le jour joue par la campagne VT2609 (horloge de test figee au 07.10.2026).
+// Il n est pas lu de `new Date()` : cette horloge-la est celle de la PAGE.
+const TAG = "07.10.2026";
 
 // L homme sur lequel les cas de Klärung s ouvrent. Un cas ne porte ni heure
 // ni euro : il nomme une personne et un mois. On prend le premier du monde,
@@ -522,31 +531,137 @@ const karteFormularSendenRoh = (page, marke) => page.evaluate(({ marke }) => {
 }, { marke });
 
 // ------------------------------------------------------------
-//  LA BOITE DE LA MAISON (Bestaetigen.jsx) — « für Lohn freigeben » y passe.
+//  LA BOITE DE LA MAISON (Bestaetigen.jsx) — deux gestes de ce lot y passent :
+//  « 💶 für Lohn freigeben » (boite sans champ) et, depuis le 23.09.2026,
+//  « ↩ Fall wieder öffnen », qui exige desormais un MOTIF OBLIGATOIRE
+//  (KlaerungTab.jsx : `eingabe: { label, pflicht: true, mehrzeilig: true }`).
+//
+//  DEUX CHAMPS PEUVENT PORTER LA MEME CLASSE `.inp.frage-voll` dans cette
+//  boite, et les confondre remplirait le mauvais :
+//    · LE MOTIF — un <textarea> quand `eingabe.mehrzeilig`, sinon un <input>
+//      SANS `autocapitalize="characters"` ; son `.frage-blk` vient TOUJOURS
+//      avant celui du mot dans le DOM ;
+//    · LE MOT a retaper — toujours un <input> AVEC
+//      `autocapitalize="characters"`, et le mot lui-meme en `placeholder`.
+//  Le discriminateur est donc structurel : aucun des six parlers de la maison
+//  (de, tr, fr, en, ro, pl) ne le touche, la ou tout libelle passe par tt().
+//  Le bouton primaire n ouvre que lorsque le mot est juste ET le motif non
+//  vide (`frei = wortStimmt(...) && textOk`) : on remplit TOUT ce que la boite
+//  demande, puis on attend le FAIT « bouton ouvert ». S il reste ferme, on ne
+//  force rien — on le DIT, avec le nom du champ reste vide et le titre que le
+//  bouton ferme porte lui-meme.
 // ------------------------------------------------------------
+
+/** Ce qu on ecrit dans un motif obligatoire : la marque du lot, l ancre jouee,
+ *  le lancement et le jour de la campagne. Le champ devient ainsi une TRACE —
+ *  au tour suivant, le Verlauf et les cartes disent quel geste de quelle
+ *  recette a pose quoi, ce qui sert l idempotence de ces lots. */
+const boxNotiz = (anker, was) => `BE2609 · ${anker} · ${was} · Lauf ${LAUF} · Tag ${TAG}`;
+
 const boxLesen = (page) => page.evaluate(() => {
   const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
   const m = document.querySelector(".modal-bg .modal.frage-box");
   if (!m) return null;
   const ok = m.querySelector(".m-actions .btn-prim");
+  const istWort = (e) => e.tagName === "INPUT"
+    && String(e.getAttribute("autocapitalize") || "").toLowerCase() === "characters";
+  const voll = [...m.querySelectorAll(".frage-b .inp.frage-voll")];
+  const grundFeld = voll.find((e) => !istWort(e)) || null;
+  const wortFeld = voll.find(istWort) || null;
   return {
     kopf: n((m.querySelector(".modal-h") || {}).innerText),
     text: n((m.querySelector(".frage-t") || {}).innerText),
     details: n((m.querySelector(".frage-det") || {}).innerText),
     okLabel: n((ok || {}).innerText),
     okFrei: !!ok && !ok.disabled,
-    hatEingabe: !!m.querySelector(".frage-voll"),
+    okTitel: n(ok ? ok.getAttribute("title") : ""),
+    hatEingabe: !!grundFeld,
+    eingabeArt: grundFeld ? grundFeld.tagName.toLowerCase() : null,
+    eingabeLabel: n(grundFeld ? grundFeld.getAttribute("aria-label") : ""),
+    eingabeLeer: !!grundFeld && !String(grundFeld.value || "").trim(),
+    hatWort: !!wortFeld,
+    wort: n(wortFeld ? wortFeld.getAttribute("placeholder") : ""),
+    wortLeer: !!wortFeld && !String(wortFeld.value || "").trim(),
   };
 });
 
-const boxOk = (page) => page.evaluate(() => {
-  const b = document.querySelector(".modal-bg .modal.frage-box .m-actions .btn-prim");
-  if (!b) return { ok: false, grund: "la boite de confirmation n a pas de bouton primaire" };
-  if (b.disabled) return { ok: false, grund: "le bouton de confirmation est ferme" };
-  b.scrollIntoView({ block: "center", behavior: "instant" });
-  b.click();
-  return { ok: true };
-});
+/** Remplit ce que la boite demande. Ces champs sont CONTROLES par React :
+ *  poser `.value` ne suffit pas, il faut le setter natif du prototype puis un
+ *  `input` qui bouillonne (meme geste que `feldSetzen` du tronc commun). */
+const boxFuellen = (page, notiz) => page.evaluate(({ notiz }) => {
+  const m = document.querySelector(".modal-bg .modal.frage-box");
+  if (!m) return { ok: false, grund: "la boite n est plus a l ecran" };
+  const istWort = (e) => e.tagName === "INPUT"
+    && String(e.getAttribute("autocapitalize") || "").toLowerCase() === "characters";
+  const voll = [...m.querySelectorAll(".frage-b .inp.frage-voll")];
+  const grundFeld = voll.find((e) => !istWort(e)) || null;
+  const wortFeld = voll.find(istWort) || null;
+  const setzen = (el, wert) => {
+    const proto = el.tagName === "TEXTAREA" ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
+    const set = Object.getOwnPropertyDescriptor(proto, "value").set;
+    el.scrollIntoView({ block: "center", behavior: "instant" });
+    el.focus();
+    set.call(el, String(wert));
+    el.dispatchEvent(new Event("input", { bubbles: true }));
+    el.dispatchEvent(new Event("change", { bubbles: true }));
+    return el.value;
+  };
+  const gefuellt = {};
+  if (grundFeld) gefuellt.motiv = setzen(grundFeld, notiz);
+  if (wortFeld) {
+    // Le mot exige est montre par la boite elle-meme (placeholder = `wort`).
+    const wort = String(wortFeld.getAttribute("placeholder") || "").trim();
+    if (!wort) return { ok: false, grund: "la boite demande un mot de confirmation mais ne le montre nulle part (placeholder vide)" };
+    gefuellt.wort = setzen(wortFeld, wort);
+  }
+  return { ok: true, gefuellt, felder: { motiv: !!grundFeld, wort: !!wortFeld } };
+}, { notiz });
+
+/** Repond OUI a la boite : remplir d abord tout ce qu elle exige, attendre que
+ *  le bouton s ouvre, puis cliquer LA FEUILLE et rendre son rectangle. */
+async function boxOk(page, notiz) {
+  const vor = await boxLesen(page);
+  if (!vor) return { ok: false, grund: "la boite de confirmation n est plus a l ecran" };
+
+  let gefuellt = null;
+  if (vor.hatEingabe || vor.hatWort) {
+    const f = await boxFuellen(page, notiz || boxNotiz("be-lohn", "Bestaetigung"));
+    if (!f.ok) return { ok: false, grund: `boite : ${f.grund}`, box: vor };
+    gefuellt = f.gefuellt;
+    // React reprend la frappe a l evenement : on attend le FAIT, pas une duree.
+    await bisWahr(() => boxLesen(page), (b) => !b || b.okFrei === true, 8);
+  }
+
+  const jetzt = await boxLesen(page);
+  if (!jetzt) return { ok: false, gefuellt, grund: "la boite s est refermee avant la confirmation" };
+  if (!jetzt.okFrei) {
+    const fehlt = [];
+    if (jetzt.hatEingabe && jetzt.eingabeLeer) {
+      fehlt.push(`le champ du motif (${jetzt.eingabeArt}.inp.frage-voll, etiquette « ${jetzt.eingabeLabel || "sans libelle"} ») reste VIDE apres la frappe`);
+    }
+    if (jetzt.hatWort && jetzt.wortLeer) fehlt.push(`le champ du mot « ${jetzt.wort} » reste VIDE apres la frappe`);
+    return {
+      ok: false, box: jetzt, gefuellt,
+      grund: `le bouton « ${jetzt.okLabel || "(sans libelle)"} » de la boite reste ferme`
+        + `${fehlt.length ? ` — ${fehlt.join(" ; ")}` : " alors que tout ce qu elle demande est rempli"}`
+        + `${jetzt.okTitel ? ` ; le bouton dit lui-meme : « ${jetzt.okTitel} »` : ""}`,
+    };
+  }
+
+  const klick = await page.evaluate(() => {
+    const b = document.querySelector(".modal-bg .modal.frage-box .m-actions .btn-prim");
+    if (!b) return { ok: false, grund: "la boite de confirmation n a pas de bouton primaire" };
+    if (b.disabled) return { ok: false, grund: "le bouton de confirmation est ferme" };
+    b.scrollIntoView({ block: "center", behavior: "instant" });
+    const r = b.getBoundingClientRect();
+    const sicht = r.width > 0 && r.height > 0 && r.bottom > 0 && r.top < (window.innerHeight || 0);
+    if (!sicht) return { ok: false, grund: `le bouton de confirmation n est pas a l ecran (rect ${Math.round(r.x)},${Math.round(r.y)} ${Math.round(r.width)}x${Math.round(r.height)})` };
+    b.click();
+    return { ok: true, label: String(b.innerText || "").replace(/\s+/g, " ").trim(), rechteck: { x: Math.round(r.x), y: Math.round(r.y), b: Math.round(r.width), h: Math.round(r.height) } };
+  });
+  if (!klick.ok) return { ok: false, box: jetzt, gefuellt, grund: klick.grund };
+  return { ok: true, box: jetzt, gefuellt, label: klick.label, rechteck: klick.rechteck };
+}
 
 const boxOffen = (page) => page.evaluate(() => !!document.querySelector(".modal-bg .modal.frage-box"));
 
@@ -580,14 +695,16 @@ async function schrittGeklaert(page, marke, entscheidung) {
   return { ok: true, karte: meineKarte(r.wert, marke), knopf: auf.label, senden: senden.label, etikett: form.etikett };
 }
 
-/** « für Lohn freigeben » : le bouton ouvre la boite, la boite decide. */
+/** « für Lohn freigeben » : le bouton ouvre la boite, la boite decide.
+ *  Cette boite-la ne demande aucun champ aujourd hui ; `boxOk` remplit
+ *  neanmoins tout ce qu elle demanderait, motif comme mot. */
 async function schrittFreigeben(page, marke) {
   const auf = await karteKlick(page, marke, "💶");
   if (!auf.ok) return { ok: false, grund: `« für Lohn freigeben » : ${auf.grund}`, knoepfe: auf.knoepfe };
   const box = await bisWahr(() => boxLesen(page), (b) => !!b, 12);
   if (!box.ok) return { ok: false, grund: "le clic sur « für Lohn freigeben » n a ouvert aucune boite de confirmation (.modal.frage-box)" };
-  const ja = await boxOk(page);
-  if (!ja.ok) return { ok: false, grund: `boite de « für Lohn freigeben » : ${ja.grund}`, box: box.wert };
+  const ja = await boxOk(page, boxNotiz("lohn-klaerung-freigeben", "für Lohn freigeben"));
+  if (!ja.ok) return { ok: false, grund: `boite de « für Lohn freigeben » : ${ja.grund}`, box: ja.box || box.wert, gefuellt: ja.gefuellt || null };
   const zu = await bisWahr(() => boxOffen(page), (x) => x === false, 20);
   const r = await bisWahr(() => faelleLesen(page), (l) => !meineKarte(l, marke), 45);
   if (!r.ok) {
@@ -598,7 +715,7 @@ async function schrittFreigeben(page, marke) {
       grund: `le cas reste dans la liste libre apres la confirmation${err ? ` — refus a l ecran : « ${err.text} »` : " — aucun toast d erreur visible"}`,
     };
   }
-  return { ok: true, box: box.wert, boxGeschlossen: zu.ok };
+  return { ok: true, box: box.wert, boxGeschlossen: zu.ok, boxGefuellt: ja.gefuellt || null };
 }
 
 /** « Fall verwerfen » : formulaire a motif obligatoire, puis la corbeille. */
@@ -1303,6 +1420,12 @@ export const GESTE = {
       }
 
       // (2) LE RETOUR — « ↩ Fall wieder öffnen ». La carte est visible ici.
+      //  23.09.2026 : ce bouton n agit plus au clic. Rouvrir un cas re-bloque
+      //  la cloture du mois, donc la porte exige un motif et la boite de la
+      //  maison le demande (KlaerungTab.jsx, `eingabe.pflicht`). On ouvre, on
+      //  remplit avec la marque de ce lot — le motif rejoint le fil du cas et
+      //  s y relit au tour suivant — on valide, et on attend que la boite se
+      //  ferme AVANT de juger la liste.
       const zurueck = await karteKlick(page, neu.grundText, "↩");
       if (!zurueck.ok) {
         await erledigteZeigen(page, false);
@@ -1312,6 +1435,26 @@ export const GESTE = {
           grund: `l ecart est prouve, le retour ne l est pas : ${zurueck.grund} (« ↩ Fall wieder öffnen »)`,
         };
       }
+      const wiederMotiv = boxNotiz("lohn-klaerung-verwerfen", "Fall wieder oeffnen");
+      const wieBox = await bisWahr(() => boxLesen(page), (b) => !!b, 12);
+      if (!wieBox.ok) {
+        await erledigteZeigen(page, false);
+        return {
+          statut: "FAIL",
+          lu: { verworfen, knopf: zurueck.label },
+          grund: "le clic sur « ↩ Fall wieder öffnen » n ouvre aucune boite de confirmation (.modal-bg .modal.frage-box), alors que la porte exige desormais un motif",
+        };
+      }
+      const wieJa = await boxOk(page, wiederMotiv);
+      if (!wieJa.ok) {
+        await erledigteZeigen(page, false);
+        return {
+          statut: "FAIL",
+          lu: { verworfen, box: wieJa.box || wieBox.wert, gefuellt: wieJa.gefuellt || null },
+          grund: `l ecart est prouve, le retour ne l est pas : boite de « ↩ Fall wieder öffnen » — ${wieJa.grund}`,
+        };
+      }
+      const wieZu = await bisWahr(() => boxOffen(page), (x) => x === false, 20);
       // Le retour se lit dans la liste LIBRE, case decochee, et le drapeau doit
       // etre leve DANS LA MEME lecture : la carte d avant le re-rendu porte
       // encore la pastille slate, et la relire ne prouverait rien.
@@ -1337,7 +1480,12 @@ export const GESTE = {
           motiv_gesetzt: motiv,
           verworfen: { chips: verworfen.chips, pastille_slate: true, fil: verworfen.faden, dossier_bleibt: !!verworfen.grund },
           aus_der_offenen_liste: true,
-          wieder_geoeffnet: { statusChip: wiederOffen.statusChip, chips: wiederOffen.chips, in_der_offenen_liste: "carte retrouvee dans la MEME lecture ou erledigteSichtbar vaut false, drapeau leve" },
+          wieder_geoeffnet: {
+            statusChip: wiederOffen.statusChip, chips: wiederOffen.chips,
+            box: { kopf: (wieJa.box || {}).kopf || (wieBox.wert || {}).kopf, okLabel: (wieJa.box || {}).okLabel, geschlossen: wieZu.ok },
+            motiv_gesetzt: wiederMotiv,
+            in_der_offenen_liste: "carte retrouvee dans la MEME lecture ou erledigteSichtbar vaut false, drapeau leve",
+          },
         },
         grund: "",
       };

@@ -139,6 +139,15 @@
 //           reglage legitime, et parce qu il est ANNONCE : le geste le declare
 //           dans `lu.kostenmodell.weltspur`, avec la ligne de Verlauf, pour que
 //           le pupitre le lise sans relire le code.
+//        23.09 · LE MOTIF DEVENU OBLIGATOIRE N EST PAS UN OBSTACLE, C EST LA
+//        TRACE QUI MANQUAIT. La boite « Auf Standard zurücksetzen? » exige
+//        desormais un Grund, et ce texte voyage jusqu a la porte
+//        (`zuruecksetzen({ …, grund })`). La recette y ecrit sa marque —
+//        « BE2609 · <ancre> · <geste> · Tag 07.10.2026 » — de sorte que la
+//        ligne de Verlauf laissee par la sonde se distingue a l oeil d un
+//        retour pose par un humain, et qu un tour suivant retrouve SON propre
+//        geste au lieu d en poser un second. Le champ n est jamais contourne :
+//        s il reste vide, le bouton reste ferme, et ce lot le DIT.
 //        CE QUI RESTERAIT UN DEFAUT, LUI : une categorie laissee hors standard.
 //        Ce cas-la n est pas annonce, il est JUGE — le retour est retente sur
 //        tous les chemins de sortie, et s il echoue le geste est FAIL, avec la
@@ -218,41 +227,121 @@ async function abwarten(page, fn, arg = null, sekunden = 15) {
 const toastsLesen = (page) => page.evaluate(() => [...document.querySelectorAll(".toasts [data-testid=toast]")]
   .map((t) => ({ typ: t.getAttribute("data-typ") || "", text: (t.innerText || "").replace(/\s+/g, " ").trim().slice(0, 240) })));
 
-/** La boite de la maison (components/Bestaetigen.jsx) : son titre, son motif
- *  s il en faut un, et sa validation. On rend ce qu on a LU dans la boite :
- *  un geste qui passe par une question ne se prouve pas sans elle. */
-async function frageBestaetigen(page, grund = null) {
+/** Le jour que la campagne VT2609 joue (horloge de test posee au
+ *  07.10.2026T10:00+02:00). Il n est PAS lu a l ecran : c est la marque qu on
+ *  ECRIT, pas un fait qu on mesure. */
+const TAG_GESPIELT = "07.10.2026";
+
+/** Ce qu on ecrit dans un motif obligatoire : la marque du bloc, l ANCRE du
+ *  document que la recette est en train de jouer, le geste precis, et le jour
+ *  joue. Le champ obligatoire cesse alors d etre un peage : il devient une
+ *  TRACE. Au tour suivant, le Verlauf et les cartes disent quel geste de
+ *  quelle recette a pose quoi — c est exactement ce dont l idempotence de ces
+ *  lots a besoin pour retrouver SON propre geste au lieu d en poser un
+ *  second. */
+const boxNotiz = (anker, was) => `BE2609 · ${anker} · ${was} · Tag ${TAG_GESPIELT}`;
+
+/** La boite de la maison (components/Bestaetigen.jsx) : son titre, ses champs,
+ *  et sa validation. On rend ce qu on a LU dans la boite : un geste qui passe
+ *  par une question ne se prouve pas sans elle.
+ *
+ *  23.09.2026 — LA PORTE EXIGE DESORMAIS UN MOTIF SUR LES GESTES DESTRUCTEURS,
+ *  ET DEUX CHAMPS PORTENT LA MEME CLASSE. Ce helper prenait le PREMIER
+ *  `.frage-voll` venu. Tant qu une seule boite portait un champ, cela passait ;
+ *  devant une boite a deux champs (le MOT a taper ET le motif), le premier
+ *  `.frage-voll` visé au hasard du markup aurait fait ecrire la marque du lot
+ *  dans le champ du mot — donc un mot faux, un bouton qui reste ferme, et un
+ *  rapport qui aurait accuse la boite. Les deux champs se separent par ce que
+ *  le markup dit d eux, jamais par un libelle (tout passe par `tt()`, la
+ *  maison parle six langues) ni par un rang :
+ *    · le champ du MOT est TOUJOURS un `input` avec autocapitalize="characters"
+ *      (Bestaetigen.jsx, bloc `wort`), et son `placeholder` EST le mot exige —
+ *      on le relit au lieu de l inventer ;
+ *    · le champ du MOTIF est un `textarea` (eingabe.mehrzeilig) ou un `input`
+ *      SANS cet attribut, et son bloc vient toujours avant celui du mot.
+ *  Le bouton `.btn-prim` n est jamais force : `frei` exige a la fois le bon mot
+ *  et le motif non vide, et un bouton ferme apres remplissage est un FAIT a
+ *  rapporter — avec le champ reste vide et le `title` que le bouton porte
+ *  lui-meme. */
+async function frageBestaetigen(page, notiz = null) {
   const offen = await abwarten(page, () => {
     const b = document.querySelector(".modal-bg .modal.frage-box") || document.querySelector(".frage-box");
     if (!b) return null;
     const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+    const alle = [...b.querySelectorAll("textarea.frage-voll, input.frage-voll")];
+    const istWort = (f) => f.tagName === "INPUT"
+      && String(f.getAttribute("autocapitalize") || "").toLowerCase() === "characters";
+    const motiv = alle.find((f) => !istWort(f)) || null;
+    const wort = alle.find(istWort) || null;
     return {
       titel: n((b.querySelector(".modal-h") || {}).innerText).slice(0, 160),
       text: n((b.querySelector(".frage-t") || {}).innerText).slice(0, 200),
-      eingabe: !!b.querySelector(".frage-voll"),
+      detail: n((b.querySelector(".hint.frage-det") || {}).innerText).slice(0, 240) || null,
+      felder: alle.length,
+      motiv_feld: motiv ? `${motiv.tagName.toLowerCase()}.frage-voll` : null,
+      motiv_label: motiv ? n(motiv.getAttribute("aria-label")) : null,
+      wort_feld: wort ? "input.frage-voll[autocapitalize=characters]" : null,
+      wort_verlangt: wort ? n(wort.getAttribute("placeholder")) : null,
+      // Ancienne clef gardee pour les rapports deja ecrits : « la boite
+      // demande un motif ». Elle ne dit plus « un champ quelconque existe ».
+      eingabe: !!motiv,
     };
   }, null, 8);
   if (!offen) return { boite: null, valide: false, grund: "aucune boite frage() ne s est ouverte" };
-  if (offen.eingabe) {
-    await page.evaluate((g) => {
+
+  if (offen.motiv_feld || offen.wort_feld) {
+    // Champs CONTROLES par React : poser `.value` ne suffit pas, le setter
+    // natif du prototype puis un `input` qui bouillonne, si. (Le geste du
+    // depot : `feldSetzen` dans scripts/v10/schirm/proben/_rz-el-gemeinsam.mjs.)
+    offen.gefuellt = await page.evaluate((g) => {
       const b = document.querySelector(".modal-bg .modal.frage-box") || document.querySelector(".frage-box");
-      const f = b && b.querySelector("textarea.frage-voll, input.frage-voll");
-      if (!f) return;
-      const proto = f.tagName === "TEXTAREA" ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
-      const setter = Object.getOwnPropertyDescriptor(proto, "value").set;
-      f.focus(); setter.call(f, String(g || "VT2609 · bloc BE"));
-      f.dispatchEvent(new Event("input", { bubbles: true }));
-      f.dispatchEvent(new Event("change", { bubbles: true }));
-    }, grund);
-    await warten(400);
+      if (!b) return { motiv: false, wort: false, grund: "la boite s est refermee avant d avoir ete remplie" };
+      const alle = [...b.querySelectorAll("textarea.frage-voll, input.frage-voll")];
+      const istWort = (f) => f.tagName === "INPUT"
+        && String(f.getAttribute("autocapitalize") || "").toLowerCase() === "characters";
+      const setzen = (f, wert) => {
+        const proto = f.tagName === "TEXTAREA" ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
+        const setter = Object.getOwnPropertyDescriptor(proto, "value").set;
+        f.scrollIntoView({ block: "center", behavior: "instant" });
+        f.focus();
+        setter.call(f, String(wert));
+        f.dispatchEvent(new Event("input", { bubbles: true }));
+        f.dispatchEvent(new Event("change", { bubbles: true }));
+        return f.value === String(wert);
+      };
+      const out = { motiv: false, wort: false, motiv_text: null, wort_verlangt: null };
+      const motiv = alle.find((f) => !istWort(f));
+      if (motiv) { out.motiv = setzen(motiv, g); out.motiv_text = String(motiv.value || "").slice(0, 160); }
+      const w = alle.find(istWort);
+      if (w) {
+        // Le mot exige est celui que la boite AFFICHE elle-meme : on ne le
+        // devine pas, on le relit sur son placeholder.
+        const mot = String(w.getAttribute("placeholder") || "");
+        out.wort_verlangt = mot;
+        out.wort = mot ? setzen(w, mot) : false;
+        if (!mot) out.grund = "le champ du mot ne porte aucun placeholder : le mot exige n est pas lisible, ce lot ne le devine pas";
+      }
+      return out;
+    }, String(notiz || boxNotiz("bloc BE", "geste sans ancre")));
+    await warten(500);
   }
+
   // Le bouton de droite (`.btn-prim`) porte un libelle traduit ; sa PLACE et sa
   // classe, elles, ne le sont pas. Un bouton ferme n est jamais « clique » :
-  // il dirait pourquoi dans son `title`, et on le rapporte.
+  // on relit CE QUI MANQUE dans la boite, plus le `title` que le bouton porte.
   const valide = await page.evaluate(() => {
+    const box = document.querySelector(".modal-bg .modal.frage-box") || document.querySelector(".frage-box");
     const b = document.querySelector(".modal-bg .m-actions button.btn-prim") || document.querySelector(".frage-box .m-actions button.btn-prim");
     if (!b) return { ok: false, grund: "aucun bouton .btn-prim dans la boite" };
-    if (b.disabled) return { ok: false, grund: `bouton ferme : ${b.getAttribute("title") || "sans motif"}` };
+    if (b.disabled || b.getAttribute("aria-disabled") === "true") {
+      const alle = box ? [...box.querySelectorAll("textarea.frage-voll, input.frage-voll")] : [];
+      const istWort = (f) => f.tagName === "INPUT"
+        && String(f.getAttribute("autocapitalize") || "").toLowerCase() === "characters";
+      const leer = alle.filter((f) => !String(f.value || "").trim())
+        .map((f) => (istWort(f) ? `champ du mot (${f.getAttribute("placeholder") || "sans placeholder"})` : `champ du motif (${f.tagName.toLowerCase()}.frage-voll)`));
+      return { ok: false,
+        grund: `le bouton de validation est reste FERME apres remplissage — champ(s) encore vide(s) : ${leer.length ? leer.join(" · ") : "aucun (les deux champs portent une valeur)"} ; le bouton dit : « ${b.getAttribute("title") || "sans titre"} ». Ce lot ne force pas un bouton ferme et n appelle pas la porte du magasin par-dessus l ecran` };
+    }
     b.click(); return { ok: true };
   });
   await warten(900);
@@ -552,7 +641,7 @@ const zuordnungLesen = (page) => page.evaluate(() => {
 //  le corps d un `page.evaluate` est serialise vers la page, il ne voit aucune
 //  variable de ce fichier. On ne passe pas non plus par `new Function` (ni ici
 //  ni dans la page) — une fonction ecrite en clair se relit et se greppe.
-async function standardWiederherstellen(page, kategorie) {
+async function standardWiederherstellen(page, kategorie, anker = "chefin-kosten-zuordnung") {
   // PREMIERE PORTE — ON NE VISE RIEN SANS NOM. Sans elle, un libelle non lu
   // ferait cliquer « ↺ Standard » sur une categorie que la recette n a jamais
   // choisie, donc une ecriture sur un objet trouve dans le monde.
@@ -587,7 +676,10 @@ async function standardWiederherstellen(page, kategorie) {
     b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return true;
   }, { kat: kategorie });
   if (!geklickt) return { noetig: true, ok: false, grund: "le bouton ↺ Standard n a pas pu etre clique" };
-  const boite = await frageBestaetigen(page);
+  // Le motif de la SORTIE DE SECOURS se distingue de celui du geste nominal :
+  // relu dans le Verlauf, il dit que la categorie est revenue au standard par
+  // le rattrapage, et non par le retour prevu.
+  const boite = await frageBestaetigen(page, boxNotiz(anker, `Notreparatur ↺ Standard · ${kategorie}`));
   if (!boite.valide) return { noetig: true, ok: false, boite: boite.boite, grund: `la boite « Auf Standard zurücksetzen? » n a pas pu etre confirmee : ${boite.grund}` };
   // Lecon B : on laisse la file d ecritures se vider avant de juger, puis on
   // guette 60 s. Un cap trop court ferait dire « le magasin porte encore un
@@ -956,6 +1048,12 @@ export const GESTE = {
     // `statistik.einstellungen`. Voir l en-tete du fichier pour le pourquoi.
     lu.kostenmodell.weltspur = {
       verlauf: "2 lignes ajoutees au Verlauf, une par geste : « kostenmodell_gesetzt » a l aller, « kostenmodell_zurueckgesetzt » au retour (les deux se greppent dans src/modules/statistik/repository.js, chacune dans son logEreignis). Qui relit la trace doit chercher LES DEUX : une seule des deux ancres n en montre que la moitie",
+      // 23.09.2026 — LE MOTIF OBLIGATOIRE EST UN GAIN POUR LE PUPITRE. Le
+      // retour au standard exige desormais un Grund, et ce texte voyage
+      // jusqu a la porte (`zuruecksetzen({ …, grund: a.text })`). La recette y
+      // ecrit sa marque : la ligne de Verlauf se reconnait donc a l oeil, et
+      // au tour suivant elle distingue SON propre geste de celui d un humain.
+      marke: `le motif ecrit dans la boite « Auf Standard zurücksetzen? » porte « ${boxNotiz("chefin-kosten-zuordnung", `↺ Standard · ${zeile.kategorie} (retour du reglage ${neu})`)} » : c est par ce texte que la ligne de Verlauf de la sonde se distingue d un retour pose par un humain`,
       herkunft_stempel: "statistik.einstellungen porte desormais le nom de la sonde et l heure du jour — zugeordnetVon / zugeordnetAm (grep « export function herkunftFelder » dans src/lib/herkunft.js) ; le nom d avant n est pas recuperable et aucune porte ne le repose",
       wert: "le Kostenmodell de la categorie revient exactement a son etat d avant : la clef est effacee, pas reecrite (grep « delete modell[kategorie] » dans repository.js)",
       // 23.09.2026 — L ANCRE ETAIT MORTE. Ce champ citait « setKostenmodell »,
@@ -1015,7 +1113,12 @@ export const GESTE = {
       }
 
       if (!verdikt) {
-        const boite1 = await frageBestaetigen(page);
+        // La boite « Kostenmodell ändern? » ne demande aujourd hui aucun
+        // motif (KostenInventar.jsx, `aendern` : pas d `eingabe`). On lui
+        // tend quand meme la marque du lot : le jour ou elle gagne un champ,
+        // la recette n a rien a reapprendre, et le helper n ecrit que dans un
+        // champ qui existe.
+        const boite1 = await frageBestaetigen(page, boxNotiz("chefin-kosten-zuordnung", `Kostenmodell ${zeile.kategorie} → ${neu}`));
         lu.kostenmodell.aendern = { boite: boite1.boite, valide: boite1.valide };
         if (!boite1.boite) {
           verdikt = { statut: "FAIL", grund: "changer le Kostenmodell d une categorie n a ouvert AUCUNE boite « Kostenmodell ändern? » : le seul select de l app qui deplace de l argent au onChange ne demande plus rien (KostenInventar.jsx, aendern)" };
@@ -1084,7 +1187,12 @@ export const GESTE = {
         if (!resetGeklickt) {
           verdikt = { statut: "FAIL", grund: "le bouton « ↺ Standard » (.ki-reset) etait relu et n a pas pu etre clique" };
         } else {
-          const boite2 = await frageBestaetigen(page);
+          // ICI LE MOTIF EST OBLIGATOIRE (KostenInventar.jsx, `aufStandard` :
+          // `eingabe: { label: tt("Grund (Pflicht)"), pflicht: true }`, et le
+          // texte part a `zuruecksetzen({ …, grund: a.text })`). Le bouton
+          // reste ferme tant que le champ est vide : la marque du lot est donc
+          // la condition du geste, et elle reste ensuite dans le Verlauf.
+          const boite2 = await frageBestaetigen(page, boxNotiz("chefin-kosten-zuordnung", `↺ Standard · ${zeile.kategorie} (retour du reglage ${neu})`));
           lu.kostenmodell.zuruecksetzen = { boite: boite2.boite, valide: boite2.valide };
           if (!boite2.boite || !boite2.valide) {
             verdikt = { statut: "FAIL", grund: `la boite « Auf Standard zurücksetzen? » n a pas pu etre confirmee : ${boite2.grund || "aucune boite ouverte"}` };

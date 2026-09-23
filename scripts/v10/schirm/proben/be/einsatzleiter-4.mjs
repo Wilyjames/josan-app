@@ -29,6 +29,13 @@
 //  2. ON MESURE L EFFET, JAMAIS LE CLIC. Les trois gestes qui passent par
 //     `frage()` (Freigeben, Zuruecknehmen, et toute boite a mot) sont
 //     confirmes DANS la boite, puis relus dans la liste.
+//  2 bis. LE MOTIF OBLIGATOIRE N EST PAS UN PEAGE, C EST UNE SIGNATURE. Depuis
+//     que les boites des gestes destructeurs reclament un « Grund », ce lot y
+//     ecrit `MARKE · ancre · jour joue` (voir `spur`). Le geste se reconnait
+//     ensuite dans le Verlauf et dans les cartes, ce qui sert directement
+//     l idempotence du §4 : au tour suivant on retrouve SON propre geste au
+//     lieu d en poser un second. Et on ne contourne JAMAIS le champ : un bouton
+//     reste ferme apres remplissage est un FAIT, nomme champ par champ.
 //  3. UN STATUT SE LIT DANS SA PASTILLE. La Fahrgemeinschaft confirmee se
 //     prouve par `.wchip.green` de la carte des FG traitees, jamais par le
 //     bouton « ✓ Bestätigen » qui PROPOSE le geste.
@@ -60,6 +67,17 @@ import { naviZu } from "../_a9-navi.mjs";
 /** La marque de ce lot : elle rend chaque ecriture retrouvable, et le rejeu
  *  idempotent (on relit sa propre trace au lieu d en poser une seconde). */
 const MARKE = "VT2609-BE-EL4";
+
+/** Le jour joue par la campagne (horloge de test). Il entre dans la trace que
+ *  chaque geste confirme laisse desormais derriere lui : le champ « Grund »
+ *  devenu obligatoire n est pas un peage, c est une SIGNATURE — au tour
+ *  suivant, la recette retrouve SON propre geste dans le Verlauf et dans les
+ *  cartes au lieu d en poser un second. */
+const SPIELTAG = "2026-10-07";
+
+/** Ce que ce lot ecrit dans le champ « Grund » d une boite, quand l appelante
+ *  n a pas de motif metier a donner : marque du lot, ancre jouee, jour joue. */
+const spur = (ancre) => `${MARKE} · ${ancre} · ${SPIELTAG}`;
 
 /** Ce qu une ancre laisse a la suivante (le nom pose par la saisie
  *  telephonique, l homme dont la Freigabe vient d etre tranchee). Le lanceur
@@ -134,28 +152,119 @@ const klickSel = (page, selektor, idx = 0) => page.evaluate(({ selektor, idx }) 
   return true;
 }, { selektor, idx });
 
+/** LIRE LA BOITE SANS LIRE UN SEUL MOT D ALLEMAND (Bestaetigen.jsx:98-126).
+ *
+ *  LE PIEGE : les DEUX champs de la boite portent la meme classe
+ *  `.frage-voll` — celui du MOTIF (`eingabe`) et celui du MOT a retaper
+ *  (`wort`). Viser « le premier .frage-voll » ecrivait le motif dans le champ
+ *  du mot des que la boite ne demandait qu un mot. Le discriminateur retenu ne
+ *  depend d aucune langue et d aucun ordre :
+ *    · le champ du MOT est TOUJOURS un <input> qui porte
+ *      autocapitalize="characters" (Bestaetigen.jsx:121), et son placeholder
+ *      EST le mot a taper ;
+ *    · le champ du MOTIF est un <textarea> (eingabe.mehrzeilig), ou un
+ *      <input> qui ne porte PAS cet attribut (Bestaetigen.jsx:104-112).
+ *  L ordre du DOM (motif avant mot) sert de repli, jamais de preuve. */
+const boiteLesen = () => {
+  const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+  const m = document.querySelector(".modal.frage-box");
+  if (!m) return null;
+  const tous = [...m.querySelectorAll(".frage-voll")];
+  const estMot = (el) => el.tagName === "INPUT"
+    && String(el.getAttribute("autocapitalize") || "").toLowerCase() === "characters";
+  const champMot = tous.find(estMot) || null;
+  const champMotif = tous.find((el) => !estMot(el)) || null;
+  const b = m.querySelector(".m-actions .btn-prim");
+  return {
+    texte: n(m.innerText).slice(0, 400),
+    titre: n((m.querySelector(".modal-h b") || {}).innerText),
+    champ_motif: champMotif
+      ? { balise: champMotif.tagName.toLowerCase(),
+          label: champMotif.getAttribute("aria-label") || "",
+          valeur: n(champMotif.value).slice(0, 160) }
+      : null,
+    champ_mot: champMot
+      ? { attendu: champMot.getAttribute("placeholder") || "",
+          valeur: n(champMot.value).slice(0, 60) }
+      : null,
+    bouton: b
+      ? { ferme: !!b.disabled || b.getAttribute("aria-disabled") === "true",
+          titre: b.getAttribute("title") || "", libelle: n(b.innerText).slice(0, 60) }
+      : null,
+  };
+};
+
 /** La boite de la maison (Bestaetigen.jsx) : on attend qu elle s ouvre, on
- *  remplit son champ quand elle en a un, puis on confirme. Un geste arrete sur
- *  une boite ne rend ni erreur ni compte : c est la dixieme forme du faux vert. */
-async function frageBeantworten(page, texte) {
-  const boite = await warteAuf(page, () => {
-    const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-    const m = document.querySelector(".modal.frage-box");
-    if (!m) return null;
-    return { texte: n(m.innerText).slice(0, 400), champ: !!m.querySelector(".frage-voll"),
-      wort: !!m.querySelector(".frage-blk input[placeholder]") };
-  }, null, 8);
+ *  remplit TOUT ce qu elle demande — le motif ET le mot, qui peuvent coexister
+ *  (Notation, Fuhrpark Fahrzeug) — puis on confirme. Un geste arrete sur une
+ *  boite ne rend ni erreur ni compte : c est la dixieme forme du faux vert.
+ *
+ *  ON NE CONTOURNE JAMAIS LE CHAMP. Si le bouton reste FERME apres qu on a
+ *  rempli tout ce que la boite reclame, c est un FAIT a dire : on rend
+ *  `confirme: false` avec le nom du champ reste vide et le titre du bouton
+ *  ferme (Bestaetigen.jsx:146-149 : ce titre nomme CE QUI MANQUE). On ne force
+ *  aucun clic sur un bouton desactive, et on n appelle aucune porte du magasin
+ *  par-dessus l ecran. */
+async function frageBeantworten(page, texte, ancre = null) {
+  const motif = (texte && String(texte).trim()) || spur(ancre || "geste");
+  const boite = await warteAuf(page, boiteLesen, null, 8);
   if (!boite) return { ouverte: false, confirme: false };
-  if (texte && boite.champ) await setzeFeld(page, ".modal.frage-box .frage-voll", texte);
-  await warten(300);
+
+  // REMPLIR UN CHAMP REACT : le setter natif du prototype, puis un `input` qui
+  // bouillonne. Poser `.value` ne suffit pas, React ne le verrait pas.
+  const rempli = await page.evaluate((motif) => {
+    const m = document.querySelector(".modal.frage-box");
+    if (!m) return { boite: false };
+    const tous = [...m.querySelectorAll(".frage-voll")];
+    const estMot = (el) => el.tagName === "INPUT"
+      && String(el.getAttribute("autocapitalize") || "").toLowerCase() === "characters";
+    const pose = (el, v) => {
+      if (!el) return null;
+      const proto = el.tagName === "TEXTAREA" ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
+      const setter = Object.getOwnPropertyDescriptor(proto, "value").set;
+      el.scrollIntoView({ block: "center", behavior: "instant" });
+      el.focus();
+      setter.call(el, String(v));
+      el.dispatchEvent(new Event("input", { bubbles: true }));
+      el.dispatchEvent(new Event("change", { bubbles: true }));
+      return el.value;
+    };
+    const champMot = tous.find(estMot) || null;
+    const champMotif = tous.find((el) => !estMot(el)) || null;
+    return {
+      boite: true,
+      motif_pose: pose(champMotif, motif),
+      // Le mot a retaper EST le placeholder du champ (Bestaetigen.jsx:124) :
+      // aucun libelle traduit n entre ici.
+      mot_pose: champMot ? pose(champMot, champMot.getAttribute("placeholder") || "") : null,
+    };
+  }, motif);
+  await warten(400);
+
+  // On relit la boite APRES avoir rempli : c est cette lecture-la qui dit si
+  // le bouton s est ouvert, et sinon quel champ reste vide.
+  const apres = (await page.evaluate(boiteLesen)) || boite;
+  if (apres.bouton && apres.bouton.ferme) {
+    const vide = [];
+    if (apres.champ_motif && !apres.champ_motif.valeur) vide.push(`motif (${apres.champ_motif.balise}, aria-label « ${apres.champ_motif.label} »)`);
+    if (apres.champ_mot && apres.champ_mot.valeur.toUpperCase() !== String(apres.champ_mot.attendu).toUpperCase()) vide.push(`mot a retaper (placeholder « ${apres.champ_mot.attendu} », saisi « ${apres.champ_mot.valeur} »)`);
+    return { ouverte: true, boite: boite.texte, confirme: false, rempli, motif_ecrit: motif,
+      champs: { motif: apres.champ_motif, mot: apres.champ_mot },
+      bouton_ferme: apres.bouton,
+      raison: `le bouton de confirmation « ${apres.bouton.libelle} » reste FERME apres remplissage — titre du bouton : « ${apres.bouton.titre || "(aucun)"} »${vide.length ? ` ; champ(s) encore non satisfait(s) : ${vide.join(" · ")}` : " ; tous les champs lus sont pourtant remplis"}` };
+  }
+
   const confirme = await page.evaluate(() => {
     const b = document.querySelector(".modal.frage-box .m-actions .btn-prim");
-    if (!b || b.disabled) return false;
+    if (!b || b.disabled || b.getAttribute("aria-disabled") === "true") return false;
     b.click(); return true;
   });
   await warten(700);
   const reste = await page.evaluate(() => !!document.querySelector(".modal.frage-box"));
-  return { ouverte: true, boite: boite.texte, confirme, boite_encore_ouverte: reste };
+  return { ouverte: true, boite: boite.texte, confirme, boite_encore_ouverte: reste,
+    motif_ecrit: rempli && rempli.motif_pose ? motif : null,
+    champs: { motif: apres.champ_motif, mot: apres.champ_mot },
+    raison: confirme ? null : "le bouton de confirmation (.m-actions .btn-prim) a disparu ou s est referme entre la lecture et le clic" };
 }
 
 /** Le texte d une section reperee par l EMOJI de son `.sec-n` (jamais par son
@@ -442,7 +551,10 @@ export const GESTE = {
         grund: "le cas ouvert se lit mais ne porte ni « ✓ Freigeben » (.bst-ok) ni « ✕ Ablehnen » (.bst-nein) : `darfEinsatzFreigabe` refuse ce profil et l ecran rend « Entscheidung: Einsatzleitung » a la place des boutons (AbwesenheitenView.jsx:238-241)" };
     }
 
-    const motif = `${MARKE} Baustelle hält ohne ihn, Einsatz freigegeben`;
+    // Le motif porte la marque, l ancre et le jour : il est saisi dans le
+    // champ A COTE du cas, relu par la boite (details), et il est la SEULE
+    // chose qui permette a ④ de reconnaitre SA propre decision plus tard.
+    const motif = `${spur("einsatzleiter-freigabe-decider")} — Baustelle hält ohne ihn, Einsatz freigegeben`;
     const pose = await page.evaluate(({ nom, motif }) => {
       const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
       const k = [...document.querySelectorAll(".kf-item.orange")]
@@ -469,9 +581,14 @@ export const GESTE = {
 
     // 2. LE CLIC OUVRE UNE QUESTION : elle nomme l homme, la periode et le
     //    nombre de Schichten touchees. On la relit, puis on confirme.
-    const boite = await frageBeantworten(page, null);
+    //    La boite de « Freigeben » ne demandait aucun texte (AbwesenheitenView.jsx:
+    //    120-130 : elle RELIT le motif du champ d a cote dans `details`). On lui
+    //    presente tout de meme le motif marque : si elle gagne un champ
+    //    « Grund », il est rempli d avance, et la recette ne reste pas plantee
+    //    sur un bouton ferme.
+    const boite = await frageBeantworten(page, motif, "einsatzleiter-freigabe-decider");
     if (!boite.ouverte) return { statut: "FAIL", lu: { etat, cas, pose, boite }, grund: "la boite de confirmation (frage(), Bestaetigen.jsx) ne s est pas ouverte apres « ✓ Freigeben »" };
-    if (!boite.confirme) return { statut: "FAIL", lu: { etat, cas, boite }, grund: "la boite s ouvre mais son bouton de confirmation (.m-actions .btn-prim) est absent ou desactive" };
+    if (!boite.confirme) return { statut: "FAIL", lu: { etat, cas, boite }, grund: `la boite de « ✓ Freigeben » s ouvre mais elle ne se laisse pas confirmer : ${boite.raison || "son bouton (.m-actions .btn-prim) est absent"}` };
 
     await warten(1200);
     const toast = await toastLesen(page);
@@ -610,10 +727,10 @@ export const GESTE = {
     }, { lignePrise: etat.choix.texte, marke: MARKE });
     if (!clique) return { statut: "FAIL", lu: etat, grund: `le bouton « ↩ » de la ligne marquee de « ${nom} » est introuvable ou desactive (la ligne lue a l instant d avant n est plus la meme a l ecran)` };
 
-    const motif = `${MARKE} Entscheidung war ein Irrtum, Konflikt wird neu entschieden`;
-    const boite = await frageBeantworten(page, motif);
+    const motif = `${spur("einsatzleiter-freigabe-zuruecknehmen")} — Entscheidung war ein Irrtum, Konflikt wird neu entschieden`;
+    const boite = await frageBeantworten(page, motif, "einsatzleiter-freigabe-zuruecknehmen");
     if (!boite.ouverte) return { statut: "FAIL", lu: { etat, boite }, grund: "la boite du motif (frage avec eingabe.pflicht) ne s est pas ouverte" };
-    if (!boite.confirme) return { statut: "FAIL", lu: { etat, boite }, grund: "la boite du motif s ouvre mais son bouton « Zurücknehmen » (.m-actions .btn-prim) est absent ou desactive" };
+    if (!boite.confirme) return { statut: "FAIL", lu: { etat, boite }, grund: `la boite du motif s ouvre mais elle ne se laisse pas confirmer : ${boite.raison || "son bouton « Zurücknehmen » (.m-actions .btn-prim) est absent"}` };
 
     await warten(1200);
     const toast = await toastLesen(page);

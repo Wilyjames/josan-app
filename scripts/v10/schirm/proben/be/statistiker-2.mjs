@@ -283,7 +283,13 @@ import { toastsHorchen, toastsHolen } from "../_rz-el-gemeinsam.mjs";
 const MARKE = "BE-ST2";
 const STANDARD_TAG = "2026-10-07";
 const tagVon = (g) => (g && g.tag) || STANDARD_TAG;
-const GRUND = (was) => `${MARKE} ${was} — Nachweis der Funktion (BE-Lauf statistiker Los 2)`;
+/** LE MOTIF OBLIGATOIRE EST UNE TRACE, PAS UNE FORMALITE. Chaque geste
+ *  destructeur de ce lot ecrit sa MARQUE, son ANCRE et le JOUR joue dans le
+ *  champ que la boite exige : le Verlauf et les cartes portent ensuite de quoi
+ *  reconnaitre CE lauf-ci, et l ancre du tour suivant retrouve son propre
+ *  geste au lieu d en poser un second. */
+const GRUND = (was, anker = null) =>
+  `${MARKE} ${was} — Nachweis der Funktion (BE-Lauf statistiker Los 2${anker ? ` · ${anker}` : ""})`;
 
 /** Les pictogrammes des sections. Ils ne passent pas par `tt()`. */
 const SEK = {
@@ -432,8 +438,32 @@ const frageLesen = (page) => page.evaluate(() => {
     zeichen: nu((b.querySelector(".modal-h .antrag-ic") || {}).innerText),
     text: nu((b.querySelector(".frage-t") || {}).innerText),
     details: nu((b.querySelector(".frage-det") || {}).innerText) || null,
-    hatEingabe: !!b.querySelector(".frage-voll"),
-    knoepfe: [...b.querySelectorAll(".m-actions button")].map((x) => ({ text: nu(x.innerText), klassen: x.className, aus: !!x.disabled })),
+    // DEUX CHAMPS PORTENT LA MEME CLASSE `.frage-voll`, ET LES CONFONDRE
+    // ECRIRAIT LE MOTIF DANS LA CASE DU MOT DE SECURITE (Bestaetigen.jsx,
+    // blocs `eingabe` puis `wort`). Le discriminateur est STRUCTUREL, donc
+    // vrai dans les six langues de la maison : le champ du MOT est toujours
+    // un `input` porteur de `autocapitalize="characters"`, et son
+    // `placeholder` EST le mot a taper ; le champ du MOTIF est un
+    // `textarea` (quand `eingabe.mehrzeilig`), ou un `input` SANS cet
+    // attribut. Dans le DOM, le bloc du motif vient TOUJOURS avant celui du
+    // mot — mais on ne s appuie pas sur cet ordre, on lit l attribut.
+    ...(() => {
+      const felder = [...b.querySelectorAll(".frage-voll")];
+      const istWort = (el) => el.tagName === "INPUT"
+        && String(el.getAttribute("autocapitalize") || "").toLowerCase() === "characters";
+      const grundFeld = felder.find((el) => !istWort(el)) || null;
+      const wortFeld = felder.find(istWort) || null;
+      return {
+        // `hatEingabe` garde son nom et RESSERRE son sens : « la boite
+        // reclame un MOTIF ». Une boite qui n exige qu un mot ne compte plus
+        // pour un motif — c est ce faux positif qui aurait fait ecrire le
+        // grund dans la case du mot, puis accuser le bouton de rester ferme.
+        hatEingabe: !!grundFeld,
+        grundFeld: grundFeld ? { tag: grundFeld.tagName.toLowerCase(), label: nu(grundFeld.getAttribute("aria-label")), leer: !String(grundFeld.value || "").trim() } : null,
+        wortFeld: wortFeld ? { verlangt: nu(wortFeld.getAttribute("placeholder")), leer: !String(wortFeld.value || "").trim() } : null,
+      };
+    })(),
+    knoepfe: [...b.querySelectorAll(".m-actions button")].map((x) => ({ text: nu(x.innerText), klassen: x.className, aus: !!x.disabled, titel: nu(x.getAttribute("title")) || null })),
     ganz: nu(b.innerText).slice(0, 500),
   };
 });
@@ -466,33 +496,80 @@ async function keineFrageOffen(page) {
 const frageAbwarten = (page, sekunden = 10) =>
   warteBis(() => frageLesen(page), (f) => !!f, { sekunden, pas: 300 });
 
-/** Confirme la boite ouverte, motif pose d abord quand elle en demande un.
+/** Confirme la boite ouverte, APRES avoir rempli tout ce qu elle reclame.
  *  Le bouton de confirmation est `.m-actions button.btn-prim` — une CLASSE ;
  *  son libelle change a chaque geste et se traduit. On mesure l EFFET du
- *  clic (la boite se referme), jamais le clic. */
+ *  clic (la boite se referme), jamais le clic.
+ *
+ *  DEUX CHAMPS PEUVENT COEXISTER (Bestaetigen.jsx : `frei` exige a la fois
+ *  `wortStimmt(wort, …)` ET `textOk`). Le remplisseur les traite donc tous
+ *  les deux, chacun par son setter natif de prototype suivi d un `input` qui
+ *  bouillonne — ces champs sont CONTROLES par React, poser `.value` ne se
+ *  voit pas. Le mot de securite se relit dans le `placeholder` du champ, qui
+ *  EST le mot (`placeholder={wort}`) : on ne le devine jamais, et quand il
+ *  manque on le dit au lieu de taper au hasard.
+ *
+ *  ON NE CONTOURNE PAS LE CHAMP. Si le bouton reste ferme apres que tout ce
+ *  qui est visible a ete rempli, c est un FAIT : on rend le motif avec le
+ *  champ encore vide et le TITRE du bouton (Bestaetigen.jsx nomme la cause
+ *  dans `title`), et la recette ne force ni le clic ni la porte du magasin. */
 async function frageBestaetigen(page, grund = null) {
   const f = await frageLesen(page);
   if (!f) return { ok: false, grund: "aucune boite de question n est ouverte (.frage-box absent)" };
-  if (f.hatEingabe) {
-    if (!grund) return { ok: false, frage: f, grund: "la boite exige un motif et la recette n en a pas fourni" };
+  if (f.hatEingabe && !grund) {
+    return { ok: false, frage: f, grund: "la boite exige un motif et la recette n en a pas fourni" };
+  }
+  if (f.hatEingabe || f.wortFeld) {
     const pose = await page.evaluate((gr) => {
-      const el = document.querySelector(".frage-box .frage-voll");
-      if (!el) return false;
-      const proto = el.tagName === "TEXTAREA" ? window.HTMLTextAreaElement.prototype : window.HTMLInputElement.prototype;
-      Object.getOwnPropertyDescriptor(proto, "value").set.call(el, gr);
-      el.dispatchEvent(new Event("input", { bubbles: true }));
-      el.dispatchEvent(new Event("change", { bubbles: true }));
-      return true;
-    }, grund);
-    if (!pose) return { ok: false, frage: f, grund: "le champ de motif (.frage-voll) est introuvable dans la boite" };
+      const nu = (s) => String(s || "").replace(/\s+/g, " ").trim();
+      const b = document.querySelector(".frage-box");
+      if (!b) return { ok: false, grund: "la boite a disparu avant que la recette ait pu la remplir" };
+      const setzen = (el, wert) => {
+        const proto = el.tagName === "TEXTAREA" ? window.HTMLTextAreaElement.prototype : window.HTMLInputElement.prototype;
+        el.scrollIntoView({ block: "center", behavior: "instant" });
+        el.focus();
+        Object.getOwnPropertyDescriptor(proto, "value").set.call(el, wert);
+        el.dispatchEvent(new Event("input", { bubbles: true }));
+        el.dispatchEvent(new Event("change", { bubbles: true }));
+        return el.value;
+      };
+      const felder = [...b.querySelectorAll(".frage-voll")];
+      const istWort = (el) => el.tagName === "INPUT"
+        && String(el.getAttribute("autocapitalize") || "").toLowerCase() === "characters";
+      const grundFeld = felder.find((el) => !istWort(el)) || null;
+      const wortFeld = felder.find(istWort) || null;
+      const getan = {};
+      if (grundFeld) getan.grund = setzen(grundFeld, gr);
+      if (wortFeld) {
+        const wort = nu(wortFeld.getAttribute("placeholder"));
+        if (!wort) {
+          return { ok: false, grund: "la boite exige un mot de securite mais ne le montre nulle part (placeholder vide) : la recette ne le devine pas et ne force pas le bouton" };
+        }
+        getan.wort = setzen(wortFeld, wort);
+      }
+      return { ok: true, getan, felder: felder.length };
+    }, grund == null ? "" : String(grund));
+    if (!pose.ok) return { ok: false, frage: f, grund: pose.grund };
     await warten(350);
   }
   const klick = await page.evaluate(() => {
-    const b = document.querySelector(".frage-box .m-actions button.btn-prim");
+    const nu = (s) => String(s || "").replace(/\s+/g, " ").trim();
+    const kasten = document.querySelector(".frage-box");
+    const b = kasten && kasten.querySelector(".m-actions button.btn-prim");
     if (!b) return { ok: false, grund: "le bouton de confirmation (.btn-prim) est absent de la boite" };
-    if (b.disabled) return { ok: false, grund: "le bouton de confirmation de la boite reste ferme : un champ obligatoire n est pas rempli" };
+    if (b.disabled || b.getAttribute("aria-disabled") === "true") {
+      const leer = [...kasten.querySelectorAll(".frage-voll")]
+        .filter((el) => !String(el.value || "").trim())
+        .map((el) => (el.tagName === "INPUT" && String(el.getAttribute("autocapitalize") || "").toLowerCase() === "characters"
+          ? "le mot de securite" : "le motif obligatoire"));
+      return { ok: false, knopfZu: true,
+        grund: "le bouton de confirmation de la boite reste FERME apres que la recette a rempli tout ce que la boite montre"
+          + (leer.length ? ` : ${[...new Set(leer)].join(" et ")} reste vide a l ecran` : " : tous les champs visibles portent une valeur")
+          + ` — le bouton dit « ${nu(b.getAttribute("title")) || "(aucun titre)"} ». La recette ne force pas un clic sur un bouton ferme` };
+    }
+    b.scrollIntoView({ block: "center", behavior: "instant" });
     b.click();
-    return { ok: true };
+    return { ok: true, libelle: nu(b.innerText) };
   });
   if (!klick.ok) return { ...klick, frage: f };
   const zu = await warteBis(() => frageLesen(page), (x) => !x, { sekunden: 20, pas: 300 });
@@ -2377,7 +2454,7 @@ export const GESTE = {
 
     // 3. LE GESTE COMPLET, pour le jour ou la porte s ouvre.
     const neuerText = `${karte.massnahme} · korrigiert`;
-    const grundText = GRUND(`Korrektur des Vorschlags ${tag}`);
+    const grundText = GRUND(`Korrektur des Vorschlags ${tag}`, "statistiker-entscheidung-korrigieren");
     const verlaufVorher = karte.verlauf.length;
 
     const klick = await page.evaluate((m) => {
@@ -2831,7 +2908,7 @@ export const GESTE = {
       return await zurueckgeben("FAIL", { vorbedingung, frage: f },
         "la boite du retour au standard ne demande aucun motif, alors que la porte l exige (modules/statistik/entscheidungen.js, grep `braucht einen Grund` dans `async zuruecksetzen(`)");
     }
-    const grundText = GRUND(`Wirtschafts-Regeln auf Standard ${tag}`);
+    const grundText = GRUND(`Wirtschafts-Regeln auf Standard ${tag}`, "statistiker-wirtschaftsregeln-reset");
     const ja = await frageBestaetigen(page, grundText);
     if (!ja.ok) {
       await frageAbbrechen(page);
@@ -3169,7 +3246,7 @@ export const GESTE = {
           ? `la saisie a ete refusee avant toute question : l ecran dit « ${t} » — la validation du formulaire a parle, pas la porte`
           : "« ✏ Korrektur speichern » n a ouvert AUCUNE boite « Grund der Korrektur? (Pflicht) » et l ecran n a rien dit : le motif obligatoire de la fiche n est pas demande, alors que la porte l exige des qu il y a un `id` et un `drole`" };
     }
-    const grundText = GRUND(`Korrektur des Betrags ${tag}`);
+    const grundText = GRUND(`Korrektur des Betrags ${tag}`, "statistiker-eigene-kosten-korrigieren");
     const ja = await frageBestaetigen(page, grundText);
     if (!ja.ok) { await frageAbbrechen(page); return { statut: "FAIL", lu: { vorbedingung, karte, frage: boite.letzte }, grund: ja.grund }; }
 

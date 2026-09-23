@@ -219,7 +219,15 @@ const BS_MANUELL = baustelleName("B02");
 const LZ_VON = "2026-10-01";
 const LZ_BIS = "2026-10-07";
 
-const GRUND = (was) => `BE-Lauf statistiker Los 1 · ${was} · Nachweis der Funktion`;
+/** LA MARQUE DU LOT. Le motif n est pas une formalite a remplir : c est la
+ *  TRACE que ce lot laisse dans le Verlauf et sur les cartes. Elle porte le
+ *  lot (« BE-ST1 »), l ancre jouee et le jour de la campagne — de sorte qu au
+ *  tour suivant une recette RECONNAISSE son propre geste au lieu d en poser un
+ *  second (idempotence des lots BE). */
+const LOS_MARKE = "BE-ST1";
+const GRUND = (was, anker = null) =>
+  `${LOS_MARKE} · statistiker Los 1${anker ? " · " + anker : ""} · ${was}`
+  + ` · ${STANDARD_TAG} · Nachweis der Funktion`;
 
 /** L ETAT DU LOT, d une ancre a l autre du MEME lauf.
  *  `kostenmodell` retient la ligne du 🧮 KOSTEN-INVENTAR que ce lot a reglee :
@@ -290,15 +298,43 @@ async function anfangLot(page) {
 // ------------------------------------------------------------
 /** Ce que la boite ouverte DIT : son titre, son texte, son champ de motif et
  *  ses deux boutons. `null` quand aucune boite n est ouverte. */
+//  DEUX CHAMPS PORTENT LA MEME CLASSE `.frage-voll`, ET ILS NE VEULENT PAS LA
+//  MEME CHOSE (Bestaetigen.jsx, blocs `eingabe` puis `wort`) :
+//    · LE MOTIF  : `textarea.inp.frage-voll` quand `eingabe.mehrzeilig`, sinon
+//      un `input.inp.frage-voll` SANS `autocapitalize` ;
+//    · LE MOT    : toujours un `input.inp.frage-voll` AVEC
+//      `autocapitalize="characters"`, `autocomplete="off"`, `spellcheck="false"`
+//      et `placeholder` = le mot a retaper.
+//  On ne juge donc ni sur l ordre seul, ni sur le libelle (qui passe par `tt()`
+//  et parle six langues) : le discriminateur est STRUCTUREL — balise + attribut.
+//  L ordre du DOM (le motif vient toujours avant le mot) ne sert que de
+//  garde-fou : il confirme la lecture, il ne la decide pas.
+/** Ce que la boite ouverte DIT : son titre, son texte, ses DEUX champs
+ *  possibles (motif et mot) et ses deux boutons. `null` quand aucune boite
+ *  n est ouverte. */
 const frageLesen = (page) => page.evaluate(() => {
   const nu = (s) => String(s || "").replace(/\s+/g, " ").trim();
   const b = document.querySelector(".modal.frage-box") || document.querySelector(".modal-bg .frage-box");
   if (!b) return null;
+  const art = (el) => (el.tagName === "TEXTAREA" ? "grund"
+    : String(el.getAttribute("autocapitalize") || "").toLowerCase() === "characters" ? "wort" : "grund");
+  const felder = [...b.querySelectorAll(".frage-voll")].map((el, i) => ({
+    i, art: art(el), tag: el.tagName.toLowerCase(),
+    label: nu(el.getAttribute("aria-label")), platzhalter: nu(el.getAttribute("placeholder")),
+    wert: String(el.value || ""),
+  }));
+  const grundFeld = felder.find((f) => f.art === "grund") || null;
+  const wortFeld = felder.find((f) => f.art === "wort") || null;
   return {
     titel: nu((b.querySelector(".modal-h b") || {}).innerText),
     text: nu((b.querySelector(".frage-t") || {}).innerText),
     details: nu((b.querySelector(".frage-det") || {}).innerText) || null,
-    hatEingabe: !!b.querySelector(".frage-voll"),
+    // `hatEingabe` garde son sens d avant pour les ancres qui le lisent comme
+    // verdict (« la boite ne demande AUCUN motif ») : il ne vaut VRAI que pour
+    // le champ du MOTIF, jamais pour celui du mot.
+    hatEingabe: !!grundFeld,
+    hatWort: !!wortFeld,
+    grundFeld, wortFeld, felder,
     knoepfe: [...b.querySelectorAll(".m-actions button")].map((x) => ({ text: nu(x.innerText), klassen: x.className, aus: !!x.disabled })),
     ganz: nu(b.innerText).slice(0, 500),
   };
@@ -309,38 +345,89 @@ const frageLesen = (page) => page.evaluate(() => {
 const frageAbwarten = (page, sekunden = 8) =>
   warteBis(() => frageLesen(page), (f) => !!f, { sekunden, pas: 300 });
 
-/** Confirme la boite ouverte, en posant d abord le motif quand elle en
- *  demande un. Le bouton de confirmation est `.m-actions button.btn-prim` —
- *  une CLASSE ; son libelle, lui, change a chaque geste et se traduit. */
+/** POSE UNE VALEUR DANS UN CHAMP CONTROLE PAR REACT. Ecrire `.value` ne suffit
+ *  pas : React garde sa propre copie et l ecrase au rendu suivant, si bien que
+ *  le bouton resterait ferme sur un champ qui a pourtant l air rempli. On passe
+ *  donc par le setter natif du prototype, puis on emet un `input` qui bouillonne
+ *  — c est le geste de `feldSetzen` (scripts/v10/schirm/proben/_rz-el-gemeinsam.mjs).
+ *  `art` vaut « grund » ou « wort » ; rend `true`, ou la raison du refus. */
+const feldFuellen = (page, art, wert) => page.evaluate(({ art, wert }) => {
+  const quelle = (el) => (el.tagName === "TEXTAREA" ? "grund"
+    : String(el.getAttribute("autocapitalize") || "").toLowerCase() === "characters" ? "wort" : "grund");
+  const alle = [...document.querySelectorAll(".frage-box .frage-voll")];
+  if (!alle.length) return "aucun champ .frage-voll dans la boite";
+  const el = alle.find((x) => quelle(x) === art);
+  if (!el) return `aucun champ de type « ${art} » parmi les ${alle.length} champ(s) de la boite`;
+  const proto = el.tagName === "TEXTAREA" ? window.HTMLTextAreaElement.prototype : window.HTMLInputElement.prototype;
+  const setter = Object.getOwnPropertyDescriptor(proto, "value").set;
+  el.focus();
+  setter.call(el, String(wert));
+  el.dispatchEvent(new Event("input", { bubbles: true }));
+  el.dispatchEvent(new Event("change", { bubbles: true }));
+  return el.value === String(wert) ? true : `le champ « ${art} » a refuse la valeur (il porte « ${el.value} »)`;
+}, { art, wert });
+
+/** Confirme la boite ouverte, en posant d abord tout ce qu elle demande — le
+ *  motif, et le mot a retaper quand elle en garde un. Le bouton de confirmation
+ *  est `.m-actions button.btn-prim` — une CLASSE ; son libelle, lui, change a
+ *  chaque geste et se traduit. */
 async function frageBestaetigen(page, grund = null) {
   const f = await frageLesen(page);
   if (!f) return { ok: false, grund: "aucune boite de question n est ouverte (.frage-box absent)" };
+  // 23.09.2026 — LES BOITES DES GESTES DESTRUCTEURS EXIGENT UN MOTIF.
+  // Le remplisseur sert desormais les DEUX champs possibles, et n abandonne
+  // qu apres avoir rempli tout ce que la boite demande : un bouton reste
+  // ferme APRES ca est un FAIT de l application, pas un manque de la recette.
+  const gefuellt = { grund: false, wort: false };
   if (f.hatEingabe) {
     if (!grund) return { ok: false, grund: "la boite exige un motif et la recette n en a pas fourni", frage: f };
-    const pose = await page.evaluate((g) => {
-      const el = document.querySelector(".frage-box .frage-voll");
-      if (!el) return false;
-      const proto = el.tagName === "TEXTAREA" ? window.HTMLTextAreaElement.prototype : window.HTMLInputElement.prototype;
-      const setter = Object.getOwnPropertyDescriptor(proto, "value").set;
-      el.focus(); setter.call(el, g);
-      el.dispatchEvent(new Event("input", { bubbles: true }));
-      el.dispatchEvent(new Event("change", { bubbles: true }));
-      return true;
-    }, grund);
-    if (!pose) return { ok: false, grund: "le champ de motif (.frage-voll) est introuvable dans la boite", frage: f };
+    const pose = await feldFuellen(page, "grund", grund);
+    if (pose !== true) {
+      return { ok: false, frage: f,
+        grund: `le champ du MOTIF (textarea.frage-voll, ou input.frage-voll sans autocapitalize="characters")`
+          + ` est introuvable dans la boite « ${f.titel} » : ${pose}` };
+    }
+    gefuellt.grund = true;
+    await warten(350);
+  }
+  // LE MOT SE RETAPE TEL QUE LA BOITE LE DONNE. `wortStimmt` (src/lib/frage.js)
+  // le compare au `placeholder` du champ, qui EST le mot : on ne l ecrit donc
+  // jamais en dur ici — « ZURÜCKSETZEN » ou « LÖSCHEN » sont des mots de
+  // l application, pas de la recette.
+  if (f.hatWort) {
+    const wort = (f.wortFeld && f.wortFeld.platzhalter) || "";
+    if (!wort) {
+      return { ok: false, frage: f,
+        grund: `la boite « ${f.titel} » demande un mot a retaper mais son champ ne porte aucun placeholder :`
+          + " la recette n a aucun moyen de connaitre le mot sans lire un libelle traduit" };
+    }
+    const pose = await feldFuellen(page, "wort", wort);
+    if (pose !== true) return { ok: false, frage: f, grund: `le champ du MOT est introuvable dans la boite « ${f.titel} » : ${pose}` };
+    gefuellt.wort = true;
     await warten(350);
   }
   const klick = await page.evaluate(() => {
+    const nu = (s) => String(s || "").replace(/\s+/g, " ").trim();
     const b = document.querySelector(".frage-box .m-actions button.btn-prim");
     if (!b) return { ok: false, grund: "le bouton de confirmation (.btn-prim) est absent de la boite" };
-    if (b.disabled) return { ok: false, grund: `le bouton de confirmation reste ferme : « ${b.title || "sans motif donne"} »` };
+    if (b.disabled) {
+      const art = (el) => (el.tagName === "TEXTAREA" ? "grund"
+        : String(el.getAttribute("autocapitalize") || "").toLowerCase() === "characters" ? "wort" : "grund");
+      const leer = [...document.querySelectorAll(".frage-box .frage-voll")]
+        .filter((el) => !String(el.value || "").trim())
+        .map((el) => (art(el) === "wort" ? "le mot a retaper" : "le motif"));
+      return { ok: false, leer,
+        grund: `le bouton de confirmation « ${nu(b.innerText)} » reste FERME apres remplissage`
+          + ` — il dit « ${b.title || "sans titre"} »`
+          + (leer.length ? ` ; champ(s) encore vide(s) : ${leer.join(", ")}` : " ; aucun champ de la boite n est vide") };
+    }
     b.click();
     return { ok: true };
   });
-  if (!klick.ok) return { ...klick, frage: f };
+  if (!klick.ok) return { ...klick, frage: f, gefuellt };
   // On mesure l EFFET du clic : la boite s est-elle refermee ?
   const zu = await warteBis(() => frageLesen(page), (x) => !x, { sekunden: 20, pas: 300 });
-  return { ok: true, frage: f, geschlossen: zu.ok };
+  return { ok: true, frage: f, gefuellt, geschlossen: zu.ok };
 }
 
 /** Referme une boite restee ouverte (nettoyage apres un refus de la recette).
@@ -511,7 +598,10 @@ async function standardVorbereiten(page, inventar) {
   if (!boite.ok) {
     return { ok: false, grund: "le reglage preparatoire n a ouvert aucune boite de confirmation" };
   }
-  const ja = await frageBestaetigen(page);
+  // Le motif part MEME quand la boite n en demande pas : `frageBestaetigen` ne
+  // le pose que si le champ existe, et le jour ou cette boite-la en gagne un,
+  // la recette ne rougit pas pour un manque qui serait le sien.
+  const ja = await frageBestaetigen(page, GRUND("Kostenmodell für die Prüfung vorbereiten", "Vorbereitung"));
   if (!ja.ok) { await frageAbbrechen(page); return { ok: false, grund: ja.grund }; }
   const da = await warteBis(async () => zeileNachKategorie(await inventarLesen(page), ziel.kategorie),
     (z) => !!z && z.wahl === neueWirkung && z.standardKnopf, { sekunden: 45 });
@@ -1242,7 +1332,7 @@ async function positionEntfernen(page, o, bezeichnung) {
   if (!klick.ok) return klick;
   const boite = await frageAbwarten(page);
   if (!boite.ok) return { ok: false, grund: "la boite de suppression ne s est pas ouverte" };
-  const ja = await frageBestaetigen(page, GRUND("Aufräumen der Prüfposition"));
+  const ja = await frageBestaetigen(page, GRUND("Aufräumen der Prüfposition", "Vorbereitung"));
   if (!ja.ok) { await frageAbbrechen(page); return { ok: false, grund: ja.grund }; }
   const weg = await warteBis(() => karteVon(page, SEK.eigene, bezeichnung), (x) => !x.karte, { sekunden: 45 });
   return { ok: weg.ok, grund: weg.ok ? undefined : `la position « ${bezeichnung} » est encore dans 📋 EIGENE KOSTEN 45 s apres « Löschen »` };
@@ -1437,7 +1527,7 @@ async function zeitraumEntfernen(page, o, nr) {
   if (!klick.ok) return { ok: false, grund: `le bouton ↩ de la ligne ${nr} est hors d atteinte : ${klick.grund}` };
   const boite = await frageAbwarten(page);
   if (!boite.ok) return { ok: false, grund: `la boite de « zurücksetzen » ne s est pas ouverte sur la ligne ${nr} pendant le nettoyage` };
-  const ja = await frageBestaetigen(page, GRUND("Prüfzeitraum wieder entfernen"));
+  const ja = await frageBestaetigen(page, GRUND("Prüfzeitraum wieder entfernen", "Vorbereitung"));
   if (!ja.ok) { await frageAbbrechen(page); return { ok: false, grund: ja.grund }; }
   const weg = await warteBis(() => rechnungZeile(page, nr),
     (x) => !!x.zeile && /slate/.test(x.zeile.statusKlassen), { sekunden: 60, pas: 1000 });
@@ -1701,7 +1791,11 @@ export const GESTE = {
         grund: "le changement de Wirkung n a ouvert AUCUNE boite de confirmation : ce selecteur deplace des milliers"
           + " d euros sur un `onChange` (ancre : `grep -n \"const aendern = async\" src/modules/statistik/components/KostenInventar.jsx`)" };
     }
-    const ja = await frageBestaetigen(page);
+    // « Kostenmodell ändern? » ne demande aucun motif aujourd hui (ancre :
+    // `grep -n "titel: tt(\"Kostenmodell ändern?\")" src/modules/statistik/components/KostenInventar.jsx`).
+    // On en donne un quand meme : le champ, s il arrive, sera rempli, et la
+    // marque du lot entre au Verlauf des maintenant si la boite le porte.
+    const ja = await frageBestaetigen(page, GRUND("Wirkung einer Kategorie ändern", "statistiker-kostenmodell-aendern"));
     if (!ja.ok) { await frageAbbrechen(page); return { statut: "FAIL", lu: { ziel, neueWirkung, frage: boite.letzte }, grund: ja.grund }; }
 
     // ON RELIT PAR LA CATEGORIE, PAS PAR L INDEX : le tri est par montant
@@ -1767,7 +1861,7 @@ export const GESTE = {
         const bh = await frageAbwarten(page);
         if (!bh.ok) heim.grund = "« ↺ Standard » n a ouvert aucune boite de confirmation pendant la remise en etat";
         else {
-          const jh = await frageBestaetigen(page, GRUND("Prüfeinstellung wieder auf Standard"));
+          const jh = await frageBestaetigen(page, GRUND("Prüfeinstellung wieder auf Standard", "statistiker-kostenmodell-aendern"));
           if (!jh.ok) { await frageAbbrechen(page); heim.grund = jh.grund; }
           else {
             const zurueck = await warteBis(async () => zeileNachKategorie(await inventarLesen(page), ziel.kategorie),
@@ -1900,7 +1994,7 @@ export const GESTE = {
     // `grep -n "eingabe: { label: tt(\"Grund (Pflicht)\")" src/modules/statistik/components/KostenInventar.jsx`).
     // Sans motif, `frageBestaetigen` refusait le bouton ferme et l ancre
     // rougissait pour un defaut de RECETTE, pas d application.
-    const ja = await frageBestaetigen(page, GRUND("Kostenmodell auf Standard zurücksetzen"));
+    const ja = await frageBestaetigen(page, GRUND("Kostenmodell auf Standard zurücksetzen", "statistiker-kostenmodell-standard"));
     if (!ja.ok) { await frageAbbrechen(page); return { statut: "FAIL", lu: { ziel, frage: boite.letzte }, grund: ja.grund }; }
 
     const posiert = await warteBis(async () => zeileNachKategorie(await inventarLesen(page), ziel.kategorie),
@@ -2361,7 +2455,9 @@ export const GESTE = {
       return { statut: "FAIL", lu: { leiste },
         grund: "« Alle Vorschläge annehmen » n a ouvert aucune boite de confirmation" };
     }
-    const ja = await frageBestaetigen(page);
+    // « Alle offenen Vorschläge übernehmen? » n a pas de champ aujourd hui ;
+    // le motif voyage tout de meme, pour la meme raison qu au-dessus.
+    const ja = await frageBestaetigen(page, GRUND("Alle offenen Vorschläge übernehmen", "statistiker-alle-annehmen"));
     if (!ja.ok) { await frageAbbrechen(page); return { statut: "FAIL", lu: { frage: boite.letzte }, grund: ja.grund }; }
 
     // Le geste boucle position par position : chacune ecrit sa cle et sa
@@ -2622,7 +2718,7 @@ export const GESTE = {
         grund: "la boite de « Ablehnen → pauschal » ne demande AUCUN motif : la fiche et la porte l exigent tous deux"
           + " (ancre : `grep -n \"async zuordnungenEntscheiden\" src/modules/statistik/repository.js`)" };
     }
-    const ja = await frageBestaetigen(page, GRUND("Auswahl ablehnen → Pauschal-Umlage"));
+    const ja = await frageBestaetigen(page, GRUND("Auswahl ablehnen → Pauschal-Umlage", "statistiker-masse-ablehnen"));
     if (!ja.ok) { await frageAbbrechen(page); await karteWaehlen(page, POS_MASSE, false); return { statut: "FAIL", lu: { frage: boite.letzte }, grund: ja.grund }; }
 
     const abgelehnt = await warteBis(
@@ -3026,7 +3122,7 @@ export const GESTE = {
         grund: "la boite de « Alle Zuordnungen zurücksetzen » ne demande AUCUN motif : la fiche et la porte l exigent"
           + " (ancre : `grep -n \"zuordnungenZuruecksetzen\" src/modules/statistik/repository.js`)" });
     }
-    const ja = await frageBestaetigen(page, GRUND("Alle Zuordnungen zurücksetzen"));
+    const ja = await frageBestaetigen(page, GRUND("Alle Zuordnungen zurücksetzen", "statistiker-alle-zuruecksetzen"));
     if (!ja.ok) { await frageAbbrechen(page); return schluss({ statut: "FAIL", lu: { frage: boite.letzte }, grund: ja.grund }); }
 
     const geleert = await warteBis(
@@ -3523,7 +3619,7 @@ export const GESTE = {
     let frage = null;
     if (boite.ok) {
       frage = boite.letzte;
-      const ja = await frageBestaetigen(page, GRUND("Leistungszeitraum auf Oktober korrigieren"));
+      const ja = await frageBestaetigen(page, GRUND("Leistungszeitraum auf Oktober korrigieren", "statistiker-leistungszeitraum"));
       if (!ja.ok) { await frageAbbrechen(page); return schluss({ statut: "FAIL", lu: { ziel, uebernehmen, frage }, grund: ja.grund }); }
     }
 
@@ -3674,7 +3770,7 @@ export const GESTE = {
     if (!k.ok) return schluss({ statut: "BLOCKED", lu: { kand }, grund: `la periode preparatoire ne se confirme pas : ${k.grund}` });
     const bo = await frageAbwarten(page, 5);
     if (bo.ok) {
-      const j = await frageBestaetigen(page, GRUND("Leistungszeitraum für den Nachweis setzen"));
+      const j = await frageBestaetigen(page, GRUND("Leistungszeitraum für den Nachweis setzen", "statistiker-leistungszeitraum-reset"));
       if (!j.ok) { await frageAbbrechen(page); return schluss({ statut: "BLOCKED", lu: { kand }, grund: j.grund }); }
     }
     const da = await warteBis(() => rechnungZeile(page, kand.nr),
@@ -3707,7 +3803,7 @@ export const GESTE = {
         grund: "la boite de « Leistungszeitraum zurücksetzen » ne demande AUCUN motif : la fiche et la porte l exigent"
           + " (ancre : `grep -n \"async rechnungZeitraumZuruecksetzen\" src/modules/statistik/repository.js`)" });
     }
-    const ja = await frageBestaetigen(page, GRUND("Leistungszeitraum zurücksetzen"));
+    const ja = await frageBestaetigen(page, GRUND("Leistungszeitraum zurücksetzen", "statistiker-leistungszeitraum-reset"));
     if (!ja.ok) { await frageAbbrechen(page); return schluss({ statut: "FAIL", lu: { nr, frage: boite.letzte }, grund: ja.grund }); }
 
     const zurueck = await warteBis(() => rechnungZeile(page, nr),

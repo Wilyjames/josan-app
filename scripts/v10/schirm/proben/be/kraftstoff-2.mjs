@@ -300,19 +300,84 @@ async function toastsWort(page) {
 //  c est la que se perdent les faux verts. On mesure l EFFET du clic (la
 //  boite se referme), jamais le clic.
 // ============================================================
+//  DEUX CHAMPS PORTENT LA MEME CLASSE `.frage-voll`, et les confondre remplit
+//  le mauvais en silence. Le discriminateur ne depend d AUCUNE langue (la
+//  maison en parle six) et ne regarde aucun libelle, qui passe tout entier par
+//  `tt()` :
+//   · le champ du MOTIF est un `textarea` quand `eingabe.mehrzeilig`, sinon un
+//     `input` SANS `autocapitalize` (Bestaetigen.jsx l.104-112) ;
+//   · le champ du MOT est TOUJOURS un `input` AVEC
+//     `autocapitalize="characters"` (l.120-124), et son `placeholder` EST le
+//     mot a taper : on lit donc le mot dans le DOM, jamais dans la phrase
+//     traduite « Zum Bestätigen dieses Wort eingeben: » ;
+//   · dans le DOM, le bloc du motif vient TOUJOURS avant celui du mot.
 const frageLesen = (page) => page.evaluate(() => {
   const m = document.querySelector(".modal.frage-box");
   if (!m) return null;
   const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+  const istWort = (el) => el.tagName === "INPUT"
+    && String(el.getAttribute("autocapitalize") || "").toLowerCase() === "characters";
+  const felder = [...m.querySelectorAll(".frage-voll")];
+  const grundFeld = felder.find((e) => !istWort(e)) || null;
+  const wortFeld = felder.find((e) => istWort(e)) || null;
   const ok = m.querySelector(".m-actions .btn-prim");
   return {
     txt: n(m.innerText).slice(0, 700),
     details: n((m.querySelector(".frage-det") || {}).innerText),
-    hatEingabe: !!m.querySelector(".frage-voll"),
+    // `hatEingabe` a toujours voulu dire « cette boite reclame un MOTIF » :
+    // il ne compte plus un champ de mot pour un champ de texte.
+    hatEingabe: !!grundFeld,
+    grundLabel: grundFeld ? n(grundFeld.getAttribute("aria-label")) : null,
+    grundMehrzeilig: grundFeld ? grundFeld.tagName === "TEXTAREA" : null,
+    grundLeer: grundFeld ? !String(grundFeld.value || "").trim() : null,
+    hatWort: !!wortFeld,
+    wort: wortFeld ? String(wortFeld.placeholder || "") : null,
+    wortLeer: wortFeld ? !String(wortFeld.value || "").trim() : null,
     okOffen: !!ok && !ok.disabled,
     okLabel: ok ? n(ok.innerText) : null,
+    // Le bouton ferme DIT ce qui manque (Bestaetigen.jsx l.146-149) : c est la
+    // phrase que le rapport doit porter, pas une supposition de la recette.
+    okTitel: ok ? n(ok.getAttribute("title")) : null,
   };
 });
+
+/** Remplit TOUT ce que la boite demande : le motif — qui porte la marque du
+ *  lot — et, quand elle garde AUSSI un mot, le mot lui-meme, lu dans le
+ *  `placeholder` de son champ.
+ *
+ *  Ces champs sont CONTROLES par React : poser `.value` ne suffit pas, la vue
+ *  ne le verrait jamais et le bouton resterait ferme. On passe par le setter
+ *  natif du prototype puis un `input` qui bouillonne — le geste de
+ *  `feldSetzen` (_rz-el-gemeinsam.mjs l.177-199). */
+const frageFuellen = (page, text) => page.evaluate((t) => {
+  const m = document.querySelector(".modal.frage-box");
+  if (!m) return { ok: false, grund: "la boite n est plus a l ecran" };
+  const istWort = (el) => el.tagName === "INPUT"
+    && String(el.getAttribute("autocapitalize") || "").toLowerCase() === "characters";
+  const schreiben = (el, wert) => {
+    const proto = el.tagName === "TEXTAREA" ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
+    el.focus();
+    Object.getOwnPropertyDescriptor(proto, "value").set.call(el, String(wert));
+    el.dispatchEvent(new Event("input", { bubbles: true }));
+    el.dispatchEvent(new Event("change", { bubbles: true }));
+  };
+  const felder = [...m.querySelectorAll(".frage-voll")];
+  const grundFeld = felder.find((e) => !istWort(e)) || null;
+  const wortFeld = felder.find((e) => istWort(e)) || null;
+  if (!grundFeld && !wortFeld)
+    return { ok: false, grund: "la boite ne porte aucun champ `.frage-voll`" };
+  const gesetzt = {};
+  if (grundFeld) { schreiben(grundFeld, t || ""); gesetzt.grund = String(grundFeld.value || ""); }
+  if (wortFeld) {
+    const wort = String(wortFeld.placeholder || "");
+    if (!wort)
+      return { ok: false, grund: "la boite garde un champ de MOT dont le `placeholder` est vide :"
+        + " le mot a taper n est lisible nulle part sans passer par un libelle traduit" };
+    schreiben(wortFeld, wort);
+    gesetzt.wort = String(wortFeld.value || "");
+  }
+  return { ok: true, ...gesetzt };
+}, text);
 
 /** Attend la boite et rend ce qu elle dit, sans rien confirmer. */
 async function frageAbwarten(page, sekunden = 15) {
@@ -338,23 +403,20 @@ async function frageAbbrechen(page) {
   return false;
 }
 
-/** Ecrit `text` si la boite demande une saisie, puis CONFIRME, et attend que
- *  la boite se referme. */
+/** Ecrit le motif ET le mot si la boite les demande, puis CONFIRME, et attend
+ *  que la boite se referme.
+ *
+ *  ON NE CONTOURNE JAMAIS LE CHAMP. Si le bouton reste ferme APRES qu on a
+ *  rempli tout ce que la boite reclame, c est un FAIT : on le dit, en nommant
+ *  le champ reste vide et le titre du bouton ferme. On ne clique pas un bouton
+ *  `disabled`, et on n appelle pas la porte du magasin par-dessus l ecran. */
 async function frageBestaetigen(page, { text = null, sekunden = 15 } = {}) {
   const boite = await frageAbwarten(page, sekunden);
   if (!boite) return { ok: false, grund: "la boite de la maison (.modal.frage-box) ne s est pas ouverte" };
   const fin = Date.now() + sekunden * 1000;
-  if (boite.hatEingabe) {
-    const pose = await page.evaluate((t) => {
-      const el = document.querySelector(".modal.frage-box .frage-voll");
-      if (!el) return false;
-      const proto = el.tagName === "TEXTAREA" ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
-      Object.getOwnPropertyDescriptor(proto, "value").set.call(el, String(t || ""));
-      el.dispatchEvent(new Event("input", { bubbles: true }));
-      el.dispatchEvent(new Event("change", { bubbles: true }));
-      return true;
-    }, text || "");
-    if (!pose) return { ok: false, boite, grund: "la boite demande une saisie mais son champ (.frage-voll) est introuvable" };
+  if (boite.hatEingabe || boite.hatWort) {
+    const pose = await frageFuellen(page, text || "");
+    if (!pose.ok) return { ok: false, boite, grund: `la boite reclame une saisie mais elle n a pas pu etre posee : ${pose.grund}` };
     await warten(300);
   }
   // UNE BOITE QUI DISPARAIT N EST PAS UNE BOITE CONFIRMEE. Echap, le clic sur
@@ -369,7 +431,16 @@ async function frageBestaetigen(page, { text = null, sekunden = 15 } = {}) {
       return { ok: false, boite,
         grund: "la boite s est refermee AVANT le clic de confirmation : Echap, le clic sur le fond et le « × » valent tous annulation (Bestaetigen.jsx l.58,71,77) et `frage()` rend alors ok:false — rien n a ete ecrit" };
     if (dernier.okOffen) break;
-    if (Date.now() >= fin) return { ok: false, boite: dernier, grund: `le bouton d action de la boite reste ferme (« ${dernier.okLabel || "?"} ») : un champ obligatoire n est pas rempli` };
+    if (Date.now() >= fin) {
+      const leer = [
+        dernier.grundLeer ? `le champ du MOTIF (« ${dernier.grundLabel || "?"} ») est reste VIDE` : null,
+        dernier.wortLeer ? `le champ du MOT (« ${dernier.wort || "?"} ») est reste VIDE` : null,
+      ].filter(Boolean).join(" et ");
+      return { ok: false, boite: dernier,
+        grund: `le bouton d action de la boite reste ferme (« ${dernier.okLabel || "?"} »`
+          + `${dernier.okTitel ? `, titre : « ${dernier.okTitel} »` : ""})`
+          + (leer ? ` : ${leer}` : " alors que tout ce que la boite demande a ete rempli") };
+    }
     await warten(300);
   }
   const clique = await page.evaluate(() => {
@@ -972,6 +1043,44 @@ async function zuordnenTun(page, karte, { ziel = null, note }) {
       grund: `la carte ne devient pas « manuell » avec la note « ${note} » en ${attendu.dauer_s} s`
         + ` (pastille lue : « ${attendu.wert ? attendu.wert.farbe + " / " + attendu.wert.chipWort : "carte absente"} », ligne : « ${attendu.wert ? attendu.wert.zeile : "-"} »)` };
   return { ok: true, gewaehlt: form.gewaehlt, karte: attendu.wert, dauer_s: attendu.dauer_s };
+}
+
+/** Le geste « ✕ Zuordnung aufheben », boite comprise.
+ *
+ *  Le clic ne suffit plus : la maison ouvre desormais « Zuordnung des
+ *  Tankbelegs aufheben? » avec un motif OBLIGATOIRE. Une recette qui se
+ *  contente de cliquer reste plantee sur cette boite, et le rouge qu elle rend
+ *  accuse un changement qui n y est pour rien.
+ *
+ *  LE MOTIF QU ON Y ECRIT EST UN GAIN, pas une formalite : il porte la marque
+ *  du lot, son ancre et le jour joue, il part dans le Verlauf et se relit sur
+ *  la carte. Un tour suivant retrouve ainsi SON propre detachement au lieu
+ *  d en poser un second — l idempotence que ces lots viennent de recevoir.
+ *
+ *  TANT QUE LA BASCULE N EST PAS EN LIGNE, `aufheben` (LeitstandZuordnung.jsx
+ *  l.89-94) agit DIRECTEMENT et aucune boite ne s ouvre : on ne l exige donc
+ *  pas, on la sert quand elle est la. Le verdict, lui, ne bouge pas d un
+ *  pouce — il reste la pastille relue sur la carte, jamais le clic, jamais la
+ *  boite. */
+async function aufhebenTun(page, karte, grundText) {
+  const klick = await zuordKlick(page, karte.schluessel, ".kf-lt-akt.no-print > button.linkbtn.del", { text: "✕" });
+  if (!klick.ok)
+    return { ok: false, knopfFehlt: true, klick,
+      grund: `le bouton « ✕ Zuordnung aufheben » est introuvable ou ferme (${klick.grund}${klick.gesehen ? " ; vus : " + JSON.stringify(klick.gesehen) : ""})` };
+
+  // Quatre secondes : une boite de la maison est rendue par le MEME cycle de
+  // React que le clic, elle est la tout de suite ou elle n existe pas.
+  const boite = await frageAbwarten(page, 4);
+  if (!boite) return { ok: true, klick, boite: null, motiv: null };
+
+  const conf = await frageBestaetigen(page, { text: grundText });
+  if (!conf.ok) {
+    // Une boite laissee ouverte couvre l ecran et tue TOUS les gestes suivants.
+    await frageAbbrechen(page);
+    return { ok: false, klick, boite: conf.boite || boite,
+      grund: `la boite ouverte par « ✕ Zuordnung aufheben » n a pas ete confirmee : ${conf.grund}` };
+  }
+  return { ok: true, klick, boite: conf.boite, motiv: grundText };
 }
 
 // ============================================================
@@ -1720,11 +1829,15 @@ export const GESTE = {
       ? "sans objet : la carte etait deja rattachee PAR CE LOT, elle le reste — c est son etat d origine"
       : null;
     if (!eigene) {
-      const weg = await zuordKlick(page, cible.schluessel, ".kf-lt-akt.no-print > button.linkbtn.del", { text: "✕" });
+      // Le retour passe lui aussi par la boite a motif : la marque du lot dit
+      // dans le Verlauf que ce detachement est celui d une REPRISE de recette.
+      const wegGrund = motiv(g, "Zuordnung der Vorbedingung aufgehoben");
+      const weg = await aufhebenTun(page, cible, wegGrund);
       if (!weg.ok)
-        return { statut: "FAIL", lu: { carte: r.karte.txt, status_vorher: status, baustellenkasten: r.gewaehlt, note_relue: note, toasts: toast },
-          grund: `LE MONDE EST RESTE MODIFIE : le rattachement de fabrication a ete mesure, mais le bouton « ✕ Zuordnung aufheben » qui devait le defaire`
-            + ` est introuvable ou ferme (${weg.grund}). Le Tankbeleg de « ${cible.name} » (${cible.betragWort}) reste dans les Kosten de « ${r.gewaehlt} »` };
+        return { statut: "FAIL", lu: { carte: r.karte.txt, status_vorher: status, baustellenkasten: r.gewaehlt, note_relue: note,
+            aufheben_motiv: wegGrund, boite: weg.boite || null, toasts: toast },
+          grund: `LE MONDE EST RESTE MODIFIE : le rattachement de fabrication a ete mesure, mais « ✕ Zuordnung aufheben » qui devait le defaire`
+            + ` n a pas abouti (${weg.grund}). Le Tankbeleg de « ${cible.name} » (${cible.betragWort}) reste dans les Kosten de « ${r.gewaehlt} »` };
       const zurueck = await warteAuf(async () => zuordVon(await zuordLesen(page), cible.schluessel),
         (c) => !!c && zuordStatus(c) === status, { sekunden: 45 });
       const toastWeg = await toastsWort(page);
@@ -1734,7 +1847,8 @@ export const GESTE = {
           grund: `LE MONDE EST RESTE MODIFIE : apres « ✕ Zuordnung aufheben », la carte de « ${cible.name} » n est pas revenue a son statut de depart`
             + ` « ${status} » en ${zurueck.dauer_s} s (lu : « ${zurueck.wert ? zurueck.wert.farbe : "?"} »).`
             + ` ${cible.betragWort} peuvent etre restes dans les Kosten de « ${r.gewaehlt} »` };
-      zurueckgegeben = `oui : la carte a ete DETACHEE apres la mesure et retrouve son statut « ${status} » en ${zurueck.dauer_s} s`;
+      zurueckgegeben = `oui : la carte a ete DETACHEE apres la mesure et retrouve son statut « ${status} » en ${zurueck.dauer_s} s`
+        + (weg.motiv ? ` (motif du detachement : « ${weg.motiv} »)` : "");
     }
 
     return { statut: "PASS", lu: {
@@ -1929,17 +2043,25 @@ export const GESTE = {
     }
 
     const vorZeile = cible.zeile;
-    const klick = await zuordKlick(page, cible.schluessel, ".kf-lt-akt.no-print > button.linkbtn.del", { text: "✕" });
+    // LE GESTE MESURE, ET SON MOTIF. Depuis la bascule, « ✕ Zuordnung
+    // aufheben » ouvre « Zuordnung des Tankbelegs aufheben? » avec un Grund
+    // obligatoire : `aufhebenTun` le remplit de la marque du lot, de son ancre
+    // et du jour joue. Le motif se relit ensuite dans le Verlauf — c est par
+    // lui qu un tour suivant reconnait SON propre detachement.
+    const aufGrund = motiv(g, "Zuordnung aufgehoben");
+    const klick = await aufhebenTun(page, cible, aufGrund);
     if (!klick.ok)
-      return { statut: heimatStatus ? "FAIL" : "BLOCKED", lu: { vorbedingung, carte: cible.txt },
-        grund: `le bouton « ✕ Zuordnung aufheben » est introuvable ou ferme (${klick.grund}${klick.gesehen ? " ; vus : " + JSON.stringify(klick.gesehen) : ""})`
+      return { statut: heimatStatus ? "FAIL" : "BLOCKED",
+        lu: { vorbedingung, carte: cible.txt, aufheben_motiv: aufGrund, boite: klick.boite || null },
+        grund: `« ✕ Zuordnung aufheben » n a pas abouti : ${klick.grund}`
           + `${heimatStatus ? ` — LE MONDE EST RESTE MODIFIE : le rattachement de fabrication tient toujours sur « ${manuellBaustelleAus(vorZeile)} »` : ""}` };
 
     const apres = await warteAuf(async () => zuordVon(await zuordLesen(page), cible.schluessel),
       (c) => !!c && zuordStatus(c) !== "manuell", { sekunden: 45 });
     const toast = await toastsWort(page);
     if (!apres.ok)
-      return { statut: "FAIL", lu: { vorbedingung, carte: cible.txt, gelesen: apres.wert ? apres.wert.txt : null, toasts: toast, rect: klick.rect },
+      return { statut: "FAIL", lu: { vorbedingung, carte: cible.txt, gelesen: apres.wert ? apres.wert.txt : null, toasts: toast,
+          aufheben_motiv: klick.motiv, boite: klick.boite || null, rect: klick.klick ? klick.klick.rect : null },
         grund: `la carte reste « manuell » ${apres.dauer_s} s apres « ✕ Zuordnung aufheben » (pastille lue : « ${apres.wert ? apres.wert.farbe + " / " + apres.wert.chipWort : "carte absente"} »)`
           + `${heimatStatus ? ` — LE MONDE EST RESTE MODIFIE : le rattachement de fabrication tient toujours sur « ${manuellBaustelleAus(vorZeile)} »` : ""}` };
 
@@ -1963,6 +2085,9 @@ export const GESTE = {
       status_vorher: `${cible.farbe} (${cible.chipWort})`,
       status_nachher: `${apres.wert.farbe} (${apres.wert.chipWort}) = ${zuordStatus(apres.wert) || "inconnu"}`,
       zeile_nachher: apres.wert.zeile,
+      aufheben_motiv: klick.motiv
+        ? `« ${klick.motiv} » — pose dans le Grund obligatoire de « Zuordnung des Tankbelegs aufheben? », il se relit dans le Verlauf`
+        : "aucun : le clic a agi directement, sans boite (ecran d avant la bascule du motif obligatoire)",
       fremde_zuordnung: "non : ce geste ne touche JAMAIS un rattachement humain — il ne saurait pas le remettre (ni le chantier, ni la note, ni le herkunft)",
       wieder_hergestellt: heimatStatus
         ? `oui : la carte fabriquee est revenue a son statut de depart « ${heimatStatus} »`

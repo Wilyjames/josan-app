@@ -139,7 +139,9 @@
 //   · la boite de la maison : `.modal-bg > .modal.frage-box`, titre
 //     `.modal-h b`, texte `.frage-t`, details `.frage-det`, mot a taper dans
 //     `.frage-blk input.frage-voll` (le mot lui-meme est en gras dans
-//     `.frage-lbl b`), et les deux boutons de `.m-actions`
+//     `.frage-lbl b`), MOTIF obligatoire dans le `.frage-blk` qui vient AVANT
+//     celui du mot (`textarea.frage-voll` ou `input.frage-voll` sans
+//     `autocapitalize`), et les deux boutons de `.m-actions`
 //     (Bestaetigen.jsx). La marque de danger se lit au PICTOGRAMME de
 //     `.antrag-ic` (« 🗑 » quand `gefahr:true`, « ? » sinon) — le seul temoin
 //     de cette clause qui ne passe pas par `tt()`. Un geste arrete sur cette
@@ -183,6 +185,17 @@ const KZ_WEG = "BE-FP1 X";
  *  sortant : c est un objet fabrique par le lot, sa perte ne coute rien. */
 const LAUF_MARKE = Date.now().toString(36).slice(-5).toUpperCase();
 const KZ_NEU = `BE-FP1 N${LAUF_MARKE}`;
+
+/** LA TRACE QUE LE LOT LAISSE DANS LE CHAMP DU MOTIF.
+ *
+ *  Les boites de confirmation des actes destructeurs exigent desormais un
+ *  Grund. Ce n est pas un peage a payer : le texte remonte par `onOk(freitext)`
+ *  et se retrouve dans le Verlauf et sur les cartes. En y ecrivant la marque du
+ *  lot, l ancre jouee et le jour du lauf, chaque suppression de la recette se
+ *  reconnait ensuite a l oeil nu, et le tour suivant distingue SON propre geste
+ *  d un geste du monde. C est exactement ce que l idempotence de ces ancres
+ *  demande (§7.17) : un residu porte son auteur. */
+const spur = (anker, g) => `BE-FP1 · ${anker} · ${tagVon(g)} · Lauf ${LAUF_MARKE}`;
 
 /** Un jour ISO decale de n jours (midi local : une date ISO lue a minuit UTC
  *  recule d un jour a l ouest de Greenwich). */
@@ -605,45 +618,131 @@ const frageLesen = (page) => page.evaluate(() => {
     text: nu((box.querySelector(".frage-t") || {}).innerText),
     details: nu((box.querySelector(".frage-det") || {}).innerText),
     wort: wortEl ? nu(wortEl.innerText) : null,
+    // LE CHAMP DU MOTIF, RECONNU SANS LIRE UNE SEULE ETIQUETTE. La maison
+    // parle six langues et tout le texte de la boite passe par `tt()` : un
+    // libelle allemand ne prouve rien. La STRUCTURE, elle, ne se traduit pas.
+    // `Bestaetigen.jsx` rend le bloc `eingabe` AVANT le bloc `wort` ; le bloc
+    // du MOT est le seul dont l etiquette porte un <b> (l.117-119, le mot y est
+    // en gras) et son champ est toujours un `input[autocapitalize=characters]`.
+    // Le motif est donc le `.frage-blk` qui porte un `.frage-voll` SANS etre
+    // celui-la — `textarea` quand `eingabe.mehrzeilig`, `input` sinon.
+    grundFeld: (() => {
+      const bloecke = [...box.querySelectorAll(".frage-blk")];
+      const wortBlk = bloecke.find((b) => b.querySelector(".frage-lbl b") && b.querySelector("input.frage-voll")) || null;
+      const blk = bloecke.find((b) => b !== wortBlk && b.querySelector("textarea.frage-voll, input.frage-voll"));
+      if (!blk) return null;
+      const el = blk.querySelector("textarea.frage-voll") || blk.querySelector("input.frage-voll");
+      const lbl = nu((blk.querySelector(".frage-lbl") || {}).innerText);
+      return {
+        art: el.tagName.toLowerCase(),
+        label: nu(el.getAttribute("aria-label")) || lbl,
+        // `labelZusatz` ajoute « * » quand le motif est obligatoire et
+        // « (optional) » sinon : l etoile est le seul des deux qui ne se
+        // traduise pas. On la lit pour le RAPPORT, jamais pour decider —
+        // le lot remplit le champ dans les deux cas, c est sa trace.
+        pflicht: /\*\s*$/.test(lbl),
+        gefuellt: !!String(el.value || "").trim(),
+      };
+    })(),
     knoepfe: [...box.querySelectorAll(".m-actions button")].map((b) => ({ text: nu(b.innerText), aus: !!b.disabled })),
+    // Le titre du bouton ferme dit CE QUI MANQUE (defaut n°55) : on le garde
+    // pour pouvoir le citer dans un FAIL au lieu de deviner.
+    okTitel: (() => {
+      const b = box.querySelector(".m-actions button.btn-prim");
+      return b ? (nu(b.getAttribute("title")) || null) : null;
+    })(),
   };
 });
 
-/** Confirme la boite : tape le mot exige s il y en a un (la maison compare
- *  hors casse mais PAS hors accent — on retape celui que la boite affiche),
- *  puis clique le bouton principal et attend que la boite parte. */
-async function frageBestaetigen(page) {
+/** REMPLIT, D UN SEUL GESTE, TOUT CE QUE LA BOITE DEMANDE : le motif et le mot.
+ *
+ *  Ces champs sont CONTROLES par React : poser `.value` ne suffit pas, le
+ *  composant ne le voit jamais et le bouton reste ferme. On passe donc par le
+ *  setter natif du prototype (celui que React a instrumente) puis par un
+ *  evenement `input` qui bouillonne — le geste de `feldSetzen`
+ *  (`_rz-el-gemeinsam.mjs` l.177), ici replie dans la boite parce qu il doit
+ *  viser DEUX champs qui portent la meme classe. */
+const frageFelderFuellen = (page, wort, grundText) => page.evaluate(({ wort, grundText }) => {
+  const nu = (s) => String(s || "").replace(/\s+/g, " ").trim();
+  const box = document.querySelector(".modal-bg .modal.frage-box") || document.querySelector(".modal-bg .frage-box");
+  if (!box) return { ok: false, grund: "la boite n est plus a l ecran au moment de la remplir" };
+  const bloecke = [...box.querySelectorAll(".frage-blk")];
+  const wortBlk = bloecke.find((b) => b.querySelector(".frage-lbl b") && b.querySelector("input.frage-voll")) || null;
+  const grundBlk = bloecke.find((b) => b !== wortBlk && b.querySelector("textarea.frage-voll, input.frage-voll")) || null;
+  const setzen = (el, v) => {
+    el.scrollIntoView({ block: "center", behavior: "instant" });
+    const proto = el.tagName === "TEXTAREA" ? window.HTMLTextAreaElement.prototype : window.HTMLInputElement.prototype;
+    const setter = Object.getOwnPropertyDescriptor(proto, "value").set;
+    el.focus();
+    setter.call(el, String(v));
+    el.dispatchEvent(new Event("input", { bubbles: true }));
+    el.dispatchEvent(new Event("change", { bubbles: true }));
+  };
+  const out = { ok: true, grund_feld: null, grund_gesetzt: false, wort_feld: null, wort_gesetzt: false };
+  // LE MOTIF D ABORD : il est rendu en premier, et le remplir ne depend de rien.
+  if (grundBlk) {
+    const el = grundBlk.querySelector("textarea.frage-voll") || grundBlk.querySelector("input.frage-voll");
+    out.grund_feld = { art: el.tagName.toLowerCase(), label: nu(el.getAttribute("aria-label")) };
+    setzen(el, grundText);
+    out.grund_gesetzt = nu(el.value) === nu(grundText);
+  }
+  // PUIS LE MOT, s il y en a un. On vise le champ du bloc en gras ; le
+  // `autocapitalize` sert de second temoin si le gras venait a disparaitre.
+  if (wort) {
+    const el = (wortBlk && wortBlk.querySelector("input.frage-voll"))
+      || box.querySelector('input.frage-voll[autocapitalize="characters"]');
+    if (!el) return { ok: false, grund: `la boite exige le mot « ${wort} » mais ne rend aucun champ de saisie pour lui` };
+    out.wort_feld = { label: nu(el.getAttribute("aria-label")) };
+    setzen(el, wort);
+    out.wort_gesetzt = nu(el.value) === nu(wort);
+  }
+  return out;
+}, { wort, grundText });
+
+/** Confirme la boite : remplit TOUT ce qu elle demande — le motif quand elle
+ *  porte un champ de Grund, le mot exige quand elle en exige un (la maison
+ *  compare hors casse mais PAS hors accent — on retape celui qu elle affiche) —
+ *  puis clique le bouton principal et attend que la boite parte.
+ *
+ *  `marke` est le texte ecrit dans le motif : la trace du lot (`spur`). Le
+ *  champ n est jamais contourne. S il reste ferme APRES avoir ete rempli, on
+ *  ne force rien et on ne passe pas par-dessus l ecran : on RAPPORTE le champ
+ *  reste vide et ce que le bouton ferme dit de lui-meme. */
+async function frageBestaetigen(page, marke = null) {
   const vorher = await frageLesen(page);
   if (!vorher) return { ok: false, grund: "aucune boite de confirmation ouverte" };
-  if (vorher.wort) {
-    const gesetzt = await page.evaluate((wort) => {
-      const box = document.querySelector(".modal-bg .modal.frage-box") || document.querySelector(".modal-bg .frage-box");
-      const el = box && box.querySelector(".frage-blk input.frage-voll");
-      if (!el) return false;
-      const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value").set;
-      el.focus();
-      setter.call(el, wort);
-      el.dispatchEvent(new Event("input", { bubbles: true }));
-      el.dispatchEvent(new Event("change", { bubbles: true }));
-      return true;
-    }, vorher.wort);
-    if (!gesetzt) return { ok: false, frage: vorher, grund: `la boite exige le mot « ${vorher.wort} » mais ne rend aucun champ .frage-voll` };
+  const grundText = String(marke || spur("fuhrpark-1", null));
+  let gefuellt = null;
+  if (vorher.wort || vorher.grundFeld) {
+    gefuellt = await frageFelderFuellen(page, vorher.wort || null, grundText);
+    if (!gefuellt.ok) return { ok: false, frage: vorher, grund: gefuellt.grund };
+    // React rend a nouveau apres l evenement : on laisse le bouton se rouvrir
+    // avant de juger qu il est reste ferme.
     await warten(400);
   }
   const geklickt = await page.evaluate(() => {
+    const nu = (s) => String(s || "").replace(/\s+/g, " ").trim();
     const box = document.querySelector(".modal-bg .modal.frage-box") || document.querySelector(".modal-bg .frage-box");
     const b = box && box.querySelector(".m-actions button.btn-prim");
     if (!b) return { ok: false, grund: "bouton principal absent de la boite" };
-    if (b.disabled) return { ok: false, grund: "le bouton principal reste ferme apres la saisie du mot" };
+    if (b.disabled) {
+      const leer = [...box.querySelectorAll(".frage-blk textarea.frage-voll, .frage-blk input.frage-voll")]
+        .filter((e) => !String(e.value || "").trim())
+        .map((e) => nu(e.getAttribute("aria-label")) || e.tagName.toLowerCase());
+      return { ok: false, grund: "le bouton principal reste FERME apres que tout ce que la boite demande a ete rempli"
+        + (leer.length ? ` ; champ(s) reste(s) vide(s) : ${leer.map((x) => `« ${x} »`).join(", ")}`
+                       : " ; aucun champ de la boite n est vide")
+        + ` ; le bouton ferme dit : « ${nu(b.getAttribute("title")) || "—"} »` };
+    }
     b.click();
     return { ok: true };
   });
-  if (!geklickt.ok) return { ok: false, frage: vorher, grund: geklickt.grund };
+  if (!geklickt.ok) return { ok: false, frage: vorher, gefuellt, grund: geklickt.grund };
   for (let i = 0; i < 30; i++) {
     await warten(400);
-    if (!(await frageLesen(page))) return { ok: true, frage: vorher };
+    if (!(await frageLesen(page))) return { ok: true, frage: vorher, gefuellt, grundText: vorher.grundFeld ? grundText : null };
   }
-  return { ok: false, frage: vorher, grund: "la boite de confirmation ne se referme pas apres le clic" };
+  return { ok: false, frage: vorher, gefuellt, grund: "la boite de confirmation ne se referme pas apres le clic" };
 }
 
 /** Referme une boite RESTEE ouverte par le bouton secondaire (« Abbrechen »).
@@ -670,7 +769,7 @@ async function frageSchliessen(page) {
  *  liees, sans corbeille. Cette fonction refuse donc de partir sur une plaque
  *  qui ne porte pas la marque du lot : la garde est dans le code, pas dans une
  *  phrase de rapport. */
-async function fahrzeugEntfernen(page, kz) {
+async function fahrzeugEntfernen(page, kz, marke = null) {
   if (!/^BE-FP1/i.test(String(kz || "").trim())) {
     return { ok: false, grund: `« ${kz} » ne porte pas la marque du lot (BE-FP1) : cette recette ne supprime aucune fiche trouvee dans le monde` };
   }
@@ -696,7 +795,9 @@ async function fahrzeugEntfernen(page, kz) {
     return { ok: false, keineFrage: true,
       grund: "aucune boite de confirmation apres le 🗑 : la suppression d un vehicule ne doit jamais partir sans question (n°145, regle 1 du 04.09)" };
   }
-  const bestaetigt = await frageBestaetigen(page);
+  // « Fahrzeug wirklich löschen? » porte DEUX champs : le mot LÖSCHEN et,
+  // depuis le 23.09, le Grund obligatoire. `frageBestaetigen` remplit les deux.
+  const bestaetigt = await frageBestaetigen(page, marke || spur(`fahrzeugEntfernen ${kz}`, null));
   if (!bestaetigt.ok) { await frageSchliessen(page); return { ok: false, frage, grund: bestaetigt.grund }; }
   const weg = await karteAbwarten(page, SEK.fahrzeuge, kz, { da: false, sekunden: 45 });
   if (weg.karte) {
@@ -1205,7 +1306,7 @@ export const GESTE = {
         if (lage.offen) await formularAbbrechen(page);
         const auf3 = await zumSchirm(page, o, "fzliste", "Fahrzeugliste");
         if (!auf3.ok) { aufgeraeumt = { ok: false, grund: auf3.grund, rest_im_parc: KZ_NEU }; return aufgeraeumt; }
-        const fort = await fahrzeugEntfernen(page, KZ_NEU);
+        const fort = await fahrzeugEntfernen(page, KZ_NEU, spur("fuhrpark-fahrzeug-anlegen · Aufraeumen", g));
         aufgeraeumt = fort.ok ? { ok: true } : { ok: false, grund: fort.grund, rest_im_parc: KZ_NEU };
       } catch (e) {
         aufgeraeumt = { ok: false, grund: String((e && e.message) || e), rest_im_parc: KZ_NEU };
@@ -1402,8 +1503,11 @@ export const GESTE = {
               + `et le detail dit « ${details || "—"} »` };
     }
 
-    const bestaetigt = await frageBestaetigen(page);
-    if (!bestaetigt.ok) return { statut: "FAIL", lu: { frage }, grund: bestaetigt.grund };
+    // La boite demande le mot ET, depuis le 23.09, un Grund obligatoire. Le
+    // motif ecrit est la marque du lot : la suppression se relit ensuite dans
+    // le Verlauf sous le nom de l ancre qui l a commise.
+    const bestaetigt = await frageBestaetigen(page, spur("fuhrpark-fahrzeug-loeschen", g));
+    if (!bestaetigt.ok) return { statut: "FAIL", lu: { frage, gefuellt: bestaetigt.gefuellt || null }, grund: bestaetigt.grund };
 
     const weg = await karteAbwarten(page, SEK.fahrzeuge, KZ_WEG, { da: false, sekunden: 45 });
     if (weg.karte) {
@@ -1428,6 +1532,8 @@ export const GESTE = {
       frage: { titel: frage.titel, text: frage.text, details: frage.details, wort: frage.wort,
         gefahr: frage.gefahr, knoepfe: frage.knoepfe.map((k) => k.text) },
       wort_verlangt: frage.wort,
+      grund_feld: frage.grundFeld,
+      grund_geschrieben: bestaetigt.grundText || null,
       zaehlt_die_zuordnung: zaehltDie,
       karten_vorher: (vorher || []).length,
       karten_nachher: (nachher || []).length,
@@ -2087,8 +2193,11 @@ export const GESTE = {
       return { statut: "FAIL", lu: { periode: vorbereitet.zeile, zeile: klick.zeile },
         grund: "aucune boite de confirmation apres le 🗑 d une periode : la preuve de qui conduisait ne doit jamais partir sans question (n°145, regle 1 du 04.09)" };
     }
-    const bestaetigt = await frageBestaetigen(page);
-    if (!bestaetigt.ok) return { statut: "FAIL", lu: { frage, periode: vorbereitet.zeile }, grund: bestaetigt.grund };
+    const bestaetigt = await frageBestaetigen(page, spur("fuhrpark-periode-loeschen", g));
+    if (!bestaetigt.ok) {
+      return { statut: "FAIL", lu: { frage, periode: vorbereitet.zeile, gefuellt: bestaetigt.gefuellt || null },
+        grund: bestaetigt.grund };
+    }
 
     const weg = await historieAbwarten(page, KZ_PRUEF,
       (z) => z.name.includes(FAHRER_NAME) && (traegtDatum(z.zeitraum, P_BIS) || traegtDatum(z.zeitraum, P_BIS_NEU)),
@@ -2115,6 +2224,8 @@ export const GESTE = {
       geloeschte_periode: vorbereitet.zeile,
       frage: { titel: frage.titel, text: frage.text, details: frage.details, wort: frage.wort,
         knoepfe: frage.knoepfe.map((k) => k.text) },
+      grund_feld: frage.grundFeld,
+      grund_geschrieben: bestaetigt.grundText || null,
       frage_nennt_fahrer: String(frage.text || "").includes(FAHRER_NAME),
       frage_nennt_fahrzeug: String(frage.text || "").includes(KZ_PRUEF),
       historie_vorher: anzahlVorher,
@@ -2210,7 +2321,7 @@ async function periodeVorbereiten(page, o, g, { nurPruefen }) {
         grund: `la boite de suppression annonce « ${txtAlt} », qui n est pas la periode du lot sur « ${KZ_PRUEF} » : `
           + "rien n est confirme, et l ancre ne joue pas" } };
     }
-    const best = await frageBestaetigen(page);
+    const best = await frageBestaetigen(page, spur("periodeVorbereiten · Residu", g));
     if (!best.ok) await frageSchliessen(page);
     const fort = await historieAbwarten(page, KZ_PRUEF,
       (z) => z.name.includes(FAHRER_NAME) && traegtDatum(z.zeitraum, P_VON)

@@ -322,9 +322,19 @@ const frageDa = (page) => page.evaluate(() => !!document.querySelector(".frage-b
  * dont l etiquette porte ce mot dans un `<b>`). Les separer par leur RANG
  * (« le premier », « le dernier ») marchait tant qu une seule des deux formes
  * paraissait : le jour ou une porte exigera les deux, le motif irait dans le
- * champ du mot. On les separe donc par la presence du `<b>` dans l etiquette
- * de leur `.frage-blk` — c est ce qui les nomme, et aucune langue ne le
- * traduit.
+ * champ du mot.
+ *
+ * 23.09.2026 — LE DISCRIMINATEUR EST DESORMAIS L ATTRIBUT, PAS L ETIQUETTE.
+ * Le `<b>` de l etiquette separait bien les deux champs tant que la mention
+ * ajoutee au libelle du motif restait du texte nu ; c est vrai aujourd hui
+ * (`bestaetigenLabel.js#labelZusatz` ne rend que « * » ou « (optional) »),
+ * mais cela tient a un fichier qui n est pas le notre et que rien ne nous
+ * oblige a suivre. Le champ du MOT, lui, se reconnait a ce que
+ * `Bestaetigen.jsx` l.120-124 ecrit SUR LE CHAMP et nulle part ailleurs :
+ * `autocapitalize="characters"` (avec `autocomplete="off"` et
+ * `spellcheck="false"`). On tranche donc la-dessus, le `<b>` ne servant plus
+ * qu a dire quel mot l etiquette annonce. Et l ordre du DOM est verifie :
+ * le bloc du motif vient TOUJOURS avant celui du mot.
  */
 const frageFelder = (page) => page.evaluate(() => {
   const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
@@ -335,13 +345,23 @@ const frageFelder = (page) => page.evaluate(() => {
   blocks.forEach((blk, i) => {
     const feld = blk.querySelector(".frage-voll");
     if (!feld) return;
-    const b = blk.querySelector(".frage-lbl b");
+    const lbl = blk.querySelector(".frage-lbl");
+    const b = lbl ? lbl.querySelector("b") : null;
+    // Le MOT : un <input> qui porte autocapitalize="characters". Le MOTIF :
+    // tout le reste (un <textarea>, ou un <input> sans cet attribut).
+    const istWort = feld.tagName === "INPUT"
+      && String(feld.getAttribute("autocapitalize") || "").toLowerCase() === "characters";
     const rec = { i, mehrzeilig: feld.tagName === "TEXTAREA",
-      platzhalter: String(feld.placeholder || ""), etikett: n((blk.querySelector(".frage-lbl") || {}).innerText || ""),
-      wortAusEtikett: b ? n(b.innerText) : null };
-    if (b) { if (!wort) wort = rec; } else if (!eingabe) eingabe = rec;
+      platzhalter: String(feld.placeholder || ""), etikett: n(lbl ? lbl.innerText : ""),
+      wortAusEtikett: b ? n(b.innerText) : null,
+      // Ce que le champ porte DEJA : un motif pre-rempli (`eingabe.vorgabe`,
+      // n°124 — le Treffpunkt courant, le montant du) ne se remplace pas.
+      wert: n(String(feld.value || "")),
+      leer: !String(feld.value || "").trim() };
+    if (istWort) { if (!wort) wort = rec; } else if (!eingabe) eingabe = rec;
   });
-  return { wort, eingabe, bloecke: blocks.length };
+  return { wort, eingabe, bloecke: blocks.length,
+    reihenfolge_gut: !(wort && eingabe) || eingabe.i < wort.i };
 });
 
 /** Ecrit `text` dans le `.frage-voll` du bloc d index `i`. */
@@ -359,62 +379,157 @@ const frageFeldSetzen = (page, i, text) => page.evaluate(({ i, text }) => {
   return true;
 }, { i, text });
 
+/** Le JOUR tel que l APPLICATION le voit. L horloge de la campagne est posee
+ *  DANS la page (07.10.2026) ; celle de la machine dit autre chose, et un
+ *  motif date de la machine mentirait au Verlauf. */
+const tagImBild = (page) => page.evaluate(() => {
+  try {
+    const d = new Date();
+    const p = (x) => String(x).padStart(2, "0");
+    return `${p(d.getDate())}.${p(d.getMonth() + 1)}.${d.getFullYear()}`;
+  } catch { return null; }
+}).catch(() => null);
+
 /**
  * Repond OUI a la boite `frage()` ouverte (ou qui s ouvre).
  *
- * `eingabe` : le texte du motif, pose dans le champ du MOTIF.
- * `wortAusPlatzhalter` : le mot de securite n est jamais ecrit en dur ici — il
- * se lit dans le `placeholder` du champ du MOT (ou, a defaut, dans le `<b>` de
- * son etiquette) et se pose dans CE champ-la. Les deux peuvent etre demandes
- * en meme temps : depuis le 17.09 ils ne se marchent plus dessus.
+ * ------------------------------------------------------------
+ *  23.09.2026 — LE MOTIF DEVIENT OBLIGATOIRE, ET C EST UN GAIN.
  *
- * Rend { ok, frage, felder, geschlossen, grund } — `frage` porte ce que la
- * boite DISAIT, pour qu un refus nomme l ecran qu il a lu.
+ *  Plusieurs portes destructrices exigent desormais un `eingabe.pflicht` :
+ *  `Bestaetigen.jsx` l.46-47 ferme alors le bouton de validation tant que
+ *  `freitext.trim()` est vide. Une recette ecrite contre l ancien ecran
+ *  resterait plantee sur une boite qu elle ne sait pas remplir, et rendrait
+ *  un rouge qui accuse ce changement a tort.
+ *
+ *  Ce remplisseur repond donc a CE QUE LA BOITE DEMANDE, et non a ce que
+ *  l appelant avait prevu :
+ *    · si la boite porte un champ de MOTIF et qu il est VIDE, on y ecrit la
+ *      SIGNATURE du lot (marque + ancre + jour joue) — meme quand l appelant
+ *      n a rien passe. Ce champ obligatoire devient alors une TRACE : le
+ *      geste destructeur se reconnait ensuite dans le Verlauf et sur les
+ *      cartes, ce qui sert l idempotence que ce lot vient de recevoir (au
+ *      tour suivant, la recette retrouve SON geste au lieu d en poser un
+ *      second) ;
+ *    · si le champ est DEJA REMPLI et que l appelant n a rien demande, on n y
+ *      touche pas : `eingabe.vorgabe` (n°124) pre-remplit le Treffpunkt
+ *      courant ou le montant du, et l ecraser par une signature detruirait la
+ *      donnee que la boite proposait de corriger ;
+ *    · si la boite porte un champ de MOT, on le remplit avec le mot QU ELLE
+ *      ANNONCE (son `placeholder`, sinon le `<b>` de son etiquette). Jamais
+ *      un mot ecrit en dur ici.
+ *
+ *  ET ON N ABANDONNE QU APRES AVOIR TOUT REMPLI. Un bouton reste ferme est
+ *  alors un FAIT, pas un aveu d ignorance : le refus nomme le champ encore
+ *  vide et l infobulle du bouton (`title`, l.146-149 : le mot exige, ou
+ *  « Bitte das Pflichtfeld ausfüllen »). On ne force jamais un clic sur un
+ *  bouton `disabled`, et on n appelle jamais la porte du magasin par-dessus
+ *  l ecran.
+ * ------------------------------------------------------------
+ *
+ * `eingabe` : le texte du motif voulu par l appelant. Il est MARQUE (ancre +
+ * jour) avant d etre pose. Quand l appelant en passe un et que la boite
+ * n offre aucun champ de motif, c est un fait contraire a son attente : refus.
+ * `wortAusPlatzhalter` : ASSERTION — « cette boite DOIT demander un mot ».
+ * Le mot est de toute facon rempli des qu un champ de mot parait.
+ *
+ * Rend { ok, frage, felder, gefuellt, geschlossen, grund } — `frage` porte ce
+ * que la boite DISAIT, `gefuellt` ce qu on y a ecrit, pour qu un refus comme
+ * un PASS nomme l ecran qu il a lu.
  */
-async function frageJa(page, { eingabe = null, wortAusPlatzhalter = false, sekunden = 15 } = {}) {
+async function frageJa(page, { eingabe = null, anker = null, wortAusPlatzhalter = false, sekunden = 15 } = {}) {
   const da = await aufFaktWarten(page, frageDa, sekunden, 300);
   if (!da.ok) return { ok: false, grund: "aucune boite frage() ne s est ouverte en " + sekunden + " s" };
   const box = await frageLesen(page);
   const felder = await frageFelder(page);
   if (!felder) return { ok: false, frage: box, grund: "la boite s est refermee avant d avoir pu etre lue" };
 
-  if (eingabe != null && eingabe !== "") {
-    if (!felder.eingabe) {
-      return { ok: false, frage: box, felder,
-        grund: `la boite n offre aucun champ de MOTIF (.frage-blk sans <b> d etiquette portant un .frage-voll) : ${felder.wort ? "elle ne demande qu un mot de securite" : "elle ne demande aucune saisie"}` };
-    }
-    if (!(await frageFeldSetzen(page, felder.eingabe.i, eingabe))) {
-      return { ok: false, frage: box, felder, grund: "le champ de motif a disparu entre la lecture et la frappe" };
-    }
-    await warten(350);
+  const tag = await tagImBild(page);
+  const queue = [anker, tag].filter(Boolean).join(" · ");
+  // La signature ne se DOUBLE pas : les motifs de ce lot passent deja par
+  // `MOTIF()`, qui commence par la marque. On n ajoute que ce qui manque.
+  const markieren = (txt) => {
+    const t = String(txt == null ? "" : txt).trim();
+    if (!t) return queue ? `${MARKE} · ${queue}` : MARKE;
+    if (!t.includes(MARKE)) return queue ? `${MARKE} · ${queue} — ${t}` : `${MARKE} — ${t}`;
+    return queue && !t.includes(queue) ? `${t} · ${queue}` : t;
+  };
+
+  const gefuellt = { motif: null, motif_vorbelegt: null, wort: null };
+
+  // ① LE MOTIF.
+  if (eingabe != null && eingabe !== "" && !felder.eingabe) {
+    return { ok: false, frage: box, felder,
+      grund: `la boite n offre aucun champ de MOTIF (aucun .frage-blk dont le .frage-voll soit un <textarea> ou un <input> sans autocapitalize="characters") : ${felder.wort ? "elle ne demande qu un mot de securite" : "elle ne demande aucune saisie"}` };
   }
-  if (wortAusPlatzhalter) {
-    if (!felder.wort) {
-      return { ok: false, frage: box, felder, grund: "la boite ne porte aucun champ de mot de securite (aucun .frage-blk dont l etiquette porte le mot dans un <b>)" };
+  if (felder.eingabe) {
+    const gewollt = eingabe != null && eingabe !== "";
+    if (gewollt || felder.eingabe.leer) {
+      const text = markieren(gewollt ? eingabe : "");
+      if (!(await frageFeldSetzen(page, felder.eingabe.i, text))) {
+        return { ok: false, frage: box, felder, grund: "le champ de motif a disparu entre la lecture et la frappe" };
+      }
+      gefuellt.motif = text;
+      await warten(350);
+    } else {
+      // Pre-rempli par la boite et rien de demande : on le LAISSE, et on le
+      // DIT — c est une donnee de l app, pas un champ a nous.
+      gefuellt.motif_vorbelegt = felder.eingabe.wert;
     }
+  }
+
+  // ② LE MOT DE SECURITE.
+  if (wortAusPlatzhalter && !felder.wort) {
+    return { ok: false, frage: box, felder, gefuellt,
+      grund: `la boite ne porte aucun champ de mot de securite (aucun .frage-blk dont le .frage-voll soit un <input autocapitalize="characters">)` };
+  }
+  if (felder.wort) {
     const mot = felder.wort.platzhalter || felder.wort.wortAusEtikett || "";
-    if (!mot) return { ok: false, frage: box, felder, grund: "le champ du mot de securite ne dit pas quel mot il attend (ni placeholder, ni <b> d etiquette)" };
-    if (!(await frageFeldSetzen(page, felder.wort.i, mot))) {
-      return { ok: false, frage: box, felder, grund: "le champ du mot de securite a disparu entre la lecture et la frappe" };
+    if (!mot) {
+      return { ok: false, frage: box, felder, gefuellt,
+        grund: "le champ du mot de securite ne dit pas quel mot il attend (ni placeholder, ni <b> d etiquette)" };
     }
+    if (!(await frageFeldSetzen(page, felder.wort.i, mot))) {
+      return { ok: false, frage: box, felder, gefuellt, grund: "le champ du mot de securite a disparu entre la lecture et la frappe" };
+    }
+    gefuellt.wort = mot;
     await warten(350);
   }
 
   const clic = await page.evaluate(() => {
-    const b = document.querySelector(".frage-box .m-actions button.btn-prim");
+    const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+    const box2 = document.querySelector(".frage-box");
+    if (!box2) return { ok: false, grund: "la boite s est refermee avant d avoir pu etre validee" };
+    const b = box2.querySelector(".m-actions button.btn-prim");
     if (!b) return { ok: false, grund: "la boite n a pas de bouton de validation (.m-actions .btn-prim)" };
-    const lbl = String(b.innerText || "").replace(/\s+/g, " ").trim();
+    const lbl = n(b.innerText);
     if (b.disabled || b.getAttribute("aria-disabled") === "true") {
-      return { ok: false, grund: `le bouton « ${lbl} » reste ferme : ${b.title || "sans motif affiche"}` };
+      // Ce que les champs portent AU MOMENT DU REFUS : c est ce qui nomme la
+      // cause, et non l infobulle seule.
+      const stand = [...box2.querySelectorAll(".frage-blk")].map((blk, i) => {
+        const f = blk.querySelector(".frage-voll");
+        if (!f) return null;
+        const art = f.tagName === "TEXTAREA" ? "motif (textarea)"
+          : (String(f.getAttribute("autocapitalize") || "").toLowerCase() === "characters" ? "mot de securite" : "motif (input)");
+        return { i, art, leer: !String(f.value || "").trim(),
+          etikett: n((blk.querySelector(".frage-lbl") || {}).innerText || ""),
+          wert: n(String(f.value || "")).slice(0, 80) };
+      }).filter(Boolean);
+      const vides = stand.filter((x) => x.leer);
+      return { ok: false, stand,
+        grund: `le bouton « ${lbl} » reste FERME apres que tout ce que la boite demande a ete rempli — son infobulle dit : « ${b.title || "(aucune)"} »`
+          + (vides.length
+            ? ` ; champ(s) encore VIDE(S) : ${vides.map((x) => `${x.art} « ${x.etikett} »`).join(" · ")}`
+            : ` ; pourtant les ${stand.length} champ(s) de la boite portent un texte (${stand.map((x) => `${x.art} = « ${x.wert} »`).join(" · ")})`) };
     }
     b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
     return { ok: true, label: lbl };
   });
-  if (!clic.ok) return { ok: false, frage: box, felder, grund: clic.grund };
+  if (!clic.ok) return { ok: false, frage: box, felder, gefuellt, stand: clic.stand, grund: clic.grund };
   // On mesure l EFFET du oui : la boite se referme. Une boite restee ouverte
   // veut dire que rien n est parti.
   const zu = await aufFaktWarten(page, async (p) => !(await frageDa(p)), 20, 300);
-  return { ok: true, frage: box, felder, bestaetigt: clic.label, geschlossen: !!zu.ok };
+  return { ok: true, frage: box, felder, gefuellt, bestaetigt: clic.label, geschlossen: !!zu.ok };
 }
 
 /**
@@ -688,7 +803,7 @@ async function abschlussFormularOeffnen(page, sekunden = 40) {
  * rien : c est le mensonge de la lecon H, sous une forme nouvelle. Le drapeau
  * `ungewiss` le dit, et l appelant doit RELIRE le panneau avant de conclure.
  */
-async function abschlussOeffnenAusfuehren(page, grund, { sekunden = 180 } = {}) {
+async function abschlussOeffnenAusfuehren(page, grund, { sekunden = 180, anker = null } = {}) {
   if (!(await abschlussGrundSetzen(page, grund))) {
     return { ok: false, ungewiss: false, grund: "le champ de motif de la reouverture a disparu entre l ouverture du formulaire et la frappe" };
   }
@@ -705,8 +820,8 @@ async function abschlussOeffnenAusfuehren(page, grund, { sekunden = 180 } = {}) 
   const marke = await toastWache(page);
   const c = await abschlussKlick(page, "oeffnenAb");
   if (!c.ok) return { ok: false, ungewiss: false, grund: c.grund };
-  const f = await frageJa(page, {});
-  if (!f.ok) return { ok: false, ungewiss: false, frage: f.frage, grund: `la question « Monat wieder öffnen » n a pas pu etre confirmee : ${f.grund}` };
+  const f = await frageJa(page, { anker });
+  if (!f.ok) return { ok: false, ungewiss: false, frage: f.frage, gefuellt: f.gefuellt, grund: `la question « Monat wieder öffnen » n a pas pu etre confirmee : ${f.grund}` };
 
   const antwort = await antwortAbwarten(page, marke);
   // Un refus CITE mot pour mot est un fait : la porte a rendu la main sans
@@ -1431,7 +1546,8 @@ export const GESTE = {
           korrekturformular, versuche, wiederhergestellt: false },
         grund: `${clicZurueck.grund} — LE CONSTAT POSE PAR CETTE RECETTE RESTE SUR LA SCHICHT DE « ${ziel.name} » (${ziel.wann}), qui n en portait AUCUN : le pupitre doit le retirer a la main (Durchführung › filtre « Alle » › la carte › « ↩ Feststellung zurücknehmen », motif obligatoire).` };
     }
-    const f1 = await frageJa(page, { eingabe: MOTIF("Feststellung zurückgenommen — sie war nur zur Prüfung dieser Funktion gesetzt worden") });
+    const f1 = await frageJa(page, { anker: "chefin-durchfuehrung",
+      eingabe: MOTIF("Feststellung zurückgenommen — sie war nur zur Prüfung dieser Funktion gesetzt worden") });
     if (!f1.ok) {
       return { statut: "FAIL",
         lu: { filter: filterGewaehlt, schicht: { name: ziel.name, wann: ziel.wann },
@@ -1745,7 +1861,7 @@ export const GESTE = {
         // attente ne coute plus le mot des trois autres : la guette tourne.
         let frage = null;
         if ((await aufFaktWarten(page, frageDa, 4, 300)).ok) {
-          const f = await frageJa(page, {});
+          const f = await frageJa(page, { anker: "chefin-lohn-export" });
           frage = f.frage;
           if (!f.ok) { gemacht.push({ art, knopf: barre.knoepfe[i].label, statut: "boite non confirmee", frage, grund: f.grund }); continue; }
         }
@@ -2197,7 +2313,7 @@ export const GESTE = {
         return { statut: "FAIL", lu: { monat: cle, lage, besucht: suche.besucht, reparatur: true, signatur: rolle, wiederhergestellt: false },
           grund: `${cle} est le mois de l HORLOGE et il a ete trouve CLOS, ${signatur} : il doit etre rouvert, mais le formulaire de reouverture ne s ouvre pas : ${form.grund}. LE MOIS ${cle} RESTE CLOS : toutes les ecritures datees de ${cle} sont verrouillees pour les autres lots du lauf (Kraftstoff-Abzug, Storno du materiel, Durchführung, Unterkunft…). Le pupitre doit le rouvrir a la main (Lohn-Monat › MONATSABSCHLUSS › « Monat wieder öffnen », puis un motif, puis « Öffnen »).` };
       }
-      const auf = await abschlussOeffnenAusfuehren(page, MOTIF("Wiedereröffnung: der Monat war von einer Probe geschlossen worden und die Kampagne schreibt noch in ihn"));
+      const auf = await abschlussOeffnenAusfuehren(page, MOTIF("Wiedereröffnung: der Monat war von einer Probe geschlossen worden und die Kampagne schreibt noch in ihn"), { anker: "chefin-monat-schliessen" });
       // Le drapeau ne se DECLARE pas : il se relit sur le panneau.
       const endLage = await abschlussLage(page);
       const offen = !!(endLage && !endLage.geschlossen);
@@ -2370,7 +2486,7 @@ export const GESTE = {
         grund: `le panneau de ${cle} clos n ouvre pas son formulaire de reouverture : ${form.grund}` };
     }
     const grund = MOTIF("Wiedereröffnung: der Monat war von einer Probe geschlossen worden und die Kampagne schreibt noch in ihn");
-    const auf = await abschlussOeffnenAusfuehren(page, grund);
+    const auf = await abschlussOeffnenAusfuehren(page, grund, { anker: "chefin-monat-oeffnen" });
     // LE DERNIER MOT EST CELUI DU PANNEAU, PAS CELUI DE LA FONCTION QUI VIENT
     // DE CLIQUER (lecon H) : on relit, et on ne declare rien.
     const endLage = await abschlussLage(page);
@@ -2829,7 +2945,8 @@ export const GESTE = {
     // La guette est armee AVANT la confirmation (lecon B) : le mot de la porte
     // vit 2600 ms et la relecture qui suit le mangeait.
     const marke = await toastWache(page);
-    const f = await frageJa(page, { eingabe: MOTIF("Storno zur Prüfung der Administrator-Werkzeuge — wird sofort wieder aufgehoben") });
+    const f = await frageJa(page, { anker: "chefin-material-admin",
+      eingabe: MOTIF("Storno zur Prüfung der Administrator-Werkzeuge — wird sofort wieder aufgehoben") });
     if (!f.ok) {
       // 23.09.2026 — DEUX FAUTES DANS UNE SEULE LIGNE DE SORTIE.
       //  ① LA BOITE RESTAIT OUVERTE. La boucle des candidats ci-dessus appelle
@@ -2915,7 +3032,8 @@ export const GESTE = {
       const marke = await toastWache(page);
       const cAuf = await stornoKlick(ziel.sig, "↺");
       if (!cAuf.ok) { aufheben = { ok: false, versuch, grund: cAuf.grund }; continue; }
-      const fa = await frageJa(page, { eingabe: MOTIF("Storno aufgehoben — der Vorbefund wird unverändert wiederhergestellt") });
+      const fa = await frageJa(page, { anker: "chefin-material-admin",
+        eingabe: MOTIF("Storno aufgehoben — der Vorbefund wird unverändert wiederhergestellt") });
       if (!fa.ok) { aufheben = { ok: false, versuch, grund: fa.grund, frage: fa.frage }; continue; }
       const antwort = await antwortAbwarten(page, marke);
       const r = await aufFaktWarten(page, async () => {
@@ -3125,7 +3243,12 @@ export const GESTE = {
     }
 
     // Source et motif : les deux que la porte exige sur le chemin stellvertretend.
-    const grund = MOTIF("stellvertretend erfasst, Rückmeldung des Mitarbeiters");
+    // Le motif porte la marque, l ANCRE et le JOUR JOUE : la carte de la file
+    // rend ce texte (`span.bst-grund`), et c est par lui que le tour suivant
+    // reconnait SON depot au lieu d en empiler un second.
+    const tag = await tagImBild(page);
+    const grund = MOTIF("stellvertretend erfasst, Rückmeldung des Mitarbeiters")
+      + ` · chefin-bestaetigung-stellvertretend${tag ? ` · ${tag}` : ""}`;
     const felder = await page.evaluate(({ nm, g }) => {
       const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
       const els = [...document.querySelectorAll(".ub-row")].filter((x) =>

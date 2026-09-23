@@ -315,16 +315,51 @@ async function toastsAbwarten(page, sek = 10) {
 }
 const o_warten = (ms) => warten(ms);
 
+// ------------------------------------------------------------
+//  23.09.2026 — LE MOTIF DEVIENT OBLIGATOIRE DANS LES BOITES.
+//
+//  Les gestes destructeurs de la maison ouvrent desormais, en plus du
+//  bouton, un CHAMP DE MOTIF (`eingabe: { pflicht: true }`) ; le bouton de
+//  confirmation reste ferme tant qu il est vide (`textOk`, Bestaetigen.jsx
+//  l.46-47). Une recette qui clique « OK » sans rien ecrire reste plantee.
+//
+//  DEUX CHAMPS PEUVENT COEXISTER, ET ILS PORTENT LA MEME CLASSE
+//  `.frage-voll` : le MOTIF (textarea l.105, ou input l.109) et le MOT
+//  d irreversibilite (input l.120). Le discriminateur ne depend d AUCUNE
+//  langue : le champ du mot est le seul `input` qui porte
+//  `autocapitalize="characters"`, et son `placeholder` EST le mot a taper.
+//  Dans le DOM, le bloc du motif precede toujours celui du mot.
+//
+//  ET CE MOTIF EST UN GAIN, PAS UNE CORVEE. On y ecrit la marque du lot,
+//  l ancre et le jour joue : le geste se reconnait ensuite dans le Verlauf
+//  et sur les cartes. C est exactement ce dont l idempotence de ces ancres
+//  a besoin — au tour suivant, la recette retrouve SON propre geste au lieu
+//  d en poser un second.
+// ------------------------------------------------------------
+const grundMarke = (anker, g) => `VT2609 BE-EL2 · ${anker} · ${tagVon(g)} · Probe ${ZUSTAND.marke}`;
+
 const frageSicht = (page) => page.evaluate(() => {
   const b = document.querySelector(".frage-box");
   if (!b) return null;
+  const n = (e) => (e ? (e.innerText || "").replace(/\s+/g, " ").trim() : "");
+  const felder = [...b.querySelectorAll(".frage-blk .frage-voll")];
+  const istWort = (e) => e.tagName === "INPUT"
+    && String(e.getAttribute("autocapitalize") || "").toLowerCase() === "characters";
+  const grundFeld = felder.find((e) => !istWort(e)) || null;
+  const wortFeld = felder.find(istWort) || null;
   const ok = b.querySelector(".m-actions button.btn-prim");
   return {
-    titel: ((b.querySelector(".modal-h b") || {}).innerText || "").replace(/\s+/g, " ").trim(),
-    text: ((b.querySelector(".frage-t") || {}).innerText || "").replace(/\s+/g, " ").trim(),
-    details: ((b.querySelector(".frage-det") || {}).innerText || "").replace(/\s+/g, " ").trim(),
-    eingabe: !!b.querySelector(".frage-voll"),
-    ok_label: ok ? (ok.innerText || "").replace(/\s+/g, " ").trim() : null,
+    titel: n(b.querySelector(".modal-h b")),
+    text: n(b.querySelector(".frage-t")),
+    details: n(b.querySelector(".frage-det")),
+    eingabe: !!grundFeld,
+    eingabe_art: grundFeld ? grundFeld.tagName.toLowerCase() : null,
+    eingabe_label: grundFeld ? String(grundFeld.getAttribute("aria-label") || "") : "",
+    eingabe_wert: grundFeld ? String(grundFeld.value || "") : null,
+    wort_feld: !!wortFeld,
+    wort: wortFeld ? String(wortFeld.getAttribute("placeholder") || "") : null,
+    wort_wert: wortFeld ? String(wortFeld.value || "") : null,
+    ok_label: ok ? n(ok) : null,
     ok_gesperrt: ok ? !!ok.disabled : null,
     ok_titel: ok ? (ok.getAttribute("title") || "") : "",
   };
@@ -340,15 +375,87 @@ async function frageAbwarten(page, sek = 12) {
   }
 }
 
+/** Ecrit le MOTIF. Ces champs sont CONTROLES par React : poser `.value`
+ *  ne suffirait pas, il faut le setter natif du prototype puis un `input`
+ *  qui bouillonne (meme geste que `feldSetzen`, _rz-el-gemeinsam.mjs:177).
+ *  On vise le champ qui n est PAS celui du mot. */
 const frageEingeben = (page, text) => page.evaluate((t) => {
-  const el = document.querySelector(".frage-box .frage-voll");
+  const b = document.querySelector(".frage-box");
+  if (!b) return false;
+  const el = [...b.querySelectorAll(".frage-blk .frage-voll")].find((e) => !(e.tagName === "INPUT"
+    && String(e.getAttribute("autocapitalize") || "").toLowerCase() === "characters"));
   if (!el) return false;
   const proto = el.tagName === "TEXTAREA" ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
+  el.focus();
   Object.getOwnPropertyDescriptor(proto, "value").set.call(el, String(t));
   el.dispatchEvent(new Event("input", { bubbles: true }));
   el.dispatchEvent(new Event("change", { bubbles: true }));
   return true;
 }, text);
+
+/** Ecrit le MOT d irreversibilite quand la boite en demande un. Le mot se
+ *  lit dans le `placeholder` du champ (Bestaetigen.jsx:124) : on ne devine
+ *  aucun mot allemand, on recopie ce que l ecran montre. */
+const frageWortEingeben = (page) => page.evaluate(() => {
+  const b = document.querySelector(".frage-box");
+  if (!b) return { da: false };
+  const el = [...b.querySelectorAll(".frage-blk .frage-voll")].find((e) => e.tagName === "INPUT"
+    && String(e.getAttribute("autocapitalize") || "").toLowerCase() === "characters");
+  if (!el) return { da: false };
+  const wort = String(el.getAttribute("placeholder") || "");
+  if (!wort) return { da: true, ok: false, grund: "le champ du mot ne porte aucun placeholder : le mot a taper n est lisible nulle part a l ecran" };
+  el.focus();
+  Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set.call(el, wort);
+  el.dispatchEvent(new Event("input", { bubbles: true }));
+  el.dispatchEvent(new Event("change", { bubbles: true }));
+  return { da: true, ok: true, wort };
+});
+
+/** REMPLIT TOUT CE QUE LA BOITE DEMANDE — motif, mot, ou les deux — puis
+ *  relit la boite. Ne clique rien, ne force rien : c est
+ *  `frageAbschliessen` qui decide, et un bouton reste ferme est un FAIT a
+ *  dire, jamais a contourner. */
+async function frageFuellen(page, o, grundText) {
+  const vor = await frageSicht(page);
+  if (!vor) return { ok: false, vor: null, nach: null, grund_geschrieben: null, wort_geschrieben: null,
+    grund: "la boite a disparu avant d avoir pu etre remplie" };
+  const s = { vor, grund_geschrieben: null, wort_geschrieben: null, wort_grund: null };
+  if (vor.eingabe) {
+    const g = await frageEingeben(page, grundText);
+    s.grund_geschrieben = g ? grundText : false;
+  }
+  if (vor.wort_feld) {
+    const w = await frageWortEingeben(page);
+    s.wort_geschrieben = w.ok ? w.wort : false;
+    if (w.da && !w.ok) s.wort_grund = w.grund;
+  }
+  if (vor.eingabe || vor.wort_feld) await o.attendre(500);
+  s.nach = await frageSicht(page);
+  s.ok = s.grund_geschrieben !== false && s.wort_geschrieben !== false;
+  return s;
+}
+
+/** Remplir, valider, attendre la fermeture. Rend ce qui a ete ecrit et la
+ *  liste des faits qui manquent — l ancre les verse dans SON verdict. */
+async function frageAbschliessen(page, o, box, grundText, { zuSek = 15 } = {}) {
+  const gefuellt = await frageFuellen(page, o, grundText);
+  const bestaetigt = await frageOk(page);
+  const geschlossen = bestaetigt ? await frageWeg(page, zuSek) : null;
+  const fehler = [];
+  const titel = (box && box.titel) || "(sans titre)";
+  if (!gefuellt.vor) fehler.push(`la boite « ${titel} » a disparu de l ecran avant d avoir pu etre remplie : le geste n a ete ni confirme ni annule par la recette`);
+  if (gefuellt.grund_geschrieben === false) fehler.push(`le champ de motif de la boite « ${titel} » n a pas pu etre rempli`);
+  if (gefuellt.wort_geschrieben === false) {
+    fehler.push(`le champ du mot de la boite « ${titel} » n a pas pu etre rempli${gefuellt.wort_grund ? ` : ${gefuellt.wort_grund}` : ""}`);
+  }
+  if (!bestaetigt && gefuellt.vor) {
+    const n = gefuellt.nach || box || {};
+    fehler.push(`le bouton de confirmation de la boite « ${titel} » reste FERME apres avoir rempli tout ce qu elle demande — motif : ${n.eingabe ? (n.eingabe_wert ? `« ${n.eingabe_wert} »` : "CHAMP ENCORE VIDE") : "non demande"} ; mot : ${n.wort_feld ? (n.wort_wert ? `« ${n.wort_wert} »` : "CHAMP ENCORE VIDE") : "non demande"} ; titre du bouton ferme : « ${n.ok_titel || "(aucun)"} »`);
+  } else if (!geschlossen) {
+    fehler.push(`la boite « ${titel} » ne se referme pas apres la confirmation`);
+  }
+  return { gefuellt, bestaetigt, geschlossen, fehler, motif_ecrit: gefuellt.grund_geschrieben || null };
+}
 
 const frageOk = (page) => page.evaluate(() => {
   const b = document.querySelector(".frage-box .m-actions button.btn-prim");
@@ -2107,8 +2214,11 @@ export const GESTE = {
       return { statut: "FAIL", lu: { woche: w, knopf: geklickt },
         grund: "le clic sur « ⏰ Alle erinnern » n ouvre aucune boite frage() : la fonction promet une question qui NOMME les destinataires" };
     }
-    const bestaetigt = await frageOk(page);
-    const zu = await frageWeg(page, 15);
+    // La boite de « Alle erinnern » peut porter un motif obligatoire depuis
+    // le 23.09 : on le remplit avec la marque du lot avant de valider.
+    const antwort = await frageAbschliessen(page, o, box, grundMarke("unbest-erinnern", g));
+    const bestaetigt = antwort.bestaetigt;
+    const zu = antwort.geschlossen;
     await o.attendre(SCHREIBEN_MS);
     const toasts = await toastsAbwarten(page, 20);
     const waLinks = await page.evaluate(() => {
@@ -2140,6 +2250,8 @@ export const GESTE = {
       kasten: { titel: k.titel, namen: k.namen },
       knopf: geklickt,
       frage: box,
+      frage_gefuellt: antwort.gefuellt,
+      motif_ecrit: antwort.motif_ecrit,
       bestaetigt,
       frage_geschlossen: zu,
       toasts,
@@ -2159,8 +2271,7 @@ export const GESTE = {
     };
 
     const fehler = [];
-    if (!bestaetigt) fehler.push("le bouton de confirmation de la boite frage() n a pas pu etre clique (ferme ?)");
-    if (!zu) fehler.push("la boite frage() ne se referme pas apres la confirmation");
+    fehler.push(...antwort.fehler);
     if (!nach.ok) {
       fehler.push(`apres la confirmation, aucune ligne du board ne voit son compte de rappels monter (« N× erinnert ») ni sa classe de stufe changer, en ${nach.gewartet_s} s : la relance n est pas enregistree`);
     }
@@ -2329,8 +2440,11 @@ export const GESTE = {
       return { statut: "FAIL", lu: { woche: w, name, geklickt: klick },
         grund: "le clic sur « ✓ Validieren & übernehmen » n ouvre aucune boite frage() : la decision du 04.09 veut la question, meme sans mot d irreversibilite" };
     }
-    const bestaetigt = await frageOk(page);
-    const zu = await frageWeg(page, 15);
+    // Motif obligatoire possible depuis le 23.09 : rempli avec la marque du
+    // lot, il rend cette validation reconnaissable dans « Zuletzt entschieden ».
+    const antwort = await frageAbschliessen(page, o, box, grundMarke("unbest-valider", g));
+    const bestaetigt = antwort.bestaetigt;
+    const zu = antwort.geschlossen;
     await o.attendre(SCHREIBEN_MS);
     const toasts = await toastsAbwarten(page, 25);
 
@@ -2362,6 +2476,8 @@ export const GESTE = {
       wartend_vorher: zeileVorher ? zeileVorher.wartend : null,
       nur_unsere_schicht: nurUnsere,
       frage: box,
+      frage_gefuellt: antwort.gefuellt,
+      motif_ecrit: antwort.motif_ecrit,
       bestaetigt,
       frage_geschlossen: zu,
       toasts,
@@ -2377,8 +2493,7 @@ export const GESTE = {
     };
 
     const fehler = [];
-    if (!bestaetigt) fehler.push("le bouton de confirmation de la boite frage() n a pas pu etre clique");
-    if (!zu) fehler.push("la boite frage() ne se referme pas apres la confirmation");
+    fehler.push(...antwort.fehler);
     if (!nach.ok) fehler.push(`l entree de « ${name} » est encore dans la file de validation apres ${nach.gewartet_s} s`);
     if (!historie.some((h) => /validiert/.test(h.klasse))) {
       fehler.push(`« Zuletzt entschieden » ne porte pas « ${name} » avec la classe « validiert » (lu : ${JSON.stringify((nachher && nachher.historie || []).map((h) => h.klasse))})`);
@@ -2470,12 +2585,12 @@ export const GESTE = {
     // LE MOTIF EST-IL VRAIMENT OBLIGATOIRE ? On le mesure avant de remplir.
     const gesperrtOhneGrund = box.ok_gesperrt === true;
     const ohneGrundVersuch = await frageOk(page);      // doit echouer : le bouton est ferme
-    const grundText = `VT2609 BE · Rückmeldung falsch zugeordnet (Probe ${new Date().toISOString().slice(0, 10)})`;
-    const eingegeben = await frageEingeben(page, grundText);
-    await o.attendre(500);
-    const boxNach = await frageSicht(page);
-    const bestaetigt = await frageOk(page);
-    const zu = await frageWeg(page, 15);
+    const grundText = grundMarke("unbest-verwerfen", g);
+    const antwort = await frageAbschliessen(page, o, box, grundText);
+    const eingegeben = antwort.gefuellt.grund_geschrieben !== false && antwort.gefuellt.grund_geschrieben !== null;
+    const boxNach = antwort.gefuellt.nach;
+    const bestaetigt = antwort.bestaetigt;
+    const zu = antwort.geschlossen;
     await o.attendre(SCHREIBEN_MS);
     const toasts = await toastsAbwarten(page, 25);
 
@@ -2497,8 +2612,11 @@ export const GESTE = {
         clic_sans_motif_refuse: ohneGrundVersuch === false,
         titre_du_bouton_ferme: box.ok_titel,
         champ_de_saisie: box.eingabe,
+        art_du_champ: box.eingabe_art,
+        mot_aussi_demande: box.wort_feld ? box.wort : null,
         bouton_ouvert_avec_motif: boxNach ? boxNach.ok_gesperrt === false : null,
       },
+      frage_gefuellt: antwort.gefuellt,
       motif_ecrit: eingegeben ? grundText : null,
       bestaetigt,
       frage_geschlossen: zu,
@@ -2514,9 +2632,7 @@ export const GESTE = {
     if (!box.eingabe) fehler.push("la boite de « Verwerfen » n ouvre aucun champ de motif alors que le motif est annonce obligatoire");
     if (!gesperrtOhneGrund) fehler.push("le bouton de confirmation est OUVERT alors qu aucun motif n est saisi : le motif obligatoire ne l est pas");
     if (ohneGrundVersuch === true) fehler.push("un clic sans motif a ete accepte par le bouton de la boite");
-    if (!eingegeben) fehler.push("le champ de motif de la boite n a pas pu etre rempli");
-    if (!bestaetigt) fehler.push("le bouton de confirmation reste ferme apres la saisie du motif");
-    if (!zu) fehler.push("la boite frage() ne se referme pas apres la confirmation");
+    fehler.push(...antwort.fehler);
     if (!nach.ok) fehler.push(`l entree de « ${name} » est encore dans la file de validation apres ${nach.gewartet_s} s`);
     if (!historie.some((h) => /verworfen/.test(h.klasse))) {
       fehler.push(`« Zuletzt entschieden » ne porte pas « ${name} » avec la classe « verworfen » (lu : ${JSON.stringify((nachher && nachher.historie || []).map((h) => h.klasse))})`);

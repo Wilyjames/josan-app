@@ -802,23 +802,72 @@ const karteFeld = (page, titel, selektor, wert, idx = null) => page.evaluate((a)
 //  donc la boite, on lit ce qu elle DIT (titre, texte, details), on remplit
 //  son champ obligatoire, et on ne valide que si le bouton est ouvert.
 // ------------------------------------------------------------
+//  23.09.2026 — LA BOITE PEUT PORTER DEUX CHAMPS, ET ILS SE RESSEMBLENT.
+//  `Bestaetigen.jsx` rend deux `.inp.frage-voll` dans deux `.frage-blk` : le
+//  MOTIF (`eingabe`, textarea si `mehrzeilig`, sinon input) d abord, puis le
+//  MOT a retaper (`wort`, toujours un input, avec `autocapitalize="characters"`,
+//  `autocomplete="off"`, `spellcheck="false"` et le mot en `placeholder`).
+//  L ancien remplisseur prenait « le premier .frage-voll » : devant une boite
+//  qui ne demande QUE le mot, il y ecrivait le motif du lot, le mot ne
+//  correspondait pas, et le bouton restait ferme sans que rien ne le dise.
+//  Le discriminateur ci-dessous ne lit AUCUN libelle — la maison parle six
+//  langues et `tt()` traduit tout ce que la boite affiche.
 const frageLesen = (page) => page.evaluate(() => {
   const nn = (s) => String(s || "").replace(/\s+/g, " ").trim();
   const b = document.querySelector(".modal-bg .frage-box");
   if (!b) return null;
+  const felder = [...b.querySelectorAll(".frage-blk .frage-voll")];
+  const istWort = (el) => el.tagName === "INPUT"
+    && String(el.getAttribute("autocapitalize") || "").toLowerCase() === "characters";
+  const motivEl = felder.find((el) => !istWort(el)) || null;
+  const wortEl = felder.find(istWort) || null;
+  const lbl = (el) => {
+    const blk = el && el.closest(".frage-blk");
+    return blk ? nn((blk.querySelector(".frage-lbl") || {}).innerText) : null;
+  };
   const ok = [...b.querySelectorAll(".m-actions button")].find((x) => x.className.includes("btn-prim"));
   return {
     titel: nn((b.querySelector(".modal-h b") || {}).innerText),
     text: nn((b.querySelector(".frage-t") || {}).innerText),
     details: nn((b.querySelector(".frage-det") || {}).innerText),
-    hat_eingabe: !!b.querySelector(".frage-voll"),
-    eingabe_label: nn((b.querySelector(".frage-lbl") || {}).innerText),
+    felder: felder.length,
+    hat_eingabe: !!motivEl,
+    eingabe_label: lbl(motivEl),
+    eingabe_mehrzeilig: !!motivEl && motivEl.tagName === "TEXTAREA",
+    eingabe_wert: motivEl ? nn(motivEl.value) : null,
+    hat_wort: !!wortEl,
+    wort: wortEl ? nn(wortEl.getAttribute("placeholder")) : null,
+    wort_wert: wortEl ? nn(wortEl.value) : null,
     ok_text: ok ? nn(ok.innerText) : null,
     ok_aus: ok ? !!ok.disabled : null,
+    // Le titre du bouton ferme NOMME ce qui manque (Bestaetigen.jsx l.146-149) :
+    // c est la phrase que l ecran donne, on la rend telle quelle dans le grund.
+    ok_titel: ok ? nn(ok.getAttribute("title")) : null,
   };
 });
 
-async function frageBeantworten(page, { text = null, sekunden = 20 } = {}) {
+/** Pose une valeur dans UN des deux champs de la boite. Ces champs sont
+ *  CONTROLES par React : `.value = x` ne change rien tant que le setter natif
+ *  du prototype n a pas ete appele et qu un `input` n a pas bouillonne. */
+const frageFeldFuellen = (page, welches, wert) => page.evaluate((a) => {
+  const b = document.querySelector(".modal-bg .frage-box");
+  if (!b) return { ok: false, grund: "la boite n est plus a l ecran au moment de la saisie" };
+  const felder = [...b.querySelectorAll(".frage-blk .frage-voll")];
+  const istWort = (el) => el.tagName === "INPUT"
+    && String(el.getAttribute("autocapitalize") || "").toLowerCase() === "characters";
+  const el = a.welches === "wort" ? felder.find(istWort) : felder.find((x) => !istWort(x));
+  if (!el) return { ok: false, grund: `la boite n offre pas de champ « ${a.welches} »` };
+  const proto = el.tagName === "TEXTAREA" ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
+  el.scrollIntoView({ block: "center", behavior: "instant" });
+  el.focus();
+  Object.getOwnPropertyDescriptor(proto, "value").set.call(el, String(a.wert));
+  el.dispatchEvent(new Event("input", { bubbles: true }));
+  el.dispatchEvent(new Event("change", { bubbles: true }));
+  return { ok: String(el.value || "") === String(a.wert), tag: el.tagName.toLowerCase(),
+    laenge: String(el.value || "").length };
+}, { welches, wert });
+
+async function frageBeantworten(page, { text = null, anker = null, sekunden = 20 } = {}) {
   let box = null;
   const fin = Date.now() + sekunden * 1000;
   for (;;) {
@@ -827,38 +876,70 @@ async function frageBeantworten(page, { text = null, sekunden = 20 } = {}) {
     if (Date.now() > fin) return { ok: false, grund: `aucune boite de confirmation (.frage-box) en ${sekunden} s` };
     await warten(300);
   }
+  const gefuellt = [];
+  // LE MOTIF EST UNE TRACE, PAS UNE FORMALITE. On y met la marque du lauf, son
+  // ancre et le jour joue : le geste se reconnait ensuite dans le Verlauf et
+  // sur la carte, et le tour suivant retrouve SON propre geste au lieu d en
+  // poser un second.
   if (box.hat_eingabe) {
-    if (text === null) return { ok: false, box, grund: `la boite « ${box.titel} » exige « ${box.eingabe_label} » et la recette n a pas de motif a donner` };
-    const pose = await page.evaluate((t) => {
-      const el = document.querySelector(".modal-bg .frage-box .frage-voll");
-      if (!el) return false;
-      const proto = el.tagName === "TEXTAREA" ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
-      Object.getOwnPropertyDescriptor(proto, "value").set.call(el, t);
-      el.dispatchEvent(new Event("input", { bubbles: true }));
-      el.dispatchEvent(new Event("change", { bubbles: true }));
-      return String(el.value || "").length;
-    }, text);
-    if (!pose) return { ok: false, box, grund: "le champ obligatoire de la boite n a pas pris le motif" };
+    const motiv = text === null
+      ? marke(`${anker || "lnb"} ${TAG} · ${box.titel || "Bestaetigung"}`)
+      : text;
+    const pose = await frageFeldFuellen(page, "motiv", motiv);
+    if (!pose.ok) {
+      return { ok: false, box, grund: `le champ « ${box.eingabe_label} » de la boite « ${box.titel} » n a pas pris `
+        + `le motif — ${pose.grund || `relu ${pose.laenge} caractere(s)`}` };
+    }
+    gefuellt.push({ feld: "motiv", label: box.eingabe_label, tag: pose.tag, wert: motiv });
+  }
+  // Le mot d irreversibilite : il ne s invente pas, il se RELIT dans le
+  // placeholder du champ (le meme mot que la boite affiche en gras).
+  if (box.hat_wort) {
+    if (!box.wort) {
+      return { ok: false, box, grund: `la boite « ${box.titel} » exige un mot a retaper mais son champ ne porte `
+        + "aucun placeholder : impossible de savoir quel mot l ecran attend" };
+    }
+    const pose = await frageFeldFuellen(page, "wort", box.wort);
+    if (!pose.ok) {
+      return { ok: false, box, grund: `le champ du mot « ${box.wort} » de la boite « ${box.titel} » n a pas pris `
+        + `la saisie — ${pose.grund || `relu ${pose.laenge} caractere(s)`}` };
+    }
+    gefuellt.push({ feld: "wort", wert: box.wort, tag: pose.tag });
+  }
+  if (gefuellt.length) {
     const wieder = await frageLesen(page);
-    if (!wieder) return { ok: false, box, grund: "la boite s est refermee pendant la saisie du motif" };
+    if (!wieder) return { ok: false, box, gefuellt, grund: "la boite s est refermee pendant la saisie de ses champs" };
     box = wieder;
   }
   if (box.ok_aus) {
-    return { ok: false, box,
-      grund: `le bouton « ${box.ok_text} » de la boite reste ferme : le champ obligatoire « ${box.eingabe_label} » n a pas ete accepte` };
+    // ON NE FORCE PAS UN BOUTON FERME, ET ON NE PASSE PAS PAR LA PORTE DU
+    // MAGASIN : on dit quel champ est reste vide, et ce que l ecran donne
+    // lui-meme comme raison (le `title` du bouton).
+    const leer = [
+      box.hat_eingabe && !box.eingabe_wert ? `le motif « ${box.eingabe_label} » est reste vide` : "",
+      box.hat_wort && box.wort_wert !== box.wort
+        ? `le mot attendu « ${box.wort} » n est pas celui relu « ${box.wort_wert} »` : "",
+    ].filter(Boolean).join(" ; ");
+    return { ok: false, box, gefuellt,
+      grund: `le bouton « ${box.ok_text} » de la boite « ${box.titel} » reste ferme apres la saisie de ses `
+        + `${box.felder} champ(s)` + (leer ? ` : ${leer}` : "")
+        + (box.ok_titel ? ` — l ecran dit « ${box.ok_titel} »` : "") };
   }
   const geklickt = await page.evaluate(() => {
     const b = document.querySelector(".modal-bg .frage-box .m-actions button.btn-prim");
     if (!b || b.disabled) return false;
     b.click(); return true;
   });
-  if (!geklickt) return { ok: false, box, grund: "le bouton de confirmation de la boite est introuvable au moment du clic" };
+  if (!geklickt) {
+    return { ok: false, box, gefuellt,
+      grund: "le bouton de confirmation de la boite est introuvable au moment du clic" };
+  }
   // L EFFET, jamais le clic : la boite doit se refermer.
   for (let i = 0; i < 40; i++) {
-    if (!(await frageLesen(page))) return { ok: true, box };
+    if (!(await frageLesen(page))) return { ok: true, box, gefuellt };
     await warten(250);
   }
-  return { ok: false, box, grund: "la boite de confirmation ne s est pas refermee apres la validation" };
+  return { ok: false, box, gefuellt, grund: "la boite de confirmation ne s est pas refermee apres la validation" };
 }
 
 // ------------------------------------------------------------
@@ -2515,9 +2596,13 @@ export const GESTE = {
     lu.klick = klick;
     if (!klick.ok) return { statut: "BLOCKED", lu, grund: klick.grund };
 
-    const motiv = marke(`Datei löschen : doppelter Upload (${name})`);
+    // LE MOTIF EST LA TRACE DU LOT. La ligne de corbeille porte ce texte tel
+    // quel (`dateiPapierkorb.grund`) : marque du lauf, ancre, jour joue. Le nom
+    // du fichier n y est PAS repete — la ligne le porte deja, et la lecture de
+    // `dateienLesen` coupe a 260 caracteres.
+    const motiv = marke(`lnb-datei-loeschen ${TAG} · doppelter Upload`);
     lu.motiv = motiv;
-    const box = await frageBeantworten(page, { text: motiv });
+    const box = await frageBeantworten(page, { text: motiv, anker: "lnb-datei-loeschen" });
     lu.frage = box;
     if (!box.ok) {
       return { statut: box.box ? "FAIL" : "BLOCKED", lu,

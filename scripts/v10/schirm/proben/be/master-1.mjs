@@ -221,7 +221,10 @@ const WERKZEUG = {
 
 /** LA MARQUE DU LOT. Tout ce que ce fichier fait naitre dans le monde la
  *  porte, et c est a elle — jamais a un compte, jamais a un rang — que se
- *  reconnait « ce que la recette a fabrique elle-meme ». */
+ *  reconnait « ce que la recette a fabrique elle-meme ». Depuis que les boites
+ *  des gestes destructeurs exigent un MOTIF, cette marque va aussi dans le
+ *  champ du motif : le champ oblige devient une trace, et la trace sert
+ *  l idempotence des ancres. */
 const MARKE = "BE-Lauf master Los 1";
 
 /** Le message que ce lot fait naitre dans le journal technique : il doit etre
@@ -235,7 +238,15 @@ const ZEUGE = (n) => `${MARKE} · Zeuge fuer « neu pruefen » #${n}`;
 /** Une ligne du journal technique est-elle NOTRE oeuvre ? */
 const istUnsere = (meldung) => String(meldung || "").indexOf(MARKE) >= 0;
 
-const GRUND = (was) => `${MARKE} · ${was} · Nachweis der Funktion`;
+/** Le jour JOUE par la campagne (horloge de test VT2609), pas celui de la
+ *  machine : c est lui qui datera la trace relue dans le Verlauf. */
+const TAG = "07.10.2026";
+
+/** LE MOTIF QUE CE LOT ECRIT DANS UNE BOITE. Il porte la marque du lot, l acte
+ *  concerne et le jour joue — de sorte que chaque geste destructeur de cette
+ *  recette se reconnaisse ensuite dans le Verlauf et sur les cartes, et qu un
+ *  tour suivant retrouve SON propre geste au lieu d en poser un second. */
+const GRUND = (was) => `${MARKE} · ${was} · ${TAG} · Nachweis der Funktion`;
 
 /** Les armements du pupitre. Aucun n est arme par defaut, et chacun est nomme
  *  dans le BLOCKED qu il leve. Tous protegent la meme chose : une donnee que
@@ -379,15 +390,30 @@ const frageLesen = (page) => page.evaluate(() => {
   const nu = (s) => String(s || "").replace(/\s+/g, " ").trim();
   const b = document.querySelector(".modal.frage-box") || document.querySelector(".modal-bg .frage-box");
   if (!b) return null;
-  const wortFeld = b.querySelector('input.frage-voll[autocapitalize="characters"]');
-  const eingabeFeld = [...b.querySelectorAll(".frage-voll")].find((x) => x !== wortFeld) || null;
+  // Le DISCRIMINATEUR, qui ne depend d aucune langue : le champ du mot est
+  // TOUJOURS un `input` portant `autocapitalize="characters"` ; le champ du
+  // motif est un `textarea`, ou un `input` qui ne porte PAS cet attribut. Dans
+  // le DOM le bloc du motif vient toujours avant celui du mot, donc le premier
+  // qui passe le filtre est le bon.
+  const felder = [...b.querySelectorAll(".frage-voll")];
+  const wortFeld = felder.find((x) => x.tagName === "INPUT" && x.getAttribute("autocapitalize") === "characters") || null;
+  const eingabeFeld = felder.find((x) => x.tagName === "TEXTAREA" || x.getAttribute("autocapitalize") !== "characters") || null;
+  const prim = b.querySelector(".m-actions button.btn-prim");
   return {
     titel: nu((b.querySelector(".modal-h b") || {}).innerText),
     text: nu((b.querySelector(".frage-t") || {}).innerText) || null,
     details: nu((b.querySelector(".frage-det") || {}).innerText) || null,
     hatEingabe: !!eingabeFeld,
+    eingabeMehrzeilig: eingabeFeld ? eingabeFeld.tagName === "TEXTAREA" : null,
+    // `aria-label` est le libelle traduit : on le RAPPORTE, on ne juge jamais
+    // dessus (la maison parle six langues).
+    eingabeAria: eingabeFeld ? nu(eingabeFeld.getAttribute("aria-label")) || null : null,
+    eingabeWert: eingabeFeld ? nu(eingabeFeld.value) : null,
     eingabeLabel: eingabeFeld ? nu((eingabeFeld.closest(".frage-blk") || {}).innerText).slice(0, 120) : null,
     wort: wortFeld ? nu(wortFeld.getAttribute("placeholder")) : null,
+    wortWert: wortFeld ? nu(wortFeld.value) : null,
+    primAus: prim ? !!prim.disabled : null,
+    primTitel: prim ? nu(prim.title) || null : null,
     knoepfe: [...b.querySelectorAll(".m-actions button")].map((x) => ({
       text: nu(x.innerText), klassen: x.className, aus: !!x.disabled, titel: nu(x.title) || null,
     })),
@@ -405,15 +431,20 @@ const frageAbwarten = (page, sekunden = 10) =>
 const frageFeldSetzen = (page, wortFeld, wert) => page.evaluate(({ wortFeld, wert }) => {
   const b = document.querySelector(".modal.frage-box") || document.querySelector(".modal-bg .frage-box");
   if (!b) return false;
-  const w = b.querySelector('input.frage-voll[autocapitalize="characters"]');
-  const el = wortFeld ? w : [...b.querySelectorAll(".frage-voll")].find((x) => x !== w);
+  const felder = [...b.querySelectorAll(".frage-voll")];
+  const el = wortFeld
+    ? felder.find((x) => x.tagName === "INPUT" && x.getAttribute("autocapitalize") === "characters")
+    : felder.find((x) => x.tagName === "TEXTAREA" || x.getAttribute("autocapitalize") !== "characters");
   if (!el) return false;
   const proto = el.tagName === "TEXTAREA" ? window.HTMLTextAreaElement.prototype : window.HTMLInputElement.prototype;
   const setter = Object.getOwnPropertyDescriptor(proto, "value").set;
   el.focus(); setter.call(el, String(wert));
   el.dispatchEvent(new Event("input", { bubbles: true }));
   el.dispatchEvent(new Event("change", { bubbles: true }));
-  return true;
+  // On RELIT le champ : poser une valeur qu un composant controle refuse de
+  // garder ressemblerait a un succes, et le bouton resterait ferme sans qu on
+  // sache pourquoi.
+  return el.value === String(wert);
 }, { wortFeld, wert });
 
 /** Confirme la boite ouverte : motif si elle en demande un, mot si elle en
@@ -423,24 +454,46 @@ const frageFeldSetzen = (page, wortFeld, wert) => page.evaluate(({ wortFeld, wer
 async function frageBestaetigen(page, { grund = null } = {}) {
   const f = await frageLesen(page);
   if (!f) return { ok: false, grund: "aucune boite de question n est ouverte (.frage-box absent)" };
+  // LE MOTIF N EST PLUS UNE OPTION. Depuis que les gestes destructeurs de la
+  // maison exigent un motif, une boite peut en reclamer un la ou elle n en
+  // demandait aucun hier. Refuser faute d avoir recu un `grund` en argument
+  // ferait rendre un rouge qui accuserait ce changement a tort : la recette
+  // porte donc sa PROPRE reponse, marquee, et ne renonce que si l ecran refuse
+  // encore apres l avoir ecrite. Ce texte est en meme temps une TRACE : il se
+  // relit ensuite dans le Verlauf et sur les cartes, et c est a lui qu un tour
+  // suivant reconnait SON geste au lieu d en poser un second.
+  const motiv = grund || GRUND(f.titel || "Bestaetigung");
   if (f.hatEingabe) {
-    if (!grund) return { ok: false, frage: f, grund: "la boite demande un motif et la recette n en a pas fourni" };
-    if (!await frageFeldSetzen(page, false, grund)) return { ok: false, frage: f, grund: "le champ de motif (.frage-voll) est introuvable" };
+    if (!await frageFeldSetzen(page, false, motiv)) {
+      return { ok: false, frage: f, grund: `le champ de motif de la boite « ${f.titel || "sans titre"} » (le ${f.eingabeMehrzeilig ? "textarea" : "input"} .frage-voll sans autocapitalize="characters") n a pas garde la valeur posee` };
+    }
     await warten(250);
   }
   if (f.wort) {
-    if (!await frageFeldSetzen(page, true, f.wort)) return { ok: false, frage: f, grund: `le champ du mot « ${f.wort} » est introuvable` };
+    if (!await frageFeldSetzen(page, true, f.wort)) return { ok: false, frage: f, grund: `le champ du mot « ${f.wort} » (input.frage-voll[autocapitalize="characters"]) est introuvable ou n a pas garde la valeur posee` };
     await warten(250);
+  }
+  // Une boite peut porter LES DEUX champs (Notation, Fuhrpark Fahrzeug) : on
+  // relit l etat REEL avant de conclure, plutot que de croire ce qu on vient
+  // d ecrire. Si le bouton reste ferme, on le DIT — on ne force jamais un clic
+  // sur un bouton `disabled`, et on n appelle pas la porte par-dessus l ecran.
+  const nachFuellen = await frageLesen(page);
+  if (nachFuellen && nachFuellen.primAus) {
+    const leer = [];
+    if (nachFuellen.hatEingabe && !nachFuellen.eingabeWert) leer.push("le champ de motif (.frage-voll) est reste vide");
+    if (nachFuellen.wort && nachFuellen.wortWert !== nachFuellen.wort) leer.push(`le champ du mot « ${nachFuellen.wort} » ne porte pas le mot exige`);
+    return { ok: false, frage: nachFuellen,
+      grund: `la boite « ${nachFuellen.titel || "sans titre"} » garde son bouton de confirmation ferme apres que tout ce qu elle demande a ete rempli — titre du bouton : « ${nachFuellen.primTitel || "aucun"} »${leer.length ? ` ; ${leer.join(" ; ")}` : " ; les champs de la boite portent pourtant les valeurs posees"}` };
   }
   const klick = await page.evaluate(() => {
     const b = document.querySelector(".modal.frage-box") || document.querySelector(".modal-bg .frage-box");
     const k = b && b.querySelector(".m-actions button.btn-prim");
     if (!k) return { ok: false, grund: "le bouton de confirmation (.btn-prim) est absent de la boite" };
-    if (k.disabled) return { ok: false, grund: `le bouton de confirmation reste ferme : « ${k.title || "sans motif donne"} »` };
+    if (k.disabled) return { ok: false, grund: `le bouton de confirmation reste ferme : « ${k.title || "sans motif affiche"} »` };
     k.scrollIntoView({ block: "center", behavior: "instant" }); k.click();
     return { ok: true };
   });
-  if (!klick.ok) return { ...klick, frage: f };
+  if (!klick.ok) return { ...klick, frage: nachFuellen || f };
   // LA BOITE QUI RESTE OUVERTE N EST PAS UNE CONFIRMATION. Ce `geschlossen`
   // etait calcule et lu par personne : le geste suivant mesurait alors l ecran
   // DERRIERE la modale et rendait un rouge au mauvais motif (« clearFehler n a
@@ -821,7 +874,7 @@ export const GESTE = {
     const frage = await frageAbwarten(page, 12);
     if (!frage.ok) return { statut: "FAIL", lu: { klick }, grund: "aucune boite « Globale Demo EINSCHALTEN? » ne s est ouverte 12 s apres le clic" };
     const gelesen = frage.letzte;
-    const ok = await frageBestaetigen(page);
+    const ok = await frageBestaetigen(page, { grund: GRUND("master-demo-globale-on · Globale Demo einschalten") });
     if (!ok.ok) { await frageAbbrechen(page); return { statut: "BLOCKED", lu: { frage: gelesen, ok }, grund: ok.grund }; }
 
     // ① l EFFET, pas le clic. La photographie parcourt tout le KV du staging
@@ -927,7 +980,7 @@ export const GESTE = {
       if (!ein.ok) return { statut: "BLOCKED", lu: { vorher: vorher.schalter, ein }, grund: `la demo globale etait eteinte et n a pas pu etre allumee pour jouer l extinction : ${ein.grund}` };
       const frage = await frageAbwarten(page, 12);
       if (frage.ok) {
-        const ok = await frageBestaetigen(page);
+        const ok = await frageBestaetigen(page, { grund: GRUND("master-demo-globale-off · Vorbereitung, Demo einschalten") });
         if (!ok.ok) { await frageAbbrechen(page); return { statut: "BLOCKED", lu: { ok }, grund: `preparation impossible : ${ok.grund}` }; }
       }
       const an = await warteBis(() => demoZustand(page), (x) => x && x.da && x.an === true, { sekunden: 200, pas: 1200 });
@@ -1081,7 +1134,7 @@ export const GESTE = {
     }
 
     // --- Le geste arme -----------------------------------------------------
-    const ok = await frageBestaetigen(page, { grund: GRUND("Werksreset") });
+    const ok = await frageBestaetigen(page, { grund: GRUND("master-werksreset · Werksreset ausfuehren") });
     if (!ok.ok) { await frageAbbrechen(page); return { statut: "BLOCKED", lu: { tor, ok }, grund: ok.grund }; }
     const toasts = await toastsSammeln(page, { sekunden: 90, passt: (t) => /Werksreset|Reset|Backup/i.test(t.text) });
     const zurueck = await neuLaden(page, o, SCHIRM.diagnose);
@@ -1393,7 +1446,7 @@ export const GESTE = {
     const frage = await frageAbwarten(page, 10);
     if (!frage.ok) return { statut: "FAIL", lu: { vorher: mit, klick }, grund: "aucune boite « Fehler-Journal wirklich leeren? » ne s est ouverte apres le clic" };
     const boite = frage.letzte;
-    const ok = await frageBestaetigen(page);
+    const ok = await frageBestaetigen(page, { grund: GRUND("master-journal-leeren · Fehler-Journal leeren") });
     if (!ok.ok) { await frageAbbrechen(page); return { statut: "BLOCKED", lu: { frage: boite, ok }, grund: ok.grund }; }
 
     const leer = await warteBis(lesen, (x) => x && !x.hatTestfehler && !x.hatKnopf, { sekunden: 20, pas: 600 });
@@ -1590,7 +1643,7 @@ export const GESTE = {
     const frage = await frageAbwarten(page, 10);
     if (!frage.ok) return { statut: "FAIL", lu: { klick }, grund: "aucune boite « Tables aus dem KV befüllen? » ne s est ouverte apres le clic" };
     const boite = frage.letzte;
-    const ok = await frageBestaetigen(page);
+    const ok = await frageBestaetigen(page, { grund: GRUND("master-backfill-tables · Tables aus KV befuellen") });
     if (!ok.ok) { await frageAbbrechen(page); return { statut: "BLOCKED", lu: { frage: boite, ok }, grund: ok.grund }; }
 
     // ① le bloc de compteurs s EFFACE (setBfErgebnis(null)) : c est le depart.
@@ -1722,7 +1775,7 @@ export const GESTE = {
     const klick = await umschalterKlicken(page, bevorzugt.domain, rang);
     if (!klick.ok) return { statut: "BLOCKED", lu: { bereitschaft, bereiche: vorher.bereiche, klick }, grund: klick.grund };
 
-    const kette = await frageKette(page, { hoechstens: 2 });
+    const kette = await frageKette(page, { hoechstens: 2, grund: GRUND("master-lese-umschalter · Lesequelle unveraendert neu setzen") });
     if (!kette.ok) { await frageAbbrechen(page); return { statut: kette.gelesen.length ? "FAIL" : "BLOCKED", lu: { bereitschaft, klick, kette }, grund: kette.grund }; }
     const wortGefragt = kette.gelesen.some((f) => f && f.wort);
 
@@ -1872,7 +1925,7 @@ export const GESTE = {
     const frage = await frageAbwarten(page, 10);
     if (!frage.ok) return { statut: "FAIL", lu: { simulation: planZeile, geaendert }, grund: "aucune boite « v2-Rollen für alle aktiven Konten setzen? » ne s est ouverte" };
     const boite = frage.letzte;
-    const ok = await frageBestaetigen(page);
+    const ok = await frageBestaetigen(page, { grund: GRUND("master-v2-rollen · v2-Rollen setzen") });
     if (!ok.ok) { await frageAbbrechen(page); return { statut: "BLOCKED", lu: { frage: boite, ok }, grund: ok.grund }; }
     const fertig = await warteBis(async () => ({ s: await synchroLesen(page), toasts: await toastsHolen(page).catch(() => []) }),
       (x) => x && x.s && x.s.mono.some((m) => m.text.indexOf("✅") === 0), { sekunden: 120, pas: 1500 });

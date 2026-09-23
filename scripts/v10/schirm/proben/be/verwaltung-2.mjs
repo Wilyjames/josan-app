@@ -196,9 +196,13 @@
 //  7) UN GESTE QUI PASSE PAR UNE QUESTION NE SE PROUVE PAS SANS ELLE. Sept
 //     des dix fonctions ouvrent la boite de la maison (`components/Bestaetigen`),
 //     la plupart avec un MOTIF obligatoire. `frageBestaetigen` lit le titre de
-//     la boite, pose le motif, verifie que le bouton n est pas ferme (il dirait
-//     pourquoi dans son `title`) et confirme. Un clic qui ouvre une boite et
-//     s y arrete ne rend ni erreur ni compte : c est le dixieme faux vert.
+//     la boite, REMPLIT CHACUN de ses champs — le motif et, s il existe, le mot
+//     a taper, distingues par leur STRUCTURE et non par un libelle traduit —
+//     verifie que le bouton n est pas ferme (il dirait pourquoi dans son
+//     `title`) et confirme. Un clic qui ouvre une boite et s y arrete ne rend
+//     ni erreur ni compte : c est le dixieme faux vert. Et le motif n est pas
+//     un remplissage : il porte la marque du lot et l ancre du geste, donc la
+//     trace qui permet de retrouver SON propre geste au tour suivant.
 //
 //  8) AUCUN LIBELLE TRADUIT NE SERT DE CIBLE. Les ecrans se visent par
 //     `data-view` (naviZu), les sections par leur pictogramme `.sec-n`
@@ -472,48 +476,125 @@ const sektionWort = async (page, pikto, s) => `aucune section « ${pikto} » en 
     ? " — le squelette .skel-lade est ENCORE a l ecran : le morceau a la demande (faul(), App.jsx l.295) n avait pas fini d arriver"
     : " et plus aucun squelette .skel-lade : l ecran est monte sans cette section");
 
-/** La boite de la maison (components/Bestaetigen.jsx) : son titre, son motif
- *  s il en faut un, et sa validation. On rend ce qu on a LU dans la boite :
- *  un geste qui passe par une question ne se prouve pas sans elle. */
+/** La boite de la maison (components/Bestaetigen.jsx) : son titre, ses champs,
+ *  et sa validation. On rend ce qu on a LU dans la boite : un geste qui passe
+ *  par une question ne se prouve pas sans elle.
+ *
+ *  23.09.2026 — LA BOITE PEUT PORTER DEUX CHAMPS, ET ILS ONT LA MEME CLASSE.
+ *  `.frage-voll` habille l un comme l autre (Bestaetigen.jsx l.104-124). On
+ *  remplissait jusqu ici le PREMIER venu : le jour ou une boite ne demande
+ *  qu un MOT, notre motif serait parti dans le champ du mot, le bouton serait
+ *  reste ferme, et le rouge aurait accuse l ecran. Les deux champs se separent
+ *  par leur STRUCTURE, jamais par un libelle — tout texte de la boite passe
+ *  par tt() et la maison parle six langues :
+ *   · le MOT est toujours un `input` porteur de `autocapitalize="characters"`
+ *     (avec `autocomplete="off"`, `spellcheck="false"`), et son `placeholder`
+ *     EST le mot a taper (l.120-124) ;
+ *   · le MOTIF est un `textarea` quand `eingabe.mehrzeilig`, sinon un `input`
+ *     SANS cet attribut ; dans le DOM son bloc vient TOUJOURS avant celui du
+ *     mot (l.98-114 avant l.115-126).
+ *  Le bouton `.btn-prim` n ouvre que lorsque les DEUX sont satisfaits
+ *  (`frei = wortStimmt(wort, wortEingabe) && textOk`, l.47) : on remplit donc
+ *  tout ce que la boite demande AVANT de juger, et s il reste ferme on
+ *  rapporte son `title` AVEC l etat de chaque champ — la cause est l un des
+ *  deux. On ne force jamais un clic sur un bouton ferme, et on n appelle
+ *  jamais la porte du magasin par-dessus l ecran.
+ *
+ *  Et le motif porte la MARQUE du lot (`GRUND`, plus l ancre du geste que
+ *  l appelant ajoute) : ce champ obligatoire devient une TRACE. Le geste se
+ *  reconnait ensuite dans le Verlauf et sur la carte, et c est exactement ce
+ *  dont l idempotence de ces lots a besoin — au tour suivant la recette
+ *  retrouve SON propre geste au lieu d en poser un second. */
 async function frageBestaetigen(page, grund = null) {
+  const marke = String(grund || GRUND);
   const offen = await abwarten(page, () => {
     const b = document.querySelector(".modal-bg .modal.frage-box") || document.querySelector(".frage-box");
     if (!b) return null;
     const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+    const felder = [...b.querySelectorAll("textarea.frage-voll, input.frage-voll")];
+    const istWort = (f) => f.tagName === "INPUT"
+      && String(f.getAttribute("autocapitalize") || "").toLowerCase() === "characters";
+    const wortFeld = felder.find(istWort) || null;
     return {
       titel: n((b.querySelector(".modal-h") || {}).innerText).slice(0, 160),
       text: n((b.querySelector(".frage-t") || {}).innerText).slice(0, 200),
       details: n((b.querySelector(".frage-det") || {}).innerText).slice(0, 220),
-      eingabe: !!b.querySelector(".frage-voll"),
+      eingabe: felder.some((f) => !istWort(f)),
+      wort: wortFeld ? String(wortFeld.getAttribute("placeholder") || "") : null,
     };
   }, null, 8);
   if (!offen) return { boite: null, valide: false, grund: "aucune boite frage() ne s est ouverte" };
-  if (offen.eingabe) {
-    await page.evaluate((g) => {
+
+  // CHAQUE champ demande recoit ce qui lui revient, et rien d autre. Ces
+  // champs sont CONTROLES par React : poser `.value` ne suffit pas, il faut le
+  // setter natif du prototype puis un `input` qui bouillonne — le geste de
+  // `feldSetzen` (scripts/v10/schirm/proben/_rz-el-gemeinsam.mjs l.177-200).
+  let gefuellt = { motiv: null, wort: null };
+  if (offen.eingabe || offen.wort !== null) {
+    gefuellt = await page.evaluate((g) => {
       const b = document.querySelector(".modal-bg .modal.frage-box") || document.querySelector(".frage-box");
-      const f = b && b.querySelector("textarea.frage-voll, input.frage-voll");
-      if (!f) return;
-      const proto = f.tagName === "TEXTAREA" ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
-      const setter = Object.getOwnPropertyDescriptor(proto, "value").set;
-      f.focus(); setter.call(f, String(g || "VT2609 · bloc BE"));
-      f.dispatchEvent(new Event("input", { bubbles: true }));
-      f.dispatchEvent(new Event("change", { bubbles: true }));
-    }, grund);
+      if (!b) return { motiv: null, wort: null, fehler: "la boite a disparu avant le remplissage" };
+      const felder = [...b.querySelectorAll("textarea.frage-voll, input.frage-voll")];
+      const istWort = (f) => f.tagName === "INPUT"
+        && String(f.getAttribute("autocapitalize") || "").toLowerCase() === "characters";
+      const setzen = (f, v) => {
+        const proto = f.tagName === "TEXTAREA" ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
+        const setter = Object.getOwnPropertyDescriptor(proto, "value").set;
+        f.scrollIntoView({ block: "center", behavior: "instant" });
+        f.focus(); setter.call(f, String(v));
+        f.dispatchEvent(new Event("input", { bubbles: true }));
+        f.dispatchEvent(new Event("change", { bubbles: true }));
+        return f.value;
+      };
+      const motivFeld = felder.find((f) => !istWort(f)) || null;
+      const wortFeld = felder.find(istWort) || null;
+      const r = { motiv: null, wort: null };
+      if (motivFeld) r.motiv = setzen(motivFeld, g);
+      if (wortFeld) {
+        // Le mot a taper EST le `placeholder` du champ ; a defaut, l aria-label
+        // le repete apres sa consigne traduite (l.122), donc son dernier mot.
+        const ph = String(wortFeld.getAttribute("placeholder") || "").trim();
+        const ari = String(wortFeld.getAttribute("aria-label") || "").trim();
+        const wort = ph || (ari ? ari.split(/\s+/).pop() : "");
+        r.wort = wort ? setzen(wortFeld, wort) : "";
+      }
+      return r;
+    }, marke);
     await warten(400);
   }
+
   // Le bouton de droite (`.btn-prim`) porte un libelle traduit ; sa PLACE et
   // sa classe, elles, ne le sont pas. Un bouton ferme n est jamais « clique » :
-  // il dit pourquoi dans son `title`, et on le rapporte.
+  // il dit pourquoi dans son `title`, et on le rapporte avec l etat lu de
+  // chaque champ APRES remplissage.
   const valide = await page.evaluate(() => {
+    const box = document.querySelector(".modal-bg .modal.frage-box") || document.querySelector(".frage-box");
     const b = document.querySelector(".modal-bg .m-actions button.btn-prim")
       || document.querySelector(".frage-box .m-actions button.btn-prim");
     if (!b) return { ok: false, grund: "aucun bouton .btn-prim dans la boite" };
-    if (b.disabled) return { ok: false, grund: `bouton ferme : ${b.getAttribute("title") || "sans motif"}` };
+    if (b.disabled) {
+      const felder = box ? [...box.querySelectorAll("textarea.frage-voll, input.frage-voll")] : [];
+      const istWort = (f) => f.tagName === "INPUT"
+        && String(f.getAttribute("autocapitalize") || "").toLowerCase() === "characters";
+      const motivFeld = felder.find((f) => !istWort(f)) || null;
+      const wortFeld = felder.find(istWort) || null;
+      const etat = [
+        motivFeld
+          ? `champ du motif (${motivFeld.tagName.toLowerCase()}.frage-voll) : ${String(motivFeld.value || "").trim() ? "rempli" : "RESTE VIDE apres remplissage"}`
+          : "la boite ne demande aucun motif",
+        wortFeld
+          ? `champ du mot (input.frage-voll[autocapitalize=characters], placeholder « ${wortFeld.getAttribute("placeholder") || ""} ») : ${String(wortFeld.value || "").trim() ? `porte « ${String(wortFeld.value).trim()} »` : "RESTE VIDE apres remplissage"}`
+          : "la boite ne demande aucun mot",
+      ].join(" ; ");
+      return { ok: false,
+        grund: `bouton .btn-prim ferme APRES remplissage — son title dit « ${b.getAttribute("title") || "sans motif"} » ; ${etat}. Aucun clic n a ete force, et la porte du magasin n a pas ete appelee par-dessus l ecran.` };
+    }
     b.click(); return { ok: true };
   });
   await warten(900);
   const reste = await page.evaluate(() => !!document.querySelector(".modal-bg"));
-  return { boite: offen, valide: !!valide.ok, grund: valide.ok ? "" : valide.grund, boite_reste: reste };
+  return { boite: offen, valide: !!valide.ok, grund: valide.ok ? "" : valide.grund,
+    boite_reste: reste, gefuellt };
 }
 
 /** Atteindre un ecran du menu lateral. `naviZu` conclut sur l EGALITE du
@@ -1885,7 +1966,7 @@ export const GESTE = {
       const v1 = await toastWache(page);
       const k = await dokEntfernenKlick(page, DOK_MARKE);
       if (!k.ok) return { statut: "BLOCKED", grund: `le bouton 🗑 de la ligne ne se trouve pas : ${k.grund}` };
-      const boite = await frageBestaetigen(page, null);
+      const boite = await frageBestaetigen(page, `${GRUND} · verwaltung-dokument-entfernen-retour · ${DOK_MARKE} · 07.10.2026`);
       if (!boite.valide) return { statut: "BLOCKED", lu: { boite },
         grund: `la boite « Dokument wirklich entfernen? » ne s est pas validee : ${boite.grund}` };
 
@@ -2081,7 +2162,7 @@ export const GESTE = {
       const v1 = await toastWache(page);
       const k = await dokEntfernenKlick(page, DOK_MARKE);
       if (!k.ok) return { statut: "BLOCKED", grund: `le 🗑 de la ligne (premier geste, obligatoire avant la purge) ne se trouve pas : ${k.grund}` };
-      const boite = await frageBestaetigen(page, null);
+      const boite = await frageBestaetigen(page, `${GRUND} · verwaltung-dokument-endgueltig · Schritt 1/2 entfernen · ${DOK_MARKE} · 07.10.2026`);
       if (!boite.valide) return { statut: "BLOCKED", lu: { boite },
         grund: `la boite de retrait ne s est pas validee : ${boite.grund}` };
       const imKorb = await abwartenMitToast(page, ({ alt }) => {

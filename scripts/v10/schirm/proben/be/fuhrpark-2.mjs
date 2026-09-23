@@ -149,6 +149,16 @@
 //  Aucun document qui ne porte pas le prefixe `vt2609-be-` n est jamais
 //  touche par la corbeille de ce lot.
 //
+//  LE MOTIF OBLIGATOIRE DES GESTES DESTRUCTEURS (23.09). Les boites du
+//  Fuhrpark demandent desormais un `Grund` (Pflicht) : le bouton reste ferme
+//  tant qu il est vide. Une seule ancre de ce lot passe par une telle boite,
+//  « 🗑 Dokument entfernen » du Fahrzeugpostfach, et `frageAntworten` y ecrit
+//  la SIGNATURE du lot — marque, ancre, jour joue, empreinte du tour. Ce
+//  champ devient ainsi une trace : le retrait se reconnait pour sien dans le
+//  Verlauf, au lieu de se confondre avec celui d un autre. Le champ n est
+//  JAMAIS contourne : s il reste vide et que le bouton demeure ferme, l ancre
+//  le dit, en nommant le champ et le `title` du bouton.
+//
 //  UN CLIC N EST JAMAIS UNE PREUVE. Chaque ancre relit : la ligne dans le
 //  tableau, la pastille et son `title`, la valeur du `<select>`, le nom du
 //  fichier dans la liste des pieces, la carte du vehicule apres rechargement.
@@ -393,8 +403,41 @@ async function karteMausKlick(page, kennzeichen, muster) {
   return { ok: true, text: ziel.text, rechteck, wie: "maus" };
 }
 
-/** La boite de la maison (`Bestaetigen.jsx`) : son texte, son champ, ses deux
- *  boutons — LUE, SERVIE puis CONFIRMEE EN TROIS APPELS SEPARES.
+/** Le motif que ce lot ecrit dans une boite de confirmation : sa MARQUE, l
+ *  ancre qui parle, le jour joue et l empreinte du tour. Ce champ, devenu
+ *  obligatoire sur les gestes destructeurs, n est donc pas un remplissage :
+ *  c est la SIGNATURE du geste, relisible ensuite dans le Verlauf et sur les
+ *  cartes. Au tour suivant, une recette retrouve SON propre geste au lieu d en
+ *  poser un second — l idempotence que ces lots viennent de recevoir s appuie
+ *  deja sur cette marque (`fuhrpark-anfrage-beantworten`). */
+const lotGrund = (anker, tag) =>
+  `${MARKE} · ${anker || "fuhrpark-2"} · ${tag || "VT2609"} · ${STEMPEL}`;
+
+/** La boite de la maison (`Bestaetigen.jsx`) : son texte, SES CHAMPS, ses deux
+ *  boutons — LUE, SERVIE puis CONFIRMEE EN APPELS SEPARES.
+ *
+ *  DEUX CHAMPS PEUVENT COEXISTER, ET ILS PORTENT LA MEME CLASSE.
+ *  `Bestaetigen.jsx` rend un `.inp.frage-voll` dans deux `.frage-blk`
+ *  differents :
+ *   · LE MOTIF (`eingabe`, l.104-112) — un `<textarea>` quand
+ *     `eingabe.mehrzeilig`, un `<input>` sinon, sans autre attribut ;
+ *   · LE MOT de surete (`wort`, l.120-124) — TOUJOURS un `<input>` portant
+ *     `autocapitalize="characters"`, `autocomplete="off"`, `spellcheck="false"`
+ *     et un `placeholder` qui EST le mot a taper.
+ *  Prendre « le premier `.inp.frage-voll` » ecrirait le motif dans le champ du
+ *  MOT des que les deux coexistent (Notation, Fuhrpark « Fahrzeug wirklich
+ *  löschen? ») : le mot serait faux, le bouton resterait ferme, et la recette
+ *  aurait accuse l application d un refus qu elle n a pas oppose. On trie donc
+ *  par NATURE — un attribut, jamais un libelle : les six langues de la maison
+ *  traduisent tout ce qui se lit, `aria-label` compris. L ordre du DOM (le
+ *  bloc du motif vient toujours avant celui du mot) sert de controle croise et
+ *  se consigne (`ordre_dom_ok`), il ne sert jamais de critere a lui seul.
+ *
+ *  ON NE CONTOURNE PAS UN CHAMP. La boite est remplie de tout ce qu elle
+ *  demande, puis RELUE ; si le bouton reste ferme, la recette le DIT en
+ *  nommant le champ reste vide et le `title` du bouton ferme. Aucun clic n est
+ *  force sur un bouton `disabled`, et aucune porte du magasin n est appelee
+ *  par-dessus l ecran.
  *
  *  POURQUOI TROIS. `Bestaetigen` garde le texte libre dans un etat React
  *  (`freitext`) et n envoie que lui : `onClick={() => frei && onOk(freitext)}`.
@@ -421,7 +464,7 @@ async function karteMausKlick(page, kennzeichen, muster) {
  *
  *  MESURER L EFFET, JAMAIS LE CLIC : un geste arrete sur une boite ne rend ni
  *  erreur ni compte (10e faux vert). On rend donc ce que la boite DISAIT. */
-async function frageAntworten(page, { text = "", sekunden = 12 } = {}) {
+async function frageAntworten(page, { text = "", anker = "", sekunden = 12 } = {}) {
   const fin = Date.now() + sekunden * 1000;
   let da = false;
   for (;;) {
@@ -432,41 +475,92 @@ async function frageAntworten(page, { text = "", sekunden = 12 } = {}) {
   if (!da) return { da: false, grund: "aucune boite `.modal.frage-box` n est apparue" };
   await warten(400);
 
-  //  ① LIRE ce que la boite dit, avant de la toucher.
+  //  ① LIRE ce que la boite dit ET CE QU ELLE DEMANDE, avant de la toucher.
+  //     Les deux champs se distinguent par leur NATURE (`<textarea>` ou
+  //     `autocapitalize="characters"`), jamais par leur libelle traduit.
   const box = await page.evaluate(() => {
     const nn = (s) => String(s || "").replace(/\s+/g, " ").trim();
     const b = document.querySelector(".modal.frage-box");
     if (!b) return null;
+    const felder = [...b.querySelectorAll(".frage-blk .inp.frage-voll")];
+    const istWort = (e) => e.tagName === "INPUT"
+      && String(e.getAttribute("autocapitalize") || "").toLowerCase() === "characters";
+    const iGrund = felder.findIndex((e) => !istWort(e));
+    const iWort = felder.findIndex(istWort);
     const ok = b.querySelector(".m-actions .btn-prim");
     return {
       titel: nn((b.querySelector(".modal-h b") || {}).innerText),
       corps: nn(b.innerText).slice(0, 400),
-      champ_da: !!b.querySelector(".inp.frage-voll"),
+      felder: felder.length,
+      champ_da: iGrund >= 0,
+      grund_mehrzeilig: iGrund >= 0 && felder[iGrund].tagName === "TEXTAREA",
+      grund_label: iGrund >= 0 ? nn(felder[iGrund].getAttribute("aria-label")) : null,
+      wort_da: iWort >= 0,
+      wort: iWort >= 0 ? String(felder[iWort].getAttribute("placeholder") || "") : null,
+      //  Le bloc du motif vient TOUJOURS avant celui du mot (Bestaetigen.jsx
+      //  l.98 puis l.115) : controle croise, jamais critere a lui seul.
+      ordre_dom_ok: iGrund < 0 || iWort < 0 || iGrund < iWort,
       ok_da: !!ok, ok_text: ok ? nn(ok.innerText) : null,
       ok_gesperrt_leer: ok ? !!ok.disabled : null,
       ok_titel: ok ? nn(ok.title) : null,
     };
   });
   if (!box) return { da: false, grund: "la boite s est refermee avant la reponse" };
+  //  Le jour JOUE, lu a l horloge de la page (la campagne la pose au
+  //  07.10.2026) : l ISO ne depend d aucune langue, un libelle l aurait fait.
+  const tag = await page.evaluate(() => new Date().toISOString().slice(0, 10)).catch(() => null);
+  //  Le motif : celui que l ancre dicte, sinon la signature du lot. Il n est
+  //  pose QUE si la boite offre un champ de motif.
+  const motiv = box.champ_da ? (text || lotGrund(anker, tag)) : text;
   const out = { da: true, titel: box.titel, corps: box.corps, champ_da: box.champ_da,
+    wort_da: box.wort_da, wort_verlangt: box.wort, felder: box.felder,
+    ordre_dom_ok: box.ordre_dom_ok, grund_mehrzeilig: box.grund_mehrzeilig,
+    grund_label: box.grund_label, motiv: motiv || null, tag,
     ok_gesperrt_leer: box.ok_gesperrt_leer };
   if (!box.ok_da) return { ...out, grund: "la boite ne porte aucun bouton de confirmation" };
+  //  Un texte EXIGE par l ancre sans champ pour l accueillir est un fait a
+  //  dire, pas une chose a contourner.
+  if (text && !box.champ_da) return { ...out,
+    grund: `la boite « ${box.titel} » ne porte aucun champ de motif (`
+      + `${box.felder} champ(s) \`.inp.frage-voll\`, mot ${box.wort_da ? "oui" : "non"}) : `
+      + "le texte que l ancre veut envoyer n a nulle part ou aller" };
+  if (box.wort_da && !box.wort) return { ...out,
+    grund: "la boite demande un mot de surete mais son champ ne porte aucun `placeholder` : "
+      + "le mot exact est illisible depuis la recette, et le deviner serait un pari" };
 
-  //  ② POSER la valeur — et RIEN d autre dans cet appel.
-  if (text) {
-    if (!box.champ_da) return { ...out, grund: "la boite ne porte aucun champ `.inp.frage-voll`" };
-    const gesetzt = await page.evaluate((t) => {
+  //  ② POSER tout ce que la boite demande — et RIEN d autre dans cet appel.
+  if (motiv || box.wort_da) {
+    const gesetzt = await page.evaluate((a) => {
       const b = document.querySelector(".modal.frage-box");
-      const champ = b && b.querySelector(".inp.frage-voll");
-      if (!champ) return false;
-      const proto = champ.tagName === "TEXTAREA" ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
-      champ.focus();
-      Object.getOwnPropertyDescriptor(proto, "value").set.call(champ, String(t));
-      champ.dispatchEvent(new Event("input", { bubbles: true }));
-      champ.dispatchEvent(new Event("change", { bubbles: true }));
-      return true;
-    }, text);
-    if (!gesetzt) return { ...out, grund: "le champ `.inp.frage-voll` a disparu avant la saisie" };
+      if (!b) return { ok: false, grund: "la boite s est refermee avant la saisie" };
+      const felder = [...b.querySelectorAll(".frage-blk .inp.frage-voll")];
+      const istWort = (e) => e.tagName === "INPUT"
+        && String(e.getAttribute("autocapitalize") || "").toLowerCase() === "characters";
+      //  Champs CONTROLES : le setter natif du prototype puis un `input` qui
+      //  bouillonne, sinon React ne voit jamais la valeur (feldSetzen).
+      const setz = (el, w) => {
+        const proto = el.tagName === "TEXTAREA" ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
+        el.scrollIntoView({ block: "center", behavior: "instant" });
+        el.focus();
+        Object.getOwnPropertyDescriptor(proto, "value").set.call(el, String(w));
+        el.dispatchEvent(new Event("input", { bubbles: true }));
+        el.dispatchEvent(new Event("change", { bubbles: true }));
+      };
+      const erg = { ok: true, grund_gesetzt: false, wort_gesetzt: false };
+      if (a.motiv) {
+        const g = felder.find((e) => !istWort(e));
+        if (!g) return { ok: false, grund: "le champ du motif a disparu avant la saisie" };
+        setz(g, a.motiv); erg.grund_gesetzt = true;
+      }
+      if (a.wort) {
+        const w = felder.find(istWort);
+        if (!w) return { ok: false, grund: "le champ du mot de surete a disparu avant la saisie" };
+        setz(w, a.wort); erg.wort_gesetzt = true;
+      }
+      return erg;
+    }, { motiv, wort: box.wort_da ? box.wort : null });
+    out.gesetzt = gesetzt;
+    if (!gesetzt.ok) return { ...out, grund: gesetzt.grund };
   }
 
   //  ③ LAISSER RENDRE, puis relire. Sur une boite a champ obligatoire, le
@@ -478,9 +572,14 @@ async function frageAntworten(page, { text = "", sekunden = 12 } = {}) {
       const nn = (s) => String(s || "").replace(/\s+/g, " ").trim();
       const b = document.querySelector(".modal.frage-box");
       if (!b) return null;
-      const champ = b.querySelector(".inp.frage-voll");
+      const felder = [...b.querySelectorAll(".frage-blk .inp.frage-voll")];
+      const istWort = (e) => e.tagName === "INPUT"
+        && String(e.getAttribute("autocapitalize") || "").toLowerCase() === "characters";
+      const g = felder.find((e) => !istWort(e));
+      const w = felder.find(istWort);
       const ok = b.querySelector(".m-actions .btn-prim");
-      return { wert: champ ? String(champ.value || "") : null,
+      return { wert: g ? String(g.value || "") : null,
+        wort_wert: w ? String(w.value || "") : null,
         ok_gesperrt: ok ? !!ok.disabled : null, ok_titel: ok ? nn(ok.title) : null,
         ok_text: ok ? nn(ok.innerText) : null };
     });
@@ -490,12 +589,20 @@ async function frageAntworten(page, { text = "", sekunden = 12 } = {}) {
     await warten(400);
   }
   out.feld_gelesen = nach.wert;
-  out.feld_traegt_den_text = !text || String(nach.wert || "").includes(String(text).slice(0, 40));
-  out.wert_unbeweisbar = !!text && box.ok_gesperrt_leer === false;
-  if (nach.ok_gesperrt) return { ...out, ok_gesperrt: true,
-    grund: `le bouton « ${nach.ok_text} » est reste ferme 6 s apres la saisie : `
-      + `${nach.ok_titel || "sans motif affiche"}` };
-  if (text && !out.feld_traegt_den_text) return { ...out,
+  out.wort_gelesen = nach.wort_wert;
+  out.feld_traegt_den_text = !motiv || String(nach.wert || "").includes(String(motiv).slice(0, 40));
+  out.wert_unbeweisbar = !!motiv && box.ok_gesperrt_leer === false;
+  //  LE BOUTON FERME EST UN FAIT, PAS UN OBSTACLE A FORCER : on nomme le champ
+  //  reste vide et le `title` que le bouton affiche.
+  if (nach.ok_gesperrt) {
+    const etat = (v) => (v === null ? "absent" : (String(v).trim() ? "rempli" : "VIDE"));
+    return { ...out, ok_gesperrt: true,
+      grund: `le bouton « ${nach.ok_text} » est reste ferme 6 s apres que la recette a rempli tout ce `
+        + `que la boite demande (motif ${etat(nach.wert)}, mot de surete ${etat(nach.wort_wert)}`
+        + `${box.wort ? ` — attendu « ${box.wort} »` : ""}) : `
+        + `${nach.ok_titel || "sans motif affiche"}` };
+  }
+  if (motiv && !out.feld_traegt_den_text) return { ...out,
     grund: `le champ de la boite ne porte pas le texte pose (lu : « ${nach.wert} ») : `
       + "confirmer enverrait autre chose que ce que la recette croit envoyer" };
 
@@ -1148,7 +1255,7 @@ export const GESTE = {
 
     const antwort = `VT2609-BE · Anfrage geprüft (${STEMPEL}). Ein Fahrzeug wird über die Zuordnung bereitgestellt.`;
     lu.antwort = antwort;
-    lu.dialog = await frageAntworten(page, { text: antwort });
+    lu.dialog = await frageAntworten(page, { text: antwort, anker: "fuhrpark-anfrage-beantworten" });
     if (!lu.dialog.da || lu.dialog.grund) return { statut: "BLOCKED", lu,
       grund: `la boite de reponse n a pas pu etre servie : ${lu.dialog.grund || "absente"}` };
     //  La boite doit NOMMER le demandeur, et le champ doit porter le texte au
@@ -1480,7 +1587,12 @@ export const GESTE = {
     lu.geklickt = geklickt;
     if (!geklickt.ok) { await postfachSchliessen(page); return { statut: "BLOCKED", lu, grund: geklickt.grund }; }
 
-    lu.dialog = await frageAntworten(page, {});
+    //  LA BOITE EXIGE DESORMAIS UN MOTIF. `frageAntworten` y ecrit la
+    //  signature du lot (marque, ancre, jour joue, empreinte du tour) : le
+    //  retrait se reconnait ensuite pour SIEN dans le Verlauf.
+    lu.dialog = await frageAntworten(page, { anker: "fuhrpark-postfach-loeschen" });
+    lu.motiv = lu.dialog.motiv || null;
+    lu.grund_feld_da = lu.dialog.champ_da === true;
     if (!lu.dialog.da || lu.dialog.grund) { await postfachSchliessen(page); return { statut: "BLOCKED", lu,
       grund: `la boite « Dokument wirklich aus dem Fahrzeugpostfach entfernen? » n a pas pu etre servie : `
         + `${lu.dialog.grund || "absente"}` }; }

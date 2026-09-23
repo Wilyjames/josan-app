@@ -53,9 +53,23 @@
 //     ligne jusqu a ce que le fait paraisse. Et la garde d un champ Pflicht
 //     n est pas seulement LUE, elle est JUGEE : `boxDurchlaufen({pflicht:true})`
 //     echoue quand le bouton `.btn-prim` est deja ouvert AVANT toute saisie
-//     (zielUnzureichendFrage et « Bericht wiederherstellen? » le sont ;
-//     zielMeldenFrage ne l est pas, sa note est facultative — on n invente pas
-//     une obligation que la porte ne pose pas).
+//     (zielUnzureichendFrage, « Bericht wiederherstellen? » et, depuis le
+//     23.09.2026, « Ziel löschen? » le sont ; zielMeldenFrage ne l est pas, sa
+//     note est facultative — on n invente pas une obligation que la porte ne
+//     pose pas).
+//     23.09.2026 · LE MOTIF OBLIGATOIRE. « Ziel löschen? » a gagne son champ
+//     « Grund der Löschung (Pflicht) » : le clic sur 🗑 ouvrait une boite que
+//     ce lot validait a vide, et le bouton y serait desormais reste ferme.
+//     `boxDurchlaufen` ne suppose plus rien — il LIT la boite et remplit ce
+//     qu elle porte, motif ET mot (les deux champs partagent `.frage-voll` et
+//     ne se distinguent que par leur structure). Le motif ecrit est la MARQUE
+//     du lot : « BE-TL · <ancre> · <jour de la page> · BE2609 Lauf <tampon> ».
+//     Ce que la garde impose devient ainsi la trace qui rend ces gestes
+//     reconnaissables au Verlauf, et donc rejouables sans se dupliquer.
+//     Aucune des QUATRE boites nouvelles du 23.09 (Bestätigung du plan, LN
+//     « Vorschlag ablehnen », Kraftstoff « Zuordnung aufheben », Lohn « Fall
+//     wieder öffnen ») n est touchee par ce lot, et aucun de ses gestes ne
+//     supprime une Aufgabe : rien a reparer de ce cote-la.
 //
 //  4. LES PRECONDITIONS SE FABRIQUENT A L ECRAN, ET ELLES REPARTENT. Quatre de
 //     ces fonctions exigent un objet que le monde des quatorze jours ne porte
@@ -190,12 +204,48 @@ const aktivesMenue = (page) => page.evaluate(() => {
 
 // ---- La boite de la maison (components/Bestaetigen.jsx) -------------------
 
-/** Ce que la personne a sous les yeux dans la boite ouverte. */
+//  23.09.2026 — LA BOITE DEMANDE DESORMAIS UN MOTIF.
+//
+//  Les confirmations destructrices de la maison ont gagne un champ « Grund »
+//  OBLIGATOIRE (Bestaetigen.jsx, bloc `eingabe`). Deux champs portent alors la
+//  MEME classe `.frage-voll`, et aucun libelle ne les separe — tout passe par
+//  tt(), et la maison parle six langues. Le discriminateur est STRUCTUREL :
+//    · le MOTIF est un <textarea>, ou un <input> SANS autocapitalize ;
+//    · le MOT (`wort`) est toujours un <input autocapitalize="characters">,
+//      dont le `placeholder` EST le mot a taper ;
+//    · dans le DOM, le bloc du motif precede toujours celui du mot.
+//  Le champ du secret (`geheimnis`), lui, ne porte pas `.frage-voll` : il vit
+//  dans `.frage-geheim` et ne peut pas etre confondu.
+//
+//  CE QUE LE MOTIF CONTIENT, ET POURQUOI. La marque de ce lot, l ancre du
+//  geste et le jour joue. Le champ obligatoire devient ainsi une TRACE : au
+//  Verlauf comme sur les cartes, chaque geste destructeur de cette recette se
+//  reconnait, et un second tour retrouve SON propre geste au lieu d en poser
+//  un autre. Ce qu une garde impose, on s en sert.
+
+/** Le jour de la page, lu une fois pour tout le lancement. */
+let TAG_DER_SEITE = null;
+async function gespielterTag(page) {
+  if (TAG_DER_SEITE) return TAG_DER_SEITE;
+  TAG_DER_SEITE = await seitenTag(page);
+  return TAG_DER_SEITE;
+}
+
+/** La marque que ce lot laisse dans tout champ « Grund » qu il remplit. */
+const marke = (anker, tag) => `BE-TL · ${anker || "bloc BE"} · ${tag || TAG_REPLI} · BE2609 Lauf ${LAUF}`;
+
+/** Ce que la personne a sous les yeux dans la boite ouverte, CHAMPS COMPRIS. */
 const boxLesen = (page) => page.evaluate(() => {
   const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
   const m = document.querySelector(".modal-bg .modal.frage-box");
   if (!m) return null;
   const ok = m.querySelector(".m-actions .btn-prim");
+  const felder = [...m.querySelectorAll(".frage-blk .frage-voll")];
+  // Le champ du MOT se reconnait a son attribut, jamais a son libelle.
+  const wortFeld = felder.find((f) => f.tagName === "INPUT"
+    && String(f.getAttribute("autocapitalize") || "").toLowerCase() === "characters");
+  const grundFeld = felder.find((f) => f !== wortFeld);
+  const voll = (el) => !!el && !!String(el.value || "").trim();
   return {
     kopf: n((m.querySelector(".modal-h") || {}).innerText),
     text: n((m.querySelector(".frage-t") || {}).innerText),
@@ -203,20 +253,49 @@ const boxLesen = (page) => page.evaluate(() => {
     okLabel: n((ok || {}).innerText),
     okFrei: !!ok && !ok.disabled,
     okTitel: ok ? (ok.getAttribute("title") || "") : "",
-    hatEingabe: !!m.querySelector(".frage-voll"),
+    // `hatEingabe` a toujours designe LE CHAMP DU MOTIF dans ce lot : il ne
+    // doit pas devenir vrai parce qu une boite demande un mot.
+    hatEingabe: !!grundFeld,
+    grundFeld: grundFeld ? {
+      art: grundFeld.tagName.toLowerCase(),
+      label: n(grundFeld.getAttribute("aria-label")),
+      gefuellt: voll(grundFeld),
+    } : null,
+    wortFeld: wortFeld ? {
+      wort: wortFeld.getAttribute("placeholder") || "",
+      label: n(wortFeld.getAttribute("aria-label")),
+      gefuellt: voll(wortFeld),
+    } : null,
   };
 });
 
-/** Pose le texte du champ de la boite (input OU textarea selon `mehrzeilig`). */
-const boxEingabe = (page, wert) => page.evaluate((w) => {
-  const el = document.querySelector(".modal-bg .modal.frage-box .frage-voll");
-  if (!el) return false;
-  const proto = el.tagName === "TEXTAREA" ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
-  Object.getOwnPropertyDescriptor(proto, "value").set.call(el, String(w));
-  el.dispatchEvent(new Event("input", { bubbles: true }));
-  el.dispatchEvent(new Event("change", { bubbles: true }));
-  return true;
-}, wert);
+/** Remplit TOUT ce que la boite demande : le motif (avec la marque du lot) et,
+ *  s il existe, le mot exige — que la boite donne elle-meme en `placeholder`.
+ *  Ces champs sont CONTROLES par React : poser `.value` ne suffit pas, il faut
+ *  le setter natif du prototype puis un `input` qui bouillonne (le geste de
+ *  `feldSetzen`, _rz-el-gemeinsam.mjs). */
+const boxFelderFuellen = (page, grundText) => page.evaluate((g) => {
+  const setze = (el, w) => {
+    const proto = el.tagName === "TEXTAREA" ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
+    el.focus();
+    Object.getOwnPropertyDescriptor(proto, "value").set.call(el, String(w));
+    el.dispatchEvent(new Event("input", { bubbles: true }));
+    el.dispatchEvent(new Event("change", { bubbles: true }));
+  };
+  const m = document.querySelector(".modal-bg .modal.frage-box");
+  if (!m) return { da: false, grund: false, wort: false };
+  const felder = [...m.querySelectorAll(".frage-blk .frage-voll")];
+  const wortFeld = felder.find((f) => f.tagName === "INPUT"
+    && String(f.getAttribute("autocapitalize") || "").toLowerCase() === "characters");
+  const grundFeld = felder.find((f) => f !== wortFeld);
+  const r = { da: true, grund: false, wort: false, wortWert: null, grundWert: null };
+  if (grundFeld) { setze(grundFeld, g); r.grund = true; r.grundWert = String(g); }
+  if (wortFeld) {
+    const w = wortFeld.getAttribute("placeholder") || "";
+    setze(wortFeld, w); r.wort = true; r.wortWert = w;
+  }
+  return r;
+}, grundText);
 
 /** Confirme la boite. Rend false si le bouton reste ferme (Pflicht vide). */
 const boxOk = (page) => page.evaluate(() => {
@@ -243,34 +322,59 @@ const boxOffen = (page) => page.evaluate(() => !!document.querySelector(".modal-
  *  defaut, et l appelant le rend en FAIL. Sans ce jugement, la maison pouvait
  *  cesser de calculer `frei` sans qu aucun geste de ce lot ne bronche — c est
  *  la forme de S-072, qui a deja coute une accusation ecrite sans motif. */
-async function boxDurchlaufen(page, { eingabe = null, pflicht = false, sekunden = 15 } = {}) {
+//  23.09.2026 — CE QUE LA BOITE DEMANDE, LA BOITE LE DIT. Le geste ne decide
+//  plus s il y a un champ : il LIT la boite ouverte et remplit ce qu elle
+//  porte. `eingabe` ne sert donc plus qu a DICTER le texte du motif quand la
+//  phrase compte (la consigne de renvoi, le motif de reprise) ; partout
+//  ailleurs, le motif est la marque de ce lot. Un champ qu on ne sait pas
+//  remplir n est jamais contourne : le bouton reste ferme, et le motif du
+//  rouge nomme le champ vide et le titre du bouton.
+async function boxDurchlaufen(page, { eingabe = null, pflicht = false, anker = null, sekunden = 15 } = {}) {
   const auf = await bisWahr(() => boxOffen(page), (x) => x === true, sekunden);
   if (!auf.ok) return { ok: false, grund: "aucune boite de question ne s est ouverte apres le clic" };
   const gelesen = await boxLesen(page);
-  if (eingabe != null) {
-    if (!gelesen || !gelesen.hatEingabe) {
-      await boxAbbrechen(page);
-      return { ok: false, gelesen, grund: "la boite n offre aucun champ de saisie alors que le geste en exige un" };
-    }
-    // La preuve de la garde : SANS texte, le bouton doit rester ferme.
-    const vorEingabe = gelesen.okFrei;
-    if (pflicht && vorEingabe) {
-      await boxAbbrechen(page);
-      return { ok: false, gelesen, okFreiOhneText: true,
-        grund: "la garde du champ obligatoire ne tient pas : le bouton de confirmation est ouvert avant toute saisie" };
-    }
-    await boxEingabe(page, eingabe);
-    await warten(300);
-    const nachEingabe = await boxLesen(page);
-    const bestaetigt = await boxOk(page);
-    if (!bestaetigt) return { ok: false, gelesen: nachEingabe, grund: "le bouton de confirmation est reste desactive apres la saisie" };
-    const zu = await bisWahr(() => boxOffen(page), (x) => x === false, 15);
-    return { ok: true, gelesen, okFreiOhneText: vorEingabe, okFreiMitText: !!(nachEingabe && nachEingabe.okFrei), geschlossen: zu.ok };
+  const diktiert = eingabe != null;
+  if (diktiert && (!gelesen || !gelesen.hatEingabe)) {
+    await boxAbbrechen(page);
+    return { ok: false, gelesen, grund: "la boite n offre aucun champ de saisie alors que le geste en exige un" };
   }
+  const zuFuellen = !!gelesen && (gelesen.hatEingabe || !!gelesen.wortFeld);
+
+  // ① La boite nue : rien a remplir, le bouton doit deja etre ouvert.
+  if (!zuFuellen) {
+    const bestaetigt = await boxOk(page);
+    if (!bestaetigt) return { ok: false, gelesen, grund: `le bouton de confirmation est desactive (titre : « ${(gelesen && gelesen.okTitel) || ""} »)` };
+    const zu = await bisWahr(() => boxOffen(page), (x) => x === false, 15);
+    return { ok: true, gelesen, geschlossen: zu.ok };
+  }
+
+  // ② La preuve de la garde, LUE AVANT toute saisie. Elle n est jugee que
+  //    lorsque l appelant sait la porte obligatoire : on n invente pas une
+  //    obligation que la boite ne pose pas.
+  const vorEingabe = gelesen.okFrei;
+  if (pflicht && vorEingabe) {
+    await boxAbbrechen(page);
+    return { ok: false, gelesen, okFreiOhneText: true,
+      grund: "la garde du champ obligatoire ne tient pas : le bouton de confirmation est ouvert avant toute saisie" };
+  }
+
+  // ③ On remplit TOUT ce que la boite demande — le motif, et le mot s il y en
+  //    a un (Notation, Fuhrpark Fahrzeug : les deux champs coexistent).
+  const text = diktiert ? eingabe : marke(anker, await gespielterTag(page));
+  const gefuellt = await boxFelderFuellen(page, text);
+  await warten(300);
+  const nachEingabe = await boxLesen(page);
   const bestaetigt = await boxOk(page);
-  if (!bestaetigt) return { ok: false, gelesen, grund: `le bouton de confirmation est desactive (titre : « ${(gelesen && gelesen.okTitel) || ""} »)` };
+  if (!bestaetigt) {
+    const leer = [];
+    if (nachEingabe && nachEingabe.grundFeld && !nachEingabe.grundFeld.gefuellt) leer.push(`le champ du motif (« ${nachEingabe.grundFeld.label} ») est reste vide`);
+    if (nachEingabe && nachEingabe.wortFeld && !nachEingabe.wortFeld.gefuellt) leer.push(`le champ du mot (« ${nachEingabe.wortFeld.wort} ») est reste vide`);
+    return { ok: false, gelesen: nachEingabe, gefuellt,
+      grund: `le bouton de confirmation est reste desactive apres la saisie${leer.length ? ` : ${leer.join(" ; ")}` : " alors que tous les champs de la boite sont remplis"} (titre du bouton ferme : « ${(nachEingabe && nachEingabe.okTitel) || ""} »)` };
+  }
   const zu = await bisWahr(() => boxOffen(page), (x) => x === false, 15);
-  return { ok: true, gelesen, geschlossen: zu.ok };
+  return { ok: true, gelesen, gefuellt, grundText: gefuellt.grund ? text : null,
+    okFreiOhneText: vorEingabe, okFreiMitText: !!(nachEingabe && nachEingabe.okFrei), geschlossen: zu.ok };
 }
 
 // ---- Les Ziele (TeamleiterBereich › ZieleTab) -----------------------------
@@ -423,7 +527,7 @@ async function zielAnlegen(page, o, titel, { periode = "tag", datum = null, roll
  *  d autre : le titre porte le tampon LAUF. Sans ce retrait, les Ziele du banc
  *  entreraient dans `zielFortschritt`, le taux d atteinte que la GF relit.
  *  Best-effort : le resultat part dans `lu`, il ne decide d aucun verdict. */
-async function zielAufraeumen(page, o, titel) {
+async function zielAufraeumen(page, o, titel, anker = "aufraeumen") {
   try {
     const nav = await zuZiele(page, o);
     if (!nav.ok) return { ok: false, grund: `ecran Ziele non atteint : ${nav.grund || "?"}` };
@@ -431,7 +535,9 @@ async function zielAufraeumen(page, o, titel) {
     if (!da.ok) return { ok: true, schon_weg: true };
     const geklickt = await zielKnopf(page, titel, "🗑");
     if (!geklickt.ok) return { ok: false, grund: geklickt.grund };
-    const box = await boxDurchlaufen(page);
+    // « Ziel löschen? » exige un motif depuis le 23.09 : le rangement le donne
+    // comme le geste — la marque du lot, pour que le Verlauf sache d ou il vient.
+    const box = await boxDurchlaufen(page, { anker });
     if (!box.ok) return { ok: false, grund: box.grund };
     await schreibungenAbwarten(page, 45);
     const weg = await bisWahr(() => zielLesen(page, titel), (z) => z.da === false, 20);
@@ -883,7 +989,7 @@ export const GESTE = {
     }
     const ab = await zielKnopf(page, titel, "✓");
     if (!ab.ok) return { statut: "BLOCKED", lu: { z2: wiederGemeldet.wert, ab }, grund: `le bouton « ✓ Abschließen » est absent : ${ab.grund}` };
-    const boxAb = await boxDurchlaufen(page);
+    const boxAb = await boxDurchlaufen(page, { anker: "teamleiter-ziel-pruefung/abschliessen" });
     if (!boxAb.ok) return { statut: "FAIL", lu: { boxAb }, grund: `la boite « Ziel abschließen? » : ${boxAb.grund}` };
     await schreibungenAbwarten(page, 45);
     const nachAb = await bisWahr(() => zielLesen(page, titel), (z) => z.da && z.farbe === "gruen", 25);
@@ -897,7 +1003,7 @@ export const GESTE = {
     }
     // Le Ziel de ce lot repart : laisse « erreicht », il gonflerait le taux
     // d atteinte du jour que la GF relit (`zielFortschritt`).
-    const aufgeraeumt = await zielAufraeumen(page, o, titel);
+    const aufgeraeumt = await zielAufraeumen(page, o, titel, "teamleiter-ziel-pruefung/aufraeumen");
     return { statut: "PASS", lu: {
       titel, tag_der_seite: angelegt.tag || null,
       gemeldet: { farbe: z0.farbe, chip: z0.statusChip, note: z0.rueckmeldung, knoepfe: z0.knoepfe.map((k) => k.text) },
@@ -959,7 +1065,7 @@ export const GESTE = {
     }
     // Le Ziel de ce lot repart — il resterait sinon « offen » dans la periode
     // du jour, avec sa date d atteinte, a chaque lancement.
-    const aufgeraeumt = await zielAufraeumen(page, o, titel);
+    const aufgeraeumt = await zielAufraeumen(page, o, titel, "teamleiter-ziel-verdict-manuel/aufraeumen");
     return { statut: "PASS", lu: { titel, tag_der_seite: angelegt.tag || null,
       anfangs: { farbe: anfangs.farbe, chip: anfangs.statusChip }, schritte,
       erreicht_am_ueberlebt: letzter.erreichtAm, aufgeraeumt } };
@@ -991,7 +1097,10 @@ export const GESTE = {
 
     const geklickt = await zielKnopf(page, titel, "🗑");
     if (!geklickt.ok) return { statut: "BLOCKED", lu: { vorher, geklickt }, grund: `le bouton « 🗑 » est absent de la carte : ${geklickt.grund}` };
-    const box = await boxDurchlaufen(page);
+    // 23.09.2026 — « Grund der Löschung (Pflicht) » : la porte le declare
+    // obligatoire (TeamleiterBereich.jsx), la garde est donc JUGEE comme
+    // partout ailleurs dans ce lot, et le motif ecrit est la marque du geste.
+    const box = await boxDurchlaufen(page, { anker: "teamleiter-ziel-loeschen", pflicht: true });
     if (!box.ok) return { statut: "FAIL", lu: { vorher, box }, grund: `la boite « Ziel löschen? » : ${box.grund}` };
     await schreibungenAbwarten(page, 45);
 
@@ -1003,7 +1112,11 @@ export const GESTE = {
     }
     return { statut: "PASS", lu: { titel,
       vorher: { farbe: vorher.farbe, chip: vorher.statusChip, erreichtAm: vorher.erreichtAm },
-      boite: box.gelesen, nachher_da: false } };
+      boite: box.gelesen,
+      grund_der_loeschung: box.grundText,
+      ok_frei_ohne_text: box.okFreiOhneText, ok_frei_mit_text: box.okFreiMitText,
+      pflicht_garde_geprueft: !!box.gefuellt && box.gefuellt.grund,
+      nachher_da: false } };
   },
 
   // ----------------------------------------------------------

@@ -33,6 +33,11 @@
 //     NotificationCenter}.jsx pour la cloche.
 //   . src/components/Bestaetigen.jsx — la boite frage() est
 //     « .modal-bg .frage-box », son OK « .m-actions button.btn-prim ».
+//     DEPUIS LE 17.09 les deux boites de ce lot (« Ereignis wirklich
+//     entfernen? », « Versicherungsvertrag wirklich löschen? ») portent un
+//     champ « Grund (Pflicht) » : `textOk` (l.46) garde le bouton FERME tant
+//     qu il est vide. Le remplisseur `frageFuellen` ecrit la marque du lot,
+//     l ancre et le jour — voir `motivText`.
 //   . src/legacy/App.jsx l.2046 — le groupe de menu FUHRPARK et ses entrees
 //     « TÜV & Wartung », « Ereignisse », « Fahrten je Fahrzeug »,
 //     « Versicherung ».
@@ -153,23 +158,119 @@ const frageLesen = (page) => page.evaluate(() => {
   if (!b) return null;
   const ok = b.querySelector(".m-actions button.btn-prim");
   const ic = b.querySelector(".antrag-ic");
+  // LES CHAMPS QUE LA BOITE EXIGE (Bestaetigen.jsx l.98-126). Les deux blocs
+  // portent la MEME classe « .inp.frage-voll » : le seul discriminateur qui ne
+  // depende d aucune langue est la NATURE du champ — le mot est toujours un
+  // <input autocapitalize="characters"> (l.121) et son placeholder EST le mot ;
+  // le motif est un <textarea> (eingabe.mehrzeilig) ou un <input> SANS cet
+  // attribut. Le bloc du motif vient toujours en premier dans le DOM.
+  const felder = [...b.querySelectorAll(".frage-blk .inp.frage-voll")];
+  const istWort = (el) => el.tagName === "INPUT"
+    && String(el.getAttribute("autocapitalize") || "").toLowerCase() === "characters";
+  const motiv = felder.find((el) => !istWort(el)) || null;
+  const wort = felder.find(istWort) || null;
   return {
     titel: n((b.querySelector(".modal-h b") || {}).innerText),
     text: n(b.innerText),
     details: n((b.querySelector(".frage-det") || {}).innerText),
     okLabel: ok ? n(ok.innerText) : null,
     okGesperrt: ok ? !!ok.disabled : null,
+    okTitel: ok ? n(ok.getAttribute("title")) : null,
     ic: ic ? n(ic.innerText) : null,
     icFarbe: ic ? getComputedStyle(ic).backgroundColor : null,
     gefahr: ic ? n(ic.innerText) === "🗑" : null,
+    motivFeld: motiv ? { tag: motiv.tagName.toLowerCase(), label: n(motiv.getAttribute("aria-label")), wert: motiv.value || "" } : null,
+    wortFeld: wort ? { wort: wort.getAttribute("placeholder") || "", label: n(wort.getAttribute("aria-label")), wert: wort.value || "" } : null,
   };
 });
 
+/** LE MOTIF QUE CE LOT ECRIT. Depuis le 17.09 les boites des gestes
+ *  destructeurs du Fuhrpark portent un « Grund (Pflicht) » : le bouton reste
+ *  FERME tant qu il est vide (Bestaetigen.jsx l.46-47, `textOk`). Ce champ
+ *  n est pas une formalite a franchir, c est une TRACE : on y ecrit la marque
+ *  du lot, l ancre jouee et le jour du lauf, si bien que chaque suppression de
+ *  cette recette se reconnait ensuite dans le Verlauf et dans les cartes — ce
+ *  qui sert l idempotence que ce lot vient de recevoir (au tour suivant, on
+ *  retrouve SON propre geste au lieu d en poser un second). */
+const MARKE_LOT = "VT2609-BE-FP3";
+const motivText = (anker) => `${MARKE_LOT} · ${anker || "geste"} · ${TAG}`;
+
+/** Remplit CE QUE LA BOITE DEMANDE, et rien d autre. Les champs sont React
+ *  CONTROLES : poser `.value` ne suffit pas, il faut le setter natif du
+ *  prototype puis un `input` qui bouillonne (meme geste que `feldSetzen`,
+ *  scripts/v10/schirm/proben/_rz-el-gemeinsam.mjs l.177). Le mot a taper se
+ *  lit dans le PLACEHOLDER du champ (Bestaetigen.jsx l.124), jamais dans le
+ *  libelle du bloc, qui passe par tt() et parle six langues. */
+const frageFuellen = (page, motiv) => page.evaluate((motiv) => {
+  const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+  const b = document.querySelector(".modal-bg .frage-box");
+  if (!b) return { ok: false, grund: "aucune boite « .modal-bg .frage-box » ouverte a remplir" };
+  const felder = [...b.querySelectorAll(".frage-blk .inp.frage-voll")];
+  const istWort = (el) => el.tagName === "INPUT"
+    && String(el.getAttribute("autocapitalize") || "").toLowerCase() === "characters";
+  const setzen = (el, wert) => {
+    const proto = el.tagName === "TEXTAREA" ? window.HTMLTextAreaElement.prototype : window.HTMLInputElement.prototype;
+    const setter = Object.getOwnPropertyDescriptor(proto, "value").set;
+    el.scrollIntoView({ block: "center", behavior: "instant" });
+    el.focus();
+    setter.call(el, String(wert));
+    el.dispatchEvent(new Event("input", { bubbles: true }));
+    el.dispatchEvent(new Event("change", { bubbles: true }));
+    return el.value;
+  };
+  const motivFeld = felder.find((el) => !istWort(el)) || null;
+  const wortFeld = felder.find(istWort) || null;
+  const res = { ok: true, felder: felder.length, motiv: null, wort: null };
+  if (motivFeld) {
+    res.motiv = { tag: motivFeld.tagName.toLowerCase(), label: n(motivFeld.getAttribute("aria-label")),
+      geschrieben: setzen(motivFeld, motiv) };
+  }
+  if (wortFeld) {
+    const wort = wortFeld.getAttribute("placeholder") || "";
+    if (!wort) {
+      return { ok: false, felder: felder.length, motiv: res.motiv,
+        grund: "la boite exige un mot a taper et son champ ne porte AUCUN placeholder : le mot n est pas lisible a l ecran, on ne le devine pas" };
+    }
+    res.wort = { wort, label: n(wortFeld.getAttribute("aria-label")), geschrieben: setzen(wortFeld, wort) };
+  }
+  return res;
+}, motiv);
+
 /** Confirme la boite ouverte et ATTEND qu elle se referme. Rend ce qu elle
- *  disait : un refus de suppression doit pouvoir nommer ce qu il a lu. */
-async function frageBestaetigen(page) {
+ *  disait : un refus de suppression doit pouvoir nommer ce qu il a lu.
+ *
+ *  ON NE CONTOURNE JAMAIS LE CHAMP. Si le bouton reste ferme APRES avoir
+ *  rempli tout ce que la boite demande, c est un FAIT : la fonction le dit, en
+ *  nommant le champ reste vide et le titre que le bouton ferme affiche
+ *  lui-meme (Bestaetigen.jsx l.146-149, qui nomme CE QUI MANQUE). Aucun clic
+ *  n est force sur un bouton `disabled`, et la porte du magasin n est jamais
+ *  appelee par-dessus l ecran. */
+async function frageBestaetigen(page, anker) {
   const gelesen = await frageLesen(page);
   if (!gelesen) return { ok: false, grund: "aucune boite « .modal-bg .frage-box » n est ouverte apres le clic" };
+
+  let gefuellt = null;
+  if (gelesen.motivFeld || gelesen.wortFeld) {
+    gefuellt = await frageFuellen(page, motivText(anker));
+    if (!gefuellt.ok) return { ok: false, gelesen, gefuellt, grund: gefuellt.grund };
+    // On attend le FAIT (le bouton s ouvre), jamais une duree devinee : React
+    // rend a son rythme, et `frei` se recalcule au re-rendu.
+    for (let i = 0; i < 24; i++) {
+      const z = await frageLesen(page);
+      if (!z || z.okGesperrt === false) break;
+      await warten(250);
+    }
+  }
+
+  const bereit = await frageLesen(page);
+  if (bereit && bereit.okGesperrt) {
+    const leer = [];
+    if (bereit.motivFeld && !String(bereit.motivFeld.wert || "").trim()) leer.push(`le motif « ${bereit.motivFeld.label || "Grund"} »`);
+    if (bereit.wortFeld && !String(bereit.wortFeld.wert || "").trim()) leer.push(`le mot « ${bereit.wortFeld.wort || "?"} »`);
+    return { ok: false, gelesen, gefuellt, nachFuellen: bereit,
+      grund: `le bouton de confirmation « ${bereit.okLabel || "?"} » reste FERME apres avoir rempli ce que la boite demande — ${leer.length ? "champ(s) reste(s) vide(s) : " + leer.join(", ") : "tous les champs de la boite portent une valeur"} ; le bouton ferme dit lui-meme « ${bereit.okTitel || "aucun titre"} »` };
+  }
+
   const geklickt = await page.evaluate(() => {
     const b = document.querySelector(".modal-bg .frage-box .m-actions button.btn-prim");
     if (!b || b.disabled) return false;
@@ -177,17 +278,18 @@ async function frageBestaetigen(page) {
     b.click();
     return true;
   });
-  if (!geklickt) return { ok: false, gelesen, grund: `le bouton de confirmation « ${gelesen.okLabel || "?"} » est absent ou ferme` };
+  if (!geklickt) return { ok: false, gelesen, gefuellt, grund: `le bouton de confirmation « ${gelesen.okLabel || "?"} » est absent ou ferme` };
   for (let i = 0; i < 60; i++) {
-    if (!(await frageLesen(page))) return { ok: true, gelesen };
+    if (!(await frageLesen(page))) return { ok: true, gelesen, gefuellt };
     await warten(250);
   }
-  return { ok: false, gelesen, grund: "la boite ne s est pas refermee apres la confirmation" };
+  return { ok: false, gelesen, gefuellt, grund: "la boite ne s est pas refermee apres la confirmation" };
 }
 
-/** Ferme une boite de LECTURE (gefahr:false, « Schließen ») : meme bouton. */
-async function frageSchliessen(page) {
-  return frageBestaetigen(page);
+/** Ferme une boite de LECTURE (gefahr:false, « Schließen ») : meme bouton, et
+ *  aucun champ a remplir — le remplisseur ne touche que ce qui est rendu. */
+async function frageSchliessen(page, anker) {
+  return frageBestaetigen(page, anker);
 }
 
 // ------------------------------------------------------------
@@ -445,7 +547,7 @@ async function panneSichern(page, o) {
  *  ici. On ne passe JAMAIS a cette fonction une carte trouvee dans le monde.
  *  La suppression passe par le 🗑 de l en-tete et sa boite frage(), et n est
  *  declaree faite que lorsque la carte a DISPARU de la liste. */
-async function ereignisEntfernen(page, marke) {
+async function ereignisEntfernen(page, marke, anker = "fuhrpark-ereignis-loeschen") {
   if (marke !== MARKE_PANNE && marke !== MARKE_LOESCH) {
     return { ok: false, grund: `refus : « ${marke} » n est pas une marque de cette recette, on ne supprime pas un objet du monde` };
   }
@@ -454,7 +556,7 @@ async function ereignisEntfernen(page, marke) {
   let box = null;
   for (let i = 0; i < 40 && !box; i++) { box = await frageLesen(page); if (!box) await warten(250); }
   if (!box) return { ok: false, klick, grund: "le clic sur 🗑 n a ouvert aucune boite de confirmation" };
-  const bestaetigt = await frageBestaetigen(page);
+  const bestaetigt = await frageBestaetigen(page, anker);
   if (!bestaetigt.ok) return { ok: false, klick, box, grund: bestaetigt.grund };
   const depart = Date.now();
   for (;;) {
@@ -490,7 +592,7 @@ async function panneGemeldetSichern(page, o) {
     return { ok: false, karte: r.karte, stufe,
       grund: `l Ereignis « panne » creee a l ecran ne porte pas de pastille « gemeldet » (lue « ${stufe || "aucune"} ») : le cycle ne s ouvre que par repository.js#ereignisSpeichern (l.582, oeffnetZyklus, correctif du 13.09) ou par panneMelden, reserve au Mitarbeiter proprietaire (App.jsx#MaFahrzeugPanel) — le build servi ne porte peut-etre pas ce correctif` };
   }
-  const weg = await ereignisEntfernen(page, MARKE_PANNE);
+  const weg = await ereignisEntfernen(page, MARKE_PANNE, "fuhrpark-ereignis-anlegen (rejeu : retrait de son propre exemplaire)");
   if (!weg.ok) {
     return { ok: false, karte: r.karte, stufe, weg,
       grund: `la panne marquee d un lauf precedent est au stade « ${stufe || "sans cycle"} » et n a pas pu etre retiree pour etre rejouee : ${weg.grund}` };
@@ -636,13 +738,13 @@ async function versicherungSichern(page, o) {
 /** Retire LE contrat de cette recette — celui dont le numero de police est
  *  POLICE, une chaine qui n appartient qu a ce lot. Aucun autre contrat du
  *  parc n est atteignable par cette fonction. */
-async function versicherungEntfernen(page) {
+async function versicherungEntfernen(page, anker = "fuhrpark-versicherung-loeschen") {
   const klick = await versZeileKnopf(page, POLICE, "🗑");
   if (!klick.ok) return { ok: false, grund: klick.grund, klick };
   let box = null;
   for (let i = 0; i < 40 && !box; i++) { box = await frageLesen(page); if (!box) await warten(250); }
   if (!box) return { ok: false, klick, grund: "le clic sur 🗑 n a ouvert aucune boite de confirmation" };
-  const bestaetigt = await frageBestaetigen(page);
+  const bestaetigt = await frageBestaetigen(page, anker);
   if (!bestaetigt.ok) return { ok: false, klick, box, grund: bestaetigt.grund };
   const depart = Date.now();
   for (;;) {
@@ -728,7 +830,7 @@ export const GESTE = {
           grund: "la tuile du radar a ete cliquee et AUCUNE boite de lecture ne s est ouverte (defaut C-8/C-9 du 04.09 : une tuile qui nomme un probleme et ne s ouvre sur rien)" };
       }
       const formularDanach = await page.evaluate(() => !!document.querySelector(".kf-item.blau"));
-      const zu = await frageSchliessen(page);
+      const zu = await frageSchliessen(page, "fuhrpark-tuev-radar");
       kachel = { geklickt, box, formularDanach, geschlossen: zu.ok, grundZu: zu.grund };
       if (formularDanach) {
         return { statut: "FAIL", lu: { abschnitte, kachel },
@@ -765,7 +867,7 @@ export const GESTE = {
       if (geklickt.ok) {
         let box = null;
         for (let i = 0; i < 30 && !box; i++) { box = await frageLesen(page); if (!box) await warten(250); }
-        const zu = box ? await frageSchliessen(page) : { ok: false, grund: "aucune boite" };
+        const zu = box ? await frageSchliessen(page, "fuhrpark-tuev-radar") : { ok: false, grund: "aucune boite" };
         ereignisKachel = { geklickt, box, geschlossen: zu.ok };
       }
     }
@@ -938,7 +1040,7 @@ export const GESTE = {
 
     let entfernt = null;
     if (schon) {
-      entfernt = await ereignisEntfernen(page, MARKE_PANNE);
+      entfernt = await ereignisEntfernen(page, MARKE_PANNE, "fuhrpark-ereignis-anlegen (rejeu : retrait de son propre exemplaire)");
       if (!entfernt.ok) {
         return { statut: "BLOCKED", lu: { vorher, schon, entfernt },
           grund: `l Ereignis marquee d un lauf precedent n a pas pu etre retiree, la porte de creation ne peut donc pas etre jouee : ${entfernt.grund}` };
@@ -1242,7 +1344,7 @@ export const GESTE = {
     // Kennzeichen a l ecran, le critere ne s applique pas (`null`).
     const kennzeichen = (String(opfer.titel || "").split(" · ")[1] || "").trim() || null;
     const nenntKennzeichen = kennzeichen ? box.text.includes(kennzeichen) : null;
-    const bestaetigt = await frageBestaetigen(page);
+    const bestaetigt = await frageBestaetigen(page, "fuhrpark-ereignis-loeschen");
     if (!bestaetigt.ok) return { statut: "FAIL", lu: { opfer, klick, box }, grund: bestaetigt.grund };
 
     // 4. L effet : la carte disparait, le compteur et le total redescendent.
@@ -1284,7 +1386,8 @@ export const GESTE = {
     }
     return { statut: "PASS", lu: {
       opfer: { titel: opfer.titel, text: opfer.text.slice(0, 160) },
-      box, nenntBetrag, nenntDatum, nenntKennzeichen, kennzeichen, klick,
+      box, gefuellt: bestaetigt.gefuellt || null,
+      nenntBetrag, nenntDatum, nenntKennzeichen, kennzeichen, klick,
       selbstAngelegt, zaehlerFaellt, pilleZurueck,
       zaehler: { vorAnlage: kopfVor.zaehler, nachAnlage: kopfNachAnlage.zaehler, nachLoeschen: kopfNach.zaehler },
       kostenPille: { vorAnlage: kopfVor.kostenPille, nachAnlage: kopfNachAnlage.kostenPille, nachLoeschen: kopfNach.kostenPille },
@@ -1412,7 +1515,7 @@ export const GESTE = {
     const vorTabelle = await versTabelle(page);
     let entfernt = null;
     if (vorTabelle.zeilen.some((z) => z.text.includes(POLICE))) {
-      entfernt = await versicherungEntfernen(page);
+      entfernt = await versicherungEntfernen(page, "fuhrpark-versicherung-anlegen (rejeu : retrait de son propre contrat)");
       if (!entfernt.ok) {
         return { statut: "BLOCKED", lu: { tabelle: vorTabelle, entfernt },
           grund: `le contrat marque d un lauf precedent n a pas pu etre retire, la porte de creation ne peut donc pas etre jouee sur des valeurs connues : ${entfernt.grund}` };
@@ -1500,7 +1603,7 @@ export const GESTE = {
     // l edition de l ancre precedente a eu lieu ou non, c est 1050 ou 1070 :
     // on accepte les deux et on consigne lequel a ete lu.
     const summen = [1050, 1070].filter((s) => hatBetrag(box.text, s));
-    const bestaetigt = await frageBestaetigen(page);
+    const bestaetigt = await frageBestaetigen(page, "fuhrpark-versicherung-loeschen");
     if (!bestaetigt.ok) return { statut: "FAIL", lu: { zeile, klick, box }, grund: bestaetigt.grund };
 
     let weg = false, nach = null;
@@ -1521,6 +1624,7 @@ export const GESTE = {
     }
     return { statut: "PASS", lu: {
       police: POLICE, zeileVorLoeschen: zeile.zellen, box, summeInBox: summen,
+      gefuellt: bestaetigt.gefuellt || null,
       summeVor: vor.summe, summeNach: nach.summe,
       zeilenVor: vor.zeilen.length, zeilenNach: nach.zeilen.length,
       gewartet_s: Math.round((Date.now() - depart) / 100) / 10,

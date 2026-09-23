@@ -30,9 +30,29 @@
 //  3. UN CLIC QUI OUVRE UNE QUESTION NE REND NI ERREUR NI COMPTE. Deux gestes
 //     de ce lot passent par `frage()` (`lib/frage.js` → `Bestaetigen.jsx`) :
 //     la Rückmeldung d un Ziel, la corbeille d une Aufgabe. On attend la boite
-//     `.modal.frage-box`, on remplit son `.frage-voll` s il y en a un, on
-//     clique son `.m-actions button.btn-prim`, on attend que la boite PARTE,
-//     et seulement ensuite on relit la liste.
+//     `.modal.frage-box`, on REMPLIT TOUT CE QU ELLE DEMANDE, on clique son
+//     `.m-actions button.btn-prim`, on attend que la boite PARTE, et seulement
+//     ensuite on relit la liste.
+//
+//     « TOUT CE QU ELLE DEMANDE » vaut DEUX champs depuis que le motif est
+//     obligatoire sur les gestes destructeurs, et ils portent la MEME classe
+//     `.frage-voll` (Bestaetigen.jsx:105-124). Un seul discriminateur ne depend
+//     d aucune langue : le champ du MOT est toujours un `input` portant
+//     `autocapitalize="characters"` ; le champ du MOTIF est un `textarea`, ou
+//     un `input` SANS cet attribut — et dans le DOM il vient TOUJOURS en
+//     premier. Le mot a taper se lit dans le `placeholder` de son champ
+//     (l.124), jamais dans le libelle, qui passe par `tt()`.
+//
+//     ET LE MOTIF DEVIENT UNE TRACE. On y ecrit la marque du lot, l ancre
+//     jouee et le jour de la page : `onOk(freitext)` (l.150) porte ce texte
+//     jusqu au Verlauf et aux cartes, si bien qu au tour suivant la recette
+//     reconnait SON propre geste au lieu d en poser un second.
+//
+//     ENFIN, ON NE FORCE JAMAIS. Le bouton porte `disabled` tant que `frei`
+//     est faux (l.145), et son `title` nomme CE QUI MANQUE (l.146-149). Si,
+//     apres avoir rempli, il reste ferme, c est un FAIT : on rend le motif,
+//     les champs restes vides et ce titre — jamais un clic force, jamais un
+//     appel a la porte du magasin par-dessus l ecran.
 //
 //  4. ON MESURE L EFFET APRES UN AUTRE APPEL. Armer et lire dans le meme bloc
 //     synchrone mesure l etat d AVANT : chaque clic est suivi d une relecture
@@ -150,26 +170,144 @@ const wertSetzen = (page, sel, wert, nth = 0) => evaluateGeduldig(page, ({ sel, 
   return String(wert);
 }, { sel, wert, nth });
 
+/** LA MARQUE DE CE LOT. Elle est deja le prefixe de tout ce que la recette
+ *  fabrique (« BE-EL5 Kontrollgang Baustelle », « be-el5-foto-… ») : le motif
+ *  la reprend, pour que le geste destructeur se retrouve dans le Verlauf sous
+ *  le meme nom que l objet qu il retire. */
+const MARKE = "BE-EL5";
+
+/** Le texte a poser dans le champ « Grund » : marque, ancre jouee, jour de la
+ *  page. Le jour est LU dans la page (`heuteDerSeite`) et jamais ecrit en dur —
+ *  l horloge du lauf est la seule autorite du temps ici. */
+async function motivText(page, anker, zusatz = null) {
+  let tag = null;
+  try { tag = await heuteDerSeite(page); } catch { tag = null; }
+  return [zusatz, MARKE, anker, tag].filter(Boolean).join(" · ");
+}
+
 /** La boite de la maison, repondue OUI. Un geste arrete sur une question ne
- *  rend ni erreur ni compte : on attend la boite, on remplit son champ, on
- *  confirme, et on attend qu elle PARTE avant de relire quoi que ce soit. */
-async function frageJa(page, { text = null, sekunden = 12 } = {}) {
+ *  rend ni erreur ni compte : on attend la boite, on remplit TOUT ce qu elle
+ *  demande (le motif obligatoire, et le mot de securite quand elle en exige
+ *  un), on mesure le bouton dans un APPEL SEPARE — armer et lire dans le meme
+ *  bloc synchrone mesurerait l etat d avant —, on confirme, et on attend qu
+ *  elle PARTE avant de relire quoi que ce soit.
+ *
+ *  `anker` : l ancre du geste, qui entre dans le motif et en fait une trace.
+ *  `text`  : un motif propre au geste, place devant la marque quand la boite
+ *            capture une VRAIE phrase (la Rückmeldung d un Ziel). */
+async function frageJa(page, { text = null, anker = null, sekunden = 12 } = {}) {
+  // CE QUE LA BOITE DEMANDE, releve par sa STRUCTURE — aucun mot allemand ne
+  // tranche ici (tout libelle passe par `tt()`, la maison parle six langues).
+  // Les deux champs partagent `.frage-voll` : le champ du MOT est l `input`
+  // qui porte `autocapitalize="characters"` (Bestaetigen.jsx:121), le champ du
+  // MOTIF est l autre — `textarea` (l.105) ou `input` sans cet attribut
+  // (l.109) — et dans le DOM il vient TOUJOURS avant.
   const da = await bisWahr(() => evaluateGeduldig(page, () => {
+    const n2 = (s) => String(s || "").replace(/\s+/g, " ").trim();
     const b = document.querySelector(".modal.frage-box");
     if (!b) return null;
     const ok = b.querySelector(".m-actions button.btn-prim");
+    const voll = [...b.querySelectorAll(".frage-voll")];
+    const wortFeld = voll.find((e) => e.tagName === "INPUT"
+      && String(e.getAttribute("autocapitalize") || "").toLowerCase() === "characters");
+    const grundFeld = voll.find((e) => e !== wortFeld);
     return {
-      titel: ((b.querySelector(".modal-h b") || {}).innerText || "").trim().slice(0, 90),
-      eingabe: !!b.querySelector(".frage-voll"),
-      ok_offen: !!ok && !ok.disabled,
+      titel: n2((b.querySelector(".modal-h b") || {}).innerText).slice(0, 90),
+      frage: n2((b.querySelector("p.frage-t") || {}).innerText).slice(0, 140),
+      felder: voll.length,
+      eingabe: !!grundFeld,
+      grund_feld: grundFeld ? { tag: grundFeld.tagName, label: grundFeld.getAttribute("aria-label") || null } : null,
+      wort_feld: wortFeld ? { verlangt: wortFeld.getAttribute("placeholder") || null } : null,
+      ok_offen: !!ok && !ok.disabled && ok.getAttribute("aria-disabled") !== "true",
+      ok_titel: ok ? (ok.getAttribute("title") || null) : null,
     };
   }), sekunden, 400);
   if (!da) return { ok: false, grund: "aucune boîte « .modal.frage-box » n'est apparue après le clic" };
-  if (text != null && da.eingabe) { await wertSetzen(page, ".modal.frage-box .frage-voll", text); await warten(300); }
+
+  // ---- ① REMPLIR. Le motif d abord, le mot ensuite : c est l ordre du DOM,
+  //      et le mot se lit dans le `placeholder` de son propre champ.
+  const motiv = await motivText(page, anker, text);
+  let gefuellt = null;
+  if (da.felder) {
+    gefuellt = await evaluateGeduldig(page, ({ motiv: mt }) => {
+      const b = document.querySelector(".modal.frage-box");
+      if (!b) return { ok: false, grund: "la boîte a disparu avant d'avoir pu être remplie" };
+      const voll = [...b.querySelectorAll(".frage-voll")];
+      const wortFeld = voll.find((e) => e.tagName === "INPUT"
+        && String(e.getAttribute("autocapitalize") || "").toLowerCase() === "characters");
+      const grundFeld = voll.find((e) => e !== wortFeld);
+      const pose = (el, v) => {
+        const proto = el.tagName === "TEXTAREA" ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
+        const setter = Object.getOwnPropertyDescriptor(proto, "value").set;
+        el.scrollIntoView({ block: "center", behavior: "instant" });
+        el.focus();
+        setter.call(el, String(v));
+        el.dispatchEvent(new Event("input", { bubbles: true }));
+        el.dispatchEvent(new Event("change", { bubbles: true }));
+        return el.value;
+      };
+      const out = { ok: true, grund_gesetzt: null, wort_verlangt: null, wort_gesetzt: null };
+      if (grundFeld) out.grund_gesetzt = pose(grundFeld, mt);
+      if (wortFeld) {
+        const w = wortFeld.getAttribute("placeholder") || "";
+        out.wort_verlangt = w;
+        if (!w) {
+          out.ok = false;
+          out.grund = "la boîte exige un mot de sécurité mais son champ ne porte aucun `placeholder` : le mot attendu n'est lisible nulle part à l'écran";
+          return out;
+        }
+        out.wort_gesetzt = pose(wortFeld, w);
+      }
+      return out;
+    }, { motiv });
+    if (!gefuellt || !gefuellt.ok) {
+      return { ok: false, boite: da, gefuellt,
+        grund: (gefuellt && gefuellt.grund) || "les champs de la boîte n'ont pas pu être remplis" };
+    }
+    // Les champs sont CONTROLES : on laisse React reprendre la main avant de
+    // juger le bouton, dans un appel separe (leçon 4 en tête de fichier).
+    await warten(400);
+  }
+
+  // ---- ② MESURER LE BOUTON. `frei` exige le bon mot ET le motif non vide
+  //      (Bestaetigen.jsx:46-47) ; le `title` du bouton nomme ce qui manque.
+  const knopf = await evaluateGeduldig(page, () => {
+    const n2 = (s) => String(s || "").replace(/\s+/g, " ").trim();
+    const b = document.querySelector(".modal.frage-box");
+    if (!b) return { box_weg: true };
+    const ok = b.querySelector(".m-actions button.btn-prim");
+    return {
+      da: !!ok,
+      offen: !!ok && !ok.disabled && ok.getAttribute("aria-disabled") !== "true",
+      titel: ok ? (ok.getAttribute("title") || null) : null,
+      beschriftung: n2(ok ? ok.innerText : "").slice(0, 60),
+      leere_felder: [...b.querySelectorAll(".frage-voll")]
+        .filter((e) => !String(e.value || "").trim())
+        .map((e) => ({ tag: e.tagName, label: e.getAttribute("aria-label") || null })),
+    };
+  });
+  if (knopf && knopf.box_weg) {
+    return { ok: false, boite: da, gefuellt, grund: "la boîte a disparu pendant le remplissage, avant toute confirmation" };
+  }
+  if (!knopf || !knopf.da) {
+    return { ok: false, boite: da, gefuellt, knopf, grund: "la boîte ne rend aucun bouton « .m-actions button.btn-prim » : elle n'offre pas la confirmation" };
+  }
+  if (!knopf.offen) {
+    // ON NE FORCE PAS. Le bouton fermé est un FAIT, et on le dit avec ce que
+    // l'écran en dit lui-même : le champ resté vide, et le titre du bouton.
+    const vides = (knopf.leere_felder || []).map((f) => `${f.tag}${f.label ? ` « ${f.label} »` : ""}`);
+    return { ok: false, boite: da, gefuellt, knopf,
+      grund: `le bouton de confirmation de la boîte « ${da.titel} » reste FERMÉ après avoir rempli tout ce qu'elle demande`
+        + ` (${da.felder} champ(s) « .frage-voll », motif posé « ${motiv} »`
+        + (da.wort_feld ? `, mot de sécurité « ${da.wort_feld.verlangt} » saisi` : "")
+        + `) — champ(s) encore vide(s) : ${vides.length ? vides.join(", ") : "aucun"} ; titre du bouton : ${knopf.titel ? `« ${knopf.titel} »` : "aucun"}` };
+  }
+
   const clique = await klickSel(page, ".modal.frage-box .m-actions button.btn-prim");
-  if (!clique) return { ok: false, boite: da, grund: "le bouton de confirmation de la boîte est absent ou fermé (champ obligatoire vide ?)" };
+  if (!clique) return { ok: false, boite: da, gefuellt, knopf, grund: "le bouton de confirmation de la boîte est absent ou fermé au moment du clic" };
   const partie = await bisWahr(() => evaluateGeduldig(page, () => (document.querySelector(".modal.frage-box") ? null : true)), 20, 400);
-  return { ok: !!partie, boite: da, bouton: clique.text, grund: partie ? "" : "la boîte est restée ouverte après la confirmation" };
+  return { ok: !!partie, boite: da, gefuellt, motiv, bouton: clique.text,
+    grund: partie ? "" : "la boîte est restée ouverte après la confirmation" };
 }
 
 /** La liste des sections de l ecran, par pictogramme et titre : le releve qui
@@ -920,7 +1058,11 @@ export const GESTE = {
     //  qui change, c est que le FAIL nomme le chemin et sa ligne.
     const k3 = await karteKlick("🗑");
     if (!k3.ok) return { statut: "FAIL", lu: { schritte }, grund: `la carte « selbst » ne porte aucune corbeille : ${k3.grund}` };
-    const frage = await frageJa(page);
+    // La boîte de la corbeille exige désormais un MOTIF (Pflicht) : sans lui
+    // le `.btn-prim` reste `disabled` et le geste resterait planté sur la
+    // question. `frageJa` le remplit de la marque du lot, de l'ancre et du
+    // jour — ce qui fait de ce champ la TRACE de la suppression au Verlauf.
+    const frage = await frageJa(page, { anker: "einsatzleiter-todos-meine-aufgaben · 🗑 Aufgabe" });
     if (!frage.ok) return { statut: "FAIL", lu: { schritte, frage }, grund: `la corbeille n'a pas posé sa question, ou la question n'a pas abouti : ${frage.grund}` };
 
     const gesehen = new Map();
@@ -1169,7 +1311,10 @@ export const GESTE = {
     });
     if (!clic.ok) return { statut: "FAIL", lu: { ziele, bericht }, grund: "le bouton « ✓ Erledigt melden » était lu sur une tuile et n'a pas pu être cliqué au geste suivant" };
 
-    const frage = await frageJa(page, { text: "Erledigt — Bloc BE, zur Prüfung durch die Leitung." });
+    const frage = await frageJa(page, {
+      text: "Erledigt — zur Prüfung durch die Leitung.",
+      anker: "einsatzleiter-todos-ziele-bericht · ✓ Erledigt melden",
+    });
     if (!frage.ok) return { statut: "FAIL", lu: { ziele, bericht, clic, frage }, grund: `la boîte « Ziel als erledigt melden? » n'a pas abouti : ${frage.grund}` };
 
     /** DEUX TITRES DE TUILE NE SE COMPARENT QU APRES AVOIR PERDU LEUR

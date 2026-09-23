@@ -48,8 +48,11 @@
 //     `ablehnen` ne marquent pas la fiche d audit du Kasten, elles la
 //     REMPLACENT (acteur de la sonde, `ts` du jour) ; `vorschlagWieder-
 //     herstellen` l EFFACE ; et `aufheben`, la seule porte qui pourrait
-//     l enlever, jette faute de `grund` chez ses quatre appelants. Un refaire
-//     qui ecrit des donnees neuves n est pas un retour, c est une destruction.
+//     l enlever, RECOIT desormais son `grund` de la boite de la maison (mise a
+//     jour du 17.09) — elle ne jette donc plus, mais elle ne rend pas davantage
+//     a la campagne la fiche d audit que le refaire a remplacee. Un refaire
+//     qui ecrit des donnees neuves n est pas un retour, c est une destruction,
+//     et le BLOCKED de ces trois ancres TIENT pour cette raison-la seule.
 //     Les trois ancres concernees (`lnb-rechnung-abgleich`,
 //     `lnb-rechnung-manuel-zeitraum-anr`, la porte 🧾 de
 //     `lnb-postfach-dokument`) exigent donc un Kasten marque `BE-EL2` et
@@ -84,12 +87,25 @@
 //  l interieur de SA carte, jamais par un texte cherche dans toute la page :
 //  « ✕ Zuordnung aufheben » et « ✕ Vorschlag ablehnen » se ressemblent trop.
 //
-//  UNE QUESTION N EST PAS UN CLIC. `rechnungAufheben` et `tankbelegAufheben`
-//  (hooks.js l.749 et l.863) posent la question de la maison AVANT d ecrire :
-//  `frage()` rend une boite `.modal.frage-box` dont le bouton de confirmation
-//  est `.m-actions button.btn-prim` (Bestaetigen.jsx l.140-150). Un geste qui
-//  s arrete sur cette boite ne rend ni erreur ni compte. Chaque retrait de ce
-//  lot confirme donc la boite PUIS relit la liste.
+//  UNE QUESTION N EST PAS UN CLIC. `rechnungAufheben`, `tankbelegAufheben` et
+//  — depuis le 17.09 — `rechnungVorschlagAblehnen` (src/modules/ln/hooks.js)
+//  posent la question de la maison AVANT d ecrire : `frage()` rend une boite
+//  `.modal.frage-box` dont le bouton de confirmation est
+//  `.m-actions button.btn-prim` (Bestaetigen.jsx). Un geste qui s arrete sur
+//  cette boite ne rend ni erreur ni compte. Chaque retrait de ce lot confirme
+//  donc la boite PUIS relit la liste.
+//
+//  ET CETTE QUESTION EXIGE MAINTENANT UN MOTIF. Les trois portes ci-dessus
+//  passent `eingabe: { label: tt("Grund"), pflicht: true }` : le bouton
+//  primaire NAIT FERME (`textOk = !eingabe.pflicht || !!freitext.trim()`), et
+//  attendre son ouverture sans rien ecrire, c est attendre pour rien. Le lot
+//  remplit donc ce champ avant de confirmer (`frageFelderFuellen`), et il y
+//  ecrit SA marque — prefixe du lot, ancre, jour joue. Le champ obligatoire
+//  devient ainsi une trace : le Verlauf et les cartes disent ensuite quel
+//  geste de quelle ancre a retire quoi, et un rejeu du meme jour reconnait sa
+//  propre ecriture. Le champ du MOT (`wort`) porte la meme classe que celui du
+//  motif : il s en distingue par sa structure, jamais par sa langue (voir
+//  `frageLesen`).
 //
 //  LA NOTE NE SURVIT PAS AU RETRAIT, LE MONTANT SI. `tankbelegAufheben`
 //  (managementRepository.js l.880-888) EFFACE le rec de Zuordnung en entier, et
@@ -229,6 +245,21 @@ const PRAEFIX = "BE-LNB3";
 const STANDARD_TAG = "2026-10-07";
 const tagVon = (g) => (g && g.tag) || STANDARD_TAG;
 const notiz = (g, was) => `${PRAEFIX} ${was} ${tagVon(g)}`;
+
+/** LA MARQUE DU LOT DANS LES BOITES DE CONFIRMATION.
+ *  Depuis que chaque geste destructeur exige un `Grund` (Bestaetigen.jsx, bloc
+ *  `eingabe` : `textOk = !eingabe.pflicht || !!freitext.trim()`), ce champ
+ *  n est pas une corvee a remplir, c est une TRACE a poser. Le motif porte
+ *  exactement la forme des notes de ce lot — prefixe, ancre en cours, jour
+ *  joue — si bien que le Verlauf et les cartes disent ensuite QUI a retire
+ *  quoi, et qu un rejeu du meme jour reconnait SON propre geste au lieu d en
+ *  poser un second (la meme idempotence que `notiz()`, REZEPTE §7.17).
+ *  L ancre se pose en une ligne a l entree de chaque fonction de GESTE : un
+ *  motif qui ne nommerait que le lot ne distinguerait pas les cinq. */
+let LAUF_ANKER = "";
+let LAUF_TAG = STANDARD_TAG;
+const markeSetzen = (anker, g) => { LAUF_ANKER = anker; LAUF_TAG = tagVon(g); };
+const frageGrund = (was) => `${PRAEFIX} ${LAUF_ANKER || "frage"} ${was} ${LAUF_TAG}`;
 
 /** LE MONTANT DE LA PIECE D ESSAI, ET POURQUOI IL N EST PAS NUL.
  *  Le montant est la SEULE marque d un Tankbeleg que l ecran rende toujours,
@@ -490,26 +521,129 @@ async function schreibgeste(page, { klicken, lesen, passt, was, sekunden = FAKT_
 //  1. LA BOITE DE LA MAISON (frage) — mesurer l EFFET, jamais le clic
 // ============================================================
 
-/** Ce que la boite `.modal.frage-box` dit en ce moment (null : aucune boite). */
+/** Ce que la boite `.modal.frage-box` dit en ce moment (null : aucune boite).
+ *
+ *  LES CHAMPS QU ELLE EXIGE, ET COMMENT ON LES DISTINGUE SANS PARLER ALLEMAND.
+ *  Deux blocs `.frage-blk` peuvent porter un champ `.inp.frage-voll`
+ *  (Bestaetigen.jsx) : celui du MOTIF (`eingabe`) puis celui du MOT (`wort`),
+ *  dans cet ordre. Leur classe est la MEME, et leur libelle passe par `tt()` —
+ *  la maison parle six langues, un mot allemand ne discrimine rien. Le seul
+ *  signe stable est structurel : le champ du mot est toujours un `<input>`
+ *  portant `autocapitalize="characters"` ; le champ du motif est un
+ *  `<textarea>` (quand `eingabe.mehrzeilig`), ou un `<input>` SANS cet
+ *  attribut. Le champ du secret (`geheimnis`) n a, lui, que la classe `inp` et
+ *  reste donc hors de cette liste — il est en outre `readOnly`. */
 const frageLesen = (page) => page.evaluate(() => {
   const m = document.querySelector(".modal.frage-box");
   if (!m) return null;
   const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
   const ok = m.querySelector(".m-actions button.btn-prim");
+  const felder = [...m.querySelectorAll(".frage-blk .inp.frage-voll")].map((el) => ({
+    art: (el.tagName === "INPUT"
+      && String(el.getAttribute("autocapitalize") || "").toLowerCase() === "characters") ? "wort" : "motiv",
+    element: el.tagName.toLowerCase(),
+    label: n(el.getAttribute("aria-label")),
+    erwartet: n(el.getAttribute("placeholder")),
+    leer: !String(el.value || "").trim(),
+  }));
   return {
     titel: n((m.querySelector(".modal-h b") || {}).innerText),
     text: n((m.querySelector(".frage-t") || {}).innerText),
     details: n((m.querySelector(".frage-det") || {}).innerText).slice(0, 240),
+    felder,
     okText: ok ? n(ok.innerText) : null,
+    // Le bouton ferme DIT ce qui manque (Bestaetigen.jsx, defaut n°55 : le
+    // `title` nomme soit le mot attendu, soit le champ obligatoire vide).
+    okTitel: ok ? n(ok.getAttribute("title")) : null,
     okAus: ok ? !!ok.disabled : true,
   };
 });
 
+/** Remplit CE QUE LA BOITE DEMANDE, et rien d autre. Les champs sont des
+ *  champs React CONTROLES : poser `.value` ne suffit pas, React ne le voit
+ *  pas — il faut le setter natif du prototype puis un `input` qui bouillonne
+ *  (le meme geste que `feldSetzen`, scripts/v10/schirm/proben/_rz-el-
+ *  gemeinsam.mjs). Un motif deja rempli par la boite (`eingabe.vorgabe` : le
+ *  Treffpunkt actuel, le montant du) n est JAMAIS ecrase : il satisfait deja
+ *  l obligation, et le remplacer degraderait la donnee. */
+const frageFelderFuellen = (page, motiv) => page.evaluate((motiv) => {
+  const m = document.querySelector(".modal.frage-box");
+  if (!m) return { ok: false, gefuellt: [], grund: "aucune boite a remplir" };
+  const setzen = (el, wert) => {
+    const proto = el.tagName === "TEXTAREA" ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
+    const setter = Object.getOwnPropertyDescriptor(proto, "value").set;
+    el.scrollIntoView({ block: "center", behavior: "instant" });
+    el.focus();
+    setter.call(el, String(wert));
+    el.dispatchEvent(new Event("input", { bubbles: true }));
+    el.dispatchEvent(new Event("change", { bubbles: true }));
+    return String(el.value || "");
+  };
+  const gefuellt = [];
+  for (const el of [...m.querySelectorAll(".frage-blk .inp.frage-voll")]) {
+    if (el.readOnly || el.disabled) { gefuellt.push({ art: "unbeschreibbar", ok: false }); continue; }
+    const istWort = el.tagName === "INPUT"
+      && String(el.getAttribute("autocapitalize") || "").toLowerCase() === "characters";
+    if (istWort) {
+      // Le mot attendu est le placeholder du champ (`placeholder={wort}`) :
+      // il ne passe par aucune traduction, c est le mot lui-meme.
+      const wort = String(el.getAttribute("placeholder") || "").trim();
+      if (!wort) { gefuellt.push({ art: "wort", ok: false, grund: "le champ du mot ne porte aucun placeholder : le mot exige est illisible" }); continue; }
+      const nach = setzen(el, wort);
+      gefuellt.push({ art: "wort", wert: nach, ok: nach === wort });
+      continue;
+    }
+    if (String(el.value || "").trim()) {
+      gefuellt.push({ art: "motiv", ok: true, vorgabe: true, wert: String(el.value).slice(0, 120) });
+      continue;
+    }
+    const nach = setzen(el, motiv);
+    gefuellt.push({ art: "motiv", wert: nach.slice(0, 120), ok: nach === String(motiv) });
+  }
+  return { ok: true, gefuellt };
+}, motiv);
+
+/** Ce qui manque encore, dit avec les FAITS de la boite (jamais avec un mot
+ *  allemand) : quel champ est reste vide, et ce que le bouton ferme annonce. */
+const frageMangel = (f) => {
+  if (!f) return "aucune boite";
+  const leer = (f.felder || []).filter((c) => c.leer);
+  const teile = [];
+  if (leer.length) {
+    teile.push(`le(s) champ(s) ${leer.map((c) => `« ${c.art} » (${c.element}, aria-label « ${c.label || "—"} »${c.art === "wort" && c.erwartet ? `, mot attendu « ${c.erwartet} »` : ""})`).join(" et ")} reste(nt) VIDE(s) apres remplissage`);
+  } else {
+    teile.push("tous les champs de la boite sont remplis, et le bouton reste pourtant ferme");
+  }
+  teile.push(`le bouton de confirmation « ${f.okText || "—"} » annonce : « ${f.okTitel || "aucun motif"} »`);
+  return teile.join(" ; ");
+};
+
 /** Confirme la boite par son bouton primaire (jamais par son libelle, qui est
  *  traduit). Rend ce que la boite disait — la preuve que la question a bien ete
- *  posee, et laquelle. */
-async function frageBestaetigen(page, sekunden = 10) {
-  const w = await abwarten(() => frageLesen(page), (f) => !!f && !f.okAus, sekunden, 300);
+ *  posee, et laquelle.
+ *
+ *  LE BOUTON NAIT DESORMAIS FERME. Avant, on attendait qu il s ouvre : c etait
+ *  vrai tant qu une boite ne demandait rien. Depuis que les gestes destructeurs
+ *  exigent un motif, attendre l ouverture d un bouton que rien n ouvrira est
+ *  une recette plantee. On REMPLIT donc d abord ce que la boite demande — le
+ *  motif porte la marque du lot (`frageGrund`), le mot est recopie de son
+ *  placeholder — puis on attend l ouverture, et seulement alors on clique.
+ *  On ne force JAMAIS un clic sur un bouton `disabled`, et on n appelle jamais
+ *  la porte du magasin par-dessus l ecran : un bouton qui reste ferme apres
+ *  qu on a tout rempli est un FAIT, et le motif le nomme champ par champ. */
+async function frageBestaetigen(page, sekunden = 10, was = "geste") {
+  // ① la boite doit d abord EXISTER. Son bouton, lui, peut rester ferme.
+  const da = await abwarten(() => frageLesen(page), (f) => !!f, sekunden, 300);
+  let gefuellt = null;
+  if (da.ok) {
+    const r = await frageFelderFuellen(page, frageGrund(was));
+    gefuellt = (r && r.gefuellt) || null;
+    await warten(250);
+  }
+  // ② le bouton s ouvre-t-il, maintenant que la boite a ce qu elle exige ?
+  const w = da.ok
+    ? await abwarten(() => frageLesen(page), (f) => !!f && !f.okAus, 10, 300)
+    : { ok: false, wert: da.wert };
   if (!w.ok) {
     // ON NE LAISSE PAS LA BOITE OUVERTE. Une `.modal.frage-box` restee a
     // l ecran est un voile : l ancre suivante — et surtout le MENAGE de la
@@ -527,9 +661,9 @@ async function frageBestaetigen(page, sekunden = 10) {
       });
       geschlossen = (await abwarten(() => frageLesen(page), (f) => !f, 5, 300)).ok;
     }
-    return { ok: false, frage: w.wert || null, geschlossen,
+    return { ok: false, frage: w.wert || null, geschlossen, gefuellt,
       grund: w.wert
-        ? `la boite « ${w.wert.titel} » garde son bouton de confirmation ferme${geschlossen === false ? " ET elle reste OUVERTE a l ecran : le voile avalera les clics qui suivent" : " (elle a ete refermee par son bouton secondaire, pour ne pas laisser de voile)"}`
+        ? `la boite « ${w.wert.titel} » garde son bouton de confirmation ferme APRES que la recette a rempli tout ce qu elle demande (${frageMangel(w.wert)})${geschlossen === false ? " ET elle reste OUVERTE a l ecran : le voile avalera les clics qui suivent" : " (elle a ete refermee par son bouton secondaire, pour ne pas laisser de voile)"}`
         : "aucune boite « .modal.frage-box » ne s est ouverte apres le clic" };
   }
   await page.evaluate(() => {
@@ -537,7 +671,8 @@ async function frageBestaetigen(page, sekunden = 10) {
     if (b && !b.disabled) { b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); }
   });
   const zu = await abwarten(() => frageLesen(page), (f) => !f, 10, 300);
-  return { ok: true, frage: w.wert, geschlossen: zu.ok };
+  return { ok: true, frage: w.wert, geschlossen: zu.ok, gefuellt,
+    grundText: (gefuellt || []).some((c) => c.art === "motiv") ? frageGrund(was) : null };
 }
 
 // ============================================================
@@ -887,7 +1022,7 @@ async function wiederZuordnen(page, titel, nr) {
       klicken: async () => {
         const k = await zugeordnetAufhebenKlick(page, titel);
         if (!k.ok) return { ok: false, grund: `son retrait est indisponible : ${k.grund}` };
-        const f = await frageBestaetigen(page);
+        const f = await frageBestaetigen(page, 10, `retrait de ${falsch.nr} sur ${titel}`);
         if (!f.ok) return { ok: false, grund: `la question du retrait ne s est pas laissee confirmer : ${f.grund}` };
         return { ok: true, text: k.text };
       },
@@ -1718,7 +1853,7 @@ async function tankbelegAufraeumen(page, o, g, stueck) {
         const k = await postfachTankbelegLoeschen(page, such);
         if (!k.ok) return { ok: false, grund: `🗑 du dossier : ${k.grund}` };
         zeile = k.zeile;
-        const b = await frageBestaetigen(page);
+        const b = await frageBestaetigen(page, 10, "menage du Tankbeleg d essai au dossier");
         if (!b.ok) return { ok: false, grund: `la question du 🗑 ne s est pas laissee confirmer : ${b.grund}` };
         frage = b.frage;
         return { ok: true, text: k.text || "🗑" };
@@ -1810,10 +1945,11 @@ export const GESTE = {
   //  « remettait en etat » par « Bestätigen ». Or ce refaire ECRIT DU NEUF :
   //  `ablehnen` REMPLACE la fiche d audit du Kasten, `vorschlagWiederher-
   //  stellen` l EFFACE (`delete neu[key]`), `bestaetigen` en ecrit une
-  //  troisieme avec l acteur de la sonde et le `ts` du jour, et `aufheben` —
-  //  la seule porte qui pourrait l enlever — jette faute de `grund` chez ses
-  //  quatre appelants. La memoire de la campagne (qui a tranche, quand,
-  //  comment) serait donc remplacee par celle de la sonde, sans retour.
+  //  troisieme avec l acteur de la sonde et le `ts` du jour. `aufheben` — la
+  //  seule porte qui pourrait l enlever — a cesse de jeter le 17.09 : la boite
+  //  de la maison lui fournit son `grund`. Cela ne change RIEN ici : retirer
+  //  n est pas remettre. La memoire de la campagne (qui a tranche, quand,
+  //  comment) serait remplacee par celle de la sonde, sans retour.
   //  Le detail, fichier par fichier et champ par champ, est en tete de ce
   //  fichier, section « LE SEUL KASTEN QU ON A LE DROIT D ECRIRE ».
   //
@@ -1839,6 +1975,7 @@ export const GESTE = {
   //  « 🧾 <Nr> » a l en-tete, aucun haken RE dans la colonne des Einsatztage.
   // ------------------------------------------------------------
   "lnb-rechnung-abgleich": async (page, o, g) => {
+    markeSetzen("lnb-rechnung-abgleich", g);
     const bereit = await rechnungenBereit(page, o, g);
     if (!bereit.ok) return { statut: "BLOCKED", grund: bereit.grund };
     const av = bereit.etat;
@@ -2056,7 +2193,7 @@ export const GESTE = {
         const marke = await toastWache(page);
         const klick = await zugeordnetAufhebenKlick(page, k.titel);
         if (!klick.ok) { versuche.push(`${k.titel} : RIEN RETIRE — ${klick.grund}`); continue; }
-        const frage = await frageBestaetigen(page);
+        const frage = await frageBestaetigen(page, 10, `retrait prealable de ${k.nr} sur ${k.titel}`);
         if (!frage.ok) { versuche.push(`${k.titel} : RIEN RETIRE — ${frage.grund}`); continue; }
         const antwort = await antwortAbwarten(page, marke);
         if (antwort.refus) {
@@ -2136,27 +2273,58 @@ export const GESTE = {
     }
 
     // 2) ✕ Vorschlag ablehnen — rien ne doit etre attribue.
+    //
+    //  LE CLIC N AGIT PLUS DIRECTEMENT : il OUVRE UNE QUESTION. Le refus
+    //  passe desormais par la boite de la maison (src/modules/ln/hooks.js,
+    //  ancre `const rechnungVorschlagAblehnen` : `frage({ titel: tt("Vorschlag
+    //  ablehnen?"), eingabe: { label: tt("Grund (Pflicht)"), pflicht: true } })`,
+    //  dont le texte part ensuite a `rechnungRepository.ablehnen({ … grund })`).
+    //  Une recette qui cliquerait et attendrait l effet resterait plantee sur
+    //  le voile — et son rouge accuserait le chantier au lieu de dire qu elle
+    //  n a pas repondu. Elle repond donc, et le motif qu elle ecrit porte la
+    //  marque du lot : le refus se reconnait ensuite dans le Verlauf.
+    //  (La « PISTE » que ce lot joignait a ses rouges — la porte exige un
+    //  `grund`, l appelant n en passait aucun — est desormais SANS OBJET : la
+    //  boite est ce qui le fournit. Elle reste citee en dessous pour le cas ou
+    //  le rouge survivrait au changement, car alors la cause serait ailleurs.)
+    let frageAb = null;
     const gAb = await schreibgeste(page, {
       was: `« ✕ Vorschlag ablehnen » sur « ${titel} »`,
-      klicken: () => karteKnopf(page, "vorschlag", titel, "✕"),
+      klicken: async () => {
+        const k = await karteKnopf(page, "vorschlag", titel, "✕");
+        if (!k.ok) return k;
+        const fr = await frageBestaetigen(page, 10, `refus du Vorschlag de ${titel}`);
+        if (!fr.ok) return { ok: false, grund: `la question du refus ne s est pas laissee confirmer : ${fr.grund}` };
+        frageAb = fr.frage;
+        return { ok: true, text: k.text, frage: fr.frage && fr.frage.titel, grund_geschrieben: fr.grundText };
+      },
       lesen: () => abgleichLesen(page),
       passt: (e) => (e.abgelehnt || []).some((v) => nl(v.titel) === nl(titel)),
     });
     if (gAb.phase === "klick") {
-      return schluss("BLOCKED", `« ✕ Vorschlag ablehnen » indisponible sur la carte « ${titel} » : ${(gAb.klick || {}).grund}`,
-        { karte: cible.txt });
+      // Deux echecs distincts vivent dans cette phase, et ils ne portent pas
+      // le meme verdict : le bouton ABSENT de la carte est un geste que
+      // l ecran n offre pas (BLOCKED) ; la question OUVERTE dont le bouton
+      // reste ferme alors que la recette a rempli motif et mot est un ecran
+      // qui se contredit (FAIL), et le motif nomme le champ reste vide.
+      const ausFrage = /question du refus/.test(String((gAb.klick || {}).grund || ""));
+      return schluss(ausFrage ? "FAIL" : "BLOCKED",
+        ausFrage
+          ? `« ✕ Vorschlag ablehnen » sur « ${titel} » : ${(gAb.klick || {}).grund}`
+          : `« ✕ Vorschlag ablehnen » indisponible sur la carte « ${titel} » : ${(gAb.klick || {}).grund}`,
+        { karte: cible.txt, frage: frageAb });
     }
-    // UNE PISTE POUR LE PUPITRE, LUE DANS LE FICHIER DU MONDE, PAS A L ECRAN.
-    // La porte du refus exige un motif depuis le Gate Sweep ⑤ du 17.09
-    // (src/modules/ln/rechnungRepository.js, ancre `async ablehnen(` : sa
-    // premiere ligne est `if (!clean(grund)) throw`), et l appelant de l ecran
-    // ne lui en passe aucun (src/modules/ln/hooks.js, ancre
-    // `const rechnungVorschlagAblehnen` : l appel liste key, nr, betrag,
-    // akteur, baustelle, et s arrete la). Si c est bien cela, le bouton
-    // « ✕ Vorschlag ablehnen » ne peut RIEN faire, pour tous les profils et
-    // toutes les langues. Le lot ne tranche pas a la place du pupitre : il
-    // rend son rouge, et joint la piste avec de quoi la verifier.
-    const pisteAblehnen = " — PISTE A VERIFIER, PAS UN VERDICT : la porte du refus exige un motif (src/modules/ln/rechnungRepository.js, ancre « async ablehnen( », premiere ligne « if (!clean(grund)) throw ») et l appelant de l ecran ne lui en passe aucun (src/modules/ln/hooks.js, ancre « const rechnungVorschlagAblehnen »). Si c est la cause, le rouge est celui de l APP, pas du chantier : le bouton serait mort pour tout le monde.";
+    // LA PISTE D HIER EST FERMEE, ET CE QU ELLE DEVIENT.
+    // Le lot joignait a ce rouge une piste : la porte du refus exige un motif
+    // (src/modules/ln/rechnungRepository.js, ancre `async ablehnen(`, premiere
+    // ligne `if (!clean(grund)) throw`) et l appelant ne lui en passait aucun.
+    // C est desormais la BOITE qui le fournit (src/modules/ln/hooks.js, ancre
+    // `const rechnungVorschlagAblehnen` : `eingabe: { label: tt("Grund
+    // (Pflicht)"), pflicht: true }`, puis `grund: String(a.text || "").trim()`).
+    // La recette ecrit ce motif elle-meme, et le cite. Si le rouge survit
+    // malgre un motif ECRIT, la cause n est plus celle-la : c est ce que dit
+    // la piste ci-dessous, qui ne tranche toujours pas a la place du pupitre.
+    const pisteAblehnen = " — PISTE A VERIFIER, PAS UN VERDICT : le refus passe par la boite de la maison, qui exige un Grund et le transmet a la porte (src/modules/ln/hooks.js, ancre « const rechnungVorschlagAblehnen » ; src/modules/ln/rechnungRepository.js, ancre « async ablehnen( », premiere ligne « if (!clean(grund)) throw »). La recette a rempli ce champ et la boite s est laissee confirmer : le refus est donc parti AVEC son motif, et ce rouge ne s explique plus par un motif manquant. Reste a lire ce que la porte a repondu, cite au-dessus.";
     if (!gAb.ok) return schluss("FAIL", `${gAb.grund}${pisteAblehnen}`, { karte: cible.txt, toasts: (gAb.antwort || {}).toasts });
     const ab = gAb.klick;
     const karteAb = (gAb.wert.abgelehnt || []).find((v) => nl(v.titel) === nl(titel));
@@ -2237,7 +2405,9 @@ export const GESTE = {
 
     return schluss("PASS", undefined, {
       baustelle: titel, rechnung: nr, betrag: weltBetrag == null ? null : eur(weltBetrag),
-      abgelehnt: { knopf: ab.text, karte: karteAb.txt, chips: karteAb.chips,
+      abgelehnt: { knopf: ab.text, frage: frageAb && frageAb.titel,
+        frage_text: frageAb && frageAb.text, bestaetigt_mit: frageAb && frageAb.okText,
+        grund_geschrieben: ab.grund_geschrieben, karte: karteAb.txt, chips: karteAb.chips,
         nichts_zugeordnet_laut_dossier: { nr: geld.nr || "—", re_tage: geld.re_tage, kopf: geld.kopf } },
       wiederhergestellt_als_vorschlag: { knopf: wieder.text, karte: karteVor.txt, spur_weg: !nochAbgelehnt },
       bestaetigt: { knopf: best.text, zeile: zeile.txt, re: zeile.re, dauer_s: nachBest.sekunden },
@@ -2299,6 +2469,7 @@ export const GESTE = {
   //  (c) qui la poserait. Le chemin ci-dessous reste entier pour ce jour-la.
   // ------------------------------------------------------------
   "lnb-rechnung-manuel-zeitraum-anr": async (page, o, g) => {
+    markeSetzen("lnb-rechnung-manuel-zeitraum-anr", g);
     const bereit = await rechnungenBereit(page, o, g);
     if (!bereit.ok) return { statut: "BLOCKED", grund: bereit.grund };
     const av = bereit.etat;
@@ -2621,7 +2792,7 @@ export const GESTE = {
         // Ce chantier ne portait AUCUNE facture avant le geste : on la retire.
         const k = await zugeordnetAufhebenKlick(page, c);
         if (!k.ok) { zurueckgestellt.push({ baustelle: c, zurueck_auf: "aucune facture", ok: false, wie: k.grund }); continue; }
-        const fr = await frageBestaetigen(page);
+        const fr = await frageBestaetigen(page, 10, `remise en etat de ${c} (aucune facture avant le geste)`);
         if (!fr.ok) { zurueckgestellt.push({ baustelle: c, zurueck_auf: "aucune facture", ok: false, wie: fr.grund }); continue; }
         const weg = await abwarten(() => abgleichLesen(page),
           (e) => !(e.zugeordnet || []).some((z) => nl(z.titel) === nl(c)), FAKT_S);
@@ -2735,7 +2906,7 @@ export const GESTE = {
       klicken: async () => {
         auf = await zugeordnetAufhebenKlick(page, titel);
         if (!auf.ok) return { ok: false, grund: `bouton indisponible sur la ligne : ${auf.grund}` };
-        frage = await frageBestaetigen(page);
+        frage = await frageBestaetigen(page, 10, `retrait de la Zuordnung de ${titel}`);
         if (!frage.ok) return { ok: false, grund: `la question de la maison ne s est pas laissee confirmer : ${frage.grund}` };
         frage = frage.frage;
         return { ok: true, text: auf.text };
@@ -2832,6 +3003,7 @@ export const GESTE = {
   //  gestes joues et relus dans `lu`.
   // ------------------------------------------------------------
   "lnb-tankbeleg": async (page, o, g) => {
+    markeSetzen("lnb-tankbeleg", g);
     const neu = await tankbelegAnlegen(page, o, g, "TB");
     if (!neu.ok) return { statut: "BLOCKED", grund: `impossible de fabriquer le Tankbeleg d essai au Baustellen-Postfach : ${neu.grund}` };
     const note = neu.notiz;
@@ -2893,7 +3065,7 @@ export const GESTE = {
         klicken: async () => {
           const k = await tbZeileKnopf(page, such, "✕");
           if (!k.ok) return { ok: false, grund: `bouton indisponible sur la ligne : ${k.grund}` };
-          const fr = await frageBestaetigen(page);
+          const fr = await frageBestaetigen(page, 10, "retrait de la Zuordnung du Tankbeleg d essai");
           if (!fr.ok) return { ok: false, grund: `la question de la maison ne s est pas laissee confirmer : ${fr.grund}` };
           frageB = fr.frage;
           return { ok: true, text: k.text };
@@ -3069,7 +3241,7 @@ export const GESTE = {
       klicken: async () => {
         const k4 = await tbZeileKnopf(page, such, "✕");
         if (!k4.ok) return { ok: false, grund: `bouton indisponible : ${k4.grund}` };
-        const fr = await frageBestaetigen(page);
+        const fr = await frageBestaetigen(page, 10, "retrait final du Tankbeleg d essai");
         if (!fr.ok) return { ok: false, grund: `la question du retrait ne s est pas laissee confirmer : ${fr.grund}` };
         frage4 = fr.frage;
         return { ok: true, text: k4.text };
@@ -3168,6 +3340,7 @@ export const GESTE = {
   //  tant que la porte LN n a pas de quoi se jouer sans detruire.
   // ------------------------------------------------------------
   "lnb-postfach-dokument": async (page, o, g) => {
+    markeSetzen("lnb-postfach-dokument", g);
     const ecran = await zumPostfach(page, o);
     if (!ecran.ok) return { statut: "BLOCKED", grund: ecran.grund };
     const liste = await postfachBaustellen(page);
@@ -3471,6 +3644,7 @@ export const GESTE = {
   //  semaine et en relisant le meme tableau.
   // ------------------------------------------------------------
   "lnb-sakra-qualitaet": async (page, o, g) => {
+    markeSetzen("lnb-sakra-qualitaet", g);
     const ecran = await zumLnManagement(page, o);
     if (!ecran.ok) return { statut: "BLOCKED", grund: ecran.grund };
     const w = await wocheWaehlen(page, tagVon(g));

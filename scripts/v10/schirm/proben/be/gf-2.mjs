@@ -191,6 +191,25 @@
 //     Une table des six langues (WORT) les remplace, et la CLASSE de la
 //     pastille tranche partout ou elle separe les issues (Schuldfrage).
 // ============================================================
+//  23.09.2026 — LE MOTIF DEVIENT OBLIGATOIRE DANS LA BOITE DE LA MAISON.
+//
+//  ⑯ UN SEUL `.frage-voll`, ET BIENTOT DEUX CHAMPS. Ce lot repondait aux
+//     boites avec `querySelector(".frage-voll")` : le PREMIER champ venu. Des
+//     que la boite porte a la fois un motif et un mot a taper — c est le cas
+//     de « Bewertungsregeln auf Standard zurücksetzen? » et de « Fahrzeug
+//     wirklich löschen? » —, ce selecteur attrape le mauvais, le bouton reste
+//     ferme, et la recette rend un rouge qui accuse l app. `frageBeantworten`
+//     lit desormais TOUS les champs de la boite, tranche leur nature sur la
+//     STRUCTURE (textarea = motif ; input `autocapitalize="characters"` = le
+//     mot ; le reste = motif), recopie le mot depuis son `placeholder` et
+//     ecrit dans le motif la MARQUE du lot, l ancre du geste et le jour joue.
+//     Ce champ obligatoire devient ainsi la TRACE qui sert l idempotence : au
+//     tour suivant, le lot retrouve SON geste au lieu d en poser un second.
+//     Quand le bouton reste ferme APRES que tout a ete rempli, le verdict
+//     NOMME les champs restes vides et le titre du bouton ferme — on ne force
+//     aucun clic sur un `disabled`, et on n appelle aucune porte par-dessus
+//     l ecran.
+// ============================================================
 import {
   warten, klick, feld, baustelleName, eur, hatBetrag, DATENSATZ, schreibungenAbwarten,
 } from "../_vt2609-kampagne.mjs";
@@ -235,56 +254,174 @@ async function bis(lire, pruefen, sekunden = 15, pas = 500) {
   }
 }
 
+/** Le jour joue par la campagne (l horloge de test est au 07.10.2026). Il
+ *  entre dans la trace des motifs : un motif qui ne dit pas SON jour ne se
+ *  retrouve pas dans le Verlauf au tour suivant. */
+const TAG = "07.10.2026";
+
+// ------------------------------------------------------------
+//  23.09.2026 — LA BOITE DE LA MAISON A DESORMAIS DEUX CHAMPS,
+//  ET ILS PORTENT LA MEME CLASSE.
+//
+//  Le motif devient OBLIGATOIRE sur les gestes destructeurs. Or
+//  `Bestaetigen.jsx` rend le champ du MOTIF (`eingabe`) et le champ du MOT
+//  (`wort`) avec exactement la meme classe `.inp.frage-voll`, chacun dans son
+//  `.frage-blk`. Un `querySelector(".frage-voll")` — ce que ce lot faisait
+//  depuis le debut — attrape donc le PREMIER des deux, et un jour le mauvais.
+//
+//  ON NE LES DISTINGUE PAS PAR LEUR LIBELLE : tout texte de la boite passe par
+//  `tt()` et la maison parle six langues. On tranche sur la STRUCTURE, qui ne
+//  se traduit pas (composant lu ligne a ligne) :
+//    · un `textarea.frage-voll` est TOUJOURS un motif (`eingabe.mehrzeilig`) ;
+//    · un `input.frage-voll` qui porte `autocapitalize="characters"` est
+//      TOUJOURS le champ du mot — seul lui le porte ;
+//    · tout autre `input.frage-voll` est un motif d une seule ligne ;
+//    · et dans le DOM le bloc du motif precede TOUJOURS celui du mot.
+//  Le champ en lecture seule du `geheimnis` ne porte pas `.frage-voll` : il ne
+//  peut pas etre confondu avec l un des deux.
+//
+//  On releve aussi le `title` du bouton ferme : depuis le defaut n°55 il nomme
+//  CE QUI MANQUE (le mot a taper, ou le champ obligatoire vide). C est le fait
+//  a citer quand un geste s arrete ici — jamais un « ne repond pas » muet.
+// ------------------------------------------------------------
+
 /** Ce que la boite de la maison affiche, si elle est ouverte. */
 const frageLesen = (page) => page.evaluate(() => {
+  const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
   const b = document.querySelector(".modal.frage-box") || document.querySelector(".frage-box");
   if (!b) return null;
   const ok = b.querySelector(".m-actions button.btn-prim");
+  const felder = [...b.querySelectorAll("textarea.frage-voll, input.frage-voll")].map((el, i) => ({
+    i,
+    tag: el.tagName.toLowerCase(),
+    art: el.tagName === "TEXTAREA" ? "grund"
+      : (el.getAttribute("autocapitalize") || "").toLowerCase() === "characters" ? "wort" : "grund",
+    label: n(el.getAttribute("aria-label")),
+    platzhalter: n(el.getAttribute("placeholder")),
+    wert: n(el.value),
+    leer: !String(el.value || "").trim(),
+  }));
   return {
-    texte: (b.innerText || "").replace(/\s+/g, " ").trim().slice(0, 320),
-    hatEingabe: !!b.querySelector(".frage-voll"),
-    okFrei: !!ok && !ok.disabled,
+    titel: n((b.querySelector(".modal-h b") || {}).innerText),
+    texte: n(b.innerText).slice(0, 320),
+    felder,
+    hatEingabe: felder.some((f) => f.art === "grund"),
+    hatWort: felder.some((f) => f.art === "wort"),
+    okFrei: !!ok && !ok.disabled && ok.getAttribute("aria-disabled") !== "true",
+    okTitel: ok ? n(ok.getAttribute("title")) : null,
+    okWort: ok ? n(ok.innerText) : null,
   };
 });
 
-/** Attend la boite `frage()`, remplit son champ quand elle en a un
- *  (`eingabe.pflicht` ferme sinon le bouton), puis clique son bouton
- *  principal. Rend { ok, boite, grund } — `ok` faux si la boite ne s ouvre
- *  pas ou si son bouton reste ferme : un geste arrete sur une question ne
- *  rend ni erreur ni compte, c est le 10e faux vert de la maison. */
-async function frageBeantworten(page, text = null, sekunden = 10) {
+/** Le motif ecrit dans la boite. Il porte la MARQUE du lot, l ancre du geste
+ *  et le jour joue : ce champ obligatoire devient ainsi la TRACE du geste dans
+ *  le Verlauf et sur les cartes, et c est elle qui permet au tour suivant de
+ *  RETROUVER son propre geste au lieu d en poser un second. */
+const spurText = (text, anker) => {
+  const kern = text == null || !String(text).trim()
+    ? "Funktionsprüfung der Recette, keine fachliche Änderung gewollt."
+    : String(text);
+  return kern.includes(MARKE) ? `${kern} · ${anker || "ohne Anker"} · ${TAG}`
+    : `${kern} · ${MARKE} · ${anker || "ohne Anker"} · ${TAG}`;
+};
+
+/** Pose des valeurs dans les champs de la boite, designes par leur RANG dans
+ *  le DOM (le rang que `frageLesen` vient de rendre). Ces champs sont
+ *  CONTROLES par React : `el.value = …` ne serait jamais vu — on passe par le
+ *  setter natif du prototype puis un `input` qui bouillonne (meme geste que
+ *  `feldSetzen` de `_rz-el-gemeinsam.mjs`). */
+const frageFelderFuellen = (page, werte) => page.evaluate((werte) => {
+  const b = document.querySelector(".modal.frage-box") || document.querySelector(".frage-box");
+  if (!b) return { ok: false, grund: "la boite a disparu avant que ses champs soient remplis" };
+  const felder = [...b.querySelectorAll("textarea.frage-voll, input.frage-voll")];
+  const gesetzt = [];
+  for (const { i, wert } of werte) {
+    const el = felder[i];
+    if (!el) return { ok: false, grund: `le champ n°${i + 1} de la boite est introuvable (la boite en rend ${felder.length})` };
+    const proto = el.tagName === "TEXTAREA" ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
+    const setter = Object.getOwnPropertyDescriptor(proto, "value").set;
+    el.focus();
+    setter.call(el, String(wert));
+    el.dispatchEvent(new Event("input", { bubbles: true }));
+    el.dispatchEvent(new Event("change", { bubbles: true }));
+    gesetzt.push({ i, tag: el.tagName.toLowerCase(), wert: String(wert).slice(0, 80) });
+  }
+  return { ok: true, gesetzt };
+}, werte);
+
+/** Attend la boite `frage()`, remplit TOUT ce qu elle demande — le motif
+ *  (`eingabe.pflicht` ferme sinon le bouton) ET le mot a taper quand elle en
+ *  exige un —, puis clique son bouton principal. Rend
+ *  { ok, boite, spur, gesetzt, grund } — `ok` faux si la boite ne s ouvre pas,
+ *  si un de ses champs ne se laisse pas remplir, ou si son bouton RESTE FERME
+ *  malgre tout : un geste arrete sur une question ne rend ni erreur ni compte,
+ *  c est le 10e faux vert de la maison. On ne force JAMAIS un clic sur un
+ *  bouton `disabled`, et on n appelle jamais la porte du magasin par-dessus
+ *  l ecran : le champ reste vide et le titre du bouton ferme SE DISENT. */
+async function frageBeantworten(page, text = null, { anker = null, sekunden = 10 } = {}) {
   const auf = await bis(() => frageLesen(page), (b) => !!b, sekunden, 300);
   if (!auf.ok) return { ok: false, grund: "la boite de confirmation (.frage-box) ne s'est pas ouverte", boite: null };
-  if (auf.lu.hatEingabe) {
-    const pose = await page.evaluate((t) => {
-      const b = document.querySelector(".modal.frage-box") || document.querySelector(".frage-box");
-      const el = b && b.querySelector(".frage-voll");
-      if (!el) return false;
-      const proto = el.tagName === "TEXTAREA" ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
-      const setter = Object.getOwnPropertyDescriptor(proto, "value").set;
-      el.focus(); setter.call(el, String(t == null ? "" : t));
-      el.dispatchEvent(new Event("input", { bubbles: true }));
-      el.dispatchEvent(new Event("change", { bubbles: true }));
-      return true;
-    }, text == null ? "" : text);
-    if (!pose) return { ok: false, grund: "le champ .frage-voll de la boite est introuvable", boite: auf.lu };
-    await warten(300);
+
+  const spur = spurText(text, anker);
+  const werte = [];
+  const gelassen = [];
+  for (const f of (auf.lu.felder || [])) {
+    if (f.art === "wort") {
+      // Le mot a taper EST le `placeholder` du champ (`placeholder={wort}`), et
+      // `wortStimmt` compare apres normalisation : le recopier suffit, et cela
+      // ne depend d aucune langue. Sans placeholder, on ne devine pas un mot.
+      if (!f.platzhalter) {
+        gelassen.push(`le champ du MOT (${f.tag}, libelle « ${f.label || "sans libelle"} ») ne porte aucun placeholder : le mot exige ne se lit nulle part, il n'est pas devine`);
+        continue;
+      }
+      werte.push({ i: f.i, wert: f.platzhalter });
+      continue;
+    }
+    // Un champ de motif DEJA rempli est une valeur proposee par la maison
+    // (`eingabe.vorgabe` — un Treffpunkt, un montant du) : quand l appelant
+    // n a rien dicte, on ne l ecrase pas, on la laisse telle quelle.
+    if (!f.leer && (text == null || !String(text).trim())) {
+      gelassen.push(`le champ du MOTIF (${f.tag}) etait deja rempli par la maison (« ${f.wert.slice(0, 40)} ») et aucun texte n'etait dicte : laisse tel quel`);
+      continue;
+    }
+    werte.push({ i: f.i, wert: spur });
   }
+
+  let gesetzt = [];
+  if (werte.length) {
+    const pose = await frageFelderFuellen(page, werte);
+    if (!pose.ok) {
+      return { ok: false, boite: auf.lu, spur,
+        grund: `les champs de la boite « ${auf.lu.titel || auf.lu.texte} » ne se laissent pas remplir : ${pose.grund}` };
+    }
+    gesetzt = pose.gesetzt;
+    await warten(400);
+  }
+
   const frei = await bis(() => frageLesen(page), (b) => b && b.okFrei, 6, 300);
   if (!frei.ok) {
-    return { ok: false, boite: frei.lu,
-      grund: `le bouton principal de la boite reste ferme (champ obligatoire vide ?) — « ${(frei.lu && frei.lu.texte) || ""} »` };
+    const nachher = (frei.lu && frei.lu.felder) || [];
+    const leer = nachher.filter((f) => f.leer).map((f) =>
+      `${f.art === "wort" ? "le champ du MOT" : "le champ du MOTIF"} « ${f.label || f.platzhalter || "sans libelle"} » (${f.tag})`);
+    return { ok: false, boite: frei.lu, spur, gesetzt, gelassen,
+      grund: `le bouton « ${(frei.lu && frei.lu.okWort) || "principal"} » de la boite « ${(frei.lu && frei.lu.titel) || ""} » RESTE FERME apres que tout ce qu'elle demande a ete rempli`
+        + ` — titre du bouton ferme : « ${(frei.lu && frei.lu.okTitel) || "aucun"} »`
+        + (leer.length ? ` · champ(s) reste(s) vide(s) : ${leer.join(", ")}` : " · aucun champ de la boite n'est reste vide")
+        + (gelassen.length ? ` · non rempli par la recette : ${gelassen.join(" ; ")}` : "")
+        + ` · boite : « ${(frei.lu && frei.lu.texte) || ""} »` };
   }
+
   const clic = await page.evaluate(() => {
     const b = document.querySelector(".modal.frage-box") || document.querySelector(".frage-box");
     const el = b && b.querySelector(".m-actions button.btn-prim");
     if (!el || el.disabled) return false;
+    el.scrollIntoView({ block: "center", behavior: "instant" });
     el.click(); return true;
   });
-  if (!clic) return { ok: false, boite: frei.lu, grund: "le bouton principal de la boite n'a pas pu etre clique" };
+  if (!clic) return { ok: false, boite: frei.lu, spur, gesetzt, grund: "le bouton principal de la boite n'a pas pu etre clique" };
   // La boite doit AVOIR DISPARU : tant qu'elle est la, rien n'est parti.
   const zu = await bis(() => frageLesen(page), (b) => !b, 10, 300);
-  return { ok: true, boite: auf.lu, geschlossen: zu.ok };
+  return { ok: true, boite: auf.lu, spur, gesetzt, gelassen, geschlossen: zu.ok };
 }
 
 // ------------------------------------------------------------
@@ -647,7 +784,7 @@ export const GESTE = {
           grund: `le bouton « ↺ Prüfung » du second temps reste ferme alors que le motif est saisi (${los.grund})` };
       }
       // La maison demande encore « Endabnahme dieser Aufgabe aufheben? ».
-      const b0 = await frageBeantworten(page);
+      const b0 = await frageBeantworten(page, null, { anker: "chefin-aufgabe-pruefen · Endabnahme aufheben" });
       if (!b0.ok) {
         return { statut: "BLOCKED", lu: { ...lu, boite: b0.boite },
           grund: `« Endabnahme dieser Aufgabe aufheben? » : ${b0.grund}` };
@@ -745,7 +882,7 @@ export const GESTE = {
       const w2 = await toastWache(page);
       const r = await knopfInKarte(page, { karteSel: ".taa-zeile", marke: titel, wort: "Unzureichend" });
       if (!r.ok) return { statut: "BLOCKED", lu: { ...lu, clic: r }, grund: `le bouton « ↩ Unzureichend » manque sur une tache « erledigt » (${r.grund})` };
-      const b = await frageBeantworten(page, nachbesserung);
+      const b = await frageBeantworten(page, nachbesserung, { anker: "chefin-aufgabe-pruefen · unzureichend" });
       if (!b.ok) return { statut: "FAIL", lu: { vorher: lu0, boite: b.boite, rueckstand: offenerRueckstand() || "aucun" }, grund: `renvoi « unzureichend » : ${b.grund}${offenerRueckstand()}` };
       const nach = await wirkungAbwarten(page, { marke: w2, lesen: zeileLesen,
         erfuellt: (x) => x.da && istWort(x.status, "unzureichend")
@@ -1078,7 +1215,8 @@ export const GESTE = {
       const wz = await toastWache(page);
       const r = await knopfInKarte(page, { karteSel: ".st-liste .kf-item", marke: betreff, wort: "Entscheidung zurücknehmen" });
       if (!r.ok) return { ok: false, grund: `le bouton « ↺ Entscheidung zurücknehmen » manque sur l'affaire (${r.grund})`, lu: jetzt };
-      const b = await frageBeantworten(page, "BE-Lauf 07.10 — Prüfung der Funktion beendet, die Feststellung wird zurückgenommen.");
+      const b = await frageBeantworten(page, "BE-Lauf 07.10 — Prüfung der Funktion beendet, die Feststellung wird zurückgenommen.",
+        { anker: "chefin-schuldfrage · Entscheidung zurücknehmen" });
       if (!b.ok) return { ok: false, grund: `« Entscheidung zur Schuldfrage zurücknehmen? » : ${b.grund}`, lu: jetzt };
       // Deux faits, pas un : le mot revient a « offen » ET le jeton du malus
       // a disparu de la ligne (l'evenement de note a ete retire, pas masque).
@@ -1551,7 +1689,7 @@ export const GESTE = {
       if (!klick2.ok) return { ok: false, grund: klick2.grund, zeile, lu: jetzt };
 
       const wr = await toastWache(page);
-      const b = await frageBeantworten(page);
+      const b = await frageBeantworten(page, null, { anker: "chefin-note-korrektur · Notenpunkt zurücknehmen" });
       if (!b.ok) return { ok: false, grund: `« Notenpunkt zurücknehmen? » : ${b.grund}`, zeile, boite: b.boite, lu: jetzt };
 
       // 17.09.2026 — 25 s jugeaient la file. `bewertungLoeschen` ecrit
@@ -1823,7 +1961,7 @@ export const GESTE = {
     const wg = await toastWache(page);
     const r = await knopfInKarte(page, { karteSel: ".kf-item", marke, wort: "Genehmigen" });
     if (!r.ok) return { statut: "FAIL", lu: { vorher, clic: r }, grund: `le bouton « ✓ Genehmigen » manque sur la carte (${r.grund})` };
-    const b = await frageBeantworten(page);
+    const b = await frageBeantworten(page, null, { anker: "chefin-vorschuss · Antrag genehmigen" });
     if (!b.ok) return { statut: "FAIL", lu: { vorher, boite: b.boite }, grund: `« Diesen Antrag genehmigen? » : ${b.grund}` };
 
     // Meme regle que partout depuis le 17.09 : on ecoute la porte pendant
@@ -2027,7 +2165,7 @@ export const GESTE = {
     const wf = await toastWache(page);
     const r2 = await knopfInKarte(page, { karteSel: ".kf-item", marke, wort: "Annehmen", btnSel: ".kf-lt-form .bst-ok" });
     if (!r2.ok) return { statut: "FAIL", lu: { vorher, clic: r2 }, grund: `le bouton « ✓ Annehmen & senden » du formulaire est introuvable ou ferme (${r2.grund})` };
-    const b = await frageBeantworten(page);
+    const b = await frageBeantworten(page, null, { anker: "chefin-fuel-annehmen · Anfrage freigeben" });
     if (!b.ok) return { statut: "FAIL", lu: { vorher, boite: b.boite }, grund: `« Anfrage freigeben? » : ${b.grund}` };
 
     // ③ RELECTURE : la pastille passe a « angenommen » et le montant libere
@@ -2258,7 +2396,7 @@ export const GESTE = {
     const wa = await toastWache(page);
     const r2 = await knopfInKarte(page, { karteSel: ".kf-item", marke, wort: "Ablehnen", btnSel: ".kf-lt-form .bst-nein" });
     if (!r2.ok) return { statut: "FAIL", lu: { vorher, clic: r2 }, grund: `le bouton « ✕ Ablehnen » du formulaire est introuvable ou ferme (${r2.grund})` };
-    const b = await frageBeantworten(page);
+    const b = await frageBeantworten(page, null, { anker: "chefin-fuel-ablehnen · Anfrage ablehnen" });
     if (!b.ok) return { statut: "FAIL", lu: { vorher, boite: b.boite }, grund: `« Anfrage ablehnen? » : ${b.grund}` };
 
     // RELECTURE : la pastille dit « abgelehnt » ET la carte porte le motif
@@ -2413,7 +2551,7 @@ export const GESTE = {
       const wd = await toastWache(page);
       const r = await knopfInKarte(page, { karteSel: ".kf-item.orange", marke, wort: "Ablehnen", btnSel: ".fakt .bst-nein" });
       if (!r.ok) return { statut: "FAIL", lu: { auf, clic: r }, grund: `le bouton « ✕ Ablehnen — Schicht bleibt » reste ferme alors que le motif est saisi (${r.grund})` };
-      const b = await frageBeantworten(page);
+      const b = await frageBeantworten(page, null, { anker: "chefin-einsatzfreigabe-zurueck · Freigabe ablehnen" });
       if (!b.ok) return { statut: "FAIL", lu: { auf, boite: b.boite }, grund: `« Freigabe wirklich ablehnen? » : ${b.grund}` };
       // La ligne tranchee doit porter NOTRE marque : c'est la preuve que le
       // motif est bien parti avec la decision, et c'est le seul titre qui nous
@@ -2454,7 +2592,8 @@ export const GESTE = {
     if (!r.ok) return { statut: "BLOCKED", lu: { vorher, clic: r, rueckstand: rueckstandWort() }, grund: r.grund };
 
     // La boite EXIGE son motif (« Warum wird die Entscheidung zurückgenommen? »).
-    const b = await frageBeantworten(page, "BE-Lauf 07.10 — Ersatz ist abgesprungen, der Konflikt muss erneut entschieden werden.");
+    const b = await frageBeantworten(page, "BE-Lauf 07.10 — Ersatz ist abgesprungen, der Konflikt muss erneut entschieden werden.",
+      { anker: "chefin-einsatzfreigabe-zurueck · Entscheidung zurücknehmen" });
     if (!b.ok) return { statut: "FAIL", lu: { vorher, boite: b.boite, rueckstand: rueckstandWort() }, grund: `« Entscheidung zurücknehmen — Grund ist Pflicht » : ${b.grund}` };
 
     // RELECTURE : la ligne tranchee a disparu, la demande est revenue au
@@ -2769,7 +2908,7 @@ export const GESTE = {
       const r = await knopfInKarte(page, { karteSel: ".kf-liste .kf-item", marke, wort });
       if (!r.ok) return { ok: false, grund: `le bouton « → ${wort} » manque sur le Nachtrag (${r.grund})`, clic: r };
       if (notiz) {
-        const b = await frageBeantworten(page);
+        const b = await frageBeantworten(page, null, { anker: `chefin-nachtrag · ${wort}` });
         if (!b.ok) return { ok: false, grund: `« Bist du sicher? » sur « ${wort} » : ${b.grund}`, boite: b.boite };
       }
       // 17.09.2026 — 30 s jugeaient la file. `nachtragStatus` ecrit

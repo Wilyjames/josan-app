@@ -95,11 +95,38 @@
 //     les neuf boutons de la carte decidee sont tous `.btn-ghost.sm` et ne se
 //     distinguent QUE par leur pictogramme de tete (↩ ↺ 🔁 ✓ ✏ ⚠ ⏹) ;
 //   · Bestaetigen.jsx : la boite de la maison, `.frage-box`, son titre
-//     `.modal-h b`, son champ `input.frage-voll` ou `textarea.frage-voll`, et
+//     `.modal-h b`, ses champs `input.frage-voll` / `textarea.frage-voll`, et
 //     son bouton primaire `.m-actions button.btn-prim`, DESACTIVE tant qu un
 //     champ Pflicht est vide (l.145). Un geste arrete sur cette boite ne rend
 //     ni erreur ni compte : c est la 10e forme du faux vert, et SIX des dix
 //     fonctions de ce lot passent par la ;
+//
+//  23.09.2026 — LA BOITE PEUT PORTER DEUX CHAMPS, ET ILS SE RESSEMBLENT.
+//  Les gestes destructeurs de la maison exigent desormais un MOTIF Pflicht
+//  (Bestaetigen.jsx l.98-113, `eingabe`), et certaines boites gardent EN PLUS
+//  le MOT a taper (l.115-126, `wort`). Les deux sont des `.inp.frage-voll` :
+//  rien dans leur libelle ne les separe, il passe par tt() et la maison parle
+//  six langues (de, tr, fr, en, ro, pl). Le discriminateur de ce fichier est
+//  donc STRUCTUREL, et lui seul :
+//    · le champ du MOT est toujours un `input` avec
+//      `autocapitalize="characters"` (l.121), et son `placeholder` EST le mot
+//      a taper (l.124) — on le relit a l ecran, on ne le devine pas ;
+//    · le champ du MOTIF est un `textarea` (quand `mehrzeilig`), ou un
+//      `input` qui n a PAS cet attribut ; dans le DOM son bloc vient toujours
+//      AVANT celui du mot.
+//  Le bouton primaire n ouvre que lorsque les DEUX sont satisfaits
+//  (`frei = wortStimmt(...) && textOk`, l.47). Quand il reste ferme apres que
+//  la recette a rempli tout ce que la boite offre, ce n est pas un cas a
+//  contourner : c est un FAIT, dit en nommant le champ resté vide et le titre
+//  du bouton ferme. On ne force jamais un clic sur un bouton `disabled`, et on
+//  n appelle jamais la porte du magasin par dessus l ecran.
+//
+//  CE LOT NE TOUCHE AUCUNE DES QUATRE BOITES NOUVELLES. La « Bestätigung
+//  zurücknehmen? » qui apparait sur le PLAN (legacy/App.jsx `toggleConf`,
+//  l.7966) vit dans l ecran de la Disposition ; ce lot n entre jamais que
+//  dans « UNTERKUNFT & FAHRTEN › Fahrgemeinschaft » (`zumBereich`). Le
+//  « ↩ Bestätigung zurücknehmen » de fg-bestaetigung-aufheben est celui de la
+//  CARTE (FgVorschlaege.jsx l.427) : il portait deja son motif Pflicht.
 //   · la ligne de l economie est la SEULE `.drow` d une carte decidee
 //     (FgVorschlaege.jsx l.407-412) et sa pastille est `green` quand
 //     `f.durchgefuehrt`, `slate` sinon. Elle n existe que si `kmErsparnis`
@@ -151,6 +178,15 @@ const ABL_MARKE = (g) => `BE-FG1-ABL ${tagVon(g)}`;
  *  pas, donc une Fahrt qui ne croise aucune Fahrt de la campagne. */
 const FAHRT_BAUSTELLE = (g) => `BE-FG1 Probefahrt ${tagVon(g)}`;
 const FAHRT_ORT = (g) => `BE-FG1 Abfahrt ${tagVon(g)}`;
+/** 23.09.2026 — LA TRACE QUE LE MOTIF OBLIGATOIRE NOUS OFFRE.
+ *  Les gestes destructeurs de la maison exigent desormais un motif Pflicht.
+ *  Ce champ n est pas une corvee : c est le SEUL endroit ou la recette peut
+ *  signer son propre geste dans un texte que le Verlauf et les cartes
+ *  redonnent ensuite. On y met donc la marque du lot, l ANCRE du geste et le
+ *  JOUR joue. Au tour suivant, la recette retrouve SON ecriture au lieu d en
+ *  poser une seconde — c est exactement l idempotence que ce lot vient de
+ *  recevoir. La trace ne remplace jamais le motif : elle le suffixe. */
+const SPUR = (g, anker) => `[BE-FG1/${anker} ${tagVon(g)}]`;
 
 /** Les huit hommes qui ont un permis AU DOSSIER (welt.js : `fuehrerscheinSetzen`
  *  n est appele que pour les Zuordnungen). `fuehrerscheinPruefen` refuse tous
@@ -406,20 +442,41 @@ const karteKnopfNachSignatur = (page, signatur, picto, nth = 0) => page.evaluate
 //  qu elle n est pas remplie ET refermee, RIEN n est ecrit, et le geste ne
 //  rend ni erreur ni compte.
 // ------------------------------------------------------------
+//  DEUX CHAMPS PEUVENT COEXISTER, ET ILS PORTENT LA MEME CLASSE.
+//  Bestaetigen.jsx rend le champ du MOTIF (`eingabe`, l.104-112) en
+//  `textarea.inp.frage-voll` quand `mehrzeilig`, sinon en
+//  `input.inp.frage-voll` — et le champ du MOT (`wort`, l.120-124) en
+//  `input.inp.frage-voll` lui aussi. Aucun libelle ne les separe : tout le
+//  texte de la boite passe par tt() et la maison parle six langues. Le seul
+//  discriminateur sur, parce qu il est STRUCTUREL : le champ du mot est
+//  toujours un `input` porteur de `autocapitalize="characters"` ; le champ
+//  du motif est un `textarea`, ou un `input` qui n a PAS cet attribut. Et
+//  dans le DOM, le bloc du motif vient toujours avant celui du mot.
 const boxLesen = (page) => page.evaluate(() => {
   const m = document.querySelector(".frage-box");
   if (!m) return null;
   const n = (e) => (e ? (e.innerText || "").replace(/\s+/g, " ").trim() : "");
   const prim = m.querySelector(".m-actions button.btn-prim");
-  const feld = m.querySelector("input.frage-voll, textarea.frage-voll");
+  const istWort = (el) => el.tagName === "INPUT"
+    && String(el.getAttribute("autocapitalize") || "").toLowerCase() === "characters";
+  const felder = [...m.querySelectorAll("textarea.frage-voll, input.frage-voll")];
+  const feld = felder.find((el) => !istWort(el)) || null;
+  const wf = felder.find(istWort) || null;
   return {
     titel: n(m.querySelector(".modal-h b")),
     text: n(m.querySelector(".frage-t")),
     label: n(m.querySelector(".frage-lbl")),
     feld: !!feld,
+    mehrzeilig: !!(feld && feld.tagName === "TEXTAREA"),
     vorgabe: feld ? String(feld.value || "") : null,
+    //  Le mot a taper se LIT dans le `placeholder` du champ (l.124) : il ne
+    //  se devine pas, et il ne depend d aucune langue.
+    wortFeld: !!wf,
+    wort: wf ? String(wf.getAttribute("placeholder") || "") : null,
+    wortVorgabe: wf ? String(wf.value || "") : null,
     okLabel: n(prim),
     okGesperrt: !!(prim && prim.disabled),
+    okTitel: prim ? String(prim.getAttribute("title") || "") : null,
   };
 });
 
@@ -433,33 +490,72 @@ async function boxAbwarten(page, sekunden = 12) {
   }
 }
 
-/** Repond a la boite : pose la valeur, verifie que le bouton primaire s ouvre
- *  (c est la preuve que le champ Pflicht est satisfait), clique, et attend que
- *  la boite parte ou qu une AUTRE prenne sa place (le changement de conducteur
- *  en enchaine deux). */
-async function boxAntworten(page, wert, { sekunden = 12 } = {}) {
+/** Repond a la boite : pose TOUT ce qu elle demande (le motif, et le mot
+ *  quand elle en exige un), verifie que le bouton primaire s ouvre (c est la
+ *  preuve que les champs Pflicht sont satisfaits), clique, et attend que la
+ *  boite parte ou qu une AUTRE prenne sa place (le changement de conducteur
+ *  en enchaine deux).
+ *
+ *  `spur` — la signature du lot a suffixer au motif (voir SPUR). Elle n est
+ *  posee QUE sur le champ du motif, et jamais sur une boite dont le champ
+ *  porte une DONNEE (le Treffpunkt, l heure de depart, le nom du nouveau
+ *  conducteur) : on ne salit pas un Treffpunkt avec une trace de recette.
+ *
+ *  Ce qui ne se fait JAMAIS ici : forcer un clic sur un bouton `disabled`,
+ *  ou appeler la porte du magasin par dessus l ecran. Quand le bouton reste
+ *  ferme apres qu on a rempli tout ce que la boite demande, c est un FAIT :
+ *  on le DIT, en nommant le champ resté vide et le titre du bouton ferme. */
+async function boxAntworten(page, wert, { sekunden = 12, spur = null } = {}) {
   const vor = await boxAbwarten(page, sekunden);
   if (!vor) return { ok: false, grund: "aucune boite de question ne s est ouverte apres le clic" };
-  if (vor.feld && wert != null) {
-    const gesetzt = await page.evaluate((w) => {
+  const basis = wert == null ? "" : String(wert);
+  const text = !spur || basis.includes(spur) ? basis : (basis ? `${basis} ${spur}` : spur);
+  const schreibGrund = vor.feld && (wert != null || !!spur);
+  if (schreibGrund || vor.wortFeld) {
+    const gesetzt = await page.evaluate(({ t, schreibGrund }) => {
       const m = document.querySelector(".frage-box");
-      const el = m && m.querySelector("input.frage-voll, textarea.frage-voll");
-      if (!el) return false;
-      const proto = el.tagName === "TEXTAREA" ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
-      el.scrollIntoView({ block: "center", behavior: "instant" });
-      el.focus();
-      Object.getOwnPropertyDescriptor(proto, "value").set.call(el, String(w));
-      el.dispatchEvent(new Event("input", { bubbles: true }));
-      el.dispatchEvent(new Event("change", { bubbles: true }));
-      return true;
-    }, wert);
-    if (!gesetzt) return { ok: false, grund: "le champ de la boite n est pas atteignable", box: vor };
+      if (!m) return null;
+      const istWort = (el) => el.tagName === "INPUT"
+        && String(el.getAttribute("autocapitalize") || "").toLowerCase() === "characters";
+      const felder = [...m.querySelectorAll("textarea.frage-voll, input.frage-voll")];
+      //  Champs CONTROLES par React : poser `.value` ne suffit pas, il faut
+      //  le setter natif du prototype puis un `input` qui bouillonne.
+      const poser = (el, v) => {
+        const proto = el.tagName === "TEXTAREA" ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
+        el.scrollIntoView({ block: "center", behavior: "instant" });
+        el.focus();
+        Object.getOwnPropertyDescriptor(proto, "value").set.call(el, String(v));
+        el.dispatchEvent(new Event("input", { bubbles: true }));
+        el.dispatchEvent(new Event("change", { bubbles: true }));
+        return String(el.value || "");
+      };
+      const res = { grund: null, wort: null };
+      const gf = felder.find((el) => !istWort(el)) || null;
+      if (gf && schreibGrund) res.grund = poser(gf, t);
+      const wf = felder.find(istWort) || null;
+      if (wf) res.wort = poser(wf, String(wf.getAttribute("placeholder") || ""));
+      return res;
+    }, { t: text, schreibGrund });
+    if (!gesetzt) return { ok: false, grund: "la boite a disparu avant d avoir ete remplie", box: vor };
+    if (schreibGrund && gesetzt.grund == null) {
+      return { ok: false, grund: "le champ du motif de la boite n est pas atteignable", box: vor };
+    }
+    if (vor.wortFeld && gesetzt.wort == null) {
+      return { ok: false, grund: `le champ du mot (« ${vor.wort} ») de la boite n est pas atteignable`, box: vor };
+    }
     await warten(400);
   }
   const nach = await boxLesen(page);
   if (nach && nach.okGesperrt) {
-    return { ok: false, box: vor, offen_nach_eingabe: true,
-      grund: `le bouton « ${nach.okLabel} » reste ferme apres la saisie : la boite « ${nach.titel} » veut autre chose` };
+    const leer = [];
+    if (nach.feld && !String(nach.vorgabe || "").trim()) leer.push("le champ du motif est reste vide");
+    if (nach.wortFeld && String(nach.wortVorgabe || "") !== String(nach.wort || "")) {
+      leer.push(`le champ du mot n a pas pris « ${nach.wort} »`);
+    }
+    return { ok: false, box: vor, nach, offen_nach_eingabe: true,
+      grund: `le bouton « ${nach.okLabel} » reste ferme apres la saisie de la boite « ${nach.titel} » : `
+        + (leer.length ? leer.join(" ; ") : "tous les champs offerts sont remplis, la boite veut autre chose")
+        + (nach.okTitel ? ` — le bouton dit : « ${nach.okTitel} »` : "") };
   }
   const geklickt = await page.evaluate(() => {
     const b = document.querySelector(".frage-box .m-actions button.btn-prim");
@@ -471,7 +567,10 @@ async function boxAntworten(page, wert, { sekunden = 12 } = {}) {
   if (!geklickt) return { ok: false, grund: "le bouton primaire de la boite n est pas cliquable", box: vor };
   for (let i = 0; i < 60; i++) {
     const jetzt = await boxLesen(page);
-    if (!jetzt || jetzt.titel !== vor.titel) return { ok: true, box: vor, gesetzt: wert, folgebox: jetzt ? jetzt.titel : null };
+    if (!jetzt || jetzt.titel !== vor.titel) {
+      return { ok: true, box: vor, gesetzt: text, wort_gesetzt: vor.wortFeld ? vor.wort : null,
+        folgebox: jetzt ? jetzt.titel : null };
+    }
     await warten(400);
   }
   return { ok: false, grund: "la boite ne se referme pas apres le clic (24 s)", box: vor };
@@ -542,7 +641,7 @@ const problemeLesen = (page) => page.evaluate(() => {
 
 /** Referme UN cas que la recette a elle meme ouvert, reconnu au texte qu elle
  *  y a ecrit. Le cas reste lisible sous « Geklärt » : rien n est efface. */
-async function problemKlaeren(page, marke, loesung) {
+async function problemKlaeren(page, marke, loesung, spur = null) {
   const klick = await page.evaluate((m) => {
     const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
     const sec = [...document.querySelectorAll("section.sec")]
@@ -558,7 +657,7 @@ async function problemKlaeren(page, marke, loesung) {
     return { ok: true, text: n(r.innerText).slice(0, 200) };
   }, marke);
   if (!klick.ok) return { ok: false, grund: klick.grund };
-  const box = await boxAntworten(page, loesung);
+  const box = await boxAntworten(page, loesung, { spur });
   if (!box.ok) { await boxAbbrechen(page); return { ok: false, grund: `la boite de la solution n a pas ete remplie : ${box.grund}`, klick }; }
   for (let i = 0; i < 60; i++) {
     const zeilen = await problemeLesen(page);
@@ -646,7 +745,8 @@ async function naechsteMarke(page, marke) {
 async function meinenBeenden(page, o, g, punkt) {
   const klick = await karteKnopf(page, punkt, "⏹");
   if (!klick.ok) return { ok: false, grund: `impossible de terminer mon propre equipage : ${klick.grund}`, klick };
-  const box = await boxAntworten(page, `BE-FG1 : equipage fabrique par la recette BE, termine pour rejouer la fonction. Aucun equipage de la campagne n est touche.`);
+  const box = await boxAntworten(page, `BE-FG1 : equipage fabrique par la recette BE, termine pour rejouer la fonction. Aucun equipage de la campagne n est touche.`,
+    { spur: SPUR(g, "vorlauf") });
   if (!box.ok) return { ok: false, grund: `la boite de ⏹ n a pas ete remplie : ${box.grund}`, klick, box };
   const w = await wirkungAbwarten(page, punkt, (k) => istGrau(k), { sekunden: 45 });
   return { ok: w.ok, klick, box, toasts: w.toasts, dauer_s: w.dauer_s,
@@ -666,7 +766,8 @@ async function aufBestaetigtBringen(page, o, g, punkt) {
     if (istRot(k) && !k.warnzeilen.some((z) => z.startsWith("✗"))) {
       const b = await karteKnopf(page, punkt, "⏹");
       if (!b.ok) return { ok: false, schritte, grund: `carte en « Problem » et aucun ⏹ pour la fermer : ${b.grund}` };
-      const box = await boxAntworten(page, "BE-FG1 : fermeture du Problem pose par la recette, pour revenir a l etat de depart.");
+      const box = await boxAntworten(page, "BE-FG1 : fermeture du Problem pose par la recette, pour revenir a l etat de depart.",
+        { spur: SPUR(g, "vorlauf") });
       schritte.push({ geste: "⏹", ok: box.ok, grund: box.grund || "" });
       if (!box.ok) return { ok: false, schritte, grund: box.grund };
       await wirkungAbwarten(page, punkt, (x) => istGrau(x), { sekunden: 40 });
@@ -674,7 +775,8 @@ async function aufBestaetigtBringen(page, o, g, punkt) {
     }
     const b = await karteKnopf(page, punkt, "↺");
     if (!b.ok) return { ok: false, schritte, grund: `aucune remise en service offerte sur ma carte : ${b.grund}` };
-    const box = await boxAntworten(page, "BE-FG1 : remise en service de l equipage fabrique par la recette (les regles 9/10 sont rejouees).");
+    const box = await boxAntworten(page, "BE-FG1 : remise en service de l equipage fabrique par la recette (les regles 9/10 sont rejouees).",
+      { spur: SPUR(g, "vorlauf") });
     schritte.push({ geste: "↺", ok: box.ok, grund: box.grund || "" });
     if (!box.ok) return { ok: false, schritte, grund: box.grund };
     const w = await wirkungAbwarten(page, punkt, (x) => istGruen(x), { sekunden: 45 });
@@ -780,7 +882,7 @@ async function ablehnungPosten(page, o, g) {
   const klick = await ablehnenKlick(page, frisch.i);
   if (!klick.ok) return { ok: false, grund: klick.grund, klick, punkt: serie };
   const grundText = `${serie} : refus pose par la recette BE sur une proposition qu elle vient de calculer.`;
-  const box = await boxAntworten(page, grundText);
+  const box = await boxAntworten(page, grundText, { spur: SPUR(g, "fg-ablehnen") });
   if (!box.ok) return { ok: false, grund: `la boite du motif de refus n a pas ete remplie : ${box.grund}`, klick, box, punkt: serie };
   const w = await wirkungAbwarten(page, serie, (k) => istRot(k), { sekunden: 45 });
   if (!w.ok) {
@@ -1137,7 +1239,7 @@ export const GESTE = {
     if (!klick.ok) return { statut: "BLOCKED", lu, grund: klick.grund };
     if (klick.sichtbar === false) return { statut: "FAIL", lu, grund: "le bouton « ↩ » a ete clique hors cadre : un clic hors ecran reste vert" };
     const motif = `BE-FG1 : reprise de la confirmation posee par la recette BE sur son propre equipage (${punkt}).`;
-    const box = await boxAntworten(page, motif);
+    const box = await boxAntworten(page, motif, { spur: SPUR(g, "fg-bestaetigung-aufheben") });
     lu.box = box.box || null;
     if (!box.ok) return { statut: "BLOCKED", lu, grund: `la boite du motif n a pas ete remplie : ${box.grund}` };
     const w = await wirkungAbwarten(page, punkt, (k) => istBernstein(k), { sekunden: 45 });
@@ -1270,7 +1372,7 @@ export const GESTE = {
     if (!klick.ok) return { statut: "BLOCKED", lu, grund: klick.grund };
     if (klick.sichtbar === false) return { statut: "FAIL", lu, grund: "le bouton « ↩ » a ete clique hors cadre : un clic hors ecran reste vert" };
     const motif = `BE-FG1 : le refus pose par la recette est leve pour jouer la fonction (${punkt}).`;
-    const box = await boxAntworten(page, motif);
+    const box = await boxAntworten(page, motif, { spur: SPUR(g, "fg-ablehnung-aufheben") });
     lu.box = box.box || null;
     if (!box.ok) return { statut: "BLOCKED", lu, grund: `la boite du motif n a pas ete remplie : ${box.grund}` };
     const w = await wirkungAbwarten(page, nachSignatur(signatur), (k) => istGruen(k), { sekunden: 45 });
@@ -1301,7 +1403,8 @@ export const GESTE = {
       const k = await karteKnopfNachSignatur(page, signatur, "⏹");
       if (!k.ok) return { ok: false, grund: `le ⏹ n a pas pu etre atteint : ${k.grund}` };
       const b = await boxAntworten(page, `BE-FG1 : equipage ne du refus pose puis leve par la recette BE (${punkt}), `
-        + "referme aussitot la mesure faite. Aucun equipage de la campagne n est touche.");
+        + "referme aussitot la mesure faite. Aucun equipage de la campagne n est touche.",
+      { spur: SPUR(g, "fg-ablehnung-aufheben") });
       if (!b.ok) return { ok: false, grund: `la boite de ⏹ n a pas ete remplie : ${b.grund}` };
       const f = await wirkungAbwarten(page, nachSignatur(signatur), (x) => istGrau(x), { sekunden: 45 });
       return { ok: f.ok, grund: f.ok ? "" : "la puce n est pas passee au gris apres ⏹", toasts: f.toasts };
@@ -1395,7 +1498,8 @@ export const GESTE = {
     const bordBox1 = await boxAntworten(page, ohne);
     lu.bord.box1 = bordBox1.box || null;
     if (!bordBox1.ok) { await boxAbbrechen(page); return { statut: "BLOCKED", lu, grund: `la boite du nom (bord) : ${bordBox1.grund}` }; }
-    const bordBox2 = await boxAntworten(page, `BE-FG1 : bord de la fiche — un homme sans permis au dossier est propose, le refus est attendu (${punkt}).`);
+    const bordBox2 = await boxAntworten(page, `BE-FG1 : bord de la fiche — un homme sans permis au dossier est propose, le refus est attendu (${punkt}).`,
+      { spur: SPUR(g, "fg-fahrer-wechseln") });
     lu.bord.box2 = bordBox2.box || null;
     if (!bordBox2.ok) { await boxAbbrechen(page); return { statut: "BLOCKED", lu, grund: `la boite du motif (bord) : ${bordBox2.grund}` }; }
     //  On attend que l ecran CHANGE de conducteur — et on espere qu il ne le
@@ -1443,7 +1547,7 @@ export const GESTE = {
       const box1 = await boxAntworten(page, nm);
       if (!box1.ok) { versuche.push({ kandidat: nm, grund: `boite du nom : ${box1.grund}` }); await boxAbbrechen(page); continue; }
       const motif = `BE-FG1 : changement de conducteur joue par la recette sur son propre equipage (${punkt}).`;
-      const box2 = await boxAntworten(page, motif);
+      const box2 = await boxAntworten(page, motif, { spur: SPUR(g, "fg-fahrer-wechseln") });
       if (!box2.ok) { versuche.push({ kandidat: nm, grund: `boite du motif : ${box2.grund}`, box1: box1.box }); await boxAbbrechen(page); continue; }
       const w = await wirkungAbwarten(page, punkt, (k) => fahrerVon(k) === nm, { sekunden: 45 });
       const err = fehlerToast(w.toasts);
@@ -1475,7 +1579,8 @@ export const GESTE = {
       const k2 = await karteKnopf(page, punkt, "🔁");
       if (k2.ok) {
         const b1 = await boxAntworten(page, alterFahrer);
-        const b2 = b1.ok ? await boxAntworten(page, `BE-FG1 : le conducteur d origine est remis en place apres la mesure (${punkt}).`) : { ok: false, grund: b1.grund };
+        const b2 = b1.ok ? await boxAntworten(page, `BE-FG1 : le conducteur d origine est remis en place apres la mesure (${punkt}).`,
+          { spur: SPUR(g, "fg-fahrer-wechseln") }) : { ok: false, grund: b1.grund };
         const w2 = b2.ok ? await wirkungAbwarten(page, punkt, (k) => fahrerVon(k) === alterFahrer, { sekunden: 40 }) : { ok: false };
         zurueck = { versucht: true, ok: !!w2.ok, grund: b2.grund || (w2.ok ? "" : "l ancien conducteur n est pas revenu a l ecran") };
         if (!b2.ok) await boxAbbrechen(page);
@@ -1576,7 +1681,7 @@ export const GESTE = {
     if (!klick.ok) return { statut: "BLOCKED", lu, grund: klick.grund };
     const text = `${punkt} : probleme releve par la recette BE sur son propre equipage, pour jouer la fonction.`;
     lu.problem_text = text;
-    const box = await boxAntworten(page, text);
+    const box = await boxAntworten(page, text, { spur: SPUR(g, "fg-problem-melden-vorschlaege") });
     lu.box = box.box || null;
     if (!box.ok) { await boxAbbrechen(page); return { statut: "BLOCKED", lu, grund: `la boite du probleme n a pas ete remplie : ${box.grund}` }; }
     const w = await wirkungAbwarten(page, punkt, (k) => istRot(k), { sekunden: 45 });
@@ -1686,7 +1791,8 @@ export const GESTE = {
       const k0 = await karteKnopf(page, punkt, "↩", 0);
       lu.vorlauf = { geste: "↩ Durchführung zurücknehmen (etat laisse par un lauf precedent)", klick: k0 };
       if (k0.ok) {
-        const b0 = await boxAntworten(page, `BE-FG1 : retour a l etat de depart avant de rejouer la fonction (${punkt}).`);
+        const b0 = await boxAntworten(page, `BE-FG1 : retour a l etat de depart avant de rejouer la fonction (${punkt}).`,
+          { spur: SPUR(g, "vorlauf") });
         lu.vorlauf.box = b0.box || null;
         if (!b0.ok) await boxAbbrechen(page);
         const w0 = await wirkungAbwarten(page, punkt, (k) => !istDurchgefuehrt(k), { sekunden: 40 });
@@ -1743,7 +1849,7 @@ export const GESTE = {
     lu.klick_zuruecknehmen = klick2;
     if (!klick2.ok) return { statut: "FAIL", lu, grund: `le retour n est pas offert : ${klick2.grund}` };
     const motif = `BE-FG1 : le constat pose par la recette est repris (${punkt}).`;
-    const box = await boxAntworten(page, motif);
+    const box = await boxAntworten(page, motif, { spur: SPUR(g, "fg-durchgefuehrt") });
     lu.box_zuruecknehmen = box.box || null;
     if (!box.ok) { await boxAbbrechen(page); return { statut: "FAIL", lu, grund: `la boite du motif du retour n a pas ete remplie : ${box.grund}` }; }
     const w2 = await wirkungAbwarten(page, punkt, (k) => !istDurchgefuehrt(k), { sekunden: 45 });
@@ -1778,7 +1884,8 @@ export const GESTE = {
     //  motif. Il demeure lisible sous « Geklärt » — rien n est efface.
     if (meinFall && meinFall.offen) {
       lu.fall_geklaert = await problemKlaeren(page, motif,
-        `BE-FG1 : cas ouvert par le retour que la recette vient de jouer sur son propre equipage, referme aussitot la mesure faite.`);
+        `BE-FG1 : cas ouvert par le retour que la recette vient de jouer sur son propre equipage, referme aussitot la mesure faite.`,
+        SPUR(g, "fg-durchgefuehrt"));
     } else if (meinFall) {
       lu.fall_geklaert = { ok: true, grund: "le cas n etait deja plus ouvert" };
     }
@@ -2058,7 +2165,8 @@ async function meineFahrtenLoeschen(page, bs, tag) {
     }, { b: bs, idx: 0 });
     if (!klick.ok) return { ok: false, offen: meine.length, schritte, grund: klick.grund };
     const box = await boxAntworten(page, `BE-FG1 : Fahrt d essai posee par la recette BE le ${tag} sur son propre chantier, `
-      + "retiree aussitot la mesure faite. Elle reste au Papierkorb et se restaure.");
+      + "retiree aussitot la mesure faite. Elle reste au Papierkorb et se restaure.",
+    { spur: `[BE-FG1/fg-fahrt-anlegen ${tag}]` });
     if (!box.ok) { await boxAbbrechen(page); return { ok: false, offen: meine.length, schritte, grund: `la boite du motif du 🗑 : ${box.grund}` }; }
     let weg = false;
     for (let i = 0; i < 60 && !weg; i++) {

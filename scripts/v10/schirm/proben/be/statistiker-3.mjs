@@ -188,7 +188,15 @@ const POS_KATEGORIE = "verwaltung";
 const POS_BAUSTELLE = "";
 const POS_VERTEILUNG = "nicht_umlegen";
 
-const GRUND = (was) => `BE-Lauf statistiker Los 3 · ${was} · Nachweis der Funktion`;
+/** LE MOTIF EST LA SIGNATURE DU LOT, PAS UNE FORMALITE. Le champ « Grund »
+ *  que les boites destructeurs exigent desormais devient la TRACE de ce geste
+ *  dans le Verlauf et au pied des cartes : la marque du lot, l ancre jouee et
+ *  LE JOUR de la campagne. C est ce qui permet a un tour suivant de retrouver
+ *  SON propre geste au lieu d en poser un second — l idempotence que ces
+ *  ancres viennent de recevoir se lit alors a l ecran, et pas seulement dans
+ *  le code de la recette. La marque reste EN TETE de la phrase : le pied de
+ *  carte peut couper la fin, jamais le debut. */
+const GRUND = (was, g) => `BE-Lauf statistiker Los 3 · ${was} · ${tagVon(g)} · Nachweis der Funktion`;
 /** Le fragment du motif que le pied de la carte de corbeille doit redire. Le
  *  reste de la phrase peut etre coupe par l ecran ; ces quatre mots, non. */
 const GRUND_MARKE = "BE-Lauf statistiker Los 3";
@@ -268,17 +276,54 @@ const toastText = (liste) => (liste || []).map((t) => t.text).join(" | ");
 // ------------------------------------------------------------
 //  LA BOITE DE LA MAISON (`frage()` · Bestaetigen.jsx)
 // ------------------------------------------------------------
-/** Ce que la boite ouverte DIT : son titre, son texte, son champ de motif et
- *  ses deux boutons. `null` quand aucune boite n est ouverte. */
+/** Ce que la boite ouverte DIT : son titre, son texte, SES CHAMPS et ses deux
+ *  boutons. `null` quand aucune boite n est ouverte.
+ *
+ *  DEUX CHAMPS PORTENT LA MEME CLASSE `.frage-voll`, ET LES CONFONDRE EST UNE
+ *  ECRITURE AU MAUVAIS ENDROIT. `Bestaetigen.jsx` rend le champ du MOTIF
+ *  (l.104-112, `<textarea>` quand `eingabe.mehrzeilig`, sinon `<input>`) et le
+ *  champ du MOT de securite (l.120-124, `<input>`) avec exactement la meme
+ *  classe. Les separer par leur libelle serait les chercher en allemand : tout
+ *  y passe par `tt()` et la maison parle six langues (de, tr, fr, en, ro, pl).
+ *  On les separe donc par leur STRUCTURE, qui ne se traduit pas :
+ *    · le champ du MOT est TOUJOURS un `<input>` portant
+ *      `autocapitalize="characters"` (l.121) ;
+ *    · le champ du MOTIF est un `<textarea>`, ou un `<input>` SANS cet
+ *      attribut ;
+ *    · et dans le DOM le bloc du motif vient TOUJOURS avant celui du mot
+ *      (l.98-126), ce qui rend l ordre de lecture sur — mais c est l attribut,
+ *      pas le rang, qui porte la decision.
+ *
+ *  `hatEingabe` a toujours voulu dire « cette boite exige un MOTIF » : c est
+ *  ainsi que les deux ancres d argent s en servent pour rendre leur verdict.
+ *  Tant qu aucune boite ne portait deux champs, `!!.frage-voll` suffisait.
+ *  Le jour ou une boite ne demande QUE le mot, ce test-la rendrait vrai, et la
+ *  recette taperait son motif dans le champ du mot : un verdict faux et une
+ *  saisie au mauvais endroit, d un seul coup. */
 const frageLesen = (page) => page.evaluate(() => {
   const nu = (s) => String(s || "").replace(/\s+/g, " ").trim();
   const b = document.querySelector(".modal.frage-box") || document.querySelector(".modal-bg .frage-box");
   if (!b) return null;
+  const alle = [...b.querySelectorAll(".frage-voll")];
+  const istWort = (el) => el.tagName === "INPUT"
+    && String(el.getAttribute("autocapitalize") || "").toLowerCase() === "characters";
+  const motiv = alle.find((el) => !istWort(el)) || null;
+  const wortFeld = alle.find(istWort) || null;
   return {
     titel: nu((b.querySelector(".modal-h b") || {}).innerText),
     text: nu((b.querySelector(".frage-t") || {}).innerText),
     details: nu((b.querySelector(".frage-det") || {}).innerText) || null,
-    hatEingabe: !!b.querySelector(".frage-voll"),
+    hatEingabe: !!motiv,
+    motivMehrzeilig: !!motiv && motiv.tagName === "TEXTAREA",
+    // Le libelle du champ est RAPPORTE, jamais juge : il est traduit.
+    motivMarke: motiv ? nu(motiv.getAttribute("aria-label") || motiv.placeholder || "") : null,
+    motivWert: motiv ? String(motiv.value || "") : null,
+    hatWort: !!wortFeld,
+    // Le mot a taper est le `placeholder` du champ : c est le `wort` lui-meme
+    // (l.124), une constante de l appelant, pas une chaine passee par `tt()`.
+    wort: wortFeld ? String(wortFeld.placeholder || "") : null,
+    wortWert: wortFeld ? String(wortFeld.value || "") : null,
+    felder: alle.length,
     knoepfe: [...b.querySelectorAll(".m-actions button")].map((x) => ({ text: nu(x.innerText), klassen: x.className, aus: !!x.disabled })),
     ganz: nu(b.innerText).slice(0, 500),
   };
@@ -289,41 +334,120 @@ const frageLesen = (page) => page.evaluate(() => {
 const frageAbwarten = (page, sekunden = 8) =>
   warteBis(() => frageLesen(page), (f) => !!f, { sekunden, pas: 300 });
 
-/** Confirme la boite ouverte, en posant d abord le motif quand elle en
- *  demande un. Le bouton de confirmation est `.m-actions button.btn-prim` —
- *  une CLASSE ; son libelle, lui, change a chaque geste et se traduit.
- *  LE QUATRIEME FAUX VERT (la boite avalee) meurt ici : sans ce passage, le
- *  geste s arrete sur la question, rien n est pose, et la recette ne recoit
- *  ni erreur ni compte. */
-async function frageBestaetigen(page, grund = null) {
-  const f = await frageLesen(page);
-  if (!f) return { ok: false, grund: "aucune boite de question n est ouverte (.frage-box absent)" };
-  if (f.hatEingabe) {
-    if (!grund) return { ok: false, grund: "la boite exige un motif et la recette n en a pas fourni", frage: f };
-    const pose = await page.evaluate((g) => {
-      const el = document.querySelector(".frage-box .frage-voll");
-      if (!el) return false;
+/** Remplit TOUT ce que la boite demande : le motif, le mot de securite, ou
+ *  les deux (« Bewertungsregeln auf Standard zurücksetzen? » et « Fahrzeug
+ *  wirklich löschen? » portent les DEUX depuis la bascule du motif
+ *  obligatoire ; `frei` exige alors `wortStimmt` ET `textOk`, Bestaetigen.jsx
+ *  l.46-47).
+ *
+ *  CES CHAMPS SONT CONTROLES PAR REACT. Poser `.value` ne suffit pas : React
+ *  garde sa propre valeur et la repeint par-dessus. Il faut le setter NATIF du
+ *  prototype, puis un evenement `input` qui bouillonne — c est le geste que
+ *  `feldSetzen` (`_rz-el-gemeinsam.mjs` l.177-200) applique partout ailleurs,
+ *  repris ici parce que la boite n a pas de racine stable a passer.
+ *
+ *  ON NE CONTOURNE RIEN. La fonction rend `ok:false` avec un motif nomme des
+ *  qu un champ ne peut pas etre rempli ; elle n ecrit jamais dans le champ du
+ *  mot ce qui appartient au motif, et ne devine jamais un mot que l ecran
+ *  n affiche pas. */
+async function frageFelderFuellen(page, { grund = null, wort = null } = {}) {
+  return page.evaluate(({ grund, wort }) => {
+    const b = document.querySelector(".modal.frage-box") || document.querySelector(".modal-bg .frage-box");
+    if (!b) return { ok: false, grund: "la boite s est refermee avant d avoir pu etre remplie" };
+    const alle = [...b.querySelectorAll(".frage-voll")];
+    const istWort = (el) => el.tagName === "INPUT"
+      && String(el.getAttribute("autocapitalize") || "").toLowerCase() === "characters";
+    const setzen = (el, wert) => {
       const proto = el.tagName === "TEXTAREA" ? window.HTMLTextAreaElement.prototype : window.HTMLInputElement.prototype;
       const setter = Object.getOwnPropertyDescriptor(proto, "value").set;
-      el.focus(); setter.call(el, g);
+      el.scrollIntoView({ block: "center", behavior: "instant" });
+      el.focus();
+      setter.call(el, String(wert));
       el.dispatchEvent(new Event("input", { bubbles: true }));
       el.dispatchEvent(new Event("change", { bubbles: true }));
-      return true;
-    }, grund);
-    if (!pose) return { ok: false, grund: "le champ de motif (.frage-voll) est introuvable dans la boite", frage: f };
+      // On RELIT le champ : un setter qui n a pas pris laisse le champ vide et
+      // le bouton ferme, et la recette accuserait alors la mauvaise chose.
+      return String(el.value || "") === String(wert);
+    };
+    const motiv = alle.find((el) => !istWort(el)) || null;
+    const wortFeld = alle.find(istWort) || null;
+    const getan = [];
+    if (motiv) {
+      if (grund == null || !String(grund).trim()) {
+        return { ok: false, grund: "la boite porte un champ de motif et la recette n en a fourni aucun" };
+      }
+      if (!setzen(motiv, grund)) {
+        return { ok: false, grund: `le champ du motif (${motiv.tagName.toLowerCase()}.frage-voll) n a pas garde la valeur posee` };
+      }
+      getan.push("motif");
+    }
+    if (wortFeld) {
+      // Le mot vient du `placeholder` du champ lui-meme : il EST le `wort` de
+      // l appelant (l.124). On ne le traduit pas, on ne l invente pas.
+      const mot = String(wort || wortFeld.placeholder || "");
+      if (!mot) {
+        return { ok: false, grund: "la boite exige un mot de securite mais son champ n en affiche aucun (placeholder vide) : la recette ne devine pas un mot" };
+      }
+      if (!setzen(wortFeld, mot)) {
+        return { ok: false, grund: `le champ du mot de securite n a pas garde « ${mot} »` };
+      }
+      getan.push(`mot « ${mot} »`);
+    }
+    return { ok: true, getan, felder: alle.length };
+  }, { grund, wort });
+}
+
+/** Confirme la boite ouverte, APRES avoir rempli tout ce qu elle demande — le
+ *  motif desormais obligatoire sur les gestes destructeurs, et le mot de
+ *  securite quand elle en garde un. Le bouton de confirmation est
+ *  `.m-actions button.btn-prim` — une CLASSE ; son libelle, lui, change a
+ *  chaque geste et se traduit.
+ *  LE QUATRIEME FAUX VERT (la boite avalee) meurt ici : sans ce passage, le
+ *  geste s arrete sur la question, rien n est pose, et la recette ne recoit
+ *  ni erreur ni compte.
+ *  ET ON NE FORCE JAMAIS UN BOUTON FERME. Un `.btn-prim` encore `disabled`
+ *  APRES le remplissage est un FAIT a dire : la fonction nomme le ou les
+ *  champs restes vides et le titre que le bouton donne lui-meme de son refus
+ *  (Bestaetigen.jsx l.146-149). Cliquer quand meme, ou appeler la porte du
+ *  magasin par-dessus l ecran, rendrait un vert sur un geste que l ecran
+ *  refusait. */
+async function frageBestaetigen(page, grund = null, { wort = null } = {}) {
+  const f = await frageLesen(page);
+  if (!f) return { ok: false, grund: "aucune boite de question n est ouverte (.frage-box absent)" };
+  if (f.hatEingabe && !grund) {
+    return { ok: false, grund: "la boite exige un motif et la recette n en a pas fourni", frage: f };
+  }
+  let gefuellt = null;
+  if (f.hatEingabe || f.hatWort) {
+    gefuellt = await frageFelderFuellen(page, { grund, wort });
+    if (!gefuellt.ok) return { ok: false, grund: gefuellt.grund, frage: f };
+    // La boite recalcule `frei` sur le rendu suivant : on laisse React repeindre
+    // le bouton avant de le lire.
     await warten(350);
   }
   const klick = await page.evaluate(() => {
+    const nu = (s) => String(s || "").replace(/\s+/g, " ").trim();
     const b = document.querySelector(".frage-box .m-actions button.btn-prim");
     if (!b) return { ok: false, grund: "le bouton de confirmation (.btn-prim) est absent de la boite" };
-    if (b.disabled) return { ok: false, grund: `le bouton de confirmation reste ferme : « ${b.title || "sans motif donne"} »` };
+    if (b.disabled) {
+      const istWort = (el) => el.tagName === "INPUT"
+        && String(el.getAttribute("autocapitalize") || "").toLowerCase() === "characters";
+      const leer = [...document.querySelectorAll(".frage-box .frage-voll")]
+        .filter((el) => !String(el.value || "").trim())
+        .map((el) => (istWort(el) ? `le mot de securite (« ${el.placeholder || "—"} »)` : "le motif"));
+      return { ok: false, leer,
+        grund: `le bouton de confirmation reste FERME apres le remplissage — il dit lui-meme « ${nu(b.title) || "aucun titre"} »`
+          + (leer.length
+            ? ` ; ${leer.length} champ(s) de la boite sont encore vides : ${leer.join(", ")}`
+            : " ; tous les champs de la boite sont pourtant remplis, la condition qui ferme le bouton est ailleurs") };
+    }
     b.click();
     return { ok: true };
   });
-  if (!klick.ok) return { ...klick, frage: f };
+  if (!klick.ok) return { ...klick, frage: f, gefuellt };
   // On mesure l EFFET du clic : la boite s est-elle refermee ?
   const zu = await warteBis(() => frageLesen(page), (x) => !x, { sekunden: 20, pas: 300 });
-  return { ok: true, frage: f, geschlossen: zu.ok };
+  return { ok: true, frage: f, gefuellt, geschlossen: zu.ok };
 }
 
 /** Referme une boite restee ouverte (nettoyage apres un refus de la recette).
@@ -537,12 +661,12 @@ async function positionErzeugen(page, o, g, bezeichnung) {
 
 /** Supprime une position FABRIQUEE PAR CE LOT (jamais une du monde) et
  *  attend qu elle ait quitte 📋. */
-async function positionWegwerfen(page, bezeichnung, was) {
+async function positionWegwerfen(page, bezeichnung, was, g) {
   const klick = await karteGeste(page, SEK.eigene, bezeichnung, GESTE_KARTE.loeschen);
   if (!klick.ok) return { ok: false, art: "BLOCKED", grund: klick.grund };
   const boite = await frageAbwarten(page);
   if (!boite.ok) return { ok: false, grund: "« Löschen » n a ouvert aucune boite de confirmation" };
-  const ja = await frageBestaetigen(page, GRUND(was));
+  const ja = await frageBestaetigen(page, GRUND(was, g));
   if (!ja.ok) { await frageAbbrechen(page); return { ok: false, grund: ja.grund, frage: boite.letzte }; }
   const weg = await warteBis(() => karteVon(page, SEK.eigene, bezeichnung), (x) => !x.karte, { sekunden: 45 });
   return { ok: weg.ok, frage: boite.letzte,
@@ -551,12 +675,12 @@ async function positionWegwerfen(page, bezeichnung, was) {
 
 /** Ramene une position FABRIQUEE PAR CE LOT depuis 🗑 et attend son retour
  *  dans 📋. */
-async function positionZurueckholen(page, bezeichnung, was) {
+async function positionZurueckholen(page, bezeichnung, was, g) {
   const klick = await karteGeste(page, SEK.papierkorb, bezeichnung, GESTE_KARTE.wiederherstellen);
   if (!klick.ok) return { ok: false, art: "BLOCKED", grund: klick.grund };
   const boite = await frageAbwarten(page);
   if (!boite.ok) return { ok: false, grund: "« ↩ Wiederherstellen » n a ouvert aucune boite de confirmation" };
-  const ja = await frageBestaetigen(page, GRUND(was));
+  const ja = await frageBestaetigen(page, GRUND(was, g));
   if (!ja.ok) { await frageAbbrechen(page); return { ok: false, grund: ja.grund, frage: boite.letzte }; }
   const da = await warteBis(() => karteVon(page, SEK.eigene, bezeichnung), (x) => !!x.karte, { sekunden: 45 });
   return { ok: da.ok, frage: boite.letzte, karte: da.letzte && da.letzte.karte,
@@ -601,7 +725,7 @@ async function vorbedingung(page, o, g, bezeichnung, wo) {
   if (wo === "eigene") {
     if (inEigene.karte) return { ok: true, schritte: ["deja dans 📋"], karte: inEigene.karte };
     if (inKorb.karte) {
-      const zurueck = await positionZurueckholen(page, bezeichnung, "Vorbedingung — eigene Prüfposition zurückholen");
+      const zurueck = await positionZurueckholen(page, bezeichnung, "Vorbedingung — eigene Prüfposition zurückholen", g);
       if (!zurueck.ok) return { ok: false, art: zurueck.art, grund: `precondition impossible : ${zurueck.grund}` };
       schritte.push("ramenee de 🗑 (position fabriquee par ce lot)");
       return { ok: true, schritte, karte: zurueck.karte };
@@ -632,7 +756,7 @@ async function vorbedingung(page, o, g, bezeichnung, wo) {
   // sections l une a l autre ne prouverait donc rien — et rendrait meme FAUX
   // pour une position « nicht umlegen », qui est justement la notre.
   const vorherEigene = await karteVon(page, SEK.eigene, bezeichnung);
-  const weg = await positionWegwerfen(page, bezeichnung, "Vorbedingung — eigene Prüfposition in den Papierkorb");
+  const weg = await positionWegwerfen(page, bezeichnung, "Vorbedingung — eigene Prüfposition in den Papierkorb", g);
   if (!weg.ok) return { ok: false, art: weg.art, grund: `precondition impossible : ${weg.grund}` };
   schritte.push("mise a la corbeille (position fabriquee par ce lot)");
   const korb = await karteVon(page, SEK.papierkorb, bezeichnung);
@@ -713,7 +837,7 @@ export const GESTE = {
         grund: `la boite de suppression ne NOMME pas le montant de la position (${POS_BETRAG.toFixed(2).replace(".", ",")} €) :`
           + ` elle dit « ${frage.text || frage.ganz} », et la fiche veut « Bezeichnung · Betrag · Datum » (StatistikBereich.jsx l.1285-1288)` };
     }
-    const ja = await frageBestaetigen(page, GRUND("Eigene Kosten löschen"));
+    const ja = await frageBestaetigen(page, GRUND("Eigene Kosten löschen", g));
     if (!ja.ok) { await frageAbbrechen(page); return { statut: "FAIL", lu: { karte: vorher.karte, frage }, grund: ja.grund }; }
 
     // ② l ecran REDIT le fait : la carte a quitte 📋 et se lit dans 🗑.
@@ -779,7 +903,12 @@ export const GESTE = {
       position: POS_WEG,
       vorbedingung: vor.schritte,
       karteVorher: vorher.karte,
-      frage: { titel: frage.titel, text: frage.text, details: frage.details, motivPflicht: frage.hatEingabe, nenntBetrag },
+      frage: { titel: frage.titel, text: frage.text, details: frage.details, motivPflicht: frage.hatEingabe,
+        motivMehrzeilig: frage.motivMehrzeilig, motivMarke: frage.motivMarke,
+        // La boite garde-t-elle AUSSI un mot de securite ? Le rapport le dit,
+        // pour que le pupitre sache ce que la recette a eu a remplir.
+        wortPflicht: frage.hatWort, wort: frage.wort, felder: frage.felder,
+        motivGegeben: (ja.gefuellt && ja.gefuellt.getan) || null, nenntBetrag },
       karteImPapierkorb: korbKarte,
       // Le pied de la carte de corbeille porte l auteur, la date et LE MOTIF
       // que la recette vient de donner : c est la trace que l ecran redit, et
@@ -872,7 +1001,7 @@ export const GESTE = {
         grund: `la boite de restauration ne NOMME pas le montant qui va recompter (${POS_BETRAG.toFixed(2).replace(".", ",")} €) :`
           + ` elle dit « ${frage.text || frage.ganz} » (StatistikBereich.jsx l.1299-1302)` };
     }
-    const ja = await frageBestaetigen(page, GRUND("Eigene Kosten wiederherstellen"));
+    const ja = await frageBestaetigen(page, GRUND("Eigene Kosten wiederherstellen", g));
     if (!ja.ok) { await frageAbbrechen(page); return { statut: "FAIL", lu: { karte: korbVorher.karte, frage }, grund: ja.grund }; }
 
     const posiert = await warteBis(async () => ({
@@ -971,7 +1100,12 @@ export const GESTE = {
       vorbedingung: vor.schritte,
       karteImPapierkorb: korbVorher.karte,
       karteVorLoeschung: vorherKarte,
-      frage: { titel: frage.titel, text: frage.text, details: frage.details, motivPflicht: frage.hatEingabe, nenntBetrag },
+      frage: { titel: frage.titel, text: frage.text, details: frage.details, motivPflicht: frage.hatEingabe,
+        motivMehrzeilig: frage.motivMehrzeilig, motivMarke: frage.motivMarke,
+        // La boite garde-t-elle AUSSI un mot de securite ? Le rapport le dit,
+        // pour que le pupitre sache ce que la recette a eu a remplir.
+        wortPflicht: frage.hatWort, wort: frage.wort, felder: frage.felder,
+        motivGegeben: (ja.gefuellt && ja.gefuellt.getan) || null, nenntBetrag },
       karteZurueck: zurueck,
       betragZurueck,
       zeilenGleich,

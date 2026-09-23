@@ -161,8 +161,13 @@
 //   · RevisionKnopf.jsx : bouton `button.btn-ghost.sm` « ↩ … », puis un bloc
 //     `.kf-lt-form.kf-revision` avec son `textarea` et son `.bst-ok` ferme
 //     tant que le motif est vide.
-//   · Bestaetigen.jsx l.72-150 : la boite de la maison, `.modal.frage-box`,
-//     son champ `.frage-voll` et ses deux boutons de `.m-actions`.
+//   · Bestaetigen.jsx : la boite de la maison, `.modal.frage-box`, ses DEUX
+//     champs `.frage-voll` (le motif, textarea ou input ; le mot a recopier,
+//     input `autocapitalize="characters"` dont le placeholder EST le mot) et
+//     ses deux boutons de `.m-actions` (grep « m-actions » et « const frei = »).
+//     Depuis le 23.09.2026 les boites des gestes destructeurs exigent un motif :
+//     `frageBestaetigen` le remplit avec la marque du geste, et ne confirme
+//     jamais un bouton reste ferme.
 //   · LeitstandRueckzahlungen.jsx l.44-69 et l.192-198 : la seule porte qui
 //     ecrit une bewegung `storno_vorschuss`, c est-a-dire la seule facon de
 //     fabriquer l objet de « ↩ Buchung zurücknehmen » — et elle fait DEUX
@@ -908,20 +913,75 @@ const karteSchreiben = (page, art, schluessel, selektor, wert, { nth = 0, block 
     return { ok: true };
   }, { art, schluessel, selektor, wert, nth, block });
 
-/** La boite de la maison (Bestaetigen.jsx) : ce qu elle dit, et si son
- *  bouton d action est ouvert. */
+/** LA BOITE DE LA MAISON (src/components/Bestaetigen.jsx), LUE PAR SA
+ *  STRUCTURE ET JAMAIS PAR SES MOTS.
+ *
+ *  23.09.2026 — DEUX CHAMPS PORTENT LA MEME CLASSE, ET ON LES CONFONDAIT.
+ *  `Bestaetigen` rend jusqu a DEUX champs de saisie qui partagent tous deux la
+ *  classe `.frage-voll` (grep « frage-voll » dans src/components/Bestaetigen.jsx) :
+ *   · celui du MOTIF (prop `eingabe`) : un `textarea` quand `eingabe.mehrzeilig`,
+ *     sinon un `input`. Son bloc `.frage-blk` est rendu AVANT celui du mot ;
+ *   · celui du MOT a recopier (prop `wort`) : TOUJOURS un `input`, et le seul a
+ *     porter `autocapitalize="characters"` (avec `autocomplete="off"` et
+ *     `spellcheck="false"`) ; son `placeholder` EST le mot exige.
+ *  Le discriminateur retenu ne depend d aucune langue — `aria-label` et libelle
+ *  passent par `tt()`, la maison parle six langues : est le champ du MOT tout
+ *  `input` portant `autocapitalize="characters"`, est le champ du MOTIF tout le
+ *  reste. Viser « le premier .frage-voll », comme faisait ce fichier, ecrivait
+ *  le motif DANS le champ du mot des que la boite ne demandait qu un mot.
+ *  Le champ du secret (`geheimnis`) n a pas cette classe : il ne peut pas etre
+ *  attrape ici.
+ *  Et le bouton ferme dit LUI-MEME ce qui lui manque, dans son `title` (grep
+ *  « Bitte das Pflichtfeld ausfüllen » dans le meme fichier) : on le lit et on
+ *  le remonte, au lieu de le deviner. */
 const frageLesen = (page) => page.evaluate(() => {
   const m = document.querySelector(".modal.frage-box");
   if (!m) return null;
   const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
   const ok = m.querySelector(".m-actions .btn-prim");
+  const alle = [...m.querySelectorAll(".frage-voll")];
+  const istWort = (e) => e.tagName === "INPUT"
+    && String(e.getAttribute("autocapitalize") || "").toLowerCase() === "characters";
+  const feld = (e) => (e ? {
+    tag: e.tagName.toLowerCase(),
+    label: n(e.getAttribute("aria-label")),
+    platzhalter: String(e.getAttribute("placeholder") || ""),
+    wert: String(e.value || ""),
+    leer: !String(e.value || "").trim(),
+  } : null);
   return {
+    titel: n((m.querySelector(".modal-h b") || {}).innerText),
     txt: n(m.innerText).slice(0, 700),
-    hatEingabe: !!m.querySelector(".frage-voll"),
-    okOffen: !!ok && !ok.disabled,
+    motivFeld: feld(alle.find((e) => !istWort(e)) || null),
+    wortFeld: feld(alle.find(istWort) || null),
+    hatEingabe: alle.some((e) => !istWort(e)),
+    okOffen: !!ok && !ok.disabled && ok.getAttribute("aria-disabled") !== "true",
     okLabel: ok ? n(ok.innerText) : null,
+    okTitel: ok ? n(ok.getAttribute("title")) : null,
   };
 });
+
+/** Pose une valeur dans UN des deux champs de la boite, par le setter natif du
+ *  prototype puis un evenement `input` qui bouillonne : ces champs sont
+ *  CONTROLES par React (`value={freitext}` / `value={wortEingabe}`), et poser
+ *  `.value` a la main ne reveille aucun `onChange`. C est le meme geste que
+ *  `feldSetzen` de `_rz-el-gemeinsam.mjs`, restreint a la boite. */
+const frageFeldSetzen = (page, welches, wert) => page.evaluate(({ welches, wert }) => {
+  const m = document.querySelector(".modal.frage-box");
+  if (!m) return { ok: false, grund: "la boite n est plus a l ecran" };
+  const alle = [...m.querySelectorAll(".frage-voll")];
+  const istWort = (e) => e.tagName === "INPUT"
+    && String(e.getAttribute("autocapitalize") || "").toLowerCase() === "characters";
+  const el = welches === "wort" ? alle.find(istWort) : alle.find((e) => !istWort(e));
+  if (!el) return { ok: false, grund: `aucun champ « ${welches} » dans la boite` };
+  const proto = el.tagName === "TEXTAREA" ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
+  el.scrollIntoView({ block: "center", behavior: "instant" });
+  el.focus();
+  Object.getOwnPropertyDescriptor(proto, "value").set.call(el, String(wert));
+  el.dispatchEvent(new Event("input", { bubbles: true }));
+  el.dispatchEvent(new Event("change", { bubbles: true }));
+  return { ok: true, wert: String(el.value || "") };
+}, { welches, wert });
 
 /** Attend la boite, y ecrit `text` si elle demande une saisie, VERIFIE qu elle
  *  parle bien de l objet vise (`erwarte`), et CONFIRME.
@@ -941,7 +1001,26 @@ const frageLesen = (page) => page.evaluate(() => {
  *  `erwarte` : les textes que la boite DOIT contenir (le nom de l homme, par
  *  exemple). La boite nomme l objet ; confirmer sans la relire, c est signer
  *  sans lire. On n y met jamais un montant : `eur()` pose une espace
- *  insecable que l ecran n ecrit pas toujours de la meme facon. */
+ *  insecable que l ecran n ecrit pas toujours de la meme facon.
+ *
+ *  23.09.2026 — LE MOTIF DEVIENT OBLIGATOIRE, ET C EST UNE TRACE.
+ *  Les boites des gestes destructeurs recoivent un champ `eingabe` en
+ *  `pflicht` : `frei = wortStimmt(...) && (!eingabe.pflicht || !!freitext.trim())`
+ *  (grep « const frei = » dans src/components/Bestaetigen.jsx). Le bouton
+ *  `.m-actions .btn-prim` reste donc `disabled` tant que le motif est vide, et
+ *  une recette qui ne remplit rien reste plantee devant une boite qu elle ne
+ *  sait pas fermer.
+ *  Ce qu on ecrit dedans n est pas un remplissage : c est la MARQUE du geste
+ *  (`${PRAEFIX} <ancre> <jour>`, la meme que le motif ecrit dans le formulaire
+ *  de la carte). Elle redescend par `onOk(freitext)` jusqu au Verlauf et aux
+ *  cartes, et c est exactement ce dont l idempotence de ce lot a besoin : au
+ *  tour suivant, la recette retrouve SON propre geste au lieu d en poser un
+ *  second.
+ *  ON NE CONTOURNE PAS LE CHAMP. Si le bouton reste ferme APRES avoir rempli
+ *  tout ce que la boite demande, c est un fait a DIRE : on nomme le champ
+ *  encore vide et le `title` du bouton ferme, et on rend faux. Aucun clic n est
+ *  force sur un bouton `disabled`, aucune porte du magasin n est appelee
+ *  par-dessus l ecran. */
 async function frageBestaetigen(page, { text = null, sekunden = 40, erwarte = [] } = {}) {
   const fin = Date.now() + sekunden * 1000;
   let boite = null;
@@ -951,17 +1030,30 @@ async function frageBestaetigen(page, { text = null, sekunden = 40, erwarte = []
     if (Date.now() >= fin) return { ok: false, grund: "la boite de la maison (.modal.frage-box) ne s est pas ouverte" };
     await warten(300);
   }
-  if (boite.hatEingabe) {
-    const pose = await page.evaluate((t) => {
-      const el = document.querySelector(".modal.frage-box .frage-voll");
-      if (!el) return false;
-      const proto = el.tagName === "TEXTAREA" ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
-      Object.getOwnPropertyDescriptor(proto, "value").set.call(el, String(t || ""));
-      el.dispatchEvent(new Event("input", { bubbles: true }));
-      el.dispatchEvent(new Event("change", { bubbles: true }));
-      return true;
-    }, text || "");
-    if (!pose) return { ok: false, boite, grund: "la boite demande une saisie mais son champ (.frage-voll) est introuvable" };
+  // La marque du lot, jamais une chaine vide : un motif Pflicht vide laisse le
+  // bouton ferme, et un motif anonyme ne sert a personne au tour suivant.
+  const marke = String(text || "").trim() ? String(text).trim() : `${PRAEFIX} Dialog ${STANDARD_TAG}`;
+  const gefuellt = [];
+  if (boite.motivFeld) {
+    const pose = await frageFeldSetzen(page, "motiv", marke);
+    if (!pose.ok)
+      return { ok: false, boite, abgebrochen: true,
+        grund: `la boite « ${boite.titel || "?"} » demande un motif (champ ${boite.motivFeld.tag}.frage-voll, aria-label « ${boite.motivFeld.label || "-"} ») et il n a pas pu etre rempli : ${pose.grund} — on n a PAS confirme` };
+    gefuellt.push(`motif « ${marke} » dans le ${boite.motivFeld.tag}.frage-voll`);
+    await warten(300);
+  }
+  if (boite.wortFeld) {
+    // Le mot exige est le `placeholder` du champ (Bestaetigen.jsx :
+    // `placeholder={wort}`), le seul endroit ou il se lit sans traduction.
+    const wort = boite.wortFeld.platzhalter;
+    if (!wort)
+      return { ok: false, boite, abgebrochen: true,
+        grund: "la boite demande un MOT a recopier (input.frage-voll[autocapitalize=characters]) mais son champ ne porte aucun placeholder : le mot exige n est pas lisible a l ecran, on ne confirme pas au hasard" };
+    const pose = await frageFeldSetzen(page, "wort", wort);
+    if (!pose.ok)
+      return { ok: false, boite, abgebrochen: true,
+        grund: `la boite « ${boite.titel || "?"} » demande le mot « ${wort} » et son champ n a pas pu etre rempli : ${pose.grund} — on n a PAS confirme` };
+    gefuellt.push(`mot « ${wort} »`);
     await warten(300);
   }
   const manque = (erwarte || []).filter((t) => t && !String(boite.txt || "").includes(String(t)));
@@ -975,7 +1067,16 @@ async function frageBestaetigen(page, { text = null, sekunden = 40, erwarte = []
       return { ok: false, boite, abgebrochen: true,
         grund: "la boite s est fermee SANS le clic de confirmation : dans src/components/Bestaetigen.jsx seul « .m-actions .btn-prim » appelle la porte (grep « m-actions » puis « onOk(freitext) ») — le « × », le fond .modal-bg et la touche Echap sont des ANNULATIONS. Rien n a ete pose" };
     if (dernier.okOffen) break;
-    if (Date.now() >= fin) return { ok: false, boite: dernier, grund: `le bouton d action de la boite reste ferme (« ${dernier.okLabel || "?"} ») : un champ obligatoire n est pas rempli` };
+    if (Date.now() >= fin) {
+      const leer = [
+        dernier.motivFeld && dernier.motivFeld.leer ? `le motif (${dernier.motivFeld.tag}.frage-voll, aria-label « ${dernier.motivFeld.label || "-"} »)` : null,
+        dernier.wortFeld && dernier.wortFeld.leer ? `le mot (input.frage-voll[autocapitalize=characters], attendu « ${dernier.wortFeld.platzhalter || "?"} »)` : null,
+      ].filter(Boolean);
+      return { ok: false, boite: dernier, gefuellt,
+        grund: `le bouton d action de la boite reste ferme (« ${dernier.okLabel || "?"} », title : « ${dernier.okTitel || "aucun"} ») apres avoir rempli ${gefuellt.length ? gefuellt.join(" et ") : "rien (la boite n offre aucun champ)"} : `
+          + `${leer.length ? "champ(s) encore vide(s) : " + leer.join(" et ") : "aucun champ n est vide, la boite refuse pour une autre raison"}. `
+          + "On ne force pas un clic sur un bouton disabled et on n appelle pas la porte du magasin par-dessus l ecran : rien n a ete pose" };
+    }
     await warten(300);
   }
   const clique = await page.evaluate(() => {
@@ -983,12 +1084,12 @@ async function frageBestaetigen(page, { text = null, sekunden = 40, erwarte = []
     if (!b || b.disabled) return false;
     b.click(); return true;
   });
-  if (!clique) return { ok: false, boite: dernier, grund: "le bouton d action de la boite n a pas pu etre clique" };
+  if (!clique) return { ok: false, boite: dernier, gefuellt, grund: "le bouton d action de la boite n a pas pu etre clique" };
   for (let i = 0; i < 40; i++) {
     await warten(300);
-    if (!(await frageLesen(page))) return { ok: true, boite };
+    if (!(await frageLesen(page))) return { ok: true, boite, gefuellt, motiv: boite.motivFeld ? marke : null };
   }
-  return { ok: false, boite, grund: "la boite est restee ouverte apres le clic de confirmation" };
+  return { ok: false, boite, gefuellt, grund: "la boite est restee ouverte apres le clic de confirmation" };
 }
 
 /** Relit une carte jusqu a ce que `pruefung(carte)` soit vrai, ou jusqu au
@@ -1199,10 +1300,13 @@ async function annehmenTun(page, schluessel, { betrag = null, notizText, name = 
   await toastsLeeren(page);
   const envoi = await karteKlick(page, "anfrage", schluessel, ".kf-lt-form button.bst-ok");
   if (!envoi.ok) return { ok: false, grund: `le bouton « ✓ Annehmen & senden » est introuvable ou ferme (${envoi.grund})` };
-  // La boite nomme l homme, la mission et le montant (LeitstandAnfragen.jsx
-  // l.108-119). On exige d y relire le NOM avant de signer — pas le montant :
-  // `eur()` pose une espace insecable que l ecran n ecrit pas toujours ainsi.
-  const boite = await frageBestaetigen(page, { erwarte: name ? [name] : [] });
+  // La boite nomme l homme, la mission et le montant (grep « Anfrage freigeben? »
+  // dans LeitstandAnfragen.jsx). On exige d y relire le NOM avant de signer —
+  // pas le montant : `eur()` pose une espace insecable que l ecran n ecrit pas
+  // toujours ainsi. Et si cette boite demande un motif, elle recoit LA MEME
+  // marque que la Bearbeitungs-Notiz de la carte : le Verlauf et la carte
+  // portent alors le meme texte, et le tour suivant reconnait ce geste-ci.
+  const boite = await frageBestaetigen(page, { text: notizText, erwarte: name ? [name] : [] });
   if (!boite.ok) return { ok: false, grund: `la question « Anfrage freigeben? » : ${boite.grund}`, boite: boite.boite };
   const attendu = await warteAufKarte(page, "anfrage", schluessel,
     (c) => c.pastille === "gruen" && c.hinweise.some((h) => h.includes(notizText)), { sekunden: 180 });
@@ -3013,7 +3117,8 @@ async function ablehnenTunIntern(page, schluessel, grundText, { name = null } = 
   await toastsLeeren(page);
   const envoi = await karteKlick(page, "anfrage", schluessel, ".kf-lt-form button.bst-nein");
   if (!envoi.ok) return { ok: false, grund: `le bouton « ✕ Ablehnen » du formulaire est introuvable ou ferme (${envoi.grund})` };
-  const boite = await frageBestaetigen(page, { erwarte: name ? [name] : [] });
+  // Meme marque dans la boite que dans l Ablehnungsgrund de la carte.
+  const boite = await frageBestaetigen(page, { text: grundText, erwarte: name ? [name] : [] });
   if (!boite.ok) return { ok: false, grund: `la question « Anfrage ablehnen? » : ${boite.grund}`, boite: boite.boite };
   const attendu = await warteAufKarte(page, "anfrage", schluessel,
     (c) => c.pastille === "rot" && String(c.ablehnungsgrund || "").includes(grundText), { sekunden: 180 });

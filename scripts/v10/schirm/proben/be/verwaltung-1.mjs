@@ -458,50 +458,127 @@ async function zuDokumente(page, o) {
 //
 //  Le mot a retaper (« LÖSCHEN ») passe par tt() : on ne l ecrit donc pas en
 //  dur, on le LIT dans le champ, dont le placeholder EST le mot demande
-//  (Bestaetigen.jsx:124). Le motif obligatoire, lui, va dans la textarea.
+//  (Bestaetigen.jsx:124). Le motif obligatoire, lui, va dans son propre bloc.
+//
+//  DEUX CHAMPS PORTENT LA MEME CLASSE, ET LES CONFONDRE ECRIT DE TRAVERS.
+//  Bestaetigen.jsx rend, dans CET ordre, deux `.frage-blk` :
+//    ① le MOTIF (`eingabe`) — `textarea.inp.frage-voll` quand
+//      `eingabe.mehrzeilig`, sinon `input.inp.frage-voll` (l.104-112) ;
+//    ② le MOT a retaper (`wort`) — toujours un `input.inp.frage-voll`, et le
+//      SEUL a porter `autocapitalize="characters"` (l.120-124).
+//  Le tri d hier prenait « le seul champ a placeholder non vide » pour le mot.
+//  Or le motif porte AUSSI un placeholder des que l appelant passe
+//  `eingabe.platzhalter` (l.107 et l.111) : sur une telle boite la recette
+//  aurait recopie le placeholder du motif DANS le motif, et pousse le motif
+//  dans le champ du mot — le bouton serait reste ferme, et le geste aurait
+//  accuse l app. Le tri se fait donc sur la STRUCTURE, qui ne depend d aucune
+//  des six langues de la maison : `autocapitalize` pour le mot, l ordre du
+//  DOM (le motif vient toujours avant) pour le motif.
+//
+//  ET LE MOTIF N EST PAS UN REMPLISSAGE, C EST UNE TRACE. Depuis que tout
+//  geste destructeur exige un Grund, ce que nous ecrivons la se relit dans le
+//  Verlauf et sur les cartes : on y met la marque du lot, l ANCRE du geste et
+//  le jour joue, pour qu au tour suivant une recette RECONNAISSE son propre
+//  geste au lieu d en poser un second (c est l idempotence que ces lots
+//  viennent de recevoir, payee ici par un champ qu il fallait remplir de
+//  toute facon).
+//
+//  ON NE CONTOURNE JAMAIS LE CHAMP. Si le bouton reste ferme APRES que tout
+//  ce que la boite demande a ete rempli, c est un FAIT : on le dit, en nommant
+//  le champ reste vide et le titre du bouton ferme. Aucun clic n est force sur
+//  un bouton `disabled`, et la porte du magasin n est jamais appelee
+//  par-dessus l ecran.
 // ============================================================
-async function frageBeantworten(page, { grund = "" } = {}) {
+const BE_MARKE = "BE2609 · verwaltung-1";
+const BE_TAG = "07.10.2026";
+/** Le texte que la recette laisse dans tout champ « Grund (Pflicht) » :
+ *  marque du lot · ancre du geste · jour joue · ce qui est fait. */
+const beGrund = (anker, was) =>
+  `${BE_MARKE} · ${anker || "ohne Anker"} · ${BE_TAG} · ${was || "Pflichtfeld der Bestaetigung"}`;
+
+async function frageBeantworten(page, { grund = "", anker = null, was = null } = {}) {
+  const text = nn(grund) || beGrund(anker, was);
   const da = await bis(page, () => ({ offen: !!document.querySelector(".modal.frage-box") }), null, (x) => x.offen, 8);
   if (!da.ok) return { ok: false, grund: "aucune boite « .modal.frage-box » ne s est ouverte en 8 s" };
   const gelesen = await page.evaluate((g) => {
     const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+    //  Le poseur de valeur, RECOPIE (aucun `eval` dans la page) : ces champs
+    //  sont CONTROLES par React — poser `.value` ne reveille pas leur
+    //  `onChange`, donc ni `freitext` ni `wortEingabe` ne bougeraient et le
+    //  bouton resterait ferme sur une boite pourtant remplie a l ecran.
     const setze = (el, wert) => {
       const proto = el.tagName === "TEXTAREA" ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
+      el.focus();
       Object.getOwnPropertyDescriptor(proto, "value").set.call(el, String(wert));
       el.dispatchEvent(new Event("input", { bubbles: true }));
       el.dispatchEvent(new Event("change", { bubbles: true }));
     };
     const m = document.querySelector(".modal.frage-box");
     if (!m) return { da: false };
-    const ta = m.querySelector("textarea.frage-voll");
-    if (ta) setze(ta, g);
-    const eingaben = [...m.querySelectorAll("input.frage-voll")];
-    // Le champ du MOT est le seul a porter un placeholder non vide.
-    const wortFeld = eingaben.find((e) => n(e.placeholder));
+    // Les deux champs possibles, dans l ordre du DOM. `.frage-voll` exclut
+    // deja l input du SECRET (`.frage-geheim .inp`, en lecture seule).
+    const alle = [...m.querySelectorAll("textarea.frage-voll, input.frage-voll")];
+    const istWort = (e) => e.tagName === "INPUT"
+      && String(e.getAttribute("autocapitalize") || "").toLowerCase() === "characters";
+    let wortFeld = alle.find(istWort) || null;
+    // Repli, si l attribut venait a quitter le composant : le bloc du mot est
+    // TOUJOURS le dernier des deux, et son placeholder EST le mot demande.
+    if (!wortFeld && alle.length > 1) {
+      const letzte = alle[alle.length - 1];
+      if (letzte.tagName === "INPUT" && n(letzte.placeholder)) wortFeld = letzte;
+    }
+    const grundFeld = alle.find((e) => e !== wortFeld) || null;
+    // Le motif d abord : c est lui qui vient en premier a l ecran.
+    if (grundFeld) setze(grundFeld, g);
     if (wortFeld) setze(wortFeld, n(wortFeld.placeholder));
-    const freitext = eingaben.find((e) => e !== wortFeld);
-    if (freitext && !ta) setze(freitext, g);
     return {
       da: true,
       titel: n((m.querySelector(".modal-h b") || {}).innerText),
       text: n((m.querySelector(".frage-t") || {}).innerText),
       details: n((m.querySelector(".frage-det") || {}).innerText).slice(0, 400),
       wort: wortFeld ? n(wortFeld.placeholder) : null,
-      grundFeld: !!(ta || freitext),
+      grundFeld: !!grundFeld,
+      grund_art: grundFeld ? grundFeld.tagName.toLowerCase() : null,
+      grund_gesetzt: grundFeld ? g : null,
+      knopf: n((m.querySelector(".m-actions .btn-prim") || {}).innerText),
     };
-  }, grund);
+  }, text);
   if (!gelesen.da) return { ok: false, grund: "la boite s est refermee avant d etre remplie" };
   await warten(350);   // React rouvre le bouton apres la saisie du mot / du motif
   const clic = await page.evaluate(() => {
-    const b = document.querySelector(".modal.frage-box .m-actions .btn-prim");
+    const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+    const m = document.querySelector(".modal.frage-box");
+    if (!m) return { ok: false, grund: "la boite s est refermee avant que son bouton principal ait ete clique" };
+    const b = m.querySelector(".m-actions .btn-prim");
     if (!b) return { ok: false, grund: "la boite n a pas de bouton principal (.m-actions .btn-prim)" };
-    if (b.disabled || b.getAttribute("aria-disabled") === "true")
-      return { ok: false, grund: `le bouton de la boite reste ferme : « ${(b.title || "").replace(/\s+/g, " ").trim()} »` };
+    if (b.disabled || b.getAttribute("aria-disabled") === "true") {
+      // ON NE FORCE RIEN. On dit CE QUI MANQUE, champ par champ : le titre du
+      // bouton ferme nomme une cause (Bestaetigen.jsx:146-149), mais c est la
+      // valeur relue dans le champ qui prouve laquelle.
+      const alle = [...m.querySelectorAll("textarea.frage-voll, input.frage-voll")];
+      const istWort = (e) => e.tagName === "INPUT"
+        && String(e.getAttribute("autocapitalize") || "").toLowerCase() === "characters";
+      let wortFeld = alle.find(istWort) || null;
+      if (!wortFeld && alle.length > 1) {
+        const letzte = alle[alle.length - 1];
+        if (letzte.tagName === "INPUT" && n(letzte.placeholder)) wortFeld = letzte;
+      }
+      const grundFeld = alle.find((e) => e !== wortFeld) || null;
+      const fehlt = [];
+      if (grundFeld && !n(grundFeld.value)) {
+        fehlt.push(`le champ du MOTIF (${grundFeld.tagName.toLowerCase()}.frage-voll, aria-label « ${n(grundFeld.getAttribute("aria-label"))} ») est reste VIDE apres la saisie`);
+      }
+      if (wortFeld && n(wortFeld.value).toUpperCase() !== n(wortFeld.placeholder).toUpperCase()) {
+        fehlt.push(`le champ du MOT (input.frage-voll[autocapitalize=characters]) porte « ${n(wortFeld.value)} » au lieu du mot demande « ${n(wortFeld.placeholder)} »`);
+      }
+      if (!alle.length) fehlt.push("la boite n offre AUCUN champ a remplir : le bouton est ferme pour une autre raison que la saisie");
+      return { ok: false, grund: `le bouton de la boite reste ferme — titre « ${n(b.title)} » · ${fehlt.length ? fehlt.join(" · ") : "tout ce que la boite demande est pourtant rempli et relu a l ecran"}` };
+    }
     b.scrollIntoView({ block: "center", behavior: "instant" });
     const r = b.getBoundingClientRect();
     if (!(r.width > 0 && r.height > 0)) return { ok: false, grund: "le bouton de la boite n a aucune surface a l ecran" };
     b.click();
-    return { ok: true, label: (b.innerText || "").replace(/\s+/g, " ").trim() };
+    return { ok: true, label: n(b.innerText) };
   });
   if (!clic.ok) return { ok: false, gelesen, grund: clic.grund };
   const weg = await bis(page, () => ({ offen: !!document.querySelector(".modal.frage-box") }), null, (x) => !x.offen, 12);
@@ -524,16 +601,26 @@ async function frageLesen(page, sekunden = 8) {
     const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
     const m = document.querySelector(".modal.frage-box");
     if (!m) return { offen: false };
-    const ta = m.querySelector("textarea.frage-voll");
-    const eingaben = [...m.querySelectorAll("input.frage-voll")];
-    const wortFeld = eingaben.find((e) => n(e.placeholder));
+    // Le MEME tri structurel que `frageBeantworten` (voir le pave ci-dessus) :
+    // le champ du mot est le seul `input` a `autocapitalize="characters"`, le
+    // motif est l autre champ — textarea ou input, toujours rendu avant lui.
+    const alle = [...m.querySelectorAll("textarea.frage-voll, input.frage-voll")];
+    const istWort = (e) => e.tagName === "INPUT"
+      && String(e.getAttribute("autocapitalize") || "").toLowerCase() === "characters";
+    let wortFeld = alle.find(istWort) || null;
+    if (!wortFeld && alle.length > 1) {
+      const letzte = alle[alle.length - 1];
+      if (letzte.tagName === "INPUT" && n(letzte.placeholder)) wortFeld = letzte;
+    }
+    const grundFeld = alle.find((e) => e !== wortFeld) || null;
     return {
       offen: true,
       titel: n((m.querySelector(".modal-h b") || {}).innerText),
       text: n((m.querySelector(".frage-t") || {}).innerText),
       details: n((m.querySelector(".frage-det") || {}).innerText).slice(0, 400),
       wort: wortFeld ? n(wortFeld.placeholder) : null,
-      grundFeld: !!(ta || eingaben.find((e) => e !== wortFeld)),
+      grundFeld: !!grundFeld,
+      grund_art: grundFeld ? grundFeld.tagName.toLowerCase() : null,
       knopf: n((m.querySelector(".m-actions .btn-prim") || {}).innerText),
     };
   }, null, (x) => x.offen, sekunden);
@@ -1102,7 +1189,10 @@ async function ausKorbHolen(page, name, id) {
     b.click(); return true;
   }, id);
   if (!klick) return { ok: false, grund: `le « ↩ Wiederherstellen » de « ${name} » n a pas pu etre clique (desactive ou sans surface a l ecran)` };
-  const boite = await frageBeantworten(page, { grund: "BE-Lauf : recuperation du type d essai laisse en corbeille par le tour precedent (bloc BE, verwaltung lot 1)" });
+  const boite = await frageBeantworten(page, {
+    anker: "verwaltung-dokumenttyp-loeschen-retour (Vorbereitung)",
+    was: "recuperation du type d essai laisse en corbeille par le tour precedent",
+  });
   if (!boite.ok) return { ok: false, grund: `la question « Dokumenttyp wiederherstellen — Grund ist Pflicht » n a pas abouti : ${boite.grund}` };
   const zurueck = await bis(page, (n0) => {
     const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
@@ -1451,7 +1541,14 @@ export const GESTE = {
     }, name);
     if (!clic) return { statut: "FAIL", lu: zeile, grund: "le « × » de la ligne n a pas pu etre clique (desactive ou hors ecran)" };
 
-    const boite = await frageBeantworten(page);
+    // La boite du retrait ne demande AUJOURD HUI que le mot (App.jsx, `del` de
+    // Stammdaten : `wort:tt("LÖSCHEN")`, sans `eingabe`). Le motif est passe
+    // quand meme : le jour ou cette boite gagnera son champ — la maison les
+    // generalise — le geste continuera de partir, et il y laissera sa trace.
+    const boite = await frageBeantworten(page, {
+      anker: "verwaltung-stamm-mitarbeiter-entfernen",
+      was: `Austritt de la fiche d essai « ${name} »`,
+    });
     if (!boite.ok) {
       return { statut: boite.gelesen ? "FAIL" : "BLOCKED", lu: boite.gelesen || null,
         grund: `la confirmation « Mitarbeiter entfernen? » n a pas abouti : ${boite.grund}` };
@@ -2372,7 +2469,10 @@ export const GESTE = {
       return { statut: "BLOCKED", lu: vorLesung.gelesen,
         grund: `la boite ouverte n est pas la question du retrait mais la boite d INFORMATION « ${vorLesung.gelesen.titel} » (aucune saisie, un seul bouton « ${vorLesung.gelesen.knopf} ») : des documents portent encore ce type et l app refuse le retrait AVANT de demander un motif — « ${vorLesung.gelesen.text} ». Le type d essai n a pas pu etre retire, donc ni rendu : le geste reste injouable tant que sa piece n est pas retiree du dossier` };
     }
-    const boite = await frageBeantworten(page, { grund: "BE-Lauf : essai du retrait et du retour d un Dokumenttyp (bloc BE, verwaltung lot 1)" });
+    const boite = await frageBeantworten(page, {
+      anker: "verwaltung-dokumenttyp-loeschen-retour",
+      was: "retrait du Dokumenttyp d essai vers le Papierkorb",
+    });
     if (!boite.ok) {
       return { statut: boite.gelesen ? "FAIL" : "BLOCKED", lu: boite.gelesen || vorLesung.gelesen,
         grund: `la question « Dokumenttyp löschen — warum? (Pflicht) » n a pas abouti : ${boite.grund}` };
@@ -2442,7 +2542,10 @@ export const GESTE = {
       return { statut: "FAIL", lu: { korb: weg.lu.imKorb },
         grund: "le bouton « ↩ Wiederherstellen » n a pas pu etre clique (desactive ou sans surface a l ecran) — le type d essai reste en corbeille" };
     }
-    const boite2 = await frageBeantworten(page, { grund: "BE-Lauf : retour du Dokumenttyp d essai, le registre doit le retrouver avec la meme Kennung" });
+    const boite2 = await frageBeantworten(page, {
+      anker: "verwaltung-dokumenttyp-loeschen-retour",
+      was: "retour du Dokumenttyp d essai, le registre doit le retrouver avec la meme Kennung",
+    });
     if (!boite2.ok) return { statut: "FAIL", lu: { korb: imKorb, boite: boite2.gelesen }, grund: `la question du retour n a pas abouti : ${boite2.grund}` };
     const retour = await bis(page, (arg) => {
       const n = (s) => String(s || "").replace(/\s+/g, " ").trim();

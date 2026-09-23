@@ -123,9 +123,27 @@
 //   · Journal : `table.tbl.mv-journal`, huit colonnes ; la ligne porte les
 //     classes `storniert` / `fehlgeschlagen` (l.1198), les pastilles vivent
 //     dans `.mv-doku-chips` et les boutons dans `.kf-lt-akt`.
-//   · la boite de la maison : `.modal.frage-box`, titre `.modal-h b`, texte
-//     `.frage-t`, details `.frage-det`, saisie `.frage-voll`, et les deux
-//     boutons de `.m-actions` (Bestaetigen.jsx l.126-150).
+//   · la boite de la maison : `.modal-bg[role=dialog][aria-modal=true]` puis
+//     `.modal.frage-box`, titre `.modal-h b`, texte `.frage-t`, details
+//     `.frage-det`, et les deux boutons de `.m-actions` — Annuler
+//     `button.btn-ghost` (rendu en premier), Valider `button.btn-prim`
+//     (Bestaetigen.jsx l.128-152). DEUX champs partagent `.frage-voll` : le
+//     MOTIF (`textarea` si `mehrzeilig`, sinon `input`, SANS
+//     `autocapitalize`, bloc rendu EN PREMIER) et le MOT de securite (`input`
+//     AVEC `autocapitalize="characters"`, dont le `placeholder` EST le mot).
+//     Le discriminateur est l attribut, jamais le libelle : celui-ci passe
+//     par `tt()` et se dit en six langues.
+//
+//   · CE LOT NE TOUCHE AUCUN DES QUATRE DIALOGUES NOUVEAUX du 23.09. Il ne
+//     va jamais au Wochenplan (la « Bestätigung » d un homme deja confirme,
+//     App.jsx `toggleConf`), ni a l onglet « Artikel » de cet ecran (la
+//     corbeille « Artikel wirklich aus dem Inventar entfernen? », qui est
+//     l ancre `material-artikel-supprimer` d un AUTRE lot), ni au
+//     Rechnung-Abgleich LN, ni au Leitstand Kraftstoff, ni au KlaerungTab du
+//     Lohn : `REITER.artikel` est declare pour l ordre du code et n est
+//     choisi par aucune des dix ancres. Les sept gestes qui passent par une
+//     boite y repondent DEJA ; ce qui change pour eux, c est que le champ du
+//     motif est desormais rempli AVANT de lire l etat du bouton.
 //
 //  UN STATUT SE LIT DANS SA PASTILLE, JAMAIS DANS UN BOUTON QUI LE PROPOSE.
 //  « ⚠ Nicht angekommen » est un bouton d ACTION ; l etat, lui, est le
@@ -266,20 +284,78 @@ async function neuLaden(page) {
 //  dialogue ne rend ni erreur ni compte : le clic « a marche », et rien n a
 //  ete ecrit. On lit donc la boite, on la remplit, on la confirme, et on
 //  verifie qu elle s est REFERMEE.
+//
+//  DEUX CHAMPS PORTENT LA MEME CLASSE `.frage-voll`, ET LES CONFONDRE EST UN
+//  FAUX ROUGE GARANTI (Bestaetigen.jsx l.98-126) :
+//    · le MOTIF (`eingabe`) est un `textarea.inp.frage-voll` quand
+//      `eingabe.mehrzeilig`, sinon un `input.inp.frage-voll` SANS
+//      `autocapitalize` ; son bloc `.frage-blk` est rendu EN PREMIER ;
+//    · le MOT de securite (`wort`) est TOUJOURS un `input.inp.frage-voll`
+//      AVEC `autocapitalize="characters"`, `autocomplete="off"`,
+//      `spellcheck="false"`, et son `placeholder` EST le mot a taper.
+//  Le discriminateur employe ici est donc `autocapitalize`, avec l ordre du
+//  DOM en ceinture : ni l un ni l autre ne depend de la langue, alors que le
+//  libelle (`aria-label`, `.frage-lbl`) passe par `tt()` et se dit en six
+//  langues (de, tr, fr, en, ro, pl).
+//
+//  LE BOUTON NE S OUVRE QUE QUAND TOUT EST REMPLI :
+//  `frei = wortStimmt(wort, wortEingabe) && (!eingabe.pflicht || freitext.trim())`
+//  (l.46-47). On remplit donc CE QUE LA BOITE DEMANDE — le motif, le mot, ou
+//  les deux — puis on RELIT l etat du bouton. On ne force JAMAIS un clic sur
+//  un bouton `disabled` et on n appelle jamais la porte par-dessus l ecran :
+//  quand le bouton reste ferme apres remplissage, c est un FAIT qui se dit,
+//  en nommant le champ reste vide et le `title` du bouton (l.146-149).
+//
+//  ET LE MOTIF EST UNE TRACE. Tout ce que ce lot ecrit dans ce champ porte
+//  `BE-MAT3`, le nom de l ancre jouee et le jour de campagne : le geste se
+//  reconnait ensuite dans le Verlauf, dans les cartes et dans la colonne
+//  « Zustand / Dokumentation » du Journal. C est exactement par la que les
+//  ancres de ce lot retrouvent LEUR propre geste au tour suivant au lieu
+//  d en poser un second.
 // ============================================================
+
+/** Le motif d une boite : marque du lot, ancre jouee, ce qui est fait, jour
+ *  de campagne. Un champ Pflicht ne recoit jamais une chaine vide — et un
+ *  motif anonyme ne se retrouve pas au Verlauf. */
+const boxGrund = (anker, was, g) => MARKE + " · " + anker + " · " + was + " (" + tagVon(g) + ")";
+
 const modalLesen = (page) => page.evaluate(() => {
   const m = document.querySelector(".modal.frage-box");
   if (!m) return null;
   const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
   const ok = m.querySelector(".m-actions .btn-prim");
+  // LA STRUCTURE, JAMAIS LE LIBELLE. `autocapitalize="characters"` n est pose
+  // que sur le champ du MOT (Bestaetigen.jsx l.121) ; le champ du motif ne le
+  // porte dans aucune langue. Et le bloc du motif precede toujours celui du
+  // mot dans le DOM, ce qui borne le `find` par en dessous.
+  const felder = [...m.querySelectorAll(".frage-voll")];
+  const istWort = (el) => el.tagName === "INPUT"
+    && String(el.getAttribute("autocapitalize") || "").toLowerCase() === "characters";
+  const grundEl = felder.find((el) => !istWort(el)) || null;
+  const wortEl = felder.find(istWort) || null;
   return {
     titel: n((m.querySelector(".modal-h b") || {}).innerText),
     text: n((m.querySelector(".frage-t") || {}).innerText),
     details: n((m.querySelector(".frage-det") || {}).innerText).slice(0, 400),
     label: n((m.querySelector(".frage-lbl") || {}).innerText),
-    eingabe: !!m.querySelector(".frage-voll"),
+    // `eingabe` garde son sens d origine : la boite attend-elle un MOTIF ?
+    // Un champ de MOT seul n est pas une saisie de motif — c est la confusion
+    // que l ancienne lecture `!!querySelector(".frage-voll")` aurait faite.
+    eingabe: !!grundEl,
+    grundFeld: grundEl ? {
+      tag: grundEl.tagName.toLowerCase(),
+      mehrzeilig: grundEl.tagName === "TEXTAREA",
+      label: n(grundEl.getAttribute("aria-label")),
+      wert: String(grundEl.value || ""),
+    } : null,
+    wortFeld: wortEl ? {
+      wort: String(wortEl.getAttribute("placeholder") || ""),
+      wert: String(wortEl.value || ""),
+    } : null,
+    felder: felder.length,
     okLabel: n(ok && ok.innerText),
     okAktiv: !!ok && !ok.disabled,
+    okTitel: n(ok && ok.getAttribute("title")),
   };
 });
 
@@ -294,8 +370,56 @@ async function modalAbwarten(page, sekunden = 10) {
   }
 }
 
+/** Remplit CE QUE LA BOITE DEMANDE : le motif, le mot, ou les deux.
+ *
+ *  CES CHAMPS SONT CONTROLES PAR REACT. Poser `.value` ne suffit pas — le
+ *  composant ne voit rien, `freitext` reste vide et le bouton reste ferme. On
+ *  passe par le setter natif du prototype, puis on emet un `input` qui
+ *  BOUILLONNE : c est mot pour mot le geste de `feldSetzen`
+ *  (_rz-el-gemeinsam.mjs), et la valeur est RELUE dans la foulee.
+ *
+ *  Le mot a taper est le `placeholder` du champ (l.124), a defaut le `<b>` du
+ *  libelle de son bloc (l.118) : ni l un ni l autre ne passe par `tt()`, le
+ *  mot est le meme dans les six langues. */
+const modalFelderFuellen = (page, motiv) => page.evaluate((motiv) => {
+  const m = document.querySelector(".modal.frage-box");
+  if (!m) return { ok: false, grund: "la boite `.modal.frage-box` a disparu avant d etre remplie" };
+  const felder = [...m.querySelectorAll(".frage-voll")];
+  const istWort = (el) => el.tagName === "INPUT"
+    && String(el.getAttribute("autocapitalize") || "").toLowerCase() === "characters";
+  const schreib = (el, v) => {
+    const proto = el.tagName === "TEXTAREA" ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
+    const setter = Object.getOwnPropertyDescriptor(proto, "value").set;
+    el.scrollIntoView({ block: "center", behavior: "instant" });
+    el.focus();
+    setter.call(el, String(v));
+    el.dispatchEvent(new Event("input", { bubbles: true }));
+    el.dispatchEvent(new Event("change", { bubbles: true }));
+    return el.value === String(v);
+  };
+  const grundEl = felder.find((el) => !istWort(el)) || null;
+  const wortEl = felder.find(istWort) || null;
+  const out = { ok: true, felder: felder.length, grundDa: !!grundEl, wortDa: !!wortEl,
+    grundGesetzt: null, wortGesetzt: null, wort: null };
+  if (grundEl && motiv != null) out.grundGesetzt = schreib(grundEl, motiv);
+  if (wortEl) {
+    const blk = wortEl.closest(".frage-blk");
+    const fett = blk && blk.querySelector(".frage-lbl b");
+    const wort = String(wortEl.getAttribute("placeholder") || "")
+      || String((fett && fett.textContent) || "").trim();
+    out.wort = wort;
+    out.wortGesetzt = wort ? schreib(wortEl, wort) : false;
+  }
+  return out;
+}, motiv == null ? null : String(motiv));
+
 /** Remplit (si la boite a une saisie) puis confirme. Rend ce que la boite
  *  DISAIT et si elle s est refermee — jamais « le clic n a pas leve d erreur ».
+ *
+ *  `anker` / `g` — de quoi fabriquer une TRACE marquee quand l appelant ne
+ *  donne pas de motif et que la boite en reclame un (cas d une boite qui
+ *  GAGNE son champ Pflicht sans changer de titre : le geste repondait deja,
+ *  mais le bouton resterait ferme sur un champ vide).
  *
  *  `titelMuss` — UN GESTE NE CONFIRME JAMAIS UNE BOITE QU IL N A PAS RECONNUE.
  *  La colonne Aktion du Journal porte aussi « ↩ Storno », « ✖ Verlust »,
@@ -305,7 +429,7 @@ async function modalAbwarten(page, sekunden = 10) {
  *  l aveugle sur un index perime detruirait une piece du monde joue. Quand un
  *  appelant donne le titre attendu et que la boite en porte un autre, on ANNULE
  *  et on rend l erreur : c est un refus, jamais un clic. */
-async function modalAntworten(page, text, { titelMuss = null } = {}) {
+async function modalAntworten(page, text, { titelMuss = null, anker = null, g = null } = {}) {
   const vorher = await modalAbwarten(page, 12);
   if (!vorher) return { ok: false, grund: "aucune boite `.modal.frage-box` ne s est ouverte en 12 s" };
   if (titelMuss && !titelMuss.test(vorher.titel || "")) {
@@ -314,25 +438,48 @@ async function modalAntworten(page, text, { titelMuss = null } = {}) {
       grund: "la boite ouverte s intitule « " + (vorher.titel || "?") + " » et ne correspond pas a ce que le geste a demande ("
         + String(titelMuss) + ") : elle a ete ANNULEE sans etre confirmee. Soit le clic est tombe sur un autre bouton de la ligne, soit l ecran n est pas en allemand — dans les deux cas on ne confirme pas" };
   }
-  if (vorher.eingabe) {
-    const gesetzt = await page.evaluate((t) => {
-      const el = document.querySelector(".modal.frage-box .frage-voll");
-      if (!el) return false;
-      const proto = el.tagName === "TEXTAREA" ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
-      const setter = Object.getOwnPropertyDescriptor(proto, "value").set;
-      el.focus();
-      setter.call(el, String(t));
-      el.dispatchEvent(new Event("input", { bubbles: true }));
-      el.dispatchEvent(new Event("change", { bubbles: true }));
-      return true;
-    }, String(text == null ? "" : text));
-    if (!gesetzt) return { ok: false, boite: vorher, grund: "le champ `.frage-voll` de la boite est introuvable" };
+  // LE MOTIF : celui que le geste donne, ou, a defaut, une trace marquee du
+  // lot. Jamais une chaine vide dans un champ que la boite exige.
+  const motiv = (text == null || !String(text).trim())
+    ? boxGrund(anker || "material-3", vorher.titel || "Bestätigung", g)
+    : String(text);
+
+  let gefuellt = null;
+  if (vorher.eingabe || vorher.wortFeld) {
+    gefuellt = await modalFelderFuellen(page, vorher.eingabe ? motiv : null);
+    if (!gefuellt.ok) return { ok: false, boite: vorher, grund: gefuellt.grund };
+    if (vorher.eingabe && gefuellt.grundGesetzt === false) {
+      return { ok: false, boite: vorher, gefuellt,
+        grund: "le champ du MOTIF (" + vorher.grundFeld.tag + ".inp.frage-voll) ne relit pas la valeur posee : React n a pas vu la saisie" };
+    }
+    if (vorher.wortFeld && gefuellt.wortGesetzt === false) {
+      return { ok: false, boite: vorher, gefuellt,
+        grund: "le champ du MOT (input.inp.frage-voll[autocapitalize=characters]) ne relit pas le mot « " + (gefuellt.wort || vorher.wortFeld.wort || "?") + " »" };
+    }
     await warten(350);
   }
   const bereit = await modalLesen(page);
   if (!bereit || !bereit.okAktiv) {
-    return { ok: false, boite: bereit || vorher,
-      grund: "le bouton de confirmation reste ferme (« " + ((bereit && bereit.okLabel) || "?") + " ») — un champ Pflicht n est pas rempli" };
+    // ON NE CONTOURNE PAS LE CHAMP. Un bouton ferme APRES qu on a rempli tout
+    // ce que la boite demande est un FAIT : on le dit, on nomme le champ reste
+    // vide et le titre que le bouton porte (Bestaetigen.jsx l.146-149), et on
+    // referme. Forcer le clic, ou appeler la porte du magasin par-dessus
+    // l ecran, rendrait un vert qui ne prouve rien.
+    const b = bereit || vorher;
+    const leer = [];
+    if (b.grundFeld && !String(b.grundFeld.wert || "").trim()) {
+      leer.push("le champ du MOTIF (" + b.grundFeld.tag + ".inp.frage-voll, libelle « " + (b.grundFeld.label || "?") + " ») est reste VIDE");
+    }
+    if (b.wortFeld && !String(b.wortFeld.wert || "").trim()) {
+      leer.push("le champ du MOT (input.inp.frage-voll[autocapitalize=characters], mot attendu « " + (b.wortFeld.wort || "?") + " ») est reste VIDE");
+    }
+    await modalAbbrechen(page);
+    return { ok: false, boite: b, gefuellt, abgebrochen: true,
+      grund: "le bouton de confirmation « " + (b.okLabel || "?") + " » de la boite « " + (b.titel || "?")
+        + " » reste FERME apres avoir rempli ce qu elle demande"
+        + (b.okTitel ? " — le bouton dit : « " + b.okTitel + " »" : "")
+        + (leer.length ? " — " + leer.join(" ; ") : " — les " + (b.felder || 0) + " champ(s) sont pourtant relus remplis")
+        + ". On ne force pas un clic sur un bouton desactive : la boite a ete ANNULEE" };
   }
   await page.evaluate(() => {
     const b = document.querySelector(".modal.frage-box .m-actions .btn-prim");
@@ -340,9 +487,12 @@ async function modalAntworten(page, text, { titelMuss = null } = {}) {
   });
   for (let i = 0; i < 30; i++) {
     await warten(300);
-    if (!(await modalLesen(page))) return { ok: true, boite: vorher };
+    if (!(await modalLesen(page))) {
+      return { ok: true, boite: vorher, gefuellt, motif: vorher.eingabe ? motiv : null };
+    }
   }
-  return { ok: false, boite: vorher, grund: "la boite ne s est pas refermee apres la confirmation" };
+  return { ok: false, boite: vorher, gefuellt,
+    grund: "la boite ne s est pas refermee apres la confirmation" };
 }
 
 /** Referme une boite restee ouverte (on ne laisse jamais un modal derriere
@@ -1451,7 +1601,7 @@ export const GESTE = {
         grund: "aucune boite `frage()` ne s est ouverte : le geste s arreterait sur une question sans jamais ecrire" };
     }
     await toastsHolen(page);
-    const bestaetigt = await modalAntworten(page, motiv);
+    const bestaetigt = await modalAntworten(page, motiv, { anker: "material-rueckgabe-decision-changer", g });
     if (!bestaetigt.ok) return { statut: "FAIL", lu: { ziel, boite }, grund: bestaetigt.grund };
 
     let nachher = null;
@@ -1488,7 +1638,7 @@ export const GESTE = {
     if (zurueckKlick) {
       const zb = await modalAbwarten(page, 12);
       if (zb) {
-        const r = await modalAntworten(page, zurueckMotiv);
+        const r = await modalAntworten(page, zurueckMotiv, { anker: "material-rueckgabe-decision-changer", g });
         if (r.ok) {
           for (let i = 0; i < 40; i++) {
             await warten(500);
@@ -1631,7 +1781,14 @@ export const GESTE = {
       return { statut: "FAIL", lu: zuAblehnen,
         grund: "la boite « Vorschlag wirklich ablehnen? » ne s est pas ouverte : le geste s arreterait sur une question sans jamais ecrire" };
     }
-    const bestaetigt = await modalAntworten(page, null);
+    // LA BOITE N AVAIT PAS DE CHAMP, ELLE PEUT EN GAGNER UN. On lui donne
+    // desormais un motif marque au lieu de `null` : si « Vorschlag wirklich
+    // ablehnen? » recoit un Grund (Pflicht), le bouton s ouvre et la decision
+    // se relit au Verlauf sous la marque du lot ; si elle n en a pas, le texte
+    // n est simplement pas employe.
+    const bestaetigt = await modalAntworten(page,
+      boxGrund("material-vorschlaege-radar", "Vorschlag abgelehnt, Bedarf anderweitig gedeckt", g),
+      { anker: "material-vorschlaege-radar", g });
     if (!bestaetigt.ok) return { statut: "FAIL", lu: { karte: zuAblehnen, boite }, grund: bestaetigt.grund };
 
     let nachAblehnen = vor;
@@ -1707,7 +1864,11 @@ export const GESTE = {
       if (auf) {
         await journalKnopfKlick(page, ziel.i, auf.k);
         const b = await modalAbwarten(page, 10);
-        if (b) await modalAntworten(page, MARKE + " · Vorbedingung: Fehlschlag für den nächsten Prüfschritt aufgehoben");
+        if (b) {
+          await modalAntworten(page,
+            boxGrund("material-nicht-angekommen", "Vorbedingung: Fehlschlag für den nächsten Prüfschritt aufgehoben", g),
+            { anker: "material-nicht-angekommen", g });
+        }
         const r = await zeileAbwarten(page, motiv, "ausgabe", derselbe((z) => !z.fehlgeschlagen), 25);
         ziel = r.z;
       }
@@ -1729,7 +1890,7 @@ export const GESTE = {
         grund: "la boite « Warum ist die Ausgabe nicht angekommen? » ne s est pas ouverte" + (t ? " — la porte a repondu avant : " + t : "") };
     }
     const grundText = MARKE + " · Ware am Ablageort nie angekommen (Prüfung " + tagVon(g) + ")";
-    const bestaetigt = await modalAntworten(page, grundText);
+    const bestaetigt = await modalAntworten(page, grundText, { anker: "material-nicht-angekommen", g });
     if (!bestaetigt.ok) return { statut: "FAIL", lu: { zeile: ziel, boite }, grund: bestaetigt.grund };
 
     // L EFFET : la ligne d origine RESTE, marquee fehlgeschlagen (classe de
@@ -1797,7 +1958,9 @@ export const GESTE = {
       await journalKnopfKlick(page, ziel.i, warn.k);
       const b = await modalAbwarten(page, 12);
       if (!b) return { statut: "BLOCKED", lu: { zeile: ziel }, grund: "la boite du Fehlschlag (precondition) ne s est pas ouverte" };
-      const r = await modalAntworten(page, MARKE + " · Vorbedingung für die Prüfung von « Fehlschlag aufheben » (" + tagVon(g) + ")");
+      const r = await modalAntworten(page,
+        boxGrund("material-fehlschlag-aufheben", "Vorbedingung: Fehlschlag gesetzt, um seine Aufhebung zu prüfen", g),
+        { anker: "material-fehlschlag-aufheben", g });
       if (!r.ok) return { statut: "BLOCKED", lu: { zeile: ziel, boite: b }, grund: "precondition : " + r.grund };
       const s = await zeileAbwarten(page, motiv, "ausgabe", derselbe((z) => z.fehlgeschlagen), 30);
       if (!s.z || !s.z.fehlgeschlagen) {
@@ -1837,7 +2000,7 @@ export const GESTE = {
       return { statut: "FAIL", lu: { zeile: ziel, toast: t }, grund: "la boite « Fehlschlag aufheben — warum? » ne s est pas ouverte" + (t ? " — " + t : "") };
     }
     const grundText = MARKE + " · Der Empfänger hatte die Ware erhalten, nur nicht bestätigt (" + tagVon(g) + ")";
-    const bestaetigt = await modalAntworten(page, grundText);
+    const bestaetigt = await modalAntworten(page, grundText, { anker: "material-fehlschlag-aufheben", g });
     if (!bestaetigt.ok) return { statut: "FAIL", lu: { zeile: ziel, boite }, grund: bestaetigt.grund };
 
     const nach = await zeileAbwarten(page, motiv, "ausgabe", derselbe((z) => !z.fehlgeschlagen), 30);
@@ -1908,7 +2071,11 @@ export const GESTE = {
       if (auf) {
         await journalKnopfKlick(page, aus.i, auf.k);
         const b = await modalAbwarten(page, 10);
-        if (b) await modalAntworten(page, MARKE + " · Vorbedingung: Fehlschlag aufgehoben, um die Menge zu korrigieren");
+        if (b) {
+          await modalAntworten(page,
+            boxGrund("material-menge-korrigieren", "Vorbedingung: Fehlschlag aufgehoben, um die Menge zu korrigieren", g),
+            { anker: "material-menge-korrigieren", g });
+        }
         aus = (await zeileAbwarten(page, motiv, "ausgabe", derselbe((z) => !z.fehlgeschlagen), 25)).z;
       }
     }
@@ -1942,14 +2109,17 @@ export const GESTE = {
         const t = await toastText(page);
         return { ok: false, grund: "la premiere boite (le NOMBRE) ne s est pas ouverte sur la ligne " + wasText + (t ? " — " + t : "") };
       }
-      const r1 = await modalAntworten(page, String(neuM));
+      // LA PREMIERE BOITE ATTEND UN NOMBRE, PAS UN MOTIF : son champ est le
+      // meme `.frage-voll`, mais ce qu on y met est la Menge. Le motif marque
+      // va dans la SECONDE (l.640-641 de MaterialVerfolgung.jsx).
+      const r1 = await modalAntworten(page, String(neuM), { anker: "material-menge-korrigieren", g });
       if (!r1.ok) return { ok: false, boite1: b1, grund: "boite du nombre (" + wasText + ") : " + r1.grund };
       const b2 = await modalAbwarten(page, 12);
       if (!b2) {
         await modalAbbrechen(page);
         return { ok: false, boite1: b1, grund: "la seconde boite (le MOTIF) ne s est pas ouverte sur la ligne " + wasText + " : le geste s arreterait entre les deux" };
       }
-      const r2 = await modalAntworten(page, grundText);
+      const r2 = await modalAntworten(page, grundText, { anker: "material-menge-korrigieren", g });
       if (!r2.ok) return { ok: false, boite1: b1, boite2: b2, grund: "boite du motif (" + wasText + ") : " + r2.grund };
       const nach = await zeileAbwarten(page, motiv, zeile.typ,
         derselbe((z) => (ersteZahl(z.menge) || 0) === neuM && z.doku.includes("→")), 30);
@@ -2118,7 +2288,8 @@ export const GESTE = {
       }
       // Et on ne confirme pas une boite qu on n a pas reconnue : le titre de
       // celle-ci est `tt("Annahme korrigieren")` (l.662).
-      const r = await modalAntworten(page, motif, { titelMuss: /Annahme korrigieren/i });
+      const r = await modalAntworten(page, motif,
+        { titelMuss: /Annahme korrigieren/i, anker: "material-annahme-korrigieren", g });
       if (!r.ok) { await modalAbbrechen(page); versuche.push({ zeile: kand.z.material, grund: r.grund }); continue; }
 
       // L EFFET, sans un mot de langue : le jeu des boutons « ✎ Doch … »
@@ -2157,7 +2328,8 @@ export const GESTE = {
         if (ok) {
           const b2 = await modalAbwarten(page, 12);
           if (b2) {
-            const r2 = await modalAntworten(page, zurueckMotiv, { titelMuss: /Annahme korrigieren/i });
+            const r2 = await modalAntworten(page, zurueckMotiv,
+              { titelMuss: /Annahme korrigieren/i, anker: "material-annahme-korrigieren", g });
             if (r2.ok) {
               for (let i = 0; i < 40; i++) {
                 await warten(500);

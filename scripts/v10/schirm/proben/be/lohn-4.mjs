@@ -136,9 +136,29 @@ import { naviZu } from "../_a9-navi.mjs";
  *  pupitre est d agir sur octobre chaque fois que le choix existe. */
 const ZIEL_MONAT = "2026-10";
 
+/** LA MARQUE DE CE LOT, ET POURQUOI ELLE EST PORTEE PAR CHAQUE MOTIF.
+ *
+ *  Les boites de confirmation des gestes destructeurs exigent desormais un
+ *  MOTIF OBLIGATOIRE (`eingabe.pflicht`, Bestaetigen.jsx l.46 : le bouton
+ *  reste ferme tant que `freitext.trim()` est vide). Ce champ n est pas une
+ *  formalite a franchir : c est une TRACE. Ce que la recette y ecrit se relit
+ *  ensuite dans le Verlauf et sur les cartes, et un tour suivant reconnait SON
+ *  propre geste au lieu d en poser un second — l idempotence que ces lots
+ *  viennent de recevoir se prouve par ce texte-la.
+ *
+ *  La marque porte donc trois choses, et rien qui se traduise : le lot
+ *  (BE2609 / lohn-4), l ANCRE du document jouee au moment du geste, et le JOUR
+ *  joue par la campagne (l horloge de test est posee au 07.10.2026). */
+const BE_MARKE = "BE2609 · bloc BE · lot lohn-4";
+const SPIELTAG = "2026-10-07";
+
 /** Le motif que les portes de ce module exigent. Il nomme le lauf : un
  *  Verlauf relu dans six mois doit dire QUI a ecrit et POURQUOI. */
-const GRUND = "VT2609 · bloc BE · lot lohn-4 — Nachweis der Funktion an der Oberfläche";
+const GRUND = `${BE_MARKE} · ${SPIELTAG} — Nachweis der Funktion an der Oberfläche (VT2609)`;
+
+/** Le motif d UN geste, marque par l ancre qui le joue. */
+const grundMarke = (anker) =>
+  `${BE_MARKE} · ${anker} · ${SPIELTAG} — Nachweis der Funktion an der Oberfläche (VT2609)`;
 
 /** Relit la page jusqu a ce que `fn` rende quelque chose de vrai, ou jusqu au
  *  cap. Une navigation en cours tue un evaluate (« Execution context was
@@ -226,11 +246,35 @@ async function neuerToast(page, marke, sekunden = 20) {
 /** La boite de la maison (components/Bestaetigen.jsx), ouverte par `frage()`.
  *
  *  ELLE PORTE JUSQU A DEUX CHAMPS, ET ILS ONT LA MEME CLASSE. Le mot de
- *  securite (`wort`, « SCHLIESSEN ») et le texte libre (`eingabe`) sont tous
- *  les deux des `.frage-voll` ; seul le bloc du MOT porte un `<b>` dans son
- *  `.frage-lbl` — c est lui qui dit quel mot taper. On distingue donc par la
- *  structure, jamais par un libelle traduit, et on rend CE QU ON A LU dans la
- *  boite : un geste qui passe par une question ne se prouve pas sans elle.
+ *  securite (`wort`, « SCHLIESSEN ») et le MOTIF libre (`eingabe`) sont tous
+ *  les deux des `.inp.frage-voll`, dans deux `.frage-blk` voisins. Le motif
+ *  vient TOUJOURS avant le mot dans le DOM (Bestaetigen.jsx l.98-126), mais
+ *  l ordre seul ne suffit pas quand un seul des deux est la.
+ *
+ *  LE DISCRIMINATEUR EST STRUCTUREL, ET IL NE DEPEND D AUCUNE LANGUE :
+ *    · `textarea.inp.frage-voll`                        → le MOTIF
+ *      (c est `eingabe.mehrzeilig`, l.104-108) ;
+ *    · `input.inp.frage-voll` SANS autocapitalize       → le MOTIF
+ *      (`eingabe` d une ligne, l.109-112) ;
+ *    · `input.inp.frage-voll` AVEC autocapitalize="characters" → le MOT
+ *      (l.120-124, avec autocomplete="off" et spellcheck="false").
+ *  L ancien discriminateur — « le bloc du MOT porte un `<b>` dans son
+ *  `.frage-lbl` » — tenait par accident : `labelZusatz()` ne rend qu une
+ *  CHAINE (« * » ou « (optional) »), jamais un element. Il suffisait qu un
+ *  appelant passe un `eingabe.label` contenant du gras pour que la marque du
+ *  lot parte dans le champ du mot et le mot dans celui du motif : deux champs
+ *  remplis, bouton ferme, et un rouge qui n aurait nomme ni l un ni l autre.
+ *
+ *  LE MOT SE LIT DANS LE `placeholder`, PAS DANS LE LIBELLE. Bestaetigen.jsx
+ *  l.124 ecrit `placeholder={wort}` : c est le mot EXACT, il ne passe par
+ *  aucun `tt()`. Le `<b>` du libelle ne sert plus que de repli.
+ *
+ *  ON NE CONTOURNE JAMAIS LE CHAMP. Si le bouton reste ferme APRES qu on a
+ *  rempli tout ce que la boite demande, c est un FAIT et il se dit : on rend
+ *  le `title` du bouton ferme (Bestaetigen.jsx l.146-149) ET la liste des
+ *  champs restes vides, nommes par leur role et leur libelle. On ne clique pas
+ *  un bouton `disabled`, et on n appelle pas la porte du magasin par-dessus
+ *  l ecran.
  *
  *  ON LIT AVANT DE CONFIRMER, JAMAIS APRES. `pruefen(boite)` recoit ce qui a
  *  ete lu et rend un motif quand la boite ne nomme pas la cible attendue ; on
@@ -242,20 +286,36 @@ async function frageBestaetigen(page, grund = null, sekunden = 10, pruefen = nul
     const b = document.querySelector(".modal-bg .modal.frage-box") || document.querySelector(".frage-box");
     if (!b) return null;
     const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-    const bloecke = [...b.querySelectorAll(".frage-blk")].map((k) => {
+    // Le discriminateur structurel, sans un mot de langue (voir l en-tete).
+    const rolleVon = (f) => (f.tagName === "TEXTAREA" ? "grund"
+      : String(f.getAttribute("autocapitalize") || "").toLowerCase() === "characters" ? "wort" : "grund");
+    const bloecke = [...b.querySelectorAll(".frage-blk")].map((k, platz) => {
       const lab = k.querySelector(".frage-lbl");
       const fett = lab ? lab.querySelector("b") : null;
+      const f = k.querySelector(".frage-voll");
       return {
+        platz,
         wort: fett ? n(fett.innerText) : null,
-        feld: !!k.querySelector(".frage-voll"),
+        feld: !!f,
+        art: f ? f.tagName.toLowerCase() : null,
+        rolle: f ? rolleVon(f) : null,
+        // `placeholder={wort}` (l.124) : le mot exact, hors `tt()`.
+        platzhalter: f ? String(f.getAttribute("placeholder") || "") : null,
+        pflicht_stern: lab ? /\*/.test(n(lab.innerText)) : false,
         label: lab ? n(lab.innerText).slice(0, 120) : null,
       };
     });
+    const knopf = b.querySelector(".m-actions button.btn-prim");
     return {
       titel: n((b.querySelector(".modal-h") || {}).innerText).slice(0, 180),
       text: n((b.querySelector(".frage-t") || {}).innerText).slice(0, 240),
       details: n((b.querySelector(".frage-det") || {}).innerText).slice(0, 320),
       bloecke,
+      // Ce que la boite EXIGE, mesure avant la moindre frappe.
+      grundfeld: bloecke.some((x) => x.rolle === "grund"),
+      wortfeld: bloecke.some((x) => x.rolle === "wort"),
+      ok_zu_vor_eingabe: !!(knopf && knopf.disabled),
+      ok_titel_vor_eingabe: knopf ? String(knopf.getAttribute("title") || "") : null,
     };
   }, null, sekunden);
   if (!offen) return { boite: null, valide: false, grund: "aucune boite frage() ne s est ouverte" };
@@ -275,40 +335,95 @@ async function frageBestaetigen(page, grund = null, sekunden = 10, pruefen = nul
       boite_reste: reste, grund: einwand };
   }
 
-  // Le mot d abord (il debloque le bouton), le texte libre ensuite.
-  await page.evaluate((g) => {
+  // ON REMPLIT TOUT CE QUE LA BOITE DEMANDE, DANS L ORDRE DU DOM (le motif
+  // avant le mot), et on RELIT chaque champ apres la frappe. Ces champs sont
+  // CONTROLES par React : poser `.value` ne suffit pas, il faut le setter
+  // natif du prototype puis un `input` qui bouillonne — c est le geste de
+  // `feldSetzen` (scripts/v10/schirm/proben/_rz-el-gemeinsam.mjs l.177-200).
+  const felder = await page.evaluate((g) => {
+    const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
     const setz = (el, v) => {
       const proto = el.tagName === "TEXTAREA" ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
       const setter = Object.getOwnPropertyDescriptor(proto, "value").set;
+      el.scrollIntoView({ block: "center", behavior: "instant" });
       el.focus(); setter.call(el, String(v));
       el.dispatchEvent(new Event("input", { bubbles: true }));
       el.dispatchEvent(new Event("change", { bubbles: true }));
     };
+    const rolleVon = (f) => (f.tagName === "TEXTAREA" ? "grund"
+      : String(f.getAttribute("autocapitalize") || "").toLowerCase() === "characters" ? "wort" : "grund");
     const b = document.querySelector(".modal-bg .modal.frage-box") || document.querySelector(".frage-box");
-    if (!b) return;
+    if (!b) return [];
+    const aus = [];
     for (const k of b.querySelectorAll(".frage-blk")) {
       const f = k.querySelector(".frage-voll");
       if (!f) continue;
+      const rolle = rolleVon(f);
       const lab = k.querySelector(".frage-lbl");
       const fett = lab ? lab.querySelector("b") : null;
-      setz(f, fett ? String(fett.innerText || "").replace(/\s+/g, " ").trim() : String(g || ""));
+      // Le MOT vient du `placeholder` (le mot lui-meme) ; le `<b>` du libelle
+      // n est qu un repli. Le MOTIF recoit la marque du lot.
+      const wert = rolle === "wort"
+        ? (String(f.getAttribute("placeholder") || "") || (fett ? n(fett.innerText) : ""))
+        : String(g || "");
+      setz(f, wert);
+      aus.push({ rolle, art: f.tagName.toLowerCase(),
+        geschrieben: String(wert).slice(0, 160),
+        gelesen: String(f.value || "").slice(0, 160) });
     }
+    return aus;
   }, grund || GRUND);
   await warten(500);
 
   // Le bouton de droite porte un libelle traduit ; sa PLACE et sa classe ne
-  // le sont pas. Un bouton ferme n est jamais « clique » : il dit pourquoi
-  // dans son `title` (Bestaetigen.jsx l.145-150), et on le rapporte.
+  // le sont pas. UN BOUTON FERME N EST JAMAIS « CLIQUE » : il dit pourquoi
+  // dans son `title` (Bestaetigen.jsx l.146-149), et on rapporte EN PLUS les
+  // champs restes vides apres la frappe — « le bouton est ferme » sans dire
+  // quel champ manque est un rouge qui n aide personne.
   const valide = await page.evaluate(() => {
-    const b = document.querySelector(".modal-bg .m-actions button.btn-prim")
-      || document.querySelector(".frage-box .m-actions button.btn-prim");
-    if (!b) return { ok: false, grund: "aucun bouton .btn-prim dans la boite frage()" };
-    if (b.disabled) return { ok: false, grund: `bouton ferme : ${b.getAttribute("title") || "sans motif"}` };
-    b.click(); return { ok: true };
+    const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+    const b = document.querySelector(".modal-bg .modal.frage-box") || document.querySelector(".frage-box");
+    const knopf = b && b.querySelector(".m-actions button.btn-prim");
+    if (!knopf) return { ok: false, grund: "aucun bouton .btn-prim dans la boite frage()" };
+    if (knopf.disabled) {
+      const rolleVon = (f) => (f.tagName === "TEXTAREA" ? "grund"
+        : String(f.getAttribute("autocapitalize") || "").toLowerCase() === "characters" ? "wort" : "grund");
+      const leer = [...b.querySelectorAll(".frage-blk")].map((k) => {
+        const f = k.querySelector(".frage-voll");
+        if (!f || String(f.value || "").trim()) return null;
+        const lab = k.querySelector(".frage-lbl");
+        return `${rolleVon(f)} (${f.tagName.toLowerCase()}.frage-voll, libelle « ${lab ? n(lab.innerText).slice(0, 70) : "—"} »)`;
+      }).filter(Boolean);
+      return { ok: false, leer,
+        grund: `le bouton de validation (.m-actions button.btn-prim) est reste FERME apres remplissage — son titre : `
+          + `« ${knopf.getAttribute("title") || "sans motif"} »`
+          + (leer.length
+            ? ` ; champ(s) reste(s) vide(s) : ${leer.join(" ; ")}`
+            : " ; tous les champs de la boite portent pourtant une valeur relue") };
+    }
+    knopf.click(); return { ok: true };
   });
   await warten(700);
   const reste = await page.evaluate(() => !!document.querySelector(".modal-bg"));
-  return { boite: offen, valide: !!valide.ok, grund: valide.ok ? "" : valide.grund, boite_reste: reste };
+  return { boite: offen, felder, valide: !!valide.ok, leere_felder: valide.leer || null,
+    grund: valide.ok ? "" : valide.grund, boite_reste: reste };
+}
+
+/** LA BOITE QUI PEUT NE PAS ETRE LA — le cas dangereux de la bascule du motif
+ *  obligatoire. Certains gestes de ce lot ecrivent encore DIRECTEMENT, sans
+ *  question : la reouverture du mois de BUREAU le dit en toutes lettres
+ *  (BueroTab.jsx l.703-711, « celle du BUREAU part toujours au premier clic,
+ *  gardée par le seul motif non vide »). Le jour ou une question s y ajoute,
+ *  une recette qui ne repond a aucune boite reste PLANTEE devant elle et rend
+ *  un rouge qui accuse l ecran de n avoir rien fait.
+ *
+ *  On SONDE donc brievement, et on ne conclut RIEN quand il n y a rien :
+ *  `null` veut dire « aucune boite ne s est ouverte », jamais « echec ». */
+async function frageFallsOffen(page, grund, sekunden = 3) {
+  const da = await abwarten(page, () => (document.querySelector(".modal-bg .modal.frage-box")
+    || document.querySelector(".frage-box") ? { da: true } : null), null, sekunden);
+  if (!da) return null;
+  return frageBestaetigen(page, grund, 3);
 }
 
 /** Atteindre un ecran du menu lateral. `naviZu` conclut sur l EGALITE du
@@ -608,7 +723,7 @@ async function monateScannen(page, { max = 8, kap = 12 } = {}) {
  *  panneau qui repasse a 📋. Il sert DEUX fois — comme fonction a prouver, et
  *  comme remise en etat des deux ancres de clôture, qui defont ainsi leur
  *  propre ouvrage dans leur propre execution (⑥). */
-async function abschlussOeffnenSpielen(page, monat, grundText) {
+async function abschlussOeffnenSpielen(page, monat, grundText, anker = "lohn-abschluss-oeffnen") {
   const schritte = {};
   const vorher = await abschlussPanel(page);
   schritte.vorher = vorher;
@@ -644,8 +759,9 @@ async function abschlussOeffnenSpielen(page, monat, grundText) {
   if (!(await abschlussKlick(page, "oeffnen-ok"))) {
     return { ok: false, schritte, grund: "le bouton « Öffnen » est reste ferme alors que le motif venait d etre saisi" };
   }
-  const boite = await frageBestaetigen(page);
+  const boite = await frageBestaetigen(page, grundMarke(anker));
   schritte.frage = boite.boite;
+  schritte.frage_felder = boite.felder;
   if (!boite.boite) {
     return { ok: false, schritte,
       grund: "rouvrir un mois de paie n a ouvert AUCUNE boite frage() : la question du 05.09 (S79, MonatsAbschluss.jsx l.218-225) n est plus posee" };
@@ -1055,11 +1171,11 @@ export const GESTE = {
         b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return true;
       });
       if (!geklickt) return { ok: false, grund: "le bouton « 🔒 Monat schließen » etait relu et n a pas pu etre clique" };
-      const boite = await frageBestaetigen(page);
+      const boite = await frageBestaetigen(page, grundMarke("lohn-buero-abschluss"));
       if (!boite.boite) {
         return { ok: false, grund: "fermer le mois de bureau n a ouvert AUCUNE boite frage() : le mot « SCHLIESSEN » n est plus demande (BueroTab.jsx l.722-735)" };
       }
-      if (!boite.valide) return { ok: false, grund: `la boite « Büro-Monat schließen? » n a pas pu etre confirmee : ${boite.grund}`, boite: boite.boite };
+      if (!boite.valide) return { ok: false, grund: `la boite « Büro-Monat schließen? » n a pas pu etre confirmee : ${boite.grund}`, boite: boite.boite, felder: boite.felder };
       const zu = await abwartenOderRefus(page, () => {
         const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
         const sec = [...document.querySelectorAll("section.sec")]
@@ -1101,7 +1217,9 @@ export const GESTE = {
         const t = sec && sec.querySelector(".uk-karte textarea.inp.ta");
         if (!t) return null;
         const setter = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, "value").set;
-        t.focus(); setter.call(t, "VT2609 · bloc BE · lot lohn-4 — Büro-Monat wieder geöffnet, Funktionsnachweis");
+        // La marque du lot, telle que `grundMarke()` la compose — ecrite en
+        // clair parce qu un `page.evaluate` ne voit pas les closures du module.
+        t.focus(); setter.call(t, "BE2609 · bloc BE · lot lohn-4 · lohn-buero-abschluss · 2026-10-07 — Büro-Monat wieder geöffnet, Funktionsnachweis (VT2609)");
         t.dispatchEvent(new Event("input", { bubbles: true }));
         t.dispatchEvent(new Event("change", { bubbles: true }));
         return { da: true };
@@ -1120,6 +1238,14 @@ export const GESTE = {
         b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return { ok: true };
       });
       if (!ok.ok) return { ok: false, grund: ok.grund };
+      // CE GESTE ECRIT DIRECTEMENT AUJOURD HUI (BueroTab.jsx l.703-711). Si la
+      // maison lui donne une question, on y repond au lieu de rester plante
+      // devant elle pendant 45 s et d accuser l ecran.
+      const frage = await frageFallsOffen(page, grundMarke("lohn-buero-abschluss · Monat wieder öffnen"));
+      if (frage && !frage.valide) {
+        return { ok: false, frage: frage.boite, felder: frage.felder,
+          grund: `la reouverture du mois de bureau a ouvert une boite de confirmation qui n a pas pu etre validee : ${frage.grund}` };
+      }
       const offen = await abwartenOderRefus(page, () => {
         const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
         const sec = [...document.querySelectorAll("section.sec")]
@@ -1308,7 +1434,7 @@ export const GESTE = {
     // ON LIT LA QUESTION AVANT DE LA CONFIRMER. `frage()` NOMME l homme et le
     // montant qui va reellement partir (`${a.name} · ${euro(...)}`,
     // LohnabzuegeTab.jsx l.340) : c est la DERNIERE porte avant l irreversible.
-    const boite = await frageBestaetigen(page, null, 10, (b) => {
+    const boite = await frageBestaetigen(page, grundMarke("lohn-abzuege-vorschuss"), 10, (b) => {
       const txt = String((b && b.text) || "");
       if (!txt) return `la boite « Vom Lohn abziehen? » ne porte aucun texte : impossible de verifier qu elle vise « ${ziel.name} »`;
       if (!txt.includes(ziel.name)) return `la boite nomme « ${txt} » et non « ${ziel.name} » : le clic est tombe sur une AUTRE ligne (la table s est retriee) — on abandonne`;
@@ -1320,6 +1446,7 @@ export const GESTE = {
       return null;
     });
     lu.frage = boite.boite;
+    lu.frage_felder = boite.felder;
     if (!boite.boite) {
       return { statut: "FAIL", lu,
         grund: "couper un salaire n a ouvert AUCUNE boite « Vom Lohn abziehen? » : la regle (1) de Wilfrid du 04.09 (LohnabzuegeTab.jsx l.336-349) n est plus tenue" };
@@ -1606,13 +1733,14 @@ export const GESTE = {
     if (!klick.ok) return { statut: "FAIL", lu, grund: `le bouton « 💶 Abzug bestätigen » de « ${ja.name} » n a pas pu etre clique : ${klick.grund}` };
     // La boite NOMME l homme, le montant et le motif (LohnabzuegeTab.jsx
     // l.84) : on le verifie AVANT de confirmer, jamais apres.
-    const boite = await frageBestaetigen(page, null, 10, (b) => {
+    const boite = await frageBestaetigen(page, grundMarke("lohn-abzuege-kraftstoff-decide"), 10, (b) => {
       const txt = String((b && b.text) || "");
       if (!txt) return `la boite « Abzug vom Lohn bestätigen? » ne porte aucun texte : impossible de verifier qu elle vise « ${ja.name} »`;
       if (!txt.includes(ja.name)) return `la boite nomme « ${txt} » et non « ${ja.name} » : le clic est tombe sur une AUTRE ligne — on abandonne`;
       return null;
     });
     lu.entscheidungen[0].frage = boite.boite;
+    lu.entscheidungen[0].frage_felder = boite.felder;
     if (!boite.boite) {
       return { statut: "FAIL", lu,
         grund: "confirmer une retenue sur salaire n a ouvert AUCUNE boite « Abzug vom Lohn bestätigen? » : la regle (1) du 04.09 (LohnabzuegeTab.jsx l.81-88) n est plus tenue" };
@@ -1857,8 +1985,9 @@ export const GESTE = {
     if (!(await abschlussKlick(page, "bereit"))) {
       return { statut: "FAIL", lu, grund: "le bouton « 🔒 Monat schließen » etait relu et n a pas pu etre clique" };
     }
-    const boite = await frageBestaetigen(page);
+    const boite = await frageBestaetigen(page, grundMarke("lohn-abschluss-schliessen"));
     lu.frage = boite.boite;
+    lu.frage_felder = boite.felder;
     if (!boite.boite) {
       return { statut: "FAIL", lu,
         grund: "fermer un mois de paie n a ouvert AUCUNE boite frage() : le mot « SCHLIESSEN » n est plus demande (MonatsAbschluss.jsx l.171-186)" };
@@ -1897,7 +2026,8 @@ export const GESTE = {
 
     const fertig = async (statut, grund) => {
       const auf = await abschlussOeffnenSpielen(page, ziel.monat,
-        `${GRUND} — Monat ${ziel.monat} nach dem Funktionsnachweis wieder geöffnet`);
+        `${GRUND} — Monat ${ziel.monat} nach dem Funktionsnachweis wieder geöffnet`,
+        "lohn-abschluss-schliessen · Rückbau");
       lu.wieder_geoeffnet = auf;
       if (auf.ok) {
         zuVergessen(ziel.monat);
@@ -1975,8 +2105,9 @@ export const GESTE = {
     if (!(await abschlussKlick(page, "trotzdem"))) {
       return { statut: "FAIL", lu, grund: "le bouton « 🔒 Trotzdem schließen » etait relu et n a pas pu etre clique" };
     }
-    const boite = await frageBestaetigen(page);
+    const boite = await frageBestaetigen(page, grundMarke("lohn-abschluss-erzwungen"));
     lu.frage = boite.boite;
+    lu.frage_felder = boite.felder;
     if (!boite.boite) {
       return { statut: "FAIL", lu,
         grund: "fermer malgre des points ouverts n a ouvert AUCUNE boite frage() : le choix n est plus fait les yeux ouverts (MonatsAbschluss.jsx l.171-186)" };
@@ -2027,7 +2158,8 @@ export const GESTE = {
 
     const fertig = async (statut, grund) => {
       const auf = await abschlussOeffnenSpielen(page, ziel.monat,
-        `${GRUND} — Monat ${ziel.monat} nach dem Nachweis der erzwungenen Schließung wieder geöffnet`);
+        `${GRUND} — Monat ${ziel.monat} nach dem Nachweis der erzwungenen Schließung wieder geöffnet`,
+        "lohn-abschluss-erzwungen · Rückbau");
       lu.wieder_geoeffnet = auf;
       if (auf.ok) {
         zuVergessen(ziel.monat);
@@ -2139,7 +2271,8 @@ export const GESTE = {
       if (!(await abschlussKlick(page, wahl))) {
         return { statut: "FAIL", lu, grund: `le bouton de clôture (« ${wahl} ») etait relu et n a pas pu etre clique sur ${kandidat.monat}` };
       }
-      const b0 = await frageBestaetigen(page);
+      const b0 = await frageBestaetigen(page, grundMarke("lohn-abschluss-oeffnen · Vorbedingung"));
+      lu.frage_vorbedingung_felder = b0.felder;
       if (!b0.boite) return { statut: "FAIL", lu, grund: "la clôture de precondition n a ouvert AUCUNE boite frage()" };
       if (!b0.valide) return { statut: "FAIL", lu, grund: `la clôture de precondition n a pas pu etre confirmee : ${b0.grund}` };
       const zu0 = await abwartenOderRefus(page, () => {
@@ -2172,10 +2305,12 @@ export const GESTE = {
       lu.monat_gestellt = gestellt;
       if (!gestellt.ok) return { statut: "FAIL", lu, grund: `le mois ${ziel.monat} a ete lu au balayage et n a pas pu etre rappele : ${gestellt.grund}` };
     }
-    const auf = await abschlussOeffnenSpielen(page, ziel.monat, `${GRUND} — Monat ${ziel.monat} wieder geöffnet`);
+    const auf = await abschlussOeffnenSpielen(page, ziel.monat, `${GRUND} — Monat ${ziel.monat} wieder geöffnet`,
+      "lohn-abschluss-oeffnen");
     lu.vorher = auf.schritte.vorher;
     lu.ohne_grund = auf.schritte.ohne_grund || null;
     lu.frage = auf.schritte.frage || null;
+    lu.frage_felder = auf.schritte.frage_felder || null;
     lu.frage_nennt_grund = auf.schritte.frage_nennt_grund || false;
     lu.toasts = auf.schritte.toasts || [];
     if (!auf.ok) {

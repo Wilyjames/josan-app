@@ -116,6 +116,22 @@
 //     — au pire un BLOCKED — et aucun motif n ecrit « plus aucune ecriture
 //     dont X puisse dependre ». La fenetre de calme exigee est passee de 8 s a
 //     25 s pour qu une simple lecture lente ne la declenche pas.
+//
+// 10. LE MOTIF OBLIGATOIRE DES GESTES DESTRUCTEURS (bascule du 23.09).
+//     Les boites de danger de la maison exigent desormais un motif, et le
+//     bouton de confirmation reste FERME sans lui (Bestaetigen.jsx :
+//     `textOk = !eingabe.pflicht || !!freitext.trim()`, et `frei` exige textOk
+//     ET `wortStimmt`). Une seule porte de ce fichier repond aux boites —
+//     `boxOkFuer` — et c est elle, et elle seule, qui remplit : le MOTIF quand
+//     la boite en porte un, puis le MOT quand elle en garde un en plus, puis
+//     confirme. Elle ne CONTOURNE jamais le champ : un bouton encore ferme
+//     apres cela sort en FAIL/BLOCKED qui NOMME le champ reste vide et le titre
+//     du bouton ferme. Et ce que le motif porte n est pas une phrase de
+//     remplissage : c est la marque du lot, l ancre du geste, le jour joue et
+//     le tampon du lancement (`motivMarke`), pour que chaque geste destructeur
+//     de cette recette se retrouve ensuite dans le Verlauf et sur les cartes —
+//     l idempotence que ces lots viennent de recevoir s en sert pour reconnaitre
+//     SON propre geste au lieu d en poser un second.
 // ============================================================
 import {
   warten, maName, DATENSATZ, schreibungenAbwarten,
@@ -148,6 +164,23 @@ const REST_ORG = ` · CE QUI RESTE POSE : l Organisation de la tache « ${NOM_OR
 const NOM_PRUEF = `BE-GF Pruefung ${LAUF}`;
 // Le jour du lauf BE : l horloge de la page y est posee par le lanceur.
 const TAG_ISO = "2026-10-07";
+
+/** LA MARQUE DU LOT DANS LE MOTIF D UN GESTE DESTRUCTEUR, et pourquoi ce
+ *  champ obligatoire est un GAIN et non une corvee.
+ *
+ *  Depuis la bascule du 23.09, les boites de confirmation des gestes
+ *  destructeurs exigent un motif (Bestaetigen.jsx, `eingabe.pflicht` :
+ *  `textOk = !eingabe.pflicht || !!freitext.trim()`, et `frei` exige textOk).
+ *  Ce texte remonte tel quel a la porte (`onOk(freitext)`) et se retrouve
+ *  ensuite dans le Verlauf et sur les cartes. Y ecrire la marque du lot, son
+ *  ancre et le jour joue donne a chaque geste destructeur de cette recette une
+ *  TRACE RELISIBLE : au tour suivant, le lot reconnait SON propre geste au lieu
+ *  d en poser un second — c est exactement l idempotence que ces lots viennent
+ *  de recevoir. Le tampon du lancement (LAUF) distingue en plus deux passages
+ *  du meme jour. */
+const MARKE = "BE-GF";
+const motivMarke = (anker, was) => `${MARKE} · ${anker} · ${TAG_ISO} · Lauf ${LAUF}`
+  + (was ? ` — ${was}` : "");
 
 // ------------------------------------------------------------
 //  Les outils de ce lot. Tout ce qui lit vise une classe, jamais un mot.
@@ -445,32 +478,105 @@ const zuMeineAufgaben = (page, o) => zumSchirm(page, o, "MEINE AUFGABEN", "Meine
 const zuAlleAufgaben = (page, o) => zumSchirm(page, o, "KOORDINATION", "Alle Aufgaben", "todosall");
 const zuUeberwachung = (page, o) => zumSchirm(page, o, "KOORDINATION", "Überwachung", "ueberwachung");
 
+// ------------------------------------------------------------
+//  DEUX CHAMPS SOUS LA MEME CLASSE, ET LE SEUL DISCRIMINATEUR QUI NE PARLE
+//  AUCUNE LANGUE.
+//
+//  Bestaetigen.jsx rend DEUX blocs `.frage-blk` qui portent tous deux un
+//  `.inp.frage-voll` :
+//    · le MOTIF (`eingabe`) — un `textarea.inp.frage-voll` quand
+//      `eingabe.mehrzeilig`, sinon un `input.inp.frage-voll` ; son aria-label
+//      est le libelle TRADUIT, donc inutilisable comme ancre ;
+//    · le MOT (`wort`) — toujours un `input.inp.frage-voll`, avec
+//      `autoCapitalize="characters"`, `autoComplete="off"`,
+//      `spellCheck="false"` et `placeholder={wort}`.
+//  Dans le DOM, le bloc du motif vient TOUJOURS avant celui du mot.
+//
+//  Le discriminateur tenu partout dans ce fichier : le champ du MOT est le
+//  seul `input` avec `autocapitalize="characters"` ; le champ du MOTIF est un
+//  `textarea`, ou un `input` SANS cet attribut. Rien la-dedans ne depend des
+//  six langues de la maison (de, tr, fr, en, ro, pl).
+//
+//  Confondre les deux ne ferait pas un rouge franc : ecrire le motif dans le
+//  champ du mot laisse `wortStimmt` faux (src/lib/frage.js) et le bouton
+//  FERME, et la recette accuserait alors la fonction d un blocage qu elle
+//  aurait fabrique elle-meme.
+// ------------------------------------------------------------
+
 /** Ce que la boite de la maison a sous les yeux (Bestaetigen.jsx). */
 const boxLesen = (page) => page.evaluate(() => {
   const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
   const m = document.querySelector(".modal-bg .modal.frage-box");
   if (!m) return null;
   const ok = m.querySelector(".m-actions .btn-prim");
+  const felder = [...m.querySelectorAll(".frage-voll")];
+  const istWort = (el) => el.tagName !== "TEXTAREA"
+    && String(el.getAttribute("autocapitalize") || "").toLowerCase() === "characters";
+  const wortFeld = felder.find(istWort) || null;
+  const motivFeld = felder.find((el) => !istWort(el)) || null;
   return {
     kopf: n((m.querySelector(".modal-h") || {}).innerText),
     text: n((m.querySelector(".frage-t") || {}).innerText),
     details: n((m.querySelector(".frage-det") || {}).innerText),
     okLabel: n((ok || {}).innerText),
     okFrei: !!ok && !ok.disabled,
-    hatEingabe: !!m.querySelector(".frage-voll"),
+    // Le TITRE du bouton ferme nomme CE QUI MANQUE (Bestaetigen.jsx : soit le
+    // mot a saisir, soit « Bitte das Pflichtfeld ausfüllen »). Il est traduit,
+    // donc cite au motif comme un fait, jamais compare a une chaine.
+    okTitel: ok ? (ok.getAttribute("title") || null) : null,
+    // `hatEingabe` garde son sens historique : LE CHAMP DU MOTIF, jamais celui
+    // du mot. Les gestes qui jugeaient la clause Pflicht sur lui restent justes.
+    hatEingabe: !!motivFeld,
+    motivMehrzeilig: !!motivFeld && motivFeld.tagName === "TEXTAREA",
+    motivLabel: motivFeld ? (motivFeld.getAttribute("aria-label") || null) : null,
+    motivWert: motivFeld ? String(motivFeld.value || "") : null,
+    hatWort: !!wortFeld,
+    // Le mot exige est le `placeholder` du champ (Bestaetigen.jsx :
+    // `placeholder={wort}`) — la seule place ou il se lise sans traduction.
+    wort: wortFeld ? (wortFeld.getAttribute("placeholder") || null) : null,
+    wortWert: wortFeld ? String(wortFeld.value || "") : null,
+    felder: felder.length,
   };
 });
 
-/** Pose le texte du champ obligatoire de la boite (input OU textarea). */
+/** Pose le texte dans le champ du MOTIF (input OU textarea), jamais dans celui
+ *  du mot. Ces champs sont CONTROLES par React : poser `.value` ne suffit pas,
+ *  il faut le setter natif du prototype puis un `input` qui bouillonne — meme
+ *  geste que `feldSetzen` de scripts/v10/schirm/proben/_rz-el-gemeinsam.mjs. */
 const boxEingabe = (page, wert) => page.evaluate((w) => {
-  const el = document.querySelector(".modal-bg .modal.frage-box .frage-voll");
+  const m = document.querySelector(".modal-bg .modal.frage-box");
+  if (!m) return false;
+  const felder = [...m.querySelectorAll(".frage-voll")];
+  const istWort = (el) => el.tagName !== "TEXTAREA"
+    && String(el.getAttribute("autocapitalize") || "").toLowerCase() === "characters";
+  const el = felder.find((x) => !istWort(x));
   if (!el) return false;
   const proto = el.tagName === "TEXTAREA" ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
+  el.focus();
   Object.getOwnPropertyDescriptor(proto, "value").set.call(el, String(w));
   el.dispatchEvent(new Event("input", { bubbles: true }));
   el.dispatchEvent(new Event("change", { bubbles: true }));
   return true;
 }, wert);
+
+/** Recopie dans le champ du MOT le mot que la boite exige (son `placeholder`).
+ *  On ne devine aucun mot : s il n est pas lisible, on le dit et on renonce —
+ *  `wortStimmt` (src/lib/frage.js) compare a la casse et aux espaces pres, mais
+ *  pas aux accents, et un mot invente laisserait le bouton ferme. */
+const boxWort = (page) => page.evaluate(() => {
+  const m = document.querySelector(".modal-bg .modal.frage-box");
+  if (!m) return { ok: false, grund: "la boite a disparu avant la saisie du mot" };
+  const el = [...m.querySelectorAll(".frage-voll")].find((x) => x.tagName !== "TEXTAREA"
+    && String(x.getAttribute("autocapitalize") || "").toLowerCase() === "characters");
+  if (!el) return { ok: false, grund: "aucun champ de mot (input.frage-voll[autocapitalize=characters]) dans la boite" };
+  const wort = el.getAttribute("placeholder") || "";
+  if (!wort.trim()) return { ok: false, grund: "le champ du mot ne porte aucun placeholder : le mot exige n est lisible nulle part sans passer par un libelle traduit" };
+  el.focus();
+  Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set.call(el, wort);
+  el.dispatchEvent(new Event("input", { bubbles: true }));
+  el.dispatchEvent(new Event("change", { bubbles: true }));
+  return { ok: true, wort };
+});
 
 /** Confirme la boite. Rend false si le bouton reste ferme (champ Pflicht vide). */
 const boxOk = (page) => page.evaluate(() => {
@@ -506,7 +612,7 @@ const boxNennt = (b, titel) => !!b && !!titel
  *  a la lettre — on ne tranche jamais au nom d un objet trouve dans le monde.
  *  Rend { ok, grund, box, fremd } ; `fremd` distingue « ce n etait pas la
  *  notre » (BLOCKED) de « le bouton etait ferme » (FAIL). */
-async function boxOkFuer(page, titel, { eingabe = null } = {}) {
+async function boxOkFuer(page, titel, { eingabe = null, anker = "" } = {}) {
   const b = await boxLesen(page);
   if (!b) return { ok: false, box: null, grund: "aucune boite (.modal.frage-box) n est ouverte a confirmer" };
   if (!boxNennt(b, titel)) {
@@ -514,17 +620,63 @@ async function boxOkFuer(page, titel, { eingabe = null } = {}) {
     return { ok: false, fremd: true, box: b,
       grund: `une boite ETRANGERE est ouverte — en-tete « ${b.kopf} », texte « ${b.text} » : elle ne nomme pas « ${titel} ». Elle a ete refermee par le bouton gris, rien n a ete confirme` };
   }
-  if (eingabe != null && b.hatEingabe) {
-    if (!(await boxEingabe(page, eingabe))) {
-      await boxAbbrechen(page).catch(() => {});
-      return { ok: false, box: b, grund: "le champ obligatoire de la boite n a pas accepte de valeur" };
+
+  // 1. LE MOTIF. Depuis le 23.09 il est obligatoire sur la plupart des boites
+  //    de danger, et le bouton reste ferme sans lui. On le pose systematiquement
+  //    des que la boite en porte un, avec la marque du lot : ce champ devient
+  //    ainsi la trace du geste dans le Verlauf. Un motif deja saisi par
+  //    l appelant (chefin-bericht-wiederherstellen pose le sien pour prouver
+  //    d abord que le bouton etait ferme) n est JAMAIS ecrase.
+  const gefuellt = { motiv: null, wort: null };
+  if (b.hatEingabe) {
+    const schon = String(b.motivWert || "").trim();
+    if (schon) {
+      gefuellt.motiv = schon;
+    } else {
+      const motiv = eingabe != null ? eingabe : motivMarke(anker || titel);
+      if (!(await boxEingabe(page, motiv))) {
+        await boxAbbrechen(page).catch(() => {});
+        return { ok: false, box: b,
+          grund: `le champ du motif de la boite (« ${b.motivLabel || "?"} », ${b.motivMehrzeilig ? "textarea" : "input"}.frage-voll) n a pas accepte de valeur` };
+      }
+      gefuellt.motiv = motiv;
+      await warten(300);
     }
+  }
+
+  // 2. LE MOT. Certaines boites gardent EN PLUS un mot a recopier (Notation,
+  //    Fuhrpark Fahrzeug) : les deux champs doivent etre remplis pour que
+  //    `frei` devienne vrai (Bestaetigen.jsx : `wortStimmt(...) && textOk`).
+  if (b.hatWort) {
+    const w = await boxWort(page);
+    if (!w.ok) {
+      await boxAbbrechen(page).catch(() => {});
+      return { ok: false, box: b, grund: `le mot de securite de la boite n a pas pu etre saisi : ${w.grund}` };
+    }
+    gefuellt.wort = w.wort;
     await warten(300);
   }
+
+  // 3. ON NE FORCE JAMAIS UN BOUTON FERME. `boxOk` refuse de cliquer un
+  //    `.btn-prim` desactive, et l on ne passe pas non plus par la porte du
+  //    magasin par-dessus l ecran : un bouton qui reste ferme APRES que tout
+  //    ce que la boite demande a ete rempli est un FAIT, et le motif le dit —
+  //    en nommant le champ reste vide et le titre du bouton ferme, qui est
+  //    precisement ce que Bestaetigen.jsx y ecrit pour dire CE QUI MANQUE.
   if (!(await boxOk(page))) {
-    return { ok: false, box: b, grund: "le bouton de confirmation de la boite est desactive" };
+    const nach = await boxLesen(page);
+    const leer = [];
+    if (nach && nach.hatEingabe && !String(nach.motivWert || "").trim()) leer.push(`le motif (« ${nach.motivLabel || "?"} »)`);
+    if (nach && nach.hatWort && !String(nach.wortWert || "").trim()) leer.push(`le mot « ${nach.wort || "?"} »`);
+    return { ok: false, box: nach || b, gefuellt,
+      grund: "le bouton de confirmation de la boite reste DESACTIVE apres avoir rempli ce qu elle demande"
+        + (gefuellt.motiv ? ` (motif pose : « ${gefuellt.motiv} »)` : " (la boite ne portait aucun champ de motif)")
+        + (gefuellt.wort ? ` (mot recopie : « ${gefuellt.wort} »)` : "")
+        + (leer.length ? ` · champ(s) encore vide(s) a la relecture : ${leer.join(" et ")}` : " · tous les champs de la boite sont relus NON vides")
+        + ((nach && nach.okTitel) ? ` · le bouton ferme annonce « ${nach.okTitel} »` : " · le bouton ferme n annonce aucun titre")
+        + ". Rien n a ete confirme : on ne clique pas un bouton desactive, et on n appelle pas la porte du magasin par-dessus l ecran" };
   }
-  return { ok: true, box: b };
+  return { ok: true, box: b, gefuellt };
 }
 
 // ------------------------------------------------------------
@@ -1508,7 +1660,7 @@ export const GESTE = {
       return { statut: "FAIL", lu: { box: b }, grund: `la boite de lecture ne porte pas : ${fehlt.join(" ; ")}` };
     }
 
-    const zuOk = await boxOkFuer(page, NOM_BERICHT);
+    const zuOk = await boxOkFuer(page, NOM_BERICHT, { anker: "chefin-bericht-lesen" });
     if (!zuOk.ok) {
       await boxAbbrechen(page).catch(() => {});
       return { statut: zuOk.fremd ? "BLOCKED" : "FAIL", lu: { box: b, bestaetigung: zuOk.box }, grund: zuOk.grund };
@@ -1676,7 +1828,7 @@ export const GESTE = {
       return { statut: "FAIL", lu: { box: b }, grund: "le bouton de confirmation est OUVERT alors que le motif est encore vide : le motif n est pas obligatoire a l ecran" };
     }
 
-    const motiv = `Rueckfrage der Direktion am ${TAG_ISO} — Abbildung Block BE.`;
+    const motiv = motivMarke("chefin-bericht-wiederherstellen", "Rueckfrage der Direktion");
     if (!(await boxEingabe(page, motiv))) {
       await boxAbbrechen(page).catch(() => {});
       return { statut: "FAIL", lu: { box: b }, grund: "le champ du motif de la boite n a pas accepte de valeur" };
@@ -1687,7 +1839,9 @@ export const GESTE = {
       await boxAbbrechen(page).catch(() => {});
       return { statut: "FAIL", lu: { box: bereit }, grund: "le bouton de confirmation reste ferme alors que le motif est saisi" };
     }
-    const wOk = await boxOkFuer(page, NOM_BERICHT);
+    // Le motif est DEJA pose ci-dessus (c est lui qui prouve que le bouton
+    // etait ferme sans lui) : `boxOkFuer` ne l ecrase pas, il le relit.
+    const wOk = await boxOkFuer(page, NOM_BERICHT, { anker: "chefin-bericht-wiederherstellen" });
     if (!wOk.ok) {
       await boxAbbrechen(page).catch(() => {});
       return { statut: wOk.fremd ? "BLOCKED" : "FAIL", lu: { box: wOk.box, motiv }, grund: wOk.grund };
@@ -1739,7 +1893,10 @@ export const GESTE = {
         return { statut: "BLOCKED", lu: { ort, zurueck },
           grund: "« ↩ Wiederherstellen » n a ouvert aucune boite : le rapport ne peut pas etre ramene dans la liste active, et le 🗑 n y est pas offert" };
       }
-      const vorOk = await boxOkFuer(page, NOM_BERICHT, { eingabe: "Vorbereitung Loeschen — Abbildung Block BE." });
+      const vorOk = await boxOkFuer(page, NOM_BERICHT, {
+        anker: "chefin-bericht-loeschen",
+        eingabe: motivMarke("chefin-bericht-loeschen", "Wiederherstellung zur Vorbereitung des Loeschens"),
+      });
       if (!vorOk.ok) {
         return { statut: "BLOCKED", lu: { ort, box: vorOk.box, fremd: !!vorOk.fremd },
           grund: `preparation du Loeschen (restauration du rapport de ce lot) : ${vorOk.grund}` };
@@ -1769,9 +1926,31 @@ export const GESTE = {
       return { statut: "BLOCKED", lu: { box: b1 },
         grund: `la boite ouverte par « 🗑 » ne nomme pas « ${NOM_BERICHT} » (en-tete « ${b1.kopf} », texte « ${b1.text} ») : rien n est confirme` };
     }
-    if (b1.hatEingabe) {
+    // 23.09 — LA BOITE DU 🗑 A GAGNE UN MOTIF, ET CE FICHIER EN FAISAIT UN ROUGE.
+    //
+    // Ce bloc rendait FAIL sur la SEULE PRESENCE d un champ de saisie, au nom de
+    // la fiche (« la reponse est un BOOLEEN »). La maison exige desormais un
+    // « Grund der Löschung » (Pflicht) sur les gestes destructeurs : c est la
+    // fiche qui a vieilli, pas l ecran, et garder ce verdict aurait accuse le
+    // changement a tort. La presence du champ est donc RELUE et rapportee.
+    //
+    // CE QUI RESTE JUGE, ET QUI EST PLUS SEVERE QU AVANT : un champ annonce
+    // obligatoire dont le bouton est DEJA OUVERT alors qu il est vide n est pas
+    // un motif (Bestaetigen.jsx : `textOk = !eingabe.pflicht || !!freitext.trim()`
+    // et `frei` exige textOk — le bouton doit donc etre ferme). C est mot pour
+    // mot la clause que `chefin-bericht-wiederherstellen` juge deja par son
+    // ancre `if (b.okFrei)` : deux poids pour une meme clause seraient un faux
+    // vert. L ABSENCE du champ, elle, ne rougit pas ici : ce lot ne peut pas
+    // savoir depuis l ecran si la bascule qui l ajoute est servie par ce build.
+    const motivfeld = b1.hatEingabe
+      ? { label: b1.motivLabel, mehrzeilig: b1.motivMehrzeilig, pflichtGehalten: !b1.okFrei }
+      : null;
+    if (b1.hatEingabe && b1.okFrei) {
       await boxAbbrechen(page).catch(() => {});
-      return { statut: "FAIL", lu: { box: b1 }, grund: "la boite du 🗑 porte un champ de saisie ; la fiche dit la reponse BOOLEENNE (sans eingabe)" };
+      return { statut: "FAIL", lu: { box: b1, motivfeld },
+        grund: `la boite du « 🗑 » porte un champ de motif (« ${b1.motivLabel || "?"} ») mais son bouton de confirmation est DEJA OUVERT alors que ce champ est vide :`
+          + " un motif que l on peut sauter n est pas un motif, et un rapport partirait sans un mot au Verlauf."
+          + " La boite a ete refermee par le bouton gris, rien n a ete efface — le rapport est intact dans ALLE BERICHTE." };
     }
     // 23.09 — L ANNULATION DOIT ETRE CONSTATEE, PAS SUPPOSEE. Le resultat de
     // cette attente partait a la poubelle. Or une boite qui ne se referme pas
@@ -1804,14 +1983,21 @@ export const GESTE = {
     const box2 = await bisWahr(() => boxLesen(page), (b) => !!b, 20);
     if (!box2.ok) return { statut: "FAIL", lu: {}, grund: "la boite de confirmation ne s est pas rouverte au second passage" };
     // LE SEUL CLIC IRREVERSIBLE DE CE FICHIER. Il ne part que si la boite
-    // nomme le rapport que ce lot a ecrit lui-meme.
-    const weg1 = await boxOkFuer(page, NOM_BERICHT);
+    // nomme le rapport que ce lot a ecrit lui-meme — et, depuis le 23.09, il
+    // ne part qu une fois le « Grund der Löschung » pose. Ce motif porte la
+    // marque du lot : l effacement se reconnait ensuite dans le Verlauf.
+    const weg1 = await boxOkFuer(page, NOM_BERICHT, {
+      anker: "chefin-bericht-loeschen",
+      eingabe: motivMarke("chefin-bericht-loeschen", "Pruefbericht dieses Lots, am Ende der Kette entfernt"),
+    });
     if (!weg1.ok) {
       if (weg1.fremd) {
         return { statut: "BLOCKED", lu: { box: weg1.box }, grund: weg1.grund };
       }
       await boxAbbrechen(page).catch(() => {});
-      return { statut: "FAIL", lu: { box: box2.wert }, grund: `le bouton « Ja, löschen » de la boite est desactive : ${weg1.grund}` };
+      return { statut: "FAIL", lu: { box: weg1.box || box2.wert, motivfeld, gefuellt: weg1.gefuellt || null },
+        grund: `la boite de l effacement ne s est pas laissee confirmer : ${weg1.grund}`
+          + ". Elle a ete refermee, rien n a ete efface : le rapport de ce lot reste dans ALLE BERICHTE et le prochain passage le retrouvera" };
     }
     await bisWahr(() => boxOffen(page), (x) => x === false, 15);
     await schreibungenAbwarten(page, 45);
@@ -1827,6 +2013,13 @@ export const GESTE = {
     return { statut: "PASS", lu: {
       titel: NOM_BERICHT, box: box2.wert, nachAbbruch, nachher: weg.wert,
       abbruchGeprueft: "question annulee : le rapport etait toujours la",
+      // Ce qu a offert la boite, et ce qui y a ete ecrit : le motif est la
+      // trace du geste dans le Verlauf, et le pupitre peut l y retrouver.
+      motivfeld,
+      motivGeschrieben: weg1.gefuellt ? weg1.gefuellt.motiv : null,
+      pflichtGeprueft: motivfeld
+        ? "champ « Grund der Löschung » present et bouton de confirmation FERME tant qu il etait vide"
+        : "cette boite ne porte aucun champ de motif sur ce build : la clause Pflicht n a pas d exemplaire a exercer ici",
     } };
   },
 
@@ -1965,7 +2158,7 @@ export const GESTE = {
     if (!auf.ok) return { statut: "BLOCKED", lu: { vorZustand, auf }, grund: auf.grund + REST_ORG };
     await warten(500);
 
-    const motiv = `Lage geaendert am ${TAG_ISO} — Abbildung Block BE.`;
+    const motiv = motivMarke("chefin-organisation-zuruecknehmen", "Lage geaendert");
     const gesetzt = await page.evaluate(({ t, w }) => {
       const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
       const k = [...document.querySelectorAll(".kf-item")]
@@ -2019,7 +2212,7 @@ export const GESTE = {
     if (!box.ok) return { statut: "FAIL", lu: { vorZustand, motiv, pflichtVerletzt }, grund: "le retrait n a ouvert aucune boite de confirmation en 20 s, alors que la fiche et le code en annoncent une (TeamleiterBereich.jsx, ancre `export function OrganisationRuecknahme` : `frage({ … gefahr: true, okLabel: tt(\"Ja, Übernahme zurücknehmen\") })`)" + REST_ORG };
     // La boite du retrait porte `text: todo.titel` (TeamleiterBereich.jsx,
     // OrganisationRuecknahme) : elle NOMME la tache. On ne confirme que la notre.
-    const rOk = await boxOkFuer(page, NOM_ORG);
+    const rOk = await boxOkFuer(page, NOM_ORG, { anker: "chefin-organisation-zuruecknehmen" });
     if (!rOk.ok) {
       await boxAbbrechen(page).catch(() => {});
       return { statut: rOk.fremd ? "BLOCKED" : "FAIL", lu: { box: rOk.box || box.wert, motiv, pflichtVerletzt }, grund: rOk.grund + REST_ORG };
@@ -2119,7 +2312,7 @@ export const GESTE = {
     if (!auf.ok) return { statut: "BLOCKED", lu: { vorZustand, auf }, grund: `le bouton « ↺ Prüfung » n est pas offert sur la ligne geprueft : ${auf.grund}` };
     await warten(500);
 
-    const motiv = `Endabnahme irrtuemlich gesetzt — Abbildung Block BE, ${TAG_ISO}.`;
+    const motiv = motivMarke("chefin-pruefung-aufheben", "Endabnahme irrtuemlich gesetzt");
     if (!(await aufgabeMotiv(page, NOM_PRUEF, motiv))) {
       return { statut: "FAIL", lu: { vorZustand }, grund: "le champ « Begründung » ne s est pas ouvert dans la ligne de la tache" };
     }
@@ -2138,7 +2331,7 @@ export const GESTE = {
     // La boite de la levee porte `text: t.titel` (TeamleiterBereich.jsx,
     // pruefungAufheben) : elle NOMME la tache. Une boite « Ja, stornieren »
     // survivante de la meme barre d actions porterait le meme `.btn-prim`.
-    const pOk = await boxOkFuer(page, NOM_PRUEF);
+    const pOk = await boxOkFuer(page, NOM_PRUEF, { anker: "chefin-pruefung-aufheben" });
     if (!pOk.ok) {
       await boxAbbrechen(page).catch(() => {});
       return { statut: pOk.fremd ? "BLOCKED" : "FAIL", lu: { box: pOk.box || box.wert, motiv }, grund: pOk.grund };

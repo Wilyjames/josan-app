@@ -314,11 +314,31 @@ const istMonatssperre = (txt) => /Monat.*(geschlossen|wieder öffnen)/i.test(Str
 // --- La boite de la maison (Bestaetigen.jsx). « dialog », jamais « box » :
 //     dans CE module, « box » veut dire Baustellenbox. ---
 
+// LES DEUX CHAMPS DE LA BOITE, DISTINGUES SANS UN MOT DE LANGUE.
+//   Bestaetigen.jsx rend jusqu a DEUX champs qui portent la meme classe
+//   `.inp.frage-voll`, et aucun libelle n est lisible : tout passe par `tt()`
+//   et la maison parle six langues (de, tr, fr, en, ro, pl).
+//     · LE MOTIF (`eingabe`, l. 98-114) : un <textarea> quand
+//       `eingabe.mehrzeilig`, sinon un <input> SANS `autocapitalize` ;
+//     · LE MOT (`wort`, l. 115-126) : TOUJOURS un <input> AVEC
+//       `autocapitalize="characters"`, et son `placeholder` EST le mot.
+//   Le bloc du motif vient toujours AVANT celui du mot dans le DOM, mais on
+//   ne s appuie pas sur l ordre : le discriminateur est l attribut.
+//   `frei` (l. 47) exige les DEUX : `wortStimmt(wort, saisie)` ET
+//   `textOk = !eingabe.pflicht || freitext.trim()`.
+//   (Le predicat est recopie dans chaque `evaluate` : une fonction ne
+//    traverse pas le pont vers la page, et `new Function` la-bas tomberait
+//    sous la CSP.)
 const dialogLesen = (page) => ev(page, () => {
   const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
   const m = document.querySelector(".modal-bg .modal.frage-box");
   if (!m) return null;
   const ok = m.querySelector(".m-actions .btn-prim");
+  const istWort = (el) => el.tagName === "INPUT"
+    && String(el.getAttribute("autocapitalize") || "").toLowerCase() === "characters";
+  const felder = [...m.querySelectorAll(".frage-voll")];
+  const motivFeld = felder.find((x) => !istWort(x)) || null;
+  const wortFeld = felder.find(istWort) || null;
   return {
     kopf: n((m.querySelector(".modal-h") || {}).innerText),
     text: n((m.querySelector(".frage-t") || {}).innerText),
@@ -326,19 +346,63 @@ const dialogLesen = (page) => ev(page, () => {
     okLabel: n((ok || {}).innerText),
     okFrei: !!ok && !ok.disabled,
     okTitel: ok ? n(ok.getAttribute("title")) : "",
-    hatEingabe: !!m.querySelector(".frage-voll"),
+    // `hatEingabe` ne parle QUE du motif : avant le 23.09 il disait « oui »
+    // devant une boite qui ne portait que le mot, et le Pflicht se jugeait
+    // alors sur le mauvais champ.
+    hatEingabe: !!motivFeld,
+    eingabeArt: motivFeld ? motivFeld.tagName.toLowerCase() : null,
+    eingabeWert: motivFeld ? String(motivFeld.value || "") : null,
+    hatWort: !!wortFeld,
+    wort: wortFeld ? String(wortFeld.getAttribute("placeholder") || "") : null,
   };
 });
 
-const dialogEingabe = (page, wert) => ev(page, (w) => {
-  const el = document.querySelector(".modal-bg .modal.frage-box .frage-voll");
-  if (!el) return false;
-  const proto = el.tagName === "TEXTAREA" ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
-  Object.getOwnPropertyDescriptor(proto, "value").set.call(el, String(w));
-  el.dispatchEvent(new Event("input", { bubbles: true }));
-  el.dispatchEvent(new Event("change", { bubbles: true }));
-  return true;
-}, wert);
+/** REMPLIT CE QUE LA BOITE DEMANDE, et rend ce qu elle portait.
+ *
+ *  Les champs sont CONTROLES par React : poser `.value` ne suffit pas, il
+ *  faut le setter natif du prototype puis un `input` qui bouillonne.
+ *
+ *  LE MOTIF RECOIT LA MARQUE DU LOT. Ce champ obligatoire devient ainsi une
+ *  TRACE : le geste destructeur se reconnait ensuite dans le Verlauf et sur
+ *  les cartes, et le tour suivant retrouve SON propre geste au lieu d en
+ *  poser un second (idempotence).
+ *
+ *  UNE VALEUR DEJA ECRITE N EST JAMAIS ECRASEE (`eingabe.vorgabe`, n°124 :
+ *  la boite sait pre-remplir le Treffpunkt ou le montant du). On la relit et
+ *  on le DIT ; ecraser degraderait la saisie que l ecran propose. */
+const dialogFuellen = (page, motiv) => ev(page, (m) => {
+  const box = document.querySelector(".modal-bg .modal.frage-box");
+  if (!box) return { da: false };
+  const istWort = (el) => el.tagName === "INPUT"
+    && String(el.getAttribute("autocapitalize") || "").toLowerCase() === "characters";
+  const felder = [...box.querySelectorAll(".frage-voll")];
+  const motivFeld = felder.find((x) => !istWort(x)) || null;
+  const wortFeld = felder.find(istWort) || null;
+  const schreiben = (el, wert) => {
+    const proto = el.tagName === "TEXTAREA" ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
+    el.focus();
+    Object.getOwnPropertyDescriptor(proto, "value").set.call(el, String(wert));
+    el.dispatchEvent(new Event("input", { bubbles: true }));
+    el.dispatchEvent(new Event("change", { bubbles: true }));
+    return el.value === String(wert);
+  };
+  const r = {
+    da: true,
+    motivFeld: motivFeld ? motivFeld.tagName.toLowerCase() : null,
+    wortFeld: wortFeld ? wortFeld.tagName.toLowerCase() : null,
+    wort: wortFeld ? String(wortFeld.getAttribute("placeholder") || "") : null,
+    motiv: null, motivOk: null, motivVorgabe: null, wortOk: null,
+  };
+  if (motivFeld) {
+    const schon = String(motivFeld.value || "").trim();
+    if (schon) { r.motivVorgabe = schon; r.motiv = schon; r.motivOk = true; }
+    else { r.motiv = String(m); r.motivOk = schreiben(motivFeld, String(m)); }
+  }
+  // Le placeholder EST le mot (Bestaetigen.jsx l. 124) et `wortStimmt`
+  // compare des mots normalises (lib/frage.js l. 91) : le recopier suffit.
+  if (wortFeld) r.wortOk = r.wort ? schreiben(wortFeld, r.wort) : false;
+  return r;
+}, motiv);
 
 const dialogOk = (page) => ev(page, () => {
   const b = document.querySelector(".modal-bg .modal.frage-box .m-actions .btn-prim");
@@ -358,6 +422,41 @@ const dialogOffen = (page) => ev(page, () => !!document.querySelector(".modal-bg
  *  ni presente ni absente. */
 const dialogAbwarten = (page, sekunden = 10) =>
   bisWahr(() => dialogOffen(page), (x) => x === true, sekunden, 300);
+
+/** LA REPONSE COMPLETE A UNE BOITE : lire, remplir TOUT ce qu elle demande
+ *  (le motif a la marque du lot, le mot recopie de son placeholder), relire,
+ *  puis seulement confirmer.
+ *
+ *  ON NE CONTOURNE PAS LE CHAMP. Le bouton `disabled` n est jamais force, et
+ *  la porte du magasin n est jamais appelee par-dessus l ecran : si le bouton
+ *  reste ferme APRES le remplissage, on rend un refus qui NOMME le champ
+ *  reste vide et le titre que le bouton ferme affiche (Bestaetigen.jsx
+ *  l. 146-149 : « Zum Bestätigen dieses Wort eingeben » ou « Bitte das
+ *  Pflichtfeld ausfüllen »). C est a l appelante d en faire un FAIL. */
+async function dialogBestaetigen(page, motiv) {
+  const vor = await dialogLesen(page);
+  if (!vor) return { ok: false, grund: "la boite de la maison n est plus a l ecran au moment de repondre" };
+  const gefuellt = await dialogFuellen(page, motiv);
+  const etwas = !!(gefuellt && gefuellt.da && (gefuellt.motivFeld || gefuellt.wortFeld));
+  // React re-rend apres l evenement : on laisse le bouton se rouvrir.
+  if (etwas) await warten(300);
+  const nach = await dialogLesen(page);
+  if (!nach) return { ok: false, frage: vor, gefuellt, grund: "la boite s est refermee seule avant la confirmation" };
+  if (!nach.okFrei) {
+    const dit = (art, ok) => (art ? (ok ? "rempli" : "REFUSE l ecriture") : "aucun champ");
+    return { ok: false, frage: vor, nachher: nach, gefuellt,
+      grund: `la question « ${vor.kopf} » a ouvert et son bouton « ${nach.okLabel} » reste ferme apres avoir rempli`
+        + ` ce qu elle demande — motif (${nach.eingabeArt || "—"}) : ${dit(gefuellt.motivFeld, gefuellt.motivOk)},`
+        + ` mot « ${nach.wort || "—"} » : ${dit(gefuellt.wortFeld, gefuellt.wortOk)} ;`
+        + ` le bouton ferme annonce : « ${nach.okTitel || "aucun titre"} »` };
+  }
+  const geklickt = await dialogOk(page);
+  if (!geklickt) {
+    return { ok: false, frage: vor, nachher: nach, gefuellt,
+      grund: `le bouton « ${nach.okLabel} » de la question « ${vor.kopf} » s est rouvert puis n a pas pu etre clique` };
+  }
+  return { ok: true, frage: vor, nachher: nach, gefuellt };
+}
 
 // ------------------------------------------------------------
 //  ATTEINDRE L ECRAN, PUIS L ONGLET.
@@ -1150,7 +1249,7 @@ async function akzeptanzZurueckPosieren(page, i, grund) {
 /** Accepte la carte `i` : ouvre ses fichiers si le verrou tient, clique
  *  « ✓ Akzeptieren », REPOND A LA QUESTION, puis relit. Sert au geste
  *  `lnb-akzeptieren` et aux preconditions de `lnb-entkoppeln`. */
-async function akzeptierenPosieren(page, i) {
+async function akzeptierenPosieren(page, i, anker = "akzeptieren") {
   let etat = await kartenLesen(page);
   let k = etat.karten[i];
   if (!k) return { ok: false, grund: `aucune carte au rang ${i}` };
@@ -1172,9 +1271,16 @@ async function akzeptierenPosieren(page, i) {
       grund: t.fehler.length ? `l ecran a refuse sans poser la question : « ${t.fehler[0].text} »`
         : "ni question ni message apres le clic sur « ✓ Akzeptieren »" };
   }
-  const frage = await dialogLesen(page);
-  const ok = await dialogOk(page);
-  if (!ok) { await dialogAbbrechen(page); return { ok: false, karte: k, frage, grund: `la question « ${frage && frage.kopf} » a ouvert mais son bouton est reste ferme` }; }
+  // 23.09 — LA BOITE PEUT AVOIR GAGNE UN CHAMP. « Nachweis akzeptieren? »
+  // n en demandait aucun ; on ne le suppose plus. `dialogBestaetigen` remplit
+  // ce qu il TROUVE (le motif prend la marque du lot, l ancre et le jour joue,
+  // et se relit ensuite dans le Verlauf), et ne force jamais un bouton ferme.
+  const antwort = await dialogBestaetigen(page, `${MARKE} · ${anker} · ${TAG_ISO} · ${k.titel} ${k.tag}`);
+  const frage = antwort.frage || null;
+  if (!antwort.ok) {
+    await dialogAbbrechen(page);
+    return { ok: false, karte: k, frage, felder: antwort.gefuellt || null, grund: antwort.grund };
+  }
 
   // LA CARTE PEUT QUITTER LA FILE : « Nach Tag » ne montre que ce qui reste a
   // traiter, et un jour dont le LN ET le RE sont poses en sort. On attend donc
@@ -1565,7 +1671,7 @@ export const GESTE = {
     // retrouve la carte par son NOM, jamais par le rang d avant.
     const wieder = await karteWiederfinden(page, ziel.karte.titel, ziel.karte.tag, ziel.i);
 
-    const r = await akzeptierenPosieren(page, wieder.i);
+    const r = await akzeptierenPosieren(page, wieder.i, "lnb-akzeptieren");
     const lu = {
       woche: { text: woche.text, deckt: woche.deckt },
       karte: r.karte ? `${r.karte.titel} · ${r.karte.tag}` : null,
@@ -1717,15 +1823,19 @@ export const GESTE = {
     // 3. LE PFLICHT : les mains vides, puis la note ecrite. Un Pflicht perce
     //    se juge AVANT de confirmer : on annule alors, on n ecrit pas.
     const vorText = await dialogLesen(page);
-    const notiz = `${MARKE} · Zeiten fehlen, bitte Blatt 2 nachreichen`;
-    await dialogEingabe(page, notiz);
+    const notiz = `${MARKE} · ablehnen · ${TAG_ISO} · Zeiten fehlen, bitte Blatt 2 nachreichen`;
+    // `dialogFuellen` sert le MOTIF (textarea, `eingabe.mehrzeilig`) et, si un
+    // jour la boite gagne un mot, le recopie aussi — sans jamais confondre les
+    // deux champs qui portent la meme classe `.frage-voll`.
+    const gefuellt = await dialogFuellen(page, notiz);
     await warten(300);
     const nachText = await dialogLesen(page);
     lu.frage = vorText;
     lu.notiz = notiz;
+    lu.felder = gefuellt;
     lu.pflicht = {
-      ohneNotiz: vorText ? { hatEingabe: vorText.hatEingabe, okFrei: vorText.okFrei, okTitel: vorText.okTitel } : null,
-      mitNotiz: nachText ? { okFrei: nachText.okFrei } : null,
+      ohneNotiz: vorText ? { hatEingabe: vorText.hatEingabe, hatWort: vorText.hatWort, okFrei: vorText.okFrei, okTitel: vorText.okTitel } : null,
+      mitNotiz: nachText ? { okFrei: nachText.okFrei, okTitel: nachText.okTitel } : null,
     };
     lu.frageNenntBaustelle = !!(vorText && vorText.text && vorText.text.includes(k.titel));
     if (vorText && vorText.hatEingabe && vorText.okFrei) {
@@ -1740,7 +1850,10 @@ export const GESTE = {
       await bisWahr(() => dialogOffen(page), (x) => x === false, 10, 300);
       await panelsSchliessen(page, i);
       return { statut: "FAIL", lu,
-        grund: "la note obligatoire a ete ecrite et le bouton « Ja, ablehnen » reste ferme : la boite n accepte pas la note que la fiche lui demande" };
+        grund: "la note obligatoire a ete ecrite (champ du motif : "
+          + `${gefuellt.motivFeld || "aucun"}, ecriture ${gefuellt.motivOk ? "acceptee" : "REFUSEE"}`
+          + `${nachText.hatWort ? `, mot « ${nachText.wort} » ${gefuellt.wortOk ? "recopie" : "NON recopie"}` : ""})`
+          + ` et le bouton « Ja, ablehnen » reste ferme — il annonce : « ${nachText.okTitel || "aucun titre"} »` };
     }
 
     // 4. ON CONFIRME, sur notre carte. La porte n est appelee qu ici.
@@ -1838,7 +1951,7 @@ export const GESTE = {
         };
       }
       const wiederZ = await karteWiederfinden(page, ziel.karte.titel, ziel.karte.tag, ziel.i);
-      const akz = await akzeptierenPosieren(page, wiederZ.i);
+      const akz = await akzeptierenPosieren(page, wiederZ.i, "Vorbedingung akzeptanz-zurueck");
       vorbedingung = { fabriziert: true,
         wie: `notre carte « ${ziel.karte.titel} · ${ziel.karte.tag} » a ete acceptee par ce geste (st: geprueft) pour pouvoir etre reprise`,
         karte: ziel.vorbedingung, annahme: { ok: akz.ok, grund: akz.grund || null, toasts: akz.toasts || null, ausDerListe: !!akz.verschwunden } };
@@ -1940,7 +2053,7 @@ export const GESTE = {
     let i = -1;
     if (ziel.ok) {
       const wieder = await karteWiederfinden(page, ziel.karte.titel, ziel.karte.tag, ziel.i);
-      const akz = await akzeptierenPosieren(page, wieder.i);
+      const akz = await akzeptierenPosieren(page, wieder.i, "Vorbedingung entkoppeln");
       vorbereitung = { wie: "unsere Karte wurde von DIESEM Lauf akzeptiert (st: geprueft)", karte: ziel.vorbedingung, ok: akz.ok,
         grund: akz.grund || null, akzeptiert: akz.karte ? `${akz.karte.titel} · ${akz.karte.tag}` : null,
         toasts: akz.toasts || null, ausDerListe: !!akz.verschwunden };
