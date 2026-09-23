@@ -3017,3 +3017,152 @@ export const GESTE = {
 // mesure, boite remplie, pastille ET toast attendus), au lieu d en recopier
 // une seconde version qui deriverait.
 export { zumDurchBrett, durchZeilen, zeilenKlick, konstatAbwarten, konstatGrund, frageAntworten, frageAbbrechen };
+
+// ============================================================
+//  24.09.2026 (tour 4) — OUTIL DE RÉPARATION : LES TAUSCH DE TEST OUBLIÉS.
+//
+//  Contre-vérification de mitarbeiter-3 : deux demandes de Schichttausch
+//  marquées par le lot mitarbeiter (`marke("TAUSCH")`, motif « Tausch-Wunsch
+//  BE-TAUSCH-<horodatage36> [<case>] » — mitarbeiter-3.mjs l.108, l.942-957)
+//  sont restées OUVERTES dans le monde du staging : « BE-TAUSCH-MU55FOK3 » du
+//  17.09 et « BE-TAUSCH-MUEF5PKD » du tour 3 (07.10, VT2609-B05 Darmstadt,
+//  collègue « BE-Probe Verwaltung »). La décision d'un Tausch n'appartient
+//  QU'À deux personnes (roles.js/logic.js `zustaendigFuer("tausch") →
+//  ["einsatzleiter"]`, plus le collègue nommé pour SA propre réponse) : le
+//  Mitarbeiter qui l'a déposé ne peut ni le retirer ni le refuser lui-même.
+//  Tant qu'elles restent « beantragt », `antragStellen` refuse tout NOUVEAU
+//  dépôt sur la même case semaine|bloc|jour (repository.js l.330-344), et le
+//  lot mitarbeiter relit son dépôt d'hier au lieu de rejouer son propre geste.
+//
+//  CE GESTE EST UN OUTIL, PAS UNE ANCRE DU BALAYAGE : rien ne l'appelle depuis
+//  `GESTE`, il ne compte pour aucun des 469 et BE-PLAN.json n'en sait rien.
+//  Aucune ancre einsatzleiter « décider un Tausch » n'existe dans ce lot (une
+//  seule touche les Anträge, `einsatzleiter-antr-urlaub-voir`, et elle est
+//  délibérément une LECTURE — Tausch/Vorschuss y sont nommés sans y être
+//  décidés, S34) : il n'y a donc pas de paire semoir→consommateur à réutiliser
+//  ici, juste ce petit outil borné.
+//
+//  LA BORNE : il ne refuse QUE les cartes 🔄 (SonstigeAntraegeBereich.jsx,
+//  même classe `.kf-item`/`.kf-item-g` que MaSonstigeAntraege) dont le motif
+//  affiché porte la marque « BE-TAUSCH-XXXXXX » — jamais un Tausch de la
+//  campagne, qui ne porte jamais cette forme. Chaque cible est retrouvée par
+//  SA MARQUE à chaque relecture (jamais par un indice de position gardé d'un
+//  tour à l'autre) : refuser une carte peut réordonner ou retirer les
+//  suivantes de la liste, exactement le défaut mesuré ailleurs dans ce lauf
+//  (lnb-als-erhalten, lnb-klaerung-reponse-cloture, lnb-box-manuell — même
+//  famille). Un refus exige son motif (§7, repository.js l.505-506) : ce
+//  geste l'écrit avant de cliquer, jamais après.
+// ============================================================
+const BE_TAUSCH_MUSTER = /\bBE-TAUSCH-[0-9A-Z]{6,}\b/;
+
+/** Toutes les cartes Tausch (🔄) de SonstigeAntraegeBereich, avec leur motif
+ *  et si une décision reste à prendre (bouton « ✕ Ablehnen » présent). */
+const tauschKartenLesen = (page) => page.evaluate(() => {
+  const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+  return [...document.querySelectorAll(".kf-item")]
+    .filter((x) => /^🔄/.test(n((x.querySelector(".kf-item-h .kf-item-t") || {}).innerText)))
+    .map((x) => {
+      const akt = x.querySelector(".kf-lt-akt");
+      const btns = akt ? [...akt.querySelectorAll("button")] : [];
+      return {
+        titel: n((x.querySelector(".kf-item-h .kf-item-t") || {}).innerText),
+        grund: n((x.querySelector(".kf-item-g") || {}).textContent || ""),
+        pastille: n((x.querySelector(".kf-item-h .kf-chip") || {}).innerText),
+        decidable: btns.some((b) => n(b.innerText).includes("✕") && !b.disabled),
+        knoepfe: btns.map((b) => n(b.innerText)),
+      };
+    });
+});
+
+/** Ecrit le motif dans le champ « Notiz (Dokumentation) » de LA carte 🔄 dont
+ *  le `.kf-item-g` porte `marque` (retrouvée par son texte, jamais par un
+ *  indice) — meme setter natif + evenements React que `klaerungFeld`
+ *  (lnb-2.mjs) et `frageFelderFuellen` (ci-dessus, l.240-264). */
+const tauschNotizPoser = (page, marque, texte) => page.evaluate(({ marque, texte }) => {
+  const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+  const c = [...document.querySelectorAll(".kf-item")]
+    .filter((x) => /^🔄/.test(n((x.querySelector(".kf-item-h .kf-item-t") || {}).innerText)))
+    .find((x) => n((x.querySelector(".kf-item-g") || {}).textContent || "").includes(marque));
+  if (!c) return { ok: false, grund: `aucune carte Tausch ne porte encore « ${marque} »` };
+  const ta = c.querySelector(".kf-lt-akt textarea.inp.ta");
+  if (!ta) return { ok: false, grund: "aucun champ « Notiz (Dokumentation) » sur cette carte" };
+  ta.scrollIntoView({ block: "center", behavior: "instant" });
+  ta.focus();
+  Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, "value").set.call(ta, texte);
+  ta.dispatchEvent(new Event("input", { bubbles: true }));
+  ta.dispatchEvent(new Event("change", { bubbles: true }));
+  return { ok: true };
+}, { marque, texte });
+
+/** Clique « ✕ Ablehnen » sur LA carte 🔄 qui porte `marque` (retrouvée par son
+ *  texte, jamais par un indice — voir l'en-tete de l'outil). */
+const tauschAblehnenKlick = (page, marque) => page.evaluate((marque) => {
+  const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+  const c = [...document.querySelectorAll(".kf-item")]
+    .filter((x) => /^🔄/.test(n((x.querySelector(".kf-item-h .kf-item-t") || {}).innerText)))
+    .find((x) => n((x.querySelector(".kf-item-g") || {}).textContent || "").includes(marque));
+  if (!c) return { ok: false, grund: `aucune carte Tausch ne porte encore « ${marque} »` };
+  const akt = c.querySelector(".kf-lt-akt");
+  const b = akt && [...akt.querySelectorAll("button")].find((x) => n(x.innerText).includes("✕"));
+  if (!b) return { ok: false, grund: "aucun bouton « ✕ Ablehnen » sur cette carte" };
+  if (b.disabled) return { ok: false, grund: "« ✕ Ablehnen » est désactivé (motif manquant ?)" };
+  b.scrollIntoView({ block: "center", behavior: "instant" });
+  b.click();
+  return { ok: true, texte: n(b.innerText) };
+}, marque);
+
+/** OUTIL DE RÉPARATION (pas une ancre du balayage) : refuse, un par un, tous
+ *  les Tausch encore ouverts marqués « BE-TAUSCH-… », motif écrit + boîte de
+ *  confirmation + relecture de la fermeture — et NE TOUCHE À RIEN D'AUTRE.
+ *  À lancer une fois, à part, avant de rejouer `mitarbeiter-tausch`. */
+export async function reparerTauschBE(page, o) {
+  const lu = { outil: "reparer-tausch-be" };
+  await frageAbbrechen(page);
+  const nav = await zurAnsicht(page, o, "Anträge", "antr");
+  if (!nav.ok) return { statut: "BLOCKED", lu, grund: nav.grund };
+  await o.attendre(1500);
+
+  const avant = await tauschKartenLesen(page);
+  lu.cartes_tausch_vues = avant.length;
+  const marques = [...new Set(avant
+    .filter((c) => BE_TAUSCH_MUSTER.test(c.grund) && c.decidable)
+    .map((c) => (c.grund.match(BE_TAUSCH_MUSTER) || [])[0]))];
+  lu.cibles = marques;
+  lu.ecartees = avant.filter((c) => !BE_TAUSCH_MUSTER.test(c.grund))
+    .map((c) => ({ titel: c.titel, grund: c.grund.slice(0, 80) }));
+
+  if (!marques.length) {
+    const marquesVues = avant.some((c) => BE_TAUSCH_MUSTER.test(c.grund));
+    return { statut: marquesVues ? "PASS" : "BLOCKED", lu,
+      grund: marquesVues
+        ? "les Tausch marqués « BE-TAUSCH-… » encore visibles ne portent plus de décision à prendre : rien à réparer"
+        : "aucune carte Tausch (🔄) ne porte la marque « BE-TAUSCH-… » sur l'écran Anträge : rien à réparer, ou déjà fait" };
+  }
+
+  const traites = [];
+  for (const marque of marques) {
+    const motif = `BE-EL-REPARATION ${new Date().toISOString()} — Tausch de test resté ouvert (${marque}), `
+      + "refusé pour libérer sa case ; aucun Tausch de la campagne n'est touché";
+    const pose = await tauschNotizPoser(page, marque, motif);
+    if (!pose.ok) { traites.push({ marque, ok: false, etape: "notiz", grund: pose.grund }); continue; }
+    await warten(300);
+    const clic = await tauschAblehnenKlick(page, marque);
+    if (!clic.ok) { traites.push({ marque, ok: false, etape: "clic", grund: clic.grund }); continue; }
+    const boite = await frageAntworten(page, { sekunden: 15, zuSekunden: 60 });
+    if (!boite.ok) { traites.push({ marque, ok: false, etape: "frage", grund: boite.grund }); continue; }
+    await warten(600);
+    const apres = await tauschKartenLesen(page);
+    const carteApres = apres.find((c) => c.grund.includes(marque));
+    const ferme = !carteApres || !carteApres.decidable;
+    traites.push({ marque, ok: ferme, etape: ferme ? "fermee" : "toujours_ouverte",
+      pastille_apres: carteApres ? carteApres.pastille : null });
+  }
+  lu.traites = traites;
+  const echecs = traites.filter((t) => !t.ok);
+  if (echecs.length) {
+    return { statut: "FAIL", lu,
+      grund: `${echecs.length}/${traites.length} Tausch marqué(s) n'ont pas pu être refusés (relus par leur marque, jamais `
+        + `par un indice) : ${echecs.map((e) => `${e.marque} (${e.etape}${e.grund ? " : " + e.grund : ""})`).join(" · ")}` };
+  }
+  return { statut: "PASS", lu };
+}

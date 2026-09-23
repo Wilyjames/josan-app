@@ -2540,9 +2540,20 @@ export const GESTE = {
     const zuordnen = await karteKlick(page, { i, pi, klasse: "btn-mini" });
     if (!zuordnen.ok) return { statut: "FAIL", lu: { woche, karte: k.titel, von: von.gewaehlt, bis: bis.gewaehlt }, grund: `le bouton « Zuordnen » reste inatteignable : ${zuordnen.grund}` };
 
+    // 24.09.2026 (tour 4, S166) — MEME TITRE, DEUX BOX : « VT2609-B01
+    // Frankfurt » porte plusieurs Baustellenbox distinctes (une par fenetre de
+    // jours), et `x.titel === k.titel` seul, sans le `tag` (la fenetre), rend
+    // la PREMIERE carte de ce titre dans la liste RELUE — pas forcement CELLE
+    // que ce geste vient de poser. Mesure : `tageVorher` portait « MO LN? »
+    // (la box visee), `nachher.tage` relisait « DI LN? » (une AUTRE box
+    // « VT2609-B01 Frankfurt », jamais touchee) — d ou le FAIL (« la box ne
+    // passe pas a Akzeptiert »). Meme idiome que `schluessel` plus bas dans ce
+    // fichier (l.2769 : `${x.titel}|${x.tag}`) : on revise a la fenetre exacte
+    // avant de retomber, a defaut, sur le premier titre.
     const fertig = await bisWahrOderFehler(page, async () => {
       const e = await kartenLesen(page);
-      return e.karten.find((x) => x.titel === k.titel) || null;
+      return e.karten.find((x) => x.titel === k.titel && x.tag === k.tag)
+        || e.karten.find((x) => x.titel === k.titel) || null;
     }, (x) => x && x.status === "akzeptiert" && vorschlagRang(x) < 0, SCHREIB_WARTE_S, 900);
     const toasts = { kurz: fertig.toasts, fehler: fertig.fehler ? [{ text: fertig.fehler }] : [] };
     const schreib = await schreibungenAbwarten(page, 120);

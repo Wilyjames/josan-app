@@ -1677,7 +1677,22 @@ export const GESTE = {
 
     let nach = null;
     for (let i = 0; i < 20; i++) {
-      nach = karteVon(await kartenLesen(page), wahl.karte.titel);
+      // 24.09.2026 (tour 4, S167) — MEME BAUSTELLE, DEUX JOURS : « VT2609-B05
+      // Darmstadt » revient a la fois le Di 06.10.26 (la carte marquee) et le
+      // Mi 07.10.26 (une carte voisine, jamais touchee). `karteVon(..., titel)`
+      // seul rend la PREMIERE carte de ce titre dans la liste RELUE — et des
+      // que le Di06 passe « akzeptiert » il quitte la file « ohne LN » et
+      // change de rang (rangOf, management.js), si bien que la premiere carte
+      // « VT2609-B05 Darmstadt » de la liste redevient celle du Mi07, encore
+      // « angefordert ». Le FAIL relu (« la carte du jour relit encore
+      // angefordert ») mesurait cette DEUXIEME carte, pas celle qui avait ete
+      // cliquee. On revise donc au jour exact que `wahl.karte.tag` a nomme
+      // avant le clic (meme idiome que kartenVon(...).find(...) plus bas dans
+      // ce fichier, l.2121-2122), et seulement a defaut de ce jour precis on
+      // retombe sur la premiere carte de ce titre.
+      const alle = await kartenLesen(page);
+      nach = kartenVon(alle, wahl.karte.titel).find((k) => k.tag === wahl.karte.tag)
+        || karteVon(alle, wahl.karte.titel);
       if (!nach || statusVon(nach) === "akzeptiert") break;
       await warten(500);
     }
@@ -2888,7 +2903,13 @@ export const GESTE = {
     const auf2 = await aufstellen(page, o, { reiterName: "Nach Tag", tagISO: lu.tag });
     lu.aufstellung_relecture = auf2;
     if (!auf2.ok) return { statut: "FAIL", lu, grund: `la question est posee mais l ecran n est pas retrouve apres rechargement : ${auf2.grund}` };
-    const spaetLesung = await klaerungLesen(page, wahl.karte.titel);
+    // 24.09.2026 (tour 4, meme defaut que lnb-klaerung-reponse-cloture plus
+    // bas) — l indice de la carte visait AVANT le rechargement (l.2828, l.2863)
+    // et se perdait APRES : sur un titre qui revient plusieurs fois a l ecran
+    // (plusieurs jours ou plusieurs Schichten sous « Nach Tag »), `find(passtTitel)`
+    // sans indice peut relire une AUTRE carte du meme nom. On revise donc au
+    // meme indice qu avant le rechargement.
+    const spaetLesung = await klaerungLesen(page, wahl.karte.titel, wahl.karte.i);
     const spaetFaden = fadenMitFrage(spaetLesung, frageText);
     lu.faeden_nach_reload = spaetLesung;
     lu.faden_nach_reload = spaetFaden;
@@ -3070,7 +3091,16 @@ export const GESTE = {
     lu.neu_geladen = geladen;
     const auf2 = await aufstellen(page, o, { reiterName: "Nach Tag", tagISO: lu.tag });
     if (!auf2.ok) return { statut: "FAIL", lu, grund: `la decision est posee mais l ecran n est pas retrouve : ${auf2.grund}` };
-    const spaetLesung = await klaerungLesen(page, gefunden.titel);
+    // 24.09.2026 (tour 4) — MEME BAUSTELLE, PLUSIEURS FILS : trois cartes
+    // « VT2609-B01 Frankfurt » coexistent le 07.10.26 sous « Nach Tag »
+    // (`lu.faeden_2026-10-07`, i=0,1,2 — des Schichten distinctes du meme
+    // chantier). `klaerungLesen(page, titel)` SANS indice retombe sur
+    // `alleKarten.find(passtTitel)` (l.1121) : la PREMIERE carte de ce titre
+    // dans le DOM RELU, pas forcement celle qui porte NOTRE fil — d ou le FAIL
+    // mesure (« la carte ne rend aucun panneau de Klärung »), alors que la
+    // decision etait bien gardee sur la bonne carte. On revise donc au meme
+    // `karte_index` qu avant le clic, exactement comme au l.3034 ci-dessus.
+    const spaetLesung = await klaerungLesen(page, gefunden.titel, gefunden.karte_index);
     const spaetFaden = fadenMitFrage(spaetLesung, abdruck);
     lu.faeden_nach_reload = spaetLesung;
     lu.faden_nach_reload = spaetFaden;
