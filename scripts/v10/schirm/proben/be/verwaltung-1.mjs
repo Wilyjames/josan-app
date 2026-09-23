@@ -168,6 +168,10 @@
 // ============================================================
 import { warten, schreibungenAbwarten } from "../_vt2609-kampagne.mjs";
 import { naviZu } from "../_a9-navi.mjs";
+// 24.09.2026 — la SEQUENCE FINALE (levee du 23.09 : sauvegarde relue,
+// destructeurs, restauration relue — staging seulement). Voir le geste de la
+// Sperrregel : c est la seule fenetre ou la bascule de toute la maison se joue.
+import { SCHLUSS_PHASE } from "./_verwaltung-gemeinsam.mjs";
 
 // ---------- les noms de nos objets d essai ----------
 const PROBE_MA = "BE-Probe Verwaltung";
@@ -710,6 +714,93 @@ async function fragenRaeumen(page, max = 5) {
       warum: "l ecran n a pas pu etre relu au dernier tour du desarmement" };
   }
   return { ok: letzterBlick === "zu", geschlossen: wege.length, wege, erschoepft: true };
+}
+
+// ============================================================
+//  24.09.2026 — LA SPERRREGEL DANS LA SEQUENCE FINALE : aller, relire,
+//  retour, relire. Ne se joue QUE sous JOSAN_V10_SCHLUSSSEQUENZ=spielen,
+//  c est-a-dire apres une sauvegarde relue et avant sa restauration, quand
+//  aucun autre lot ne mesure (voir le geste « verwaltung-sperrregel »).
+// ============================================================
+
+/** Le radar « WER IST NICHT PLANBAR » (Dokumente & Scheine, section 🚫) :
+ *  les NOMS qu il porte, tries. C est l effet que la fiche donne au regime. */
+async function nichtPlanbarLesen(page, o) {
+  const nav = await zuDokumente(page, o);
+  if (!nav.ok) return { ok: false, grund: nav.grund };
+  const r = await bis(page, () => {
+    const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+    const sec = [...document.querySelectorAll("section.sec")]
+      .find((s) => n((s.querySelector(".sec-n") || {}).innerText) === "🚫");
+    if (!sec) return null;
+    return { leer: !!sec.querySelector(".empty.vw-leer"),
+      namen: [...sec.querySelectorAll(".kf-liste .kf-item")]
+        .map((it) => n((it.querySelector(".kf-item-t") || {}).textContent).replace(/^👤\s*/, "")).sort() };
+  }, null, (x) => !!x, 45);
+  return r.ok ? { ok: true, ...r.lu } : { ok: false, grund: "la section 🚫 « WER IST NICHT PLANBAR » ne se rend pas en 45 s" };
+}
+
+/** UN SENS DE LA BASCULE : le radio `i`, la question LUE (son texte doit etre
+ *  celui du regime vise, compare sans la casse — voir l en-tete), OUI, puis le
+ *  radio coche relu. Rend { ok, frage, antwort, grund }. */
+async function sperrregelSetzen(page, o, avant, i) {
+  const nav = await zumStamm(page, o);
+  if (!nav.ok) return { ok: false, grund: nav.grund };
+  const marke = await toastWache(page);
+  const klick = await page.evaluate((k) => {
+    const r = [...document.querySelectorAll('input[type=radio][name="dokregel"]')][k];
+    if (!r || r.disabled) return false;
+    r.scrollIntoView({ block: "center", behavior: "instant" });
+    const b = r.getBoundingClientRect();
+    if (!(b.width > 0 && b.height > 0)) return false;
+    r.click(); return true;
+  }, i);
+  if (!klick) return { ok: false, grund: `le radio « ${avant.labels[i]} » n a pas de surface ou est desactive` };
+  const box = await frageLesen(page, 12);
+  if (!box.ok) return { ok: false, grund: `aucune question « Sperrregel für die Planung ändern? » apres le clic sur « ${avant.labels[i]} » : ${box.grund}` };
+  const gleich = (x) => String(x == null ? "" : x).replace(/\s+/g, " ").trim().toUpperCase().replace(/[İı]/g, "I");
+  if (box.gelesen.text && gleich(box.gelesen.text) !== gleich(avant.labels[i])) {
+    await frageAbbrechen(page);
+    return { ok: false, frage: box.gelesen,
+      grund: `la boite ouverte ne porte pas le regime « ${avant.labels[i]} » mais « ${box.gelesen.text} » : on n y repond pas OUI (NON donne)` };
+  }
+  const ja = await frageBeantworten(page, { anker: "verwaltung-sperrregel", was: `SEQUENCE FINALE · Regel ${avant.labels[i]}` });
+  if (!ja.ok) return { ok: false, frage: box.gelesen, grund: `la question n a pas pu etre confirmee : ${ja.grund}` };
+  const gesetzt = await bis(page, () => {
+    const radios = [...document.querySelectorAll('input[type=radio][name="dokregel"]')];
+    return { gewaehlt: radios.findIndex((r) => r.checked) };
+  }, null, (x) => x.gewaehlt === i, 90);
+  const antwort = await antwortAbwarten(page, marke, { sekunden: 6, nachlauf: 0 });
+  if (!gesetzt.ok) return { ok: false, frage: box.gelesen, antwort: antwort.toasts,
+    grund: antwort.refus ? `la porte refuse : « ${antwort.refus} »` : `le radio « ${avant.labels[i]} » n est pas relu coche 90 s apres le OUI` };
+  return { ok: true, frage: box.gelesen, antwort: antwort.toasts };
+}
+
+/** L ALLER-RETOUR ENTIER, et sa preuve : le regime relu a chaque sens, et le
+ *  radar « nicht planbar » revenu a la liste d avant. */
+async function sperrregelHinUndZurueck(page, o, avant) {
+  const start = avant.gewaehlt;
+  const ziel = start === 0 ? 1 : 0;
+  const radarVorher = await nichtPlanbarLesen(page, o);
+  const hin = await sperrregelSetzen(page, o, avant, ziel);
+  if (!hin.ok) return { statut: "FAIL", lu: { ...avant, radar_vorher: radarVorher, hin },
+    grund: `SEQUENCE FINALE, ALLER vers « ${avant.labels[ziel]} » : ${hin.grund}` };
+  await schreibungenAbwarten(page, 240);
+  const radarHin = await nichtPlanbarLesen(page, o);
+  const zurueck = await sperrregelSetzen(page, o, avant, start);
+  if (!zurueck.ok) return { statut: "FAIL", lu: { ...avant, radar_vorher: radarVorher, hin, radar_hin: radarHin, zurueck },
+    grund: `SEQUENCE FINALE, RETOUR vers « ${avant.labels[start]} » : ${zurueck.grund}` };
+  await schreibungenAbwarten(page, 240);
+  const radarZurueck = await nichtPlanbarLesen(page, o);
+  const lu = { regimes: avant.labels, regime_vorher: avant.labels[start], regime_hin: avant.labels[ziel],
+    hin: { frage: hin.frage, antwort: hin.antwort }, zurueck: { frage: zurueck.frage, antwort: zurueck.antwort },
+    radar: { vorher: radarVorher, hin: radarHin, zurueck: radarZurueck },
+    rest: "les cloches « nicht_planbar » du sens strict (id deterministe nicht-planbar:auch_fehlend:<maId>), l ecriture d app:stammdaten et les deux lignes dokumentregel_geaendert : effacees par la restauration de la sauvegarde de la sequence finale" };
+  const gleicheNamen = radarVorher.ok && radarZurueck.ok
+    && JSON.stringify(radarVorher.namen) === JSON.stringify(radarZurueck.namen);
+  if (!gleicheNamen) return { statut: "FAIL", lu,
+    grund: `SEQUENCE FINALE : le regime est revenu, mais le radar « WER IST NICHT PLANBAR » ne relit pas la liste d avant la bascule (${radarVorher.ok ? radarVorher.namen.length : "?"} nom(s) avant, ${radarZurueck.ok ? radarZurueck.namen.length : "?"} apres)` };
+  return { statut: "PASS", lu };
 }
 
 // ---------- lectures d ecran ----------
@@ -1711,6 +1802,31 @@ export const GESTE = {
         grund: `RIEN N A ETE ARME. Une question d un geste precedent est encore devant l ecran (« ${schonOffen.titel} », bouton principal « ${schonOffen.knopf} ») : la question de la Sperrregel s ouvrirait DERRIERE elle (FrageHost ne rend que liste[0]) et le geste suivant du lot, qui clique toujours « .m-actions .btn-prim », confirmerait « Regel ändern » pour toute la maison. La boite se ferme a la main par « Abbrechen », puis ce geste se rejoue` };
     }
 
+    // 24.09.2026 — LA SEQUENCE FINALE LEVE LES QUATRE RAISONS DU REFUS.
+    // (a) le reglage est unique : on le RAMENE et on le relit ; (b) les
+    // cloches « nicht_planbar » du retour et (d) les deux lignes
+    // `dokumentregel_geaendert` sont effacees par la restauration de la
+    // sauvegarde prise juste avant (state:notifv2 et state:eventlog sont dans
+    // STATE_KEYS, app:stammdaten dans la photo) ; (c) aucun autre lot ne
+    // mesure pendant la fenetre. Le geste s y joue en entier.
+    if (SCHLUSS_PHASE === "spielen") {
+      let verdikt = null, jet = null, raeumung = null;
+      try { verdikt = await sperrregelHinUndZurueck(page, o, avant); }
+      catch (e) { jet = String((e && e.message) || e).slice(0, 300); }
+      finally { raeumung = await fragenRaeumen(page, 5); }
+      // Le regime, relu une DERNIERE fois, quoi qu il soit arrive.
+      const schluss = await sperrregelLesen(page, o);
+      const zurueck = schluss.bekannt && schluss.index === avant.gewaehlt;
+      if (!zurueck || jet || !(raeumung && raeumung.ok)) {
+        return { statut: "FAIL", lu: { ...avant, verdikt_ohne_pruefung: verdikt, jet, raeumung, schluss },
+          grund: `SEQUENCE FINALE : ${jet ? `le geste s est interrompu (« ${jet} ») ; ` : ""}${!(raeumung && raeumung.ok) ? "une question de la maison reste peut-etre ouverte ; " : ""}`
+            + (zurueck ? `le regime est relu revenu a « ${avant.labels[avant.gewaehlt]} »`
+              : `LE REGIME N EST PAS REVENU : la maison est en « ${schluss.bekannt ? avant.labels[schluss.index] : "(illisible)"} » au lieu de « ${avant.labels[avant.gewaehlt]} ». La restauration de la sauvegarde de la sequence le ramene ; a defaut, Stammdaten › Sperrregel › « ${avant.labels[avant.gewaehlt]} » › Regel ändern, par un profil de DOKUMENTREGEL_ROLLEN`) };
+      }
+      verdikt.lu = { ...(verdikt.lu || {}), frage_geraeumt: raeumung, regime_schluss: avant.labels[schluss.index] };
+      return verdikt;
+    }
+
     const ziel = avant.gewaehlt === 0 ? 1 : 0;   // l AUTRE regime, celui qu on ne veut pas poser
     const marke = await toastWache(page);
     const klick = await page.evaluate((i) => {
@@ -1859,7 +1975,7 @@ export const GESTE = {
       + "(c) huit profils mesurent EN MEME TEMPS sur ce staging — un regime strict en vigueur une a trois minutes (le temps que l ecriture retombe) fausserait la planification et la liberation de paie de tous les autres lots ; "
       + "(d) chaque sens laisse sa ligne « dokumentregel_geaendert » au Verlauf de la maison. "
       + `L ecran EST la et le droit EST accorde (regimes lus : ${JSON.stringify(avant.labels)}, en vigueur : « ${avant.labels[avant.gewaehlt]} »). `
-      + "PRECONDITION NOMMEE : une maison d essai (un locataire dedie) ou un creneau ou aucun autre lot ne mesure ; le geste se joue alors a la main, "
+      + "PRECONDITION NOMMEE : la SEQUENCE FINALE (24.09 : JOSAN_V10_SCHLUSSSEQUENZ=spielen, apres la sauvegarde relue et avant sa restauration — ce geste y joue alors l aller-retour entier, relu, et la restauration efface cloches et lignes), ou une maison d essai (un locataire dedie) ou un creneau ou aucun autre lot ne mesure ; hors sequence, le geste se joue a la main, "
       + "par un profil de DOKUMENTREGEL_ROLLEN (master, chefin, teamleiter, verwaltung), qui bascule, relit le radar « WER IST NICHT PLANBAR », rebascule, "
       + "et reprend a la main les cloches « nicht_planbar » posees entre-temps. Aucun autre lot du balayage ne peut semer cette precondition : elle n est pas un objet, c est l etat de la maison." };
     };

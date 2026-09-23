@@ -310,7 +310,61 @@
 //       la porte : le 🗑 des Kosten est rendu sans aucune condition de role.
 //       Se croire garde par ce qui ne garde rien, c est etre expose le jour ou
 //       le vrai verrou bouge.
+//
+//  ⑭ 24.09.2026 — LES TROIS ROUGES MEDICAUX N ETAIENT PAS DANS L APP, ET LE
+//    LOT NE RETIRAIT PAS CE QU IL POSAIT. Quatre reparations.
+//
+//     ① LA CARTE ETAIT LA, EN CAPITALES. Le tour 4 (23.09, 21 h 13) a rendu
+//       FAIL « ne se relit pas apres 180 s » alors que la porte avait dit
+//       « ✓ Medizinisches Dokument gespeichert » en 4 s — et le geste SUIVANT
+//       trouvait deja l echeance prise (`echeances_prises` de « oeffnen » :
+//       2027-10-09, celle que « hochladen » venait de poser). La carte porte
+//       le porteur dans `<span className="kf-chip grau">👤 {d.maName}</span>`
+//       (VerwaltungBereich.jsx, chercher `data-dokument=`), et `.kf-chip` est
+//       peint `text-transform:uppercase` (src/styles.js, chercher
+//       `.kf-chip{font-size`). `innerText` rend ce qui est PEINT :
+//       « 👤 M15 BURAK ŞAHIN », que « M15 Burak Şahin » ne contient pas. Le
+//       filtre `auch: [maName]` rejetait donc TOUTES les cartes de M15, et
+//       « oeffnen » lisait `karten_des_traegers: 0` sur six cartes presentes.
+//       C est la lecon « un format qui ne colle pas se lit comme une
+//       absence », en capitales. La relecture medicale compare desormais aussi
+//       le `textContent` (le texte du DOM, que le CSS ne transforme pas) : le
+//       drapeau `roh` de `op()`, pose par les seuls appels medicaux — les
+//       lignes de Kosten et de PSA gardent exactement leur lecture d hier.
+//     ② CHAQUE ANCRE MEDICALE RETIRE SA PIECE, ET RELIT LE RETRAIT. Le ④bis
+//       ci-dessus (« la seule exception assumee ») est REVOQUE : un PASS
+//       depend de la relecture de son retrait. La piece de CE lauf repart par
+//       les deux portes de la maison, dans l ordre qu elles exigent — « 🗑 »
+//       (`dokumentLoeschen`, mot LÖSCHEN + motif, archive) puis, dans
+//       « 🗃 Archivierte Dokumente » du dossier, « 🗑 Endgültig löschen »
+//       (`dokumentEndgueltigLoeschen`, motif, Art. 17 : la Personalakte, le
+//       binaire et sa ligne d index partent). Les deux se visent par
+//       l IDENTITE (`data-dokument` puis `data-archiv`, le meme id), jamais par
+//       une date. « oeffnen » ne vise plus une carte TROUVEE : ouvrir la
+//       piece d un homme du monde ecrit une ligne Art. 9 que rien ne reprend ;
+//       il depose la sienne, l ouvre, la retire.
+//     ③ LA PORTE DE RETOUR SE MESURE AVANT DE POSER. La purge juge
+//       `monatsWache(alt.deletedAt)`, c est-a-dire le mois COURANT : chaque
+//       geste lit d abord les mois clos a l ecran « Monat & Statistik »
+//       (`monatOffen`, module partage) et ne depose RIEN si le mois de
+//       l horloge est clos ou illisible.
+//     ④ LES SIX PIECES LAISSEES PAR LES TOURS DU 17.09 ET DU 23.09 SONT
+//       REPRISES, PAR LEUR ECHEANCE NOMMEE AU REGISTRE. `MED_REST_BEKANNT`
+//       liste les six echeances que BEWEIS-BE-verwaltung.jsonl nomme comme
+//       deposees par ce lot (toutes « Psychologische Untersuchung », toutes
+//       sur M15) ; aucune n existe dans le monde seme (WELT-D0-DUMP et
+//       WELT-VOLL-DUMP : les pieces medicales de M15 expirent le 31.12.2027).
+//       Une echeance portee par DEUX cartes, ou par une carte d un autre
+//       type, n est pas touchee : elle est nommee.
+//    Ce qui reste au monde apres un tour vert : les lignes de Verlauf
+//    (`dokument_erfasst`, `dokument_geloescht`, `dokument_endgueltig_geloescht`,
+//    `medizinisch_geoeffnet`), la ligne du ZUGRIFFSPROTOKOLL (Art. 9 : le
+//    journal d un acces survit a la piece, c est son objet), et les cloches
+//    que les deux portes sonnent (« Dokument aus deiner Personalakte
+//    entfernt » et « Dokument endgültig gelöscht » chez M15, une chez
+//    dispo:verwaltung) — chacune porte le motif marque du lot.
 // ============================================================
+import { monatOffen, dateiInFeld } from "./_verwaltung-gemeinsam.mjs";
 import {
   // `hatBetrag` n est plus importe : il n ancre pas le montant a gauche
   // (voir `betragGenau` plus bas), et un lot qui garde les deux finit par
@@ -472,6 +526,8 @@ function op(page, b) {
 
     const zeileVon = (e) => ({
       text: N(e.innerText).slice(0, 320),
+      // 24.09 — le texte du DOM, que le CSS ne met pas en capitales (⑭ ①).
+      roh: N(e.textContent).slice(0, 320),
       // L IDENTITE de la ligne quand le magasin la donne : la carte du
       // Papierkorb porte `data-papierkorb`, celle de l archive `data-archiv`.
       // Un identifiant ne se traduit pas, ne se trie pas et ne se confond pas
@@ -529,10 +585,17 @@ function op(page, b) {
      *  une ligne du monde a « 130,47 € » devenait la cible UNIQUE et partait
      *  au Papierkorb. `auchRe` existe pour cela : le temoin s y ecrit comme
      *  une EXPRESSION ancree, jamais comme un morceau de texte. */
+    //  24.09 — `b.roh` : le texte du DOM EN PLUS du texte peint. Une pastille
+    //  `.kf-chip` est peinte en capitales (styles.js) : son `innerText` ne
+    //  contient plus « M15 Burak Şahin ». Seuls les appels medicaux posent ce
+    //  drapeau (voir ⑭ ① en tete) ; les montants (`auchRe`) restent jugés sur
+    //  le texte peint, ancre a gauche, comme avant.
     const passt = (e, treffer, auch, auchRe) => {
       const t = N(e.innerText);
-      if (treffer && !t.includes(treffer)) return false;
-      if (!(auch || []).every((a) => t.includes(a))) return false;
+      const roh = b.roh ? N(e.textContent) : "";
+      const hat = (x) => t.includes(x) || (!!b.roh && roh.includes(x));
+      if (treffer && !hat(treffer)) return false;
+      if (!(auch || []).every((a) => hat(a))) return false;
       return (auchRe || []).every((r) => { try { return new RegExp(r).test(t); } catch { return false; } });
     };
 
@@ -1356,18 +1419,14 @@ async function bestellungAnlegen(page, { artikel, menge, lieferant, betrag, datu
 async function medKartenMitDatum(page, ablauf, auch) {
   let da = false, n = 0, gefunden = [];
   for (const l of tagLabelsVon(ablauf)) {
-    const r = await zeilen(page, Z_MED, l, ".kf-liste > .kf-item", 6, auch);
+    // 24.09 — `roh` : le porteur vit dans une pastille peinte en capitales
+    // (⑭ ① en tete) ; sans lui, `auch: [maName]` ne trouvait AUCUNE carte.
+    const r = await op(page, { op: "zeilen", spec: Z_MED, treffer: l, zeilenSel: ".kf-liste > .kf-item", max: 6, auch, roh: true });
     if (!r.da) continue;
     da = true;
     if (r.n > n) { n = r.n; gefunden = r.zeilen || []; }
   }
   return { da, n, zeilen: gefunden };
-}
-
-/** La carte medicale de M15 qui porte CETTE echeance, ou null. */
-async function medKarteSuchen(page, ablauf) {
-  const r = await medKartenMitDatum(page, ablauf, [maName(MED_MA)]);
-  return r.n ? r.zeilen[0] : null;
 }
 
 /** LA PREMIERE ECHEANCE DE LA SERIE QUE PERSONNE NE PORTE ENCORE.
@@ -1415,9 +1474,23 @@ async function unsereMedKarte(page, reihe) {
 
 /** Depose un document medical sur M15 avec l echeance donnee, et rend la carte
  *  relue. Le formulaire s ouvre VIDE depuis S21 : Mitarbeiter et Dokumenttyp
- *  doivent etre explicitement choisis, sinon la porte refuse avant d ecrire. */
-async function medDokumentAnlegen(page, { ablauf, datum }) {
+ *  doivent etre explicitement choisis, sinon la porte refuse avant d ecrire.
+ *
+ *  24.09.2026 — LA CARTE SE RECONNAIT A SON IDENTITE NEUVE. On releve les
+ *  `data-dokument` de la section AVANT d ouvrir le formulaire ; la carte de ce
+ *  depot est l UNIQUE identite neuve qui nomme M15 (texte du DOM, ⑭ ①) et,
+ *  quand une echeance est posee, qui la porte. C est cette identite que les
+ *  deux portes de retrait visent ensuite. `datei` (un chemin) joint un temoin
+ *  au formulaire (« 📎 Datei anhängen ») : c est la SEULE porte de la
+ *  Personalakte qui accepte un fichier, donc un NOM que le Datencenter
+ *  affiche (S90, lot 4). `ablauf` peut etre nul : la piece est alors
+ *  « unbefristet », hors de tout radar d echeance. */
+async function medDokumentAnlegen(page, { ablauf = null, datum, datei = null }) {
   const spur = {};
+  const vorher = await medKarten(page);
+  if (!vorher.da) return { ok: false, blockiert: true, spur,
+    grund: "la section 🔒 MEDIZINISCHE UNTERLAGEN ne se lit pas AVANT le depot : sans les identites d avant, la carte neuve ne se designe pas, et on ne depose rien a l aveugle" };
+  spur.ids_vorher = vorher.ids.size;
   const ouvre = await knopfWort(page, Z_MED, "Hochladen");
   if (!ouvre.ok) {
     const s = await sektion(page, Z_MED, 1200);
@@ -1443,8 +1516,37 @@ async function medDokumentAnlegen(page, { ablauf, datum }) {
   }
   spur.typ = typWahl.gewaehlt || null;
   await feld(page, Z_MED_FORM, "Ausgestellt am", datum, 2);
-  await feld(page, Z_MED_FORM, "Ablaufdatum", ablauf, 3);
+  // Une echeance nulle ne s ecrit pas : poser la chaine « null » dans un champ
+  // de date le viderait peut-etre, peut-etre pas — on ne le laisse pas au hasard.
+  if (ablauf) await feld(page, Z_MED_FORM, "Ablaufdatum", ablauf, 3);
   await warten(300);
+  // LE TEMOIN, QUAND IL Y EN A UN. `onFile` (MedizinischTab) compresse, ecrit
+  // le binaire (`saveFile`), puis pose `dateiId` et `fname` dans le formulaire
+  // — le bouton 📎 porte alors le nom du fichier. On attend CE nom avant
+  // « Speichern » : enregistrer pendant `busy` partirait sans la piece jointe.
+  if (datei) {
+    const name = String(datei).split(/[\\/]/).pop();
+    spur.datei = name;
+    const hoch = await dateiInFeld(page, () => {
+      const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+      const sec = [...document.querySelectorAll("section.sec")]
+        .find((s) => n((s.querySelector(".sec-n") || {}).innerText).replace(/️/g, "") === "🔒");
+      return sec ? sec.querySelector(".kf-item.blau input[type=file]") : null;
+    }, null, datei);
+    if (!hoch.ok) return { ok: false, spur, grund: `le temoin ne se joint pas au formulaire medical : ${hoch.grund}` };
+    const angehaengt = await bisFakt(() => page.evaluate((nm) => {
+      const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+      const sec = [...document.querySelectorAll("section.sec")]
+        .find((s) => n((s.querySelector(".sec-n") || {}).innerText).replace(/️/g, "") === "🔒");
+      const form = sec && sec.querySelector(".kf-item.blau");
+      if (!form) return null;
+      const b = [...form.querySelectorAll("button")].find((x) => n(x.textContent).startsWith("📎"));
+      return b && !b.disabled && n(b.textContent).includes(nm) ? n(b.textContent) : null;
+    }, name), 60, 700);
+    spur.datei_angehaengt = angehaengt.ok ? angehaengt.wert : null;
+    if (!angehaengt.ok) return { ok: false, spur,
+      grund: `le formulaire ne porte pas le temoin « ${name} » ${angehaengt.sekunden} s apres le depot du fichier (le bouton 📎 ne l affiche pas) : RIEN n a ete enregistre` };
+  }
   spur.garde_nach_wahl = (await labels(page, Z_MED_FORM)).gesperrt;
   // LA GUETTE AVANT LE CLIC. `speichern` (chercher
   // `Medizinisches Dokument gespeichert` dans VerwaltungBereich.jsx)
@@ -1459,13 +1561,22 @@ async function medDokumentAnlegen(page, { ablauf, datum }) {
   const antwort = await antwortAbwarten(page, marke);
   spur.antwort = { text: antwort.antwort && antwort.antwort.text, typ: antwort.antwort && antwort.antwort.typ, nach_s: antwort.nach_s };
   if (antwort.refus) return { ok: false, refus: antwort.refus, spur, grund: `la porte refuse le dépôt médical, mot pour mot : « ${antwort.refus} »` };
-  // La carte se reconnaît à SON échéance, pas au nom seul : M15 peut déjà
-  // porter une autre pièce médicale, et prendre « la première du porteur »
-  // relirait la voisine au lieu de celle qu on vient de déposer.
-  const attente = await faktAbwarten(page, () => medKarteSuchen(page, ablauf), 180);
+  // La carte se reconnait a son IDENTITE NEUVE, puis au porteur et a
+  // l echeance : M15 porte deja d autres pieces medicales.
+  const attente = await faktAbwarten(page, async () => {
+    const k = await medKarten(page);
+    const neu = k.zeilen.filter((z) => z.datenId && !vorher.ids.has(z.datenId)
+      && String(z.roh || z.text || "").includes(maName(MED_MA))
+      && (!ablauf || datumDrin(z.roh || z.text, ablauf)));
+    if (neu.length > 1) return { mehrere: neu.map((z) => z.datenId) };
+    return neu.length === 1 ? neu[0] : null;
+  }, 180);
   spur.sekunden = attente.sekunden;
   spur.schreibungen = attente.schreibungen || null;
-  if (!attente.ok) return { ok: false, spur, grund: `la pièce médicale de ${maName(MED_MA)} (échéance ${ablauf}) ne se relit pas dans « MEDIZINISCHE UNTERLAGEN » après ${attente.sekunden} s · ${antwortWort(antwort)}` };
+  if (attente.ok && attente.wert && attente.wert.mehrere) return { ok: false, spur, gespeichert: true, mehrere: attente.wert.mehrere,
+    grund: `${attente.wert.mehrere.length} cartes NEUVES de ${maName(MED_MA)} apres un seul depot (${attente.wert.mehrere.join(", ")}) : la sonde ne sait plus laquelle est la sienne, et elle ne retire rien` };
+  if (!attente.ok) return { ok: false, spur, gespeichert: !!(antwort.antwort && antwort.antwort.typ === "ok"),
+    grund: `la pièce médicale de ${maName(MED_MA)} (échéance ${ablauf || "aucune"}) ne se relit pas dans « MEDIZINISCHE UNTERLAGEN » après ${attente.sekunden} s · ${antwortWort(antwort)}` };
   return { ok: true, karte: attente.wert, spur };
 }
 
@@ -1520,6 +1631,202 @@ async function rueckwegZeugen(page, spec, sel) {
   const r = await zeilen(page, spec, null, sel, 60);
   return (r.zeilen || []).flatMap((z) => z.testids || [])
     .filter((t) => RUECKWEG_TESTIDS.test(String(t || "")));
+}
+
+// ============================================================
+//  24.09.2026 — LA PIECE MEDICALE DE LA RECETTE, DE BOUT EN BOUT (⑭ en tete).
+//
+//  Poser, relire, RETIRER, relire le retrait. Les quatre pas partagent une
+//  seule identite : le `data-dokument` de la carte, que la carte archivee
+//  reprend sous `data-archiv` (VerwaltungBereich.jsx, chercher `data-archiv=`).
+//  Ces outils sont EXPORTES : S90 (lot 4) seme sa piece du Datencenter par la
+//  meme porte, et la retire par les memes deux gestes.
+// ============================================================
+
+/** Toutes les cartes de la section 🔒, avec leur identite et leur texte BRUT.
+ *  Le plafond est large : la maison porte plusieurs dizaines de pieces
+ *  medicales, et un releve tronque lirait une absence. */
+async function medKarten(page) {
+  const r = await op(page, { op: "zeilen", spec: Z_MED, zeilenSel: ".kf-liste > .kf-item", max: 500, roh: true });
+  return { da: !!r.da, zeilen: r.zeilen || [],
+    ids: new Set((r.zeilen || []).map((z) => z.datenId).filter(Boolean)) };
+}
+
+/** LE PREMIER GESTE DU RETRAIT : « 🗑 » sur la carte, mot LÖSCHEN et motif
+ *  (`dokumentLoeschen` pose `deletedAt` : la piece est ARCHIVEE). Le fait se
+ *  relit : la carte de CETTE identite a quitte la section 🔒. */
+async function medArchivieren(page, o, { id, grund }) {
+  const nav = await zumSchirm(page, o, "PERSONAL & KOSTEN", "Medizin. Unterlagen", Z_MED);
+  if (!nav.ok) return { ok: false, stufe: "archiv", grund: nav.grund };
+  const klick = await zeileKnopf(page, Z_MED, null, "🗑", { zeilenSel: ".kf-liste > .kf-item", ident: id });
+  if (!klick.ok) return { ok: false, stufe: "archiv", grund: `la carte ${id} n offre pas 🗑 : ${klick.grund}` };
+  await warten(700);
+  const marke = await toastWache(page);
+  const antwort = await frageMitWort(page, grund);
+  if (!antwort.ok) return { ok: false, stufe: "archiv", box: antwort.box,
+    grund: `la confirmation forte du retrait n a pas abouti : ${antwort.grund}` };
+  const rep = await antwortAbwarten(page, marke);
+  if (rep.refus) return { ok: false, stufe: "archiv", refus: rep.refus,
+    grund: `la porte refuse le retrait de la piece ${id}, mot pour mot : « ${rep.refus} »` };
+  const weg = await faktAbwarten(page, async () => {
+    const r = await op(page, { op: "zeilen", spec: Z_MED, zeilenSel: ".kf-liste > .kf-item", max: 6, ident: id });
+    return r.da && r.n === 0 ? r : null;
+  }, 180);
+  if (!weg.ok) return { ok: false, stufe: "archiv",
+    grund: `la carte ${id} est encore dans « MEDIZINISCHE UNTERLAGEN » ${weg.sekunden} s apres le retrait confirme · ${antwortWort(rep)}` };
+  return { ok: true, sekunden: weg.sekunden, wort: antwort.wort, antwort: rep.antwort };
+}
+
+/** LE SECOND GESTE : « 🗑 Endgültig löschen » dans « 🗃 Archivierte Dokumente »
+ *  du dossier de M15 (`dokumentEndgueltigLoeschen`, motif, Art. 17 : la
+ *  Personalakte, le binaire et sa ligne d index partent). Le bouton se vise
+ *  par la ligne d identite `data-archiv` et par le PREFIXE de son
+ *  `data-testid` (`dok-endgueltig-`), jamais par un mot. Le fait se relit :
+ *  l identite a quitte l archive. */
+async function medPurgieren(page, o, { id, grund }) {
+  const auf = await archivOeffnen(page, o);
+  if (!auf.ok) return { ok: false, stufe: "purge", grund: `l archive du dossier de ${maName(MED_MA)} ne s ouvre pas : ${auf.grund}` };
+  const da = await faktAbwarten(page, async () => {
+    const a = await archivZeilen(page);
+    return a.ids.includes(id) ? a : null;
+  }, 120);
+  if (!da.ok) return { ok: false, stufe: "purge",
+    grund: `la piece ${id} ne se relit pas dans « 🗃 Archivierte Dokumente » ${da.sekunden} s apres son retrait : ni purge ni retour ne peuvent la viser` };
+  await detailsAuf(page, Z_KASTEN, "🗃");
+  const klick = await zeileKnopf(page, Z_KASTEN, null, "", { zeilenSel: "details .kf-item[data-archiv]", ident: id, testidPraefix: "dok-endgueltig-" });
+  if (!klick.ok) return { ok: false, stufe: "purge", recht: true,
+    grund: `la ligne archivee ${id} n offre pas « 🗑 Endgültig löschen » ([data-testid="dok-endgueltig-${id}"]) : RueckwegKnopf ne rend rien hors de VERWALTUNG_RUECKWEG_ROLLEN (master, chefin, verwaltung) — ${klick.grund}` };
+  await warten(700);
+  const marke = await toastWache(page);
+  const antwort = await frageMitGrund(page, grund);
+  if (!antwort.ok) return { ok: false, stufe: "purge", box: antwort.box,
+    grund: `la boite « Dokument endgültig löschen » n a pas abouti : ${antwort.grund}` };
+  const rep = await antwortAbwarten(page, marke);
+  if (rep.refus) return { ok: false, stufe: "purge", refus: rep.refus,
+    grund: `la porte refuse la purge de la piece ${id}, mot pour mot : « ${rep.refus} »`
+      + (istMonatsWache(rep.refus) ? ` — le mois ${monatAus(rep.refus)} (celui du RETRAIT, monatsWache(alt.deletedAt)) est clos ; ${MONAT_OEFFNEN}` : "") };
+  const weg = await faktAbwarten(page, async () => {
+    const a = await archivZeilen(page);
+    return a.da && !a.ids.includes(id) ? a : null;
+  }, 180);
+  if (!weg.ok) return { ok: false, stufe: "purge",
+    grund: `la piece ${id} est encore dans « 🗃 Archivierte Dokumente » ${weg.sekunden} s apres la purge confirmee · ${antwortWort(rep)}` };
+  return { ok: true, sekunden: weg.sekunden, antwort: rep.antwort };
+}
+
+/** LE RETRAIT COMPLET d une piece medicale de la recette : archiver, purger.
+ *  `archiviert` dit si la piece a quitte la section 🔒 — une piece archivee et
+ *  non purgee est une demi-remise en etat, et l appelant la NOMME en FAIL. */
+export async function medEigeneEntfernen(page, o, { id, grund }) {
+  if (!id) return { ok: false, archiviert: false, grund: "aucune identite a retirer" };
+  const a = await medArchivieren(page, o, { id, grund });
+  if (!a.ok) return { ok: false, archiviert: false, archiv: a, grund: a.grund };
+  const p = await medPurgieren(page, o, { id, grund });
+  if (!p.ok) return { ok: false, archiviert: true, archiv: a, purge: p,
+    grund: `${p.grund} — LA PIECE ${id} DORT DANS « 🗃 Archivierte Dokumente » du dossier de ${maName(MED_MA)} : a purger a la main (Dokumente & Scheine › ${maName(MED_MA)} › 🗃 › « 🗑 Endgültig löschen », motif)` };
+  return { ok: true, archiviert: true, archiv: a, purge: p };
+}
+
+/** LE DEPOT D UNE PIECE MEDICALE DE LA RECETTE, sur l ecran medical, avec son
+ *  identite. `datei` et `ablauf` sont facultatifs (voir `medDokumentAnlegen`). */
+export async function medEigeneAnlegen(page, o, { ablauf = null, datum, datei = null }) {
+  const nav = await zumSchirm(page, o, "PERSONAL & KOSTEN", "Medizin. Unterlagen", Z_MED);
+  if (!nav.ok) return { ok: false, blockiert: true, grund: nav.grund };
+  const pose = await medDokumentAnlegen(page, { ablauf, datum, datei });
+  if (!pose.ok) return pose;
+  const id = pose.karte && pose.karte.datenId;
+  if (!id) return { ok: false, gespeichert: true, spur: pose.spur, karte: pose.karte,
+    grund: "la carte deposee ne porte pas d identite (data-dokument) : aucun retrait ne peut la viser a coup sur" };
+  return { ok: true, id, karte: pose.karte, spur: pose.spur };
+}
+
+export { MED_MA };
+
+/** LE MOIS DU RETRAIT, lu une fois par lauf (⑭ ③). */
+let MONAT_LESUNG = null;
+async function rueckwegVorDemAkt(page, o) {
+  if (!(MONAT_LESUNG && MONAT_LESUNG.bekannt)) MONAT_LESUNG = await monatOffen(page, o);
+  const m = MONAT_LESUNG;
+  if (!m.bekannt) return { ok: false, statut: "BLOCKED", monat: m,
+    grund: `RIEN N A ETE POSE : la porte de retour de la piece d essai (dokumentEndgueltigLoeschen → monatsWache(alt.deletedAt), c est-a-dire le mois COURANT) ne se mesure pas avant le depot — ${m.grund}` };
+  if (!m.offen) return { ok: false, statut: "BLOCKED", monat: m,
+    grund: `RIEN N A ETE POSE : le mois ${m.monat} est clos (lu a l ecran « Monat & Statistik » : ${(m.geschlossen || []).join(" · ")}), et la purge de la piece d essai y serait refusee — elle resterait a la corbeille de ${maName(MED_MA)}. ${MONAT_OEFFNEN}` };
+  return { ok: true, monat: m };
+}
+
+// ------------------------------------------------------------
+//  LES SIX PIECES QUE CE LOT A LAISSEES, NOMMEES PAR LE REGISTRE (⑭ ④).
+//  Source : docs/AUTOPILOT/VT2609/PROBE/BEWEIS-BE-verwaltung.jsonl — lignes du
+//  17.09 (13:21) et du tour 4 (23.09, 21:13), champ `ablauf` ou
+//  `echeances_prises`, type `saisie.typ` / `vorbereitung.typ`. Aucune de ces
+//  echeances n existe dans le monde seme (les pieces medicales de M15 y
+//  expirent le 31.12.2027).
+// ------------------------------------------------------------
+const MED_REST_TYP = "Psychologische Untersuchung";
+const MED_REST_BEKANNT = [
+  { ablauf: "2027-10-07", quelle: "17.09 · verwaltung-medizinisch-hochladen" },
+  { ablauf: "2027-10-08", quelle: "17.09 · verwaltung-medizinisch-oeffnen" },
+  { ablauf: "2028-10-07", quelle: "17.09 · verwaltung-medizinisch-loeschen" },
+  { ablauf: "2027-10-09", quelle: "23.09 tour 4 · verwaltung-medizinisch-hochladen" },
+  { ablauf: "2027-10-10", quelle: "23.09 tour 4 · verwaltung-medizinisch-oeffnen" },
+  { ablauf: "2028-10-08", quelle: "23.09 tour 4 · verwaltung-medizinisch-loeschen" },
+];
+
+/** LA NACHLESE : chaque echeance nommee, si UNE seule carte de M15 la porte
+ *  et qu elle est du type que ce lot depose, repart par les deux portes. Deux
+ *  cartes, un autre type, ou pas d identite : on ne touche a rien et on le
+ *  dit. Rend { ergebnisse, halb } — `halb` = archivees et non purgees. */
+async function medRestNachlesen(page, o, grund) {
+  const ergebnisse = [];
+  for (const r of MED_REST_BEKANNT) {
+    const nav = await zumSchirm(page, o, "PERSONAL & KOSTEN", "Medizin. Unterlagen", Z_MED);
+    if (!nav.ok) { ergebnisse.push({ ...r, stand: "nicht_lesbar", grund: nav.grund }); break; }
+    const k = await medKartenMitDatum(page, r.ablauf, [maName(MED_MA)]);
+    if (!k.da) { ergebnisse.push({ ...r, stand: "nicht_lesbar" }); continue; }
+    if (k.n === 0) { ergebnisse.push({ ...r, stand: "schon_weg" }); continue; }
+    if (k.n > 1) { ergebnisse.push({ ...r, stand: "mehrdeutig", n: k.n }); continue; }
+    const z = k.zeilen[0];
+    if (!String(z.roh || z.text || "").includes(MED_REST_TYP)) { ergebnisse.push({ ...r, stand: "fremder_typ", titel: z.titel }); continue; }
+    if (!z.datenId) { ergebnisse.push({ ...r, stand: "ohne_identitaet" }); continue; }
+    const weg = await medEigeneEntfernen(page, o, { id: z.datenId, grund: `${grund} · Rest ${r.ablauf} (${r.quelle})` });
+    ergebnisse.push({ ...r, id: z.datenId,
+      stand: weg.ok ? "entfernt" : (weg.archiviert ? "HALB_archiviert_nicht_gepurgt" : "nicht_entfernt"),
+      grund: weg.ok ? undefined : weg.grund });
+  }
+  return { ergebnisse, halb: ergebnisse.filter((e) => String(e.stand).startsWith("HALB")) };
+}
+
+/** UN GESTE MEDICAL QUI DEPOSE SA PIECE, ET LA RETIRE EN SORTANT.
+ *  Le corps recoit `piece` : il y ecrit `id` des que la piece existe et
+ *  `stand` (« aktiv », « archiviert », « weg ») a chaque pas. En sortant —
+ *  verdict rendu, refus, ou jet — la piece encore la repart par les deux
+ *  portes (archiver, purger), ou par la seule purge si elle dort deja a la
+ *  corbeille. Un PASS ne survit qu a un retrait RELU ; un retrait rate rend
+ *  FAIL et NOMME la piece et le geste manuel qui la reprend (lecon H : un
+ *  vert paye par un monde ampute n est pas un vert). */
+async function mitEigenerPiece(page, o, grund, koerper) {
+  const piece = { id: null, stand: "keins" };
+  let r = null, jet = null;
+  try { r = await koerper(piece); }
+  catch (e) { jet = String((e && e.message) || e).slice(0, 240); }
+  let putz = null;
+  if (piece.id && piece.stand === "aktiv") {
+    putz = await medEigeneEntfernen(page, o, { id: piece.id, grund });
+  } else if (piece.id && piece.stand === "archiviert") {
+    const p = await medPurgieren(page, o, { id: piece.id, grund });
+    putz = p.ok ? { ok: true, archiviert: true, purge: p }
+      : { ok: false, archiviert: true, purge: p,
+        grund: `${p.grund} — LA PIECE ${piece.id} DORT DANS « 🗃 Archivierte Dokumente » du dossier de ${maName(MED_MA)} : a purger a la main (Dokumente & Scheine › ${maName(MED_MA)} › 🗃 › « 🗑 Endgültig löschen », motif)` };
+  }
+  if (putz && putz.ok) piece.stand = "weg";
+  const lu = { ...((r && r.lu) || {}), piece: { id: piece.id, stand: piece.stand }, ...(putz ? { retrait: putz } : {}) };
+  if (jet) return { statut: "FAIL", lu,
+    grund: `le geste s est interrompu : ${jet}` + (piece.stand === "weg" ? " — la piece d essai a ete retiree ensuite, et le retrait relu"
+      : piece.id ? ` — LA PIECE ${piece.id} RESTE (${piece.stand}) : ${putz && putz.grund ? putz.grund : "retrait non tente"}` : "") };
+  if (putz && !putz.ok) return { statut: "FAIL", lu,
+    grund: `${r && r.grund ? `${r.grund} — ET ` : ""}LE MONDE N EST PAS RENDU : ${putz.grund}`
+      + (r && r.statut && r.statut !== "FAIL" ? ` (le geste lui-meme avait mesure « ${r.statut} »)` : "") };
+  return { ...(r || { statut: "FAIL", grund: "le geste n a rendu aucun verdict" }), lu };
 }
 
 // ============================================================
@@ -2081,68 +2388,63 @@ export const GESTE = {
   // ------------------------------------------------------------
   "verwaltung-medizinisch-hochladen": async (page, o, g) => {
     const tag = g.tag || "2026-10-07";
-    const lu = {};
-    const nav = await zumSchirm(page, o, "PERSONAL & KOSTEN", "Medizin. Unterlagen", Z_MED);
-    if (!nav.ok) return { statut: "BLOCKED", lu: { sektionen: await sektionen(page) }, grund: nav.grund };
+    // ⓪ 24.09 — la porte de retour, mesuree AVANT de poser (⑭ ③).
+    const tor = await rueckwegVorDemAkt(page, o);
+    if (!tor.ok) return { statut: tor.statut, lu: { monat: tor.monat }, grund: tor.grund };
+    // ⓪bis 24.09 — la NACHLESE des six pieces que les tours du 17.09 et du
+    // 23.09 ont laissees sur M15, nommees par le registre (⑭ ④). Elle passe
+    // AVANT le depot du jour : la serie d echeances se libere, et le monde
+    // que ce geste laisse est celui qu il a trouve, moins les restes du lot.
+    const nachlese = await medRestNachlesen(page, o, `${MARKE} Nachlese der Probestuecke (bloc BE, verwaltung-medizinisch-hochladen, lauf ${LAUF})`);
+    const grundRetrait = `${MARKE} retrait de la piece d essai (bloc BE, verwaltung-medizinisch-hochladen, lauf ${LAUF})`;
+    const r = await mitEigenerPiece(page, o, grundRetrait, async (piece) => {
+      const lu = { monat: tor.monat };
+      const nav = await zumSchirm(page, o, "PERSONAL & KOSTEN", "Medizin. Unterlagen", Z_MED);
+      if (!nav.ok) return { statut: "BLOCKED", lu: { ...lu, sektionen: await sektionen(page) }, grund: nav.grund };
 
-    const vorher = await zeilen(page, Z_MED, null, ".kf-liste > .kf-item");
-    lu.karten_vorher = vorher.n;
-    lu.kopf_vorher = (await sektion(page, Z_MED, 200)).titel;
+      const vorher = await zeilen(page, Z_MED, null, ".kf-liste > .kf-item");
+      lu.karten_vorher = vorher.n;
+      lu.kopf_vorher = (await sektion(page, Z_MED, 200)).titel;
 
-    // ⓪ CE QUE LES TOURS PRÉCÉDENTS ONT LAISSÉ : ON LE NOMME, ON NE JUGE PAS
-    //    DESSUS (23.09, et c est un demi-tour assumé).
-    //
-    //    LE 17.09 AVAIT INTRODUIT UN CHEMIN `ausTourVorher` : quand une carte
-    //    de M15 portait une échéance de la série d essai, le geste la RELISAIT
-    //    et rendait PASS sans rien écrire. L intention était juste (ne pas
-    //    déposer un second dossier Art. 9 à chaque tour) ; le prédicat, non.
-    //    Le formulaire médical n offre AUCUN champ libre et la carte n affiche
-    //    que trois choses — 🔒 type, 👤 porteur, ⏳ échéance (chercher
-    //    `data-dokument=` dans VerwaltungBereich.jsx) : RIEN n y distingue une
-    //    pièce de la sonde d un G25 ou d un Bahnarzt du monde VT2609 qui
-    //    expirerait entre le 07 et le 31 octobre 2027. Le fichier le disait
-    //    déjà en toutes lettres vingt lignes plus loin, dans
-    //    « verwaltung-medizinisch-loeschen » (« rien ne prouve qu elle est de
-    //    la sonde et non du monde »), et refusait pour cette raison de la
-    //    toucher : deux gestes du même lot ne peuvent pas trancher à l inverse
-    //    sur le MÊME prédicat, et surtout pas dans le sens du vert.
-    //
-    //    CE QUI LE REMPLACE. La carte trouvée est NOMMÉE dans `lu.rueckstand`
-    //    et rien d autre ; le geste dépose ensuite la sienne sur la première
-    //    échéance que PERSONNE ne porte, et c est sur ELLE seule qu il juge.
-    //    Le prix est une pièce de plus par tour sur M15 ; la série de
-    //    vingt-cinq échéances le borne, et son épuisement rend BLOCKED en
-    //    appelant le pupitre (`freieAblauf`) — exactement ce que l en-tête ⑦
-    //    et ⑨ annoncent comme dette.
-    const unser = await unsereMedKarte(page, MED_REIHE_LESEN);
-    if (unser.ok || unser.mehrdeutig)
-      lu.rueckstand = `une carte de ${maName(MED_MA)} porte déjà l échéance d essai ${unser.ablauf} : elle n est ni reprise ni jugée — rien ne prouve qu elle est de la sonde et non du monde. Au pupitre de ramasser les pièces d essai de ${maName(MED_MA)} (écran « Medizin. Unterlagen »)`;
+      const frei = await freieAblauf(page, MED_REIHE_LESEN);
+      lu.echeances_prises = frei.belegt;
+      if (!frei.ok) return { statut: "BLOCKED", lu, grund: frei.grund };
+      lu.ablauf = frei.ablauf;
 
-    const frei = await freieAblauf(page, MED_REIHE_LESEN);
-    lu.echeances_prises = frei.belegt;
-    if (!frei.ok) return { statut: "BLOCKED", lu, grund: frei.grund };
-    lu.ablauf = frei.ablauf;
+      const pose = await medDokumentAnlegen(page, { ablauf: frei.ablauf, datum: tag });
+      lu.saisie = pose.spur;
+      if (!pose.ok && pose.gespeichert)
+        lu.rest = `la porte a accepte le depot (« ✓ Medizinisches Dokument gespeichert ») mais la carte ne se designe pas : une piece « ${MED_REST_TYP} » d echeance ${frei.ablauf} peut dormir sur ${maName(MED_MA)} — a ajouter a MED_REST_BEKANNT pour que la Nachlese du tour suivant la reprenne`;
+      if (!pose.ok && pose.refus) return { statut: refusVerdikt(pose.refus), lu, grund: pose.grund + refusWort(pose.refus) };
+      if (!pose.ok) return { statut: pose.blockiert ? "BLOCKED" : "FAIL", lu, grund: pose.grund + (lu.rest ? ` — ${lu.rest}` : "") };
+      piece.id = pose.karte.datenId; piece.stand = "aktiv";
+      lu.dokument_id = piece.id;
 
-    const pose = await medDokumentAnlegen(page, { ablauf: frei.ablauf, datum: tag });
-    lu.saisie = pose.spur;
-    if (!pose.ok && pose.refus) return { statut: refusVerdikt(pose.refus), lu, grund: pose.grund + refusWort(pose.refus) };
-    if (!pose.ok) return { statut: pose.blockiert ? "BLOCKED" : "FAIL", lu, grund: pose.grund };
+      const nach = await zeilen(page, Z_MED, null, ".kf-liste > .kf-item");
+      lu.karten_nachher = nach.n;
+      lu.karte = pose.karte.roh || pose.karte.text;
+      lu.kopf_nachher = (await sektion(page, Z_MED, 200)).titel;
+      // La carte déposée est-elle SEULE à porter cette échéance ? Si deux y
+      // répondent, la mesure ne dit plus laquelle on vient d écrire.
+      lu.karten_mit_ablauf = (await medKartenMitDatum(page, frei.ablauf)).n;
 
-    const nach = await zeilen(page, Z_MED, null, ".kf-liste > .kf-item");
-    lu.karten_nachher = nach.n;
-    lu.karte = pose.karte.text;
-    lu.kopf_nachher = (await sektion(page, Z_MED, 200)).titel;
-    // La carte déposée est-elle SEULE à porter cette échéance ? Si deux y
-    // répondent, la mesure ne dit plus laquelle on vient d écrire.
-    lu.karten_mit_ablauf = (await medKartenMitDatum(page, frei.ablauf)).n;
-
-    const manque = [];
-    if (!String(pose.karte.text).includes(maName(MED_MA))) manque.push(`la carte ne nomme pas ${maName(MED_MA)}`);
-    if (!datumDrin(pose.karte.text, frei.ablauf)) manque.push(`la carte ne porte pas l échéance ${frei.ablauf}`);
-    if (lu.karten_mit_ablauf !== 1) manque.push(`${lu.karten_mit_ablauf} carte(s) portent l échéance ${frei.ablauf} alors que le lauf vient d en poser UNE sur une date que personne ne portait`);
-    if (!String(pose.karte.text).includes("🔒")) manque.push("la carte n est pas rendue cadenassée (🔒)");
-    if (nach.n <= vorher.n) manque.push(`la liste porte ${nach.n} carte(s) contre ${vorher.n} avant le dépôt`);
-    return manque.length ? { statut: "FAIL", lu, grund: manque.join(" ; ") } : { statut: "PASS", lu };
+      const text = String(pose.karte.roh || pose.karte.text || "");
+      const manque = [];
+      if (!text.includes(maName(MED_MA))) manque.push(`la carte ne nomme pas ${maName(MED_MA)}`);
+      if (!datumDrin(text, frei.ablauf)) manque.push(`la carte ne porte pas l échéance ${frei.ablauf}`);
+      if (lu.karten_mit_ablauf !== 1) manque.push(`${lu.karten_mit_ablauf} carte(s) portent l échéance ${frei.ablauf} alors que le lauf vient d en poser UNE sur une date que personne ne portait`);
+      if (!text.includes("🔒")) manque.push("la carte n est pas rendue cadenassée (🔒)");
+      if (nach.n <= vorher.n) manque.push(`la liste porte ${nach.n} carte(s) contre ${vorher.n} avant le dépôt`);
+      // Le retrait suit, dans `mitEigenerPiece` : le PASS ne tient que s il
+      // est relu (carte partie de 🔒, puis partie de 🗃).
+      return manque.length ? { statut: "FAIL", lu, grund: manque.join(" ; ") } : { statut: "PASS", lu };
+    });
+    const lu = { ...(r.lu || {}), nachlese };
+    if (nachlese.halb.length) {
+      return { statut: "FAIL", lu,
+        grund: `${r.statut !== "PASS" && r.grund ? `${r.grund} — ET ` : ""}LE MONDE N EST PAS RENDU : la Nachlese a ARCHIVE sans pouvoir la purger ${nachlese.halb.map((h) => `la piece ${h.id} (echeance ${h.ablauf})`).join(", ")} — ${nachlese.halb.map((h) => h.grund).filter(Boolean).join(" · ").slice(0, 400)}` };
+    }
+    return { ...r, lu };
   },
 
   // ------------------------------------------------------------
@@ -2151,81 +2453,84 @@ export const GESTE = {
   //  ZUGRIFFSPROTOKOLL (Art. 9 DSGVO). C est elle qu on relit, sur le même
   //  écran, avec le nom du porteur et celui de qui a ouvert.
   //
-  //  OUVRIR N EST PAS DEFAIRE : ce geste est le seul du lot qui a le droit de
-  //  viser une carte TROUVÉE. L acte n enlève rien et ne change rien — il
-  //  ajoute une ligne au registre — et la fiche ne demande pas QUELLE pièce est
-  //  ouverte, seulement que l accès soit journalisé au nom du porteur. La cible
-  //  est donc « une carte de M15 », plusieurs réponses admises (`mehrfachOk`) :
-  //  viser une DATE, elle, rendait le geste BLOCKED dès qu une seconde carte
-  //  portait la même échéance.
+  //  24.09.2026 — CE GESTE N OUVRE PLUS UNE CARTE TROUVEE. Il visait « une
+  //  carte de M15 », au motif qu ouvrir n enleve rien. Mais ouvrir la piece
+  //  medicale d un homme du monde ECRIT une ligne Art. 9 a son nom
+  //  (`medizinischOeffnen` : `medizinischZugriffe` et `medizinisch_geoeffnet`
+  //  au Verlauf) que rien ne reprend — un fait neuf sur un objet de la
+  //  campagne. Et le 23.09 il ne trouvait de toute facon aucune carte : le
+  //  porteur est peint en capitales (⑭ ① en tete). Il DEPOSE donc sa piece
+  //  (premiere echeance LIBRE de la serie 2027), l ouvre par son IDENTITE,
+  //  relit la ligne neuve du protocole, puis la RETIRE (`mitEigenerPiece`).
+  //  Ce qui reste : la ligne du protocole — c est le journal d un acces, il
+  //  survit a la piece par construction (Art. 9), et elle nomme M15.
   // ------------------------------------------------------------
   "verwaltung-medizinisch-oeffnen": async (page, o, g) => {
     const tag = g.tag || "2026-10-07";
-    const lu = {};
-    const nav = await zumSchirm(page, o, "PERSONAL & KOSTEN", "Medizin. Unterlagen", Z_MED);
-    if (!nav.ok) return { statut: "BLOCKED", lu: { sektionen: await sektionen(page) }, grund: nav.grund };
+    const tor = await rueckwegVorDemAkt(page, o);
+    if (!tor.ok) return { statut: tor.statut, lu: { monat: tor.monat }, grund: tor.grund };
+    const grundRetrait = `${MARKE} retrait de la piece d essai ouverte (bloc BE, verwaltung-medizinisch-oeffnen, lauf ${LAUF})`;
+    return mitEigenerPiece(page, o, grundRetrait, async (piece) => {
+      const lu = { monat: tor.monat };
+      const nav = await zumSchirm(page, o, "PERSONAL & KOSTEN", "Medizin. Unterlagen", Z_MED);
+      if (!nav.ok) return { statut: "BLOCKED", lu: { ...lu, sektionen: await sektionen(page) }, grund: nav.grund };
 
-    // La pièce à ouvrir : n importe quelle carte de M15, ou une pièce fabriquée
-    // ici s il n en a aucune. Le dépôt prend alors la première échéance LIBRE
-    // de la série : il ne recouvre jamais une pièce du monde.
-    const seine = await zeilen(page, Z_MED, maName(MED_MA), ".kf-liste > .kf-item", 6);
-    lu.karten_des_traegers = seine.da ? seine.n : null;
-    let karte = seine.da && seine.n ? seine.zeilen[0] : null;
-    if (!karte) {
       const frei = await freieAblauf(page, MED_REIHE_LESEN);
       lu.echeances_prises = frei.belegt;
-      if (!frei.ok) return { statut: "BLOCKED", lu, grund: `${maName(MED_MA)} ne porte aucune pièce médicale à ouvrir, et aucune échéance d essai n est libre pour en déposer une : ${frei.grund}` };
+      if (!frei.ok) return { statut: "BLOCKED", lu, grund: `aucune échéance d essai n est libre pour déposer la pièce à ouvrir : ${frei.grund}` };
       const pose = await medDokumentAnlegen(page, { ablauf: frei.ablauf, datum: tag });
       lu.vorbereitung = pose.spur;
-      if (!pose.ok) return { statut: "BLOCKED", lu, grund: `aucune pièce médicale à ouvrir, et le dépôt d essai a échoué : ${pose.grund}` };
-      karte = pose.karte;
-    }
-    lu.karte = karte.text;
+      if (!pose.ok && pose.refus) return { statut: refusVerdikt(pose.refus), lu, grund: `la pièce à ouvrir n a pas pu être déposée : ${pose.grund}${refusWort(pose.refus)}` };
+      if (!pose.ok) return { statut: pose.blockiert ? "BLOCKED" : "FAIL", lu, grund: `la pièce à ouvrir n a pas pu être déposée : ${pose.grund}` };
+      piece.id = pose.karte.datenId; piece.stand = "aktiv";
+      lu.ablauf = frei.ablauf;
+      lu.dokument_id = piece.id;
+      lu.karte = pose.karte.roh || pose.karte.text;
 
-    const protoVor = await zeilen(page, Z_PROTOKOLL, null, "tbody tr");
-    if (!protoVor.da)
-      return { statut: "BLOCKED", lu: { ...lu, sektionen: await sektionen(page) },
-        grund: "la section 📋 ZUGRIFFSPROTOKOLL ne se rend pas : l écran n offre pas le registre où cet acte se prouve" };
-    lu.protokoll_vorher = protoVor.n;
-    lu.protokoll_erste_vorher = protoVor.n ? protoVor.zeilen[0].text : null;
+      const protoVor = await zeilen(page, Z_PROTOKOLL, null, "tbody tr");
+      if (!protoVor.da)
+        return { statut: "BLOCKED", lu: { ...lu, sektionen: await sektionen(page) },
+          grund: "la section 📋 ZUGRIFFSPROTOKOLL ne se rend pas : l écran n offre pas le registre où cet acte se prouve" };
+      lu.protokoll_vorher = protoVor.n;
+      lu.protokoll_erste_vorher = protoVor.n ? protoVor.zeilen[0].text : null;
 
-    // LA CIBLE EST LE PORTEUR, PAS UNE DATE. Chercher l échéance rendait le
-    // geste injouable dès que deux cartes la portaient — et la date est un
-    // piège de plus : cet écran date sur DEUX chiffres d année (« 07.10.27 »),
-    // la forme longue s y lirait comme une absence. Le nom de M15 est sur
-    // chaque carte du porteur (pastille « 👤 »), plusieurs réponses sont
-    // admises, et ce geste n a pas besoin de choisir laquelle : il prouve que
-    // l ACCÈS est journalisé, pas quel document a été ouvert.
-    const ziel = maName(MED_MA);
-    lu.cible = ziel;
-    // `oeffnen` (chercher `Zugriff protokolliert` dans VerwaltungBereich.jsx) accuse « 🔒 Zugriff
-    // protokolliert (DSGVO) » et rend son refus en « err » : la guette s arme
-    // AVANT le clic, sinon le mot est perdu 2,6 s plus tard.
-    const toastMarke = await toastWache(page);
-    const klick = await zeileKnopf(page, Z_MED, ziel, "🔓", { zeilenSel: ".kf-liste > .kf-item", mehrfachOk: true });
-    lu.klick = klick;
-    if (!klick.ok) return { statut: "BLOCKED", lu, grund: `la carte n offre pas « 🔓 Öffnen (protokolliert) » : ${klick.grund}` };
-    const rep = await antwortAbwarten(page, toastMarke);
-    lu.antwort = rep.antwort;
-    if (rep.refus)
-      return { statut: "BLOCKED", lu, grund: `la porte refuse l ouverture, mot pour mot : « ${rep.refus} »` };
+      // LA CIBLE EST L IDENTITE DE LA PIECE DEPOSEE, jamais une date ni un nom.
+      // `oeffnen` (chercher `Zugriff protokolliert` dans VerwaltungBereich.jsx)
+      // accuse « 🔒 Zugriff protokolliert (DSGVO) » et rend son refus en
+      // « err » : la guette s arme AVANT le clic.
+      const toastMarke = await toastWache(page);
+      const klick = await zeileKnopf(page, Z_MED, null, "🔓", { zeilenSel: ".kf-liste > .kf-item", ident: piece.id });
+      lu.klick = klick;
+      if (!klick.ok) return { statut: "BLOCKED", lu, grund: `la carte déposée n offre pas « 🔓 Öffnen (protokolliert) » : ${klick.grund}` };
+      const rep = await antwortAbwarten(page, toastMarke);
+      lu.antwort = rep.antwort;
+      if (rep.refus)
+        return { statut: "BLOCKED", lu, grund: `la porte refuse l ouverture, mot pour mot : « ${rep.refus} »` };
 
-    const attente = await faktAbwarten(page, async () => {
-      const p = await zeilen(page, Z_PROTOKOLL, null, "tbody tr");
-      return p.da && p.n > protoVor.n ? p : null;
-    }, 180);
-    lu.sekunden = attente.sekunden;
-    const jetzt = await zeilen(page, Z_PROTOKOLL, null, "tbody tr");
-    lu.protokoll_nachher = jetzt.n;
-    lu.protokoll_erste_nachher = jetzt.n ? jetzt.zeilen[0].text : null;
+      const attente = await faktAbwarten(page, async () => {
+        const p = await zeilen(page, Z_PROTOKOLL, null, "tbody tr");
+        return p.da && p.n > protoVor.n ? p : null;
+      }, 180);
+      lu.sekunden = attente.sekunden;
+      const jetzt = await zeilen(page, Z_PROTOKOLL, null, "tbody tr");
+      lu.protokoll_nachher = jetzt.n;
+      const erste = jetzt.n ? jetzt.zeilen[0] : null;
+      lu.protokoll_erste_nachher = erste ? erste.text : null;
 
-    if (!attente.ok)
-      return { statut: "FAIL", lu,
-        grund: `« 🔓 Öffnen » cliqué, mais le ZUGRIFFSPROTOKOLL compte toujours ${jetzt.n} ligne(s) après ${attente.sekunden} s : l accès n a pas été journalisé · ${antwortWort(rep)}` };
-    if (!String(lu.protokoll_erste_nachher || "").includes(maName(MED_MA)))
-      return { statut: "FAIL", lu,
-        grund: `la ligne neuve du protocole ne nomme pas ${maName(MED_MA)} : « ${String(lu.protokoll_erste_nachher).slice(0, 160)} »` };
-    return { statut: "PASS", lu };
+      if (!attente.ok)
+        return { statut: "FAIL", lu,
+          grund: `« 🔓 Öffnen » cliqué, mais le ZUGRIFFSPROTOKOLL compte toujours ${jetzt.n} ligne(s) après ${attente.sekunden} s : l accès n a pas été journalisé · ${antwortWort(rep)}` };
+      // Le nom se compare sur le texte du DOM ET sans la casse : la cellule
+      // n est pas une pastille aujourd hui, mais la lecon ⑭ ① vaut pour tout
+      // texte peint.
+      const name = maName(MED_MA);
+      const nennt = !!erste && (String(erste.roh || "").includes(name)
+        || String(erste.text || "").toUpperCase().includes(name.toUpperCase()));
+      if (!nennt)
+        return { statut: "FAIL", lu,
+          grund: `la ligne neuve du protocole ne nomme pas ${name} : « ${String(lu.protokoll_erste_nachher).slice(0, 160)} »` };
+      return { statut: "PASS", lu };
+    });
   },
 
   // ------------------------------------------------------------
@@ -2260,33 +2565,24 @@ export const GESTE = {
   // ------------------------------------------------------------
   "verwaltung-medizinisch-loeschen": async (page, o, g) => {
     const tag = g.tag || "2026-10-07";
-    const lu = {};
+    // ⓪ 24.09 — LA PORTE DE RETOUR, MESUREE AVANT DE POSER (⑭ ③ en tete).
+    const tor = await rueckwegVorDemAkt(page, o);
+    if (!tor.ok) return { statut: tor.statut, lu: { monat: tor.monat }, grund: tor.grund };
+    const grundRetrait = `${MARKE} retrait de la pièce d essai déposée par ce lot (bloc BE, fonction verwaltung-medizinisch-loeschen, lauf ${LAUF})`;
+    return mitEigenerPiece(page, o, grundRetrait, async (piece) => {
+    const lu = { monat: tor.monat };
     const nav = await zumSchirm(page, o, "PERSONAL & KOSTEN", "Medizin. Unterlagen", Z_MED);
-    if (!nav.ok) return { statut: "BLOCKED", lu: { sektionen: await sektionen(page) }, grund: nav.grund };
+    if (!nav.ok) return { statut: "BLOCKED", lu: { ...lu, sektionen: await sektionen(page) }, grund: nav.grund };
 
     // ① LA PIÈCE QUE CE GESTE RETIRE EST TOUJOURS LA SIENNE, DÉPOSÉE ICI.
-    //    Un tour qui échoue sur la relecture laisse sa pièce vivante dans le
-    //    dossier ; la série de vingt-cinq échéances borne cette dette, et son
-    //    épuisement rend BLOCKED en appelant le pupitre. C est le prix à payer,
-    //    et il est mille fois moindre que l autre.
-    //    23.09 — CE QUE LA REPARATION DU 17.09 AVAIT INVERSE, ET POURQUOI ON
-    //    LE REMET A L ENDROIT. Elle faisait reprendre ici, pour la SUPPRIMER,
-    //    « la carte de ce lot au tour precedent », reconnue au seul couple
-    //    porteur + echeance de la serie d essai. Or le formulaire medical
-    //    n offre AUCUN champ libre et la carte n affiche que trois choses
-    //    (🔒 type, 👤 porteur, ⏳ echeance, VerwaltungBereich.jsx, chercher
-    //    `data-dokument=`) : RIEN n y distingue une piece de la sonde d un G25
-    //    ou d un Bahnarzt du monde VT2609 qui expirerait en octobre 2028. La
-    //    supprimer, c est l archiver (`dokumentLoeschen` pose `deletedAt`),
-    //    sonner le salarie, et rendre M15 nicht planbar si le type est un
-    //    Voraussetzungstyp. La regle ⑦ de l en-tete et le ① de ce geste le
-    //    disaient deja en toutes lettres ; le code faisait le contraire.
-    //    Ce geste depose donc TOUJOURS la sienne, sur une echeance que
-    //    PERSONNE ne porte, et il NOMME le residu des tours precedents au lieu
-    //    de le supprimer pour s en debarrasser.
+    //    23.09 — une carte trouvee ne se reprend jamais pour la supprimer :
+    //    rien ne distingue une piece de la sonde d une piece du monde a
+    //    l ecran (🔒 type, 👤 porteur, ⏳ echeance). Les restes des tours
+    //    precedents, eux, sont repris par la Nachlese de « hochladen », par
+    //    leur echeance NOMMEE au registre (⑭ ④).
     const rueckstand = await unsereMedKarte(page, MED_REIHE_LOESCHEN);
     if (rueckstand.ok || rueckstand.mehrdeutig)
-      lu.rueckstand = `une pièce d essai de ce lot dort encore sur ${maName(MED_MA)} (échéance ${rueckstand.ablauf}) : elle n est PAS reprise — rien ne prouve qu elle est de la sonde et non du monde. Au pupitre de la ramasser`;
+      lu.rueckstand = `une pièce d essai de ce lot dort encore sur ${maName(MED_MA)} (échéance ${rueckstand.ablauf}) : elle n est PAS reprise ici — la Nachlese de « verwaltung-medizinisch-hochladen » la reprend si le registre la nomme`;
     const frei = await freieAblauf(page, MED_REIHE_LOESCHEN);
     lu.echeances_prises = frei.belegt;
     if (!frei.ok)
@@ -2299,13 +2595,13 @@ export const GESTE = {
     if (!pose.ok) return { statut: pose.blockiert ? "BLOCKED" : "FAIL", lu, grund: `la pièce à retirer n a pas pu être déposée : ${pose.grund}` };
     const ablauf = frei.ablauf;
     const karte = pose.karte;
+    // L IDENTITE DE LA PIECE QU ON VIENT DE DEPOSER (24.09 : l identite NEUVE
+    // de la section, voir `medDokumentAnlegen`). A partir d ici, quoi qu il
+    // arrive, `mitEigenerPiece` la retire en sortant.
+    piece.id = karte.datenId; piece.stand = "aktiv";
     lu.typ = (pose.spur && pose.spur.typ) || pose.karte.titel || null;
     lu.ablauf = ablauf;
-    lu.karte = karte.text;
-    // L IDENTITE DE LA PIECE QU ON VIENT DE DEPOSER. C est la seule preuve que
-    // le 🗑 tombera sur la carte de la sonde, et c est le MEME id que l archive
-    // reprend sous `data-archiv` : la preuve d archivage cesse de reposer sur
-    // une date qui peut s ecrire de deux façons.
+    lu.karte = karte.roh || karte.text;
     lu.dokument_id = karte.datenId || null;
 
     const mit = await medKartenMitDatum(page, ablauf);
@@ -2316,16 +2612,7 @@ export const GESTE = {
 
     const vorher = await zeilen(page, Z_MED, null, ".kf-liste > .kf-item");
     lu.karten_vorher = vorher.n;
-
-    // La graphie que la carte écrit VRAIMENT (l écran date sur deux chiffres
-    // d année) : c est elle qui servira de cible et de témoin.
-    const cible = tagLabelsVon(ablauf).find((m) => String(karte.text).includes(m)) || null;
-    // L IDENTITE SUFFIT ; LA GRAPHIE N EST QUE LE REPLI. Exiger la date quand
-    // l écran donne un identifiant bloquerait un geste parfaitement visable.
-    if (!cible && !lu.dokument_id)
-      return { statut: "BLOCKED", lu,
-        grund: `la carte de la sonde ne porte aucun identifiant (data-dokument) et n écrit son échéance dans aucune des graphies connues (« ${String(karte.text).slice(0, 160)} ») : le 🗑 ne peut viser à coup sûr LA pièce de la sonde` };
-    lu.cible = cible;
+    lu.cible = tagLabelsVon(ablauf).find((m) => String(karte.roh || karte.text).includes(m)) || null;
 
     // ③ l archive AVANT le geste : la preuve sera une carte qui n y est pas.
     const archivVor = await archivOeffnen(page, o);
@@ -2339,18 +2626,14 @@ export const GESTE = {
     const zurueckMed = await zumSchirm(page, o, "PERSONAL & KOSTEN", "Medizin. Unterlagen", Z_MED);
     if (!zurueckMed.ok) return { statut: "BLOCKED", lu, grund: `retour sur « Medizin. Unterlagen » impossible après la lecture de l archive : ${zurueckMed.grund}` };
 
-    // ④ le retrait : la cible porte l échéance ET le porteur.
-    // LA CIBLE EST L IDENTITE QUAND L ECRAN LA DONNE, LE TEXTE SEULEMENT SINON.
-    const klick = await zeileKnopf(page, Z_MED, lu.dokument_id ? null : cible, "🗑",
-      lu.dokument_id
-        ? { zeilenSel: ".kf-liste > .kf-item", ident: lu.dokument_id }
-        : { zeilenSel: ".kf-liste > .kf-item", auch: [maName(MED_MA)] });
+    // ④ le retrait, vise par l IDENTITE de la carte.
+    const klick = await zeileKnopf(page, Z_MED, null, "🗑", { zeilenSel: ".kf-liste > .kf-item", ident: piece.id });
     lu.klick = klick;
     if (!klick.ok) return { statut: "BLOCKED", lu, grund: `la carte médicale n offre pas 🗑 : ${klick.grund}` };
     await warten(700);
 
     const marke = await toastWache(page);
-    const antwort = await frageMitWort(page, `${MARKE} retrait de la pièce d essai déposée par ce lot (bloc BE, fonction verwaltung-medizinisch-loeschen)`);
+    const antwort = await frageMitWort(page, grundRetrait);
     lu.frage = antwort.box;
     lu.wort = antwort.wort;
     // LE MOTIF EST LE SECOND VERROU DE CETTE BOITE, et il était ignoré : la
@@ -2361,14 +2644,11 @@ export const GESTE = {
     lu.antwort = rep.antwort;
     if (rep.refus)
       return { statut: "BLOCKED", lu,
-        grund: `la porte refuse le retrait de la pièce médicale, mot pour mot : « ${rep.refus} ». La carte reste dans le dossier : rien à remettre en place` };
+        grund: `la porte refuse le retrait de la pièce médicale, mot pour mot : « ${rep.refus} »` };
 
-    // ⑤ la disparition, relue sur LES DEUX critères de la sélection, et comptée
-    //    dans la page (aucun plafond ne peut faire lire une absence).
+    // ⑤ la disparition, relue sur l identite, et comptée dans la page.
     const weg = await faktAbwarten(page, async () => {
-      const r = lu.dokument_id
-        ? await op(page, { op: "zeilen", spec: Z_MED, zeilenSel: ".kf-liste > .kf-item", max: 6, ident: lu.dokument_id })
-        : await zeilen(page, Z_MED, cible, ".kf-liste > .kf-item", 6, [maName(MED_MA)]);
+      const r = await op(page, { op: "zeilen", spec: Z_MED, zeilenSel: ".kf-liste > .kf-item", max: 6, ident: piece.id });
       return r.da && r.n === 0 ? r : null;
     }, 180);
     lu.sekunden = weg.sekunden;
@@ -2376,34 +2656,20 @@ export const GESTE = {
     if (!weg.ok)
       return { statut: "FAIL", lu,
         grund: `le mot de sécurité a été saisi et validé, mais la carte de ${maName(MED_MA)} d échéance ${ablauf} est encore dans « MEDIZINISCHE UNTERLAGEN » après ${weg.sekunden} s · ${antwortWort(rep)}` };
+    piece.stand = "archiviert";
 
     // ⑥ la seconde moitié du fait : la pièce est ARCHIVÉE, pas détruite — et
-    //    c est LA NÔTRE qui est arrivée là, sur une identité que l archive ne
-    //    portait pas avant le clic.
+    //    c est LA NÔTRE qui est arrivée là : la carte archivee reprend
+    //    `data-archiv={d.id}`, le MEME id que le `data-dokument` de la carte.
     const navDok = await archivOeffnen(page, o);
     if (!navDok.ok) {
       lu.archiv = `hors d atteinte : ${navDok.grund}`;
       return { statut: "BLOCKED", lu,
         grund: `la carte a bien disparu de la liste médicale, mais l écran « Dokumente & Scheine » n a pas pu être atteint pour prouver qu elle est archivée : ${navDok.grund}. L écran de preuve est hors d atteinte — ce n est pas un défaut d archivage de l app` };
     }
-    // LA PREUVE D ARCHIVAGE PORTE SUR L IDENTITE, PAS SUR LA DATE. La carte
-    // archivee reprend `data-archiv={d.id}` — le MEME id que le
-    // `data-dokument` de la carte medicale : on exige donc CELUI-LA, et non
-    // « une carte neuve qui porte la même échéance ».
-    // LE REPLI NE DEMANDE PLUS UNE DATE QUE L ARCHIVE N ECRIT PAS (23.09).
-    // Quand `data-dokument` manque, l ancienne preuve de repli exigeait « une
-    // carte NEUVE de l archive dont le texte contient l echeance ». Or la
-    // carte archivee ne rend QUE le type, la pastille « entfernt · <date de
-    // retrait> » et son bouton de retour (chercher `data-archiv=` dans
-    // VerwaltungBereich.jsx) : l echeance n y figure nulle part. Ce repli
-    // rendait donc FAIL a coup sur, avec un motif accusant l app de detruire
-    // une piece qu elle avait parfaitement archivee. Sans identifiant, la
-    // preuve se reduit a ce que l archive peut vraiment montrer : une
-    // IDENTITE neuve, absente du releve pris avant le clic.
     const archiv = await faktAbwarten(page, async () => {
       const r = await archivZeilen(page);
-      return (r.zeilen || []).find((z) => z.datenId && !bekannt.has(z.datenId)
-        && (lu.dokument_id ? z.datenId === lu.dokument_id : true)) || null;
+      return (r.zeilen || []).find((z) => z.datenId && !bekannt.has(z.datenId) && z.datenId === piece.id) || null;
     }, 120);
     const jetztArchiv = await archivZeilen(page);
     lu.archiv_nachher = { n: jetztArchiv.n, ids: jetztArchiv.ids.slice(0, 60) };
@@ -2411,8 +2677,19 @@ export const GESTE = {
     lu.archiv_neue_id = archiv.wert ? archiv.wert.datenId : null;
     if (!archiv.ok)
       return { statut: "FAIL", lu,
-        grund: `la carte a quitté la liste médicale, mais ${lu.dokument_id ? `la pièce « ${lu.dokument_id} »` : "aucune identité NEUVE"} ne se relit pas dans « 🗃 Archivierte Dokumente » du dossier de ${maName(MED_MA)} (${vorArchiv.n} carte(s) avant, ${jetztArchiv.n} après) : un retrait doit archiver, jamais détruire` };
+        grund: `la carte a quitté la liste médicale, mais la pièce « ${piece.id} » ne se relit pas dans « 🗃 Archivierte Dokumente » du dossier de ${maName(MED_MA)} (${vorArchiv.n} carte(s) avant, ${jetztArchiv.n} après) : un retrait doit archiver, jamais détruire` };
+
+    // ⑦ 24.09 — LE RETRAIT DE LA PIECE D ESSAI ELLE-MEME. La fonction jouee
+    //    est l archivage ; la piece, elle, n appartient pas au monde : elle
+    //    repart par la purge (Art. 17), et c est la relecture de CE retrait
+    //    qui autorise le PASS.
+    const purge = await medPurgieren(page, o, { id: piece.id, grund: grundRetrait });
+    lu.purge = purge;
+    if (!purge.ok) return { statut: "FAIL", lu,
+      grund: `l archivage est joue et relu, mais la piece d essai ${piece.id} ne repart pas de la corbeille : ${purge.grund}` };
+    piece.stand = "weg";
     return { statut: "PASS", lu };
+    });
   },
 
   // ------------------------------------------------------------

@@ -230,9 +230,30 @@
 //   · le second fait de la fiche des radars (« ne retient QUE l exemplaire le
 //     plus favorable par type et par personne ») : il demanderait de semer
 //     deux exemplaires d un meme type sur un homme du monde joue.
+//
+//  10) 24.09.2026 — CE QUE LE TOUR 4 A LAISSE ROUGE, ET CE QUI CHANGE.
+//   · Les deux gestes de corbeille rendaient BLOCKED « 2 pieces portent
+//     l echeance de la recette ». Ces deux pieces SONT celles de la recette :
+//     le registre du 17.09 les nomme par leur `data-archiv` (GESTRANDET_BEKANNT).
+//     « entfernen-retour » les laisse ou elles sont et joue son cycle sur la
+//     piece active ; « endgueltig » les purge, puis archive et purge la piece
+//     active a la Notiz `VT2609-BE-DOK`, et relit un dossier sans rien de la
+//     recette.
+//   · Le mois courant se LIT avant tout geste qui archive (`monatVorDemAkt`,
+//     lecture « Monat & Statistik » du module partage) au lieu de s apprendre
+//     par un premier refus : c est la regle « porte de retour mesuree AVANT
+//     de poser », et c est ce qui rend son nettoyage au `finally`.
+//   · « urlaub-vorlage » se joue par la porte de retour quand l app la rend
+//     (DECISION `urlaubVorlageEntfernen`, temoin `data-rueckweg`), ou dans la
+//     SEQUENCE FINALE en deux temps ; sinon BLOCKED, motif inchange.
 // ============================================================
 import { warten, maName, schreibungenAbwarten } from "../_vt2609-kampagne.mjs";
 import { naviZu } from "../_a9-navi.mjs";
+// 24.09.2026 — la lecture des mois clos (porte de retour mesuree AVANT de
+// poser), le temoin PNG au nom marque, et la sequence finale : le module
+// partage des quatre lots de la Verwaltung.
+import { monatOffen, pngSchreiben, dateiInFeld, VW_MARKE,
+  SCHLUSS_PHASE, schlussNotizSchreiben, schlussNotizLesen } from "./_verwaltung-gemeinsam.mjs";
 
 // ------------------------------------------------------------
 //  LES CONSTANTES DE CE LOT — ce que la recette depose, et par quoi elle le
@@ -312,6 +333,62 @@ const ABLAUF_ZIFFERN = (() => {
 // ------------------------------------------------------------
 let MONAT_OFFEN = null;
 let MONAT_WORT = null;       // le refus de la porte, mot pour mot
+
+// ------------------------------------------------------------
+//  24.09.2026 — ON NE L APPREND PLUS PAR UN ESSAI : ON LE LIT AVANT DE POSER.
+//
+//  La regle absolue du bloc BE (« porte de retour mesuree AVANT de poser »)
+//  interdit d archiver pour savoir. L etat des mois se LIT a l ecran « Monat
+//  & Statistik » que ce profil a a son menu (STATS_BASE) : `monatOffen`
+//  (module partage, meme lecture que S89 du lot 4). Ce qu on lit remplit
+//  MONAT_OFFEN pour tout le lauf ; une porte qui refuse plus tard continue
+//  de le corriger (MONAT_OFFEN = false), comme avant. Illisible, on reste a
+//  `null` — et les gestes qui archiveraient ne posent rien.
+// ------------------------------------------------------------
+let MONAT_LESUNG = null;
+async function monatVorDemAkt(page, o) {
+  if (MONAT_OFFEN !== null) return MONAT_LESUNG || { bekannt: true, offen: MONAT_OFFEN, quelle: "une porte de retour de ce lauf" };
+  const m = await monatOffen(page, o);
+  MONAT_LESUNG = m;
+  if (m.bekannt) {
+    MONAT_OFFEN = m.offen;
+    if (!m.offen) MONAT_WORT = `Monat ${m.monat} ist abgeschlossen (lu a l ecran « Monat & Statistik » avant tout geste)`;
+  }
+  return m;
+}
+/** Le motif d un geste qui n a RIEN pose parce que la purge ne serait pas
+ *  passee : le mois nomme, ou la lecture qui a manque. */
+const monatSperrWort = (m) => (MONAT_OFFEN === false
+  ? `RIEN N A ETE POSE : ${MONAT_WORT || "le mois courant est clos"} — une piece archivee maintenant ne se purgerait pas (monatsWache(alt.deletedAt)). La chefin (ou master, ou lohn) rouvre le mois sur Lohn › Monatsabschluss, motif obligatoire (ancre cote porte : monatOeffnenSicherung)`
+  : `RIEN N A ETE POSE : l etat du mois courant ne se lit pas avant le geste (${(m && m.grund) || "lecture « Monat & Statistik » manquee"}) — on n archive pas une piece dont on ne sait pas si elle se purgera`);
+
+// ------------------------------------------------------------
+//  24.09.2026 — LES DEUX PIECES DE LA RECETTE RESTEES A LA CORBEILLE DEPUIS LE
+//  17.09, NOMMEES PAR LEUR IDENTITE.
+//
+//  Le tour 4 a rendu BLOCKED sur les deux gestes de corbeille : « 2 pieces de
+//  la corbeille portent l echeance de la recette (2027-11-26) : on ne sait
+//  plus laquelle vient d un tour precedent ». On le SAIT : le registre les
+//  nomme par leur `data-archiv`, au jour ou elles y sont entrees, chacune avec
+//  le refus de mois qui l y a laissee :
+//   · 5f6d5cab… — BEWEIS-BE-verwaltung.jsonl, 17.09.2026 13:21,
+//     verwaltung-dokument-pruefen, `lu.aufraeumen` : archivee, purge refusee
+//     (« Monat 2026-10 ist abgeschlossen ») ; « ENTFERNT · 07.10.2026, 10:03 » ;
+//   · 15522cba… — meme lauf, verwaltung-dokument-entfernen-retour,
+//     `lu.archiviert.id` : archivee, « ↩ » refuse ; « ENTFERNT · 07.10.2026,
+//     10:04 ».
+//  Les deux portent « 🗃 BE-Probe Nachweis » et l echeance 26.11.27 (relu au
+//  tour 4, `lu.treffer`). Une IDENTITE nommee au registre, corroboree par
+//  l echeance ET par le type, n est plus une date seule : elle designe.
+// ------------------------------------------------------------
+const GESTRANDET_BEKANNT = new Map([
+  ["5f6d5cab-cbed-4693-ba9c-c3a9e377f22b", "BEWEIS-BE-verwaltung 17.09.2026 13:21 · verwaltung-dokument-pruefen · lu.aufraeumen.id (purge refusee, mois clos) · entfernt 07.10.2026, 10:03"],
+  ["15522cba-3bcf-496f-a9a3-5acffd28fa37", "BEWEIS-BE-verwaltung 17.09.2026 13:21 · verwaltung-dokument-entfernen-retour · lu.archiviert.id (↩ refuse, mois clos) · entfernt 07.10.2026, 10:04"],
+]);
+
+/** Le jeton de CE lauf (noms des temoins). */
+const LAUF2 = Date.now().toString(36).slice(-6).toUpperCase();
+const ANKER_VORLAGE = "verwaltung-urlaub-vorlage";
 
 // ------------------------------------------------------------
 //  LES OUTILS DE CE LOT (locaux expres : un lot ne modifie aucun fichier
@@ -825,11 +902,18 @@ const archivUnsere = (page, ziffern) => page.evaluate((zf) => {
  *  { grund } — jamais un choix par defaut sur une corbeille ambigue. */
 function einzigeUnsere(gefunden) {
   if (!gefunden) return { grund: "la corbeille « 🗃 Archivierte Dokumente » ne se lit pas (section 🗄️ absente) : sans elle on ne sait pas si un tour precedent a laisse une piece, et on n en depose pas une seconde a l aveugle" };
-  if (!gefunden.da || !gefunden.treffer.length) return { zeile: null };
-  if (gefunden.treffer.length > 1) return {
-    grund: `${gefunden.treffer.length} pieces de la corbeille portent l echeance de la recette (${DOK_ABLAUF}) : on ne sait plus laquelle vient d un tour precedent, et aucun bouton de retour ou de purge ne sera clique`,
-    treffer: gefunden.treffer };
-  return { zeile: gefunden.treffer[0] };
+  if (!gefunden.da || !gefunden.treffer.length) return { zeile: null, bekannte: [] };
+  // 24.09.2026 — une piece que le REGISTRE nomme par son identite n est plus
+  // ambigue (voir GESTRANDET_BEKANNT) : elle est rendue a part, dans
+  // `bekannte`. L ambiguite ne porte plus que sur les pieces SANS nom.
+  const bekannte = gefunden.treffer.filter((z) => GESTRANDET_BEKANNT.has(z.id))
+    .map((z) => ({ ...z, quelle: GESTRANDET_BEKANNT.get(z.id) }));
+  const fremde = gefunden.treffer.filter((z) => !GESTRANDET_BEKANNT.has(z.id));
+  if (!fremde.length) return { zeile: null, bekannte };
+  if (fremde.length === 1 && !bekannte.length) return { zeile: fremde[0], bekannte };
+  return {
+    grund: `${gefunden.treffer.length} pieces de la corbeille portent l echeance de la recette (${DOK_ABLAUF}), dont ${fremde.length} qu aucune ligne du registre ne nomme (${fremde.map((z) => z.id).join(", ")}) : on ne sait plus laquelle vient d un tour precedent, et aucun bouton de retour ou de purge ne sera clique`,
+    treffer: gefunden.treffer, bekannte };
 }
 
 /** Ce que l on dit quand la porte de retour bute sur un mois clos. Le refus est
@@ -1531,6 +1615,9 @@ const urlaubLesen = (page) => page.evaluate(() => {
   const tbl = sec.querySelector("table.tbl");
   return {
     vorlage_zeile: vorlageZeile ? n(vorlageZeile.innerText).slice(0, 240) : null,
+    // 24.09.2026 — le texte du DOM : un nom de fichier se compare sans ce que
+    // le CSS peint (une capitale de style ferait lire une absence).
+    vorlage_zeile_roh: vorlageZeile ? n(vorlageZeile.textContent).slice(0, 240) : null,
     vorlage_datei: knopf ? n(knopf.innerText) : null,
     datei_feld: !!sec.querySelector("input[type=file]"),
     verfall_knopf: !!verfall,
@@ -1553,6 +1640,78 @@ const urlaubLesen = (page) => page.evaluate(() => {
     }) : null,
   };
 });
+
+// ------------------------------------------------------------
+//  24.09.2026 — LA VORLAGE : le temoin de la porte de retour, le rechargement
+//  qui prouve le serveur, et le retrait (quand la porte existe).
+// ------------------------------------------------------------
+
+/** Le TEMOIN de la porte de retour, lu AVANT de poser et sans rien ecrire :
+ *  l attribut `data-rueckweg` que la ligne « 📄 Urlaubsantrag-Vorlage » porte
+ *  quand l ecran rend le retrait pour le droit de ce profil (proposition
+ *  DECISION src-verwaltung-urlaubvorlage-entfernen). `null` = pas de porte. */
+async function vorlageRueckwegZeuge(page) {
+  try {
+    return await page.evaluate(() => {
+      const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+      const sec = [...document.querySelectorAll("section.sec")]
+        .find((s) => n((s.querySelector(".sec-n") || {}).innerText) === "🏖");
+      const z = sec && sec.querySelector(".sec-b .kf-item-z.no-print");
+      return z ? (z.getAttribute("data-rueckweg") || null) : null;
+    });
+  } catch { return null; }
+}
+
+/** LE RECHARGEMENT QUI PROUVE LE SERVEUR (doctrine B) : on attend que la page
+ *  ait fini d ecrire (240 s), on recharge, on rearme la guette, on revient a
+ *  l ecran Urlaub et on attend sa section. */
+async function vorlageNeuLaden(page, o) {
+  const schreibungen = await schreibungenAbwarten(page, 240);
+  try { await page.reload({ waitUntil: "networkidle2" }); } catch { /* la section se relit ci-dessous */ }
+  await warten(1500);
+  await toastWache(page);
+  const wo = await zuUrlaub(page, o);
+  const da = await abwarten(page, () => {
+    const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+    const sec = [...document.querySelectorAll("section.sec")]
+      .find((s) => n((s.querySelector(".sec-n") || {}).innerText) === "🏖");
+    return sec && sec.querySelector("input[type=file]") ? { pret: true } : null;
+  }, null, SEKTION_S);
+  return { schreibungen, wo: wo.ok, da: !!da };
+}
+
+/** « 🗑 Vorlage entfernen » (DECISION) : motif obligatoire, puis la ligne
+ *  redit « noch keine » — avant ET apres un rechargement. */
+async function vorlageEntfernen(page, o, datei) {
+  const m = await toastWache(page);
+  const klick = await page.evaluate(() => {
+    const b = document.querySelector('[data-testid="urlaubvorlage-entfernen"]');
+    if (!b || b.disabled) return false;
+    b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
+    return true;
+  });
+  if (!klick) return { ok: false, grund: "le bouton [data-testid=\"urlaubvorlage-entfernen\"] n est pas rendu alors que le temoin data-rueckweg l annoncait" };
+  const b = await frageBestaetigen(page, `${GRUND} · ${ANKER_VORLAGE} · Rueckweg des Testmusters ${datei}`);
+  if (!b.valide) return { ok: false, boite: b.boite, grund: `la boite « Urlaubsantrag-Vorlage entfernen » ne s est pas validee : ${b.grund}` };
+  const weg = await abwartenMitToast(page, (d) => {
+    const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+    const sec = [...document.querySelectorAll("section.sec")]
+      .find((s) => n((s.querySelector(".sec-n") || {}).innerText) === "🏖");
+    const z = sec && sec.querySelector(".sec-b .kf-item-z.no-print");
+    if (!z) return null;
+    const knopf = [...z.querySelectorAll("button.linkbtn")].some((x) => n(x.textContent).startsWith("📎"));
+    return !knopf && !n(z.textContent).includes(d) ? { zeile: n(z.textContent).slice(0, 240) } : null;
+  }, datei, WIRKUNG_S, m);
+  if (!weg.r) return { ok: false, boite: b.boite, toasts: weg.toasts,
+    grund: weg.fehler ? `la porte refuse le retrait : « ${weg.fehler} »` : `le temoin est encore sur la ligne — ${stilleWort(weg)}` };
+  await vorlageNeuLaden(page, o);
+  const nach = await urlaubLesen(page);
+  const leer = !!nach && !nach.vorlage_datei && !String(nach.vorlage_zeile_roh || "").includes(datei);
+  return leer
+    ? { ok: true, boite: b.boite, zeile_vorher_neuladen: weg.r.zeile, zeile_nachher: nach.vorlage_zeile,
+      gesagt: weg.toasts.map((x) => `${x.typ}: ${x.text}`) }
+    : { ok: false, boite: b.boite, grund: `apres rechargement, la ligne dit « ${nach && nach.vorlage_zeile} » : le modele n est pas retire cote serveur` };
+}
 
 // ============================================================
 //  LA TABLE DES GESTES — dans l ORDRE UTILE : ce qui cree vient avant ce qui
@@ -1710,6 +1869,9 @@ export const GESTE = {
   "verwaltung-dokument-pruefen": async (page, o) => {
     await ruheVorGeste(page);
     let gelegt = null;
+    // 24.09.2026 — le mois se LIT avant le geste : c est lui qui permet au
+    // nettoyage du `finally` de reprendre une piece que CE geste depose.
+    await monatVorDemAkt(page, o);
     const lauf = async () => {
       const wo = await zuDokumente(page, o);
       if (!wo.ok) return { statut: "BLOCKED", grund: `ecran « Dokumente & Scheine » non atteint : ${wo.grund}` };
@@ -1903,8 +2065,15 @@ export const GESTE = {
   // ------------------------------------------------------------
   "verwaltung-dokument-entfernen-retour": async (page, o) => {
     await ruheVorGeste(page);
-    let gelegt = null, ausTourVorher = null;
+    let gelegt = null, ausTourVorher = null, bekannteReste = null;
     const lauf = async () => {
+      // ⓪ 24.09.2026 — LA PORTE DE RETOUR, MESUREE AVANT DE POSER. Le « ↩ »
+      //    de ce geste juge `monatsWache(alt.deletedAt)` : le mois COURANT.
+      //    Clos ou illisible, on n archive rien — la piece resterait a la
+      //    corbeille sans chemin de retour (c est l histoire des deux pieces
+      //    du 17.09).
+      const monat = await monatVorDemAkt(page, o);
+      if (MONAT_OFFEN !== true) return { statut: "BLOCKED", lu: { monat }, grund: monatSperrWort(monat) };
       const wo = await zuDokumente(page, o);
       if (!wo.ok) return { statut: "BLOCKED", grund: `ecran « Dokumente & Scheine » non atteint : ${wo.grund}` };
       const dossier = await dossierOeffnen(page);
@@ -1914,8 +2083,17 @@ export const GESTE = {
       //    document puis s est vu refuser le ↩ : il est reste a la corbeille.
       //    On ne depose PAS une seconde piece par-dessus — on joue le retour
       //    sur celle-la, et c est elle qui nous apprend si le mois est ouvert.
+      //    24.09.2026 — les pieces que le REGISTRE nomme (GESTRANDET_BEKANNT)
+      //    ne sont plus une ambiguite : elles restent ou elles sont, et
+      //    `verwaltung-dokument-endgueltig` les purge. Le cycle de ce geste se
+      //    joue sur la piece ACTIVE de la recette (ou une piece deposee ici) ;
+      //    son identite dans la corbeille est l UNIQUE id neuf, que les ids
+      //    deja la (connus ou non) ne peuvent pas usurper.
       const jugeAlt = einzigeUnsere(await archivUnsere(page, ABLAUF_ZIFFERN));
       if (jugeAlt.grund) return { statut: "BLOCKED", lu: { treffer: jugeAlt.treffer || null }, grund: jugeAlt.grund };
+      if (jugeAlt.bekannte && jugeAlt.bekannte.length)
+        bekannteReste = jugeAlt.bekannte.map((z) => ({ id: z.id, typ: z.typ, ablauf: z.ablauf, quelle: z.quelle,
+          wird: "laissee a la corbeille : verwaltung-dokument-endgueltig la purge" }));
       if (jugeAlt.zeile) {
         const z = jugeAlt.zeile;
         // 23.09.2026 — UNE ECHEANCE N EST PAS UNE IDENTITE. Rendre a la vie une
@@ -2044,6 +2222,7 @@ export const GESTE = {
       return { statut: "PASS", lu: {
         mitarbeiter: maName(MA), dokument_id: archiviert.id, dokument_typ: gelegt.typ,
         ...(ausTourVorher ? { aus_tour_vorher: ausTourVorher } : {}),
+        ...(bekannteReste ? { gestrandet_bekannt: bekannteReste } : {}),
         entfernt: { boite: boite.boite, archiv_text: archiviert.text },
         zurueck: { boite: boite2.boite, aktiv_text: zurueck.r.aktiv_text, nach_s: zurueck.nach_s },
         hinweis: "les traces dokument_entfernt / dokument_wiederhergestellt et la cloche « dispo:verwaltung » ne sont pas relues au Verlauf par cette recette",
@@ -2076,95 +2255,75 @@ export const GESTE = {
   "verwaltung-dokument-endgueltig": async (page, o) => {
     await ruheVorGeste(page);
     let gelegt = null;
-    const lauf = async () => {
-      const wo = await zuDokumente(page, o);
-      if (!wo.ok) return { statut: "BLOCKED", grund: `ecran « Dokumente & Scheine » non atteint : ${wo.grund}` };
-      const dossier = await dossierOeffnen(page);
-      if (!dossier.ok) return { statut: "BLOCKED", grund: `precondition : ${dossier.grund}` };
+    const gepurgt = [];
+    const grundArt17 = `${GRUND} · verwaltung-dokument-endgueltig · Art. 17 DSGVO · ${DOK_MARKE}`;
 
-      // ① LA PIECE DEJA A LA CORBEILLE, D ABORD.
-      //    La fiche exige que la piece soit DEJA archivee (« Erst entfernen,
-      //    dann endgültig löschen ») : c est une precondition, pas la fonction.
-      //    Quand un tour precedent l a archivee et n a pas pu la purger, cette
-      //    precondition est DEJA POSEE — on purge celle-la. Archiver une
-      //    seconde piece pour se donner la meme precondition ferait deux
-      //    orphelines au lieu d une (« rejouer ne duplique pas »).
-      const jugeAlt = einzigeUnsere(await archivUnsere(page, ABLAUF_ZIFFERN));
-      if (jugeAlt.grund) return { statut: "BLOCKED", lu: { treffer: jugeAlt.treffer || null }, grund: jugeAlt.grund };
-      if (jugeAlt.zeile) {
-        const z = jugeAlt.zeile;
-        // 23.09.2026 — CE BOUTON-LA DETRUIT POUR TOUJOURS (Art. 17 : le fichier
-        // et son nom quittent la Personalakte). L echeance seule ne peut pas
-        // designer sa cible : le type doit corroborer, sinon rien n est clique.
+    // ------------------------------------------------------------
+    //  24.09.2026 — LA PURGE REND LE DOSSIER TEL QU IL ETAIT AVANT LE LOT.
+    //  Ce geste est le dernier des quatre gestes documentaires de la page 84 :
+    //  c est lui qui emporte TOUT ce que la recette a laisse sur M15 — les
+    //  pieces que le registre nomme a la corbeille (GESTRANDET_BEKANNT), la
+    //  piece ACTIVE a la Notiz `VT2609-BE-DOK` qu un tour precedent a laissee
+    //  (le 17.09, un depot de ce geste s est vu imputer le refus tardif du
+    //  geste d avant, et sa piece est restee active), ou, s il n y a rien,
+    //  une piece qu il depose lui-meme. Chaque purge est jouee par la porte
+    //  de la fiche et RELUE ; le PASS exige en plus que le dossier ne porte
+    //  plus rien de la recette, ni dans la liste ni a la corbeille.
+    // ------------------------------------------------------------
+
+    /** La purge d UNE piece deja a la corbeille, visee par son identite. */
+    const purgeEine = async (z, wie, { korroboriert = false } = {}) => {
+      if (!korroboriert) {
         const korro = await typKorroboriert(page, z);
-        if (!korro.ok) return { statut: "BLOCKED", lu: { gestrandet: z }, grund: korro.grund };
-        if (!z.endgueltig) return { statut: "BLOCKED", lu: { gestrandet: z },
-          grund: `la piece de la recette (id ${z.id}, echeance ${DOK_ABLAUF}) est bien a la corbeille mais aucun bouton [data-testid="dok-endgueltig-${z.id}"] ne se rend : le RueckwegKnopf de purge n apparait que pour VERWALTUNG_RUECKWEG_ROLLEN (master, chefin, verwaltung), lus sur verlaufAkteur().rolle (VerwaltungBereich.jsx l.980)` };
-        const m0 = await toastWache(page);
-        const k0 = await archivKnopfKlick(page, `dok-endgueltig-${z.id}`);
-        if (!k0.ok) return { statut: "BLOCKED", lu: { gestrandet: z }, grund: k0.grund };
-        const b0 = await frageBestaetigen(page, `${GRUND} · Art. 17 DSGVO`);
-        if (!b0.valide) return { statut: "BLOCKED", lu: { gestrandet: z, boite: b0 },
-          grund: `la boite « Dokument endgültig löschen » ne s est pas validee : ${b0.grund}` };
-        const weg0 = await abwartenMitToast(page, ({ m, id }) => {
-          const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-          const sec = [...document.querySelectorAll("section.sec")]
-            .find((s) => n((s.querySelector(".sec-n") || {}).innerText) === "🗄️");
-          if (!sec) return null;
-          const det = sec.querySelector("details.vw-archiv");
-          if (det) det.open = true;
-          const imKorb = !!(det && det.querySelector(`.kf-item[data-archiv="${id}"]`));
-          const aktiv = [...sec.querySelectorAll(".kf-liste .kf-item")]
-            .filter((x) => !x.closest("[data-testid=funktions-lage]") && !x.closest("details"))
-            .some((x) => n(x.innerText).includes(m));
-          if (imKorb || aktiv) return null;
-          return { im_korb: imKorb, in_aktiver_liste: aktiv,
-            knopf_weg: !document.querySelector(`[data-testid="dok-endgueltig-${id}"]`),
-            archiv_rest: det ? [...det.querySelectorAll(".kf-item[data-archiv]")].length : 0 };
-        }, { m: DOK_MARKE, id: z.id }, WIRKUNG_S, m0);
-        if (!weg0.r) {
-          if (weg0.fehler) {
-            MONAT_OFFEN = false; MONAT_WORT = weg0.fehler;
-            return { statut: "BLOCKED", lu: { gestrandet: z, boite: b0.boite, toasts: weg0.toasts },
-              grund: monatGeschlossenWort(weg0.fehler, await monatDerPage(page), "dokumentEndgueltigLoeschen (src/modules/verwaltung/repository.js l.813-821)")
-                + ` La piece (id ${z.id}) reste a la corbeille ; RIEN de neuf n a ete depose ni archive par ce tour.` };
-          }
-          return { statut: "FAIL", lu: { gestrandet: z, boite: b0.boite, toasts: weg0.toasts },
-            grund: `« 🗑 Endgültig löschen » confirme sur la piece deja archivee (id ${z.id}) : elle est toujours lisible — ${stilleWort(weg0)}` };
-        }
-        MONAT_OFFEN = true;
-        return { statut: "PASS", lu: {
-          mitarbeiter: maName(MA), dokument_id: z.id, dokument_typ: z.typ,
-          aus_tour_vorher: { archiviert: true,
-            wie: "la precondition de la fiche (« Erst entfernen, dann endgültig löschen ») etait deja posee par le tour precedent, dont le retour avait ete refuse par le mois clos. On a purge CETTE piece-la au lieu d en archiver une seconde." },
-          boite: b0.boite,
-          nach_der_purge: weg0.r,
-          gesagt: weg0.toasts.map((x) => `${x.typ}: ${x.text}`),
-          hinweis: "la trace dokument_endgueltig_geloescht et sa promesse Art. 9 (« ni le nom du fichier ni celui du type ») ne sont PAS mesurees ici : elles se lisent a l ecran Verlauf",
-        } };
+        if (!korro.ok) return { ok: false, statut: "BLOCKED", grund: korro.grund };
       }
+      if (!z.endgueltig) return { ok: false, statut: "BLOCKED",
+        grund: `la piece ${z.id} est bien a la corbeille mais aucun bouton [data-testid="dok-endgueltig-${z.id}"] ne se rend : le RueckwegKnopf de purge n apparait que pour VERWALTUNG_RUECKWEG_ROLLEN (master, chefin, verwaltung), lus sur verlaufAkteur().rolle` };
+      const m0 = await toastWache(page);
+      const k0 = await archivKnopfKlick(page, `dok-endgueltig-${z.id}`);
+      if (!k0.ok) return { ok: false, statut: "BLOCKED", grund: k0.grund };
+      const b0 = await frageBestaetigen(page, `${grundArt17} · ${wie}`);
+      if (!b0.valide) return { ok: false, statut: "BLOCKED",
+        grund: `la boite « Dokument endgültig löschen » ne s est pas validee : ${b0.grund}` };
+      const weg = await abwartenMitToast(page, (id) => {
+        const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+        const sec = [...document.querySelectorAll("section.sec")]
+          .find((s) => n((s.querySelector(".sec-n") || {}).innerText) === "🗄️");
+        if (!sec) return null;
+        const det = sec.querySelector("details.vw-archiv");
+        if (det) det.open = true;
+        const imKorb = !!(det && det.querySelector(`.kf-item[data-archiv="${id}"]`));
+        if (imKorb) return null;
+        return { im_korb: false, knopf_weg: !document.querySelector(`[data-testid="dok-endgueltig-${id}"]`),
+          archiv_rest: det ? [...det.querySelectorAll(".kf-item[data-archiv]")].length : 0 };
+      }, z.id, WIRKUNG_S, m0);
+      if (!weg.r) {
+        if (weg.fehler) {
+          MONAT_OFFEN = false; MONAT_WORT = weg.fehler;
+          return { ok: false, statut: "BLOCKED", toasts: weg.toasts,
+            grund: monatGeschlossenWort(weg.fehler, await monatDerPage(page), "dokumentEndgueltigLoeschen (src/modules/verwaltung/repository.js)")
+              + ` La piece (id ${z.id}) reste a la corbeille.` };
+        }
+        return { ok: false, statut: "FAIL", toasts: weg.toasts,
+          grund: `« 🗑 Endgültig löschen » confirme sur la piece ${z.id} : elle est toujours lisible a la corbeille — ${stilleWort(weg)}` };
+      }
+      MONAT_OFFEN = true;
+      return { ok: true, id: z.id, typ: z.typ || null, wie, boite: b0.boite, nach_der_purge: weg.r,
+        gesagt: weg.toasts.map((x) => `${x.typ}: ${x.text}`) };
+    };
 
-      // ② PAS DE PIECE D HIER : on en depose une, on l archive, on la purge.
-      //    Le prix est nomme : si la purge est refusee (mois courant clos), la
-      //    piece reste a la corbeille — et le tour suivant la reprendra par ①.
-      gelegt = await dokumentSicherstellen(page, o);
-      if (!gelegt.ok) return { statut: "BLOCKED", grund: `precondition : ${gelegt.grund}` };
-      if (MONAT_OFFEN === false) return { statut: "BLOCKED", lu: { monat_wort: MONAT_WORT },
-        grund: `geste non joue : une porte de retour a deja refuse dans ce lauf en nommant le mois clos (« ${MONAT_WORT} »). `
-          + "Archiver la piece pour se donner la precondition de la purge l abandonnerait a la corbeille sans aucun chemin de retour. "
-          + "PRECONDITION : la chefin (ou master, ou lohn — ancre `abschluss: { label: \"Monatsabschluss\"` dans src/lib/roles.js) rouvre le mois sur Lohn > Monatsabschluss, en deux temps avec un motif obligatoire (ancre cote porte : `monatOeffnenSicherung`)." };
-
-      // Precondition de la fiche : la piece doit DEJA etre a la corbeille.
+    /** Les DEUX gestes de la fiche sur la piece ACTIVE de la recette : 🗑
+     *  (archive), puis la purge. L identite est l UNIQUE id neuf de la
+     *  corbeille, dont la ligne porte le type attendu. */
+    const archivierenUndPurgieren = async (typErwartet, wie) => {
       const archivVorher = await archivLesen(page);
-      if (!archivVorher) return { statut: "BLOCKED",
+      if (!archivVorher) return { ok: false, statut: "BLOCKED",
         grund: "la corbeille « 🗃 Archivierte Dokumente » ne se lit pas (section 🗄️ absente) : sans l etat d avant, aucun bouton de purge ne sera clique" };
-
       const v1 = await toastWache(page);
       const k = await dokEntfernenKlick(page, DOK_MARKE);
-      if (!k.ok) return { statut: "BLOCKED", grund: `le 🗑 de la ligne (premier geste, obligatoire avant la purge) ne se trouve pas : ${k.grund}` };
+      if (!k.ok) return { ok: false, statut: "BLOCKED", grund: `le 🗑 de la ligne (premier geste, obligatoire avant la purge) ne se trouve pas : ${k.grund}` };
       const boite = await frageBestaetigen(page, `${GRUND} · verwaltung-dokument-endgueltig · Schritt 1/2 entfernen · ${DOK_MARKE} · 07.10.2026`);
-      if (!boite.valide) return { statut: "BLOCKED", lu: { boite },
-        grund: `la boite de retrait ne s est pas validee : ${boite.grund}` };
+      if (!boite.valide) return { ok: false, statut: "BLOCKED", grund: `la boite de retrait ne s est pas validee : ${boite.grund}` };
       const imKorb = await abwartenMitToast(page, ({ alt }) => {
         const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
         const sec = [...document.querySelectorAll("section.sec")]
@@ -2182,66 +2341,74 @@ export const GESTE = {
         })) };
       }, { alt: archivVorher.ids }, WIRKUNG_S, v1);
       if (!imKorb.r) {
-        if (imKorb.fehler) return { statut: "BLOCKED", lu: { archiv_vorher: archivVorher.ids, toasts: imKorb.toasts },
+        if (imKorb.fehler) return { ok: false, statut: "BLOCKED", toasts: imKorb.toasts,
           grund: `la porte refuse le retrait, la purge ne peut pas etre jouee : « ${imKorb.fehler} »` };
-        return { statut: "FAIL", lu: { archiv_vorher: archivVorher.ids, toasts: imKorb.toasts },
+        return { ok: false, statut: "FAIL", toasts: imKorb.toasts,
           grund: `la piece ne rejoint pas « 🗃 Archivierte Dokumente » : la purge ne peut pas etre jouee sans ce premier geste — ${stilleWort(imKorb)}` };
       }
-      const juge = einzigeNeueZeile(imKorb.r.neu, gelegt.typ, "la piece retiree");
-      if (!juge.ok) return { statut: "BLOCKED", lu: { archiv_vorher: archivVorher.ids, neu: imKorb.r.neu },
-        grund: juge.grund };
-      const archiviert = juge.zeile;
-      if (!archiviert.endgueltig) return { statut: "BLOCKED", lu: { archiviert },
-        grund: `aucun bouton [data-testid="dok-endgueltig-${archiviert.id}"] : le RueckwegKnopf de purge n apparait que pour VERWALTUNG_RUECKWEG_ROLLEN (master, chefin, verwaltung), lus sur verlaufAkteur().rolle` };
+      const juge = einzigeNeueZeile(imKorb.r.neu, typErwartet, "la piece retiree");
+      if (!juge.ok) return { ok: false, statut: "FAIL", archiviert: true, neu: imKorb.r.neu,
+        grund: `${juge.grund} — une piece de la recette vient d etre ARCHIVEE et n est pas purgee` };
+      const p = await purgeEine(juge.zeile, wie, { korroboriert: true });
+      if (!p.ok) return { ...p, statut: "FAIL", archiviert: true, id: juge.zeile.id,
+        grund: `${p.grund} — la piece ${juge.zeile.id} vient d etre ARCHIVEE par ce geste et n est pas purgee` };
+      return { ...p, erst_archiviert: juge.zeile.text };
+    };
 
-      const v2 = await toastWache(page);
-      const ke = await archivKnopfKlick(page, `dok-endgueltig-${archiviert.id}`);
-      if (!ke.ok) return { statut: "BLOCKED", lu: { archiviert }, grund: ke.grund };
-      const boite2 = await frageBestaetigen(page, `${GRUND} · Art. 17 DSGVO`);
-      if (!boite2.valide) return { statut: "BLOCKED", lu: { archiviert, boite: boite2 },
-        grund: `la boite « Dokument endgültig löschen » ne s est pas validee : ${boite2.grund}` };
+    const lauf = async () => {
+      // ⓪ LA PORTE DE RETOUR, MESUREE AVANT DE POSER.
+      const monat = await monatVorDemAkt(page, o);
+      if (MONAT_OFFEN !== true) return { statut: "BLOCKED", lu: { monat }, grund: monatSperrWort(monat) };
+      const wo = await zuDokumente(page, o);
+      if (!wo.ok) return { statut: "BLOCKED", grund: `ecran « Dokumente & Scheine » non atteint : ${wo.grund}` };
+      const dossier = await dossierOeffnen(page);
+      if (!dossier.ok) return { statut: "BLOCKED", grund: `precondition : ${dossier.grund}` };
 
-      const weg = await abwartenMitToast(page, ({ m, id }) => {
-        const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-        const sec = [...document.querySelectorAll("section.sec")]
-          .find((s) => n((s.querySelector(".sec-n") || {}).innerText) === "🗄️");
-        if (!sec) return null;
-        const det = sec.querySelector("details.vw-archiv");
-        if (det) det.open = true;
-        const imKorb = !!(det && det.querySelector(`.kf-item[data-archiv="${id}"]`));
-        const aktiv = [...sec.querySelectorAll(".kf-liste .kf-item")]
-          .filter((x) => !x.closest("[data-testid=funktions-lage]") && !x.closest("details"))
-          .some((x) => n(x.innerText).includes(m));
-        if (imKorb || aktiv) return null;
-        return { im_korb: imKorb, in_aktiver_liste: aktiv,
-          knopf_weg: !document.querySelector(`[data-testid="dok-endgueltig-${id}"]`),
-          archiv_rest: det ? [...det.querySelectorAll(".kf-item[data-archiv]")].length : 0 };
-      }, { m: DOK_MARKE, id: archiviert.id }, WIRKUNG_S, v2);
-      if (!weg.r) {
-        // `dokumentEndgueltigLoeschen` (repository.js l.813-821) appelle
-        // `monatsWache(alt.deletedAt)` : le mois COURANT clos REFUSE la purge,
-        // et la fiche nomme ce bord. Un refus n est pas un rouge — mais il
-        // laisse la piece a la corbeille, et le tour suivant la reprendra.
-        if (weg.fehler) {
-          MONAT_OFFEN = false; MONAT_WORT = weg.fehler;
-          return { statut: "BLOCKED", lu: { archiviert, toasts: weg.toasts, bleibt_im_korb: archiviert.id },
-            grund: monatGeschlossenWort(weg.fehler, await monatDerPage(page), "dokumentEndgueltigLoeschen (src/modules/verwaltung/repository.js l.813-821)")
-              + ` La piece (id ${archiviert.id}, echeance ${DOK_ABLAUF}) reste dans « 🗃 Archivierte Dokumente » : le prochain tour la purgera au lieu d en archiver une seconde.` };
-        }
-        return { statut: "FAIL", lu: { archiviert, toasts: weg.toasts },
-          grund: `apres « 🗑 Endgültig löschen » confirme, la piece est toujours lisible (corbeille ou liste active) — ${stilleWort(weg)}` };
+      // ① LES PIECES DEJA A LA CORBEILLE : la precondition de la fiche
+      //    (« Erst entfernen, dann endgültig löschen ») est deja posee — celles
+      //    que le registre nomme, ou l UNIQUE piece sans nom a l echeance de la
+      //    recette. Chacune est corroboree par son type avant d etre purgee.
+      const jugeAlt = einzigeUnsere(await archivUnsere(page, ABLAUF_ZIFFERN));
+      if (jugeAlt.grund) return { statut: "BLOCKED", lu: { treffer: jugeAlt.treffer || null }, grund: jugeAlt.grund };
+      const alte = [...(jugeAlt.bekannte || []), ...(jugeAlt.zeile ? [jugeAlt.zeile] : [])];
+      for (const z of alte) {
+        const r = await purgeEine(z, z.quelle ? `Rest des Laufs vom 17.09 (${z.id})` : `Rest eines frueheren Laufs (${z.id})`);
+        if (!r.ok) return { statut: r.statut, lu: { gepurgt, gestrandet: z, toasts: r.toasts || null },
+          grund: `${r.grund}${gepurgt.length ? ` — ${gepurgt.length} piece(s) deja purgee(s) et relue(s) dans ce geste` : ""}` };
+        gepurgt.push({ ...r, quelle: z.quelle || "piece unique a l echeance de la recette" });
       }
-      MONAT_OFFEN = true;
-      return { statut: "PASS", lu: {
-        mitarbeiter: maName(MA), dokument_id: archiviert.id, dokument_typ: gelegt.typ,
-        erst_archiviert: archiviert.text,
-        boite: boite2.boite,
-        nach_der_purge: weg.r,
-        // ce que la MAISON a dit a l ecran pendant le geste — releve DANS la
-        // boucle, sinon un toast de 2 600 ms n est jamais la quand on regarde.
-        gesagt: weg.toasts.map((x) => `${x.typ}: ${x.text}`),
-        hinweis: "la trace dokument_endgueltig_geloescht et sa promesse Art. 9 (« ni le nom du fichier ni celui du type ») ne sont PAS mesurees ici : elles se lisent a l ecran Verlauf",
-      } };
+
+      // ② LES PIECES ACTIVES DE LA RECETTE (Notiz `VT2609-BE-DOK`) : les deux
+      //    gestes de la fiche, une par une, jusqu a ce qu il n en reste aucune.
+      for (let runde = 0; runde < 4; runde++) {
+        const d = await dokZeilen(page, DOK_MARKE);
+        const aktive = d && d.zeilen ? d.zeilen.filter((z) => z.unsere) : [];
+        if (!aktive.length) break;
+        const r = await archivierenUndPurgieren(reinTyp(aktive[0].typ), `aktives Probestueck (Notiz ${DOK_MARKE})`);
+        if (!r.ok) return { statut: r.statut, lu: { gepurgt, ...(r.archiviert ? { archiviert_nicht_gepurgt: r.id || r.neu || true } : {}) }, grund: r.grund };
+        gepurgt.push(r);
+      }
+
+      // ③ RIEN N EXISTAIT : la recette depose sa piece, l archive, la purge.
+      if (!gepurgt.length) {
+        gelegt = await dokumentSicherstellen(page, o);
+        if (!gelegt.ok) return { statut: "BLOCKED", grund: `precondition : ${gelegt.grund}` };
+        const r = await archivierenUndPurgieren(gelegt.typ, `Probestueck dieses Laufs (${LAUF2})`);
+        if (!r.ok) return { statut: r.statut, lu: { gepurgt, ...(r.archiviert ? { archiviert_nicht_gepurgt: r.id || r.neu || true } : {}) }, grund: r.grund };
+        gepurgt.push(r);
+      }
+
+      // ④ LE MONDE RENDU, RELU : ni piece active a la marque, ni piece a
+      //    l echeance de la recette dans la corbeille.
+      const dEnd = await dokZeilen(page, DOK_MARKE);
+      const aktivRest = dEnd && dEnd.zeilen ? dEnd.zeilen.filter((z) => z.unsere).length : null;
+      const korbEnd = await archivUnsere(page, ABLAUF_ZIFFERN);
+      const korbRest = korbEnd ? korbEnd.treffer.length : null;
+      const lu = { mitarbeiter: maName(MA), gepurgt, rest: { aktiv: aktivRest, korb: korbRest },
+        hinweis: "la trace dokument_endgueltig_geloescht et sa promesse Art. 9 (« ni le nom du fichier ni celui du type ») ne sont PAS mesurees ici : elles se lisent a l ecran Verlauf" };
+      if (aktivRest !== 0 || korbRest !== 0) return { statut: "FAIL", lu,
+        grund: `${gepurgt.length} purge(s) jouee(s) et relue(s), mais le dossier de ${maName(MA)} porte encore ${aktivRest === null ? "(liste illisible)" : `${aktivRest} piece(s) active(s) a la Notiz ${DOK_MARKE}`} et ${korbRest === null ? "(corbeille illisible)" : `${korbRest} piece(s) a l echeance ${DOK_ABLAUF} dans « 🗃 Archivierte Dokumente »`}` };
+      return { statut: "PASS", lu };
     };
 
     let r, putz = null;
@@ -2573,33 +2740,46 @@ export const GESTE = {
   },
 
   // ------------------------------------------------------------
-  //  S86 · « 📤 Vorlage hochladen ». CE GESTE NE SE JOUE PAS, ET VOICI
-  //  POURQUOI — le dire est la reparation, pas un aveu.
+  //  S86 · « 📤 Vorlage hochladen » — le formulaire officiel de demande de
+  //  conge.
   //
-  //  La fiche l ecrit elle-meme : la porte « ecrase l ancien modele (un seul a
-  //  la fois) » et « aucune trace de version anterieure cote fichier — seul le
-  //  Verlauf garde le nom de l ancien modele remplace ». Le code le confirme
-  //  (`urlaubVorlageSetzen`, repository.js l.2048-2057 le 23.09) : `await sSet(VERWALTUNG_KEY, { ...S, urlaubVorlage:
-  //  neu })`. Televerser le PNG de la recette effacerait donc le FORMULAIRE
-  //  OFFICIEL DE DEMANDE DE CONGE de toute la maison : chaque Mitarbeiter qui
-  //  clique « 📎 Formular » telechargerait un PNG d un pixel.
+  //  CE QUE LA PORTE FAIT, ET POURQUOI LE GESTE NE SE JOUE PAS A L AVEUGLE.
+  //  `urlaubVorlageSetzen` (src/modules/verwaltung/repository.js, chercher le
+  //  nom) garde UN SEUL modele : « { ...S, urlaubVorlage: neu } », l ancien
+  //  n est ni archive ni range dans une corbeille. L ecran (UrlaubTab) n offre
+  //  que « 📤 Vorlage hochladen » et un bouton « 📎 <fname> » qui ouvre le
+  //  fichier ; le `fileId` de l ancien modele n est ecrit nulle part dans le
+  //  DOM. Televerser sur une maison qui a un modele l ECRASE sans retour ;
+  //  televerser sur une maison qui n en a pas (le staging : « noch keine »)
+  //  installe le PNG d un pixel comme formulaire officiel, que CHAQUE
+  //  Mitarbeiter telechargerait (App.jsx, chercher `state:verwaltung` et
+  //  `setVorlage`), et qu AUCUN ecran ne retire.
   //
-  //  ET LE RETOUR N EXISTE PAS DEPUIS L ECRAN. `urlaubVorlageSetzen` demande un
-  //  `fileId` ; l ecran n expose que le `fname` dans le libelle du bouton 📎
-  //  (VerwaltungBereich.jsx l.1362). Aucune lecture du navigateur ne rend
-  //  l identifiant de l ancien fichier, donc aucune remise en place ne peut
-  //  etre PROUVEE — et une remise en place non prouvee n est pas une remise en
-  //  place. Un objet de l entreprise ne se detruit pas pour un vert.
-  //
-  //  Quand la maison n a AUCUN modele, le geste ne detruirait rien — mais il
-  //  installerait pour toujours un PNG d un pixel comme formulaire officiel,
-  //  sans aucun ecran pour le retirer. Les deux cas sont donc BLOCKED, et le
-  //  motif les distingue.
-  //
-  //  CE QUI DEBLOQUERAIT CE GESTE : un staging sans campagne, ou une porte qui
-  //  rende le `fileId` courant a l ecran (un attribut sur le bouton 📎
-  //  suffirait) pour que la recette puisse reposer l original et le relire.
-  //  (Avant le 17.09.2026 ce geste televersait pour de bon et rendait PASS.)
+  //  24.09.2026 — TROIS CHEMINS, CHOISIS PAR CE QUE L ECRAN MONTRE AVANT DE
+  //  POSER, ET JAMAIS UN VERT SANS LA RELECTURE DU RETRAIT.
+  //   ① LA PORTE DE RETOUR EXISTE (proposition d app `urlaubVorlageEntfernen`,
+  //     marquee DECISION : src-verwaltung-urlaubvorlage-entfernen.diff). Elle
+  //     se lit AVANT de poser sur un temoin que l ecran rend pour le droit du
+  //     profil, sans rien ecrire : `data-rueckweg="urlaubvorlage-entfernen"`
+  //     sur la ligne « 📄 Urlaubsantrag-Vorlage ». Le geste se joue alors sur
+  //     une maison SANS modele seulement (l inverse exact de « noch keine »
+  //     est « noch keine ») : televerser le temoin au nom marque, relire
+  //     « 📎 <nom> » avant ET apres un rechargement, retirer par
+  //     « 🗑 Vorlage entfernen » (motif), relire « noch keine » avant ET apres
+  //     un rechargement. PASS seulement la.
+  //   ② LA SEQUENCE FINALE (JOSAN_V10_SCHLUSSSEQUENZ, levee du 23.09 : la
+  //     sauvegarde est faite et relue avant, la restauration vient apres).
+  //     Phase « spielen » : televerser, relire, noter l etat d avant dans le
+  //     carnet — et rendre BLOCKED « en attente de la restauration » (le
+  //     retrait n est pas encore relu). Phase « nachlesen », apres la
+  //     restauration : relire que la ligne dit exactement ce qu elle disait
+  //     avant (« noch keine », ou le meme `fname`), et que le temoin n y est
+  //     plus. PASS seulement la. La restauration rend `state:verwaltung`
+  //     (STATE_KEYS ⊂ BACKUP_KEYS, src/lib/backup.js) et efface le binaire
+  //     `file:urlaubvorlage-…` ne apres la photo (S94, `blobsDerFamilie` sur
+  //     `state:fileindex`).
+  //   ③ SINON : BLOCKED, motif inchange — aucune porte de retour, hors
+  //     sequence finale.
   // ------------------------------------------------------------
   "verwaltung-urlaub-vorlage": async (page, o) => {
     await ruheVorGeste(page);
@@ -2613,35 +2793,96 @@ export const GESTE = {
     }, null, SEKTION_S);
     if (!bereit) return { statut: "BLOCKED", grund: await sektionWort(page, "🏖 · ligne « 📄 Urlaubsantrag-Vorlage » (input[type=file])", SEKTION_S) };
     const jetzt = await urlaubLesen(page);
+    const zeuge = await vorlageRueckwegZeuge(page);
+    const tuer = zeuge === "urlaubvorlage-entfernen";
+    const vorher = { vorlage_zeile: jetzt ? jetzt.vorlage_zeile : null, vorlage_datei: jetzt ? jetzt.vorlage_datei : null };
+    const lu = { ecran: wo, vorher, rueckweg_zeuge: zeuge, schluss_phase: SCHLUSS_PHASE };
 
-    // 17.09.2026 — CE BLOCKED A ETE REEXAMINE, ET IL TIENT. La question posee
-    // etait : le lot peut-il semer lui-meme, de facon reversible ? Non, et les
-    // deux moities de la reponse sont dans le code.
-    //  · `urlaubVorlageSetzen` (src/modules/verwaltung/repository.js, l.2048-2057 le 23.09)
-    //    ecrit `{ ...S, urlaubVorlage: neu }` : UN SEUL modele, l ancien n est
-    //    ni archive ni range dans une corbeille. Il n y a pas de porte de
-    //    retour — ni `urlaubVorlageEntfernen`, ni `...Wiederherstellen`.
-    //  · L ecran (VerwaltungBereich.jsx l.1379-1384) n offre que « 📤 Vorlage
-    //    hochladen » et un bouton « 📎 <fname> » qui OUVRE le fichier. Le
-    //    `fileId` de l ancien modele n est ecrit nulle part dans le DOM : meme
-    //    en le relevant avant, on ne pourrait pas le redeposer.
-    // Televerser serait donc irreversible DANS LES DEUX CAS — avec ou sans
-    // modele en place. La regle du 13.09 l interdit, et un BLOCKED honnete vaut
-    // mieux qu un vert paye par le formulaire de conge de toute la maison.
-    const motif = jetzt && jetzt.vorlage_datei
-      ? `la maison porte deja un modele officiel (« ${jetzt.vorlage_datei} ») et la porte urlaubVorlageSetzen (repository.js, l.2048-2057 le 23.09 : le nom est l ancre, le numero l appoint) n en garde qu UN SEUL — « { ...S, urlaubVorlage: neu } », sans archive ni corbeille. Televerser ecraserait le formulaire de demande de conge de TOUTE l entreprise. L ecran (VerwaltungBereich.jsx l.1379-1384) n expose que le NOM de l ancien fichier, jamais son fileId : aucune remise en place n est possible depuis le navigateur, donc le geste ne se joue pas.`
-      : "la maison ne porte aucun modele officiel : televerser n ecraserait rien, mais installerait le PNG d un pixel de la recette comme formulaire officiel de demande de conge pour toute la maison, et AUCUN ecran ne permet de le retirer ensuite (aucune porte urlaubVorlageEntfernen n existe dans src/modules/verwaltung/repository.js). Le geste ne se joue pas.";
+    // ② bis — LA SEQUENCE FINALE, SECOND TEMPS : relire APRES la restauration.
+    if (!tuer && SCHLUSS_PHASE === "nachlesen") {
+      const notiz = schlussNotizLesen(ANKER_VORLAGE);
+      lu.carnet = notiz;
+      if (!notiz || !notiz.gespielt) return { statut: "BLOCKED", lu,
+        grund: "SEQUENCE FINALE, SECOND TEMPS SANS PREMIER : le carnet scripts/v10/tmp/schluss-verwaltung-urlaub-vorlage.json ne dit pas que le temoin a ete pose et relu pendant la fenetre (phase « spielen ») — rien a relire" };
+      await vorlageNeuLaden(page, o);
+      const nach = await urlaubLesen(page);
+      lu.nach_restauration = nach;
+      const gleich = (nach && nach.vorlage_datei || null) === (notiz.vorher && notiz.vorher.vorlage_datei || null);
+      const temoinWeg = !String((nach && (nach.vorlage_zeile_roh || nach.vorlage_zeile)) || "").includes(notiz.datei);
+      if (gleich && temoinWeg) return { statut: "PASS", lu,
+        grund: "" };
+      return { statut: "FAIL", lu,
+        grund: `SEQUENCE FINALE : apres la restauration, la ligne « 📄 Urlaubsantrag-Vorlage » dit « ${nach && nach.vorlage_zeile} » au lieu de l etat d avant (« ${notiz.vorher && notiz.vorher.vorlage_zeile} ») — ${temoinWeg ? "" : `le temoin « ${notiz.datei} » y est ENCORE : la maison sert un PNG d un pixel comme formulaire officiel. `}A la main : restaurer de nouveau la sauvegarde de la sequence, ou (si la DECISION est deployee) « 🗑 Vorlage entfernen »` };
+    }
 
-    return { statut: "BLOCKED",
-      lu: {
-        ecran: wo,
-        vorlage_zeile: jetzt ? jetzt.vorlage_zeile : null,
-        vorlage_datei: jetzt ? jetzt.vorlage_datei : null,
-        datei_feld: jetzt ? jetzt.datei_feld : null,
-        was_fehlt: "une porte de RETRAIT ou de REMPLACEMENT REVERSIBLE du modele officiel — soit un `urlaubVorlageEntfernen` cote repository, soit un fileId de l ancien modele lisible a l ecran. Tant qu aucune des deux n existe, ce geste ne peut etre joue que sur un staging SANS campagne, ou pas du tout.",
-        wer_koennte_es_posen: "personne : ce n est pas une precondition qu un autre profil poserait, c est une porte de retour qui manque a l application",
-      },
-      grund: `geste non joue — ${motif}` };
+    const darf = tuer ? !vorher.vorlage_datei : SCHLUSS_PHASE === "spielen";
+    if (!darf) {
+      const motif = vorher.vorlage_datei
+        ? `la maison porte deja un modele officiel (« ${vorher.vorlage_datei} ») et la porte urlaubVorlageSetzen n en garde qu UN SEUL — « { ...S, urlaubVorlage: neu } », sans archive ni corbeille. Televerser ecraserait le formulaire de demande de conge de TOUTE l entreprise, et ${tuer ? "« 🗑 Vorlage entfernen » ramenerait « noch keine », pas ce modele-la" : "l ecran n expose que le NOM de l ancien fichier, jamais son fileId"} : le geste ne se joue pas hors de la sequence finale (sauvegarde → geste → restauration).`
+        : "la maison ne porte aucun modele officiel : televerser n ecraserait rien, mais installerait le PNG d un pixel de la recette comme formulaire officiel de demande de conge pour toute la maison, et AUCUN ecran ne permet de le retirer ensuite (aucune porte urlaubVorlageEntfernen n existe dans src/modules/verwaltung/repository.js ; l ecran ne rend pas le temoin data-rueckweg=\"urlaubvorlage-entfernen\"). Le geste ne se joue que dans la SEQUENCE FINALE (JOSAN_V10_SCHLUSSSEQUENZ=spielen puis nachlesen), ou une fois la DECISION src-verwaltung-urlaubvorlage-entfernen deployee.";
+      return { statut: "BLOCKED",
+        lu: { ...lu, datei_feld: jetzt ? jetzt.datei_feld : null,
+          was_fehlt: "une porte de RETRAIT du modele officiel (DECISION `urlaubVorlageEntfernen`), ou la sequence finale : sauvegarde relue, geste, restauration relue",
+          wer_koennte_es_posen: "personne : ce n est pas une precondition qu un autre profil poserait, c est une porte de retour qui manque a l application" },
+        grund: `geste non joue — ${motif}` };
+    }
+
+    // LE GESTE : le temoin au nom marque, servi a l input cache de la ligne.
+    const datei = `${VW_MARKE} urlaub-vorlage ${LAUF2}.png`;
+    const pfad = pngSchreiben(datei);
+    lu.datei = datei;
+    const m1 = await toastWache(page);
+    const hoch = await dateiInFeld(page, () => {
+      const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+      const sec = [...document.querySelectorAll("section.sec")]
+        .find((s) => n((s.querySelector(".sec-n") || {}).innerText) === "🏖");
+      return sec ? sec.querySelector(".sec-b .kf-item-z.no-print input[type=file]") : null;
+    }, null, pfad);
+    if (!hoch.ok) return { statut: "BLOCKED", lu, grund: `le fichier ne se sert pas a la ligne « 📄 Urlaubsantrag-Vorlage » : ${hoch.grund}. RIEN n a ete televerse` };
+    const gesetzt = await abwartenMitToast(page, (d) => {
+      const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+      const sec = [...document.querySelectorAll("section.sec")]
+        .find((s) => n((s.querySelector(".sec-n") || {}).innerText) === "🏖");
+      const z = sec && sec.querySelector(".sec-b .kf-item-z.no-print");
+      const b = z && [...z.querySelectorAll("button.linkbtn")].find((x) => n(x.textContent).startsWith("📎"));
+      return b && n(b.textContent).includes(d) ? { knopf: n(b.textContent), zeile: n(z.textContent).slice(0, 240) } : null;
+    }, datei, WIRKUNG_S, m1);
+    lu.gesetzt = { r: gesetzt.r, toasts: gesetzt.toasts, nach_s: gesetzt.nach_s };
+    if (!gesetzt.r) {
+      // Le temoin a PEUT-ETRE pris quand meme : on relit apres rechargement
+      // avant de dire quoi que ce soit du monde.
+      await vorlageNeuLaden(page, o);
+      const jetzt2 = await urlaubLesen(page);
+      lu.nach_neuladen = jetzt2;
+      const drin = !!(jetzt2 && String(jetzt2.vorlage_zeile_roh || jetzt2.vorlage_zeile || "").includes(datei));
+      if (!drin) return { statut: gesetzt.fehler ? "BLOCKED" : "FAIL", lu,
+        grund: gesetzt.fehler ? `la porte refuse le modele : « ${gesetzt.fehler} ». Rien n a ete pose` : `le temoin ne se relit pas sur la ligne « 📄 Urlaubsantrag-Vorlage » — ${stilleWort(gesetzt)} ; relu apres rechargement : absent, rien n a ete pose` };
+    }
+    // LA RELECTURE QUI PROUVE LE SERVEUR : apres que la file est retombee,
+    // un rechargement, et la ligne redit le temoin.
+    await vorlageNeuLaden(page, o);
+    const nachLaden = await urlaubLesen(page);
+    lu.nach_neuladen = nachLaden;
+    const gehalten = !!(nachLaden && String(nachLaden.vorlage_zeile_roh || nachLaden.vorlage_zeile || "").includes(datei));
+
+    if (tuer) {
+      // ① LA PORTE DE RETOUR : « 🗑 Vorlage entfernen », motif obligatoire.
+      const weg = await vorlageEntfernen(page, o, datei);
+      lu.entfernt = weg;
+      if (!weg.ok) return { statut: "FAIL", lu,
+        grund: `${gehalten ? "le temoin a ete pose et relu apres rechargement, " : "le temoin ne se relisait pas apres rechargement, "}mais LE MONDE N EST PAS RENDU : ${weg.grund}. La maison sert le PNG « ${datei} » comme formulaire officiel ; a la main : Urlaub-Verwaltung › « 🗑 Vorlage entfernen », motif` };
+      if (!gehalten) return { statut: "FAIL", lu,
+        grund: `le modele ne se relisait pas apres rechargement (l ecran l avait montre avant) ; le retrait, lui, est relu : « noch keine »` };
+      return { statut: "PASS", lu };
+    }
+
+    // ② LA SEQUENCE FINALE, PREMIER TEMPS : on note, et on attend.
+    const carnet = schlussNotizSchreiben(ANKER_VORLAGE, { gespielt: gehalten, datei, vorher, gesetzt: lu.gesetzt, nach_neuladen: nachLaden });
+    lu.carnet = carnet;
+    if (!gehalten) return { statut: "FAIL", lu,
+      grund: `SEQUENCE FINALE, PREMIER TEMPS : le temoin « ${datei} » ne se relit pas apres rechargement — la restauration de la sequence rendra de toute facon l etat d avant (« ${vorher.vorlage_zeile} »)` };
+    return { statut: "BLOCKED", lu,
+      grund: `SEQUENCE FINALE, PREMIER TEMPS JOUE ET RELU : le temoin « ${datei} » est le modele officiel, relu avant et apres rechargement. Le verdict attend le SECOND TEMPS (JOSAN_V10_SCHLUSSSEQUENZ=nachlesen, apres la restauration de la sauvegarde) : un PASS depend de la relecture de son retrait` };
   },
 
   // ------------------------------------------------------------
