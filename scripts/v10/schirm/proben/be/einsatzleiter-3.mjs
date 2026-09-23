@@ -117,7 +117,7 @@
 //     que le geste suivant n'ecrive.
 // ============================================================
 import {
-  warten, texte, verlauf, norm,
+  warten, texte, verlauf, norm, schreibungenAbwarten,
 } from "../_vt2609-kampagne.mjs";
 import { naviZu } from "../_a9-navi.mjs";
 import {
@@ -628,6 +628,286 @@ async function wiederDurchgefuehrt(page, schluessel, motif) {
     toasts: fertig.toasts,
     grund: fertig.ok ? "" : konstatGrund(fertig, "✓ Durchgeführt"),
   };
+}
+
+// ------------------------------------------------------------
+//  23.09.2026 — REPARATION DU MONDE : DEUX FESTSTELLUNGEN QUE CE LOT A
+//  LAISSEES OUVERTES LE 17.09.
+//
+//  CE QUI S EST PASSE (registre BEWEIS-BE-einsatzleiter, lauf du 17.09).
+//  Deux ancres de CE lot ont defait une Feststellung « Durchgeführt » de la
+//  campagne et ne l ont pas reposee avant leur verdict :
+//   · « M03 Camille Perrin · Mo 05.10.26 · 13:00-19:00 · 🛠 VT2609-B01
+//     Frankfurt » : einsatzleiter-durch-nicht-durchgefuehrt (« ✗ » pose,
+//     puis « ↩ » ; le « ✓ » de retour n a jamais ete joue) ;
+//   · « M05 Lukas Brandt · Mo 05.10.26 · 08:00-10:40 · 🛠 VT2609-B07
+//     Kaiserslautern » : einsatzleiter-durch-zuruecknehmen (le « ↩ » a
+//     atterri APRES le verdict, sans relecture ni remise en place).
+//  Depuis, les deux se relisent « Noch nicht bestätigt » (pastille slate) et
+//  einsatzleiter-durch-alle-bestaetigen les nomme BLOCKED a chaque tour.
+//  C est NOTRE degat ; l etat juste est « Durchgeführt », celui qu elles
+//  avaient.
+//
+//  LA REPARATION, EN UNE FOIS, ET SUR ELLES SEULES.
+//   · L identite se RELIT A L ECRAN, jamais par index : le nom, et dans
+//     l en-tete de la ligne (`<jour> <date> · <horaire> · 🛠 <chantier>`)
+//     l horaire, le chantier et les TROIS NOMBRES de la date. Le jour de la
+//     semaine passe par tt() et `dateLabel` suit la locale (ordre,
+//     separateur) : de la date on ne garde que {5, 10, 26}, qui ne designent
+//     qu un seul jour de la semaine du geste. Une identite portee par zero
+//     ou par deux lignes n est pas touchee.
+//   · Une ligne n est remise que si elle est « offen » (slate). Verte : deja
+//     faite (le tour d apres). Rouge : ce n est pas l etat laisse le 17.09,
+//     on n y touche pas et on le dit.
+//   · UNE PAR UNE, par le bouton de SA ligne : « ✓ Durchgeführt », vise dans
+//     la ligne retrouvee par son identite DANS LE MEME APPEL que le clic.
+//     Dans un mois clos ce bouton porte « 🔒 » et n ecrit rien : il ouvre le
+//     formulaire de correction de la ligne (un textarea, aucun select) ou le
+//     motif est obligatoire ; on y ecrit REPARATUR_MOTIF, puis « ✓ Korrektur
+//     speichern ». Mois ouvert : le bouton ecrit tout de suite, sans motif.
+//   · La reponse de la porte s attend PAR ELEMENT : le formulaire qui
+//     apparait, puis la pastille verte ET le toast qui clot
+//     `durchfuehrungAbschliessen` (guetteur arme par `zurAnsicht`, boite
+//     videe juste avant chaque clic) — `konstatAbwarten`, 240 s. La seconde
+//     ligne ne part qu une fois la premiere rendue ; un echec arrete la
+//     chaine.
+//   · Relecture SANS recharger ; puis `schreibungenAbwarten(page, 240)` et UN
+//     seul rechargement ; puis relecture des deux lignes, qui dit si le
+//     serveur a garde. Seulement ensuite, la fiche se juge.
+//
+//  CE QUE CES DEUX FESTSTELLUNGEN AURONT DE NEUF, et ce n est pas cache :
+//  c est le prix du degat, pas une destruction nouvelle. Le retrait du 17.09
+//  a SUPPRIME l entree de la Schicht (`setzen`, branche `offen`) ; la
+//  reparation en ECRIT une neuve (`setzen`, branche `durchgefuehrt`). Le
+//  detail est dans `REPARATUR_NEU`, et il est rendu dans `lu`.
+// ------------------------------------------------------------
+const REPARATUR_MOTIF = "BE-EL3 Reparatur 23.09 — Feststellung vom Lauf 17.09 zurueckgestellt";
+const REPARATUR_ZEILEN = [
+  { name: "M03 Camille Perrin", datum: [5, 10, 26], uhrzeit: "13:00-19:00", baustelle: "VT2609-B01 Frankfurt",
+    degat: "einsatzleiter-durch-nicht-durchgefuehrt, 17.09 : « ✗ Nicht durchgeführt » pose puis retire, sans le « ✓ » de retour" },
+  { name: "M05 Lukas Brandt", datum: [5, 10, 26], uhrzeit: "08:00-10:40", baustelle: "VT2609-B07 Kaiserslautern",
+    degat: "einsatzleiter-durch-zuruecknehmen, 17.09 : « ↩ » atterri apres le verdict, sans relecture ni retour" },
+];
+
+/** Ce que chaque Feststellung reparee porte de NEUF face a celle d avant le
+ *  17.09 — lu dans `durchfuehrung/repository.js#setzen` (branche
+ *  `durchgefuehrt`), dans `herkunftFelder` et dans `DurchfuehrungBoard#setze`.
+ *  `wie` : "korrektur-im-abgeschlossenen-monat" ou "direkt". */
+const REPARATUR_NEU = (wie) => ({
+  eintrag: "l entree `schichten[schichtKey]` est NEUVE : le retrait du 17.09 avait supprime l originale (`delete schichten[schichtKey]`)",
+  ts: "l instant de la reparation, tel que `new Date()` le rend DANS LA PAGE : l horloge de test (07.10.2026 vers 10 h, `setzen` vit hors du morceau d entree), pas l instant du constat de la campagne ; l ecran n en montre que la date",
+  zugeordnetAm: "le meme instant (`herkunftFelder(akteur, ts)`)",
+  akteur: "« Einsatzleitung » (`DROLE_LABEL` du compte qui joue) : le meme libelle que l original (« Erfasst von Einsatzleitung · 07.10.26 », lu le 17.09 sur M03), mais c est la recette qui le pose, pas l Einsatzleitung de la campagne",
+  zugeordnetVon: "le meme libelle (`herkunftFelder`)",
+  notiz: wie === "direkt"
+    ? "vide (mois ouvert : aucun motif demande)"
+    : `« ${REPARATUR_MOTIF} » (motif de la correction du mois clos ; l ecran ne l affiche pas sur une ligne verte)`,
+  grundId: "vide, comme tout constat « durchgefuehrt »",
+  maId: "`maIdVon(name)` du Board (l entree d avant n existe plus pour le transmettre)",
+  conteneur: "le `ts` du conteneur `dwKey(tag, name)` avance lui aussi",
+  verlauf: wie === "direkt"
+    ? "une ligne `durchfuehrung_durchgefuehrt` (offen → durchgefuehrt) S AJOUTE a celles du 17.09, qui restent"
+    : "une ligne `korrektur_nachtrag` (offen → durchgefuehrt, grund = le motif, wirktAuf Lohn · Statistik · Verlauf) S AJOUTE a celles du 17.09, qui restent : l aller-retour reste lisible",
+  cloche: "une cloche `schicht_erfasst` (info, id `durchfuehrung-ok:<semaine>:<schichtKey>`) repart au Mitarbeiter, NON LUE ; celle de la campagne avait ete retiree le 17.09 par `ziehOkGlockeZurueck`",
+  note: "rien : `nimmNoteZurueck` ne trouve plus de penalite (celle de M03 est partie avec le retrait du 17.09)",
+});
+
+/** L identite d une ligne, telle que l ecran la rend (`durchZeilen`). */
+const zeilenIdentitaet = (z) => {
+  const m = /^(.*?)\s·\s(\S+)\s·\s🛠\s(.+)$/.exec(norm(z && z.kopf));
+  if (!m) return null;
+  return {
+    name: norm(z.name),
+    datum: (m[1].match(/\d+/g) || []).map(Number).sort((a, b) => a - b),
+    uhrzeit: m[2],
+    baustelle: norm(m[3]),
+  };
+};
+const traegtIdentitaet = (z, soll) => {
+  const id = zeilenIdentitaet(z);
+  const d = [...soll.datum].sort((a, b) => a - b);
+  return !!id && id.name === norm(soll.name) && id.uhrzeit === soll.uhrzeit
+    && id.baustelle === norm(soll.baustelle)
+    && id.datum.length === d.length && id.datum.every((x, i) => x === d[i]);
+};
+
+/** Clique, DANS la ligne qui porte exactement ce nom et cet en-tete — relus
+ *  dans le meme appel que le clic, jamais un index retenu —, le bouton vise :
+ *  "ok" = « ✓ Durchgeführt » de la barre de la ligne (`:scope > .kf-lt-akt`),
+ *  "speichern" = « ✓ Korrektur speichern » de SON formulaire. Le point est
+ *  mesure : dans la fenetre, et non recouvert. */
+const reparaturKlick = (page, s, art) => page.evaluate(({ s, art }) => {
+  const t = (e) => (e ? (e.innerText || "").replace(/\s+/g, " ").trim() : "");
+  const treffer = [...document.querySelectorAll(".kf-item")]
+    .filter((x) => /^👤/.test(t(x.querySelector(".kf-item-t"))))
+    .filter((x) => t(x.querySelector(".kf-item-t")).replace(/^👤\s*/, "") === s.name && t(x.querySelector(".kf-item-g")) === s.kopf);
+  if (treffer.length !== 1) return { ok: false, grund: `${treffer.length} ligne(s) portent « ${s.name} · ${s.kopf} » au moment du clic` };
+  const z = treffer[0];
+  const b = art === "ok"
+    ? z.querySelector(":scope > .kf-lt-akt > button.bst-ok")
+    : z.querySelector(":scope > .kf-lt-form .kf-lt-akt > button.bst-ok");
+  if (!b) return { ok: false, grund: art === "ok" ? "la ligne n offre pas « ✓ Durchgeführt » (button.bst-ok de sa barre)" : "le formulaire de la ligne n offre pas « ✓ Korrektur speichern »" };
+  if (b.disabled) return { ok: false, aus: true, grund: `« ${t(b)} » est desactive${b.title ? ` (« ${b.title} »)` : ""}` };
+  b.scrollIntoView({ block: "center", behavior: "instant" });
+  const r = b.getBoundingClientRect();
+  const cx = Math.round(r.left + r.width / 2);
+  const cy = Math.round(r.top + r.height / 2);
+  if (!(r.width > 0 && r.height > 0) || cx < 0 || cy < 0 || cx > window.innerWidth || cy > window.innerHeight) {
+    return { ok: false, grund: `« ${t(b)} » tombe hors de la fenetre (${cx},${cy} pour ${window.innerWidth}×${window.innerHeight})` };
+  }
+  const dessus = document.elementFromPoint(cx, cy);
+  if (!dessus || !(dessus === b || b.contains(dessus))) {
+    return { ok: false, grund: `« ${t(b)} » est recouvert en ${cx},${cy} par « ${dessus ? (String(dessus.className || "") || dessus.tagName) : "rien"} »` };
+  }
+  const text = t(b);
+  b.click();
+  return { ok: true, text, schloss: /🔒/.test(text), rect: { x: cx, y: cy, fenster: `${window.innerWidth}×${window.innerHeight}` } };
+}, { s, art });
+
+/** `reparaturKlick`, mais un bouton ferme par `df.busy` (une ecriture de la
+ *  file `state:durchfuehrung` encore en vol) s ATTEND, 240 s au plus : sous
+ *  le balayage une ecriture met une a trois minutes a rendre la main. Tout
+ *  autre refus rend tout de suite. */
+async function klickWennFrei(page, s, art, sek = 240) {
+  const fin = Date.now() + sek * 1000;
+  for (;;) {
+    const c = await reparaturKlick(page, s, art);
+    if (c.ok || !c.aus || Date.now() > fin) return c;
+    await warten(1000);
+  }
+}
+
+/** Le formulaire de correction du mois clos DANS la ligne visee : un textarea
+ *  et AUCUN select (celui de « ✗ Nicht durchgeführt » en porte un). Avec
+ *  `motif`, il l ecrit (setter natif puis `input` : champ controle). */
+const korrekturFormular = (page, s, motif = null) => page.evaluate(({ s, motif }) => {
+  const t = (e) => (e ? (e.innerText || "").replace(/\s+/g, " ").trim() : "");
+  const z = [...document.querySelectorAll(".kf-item")]
+    .filter((x) => /^👤/.test(t(x.querySelector(".kf-item-t"))))
+    .filter((x) => t(x.querySelector(".kf-item-t")).replace(/^👤\s*/, "") === s.name && t(x.querySelector(".kf-item-g")) === s.kopf);
+  if (z.length !== 1) return { da: false, zeilen: z.length };
+  const f = z[0].querySelector(":scope > .kf-lt-form");
+  if (!f) return { da: false, zeilen: 1 };
+  const ta = f.querySelector("textarea");
+  if (!ta || f.querySelector("select")) return { da: true, korrektur: false, etikett: t(f.querySelector(".kf-k")) };
+  if (motif != null) {
+    Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, "value").set.call(ta, String(motif));
+    ta.dispatchEvent(new Event("input", { bubbles: true }));
+    ta.dispatchEvent(new Event("change", { bubbles: true }));
+  }
+  const b = f.querySelector(".kf-lt-akt > button.bst-ok");
+  return { da: true, korrektur: true, etikett: t(f.querySelector(".kf-k")), wert: ta.value, knopf_aus: b ? !!b.disabled : null };
+}, { s, motif });
+
+/** Remet UNE ligne a « Durchgeführt » par le bouton de sa ligne, et attend la
+ *  reponse de la porte par element. `geschrieben` : un clic qui ECRIT est
+ *  parti (le bouton direct, ou « ✓ Korrektur speichern ») — l appelante sait
+ *  alors qu il faut attendre la file avant de recharger. */
+async function reparaturZeile(page, z) {
+  const s = { name: z.name, kopf: z.kopf };
+  await toastsHolen(page).catch(() => []);            // la boite part vide : ce qui suit appartient a CE geste
+  // Le « ✓ Durchgeführt 🔒 » d un mois clos BASCULE le formulaire
+  // (`setKorrFuer(korrFuer === id ? null : id)`) : s il est deja ouvert sur
+  // cette ligne, un clic le REFERMERAIT. On le lit donc avant de cliquer.
+  let form = await korrekturFormular(page, s);
+  let c1 = null;
+  if (!form.da) {
+    c1 = await klickWennFrei(page, s, "ok");
+    if (!c1.ok) return { ok: false, geschrieben: false, schritt: "✓ Durchgeführt", grund: c1.grund };
+    // L un de deux faits, par element : le formulaire de correction de CETTE
+    // ligne (mois clos), ou la pastille deja verte (mois ouvert, ecriture
+    // partie). Vingt secondes : le formulaire est un etat local, il vient
+    // tout de suite ; une ecriture directe, elle, se lit plus bas.
+    const bis = Date.now() + 20000;
+    for (;;) {
+      form = await korrekturFormular(page, s);
+      if (form.da) break;
+      const jetzt = (await durchZeilen(page)).find((x) => x.name === z.name && x.kopf === z.kopf);
+      if (jetzt && jetzt.stand === "durchgefuehrt") break;
+      if (Date.now() > bis) break;
+      await warten(300);
+    }
+  }
+  let wie = "direkt";
+  let c2 = null;
+  if (form.da) {
+    if (!form.korrektur) {
+      return { ok: false, geschrieben: false, schritt: "formulaire", klick: c1,
+        grund: `le formulaire ouvert sur la ligne n est pas celui de la correction du mois clos (« ${form.etikett} ») : rien n est ecrit` };
+    }
+    wie = "korrektur-im-abgeschlossenen-monat";
+    let f2 = await korrekturFormular(page, s, REPARATUR_MOTIF);
+    // Le bouton reste ferme tant que React n a pas committe le motif.
+    const frei = Date.now() + 5000;
+    while (f2.da && f2.knopf_aus && Date.now() < frei) { await warten(250); f2 = await korrekturFormular(page, s); }
+    if (!f2.da || f2.wert !== REPARATUR_MOTIF) {
+      return { ok: false, geschrieben: false, wie, schritt: "motif", klick: c1,
+        grund: `le motif ne se relit pas dans le formulaire de correction (${f2.da ? `« ${f2.wert} »` : "le formulaire est parti"})` };
+    }
+    await toastsHolen(page).catch(() => []);
+    c2 = await klickWennFrei(page, s, "speichern");
+    if (!c2.ok) return { ok: false, geschrieben: false, wie, schritt: "✓ Korrektur speichern", klick: c1, grund: c2.grund };
+  }
+  const fertig = await konstatAbwarten(page, s, "durchgefuehrt");
+  return {
+    ok: fertig.ok,
+    geschrieben: true,
+    wie,
+    klick: c1,
+    speichern: c2,
+    etikett: form.da ? form.etikett : null,
+    stand: fertig.zeile ? fertig.zeile.stand : "zeile-weg",
+    zusatz: fertig.zeile ? fertig.zeile.zusatz : null,
+    pastille_s: fertig.pastille_s,
+    toast: fertig.toast,
+    toast_s: fertig.toast_s,
+    gewartet_s: fertig.gewartet_s,
+    toasts: fertig.toasts,
+    grund: fertig.ok ? "" : konstatGrund(fertig, "✓ Durchgeführt"),
+  };
+}
+
+/** Les deux lignes du 17.09, telles que l ecran les rend maintenant. */
+const reparaturLesen = async (page) => (await durchZeilen(page))
+  .filter((z) => REPARATUR_ZEILEN.some((soll) => traegtIdentitaet(z, soll)))
+  .map((z) => ({ name: z.name, kopf: z.kopf, chip: z.chip, stand: z.stand, zusatz: z.zusatz }));
+
+/** LA REPARATION : les deux identites, une par une. Ne touche aucune autre
+ *  ligne. Rend { motif, zeilen, geschrieben, ok, relu_ohne_neuladen }. */
+async function reparatur1709(page) {
+  const r = { motif: REPARATUR_MOTIF, zeilen: [], geschrieben: 0, ok: true };
+  for (const soll of REPARATUR_ZEILEN) {
+    const treffer = (await durchZeilen(page)).filter((z) => traegtIdentitaet(z, soll));
+    const e = { soll: `${soll.name} · 05.10.2026 · ${soll.uhrzeit} · 🛠 ${soll.baustelle}`, degat: soll.degat, gefunden: treffer.length };
+    r.zeilen.push(e);
+    if (treffer.length !== 1) {
+      e.getan = "nichts";
+      e.grund = treffer.length
+        ? `${treffer.length} lignes portent cette identite : la recette ne choisit pas entre elles`
+        : "aucune ligne ne porte cette identite sous le filtre « Alle »";
+      continue;
+    }
+    const z = treffer[0];
+    e.vorher = { kopf: z.kopf, chip: z.chip, stand: z.stand, zusatz: z.zusatz };
+    if (z.stand === "durchgefuehrt") { e.getan = "deja-durchgefuehrt"; continue; }
+    if (z.stand !== "offen") {
+      e.getan = "nichts";
+      e.grund = `la ligne se lit « ${z.chip} » (${z.stand}) : ce n est pas l etat laisse le 17.09, la recette n y touche pas`;
+      continue;
+    }
+    const w = await reparaturZeile(page, z);
+    e.wieder = w;
+    if (w.geschrieben) r.geschrieben++;
+    e.getan = w.ok ? "remise-durchgefuehrt" : "echec";
+    if (w.geschrieben) e.neu = REPARATUR_NEU(w.wie);
+    if (!w.ok) {
+      r.ok = false;
+      e.grund = `${w.schritt ? `${w.schritt} : ` : ""}${w.grund || "raison non dite"}`;
+      break;                                          // la seconde ne part pas derriere un echec
+    }
+  }
+  r.relu_ohne_neuladen = await reparaturLesen(page);
+  return r;
 }
 
 /** Les cartes de la Präsenz-Kontrolle et leurs lignes. Une carte CLOSE n'offre
@@ -1266,16 +1546,23 @@ export const GESTE = {
   //  et la recette ne saurait pas les remettre — BLOCKED, en les nommant.
   //  Ce geste n'ECRIT donc jamais ; c'est le prix d'un monde qu'on ne detruit
   //  pas pour colorer un carre, et il est dit ici et dans son verdict.
+  //
+  //  23.09 — UNE SEULE EXCEPTION, ET C'EST UNE REPARATION. Avant de se juger,
+  //  il remet « Durchgeführt » les deux lignes que CE lot a laissees ouvertes
+  //  le 17.09 (`reparatur1709`), par le bouton de LEUR ligne, et aucune
+  //  autre ; le geste de masse, lui, n'est toujours pas clique. Le verdict et
+  //  `lu.reparatur` disent ce qui a ete ecrit, et ce que ces deux
+  //  Feststellungen portent de neuf.
   // ==========================================================
   "einsatzleiter-durch-alle-bestaetigen": async (page, o) => {
     await frageAbbrechen(page);
-    const an = await zumDurchBrett(page, o);
+    let an = await zumDurchBrett(page, o);
     if (!an.ok) return { statut: "BLOCKED", lu: null, grund: an.grund };
 
-    const zeilen = await durchZeilen(page);
-    const kpi = await durchKpis(page);
-    const knopf = await massenKnopf(page);
-    const banner = await monatsBanner(page);
+    let zeilen = await durchZeilen(page);
+    let kpi = await durchKpis(page);
+    let knopf = await massenKnopf(page);
+    let banner = await monatsBanner(page);
     o.mesure("be_el3_masse_lesung", { kpi, knopf, banner: banner || null, zeilen: zeilen.map((z) => ({ n: z.name, k: z.kopf, s: z.stand })).slice(0, 24) });
     if (!zeilen.length) {
       return {
@@ -1285,6 +1572,82 @@ export const GESTE = {
           + "aucune Schicht terminée à l'heure de la page, donc aucun lot à confirmer.",
       };
     }
+
+    // ---- LA REPARATION DU 23.09 (voir `reparatur1709`). Les deux
+    //      Feststellungen que CE lot a laissees ouvertes le 17.09 redeviennent
+    //      « Durchgeführt » par le bouton de LEUR ligne, avant que la fiche se
+    //      juge. Aucune autre ligne n est touchee : la garde qui suit reste
+    //      entiere pour toutes les autres.
+    const reparatur = await reparatur1709(page);
+    o.mesure("be_el3_reparatur_1709", reparatur);
+    if (reparatur.geschrieben) {
+      // Relue SANS recharger (`relu_ohne_neuladen`) ; puis la file se vide,
+      // UN rechargement, et la relecture qui dit si le serveur a garde.
+      reparatur.schreibungen = await schreibungenAbwarten(page, 240);
+      await page.reload({ waitUntil: "networkidle2" });
+      let nav = false;
+      for (let i = 0; i < 80 && !nav; i++) {
+        nav = await page.evaluate(() => !!document.querySelector(".side-nav")).catch(() => false);
+        if (!nav) await warten(500);
+      }
+      if (!nav) return { statut: "BLOCKED", lu: { reparatur }, grund: "apres la reparation des deux lignes du 17.09, aucune barre laterale ne revient au rechargement : leur ecriture ne se relit pas" };
+      an = await zumDurchBrett(page, o);
+      if (!an.ok) return { statut: "BLOCKED", lu: { reparatur }, grund: `apres la reparation des deux lignes du 17.09 et le rechargement, le board ne se rouvre pas : ${an.grund}` };
+      // Le board relit son magasin apres le rechargement : on attend les deux
+      // identites (element), 40 s au plus, avant de lire quoi que ce soit.
+      const bis = Date.now() + 40000;
+      for (;;) {
+        zeilen = await durchZeilen(page);
+        if (REPARATUR_ZEILEN.every((soll) => zeilen.some((z) => traegtIdentitaet(z, soll))) || Date.now() > bis) break;
+        await warten(500);
+      }
+      kpi = await durchKpis(page);
+      knopf = await massenKnopf(page);
+      banner = await monatsBanner(page);
+      reparatur.nach_neuladen = await reparaturLesen(page);
+      // Une ligne ABSENTE apres le rechargement n est pas une ecriture perdue :
+      // c est un board qui ne se relit pas. Les deux se disent differemment.
+      const nachStand = (soll) => {
+        const t = zeilen.filter((z) => traegtIdentitaet(z, soll));
+        return t.length === 1 ? t[0].stand : (t.length ? "doppelt" : "absent");
+      };
+      const remis = REPARATUR_ZEILEN.filter((soll, i) => reparatur.zeilen[i] && reparatur.zeilen[i].getan === "remise-durchgefuehrt");
+      reparatur.unlesbar = remis.filter((soll) => ["absent", "doppelt"].includes(nachStand(soll))).map((soll) => `${soll.name} (${nachStand(soll)})`);
+      reparatur.verloren = remis.filter((soll) => !["absent", "doppelt", "durchgefuehrt"].includes(nachStand(soll))).map((soll) => soll.name);
+      o.mesure("be_el3_reparatur_1709_neu_geladen", { nach_neuladen: reparatur.nach_neuladen, verloren: reparatur.verloren, unlesbar: reparatur.unlesbar });
+      if (!zeilen.length || reparatur.unlesbar.length) {
+        return {
+          statut: "BLOCKED",
+          lu: { reparatur, kpi },
+          grund: `apres la reparation et le rechargement, le board ne relit pas les lignes reparees en 40 s `
+            + `(${zeilen.length} ligne(s) rendue(s)${reparatur.unlesbar.length ? ` ; ${reparatur.unlesbar.join(" · ")}` : ""}) : la fiche ne se juge pas a l aveugle`,
+        };
+      }
+      if (reparatur.verloren.length) {
+        return {
+          statut: "BLOCKED",
+          lu: { reparatur, kpi, abgeschlossener_monat: banner || null },
+          grund: `⚠ ECRITURE PERDUE : ${reparatur.verloren.join(" · ")} se relisai(en)t « ✓ Durchgeführt » avant le rechargement `
+            + `(pastille verte et retour de la commande, voir lu.reparatur.zeilen[].wieder) et ne le sont plus apres `
+            + `(${JSON.stringify(reparatur.nach_neuladen)}). File vide avant le rechargement : ${JSON.stringify(reparatur.schreibungen)}. `
+            + "La fiche ne se juge pas sur une semaine dont l etat vient de se contredire ; a relire au tour suivant.",
+        };
+      }
+    }
+    // Ce qui est repare se juge sur la relecture d APRES le rechargement : une
+    // ecriture dont la commande n a pas rendu la main dans les 240 s mais qui
+    // a atterri avant le rechargement est reparee (et se dit « tardive »).
+    const gruenJetzt = (soll) => zeilen.some((z) => traegtIdentitaet(z, soll) && z.stand === "durchgefuehrt");
+    const repariert = reparatur.zeilen.filter((e, i) => e.wieder && e.wieder.geschrieben && gruenJetzt(REPARATUR_ZEILEN[i]));
+    const reparaturSatz = repariert.length
+      ? ` La recette a d abord REPARE le monde : ${repariert.map((e) => `${e.soll} (${e.wieder.wie}${e.getan === "echec" ? ", ecriture tardive : relue verte au rechargement seulement" : ""})`).join(" · ")} `
+        + `remise(s) « Durchgeführt » par le bouton de leur ligne, motif « ${REPARATUR_MOTIF} » si la ligne en demandait un, relue(s) verte(s) apres le rechargement. `
+        + "Ce que ces Feststellungen ont de NEUF face a l original (entree, ts, zugeordnetAm, notiz, ligne de Verlauf, cloche) est dans lu.reparatur.zeilen[].neu."
+      : "";
+    const nichtRepariert = reparatur.zeilen.filter((e, i) => (e.getan === "echec" || (e.getan === "nichts" && e.gefunden)) && !gruenJetzt(REPARATUR_ZEILEN[i]));
+    const reparaturLuecke = nichtRepariert.length
+      ? ` Reparation du 17.09 NON faite pour : ${nichtRepariert.map((e) => `${e.soll} — ${e.grund}`).join(" ; ")}.`
+      : "";
 
     // ---- LA GARDE. Toute ligne ouverte est une decision de paie que le
     //      pupitre n'a pas prise ; le geste de masse la trancherait, et la
@@ -1299,15 +1662,17 @@ export const GESTE = {
           abgeschlossener_monat: banner || null,
           offene: offene.map((z) => `${z.name} · ${z.kopf}`).slice(0, 24),
           knopf,
+          reparatur,
         },
-        grund: `${offene.length} Schicht(en) de la semaine du ${TAG} attendent encore une décision du pupitre `
+        grund: `${reparaturLuecke ? `${reparaturLuecke.trim()} ` : ""}${offene.length} Schicht(en) de la semaine du ${TAG} attendent encore une décision du pupitre `
           + `(${offene.map((z) => `${z.name} · ${z.kopf}`).slice(0, 8).join(" · ")}). `
           + "« Alle offenen als durchgeführt bestätigen » écrit sur `machbareOffene`, c'est-à-dire sur TOUTES les lignes "
           + "encore ouvertes (DurchfuehrungBoard.jsx:196,262). Chacune compterait pour le Lohn du mois sous le nom de "
           + "l'Einsatzleitung, et la recette n'a aucun moyen de les remettre où elles étaient. La recette ne fabrique "
           + "pas non plus son propre lot : rouvrir une Feststellung trouvée dans le monde est interdit à ce lot, et la "
           + "fiche ne le demande pas. Précondition : que ces Schichten soient tranchées par le pupitre."
-          + (knopf.da ? ` Le bouton est bien là (« ${knopf.text} »), il n'a pas été cliqué.` : ""),
+          + (knopf.da ? ` Le bouton est bien là (« ${knopf.text} »), il n'a pas été cliqué.` : "")
+          + reparaturSatz,
       };
     }
 
@@ -1331,7 +1696,11 @@ export const GESTE = {
       kpi_noch_offen: kpiOffen,
       massenknopf: knopf,
       abgeschlossener_monat: banner || null,
-      hinweis: "aucune écriture : la semaine est déjà entièrement constatée, la recette relit l'état que le geste de masse "
+      reparatur,
+      hinweis: (reparatur.geschrieben
+        ? `le geste de masse n'a rien écrit ; la recette a d'abord remis « Durchgeführt » ${repariert.length} des ligne(s) qu'elle avait laissées ouvertes le 17.09 (lu.reparatur), `
+        : "aucune écriture : ")
+        + "la semaine est entièrement constatée, la recette relit l'état que le geste de masse "
         + "laisse (0 ouverte, bouton absent — bord de la fiche) au lieu de rouvrir une Feststellung de la campagne.",
     };
     o.mesure("be_el3_masse_idempotent", lu);
@@ -1362,8 +1731,10 @@ export const GESTE = {
     return {
       statut: "PASS",
       lu,
-      grund: `idempotent : la semaine du ${TAG} est déjà entièrement constatée (${gruen} ✓ Durchgeführt, ${rot} ✗ Nicht durchgeführt), `
-        + "le compteur « Noch offen » vaut 0 et le bouton de masse est absent, comme le bord de la fiche l'annonce — rien n'a été écrit.",
+      grund: `idempotent : la semaine du ${TAG} est entièrement constatée (${gruen} ✓ Durchgeführt, ${rot} ✗ Nicht durchgeführt), `
+        + "le compteur « Noch offen » vaut 0 et le bouton de masse est absent, comme le bord de la fiche l'annonce — "
+        + (reparatur.geschrieben ? "le geste de masse n'a rien écrit." : "rien n'a été écrit.")
+        + reparaturSatz,
     };
   },
 

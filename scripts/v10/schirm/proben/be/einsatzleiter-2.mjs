@@ -151,7 +151,7 @@ import {
 import { naviZu } from "../_a9-navi.mjs";
 import {
   wochenKopf, kartenLesen, karteOeffnen, tagAbschnitt, kastenLesen,
-  kastenSchliessen, kastenAnlegen, feldSetzen, feldVerlassen, toastsHorchen, toastsHolen,
+  kastenSchliessen, feldSetzen, feldVerlassen, toastsHorchen, toastsHolen,
   tagIndex, montagVon, wochenTage,
 } from "../_rz-el-gemeinsam.mjs";
 
@@ -938,6 +938,264 @@ async function personSetzen(page, o, ab, d, { ausser = [] } = {}) {
   return { ok: false, grund: "la porte du plan a refuse tous les couples (homme, fonction) essayes", abgewiesen };
 }
 
+// ------------------------------------------------------------
+//  23.09.2026 — LA POSE DU KASTEN SE PROUVE PAR L ELEMENT, ET SON REFUS SE
+//  NOMME.
+//
+//  Tour 3 du 23.09 : sept ancres de ce lot ont rendu le MEME BLOCKED, « le
+//  Kasten neuf ne rend pas le champ Baustellen-Name … il ne s est pas ouvert
+//  apres la pose ». La tuile avait bien ete cliquee (`gelegt: { ok: true,
+//  wie: "tuile ＋ Baustelle" }`), et c est tout ce que la recette mesurait :
+//  le CLIC, pas son effet (10e forme du faux vert).
+//
+//  CE QUE LE CODE FAIT DE CE CLIC (App.jsx, `PlanEdit`). `button.wm-slot`
+//  appelle `onAddDay(d)`, c est-a-dire `addForDay(d)`, dont la PREMIERE
+//  instruction est `if(monatSperrt(d))return;`. `monatSperrt` lit
+//  `tagGesperrt(d)`, donc `monatZu[<mois du jour>]`, que l ecran demande a
+//  `abschlussRepository.istGeschlossen` a chaque changement de semaine ;
+//  quand le mois est clos, il pose un toast `err` qui NOMME le mois et rend
+//  `true`. Rien d autre n arrive : ni `mut`, ni `kastenAngelegt`, ni
+//  `openKasten`. Or `#k2-detail` n est rendu que sous
+//  `openBi!=null&&week.blocks[openBi]`. Le jeudi 08.10 est en octobre, et le
+//  mois de paie 2026-10 est CLOS depuis le 17.09 (le meme profil le lit le
+//  meme soir sur son board Durchführung : « 🔒 … Oktober 2026 »).
+//
+//  CE QUI N EN EST PAS LA CAUSE :
+//   · attendre plus longtemps : quand la pose passe, `addForDay` ouvre le
+//     detail DANS LE MEME GESTE (`mut` est local — `updateWeek`, dont
+//     l ecriture part plus tard par `saveWeekDebounced` —, puis
+//     `openKasten(idx)`), sans attendre aucune ecriture ; `renderKasten`
+//     n est pas un morceau `faul(` ;
+//   · cliquer la carte neuve : `addForDay` ouvre le Kasten lui-meme ;
+//   · le Kasten d hier : `eigeneKarten` n a trouve aucune carte a ce nom sur
+//     les sept colonnes de la semaine, d ou la pose ; il n a jamais pu etre
+//     pose depuis que le mois est clos ;
+//   · le selecteur : `WochenboardGrid`, `addForDay` et `renderKasten` n ont
+//     pas change entre le 17.09 et la tete du 23.09.
+//
+//  CE QUE LA POSE FAIT DESORMAIS (`kastenNeuOeffnen`).
+//   1. Elle REFERME d abord tout Kasten deja ouvert. `setTitle` n a aucune
+//      garde de mois : sur une pose refusee, l ancien code aurait ecrit
+//      « BE-EL2 Probekasten … » dans le nom du Kasten reste ouvert — un objet
+//      du monde, et son adresse de Stammdaten avec lui.
+//   2. Elle clique la FEUILLE qui porte le `onClick` (le `button.wm-slot`
+//      lui-meme), apres avoir mesure son rectangle : dans la fenetre, et ce
+//      que `elementFromPoint` rend en son centre.
+//   3. Elle ATTEND PAR ELEMENT, 40 s au plus, l un de trois faits : le
+//      detail ouvert (`#k2-detail .bcard.k2` et son `input.k2-name`), un
+//      toast `data-typ="err"` saisi par le guetteur arme avant le clic, ou
+//      une carte neuve dans la colonne. Une carte neuve sans detail est
+//      ouverte par son nom (la feuille `.wm-name`), et seulement si elle
+//      porte la marque d une pose fraiche (« — », 07:00-15:00, derniere).
+//   4. Elle PROUVE que le detail ouvert est le Kasten NEUF : nom vide, puce
+//      du jour allumee. Sinon elle n ecrit rien.
+//   5. Sinon, BLOCKED — avec ce qu elle voit : le toast (cite, jamais juge :
+//      il passe par tt()), la colonne avant et apres, ce que rend
+//      #k2-detail, et le point du clic.
+// ------------------------------------------------------------
+
+/** Le jour ISO de la colonne `d` de la semaine du geste (midi local : aucun
+ *  fuseau ne fait basculer le jour). Il sert au motif, jamais au verdict. */
+const spaltenTag = (g, d) => {
+  const m = montagVon(tagVon(g));
+  if (!m) return null;
+  const x = new Date(`${m}T12:00:00`);
+  x.setDate(x.getDate() + d);
+  const p = (v) => String(v).padStart(2, "0");
+  return `${x.getFullYear()}-${p(x.getMonth() + 1)}-${p(x.getDate())}`;
+};
+
+/** Ce que la colonne `d` et le detail rendent : des chiffres, des classes,
+ *  des valeurs de champ. Aucun mot traduit n y decide de rien. */
+const poseSicht = (page, d) => page.evaluate((d) => {
+  const n = (e) => (e ? (e.innerText || "").replace(/\s+/g, " ").trim() : "");
+  const col = [...document.querySelectorAll(".wm .wm-grid > .wm-col")][d] || null;
+  const det = document.querySelector("#k2-detail");
+  const k = det ? det.querySelector(".bcard.k2") : null;
+  const nameFeld = det ? det.querySelector("input.k2-name") : null;
+  const chips = det ? [...det.querySelectorAll(".k2-days .daychip")] : [];
+  const zeit = det ? det.querySelector(".k2-day input.k2-in.t") : null;
+  return {
+    spalte: col ? {
+      quantieme: n(col.querySelector(".wm-dh .wm-n")),
+      karten: [...col.querySelectorAll(".wm-card")].map((c) => ({ titel: n(c.querySelector(".wm-name")), uhrzeit: n(c.querySelector(".wm-meta b")) })),
+      kacheln: [...col.querySelectorAll("button.wm-slot")].filter((b) => !b.disabled).length,
+      plus: col.querySelectorAll("button.wm-add").length,
+    } : null,
+    detail: det ? {
+      id: k ? k.id : "",
+      name_feld: !!nameFeld,
+      name: nameFeld ? String(nameFeld.value || "") : null,
+      puces: chips.length,
+      tag_an: chips.length === 7 ? chips[d].classList.contains("on") : null,
+      uhrzeit: zeit ? String(zeit.value || "") : null,
+    } : null,
+  };
+}, d);
+
+/** Clique la tuile de pose de la colonne `d` — la FEUILLE qui porte le
+ *  `onClick` : `button.wm-slot`, ou `button.wm-add` quand la colonne porte
+ *  deja trois cartes — apres avoir mesure son rectangle : dans la fenetre, et
+ *  non recouverte (`elementFromPoint` rend le bouton ou l un de ses `span`).
+ *  Une tuile que le doigt ne peut pas atteindre n est pas cliquee. */
+const kachelKlicken = (page, d) => page.evaluate((d) => {
+  const n = (e) => (e ? (e.innerText || "").replace(/\s+/g, " ").trim() : "");
+  const col = [...document.querySelectorAll(".wm .wm-grid > .wm-col")][d];
+  if (!col) return { ok: false, grund: `la colonne n° ${d} est absente de la mosaique` };
+  const offen = (b) => !b.disabled && b.getClientRects().length > 0;
+  const slot = [...col.querySelectorAll("button.wm-slot")].find(offen);
+  const add = [...col.querySelectorAll("button.wm-add")].find(offen);
+  const b = slot || add;
+  if (!b) {
+    return { ok: false, grund: `ni tuile « ＋ Baustelle » (button.wm-slot) ni bouton « + Schicht » (button.wm-add) actif dans la colonne n° ${d} (${col.querySelectorAll(".wm-card").length} carte(s), ${col.querySelectorAll("button.wm-slot").length} tuile(s) dont ${col.querySelectorAll("button.wm-slot:disabled").length} fermee(s))` };
+  }
+  b.scrollIntoView({ block: "center", behavior: "instant" });
+  const r = b.getBoundingClientRect();
+  if (!(r.width > 0 && r.height > 0)) return { ok: false, grund: "la tuile n a aucune surface a l ecran" };
+  const cx = Math.round(r.left + r.width / 2);
+  const cy = Math.round(r.top + r.height / 2);
+  const fenster = `${window.innerWidth}×${window.innerHeight}`;
+  if (cx < 0 || cy < 0 || cx > window.innerWidth || cy > window.innerHeight) {
+    return { ok: false, grund: `la tuile tombe hors de la fenetre (${cx},${cy} pour ${fenster})` };
+  }
+  const dessus = document.elementFromPoint(cx, cy);
+  if (!dessus || !(dessus === b || b.contains(dessus))) {
+    return { ok: false, grund: `la tuile est recouverte en ${cx},${cy} par « ${dessus ? (String(dessus.className || "") || dessus.tagName) : "rien"} »` };
+  }
+  b.click();
+  return {
+    ok: true,
+    wie: slot ? "tuile ＋ Baustelle (button.wm-slot)" : "bouton + Schicht (button.wm-add)",
+    label: n(b),
+    rect: { x: cx, y: cy, w: Math.round(r.width), h: Math.round(r.height), fenster },
+    getroffen: dessus === b ? "le bouton lui-meme" : `${dessus.tagName.toLowerCase()}.${String(dessus.className || "")} dans le bouton`,
+  };
+}, d);
+
+/** Ouvre la carte FRAICHE de la colonne `d` par son nom (`.wm-name`, la
+ *  feuille dont le clic remonte au `onClick` de la carte). Fraiche : la
+ *  DERNIERE carte de la colonne (un bloc neuf prend le plus grand index), le
+ *  titre « — » (le repli de la mosaique quand aucun nom n est pose) et
+ *  l horaire 07:00-15:00 (celui que `addForDay` pose). Aucune autre carte
+ *  n est touchee. */
+const frischeKarteOeffnen = (page, d) => page.evaluate((d) => {
+  const n = (e) => (e ? (e.innerText || "").replace(/\s+/g, " ").trim() : "");
+  const col = [...document.querySelectorAll(".wm .wm-grid > .wm-col")][d];
+  const karten = col ? [...col.querySelectorAll(".wm-card")] : [];
+  const c = karten[karten.length - 1];
+  if (!c) return { ok: false, grund: "la colonne ne porte aucune carte" };
+  const titel = n(c.querySelector(".wm-name"));
+  const uhrzeit = n(c.querySelector(".wm-meta b"));
+  if (titel !== "—" || uhrzeit !== "07:00-15:00") {
+    return { ok: false, grund: `la derniere carte de la colonne n est pas une pose fraiche (« ${titel} », ${uhrzeit || "sans horaire"}) : on ne l ouvre pas` };
+  }
+  const ziel = c.querySelector(".wm-name");
+  ziel.scrollIntoView({ block: "center", behavior: "instant" });
+  const r = ziel.getBoundingClientRect();
+  const cx = Math.round(r.left + r.width / 2);
+  const cy = Math.round(r.top + r.height / 2);
+  if (!(r.width > 0 && r.height > 0) || cx < 0 || cy < 0 || cx > window.innerWidth || cy > window.innerHeight) {
+    return { ok: false, grund: `le nom de la carte fraiche tombe hors de la fenetre (${cx},${cy})` };
+  }
+  const dessus = document.elementFromPoint(cx, cy);
+  if (!dessus || !(dessus === ziel || ziel.contains(dessus))) {
+    return { ok: false, grund: `le nom de la carte fraiche est recouvert en ${cx},${cy} par « ${dessus ? (String(dessus.className || "") || dessus.tagName) : "rien"} »` };
+  }
+  ziel.click();
+  return { ok: true, rect: { x: cx, y: cy } };
+}, d);
+
+/** Pose le Kasten neuf sur la colonne `d` et l OUVRE, prouve par l element.
+ *  Rend { ok, id, schritte } ou { ok:false, grund, schritte }. N ecrit rien
+ *  d autre que le clic de pose : le nom et l horaire restent a l appelante. */
+async function kastenNeuOeffnen(page, o, g, d) {
+  const s = { spalte: d, tag: spaltenTag(g, d) };
+  // 1. Aucun Kasten ouvert : le champ du nom vise ensuite ne pourra etre que
+  //    celui du Kasten neuf.
+  const vor0 = await poseSicht(page, d);
+  if (vor0.detail) {
+    s.schon_offen = vor0.detail;
+    await kastenSchliessen(page);
+    const zu = Date.now() + 15000;
+    for (;;) {
+      if (!(await poseSicht(page, d)).detail) break;
+      if (Date.now() > zu) {
+        return { ok: false, schritte: s, grund: `un Kasten etait deja ouvert (${vor0.detail.id || "sans id"}, nom « ${vor0.detail.name || ""} ») et ne se referme pas en 15 s : la recette ne pose rien, le champ « Baustellen-Name » qu elle viserait serait le sien` };
+      }
+      await o.attendre(300);
+    }
+  }
+  const vor = await poseSicht(page, d);
+  s.vorher = vor.spalte;
+
+  // 2. Le clic mesure, le guetteur arme et vide juste avant.
+  await toastsHorchen(page);
+  await toastsHolen(page);
+  const klick = await kachelKlicken(page, d);
+  s.klick = klick;
+  if (!klick.ok) return { ok: false, schritte: s, grund: `la tuile de pose de la colonne n° ${d} (${s.tag || "jour illisible"}) ne se clique pas : ${klick.grund}` };
+
+  // 3. L attente par element.
+  const depart = Date.now();
+  const sek = () => Math.round((Date.now() - depart) / 100) / 10;
+  const toasts = [];
+  let jetzt = vor;
+  let neu_s = null;
+  let err_s = null;
+  for (;;) {
+    for (const t of await toastsHolen(page).catch(() => [])) {
+      toasts.push({ typ: t.typ || "", text: t.text, s: sek() });
+      if (t.typ === "err" && err_s == null) err_s = sek();
+    }
+    jetzt = await poseSicht(page, d);
+    if (jetzt.detail && jetzt.detail.name_feld) break;
+    const mehr = !!(jetzt.spalte && vor.spalte && jetzt.spalte.karten.length > vor.spalte.karten.length);
+    if (mehr && neu_s == null) neu_s = sek();
+    if (mehr && !s.karte_geklickt && sek() - neu_s >= 3) s.karte_geklickt = await frischeKarteOeffnen(page, d);
+    // Un refus : deux secondes encore pour un detail qui viendrait quand
+    // meme, puis on juge sur ce qu on voit.
+    if (err_s != null && !mehr && sek() - err_s >= 2) break;
+    if (sek() >= 40) break;
+    await o.attendre(300);
+  }
+  s.toasts = toasts;
+  s.nachher = jetzt.spalte;
+  s.detail = jetzt.detail;
+  s.gewartet_s = sek();
+
+  // 4. La preuve : c est le Kasten NEUF, et aucun autre.
+  if (jetzt.detail && jetzt.detail.name_feld) {
+    if (jetzt.detail.name !== "" || jetzt.detail.tag_an !== true) {
+      const puce = jetzt.detail.tag_an === true ? "allumee" : jetzt.detail.tag_an === false ? "ETEINTE" : `illisible (${jetzt.detail.puces} puce(s))`;
+      return { ok: false, schritte: s, grund: `un Kasten s est ouvert apres le clic, mais ce n est pas un Kasten neuf de la colonne n° ${d} : #k2-detail rend ${jetzt.detail.id || "(sans id)"}, nom « ${jetzt.detail.name} », puce du jour ${puce}. La recette n y ecrit rien.` };
+    }
+    return { ok: true, id: jetzt.detail.id, schritte: s };
+  }
+
+  // 5. Rien ne s est ouvert : on dit ce qu on voit.
+  const vorN = vor.spalte ? vor.spalte.karten.length : null;
+  const nachN = jetzt.spalte ? jetzt.spalte.karten.length : null;
+  const spalte = `colonne n° ${d} (${s.tag || "jour illisible"}, quantieme « ${(jetzt.spalte && jetzt.spalte.quantieme) || "?"} ») : ${vorN == null ? "?" : vorN} carte(s) avant le clic, ${nachN == null ? "?" : nachN} apres, ${jetzt.spalte ? jetzt.spalte.kacheln : "?"} tuile(s) ouverte(s)`;
+  const detail = jetzt.detail ? `#k2-detail est la (${jetzt.detail.id || "sans id"}) mais sans input.k2-name` : "#k2-detail est absent";
+  const punkt = `clic mesure en ${klick.rect.x},${klick.rect.y} (fenetre ${klick.rect.fenster}), recu par ${klick.getroffen}`;
+  const alle = toasts.map((t) => `[${t.typ || "?"} a ${t.s} s] ${t.text}`).join(" · ") || "aucun";
+  const err = toasts.filter((t) => t.typ === "err");
+  if (err.length) {
+    return { ok: false, schritte: s, grund: `la porte du plan a REFUSE la pose : toast d erreur ${err[0].s} s apres le clic, « ${err[0].text} ». `
+      + "`addForDay` n a qu un refus qui parle, `monatSperrt(d)` : le jour tombe dans un mois CLOS (`monatZu`, lu par `abschlussRepository.istGeschlossen`) ; "
+      + "l autre garde, `nurLesen`, se tait et aurait ferme la tuile. "
+      + `Rien n a ete ecrit — ${spalte} ; ${detail} ; ${punkt}. Toasts : ${alle}. `
+      + `Precondition : rouvrir le mois ${s.tag ? s.tag.slice(0, 7) : "de ce jour"} (Monatsabschluss : « Monat wieder öffnen », motif obligatoire, puis « Öffnen » ; profils master, chefin, lohn). La recette ne rouvre pas un mois.` };
+  }
+  if (vorN != null && nachN != null && nachN > vorN) {
+    const nachKlick = s.karte_geklickt
+      ? ` — meme apres un clic sur son nom (${s.karte_geklickt.ok ? `mesure en ${s.karte_geklickt.rect.x},${s.karte_geklickt.rect.y}` : s.karte_geklickt.grund})`
+      : "";
+    return { ok: false, schritte: s, grund: `une carte neuve est apparue mais aucun Kasten ne s est ouvert en ${s.gewartet_s} s${nachKlick} — ${spalte} ; ${detail} ; ${punkt}. Toasts : ${alle}.` };
+  }
+  return { ok: false, schritte: s, grund: `aucun effet en ${s.gewartet_s} s apres le clic sur la tuile : ni Kasten ouvert, ni carte neuve, ni toast d erreur — ${spalte} ; ${detail} ; ${punkt}. Toasts : ${alle}.` };
+}
+
 /** LE KASTEN DU LOT, retrouve par son nom ou pose s il manque, avec au
  *  moins UN homme nomme et au moins `offen` hommes encore en attente de
  *  confirmation. Rend { ok, d, i, titel, uhrzeit, namen, benannt,
@@ -957,16 +1215,20 @@ async function arbeitsKasten(page, o, g, { offen = 0 } = {}) {
     // Poser : la tuile de la colonne ouvre le Kasten neuf ; on le nomme,
     // on lui donne son horaire, on le referme et on le RELIT dans la
     // mosaique — c est la relecture qui prouve la pose, pas le clic.
-    const gelegt = await kastenAnlegen(page, d);
-    schritte.gelegt = gelegt;
-    if (!gelegt.ok) return { ok: false, grund: `le Kasten du lot manque et ne peut pas etre pose sur la colonne n° ${d} : ${gelegt.grund}`, schritte };
-    await o.attendre(1500);
-    const benannt = await feldSetzen(page, "#k2-detail input.k2-name", titel);
+    // 23.09 : l OUVERTURE aussi se prouve (`kastenNeuOeffnen`), et un refus
+    // de la porte se nomme au lieu de se lire « ne s est pas ouvert ».
+    const gelegt = await kastenNeuOeffnen(page, o, g, d);
+    schritte.gelegt = gelegt.schritte;
+    if (!gelegt.ok) return { ok: false, grund: `le Kasten du lot « ${titel} » manque et ne peut pas etre pose : ${gelegt.grund}`, schritte };
+    // Le nom s ecrit DANS le Kasten prouve neuf, vise par son id : si le
+    // detail changeait entre la preuve et l ecriture, rien ne s ecrirait.
+    const wurzel = gelegt.id ? `#k2-detail #${gelegt.id}` : "#k2-detail";
+    const benannt = await feldSetzen(page, "input.k2-name", titel, { wurzel });
     if (benannt !== true) {
-      return { ok: false, grund: "le Kasten neuf ne rend pas le champ « Baustellen-Name » (#k2-detail input.k2-name) : il ne s est pas ouvert apres la pose", schritte };
+      return { ok: false, grund: `le Kasten neuf s est ouvert (${gelegt.id || "sans id"}) puis son champ « Baustellen-Name » (input.k2-name) a disparu avant d etre nomme ; #k2-detail rend maintenant ${JSON.stringify((await poseSicht(page, d)).detail)}`, schritte };
     }
     await o.attendre(250);
-    await feldVerlassen(page, "#k2-detail input.k2-name");
+    await feldVerlassen(page, "input.k2-name", { wurzel });
     await o.attendre(900);
     schritte.uhrzeit = await feldSetzen(page, "input.k2-in.t", UHRZEIT, { wurzel: "#k2-detail" });
     if (schritte.uhrzeit === true) { await feldVerlassen(page, "input.k2-in.t", { wurzel: "#k2-detail" }); await o.attendre(600); }

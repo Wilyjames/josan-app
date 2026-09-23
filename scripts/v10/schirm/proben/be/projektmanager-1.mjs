@@ -1285,6 +1285,22 @@ export const GESTE = {
       return true;
     }, { E: IC, w: wert });
 
+    // ------------------------------------------------------------
+    //  23.09.2026, tour 3 — LA CASE DU PRIX N ECRIT QU AU `blur`.
+    //  Depuis le 17.09 (ProjekteBereich.jsx, bloc « LE CATALOGUE S'ÉCRIVAIT
+    //  À CHAQUE FRAPPE »), la case est NON controlee (`defaultValue`) et
+    //  n appelle projekteRepository.katalogSetzen que dans son `onBlur` ;
+    //  ni `input` ni `change` n y sont branches. Cette recette posait la
+    //  valeur, envoyait `input` + `change`, et ne donnait ni ne retirait
+    //  jamais le focus : la porte n etait PAS appelee, et la relecture
+    //  rendait treize cases vides. Le rouge accusait un prix que personne
+    //  n avait envoye.
+    //  React 19 ecoute `onBlur` sur `focusout`, a la racine. On donne le
+    //  focus, on pose, on quitte (patron de sollFeldSetzen) ; si le `blur()`
+    //  natif ne fait naitre aucun `focusout` (fenetre sans focus systeme),
+    //  on l envoie nous-memes — UNE fois, sinon la porte ecrirait deux
+    //  lignes `katalog_preis` au Verlauf.
+    // ------------------------------------------------------------
     const zelleSetzen = (spalte, wert) => page.evaluate(({ E, s, w }) => {
       const kf = [...document.querySelectorAll(".kf-item")].find((k) => {
         const h = k.querySelector(".kf-item-h");
@@ -1295,10 +1311,17 @@ export const GESTE = {
       if (!el) return { ok: false, grund: "la case du catalogue visee n existe pas" };
       if (el.disabled) return { ok: false, grund: "la case du catalogue est desactivee : le droit d ecriture manque a ce profil" };
       el.scrollIntoView({ block: "center", behavior: "instant" });
+      el.focus();
+      const hatte = document.activeElement === el;
       Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set.call(el, String(w));
       el.dispatchEvent(new Event("input", { bubbles: true }));
       el.dispatchEvent(new Event("change", { bubbles: true }));
-      return { ok: true };
+      let raus = false;
+      el.addEventListener("focusout", () => { raus = true; }, { once: true });
+      if (hatte) el.blur();
+      const nativ = raus;
+      if (!raus) el.dispatchEvent(new FocusEvent("focusout", { bubbles: true }));
+      return { ok: true, wert: el.value, fokussiert: hatte, blur: nativ ? "natif" : "focusout envoye" };
     }, { E: IC, s: spalte, w: wert });
 
     if (!(await kundeSetzen(KATALOG_KUNDE))) return { statut: "FAIL", lu: vorher, grund: "le champ « Kunde » du catalogue ne se laisse pas remplir" };
@@ -1310,13 +1333,71 @@ export const GESTE = {
     const spalten = tabelle.wert.spalten;
     const code = spalten[0];
 
-    const gesetzt = await zelleSetzen(0, KATALOG_PREIS);
-    if (!gesetzt.ok) return { statut: "BLOCKED", lu: { tabelle: tabelle.wert }, grund: gesetzt.grund };
-    const toasts = await toaster(page, { sekunden: 6, bisEiner: false });
-    if (istKollision(toasts)) return { statut: "BLOCKED", lu: { toasts }, grund: "collision d ecriture sur state:kundenkataloge (REZEPTE §6.4)" };
-    const fehler = fehlerToast(toasts);
-    if (fehler) return { statut: "FAIL", lu: { toasts }, grund: `le prix du catalogue est refuse : « ${fehler.text} »` };
-    await schreibungenAbwarten(page, 60);
+    // ------------------------------------------------------------
+    //  LA GUETTE, PUIS LA REPONSE PAR ELEMENT (tour 3, 23.09).
+    //  La case n a AUCUN toast de succes : seul un refus parle
+    //  (`.catch((err) => toast(err.message, "err"))`), et sous le balayage
+    //  il peut parler une a trois minutes apres le geste, bien apres les six
+    //  secondes que l ancienne lecture lui laissait. La guette
+    //  (MutationObserver + WeakSet, patron de be/lohn-2.mjs) s arme donc
+    //  AVANT chaque geste et garde tout toast ne depuis, meme deja eteint.
+    //  L effet se lit dans la case REMONTEE au retour du client : non
+    //  controlee et sans focus, elle suit chaque nouvelle `defaultValue` que
+    //  React lui donne tant que personne n y a tape. Des que la porte a ecrit
+    //  et que `invalidiere()` a refait la requete, le prix y parait sans autre
+    //  geste. On attend CE fait, ou un refus, jusqu a ANTWORT_S.
+    // ------------------------------------------------------------
+    const ANTWORT_S = 240;
+    const wacheArmen = () => page.evaluate(() => {
+      if (window.__pmKatToastWache) return (window.__pmKatToasts || []).length;
+      window.__pmKatToasts = [];
+      window.__pmKatToastGesehen = new WeakSet();
+      const sammeln = () => {
+        for (const t of document.querySelectorAll('[data-testid="toast"]')) {
+          if (window.__pmKatToastGesehen.has(t)) continue;
+          const text = String(t.textContent || "").replace(/\s+/g, " ").trim().slice(0, 300);
+          if (!text) continue;
+          window.__pmKatToastGesehen.add(t);
+          window.__pmKatToasts.push({ typ: t.getAttribute("data-typ") || "", text });
+        }
+      };
+      window.__pmKatToastWache = new MutationObserver(sammeln);
+      window.__pmKatToastWache.observe(document.body, { childList: true, subtree: true, characterData: true });
+      sammeln();
+      return window.__pmKatToasts.length;
+    }).catch(() => null);
+    // `null` = la guette n est pas armee dans CETTE page : un silence lu ainsi
+    // est un defaut d instrument, jamais un refus muet de l application.
+    const toastsSeit = (rang) => (rang == null ? Promise.resolve(null)
+      : page.evaluate((m) => (window.__pmKatToasts ? window.__pmKatToasts.slice(m) : null), rang).catch(() => null));
+    const antwortAbwarten = async (rang, pruefen) => {
+      const t0 = Date.now();
+      const dauer = () => Math.round((Date.now() - t0) / 100) / 10;
+      let kundeNeu = 0;
+      for (;;) {
+        let lu = null;
+        try { lu = await panel(); } catch { lu = null; }
+        const toasts = await toastsSeit(rang);
+        if (lu && lu.kunde === KATALOG_KUNDE && lu.werte && lu.werte.length && pruefen(String(lu.werte[0].wert))) {
+          return { art: "effekt", lu, toasts, sekunden: dauer(), kundeNeu };
+        }
+        if (istKollision(toasts)) return { art: "kollision", lu, toasts, sekunden: dauer(), kundeNeu };
+        const refus = fehlerToast(toasts);
+        if (refus) return { art: "refus", refus, lu, toasts, sekunden: dauer(), kundeNeu };
+        if (Date.now() - t0 > ANTWORT_S * 1000) {
+          const inFlight = await page.evaluate(() => (typeof window.__josanInFlight === "number" ? window.__josanInFlight : 0)).catch(() => -1);
+          return { art: "zeit", lu, toasts, sekunden: dauer(), kundeNeu, inFlight, wache: rang != null };
+        }
+        // Le champ « Kunde » retombe parfois a vide (second tour, 17.09) : on
+        // le redit, on le COMPTE, et le verdict ne se prend que sur la case de
+        // CE client (lu.kunde === KATALOG_KUNDE ci-dessus).
+        if (lu && lu.kundeFeld && lu.kunde !== KATALOG_KUNDE && kundeNeu < 3) {
+          kundeNeu++;
+          await kundeSetzen(KATALOG_KUNDE);
+        }
+        await warten(500);
+      }
+    };
 
     // Relecture : on quitte le client, on y revient, la requete a ete refaite.
     // Second tour (17.09) : le champ « Kunde » se relisait VIDE apres cette
@@ -1338,40 +1419,90 @@ export const GESTE = {
     };
     const kundeVerloren = (echo) => ({ statut: "FAIL", lu: { erwartet: KATALOG_PREIS, gelesen: echo.wert },
       grund: `a la relecture, le champ « Kunde » du catalogue ne garde pas « ${KATALOG_KUNDE} » : il se relit « ${(echo.wert && echo.wert.kunde) || ""} » apres deux saisies` });
+    const kollision = (a) => ({ statut: "BLOCKED", lu: { toasts: a.toasts },
+      grund: "collision d ecriture sur state:kundenkataloge (REZEPTE §6.4)" });
+
+    // ① On pose le prix : guette armee AVANT, `blur` dans le geste, retour au
+    // client, puis la case relue jusqu a ce qu elle redise le prix.
+    const rang1 = await wacheArmen();
+    const gesetzt = await zelleSetzen(0, KATALOG_PREIS);
+    if (!gesetzt.ok) return { statut: "BLOCKED", lu: { tabelle: tabelle.wert }, grund: gesetzt.grund };
     const echo1 = await kundeWiederholen();
     if (!echo1.ok) return kundeVerloren(echo1);
-    const gesetztGelesen = await bisWahr(panel, (x) => x.werte && x.werte.length && Number(x.werte[0].wert) === KATALOG_PREIS, 30);
-    if (!gesetztGelesen.ok) {
-      return { statut: "FAIL", lu: { erwartet: KATALOG_PREIS, gelesen: gesetztGelesen.wert },
-        grund: `le prix ${KATALOG_PREIS} du code ${code} ne se relit pas dans le catalogue de « ${KATALOG_KUNDE} »` };
+    const a1 = await antwortAbwarten(rang1, (w) => Number(w) === KATALOG_PREIS);
+    if (a1.art === "kollision") return kollision(a1);
+    if (a1.art === "refus") {
+      return { statut: "FAIL", lu: { geste: gesetzt, toasts: a1.toasts, sekunden: a1.sekunden },
+        grund: `le prix du catalogue est refuse : « ${a1.refus.text} »` };
+    }
+    if (a1.art !== "effekt") {
+      if (a1.lu && a1.lu.kunde !== KATALOG_KUNDE) return kundeVerloren({ wert: a1.lu });
+      return { statut: "FAIL", lu: { erwartet: KATALOG_PREIS, geste: gesetzt, gelesen: a1.lu, toasts: a1.toasts,
+        inFlight: a1.inFlight, wache: a1.wache, kunde_neu_gesetzt: a1.kundeNeu },
+        grund: `le prix ${KATALOG_PREIS} du code ${code} ne se relit pas dans le catalogue de « ${KATALOG_KUNDE} »`
+          + ` — ${ANTWORT_S} s apres le blur, aucun refus lu${a1.wache ? "" : " (guette NON armee : silence d instrument)"}` };
     }
 
-    // LE BORD : prix vide = entree supprimee.
+    // ② UN seul rechargement, apres que la page a fini d ecrire (§7.16) :
+    // l ecran peut peindre ce que le serveur n a pas garde (doctrine B). Apres
+    // lui, la requete relit le magasin ; le prix doit y etre.
+    const vol1 = await schreibungenAbwarten(page, 240);
+    await page.reload({ waitUntil: "domcontentloaded" });
+    const seite = await bisWahr(() => page.evaluate(() => !!document.querySelector(".side-nav")), (x) => x === true, 20);
+    if (!seite.ok) {
+      return { statut: "BLOCKED", lu: { vor_dem_laden: a1.lu, schreibungen: vol1 },
+        grund: "la barre laterale n est pas revenue 20 s apres le rechargement" };
+    }
+    const liste2 = await zurListe(page, o);
+    if (!liste2.ok) return { statut: "BLOCKED", lu: liste2.w || null, grund: `apres le rechargement : ${liste2.grund}` };
+    const echoL = await kundeWiederholen();
+    if (!echoL.ok) return kundeVerloren(echoL);
+    const gesetztGelesen = await bisWahr(panel,
+      (x) => x.kunde === KATALOG_KUNDE && x.werte && x.werte.length && Number(x.werte[0].wert) === KATALOG_PREIS, ANTWORT_S);
+    if (!gesetztGelesen.ok) {
+      if (gesetztGelesen.wert && gesetztGelesen.wert.kunde !== KATALOG_KUNDE) return kundeVerloren(gesetztGelesen);
+      return { statut: "FAIL", lu: { erwartet: KATALOG_PREIS, vor_dem_laden: a1.lu, gelesen: gesetztGelesen.wert, schreibungen: vol1 },
+        grund: `le prix ${KATALOG_PREIS} du code ${code} se relisait avant le rechargement et plus apres : l ecran l a peint, `
+          + `state:kundenkataloge ne l a pas garde pour « ${KATALOG_KUNDE} »` };
+    }
+
+    // ③ LE BORD : prix vide = entree supprimee.
+    const rang2 = await wacheArmen();
     const geleert = await zelleSetzen(0, "");
     if (!geleert.ok) return { statut: "FAIL", lu: { gelesen: gesetztGelesen.wert }, grund: geleert.grund };
-    await schreibungenAbwarten(page, 60);
     const echo2 = await kundeWiederholen();
     if (!echo2.ok) return kundeVerloren(echo2);
-    const leerGelesen = await bisWahr(panel, (x) => x.werte && x.werte.length && String(x.werte[0].wert) === "", 30);
-    if (!leerGelesen.ok) {
-      return { statut: "FAIL", lu: { gelesen: leerGelesen.wert },
-        grund: `le prix vide ne supprime pas l entree du catalogue : la case du code ${code} porte encore « ${leerGelesen.wert && leerGelesen.wert.werte ? leerGelesen.wert.werte[0].wert : "?"} »` };
+    const a2 = await antwortAbwarten(rang2, (w) => w === "");
+    if (a2.art === "kollision") return kollision(a2);
+    if (a2.art === "refus") {
+      return { statut: "FAIL", lu: { geste: geleert, toasts: a2.toasts, sekunden: a2.sekunden },
+        grund: `le prix vide est refuse : « ${a2.refus.text} »` };
     }
+    if (a2.art !== "effekt") {
+      if (a2.lu && a2.lu.kunde !== KATALOG_KUNDE) return kundeVerloren({ wert: a2.lu });
+      return { statut: "FAIL", lu: { gelesen: a2.lu, geste: geleert, toasts: a2.toasts, inFlight: a2.inFlight, wache: a2.wache },
+        grund: `le prix vide ne supprime pas l entree du catalogue : la case du code ${code} porte encore « ${a2.lu && a2.lu.werte ? a2.lu.werte[0].wert : "?"} »`
+          + ` ${ANTWORT_S} s apres le blur` };
+    }
+    await schreibungenAbwarten(page, 240);
 
-    // On repose la valeur : le catalogue de ce lot garde une entree lisible.
-    await zelleSetzen(0, KATALOG_PREIS);
-    await schreibungenAbwarten(page, 60);
+    // ④ On repose la valeur : le catalogue de ce lot garde une entree lisible.
+    const rang3 = await wacheArmen();
+    const wiederGeste = await zelleSetzen(0, KATALOG_PREIS);
     const echo3 = await kundeWiederholen();
-    const wieder = echo3.ok
-      ? await bisWahr(panel, (x) => x.werte && Number(x.werte[0].wert) === KATALOG_PREIS, 30)
-      : { ok: false, wert: echo3.wert };
+    const wieder = wiederGeste.ok && echo3.ok
+      ? await antwortAbwarten(rang3, (w) => Number(w) === KATALOG_PREIS)
+      : { art: "kunde", lu: echo3.wert };
+    await schreibungenAbwarten(page, 240);
 
     return { statut: "PASS", lu: {
       kunde: KATALOG_KUNDE, code, preis: KATALOG_PREIS,
       spalten: spalten.slice(0, 13),
       gesetzt: gesetztGelesen.wert && gesetztGelesen.wert.werte[0],
-      nach_leeren: leerGelesen.wert && leerGelesen.wert.werte[0],
-      wieder_gesetzt: wieder.ok ? KATALOG_PREIS : null,
+      nach_leeren: a2.lu && a2.lu.werte[0],
+      wieder_gesetzt: wieder.art === "effekt" ? KATALOG_PREIS : null,
+      antwort_s: { setzen: a1.sekunden, leeren: a2.sekunden, wieder: wieder.sekunden == null ? null : wieder.sekunden },
+      blur: { setzen: gesetzt.blur, leeren: geleert.blur },
       hinweis: "client dedie au bloc BE : aucun projet de la campagne ne prend ce prix comme defaut",
     } };
   },

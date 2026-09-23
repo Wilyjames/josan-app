@@ -128,7 +128,19 @@ if (process.argv[1] && /be-lauf\.mjs$/.test(process.argv[1])) {
   const r = rezeptSpielen({ tag: TAG, profil: SPIELER, rezept: REZEPT, gesten, uhr: UHR });
   mkdirSync(REGISTRE, { recursive: true });
   const datei = join(REGISTRE, `BEWEIS-BE-${PROFIL}.jsonl`);
-  for (const l of r.lignes) appendFileSync(datei, JSON.stringify(l) + "\n");
+  // 23.09.2026 — `--register-nur PASS,FAIL` : le Vorspiel du conducteur
+  // (be-treiben, « le mois de l horloge doit etre ouvert ») rejoue
+  // chefin-monat-oeffnen AVANT chaque tour. Quand le mois est deja ouvert, la
+  // recette rend BLOCKED « rien a rouvrir » : c est l etat sain du monde, pas
+  // un verdict sur la fonction, et l inscrire ecraserait le PASS obtenu le
+  // jour ou le mois etait vraiment clos (dernier verdict par ancre gagne).
+  // Seuls les statuts nommes entrent au registre ; sans le drapeau, tout entre.
+  // `--ausgabe <fichier>` depose les lignes ENTIERES (lu compris) pour que le
+  // conducteur juge sur le fait relu, pas sur 180 caracteres de motif.
+  const registerNur = arg("register-nur")
+    ? new Set(String(arg("register-nur")).split(",").map((s) => s.trim()).filter(Boolean)) : null;
+  for (const l of r.lignes) if (!registerNur || registerNur.has(l.statut)) appendFileSync(datei, JSON.stringify(l) + "\n");
+  if (arg("ausgabe")) writeFileSync(arg("ausgabe"), JSON.stringify(r.lignes, null, 1), "utf8");
   let pass = 0;
   for (const l of r.lignes) {
     if (l.statut === "PASS") pass++;

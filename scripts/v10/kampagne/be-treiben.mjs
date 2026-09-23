@@ -167,6 +167,50 @@ if (drapeau("build-festlegen")) {
 }
 console.log(`build servi par le staging : ${gedient}`);
 
+// ============================================================
+//  23.09.2026 — VORSPIEL : LE MOIS DE L HORLOGE DOIT ETRE OUVERT AVANT QUE
+//  QUICONQUE NE JOUE. Le troisieme tour l a mesure profil apres profil :
+//  2026-10 clos sur le staging depuis le 17.09 (chefin-monat-schliessen
+//  l avait ferme et n avait pas su le rouvrir), et « Monat 2026-10 ist
+//  geschlossen » derriere fg-fahrt-anlegen, einsatzleiter-fg-vorschlag-
+//  valider, les huit portes Kraftstoff (`monatsTor`), le Kasten BE-EL2 qui
+//  ne nait pas (quatorze ancres einsatzleiter et huit LN en cascade), les
+//  retraits de la Verwaltung (`monatsWache`)… Or la seule recette qui sait
+//  rouvrir est chefin-monat-oeffnen (gf-3), et la GF passe onzieme.
+//
+//  On la joue donc SEULE, en tete, sous le profil chefin, avec
+//  `--register-nur PASS,FAIL` : PASS si elle a rouvert (la fonction est
+//  prouvee, --nur-offen la laissera ensuite de cote), FAIL si elle n y arrive
+//  pas (defaut reel), et RIEN au registre quand le mois etait deja ouvert :
+//  « rien a rouvrir » est la sante du monde, pas un verdict. Le fait se lit
+//  dans `--ausgabe` (la ligne entiere, `lu.besucht`), jamais dans les 180
+//  caracteres du motif imprime. Si le mois reste clos, on S ARRETE (code 4) :
+//  mesurer derriere un verrou reviendrait a lire trois heures de refus comme
+//  des defauts. `--ohne-vorspiel` le saute, pour un essai a une ancre.
+// ============================================================
+const VORSPIEL_MONAT = "2026-10";   // le mois de l horloge des recettes (be-lauf, --tag 2026-10-07)
+if (!drapeau("ohne-vorspiel")) {
+  console.log(`\n── Vorspiel · le mois de l horloge (${VORSPIEL_MONAT}) doit etre ouvert : chefin-monat-oeffnen sous chefin ──`);
+  const AUSGABE = join(REPO, "docs", "AUTOPILOT", "VT2609", "PROBE", ".vorspiel-monat.json");
+  const v = lauf([join(REPO, "scripts", "v10", "kampagne", "be-lauf.mjs"), "--profil", "gf", "--anker", "chefin-monat-oeffnen",
+    "--register-nur", "PASS,FAIL", "--ausgabe", AUSGABE], 20 * 60);
+  const vs = String(v.stdout || "");
+  process.stdout.write(vs.split("\n").map((l) => "   " + l).join("\n") + "\n");
+  if (v.stderr && v.stderr.trim()) console.log("   [stderr] " + String(v.stderr).slice(0, 400).replace(/\n/g, "\n   "));
+  let zeile = null;
+  try { zeile = JSON.parse(readFileSync(AUSGABE, "utf8")).find((x) => x && x.ref && x.ref.anker === "chefin-monat-oeffnen") || null; } catch { zeile = null; }
+  const besucht = (zeile && zeile.lu && Array.isArray(zeile.lu.besucht)) ? zeile.lu.besucht : [];
+  const schonOffen = besucht.some((b) => b && b.monat === VORSPIEL_MONAT && /rien a rouvrir/.test(String(b.warum || "")));
+  const wieder = !!(zeile && zeile.statut === "PASS");
+  if (!wieder && !schonOffen) {
+    console.error(`\nLE MOIS DE L HORLOGE ${VORSPIEL_MONAT} N EST PAS OUVERT, ON S ARRETE : `
+      + (zeile ? `${zeile.statut} — ${String(zeile.grund || "").slice(0, 600)}` : `aucune ligne de verdict (${v.error ? String(v.error.message) : "sortie vide, code " + v.status})`));
+    console.error("Tout ce qui serait mesure derriere ce verrou se lirait comme un defaut. Rouvrir a la main (Lohn-Monat › MONATSABSCHLUSS › « Monat wieder öffnen », un motif, « Öffnen ») ou corriger gf-3, puis relancer.");
+    process.exit(4);
+  }
+  console.log(`   mois de l horloge ${VORSPIEL_MONAT} : ${wieder ? "ROUVERT par le Vorspiel (PASS inscrit au registre gf)" : "deja ouvert (rien inscrit)"}`);
+}
+
 console.log(`CONDUCTEUR BE · ${PROFILE.length} profil(s) : ${PROFILE.join(", ")}`);
 const bilan = [];
 for (const profil of PROFILE) {
