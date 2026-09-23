@@ -502,6 +502,7 @@ export const AKTION_LABEL = {
   urlaub_uebertrag_verfallen: "Urlaubsübertrag verfallen",
   urlaub_verbucht: "Urlaub verbucht",
   urlaubkonto_korrigiert: "Urlaubskonto korrigiert",
+  urlaubvorlage_entfernt: "Urlaubsvorlage entfernt",
   urlaubvorlage_hochgeladen: "Urlaubsvorlage hochgeladen",
   verbrauch_einstellungen_gespeichert: "Verbrauchs-Einstellungen gespeichert",
   verdraengt: "Vom Schwarzen Brett verdrängt",

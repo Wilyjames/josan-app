@@ -234,9 +234,9 @@ describe("⑤ les semoirs SAAT : l ordre du conducteur, et des retraits sous con
   it("l ordre du conducteur : be-hub, ziel-el, kraftstoff-saat, material-uebergabe-saat apres le Vorspiel, puis ziel-el-abbau et be-hub-abbau en dernier", () => {
     const tour = { profile: PROFILE, register: registerAlles({ "lnb:lnb-entkoppeln": "BLOCKED", "einsatzleiter:einsatzleiter-todos-ziele-bericht": "BLOCKED" }) };
     expect(saatFaellig(TABLE.saat, "nach-vorspiel", tour).map((f) => `${f.s.profil}:${f.s.nom}`))
-      .toEqual(["einsatzleiter:be-hub", "teamleiter:ziel-el", "mitarbeiter:kraftstoff-saat", "material:material-uebergabe-saat"]);
+      .toEqual(["einsatzleiter:be-hub", "teamleiter:ziel-el", "mitarbeiter:kraftstoff-saat", "material:material-uebergabe-saat", "lohn:lohnabrechnung-m01"]);
     expect(saatFaellig(TABLE.saat, "ende", tour).map((f) => `${f.s.profil}:${f.s.nom}`))
-      .toEqual(["teamleiter:ziel-el-abbau", "einsatzleiter:be-hub-abbau"]);
+      .toEqual(["lohn:lohnabrechnung-m01-zurueck", "teamleiter:ziel-el-abbau", "einsatzleiter:be-hub-abbau"]);
     const letzte = TABLE.saat[TABLE.saat.length - 1];
     expect(`${letzte.profil}:${letzte.nom}`).toBe("einsatzleiter:be-hub-abbau");
   });
@@ -284,7 +284,7 @@ describe("⑤ les semoirs SAAT : l ordre du conducteur, et des retraits sous con
     expect(saatFaellig(TABLE.saat, "ende", { ...vert, stand }).find((x) => x.s.nom === "be-hub-abbau").jouer).toBe(true);
     // tout vert : ni be-hub ni ziel-el ne se sement (leur retrait les suit) ; kraftstoff-saat, sans retrait, garde la regle du conducteur
     const saat = saatFaellig(TABLE.saat, "nach-vorspiel", vert);
-    expect(saat.filter((f) => f.jouer).map((f) => f.s.nom)).toEqual(["kraftstoff-saat", "material-uebergabe-saat"]);
+    expect(saat.filter((f) => f.jouer).map((f) => f.s.nom)).toEqual(["kraftstoff-saat", "material-uebergabe-saat"]);   // lohnabrechnung-m01 a un retrait : tout vert, il ne se seme pas
   });
 
   it("le registre d un semoir n est pas un BEWEIS : ni le registre des 191 pages ni be-bilan ne le lisent", () => {

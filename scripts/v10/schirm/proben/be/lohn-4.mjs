@@ -122,6 +122,9 @@
 //     plafond mord. La clef carburant est donc `nom|mois|motif|trace de la
 //     PROPOSITION` (le premier `.kf-bew-d`, que la decision n ecrase pas).
 // ============================================================
+import { writeFileSync, mkdirSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { warten, schreibungenAbwarten, zahl } from "../_vt2609-kampagne.mjs";
 import { naviZu } from "../_a9-navi.mjs";
 // 24.09.2026 — LEÇON B (gf-3.mjs, S49 « Monat wieder öffnen », l.2218-2260) :
@@ -2493,5 +2496,234 @@ export const GESTE = {
     }, zeilenDa.namen.length, 25) || { zeilen: null, feld_leer: false,
       hinweis: "le champ a ete vide et le Lohn-Monat n a pas retrouve son compte de lignes en 25 s" };
     return { statut: "PASS", lu };
+  },
+};
+
+// ============================================================
+//  24.09.2026 — LES SEMOIRS DE CE LOT (table SAAT, be-montieren : jamais
+//  comptes dans les 469, joues par le conducteur `be-lauf --profil lohn
+//  --saat <nom>`).
+//
+//  LE BULLETIN QUE LE MITARBEITER TELECHARGE. L ancre « mitarbeiter-
+//  lohnabrechnung » (be/mitarbeiter-3.mjs) n a rien a telecharger : aucun
+//  bulletin n est depose pour M01 dans le monde. L ecran « Lohnabrechnungen »
+//  (vue `lohn`, LohnView dans src/legacy/App.jsx) en depose un — un PDF
+//  TEMOIN d une page, fabrique ici dans le dossier temporaire de la machine,
+//  dont le NOM porte la marque « BE-LOHN4-M01 » : ce nom est rendu tel quel
+//  des deux cotes (`.fns` de la ligne, `a[download]` du telechargement), et
+//  c est lui seul que l ancre du Mitarbeiter vise.
+//
+//  LE MOIS : octobre, le mois que la consigne du pupitre vise quand le choix
+//  existe (ZIEL_MONAT). Le depot n ecrit que `state:lohn` et le fichier : il
+//  ne touche ni la paie calculee, ni le Nachweis, ni le Monatsabschluss.
+//  Il sonne UNE cloche chez M01 (« Deine Lohnabrechnung ist da »).
+//
+//  LA PORTE DE RETOUR se mesure avant de poser quand l ecran porte deja une
+//  ligne (la croix `.edp-del` de chaque ligne, rendue sans condition de
+//  droit) et, dans tous les cas, sur NOTRE ligne avant de rendre PASS.
+//
+//  « Speicher › freigeben » (ancre master-speicher-freigeben) viderait le
+//  fichier de TOUS les bulletins : cette ancre ne franchit jamais la porte
+//  (voir be/master-3.mjs) ; le retrait de ce semoir est la croix de SA ligne,
+//  `SAAT["lohnabrechnung-m01-zurueck"]`, a jouer quand l ancre du
+//  Mitarbeiter est PASS.
+// ============================================================
+const LOHN_SAAT_MARKE = "BE-LOHN4-M01";
+const LOHN_SAAT_DATEI = `${LOHN_SAAT_MARKE}-Probe-${ZIEL_MONAT}.pdf`;
+const LOHN_SAAT_MA = "M01 Jonas Weber";
+const LOHN_SAAT_WARTE_S = 240;
+/** Un PDF d une page, valide et minuscule : il ne dit rien d autre que ce
+ *  qu il est. Ecrit dans le dossier temporaire, jamais dans le depot. */
+const LOHN_SAAT_PDF = "%PDF-1.4\n1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj\n2 0 obj<</Type/Pages/Kids[3 0 R]/Count 1>>endobj\n3 0 obj<</Type/Page/Parent 2 0 R/MediaBox[0 0 200 80]/Contents 4 0 R/Resources<</Font<</F1 5 0 R>>>>>>endobj\n4 0 obj<</Length 60>>stream\nBT /F1 10 Tf 10 40 Td (BE-LOHN4-M01 Probe - kein Lohn) Tj ET\nendstream endobj\n5 0 obj<</Type/Font/Subtype/Type1/BaseFont/Helvetica>>endobj\ntrailer<</Root 1 0 R>>\n%%EOF\n";
+function lohnSaatPdf() {
+  const dir = join(tmpdir(), "vt2609-be-lohn-4");
+  mkdirSync(dir, { recursive: true });
+  const p = join(dir, LOHN_SAAT_DATEI);
+  writeFileSync(p, LOHN_SAAT_PDF, "latin1");
+  return p;
+}
+
+/** L ecran « Lohnabrechnungen » : le formulaire de depot et les lignes
+ *  deposees, groupees par homme (`.dayblk` > `.dayname` + `.drow`). */
+const lohnViewLesen = (page) => page.evaluate(() => {
+  const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+  const form = document.querySelector(".lohn-form");
+  const bloecke = [...document.querySelectorAll(".dayblk")].map((b) => ({
+    name: n((b.querySelector(".dayname") || {}).textContent || ""),
+    zeilen: [...b.querySelectorAll(".drow")].map((d) => ({
+      monat: n((d.querySelector(".b") || {}).textContent || ""),
+      datei: n((d.querySelector(".fns") || {}).textContent || ""),
+      laden: !!d.querySelector("button.linkbtn"),
+      kreuz: (() => { const x = d.querySelector("button.edp-del"); return x ? { da: true, aus: !!x.disabled } : { da: false }; })(),
+    })),
+  }));
+  // Le compte que l ecran ecrit lui-meme dans le titre de la liste (« ≡ »,
+  // `ABGELEGTE ABRECHNUNGEN (N)`) : un NOMBRE, lisible dans toutes les langues.
+  const liste = [...document.querySelectorAll("section.sec")].find((x) => n((x.querySelector(".sec-n") || {}).textContent) === "≡");
+  const m = liste ? /\((\d+)\)\s*$/.exec(n((liste.querySelector(".sec-t") || {}).textContent)) : null;
+  const anzahl = m ? Number(m[1]) : null;
+  return form ? { form: true, anzahl, maOptionen: [...(form.querySelector("select") || { options: [] }).options].map((o) => ({ v: o.value, t: n(o.text) })), bloecke } : null;
+}).catch(() => null);
+
+const lohnUnsere = (v) => ((v && v.bloecke) || []).filter((b) => b.name === LOHN_SAAT_MA)
+  .flatMap((b) => b.zeilen).filter((z) => z.datei.includes(LOHN_SAAT_MARKE));
+
+async function zurLohnView(page, o) {
+  const nav = await zumBereich(page, o, "VERWALTUNG", "Lohnabrechnungen", "lohn");
+  if (!nav.ok) return { ok: false, grund: `ecran « Lohnabrechnungen » (lohn) non atteint : ${nav.grund}` };
+  const v = await abwarten(page, () => (document.querySelector(".lohn-form") ? { ok: true } : null), null, 30);
+  return v ? { ok: true } : { ok: false, grund: "le formulaire « LOHNABRECHNUNG HOCHLADEN » (.lohn-form) ne se rend pas" };
+}
+
+export const SAAT = {
+  "lohnabrechnung-m01": async (page, o, g) => {
+    const auf = await zurLohnView(page, o);
+    if (!auf.ok) return { statut: "BLOCKED", grund: auf.grund };
+    const vorher = await lohnViewLesen(page);
+    if (!vorher) return { statut: "BLOCKED", grund: "l ecran « Lohnabrechnungen » ne se lit pas" };
+
+    // ⓪ le bulletin d un tour precedent : on le relit, on ne le redepose pas
+    const schon = lohnUnsere(vorher);
+    if (schon.length) {
+      const z = schon[0];
+      if (!z.kreuz.da || z.kreuz.aus) return { statut: "BLOCKED", lu: z, grund: "le bulletin marque est la, mais sa croix de retrait n est pas offerte : on ne le laisse pas pour un tour de plus sans retour mesure" };
+      return { statut: "PASS", lu: { ausTourVorher: true, zeile: z, hinweis: "bulletin d un tour precedent : rien n a ete redepose" } };
+    }
+
+    // ① la porte de retour, avant de poser : une ligne deposee porte sa croix
+    const alle = (vorher.bloecke || []).flatMap((b) => b.zeilen);
+    if (alle.length && !alle.some((z) => z.kreuz.da && !z.kreuz.aus)) {
+      return { statut: "BLOCKED", lu: { zeilen: alle.length }, grund: "les bulletins deposes ne portent aucune croix de retrait libre (`.edp-del`) : la porte de retour du semoir n est pas prouvee, on ne depose rien" };
+    }
+    const ma = (vorher.maOptionen || []).find((x) => x.t === LOHN_SAAT_MA);
+    if (!ma) return { statut: "BLOCKED", lu: { optionen: (vorher.maOptionen || []).map((x) => x.t) }, grund: `« ${LOHN_SAAT_MA} » n est pas offert par le selecteur « Mitarbeiter » du depot` };
+
+    // ② le formulaire : l homme, le mois, le fichier temoin
+    const gesetzt = await page.evaluate(({ v, monat }) => {
+      const form = document.querySelector(".lohn-form");
+      if (!form) return "formulaire_absent";
+      const sel = form.querySelector("select");
+      const mon = form.querySelector("input[type=month]");
+      if (!sel || !mon) return "champs_absents";
+      Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value").set.call(sel, v);
+      sel.dispatchEvent(new Event("change", { bubbles: true }));
+      mon.focus();
+      Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set.call(mon, monat);
+      mon.dispatchEvent(new Event("input", { bubbles: true }));
+      mon.dispatchEvent(new Event("change", { bubbles: true }));
+      return "ok";
+    }, { v: ma.v, monat: ZIEL_MONAT });
+    if (gesetzt !== "ok") return { statut: "BLOCKED", grund: `formulaire du depot : ${gesetzt}` };
+    await warten(400);
+    const eingabe = await page.$(".lohn-form input[type=file]");
+    if (!eingabe) return { statut: "BLOCKED", grund: "aucun champ de fichier dans le formulaire du depot" };
+    await eingabe.uploadFile(lohnSaatPdf());
+    const bereit = await abwarten(page, (d) => {
+      const form = document.querySelector(".lohn-form");
+      const sel = form && form.querySelector("select");
+      const mon = form && form.querySelector("input[type=month]");
+      const lbl = form && form.querySelector("label.filebtn span");
+      const txt = String((lbl || {}).textContent || "").trim();
+      return form && txt === d ? { ma: sel && sel.value, monat: mon && mon.value, datei: txt } : null;
+    }, LOHN_SAAT_DATEI, 12);
+    if (!bereit) return { statut: "BLOCKED", grund: `le fichier temoin « ${LOHN_SAAT_DATEI} » n a pas ete pris par le formulaire (son nom ne parait pas dans le bouton de fichier)` };
+    if (bereit.ma !== ma.v || bereit.monat !== ZIEL_MONAT) return { statut: "BLOCKED", lu: bereit, grund: `le formulaire n a pas tenu l homme ou le mois (lu : ${JSON.stringify(bereit)}) : rien n a ete depose` };
+
+    // ③ le depot, guetteur arme avant le clic ; l effet : NOTRE ligne sous M01
+    const vorToasts = await toastsLesen(page).catch(() => []);
+    const klick = await page.evaluate(() => {
+      const b = document.querySelector(".lohn-form button.lohn-up");
+      if (!b) return "bouton_absent";
+      if (b.disabled) return "bouton_ferme";
+      b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
+      return "ok";
+    });
+    if (klick !== "ok") return { statut: "BLOCKED", grund: `« Hochladen » : ${klick}` };
+    const nach = await abwarten(page, (m) => {
+      const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+      const err = [...document.querySelectorAll(".toasts [data-testid=toast]")].find((t) => t.getAttribute("data-typ") === "err");
+      if (err) return { err: n(err.textContent) };
+      const b = [...document.querySelectorAll(".dayblk")].find((x) => n((x.querySelector(".dayname") || {}).textContent) === m.name);
+      const d = b && [...b.querySelectorAll(".drow")].find((x) => n((x.querySelector(".fns") || {}).textContent).includes(m.marke));
+      return d ? { ok: true } : null;
+    }, { name: LOHN_SAAT_MA, marke: LOHN_SAAT_MARKE }, LOHN_SAAT_WARTE_S);
+    if (!nach) return { statut: "FAIL", lu: { vorToasts, toasts: await toastsLesen(page).catch(() => []) }, grund: `aucune ligne « ${LOHN_SAAT_DATEI} » sous « ${LOHN_SAAT_MA} » ${LOHN_SAAT_WARTE_S} s apres « Hochladen »` };
+    if (nach.err) return { statut: "BLOCKED", lu: { toast: nach.err }, grund: `le depot est refuse et l ecran le dit : « ${nach.err} »` };
+    const toasts = await toastsLesen(page).catch(() => []);
+
+    // ④ UN rechargement, file videe d abord : la ligne ET sa croix se relisent
+    const w = await schreibungenAbwarten(page, LOHN_SAAT_WARTE_S);
+    if (!w.ok) return { statut: "BLOCKED", lu: { schreibungen: w }, grund: `la ligne marquee se relit, mais ${w.inFlight} ecriture(s) sont encore en vol apres ${LOHN_SAAT_WARTE_S} s : pas de rechargement par-dessus, le tour suivant relira` };
+    try { await page.reload({ waitUntil: "networkidle2" }); } catch { /* la relecture tranche */ }
+    const auf2 = await zurLohnView(page, o);
+    if (!auf2.ok) return { statut: "BLOCKED", grund: `apres le rechargement : ${auf2.grund}` };
+    let relu = null;
+    for (let i = 0; i < 60 && !relu; i++) {
+      const u = lohnUnsere(await lohnViewLesen(page));
+      if (u.length) relu = u[0]; else await warten(1000);
+    }
+    if (!relu) return { statut: "FAIL", lu: { toasts }, grund: `la ligne « ${LOHN_SAAT_DATEI} » se relisait avant le rechargement, plus apres : le depot n a pas tenu` };
+    if (!relu.kreuz.da || relu.kreuz.aus) return { statut: "FAIL", lu: { zeile: relu }, grund: "le bulletin marque est depose, mais sa croix de retrait (`.edp-del`) n est pas offerte : l objet ne se retirerait pas" };
+    return { statut: "PASS", lu: { zeile: relu, datei: LOHN_SAAT_DATEI, monat: ZIEL_MONAT, toasts, schreibungen: w,
+      rueckstand: `un bulletin temoin « ${LOHN_SAAT_DATEI} » (octobre) chez ${LOHN_SAAT_MA}, et une cloche « Deine Lohnabrechnung ist da », jusqu au retrait lohnabrechnung-m01-zurueck` } };
+  },
+
+  // ------------------------------------------------------------
+  //  « lohnabrechnung-m01-zurueck » — LE RETRAIT, a jouer quand l ancre
+  //  mitarbeiter-lohnabrechnung est PASS : la croix de NOTRE ligne (le nom
+  //  de fichier marque est verifie DANS le meme evaluate que le clic), la
+  //  boite « Diese Lohnabrechnung löschen? » remplie de ce qu elle demande,
+  //  puis relecture APRES un rechargement : plus aucune ligne marquee.
+  //  Aucune ligne a nous : PASS par relecture (rien a retirer).
+  // ------------------------------------------------------------
+  "lohnabrechnung-m01-zurueck": async (page, o, g) => {
+    const auf = await zurLohnView(page, o);
+    if (!auf.ok) return { statut: "BLOCKED", grund: auf.grund };
+    const vorher = await lohnViewLesen(page);
+    const unsere = lohnUnsere(vorher);
+    if (!unsere.length) return { statut: "PASS", lu: { hinweis: "aucun bulletin marque « BE-LOHN4-M01 » : rien a retirer" } };
+    const geloescht = [];
+    for (let n = 0; n < unsere.length; n++) {
+      const klick = await page.evaluate((m) => {
+        const q = (s) => String(s || "").replace(/\s+/g, " ").trim();
+        const b = [...document.querySelectorAll(".dayblk")].find((x) => q((x.querySelector(".dayname") || {}).textContent) === m.name);
+        const d = b && [...b.querySelectorAll(".drow")].find((x) => q((x.querySelector(".fns") || {}).textContent).includes(m.marke));
+        if (!d) return { ok: false, grund: "ligne marquee absente" };
+        const x = d.querySelector("button.edp-del");
+        if (!x || x.disabled) return { ok: false, grund: "croix de retrait absente ou fermee" };
+        x.scrollIntoView({ block: "center", behavior: "instant" }); x.click();
+        return { ok: true, datei: q((d.querySelector(".fns") || {}).textContent) };
+      }, { name: LOHN_SAAT_MA, marke: LOHN_SAAT_MARKE });
+      if (!klick.ok) return { statut: "FAIL", lu: { geloescht }, grund: `retrait du bulletin marque : ${klick.grund}` };
+      const box = await frageBestaetigen(page, grundMarke("lohnabrechnung-m01-zurueck"), 12,
+        (b) => (String(`${b.titel} ${b.text}`).includes(LOHN_SAAT_MA) || String(b.text || "").includes("M01")) ? null : `la boite ne nomme pas ${LOHN_SAAT_MA} : « ${b.titel} · ${b.text} » — annulee`);
+      if (!box.valide) return { statut: box.abgebrochen ? "BLOCKED" : "FAIL", lu: { geloescht, boite: box.boite }, grund: `boite « Diese Lohnabrechnung löschen? » : ${box.grund}` };
+      const weg = await abwarten(page, (m) => {
+        const q = (s) => String(s || "").replace(/\s+/g, " ").trim();
+        const rest = [...document.querySelectorAll(".dayblk")].filter((x) => q((x.querySelector(".dayname") || {}).textContent) === m.name)
+          .flatMap((x) => [...x.querySelectorAll(".drow")]).filter((x) => q((x.querySelector(".fns") || {}).textContent).includes(m.marke)).length;
+        return rest < m.vorher ? { rest } : null;
+      }, { name: LOHN_SAAT_MA, marke: LOHN_SAAT_MARKE, vorher: unsere.length - n }, 45);
+      geloescht.push({ datei: klick.datei, relu: !!weg });
+      if (!weg) return { statut: "FAIL", lu: { geloescht }, grund: `la ligne « ${klick.datei} » est toujours la 45 s apres la confirmation` };
+    }
+    const w = await schreibungenAbwarten(page, LOHN_SAAT_WARTE_S);
+    if (!w.ok) return { statut: "BLOCKED", lu: { geloescht, schreibungen: w }, grund: `${w.inFlight} ecriture(s) encore en vol apres ${LOHN_SAAT_WARTE_S} s : pas de rechargement par-dessus` };
+    try { await page.reload({ waitUntil: "networkidle2" }); } catch { /* la relecture tranche */ }
+    const auf2 = await zurLohnView(page, o);
+    if (!auf2.ok) return { statut: "BLOCKED", lu: { geloescht }, grund: `apres le rechargement : ${auf2.grund}` };
+    // UNE ABSENCE NE PROUVE RIEN tant que la liste n est pas la : on attend
+    // le FAIT POSITIF, le compte du titre revenu a (avant − retires).
+    const soll = vorher.anzahl != null ? vorher.anzahl - geloescht.length : null;
+    let nach = null;
+    for (let i = 0; i < 60; i++) {
+      nach = await lohnViewLesen(page);
+      if (nach && nach.anzahl != null && (soll == null || nach.anzahl === soll)) break;
+      await warten(1000);
+    }
+    const rest = lohnUnsere(nach);
+    if (!nach || nach.anzahl == null) return { statut: "BLOCKED", lu: { geloescht, nach }, grund: "apres le rechargement, le titre de la liste (« ≡ … (N) ») ne se lit pas : l absence de la ligne ne peut pas etre jugee" };
+    if (rest.length || (soll != null && nach.anzahl !== soll)) return { statut: "FAIL", lu: { geloescht, rest, anzahl: nach.anzahl, soll }, grund: `apres le rechargement, ${rest.length} bulletin(s) marque(s) se relisent encore chez ${LOHN_SAAT_MA} (compte ${nach.anzahl}, attendu ${soll}) : le retrait n a pas tenu` };
+    return { statut: "PASS", lu: { geloescht, anzahl_vorher: vorher.anzahl, anzahl_nachher: nach.anzahl, schreibungen: w } };
   },
 };

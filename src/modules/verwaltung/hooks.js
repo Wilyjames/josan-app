@@ -94,6 +94,9 @@ export function useVerwaltung() {
       dokumentWiederherstellen: aktion((a) => verwaltungRepository.dokumentWiederherstellen(a)),
       dokumentPruefen: aktion((a) => verwaltungRepository.dokumentPruefen(a)),
       urlaubVorlageSetzen: aktion((a) => verwaltungRepository.urlaubVorlageSetzen(a)),
+      // 24.09.2026 — le retour de la Vorlage : sans ce passe-plat la porte est
+      // écrite et l'écran ne peut pas l'appeler (leçon dokumentTypPflichtUmschalten).
+      urlaubVorlageEntfernen: aktion((a) => verwaltungRepository.urlaubVorlageEntfernen(a)),
       uebertragVerfallBuchen: aktion((a) => verwaltungRepository.uebertragVerfallBuchen(a)),
       uebertragVerfallAufheben: aktion((a) => verwaltungRepository.uebertragVerfallAufheben(a)),
       standardTypenSicherstellen: aktion(() => verwaltungRepository.standardTypenSicherstellen()),

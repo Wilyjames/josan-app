@@ -1384,12 +1384,26 @@ function UrlaubTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRueckweg = 
       <div className="sec-h"><span className="sec-n">🏖</span>
         <span className="sec-t">{tt("URLAUB-VERWALTUNG")}</span></div>
       <div className="sec-b">
-        {/* Bloc 10 : la Vorlage officielle — téléverser / consulter. */}
-        <div className="kf-item-z no-print" style={{ marginBottom: 8, flexWrap: "wrap" }}>
+        {/* Bloc 10 : la Vorlage officielle — téléverser / consulter.
+            24.09.2026 — et RETIRER (RueckwegKnopf, motif obligatoire). La
+            ligne porte `data-rueckweg` quand le profil a ce retour : un
+            témoin qu'on lit AVANT de poser, sans rien écrire (règle du bloc
+            BE « la porte de retour se mesure avant de poser »). */}
+        <div className="kf-item-z no-print" style={{ marginBottom: 8, flexWrap: "wrap" }}
+          data-rueckweg={darfRueckweg ? "urlaubvorlage-entfernen" : undefined}>
           <b>📄 {tt("Urlaubsantrag-Vorlage")}:</b>
           {vw.urlaubVorlage
             ? <><button className="linkbtn" onClick={vorlageOeffnen}>📎 {vw.urlaubVorlage.fname}</button>
-                <span className="fns">· {vw.urlaubVorlage.wer || "—"} · {berlinZeit(vw.urlaubVorlage.ts)}</span></>
+                <span className="fns">· {vw.urlaubVorlage.wer || "—"} · {berlinZeit(vw.urlaubVorlage.ts)}</span>
+                <RueckwegKnopf darf={darfRueckweg} testId="urlaubvorlage-entfernen"
+                  label="🗑 Vorlage entfernen" gefahr className="linkbtn del"
+                  titel="Urlaubsantrag-Vorlage entfernen — Grund ist Pflicht"
+                  text={vw.urlaubVorlage.fname}
+                  details="Die Mitarbeiter finden danach keine Vorlage mehr beim Urlaubsantrag, bis eine neue hochgeladen wird. Die Datei wird gelöscht; im Verlauf bleibt stehen, welche Vorlage entfernt wurde, durch wen und warum."
+                  okLabel="Vorlage entfernen"
+                  erfolg="Urlaubsantrag-Vorlage entfernt — im Verlauf dokumentiert"
+                  toast={toast}
+                  onGrund={(g) => vw.urlaubVorlageEntfernen({ grund: g, akteur, drole: rolle })} /></>
             : <span className="fns">{tt("noch keine — bitte hochladen; die Mitarbeiter laden sie herunter, füllen sie aus und reichen sie mit dem Antrag ein.")}</span>}
           <button className="btn-ghost sm" onClick={() => vorlageRef.current && vorlageRef.current.click()}>📤 {tt("Vorlage hochladen")}</button>
           <input ref={vorlageRef} type="file" accept="application/pdf,image/*" style={{ display: "none" }} onChange={vorlageWaehlen}/>

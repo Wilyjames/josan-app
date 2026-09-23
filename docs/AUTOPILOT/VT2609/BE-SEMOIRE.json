@@ -501,6 +501,31 @@
    ]
   },
   {
+   "profil": "lohn",
+   "nom": "lohnabrechnung-m01",
+   "fuer": [
+    "mitarbeiter"
+   ],
+   "warum": "Aucun bulletin n est depose pour M01 dans le monde : mitarbeiter-lohnabrechnung n a rien a telecharger. Le semoir depose, par l ecran « Lohnabrechnungen » (vue lohn) sous le compte lohn, un PDF temoin « BE-LOHN4-M01-Probe-2026-10.pdf » pour M01, mois 2026-10 ; le nom de fichier est la marque, rendue dans la ligne (.fns) et dans le telechargement (a[download]). Idempotent : un bulletin marque deja depose se relit, rien n est repose. La croix de retrait est mesuree avant la pose. Relecture apres un rechargement. Laisse une cloche « Deine Lohnabrechnung ist da » chez M01. Seme apres le Vorspiel : le consommateur se joue au meme tour.",
+   "verbraucher": [
+    "mitarbeiter:mitarbeiter-lohnabrechnung"
+   ],
+   "beweis": [
+    "scripts/v10/schirm/proben/be/lohn-4.mjs:2578 (export const SAAT, « lohnabrechnung-m01 »)",
+    "scripts/v10/schirm/proben/be/mitarbeiter-3.mjs:2120 (mitarbeiter-lohnabrechnung : ne telecharge que la ligne marquee BE-LOHN4-M01)"
+   ]
+  },
+  {
+   "profil": "lohn",
+   "nom": "lohnabrechnung-m01-zurueck",
+   "wann": "ende",
+   "abbauVon": "lohn:lohnabrechnung-m01",
+   "warum": "Le poseur retire son bulletin temoin quand mitarbeiter-lohnabrechnung est PASS au registre, en fin de tour complet, une fois par pose : la croix « × » de SA seule ligne (nom de fichier verifie dans le meme evaluate que le clic), boite « Diese Lohnabrechnung löschen? » remplie de son motif, relecture positive apres rechargement (le compte « (N) » du titre baisse). Jamais « Speicher › freigeben », qui viderait tous les bulletins.",
+   "beweis": [
+    "scripts/v10/schirm/proben/be/lohn-4.mjs:2679 (« lohnabrechnung-m01-zurueck »)"
+   ]
+  },
+  {
    "profil": "teamleiter",
    "nom": "ziel-el-abbau",
    "wann": "ende",

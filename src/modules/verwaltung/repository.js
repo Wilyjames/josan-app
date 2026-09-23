@@ -2065,6 +2065,41 @@ const kv = {
     return neu;
   },
 
+  /** 24.09.2026 — LA VORLAGE N'AVAIT PAS DE RETOUR (décision proposée,
+   *  bloc BE `verwaltung-urlaub-vorlage`).
+   *  `urlaubVorlageSetzen` pose LE modèle officiel que chaque Mitarbeiter
+   *  télécharge (App.jsx lit `state:verwaltung.urlaubVorlage`) ; aucune porte
+   *  ne le retirait. Un mauvais fichier téléversé restait donc le formulaire
+   *  de toute la maison, et le seul geste possible était d'en téléverser un
+   *  autre — jamais de revenir à « noch keine ».
+   *  CE QUE FAIT CETTE PORTE : l'inverse exact d'un premier dépôt.
+   *  `urlaubVorlage` repart à `null`, et le binaire avec sa ligne d'index
+   *  (`dateiEntfernen`, l'effaceur de l'écrivain de l'index) : un formulaire
+   *  retiré n'a plus de lecteur, et la sauvegarde ne doit plus l'emporter.
+   *  LES CONDITIONS DES PORTES DE RETOUR DE CE MODULE : le rôle
+   *  (`VERWALTUNG_RUECKWEG_ROLLEN`), le motif obligatoire, la ligne de Verlauf
+   *  avant → après qui nomme le fichier retiré (l'upload le nommait déjà). Pas
+   *  de verrou de mois : un modèle de formulaire n'est pas daté dans un mois
+   *  de paie. Pas de cloche : rien n'est décidé pour quelqu'un.
+   *  Le même appel deux fois ne retire rien la seconde (`{ schon: true }`,
+   *  ni écriture ni ligne). */
+  async urlaubVorlageEntfernen({ grund, akteur, drole } = {}) {
+    rueckwegRolleWache(drole);
+    const g = rueckwegGrundWache(grund);
+    const S = norm(await sGet(VERWALTUNG_KEY, null));
+    const alt = S.urlaubVorlage || null;
+    if (!alt) return { schon: true };
+    await sSet(VERWALTUNG_KEY, { ...S, urlaubVorlage: null });
+    const datei = alt.fileId ? await dateiEntfernen(alt.fileId) : null;
+    await spure({ aktion: "urlaubvorlage_entfernt", akteur: akteur || null,
+      vorher: alt.fname || null, nachher: null, grund: g,
+      details: { fileId: alt.fileId || null, hochgeladenVon: alt.wer || null, hochgeladenAm: alt.ts || null,
+        binaer: datei ? (datei.datei ? "vernichtet" : "nicht gefunden") : "keins",
+        indexzeile: datei && datei.zeile ? "entfernt" : "keine", rolle: clean(drole) || null } });
+    try { queryClient.invalidateQueries({ queryKey: ["verwaltung"] }); } catch { /* hors React */ }
+    return { entfernt: true, vorher: alt, dateiEntfernt: !!(datei && datei.datei) };
+  },
+
   /** Bloc 10 : la remise à zéro du reliquat au 30.03 est DERIVÉE à la
    *  lecture (urlaubRest — idempotente par construction, jamais exécutée
    *  deux fois). ICI on la DOCUMENTE : une seule trace par année, marque
@@ -2985,6 +3020,8 @@ const _verwaltungRepositoryRoh = {
   // de la Verwaltung (et non plus au rendu d'un seul onglet).
   async dokumentAblaufMelden(args) { return kv.dokumentAblaufMelden(args); },
   async urlaubVorlageSetzen(a) { return kv.urlaubVorlageSetzen(a); },
+  // 24.09.2026 — le retour de la Vorlage (motif, rôle, Verlauf, binaire).
+  async urlaubVorlageEntfernen(a) { return kv.urlaubVorlageEntfernen(a); },
   async uebertragVerfallBuchen(a) { return kv.uebertragVerfallBuchen(a); },
   // 04.09.2026, ronde 7 — la marque « verfallen » se dément (jours de congé).
   async uebertragVerfallAufheben(a) { return kv.uebertragVerfallAufheben(a); },
