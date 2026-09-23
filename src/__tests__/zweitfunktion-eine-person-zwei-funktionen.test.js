@@ -39,6 +39,7 @@ import { leereZelle, leereZeile, darfEingeplantWerden, planungsKontext, zellenEn
   sperrText, SPERRE } from "../modules/einsatzsteuerung/logic.js";
 import { weekToRows, rowsToWeek } from "../data/repositories/planung.js";
 import { nachweisMonat } from "../modules/lohn/nachweis.js";
+import { berechneLohnMonat } from "../modules/lohn/logic.js";
 import auto from "../i18n.auto.js";
 
 const lire = (p) => fs.readFileSync(path.resolve(process.cwd(), p), "utf8");
@@ -385,5 +386,58 @@ describe("⑫ les paires (Doppelfunktionen)", () => {
     const b = normSd({ mitarbeiter: [] });
     expect(b).not.toHaveProperty("doppelfunktionen");
     expect(doppelfunktionenVon(b)).toHaveLength(6);
+  });
+});
+
+// ---------- le Lohn, chiffré ----------
+describe("⑬ le Lohn d'une paire : la PREMIÈRE paie, la seconde ne vaut rien", () => {
+  const KONFIG = { nurBestaetigt: false };
+  const sdMit = (loehne, zusaetze) => normSd({
+    mitarbeiter: [{ id: "m1", name: NAME, vertrag: "vollzeit_168" }], loehne: { m1: loehne }, funktionsZusaetze: zusaetze });
+  const schicht = (funktion, zweitfunktion = "") => ({
+    name: NAME, monday: MONTAG, tag: 0, funktion, zweitfunktion, von: "07:00", bis: "15:00", net: 450,
+    baustelle: "Baustelle Test", wirk: statusWirkung(""), uhrzeit: "07:00-15:00",
+    date: new Date("2026-09-07T00:00:00.000Z"),
+  });
+  const lohn = (sd, e) => berechneLohnMonat({ einsaetze: [e], sd, konfig: KONFIG, monat: "2026-09" }).rows[0];
+  const zettel = (sd, e) => nachweisMonat({ monat: "2026-09", name: NAME, sd, einsaetze: [e] });
+
+  it("« SA/BE » paie exactement comme « SA » seul : 7,5 h × 16,80 € = 126 €, sans le Zusatz du BE", () => {
+    const sd = sdMit({ std: 16.8 }, { "250": 2 });     // BE porte un Zusatz de 2 €/h, SA aucun
+    const paar = lohn(sd, schicht("150 SA", "250 BE"));
+    const allein = lohn(sd, schicht("150 SA"));
+    expect(paar.grund).toBe(126);
+    expect(paar.brutto).toBe(126);
+    expect(paar.brutto).toBe(allein.brutto);
+    expect(paar.grund).toBe(allein.grund);
+    const n = zettel(sd, schicht("150 SA", "250 BE"));
+    expect(n.lohnkosten.stdUndZulagen, "le Stundenzettel verse le même euro que la paie").toBe(paar.brutto);
+    // Une fonction dont un Zusatz est réglé garde sa ligne (vide) sur le zettel,
+    // c'est le comportement d'avant : zéro heure, zéro euro pour le BE.
+    expect(n.lohnkosten.funktionen["250"], "la colonne BE ne porte ni heure ni euro").toMatchObject({ stunden: 0, summe: 0 });
+    expect(n.zaehler.funktionen["150"]).toBe(7.5);
+    expect(n.zaehler.funktionen["250"]).toBe(0);
+  });
+  it("l'ordre décide : « BE/SA » paie le BE, 7,5 × (16,80 + 2,00) = 141 €", () => {
+    const sd = sdMit({ std: 16.8 }, { "250": 2 });
+    const r = lohn(sd, schicht("250 BE", "150 SA"));
+    expect(r.brutto).toBe(141);
+    const n = zettel(sd, schicht("250 BE", "150 SA"));
+    expect(n.lohnkosten.stdUndZulagen).toBe(141);
+    expect(n.lohnkosten.funktionen["250"]).toMatchObject({ stunden: 7.5, zusatz: 2, summe: 15 });
+    expect(n.zaehler.funktionen["150"]).toBe(0);
+  });
+  it("un taux explicite par fonction suit la même règle : 25 €/h pour BE ne s'applique qu'en première", () => {
+    const sd = sdMit({ std: 16.8, "250 BE": 25 }, {});
+    expect(lohn(sd, schicht("150 SA", "250 BE")).brutto, "SA d'abord : le Grundlohn").toBe(126);
+    expect(lohn(sd, schicht("250 BE", "150 SA")).brutto, "BE d'abord : 7,5 × 25").toBe(187.5);
+  });
+  it("les heures ne sont jamais comptées deux fois, quel que soit le paar", () => {
+    const sd = sdMit({ std: 20 }, {});
+    for (const e of [schicht("150 SA", "250 BE"), schicht("250 BE", "150 SA"), schicht("300 SAS", "100 SI")]) {
+      const r = lohn(sd, e);
+      expect(r.netMin, "450 minutes, une seule fois").toBe(450);
+      expect(r.brutto).toBe(150);
+    }
   });
 });
