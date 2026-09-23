@@ -28,7 +28,8 @@
 //     session ne se rouvrirait pas, et le profil du joueur serait mort pour
 //     tout le reste de la campagne. La porte d'entrée se lit donc dans un
 //     CONTEXTE DE NAVIGATEUR NEUF (`createBrowserContext`, exactement ce que
-//     le lanceur donne aux sondes « oeffentlich », schirm.mjs l.940) : sans
+//     le lanceur donne aux sondes « oeffentlich » — grep schirm.mjs :
+//     `probe.braucht === "oeffentlich" ? await navigateur.createBrowserContext()`) : sans
 //     cookie ni localStorage, AuthGate y rend son écran de départ, et la
 //     session du profil n'est pas touchée. Le contexte est refermé ensuite.
 //
@@ -41,7 +42,8 @@
 //     console qu'aucune declaration n'attendait » — un rouge de cadre qui
 //     masque les vrais. On émet donc dans la page l'ÉVÉNEMENT que la coupure
 //     émet (`window.dispatchEvent(new Event("offline"))`), qui est le seul
-//     déclencheur que le composant écoute (OfflineLeiste.jsx l.130-134), et
+//     déclencheur que le composant écoute (grep OfflineLeiste.jsx :
+//     `window.addEventListener("offline", ab)`), et
 //     `lu` porte noir sur blanc que le débranchement n'était pas réel et ce
 //     qui n'a donc PAS été prouvé.
 //
@@ -50,6 +52,67 @@
 //     bienvenue est monté, il le remplit ; si l'écran « Kein Mitarbeiter-
 //     Datensatz » est là, il le relit), et ne rend BLOCKED qu'après avoir
 //     REGARDÉ, avec le motif exact et ce qu'il faudrait pour le fabriquer.
+//
+//  ④ 17.09.2026 — UN BLOCKED NOMME SA PORTE, SON PROFIL ET SON FICHIER. Le
+//     second tour a rendu trois BLOCKED justes au fond et inutilisables au
+//     pupitre : ils envoyaient lire la mauvaise ligne, et ils finissaient par
+//     « jouable au pupitre » sans dire QUEL geste, sous QUEL profil. Un motif
+//     qui envoie lire le mauvais fichier coûte une heure et ne prouve rien
+//     (mémoire : « un verdict ne parle pas au nom de l'app »). Les trois
+//     motifs disent désormais la CHAÎNE COMPLÈTE quand elle existe, et
+//     pourquoi ce lot-ci ne peut pas la jouer.
+//
+//  ⑤ 17.09.2026, SECONDE PASSE — UN MOTIF SE GREPPE, IL NE SE NUMÉROTE PAS.
+//     La passe ④ avait guéri le fond et gardé la maladie : elle remplaçait de
+//     vieux numéros de ligne d'App.jsx par des numéros FRAIS. Or une autre
+//     fenêtre réécrit src/legacy/App.jsx d'heure en heure ; la contre-lecture
+//     l'a mesuré au chronomètre, la garde de l'assistant a glissé de six
+//     lignes ENTRE DEUX LECTURES du même relecteur (13794 → 13800), et
+//     `function FirstLogin` autant (15296 → 15302). Un `grund` part dans un
+//     fichier de preuve relu des heures ou des jours plus tard : un numéro y
+//     est faux avant d'être lu. Deux citations, elles, étaient fausses DÈS
+//     L'ÉCRITURE, sur des fichiers qui n'ont pas bougé depuis le 06.09
+//     (public/sw.js, src/lib/dev-harnisch.js) — décalées d'une à trois lignes
+//     par simple recopie.
+//
+//     RÈGLE DE CE LOT, DÉSORMAIS : aucun `grund` ni aucun commentaire ne porte
+//     de numéro de ligne. On cite une ANCRE que l'on retrouve par grep — un
+//     nom de fonction (`inviteMA`, `maStartZiel`, `applyDemoRole`), un texte de
+//     garde (`me&&!me.setupOk&&!nurLesen`, `if (!istEntwicklung) return null`),
+//     un attribut de la maison (`t="DEMO-MODUS"`, `className="demo-exit"`) ou
+//     un appel (`self.skipWaiting()`, `e.data === "build?"`). Une ancre survit
+//     au déplacement ; un numéro, non. Mémoire : « couverture par ancre, pas
+//     par mot ».
+//
+//     Ce que la recherche des chaînes a établi, une fois pour toutes :
+//      · l'assistant de bienvenue A une chaîne entièrement jouable à l'écran,
+//        et elle appartient au profil MASTER (ou chefin) : le mode démo de
+//        l'app, qui coupe le magasin du vrai monde. Elle est détaillée sous
+//        « mitarbeiter-erstlogin » ;
+//      · l'écran « Kein Mitarbeiter-Datensatz » n'a AUCUNE chaîne : aucun
+//        geste d'écran de toute l'application ne fabrique un compte de rôle
+//        mitarbeiter sans fiche. Détail sous « mitarbeiter-sans-fiche » ;
+//      · le bandeau de mise à jour n'existe plus par DÉCISION ; ce qui l'a
+//        remplacé, lui, se mesure — et se juge.
+//
+//  ⑥ 23.09.2026, DERNIÈRE MANCHE — AUCUN VERT NE SURVIT À SA REMISE EN ÉTAT.
+//     Trois PASS de ce lot étaient rendus sans jamais consulter ce que la
+//     recette avait dû défaire : le contexte de navigateur fabriqué pour lire
+//     la porte d'entrée (fermé sous deux `catch` muets), le retour du réseau
+//     après la fausse coupure (l'événement « online » émis dans un `finally`
+//     muet, et le drapeau `weg` calculé puis jamais opposé au verdict), et
+//     l'assistant de bienvenue, qui ÉCRIT `setupOk:true` sur une fiche.
+//     Désormais, dans ce fichier :
+//      · tout PASS est gardé par le SUCCÈS RELU de sa remise en état, et son
+//        échec rend FAIL en nommant l'objet resté en travers et le geste qui
+//        le répare au pupitre ;
+//      · tout geste qui écrirait sur le monde VT2609 CONSTATE d'abord sa porte
+//        de retour à l'écran, avant de toucher quoi que ce soit — faute de
+//        quoi il ne pose rien et rend BLOCKED en nommant la précondition ;
+//      · aucun verdict ne se décide sur un mot allemand : « Kein Mitarbeiter-
+//        Datensatz » passe par `tt()` et vit en cinq autres langues dans
+//        src/i18n.auto.js, ce qui rendait un vrai défaut invisible pour cinq
+//        joueurs sur six.
 //
 //  Aucun libellé traduit ne sert de preuve du côté Mitarbeiter : les quinze
 //  hommes du monde portent chacun sa langue (datensatz.json : de, tr, fr, en,
@@ -61,9 +124,69 @@ import { sessionMitarbeiter } from "../_vt2609-antraege-gemeinsam.mjs";
 
 const msg = (e) => String((e && e.message) || e).slice(0, 200);
 
-/** Position fixe de l'onglet Profil dans le tabbar du Mitarbeiter
- *  (App.jsx l.13575 : Plan, Stunden, Chat, Material, Anträge, Profil). */
+/** Position fixe de l'onglet Profil dans le tabbar du Mitarbeiter (grep
+ *  App.jsx : `<nav className="tabbar">` — Plan, Stunden, Chat, Material,
+ *  Anträge, Profil : six tuiles, et AUCUNE n'ouvre les Stammdaten ni le mode
+ *  démo). */
 const MA_TAB_PROFIL = 5;
+
+/** LES SIX LANGUES DU BANDEAU DE MISE À JOUR.
+ *
+ *  Recopiées de src/i18n.auto.js, la source de `tt()`. Ce sont les trois
+ *  phrases que le bandeau retiré le 06.09.2026 pouvait rendre, dans les six
+ *  langues que portent les quinze hommes du monde (datensatz.json : de, tr,
+ *  fr, en, ro, pl). Chercher l'allemand seul reviendrait à voir un bandeau
+ *  revenu chez un joueur allemand et à être aveugle pour les cinq autres — un
+ *  faux vert par omission. Le banc du dépôt, lui, a le droit d'être allemand :
+ *  il lit la SOURCE, où le texte n'est pas encore passé par `tt()`.
+ *  Grep pour les retrouver : `"Jetzt aktualisieren":` dans src/i18n.auto.js. */
+const ANGEBOT_SAETZE = [
+  "Jetzt aktualisieren", "Mettre à jour maintenant", "Update now",
+  "Şimdi güncelle", "Zaktualizuj teraz", "Actualizează acum",
+  "Neue Version verfügbar", "Nouvelle version disponible", "New version available",
+  "Yeni sürüm mevcut", "Dostępna nowa wersja", "Versiune nouă disponibilă",
+  "Neue Version übernehmen?", "Adopter la nouvelle version ?", "Apply the new version?",
+  "Yeni sürüme geçilsin mi?", "Przyjąć nową wersję?", "Preiei noua versiune?",
+];
+
+/** L'ÉCRAN DU MORCEAU PÉRIMÉ — CE QUI N'EST PAS UN BANDEAU.
+ *
+ *  FaulerBildschirm rend « Neue Version verfügbar — dieser Bereich … » quand
+ *  un morceau de l'app ne se charge plus : il ne PROPOSE pas une mise à jour,
+ *  il CONSTATE un chargement impossible, et son seul bouton dit « Neu laden ».
+ *  Sa phrase commence exactement comme celle du bandeau retiré : tout texte qui
+ *  la contient est écarté AVANT la comparaison, sinon la recette annoncerait
+ *  une contradiction écran/dépôt qui n'existe pas. Six langues, mêmes raisons.
+ *  Grep : `"Neue Version verfügbar — dieser Bereich` dans src/i18n.auto.js. */
+const FAULER_SAETZE = [
+  "Neue Version verfügbar — dieser Bereich muss neu geladen werden.",
+  "Nouvelle version disponible — cette section doit être rechargée.",
+  "New version available — this section must be reloaded.",
+  "Yeni sürüm mevcut — bu bölüm yeniden yüklenmelidir.",
+  "Dostępna nowa wersja — ta sekcja musi zostać ponownie załadowana.",
+  "Versiune nouă disponibilă — această secțiune trebuie reîncărcată.",
+];
+
+/** LES SIX LANGUES DE L'IMPASSE « Kein Mitarbeiter-Datensatz ».
+ *
+ *  23.09.2026 — la contre-lecture a trouvé ici la faute que l'en-tête de ce lot
+ *  interdit pourtant en toutes lettres : la reconnaissance de cet écran tenait
+ *  sur `txt.includes("Kein Mitarbeiter-Datensatz")`, de l'ALLEMAND SEUL. Or ce
+ *  titre passe par `tt()` (grep src/legacy/App.jsx : `tt("Kein Mitarbeiter-
+ *  Datensatz")`) et il est bel et bien traduit (grep src/i18n.auto.js :
+ *  `"Kein Mitarbeiter-Datensatz":` — cinq entrées, une par langue). Pour cinq
+ *  des six langues des joueurs, le drapeau était donc TOUJOURS faux, et le vrai
+ *  défaut que cette fonction cherche (« l'impasse porte plus d'un bouton »)
+ *  sortait en BLOCKED « écran non identifié » au lieu du FAIL qu'il mérite.
+ *  Recopié de src/i18n.auto.js, l'allemand en tête. */
+const KEINE_AKTE_SAETZE = [
+  ["de", "Kein Mitarbeiter-Datensatz"],
+  ["fr", "Aucune fiche collaborateur"],
+  ["en", "No employee record"],
+  ["tr", "Çalışan kaydı yok"],
+  ["pl", "Brak rekordu pracownika"],
+  ["ro", "Nicio fișă de angajat"],
+];
 
 /** La session Mitarbeiter, avec une seconde chance : « Execution context was
  *  destroyed » pendant que l'app se recharge ne doit pas coûter un verdict. */
@@ -108,12 +231,80 @@ async function warteAufWahl(page, sel, { da = true, sekunden = 15, pas = 400 } =
   }
 }
 
+/** CE QUE L'ÉCRAN DU JOUEUR DIT DE SON PROPRE PREMIER DÉMARRAGE.
+ *
+ *  L'onglet Profil porte exactement les champs que l'assistant de bienvenue
+ *  remplit : la langue, l'anniversaire, le contact d'urgence (grep App.jsx :
+ *  `tt("Notfallkontakt — Name")` ; l'assistant les écrit dans le `patch` de
+ *  `function FirstLogin`, avec `setupOk:true`). On ne lit AUCUN libellé — les
+ *  quinze hommes du monde portent chacun sa langue — on compte les champs et
+ *  ceux qui portent une valeur.
+ *
+ *  Ce relevé n'est JAMAIS un verdict, et il ne peut faire virer aucun rouge au
+ *  vert : il sert à dire d'où vient le `setupOk` qui ferme l'assistant. Des
+ *  champs pleins disent « l'assistant est passé ici » ; des champs vides sous
+ *  un `setupOk` posé disent « le drapeau vient du semis (grep saat.js :
+ *  l'unique `setupOk: true`), pas d'un premier démarrage joué » — deux faits
+ *  utiles au pupitre, aucun des deux n'accuse l'application.
+ *
+ *  CE RELEVÉ POSE UN CLIC, ET ON LE DIT (contre-lecture du 17.09). Il ouvre un
+ *  onglet, ce qui est une NAVIGATION dans une branche qui conclura BLOCKED.
+ *  Deux raisons de le garder et une précaution :
+ *   · l'onglet Profil du Mitarbeiter ne fait que LIRE (ses panneaux montent sur
+ *     des `useQuery`), aucun octet du monde de la campagne n'est touché ;
+ *   · chaque geste de ce lauf rouvre la maison de lui-même (`sessionMitarbeiter`
+ *     commence par un `page.goto(o.base)`), l'onglet ne fuit donc pas sur le
+ *     geste suivant ;
+ *   · par précaution quand même, on REVIENT sur la première tuile après la
+ *     lecture, pour rendre l'écran tel qu'on l'a trouvé, et `lu` porte le
+ *     fait qu'un clic a été posé. */
+async function profilFelder(page) {
+  try {
+    const ok = await page.evaluate((idx) => {
+      const b = document.querySelectorAll("nav.tabbar button")[idx];
+      if (!b) return false;
+      // behavior:"instant" — la feuille de styles pose `html{scroll-behavior:smooth}`
+      // (grep src/styles.js) : elle ANIME le défilement, et une mesure prise
+      // juste après serait celle d'avant le mouvement.
+      b.scrollIntoView({ block: "center", behavior: "instant" });
+      b.click();
+      return true;
+    }, MA_TAB_PROFIL);
+    if (!ok) return { onglet_geoeffnet: false, geklickt: false, grund: "aucune tuile n°5 dans le tabbar" };
+    await warten(1400);
+    const felder = await page.evaluate(() => {
+      const f = [...document.querySelectorAll(".macontent input")]
+        .filter((i) => !["checkbox", "radio", "file", "hidden", "password", "submit", "button"].includes(i.type));
+      return {
+        onglet_geoeffnet: true,
+        geklickt: "onglet Profil ouvert par un clic (lecture seule), puis retour sur la première tuile",
+        felder: f.length,
+        gefuellt: f.filter((i) => String(i.value || "").trim()).length,
+        assistent_offen: !!document.querySelector(".fl-card"),
+      };
+    });
+    // L'écran est rendu tel qu'on l'a trouvé. Un échec ici n'est pas un verdict
+    // — le geste suivant rouvre la maison par son propre `page.goto` — mais il
+    // se DIT : un relevé qui se tait sur sa propre remise en état est justement
+    // la faute que ce lot a corrigée partout ailleurs le 23.09.
+    try {
+      await page.evaluate(() => {
+        const b = document.querySelectorAll("nav.tabbar button")[0];
+        if (b) { b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); }
+      });
+      felder.zurueck_auf_plan = true;
+    } catch (e) { felder.zurueck_auf_plan = false; felder.zurueck_fehler = msg(e); }
+    return felder;
+  } catch (e) { return { fehler: msg(e) }; }
+}
+
 export const GESTE = {
   // ============================================================
   //  S21 · mitarbeiter-connexion — « Connexion & langue, écran de départ ».
   //
   //  LA FICHE NOMME DEUX MOITIÉS, ET ON LES JOUE TOUTES LES DEUX.
-  //   · la PORTE : le sélecteur de six langues (AuthGate l.738-742), les deux
+  //   · la PORTE : le sélecteur de six langues (grep AuthGate.jsx :
+  //     `<select className="jg-lang"`), les deux
   //     onglets cosmétiques Mitarbeiter/Disposition, le couple e-mail + mot de
   //     passe, le bouton d'envoi, et la mention légale atteignable AVANT toute
   //     connexion. Elle se lit dans un contexte de navigateur neuf (règle ①
@@ -180,8 +371,9 @@ export const GESTE = {
           }, ziel) : false;
           // On mesure l'EFFET : la valeur relue dans le sélecteur, et le texte
           // d'accueil qui change de langue. Le tableau des traductions arrive
-          // APRÈS le premier rendu (AuthGate l.222-236) : on lui laisse le
-          // temps, et son absence se mesure au lieu de faire un rouge.
+          // APRÈS le premier rendu (AuthGate.jsx charge le dictionnaire i18n à
+          // la demande) : on lui laisse le temps, et son absence se mesure au
+          // lieu de faire un rouge.
           let nach = avant, gewirkt = false;
           const fin = Date.now() + 12000;
           while (pose && Date.now() < fin) {
@@ -197,8 +389,28 @@ export const GESTE = {
       } catch (e) {
         lu.tor = { erreichbar: false, grund: msg(e) };
       } finally {
-        try { if (p) await p.close(); } catch { /* la page est déjà partie */ }
-        try { if (ctx) await ctx.close(); } catch { /* le contexte est déjà fermé */ }
+        // 23.09.2026 — LA REMISE EN ÉTAT SE RELIT, ELLE NE S'ESPÈRE PAS. Ce
+        // geste FABRIQUE un contexte de navigateur ; c'est la seule chose que
+        // cette fonction pose hors d'elle-même, et c'est donc la seule qu'elle
+        // doive défaire. Les deux fermetures partaient dans des `catch` muets :
+        // leur échec ne se voyait NULLE PART et le PASS tombait quand même.
+        // Une fenêtre Chrome de plus qui reste ouverte pendant tout le balayage
+        // n'est pas un détail sur cette machine : la famine de mémoire rougit
+        // des lots entiers qui n'ont rien fait (mémoire : « les agents de fond
+        // mangent la RAM », et le pool Chrome est plafonné à 8).
+        const aufraeumen = { seite_zu: null, kontext_zu: null, fehler: [] };
+        try { if (p) await p.close(); aufraeumen.seite_zu = true; }
+        catch (e) { aufraeumen.seite_zu = false; aufraeumen.fehler.push(`page : ${msg(e)}`); }
+        try { if (ctx) await ctx.close(); aufraeumen.kontext_zu = true; }
+        catch (e) { aufraeumen.kontext_zu = false; aufraeumen.fehler.push(`contexte : ${msg(e)}`); }
+        // ET ON RELIT L'EFFET, pas le geste : le contexte a-t-il vraiment
+        // quitté le navigateur ? (`browserContexts()` est la liste vivante du
+        // navigateur ; une fermeture qui n'a pas pris s'y voit encore.)
+        try {
+          aufraeumen.kontext_noch_da = typeof navigateur.browserContexts === "function"
+            ? navigateur.browserContexts().includes(ctx) : null;
+        } catch (e) { aufraeumen.kontext_noch_da = null; aufraeumen.fehler.push(`relecture : ${msg(e)}`); }
+        lu.aufraeumen = aufraeumen;
       }
     }
 
@@ -229,35 +441,112 @@ export const GESTE = {
     if (r.tabbar < 5) return { statut: "FAIL", lu, grund: `l'app du Mitarbeiter ne monte pas son tabbar (${r.tabbar} bouton(s) lus)` };
     if (r.seitenleiste) return { statut: "FAIL", lu, grund: "la fiche dit « aucun choix de menu » pour un Mitarbeiter, et l'écran rend une barre latérale (.side-nav)" };
     if (r.aktiv !== 0) return { statut: "FAIL", lu, grund: `la fiche dit « ouvre directement sur l'onglet Plan » ; l'onglet actif au chargement est le n°${r.aktiv} (« ${r.tabTexte[r.aktiv] || "?"} »)` };
+
+    // RÈGLE ⑥ — LE VERT DÉPEND DE LA REMISE EN ÉTAT. Tout ce qui précède est
+    // mesuré vert ; il reste à répondre de ce que cette fonction a fabriqué.
+    const auf = lu.aufraeumen || {};
+    if (auf.kontext_zu === false || auf.kontext_noch_da === true) {
+      return { statut: "FAIL", lu,
+        grund: "la porte d'entrée, le choix de langue et le routage direct sur l'onglet Plan sont tous mesurés justes, MAIS le contexte de navigateur isolé "
+          + `que ce geste a fabriqué pour lire l'écran de départ ne s'est pas refermé (${(auf.fehler || []).join(" ; ") || "il figure encore dans browserContexts()"}). `
+          + "Une fenêtre Chrome sans session reste donc ouverte sur le profil de ce lauf pour tout le reste du balayage, et la mémoire de cette machine est déjà "
+          + "le premier pourvoyeur de faux rouges (pool Chrome plafonné à 8). Rien du monde VT2609 n'est touché : ce contexte n'a ni cookie ni localStorage. "
+          + "AU PUPITRE : repérer la fenêtre/l'onglet Chrome qui montre `select.jg-lang` (écran de départ, ni tabbar ni barre latérale) sur le profil de ce lauf et la fermer ; "
+          + "si elle ne répond plus, tuer le processus chrome.exe de ce profil, puis rejouer cette fonction" };
+    }
     return { statut: "PASS", lu };
   },
 
   // ============================================================
   //  S22 · mitarbeiter-erstlogin — l'assistant de bienvenue.
   //
-  //  IL NE S'OUVRE QUE POUR UNE FICHE NEUVE : `me && !me.setupOk && !nurLesen`
-  //  (App.jsx l.13645). Le semis de la campagne pose `setupOk: true` sur chaque
-  //  Mitarbeiter (src/modules/einsatzsteuerung/saat.js l.140) et l'assistant
-  //  lui-même le pose en partant : une fiche du monde VT2609 ne le rouvre
-  //  jamais.
+  //  IL NE S'OUVRE QUE POUR UNE FICHE NEUVE. La garde se grep telle quelle
+  //  dans App.jsx : `me&&!me.setupOk&&!nurLesen`. Le composant, lui, se grep
+  //  par `function FirstLogin` ; son bouton final appelle le `patch` déclaré
+  //  juste dessous (`const patch=(extra)=>`), qui repose `setupOk:true` avec
+  //  les champs. Le semis de la campagne pose déjà `setupOk: true` sur chacun
+  //  des quinze Mitarbeiter (grep src/modules/einsatzsteuerung/saat.js :
+  //  l'unique occurrence de `setupOk: true`) : une fiche du monde VT2609 ne
+  //  rouvre jamais cet assistant.
   //
-  //  ON REGARDE QUAND MÊME AVANT DE CONCLURE. Si la boîte est là, on la joue
-  //  entièrement : étape 1 (langue + anniversaire), étape 2 (contact
-  //  d'urgence), « Los geht's! », puis rechargement — « ne réapparaît jamais
-  //  une fois setupOk:true » n'est prouvé que par ce rechargement-là.
+  //  ON REGARDE, ET ON ATTEND, AVANT DE CONCLURE. La boîte n'est pas un
+  //  morceau à la demande — elle est rendue au même endroit que la coquille du
+  //  Mitarbeiter, à côté du `<nav className="tabbar">` et non par-dessus lui —
+  //  mais `me` ne se résout qu'une fois les Stammdaten posées. On lui laisse
+  //  donc huit secondes, et le temps réellement attendu part dans `lu`. Si la
+  //  boîte est là, on la joue entièrement : étape 1 (langue + anniversaire),
+  //  étape 2 (contact d'urgence), « Los geht's! », puis rechargement — « ne
+  //  réapparaît jamais une fois setupOk:true » n'est prouvé que par ce
+  //  rechargement-là.
   //
   //  ON NE TOUCHE PAS AUX VALEURS DÉJÀ POSÉES : les champs de l'assistant
-  //  arrivent pré-remplis avec la fiche (App.jsx l.15104-15106) ; les laisser
-  //  tels quels fait écrire à `patch()` exactement ce que la fiche portait
-  //  déjà, plus `setupOk`. Aucune donnée du monde n'est inventée par la
+  //  arrivent pré-remplis avec la fiche (dans `FirstLogin`, chaque `useState`
+  //  part de `me.sprache`, `me.notfallName`, `me.notfallTel`, `me.geburtstag`) ;
+  //  les laisser tels quels fait écrire à `patch()` exactement ce que la fiche
+  //  portait déjà, plus `setupOk`. Aucune donnée du monde n'est inventée par la
   //  recette, et l'oracle de la campagne ne bouge pas.
+  //
+  //  ------------------------------------------------------------------
+  //  LA CHAÎNE QUI OUVRE CET ASSISTANT EXISTE, ET ELLE EST AU MASTER.
+  //  17.09.2026 — cherchée porte par porte, elle se joue entièrement à
+  //  l'écran, sans toucher un octet du monde de la campagne :
+  //
+  //    master (ou chefin) → Stammdaten → la section que l'on grep par
+  //    `t="DEMO-MODUS"` (rendue sous `isAdmin`) → le bouton
+  //    `tt("Demo-Modus starten")` et sa question → `setDemoMode(true)` (grep
+  //    `const setDemoMode=`) → la barre de démo → le sélecteur → l'entrée
+  //    `tt("Neuer Mitarbeiter (Einrichtung)")` du DemoRolePicker →
+  //    `applyDemoRole("new")` (grep `const applyDemoRole=`, branche
+  //    `if(v==="new")`) pose `setupOk:false` sur le PREMIER Mitarbeiter des
+  //    données de démonstration et bascule sur l'écran « ma » : l'assistant
+  //    s'ouvre.
+  //
+  //  POURQUOI CELA NE CASSE RIEN (règle F). Le mode démo coupe le magasin du
+  //  vrai monde AVANT toute écriture : grep src/lib/storage.js
+  //  `export function setDemo(v)` — il vide ce que la démo a écrit à chaque
+  //  bascule, puis la lecture sort de la mémoire (grep `if(DEMO)return
+  //  withFallback(MEM[key],fb)`) et l'écriture ne part jamais au serveur (grep
+  //  `if(DEMO){meldeSchreiben(key);return;}`, posé AVANT le `istTeamModus()`
+  //  qui appellerait `window.storage.set`). Le `setupOk:false` est posé sur les
+  //  données de démonstration (grep
+  //  src/lib/demoData.js : les fiches `daniel-hebinger`, `teddy-noumsi` …),
+  //  jamais sur une fiche de la campagne. Et LA PORTE DE RETOUR EXISTE, elle
+  //  est visible et active dans le même écran : le « ✕ » de la barre de démo,
+  //  que l'on grep par `className="demo-exit"`.
+  //
+  //  POURQUOI CE LOT-CI NE PEUT PAS LA JOUER. Le tabbar du Mitarbeiter n'a que
+  //  six tuiles (`<nav className="tabbar">`) et aucune n'ouvre les Stammdaten ;
+  //  la section démo est rendue sous `isAdmin`. Ce lot reste donc BLOCKED, et
+  //  le motif rend la chaîne au pupitre pour qu'un lot master-* ou gf-* la
+  //  porte.
+  //
+  //  L'IMPASSE À NE PAS REPRENDRE, ÉCRITE ICI POUR QUE PERSONNE N'Y RETOURNE :
+  //  le harnais de recette `?dev=ma` / `?demo=ma` est MORT sur le staging, qui
+  //  est un build de production. Grep src/lib/dev-harnisch.js :
+  //  `export function harnischKonto`, dont la toute première ligne est
+  //  `if (!istEntwicklung) return null;` — et `istEntwicklung` vaut
+  //  `import.meta.env.DEV`. Ce n'est une semence ni pour l'assistant de
+  //  bienvenue, ni pour l'écran sans fiche.
+  //
+  //  L'AUTRE CHAÎNE, celle du monde réel, s'arrête sur l'interdit du contrat :
+  //  une fiche neuve des Stammdaten naît SANS `setupOk` (grep App.jsx
+  //  `const neuerMitarbeiterMitSpur=` : l'objet posé n'a que id, name, start,
+  //  tel, email) et « einladen » lui attache un compte (grep `const inviteMA=`)
+  //  — mais il faudrait ensuite SE CONNECTER sous ce compte, et aucune recette
+  //  ne tape jamais de mot de passe (REZEPTE §1.3).
   // ============================================================
   "mitarbeiter-erstlogin": async (page, o) => {
     const s = await ecranMa(page, o);
     const lu = {};
     if (!s.ok) {
-      // Un assistant ouvert AU-DESSUS de toute l'app cache le tabbar : c'est
-      // précisément le cas qui nous intéresse, on ne conclut pas trop vite.
+      // 17.09.2026 — LA RAISON DE CETTE BRANCHE A ÉTÉ CORRIGÉE. On croyait que
+      // l'assistant cachait le tabbar ; il ne le cache pas : il est rendu à
+      // CÔTÉ de lui, dans la même coquille (grep App.jsx : `className="maapp"`,
+      // puis `<nav className="tabbar">`, puis la garde `me&&!me.setupOk&&!nurLesen`
+      // — trois voisins, pas un empilement). Une session qui ne se pose pas
+      // n'est donc jamais un assistant ouvert — mais on regarde quand même
+      // l'écran avant de rendre le motif de session, pour ne pas taire une
+      // boîte visible.
       lu.session = s.grund;
     }
     const lire = () => page.evaluate(() => {
@@ -284,17 +573,81 @@ export const GESTE = {
       return true;
     });
 
+    // On ATTEND la boîte avant de dire qu'elle n'est pas là (règle ④) : `me` se
+    // résout une fois les Stammdaten posées, et un instantané pris à la
+    // seconde du tabbar mesurerait l'écran d'avant.
+    const kam = await warteAufWahl(page, ".fl-card", { sekunden: 8 });
     const avant = await lire();
-    lu.assistent = avant;
+    lu.assistent = { ...avant, wartete_s: kam.sekunden };
     if (!avant.da) {
       if (!s.ok) return { statut: "BLOCKED", lu, grund: `ni assistant de bienvenue ni app du Mitarbeiter à l'écran : ${s.grund}` };
       lu.haus = await hausLesen(page);
+      // D'OÙ VIENT LE `setupOk` QUI FERME LA BOÎTE : on le demande à l'écran du
+      // joueur lui-même, au lieu de l'affirmer depuis le semis (voir profilFelder).
+      lu.profil_des_spielers = await profilFelder(page);
+      const pf = lu.profil_des_spielers || {};
+      const gefuellt = pf.onglet_geoeffnet ? `${pf.gefuellt}/${pf.felder} champ(s) porté(s) par l'onglet Profil` : "onglet Profil non lu";
       return { statut: "BLOCKED", lu,
-        grund: "l'assistant de bienvenue n'est pas monté : il ne s'ouvre que pour une fiche dont `setupOk` est absent "
-          + "(App.jsx l.13645, `me && !me.setupOk && !nurLesen`), et le semis de la campagne pose setupOk:true sur les quinze fiches "
-          + "(src/modules/einsatzsteuerung/saat.js l.140). Aucune porte de l'écran du Mitarbeiter ne remet setupOk à zéro ; "
-          + "le seul chemin de l'application est la bascule de démonstration « Neuer Mitarbeiter », réservée au Master/Chefin (App.jsx l.623-625). "
-          + "Pour le pupitre : jouable sous le profil Chrome master ou chefin en mode démo, ou sous un compte mitarbeiter dont la fiche vient d'être créée par la Verwaltung." };
+        grund: `l'assistant de bienvenue n'est pas monté, et l'écran a été regardé ${kam.sekunden} s : il ne s'ouvre que pour une fiche dont \`setupOk\` est ABSENT `
+          + "(grep src/legacy/App.jsx : `me&&!me.setupOk&&!nurLesen`), le semis de la campagne le pose à true sur les quinze fiches "
+          + `(grep src/modules/einsatzsteuerung/saat.js : l'unique \`setupOk: true\`), et l'assistant le repose lui-même en partant (grep App.jsx : \`function FirstLogin\`, son \`const patch=(extra)=>\`) — ${gefuellt}. `
+          + "AUCUNE porte de l'écran du Mitarbeiter ne remet setupOk à zéro : ses six tuiles (grep App.jsx : `<nav className=\"tabbar\">`) n'ouvrent ni les Stammdaten ni le mode démo. "
+          + "LA CHAÎNE EXISTE ET ELLE APPARTIENT AU PROFIL MASTER (ou chefin), entièrement jouable à l'écran et sans toucher le monde : "
+          + "Stammdaten → la section `t=\"DEMO-MODUS\"` (rendue sous isAdmin) → le bouton `tt(\"Demo-Modus starten\")` et sa question → `const setDemoMode=` → "
+          + "barre de démo → sélecteur → l'entrée `tt(\"Neuer Mitarbeiter (Einrichtung)\")` du DemoRolePicker → `const applyDemoRole=`, branche `if(v===\"new\")`, qui pose setupOk:false "
+          + "sur le premier Mitarbeiter des DONNÉES DE DÉMONSTRATION (grep src/lib/demoData.js) et ouvre l'assistant. Le mode démo coupe le magasin du vrai monde "
+          + "(grep src/lib/storage.js : `export function setDemo(v)`, `if(DEMO)return withFallback(MEM[key],fb)` pour la lecture, `if(DEMO){meldeSchreiben(key);return;}` pour l'écriture qui ne part pas) "
+          + "et la porte de retour est visible et active dans le même écran (le « ✕ » de la barre, grep App.jsx : `className=\"demo-exit\"`). "
+          + "L'autre chaîne, celle du monde réel (fiche neuve sans setupOk, grep `const neuerMitarbeiterMitSpur=`, puis « einladen », grep `const inviteMA=`), "
+          + "finit par une CONNEXION : une recette ne tape jamais de mot de passe (REZEPTE §1.3). Ce lot reste donc BLOCKED, la chaîne est à porter par un lot master-* ou gf-*. "
+          + "AUCUN NUMÉRO DE LIGNE dans ce motif : une autre fenêtre réécrit App.jsx d'heure en heure, et un numéro écrit ici serait faux avant d'être lu." };
+    }
+
+    // ========== LA PORTE DE RETOUR SE CONSTATE AVANT LE GESTE (23.09.2026) ==========
+    // CE GESTE ÉCRIT. « Los geht's! » appelle le `patch` de `function FirstLogin`,
+    // qui repose la fiche avec `setupOk:true`. Sur une fiche du MONDE de la
+    // campagne, cette écriture est SANS RETOUR : aucune porte de l'application ne
+    // remet `setupOk` à false sur une fiche réelle — la seule qui existe est
+    // `const applyDemoRole=`, branche `if(v==="new")`, et elle ne travaille que
+    // sur les DONNÉES DE DÉMONSTRATION (grep src/lib/demoData.js). Jouer
+    // l'assistant sur la fiche d'un homme de la campagne fermerait donc son
+    // premier démarrage pour toujours, et l'oracle porterait des valeurs que
+    // personne n'a saisies. Le lot écrivait pourtant ces deux clics sans rien
+    // demander : il « regardait si la boîte est là », et s'y jetait.
+    //
+    // LA PORTE DE RETOUR, QUAND ELLE EXISTE, EST VISIBLE ET ACTIVE : le « ✕ » de
+    // la barre de démo (grep App.jsx : `className="demo-exit"`), rendu sous
+    // `demoOn`, qui est exactement ce qui coupe le magasin du vrai monde (grep
+    // App.jsx : `setDemo(demoOn||!!(account&&account.__devDemo))` ; grep
+    // src/lib/storage.js : `if(DEMO){meldeSchreiben(key);return;}`, posé AVANT
+    // le `istTeamModus()` qui appellerait `window.storage.set` — l'écriture ne
+    // part jamais au serveur). On la MESURE par la maison, sans un mot traduit,
+    // avant de toucher au premier bouton.
+    // Une sonde tombée ne vaut pas une porte constatée : si la mesure jette, on
+    // ne pose RIEN (le doute reste BLOCKED, jamais un clic).
+    try {
+      lu.rueckweg = await page.evaluate(() => {
+        const b = document.querySelector("button.demo-exit");
+        return {
+          demo_leiste: !!document.querySelector(".demo-bar"),
+          ausgang_knopf: !!b,
+          ausgang_aktiv: !!(b && !b.disabled),
+        };
+      });
+    } catch (e) {
+      lu.rueckweg = { fehler: msg(e), ausgang_aktiv: false };
+    }
+    if (!lu.rueckweg.ausgang_aktiv) {
+      return { statut: "BLOCKED", lu,
+        grund: "l'assistant de bienvenue EST monté à l'écran, et il n'a PAS été joué : rien n'a été touché. "
+          + "Son dernier bouton écrit `setupOk:true` sur la fiche (grep src/legacy/App.jsx : `function FirstLogin`, son `const patch=(extra)=>`), "
+          + "et AUCUNE porte de l'application ne remet ce drapeau à false sur une fiche du monde — la seule qui existe est `const applyDemoRole=`, branche `if(v===\"new\")`, "
+          + "et elle ne touche que les données de démonstration (grep src/lib/demoData.js). Sur une fiche de la campagne VT2609, le premier démarrage serait donc fermé pour toujours. "
+          + `La porte de retour n'a pas été constatée ici : le « ✕ » de la barre de démo (grep App.jsx : \`className="demo-exit"\`) ${lu.rueckweg.fehler ? "n'a pas pu être mesuré (" + lu.rueckweg.fehler + ")" : `est absent (barre de démo: ${lu.rueckweg.demo_leiste}, bouton: ${lu.rueckweg.ausgang_knopf})`}. `
+          + "PRÉCONDITION POUR JOUER CETTE FONCTION : l'écran doit être en MODE DÉMO, où le magasin du vrai monde est coupé et où le ✕ est visible et actif — "
+          + "master (ou chefin) → Stammdaten → section `t=\"DEMO-MODUS\"` (rendue sous isAdmin) → `tt(\"Demo-Modus starten\")` et sa question → `const setDemoMode=` → "
+          + "barre de démo → sélecteur → `tt(\"Neuer Mitarbeiter (Einrichtung)\")` du DemoRolePicker → `const applyDemoRole=`, branche `if(v===\"new\")`. "
+          + "À porter par un lot master-* ou gf-*, jamais depuis le tabbar du Mitarbeiter, qui n'ouvre ni les Stammdaten ni le mode démo" };
     }
 
     // ÉTAPE 1 → ÉTAPE 2 : la preuve du pas est la pastille de progression qui
@@ -319,13 +672,62 @@ export const GESTE = {
 
     // LE FAIT SE PROUVE APRÈS RECHARGEMENT : « ne réapparaît jamais une fois
     // setupOk:true ». On attend d'abord que la page ait fini d'écrire.
-    lu.schreibungen = await schreibungenAbwarten(page, 60);
+    // 240 s, ET SON `.ok` EST LU (23.09.2026). Sous le balayage une écriture met
+    // une à trois minutes à rendre la main : un cap à 60 s rendait
+    // `{ ok:false, inFlight:n }` et la recette rechargeait PAR-DESSUS l'écriture
+    // en vol, puis accusait l'app d'avoir perdu `setupOk` — une perte que la
+    // recette aurait causée elle-même. On ne recharge pas sur une écriture qui
+    // n'a pas fini : on rend BLOCKED et on dit ce qui reste en l'air.
+    lu.schreibungen = await schreibungenAbwarten(page, 240);
+    if (!lu.schreibungen.ok) {
+      return { statut: "BLOCKED", lu,
+        grund: `« Los geht's! » a refermé l'assistant, mais la page a encore ${lu.schreibungen.inFlight} écriture(s) en vol après 240 s (\`window.__josanInFlight\`) : `
+          + "la preuve de la fiche demande un RECHARGEMENT, et recharger ici couperait l'écriture pour ensuite reprocher à l'application de ne pas avoir gardé `setupOk`. "
+          + "Rien n'a été rechargé, la page garde sa file. AU PUPITRE : laisser cet écran tranquille jusqu'à ce que la file se vide (le bandeau `.off-leiste` dit ce qui attend), puis rejouer la fonction" };
+    }
     const s2 = await ecranMa(page, o);
     const nach = await lire();
     lu.nach_neuladen = { session: s2.ok, assistent: nach.da };
-    if (!s2.ok) return { statut: "FAIL", lu, grund: `après l'assistant, l'app ne se remonte plus : ${s2.grund}` };
+    if (!s2.ok) {
+      // PAS UN ROUGE DE L'APPLICATION. On n'arrive ici qu'en mode démo (la porte
+      // de retour a été constatée plus haut), et la session du « nouveau
+      // Mitarbeiter » y vit dans l'état React : `const applyDemoRole=`, branche
+      // `if(v==="new")`, pose `setSession({role:"ma",…})` — un rechargement la
+      // perd et l'app revient à l'écran de celui qui a ouvert la démo. Le
+      // critère « ne réapparaît jamais une fois setupOk:true » n'est alors pas
+      // mesurable, et un verdict qui accuserait l'app enverrait le pupitre lire
+      // le mauvais fichier.
+      return { statut: "BLOCKED", lu,
+        grund: "l'assistant a été joué jusqu'au bout et s'est refermé à l'écran, mais le RECHARGEMENT qui devait prouver « ne réapparaît jamais » ne remonte pas l'app du Mitarbeiter : "
+          + `${s2.grund}. En mode démo — le seul où cette fonction a le droit de se jouer, faute de porte de retour ailleurs — la session du nouveau Mitarbeiter ne survit pas au rechargement `
+          + "(grep src/legacy/App.jsx : `const applyDemoRole=`, branche `if(v===\"new\")`, qui pose `setSession({role:\"ma\",…})` en mémoire), et le magasin de démo non plus "
+          + "(grep src/lib/storage.js : `export function setDemo(v)` vide ce que la démo a écrit). Rien du monde VT2609 n'est en cause et rien n'y a été écrit. "
+          + "Le fait « la boîte ne revient pas » reste à prouver hors démo, donc sur une fiche réelle sans `setupOk` — ce qu'aucune porte d'écran ne sait fabriquer" };
+    }
     if (nach.da) return { statut: "FAIL", lu, grund: "l'assistant se rouvre après rechargement : `setupOk` n'a pas été écrit par « Los geht's! »" };
     lu.haus = await hausLesen(page);
+
+    // DERNIÈRE QUESTION AVANT LE VERT, ET C'EST CELLE DE L'ÉCRITURE : ce geste
+    // n'avait le droit de s'écrire QUE dans le magasin de démo, et le seul
+    // témoin que ce magasin était bien en place est la barre de démo elle-même.
+    // Si elle a disparu entre le clic et le rechargement, la coupure du vrai
+    // monde (`if(DEMO){meldeSchreiben(key);return;}`) n'est plus démontrée pour
+    // l'écriture qui vient d'avoir lieu : on ne rend pas vert un geste dont on
+    // ne sait plus où il a écrit.
+    try {
+      lu.rueckweg_nachher = await page.evaluate(() => ({
+        demo_leiste: !!document.querySelector(".demo-bar"),
+        ausgang_knopf: !!document.querySelector("button.demo-exit"),
+      }));
+    } catch (e) { lu.rueckweg_nachher = { fehler: msg(e), demo_leiste: false }; }
+    if (!lu.rueckweg_nachher.demo_leiste) {
+      return { statut: "BLOCKED", lu,
+        grund: "l'assistant a été joué et ne revient pas après rechargement, mais la barre de démo n'est PLUS à l'écran (grep src/legacy/App.jsx : `className=\"demo-exit\"`) alors qu'elle y était avant le geste : "
+          + "le mode démo est ce qui coupait le magasin du vrai monde (grep src/lib/storage.js : `if(DEMO){meldeSchreiben(key);return;}`), et sans lui on ne peut plus démontrer que le `setupOk:true` "
+          + "de « Los geht's! » est resté en mémoire au lieu de partir au serveur. On ne rend pas vert un geste dont on ne sait plus où il a écrit. "
+          + "AU PUPITRE, À VÉRIFIER AVANT DE REJOUER : la fiche du Mitarbeiter affiché à l'écran (Stammdaten → sa fiche) doit avoir gardé ses valeurs d'origine ; "
+          + "si elle porte des champs qu'aucun homme n'a saisis, c'est cette recette qui les a posés" };
+    }
     return { statut: "PASS", lu };
   },
 
@@ -333,23 +735,60 @@ export const GESTE = {
   //  S22 · mitarbeiter-sans-fiche — « Kein Mitarbeiter-Datensatz ».
   //
   //  C'EST UN ÉTAT TERMINAL, PAS UN DROIT : un compte `profiles.role =
-  //  "mitarbeiter"` dont aucune fiche Stammdaten ne porte l'id (App.jsx
-  //  l.1797-1806, `maStartZiel().ziel === "keine_akte"`). L'écran nomme le
-  //  fait, montre l'adresse du compte, et n'offre qu'une porte : « Abmelden ».
+  //  "mitarbeiter"` dont NI l'id NI l'e-mail ne retrouvent une fiche Stammdaten
+  //  (grep src/lib/profil-laden.js : `export function maStartZiel`, qui finit
+  //  sur `return { ziel: "keine_akte", name: null }` ; côté App.jsx, grep
+  //  `const maOhneAkte=` pour le calcul et `tt("Kein Mitarbeiter-Datensatz")`
+  //  pour l'écran). L'écran nomme le fait, montre l'adresse du compte, et
+  //  n'offre qu'une porte : « Abmelden ».
   //
   //  ON NE CLIQUE JAMAIS CETTE PORTE. Elle est la seule de l'écran, et elle
   //  ferme la session du profil Chrome de la campagne, qu'aucune recette ne
   //  peut rouvrir (REZEPTE §1.3). L'impasse se PROUVE en comptant ce que
   //  l'écran offre, pas en le franchissant.
+  //
+  //  ------------------------------------------------------------------
+  //  17.09.2026 — CET ÉCRAN N'A AUCUNE CHAÎNE, ET C'EST UN FAIT VÉRIFIÉ, pas
+  //  une fatigue. Cherché porte par porte dans toute l'application :
+  //   · la SEULE porte qui crée un compte de rôle « mitarbeiter » est
+  //     « einladen » des Stammdaten (grep App.jsx : `const inviteMA=`), et son
+  //     appel `callAdmin({action:"invite",…})` attache TOUJOURS
+  //     `mitarbeiter_id:m.id` d'une fiche existante : elle ne peut pas produire
+  //     l'orphelin que la fiche décrit ;
+  //   · l'obtenir demanderait de SUPPRIMER la fiche d'un compte déjà invité —
+  //     c'est-à-dire casser le monde de la campagne sur un objet qui n'est pas
+  //     à nous, ce que la règle F interdit sans discussion ;
+  //   · et l'écran ne se rend QUE tant qu'aucune session n'est posée : la garde
+  //     se grep par `const maOhneAkte=!!account&&!session`, et une fois le
+  //     routage fait (grep `maStartZiel({role:account.role`, dans l'effet qui
+  //     pose la session), aucune navigation n'y ramène. Il n'y a donc même pas
+  //     de chemin de lecture.
+  //  Aucun autre lot du balayage ne le sème non plus. Reste l'écriture directe
+  //  au pupitre, hors de portée d'une recette.
   // ============================================================
   "mitarbeiter-sans-fiche": async (page, o) => {
     const lu = {};
     try { await page.goto(o.base, { waitUntil: "networkidle2" }); }
     catch (e) { return { statut: "BLOCKED", lu, grund: `la maison ne s'ouvre pas : ${msg(e)}` }; }
 
-    const lire = () => page.evaluate(() => {
+    const lire = () => page.evaluate((SAETZE) => {
       const n = (x) => String(x || "").replace(/\s+/g, " ").trim();
       const txt = n((document.body || {}).innerText || "");
+      // Même normalisation que le geste de la mise à jour : NFD, marques
+      // retirées, casse abaissée, ponctuation réduite — une pastille en
+      // CAPITALES par le CSS et les diacritiques des six langues (ş, ă, ż) ne
+      // doivent pas décider d'un verdict.
+      const norm = (x) => String(x || "").normalize("NFD")
+        .replace(/[̀-ͯ]/g, "").toLowerCase()
+        .replace(/[^a-z0-9]+/g, " ").trim();
+      const txtN = norm(txt);
+      const treffer = SAETZE.find(([, s]) => { const k = norm(s); return k && txtN.includes(k); });
+      // PREUVE DE MAISON, en plus des six langues : l'écran de l'impasse est un
+      // titre, une phrase, l'adresse du compte dans un `.hint`, et UN bouton
+      // `.linkbtn` (grep src/legacy/App.jsx : `if(maOhneAkte)`). Le `.hint` qui
+      // porte une adresse est le morceau qu'aucune autre coquille ne rend au
+      // milieu d'un écran sans tabbar ni barre latérale.
+      const hint = [...document.querySelectorAll(".hint")].map((h) => n(h.innerText));
       return {
         tabbar: document.querySelectorAll("nav.tabbar button").length,
         seitenleiste: !!document.querySelector(".side-nav"),
@@ -357,10 +796,11 @@ export const GESTE = {
         linkknoepfe: [...document.querySelectorAll("button.linkbtn")].map((b) => n(b.innerText)),
         knoepfe: document.querySelectorAll("button").length,
         email: (txt.match(/[\w.+-]+@[\w-]+\.[\w.-]+/) || [null])[0],
-        wortlaut: txt.includes("Kein Mitarbeiter-Datensatz"),
+        hint_adresse: hint.some((h) => /[\w.+-]+@[\w-]+\.[\w.-]+/.test(h)),
+        wortlaut_sprache: treffer ? treffer[0] : null,
         text: txt.slice(0, 260),
       };
-    });
+    }, KEINE_AKTE_SAETZE);
 
     // L'écran de l'impasse n'a ni tabbar ni barre latérale ; « Profil wird
     // geladen … » non plus, on lui laisse donc le temps de se décider.
@@ -372,19 +812,37 @@ export const GESTE = {
     }
     lu.ecran = etat;
 
-    // L'impasse est là : on la relit en entier, sans y toucher. La phrase
-    // allemande n'est PAS exigée pour la reconnaître (elle passe par tt(), et
-    // les quinze hommes du monde portent chacun sa langue) ; elle sert
-    // seulement à distinguer un vrai défaut d'un écran mal identifié, plus bas.
+    // L'impasse est là : on la relit en entier, sans y toucher.
+    //
+    // 23.09.2026 — CE QUI SÉPARE UN VRAI DÉFAUT D'UN ÉCRAN MAL NOMMÉ NE PEUT
+    // PAS ÊTRE UN MOT ALLEMAND. Le premier jet exigeait `txt.includes("Kein
+    // Mitarbeiter-Datensatz")` pour s'autoriser le FAIL « l'impasse porte plus
+    // d'un bouton » ; ce titre passe par `tt()` et vit en cinq autres langues
+    // (grep src/i18n.auto.js : `"Kein Mitarbeiter-Datensatz":`), donc chez
+    // cinq joueurs sur six le vrai défaut sortait en BLOCKED. L'écran se
+    // reconnaît désormais par SES SIX TRADUCTIONS ou par SA MAISON : un seul
+    // `button.linkbtn` et un `.hint` qui porte l'adresse du compte, au milieu
+    // d'un écran sans tabbar, sans barre latérale et sans mot de passe (grep
+    // src/legacy/App.jsx : `if(maOhneAkte)`).
     const impasse = !etat.tabbar && !etat.seitenleiste && !etat.passwortfeld
       && etat.linkknoepfe.length >= 1 && !!etat.email;
-    if (impasse && etat.knoepfe > 1 && !etat.wortlaut) {
+    const erkannt = !!etat.wortlaut_sprache || (etat.linkknoepfe.length === 1 && etat.hint_adresse);
+    // ET LE VERT EXIGE LA MÊME RECONNAISSANCE QUE LE ROUGE. Le premier jet ne
+    // demandait à nommer l'écran que pour accuser ; un écran non nommé pouvait
+    // donc repartir en PASS. Les deux verdicts passent maintenant par la même
+    // porte : on ne dit ni « juste » ni « faux » d'un écran qu'on n'a pas su
+    // reconnaître.
+    if (impasse && !erkannt) {
       return { statut: "BLOCKED", lu,
-        grund: `écran non identifié : ni tabbar ni formulaire, ${etat.knoepfe} boutons et une adresse de compte, mais pas la phrase de l'impasse — on n'accuse pas l'application sur un écran qu'on n'a pas su nommer ; lu : « ${etat.text.slice(0, 120)} »` };
+        grund: `écran non identifié : ni tabbar ni formulaire, ${etat.knoepfe} bouton(s) et une adresse de compte, mais ni la phrase de l'impasse dans l'une des six langues des joueurs `
+          + "ni sa maison (un seul `button.linkbtn` + un `.hint` portant l'adresse) — on n'accuse pas l'application sur un écran qu'on n'a pas su nommer ; "
+          + `lu : « ${etat.text.slice(0, 120)} »` };
     }
     if (impasse) {
       lu.gelesen = {
-        titel_deutsch: etat.wortlaut,
+        erkannt_durch: etat.wortlaut_sprache
+          ? `la phrase de l'impasse, en « ${etat.wortlaut_sprache} »`
+          : "la maison (un seul button.linkbtn + un .hint portant l'adresse du compte)",
         konto: etat.email,
         einzige_tuer: etat.linkknoepfe[0],
         andere_knoepfe: etat.knoepfe - 1,
@@ -398,10 +856,15 @@ export const GESTE = {
 
     if (etat.tabbar >= 5) {
       return { statut: "BLOCKED", lu,
-        grund: "le compte du joueur EST relié à une fiche Stammdaten : l'app rend son tabbar de Mitarbeiter, jamais l'écran « Kein Mitarbeiter-Datensatz ». "
-          + "Cet écran demande un compte `profiles.role = \"mitarbeiter\"` dont `mitarbeiter_id` ne correspond à aucune fiche (App.jsx l.1797, maStartZiel → « keine_akte ») "
-          + "et il n'existe aucune porte d'écran, côté Mitarbeiter, pour détacher sa propre fiche. "
-          + "Pour le pupitre : jouable sous un compte de test créé par la Verwaltung avec le rôle mitarbeiter et aucune fiche rattachée." };
+        grund: `le compte du joueur EST relié à une fiche Stammdaten : l'app rend son tabbar de Mitarbeiter (${etat.tabbar} tuiles), jamais l'écran « Kein Mitarbeiter-Datensatz ». `
+          + "Cet écran demande un compte `profiles.role = \"mitarbeiter\"` dont NI `mitarbeiter_id` NI l'e-mail ne retrouvent une fiche "
+          + "(grep src/lib/profil-laden.js : `export function maStartZiel`, sortie `return { ziel: \"keine_akte\", name: null }` ; côté App.jsx, `const maOhneAkte=` le calcule et `tt(\"Kein Mitarbeiter-Datensatz\")` le rend), "
+          + "et il ne se rend QUE tant qu'aucune session n'est posée (`const maOhneAkte=!!account&&!session`) : une fois le routage fait, aucune navigation n'y ramène. "
+          + "CETTE PRÉCONDITION N'A AUCUNE CHAÎNE D'ÉCRAN, vérifié porte par porte : la seule porte de toute l'app qui crée un compte de rôle mitarbeiter est "
+          + "« einladen » des Stammdaten (grep App.jsx : `const inviteMA=`, sous isAdmin), et son `callAdmin({action:\"invite\",…})` attache TOUJOURS `mitarbeiter_id:m.id` d'une fiche existante ; "
+          + "produire l'orphelin exigerait de SUPPRIMER ensuite la fiche d'un compte invité, c'est-à-dire casser le monde de la campagne sur un objet qui n'est pas à nous (règle F). "
+          + "Aucun autre lot du balayage ne le sème. Reste l'écriture directe au pupitre (une ligne `profiles` de rôle mitarbeiter, `mitarbeiter_id` orphelin), hors de portée d'une recette. "
+          + "AUCUN NUMÉRO DE LIGNE dans ce motif : App.jsx est réécrit d'heure en heure par une autre fenêtre, les ancres ci-dessus se greppent." };
     }
     return { statut: "BLOCKED", lu,
       grund: `ni tabbar, ni impasse, ni formulaire : l'écran lu est « ${etat.text.slice(0, 120)} » — la coquille n'a pas fini de se décider en 30 s` };
@@ -412,16 +875,29 @@ export const GESTE = {
   //
   //  CE QUE LA FICHE PROMET, ET CE QUI SE PROUVE ICI.
   //   · « invisible tant que rien n'est en attente » : en ligne, file vide, le
-  //     composant rend `null` (OfflineLeiste.jsx l.173). Relu : aucun
+  //     composant rend `null` (grep OfflineLeiste.jsx :
+  //     `if (online && !offen && !fremd.length) return null;`). Relu : aucun
   //     `.off-leiste` dans la page.
   //   · hors ligne, l'écran le DIT, et dit aussi que la lecture est du
   //     déjà-chargé (`.off-alt`, « Du siehst zuletzt geladene Daten. »).
   //   · au retour du réseau, le bandeau se retire de lui-même.
   //
+  //  UNE PORTE AVANT TOUTES LES AUTRES, ET ELLE MANQUAIT (17.09, seconde
+  //  passe). Le composant sort par `if (modus() !== "team") return null;`
+  //  AVANT même de regarder `online` : en mode local ou en mode démo, aucun
+  //  bandeau ne monte, hors ligne ou pas, et ce n'est pas un défaut. Or le
+  //  verdict rouge « la fenêtre a dit offline et rien n'est apparu » ne
+  //  regardait que `online`. `modus()` se mesure depuis la page sans lire une
+  //  seule traduction : `istTeamModus()` est exactement `!!window.storage`
+  //  (grep src/lib/storage.js : `export const istTeamModus=`). On le relève, et
+  //  hors mode équipe le geste rend BLOCKED en NOMMANT cette porte, jamais un
+  //  rouge au nom d'OfflineLeiste.
+  //
   //  LA COUPURE EST ÉMISE, PAS SUBIE — voir la règle ② de l'en-tête. Le
   //  composant n'écoute QUE les événements `offline`/`online` de la fenêtre
-  //  (l.130-134) : on les émet, et `lu` porte que le débranchement n'était pas
-  //  réel. CE QUI N'EST DONC PAS PROUVÉ ICI, et qui est écrit dans `lu` :
+  //  (grep `window.addEventListener("offline", ab)`) : on les émet, et `lu`
+  //  porte que le débranchement n'était pas réel.
+  //  CE QUI N'EST DONC PAS PROUVÉ ICI, et qui est écrit dans `lu` :
   //  le garage d'une écriture (`ausstandMerken`), son rejeu automatique au
   //  retour (`ausstandSenden`, 10 s), le refus définitif qui attend un OK
   //  (401/403), et la file garée au nom d'un autre compte (S86). Les trois
@@ -434,8 +910,9 @@ export const GESTE = {
   //     appareil, le monte sans qu'on ait rien demandé. Cela retire UN critère,
   //     celui de la disparition au retour du réseau — pas le verdict. On exige
   //     toujours qu'il soit là APRÈS l'événement, et qu'il porte `.off-alt`,
-  //     rendu sous le seul `!online` (OfflineLeiste.jsx l.243) : c'est ce qui
-  //     sépare l'avant de l'après même sur une barre déjà montée.
+  //     rendu sous le seul `!online` (grep OfflineLeiste.jsx :
+  //     `{!online && <span className="off-alt">`) : c'est ce qui sépare
+  //     l'avant de l'après même sur une barre déjà montée.
   //   · LA SONDE EST TOMBÉE. Si l'émission de l'événement ou la relecture jette
   //     (contexte détruit, page gelée, protocolTimeout), la fenêtre n'a jamais
   //     dit « offline » : le verdict est BLOCKED avec l'erreur, jamais un rouge
@@ -445,15 +922,23 @@ export const GESTE = {
     const s = await ecranMa(page, o);
     if (!s.ok) return { statut: "BLOCKED", lu: null, grund: `l'app du Mitarbeiter ne s'ouvre pas : ${s.grund}` };
     const lu = { echte_trennung: false,
-      wie: "événement « offline » de la fenêtre émis dans la page — le seul déclencheur du composant (OfflineLeiste.jsx l.130-134). Un vrai page.setOfflineMode remplirait la console d'erreurs réseau qu'aucune déclaration du lauf BE n'attend, et rougirait la sonde entière (schirm.mjs l.1181)." };
+      wie: "événement « offline » de la fenêtre émis dans la page — le seul déclencheur du composant (grep OfflineLeiste.jsx : `window.addEventListener(\"offline\", ab)`). "
+        + "Un vrai page.setOfflineMode remplirait la console d'erreurs réseau qu'aucune déclaration du lauf BE n'attend, et rougirait la sonde entière "
+        + "(grep schirm.mjs : `erreur(s) console qu'aucune declaration n'attendait`)." };
 
     const bandeau = () => page.evaluate(() => {
       const n = (x) => String(x || "").replace(/\s+/g, " ").trim();
+      // PREUVE DE MAISON, AUCUN LIBELLÉ : `istTeamModus()` de storage.js est
+      // exactement `!!window.storage`, et `modus()` en découle. Le composant
+      // sort sur `if (modus() !== "team") return null;` AVANT de regarder
+      // `online` : sans ce relevé, un mode local rendrait un rouge imaginaire.
+      const teammodus = typeof window.storage !== "undefined" && !!window.storage;
       const l = document.querySelector(".off-leiste");
-      if (!l) return { da: false };
+      if (!l) return { da: false, teammodus };
       const t = n(l.innerText);
       return {
         da: true,
+        teammodus,
         text: t.slice(0, 260),
         punkt: !!l.querySelector(".off-punkt"),
         zuletzt_geladen: !!l.querySelector(".off-alt"),
@@ -473,6 +958,7 @@ export const GESTE = {
     }, art);
 
     let aus = { da: false };
+    let zurueckGesendet = null;
     try {
       await emettre("offline");
       const da = await warteAufWahl(page, ".off-leiste", { sekunden: 12 });
@@ -482,12 +968,22 @@ export const GESTE = {
       lu.offline = { fehler: msg(e) };
     } finally {
       // Le retour du réseau se dit toujours, même si la lecture a échoué : la
-      // page ne reste jamais persuadée d'être dans un tunnel.
-      try { await emettre("online"); } catch { /* la page répondra au prochain geste */ }
+      // page ne reste jamais persuadée d'être dans un tunnel. 23.09.2026 — et
+      // son SUCCÈS SE GARDE : ce `catch` était muet, l'échec du retour ne se
+      // voyait donc nulle part, et le PASS tombait quand même.
+      try { await emettre("online"); zurueckGesendet = true; }
+      catch (e) { zurueckGesendet = false; lu.rueckkehr_fehler = msg(e); }
     }
 
     const weg = await warteAufWahl(page, ".off-leiste", { da: false, sekunden: 20 });
-    lu.online_wieder = { bandeau_weg: weg.ok, wartete_s: weg.sekunden };
+    // LE TÉMOIN QUI DIT « CETTE PAGE SE CROIT ENCORE DANS UN TUNNEL » : `.off-alt`
+    // n'est rendu que sous le seul `!online` (grep src/components/OfflineLeiste.jsx :
+    // `{!online && <span className="off-alt">`). Il vaut MÊME quand le bandeau
+    // reste monté pour une file non vide, où la disparition du bandeau ne prouve
+    // rien : c'est le seul morceau de l'écran qui sépare l'avant de l'après.
+    const alt = await warteAufWahl(page, ".off-leiste .off-alt", { da: false, sekunden: 20 });
+    lu.online_wieder = { ereignis_gesendet: zurueckGesendet, bandeau_weg: weg.ok, wartete_s: weg.sekunden,
+      zuletzt_geladen_weg: alt.ok, wartete_alt_s: alt.sekunden };
     if (!weg.ok) lu.online_wieder.bleibt = await bandeau();
 
     lu.nicht_geprueft = [
@@ -507,6 +1003,38 @@ export const GESTE = {
       return { statut: "BLOCKED", lu, grund: `le geste hors ligne n'a pas pu être joué — l'événement « offline » ou sa relecture a échoué, la fenêtre n'a donc jamais changé d'état et rien de l'application n'est en cause : ${lu.offline.fehler}` };
     }
 
+    // LA PORTE D'AVANT TOUTES LES AUTRES, ajoutée le 17.09 (seconde passe).
+    // OfflineLeiste sort sur `if (modus() !== "team") return null;` AVANT de
+    // regarder `online` : hors mode équipe, l'absence de bandeau est la
+    // première ligne de son rendu, pas un défaut. Sans ce garde-fou, une page
+    // en mode local ou en mode démo aurait donné un rouge imaginaire au nom
+    // d'OfflineLeiste — exactement le genre de verdict qui envoie le pupitre
+    // lire le mauvais fichier. Mesuré par `!!window.storage`, aucun libellé.
+    if (aus.teammodus === false && !aus.da && !lu.vorher.da) {
+      return { statut: "BLOCKED", lu,
+        grund: "la page n'est pas en mode équipe (`window.storage` absent, donc `istTeamModus()` faux et `modus()` vaut « lokal ») : "
+          + "OfflineLeiste sort sur `if (modus() !== \"team\") return null;` AVANT de regarder l'état du réseau, "
+          + "son bandeau ne peut donc pas monter, hors ligne ou non, et rien de l'application n'est en cause. "
+          + "Le geste demande une page servie en mode équipe (session du joueur posée, pont de magasin installé)." };
+    }
+
+    // ========== LA REMISE EN ÉTAT, AVANT TOUT VERDICT VERT (23.09.2026) ==========
+    // Ce geste a mis la page dans l'état « hors ligne ». Le retour du réseau
+    // était bien émis, mais dans un `finally` au `catch` muet, et le résultat de
+    // l'attente (`weg`) n'était JAMAIS opposé au verdict dans la branche du
+    // bandeau déjà monté : le PASS y tombait sans que le retour ait été constaté
+    // une seule fois. Or une page restée persuadée d'être dans un tunnel
+    // empoisonne tous les gestes suivants du même lauf.
+    if (zurueckGesendet === false || !alt.ok) {
+      return { statut: "FAIL", lu,
+        grund: "le geste a fait dire « offline » à la fenêtre et la page N'EN EST PAS REVENUE : "
+          + `événement « online » ré-émis : ${zurueckGesendet === false ? "NON (" + (lu.rueckkehr_fehler || "échec") + ")" : "oui"}, `
+          + `et le témoin de lecture différée \`.off-alt\` est toujours à l'écran après ${alt.sekunden} s (grep src/components/OfflineLeiste.jsx : \`{!online && <span className="off-alt">\`, rendu sous le seul \`!online\`). `
+          + "L'écran de ce joueur croit donc encore être hors ligne pour la suite du lauf, et ses prochaines saisies partiront à la file au lieu du serveur. "
+          + "AU PUPITRE : recharger l'onglet de ce joueur (F5 sur l'app) — le débranchement n'était PAS réel (voir `lu.echte_trennung` : seul l'événement a été émis, `navigator.onLine` n'a jamais été touché), "
+          + "donc un simple rechargement remet l'écran en ligne et vide le bandeau. Aucune donnée du monde VT2609 n'est en cause" };
+    }
+
     if (lu.vorher.da) {
       // Le bandeau était déjà là AVANT le geste : quelque chose attendait dans
       // la file de ce compte (ou celle d'un autre compte du même appareil).
@@ -514,13 +1042,14 @@ export const GESTE = {
       // d'être là que la coupure, et son maintien au retour du réseau ne prouve
       // rien. Les deux autres restent entiers : il doit toujours être là après
       // l'événement, et il doit porter `.off-alt`, qui n'est rendu que sous
-      // `!online` (OfflineLeiste.jsx l.243) et distingue donc bien l'avant de
-      // l'après même quand la barre était déjà montée.
+      // `!online` (grep `{!online && <span className="off-alt">`) et distingue
+      // donc bien l'avant de l'après même quand la barre était déjà montée.
       lu.bemerkung = "le bandeau était déjà monté avant le geste (la file portait quelque chose) : "
         + "sa disparition au retour du réseau n'est pas un critère ici ; sa présence après l'événement "
-        + "et la phrase de lecture .off-alt, elles, ont été mesurées";
+        + "et la phrase de lecture .off-alt, elles, ont été mesurées — et le RETOUR de la page en ligne "
+        + "a été constaté avant ce verdict par la disparition de `.off-alt`, qui ne dépend pas de la file";
       if (!aus.da) {
-        return { statut: "FAIL", lu, grund: "le bandeau de la file était monté AVANT le geste et a disparu quand la fenêtre a dit « offline » : hors ligne, OfflineLeiste.jsx l.173 lui interdit de se retirer" };
+        return { statut: "FAIL", lu, grund: "le bandeau de la file était monté AVANT le geste et a disparu quand la fenêtre a dit « offline » : hors ligne, la seule sortie qui reste à OfflineLeiste lui est fermée (grep `if (online && !offen && !fremd.length) return null;` — elle exige `online`)" };
       }
       if (!aus.zuletzt_geladen) {
         return { statut: "FAIL", lu, grund: "le bandeau n'a pas pris la phrase du S85 (« Du siehst zuletzt geladene Daten. », classe .off-alt) quand la fenêtre a dit « offline » : l'écran promet l'écriture et se tait sur la lecture" };
@@ -528,7 +1057,8 @@ export const GESTE = {
       return { statut: "PASS", lu };
     }
     if (!aus.da) {
-      return { statut: "FAIL", lu, grund: "la fenêtre a dit « offline » et le bandeau de la file n'est pas apparu en 12 s (OfflineLeiste.jsx l.173 : hors ligne, il doit se montrer même sans rien en attente)" };
+      return { statut: "FAIL", lu, grund: "la fenêtre a dit « offline », la page EST en mode équipe (`window.storage` présent) et le bandeau de la file n'est pas apparu en 12 s : "
+        + "les deux seules sorties d'OfflineLeiste sont franchies (grep `if (modus() !== \"team\") return null;` puis `if (online && !offen && !fremd.length) return null;`, qui exige `online`), il doit donc se montrer même sans rien en attente" };
     }
     if (!aus.zuletzt_geladen) {
       return { statut: "FAIL", lu, grund: "le bandeau hors ligne ne porte pas la phrase du S85 (« Du siehst zuletzt geladene Daten. », classe .off-alt) : l'écran promet l'écriture et se tait sur la lecture" };
@@ -545,67 +1075,303 @@ export const GESTE = {
   //  CE BANDEAU N'EXISTE PLUS, ET CE N'EST PAS UNE PANNE. Le document
   //  d'Abbildung date du 05.09.2026 ; le 06.09, sur deux mots de Wilfrid
   //  (« l'application doit pouvoir s'actualiser sans demander l'avis d'un
-  //  utilisateur »), le composant NeueVersionBanner a été retiré et la
-  //  nouvelle version se prend toute seule : `self.skipWaiting()` +
-  //  `self.clients.claim()` dans public/sw.js, et main.jsx (l.127-136)
-  //  interroge le service worker au chargement, toutes les 60 s et à chaque
-  //  retour au premier plan. Un banc du dépôt exige même que le fichier reste
-  //  ABSENT (src/__tests__/vt10f/g8/vt10f-client-update-und-kein-jetzt-
-  //  senden.test.js l.49).
+  //  utilisateur »), le composant NeueVersionBanner a été retiré — le dossier
+  //  src/modules/pwa/components/ ne le porte plus — et la nouvelle version se
+  //  prend toute seule : `self.skipWaiting()` sans condition dans
+  //  l'installation (grep public/sw.js : `self.addEventListener("install"`,
+  //  puis `await self.skipWaiting();`), puis `await self.clients.claim();` et,
+  //  si c'est bien une MISE À JOUR et non une première installation,
+  //  `client.navigate(client.url)` sur chaque fenêtre ouverte. En face, grep
+  //  src/main.jsx : `navigator.serviceWorker.register("/sw.js")`,
+  //  `setInterval(pruefen, 60_000)` et `visibilitychange` — au chargement,
+  //  toutes les 60 s et à chaque retour au premier plan. Un banc du dépôt
+  //  exige que le fichier du bandeau reste ABSENT (grep
+  //  src/__tests__/vt10f/g8/vt10f-client-update-und-kein-jetzt-senden.test.js :
+  //  `NeueVersionBanner.jsx"))).toBe(false)`).
   //
-  //  LE GESTE EST DONC INJOUABLE, et le verdict honnête est BLOCKED : l'écran
-  //  n'offre pas ce geste. On relit quand même ce qui a pris sa place, pour
-  //  que le motif ne soit pas une affirmation mais une mesure : le service
-  //  worker en place, et l'absence de tout bandeau de version dans la page.
-  //  Le registre des fonctions (src/modules/pwa/neue-version.js) survit, lui,
-  //  pour le repli des morceaux périmés : la SEULE phrase « Neue Version … »
-  //  qui reste en vie est celle de FaulerBildschirm.jsx l.72, et elle ne parle
-  //  pas d'une mise à jour proposée mais d'un morceau que le navigateur ne
-  //  sait plus charger.
+  //  LE GESTE DE LA FICHE EST DONC INJOUABLE — il n'y a pas de bandeau à
+  //  cliquer — et le verdict par défaut est BLOCKED. MAIS LE MOTIF NE SE PAIE
+  //  PAS D'UNE AFFIRMATION : 17.09.2026, ce qui a pris la place du bandeau se
+  //  MESURE, et deux de ces mesures peuvent rougir pour de vrai.
+  //   · UN OUVRIER « waiting » QUI RESTE. Depuis le 06.09, aucun service
+  //     worker ne doit séjourner en attente : `skipWaiting()` est appelé sans
+  //     condition (grep sw.js : `await self.skipWaiting();`). S'il en reste un,
+  //     la nouvelle version est là, personne ne la prend, et plus AUCUN écran
+  //     ne propose de la prendre — c'est exactement la promesse de la fiche
+  //     (« la page recharge une fois le Service Worker réellement en place »)
+  //     rompue. On le mesure DEUX fois à six secondes d'écart, parce qu'un
+  //     instant d'attente entre `install` et `activate` n'est pas un défaut :
+  //     seul un séjour l'est.
+  //   · AUCUNE REGISTRATION. Même règle, et elle manquait (17.09, seconde
+  //     passe) : ce chemin rougissait sur un INSTANTANÉ UNIQUE alors que
+  //     main.jsx enregistre /sw.js DANS `window.addEventListener("load", …)`.
+  //     Une lecture prise pendant cette fenêtre-là rend `registriert:false` et
+  //     accuse l'application d'un défaut qui n'existe pas. Il a désormais sa
+  //     SECONDE MESURE, exactement comme l'ouvrier en attente : asymétrie
+  //     corrigée, un seul rouge possible, celui du séjour.
+  //   · UN BANDEAU QUI REVIENDRAIT. Non pas un MOT dans la page — « Update »
+  //     vit dans dix phrases qui ne proposent rien — mais un BOUTON qui offre
+  //     la mise à jour. S'il en reparaissait un, l'écran et le dépôt se
+  //     contrediraient (le banc ci-dessus), et c'est un rouge, pas un silence.
+  //  On relève aussi, pour le pupitre, le BUILD que sert le worker actif (grep
+  //  sw.js : `if (e.data === "build?" && e.source)`) : mémoire « un correctif
+  //  non déployé n'existe pas ».
+  //
+  //  ------------------------------------------------------------------
+  //  LE BANDEAU SE CHERCHE EN SIX LANGUES, PAS EN ALLEMAND (17.09, seconde
+  //  passe). La détection du premier jet était `/jetzt aktualisieren|neue
+  //  version verf/i` : de l'ALLEMAND SEUL, contre quinze hommes qui portent
+  //  chacun sa langue (datensatz.json : de, tr, fr, en, ro, pl). Un bandeau
+  //  revenu aurait été vu chez un joueur allemand et INVISIBLE chez les cinq
+  //  autres — un faux vert par omission, et le contraire de la règle que ce
+  //  lot se donne dans son propre en-tête. Le banc du dépôt, lui, a le droit
+  //  d'être allemand : il lit la SOURCE, où le texte n'est pas encore passé par
+  //  `tt()`. L'écran, non.
+  //  La liste `ANGEBOT` ci-dessous porte donc les SIX traductions de chacune
+  //  des trois phrases que le bandeau retiré pouvait rendre — « Jetzt
+  //  aktualisieren », « Neue Version verfügbar », « Neue Version übernehmen? »
+  //  — recopiées de src/i18n.auto.js, la source de `tt()`.
+  //
+  //  ET IL NE CONFOND PLUS LE BANDEAU AVEC L'ÉCRAN DU MORCEAU PÉRIMÉ. Le
+  //  premier jet cherchait le fragment « neue version verf », qui est AUSSI le
+  //  début de la phrase de FaulerBildschirm (« Neue Version verfügbar — dieser
+  //  Bereich muss neu geladen werden. »). Cela ne tenait que par accident de
+  //  balisage : cette phrase vit dans un `<div>` et le seul bouton de la carte
+  //  dit « Neu laden ». Le jour où elle deviendrait cliquable, la recette
+  //  annoncerait une contradiction écran/dépôt qui n'existe pas. La liste
+  //  `FAULER_SATZ` porte donc les six traductions de CETTE phrase-là, et tout
+  //  texte qui la contient est écarté AVANT la comparaison : le morceau périmé
+  //  ne propose pas une mise à jour, il constate un chargement impossible.
+  //
+  //  CE QUI N'EST PAS UN BANDEAU DE VERSION : le registre des saisies en cours
+  //  (src/modules/pwa/neue-version.js) survit, lu par FaulerBildschirm.jsx et
+  //  lib/neuladung.js pour le repli des morceaux périmés (grep
+  //  `neue-version.js` dans src/ : trois importateurs vivants).
+  //
+  //  CE QUI RESTE INJOUABLE ET LE RESTERA : provoquer une vraie mise à jour
+  //  demanderait de déployer pendant le balayage, et provoquer l'écran du
+  //  morceau périmé demanderait de faire échouer un chargement — une volée
+  //  d'erreurs de console qu'aucune déclaration du lauf BE n'attend, donc un
+  //  rouge de cadre qui masquerait les vrais (même raison que la règle ② de
+  //  l'en-tête).
   // ============================================================
   "mitarbeiter-neue-version": async (page, o) => {
     const s = await ecranMa(page, o);
     const lu = { session: s.ok ? "app du Mitarbeiter montée" : s.grund };
-    let etat = null;
-    try {
-      etat = await page.evaluate(async () => {
-        const n = (x) => String(x || "").replace(/\s+/g, " ").trim();
-        const txt = n((document.body || {}).innerText || "");
-        const worte = ["Neue Version", "Jetzt aktualisieren", "Update", "Neu laden"].filter((w) => txt.includes(w));
-        let sw = null;
-        try {
-          if (navigator.serviceWorker) {
-            const reg = await navigator.serviceWorker.getRegistration();
-            sw = {
-              kontrolliert: !!navigator.serviceWorker.controller,
-              registriert: !!reg,
-              aktiv: !!(reg && reg.active),
-              wartend: !!(reg && reg.waiting),
-              installiert: !!(reg && reg.installing),
-            };
-          } else sw = { vorhanden: false };
-        } catch (e) { sw = { fehler: String((e && e.message) || e).slice(0, 120) }; }
-        return {
-          bandwoerter: worte,
-          versionsknoten: document.querySelectorAll("[class*='version'], [class*='update'], [class*='neueversion']").length,
-          serviceworker: sw,
-          hakenImFenster: ["__josanNeueVersion", "__josanUpdate"].filter((k) => k in window),
-        };
+
+    /** Un relevé de l'écran ET du service worker. Le worker se demande à la
+     *  page, jamais au dépôt : c'est l'ouvrier RÉELLEMENT en place sur ce
+     *  navigateur qui décide du verdict, pas ce que dit le code source. */
+    const aufnahme = () => page.evaluate(async (ANGEBOT, FAULER) => {
+      const n = (x) => String(x || "").replace(/\s+/g, " ").trim();
+      const txt = n((document.body || {}).innerText || "");
+      // COMPARER SANS LA CASSE, SANS LES ACCENTS, SANS LA PONCTUATION. Trois
+      // pièges connus d'un coup : une pastille mise en CAPITALES par le CSS
+      // (innerText rend le texte RENDU), les diacritiques des six langues
+      // (ş, ü, ą, ă, è), et le tiret cadratin ou le point d'interrogation
+      // qu'une traduction déplace. NFD d'abord, on retire les marques, puis on
+      // abaisse la casse : c'est l'ordre qui survit au « İ » turc majuscule.
+      const norm = (x) => String(x || "").normalize("NFD")
+        .replace(/[̀-ͯ]/g, "").toLowerCase()
+        .replace(/[^a-z0-9]+/g, " ").trim();
+      const angebotN = ANGEBOT.map(norm).filter(Boolean);
+      const faulerN = FAULER.map(norm).filter(Boolean);
+      const txtN = norm(txt);
+      // UN BANDEAU, ÇA SE CLIQUE. On ne cherche donc pas des MOTS dans la page
+      // (« Update » vit dans des phrases qui ne proposent rien) mais des
+      // BOUTONS qui offrent la mise à jour — la seule forme que le geste de la
+      // fiche pourrait prendre — et on les cherche en SIX LANGUES, parce que
+      // les quinze hommes du monde n'en parlent pas une seule.
+      const knopfTexte = [...document.querySelectorAll("button, a[role=button], [role=button]")]
+        .map((b) => n(b.innerText)).filter(Boolean);
+      const angebot = knopfTexte.filter((t) => {
+        const k = norm(t);
+        // L'écran du morceau périmé porte la MÊME ouverture de phrase et ne
+        // propose rien : il est écarté AVANT la comparaison, jamais après.
+        if (faulerN.some((f) => k.includes(f))) return false;
+        return angebotN.some((a) => k.includes(a));
       });
-    } catch (e) {
-      etat = { fehler: msg(e) };
-    }
+      // PREUVE DE MAISON, en plus des six langues : un bouton posé dans un
+      // nœud dont la classe parle de version ou de mise à jour. Relevé pour le
+      // pupitre, JAMAIS verdictif — une classe peut porter ce mot sans rien
+      // proposer, et un rouge ne se tire pas d'une ressemblance de nom.
+      const hausknoepfe = [...document.querySelectorAll(
+        "[class*='version'] button, [class*='update'] button, [class*='neueversion'] button")]
+        .map((b) => n(b.innerText)).filter(Boolean);
+      // LA TRACE, QUE LE PREMIER JET AVAIT PERDUE. Le relevé vise mieux, mais
+      // il enregistrait moins : si le bandeau revient un jour sous une autre
+      // forme, le journal doit garder QUELS mots vivaient dans la page.
+      const bandwoerter = [...ANGEBOT, "Neu laden", "Update"]
+        .filter((w) => { const k = norm(w); return k && txtN.includes(k); });
+      // L'écran du morceau périmé dit lui aussi « Neue Version … », et ce n'est
+      // PAS le bandeau de la fiche. Il se relève à part, en six langues comme
+      // le reste, pour ne jamais être compté comme une surprise.
+      const fauler = faulerN.some((f) => txtN.includes(f));
+      let sw = null;
+      try {
+        if (navigator.serviceWorker) {
+          const reg = await navigator.serviceWorker.getRegistration();
+          sw = {
+            kontrolliert: !!navigator.serviceWorker.controller,
+            registriert: !!reg,
+            aktiv: !!(reg && reg.active),
+            wartend: !!(reg && reg.waiting),
+            installiert: !!(reg && reg.installing),
+          };
+          // Quel BUILD sert l'ouvrier en place (grep public/sw.js :
+          // `if (e.data === "build?" && e.source)`). Trois secondes au plus :
+          // une absence de réponse n'est pas un verdict.
+          if (navigator.serviceWorker.controller) {
+            // 23.09.2026 — L'ÉCOUTEUR SE RETIRE DANS LES DEUX SORTIES. Le
+            // `Promise.race` d'avant n'enlevait `h` que si la réponse arrivait :
+            // sur le délai de trois secondes, l'écouteur restait dans la page,
+            // et ce relevé se prend DEUX fois (seconde mesure du worker). Deux
+            // écouteurs abandonnés ne faussent aucun verdict, mais on ne laisse
+            // pas derrière soi ce qu'on a posé.
+            sw.build = await new Promise((res) => {
+              let fertig = false;
+              const schluss = (v) => {
+                if (fertig) return;
+                fertig = true;
+                clearTimeout(uhr);
+                navigator.serviceWorker.removeEventListener("message", h);
+                res(v);
+              };
+              const h = (e) => { if (e.data && e.data.sw) schluss(e.data); };
+              const uhr = setTimeout(() => schluss(null), 3000);
+              navigator.serviceWorker.addEventListener("message", h);
+              navigator.serviceWorker.controller.postMessage("build?");
+            });
+          }
+        } else sw = { vorhanden: false };
+      } catch (e) { sw = { fehler: String((e && e.message) || e).slice(0, 120) }; }
+      return {
+        angebotsknoepfe: angebot,
+        hausknoepfe,
+        bandwoerter,
+        fauler_bildschirm: fauler,
+        versionsknoten: document.querySelectorAll("[class*='version'], [class*='update'], [class*='neueversion']").length,
+        serviceworker: sw,
+        hakenImFenster: ["__josanNeueVersion", "__josanUpdate"].filter((k) => k in window),
+      };
+    }, ANGEBOT_SAETZE, FAULER_SAETZE);
+
+    let etat = null;
+    try { etat = await aufnahme(); } catch (e) { etat = { fehler: msg(e) }; }
     lu.gelesen = etat;
-    if (etat && Array.isArray(etat.bandwoerter) && etat.bandwoerter.length) {
-      // Si un bandeau de version reparaissait un jour, ce serait un fait : on
-      // le rend au pupitre au lieu de le taire sous un BLOCKED de principe.
-      lu.ueberraschung = etat.bandwoerter;
+
+    // LA SONDE AVANT L'APPLICATION : un relevé tombé (contexte détruit, page
+    // gelée, protocolTimeout) n'a rien mesuré du tout. On ne conclut pas au nom
+    // d'un écran qu'on n'a pas su lire.
+    if (!etat || etat.fehler) {
+      return { statut: "BLOCKED", lu, grund: `l'écran et le service worker n'ont pas pu être relus — rien de l'application n'est en cause : ${(etat && etat.fehler) || "relevé vide"}` };
     }
+
+    // ① UN BANDEAU QUI REVIENT est un fait, pas un silence : l'écran et le banc
+    //    du dépôt se contrediraient, et le pupitre doit trancher.
+    if (etat.angebotsknoepfe && etat.angebotsknoepfe.length) {
+      return { statut: "FAIL", lu,
+        grund: `un bouton proposant la mise à jour est de retour à l'écran (« ${etat.angebotsknoepfe.join(" | ")} ») alors que la décision du 06.09.2026 l'a retiré `
+          + "et qu'un banc du dépôt exige son absence (grep src/__tests__/vt10f/g8/vt10f-client-update-und-kein-jetzt-senden.test.js : `NeueVersionBanner.jsx\"))).toBe(false)`) : "
+          + "l'écran et le dépôt se contredisent. Le texte a été comparé dans les SIX langues des joueurs, sans casse ni accents, et l'écran du morceau périmé en a été écarté d'abord" };
+    }
+
+    // ② LE PORTEUR DE LA PROMESSE N'EST-IL SEULEMENT PAS LÀ ? Cette question
+    //    passe avant toutes les autres : sans `navigator.serviceWorker`, il n'y
+    //    a rien à mesurer, et rien de l'application n'est en cause.
+    const sw1 = etat.serviceworker || {};
+    if (sw1.vorhanden === false) {
+      return { statut: "BLOCKED", lu,
+        grund: "ce navigateur n'expose pas `navigator.serviceWorker` (contexte non sécurisé ou service workers désactivés dans le profil Chrome de la campagne) : "
+          + "ni le bandeau de la fiche ni son remplaçant ne peuvent être mesurés ici, et rien de l'application n'est en cause" };
+    }
+
+    // ②bis UNE SONDE TOMBÉE N'EST PAS UN DÉFAUT — et celle-ci tombait en rouge.
+    //      Le relevé du worker a son propre try/catch, qui rend `{ fehler }`
+    //      (ancre : `sw = { fehler: String((e && e.message) || e).slice(0, 120) }`).
+    //      Ce champ n'était distingué NULLE PART dans les verdicts : `registriert`
+    //      y est `undefined`, donc faux, la seconde mesure rendait le même
+    //      `{ fehler }`, et la fonction concluait « aucun service worker n'est
+    //      enregistré sur cette page, à SIX SECONDES D'INTERVALLE » — une
+    //      accusation portée alors que RIEN n'avait été mesuré. Le champ était
+    //      pourtant connu du fichier, qui l'écarte plus bas (`swEnd`), mais pas
+    //      du verdict. Il passe désormais avant les deux FAIL.
+    if (sw1.fehler) {
+      return { statut: "BLOCKED", lu,
+        grund: `le relevé du service worker a jeté dans la page (« ${sw1.fehler} ») : ni son enregistrement ni un éventuel ouvrier en attente n'ont été mesurés, `
+          + "et un relevé qu'on n'a pas su prendre ne condamne personne. Rien de l'application n'est en cause, et rien n'a été touché" };
+    }
+
+    // ③ DEUX MESURES, POUR LES DEUX CHEMINS, ET POUR LA MÊME RAISON.
+    //
+    //    L'ouvrier « waiting » l'avait déjà : un instant d'attente entre
+    //    `install` et `activate` n'est pas un défaut, seul le SÉJOUR l'est.
+    //    L'absence de registration ne l'avait pas, et c'était une asymétrie
+    //    coupable (relevée à la contre-lecture du 17.09) : main.jsx enregistre
+    //    /sw.js DANS `window.addEventListener("load", …)`, donc une lecture
+    //    prise pendant cette fenêtre-là rend `registriert:false` et accuse
+    //    l'application d'un défaut qui n'existe pas. Les deux chemins ont
+    //    désormais la même seconde mesure, six secondes plus tard.
+    //
+    //    Et si la SECONDE mesure tombe, on ne tranche pas : un relevé qu'on n'a
+    //    pas su prendre ne condamne personne (BLOCKED, jamais FAIL).
+    let sw2 = null;
+    if (sw1.wartend || !sw1.registriert) {
+      await warten(6000);
+      let deux = null;
+      try { deux = await aufnahme(); } catch (e) { deux = { fehler: msg(e) }; }
+      lu.zweite_messung = deux;
+      if (!deux || deux.fehler) {
+        return { statut: "BLOCKED", lu,
+          grund: `la seconde mesure du service worker n'a pas pu être prise (${(deux && deux.fehler) || "relevé vide"}) : le premier relevé disait `
+            + `« en attente: ${!!sw1.wartend}, enregistré: ${!!sw1.registriert} », et aucun des deux ne se juge sur un instantané unique — `
+            + "main.jsx enregistre /sw.js dans `window.addEventListener(\"load\", …)`, une lecture prise pendant cette fenêtre-là ne prouve rien" };
+      }
+      sw2 = deux.serviceworker || {};
+      // Même règle pour la seconde : le relevé de l'écran peut réussir pendant
+      // que celui du worker jette (`sw = { fehler: … }` dans son propre catch).
+      if (sw2.fehler) {
+        return { statut: "BLOCKED", lu,
+          grund: `la seconde lecture du service worker a jeté dans la page (« ${sw2.fehler} ») ; le premier relevé disait `
+            + `« en attente: ${!!sw1.wartend}, enregistré: ${!!sw1.registriert} », et aucun des deux ne se juge sur un instantané unique — `
+            + "main.jsx enregistre /sw.js dans `window.addEventListener(\"load\", …)`, une lecture prise pendant cette fenêtre-là ne prouve rien. Rien de l'application n'est en cause" };
+      }
+    }
+
+    if (sw1.wartend && sw2 && sw2.wartend) {
+      return { statut: "FAIL", lu,
+        grund: "un service worker reste en attente (`waiting`) six secondes après un premier relevé, et AUCUN écran ne propose de le prendre : "
+          + "depuis la décision du 06.09.2026, `self.skipWaiting()` est appelé sans condition à l'installation (grep public/sw.js : `await self.skipWaiting();`) "
+          + "et la fenêtre est renavigée à l'activation (grep `client.navigate(client.url)`) ; "
+          + "la nouvelle version est donc là, personne ne la prend, et la promesse de la fiche (« la page recharge une fois le Service Worker réellement en place ») est rompue" };
+    }
+    if (!sw1.registriert && sw2 && !sw2.registriert) {
+      return { statut: "FAIL", lu,
+        grund: "aucun service worker n'est enregistré sur cette page, à SIX SECONDES D'INTERVALLE : depuis le 06.09.2026 c'est LUI qui porte toute la mise à jour à la place du bandeau retiré "
+          + "(grep src/main.jsx : `navigator.serviceWorker.register(\"/sw.js\")` sous `import.meta.env.PROD`, puis `setInterval(pruefen, 60_000)` et `visibilitychange` — "
+          + "au chargement, toutes les 60 s et au retour au premier plan) ; sans lui, la nouvelle version n'est ni proposée ni prise. "
+          + "Les deux mesures écartent la fenêtre d'enregistrement elle-même, qui vit dans `window.addEventListener(\"load\", …)`" };
+    }
+    // La seconde mesure a lavé le premier relevé : le fait mesuré est celui de
+    // la seconde, et le journal garde les deux.
+    if (sw2 && sw2.registriert) lu.zweite_messung_hat_geklaert = true;
+
+    // ④ RIEN À JOUER, ET C'EST MESURÉ. Le remplaçant est en place et fait son
+    //    travail : le verdict honnête est BLOCKED, l'écran n'offre pas ce geste.
+    //    On rend compte de la mesure la PLUS RÉCENTE — quand une seconde a été
+    //    prise, c'est elle qui dit l'état, jamais celle d'avant l'attente.
+    const swEnd = (sw2 && !sw2.fehler) ? sw2 : sw1;
     return { statut: "BLOCKED", lu,
-      grund: "aucun bandeau de mise à jour n'existe dans l'application : le composant NeueVersionBanner a été retiré le 06.09.2026 "
-        + "(« l'application doit pouvoir s'actualiser sans demander l'avis d'un utilisateur »), la nouvelle version est prise sans geste "
-        + "(public/sw.js skipWaiting + clients.claim, main.jsx l.127-136 : interrogation au chargement, toutes les 60 s et au retour au premier plan), "
-        + "et un banc du dépôt exige que le fichier reste absent (src/__tests__/vt10f/g8/vt10f-client-update-und-kein-jetzt-senden.test.js l.49). "
-        + "La fiche du document (05.09.2026) décrit donc un écran d'avant cette décision ; il n'y a pas de geste à jouer, et rien à corriger dans l'application." };
+      grund: "aucun bandeau de mise à jour n'existe dans l'application, et son remplaçant a été mesuré en place sur cette page "
+        + `(service worker enregistré, actif: ${!!swEnd.aktiv}, il contrôle la page: ${!!swEnd.kontrolliert}, aucun ouvrier en attente`
+        + `${swEnd.build && swEnd.build.sw ? ", build servi: " + swEnd.build.sw : ""}) : le composant NeueVersionBanner a été retiré le 06.09.2026 `
+        + "(« l'application doit pouvoir s'actualiser sans demander l'avis d'un utilisateur »), et la nouvelle version est prise sans geste "
+        + "(grep public/sw.js : `await self.skipWaiting();` sans condition à l'installation, `await self.clients.claim();` puis `client.navigate(client.url)` à l'activation ; "
+        + "grep src/main.jsx : `navigator.serviceWorker.register(\"/sw.js\")`, `setInterval(pruefen, 60_000)`, `visibilitychange` — interrogation au chargement, toutes les 60 s et au retour au premier plan). "
+        + "Un banc du dépôt exige que le fichier du bandeau reste absent (grep src/__tests__/vt10f/g8/vt10f-client-update-und-kein-jetzt-senden.test.js : `NeueVersionBanner.jsx\"))).toBe(false)`). "
+        + "La fiche du document (05.09.2026) décrit donc un écran d'avant cette décision : il n'y a pas de geste à jouer, et rien à corriger dans l'application. "
+        + "L'écran a été interrogé dans les six langues des joueurs, pas en allemand seul. "
+        + "Provoquer une vraie mise à jour demanderait de déployer pendant le balayage ; provoquer l'écran du morceau périmé (grep src/components/FaulerBildschirm.jsx : `istVeralteterChunk(fehler)`, seule phrase « Neue Version … » encore en vie) "
+        + "demanderait de faire échouer un chargement, donc une volée d'erreurs de console qu'aucune déclaration du lauf BE n'attend — un rouge de cadre qui masquerait les vrais." };
   },
 };

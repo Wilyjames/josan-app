@@ -32,9 +32,9 @@
 //  manquerait pour le jouer sans degat. Un BLOCKED honnete vaut mieux qu un
 //  vert paye par une donnee detruite.
 //
-//  DEUX GESTES SONT DONC BLOCKED PAR CONSTRUCTION, ET NON PAR ACCIDENT :
+//  TROIS GESTES SONT DONC BLOCKED PAR CONSTRUCTION, ET NON PAR ACCIDENT :
 //   · `verwaltung-urlaub-vorlage`. La porte `urlaubVorlageSetzen`
-//     (repository.js l.1988) garde UN SEUL modele : `{ ...S, urlaubVorlage:
+//     (`urlaubVorlageSetzen`, repository.js l.2048-2057 le 23.09) garde UN SEUL modele : `{ ...S, urlaubVorlage:
 //     neu }`. Televerser le PNG de la recette effacerait le formulaire
 //     officiel de demande de conge de TOUTE la maison, et l ecran n expose
 //     que le `fname` de l ancien — jamais son `fileId`, donc aucun retour
@@ -51,19 +51,18 @@
 //     traduit : son attribut `title` est vide dans ce cas, rempli dans
 //     l autre (VerwaltungBereich.jsx l.1515).
 //
-//  ET UN TROISIEME REPOSE CE QU IL A RETIRE, ET LE PROUVE :
-//   · `verwaltung-verfall-aufheben` retire la marque `uebertragVerfallGebucht`
-//     de l annee, qui est un objet du monde. Elle se repose par le montage de
-//     `UrlaubTab` (useEffect, VerwaltungBereich.jsx l.1269-1287, garde
-//     `isoDay(now) < <jahr>-03-30` — nous sommes apres). ATTENTION : cet effet
-//     depend de `[vw.urlaubKonto]`, que le retour de la marque ne change PAS
-//     (TanStack Query partage la structure : la reference du sous-objet
-//     survit au refetch). Attendre sur place ne le declenche donc pas — il
-//     faut REMONTER l onglet. Le geste quitte l ecran, revient, et n accorde
-//     PASS que si le bandeau est de nouveau la. Sinon il rend FAIL en disant
-//     que la marque est a rebooker a la main. Le rebooking ecrit une ligne
-//     `urlaub_uebertrag_verfallen` neuve au Verlauf : c est le prix du geste,
-//     il est nomme dans `lu`, il n est pas cache.
+//   · `verwaltung-verfall-aufheben`, DEPUIS LE 23.09.2026. Il retirait la
+//     marque `uebertragVerfallGebucht[jahr]` puis la faisait reposer par un
+//     aller-retour d ecran, et rendait PASS. Mesure : la marque porte l INSTANT
+//     du booking, le bandeau l affiche (`berlinZeit((vw.uebertragVerfallGebucht || {})[now.getFullYear()])`),
+//     et la porte qui la repose, `uebertragVerfallBuchen`, ecrit
+//     « { ...marken, [j]: new Date().toISOString() } » — elle n accepte aucun
+//     horodatage. Le rebooking REMPLACE donc une donnee figee de la campagne
+//     par celle du jour : c est une destruction, pas un retour. L ecran protege
+//     d ailleurs ce que la recette defaisait (`const verfallAufgehoben = useRef(new Set())`,
+//     pose parce que « le bandeau reapparaissait avec un horodatage neuf »), et
+//     le retrait envoie en plus une cloche `dispo:verwaltung` que rien ne
+//     reprend. Le geste LIT le bandeau et s arrete la.
 //
 //  CE QUE LE LOT FABRIQUE, ET CE QU IL EN FAIT ENSUITE.
 //
@@ -71,14 +70,61 @@
 //     « Prüfen », « entfernen », « wiederherstellen » et « endgültig löschen »
 //     exigent tous un DOCUMENT. Le lot n en emprunte AUCUN au monde joue : il
 //     en depose un a lui, sur M15, avec une NOTIZ qui le nomme
-//     (`VT2609-BE-DOK`). CHAQUE geste documentaire le purge ensuite dans un
-//     `finally` — archiver, puis « Endgültig löschen » — de sorte qu un rejeu
-//     partiel (`--anker`) ou un echec en cours de route ne laisse pas une
-//     piece de la recette sur la Personalakte d un homme reel. Le nettoyage
-//     ne part que sur la piece que CE geste a deposee, il exige UN SEUL
-//     identifiant neuf dans la corbeille, et il verifie que la ligne neuve
-//     porte bien le TYPE depose ; a la moindre ambiguite il s abstient et le
-//     dit dans `lu.aufraeumen`.
+//     (`VT2609-BE-DOK`). Le nettoyage du `finally` — archiver, puis
+//     « Endgültig löschen » — ne part que sur la piece que CE geste a deposee,
+//     il exige UN SEUL identifiant neuf dans la corbeille, et il verifie que la
+//     ligne neuve porte bien le TYPE depose ; a la moindre ambiguite il
+//     s abstient et le dit dans `lu.aufraeumen`.
+//     23.09.2026 — ET IL NE SE DIT PLUS DANS UN COIN. Quand le nettoyage a
+//     ARCHIVE la piece sans pouvoir la purger, le geste ne peut plus rendre
+//     PASS : `mitAufraeumen` renverse le verdict en FAIL et nomme la piece
+//     restee a la corbeille, le mois a rouvrir et le geste qui la purge. Un
+//     vert paye par un monde ampute est la faute que ce chantier corrige.
+//     ET LA PIECE D UN TOUR PRECEDENT NE SE TOUCHE PLUS SUR UNE DATE SEULE :
+//     `typKorroboriert` exige que son TYPE soit un de ceux que la recette a le
+//     droit de deposer avant qu un « ↩ » ou un « 🗑 Endgültig löschen » ne
+//     soit clique. Une echeance n est pas une identite, et la purge est
+//     irreversible.
+//
+//  1 bis) 17.09.2026 — ET IL N ARCHIVE PLUS CE QU IL NE POURRAIT PAS PURGER.
+//     Les deux portes de retour du document, `dokumentWiederherstellen`
+//     (repository.js l.900) et `dokumentEndgueltigLoeschen` (l.821), appellent
+//     `monatsWache(alt.deletedAt)` — et `deletedAt` est l INSTANT DU RETRAIT,
+//     donc le mois COURANT. Le mois 2026-10 a ete ferme par accident sur ce
+//     staging (lot gf-3) : le ↩ du second tour a ete refuse, et la piece de la
+//     recette est restee a la corbeille, sans chemin de retour. Trois
+//     consequences, toutes ecrites dans le code de ce fichier :
+//      · `MONAT_OFFEN` retient ce que la premiere porte de retour a repondu
+//        dans ce lauf ; tant qu elle a refuse, plus rien n est archive — la
+//        piece reste ACTIVE sur le dossier, avec sa Notiz, et le geste suivant
+//        la REPREND (`schon_da`) au lieu d en deposer une seconde. Entre deux
+//        imperfections on garde celle qui se rattrape. Tant qu AUCUNE porte de
+//        retour n a encore repondu dans le lauf, la meme prudence s applique :
+//        on n archive pas ce qu on ne sait pas pouvoir purger. En monde sain,
+//        c est `verwaltung-dokument-endgueltig` qui emporte la piece a la fin.
+//      · `archivUnsere` cherche, AVANT tout depot, la piece qu un tour
+//        precedent a laissee a la corbeille. La corbeille n affiche pas la
+//        Notiz (VerwaltungBereich.jsx l.956-995) : on la reconnait a son
+//        ECHEANCE, `DOK_ABLAUF`, choisie hors de toute fenetre de la campagne
+//        exactement pour cela — et comparee sur les CHIFFRES, parce que `tag()`
+//        ecrit « 26.11.27 » et non « 26.11.2027 ». UNE SEULE ligne peut
+//        correspondre : a deux, aucun bouton n est clique. Ce sont des boutons
+//        de purge.
+//      · un refus de mois clos rend BLOCKED en NOMMANT le profil et le geste
+//        qui le levent : la chefin (ou master, ou lohn — l ancre dans
+//        src/lib/roles.js est la ligne `abschluss: { label: "Monatsabschluss"`)
+//        rouvre le mois en deux temps sur Lohn > Monatsabschluss, motif
+//        obligatoire (l ancre cote porte est `monatOeffnenSicherung`, appele
+//        par src/modules/abschluss/repository.js).
+//
+//  1 ter) 17.09.2026 — UN GESTE REJOUE REPART D UN ETAT CONNU. L ecran n offre
+//     que les etats que la piece N A PAS (VerwaltungBereich.jsx l.930-932 :
+//     chaque bouton sous `pr !== <son etat>`). Un tour arrete apres « ? unklar »
+//     laisse donc la piece « unklar » — et le tour suivant ne trouvait plus le
+//     bouton « ? » et rendait BLOCKED sur une porte qui marche.
+//     `verwaltung-dokument-pruefen` ramene donc la piece a « ✓ geprüft » avant
+//     de jouer (l etat qui offre les deux autres boutons, et le seul qui ne
+//     demande pas de motif), et l etape est ecrite dans `lu.etappen`.
 //
 //  2) LE TYPE DU DOCUMENT NE SE PREND PLUS « AU PREMIER VENU ». Le catalogue
 //     porte des types `pflicht` et des types qui sont `Voraussetzung` pour des
@@ -123,14 +169,29 @@
 //     Le paiement d une Schulung se juge de meme : la cellule « Bezahlt »
 //     doit porter un `span.kf-chip.gruen` et n avoir PLUS de bouton.
 //
-//  6) UN REFUS DE LA PORTE SE LIT PENDANT L ATTENTE, PAS APRES. Un toast
-//     `err` vit 9 000 ms (App.jsx, TOAST_MS) ; le relever apres une attente de
-//     25 a 40 s ne rend jamais que `[]`, et le pupitre lisait « la piece est
-//     toujours lisible » la ou la porte avait dit « Monat 2026-09 ist
-//     abgeschlossen ». `abwartenMitToast` guette l effet ET les toasts dans la
-//     MEME boucle, ignore ceux qui etaient deja a l ecran avant le geste, et
-//     rend le premier `err` mot pour mot. Un refus nomme rend BLOCKED ; FAIL
-//     reste pour le cas ou rien ne se passe et ou personne n a rien dit.
+//  6) UN REFUS DE LA PORTE SE LIT PENDANT L ATTENTE, PAS APRES — ET L ATTENTE
+//     DURE CE QUE DURE L ECRITURE. Un toast `err` vit 9 000 ms et un `ok`
+//     2 600 ms (TOAST_MS, App.jsx l.2292) : les relever par sondage apres coup
+//     ne rend jamais que `[]`. `toastWache` les retient donc a la NAISSANCE de
+//     leur element (MutationObserver + WeakSet) et rend une MARQUE ; chaque
+//     geste arme la sienne AVANT son clic et ne lit que ce qui vient apres —
+//     deux accuses identiques a deux instants comptent pour deux, et le retard
+//     d un geste ne peut plus se lire comme la reponse du suivant.
+//     17.09.2026 : c est exactement ce qui trompait le lot. Sous le balayage,
+//     huit profils ecrivent en meme temps ; le magasin serialise par cle
+//     (storage.js, sSeriell l.1233-1265) et chaque commande enchaine sa ligne
+//     de Verlauf sur `state:eventlog` que TOUS se disputent. Une attente de 20
+//     a 30 s jugeait une ecriture ENCORE EN FILE : quatre des six rouges du
+//     second tour n etaient que cela. `abwartenMitToast` attend donc WIRKUNG_S,
+//     puis PROLONGE tant que `window.__josanInFlight` n est pas retombe, puis
+//     NACHLAUF_S de plus — et quand elle renonce, `stilleWort` dit combien
+//     d ecritures volaient encore. Un refus nomme rend BLOCKED ; FAIL reste
+//     pour le cas ou rien ne se passe, ou personne n a rien dit, ET ou plus
+//     rien n est en vol.
+//     `ruheVorGeste` ouvre chaque geste par le meme silence : sans lui, le
+//     refus tardif du geste precedent (« Monat 2026-10 ist abgeschlossen »,
+//     arrive apres que le ↩ eut renonce) se citait comme le refus du depot du
+//     geste suivant. C etait le troisieme rouge du second tour.
 //
 //  7) UN GESTE QUI PASSE PAR UNE QUESTION NE SE PROUVE PAS SANS ELLE. Sept
 //     des dix fonctions ouvrent la boite de la maison (`components/Bestaetigen`),
@@ -166,7 +227,7 @@
 //     plus favorable par type et par personne ») : il demanderait de semer
 //     deux exemplaires d un meme type sur un homme du monde joue.
 // ============================================================
-import { warten, maName } from "../_vt2609-kampagne.mjs";
+import { warten, maName, schreibungenAbwarten } from "../_vt2609-kampagne.mjs";
 import { naviZu } from "../_a9-navi.mjs";
 
 // ------------------------------------------------------------
@@ -180,6 +241,73 @@ const SCHULUNG_THEMA = "VT2609 BE Probe Schulung";
 const SCHULUNG_VON = "2026-12-15";                 // apres les quatorze jours : ne ferme aucun jour joue
 const SCHULUNG_BIS = "2026-12-16";
 const GRUND = "VT2609 · bloc BE · Probe der Bildschirm-Rezepte";
+
+// ------------------------------------------------------------
+//  17.09.2026 — LE TEMPS QU IL FAUT A UNE ECRITURE, ET POURQUOI IL EST LONG.
+//
+//  Sous le balayage, huit profils ecrivent en meme temps. Le magasin serialise
+//  par cle (src/lib/storage.js, sSeriell l.1233-1265) et chaque commande
+//  enchaine ses suites : la ligne de Verlauf va sur `state:eventlog` que TOUS
+//  se disputent, les cloches sur `state:notifv2`. Une attente de 20, 25 ou 30 s
+//  juge donc une ecriture ENCORE EN FILE, et le rouge accuse l ecran d un fait
+//  qui n est pas encore ecrit. Les six rouges du second tour de ce lot
+//  (« l ecran offre toujours le bouton ✕ », « la piece ne revient pas »,
+//  « la cellule Bezahlt ne porte pas de pastille », « l Übertrag ne relit
+//  pas 2 ») ont tous cette forme : pas un mot de la porte, et un cap trop
+//  court.
+//
+//  LA REGLE DE CE FICHIER DESORMAIS : on attend l EFFET jusqu a WIRKUNG_S ; si
+//  rien n est venu, on regarde si la page ECRIT ENCORE (`__josanInFlight`,
+//  pose par le lanceur) et on prolonge par tranches tant qu elle ecrit,
+//  jusqu au plafond dur ; puis NACHLAUF_S de plus, parce que l accuse SUIT la
+//  derniere ecriture. Un silence qui survit a tout cela est un fait, et le
+//  motif dit combien d ecritures volaient encore.
+// ------------------------------------------------------------
+const WIRKUNG_S = 120;       // l effet, sous le balayage
+const NACHLAUF_S = 30;       // apres que la file est retombee a zero
+const HART_S = 330;          // plafond dur d une seule attente
+// L ecran de la Verwaltung est un MORCEAU A LA DEMANDE : `VerwaltungBereich`
+// est monte par `faul(() => import(...))` (src/legacy/App.jsx l.295). Juste
+// apres la navigation la section n existe PAS encore — un squelette
+// `.skel-lade` (components/FaulerBildschirm.jsx l.107) tient sa place. Vingt
+// secondes suffisent a un poste au repos, pas a un poste qui telecharge son
+// morceau pendant que sept autres profils ecrivent.
+const SEKTION_S = 45;        // l arrivee d une section portee par un faul()
+
+/** L echeance de NOTRE document, telle que l ECRAN l ecrit — et telle qu il
+ *  pourrait l ecrire. `tag()` (VerwaltungBereich.jsx l.77) passe par
+ *  `dateLabel` (src/lib/dates.js) qui demande `year:"2-digit"` : la corbeille
+ *  affiche « 26.11.27 », jamais « 26.11.2027 ». Un format qui ne colle pas se
+ *  lit comme une absence : on compare sur les CHIFFRES et on accepte les trois
+ *  graphies possibles. */
+const ABLAUF_ZIFFERN = (() => {
+  const [j, m, t] = DOK_ABLAUF.split("-");
+  return [`${t}${m}${j}`, `${t}${m}${j.slice(2)}`, `${j}${m}${t}`];
+})();
+
+// ------------------------------------------------------------
+//  17.09.2026 — CE QUE LE LOT APPREND DU MOIS COURANT, ET POURQUOI IL LE
+//  RETIENT.
+//
+//  `dokumentWiederherstellen` (repository.js l.900) et
+//  `dokumentEndgueltigLoeschen` (l.821) appellent tous deux
+//  `monatsWache(alt.deletedAt)` — et `deletedAt` est l INSTANT DU RETRAIT,
+//  donc le mois COURANT. Quand ce mois est clos, les deux portes de retour
+//  sont fermees : archiver une piece, c est alors l abandonner a la corbeille
+//  sans aucun chemin de retour. La regle du 13.09 l interdit (« verifie que la
+//  porte de retour existe et est ACTIVE avant de poser un fait qu il faudra
+//  defaire »).
+//
+//  On ne peut pas le SAVOIR sans essayer : aucun ecran de la Verwaltung ne dit
+//  si le mois de paie est clos (le Monatsabschluss appartient a master, chefin
+//  et lohn — ancre `abschluss: { label: "Monatsabschluss"` dans src/lib/roles.js).
+//  On l APPREND donc au premier essai, et on le
+//  retient pour les gestes suivants DU MEME LAUF : `null` = pas encore su,
+//  `true` = une porte de retour a repondu, `false` = une porte de retour a
+//  refuse en nommant le mois. Un `--anker` isole repart de `null` et reprobe.
+// ------------------------------------------------------------
+let MONAT_OFFEN = null;
+let MONAT_WORT = null;       // le refus de la porte, mot pour mot
 
 // ------------------------------------------------------------
 //  LES OUTILS DE CE LOT (locaux expres : un lot ne modifie aucun fichier
@@ -201,44 +329,148 @@ async function abwarten(page, fn, arg = null, sekunden = 15) {
   }
 }
 
-/** Ce que les toasts de la maison disent en ce moment (App.jsx l.1917). Un
- *  refus de porte (mois clos, droit retire, motif manquant) passe par la, et
- *  par rien d autre. */
-const toastsLesen = (page) => page.evaluate(() => [...document.querySelectorAll(".toasts [data-testid=toast]")]
-  .map((t) => ({ typ: t.getAttribute("data-typ") || "", text: (t.innerText || "").replace(/\s+/g, " ").trim().slice(0, 240) })));
+/** LA GUETTE DES TOASTS, ARMEE AVANT LE CLIC — et non une photo prise avant.
+ *
+ *  POURQUOI ELLE REMPLACE `toastsLesen`. L ancienne version photographiait les
+ *  toasts presents, puis ECARTAIT tout toast dont le couple (typ|texte) etait
+ *  deja sur la photo. Deux gestes de suite qui obtiennent le MEME accuse
+ *  (« ✓ Kontrolle gespeichert — im Verlauf dokumentiert », pose par ① puis par
+ *  ②) : le second etait raye comme « deja vu », et la recette concluait
+ *  « aucune erreur n a ete dite » sur un geste dont la porte avait parle. Pire,
+ *  un toast `ok` vit 2 600 ms (TOAST_MS, App.jsx l.2292) : un sondage toutes
+ *  les 300 ms le rate des que la page est chargee.
+ *
+ *  On retient donc chaque toast a la NAISSANCE de son element (MutationObserver
+ *  + WeakSet, patron de be/unterkunft-2.mjs l.206 et be/mitarbeiter-4.mjs
+ *  l.209) : deux toasts identiques a deux instants comptent pour deux. La
+ *  marque rendue est le NOMBRE de toasts deja retenus — l appelant ne lira que
+ *  ce qui vient APRES elle, ce qui empeche le retard d un geste de se lire
+ *  comme la reponse du suivant. Un rechargement efface la guette : chaque geste
+ *  la rearme, et `wache_fehlt` dit quand elle manquait (defaut d INSTRUMENT,
+ *  jamais de l app). */
+async function toastWache(page) {
+  try {
+    return await page.evaluate(() => {
+      if (window.__vw2Wache) return (window.__vw2Toasts || []).length;
+      window.__vw2Toasts = [];
+      window.__vw2Gesehen = new WeakSet();
+      const sammeln = () => {
+        for (const t of document.querySelectorAll("[data-testid=toast]")) {
+          if (window.__vw2Gesehen.has(t)) continue;
+          const text = String(t.innerText || "").replace(/\s+/g, " ").trim();
+          if (!text) continue;           // un noeud encore vide reviendra
+          window.__vw2Gesehen.add(t);
+          window.__vw2Toasts.push({ typ: t.getAttribute("data-typ") || "", text: text.slice(0, 240) });
+        }
+      };
+      window.__vw2Wache = new MutationObserver(sammeln);
+      window.__vw2Wache.observe(document.body, { childList: true, subtree: true, characterData: true });
+      sammeln();
+      return window.__vw2Toasts.length;
+    });
+  } catch { return 0; }
+}
 
-/** L ATTENTE QUI ENTEND LA PORTE. Meme boucle que `abwarten`, mais elle releve
- *  AUSSI les toasts a chaque tour et rend le premier `err` qu elle voit.
- *  POURQUOI : un toast d erreur vit 9 s, un toast de succes 2,6 s ; les relever
- *  APRES une attente de 25 a 40 s ne rend jamais rien, et un refus legitime de
- *  la porte (« Monat 2026-09 ist abgeschlossen ») se lisait alors comme une
- *  fonction morte. `alt` est la photo des toasts prise AVANT le geste : ceux-la
- *  ne comptent pas, ils appartiennent au geste d avant.
- *  Rend { r, fehler, toasts } — `r` est ce que `fn` a rendu, `fehler` le texte
- *  du premier toast `err` NEUF, `toasts` tout ce qui a ete dit pendant. */
-async function abwartenMitToast(page, fn, arg = null, sekunden = 25, alt = []) {
-  const fin = Date.now() + sekunden * 1000;
-  const bekannt = new Set((alt || []).map((t) => `${t.typ}|${t.text}`));
+/** Ce qui vole encore vers le magasin. `-1` = le lanceur n a pas pose le
+ *  compteur (`window.__josanInFlight`) : on ne prolonge alors rien, et on le
+ *  dit, plutot que de prendre une ignorance pour un zero. */
+async function inFlight(page) {
+  try { return await page.evaluate(() => (typeof window.__josanInFlight === "number" ? window.__josanInFlight : -1)); }
+  catch { return -1; }
+}
+
+/** L ATTENTE QUI ENTEND LA PORTE, ET QUI LUI LAISSE LE TEMPS DE REPONDRE.
+ *  `marke` vient de `toastWache`, prise JUSTE AVANT le clic.
+ *  Rend { r, fehler, toasts, nach_s, schreibungen, wache_fehlt } :
+ *   · `r`        ce que `fn` a rendu (l EFFET, jamais le clic) ;
+ *   · `fehler`   le texte du premier toast `err` ne apres la marque — un refus
+ *                de porte cite mot pour mot, qui vaut BLOCKED ;
+ *   · `toasts`   tout ce que la maison a dit pendant le geste ;
+ *   · `nach_s`   combien de temps l attente a dure, pour le motif ;
+ *   · `schreibungen` ce qui volait encore quand on a renonce. */
+async function abwartenMitToast(page, fn, arg = null, sekunden = WIRKUNG_S, marke = 0) {
+  const t0 = Date.now();
+  let fin = t0 + sekunden * 1000;
+  const hart = t0 + HART_S * 1000;
   const gesehen = [];
-  let fehler = null;
+  let fehler = null, warnung = null, wacheFehlt = false, nachgelaufen = false, flug = null;
+  let ab = Number.isFinite(marke) ? marke : 0;
+  const fertig = (r) => ({ r: r || null, fehler, warnung, toasts: gesehen,
+    nach_s: Math.round((Date.now() - t0) / 1000), schreibungen: flug, wache_fehlt: wacheFehlt });
   for (;;) {
     let r = null;
     try { r = await page.evaluate(fn, arg); } catch { r = null; }
-    let jetzt = [];
-    try { jetzt = await toastsLesen(page); } catch { jetzt = []; }
-    for (const t of jetzt) {
-      const k = `${t.typ}|${t.text}`;
-      if (bekannt.has(k)) continue;
-      bekannt.add(k);
-      gesehen.push(t);
-      if (!fehler && t.typ === "err") fehler = t.text;
+    // Les toasts nes DEPUIS la marque, par identite de noeud.
+    try {
+      const neu = await page.evaluate((m) => (window.__vw2Toasts ? window.__vw2Toasts.slice(m) : null), ab);
+      if (neu === null) wacheFehlt = true;
+      else {
+        ab += neu.length;
+        for (const t of neu) {
+          gesehen.push(t);
+          if (!fehler && t.typ === "err") fehler = t.text;
+          if (!warnung && t.typ === "warn") warnung = t.text;
+        }
+      }
+    } catch { /* la page bouge : on reessaie */ }
+    if (r) return fertig(r);
+    if (fehler) return fertig(null);
+    if (Date.now() > fin) {
+      // Ni effet ni refus. La page ECRIT-ELLE ENCORE ? Juger ici, c est
+      // accuser l ecran d un fait qui n est pas encore ecrit.
+      flug = await inFlight(page);
+      if (flug > 0 && Date.now() < hart) { fin = Date.now() + 15000; continue; }
+      if (!nachgelaufen && Date.now() < hart) { nachgelaufen = true; fin = Date.now() + NACHLAUF_S * 1000; continue; }
+      return fertig(null);
     }
-    if (r) return { r, fehler, toasts: gesehen };
-    if (fehler) return { r: null, fehler, toasts: gesehen };
-    if (Date.now() > fin) return { r: null, fehler, toasts: gesehen };
-    await warten(300);
+    await warten(400);
   }
 }
+
+/** Le mot d une attente vide, pour un `grund` : ce qu on a attendu, et ce qui
+ *  volait encore. Un rouge sans ce chiffre ne se relit pas. */
+const stilleWort = (a) => `apres ${a ? a.nach_s : "?"} s d attente, la porte n a rien dit`
+  + (a && a.schreibungen > 0 ? ` et ${a.schreibungen} ecriture(s) volaient encore vers le magasin` : "")
+  + (a && a.schreibungen === -1 ? " et le compteur d ecritures (window.__josanInFlight) n est pas pose par ce lanceur" : "")
+  + (a && a.wache_fehlt ? " · la guette des toasts n etait pas armee dans la page (defaut d instrument, pas de l app)" : "")
+  + (a && a.toasts && a.toasts.length ? ` · dit pendant : ${a.toasts.map((t) => `${t.typ}: ${t.text}`).join(" | ").slice(0, 220)}` : "");
+
+/** LE SILENCE D AVANT LE GESTE — et la raison d etre de ce pas.
+ *  Un geste qui commence pendant que le precedent ECRIT ENCORE ramasse SON
+ *  accuse et le cite comme le sien : c est ainsi que
+ *  `verwaltung-dokument-endgueltig` a rendu « la porte refuse le depot : Monat
+ *  2026-10 ist abgeschlossen » alors que ce refus etait celui du
+ *  « ↩ Wiederherstellen » du geste d avant, arrive en retard. On arme la guette
+ *  AVANT (ce qui tombe maintenant restera SOUS la marque du prochain clic), et
+ *  on attend que la file retombe. */
+async function ruheVorGeste(page) {
+  await toastWache(page);
+  const r = await schreibungenAbwarten(page, 180);
+  await warten(1200);
+  return r;
+}
+
+/** Le mois que la PAGE croit vivre — c est lui que `monatsWache` lira, puisque
+ *  `deletedAt` est l instant du retrait. Sert a NOMMER le mois dans un motif,
+ *  jamais a decider a la place de la porte. */
+async function monatDerPage(page) {
+  try { return String(await page.evaluate(() => new Date().toISOString().slice(0, 7))); }
+  catch { return null; }
+}
+
+/** Le squelette du morceau a la demande est-il encore la ? « la section manque »
+ *  et « la section n est pas encore arrivee » ne sont pas le meme rouge, et le
+ *  motif doit les distinguer. */
+async function nochSkelett(page) {
+  try { return !!(await page.evaluate(() => !!document.querySelector(".skel-lade"))); }
+  catch { return false; }
+}
+
+/** Le mot d une section qui n est pas venue. */
+const sektionWort = async (page, pikto, s) => `aucune section « ${pikto} » en ${s} s`
+  + (await nochSkelett(page)
+    ? " — le squelette .skel-lade est ENCORE a l ecran : le morceau a la demande (faul(), App.jsx l.295) n avait pas fini d arriver"
+    : " et plus aucun squelette .skel-lade : l ecran est monte sans cette section");
 
 /** La boite de la maison (components/Bestaetigen.jsx) : son titre, son motif
  *  s il en faut un, et sa validation. On rend ce qu on a LU dans la boite :
@@ -462,6 +694,70 @@ function einzigeNeueZeile(neu, erwarteterTyp, was = "la piece") {
   return { ok: true, zeile: z };
 }
 
+// ------------------------------------------------------------
+//  17.09.2026 — LA PIECE DE LA RECETTE RESTEE A LA CORBEILLE, ET POURQUOI ON
+//  LA CHERCHE AVANT TOUT.
+//
+//  Les deux portes de retour du document — `dokumentWiederherstellen`
+//  (repository.js l.900) et `dokumentEndgueltigLoeschen` (l.821) — appellent
+//  `monatsWache(alt.deletedAt)`. `deletedAt` est l INSTANT DU RETRAIT : c est
+//  donc le mois COURANT qui decide. Sur ce staging le mois 2026-10 a ete ferme
+//  par accident (lot gf-3), et le ↩ du second tour a ete refuse : la piece de
+//  la recette est restee a la corbeille. Deposer une SECONDE piece au tour
+//  suivant, puis l archiver a son tour, ferait deux orphelines au lieu d une.
+//
+//  « Rejouer ne duplique pas » : avant de poser un fait, le lot cherche celui
+//  qu il a pose au tour d avant. La corbeille n affiche PAS la Notiz (le JSX de
+//  la ligne archivee ne rend que le type, la date de retrait et l echeance —
+//  VerwaltungBereich.jsx l.956-995) : la marque `VT2609-BE-DOK` ne s y lit
+//  jamais. Ce qui s y lit, c est l ECHEANCE, et `DOK_ABLAUF` a ete choisie hors
+//  de toute fenetre de la campagne exactement pour cela. On compare sur les
+//  CHIFFRES (`tag()` ecrit « 26.11.27 », pas « 26.11.2027 »), et l on exige UNE
+//  SEULE ligne : a deux, on ne sait plus laquelle est la notre, et aucun bouton
+//  n est clique — ce sont des boutons de PURGE.
+// ------------------------------------------------------------
+const archivUnsere = (page, ziffern) => page.evaluate((zf) => {
+  const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+  const sec = [...document.querySelectorAll("section.sec")]
+    .find((s) => n((s.querySelector(".sec-n") || {}).innerText) === "🗄️");
+  if (!sec) return null;                       // mesure absente, pas monde vide
+  const det = sec.querySelector("details.vw-archiv");
+  if (!det) return { da: false, treffer: [] };
+  det.open = true;                             // un <details> ferme ne se lit pas
+  const treffer = [...det.querySelectorAll(".kf-item[data-archiv]")].map((x) => {
+    const id = x.getAttribute("data-archiv");
+    // L echeance vit dans la rangee « ⏳ bis: … », pas dans la ligne entiere :
+    // la pastille « entfernt · <date/heure> » porte elle aussi des chiffres, et
+    // les melanger fabriquerait une fausse concordance.
+    const zeilen = [...x.querySelectorAll(".kf-item-z")].map((z) => n(z.innerText));
+    const ablauf = zeilen.find((t) => t.includes("⏳")) || "";
+    return { id, typ: n((x.querySelector(".kf-item-t") || {}).innerText),
+      ablauf, ziffern: ablauf.replace(/[^0-9]/g, ""),
+      zurueck: !!x.querySelector(`[data-testid="dok-zurueck-${id}"]`),
+      endgueltig: !!x.querySelector(`[data-testid="dok-endgueltig-${id}"]`),
+      text: n(x.innerText).slice(0, 220) };
+  }).filter((z) => z.ziffern && zf.some((w) => z.ziffern.includes(w)));
+  return { da: true, treffer, korb: [...det.querySelectorAll(".kf-item[data-archiv]")].length };
+}, ziffern);
+
+/** Le juge de la piece d hier : une seule, ou aucune. Rend { zeile } ou
+ *  { grund } — jamais un choix par defaut sur une corbeille ambigue. */
+function einzigeUnsere(gefunden) {
+  if (!gefunden) return { grund: "la corbeille « 🗃 Archivierte Dokumente » ne se lit pas (section 🗄️ absente) : sans elle on ne sait pas si un tour precedent a laisse une piece, et on n en depose pas une seconde a l aveugle" };
+  if (!gefunden.da || !gefunden.treffer.length) return { zeile: null };
+  if (gefunden.treffer.length > 1) return {
+    grund: `${gefunden.treffer.length} pieces de la corbeille portent l echeance de la recette (${DOK_ABLAUF}) : on ne sait plus laquelle vient d un tour precedent, et aucun bouton de retour ou de purge ne sera clique`,
+    treffer: gefunden.treffer };
+  return { zeile: gefunden.treffer[0] };
+}
+
+/** Ce que l on dit quand la porte de retour bute sur un mois clos. Le refus est
+ *  celui de la porte, mot pour mot ; le reste nomme QUI peut le lever. */
+const monatGeschlossenWort = (refus, monat, porte) =>
+  `la porte refuse : « ${refus} ». ${porte} appelle monatsWache(alt.deletedAt), et deletedAt est l INSTANT DU RETRAIT — c est donc le mois courant${monat ? ` (${monat})` : ""} qui ferme, pas une date du document. `
+  + "Ce mois a ete clos sans etre rouvert par le lot gf-3 : la consequence est un accident du monde de test, pas un defaut de l app. "
+  + "PRECONDITION A POSER PAR UN AUTRE PROFIL : la chefin (ou master, ou lohn — ancre `abschluss: { label: \"Monatsabschluss\"` dans src/lib/roles.js) rouvre le mois en DEUX temps sur Lohn > Monatsabschluss : le lien de reouverture n ouvre qu un textarea de motif OBLIGATOIRE, puis le bouton de validation reste ferme tant que le motif est vide (ancre cote porte : `monatOeffnenSicherung`, appele par src/modules/abschluss/repository.js — les libelles sont traduits, les ancres non).";
+
 /** Clic sur un bouton de la ligne de controle, vise par son PREMIER caractere
  *  (« ✓ », « ? », « ✕ ») — ces trois signes ne passent pas par `tt()`. */
 const pruefKlick = (page, marke, zeichen) => page.evaluate(({ marke, zeichen }) => {
@@ -536,7 +832,11 @@ const formularSchliessen = (page, pikto) => page.evaluate((p) => {
  *  LE TYPE EST CHOISI, PAS SUBI : ni Pflicht, ni Voraussetzung de fonction, ni
  *  medical — sinon l homme serait NICHT PLANBAR et sa paie bloquee entre le
  *  depot et le controle. */
-async function dokumentSicherstellen(page, o) {
+/** OUVRIR LE DOSSIER DE L HOMME, et attendre qu il soit vraiment monte.
+ *  Extrait de `dokumentSicherstellen` le 17.09 : les gestes documentaires
+ *  doivent pouvoir lire la CORBEILLE du dossier AVANT de decider s ils
+ *  deposent quoi que ce soit (voir `archivUnsere`). */
+async function dossierOeffnen(page) {
   const wahl = await maWaehlen(page, maName(MA));
   if (!wahl.ok) return { ok: false, grund: `le Mitarbeiter ${maName(MA)} ne se choisit pas : ${wahl.grund}` };
   await warten(900);
@@ -549,9 +849,20 @@ async function dokumentSicherstellen(page, o) {
     if (!sec) return null;
     // « pret » : le dossier est monte (liste de pieces OU etat vide OU bouton ＋)
     const knopf = [...sec.querySelectorAll("button")].some((b) => n(b.innerText).startsWith("＋"));
-    return knopf ? { pret: true, unsere: [...sec.querySelectorAll(".kf-item")].some((x) => n(x.innerText).includes(m)) } : null;
-  }, DOK_MARKE, 20);
-  if (!da) return { ok: false, grund: "le dossier du Mitarbeiter ne se monte pas (aucun bouton « ＋ » dans la section 🗄️ en 20 s)" };
+    // `unsere` regarde la liste ACTIVE seule : la corbeille vit dans un
+    // <details> et n affiche pas la Notiz, donc la marque ne s y lit jamais —
+    // une piece archivee ne doit surtout pas passer pour une piece en place.
+    return knopf ? { pret: true, unsere: [...sec.querySelectorAll(".kf-item")]
+      .filter((x) => !x.closest("details")).some((x) => n(x.innerText).includes(m)) } : null;
+  }, DOK_MARKE, SEKTION_S);
+  if (!da) return { ok: false, grund: `le dossier du Mitarbeiter ne se monte pas : aucun bouton « ＋ » dans la section 🗄️ en ${SEKTION_S} s`
+    + (await nochSkelett(page) ? " — le squelette .skel-lade est encore la (morceau a la demande, App.jsx l.295)" : "") };
+  return { ok: true, unsere: !!da.unsere };
+}
+
+async function dokumentSicherstellen(page, o) {
+  const da = await dossierOeffnen(page);
+  if (!da.ok) return { ok: false, grund: da.grund };
   if (da.unsere) {
     // La piece est deja la : on relit son TYPE pour que le nettoyage sache
     // quoi corroborer ensuite.
@@ -613,7 +924,7 @@ async function dokumentSicherstellen(page, o) {
   if (!gefuellt.ok) return { ok: false, grund: gefuellt.grund, diag: gefuellt };
   await warten(400);
 
-  const vorToasts = await toastsLesen(page);
+  const vorToasts = await toastWache(page);
   const gespeichert = await page.evaluate(() => {
     const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
     const sec = [...document.querySelectorAll("section.sec")]
@@ -634,7 +945,7 @@ async function dokumentSicherstellen(page, o) {
       .filter((x) => !x.closest("[data-testid=funktions-lage]") && !x.closest("details"))
       .find((x) => n(x.innerText).includes(m));
     return it ? { text: n(it.innerText).slice(0, 220) } : null;
-  }, DOK_MARKE, 25, vorToasts);
+  }, DOK_MARKE, WIRKUNG_S, vorToasts);
   if (!erschienen.r) {
     // La NOTIZ vit dans `state:personalakte` (repository.js l.393, SENSIBEL) :
     // si elle ne se relit pas, la marque ne tient pas, et un second appel
@@ -642,7 +953,7 @@ async function dokumentSicherstellen(page, o) {
     return { ok: false,
       grund: erschienen.fehler
         ? `la porte refuse le depot : « ${erschienen.fehler} »`
-        : "le document depose ne reparait pas avec sa Notiz dans le dossier en 25 s — la marque « " + DOK_MARKE
+        : `le document depose ne reparait pas avec sa Notiz dans le dossier (${stilleWort(erschienen)}) — la marque « ` + DOK_MARKE
           + " » ne se relit pas (la Notiz vit dans state:personalakte) : on n en depose pas un second",
       toasts: erschienen.toasts };
   }
@@ -658,9 +969,41 @@ async function dokumentSicherstellen(page, o) {
  *  une piece du monde joue. Rend toujours un compte rendu, jamais une
  *  exception : il tourne dans un `finally`. */
 async function dokumentAufraeumen(page, gelegt) {
+  // 23.09.2026, contre-verification — CE QUE LE `catch` DOIT SAVOIR.
+  // `mitAufraeumen` ne renverse le verdict que sur `putz.archiviert === true`.
+  // Ces deux variables vivent DONC hors du `try` : entre l archivage relu et
+  // la purge, deux appels bruts peuvent jeter (`archivKnopfKlick` et
+  // `frageBestaetigen` sont de simples `page.evaluate`, et `kontextUeberleben`
+  // ne rattrape ni un protocolTimeout ni « Target closed »). Sans elles,
+  // l exception rendait un compte rendu SANS `archiviert`, la piece dormait
+  // archivee dans la Personalakte, et les trois gestes documentaires gardaient
+  // leur PASS : la faute exacte que ce fichier pretend corriger.
+  let archiviert = false;
+  let archivId = null;
+  // Et un troisieme etat, parce que « pas archivee » et « on ne sait pas » ne
+  // sont pas la meme chose : des que la boite de retrait est validee, la piece
+  // PEUT etre partie. Tant qu on ne l a pas relue, on ne dit ni l un ni
+  // l autre — on dit qu on ne sait pas, et `mitAufraeumen` refuse le vert.
+  let bestaetigt = false;
+  let unklar = false;
   try {
     if (!gelegt || !gelegt.ok) return { versucht: false, grund: "rien n a ete depose par ce geste" };
     if (gelegt.schon_da !== false) return { versucht: false, grund: "la piece etait deja la avant ce geste : elle ne lui appartient pas" };
+    // 17.09.2026 — ON N ARCHIVE PAS CE QU ON NE POURRA PAS PURGER.
+    // Le nettoyage fait DEUX gestes : 🗑 (archive) puis « Endgültig löschen »
+    // (purge). La purge passe par `monatsWache(alt.deletedAt)` — mois COURANT.
+    // Quand ce mois est clos, l archivage part et la purge est refusee : la
+    // piece finit ORPHELINE a la corbeille, sans chemin de retour. Une piece
+    // laissee ACTIVE, elle, porte sa Notiz : le tour suivant la reconnait
+    // (`dokumentSicherstellen` la rend `schon_da`) et n en depose pas une
+    // seconde. Entre deux imperfections on garde celle qui se rattrape.
+    if (MONAT_OFFEN !== true) return { versucht: false, gereinigt: false,
+      grund: (MONAT_OFFEN === false
+        ? `nettoyage NON tente : une porte de retour a refuse dans ce lauf en nommant le mois clos (« ${MONAT_WORT || "mois clos"} »). `
+        : "nettoyage NON tente : aucune porte de retour n a encore repondu dans ce lauf, donc on ne SAIT pas si la purge est possible. ")
+        + "Archiver sans le savoir rendrait la piece impurgeable si le mois courant est clos. Elle reste ACTIVE sur le dossier, avec sa Notiz « "
+        + DOK_MARKE + " » et un type qui ne ferme personne : le geste suivant la reprend (`schon_da`) au lieu d en deposer une autre, "
+        + "et `verwaltung-dokument-endgueltig` la purge quand la purge marche." };
 
     const d = await dokZeilen(page, DOK_MARKE);
     if (!d) return { versucht: false, grund: "la section 🗄️ ne se lit plus : nettoyage abandonne" };
@@ -670,10 +1013,21 @@ async function dokumentAufraeumen(page, gelegt) {
     const vorher = await archivLesen(page);
     if (!vorher) return { versucht: false, grund: "la corbeille ne se lit pas : sans l etat d avant, aucun bouton de purge ne sera clique" };
 
+    // LE SILENCE D AVANT LE NETTOYAGE, ET POURQUOI IL MANQUAIT.
+    // `toastWache` pose sa marque juste avant le 🗑, et `abwartenMitToast`
+    // rend `fertig(null)` des le PREMIER toast `err` ne apres elle (voir la
+    // branche `if (fehler) return fertig(null)`). Un accuse en retard du flux
+    // principal qui vient de s achever se lisait donc comme le refus de NOTRE
+    // retrait : `archiviert: false` alors que le retrait avait pu aboutir, une
+    // piece orpheline, et un verdict intact. C est le cas meme que
+    // `ruheVorGeste` existe pour tuer — le nettoyage n y avait pas droit.
+    await ruheVorGeste(page);
+    const markeWeg = await toastWache(page);
     const k = await dokEntfernenKlick(page, DOK_MARKE);
     if (!k.ok) return { versucht: true, archiviert: false, grund: k.grund };
     const b1 = await frageBestaetigen(page, `${GRUND} · Aufraeumen der Probe`);
     if (!b1.valide) return { versucht: true, archiviert: false, grund: `la boite de retrait ne s est pas validee : ${b1.grund}` };
+    bestaetigt = true;   // a partir d ici la piece PEUT etre partie
 
     const nachEntfernen = await abwartenMitToast(page, ({ alt, m }) => {
       const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
@@ -689,15 +1043,44 @@ async function dokumentAufraeumen(page, gelegt) {
       const neu = items.filter((x) => !alt.includes(x.getAttribute("data-archiv")));
       if (aktiv || !neu.length) return null;
       return { neu: neu.map((x) => ({ id: x.getAttribute("data-archiv"), text: n(x.innerText).slice(0, 200) })) };
-    }, { alt: vorher.ids, m: DOK_MARKE }, 25);
-    if (!nachEntfernen.r) return { versucht: true, archiviert: false,
-      grund: nachEntfernen.fehler ? `la porte refuse le retrait : « ${nachEntfernen.fehler} »`
-        : "la piece ne quitte pas la liste active : nettoyage interrompu, la piece de la recette reste sur le dossier" };
+    }, { alt: vorher.ids, m: DOK_MARKE }, WIRKUNG_S, markeWeg);
+    if (!nachEntfernen.r) {
+      // 23.09.2026 — ON NE DIT PAS « ELLE EST RESTEE » SANS L AVOIR RELU.
+      // L attente rend `null` pour DEUX mondes qui n ont rien a voir : la
+      // piece est encore active (elle se rattrape toute seule, le geste
+      // suivant la reprend par `schon_da`), ou elle a QUITTE la liste active
+      // sans qu un identifiant neuf se lise a la corbeille — et c est une
+      // orpheline. Le motif affirmait le premier sans jamais le verifier.
+      let nochAktiv = null;
+      try {
+        const d2 = await dokZeilen(page, DOK_MARKE);
+        nochAktiv = d2 && d2.zeilen ? !!d2.zeilen.find((z) => z.unsere) : null;
+      } catch { nochAktiv = null; }
+      if (nochAktiv === false) archiviert = true;
+      if (nochAktiv === null) unklar = true;
+      return { versucht: true, archiviert, unklar,
+        grund: (nachEntfernen.fehler ? `la porte refuse le retrait : « ${nachEntfernen.fehler} »`
+          : `l effet du 🗑 ne se relit pas — ${stilleWort(nachEntfernen)}`)
+          + (nochAktiv === true
+            ? " · RELU APRES COUP : la piece de la recette est ENCORE ACTIVE sur le dossier avec sa Notiz — rien n est orphelin, le geste suivant la reprend (`schon_da`)"
+            : nochAktiv === false
+              ? ` · RELU APRES COUP : la piece a QUITTE la liste active sans qu un identifiant neuf se lise dans « 🗃 Archivierte Dokumente » — elle est orpheline dans la Personalakte de ${maName(MA)} (echeance ${DOK_ABLAUF}), a chercher sous « 🗃 Archivierte Dokumente » de l ecran Dokumente & Scheine`
+              : " · la liste active ne se relit plus : on ne SAIT pas si la piece est restee sur le dossier ou si elle est partie a la corbeille — a verifier a l ecran") };
+    }
+
+    // ICI, ET PAS AVANT : la piece a QUITTE la liste active et un identifiant
+    // neuf est apparu dans la corbeille. A partir de cette ligne, toute sortie
+    // — y compris par une exception — doit dire que la piece est archivee.
+    archiviert = true;
 
     const juge = einzigeNeueZeile(nachEntfernen.r.neu, gelegt.typ, "la piece de la recette");
     if (!juge.ok) return { versucht: true, archiviert: true, gereinigt: false,
       grund: `${juge.grund} — la piece de la recette reste dans « 🗃 Archivierte Dokumente »` };
+    archivId = juge.zeile.id;
 
+    // La guette s arme AVANT le clic : le refus de la porte peut precer
+    // l attente, et un toast releve apres coup n est jamais la.
+    const markePurge = await toastWache(page);
     const ke = await archivKnopfKlick(page, `dok-endgueltig-${juge.zeile.id}`);
     if (!ke.ok) return { versucht: true, archiviert: true, gereinigt: false, id: juge.zeile.id, grund: ke.grund };
     const b2 = await frageBestaetigen(page, `${GRUND} · Aufraeumen (Art. 17)`);
@@ -713,14 +1096,122 @@ async function dokumentAufraeumen(page, gelegt) {
       if (det) det.open = true;
       const da = !!(det && det.querySelector(`.kf-item[data-archiv="${id}"]`));
       return da ? null : { weg: true };
-    }, juge.zeile.id, 30);
-    if (!weg.r) return { versucht: true, archiviert: true, gereinigt: false, id: juge.zeile.id,
-      grund: weg.fehler ? `la porte refuse la purge : « ${weg.fehler} » — la piece reste a la corbeille`
-        : "la piece reste a la corbeille apres la purge confirmee" };
+    }, juge.zeile.id, WIRKUNG_S, markePurge);
+    if (!weg.r) {
+      // Ce que la porte a dit se retient pour les gestes suivants DU MEME
+      // LAUF : ils n archiveront plus rien qu ils ne pourraient purger.
+      if (weg.fehler) { MONAT_OFFEN = false; MONAT_WORT = weg.fehler; }
+      return { versucht: true, archiviert: true, gereinigt: false, id: juge.zeile.id,
+        grund: (weg.fehler ? `la porte refuse la purge : « ${weg.fehler} »` : `la piece reste a la corbeille apres la purge confirmee — ${stilleWort(weg)}`)
+          + ` — la piece de la recette reste dans « 🗃 Archivierte Dokumente » (id ${juge.zeile.id}, echeance ${DOK_ABLAUF}) : le tour suivant la reconnaitra a cette echeance au lieu d en deposer une seconde` };
+    }
+    MONAT_OFFEN = true;
     return { versucht: true, archiviert: true, gereinigt: true, id: juge.zeile.id };
   } catch (e) {
-    return { versucht: true, gereinigt: false, grund: `nettoyage interrompu : ${(e && e.message) || e}` };
+    // Le `catch` rend ce qu il SAIT, et surtout le drapeau qui renverse le
+    // verdict. Un motif qui raconte l echec pendant que le statut reste vert
+    // est precisement la faute qu on traque : quand la piece est archivee, ce
+    // compte rendu doit faire tomber le geste en FAIL par `mitAufraeumen`, et
+    // nommer au pupitre l objet reste casse et le geste qui le repare.
+    return { versucht: true, archiviert, unklar: unklar || (!archiviert && bestaetigt),
+      gereinigt: false, ...(archivId ? { id: archivId } : {}),
+      grund: `nettoyage interrompu : ${(e && e.message) || e}`
+        + (archiviert
+          ? ` — la piece de la recette etait DEJA archivee quand l exception est tombee (echeance ${DOK_ABLAUF}${archivId ? `, id ${archivId}` : ", identifiant non releve"}) : elle est restee dans « 🗃 Archivierte Dokumente » de la Personalakte de ${maName(MA)}`
+          : bestaetigt
+            ? ` — le retrait avait ete CONFIRME mais son effet n avait pas encore ete relu : la piece de la recette (echeance ${DOK_ABLAUF}) est soit encore ACTIVE sur le dossier de ${maName(MA)}, soit deja dans « 🗃 Archivierte Dokumente » — a verifier a l ecran Dokumente & Scheine avant de conclure`
+            : " — rien n avait encore ete confirme : la piece est restee ACTIVE sur le dossier avec sa Notiz, et le geste suivant la reprend (`schon_da`)") };
   }
+}
+
+// ------------------------------------------------------------
+//  23.09.2026, CONTRE-VERIFICATION — LE VERDICT PEUT ETRE RENVERSE PAR LE
+//  NETTOYAGE, ET IL DOIT L ETRE.
+//
+//  CE QUI ETAIT ECRIT. Les trois gestes documentaires rendaient leur statut
+//  tel quel et rangeaient le compte rendu du `finally` dans `lu.aufraeumen` :
+//    `return { ...r, lu: { ...(r.lu || {}), aufraeumen: putz } };`
+//  Un nettoyage qui ARCHIVE la piece puis se voit refuser la purge (les deux
+//  portes jugent `alt.deletedAt`, donc le mois COURANT) la laisse dans la
+//  corbeille de la Personalakte d un homme reel, sans aucun chemin de retour
+//  tant que ce mois est clos — et le geste rendait PASS, le degat range dans
+//  un champ que personne ne lit.
+//
+//  C est mot pour mot la faute de la lecon H : un vert paye par un monde
+//  ampute. Un monde qu on n a pas su rendre est un FAIL, et le motif NOMME la
+//  piece restee la et les deux gestes qui la reparent a la main.
+//
+//  CE QUI NE RENVERSE PAS LE VERDICT : le nettoyage non tente, ou interrompu
+//  AVANT d archiver. La piece reste alors ACTIVE sur le dossier avec sa Notiz,
+//  le geste suivant la reprend (`schon_da`) et `verwaltung-dokument-endgueltig`
+//  la purge des que la purge marche. C est une imperfection qui se rattrape
+//  toute seule ; l autre, non.
+// ------------------------------------------------------------
+function mitAufraeumen(r, putz) {
+  const lu = { ...((r && r.lu) || {}), aufraeumen: putz };
+  if (putz && putz.archiviert === true && putz.gereinigt !== true) {
+    return { statut: "FAIL", lu,
+      grund: (r && r.grund ? `${r.grund} — ET LE MONDE N EST PAS RENDU : ` : "LE MONDE N EST PAS RENDU : ")
+        + "le nettoyage a ARCHIVE la piece de la recette"
+        + (putz.id ? ` (id ${putz.id}, echeance ${DOK_ABLAUF})` : "")
+        + ` puis n a pas pu la purger — ${putz.grund || "sans motif"}. Elle dort dans « 🗃 Archivierte Dokumente » de la Personalakte de ${maName(MA)}, `
+        + "et les deux portes de retour (`dokumentWiederherstellen`, `dokumentEndgueltigLoeschen`) jugent le mois du RETRAIT, c est-a-dire le mois courant : tant qu il est clos, aucune ne l en sort. "
+        + "A LA MAIN, DANS CET ORDRE : la chefin (ou master, ou lohn — domaine `abschluss` de src/lib/roles.js) rouvre le mois sur Lohn > Monatsabschluss, motif obligatoire ; "
+        + "puis la Verwaltung ouvre « Dokumente & Scheine », choisit " + maName(MA) + ", deplie « 🗃 Archivierte Dokumente » et joue « 🗑 Endgültig löschen » sur cette ligne."
+        + (r && r.statut && r.statut !== "FAIL" ? ` (Le geste lui-meme avait mesure « ${r.statut} » ; il ne peut pas rester vert au prix d une piece abandonnee.)` : "") };
+  }
+  // 23.09.2026 — ET LE DOUTE NE RESTE PAS VERT NON PLUS. Quand le retrait a
+  // ete confirme mais que son effet n a pas pu etre relu, on ne SAIT pas si
+  // la piece est encore sur le dossier ou deja a la corbeille. Affirmer l un
+  // ou l autre serait inventer ; garder le vert serait payer un monde qu on
+  // n a pas verifie. Le motif dit exactement ce qu on ignore et ou regarder.
+  if (putz && putz.unklar === true && putz.gereinigt !== true) {
+    return { statut: "FAIL", lu,
+      grund: (r && r.grund ? `${r.grund} — ET LE MONDE N EST PAS VERIFIE : ` : "LE MONDE N EST PAS VERIFIE : ")
+        + `le nettoyage a confirme le retrait de la piece de la recette (echeance ${DOK_ABLAUF}) et n a pas pu en relire l effet — ${putz.grund || "sans motif"}. `
+        + `Elle est soit encore ACTIVE sur le dossier de ${maName(MA)}, soit dans « 🗃 Archivierte Dokumente » sans avoir ete purgee. `
+        + "A LA MAIN : la Verwaltung ouvre « Dokumente & Scheine », choisit " + maName(MA) + `, cherche la ligne d echeance ${DOK_ABLAUF} dans la liste active PUIS dans « 🗃 Archivierte Dokumente », et la purge si elle y dort.`
+        + (r && r.statut && r.statut !== "FAIL" ? ` (Le geste lui-meme avait mesure « ${r.statut} » ; un monde non verifie ne se rend pas vert.)` : "") };
+  }
+  return { ...r, lu };
+}
+
+/** Le nom d un type sans son pictogramme : la corbeille ecrit « 🗃 <nom> », la
+ *  liste active « 📄 <nom> » ou « 🔒 <nom> », le registre « 📄 <nom> ». Le nom
+ *  lui-meme est une donnee de la maison, pas un mot traduit : c est lui qu on
+ *  compare. */
+const reinTyp = (s) => String(s || "").replace(/^\s*(?:🗃|📄|🔒)\s*/, "").trim();
+
+/** LA CORROBORATION DU TYPE, AVANT DE TOUCHER UNE PIECE D UN TOUR PRECEDENT.
+ *
+ *  23.09.2026, contre-verification. `archivUnsere` reconnait la piece d hier a
+ *  son ECHEANCE SEULE — la corbeille n affiche pas la Notiz. Une echeance
+ *  n est pas une identite : le jour ou une piece du monde joue porte la meme,
+ *  le « ↩ Wiederherstellen » rendrait a la vie un document qu un humain avait
+ *  deliberement retire (et rouvrirait la planifiabilite d un mois dont la paie
+ *  est arretee), et le « 🗑 Endgültig löschen » le DETRUIRAIT POUR TOUJOURS
+ *  (Art. 17 : le fichier et son nom quittent la Personalakte). Une ligne
+ *  unique ne prouve rien de plus qu une date.
+ *
+ *  On exige donc un SECOND FAIT, lu au registre 🗂️ du meme ecran : le type de
+ *  la ligne doit etre un de ceux que la recette a le droit de deposer (ni
+ *  Pflicht, ni Voraussetzung de fonction, ni medical — `dokumentSicherstellen`
+ *  ne choisit que dans cette liste). Un type hors de cette liste n a pas pu
+ *  venir de nous. Un registre illisible vaut un REFUS, jamais un
+ *  laissez-passer : ce sont des boutons de retour et de purge. */
+async function typKorroboriert(page, zeile) {
+  const register = await dokumentTypenRegister(page);
+  if (!register) return { ok: false,
+    grund: "le registre des Dokumenttypen (section « 🗂️ ») ne se lit pas : le TYPE de la piece archivee ne peut pas etre corrobore, et son echeance seule ne suffit pas pour cliquer un retour ou une purge — aucun bouton ne sera clique" };
+  const erlaubt = register.filter((t) => t.id && !t.pflicht && !t.funktionen && !t.medizinisch).map((t) => reinTyp(t.text));
+  const typ = reinTyp(zeile && zeile.typ);
+  if (!typ) return { ok: false,
+    grund: `la ligne archivee (id ${zeile && zeile.id}) ne porte pas de type lisible (.kf-item-t) : rien ne corrobore l echeance, aucun bouton ne sera clique` };
+  if (!erlaubt.includes(typ)) return { ok: false,
+    grund: `la piece archivee (id ${zeile.id}) porte l echeance de la recette (${DOK_ABLAUF}) mais son type est « ${typ} », qui n est PAS un des types que la recette a le droit de deposer `
+      + `(${erlaubt.length ? erlaubt.join(" · ") : "aucun type inoffensif au registre"}) : elle ne vient pas de nous — ou son type est devenu Pflicht depuis. `
+      + "On ne rend pas a la vie, et on ne detruit surtout pas, une piece du monde joue sur la foi d une date. Aucun bouton n a ete clique." };
+  return { ok: true, typ };
 }
 
 // ------------------------------------------------------------
@@ -759,6 +1250,19 @@ const schulungZeilen = (page) => page.evaluate(() => {
     }),
   };
 });
+
+/** NOTRE ligne au tableau, ou `null` — sans jamais jeter.
+ *  23.09.2026 : `schulungZeilen` rend `null` quand la section 🎓 manque et
+ *  `{ zeilen: null }` quand le tableau n est pas monte. Deriver
+ *  `(await schulungZeilen(page)).zeilen.find(...)` faisait donc remonter un
+ *  TypeError — et il le faisait justement dans les branches qui etaient en
+ *  train d ECRIRE un motif d echec, si bien que le rouge partait sans sa
+ *  raison. Un degat qu on ne nomme pas est pire qu un rouge. */
+const unsereSchulung = async (page) => {
+  let t = null;
+  try { t = await schulungZeilen(page); } catch { t = null; }
+  return t && t.zeilen ? t.zeilen.find((z) => z.thema.includes(SCHULUNG_THEMA)) || null : null;
+};
 
 /** La corbeille des formations, ouverte et lue par IDENTIFIANT.
  *  `null` = la SECTION manque : une mesure qu on n a pas, pas un monde vide. */
@@ -803,7 +1307,7 @@ const schulungAktion = (page, thema, zeichen) => page.evaluate(({ thema, zeichen
  *  au Papierkorb (la porte DEMENAGE, elle ne detruit pas) : aucun ecran ne
  *  purge une Schulung, et c est dit dans le rapport de l appelant. */
 async function schulungEntfernen(page, grund) {
-  const vorToasts = await toastsLesen(page);
+  const vorToasts = await toastWache(page);
   const k = await schulungAktion(page, SCHULUNG_THEMA, "🗑");
   if (!k.ok) return { ok: false, grund: k.grund };
   const b = await frageBestaetigen(page, grund);
@@ -817,10 +1321,10 @@ async function schulungEntfernen(page, grund) {
     const da = [...tbl.querySelectorAll("tbody tr")]
       .some((x) => n(x.children[0] ? x.children[0].innerText : "").includes(thema));
     return da ? null : { weg: true };
-  }, SCHULUNG_THEMA, 25, vorToasts);
+  }, SCHULUNG_THEMA, WIRKUNG_S, vorToasts);
   if (!weg.r) return { ok: false,
     grund: weg.fehler ? `la porte refuse le retrait : « ${weg.fehler} »`
-      : "la formation ne quitte pas le tableau apres le 🗑 confirme" };
+      : `la formation ne quitte pas le tableau apres le 🗑 confirme — ${stilleWort(weg)}` };
   return { ok: true, boite: b.boite };
 }
 
@@ -831,7 +1335,7 @@ async function schulungSicherstellen(page, o) {
     const sec = [...document.querySelectorAll("section.sec")]
       .find((s) => n((s.querySelector(".sec-n") || {}).innerText) === "🎓");
     return sec ? { pret: true } : null;
-  }, null, 20);
+  }, null, SEKTION_S);
   if (!vorher) return { ok: false, grund: "aucune section « 🎓 » (Ausbildung & Schulungen) sur l ecran" };
   // Meme precaution qu au dossier, et dans SA section : un formulaire reste
   // ouvert cacherait le bouton « ＋ Schulung » de l en-tete.
@@ -893,7 +1397,7 @@ async function schulungSicherstellen(page, o) {
   if (!gefuellt.ok) return { ok: false, grund: gefuellt.grund, diag: gefuellt };
   await warten(400);
 
-  const vorToasts = await toastsLesen(page);
+  const vorToasts = await toastWache(page);
   const gespeichert = await page.evaluate(() => {
     const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
     const sec = [...document.querySelectorAll("section.sec")]
@@ -913,10 +1417,10 @@ async function schulungSicherstellen(page, o) {
     if (!tbl) return null;
     const tr = [...tbl.querySelectorAll("tbody tr")].find((x) => n(x.children[0] ? x.children[0].innerText : "").includes(t));
     return tr ? { text: n(tr.innerText).slice(0, 240) } : null;
-  }, SCHULUNG_THEMA, 25, vorToasts);
+  }, SCHULUNG_THEMA, WIRKUNG_S, vorToasts);
   if (!erschienen.r) return { ok: false,
     grund: erschienen.fehler ? `la porte refuse la creation : « ${erschienen.fehler} »`
-      : "la formation deposee ne reparait pas dans le tableau en 25 s",
+      : `la formation deposee ne reparait pas dans le tableau — ${stilleWort(erschienen)}`,
     toasts: erschienen.toasts };
   if (o && typeof o.mesure === "function") o.mesure("be_vw2_schulung_gelegt", erschienen.r);
   return { ok: true, schon_da: false, mitarbeiter: gefuellt.mitarbeiter, zeile: erschienen.r.text };
@@ -997,6 +1501,7 @@ export const GESTE = {
   //  seule reste un PASS.
   // ------------------------------------------------------------
   "verwaltung-radare-dokumente": async (page, o) => {
+    await ruheVorGeste(page);
     const wo = await zuDokumente(page, o);
     if (!wo.ok) return { statut: "BLOCKED", grund: `ecran « Dokumente & Scheine » non atteint : ${wo.grund}` };
     const radare = await abwarten(page, () => {
@@ -1028,8 +1533,10 @@ export const GESTE = {
         })),
       });
       return { nicht_planbar: lire(sperr), laeuft_ab: lire(ablauf) };
-    }, null, 25);
-    if (!radare) return { statut: "BLOCKED", grund: "les deux sections de radar (.sec-n « 🚫 » et « ⏳ ») ne se rendent pas en 25 s sur l ecran Dokumente & Scheine" };
+    }, null, SEKTION_S);
+    if (!radare) return { statut: "BLOCKED",
+      grund: `les deux sections de radar (.sec-n « 🚫 » et « ⏳ ») ne se rendent pas en ${SEKTION_S} s sur l ecran Dokumente & Scheine`
+        + (await nochSkelett(page) ? " — le squelette .skel-lade est ENCORE la : le morceau a la demande n avait pas fini d arriver" : "") };
 
     const alle = [...radare.nicht_planbar.zeilen, ...radare.laeuft_ab.zeilen];
     const cible = alle.find((z) => z.klickbar && z.person);
@@ -1120,6 +1627,7 @@ export const GESTE = {
   //  un `finally` : un echec en cours de route ne laisse rien derriere lui.
   // ------------------------------------------------------------
   "verwaltung-dokument-pruefen": async (page, o) => {
+    await ruheVorGeste(page);
     let gelegt = null;
     const lauf = async () => {
       const wo = await zuDokumente(page, o);
@@ -1136,8 +1644,53 @@ export const GESTE = {
 
       const etappen = [{ wann: "depose", chip: anfang.pruef_klasse, text: anfang.pruef_text, knoepfe: anfang.knoepfe }];
 
+      // ------------------------------------------------------------
+      //  ETAPE 0 — REMETTRE LA PIECE A « ✓ geprüft » AVANT DE JOUER.
+      //
+      //  17.09.2026, DEFAUT DE REJEU MESURE. Le JSX n offre QUE les etats que
+      //  la piece n a pas (VerwaltungBereich.jsx l.930-932 : trois boutons,
+      //  chacun sous `pr !== <son etat>`). Quand un tour precedent s est
+      //  arrete apres ① — c est exactement ce qui est arrive au second tour,
+      //  le « ✕ » n ayant pas eu le temps d etre relu — la piece reste
+      //  « unklar », le bouton « ? » n est PLUS offert, et l etape ① du tour
+      //  suivant rendait BLOCKED « le bouton « ? unklar » ne se trouve pas ».
+      //  Un rouge d instrument, sur une porte qui marche.
+      //  On repart donc d un etat CONNU. « ✓ geprüft » ne demande aucun motif
+      //  (ancre : `const pruefen = async (d, status)` puis son garde
+      //  `if (status !== "geprueft")` — seule la mise en doute ouvre la boite
+      //  a motif Pflicht) et c est l etat qui offre
+      //  les deux autres boutons. Si « ✓ » n est pas offert, la piece est deja
+      //  geprüft : il n y a rien a faire.
+      // ------------------------------------------------------------
+      let etappe0 = null;
+      if ((anfang.knoepfe || []).some((t) => t.startsWith("✓"))) {
+        const m0 = await toastWache(page);
+        const k0 = await pruefKlick(page, DOK_MARKE, "✓");
+        if (!k0.ok) return { statut: "BLOCKED", lu: { etappen },
+          grund: `la piece n est pas « geprüft » et le bouton « ✓ geprüft » ne se trouve pas pour l y ramener : ${k0.grund}` };
+        const r0 = await abwartenMitToast(page, (m) => {
+          const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+          const sec = [...document.querySelectorAll("section.sec")]
+            .find((s) => n((s.querySelector(".sec-n") || {}).innerText) === "🗄️");
+          const it = sec && [...sec.querySelectorAll(".kf-liste .kf-item")]
+            .filter((x) => !x.closest("[data-testid=funktions-lage]") && !x.closest("details"))
+            .find((x) => n(x.innerText).includes(m));
+          if (!it) return null;
+          const pz = [...it.querySelectorAll(".kf-item-z")].find((z) => z.querySelector("span.no-print button.linkbtn"));
+          const chip = pz ? pz.querySelector(".kf-chip") : null;
+          const knoepfe = pz ? [...pz.querySelectorAll("span.no-print button.linkbtn")].map((b) => n(b.innerText)) : [];
+          return chip && /gruen/.test(chip.className) ? { chip: chip.className, knoepfe } : null;
+        }, DOK_MARKE, WIRKUNG_S, m0);
+        if (!r0.r) return { statut: r0.fehler ? "BLOCKED" : "FAIL", lu: { etappen, toasts: r0.toasts },
+          grund: r0.fehler
+            ? `la porte refuse de ramener la piece a « geprüft » avant de jouer : « ${r0.fehler} »`
+            : `la piece ne revient pas a « ✓ geprüft » : le geste ne peut pas partir d un etat connu — ${stilleWort(r0)}` };
+        etappe0 = { wann: "remise a geprueft (etat de depart)", chip: r0.r.chip, knoepfe: r0.r.knoepfe };
+        etappen.push(etappe0);
+      }
+
       // ① « ? unklar » — motif obligatoire.
-      const v1 = await toastsLesen(page);
+      const v1 = await toastWache(page);
       const k1 = await pruefKlick(page, DOK_MARKE, "?");
       if (!k1.ok) return { statut: "BLOCKED", lu: { etappen }, grund: `le bouton « ? unklar » ne se trouve pas : ${k1.grund}` };
       const b1 = await frageBestaetigen(page, `${GRUND} · unklar`);
@@ -1159,19 +1712,19 @@ export const GESTE = {
           ? { chip: chip ? chip.className : null, text: chip ? n(chip.innerText).slice(0, 120) : null,
             knoepfe, motiv: n(it.innerText).includes("VT2609 · bloc BE") ? "relu sous la ligne" : "absent" }
           : null;
-      }, DOK_MARKE, 20, v1);
+      }, DOK_MARKE, WIRKUNG_S, v1);
       if (!nach1.r) {
         if (nach1.fehler) return { statut: "BLOCKED", lu: { etappen, toasts: nach1.toasts },
           grund: `la porte refuse le controle « unklar » : « ${nach1.fehler} »` };
         return { statut: "FAIL", lu: { etappen, toasts: nach1.toasts },
-          grund: "apres « ? unklar » l ecran offre toujours le bouton « ? » et aucune erreur n a ete dite : le controle n a pas ete pose" };
+          grund: `apres « ? unklar » l ecran offre toujours le bouton « ? » : le controle n a pas ete pose — ${stilleWort(nach1)}` };
       }
       if (!/rot/.test(nach1.r.chip || "")) return { statut: "FAIL", lu: { etappen, nach1: nach1.r },
         grund: `la pastille de controle devrait passer « rot » apres « unklar » ; elle porte « ${nach1.r.chip} »` };
       etappen.push({ wann: "unklar", chip: nach1.r.chip, text: nach1.r.text, knoepfe: nach1.r.knoepfe, motiv: nach1.r.motiv, boite: b1.boite });
 
       // ② « ✕ ungültig » — motif obligatoire, et le bouton « ? » revient.
-      const v2 = await toastsLesen(page);
+      const v2 = await toastWache(page);
       const k2 = await pruefKlick(page, DOK_MARKE, "✕");
       if (!k2.ok) return { statut: "BLOCKED", lu: { etappen }, grund: `le bouton « ✕ ungültig » ne se trouve pas : ${k2.grund}` };
       const b2 = await frageBestaetigen(page, `${GRUND} · ungueltig`);
@@ -1191,19 +1744,19 @@ export const GESTE = {
         return knoepfe.length && !knoepfe.some((t) => t.startsWith("✕"))
           ? { chip: chip ? chip.className : null, text: chip ? n(chip.innerText).slice(0, 120) : null, knoepfe }
           : null;
-      }, DOK_MARKE, 20, v2);
+      }, DOK_MARKE, WIRKUNG_S, v2);
       if (!nach2.r) {
         if (nach2.fehler) return { statut: "BLOCKED", lu: { etappen, toasts: nach2.toasts },
           grund: `la porte refuse le controle « ungültig » : « ${nach2.fehler} »` };
         return { statut: "FAIL", lu: { etappen, toasts: nach2.toasts },
-          grund: "apres « ✕ ungültig » l ecran offre toujours le bouton « ✕ » et aucune erreur n a ete dite : le controle n a pas ete pose" };
+          grund: `apres « ✕ ungültig » l ecran offre toujours le bouton « ✕ » : le controle n a pas ete pose — ${stilleWort(nach2)}` };
       }
       if (!/rot/.test(nach2.r.chip || "")) return { statut: "FAIL", lu: { etappen, nach2: nach2.r },
         grund: `la pastille de controle devrait rester « rot » apres « ungültig » ; elle porte « ${nach2.r.chip} »` };
       etappen.push({ wann: "ungueltig", chip: nach2.r.chip, text: nach2.r.text, knoepfe: nach2.r.knoepfe, boite: b2.boite });
 
       // ③ « ✓ geprüft » — sans boite (la fiche : seul un statut douteux exige un motif).
-      const v3 = await toastsLesen(page);
+      const v3 = await toastWache(page);
       const k3 = await pruefKlick(page, DOK_MARKE, "✓");
       if (!k3.ok) return { statut: "BLOCKED", lu: { etappen }, grund: `le bouton « ✓ geprüft » ne se trouve pas : ${k3.grund}` };
       const nach3 = await abwartenMitToast(page, (m) => {
@@ -1220,13 +1773,13 @@ export const GESTE = {
         return chip && /gruen/.test(chip.className)
           ? { chip: chip.className, text: n(chip.innerText).slice(0, 140), knoepfe }
           : null;
-      }, DOK_MARKE, 20, v3);
+      }, DOK_MARKE, WIRKUNG_S, v3);
       if (!nach3.r) {
         if (nach3.fehler) return { statut: "BLOCKED", lu: { etappen, toasts: nach3.toasts },
           grund: `la porte refuse le controle « geprüft » : « ${nach3.fehler} »` };
         const jetzt = await unsere();
         return { statut: "FAIL", lu: { etappen, jetzt, toasts: nach3.toasts },
-          grund: "apres « ✓ geprüft » la pastille de controle ne passe pas « gruen »" };
+          grund: `apres « ✓ geprüft » la pastille de controle ne passe pas « gruen » — ${stilleWort(nach3)}` };
       }
       etappen.push({ wann: "geprueft", chip: nach3.r.chip, text: nach3.r.text, knoepfe: nach3.r.knoepfe });
 
@@ -1244,7 +1797,9 @@ export const GESTE = {
     let r, putz = null;
     try { r = await lauf(); }
     finally { putz = await dokumentAufraeumen(page, gelegt); }
-    return { ...r, lu: { ...(r.lu || {}), aufraeumen: putz } };
+    // 23.09.2026 — le verdict passe par `mitAufraeumen` : une piece archivee
+    // par le nettoyage et non purgee renverse le statut (lecon H).
+    return mitAufraeumen(r, putz);
   },
 
   // ------------------------------------------------------------
@@ -1257,13 +1812,69 @@ export const GESTE = {
   //  neuf, dont la ligne porte le type que la recette vient de deposer. Sans
   //  cela, « celui qui n etait pas la avant » finirait par designer une piece
   //  de la campagne — et ce sont les boutons de purge qu on lui appliquerait.
-  //  La piece est purgee dans un `finally` : le geste ne laisse rien.
+  //  17.09.2026 — ET LE GESTE COMMENCE PAR CHERCHER SA PIECE D HIER. Le mois du
+  //  retrait est le mois COURANT (`deletedAt`), et il est clos sur ce staging :
+  //  le ↩ du second tour a ete refuse, la piece est restee a la corbeille. On
+  //  la RECONNAIT (par son echeance, voir `archivUnsere`) et on joue le retour
+  //  SUR ELLE, au lieu d en archiver une seconde qu on ne pourrait pas rendre
+  //  non plus. Si le retour est encore refuse, le geste rend BLOCKED sans avoir
+  //  rien depose ni rien archive, et nomme le profil qui rouvre le mois.
   // ------------------------------------------------------------
   "verwaltung-dokument-entfernen-retour": async (page, o) => {
-    let gelegt = null;
+    await ruheVorGeste(page);
+    let gelegt = null, ausTourVorher = null;
     const lauf = async () => {
       const wo = await zuDokumente(page, o);
       if (!wo.ok) return { statut: "BLOCKED", grund: `ecran « Dokumente & Scheine » non atteint : ${wo.grund}` };
+      const dossier = await dossierOeffnen(page);
+      if (!dossier.ok) return { statut: "BLOCKED", grund: `precondition : ${dossier.grund}` };
+
+      // ① LA PIECE DU TOUR PRECEDENT, D ABORD. Le second tour a archive notre
+      //    document puis s est vu refuser le ↩ : il est reste a la corbeille.
+      //    On ne depose PAS une seconde piece par-dessus — on joue le retour
+      //    sur celle-la, et c est elle qui nous apprend si le mois est ouvert.
+      const jugeAlt = einzigeUnsere(await archivUnsere(page, ABLAUF_ZIFFERN));
+      if (jugeAlt.grund) return { statut: "BLOCKED", lu: { treffer: jugeAlt.treffer || null }, grund: jugeAlt.grund };
+      if (jugeAlt.zeile) {
+        const z = jugeAlt.zeile;
+        // 23.09.2026 — UNE ECHEANCE N EST PAS UNE IDENTITE. Rendre a la vie une
+        // piece qu un humain avait retiree rouvre la planifiabilite du mois de
+        // son retrait : on exige le second fait (le type) avant de cliquer.
+        const korro = await typKorroboriert(page, z);
+        if (!korro.ok) return { statut: "BLOCKED", lu: { gestrandet: z }, grund: korro.grund };
+        if (!z.zurueck) return { statut: "BLOCKED", lu: { gestrandet: z },
+          grund: `une piece de la recette (echeance ${DOK_ABLAUF}) dort dans « 🗃 Archivierte Dokumente » et aucun bouton [data-testid="dok-zurueck-${z.id}"] ne se rend : le RueckwegKnopf n apparait que pour VERWALTUNG_RUECKWEG_ROLLEN (master, chefin, verwaltung, lus sur verlaufAkteur().rolle, VerwaltungBereich.jsx l.962). Sans lui, ni retour ni purge : on ne depose rien de plus.` };
+        const m0 = await toastWache(page);
+        const k0 = await archivKnopfKlick(page, `dok-zurueck-${z.id}`);
+        if (!k0.ok) return { statut: "BLOCKED", lu: { gestrandet: z }, grund: k0.grund };
+        const b0 = await frageBestaetigen(page, `${GRUND} · Rueckweg der Probe vom Vortag`);
+        if (!b0.valide) return { statut: "BLOCKED", lu: { gestrandet: z, boite: b0 },
+          grund: `la boite « Dokument wiederherstellen » ne s est pas validee : ${b0.grund}` };
+        const heim = await abwartenMitToast(page, (id) => {
+          const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+          const sec = [...document.querySelectorAll("section.sec")]
+            .find((s) => n((s.querySelector(".sec-n") || {}).innerText) === "🗄️");
+          if (!sec) return null;
+          const det = sec.querySelector("details.vw-archiv");
+          if (det) det.open = true;
+          return det && det.querySelector(`.kf-item[data-archiv="${id}"]`) ? null : { zurueck: true };
+        }, z.id, WIRKUNG_S, m0);
+        if (!heim.r) {
+          if (heim.fehler) {
+            MONAT_OFFEN = false; MONAT_WORT = heim.fehler;
+            return { statut: "BLOCKED", lu: { gestrandet: z, boite: b0.boite, toasts: heim.toasts },
+              grund: monatGeschlossenWort(heim.fehler, await monatDerPage(page), "dokumentWiederherstellen (src/modules/verwaltung/repository.js l.892-900)")
+                + ` La piece de la recette (id ${z.id}) reste ou elle est ; RIEN de neuf n a ete depose ni archive par ce tour.` };
+          }
+          return { statut: "FAIL", lu: { gestrandet: z, boite: b0.boite, toasts: heim.toasts },
+            grund: `« ↩ Wiederherstellen » confirme sur la piece du tour precedent (id ${z.id}) : elle ne quitte pas la corbeille et la porte n a rien dit — ${stilleWort(heim)}` };
+        }
+        MONAT_OFFEN = true;
+        ausTourVorher = { id: z.id, typ: z.typ, boite: b0.boite,
+          wie: "la moitie « retirer » avait ete jouee au tour precedent ; son ↩ y avait ete refuse par le mois clos. Le mois est ouvert : on l a rendue, puis on rejoue le cycle entier sur elle." };
+        await warten(800);
+      }
+
       gelegt = await dokumentSicherstellen(page, o);
       if (!gelegt.ok) return { statut: "BLOCKED", grund: `precondition : ${gelegt.grund}` };
 
@@ -1271,7 +1882,7 @@ export const GESTE = {
       if (!archivVorher) return { statut: "BLOCKED",
         grund: "la corbeille « 🗃 Archivierte Dokumente » ne se lit pas (section 🗄️ absente) : sans l etat d avant, l identifiant neuf n est pas identifiable et aucun bouton ne sera clique" };
 
-      const v1 = await toastsLesen(page);
+      const v1 = await toastWache(page);
       const k = await dokEntfernenKlick(page, DOK_MARKE);
       if (!k.ok) return { statut: "BLOCKED", grund: `le bouton 🗑 de la ligne ne se trouve pas : ${k.grund}` };
       const boite = await frageBestaetigen(page, null);
@@ -1298,12 +1909,12 @@ export const GESTE = {
           zurueck: !!document.querySelector(`[data-testid="dok-zurueck-${x.getAttribute("data-archiv")}"]`),
           endgueltig: !!document.querySelector(`[data-testid="dok-endgueltig-${x.getAttribute("data-archiv")}"]`),
         })) };
-      }, { alt: archivVorher.ids, m: DOK_MARKE }, 25, v1);
+      }, { alt: archivVorher.ids, m: DOK_MARKE }, WIRKUNG_S, v1);
       if (!nachEntfernen.r) {
         if (nachEntfernen.fehler) return { statut: "BLOCKED", lu: { archiv_vorher: archivVorher.ids, toasts: nachEntfernen.toasts },
           grund: `la porte refuse le retrait : « ${nachEntfernen.fehler} »` };
         return { statut: "FAIL", lu: { archiv_vorher: archivVorher.ids, toasts: nachEntfernen.toasts },
-          grund: "apres le 🗑 confirme, la piece ne quitte pas la liste active ou n entre pas dans « 🗃 Archivierte Dokumente », et aucune erreur n a ete dite" };
+          grund: `apres le 🗑 confirme, la piece ne quitte pas la liste active ou n entre pas dans « 🗃 Archivierte Dokumente » — ${stilleWort(nachEntfernen)}` };
       }
       const juge = einzigeNeueZeile(nachEntfernen.r.neu, gelegt.typ, "la piece retiree");
       if (!juge.ok) return { statut: "BLOCKED", lu: { archiv_vorher: archivVorher.ids, neu: nachEntfernen.r.neu },
@@ -1313,7 +1924,7 @@ export const GESTE = {
         grund: `la piece est bien archivee (id ${archiviert.id}) mais aucun bouton [data-testid="dok-zurueck-${archiviert.id}"] ne se rend : RueckwegKnopf n apparait que pour VERWALTUNG_RUECKWEG_ROLLEN (master, chefin, verwaltung), lus sur verlaufAkteur().rolle` };
 
       // EFFET ②: le retour, avec son motif.
-      const v2 = await toastsLesen(page);
+      const v2 = await toastWache(page);
       const kz = await archivKnopfKlick(page, `dok-zurueck-${archiviert.id}`);
       if (!kz.ok) return { statut: "BLOCKED", lu: { archiviert }, grund: kz.grund };
       const boite2 = await frageBestaetigen(page, `${GRUND} · Rueckweg Dokument`);
@@ -1331,20 +1942,29 @@ export const GESTE = {
         if (det) det.open = true;
         const nochImKorb = !!(det && det.querySelector(`.kf-item[data-archiv="${id}"]`));
         return it && !nochImKorb ? { aktiv_text: n(it.innerText).slice(0, 240), noch_im_korb: nochImKorb } : null;
-      }, { m: DOK_MARKE, id: archiviert.id }, 25, v2);
+      }, { m: DOK_MARKE, id: archiviert.id }, WIRKUNG_S, v2);
       if (!zurueck.r) {
-        // Le mois du retrait peut etre clos : `dokumentWiederherstellen`
-        // (repository.js l.882) appelle `monatsWache(alt.deletedAt)`. C est un
-        // refus LEGITIME, il se lit dans le toast, et il rend BLOCKED.
-        if (zurueck.fehler) return { statut: "BLOCKED", lu: { archiviert, toasts: zurueck.toasts },
-          grund: `la porte refuse le retour : « ${zurueck.fehler} »` };
+        // Le mois du RETRAIT — c est-a-dire le mois COURANT — peut etre clos :
+        // `dokumentWiederherstellen` (repository.js l.892-900) appelle
+        // `monatsWache(alt.deletedAt)`. Refus LEGITIME de la porte : BLOCKED,
+        // cite mot pour mot, avec le profil et le geste qui le levent. La piece
+        // reste a la corbeille ; le tour suivant la reconnait a son echeance
+        // (voir `archivUnsere`) au lieu d en deposer une seconde.
+        if (zurueck.fehler) {
+          MONAT_OFFEN = false; MONAT_WORT = zurueck.fehler;
+          return { statut: "BLOCKED", lu: { archiviert, toasts: zurueck.toasts, bleibt_im_korb: archiviert.id },
+            grund: monatGeschlossenWort(zurueck.fehler, await monatDerPage(page), "dokumentWiederherstellen (src/modules/verwaltung/repository.js l.892-900)")
+              + ` La piece (id ${archiviert.id}, echeance ${DOK_ABLAUF}) reste dans « 🗃 Archivierte Dokumente » : le prochain tour la rendra au lieu d en deposer une autre.` };
+        }
         return { statut: "FAIL", lu: { archiviert, toasts: zurueck.toasts },
-          grund: "apres « ↩ Wiederherstellen » confirme, la piece ne revient pas dans la liste active (ou reste dans la corbeille), et aucune erreur n a ete dite" };
+          grund: `apres « ↩ Wiederherstellen » confirme, la piece ne revient pas dans la liste active (ou reste dans la corbeille) — ${stilleWort(zurueck)}` };
       }
+      MONAT_OFFEN = true;
       return { statut: "PASS", lu: {
         mitarbeiter: maName(MA), dokument_id: archiviert.id, dokument_typ: gelegt.typ,
+        ...(ausTourVorher ? { aus_tour_vorher: ausTourVorher } : {}),
         entfernt: { boite: boite.boite, archiv_text: archiviert.text },
-        zurueck: { boite: boite2.boite, aktiv_text: zurueck.r.aktiv_text },
+        zurueck: { boite: boite2.boite, aktiv_text: zurueck.r.aktiv_text, nach_s: zurueck.nach_s },
         hinweis: "les traces dokument_entfernt / dokument_wiederhergestellt et la cloche « dispo:verwaltung » ne sont pas relues au Verlauf par cette recette",
       } };
     };
@@ -1352,7 +1972,9 @@ export const GESTE = {
     let r, putz = null;
     try { r = await lauf(); }
     finally { putz = await dokumentAufraeumen(page, gelegt); }
-    return { ...r, lu: { ...(r.lu || {}), aufraeumen: putz } };
+    // 23.09.2026 — le verdict passe par `mitAufraeumen` : une piece archivee
+    // par le nettoyage et non purgee renverse le statut (lecon H).
+    return mitAufraeumen(r, putz);
   },
 
   // ------------------------------------------------------------
@@ -1371,19 +1993,92 @@ export const GESTE = {
   //  l ecran PENDANT le geste, et il est nomme comme tel.
   // ------------------------------------------------------------
   "verwaltung-dokument-endgueltig": async (page, o) => {
+    await ruheVorGeste(page);
     let gelegt = null;
     const lauf = async () => {
       const wo = await zuDokumente(page, o);
       if (!wo.ok) return { statut: "BLOCKED", grund: `ecran « Dokumente & Scheine » non atteint : ${wo.grund}` };
+      const dossier = await dossierOeffnen(page);
+      if (!dossier.ok) return { statut: "BLOCKED", grund: `precondition : ${dossier.grund}` };
+
+      // ① LA PIECE DEJA A LA CORBEILLE, D ABORD.
+      //    La fiche exige que la piece soit DEJA archivee (« Erst entfernen,
+      //    dann endgültig löschen ») : c est une precondition, pas la fonction.
+      //    Quand un tour precedent l a archivee et n a pas pu la purger, cette
+      //    precondition est DEJA POSEE — on purge celle-la. Archiver une
+      //    seconde piece pour se donner la meme precondition ferait deux
+      //    orphelines au lieu d une (« rejouer ne duplique pas »).
+      const jugeAlt = einzigeUnsere(await archivUnsere(page, ABLAUF_ZIFFERN));
+      if (jugeAlt.grund) return { statut: "BLOCKED", lu: { treffer: jugeAlt.treffer || null }, grund: jugeAlt.grund };
+      if (jugeAlt.zeile) {
+        const z = jugeAlt.zeile;
+        // 23.09.2026 — CE BOUTON-LA DETRUIT POUR TOUJOURS (Art. 17 : le fichier
+        // et son nom quittent la Personalakte). L echeance seule ne peut pas
+        // designer sa cible : le type doit corroborer, sinon rien n est clique.
+        const korro = await typKorroboriert(page, z);
+        if (!korro.ok) return { statut: "BLOCKED", lu: { gestrandet: z }, grund: korro.grund };
+        if (!z.endgueltig) return { statut: "BLOCKED", lu: { gestrandet: z },
+          grund: `la piece de la recette (id ${z.id}, echeance ${DOK_ABLAUF}) est bien a la corbeille mais aucun bouton [data-testid="dok-endgueltig-${z.id}"] ne se rend : le RueckwegKnopf de purge n apparait que pour VERWALTUNG_RUECKWEG_ROLLEN (master, chefin, verwaltung), lus sur verlaufAkteur().rolle (VerwaltungBereich.jsx l.980)` };
+        const m0 = await toastWache(page);
+        const k0 = await archivKnopfKlick(page, `dok-endgueltig-${z.id}`);
+        if (!k0.ok) return { statut: "BLOCKED", lu: { gestrandet: z }, grund: k0.grund };
+        const b0 = await frageBestaetigen(page, `${GRUND} · Art. 17 DSGVO`);
+        if (!b0.valide) return { statut: "BLOCKED", lu: { gestrandet: z, boite: b0 },
+          grund: `la boite « Dokument endgültig löschen » ne s est pas validee : ${b0.grund}` };
+        const weg0 = await abwartenMitToast(page, ({ m, id }) => {
+          const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+          const sec = [...document.querySelectorAll("section.sec")]
+            .find((s) => n((s.querySelector(".sec-n") || {}).innerText) === "🗄️");
+          if (!sec) return null;
+          const det = sec.querySelector("details.vw-archiv");
+          if (det) det.open = true;
+          const imKorb = !!(det && det.querySelector(`.kf-item[data-archiv="${id}"]`));
+          const aktiv = [...sec.querySelectorAll(".kf-liste .kf-item")]
+            .filter((x) => !x.closest("[data-testid=funktions-lage]") && !x.closest("details"))
+            .some((x) => n(x.innerText).includes(m));
+          if (imKorb || aktiv) return null;
+          return { im_korb: imKorb, in_aktiver_liste: aktiv,
+            knopf_weg: !document.querySelector(`[data-testid="dok-endgueltig-${id}"]`),
+            archiv_rest: det ? [...det.querySelectorAll(".kf-item[data-archiv]")].length : 0 };
+        }, { m: DOK_MARKE, id: z.id }, WIRKUNG_S, m0);
+        if (!weg0.r) {
+          if (weg0.fehler) {
+            MONAT_OFFEN = false; MONAT_WORT = weg0.fehler;
+            return { statut: "BLOCKED", lu: { gestrandet: z, boite: b0.boite, toasts: weg0.toasts },
+              grund: monatGeschlossenWort(weg0.fehler, await monatDerPage(page), "dokumentEndgueltigLoeschen (src/modules/verwaltung/repository.js l.813-821)")
+                + ` La piece (id ${z.id}) reste a la corbeille ; RIEN de neuf n a ete depose ni archive par ce tour.` };
+          }
+          return { statut: "FAIL", lu: { gestrandet: z, boite: b0.boite, toasts: weg0.toasts },
+            grund: `« 🗑 Endgültig löschen » confirme sur la piece deja archivee (id ${z.id}) : elle est toujours lisible — ${stilleWort(weg0)}` };
+        }
+        MONAT_OFFEN = true;
+        return { statut: "PASS", lu: {
+          mitarbeiter: maName(MA), dokument_id: z.id, dokument_typ: z.typ,
+          aus_tour_vorher: { archiviert: true,
+            wie: "la precondition de la fiche (« Erst entfernen, dann endgültig löschen ») etait deja posee par le tour precedent, dont le retour avait ete refuse par le mois clos. On a purge CETTE piece-la au lieu d en archiver une seconde." },
+          boite: b0.boite,
+          nach_der_purge: weg0.r,
+          gesagt: weg0.toasts.map((x) => `${x.typ}: ${x.text}`),
+          hinweis: "la trace dokument_endgueltig_geloescht et sa promesse Art. 9 (« ni le nom du fichier ni celui du type ») ne sont PAS mesurees ici : elles se lisent a l ecran Verlauf",
+        } };
+      }
+
+      // ② PAS DE PIECE D HIER : on en depose une, on l archive, on la purge.
+      //    Le prix est nomme : si la purge est refusee (mois courant clos), la
+      //    piece reste a la corbeille — et le tour suivant la reprendra par ①.
       gelegt = await dokumentSicherstellen(page, o);
       if (!gelegt.ok) return { statut: "BLOCKED", grund: `precondition : ${gelegt.grund}` };
+      if (MONAT_OFFEN === false) return { statut: "BLOCKED", lu: { monat_wort: MONAT_WORT },
+        grund: `geste non joue : une porte de retour a deja refuse dans ce lauf en nommant le mois clos (« ${MONAT_WORT} »). `
+          + "Archiver la piece pour se donner la precondition de la purge l abandonnerait a la corbeille sans aucun chemin de retour. "
+          + "PRECONDITION : la chefin (ou master, ou lohn — ancre `abschluss: { label: \"Monatsabschluss\"` dans src/lib/roles.js) rouvre le mois sur Lohn > Monatsabschluss, en deux temps avec un motif obligatoire (ancre cote porte : `monatOeffnenSicherung`)." };
 
       // Precondition de la fiche : la piece doit DEJA etre a la corbeille.
       const archivVorher = await archivLesen(page);
       if (!archivVorher) return { statut: "BLOCKED",
         grund: "la corbeille « 🗃 Archivierte Dokumente » ne se lit pas (section 🗄️ absente) : sans l etat d avant, aucun bouton de purge ne sera clique" };
 
-      const v1 = await toastsLesen(page);
+      const v1 = await toastWache(page);
       const k = await dokEntfernenKlick(page, DOK_MARKE);
       if (!k.ok) return { statut: "BLOCKED", grund: `le 🗑 de la ligne (premier geste, obligatoire avant la purge) ne se trouve pas : ${k.grund}` };
       const boite = await frageBestaetigen(page, null);
@@ -1404,12 +2099,12 @@ export const GESTE = {
           text: n(x.innerText).slice(0, 220),
           endgueltig: !!document.querySelector(`[data-testid="dok-endgueltig-${x.getAttribute("data-archiv")}"]`),
         })) };
-      }, { alt: archivVorher.ids }, 25, v1);
+      }, { alt: archivVorher.ids }, WIRKUNG_S, v1);
       if (!imKorb.r) {
         if (imKorb.fehler) return { statut: "BLOCKED", lu: { archiv_vorher: archivVorher.ids, toasts: imKorb.toasts },
           grund: `la porte refuse le retrait, la purge ne peut pas etre jouee : « ${imKorb.fehler} »` };
         return { statut: "FAIL", lu: { archiv_vorher: archivVorher.ids, toasts: imKorb.toasts },
-          grund: "la piece ne rejoint pas « 🗃 Archivierte Dokumente » et rien n a ete dit : la purge ne peut pas etre jouee sans ce premier geste" };
+          grund: `la piece ne rejoint pas « 🗃 Archivierte Dokumente » : la purge ne peut pas etre jouee sans ce premier geste — ${stilleWort(imKorb)}` };
       }
       const juge = einzigeNeueZeile(imKorb.r.neu, gelegt.typ, "la piece retiree");
       if (!juge.ok) return { statut: "BLOCKED", lu: { archiv_vorher: archivVorher.ids, neu: imKorb.r.neu },
@@ -1418,7 +2113,7 @@ export const GESTE = {
       if (!archiviert.endgueltig) return { statut: "BLOCKED", lu: { archiviert },
         grund: `aucun bouton [data-testid="dok-endgueltig-${archiviert.id}"] : le RueckwegKnopf de purge n apparait que pour VERWALTUNG_RUECKWEG_ROLLEN (master, chefin, verwaltung), lus sur verlaufAkteur().rolle` };
 
-      const v2 = await toastsLesen(page);
+      const v2 = await toastWache(page);
       const ke = await archivKnopfKlick(page, `dok-endgueltig-${archiviert.id}`);
       if (!ke.ok) return { statut: "BLOCKED", lu: { archiviert }, grund: ke.grund };
       const boite2 = await frageBestaetigen(page, `${GRUND} · Art. 17 DSGVO`);
@@ -1440,16 +2135,22 @@ export const GESTE = {
         return { im_korb: imKorb, in_aktiver_liste: aktiv,
           knopf_weg: !document.querySelector(`[data-testid="dok-endgueltig-${id}"]`),
           archiv_rest: det ? [...det.querySelectorAll(".kf-item[data-archiv]")].length : 0 };
-      }, { m: DOK_MARKE, id: archiviert.id }, 30, v2);
+      }, { m: DOK_MARKE, id: archiviert.id }, WIRKUNG_S, v2);
       if (!weg.r) {
-        // `dokumentEndgueltigLoeschen` (repository.js l.803) appelle
-        // `monatsWache(alt.deletedAt)` : un mois clos REFUSE la purge, et la
-        // fiche nomme ce bord. Un refus n est pas un rouge.
-        if (weg.fehler) return { statut: "BLOCKED", lu: { archiviert, toasts: weg.toasts },
-          grund: `la porte refuse la purge : « ${weg.fehler} »` };
+        // `dokumentEndgueltigLoeschen` (repository.js l.813-821) appelle
+        // `monatsWache(alt.deletedAt)` : le mois COURANT clos REFUSE la purge,
+        // et la fiche nomme ce bord. Un refus n est pas un rouge — mais il
+        // laisse la piece a la corbeille, et le tour suivant la reprendra.
+        if (weg.fehler) {
+          MONAT_OFFEN = false; MONAT_WORT = weg.fehler;
+          return { statut: "BLOCKED", lu: { archiviert, toasts: weg.toasts, bleibt_im_korb: archiviert.id },
+            grund: monatGeschlossenWort(weg.fehler, await monatDerPage(page), "dokumentEndgueltigLoeschen (src/modules/verwaltung/repository.js l.813-821)")
+              + ` La piece (id ${archiviert.id}, echeance ${DOK_ABLAUF}) reste dans « 🗃 Archivierte Dokumente » : le prochain tour la purgera au lieu d en archiver une seconde.` };
+        }
         return { statut: "FAIL", lu: { archiviert, toasts: weg.toasts },
-          grund: "apres « 🗑 Endgültig löschen » confirme, la piece est toujours lisible (corbeille ou liste active) et aucune erreur n a ete dite" };
+          grund: `apres « 🗑 Endgültig löschen » confirme, la piece est toujours lisible (corbeille ou liste active) — ${stilleWort(weg)}` };
       }
+      MONAT_OFFEN = true;
       return { statut: "PASS", lu: {
         mitarbeiter: maName(MA), dokument_id: archiviert.id, dokument_typ: gelegt.typ,
         erst_archiviert: archiviert.text,
@@ -1465,7 +2166,9 @@ export const GESTE = {
     let r, putz = null;
     try { r = await lauf(); }
     finally { putz = await dokumentAufraeumen(page, gelegt); }
-    return { ...r, lu: { ...(r.lu || {}), aufraeumen: putz } };
+    // 23.09.2026 — le verdict passe par `mitAufraeumen` : une piece archivee
+    // par le nettoyage et non purgee renverse le statut (lecon H).
+    return mitAufraeumen(r, putz);
   },
 
   // ------------------------------------------------------------
@@ -1490,6 +2193,7 @@ export const GESTE = {
   //  periode, sa pastille de phase et son imputation.
   // ------------------------------------------------------------
   "verwaltung-schulung-anlegen": async (page, o) => {
+    await ruheVorGeste(page);
     const wo = await zuSchulungen(page, o);
     if (!wo.ok) return { statut: "BLOCKED", grund: `ecran « Schulungen » non atteint : ${wo.grund}` };
     const vorher = await schulungZeilen(page);
@@ -1503,16 +2207,25 @@ export const GESTE = {
       zurueckgenommen = weg.boite;
     }
 
+    // CE QUE LE RETRAIT PREALABLE LAISSE SI LA SUITE ECHOUE, ET QU IL FAUT
+    // DIRE : la formation de la recette est partie au Papierkorb, et aucun
+    // ecran ne l en sort sinon le « ↩ » du geste voisin. Elle ne bloque ni
+    // planning ni paie (theme de la recette, 0,00 €, 15-16.12.2026 hors des
+    // quatorze jours joues), et `schulungSicherstellen` en recreera une au
+    // tour suivant — mais le motif ne doit pas laisser le pupitre le deviner.
+    const platzWort = zurueckgenommen
+      ? ` — RESTE AU MONDE : la formation « ${SCHULUNG_THEMA} » de la recette avait ete RETIREE par ce geste pour faire place a une vraie creation ; elle dort au « Papierkorb — entfernte Schulungen » de l ecran Schulungen, d ou « ↩ Wiederherstellen » la rend`
+      : "";
     const angelegt = await schulungSicherstellen(page, o);
-    if (!angelegt.ok) return { statut: "BLOCKED", lu: { vorher }, grund: angelegt.grund };
-    if (angelegt.schon_da !== false) return { statut: "BLOCKED", lu: { vorher },
+    if (!angelegt.ok) return { statut: "BLOCKED", lu: { vorher, vorher_entfernt: zurueckgenommen }, grund: angelegt.grund + platzWort };
+    if (angelegt.schon_da !== false) return { statut: "BLOCKED", lu: { vorher, vorher_entfernt: zurueckgenommen },
       grund: "la formation etait encore au tableau apres son retrait : le bouton « ＋ Schulung » n a pas ete joue, et un PASS ne se donne pas a un geste qui n a pas eu lieu" };
 
     const nachher = await schulungZeilen(page);
     const zeile = nachher && nachher.zeilen
       ? nachher.zeilen.find((z) => z.thema.includes(SCHULUNG_THEMA)) : null;
-    if (!zeile) return { statut: "FAIL", lu: { vorher, nachher },
-      grund: `la formation « ${SCHULUNG_THEMA} » ne se relit pas au tableau apres l enregistrement` };
+    if (!zeile) return { statut: "FAIL", lu: { vorher, nachher, vorher_entfernt: zurueckgenommen },
+      grund: `la formation « ${SCHULUNG_THEMA} » ne se relit pas au tableau apres l enregistrement${platzWort}` };
     if (!zeile.mitarbeiter.includes(maName(MA)))
       return { statut: "FAIL", lu: { zeile },
         grund: `la ligne porte « ${zeile.mitarbeiter} » au lieu de « ${maName(MA)} » : la formation n est pas sur le bon homme` };
@@ -1536,13 +2249,14 @@ export const GESTE = {
   //  `span.kf-chip.gruen` ET l absence de tout bouton dans la cellule.
   // ------------------------------------------------------------
   "verwaltung-schulung-bezahlt": async (page, o) => {
+    await ruheVorGeste(page);
     const wo = await zuSchulungen(page, o);
     if (!wo.ok) return { statut: "BLOCKED", grund: `ecran « Schulungen » non atteint : ${wo.grund}` };
     const vor = await schulungSicherstellen(page, o);
     if (!vor.ok) return { statut: "BLOCKED", grund: `precondition : ${vor.grund}` };
 
-    let avant = (await schulungZeilen(page)).zeilen.find((z) => z.thema.includes(SCHULUNG_THEMA));
-    if (!avant) return { statut: "FAIL", grund: `la formation « ${SCHULUNG_THEMA} » ne se relit pas au tableau` };
+    let avant = await unsereSchulung(page);
+    if (!avant) return { statut: "FAIL", grund: `la formation « ${SCHULUNG_THEMA} » ne se relit pas au tableau de la section 🎓 alors que sa precondition vient d etre posee` };
     // REJEU : un tour precedent a deja regle cette formation. On ne se contente
     // pas de relire un vert d hier (« rejouer ecrase et duplique ») : on la
     // remet a « offen » par sa fiche, et le geste se joue pour de vrai.
@@ -1579,14 +2293,17 @@ export const GESTE = {
           .find((x) => n(x.children[0] ? x.children[0].innerText : "").includes(thema));
         const zelle = tr && tr.children[5];
         return zelle && zelle.querySelector("button") ? { text: n(zelle.innerText) } : null;
-      }, SCHULUNG_THEMA, 25);
-      if (!offen) return { statut: "BLOCKED", lu: { avant },
-        grund: "la formation reste « bezahlt » : impossible de la remettre a « offen » pour rejouer le geste" };
+      }, SCHULUNG_THEMA, WIRKUNG_S);
+      if (!offen) return { statut: "BLOCKED", lu: { avant, ecritures_en_vol: await inFlight(page) },
+        grund: `la formation reste « bezahlt » apres ${WIRKUNG_S} s : impossible de la remettre a « offen » pour rejouer le geste`
+          + " (l ecriture passe par la meme porte `schulungSpeichern` que le reglement lui-meme, repository.js l.1506)" };
       ruecksetzung = offen;
-      avant = (await schulungZeilen(page)).zeilen.find((z) => z.thema.includes(SCHULUNG_THEMA));
+      avant = await unsereSchulung(page);
+      if (!avant) return { statut: "FAIL", lu: { ruecksetzung },
+        grund: `la formation « ${SCHULUNG_THEMA} » vient d etre REMISE a « offen » pour rejouer le geste, et elle ne se relit plus au tableau : elle reste impayee au pupitre (Schulungen > section 🎓 > ✎ sur sa ligne, Bezahlt = bezahlt)` };
     }
 
-    const vorToasts = await toastsLesen(page);
+    const vorToasts = await toastWache(page);
     const k = await page.evaluate((thema) => {
       const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
       const sec = [...document.querySelectorAll("section.sec")]
@@ -1602,7 +2319,14 @@ export const GESTE = {
       b.click();
       return { ok: true, libelle: n(b.innerText), sichtbar: r.width > 0 && r.height > 0 };
     }, SCHULUNG_THEMA);
-    if (!k.ok) return { statut: "BLOCKED", lu: { avant }, grund: k.grund };
+    // LE MOT QUI MANQUAIT : quand la recette vient de remettre SA formation a
+    // « offen » pour rejouer le geste, un echec ici la laisse impayee. Ce
+    // n est pas un objet de la campagne (theme de la recette, 0,00 €, hors des
+    // quatorze jours joues), mais ca se dit.
+    const ruecksetzungsWort = ruecksetzung
+      ? ` — la formation de la recette avait ete remise a « offen » par ce geste pour etre rejouee : elle y reste, a remettre a « bezahlt » au pupitre (Schulungen > 🎓 > la ligne « ${SCHULUNG_THEMA} »)`
+      : "";
+    if (!k.ok) return { statut: "BLOCKED", lu: { avant, ruecksetzung }, grund: k.grund + ruecksetzungsWort };
 
     // L EFFET, jamais le clic : la pastille verte, et plus aucun bouton.
     const apres = await abwartenMitToast(page, (thema) => {
@@ -1619,13 +2343,14 @@ export const GESTE = {
       return chip && /gruen/.test(chip.className) && !knopf
         ? { klasse: chip.className, text: n(chip.innerText), knopf: false, zeile: n(tr.innerText).slice(0, 240) }
         : null;
-    }, SCHULUNG_THEMA, 25, vorToasts);
+    }, SCHULUNG_THEMA, WIRKUNG_S, vorToasts);
     if (!apres.r) {
-      const jetzt = (await schulungZeilen(page)).zeilen.find((z) => z.thema.includes(SCHULUNG_THEMA));
+      const jetzt = await unsereSchulung(page);
       if (apres.fehler) return { statut: "BLOCKED", lu: { avant, jetzt, toasts: apres.toasts, geklickt: k },
-        grund: `la porte refuse le reglement : « ${apres.fehler} »` };
+        grund: `la porte refuse le reglement : « ${apres.fehler} »` + ruecksetzungsWort };
       return { statut: "FAIL", lu: { avant, jetzt, toasts: apres.toasts, geklickt: k },
-        grund: "apres le clic, la cellule « Bezahlt » ne porte pas de span.kf-chip.gruen sans bouton, et aucune erreur n a ete dite : le reglement n est pas relu a l ecran" };
+        grund: `apres le clic, la cellule « Bezahlt » ne porte pas de span.kf-chip.gruen sans bouton : le reglement n est pas relu a l ecran — ${stilleWort(apres)}${ruecksetzungsWort}`
+          + " · le bouton repasse par `vw.schulungSpeichern({...s, bezahlt:\"bezahlt\"})` (VerwaltungBereich.jsx l.1152-1154), donc par TOUTE la porte : Verlauf `schulung_bezahlt` et cloche comprises" };
     }
     return { statut: "PASS", lu: {
       ...(ruecksetzung ? { war_schon_bezahlt_und_zurueckgesetzt: ruecksetzung } : {}),
@@ -1648,6 +2373,7 @@ export const GESTE = {
   //  d un homme. Un seul id neuf, et il porte notre theme, sinon rien.
   // ------------------------------------------------------------
   "verwaltung-schulung-loeschen-retour": async (page, o) => {
+    await ruheVorGeste(page);
     const wo = await zuSchulungen(page, o);
     if (!wo.ok) return { statut: "BLOCKED", grund: `ecran « Schulungen » non atteint : ${wo.grund}` };
     const vor = await schulungSicherstellen(page, o);
@@ -1657,7 +2383,24 @@ export const GESTE = {
     if (!korbVorher) return { statut: "BLOCKED",
       grund: "le « Papierkorb — entfernte Schulungen » ne se lit pas (section 🎓 absente) : sans l etat d avant, l identifiant neuf n est pas identifiable et aucun bouton de retour ne sera clique" };
 
-    const v1 = await toastsLesen(page);
+    // 23.09.2026 — LA PORTE DE RETOUR SE CONSTATE AVANT LE 🗑, PAS APRES.
+    // Le ↩ des formations n est rendu que pour VERWALTUNG_RUECKWEG_ROLLEN
+    // (master, chefin, verwaltung, lus sur verlaufAkteur().rolle) ; sans lui,
+    // une formation retiree reste au Papierkorb et AUCUN ecran ne l en sort.
+    // Le code ne le verifiait qu APRES avoir retire la sienne : il constatait
+    // le degat au lieu de l eviter. On le constate maintenant sur une entree
+    // DEJA presente au Papierkorb — celle que `verwaltung-schulung-anlegen` y
+    // laisse en faisant place. Quand le Papierkorb est vide, rien ne peut etre
+    // constate d avance : on le DIT dans `lu`, et le risque reste borne a
+    // l objet de la recette, que `schulungSicherstellen` recree au tour suivant.
+    const korbZeilen = korbVorher.zeilen || [];
+    const rueckwegBezeugt = korbZeilen.some((z) => z.zurueck);
+    if (korbZeilen.length && !rueckwegBezeugt)
+      return { statut: "BLOCKED", lu: { korb: korbZeilen },
+        grund: `le « Papierkorb — entfernte Schulungen » porte ${korbZeilen.length} entree(s) et AUCUNE ne rend son bouton [data-testid="schulung-zurueck-<id>"] : la porte de retour n est pas offerte a ce profil (RueckwegKnopf, VERWALTUNG_RUECKWEG_ROLLEN : master, chefin, verwaltung). `
+          + "Retirer la formation la laisserait au Papierkorb sans aucun chemin de retour — RIEN n a ete clique." };
+
+    const v1 = await toastWache(page);
     const k = await schulungAktion(page, SCHULUNG_THEMA, "🗑");
     if (!k.ok) return { statut: "BLOCKED", grund: `le bouton 🗑 de la ligne ne se trouve pas : ${k.grund}` };
     const boite = await frageBestaetigen(page, `${GRUND} · Schulung entfernen`);
@@ -1682,12 +2425,12 @@ export const GESTE = {
         text: n(x.innerText).slice(0, 260),
         zurueck: !!document.querySelector(`[data-testid="schulung-zurueck-${x.getAttribute("data-papierkorb")}"]`),
       })) };
-    }, { thema: SCHULUNG_THEMA, alt: korbVorher.ids }, 25, v1);
+    }, { thema: SCHULUNG_THEMA, alt: korbVorher.ids }, WIRKUNG_S, v1);
     if (!imKorb.r) {
       if (imKorb.fehler) return { statut: "BLOCKED", lu: { korb_vorher: korbVorher.ids, toasts: imKorb.toasts },
         grund: `la porte refuse le retrait : « ${imKorb.fehler} »` };
       return { statut: "FAIL", lu: { korb_vorher: korbVorher.ids, toasts: imKorb.toasts },
-        grund: "apres le 🗑 confirme, la formation ne quitte pas le tableau ou n entre pas dans « Papierkorb — entfernte Schulungen », et aucune erreur n a ete dite" };
+        grund: `apres le 🗑 confirme, la formation ne quitte pas le tableau ou n entre pas dans « Papierkorb — entfernte Schulungen » — ${stilleWort(imKorb)}` };
     }
     const juge = einzigeNeueZeile(imKorb.r.neu, SCHULUNG_THEMA, "la formation retiree");
     if (!juge.ok) return { statut: "BLOCKED", lu: { korb_vorher: korbVorher.ids, neu: imKorb.r.neu },
@@ -1696,7 +2439,7 @@ export const GESTE = {
     if (!papierkorb.zurueck) return { statut: "BLOCKED", lu: { papierkorb },
       grund: `la formation est bien en corbeille (id ${papierkorb.id}) mais aucun bouton [data-testid="schulung-zurueck-${papierkorb.id}"] ne se rend : RueckwegKnopf n apparait que pour VERWALTUNG_RUECKWEG_ROLLEN (master, chefin, verwaltung)` };
 
-    const v2 = await toastsLesen(page);
+    const v2 = await toastWache(page);
     const kz = await page.evaluate((testId) => {
       const det = document.querySelector("section.sec details.vw-archiv");
       if (det) det.open = true;
@@ -1725,17 +2468,23 @@ export const GESTE = {
         ? { zeile: n(tr.innerText).slice(0, 260), noch_im_korb: nochImKorb,
           kosten: n(tr.children[4] ? tr.children[4].innerText : "") }
         : null;
-    }, { thema: SCHULUNG_THEMA, id: papierkorb.id }, 25, v2);
+    }, { thema: SCHULUNG_THEMA, id: papierkorb.id }, WIRKUNG_S, v2);
     if (!zurueck.r) {
       // Le mois du DEBUT de la formation peut etre clos : la porte refuse, et
       // ce refus est correct — il rend BLOCKED, pas FAIL.
+      // Le motif NOMME ce qui reste casse et le geste qui le repare : sans
+      // cela le pupitre doit relire le code pour retrouver l objet.
+      const restWort = ` — LA FORMATION « ${SCHULUNG_THEMA} » (id ${papierkorb.id}, ${SCHULUNG_VON} → ${SCHULUNG_BIS}, 0,00 €) RESTE AU « Papierkorb — entfernte Schulungen » : a rendre a la main sur l ecran Schulungen, section 🎓, en depliant la corbeille et en jouant « ↩ Wiederherstellen » sur cette ligne`;
       if (zurueck.fehler) return { statut: "BLOCKED", lu: { papierkorb, toasts: zurueck.toasts },
-        grund: `la porte refuse le retour : « ${zurueck.fehler} » — la formation reste au Papierkorb` };
+        grund: `la porte refuse le retour : « ${zurueck.fehler} »${restWort}` };
       return { statut: "FAIL", lu: { papierkorb, toasts: zurueck.toasts },
-        grund: "apres « ↩ Wiederherstellen » confirme, la formation ne revient pas au tableau (ou reste en corbeille), et aucune erreur n a ete dite" };
+        grund: `apres « ↩ Wiederherstellen » confirme, la formation ne revient pas au tableau (ou reste en corbeille) — ${stilleWort(zurueck)}${restWort}` };
     }
     return { statut: "PASS", lu: {
       schulung_id: papierkorb.id,
+      rueckweg_vorher_bezeugt: rueckwegBezeugt
+        ? "oui : une entree deja presente au Papierkorb rendait son bouton [data-testid=\"schulung-zurueck-<id>\"] AVANT le 🗑"
+        : "non : le Papierkorb etait vide, la porte de retour n a pas pu etre constatee d avance — le risque etait borne a l objet de la recette",
       entfernt: { boite: boite.boite, papierkorb_text: papierkorb.text },
       zurueck: { boite: boite2.boite, zeile: zurueck.r.zeile, kosten: zurueck.r.kosten },
       hinweis: "les traces schulung_entfernt / schulung_wiederhergestellt et la cloche ne sont pas relues par cette recette",
@@ -1749,7 +2498,7 @@ export const GESTE = {
   //  La fiche l ecrit elle-meme : la porte « ecrase l ancien modele (un seul a
   //  la fois) » et « aucune trace de version anterieure cote fichier — seul le
   //  Verlauf garde le nom de l ancien modele remplace ». Le code le confirme
-  //  (repository.js l.1988) : `await sSet(VERWALTUNG_KEY, { ...S, urlaubVorlage:
+  //  (`urlaubVorlageSetzen`, repository.js l.2048-2057 le 23.09) : `await sSet(VERWALTUNG_KEY, { ...S, urlaubVorlage:
   //  neu })`. Televerser le PNG de la recette effacerait donc le FORMULAIRE
   //  OFFICIEL DE DEMANDE DE CONGE de toute la maison : chaque Mitarbeiter qui
   //  clique « 📎 Formular » telechargerait un PNG d un pixel.
@@ -1772,6 +2521,7 @@ export const GESTE = {
   //  (Avant le 17.09.2026 ce geste televersait pour de bon et rendait PASS.)
   // ------------------------------------------------------------
   "verwaltung-urlaub-vorlage": async (page, o) => {
+    await ruheVorGeste(page);
     const wo = await zuUrlaub(page, o);
     if (!wo.ok) return { statut: "BLOCKED", grund: `ecran « Urlaub » non atteint : ${wo.grund}` };
     const bereit = await abwarten(page, () => {
@@ -1779,13 +2529,27 @@ export const GESTE = {
       const sec = [...document.querySelectorAll("section.sec")]
         .find((s) => n((s.querySelector(".sec-n") || {}).innerText) === "🏖");
       return sec && sec.querySelector("input[type=file]") ? { pret: true } : null;
-    }, null, 25);
-    if (!bereit) return { statut: "BLOCKED", grund: "aucun input[type=file] dans la section « 🏖 » : la ligne « 📄 Urlaubsantrag-Vorlage » ne se rend pas" };
+    }, null, SEKTION_S);
+    if (!bereit) return { statut: "BLOCKED", grund: await sektionWort(page, "🏖 · ligne « 📄 Urlaubsantrag-Vorlage » (input[type=file])", SEKTION_S) };
     const jetzt = await urlaubLesen(page);
 
+    // 17.09.2026 — CE BLOCKED A ETE REEXAMINE, ET IL TIENT. La question posee
+    // etait : le lot peut-il semer lui-meme, de facon reversible ? Non, et les
+    // deux moities de la reponse sont dans le code.
+    //  · `urlaubVorlageSetzen` (src/modules/verwaltung/repository.js, l.2048-2057 le 23.09)
+    //    ecrit `{ ...S, urlaubVorlage: neu }` : UN SEUL modele, l ancien n est
+    //    ni archive ni range dans une corbeille. Il n y a pas de porte de
+    //    retour — ni `urlaubVorlageEntfernen`, ni `...Wiederherstellen`.
+    //  · L ecran (VerwaltungBereich.jsx l.1379-1384) n offre que « 📤 Vorlage
+    //    hochladen » et un bouton « 📎 <fname> » qui OUVRE le fichier. Le
+    //    `fileId` de l ancien modele n est ecrit nulle part dans le DOM : meme
+    //    en le relevant avant, on ne pourrait pas le redeposer.
+    // Televerser serait donc irreversible DANS LES DEUX CAS — avec ou sans
+    // modele en place. La regle du 13.09 l interdit, et un BLOCKED honnete vaut
+    // mieux qu un vert paye par le formulaire de conge de toute la maison.
     const motif = jetzt && jetzt.vorlage_datei
-      ? `la maison porte deja un modele officiel (« ${jetzt.vorlage_datei} ») et la porte urlaubVorlageSetzen n en garde qu UN SEUL : televerser ecraserait le formulaire de demande de conge de toute l entreprise. L ecran n expose que le NOM de l ancien fichier, jamais son fileId : aucune remise en place ne peut etre prouvee, donc le geste ne se joue pas.`
-      : "la maison ne porte aucun modele officiel : televerser n ecraserait rien, mais installerait le PNG d un pixel de la recette comme formulaire officiel de demande de conge, et AUCUN ecran ne permet de le retirer ensuite. Le geste ne se joue pas.";
+      ? `la maison porte deja un modele officiel (« ${jetzt.vorlage_datei} ») et la porte urlaubVorlageSetzen (repository.js, l.2048-2057 le 23.09 : le nom est l ancre, le numero l appoint) n en garde qu UN SEUL — « { ...S, urlaubVorlage: neu } », sans archive ni corbeille. Televerser ecraserait le formulaire de demande de conge de TOUTE l entreprise. L ecran (VerwaltungBereich.jsx l.1379-1384) n expose que le NOM de l ancien fichier, jamais son fileId : aucune remise en place n est possible depuis le navigateur, donc le geste ne se joue pas.`
+      : "la maison ne porte aucun modele officiel : televerser n ecraserait rien, mais installerait le PNG d un pixel de la recette comme formulaire officiel de demande de conge pour toute la maison, et AUCUN ecran ne permet de le retirer ensuite (aucune porte urlaubVorlageEntfernen n existe dans src/modules/verwaltung/repository.js). Le geste ne se joue pas.";
 
     return { statut: "BLOCKED",
       lu: {
@@ -1793,7 +2557,8 @@ export const GESTE = {
         vorlage_zeile: jetzt ? jetzt.vorlage_zeile : null,
         vorlage_datei: jetzt ? jetzt.vorlage_datei : null,
         datei_feld: jetzt ? jetzt.datei_feld : null,
-        was_fehlt: "un fileId lisible a l ecran pour l ancien modele (ou un staging sans campagne)",
+        was_fehlt: "une porte de RETRAIT ou de REMPLACEMENT REVERSIBLE du modele officiel — soit un `urlaubVorlageEntfernen` cote repository, soit un fileId de l ancien modele lisible a l ecran. Tant qu aucune des deux n existe, ce geste ne peut etre joue que sur un staging SANS campagne, ou pas du tout.",
+        wer_koennte_es_posen: "personne : ce n est pas une precondition qu un autre profil poserait, c est une porte de retour qui manque a l application",
       },
       grund: `geste non joue — ${motif}` };
   },
@@ -1830,6 +2595,7 @@ export const GESTE = {
   //  comparaison le prouve ligne a ligne.
   // ------------------------------------------------------------
   "verwaltung-urlaubskonto-bearbeiten": async (page, o) => {
+    await ruheVorGeste(page);
     const wo = await zuUrlaub(page, o);
     if (!wo.ok) return { statut: "BLOCKED", grund: `ecran « Urlaub » non atteint : ${wo.grund}` };
     const bereit = await abwarten(page, () => {
@@ -1838,14 +2604,21 @@ export const GESTE = {
         .find((s) => n((s.querySelector(".sec-n") || {}).innerText) === "🏖");
       const tbl = sec && sec.querySelector("table.tbl");
       return tbl && tbl.querySelectorAll("tbody tr").length ? { pret: true } : null;
-    }, null, 25);
-    if (!bereit) return { statut: "BLOCKED", grund: "le tableau du compte de conges (section « 🏖 ») ne se rend pas en 25 s" };
+    }, null, SEKTION_S);
+    if (!bereit) return { statut: "BLOCKED", grund: await sektionWort(page, "🏖 · tableau du compte de conges", SEKTION_S) };
 
     const avant = await urlaubLesen(page);
     if (!avant || !avant.zeilen) return { statut: "BLOCKED", grund: "le tableau du compte de conges ne se lit pas" };
 
+    // 17.09.2026 — LA CELLULE « Übertrag » N EST PAS QU UN NOMBRE. Le JSX rend
+    // `{+k.uebertrag || 0}` PUIS une pastille « gültig » / « verfallen » quand
+    // le report est positif (VerwaltungBereich.jsx l.1546). Raboter TOUS les
+    // caracteres non chiffres collait donc les chiffres d une pastille au
+    // nombre le jour ou elle en porterait — on lit le PREMIER nombre de la
+    // cellule, qui est le report, et rien d autre.
     const zahlAus = (s) => {
-      const z = parseInt(String(s).replace(/[^0-9-]/g, ""), 10);
+      const m = String(s == null ? "" : s).match(/-?\d+/);
+      const z = m ? parseInt(m[0], 10) : NaN;
       return Number.isFinite(z) ? z : null;
     };
     // « anspruch_titel » vide = un droit DEJA saisi a la main. Le mot du titre
@@ -1903,7 +2676,7 @@ export const GESTE = {
       }, { name: wer, wert });
       if (!gefuellt.ok) return { ok: false, grund: gefuellt.grund };
       await warten(300);
-      const vorToasts = await toastsLesen(page);
+      const vorToasts = await toastWache(page);
       const gespeichert = await page.evaluate((name) => {
         const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
         const sec = [...document.querySelectorAll("section.sec")]
@@ -1925,25 +2698,57 @@ export const GESTE = {
           .find((x) => n(x.children[0] ? x.children[0].innerText : "") === name);
         if (!tr || tr.querySelector("input.inp.cell")) return null;   // encore en edition
         const zelle = n(tr.children[3] ? tr.children[3].innerText : "");
-        const z = parseInt(zelle.replace(/[^0-9-]/g, ""), 10);
+        // le PREMIER nombre : la pastille « gültig / verfallen » suit le report
+        const tr3 = zelle.match(/-?\d+/);
+        const z = tr3 ? parseInt(tr3[0], 10) : NaN;
         return z === Number(wert)
           ? { uebertrag: zelle, anspruch: n(tr.children[1].innerText),
             anspruch_titel: tr.children[1].getAttribute("title") || "",
             genommen: n(tr.children[2].innerText),
             rest: n(tr.children[4].innerText), zeile: n(tr.innerText).slice(0, 240) }
           : null;
-      }, { name: wer, wert }, 25, vorToasts);
-      if (relu.r) return { ok: true, relu: relu.r, geklickt: gespeichert.libelle };
-      return { ok: false, fehler: relu.fehler,
-        grund: relu.fehler ? `la porte refuse : « ${relu.fehler} »` : `la cellule « Übertrag » ne relit pas ${wert}` };
+      }, { name: wer, wert }, WIRKUNG_S, vorToasts);
+      if (relu.r) return { ok: true, relu: relu.r, geklickt: gespeichert.libelle, nach_s: relu.nach_s };
+      return { ok: false, fehler: relu.fehler, warten: { nach_s: relu.nach_s, schreibungen: relu.schreibungen },
+        grund: relu.fehler ? `la porte refuse : « ${relu.fehler} »`
+          : `la cellule « Übertrag » ne relit pas ${wert} — ${stilleWort(relu)}`
+            + " · reserve : tant que la porte n a pas repondu, `speichern` ne fait pas son `setEdit(null)` (VerwaltungBereich.jsx l.1367) et la ligne RESTE en edition ; c est ce que la mesure a vu" };
     };
 
     const hin = await setzen(neu);
-    if (!hin.ok) return { statut: hin.fehler ? "BLOCKED" : "FAIL", lu: { zeile_vorher: zeile },
+    if (!hin.ok) return { statut: hin.fehler ? "BLOCKED" : "FAIL", lu: { zeile_vorher: zeile, warten: hin.warten || null },
       grund: `la correction de l Übertrag de ${wer} (${alt} → ${neu}) ne se relit pas : ${hin.grund}` };
-    const zurueck = await setzen(alt);
-    if (!zurueck.ok) return { statut: "FAIL", lu: { zeile_vorher: zeile, korrigiert: hin.relu },
-      grund: `l Übertrag a bien ete corrige a ${neu} et relu, mais le RETOUR a ${alt} ne se relit pas : ${zurueck.grund} — le compte de ${wer} reste a ${neu}, a remettre a la main` };
+    // LE RETOUR SE RETENTE. Laisser l Übertrag d un salarie de la campagne a
+    // +1 est un degat, pas un rouge : avant de rendre la main on laisse la file
+    // d ecritures retomber et on rejoue le retour une seconde fois. Un rejeu
+    // n est pas une complaisance — le verdict reste celui de la DERNIERE
+    // mesure, et le motif dit qu il y a eu deux essais.
+    // 23.09.2026, CONTRE-VERIFICATION — ET SI LE RETOUR JETTE ?
+    // `setzen` fait quatre `page.evaluate` qui ne sont proteges par aucun
+    // `catch` : une navigation, un rechargement ou un gel du canal (« Execution
+    // context was destroyed ») entre l aller et le retour faisait remonter
+    // l exception telle quelle. Le geste mourait, et le compte de conges d un
+    // salarie de la campagne restait a +1 SANS QU UN SEUL MOTIF LE DISE. Un
+    // degat qu on ne nomme pas est pire qu un rouge. On rattrape donc
+    // l exception, on retente une fois, et si le compte n est pas rendu on
+    // rend FAIL en nommant l homme, la valeur et le geste du pupitre.
+    let zurueck = null, zweiterVersuch = null;
+    try {
+      zurueck = await setzen(alt);
+      if (!zurueck.ok) {
+        const ruhe = await schreibungenAbwarten(page, 180);
+        await warten(1500);
+        zweiterVersuch = { nach_erstem: zurueck.grund, ecritures_en_vol: ruhe && ruhe.ok ? 0 : (ruhe ? ruhe.inFlight : null) };
+        zurueck = await setzen(alt);
+      }
+    } catch (e) {
+      const wort = String((e && e.message) || e).slice(0, 160);
+      try { await warten(2500); zurueck = await setzen(alt); }
+      catch (e2) { zurueck = { ok: false, grund: `le retour a jete une seconde fois : ${String((e2 && e2.message) || e2).slice(0, 160)}` }; }
+      zweiterVersuch = { nach_erstem: `exception pendant le retour : ${wort}`, ecritures_en_vol: null };
+    }
+    if (!zurueck.ok) return { statut: "FAIL", lu: { zeile_vorher: zeile, korrigiert: hin.relu, zweiter_versuch: zweiterVersuch },
+      grund: `l Übertrag a bien ete corrige a ${neu} et relu, mais le RETOUR a ${alt} ne se relit pas apres DEUX essais : ${zurueck.grund} — le compte de ${wer} reste a ${neu}, a remettre a la main au pupitre (Urlaub > compte de conges > ✎ bearbeiten sur sa ligne)` };
 
     // LE VERDICT COMPARE, IL NE RANGE PAS. Trois cellules et un drapeau.
     const ecarts = [];
@@ -1963,6 +2768,16 @@ export const GESTE = {
       korrigiert: hin.relu,
       wieder_hergestellt: zurueck.relu,
       unveraendert: ["anspruch", "genommen", "rest", "aus-Vertrag-Flagge"],
+      // CE QUE MEME UN RETOUR REUSSI NE REND PAS, ET QUI SE DIT PLUTOT QUE DE
+      // SE TAIRE : `urlaubSpeichern` termine son enregistrement par
+      // « ...herkunftFelder(wer) » (src/lib/herkunft.js : zugeordnetVon /
+      // zugeordnetAm). L aller et le retour reposent donc ce tampon avec le
+      // nom du compte de test et l heure du rejeu, a la place du dernier
+      // auteur reel — et aucune porte ne le rend. C est le prix de TOUTE
+      // ecriture jouee a l ecran, il est le meme pour tous les gestes de ce
+      // lot ; il ne se confond pas avec un objet detruit, parce qu aucun ecran
+      // de la Verwaltung ne lit ce tampon sur un compte de conges.
+      unvermeidbarer_abdruck: "zugeordnetVon / zugeordnetAm du compte (herkunftFelder, pose par urlaubSpeichern) portent desormais le compte de test et l heure du rejeu ; aucune porte ne les rend, aucun ecran de la Verwaltung ne les affiche",
       hinweis: "la trace urlaubkonto_korrigiert (deux lignes : l aller et le retour) n est pas relue au Verlauf par cette recette",
     } };
   },
@@ -1973,30 +2788,54 @@ export const GESTE = {
   //  boite dit qu elle touche TOUS les comptes et exige un motif ; la porte
   //  retire la marque et verifie que mars de l annee suivante n est pas clos.
   //
-  //  LA MARQUE EST UN OBJET DU MONDE, ET ELLE REVIENT — MAIS PAS TOUTE SEULE.
-  //  `uebertragVerfallGebucht[jahr]` est posee une fois par annee et anti-double
-  //  par construction. La retirer sans la reposer ferait disparaitre, pour toute
-  //  la maison, l avertissement que le report de l an passe est perdu — sans
-  //  qu aucun humain l ait decide. Elle se repose au MONTAGE de `UrlaubTab`
-  //  (useEffect, VerwaltungBereich.jsx l.1269-1287).
-  //  ATTENTION, ET C EST LE POINT : cet effet depend de `[vw.urlaubKonto]`, que
-  //  le retrait de la marque ne change PAS — TanStack Query partage la
-  //  structure, donc la reference du sous-objet survit au refetch et l effet ne
-  //  refeu pas. Attendre sur place ne suffit pas. La recette QUITTE donc
-  //  l ecran et y revient : `UrlaubTab` se remonte, l effet tourne, la marque
-  //  est reposee. PASS n est accorde QUE si le bandeau est revenu ; sinon FAIL
-  //  qui dit, mot pour mot, qu il reste un geste au pupitre.
-  //  LE PRIX, ET IL EST NOMME : le rebooking ecrit une ligne
-  //  `urlaub_uebertrag_verfallen` NEUVE pour l annee — la fiche prevoit ce
-  //  chemin (« elle peut refaire booker le Verfall proprement »), mais le
-  //  Verlauf de l annee portera deux lignes la ou la marque anti-double n en
-  //  voulait qu une. C est le cout du geste, il est ecrit dans `lu`.
+  //  23.09.2026, DERNIERE MANCHE — CE GESTE NE SE JOUE PLUS, ET VOICI LA
+  //  MESURE QUI L A FAIT TOMBER. Il rendait PASS apres avoir retire la marque
+  //  puis l avoir fait REPOSER par un aller-retour d ecran (« Schulungen puis
+  //  Urlaub », qui remonte UrlaubTab). Ce n etait pas une remise en etat :
+  //  c etait une SECONDE ECRITURE, sur un objet de toute la maison, qui
+  //  remplace une donnee figee par celle du jour.
   //
-  //  Ce geste vient EN DERNIER du lot : toute ecriture sur un compte de conges
-  //  rebooke la marque, et on ne veut pas qu un geste voisin la repose entre
-  //  la mesure et le verdict.
+  //  ① LA MARQUE N EST PAS UN BOOLEEN, C EST UN INSTANT — ET IL EST A L ECRAN.
+  //     `uebertragVerfallGebucht[jahr]` porte l horodatage du booking, et le
+  //     bandeau l AFFICHE : l ancre est l appel
+  //     `berlinZeit((vw.uebertragVerfallGebucht || {})[now.getFullYear()])`
+  //     dans VerwaltungBereich.jsx (le numero de ligne ne vaut rien ici, le
+  //     fichier est reecrit en permanence). Or la SEULE porte qui repose la
+  //     marque, `uebertragVerfallBuchen`, ecrit
+  //     « uebertragVerfallGebucht: { ...marken, [j]: new Date().toISOString() } » :
+  //     elle n accepte aucun horodatage. L instant ou le Verfall de l annee a
+  //     ete booke sur le monde de la campagne est donc PERDU, remplace par
+  //     celui du rejeu. Defaire puis refaire n est pas un retour quand le
+  //     refaire ecrit des donnees neuves.
+  //
+  //  ② L APP PROTEGE EXPRESSEMENT CE QUE LA RECETTE ALLAIT DEFAIRE. L ecran
+  //     porte `const verfallAufgehoben = useRef(new Set())` et le garde
+  //     `if (verfallAufgehoben.current.has(jahr)) return;` justement parce que,
+  //     mot pour mot dans son commentaire, « le bandeau reapparaissait avec un
+  //     horodatage neuf, et le geste qui dement une peremption bookee sur la
+  //     mauvaise annee ne tenait que le temps d un aller-retour reseau ».
+  //     Quitter l ecran et y revenir pour forcer le rebooking, c est recreer a
+  //     la main le defaut que l app venait de fermer — pour un vert.
+  //
+  //  ③ CE QUE LE RETRAIT LAISSE DERRIERE LUI, ET QUE RIEN NE REPREND.
+  //     `uebertragVerfallAufheben` envoie une cloche a TOUTE la Verwaltung
+  //     (`notificationsRepository.sende({ an: "dispo:verwaltung", ... id: "uebertrag-verfall-zurueck-" + j })`) :
+  //     aucun ecran ne la retire. Et le Verlauf de l annee porte ensuite deux
+  //     lignes `urlaub_uebertrag_verfallen` la ou la marque anti-double n en
+  //     voulait qu une.
+  //
+  //  ON NE POSE DONC RIEN : on LIT le bandeau et son bouton, et on rend
+  //  BLOCKED en nommant la precondition. Ce que la lecture prouve quand meme
+  //  et qui est dans `lu` : la marque est posee pour l annee, le RueckwegKnopf
+  //  se rend pour ce profil, et il n est pas ferme.
+  //  CE QUI DEBLOQUERAIT LE GESTE : une porte qui repose la marque AVEC son
+  //  instant d origine (un `uebertragVerfallBuchen({ jahr, gebuchtAm })`), ou
+  //  un staging sans campagne. C est exactement la forme de
+  //  `verwaltung-urlaub-vorlage` : la porte d aller existe, la porte de retour
+  //  n existe pas.
   // ------------------------------------------------------------
   "verwaltung-verfall-aufheben": async (page, o) => {
+    await ruheVorGeste(page);
     const wo = await zuUrlaub(page, o);
     if (!wo.ok) return { statut: "BLOCKED", grund: `ecran « Urlaub » non atteint : ${wo.grund}` };
     // La marque se pose au montage de l ecran (elle est automatique) : on lui
@@ -2008,73 +2847,37 @@ export const GESTE = {
       return { testid: b.getAttribute("data-testid"),
         text: b.parentElement ? n(b.parentElement.innerText).slice(0, 240) : null,
         gesperrt: !!b.disabled };
-    }, null, 30);
+    }, null, SEKTION_S);
     if (!bandeau) {
       const jetzt = await urlaubLesen(page);
       return { statut: "BLOCKED", lu: { ecran: jetzt },
-        grund: "aucun bouton [data-testid^='verfall-zurueck-'] en 30 s : soit la marque uebertragVerfallGebucht n est pas posee pour cette annee (le bandeau n existe alors pas), soit le RueckwegKnopf ne se rend pas faute de role (VERWALTUNG_RUECKWEG_ROLLEN : master, chefin, verwaltung)" };
+        grund: `aucun bouton [data-testid^='verfall-zurueck-'] en ${SEKTION_S} s : soit la marque uebertragVerfallGebucht n est pas posee pour cette annee (le bandeau n existe alors pas), soit le RueckwegKnopf ne se rend pas faute de role (VERWALTUNG_RUECKWEG_ROLLEN : master, chefin, verwaltung)`
+          + (await nochSkelett(page) ? " — reserve : le squelette .skel-lade est encore a l ecran" : "") };
     }
     const jahr = String(bandeau.testid).replace("verfall-zurueck-", "");
 
-    const vorToasts = await toastsLesen(page);
-    const k = await page.evaluate((testId) => {
-      const b = document.querySelector(`[data-testid="${testId}"]`);
-      if (!b) return { ok: false, grund: "bouton disparu entre la lecture et le clic" };
-      if (b.disabled) return { ok: false, grund: "bouton ferme" };
-      b.scrollIntoView({ block: "center", behavior: "instant" });
-      const r = b.getBoundingClientRect();
-      b.click();
-      return { ok: true, sichtbar: r.width > 0 && r.height > 0 };
-    }, bandeau.testid);
-    if (!k.ok) return { statut: "BLOCKED", lu: { bandeau }, grund: k.grund };
-    const boite = await frageBestaetigen(page, `${GRUND} · Verfall aufheben`);
-    if (!boite.valide) return { statut: "BLOCKED", lu: { bandeau, boite },
-      grund: `la boite « Verfall des Übertrags aufheben » ne s est pas validee : ${boite.grund}` };
-
-    // EFFET ①: la marque est retiree, le bandeau s en va.
-    const weg = await abwartenMitToast(page, (testId) => {
-      const b = document.querySelector(`[data-testid="${testId}"]`);
-      return b ? null : { weg: true };
-    }, bandeau.testid, 20, vorToasts);
-    if (!weg.r) {
-      if (weg.fehler) return { statut: "BLOCKED", lu: { bandeau, boite: boite.boite, toasts: weg.toasts },
-        grund: `la porte refuse le retour : « ${weg.fehler} »` };
-      return { statut: "FAIL", lu: { bandeau, boite: boite.boite, toasts: weg.toasts },
-        grund: "apres « ↩ Verfall aufheben » confirme, le bandeau et son bouton restent a l ecran sans un seul toast d erreur : la marque n a pas ete retiree" };
-    }
-
-    // EFFET ②: LE MONDE EST RENDU. On remonte l onglet — c est le montage de
-    // `UrlaubTab` qui rebooke, pas le refetch (voir l en-tete de ce geste).
-    const fortgehen = await zuSchulungen(page, o);
-    const wiederkommen = await zuUrlaub(page, o);
-    const wieder = await abwarten(page, () => {
-      const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-      const b = document.querySelector("[data-testid^='verfall-zurueck-']");
-      if (!b) return null;
-      return { testid: b.getAttribute("data-testid"),
-        text: b.parentElement ? n(b.parentElement.innerText).slice(0, 240) : null };
-    }, null, 30);
-    if (!wieder) {
-      const jetzt = await urlaubLesen(page);
-      return { statut: "FAIL",
-        lu: { bandeau_vorher: bandeau.text, boite: boite.boite, marke_weg: true,
-          rueckweg: { zu_schulungen: fortgehen.ok, zurueck_zu_urlaub: wiederkommen.ok }, ecran: jetzt },
-        grund: `la marque de Verfall ${jahr} a ete RETIREE et n a pas ete reposee : apres un aller-retour d ecran (qui remonte UrlaubTab et declenche uebertragVerfallBuchen) le bandeau ne revient pas. `
-          + "Toute la maison a perdu l avertissement « le report de l an passe est perdu » sans qu aucun humain l ait decide — il est a rebooker a la main." };
-    }
-
-    return { statut: "PASS", lu: {
-      jahr,
-      bandeau_vorher: bandeau.text,
-      boite: boite.boite,
-      marke_weg: true,
-      // Le monde est rendu, et c est une CONDITION du verdict, pas une note.
-      marke_wieder_gebucht: true,
-      bandeau_nachher: wieder.text,
-      wie: "aller-retour d ecran (Schulungen puis Urlaub) : le montage de UrlaubTab rappelle uebertragVerfallBuchen",
-      preis: `le rebooking ecrit une ligne « urlaub_uebertrag_verfallen » NEUVE pour ${jahr}, avec un horodatage neuf : le Verlauf de l annee en porte desormais deux la ou la marque anti-double n en voulait qu une`,
-      gesagt: weg.toasts.map((x) => `${x.typ}: ${x.text}`),
-      hinweis: "la trace urlaub_uebertrag_verfall_aufgehoben et la cloche « dispo:verwaltung » ne sont pas relues au Verlauf par cette recette",
-    } };
+    // AUCUN CLIC. Voir l en-tete : le retrait est reversible en apparence
+    // seulement — la porte qui repose la marque lui donne un instant NEUF, et
+    // l instant d origine est celui que le bandeau affiche. Ce qui suit est
+    // une LECTURE, et le verdict dit ce qui manque a l application.
+    return { statut: "BLOCKED",
+      lu: {
+        ecran: wo,
+        jahr,
+        bandeau_text: bandeau.text,
+        knopf: { testid: bandeau.testid, gerendert: true, gesperrt: bandeau.gesperrt },
+        was_gelesen_wurde: "la marque est posee pour l annee et le RueckwegKnopf se rend pour ce profil (VERWALTUNG_RUECKWEG_ROLLEN : master, chefin, verwaltung, lus sur verlaufAkteur().rolle)"
+          + (bandeau.gesperrt ? " ; le bouton est FERME (disabled), ce que seule la lecture pouvait dire" : " et il n est pas ferme")
+          + " — seul le CLIC n a pas eu lieu",
+        was_fehlt: "une porte qui repose la marque AVEC son instant d origine — un `uebertragVerfallBuchen({ jahr, gebuchtAm })`. En l etat la porte ecrit « uebertragVerfallGebucht: { ...marken, [j]: new Date().toISOString() } » et n accepte aucun horodatage.",
+        wer_koennte_es_posen: "personne : ce n est pas une precondition qu un autre profil poserait, c est une porte de retour qui manque a l application",
+        frueher: "avant le 23.09.2026 ce geste retirait la marque puis la faisait reposer par un aller-retour d ecran (Schulungen puis Urlaub) et rendait PASS ; ce rebooking est une ecriture neuve, pas un retour",
+      },
+      grund: `geste non joue — retirer la marque de Verfall ${jahr} est irreversible en pratique, et le « retour » qui etait joue jusqu ici etait une DESTRUCTION deguisee. `
+        + "1) La marque n est pas un booleen : `uebertragVerfallGebucht[" + jahr + "]` porte l INSTANT du booking, et le bandeau l affiche (ancre : l appel `berlinZeit((vw.uebertragVerfallGebucht || {})[now.getFullYear()])` dans VerwaltungBereich.jsx). "
+        + "La seule porte qui la repose, `uebertragVerfallBuchen`, ecrit « { ...marken, [j]: new Date().toISOString() } » : l instant ou la campagne a booke ce Verfall serait remplace par celui du rejeu, sans aucun moyen de le rendre. "
+        + "2) L ecran protege expressement ce que la recette defaisait : `const verfallAufgehoben = useRef(new Set())` et son garde `if (verfallAufgehoben.current.has(jahr)) return;` existent parce que « le bandeau reapparaissait avec un horodatage neuf » ; quitter l ecran et y revenir ne fait que contourner ce garde. "
+        + "3) Le retrait envoie en plus une cloche a toute la Verwaltung (`notificationsRepository.sende({ an: \"dispo:verwaltung\", ... id: \"uebertrag-verfall-zurueck-\" + j })`) qu aucun ecran ne reprend, et le Verlauf de l annee porterait deux lignes `urlaub_uebertrag_verfallen` la ou la marque anti-double n en voulait qu une. "
+        + "PRECONDITION POUR LE JOUER : un `uebertragVerfallBuchen` qui accepte l horodatage d origine, ou un staging SANS campagne. Rien n a ete clique." };
   },
 };

@@ -39,7 +39,30 @@
 //  meme staging ; « la table a gagne une ligne » ne prouve jamais que c est la
 //  notre.
 //
-//  LA SPERRREGEL NE SE JOUE PLUS — ELLE REND BLOCKED, ET VOICI POURQUOI.
+//  « ＋ TYP » N EST PAS UN BOUTON QUI MANQUE, C EST UN BOUTON QUI SE RETIRE.
+//  Le second tour a rendu BLOCKED sur le retrait/retour d un Dokumenttyp au
+//  motif que « le bouton « ＋ Typ » … est absent ». Il ne l etait pas :
+//  VerwaltungBereich.jsx:458 le rend sous `{!form && …}`, et le geste des
+//  paliers, deux gestes plus tot, partait en laissant SON formulaire ouvert —
+//  parce qu il rendait PASS des que la LIGNE du registre bougeait, c est-a-dire
+//  des que le magasin appliquait en local, alors que le formulaire ne se ferme
+//  qu au RETOUR de la porte (`setForm(null)`, VerwaltungBereich.jsx:399), une
+//  a trois minutes plus tard sous le balayage. Deux regles en sont nees, et
+//  elles valent pour tout ce fichier : la FERMETURE DU FORMULAIRE EST L ACCUSE
+//  DE LA MAISON (on l attend, et elle prouve que la porte a repondu), et on ne
+//  prononce jamais « bouton absent » sans avoir d abord laisse le formulaire
+//  se fermer, puis clique « Abbrechen » qui n ecrit rien (`typFormRuhen`).
+//
+//  ET LA CORBEILLE SE LIT ENFIN. Le registre lisait ses lignes par innerText ;
+//  sous le <details class="vw-korb"> FERME, Chrome rend « » — toutes les
+//  lignes du Papierkorb tombaient au filtre, la corbeille se lisait vide quoi
+//  qu elle portat, et notre propre type d essai laisse la par un tour
+//  precedent etait invisible. `registerLesen` se replie desormais sur
+//  textContent quand innerText est vide, et le lot RAMENE son depot d hier
+//  (par le « ↩ Wiederherstellen » meme que la fiche decrit) au lieu d empiler
+//  « BE-Probe Papierkorb 2 », « … 3 » a chaque rejeu.
+//
+//  LA SPERRREGEL : PREMIER TEMPS JOUE, SECOND TEMPS REFUSE — ET VOICI POURQUOI.
 //  Ce fichier a longtemps promis ici que la Sperrregel etait « basculee, relue,
 //  puis RAMENEE a son regime de depart » et que « le monde finit exactement
 //  comme il a commence ». C etait faux sur trois points, tous mesurables dans
@@ -56,13 +79,60 @@
 //      un avis que la recette y avait depose ;
 //    ③ les deux sens laissent chacun leur ligne `dokumentregel_geaendert` au
 //      Verlauf de la maison. Une trace ne se retire pas.
+//    ④ et, depuis que huit profils mesurent EN MEME TEMPS sur ce staging, une
+//      raison de plus : le regime strict en vigueur une a trois minutes — le
+//      temps que l ecriture retombe — fausse la planification et la liberation
+//      de paie que les autres lots sont en train de mesurer.
 //  Le regime, les cloches et ces deux lignes sont des objets TROUVES : une
 //  recette n a pas le droit de les ecraser, meme « quelques secondes ». Comme
 //  la precondition ne peut pas se fabriquer sur un objet d essai — le reglage
-//  est unique pour toute la maison — le geste LIT l ecran (les deux regimes,
-//  celui en vigueur, le droit qui rend la section) et rend BLOCKED en nommant
-//  ce qui manque. Un BLOCKED honnete vaut mieux qu un vert paye par quinze
-//  cloches qu aucune main ne reprendra.
+//  est unique pour toute la maison — le SECOND temps ne se joue pas.
+//
+//  MAIS LE PREMIER, LUI, SE JOUE MAINTENANT, ET IL NE COUTE RIEN. La fiche
+//  decrit une chaine : radio, puis question « Sperrregel für die Planung
+//  ändern? », puis seulement la porte. Or `dokRegelWechseln` (grep ce nom dans
+//  src/legacy/App.jsx) s ecrit
+//  « if(!await frage(…))return; » : un NON sort AVANT `dokumentRegelSetzen`.
+//  Et sans `eingabe`, `frage()` rend un BOOLEEN (frage.js:66) — il n y a pas
+//  ici le piege du « {ok:false} truthy » qui aurait fait passer le refus pour
+//  un oui. Le geste ouvre donc la question, RELIT son titre, son texte, son
+//  detail, son bouton et son pictogramme de danger, repond NON par trois
+//  chemins garantis (Abbrechen, croix, Echap), puis MESURE que rien n a
+//  bouge : le radio coche est relu inchange, et aucun toast n est venu.
+//  Il rend BLOCKED sur le second temps, en nommant la precondition. Un BLOCKED
+//  honnete vaut mieux qu un vert paye par quinze cloches qu aucune main ne
+//  reprendra — mais un BLOCKED qui a prouve tout ce qu il pouvait prouver vaut
+//  mieux qu un BLOCKED qui s arrete a la porte.
+//
+//  ET « PFLICHT » NE S ARME PLUS SANS AVOIR LU LE REGIME DE LA MAISON.
+//  Le geste des paliers Pflicht bascule un type D ESSAI, et son retour est
+//  le second clic — jugé, et FAIL quand il ne revient pas. Mais la bascule a
+//  un SECOND effet, sur des objets que ce clic ne remet pas en place :
+//  `istVoraussetzung` rend true pour TOUT type `pflicht`, quelle que soit la
+//  fonction (grep « if (typ.pflicht) return true » dans
+//  src/modules/verwaltung/logic.js), et sous le regime STRICT `maPlanbar`
+//  pousse un motif `fehlt` pour chaque homme qui n a aucun exemplaire du type
+//  (grep « if (dokumentRegel(einstellungen) === "auch_fehlend") »). Personne
+//  ne possede notre type d essai : sous ce regime, les quinze hommes du monde
+//  VT2609 deviennent « nicht planbar » pendant toute la fenetre — 800 ms au
+//  mieux, jusqu a 25 s par sens, et la file du magasin court une a trois
+//  minutes sous le balayage — pendant que sept autres profils mesurent
+//  justement la planification et la liberation de paie. Le geste LIT donc le
+//  regime AVANT de toucher au premier bouton (`sperrregelLesen`, par les
+//  RADIOS de Stammdaten, jamais par la phrase traduite du registre), et rend
+//  BLOCKED quand il est strict — ou quand il n a pas pu le lire. « Je n ai
+//  pas pu voir » n autorise pas a armer.
+//
+//  ET UNE MEME CHAINE PEUT NE PAS ETRE LE MEME TEXTE. La question de la
+//  Sperrregel porte `text:tt(dokumentRegelLabel(r))`, exactement la chaine du
+//  <b> du radio — mais ce <b> vit dans un `<label className="lbl">` et
+//  `.lbl` porte `text-transform:uppercase` (grep « .lbl{font-size » dans
+//  src/styles.js), quand le `<p className="frage-t">` de la boite n a aucune
+//  transformation. `innerText` rend ce qui est PEINT : capitales d un cote,
+//  casse normale de l autre. Une egalite stricte entre les deux aurait
+//  rougi a chaque tour en accusant l app d ouvrir la mauvaise boite. Les deux
+//  cotes sont donc normalises comme la maison normalise le mot a retaper
+//  (grep « const normWort » dans src/lib/frage.js).
 //
 //  LES SELECTEURS SONT DES CLASSES, PAS DES MOTS. La langue de l ecran est
 //  propre a chaque poste depuis le 12.09 (Wortlaut n°208) : « Speichern »,
@@ -134,9 +204,117 @@ async function bis(page, script, arg, pruefen, sekunden = 15, pas = 400) {
 }
 
 /** Les toasts de la maison : ils portent le refus d une porte, le message de
- *  collision (§6 du contrat) et le compte des nouveaux bloques. */
+ *  collision (§6 du contrat) et le compte des nouveaux bloques.
+ *
+ *  ATTENTION — CE QUI EST LU ICI EST CE QUI EST ENCORE A L ECRAN. Un toast
+ *  « ok » vit 2,6 s (App.jsx:1920 et son minuteur) : appele apres une attente
+ *  de 25 s, ce releve rend TOUJOURS `[]`, et un `grund` qui s en sert conclut
+ *  « la porte n a rien dit » alors qu elle avait parle a la seconde 1. Il ne
+ *  sert donc qu a completer un motif, jamais a trancher : la reponse de la
+ *  porte se ramasse PAR ELEMENT, avec la guette ci-dessous. */
 const letzteToasts = (page) => page.evaluate(() => [...document.querySelectorAll("[data-testid=toast]")]
   .map((t) => ({ typ: t.getAttribute("data-typ") || "", text: (t.innerText || "").replace(/\s+/g, " ").trim() })));
+
+// ============================================================
+//  LA GUETTE DES TOASTS — armee AVANT le clic, jamais apres.
+//
+//  Sous le balayage, huit profils ecrivent en meme temps : le magasin
+//  serialise par cle (storage.js, `sSeriell`) et chaque commande enchaine ses
+//  suites (la ligne de Verlauf que tout le monde se dispute, les cloches).
+//  Une ecriture met une a trois minutes a retomber. Juger a 25 s, c est juger
+//  une ecriture ENCORE EN FILE — et accuser l ecran d un fait pas encore
+//  ecrit. La REPONSE DE LA PORTE, elle, arrive tout de suite : c est le toast.
+//  On le ramasse par ELEMENT (un WeakSet + un MutationObserver), parce qu un
+//  releve du DOM 2,6 s plus tard ne trouve plus rien.
+// ============================================================
+async function toastWache(page) {
+  try {
+    return await page.evaluate(() => {
+      if (window.__vw1ToastWache) return (window.__vw1Toasts || []).length;
+      window.__vw1Toasts = [];
+      window.__vw1Gesehen = new WeakSet();
+      const sammeln = () => {
+        for (const t of document.querySelectorAll("[data-testid=toast]")) {
+          if (window.__vw1Gesehen.has(t)) continue;
+          const o = { typ: t.getAttribute("data-typ") || "",
+            text: String(t.innerText || "").replace(/\s+/g, " ").trim().slice(0, 240), zeit: Date.now() };
+          if (!o.text) continue;
+          window.__vw1Gesehen.add(t);
+          window.__vw1Toasts.push(o);
+        }
+      };
+      window.__vw1ToastWache = new MutationObserver(sammeln);
+      window.__vw1ToastWache.observe(document.body, { childList: true, subtree: true, characterData: true });
+      sammeln();
+      return window.__vw1Toasts.length;
+    });
+  } catch { return 0; }
+}
+
+/** Un refus de porte : le composant passe `e.message` avec le type « err ».
+ *  Le TYPE est le seul fait que tt() ne traduit pas, et c est pour cela qu on
+ *  juge sur lui.
+ *
+ *  « WARN » N EST PAS UN REFUS, ET LE COMPTER COMME TEL FABRIQUE DES ROUGES.
+ *  La maison s en sert pour des SUCCES qui previennent — grep
+ *  « Mitarbeiter neu gesperrt » dans src/legacy/App.jsx : la bascule qui a
+ *  REUSSI sonne « warn » avec le nombre de nouveaux bloques. Et huit profils
+ *  ecrivent sur ce staging en meme temps : une cloche, une collision (§6), un
+ *  avis venu d un AUTRE lot passe par le meme conteneur `[data-testid=toast]`
+ *  et serait lu ici comme « la porte a refuse notre geste ». Un « warn » est
+ *  donc ramasse et rapporte dans `toasts`, il ne tranche jamais. */
+const istRefus = (t) => !!t && t.typ === "err";
+
+/** La reponse de la porte : le premier toast ne APRES la marque. On attend
+ *  `sekunden` ; si rien ne vient, on regarde si la page ECRIT encore et on
+ *  laisse la file retomber, puis `nachlauf` s de plus pour le toast qui suit
+ *  la derniere ecriture. `wache_fehlt` dit qu aucune guette n etait armee :
+ *  un silence lu ainsi est un defaut d INSTRUMENT, pas de l app. */
+async function antwortAbwarten(page, marke, { sekunden = 90, nachlauf = 20 } = {}) {
+  const t0 = Date.now();
+  let wacheFehlt = false;
+  const lesen = async () => {
+    try {
+      const r = await page.evaluate((m) => (window.__vw1Toasts ? window.__vw1Toasts.slice(m) : null), marke);
+      if (r === null) { wacheFehlt = true; return []; }
+      return r;
+    } catch { return []; }
+  };
+  const bisToast = async (s) => {
+    const fin = Date.now() + s * 1000;
+    for (;;) {
+      const l = await lesen();
+      if (l && l.length) return l;
+      if (Date.now() > fin) return l || [];
+      await warten(400);
+    }
+  };
+  let toasts = await bisToast(sekunden);
+  let schreibungen = null;
+  // `nachlauf: 0` = on ne veut qu un COUP D OEIL (le geste a deja sa preuve
+  // ailleurs) : on ne paye alors pas l attente de la file, qui vaut jusqu a
+  // deux minutes et n apprendrait rien de plus.
+  if (!toasts.length && nachlauf > 0) {
+    schreibungen = await schreibungenAbwarten(page, 120);
+    toasts = await bisToast(nachlauf);
+  }
+  const antwort = toasts[0] || null;
+  // LE REFUS SE CHERCHE DANS TOUT CE QUI EST VENU, PAS SEULEMENT EN TETE. Sous
+  // le balayage, une cloche ou un avis d un AUTRE lot peut arriver le premier :
+  // ne regarder que `toasts[0]` perdrait le « err » de NOTRE porte, arrive une
+  // demi-seconde plus tard.
+  const refusToast = toasts.find(istRefus) || null;
+  return { antwort, toasts, refus: refusToast ? refusToast.text : null, refus_toast: refusToast,
+    stumm: !antwort,
+    nach_s: Math.round((Date.now() - t0) / 1000), schreibungen, wache_fehlt: wacheFehlt };
+}
+
+/** Le mot d une reponse, pour un `grund` : l accuse cite, ou le silence dit. */
+const antwortWort = (a) => (!a || a.stumm)
+  ? `la porte n a rien dit en ${a ? a.nach_s : "?"} s (ni accuse ok, ni refus « err »)`
+    + (a && a.wache_fehlt ? " · la guette des toasts n etait pas armee dans la page : defaut d INSTRUMENT, pas de l app" : "")
+    + (a && a.schreibungen ? ` · ecritures en vol a la fin de l attente : ${a.schreibungen.ok ? "aucune" : `${a.schreibungen.inFlight} apres ${a.schreibungen.sekunden} s`}` : "")
+  : `la porte a dit « ${a.antwort.text} » (${a.antwort.typ}, apres ${a.nach_s} s)`;
 
 // ============================================================
 //  ATTEINDRE UN ECRAN — par l id de la vue, jamais par son libelle.
@@ -209,6 +387,54 @@ async function zumStamm(page, o) {
   const pret = await bis(page, () => ({ tabelle: !!document.querySelector("table.stamm-mitarbeiter") }), null, (x) => x.tabelle, 25);
   return pret.ok ? { ok: true, wie: nav.wie }
     : { ok: false, grund: "l ecran Stammdaten est actif mais aucune « table.stamm-mitarbeiter » n est rendue en 25 s" };
+}
+
+// ============================================================
+//  LE REGIME DOCUMENTAIRE EN VIGUEUR — LU AVANT D ARMER QUOI QUE CE SOIT.
+//
+//  Pourquoi un geste du REGISTRE a besoin de ce reglage de STAMMDATEN : parce
+//  qu une case « Pflicht » ne coute rien sous un regime, et ferme la maison
+//  entiere sous l autre.
+//   · `istVoraussetzung(typ)` rend true pour TOUT type `pflicht`, quelle que
+//     soit la fonction exercee (grep « if (typ.pflicht) return true » dans
+//     src/modules/verwaltung/logic.js) ;
+//   · sous le regime STRICT seulement, `maPlanbar` pousse un motif `fehlt`
+//     pour chaque homme qui n a AUCUN exemplaire de ce type (grep
+//     « if (dokumentRegel(einstellungen) === "auch_fehlend") » dans le meme
+//     fichier) — et personne ne possede notre type d essai.
+//  Armer Pflicht sur un type d essai sous le regime strict rend donc les
+//  quinze hommes du monde VT2609 « nicht planbar » pendant toute la fenetre
+//  de la bascule (800 ms au mieux, jusqu a 25 s par sens, et la file du
+//  magasin court une a trois minutes sous le balayage), pendant que sept
+//  autres profils mesurent justement la planification et la liberation de
+//  paie. C est un objet TROUVE qu on abime, meme brievement.
+//
+//  LE REGIME SE LIT PAR LA STRUCTURE, JAMAIS PAR UN MOT. Le meme ecran porte
+//  bien une phrase qui dit le regime (grep « regel === "auch_fehlend" » dans
+//  VerwaltungBereich.jsx), mais elle passe par tt() dans les six langues. On
+//  lit donc les RADIOS de Stammdaten : leur ordre vient du magasin, pas de la
+//  langue (grep « export const DOKUMENT_REGELN » dans
+//  src/modules/verwaltung/logic.js rend ["nur_abgelaufen","auch_fehlend"]),
+//  donc l index 1 coche EST le regime strict.
+//
+//  Et quand la section n est pas rendue — le droit dedie darfDokumentRegel
+//  (grep « DOKUMENTREGEL_ROLLEN » dans src/lib/roles.js) — on ne DEVINE pas :
+//  « je n ai pas pu lire » n autorise pas a armer.
+// ============================================================
+async function sperrregelLesen(page, o) {
+  const nav = await zumStamm(page, o);
+  if (!nav.ok) return { bekannt: false, grund: `l ecran Stammdaten n est pas atteint : ${nav.grund}` };
+  const r = await bis(page, () => {
+    const radios = [...document.querySelectorAll('input[type=radio][name="dokregel"]')];
+    return { anzahl: radios.length, gewaehlt: radios.findIndex((x) => x.checked) };
+  }, null, (x) => x.anzahl >= 2 && x.gewaehlt >= 0, 20);
+  if (!r.ok) {
+    return { bekannt: false, lu: r.lu,
+      grund: 'la section « NACHWEISE — SPERRREGEL FÜR DIE PLANUNG » ne rend pas ses deux radios coches en 20 s (input[type=radio][name="dokregel"]) : le droit dedie darfDokumentRegel refuse ce profil, ou l ecran ne dit pas le regime en vigueur' };
+  }
+  return { bekannt: true, index: r.lu.gewaehlt,
+    // DOKUMENT_REGELN = ["nur_abgelaufen", "auch_fehlend"] : l index 1 est le strict.
+    streng: r.lu.gewaehlt === 1, anzahl: r.lu.anzahl };
 }
 
 /** L ecran « Dokumente & Scheine », prêt : le registre des Dokumenttypen OU
@@ -324,6 +550,81 @@ const frageSchliessen = (page) => page.evaluate(() => {
   return false;
 });
 
+/** DIRE NON A UNE QUESTION — et ne JAMAIS toucher son bouton principal.
+ *
+ *  `frageSchliessen` clique `.btn-prim` : sur une boite d information c est
+ *  « Verstanden », mais sur une VRAIE question ce serait « oui ». Ici on veut
+ *  l inverse : ouvrir la question pour la LIRE, puis la refuser. Le chemin du
+ *  non est triple, et le troisieme ne depend d aucun bouton :
+ *   ① « Abbrechen » (.m-actions .btn-ghost, Bestaetigen.jsx:130) ;
+ *   ② la croix (.m-x, Bestaetigen.jsx:77) ;
+ *   ③ la touche Echap, que la boite ecoute (Bestaetigen.jsx:57).
+ *  Les trois passent par `onAbbrechen` → `aufloesen(false)` (FrageHost.jsx:47)
+ *  → `frage()` rend `false` (frage.js:66, sans `eingabe`) → l appelant sort
+ *  sur son « if (!await frage(…)) return; » AVANT toute ecriture. */
+async function frageAbbrechen(page) {
+  const wie = await page.evaluate(() => {
+    const m = document.querySelector(".modal.frage-box");
+    if (!m) return "deja fermee";
+    const nein = m.querySelector(".m-actions .btn-ghost");
+    if (nein && !nein.disabled) { nein.click(); return "Abbrechen"; }
+    const x = m.querySelector(".m-x");
+    if (x) { x.click(); return "croix"; }
+    return null;
+  });
+  let zu = await bis(page, () => ({ offen: !!document.querySelector(".modal.frage-box") }), null, (x) => !x.offen, 8);
+  if (!zu.ok) {
+    // ③ Echap : la boite l ecoute sur window, aucun bouton n est requis.
+    await page.keyboard.press("Escape").catch(() => {});
+    zu = await bis(page, () => ({ offen: !!document.querySelector(".modal.frage-box") }), null, (x) => !x.offen, 8);
+    return { ok: zu.ok, wie: zu.ok ? "Echap" : (wie || "aucun chemin") };
+  }
+  return { ok: true, wie: wie || "deja fermee" };
+}
+
+/** DESARMER — refermer TOUTE question ouverte, et par le seul chemin du NON.
+ *
+ *  Pourquoi une BOUCLE : `FrageHost` ne rend que `liste[0]` (grep
+ *  « const aktuelle = liste[0] » dans src/components/FrageHost.jsx). Une
+ *  seconde question mise en file derriere la premiere n apparait donc qu une
+ *  fois celle-ci fermee — et elle est, elle aussi, une detente armee.
+ *
+ *  Pourquoi c est VITAL ici : `frageBeantworten` clique `.m-actions .btn-prim`
+ *  quoi qu il arrive. Une question laissee ouverte par un geste est donc
+ *  CONFIRMEE par le geste suivant du lot. Sur la Sperrregel, ce bouton ecrit
+ *  le regime de toute la maison. */
+async function fragenRaeumen(page, max = 5) {
+  const wege = [];
+  // « JE N AI PAS PU REGARDER » N EST PAS « IL N Y A PAS DE BOITE ».
+  //  Le repli d hier etait `.catch(() => false)` : un contexte detruit (une
+  //  navigation, une page gelee) rendait « aucune boite ouverte », donc
+  //  `{ok:true}` — un desarmement declare REUSSI sans que personne ait
+  //  regarde, sur une maison peut-etre encore armee. C est un faux vert sur
+  //  la remise en etat elle-meme. On distingue donc trois etats, et
+  //  l illisible ne vaut jamais le calme.
+  const schauen = async () => {
+    try { return await page.evaluate(() => !!document.querySelector(".modal.frage-box")) ? "offen" : "zu"; }
+    catch (e) { return { blind: String((e && e.message) || e).slice(0, 140) }; }
+  };
+  for (let i = 0; i < max; i += 1) {
+    const etat = await schauen();
+    if (etat && etat.blind) {
+      return { ok: false, geschlossen: wege.length, wege, blind: etat.blind,
+        warum: "l ecran n a pas pu etre relu (contexte detruit ou page gelee) : on ne declare pas une maison desarmee sans l avoir vue" };
+    }
+    if (etat === "zu") return { ok: true, geschlossen: wege.length, wege };
+    const zu = await frageAbbrechen(page);
+    wege.push(zu.wie);
+    if (!zu.ok) return { ok: false, geschlossen: wege.length - 1, wege, letzter: zu.wie };
+  }
+  const letzterBlick = await schauen();
+  if (letzterBlick && letzterBlick.blind) {
+    return { ok: false, geschlossen: wege.length, wege, erschoepft: true, blind: letzterBlick.blind,
+      warum: "l ecran n a pas pu etre relu au dernier tour du desarmement" };
+  }
+  return { ok: letzterBlick === "zu", geschlossen: wege.length, wege, erschoepft: true };
+}
+
 // ---------- lectures d ecran ----------
 
 /** La table des Mitarbeiter de Stammdaten : une ligne = { name, urlaub, × }. */
@@ -353,15 +654,41 @@ const stammLesen = (page) => page.evaluate(() => {
  *  « ⚙ Voraussetzung für 375 HIB » qu un `innerText` entier ramasserait. */
 const registerLesen = (page) => page.evaluate(() => {
   const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+  // LA CORBEILLE VIT SOUS UN <details> FERME, ET innerText Y REND « ».
+  //  C est la lecon du 17.09 : en Chrome, `innerText` d un noeud qui n est pas
+  //  rendu vaut la chaine vide, tandis que `textContent` rend son vrai texte.
+  //  Toutes les lignes du Papierkorb tombaient donc au `.filter(z => z.name)`
+  //  qui suit, et le registre se lisait « corbeille vide » quelle qu en soit
+  //  la garniture : notre propre type d essai, laisse la par un tour
+  //  precedent, etait INVISIBLE — on en recreait un jumeau.
+  //  Le repli ne s arme que quand innerText est vide : sur une ligne RENDUE il
+  //  faut garder innerText, lui seul coupe la seconde ligne de la cellule
+  //  (« ⚙ Voraussetzung für 375 HIB ») que textContent recollerait au nom.
   const nom = (tr) => {
     const tds = [...tr.querySelectorAll("td")];
-    const erste = tds[0] ? String(tds[0].innerText || "").split("\n")[0] : "";
-    return n(erste).replace(/^[^\p{L}\p{N}]+/u, "");
+    const roh = tds[0] ? (String(tds[0].innerText || "") || String(tds[0].textContent || "")) : "";
+    return n(roh.split("\n")[0]).replace(/^[^\p{L}\p{N}]+/u, "");
   };
-  const zelle = document.querySelector('[data-testid^="dokumenttyp-stufen-"]');
-  const sec = zelle ? zelle.closest("section.sec")
-    : [...document.querySelectorAll("section.sec")].find((s) => /DOKUMENTTYP/i.test(n((s.querySelector(".sec-t") || {}).innerText)));
+  // LA SECTION SE TROUVE PAR TROIS ANCRES DE STRUCTURE, JAMAIS PAR SON TITRE.
+  //  Le repli d hier cherchait /DOKUMENTTYP/i dans le `.sec-t` — or ce titre
+  //  passe par tt() (« DOKUMENTTYPEN — REGISTER » dans VerwaltungBereich.jsx)
+  //  et sort en turc, en polonais ou en roumain selon le poste : le repli
+  //  etait aveugle des que la langue changeait, et le BLOCKED « section
+  //  introuvable » reposait alors sur un mot allemand. Les trois ancres
+  //  ci-dessous n existent QUE dans cette section-la et ne se traduisent pas :
+  //   ① une ligne au registre (`dokumenttyp-stufen-<id>`) ;
+  //   ② le formulaire du registre ouvert (`dokumenttyp-warnstufen`) ;
+  //   ③ une ligne de corbeille avec son retour (`dokumenttyp-zurueck-<id>`).
+  //  Quand aucune ne repond, on rend `null` : l appelant dit alors « section
+  //  introuvable » sans avoir a nommer une langue.
+  const anker = document.querySelector('[data-testid^="dokumenttyp-stufen-"]')
+    || document.querySelector("[data-testid=dokumenttyp-warnstufen]")
+    || document.querySelector('[data-testid^="dokumenttyp-zurueck-"]');
+  const sec = anker ? anker.closest("section.sec") : null;
   if (!sec) return null;
+  // Meme repli que `nom` : sous le <details> ferme de la corbeille, innerText
+  // est vide et textContent dit la verite.
+  const txt = (el) => (el ? n(String(el.innerText || "") || String(el.textContent || "")) : null);
   const ligne = (tr) => {
     const stufenTd = tr.querySelector('[data-testid^="dokumenttyp-stufen-"]');
     const zurueck = tr.querySelector('[data-testid^="dokumenttyp-zurueck-"]');
@@ -370,10 +697,11 @@ const registerLesen = (page) => page.evaluate(() => {
     return {
       id: stufenTd ? String(stufenTd.getAttribute("data-testid")).replace("dokumenttyp-stufen-", "") : null,
       name: nom(tr),
-      kategorie: n((tr.querySelector(".kf-chip.grau") || {}).innerText),
-      stufen: stufenTd ? [...stufenTd.querySelectorAll(".kf-chip")].map((c) => n(c.innerText)) : [],
+      kategorie: txt(tr.querySelector(".kf-chip.grau")),
+      stufen: stufenTd ? [...stufenTd.querySelectorAll(".kf-chip")].map((c) => txt(c)) : [],
       pflicht: pf ? pf.getAttribute("aria-pressed") === "true" : null,
-      grund: tds[3] ? n(tds[3].innerText) : null,
+      entfernt: tds[2] ? txt(tds[2]) : null,
+      grund: tds[3] ? txt(tds[3]) : null,
       zurueckId: zurueck ? String(zurueck.getAttribute("data-testid")).replace("dokumenttyp-zurueck-", "") : null,
     };
   };
@@ -445,7 +773,8 @@ async function probeMitarbeiterAnlegen(page) {
   //  table a gagne une ligne » ne prouve donc pas que NOTRE clic l a faite :
   //  si « + Mitarbeiter » n aboutit pas pendant qu une autre voie ajoute et
   //  nomme une fiche, le compte monte quand meme. On compte donc les lignes
-  //  ENCORE ANONYMES (`data-ma === "Neuer Mitarbeiter"`, App.jsx:12754, hors
+  //  ENCORE ANONYMES (`data-ma === "Neuer Mitarbeiter"` — grep « name:"Neuer Mitarbeiter" »
+  //  dans src/legacy/App.jsx ; une chaine posee en dur, hors
   //  tt()) avant et apres, et on exige EXACTEMENT une de plus.
   //
   //  IL N Y A PLUS DE REPLI. L ancien `|| trs[trs.length - 1]` designait la
@@ -532,12 +861,109 @@ async function probeMitarbeiterSicherstellen(page, o) {
   return probeMitarbeiterAnlegen(page);
 }
 
+// ============================================================
+//  « ＋ Typ » N EST PAS UN BOUTON QUI MANQUE : C EST UN BOUTON QUI SE RETIRE.
+//
+//  LA CAUSE DU ROUGE DU SECOND TOUR, mot pour mot : « aucun Dokumenttyp
+//  d essai a supprimer … le bouton « ＋ Typ » (.sec-h button.btn-ghost du
+//  registre) est absent ». Il n etait pas absent, il etait RETIRE :
+//  VerwaltungBereich.jsx:458 le rend sous `{!form && …}`. Tant qu un
+//  formulaire du registre est ouvert — celui de la creation, ou celui que le
+//  ✎ des paliers ouvre — le « ＋ Typ » n existe PAS dans le DOM. Le lot lui
+//  meme ouvre ce formulaire deux gestes plus tot.
+//
+//  ET IL RESTE OUVERT PLUS LONGTEMPS QU ON NE CROIT. `speichern`
+//  (VerwaltungBereich.jsx:396-401) fait `await vw.dokumentTypSpeichern(form)`
+//  PUIS `setForm(null)` : le formulaire ne se referme qu au RETOUR de la
+//  porte. Or le magasin applique d abord en local et met le depart en file
+//  (doctrine B) : la LIGNE du registre montre la nouvelle valeur tout de
+//  suite, la porte, elle, peut mettre une a trois minutes sous le balayage.
+//  Un geste qui rend PASS des qu il voit la ligne bouger s en va donc en
+//  laissant le formulaire ouvert derriere lui — et le geste suivant lit
+//  « ＋ Typ absent ».
+//
+//  D OU CES DEUX REGLES, tenues par la fonction ci-dessous :
+//   ① la FERMETURE DU FORMULAIRE EST L ACCUSE DE LA MAISON. `setForm(null)`
+//      n est atteint qu apres le retour de la porte, et un echec laisse le
+//      formulaire ouvert avec son toast « err » : attendre la fermeture, c est
+//      attendre la REPONSE, pas la peinture locale ;
+//   ② avant de conclure « ＋ Typ absent », on laisse le formulaire se fermer,
+//      et s il s obstine on clique « Abbrechen » (VerwaltungBereich.jsx:533 :
+//      `onClick={() => setForm(null)}`) — un geste qui n ECRIT RIEN, ne touche
+//      aucun objet du monde, et rend au registre le bouton qu on cherche.
+// ============================================================
+
+/** Le formulaire du registre est FERME, et « ＋ Typ » est revenu.
+ *  Rend { ok, wie, lu } : `wie` dit si la boite s est fermee seule (la porte a
+ *  repondu) ou s il a fallu « Abbrechen » (la porte n avait pas repondu).
+ *
+ *  LA SECTION SE TROUVE PAR UNE CELLULE A `data-testid`, jamais par son titre
+ *  (« DOKUMENTTYPEN — REGISTER » passe par tt() et sort en turc au poste qui
+ *  l a choisi) ; a defaut, par le champ des paliers, qui n existe QUE dans le
+ *  formulaire de ce registre-la. Le poseur est RECOPIE dans chaque evaluate :
+ *  ce fichier ne passe aucun helper par une chaine (pas d `eval` dans la page). */
+async function typFormRuhen(page, sekunden = 90) {
+  const erste = await page.evaluate(() => {
+    const anker = document.querySelector('[data-testid^="dokumenttyp-stufen-"]')
+      || document.querySelector("[data-testid=dokumenttyp-warnstufen]");
+    const sec = anker ? anker.closest("section.sec") : null;
+    if (!sec) return { sektion: false };
+    return { sektion: true,
+      formOffen: !!sec.querySelector(".kf-item.blau"),
+      plusTyp: !!sec.querySelector(".sec-h button.btn-ghost") };
+  });
+  if (!erste.sektion) return { ok: false, wie: "sektion fehlt", lu: erste };
+  if (!erste.formOffen && erste.plusTyp) return { ok: true, wie: "rien a fermer", lu: erste };
+
+  // ① On laisse la porte repondre : sa reponse EST la fermeture.
+  const allein = await bis(page, () => {
+    const z = document.querySelector('[data-testid^="dokumenttyp-stufen-"]');
+    const sec = z ? z.closest("section.sec") : null;
+    if (!sec) return { sektion: false };
+    return { sektion: true, formOffen: !!sec.querySelector(".kf-item.blau"),
+      plusTyp: !!sec.querySelector(".sec-h button.btn-ghost") };
+  }, null, (x) => x.sektion && !x.formOffen && x.plusTyp, sekunden);
+  if (allein.ok) return { ok: true, wie: `ferme par l app en moins de ${sekunden} s (la porte a repondu)`, lu: allein.lu };
+
+  // ② La porte n a pas repondu : on annule. « Abbrechen » ne fait que
+  //    `setForm(null)` — aucune ecriture, aucun objet du monde touche.
+  const abbruch = await page.evaluate(() => {
+    const z = document.querySelector('[data-testid^="dokumenttyp-stufen-"]');
+    const sec = z ? z.closest("section.sec") : null;
+    const f = sec && sec.querySelector(".kf-item.blau");
+    const b = f && f.querySelector(".kf-lt-akt .btn-ghost");
+    if (!b || b.disabled) return false;
+    b.scrollIntoView({ block: "center", behavior: "instant" });
+    const r = b.getBoundingClientRect();
+    if (!(r.width > 0 && r.height > 0)) return false;
+    b.click(); return true;
+  });
+  const zurueck = await bis(page, () => {
+    const z = document.querySelector('[data-testid^="dokumenttyp-stufen-"]');
+    const sec = z ? z.closest("section.sec") : null;
+    if (!sec) return { sektion: false };
+    return { sektion: true, formOffen: !!sec.querySelector(".kf-item.blau"),
+      plusTyp: !!sec.querySelector(".sec-h button.btn-ghost") };
+  }, null, (x) => x.sektion && !x.formOffen && x.plusTyp, 15);
+  return { ok: zurueck.ok, lu: zurueck.lu,
+    wie: zurueck.ok ? `« Abbrechen » apres ${sekunden} s sans reponse de la porte` : "ni fermeture ni annulation",
+    abbruch_geklickt: abbruch };
+}
+
 /** Cree un Dokumenttyp d essai par le geste de la fonction S81 : « ＋ Typ »,
  *  Name, Kategorie, paliers d alerte, jamais Pflicht. Rend { ok, name, id }. */
 async function probeTypAnlegen(page, basis, warnung) {
+  // Le formulaire d un geste precedent cache « ＋ Typ » : on ne conclut pas
+  // « absent » avant d avoir laisse la porte repondre (VerwaltungBereich.jsx:458).
+  const ruhe = await typFormRuhen(page);
   const avant = await registerLesen(page);
   if (!avant) return { ok: false, grund: "la section « DOKUMENTTYPEN — REGISTER » est introuvable" };
-  if (!avant.hatPlusTyp) return { ok: false, grund: "le bouton « ＋ Typ » (.sec-h button.btn-ghost du registre) est absent" };
+  if (!avant.hatPlusTyp) {
+    return { ok: false, form_offen: avant.formOffen, ruhe,
+      grund: avant.formOffen
+        ? `le bouton « ＋ Typ » n est pas rendu parce qu un FORMULAIRE du registre reste ouvert (grep « {!form && <button className="btn-ghost sm no-print" » dans src/modules/verwaltung/components/VerwaltungBereich.jsx), et il ne s est ferme ni de lui-meme ni par « Abbrechen » (${ruhe.wie}) : la porte du type precedent n a pas repondu`
+        : `le bouton « ＋ Typ » (.sec-h button.btn-ghost du registre) est absent alors qu AUCUN formulaire n est ouvert (lu : ${JSON.stringify(ruhe.lu)})` };
+  }
   const name = freierName([...avant.zeilen, ...avant.korb].map((z) => z.name), basis);
 
   const ouvert = await page.evaluate(() => {
@@ -558,8 +984,14 @@ async function probeTypAnlegen(page, basis, warnung) {
       el.dispatchEvent(new Event("input", { bubbles: true }));
       el.dispatchEvent(new Event("change", { bubbles: true }));
     };
-    const f = document.querySelector(".kf-item.blau");
-    if (!f) return { ok: false, grund: "le formulaire a disparu" };
+    // LE FORMULAIRE DU REGISTRE, PAS UN AUTRE. L Unterlagenkasten ouvre lui
+    // aussi un `.kf-item.blau` (« ＋ Dokument hinzufügen ») : un selecteur
+    // global saisirait celui-la si les deux etaient ouverts, et « Speichern »
+    // deposerait une piece au dossier d un homme au lieu de creer un type.
+    // Le champ des paliers n existe QUE dans le formulaire du registre.
+    const warnAnker = document.querySelector("[data-testid=dokumenttyp-warnstufen]");
+    const f = warnAnker ? warnAnker.closest(".kf-item.blau") : null;
+    if (!f) return { ok: false, grund: "le formulaire du registre a disparu ([data-testid=dokumenttyp-warnstufen] sans .kf-item.blau au-dessus)" };
     const nameFeld = f.querySelector("label.lbl input.inp");
     const kat = f.querySelector("label.lbl select.inp");
     const warnFeld = f.querySelector("[data-testid=dokumenttyp-warnstufen]");
@@ -576,13 +1008,35 @@ async function probeTypAnlegen(page, basis, warnung) {
   if (!rempli.ok) return { ok: false, grund: rempli.grund };
   await warten(300);
 
+  // LA GUETTE S ARME AVANT LE CLIC. Le toast « ✓ Dokumenttyp gespeichert »
+  // (VerwaltungBereich.jsx:398) vit 2,6 s : releve apres l attente du
+  // registre, il n est deja plus la — et un refus (« err ») se perdait avec.
+  const marke = await toastWache(page);
   const speichern = await page.evaluate(() => {
-    const b = document.querySelector(".kf-item.blau .kf-lt-akt .btn-prim");
+    // Le « Speichern » DU REGISTRE : on part du champ des paliers, qui
+    // n existe que la (l Unterlagenkasten a son propre .kf-item.blau).
+    const anker = document.querySelector("[data-testid=dokumenttyp-warnstufen]");
+    const f = anker ? anker.closest(".kf-item.blau") : null;
+    const b = f && f.querySelector(".kf-lt-akt .btn-prim");
     if (!b || b.disabled) return false;
     b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return true;
   });
-  if (!speichern) return { ok: false, grund: "le bouton « Speichern » du formulaire (.kf-item.blau .kf-lt-akt .btn-prim) est absent ou desactive" };
+  if (!speichern) return { ok: false, grund: "le bouton « Speichern » du formulaire du registre (.kf-item.blau .kf-lt-akt .btn-prim, sous [data-testid=dokumenttyp-warnstufen]) est absent ou desactive" };
 
+  // ============================================================
+  //  DEUX PREUVES, DANS CET ORDRE, ET CHACUNE A SON PRIX.
+  //   ① L ECHO LOCAL — la ligne au registre. Il arrive tout de suite (le
+  //      magasin applique en local avant de mettre le depart en file) : on le
+  //      cherche en premier parce qu il est GRATUIT.
+  //   ② LA REPONSE DE LA PORTE. Le refus de `dokumentTypSpeichern` (nom vide,
+  //      categorie inconnue, doublon de nom) est SYNCHRONE — il precede toute
+  //      ecriture et son toast « err » est deja la. Un coup d oeil de 8 s
+  //      suffit donc quand l echo est venu ; quand il n est PAS venu, on paye
+  //      la vraie attente (la file peut courir deux minutes) parce que c est
+  //      alors la seule chose qui explique le rouge.
+  //   ③ ET LA FERMETURE DU FORMULAIRE, plus bas, qui est l accuse definitif :
+  //      `setForm(null)` n est atteint qu au retour de la porte.
+  // ============================================================
   const gespeichert = await bis(page, (nom) => {
     const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
     for (const z of document.querySelectorAll('[data-testid^="dokumenttyp-stufen-"]')) {
@@ -591,25 +1045,115 @@ async function probeTypAnlegen(page, basis, warnung) {
       if (erste === nom) return { da: true, id: String(z.getAttribute("data-testid")).replace("dokumenttyp-stufen-", "") };
     }
     return { da: false };
-  }, name, (x) => x.da, 25);
-  if (!gespeichert.ok) {
-    return { ok: false, grund: `le registre ne relit pas la ligne « ${name} » en 25 s · toasts : ${JSON.stringify(await letzteToasts(page))}` };
+  }, name, (x) => x.da, 45);
+  const antwort = await antwortAbwarten(page, marke,
+    gespeichert.ok ? { sekunden: 8, nachlauf: 0 } : { sekunden: 90, nachlauf: 20 });
+  if (antwort.refus) {
+    return { ok: false, toasts: antwort.toasts,
+      grund: `« Speichern » du type d essai « ${name} » refuse par la porte : « ${antwort.refus} » (dokumentTypSpeichern — nom obligatoire, categorie connue, pas de doublon)` };
   }
+  if (!gespeichert.ok) {
+    return { ok: false, toasts: antwort.toasts,
+      grund: `le registre ne relit pas la ligne « ${name} » en 45 s · ${antwortWort(antwort)}` };
+  }
+  // ET ON NE S EN VA PAS EN LAISSANT LE FORMULAIRE OUVERT. Tant qu il l est,
+  // « ＋ Typ » n existe pas (grep « {!form && » dans VerwaltungBereich.jsx) et
+  // le geste SUIVANT du lot lirait « bouton absent » — le rouge du second tour.
+  //
+  // POURQUOI CETTE FABRIQUE RAPPORTE SON ECHEC AU LIEU DE LE TRANCHER, alors
+  // que le geste des paliers, lui, le tranche : ce n est pas la meme preuve
+  // qui est en jeu. Chez les paliers, la fermeture du formulaire EST la seule
+  // chose qui atteste le retour de la porte, d ou le FAIL. Ici, l appelant
+  // qui joue la fonction (« verwaltung-dokumenttyp-anlegen ») enchaine sur
+  // `neuLaden`, c est-a-dire un `page.reload()` : le formulaire n est plus un
+  // etat React qui survit, il est DETRUIT, et le registre relu apres le
+  // rechargement prouve l ecriture bien mieux qu une fermeture. Rendre FAIL
+  // ici fabriquerait un faux rouge sur une ecriture demontree. Le drapeau
+  // voyage donc jusqu au verdict, ou il est CONSIGNE et lisible, et les
+  // appelants qui ne rechargent PAS (via `probeTypSicherstellen`) trouvent
+  // chacun `typFormRuhen` en tete de leur propre chemin.
+  const ruheNach = await typFormRuhen(page);
   if (basis === PROBE_TYP) retenu.typ = name;
-  return { ok: true, name, id: gespeichert.lu.id, neu: true, kategorie: rempli.kategorie, zeilen_vorher: avant.zeilen.length };
+  return { ok: true, name, id: gespeichert.lu.id, neu: true, kategorie: rempli.kategorie,
+    zeilen_vorher: avant.zeilen.length, antwort: antwort.antwort,
+    form_zu: ruheNach.ok, form_zu_wie: ruheNach.wie };
 }
 
-/** Un Dokumenttyp d essai EXISTE (celui du lauf, sinon un neuf). */
+/** LE RETOUR D UN TYPE D ESSAI RESTE EN CORBEILLE DEPUIS UN TOUR PRECEDENT.
+ *
+ *  Le geste du retrait/retour se joue sur LE MEME monde a chaque tour : quand
+ *  son second temps a echoue hier, notre type marque dort dans la corbeille.
+ *  Il n y a alors rien a recreer — « BE-Probe Papierkorb 2 », « … 3 »
+ *  empileraient des jumeaux que personne ne relirait. On RAMENE le notre, par
+ *  le geste meme que la fiche decrit (↩ Wiederherstellen, motif obligatoire),
+ *  et on le dit. Le type revient AVEC SON ID : c est la promesse de la porte
+ *  (`dokumentTypWiederherstellen`, verwaltung/repository.js). */
+async function ausKorbHolen(page, name, id) {
+  const marke = await toastWache(page);
+  const klick = await page.evaluate((k) => {
+    const korb = document.querySelector("details.vw-korb");
+    // Un <details> ferme ne rend rien de cliquable : on l ouvre, comme une main.
+    if (korb && !korb.open) korb.open = true;
+    const b = document.querySelector(`[data-testid="dokumenttyp-zurueck-${k}"]`);
+    if (!b || b.disabled) return false;
+    b.scrollIntoView({ block: "center", behavior: "instant" });
+    const r = b.getBoundingClientRect();
+    if (!(r.width > 0 && r.height > 0)) return false;
+    b.click(); return true;
+  }, id);
+  if (!klick) return { ok: false, grund: `le « ↩ Wiederherstellen » de « ${name} » n a pas pu etre clique (desactive ou sans surface a l ecran)` };
+  const boite = await frageBeantworten(page, { grund: "BE-Lauf : recuperation du type d essai laisse en corbeille par le tour precedent (bloc BE, verwaltung lot 1)" });
+  if (!boite.ok) return { ok: false, grund: `la question « Dokumenttyp wiederherstellen — Grund ist Pflicht » n a pas abouti : ${boite.grund}` };
+  const zurueck = await bis(page, (n0) => {
+    const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+    for (const z of document.querySelectorAll('[data-testid^="dokumenttyp-stufen-"]')) {
+      const tds = [...z.closest("tr").querySelectorAll("td")];
+      const erste = tds[0] ? n(String(tds[0].innerText || "").split("\n")[0]).replace(/^[^\p{L}\p{N}]+/u, "") : "";
+      if (erste === n0) return { da: true, id: String(z.getAttribute("data-testid")).replace("dokumenttyp-stufen-", "") };
+    }
+    return { da: false };
+  }, name, (x) => x.da, 45);
+  // L echo local est gratuit, la porte explique ce qu il ne dit pas.
+  const antwort = await antwortAbwarten(page, marke,
+    zurueck.ok ? { sekunden: 8, nachlauf: 0 } : { sekunden: 90, nachlauf: 20 });
+  if (antwort.refus) return { ok: false, toasts: antwort.toasts, grund: `la porte refuse le retour : « ${antwort.refus} »` };
+  return zurueck.ok
+    ? { ok: true, id: zurueck.lu.id, antwort: antwort.antwort }
+    : { ok: false, toasts: antwort.toasts, grund: `« ${name} » ne revient pas au registre 45 s apres « Wiederherstellen » · ${antwortWort(antwort)}` };
+}
+
+/** Un Dokumenttyp d essai EXISTE AU REGISTRE (celui du lauf, celui que le tour
+ *  precedent a laisse en corbeille, sinon un neuf). Rend { ok, name, id, wie }. */
 async function probeTypSicherstellen(page, o, basis, warnung = "60, 30, 7") {
   const nav = await zuDokumente(page, o);
   if (!nav.ok) return { ok: false, grund: nav.grund };
+  // Un formulaire laisse ouvert par le geste precedent cache « ＋ Typ » et
+  // fausserait la lecture du registre : on le laisse se fermer d abord.
+  await typFormRuhen(page);
   const avant = await registerLesen(page);
   if (!avant) return { ok: false, grund: "la section « DOKUMENTTYPEN — REGISTER » est introuvable sur l ecran" };
   const gesucht = basis === PROBE_TYP ? retenu.typ : null;
   const da = (gesucht && avant.zeilen.find((z) => z.name === gesucht))
     || avant.zeilen.find((z) => z.name === basis)
     || avant.zeilen.find((z) => z.name.startsWith(basis));
-  if (da) { if (basis === PROBE_TYP) retenu.typ = da.name; return { ok: true, name: da.name, id: da.id, neu: false }; }
+  if (da) {
+    if (basis === PROBE_TYP) retenu.typ = da.name;
+    return { ok: true, name: da.name, id: da.id, neu: false, wie: "deja au registre (depot d un tour precedent)", ausTourVorher: true };
+  }
+  // Notre marque dort-elle en corbeille ? Alors c est NOTRE depot d hier, et
+  // la porte du retour est la : on le ramene au lieu d empiler un jumeau.
+  const imKorb = avant.korb.find((z) => z.name === basis) || avant.korb.find((z) => z.name.startsWith(basis));
+  if (imKorb) {
+    if (!imKorb.zurueckId) {
+      return { ok: false, korb: imKorb,
+        grund: `« ${imKorb.name} » (notre depot d un tour precedent) est EN CORBEILLE et aucun « ↩ Wiederherstellen » n y est rendu : grep « if (!darf) return null » dans src/modules/verwaltung/components/RueckwegKnopf.jsx — le retour est reserve a VERWALTUNG_RUECKWEG_ROLLEN (master, chefin, verwaltung) et la session ne porte pas ce role` };
+    }
+    const holen = await ausKorbHolen(page, imKorb.name, imKorb.zurueckId);
+    if (!holen.ok) return { ok: false, korb: imKorb, grund: `le type d essai du tour precedent ne se laisse pas ramener de la corbeille : ${holen.grund}` };
+    if (basis === PROBE_TYP) retenu.typ = imKorb.name;
+    return { ok: true, name: imKorb.name, id: holen.id, neu: false, ausTourVorher: true,
+      wie: "ramene de la corbeille ou le tour precedent l avait laisse", rueckweg_da: true };
+  }
   return probeTypAnlegen(page, basis, warnung);
 }
 
@@ -769,7 +1313,8 @@ export const GESTE = {
 
   // ------------------------------------------------------------
   //  S80 · Stammdaten › « + Mitarbeiter » — l entree d un nouvel homme.
-  //  Fiche : add() (App.jsx:12722) fait naitre « Neuer Mitarbeiter » sans
+  //  Fiche : la fabrique du bouton (grep « name:"Neuer Mitarbeiter" » dans
+  //  src/legacy/App.jsx) fait naitre « Neuer Mitarbeiter » sans
   //  question ni confirmation, avec sa ligne mitarbeiter_angelegt ; puis
   //  chaque cellule remplie ecrit sa propre ligne mitarbeiter_geaendert.
   //  On joue les deux temps — la naissance, puis deux cellules (Name et
@@ -852,6 +1397,15 @@ export const GESTE = {
       // poste, elles ne sont pas lisibles. Ce geste ne les a donc pas vues.
       verlauf_spur_geprueft: false,
       verlauf_spur_bemerkung: "mitarbeiter_angelegt / mitarbeiter_geaendert sont du domaine stammdaten, invisible au journal filtre de la Verwaltung (EIGENE_VERLAUF_DOMAENEN.verwaltung) : non verifiable depuis ce poste",
+      // HONNETETE SUR CE QUE CE GESTE LAISSE AU MONDE, ET QU IL NE PEUT PAS
+      // NE PAS LAISSER. La fonction sous test EST la naissance d une fiche :
+      // il n existe pas de version du geste qui n ajoute pas un homme. Cette
+      // fiche neuve n a ni piece ni Funktion, donc sous le regime strict
+      // (« auch_fehlend ») elle compte pour un dans le radar « WER IST NICHT
+      // PLANBAR » que d autres lots relisent. Ce n est pas une remise en etat
+      // manquee — c est le geste lui-meme — mais le pupitre doit le savoir.
+      // Le retrait est joue par « verwaltung-stamm-mitarbeiter-entfernen ».
+      welt_behaelt: `une fiche d essai « ${fait.name} », sans piece ni Funktion, jusqu au geste du retrait`,
     } };
   },
 
@@ -939,7 +1493,8 @@ export const GESTE = {
   //  dokumentRegelSetzen — qui refuse de reecrire le meme regime, sonne les
   //  nouveaux bloques et trace dokumentregel_geaendert.
   //
-  //  CE GESTE NE BASCULE PLUS RIEN — IL LIT, ET IL REND BLOCKED.
+  //  CE GESTE NE BASCULE RIEN : IL OUVRE LA QUESTION, LA LIT, DIT NON,
+  //  DESARME, ET IL REND BLOCKED SUR LE SECOND TEMPS.
   //
   //  Ce n est pas une prudence de style, c est ce que le code de la maison
   //  impose. La Sperrregel est le reglage de la maison ENTIERE : elle ne peut
@@ -999,23 +1554,263 @@ export const GESTE = {
     if (avant.anzahl < 2) return { statut: "FAIL", lu: avant, grund: "la section ne porte qu un seul regime : il n y a rien a basculer" };
     if (avant.gewaehlt < 0) return { statut: "FAIL", lu: avant, grund: "aucun des deux regimes n est coche : l ecran ne dit pas le regime en vigueur" };
 
-    // L ecran offre le geste, la session en a le droit, et la recette n a pas
-    // celui de le jouer. On le dit — avec ce qu il faudrait pour le jouer.
+    // ============================================================
+    //  ON VA AUSSI LOIN QUE LE MONDE LE PERMET : JUSQU A LA QUESTION.
+    //
+    //  Le tour precedent s arretait a la lecture des deux radios et rendait
+    //  BLOCKED. C etait honnete, mais court : la fiche decrit une chaine —
+    //  radio, PUIS question « Sperrregel für die Planung ändern? » (gefahr
+    //  quand le regime vise est le strict, avec le detail « Sperrt sofort alle
+    //  Mitarbeiter mit unvollständiger Akte »), PUIS seulement la porte. Or
+    //  `dokRegelWechseln` (grep ce nom dans src/legacy/App.jsx) s ecrit
+    //  « if(!await frage(…))return; » : tant qu on REPOND NON, la fonction
+    //  sort AVANT `dokumentRegelSetzen`. Rien n est ecrit, aucune cloche ne
+    //  part, aucune ligne de Verlauf ne nait.
+    //  On ouvre donc la question, on la LIT, et on dit non. Le second temps
+    //  (la bascule elle-meme) reste injoue, et le motif dit pourquoi.
+    //
+    //  LE NON EST GARANTI PAR TROIS CHEMINS (frageAbbrechen : « Abbrechen »,
+    //  la croix, Echap) et, sans `eingabe`, `frage()` rend un BOOLEEN (grep
+    //  « const aufloesen = (ja, texte) » dans src/lib/frage.js) : il n y a pas
+    //  ici le piege du « {ok:false} truthy ».
+    //
+    //  ============================================================
+    //  MAIS OUVRIR CETTE QUESTION, C EST ARMER UNE DETENTE.
+    //  Sa reponse OUI ecrit `dokumentRegel` pour l entreprise entiere. Et
+    //  `frageBeantworten`, qu APPELLENT les gestes suivants de ce lot, clique
+    //  `.m-actions .btn-prim` quoi qu il arrive — c est-a-dire, sur cette
+    //  boite-la, « Regel ändern ». Une question laissee ouverte ici serait
+    //  donc CONFIRMEE par le geste d apres : la bascule partirait sans que
+    //  personne ne l ait voulue, avec ses cloches « nicht_planbar » a chaque
+    //  Mitarbeiter reel, sa ligne au Verlauf, et aucun chemin de retour.
+    //
+    //  ET LA RAISON QUE LE TOUR PRECEDENT DONNAIT EST FAUSSE. Il ecrivait,
+    //  quand la boite ne se montrait pas : « frage() a mis la question en file
+    //  faute d hote monte, donc rien n est ecrit ». L hote EST monte —
+    //  `FrageHost` s abonne au montage (grep `frageHostSetzen` dans
+    //  src/components/FrageHost.jsx) et `frage()` ne remplit sa
+    //  `warteschlange` que s il n y a PAS d abonne (grep
+    //  « if (abonnent) abonnent(eintrag); » dans src/lib/frage.js). Une boite
+    //  qu on ne VOIT pas en 12 s existe donc : derriere une autre (FrageHost
+    //  ne rend que `liste[0]`), ou peinte plus tard. Elle reste ARMEE.
+    //
+    //  TROIS REGLES EN DECOULENT, ET ELLES SONT TENUES CI-DESSOUS :
+    //   ① on n arme jamais derriere la boite d un autre geste ;
+    //   ② tout chemin de sortie passe par le desarmement (`fragenRaeumen`
+    //      dans un `finally`) ;
+    //   ③ si le desarmement echoue, le verdict est FAIL et le motif NOMME le
+    //      bouton qu aucune main ne doit toucher. Une remise en etat ratee ne
+    //      se commente pas dans un champ a cote d un vert : elle se declare.
+    // ============================================================
+    const schonOffen = await page.evaluate(() => {
+      const m = document.querySelector(".modal.frage-box");
+      if (!m) return null;
+      const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+      return { titel: n((m.querySelector(".modal-h b") || {}).innerText),
+        knopf: n((m.querySelector(".m-actions .btn-prim") || {}).innerText) };
+    });
+    if (schonOffen) {
+      return { statut: "BLOCKED", lu: { ...avant, fremde_frage: schonOffen },
+        grund: `RIEN N A ETE ARME. Une question d un geste precedent est encore devant l ecran (« ${schonOffen.titel} », bouton principal « ${schonOffen.knopf} ») : la question de la Sperrregel s ouvrirait DERRIERE elle (FrageHost ne rend que liste[0]) et le geste suivant du lot, qui clique toujours « .m-actions .btn-prim », confirmerait « Regel ändern » pour toute la maison. La boite se ferme a la main par « Abbrechen », puis ce geste se rejoue` };
+    }
+
+    const ziel = avant.gewaehlt === 0 ? 1 : 0;   // l AUTRE regime, celui qu on ne veut pas poser
+    const marke = await toastWache(page);
+    const klick = await page.evaluate((i) => {
+      const radios = [...document.querySelectorAll('input[type=radio][name="dokregel"]')];
+      const r = radios[i];
+      if (!r || r.disabled) return false;
+      r.scrollIntoView({ block: "center", behavior: "instant" });
+      // La surface se mesure APRES le defilement : un radio hors ecran reste
+      // « clique » sans que personne n ait pu le cliquer.
+      const b = r.getBoundingClientRect();
+      if (!(b.width > 0 && b.height > 0)) return false;
+      r.click(); return true;
+    }, ziel);
+    if (!klick) {
+      return { statut: "BLOCKED", lu: { ...avant, ziel },
+        grund: `le radio du regime « ${avant.labels[ziel]} » n a pas de surface a l ecran ou est desactive : la question ne peut meme pas etre ouverte` };
+    }
+
+    // A PARTIR D ICI UNE QUESTION DE LA MAISON EST ARMEE. Le corps du geste
+    // vit dans `spiel` pour qu AUCUN de ses retours ne puisse sortir sans
+    // passer par le desarmement du `finally` ci-dessous.
+    const spiel = async () => {
+    const box = await frageLesen(page, 12);
+    if (!box.ok) {
+      // PAS DE BOITE EN 12 s NE VEUT PAS DIRE PAS DE QUESTION. L hote est
+      // monte (voir l en-tete) : la question existe, derriere une autre ou
+      // peinte plus tard, et le `finally` la refermera — le compte des boites
+      // fermees (`frage_geraeumt`) le dira. On mesure donc ici ce qui compte
+      // vraiment : le regime a-t-il bouge ?
+      const unveraendert = await bis(page, () => {
+        const radios = [...document.querySelectorAll('input[type=radio][name="dokregel"]')];
+        return { gewaehlt: radios.findIndex((r) => r.checked) };
+      }, null, (x) => x.gewaehlt === avant.gewaehlt, 10);
+      return { statut: "FAIL",
+        lu: { ...avant, nach_dem_klick: unveraendert.lu },
+        grund: unveraendert.ok
+          ? `le clic sur « ${avant.labels[ziel]} » ne montre AUCUNE question en 12 s (.modal.frage-box) alors que la fiche en fait le premier temps (grep « const dokRegelWechseln » dans src/legacy/App.jsx). Le regime coche est relu inchange : rien n a ete ecrit. Voir « frage_geraeumt » — si une boite a ete fermee au desarmement, elle etait bien la, simplement invisible en 12 s`
+          : `le clic sur « ${avant.labels[ziel]} » ne montre AUCUNE question ET le regime a change (${avant.gewaehlt} → ${unveraendert.lu && unveraendert.lu.gewaehlt}) : la bascule se serait ecrite SANS la question que la fiche exige — DEFAUT GRAVE, la maison est passee en « ${avant.labels[ziel]} » et attend une main` };
+    }
+
+    // ============================================================
+    //  LA BOITE LUE EST-ELLE LA NOTRE ? Le texte de la question est
+    //  `text:tt(dokumentRegelLabel(r))` (grep « const dokRegelWechseln » dans
+    //  src/legacy/App.jsx), exactement la chaine que le <b> du radio porte
+    //  deja (grep « name=\"dokregel\" » : le <b> est dans le <span> qui suit) :
+    //  la comparaison tient dans les six langues du poste, sans qu aucun mot
+    //  allemand n y soit ecrit en dur.
+    //
+    //  MAIS ELLE NE TIENT PAS TELLE QUELLE — C EST LA MEME CHAINE, PAS LE MEME
+    //  RENDU. Le <b> vit dans `<label className="lbl">`, et `.lbl` porte
+    //  `text-transform:uppercase` (grep « .lbl{font-size:var(--fs-xxs) » dans
+    //  src/styles.js) qu AUCUNE regle ne remet a `none` pour ce <b>. La boite,
+    //  elle, rend son texte dans un `<p className="frage-t">` (grep
+    //  « frage-t » dans src/components/Bestaetigen.jsx) dont la regle de style
+    //  ne porte aucun `text-transform`. `innerText` rend le texte TEL QUE
+    //  PEINT : capitales d un cote, casse normale de l autre. L egalite
+    //  stricte d hier echouait donc a CHAQUE tour, et ce geste n aurait plus
+    //  jamais rendu son BLOCKED honnete — il aurait accuse l app d avoir
+    //  ouvert la mauvaise boite. C est la lecon du 17.09 (« un format qui ne
+    //  colle pas se lit comme une absence »), en capitales cette fois.
+    //
+    //  On normalise donc LES DEUX COTES, avec la meme normalisation que la
+    //  maison emploie pour le mot a retaper (grep « const normWort » dans
+    //  src/lib/frage.js : trim, toUpperCase, puis İ et ı ramenes a I, parce
+    //  qu un poste en turc casse autrement le meme mot).
+    // ============================================================
+    const gleichesWort = (x) => String(x == null ? "" : x).replace(/\s+/g, " ").trim()
+      .toUpperCase().replace(/[İı]/g, "I");
+    if (box.gelesen.text && avant.labels[ziel]
+      && gleichesWort(box.gelesen.text) !== gleichesWort(avant.labels[ziel])) {
+      return { statut: "FAIL", lu: { ...avant, ziel, frage: box.gelesen, erwarteter_text: avant.labels[ziel],
+        verglichen: { boite: gleichesWort(box.gelesen.text), radio: gleichesWort(avant.labels[ziel]) } },
+        grund: `la boite ouverte apres le clic sur « ${avant.labels[ziel]} » ne porte pas le texte de ce regime mais « ${box.gelesen.text} » (titre « ${box.gelesen.titel} », bouton « ${box.gelesen.knopf} ») : ce n est pas la question de la fiche, et rien ne doit lui etre repondu OUI. Les deux textes sont compares SANS la casse (le <b> du radio est peint en capitales par « .lbl{…text-transform:uppercase} » dans src/styles.js), donc l ecart est reel` };
+    }
+
+    // ============================================================
+    //  LE BORD QUE LA FICHE NOMME, ET QU ON PEUT VERIFIER SANS RIEN ECRIRE :
+    //  « si regime strict, gefahr:true ». `gefahr` ne se lit pas a la couleur
+    //  (elle depend du theme) mais au PICTOGRAMME, qui est ecrit en dur :
+    //  « 🗑 » quand gefahr, « ? » sinon (grep « gefahr ? "🗑" : "?" » dans
+    //  src/components/Bestaetigen.jsx). Et l ordre des regimes est fixe par le
+    //  magasin, non par la langue : grep « export const DOKUMENT_REGELN » dans
+    //  src/modules/verwaltung/logic.js rend ["nur_abgelaufen","auch_fehlend"],
+    //  donc le radio d INDEX 1 est le strict. `dokRegelWechseln` passe
+    //  « gefahr:r==="auch_fehlend" » : la question du strict DOIT porter 🗑,
+    //  celle du standard un « ? ».
+    //
+    //  ET LE DEFAUT PAR DEFAUT DE L HOTE NE FAUSSE PAS CETTE LECTURE : grep
+    //  « gefahr={aktuelle.gefahr !== false} » dans src/components/FrageHost.jsx
+    //  — toute question SANS `gefahr` explicite est peinte en danger. Ici
+    //  l appelant le passe toujours, `false` compris, donc les deux sens se
+    //  distinguent vraiment.
+    // ============================================================
+    const ic = await page.evaluate(() => {
+      const el = document.querySelector(".modal.frage-box .modal-h .antrag-ic");
+      return el ? String(el.innerText || "").trim() : null;
+    });
+    const gefahrErwartet = ziel === 1;      // index 1 = « auch_fehlend », le strict
+    const zu = await frageAbbrechen(page);
+    if (!zu.ok) {
+      return { statut: "FAIL", lu: { ...avant, frage: box.gelesen },
+        grund: "la question « Sperrregel für die Planung ändern? » ne se referme par AUCUN des trois chemins (Abbrechen, croix, Echap) : la boite reste devant l ecran et bloque les gestes suivants du lot" };
+    }
+    // RIEN NE DOIT AVOIR BOUGE : ni le regime coche, ni une ecriture en vol,
+    // ni un toast. Les trois sont mesures, aucun n est affirme.
+    const nach = await bis(page, () => {
+      const radios = [...document.querySelectorAll('input[type=radio][name="dokregel"]')];
+      return { gewaehlt: radios.findIndex((r) => r.checked) };
+    }, null, (x) => x.gewaehlt === avant.gewaehlt, 10);
+    const stille = await antwortAbwarten(page, marke, { sekunden: 4, nachlauf: 0 });
+    if ((ic === "🗑") !== gefahrErwartet) {
+      return { statut: "FAIL", lu: { ...avant, ziel, frage: box.gelesen, piktogramm: ic, gefahr_erwartet: gefahrErwartet },
+        grund: `la question du regime « ${avant.labels[ziel]} » (index ${ziel}, DOKUMENT_REGELN[${ziel}] = ${ziel === 1 ? "auch_fehlend" : "nur_abgelaufen"}) porte le pictogramme « ${ic} » : ${gefahrErwartet ? "le regime strict doit etre pose comme un DANGER (🗑) — grep « gefahr:r===\"auch_fehlend\" » dans src/legacy/App.jsx et « gefahr ? \"🗑\" : \"?\" » dans src/components/Bestaetigen.jsx" : "le regime standard ne doit PAS etre pose comme un danger (« ? » attendu)"}` };
+    }
+    if (!nach.ok) {
+      return { statut: "FAIL", lu: { ...avant, frage: box.gelesen, nach_dem_nein: nach.lu },
+        grund: `apres un NON a la question, l ecran coche « ${avant.labels[nach.lu && nach.lu.gewaehlt >= 0 ? nach.lu.gewaehlt : avant.gewaehlt]} » au lieu de « ${avant.labels[avant.gewaehlt]} » : ou bien la bascule s est ecrite malgre le refus (grep « const dokRegelWechseln » dans src/legacy/App.jsx : « if(!await frage(…))return; » doit sortir AVANT dokumentRegelSetzen), ou bien l ecran ment sur le regime en vigueur — dans les deux cas la maison est a relire a la main, et si elle est passee en « ${avant.labels[ziel]} » il faut l y ramener par un profil de DOKUMENTREGEL_ROLLEN` };
+    }
+
+    // L ecran offre le geste, la session en a le droit, la question a ete lue
+    // — et le SECOND temps reste injoue, volontairement. On dit tout.
     return { statut: "BLOCKED", lu: {
       regimes: avant.labels,
       regime_in_kraft: avant.labels[avant.gewaehlt],
       regime_index: avant.gewaehlt,
       radios_gesperrt: avant.gesperrt,
       recht_da: true,
+      frage_geoeffnet: true,
+      frage_titel: box.gelesen.titel,
+      frage_text: box.gelesen.text,
+      frage_details: box.gelesen.details,
+      frage_knopf: box.gelesen.knopf,
+      frage_gefahr: ic === "🗑",
+      frage_piktogramm: ic,
+      nein_wie: zu.wie,
+      gefahr_erwartet: gefahrErwartet,
+      nichts_geschrieben: { regime_unveraendert: nach.ok, kein_toast: stille.stumm, toasts: stille.toasts },
       gespielt: false,
-      was_fehlt: "une maison d essai (ou une decision du pupitre) : la bascule ecrit sur le monde trouve",
+      was_fehlt: "une maison d essai (ou une decision du pupitre) : la bascule ecrit sur le monde trouve, pour toute la maison a la fois",
     },
-    grund: "geste NON joue, volontairement. La Sperrregel est le reglage de la maison entiere : elle ne peut pas se jouer sur un objet d essai, et une bascule "
-      + "(a) laisse la maison en regime strict des que l aller sort en echec — aucun chemin de retour n est garanti ; "
-      + "(b) envoie par dokumentRegelSetzen une cloche « nicht_planbar » a CHAQUE Mitarbeiter reel qui devient bloque, qu aucun retour ne reprend ; "
-      + "(c) laisse deux lignes « dokumentregel_geaendert » au Verlauf de la maison. "
-      + `L ecran EST la et le droit EST accorde (deux regimes lus : ${JSON.stringify(avant.labels)}, en vigueur : « ${avant.labels[avant.gewaehlt]} ») — `
-      + "il manque une maison ou la bascule ne touche personne. Au pupitre de decider si ce geste se joue a la main, hors campagne." };
+    grund: "PREMIER TEMPS JOUE, SECOND TEMPS REFUSE. Le radio du regime oppose a bien ouvert la question de la fiche "
+      + `(« ${box.gelesen.titel} » · « ${box.gelesen.text} » · bouton « ${box.gelesen.knopf} » · pictogramme « ${ic} »), et la recette y a repondu NON (${zu.wie}) : `
+      + "grep « const dokRegelWechseln » dans src/legacy/App.jsx — « if(!await frage(…))return; » sort alors AVANT dokumentRegelSetzen ; le regime coche est relu inchange et aucun toast n est venu. "
+      + "LA BASCULE ELLE-MEME NE SE JOUE PAS, et ce n est pas un manque de droit : (a) le reglage est UNIQUE pour toute la maison, il n existe aucun objet d essai a basculer ; "
+      + "(b) dokumentRegelSetzen (grep « export async function dokumentRegelSetzen » dans src/modules/verwaltung/repository.js) envoie une cloche « nicht_planbar » a CHAQUE Mitarbeiter que le regime strict bloque en plus, et le retour ne calcule neuGesperrt que dans l autre sens : la liste revient vide, aucune cloche n est retiree, aucun chemin de la porte ne les reprend ; "
+      + "(c) huit profils mesurent EN MEME TEMPS sur ce staging — un regime strict en vigueur une a trois minutes (le temps que l ecriture retombe) fausserait la planification et la liberation de paie de tous les autres lots ; "
+      + "(d) chaque sens laisse sa ligne « dokumentregel_geaendert » au Verlauf de la maison. "
+      + `L ecran EST la et le droit EST accorde (regimes lus : ${JSON.stringify(avant.labels)}, en vigueur : « ${avant.labels[avant.gewaehlt]} »). `
+      + "PRECONDITION NOMMEE : une maison d essai (un locataire dedie) ou un creneau ou aucun autre lot ne mesure ; le geste se joue alors a la main, "
+      + "par un profil de DOKUMENTREGEL_ROLLEN (master, chefin, teamleiter, verwaltung), qui bascule, relit le radar « WER IST NICHT PLANBAR », rebascule, "
+      + "et reprend a la main les cloches « nicht_planbar » posees entre-temps. Aucun autre lot du balayage ne peut semer cette precondition : elle n est pas un objet, c est l etat de la maison." };
+    };
+
+    // ============================================================
+    //  LE DESARMEMENT — il passe AVANT le verdict, et il peut le renverser.
+    //
+    //  `finally` : meme un jet (page gelee, contexte detruit par une
+    //  navigation) laisse la boite se refermer. Et si elle ne se referme pas,
+    //  le geste ne rend pas son BLOCKED honnete par-dessus une maison armee :
+    //  il rend FAIL, il NOMME la boite restee a l ecran et le bouton qu aucune
+    //  main ne doit toucher, et il dit le geste qui repare. C est la lecon du
+    //  mois : une remise en etat qui echoue n est pas une note en marge d un
+    //  vert, c est le verdict lui-meme.
+    // ============================================================
+    let verdikt = null;
+    let jet = null;
+    let raeumung = null;
+    try { verdikt = await spiel(); }
+    catch (e) { jet = String((e && e.message) || e).slice(0, 300); }
+    finally { raeumung = await fragenRaeumen(page, 5); }
+    if (!raeumung || !raeumung.ok) {
+      return { statut: "FAIL",
+        lu: { ...avant, ziel, raeumung, verdikt_ohne_raeumung: verdikt && verdikt.statut, jet },
+        grund: "LA MAISON RESTE ARMEE, ET C EST LE VERDICT. La question « Sperrregel für die Planung ändern? » "
+          + `a ete ouverte sur le regime « ${avant.labels[ziel]} » et `
+          // « Je n ai pas pu regarder » et « elle ne se ferme pas » menent au
+          // meme geste de reparation, mais pas au meme recit : le pupitre doit
+          // savoir si la boite a ETE VUE ouverte ou si l ecran etait illisible.
+          + (raeumung && raeumung.blind
+            ? `l ecran n a PAS pu etre relu pour le prouver refermee (« ${raeumung.blind} » — ${raeumung.warum}) : `
+              + `chemins du NON essayes avant de perdre la vue : ${JSON.stringify(raeumung.wege)}. `
+            : `ne s est refermee par AUCUN des trois chemins du NON (Abbrechen, croix, Echap — essais : ${JSON.stringify(raeumung && raeumung.wege)}). `)
+          + (raeumung && raeumung.blind
+            ? "OBJET PEUT-ETRE RESTE CASSE, ET C EST LE MEME TRAITEMENT : une boite « .modal.frage-box » peut vivre encore a l ecran de ce profil"
+            : "OBJET RESTE CASSE : une boite « .modal.frage-box » vit encore a l ecran de ce profil")
+          + " ; son bouton principal est « Regel ändern » et il ECRIT dokumentRegel pour TOUTE l entreprise "
+          + "(cloches « nicht_planbar » a chaque Mitarbeiter bloque, ligne au Verlauf, aucun chemin de retour). "
+          + "GESTE QUI REPARE, A LA MAIN ET TOUT DE SUITE : sur ce poste, fermer la boite par « Abbrechen » ou par Echap — ne JAMAIS toucher son bouton principal — "
+          + `puis relire le radio coche : il doit rester « ${avant.labels[avant.gewaehlt]} ». Tant que la boite est la, aucun autre geste de ce lot ne doit etre joue : `
+          + "le premier qui appelle frageBeantworten cliquerait « Regel ändern »." };
+    }
+    if (jet) {
+      return { statut: "FAIL", lu: { ...avant, ziel, frage_geraeumt: raeumung },
+        grund: `le geste s est interrompu sur un jet pendant que la question etait ouverte : « ${jet} ». La boite a bien ete refermee ensuite (${JSON.stringify(raeumung.wege)}), donc rien n a ete ecrit ; le geste est a rejouer` };
+    }
+    verdikt.lu = { ...(verdikt.lu || {}), frage_geraeumt: raeumung };
+    return verdikt;
   },
 
   // ------------------------------------------------------------
@@ -1084,9 +1879,23 @@ export const GESTE = {
       return { statut: "FAIL", lu: { ...lu, fremde },
         grund: `le journal filtre rend un domaine hors des trois permis (icones etrangeres : ${JSON.stringify(fremde)}) — EIGENE_VERLAUF_DOMAENEN.verwaltung = verwaltung, antraege, dateien` };
     }
-    // MESURE, pas affirmation : le domaine stammdaten n a pas d icone au
-    // catalogue (dIc retombe sur « • », deja pris par le controle ci-dessus),
-    // et son libelle sort alors en clair — on relit les deux.
+    // ============================================================
+    //  MESURE, pas affirmation — et le seul mot allemand du fichier, PROUVE.
+    //
+    //  La jambe de STRUCTURE porte le verdict : « stammdaten » n a d entree ni
+    //  dans DOMAENE_IC ni dans DOMAENE_LABEL (grep « const DOMAENE_IC » dans
+    //  src/modules/verlauf/components/VerlaufView.jsx), donc `dIc` retombe sur
+    //  « • » — une icone que le controle des etrangeres ci-dessus attrape
+    //  DEJA et qui rend FAIL avant d arriver ici.
+    //
+    //  La jambe du MOT n est qu un renfort, et elle est legitime : faute
+    //  d entree dans DOMAENE_LABEL, `dLabel` rend `tt("stammdaten")` (grep
+    //  « const dLabel = » dans le meme fichier), et « stammdaten » N EST PAS
+    //  dans src/i18n.auto.js (verifie : zero occurrence) — tt() le rend donc
+    //  identique dans les six langues. Ce mot est un temoin, pas une
+    //  traduction. Et il ne peut de toute facon accorder aucun PASS : les
+    //  deux jambes ne savent que FAIRE ECHOUER.
+    // ============================================================
     const stammdatenSichtbar = lu.domaenen.some((d) => /stammdaten/i.test(d)) || lu.ikonen.includes("•");
     if (stammdatenSichtbar) {
       return { statut: "FAIL", lu: { ...lu, stammdaten_sichtbar: true },
@@ -1106,9 +1915,18 @@ export const GESTE = {
   "verwaltung-dokumenttyp-anlegen": async (page, o) => {
     const nav = await zuDokumente(page, o);
     if (!nav.ok) return { statut: "BLOCKED", lu: nav, grund: nav.grund };
+    // Un formulaire laisse ouvert par un geste precedent RETIRE « ＋ Typ »
+    // (VerwaltungBereich.jsx:458) : un BLOCKED prononce avant cette remise au
+    // calme accuserait l ecran de ne pas offrir ce qu il offre.
+    const ruhe = await typFormRuhen(page);
     const avant = await registerLesen(page);
-    if (!avant) return { statut: "BLOCKED", lu: null, grund: "la section du registre des Dokumenttypen est introuvable (ni [data-testid^=dokumenttyp-stufen-], ni un .sec-t contenant « DOKUMENTTYP »)" };
-    if (!avant.hatPlusTyp) return { statut: "BLOCKED", lu: avant, grund: "le bouton « ＋ Typ » (.sec-h button.btn-ghost du registre) n est pas rendu" };
+    if (!avant) return { statut: "BLOCKED", lu: null, grund: "la section du registre des Dokumenttypen est introuvable : aucune de ses trois ancres de structure n est a l ecran ([data-testid^=dokumenttyp-stufen-] une ligne du registre, [data-testid=dokumenttyp-warnstufen] son formulaire, [data-testid^=dokumenttyp-zurueck-] une ligne de corbeille) — le titre n est PAS interroge, il passe par tt()" };
+    if (!avant.hatPlusTyp) {
+      return { statut: "BLOCKED", lu: { ...avant, ruhe },
+        grund: avant.formOffen
+          ? `le bouton « ＋ Typ » n est pas rendu : un FORMULAIRE du registre reste ouvert et le retire (grep « {!form && <button className="btn-ghost sm no-print" » dans src/modules/verwaltung/components/VerwaltungBereich.jsx), et il ne s est ferme ni seul ni par « Abbrechen » (${ruhe.wie})`
+          : "le bouton « ＋ Typ » (.sec-h button.btn-ghost du registre) n est pas rendu, aucun formulaire n etant ouvert" };
+    }
 
     const fait = await probeTypAnlegen(page, PROBE_TYP, "60, 30, 7");
     if (!fait.ok) return { statut: "FAIL", lu: { zeilen_vorher: avant.zeilen.length }, grund: fait.grund };
@@ -1138,6 +1956,13 @@ export const GESTE = {
       name: fait.name, id: zeile.id, kategorie: zeile.kategorie, stufen: zeile.stufen, pflicht: zeile.pflicht,
       zeilen_vorher: avant.zeilen.length, zeilen_nachher: nach.zeilen.length,
       uebersicht: spalte, nach_neuladen: true, schreibungen: retour.schreibungen,
+      // La fermeture du formulaire est CONSIGNEE, pas exigee : ce PASS ne
+      // repose pas sur elle. Ce qui le porte est plus fort — le registre relu
+      // APRES un `page.reload()` (voir `neuLaden`), qui detruit de toute facon
+      // le formulaire et son etat React. Le drapeau reste lisible au pupitre
+      // pour dire si la porte avait repondu AVANT le rechargement.
+      formular_zu_vor_neuladen: fait.form_zu, formular_wie_vor_neuladen: fait.form_zu_wie,
+      formular_durch_neuladen_zerstoert: true,
     } };
   },
 
@@ -1157,10 +1982,57 @@ export const GESTE = {
   //  ferme toutes les fonctions de tous les hommes qui n ont pas la piece.
   // ------------------------------------------------------------
   "verwaltung-dokumenttyp-pflicht": async (page, o) => {
+    // ============================================================
+    //  LA PORTE DE RETOUR SE CONSTATE AVANT, ET ELLE N EST PAS LE BOUTON.
+    //
+    //  Le second clic ramene bien `aria-pressed` — cette porte-la est jugee
+    //  plus bas, et son echec rend FAIL. Mais la bascule a un SECOND effet,
+    //  sur des objets qu aucun clic ne remet en place : sous le regime strict
+    //  (« auch_fehlend »), un type Pflicht que personne ne possede rend les
+    //  quinze hommes du monde VT2609 « nicht planbar » pendant toute la
+    //  fenetre — voir l en-tete de `sperrregelLesen` pour la chaine de code.
+    //  Sept autres profils mesurent en meme temps la planification et la
+    //  liberation de paie : ils liraient des rouges que NOUS aurions poses.
+    //  C est la lecon du 17.09 (« verifier la porte de retour avant de
+    //  poser ») : on lit le regime AVANT de toucher au premier bouton, et
+    //  s il est strict on ne pose rien.
+    // ============================================================
+    const regel = await sperrregelLesen(page, o);
+    if (!regel.bekannt) {
+      return { statut: "BLOCKED", lu: { sperrregel: regel },
+        grund: "RIEN N A ETE POSE : le regime documentaire en vigueur n a pas pu etre lu, et on n arme pas « Pflicht » sans le connaitre. "
+          + `Lecture tentee sur les radios de Stammdaten (input[type=radio][name="dokregel"]) : ${regel.grund}. `
+          + "POURQUOI CELA COMPTE : sous le regime strict, un type Pflicht que personne ne possede sort TOUS les Mitarbeiter de la planification "
+          + "(grep « if (typ.pflicht) return true » puis « if (dokumentRegel(einstellungen) === \"auch_fehlend\") » dans src/modules/verwaltung/logic.js), "
+          + "et aucun clic ne rend aux autres lots les mesures faussees pendant la fenetre. "
+          + "PRECONDITION NOMMEE : un profil qui voit la section « NACHWEISE — SPERRREGEL FÜR DIE PLANUNG » (droit darfDokumentRegel, "
+          + "grep « DOKUMENTREGEL_ROLLEN » dans src/lib/roles.js : master, chefin, teamleiter, verwaltung), afin que le regime se lise sur les radios avant la bascule" };
+    }
+    if (regel.streng) {
+      return { statut: "BLOCKED", lu: { sperrregel: regel },
+        grund: "RIEN N A ETE POSE : la maison est en regime STRICT (le radio coche est DOKUMENT_REGELN[1] = « auch_fehlend », "
+          + "grep « export const DOKUMENT_REGELN » dans src/modules/verwaltung/logic.js). Sous ce regime, armer « Pflicht » sur un type "
+          + "que PERSONNE ne possede — et personne ne possede notre type d essai — pousse un motif « fehlt » pour CHAQUE Mitarbeiter "
+          + "(grep « if (dokumentRegel(einstellungen) === \"auch_fehlend\") » dans le meme fichier, via « if (typ.pflicht) return true ») : "
+          + "les quinze hommes du monde VT2609 deviennent « nicht planbar » le temps de la fenetre — 800 ms au mieux, jusqu a 25 s par sens, "
+          + "et la file du magasin court une a trois minutes sous le balayage. Sept autres profils mesurent en ce moment la planification "
+          + "et la liberation de paie : ils liraient des rouges poses par cette recette, et le second clic ne les leur rendrait pas. "
+          + "PRECONDITION NOMMEE : soit la maison en regime standard (« nur_abgelaufen », DOKUMENT_REGELN[0]) le temps du geste — "
+          + "un reglage unique pour toute l entreprise, qui ne se fabrique pas sur un objet d essai et que ce lot refuse de basculer "
+          + "(voir « verwaltung-sperrregel ») — soit un creneau ou AUCUN autre lot ne mesure, soit une maison d essai. "
+          + "Le geste se joue alors a la main : armer, relire le radar « WER IST NICHT PLANBAR », desarmer" };
+    }
     const typ = await probeTypSicherstellen(page, o, PROBE_TYP, "60, 30, 7");
     if (!typ.ok) {
       return { statut: "BLOCKED", lu: null,
         grund: `aucun Dokumenttyp d essai a basculer (on ne bascule jamais un type du catalogue : un Pflicht arme ferme la planification de toute la maison) : ${typ.grund}` };
+    }
+    // LE MEME VERROU QUE DU COTE DES FICHES MITARBEITER, ET POUR LA MEME
+    // RAISON : la fabrique a pu se tromper de ligne, et armer Pflicht sur un type du catalogue seme (Bahnarzt, les onze Prufungsscheine) fermerait des fonctions a des hommes du monde.
+    // Un prefixe n est pas une promesse tant qu il n est pas oppose.
+    if (!String(typ.name || "").startsWith(PROBE_TYP)) {
+      return { statut: "BLOCKED", lu: { typ: typ.name, erwartetes_praefix: PROBE_TYP },
+        grund: `le type retenu s appelle « ${typ.name} » et ne commence pas par « ${PROBE_TYP} » : « Pflicht » ne se bascule JAMAIS sur un type dont la recette ne peut pas prouver qu elle l a fabrique` };
     }
     const anfang = await zeileLesen(page, typ.name);
     if (!anfang.da) return { statut: "FAIL", lu: anfang, grund: `la ligne « ${typ.name} » n est pas au registre` };
@@ -1211,7 +2083,13 @@ export const GESTE = {
       typ: typ.name, pressed_am_anfang: anfang.pressed,
       nach_erstem_klick: arme.lu, nach_zweitem_klick: zurueck.lu,
       zwei_klicks_zwei_wechsel: true,
-      bemerkung: "le type d essai est laisse DESARME : un Pflicht arme fermerait toutes les fonctions de tous les hommes",
+      // Le regime sous lequel le geste a ete joue, lu AVANT le premier clic.
+      // Le chemin qui mene ici est celui du regime STANDARD : un exemplaire
+      // MANQUANT n y bloque personne, donc la fenetre d armement n a pu
+      // toucher que des hommes qui possedent DEJA une piece de ce type —
+      // c est-a-dire, dans ce monde, notre seule fiche « BE-Probe ».
+      sperrregel: regel,
+      bemerkung: "le type d essai est laisse DESARME, et il n a ete arme que sous le regime standard : un Pflicht arme sous le regime strict fermerait toutes les fonctions de tous les hommes",
     } };
   },
 
@@ -1228,6 +2106,13 @@ export const GESTE = {
   "verwaltung-dokumenttyp-warnung": async (page, o) => {
     const typ = await probeTypSicherstellen(page, o, PROBE_TYP, "60, 30, 7");
     if (!typ.ok) return { statut: "BLOCKED", lu: null, grund: `aucun Dokumenttyp d essai a regler (on ne change pas l escalier d alerte d un type du catalogue) : ${typ.grund}` };
+    // LE MEME VERROU QUE DU COTE DES FICHES MITARBEITER, ET POUR LA MEME
+    // RAISON : la fabrique a pu se tromper de ligne, et reecrire l escalier d alerte d un type du catalogue changerait les avis J-30 / J-7 de toute la maison, sans retour.
+    // Un prefixe n est pas une promesse tant qu il n est pas oppose.
+    if (!String(typ.name || "").startsWith(PROBE_TYP)) {
+      return { statut: "BLOCKED", lu: { typ: typ.name, erwartetes_praefix: PROBE_TYP },
+        grund: `le type retenu s appelle « ${typ.name} » et ne commence pas par « ${PROBE_TYP} » : l escalier d alerte ne se reecrit JAMAIS sur un type dont la recette ne peut pas prouver qu elle l a fabrique` };
+    }
     const avant = await zeileLesen(page, typ.name);
     if (!avant.da) return { statut: "FAIL", lu: avant, grund: `la ligne « ${typ.name} » n est pas au registre` };
     if (!avant.hatStift) return { statut: "BLOCKED", lu: avant, grund: "la ligne ne porte pas le bouton d edition « ✎ » (derniere cellule, button.linkbtn sans .del)" };
@@ -1275,14 +2160,55 @@ export const GESTE = {
       const hints = [...document.querySelectorAll(".kf-item.blau .hint")].map((h) => n(h.innerText));
       return { hints };
     }, null, (x) => x.hints.some((h) => ATTENDU.every((m) => h.includes(m))), 8);
+    // ET CET APERCU SE JUGE, IL NE SE CONSIGNE PAS. `vorschau_live: vorschau.ok`
+    // partait dans `lu` a cote d un PASS qui ne le regardait pas : un apercu
+    // mort passait pour vivant. Or la fiche en fait un temps de la fonction,
+    // et il ne depend d AUCUNE porte — c est du `warnungTageParsen(form.
+    // warnungTage)` peint par React a partir de l etat local (grep
+    // « warnungTageParsen(form.warnungTage).map » dans VerwaltungBereich.jsx).
+    // Huit secondes suffisent donc largement, et un silence est un vrai rouge,
+    // pas une file qui n a pas retombe. Rien n a encore ete ecrit a ce stade :
+    // le monde n est pas touche, il n y a pas de remise en etat a faire.
+    if (!vorschau.ok) {
+      // ON NE S EN VA PAS EN LAISSANT LE FORMULAIRE OUVERT, MEME SUR UN ROUGE :
+      // ouvert, il retire « ＋ Typ » du registre et ferait rougir le geste
+      // suivant pour une raison qui n est pas la sienne. « Abbrechen » n ecrit
+      // rien — c est le seul chemin admis ici, jamais « Speichern ».
+      const ruheRot = await typFormRuhen(page, 20);
+      return { statut: "FAIL", lu: { typ: typ.name, saisie: SAISIE, attendu: ATTENDU, hints: (vorschau.lu && vorschau.lu.hints) || [],
+        formular_zu: ruheRot.ok, formular_wie: ruheRot.wie },
+        grund: `RIEN N A ETE ECRIT (le « Speichern » n a pas ete touche). La saisie « ${SAISIE} » a bien ete posee dans le champ `
+          + `« Warnung (Tage vor Ablauf) » ([data-testid=dokumenttyp-warnstufen]), mais l APERCU LIVE que la fiche nomme ne montre pas `
+          + `${JSON.stringify(ATTENDU)} en 8 s : les « .hint » du formulaire bleu rendent ${JSON.stringify((vorschau.lu && vorschau.lu.hints) || [])}. `
+          + "Cet apercu ne passe par aucune porte — il est peint par React depuis l etat local du formulaire "
+          + "(grep « warnungTageParsen(form.warnungTage).map » dans src/modules/verwaltung/components/VerwaltungBereich.jsx) : "
+          + "son silence ne peut pas s expliquer par une file d ecriture qui n a pas retombe. "
+          + (ruheRot.ok
+            ? `REMISE EN ETAT FAITE : le formulaire a ete referme sans rien ecrire (${ruheRot.wie}), et « ＋ Typ » est revenu au registre.`
+            : `OBJET RESTE CASSE : le formulaire d edition de « ${typ.name} » est reste OUVERT (${ruheRot.wie}) et il RETIRE le bouton `
+              + "« ＋ Typ » du registre (grep « {!form && » dans VerwaltungBereich.jsx), donc les gestes suivants du lot liront « bouton absent ». "
+              + "GESTE QUI REPARE, A LA MAIN : ecran « Dokumente & Scheine », section « DOKUMENTTYPEN — REGISTER », cliquer « Abbrechen » au bas "
+              + "du formulaire bleu — jamais « Speichern »") };
+    }
 
+    // La guette AVANT le clic : le toast « ✓ Dokumenttyp gespeichert » vit
+    // 2,6 s et serait deja mort au bout de l attente ci-dessous.
+    const marke = await toastWache(page);
     const speichern = await page.evaluate(() => {
-      const b = document.querySelector(".kf-item.blau .kf-lt-akt .btn-prim");
+      // Le « Speichern » DU REGISTRE, retrouve par le champ des paliers :
+      // l Unterlagenkasten ouvre lui aussi un `.kf-item.blau`.
+      const anker = document.querySelector("[data-testid=dokumenttyp-warnstufen]");
+      const f = anker ? anker.closest(".kf-item.blau") : null;
+      const b = f && f.querySelector(".kf-lt-akt .btn-prim");
       if (!b || b.disabled) return false;
       b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return true;
     });
-    if (!speichern) return { statut: "FAIL", lu: { vorschau: vorschau.lu }, grund: "le bouton « Speichern » du formulaire est absent ou desactive" };
+    if (!speichern) return { statut: "FAIL", lu: { vorschau: vorschau.lu }, grund: "le bouton « Speichern » du formulaire du registre est absent ou desactive" };
 
+    // L ECHO LOCAL D ABORD (gratuit, immediat), LA PORTE ENSUITE : un refus de
+    // `dokumentTypSpeichern` est synchrone et son toast « err » est deja la,
+    // donc 8 s suffisent quand la ligne a bouge ; quand elle n a PAS bouge, on
+    // paye la vraie attente — c est alors la seule chose qui explique le rouge.
     const nach = await bis(page, (n0) => {
       const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
       for (const z of document.querySelectorAll('[data-testid^="dokumenttyp-stufen-"]')) {
@@ -1296,10 +2222,56 @@ export const GESTE = {
     // Le CHANGEMENT, pas seulement l arrivee : l escalier vise a ete choisi
     // pour differer de celui qui etait la, et la lecture doit le voir bouger.
     (x) => JSON.stringify(x.stufen) === JSON.stringify(ATTENDU)
-      && JSON.stringify(x.stufen) !== JSON.stringify(avant.stufen), 25);
+      && JSON.stringify(x.stufen) !== JSON.stringify(avant.stufen), 45);
+    const antwort = await antwortAbwarten(page, marke,
+      nach.ok ? { sekunden: 8, nachlauf: 0 } : { sekunden: 90, nachlauf: 20 });
+    if (antwort.refus) {
+      return { statut: "FAIL", lu: { stufen_vorher: avant.stufen, gelesen: nach.lu, saisie: SAISIE, attendu: ATTENDU, toasts: antwort.toasts },
+        grund: `« Speichern » refuse par la porte : « ${antwort.refus} » — l escalier d alerte n a pas ete ecrit` };
+    }
     if (!nach.ok) {
-      return { statut: "FAIL", lu: { stufen_vorher: avant.stufen, gelesen: nach.lu, saisie: SAISIE, attendu: ATTENDU },
-        grund: `le registre relit ${JSON.stringify(nach.lu && nach.lu.stufen)} au lieu de ${JSON.stringify(ATTENDU)} 25 s apres « Speichern » · toasts : ${JSON.stringify(await letzteToasts(page))}` };
+      return { statut: "FAIL", lu: { stufen_vorher: avant.stufen, gelesen: nach.lu, saisie: SAISIE, attendu: ATTENDU, toasts: antwort.toasts },
+        grund: `le registre relit ${JSON.stringify(nach.lu && nach.lu.stufen)} au lieu de ${JSON.stringify(ATTENDU)} 45 s apres « Speichern » · ${antwortWort(antwort)}` };
+    }
+    // ============================================================
+    //  ON NE S EN VA PAS EN LAISSANT LE FORMULAIRE OUVERT.
+    //  La ligne du registre bouge des que le magasin applique en LOCAL ; la
+    //  porte, elle, peut repondre une a trois minutes plus tard, et c est son
+    //  retour seul qui ferme le formulaire (`setForm(null)`,
+    //  VerwaltungBereich.jsx:399). Partir sur la seule ligne, c est laisser
+    //  derriere soi un formulaire ouvert — et le formulaire ouvert RETIRE le
+    //  « ＋ Typ » du registre (ligne 458). C est LA cause du rouge du second
+    //  tour sur « verwaltung-dokumenttyp-loeschen-retour », qui ne trouvait
+    //  plus de quoi fabriquer son type d essai. La fermeture est donc attendue
+    //  ici, et elle vaut accuse : elle prouve que la porte a repondu.
+    //
+    //  ET ELLE SE JUGE, ELLE NE SE CONSIGNE PAS. `formular_zu: ruhe.ok` etait
+    //  range dans `lu` a cote d un PASS inconditionnel : la signature exacte
+    //  de la faute de la semaine — un drapeau calcule qui RACONTE l echec
+    //  pendant que le statut reste vert. Quand `typFormRuhen` rend
+    //  « ni fermeture ni annulation », la porte n a PAS repondu : le PASS ne
+    //  reposerait plus que sur l echo local du magasin (doctrine B), et le
+    //  formulaire reste ouvert derriere nous — ce qui RETIRE « ＋ Typ »
+    //  (grep « {!form && » dans VerwaltungBereich.jsx) et refabrique le rouge
+    //  du second tour sur le geste suivant. Une remise en etat ratee est le
+    //  verdict, pas une note en marge.
+    // ============================================================
+    const ruhe = await typFormRuhen(page);
+    if (!ruhe.ok) {
+      return { statut: "FAIL", lu: { typ: typ.name, stufen_vorher: avant.stufen, saisie: SAISIE,
+        stufen_nachher: nach.lu.stufen, attendu: ATTENDU, formular_zu: false, formular_wie: ruhe.wie, formular_lu: ruhe.lu,
+        tuer_antwort: antwort.antwort, tuer_nach_s: antwort.nach_s },
+        grund: "LA REMISE EN ETAT A ECHOUE, ET C EST LE VERDICT. L escalier d alerte a bien ete relu "
+          + `(${JSON.stringify(nach.lu.stufen)}), mais le FORMULAIRE D EDITION du Dokumenttyp « ${typ.name} » `
+          + `est reste OUVERT a l ecran de ce profil : ni la porte ne l a referme, ni « Abbrechen » n y est parvenu (${ruhe.wie}). `
+          + "DEUX CONSEQUENCES, et la seconde est la plus grave : (1) le retour de la porte n a jamais ete constate — "
+          + "`setForm(null)` n est atteint qu APRES `await vw.dokumentTypSpeichern(form)` (grep « const speichern = async () » dans "
+          + "src/modules/verwaltung/components/VerwaltungBereich.jsx), donc rien ne prouve que l ecriture est partie plutot que peinte en local ; "
+          + "(2) tant que ce formulaire est ouvert, le bouton « ＋ Typ » n existe PAS dans le DOM (il est rendu sous « {!form && … } » "
+          + "dans la meme section), et tout geste suivant du lot qui a besoin de fabriquer un Dokumenttyp d essai lira « bouton absent ». "
+          + `OBJET RESTE CASSE : le formulaire d edition de « ${typ.name} », section « DOKUMENTTYPEN — REGISTER » de l ecran `
+          + "« Dokumente & Scheine ». GESTE QUI REPARE, A LA MAIN : sur cet ecran, cliquer « Abbrechen » au bas du formulaire bleu "
+          + "(il ne fait que refermer, il n ecrit rien), puis verifier que « ＋ Typ » est revenu en tete de la section." };
     }
     return { statut: "PASS", lu: {
       typ: typ.name, stufen_vorher: avant.stufen, saisie: SAISIE,
@@ -1307,6 +2279,11 @@ export const GESTE = {
       stufen_nachher: nach.lu.stufen, attendu: ATTENDU,
       normalisierung: `« ${SAISIE} » → ${ATTENDU.join(" · ")} : le doublon tombe, l escalier se trie du plus large au plus serre`,
       escalier_gewechselt: JSON.stringify(nach.lu.stufen) !== JSON.stringify(avant.stufen),
+      tuer_antwort: antwort.antwort, tuer_nach_s: antwort.nach_s,
+      // Ce drapeau est desormais une CONDITION du PASS, plus un commentaire :
+      // le chemin qui mene ici est celui ou `ruhe.ok` est vrai.
+      formular_zu: ruhe.ok, formular_wie: ruhe.wie, formular_zu_geprueft: true,
+      aus_tour_vorher: !!typ.ausTourVorher, typ_wie: typ.wie || null,
     } };
   },
 
@@ -1322,14 +2299,62 @@ export const GESTE = {
   //  ainsi ni l ordre du lauf ni un rejeu partiel ne se genent.
   //  LA PREUVE FINALE EST L ID : un type qui revient avec une autre Kennung
   //  ne serait plus retrouve par les documents deja saisis.
+  //
+  //  LE ROUGE DU SECOND TOUR NE VENAIT PAS D ICI (« aucun Dokumenttyp d essai
+  //  a supprimer … le bouton « ＋ Typ » est absent ») : le bouton n etait pas
+  //  absent, il etait RETIRE par le formulaire que le geste precedent avait
+  //  laisse ouvert (VerwaltungBereich.jsx:458 : « {!form && …} »). La cause
+  //  est traitee chez `typFormRuhen` et chez le geste des paliers ; il reste
+  //  ici les deux dettes que ce rouge cachait :
+  //   ① SI NOTRE TYPE DORT EN CORBEILLE depuis un tour precedent, on le RAMENE
+  //      au lieu d en empiler un jumeau (lecon du rejeu) — et la corbeille se
+  //      lit enfin, `registerLesen` ne la perdant plus sous son <details>
+  //      ferme ;
+  //   ② LA PORTE DU RETOUR SE VERIFIE AVANT LE RETRAIT. « ↩ Wiederherstellen »
+  //      n est rendu qu a VERWALTUNG_RUECKWEG_ROLLEN (grep « if (!darf) return
+  //      null » dans RueckwegKnopf.jsx), tandis que le 🗑 est offert a tout le
+  //      monde : jouer l aller sans le droit du retour laisserait le type en
+  //      corbeille pour de bon. Quand la corbeille porte deja une ligne, la
+  //      reponse se lit AVANT de cliquer ; quand elle est vide, l ecran ne dit
+  //      rien — on ne retire alors que NOTRE type marque, jamais Pflicht (il
+  //      ne ferme donc personne en corbeille), et le tour suivant le ramene.
   // ------------------------------------------------------------
   "verwaltung-dokumenttyp-loeschen-retour": async (page, o) => {
     const typ = await probeTypSicherstellen(page, o, PROBE_TYP_KORB, "30, 7");
     if (!typ.ok) return { statut: "BLOCKED", lu: null, grund: `aucun Dokumenttyp d essai a supprimer (on ne supprime jamais un type du catalogue seme) : ${typ.grund}` };
+    // LE MEME VERROU QUE DU COTE DES FICHES MITARBEITER, ET POUR LA MEME
+    // RAISON : la fabrique a pu se tromper de ligne, et le 🗑 envoie a la corbeille, et le chemin du retour est reserve a VERWALTUNG_RUECKWEG_ROLLEN.
+    // Un prefixe n est pas une promesse tant qu il n est pas oppose.
+    if (!String(typ.name || "").startsWith(PROBE_TYP_KORB)) {
+      return { statut: "BLOCKED", lu: { typ: typ.name, erwartetes_praefix: PROBE_TYP_KORB },
+        grund: `le type retenu s appelle « ${typ.name} » et ne commence pas par « ${PROBE_TYP_KORB} » : le 🗑 ne se joue JAMAIS sur un type dont la recette ne peut pas prouver qu elle l a fabrique : le retour n est pas offert a tous les profils` };
+    }
     const avant = await zeileLesen(page, typ.name);
     if (!avant.da) return { statut: "FAIL", lu: avant, grund: `la ligne « ${typ.name} » n est pas au registre` };
     if (!avant.hatPapierkorb) return { statut: "BLOCKED", lu: avant, grund: "la ligne ne porte pas le bouton 🗑 (derniere cellule, button.linkbtn.del)" };
 
+    // ON NE POSE PAS UN FAIT DONT LE RETOUR N EST PAS OUVERT. `typ.rueckweg_da`
+    // dit qu on vient JUSTEMENT de s en servir pour ramener notre type ; sinon
+    // on interroge la corbeille telle qu elle est.
+    const rueckweg = typ.rueckweg_da ? { bekannt: true, da: true, wie: "le retour vient d etre joue pour ramener notre type" }
+      : await page.evaluate(() => {
+        const korb = document.querySelector("details.vw-korb");
+        if (!korb) return { bekannt: false, da: null, wie: "aucune corbeille rendue (elle ne nait qu avec une ligne) : le droit au retour ne se lit pas d avance" };
+        const zeilen = [...korb.querySelectorAll("tbody tr")].length;
+        if (!zeilen) return { bekannt: false, da: null, wie: "corbeille rendue mais vide" };
+        return { bekannt: true, zeilen,
+          da: !!korb.querySelector('[data-testid^="dokumenttyp-zurueck-"]'),
+          wie: "lu sur les lignes deja en corbeille" };
+      });
+    if (rueckweg.bekannt && rueckweg.da === false) {
+      return { statut: "BLOCKED", lu: { zeile: avant, rueckweg },
+        grund: `RIEN N A ETE POSE : la corbeille porte ${rueckweg.zeilen} ligne(s) et AUCUNE ne rend « ↩ Wiederherstellen » ([data-testid^=dokumenttyp-zurueck-]) — grep « if (!darf) return null » dans src/modules/verwaltung/components/RueckwegKnopf.jsx avec darfRueckweg = VERWALTUNG_RUECKWEG_ROLLEN.includes(rolle) — grep « const darfRueckweg = » dans src/modules/verwaltung/components/VerwaltungBereich.jsx ; master, chefin, verwaltung. Le 🗑 du registre, lui, est offert sans garde (grep « title={tt("Dokumenttyp löschen")} » dans le meme fichier : aucun « darf » ne l entoure) : le jouer sous ce profil laisserait le type en corbeille sans chemin de retour` };
+    }
+
+    // La guette s arme AVANT le 🗑 : le refus « Dokumenttyp noch in Gebrauch »
+    // passe par une boite, mais le retrait lui-meme repond par un toast de
+    // 2,6 s (« 🗑 Dokumenttyp entfernt — im Papierkorb », VerwaltungBereich.jsx:451).
+    const markeWeg = await toastWache(page);
     if (!(await zeileKnopfKlicken(page, typ.name, "papierkorb"))) {
       return { statut: "FAIL", lu: avant, grund: "le bouton 🗑 n a pas pu etre clique (desactive ou sans surface a l ecran)" };
     }
@@ -1357,29 +2382,44 @@ export const GESTE = {
         grund: "la boite du retrait ne demande aucun motif alors que la fiche le declare obligatoire" };
     }
 
+    // L ECHO LOCAL D ABORD, LA PORTE ENSUITE — et la porte est ce qui EXPLIQUE
+    // un echo qui ne vient pas. Un refus (droit, collision) se cite alors mot
+    // pour mot, au lieu de rendre « rien n a bouge » sur une porte qui avait
+    // dit « non » a la seconde 1.
     const weg = await bis(page, (n0) => {
       const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
       const nom = (tr) => {
         const tds = [...tr.querySelectorAll("td")];
-        return tds[0] ? n(String(tds[0].innerText || "").split("\n")[0]).replace(/^[^\p{L}\p{N}]+/u, "") : "";
+        const roh = tds[0] ? (String(tds[0].innerText || "") || String(tds[0].textContent || "")) : "";
+        return n(roh.split("\n")[0]).replace(/^[^\p{L}\p{N}]+/u, "");
       };
       const imRegister = [...document.querySelectorAll('[data-testid^="dokumenttyp-stufen-"]')]
         .some((z) => nom(z.closest("tr")) === n0);
       const korb = document.querySelector("details.vw-korb");
       // Un <details> ferme ne rend rien de cliquable : on l ouvre, comme une
-      // main le ferait, avant de chercher le bouton du retour.
+      // main le ferait, avant de chercher le bouton du retour. Et tant qu il
+      // est ferme, innerText y rend « » — d ou le repli sur textContent
+      // ci-dessus, qui tient meme au tour de boucle ou l ouverture n a pas
+      // encore ete repeinte.
       if (korb && !korb.open) korb.open = true;
+      const txt = (el) => (el ? n(String(el.innerText || "") || String(el.textContent || "")) : null);
       const imKorb = korb ? [...korb.querySelectorAll("tbody tr")].map((tr) => {
         const tds = [...tr.querySelectorAll("td")];
         const zurueck = tr.querySelector('[data-testid^="dokumenttyp-zurueck-"]');
-        return { name: nom(tr), grund: tds[3] ? n(tds[3].innerText) : null, entfernt: tds[2] ? n(tds[2].innerText) : null,
+        return { name: nom(tr), grund: tds[3] ? txt(tds[3]) : null, entfernt: tds[2] ? txt(tds[2]) : null,
           id: zurueck ? String(zurueck.getAttribute("data-testid")).replace("dokumenttyp-zurueck-", "") : null };
       }) : [];
       return { imRegister, korbDa: !!korb, imKorb, n0 };
-    }, typ.name, (x) => !x.imRegister && x.imKorb.some((k) => k.name === x.n0), 25);
+    }, typ.name, (x) => !x.imRegister && x.imKorb.some((k) => k.name === x.n0), 45);
+    const antwortWeg = await antwortAbwarten(page, markeWeg,
+      weg.ok ? { sekunden: 8, nachlauf: 0 } : { sekunden: 90, nachlauf: 20 });
+    if (antwortWeg.refus) {
+      return { statut: "FAIL", lu: { zeile: avant, gelesen: weg.lu, toasts: antwortWeg.toasts },
+        grund: `le retrait de « ${typ.name} » est refuse par la porte : « ${antwortWeg.refus} » (dokumentTypLoeschen) — le type reste au registre, le monde n a pas bouge` };
+    }
     if (!weg.ok) {
       return { statut: "FAIL", lu: weg.lu,
-        grund: `25 s apres la confirmation, « ${typ.name} » n est pas passe du registre a la corbeille (lu : ${JSON.stringify(weg.lu)}) · toasts : ${JSON.stringify(await letzteToasts(page))}` };
+        grund: `45 s apres la confirmation, « ${typ.name} » n est pas passe du registre a la corbeille (lu : ${JSON.stringify(weg.lu)}) · ${antwortWort(antwortWeg)}` };
     }
     const imKorb = weg.lu.imKorb.find((k) => k.name === typ.name);
     if (!imKorb.id) {
@@ -1387,6 +2427,7 @@ export const GESTE = {
         grund: `le type EST a la corbeille, mais aucun bouton « ↩ Wiederherstellen » ([data-testid=dokumenttyp-zurueck-…]) n y est rendu : le retour est reserve a VERWALTUNG_RUECKWEG_ROLLEN (master, chefin, verwaltung) et la session ne porte pas ce role — le type d essai RESTE en corbeille` };
     }
 
+    const markeRet = await toastWache(page);
     const clicRetour = await page.evaluate((id) => {
       const korb = document.querySelector("details.vw-korb");
       if (korb && !korb.open) korb.open = true;
@@ -1403,12 +2444,12 @@ export const GESTE = {
     }
     const boite2 = await frageBeantworten(page, { grund: "BE-Lauf : retour du Dokumenttyp d essai, le registre doit le retrouver avec la meme Kennung" });
     if (!boite2.ok) return { statut: "FAIL", lu: { korb: imKorb, boite: boite2.gelesen }, grund: `la question du retour n a pas abouti : ${boite2.grund}` };
-
     const retour = await bis(page, (arg) => {
       const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
       const nom = (tr) => {
         const tds = [...tr.querySelectorAll("td")];
-        return tds[0] ? n(String(tds[0].innerText || "").split("\n")[0]).replace(/^[^\p{L}\p{N}]+/u, "") : "";
+        const roh = tds[0] ? (String(tds[0].innerText || "") || String(tds[0].textContent || "")) : "";
+        return n(roh.split("\n")[0]).replace(/^[^\p{L}\p{N}]+/u, "");
       };
       const treffer = [...document.querySelectorAll('[data-testid^="dokumenttyp-stufen-"]')]
         .find((z) => nom(z.closest("tr")) === arg.nom);
@@ -1418,16 +2459,26 @@ export const GESTE = {
       return { imRegister: !!treffer,
         id: treffer ? String(treffer.getAttribute("data-testid")).replace("dokumenttyp-stufen-", "") : null,
         nochImKorb };
-    }, { nom: typ.name, id: imKorb.id }, (x) => x.imRegister && !x.nochImKorb, 25);
+    }, { nom: typ.name, id: imKorb.id }, (x) => x.imRegister && !x.nochImKorb, 45);
+    const antwortRet = await antwortAbwarten(page, markeRet,
+      retour.ok ? { sekunden: 8, nachlauf: 0 } : { sekunden: 90, nachlauf: 20 });
+    if (antwortRet.refus) {
+      return { statut: "FAIL", lu: { korb: imKorb, gelesen: retour.lu, toasts: antwortRet.toasts },
+        grund: `le retour est refuse par la porte : « ${antwortRet.refus} » (dokumentTypWiederherstellen) — LE TYPE D ESSAI RESTE EN CORBEILLE ; c est notre objet marque, jamais Pflicht, et le tour suivant le ramenera par probeTypSicherstellen` };
+    }
     if (!retour.ok) {
       return { statut: "FAIL", lu: { korb: imKorb, gelesen: retour.lu },
-        grund: `25 s apres le retour, « ${typ.name} » n est pas revenu au registre, ou il reste aussi en corbeille (lu : ${JSON.stringify(retour.lu)}) · toasts : ${JSON.stringify(await letzteToasts(page))}` };
+        grund: `45 s apres le retour, « ${typ.name} » n est pas revenu au registre, ou il reste aussi en corbeille (lu : ${JSON.stringify(retour.lu)}) · ${antwortWort(antwortRet)} — LE TYPE D ESSAI PEUT RESTER EN CORBEILLE : c est notre objet marque, jamais Pflicht, et le tour suivant le ramene` };
     }
     const selbeKennung = retour.lu.id === imKorb.id;
     return { statut: selbeKennung ? "PASS" : "FAIL", lu: {
-      typ: typ.name, id_vor_dem_loeschen: avant.id, id_im_korb: imKorb.id, id_nach_dem_retour: retour.lu.id,
+      typ: typ.name, typ_wie: typ.wie || null, aus_tour_vorher: !!typ.ausTourVorher,
+      rueckweg_vor_dem_akt: rueckweg,
+      id_vor_dem_loeschen: avant.id, id_im_korb: imKorb.id, id_nach_dem_retour: retour.lu.id,
       korb_grund: imKorb.grund, korb_entfernt: imKorb.entfernt,
       frage_loeschen: boite.gelesen, frage_retour: boite2.gelesen, selbe_kennung: selbeKennung,
+      tuer_loeschen: antwortWeg.antwort, tuer_retour: antwortRet.antwort,
+      welt_wie_vorher: "le type d essai est revenu au registre : le monde finit ou il a commence",
     }, grund: selbeKennung ? undefined
       : `le type revient avec une AUTRE Kennung (${imKorb.id} → ${retour.lu.id}) : les documents deja saisis ne le retrouveraient pas` };
   },

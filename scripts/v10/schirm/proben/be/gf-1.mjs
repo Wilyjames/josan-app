@@ -70,6 +70,52 @@
 //     par le bouton gris toute boite etrangere sans rien decider. Une boite
 //     etrangere rend BLOCKED, jamais FAIL : ce n est pas la fonction qui a
 //     failli, c est la recette qui refuse de decider a l aveugle.
+//
+//  7. UNE ECRITURE MET UNE A TROIS MINUTES, ET SON SILENCE N EST PAS UN REFUS.
+//     Trois portes de ce lot ATTENDENT leur ecriture avant de rendre la main :
+//     l envoi d un Bericht (TodoEcke.jsx, `const senden = async`, qui n atteint
+//     son toast « Bericht an die Leitung gesendet » et son `setF(null)` qu apres
+//     l await de `ko.berichtSpeichern`), la pose d une Aufgabe (GfCockpit.jsx,
+//     `function ZuweisenBox` puis `const save = async`, meme forme autour de
+//     `ko.todoSpeichern`), et l OUVERTURE de la boite de lecture (GfCockpit.jsx,
+//     `const lesen = async (b)`, ou la marque « gelesen » s ecrit avant le
+//     frage). Sous le balayage, huit profils ecrivent en meme temps et la file
+//     serialise par cle. Un cap de 20 ou 30 s jugeait donc une ecriture encore
+//     en vol et accusait la porte d avoir refuse. Ce fichier ne lit plus l effet
+//     a la montre : il ramasse la REPONSE de la porte (son toast, guette armee
+//     AVANT le clic — un toast ok ne vit que 2,6 s, App.jsx, `TOAST_MS={ok:2600`),
+//     cite un refus mot pour mot, et ne donne un cap long qu au silence.
+//
+//  8. AUCUN NUMERO DE LIGNE DANS UN MOTIF. src/legacy/App.jsx et les modules
+//     sont reecrits en permanence par l autre fenetre : un numero ecrit ici est
+//     faux dans l heure — au 23.09 la fonction citee « GfCockpit.jsx:226-232
+//     zuweisen » s appelle `save` et vit ailleurs, et `berichtSpeichern` a
+//     glisse de 879 a 911. Tout `grund` de ce fichier cite donc une ANCRE que
+//     l on retrouve par grep (nom de fonction, selecteur, texte de garde).
+//
+//  9. UNE ATTENTE PEUT S ARRETER SUR UN INDICE ; UN VERDICT, JAMAIS.
+//     Le monteur n a aucun cap par geste (rz-be-gf.schirm.mjs) et la maison
+//     borne le TOUR entier a SCHIRM_SONDE_MAX_MIN = 1 minute par sonde
+//     (scripts/v10/moteur/logik.mjs, `schirmPlafondMin`) : une sonde qui
+//     depense dix minutes sur UN geste muet mange le budget des autres, et le
+//     balayage estampille alors BLOCKED des gestes non juges — des PASS
+//     corrects perdus. Les attentes longues de ce fichier s arretent donc tot
+//     quand window.__josanInFlight est reste a 0 un long moment.
+//
+//     MAIS CE ZERO NE PROUVE PAS LE REPOS, ET LE TOUR PRECEDENT LE FAISAIT
+//     DIRE. Le compteur est pose par scripts/v10/gemeinsam.mjs, ancre
+//     `ZAEHLER_QUELLE` : il n habille QUE `window.storage.set`. Or une
+//     commande de depot commence par une LECTURE reseau qu il ne voit pas
+//     (src/lib/storage.js, ancre `export async function sGet` :
+//     `await window.storage.get(key, true)`), et l attente dans la file n est
+//     pas comptee non plus (meme fichier, ancre `export function sSeriell` :
+//     `vorher.then(lauf1, lauf1)`). Une ecriture « d une a trois minutes »
+//     passe donc une bonne part de son temps a ZERO en vol.
+//     CONSEQUENCE TENUE DANS TOUT CE FICHIER : un arret sur ce zero (`inRuhe`)
+//     est une ECONOMIE DE BUDGET, jamais une preuve. Il ne produit AUCUN FAIL
+//     — au pire un BLOCKED — et aucun motif n ecrit « plus aucune ecriture
+//     dont X puisse dependre ». La fenetre de calme exigee est passee de 8 s a
+//     25 s pour qu une simple lecture lente ne la declenche pas.
 // ============================================================
 import {
   warten, maName, DATENSATZ, schreibungenAbwarten,
@@ -82,6 +128,23 @@ const LAUF = new Date().toISOString().slice(5, 19).replace(/[-:T]/g, "");
 const NOM_BERICHT = `BE-GF Lagebericht ${LAUF}`;
 const NOM_ZUWEISEN = `BE-GF Zuweisung ${LAUF}`;
 const NOM_ORG = `BE-GF Organisation ${LAUF}`;
+/** CE QUI RESTE POSE QUAND LA CHAINE « Organisation » CASSE EN SON MILIEU, et
+ *  le geste exact qui le repare a la main.
+ *
+ *  23.09 — la chaine de `chefin-organisation-zuruecknehmen` ACCEPTE une
+ *  Organisation avant de la retirer. Si elle echoue entre les deux, l objet
+ *  reste a « akzeptiert » : ce n est pas un objet de la campagne (il porte le
+ *  tampon du lauf et ce lot l a fabrique lui-meme), donc rien n est abime chez
+ *  Wilfrid — mais le PROCHAIN passage du meme geste ne retrouvera plus le bloc
+ *  « Organisation vorschlagen », et le rouge d aujourd hui deviendrait un
+ *  BLOCKED de demain. Le motif porte donc toujours la porte de retour, en
+ *  entier : elle est EN DEUX TEMPS (un lien qui ouvre un champ, un motif
+ *  obligatoire, puis le bouton, puis la question), et c est faute de l avoir
+ *  cherchee jusqu au bout que deux recettes ont laisse le monde casse le
+ *  17.09. */
+const REST_ORG = ` · CE QUI RESTE POSE : l Organisation de la tache « ${NOM_ORG} » est ACCEPTEE et n a pas ete retiree.`
+  + " AU PUPITRE, la porte de retour existe et se prend en DEUX TEMPS : Koordination › Überwachung, carte de cette tache, bouton « ↺ Organisation » (il ouvre un champ « Begründung »), saisir un motif — le bouton « ↺ Zurücknehmen » reste ferme sans lui —, puis confirmer la question « Ja, Übernahme zurücknehmen »."
+  + " Objet du lot, jamais de la campagne : aucune donnee de Wilfrid n est touchee.";
 const NOM_PRUEF = `BE-GF Pruefung ${LAUF}`;
 // Le jour du lauf BE : l horloge de la page y est posee par le lanceur.
 const TAG_ISO = "2026-10-07";
@@ -99,6 +162,231 @@ async function bisWahr(lire, pruefen, sekunden = 20) {
     try { letzte = await lire(); } catch { letzte = null; }
     if (letzte != null && pruefen(letzte)) return { ok: true, wert: letzte };
     if (Date.now() > fin) return { ok: false, wert: letzte };
+    await warten(400);
+  }
+}
+
+// ------------------------------------------------------------
+//  LA REPONSE DE LA PORTE, ET POURQUOI ON NE LA LIT PLUS A LA MONTRE.
+//
+//  17.09.2026 — le second tour a rendu « chefin-bericht-lesen » BLOCKED avec
+//  « le formulaire du Bericht est reste ouvert apres Senden : la porte a
+//  refuse l ecriture ». Elle n avait rien refuse. `senden` (TodoEcke.jsx,
+//  `const senden = async`) AWAIT `ko.berichtSpeichern(...)` puis, et seulement
+//  alors, pose le toast « Bericht an die Leitung gesendet » et `setF(null)` :
+//  la fermeture du formulaire est bien la reponse de la porte, mais elle
+//  arrive quand l ECRITURE est finie. Sous le balayage, huit profils ecrivent
+//  en meme temps, le magasin serialise par cle (src/lib/storage.js,
+//  `export function sSeriell(key,fn)`) et chaque commande enchaine ses suites
+//  (ligne de Verlauf sur state:eventlog, cloches sur state:notifv2) : une a
+//  trois minutes. Les 30 s d attente jugeaient une ecriture ENCORE EN FILE — et
+//  le rapport, lui, arrivait apres, puisque les trois gestes Bericht suivants
+//  le retrouvaient dans ALLE BERICHTE.
+//
+//  On mesure donc la REPONSE, pas la duree : le toast de la porte, ramasse
+//  PAR ELEMENT avant le clic (un toast « ok » ne vit que 2,6 s — App.jsx,
+//  `TOAST_MS={ok:2600` — une relecture posterieure le manque), un toast
+//  « err »/« warn » etant un REFUS cite mot pour mot et rendu tout de suite.
+//  Le conteneur porte data-testid="toasts" et chaque toast data-testid="toast"
+//  avec son data-typ (App.jsx, grep `data-testid="toast" data-typ=`) : le TYPE
+//  est le seul fait que tt() ne traduit pas.
+//
+//  CE QUE CETTE GUETTE NE DOIT PAS DEVENIR. Elle mesure des ecritures : elle
+//  n a pas le droit de peser sur elles. D ou trois regles tenues plus bas —
+//  elle s accroche au SEUL conteneur des toasts quand il existe (et non a tout
+//  document.body), son journal est rogne, et elle est DESARMEE des que la
+//  reponse est ramassee. « La sonde change le monde qu elle mesure » a deja
+//  coute assez cher ailleurs.
+// ------------------------------------------------------------
+
+/** Arme la guette et rend la MARQUE : le NUMERO du dernier toast deja vu.
+ *  Tout ce qui porte un numero plus grand est la reponse a NOTRE geste. A
+ *  appeler juste AVANT le clic ; une navigation vide `window`, il faut donc
+ *  la rearmer.
+ *
+ *  17.09 — CE QUE RENDAIT LE CATCH, ET POURQUOI C ETAIT UN FAUX REFUS. Cette
+ *  fonction rendait `0` quand l armement jetait. Mais `window.__gfToasts`
+ *  survit d un geste a l autre sur la MEME page (le monteur fond les quatre
+ *  lots gf dans une seule session, rz-be-gf.schirm.mjs) : une marque 0 faisait
+ *  relire tout l historique et prendre le PLUS ANCIEN toast pour reponse. Un
+ *  « err » d un geste precedent devenait alors un refus cite mot pour mot
+ *  — « la porte a REFUSE l envoi du Bericht : "…" » — pour un clic que
+ *  personne n avait refuse : un verdict qui parle au nom de l app. Un echec
+ *  d armement rend donc `null`, JAMAIS un nombre, et `null` est traite comme
+ *  une guette PERDUE, c est-a-dire un defaut d instrument que le motif nomme.
+ *
+ *  La marque est un NUMERO et non un index : le journal peut etre rogne sans
+ *  decaler aucune lecture. */
+async function toastWache(page) {
+  try {
+    const r = await page.evaluate(() => {
+      if (!window.__gfToasts) { window.__gfToasts = []; window.__gfToastNr = 0; window.__gfToastGesehen = new WeakSet(); }
+      window.__gfSammeln = () => {
+        const wanne = document.querySelector("[data-testid=toasts]") || document;
+        for (const t of wanne.querySelectorAll("[data-testid=toast]")) {
+          if (window.__gfToastGesehen.has(t)) continue;
+          const txt = String(t.innerText || "").replace(/\s+/g, " ").trim();
+          if (!txt) continue;              // le noeud parait avant son texte
+          window.__gfToastGesehen.add(t);
+          window.__gfToasts.push({ nr: ++window.__gfToastNr, typ: t.getAttribute("data-typ") || "", text: txt.slice(0, 240), zeit: Date.now() });
+        }
+        // Le journal ne grossit pas sans fin sur une session de quatre lots.
+        if (window.__gfToasts.length > 40) window.__gfToasts.splice(0, window.__gfToasts.length - 40);
+      };
+      window.__gfSammeln();
+      if (!window.__gfToastWache) {
+        // On s accroche au conteneur des toasts quand il est la : un observateur
+        // sur tout document.body rappelle a chaque rendu de l app, pendant les
+        // ecritures memes que l on chronometre.
+        const ziel = document.querySelector("[data-testid=toasts]") || document.body;
+        window.__gfToastWache = new MutationObserver(() => { try { window.__gfSammeln(); } catch { /* un rendu de plus n est pas une panne */ } });
+        window.__gfToastWache.observe(ziel, { childList: true, subtree: true, characterData: true });
+      }
+      return window.__gfToastNr;
+    });
+    return typeof r === "number" ? r : null;
+  } catch { return null; }   // JAMAIS 0 : voir l en-tete de cette fonction.
+}
+
+/** Desarme la guette, apres un dernier ramassage. A appeler des que la
+ *  reponse d un geste est prise : rien ne justifie qu un MutationObserver de
+ *  la sonde vive toute la session par-dessus les ecritures qu elle mesure. */
+async function toastWacheAus(page) {
+  try {
+    await page.evaluate(() => {
+      if (window.__gfSammeln) { try { window.__gfSammeln(); } catch { /* rien a ramasser */ } }
+      if (window.__gfToastWache) { window.__gfToastWache.disconnect(); window.__gfToastWache = null; }
+    });
+  } catch { /* une page partie n a plus de guette a desarmer */ }
+}
+
+/** UN TOAST DE PLAINTE — type « err » (le composant passe `e.message`) ou
+ *  « warn » (champ vide). CE N EST PAS, A LUI SEUL, UN REFUS DE NOTRE GESTE.
+ *
+ *  23.09 — POURQUOI CE MOT A CHANGE. Ce fichier citait le premier err/warn
+ *  venu comme « la porte a REFUSE … ». Or l app en pose HORS DE TOUT CLIC, et
+ *  les deux chemins se retrouvent par grep dans src/legacy/App.jsx :
+ *   · ancre `spiegelSchreiben` — son catch de collision fait
+ *     `toast(tt("Ein anderes Gerät war schneller …"), "err")`. Il part sur
+ *     l ecriture de N IMPORTE QUEL setter de la maison (setConf, setBrett,
+ *     setMsgs…), y compris celle qu un autre onglet ou l abonnement temps reel
+ *     declenche : rien ne la rattache a notre clic ;
+ *   · ancre `rechteToastRef.current!==jetzt` — un `toast(…, "warn")` pose au
+ *     changement de profil, dans un useEffect, sans aucun clic.
+ *  Sous le balayage, l un des deux peut tomber entre la marque et la reponse
+ *  de la porte. Une plainte est donc un INDICE que le motif NOMME avec son
+ *  incertitude ; le verdict, lui, se prend sur l EFFET (le formulaire qui se
+ *  referme, la ligne qui parait), que ce fichier mesure de toute facon. */
+const istKlage = (t) => !!t && (t.typ === "err" || t.typ === "warn");
+
+/** La reponse de la porte : le premier toast NUMEROTE APRES la marque.
+ *
+ *  L ARRET ANTICIPE EST UNE ECONOMIE, PAS UNE PREUVE (regle 9 de l en-tete).
+ *  On attend au plus `sekunden`, MAIS on s arrete quand window.__josanInFlight
+ *  est reste a 0 pendant `ruheNachlauf` secondes. Ce compteur n habille que
+ *  `window.storage.set` (scripts/v10/gemeinsam.mjs, ancre `ZAEHLER_QUELLE`) :
+ *  il ne voit ni la lecture reseau de `sGet` ni l attente dans la file de
+ *  `sSeriell` (src/lib/storage.js). Son zero ne dit donc pas « rien n est en
+ *  cours » — seulement « aucun depot n est parti depuis 25 s ». Cet arret ne
+ *  fabrique JAMAIS un FAIL a lui seul ; il est rapporte dans `inRuhe` et les
+ *  appelants s en servent pour choisir une patience, pas un verdict. Le
+ *  compteur ABSENT (null) ne vaut evidemment pas repos : patience entiere.
+ *
+ *  `wacheFehlt` dit que la guette n existait pas ou a disparu (navigation) :
+ *  on rend la main TOUT DE SUITE — un silence lu sans instrument est un defaut
+ *  d instrument, pas de l app, et le motif le nomme ainsi.
+ *
+ *  `klage` porte le texte du premier toast err/warn ramasse. Il est rendu pour
+ *  etre CITE, jamais pour trancher : voir l en-tete de `istKlage`. */
+async function antwortAbwarten(page, marke, { sekunden = 180, ruheNachlauf = 25 } = {}) {
+  const t0 = Date.now();
+  const sec = () => Math.round((Date.now() - t0) / 1000);
+  const stummRendu = (x) => ({ antwort: null, toasts: [], klage: null, stumm: true,
+    nach_s: sec(), schreibungen: null, wacheFehlt: false, inRuhe: null, ...x });
+
+  // La guette n a jamais ete armee : inutile de sonder 180 s un journal qui
+  // n existe pas. C est le defaut d instrument, dit d emblee.
+  if (typeof marke !== "number") return stummRendu({ wacheFehlt: true });
+
+  let ruheSeit = null;                       // depuis quand la page est au repos
+  const fin = Date.now() + sekunden * 1000;
+  for (;;) {
+    let neu = [];
+    let wacheWeg = false;
+    try {
+      const r = await page.evaluate((m) => (window.__gfToasts ? window.__gfToasts.filter((t) => t.nr > m) : null), marke);
+      if (r === null) wacheWeg = true; else neu = r;
+    } catch { /* une page qui ne repond pas ce tour-ci repondra au suivant */ }
+
+    if (neu.length) {
+      const antwort = neu[0];
+      return { antwort, toasts: neu, klage: istKlage(antwort) ? antwort.text : null,
+        // `alleinig` : ce toast etait le SEUL a paraitre dans ce tour de
+        // boucle. Meme seul il n est pas prouve NOTRE (voir `istKlage`) ;
+        // plusieurs toasts d un coup, en revanche, disent tout haut que la
+        // page en pose pour d autres raisons que notre clic.
+        alleinig: neu.length === 1,
+        stumm: false, nach_s: sec(), schreibungen: null, wacheFehlt: false, inRuhe: null };
+    }
+    // `window.__gfToasts` a disparu : la page a navigue ou a ete rechargee
+    // sous nos pieds. Rien de plus ne viendra de cette guette.
+    if (wacheWeg) return stummRendu({ wacheFehlt: true });
+
+    let inFlight = null;
+    try { inFlight = await page.evaluate(() => (typeof window.__josanInFlight === "number" ? window.__josanInFlight : null)); } catch { inFlight = null; }
+    if (inFlight === 0) { if (ruheSeit === null) ruheSeit = Date.now(); }
+    else ruheSeit = null;
+    if (ruheSeit !== null && Date.now() - ruheSeit >= ruheNachlauf * 1000) {
+      return stummRendu({ inRuhe: true, schreibungen: { ok: true, inFlight: 0, sekunden: Math.round((Date.now() - ruheSeit) / 1000) } });
+    }
+
+    if (Date.now() > fin) {
+      const schreibungen = await schreibungenAbwarten(page, 5);
+      return stummRendu({ inRuhe: false, schreibungen });
+    }
+    await warten(400);
+  }
+}
+
+/** Le mot d une reponse, pour un `grund`. Il RAPPORTE ce qui a ete entendu ; il
+ *  n attribue rien. Un toast est cite comme « un toast a paru », jamais comme
+ *  « la porte a repondu » : rien, dans le journal des toasts, ne rattache un
+ *  toast a un clic (voir l en-tete de `istKlage`). */
+const antwortWort = (a) => (!a || a.stumm)
+  ? `aucun toast n a paru en ${a ? a.nach_s : "?"} s apres le clic : ni accuse (data-typ ok) ni plainte (err/warn)`
+    + (a && a.wacheFehlt ? " · la guette des toasts n etait pas armee (ou a ete perdue par une navigation) : defaut d INSTRUMENT, pas de l app" : "")
+    + (a && a.inRuhe === true ? " · l attente s est arretee sur window.__josanInFlight reste a 0 — ce compteur n habille que window.storage.set (scripts/v10/gemeinsam.mjs, ancre ZAEHLER_QUELLE) et ne voit ni la lecture reseau de sGet ni l attente dans la file de sSeriell (src/lib/storage.js) : ce zero fait GAGNER DU BUDGET, il ne prouve pas que rien ne soit en cours" : "")
+    + (a && a.inRuhe === false && a.schreibungen && !a.schreibungen.ok ? ` · ${a.schreibungen.inFlight} depot(s) encore en vol au cap` : "")
+  : `un toast « ${a.antwort.text} » (data-typ ${a.antwort.typ}) a paru ${a.nach_s} s apres le clic`
+    + (a.alleinig ? "" : ` · et ${a.toasts.length} toasts en tout dans le meme tour, donc la page en posait pour plus d une raison`)
+    + " — RIEN NE LE RATTACHE A CE CLIC : l app en pose hors de tout geste (src/legacy/App.jsx, ancres `spiegelSchreiben` et `rechteToastRef.current!==jetzt`)";
+
+/** Comme `bisWahr`, mais qui ABANDONNE AUSSI quand window.__josanInFlight est
+ *  reste a 0 pendant `ruhe` secondes. Rend `{ ok, wert, inRuhe, sekunden }`.
+ *
+ *  `inRuhe` DIT POURQUOI L ATTENTE S EST ARRETEE, IL NE JUGE PAS. Le compteur
+ *  n habille que `window.storage.set` (scripts/v10/gemeinsam.mjs, ancre
+ *  `ZAEHLER_QUELLE`) : ni la lecture reseau de `sGet` ni l attente dans la file
+ *  de `sSeriell` (src/lib/storage.js) n y comptent. Un ecran peut donc etre a
+ *  zero en vol pendant qu une commande lit encore. Aucun appelant de ce
+ *  fichier ne transforme `inRuhe: true` en FAIL : au pire en BLOCKED, avec la
+ *  limite de l instrument nommee dans le motif. Compteur ABSENT (null) : pas
+ *  de repos, patience entiere. */
+async function bisWahrOderRuhe(page, lire, pruefen, { sekunden = 180, ruhe = 25 } = {}) {
+  const t0 = Date.now();
+  const fin = Date.now() + sekunden * 1000;
+  const sec = () => Math.round((Date.now() - t0) / 1000);
+  let letzte = null;
+  let ruheSeit = null;
+  for (;;) {
+    try { letzte = await lire(); } catch { letzte = null; }
+    if (letzte != null && pruefen(letzte)) return { ok: true, wert: letzte, inRuhe: false, sekunden: sec() };
+    let inFlight = null;
+    try { inFlight = await page.evaluate(() => (typeof window.__josanInFlight === "number" ? window.__josanInFlight : null)); } catch { inFlight = null; }
+    if (inFlight === 0) { if (ruheSeit === null) ruheSeit = Date.now(); }
+    else ruheSeit = null;
+    if (ruheSeit !== null && Date.now() - ruheSeit >= ruhe * 1000) return { ok: false, wert: letzte, inRuhe: true, sekunden: sec() };
+    if (Date.now() > fin) return { ok: false, wert: letzte, inRuhe: false, sekunden: sec() };
     await warten(400);
   }
 }
@@ -300,6 +588,11 @@ async function aufgabeZuweisen(page, o, titel, { rolle = "chefin", prio = "wicht
   if (!gefuellt.ok) return { ok: false, grund: gefuellt.grund };
   await warten(300);
 
+  // Meme guette que pour le Bericht, et pour la meme raison : dans
+  // GfCockpit.jsx, `function ZuweisenBox` puis `const save = async` AWAIT
+  // `ko.todoSpeichern` avant son toast « Aufgabe zugewiesen » et son
+  // `setF(null)` — la fermeture arrive au bout de l ECRITURE, pas du clic.
+  const marke = await toastWache(page);
   const abgeschickt = await page.evaluate(() => {
     const sek = [...document.querySelectorAll("section.sec")].find((s) => {
       const n = s.querySelector(".sec-n");
@@ -309,7 +602,25 @@ async function aufgabeZuweisen(page, o, titel, { rolle = "chefin", prio = "wicht
     if (!b || b.disabled) return false;
     b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return true;
   });
-  if (!abgeschickt) return { ok: false, grund: "le bouton « Zuweisen » (.kf-lt-akt .btn-prim) est absent ou desactive" };
+  if (!abgeschickt) {
+    // 23.09 — LA GUETTE NE SURVIT PAS NON PLUS A UN CLIC QUI NE PART PAS. La
+    // marque est armee au-dessus : sortir ici sans desarmer laissait un
+    // MutationObserver de la sonde branche sur la page pour toute la session
+    // des quatre lots gf, par-dessus les ecritures qu il est cense mesurer.
+    await toastWacheAus(page);
+    return { ok: false, grund: "le bouton « Zuweisen » (.kf-lt-akt .btn-prim) est absent ou desactive" };
+  }
+
+  const antwort = await antwortAbwarten(page, marke);
+  await toastWacheAus(page);               // la guette ne survit pas au geste
+  // 23.09 — ON NE REND PLUS DE VERDICT SUR LA FOI D UN TOAST. Une plainte
+  // (err/warn) etait citee ici comme « la porte a REFUSE », et la fonction
+  // rendait la main sans jamais regarder l effet. Mais rien ne rattache un
+  // toast a ce clic : `spiegelSchreiben` (src/legacy/App.jsx) en pose un
+  // « err » sur l ecriture de n importe quel setter, y compris venue de
+  // l abonnement temps reel. On mesure donc l EFFET dans tous les cas — le
+  // formulaire qui se referme — et la plainte n est plus qu un fait rapporte
+  // au pupitre dans le motif.
 
   // L EFFET, pas le clic : le formulaire se referme quand la porte a repondu.
   const zu = await bisWahr(
@@ -320,9 +631,22 @@ async function aufgabeZuweisen(page, o, titel, { rolle = "chefin", prio = "wicht
       });
       return { offen: !!(sek && sek.querySelector(".fp-form")) };
     }),
-    (x) => !x.offen, 30);
-  await schreibungenAbwarten(page, 45);
-  return { ok: true, titel, formularZu: zu.ok };
+    // LES TROIS CAPS, ET POURQUOI AUCUN N EST COURT. 90 s quand un toast a
+    // paru (si c etait le notre, `setF(null)` suit dans le meme tour de
+    // boucle ; si c etait celui d un autre, notre ecriture vole encore et il
+    // lui faut sa patience — d ou 90 et non 45). 180 s quand rien n a ete
+    // entendu et que la page depose encore. 120 s quand rien n a ete entendu
+    // ET que le compteur dort : ce zero fait gagner du budget, il ne prouve
+    // pas que la commande soit finie (il ignore les lectures et la file), donc
+    // on ne descend pas sous deux minutes.
+    (x) => !x.offen, antwort.stumm ? (antwort.inRuhe ? 120 : 180) : 90);
+  await schreibungenAbwarten(page, 240);
+  // `formularZu` est RAPPORTE, pas juge, et c est voulu : la fiche de
+  // `chefin-zuweisen` fait porter la preuve sur la LIGNE relue dans « Alle
+  // Aufgaben » (etat, source, Abteilung), pas sur la fermeture du formulaire.
+  // Le seul appelant qui juge cette fermeture est `berichtSchreiben`, ou la
+  // fiche du Bericht en fait l effet documente de `senden`.
+  return { ok: true, titel, formularZu: zu.ok, antwort: { wort: antwortWort(antwort), klage: antwort.klage, nach_s: antwort.nach_s } };
 }
 
 /** La ligne d une tache dans « Alle Aufgaben », lue par sa pastille. */
@@ -482,6 +806,10 @@ async function berichtSchreiben(page, o, titel, text) {
   if (!gefuellt.ok) return { ok: false, grund: gefuellt.grund };
   await warten(300);
 
+  // LA GUETTE EST ARMEE AVANT LE CLIC. Le toast « ✓ Bericht an die Leitung
+  // gesendet » vit 2,6 s (App.jsx, `TOAST_MS={ok:2600`) : arme apres, on ne le
+  // verrait jamais.
+  const marke = await toastWache(page);
   const gesendet = await page.evaluate(() => {
     const sek = [...document.querySelectorAll("section.sec")].find((s) => {
       const n = s.querySelector(".sec-n");
@@ -491,7 +819,30 @@ async function berichtSchreiben(page, o, titel, text) {
     if (!b || b.disabled) return false;
     b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return true;
   });
-  if (!gesendet) return { ok: false, grund: "le bouton « Senden » du Bericht est absent ou desactive" };
+  if (!gesendet) {
+    // Meme raison qu au « Zuweisen » : la marque est deja armee, la guette se
+    // desarme meme quand le clic ne part pas.
+    await toastWacheAus(page);
+    return { ok: false, grund: "le bouton « Senden » du Bericht est absent ou desactive" };
+  }
+
+  // 1. CE QUI A ETE ENTENDU — un FAIT RAPPORTE, jamais un verdict. `senden`
+  //    (TodoEcke.jsx, `const senden = async`) n atteint son `toast(...)` et son
+  //    `setF(null)` qu apres l await de `ko.berichtSpeichern` ; un refus, lui,
+  //    sort par le `catch (e) { toast && toast(tt(e.message), "err"); }` et
+  //    LAISSE le formulaire ouvert.
+  //
+  //    23.09 — CE QUI A CHANGE ET POURQUOI. Une plainte err/warn rendait ici la
+  //    main tout de suite avec « la porte a REFUSE l envoi du Bericht ». Mais
+  //    le journal des toasts ne rattache aucun toast a aucun clic, et l app en
+  //    pose spontanement : `spiegelSchreiben` (src/legacy/App.jsx) fait
+  //    `toast(…, "err")` dans son catch de collision, pour l ecriture de
+  //    N IMPORTE QUEL setter, y compris celle de l abonnement temps reel. Un de
+  //    ces toasts tombant entre la marque et la reponse faisait accuser la
+  //    porte d un refus que personne n avait prononce. Le verdict se prend
+  //    desormais sur l EFFET seul, et la plainte part au motif avec son doute.
+  const antwort = await antwortAbwarten(page, marke);
+  await toastWacheAus(page);               // la guette ne survit pas au geste
 
   // L EFFET DE LA PORTE, ET LA OU IL EST VRAI. `senden` (TodoEcke.jsx) ne
   // referme le formulaire (`setF(null)`) qu apres une ecriture reussie : un
@@ -507,6 +858,21 @@ async function berichtSchreiben(page, o, titel, text) {
   // gestes Bericht sur un rapport POURTANT CREE, qui restait ensuite dans le
   // monde. La creation se confirme la ou le geste va s en servir — la boite
   // ALLE BERICHTE de l ecran Berichte, dans `berichtSichern` juste apres.
+  //
+  // 2. LA FERMETURE, LA SEULE CHOSE QUI SOIT JUGEE ICI, et avec la patience de
+  //    l ECRITURE. Elle suit le toast dans le meme tour de boucle (`toast(...)`
+  //    puis `setF(null)`, sans await entre les deux). D ou les trois caps :
+  //     · 90 s quand un toast a paru — s il etait le notre la fermeture est
+  //       immediate ; s il venait d ailleurs notre ecriture vole encore, et un
+  //       cap de 45 s l aurait condamnee (c est exactement le faux rouge que la
+  //       citation « la porte a REFUSE » produisait par l autre bout) ;
+  //     · 180 s quand rien n a ete entendu et que la page depose encore ;
+  //     · 120 s quand rien n a ete entendu ET que le compteur dort. On ne
+  //       descend pas plus bas : ce zero ignore les lectures reseau et l attente
+  //       dans la file (regle 9 de l en-tete), il ne prouve rien.
+  //    Le cap est nomme UNE fois : le motif cite la valeur reellement attendue,
+  //    jamais un « 180 s » ecrit en dur qui mentirait sur deux chemins sur trois.
+  const zuCap = antwort.stumm ? (antwort.inRuhe ? 120 : 180) : 90;
   const zu = await bisWahr(
     () => page.evaluate(() => {
       const sek = [...document.querySelectorAll("section.sec")].find((s) => {
@@ -515,10 +881,18 @@ async function berichtSchreiben(page, o, titel, text) {
       });
       return { offen: !!(sek && sek.querySelector(".fp-form")) };
     }),
-    (x) => !x.offen, 30);
-  await schreibungenAbwarten(page, 45);
-  return { ok: zu.ok, titel, formularZu: zu.ok,
-    grund: zu.ok ? "" : "le formulaire du Bericht est reste ouvert apres « Senden » : la porte a refuse l ecriture (un envoi accepte referme le formulaire)" };
+    (x) => !x.offen, zuCap);
+  await schreibungenAbwarten(page, 240);
+  return { ok: zu.ok, titel, formularZu: zu.ok, klage: antwort.klage,
+    antwort: { wort: antwortWort(antwort), toasts: antwort.toasts, nach_s: antwort.nach_s },
+    grund: zu.ok ? ""
+      : `le formulaire du Bericht (section « 📤 » de « Meine Aufgaben », .fp-form) est reste OUVERT ${zuCap} s apres « Senden », et le rapport « ${titel} » n a donc pas ete pose · ${antwortWort(antwort)}`
+        + (antwort.klage
+          ? " — une plainte ET un formulaire qui ne se referme pas vont dans le meme sens, mais aucun des deux ne suffit : la plainte n est pas rattachable a ce clic, et le formulaire peut n avoir pas encore ete rendu"
+          : antwort.stumm
+            ? " — rien n a ete entendu, ce qui ne dit ni refus ni succes : a l ecran, l ecriture n a simplement pas abouti dans ce delai"
+            : " — un toast a paru sans que le formulaire se referme ; si ce toast etait celui de `senden` (TodoEcke.jsx, `const senden = async` : `setF(null)` suit le toast sans await entre les deux), c est un defaut d ecran, et s il venait d ailleurs il ne dit rien de ce geste")
+        + `. AU PUPITRE : rouvrir « Meine Aufgaben » sous le compte GF, section « 📤 », et regarder si un rapport « ${titel} » a malgre tout ete pose — auquel cas l ecrire une seconde fois ferait un doublon.` };
 }
 
 /** Le champ de recherche de la boite des Berichte (data-testid, non traduit). */
@@ -610,15 +984,32 @@ async function berichtSichern(page, o) {
   await warten(700);
   let ort = await berichtOrt(page, NOM_BERICHT);
   if (ort.inAktiv || ort.inArchiv) return { ok: true, ort, neu: false };
+  // ON NE POSE PAS UN SECOND RAPPORT SUR LE DOS D UNE ECRITURE EN VOL. Quatre
+  // gestes de ce lot passent par ici ; si l un d eux a envoye un rapport dont
+  // l ecriture vole encore, une absence lue maintenant n est pas une absence,
+  // et on ecrirait un DOUBLON du meme titre dans le monde. On laisse la file
+  // retomber, puis on relit une fois avant de conclure.
+  const ruhe = await schreibungenAbwarten(page, 120);
+  await warten(900);
+  ort = await berichtOrt(page, NOM_BERICHT);
+  if (ort.inAktiv || ort.inArchiv) return { ok: true, ort, neu: false, ausTourVorher: true, ruhe };
   const geschrieben = await berichtSchreiben(page, o, NOM_BERICHT,
     `Lage der Geschaeftsfuehrung am ${TAG_ISO} — Pruefung der Abbildung, Block BE.`);
   if (!geschrieben.ok) return { ok: false, grund: geschrieben.grund };
   const nav2 = await zuBerichte(page, o);
   if (!nav2.ok) return { ok: false, grund: `ecran Berichte non atteint apres l envoi : ${nav2.grund || "?"}` };
   await berichtSuche(page, NOM_BERICHT);
-  const da = await bisWahr(() => berichtOrt(page, NOM_BERICHT), (x) => x.inAktiv > 0 || x.inArchiv > 0, 30);
+  // L ecriture est deja retombee a zero (schreibungenAbwarten(240) dans
+  // `berichtSchreiben`) : ce qui reste a attendre ici n est plus la file du
+  // magasin, seulement le rendu de la liste. 60 s couvrent large un morceau
+  // charge a la demande.
+  const da = await bisWahr(() => berichtOrt(page, NOM_BERICHT), (x) => x.inAktiv > 0 || x.inArchiv > 0, 60);
   ort = da.wert;
-  if (!da.ok) return { ok: false, grund: "le rapport ecrit par ce lot n apparait pas dans la boite ALLE BERICHTE de la GF", ort };
+  if (!da.ok) {
+    return { ok: false, ort,
+      grund: "le rapport ecrit par ce lot n apparait pas dans la boite ALLE BERICHTE de la GF"
+        + (geschrieben.antwort ? ` · a l envoi, ${geschrieben.antwort.wort}` : "") };
+  }
   return { ok: true, ort, neu: true };
 }
 
@@ -635,8 +1026,14 @@ async function aufgabeSichern(page, o, titel, opts) {
   const nav2 = await zuAlleAufgaben(page, o);
   if (!nav2.ok) return { ok: false, grund: `ecran « Alle Aufgaben » non atteint apres la pose : ${nav2.grund || "?"}` };
   await aufgabenSuche(page, titel);
-  const wieder = await bisWahr(() => aufgabeZeileLesen(page, titel), (x) => x.da, 30);
-  if (!wieder.ok) return { ok: false, grund: `la tache « ${titel} » ne reparait pas dans « Alle Aufgaben »` };
+  // Idem `berichtSichern` : la file du magasin est deja retombee a zero, il ne
+  // reste que le rendu de la liste.
+  const wieder = await bisWahr(() => aufgabeZeileLesen(page, titel), (x) => x.da, 60);
+  if (!wieder.ok) {
+    return { ok: false,
+      grund: `la tache « ${titel} » ne reparait pas dans « Alle Aufgaben »`
+        + (gelegt.antwort ? ` · a la pose, ${gelegt.antwort.wort}` : "") };
+  }
   return { ok: true, zeile: wieder.wert, neu: true };
 }
 
@@ -1049,8 +1446,52 @@ export const GESTE = {
     const geklickt = await berichtKnopf(page, NOM_BERICHT, "📖", wo);
     if (!geklickt.ok) return { statut: "BLOCKED", lu: { sicher, geklickt }, grund: `le bouton « 📖 Lesen » n est pas atteignable : ${geklickt.grund}` };
 
-    const box = await bisWahr(() => boxLesen(page), (b) => !!b, 20);
-    if (!box.ok) return { statut: "FAIL", lu: { sicher }, grund: "le clic sur « 📖 Lesen » n a ouvert aucune boite (.modal.frage-box)" };
+    // LA BOITE DE LECTURE PEUT S OUVRIR APRES UNE ECRITURE — PARFOIS.
+    // `lesen` (GfCockpit.jsx, `const lesen = async (b)`) awaite
+    // `ko.berichtGelesen({ id, akteur, rolle })` avant son `frage(...)`, mais
+    // SOUS CONDITION : `if (ko.berichtGelesen && !b.gelesenAm)`, et dans un
+    // try/catch qui avale. Donc — et c est une precision que le tour precedent
+    // n avait pas faite — sur un rapport DEJA marque « gelesen », ou quand
+    // l ecriture est refusee, la boite parait sans attendre quoi que ce soit.
+    // La longue patience ne vaut que pour la PREMIERE lecture ; c est un CAP,
+    // jamais une duree depensee.
+    //
+    // Sous le balayage, cette premiere ecriture prend une a trois minutes
+    // (file serialisee par cle, src/lib/storage.js `export function sSeriell`,
+    // plus la ligne de Verlauf et les cloches) : vingt secondes auraient rendu
+    // FAIL une boite seulement en retard. Mais on ne brule pas non plus trois
+    // minutes pour rien : l attente s arrete des que la page ne porte plus
+    // aucune ecriture en vol, car il n y a plus alors d ecriture DONT la boite
+    // pourrait dependre. Le motif dit lequel des deux bouts a ete atteint.
+    // 23.09 — QUI A LE DROIT DE RENDRE ROUGE, ICI. Le tour precedent rendait
+    // FAIL des que le compteur dormait 8 s, avec un motif qui affirmait comme
+    // un fait « plus aucune ecriture dont la boite puisse dependre ». C est
+    // faux : le compteur n habille que `window.storage.set` et la marque
+    // « gelesen » commence, elle, par une LECTURE reseau qu il ne voit pas
+    // (regle 9 de l en-tete). Une lecture lente sous huit navigateurs faisait
+    // donc rougir une boite seulement en retard.
+    //  · arret sur le compteur endormi → BLOCKED : l ecran n a pas offert le
+    //    geste dans la fenetre que NOTRE INSTRUMENT sait mesurer ;
+    //  · cap de 180 s avec des depots encore en vol → BLOCKED : une ecriture
+    //    en cours n est pas un defaut ;
+    //  · cap de 180 s, page calme du debut a la fin → FAIL : trois minutes,
+    //    c est le haut de la fourchette que l en-tete annonce lui-meme.
+    const box = await bisWahrOderRuhe(page, () => boxLesen(page), (b) => !!b, { sekunden: 180, ruhe: 25 });
+    if (!box.ok) {
+      const fliegt = await schreibungenAbwarten(page, 5);
+      const lu = { sicher, schreibungen: fliegt, wartete_s: box.sekunden, inRuhe: box.inRuhe };
+      const tete = `le clic sur « 📖 Lesen » n a ouvert aucune boite (.modal.frage-box) en ${box.sekunden} s · `;
+      if (box.inRuhe) {
+        return { statut: "BLOCKED", lu,
+          grund: tete + "attente arretee par ECONOMIE DE BUDGET, pas sur une preuve : window.__josanInFlight etait a 0 depuis 25 s, or ce compteur n habille que window.storage.set (scripts/v10/gemeinsam.mjs, ancre ZAEHLER_QUELLE) et ne voit ni la lecture reseau de sGet ni l attente dans la file de sSeriell (src/lib/storage.js). Sur une PREMIERE lecture, la marque « gelesen » (GfCockpit.jsx, `const lesen = async (b)`, `if (ko.berichtGelesen && !b.gelesenAm)`) commence justement par cette lecture-la : ce zero ne dit donc pas que la boite ne viendra plus" };
+      }
+      if (!fliegt.ok) {
+        return { statut: "BLOCKED", lu,
+          grund: tete + `cap de 180 s atteint avec ${fliegt.inFlight} depot(s) encore en vol : la page ecrivait toujours, et une ecriture en cours n est pas un defaut de la fonction` };
+      }
+      return { statut: "FAIL", lu,
+        grund: tete + "cap de 180 s atteint, page sans aucun depot en vol a la fin : trois minutes sont le haut de la fourchette d une ecriture sous charge, et la boite de lecture (GfCockpit.jsx, `const lesen = async (b)`) n a jamais paru" };
+    }
     const b = box.wert;
 
     const fehlt = [];
@@ -1079,7 +1520,14 @@ export const GESTE = {
     }
 
     // L accuse « 👁 gelesen von … » : OBSERVE, jamais exige — voir l en-tete.
-    const gelesen = await bisWahr(() => berichtOrt(page, NOM_BERICHT), (x) => !!x.gelesenZeile, 30);
+    // Ce constat part au pupitre pour trancher document contre code : il ne
+    // doit donc pas etre un artefact de mesure. On laisse d abord la file du
+    // magasin retomber, puis on regarde.
+    // (et l attente rend la main des que la page est au repos : ce constat est
+    // pris sur CHAQUE passage de ce geste, il n a pas a couter 45 s a chaque
+    // fois que la marque n apparait pas — voir la regle 9 de l en-tete.)
+    await schreibungenAbwarten(page, 120);
+    const gelesen = await bisWahrOderRuhe(page, () => berichtOrt(page, NOM_BERICHT), (x) => !!x.gelesenZeile, { sekunden: 45, ruhe: 25 });
     return { statut: "PASS", lu: {
       titel: NOM_BERICHT, wo, box: b,
       gelesenZeile: gelesen.wert ? gelesen.wert.gelesenZeile : null,
@@ -1087,10 +1535,10 @@ export const GESTE = {
       // LE DESACCORD DOCUMENT / CODE, rendu tel quel au pupitre.
       abweichung: {
         dokument: "fiche chefin-bericht-lesen : « Pure lecture — aucune ecriture, aucune trace » ; « Rien de visible pour l auteur du rapport — la lecture n ecrit ni accuse ni notification »",
-        code: "src/modules/koordination/components/GfCockpit.jsx, lesen() : « OUVRIR, C EST LIRE » — ko.berichtGelesen({id, akteur, rolle}) est appele avant frage(), best-effort, et l accuse parait sur la carte",
+        code: "src/modules/koordination/components/GfCockpit.jsx, `const lesen = async (b)` : « OUVRIR, C EST LIRE » — ko.berichtGelesen({id, akteur, rolle}) est appele avant frage(), sous `if (ko.berichtGelesen && !b.gelesenAm)` et en best-effort (try/catch qui avale), et l accuse parait sur la carte",
         amSchirm: gelesen.ok
           ? "la marque « gelesen von … » EST parue apres la fermeture : c est le CODE qui dit vrai, et la fiche du document est perimee sur ce point"
-          : "aucune marque « gelesen von … » n est parue dans les 30 s : conforme au document, en desaccord avec le code (droit refuse, porte muette, ou marque deja posee par une lecture anterieure)",
+          : `aucune marque « gelesen von … » n est parue en ${gelesen.sekunden} s : conforme au document, en desaccord avec le code — quatre lectures possibles, et ce constat ne tranche entre aucune (droit refuse ; porte muette, le try/catch de lesen() avalant le refus ; marque deja posee par une lecture anterieure, auquel cas \`!b.gelesenAm\` n a meme pas rappele la porte ; ou simple retard, l attente s etant arretee${gelesen.inRuhe ? " sur un compteur endormi qui ne voit pas les lectures reseau" : " au cap"})`,
         fuerDasPult: "divergence a trancher hors de ce lot : la recette ne choisit pas entre le document et le code, elle les oppose",
       },
     } };
@@ -1116,16 +1564,43 @@ export const GESTE = {
     const geklickt = await berichtKnopf(page, NOM_BERICHT, "🗂", "aktiv");
     if (!geklickt.ok) return { statut: "BLOCKED", lu: { sicher, geklickt }, grund: `le bouton « 🗂 Archivieren » n est pas atteignable : ${geklickt.grund}` };
 
-    // Le geste est reversible : aucune boite ne doit s ouvrir. Si une boite
-    // paraissait, ce serait un ecart a la fiche, mesure et dit.
+    // LA CLAUSE « AUCUNE QUESTION DE DANGER », MAINTENANT JUGEE.
+    //
+    // 23.09 — ce bloc se contentait de `const boite = await boxOffen(page)` et
+    // rapportait `keineFrage: !boite` dans `lu` : un drapeau calcule qui ne
+    // jugeait jamais. Le geste rendait donc PASS alors meme qu une question
+    // s etait ouverte la ou la fiche n en veut aucune, ET il laissait la boite
+    // OUVERTE derriere lui, pour les gestes et les lots suivants.
+    //
+    // La clause est vraie dans le code : `archivieren` (GfCockpit.jsx, ancre
+    // `const archivieren = async (b)`) appelle `ko.berichtArchivieren` puis son
+    // toast, sans aucun `frage(...)` — a la difference de `wiederherstellen`
+    // juste en dessous, qui en ouvre un avec `eingabe: { pflicht: true }`.
+    // Une boite ouverte ici est donc l un des deux, et on les separe par le
+    // NOM, jamais par un mot : si elle nomme notre rapport, c est l ecran qui
+    // s ecarte de la fiche (FAIL) ; sinon c est une boite etrangere survivante
+    // (BLOCKED, ce n est pas cette fonction qui a failli). Dans les deux cas on
+    // la referme par le bouton gris : rien n est decide, et le monde ne reste
+    // pas avec une question ouverte sur le dos.
     await warten(900);
-    const boite = await boxOffen(page);
+    const frageBox = await boxLesen(page);
+    if (frageBox) {
+      const unsere = boxNennt(frageBox, NOM_BERICHT);
+      await boxAbbrechen(page).catch(() => {});
+      await bisWahr(() => boxOffen(page), (x) => x === false, 10);
+      const jetzt = await berichtOrt(page, NOM_BERICHT);
+      return { statut: unsere ? "FAIL" : "BLOCKED", lu: { vorher: sicher.ort, box: frageBox, nachher: jetzt },
+        grund: (unsere
+          ? `« 🗂 Archivieren » a ouvert une question de danger nommant « ${NOM_BERICHT} » (en-tete « ${frageBox.kopf} », texte « ${frageBox.text} ») : la fiche dit le rangement REVERSIBLE et SANS question, et le code aussi (GfCockpit.jsx, ancre \`const archivieren = async (b)\` : aucun frage(), au contraire de \`wiederherstellen\`)`
+          : `une boite ETRANGERE etait ouverte au moment du « 🗂 Archivieren » — en-tete « ${frageBox.kopf} », texte « ${frageBox.text} » : elle ne nomme pas « ${NOM_BERICHT} », donc elle survit d un geste anterieur et la clause « aucune question de danger » ne peut pas etre jugee sur elle`)
+          + `. Elle a ete REFERMEE par le bouton gris, rien n a ete confirme. Etat du rapport apres coup : ${jetzt.inAktiv} dans la liste active, ${jetzt.inArchiv} dans l ARCHIV — aucune remise en etat n est due, « ${NOM_BERICHT} » est l objet que ce lot ecrit lui-meme et les gestes voisins le retrouvent a l une ou l autre place` };
+    }
 
     await schreibungenAbwarten(page, 45);
     const weg = await bisWahr(() => berichtOrt(page, NOM_BERICHT), (x) => x.inAktiv === 0, 30);
     if (!weg.ok) {
-      return { statut: "FAIL", lu: { vorher: sicher.ort, nachher: weg.wert, boite },
-        grund: "le rapport reste dans la liste active apres « 🗂 Archivieren »" };
+      return { statut: "FAIL", lu: { vorher: sicher.ort, nachher: weg.wert },
+        grund: `le rapport « ${NOM_BERICHT} » reste dans la liste active (ALLE BERICHTE) 30 s apres « 🗂 Archivieren », et aucune question de danger ne s etait ouverte : le rangement n a pas pris. Rien a remettre en etat — le rapport est a sa place de depart` };
     }
     const auf = await archivAufklappen(page);
     if (!auf.ok) return { statut: "FAIL", lu: { nachher: weg.wert, auf }, grund: auf.grund };
@@ -1137,7 +1612,11 @@ export const GESTE = {
     }
     return { statut: "PASS", lu: {
       titel: NOM_BERICHT, vorher: sicher.ort, nachher: drin.wert,
-      archivKopf: auf.kopf, keineFrage: !boite,
+      archivKopf: auf.kopf,
+      // Ce n est plus une note : toute boite ouverte a ce moment-la a fait
+      // sortir le geste plus haut (FAIL ou BLOCKED). Y arriver PROUVE qu il
+      // n y en avait pas.
+      keineFrage: true,
     } };
   },
 
@@ -1219,7 +1698,7 @@ export const GESTE = {
     const zurueck = await bisWahr(() => berichtOrt(page, NOM_BERICHT), (x) => x.inAktiv > 0 && x.inArchiv === 0, 30);
     if (!zurueck.ok) {
       return { statut: "FAIL", lu: { vorher: ort, nachher: zurueck.wert, motiv },
-        grund: "apres la restauration, le rapport n est pas revenu dans ALLE BERICHTE (ou il est encore dans l ARCHIV)" };
+        grund: `apres la confirmation de la restauration, le rapport « ${NOM_BERICHT} » n est pas revenu dans ALLE BERICHTE, ou il est encore dans l ARCHIV (${zurueck.wert ? zurueck.wert.inAktiv : "?"} / ${zurueck.wert ? zurueck.wert.inArchiv : "?"}). RIEN A REMETTRE EN ETAT : le rapport est l objet de ce lot, il reste lisible a l une ou l autre place, et les gestes voisins le retrouvent aux deux (berichtSichern, puis la branche « ↩ » de chefin-bericht-loeschen)` };
     }
     return { statut: "PASS", lu: {
       titel: NOM_BERICHT, box: b, motiv, vorher: ort, nachher: zurueck.wert,
@@ -1294,8 +1773,24 @@ export const GESTE = {
       await boxAbbrechen(page).catch(() => {});
       return { statut: "FAIL", lu: { box: b1 }, grund: "la boite du 🗑 porte un champ de saisie ; la fiche dit la reponse BOOLEENNE (sans eingabe)" };
     }
+    // 23.09 — L ANNULATION DOIT ETRE CONSTATEE, PAS SUPPOSEE. Le resultat de
+    // cette attente partait a la poubelle. Or une boite qui ne se referme pas
+    // casse la mesure qui suit : le second « 🗑 » relirait la MEME boite encore
+    // ouverte, et `boxOkFuer` la confirmerait — on aurait efface le rapport
+    // sans jamais avoir prouve que la question se REPOSE. Et on laisserait une
+    // question ouverte sur le dos des gestes suivants.
     await boxAbbrechen(page);
-    await bisWahr(() => boxOffen(page), (x) => x === false, 15);
+    const zuAbbruch = await bisWahr(() => boxOffen(page), (x) => x === false, 15);
+    if (!zuAbbruch.ok) {
+      await boxAbbrechen(page).catch(() => {});
+      const nochOffen = await boxOffen(page);
+      return { statut: "FAIL", lu: { box: b1, boiteNochOffen: nochOffen },
+        grund: "la boite du « 🗑 » ne se referme pas sur son bouton gris (.m-actions .btn-ghost) en 15 s : la moitie « annuler ne detruit rien » de la fiche ne peut pas etre prouvee, et l effacement n a PAS ete tente"
+          + ` · CE QUI RESTE POSE : le rapport « ${NOM_BERICHT} » est intact dans ALLE BERICHTE`
+          + (nochOffen
+            ? ", mais une question de danger reste OUVERTE a l ecran apres deux tentatives de fermeture. AU PUPITRE : la refermer par « Abbrechen » (ou la touche Echap) avant de relancer quoi que ce soit, sinon les gestes suivants la retrouveront devant eux."
+            : ", et la boite a fini par se refermer a la seconde tentative : rien a reparer.") };
+    }
     await warten(800);
     const nachAbbruch = await berichtOrt(page, NOM_BERICHT);
     if (!nachAbbruch.inAktiv) {
@@ -1327,7 +1822,7 @@ export const GESTE = {
     const weg = await bisWahr(() => berichtOrt(page, NOM_BERICHT), (x) => x.inAktiv === 0 && x.inArchiv === 0, 30);
     if (!weg.ok) {
       return { statut: "FAIL", lu: { vorher: ort, nachher: weg.wert, box: box2.wert },
-        grund: "apres confirmation, le rapport est encore visible (liste active ou ARCHIV)" };
+        grund: `apres confirmation de « Ja, löschen », le rapport « ${NOM_BERICHT} » est encore visible sur l ecran Berichte (${weg.wert ? weg.wert.inAktiv : "?"} carte(s) dans ALLE BERICHTE, ${weg.wert ? weg.wert.inArchiv : "?"} dans l ARCHIV) : l effacement n a pas pris. RIEN A REMETTRE EN ETAT — le rapport est l objet que ce lot ecrit lui-meme, et un rapport qui survit a son effacement ne casse aucun voisin` };
     }
     return { statut: "PASS", lu: {
       titel: NOM_BERICHT, box: box2.wert, nachAbbruch, nachher: weg.wert,
@@ -1423,16 +1918,37 @@ export const GESTE = {
       b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return true;
     }, NOM_ORG);
     if (!akzeptiert) {
+      // Rien de pose de plus que la PROPOSITION, et elle se refait : le bloc
+      // `.td-org` de TodoEcke.jsx se rend tant que
+      // `t.organisationStatus !== "akzeptiert"` (il change seulement son
+      // libelle pour « Organisation aktualisieren »). Le prochain passage
+      // repassera donc par le meme chemin. Aucune remise en etat due.
       return { statut: "BLOCKED", lu: { karte: vorgeschlagen.wert },
-        grund: "le bouton « ✓ Organisation akzeptieren » est absent : impossible d amener la tache a l etat que la fonction defait" };
+        grund: "le bouton « ✓ Organisation akzeptieren » (.kf-lt-akt .btn-prim de la carte de surveillance) est absent ou desactive : impossible d amener la tache a l etat « akzeptiert » que cette fonction defait" };
     }
     await schreibungenAbwarten(page, 45);
 
     // L ETAT ACCEPTE, VU. C est lui qui donne son sens a la suite.
+    //
+    // REGLE 2, ET POURQUOI ELLE N EST PAS ENFREINTE ICI. Ce clic amene l objet
+    // a « akzeptiert », le seul etat dont ce lot ne puisse pas le sortir par le
+    // meme chemin. Mais (a) l objet est « BE-GF Organisation <lauf> », fabrique
+    // par ce lot, jamais un objet de la campagne, et (b) la porte de retour est
+    // CONSTATEE a la ligne suivante, avant tout autre geste : le bouton
+    // « ↺ Organisation » doit paraitre sur la carte, faute de quoi on ne
+    // continue pas. Elle ne pouvait pas l etre AVANT, et c est une propriete du
+    // code, pas un oubli : `OrganisationRuecknahme` (TeamleiterBereich.jsx)
+    // rend `null` tant que `darfOrganisationZuruecknehmen(todo, akteur)` est
+    // faux, et cette garde exige justement l etat accepte.
     const angenommen = await bisWahr(karteLesen, (x) => x.da && x.aktionen.length > 0 && !x.aktionen.some((a) => a.includes("✓")), 30);
     if (!angenommen.ok) {
-      return { statut: "FAIL", lu: { nachher: angenommen.wert },
-        grund: "apres « ✓ Organisation akzeptieren », la carte ne montre pas le geste de retrait (↺ Organisation) : l acceptation ne s est pas relue" };
+      const jetzt = angenommen.wert;
+      const nochOffen = !!(jetzt && jetzt.aktionen && jetzt.aktionen.some((a) => a.includes("✓")));
+      return { statut: "FAIL", lu: { nachher: jetzt },
+        grund: "apres « ✓ Organisation akzeptieren », la carte de surveillance ne montre pas le geste de retrait (« ↺ Organisation », TeamleiterBereich.jsx ancre `export function OrganisationRuecknahme`) : l acceptation ne se relit pas a l ecran"
+          + (nochOffen
+            ? " · CE QUI RESTE POSE : la carte repropose encore « ✓ Organisation akzeptieren », donc l acceptation n a pas pris et la tache est restee a « vorgeschlagen » — rien a reparer, le prochain passage reprend la chaine au meme endroit."
+            : REST_ORG + " (l acceptation a pu prendre sans que le bouton de retrait paraisse : verifier la carte avant de conclure)") };
     }
     const vorZustand = angenommen.wert;
 
@@ -1446,7 +1962,7 @@ export const GESTE = {
       b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
       return { ok: true };
     }, NOM_ORG);
-    if (!auf.ok) return { statut: "BLOCKED", lu: { vorZustand, auf }, grund: auf.grund };
+    if (!auf.ok) return { statut: "BLOCKED", lu: { vorZustand, auf }, grund: auf.grund + REST_ORG };
     await warten(500);
 
     const motiv = `Lage geaendert am ${TAG_ISO} — Abbildung Block BE.`;
@@ -1462,8 +1978,31 @@ export const GESTE = {
       el.dispatchEvent(new Event("change", { bubbles: true }));
       return { ok: true, vorherGesperrt: zu > 0 };
     }, { t: NOM_ORG, w: motiv });
-    if (!gesetzt.ok) return { statut: "FAIL", lu: { vorZustand, gesetzt }, grund: gesetzt.grund };
+    if (!gesetzt.ok) return { statut: "FAIL", lu: { vorZustand, gesetzt }, grund: gesetzt.grund + REST_ORG };
     await warten(400);
+
+    // LA CLAUSE PFLICHT, RETENUE ICI ET JUGEE A LA FIN.
+    //
+    // 23.09 — `gesetzt.vorherGesperrt` partait jusqu ici dans `lu` sans jamais
+    // peser : la meme clause de fiche (« le motif est saisi AVANT le geste »)
+    // etait un FAIL en bonne et due forme chez `chefin-bericht-wiederherstellen`
+    // (ancre `if (b.okFrei)`) et une simple note ici. Deux poids pour une
+    // clause, c est un faux vert.
+    //
+    // LA MESURE EST SOLIDE, ET C EST POURQUOI ELLE PEUT JUGER : dans
+    // src/modules/koordination/components/TeamleiterBereich.jsx, ancre
+    // `export function OrganisationRuecknahme`, le bouton du bas porte
+    // `disabled={!grund.trim()}`. Au moment ou `gesetzt` a lu la carte, le
+    // champ venait de s ouvrir et etait VIDE : ce bouton devait donc etre
+    // ferme. `vorherGesperrt: false` dit que l ecran l offrait ouvert, c
+    // est-a-dire qu une acceptation pouvait etre defaite sans un mot.
+    //
+    // ON NE SORT PAS TOUT DE SUITE. Sortir ici laisserait l Organisation de la
+    // tache de ce lot ACCEPTEE, et le prochain passage de ce geste ne
+    // retrouverait plus le bloc « Organisation vorschlagen » — un rouge d
+    // aujourd hui deviendrait un BLOCKED de demain. On va donc au bout du
+    // retrait, qui REMET LE MONDE EN ETAT, et le verdict tombe a la fin.
+    const pflichtVerletzt = !gesetzt.vorherGesperrt;
 
     const ausgeloest = await page.evaluate((t) => {
       const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
@@ -1474,16 +2013,16 @@ export const GESTE = {
       if (!b) return false;
       b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return true;
     }, NOM_ORG);
-    if (!ausgeloest) return { statut: "FAIL", lu: { vorZustand, motiv }, grund: "le bouton « ↺ Zurücknehmen » reste ferme alors que le motif est saisi" };
+    if (!ausgeloest) return { statut: "FAIL", lu: { vorZustand, motiv, pflichtVerletzt }, grund: "le bouton « ↺ Zurücknehmen » de la carte reste ferme (disabled) alors que le motif est saisi dans le champ « Begründung » — TeamleiterBereich.jsx, ancre `export function OrganisationRuecknahme`, `disabled={!grund.trim()}`" + REST_ORG };
 
     const box = await bisWahr(() => boxLesen(page), (b) => !!b, 20);
-    if (!box.ok) return { statut: "FAIL", lu: { vorZustand, motiv }, grund: "le retrait n a ouvert aucune boite de confirmation" };
+    if (!box.ok) return { statut: "FAIL", lu: { vorZustand, motiv, pflichtVerletzt }, grund: "le retrait n a ouvert aucune boite de confirmation en 20 s, alors que la fiche et le code en annoncent une (TeamleiterBereich.jsx, ancre `export function OrganisationRuecknahme` : `frage({ … gefahr: true, okLabel: tt(\"Ja, Übernahme zurücknehmen\") })`)" + REST_ORG };
     // La boite du retrait porte `text: todo.titel` (TeamleiterBereich.jsx,
     // OrganisationRuecknahme) : elle NOMME la tache. On ne confirme que la notre.
     const rOk = await boxOkFuer(page, NOM_ORG);
     if (!rOk.ok) {
       await boxAbbrechen(page).catch(() => {});
-      return { statut: rOk.fremd ? "BLOCKED" : "FAIL", lu: { box: rOk.box || box.wert, motiv }, grund: rOk.grund };
+      return { statut: rOk.fremd ? "BLOCKED" : "FAIL", lu: { box: rOk.box || box.wert, motiv, pflichtVerletzt }, grund: rOk.grund + REST_ORG };
     }
     await bisWahr(() => boxOffen(page), (x) => x === false, 15);
     await schreibungenAbwarten(page, 45);
@@ -1493,12 +2032,29 @@ export const GESTE = {
     const zurueck = await bisWahr(karteLesen,
       (x) => x.da && x.aktionen.some((a) => a.includes("✓")) && !x.hatMotivFeld, 30);
     if (!zurueck.ok) {
-      return { statut: "FAIL", lu: { vorZustand, nachher: zurueck.wert, motiv },
-        grund: "apres le retrait, la carte ne repropose pas « ✓ Organisation akzeptieren » : l Organisation n est pas retombee a « vorgeschlagen »" };
+      return { statut: "FAIL", lu: { vorZustand, nachher: zurueck.wert, motiv, pflichtVerletzt },
+        grund: "apres la confirmation du retrait, la carte de surveillance ne repropose pas « ✓ Organisation akzeptieren » et garde son champ de motif : l Organisation n est pas retombee a « vorgeschlagen »" + REST_ORG };
     }
+
+    // LE MONDE EST REMIS EN ETAT (l Organisation est retombee a
+    // « vorgeschlagen », relu sur la carte) : c est seulement MAINTENANT que
+    // la clause Pflicht retenue plus haut peut tomber sans rien laisser
+    // derriere elle.
+    if (pflichtVerletzt) {
+      return { statut: "FAIL", lu: { titel: NOM_ORG, motiv, akzeptiert: vorZustand, box: box.wert, nachher: zurueck.wert, vorherGesperrt: false },
+        grund: "le retrait a bien fonctionne, mais la clause « le motif est saisi AVANT le geste » n est pas tenue a l ecran :"
+          + " au moment ou le champ « Begründung » venait de s ouvrir et etait encore VIDE, aucun bouton « ↺ » de la carte n etait desactive."
+          + " Le code, lui, l annonce (TeamleiterBereich.jsx, ancre `export function OrganisationRuecknahme` : `disabled={!grund.trim()}`) :"
+          + " une acceptation deja tranchee pouvait donc etre defaite sans un mot au Verlauf."
+          + " Rien a reparer : l Organisation est bien retombee a « vorgeschlagen »." };
+    }
+
     return { statut: "PASS", lu: {
       titel: NOM_ORG, motiv,
-      vorherGesperrt: gesetzt.vorherGesperrt,
+      // Ce drapeau JUGE desormais : y arriver a `true` est ce qui prouve la
+      // clause Pflicht de la fiche, au meme titre que l ancre `if (b.okFrei)`
+      // la prouve chez `chefin-bericht-wiederherstellen`.
+      vorherGesperrt: true,
       akzeptiert: vorZustand, box: box.wert, nachher: zurueck.wert,
     } };
   },

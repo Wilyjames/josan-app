@@ -28,24 +28,33 @@
 //     (`.ma-nurlesen`, MA_ANSICHT_SPERRWORT), les commandes d ecriture sont
 //     INERTES, et la sortie REND LA MAIN a la Disposition au lieu de
 //     deconnecter (n°297). L inertie est relue sur DEUX temoins : le selecteur
-//     de langue de l en-tete (`select.ma-lang[disabled]`, App.jsx l.13479) et
+//     de langue de l en-tete (`select.ma-lang[disabled]` ; grep « ma-lang » dans src/legacy/App.jsx) et
 //     le bouton de depot d un Antrag libre
-//     (`[data-testid=antrag-sonstige][disabled]`, App.jsx l.14868) — la fiche
+//     (`[data-testid=antrag-sonstige][disabled]` ; grep « antrag-sonstige » dans src/legacy/App.jsx) — la fiche
 //     nomme les Anträge parmi les ~60 commandes desarmees.
 //
 //     LE N°302 SE MESURE SANS RIEN ECRIRE. Le fait est « ouvrir la vue n ecrit
 //     AUCUN accuse de lecture ». Le drapeau qui le porte est UNIQUE :
-//     `quittiert = maAnsichtLesequittung(viewAs).quittiert` (App.jsx l.14751).
+//     `quittiert = maAnsichtLesequittung(viewAs).quittiert` (grep « maAnsichtLesequittung » dans src/legacy/App.jsx).
 //     Ce meme drapeau commande deux choses — l effet qui marque les messages
-//     « lus » au passage sur le segment « Disposition » (l.14758-14761) ET la
+//     « lus » au passage sur le segment « dispo » (meme grep) ET la
 //     presence des boutons de signature du Schwarzes Brett
-//     (MaAnschlaege.jsx l.134-140). Le premier chemin ECRIT, et il ecrit sur un
+//     (grep « ma-an-f » dans src/modules/anschlaege/components/MaAnschlaege.jsx). Le premier chemin ECRIT, et il ecrit sur un
 //     homme de la campagne, sans retour possible : ce lot n y touche jamais.
-//     Le second ne fait que RENDRE : ouvrir l onglet Chat sans quitter le
-//     segment par defaut (« Schichten ») n appelle aucune ecriture — l effet
-//     est garde par `seg==="dispo"`, et `chatRepository.alsGelesen` de
-//     MaChatSchichten est garde par `nurLesen` et par l ouverture d une
-//     conversation. On lit donc le drapeau la ou il se voit sans cout : sous
+//     Le second ne fait que RENDRE : ouvrir l onglet Chat sans TOUCHER au
+//     segment n appelle aucune ecriture. Le fait exact, verifie au fichier et
+//     non recite de memoire (lecon « un verdict ne parle pas au nom de l app ») :
+//     MaChat ouvre sur `const[seg,setSeg]=useState("team")` (grep
+//     « const[seg,setSeg]=useState » dans src/legacy/App.jsx) — c est la VALEUR
+//     « team » qui est l etat de depart ; le bouton qui porte alors la classe
+//     `on` est celui dont le libelle traduit est « 👥 Schichten », d ou la
+//     confusion. L effet qui marque les messages « lus » est garde par
+//     `if(seg!=="dispo"||!me||!quittiert)return` (meme grep) : sur « team » il
+//     ne part pas. Et `chatRepository.alsGelesen` de MaChatSchichten est garde
+//     par `nurLesen` et par l ouverture d une conversation. Le Schwarzes Brett,
+//     lui, est monte hors du segment (`<MaAnschlaege … quittiert={quittiert}/>`
+//     est rendu apres le `.seg2`, sans condition de segment) : il se lit donc
+//     sans rien changer. On lit le drapeau la ou il se voit sans cout : sous
 //     `quittiert === false`, AUCUN `.ma-an-f .linkbtn` n existe dans les
 //     annonces. Sans annonce affichee, le fait n est pas mesurable sur cet
 //     homme : le lot rend BLOCKED au lieu de rendre un vert.
@@ -56,24 +65,84 @@
 //
 //     A. LE KOSTENMODELL est joue, parce qu il se joue sans detruire : le
 //        reglage d une categorie s ecrit dans `einstellungen.kostenmodell` et
-//        le retour au standard EFFACE la clef (repository.js l.203-206), donc
-//        la categorie retrouve exactement l etat d avant. Mais le montant
-//        affiche par `.ki-betrag` ne vaut QUE pour la periode affichee
-//        (`kostenInventar` filtre par `inPeriode`, logic.js l.283-285) alors
-//        que le reglage porte sur TOUS LES TEMPS : un « 0,00 € » lu sur
-//        « Tag » ou « Woche » ne protege rien. La periode est donc posee
-//        explicitement sur « Jahr » AVANT de lire l inventaire, et la ligne
-//        n est retenue que si elle ne porte AUCUNE position sur cette annee
-//        (sous-ligne `.ki-kat-sub` sans le moindre chiffre, KostenInventar.jsx
-//        l.147-151). Sans une telle ligne, BLOCKED. Le retour au standard est
-//        tente SUR TOUS LES CHEMINS DE SORTIE, y compris les FAIL.
+//        le retour au standard EFFACE la clef (grep « delete modell[kategorie] »
+//        dans src/modules/statistik/repository.js), donc la categorie retrouve
+//        exactement l etat d avant. Mais le montant affiche par `.ki-betrag`
+//        ne vaut QUE pour la periode affichee (grep « export function
+//        kostenInventar » dans src/modules/statistik/logic.js : la liste est
+//        filtree par `inPeriode` avant tout comptage) alors que le reglage
+//        porte sur TOUS LES TEMPS : un « 0,00 € » lu sur « Tag » ou « Woche »
+//        ne protege rien. La periode est donc posee explicitement sur « Jahr »
+//        AVANT de lire l inventaire, et la ligne n est retenue que si elle ne
+//        porte AUCUNE position sur cette annee (sous-ligne `.ki-kat-sub` sans
+//        le moindre chiffre — grep « ki-kat-sub » dans KostenInventar.jsx).
+//        Sans une telle ligne, BLOCKED. Le retour au standard est tente SUR
+//        TOUS LES CHEMINS DE SORTIE, y compris les FAIL.
+//        CE QUE CET ARGUMENT NE COUVRE PAS, ET IL FAUT LE DIRE. « Jahr » est la
+//        fenetre la plus large que l ecran sache montrer : les quatre periodes
+//        sont [tag, woche, monat, jahr], il n y a pas de « tout le temps ».
+//        « Vide » se prouve donc pour l ANNEE AFFICHEE seulement, alors que le
+//        reglage, lui, porte sur toutes les dates. Une categorie sans position
+//        en 2026 mais porteuse de positions anterieures serait rebasculee le
+//        temps de la mesure. Trois choses bornent le risque, et aucune ne
+//        l annule : la campagne VT2609 vit entierement en 2026 (quatorze jours
+//        du 24.09 au 07.10, horloge de test au 07.10.2026), l annee lue est
+//        RAPPORTEE dans `lu.kostenmodell.leer_geprueft_fuer`, et la VALEUR
+//        revient integralement puisque le retour efface la clef. Ce qui est
+//        expose est une fenetre de quelques minutes, pas un etat durable.
+//        17.09 · LE SEUL ROUGE DE CE LOT VENAIT DE CETTE PERIODE, ET IL ETAIT
+//        FAUX. La periode etait declaree posee ou non d apres la clef
+//        `sessionStorage["statistik:periode"]`. Or cette clef n existe QUE si
+//        quelqu un a change de periode dans l onglet : `setPeriode` seul ecrit
+//        (StatistikBereich.jsx l.1822), l ouverture, elle, passe par
+//        `gemerktePeriode`, qui rend « jahr » pour une clef ABSENTE
+//        (logic.js l.70-72, l.1821). Sur un onglet neuf, l ecran ouvre donc
+//        sur « Jahr » et la clef reste vide : le quatrieme bouton portait deja
+//        « on », la recette ne cliquait rien — et rendait pourtant BLOCKED en
+//        disant « le quatrieme bouton a ete clique et l onglet porte toujours
+//        rien ». Deux mensonges dans une phrase. La periode se lit desormais
+//        LA OU ELLE SE VOIT : le bouton `on` de `.st-period` par sa PLACE la
+//        ou la barre existe, et sur `statzuord`, qui n en a pas, la pastille
+//        que KostenInventar ecrit lui-meme (grep « periodenTitel » dans
+//        KostenInventar.jsx) a partir du `periode` dont il se sert pour
+//        filtrer. 23.09 : la memoire de l onglet n est meme plus un dernier
+//        recours — elle est RAPPORTEE, jamais opposee a l ecran ; sinon
+//        l etape qui pose la periode rendait vert sans rien poser.
 //        CE QUI NE REVIENT PAS EN ARRIERE, ET QU IL FAUT SAVOIR : les deux
 //        ecritures laissent chacune leur ligne au Verlauf, et
 //        `herkunftFelder(akteur)` repose sur `einstellungen` le nom de la sonde
-//        et l heure du jour (repository.js l.193, l.207). Le REGLAGE ressort
-//        identique ; le tampon « qui a touche ces reglages en dernier », non.
-//        Ce fichier ne promet donc pas une maison intacte : il promet un
-//        reglage rendu, et il nomme ce qui reste.
+//        et l heure du jour (grep « herkunftFelder » dans repository.js). Le
+//        REGLAGE ressort identique ; le tampon « qui a touche ces reglages en
+//        dernier », non. Ce fichier ne promet donc pas une maison intacte : il
+//        promet un reglage rendu, et il nomme ce qui reste.
+//        23.09 · ET C EST ASSUME, PARCE QUE LA PORTE REPARE FAIT TOURNER CETTE
+//        PARTIE A POUR LA PREMIERE FOIS. Jusqu ici le geste s arretait toujours
+//        a la porte de periode : rien n etait jamais ecrit. Il ecrira. Les deux
+//        traces ont ete pesees une par une :
+//         · LES DEUX LIGNES DE VERLAUF ne sont pas un degat, c est le Verlauf
+//           qui fait son travail. Il est une CHRONIQUE D ACTIVITE, pas un etat :
+//           il ne fait que croitre, chaque geste joue de la campagne y laisse la
+//           sienne, et les retirer demanderait d effacer des lignes trouvees
+//           dans le monde — precisement ce que la regle du 13.09 interdit. Une
+//           ligne qui dit « la sonde a regle puis deregle cette categorie » est
+//           vraie : c est exactement ce qui s est passe.
+//         · LE TAMPON D ORIGINE sur `einstellungen` est, lui, un ECRASEMENT :
+//           il remplace « qui a touche ces reglages en dernier » et l ancienne
+//           valeur n est pas recuperable. Il n est pas evitable : `setzen`
+//           comme `zuruecksetzen` etalent `...herkunftFelder(akteur)` sans
+//           condition, et aucune porte de la maison ne permet de reposer un
+//           tampon choisi. Le choix est donc binaire : ou la fonction n est
+//           JAMAIS jouee (un BLOCKED eternel sur une fonction que la fiche
+//           demande de jouer), ou le tampon bouge. Il bouge — parce qu il ne
+//           porte aucun fait metier (ni paie, ni Rentabilität, ni dossier d un
+//           homme), parce qu il sera de toute facon repose par le prochain
+//           reglage legitime, et parce qu il est ANNONCE : le geste le declare
+//           dans `lu.kostenmodell.weltspur`, avec la ligne de Verlauf, pour que
+//           le pupitre le lise sans relire le code.
+//        CE QUI RESTERAIT UN DEFAUT, LUI : une categorie laissee hors standard.
+//        Ce cas-la n est pas annonce, il est JUGE — le retour est retente sur
+//        tous les chemins de sortie, et s il echoue le geste est FAIL, avec la
+//        categorie nommee (voir `standardWiederherstellen`).
 //     B. LA FILE DES VORSCHLAEGE N EST PAS JOUEE, ET C EST LA REPARATION.
 //        « Vorschlag annehmen » sur une carte trouvee colle definitivement le
 //        montant sur la Baustelle du Vorschlag (repository.js l.243-248, puis
@@ -121,7 +190,7 @@
 //  separateur et d ordre avec la langue. La GF joue en allemand, mais
 //  l instrument n en depend pas.
 // ============================================================
-import { maName, warten, zahl } from "../_vt2609-kampagne.mjs";
+import { maName, warten, zahl, schreibungenAbwarten } from "../_vt2609-kampagne.mjs";
 import { naviZu } from "../_a9-navi.mjs";
 
 // ------------------------------------------------------------
@@ -144,7 +213,7 @@ async function abwarten(page, fn, arg = null, sekunden = 15) {
   }
 }
 
-/** Ce que les toasts de la maison disent en ce moment (App.jsx l.1892). Un
+/** Ce que les toasts de la maison disent en ce moment (grep « data-testid="toasts" » dans src/legacy/App.jsx). Un
  *  refus de porte (mois clos, droit retire) passe par la, et par rien d autre. */
 const toastsLesen = (page) => page.evaluate(() => [...document.querySelectorAll(".toasts [data-testid=toast]")]
   .map((t) => ({ typ: t.getAttribute("data-typ") || "", text: (t.innerText || "").replace(/\s+/g, " ").trim().slice(0, 240) })));
@@ -193,7 +262,7 @@ async function frageBestaetigen(page, grund = null) {
 
 /** Atteindre un ecran du menu lateral. `naviZu` conclut sur l EGALITE du
  *  libelle actif, qui est traduit ; quand il refuse, on relit `data-view`, le
- *  seul nom unique du menu (App.jsx l.3072) — un rouge d instrument ne doit
+ *  seul nom unique du menu (grep « data-view » dans src/legacy/App.jsx) — un rouge d instrument ne doit
  *  pas se lire comme un ecran absent. */
 async function zumBereich(page, o, gruppe, eintrag, vue) {
   const r = await naviZu(page, o, gruppe, eintrag, { vue });
@@ -221,12 +290,97 @@ async function zurDisposition(page) {
   return { wo: revenu ? "disposition" : "vue empruntee, sortie sans effet" };
 }
 
-/** La periode de l ecran Statistik, telle que l ONGLET la porte
- *  (`PERIODE_MERK_KEY = "statistik:periode"`, logic.js l.68). C est une VALEUR,
- *  jamais un libelle : elle ne se traduit pas. */
-const periodeLesen = (page) => page.evaluate(() => {
+/** Les quatre periodes DANS L ORDRE des boutons — PERIODEN, statistik/logic.js
+ *  l.56. C est cet ordre, et lui seul, qui donne son sens a la PLACE d un
+ *  bouton de `.st-period .seg` (StatistikBereich.jsx l.205-208). */
+const PERIODEN_ORDNUNG = ["tag", "woche", "monat", "jahr"];
+
+/** La memoire de l ONGLET (`PERIODE_MERK_KEY = "statistik:periode"`,
+ *  logic.js l.65), rendue BRUTE — y compris `null`.
+ *
+ *  17.09 — CE QUI A FAIT LE ROUGE, ET POURQUOI IL ETAIT FAUX. Cette clef
+ *  n existe QUE si quelqu un a change de periode dans cet onglet : l ecran
+ *  s ouvre sur `periodeLesen(tabSpeicher())` (StatistikBereich.jsx l.1821) et
+ *  `gemerktePeriode` rend « jahr » pour tout ce qui n est pas une des quatre
+ *  periodes, `null` compris (logic.js l.70-72) ; seul `setPeriode` ecrit
+ *  (l.1822). Sur un onglet neuf, l ecran EST donc sur « Jahr » et la clef est
+ *  ABSENTE. La juger « rien, donc pas jahr » etait lire une absence de
+ *  memoire comme une absence de periode. La memoire ne tranche plus rien ici :
+ *  elle est rapportee, l ECRAN decide. */
+const periodeMerkLesen = (page) => page.evaluate(() => {
   try { return sessionStorage.getItem("statistik:periode"); } catch { return null; }
 });
+
+/** LA PERIODE QUE L ECRAN PORTE, lue la ou elle se voit, et NULLE PART
+ *  AILLEURS :
+ *   1) la barre `.st-period` quand l onglet en rend une (rentab, defizit) : le
+ *      bouton `on`, par sa PLACE dans PERIODEN — jamais par son mot, qui est
+ *      traduit (grep « st-period » dans StatistikBereich.jsx) ;
+ *   2) sinon la pastille de l inventaire, sur `statzuord`, qui n a PAS de
+ *      barre : KostenInventar ecrit `periodenTitel(periodenKey(anker, periode),
+ *      periode)` dans un `.wchip.slate` de son `.sec-h` (grep « periodenTitel »
+ *      dans KostenInventar.jsx), a partir du `periode` dont il se sert pour
+ *      filtrer. Le second `.wchip.slate` est le total en euros : il porte en
+ *      plus la classe `ki-summe`, on l ecarte par elle.
+ *  Rend `{ periode, quelle, roh, merk }`. `periode` vaut `null` quand l ecran
+ *  courant ne porte AUCUN marqueur ; `quelle` dit d ou vient la lecture, pour
+ *  qu un motif ne puisse jamais faire passer une deduction pour un regard.
+ *
+ *  23.09.2026 — LA MEMOIRE DE L ONGLET NE TRANCHE PLUS RIEN, PAS MEME EN
+ *  DERNIER RECOURS. Elle le faisait, normalisee comme `gemerktePeriode` le
+ *  normalise (clef absente = « jahr »), et cela vidait de sa substance l etape
+ *  qui POSE la periode : appelee depuis la Disposition, qui ne porte ni barre
+ *  ni inventaire, `periodeAufJahr` rendait `ok:true` sans naviguer et sans
+ *  cliquer — une deduction vendue comme un geste. Pire sur le chemin de
+ *  rattrapage : `setPeriode` venait d ecrire « jahr » dans l onglet, si bien
+ *  que la memoire redisait « jahr » sur un ecran ou plus rien n etait monte,
+ *  et le lot accusait ensuite KostenInventar de n etre pas la. La memoire
+ *  reste RAPPORTEE dans `merk`, avec la lecture que la maison en ferait ; elle
+ *  n est jamais le verdict. */
+async function periodeAmSchirm(page) {
+  const vomSchirm = await page.evaluate((ordnung) => {
+    const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+    const kn = [...document.querySelectorAll(".st-period .seg button")];
+    if (kn.length >= 4) {
+      // `classList.contains` et non un motif : `\b` traite le tiret comme une
+      // frontiere, si bien qu une classe « seg-on » repondrait « oui ».
+      const i = kn.findIndex((b) => b.classList.contains("on"));
+      if (i >= 0) return { periode: ordnung[i] || null, quelle: "barre .st-period", roh: `bouton n°${i + 1} « ${n(kn[i].innerText)} »` };
+      return { periode: null, quelle: "barre .st-period", roh: "aucun bouton ne porte la classe « on »" };
+    }
+    for (const sec of document.querySelectorAll("section.sec")) {
+      if (n((sec.querySelector(".sec-n") || {}).innerText) !== "🧮") continue;
+      const chip = [...sec.querySelectorAll(".sec-h .wchip.slate")].find((w) => !w.classList.contains("ki-summe"));
+      if (!chip) return { periode: null, quelle: "pastille 🧮", roh: "la section 🧮 ne rend aucune pastille de periode" };
+      const t = n(chip.innerText);
+      // LES QUATRE TITRES DE `periodenTitel`, RECONNUS PAR LEUR FORME ET PAR
+      // RIEN D AUTRE (grep « export function periodenTitel » dans
+      // src/modules/statistik/logic.js) : l annee rend la clef nue (quatre
+      // chiffres), la semaine `KW ${w}/${y}` ou « KW » est ecrit EN DUR par la
+      // maison, le jour `${t}.${m}.${y}` de meme, et le mois — LUI SEUL —
+      // passe par `toLocaleDateString(activeLocale(), {month:"long"})`, donc il
+      // s ecrit « Oktober », « octobre », « Ekim », « październik »,
+      // « octombrie » ou « October » selon la langue du compte.
+      // 23.09.2026 — UNE LISTE DE MOIS ALLEMANDS EST AVEUGLE POUR CINQ DES SIX
+      // LANGUES DE LA MAISON. Le mois ne se reconnait donc pas a son nom mais
+      // a sa STRUCTURE : une annee a quatre chiffres accompagnee d au moins
+      // une lettre, ce qu aucun des trois autres titres ne produit jamais.
+      if (/^\d{4}$/.test(t)) return { periode: "jahr", quelle: "pastille 🧮", roh: t };
+      if (/^KW\s*\d{1,2}\/\d{4}$/.test(t)) return { periode: "woche", quelle: "pastille 🧮", roh: t };
+      if (/^\d{1,2}\.\d{1,2}\.\d{4}$/.test(t)) return { periode: "tag", quelle: "pastille 🧮", roh: t };
+      if (/\d{4}/.test(t) && /\p{L}/u.test(t)) return { periode: "monat", quelle: "pastille 🧮", roh: t };
+      // ON NE NOMME PAS UNE PERIODE QU ON N A PAS LUE : un texte qui ne colle
+      // a aucune des quatre formes se dit inconnu, avec le texte lu. C est le
+      // cas du « — » que `periodenTitel` rend sur une clef nulle.
+      return { periode: null, quelle: "pastille 🧮", roh: `texte de periode non reconnu : « ${t} »` };
+    }
+    return null;
+  }, PERIODEN_ORDNUNG);
+  const roh = await periodeMerkLesen(page);
+  const merk = { roh: roh === null ? "clef absente" : roh, wie_das_haus_sie_liest: PERIODEN_ORDNUNG.includes(roh) ? roh : "jahr (gemerktePeriode retombe la)" };
+  if (vomSchirm) return { ...vomSchirm, merk };
+  return { periode: null, quelle: "aucun marqueur de periode sur cet ecran", roh: "ni barre .st-period ni section 🧮", merk };
+}
 
 /** Poser la periode sur « Jahr » — la seule fenetre qui couvre les quatorze
  *  jours de la campagne d un seul regard, donc la seule ou « 0,00 € » et
@@ -234,24 +388,52 @@ const periodeLesen = (page) => page.evaluate(() => {
  *  pas sur `statzuord` : elle est rendue par RentabilitaetTab et par DefizitTab
  *  (StatistikBereich.jsx l.1059, l.1687), et le choix voyage par l onglet. On
  *  va donc la poser la ou elle existe, puis on revient. La periode se choisit
- *  par la PLACE du bouton : PERIODEN = [tag, woche, monat, jahr]. */
+ *  par la PLACE du bouton : PERIODEN = [tag, woche, monat, jahr].
+ *
+ *  17.09 — LE VERDICT SE PREND SUR L ECRAN, PAS SUR LA MEMOIRE. Le succes,
+ *  c est le quatrieme bouton qui porte `on` ; on l attend au lieu de dormir un
+ *  temps fixe, et on ne pretend plus avoir clique un bouton deja actif.
+ *
+ *  23.09 — ET CETTE FONCTION POSE VRAIMENT QUELQUE CHOSE. Tant que
+ *  `periodeAmSchirm` retombait sur la memoire de l onglet, le raccourci
+ *  « deja sur Jahr » se declenchait depuis la Disposition, qui ne porte ni
+ *  barre ni inventaire : elle rendait `ok:true` sans naviguer ni cliquer. Le
+ *  raccourci ne joue plus que sur une periode VUE (un bouton `on`, une
+ *  pastille) ; partout ailleurs, on va jusqu a rentab et on regarde. */
 async function periodeAufJahr(page, o) {
-  const vorher = await periodeLesen(page);
-  if (vorher === "jahr") return { ok: true, wie: "deja posee par l onglet", vorher };
+  const vorher = await periodeAmSchirm(page);
+  if (vorher.periode === "jahr") return { ok: true, wie: `deja sur « Jahr » (${vorher.quelle} : ${vorher.roh})`, vorher };
   const nav = await zumBereich(page, o, "STATISTIK", "Rentabilität je Baustelle", "rentab");
   if (!nav.ok) return { ok: false, vorher, grund: `ecran Rentabilität (rentab) non atteint pour y poser la periode : ${nav.grund}` };
-  const barre = await abwarten(page, () => (document.querySelectorAll(".st-period .seg button").length >= 4 ? { da: true } : null), null, 25);
-  if (!barre) return { ok: false, vorher, grund: "l ecran rentab ne rend pas la barre de periode (.st-period .seg button) en 25 s" };
-  await page.evaluate(() => {
-    const b = [...document.querySelectorAll(".st-period .seg button")][3];
-    if (b && !/\bon\b/.test(b.className)) b.click();
-  });
-  await warten(2000);
-  const nachher = await periodeLesen(page);
-  if (nachher !== "jahr") {
-    return { ok: false, vorher, nachher, grund: `le quatrieme bouton de periode a ete clique et l onglet porte toujours « ${nachher || "rien"} » au lieu de « jahr »` };
+  // 40 s : RentabilitaetTab arrive par un morceau a la demande, et un squelette
+  // `.skel-lade` tient sa place le temps du chargement (App.jsx, faul()).
+  const barre = await abwarten(page, () => (document.querySelectorAll(".st-period .seg button").length >= 4 ? { da: true } : null), null, 40);
+  if (!barre) {
+    const skel = await page.evaluate(() => !!document.querySelector(".skel-lade, .skel-karte"));
+    return { ok: false, vorher, grund: `l ecran rentab ne rend pas la barre de periode (.st-period .seg button) en 40 s${skel ? " — le squelette de chargement y est encore" : ""}` };
   }
-  return { ok: true, wie: "posee depuis rentab", vorher, nachher };
+  const geklickt = await page.evaluate(() => {
+    const b = [...document.querySelectorAll(".st-period .seg button")][3];
+    if (!b) return { ok: false, grund: "la barre ne porte pas de quatrieme bouton" };
+    if (b.classList.contains("on")) return { ok: true, geklickt: false };
+    b.scrollIntoView({ block: "center", behavior: "instant" });
+    b.click();
+    return { ok: true, geklickt: true };
+  });
+  if (!geklickt.ok) return { ok: false, vorher, grund: geklickt.grund };
+  // Le rendu suit un `setState` : on attend que l ECRAN le dise, jusqu a 25 s.
+  const fertig = await abwarten(page, () => {
+    const kn = [...document.querySelectorAll(".st-period .seg button")];
+    return kn.length >= 4 && kn[3].classList.contains("on") ? { da: true } : null;
+  }, null, 25);
+  const nachher = await periodeAmSchirm(page);
+  if (!fertig || nachher.periode !== "jahr") {
+    return { ok: false, vorher, nachher,
+      grund: geklickt.geklickt
+        ? `le quatrieme bouton de periode a ete clique et l ecran porte toujours « ${nachher.periode || "aucune"} » (${nachher.quelle} : ${nachher.roh}) au lieu de « jahr »`
+        : `le quatrieme bouton portait deja « on » mais l ecran relit « ${nachher.periode || "aucune"} » (${nachher.quelle} : ${nachher.roh})` };
+  }
+  return { ok: true, wie: geklickt.geklickt ? "posee depuis rentab" : "deja active sur la barre de rentab", vorher, nachher, merk: await periodeMerkLesen(page) };
 }
 
 /** Les lignes de l inventaire des couts (KostenInventar.jsx).
@@ -309,13 +491,17 @@ const zuordnungLesen = (page) => page.evaluate(() => {
       titel: n((k.querySelector(".kf-item-t") || {}).innerText),
       chip_text: chip ? n(chip.innerText) : null,
       chip_klasse: chip ? String(chip.className) : null,
+      // La LISTE des classes, pas une chaine : un tri se fait sur
+      // `classList`, jamais sur un motif qui confondrait « grau » et
+      // « grau-hell ». La chaine reste pour le dossier.
+      chip_klassen: chip ? [...chip.classList] : null,
       karte_klasse: String(k.className),
       betrag: z[0] || null,
       kategorie: z[1] || null,
       datum: z[2] || null,
       quelle: z[3] || null,
       vorschlag: n((k.querySelector(".kf-item-g") || {}).innerText).slice(0, 200),
-      knoepfe: [...k.querySelectorAll(".st-actions button")].map((b) => ({ klasse: String(b.className), text: n(b.innerText), zu: !!b.disabled })),
+      knoepfe: [...k.querySelectorAll(".st-actions button")].map((b) => ({ klasse: String(b.className), klassen: [...b.classList], text: n(b.innerText), zu: !!b.disabled })),
     };
   };
   const out = { offen: [], erledigt: [], kopf: {} };
@@ -332,32 +518,96 @@ const zuordnungLesen = (page) => page.evaluate(() => {
 
 /** Le retour au standard d une categorie, tente sur TOUS les chemins de
  *  sortie. Un changement reussi dont le retour a echoue laisse le monde
- *  change : la sortie de secours reessaie, et DIT ce qu elle a obtenu. */
-async function standardWiederherstellen(page, i) {
-  const noetig = await page.evaluate((k) => {
-    const z = document.querySelectorAll(".ki-zeile")[k];
-    if (!z) return { zeile: false };
+ *  change : la sortie de secours reessaie, et DIT ce qu elle a obtenu.
+ *
+ *  23.09.2026 — LA LIGNE SE VISE PAR SON LIBELLE, PAS PAR SA PLACE. Tout ce
+ *  bloc visait `.ki-zeile[i]`. L ordre de l inventaire est celui de
+ *  `[...new Set([...Object.keys(KOSTENMODELL_STANDARD), ...Object.keys(modell),
+ *  ...positions])]` (grep « export function kostenInventar » dans
+ *  src/modules/statistik/logic.js) : il bouge des qu une categorie entre dans
+ *  le jeu. Huit profils ecrivent en meme temps sur ce monde ; un rang qui
+ *  glisse entre la lecture et le clic ferait tomber un geste D ECRITURE sur
+ *  une categorie que la recette n a pas choisie — exactement ce que la regle
+ *  du 13.09 interdit. Le libelle compare ici a ete LU a l ecran quelques
+ *  instants plus tot, dans la langue du compte : aucun mot allemand n est
+ *  ecrit en dur, la comparaison vaut dans les six langues. (Le detour passe
+ *  par des fonctions ecrites en clair, jamais par `new Function` compile DANS
+ *  la page : la maison sert un `script-src` sans `'unsafe-eval'`.)
+ *
+ *  23.09.2026 · SECONDE PASSE — LE REPLI SILENCIEUX SUR LE RANG EST FERME.
+ *  La visee s ecrivait `(alle[i] && lab(alle[i]) === kat) ? alle[i] : alle.find(…)`.
+ *  Tant que `kat` porte un mot, elle vise bien le libelle. Mais `kat` vient de
+ *  `innerText`, qui rend « » des que l element n est pas rendu : avec `kat`
+ *  vide, `lab(alle[i]) === ""` devenait VRAI sur toute ligne muette et le geste
+ *  — un geste d ECRITURE — retombait sur le RANG, c est-a-dire exactement ce
+ *  que ce bloc pretendait avoir supprime. Le rang ne sert plus du tout :
+ *   · un libelle vide n est pas une cible, c est une lecture ratee → on refuse ;
+ *   · la ligne doit correspondre a UNE SEULE `.ki-zeile` ; zero (elle est
+ *     partie) comme deux (deux libelles identiques, possible si une position
+ *     ancienne porte une clef que `katLabel` rend comme une autre — grep
+ *     « const katLabel » dans KostenInventar.jsx : repli sur la clef
+ *     debarrassee de ses soulignes) font refuser le geste au lieu de le poser
+ *     au hasard. */
+//  Les six lignes de visee sont RECOPIEES a chaque appel plutot que partagees :
+//  le corps d un `page.evaluate` est serialise vers la page, il ne voit aucune
+//  variable de ce fichier. On ne passe pas non plus par `new Function` (ni ici
+//  ni dans la page) — une fonction ecrite en clair se relit et se greppe.
+async function standardWiederherstellen(page, kategorie) {
+  // PREMIERE PORTE — ON NE VISE RIEN SANS NOM. Sans elle, un libelle non lu
+  // ferait cliquer « ↺ Standard » sur une categorie que la recette n a jamais
+  // choisie, donc une ecriture sur un objet trouve dans le monde.
+  if (!String(kategorie || "").trim()) {
+    return { noetig: null, ok: false,
+      grund: "la categorie a remettre au standard n a pas de libelle lisible (.ki-kat b rend du vide) : ce lot refuse de cliquer « ↺ Standard » sur une ligne qu il ne sait pas nommer. Si une categorie est restee hors standard, elle se retrouve a l oeil sur Statistik › Kosten-Zuordnung — c est la seule ligne qui porte encore un bouton « ↺ Standard »" };
+  }
+  const noetig = await page.evaluate((a) => {
+    const nn = (s) => String(s || "").replace(/\s+/g, " ").trim();
+    const alle = [...document.querySelectorAll(".ki-zeile")];
+    const lab = (z) => nn((z.querySelector(".ki-kat b") || {}).innerText);
+    const kat = nn(a.kat);
+    const treffer = kat ? alle.filter((x) => lab(x) === kat) : [];
+    const z = treffer.length === 1 ? treffer[0] : null;
+    if (!z) return { zeile: false, zeilen: alle.length, treffer: treffer.length };
     return { zeile: true, reset_da: !!z.querySelector("button.ki-reset") };
-  }, i);
-  if (!noetig.zeile) return { noetig: null, ok: false, grund: "la ligne d inventaire n est plus montee : impossible de verifier le retour au standard" };
+  }, { kat: kategorie });
+  if (!noetig.zeile) {
+    return { noetig: null, ok: false,
+      grund: `la ligne « ${kategorie} » n est pas visable dans l inventaire (${noetig.treffer} ligne(s) portent ce libelle sur ${noetig.zeilen} lues ; il en faut exactement une) : impossible de verifier le retour au standard` };
+  }
   if (!noetig.reset_da) return { noetig: false, ok: true, grund: "la categorie est deja au standard (aucun bouton ↺)" };
-  const geklickt = await page.evaluate((k) => {
-    const z = document.querySelectorAll(".ki-zeile")[k];
+  const geklickt = await page.evaluate((a) => {
+    const nn = (s) => String(s || "").replace(/\s+/g, " ").trim();
+    const alle = [...document.querySelectorAll(".ki-zeile")];
+    const lab = (z) => nn((z.querySelector(".ki-kat b") || {}).innerText);
+    const kat = nn(a.kat);
+    const treffer = kat ? alle.filter((x) => lab(x) === kat) : [];
+    const z = treffer.length === 1 ? treffer[0] : null;
     const b = z && z.querySelector("button.ki-reset");
     if (!b || b.disabled) return false;
     b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return true;
-  }, i);
+  }, { kat: kategorie });
   if (!geklickt) return { noetig: true, ok: false, grund: "le bouton ↺ Standard n a pas pu etre clique" };
   const boite = await frageBestaetigen(page);
   if (!boite.valide) return { noetig: true, ok: false, boite: boite.boite, grund: `la boite « Auf Standard zurücksetzen? » n a pas pu etre confirmee : ${boite.grund}` };
-  const weg = await abwarten(page, (k) => {
-    const z = document.querySelectorAll(".ki-zeile")[k];
+  // Lecon B : on laisse la file d ecritures se vider avant de juger, puis on
+  // guette 60 s. Un cap trop court ferait dire « le magasin porte encore un
+  // reglage » d une ecriture qui est simplement en route.
+  const fluss = await schreibungenAbwarten(page, 240);
+  const weg = await abwarten(page, (a) => {
+    const nn = (s) => String(s || "").replace(/\s+/g, " ").trim();
+    const alle = [...document.querySelectorAll(".ki-zeile")];
+    const lab = (z) => nn((z.querySelector(".ki-kat b") || {}).innerText);
+    const kat = nn(a.kat);
+    const treffer = kat ? alle.filter((x) => lab(x) === kat) : [];
+    // Une ligne INTROUVABLE n est pas une ligne revenue au standard : on rend
+    // `null`, donc on continue a guetter, et au cap le verdict sera FAIL.
+    const z = treffer.length === 1 ? treffer[0] : null;
     if (!z) return null;
     return z.querySelector("button.ki-reset") ? null : { standard: true };
-  }, i, 25);
+  }, { kat: kategorie }, 60);
   return weg
     ? { noetig: true, ok: true, grund: "le bouton ↺ a disparu : la categorie est revenue au standard" }
-    : { noetig: true, ok: false, grund: "le bouton ↺ Standard est toujours la 25 s apres la confirmation : le magasin porte encore un reglage, A REMETTRE A LA MAIN" };
+    : { noetig: true, ok: false, fluss, grund: `le bouton ↺ Standard est toujours sur la ligne « ${kategorie} » apres la confirmation (file d ecritures ${fluss.ok ? "vidée" : `encore chargee, ${fluss.inFlight} en vol`}, puis 60 s de guet) : le magasin porte encore un reglage, A REMETTRE A LA MAIN` };
 }
 
 export const GESTE = {
@@ -384,7 +634,7 @@ export const GESTE = {
     });
     if (!gruppe || !gruppe.da) {
       return { statut: "BLOCKED", lu: { gruppe: null },
-        grund: "aucun groupe « Mitarbeiter-Ansicht » dans la barre laterale (.side-grp.mvs-grp absent) : istAdmin(drole) faux pour ce compte, ou aucun Mitarbeiter en Stammdaten (App.jsx l.3075)" };
+        grund: "aucun groupe « Mitarbeiter-Ansicht » dans la barre laterale (.side-grp.mvs-grp absent) : istAdmin(drole) faux pour ce compte, ou aucun Mitarbeiter en Stammdaten (grep « mvs-grp » dans src/legacy/App.jsx)" };
     }
     await warten(700);
     const namen = await page.evaluate(() => [...document.querySelectorAll(".side-grp.mvs-grp .side-grp-items button")]
@@ -458,9 +708,12 @@ export const GESTE = {
     //    « Disposition » ET la presence des boutons de signature du Schwarzes
     //    Brett. Le premier chemin ECRIT sur un homme de la campagne, sans
     //    retour : ce lot n y va jamais. Le second ne fait que rendre. On ouvre
-    //    donc l onglet Chat, on NE TOUCHE PAS au segment (« Schichten » par
-    //    defaut), et on compte les boutons de `.ma-an-f` : sous
-    //    `quittiert === false` il n y en a AUCUN (MaAnschlaege.jsx l.134-140).
+    //    donc l onglet Chat et on NE TOUCHE PAS au segment : MaChat ouvre sur
+    //    `useState("team")` (grep « const[seg,setSeg]=useState » dans
+    //    src/legacy/App.jsx), et l effet qui marque les messages sort par
+    //    `if(seg!=="dispo"||!me||!quittiert)return`. Le Schwarzes Brett est
+    //    monte hors du segment, on compte donc ses boutons `.ma-an-f` : sous
+    //    `quittiert === false` il n y en a AUCUN (grep « ma-an-f » dans MaAnschlaege.jsx).
     await page.evaluate(() => { const t = [...document.querySelectorAll("nav.tabbar button")][2]; if (t) t.click(); });
     const brett = await abwarten(page, () => {
       const w = document.querySelector(".ma-anschlaege");
@@ -526,7 +779,7 @@ export const GESTE = {
       return { statut: "BLOCKED", lu, grund: "le second temoin d inertie n a pas pu etre lu : l onglet « Anträge » de cet homme ne rend pas [data-testid=antrag-sonstige] en 20 s. Le bandeau et le selecteur de langue, eux, sont relus corrects" };
     }
     if (!quittung.messbar) {
-      return { statut: "BLOCKED", lu, grund: `le n°302 n est pas mesurable sur cet homme : ${quittung.grund}. Le seul autre chemin qui porte ce drapeau est le segment « Disposition » du chat, et il ECRIT — il marquerait « lus » les messages non lus d un salarie de la campagne, sans retour possible (App.jsx l.14758-14761). Ce lot n y va pas : il faut un compte de sonde portant une annonce, ou un homme fabrique par la recette` };
+      return { statut: "BLOCKED", lu, grund: `le n°302 n est pas mesurable sur cet homme : ${quittung.grund}. Le seul autre chemin qui porte ce drapeau est le segment « Disposition » du chat, et il ECRIT — il marquerait « lus » les messages non lus d un salarie de la campagne, sans retour possible (grep « maAnsichtLesequittung » dans src/legacy/App.jsx : le meme drapeau commande l effet qui marque les messages au passage sur le segment « dispo »). Ce lot n y va pas : il faut un compte de sonde portant une annonce, ou un homme fabrique par la recette` };
     }
     return { statut: "PASS", lu };
   },
@@ -555,15 +808,60 @@ export const GESTE = {
 
     const nav = await zumBereich(page, o, "STATISTIK", "Kosten-Zuordnung", "statzuord");
     if (!nav.ok) return { statut: "BLOCKED", lu: { periode: per, nav }, grund: `ecran Kosten-Zuordnung (statzuord) non atteint : ${nav.grund}` };
-    const bereit = await abwarten(page, () => (document.querySelector(".ki-zeile") || document.querySelector("section.sec .kf-liste") ? { da: true } : null), null, 25);
-    if (!bereit) return { statut: "BLOCKED", lu: { periode: per, nav }, grund: "l ecran statzuord est actif mais ne rend ni ligne d inventaire (.ki-zeile) ni liste de cartes en 25 s" };
-    const periodeHier = await periodeLesen(page);
-    if (periodeHier !== "jahr") {
-      return { statut: "BLOCKED", lu: { periode: { ...per, auf_statzuord: periodeHier } },
-        grund: `l ecran statzuord porte la periode « ${periodeHier || "rien"} » et non « jahr » : les montants de l inventaire ne couvrent pas les quatorze jours de la campagne, aucune ligne ne peut etre declaree sans risque` };
+    // 40 s : StatistikBereich arrive par un morceau a la demande, et `st.laedt`
+    // rend d abord un `.skel-karte` a la place de l ecran (grep « st.laedt »
+    // dans src/modules/statistik/components/StatistikBereich.jsx).
+    const bereit = await abwarten(page, () => (document.querySelector(".ki-zeile") || document.querySelector("section.sec .kf-liste") ? { da: true } : null), null, 40);
+    if (!bereit) {
+      const skel = await page.evaluate(() => !!document.querySelector(".skel-karte, .skel-lade"));
+      return { statut: "BLOCKED", lu: { periode: per, nav }, grund: `l ecran statzuord est actif mais ne rend ni ligne d inventaire (.ki-zeile) ni liste de cartes en 40 s${skel ? " — le squelette de chargement y est encore" : ""}` };
+    }
+    // LA PERIODE SE RELIT ICI, SUR CET ECRAN-CI. `statzuord` n a pas de barre :
+    // la seule trace visible de la periode est la pastille de l inventaire
+    // (KostenInventar.jsx l.250-251), et c est le composant lui-meme qui
+    // l ecrit a partir du `periode` dont il se sert pour filtrer. Lire la
+    // memoire de l onglet ne prouverait rien : elle reste vide tant que
+    // personne n a change de periode (voir periodeMerkLesen).
+    let periodeHier = await periodeAmSchirm(page);
+    let nachbesserung = null;
+    if (periodeHier.periode !== "jahr") {
+      // La pastille contredit ce que la memoire laissait croire : on va POSER
+      // la periode la ou la barre existe, puis on revient. Une seule fois — un
+      // second desaccord n est plus un instrument mal regle.
+      nachbesserung = await periodeAufJahr(page, o);
+      if (nachbesserung.ok) {
+        // 23.09.2026 — ON NE RELIT LA PERIODE QUE SI ON EST REVENU. Le retour
+        // etait tente, son echec ignore, et la periode relue quand meme : sur
+        // rentab, ou la barre porte « on » sur le quatrieme bouton, la porte
+        // PASSAIT, puis l inventaire ne rendait aucune .ki-zeile et le lot
+        // rendait « KostenInventar n est pas monte sur cet ecran » — un motif
+        // qui accuse l application d un defaut dont la vraie cause est une
+        // navigation de retour ratee.
+        const zurueck = await zumBereich(page, o, "STATISTIK", "Kosten-Zuordnung", "statzuord");
+        if (!zurueck.ok) {
+          return { statut: "BLOCKED", lu: { periode: { ...per, nachbesserung, zurueck } },
+            grund: `la periode a ete reposee sur « Jahr » depuis rentab, mais le retour vers l ecran « Kosten-Zuordnung » (statzuord) a echoue : ${zurueck.grund || "sans motif"}. On ne juge pas la periode d un ecran sur la barre d un autre.` };
+        }
+        await abwarten(page, () => (document.querySelector(".ki-zeile") || document.querySelector("section.sec .kf-liste") ? { da: true } : null), null, 40);
+        periodeHier = await periodeAmSchirm(page);
+      }
+    }
+    if (periodeHier.periode !== "jahr") {
+      // 23.09.2026 — QUAND L ECRAN NE PORTE AUCUN MARQUEUR, CE N EST PAS LA
+      // PERIODE QUI MANQUE, C EST L INVENTAIRE. La pastille de periode est
+      // ecrite PAR KostenInventar : la ou il n est pas monte, il n y a pas de
+      // pastille a lire, et accuser la periode ferait porter le rouge au
+      // mauvais fait. Les deux cas se separent par le compte des `.ki-zeile`.
+      const kiZeilen = await page.evaluate(() => document.querySelectorAll(".ki-zeile").length);
+      const ohneMarke = periodeHier.periode === null && !kiZeilen;
+      const reparaturHinweis = nachbesserung && !nachbesserung.ok ? `, et poser « Jahr » depuis rentab a echoue : ${nachbesserung.grund}` : "";
+      return { statut: "BLOCKED", lu: { periode: { ...per, auf_statzuord: periodeHier, nachbesserung }, ki_zeilen: kiZeilen },
+        grund: ohneMarke
+          ? `l ecran statzuord est actif mais ne rend AUCUNE ligne d inventaire (.ki-zeile = 0), donc aucune pastille de periode — c est KostenInventar lui-meme qui l ecrit (grep « periodenTitel » dans src/modules/statistik/components/KostenInventar.jsx)${reparaturHinweis}. La periode n est pas en cause : il n y a rien a lire sur cet ecran`
+          : `l ecran statzuord porte la periode « ${periodeHier.periode || "aucune"} » (${periodeHier.quelle} : ${periodeHier.roh}) et non « jahr »${reparaturHinweis} : les montants de l inventaire ne couvrent pas les quatorze jours de la campagne, aucune ligne ne peut etre declaree sans risque` };
     }
 
-    const lu = { periode: { ...per, auf_statzuord: periodeHier }, nav: nav.wie, kostenmodell: null, zuordnung: null };
+    const lu = { periode: { ...per, auf_statzuord: periodeHier, nachbesserung }, nav: nav.wie, kostenmodell: null, zuordnung: null };
 
     // ---------- A. LE KOSTENMODELL D UNE CATEGORIE ----------
     const inventar0 = await inventarLesen(page);
@@ -582,11 +880,21 @@ export const GESTE = {
     // affichee (aucune position, donc aucun euro a deplacer) et sans position a
     // regle propre. `betrag === 0` seul ne suffisait pas : il ne parle que de
     // la periode affichee, alors que le reglage porte sur tous les temps.
-    const zeile = offenZumStellen.find((z) => z.standard && z.leer && zahl(z.betrag) === 0 && !z.eigene_regel) || null;
+    //
+    // ET ELLE DOIT AVOIR UN NOM LU. `kategorie` vient de `innerText` sur
+    // `.ki-kat b`, qui rend « » des que l element n est pas rendu : une ligne
+    // sans libelle n est pas une categorie anonyme (grep « const katLabel »
+    // dans KostenInventar.jsx : le repli rend toujours un mot pour une clef non
+    // vide), c est une LECTURE RATEE. La retenir ferait poser un reglage sur
+    // une ligne que la recette ne sait pas nommer — et ni le rapport ni la
+    // remise en etat ne pourraient la designer ensuite.
+    const ohneLabel = inventar0.filter((z) => !z.kategorie).length;
+    const zeile = offenZumStellen.find((z) => z.kategorie && z.standard && z.leer && zahl(z.betrag) === 0 && !z.eigene_regel) || null;
     if (!zeile) {
       lu.kostenmodell.kandidaten = offenZumStellen.map((z) => ({ kategorie: z.kategorie, wirkung: z.wirkung, standard: z.standard, leer: z.leer, betrag: z.betrag, eigene_regel: z.eigene_regel }));
+      lu.kostenmodell.zeilen_ohne_label = ohneLabel;
       return { statut: "BLOCKED", lu,
-        grund: "aucune categorie de l inventaire n est a la fois au standard ET vide sur l annee (sous-ligne sans chiffre, 0,00 €, sans position a regle propre). Regler une categorie qui porte des positions rebascule TOUTES ses positions, toutes dates confondues (repository.js l.189-195) : la Rentabilität de chantiers de la campagne changerait le temps de la mesure, et le verrou du mois clos est inerte hors periode « monat » (KostenInventar.jsx l.223-224)" };
+        grund: `${ohneLabel ? `${ohneLabel} ligne(s) de l inventaire ne rendent aucun libelle (.ki-kat b vide) et sont ecartees d office : ce lot ne regle pas une categorie qu il ne sait pas nommer. ` : ""}aucune categorie de l inventaire n est a la fois au standard ET vide sur l annee (sous-ligne sans chiffre, 0,00 €, sans position a regle propre). Regler une categorie qui porte des positions rebascule TOUTES ses positions, toutes dates confondues (grep « kostenmodell: { ...(S.einstellungen.kostenmodell » dans src/modules/statistik/repository.js) : la Rentabilität de chantiers de la campagne changerait le temps de la mesure, et le verrou du mois clos ne l arreterait pas — il est inerte hors periode « monat » (grep « const monat = periode === » dans src/modules/statistik/components/KostenInventar.jsx : le « monat » passe a monatsWache vaut null partout ailleurs)` };
     }
     // « direkt » et « aufteilen » reclament une cible (A-Nr. ou Baustelle) :
     // on regle sur une clef pauschale, qui ne demande rien.
@@ -595,25 +903,115 @@ export const GESTE = {
       return { statut: "BLOCKED", lu, grund: `la ligne « ${zeile.kategorie} » n offre aucune autre Wirkung sans cible dans son selecteur (${zeile.optionen.join(", ")})` };
     }
     lu.kostenmodell.ziel = { kategorie: zeile.kategorie, betrag: zeile.betrag, positionen: zeile.positionen, von: zeile.wirkung, nach: neu };
+    // LA PORTEE EXACTE DE LA PREUVE DE VACUITE, rapportee au lieu d etre
+    // sous-entendue : « aucune position » vaut pour l annee que la pastille de
+    // l inventaire affiche, pas pour tous les temps. Voir l en-tete, 2.A.
+    lu.kostenmodell.leer_geprueft_fuer = { periode: periodeHier.periode, fenster: periodeHier.roh, quelle: periodeHier.quelle,
+      vorbehalt: "l ecran ne sait pas montrer « tout le temps » : des positions d une AUTRE annee ne se voient pas ici et seraient rebasculees le temps de la mesure (la valeur, elle, revient — le retour efface la clef)" };
+
+    // LE LIBELLE DOIT DESIGNER UNE SEULE LIGNE. C est lui, et lui seul, qui
+    // vise le geste d ecriture ET la remise en etat : deux lignes du meme mot
+    // et la recette reglerait l une pour remettre l autre au standard. Le cas
+    // est rare mais possible — `katLabel` retombe sur la clef debarrassee de
+    // ses soulignes (grep « const katLabel » dans KostenInventar.jsx), donc
+    // une position ancienne portant « Material » et la clef « material »
+    // s ecriraient pareil. On le constate AVANT de toucher quoi que ce soit.
+    const gleichnamig = inventar0.filter((z) => z.kategorie === zeile.kategorie).length;
+    if (gleichnamig !== 1) {
+      lu.kostenmodell.gleichnamige_zeilen = gleichnamig;
+      return { statut: "BLOCKED", lu,
+        grund: `${gleichnamig} lignes de l inventaire portent le libelle « ${zeile.kategorie} » : ce lot vise ses ecritures par le libelle (le rang bouge, l ordre venant d un Set de clefs — grep « export function kostenInventar » dans src/modules/statistik/logic.js), et un libelle partage ne designe rien. Rien n a ete pose` };
+    }
+
+    // ----- LECON G : LA PORTE DE RETOUR, CONSTATEE AVANT DE POSER -----
+    // Ici elle ne peut pas se VOIR a l avance : le bouton « ↺ Standard » n est
+    // rendu qu une fois la categorie sortie du standard (`{!z.istStandard &&
+    // darf && <button className="wchip ki-reset" …>}`). Ce qui se constate,
+    // c est qu elle n est pas une porte en DEUX TEMPS :
+    //  · MEME DROIT des deux cotes — le `<select>` porte `disabled={busy ||
+    //    !darf}` et le bouton ↺ est rendu sous ce meme `darf`, qui vaut
+    //    `darfSchreiben("kosten", drole, schreibRechte)` (grep « ki-wahl »,
+    //    « ki-reset » et « const darf » dans
+    //    src/modules/statistik/components/KostenInventar.jsx). Le selecteur
+    //    ouvert que ce lot vient de relire prouve donc aussi le retour ;
+    //  · MEME SERRURE DE MOIS — `setzen` et `zuruecksetzen` appellent chacun
+    //    `monatsWache(monat …)` avec le MEME `monat` (grep « monatsWache »
+    //    dans src/modules/statistik/repository.js), et ce `monat` ne vaut
+    //    quelque chose que sur la periode « monat » (grep « const monat =
+    //    periode === » dans KostenInventar.jsx). Sur « Jahr » il est nul : le
+    //    verrou du Monatsabschluss est inerte DANS LES DEUX SENS. Aucun des
+    //    deux gestes ne peut donc se faire refuser par un mois clos pendant
+    //    que l autre passerait — le piege du 17.09 n existe pas ici.
+    lu.kostenmodell.rueckweg = {
+      gleiches_recht: "select .ki-wahl et bouton .ki-reset sous le meme darfSchreiben(\"kosten\", …)",
+      gleiche_monatswache: "setzen et zuruecksetzen appellent monatsWache(monat) ; monat est nul hors periode « monat », donc inerte sur « Jahr »",
+      sichtbar_vor_le_geste: false,
+    };
+
+    // ----- CE QUE CE GESTE LAISSE DANS LE MONDE, ET QUI N EN SORT PAS -----
+    // Il est joue en connaissance de cause, et le dossier le PORTE au lieu de
+    // le taire : le pupitre doit pouvoir lire la trace sans relire le code.
+    // La VALEUR revient (le retour au standard efface la clef) ; deux choses
+    // restent : les lignes de Verlauf, et le tampon d origine sur
+    // `statistik.einstellungen`. Voir l en-tete du fichier pour le pourquoi.
+    lu.kostenmodell.weltspur = {
+      verlauf: "2 lignes ajoutees au Verlauf, une par geste : « kostenmodell_gesetzt » a l aller, « kostenmodell_zurueckgesetzt » au retour (les deux se greppent dans src/modules/statistik/repository.js, chacune dans son logEreignis). Qui relit la trace doit chercher LES DEUX : une seule des deux ancres n en montre que la moitie",
+      herkunft_stempel: "statistik.einstellungen porte desormais le nom de la sonde et l heure du jour — zugeordnetVon / zugeordnetAm (grep « export function herkunftFelder » dans src/lib/herkunft.js) ; le nom d avant n est pas recuperable et aucune porte ne le repose",
+      wert: "le Kostenmodell de la categorie revient exactement a son etat d avant : la clef est effacee, pas reecrite (grep « delete modell[kategorie] » dans repository.js)",
+      // 23.09.2026 — L ANCRE ETAIT MORTE. Ce champ citait « setKostenmodell »,
+      // qui ne se greppe nulle part (0 occurrence dans src/). Une ancre
+      // introuvable ne vaut pas mieux qu un numero de ligne, et c est
+      // precisement le champ qui avoue l ecrasement au pupitre : il doit
+      // pouvoir aller le verifier. Les deux vraies portes sont nommees.
+      unvermeidbar: "aucun chemin ne joue la fonction sans ces deux traces : les deux portes de la maison — grep « async kostenmodellSetzen » et « async kostenmodellZuruecksetzen » dans src/modules/statistik/repository.js — etalent chacune « ...herkunftFelder(akteur) » dans l objet einstellungen et appellent logEreignis, sans aucune condition",
+      was_der_stempel_zeigt: "aucun ecran ne le relit : « grep -rn einstellungen.zugeordnetVon src/ » rend zero, et herkunftText n est jamais appele sur einstellungen. Le tampon ne porte donc aucun fait metier visible — il reste un ecrasement, et c est au pupitre de l accepter",
+    };
 
     // Le corps de la partie A rend un verdict OU rien ; quoi qu il rende, la
     // sortie de secours ci-dessous reessaie le retour au standard. C est la
     // seule facon de tenir la promesse sur TOUS les chemins, FAIL compris.
     let geaendert = false;
+    // 23.09.2026 — CE QUI COMMANDE LA REMISE EN ETAT, C EST LA CONFIRMATION,
+    // PAS LA RELECTURE. `geaendert` ne passait a vrai qu une fois le bouton ↺
+    // relu, si bien qu une ecriture CONFIRMEE mais encore en file (lecon B :
+    // huit profils ecrivent en meme temps, le magasin serialise par clef, une
+    // ecriture met une a trois minutes) laissait le lot sortir SANS retenter
+    // le retour : la categorie serait restee hors standard dans le monde de la
+    // campagne, et le rapport aurait dit « rien n a ete pris ». Des que la
+    // boite est confirmee, le retour est du, meme si l ecran n a encore rien
+    // montre.
+    let bestaetigt = false;
     let verdikt = null;
     {
-      const gestellt = await page.evaluate(({ i, w }) => {
-        const z = document.querySelectorAll(".ki-zeile")[i];
-        const sel = z && z.querySelector("select.ki-wahl");
-        if (!sel || sel.disabled) return false;
+      // La ligne est retrouvee par son LIBELLE (voir standardWiederherstellen) :
+      // un rang qui glisse ferait poser ce reglage sur une AUTRE categorie,
+      // c est-a-dire une ecriture sur un objet que la recette n a pas choisi.
+      const gestellt = await page.evaluate((a) => {
+        const nn = (s) => String(s || "").replace(/\s+/g, " ").trim();
+        const alle = [...document.querySelectorAll(".ki-zeile")];
+        const lab = (z) => nn((z.querySelector(".ki-kat b") || {}).innerText);
+        const kat = nn(a.kat);
+        const treffer = kat ? alle.filter((x) => lab(x) === kat) : [];
+        const z = treffer.length === 1 ? treffer[0] : null;
+        if (!z) return { ok: false, grund: `la ligne n est plus visable par son libelle entre sa lecture et le geste (${treffer.length} ligne(s) de ce libelle sur ${alle.length} lues ; il en faut exactement une). Rien n a ete pose` };
+        const sel = z.querySelector("select.ki-wahl");
+        if (!sel || sel.disabled) return { ok: false, grund: sel ? "le selecteur .ki-wahl s est ferme entre la lecture et le geste" : "la ligne ne porte plus de selecteur .ki-wahl" };
         sel.scrollIntoView({ block: "center", behavior: "instant" });
         const setter = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value").set;
-        setter.call(sel, w);
+        setter.call(sel, a.w);
         sel.dispatchEvent(new Event("change", { bubbles: true }));
-        return true;
-      }, { i: zeile.i, w: neu });
-      if (!gestellt) {
-        verdikt = { statut: "FAIL", grund: `le selecteur .ki-wahl de « ${zeile.kategorie} » n a pas accepte la valeur ${neu}` };
+        return { ok: true };
+      }, { kat: zeile.kategorie, w: neu });
+      if (!gestellt.ok) {
+        verdikt = { statut: "FAIL", grund: `le selecteur .ki-wahl de « ${zeile.kategorie} » n a pas accepte la valeur ${neu} : ${gestellt.grund}` };
+      } else {
+        // DES QUE LE `change` EST PARTI, LE RETOUR EST DU. Le pose au moment de
+        // la confirmation aurait laisse un trou : si la boite n ouvrait PAS et
+        // que la maison ecrivait quand meme — le defaut que cette partie A
+        // cherche justement — la categorie serait restee hors standard sans que
+        // personne ne retente rien. La remise en etat ne coute rien quand il n y
+        // a rien a remettre : elle relit, ne voit pas de bouton ↺, et le dit.
+        bestaetigt = true;
       }
 
       if (!verdikt) {
@@ -629,22 +1027,36 @@ export const GESTE = {
       if (!verdikt) {
         // LA PREUVE DU CHANGEMENT N EST PAS LA VALEUR DU `<select>` : c est la
         // sonde qui l a posee, et KostenInventar la repose lui-meme sur le
-        // champ en cas de refus (l.85, l.102). Ce que React seul peut rendre,
+        // champ en cas de refus — deux fois, au « non » de la boite et au refus
+        // de la porte (grep « if (feld) feld.value = gestellt » dans
+        // src/modules/statistik/components/KostenInventar.jsx : deux
+        // occurrences). Ce que React seul peut rendre,
         // c est le bouton « ↺ Standard » (il n existe que si `!istStandard`)
         // et le compte de la pastille `.wchip.gold`.
-        const nachAenderung = await abwarten(page, ({ i }) => {
-          const z = document.querySelectorAll(".ki-zeile")[i];
-          if (!z || !z.querySelector("button.ki-reset")) return null;
+        // LECON B — UNE ECRITURE MET UNE A TROIS MINUTES. On attend d abord que
+        // la page ait VIDE sa file (`window.__josanInFlight`), puis on relit ;
+        // 25 s de guet seules faisaient un faux rouge sur une ecriture encore
+        // en vol, et surtout laissaient partir le lot en croyant que rien
+        // n avait ete pris.
+        const fluss = await schreibungenAbwarten(page, 240);
+        lu.kostenmodell.schreibfluss = fluss;
+        const nachAenderung = await abwarten(page, (a) => {
           const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+          const alle = [...document.querySelectorAll(".ki-zeile")];
+          const lab = (z) => n((z.querySelector(".ki-kat b") || {}).innerText);
+          const kat = n(a.kat);
+          const treffer = kat ? alle.filter((x) => lab(x) === kat) : [];
+          const z = treffer.length === 1 ? treffer[0] : null;
+          if (!z || !z.querySelector("button.ki-reset")) return null;
           const sel = z.querySelector("select.ki-wahl");
           return { wirkung: sel ? sel.value : null, reset_da: true, ergebnis: n((z.querySelector(".ki-wirkt-t") || {}).innerText) };
-        }, { i: zeile.i }, 25);
+        }, { kat: zeile.kategorie }, 60);
         if (!nachAenderung) {
           const t = await toastsLesen(page);
           lu.kostenmodell.toasts = t;
           const refus = t.find((x) => x.typ === "err");
           verdikt = { statut: refus ? "BLOCKED" : "FAIL",
-            grund: refus ? `la porte a refuse le reglage du Kostenmodell : « ${refus.text} »` : `la categorie « ${zeile.kategorie} » a ete confirmee a ${neu} et aucun bouton « ↺ Standard » (.ki-reset) n est apparu en 25 s : l ecran ne dit pas qu elle s ecarte du standard, donc rien ne prouve que le magasin a pris le reglage` };
+            grund: refus ? `la porte a refuse le reglage du Kostenmodell : « ${refus.text} »` : `la categorie « ${zeile.kategorie} » a ete confirmee a ${neu} et aucun bouton « ↺ Standard » (.ki-reset) n est apparu — file d ecritures ${fluss.ok ? "vidée" : `encore chargee (${fluss.inFlight} en vol au cap de ${fluss.sekunden} s)`}, puis 60 s de guet : l ecran ne dit pas qu elle s ecarte du standard. Si le magasin a pris le reglage malgre tout, la categorie « ${zeile.kategorie} » est A REMETTRE A LA MAIN sur Statistik › Kosten-Zuordnung (bouton « ↺ Standard » de sa ligne) ; la remise en etat est retentee ci-dessous et son resultat est dans lu.kostenmodell.endkontrolle` };
         } else {
           geaendert = true;
           lu.kostenmodell.nach_aenderung = nachAenderung;
@@ -658,12 +1070,17 @@ export const GESTE = {
 
       if (!verdikt && geaendert) {
         // Le retour au standard, c est-a-dire la SECONDE boite de la fiche.
-        const resetGeklickt = await page.evaluate(({ i }) => {
-          const z = document.querySelectorAll(".ki-zeile")[i];
+        const resetGeklickt = await page.evaluate((a) => {
+          const nn = (s) => String(s || "").replace(/\s+/g, " ").trim();
+          const alle = [...document.querySelectorAll(".ki-zeile")];
+          const lab = (z) => nn((z.querySelector(".ki-kat b") || {}).innerText);
+          const kat = nn(a.kat);
+          const treffer = kat ? alle.filter((x) => lab(x) === kat) : [];
+          const z = treffer.length === 1 ? treffer[0] : null;
           const b = z && z.querySelector("button.ki-reset");
           if (!b || b.disabled) return false;
           b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return true;
-        }, { i: zeile.i });
+        }, { kat: zeile.kategorie });
         if (!resetGeklickt) {
           verdikt = { statut: "FAIL", grund: "le bouton « ↺ Standard » (.ki-reset) etait relu et n a pas pu etre clique" };
         } else {
@@ -674,15 +1091,28 @@ export const GESTE = {
           } else {
             // LE RETOUR SE PROUVE PAR LA DISPARITION DU BOUTON, pas par la
             // valeur du `<select>`.
-            const nachReset = await abwarten(page, ({ i }) => {
-              const z = document.querySelectorAll(".ki-zeile")[i];
+            // Meme lecon B qu a l aller : on laisse la file se vider avant de
+            // juger, sinon on declare « le magasin garde le reglage » d une
+            // ecriture qui est simplement en train de partir.
+            const flussZurueck = await schreibungenAbwarten(page, 240);
+            lu.kostenmodell.schreibfluss_zurueck = flussZurueck;
+            const nachReset = await abwarten(page, (a) => {
+              const nn = (s) => String(s || "").replace(/\s+/g, " ").trim();
+              const alle = [...document.querySelectorAll(".ki-zeile")];
+              const lab = (z) => nn((z.querySelector(".ki-kat b") || {}).innerText);
+              const kat = nn(a.kat);
+              const treffer = kat ? alle.filter((x) => lab(x) === kat) : [];
+              // Une ligne qu on ne sait plus viser n est PAS une ligne revenue
+              // au standard : on rend `null`, on continue a guetter, et au cap
+              // c est FAIL — jamais un vert paye par une lecture ratee.
+              const z = treffer.length === 1 ? treffer[0] : null;
               if (!z || z.querySelector("button.ki-reset")) return null;
               const sel = z.querySelector("select.ki-wahl");
               return { reset_da: false, wirkung: sel ? sel.value : null };
-            }, { i: zeile.i }, 25);
+            }, { kat: zeile.kategorie }, 60);
             if (!nachReset) {
               lu.kostenmodell.toasts = await toastsLesen(page);
-              verdikt = { statut: "FAIL", grund: `« ${zeile.kategorie} » porte encore son bouton « ↺ Standard » 25 s apres la confirmation : le magasin garde le reglage pose par la sonde` };
+              verdikt = { statut: "FAIL", grund: `« ${zeile.kategorie} » porte encore son bouton « ↺ Standard » apres la confirmation (file d ecritures ${flussZurueck.ok ? "vidée" : `encore chargee, ${flussZurueck.inFlight} en vol`}, puis 60 s de guet) : le magasin garde le reglage pose par la sonde` };
             } else {
               geaendert = false;
               lu.kostenmodell.nach_reset = nachReset;
@@ -696,16 +1126,38 @@ export const GESTE = {
         }
       }
     }
-    // SORTIE DE SECOURS — sur TOUS les chemins, y compris les FAIL.
-    if (geaendert) {
-      lu.kostenmodell.notreparatur = await standardWiederherstellen(page, zeile.i);
+    // SORTIE DE SECOURS ET CONTROLE FINAL — sur TOUS les chemins, FAIL et
+    // BLOCKED compris, et des que la boite a ete CONFIRMEE : une ecriture
+    // confirmee peut n avoir pas encore paru a l ecran (lecon B), et c est
+    // justement ce cas-la qui laissait autrefois la categorie hors standard
+    // sans que personne ne retente rien.
+    if (bestaetigt) {
+      await schreibungenAbwarten(page, 240);
+      const heil = await standardWiederherstellen(page, zeile.kategorie);
+      // Le controle final est rendu dans tous les cas ; il ne prend le nom de
+      // « notreparatur » que s il a eu quelque chose a reparer.
+      lu.kostenmodell.endkontrolle = heil;
+      if (heil.noetig) lu.kostenmodell.notreparatur = heil;
       lu.kostenmodell.angepasst_nachher = await angepasstLesen(page);
+      // LECON H — UNE REMISE EN ETAT RATEE NE SE COMMENTE PAS, ELLE SE JUGE.
+      // Un statut vert (ou meme un BLOCKED) assorti d un avertissement
+      // laisserait le monde ampute et le dossier tranquille. Un doute compte
+      // pour un echec : si l ecran ne peut plus dire que la categorie est
+      // revenue au standard, c est FAIL, et le motif NOMME l objet reste
+      // casse, sa valeur d origine, et le geste qui le repare a la main.
+      if (!heil.ok) {
+        const vorher = verdikt ? ` Le defaut qui a mene la : ${verdikt.grund}` : "";
+        verdikt = { statut: "FAIL",
+          grund: `LA REMISE EN ETAT A ECHOUE. La categorie « ${zeile.kategorie} » a ete sortie du standard par cette sonde (${zeile.wirkung} → ${neu}) et l ecran ne dit pas qu elle y est revenue : ${heil.grund}. A REMETTRE A LA MAIN, sous un compte habilite « kosten » : Statistik › Kosten-Zuordnung, ligne « ${zeile.kategorie} », bouton « ↺ Standard », puis confirmer la boite ; la valeur d origine etait « ${zeile.wirkung} ».${vorher}` };
+      }
     }
     if (verdikt) return { statut: verdikt.statut, lu, grund: verdikt.grund };
 
     // ---------- B. LA FILE DES VORSCHLAEGE : LECTURE SEULE ----------
     const z0 = await zuordnungLesen(page);
-    const grau = z0.offen.filter((c) => /grau/.test(String(c.chip_klasse || "")) && c.knoepfe.some((b) => /\bok\b/.test(b.klasse) && !b.zu));
+    // Une pastille se reconnait a SA classe et un bouton a la sienne, par
+    // appartenance a la liste — pas par un motif dans une chaine.
+    const grau = z0.offen.filter((c) => (c.chip_klassen || []).includes("grau") && c.knoepfe.some((b) => (b.klassen || []).includes("ok") && !b.zu));
     lu.zuordnung = {
       offen: z0.offen.length,
       erledigt: z0.erledigt.length,
@@ -715,7 +1167,7 @@ export const GESTE = {
       proben: z0.offen.slice(0, 3).concat(z0.erledigt.slice(0, 3)),
     };
     return { statut: "BLOCKED", lu,
-      grund: `aucune position fabriquee par la recette : trancher un Vorschlag trouve dans le monde changerait la Rentabilität d une Baustelle de la campagne. « Vorschlag annehmen » ecrit zuordnungen[kostenId] = {status:"bestaetigt", …} puis appelle la RPC kosten_zuordnung_bestaetigen (repository.js l.243-248, l.726-727), sans retour ; et « Zurücksetzen » fait delete zuordnungen[kostenId] (l.240-241), ce qui DETRUIT le ts et les herkunftFelder que le Wortlaut 24.07 impose, sans RPC serveur (l.746-749). L ecran est relu et rendu dans « lu » : ${z0.offen.length} Vorschlag(s) ouvert(s) dont ${grau.length} decidable(s), ${z0.erledigt.length} decision(s) deja prise(s). Le reglage du Kostenmodell, lui, a ete joue et rendu. Pour jouer la decision il faut une Kostenposition creee par la recette sous une marque qui n appartient qu a elle` };
+      grund: `aucune position fabriquee par la recette : trancher un Vorschlag trouve dans le monde changerait la Rentabilität d une Baustelle de la campagne. Les deux chemins passent par la meme porte, « zuordnungSetzen » (grep « async zuordnungSetzen » dans src/modules/statistik/repository.js) : « Vorschlag annehmen » y ecrit zuordnungen[kostenId] = {status:"bestaetigt", ts, …herkunftFelder} puis appelle la RPC « kosten_zuordnung_bestaetigen », sans retour ; et « Zurücksetzen » y prend la branche status === "vorschlag", qui fait delete zuordnungen[kostenId] — elle DETRUIT le ts et les herkunftFelder que le Wortlaut 24.07 impose sur toute Zuordnung, et un second clic les recreerait au nom de la sonde. L ecran est relu et rendu dans « lu » : ${z0.offen.length} Vorschlag(s) ouvert(s) dont ${grau.length} decidable(s), ${z0.erledigt.length} decision(s) deja prise(s). Le reglage du Kostenmodell, lui, a ete joue et rendu. Pour jouer la decision il faut une Kostenposition creee par la recette sous une marque qui n appartient qu a elle` };
   },
 
   // ============================================================
@@ -735,18 +1187,32 @@ export const GESTE = {
     if (!bereit) return { statut: "BLOCKED", lu: { nav }, grund: "l ecran rentab est actif mais ne rend ni tableau (table.tbl.st-rent) ni etat vide en 30 s" };
 
     // La periode se choisit par la PLACE du bouton, jamais par son mot :
-    // PERIODEN = [tag, woche, monat, jahr] (statistik/logic.js l.56). L annee
-    // couvre les quatorze jours de la campagne d un seul regard.
-    await page.evaluate(() => {
+    // PERIODEN = [tag, woche, monat, jahr] (grep « export const PERIODEN »
+    // dans src/modules/statistik/logic.js). L annee couvre les quatorze jours
+    // de la campagne d un seul regard.
+    // 23.09 — ET L ETAT SE LIT PAR `classList`, PAS PAR UN MOTIF : `\b` traite
+    // le tiret comme une frontiere, donc « seg-on » repondrait « oui ». On
+    // attend ensuite que l ECRAN dise « on » au lieu de dormir un temps fixe.
+    const perDa = await page.evaluate(() => {
       const b = [...document.querySelectorAll(".st-period .seg button")][3];
-      if (b && !/\bon\b/.test(b.className)) b.click();
+      if (!b) return false;
+      if (!b.classList.contains("on")) { b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); }
+      return true;
     });
-    await warten(2500);
+    if (perDa) {
+      await abwarten(page, () => {
+        const kn = [...document.querySelectorAll(".st-period .seg button")];
+        return kn.length >= 4 && kn[3].classList.contains("on") ? { da: true } : null;
+      }, null, 25);
+    }
+    // Le tableau se recalcule apres le changement de periode : on laisse le
+    // rendu suivre le bouton avant de le photographier.
+    await warten(1200);
 
     const rent = await page.evaluate(() => {
       const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
       const t = document.querySelector("table.tbl.st-rent");
-      const per = [...document.querySelectorAll(".st-period .seg button")].find((b) => /\bon\b/.test(b.className));
+      const per = [...document.querySelectorAll(".st-period .seg button")].find((b) => b.classList.contains("on"));
       const zeitraum = document.querySelector(".st-nav b");
       const hinweise = [...document.querySelectorAll("section.sec .sec-b .hint")].map((h) => n(h.innerText)).filter(Boolean);
       const pausch = document.querySelector(".st-pausch");
@@ -754,7 +1220,7 @@ export const GESTE = {
       const kopf = [...t.querySelectorAll("thead th")].map((th) => n(th.innerText));
       const zeilen = [...t.querySelectorAll("tbody tr")].map((tr) => {
         const td = [...tr.querySelectorAll("td")].map((x) => n(x.innerText));
-        return { baustelle: td[0], kunde: td[1], erloes: td[2], lohn: td[3], kosten: td[8], gewinn: td[9], marge: td[10], defizit: /st-neg/.test(String(tr.className)) };
+        return { baustelle: td[0], kunde: td[1], erloes: td[2], lohn: td[3], kosten: td[8], gewinn: td[9], marge: td[10], defizit: tr.classList.contains("st-neg") };
       });
       return {
         periode: per ? n(per.innerText) : null,
@@ -786,7 +1252,7 @@ export const GESTE = {
       const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
       const td = [...tr.querySelectorAll("td")].map((x) => n(x.innerText));
       b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
-      return { baustelle: td[0], erloes: td[2], kosten: td[8], defizit: /st-neg/.test(String(tr.className)) };
+      return { baustelle: td[0], erloes: td[2], kosten: td[8], defizit: tr.classList.contains("st-neg") };
     }, zeile);
     if (!geoeffnet) {
       return { statut: "FAIL", lu, grund: `la ligne n°${zeile + 1} (« ${rent.tabelle.zeilen[zeile].baustelle} ») ne porte aucun bouton d analyse arme dans sa derniere colonne (« Analysieren » / « Details »)` };
@@ -799,17 +1265,27 @@ export const GESTE = {
       if (!v) return null;
       const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
       const t = document.querySelector("table.tbl.tbl-karten");
-      const sel = document.querySelector("section.sec .sec-act select.inp");
+      // `.w-text` est la classe du SEUL selecteur de la Defizit-Analyse (grep
+      // « select className="inp w-text" » dans StatistikBereich.jsx) ; sans
+      // elle, `section.sec .sec-act select.inp` attrape aussi le selecteur de
+      // tri de la Rentabilität, qui porte le meme `.sec-act select.inp`.
+      const sel = document.querySelector("section.sec .sec-act select.inp.w-text");
       return {
         verdikt: n(v.innerText).slice(0, 300),
         verdikt_klasse: String(v.className),
+        // La liste, pour juger par appartenance plutot que par motif.
+        verdikt_klassen: [...v.classList],
+        // Le TEXTE de l option est habille (« ▼ … (-3 348,26 €) ») : il sert au
+        // dossier. La VALEUR, elle, est la Baustelle nue — `<option
+        // value={r.baustelle}>` — et c est elle qui tranche.
         gewaehlt: sel && sel.options[sel.selectedIndex] ? n(sel.options[sel.selectedIndex].text) : null,
+        gewaehlt_wert: sel ? n(sel.value) : null,
         kopfchips: [...document.querySelectorAll(".st-defz-kopf .kf-chip")].map((c) => n(c.innerText)),
         verlust_karten: document.querySelectorAll(".kf-item-btn.rot").length,
         posten_kopf: t ? [...t.querySelectorAll("thead th")].map((th) => n(th.innerText)) : null,
         posten: t ? [...t.querySelectorAll("tbody tr")].map((tr) => {
           const td = [...tr.querySelectorAll("td")].map((x) => n(x.innerText));
-          return { posten: td[0], betrag: td[1], anteil: td[2], median: td[3], abweichung: td[4], ueber_median: /st-neg/.test(String(tr.className)) };
+          return { posten: td[0], betrag: td[1], anteil: td[2], median: td[3], abweichung: td[4], ueber_median: tr.classList.contains("st-neg") };
         }) : [],
         massnahmen: [...document.querySelectorAll(".kf-item.orange .kf-item-t")].map((m) => n(m.innerText)).slice(0, 6),
       };
@@ -824,8 +1300,25 @@ export const GESTE = {
     // alors sur `zeilen.find(r => r.defizit)` ou `zeilen[0]`. Un `.st-verdict`
     // existe donc SANS aucun clic : sans cette assertion, le lot publierait le
     // verdict d un chantier et le NOM d un autre.
-    if (!an.gewaehlt || !String(an.gewaehlt).includes(lu.analysiert)) {
-      return { statut: "FAIL", lu, grund: `l analyse ouverte porte sur « ${an.gewaehlt || "?"} » et non sur la ligne cliquee « ${lu.analysiert} » : le passage de la Baustelle (sessionStorage + goto, StatistikBereich.jsx l.1023-1026) n a pas abouti et l ecran est retombe sur sa cible par defaut` };
+    //
+    // 23.09.2026 — UN `includes` N EST PAS UNE EGALITE. L assertion s ecrivait
+    // `String(an.gewaehlt).includes(lu.analysiert)`, sur le TEXTE de l option
+    // (« ▼ VT2609-B01 Frankfurt (-3 348,26 €) ») : un chantier dont le nom est
+    // le prefixe d un autre passait, et un `lu.analysiert` VIDE passait
+    // toujours, `"".includes("")` valant vrai. Or c est justement la garde qui
+    // empeche ce lot de publier le verdict d un chantier sous le nom d un
+    // autre. On compare desormais la VALEUR de l option, qui est la Baustelle
+    // nue (`<option key={r.baustelle} value={r.baustelle}>` — grep
+    // « zeilen.map((r) => <option » dans StatistikBereich.jsx), a la cellule
+    // relue dans la ligne cliquee, qui est elle aussi la Baustelle nue (grep
+    // « <td data-lbl={tt("Baustelle")}><b> » : la cellule ne contient que
+    // `r.baustelle`, l etiquette repliee passant par `data-lbl`, donc hors
+    // d innerText). Deux fois la meme chaine, sans habillage : egalite stricte.
+    if (!lu.analysiert) {
+      return { statut: "FAIL", lu, grund: `la ligne n°${zeile + 1} du tableau Rentabilität ne rend aucun nom de chantier dans sa premiere cellule, alors que la maison l ecrit sans condition (grep « <td data-lbl={tt("Baustelle")}><b> » dans src/modules/statistik/components/StatistikBereich.jsx) : ou la Baustelle est anonyme dans le monde, ou la cellule n etait pas rendue au moment de la lecture. Dans les deux cas ce lot refuse de publier un verdict sous un nom qu il n a pas lu` };
+    }
+    if (!an.gewaehlt_wert || an.gewaehlt_wert !== lu.analysiert) {
+      return { statut: "FAIL", lu, grund: `l analyse ouverte porte sur « ${an.gewaehlt_wert || "?"} » (option affichee : « ${an.gewaehlt || "?"} ») et non sur la ligne cliquee « ${lu.analysiert} » : le passage de la Baustelle (grep « DEFIZIT_SEL » dans src/modules/statistik/components/StatistikBereich.jsx : la fonction analyse(r) ecrit la Baustelle dans sessionStorage puis change de vue, dans un try/catch muet) n a pas abouti et l ecran est retombe sur sa cible par defaut` };
     }
 
     // LES TROIS ETATS DU N°46, que la fiche nomme dans ses « Bords ». La classe
@@ -836,7 +1329,7 @@ export const GESTE = {
     const kos = zahl(geoeffnet.kosten);
     const erwartet = geoeffnet.defizit ? "neg" : (erl === 0 && kos > 0) ? "warn" : "pos";
     lu.verdikt_erwartet = { klasse: erwartet, erloes: geoeffnet.erloes, kosten: geoeffnet.kosten, defizit_flagge: geoeffnet.defizit };
-    if (!new RegExp(`(^|\\s)${erwartet}(\\s|$)`).test(an.verdikt_klasse)) {
+    if (!(an.verdikt_klassen || []).includes(erwartet)) {
       return { statut: "FAIL", lu, grund: `le verdict de « ${lu.analysiert} » porte la classe « ${an.verdikt_klasse} » alors que sa ligne annonce ${erwartet} (Erlös ${geoeffnet.erloes}, Kosten ${geoeffnet.kosten}, drapeau defizit ${geoeffnet.defizit}) : le troisieme etat du n°46 — un chantier sans recette saisie n est ni « + » ni « − » — n est pas rendu` };
     }
 

@@ -78,9 +78,121 @@
 //
 //  `lu.rueckstand` est renseigne par chaque geste qui laisse quelque chose
 //  derriere lui, et vaut « aucun » quand la maison est rendue telle quelle.
+//
+// ============================================================
+//  17.09.2026 — CE QUE LE SECOND TOUR A APPRIS A CE LOT (huit rouges).
+//
+//  ① ON N ATTENDAIT PAS ASSEZ, ET ON N ECOUTAIT PAS LA PORTE. Six des huit
+//     rouges disaient « ne se relit pas en 20/25/30/45 s » sans une seule
+//     citation de l ecran. Sous le balayage, huit profils ecrivent en meme
+//     temps : le magasin serialise par cle (storage.js `sSeriell` l.1233-1265)
+//     et chaque commande enchaine ses suites (Verlauf, cloches), si bien qu une
+//     ecriture met une a trois minutes a se relire. Et le seul mot de la porte
+//     — son toast — vit 2,6 s : le lire APRES l attente, c est ne jamais le
+//     lire. Toutes les relectures passent desormais par `wirkungAbwarten`, qui
+//     surveille le FAIT et la REPONSE ensemble, s arrete des que l un tranche,
+//     et finit par attendre la file (`schreibungenAbwarten`) avant de conclure.
+//     Un refus cite devient BLOCKED, jamais un FAIL muet.
+//
+//  ② LA PORTE DE CORRECTION AVAIT UN OBJET, ON REGARDAIT A COTE.
+//     `chefin-note-korrektur` cherchait sa carte dans `.st-liste`, ou ne
+//     figurent que les hommes DEJA notes. La maison ouvre une seconde porte
+//     pour le premier point (S75, `.ma-ohne-note`) : le lot y seme maintenant
+//     son propre point, et c est CE point qu il reprend.
+//
+//  ③ LE FORMULAIRE REMPLI N ETAIT PAS CELUI QU ON ENVOYAIT. `chefin-nachtrag`
+//     prenait la premiere `.fgrid` du document, c est-a-dire celle des
+//     NACHTRAG-KANDIDATEN des qu un candidat existe. Le Betreff partait dans
+//     la Begründung du candidat, le volet libre restait vide, la porte levait
+//     « Betreff angeben » et le lot lisait « ne se relit pas ». On designe
+//     desormais la grille par SA SECTION et son bouton par SA CLASSE.
+//
+//  ④ ON NE ROUVRE PLUS UN REFUS DU MONDE. `chefin-fuel-ablehnen` rouvrait, a
+//     defaut de demande ouverte, un refus deja prononce pour le reposer
+//     ensuite. Aucun chemin de FAIL ne garantissait la remise en place : c est
+//     l interdit du 13.09. Sans demande ouverte, le verdict est BLOCKED et
+//     nomme sa precondition.
+//
+//  ⑤ REJOUER NE POSE PAS UN SECOND FAIT. Les deux gestes d argent du
+//     Kraftstoff ecrivent la marque du lot dans leur notice et dans leur
+//     motif — tous deux relus en clair sur la carte. Un second tour RETROUVE
+//     son depot d hier, le relit et rend PASS dessus (`lu.ausTourVorher`) au
+//     lieu de consommer une seconde demande du monde.
+// ============================================================
+//  23.09.2026 — CE QUE LA RELECTURE DU 17.09 A TROUVE (six defauts).
+//
+//  ⑥ TROIS TEMOINS LUS, JAMAIS OPPOSES. `bereit` etait releve chez les
+//     Aufgaben, les Ziele et les Stellungnahmen, avec a chaque fois un
+//     commentaire qui disait le danger — et rien ne l arretait : sur un ecran
+//     lent le lot passait au `if (!lu.da)` et FABRIQUAIT. Une Stellungnahme de
+//     plus par tour, nommant un Mitarbeiter reel. Les trois rendent BLOCKED
+//     desormais, et ne fabriquent rien tant que l ecran n a pas parle.
+//
+//  ⑦ ON REPRENAIT LA DECISION D UN AUTRE. `chefin-einsatzfreigabe-zurueck`
+//     visait « la premiere ligne tranchee qui porte sa porte de retour »,
+//     c est-a-dire la decision d un Einsatzleiter de la campagne — et
+//     `einsatzFreigabeZurueckziehen` remet `grund`, `entschiedenVon` et
+//     `entschiedenAm` a NULL, sans qu aucun geste ne les repose. C est la
+//     faute que ④ avait retiree au Kraftstoff et laissee ici. Le lot ne
+//     reprend plus que la decision qui porte SA marque : celle qu il vient de
+//     poser, ou celle qu un tour precedent n a pas su lever.
+//
+//  ⑧ LA PASTILLE DU NACHTRAG NE DIT PLUS LA CLEF. Depuis le 17.09 elle rend
+//     `NACHTRAG_STATUS_WORT` : `pruefung` s ecrit « In Prüfung ». Les six pas
+//     du circuit comparaient par EGALITE a la clef ; les deux passages par la
+//     Prüfung ne pouvaient plus se relire, et le lot rendait BLOCKED sur un
+//     ecran juste. On accepte la clef, le mot, et la classe quand elle ne
+//     prete pas a confusion.
+//
+//  ⑨ LE TEMOIN DU NACHTRAG ETAIT SANS RETOUR ET SANS NUMERO. Il finissait
+//     « genehmigt », et `NACHTRAG_UEBERGANG.genehmigt` ne mene plus qu a
+//     « abgerechnet » : au second tour le lot retrouvait son temoin terminal,
+//     ne jouait aucun pas et rendait FAIL. Le temoin porte le numero du lauf,
+//     et un temoin d hier encore jouable est repris.
+//
+//  ⑩ LE VORSCHUSS N AVAIT PAS SON GARDE-FOU DE REJEU. Ses deux soeurs du
+//     Kraftstoff l ont recu le 17.09 ; lui, qui deplace PLUS d argent (une
+//     `abzugFaelligkeit` et une coupe au salaire), en accordait un de plus a
+//     chaque tour. Il ecrit maintenant la marque du lot dans la Notiz avant
+//     d accorder, et relit cet accord au tour suivant.
+//
+//  ⑪ UNE SORTIE SE TAISAIT SUR CE QU ELLE LAISSAIT. Dans
+//     `chefin-note-korrektur`, le `return` de « la carte a disparu » etait
+//     ecrit AVANT la declaration de `saatRueckstand` : un point seme sur un
+//     homme reel pouvait rester sans que le rapport le nomme.
+// ============================================================
+//  23.09.2026, DERNIERE MANCHE — LES QUATRE QUE LA CONTRE-LECTURE A TROUVES.
+//
+//  ⑫ UN PASS QUI AVOUAIT NE PAS AVOIR TOUT MESURE. Au rejeu,
+//     `chefin-aufgabe-pruefen` relisait sa tache close et rendait PASS en
+//     ecrivant lui-meme, dans un de ses champs, que l issue « unzureichend »
+//     n avait pas ete relue — et ce n etait pas un hasard de tour : sur une
+//     tache « geprueft », `nachbesserung` est EFFACE par la porte et la ligne
+//     ne rend plus « ↩ Nachzubessern ». La moitie du titre etait donc verte a
+//     vie. La maison offre pourtant le retour (« ↺ Prüfung », en deux temps) :
+//     le lot le CONSTATE sur la ligne, leve son Endabnahme, rejoue les deux
+//     issues et referme. Porte absente = BLOCKED, jamais un demi-PASS.
+//
+//  ⑬ LE GARDE-FOU DE L ARGENT N ETAIT PAS OPPOSE. `chefin-fuel-annehmen`
+//     rendait PASS sur la seule pastille, et calculait `marke_in_notiz` sans
+//     jamais s en servir — alors que cette notice EST le seul fait qui empeche
+//     le tour suivant de liberer une SECONDE Anfrage. La marque est entree
+//     dans le predicat ; une Freigabe posee SANS sa notice est desormais un
+//     FAIL qui nomme la carte et le danger.
+//
+//  ⑭ ON SEMAIT UN POINT SANS SAVOIR LE REPRENDRE. Dans
+//     `chefin-note-korrektur`, la porte du premier point (`.ma-ohne-note`)
+//     s ouvre pour tout le monde, tandis que « ✎ Bearbeiten » n existe que
+//     sous `darfNoteKorrigieren`. Semer sans voir la seconde, c est poser un
+//     malus sur un homme reel sans geste de retour : BLOCKED desormais.
+//
+//  ⑮ HUIT VERDICTS TENAIENT A UN MOT ALLEMAND. Toutes les pastilles passent
+//     par `tt()`, et les huit mots d etat de ce lot ont leurs traductions.
+//     Une table des six langues (WORT) les remplace, et la CLASSE de la
+//     pastille tranche partout ou elle separe les issues (Schuldfrage).
 // ============================================================
 import {
-  warten, klick, feld, baustelleName, eur, hatBetrag, DATENSATZ,
+  warten, klick, feld, baustelleName, eur, hatBetrag, DATENSATZ, schreibungenAbwarten,
 } from "../_vt2609-kampagne.mjs";
 import { naviZu } from "../_a9-navi.mjs";
 
@@ -91,6 +203,14 @@ import { naviZu } from "../_a9-navi.mjs";
 /** Le marqueur des objets que ce lot fabrique pour avoir quelque chose a
  *  juger. Stable a dessein : rejouer le lot ne doit pas doubler les lignes. */
 const MARKE = "BE-GF2";
+
+/** Le numero du lancement — meme forme que chez le lot PM (projektmanager-1
+ *  `LAUF`). Il ne sert QUE la ou l objet fabrique finit dans un etat sans
+ *  retour, et ou le reprendre au tour suivant est donc impossible : c est le
+ *  cas du seul Nachtrag (« genehmigt » ne mene plus qu a « abgerechnet »).
+ *  Partout ailleurs la marque reste nue, pour que rejouer RETROUVE au lieu de
+ *  doubler. */
+const LAUF = new Date().toISOString().slice(5, 19).replace(/[-:T]/g, "");
 
 /** Atteint un ecran par le menu lateral et laisse au magasin le temps de se
  *  peupler. Rend { ok, grund } tel que `naviZu` le donne. */
@@ -167,14 +287,195 @@ async function frageBeantworten(page, text = null, sekunden = 10) {
   return { ok: true, boite: auf.lu, geschlossen: zu.ok };
 }
 
-/** Le texte du dernier toast, quand il y en a un (le refus d une porte y
- *  arrive mot pour mot : c est lui qui nomme un Monatssperre). */
-const toastLesen = (page) => page.evaluate(() => {
-  const t = [...document.querySelectorAll(".toast, .toasts > *, [class*='toast']")]
-    .filter((x) => x.getBoundingClientRect().height > 0);
-  const el = t[t.length - 1];
-  return el ? (el.innerText || "").replace(/\s+/g, " ").trim().slice(0, 240) : null;
-});
+// ------------------------------------------------------------
+//  17.09.2026 — LA REPONSE DE LA PORTE SE RAMASSE PAR ELEMENT, PAS PAR REGARD.
+//
+//  Ce lot lisait le dernier toast VISIBLE au moment ou il appelait (un
+//  `toastLesen` qui regardait `.toast` a l instant T). Or un toast vit 2,6 s
+//  (App.jsx l.1920 les rend dans `.toasts`, chacun `data-testid="toast"` et
+//  `data-typ` = ok | warn | err) et toutes les relectures l appelaient APRES
+//  une attente de 20, 25, 30 ou 45 s : le refus etait toujours mort quand on
+//  venait le lire. Six rouges du second tour disent « la ligne ne se relit
+//  pas » sans une seule citation de la porte — alors que deux d entre eux
+//  passent par `monatsTor`, qui REFUSE en toutes lettres sur un mois clos.
+//
+//  On arme donc une guette AVANT le clic (MutationObserver + WeakSet, patron
+//  de be/unterkunft-2.mjs et be/mitarbeiter-4.mjs), et le refus se cite mot
+//  pour mot. Rend le RANG a partir duquel lire — jamais un booleen.
+// ------------------------------------------------------------
+async function toastWache(page) {
+  try {
+    return await page.evaluate(() => {
+      if (window.__gf2ToastWache) return (window.__gf2Toasts || []).length;
+      window.__gf2Toasts = [];
+      window.__gf2ToastGesehen = new WeakSet();
+      const sammeln = () => {
+        for (const t of document.querySelectorAll("[data-testid=toast]")) {
+          if (window.__gf2ToastGesehen.has(t)) continue;
+          const o = {
+            typ: t.getAttribute("data-typ") || "",
+            text: String(t.innerText || "").replace(/\s+/g, " ").trim().slice(0, 240),
+            zeit: Date.now(),
+          };
+          if (!o.text) continue;
+          window.__gf2ToastGesehen.add(t);
+          window.__gf2Toasts.push(o);
+        }
+      };
+      window.__gf2ToastWache = new MutationObserver(sammeln);
+      window.__gf2ToastWache.observe(document.body, { childList: true, subtree: true, characterData: true });
+      sammeln();
+      return window.__gf2Toasts.length;
+    });
+  } catch { return null; }
+}
+
+/** Les toasts nes DEPUIS la marque. `null` = la guette n etait pas armee dans
+ *  cette page (rechargement, page neuve) : un silence lu ainsi est un defaut
+ *  d INSTRUMENT, et le motif le dit pour qu on ne l impute pas a l app. */
+const toastsSeit = async (page, marke) => {
+  if (marke == null) return null;
+  try { return await page.evaluate((m) => (window.__gf2Toasts ? window.__gf2Toasts.slice(m) : null), marke); }
+  catch { return null; }
+};
+
+/** Un refus de porte : le composant passe `e.message` avec le type « err »
+ *  (et « warn » pour une garde d ecran, « Bitte zuerst den hochgeladenen
+ *  Beleg öffnen »). Le TYPE est le seul fait que `tt()` ne traduit pas. */
+const istRefus = (t) => !!t && (t.typ === "err" || t.typ === "warn");
+
+// ------------------------------------------------------------
+//  23.09.2026 — AUCUN VERDICT NE SE DECIDE SUR UN MOT ALLEMAND.
+//
+//  Ce lot jugeait SIX de ses gestes par EGALITE sur le mot de la pastille :
+//  « geprueft », « erledigt », « unzureichend », « verfehlt », « erreicht »,
+//  « genehmigt », « angenommen », « abgelehnt ». Or toutes les pastilles
+//  passent par `tt()` — `{tt(st.label)}` dans SonstigeAntraegeBereich et dans
+//  TeamleiterBereich, `{tt(stand.wort)}` dans StellungnahmeBereich,
+//  `{tt(st.label)}` dans LeitstandAnfragen — et CHACUN de ces huit mots porte
+//  ses cinq traductions dans `src/i18n.js` ou `src/i18n.auto.js` (mesure faite
+//  fichier en main : « angenommen » est absent de i18n.auto.js mais PRESENT
+//  dans i18n.js, ligne du bloc Kraftstoff, pour les cinq langues). Un profil
+//  passe en francais aurait donc rendu cinq gestes BLOCKED sur un ecran juste,
+//  et — plus grave — le tri d une carte deja tranchee serait tombe a cote.
+//
+//  On accepte donc les SIX langues, listees mot pour mot. Les deux seuls mots
+//  qui restent des temoins nus sont « erfasst » et « Erfasst » : ni l un ni
+//  l autre n est une cle de `src/i18n.js` ni de `src/i18n.auto.js` (verifie par
+//  recherche des deux graphies dans les deux fichiers), donc `tt()` les rend
+//  tels quels dans les six langues.
+// ------------------------------------------------------------
+const WORT = {
+  geprueft:    ["geprüft", "contrôlé", "verified", "kontrol edildi", "sprawdzone", "verificat"],
+  erledigt:    ["erledigt", "fait", "done", "bitti", "zrobione", "gata"],
+  unzureichend:["unzureichend", "insuffisant", "insufficient", "yetersiz", "niewystarczające", "insuficient"],
+  verfehlt:    ["verfehlt", "manqué", "missed", "kaçırdım", "przegapiłem", "ratat"],
+  erreicht:    ["erreicht", "atteint", "achieved", "elde edildi", "osiągnięty", "realizat"],
+  genehmigt:   ["genehmigt", "approuvé", "approved", "onaylandı", "zatwierdzono", "aprobat",
+                "accordé", "zatwierdzone"],
+  angenommen:  ["angenommen", "acceptée", "accepted", "kabul edildi", "zaakceptowany", "acceptată"],
+  abgelehnt:   ["abgelehnt", "refusé", "rejected", "reddedildi", "odrzucono", "respins"],
+  eingereicht: ["eingereicht", "soumis", "submitted", "gönderildi", "złożono", "trimis",
+                "envoyé", "déposée", "przesłano", "złożony", "depusă"],
+  // `tt("In Prüfung")` — la pastille du Nachtrag depuis le 17.09. La clef de
+  // la machine (`pruefung`) reste acceptee : certains ecrans rendent encore
+  // la clef nue. Le « i » turc majuscule donne « i̇ » en minuscules (i + point
+  // combinant) : les deux graphies sont listees.
+  in_pruefung: ["pruefung", "in prüfung", "in pruefung", "en vérification", "under review",
+                "i̇ncelemede", "incelemede", "w weryfikacji", "în verificare"],
+  abgerechnet: ["abgerechnet", "facturé", "billed", "faturalandırıldı", "naliczane", "facturat"],
+  // `SCHULD_WORT` de notation/logic.js, rendu par `{tt(stand.wort)}`.
+  schuld_offen:["schuldfrage offen", "responsabilité à trancher", "fault not yet decided",
+                "kusur durumu açık", "wina nierozstrzygnieta", "vinovăție nedecisă"],
+  verschuldet: ["verschulden festgestellt", "faute etablie", "fault established",
+                "kusur tespit edildi", "stwierdzono winę", "vinovăție stabilită"],
+  kein_verschulden: ["kein verschulden", "aucune faute", "no fault", "kusur yok",
+                "brak winy", "fără vinovăție"],
+};
+
+/** Le mot d une pastille, mis a plat : un CSS met certaines pastilles en
+ *  CAPITALES et les espaces s y multiplient. */
+const nwort = (s) => String(s == null ? "" : s).replace(/\s+/g, " ").trim().toLowerCase();
+
+/** La pastille dit-elle CE statut, dans l une des six langues ? Egalite —
+ *  c est un mot d etat entier, pas un fragment. */
+const istWort = (s, schluessel) => (WORT[schluessel] || [schluessel]).some((w) => nwort(s) === nwort(w));
+
+/** Meme table, mais pour un TEXTE qui contient le mot (une ligne entiere). */
+const enthaeltWort = (s, schluessel) => (WORT[schluessel] || [schluessel]).some((w) => nwort(s).includes(nwort(w)));
+
+// ------------------------------------------------------------
+//  17.09.2026 — L EFFET D UNE ECRITURE S ATTEND, IL NE SE DEVINE PAS.
+//
+//  Sous le balayage, huit profils ecrivent en meme temps : le magasin
+//  serialise par cle (src/lib/storage.js, `sSeriell` l.1233-1265) et chaque
+//  commande enchaine ses suites — une ligne de Verlauf sur `state:eventlog`
+//  que tous se disputent, des cloches sur `state:notifv2`. Une attente de
+//  20 s juge donc une ecriture ENCORE EN FILE, et le rouge accuse l ecran
+//  d un fait pas encore ecrit.
+//
+//  Cette boucle surveille DEUX faits a la fois, dans le meme tour :
+//   ① le fait, relu SANS rechargement — des qu il est la, c est fini ;
+//   ② la reponse de la porte — un refus tranche tout de suite, il se cite.
+//  A bout de course elle attend la FILE (`schreibungenAbwarten` compte
+//  `window.__josanInFlight`, pose par le lanceur), puis relit une derniere
+//  fois : une ecriture qui atterrit en retard n est pas une ecriture perdue.
+//
+//  Rend { ok, lu, refus, antwort, toasts, stumm, schreibungen, wartete_s,
+//  wache_fehlt }. JAMAIS de rechargement : recharger par-dessus une ecriture
+//  la coupe (constat du 11.09, LAUF 2).
+// ------------------------------------------------------------
+async function wirkungAbwarten(page, { marke, lesen, erfuellt, sekunden = 100, nachlauf = 40, pas = 600 }) {
+  const t0 = Date.now();
+  const fin = t0 + sekunden * 1000;
+  const seit = () => Math.round((Date.now() - t0) / 100) / 10;
+  let lu = null;
+  let toasts = [];
+  let wacheFehlt = false;
+  const sammeln = async () => {
+    const l = await toastsSeit(page, marke);
+    if (l === null) { wacheFehlt = true; return; }
+    toasts = l;
+  };
+  for (;;) {
+    lu = await lesen();
+    if (erfuellt(lu)) {
+      await sammeln();
+      return { ok: true, lu, toasts, refus: null, antwort: toasts[0] || null,
+        stumm: !toasts.length, wache_fehlt: wacheFehlt, wartete_s: seit() };
+    }
+    await sammeln();
+    const refus = (toasts.find(istRefus) || {}).text || null;
+    if (refus) {
+      // Un refus arrete tout : rien n a ete ecrit, il n y a rien a attendre.
+      return { ok: false, lu, toasts, refus, antwort: toasts[0] || null,
+        stumm: false, wache_fehlt: wacheFehlt, wartete_s: seit() };
+    }
+    if (Date.now() >= fin) break;
+    await warten(pas);
+  }
+  // La page ecrit-elle ENCORE ? Le compte en vol le dit ; un releve qui
+  // echoue n est pas un zero (schreibungenAbwarten le sait depuis le 11.09).
+  const schreibungen = await schreibungenAbwarten(page, 180);
+  const spaet = await bis(lesen, erfuellt, nachlauf, 800);
+  await sammeln();
+  const refus = (toasts.find(istRefus) || {}).text || null;
+  return { ok: spaet.ok, lu: spaet.lu, toasts, refus, antwort: toasts[0] || null,
+    stumm: !toasts.length, schreibungen, wache_fehlt: wacheFehlt, wartete_s: seit() };
+}
+
+/** Le mot d une reponse de porte, pour un `grund` : le refus cite, l accuse
+ *  cite, ou le silence avec ce qui volait encore au bout de l attente. */
+const wirkungWort = (r) => {
+  if (!r) return "non mesuree";
+  if (r.refus) return `la porte refuse : « ${r.refus} »`;
+  if (!r.stumm && r.antwort) return `la porte a dit « ${r.antwort.text} » (${r.antwort.typ}, apres ${r.wartete_s} s)`;
+  return `la porte n a rien dit en ${r.wartete_s} s`
+    + (r.wache_fehlt ? " · la guette des toasts n etait pas armee dans la page (defaut d instrument, pas de l app)" : "")
+    + (r.schreibungen
+      ? ` · ecritures en vol a la fin de l attente : ${r.schreibungen.ok ? "aucune (retombees a zero)" : `${r.schreibungen.inFlight} apres ${r.schreibungen.sekunden} s`}`
+      : "");
+};
 
 /** Clique, DANS la carte qui porte TOUS les fragments de `marke`, le premier
  *  bouton dont le texte contient `wort` (comparaison sans casse ni
@@ -256,14 +557,24 @@ export const GESTE = {
 
     const zeileLesen = () => page.evaluate((titel) => {
       const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+      // `bereit` — l ecran a-t-il FINI de se rendre ? Sans ce temoin, « aucune
+      // ligne » se lit aussi bien sur une liste vide que sur un ecran encore
+      // en route, et le lot fabriquerait une SECONDE Aufgabe a chaque tour.
+      const bereit = !!document.querySelector(".taa-filter") && !document.querySelector(".skel-lade");
       const z = [...document.querySelectorAll(".taa-zeile")].find((x) => n(x.innerText).includes(titel));
-      if (!z) return { da: false, zeilen: [...document.querySelectorAll(".taa-zeile")].map((x) => n(x.innerText).slice(0, 80)).slice(0, 6) };
+      if (!z) return { da: false, bereit, zeilen: [...document.querySelectorAll(".taa-zeile")].map((x) => n(x.innerText).slice(0, 80)).slice(0, 6) };
       const chip = z.querySelector(".w150.dchip .wchip");
       const pruef = z.querySelector(".taa-marken .kf-chip.gruen");
       const hint = z.querySelector(".hint.orange");
       return {
         da: true,
+        bereit,
         status: chip ? n(chip.innerText) : null,
+        // La CLASSE de la pastille (`WCHIP_FARBE[statusInfo(t.status).farbe]`)
+        // ne passe par aucune traduction. Elle ne suffit pas seule — erledigt
+        // et geprueft sont tous deux « gruen » — mais elle corrobore le mot
+        // dans le rapport, et c est elle qu on relit quand on doute.
+        statusKlasse: chip ? n(chip.className).replace("wchip", "").trim() : null,
         pruefer: pruef ? n(pruef.innerText) : null,
         nachzubessern: hint ? n(hint.innerText) : null,
         texte: n(z.innerText).slice(0, 320),
@@ -271,13 +582,104 @@ export const GESTE = {
       };
     }, titel);
 
-    let lu = await zeileLesen();
+    // Lecon E (17.09) : on ne conclut « rien a l ecran » que sur un ecran RENDU.
+    const erst = await bis(zeileLesen, (x) => x.da || x.bereit, 30, 700);
+    let lu = erst.lu;
     const vorbedingung = [];
 
-    // Rejouable : si la tache du lot precedent est deja « geprüft », le fait
-    // est acquis et on ne repose rien (§7.17 — on ne repose jamais ce qui est la).
-    if (lu.da && String(lu.status || "").toLowerCase() === "geprüft") {
-      return { statut: "PASS", lu: { ...lu, vorbedingung: "la tache du lot existait deja, close au lauf precedent" } };
+    // ============================================================
+    //  23.09.2026 — LE PASS DE COMPLAISANCE DU REJEU, ET SA PORTE DE RETOUR.
+    //
+    //  CE QUI ETAIT ECRIT. « Si la tache du lot est deja geprüft, le fait est
+    //  acquis » — et le lot rendait PASS en relisant la pastille, en portant
+    //  dans `issue_1_unzureichend_relue` l aveu que l autre issue du titre
+    //  n avait PAS ete relue. Ce n etait pas un accident de rejeu : c etait
+    //  GARANTI a tous les laufs suivants le premier. `todoStatus`
+    //  (koordination/repository.js, chercher `nachbesserung: null,
+    //  nachbesserungAm: null`) EFFACE `nachbesserung` pour tout statut autre
+    //  que « unzureichend », et la ligne ne rend « ↩ Nachzubessern » que sous
+    //  `t.status === "unzureichend"` (TeamleiterBereich.jsx, chercher
+    //  `hint orange` + `Nachzubessern`). Sur une tache close, ce champ est
+    //  donc TOUJOURS vide : le lot rendait vert la moitie du titre, a vie.
+    //
+    //  LA PORTE DE RETOUR EXISTE, ET ELLE EST A NOUS. `AufgabeZeile` rend sur
+    //  une tache « geprueft » un « ↺ Prüfung » (chercher `pruefungOffen` /
+    //  `pruefungAufheben`), en DEUX temps : le bouton ouvre un champ
+    //  `Begründung`, puis un second « ↺ Prüfung » — ferme tant que le motif
+    //  est vide — appelle `ko.todoPruefungAufheben`, qui repose la tache sur
+    //  « erledigt ». L objet est celui que le lot a FABRIQUE, sous sa marque :
+    //  le defaire lui est permis (ordre du 13.09), et les deux issues se
+    //  rejouent ensuite entierement, pour finir dans l etat exact ou le tour
+    //  precedent l avait laisse.
+    //
+    //  MAIS ON NE TOUCHE RIEN SANS AVOIR CONSTATE LA PORTE. Le bouton est
+    //  releve SUR LA LIGNE, avant le moindre clic. S il manque — droit retire,
+    //  Prüfer different, ecran plus ancien — rien n est joue et le verdict est
+    //  BLOCKED, qui nomme la porte absente : jamais un PASS a demi preuve.
+    // ============================================================
+    let wiederEroeffnet = false;
+    if (lu.da && istWort(lu.status, "geprueft")) {
+      const tor = (lu.boutons || []).some((b) => /pr[üu]fung/i.test(b));
+      if (!tor) {
+        return { statut: "BLOCKED",
+          lu: { ...lu, ausTourVorher: true,
+            rueckstand: `une Aufgabe « ${titel} », close (geprüft), reste dans ALLE AUFGABEN` },
+          grund: `la tache du lot « ${titel} » est deja close (« ${lu.status} », classe « ${lu.statusKlasse} ») et sa ligne n'offre PAS « ↺ Prüfung » (boutons vus : ${(lu.boutons || []).join(" | ") || "aucun"}). Sur une tache close, l'issue « ↩ Unzureichend » ne se relit plus — todoStatus efface le champ « nachbesserung » des que le statut n'est plus « unzureichend » — donc la moitie du titre ne peut pas etre mesuree a ce tour. Sans la porte de retour (pruefungAufheben, deux temps : le lien « ↺ Prüfung », un motif obligatoire, puis le bouton), rien n'est touche` };
+      }
+      // Deux temps : le lien ouvre le champ, le motif ouvre le bouton.
+      const w0 = await toastWache(page);
+      const auf = await knopfInKarte(page, { karteSel: ".taa-zeile", marke: titel, wort: "Prüfung" });
+      if (!auf.ok) {
+        return { statut: "BLOCKED", lu: { ...lu, clic: auf },
+          grund: `« ↺ Prüfung » est lu sur la ligne mais ne se clique pas (${auf.grund}) : l'Endabnahme du tour precedent ne se leve pas, et les deux issues du titre ne peuvent pas etre rejouees` };
+      }
+      await warten(600);
+      const motif = await feldInKarte(page, { karteSel: ".taa-zeile", marke: titel,
+        feldSel: ".taa-akt input.inp", wert: `${MARKE} · BE-Lauf 07.10 — Endabnahme aufgehoben, um die beiden Ausgänge der Prüfung erneut zu messen.` });
+      if (!motif.ok) {
+        return { statut: "BLOCKED", lu: { ...lu, champ: motif },
+          grund: `le champ « Begründung » du second temps de « ↺ Prüfung » ne s'est pas ouvert (${motif.grund}) : sans motif le bouton reste ferme (garde « disabled={!pruefGrund.trim()} » dans AufgabeZeile) et l'Endabnahme ne se leve pas` };
+      }
+      await warten(300);
+      const los = await knopfInKarte(page, { karteSel: ".taa-zeile", marke: titel, wort: "Prüfung" });
+      if (!los.ok) {
+        return { statut: "BLOCKED", lu: { ...lu, clic: los },
+          grund: `le bouton « ↺ Prüfung » du second temps reste ferme alors que le motif est saisi (${los.grund})` };
+      }
+      // La maison demande encore « Endabnahme dieser Aufgabe aufheben? ».
+      const b0 = await frageBeantworten(page);
+      if (!b0.ok) {
+        return { statut: "BLOCKED", lu: { ...lu, boite: b0.boite },
+          grund: `« Endabnahme dieser Aufgabe aufheben? » : ${b0.grund}` };
+      }
+      const zurueck = await wirkungAbwarten(page, { marke: w0, lesen: zeileLesen,
+        erfuellt: (x) => x.da && !istWort(x.status, "geprueft") });
+      if (!zurueck.ok) {
+        return { statut: zurueck.refus ? "BLOCKED" : "FAIL",
+          lu: { ...zurueck.lu, toasts: zurueck.toasts,
+            rueckstand: `l'Aufgabe « ${titel} » du lot est restee close (geprüft) dans ALLE AUFGABEN` },
+          grund: `la ligne ne quitte pas « geprüft » apres « ↺ Prüfung » (${zurueck.wartete_s} s) · ${wirkungWort(zurueck)}` };
+      }
+      lu = zurueck.lu;
+      wiederEroeffnet = true;
+      vorbedingung.push(`Endabnahme du lauf precedent levee par « ↺ Prüfung » (porte constatee sur la ligne AVANT le geste) — la tache est revenue a « ${lu.status} » et les deux issues se rejouent`);
+    }
+
+    /** Ce que le pupitre doit savoir des que la tache a ete ROUVERTE pour ce
+     *  tour : tant que les deux issues n ont pas ete rejouees, elle n est plus
+     *  dans l etat ou le tour precedent l avait laissee. */
+    const offenerRueckstand = () => (wiederEroeffnet
+      ? ` ⚠ L'Aufgabe « ${titel} » a ete ROUVERTE par ce tour (« ↺ Prüfung ») et n'a pas ete refermee : a clore au pupitre dans ALLE AUFGABEN par « ✓ Abschließen (geprüft) » sur sa ligne`
+      : "");
+
+    // 23.09.2026 — LE TEMOIN ETAIT LU, PAS APPLIQUE. `bereit` est releve depuis
+    // le 17.09 pour ne pas confondre « aucune ligne » et « ecran pas encore
+    // rendu », mais rien ne l ARRETAIT : sur un ecran lent le lot passait au
+    // `if (!lu.da)` juste dessous et fabriquait une SECONDE Aufgabe a chaque
+    // tour — exactement ce que le commentaire de `zeileLesen` promet d eviter.
+    if (!lu.da && !lu.bereit) {
+      return { statut: "BLOCKED", lu,
+        grund: `l'ecran ALLE AUFGABEN ne s'est pas rendu en ${erst.wartete_s} s (ni la barre de filtres .taa-filter ni une ligne) : « aucune tache » ne se conclut pas la-dessus, et rien n'est fabrique tant que l'ecran n'a pas parle` };
     }
 
     // ① La tache — creee si elle manque.
@@ -300,12 +702,14 @@ export const GESTE = {
       if (!abt) return { statut: "BLOCKED", lu, grund: "le formulaire « Aufgabe zuweisen » n'offre aucune Abteilung (select vide)" };
       await feld(page, "Titel", titel);
       await warten(200);
+      const w0 = await toastWache(page);
       if (!await klick(page, "Zuweisen", { tag: ".taa-form-akt button" })) {
         return { statut: "FAIL", lu: { abteilung: abt }, grund: "le bouton « Zuweisen » du formulaire est introuvable ou desactive" };
       }
-      const erschien = await bis(zeileLesen, (x) => x.da, 20);
+      const erschien = await wirkungAbwarten(page, { marke: w0, lesen: zeileLesen, erfuellt: (x) => x.da });
       if (!erschien.ok) {
-        return { statut: "FAIL", lu: erschien.lu, grund: `la tache « ${titel} » ne se relit pas dans ALLE AUFGABEN 20 s apres « Zuweisen »` };
+        return { statut: erschien.refus ? "BLOCKED" : "FAIL", lu: { ...erschien.lu, toasts: erschien.toasts },
+          grund: `la tache « ${titel} » ne se relit pas dans ALLE AUFGABEN (${erschien.wartete_s} s) · ${wirkungWort(erschien)}` };
       }
       lu = erschien.lu;
       vorbedingung.push(`Aufgabe fabriquee a l'ecran (Abteilung « ${abt} »)`);
@@ -313,12 +717,21 @@ export const GESTE = {
 
     // ② La Rückmeldung du porteur : « ✓ Erledigt ». C'est elle qui ouvre les
     //    deux issues de la Prüfung — sans elle, aucun des deux boutons n'existe.
-    if (String(lu.status || "").toLowerCase() !== "erledigt"
-      && String(lu.status || "").toLowerCase() !== "unzureichend") {
+    if (!istWort(lu.status, "erledigt") && !istWort(lu.status, "unzureichend")) {
+      const w1 = await toastWache(page);
       const r = await knopfInKarte(page, { karteSel: ".taa-zeile", marke: titel, wort: "Erledigt" });
       if (!r.ok) return { statut: "BLOCKED", lu: { ...lu, clic: r }, grund: `le bouton « ✓ Erledigt » manque sur la ligne (${r.grund}) : la Prüfung n'a rien a juger` };
-      const nach = await bis(zeileLesen, (x) => x.da && String(x.status || "").toLowerCase() === "erledigt", 20);
-      if (!nach.ok) return { statut: "FAIL", lu: nach.lu, grund: "la pastille de la ligne ne passe pas a « erledigt » (20 s accordees)" };
+      // 17.09.2026 — LES 20 s JUGEAIENT UNE ECRITURE EN FILE. `todoStatus`
+      // (koordination/repository.js l.265-310) ecrit `state:koord`, puis sa
+      // ligne de Verlauf ; sous huit profils la suite prend plus d une minute.
+      // On attend l EFFET et la REPONSE ensemble, et un refus se cite.
+      const nach = await wirkungAbwarten(page, { marke: w1, lesen: zeileLesen,
+        erfuellt: (x) => x.da && istWort(x.status, "erledigt") });
+      if (!nach.ok) {
+        return { statut: nach.refus ? "BLOCKED" : "FAIL",
+          lu: { ...nach.lu, toasts: nach.toasts, rueckstand: offenerRueckstand() || "aucun" },
+          grund: `la pastille de la ligne ne passe pas a « erledigt » (${nach.wartete_s} s) · ${wirkungWort(nach)}${offenerRueckstand()}` };
+      }
       lu = nach.lu;
       vorbedingung.push("Rückmeldung du porteur posee a l'ecran (« ✓ Erledigt »)");
     }
@@ -326,16 +739,21 @@ export const GESTE = {
     // ③ PREMIERE ISSUE — « ↩ Unzureichend » : la boite EXIGE le texte de ce
     //    qui manque (`aufgabeUnzureichendFrage`, eingabe.pflicht).
     const lu0 = lu;
-    if (String(lu.status || "").toLowerCase() !== "unzureichend") {
+    if (!istWort(lu.status, "unzureichend")) {
+      // La guette s arme AVANT le geste : un toast qui nait pendant qu on
+      // s arme est un toast perdu, et c est exactement le refus qu on cherche.
+      const w2 = await toastWache(page);
       const r = await knopfInKarte(page, { karteSel: ".taa-zeile", marke: titel, wort: "Unzureichend" });
       if (!r.ok) return { statut: "BLOCKED", lu: { ...lu, clic: r }, grund: `le bouton « ↩ Unzureichend » manque sur une tache « erledigt » (${r.grund})` };
       const b = await frageBeantworten(page, nachbesserung);
-      if (!b.ok) return { statut: "FAIL", lu: { vorher: lu0, boite: b.boite }, grund: `renvoi « unzureichend » : ${b.grund}` };
-      const nach = await bis(zeileLesen,
-        (x) => x.da && String(x.status || "").toLowerCase() === "unzureichend" && String(x.nachzubessern || "").includes(nachbesserung.slice(0, 24)),
-        20);
+      if (!b.ok) return { statut: "FAIL", lu: { vorher: lu0, boite: b.boite, rueckstand: offenerRueckstand() || "aucun" }, grund: `renvoi « unzureichend » : ${b.grund}${offenerRueckstand()}` };
+      const nach = await wirkungAbwarten(page, { marke: w2, lesen: zeileLesen,
+        erfuellt: (x) => x.da && istWort(x.status, "unzureichend")
+          && String(x.nachzubessern || "").includes(nachbesserung.slice(0, 24)) });
       if (!nach.ok) {
-        return { statut: "FAIL", lu: nach.lu, grund: "la ligne ne relit ni la pastille « unzureichend » ni la ligne « ↩ Nachzubessern: … » (20 s accordees)" };
+        return { statut: nach.refus ? "BLOCKED" : "FAIL",
+          lu: { ...nach.lu, toasts: nach.toasts, rueckstand: offenerRueckstand() || "aucun" },
+          grund: `la ligne ne relit ni la pastille « unzureichend » ni la ligne « ↩ Nachzubessern: … » (${nach.wartete_s} s) · ${wirkungWort(nach)}${offenerRueckstand()}` };
       }
       lu = nach.lu;
     }
@@ -343,20 +761,32 @@ export const GESTE = {
 
     // ④ SECONDE ISSUE — « ✓ Abschließen (geprüft) » : terminal, pastille verte,
     //    et le jeton du verificateur (🔎 geprüftVon) que la ligne pose alors.
+    const w3 = await toastWache(page);
     const r2 = await knopfInKarte(page, { karteSel: ".taa-zeile", marke: titel, wort: "Abschließen" });
-    if (!r2.ok) return { statut: "BLOCKED", lu: { ...lu, clic: r2 }, grund: `le bouton « ✓ Abschließen (geprüft) » manque sur la tache rendue (${r2.grund})` };
-    const nach2 = await bis(zeileLesen, (x) => x.da && String(x.status || "").toLowerCase() === "geprüft", 20);
-    if (!nach2.ok) {
-      return { statut: "FAIL", lu: { unzureichend: luUnzureichend, danach: nach2.lu }, grund: "la pastille de la ligne ne passe pas a « geprüft » (20 s accordees)" };
+    if (!r2.ok) {
+      return { statut: "BLOCKED", lu: { ...lu, clic: r2, rueckstand: offenerRueckstand() || "aucun" },
+        grund: `le bouton « ✓ Abschließen (geprüft) » manque sur la tache rendue (${r2.grund})${offenerRueckstand()}` };
     }
+    const nach2 = await wirkungAbwarten(page, { marke: w3, lesen: zeileLesen,
+      erfuellt: (x) => x.da && istWort(x.status, "geprueft") });
+    if (!nach2.ok) {
+      return { statut: nach2.refus ? "BLOCKED" : "FAIL",
+        lu: { unzureichend: luUnzureichend, danach: nach2.lu, toasts: nach2.toasts,
+          rueckstand: offenerRueckstand() || "aucun" },
+        grund: `la pastille de la ligne ne passe pas a « geprüft » (${nach2.wartete_s} s) · ${wirkungWort(nach2)}${offenerRueckstand()}` };
+    }
+    // ICI SEULEMENT le tour a REFERME ce qu il avait rouvert : les deux issues
+    // ont ete jouees et relues, et la ligne est revenue dans l etat exact ou le
+    // lauf precedent l avait laissee. C est ce qui autorise le PASS.
     return {
       statut: "PASS",
       lu: {
         vorbedingung: vorbedingung.join(" ; ") || "aucune",
         rueckstand: `une Aufgabe « ${titel} », close (geprüft), reste dans ALLE AUFGABEN`,
         aufgabe: titel,
-        issue_1_unzureichend: { status: luUnzureichend.status, nachzubessern: luUnzureichend.nachzubessern },
-        issue_2_geprueft: { status: nach2.lu.status, pruefer_chip: nach2.lu.pruefer, texte: nach2.lu.texte },
+        wieder_eroeffnet: wiederEroeffnet,
+        issue_1_unzureichend: { status: luUnzureichend.status, klasse: luUnzureichend.statusKlasse, nachzubessern: luUnzureichend.nachzubessern },
+        issue_2_geprueft: { status: nach2.lu.status, klasse: nach2.lu.statusKlasse, pruefer_chip: nach2.lu.pruefer, texte: nach2.lu.texte },
         wartete_s: nach2.wartete_s,
       },
     };
@@ -379,11 +809,17 @@ export const GESTE = {
 
     const zielLesen = () => page.evaluate((titel) => {
       const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+      const bloecke = [...document.querySelectorAll("section.sec .sec-t")].map((x) => n(x.innerText));
+      // Meme temoin que chez les Aufgaben : « pas de Ziel » ne se conclut que
+      // sur un ecran RENDU — le bloc TAGESZIELE existe meme vide (il porte
+      // alors « Noch keine Ziele in diesem Zeitraum. »).
+      const bereit = bloecke.some((t) => /TAGESZIELE/i.test(t)) && !document.querySelector(".skel-lade");
       const k = [...document.querySelectorAll(".kf-item")].find((x) => n(x.innerText).includes(titel));
-      if (!k) return { da: false, bloecke: [...document.querySelectorAll("section.sec .sec-t")].map((x) => n(x.innerText)).slice(0, 6) };
+      if (!k) return { da: false, bereit, bloecke: bloecke.slice(0, 6) };
       const chips = [...k.querySelectorAll(".kf-item-h .kf-chip")];
       return {
         da: true,
+        bereit,
         status: chips.length ? n(chips[chips.length - 1].innerText) : null,
         zeile: n(k.innerText).slice(0, 260),
         erreichtAm: /erreicht am/i.test(n(k.innerText)) ? n(k.innerText).split(/erreicht am/i)[1].trim().slice(0, 14) : null,
@@ -391,8 +827,17 @@ export const GESTE = {
       };
     }, titel);
 
-    let lu = await zielLesen();
+    const erst = await bis(zielLesen, (x) => x.da || x.bereit, 30, 700);
+    let lu = erst.lu;
     const vorbedingung = [];
+
+    // 23.09.2026 — MEME TEMOIN, MEME OUBLI QUE CHEZ LES AUFGABEN : `bereit`
+    // etait releve et jamais oppose a la fabrication. Un ecran lent faisait
+    // semer un Tagesziel de plus a chaque tour.
+    if (!lu.da && !lu.bereit) {
+      return { statut: "BLOCKED", lu,
+        grund: `l'ecran « ZIELE — TAG & WOCHE » ne s'est pas rendu en ${erst.wartete_s} s (aucun bloc TAGESZIELE) : « aucun Ziel » ne se conclut pas la-dessus, et rien n'est fabrique tant que l'ecran n'a pas parle` };
+    }
 
     if (!lu.da) {
       if (!await klick(page, "Ziel anlegen", { tag: "button" })) {
@@ -403,26 +848,45 @@ export const GESTE = {
       // formulaire (LEER_ZIEL) : on ne pose que le titre.
       await feld(page, "Titel", titel);
       await warten(200);
+      const w0 = await toastWache(page);
       if (!await klick(page, "Speichern", { tag: ".koo-form button" })) {
         return { statut: "FAIL", lu, grund: "le bouton « Speichern » du formulaire de Ziel est introuvable" };
       }
-      const erschien = await bis(zielLesen, (x) => x.da, 20);
-      if (!erschien.ok) return { statut: "FAIL", lu: erschien.lu, grund: `le Ziel « ${titel} » ne se relit pas dans TAGESZIELE HEUTE 20 s apres « Speichern »` };
+      // 17.09.2026 — `zielSpeichern` (koordination/repository.js l.596) ecrit
+      // `state:koord` puis sa ligne de Verlauf ; 20 s jugeaient la file, pas
+      // l ecran. On attend l EFFET et la REPONSE, et le refus se cite
+      // (« Titel angeben », « Unbekannter Status » …).
+      const erschien = await wirkungAbwarten(page, { marke: w0, lesen: zielLesen, erfuellt: (x) => x.da });
+      if (!erschien.ok) {
+        return { statut: erschien.refus ? "BLOCKED" : "FAIL", lu: { ...erschien.lu, toasts: erschien.toasts },
+          grund: `le Ziel « ${titel} » ne se relit pas dans TAGESZIELE HEUTE (${erschien.wartete_s} s) · ${wirkungWort(erschien)}` };
+      }
       lu = erschien.lu;
       vorbedingung.push("Tagesziel du 07.10 fabrique a l'ecran");
     }
 
     // ① « ✗ verfehlt » — le premier des deux jugements.
+    const w1 = await toastWache(page);
     const r1 = await knopfInKarte(page, { karteSel: ".kf-item", marke: titel, wort: "verfehlt" });
     if (!r1.ok) return { statut: "BLOCKED", lu: { ...lu, clic: r1 }, grund: `le bouton « ✗ verfehlt » manque sur la ligne du Ziel (${r1.grund})` };
-    const nach1 = await bis(zielLesen, (x) => x.da && String(x.status || "").toLowerCase() === "verfehlt", 20);
-    if (!nach1.ok) return { statut: "FAIL", lu: nach1.lu, grund: "la pastille du Ziel ne passe pas a « verfehlt » (20 s accordees)" };
+    const nach1 = await wirkungAbwarten(page, { marke: w1, lesen: zielLesen,
+      erfuellt: (x) => x.da && istWort(x.status, "verfehlt") });
+    if (!nach1.ok) {
+      return { statut: nach1.refus ? "BLOCKED" : "FAIL", lu: { ...nach1.lu, toasts: nach1.toasts },
+        grund: `la pastille du Ziel ne passe pas a « verfehlt » (${nach1.wartete_s} s) · ${wirkungWort(nach1)}` };
+    }
 
     // ② « ✓ erreicht » — le second, et l'etat dans lequel le Ziel reste.
+    const w2 = await toastWache(page);
     const r2 = await knopfInKarte(page, { karteSel: ".kf-item", marke: titel, wort: "erreicht" });
     if (!r2.ok) return { statut: "FAIL", lu: { verfehlt: nach1.lu, clic: r2 }, grund: `le bouton « ✓ erreicht » manque apres un « verfehlt » (${r2.grund})` };
-    const nach2 = await bis(zielLesen, (x) => x.da && String(x.status || "").toLowerCase() === "erreicht", 20);
-    if (!nach2.ok) return { statut: "FAIL", lu: { verfehlt: nach1.lu, danach: nach2.lu }, grund: "la pastille du Ziel ne passe pas a « erreicht » (20 s accordees)" };
+    const nach2 = await wirkungAbwarten(page, { marke: w2, lesen: zielLesen,
+      erfuellt: (x) => x.da && istWort(x.status, "erreicht") });
+    if (!nach2.ok) {
+      return { statut: nach2.refus ? "BLOCKED" : "FAIL",
+        lu: { verfehlt: nach1.lu, danach: nach2.lu, toasts: nach2.toasts },
+        grund: `la pastille du Ziel ne passe pas a « erreicht » (${nach2.wartete_s} s) · ${wirkungWort(nach2)}` };
+    }
 
     return {
       statut: "PASS",
@@ -477,7 +941,7 @@ export const GESTE = {
     const navK = await ecran(page, o, "KOORDINATION", "Koordination");
     if (!navK.ok) {
       return { statut: "BLOCKED", lu: { ueberwachung, navK },
-        grund: `les deux tableaux de l'Überwachung sont relus, mais l'ecran « Koordination » — le SEUL qui rende « ESKALATIONEN & RADAR » (eskalationen(), logic.js:952-1013) — est inatteignable : ${navK.grund}` };
+        grund: `les deux tableaux de l'Überwachung sont relus, mais l'ecran « Koordination » — le SEUL qui rende « ESKALATIONEN & RADAR » (koordination/logic.js, chercher « export function eskalationen », rendu par « KoordCockpit ») — est inatteignable : ${navK.grund}` };
     }
     const radar = await page.evaluate(() => {
       const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
@@ -546,23 +1010,59 @@ export const GESTE = {
 
     const affaireLesen = () => page.evaluate((betreff) => {
       const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+      // `bereit` — `StellungnahmeBereich` rend un SQUELETTE tant que le module
+      // charge (`if (no.laedt) return <NotationSkelett/>`, l.705) : « aucune
+      // affaire » sur cet ecran-la ferait fabriquer une SECONDE Stellungnahme
+      // a chaque tour, sur un homme reel.
+      const bereit = [...document.querySelectorAll("section.sec .sec-t")]
+        .some((t) => /STELLUNGNAHMEN|NOTEN-ÜBERSICHT/i.test(n(t.innerText))) && !document.querySelector(".skel-lade");
       const k = [...document.querySelectorAll(".st-liste .kf-item")].find((x) => n(x.innerText).includes(betreff));
-      if (!k) return { da: false };
+      if (!k) return { da: false, bereit };
       const zeile = k.querySelector(".st-schuld");
-      const chips = zeile ? [...zeile.querySelectorAll(".kf-chip")].map((c) => n(c.innerText)) : [];
+      const chipEls = zeile ? [...zeile.querySelectorAll(".kf-chip")] : [];
+      const chips = chipEls.map((c) => n(c.innerText));
       return {
         da: true,
+        bereit,
         kopf: n((k.querySelector(".kf-item-t") || {}).innerText || ""),
         name: zeile ? n((zeile.querySelector("b") || {}).innerText || "") : null,
         chips,
         schuldwort: chips[0] || null,
+        // 23.09.2026 — LE MOT DE LA SCHULDFRAGE SE TRADUIT, SA COULEUR NON.
+        // `SchuldZeile` calcule `farbe` AVANT tout tt() : verschuldet = rot,
+        // kein_verschulden = gruen, offen = orange (chercher `const farbe =
+        // stand.status === "verschuldet"` dans StellungnahmeBereich.jsx).
+        // Les trois issues sont donc separees par la seule classe, et c est
+        // elle qui tranche ici — le mot ne fait plus que corroborer.
+        schuldKlasse: chipEls[0] ? n(chipEls[0].className).replace("kf-chip", "").trim() : null,
         zeile: zeile ? n(zeile.innerText).slice(0, 300) : null,
         boutons: zeile ? [...zeile.querySelectorAll("button")].map((b) => n(b.innerText)).filter(Boolean) : [],
       };
     }, betreff);
 
-    let lu = await affaireLesen();
+    const erst = await bis(affaireLesen, (x) => x.da || x.bereit, 40, 700);
+    let lu = erst.lu;
     const vorbedingung = [];
+
+    // 23.09.2026 — ICI L OUBLI COUTAIT LE PLUS CHER. `bereit` etait releve avec
+    // un commentaire qui disait exactement le danger (« une SECONDE
+    // Stellungnahme a chaque tour, sur un homme reel ») et rien ne l opposait
+    // au `if (!lu.da)` d en dessous. Sur un ecran encore en squelette le lot
+    // fabriquait une affaire de plus et nommait de nouveau un Mitarbeiter de
+    // la campagne. On ne fabrique rien tant que l ecran n a pas parle.
+    if (!lu.da && !lu.bereit) {
+      return { statut: "BLOCKED", lu,
+        grund: `l'ecran « Notation & Stellungnahme » ne s'est pas rendu en ${erst.wartete_s} s (ni section STELLUNGNAHMEN / NOTEN-ÜBERSICHT, le squelette de NotationSkelett tient encore la place) : « aucune affaire » ne se conclut pas la-dessus, et aucune Stellungnahme n'est fabriquee sur un homme reel tant que l'ecran n'a pas parle` };
+    }
+
+    /** LES TROIS ISSUES DE LA SCHULDFRAGE, JUGEES PAR LA COULEUR DE LEUR
+     *  PASTILLE (le mot passe par tt(), la classe non). Le mot reste accepte
+     *  dans les six langues comme second temoin, pour qu'un ecran ancien —
+     *  rendu sans la classe — ne fasse pas rougir un lot juste. */
+    const istOffen = (x) => String((x && x.schuldKlasse) || "").split(/\s+/).includes("orange")
+      || istWort(x && x.schuldwort, "schuld_offen");
+    const istVerschuldet = (x) => String((x && x.schuldKlasse) || "").split(/\s+/).includes("rot")
+      || istWort(x && x.schuldwort, "verschuldet");
 
     /** La reprise de la decision — le geste qui rend ses points a l'homme.
      *  `ok` faux dit que le malus EST RESTE. Elle est appelee aussi bien apres
@@ -572,22 +1072,22 @@ export const GESTE = {
     const zuruecknehmen = async () => {
       const jetzt = await affaireLesen();
       if (!jetzt.da) return { ok: false, grund: "l'affaire a disparu de STELLUNGNAHMEN : la reprise n'a plus de porte", lu: jetzt };
-      if (String(jetzt.schuldwort || "").toLowerCase().includes("offen")) {
+      if (istOffen(jetzt)) {
         return { ok: true, noetig: false, grund: "rien a reprendre : la question est deja ouverte", lu: jetzt };
       }
+      const wz = await toastWache(page);
       const r = await knopfInKarte(page, { karteSel: ".st-liste .kf-item", marke: betreff, wort: "Entscheidung zurücknehmen" });
       if (!r.ok) return { ok: false, grund: `le bouton « ↺ Entscheidung zurücknehmen » manque sur l'affaire (${r.grund})`, lu: jetzt };
       const b = await frageBeantworten(page, "BE-Lauf 07.10 — Prüfung der Funktion beendet, die Feststellung wird zurückgenommen.");
       if (!b.ok) return { ok: false, grund: `« Entscheidung zur Schuldfrage zurücknehmen? » : ${b.grund}`, lu: jetzt };
       // Deux faits, pas un : le mot revient a « offen » ET le jeton du malus
       // a disparu de la ligne (l'evenement de note a ete retire, pas masque).
-      const zurueck = await bis(affaireLesen,
-        (x) => x.da && String(x.schuldwort || "").toLowerCase().includes("offen")
-          && !(x.chips || []).some((c) => /^[-−–]\d/.test(c)), 25);
+      const zurueck = await wirkungAbwarten(page, { marke: wz, lesen: affaireLesen,
+        erfuellt: (x) => x.da && istOffen(x)
+          && !(x.chips || []).some((c) => /^[-−–]\d/.test(c)) });
       if (!zurueck.ok) {
-        const toast = await toastLesen(page);
-        return { ok: false, lu: zurueck.lu, toast,
-          grund: `la ligne ne revient pas a « Schuldfrage offen » sans jeton negatif (25 s accordees)${toast ? ` — l'ecran dit : « ${toast} »` : ""}` };
+        return { ok: false, lu: zurueck.lu, toasts: zurueck.toasts, refus: zurueck.refus,
+          grund: `la ligne ne revient pas a « Schuldfrage offen » sans jeton negatif (${zurueck.wartete_s} s) · ${wirkungWort(zurueck)}` };
       }
       return { ok: true, noetig: true, lu: zurueck.lu, wartete_s: zurueck.wartete_s };
     };
@@ -623,11 +1123,15 @@ export const GESTE = {
       }, { betreff, baustelle: B01 });
       if (!f.ok) return { statut: "BLOCKED", lu, grund: `fabrication de l'affaire impossible : ${f.grund}` };
       await warten(400);
+      const w0 = await toastWache(page);
       if (!await klick(page, "Speichern", { tag: ".st-formular button" })) {
         return { statut: "FAIL", lu: f, grund: "le bouton « Speichern » du formulaire de Stellungnahme est introuvable" };
       }
-      const erschien = await bis(affaireLesen, (x) => x.da, 20);
-      if (!erschien.ok) return { statut: "FAIL", lu: erschien.lu, grund: `l'affaire « ${betreff} » ne se relit pas dans STELLUNGNAHMEN 20 s apres « Speichern »` };
+      const erschien = await wirkungAbwarten(page, { marke: w0, lesen: affaireLesen, erfuellt: (x) => x.da });
+      if (!erschien.ok) {
+        return { statut: erschien.refus ? "BLOCKED" : "FAIL", lu: { ...erschien.lu, toasts: erschien.toasts },
+          grund: `l'affaire « ${betreff} » ne se relit pas dans STELLUNGNAHMEN (${erschien.wartete_s} s) · ${wirkungWort(erschien)}` };
+      }
       lu = erschien.lu;
       vorbedingung.push(`Stellungnahme fabriquee a l'ecran, ${f.mitarbeiter} nomme`);
     }
@@ -635,7 +1139,7 @@ export const GESTE = {
     // ② UN LAUF PRECEDENT A PU LAISSER SA DECISION. L'affaire porte notre
     //    marque : la reprendre, c'est defaire ce que le lot a fabrique, jamais
     //    une decision du monde. Sans cela le geste n'aurait rien a trancher.
-    if (!String(lu.schuldwort || "").toLowerCase().includes("offen")) {
+    if (!istOffen(lu)) {
       const alt = await zuruecknehmen();
       if (!alt.ok) {
         return { statut: "BLOCKED", lu: { ...lu, ruecknahme: alt },
@@ -644,16 +1148,27 @@ export const GESTE = {
       if (alt.noetig) vorbedingung.push("decision du lauf precedent reprise (l'affaire porte la marque du lot)");
       lu = alt.lu;
     }
-    const standVorher = { schuldwort: lu.schuldwort, chips: lu.chips };
+    const standVorher = { schuldwort: lu.schuldwort, klasse: lu.schuldKlasse, chips: lu.chips };
 
     // ③ « ⚖ Schuldfrage entscheiden » ouvre le champ du motif ; sans motif le
     //    bouton « ⚠ Verschulden festgestellt » RESTE FERME (n°203).
+    //
+    //    23.09.2026 — LA PORTE DE RETOUR EST CONSTATEE PAR CE CLIC-LA. Elle ne
+    //    peut pas etre VUE avant le geste : « ↺ Entscheidung zurücknehmen » n est
+    //    rendu que sous `stand.status !== "offen"` (SchuldZeile). Mais les deux
+    //    boutons vivent dans le MEME `span.st-schuld-akt` du meme composant, et
+    //    le retour n y porte AUCUNE garde de role — sa seule condition est que
+    //    la question ne soit plus ouverte. Voir « ⚖ Schuldfrage entscheiden »
+    //    prouve donc que la SchuldZeile est montee avec son `onEntscheiden`,
+    //    c est-a-dire que le retour naitra a l instant meme ou la decision sera
+    //    posee. Si le bouton manque : BLOCKED, et rien n est pose sur l homme.
     const r = await knopfInKarte(page, { karteSel: ".st-liste .kf-item", marke: betreff, wort: "Schuldfrage entscheiden" });
-    if (!r.ok) return { statut: "BLOCKED", lu: { ...lu, clic: r }, grund: `le bouton « ⚖ Schuldfrage entscheiden » manque sur l'affaire (${r.grund})` };
+    if (!r.ok) return { statut: "BLOCKED", lu: { ...lu, clic: r }, grund: `le bouton « ⚖ Schuldfrage entscheiden » manque sur l'affaire (${r.grund}) : la porte de retour « ↺ Entscheidung zurücknehmen » nait du meme composant, donc rien ne prouve qu'un Verschulden pose ici pourrait etre repris — aucun point n'est mis sur la note d'un homme` };
     await warten(500);
     const pose = await feldInKarte(page, { karteSel: ".st-liste .kf-item", marke: betreff, feldSel: ".st-schuld input.inp", wert: begruendung });
     if (!pose.ok) return { statut: "FAIL", lu: { ...lu, champ: pose }, grund: `le champ « Begründung » de la Schuldfrage ne s'est pas ouvert : ${pose.grund}` };
     await warten(300);
+    const wv = await toastWache(page);
     const r2 = await knopfInKarte(page, { karteSel: ".st-liste .kf-item", marke: betreff, wort: "Verschulden festgestellt" });
     if (!r2.ok) {
       // Le clic n'est pas parti : rien n'a ete pose, rien n'est a reprendre —
@@ -665,9 +1180,13 @@ export const GESTE = {
 
     // ④ PREMIERE LECTURE : la pastille de la ligne dit « Verschulden
     //    festgestellt », et le malus du bareme se lit a cote, en rouge.
-    const nach = await bis(affaireLesen,
-      (x) => x.da && String(x.schuldwort || "").toLowerCase().includes("verschulden festgestellt")
-        && !String(x.schuldwort || "").toLowerCase().includes("kein"), 25);
+    // 17.09.2026 — 25 s jugeaient la file, pas l ecran : `schuldEntscheiden`
+    // (notation/repository.js) ecrit `state:notation`, RETIRE l ancien malus,
+    // pose le neuf, journalise, puis previent. Sous huit profils la suite
+    // depasse la minute. On attend l EFFET et la REPONSE, et le refus
+    // (« Ohne Begründung kann kein Verschulden festgestellt werden ») se cite.
+    const nach = await wirkungAbwarten(page, { marke: wv, lesen: affaireLesen,
+      erfuellt: (x) => x.da && istVerschuldet(x) && !istWort(x.schuldwort, "kein_verschulden") });
     const malus = (nach.lu && (nach.lu.chips || []).find((c) => /^[-−–]\d/.test(c))) || null;
 
     // ⑤ SECONDE LECTURE, ET LA MAISON RENDUE. La reprise est tentee dans les
@@ -683,15 +1202,14 @@ export const GESTE = {
     }
 
     if (!nach.ok) {
-      const toast = await toastLesen(page);
-      return { statut: "FAIL",
-        lu: { ...nach.lu, toast, ruecknahme: zurueck,
+      return { statut: nach.refus ? "BLOCKED" : "FAIL",
+        lu: { ...nach.lu, toasts: nach.toasts, ruecknahme: zurueck,
           rueckstand: !zurueck.ok
             ? `⚠ LE MALUS EST RESTE sur la note INTERNE de ${lu.name || "l'homme nomme"} — a reprendre au pupitre par « ↺ Entscheidung zurücknehmen » sur « ${betreff} » : ${zurueck.grund}`
             : (zurueck.noetig
               ? "la decision avait bien ete posee, en retard ; elle a ete reprise et la note est revenue ou elle etait"
               : "aucune decision ne se lit sur la ligne, meme cinq secondes plus tard : rien ne semble avoir ete ecrit sur la note") },
-        grund: `la ligne ne relit pas « Verschulden festgestellt » (25 s accordees)${toast ? ` — l'ecran dit : « ${toast} »` : ""}` };
+        grund: `la ligne ne relit pas « Verschulden festgestellt » (${nach.wartete_s} s) · ${wirkungWort(nach)}` };
     }
     if (!zurueck.ok) {
       return { statut: "FAIL",
@@ -712,10 +1230,15 @@ export const GESTE = {
         affaire: betreff,
         mitarbeiter: nach.lu.name,
         stand_vorher: standVorher.schuldwort,
+        stand_vorher_klasse: standVorher.klasse,
         urteil_1_verschuldet: nach.lu.schuldwort,
+        // La classe de la pastille, qui ne passe par aucune traduction :
+        // « rot » = Verschulden festgestellt, « orange » = Schuldfrage offen.
+        urteil_1_klasse: nach.lu.schuldKlasse,
         malus_chip: malus,
         begruendung_relue: String(nach.lu.zeile || "").includes(begruendung.slice(0, 24)),
         urteil_2_zurueckgenommen: zurueck.lu.schuldwort,
+        urteil_2_klasse: zurueck.lu.schuldKlasse,
         chips_nachher: zurueck.lu.chips,
         zeile: zurueck.lu.zeile,
         wartete_s: nach.wartete_s,
@@ -756,20 +1279,82 @@ export const GESTE = {
     const nav = await ecran(page, o, "PLANUNG", "Notation & Stellungnahme", 3000);
     if (!nav.ok) return { statut: "BLOCKED", lu: nav, grund: `ecran « Notation & Stellungnahme » inatteignable : ${nav.grund}` };
 
-    // La carte sur laquelle on travaille : la PREMIERE de NOTEN-ÜBERSICHT qui
-    // offre a la fois les boutons de notation et la porte de correction.
-    const karte = await page.evaluate(() => {
+    // ------------------------------------------------------------
+    //  17.09.2026 — LA PORTE AVAIT UN OBJET, ET LE LOT REGARDAIT A COTE.
+    //
+    //  Le second tour rendait BLOCKED « aucune carte de Mitarbeiter dans
+    //  NOTEN-ÜBERSICHT (« Noch keine Bewertungen. ») ». C'est vrai de la LISTE
+    //  `.st-liste` : `noten` ne retient que les hommes qui portent DEJA un
+    //  evenement de note (StellungnahmeBereich.jsx l.636 — `.filter((x) =>
+    //  x.n.gesamt != null || x.n.objektiv != null)`). Mais la maison a une
+    //  SECONDE porte, posee le 05.09 pour ce cas exact (S75, meme fichier
+    //  l.856-882) : le bloc `.ma-ohne-note`, HORS de `.st-liste`, ou l'on
+    //  pioche un Mitarbeiter sans note et ou les MEMES boutons
+    //  `objektivAktionen` posent son PREMIER point. Le lot ne cherchait que
+    //  dans `.st-liste` : il lisait une porte fermee la ou l'app en ouvre une.
+    //
+    //  LE LOT SEME DONC LUI-MEME, ET IL SEME EXACTEMENT CE QU'IL REPREND. Le
+    //  premier point devient le point a retirer ; une fois retire, l'homme
+    //  retourne dans `ohneNote` et sa carte quitte la liste — la maison est
+    //  rendue telle quelle. Rien du monde n'est touche : le point est celui du
+    //  lot, la reprise est tentee sur TOUS les chemins de sortie, et ce qui
+    //  resterait est nomme en toutes lettres dans `rueckstand`.
+    // ------------------------------------------------------------
+    const uebersichtLesen = () => page.evaluate(() => {
       const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
       const secs = [...document.querySelectorAll("section.sec")];
       const sec = secs.find((s) => /NOTEN-ÜBERSICHT/i.test(n(((s.querySelector(".sec-t") || {}).innerText) || "")));
-      if (!sec) return { da: false, grund: "aucune section « NOTEN-ÜBERSICHT » sur l'ecran" };
+      // `StellungnahmeBereich` rend un SQUELETTE tant que le module charge
+      // (l.705, `if (no.laedt) return <NotationSkelett/>`) : conclure « aucune
+      // carte » la-dessus serait accuser l'app d'un ecran pas encore rendu.
+      if (!sec) {
+        return { bereit: false, da: false,
+          skelett: !!document.querySelector(".skel-lade, .skel"),
+          sektionen: [...document.querySelectorAll("section.sec .sec-t")].map((x) => n(x.innerText)).slice(0, 8),
+          grund: "aucune section « NOTEN-ÜBERSICHT » sur l'ecran" };
+      }
       const k = [...sec.querySelectorAll(".st-liste .kf-item")]
         .find((x) => x.querySelector(".kf-lt-akt.st-akt button"));
-      if (!k) return { da: false, grund: "aucune carte de Mitarbeiter dans NOTEN-ÜBERSICHT (« Noch keine Bewertungen. »)" };
-      return { da: true, name: n((k.querySelector(".kf-item-t") || {}).innerText || "") };
+      const tor = sec.querySelector(".ma-ohne-note");
+      const sel = tor && tor.querySelector("select");
+      const namen = sel ? [...sel.options].filter((o) => o.value) : [];
+      return {
+        bereit: true,
+        da: !!k,
+        name: k ? n((k.querySelector(".kf-item-t") || {}).innerText || "") : null,
+        // 23.09.2026 — LA PREUVE QUE LA PORTE DE RETOUR EXISTE POUR CE PROFIL.
+        // `NotenPosten` ne rend « ✎ Bearbeiten » que sous `darfNoteKorrigieren
+        // (drole)` (chercher `if (!darfNoteKorrigieren(drole)` dans
+        // StellungnahmeBereich.jsx). Le bloc du PREMIER point (`.ma-ohne-note`),
+        // lui, n a AUCUNE garde de role : il s ouvre des que quelqu un n est pas
+        // note. Semer par lui sans voir « ✎ Bearbeiten » ailleurs, c est poser
+        // un point sur la note d un homme reel sans savoir le retirer.
+        korrekturTor: !!sec.querySelector(".noten-posten .linkbtn, .noten-posten-z"),
+        saat: {
+          da: !!tor,
+          anzahl: namen.length,
+          namen: namen.map((o) => n(o.text)).slice(0, 5),
+          knoepfe: tor ? [...tor.querySelectorAll(".kf-lt-akt.st-akt button")].map((b) => n(b.innerText)).slice(0, 5) : [],
+        },
+        grund: k ? null : "aucune carte de Mitarbeiter dans NOTEN-ÜBERSICHT (« Noch keine Bewertungen. »)",
+      };
     });
-    if (!karte.da) return { statut: "BLOCKED", lu: karte, grund: `la porte de correction n'a aucun objet : ${karte.grund}` };
-    const marke = karte.name;
+
+    const ueber = await bis(uebersichtLesen, (x) => x.bereit && (x.da || (x.saat && x.saat.da)), 40, 700);
+    const karte = ueber.lu;
+    if (!karte.bereit) {
+      return { statut: "BLOCKED", lu: karte,
+        grund: `la porte de correction n'a aucun objet : ${karte.grund} (40 s accordees${karte.skelett ? ", le squelette de chargement est encore la" : ""})` };
+    }
+    if (!karte.da && !(karte.saat && karte.saat.da && karte.saat.anzahl > 0)) {
+      return { statut: "BLOCKED", lu: karte,
+        grund: "NOTEN-ÜBERSICHT ne porte NI carte notee NI la porte du premier point : la liste est vide (« Noch keine Bewertungen. ») et le bloc `.ma-ohne-note` (StellungnahmeBereich.jsx, chercher `ohneNote.length > 0` et `Mitarbeiter auswählen`) n'offre aucun Mitarbeiter a choisir. Precondition a fabriquer par le pupitre : au moins un Mitarbeiter dans les Stammdaten" };
+    }
+    let marke = karte.name;
+    /** Le mot du point que CE lot a seme, quand il a fallu semer. Il vaut
+     *  `null` des que la carte existait deja : le lot pose alors son point par
+     *  les boutons de la carte, comme avant. */
+    let saatWort = null;
 
     const postenLesen = () => page.evaluate((marke) => {
       const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
@@ -790,20 +1375,115 @@ export const GESTE = {
       };
     }, marke);
 
+    // ⓪ LA SEMENCE, quand la liste est vide : le PREMIER point d'un homme,
+    //    par la porte que la maison a posee pour cela. C'est ce point-la que
+    //    le geste de la fiche reprendra — rien d'autre n'est touche.
+    const vorbedingung = [];
+    if (!karte.da) {
+      // ============================================================
+      //  23.09.2026 — ON NE SEME PLUS SANS AVOIR VU LA PORTE DE RETOUR.
+      //
+      //  Le chemin de la carte deja notee CONSTATE sa porte avant de poser
+      //  quoi que ce soit : il clique « ✎ Bearbeiten » d abord, et rend
+      //  BLOCKED si le lien manque. Le chemin de la SEMENCE ne constatait
+      //  rien du tout — et les deux portes ne sont pas gardees pareil : le
+      //  bloc `.ma-ohne-note` s ouvre pour n importe quel profil qui voit
+      //  l ecran, tandis que « ✎ Bearbeiten » ne nait que sous
+      //  `darfNoteKorrigieren(drole)`. Un profil sans ce droit pouvait donc
+      //  semer le PREMIER point de la note d un homme reel et n avoir
+      //  ensuite AUCUN geste pour le retirer : le rapport le disait, mais le
+      //  point restait — sur un homme de la campagne, pas sur un objet du lot.
+      //
+      //  Quand aucune carte de la section ne montre « ✎ Bearbeiten », rien ne
+      //  prouve que ce profil sache reprendre : on ne seme pas, et le verdict
+      //  nomme la porte manquante (ordre du 13.09 ; regle « aucun geste sans
+      //  porte de retour constatee AVANT »).
+      // ============================================================
+      if (!karte.korrekturTor) {
+        return { statut: "BLOCKED", lu: { karte, rueckstand: "aucun : rien n'a ete pose sur la note de personne" },
+          grund: "la porte de retour n'est visible NULLE PART dans NOTEN-ÜBERSICHT : aucune carte ne porte « ✎ Bearbeiten » (NotenPosten, rendu sous `darfNoteKorrigieren(drole)`), et le bloc du premier point (.ma-ohne-note) s'ouvre pour tout le monde sans rien prouver. Semer le PREMIER point d'un Mitarbeiter de la campagne sans savoir le retirer laisserait un malus sur la note interne d'un homme reel. Precondition a fabriquer par le pupitre : au moins un Mitarbeiter DEJA note (sa carte rendra « ✎ Bearbeiten » et prouvera le droit), ou le droit de correction rendu a ce profil" };
+      }
+      const gewaehlt = await page.evaluate(() => {
+        const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+        const tor = document.querySelector(".ma-ohne-note");
+        const sel = tor && tor.querySelector("select");
+        const opt = sel && [...sel.options].find((o) => o.value);
+        if (!opt) return { ok: false, grund: "le selecteur « Mitarbeiter auswählen … » de la porte du premier point est vide" };
+        sel.scrollIntoView({ block: "center", behavior: "instant" });
+        Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value").set.call(sel, opt.value);
+        sel.dispatchEvent(new Event("change", { bubbles: true }));
+        return { ok: true, name: n(opt.text) };
+      });
+      if (!gewaehlt.ok) {
+        return { statut: "BLOCKED", lu: { karte, gewaehlt }, grund: `le point a reprendre ne peut pas etre seme : ${gewaehlt.grund}` };
+      }
+      await warten(600);
+      const ws = await toastWache(page);
+      const saat = await page.evaluate(() => {
+        const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+        const tor = document.querySelector(".ma-ohne-note");
+        const b = tor && [...tor.querySelectorAll(".kf-lt-akt.st-akt button")]
+          .filter((x) => !x.disabled && x.getBoundingClientRect().width > 0)[0];
+        if (!b) return { ok: false, grund: "les boutons de notation de la porte restent fermes alors qu'un Mitarbeiter est choisi (`disabled={!ersterMa}`)" };
+        const wort = n(b.innerText);
+        b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
+        return { ok: true, wort };
+      });
+      if (!saat.ok) {
+        return { statut: "BLOCKED", lu: { karte, gewaehlt, saat }, grund: `le point a reprendre ne peut pas etre seme : ${saat.grund}` };
+      }
+      marke = gewaehlt.name;
+      saatWort = saat.wort;
+      // La carte de l'homme doit APPARAITRE : c'est la preuve que le point est
+      // ecrit, et c'est elle qui porte la porte de correction.
+      const kam = await wirkungAbwarten(page, { marke: ws, lesen: postenLesen, erfuellt: (x) => x.da });
+      if (!kam.ok) {
+        return { statut: kam.refus ? "BLOCKED" : "FAIL",
+          lu: { mitarbeiter: marke, saat, toasts: kam.toasts,
+            rueckstand: `⚠ un point « ${saatWort} » a PEUT-ETRE ete pose sur la note INTERNE de ${marke} sans que sa carte apparaisse — a verifier au pupitre dans NOTEN-ÜBERSICHT › ✎ Bearbeiten` },
+          grund: `le premier point pose par la porte « ☆ Noch keine Bewertungen. » ne fait pas apparaitre la carte de ${marke} (${kam.wartete_s} s) · ${wirkungWort(kam)}` };
+      }
+      vorbedingung.push(`premier point « ${saatWort} » seme sur ${marke} par la porte S75 (.ma-ohne-note) — c'est LUI que le geste reprend`);
+    }
+
+    /** Ce que le pupitre doit savoir quand on sort AVANT d'avoir pu reprendre
+     *  le point seme : la porte de retour n'est visible qu'une fois l'homme
+     *  note, on ne peut donc pas la verifier avant de semer — mais on ne se
+     *  tait jamais sur ce qui reste.
+     *
+     *  23.09.2026 — IL ETAIT DECLARE APRES LA PREMIERE SORTIE QUI EN AVAIT
+     *  BESOIN. Le `return` de « la carte a disparu » juste dessous ne portait
+     *  aucun `rueckstand` : quand le lot venait de SEMER un point sur un homme
+     *  reel et que sa carte s evanouissait, le rapport se taisait sur le point
+     *  reste. Le mot est desormais disponible AVANT cette sortie. */
+    const saatRueckstand = () => (saatWort
+      ? `⚠ LE POINT SEME « ${saatWort} » EST RESTE sur la note INTERNE de ${marke} — a reprendre au pupitre dans NOTEN-ÜBERSICHT › ✎ Bearbeiten › ↺ Zurücknehmen`
+      : "aucun : le lot n'a rien seme");
+
     // ① Ouvrir la liste des points telle qu'elle est AVANT le geste.
     let avant = await postenLesen();
-    if (!avant.da) return { statut: "FAIL", lu: { marke }, grund: "la carte du Mitarbeiter a disparu entre la reconnaissance et la lecture" };
+    if (!avant.da) {
+      return { statut: "FAIL", lu: { marke, rueckstand: saatRueckstand() },
+        grund: "la carte du Mitarbeiter a disparu entre la reconnaissance et la lecture" };
+    }
     if (!avant.offen) {
       const r = await knopfInKarte(page, { karteSel: ".st-liste .kf-item", marke, wort: "Bearbeiten", btnSel: ".noten-posten .linkbtn" });
       if (!r.ok) {
-        return { statut: "BLOCKED", lu: { marke, avant, clic: r },
+        return { statut: "BLOCKED", lu: { marke, avant, clic: r, rueckstand: saatRueckstand() },
           grund: `la carte de ${marke} n'offre pas « ✎ Bearbeiten » (NotenPosten) : darfNoteKorrigieren refuse ce profil, ou la carte ne porte aucun evenement de note (${r.grund})` };
       }
       const auf = await bis(postenLesen, (x) => x.da && x.offen, 10);
-      if (!auf.ok) return { statut: "FAIL", lu: auf.lu, grund: "« ✎ Bearbeiten » ne deplie aucune ligne de points (.noten-posten-z)" };
+      if (!auf.ok) {
+        return { statut: "FAIL", lu: { ...auf.lu, rueckstand: saatRueckstand() },
+          grund: "« ✎ Bearbeiten » ne deplie aucune ligne de points (.noten-posten-z)" };
+      }
       avant = auf.lu;
     }
     const kopfVorher = avant.kopf_chips;
+    // LE COMPTE D'AVANT NOTRE POINT. Zero quand c'est nous qui avons seme le
+    // PREMIER point de cet homme : il n'etait alors meme pas dans la liste, et
+    // reprendre ce point-la l'y fait disparaitre a nouveau.
+    const vorherAnzahl = saatWort ? 0 : avant.anzahl;
 
     /** LA REPRISE DU POINT — le geste que la fiche nomme, et le seul chemin par
      *  lequel la note de l'homme revient ou elle etait.
@@ -815,8 +1495,18 @@ export const GESTE = {
      *  touche a rien et le dit (`noetig: false`). */
     const zuruecknehmen = async () => {
       const jetzt = await postenLesen();
-      if (!jetzt.da) return { ok: false, grund: `la carte de ${marke} a disparu de NOTEN-ÜBERSICHT`, lu: jetzt };
-      if (jetzt.anzahl <= avant.anzahl) {
+      if (!jetzt.da) {
+        // La carte QUITTE la liste des que l'homme ne porte plus aucun point
+        // (StellungnahmeBereich.jsx l.636, le filtre `n.gesamt != null`) :
+        // quand c'est a ZERO que le compte devait revenir, cette disparition
+        // EST le monde rendu tel quel, pas une carte perdue.
+        if (vorherAnzahl === 0) {
+          return { ok: true, noetig: false, lu: jetzt,
+            grund: "rien a reprendre : l'homme ne porte plus aucun poste et sa carte a quitte NOTEN-ÜBERSICHT" };
+        }
+        return { ok: false, grund: `la carte de ${marke} a disparu de NOTEN-ÜBERSICHT`, lu: jetzt };
+      }
+      if (jetzt.anzahl <= vorherAnzahl) {
         return { ok: true, noetig: false, grund: "rien a reprendre : le compte des postes est celui d'avant le geste", lu: jetzt };
       }
       const zeile = jetzt.letzte;
@@ -860,14 +1550,19 @@ export const GESTE = {
       }, { marke, zeile });
       if (!klick2.ok) return { ok: false, grund: klick2.grund, zeile, lu: jetzt };
 
+      const wr = await toastWache(page);
       const b = await frageBeantworten(page);
       if (!b.ok) return { ok: false, grund: `« Notenpunkt zurücknehmen? » : ${b.grund}`, zeile, boite: b.boite, lu: jetzt };
 
-      const zurueck = await bis(postenLesen, (x) => x.da && x.anzahl === avant.anzahl, 25);
+      // 17.09.2026 — 25 s jugeaient la file. `bewertungLoeschen` ecrit
+      // `state:notation` puis sa ligne de Verlauf ; le refus de la porte
+      // (« Ohne Begründung kann kein Notenpunkt zurückgenommen werden »,
+      // notation/logic.js:557) se cite au lieu d'etre lu comme un silence.
+      const zurueck = await wirkungAbwarten(page, { marke: wr, lesen: postenLesen,
+        erfuellt: (x) => (!x.da && vorherAnzahl === 0) || (x.da && x.anzahl === vorherAnzahl) });
       if (!zurueck.ok) {
-        const toast = await toastLesen(page);
-        return { ok: false, zeile, lu: zurueck.lu, toast,
-          grund: `le compte des postes de ${marke} ne revient pas a ${avant.anzahl} (25 s accordees)${toast ? ` — l'ecran dit : « ${toast} »` : ""}` };
+        return { ok: false, zeile, lu: zurueck.lu, toasts: zurueck.toasts, refus: zurueck.refus,
+          grund: `le compte des postes de ${marke} ne revient pas a ${vorherAnzahl} (${zurueck.wartete_s} s) · ${wirkungWort(zurueck)}` };
       }
       return { ok: true, noetig: true, zeile, lu: zurueck.lu, wartete_s: zurueck.wartete_s };
     };
@@ -881,24 +1576,32 @@ export const GESTE = {
       }
       return r.noetig === false
         ? `aucun : la carte de ${marke} ne porte aucun poste de plus qu'avant le geste`
-        : `aucun : le point pose sur ${marke} a ete repris et le compte est revenu a ${avant.anzahl}`;
+        : `aucun : le point pose sur ${marke} a ete repris et le compte est revenu a ${vorherAnzahl}`;
     };
 
     // ② Poser NOTRE point — le dernier bouton de notation de la carte.
-    const setzen = await page.evaluate((marke) => {
-      const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-      const k = [...document.querySelectorAll(".st-liste .kf-item")].find((x) => n((x.querySelector(".kf-item-t") || {}).innerText || "") === marke);
-      const b = k && [...k.querySelectorAll(".kf-lt-akt.st-akt button")].filter((x) => !x.disabled && x.getBoundingClientRect().width > 0)[0];
-      if (!b) return { ok: false, grund: "aucun bouton de notation (objektivAktionen) sur la carte" };
-      const wort = n(b.innerText);
-      b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
-      return { ok: true, wort };
-    }, marke);
+    //    Quand le lot a du SEMER le premier point de cet homme, ce point-la
+    //    EST deja le point a reprendre : on ne double pas la sanction.
+    const wp = saatWort ? null : await toastWache(page);
+    const setzen = saatWort
+      ? { ok: true, wort: saatWort, wie: "porte du premier point (.ma-ohne-note, S75)" }
+      : await page.evaluate((marke) => {
+        const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+        const k = [...document.querySelectorAll(".st-liste .kf-item")].find((x) => n((x.querySelector(".kf-item-t") || {}).innerText || "") === marke);
+        const b = k && [...k.querySelectorAll(".kf-lt-akt.st-akt button")].filter((x) => !x.disabled && x.getBoundingClientRect().width > 0)[0];
+        if (!b) return { ok: false, grund: "aucun bouton de notation (objektivAktionen) sur la carte" };
+        const wort = n(b.innerText);
+        b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
+        return { ok: true, wort };
+      }, marke);
     if (!setzen.ok) return { statut: "BLOCKED", lu: { marke, avant, setzen }, grund: `le point a reprendre ne peut pas etre pose : ${setzen.grund}` };
 
     // A PARTIR D'ICI, UN POINT PEUT EXISTER SUR LA NOTE D'UN HOMME REEL :
     // aucun chemin de sortie ne rend la main sans avoir tente la reprise.
-    const gesetzt = await bis(postenLesen, (x) => x.da && x.anzahl === avant.anzahl + 1, 25);
+    const gesetzt = saatWort
+      ? { ok: avant.anzahl === vorherAnzahl + 1, lu: avant, toasts: [], refus: null, wartete_s: 0 }
+      : await wirkungAbwarten(page, { marke: wp, lesen: postenLesen,
+        erfuellt: (x) => x.da && x.anzahl === vorherAnzahl + 1 });
     if (!gesetzt.ok) {
       // Un timeout de relecture ne prouve pas que rien n'a ete ecrit : on
       // tente la reprise avant de rendre le FAIL, et on laisse cinq secondes de
@@ -908,10 +1611,9 @@ export const GESTE = {
         await warten(5000);
         notfall = await zuruecknehmen();
       }
-      const toast = await toastLesen(page);
-      return { statut: "FAIL",
-        lu: { marke, avant, danach: gesetzt.lu, toast, ruecknahme: notfall, rueckstand: rueckstandWort(notfall) },
-        grund: `le point « ${setzen.wort} » ne se relit pas comme UN poste de plus dans la carte de ${marke} (${avant.anzahl} avant, ${gesetzt.lu && gesetzt.lu.anzahl} apres, 25 s accordees)${toast ? ` — l'ecran dit : « ${toast} »` : ""}` };
+      return { statut: gesetzt.refus ? "BLOCKED" : "FAIL",
+        lu: { marke, avant, danach: gesetzt.lu, toasts: gesetzt.toasts, ruecknahme: notfall, rueckstand: rueckstandWort(notfall) },
+        grund: `le point « ${setzen.wort} » ne se relit pas comme UN poste de plus dans la carte de ${marke} (${vorherAnzahl} avant, ${gesetzt.lu && gesetzt.lu.anzahl} apres, ${gesetzt.wartete_s} s) · ${wirkungWort(gesetzt)}` };
     }
     const neueZeile = gesetzt.lu.letzte;
 
@@ -924,7 +1626,7 @@ export const GESTE = {
       // mesure, et un PASS ici serait le verdict qui ne mesure rien.
       return { statut: "FAIL",
         lu: { marke, avant, gesetzt: gesetzt.lu, neueZeile, danach: ruecknahme.lu,
-          rueckstand: `aucun : le compte des postes de ${marke} est revenu a ${avant.anzahl} de lui-meme` },
+          rueckstand: `aucun : le compte des postes de ${marke} est revenu a ${vorherAnzahl} de lui-meme` },
         grund: "le point pose a quitte la carte AVANT que « ↺ Zurücknehmen » ne soit clique : la fonction de la fiche n'a pas ete jouee" };
     }
     if (!ruecknahme.ok) {
@@ -943,16 +1645,21 @@ export const GESTE = {
     return {
       statut: "PASS",
       lu: {
-        vorbedingung: `point « ${setzen.wort} » pose a l'ecran pour avoir quelque chose a reprendre`,
-        rueckstand: "aucun : le point pose a ete repris, le compte des postes est celui d'avant le geste",
+        vorbedingung: [...vorbedingung, `point « ${setzen.wort} » pose a l'ecran pour avoir quelque chose a reprendre`].join(" ; "),
+        rueckstand: saatWort
+          ? `aucun : le point seme a ete repris et ${marke} a quitte NOTEN-ÜBERSICHT — il ne porte aucun point de ce lot`
+          : "aucun : le point pose a ete repris, le compte des postes est celui d'avant le geste",
         mitarbeiter: marke,
-        posten_vorher: avant.anzahl,
+        gesaet: !!saatWort,
+        posten_vorher: vorherAnzahl,
         posten_nach_setzen: gesetzt.lu.anzahl,
-        posten_nach_ruecknahme: ruecknahme.lu.anzahl,
+        posten_nach_ruecknahme: ruecknahme.lu.da === false ? 0 : ruecknahme.lu.anzahl,
         zurueckgenommene_zeile: neueZeile,
         zweiter_versuch: !!ruecknahme.zweiterVersuch,
         note_chips_vorher: kopfVorher,
-        note_chips_nachher: ruecknahme.lu.kopf_chips,
+        // La carte peut avoir QUITTE la liste (l'homme ne porte plus rien) :
+        // on ne lit pas des pastilles sur une carte absente.
+        note_chips_nachher: (ruecknahme.lu && ruecknahme.lu.kopf_chips) || "carte partie (plus aucun poste)",
         wartete_s: ruecknahme.wartete_s,
       },
     };
@@ -1016,15 +1723,48 @@ export const GESTE = {
             genehmigenFrei: !!gen && !gen.disabled,
             belegKnopf: !!k.querySelector(".antrag-upload-pruefung .linkbtn"),
             belegZuOeffnen: /Vor der Entscheidung öffnen/i.test(n(k.innerText)),
+            // 23.09.2026 — LA MARQUE DU LOT SE RELIT ICI. `bearbeitungNotiz`
+            // est rendue « 📝 <texte> — <role> » dans une `.kf-item-g`
+            // (SonstigeAntraegeBereich.jsx, juste avant .antrag-timeline) :
+            // c'est le seul champ durable qu'un decideur ecrit sur la carte,
+            // et donc la seule facon de reconnaitre NOTRE accord d'hier.
+            notiz: [...k.querySelectorAll(".kf-item-g")].map((x) => n(x.innerText)).find((t) => t.startsWith("📝")) || null,
             texte: n(k.innerText).slice(0, 200),
           };
         });
     });
 
+    // La notice que la chefin ecrit AVANT d'accorder : c'est elle qui rend
+    // cette recette rejouable sur de l'argent (voir ⓪ juste dessous).
+    const notiz = `${MARKE} · BE-Lauf 07.10 — Vorschuss genehmigt zur Prüfung der Funktion.`;
+
     let alle = await kartenLesen();
     if (!alle.length) {
       return { statut: "BLOCKED", lu: { karten: 0 },
         grund: "aucune carte « Vorschuss » sur l'ecran Anträge au 07.10 : la fonction n'a rien a trancher. Un Vorschuss se depose sous le compte d'un Mitarbeiter (rz-ma-vorschuss) — hors de portee de la Geschaeftsfuehrung" };
+    }
+
+    // ⓪ 23.09.2026 — REJOUER NE CONSOMME PAS UN SECOND VORSCHUSS (lecon E).
+    //    Les deux soeurs du Kraftstoff ont recu ce garde-fou le 17.09 ; celle-ci
+    //    ne l'a jamais eu, alors qu'elle deplace PLUS d'argent : un Vorschuss
+    //    accorde fait naitre une `abzugFaelligkeit` et une coupe au salaire.
+    //    Chaque tour en accordait donc un de plus, pris au monde. On relit
+    //    desormais l'accord de ce lot et on rend PASS dessus.
+    const ausTourVorher = alle.find((k) => String(k.notiz || "").includes(MARKE)
+      && istWort(k.status, "genehmigt"));
+    if (ausTourVorher) {
+      return {
+        statut: "PASS",
+        lu: {
+          ausTourVorher: true,
+          vorbedingung: "aucune : l'accord de ce lot existait deja, pose a un tour precedent",
+          rueckstand: `l'accord « ${ausTourVorher.kopf} · ${ausTourVorher.stempel} » du lot reste « genehmigt » — il n'est PAS repose`,
+          karte: [ausTourVorher.kopf, ausTourVorher.betrag, ausTourVorher.stempel].filter(Boolean).join(" · "),
+          status_nachher: ausTourVorher.status,
+          betrag_chip: ausTourVorher.betrag,
+          notiz_relue: ausTourVorher.notiz,
+        },
+      };
     }
 
     // ① LE JUSTIFICATIF S'OUVRE AVANT LA DECISION. Sans ce clic, « ✓ Genehmigen »
@@ -1065,28 +1805,53 @@ export const GESTE = {
     //    identiques deja « genehmigt » avant le geste.
     const marke = [ziel.kopf, ziel.betrag, ziel.stempel].filter(Boolean);
     const gleiche = (k) => k.kopf === ziel.kopf && k.betrag === ziel.betrag && k.stempel === ziel.stempel;
-    const istGenehmigt = (k) => String(k.status || "").toLowerCase() === "genehmigt";
+    const istGenehmigt = (k) => istWort(k.status, "genehmigt");
     const genehmigtVorher = alle.filter((k) => gleiche(k) && istGenehmigt(k)).length;
     const vorher = ziel;
+
+    // La notice AVANT le geste : `wrap("genehmigt")` emporte l'etat `notiz` du
+    // composant dans `bearbeitungNotiz`, et la carte tranchee la relit en clair
+    // (« 📝 … »). Sans elle, le tour suivant ne reconnaitrait pas son propre
+    // accord et en poserait un second sur un autre homme.
+    const poseNotiz = await feldInKarte(page, { karteSel: ".kf-item", marke, feldSel: ".kf-lt-akt textarea.inp.ta", wert: notiz });
+    if (!poseNotiz.ok) {
+      return { statut: "FAIL", lu: { vorher, champ: poseNotiz },
+        grund: `le champ « Notiz (Dokumentation) » de la carte decidable est introuvable (${poseNotiz.grund}) : sans lui l'accord ne porterait aucune marque et le lot en reposerait un a chaque tour` };
+    }
+    await warten(300);
+
+    const wg = await toastWache(page);
     const r = await knopfInKarte(page, { karteSel: ".kf-item", marke, wort: "Genehmigen" });
     if (!r.ok) return { statut: "FAIL", lu: { vorher, clic: r }, grund: `le bouton « ✓ Genehmigen » manque sur la carte (${r.grund})` };
     const b = await frageBeantworten(page);
     if (!b.ok) return { statut: "FAIL", lu: { vorher, boite: b.boite }, grund: `« Diesen Antrag genehmigen? » : ${b.grund}` };
 
-    const nach = await bis(kartenLesen,
-      (l) => l.filter((k) => gleiche(k) && istGenehmigt(k)).length > genehmigtVorher, 30);
+    // Meme regle que partout depuis le 17.09 : on ecoute la porte pendant
+    // qu'on relit la carte, au lieu de chercher un toast mort apres 30 s.
+    const nach = await wirkungAbwarten(page, { marke: wg, lesen: kartenLesen,
+      // DEUX faits, pas un : le compte des cartes identiques « genehmigt »
+      // augmente, ET l'une d'elles relit la marque du lot dans sa notice. Le
+      // compte seul pouvait monter par la decision d'un autre profil qui
+      // travaille en meme temps sur le meme ecran.
+      erfuellt: (l) => l.filter((k) => gleiche(k) && istGenehmigt(k)).length > genehmigtVorher
+        && l.some((k) => gleiche(k) && istGenehmigt(k) && String(k.notiz || "").includes(MARKE)) });
     if (!nach.ok) {
-      const toast = await toastLesen(page);
-      return { statut: "FAIL", lu: { vorher, genehmigt_vorher: genehmigtVorher, danach: (nach.lu || []).filter(gleiche), toast },
-        grund: `le nombre de cartes « ${marke.join(" · ")} » au statut « genehmigt » n'a pas augmente (${genehmigtVorher} avant, autant apres, 30 s accordees)${toast ? ` — l'ecran dit : « ${toast} »` : ""}` };
+      return { statut: nach.refus ? "BLOCKED" : "FAIL",
+        lu: { vorher, genehmigt_vorher: genehmigtVorher, danach: (nach.lu || []).filter(gleiche), toasts: nach.toasts, refus: nach.refus },
+        grund: `le nombre de cartes « ${marke.join(" · ")} » au statut « genehmigt » n'a pas augmente (${genehmigtVorher} avant, autant apres, ${nach.wartete_s} s) · ${wirkungWort(nach)}` };
     }
     const karten = nach.lu.filter(gleiche);
-    const karte = karten.find(istGenehmigt) || karten[0];
+    const karte = karten.find((k) => istGenehmigt(k) && String(k.notiz || "").includes(MARKE))
+      || karten.find(istGenehmigt) || karten[0];
     return {
       statut: "PASS",
       lu: {
         vorbedingung: vorbedingung.join(" ; ") || "aucune : la demande etait ouverte et decidable",
-        rueckstand: "aucun : la recette n'a rien fabrique et n'a rouvert aucune decision",
+        // On ne dit plus « aucun » : l'accord RESTE dans le monde, il porte la
+        // marque du lot, et c'est lui que le tour suivant relira.
+        rueckstand: `l'accord « ${marke.join(" · ")} » reste « genehmigt », sa notice porte « ${MARKE} » — le tour suivant le RELIT au lieu d'en accorder un second. La recette n'a rouvert aucune decision`,
+        notiz_relue: karte.notiz,
+        marke_in_notiz: String(karte.notiz || "").includes(MARKE),
         karte: marke.join(" · "),
         status_vorher: vorher.status,
         status_nachher: karte.status,
@@ -1116,7 +1881,12 @@ export const GESTE = {
   //  Mitarbeiter (rz-ma-kraftstoff-anfrage).
   // ------------------------------------------------------------
   "chefin-fuel-annehmen": async (page, o, g) => {
-    const notiz = "BE-Lauf 07.10 — Freigabe zur Prüfung der Funktion, Betrag = Vorschlag.";
+    // 17.09.2026 — LA NOTICE PORTE LA MARQUE DU LOT, et c'est ce qui rend la
+    // recette REJOUABLE sur de l'argent : `bearbeitungNotiz` se relit en clair
+    // sur la carte tranchee (LeitstandAnfragen.jsx l.273, `.hint` « 📝 … »).
+    // Un second tour retrouve donc SA propre Freigabe au lieu d'en consommer
+    // une seconde sur une demande du monde (lecon E du 17.09).
+    const notiz = `${MARKE} · BE-Lauf 07.10 — Freigabe zur Prüfung der Funktion, Betrag = Vorschlag.`;
     const nav = await ecran(page, o, "PLANUNG", "Kraftstoff", 3000);
     if (!nav.ok) return { statut: "BLOCKED", lu: nav, grund: `ecran « Kraftstoff » (fuel) inatteignable : ${nav.grund}` };
     await page.evaluate(() => {
@@ -1145,12 +1915,49 @@ export const GESTE = {
           dateien: k.querySelectorAll(".kf-datei button.linkbtn").length,
           verrou: /Kein Schreibrecht/i.test(n(k.innerText)),
           betraege: n((k.querySelector(".kf-lt-betraege") || {}).innerText || ""),
+          // La notice de traitement, telle qu'elle se relit sur une carte
+          // tranchee : c'est elle qui porte la marque du lot.
+          notiz: [...k.querySelectorAll(".hint")].map((h) => n(h.innerText)).find((t) => t.startsWith("📝")) || null,
           texte: n(k.innerText).slice(0, 260),
         };
       });
     });
 
+    // La liste du Leitstand se charge a la demande : « aucune carte » sur un
+    // ecran pas encore rendu ferait rendre BLOCKED a tort (lecon C).
+    const bereitLesen = () => page.evaluate(() => ({
+      karten: document.querySelectorAll(".kf-item").length,
+      leer: /Keine Kraftstoff-Anfragen/i.test((document.body.innerText || "")),
+      laedt: !!document.querySelector(".kf-laden, .skel-lade"),
+    }));
+    await bis(bereitLesen, (x) => !x.laedt && (x.karten > 0 || x.leer), 40, 700);
+
     const alle = await anfragenLesen();
+
+    // ⓪ REJOUER NE CONSOMME PAS UNE SECONDE DEMANDE (lecon E, 17.09). Si le
+    //    lot a DEJA libere une Anfrage a un tour precedent, sa notice porte
+    //    la marque : on RELIT ce fait et on rend PASS dessus. Poser une
+    //    seconde Freigabe ferait naitre une seconde transaction, un second
+    //    Tankbeleg « fehlt » et peut-etre une Aufrechnung — de l'argent que
+    //    le sol du monde ne porte pas.
+    const ausTourVorher = alle.find((a) => String(a.notiz || "").includes(MARKE)
+      && istWort(a.status, "angenommen"));
+    if (ausTourVorher) {
+      return {
+        statut: "PASS",
+        lu: {
+          ausTourVorher: true,
+          vorbedingung: "aucune : la Freigabe de ce lot existait deja, posee a un tour precedent",
+          rueckstand: `la Freigabe « ${ausTourVorher.name} · ${ausTourVorher.stempel} » du lot reste « angenommen » — elle n'est PAS reposee`,
+          anfrage: ausTourVorher.name,
+          schicht: ausTourVorher.schicht,
+          status_nachher: ausTourVorher.status,
+          betrag_am_schirm: ausTourVorher.betraege,
+          notiz_relue: ausTourVorher.notiz,
+        },
+      };
+    }
+
     const offene = alle.filter((a) => a.offen);
     if (!offene.length) {
       const verrou = alle.some((a) => a.verrou);
@@ -1163,8 +1970,15 @@ export const GESTE = {
       };
     }
 
-    // Une Anfrage d'OCTOBRE de preference : `monatsTor` refuse une Freigabe
-    // sur un mois clos, et septembre l'est au 07.10.
+    // Le mois de la Schicht commande : `monatsTor` refuse une Freigabe sur un
+    // mois clos (c'est un BORD de la fiche, pas un defaut). On note les mois
+    // presents parmi les demandes ouvertes — si la porte refuse, le motif dira
+    // quels mois etaient disponibles, et le pupitre saura lequel rouvrir.
+    const monatVon = (a) => {
+      const m = /(\d{2})\.(\d{4})/.exec(`${a.schicht} ${a.texte}`);
+      return m ? `${m[2]}-${m[1]}` : null;
+    };
+    const monate = [...new Set(offene.map(monatVon).filter(Boolean))];
     const ziel = offene.find((a) => /\.10\./.test(a.schicht) || /\.10\./.test(a.texte)) || offene[0];
     const marke = [ziel.name, ziel.stempel].filter(Boolean);
     const gleiche = (a) => marke.every((t) => a.texte.includes(t) || a.name === t || a.stempel === t);
@@ -1210,27 +2024,66 @@ export const GESTE = {
     if (!pose.ok) return { statut: "FAIL", lu: { vorher, champ: pose }, grund: `le champ « Bearbeitungs-Notiz (Pflicht) » ne s'est pas ouvert : ${pose.grund}` };
     await warten(400);
 
+    const wf = await toastWache(page);
     const r2 = await knopfInKarte(page, { karteSel: ".kf-item", marke, wort: "Annehmen", btnSel: ".kf-lt-form .bst-ok" });
     if (!r2.ok) return { statut: "FAIL", lu: { vorher, clic: r2 }, grund: `le bouton « ✓ Annehmen & senden » du formulaire est introuvable ou ferme (${r2.grund})` };
     const b = await frageBeantworten(page);
     if (!b.ok) return { statut: "FAIL", lu: { vorher, boite: b.boite }, grund: `« Anfrage freigeben? » : ${b.grund}` };
 
     // ③ RELECTURE : la pastille passe a « angenommen » et le montant libere
-    //    se lit en clair sous « Freigegeben » (l'ecriture journalise avant de
-    //    rendre la main — REZEPTE §7.14 : jusqu'a 45 s).
+    //    se lit en clair sous « Freigegeben ».
+    //
+    //    17.09.2026 — LES 45 s NE DISAIENT PAS CE QUI S'ETAIT PASSE. `annehmen`
+    //    (kraftstoff/repository.js l.962-1000) passe par `monatsTor` : sur un
+    //    mois CLOS elle leve « Monat 20xx-xx ist abgeschlossen … », le
+    //    composant la met en toast « err » (l.127) et RIEN n'est ecrit. Le lot
+    //    lisait ce toast APRES 45 s, quand il n'existait plus (il vit 2,6 s) :
+    //    le rouge accusait l'ecran d'un refus que la porte avait prononce tout
+    //    haut. On ecoute donc la porte en meme temps qu'on relit la carte.
+    //
+    //    23.09.2026 — LE PASS AFFIRMAIT UNE NOTICE QU IL N AVAIT PAS LUE.
+    //    Le predicat ne demandait que la pastille ; `marke_in_notiz` etait
+    //    CALCULE puis jamais oppose, et le `rueckstand` ecrivait pourtant
+    //    « sa notice porte BE-GF2 — le tour suivant la RELIT ». Or c est cette
+    //    notice, et elle seule, qui empeche le tour suivant de consommer une
+    //    SECONDE Anfrage du monde : `ausTourVorher` EXIGE `notiz.includes
+    //    (MARKE)`. Sans elle, le prochain lauf libere une seconde transaction,
+    //    un second Tankbeleg « fehlt » et une Aufrechnung possible — l argent
+    //    que l en-tete de ce geste jure de ne pas depenser. La marque entre
+    //    donc DANS le predicat, comme chez la soeur `chefin-fuel-ablehnen`
+    //    (`motif.includes(grund.slice(0, 24))`) et chez `chefin-vorschuss`.
     const betragZahl = Number(String(betragLu).replace(",", "."));
-    const nach = await bis(anfragenLesen,
-      (l) => l.some((a) => gleiche(a) && String(a.status || "").toLowerCase() === "angenommen"), 45);
+    const istUnsere = (a) => gleiche(a) && istWort(a.status, "angenommen")
+      && String(a.notiz || "").includes(MARKE);
+    const nach = await wirkungAbwarten(page, { marke: wf, lesen: anfragenLesen,
+      erfuellt: (l) => l.some(istUnsere) });
     if (!nach.ok) {
-      const toast = await toastLesen(page);
-      return { statut: "FAIL", lu: { vorher, danach: (nach.lu || []).filter(gleiche), toast },
-        grund: `la carte ne relit pas la pastille « angenommen » (45 s accordees)${toast ? ` — l'ecran dit : « ${toast} »` : ""}` };
+      // LA FREIGABE EST-ELLE PARTIE SANS SA NOTICE ? C est le cas le plus
+      // dangereux : l argent EST sorti, et le tour suivant ne reconnaitra pas
+      // son propre depot. On le nomme, on ne le confond pas avec un silence.
+      const ohneNotiz = (nach.lu || []).find((a) => gleiche(a) && istWort(a.status, "angenommen"));
+      if (ohneNotiz) {
+        return { statut: "FAIL",
+          lu: { vorher, danach: (nach.lu || []).filter(gleiche), toasts: nach.toasts,
+            notiz_relue: ohneNotiz.notiz,
+            rueckstand: `⚠ LA FREIGABE « ${ohneNotiz.name} · ${ohneNotiz.stempel} » EST POSEE (pastille « ${ohneNotiz.status} », ${ohneNotiz.betraege}) MAIS SA NOTICE NE PORTE PAS « ${MARKE} » : le prochain lauf ne la reconnaitra pas et liberera une SECONDE Anfrage. A reparer au pupitre dans PLANUNG > Kraftstoff, onglet « ⛽ Anfragen », en portant la marque du lot dans la Bearbeitungs-Notiz de cette carte — ou en notant la carte comme deja traitee par ce lot` },
+          grund: `la Freigabe est bien relue « ${ohneNotiz.status} », mais la Bearbeitungs-Notiz ne relit pas « ${MARKE} » (elle dit « ${ohneNotiz.notiz || "rien"} ») : le seul garde-fou qui empeche ce lot de depenser une seconde fois n'est pas en place (${nach.wartete_s} s) · ${wirkungWort(nach)}` };
+      }
+      const monat = nach.refus && /abgeschlossen|abgerechnet|gesperrt/i.test(nach.refus);
+      return { statut: nach.refus ? "BLOCKED" : "FAIL",
+        lu: { vorher, danach: (nach.lu || []).filter(gleiche), toasts: nach.toasts, refus: nach.refus,
+          monat_der_anfrage: monatVon(ziel), monate_der_offenen: monate },
+        grund: `la carte ne relit pas la pastille « angenommen » (${nach.wartete_s} s) · ${wirkungWort(nach)}`
+          + (monat
+            ? ". C'est un BORD de la fiche, pas un defaut : « le mois de la Schicht ne doit pas etre clos (monatsTor) ». Le mois 2026-10 a ete ferme le 17.09 par une autre recette, sans pouvoir etre rouvert — la reouverture est en DEUX temps et la chefin en a le droit (roles.js, chercher `monat_wieder_oeffnen` ; MonatsAbschluss.jsx, chercher « Monat wieder öffnen » : un linkbtn, puis un motif OBLIGATOIRE et le bouton « Öffnen »). Geste a jouer au pupitre avant de rejouer ce lot"
+            : "") };
     }
-    const karte = nach.lu.find((a) => gleiche(a));
+    const karte = nach.lu.find(istUnsere) || nach.lu.find((a) => gleiche(a));
     return {
       statut: "PASS",
       lu: {
         vorbedingung: "aucune : l'Anfrage etait « eingereicht »",
+        rueckstand: `la Freigabe « ${karte.name} · ${karte.stempel} » reste posee, sa notice porte « ${MARKE} » — le tour suivant la RELIT au lieu d'en poser une seconde`,
         anfrage: karte.name,
         schicht: karte.schicht,
         status_vorher: vorher.status,
@@ -1238,7 +2091,13 @@ export const GESTE = {
         betrag_freigegeben: betragLu,
         betrag_am_schirm: karte.betraege,
         betrag_relu: Number.isFinite(betragZahl) ? hatBetrag(karte.betraege, betragZahl) : null,
-        notiz_relue: karte.texte.includes(notiz.slice(0, 20)),
+        // La notice se relit dans SON element (`.hint` « 📝 … ») et non dans
+        // un texte de carte tronque a 260 signes : un format qui ne colle pas
+        // se lirait comme une absence.
+        notiz_relue: karte.notiz,
+        // Oppose, et plus seulement calcule : le PASS ci-dessus ne sort que si
+        // le predicat a relu cette marque sur la carte.
+        marke_in_notiz: String(karte.notiz || "").includes(MARKE),
         wartete_s: nach.wartete_s,
       },
     };
@@ -1248,13 +2107,19 @@ export const GESTE = {
   //  S46 · Kraftstoff › Anfrage ablehnen.
   //
   //  Meme droit que la Freigabe ; le motif est OBLIGATOIRE et le Mitarbeiter
-  //  le recoit. Contrairement a l acceptation, un refus ne deplace AUCUN
-  //  argent : quand plus aucune demande n est ouverte, la recette rouvre donc
-  //  un refus deja pose (« ↩ Entscheidung zurücknehmen », motif obligatoire)
-  //  et le repose avec son propre motif. L Anfrage finit « abgelehnt » comme
-  //  elle l etait, et le sol du monde compte toujours zero euro dessus. Ce
-  //  chemin est le DERNIER : il ne sert que si plus aucune demande ne porte son
-  //  bouton de refus.
+  //  le recoit.
+  //
+  //  17.09.2026 — LE CHEMIN DE SECOURS A ETE RETIRE, ET C EST UNE REGLE, PAS
+  //  UN RENONCEMENT. Jusqu ici, faute de demande ouverte, la recette ROUVRAIT
+  //  un refus deja pose du MONDE (« ↩ Entscheidung zurücknehmen ») pour le
+  //  reposer ensuite avec son propre motif, en se payant d un « l Anfrage
+  //  finit abgelehnt comme elle l etait ». C est exactement ce que l ordre du
+  //  13.09 interdit : rouvrir, ecraser ou defaire ne se joue que sur un objet
+  //  que la recette a FABRIQUE. Et la remise en place n etait garantie sur
+  //  AUCUN chemin de FAIL — une reouverture reussie suivie d un refus qui
+  //  echoue laisse dans le monde une demande « eingereicht » dont le refus
+  //  prononce sur un homme reel a disparu, avec son motif. Sans demande
+  //  ouverte, le verdict est BLOCKED et nomme sa precondition.
   //
   //  UN BOUTON FERME N EST PAS UN BOUTON ABSENT. `.bst-nein` porte
   //  `disabled={!dateiGeprueft}` (LeitstandAnfragen.jsx l.346) : une Anfrage
@@ -1266,7 +2131,9 @@ export const GESTE = {
   //  fermee et jetait la recette dans la reouverture d un refus du monde.
   // ------------------------------------------------------------
   "chefin-fuel-ablehnen": async (page, o, g) => {
-    const grund = "BE-Lauf 07.10 — nicht erstattungsfähig: keine Schicht rechtfertigt diese Fahrt.";
+    // Le motif porte la marque du lot : c'est lui qui rend la recette
+    // rejouable (il se relit en clair dans `.kf-abl`, l.275 du composant).
+    const grund = `${MARKE} · BE-Lauf 07.10 — nicht erstattungsfähig: keine Schicht rechtfertigt diese Fahrt.`;
     const nav = await ecran(page, o, "PLANUNG", "Kraftstoff", 3000);
     if (!nav.ok) return { statut: "BLOCKED", lu: nav, grund: `ecran « Kraftstoff » (fuel) inatteignable : ${nav.grund}` };
     await page.evaluate(() => {
@@ -1303,39 +2170,48 @@ export const GESTE = {
       });
     });
 
+    // Meme patience que chez la soeur : « aucune carte » ne se conclut pas sur
+    // un ecran encore en train de se peupler (lecon C).
+    await bis(() => page.evaluate(() => ({
+      karten: document.querySelectorAll(".kf-item").length,
+      leer: /Keine Kraftstoff-Anfragen/i.test((document.body.innerText || "")),
+      laedt: !!document.querySelector(".kf-laden, .skel-lade"),
+    })), (x) => !x.laedt && (x.karten > 0 || x.leer), 40, 700);
+
     const alle = await lesen();
     if (!alle.length) return { statut: "BLOCKED", lu: { karten: 0 }, grund: "l'onglet « ⛽ Anfragen » du Leitstand ne rend aucune carte (.kf-item)" };
 
+    // ⓪ REJOUER NE REFUSE PAS UNE SECONDE DEMANDE (lecon E, 17.09). Le motif
+    //    du refus se relit en clair sur la carte (`.kf-abl`, LeitstandAnfragen
+    //    .jsx l.275) : s'il porte la marque du lot, c'est NOTRE refus d'hier.
+    //    On le RELIT et on rend PASS dessus — refuser une seconde demande du
+    //    monde serait poser un fait de plus a chaque tour.
     const vorbedingung = [];
-    let ziel = alle.find((a) => a.offen);
+    const ausTourVorher = alle.find((a) => String(a.motif || "").includes(MARKE)
+      && istWort(a.status, "abgelehnt"));
+    if (ausTourVorher) {
+      return {
+        statut: "PASS",
+        lu: {
+          ausTourVorher: true,
+          vorbedingung: "aucune : le refus de ce lot existait deja, pose a un tour precedent",
+          rueckstand: `le refus « ${ausTourVorher.name} · ${ausTourVorher.stempel} » du lot reste pose — il n'est PAS repose`,
+          anfrage: ausTourVorher.name,
+          schicht: ausTourVorher.schicht,
+          status_nachher: ausTourVorher.status,
+          motif_relu: ausTourVorher.motif,
+        },
+      };
+    }
 
+    const ziel = alle.find((a) => a.offen);
     if (!ziel) {
-      // On prefere un refus d'OCTOBRE : `monatsTor` refuse la reouverture sur
-      // un mois clos, et septembre l'est au 07.10.
-      const kandidaten = alle.filter((a) => a.abgelehnt && a.rueckweg);
-      const refus = kandidaten.find((a) => /\.10\./.test(a.schicht) || /\.10\./.test(a.texte)) || kandidaten[0];
-      if (!refus) {
-        return { statut: "BLOCKED", lu: { karten: alle.length, statuts: alle.map((a) => a.status).slice(0, 20), verrou: alle.some((a) => a.verrou) },
-          grund: "aucune Anfrage « eingereicht », et aucun refus ne porte « ↩ Entscheidung zurücknehmen » : le geste n'a rien a refuser. Precondition a fabriquer par le pupitre : une Anfrage deposee sous un compte Mitarbeiter (rz-ma-kraftstoff-anfrage)" };
-      }
-      const marke0 = [refus.name, refus.stempel].filter(Boolean);
-      const gleich0 = (a) => marke0.every((t) => a.name === t || a.stempel === t || a.texte.includes(t));
-      const r = await knopfInKarte(page, { karteSel: ".kf-item", marke: marke0, wort: "Entscheidung zurücknehmen" });
-      if (!r.ok) return { statut: "BLOCKED", lu: { refus, clic: r }, grund: `la porte de retour du refus est fermee (${r.grund})` };
-      await warten(500);
-      const pose = await feldInKarte(page, { karteSel: ".kf-item", marke: marke0, feldSel: ".kf-lt-form textarea", wert: "BE-Lauf 07.10 — Anfrage zur erneuten Entscheidung geöffnet." });
-      if (!pose.ok) return { statut: "FAIL", lu: { refus, champ: pose }, grund: `le champ « Grund (Pflicht) » de la reouverture ne s'est pas ouvert : ${pose.grund}` };
-      await warten(400);
-      const r2 = await knopfInKarte(page, { karteSel: ".kf-item", marke: marke0, wort: "Wieder öffnen", btnSel: ".kf-lt-form button" });
-      if (!r2.ok) return { statut: "FAIL", lu: { refus, clic: r2 }, grund: `le bouton « ↩ Wieder öffnen » reste ferme alors que le motif est saisi (${r2.grund})` };
-      const auf = await bis(lesen, (l) => l.some((a) => gleich0(a) && a.offen), 30);
-      if (!auf.ok) {
-        const toast = await toastLesen(page);
-        return { statut: "BLOCKED", lu: { refus, danach: (auf.lu || []).filter(gleich0), toast },
-          grund: `l'Anfrage ne revient pas a « eingereicht » apres la reouverture (30 s)${toast ? ` — l'ecran dit : « ${toast} » (mois clos ?)` : ""}` };
-      }
-      ziel = auf.lu.find((a) => gleich0(a) && a.offen);
-      vorbedingung.push("refus deja pose rouvert a l'ecran (motif obligatoire) — geste sans effet sur l'argent");
+      return { statut: "BLOCKED",
+        lu: { karten: alle.length, statuts: alle.map((a) => a.status).slice(0, 20),
+          verrou: alle.some((a) => a.verrou), abgelehnte_mit_rueckweg: alle.filter((a) => a.abgelehnt && a.rueckweg).length },
+        grund: alle.some((a) => a.verrou)
+          ? "les cartes portent « 🔒 Kein Schreibrecht „Kraftstoff“ » : le domaine kraftstoff a ete retire a ce compte au tableau des Schreibrechte"
+          : "aucune Anfrage « eingereicht » sur l'ecran Kraftstoff au 07.10 : le geste n'a rien a refuser. Le lot NE ROUVRE PAS un refus du monde pour s'en fabriquer un — rouvrir efface un refus prononce sur un homme reel, avec son motif, et aucun chemin de FAIL ne garantit qu'il sera repose (ordre du 13.09). Precondition a fabriquer par le pupitre : une Anfrage deposee sous un compte Mitarbeiter (rz-ma-kraftstoff-anfrage)" };
     }
 
     const marke = [ziel.name, ziel.stempel].filter(Boolean);
@@ -1379,6 +2255,7 @@ export const GESTE = {
     const pose = await feldInKarte(page, { karteSel: ".kf-item", marke, feldSel: ".kf-lt-form textarea", wert: grund });
     if (!pose.ok) return { statut: "FAIL", lu: { vorher, champ: pose }, grund: `le champ « Ablehnungsgrund (Pflicht) » ne s'est pas ouvert : ${pose.grund}` };
     await warten(400);
+    const wa = await toastWache(page);
     const r2 = await knopfInKarte(page, { karteSel: ".kf-item", marke, wort: "Ablehnen", btnSel: ".kf-lt-form .bst-nein" });
     if (!r2.ok) return { statut: "FAIL", lu: { vorher, clic: r2 }, grund: `le bouton « ✕ Ablehnen » du formulaire est introuvable ou ferme (${r2.grund})` };
     const b = await frageBeantworten(page);
@@ -1386,20 +2263,31 @@ export const GESTE = {
 
     // RELECTURE : la pastille dit « abgelehnt » ET la carte porte le motif
     // (`.kf-abl`) — un statut se lit dans sa pastille, jamais dans un bouton.
-    const nach = await bis(lesen,
-      (l) => l.some((a) => gleiche(a)
-        && String(a.status || "").toLowerCase() === "abgelehnt"
-        && String(a.motif || "").includes(grund.slice(0, 24))), 45);
+    // 17.09.2026 — comme la Freigabe, `ablehnen` passe par `monatsTor` : sur
+    // un mois clos la porte refuse, le toast le dit, et 45 s de silence
+    // n'etaient pas un silence de l'app mais une guette absente.
+    const nach = await wirkungAbwarten(page, { marke: wa, lesen,
+      erfuellt: (l) => l.some((a) => gleiche(a)
+        && istWort(a.status, "abgelehnt")
+        && String(a.motif || "").includes(grund.slice(0, 24))) });
     if (!nach.ok) {
-      const toast = await toastLesen(page);
-      return { statut: "FAIL", lu: { vorher, danach: (nach.lu || []).filter(gleiche), toast },
-        grund: `la carte ne relit pas le refus avec son motif (45 s accordees)${toast ? ` — l'ecran dit : « ${toast} »` : ""}` };
+      const monat = nach.refus && /abgeschlossen|abgerechnet|gesperrt/i.test(nach.refus);
+      return { statut: nach.refus ? "BLOCKED" : "FAIL",
+        lu: { vorher, danach: (nach.lu || []).filter(gleiche), toasts: nach.toasts, refus: nach.refus },
+        grund: `la carte ne relit pas le refus avec son motif (${nach.wartete_s} s) · ${wirkungWort(nach)}`
+          + (monat
+            ? ". C'est un BORD de la fiche (« Mois clos → refusee par monatsTor comme l'acceptation »), pas un defaut : le mois 2026-10 a ete ferme le 17.09 par une autre recette. Reouverture au pupitre, en deux temps, par la chefin (MonatsAbschluss.jsx, chercher « Monat wieder öffnen »)"
+            : "") };
     }
-    const karte = nach.lu.find((a) => gleiche(a));
+    // La carte RELUE est celle que le predicat a validee — statut ET motif —,
+    // pas la premiere qui porte le nom : le `rueckstand` affirme ce motif.
+    const karte = nach.lu.find((a) => gleiche(a) && istWort(a.status, "abgelehnt")
+      && String(a.motif || "").includes(grund.slice(0, 24))) || nach.lu.find((a) => gleiche(a));
     return {
       statut: "PASS",
       lu: {
         vorbedingung: vorbedingung.join(" ; ") || "aucune : l'Anfrage etait « eingereicht »",
+        rueckstand: `le refus « ${karte.name} · ${karte.stempel} » reste pose, son motif porte « ${MARKE} » — le tour suivant le RELIT au lieu d'en poser un second`,
         anfrage: karte.name,
         schicht: karte.schicht,
         status_vorher: vorher.status,
@@ -1421,9 +2309,16 @@ export const GESTE = {
   //
   //  La reprise n est offerte que sur une decision HUMAINE (freigegeben /
   //  abgelehnt) : ⊘ hinfällig et ⊘ entfallen ne sont la decision de personne.
-  //  Quand rien n est tranche, on tranche d abord « ✕ Ablehnen — Schicht
-  //  bleibt » : ce cote-la ne sort AUCUN homme de ses Schichten, donc ne
-  //  touche ni le plan ni la paie que l oracle attend.
+  //
+  //  23.09.2026 — ET ELLE NE SE JOUE QUE SUR LA DECISION DU LOT. La recette
+  //  tranche d abord elle-meme, du cote « ✕ Ablehnen — Schicht bleibt » (ce
+  //  cote-la ne sort AUCUN homme de ses Schichten : ni le plan ni la paie que
+  //  l oracle attend ne bougent), avec un motif qui porte la marque du lot —
+  //  puis elle reprend CETTE decision-la. Elle ne touche jamais une decision
+  //  trouvee dans le monde : la reprise EFFACE le motif et le nom du decideur
+  //  (`grund`, `entschiedenVon`, `entschiedenAm` remis a null) et rien ne les
+  //  repose. Sans demande ouverte a trancher : BLOCKED, qui nomme sa
+  //  precondition.
   // ------------------------------------------------------------
   "chefin-einsatzfreigabe-zurueck": async (page, o, g) => {
     const nav = await ecran(page, o, "KOMMUNIKATION", "Abwesenheiten", 3000);
@@ -1433,7 +2328,15 @@ export const GESTE = {
       const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
       const sec = [...document.querySelectorAll("section.sec")]
         .find((s) => /EINSATZ FREIGEBEN/i.test(n(((s.querySelector(".sec-t") || {}).innerText) || "")));
-      if (!sec) return { da: false, sektionen: [...document.querySelectorAll("section.sec .sec-t")].map((x) => n(x.innerText)).slice(0, 10) };
+      if (!sec) {
+        return { da: false,
+          // Lecon C : une section portee par un morceau a la demande n existe
+          // pas encore juste apres la navigation — un squelette tient sa
+          // place. On dit ce qu on VOIT, pour que le motif ne confonde pas
+          // « pas encore rendu » et « pas rendu ».
+          skelett: !!document.querySelector(".skel-lade, .skel"),
+          sektionen: [...document.querySelectorAll("section.sec .sec-t")].map((x) => n(x.innerText)).slice(0, 10) };
+      }
       const offen = [...sec.querySelectorAll(".kf-item.orange")].map((k) => ({
         texte: n(k.innerText).slice(0, 220),
         kannEntscheiden: !!k.querySelector(".fakt .bst-nein"),
@@ -1445,43 +2348,101 @@ export const GESTE = {
       return { da: true, titel: n(((sec.querySelector(".sec-t") || {}).innerText) || ""), offen, entschieden };
     });
 
-    let lu = await lesen();
+    // 17.09.2026 — ON ATTEND LA SECTION AVANT DE JURER QU'ELLE MANQUE (lecon C) :
+    // jusqu'a 40 s, et le motif dit si le squelette de chargement est encore la.
+    const erst = await bis(lesen, (x) => x.da, 40, 800);
+    let lu = erst.lu;
     if (!lu.da) {
       return { statut: "BLOCKED", lu,
-        grund: "la section « EINSATZ FREIGEBEN — GENEHMIGTER URLAUB TRIFFT GEPLANTE SCHICHT » n'est pas rendue : `EinsatzFreigaben` ne s'affiche QUE s'il existe au moins une Freigabe (offene ou entschiedene). Precondition a fabriquer par le pupitre : un Urlaub approuve qui rencontre une Schicht planifiee" };
+        grund: "la section « EINSATZ FREIGEBEN — GENEHMIGTER URLAUB TRIFFT GEPLANTE SCHICHT » n'est pas rendue en 40 s"
+          + (lu.skelett ? " (le squelette de chargement est encore a l'ecran)" : " (l'ecran est rendu, la section n'existe simplement pas)")
+          + ". CE N'EST PAS UN DEFAUT : `EinsatzFreigaben` rend `null` tant qu'aucune Freigabe n'existe (AbwesenheitenView.jsx, chercher `if (!offen.length && !entschieden.length) return null`), et `urlaubFreigaben` est ECRIT par une seule porte — `einsatzFreigabeAnfordern` (verwaltung/repository.js), appelee depuis src/legacy/App.jsx a l endroit ou `freigabeAnfordern` lit `einsaetzeImZeitraum` (greppable par ces deux noms) quand un Urlaub-Antrag est GENEHMIGT pour un homme qui a des Schichten planifiees dans la periode (`einsaetzeImZeitraum`)."
+          + " CE LOT NE PEUT PAS LA SEMER : approuver un Urlaub decompte les jours de conges d'un homme reel (`urlaubVerbuchen`) et sort ensuite un homme de ses Schichten — c'est le monde de la campagne, pas un objet du lot (ordre du 13.09)."
+          + " CHAINE A FAIRE : le lot `teamleiter-3` joue deja « teamleiter-antrag-urlaub » (Anträge › decider une demande OUVERTE) mais PREFERE expressement une demande qui n'est PAS un Urlaub. Qu'il decide un URLAUB d'un homme ayant des Schichten au 24.09–07.10, et cette section naitra ; `verwaltung-*` peut le faire aussi depuis le meme ecran Anträge." };
     }
 
     const vorbedingung = [];
-    let ziel = (lu.entschieden || []).find((z) => z.rueckweg);
+
+    // ============================================================
+    //  23.09.2026 — ON NE REPREND QUE SA PROPRE DECISION.
+    //
+    //  Le lot visait « la premiere ligne tranchee qui porte ↩ Entscheidung
+    //  zurücknehmen », c'est-a-dire, neuf fois sur dix, la decision d'un
+    //  Einsatzleiter de la campagne. Or `einsatzFreigabeZurueckziehen`
+    //  (verwaltung/repository.js, chercher `zurueckgenommenGrund`) ecrit
+    //  `{ ...alt, status: "offen", grund: null, entschiedenVon: null,
+    //  entschiedenAm: null }` : le motif ET le nom du decideur sont EFFACES,
+    //  et aucun geste ne les repose a l'identique — re-trancher inscrirait la
+    //  chefin et un autre motif. C'est la faute que le lot voisin
+    //  `chefin-fuel-ablehnen` s'est vu retirer le 17.09 (④ de l'en-tete),
+    //  restee ici : un geste qui DEFAIT ne se joue que sur ce que la recette
+    //  a fabrique et marque (ordre du 13.09).
+    //
+    //  Le motif est rendu dans la ligne tranchee (` · „<grund>“`,
+    //  AbwesenheitenView.jsx, bloc `.abw-fg-entschieden`) : la marque du lot
+    //  s'y relit en clair. On vise donc UNIQUEMENT une ligne qui la porte —
+    //  ce qui reprend aussi, et repare, la decision qu'un tour precedent
+    //  aurait laissee derriere lui faute d'avoir pu la lever.
+    // ============================================================
+    const unser = (z) => z.rueckweg && String(z.texte || "").includes(MARKE);
+    let ziel = (lu.entschieden || []).find(unser);
 
     // Precondition fabriquee a l'ecran, du cote qui ne bouge rien.
     if (!ziel) {
       const auf = (lu.offen || []).find((k) => k.kannEntscheiden);
       if (!auf) {
+        const fremde = (lu.entschieden || []).filter((z) => z.rueckweg).length;
         return { statut: "BLOCKED", lu,
-          grund: "aucune Einsatz-Freigabe tranchee ne porte « ↩ Entscheidung zurücknehmen », et aucune demande ouverte n'offre ses deux boutons : le geste n'a rien a reprendre" };
+          grund: "aucune demande ouverte n'offre ses deux boutons de decision : le lot n'a rien a trancher, donc rien a reprendre."
+            + (fremde
+              ? ` ${fremde} decision(s) tranchee(s) portent bien « ↩ Entscheidung zurücknehmen », mais AUCUNE ne porte la marque « ${MARKE} » : ce sont des decisions du monde. Les reprendre effacerait leur motif et le nom de leur decideur (einsatzFreigabeZurueckziehen remet grund, entschiedenVon et entschiedenAm a null) sans qu'aucun geste puisse les reposer a l'identique — interdit du 13.09.`
+              : "")
+            + " Precondition a fabriquer par le pupitre : un Urlaub GENEHMIGT pour un homme qui a des Schichten planifiees au 24.09–07.10, ce qui ouvre une nouvelle Einsatz-Freigabe (einsatzFreigabeAnfordern)" };
       }
+      // 17.09.2026 — LA PORTE DE RETOUR SE VERIFIE AVANT DE POSER LE FAIT.
+      // `auf.kannEntscheiden` lit `.fakt .bst-nein`, rendu sous le MEME
+      // `darfEntscheiden` que le « ↩ Entscheidung zurücknehmen » des lignes
+      // tranchees (AbwesenheitenView.jsx l.207 et l.277) : voir les deux
+      // boutons de decision PROUVE que le retour sera offert a ce profil. Sans
+      // cette preuve on ne pose rien — une decision qu on ne peut pas reprendre
+      // laisserait le monde change.
       const marke = auf.texte.slice(0, 40);
-      const pose = await feldInKarte(page, { karteSel: ".kf-item.orange", marke, feldSel: "textarea.inp.ta", wert: "BE-Lauf 07.10 — Schicht bleibt stehen, Baustelle hält ohne Ersatz nicht." });
+      const pose = await feldInKarte(page, { karteSel: ".kf-item.orange", marke, feldSel: "textarea.inp.ta", wert: `${MARKE} · BE-Lauf 07.10 — Schicht bleibt stehen, Baustelle hält ohne Ersatz nicht.` });
       if (!pose.ok) return { statut: "FAIL", lu: { auf, champ: pose }, grund: `le champ « Grund (bei Ablehnung Pflicht) » est introuvable : ${pose.grund}` };
       await warten(400);
+      const wd = await toastWache(page);
       const r = await knopfInKarte(page, { karteSel: ".kf-item.orange", marke, wort: "Ablehnen", btnSel: ".fakt .bst-nein" });
       if (!r.ok) return { statut: "FAIL", lu: { auf, clic: r }, grund: `le bouton « ✕ Ablehnen — Schicht bleibt » reste ferme alors que le motif est saisi (${r.grund})` };
       const b = await frageBeantworten(page);
       if (!b.ok) return { statut: "FAIL", lu: { auf, boite: b.boite }, grund: `« Freigabe wirklich ablehnen? » : ${b.grund}` };
-      const nach = await bis(lesen, (x) => x.da && (x.entschieden || []).some((z) => z.rueckweg), 30);
+      // La ligne tranchee doit porter NOTRE marque : c'est la preuve que le
+      // motif est bien parti avec la decision, et c'est le seul titre qui nous
+      // autorise a la reprendre ensuite.
+      const nach = await wirkungAbwarten(page, { marke: wd, lesen,
+        erfuellt: (x) => x.da && (x.entschieden || []).some(unser) });
       if (!nach.ok) {
-        const toast = await toastLesen(page);
-        return { statut: "BLOCKED", lu: { auf, danach: nach.lu, toast },
-          grund: `la decision ne se relit pas dans la liste des tranchees (30 s)${toast ? ` — l'ecran dit : « ${toast} » (mois clos ?)` : ""}` };
+        return { statut: "BLOCKED", lu: { auf, danach: nach.lu, toasts: nach.toasts, refus: nach.refus },
+          grund: `la decision ne se relit pas dans la liste des tranchees avec le motif du lot (${nach.wartete_s} s) · ${wirkungWort(nach)}` };
       }
       lu = nach.lu;
-      ziel = (lu.entschieden || []).find((z) => z.rueckweg);
+      ziel = (lu.entschieden || []).find(unser);
+      if (!ziel) {
+        return { statut: "FAIL",
+          lu: { auf, danach: nach.lu,
+            rueckstand: `⚠ LA DECISION DU LOT (« ✕ Ablehnen — Schicht bleibt ») A ETE POSEE puis n'a plus ete retrouvee sous la marque « ${MARKE} » : elle N'A PAS ete reprise. A lever au pupitre par « ↩ Entscheidung zurücknehmen » sur la ligne « ${String(auf.texte || "").slice(0, 60)} » dans KOMMUNIKATION > Abwesenheiten` },
+          grund: `la ligne tranchee a ete relue une fois puis ne porte plus la marque « ${MARKE} » : le lot ne reprendrait pas SA decision mais celle d'un autre — il ne touche a rien` };
+      }
       vorbedingung.push("Einsatz-Freigabe tranchee a l'ecran du cote « ✕ Ablehnen — Schicht bleibt » (le plan ne bouge pas) pour avoir une decision a reprendre");
     }
 
     const vorher = ziel;
     const marke = ziel.texte.slice(0, 40);
+    /** Ce qui resterait si la reprise echouait. La decision visee est TOUJOURS
+     *  celle du lot — posee a ce tour, ou laissee par un tour precedent — donc
+     *  il n'y a plus de cas « c'etait celle du monde » a excuser. */
+    const rueckstandWort = () => `⚠ LA DECISION DU LOT (« ✕ Ablehnen — Schicht bleibt », motif « ${MARKE} … ») EST RESTEE sur « ${vorher.texte.slice(0, 60)} »`
+      + ` — a reprendre au pupitre par « ↩ Entscheidung zurücknehmen » dans KOMMUNIKATION > Abwesenheiten${vorbedingung.length ? " (elle vient d'etre posee par ce tour)" : " (elle datait d'un tour precedent)"}`;
+    const wz = await toastWache(page);
     const r = await page.evaluate((marke) => {
       const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
       const z = [...document.querySelectorAll(".abw-fg-entschieden")].find((x) => n(x.innerText).startsWith(marke));
@@ -1490,33 +2451,45 @@ export const GESTE = {
       b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
       return { ok: true };
     }, marke);
-    if (!r.ok) return { statut: "BLOCKED", lu: { vorher, clic: r }, grund: r.grund };
+    if (!r.ok) return { statut: "BLOCKED", lu: { vorher, clic: r, rueckstand: rueckstandWort() }, grund: r.grund };
 
     // La boite EXIGE son motif (« Warum wird die Entscheidung zurückgenommen? »).
     const b = await frageBeantworten(page, "BE-Lauf 07.10 — Ersatz ist abgesprungen, der Konflikt muss erneut entschieden werden.");
-    if (!b.ok) return { statut: "FAIL", lu: { vorher, boite: b.boite }, grund: `« Entscheidung zurücknehmen — Grund ist Pflicht » : ${b.grund}` };
+    if (!b.ok) return { statut: "FAIL", lu: { vorher, boite: b.boite, rueckstand: rueckstandWort() }, grund: `« Entscheidung zurücknehmen — Grund ist Pflicht » : ${b.grund}` };
 
     // RELECTURE : la ligne tranchee a disparu, la demande est revenue au
     // groupe des OUVERTES (elle y reprend ses deux boutons de decision).
-    const nach = await bis(lesen,
-      (x) => x.da && !(x.entschieden || []).some((z) => z.texte.startsWith(marke.slice(0, 24)))
-        && (x.offen || []).length > (lu.offen || []).length, 30);
+    const nach = await wirkungAbwarten(page, { marke: wz, lesen,
+      erfuellt: (x) => x.da && !(x.entschieden || []).some((z) => z.texte.startsWith(marke.slice(0, 24)))
+        && (x.offen || []).length > (lu.offen || []).length });
     if (!nach.ok) {
-      const toast = await toastLesen(page);
       // Deuxieme lecture, plus tolerante : la ligne a-t-elle au moins quitte
       // les tranchees ? Le compte des ouvertes peut se recalculer plus tard.
-      const partie = !(nach.lu.entschieden || []).some((z) => z.texte.startsWith(marke.slice(0, 24)));
+      const partie = !((nach.lu || {}).entschieden || []).some((z) => z.texte.startsWith(marke.slice(0, 24)));
       if (!partie) {
-        return { statut: "FAIL", lu: { vorher, danach: nach.lu, toast },
-          grund: `la decision se relit encore comme tranchee apres la reprise (30 s accordees)${toast ? ` — l'ecran dit : « ${toast} » (mois clos ?)` : ""}` };
+        return { statut: nach.refus ? "BLOCKED" : "FAIL",
+          lu: { vorher, danach: nach.lu, toasts: nach.toasts, refus: nach.refus, rueckstand: rueckstandWort() },
+          grund: `la decision se relit encore comme tranchee apres la reprise (${nach.wartete_s} s) · ${wirkungWort(nach)}` };
       }
-      return { statut: "FAIL", lu: { vorher, danach: nach.lu, toast },
-        grund: "la decision a quitte les tranchees mais la demande ne reparait pas dans les Freigaben OUVERTES : l'ecran ne redit pas « wieder offen »" };
+      return { statut: "FAIL",
+        lu: { vorher, danach: nach.lu, toasts: nach.toasts,
+          // La reprise, elle, a bien eu lieu : la ligne a quitte les tranchees.
+          // Ce qui manque est la RELECTURE du retour a « offen », pas le geste.
+          rueckstand: "aucune decision du lot ne reste : la ligne a quitte les tranchees. Seul le retour de la demande dans les Freigaben OUVERTES ne se relit pas encore — a verifier au pupitre dans KOMMUNIKATION > Abwesenheiten" },
+        grund: `la decision a quitte les tranchees mais la demande ne reparait pas dans les Freigaben OUVERTES : l'ecran ne redit pas « wieder offen » · ${wirkungWort(nach)}` };
     }
     return {
       statut: "PASS",
       lu: {
-        vorbedingung: vorbedingung.join(" ; ") || "aucune : une decision etait deja prise",
+        vorbedingung: vorbedingung.join(" ; ")
+          || `aucune : une decision du lot (motif « ${MARKE} … ») attendait d'un tour precedent — elle vient d'etre levee`,
+        // La Freigabe est revenue a « offen », son etat d'origine. Ce qui
+        // demeure est la TRACE du geste (zurueckgenommenVon / -Grund dans
+        // l'objet, une ligne de Verlauf, deux cloches) : elle ne se retire pas
+        // et n'est pas censee se retirer.
+        rueckstand: vorbedingung.length
+          ? "aucun etat change : la Freigabe tranchee par le lot est revenue a « offen », comme elle l'etait. Restent la ligne de Verlauf et les cloches du couple decision/reprise"
+          : "aucun etat change : la decision que le lot avait laissee a un tour precedent est levee, la Freigabe est « offen »",
         ecran: "KOMMUNIKATION > Abwesenheiten (la file vit dans AbwesenheitenView, pas dans urlaubverw)",
         zeile_vorher: vorher.texte,
         offene_vorher: (lu.offen || []).length,
@@ -1542,11 +2515,73 @@ export const GESTE = {
   //  titre, relus chacun dans sa pastille.
   // ------------------------------------------------------------
   "chefin-nachtrag": async (page, o, g) => {
-    const betreff = `${MARKE} · Nachtrag`;
+    // ============================================================
+    //  23.09.2026 — LA PASTILLE NE DIT PLUS LA CLEF DE LA MACHINE.
+    //
+    //  ProjekteBereich.jsx rendait `{n.status}` ; depuis le 17.09 elle rend
+    //  `tt(NACHTRAG_STATUS_WORT[n.status])` (chercher NACHTRAG_STATUS_WORT
+    //  dans projekte/nachtrag.js). La table dit `pruefung → « In Prüfung »`.
+    //  Les six pas du circuit comparaient la pastille a la CLEF, par egalite :
+    //  « in prüfung » n'est jamais egal a « pruefung », donc les deux passages
+    //  par la Prüfung ne pouvaient PLUS se relire — le lot rendait BLOCKED
+    //  « le circuit s'arrete avant la decision » sur un ecran parfaitement
+    //  juste. Les quatre autres mots se confondent avec leur clef et masquaient
+    //  la faute.
+    //
+    //  On accepte donc la clef ET le mot du concept, et — quand elle ne prete
+    //  a aucune confusion — la CLASSE de la pastille (STATUS_CHIP), qui ne
+    //  passe par aucune traduction. `pruefung` et `eingereicht` sont toutes
+    //  deux orange : celles-la se lisent au mot.
+    //
+    //  23.09.2026 (second passage) — ET LE MOT SE TRADUIT AUSSI ICI. La
+    //  pastille rend `tt(NACHTRAG_STATUS_WORT[n.status])` : « Eingereicht »,
+    //  « Genehmigt », « Abgelehnt », « In Prüfung » et « Abgerechnet » ont
+    //  toutes leurs cinq traductions dans src/i18n.js ou src/i18n.auto.js. On
+    //  reprend donc la table des six langues du lot (WORT). Seul « Erfasst »
+    //  n est cle d AUCUN des deux fichiers — ni en capitale ni en minuscule,
+    //  verifie dans les deux — : tt() le rend tel quel partout, et c est
+    //  pourquoi il reste un temoin nu.
+    //
+    //  ET SON REPLI PAR LA CLASSE EST RETIRE. `STATUS_CHIP[n.status] || "grau"`
+    //  (ProjekteBereich.jsx) rend « grau » pour un statut que la maison ne
+    //  connait pas : lire « erfasst » dans cette classe aurait fait passer un
+    //  etat INCONNU pour un Nachtrag tout juste saisi, et fait jouer un pas de
+    //  plus dessus. Le mot « erfasst » ne se confond avec aucun autre, il n a
+    //  besoin d aucun repli.
+    // ============================================================
+    const STATUS_WORT = {
+      erfasst: ["erfasst"],
+      pruefung: WORT.in_pruefung,
+      eingereicht: WORT.eingereicht,
+      genehmigt: WORT.genehmigt,
+      abgelehnt: WORT.abgelehnt,
+      abgerechnet: WORT.abgerechnet,
+    };
+    const STATUS_KLASSE = { genehmigt: "gruen", abgelehnt: "rot", abgerechnet: "blau" };
+    const istStatus = (zeile, schluessel) => {
+      const s = nwort(zeile && zeile.status);
+      if ((STATUS_WORT[schluessel] || [schluessel]).some((w) => nwort(w) === s)) return true;
+      const k = STATUS_KLASSE[schluessel];
+      return !!k && String((zeile && zeile.statusKlasse) || "").split(/\s+/).includes(k);
+    };
+
+    // Le temoin du lot porte le NUMERO DU LAUF : « genehmigt » est terminal
+    // pour ce geste (NACHTRAG_UEBERGANG.genehmigt = ["abgerechnet"]), donc un
+    // temoin a betreff fixe rendait tout rejeu impossible — voir ⓪ plus bas.
+    const BETREFF_PRAEFIX = `${MARKE} · Nachtrag`;
+    let betreff = `${BETREFF_PRAEFIX} ${LAUF}`;
     const nav = await ecran(page, o, "PROJEKTMANAGEMENT", "Projekte & Nachträge", 3000);
     if (!nav.ok) return { statut: "BLOCKED", lu: nav, grund: `ecran « Projekte & Nachträge » (projekte) inatteignable : ${nav.grund}` };
 
     // ① Ouvrir un projet — l'etage 1 est une liste de cartes cliquables.
+    //    `ProjekteBereich` est un morceau A LA DEMANDE (legacy/App.jsx:309) :
+    //    juste apres la navigation, un squelette tient sa place. On attend la
+    //    liste jusqu'a 40 s avant de dire qu'il n'y a pas de projet (lecon C).
+    await bis(() => page.evaluate(() => ({
+      karten: document.querySelectorAll(".kf-item.klickbar").length,
+      laedt: !!document.querySelector(".skel-lade, .skel"),
+      leer: /Noch kein Projekt/i.test(document.body.innerText || ""),
+    })), (x) => x.karten > 0 || (x.leer && !x.laedt), 40, 800);
     const projekt = await page.evaluate(() => {
       const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
       const k = [...document.querySelectorAll(".kf-item.klickbar")][0];
@@ -1595,6 +2630,44 @@ export const GESTE = {
     }
     const vorbedingung = [];
 
+    // ============================================================
+    //  ⓪ 23.09.2026 — REJOUER NE POUVAIT PLUS RIEN JOUER.
+    //
+    //  Le temoin portait un betreff FIXE (« BE-GF2 · Nachtrag ») et la recette
+    //  le laissait « genehmigt » — c'est ecrit dans son propre `rueckstand`.
+    //  Or `NACHTRAG_UEBERGANG.genehmigt` ne mene plus qu a « abgerechnet »
+    //  (projekte/nachtrag.js) : au second tour le lot retrouvait son temoin
+    //  terminal, ne franchissait AUCUN des six pas, et tombait sur le garde
+    //  « une seule des deux issues du titre a ete jouee » — FAIL garanti a
+    //  chaque rejeu, sur une application qui a raison.
+    //
+    //  On cherche donc d abord un temoin du lot ENCORE JOUABLE (erfasst, en
+    //  Prüfung, eingereicht, abgelehnt : un lauf coupe en chemin en laisse
+    //  un), et on le reprend — c est la lecon E, et cela repare en passant ce
+    //  qu un lauf interrompu a laisse. A defaut seulement, on en fabrique un,
+    //  marque du numero du lauf pour qu il ne se confonde avec aucun autre.
+    // ============================================================
+    const lotZeilen = await page.evaluate((praefix) => {
+      const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+      const sec = [...document.querySelectorAll("section.sec")]
+        .find((s) => /^NACHTR[ÄA]GE/i.test(n(((s.querySelector(".sec-t") || {}).innerText) || "")));
+      if (!sec) return [];
+      return [...sec.querySelectorAll(".kf-liste .kf-item")].map((k) => {
+        const c = [...k.querySelectorAll(".kf-item-h .kf-chip")];
+        return {
+          betreff: n((k.querySelector(".kf-item-t") || {}).innerText || ""),
+          status: c[1] ? n(c[1].innerText) : null,
+          statusKlasse: c[1] ? n(c[1].className).replace("kf-chip", "").trim() : null,
+        };
+      }).filter((z) => z.betreff.includes(praefix));
+    }, BETREFF_PRAEFIX);
+    const wieder = lotZeilen.find((z) => !istStatus(z, "genehmigt") && !istStatus(z, "abgerechnet"));
+    if (wieder) {
+      betreff = wieder.betreff;
+      lu = await nachtragLesen();
+      vorbedingung.push(`temoin d'un lauf precedent repris (« ${betreff} », pastille « ${wieder.status} ») au lieu d'en fabriquer un second`);
+    }
+
     // ② Le Nachtrag — fabrique a 0,00 € s'il manque.
     if (!lu.da) {
       // « ➕ Nachtrag frei erfassen » — la saisie LIBRE, pour ce que la machine
@@ -1605,6 +2678,25 @@ export const GESTE = {
           grund: "le bouton « ➕ Nachtrag frei erfassen » est absent de la section NACHTRÄGE : le droit d'ecriture `nachtrag` manque a ce profil, ou aucun Nachtrag ne peut etre fabrique" };
       }
       await warten(900);
+      // ============================================================
+      //  17.09.2026 — LE FORMULAIRE REMPLI N ETAIT PAS CELUI QU ON ENVOYAIT.
+      //
+      //  `[...document.querySelectorAll(".fgrid")].find(grille qui porte un
+      //  bouton /Erfassen/i)` prenait la PREMIERE du document. Or l ecran d un
+      //  projet en porte plusieurs, et celle de « NACHTRAG-KANDIDATEN — DIE
+      //  MASCHINE ERKENNT, DER MENSCH ENTSCHEIDET » (ProjekteBereich.jsx:947)
+      //  vient AVANT la section NACHTRÄGE (l.959) : son bouton « ⚖ Als
+      //  Nachtrag erfassen » contient bien « erfassen », sans la casse. Des
+      //  qu un candidat existe, le betreff partait donc dans la Begründung du
+      //  CANDIDAT ; puis `klick("Erfassen", ".fgrid button")`, qui garde le
+      //  texte le PLUS COURT, cliquait « ⚖ Erfassen » — le bon bouton, du
+      //  formulaire LIBRE, reste VIDE. `nachtragErfassen` (projekte/repository
+      //  .js:142) leve alors « Betreff angeben », le toast passe en « err »,
+      //  rien n est ecrit, et le lot lisait « ne se relit pas en 25 s ».
+      //
+      //  On vise donc la grille QUI EST DANS la section NACHTRÄGE, et on
+      //  clique SON bouton, jamais un homonyme deux sections plus haut.
+      // ============================================================
       const f = await page.evaluate((betreff) => {
         const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
         const setI = (el, v) => {
@@ -1612,9 +2704,17 @@ export const GESTE = {
           el.dispatchEvent(new Event("input", { bubbles: true }));
           el.dispatchEvent(new Event("change", { bubbles: true }));
         };
-        const grid = [...document.querySelectorAll(".fgrid")]
-          .find((x) => [...x.querySelectorAll("button")].some((b) => /Erfassen/i.test(n(b.innerText))));
-        if (!grid) return { ok: false, grund: "le volet de saisie libre ne s'est pas ouvert" };
+        const sec = [...document.querySelectorAll("section.sec")]
+          .find((s) => /^NACHTR[ÄA]GE/i.test(n(((s.querySelector(".sec-t") || {}).innerText) || "")));
+        if (!sec) return { ok: false, grund: "la section « NACHTRÄGE » n'est pas rendue" };
+        // La section NACHTRÄGE ne porte QU'UNE grille : celle du volet libre
+        // (ProjekteBereich.jsx:973-996). On la designe par sa PLACE, pas par
+        // le mot de son bouton — un libelle passe par `tt()`, une structure non.
+        const grid = sec.querySelector(".fgrid");
+        if (!grid) {
+          return { ok: false,
+            grund: "le volet de saisie libre ne s'est pas ouvert DANS la section NACHTRÄGE (aucune .fgrid sous son en-tete)" };
+        }
         const champs = [...grid.querySelectorAll("input.inp")];
         if (!champs.length) return { ok: false, grund: "le volet ne porte aucun champ" };
         setI(champs[0], betreff);                       // Betreff
@@ -1622,15 +2722,37 @@ export const GESTE = {
         if (betrag) setI(betrag, "0");                  // 0,00 € — aucun euro invente
         const letzte = champs[champs.length - 1];
         if (letzte !== champs[0]) setI(letzte, "BE-Lauf 07.10 — Prüfung der Entscheidungs-Tür (§9.3).");
-        return { ok: true, felder: champs.length };
+        // Le champ est RELU : un `setI` sur la mauvaise grille se verrait ici.
+        return { ok: true, felder: champs.length, betreff_gesetzt: champs[0].value };
       }, betreff);
       if (!f.ok) return { statut: "BLOCKED", lu: { projekt, f }, grund: `fabrication du Nachtrag impossible : ${f.grund}` };
-      await warten(400);
-      if (!await klick(page, "Erfassen", { tag: ".fgrid button" })) {
-        return { statut: "FAIL", lu: { projekt, f }, grund: "le bouton « ⚖ Erfassen » du volet libre est introuvable" };
+      if (String(f.betreff_gesetzt || "") !== betreff) {
+        return { statut: "FAIL", lu: { projekt, f },
+          grund: `le champ « Betreff » du volet libre ne relit pas ce qu'on vient d'y poser (« ${f.betreff_gesetzt} ») : la porte refuserait « Betreff angeben »` };
       }
-      const erschien = await bis(nachtragLesen, (x) => x.da, 25);
-      if (!erschien.ok) return { statut: "FAIL", lu: erschien.lu, grund: `le Nachtrag « ${betreff} » ne se relit pas dans la section NACHTRÄGE 25 s apres « Erfassen »` };
+      await warten(400);
+      const w0 = await toastWache(page);
+      const abgeschickt = await page.evaluate(() => {
+        const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+        const sec = [...document.querySelectorAll("section.sec")]
+          .find((s) => /^NACHTR[ÄA]GE/i.test(n(((s.querySelector(".sec-t") || {}).innerText) || "")));
+        // Le bouton d'envoi du volet libre est le `.btn-dark` de SA grille
+        // (l.987) ; l'autre bouton de la grille est « Abbrechen »
+        // (`.btn-ghost`). Une classe ne se traduit pas, un libelle si.
+        const grid = sec && sec.querySelector(".fgrid");
+        const b = grid && [...grid.querySelectorAll("button.btn-dark")].find((x) => !x.disabled);
+        if (!b) return false;
+        b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
+        return n(b.innerText) || true;
+      });
+      if (!abgeschickt) {
+        return { statut: "FAIL", lu: { projekt, f }, grund: "le bouton « ⚖ Erfassen » du volet libre de la section NACHTRÄGE est introuvable ou desactive" };
+      }
+      const erschien = await wirkungAbwarten(page, { marke: w0, lesen: nachtragLesen, erfuellt: (x) => x.da });
+      if (!erschien.ok) {
+        return { statut: erschien.refus ? "BLOCKED" : "FAIL", lu: { ...erschien.lu, toasts: erschien.toasts },
+          grund: `le Nachtrag « ${betreff} » ne se relit pas dans la section NACHTRÄGE (${erschien.wartete_s} s) · ${wirkungWort(erschien)}` };
+      }
       lu = erschien.lu;
       vorbedingung.push("Nachtrag fabrique a l'ecran, 0,00 € (l'Erlös du projet ne bouge pas)");
     }
@@ -1643,27 +2765,31 @@ export const GESTE = {
         if (!p.ok) return { ok: false, grund: `le champ « Grund der Entscheidung » est introuvable : ${p.grund}` };
         await warten(300);
       }
+      const w = await toastWache(page);
       const r = await knopfInKarte(page, { karteSel: ".kf-liste .kf-item", marke, wort });
       if (!r.ok) return { ok: false, grund: `le bouton « → ${wort} » manque sur le Nachtrag (${r.grund})`, clic: r };
       if (notiz) {
         const b = await frageBeantworten(page);
         if (!b.ok) return { ok: false, grund: `« Bist du sicher? » sur « ${wort} » : ${b.grund}`, boite: b.boite };
       }
-      const nach = await bis(() => nachtragLesen(marke),
-        (x) => x.da && String(x.status || "").toLowerCase() === erwartet, 30);
+      // 17.09.2026 — 30 s jugeaient la file. `nachtragStatus` ecrit
+      // `state:nachtrag` puis sa ligne de Verlauf et sa cloche ; et son refus
+      // (`nachtragUebergangFehler`, un pas hors du chemin) arrive en toast
+      // « err » de 2,6 s, que le lot lisait apres coup, c'est-a-dire jamais.
+      const nach = await wirkungAbwarten(page, { marke: w, lesen: () => nachtragLesen(marke),
+        erfuellt: (x) => x.da && istStatus(x, erwartet) });
       if (!nach.ok) {
-        const toast = await toastLesen(page);
-        return { ok: false, lu: nach.lu, toast, grund: `la pastille du Nachtrag ne passe pas a « ${erwartet} » (30 s)${toast ? ` — l'ecran dit : « ${toast} »` : ""}` };
+        return { ok: false, lu: nach.lu, toasts: nach.toasts, refus: nach.refus,
+          grund: `la pastille du Nachtrag ne passe pas a « ${erwartet} » — elle dit « ${(nach.lu && nach.lu.status) || "rien"} » (classe « ${(nach.lu && nach.lu.statusKlasse) || "—"} », ${nach.wartete_s} s) · ${wirkungWort(nach)}` };
       }
       return { ok: true, lu: nach.lu };
     };
 
     const etappen = [];
-    const status0 = String(lu.status || "").toLowerCase();
 
     // ③ Jusqu'a « eingereicht » — les deux verdicts ne partent que de la.
-    if (status0 !== "eingereicht" && status0 !== "genehmigt" && status0 !== "abgelehnt") {
-      if (status0 === "erfasst") {
+    if (!istStatus(lu, "eingereicht") && !istStatus(lu, "genehmigt") && !istStatus(lu, "abgelehnt")) {
+      if (istStatus(lu, "erfasst")) {
         const p = await pas("Prüfung", "pruefung", null);
         if (!p.ok) return { statut: "BLOCKED", lu: { etappen, ...p }, grund: `le circuit s'arrete avant la decision : ${p.grund}` };
         etappen.push({ nach: "pruefung", status: p.lu.status });
@@ -1675,7 +2801,7 @@ export const GESTE = {
     }
 
     // ④ PREMIER VERDICT — « abgelehnt (Kunde) », motif obligatoire.
-    if (String(lu.status || "").toLowerCase() === "eingereicht") {
+    if (istStatus(lu, "eingereicht")) {
       const p = await pas("abgelehnt", "abgelehnt", "BE-Lauf 07.10 — der Kunde erkennt den Nachtrag nicht an.");
       if (!p.ok) return { statut: "FAIL", lu: { etappen, ...p }, grund: p.grund };
       etappen.push({ nach: "abgelehnt", status: p.lu.status, zeile: p.lu.entscheidzeile });
@@ -1683,7 +2809,7 @@ export const GESTE = {
     }
 
     // ⑤ Le refus se RETRAVAILLE (NACHTRAG_UEBERGANG.abgelehnt = ["pruefung"]).
-    if (String(lu.status || "").toLowerCase() === "abgelehnt") {
+    if (istStatus(lu, "abgelehnt")) {
       const p = await pas("Prüfung", "pruefung", null);
       if (!p.ok) return { statut: "FAIL", lu: { etappen, ...p }, grund: `un refus doit pouvoir repartir en Prüfung : ${p.grund}` };
       etappen.push({ nach: "pruefung", status: p.lu.status });
@@ -1694,7 +2820,7 @@ export const GESTE = {
     }
 
     // ⑥ SECOND VERDICT — « genehmigt (Kunde) ».
-    if (String(lu.status || "").toLowerCase() === "eingereicht") {
+    if (istStatus(lu, "eingereicht")) {
       const p = await pas("genehmigt", "genehmigt", "BE-Lauf 07.10 — Kunde bestätigt, Auftragsnummer folgt.");
       if (!p.ok) return { statut: "FAIL", lu: { etappen, ...p }, grund: p.grund };
       etappen.push({ nach: "genehmigt", status: p.lu.status, zeile: p.lu.entscheidzeile });
@@ -1773,10 +2899,11 @@ export const GESTE = {
           };
         });
       });
-      // « eingereicht » : le mot de la pastille (sans la casse, un CSS la
-      // met en capitales), OU la pastille orange avec le champ de decision
-      // (pruefung est orange aussi, mais n a pas ce champ).
-      const istEingereicht = (z) => /^eingereicht$/i.test(String(z.status || ""))
+      // « eingereicht » : le mot de la pastille dans les SIX langues (un CSS
+      // la met en capitales, `nwort` s en charge), OU la pastille orange avec
+      // le champ de decision — un temoin de STRUCTURE, la ou le mot passe par
+      // tt() ; `pruefung` est orange aussi, mais n a pas ce champ.
+      const istEingereicht = (z) => istWort(z.status, "eingereicht")
         || (z.grundFeld && String(z.statusKlasse || "").split(/\s+/).includes("orange"));
       const traegtPM = (z) => String(z.begruendung || "").includes(PM_MARKE) || String(z.betreff || "").includes(PM_MARKE);
 
@@ -1883,7 +3010,13 @@ export const GESTE = {
       statut: "PASS",
       lu: {
         vorbedingung: vorbedingung.join(" ; ") || "aucune : le Nachtrag du lot existait deja",
-        rueckstand: `un Nachtrag « ${betreff} » a 0,00 € reste « genehmigt » sur le projet ${projekt.titel} — il n'ajoute aucun euro a l'Erlös`,
+        // « genehmigt » est sans retour pour ce geste : le temoin reste, et le
+        // lauf suivant en fabriquera un autre plutot que de rendre FAIL sur
+        // celui-ci. Chacun vaut 0,00 € et n'ajoute rien a l'Erlös ni au Gewinn.
+        rueckstand: `un Nachtrag « ${betreff} » a 0,00 € reste « genehmigt » sur le projet ${projekt.titel} — il n'ajoute aucun euro a l'Erlös, et il ne se defait pas (NACHTRAG_UEBERGANG.genehmigt = ["abgerechnet"]). Un temoin par lauf, au pupitre de les effacer s'ils genent`
+          + (pmVorbereitet.length
+            ? ` · ET ${pmVorbereitet.length} Nachtrag/Nachträge marques « ${PM_MARKE} » ont ete ACCORDES par le maillon de service ⑦ : c'est leur precondition, ils sont censes rester « genehmigt » jusqu'a ce que le lot projektmanager les facture (voir pm_vorbereitet pour le detail projet par projet)`
+            : ""),
         projekt: projekt.titel,
         nachtrag: `${lu.nr || "?"} · ${betreff} · ${eur(0).trim()}`,
         urteil_1_abgelehnt: abgelehnt,

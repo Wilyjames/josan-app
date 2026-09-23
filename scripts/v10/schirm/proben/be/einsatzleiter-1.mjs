@@ -39,11 +39,18 @@
 //  ET CE N EST PLUS UNE PROMESSE D EN TETE. Le lot ne se contentait pas d y
 //  croire : il CALCULAIT le temoin (les titres des autres Baustellen, avant et
 //  apres) et le rangeait dans `lu` sans qu aucun `if` ne le juge. Deux ancres
-//  le jugent desormais, et rendent FAIL quand il bouge : la duplication et la
-//  suppression de Baustelle. Ce que ce verdict NE couvre pas, il faut le dire
-//  aussi : la mosaique ne rend qu une semaine, alors que la cascade travaille
-//  sur toutes. Un rouge est une certitude ; un vert n est une preuve que pour
-//  la semaine affichee.
+//  le jugent desormais : la duplication et la suppression de Baustelle. Elles
+//  rendent FAIL quand une Baustelle etrangere DISPARAIT ou CHANGE DE COLONNE,
+//  les deux seules choses que `delB` et `dupB` puissent lui faire.
+//  CE QUE CE VERDICT NE COUVRE PAS, il faut le dire aussi, et le commentaire
+//  d hier disait trop. (1) La mosaique ne rend qu une semaine, alors que la
+//  cascade travaille sur toutes : un vert n est une preuve que pour la semaine
+//  affichee. (2) Un rouge n est pas une certitude non plus : la mesure dure
+//  plusieurs minutes et huit profils ecrivent dans le meme monde, si bien
+//  qu une disparition peut venir d eux. Le motif le dit, et le pupitre
+//  tranche a l ecran. (3) Une Baustelle etrangere APPARUE ne peut pas venir de
+//  nous — la copie que `dupB` insere porte NOTRE titre, qui est exclu de la
+//  comparaison : elle est relevee dans `lu` et ne rend plus rouge.
 //
 //  CHAQUE ANCRE SE REJOUE SEULE. `--anker einsatzleiter-plan-kasten-dupliquer`
 //  doit marcher sans les precedentes : chaque fonction retrouve son Kasten par
@@ -51,27 +58,47 @@
 //  ecrire, et c est ce qui permet au pupitre de ne rejouer que les rouges.
 //
 //  CE QUI EST LU DANS LE CODE, JAMAIS DEVINE (src/legacy/App.jsx du jour) :
-//   · Cockpit : `.cock-head` (l.3615), les tuiles `.kpi` (l.488), la section
-//     « HEUTE IM EINSATZ » et ses lignes `.drow` (l.3637), les avertissements
-//     `.warnrow.klickbar` qui portent `oeffneWarnung` (l.3654), et le bloc
-//     « IST-ZEITEN BESTÄTIGEN » rendu seulement si `istOffen.length > 0` et si
-//     le profil est dans ["master","chefin","einsatzleiter"] (l.3696).
-//   · WeekPicker : `.wp` avec ses deux boutons ‹ / › et son `select` (l.2000),
-//     bornes `disabled` aux extremites.
+//   · Cockpit : `.cock-head`, les tuiles de `.kpis.big`, la section
+//     « HEUTE IM EINSATZ » et ses lignes `.drow`, les avertissements
+//     `.warnrow.klickbar` qui portent `oeffneWarnung` (ancre
+//     `const oeffneWarnung=async(w)=>`), et le bloc « IST-ZEITEN BESTÄTIGEN »
+//     rendu seulement si le compte est non nul (ancre
+//     `const istOffen=Object.entries(ist||{})`) et si le profil passe la garde
+//     (ancre `istOffen.length>0&&["master","chefin","einsatzleiter"]`).
+//     PLUS AUCUN NUMERO DE LIGNE ICI. Ils avaient deja derive une fois
+//     (3615 / 488 / 3637 / 3654 / 3696 corriges le 17.09), et App.jsx est
+//     reecrit d heure en heure : un renvoi faux vaut un renvoi absent, alors
+//     qu une ancre se retrouve par grep quel que soit l etat du fichier.
+//   · WeekPicker : `.wp` avec ses deux boutons ‹ / › et son `select` (ancre
+//     `return(<div className="wp">`), bornes `disabled` aux extremites.
 //   · Mosaique : `.wm-grid > .wm-col` (lundi = 0), `.wm-card` et son
 //     `button.wm-del` qui porte la classe `kaskade` quand le « × » ne
-//     supprime plus une Schicht mais LA BAUSTELLE (l.3840, doctrine n°326),
-//     la tuile de creation `button.wm-slot` (l.3876).
-//   · Kasten ouvert : `#k2-detail` (l.7496), `input.k2-name` (l.5810), les
-//     deux bandes `.k2-strip` dont celle de l adresse porte le pictogramme
-//     📍 (l.5879), les puces de jour `.k2-days .daychip` (l.5907), les trois
-//     boutons d en tete `.k2-hbtns button.k2-mini` : Postfach (🗂),
-//     Duplizieren (icone seule) et le « × » `.danger` (l.5869 a 5874).
+//     supprime plus une Schicht mais LA BAUSTELLE (ancre
+//     `{onDelSchicht&&<button className={"wm-del"+(c.letzte?" kaskade":"")}`,
+//     doctrine n°326), la tuile de creation `button.wm-slot` (ancre
+//     `className="wm-slot" disabled={!onAddDay}`).
+//   · Kasten ouvert : `#k2-detail` (ancre `className="k2-detail" id="k2-detail"`),
+//     `input.k2-name` (ancre `<StabilesFeld className="k2-name"`), les bandes
+//     `.k2-strip` dont celle de l adresse porte le pictogramme 📍 (ancre
+//     `<div className="k2-strip"><span className="k2-ic">📍</span>`), les puces
+//     de jour `.k2-days .daychip` (ancre `className={"daychip"+(on?" on":"")}`),
+//     et les trois boutons d en tete `.k2-hbtns button.k2-mini` (ancre
+//     `<div className="k2-hbtns">`) : Postfach (🗂), Duplizieren (icone seule,
+//     ancre `title={tt("Duplizieren")}`) et le « × » `.danger` (ancre
+//     `className="k2-mini danger" disabled={loeschtBi===bi}`).
 //   · Boite de la maison : `.modal-bg` > `.modal.frage-box`, son titre
 //     `.modal-h b`, son texte `.frage-t`, ses details `.frage-det`, le champ
 //     de mot `input.frage-voll[autocapitalize=characters]` dont le
-//     PLACEHOLDER porte le mot exige (Bestaetigen.jsx l.120), et les deux
-//     boutons `.m-actions button.btn-ghost` / `button.btn-prim`.
+//     PLACEHOLDER porte le mot exige (ancre `autoCapitalize="characters"` dans
+//     src/components/Bestaetigen.jsx), et les deux boutons
+//     `.m-actions button.btn-ghost` / `button.btn-prim`.
+//
+//  LES NUMEROS DE LIGNE SONT PARTIS DE TOUT CE BANDEAU, PAS SEULEMENT DU
+//  PARAGRAPHE DU COCKPIT. Ils etaient encore huit ici le 23.09, et la
+//  contre-lecture les a mesures faux le jour meme : `id="k2-detail"` est a
+//  7535 et non 7496, `k2-name` a 5839 et non 5810, `wm-slot` a 3904 et non
+//  3876, `daychip` a 5937 et non 5907. Un commentaire qui ment coute autant
+//  qu un motif qui ment : c est ce qu on relit quand on cherche la cause.
 //
 //  LE MOT DE SECURITE NE S ECRIT PAS EN DUR. `delB` exige `tt("LÖSCHEN")`, et
 //  `tt` traduit : un compte laisse en francais attendrait « SUPPRIMER ». Le
@@ -173,6 +200,49 @@ const alleKarten = (page) => page.evaluate(() => {
   const cols = [...document.querySelectorAll(".wm .wm-grid > .wm-col")];
   return cols.map((col, d) => ({ d, titel: [...col.querySelectorAll(".wm-card .wm-name")].map((x) => n(x.innerText)) }));
 });
+
+/** LE TEMOIN DES VOISINS, LU COMME UNE DIFFERENCE ET NON COMME UNE EGALITE DE
+ *  CHAINE.
+ *
+ *  POURQUOI CE CHANGEMENT. Les deux ancres destructrices comparaient
+ *  `vorF !== nachF`, deux chaines fabriquees en collant TOUS les titres
+ *  etrangers des sept colonnes, et declaraient dans leur commentaire « un
+ *  rouge est une certitude ». Ce n en est pas une : la fenetre de mesure va
+ *  jusqu a quatre-vingt-dix secondes d attente PLUS un rechargement, et huit
+ *  profils ecrivent dans le meme monde pendant ce temps. Un gf ou un
+ *  verwaltung qui POSE un Kasten dans la semaine affichee changeait la chaine,
+ *  et l ancre l accusait d avoir efface la campagne. Le meme fichier avait
+ *  pourtant raisonne juste sur la concurrence quinze cents lignes plus haut,
+ *  pour `zeugenWiederDa`.
+ *
+ *  CE QU ON JUGE, ET CE QU ON NE JUGE PLUS. Les deux gestes en cause — `delB`
+ *  et `dupB` — ne peuvent que RETIRER ou DEPLACER des blocs ; la copie qu ils
+ *  ajoutent porte NOTRE titre, qui est exclu de la comparaison. Une Baustelle
+ *  etrangere qui DISPARAIT ou qui CHANGE DE COLONNE reste donc un rouge, et le
+ *  motif nomme les objets. Une Baustelle etrangere qui APPARAIT ne peut pas
+ *  venir de nous : elle est relevee dans `lu`, et elle ne rend plus rouge.
+ *  Le garde-fou de la consigne du 13.09 n est pas affaibli — il est rendu
+ *  incapable d accuser a tort. */
+const fremdeDiff = (vorAlle, nachAlle, titel) => {
+  const karte = (alle) => {
+    const m = new Map();
+    (alle || []).forEach((c) => (c.titel || []).filter((t) => t && t !== titel).forEach((t) => {
+      if (!m.has(t)) m.set(t, []);
+      m.get(t).push(c.d);
+    }));
+    return m;
+  };
+  const v = karte(vorAlle);
+  const nn = karte(nachAlle);
+  const spalten = (m, t) => (m.get(t) || []).slice().sort((a, b) => a - b).join(",");
+  const verschwunden = [...v.keys()].filter((t) => !nn.has(t));
+  // « verschoben » attrape aussi la disparition PARTIELLE : une Baustelle qui
+  // avait deux cartes et n en a plus qu une a bien perdu un jour.
+  const verschoben = [...v.keys()].filter((t) => nn.has(t) && spalten(v, t) !== spalten(nn, t))
+    .map((t) => ({ titel: t, vorher: spalten(v, t), nachher: spalten(nn, t) }));
+  const neu = [...nn.keys()].filter((t) => !v.has(t));
+  return { verschwunden, verschoben, neu, kaputt: verschwunden.length > 0 || verschoben.length > 0 };
+};
 
 /** L en tete du Kasten ouvert : nom, adresse, jours allumes, boutons. */
 const kastenKopf = (page) => page.evaluate(() => {
@@ -372,13 +442,39 @@ async function modalBestaetigen(page, { freitext = null, sekunden = 10 } = {}) {
   return { ok: false, grund: "la boite ne se referme pas apres le clic (30 s)", gelesen, zustand };
 }
 
-/** Ferme la boite sans rien commettre (utilise quand une lecture en ouvre une). */
-const modalAbbrechen = (page) => page.evaluate(() => {
-  const b = document.querySelector(".modal-bg .m-actions button.btn-ghost") || document.querySelector(".modal-bg .m-x");
-  if (!b) return false;
-  b.click();
-  return true;
-});
+/** Ferme la boite sans rien commettre (utilise quand une lecture en ouvre une).
+ *
+ *  LE RETOUR SE LIT, ET LA FERMETURE S ATTEND. La version d avant rendait un
+ *  booleen que PERSONNE ne lisait et n attendait rien : quand le bouton
+ *  d annulation manquait, ou quand React mettait un instant a demonter
+ *  `.modal-bg`, l ancre suivante demarrait avec une boite par-dessus l ecran.
+ *  Le voile `.modal-bg` couvre toute la fenetre : tous les clics suivants
+ *  seraient tombes dessus, et `elementFromPoint` aurait accuse « recouvert »
+ *  sur des ancres parfaitement saines. On rend donc l etat, et l appelant le
+ *  dit dans son motif. */
+async function modalAbbrechen(page, sekunden = 10) {
+  const geklickt = await page.evaluate(() => {
+    const b = document.querySelector(".modal-bg .m-actions button.btn-ghost") || document.querySelector(".modal-bg .m-x");
+    if (!b || b.disabled) return false;
+    b.scrollIntoView({ block: "center", behavior: "instant" });
+    b.click();
+    return true;
+  });
+  if (!geklickt) {
+    const nochDa = await page.evaluate(() => !!document.querySelector(".modal-bg"));
+    return { ok: !nochDa, offen: nochDa,
+      grund: nochDa
+        ? "la boite est ouverte mais ne porte ni `button.btn-ghost` ni `.m-x` : impossible de la refermer sans rien commettre"
+        : null };
+  }
+  for (let i = 0; i < Math.max(1, sekunden * 2); i++) {
+    if (!(await page.evaluate(() => !!document.querySelector(".modal-bg")))) return { ok: true, offen: false, grund: null };
+    await warten(500);
+  }
+  return { ok: false, offen: true,
+    grund: `la boite ne se referme pas ${sekunden} s apres le clic sur son bouton d annulation : le voile .modal-bg `
+      + "reste sur l ecran et masquera les gestes suivants" };
+}
 
 // ------------------------------------------------------------
 //  LES LIGNES D EQUIPE D UN JOUR. `table.k2-team:not(.k2-mat)` partout : la
@@ -621,31 +717,195 @@ const aktiveEintragung = (page) => page.evaluate(() => {
   return b ? { text: (b.innerText || "").replace(/\s+/g, " ").trim(), view: b.getAttribute("data-view") || null } : null;
 });
 
-/** Le bloc « IST-ZEITEN BESTÄTIGEN » du Cockpit. On le reconnait d abord a son
- *  titre, et a defaut a sa FORME : c est le seul bloc du Cockpit dont les
- *  lignes portent une plage horaire `.mono` ET un bouton de refus
- *  `.linkbtn.gefahr`. Le bloc WOCHEN-ABSCHLUSS, son voisin, n a ni l un ni
- *  l autre. Rien a traduire. */
+/** Le bloc « IST-ZEITEN BESTÄTIGEN » du Cockpit, reconnu PAR SA FORME d abord :
+ *  c est le seul bloc du Cockpit dont les lignes portent une plage horaire
+ *  `.mono` ET un bouton de refus `.linkbtn.gefahr`. Le bloc WOCHEN-ABSCHLUSS,
+ *  son voisin, n a ni l un ni l autre.
+ *
+ *  L ORDRE A ETE INVERSE, ET LE BANDEAU D EN DESSOUS MENTAIT. On lisait le
+ *  titre d abord, sur la foi d une phrase ecrite plus bas dans ce fichier :
+ *  « le titre est volontairement HORS de tt() … il reste le meme dans les six
+ *  langues ». C est FAUX, mesure dans la source du jour, et deux fois :
+ *   ① le composant qui rend la section passe son titre par tt() — ancres
+ *     `function Sec({n,t,sub,children,actions})` puis
+ *     `<span className="sec-t">{tt(t)}</span>` dans src/legacy/App.jsx ;
+ *   ② tt() sait traduire exactement cette forme « TITRE (n) » — ancre
+ *     `// "TITEL (3)" → "TITEL" übersetzen, Zusatz behalten` dans src/i18n.js —
+ *     et la cle `"IST-ZEITEN BESTÄTIGEN"` est au dictionnaire fr (« CONFIRMER
+ *     LES HEURES RÉELLES ») comme au dictionnaire en (« CONFIRM ACTUAL
+ *     TIMES »).
+ *  Sous un compte non allemand le titre ne mord donc pas, et la lecture
+ *  tombait sur le repli sans que personne ne le sache. La FORME passe devant :
+ *  elle est vraie dans les six langues. Le titre ne sert plus que de filet si
+ *  le bloc venait a perdre son bouton de refus. */
 const istBlockLesen = (page) => page.evaluate(() => {
   const n = (e) => (e ? (e.innerText || "").replace(/\s+/g, " ").trim() : "");
   const secs = [...document.querySelectorAll("section.sec")];
-  const parTitre = secs.find((s) => /IST[-\s]?ZEIT/i.test(n(s.querySelector(".sec-t"))));
   const parForme = secs.find((s) => s.querySelector(".sec-b .drow span.mono") && s.querySelector(".sec-b .linkbtn.gefahr"));
-  const s = parTitre || parForme;
+  const parTitre = secs.find((s) => /IST[-\s]?ZEIT/i.test(n(s.querySelector(".sec-t"))));
+  const s = parForme || parTitre;
   if (!s) return { da: false, abschnitte: secs.map((x) => n(x.querySelector(".sec-t"))) };
   return {
     da: true,
-    wie: parTitre ? "titre" : "forme",
+    wie: parForme ? "forme" : "titre",
     titel: n(s.querySelector(".sec-t")),
     sub: n(s.querySelector(".sec-sub")),
-    zeilen: [...s.querySelectorAll(".sec-b .drow")].map((r) => ({
+    // `ort` est le TROISIEME element de la ligne — ancre greppable dans
+    // App.jsx : `${e.baustelle} · ${tt(DAYS_S[e.tag])}`. C est la SEULE marque
+    // lisible a l ecran qui dise a quel monde appartient l heure qu on va
+    // decider, et donc la seule chose qui permette de ne pas toucher la
+    // campagne (regle F). C est aussi une DONNEE (le nom du chantier, saisi),
+    // pas un libelle : elle ne change pas d une langue a l autre.
+    // Quand l Einsatz a disparu (`e` introuvable dans `allEinsaetze(data)`),
+    // `.fns` est vide et `.b` porte l id brut : on le rend tel quel plutot que
+    // de le deviner.
+    zeilen: [...s.querySelectorAll(".sec-b .drow")].map((r, i) => ({
+      i,
       text: n(r),
       name: n(r.querySelector(".b")),
+      ort: n(r.querySelector(".fns")),
       plan: n(r.querySelector(".mono")),
       knoepfe: [...r.querySelectorAll("button.linkbtn")].map((b) => ({ text: n(b), gefahr: b.classList.contains("gefahr") })),
     })),
   };
 });
+
+/** LA MARQUE DES OBJETS FABRIQUES PAR *CE* LOT. Les chantiers de la campagne
+ *  VT2609 s appellent « VT2609-Bxx <ville> » ; ceux que les recettes posent
+ *  portent un prefixe « BE-… ». C est le TIRET qui fait la difference et non
+ *  les deux lettres : « Probebaustelle » contient bien « be » mais jamais
+ *  « BE- ». La casse est exigee : les noms de la campagne n ont aucune raison
+ *  de porter ce motif en capitales.
+ *
+ *  ELLE A ETE RESSERREE DE « BE- » A « BE-EL1 ». La regle F n autorise un geste
+ *  sans porte de retour que sur un objet que LA RECETTE a fabrique. Or
+ *  `\bBE-[A-Z0-9]` mordait aussi sur « BE-EL2 Probekasten … » (einsatzleiter-2)
+ *  et sur tout ce que les quatorze autres lots posent : ce lot se serait
+ *  autorise a decider d une heure semee par un voisin, et a la faire entrer
+ *  dans un Lohn, au nom d une regle qui ne couvre que ses propres objets. Le
+ *  prefixe du lot est une DONNEE (il vient de `titelVon`), jamais un libelle :
+ *  rien a traduire. */
+const BE_MARKE = /\bBE-EL1\b/;
+
+/** LA PORTE DE RETOUR DU BLOC IST, CONSTATEE A L ECRAN (regle 2).
+ *
+ *  Le seul chemin qui repose « offen » sur une ligne est `MaPlan#saveIst`
+ *  (ancre `const saveIst=async(e,dd,von,bis)=>`), et il ne se joue que depuis
+ *  la vue du Mitarbeiter. Pour un profil qui n est pas ce Mitarbeiter, la
+ *  seule entree est la Mitarbeiter-Ansicht empruntee, rendue par
+ *  `MaViewSwitch` sous la garde `onViewAsMa&&istAdmin(drole)` (ancres
+ *  `function MaViewSwitch({list,onPick})` et `{onViewAsMa&&istAdmin(drole)&&`
+ *  dans src/legacy/App.jsx) : un groupe `.side-grp.mvs-grp` DANS la barre
+ *  laterale `<nav>` — donc present des que `.side-nav` est rendue, sans avoir
+ *  a deplier quoi que ce soit.
+ *
+ *  ON NE DEDUIT PLUS CETTE ABSENCE D UNE LECTURE DE roles.js : on la MESURE.
+ *  Et le sens de l erreur est le bon : si la barre n etait pas encore rendue,
+ *  la sonde dit « pas de porte » et l ancre s arrete — jamais l inverse. */
+const rueckwegIstZeiten = (page) => page.evaluate(() => ({
+  navDa: !!document.querySelector(".side-nav"),
+  maAnsicht: !!document.querySelector(".side-grp.mvs-grp"),
+}));
+
+/** LE TEMOIN POSITIF D UNE RELECTURE DE `state:ist`. Rend vrai des qu UNE des
+ *  lignes relevees avant l ecriture est de nouveau a l ecran.
+ *
+ *  POURQUOI UNE SEULE SUFFIT, ET POURQUOI EXIGER LES DEUX SERAIT UN FAUX
+ *  ROUGE. Le bloc n a pas de rendu partiel : `istOffen` est recalcule d un
+ *  coup sur l objet `ist` entier (ancre `const istOffen=Object.entries(ist||{})`),
+ *  donc soit le magasin est arrive et toutes ses lignes « offen » sont la,
+ *  soit il n est pas arrive et le bloc n existe pas. Une seule ligne presente
+ *  prouve donc la relecture. Les exiger TOUTES ajouterait une condition que le
+ *  monde peut legitimement retirer : huit profils jouent en meme temps, et
+ *  celui qui confirme sa propre ligne pendant nos 60 s de guet ferait rougir
+ *  un geste sain.
+ *
+ *  La comparaison porte sur le nom (`.b`, une donnee) et sur la plage `.mono`
+ *  (des chiffres) — jamais sur un libelle traduit. */
+const zeugenWiederDa = (zeugen, zeilen) => zeugen.length > 0
+  && zeugen.some((w) => (zeilen || []).some((z) => z.name === w.name && z.plan === w.plan));
+
+/** Clique un bouton d une ligne PRECISE du bloc Ist — jamais `.sec-b .drow`
+ *  tout court : la premiere ligne peut appartenir a la campagne alors que la
+ *  ligne semee est la troisieme, et decider a la place de la campagne est
+ *  exactement ce que la consigne du 13.09 interdit.
+ *
+ *  LE GARDE-FOU TIENT PAR CONSTRUCTION, PLUS PAR ACCIDENT. Un rang seul ne
+ *  prouve rien : `istOffen` est recalcule a chaque rendu (ancre
+ *  `const istOffen=Object.entries(ist||{})` dans App.jsx), et un autre profil
+ *  qui confirme SA ligne pendant notre lecture fait remonter la campagne au
+ *  rang que nous visions. La ligne est donc RE-IDENTIFIEE dans le meme
+ *  `evaluate` que le clic — meme homme, meme chantier, memes heures — et sa
+ *  marque « BE-EL1 » est REVERIFIEE juste avant le `click()`. Avant ce controle,
+ *  seule la boite de confirmation rattrapait l erreur : elle l aurait
+ *  rattrapee, mais apres coup et par chance, alors que le geste porte sur une
+ *  paie.
+ *
+ *  Le rectangle est mesure APRES le defilement et dans le MEME evaluate
+ *  (`behavior:"instant"`, sans quoi `html{scroll-behavior:smooth}` de
+ *  styles.js rendrait le rectangle d AVANT le mouvement) : un bouton recouvert
+ *  rend un refus nomme, pas un faux vert.
+ *
+ *  Une expression reguliere ne traverse pas la frontiere de `evaluate` : on
+ *  passe sa source et ses drapeaux, et on la reconstruit dans la page. */
+const istKnopfKlicken = (page, { i, gefahr, erwartet, marke }) => page.evaluate(({ i, gefahr, erwartet, marke }) => {
+  const n = (e) => (e ? (e.innerText || "").replace(/\s+/g, " ").trim() : "");
+  const secs = [...document.querySelectorAll("section.sec")];
+  // MEME ORDRE QUE `istBlockLesen` : la FORME d abord (vraie dans les six
+  // langues), le titre seulement en filet. Le titre passe par tt() — ancres
+  // `<span className="sec-t">{tt(t)}</span>` et, pour la forme « TITRE (n) »,
+  // `// "TITEL (3)" → "TITEL" übersetzen, Zusatz behalten` dans src/i18n.js.
+  // Si les deux fonctions ne visaient pas la meme section, le rang `i` lu par
+  // l une designerait une autre ligne pour l autre : c est un clic a l aveugle
+  // sur une paie.
+  const s = secs.find((x) => x.querySelector(".sec-b .drow span.mono") && x.querySelector(".sec-b .linkbtn.gefahr"))
+    || secs.find((x) => /IST[-\s]?ZEIT/i.test(n(x.querySelector(".sec-t"))));
+  if (!s) return { ok: false, grund: "le bloc IST-ZEITEN a disparu entre la lecture et le clic" };
+  const r = [...s.querySelectorAll(".sec-b .drow")][i];
+  if (!r) return { ok: false, grund: `plus aucune ligne au rang ${i} dans le bloc` };
+
+  // ① LA LIGNE EST-ELLE ENCORE LA NOTRE ? Trois champs, pas un.
+  const gelesen = { name: n(r.querySelector(".b")), ort: n(r.querySelector(".fns")), plan: n(r.querySelector(".mono")) };
+  if (erwartet) {
+    const anders = ["name", "ort", "plan"].filter((k) => gelesen[k] !== erwartet[k]);
+    if (anders.length) {
+      return { ok: false, verschoben: true, gelesen, erwartet,
+        grund: `la ligne n° ${i} n est plus celle qui vient d etre lue (${anders.join(", ")} a change) : le bloc s est `
+          + `re-rendu entre la lecture et le clic. Lu maintenant : « ${gelesen.name} · ${gelesen.ort} · ${gelesen.plan} » ; `
+          + `attendu : « ${erwartet.name} · ${erwartet.ort} · ${erwartet.plan} ». Rien n a ete clique.` };
+    }
+  }
+  // ② LA MARQUE DU BALAYAGE, RELUE A L INSTANT DU CLIC (consigne du 13.09).
+  if (marke) {
+    const re = new RegExp(marke.source, marke.flags);
+    if (!re.test(gelesen.ort) && !re.test(n(r))) {
+      return { ok: false, fremd: true, gelesen,
+        grund: `la ligne n° ${i} ne porte plus la marque ${marke.source} du balayage : « ${gelesen.ort || gelesen.name} » `
+          + "appartient a la campagne VT2609. Rien n a ete clique." };
+    }
+  }
+
+  const b = [...r.querySelectorAll("button.linkbtn")].find((x) => x.classList.contains("gefahr") === !!gefahr);
+  if (!b) {
+    return { ok: false, gelesen, grund: gefahr
+      ? "la ligne ne porte pas le bouton de refus (ancre `button.linkbtn.gefahr`, celui dont la question est "
+        + "`tt(\"Ist-Zeiten ablehnen?\")` dans App.jsx)"
+      : "la ligne ne porte pas le bouton de confirmation (ancre `button.linkbtn` SANS `gefahr`, celui dont la question "
+        + "est `tt(\"Ist-Zeiten bestätigen?\")` dans App.jsx)" };
+  }
+  if (b.disabled) return { ok: false, gelesen, grund: `le bouton « ${n(b)} » est desactive` };
+  b.scrollIntoView({ block: "center", behavior: "instant" });
+  const q = b.getBoundingClientRect();
+  const mx = Math.round(q.left + q.width / 2), my = Math.round(q.top + q.height / 2);
+  const oben = document.elementFromPoint(mx, my);
+  if (!oben || !(oben === b || b.contains(oben) || oben.contains(b))) {
+    return { ok: false, gelesen, grund: `le bouton « ${n(b)} » n est pas atteignable au clic : `
+      + (oben ? `« ${n(oben).slice(0, 60)} » (${oben.className}) le recouvre`
+        : `rien ne repond en (${mx},${my}) dans ${window.innerWidth}x${window.innerHeight}`) };
+  }
+  b.click();
+  return { ok: true, text: n(b), ...gelesen };
+}, { i, gefahr, erwartet: erwartet || null, marke: marke ? { source: marke.source, flags: marke.flags } : null });
 
 // ============================================================
 //  LA TABLE DES GESTES. L ordre est celui des pages du document, et c est
@@ -712,9 +972,44 @@ export const GESTE = {
         abgewiesen: warnToasts.length > 0,
         toasts: toasts.map((t) => ({ typ: t.typ, text: t.text })).slice(0, 4),
       };
-      if (modal) await modalAbbrechen(page);
-      // On revient au Cockpit pour ne pas laisser l ecran ailleurs.
-      await zumCockpit(page, o);
+      // Le retour est LU (il ne l etait pas) : une boite restee ouverte est un
+      // voile plein ecran, et l ancre suivante aurait mesure « recouvert » sur
+      // un ecran sain. On rend FAIL en nommant la boite plutot que de laisser
+      // le defaut migrer vers un autre geste.
+      if (modal) {
+        const zu = await modalAbbrechen(page, 10);
+        warnungKlick.leseBoxGeschlossen = zu.ok;
+        if (!zu.ok) {
+          return { statut: "FAIL", lu: { ...lu, warnungKlick, abbruch: zu },
+            grund: `la boite de lecture ouverte par une ligne de WARNUNGEN & KONFLIKTE (« ${modal.titel || "sans titre"} ») `
+              + `ne se referme pas : ${zu.grund}. L ecran reste sous son voile .modal-bg` };
+        }
+      }
+      // ======================================================
+      //  LE RETOUR AU COCKPIT SE JUGE. Il ne l etait pas : le resultat de
+      //  `zumCockpit` etait JETE. Or le clic peut avoir NAVIGUE — c est meme
+      //  l issue nominale, ancre `const oeffneWarnung=async(w)=>` qui fait
+      //  `return goto(w.ziel.view,…)`. Si le retour echouait, tout ce qui
+      //  suit se mesurait sur un AUTRE ecran : `abrechnung` n y trouvait
+      //  aucune `section.sec`, rendait `sektion:false`, la garde de la fuite
+      //  de droit etait sautee sans bruit, et l ancre rendait PASS en
+      //  AFFIRMANT que la section WOCHEN-ABSCHLUSS n offre aucune commande a
+      //  l Einsatzleitung. Un PASS pris sur un ecran qu on n a pas regarde.
+      //  Le motif nomme l ecran ou l on est reste, pour que le pupitre sache
+      //  d ou repartir.
+      // ======================================================
+      const zurueck = await zumCockpit(page, o);
+      warnungKlick.zurueckImCockpit = zurueck.ok;
+      if (!zurueck.ok) {
+        const wo = await aktiveEintragung(page);
+        return { statut: "FAIL", lu: { ...lu, warnungKlick, zurueck },
+          grund: "le clic sur une ligne de WARNUNGEN & KONFLIKTE a emmene l ecran ailleurs et le Cockpit n est plus "
+            + `atteignable pour y revenir : ${zurueck.grund}. Ecran ou le balayage est reste : `
+            + `« ${(wo && wo.text) || "inconnu"} » (vue « ${(wo && wo.view) || "?"} »). Rien n a ete ecrit — le clic `
+            + "d une WARNUNG est une navigation —, mais la suite de cette ancre (la fuite de droit de la section "
+            + "WOCHEN-ABSCHLUSS) n a PAS pu etre mesuree, et l ancre suivante demarrera sur cet ecran la. Geste du "
+            + "pupitre : revenir a STEUERUNG › Cockpit a la main." };
+      }
       if (!warnungKlick.navigiert && !warnungKlick.leseBox && !warnungKlick.abgewiesen) {
         return { statut: "FAIL", lu: { ...lu, warnungKlick },
           grund: "une ligne de WARNUNGEN & KONFLIKTE est annoncee cliquable et ne produit RIEN : ni navigation, ni boite "
@@ -765,72 +1060,482 @@ export const GESTE = {
           + abrechnung.knoepfe.map((b) => b.text).join(" · ") };
     }
 
+    // ========================================================
+    //  DEUX CLAUSES, DEUX DRAPEAUX — ET LE `hinweis` NE LES AFFIRME PLUS.
+    //
+    //  Il ecrivait sans condition « Deux faits sont juges ici ». Or aucun des
+    //  deux ne l est toujours :
+    //   · le clic d une WARNUNG n est joue que si la semaine du jour porte au
+    //     moins une `.warnrow.klickbar` ; une semaine sans conflit laisse
+    //     `warnungKlick.versucht` a faux et rien n a ete exerce ;
+    //   · la fuite de droit n est jugee que si la section a ete TROUVEE ;
+    //     `abrechnung.sektion === false` (la section n existe pas dans ce
+    //     Cockpit, ou aucune de ses deux reconnaissances ne mord) laisse la
+    //     garde sautee.
+    //  Le lot connait le bon patron et l appliquait deja ailleurs
+    //  (`klausel_gespielt: pose.ok` chez jour-desactiver,
+    //  `tuerKlausel_gespielt` chez dupliquer) : il manquait ici. Un drapeau
+    //  faux n est pas un rouge — la clause n est simplement pas couverte par
+    //  ce lauf, et le rapport le dit au lieu de le taire.
+    // ========================================================
+    const warnKlausel = warnungKlick.versucht === true;
+    const abrechnungKlausel = abrechnung.sektion === true;
     return { statut: "PASS", lu: { ...lu, warnungKlick, wochenAbschluss: abrechnung,
-      hinweis: "le Cockpit ne trace rien EN LECTURE : c est un tableau de bord, la preuve est ce qu il rend. Deux faits "
-        + "sont juges ici, pas seulement collectes : le clic d une WARNUNG produit l une des trois issues prevues "
-        + "(navigation, boite de lecture, refus de `go()` avec son toast), et la section WOCHEN-ABSCHLUSS ne porte "
-        + "AUCUNE commande pour ce profil." } };
+      warnklausel_gespielt: warnKlausel,
+      abschlussklausel_gespielt: abrechnungKlausel,
+      hinweis: "le Cockpit ne trace rien EN LECTURE : c est un tableau de bord, la preuve est ce qu il rend. "
+        + (warnKlausel
+          ? "Le clic d une WARNUNG a ete joue et a produit l une des trois issues prevues (navigation, boite de "
+            + "lecture, refus de `go()` avec son toast), et l ecran est revenu au Cockpit. "
+          : "La clause du clic n a PAS ete exercee par ce lauf : la semaine affichee ne porte aucune ligne "
+            + "`.warnrow.klickbar`, donc rien n a ete clique. ")
+        + (abrechnungKlausel
+          ? "La section WOCHEN-ABSCHLUSS a ete trouvee et ne porte AUCUNE commande pour ce profil : la fuite de droit "
+            + "est jugee."
+          : "La clause du droit n a PAS ete exercee : la section WOCHEN-ABSCHLUSS n a ete reconnue ni par sa FORME "
+            + "(la seule `.drow` du Cockpit qui porte au moins trois `.wchip` et aucune `.time-pill`) ni par son "
+            + "titre. Aucune commande n a donc ete cherchee, et ce PASS ne dit RIEN de la fuite de droit. Sections "
+            + "lues : " + (abrechnung.abschnitte || []).join(" · ")) } };
   },
 
   // ----------------------------------------------------------
   //  S25 · Cockpit, bestätigen / ablehnen des Ist-Zeiten hors tolerance.
-  //  Le bloc n existe que si `state:ist` porte au moins une entree au statut
-  //  « offen ». Ce statut ne se pose QUE du cote du Mitarbeiter (MaPlan#
-  //  saveIst) : la Praesenz-Kontrolle de l Einsatzleiter ecrit toujours
-  //  st:"ok" (PraesenzKontrolle.jsx, istSetzen), et ce profil n a pas la
-  //  Mitarbeiter-Ansicht (elle est reservee a `istAdmin`). La precondition est
-  //  donc HORS DE PORTEE de ce compte, et on le dit au lieu de l inventer.
+  //
+  //  AUCUN NUMERO DE LIGNE DANS LES MOTIFS. src/legacy/App.jsx est reecrit
+  //  d heure en heure par l autre fenetre : la reparation d hier citait 3628,
+  //  3724, 14194, 14124, 14222, 14199, 14583 et 14601, et la contre-lecture a
+  //  deja trouve trois de ces renvois decales. Un renvoi faux vaut un renvoi
+  //  absent : on ne cite plus que des ANCRES que l on retrouve par grep.
+  //
+  //  LA PRECONDITION N EST PAS SEULEMENT HORS DE CE PROFIL : ELLE EST HORS DU
+  //  BALAYAGE ENTIER. Le bloc n existe que si `state:ist` porte une entree au
+  //  statut « offen » : ancre du calcul `const istOffen=Object.entries(ist||{})`,
+  //  ancre de la garde
+  //  `istOffen.length>0&&["master","chefin","einsatzleiter"].includes(drole||"")`.
+  //
+  //  UN SEUL PRODUCTEUR *PAR LIGNE*, ET CINQ ECRIVAINS EN TOUT. La reparation
+  //  d hier ecrivait « ce statut n a QU UN ecrivain dans toute l app ». C est
+  //  FAUX, et la contre-lecture a eu raison de le relever : cinq chemins
+  //  ecrivent `state:ist`, et deux d entre eux peuvent bel et bien y deposer
+  //  « offen ». Ce qui est vrai, et qui suffit, est plus etroit : un seul
+  //  chemin pose « offen » SUR UNE LIGNE, a partir d un geste humain ; les
+  //  autres ECRASENT le magasin entier, ce qui en fait des chemins interdits
+  //  (regle F) plutot que des semoirs.
+  //   ① `MaPlan#saveIst` (ancre `const saveIst=async(e,dd,von,bis)=>`) calcule
+  //      le statut par `const st=Math.abs(istN-e.net)<=tol?"ok":"offen"` avec
+  //      `const tol=+data.stammdaten.istToleranz||15`, et ecrit la ligne seule
+  //      (`setIst({...ist,[e.id]:{von,bis,st,...,plan:e.net}})`). C est LE
+  //      producteur, et il vit dans la vue du Mitarbeiter.
+  //   ② `useDemo` (ancres `const useDemo=async()=>` et `setIst(S.ist||{})`)
+  //      pose bien du « offen » — la graine le porte, ancre `st:"offen"` dans
+  //      src/lib/demoData.js — et il n est derriere AUCUN role : il pend au
+  //      bouton « Demo laden » de l ecran de connexion (ancre `onDemo={useDemo}`).
+  //      Mais il REMPLACE tout le monde : semaines, Stammdaten, et les vingt
+  //      magasins d etat. Le jouer sur le staging effacerait la campagne
+  //      VT2609 entiere. Interdit par la regle F, pas par un droit.
+  //   ③ `tabellenWiederherstellen` (src/lib/backup.js) restaure les tables
+  //      d une photo, et `state:ist` est dans sa liste. Meme nature que ② :
+  //      un retour dans le temps de tout le magasin, pas un semis.
+  //   ④ la Praesenz-Kontrolle de la Durchfuehrung pose `st: "ok"` EN DUR
+  //      (ancre `setIst && setIst({ ...ist,` dans
+  //      src/modules/durchfuehrung/components/PraesenzKontrolle.jsx), quelles
+  //      que soient les heures tapees : elle ne peut pas produire « offen ».
+  //   ⑤ le semis d usine pose `st: "ok"` lui aussi (ancre `quelle: "saat"`
+  //      dans src/modules/einsatzsteuerung/saat.js) et son retrait
+  //      `istOhneSaat` (ancre `setIst(istOhneSaat(ist, week.tag, bi))` dans
+  //      SaatPanel.jsx) ne fait qu enlever. Son panneau n est de toute facon
+  //      rendu qu au master ET avec `?saat=1` : ancre
+  //      `export function saatSichtbar(rolle, suche)`, qui exige
+  //      `String(rolle||"")==="master"` puis `get("saat") === "1"`.
+  //  Enfin les deux boutons de CE bloc CONSOMMENT le statut (ancres
+  //  `setIst({...ist,[id]:{...r,st:"ok"}})` et `st:"abgelehnt",motiv:`) : ils
+  //  ne le creent pas.
+  //  Or ① vit dans la vue du Mitarbeiter : soit le compte mNN sur son propre
+  //  plan, soit un admin par la Mitarbeiter-Ansicht empruntee (ancre
+  //  `onViewAsMa&&istAdmin(drole)`), et `istAdmin` ne rend vrai que pour
+  //  master et chefin (ancre `export function istAdmin(drole){` dans
+  //  src/lib/roles.js). L Einsatzleitung n a aucune porte vers ce statut.
+  //
+  //  ET LE LOT VOISIN NE LA SEME PAS NON PLUS. `mitarbeiter-1` passe bien par
+  //  cette porte (ancre « mitarbeiter-ist-zeit »), mais il pose les heures DU
+  //  PLAN, lues sur la carte (decision du pupitre, REZEPTE §7.2) : l ecart
+  //  vaut zero, donc `st:"ok"`, jamais « offen ». Et le detourner ne suffirait
+  //  pas tant que le mois du jour reste CLOS : `saveIst` lit
+  //  `abschlussRepository.istGeschlossen(mon)` et part sur une Klärung de paie
+  //  (ancre `tt("Monat abgeschlossen — Korrektur anfragen?")`) sans jamais
+  //  toucher `state:ist`.
+  //
+  //  CE QUE LE LOT FAIT DONC. (1) Il MESURE l absence au lieu de la supposer :
+  //  le compte est l un des trois que la garde accepte, si bien que l absence
+  //  du bloc ne peut venir que de `istOffen.length === 0`. (2) Il refuse de
+  //  decider A LA PLACE DE LA CAMPAGNE le jour ou le bloc apparaitra.
+  //  Confirmer, c est faire entrer des heures dans une paie — l app le dit
+  //  elle-meme a l ecran, dans le sous-titre du bloc (« Bestätigte Ist-Zeiten
+  //  fließen in den Lohn. ») et dans le detail de sa question (ancre
+  //  `tt("Die bestätigten Ist-Zeiten fließen in den Lohn dieses Monats.")`).
+  //  C est cette phrase-la qui fait foi, et non le commentaire de source de
+  //  DurchfuehrungBoard.jsx que la reparation d hier citait comme s il etait
+  //  une clause de la fiche : il n en est pas une.
+  //  Et DEPUIS CET ECRAN il n y a pas de retour : des la premiere ecriture la
+  //  ligne quitte le bloc, et seule une nouvelle declaration du Mitarbeiter
+  //  pourrait la ramener a « offen ». La recette ne decide donc que d une
+  //  ligne dont le chantier porte la marque de CE lot (`BE-EL1`) ; sur une
+  //  ligne de la campagne ou d un lot voisin elle rend BLOCKED en nommant la
+  //  porte de retour qui manque a ce profil (consigne du 13.09). Et depuis la
+  //  reparation du 23.09 la marque ne suffit plus : la porte de retour est
+  //  CHERCHEE A L ECRAN avant tout clic, parce que le chantier est a nous mais
+  //  l homme et son mois de paie sont ceux de la campagne.
+  //
+  //  RIEN NE SE DECIDE SUR UN MOT ALLEMAND — ET LA PREUVE QUI ETAIT ECRITE
+  //  ICI ETAIT FAUSSE. Ce bandeau affirmait que le titre du bloc est
+  //  « volontairement HORS de `tt()` dans la source » et « reste le meme dans
+  //  les six langues ». C est faux deux fois, mesure dans la source du jour :
+  //   ① le composant qui rend la section traduit son titre — ancres
+  //     `function Sec({n,t,sub,children,actions})` puis
+  //     `<span className="sec-t">{tt(t)}</span>` dans src/legacy/App.jsx ; le
+  //     bloc passe bien par lui (ancre
+  //     `istOffen.length>0&&["master","chefin","einsatzleiter"].includes(drole||"")&&<Sec`) ;
+  //   ② tt() porte une regle dediee a cette forme exacte — ancre
+  //     `// "TITEL (3)" → "TITEL" übersetzen, Zusatz behalten` dans
+  //     src/i18n.js : elle coupe la parenthese et traduit la tete. Et la cle
+  //     `"IST-ZEITEN BESTÄTIGEN"` EST au dictionnaire fr (« CONFIRMER LES
+  //     HEURES RÉELLES ») comme au dictionnaire en (« CONFIRM ACTUAL TIMES »).
+  //  Le verdict tenait quand meme — le repli par la FORME rattrapait tout —,
+  //  mais il tenait par accident, et un lecteur qui aurait cru cette phrase
+  //  aurait pu retirer le repli. L ordre est donc INVERSE dans les deux
+  //  fonctions concernees (`istBlockLesen` et `istKnopfKlicken`) : la FORME du
+  //  bloc (`.drow span.mono` + `.linkbtn.gefahr`) decide, le titre n est plus
+  //  qu un filet. Tout le reste se lit sur des DONNEES ou des classes : `.b`
+  //  (le nom de l homme), `.fns` (le nom du chantier, une donnee saisie),
+  //  `.mono` (des chiffres), `button.linkbtn` et sa classe `gefahr`,
+  //  `.modal-bg .m-actions button.btn-prim`.
   // ----------------------------------------------------------
   "einsatzleiter-cockpit-ist-zeiten": async (page, o, g) => {
     const auf = await zumCockpit(page, o);
     if (!auf.ok) return { statut: "BLOCKED", grund: auf.grund };
     const bloc = await istBlockLesen(page);
+
+    // ========================================================
+    //  L ABSENCE SE NOMME PAR SA CAUSE, PAS PAR SON SYMPTOME.
+    //  Deux conditions ferment ce bloc (ancre de la garde,
+    //  `istOffen.length>0&&["master","chefin","einsatzleiter"]`) : le role, et
+    //  le compte. La premiere est VRAIE ici — « einsatzleiter » est l un des
+    //  trois roles listes —, donc l absence du bloc ne peut venir que de la
+    //  seconde. Ce n est pas un refus de droit, et le motif le dit.
+    // ========================================================
     if (!bloc.da) {
-      return { statut: "BLOCKED", lu: bloc,
-        grund: "le bloc « IST-ZEITEN BESTÄTIGEN » n est pas rendu : `istOffen` est vide, aucune entree de state:ist "
-          + "n est au statut « offen ». Seule la saisie d un Mitarbeiter (MaPlan#saveIst) cree ce statut, et seulement "
-          + "au dela de ±istToleranz (15 min) ; la Praesenz-Kontrolle de l Einsatzleiter ecrit toujours st:\"ok\", et le "
-          + "profil einsatzleiter n a pas la Mitarbeiter-Ansicht. Precondition a fabriquer par le pupitre : sous un "
-          + "compte mNN, saisir une Ist-Zeit ecartee de plus de 15 min du plan sur une Schicht d octobre." };
+      return { statut: "BLOCKED",
+        lu: { ...bloc,
+          rolle_in_der_garde: "einsatzleiter — l un des trois roles acceptes par la garde du bloc, donc le droit passe",
+          fehlende_bedingung: "istOffen.length > 0 (ancre `const istOffen=Object.entries(ist||{})`)" },
+        grund: "le bloc « IST-ZEITEN BESTÄTIGEN » n est pas rendu, et ce n est PAS un refus de droit : le profil "
+          + "einsatzleiter est l un des trois que la garde accepte (ancre App.jsx "
+          + "`istOffen.length>0&&[\"master\",\"chefin\",\"einsatzleiter\"].includes(drole||\"\")`), si bien que la seule "
+          + "condition qui manque est le compte — aucune entree de `state:ist` n est au statut « offen » (ancre "
+          + "`const istOffen=Object.entries(ist||{})`). "
+          + "QUI PEUT POSER « offen » : cinq chemins ecrivent `state:ist`, mais un seul le pose LIGNE PAR LIGNE a "
+          + "partir d un geste humain — `MaPlan#saveIst` (ancre `const saveIst=async(e,dd,von,bis)=>`), qui calcule "
+          + "`const st=Math.abs(istN-e.net)<=tol?\"ok\":\"offen\"` avec `const tol=+data.stammdaten.istToleranz||15`. "
+          + "Les autres ne sement pas, ils ECRASENT : `useDemo` (ancres `const useDemo=async()=>` et "
+          + "`setIst(S.ist||{})`) depose bien du « offen » — sa graine le porte, ancre `st:\"offen\"` dans "
+          + "src/lib/demoData.js — et il n est derriere aucun role (ancre `onDemo={useDemo}`, bouton « Demo laden » de "
+          + "l ecran de connexion), mais il remplace la totalite du monde et effacerait la campagne VT2609 : chemin "
+          + "INTERDIT par la consigne du 13.09, pas par un droit ; `tabellenWiederherstellen` (src/lib/backup.js) "
+          + "restaure `state:ist` depuis une photo, meme nature. Les deux derniers ne peuvent pas produire « offen » : "
+          + "la Praesenz-Kontrolle pose `st: \"ok\"` EN DUR (ancre `setIst && setIst({ ...ist,` dans "
+          + "PraesenzKontrolle.jsx) et le semis d usine aussi (ancre `quelle: \"saat\"` dans saat.js), dont le panneau "
+          + "exige master ET `?saat=1` (ancre `export function saatSichtbar(rolle, suche)`). Les deux boutons de ce "
+          + "bloc consomment le statut (ancres `setIst({...ist,[id]:{...r,st:\"ok\"}})` et `st:\"abgelehnt\",motiv:`) "
+          + "au lieu de le creer. Or `saveIst` vit dans la vue du Mitarbeiter, a laquelle ce compte n a pas acces : la "
+          + "Mitarbeiter-Ansicht empruntee exige `istAdmin(drole)` (ancre `onViewAsMa&&istAdmin(drole)`), qui ne rend "
+          + "vrai que pour master et chefin (ancre `export function istAdmin(drole){` dans src/lib/roles.js). "
+          + "PRECONDITION, SON PORTEUR ET SON GESTE : un compte mNN, sur son propre Plan, ligne « 🕒 Ist » de la carte "
+          + "(ancre `data-testid=\"mc-ln-ist\"`) puis le bouton `tt(\"Zeiten erfassen\")`, avec un couple von/bis "
+          + "ecarte de PLUS DE 15 MINUTES du plan. Le seul lot du balayage qui passe par cette porte est "
+          + "`mitarbeiter-1` (ancre « mitarbeiter-ist-zeit »), et il ne seme pas : il pose volontairement les heures "
+          + "DU PLAN (REZEPTE §7.2), donc un ecart nul, donc `st:\"ok\"`. "
+          + "LA CHAINE A MONTER, DANS CET ORDRE, car QUATRE conditions doivent tenir ensemble : (1) le mois de la "
+          + "Schicht doit etre OUVERT — sur un mois clos `saveIst` lit `abschlussRepository.istGeschlossen(mon)` et "
+          + "part sur une Klärung de paie (ancre `tt(\"Monat abgeschlossen — Korrektur anfragen?\")`) sans ecrire "
+          + "`state:ist` ; 2026-10 etant clos par accident, il faut que la chefin le rouvre (ancres "
+          + "`tt(\"Monat wieder öffnen\")` et `abschlussRepository.oeffnen({ monat, grund, rolle: drole` dans "
+          + "src/modules/abschluss/components/MonatsAbschluss.jsx, motif obligatoire) ; (2) la Schicht doit etre "
+          + "PASSEE ou du jour et COMPTEE (ancre `dd&&dd<=new Date()&&e.wirk.zaehlt`, qui ouvre la ligne "
+          + "`data-testid=\"mc-ln-ist\"`), sans quoi la ligne « 🕒 Ist » n existe pas sur la carte du Mitarbeiter — le "
+          + "Kasten « BE-EL2 Probekasten 2026-10-07 » ne convient donc pas, il est pose le JEUDI 08.10, donc dans le "
+          + "futur de l horloge de test, ET il porte la marque d un AUTRE lot, que la regle F ne couvre pas ici ; "
+          + "(3) la Schicht doit vivre sur un chantier MARQUE « BE-EL1 » pour que ce lot "
+          + "puisse la decider sans toucher la campagne (voir le garde-fou ci-dessous). Un chantier de ce lot "
+          + "conviendrait (« BE-EL1 Probebaustelle <tag> », pose par « einsatzleiter-plan-kasten-poser » et peuple par "
+          + "« einsatzleiter-plan-equipe-affecter »), mais il est DETRUIT par la derniere ancre du lot (`delB`, qui "
+          + "purge aussi `state:ist` — ancre `for (const key of [\"state:ist\", \"state:anwesen\", \"state:psaq\"])` "
+          + "dans src/lib/baustelleCascade.js) : la semence devrait donc etre plantee et consommee DANS LE MEME "
+          + "balayage, entre l affectation de l homme et la suppression de la Baustelle ; (4) et meme alors, la PORTE "
+          + "DE RETOUR devrait etre rendue a l ecran avant le clic — le groupe `.side-grp.mvs-grp` de la barre "
+          + "laterale (ancre `function MaViewSwitch({list,onPick})`, garde `onViewAsMa&&istAdmin(drole)`) —, parce "
+          + "que le chantier est a ce lot mais l homme et son mois de paie sont ceux de la campagne. Sans cette "
+          + "quatrieme condition l ancre reste BLOCKED meme quand le bloc apparait." };
     }
     if (!bloc.zeilen.length) {
-      return { statut: "FAIL", lu: bloc, grund: "le bloc « IST-ZEITEN BESTÄTIGEN » est rendu sans aucune ligne" };
+      return { statut: "FAIL", lu: bloc,
+        grund: "le bloc « IST-ZEITEN BESTÄTIGEN » est rendu sans aucune ligne : son titre annonce `istOffen.length` "
+          + "et la garde qui l ouvre exige ce meme compte non nul (ancre "
+          + "`istOffen.length>0&&[\"master\",\"chefin\",\"einsatzleiter\"]`), le corps ne peut donc pas etre vide" };
     }
-    const zeile = bloc.zeilen[0];
-    const bestaetigen = (zeile.knoepfe || []).find((b) => !b.gefahr);
-    if (!bestaetigen) {
-      return { statut: "BLOCKED", lu: bloc, grund: "la ligne ne porte pas le bouton de confirmation (`button.linkbtn` sans la classe `gefahr`)" };
+
+    // ========================================================
+    //  LE GARDE-FOU : ON NE DECIDE QUE DE CE QUE LE BALAYAGE A SEME.
+    //  Ce qui se joue ici n est pas une lecture : c est un releve d heures qui
+    //  ENTRE DANS LE LOHN d une personne reelle. C est l app qui le dit a
+    //  l ecran, et c est cette phrase-la qui fait foi : le sous-titre du bloc
+    //  (« Bestätigte Ist-Zeiten fließen in den Lohn. ») et le detail de sa
+    //  question (ancre `tt("Die bestätigten Ist-Zeiten fließen in den Lohn
+    //  dieses Monats.")`). Et il n y a pas de porte de retour depuis cet ecran
+    //  — c etait le garde manquant. On ne touche donc qu une ligne dont le
+    //  chantier porte la marque `BE-EL1`, celle de CE lot : ni une ligne de la
+    //  campagne VT2609 (consigne du 13.09), ni une ligne semee par un lot
+    //  voisin (« BE-EL2 … » et les autres), que la regle F ne couvre pas.
+    // ========================================================
+    const meine = bloc.zeilen.filter((z) => BE_MARKE.test(z.ort || "") || BE_MARKE.test(z.text || ""));
+    if (!meine.length) {
+      return { statut: "BLOCKED",
+        lu: { zeilen: bloc.zeilen.map((z) => ({ name: z.name, ort: z.ort, plan: z.plan })),
+          marke_gesucht: String(BE_MARKE) },
+        grund: `le bloc porte ${bloc.zeilen.length} ligne(s), mais AUCUNE sur un chantier marque « BE-EL1 » (la marque `
+          + "de ce lot) : elles appartiennent a la campagne VT2609, ou a un lot voisin dont ce lot n est pas le "
+          + "fabricant. Ce lot ne les decide pas. Confirmer, c est faire entrer des "
+          + "heures dans la paie d une personne reelle — l app l ecrit elle-meme sous le titre du bloc "
+          + "(« Bestätigte Ist-Zeiten fließen in den Lohn. ») et dans le detail de sa question (ancre "
+          + "`tt(\"Die bestätigten Ist-Zeiten fließen in den Lohn dieses Monats.\")`) — et DEPUIS CET ECRAN il n y a "
+          + "pas de retour : des que le statut passe a « ok » (ancre `setIst({...ist,[id]:{...r,st:\"ok\"}})`) ou "
+          + "« abgelehnt » (ancre `st:\"abgelehnt\",motiv:`), la ligne quitte le bloc, dont la garde n admet que le "
+          + "statut « offen » (ancre `const istOffen=Object.entries(ist||{})`). LA PORTE DE RETOUR MANQUANTE, nommee : "
+          + "seule une nouvelle declaration du Mitarbeiter (sa carte, ligne `data-testid=\"mc-ln-ist\"` → bouton "
+          + "`tt(\"Zeiten erfassen\")` → `saveIst`) peut reposer « offen », et ce profil n y a pas acces (`istAdmin` "
+          + "ne rend vrai que pour master et chefin, ancre `export function istAdmin(drole){` dans src/lib/roles.js). "
+          + "Chantier(s) lu(s) : " + bloc.zeilen.map((z) => z.ort || z.name).join(" · ") };
     }
+    // ========================================================
+    //  LA PORTE DE RETOUR SE CONSTATE AVANT DE TOUCHER QUOI QUE CE SOIT.
+    //
+    //  C est la regle que deux recettes ont violee le 17.09, et elles ont
+    //  laisse le monde casse : l une a ferme le mois de paie 2026-10 sans
+    //  savoir le rouvrir, l autre a pose un Storno sans le lever. Ici le
+    //  geste est de la meme famille et il est pire : confirmer une Ist-Zeit
+    //  fait entrer des heures dans le Lohn d une PERSONNE REELLE de la
+    //  campagne — l app l ecrit elle-meme sous le titre du bloc
+    //  (« Bestätigte Ist-Zeiten fließen in den Lohn. ») et dans le detail de
+    //  sa question (ancre `tt("Die bestätigten Ist-Zeiten fließen in den Lohn
+    //  dieses Monats.")`).
+    //
+    //  CE QUE LA RECETTE S AUTORISAIT, ET POURQUOI ELLE NE LE PEUT PAS. Elle
+    //  se reclamait de la regle F (« un objet que la recette a fabrique »)
+    //  parce que la ligne porte la marque du balayage. Mais la marque porte
+    //  sur le NOM DU CHANTIER : l HOMME, lui, est un Mitarbeiter reel de la
+    //  campagne, et le mois de paie touche est celui de la campagne. Un
+    //  chantier marque ne rend pas la paie de cet homme reversible. Elle le
+    //  SAVAIT, d ailleurs : le bandeau ci-dessus nommait deja la porte
+    //  manquante, et posait le fait quand meme. C est exactement la
+    //  signature que le contre-lecteur cherchait.
+    //
+    //  ON NE SUPPOSE PLUS, ON MESURE (voir `rueckwegIstZeiten`). Tant que
+    //  l ecran n offre pas a CE profil de quoi reposer « offen », l ancre ne
+    //  clique rien et rend BLOCKED en nommant la precondition. Le jour ou la
+    //  chaine de semis existera, la sonde verra la porte et l ancre jouera
+    //  sans qu une ligne de plus soit ecrite ici.
+    // ========================================================
+    const rueckweg = await rueckwegIstZeiten(page);
+    if (!rueckweg.maAnsicht) {
+      return { statut: "BLOCKED",
+        lu: { rueckweg,
+          meineZeilen: meine.map((z) => ({ name: z.name, ort: z.ort, plan: z.plan })),
+          marke_gesucht: String(BE_MARKE) },
+        grund: `le bloc porte ${meine.length} ligne(s) marquee(s) « BE-EL1 », mais RIEN N A ETE CLIQUE : la porte de `
+          + "retour n est pas rendue a ce profil, et elle a ete cherchee A L ECRAN avant tout geste. Confirmer une "
+          + "Ist-Zeit fait entrer des heures dans le Lohn d une personne reelle de la campagne (l app l ecrit sous le "
+          + "titre du bloc, « Bestätigte Ist-Zeiten fließen in den Lohn. », et dans le detail de sa question, ancre "
+          + "`tt(\"Die bestätigten Ist-Zeiten fließen in den Lohn dieses Monats.\")`), et le chantier marque ne rend "
+          + "pas cette paie reversible : le chantier porte la marque du balayage, l HOMME est un Mitarbeiter de la "
+          + "campagne. LA PORTE CHERCHEE : le groupe `.side-grp.mvs-grp` de la barre laterale (ancre "
+          + "`function MaViewSwitch({list,onPick})`), rendu sous `onViewAsMa&&istAdmin(drole)` — `istAdmin` ne rend "
+          + "vrai que pour master et chefin (ancre `export function istAdmin(drole){` dans src/lib/roles.js). "
+          + `Barre laterale rendue : ${rueckweg.navDa ? "oui" : "NON (la sonde a pu mesurer trop tot)"} ; groupe `
+          + "« Mitarbeiter-Ansicht » : absent. PRECONDITION POUR JOUER CETTE ANCRE, a monter dans le meme balayage : "
+          + "un profil master ou chefin doit pouvoir reposer « offen » sur la ligne par `MaPlan#saveIst` (ancre "
+          + "`const saveIst=async(e,dd,von,bis)=>`, carte du Mitarbeiter, ligne `data-testid=\"mc-ln-ist\"` puis "
+          + "bouton `tt(\"Zeiten erfassen\")`) — donc, dans l ordre : mois de la Schicht OUVERT (2026-10 est clos par "
+          + "accident ; ancres `tt(\"Monat wieder öffnen\")` et "
+          + "`abschlussRepository.oeffnen({ monat, grund, rolle: drole`, motif obligatoire), Schicht PASSEE et COMPTEE "
+          + "(ancre `dd&&dd<=new Date()&&e.wirk.zaehlt`), chantier marque BE-EL1, et le porteur de la porte de retour "
+          + "present pendant tout le balayage. Tant que ces quatre conditions ne tiennent pas ensemble, ce geste ne "
+          + "doit pas se jouer." };
+    }
+
+    const zeile = meine[0];
     const vorher = bloc.zeilen.length;
-    const geklickt = await page.evaluate(() => {
-      const secs = [...document.querySelectorAll("section.sec")];
-      const s = secs.find((x) => /IST[-\s]?ZEIT/i.test(((x.querySelector(".sec-t") || {}).innerText || "")))
-        || secs.find((x) => x.querySelector(".sec-b .drow span.mono") && x.querySelector(".sec-b .linkbtn.gefahr"));
-      const r = s && s.querySelector(".sec-b .drow");
-      const b = r && r.querySelector("button.linkbtn:not(.gefahr)");
-      if (!b || b.disabled) return false;
-      b.scrollIntoView({ block: "center", behavior: "instant" });
-      b.click();
-      return true;
+    // Les AUTRES lignes du bloc, retenues AVANT toute ecriture : elles sont le
+    // temoin positif du rechargement, plus bas. Elles viennent de `state:ist`
+    // lui-meme, ce qui est la seule preuve directe que ce magasin a ete relu.
+    const zeugenZeilen = bloc.zeilen.filter((z) => z.i !== zeile.i).map((z) => ({ name: z.name, plan: z.plan }));
+
+    // Le rang seul ne suffit pas : la ligne est RE-IDENTIFIEE et sa marque
+    // RELUE dans le meme `evaluate` que le clic (voir `istKnopfKlicken`).
+    const geklickt = await istKnopfKlicken(page, {
+      i: zeile.i, gefahr: false, marke: BE_MARKE,
+      erwartet: { name: zeile.name, ort: zeile.ort, plan: zeile.plan },
     });
-    if (!geklickt) return { statut: "BLOCKED", lu: bloc, grund: "le bouton de confirmation n est pas cliquable" };
-    // Le clic n ecrit rien : il OUVRE une question qui nomme l homme, le plan
-    // et l ecart. Rien n est pose tant qu on n a pas repondu.
+    if (!geklickt.ok) {
+      return { statut: "BLOCKED", lu: { zeile, bloc: bloc.zeilen.length, geklickt },
+        grund: `le bouton de confirmation ne se joue pas : ${geklickt.grund}` };
+    }
+
+    // ========================================================
+    //  LE CLIC N ECRIT RIEN — IL OUVRE UNE QUESTION (10e forme du faux vert).
+    //  On lit la boite AVANT d y repondre, parce que son texte est compose du
+    //  nom de l homme puis de ses heures declarees (ancre
+    //  `tt("Ist-Zeiten bestätigen?")`, dont le `text:` est
+    //  `${e?e.name:id} · ${r.von}–${r.bis} (…)`). Une boite qui s ouvrirait
+    //  sans nommer personne ferait signer une paie a l aveugle, et un PASS
+    //  pris apres coup ne l aurait jamais vu. On ne lit ni le titre ni le
+    //  bouton : ce sont des libelles traduits — seuls le NOM et les CHIFFRES
+    //  sont les memes dans les six langues.
+    // ========================================================
+    const box = await modalAbwarten(page, 12);
+    if (!box) {
+      return { statut: "FAIL", lu: { zeile, geklickt },
+        grund: "le clic sur le bouton de confirmation n ouvre aucune boite : la source en ouvre une (ancre "
+          + "`tt(\"Ist-Zeiten bestätigen?\")`), et rien ne doit etre ecrit avant la reponse" };
+    }
+    const boxZeiten = String(box.text || "").match(/\d{1,2}:\d{2}/g) || [];
+    const nenntMann = !!zeile.name && String(box.text || "").includes(zeile.name);
+    const nenntZeiten = boxZeiten.length >= 2 && boxZeiten.every((h) => String(zeile.plan || "").includes(h));
+    if (!nenntMann || !nenntZeiten) {
+      const zu = await modalAbbrechen(page, 10);
+      return { statut: "FAIL", lu: { zeile, box, boxZeiten, nenntMann, nenntZeiten, abbruch: zu },
+        grund: "la boite de confirmation ne redit pas ce qu elle fait signer : son texte est compose du nom de l homme "
+          + "puis de ses heures declarees (ancre `tt(\"Ist-Zeiten bestätigen?\")`), et la lecture ne les retrouve pas. "
+          + `${nenntMann ? "" : `l homme « ${zeile.name} » n y est pas nomme ; `}`
+          + `${nenntZeiten ? "" : `les heures lues dans la boite (${boxZeiten.join(", ") || "aucune"}) ne sont pas celles de la ligne (« ${zeile.plan} ») ; `}`
+          + `texte lu : « ${box.text} ». `
+          + (zu.ok
+            ? "La boite a ete ANNULEE et refermee : rien n a ete ecrit."
+            : `LA BOITE N A PAS PU ETRE REFERMEE (${zu.grund}) : rien n a ete ecrit, mais l ecran reste sous son `
+              + "voile .modal-bg et doit etre repris a la main avant l ancre suivante.") };
+    }
+
     const frage = await modalBestaetigen(page, { sekunden: 12 });
-    if (!frage.ok) return { statut: "FAIL", lu: { bloc, frage }, grund: frage.grund };
-    await warten(1500);
+    if (!frage.ok) return { statut: "FAIL", lu: { zeile, box, frage }, grund: frage.grund };
+
+    // ========================================================
+    //  RELIRE SANS RECHARGER, PUIS SEULEMENT RECHARGER UNE FOIS (lecon B).
+    //  `setIst` est un etat React double d une ecriture miroir : l ecran se
+    //  vide tout de suite, le serveur suit derriere. On relit donc d abord a
+    //  l ecran (le bord de la fiche : « le bloc se vide des la premiere
+    //  ecriture »), puis on attend que la file soit VIDE avant l unique
+    //  rechargement qui separe « React a affiche » de « le serveur a garde ».
+    // ========================================================
     let nachher = await istBlockLesen(page);
-    for (let i = 0; i < 12 && nachher.da && nachher.zeilen.length >= vorher; i++) {
+    for (let i = 0; i < 20 && nachher.da && nachher.zeilen.length >= vorher; i++) {
       await warten(800);
       nachher = await istBlockLesen(page);
     }
-    const weniger = !nachher.da || nachher.zeilen.length < vorher;
-    if (!weniger) {
-      return { statut: "FAIL", lu: { vorher, frage: frage.gelesen, nachher },
-        grund: `la ligne confirmee reste dans le bloc : ${vorher} ligne(s) avant, ${nachher.zeilen.length} apres` };
+    if (!(!nachher.da || nachher.zeilen.length < vorher)) {
+      return { statut: "FAIL", lu: { zeile, vorher, frage: frage.gelesen, nachher },
+        grund: `la ligne confirmee reste dans le bloc apres 16 s de relecture sans rechargement : ${vorher} ligne(s) `
+          + `avant, ${nachher.zeilen.length} apres. La fiche donne ce bord pour acquis (« le bloc se vide des la `
+          + "premiere ecriture, pas de doublon possible depuis cet ecran »)" };
     }
-    return { statut: "PASS", lu: { zeile, frage: frage.gelesen, vorher, nachher: nachher.da ? nachher.zeilen.length : 0,
-      hinweis: "la ligne quitte le bloc des la premiere ecriture : pas de double confirmation possible depuis cet ecran" } };
+
+    const schreibungen = await schreibungenAbwarten(page, 240);
+    await page.reload({ waitUntil: "networkidle2" });
+    const wieder = await zumCockpit(page, o);
+    if (!wieder.ok) {
+      return { statut: "FAIL", lu: { zeile, vorher, nachher: nachher.da ? nachher.zeilen.length : 0, schreibungen },
+        grund: `l ecriture est partie mais le Cockpit n est plus atteignable apres le rechargement : ${wieder.grund}` };
+    }
+
+    // ========================================================
+    //  UNE ABSENCE NE PROUVE RIEN TANT QUE LA PAGE N A PAS RELU (8e faux vert,
+    //  applique au magasin au lieu de la route).
+    //
+    //  `zumCockpit` n attend que `.cock-head`, et cette coquille se rend AVANT
+    //  que `state:ist` ne soit arrive : au demarrage l app lit tous ses
+    //  magasins en une seule vague (ancre `sGet("state:ist",{})` dans le grand
+    //  `Promise.all` du montage, suivie de `setIstS(vIst)`), et le temps reel
+    //  les relit ensuite un par un (ancre `lade("state:ist",setIstS,{})`).
+    //  Conclure « la ligne n est pas revenue » des que le bloc est absent,
+    //  c est donc prendre un PASS sur une page qui n a encore RIEN relu — le
+    //  defaut exact que la contre-lecture a releve.
+    //
+    //  ON EXIGE DONC UN TEMOIN POSITIF, et on le prend dans `state:ist`
+    //  lui-meme : les AUTRES lignes du bloc, relevees avant l ecriture. Leur
+    //  retour prouve que le magasin a ete relu ET que le bloc se rend.
+    //  Quand la ligne semee etait la SEULE du bloc, ce temoin n existe pas :
+    //  l ecran n offre alors aucune marque alimentee par `state:ist`. Dans ce
+    //  cas on ne CLAIME PAS la persistance — on le dit —, mais on continue de
+    //  guetter le retour de la ligne pendant toute la fenetre : le controle
+    //  perd son pouvoir de PROUVER l absence, jamais celui de DETECTER une
+    //  reapparition, qui reste un FAIL.
+    // ========================================================
+    const habeZeugen = zeugenZeilen.length > 0;
+    const gleich = (z) => z.name === zeile.name && z.plan === zeile.plan;
+    let nachLaden = await istBlockLesen(page);
+    let zeugenDa = false;
+    let wiederDa = false;
+    for (let i = 0; i < 80; i++) { // 80 x 750 ms = 60 s
+      const zeilen = (nachLaden && nachLaden.zeilen) || [];
+      wiederDa = !!(nachLaden.da && zeilen.some(gleich));
+      zeugenDa = habeZeugen && zeugenWiederDa(zeugenZeilen, zeilen);
+      if (wiederDa || zeugenDa) break;
+      await warten(750);
+      nachLaden = await istBlockLesen(page);
+    }
+    if (wiederDa) {
+      return { statut: "FAIL", lu: { zeile, vorher, nachher: nachher.zeilen.length, nachLaden, schreibungen },
+        grund: "la ligne avait quitte le bloc a l ecran, et elle REVIENT apres le rechargement : l ecriture du statut "
+          + "« ok » (ancre `setIst({...ist,[id]:{...r,st:\"ok\"}})`, miroir `spiegelSchreiben(\"state:ist\",v)`) n a "
+          + "pas ete gardee par le serveur" };
+    }
+    if (habeZeugen && !zeugenDa) {
+      // Les temoins ne sont pas revenus en 60 s : ce n est pas une preuve que
+      // le serveur a garde, c est une page qui n a pas fini de relire (ou un
+      // `state:ist` vide). On ne rend pas vert sur un doute (lecon H).
+      return { statut: "FAIL",
+        lu: { zeile, vorher, zeugenZeilen, nachLaden, schreibungen },
+        grund: `apres le rechargement, aucune des ${zeugenZeilen.length} autre(s) ligne(s) du bloc n est revenue en `
+          + "60 s, et il en aurait suffi d UNE. Sans temoin, l absence de la ligne confirmee ne prouve rien : elle "
+          + "peut venir de `state:ist` pas encore relu (ancre `sGet(\"state:ist\",{})` dans le `Promise.all` du "
+          + "montage, puis `setIstS(vIst)`). Deux lectures possibles, et on ne tranche pas a la place du pupitre : "
+          + "ou la page n a pas fini de relire, ou un autre profil a decide ces lignes pendant le guet. Temoins "
+          + "attendus : " + zeugenZeilen.map((z) => `${z.name} · ${z.plan}`).join(" · ")
+          + ". Rien n est casse dans le monde : la ligne de ce lot a bien ete confirmee, c est la PREUVE de sa "
+          + "persistance qui manque." };
+    }
+
+    return { statut: "PASS",
+      lu: { zeile: { name: zeile.name, ort: zeile.ort, plan: zeile.plan }, geklickt, frage: frage.gelesen,
+        // La porte de retour a ete CONSTATEE a l ecran avant le clic (regle 2) :
+        // c est ce qui a permis de jouer ce geste, et le rapport doit le dire
+        // autant que le verdict.
+        rueckweg_vor_dem_geste: "le groupe `.side-grp.mvs-grp` (Mitarbeiter-Ansicht) etait rendu dans la barre "
+          + "laterale avant le clic : un porteur de `MaPlan#saveIst` peut reposer « offen » sur cette ligne",
+        vorher, nachher: nachher.da ? nachher.zeilen.length : 0,
+        nach_dem_laden: nachLaden.da ? nachLaden.zeilen.length : 0, schreibungen,
+        zeuge_nach_dem_laden: habeZeugen
+          ? `au moins une des ${zeugenZeilen.length} autre(s) ligne(s) du bloc est revenue apres le rechargement `
+            + `(attendues : ${zeugenZeilen.map((z) => z.name).join(", ")}) : \`state:ist\` a donc bien ete relu, et la `
+            + "ligne confirmee n y est plus"
+          : "PAS DE TEMOIN POSITIF : la ligne semee etait la seule du bloc, donc le bloc disparait tout entier et "
+            + "l ecran n offre plus aucune marque alimentee par `state:ist`. La persistance cote serveur n est donc "
+            + "PAS prouvee par ce rechargement ; ce qui est prouve, c est la relecture a l ecran sans rechargement, "
+            + "et qu en 60 s de guet la ligne n est pas reapparue. Pour prouver la persistance il faudrait deux "
+            + "lignes semees",
+        nicht_gespielt: "la moitie « ablehnen » de la fiche (motif obligatoire → `st:\"abgelehnt\"`, ancre "
+          + "`tt(\"Ist-Zeiten ablehnen?\")`) demanderait une SECONDE ligne semee : on ne refuse pas une heure qu on "
+          + "vient de confirmer, et il n y en avait qu une portant la marque du balayage",
+        hinweis: "la ligne quitte le bloc des la premiere ecriture (bord de la fiche : pas de double confirmation "
+          + "possible depuis cet ecran), et la boite avait bien nomme l homme et les heures qu elle faisait entrer "
+          + "dans le Lohn" } };
   },
 
   // ----------------------------------------------------------
@@ -996,6 +1701,20 @@ export const GESTE = {
       neueKarte: { titel: neueKarte && neueKarte.titel, uhrzeit: neueKarte && neueKarte.uhrzeit },
       kastenId: kopf.id, tageAn: kopf.tageAn, uhrzeit: zeit, titelImFeld: kopf.titel,
       toasts: toasts.map((t) => t.text).slice(0, 3),
+      // CE QUE CETTE ANCRE LAISSE DERRIERE ELLE, DIT PLUTOT QUE TU. Le Kasten
+      // pose ici n est defait que par la DERNIERE ancre du lot (`delB`), qui
+      // cherche sa cible par NOM. Or ce Kasten n a pas encore de nom : c est
+      // l ancre suivante qui le lui donne. Joue dans la chaine, tout se
+      // referme ; joue SEULE (`--anker einsatzleiter-plan-kasten-poser`),
+      // cette ancre laisse dans la campagne un Kasten anonyme que le nettoyage
+      // du lot ne retrouvera jamais. On ne le nomme pas ici pour autant : la
+      // preuve de l ancre suivante est precisement qu elle POSE ce nom sur un
+      // Kasten qui n en a pas, et la lui voler en ferait un faux vert.
+      nachlass_wenn_allein_gespielt: `un Kasten SANS NOM sur la colonne du jour n° ${d} (carte « — », `
+        + `07:00-15:00) de la semaine du ${tagVon(g)}. Il n est efface que si l ancre `
+        + "« einsatzleiter-plan-kasten-nommer » le baptise puis que « einsatzleiter-plan-baustelle-supprimer » "
+        + `joue. Geste du pupitre apres un rejeu isole : ouvrir le Wochenplan sur la semaine du ${tagVon(g)}, `
+        + `colonne du jour n° ${d}, cliquer le « × » de la carte sans nom et confirmer.`,
       hinweis: "le Kasten nait VIDE : aucun nom, aucune cloche, rien ne pese nulle part. Le futur nom de ce lot est « "
         + titel + " », pose par l ancre suivante. Le Verlauf (kasten_angelegt) n est pas relisible sous ce profil : "
         + "l ecran Verlauf n est pas dans DISPO_ALLOW.einsatzleiter." } };
@@ -1270,7 +1989,13 @@ export const GESTE = {
     }
     return { statut: "PASS", lu: {
       titel, jourSupprime: d, joursRestants: nachKarten.map((k) => k.d),
-      frage: antwort.gelesen, unwiderruflich: /unwiderruflich|irr[ée]versible|irreversible/i.test(String(antwort.gelesen.details || "")),
+      frage: antwort.gelesen,
+      // OBSERVATION, PAS VERDICT — et dependante de la langue du compte. Le
+      // detail de la boite passe par tt() (src/i18n.auto.js porte tr, pl et
+      // ro) : un faux ici ne veut dire « le mot manque » que sous un compte
+      // de, fr ou en. AUCUN `if` ne s en sert, et c est voulu : le texte brut
+      // est juste a cote, dans `frage.details`, pour qui veut relire.
+      unwiderruflich_de_fr_en: /unwiderruflich|irr[ée]versible|irreversible/i.test(String(antwort.gelesen.details || "")),
       toasts: toasts.map((t) => t.text).slice(0, 3),
       hinweis: "la boite nomme le jour, le titre, les personnes retirees et les lignes de materiel datees de ce jour ; "
         + "la garde du mois clos est posee deux fois (au clic et dans delSchichtAusfuehren rappele par la boite)." } };
@@ -1339,19 +2064,36 @@ export const GESTE = {
     //  Ce qui se relit a cet ecran, c est la PLACE des cartes. Le decalage des
     //  fils de chat et des Bestätigungen, lui, ne s y lit pas : on ne le
     //  promet donc pas.
+    //
+    //  LE TEMOIN NE COMPARE PLUS DEUX CHAINES (voir `fremdeDiff`) : `dupB` ne
+    //  peut que deplacer les voisins, jamais en creer ; une Baustelle
+    //  etrangere apparue pendant nos quelques minutes vient d un autre profil,
+    //  et l accuser etait un faux rouge.
     // ========================================================
-    const vorF = vorAlle.map((c) => c.titel.filter((t) => t !== titel).join("|")).join("//");
-    const nachF = nachAlle.map((c) => c.titel.filter((t) => t !== titel).join("|")).join("//");
-    if (vorF !== nachF) {
-      return { statut: "FAIL", lu: { vorF, nachF, vorAlle, nachAlle, frage: antwort.gelesen },
-        grund: "la duplication a deplace des Baustellen etrangeres au lot dans la semaine affichee : « " + vorF
-          + " » -> « " + nachF + " »" };
+    const fremde = fremdeDiff(vorAlle, nachAlle, titel);
+    if (fremde.kaputt) {
+      const nenne = fremde.verschwunden.concat(fremde.verschoben.map((x) => `${x.titel} (colonne(s) ${x.vorher} → ${x.nachher})`));
+      return { statut: "FAIL", lu: { fremde, vorAlle, nachAlle, frage: antwort.gelesen },
+        grund: "la duplication a fait BOUGER des Baustellen etrangeres au lot dans la semaine affichee, alors que "
+          + "`dupB` ne doit qu inserer la copie a `splice(bi+1,0,cp)` : "
+          + nenne.join(" · ") + ". "
+          + (fremde.verschwunden.length
+            ? `DISPARUE(S) DE LA SEMAINE : ${fremde.verschwunden.join(" · ")} — a verifier au Wochenplan de la semaine `
+              + `du ${tagVon(g)} et, si elle manque vraiment, a reposer a la main (tuile « ＋ Baustelle » de la colonne, `
+              + "puis le nom et l adresse dans le Kasten ouvert). "
+            : "")
+          + "DEUXIEME LECTURE POSSIBLE, et le pupitre tranche : huit profils ecrivent dans ce monde pendant que la "
+          + "recette mesure, et le geste a dure plusieurs minutes (question, attente des ecritures, rechargement). Un "
+          + "autre profil a pu deplacer ou retirer ces Kasten lui meme. Ce rouge demande donc une verification a "
+          + "l ecran avant d accuser la duplication." };
     }
     return { statut: "PASS", lu: {
       titel, kartenVorher: vorKarten.map((k) => ({ tag: k.d, team: k.team })),
       kartenNachher: nachKarten.map((k) => ({ tag: k.d, team: k.team })),
       frage: antwort.gelesen,
-      nennt_verschub: /Bestätigung|Chat|Nummerierung|numerot/i.test(String(antwort.gelesen.details || "")),
+      // OBSERVATION, PAS VERDICT, et dependante de la langue : le detail passe
+      // par tt(). Aucun `if` ne s en sert ; le texte brut est dans `frage`.
+      nennt_verschub_de_fr_en: /Bestätigung|Chat|Nummerierung|numerot/i.test(String(antwort.gelesen.details || "")),
       // Le toast d ecart est « ⛔ <nom> kann nicht eingeplant werden — … », et
       // seule la phrase passe par tt() : le pictogramme, lui, ne se traduit
       // pas. Filtrer sur l allemand rendait une liste toujours vide sous un
@@ -1363,7 +2105,10 @@ export const GESTE = {
       person: sicher.person || null,
       tuerKlausel_gespielt: !!(sicher.person && sicher.person.ok),
       andereBaustellenVorher: vorAlle, andereBaustellenNachher: nachAlle,
-      andereBaustellenUnveraendert: vorF === nachF,
+      andereBaustellenUnveraendert: !fremde.kaputt,
+      // Une Baustelle etrangere APPARUE ne vient pas de nous : elle est dite,
+      // pas jugee (voir `fremdeDiff`).
+      fremdeNeuErschienen: fremde.neu,
       hinweis: "ce Kasten est le DERNIER bloc de la semaine (addForDay pousse en fin de `week.blocks`), donc le "
         + "`splice(bi+1,0,cp)` n a aucun bloc suivant a renumeroter : `chatRepository.bloeckeVerschieben` et "
         + "`bestaetigungRepository.bloeckeVerschieben` sont appeles mais ne deplacent rien. Le decalage lui meme ne se "
@@ -1410,9 +2155,11 @@ export const GESTE = {
       return { statut: "FAIL", lu: { vorKarten }, grund: "le clic sur « × » n ouvre aucune boite : la fiche promet une question avec le mot a taper" };
     }
     if (!frageVorher.wortVerlangt) {
-      await modalAbbrechen(page);
-      return { statut: "FAIL", lu: { frage: frageVorher },
-        grund: "la boite de suppression de Baustelle ne demande AUCUN mot de securite : la fiche exige `wort: LÖSCHEN`" };
+      const zu = await modalAbbrechen(page, 10);
+      return { statut: "FAIL", lu: { frage: frageVorher, abbruch: zu },
+        grund: "la boite de suppression de Baustelle ne demande AUCUN mot de securite : la fiche exige `wort: LÖSCHEN`."
+          + (zu.ok ? " La boite a ete refermee : rien n a ete supprime."
+            : ` ET ELLE NE SE REFERME PAS : ${zu.grund} — l ecran reste sous son voile, a repasser a la main.`) };
     }
     const antwort = await modalBestaetigen(page, { sekunden: 10 });
     if (!antwort.ok) return { statut: "FAIL", lu: { frage: frageVorher, antwort }, grund: antwort.grund };
@@ -1451,18 +2198,35 @@ export const GESTE = {
     //  un voisin, ou un `enthaeltBaustelle` trop large, se lit ICI : les
     //  colonnes de la semaine affichee ne portent plus les memes titres.
     //
-    //  PORTEE DU TEMOIN, dite sans la surestimer : il ne couvre que la SEMAINE
-    //  AFFICHEE, la seule que la mosaique rende. La cascade, elle, travaille
-    //  sur toutes les semaines. Un rouge ici est une certitude ; un vert ici
-    //  n est pas une preuve pour les autres semaines.
+    //  PORTEE DU TEMOIN, dite sans la surestimer, et DEUX FOIS plutot qu une :
+    //  il ne couvre que la SEMAINE AFFICHEE, la seule que la mosaique rende,
+    //  alors que la cascade travaille sur toutes les semaines. Et il ne juge
+    //  que ce que la cascade peut faire : RETIRER ou DEPLACER (voir
+    //  `fremdeDiff`). Le commentaire d hier ecrivait « un rouge est une
+    //  certitude » : c etait trop dire. La mesure dure jusqu a quatre-vingt-dix
+    //  secondes plus un rechargement, huit profils ecrivent pendant ce temps,
+    //  et une Baustelle etrangere APPARUE ne vient pas de nous. On la releve
+    //  sans l accuser ; une disparition ou un deplacement reste rouge, et le
+    //  motif dit la seconde lecture possible au lieu de la cacher.
     // ========================================================
-    const vorFremd = vorAlle.map((c) => c.titel.filter((t) => t !== titel).join("|")).join("//");
-    const nachFremd = endAlle.map((c) => c.titel.filter((t) => t !== titel).join("|")).join("//");
-    if (vorFremd !== nachFremd) {
-      return { statut: "FAIL", lu: { vorFremd, nachFremd, vorAlle, nachAlle: endAlle, frage: frageVorher,
+    const fremde = fremdeDiff(vorAlle, endAlle, titel);
+    if (fremde.kaputt) {
+      const nenne = fremde.verschwunden.concat(fremde.verschoben.map((x) => `${x.titel} (colonne(s) ${x.vorher} → ${x.nachher})`));
+      return { statut: "FAIL", lu: { fremde, vorAlle, nachAlle: endAlle, frage: frageVorher,
         toasts: toasts.map((t) => t.text).slice(0, 5) },
-        grund: "la cascade a deplace ou efface des Baustellen qui ne sont PAS celle du lot dans la semaine affichee : « "
-          + vorFremd + " » -> « " + nachFremd + " ». Consigne du 13.09 : les donnees de la campagne VT2609 ne s effacent pas." };
+        grund: "des Baustellen qui ne sont PAS celle du lot ont bouge dans la semaine affichee pendant la cascade : "
+          + nenne.join(" · ") + ". Consigne du 13.09 : les donnees de la campagne VT2609 ne s effacent pas, et "
+          + "`baustellenLoeschplan` ne doit retirer que les blocs dont le titre NORMALISE egale « " + titel + " ». "
+          + (fremde.verschwunden.length
+            ? `A REPARER SI LA CASCADE EST BIEN LA CAUSE : ${fremde.verschwunden.join(" · ")} — ces chantiers ne sont `
+              + `plus au Wochenplan de la semaine du ${tagVon(g)}. Ils se reposent a la main, colonne par colonne `
+              + "(tuile « ＋ Baustelle », puis le nom et l adresse dans le Kasten ouvert) ; leurs equipes, leur "
+              + "materiel et leurs fils de chat, eux, sont partis avec les magasins purges par "
+              + "`baustelleSidecarsLoeschen` et ne se reposent pas a l ecran : c est une restauration de sauvegarde. "
+            : "")
+          + "DEUXIEME LECTURE POSSIBLE, et le pupitre tranche : la mesure a dure jusqu a quatre-vingt-dix secondes "
+          + "plus un rechargement, huit profils ecrivent dans ce monde en meme temps, et l un d eux a pu deplacer ou "
+          + "retirer ces Kasten. A verifier a l ecran avant d accuser la cascade." };
     }
     return { statut: "PASS", lu: {
       titel, kartenVorher: vorKarten.map((k) => k.d), kartenNachher: endKarten.length,
@@ -1470,16 +2234,27 @@ export const GESTE = {
       wortVerlangt: frageVorher.wortVerlangt,
       knopfGesperrtOhneWort: antwort.zustand ? antwort.zustand.vorWort : null,
       knopfOffenMitWort: antwort.zustand ? antwort.zustand.nachWort === false : null,
-      nennt_backup: /[Bb]ackup/.test(String(frageVorher.details || "")),
-      nennt_unwiderruflich: /unwiderruflich/i.test(String(frageVorher.details || "")),
-      nennt_archiv: /archiv/i.test(String(frageVorher.details || "")),
+      // TROIS OBSERVATIONS, PAS TROIS VERDICTS, et deux d entre elles ne
+      // valent que sous un compte de, fr ou en : le detail de la boite passe
+      // par tt(), et src/i18n.auto.js porte tr, pl et ro. Aucun `if` ne s en
+      // sert. « backup » et « archiv » traversent les six langues telles
+      // quelles dans les dictionnaires actuels, mais rien ne le garantit :
+      // on les marque comme le reste plutot que de le promettre.
+      nennt_backup_de_fr_en: /[Bb]ackup/.test(String(frageVorher.details || "")),
+      nennt_unwiderruflich_de_fr_en: /unwiderruflich/i.test(String(frageVorher.details || "")),
+      nennt_archiv_de_fr_en: /archiv/i.test(String(frageVorher.details || "")),
       toasts: toasts.map((t) => t.text).slice(0, 5),
-      fremdeBaustellenUnveraendert: vorFremd === nachFremd,
-      fremdeVorher: vorFremd, fremdeNachher: nachFremd,
+      fremdeBaustellenUnveraendert: !fremde.kaputt,
+      fremdeVorher: vorAlle, fremdeNachher: endAlle,
+      // Une Baustelle etrangere APPARUE pendant la cascade vient d un autre
+      // profil : elle est dite, pas jugee (voir `fremdeDiff`).
+      fremdeNeuErschienen: fremde.neu,
       hinweis: "cette ancre fait aussi le menage du lot : la Baustelle « " + titel + " » n existe que pour lui, et la "
         + "cascade la cherche par NOM dans toutes les semaines (baustellenLoeschplan). Que le monde VT2609 n ait pas ete "
-        + "touche n est plus une promesse d en tete : `fremdeBaustellenUnveraendert` est JUGE ci-dessus, et un ecart rend "
-        + "FAIL. Ce verdict ne porte cependant que sur la semaine affichee, la seule que la mosaique rende. "
+        + "touche n est plus une promesse d en tete : `fremdeBaustellenUnveraendert` est JUGE ci-dessus — une Baustelle "
+        + "etrangere qui disparait ou qui change de colonne rend FAIL. Ce verdict ne porte cependant que sur la semaine "
+        + "affichee, la seule que la mosaique rende, et une Baustelle etrangere APPARUE n est pas jugee : elle ne peut "
+        + "pas venir d une cascade, et huit profils ecrivent dans ce monde pendant la mesure. "
         + "La cloche `baustelleGeloeschtNotif` (priorite kritisch) part vers chaque homme qui portait un "
         + "nom sur ce Kasten ; elle se relit sous le compte du Mitarbeiter, pas ici." } };
   },

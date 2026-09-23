@@ -23,35 +23,44 @@
 //     precondition ne peut pas se fabriquer sans toucher au monde, le geste
 //     rend BLOCKED en nommant ce qui manque. Un BLOCKED honnete vaut mieux
 //     qu un vert paye par une donnee detruite.
-//     · S89 (PSA) cree SA commande, statut « offen », montant 0,00 €, datee
-//       du jour que la PAGE voit : sans livraison elle n ecrit ni stock ni
-//       Kostenposition. Avant d en creer une, elle cherche celle d un lauf
-//       precedent — dans la corbeille d abord, puis dans la liste — et la
-//       reprend : un rejeu ne fabrique jamais une seconde commande.
-//     · S90 (pruefen) NE JOUE PLUS SUR `dz.zeilen[0]`. `statusSetzen`
-//       (src/modules/dateien/repository.js) REMPLACE l enregistrement entier :
-//       `bearbeiter` (qui avait pose l etat) et `ts` (quand) sont perdus pour
-//       toujours, et aucun geste de l application ne les rend. La piece jouee
-//       doit donc porter la marque de la recette dans son NOM. Le Datencenter
-//       n offre aucun depot a ce compte (DatencenterView ne rend que 👁, 🔍,
-//       ✎ et 🗑) : sans piece marquee, le geste rend BLOCKED, et c est la
-//       reponse juste.
+//     · S89 (PSA) cree SA commande, statut « offen », montant 0,00 €, sans
+//       livraison : elle n ecrit ni stock ni Kostenposition. Avant d en creer
+//       une, elle cherche celle d un lauf precedent — dans la corbeille
+//       d abord, puis dans la liste — et la reprend : un rejeu ne fabrique
+//       jamais une seconde commande. Sa DATE se choisit dans un mois OUVERT
+//       (voir ⑦) : c est la date, et elle seule, qui decide des trois portes.
+//     · S90 (pruefen) ne joue QUE sur une piece qui porte la marque de la
+//       recette dans son nom. Le 3e tour avait elargi le geste a « une piece
+//       du monde que l ecran montre vierge » ; la relecture du 23.09 l a
+//       ramene, parce que cette vacuite n est PAS lisible a l ecran (⑧) et
+//       que la remise en etat y ecrit des donnees NEUVES. Sans piece de la
+//       recette : BLOCKED, en nommant ce que la precondition exigerait.
+//       Cet ecran ne sait pas deposer de piece (DatencenterView ne rend que
+//       👁, 🔍, ✎ et 🗑) : la semence vient d ailleurs, elle est nommee.
 //     · S90 (anfordern) ne reclame QUE ce que la fiche dit de reclamer : une
 //       piece dont la validite est passee ou proche (`gueltigBis`, lue en
-//       JJ.MM.AAAA dans la boite). Reclamer un papier valide enverrait a un
-//       homme reel une cloche fausse que rien n efface.
+//       JJ.MM.AAAA dans la boite) — parce que la cloche qui part porte un
+//       TITRE ECRIT EN DUR, « Dokument läuft ab — bitte neues Dokument
+//       hochladen » (chercher ce titre dans datencenter/repository.js). Sur un papier valide
+//       jusqu en 2027, cette phrase est fausse, et rien ne l efface. Pour ne
+//       plus chercher a l aveugle, la recette lit la liste que la maison tient
+//       deja : l onglet « ⏳ N abgelaufen » de la section PRÜFUNG
+//       (chercher `abgelaufen` dans DokumentPruefung, le plus anciennement echu d abord),
+//       puis la barre de recherche du centre pour amener la ligne.
 //     · S91 (Unterkunft) ne pose un contrat que la ou elle peut en COPIER un :
 //       une maison qui porte deja un contrat actif couvrant le jour. Elle en
 //       copie le MONTANT (Miete = le total lu, Nebenkosten et Kaution a 0,
-//       donc la meme somme) ET LE TERME (`bis`), et pose une Kuendigungsfrist
-//       de 0 jour pour ne fabriquer aucune pastille « ✂ kündbar bis ».
-//       Elu ou non par `vertragAktivAm`, il rend donc le meme euro ET la meme
-//       fin d engagement que l autorite qu il double.
+//       donc la meme somme), LE DEBUT (`von`) ET LE TERME (`bis`), et pose une
+//       Kuendigungsfrist de 0 jour pour ne fabriquer aucune pastille
+//       « ✂ kündbar bis ». Elu ou non par `vertragAktivAm`, il rend donc le
+//       meme euro, le meme debut et la meme fin d engagement que l autorite
+//       qu il double — c est `vertragsZeitraum` qui lit les deux dates, et le
+//       `von` manquait jusqu au 23.09.
 //
 //  ② UN STATUT SE LIT DANS SA PASTILLE, UN ETAT DE PIECE DANS SON `<select>`.
 //     Le Bearbeitungsstand du Datencenter n est pas un mot dans une phrase :
-//     c est la valeur du `<select>` de la colonne « Stand » (DatencenterView
-//     l.334) et la ligne `[data-testid="stand-notiz-<id>"]` juste dessous. Et
+//     c est la valeur du `<select>` de la colonne « Stand » (DatencenterView,
+//     chercher `value={d.bearbStatus || "neu"}`) et la ligne `[data-testid="stand-notiz-<id>"]` juste dessous. Et
 //     quand il faut la valeur EXACTE d une note — un texte libre multi-ligne —
 //     on la lit dans le champ de la boite (`dialog.notiz`, la `value` brute),
 //     jamais dans la ligne : `innerText` normalise ecrase les retours a la
@@ -83,18 +92,17 @@
 //       ne devient jamais un cout (seule `psaBestellungLiefern` ecrit une
 //       Kostenposition). C est l etat final que la fiche decrit : « la
 //       commande revient a l identique ».
-//       CE QUE LA RECETTE NE PEUT PAS PROMETTRE : le retour (↩) verifie le
-//       mois (`monatsWache` sur la date de la Kostenposition, a defaut sur
-//       celle de la commande), et ce compte n a PAS l ecran Monatsabschluss
-//       a son menu (`DISPO_ALLOW.verwaltung` ne porte pas « monat ») : la
-//       recette ne peut donc pas savoir AVANT le 🗑 si le mois du jour est
-//       clos. Si le retour est refuse, sa commande — la sienne, jamais celle
-//       du monde — reste dans le Papierkorb, le verdict est BLOCKED et le dit,
-//       et le lauf SUIVANT commence par retenter ce retour-la au lieu d en
-//       creer une seconde.
-//     · S90 (pruefen) ne touche qu une piece portant sa marque, repose l etat
-//       ET la note d origine lus dans la boite, RELIT les deux, et rend FAIL
-//       si la remise en etat n aboutit pas — jamais PASS.
+//       CE QUI RESTE HORS DE SA MAIN : une commande d un lauf PASSE, datee
+//       d un mois qui a ete clos DEPUIS, ne revient plus du Papierkorb — la
+//       porte du retour le refuse et ce profil n a pas le droit `abschluss`
+//       (roles.js, chercher `abschluss: { label: "Monatsabschluss"` : master, chefin, lohn). La recette la NOMME, dit qui
+//       la delivre et par quel geste, et joue son cycle sur une commande d un
+//       mois ouvert au lieu de s arreter. Voir ⑦.
+//     · S90 (pruefen) ne touche qu une piece de la recette, repose l etat ET
+//       la note d origine lus dans la boite, RELIT les deux, et rend FAIL si
+//       la remise en etat n aboutit pas — jamais PASS. Le chemin qui sort AVANT
+//       la remise en etat (l ecran qui ne redit pas le cran) la tente quand
+//       meme, et NOMME la piece restee sale avec le geste qui la nettoie.
 //     · S90 (anfordern) laisse une cloche chez le Mitarbeiter et une ligne au
 //       Verlauf : c est le fait meme de la fonction, il est en ajout seul, et
 //       il ne part que sur une piece dont l echeance le justifie.
@@ -116,13 +124,13 @@
 //       personne.
 //
 //  ⑤ CE QUE CE COMPTE NE PEUT PAS RELIRE, ET QU ON N INVENTE PAS.
-//     `DISPO_ALLOW.verwaltung` (src/lib/roles.js) ne porte NI `verlauf`, NI
-//     `monat`, NI les ecrans du Mitarbeiter : la trace n°158 et la cloche
+//     `DISPO_ALLOW.verwaltung` (src/lib/roles.js, chercher `DISPO_ALLOW`) ne porte NI `verlauf`,
+//     NI les ecrans du Mitarbeiter : la trace n°158 et la cloche
 //     « ma:<maId> » de « Dokument anfordern » existent, mais aucune porte de
 //     cette session ne les montre. La preuve d ecran de cette fonction est
 //     donc celle que l ecran offre vraiment : le toast de la boite (qui
 //     distingue « envoye » d un refus silencieux de la porte,
-//     DokumentPruefDialog l.86-88) ET la note que le dialogue REMET dans son
+//     DokumentPruefDialog, chercher `if (!r) { ` puis `setNotiz(grund)`) ET la note que le dialogue REMET dans son
 //     champ apres un envoi reussi — cette ligne-la n est atteinte que si la
 //     porte a rendu une Meldung. Ce qui reste hors de portee est nomme dans
 //     `lu.nicht_lesbar`.
@@ -133,6 +141,76 @@
 //     redit rien ») la ou la verite est BLOCKED (« la porte a refuse »).
 //     `faktOderRefus` releve donc les toasts A CHAQUE TOUR, en meme temps
 //     qu il cherche le fait, et sort des que l un des deux parait.
+//
+//  ⑦ LE MOIS EST UNE LECTURE, PAS UNE DEVINETTE (corrige le 17.09, 3e tour).
+//     Ce qui etait ecrit ici hier — « ce compte n a PAS l ecran Monatsabschluss
+//     a son menu » — etait FAUX, et c est cette phrase qui laissait S89
+//     injouable. `monat` est dans STATS_BASE (chercher `STATS_BASE` dans roles.js), et
+//     `DISPO_ALLOW.verwaltung` (roles.js, chercher `DISPO_ALLOW`) etale STATS_BASE : les quatorze profils
+//     ont l ecran. MonatView y monte `MonatsAbschluss` en `nurZustand`
+//     (App.jsx, chercher `nurZustand`) parce que, dit le composant, « l etat d un mois est
+//     deja un fait de bureau » ; seuls les BOUTONS sont sous
+//     `rechteDienst.darf("abschluss", …)`. La recette LIT donc les mois clos,
+//     sans rien ecrire, par DEUX prises de forme et non de langue :
+//     le `title` du `span.mp-l` (la clef du mois affiche, « 2026-10 »,
+//     App.jsx, chercher `className="mp-l"`) et le `title` du `div.hint` qui nomme les AUTRES mois
+//     clos (`andereGeschlossen.join(" · ")`, MonatsAbschluss, chercher `andereGeschlossen`).
+//     Les TROIS portes du geste S89 se decident sur la meme date — la
+//     creation (chercher `await monatsWache(b && b.datum)` dans verwaltung/repository.js), le retrait et le
+//     retour (chercher les trois `monatsWache(` de verwaltung/repository.js) appellent toutes `monatsWache`. La recette date donc sa
+//     commande dans un mois ouvert. Et si la lecture manque, la CREATION
+//     elle-meme est la sonde : elle refuse AVANT d ecrire quoi que ce soit, en
+//     nommant le mois — on lit ce nom et on essaie le suivant.
+//
+//  ⑨ LA PORTE DE RETOUR SE CONSTATE AVANT LE GESTE (relecture du 23.09,
+//     lecon G du 17.09). Deux recettes ont casse le monde ce jour-la en posant
+//     un fait dont elles n avaient pas verifie le retour, et dont le motif
+//     accusait ensuite un droit qui existait pourtant. Les deux gestes de ce
+//     lot qui posent un fait A DEFAIRE le constatent donc AVANT :
+//     · S89 regarde les corbeilles du volet PSA. `RueckwegKnopf` ne rend RIEN
+//       sans le droit, et les deux corbeilles du volet partagent le meme
+//       drapeau (`const darfRueckweg = VERWALTUNG_RUECKWEG_ROLLEN.includes(...)`) :
+//       des corbeilles PEUPLEES sans un seul ↩ disent l absence du droit avant
+//       qu aucun 🗑 ne soit presse. Corbeilles vides, le droit n est pas
+//       observable — on le dit dans `lu`, et l objet reste celui de la recette.
+//     · S91 regarde le ⏹ sur la carte de l autorite qu il va doubler : meme
+//       drapeau que la carte de saisie, donc il DOIT etre la. Absent, rien
+//       n est cree sur une maison du monde.
+//
+//  ⑧ « VIERGE A L ECRAN » NE VEUT PAS DIRE « SANS ENREGISTREMENT » — et c est
+//     ce qui a fait reculer S90 (pruefen) a la relecture du 23.09.
+//     Le tour precedent tenait ce raisonnement : une piece sans suivi se
+//     reconnait a TROIS absences simultanees (le `<select>` « Stand » sur
+//     « neu », aucune ligne `[data-testid="stand-notiz-<id>"]`, aucun bouton
+//     `[data-testid="stand-weg-<id>"]`), donc elle n a rien a perdre. LES
+//     TROIS ABSENCES NE PROUVENT RIEN DE TEL, et les deux lignes qui le
+//     disent se greppent :
+//      · DatencenterView, chercher `value={d.bearbStatus || "neu"}` : une piece
+//        SANS entree et une piece dont l entree porte `status:"neu"` affichent
+//        le MEME « neu » ;
+//      · DatencenterView, chercher `d.bearbStatus && d.bearbStatus !== "neu"` :
+//        le bouton « ✕ Stand entfernen » est cache dans LES DEUX cas.
+//     Or une entree `status:"neu"` est un fait de quelqu un : `wiederherstellen`
+//     (dateien/repository.js, chercher `return this.statusSetzen(dateiId, "neu"`)
+//     en pose une, signee du nom de celui qui a ramene la piece et datee.
+//     Aucun ecran de ce profil ne rend ce `bearbeiter` ni ce `ts` — ni la
+//     ligne, ni la boite (DokumentPruefDialog n affiche que la pastille,
+//     l echeance, le `<select>` et la note).
+//     ET LA REMISE EN ETAT ECRIT DU NEUF. `statusSetzen` (chercher
+//     `const neu = { ...S, [dateiId]: { status, ts: new Date().toISOString(), bearbeiter`)
+//     remplace l enregistrement entier des que le statut change : reposer
+//     « neu » apres « in_bearbeitung » n est donc pas un retour, c est une
+//     TROISIEME ecriture, qui pose le `ts` de l instant et le `bearbeiter` du
+//     compte de controle par-dessus ceux d un autre, plus deux lignes de
+//     Verlauf. Defaire puis refaire n est pas une remise en etat quand le
+//     refaire ecrit des donnees neuves.
+//     ET IL N Y A PAS DE SORTIE PAR LE BAS : « ✕ Stand entfernen » EFFACE
+//     l entree (`statusEntfernen`) ; sur une piece qui en portait deja une, il
+//     detruirait ce que l on cherchait justement a preserver.
+//     DONC : la recette ne joue ce cycle que sur une piece qui porte SA marque,
+//     dont l enregistrement lui appartient. Sur toute autre, elle rend BLOCKED
+//     sans rien poser, et dit ce que la precondition exigerait.
+//
 // ============================================================
 import { warten, schreibungenAbwarten, maName, eur, hatBetrag, zahl, DATENSATZ } from "../_vt2609-kampagne.mjs";
 import { naviZu } from "../_a9-navi.mjs";
@@ -223,6 +301,88 @@ function ablaufLage(text, heuteIso) {
   return { faellig: tage <= ABLAUF_FENSTER_TAGE, tage, iso };
 }
 
+// ============================================================
+//  ⑦ LE MOIS — LU, PAS DEVINE.
+// ============================================================
+
+/** Le mois (`YYYY-MM`) qu une phrase de refus NOMME. `monatsWache`
+ *  (chercher `async function monatsWache` dans verwaltung/repository.js) ecrit toujours
+ *  « Monat 2026-10 ist abgeschlossen — erst den Monat wieder öffnen » : la
+ *  clef est une FORME, elle survit a la langue du reste de la phrase. */
+const monatAusText = (t) => { const m = String(t || "").match(/\b(\d{4})-(\d{2})\b/); return m ? `${m[1]}-${m[2]}` : null; };
+
+/** `YYYY-MM-DD` decale de `n` mois. Le jour retombe au dernier jour du mois
+ *  d arrivee quand celui-ci est plus court (31.01 + 1 mois → 28.02) : une
+ *  date impossible serait refusee par l input, pas par la porte. */
+function monatVerschieben(iso, n) {
+  const m = String(iso || "").match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (!m) return null;
+  const j = +m[1], mo = +m[2] - 1 + n, t = +m[3];
+  const jahr = j + Math.floor(mo / 12), monat = ((mo % 12) + 12) % 12;
+  const letzter = new Date(jahr, monat + 1, 0).getDate();
+  const p = (x) => String(x).padStart(2, "0");
+  return `${jahr}-${p(monat + 1)}-${p(Math.min(t, letzter))}`;
+}
+
+/**
+ * LES MOIS CLOS, LUS A L ECRAN DU PROFIL (voir ⑦ en tete).
+ *
+ * `monat` est au menu des quatorze profils (chercher `STATS_BASE` dans roles.js) et
+ * MonatView y monte `MonatsAbschluss` en `nurZustand` (App.jsx, chercher `nurZustand`) : l etat
+ * d un mois est un fait de bureau, seuls les BOUTONS sont sous le droit
+ * `abschluss`. Rien n est ecrit ici — deux `title` sont lus :
+ *  · `span.mp-l[title]` = la clef du mois AFFICHE (App.jsx, chercher `className="mp-l"`) ;
+ *  · `div.hint[title]` = les AUTRES mois clos, `2026-10 · 2026-09`
+ *    (MonatsAbschluss, chercher `andereGeschlossen`).
+ * Le pictogramme d en-tete (`.sec-n` = 🔒 ou 📋) dit si le mois affiche, lui,
+ * est clos. Aucun mot traduit n entre dans cette lecture.
+ *
+ * Rend { ok, geschlossen:[...], angezeigt, ikone, grund } — un echec n est
+ * JAMAIS fatal : la creation de la commande reste la sonde de dernier recours.
+ */
+async function monateGeschlossen(page, o) {
+  const nav = await zuAnsicht(page, o, "STEUERUNG", "Monat & Statistik", "monat");
+  if (!nav.ok) return { ok: false, geschlossen: [], grund: `ecran « Monat & Statistik » non atteint : ${nav.grund}` };
+  //  (C) MonatView agrege toutes les semaines : la barre des mois peut mettre
+  //  du temps a paraitre. 40 s, et on dit ce qu on a vu si elle manque.
+  const da = await aufFaktWarten(page, (p) => p.evaluate(() => {
+    const mp = document.querySelector(".mp .mp-l");
+    return !!(mp && /^\d{4}-\d{2}$/.test(String(mp.getAttribute("title") || "")));
+  }), 40, 900);
+  if (!da.ok) {
+    return { ok: false, geschlossen: [],
+      grund: "l ecran « Monat & Statistik » ne rend pas la barre des mois (span.mp-l[title=\"YYYY-MM\"]) en 40 s" };
+  }
+  const lu = await page.evaluate(() => {
+    const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+    const mp = document.querySelector(".mp .mp-l");
+    const angezeigt = mp ? String(mp.getAttribute("title") || "") : null;
+    //  Le panneau du Monatsabschluss : en-tete 🔒 (clos) ou 📋 (ouvert), ET
+    //  une pastille d etat dans le meme en-tete. Les deux ensemble ne se
+    //  confondent avec aucune autre section de cet ecran.
+    const sekten = [...document.querySelectorAll(".sec")].filter((s) => {
+      const ic = s.querySelector(".sec-h > .sec-n");
+      return ic && ["🔒", "📋"].includes(n(ic.innerText)) && s.querySelector(".sec-h .wchip");
+    });
+    const sec = sekten[sekten.length - 1] || null;
+    const ikone = sec ? n(sec.querySelector(".sec-h > .sec-n").innerText) : null;
+    let andere = [];
+    for (const h of (sec || document).querySelectorAll(".hint[title]")) {
+      const t = String(h.getAttribute("title") || "").trim();
+      if (/^\d{4}-\d{2}( · \d{4}-\d{2})*$/.test(t)) { andere = t.split(" · "); break; }
+    }
+    return { angezeigt, ikone, andere, panel: !!sec, kandidaten: sekten.length,
+      kopf: sec ? n((sec.querySelector(".sec-t") || {}).innerText || "") : null };
+  });
+  if (!lu.panel) {
+    return { ok: false, geschlossen: [], ...lu,
+      grund: "l ecran « Monat & Statistik » ne rend aucun panneau MONATSABSCHLUSS (.sec-n = 🔒/📋 avec sa pastille)" };
+  }
+  const menge = new Set(lu.andere);
+  if (lu.ikone === "🔒" && lu.angezeigt) menge.add(lu.angezeigt);
+  return { ok: true, geschlossen: [...menge].sort(), ...lu };
+}
+
 /** La boite `frage()` de la maison est-elle ouverte ? */
 const frageDa = (page) => page.evaluate(() => !!document.querySelector(".frage-box"));
 
@@ -284,7 +444,7 @@ async function frageJa(page, { eingabe = null, sekunden = 15 } = {}) {
 /** Atteindre un ecran par le menu lateral. Le verdict de `naviZu` compare des
  *  LIBELLES ; sous une autre langue ce verdict se trompe alors que le clic a
  *  reussi. On relit donc l entree active par son `data-view`, qu aucune langue
- *  ne traduit (App.jsx l.3072). `vue` sert aussi a departager les deux entrees
+ *  ne traduit (App.jsx, chercher `data-view`). `vue` sert aussi a departager les deux entrees
  *  homonymes « Bestätigungen » (unbest sous KOMMUNIKATION, bestaetigungen sous
  *  PERSONAL & KOSTEN) : sans elle, le clic tombe sur la premiere. */
 async function zuAnsicht(page, o, gruppe, eintrag, vue) {
@@ -376,10 +536,18 @@ const selectSetzen = (page, wo, nth, { wert = null, text = null, genau = false, 
     ? `aucun select visible pour « ${wo} »`
     : `select #${nth} absent (${els.length} vu(s)) dans « ${wo} »` };
   const optionen = [...el.options].map((x) => ({ wert: x.value, text: String(x.text || "").trim() }));
+  //  UN PICTOGRAMME N EST PAS UN NOM (17.09, 3e tour — le faux rouge de S91).
+  //  `UnterkunftVertraege` ecrit (chercher `🏠 {u.name}`) `<option value={u.id}>🏠 {u.name}</option>`.
+  //  L egalite stricte contre le nom du cahier (« VT2609-U01 Mannheim »)
+  //  echouait donc sur le seul 🏠, et le refus disait « aucune option nommee
+  //  exactement … » : un format qui ne colle pas se lit comme une absence.
+  //  On compare AUSSI le texte prive de son pictogramme de tete. C est
+  //  toujours une EGALITE ENTIERE — un homonyme n y passe pas plus qu avant.
+  const ohne = (s) => n(s).replace(/^[^\p{L}\p{N}]+/u, "").trim();
   let opt = null;
   if (wert != null) opt = [...el.options].find((x) => x.value === String(wert));
   if (!opt && text != null) {
-    opt = [...el.options].find((x) => n(x.text) === n(text));
+    opt = [...el.options].find((x) => n(x.text) === n(text) || ohne(x.text) === ohne(text));
     if (!opt && !genau) opt = [...el.options].find((x) => n(x.text).includes(n(text)));
   }
   if (!opt) return { ok: false, grund: `aucune option ${wert != null ? `de valeur « ${wert} »` : ""}${wert != null && text != null ? " ni " : ""}${text != null ? `nommee exactement « ${text} »` : ""}`, optionen };
@@ -404,29 +572,49 @@ export const GESTE = {
   //  montant », detail « War sie geliefert, gehen Bestand und Kostenposition
   //  zurück » … Retour : « ↩ Wiederherstellen » → psaBestellungWiederherstellen
   //  ({id, grund, akteur, drole}) : rend la commande, recredite le stock,
-  //  reinjecte la Kostenposition EXACTEMENT comme elle etait classee. »
+  //  reinjecte la Kostenposition EXACTEMENT comme elle etait classee. » Et le
+  //  bord, mot pour mot : « mois clos refuse au retour, sur la date de la
+  //  Kostenposition en priorite, sinon sur la date de la commande ».
   //
   //  LA COMMANDE JOUEE EST CELLE DE LA RECETTE (voir ① en tete) : jamais une
   //  commande du monde. Elle n est pas livree, donc ni stock ni Kostenposition
-  //  ne bougent, et le verrou de mois du retour (`monatsWache` sur la date de
-  //  la Kostenposition, a defaut sur celle de la commande) ne porte que sur le
-  //  jour que la recette a pose elle-meme.
+  //  ne bougent, et le verrou du mois ne porte que sur le jour que la recette
+  //  a pose elle-meme.
   //
-  //  CE QUE CE GESTE NE PEUT PAS PROMETTRE, ET COMMENT IL NE L AGGRAVE PAS.
-  //  Ce compte n a pas « monat » a son menu (DISPO_ALLOW.verwaltung) : la
-  //  recette ne peut pas savoir, AVANT le 🗑, si le mois du jour est clos —
-  //  et si le retour est alors refuse, sa commande reste au Papierkorb. Elle
-  //  commence donc par y chercher un reste d un lauf precedent et par le
-  //  ramener ; un retour qui aboutit prouve que le mois de CET objet est
-  //  ouvert, et c est sur cet objet-la que le 🗑/↩ se joue ensuite. Un rejeu
-  //  ne fabrique jamais une seconde commande.
+  //  LE MOIS SE CHOISIT, IL NE SE SUBIT PAS (corrige le 17.09, 3e tour).
+  //  Les TROIS portes du geste appellent `monatsWache` sur cette meme date :
+  //  la creation (chercher `await monatsWache(b && b.datum)` dans verwaltung/repository.js), le retrait et le
+  //  retour (les trois appels `monatsWache(` de verwaltung/repository.js). Le 2e tour a rendu BLOCKED — « Monat 2026-10 ist
+  //  abgeschlossen » — parce que la commande etait datee du jour de l horloge
+  //  et que le mois de ce jour a ete clos par un autre lot pendant le
+  //  balayage. Ce n est pas un defaut de l app ; ce n est pas non plus une
+  //  fatalite : le profil LIT les mois clos (⑦ en tete) et date sa commande
+  //  dans un mois OUVERT. Une commande d un lauf passe restee au Papierkorb
+  //  dans un mois clos, elle, ne reviendra plus : elle est NOMMEE avec le
+  //  profil et le geste qui la delivrent — chefin, master ou lohn (domaine
+  //  `abschluss` : chercher `abschluss: { label: "Monatsabschluss"` dans
+  //  roles.js), STEUERUNG › Monat & Statistik › « Monat wieder öffnen » puis
+  //  un motif obligatoire (chercher ce libelle dans MonatsAbschluss) — et elle
+  //  n arrete plus le geste.
+  //
+  //  RIEN NE SE DUPLIQUE (regle E). Chaque commande de la recette porte SA
+  //  date dans son nom (« VT2609 BE verwaltung 2026-11-07 ») : c est cette
+  //  clef-la, entiere, qui la retrouve. La marque seule les attraperait
+  //  toutes, et le 🗑 d une ligne se relirait alors sur l absence d une autre.
   // ==========================================================
   "verwaltung-psa-bestellung-loeschen-retour": async (page, o) => {
+    //  ⑦ LA LECTURE DES MOIS CLOS, AVANT TOUTE ECRITURE. Elle ne pose rien et
+    //  elle decide de tout ce qui suit. Un echec n est pas fatal : la
+    //  CREATION reste la sonde de dernier recours (elle refuse avant d ecrire).
+    const monate = await monateGeschlossen(page, o);
+    const zu = new Set(monate.geschlossen || []);
+    const istZu = (d) => zu.has(String(d || "").slice(0, 7));
+
     const nav = await zuAnsicht(page, o, "PERSONAL & KOSTEN", "PSA & Kleidung", "psakleidung");
-    if (!nav.ok) return { statut: "BLOCKED", lu: { aktiv: nav.aktiv }, grund: nav.grund };
+    if (!nav.ok) return { statut: "BLOCKED", lu: { aktiv: nav.aktiv, monate }, grund: nav.grund };
 
     //  La section des Bestellungen se repere par le pictogramme de son
-    //  en-tete (`.sec-n` = 🛒, VerwaltungBereich l.2162) : aucune langue ne le
+    //  en-tete (`.sec-n` = 🛒 ; chercher `setBestForm({ artikelId: ""` dans VerwaltungBereich, c est le bouton de cet en-tete) : aucune langue ne le
     //  traduit, alors que son titre, lui, l est.
     const lesen = () => page.evaluate(() => {
       const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
@@ -457,6 +645,15 @@ export const GESTE = {
           chip: n((it.querySelector(".kf-chip") || {}).innerText || ""),
           hinweis: n((it.querySelector(".hint") || {}).innerText || ""),
           zurueck: !!it.querySelector('button[data-testid^="psa-bestellung-zurueck-"]'),
+          //  ⑨ LA PORTE DE RETOUR SE CONSTATE AVANT LE 🗑 (lecon G, 17.09).
+          //  `RueckwegKnopf` ne rend RIEN sans le droit (RueckwegKnopf.jsx,
+          //  `if (!darf) return null`) et les DEUX corbeilles du volet PSA
+          //  (psa-artikel-zurueck-, psa-bestellung-zurueck-) recoivent le MEME
+          //  drapeau `darfRueckweg = VERWALTUNG_RUECKWEG_ROLLEN.includes(rolle)`
+          //  (VerwaltungBereich, chercher « const darfRueckweg = »). Un seul ↩
+          //  vu dans n importe quelle corbeille prouve donc le droit pour les
+          //  deux ; aucun ↩ sur des corbeilles PEUPLEES prouve son absence.
+          rueckweg: !!it.querySelector('button[data-testid*="zurueck-"]'),
         })),
       }));
       return {
@@ -472,7 +669,7 @@ export const GESTE = {
     const vorher = await lesen();
     if (!vorher) {
       return { statut: "BLOCKED",
-        lu: { sektionen: await sektionsTitel(page), knoepfe: await knoepfe(page, 24) },
+        lu: { monate, sektionen: await sektionsTitel(page), knoepfe: await knoepfe(page, 24) },
         grund: "l ecran PSA & Kleidung ne rend aucune section dont l en-tete porte le pictogramme 🛒 (BESTELLUNGEN)" };
     }
 
@@ -487,11 +684,18 @@ export const GESTE = {
     const stand = (await lesen()) || vorher;
 
     const heute = await heuteAmSchirm(page);
-    const bezeichnung = `${MARKE} ${heute}`;
     const lieferant = `${MARKE} (Probe)`;
-    //  Une seule chose au monde porte cette marque : les commandes de cette
-    //  recette. C est par elle qu on les retrouve, jamais par un libelle.
-    const SCHLUESSEL = MARKE;
+    //  LA DATE PORTE LA CLEF. Le jour de l horloge d abord — c est celui que
+    //  la fiche decrit — puis le meme jour des trois mois suivants : un mois a
+    //  venir n a jamais ete photographie par un Monatsabschluss.
+    const alleKandidaten = [heute, monatVerschieben(heute, 1), monatVerschieben(heute, 2), monatVerschieben(heute, 3)].filter(Boolean);
+    const offene = alleKandidaten.filter((d) => !istZu(d));
+    const kandidaten = offene.length ? offene : alleKandidaten;
+    const schluesselVon = (datum) => `${MARKE} ${datum}`;
+    const datumAusName = (s) => { const m = String(s || "").match(/(\d{4}-\d{2}-\d{2})/); return m ? m[1] : null; };
+    //  La phrase que ce lot repete pour toute commande prisonniere d un mois
+    //  clos : elle NOMME le profil et le geste qui la delivrent.
+    const wiederOeffnenSatz = (m) => `le mois ${m} est clos : la porte refuse (chercher \`async function monatsWache\` dans verwaltung/repository.js). Le rouvrir n appartient pas a ce profil — le domaine « abschluss » nomme master, chefin et lohn (roles.js, chercher \`abschluss: { label: "Monatsabschluss"\`) : STEUERUNG › Monat & Statistik › « Monat wieder öffnen », puis un motif obligatoire avant que « Öffnen » ne s active (MonatsAbschluss, chercher le motif obligatoire de « Monat wieder öffnen »)`;
 
     /** Le retour d une fiche de la corbeille : ↩, motif, puis la ligne RELUE
      *  dans la table. Le refus de la porte est releve PENDANT l attente (⑥). */
@@ -503,7 +707,7 @@ export const GESTE = {
         const n = (x) => String(x || "").replace(/\s+/g, " ").trim();
         const it = [...document.querySelectorAll("details.vw-korb .kf-item")]
           .find((x) => n((x.querySelector(".kf-item-t") || {}).innerText || "").includes(s));
-        if (!it) return { ok: false, grund: "aucune fiche de la corbeille ne porte la marque de la recette" };
+        if (!it) return { ok: false, grund: `aucune fiche de la corbeille ne porte la clef « ${s} »` };
         const b = it.querySelector('button[data-testid^="psa-bestellung-zurueck-"]');
         if (!b || b.disabled) return { ok: false, grund: "le bouton ↩ de cette fiche est absent ou ferme : VERWALTUNG_RUECKWEG_ROLLEN (master, chefin, verwaltung) ne reconnait pas le role de cette session" };
         const r = b.getBoundingClientRect();
@@ -511,11 +715,12 @@ export const GESTE = {
         b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
         return { ok: true, label: n(b.innerText), testid: b.getAttribute("data-testid") };
       }, txt);
-      if (!clic.ok) return { ok: false, grund: clic.grund };
+      if (!clic.ok) return { ok: false, grund: clic.grund, refus: [] };
       const ja = await frageJa(page, { eingabe: motiv });
       if (!ja.ok) {
         await frageAbbrechen(page);
-        return { ok: false, frage: ja.frage, grund: `la question du retour n a pas abouti : ${ja.grund}` };
+        return { ok: false, frage: ja.frage, refus: [],
+          grund: `la question du retour n a pas abouti : ${ja.grund}` };
       }
       const r = await faktOderRefus(page, t, async () => {
         const jetzt = await lesen();
@@ -532,57 +737,118 @@ export const GESTE = {
     };
 
     // ---------- ① l objet de la recette : repris, jamais duplique ----------
-    let meine = null;
-    let herkunft = null;
-    let frageZurueckVorab = null;
-    const restKorb = (stand.korb || [])
-      .map((d) => ({ titel: d.titel, e: (d.eintraege || []).find((x) => x.titel.includes(SCHLUESSEL)) }))
-      .find((x) => x.e);
-    if (restKorb) {
-      const holen = await zurueckHolen(SCHLUESSEL, MOTIF("reprise de la commande de controle restee au Papierkorb d un lauf precedent"));
-      if (!holen.ok) {
-        return { statut: "BLOCKED",
-          lu: { rest_im_korb: restKorb.e, korb: restKorb.titel, frage: holen.frage,
-            toasts: (holen.toasts || []).map((t) => `${t.typ || "info"}: ${t.text}`),
-            rest: `la commande « ${restKorb.e.titel} » RESTE dans la corbeille de ce staging` },
-          grund: `la commande de controle d un lauf precedent ne revient pas du Papierkorb : ${holen.grund}. Le geste 🗑/↩ ne se rejoue pas tant qu elle n en revient pas — en jouer un second en fabriquerait une seconde au meme endroit. Ce compte n a pas « monat » a son menu (DISPO_ALLOW.verwaltung) : la recette ne peut pas lire ici l etat du Monatsabschluss, elle peut seulement ne pas aggraver` };
+    let meine = null, herkunft = null, schluessel = null, frageZurueckVorab = null;
+    //  ⑨ LE RETOUR DEJA PROUVE EST UN DRAPEAU, PAS UNE PHRASE. Il servait de
+    //  garde en testant le mot « Papierkorb » dans `herkunft`, qui est de la
+    //  prose francaise ecrite par la recette elle-meme : la reformuler
+    //  desarmait la garde sans que rien ne le dise.
+    let retourSchonBewiesen = false;
+    const gesperrt = [];
+    const korbVersuche = [];
+
+    //  (a) LA CORBEILLE. Chaque reste porte sa date dans son nom : un reste
+    //  d un mois clos ne reviendra pas, et l essayer n ajouterait qu un refus
+    //  au rapport. On le NOMME, avec ce qui le delivre, et on passe.
+    const resteImKorb = [];
+    for (const d of stand.korb || []) {
+      for (const e of d.eintraege || []) {
+        if (e.titel.includes(MARKE)) resteImKorb.push({ korb: d.titel, titel: e.titel, datum: datumAusName(e.titel), zurueck: e.zurueck });
       }
-      meine = holen.zeile;
-      herkunft = "reprise du Papierkorb d un lauf precedent (le retour a abouti : le mois de cette commande est ouvert)";
-      frageZurueckVorab = holen.frage;
-      await schreibungenAbwarten(page, 45);
+    }
+    for (const r of resteImKorb) {
+      if (meine) break;
+      if (r.datum && istZu(r.datum)) {
+        gesperrt.push({ wo: "Papierkorb", titel: r.titel, datum: r.datum, fehlt: wiederOeffnenSatz(r.datum.slice(0, 7)) });
+        continue;
+      }
+      const clef = r.datum ? schluesselVon(r.datum) : MARKE;
+      const holen = await zurueckHolen(clef, MOTIF("reprise de la commande de controle restee au Papierkorb d un lauf precedent"));
+      korbVersuche.push({ titel: r.titel, datum: r.datum, ok: !!holen.ok, grund: holen.grund || null });
+      if (holen.ok) {
+        meine = holen.zeile; schluessel = clef; frageZurueckVorab = holen.frage;
+        retourSchonBewiesen = true;
+        herkunft = "reprise du Papierkorb d un lauf precedent (le retour a abouti : le mois de cette commande est ouvert)";
+        await schreibungenAbwarten(page, 240);
+        continue;
+      }
+      //  Le refus NOMME son mois : on l ajoute a ce qu on sait, pour que les
+      //  candidats suivants ne retombent pas dedans.
+      const m = monatAusText((holen.refus || []).map((t) => t.text).join(" "));
+      if (m) zu.add(m);
+      gesperrt.push({ wo: "Papierkorb", titel: r.titel, datum: r.datum,
+        fehlt: m ? wiederOeffnenSatz(m) : holen.grund });
     }
 
+    //  (b) LA LISTE. Une commande de la recette deja revenue s y trouve : on
+    //  la reprend au lieu d en creer une seconde (regle E). Celle dont le mois
+    //  est clos reste ou elle est — le 🗑 lui-meme serait refuse (`monatsWache`).
     if (!meine) {
       const schon = (await lesen()) || stand;
-      const z = schon.zeilen.find((x) => x.artikel.includes(SCHLUESSEL));
-      if (z) { meine = z; herkunft = "reprise de la commande de controle deja presente dans la liste"; }
+      const markierte = (schon.zeilen || []).filter((x) => x.artikel.includes(MARKE))
+        .map((x) => ({ zeile: x, datum: datumAusName(x.artikel) }));
+      const brauchbar = markierte.find((x) => x.datum && !istZu(x.datum)) || null;
+      if (brauchbar) {
+        meine = brauchbar.zeile; schluessel = schluesselVon(brauchbar.datum);
+        herkunft = "reprise de la commande de controle deja presente dans la liste (son mois est ouvert)";
+      }
+      for (const x of markierte) {
+        if (brauchbar && x === brauchbar) continue;
+        if (x.datum && istZu(x.datum)) {
+          gesperrt.push({ wo: "Liste", titel: x.zeile.artikel, datum: x.datum, fehlt: wiederOeffnenSatz(x.datum.slice(0, 7)) });
+        }
+      }
     }
 
+    //  (c) SINON, ON EN CREE UNE — dans le premier mois que la porte accepte.
     const toastAnlegen = [];
-    let angelegtS = null;
+    let angelegtS = null, anlegenVersuche = [], gewaehltesDatum = null;
     if (!meine) {
-      const neu = await bestellungAnlegen(page, { lesen, bezeichnung, lieferant, heute });
-      if (!neu.ok) return neu.ergebnis;
-      meine = neu.zeile;
-      herkunft = "commande creee par ce lauf";
+      const neu = await bestellungAnlegen(page, { lesen, marke: MARKE, lieferant, kandidaten });
+      anlegenVersuche = neu.versuche || [];
+      if (!neu.ok) {
+        const e = neu.ergebnis;
+        return { ...e, lu: { ...(e.lu || {}), monate, kandidaten, anlegen_versuche: anlegenVersuche,
+          korb_versuche: korbVersuche, reste_gesperrt: gesperrt } };
+      }
+      meine = neu.zeile; schluessel = neu.bezeichnung; gewaehltesDatum = neu.datum;
+      herkunft = `commande creee par ce lauf, datee du ${neu.datum}`;
       angelegtS = neu.sekunden;
       toastAnlegen.push(...(neu.toasts || []));
     }
+    if (!gewaehltesDatum) gewaehltesDatum = datumAusName(schluessel);
     const betragOk = hatBetrag(meine.betrag, 0);
 
-    //  DEUX OBJETS MARQUES A LA FOIS : le 🗑 en viserait un, et la relecture
-    //  (« plus aucune ligne marquee dans la table ») verrait l autre. Ce
-    //  serait un FAIL d instrument, pas un defaut de l ecran — on le dit.
-    const marken = (((await lesen()) || stand).zeilen || []).filter((x) => x.artikel.includes(SCHLUESSEL));
+    //  DEUX LIGNES SOUS LA MEME CLEF : le 🗑 en viserait une, et la relecture
+    //  (« plus aucune ligne sous cette clef ») verrait l autre. Ce serait un
+    //  FAIL d instrument, pas un defaut de l ecran — on le dit.
+    const marken = (((await lesen()) || stand).zeilen || []).filter((x) => x.artikel.includes(schluessel));
     if (marken.length > 1) {
       return { statut: "BLOCKED",
-        lu: { meine, herkunft, marken },
-        grund: `${marken.length} commandes de la recette coexistent dans la table (${marken.map((x) => x.artikel).join(" · ")}) : le geste 🗑/↩ se relit sur l ABSENCE de la ligne marquee, et deux marques rendraient cette lecture fausse. Ce sont des objets de la recette, pas du monde : ils se retirent du staging sans rien detruire, et le geste se rejoue ensuite` };
+        lu: { meine, herkunft, schluessel, marken, monate, reste_gesperrt: gesperrt },
+        grund: `${marken.length} commandes de la recette portent la MEME clef « ${schluessel} » dans la table (${marken.map((x) => x.artikel).join(" · ")}) : le geste 🗑/↩ se relit sur l ABSENCE de cette clef, et deux lignes rendraient cette lecture fausse. Ce sont des objets de la recette, pas du monde : ils se retirent du staging sans rien detruire, et le geste se rejoue ensuite` };
+    }
+
+    //  ⑨ ON CONSTATE LA PORTE DE RETOUR AVANT DE POSER LE FAIT A DEFAIRE.
+    //  Le 17.09, deux recettes ont casse le monde en posant un acte dont elles
+    //  n avaient pas verifie le retour. Ici le retour est un BOUTON, et un
+    //  bouton se regarde : `RueckwegKnopf` ne rend rien sans le droit, et le
+    //  volet PSA donne le MEME droit a ses deux corbeilles. Des corbeilles
+    //  peuplees dont AUCUNE fiche n offre de ↩ disent donc, avant tout 🗑,
+    //  que ce profil ne ramenera pas ce qu il aura retire.
+    //  Un retour deja reussi plus haut (reprise du Papierkorb) vaut mieux que
+    //  cette lecture : on ne la refait pas.
+    const korbJetzt = (((await lesen()) || stand).korb || []);
+    const korbAlle = korbJetzt.flatMap((d) => d.eintraege || []);
+    const rueckwegBezeugt = korbAlle.some((e) => e.rueckweg);
+    if (!retourSchonBewiesen && korbAlle.length && !rueckwegBezeugt) {
+      return { statut: "BLOCKED",
+        lu: { meine, herkunft, schluessel, monate, korb: korbJetzt,
+          rest: "RIEN N A ETE RETIRE : le 🗑 n a pas ete presse" },
+        grund: `les ${korbAlle.length} fiche(s) des corbeilles du volet PSA n offrent AUCUN bouton de retour (aucun [data-testid*="zurueck-"]) : RueckwegKnopf ne rend rien sans le droit, et les deux corbeilles de ce volet partagent le meme drapeau (chercher « const darfRueckweg = » dans VerwaltungBereich, VERWALTUNG_RUECKWEG_ROLLEN = master, chefin, verwaltung). Le retour du geste 🗑/↩ n est donc pas offert a ce role, et on ne retire pas un objet qu on ne saura pas ramener` };
     }
 
     // ---------- ② 🗑 entfernen (motif Pflicht) ----------
-    await schreibungenAbwarten(page, 45);
+    await schreibungenAbwarten(page, 240);
     const t1 = await toasts(page);
     const klickWeg = await page.evaluate((txt) => {
       const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
@@ -600,14 +866,14 @@ export const GESTE = {
         gesehen: [...tr.querySelectorAll("button")].map((x) => n(x.innerText)) };
       b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
       return { ok: true };
-    }, SCHLUESSEL);
-    if (!klickWeg.ok) return { statut: "BLOCKED", lu: { meine, herkunft, gesehen: klickWeg.gesehen }, grund: klickWeg.grund };
+    }, schluessel);
+    if (!klickWeg.ok) return { statut: "BLOCKED", lu: { meine, herkunft, schluessel, monate, gesehen: klickWeg.gesehen }, grund: klickWeg.grund };
 
     const grundWeg = MOTIF("retrait de la commande de controle, aller du geste 🗑/↩");
     const ja1 = await frageJa(page, { eingabe: grundWeg });
     if (!ja1.ok) {
       await frageAbbrechen(page);
-      return { statut: "BLOCKED", lu: { meine, herkunft, frage: ja1.frage }, grund: `la question du retrait n a pas abouti : ${ja1.grund}` };
+      return { statut: "BLOCKED", lu: { meine, herkunft, schluessel, monate, frage: ja1.frage }, grund: `la question du retrait n a pas abouti : ${ja1.grund}` };
     }
 
     //  L EFFET : la ligne quitte la table ET parait dans la corbeille, avec
@@ -615,15 +881,16 @@ export const GESTE = {
     const weg = await faktOderRefus(page, t1, async () => {
       const jetzt = await lesen();
       if (!jetzt) return null;
-      if (jetzt.zeilen.some((x) => x.artikel.includes(SCHLUESSEL))) return null;
+      if (jetzt.zeilen.some((x) => x.artikel.includes(schluessel))) return null;
       return jetzt;
     }, 45, 1000);
     if (!weg.ok) {
+      const m = monatAusText(weg.refus.map((t) => t.text).join(" "));
       return { statut: weg.refus.length ? "BLOCKED" : "FAIL",
-        lu: { meine, herkunft, frage_loeschen: ja1.frage,
+        lu: { meine, herkunft, schluessel, monate, frage_loeschen: ja1.frage,
           toasts: weg.toasts.map((t) => `${t.typ || "info"}: ${t.text}`), nachher: await lesen() },
         grund: weg.refus.length
-          ? `la porte a refuse le retrait : ${refusText(weg)}`
+          ? `la porte a refuse le retrait : ${refusText(weg)}${m ? `. ${wiederOeffnenSatz(m)}` : ""}`
           : `la ligne de la recette est toujours dans la table ${weg.sekunden} s apres le oui : le retrait ne s est pas produit` };
     }
 
@@ -631,13 +898,13 @@ export const GESTE = {
     await warten(600);
     const imKorb = await aufFaktWarten(page, async () => {
       const jetzt = await lesen();
-      const k = jetzt && jetzt.korb.map((d) => ({ titel: d.titel, e: d.eintraege.find((x) => x.titel.includes(SCHLUESSEL)) }))
+      const k = jetzt && jetzt.korb.map((d) => ({ titel: d.titel, e: d.eintraege.find((x) => x.titel.includes(schluessel)) }))
         .find((x) => x.e);
       return k ? k : null;
     }, 20, 800);
     if (!imKorb.ok) {
       return { statut: "FAIL",
-        lu: { meine, herkunft, frage_loeschen: ja1.frage, nachher: await lesen() },
+        lu: { meine, herkunft, schluessel, monate, frage_loeschen: ja1.frage, nachher: await lesen() },
         grund: "la commande de la recette a quitte la table mais ne parait dans AUCUNE corbeille (details.vw-korb) : le retrait l a detruite au lieu de la ranger" };
     }
     const korbEintrag = imKorb.wert.e;
@@ -645,14 +912,25 @@ export const GESTE = {
     // ---------- ③ ↩ wiederherstellen (role + motif) ----------
     if (!korbEintrag.zurueck) {
       return { statut: "BLOCKED",
-        lu: { meine, herkunft, korb: imKorb.wert, rest: "la commande de controle RESTE dans la corbeille de ce staging" },
-        grund: "la fiche de la corbeille ne rend aucun bouton [data-testid^=\"psa-bestellung-zurueck-\"] : VERWALTUNG_RUECKWEG_ROLLEN (master, chefin, verwaltung) ne reconnait pas le role de cette session, et le retour n est pas offert" };
+        lu: { meine, herkunft, schluessel, monate, korb: imKorb.wert,
+          rest: `LA COMMANDE « ${schluessel} » RESTE DANS LA CORBEILLE du volet PSA. Elle n en sortira que sous un compte qui porte le droit de retour — master ou chefin (chercher « VERWALTUNG_RUECKWEG_ROLLEN ») : PERSONAL & KOSTEN › PSA & Kleidung › section 🛒 BESTELLUNGEN › Papierkorb › sa fiche › ↩ Wiederherstellen, motif obligatoire` },
+        grund: "la fiche de la corbeille ne rend aucun bouton [data-testid^=\"psa-bestellung-zurueck-\"] : le drapeau de RueckwegKnopf (chercher « const darfRueckweg = » dans VerwaltungBereich, et « VERWALTUNG_RUECKWEG_ROLLEN ») ne reconnait pas le role de cette session, et le retour n est pas offert. Les corbeilles etaient VIDES avant le 🗑 : le droit n etait pas observable, c est la seule fenetre par laquelle ce cas passe encore" };
     }
-    const zurueck = await zurueckHolen(SCHLUESSEL, MOTIF("retour de la commande de controle, retour du geste 🗑/↩"));
+    const zurueck = await zurueckHolen(schluessel, MOTIF("retour de la commande de controle, retour du geste 🗑/↩"));
 
     const lu = {
-      bestellung: meine.artikel, herkunft, lieferant, datum: heute,
+      bestellung: meine.artikel, schluessel, herkunft, lieferant, datum: gewaehltesDatum,
+      //  POURQUOI CETTE DATE-LA, ET PAS CELLE DE L HORLOGE : la lecture des
+      //  mois, et ce qu elle a trouve ferme.
+      monate_geschlossen: monate.geschlossen || [], monate_gelesen: !!monate.ok,
+      monate_grund: monate.ok ? null : monate.grund,
+      kandidaten, anlegen_versuche: anlegenVersuche, korb_versuche: korbVersuche,
+      reste_gesperrt: gesperrt,
       vorher: { anzahl: vorher.anzahl, summen: vorher.summen },
+      //  ⑨ la porte de retour, constatee AVANT le 🗑 (lecon G).
+      rueckweg_vorab: retourSchonBewiesen
+        ? "prouve par le retour deja reussi d un reste du Papierkorb"
+        : (korbAlle.length ? `${korbAlle.filter((e) => e.rueckweg).length}/${korbAlle.length} fiche(s) de corbeille offrent un ↩` : "corbeilles vides : le droit n etait pas observable avant le 🗑"),
       angelegt: meine, betrag_null_gelesen: betragOk,
       frage_zurueck_vorab: frageZurueckVorab,
       frage_loeschen: ja1.frage, frage_zurueck: zurueck.frage,
@@ -666,10 +944,20 @@ export const GESTE = {
       nicht_lesbar: "le Verlauf n est pas au menu du profil verwaltung (DISPO_ALLOW) : la trace psa_bestellung_geloescht / _wiederhergestellt existe mais ne se relit pas depuis ce compte",
     };
     if (!zurueck.ok) {
-      return { statut: "BLOCKED",
+      const m = monatAusText((zurueck.refus || []).map((t) => t.text).join(" "));
+      //  UN DOUTE NE PREND PAS L ETIQUETTE LA PLUS DOUCE. BLOCKED ne vaut que
+      //  si la porte a PARLE : `zurueckHolen` echoue aussi quand la ligne n est
+      //  jamais revenue 45 s apres le oui, sans aucun toast — la, l ecran ne
+      //  redit pas le fait, et c est un FAIL. Les deux autres portes de ce
+      //  fichier tranchaient deja ainsi (chercher `weg.refus.length ? "BLOCKED" : "FAIL"`
+      //  et `angelegt.refus.length ? "BLOCKED" : "FAIL"`) ; celle-ci etait la
+      //  seule ou la distinction se perdait.
+      return { statut: (zurueck.refus || []).length ? "BLOCKED" : "FAIL",
         lu: { ...lu, nachher: await lesen(),
-          rest: "la commande de controle RESTE dans la corbeille de ce staging ; le lauf suivant commencera par retenter ce retour-la, il n en creera pas une seconde" },
-        grund: `${zurueck.grund}. Le mois de la commande est probablement clos (monatsWache, verwaltung/repository.js psaBestellungWiederherstellen) et ce compte n a pas « monat » a son menu pour le lire` };
+          rest: `LA COMMANDE « ${schluessel} » RESTE DANS LA CORBEILLE du volet PSA de ce staging. Le lauf suivant commencera par retenter ce retour-la, il n en creera pas une seconde ; a la main : PERSONAL & KOSTEN › PSA & Kleidung › section 🛒 BESTELLUNGEN › Papierkorb (le replier ouvre le details) › sa fiche › ↩ Wiederherstellen, motif obligatoire${m ? ` — mais le mois ${m} doit d abord etre rouvert` : ""}` },
+        grund: m
+          ? `${zurueck.grund}. Le mois ${m} a ete clos ENTRE le retrait et le retour — la commande etait pourtant datee d un mois ouvert au depart (${gewaehltesDatum}). ${wiederOeffnenSatz(m)}`
+          : `${zurueck.grund}` };
     }
     //  Elle revient A L IDENTIQUE : c est ce que la fiche promet.
     const gleich = zurueck.zeile.menge === meine.menge
@@ -685,11 +973,30 @@ export const GESTE = {
   // ==========================================================
   //  S90 · Datencenter › « Dokument prüfen » — Bearbeitungsstand & Notiz
   //
-  //  La fiche : « Datencenter → clic sur une piece → boite « Dokument
-  //  prüfen ». Champ « Bearbeitungsstand » — cycle BEARB_STATUS : neu →
+  //  La fiche : « Quand elle croise, dans le Datencenter, une piece QUI LA
+  //  CONCERNE — une categorie « Mitarbeiter-Dokumente » ou « Krank- &
+  //  Urlaubsnachweise » lui est reservee — et veut noter ou en est son
+  //  traitement. Champ « Bearbeitungsstand » — cycle BEARB_STATUS : neu →
   //  in_bearbeitung → bearbeitet → archiviert ; champ « Notiz zur Prüfung ».
   //  « Speichern » → onStand(dok.id, status, akteur, notiz) →
-  //  dz.bearbStatusSetzen → dateienRepository.statusSetzen. »
+  //  dz.bearbStatusSetzen → dateienRepository.statusSetzen. » Et le bord :
+  //  « rien d autre cote module verwaltung — c est une note interne au cycle
+  //  de vie de la piece ».
+  //
+  //  LA PIECE JOUEE EST CELLE DE LA FICHE (corrige le 17.09, 3e tour). Le 2e
+  //  tour exigeait qu elle porte la marque de la recette dans son nom, et
+  //  rendait BLOCKED parce que cet ecran n offre aucun depot a ce compte.
+  //  C etait une condition que la recette s etait donnee a elle-meme : la
+  //  fiche, elle, dit « une piece qui la concerne », c est a dire une piece du
+  //  MONDE dans le domaine de la Verwaltung — donc la portee « Mein Bereich »,
+  //  celle sur laquelle le centre s ouvre.
+  //
+  //  CE QUI REND LE GESTE SUR : LE CHOIX DE LA PIECE (⑧ en tete). On ne joue
+  //  que sur une piece que l ecran montre VIERGE de tout suivi — Stand
+  //  « neu », aucune ligne `stand-notiz-<id>`, aucun bouton `stand-weg-<id>` —
+  //  et la boite le CONFIRME avant qu on ecrive (`pruef-status` = "neu",
+  //  `pruef-notiz` vide). Sur une telle piece, `statusSetzen` n ecrase aucun
+  //  `bearbeiter` ni aucun `ts` : il n y en avait pas.
   //
   //  LA PREUVE EST DANS LA COLONNE, PAS DANS LA BOITE. Apres « Speichern » la
   //  boite se ferme ; ce qui doit avoir change, c est le `<select>` de la
@@ -697,28 +1004,10 @@ export const GESTE = {
   //  `[data-testid="stand-notiz-<id>"]` que S68 a posee « pour que la raison
   //  ne soit pas a aller chercher ». On relit les deux.
   //
-  //  POURQUOI CE GESTE NE JOUE QUE SUR UNE PIECE DE LA RECETTE (① en tete).
-  //  La porte reellement appelee est `dateienRepository.statusSetzen`
-  //  (src/modules/dateien/repository.js) et elle REMPLACE l enregistrement
-  //  entier : `{ status, ts: new Date().toISOString(), bearbeiter, … }`. Meme
-  //  une remise en etat parfaite ecrase donc pour toujours QUI avait pose
-  //  l etat et QUAND — la piece dirait desormais que le compte de la sonde l a
-  //  traitee aujourd hui — et aucun geste de l application ne rend ces deux
-  //  champs. Sur une piece de la campagne (un Führerschein, un Nachweis, un
-  //  Lohn-Export d un homme reel) ce serait une destruction silencieuse. Et
-  //  comme le Datencenter n offre AUCUN depot a ce compte (DatencenterView ne
-  //  rend que 👁 Ansehen, 🔍 Prüfen, ✎ Bearbeiten et 🗑), la recette ne peut
-  //  pas se fabriquer la sienne : sans piece marquee, elle rend BLOCKED.
-  //
-  //  L ETAT D ORIGINE SE LIT DANS LA BOITE, PAS DANS LA LIGNE. Le champ rend
-  //  la `value` BRUTE (`dialog.notiz`, `dialog.status`) ; la ligne, elle, rend
-  //  un `innerText` normalise qui a perdu les retours a la ligne et les
-  //  espaces multiples d un texte libre. Reposer la ligne reposerait la note
-  //  MUTILEE — et `statusSetzen` la journaliserait comme un changement.
-  //
-  //  On REPOSE ensuite l etat et la note d origine, ON LES RELIT TOUS LES DEUX
-  //  dans la boite, et une remise en etat qui n aboutit pas rend FAIL : un
-  //  vert paye par une piece laissee sale n est pas un vert.
+  //  ON REPOSE ENSUITE « neu » ET LA NOTE VIDE, ON LES RELIT TOUS LES DEUX
+  //  dans la boite rouverte, et une remise en etat qui n aboutit pas rend
+  //  FAIL : un vert paye par une piece laissee sale n est pas un vert. Ce qui
+  //  reste alors au monde est dit mot pour mot dans `lu.rest`.
   // ==========================================================
   "verwaltung-datencenter-pruefen": async (page, o) => {
     const dz = await datencenterOeffnen(page, o);
@@ -730,23 +1019,50 @@ export const GESTE = {
         grund: "le Datencenter ne rend aucune ligne de document (ni « Mein Bereich » ni « Ganzes Haus ») : la boite « Dokument prüfen » ne s ouvre sur rien" };
     }
 
-    //  ① LA PIECE JOUEE EST LA NOTRE, ou il n y en a pas. On ne la reconnait
-    //  qu a sa MARQUE dans le nom du document — jamais a une note, qu un lauf
-    //  precedent aurait pu y laisser.
-    const meine = dz.zeilen.filter((z) => String(z.name || "").includes(MARKE));
-    const ziel = meine.find((z) => z.stand === "neu") || null;
-    if (!ziel) {
+    //  ⑧ LA SEULE PIECE SUR LAQUELLE CE CYCLE SE JOUE : une piece qui porte la
+    //  MARQUE de la recette. « Vierge a l ecran » ne veut pas dire « sans
+    //  enregistrement » — la demonstration, et les deux ancres qui la portent,
+    //  sont en tete sous ⑧. Sur une piece du monde, « Speichern » puis
+    //  « Speichern » ecrirait le `ts` de l instant et le `bearbeiter` du
+    //  controle par-dessus ceux d un autre, et rien dans cet ecran ne les
+    //  rendrait. On ne joue donc pas : on rend BLOCKED, et on dit quoi semer.
+    const unberuehrt = dz.zeilen.filter((z) => (z.stand || "neu") === "neu" && !z.notiz && !z.standWeg);
+    const reihe = unberuehrt.filter((z) => String(z.name || "").includes(MARKE)).slice(0, 6);
+    if (!reihe.length) {
+      const staende = {};
+      for (const z of dz.zeilen) { const k = z.stand || "neu"; staende[k] = (staende[k] || 0) + 1; }
+      //  LA PREUVE QUE LE GESTE EXISTE, SANS LE JOUER. Ouvrir la boite n ecrit
+      //  rien (`setPruefen(d)` n est qu un etat de composant) : on en ouvre UNE
+      //  sur une piece du monde, on releve ce qu elle offre — les quatre
+      //  BEARB_STATUS, le champ de note, « Speichern » — et on la referme sans
+      //  toucher a quoi que ce soit. Un BLOCKED doit dire ce que l ecran
+      //  rendait, sinon il se lit comme un ecran absent.
+      let angebot = null;
+      if (unberuehrt.length) {
+        const auf = await pruefDialogOeffnen(page, unberuehrt[0].id);
+        if (auf.ok) {
+          const d = auf.dialog || {};
+          angebot = { auf: unberuehrt[0].name, status: d.status, notiz_leer: N(d.notiz || "") === "",
+            stand_chip: d.standChip, knoepfe: d.knoepfe, gueltig_bis: d.gueltigBis };
+          await pruefDialogSchliessen(page);
+        } else angebot = { auf: unberuehrt[0].name, grund: auf.grund };
+      }
       return { statut: "BLOCKED",
-        lu: {
-          zeilen_gesamt: dz.zeilen.length,
-          marke: MARKE,
-          eigene: meine.map((z) => ({ id: z.id, name: z.name, stand: z.stand })),
-          gesehen: dz.zeilen.slice(0, 12).map((z) => ({ kategorie: z.kategorie, name: z.name, stand: z.stand })),
+        lu: { zeilen_gesamt: dz.zeilen.length, staende,
+          ohne_sichtbares_suivi: unberuehrt.length,
+          mit_marke: dz.zeilen.filter((z) => String(z.name || "").includes(MARKE)).length,
+          mit_notiz: dz.zeilen.filter((z) => z.notiz).length,
+          mit_stand_weg: dz.zeilen.filter((z) => z.standWeg).length,
+          gesehen: dz.zeilen.slice(0, 12).map((z) => ({ kategorie: z.kategorie, name: z.name, stand: z.stand, notiz: z.notiz, standWeg: z.standWeg })),
+          boite_ouverte_sans_ecrire: angebot,
           bilanz: dz.bilanz, leiste: dz.leiste,
-        },
-        grund: meine.length
-          ? `les ${meine.length} piece(s) de la recette presentes au Datencenter ne sont plus « neu » (${meine.map((z) => z.stand).join(", ")}) : le cran de la fiche (neu → in_bearbeitung) ne se joue pas, et on ne DEGRADE ni ne ROUVRE un etat deja pose`
-          : `aucune des ${dz.zeilen.length} pieces du Datencenter ne porte la marque « ${MARKE} », et cet ecran n offre aucun depot a ce compte (DatencenterView ne rend que 👁 Ansehen, 🔍 Prüfen, ✎ Bearbeiten et 🗑). Poser un Bearbeitungsstand sur une piece TROUVEE ecrase pour toujours « bearbeiter » et « ts » de son enregistrement (dateien/repository.js statusSetzen remplace l entree entiere) et rouvrirait au travail une piece archivee : la precondition — une piece appartenant a la recette — n existe pas` };
+          schreibend: false,
+          rest: "RIEN N A ETE ECRIT : aucune boite n a ete enregistree, aucun Bearbeitungsstand n a ete pose" },
+        grund: `${dz.zeilen.filter((z) => String(z.name || "").includes(MARKE)).length
+            ? `les pieces du Datencenter qui portent la marque « ${MARKE} » portent DEJA un suivi (un Stand autre que « neu », une note, ou le bouton « ✕ Stand entfernen ») : le cycle ne se rejoue pas par-dessus`
+            : `aucune des ${dz.zeilen.length} pieces du Datencenter ne porte la marque « ${MARKE} »`}. Le cycle neu → in_bearbeitung → neu ne se joue que sur une piece VIERGE dont l enregistrement appartient a la recette. `
+          + `POURQUOI PAS SUR UNE PIECE DU MONDE, alors que ${unberuehrt.length} d entre elles paraissent vierges : l ecran ne sait pas distinguer une piece SANS entree dans state:dateien_status d une piece dont l entree porte deja status:"neu" — meme « neu » affiche (chercher \`value={d.bearbStatus || "neu"}\` dans DatencenterView) et meme absence du bouton de retrait (chercher \`d.bearbStatus && d.bearbStatus !== "neu"\`). Or reposer « neu » apres « in_bearbeitung » n est pas un retour : \`statusSetzen\` remplace l enregistrement entier (chercher \`const neu = { ...S, [dateiId]: { status, ts: new Date().toISOString(), bearbeiter\` dans dateien/repository.js), donc il poserait le ts de l instant et le bearbeiter du controle par-dessus ceux de celui qui a ramene la piece (\`wiederherstellen\` pose justement une entree « neu » signee), plus deux lignes de Verlauf. Et « ✕ Stand entfernen » (\`statusEntfernen\`), le seul effaceur, detruirait cette entree au lieu de la rendre. `
+          + `CE QUE LA PRECONDITION EXIGERAIT : une piece deposee au Datencenter sous un nom portant « ${MARKE} ». Cet ecran ne sait pas en deposer (il ne rend que 👁, 🔍, ✎ et 🗑) ; elle se seme par PERSONAL & KOSTEN › Personalakte › Dokumente & Scheine › ＋ Dokument, ou par un depot de Nachweis, sous un compte qui a ce droit` };
     }
 
     //  Le cycle de la fiche, un seul cran, et seulement celui qui AVANCE :
@@ -755,18 +1071,33 @@ export const GESTE = {
     const neuerStand = "in_bearbeitung";
     const notiz = MOTIF(`controle d ecran du ${await heuteAmSchirm(page)}`);
 
-    const auf1 = await pruefDialogOeffnen(page, ziel.id);
-    if (!auf1.ok) return { statut: "BLOCKED", lu: { ziel: { id: ziel.id, name: ziel.name } }, grund: auf1.grund };
-    //  ② L ORIGINE, LUE DANS SES CHAMPS — la `value` brute, jamais le texte
-    //  de la ligne (qui a perdu les retours a la ligne de la note).
-    if (auf1.dialog == null || auf1.dialog.status == null) {
+    //  On ouvre les candidates l une apres l autre : la BOITE est la seule a
+    //  rendre la `value` brute des deux champs, et c est elle qui confirme que
+    //  la piece est bien vierge (l ecran pourrait mentir par un format).
+    const gepruefte = [];
+    let ziel = null, dialogVorher = null;
+    for (const z of reihe) {
+      const auf = await pruefDialogOeffnen(page, z.id);
+      if (!auf.ok) { gepruefte.push({ name: z.name, grund: auf.grund }); continue; }
+      const d = auf.dialog || {};
+      const rein = String(d.status || "") === "neu" && N(d.notiz || "") === "";
+      gepruefte.push({ name: z.name, kategorie: z.kategorie, status: d.status, notiz_leer: N(d.notiz || "") === "" });
+      if (rein) { ziel = z; dialogVorher = d; break; }
       await pruefDialogSchliessen(page);
-      return { statut: "BLOCKED", lu: { ziel: { id: ziel.id, name: ziel.name }, dialog: auf1.dialog },
+    }
+    if (!ziel) {
+      return { statut: "BLOCKED",
+        lu: { gepruefte, kandidaten: reihe.length, zeilen_gesamt: dz.zeilen.length, bilanz: dz.bilanz },
+        grund: `les ${gepruefte.length} piece(s) de la recette que la colonne « Stand » annoncait vierges portent, dans leur boite, un etat ou une note : ${gepruefte.map((g) => `${g.name} → ${g.status || g.grund}`).join(" · ")}. On n ecrase pas un suivi pose par quelqu un, fut-ce sur une piece de la recette` };
+    }
+    if (dialogVorher == null || dialogVorher.status == null) {
+      await pruefDialogSchliessen(page);
+      return { statut: "BLOCKED", lu: { ziel: { id: ziel.id, name: ziel.name }, dialog: dialogVorher },
         grund: "la boite « Dokument prüfen » ne rend pas [data-testid=\"pruef-status\"] : l etat d origine de la piece est illisible, et on n en INVENTE pas un (« neu ») pour pouvoir le reposer" };
     }
     const vorher = { id: ziel.id, name: ziel.name,
-      stand: auf1.dialog.status, notiz: auf1.dialog.notiz == null ? "" : auf1.dialog.notiz,
-      zeile_stand: ziel.stand, zeile_notiz: ziel.notiz };
+      stand: dialogVorher.status, notiz: dialogVorher.notiz == null ? "" : dialogVorher.notiz,
+      zeile_stand: ziel.stand, zeile_notiz: ziel.notiz, zeile_stand_weg: ziel.standWeg };
 
     const setzen = {
       stand: await selectSetzen(page, '[data-testid="pruef-status"]', null, { wert: neuerStand }),
@@ -774,7 +1105,7 @@ export const GESTE = {
     };
     if (!setzen.stand.ok || !setzen.notiz.ok) {
       await pruefDialogSchliessen(page);
-      return { statut: "BLOCKED", lu: { ziel: vorher, dialog: auf1.dialog, setzen },
+      return { statut: "BLOCKED", lu: { ziel: vorher, dialog: dialogVorher, setzen },
         grund: `la boite « Dokument prüfen » n offre pas ses deux champs : ${[setzen.stand.grund, setzen.notiz.grund].filter(Boolean).join(" · ")}` };
     }
     const t0 = await toasts(page);
@@ -786,11 +1117,11 @@ export const GESTE = {
     });
     if (!clic.ok) {
       await pruefDialogSchliessen(page);
-      return { statut: "BLOCKED", lu: { ziel: vorher, dialog: auf1.dialog }, grund: clic.grund };
+      return { statut: "BLOCKED", lu: { ziel: vorher, dialog: dialogVorher }, grund: clic.grund };
     }
 
-    //  La boite se referme d elle-meme apres l ecriture (DokumentPruefDialog
-    //  l.58) : une boite restee ouverte dit que rien n est parti.
+    //  La boite se referme d elle-meme apres l ecriture (DokumentPruefDialog, chercher
+    //  `onClose()` apres `onStand(`) : une boite restee ouverte dit que rien n est parti.
     const zu = await aufFaktWarten(page, (p) => p.evaluate(() => !document.querySelector(".modal-bg")), 30, 500);
 
     const gelesen = await faktOderRefus(page, t0, async () => {
@@ -801,7 +1132,7 @@ export const GESTE = {
 
     const lu = {
       dokument: { id: ziel.id, name: ziel.name, kategorie: ziel.kategorie, bezug: ziel.bezug },
-      dialog: auf1.dialog,
+      dialog: dialogVorher, gepruefte,
       vorher, gesetzt: { stand: neuerStand, notiz },
       zeile_nachher: gelesen.ok ? gelesen.wert.zeile : (await datencenterLesen(page) || {}).zeilen,
       bilanz_vorher: dz.bilanz, bilanz_nachher: gelesen.ok ? gelesen.wert.bilanz : null,
@@ -810,92 +1141,157 @@ export const GESTE = {
       gewartet_s: gelesen.sekunden,
     };
     if (!gelesen.ok) {
-      return { statut: gelesen.refus.length ? "BLOCKED" : "FAIL", lu,
-        grund: gelesen.refus.length
+      //  ON NE SORT PAS EN LAISSANT LA PIECE SALE. Ce chemin-la est le pire :
+      //  l ecran ne redit pas le cran, mais l ecriture a tres bien pu passer
+      //  (sous le balayage, une ecriture met une a trois minutes a se rendre
+      //  visible). Le tour precedent rendait FAIL et s en allait — la piece
+      //  restait « in_bearbeitung » avec la note de controle, sans que personne
+      //  le sache. On REGARDE donc d abord ce que la boite porte vraiment :
+      //  si elle est deja a son etat d origine, il n y a rien a defaire et on
+      //  n ecrit pas (une ecriture pour rien reposerait un ts et un bearbeiter,
+      //  chercher `const neu = { ...S, [dateiId]` dans dateien/repository.js) ;
+      //  sinon on repose l origine, et le motif NOMME ce qui reste si le menage
+      //  echoue.
+      const aufraeumen = await standAufraeumen(page, ziel.id, vorher);
+      await schreibungenAbwarten(page, 240);
+      const dreck = aufraeumen.noetig && !aufraeumen.ok;
+      const luR = { ...lu, aufraeumen,
+        rest: dreck
+          ? `LA PIECE « ${ziel.name} » (${ziel.id}) RESTE sur l etat « ${neuerStand} » avec la note de controle « ${notiz} ». Elle se nettoie a la main : PLANUNG › Datencenter › sa ligne › 🔍 Prüfen › Bearbeitungsstand « ${vorher.stand} » et champ « Notiz zur Prüfung » remis a « ${vorher.notiz || "(vide)"} » › Speichern`
+          : (aufraeumen.noetig
+            ? "la piece est revenue a son etat d origine apres coup : rien ne reste sur elle"
+            : "la boite porte deja l etat d origine : l ecriture n a jamais pris, rien n a ete defait et rien n a ete repose") };
+      //  Un refus de la porte reste BLOCKED — mais seulement si le menage n a
+      //  rien trouve a defaire. Une piece laissee sale n est plus une porte qui
+      //  refuse : c est un defaut, et il se rend en FAIL.
+      return { statut: (gelesen.refus.length && !dreck) ? "BLOCKED" : "FAIL", lu: luR,
+        grund: (gelesen.refus.length && !dreck)
           ? `la porte a refuse le Bearbeitungsstand : ${refusText(gelesen)}`
-          : `la ligne « ${ziel.name} » ne redit ni l etat « ${neuerStand} » ni la note posee ${gelesen.sekunden} s apres « Speichern » (select de la colonne Stand et [data-testid="stand-notiz-${ziel.id}"])` };
+          : `la ligne « ${ziel.name} » ne redit ni l etat « ${neuerStand} » ni la note posee ${gelesen.sekunden} s apres « Speichern » (select de la colonne Stand et [data-testid="stand-notiz-${ziel.id}"])${dreck ? `. ET LA PIECE EST RESTEE SALE : ${aufraeumen.grund}` : ""}${gelesen.refus.length ? `. L ecran avait dit : ${refusText(gelesen)}` : ""}` };
     }
 
     // ---------- on repose l etat ET la note d origine, et on RELIT ----------
     const wiederhergestellt = await standZuruecklegen(page, ziel.id, vorher);
-    await schreibungenAbwarten(page, 45);
+    await schreibungenAbwarten(page, 240);
     if (!wiederhergestellt.ok) {
       return { statut: "FAIL",
         lu: { ...lu, wiederhergestellt,
           rest: `la piece « ${ziel.name} » (${ziel.id}) RESTE sur l etat « ${neuerStand} » avec la note de controle « ${notiz} » : la remise en etat n a pas abouti` },
         grund: `le cran s est bien joue et s est bien relu, mais la piece n est PAS revenue a son etat d origine (« ${vorher.stand} » · note « ${vorher.notiz} ») : ${wiederhergestellt.grund}` };
     }
-    return { statut: "PASS", lu: { ...lu, wiederhergestellt } };
+    return { statut: "PASS",
+      lu: { ...lu, wiederhergestellt,
+        rest: `⑧ la piece jouee porte la marque « ${MARKE} » : son enregistrement appartient a la recette, aucun suivi de quelqu un n a ete recouvert. L ecran redit exactement ce qu il disait avant : Stand « neu », aucune note, aucun « ✕ Stand entfernen ». CE QUI RESTE : une entree { status:"neu" } dans state:dateien_status et deux lignes de Verlauf (datei_status_in_bearbeitung puis datei_status_neu) signees du controle, sur cette piece de la recette et sur elle seule. On n a PAS presse « ✕ Stand entfernen » : ce bouton EFFACE l entree (chercher statusEntfernen dans dateien/repository.js), et il n est de toute facon pas rendu sur une piece revenue a « neu »` } };
   },
 
   // ==========================================================
   //  S90 · Datencenter › « 📨 Dokument anfordern »
   //
-  //  La fiche : « Boite « Dokument prüfen » → « 📨 Dokument anfordern » →
-  //  frage() « Dokument beim Mitarbeiter anfordern? », champ « Grund / Hinweis
+  //  La fiche : « Quand un Schein constate « abgelaufen » (ou proche de
+  //  l etre) au Datencenter doit etre redemande au salarie qui en est le
+  //  porteur. Boite « Dokument prüfen » → « 📨 Dokument anfordern » → frage()
+  //  « Dokument beim Mitarbeiter anfordern? », champ « Grund / Hinweis
   //  (optional) ». Porte unterlageAnfordern(dok, {akteur, drole, notiz}) :
-  //  refuse en silence sans porteur, ou sans droit. Cloche « ma:<maId> » …
-  //  Trace unterlage_angefordert au Verlauf. » Et le bord : « l ecran ne dit
-  //  jamais « envoye » quand rien n est parti ».
+  //  refuse en silence sans porteur, ou sans droit. Cloche « ma:<maId> », id
+  //  deterministe unterlage-angefordert:<dokId>, titre « Dokument läuft ab —
+  //  bitte neues Dokument hochladen ». Trace unterlage_angefordert au
+  //  Verlauf. » Et le bord : « l ecran ne dit jamais « envoye » quand rien
+  //  n est parti ».
   //
   //  LE BOUTON N EXISTE QUE POUR UNE PIECE QUI A UN PORTEUR : `traegerVon(dok)`
   //  n est vrai que pour `herkunft.view === "stamm"`, c est a dire les
-  //  Mitarbeiter-Dokumente de la Personalakte (datencenter/logic.js §6). Les
-  //  Nachweise (§8) portent `view: "dokumente"` et n offrent donc PAS ce
-  //  bouton : ce n est pas un defaut, c est la regle de la fiche.
+  //  Mitarbeiter-Dokumente de la Personalakte (chercher `export function traegerVon` dans datencenter/logic.js).
+  //  Les Nachweise portent `view: "dokumente"` et n offrent donc PAS ce
+  //  bouton : ce n est pas un defaut, c est la regle de la fiche. On ouvre donc
+  //  le centre en portee « Ganzes Haus » — le porteur vit dans une categorie
+  //  qui n est pas forcement celle de ce profil.
   //
-  //  MAIS UN PORTEUR NE SUFFIT PAS : LE « QUAND » DE LA FICHE EST UNE
-  //  ECHEANCE. « Un Schein constaté abgelaufen (ou proche de l être) au
-  //  Datencenter doit être redemandé au salarié qui en est le porteur. » Prise
-  //  sur la premiere piece qui PORTE le bouton, la recette envoyait a un
-  //  Mitarbeiter reel une cloche « Dokument läuft ab — bitte neues Dokument
-  //  hochladen » sur un papier parfaitement valide : une phrase fausse, dans
-  //  sa messagerie, que rien n efface (l id est deterministe, donc elle ne se
-  //  rejoue pas — elle ne se retire pas non plus). La boite rend pourtant
-  //  l echeance, `[data-testid="pruef-gueltig"]`, en JJ.MM.AAAA (berlinDatum,
-  //  DokumentPruefDialog) : on la lit, et sans piece expirante ou proche de
-  //  l etre, on rend BLOCKED en nommant les echeances vues.
+  //  ET UN PORTEUR NE SUFFIT PAS : LE « QUAND » DE LA FICHE EST UNE ECHEANCE.
+  //  Le titre de la cloche est ECRIT EN DUR — « Dokument läuft ab — bitte
+  //  neues Dokument hochladen » (chercher ce titre dans datencenter/repository.js). Sur un
+  //  papier valide jusqu au 31.12.2027, cette phrase est FAUSSE, elle part
+  //  dans la messagerie d un homme reel, et rien ne l efface (l id est
+  //  deterministe : elle ne se rejoue pas, elle ne se retire pas non plus).
+  //
+  //  OU LA CHERCHER, SANS OUVRIR DEUX CENTS BOITES (corrige le 17.09, 3e tour).
+  //  Le 2e tour n ouvrait que les DOUZE premieres lignes de deux cent
+  //  vingt-six et concluait « toutes valides ». La maison tient pourtant deja
+  //  la liste : la section PRÜFUNG (`.sec-n` = 🔍) et son onglet
+  //  « ⏳ N abgelaufen » nomment les pieces dont le jour de validite est passe,
+  //  la plus anciennement echue d abord (chercher `abgelaufen` dans DokumentPruefung). On
+  //  lit cette liste, on amene chaque ligne par la barre de recherche du
+  //  centre, et on ouvre SA boite. Le repli — une piece qui expire dans les
+  //  trente jours — garde le balayage de boites, elargi et compte.
   //
   //  LA PREUVE, ICI, EST CELLE QUE L ECRAN OFFRE VRAIMENT. Ni la cloche
   //  « ma:<maId> » ni la trace n°158 ne sont lisibles depuis ce compte (voir ⑤
   //  en tete). Restent DEUX faits d ecran, et ils suffisent a distinguer un
   //  envoi d un refus silencieux : le toast de succes, et la note que le
   //  dialogue REPOSE dans son champ — cette ligne (`if (grund) setNotiz(grund)`,
-  //  DokumentPruefDialog l.87) n est atteinte que si la porte a rendu une
+  //  DokumentPruefDialog, chercher `setNotiz(grund)`) n est atteinte que si la porte a rendu une
   //  Meldung ; un refus sort avant, par `if (!r) { … return; }`.
   // ==========================================================
   "verwaltung-datencenter-anfordern": async (page, o) => {
-    const dz = await datencenterOeffnen(page, o);
+    const dz = await datencenterOeffnen(page, o, { ganzesHaus: true });
     if (!dz.ok) return { statut: "BLOCKED", lu: dz.lu, grund: dz.grund };
     if (!dz.zeilen.length) {
       return { statut: "BLOCKED", lu: { bilanz: dz.bilanz, leiste: dz.leiste },
         grund: "le Datencenter ne rend aucune ligne de document : la boite « Dokument prüfen » ne s ouvre sur rien" };
     }
 
-    //  On ouvre les pieces l une apres l autre jusqu a en trouver une qui
-    //  porte le bouton 📨 ET dont l echeance justifie la reclamation. Chaque
-    //  essai est referme proprement.
     const heute = await heuteAmSchirm(page);
     const geprueft = [];
-    let ziel = null, dialog = null, faelligkeit = null;
+    let ziel = null, dialog = null, faelligkeit = null, wieGefunden = null;
     let mitTraeger = 0;
-    for (const z of dz.zeilen.slice(0, 12)) {
+
+    /** Ouvre la boite d une ligne, releve porteur + echeance, et rend la piece
+     *  quand les DEUX conditions de la fiche sont reunies. Chaque essai est
+     *  referme proprement — une boite restee ouverte bloque le geste suivant. */
+    const pruefen = async (z, woher) => {
       const auf = await pruefDialogOeffnen(page, z.id);
-      if (!auf.ok) { geprueft.push({ name: z.name, grund: auf.grund }); continue; }
+      if (!auf.ok) { geprueft.push({ woher, name: z.name, grund: auf.grund }); return false; }
       const f = ablaufLage(auf.dialog.gueltigBis, heute);
       if (auf.dialog.anfordern) mitTraeger += 1;
-      geprueft.push({ name: z.name, kategorie: z.kategorie, bezug: z.bezug,
+      geprueft.push({ woher, name: z.name, kategorie: z.kategorie, bezug: z.bezug,
         traeger: !!auf.dialog.anfordern, gueltig_bis: auf.dialog.gueltigBis, tage: f.tage });
-      if (auf.dialog.anfordern && f.faellig) { ziel = z; dialog = auf.dialog; faelligkeit = f; break; }
+      if (auf.dialog.anfordern && f.faellig) { ziel = z; dialog = auf.dialog; faelligkeit = f; wieGefunden = woher; return true; }
       await pruefDialogSchliessen(page);
+      return false;
+    };
+
+    // ---------- ① la liste que la maison tient deja : ⏳ abgelaufen ----------
+    const abgelaufen = await abgelaufeneLesen(page);
+    for (const e of (abgelaufen.eintraege || []).slice(0, 8)) {
+      if (ziel) break;
+      const such = await sucheSetzen(page, e.name);
+      if (!such.ok) break;
+      const gefiltert = await datencenterLesen(page);
+      const treffer = ((gefiltert && gefiltert.zeilen) || []).slice(0, 4);
+      for (const z of treffer) { if (await pruefen(z, "⏳ abgelaufen")) break; }
     }
+    //  L ecran est rendu comme il a ete trouve, quoi qu il arrive ensuite.
+    await sucheSetzen(page, "");
+
+    // ---------- ② le repli : ce qui expire dans les trente jours ----------
     if (!ziel) {
+      const jetzt = await datencenterLesen(page);
+      for (const z of ((jetzt && jetzt.zeilen) || dz.zeilen).slice(0, 24)) {
+        if (ziel) break;
+        if (geprueft.some((g) => g.name === z.name)) continue;
+        await pruefen(z, "balayage");
+      }
+    }
+
+    if (!ziel) {
+      const mitDatum = geprueft.filter((g) => g.traeger);
       return { statut: "BLOCKED",
         lu: { geprueft, zeilen: dz.zeilen.length, mit_traeger: mitTraeger, heute,
-          fenster_tage: ABLAUF_FENSTER_TAGE, bilanz: dz.bilanz },
+          fenster_tage: ABLAUF_FENSTER_TAGE, bilanz: dz.bilanz,
+          pruefung_reiter: abgelaufen.reiter ? abgelaufen.label : null,
+          abgelaufen_gelistet: (abgelaufen.eintraege || []).map((e) => `${e.name} · ${e.zeile}`) },
         grund: mitTraeger
-          ? `les ${mitTraeger} piece(s) a porteur ouvertes ici sont toutes VALIDES (echeances lues : ${geprueft.filter((g) => g.traeger).map((g) => g.gueltig_bis || "ohne Ablaufdatum").join(", ")}) : reclamer l une d elles enverrait a un homme reel la cloche « Dokument läuft ab » sur un papier qui ne se perime pas encore. Le « Quand » de la fiche est une echeance passee ou proche (${ABLAUF_FENSTER_TAGE} jours), et cette precondition n existe pas`
-          : `aucune des ${geprueft.length} pieces ouvertes ne rend le bouton [data-testid^="pruef-anfordern-"] : le centre ne montre, sous ce compte, aucune piece dont l origine soit la Personalakte (traegerVon exige herkunft.view === "stamm") — sans porteur, le bouton n existe pas` };
+          ? `les ${mitTraeger} piece(s) a porteur ouvertes ici sont toutes VALIDES (echeances lues : ${mitDatum.map((g) => g.gueltig_bis || "ohne Ablaufdatum").join(", ")}) : reclamer l une d elles enverrait a un homme reel la cloche « Dokument läuft ab — bitte neues Dokument hochladen » (titre ecrit en dur ; chercher ce titre dans datencenter/repository.js) sur un papier qui ne se perime pas encore. Le « Quand » de la fiche est une echeance passee ou proche (${ABLAUF_FENSTER_TAGE} jours). ${abgelaufen.reiter ? `L onglet « ${abgelaufen.label} » de la section PRÜFUNG nomme ${(abgelaufen.eintraege || []).length} piece(s) echue(s), mais aucune d elles n a de porteur (traegerVon exige herkunft.view === "stamm")` : "La section PRÜFUNG ne rend AUCUN onglet « ⏳ abgelaufen » : aucune piece de la maison n est echue"}. La precondition — un Schein echu ou proche de l etre, PORTE par un Mitarbeiter — n existe pas dans ce monde ; elle se seme dans la Personalakte (Dokumente & Scheine › ＋ Dokument, champ « Ablaufdatum »), et ce lot ne la fabrique pas : un document non controle BLOQUE la planification et la liberation du salaire de cet homme (chercher la garde des documents manquants dans VerwaltungBereich), donc il casserait la campagne pour les autres lots`
+          : `aucune des ${geprueft.length} pieces ouvertes ne rend le bouton [data-testid^="pruef-anfordern-"] : le centre ne montre, sous ce compte et en portee « Ganzes Haus », aucune piece dont l origine soit la Personalakte (traegerVon exige herkunft.view === "stamm") — sans porteur, le bouton n existe pas` };
     }
 
     const grund = MOTIF("reclamation de la piece a son porteur, controle d ecran");
@@ -930,7 +1326,9 @@ export const GESTE = {
       dokument: { id: ziel.id, name: ziel.name, kategorie: ziel.kategorie, bezug: ziel.bezug },
       dialog, geprueft, knopf: clic.label, testid: clic.testid,
       //  POURQUOI CETTE PIECE-LA : son echeance, et elle seule, fait de la
-      //  reclamation le geste de la fiche.
+      //  reclamation le geste de la fiche — et par quel chemin on l a trouvee.
+      gefunden_durch: wieGefunden,
+      pruefung_reiter: abgelaufen.reiter ? abgelaufen.label : null,
       gueltig_bis: dialog.gueltigBis, tage_bis_ablauf: faelligkeit.tage,
       lage: faelligkeit.tage != null && faelligkeit.tage < 0 ? "abgelaufen" : "laeuft bald ab",
       heute, fenster_tage: ABLAUF_FENSTER_TAGE,
@@ -938,7 +1336,8 @@ export const GESTE = {
       notiz_zurueck: notizZurueck.ok ? notizZurueck.wert : null,
       toasts: neu.map((t) => `${t.typ || "info"}: ${t.text}`),
       gewartet_s: notizZurueck.sekunden,
-      nicht_lesbar: "la cloche « ma:<maId> » (prioritaet wichtig, id deterministe unterlage-angefordert:<dokId>) et la trace unterlage_angefordert vivent chez le Mitarbeiter et au Verlauf : ni l un ni l autre n est au menu du profil verwaltung (DISPO_ALLOW)",
+      rest: "un ajout seul : une cloche chez le porteur (id deterministe unterlage-angefordert:<dokId> — un rejeu n en fait pas deux) et une ligne au Verlauf. Le fichier n est pas touche, la boite est refermee SANS « Speichern » : la note de reclamation n est pas ecrite sur la piece",
+      nicht_lesbar: "la cloche « ma:<maId> » (prioritaet wichtig) et la trace unterlage_angefordert vivent chez le Mitarbeiter et au Verlauf : ni l un ni l autre n est au menu du profil verwaltung (DISPO_ALLOW)",
     };
     //  On referme sans « Speichern » : la note de reclamation n est pas le
     //  sujet de CETTE fonction, et l ecrire changerait l etat de la piece.
@@ -1033,8 +1432,8 @@ export const GESTE = {
     //  LE NOM SE COMPARE EN ENTIER (`genau`). Le repli par inclusion de
     //  `selectSetzen` elit un homonyme — et un verdict qui nomme alors
     //  quelqu un d autre ment sur la personne autant que sur l ecran. Le
-    //  `<select>` porte l id INTERNE de l app en valeur (BestaetigungenTab
-    //  l.84 : `value={m.id}`), pas la clef du cahier : le nom du monde
+    //  `<select>` porte l id INTERNE de l app en valeur (BestaetigungenTab,
+    //  chercher `value={m.id}`), pas la clef du cahier : le nom du monde
     //  (« M01 Jonas Weber ») est ici la seule prise sure, et il est unique.
     const kandidaten = (DATENSATZ.mitarbeiter || []).map((m) => m.id);
     const versuche = [];
@@ -1092,7 +1491,7 @@ export const GESTE = {
         rueckmeldungen: treffer.stand.rueckmeldungen.slice(0, 4),
         rueckmeldungen_gesamt: treffer.stand.rueckmeldungen.length,
         schreibend: false,
-        rest: "lecture seule : cet onglet n offre aucun bouton, aucune porte d ecriture (BestaetigungenTab l.16-19) — rien n a ete ecrit",
+        rest: "lecture seule : cet onglet n offre aucun bouton, aucune porte d ecriture (chercher `BestaetigungenTab`, aucun `btn-prim` n y est rendu) — rien n a ete ecrit",
       } };
   },
 
@@ -1129,10 +1528,12 @@ export const GESTE = {
   //  Elle cherche la maison du cahier dont une carte porte un contrat ACTIF
   //  qui COUVRE le jour — c est a dire, a l ecran, ce que `vertragAktivAm`
   //  elirait — et elle en copie le total (Miete = betrag + nebenkosten lu dans
-  //  la pastille, Nebenkosten et Kaution a 0 : meme somme) ET son `bis`, avec
-  //  une Kuendigungsfrist de 0 jour (`kuendigungsDeadline` rend alors null :
-  //  aucune pastille inventee). Elu ou non, son contrat rend le meme euro et
-  //  le meme terme que celui qu il double. Sans une telle maison : BLOCKED.
+  //  la pastille, Nebenkosten et Kaution a 0 : meme somme), son `von` ET son
+  //  `bis`, avec une Kuendigungsfrist de 0 jour (`kuendigungsDeadline` rend
+  //  alors null : aucune pastille inventee). Elu ou non, son contrat rend le
+  //  meme euro, le meme DEBUT et le meme terme que celui qu il double — les
+  //  trois se relisent sur la carte, et une divergence sort en FAIL. Sans une
+  //  telle maison : BLOCKED.
   //
   //  ET IL N EXISTE AUCUN CHEMIN QUI RENDE LA MAIN ENTRE LA CREATION ET LA
   //  CLOTURE. « Beendet » sort le contrat des DEUX lectures (`vertragAktivAm`
@@ -1141,13 +1542,31 @@ export const GESTE = {
   //  reste actif nomme en tete du rapport — jamais en un BLOCKED qui s en
   //  remettrait au pupitre. La regle 13 du module interdit de supprimer un
   //  contrat — il reste documente, et c est ce que la fiche dit.
+  //
+  //  LA PORTE DE RETOUR SE REGARDE AVANT (lecon G, ajoutee a la relecture du
+  //  23.09). Le ⏹ est rendu sous `darfIchSchreiben && !beendet`, le meme
+  //  drapeau que la carte « + Neuer Vertrag » : la carte de l autorite, qui est
+  //  active, doit donc le porter. On le CONSTATE sur elle avant d ecrire quoi
+  //  que ce soit ; s il manque, rien n est cree et le verdict est BLOCKED.
+  //
+  //  ET UN TOUR PRECEDENT SE RAMASSE AVANT D EN OUVRIR UN NOUVEAU (regle E).
+  //  Deux cartes peuvent porter le meme nom : celle du jour et celle, terminee,
+  //  d un tour passe. Le code d avant creait puis cherchait « la premiere carte
+  //  qui porte ce nom » — il retombait sur la TERMINEE, n y trouvait pas de ⏹,
+  //  tournait trois fois a vide et rendait FAIL, pendant que le contrat NEUF
+  //  restait actif sur une maison du monde. Desormais :
+  //   · une carte marquee encore ACTIVE est terminee, et c est tout le geste ;
+  //   · une carte du JOUR deja terminee est RELUE, et rien n est ecrit ;
+  //   · la carte creee et la carte a fermer sont cherchees par leur ETAT
+  //     (active pour la relecture de la creation, porteuse d un ⏹ pour la
+  //     clotûre), jamais par le seul nom.
   // ==========================================================
   "verwaltung-unterkunft-vertrag": async (page, o) => {
     const nav = await zuAnsicht(page, o, "UNTERKUNFT & FAHRTEN", "Unterkunft", "unterkunft");
     if (!nav.ok) return { statut: "BLOCKED", lu: { aktiv: nav.aktiv }, grund: nav.grund };
 
-    //  Les quatre onglets du cockpit sont dans un ordre FIXE (UnterkunftBereich
-    //  l.104-107 : Übersicht, Unterkünfte, Baustellen, Verträge & Zahlungen).
+    //  Les quatre onglets du cockpit sont dans un ordre FIXE (UnterkunftBereich,
+    //  chercher la table des quatre onglets : Übersicht, Unterkünfte, Baustellen, Verträge & Zahlungen).
     //  On vise l index 3 et on rend le libelle lu, quel qu il soit.
     const reiterDa = await aufFaktWarten(page, (p) => p.evaluate(() => document.querySelectorAll(".uk-bereich .seg2 button").length >= 4), 30, 700);
     if (!reiterDa.ok) {
@@ -1222,17 +1641,129 @@ export const GESTE = {
       const nurLesen = vorher.karten.map((k) => k.hinweis).filter(Boolean)[0] || null;
       return { statut: "BLOCKED",
         lu: { reiter: reiter.reiter, gewaehlt: reiter.label, karten: vorher.karten.slice(0, 6), hinweis: nurLesen },
-        grund: `l ecran n offre PAS la carte « + Neuer Vertrag » : darfSchreiben("unterkunft", <role de cette session>) refuse la co-ecriture des contrats (UnterkunftVertraege l.41)${nurLesen ? ` — l ecran dit : « ${nurLesen} »` : ""}` };
+        grund: `l ecran n offre PAS la carte « + Neuer Vertrag » : darfSchreiben("unterkunft", <role de cette session>) refuse la co-ecriture des contrats (chercher \`darfIchSchreiben\` dans UnterkunftVertraege)${nurLesen ? ` — l ecran dit : « ${nurLesen} »` : ""}` };
+    }
+
+    const heute = await heuteAmSchirm(page);
+    const partner = `${MARKE} ${heute}`;
+
+    /**
+     * ⏹ LA CLOTURE, ECRITE UNE SEULE FOIS — parce qu elle sert a DEUX endroits :
+     * apres la creation du tour courant, et pour ramasser un contrat qu un tour
+     * precedent a laisse actif. Trois essais, l etat lu dans la PASTILLE
+     * (`.wchip.slate`) et dans `uk-karte-dim`, jamais dans le bouton.
+     *
+     * LA CARTE VISEE EST CELLE QUI PORTE ENCORE LE ⏹ : deux cartes peuvent
+     * porter le meme nom (celle d aujourd hui et celle, terminee, d un tour
+     * precedent), et `includes` seul elirait la terminee — le geste tournerait
+     * alors trois fois a vide pendant qu un contrat VIVANT reste sur une maison
+     * du monde. Une carte terminee n a plus de ⏹ (`darfIchSchreiben && !beendet`
+     * dans UnterkunftVertraege) : c est la prise qui les separe.
+     */
+    const beendenSchleife = async (suchtext) => {
+      const endeVersuche = [];
+      let beendet = null;
+      for (let i = 0; i < 3 && !beendet; i++) {
+        const t1 = await toasts(page);
+        const klickEnde = await page.evaluate((txt) => {
+          const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+          const passend = [...document.querySelectorAll(".uk-karte")]
+            .filter((x) => n((x.querySelector(".uk-name") || {}).innerText || "").includes(txt));
+          if (!passend.length) return { ok: false, grund: "la carte du contrat de la recette a disparu avant la clotûre" };
+          //  ⏹ n est traduit par aucune langue — il suffit. PAS DE REPLI PAR
+          //  RANG : `bs[1]` pressait `📅 Zahlungsplan bis heute` le jour ou
+          //  l ordre des boutons changerait, c est a dire fabriquait un
+          //  echeancier de loyers REELS sur une maison du monde, que la garde
+          //  G8 interdit ensuite de retirer sans motif.
+          const mitEnde = passend
+            .map((k) => ({ k, b: [...k.querySelectorAll(".uk-akt button")].filter((x) => !x.disabled).find((x) => n(x.innerText).startsWith("⏹")) }))
+            .find((x) => x.b);
+          if (!mitEnde) return { ok: false, grund: `aucune des ${passend.length} carte(s) portant ce nom n offre de bouton de clotûre (⏹ Vertrag beenden)`,
+            gesehen: passend.map((k) => [...k.querySelectorAll(".uk-akt button")].map((x) => n(x.innerText))) };
+          mitEnde.b.scrollIntoView({ block: "center", behavior: "instant" }); mitEnde.b.click();
+          return { ok: true, label: n(mitEnde.b.innerText) };
+        }, suchtext);
+        if (!klickEnde.ok) { endeVersuche.push({ i, grund: klickEnde.grund, gesehen: klickEnde.gesehen }); await warten(2500); continue; }
+
+        const grundEnde = MOTIF("clotûre du contrat de controle, la maison retrouve son autorite d avant");
+        const ja = await frageJa(page, { eingabe: grundEnde });
+        if (!ja.ok) {
+          await frageAbbrechen(page);
+          endeVersuche.push({ i, grund: `la question « Vertrag beenden? » n a pas abouti : ${ja.grund}`, frage: ja.frage });
+          await warten(2500); continue;
+        }
+        const gelesen = await faktOderRefus(page, t1, async () => {
+          const jetzt = await lesen();
+          const k = jetzt && jetzt.karten.find((x) => x.name.includes(suchtext) && x.beendet);
+          return k ? { karte: k, anzahl: jetzt.karten.length } : null;
+        }, 45, 1000);
+        if (gelesen.ok) { beendet = { karte: gelesen.wert.karte, anzahl: gelesen.wert.anzahl, frage: ja.frage, toasts: gelesen.toasts, sekunden: gelesen.sekunden }; break; }
+        endeVersuche.push({ i, frage: ja.frage, sekunden: gelesen.sekunden,
+          grund: gelesen.refus.length
+            ? `la porte a refuse la clotûre : ${refusText(gelesen)}`
+            : `la carte ne porte pas la pastille « Beendet » (.wchip.slate) ${gelesen.sekunden} s apres le oui`,
+          toasts: gelesen.toasts.map((t) => `${t.typ || "info"}: ${t.text}`) });
+        await warten(2500);
+      }
+      return { beendet, endeVersuche };
+    };
+
+    // ---------- E · CE QUE CE LOT A DEJA POSE, AVANT D EN POSER UN AUTRE ----
+    //  REJOUER NE DUPLIQUE PAS, ET NE LAISSE RIEN DERRIERE. Le nom du contrat
+    //  porte la marque du lot ET le jour (« <marque> 2026-10-07 ») :
+    //   · une carte marquee ENCORE ACTIVE est un contrat qu un tour precedent
+    //     n a pas su terminer — sur une maison du MONDE. On ne fabrique surtout
+    //     pas le second : on termine celui-la, et le verdict porte sur cette
+    //     clotûre. C est le ramassage que la version precedente ne faisait pas :
+    //     elle recreait, puis sa recherche par `includes` retombait sur la vieille
+    //     carte terminee, tournait trois fois a vide et rendait FAIL — pendant
+    //     que le contrat neuf restait actif sur la maison.
+    //   · une carte du JOUR deja terminee est le geste complet du tour
+    //     precedent : on la RELIT et on rend PASS sur cette relecture. Rien
+    //     n est ecrit.
+    const eigeneKarten = vorher.karten.filter((k) => !k.formular && k.name.includes(MARKE));
+    const nochAktiv = eigeneKarten.find((k) => !k.beendet) || null;
+    if (nochAktiv) {
+      //  Le nom de la carte est `📄 {maison} · {partenaire}` : le PARTENAIRE
+      //  (« <marque> <jour> ») est ce qui n appartient qu a ce lot. Sans lui,
+      //  la marque seule sert de prise — elle ne nomme, elle non plus, que des
+      //  contrats de la recette.
+      const eigenerSuchtext = nochAktiv.name.replace(/^📄\s*/, "").split(" · ").slice(1).join(" · ") || MARKE;
+      const { beendet, endeVersuche } = await beendenSchleife(eigenerSuchtext);
+      await schreibungenAbwarten(page, 45);
+      const luR = { ausTourVorher: true, herkunft: "un tour precedent avait laisse ce contrat de controle ACTIF : on le termine au lieu d en creer un second",
+        haus: nochAktiv.hausName, angelegt: { name: nochAktiv.name, chips: nochAktiv.chips, fakten: nochAktiv.fakten },
+        bis_am_schirm: nochAktiv.bis || null, betrag_am_schirm: nochAktiv.geld || null,
+        beenden_versuche: endeVersuche, beendet: beendet ? beendet.karte : null,
+        reiter: reiter.reiter, gewaehlt: reiter.label, schreibend: true };
+      if (!beendet) {
+        return { statut: "FAIL",
+          lu: { ...luR, karten: (await lesen() || {}).karten,
+            rest: `LE CONTRAT « ${nochAktiv.name} » EST TOUJOURS ACTIF sur ${nochAktiv.hausName} apres ${endeVersuche.length} tentative(s). Il reste a le terminer A LA MAIN : UNTERKUNFT & FAHRTEN › Unterkunft › onglet « Verträge & Zahlungen » › sa carte › ⏹ Vertrag beenden, motif obligatoire. La regle 13 du module interdit de le supprimer` },
+          grund: `la clotûre du contrat de controle laisse par un tour precedent n a pas abouti : ${endeVersuche.map((v) => v.grund).join(" · ")}` };
+      }
+      return { statut: "PASS",
+        lu: { ...luR,
+          rest: "le contrat de controle d un tour precedent est ferme : Beendet, il sort de vertragAktivAm ET de vertragsZeitraum, et la maison retrouve exactement l autorite d avant. Il reste DOCUMENTE (regle 13). Ce tour n a RIEN CREE" } };
+    }
+    const schonBeendet = eigeneKarten.find((k) => k.beendet && k.name.includes(partner)) || null;
+    if (schonBeendet) {
+      return { statut: "PASS",
+        lu: { ausTourVorher: true, partner, haus: schonBeendet.hausName,
+          herkunft: "le geste a deja ete joue en entier aujourd hui : la carte du jour porte deja la pastille Beendet. On la RELIT, on n en pose pas une seconde",
+          angelegt: { name: schonBeendet.name, chips: schonBeendet.chips, fakten: schonBeendet.fakten, aktionen: schonBeendet.aktionen },
+          bis_am_schirm: schonBeendet.bis || null, betrag_am_schirm: schonBeendet.geld || null,
+          beendet: schonBeendet, reiter: reiter.reiter, gewaehlt: reiter.label, schreibend: false,
+          rest: "rien n a ete ecrit par ce tour : le contrat de controle du jour etait deja cree ET termine, et il reste documente (regle 13)" } };
     }
 
     // ---------- l autorite a DOUBLER, copiee en entier ----------
-    const heute = await heuteAmSchirm(page);
     const haeuser = DATENSATZ.unterkuenfte || [];
     //  Ce que `vertragAktivAm` elirait, lu a l ecran : parmi les cartes de
     //  CETTE maison (premier segment du titre, jamais une inclusion), celles
     //  qui ne sont pas Beendet et dont la periode couvre le jour ; la plus
     //  recente par `von` gagne, exactement comme le tri du module.
-    let haus = null, autoritaet = null, betrag = null, quelle = null;
+    const moegliche = [];
     const gesehene = vorher.karten.filter((x) => !x.formular)
       .map((x) => ({ haus: x.hausName, von: x.von, bis: x.bis, beendet: x.beendet, geld: x.geld }));
     for (const h of haeuser) {
@@ -1243,10 +1774,11 @@ export const GESTE = {
       const a = deckend.sort((p, q) => String(q.von || "").localeCompare(String(p.von || "")))[0];
       const z = a.geld ? zahl(a.geld) : null;
       if (z == null) continue;
-      haus = h; autoritaet = a; betrag = z;
-      quelle = `vertrag_am_schirm (« ${a.geld} », von ${a.von} → ${a.bis || "offen"})`;
-      break;
+      moegliche.push({ haus: h, autoritaet: a, betrag: z,
+        quelle: `vertrag_am_schirm (« ${a.geld} », von ${a.von} → ${a.bis || "offen"})` });
     }
+    let haus = null, autoritaet = null, betrag = null, quelle = null;
+    if (moegliche.length) ({ haus, autoritaet, betrag, quelle } = moegliche[0]);
     if (!haus) {
       return { statut: "BLOCKED",
         lu: { heute, haeuser: haeuser.map((h) => h.name), karten: gesehene.slice(0, 10) },
@@ -1254,33 +1786,84 @@ export const GESTE = {
           + `\`vertragsZeitraum\`, ferait naitre un terme la ou la fiche en donnait un autre (ou aucun), et \`monatsKostenAm\` tomberait a 0 des le mois suivant ce terme invente. La precondition manque` };
     }
 
-    const partner = `${MARKE} ${heute}`;
-    //  La carte « + Neuer Vertrag » est la SEULE de cet ecran qui porte une
-    //  grille de saisie : `.fgrid` n apparait ailleurs (section REGELN) que
-    //  lorsque le formulaire des seuils est ouvert, ce que ce lot ne fait
-    //  jamais. On vise donc la premiere `.fgrid`, et jamais un libelle.
+    //  La carte « + Neuer Vertrag » est la SEULE de la section 📄 qui porte une
+    //  grille de saisie. La section REGELN (⚙) en porte une AUSSI des que le
+    //  formulaire des seuils est ouvert — ce lot ne l ouvre jamais, mais une
+    //  ecriture ne se cantonne pas par une promesse de composant (③) : la
+    //  racine 📄 rend impossible d ecrire les seuils du module a la place du
+    //  contrat, comme la racine 🛒 le fait sur l ecran PSA.
+    const VERTRAG_SEK = "📄";
     const formSel = ".fgrid";
 
     //  Le `<select>` porte l IDENTIFIANT en valeur (`<option value={u.id}>`,
-    //  UnterkunftVertraege l.301) et le cahier le connait : on choisit par
-    //  lui, et le nom ne sert que de repli STRICT.
-    const hausWahl = await selectSetzen(page, formSel, 0, { wert: haus.id, text: haus.name, genau: true });
-    if (!hausWahl.ok) {
-      return { statut: "BLOCKED", lu: { haus: haus.name, haus_id: haus.id, hausWahl },
-        grund: `le select « Unterkunft » du formulaire ne propose ni la valeur « ${haus.id} » ni exactement le nom « ${haus.name} » : ${hausWahl.grund}` };
+    //  UnterkunftVertraege, chercher `🏠 {u.name}`) et le cahier en connait un — mais l app a le
+    //  sien, et ce n est PAS celui du cahier. Restait le nom, et c est la que
+    //  le 2e tour s est casse : l option s ecrit `🏠 {u.name}`, l egalite
+    //  stricte contre « VT2609-U01 Mannheim » echouait sur le seul
+    //  pictogramme, et le refus disait « aucune option nommee exactement … ».
+    //  Un format qui ne colle pas se lit comme une absence. `selectSetzen`
+    //  compare desormais AUSSI le texte prive de son pictogramme de tete —
+    //  toujours en egalite ENTIERE, donc aucun homonyme ne passe.
+    //  Et si cette maison-la n est pas proposee, on essaie les AUTRES maisons
+    //  qui portent une autorite a copier, au lieu de s arreter a la premiere.
+    let hausWahl = null, gewaehlt = null, optionen = [];
+    const wahlVersuche = [];
+    for (const m of moegliche) {
+      const r = await selectSetzen(page, formSel, 0, { wert: m.haus.id, text: m.haus.name, genau: true, sek: VERTRAG_SEK });
+      if (r.optionen) optionen = r.optionen;
+      wahlVersuche.push({ haus: m.haus.name, haus_id: m.haus.id, ok: !!r.ok, grund: r.grund || null });
+      if (r.ok) { hausWahl = r; gewaehlt = m; break; }
     }
+    if (!gewaehlt) {
+      return { statut: "BLOCKED",
+        lu: { versuche: wahlVersuche, optionen: optionen.map((x) => `${x.wert} · ${x.text}`).slice(0, 20),
+          karten: gesehene.slice(0, 10) },
+        grund: `le select « Unterkunft » du formulaire ne propose aucune des ${moegliche.length} maison(s) qui portent, a l ecran, une autorite a copier : ${wahlVersuche.map((v) => `${v.haus} → ${v.grund}`).join(" · ")}. Ce que le select offre vraiment : ${optionen.map((x) => x.text).slice(0, 8).join(" · ") || "aucune option lue"}` };
+    }
+    ({ haus, autoritaet, betrag, quelle } = gewaehlt);
+
+    //  ⑨ LA PORTE DE RETOUR, CONSTATEE AVANT DE POSER (lecon G du 17.09).
+    //  Poser un `<select>` n ecrit rien — on est donc encore AVANT le seul
+    //  geste qui touche le monde, et c est ici, sur la carte EXACTEMENT
+    //  doublee, que la porte du retour se regarde. `UnterkunftVertraege` rend
+    //  le ⏹ sous `darfIchSchreiben && !beendet`, le drapeau meme qui rend la
+    //  carte de saisie : une carte active DOIT donc le porter. On le REGARDE
+    //  au lieu de le deduire, et s il manque, on ne cree rien du tout sur une
+    //  maison du monde plutot que de decouvrir apres coup qu on ne saura pas
+    //  refermer (c est exactement le Storno du 17.09, en plus cher).
+    if (!(autoritaet.aktionen || []).some((a) => String(a).startsWith("⏹"))) {
+      return { statut: "BLOCKED",
+        lu: { haus: haus.name, autoritaet: { name: autoritaet.name, aktionen: autoritaet.aktionen, hinweis: autoritaet.hinweis },
+          karten: gesehene.slice(0, 10), schreibend: false,
+          rest: "RIEN N A ETE CREE : aucun contrat n a ete pose sur une maison du monde" },
+        grund: `la carte active « ${autoritaet.name} » n offre PAS le bouton de clotûre ⏹ (boutons lus : ${(autoritaet.aktionen || []).join(" · ") || "aucun"}${autoritaet.hinweis ? ` — l ecran dit : « ${autoritaet.hinweis} »` : ""}) : la porte de RETOUR du geste n est pas rendue a ce profil, et on ne pose pas un contrat sur une maison du monde sans savoir le terminer (chercher « ⏹ » et « darfIchSchreiben && !beendet » dans UnterkunftVertraege)` };
+    }
+
     //  LE TERME SE COPIE COMME LE MONTANT. `bis` vide voudrait dire « offen »
     //  et effacerait la fin d engagement de la maison des que ce contrat
     //  serait elu. Et la Kuendigungsfrist reste a 0 : `kuendigungsDeadline`
     //  rend alors null, donc aucune pastille « ✂ kündbar bis » inventee.
+    //
+    //  ET LE DEBUT SE COPIE AUSSI (ajoute le 23.09). Le tour precedent posait
+    //  `von = heute`. Or `vertragsZeitraum` (chercher `export function vertragsZeitraum`
+    //  dans unterkunft/logic.js) rend le { von, bis } du contrat ELU : pendant
+    //  toute la vie du contrat de controle, la maison annoncait donc un debut
+    //  d engagement qui n etait pas le sien — lu par `aktivAb` / `monateVon`,
+    //  affiche par UnterkunftHaeuser (chercher `const zeitraum = vertragsZeitraum(`).
+    //  Sur un contrat reste actif parce que la clotûre a echoue, ce faux debut
+    //  survit. En copiant `von`, le double rend EXACTEMENT le meme
+    //  { von, bis, euro } que l autorite : elu ou non, la maison lit la meme
+    //  chose. Le tri de `vertragAktivAm` est `von` DECROISSANT — a `von` egal,
+    //  quel que soit celui des deux qui gagne, la lecture est identique.
+    const vonKopiert = autoritaet.von || heute;
     const posen = {
-      partner: await feldSetzen(page, formSel, 'input:not([type="number"]):not([type="date"])', 0, partner),
-      von: await feldSetzen(page, formSel, 'input[type="date"]', 0, heute),
-      bis: await feldSetzen(page, formSel, 'input[type="date"]', 1, autoritaet.bis || ""),
-      miete: await feldSetzen(page, formSel, 'input[type="number"]', 0, String(betrag)),
-      nebenkosten: await feldSetzen(page, formSel, 'input[type="number"]', 1, "0"),
-      kaution: await feldSetzen(page, formSel, 'input[type="number"]', 2, "0"),
-      frist: await feldSetzen(page, formSel, 'input[type="number"]', 3, "0"),
+      partner: await feldSetzen(page, formSel, 'input:not([type="number"]):not([type="date"])', 0, partner, VERTRAG_SEK),
+      von: await feldSetzen(page, formSel, 'input[type="date"]', 0, vonKopiert, VERTRAG_SEK),
+      bis: await feldSetzen(page, formSel, 'input[type="date"]', 1, autoritaet.bis || "", VERTRAG_SEK),
+      miete: await feldSetzen(page, formSel, 'input[type="number"]', 0, String(betrag), VERTRAG_SEK),
+      nebenkosten: await feldSetzen(page, formSel, 'input[type="number"]', 1, "0", VERTRAG_SEK),
+      kaution: await feldSetzen(page, formSel, 'input[type="number"]', 2, "0", VERTRAG_SEK),
+      frist: await feldSetzen(page, formSel, 'input[type="number"]', 3, "0", VERTRAG_SEK),
     };
     const fehlend = Object.entries(posen).filter(([, r]) => !r.ok).map(([k, r]) => `${k}: ${r.grund}`);
     if (fehlend.length) {
@@ -1289,19 +1872,29 @@ export const GESTE = {
     }
 
     const t0 = await toasts(page);
-    const anlegen = await page.evaluate(() => {
+    //  Le clic aussi se cantonne a la section 📄 : hors d elle, `button.btn-prim`
+    //  d une carte a grille est le « Speichern » des REGELN du module.
+    const anlegen = await page.evaluate((sek) => {
       const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-      const k = [...document.querySelectorAll(".uk-karte")].find((x) => x.querySelector(".fgrid"));
+      const sec = [...document.querySelectorAll(".sec")].find((s) => {
+        const ic = s.querySelector(".sec-h > .sec-n");
+        return ic && n(ic.innerText) === sek;
+      });
+      if (!sec) return { ok: false, grund: `la section « ${sek} » (VERTRÄGE) a disparu avant l enregistrement` };
+      const k = [...sec.querySelectorAll(".uk-karte")].find((x) => x.querySelector(".fgrid"));
       const b = k && k.querySelector("button.btn-prim");
       if (!b || b.disabled) return { ok: false, grund: "le bouton « Anlegen » de la carte « + Neuer Vertrag » est absent ou ferme" };
       b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
       return { ok: true, label: n(b.innerText) };
-    });
+    }, VERTRAG_SEK);
     if (!anlegen.ok) return { statut: "BLOCKED", lu: { posen }, grund: anlegen.grund };
 
+    //  La carte ATTENDUE est celle qui vient de naitre, donc ACTIVE. Prendre la
+    //  premiere qui porte le nom eliraint une carte terminee d un tour
+    //  precedent, et le geste se relirait alors sur le mauvais contrat.
     const angelegt = await faktOderRefus(page, t0, async () => {
       const jetzt = await lesen();
-      const k = jetzt && jetzt.karten.find((x) => x.name.includes(partner));
+      const k = jetzt && jetzt.karten.find((x) => x.name.includes(partner) && !x.beendet);
       return k ? { karte: k, anzahl: jetzt.karten.length } : null;
     }, 45, 1000);
     if (!angelegt.ok) {
@@ -1322,6 +1915,10 @@ export const GESTE = {
     //  doublee. Sans cela, « le loyer ne bouge pas » ne serait qu une
     //  intention ecrite en commentaire.
     const termOk = String(meine.bis || "") === String(autoritaet.bis || "");
+    //  Le debut copie se relit dans la meme pastille `📆 von → bis`, en ISO
+    //  brut. Un `von` qui ne serait pas celui de l autorite ferait dire a la
+    //  maison, tant que ce contrat vit, un debut d engagement invente.
+    const vonOk = String(meine.von || "") === String(vonKopiert || "");
 
     // ---------- ⏹ Vertrag beenden — le second geste de la carte ----------
     //  A PARTIR D ICI, AUCUN RETOUR ANTICIPE. Un contrat existe sur une maison
@@ -1329,57 +1926,15 @@ export const GESTE = {
     //  main. La clotûre est donc une boucle, et son echec un FAIL qui NOMME ce
     //  qui reste — pas un BLOCKED qui s en remet a la lecture d un rapport.
     await schreibungenAbwarten(page, 45);
-    const endeVersuche = [];
-    let beendet = null;
-    for (let i = 0; i < 3 && !beendet; i++) {
-      const t1 = await toasts(page);
-      const klickEnde = await page.evaluate((txt) => {
-        const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-        const k = [...document.querySelectorAll(".uk-karte")].find((x) => n((x.querySelector(".uk-name") || {}).innerText || "").includes(txt));
-        if (!k) return { ok: false, grund: "la carte du contrat de la recette a disparu avant la clotûre" };
-        const bs = [...k.querySelectorAll(".uk-akt button")].filter((b) => !b.disabled);
-        //  ⏹ n est traduit par aucune langue — il suffit. PAS DE REPLI PAR
-        //  RANG : `bs[1]` pressait `📅 Zahlungsplan bis heute` le jour ou
-        //  l ordre des boutons changerait, c est a dire fabriquait un
-        //  echeancier de loyers REELS sur une maison du monde, que la garde
-        //  G8 interdit ensuite de retirer sans motif.
-        const b = bs.find((x) => n(x.innerText).startsWith("⏹"));
-        if (!b) return { ok: false, grund: "la carte n offre aucun bouton de clotûre (⏹ Vertrag beenden)",
-          gesehen: bs.map((x) => n(x.innerText)) };
-        b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
-        return { ok: true, label: n(b.innerText), gesehen: bs.map((x) => n(x.innerText)) };
-      }, partner);
-      if (!klickEnde.ok) { endeVersuche.push({ i, grund: klickEnde.grund, gesehen: klickEnde.gesehen }); await warten(2500); continue; }
-
-      const grundEnde = MOTIF("clotûre du contrat de controle, la maison retrouve son autorite d avant");
-      const ja = await frageJa(page, { eingabe: grundEnde });
-      if (!ja.ok) {
-        await frageAbbrechen(page);
-        endeVersuche.push({ i, grund: `la question « Vertrag beenden? » n a pas abouti : ${ja.grund}`, frage: ja.frage });
-        await warten(2500); continue;
-      }
-      //  L etat se lit dans la PASTILLE (`.wchip.slate`) et dans la classe de
-      //  la carte (`uk-karte-dim`), jamais dans le bouton qui propose l acte.
-      const gelesen = await faktOderRefus(page, t1, async () => {
-        const jetzt = await lesen();
-        const k = jetzt && jetzt.karten.find((x) => x.name.includes(partner));
-        return k && k.beendet ? { karte: k, anzahl: jetzt.karten.length } : null;
-      }, 45, 1000);
-      if (gelesen.ok) { beendet = { karte: gelesen.wert.karte, anzahl: gelesen.wert.anzahl, frage: ja.frage, toasts: gelesen.toasts, sekunden: gelesen.sekunden }; break; }
-      endeVersuche.push({ i, frage: ja.frage, sekunden: gelesen.sekunden,
-        grund: gelesen.refus.length
-          ? `la porte a refuse la clotûre : ${refusText(gelesen)}`
-          : `la carte ne porte pas la pastille « Beendet » (.wchip.slate) ${gelesen.sekunden} s apres le oui`,
-        toasts: gelesen.toasts.map((t) => `${t.typ || "info"}: ${t.text}`) });
-      await warten(2500);
-    }
+    const { beendet, endeVersuche } = await beendenSchleife(partner);
     await schreibungenAbwarten(page, 45);
 
     const lu = {
-      haus: haus.name, haus_id: haus.id, partner, von: heute,
+      haus: haus.name, haus_id: haus.id, partner, von: vonKopiert,
       autoritaet_kopiert: { name: autoritaet.name, von: autoritaet.von, bis: autoritaet.bis, geld: autoritaet.geld },
       betrag, betrag_quelle: quelle, betrag_am_schirm: geldChip, betrag_gelesen: betragOk,
       bis_gesetzt: autoritaet.bis || null, bis_am_schirm: meine.bis || null, term_gelesen: termOk,
+      von_gesetzt: vonKopiert, von_am_schirm: meine.von || null, von_gelesen: vonOk,
       kuendigungsfrist_tage: 0,
       reiter: reiter.reiter, gewaehlt: reiter.label,
       karten_vorher: vorher.karten.length,
@@ -1396,7 +1951,7 @@ export const GESTE = {
     if (!beendet) {
       return { statut: "FAIL",
         lu: { ...lu, karten: (await lesen() || {}).karten,
-          rest: `LE CONTRAT « ${partner} » EST RESTE ACTIF sur ${haus.name} apres ${endeVersuche.length} tentative(s) de clotûre. Il a ete pose en COPIE de l autorite en place (${quelle}) : montant identique, terme identique (bis ${autoritaet.bis || "offen"}), Kuendigungsfrist 0 — la maison lit donc le meme euro et le meme terme qu avant. Il reste a le terminer (⏹ Vertrag beenden) ; la regle 13 interdit de le supprimer` },
+          rest: `LE CONTRAT « ${partner} » EST RESTE ACTIF sur ${haus.name} apres ${endeVersuche.length} tentative(s) de clotûre. Il a ete pose en COPIE de l autorite en place (${quelle}) : montant identique, debut identique (von ${vonKopiert}), terme identique (bis ${autoritaet.bis || "offen"}), Kuendigungsfrist 0 — la maison lit donc, par vertragAktivAm ET par vertragsZeitraum, le meme euro, le meme debut et le meme terme qu avant. CE QUE L ECRAN A VRAIMENT RELU sur la carte : von « ${meine.von || "?"} » (attendu « ${vonKopiert} », ${vonOk ? "conforme" : "DIVERGENT"}), bis « ${meine.bis || "offen"} » (${termOk ? "conforme" : "DIVERGENT"}), montant « ${geldChip || "aucun"} » (${betragOk ? "conforme" : "DIVERGENT"}) — une divergence ici veut dire que la maison annonce, tant que ce contrat vit, une donnee que personne n avait ecrite. Il reste a le terminer A LA MAIN : UNTERKUNFT & FAHRTEN › Unterkunft › onglet « Verträge & Zahlungen » › sa carte › ⏹ Vertrag beenden, motif obligatoire ; la regle 13 interdit de le supprimer` },
         grund: `la clotûre n a pas abouti : ${endeVersuche.map((v) => v.grund).join(" · ")}` };
     }
     if (!betragOk) {
@@ -1406,6 +1961,11 @@ export const GESTE = {
     if (!termOk) {
       return { statut: "FAIL", lu,
         grund: `le contrat cree et relu ne porte pas le TERME copie : attendu « ${autoritaet.bis || "offen"} », la carte a rendu « ${meine.bis || "offen"} » — pendant sa vie, ce contrat aurait dit de la maison une fin d engagement que personne n avait ecrite` };
+    }
+    if (!vonOk) {
+      return { statut: "FAIL", lu,
+        grund: `le contrat cree et relu ne porte pas le DEBUT copie : attendu « ${vonKopiert} », la carte a rendu « ${meine.von || "aucune date"} » — `
+          + `\`vertragsZeitraum\` rend le { von, bis } du contrat elu, donc pendant sa vie ce contrat aurait fait annoncer a la maison un debut d engagement que personne n avait ecrit` };
     }
     return { statut: "PASS", lu };
   },
@@ -1428,26 +1988,38 @@ const bestellFormularDa = (page) => page.evaluate(() => {
 
 /**
  * Ouvre le formulaire des Bestellungen et y depose LA commande de controle :
- * article LIBRE (aucun stock ne bouge), 1 piece, 0,00 €, statut « offen »,
- * datee du jour que la page voit. Sans livraison, elle n ecrit ni stock ni
- * Kostenposition — rien que l oracle attende.
+ * article LIBRE (aucun stock ne bouge), 1 piece, 0,00 €, statut « offen ».
+ * Sans livraison, elle n ecrit ni stock ni Kostenposition — rien que l oracle
+ * attende.
  *
  * ③ TOUTE ECRITURE EST CANTONNEE A LA SECTION 🛒. Le formulaire d ARTICLE de
  * cet ecran porte exactement les memes prises (`.kf-item.blau .fp-form`,
  * `button.btn-prim`) et se rend AVANT celui des Bestellungen
- * (VerwaltungBereich l.2114 contre l.2178) : vise globalement, un ✎ laisse
+ * (chercher dans VerwaltungBereich `value={artForm.` puis `value={bestForm.` : le formulaire d ARTICLE se rend AVANT celui des Bestellungen) : vise globalement, un ✎ laisse
  * ouvert sur une ligne de stock suffit pour que la recette ecrive un ARTICLE
  * DU MONDE, avec un bestand pris pour une menge. La racine 🛒 le rend
  * impossible, au lieu de s en remettre au hasard d un `<select>` manquant.
  *
- * Rend { ok, zeile, toasts, sekunden } ou { ok:false, ergebnis } — le verdict
- * tout fait, parce qu un refus doit nommer ce que l ecran offrait.
+ * ⑦ LA CREATION EST AUSSI LA SONDE DU MOIS. `psaBestellungSpeichern` appelle
+ * `monatsWache(b.datum)` AVANT d ecrire quoi que ce soit (verwaltung/
+ * repository.js, chercher `await monatsWache(b && b.datum)`) : un mois clos fait un toast `err` qui NOMME le mois,
+ * et le magasin reste intact — le formulaire, lui, reste ouvert avec ses
+ * valeurs (chercher `setBestForm(null); }` : il n arrive qu au succes). On essaie donc
+ * les dates l une apres l autre, et chaque refus enseigne un mois de plus.
+ * La date CHOISIE devient la clef du nom (« <marque> <date> ») : c est elle
+ * qui distinguera cette commande de celles des laufs precedents.
+ *
+ * Rend { ok, zeile, datum, bezeichnung, versuche, toasts, sekunden } ou
+ * { ok:false, ergebnis, versuche } — le verdict tout fait, parce qu un refus
+ * doit nommer ce que l ecran offrait.
  */
-async function bestellungAnlegen(page, { lesen, bezeichnung, lieferant, heute }) {
+async function bestellungAnlegen(page, { lesen, marke, lieferant, kandidaten }) {
   const vorher = await lesen();
-  const raus = (statut, lu, grund) => ({ ok: false, ergebnis: { statut, lu, grund } });
+  const versuche = [];
+  const raus = (statut, lu, grund) => ({ ok: false, versuche, ergebnis: { statut, lu: { ...lu, versuche }, grund } });
 
-  if (!vorher || !vorher.formularOffen) {
+  const formularOeffnen = async () => {
+    if (await bestellFormularDa(page)) return { ok: true, schon: true };
     const auf = await page.evaluate(() => {
       const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
       const sec = [...document.querySelectorAll(".sec")].find((s) => {
@@ -1459,19 +2031,22 @@ async function bestellungAnlegen(page, { lesen, bezeichnung, lieferant, heute })
       b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
       return { ok: true, label: n(b.innerText) };
     });
-    if (!auf.ok) return raus("BLOCKED", { vorher }, auf.grund);
-  }
-  const formular = await aufFaktWarten(page, bestellFormularDa, 15, 400);
-  if (!formular.ok) {
-    return raus("BLOCKED", { vorher },
-      "le formulaire de Bestellung (.kf-item.blau .fp-form DANS la section 🛒) ne s est pas ouvert en 15 s");
-  }
+    if (!auf.ok) return auf;
+    const da = await aufFaktWarten(page, bestellFormularDa, 15, 400);
+    return da.ok ? { ok: true }
+      : { ok: false, grund: "le formulaire de Bestellung (.kf-item.blau .fp-form DANS la section 🛒) ne s est pas ouvert en 15 s" };
+  };
+
+  const auf = await formularOeffnen();
+  if (!auf.ok) return raus("BLOCKED", { vorher }, auf.grund);
 
   const FORM = ".kf-item.blau .fp-form";
-  //  Le formulaire s ouvre PRE-REGLE sur le premier article du stock
-  //  (VerwaltungBereich l.2166) : on le remet sur « — frei (ohne
-  //  Bestandsbuchung) — » (valeur "") pour qu aucun stock ne bouge, et le
-  //  champ « Bezeichnung (frei) » parait alors.
+  //  17.09 : le formulaire ne s ouvre PLUS pre-regle sur le premier article du
+  //  stock — le bouton « ＋ Bestellung » pose `artikelId: ""` (chercher
+  //  « setBestForm({ artikelId: "" » dans VerwaltungBereich). On pose quand
+  //  meme la valeur "" (« — frei (ohne Bestandsbuchung) — ») : c est ce qui
+  //  fait paraitre le champ « Bezeichnung (frei) », et une recette ne se repose
+  //  pas sur l etat initial d un composant qu une autre fenetre reecrit.
   const artikelFrei = await selectSetzen(page, FORM, 0, { wert: "", sek: BESTELL_SEK });
   if (!artikelFrei.ok) {
     return raus("BLOCKED", { vorher, artikelFrei },
@@ -1479,54 +2054,76 @@ async function bestellungAnlegen(page, { lesen, bezeichnung, lieferant, heute })
   }
   await warten(400);
 
-  //  Les champs se visent par leur TYPE dans le formulaire, jamais par leur
-  //  libelle : l ordre est fixe dans le composant (Bezeichnung, Lieferant
-  //  pour le texte ; Menge, Betrag pour les nombres ; Datum pour la date) et
-  //  aucune langue ne le deplace.
-  const posen = {
-    bezeichnung: await feldSetzen(page, FORM, 'input:not([type="number"]):not([type="date"])', 0, bezeichnung, BESTELL_SEK),
-    menge: await feldSetzen(page, FORM, 'input[type="number"]', 0, "1", BESTELL_SEK),
-    lieferant: await feldSetzen(page, FORM, 'input:not([type="number"]):not([type="date"])', 1, lieferant, BESTELL_SEK),
-    betrag: await feldSetzen(page, FORM, 'input[type="number"]', 1, "0", BESTELL_SEK),
-    datum: await feldSetzen(page, FORM, 'input[type="date"]', 0, heute, BESTELL_SEK),
-    status: await selectSetzen(page, FORM, 1, { wert: "offen", sek: BESTELL_SEK }),
-  };
-  const fehlend = Object.entries(posen).filter(([, r]) => !r.ok).map(([k, r]) => `${k}: ${r.grund}`);
-  if (fehlend.length) {
-    return raus("BLOCKED", { vorher, posen }, `le formulaire de Bestellung n offre pas ${fehlend.join(" · ")}`);
-  }
+  for (const datum of kandidaten) {
+    //  Un refus precedent a pu refermer le formulaire (il ne le fait pas
+    //  aujourd hui, mais on ne pose pas un geste sur une promesse de composant).
+    const wieder = await formularOeffnen();
+    if (!wieder.ok) return raus("BLOCKED", { vorher, datum }, wieder.grund);
+    if (wieder.schon !== true) await selectSetzen(page, FORM, 0, { wert: "", sek: BESTELL_SEK });
 
-  const t0 = await toasts(page);
-  const speichern = await page.evaluate(() => {
-    const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-    const sec = [...document.querySelectorAll(".sec")].find((s) => {
-      const ic = s.querySelector(".sec-h > .sec-n");
-      return ic && n(ic.innerText) === "🛒";
+    const bezeichnung = `${marke} ${datum}`;
+    //  Les champs se visent par leur TYPE dans le formulaire, jamais par leur
+    //  libelle : l ordre est fixe dans le composant (Bezeichnung, Lieferant
+    //  pour le texte ; Menge, Betrag pour les nombres ; Datum pour la date) et
+    //  aucune langue ne le deplace.
+    const posen = {
+      bezeichnung: await feldSetzen(page, FORM, 'input:not([type="number"]):not([type="date"])', 0, bezeichnung, BESTELL_SEK),
+      menge: await feldSetzen(page, FORM, 'input[type="number"]', 0, "1", BESTELL_SEK),
+      lieferant: await feldSetzen(page, FORM, 'input:not([type="number"]):not([type="date"])', 1, lieferant, BESTELL_SEK),
+      betrag: await feldSetzen(page, FORM, 'input[type="number"]', 1, "0", BESTELL_SEK),
+      datum: await feldSetzen(page, FORM, 'input[type="date"]', 0, datum, BESTELL_SEK),
+      status: await selectSetzen(page, FORM, 1, { wert: "offen", sek: BESTELL_SEK }),
+    };
+    const fehlend = Object.entries(posen).filter(([, r]) => !r.ok).map(([k, r]) => `${k}: ${r.grund}`);
+    if (fehlend.length) {
+      return raus("BLOCKED", { vorher, posen, datum }, `le formulaire de Bestellung n offre pas ${fehlend.join(" · ")}`);
+    }
+
+    const t0 = await toasts(page);
+    const speichern = await page.evaluate(() => {
+      const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+      const sec = [...document.querySelectorAll(".sec")].find((s) => {
+        const ic = s.querySelector(".sec-h > .sec-n");
+        return ic && n(ic.innerText) === "🛒";
+      });
+      if (!sec) return { ok: false, grund: "la section 🛒 a disparu avant l enregistrement" };
+      const b = sec.querySelector(".kf-item.blau button.btn-prim");
+      if (!b || b.disabled) return { ok: false, grund: "le bouton « Speichern » du formulaire des Bestellungen est absent ou ferme" };
+      b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
+      return { ok: true, label: n(b.innerText) };
     });
-    if (!sec) return { ok: false, grund: "la section 🛒 a disparu avant l enregistrement" };
-    const b = sec.querySelector(".kf-item.blau button.btn-prim");
-    if (!b || b.disabled) return { ok: false, grund: "le bouton « Speichern » du formulaire des Bestellungen est absent ou ferme" };
-    b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
-    return { ok: true, label: n(b.innerText) };
-  });
-  if (!speichern.ok) return raus("BLOCKED", { vorher, posen }, speichern.grund);
+    if (!speichern.ok) return raus("BLOCKED", { vorher, posen, datum }, speichern.grund);
 
-  //  LE FAIT, C EST LA LIGNE — pas le clic, pas le compteur d en-tete
-  //  (REZEPTE §7.17). Et le refus de la porte se releve PENDANT l attente
-  //  (⑥), pas 45 s plus tard quand le toast a disparu.
-  const angelegt = await faktOderRefus(page, t0, async () => {
-    const jetzt = await lesen();
-    const z = jetzt && jetzt.zeilen.find((x) => x.artikel.includes(bezeichnung));
-    return z ? { zeile: z, anzahl: jetzt.anzahl } : null;
-  }, 45, 1000);
-  if (!angelegt.ok) {
-    return raus(angelegt.refus.length ? "BLOCKED" : "FAIL",
-      { vorher, bezeichnung, toasts: angelegt.toasts.map((t) => `${t.typ || "info"}: ${t.text}`), nachher: await lesen() },
-      angelegt.refus.length
-        ? `la porte a refuse la Bestellung de la recette : ${refusText(angelegt)}`
-        : `aucune ligne « ${bezeichnung} » dans la table des Bestellungen apres ${angelegt.sekunden} s — la precondition du geste 🗑/↩ n existe pas`);
+    //  LE FAIT, C EST LA LIGNE — pas le clic, pas le compteur d en-tete
+    //  (REZEPTE §7.17). Et le refus de la porte se releve PENDANT l attente
+    //  (⑥), pas 45 s plus tard quand le toast a disparu.
+    const angelegt = await faktOderRefus(page, t0, async () => {
+      const jetzt = await lesen();
+      const z = jetzt && jetzt.zeilen.find((x) => x.artikel.includes(bezeichnung));
+      return z ? { zeile: z, anzahl: jetzt.anzahl } : null;
+    }, 45, 1000);
+    if (angelegt.ok) {
+      versuche.push({ datum, ok: true });
+      return { ok: true, zeile: angelegt.wert.zeile, datum, bezeichnung,
+        versuche, toasts: angelegt.toasts, sekunden: angelegt.sekunden };
+    }
+    const monat = monatAusText(angelegt.refus.map((t) => t.text).join(" "));
+    versuche.push({ datum, ok: false, monat,
+      grund: angelegt.refus.length ? refusText(angelegt) : `aucune ligne « ${bezeichnung} » apres ${angelegt.sekunden} s` });
+    //  Un refus qui NOMME un mois est la sonde qui a parle : on passe au
+    //  candidat suivant. Tout autre refus est un vrai defaut — on sort.
+    if (!monat) {
+      return raus(angelegt.refus.length ? "BLOCKED" : "FAIL",
+        { vorher, bezeichnung, datum, toasts: angelegt.toasts.map((t) => `${t.typ || "info"}: ${t.text}`), nachher: await lesen() },
+        angelegt.refus.length
+          ? `la porte a refuse la Bestellung de la recette : ${refusText(angelegt)}`
+          : `aucune ligne « ${bezeichnung} » dans la table des Bestellungen apres ${angelegt.sekunden} s — la precondition du geste 🗑/↩ n existe pas`);
+    }
+    await warten(1500);
   }
-  return { ok: true, zeile: angelegt.wert.zeile, toasts: angelegt.toasts, sekunden: angelegt.sekunden };
+
+  return raus("BLOCKED", { vorher, kandidaten },
+    `aucune des ${kandidaten.length} dates essayees (${kandidaten.join(", ")}) ne tombe dans un mois ouvert : la porte refuse la CREATION elle-meme (chercher \`await monatsWache(b && b.datum)\` dans verwaltung/repository.js) en nommant ${versuche.map((v) => v.monat).filter(Boolean).join(", ") || "son mois"}. Rouvrir un mois n appartient pas a ce profil — le domaine « abschluss » nomme master, chefin et lohn (roles.js, chercher \`abschluss: { label: "Monatsabschluss"\`) : STEUERUNG › Monat & Statistik › « Monat wieder öffnen », puis un motif obligatoire avant que « Öffnen » ne s active (MonatsAbschluss, chercher le motif obligatoire de « Monat wieder öffnen »)`);
 }
 
 // ============================================================
@@ -1564,6 +2161,13 @@ const datencenterLesen = (page) => page.evaluate(() => {
       stand: sel ? String(sel.value || "") : null,
       standText: sel && sel.options[sel.selectedIndex] ? n(sel.options[sel.selectedIndex].text) : null,
       notiz: notiz ? n(notiz.innerText).replace(/^✎\s*/, "") : "",
+      //  ⑧ LA TROISIEME ABSENCE. `[data-testid="stand-weg-<id>"]` (« ✕ Stand
+      //  entfernen ») n est rendu que sous `d.bearbStatus && d.bearbStatus
+      //  !== "neu"` (chercher cette garde dans DatencenterView). ATTENTION : son
+      //  absence NE PROUVE PAS qu aucune entree n existe — une entree
+      //  `status:"neu"` la cache aussi. Voir ⑧ en tete : c est pour cela que
+      //  S90 (pruefen) ne joue que sur une piece de la recette.
+      standWeg: !!tr.querySelector('[data-testid^="stand-weg-"]'),
     });
   }
   const leiste = [...sec.querySelectorAll(".dz-leiste")][0];
@@ -1580,9 +2184,28 @@ const datencenterLesen = (page) => page.evaluate(() => {
   };
 });
 
+/** Presse un bouton de la barre `.dz-leiste` du centre par son RANG — l ordre
+ *  des trois est fixe dans le composant (Mein Bereich, Ganzes Haus, Nur
+ *  unerledigte ; chercher `dz-leiste` dans DatencenterView) et aucune langue
+ *  ne le deplace. */
+const leisteKlicken = (page, rang) => page.evaluate((r) => {
+  const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+  const sec = [...document.querySelectorAll(".sec")].find((s) => {
+    const ic = s.querySelector(".sec-h > .sec-n");
+    return ic && n(ic.innerText) === "🗄";
+  });
+  const b = sec && [...sec.querySelectorAll(".dz-leiste")][0].querySelectorAll("button")[r];
+  if (!b) return false;
+  b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
+  return true;
+}, rang);
+
 /** Atteint le Datencenter, ouvre la portee la plus large qui donne des lignes,
- *  et rend { ok, zeilen, bilanz, leiste }. Un echec nomme ce qu il a vu. */
-async function datencenterOeffnen(page, o) {
+ *  et rend { ok, zeilen, bilanz, leiste }. Un echec nomme ce qu il a vu.
+ *  `ganzesHaus` force la portee large des le depart : S90 (anfordern) cherche
+ *  une piece a porteur, et le porteur vit dans la Personalakte — une categorie
+ *  qui n est pas forcement du domaine de ce profil. */
+async function datencenterOeffnen(page, o, { ganzesHaus = false } = {}) {
   const nav = await zuAnsicht(page, o, "PLANUNG", "Datencenter", "datencenter");
   if (!nav.ok) return { ok: false, lu: { aktiv: nav.aktiv }, grund: nav.grund };
 
@@ -1602,31 +2225,16 @@ async function datencenterOeffnen(page, o) {
   //  filtree pour une ligne perdue. Les trois boutons de cette barre sont dans
   //  un ordre fixe (Mein Bereich, Ganzes Haus, Nur unerledigte).
   if (stand.leiste[2] && stand.leiste[2].gedrueckt) {
-    await page.evaluate(() => {
-      const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-      const sec = [...document.querySelectorAll(".sec")].find((s) => {
-        const ic = s.querySelector(".sec-h > .sec-n");
-        return ic && n(ic.innerText) === "🗄";
-      });
-      const b = sec && [...sec.querySelectorAll(".dz-leiste")][0].querySelectorAll("button")[2];
-      if (b) b.click();
-    });
+    await leisteKlicken(page, 2);
     await warten(900);
     stand = (await datencenterLesen(page)) || stand;
   }
   //  « Mein Bereich » d abord — c est la portee de la fiche (les categories
-  //  reservees a la Verwaltung). Vide, on ouvre la maison entiere plutot que
-  //  de conclure a une absence.
-  if (!stand.zeilen.length) {
-    await page.evaluate(() => {
-      const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-      const sec = [...document.querySelectorAll(".sec")].find((s) => {
-        const ic = s.querySelector(".sec-h > .sec-n");
-        return ic && n(ic.innerText) === "🗄";
-      });
-      const b = sec && [...sec.querySelectorAll(".dz-leiste")][0].querySelectorAll("button")[1];
-      if (b) b.click();
-    });
+  //  reservees a la Verwaltung). Vide, ou quand l appelant demande la maison
+  //  entiere, on ouvre « Ganzes Haus » plutot que de conclure a une absence.
+  const breiter = ganzesHaus ? !(stand.leiste[1] && stand.leiste[1].gedrueckt) : !stand.zeilen.length;
+  if (breiter) {
+    await leisteKlicken(page, 1);
     await warten(1200);
     const weiter = await aufFaktWarten(page, async () => {
       const s = await datencenterLesen(page);
@@ -1635,6 +2243,88 @@ async function datencenterOeffnen(page, o) {
     stand = weiter.ok ? weiter.wert : ((await datencenterLesen(page)) || stand);
   }
   return { ok: true, zeilen: stand.zeilen, bilanz: stand.bilanz, leiste: stand.leiste, titel: stand.titel };
+}
+
+/**
+ * LA BARRE DE RECHERCHE DU CENTRE (`.dz-leiste .inp.search` ; chercher
+ * `input.search` dans DatencenterView). Elle REDUIT `dz.sichtbar` : `filtereDokumente` compare la saisie
+ * au nom, a la Zuordnung, au « Von » et au libelle de categorie
+ * (chercher `filtereDokumente` dans datencenter/logic.js). C est la seule facon d amener une piece du
+ * fond d une liste de deux cents sans ouvrir deux cents boites.
+ * Une chaine vide la remet a zero — l ecran doit etre rendu comme trouve.
+ */
+async function sucheSetzen(page, wert) {
+  const r = await page.evaluate((v) => {
+    const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+    const sec = [...document.querySelectorAll(".sec")].find((s) => {
+      const ic = s.querySelector(".sec-h > .sec-n");
+      return ic && n(ic.innerText) === "🗄";
+    });
+    const el = sec && sec.querySelector(".dz-leiste input.search");
+    if (!el) return { ok: false, grund: "le Datencenter ne rend pas son champ de recherche (.dz-leiste input.search)" };
+    const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set;
+    el.scrollIntoView({ block: "center", behavior: "instant" }); el.focus();
+    setter.call(el, String(v));
+    el.dispatchEvent(new Event("input", { bubbles: true }));
+    el.dispatchEvent(new Event("change", { bubbles: true }));
+    return { ok: true, gelesen: el.value };
+  }, wert);
+  if (r.ok) await warten(900);
+  return r;
+}
+
+/**
+ * LES PIECES ECHUES, NOMMEES PAR LA MAISON ELLE-MEME.
+ *
+ * `DokumentPruefung` (section `.sec-n` = 🔍, « PRÜFUNG ») tient l onglet
+ * « ⏳ N abgelaufen » : la liste des pieces dont le jour de validite est passe,
+ * LE PLUS ANCIENNEMENT ECHU D ABORD (chercher `abgelaufen` dans DokumentPruefung), avec
+ * leur « gültig bis » en JJ.MM.AAAA et leur Zuordnung. Le verdict n y est pas
+ * recalcule — c est `vollstaendigkeit` qui tranche, la seule autorite de date
+ * de la maison. La lire vaut mieux que d ouvrir les boites au hasard : le 2e
+ * tour n avait examine que les douze premieres lignes de deux cent vingt-six.
+ *
+ * Rend { ok, reiter, eintraege:[{ name, zeile }] } — `reiter:false` quand
+ * l onglet n existe pas, c est a dire quand AUCUNE piece n est echue.
+ */
+async function abgelaufeneLesen(page) {
+  const auf = await page.evaluate(() => {
+    const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+    const sec = [...document.querySelectorAll(".sec")].find((s) => {
+      const ic = s.querySelector(".sec-h > .sec-n");
+      return ic && n(ic.innerText) === "🔍";
+    });
+    if (!sec) return { ok: true, sektion: false, reiter: false };
+    const b = [...sec.querySelectorAll(".sec-h button")].find((x) => n(x.innerText).startsWith("⏳"));
+    if (!b) return { ok: true, sektion: true, reiter: false,
+      reiter_gesehen: [...sec.querySelectorAll(".sec-h button")].map((x) => n(x.innerText)) };
+    const label = n(b.innerText);
+    if (b.getAttribute("aria-pressed") !== "true") {
+      b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
+    }
+    return { ok: true, sektion: true, reiter: true, label };
+  });
+  if (!auf.reiter) return { ok: true, reiter: false, eintraege: [], ...auf };
+  //  (C) l onglet peint sa liste au rendu suivant ; on l attend au lieu de
+  //  conclure a une liste vide.
+  const da = await aufFaktWarten(page, (p) => p.evaluate(() => {
+    const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+    const sec = [...document.querySelectorAll(".sec")].find((s) => {
+      const ic = s.querySelector(".sec-h > .sec-n");
+      return ic && n(ic.innerText) === "🔍";
+    });
+    const items = sec ? [...sec.querySelectorAll(".sec-b .kf-item.rot")] : [];
+    if (!items.length) return null;
+    return items.map((it) => ({
+      titel: n((it.querySelector(".kf-item-t") || {}).innerText || ""),
+      //  Le titre est `{katMeta(d.kategorie).ic} {d.name}` : le pictogramme de
+      //  la CATEGORIE n appartient pas au nom, et la recherche du centre
+      //  compare des noms.
+      name: n((it.querySelector(".kf-item-t") || {}).innerText || "").replace(/^[^\p{L}\p{N}]+/u, "").trim(),
+      zeile: n((it.querySelector(".kf-item-z") || {}).innerText || ""),
+    }));
+  }), 25, 700);
+  return { ok: true, reiter: true, label: auf.label, eintraege: da.ok ? da.wert : [] };
 }
 
 /** Ouvre la boite « Dokument prüfen » d une piece et rend ce qu elle porte. */
@@ -1727,8 +2417,43 @@ async function standZuruecklegen(page, dokId, vorher, versuche = 2) {
   return { ok: false, grund: letzter, soll: { stand: vorher.stand, notiz: sollNotiz } };
 }
 
+/**
+ * LE MENAGE D UN CHEMIN QUI SORT AVANT LA REMISE EN ETAT.
+ *
+ * Quand l ecran n a pas redit le cran, on ne sait pas si l ecriture est passee
+ * ou non : le refus de la porte et la lenteur du balayage se ressemblent. Deux
+ * fautes symetriques guettent, et celle-ci les evite toutes les deux :
+ *  · s en aller sans regarder laisse une piece « in_bearbeitung » avec la note
+ *    de controle, que personne ne saura jamais nettoyer ;
+ *  · reposer l origine sans regarder ECRIT pour rien — `statusSetzen` court-
+ *    circuite le no-op (chercher `if (vorher === status && notizVorher === notizNachher) return S;`),
+ *    mais seulement si l on repose EXACTEMENT ce qui est deja la, ce qu on ne
+ *    sait pas avant d avoir lu.
+ * On LIT donc d abord la boite. Rend { ok, noetig, gelesen, grund } :
+ * `noetig:false` veut dire que rien n avait bouge, et rien n a ete ecrit.
+ */
+async function standAufraeumen(page, dokId, vorher) {
+  //  UNE BOITE RESTEE OUVERTE PORTE CE QU ON A TAPE, PAS CE QUI EST ENREGISTRE.
+  //  `pruefDialogOeffnen` rend la main aussitot si `pruef-status` est deja la :
+  //  sans ce « Abbrechen », le constat lirait la saisie du controle et croirait
+  //  la piece sale alors que rien n est peut-etre parti. Annuler n ecrit rien.
+  await pruefDialogSchliessen(page);
+  const auf = await pruefDialogOeffnen(page, dokId);
+  if (!auf.ok) {
+    return { ok: false, noetig: true, grund: `la boite de « ${vorher.name} » ne s ouvre pas pour le constat : ${auf.grund} — l etat de la piece n a pas pu etre relu, et s il a change rien ne l a defait` };
+  }
+  const d = auf.dialog || {};
+  const jetzt = { stand: d.status == null ? null : String(d.status), notiz: d.notiz == null ? "" : String(d.notiz) };
+  await pruefDialogSchliessen(page);
+  if (jetzt.stand === String(vorher.stand) && jetzt.notiz === String(vorher.notiz || "")) {
+    return { ok: true, noetig: false, gelesen: jetzt };
+  }
+  const zurueck = await standZuruecklegen(page, dokId, vorher);
+  return { ...zurueck, noetig: true, vorgefunden: jetzt };
+}
+
 /** Referme la boite sans rien ecrire : le premier bouton de `.m-actions` est
- *  « Abbrechen » (DokumentPruefDialog l.138) ; a defaut la croix `.m-x`. */
+ *  « Abbrechen » (chercher `btn-ghost` dans DokumentPruefDialog) ; a defaut la croix `.m-x`. */
 async function pruefDialogSchliessen(page) {
   await page.evaluate(() => {
     const m = document.querySelector(".modal-bg");

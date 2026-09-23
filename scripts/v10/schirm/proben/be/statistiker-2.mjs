@@ -52,7 +52,9 @@
 //     pastille de la ligne ».
 //   · le statut d une Entscheidung se lit dans la premiere `.wchip` de son
 //     `.uk-kopf` : `green` = Wirkung bestätigt · `red` = Abgelehnt ou Ohne
-//     Wirkung · `blue` = tout le reste, Vorgeschlagen compris (l.694-697).
+//     Wirkung · `blue` = tout le reste, Vorgeschlagen compris (grep
+//     `"wchip " + (e.status ===` dans WirtschaftCockpit.jsx ; la citation par
+//     numero de ligne etait fausse et ne revient pas).
 //   · les deux boutons des Regeln se distinguent par leur SIGNE de tete —
 //     « ✏ » pour « Regeln ändern », « ↺ » pour « Auf Standard zurücksetzen »
 //     (l.464-465) — jamais par leur phrase.
@@ -70,9 +72,11 @@
 //  quatre choses, toutes sous sa propre marque `BE-ST2` :
 //   ① une Entscheidung « Vorgeschlagen » par lauf (ancre `…-vorschlagen`).
 //     Le module n offre AUCUNE porte de suppression — « une proposition ne
-//     disparait JAMAIS » (entscheidungen.js l.5-6) — et la faire avancer ou
-//     la refuser demande le domaine `entscheidung`, que le Statistiker n a
-//     pas. Elle reste donc, marquee, datee, et l ancre le dit dans `lu`.
+//     disparait JAMAIS » (en-tete de entscheidungen.js) — et la faire
+//     avancer ou la refuser demande le domaine `entscheidung`, que le
+//     Statistiker n a pas : ni a l ecran, ni a la porte, celle-ci etant
+//     gardee depuis le 17.09 (grep `torWache("entscheidung")`).
+//     Elle reste donc, marquee, datee, et l ancre le dit dans `lu`.
 //     PARCE QU ELLE RESTE, ELLE NE SE POSE PAS N IMPORTE OU : jamais sur une
 //     ligne ROUGE, dont elle eteindrait pour toujours l alarme « rot ohne
 //     Entscheidung » (§P). La cible est verte, sinon « unvollständig »,
@@ -154,25 +158,89 @@
 //     perte serait donc inerte — mais elle est reelle, et `…-reset` l ecrit
 //     dans `lu.nicht_wiederherstellbar` au lieu de la taire.
 //
-//  UN DEFAUT DE L APPLICATION, RELEVE ET NON CORRIGE (il est au rapport).
-//  La fiche de `statistiker-entscheidung-korrigieren` decrit une fonction DU
-//  STATISTIKER : « une faute de frappe dans une proposition qu il vient de
-//  faire ». Le bouton « ✏ Vorschlag korrigieren » est bien borne au statut
-//  « Vorgeschlagen » (l.747-752) — mais il est rendu DANS le bloc
-//  `{darfEntscheiden && …}` ouvert l.735, et `darfEntscheiden =
-//  darfSchreiben("entscheidung", drole)`. Or le domaine `entscheidung` est
-//  standard pour `master`, `chefin` et `teamleiter` seulement (roles.js
-//  l.855) : le Statistiker ne l a pas. Proposer ne demande pas le domaine —
-//  le bouton « + Entscheidung vorschlagen » est bien hors du bloc — mais
-//  CORRIGER SA PROPRE PROPOSITION lui est refuse par l ecran, alors que la
-//  porte, elle, ne demande aucun droit. L ancre MESURE ce droit AVANT
-//  d ecrire quoi que ce soit — le bloc `.uk-akt` n existe que s il est
-//  accorde, l indice « Nur Geschäftsführung … » n est rendu que s il manque —
-//  et rend BLOCKED sans fabriquer aucune proposition : un objet que ce
-//  profil ne pourrait plus retirer ne se pose pas pour apprendre qu il ne
-//  servira a rien. Si la matrice des Schreibrechte du staging accorde le
-//  domaine a ce compte, le bouton est la et l ancre joue la fonction en
-//  entier : le geste est ECRIT, il attend seulement sa porte.
+//  LE DROIT DE CORRIGER UN VORSCHLAG — CE QUE J AI MESURE, ET CE QUE
+//  J AVAIS ECRIT DE FAUX. Reecrit le 23.09 apres contre-verification : la
+//  version du 17.09 affirmait « la porte est ouverte, c est l ecran qui
+//  ferme ». C EST FAUX, et je le retire. Ne pas citer de numero de ligne
+//  ici : src/ est reecrit en permanence, chaque preuve cite une ANCRE que
+//  l on retrouve par grep.
+//
+//  ① L ECRAN REFUSE. Le bouton « ✏ Vorschlag korrigieren » (grep
+//     `Vorschlag korrigieren` dans modules/statistik/components/
+//     WirtschaftCockpit.jsx) est borne au statut « Vorgeschlagen » et rendu
+//     DANS le bloc ouvert par `{darfEntscheiden && <div className="uk-akt`
+//     (grep cette chaine), avec `darfEntscheiden = darfSchreiben` (grep) sur
+//     le domaine « entscheidung ». Ce domaine a pour standard master, chefin
+//     et teamleiter (lib/roles.js, grep `Entscheidungen umsetzen`) : le
+//     statistiker n y est pas.
+//  ② LA PORTE REFUSE AUSSI — et c est ici que je m etais trompe. Le corps de
+//     `korrigieren` (grep `async korrigieren(` dans modules/statistik/
+//     entscheidungen.js) ne teste en effet aucun droit ; mais il ne se voit
+//     jamais nu. Le repository est enveloppe : grep `torWache("entscheidung")`
+//     dans ce meme fichier, sur `seriellesRepository(ENTSCHEIDUNG_KEY`. Et
+//     l enveloppe juge AVANT la methode : grep `const fehler=wache(name)` dans
+//     lib/storage.js — la garde leve, rien n est ecrit. La garde
+//     (lib/torwache.js, grep `export function torWache`) se tait hors session
+//     et devant un mot qui n est pas un profil Dispo (grep `if (!istProfil`),
+//     mais « statistiker » EST un profil Dispo (grep `statistiker:[` dans
+//     `DISPO_ALLOW`, lib/roles.js) : elle le juge, et elle le refuse.
+//     Cette garde est datee du 17.09 dans son propre en-tete, donc anterieure
+//     a ce que j avais ecrit. Je n avais lu que le corps.
+//  ③ DONC IL N Y A PAS D ASYMETRIE ECRAN/PORTE SUR LA CORRECTION. Ecran et
+//     porte disent la meme chose. Ce qui reste ouvert n est pas un defaut de
+//     droit de l application : c est que le document d Abbildung attribue
+//     `statistiker-entscheidung-korrigieren` a un profil auquel la maison
+//     entiere refuse le domaine. LA QUESTION EST DANS LE DOCUMENT.
+//  ④ L ASYMETRIE REELLE EST AILLEURS, ET ELLE VA DANS L AUTRE SENS. Le bouton
+//     « + Entscheidung vorschlagen » (grep) vit dans l en-tete de la section,
+//     HORS du bloc : l ecran laisse ce profil CLIQUER. Mais `vorschlagen`
+//     (grep `async vorschlagen(`) est sous la meme enveloppe `torWache
+//     ("entscheidung")`. L ecran propose un geste que la porte refusera.
+//     C est un rouge pour l ancre jumelle `statistiker-entscheidung-
+//     vorschlagen`, pas pour celle-ci.
+//
+//  CE QUE FAIT L ANCRE. Elle MESURE le droit a l ecran AVANT d ecrire quoi
+//  que ce soit — le div `.uk-akt` n existe que s il est accorde, l indice
+//  `.hint` « Nur Geschäftsführung … » (grep `!darfEntscheiden &&`) n est rendu
+//  que s il manque — et rend BLOCKED sans fabriquer aucune proposition : un
+//  objet que ce profil ne pourrait plus retirer ne se pose pas pour apprendre
+//  qu il ne servira a rien.
+//
+//  ET LA « PRECONDITION » QUE J AVAIS NOMMEE N EN EST PAS UNE. J ecrivais le
+//  17.09 : « que master, chefin ou teamleiter coche Statistiker sur la ligne
+//  Entscheidungen umsetzen dans Stammdaten › 🔑 SCHREIBRECHTE, et le bouton
+//  sera la ». Mesure le 23.09 : cette surcharge ouvrirait la PORTE et PAS
+//  l ECRAN. `darfSchreiben(bereich, drole, overrides)` (grep `export function
+//  darfSchreiben`) ne lit la surcharge que par son TROISIEME argument ;
+//  `schreibRollen` (grep) retombe sur `def.standard` quand il manque. Or la
+//  garde le passe (`darfSchreiben(b, drole, schreibRechteAktuell())`, grep)
+//  et le Wirtschafts-Cockpit NON : il appelle `darfSchreiben("entscheidung",
+//  drole)` a deux arguments. La maison sait que c est un defaut et l a deja
+//  nomme ailleurs — grep `LA SURCHARGE N` dans modules/antraege/
+//  repository.js — et les portes reparees passent bien les trois (grep
+//  `darfSchreiben("anschlaege", r, schreibRechte)`, grep
+//  `darfSchreiben("durchfuehrung", rolle, schreibRechte)`). CONSEQUENCE : le
+//  Wirtschafts-Cockpit n est PAS configurable depuis les Stammdaten, et AUCUN
+//  reglage ne debloque cette ancre. Seule une decision de Wilfrid le peut :
+//  soit le document retire cette fonction au statistiker, soit `src/` change
+//  (passer la surcharge au cockpit, et/ou sortir le bouton du bloc). Tant que
+//  la question n est pas tranchee, `src/` ne bouge pas depuis ce lot.
+//  CE LOT NE POSE DONC AUCUNE SURCHARGE : la matrice des Schreibrechte est un
+//  reglage PARTAGE du monde de la campagne (regle du 13.09), et les trois
+//  recettes qui visitent cet ecran (master-3 `master-schreibrecht-case`,
+//  gf-3 `chefin-schreibrechte`, teamleiter-3 `teamleiter-schreibrechte`)
+//  cochent puis DECOCHENT. Le geste reste ECRIT jusqu au bout : le jour ou la
+//  decision tombe, l ancre joue la fonction entiere sans autre changement.
+//
+//  LE SEUL CHEMIN D ECRITURE DE CETTE ANCRE, DECLARE. Quand le droit EST la
+//  et qu aucune proposition de ce lot n est corrigeable, la recette en POSE
+//  une, sous sa propre marque `BE-ST2`, pour avoir quoi corriger. C est un
+//  ajout, jamais une suppression ; l objet porte la marque du lot ; une
+//  proposition ne disparait jamais (en-tete de entscheidungen.js) et ce lot
+//  ne pretend pas la retirer. Ce chemin s ouvre aussi quand les propositions
+//  des laufs precedents ont quitte leur statut de naissance — une de plus
+//  alors, marquee, de la meme nature que ce que l ancre jumelle pose a chaque
+//  tour.
 //
 //  LES FORMATS QUI NE COLLENT PAS.
 //   · `euro()` (lib/format.js l.123) ecrit « 1234,56 € » SANS separateur de
@@ -750,7 +818,19 @@ const entscheidungenLesen = (page) => page.evaluate(() => {
         chips: chips.map((c) => ({ text: nu(c.innerText), klassen: String(c.className) })),
         fakten: faktenBlock ? [...faktenBlock.querySelectorAll("span")].map((x) => nu(x.innerText)) : [],
         verlauf: verlaufBlock ? [...verlaufBlock.querySelectorAll("span")].map((x) => nu(x.innerText)) : [],
+        // LE DROIT SE LIT DANS UNE STRUCTURE, PAS DANS UN BOUTON. Le div
+        // `.uk-akt` d une carte est rendu par le seul test du droit — grep
+        // `darfEntscheiden && <div className="uk-akt` dans modules/statistik/
+        // components/WirtschaftCockpit.jsx : il existe des que le domaine est
+        // accorde, QUEL QUE SOIT le statut de la carte. Les boutons qu il
+        // contient, eux, sont bornes au statut : les lire seuls laisserait le
+        // droit « indecis » sur une carte dont aucun bouton ne correspond au
+        // sien. Cette lecture est bornee a `.uk-karte` : l autre `.uk-akt` du
+        // fichier vit dans la Simulation, hors des cartes.
+        aktBlock: !!k.querySelector(".uk-akt"),
         knoepfe: [...k.querySelectorAll(".uk-akt button")].map((b) => ({ text: nu(b.innerText), klassen: String(b.className), aus: !!b.disabled })),
+        // L indice « Nur Geschäftsführung … » (grep `!darfEntscheiden &&`) est
+        // le seul `.hint` d une carte : il n est rendu que si le droit manque.
         hinweis: nu((k.querySelector(".hint") || {}).innerText) || null,
         korrFormOffen: !!k.querySelector(".fgrid"),
         ganz: nu(k.innerText).slice(0, 600),
@@ -760,7 +840,9 @@ const entscheidungenLesen = (page) => page.evaluate(() => {
 });
 
 /** Ouvre le formulaire « + Entscheidung vorschlagen » : l unique bouton de
- *  l en-tete de la section ✅ (l.709-713), hors du bloc des droits. */
+ *  l en-tete de la section ✅ (grep `Entscheidung vorschlagen` dans modules/
+ *  statistik/components/WirtschaftCockpit.jsx : il est dans le `.sec-h`),
+ *  hors du bloc des droits — l ecran laisse cliquer meme sans le domaine. */
 const vorschlagFormOeffnen = (page) => page.evaluate(() => {
   const nu = (s) => String(s || "").replace(/\s+/g, " ").trim();
   const ohne = (s) => nu(s).replace(/️/g, "");
@@ -893,7 +975,7 @@ const regelKnopf = (page, zeichen) => page.evaluate((z) => {
   const b = [...fakten.querySelectorAll("button")].find((x) => nu(x.innerText).startsWith(z));
   if (!b) {
     return { ok: false,
-      grund: `aucun bouton commencant par « ${z} » dans la section ⚙ : le domaine « kosten » est refuse a ce profil (darfRegeln = darfSchreiben("kosten", drole), WirtschaftCockpit l.260)`,
+      grund: `aucun bouton commencant par « ${z} » dans la section ⚙ : le domaine « kosten » est refuse a ce profil (grep \`darfRegeln = darfSchreiben\` dans modules/statistik/components/WirtschaftCockpit.jsx)`,
       gesehen: [...fakten.querySelectorAll("button")].map((x) => nu(x.innerText)),
       hinweis: nu((fakten.querySelector("span.fns") || {}).innerText) || null };
   }
@@ -1025,8 +1107,19 @@ async function regelnFotografieren(page, { sekunden = 15 } = {}) {
   }
   const mit = await regelnLesen(page);
   const w = (mit && mit.formWerte) || null;
-  const zu = await regelFormAbbrechen(page);
-  if (zu.ok) await warteBis(() => regelnLesen(page), (x) => x && !x.formOffen, { sekunden: 12, pas: 300 });
+  // 23.09 — LE DRAPEAU DIT L ECRAN, PLUS LE CLIC. Il valait `!!zu.ok`, c est
+  // a dire « le clic sur Abbrechen est parti » : un clic peut partir sans que
+  // le formulaire se referme. On MESURE donc l etat du formulaire, et on
+  // retente une fois avant de conclure. Ce drapeau n est pas decoratif : les
+  // deux `zurueckgeben` de ce lot l OPPOSENT, parce qu un formulaire laisse
+  // en mode saisie sur un reglage PARTAGE est un etat que la recette a pose
+  // et n a pas su defaire.
+  let zu = await regelFormAbbrechen(page);
+  let dicht = await warteBis(() => regelnLesen(page), (x) => x && !x.formOffen, { sekunden: 12, pas: 300 });
+  if (!dicht.ok) {
+    zu = await regelFormAbbrechen(page);
+    dicht = await warteBis(() => regelnLesen(page), (x) => x && !x.formOffen, { sekunden: 8, pas: 300 });
+  }
   if (!w || !Array.isArray(w.zahlen) || w.zahlen.length < 4) {
     return { ok: false, panel: r, formWerte: w,
       grund: `le formulaire des Regeln ne rend pas ses cinq champs (${w ? w.zahlen.length : 0} nombre(s) lus) : les valeurs exactes ne sont pas photographiables` };
@@ -1043,7 +1136,10 @@ async function regelnFotografieren(page, { sekunden = 15 } = {}) {
     return { ok: false, panel: r, werte,
       grund: `le formulaire des Regeln rend des valeurs illisibles (${fehlt.join(", ")}) : un reglage qu on ne sait pas relire exactement ne se touche pas` };
   }
-  return { ok: true, werte, panel: r, formular_geschlossen: !!zu.ok,
+  return { ok: true, werte, panel: r,
+    formular_geschlossen: !!dicht.ok,
+    abbrechen_gesagt: !!zu.ok,
+    abbrechen_grund: zu.ok ? null : (zu.grund || null),
     // Le panneau et le formulaire doivent dire la meme chose a l arrondi
     // pres. Un ecart PLUS GRAND que la demi-decimale de `prozent()` serait la
     // preuve que l un des deux ment, et se rapporte.
@@ -1593,7 +1689,7 @@ export const GESTE = {
     const alarme = await alarmeLesen(page);
     if (!alarme) {
       return { statut: "BLOCKED", lu: { baustellen: pilot.zeilen.length, statuten: pilot.zeilen.map((z) => `${z.baustelle}: ${z.status}`) },
-        grund: "la section 🚨 WIRTSCHAFTS-ALARME n est pas rendue : aucune alarme et aucun doublon suspect dans la periode affichee (elle n existe que si `alarme.length + doppel.length > 0`, WirtschaftCockpit l.585)" };
+        grund: "la section 🚨 WIRTSCHAFTS-ALARME n est pas rendue : aucune alarme et aucun doublon suspect dans la periode affichee — la section entiere est sous `{(alarme.length > 0 || doppel.length > 0) &&` (grep cette chaine dans modules/statistik/components/WirtschaftCockpit.jsx)" };
     }
     // Le nom d une Baustelle ne se compare JAMAIS entre une pastille et le
     // tableau : `.wchip` sort en capitales (styles.js l.261), `data-baustelle`
@@ -1620,7 +1716,9 @@ export const GESTE = {
         wichtig: alarme.zeilen.filter((a) => a.prio === "wichtig").length,
         info: alarme.zeilen.filter((a) => a.prio === "info").length,
         geoeffnet: false,
-        bemerkung: "aucune alarme ne nomme une Baustelle du tableau : les lignes presentes sont globales ou orphelines, et l ecran a raison de ne leur donner aucun bouton (« une alerte globale reste un texte, sans faux bouton », l.593)",
+        // 23.09 — ce champ citait « l.593 », un numero qui pointe aujourd hui
+        // sur tout autre chose : la regle se greppe, elle ne se numerote pas.
+        bemerkung: "aucune alarme ne nomme une Baustelle du tableau : les lignes presentes sont globales ou orphelines, et l ecran a raison de ne leur donner aucun bouton — le `role=\"button\"` et le « ▸ Öffnen » ne sont poses que si `alarmZiel` retrouve la Baustelle (modules/statistik/components/WirtschaftCockpit.jsx, grep `const ziel = alarmZiel(a.baustelle)`)",
         // Un silence doit se lire avec sa cause. L alarme « rot_ohne_
         // entscheidung » s eteint des qu une Baustelle rouge porte UNE
         // decision ouverte (wirtschaft.js l.418-420) : une proposition posee
@@ -1640,7 +1738,7 @@ export const GESTE = {
     const zielName = parClef.get(clef(ziel.chip)) || null;
     if (!zielName) {
       return { statut: "FAIL", lu: { alarme: alarme.zeilen, baustellen: namen, pastille_gelesen: ziel.chip },
-        grund: `l alarme ouvrable « ${ziel.chip} » ne correspond, clef pour clef, a aucune ligne du tableau de pilotage : le rapprochement de l ecran (alarmZiel, l.293-298) et le tableau ne disent pas la meme chose` };
+        grund: `l alarme ouvrable « ${ziel.chip} » ne correspond, clef pour clef, a aucune ligne du tableau de pilotage : le rapprochement de l ecran (modules/statistik/components/WirtschaftCockpit.jsx, grep \`const alarmZiel =\`) et le tableau ne disent pas la meme chose` };
     }
 
     // L ouverture ne se mesure que si la ligne visee est FERMEE au depart.
@@ -1742,6 +1840,15 @@ export const GESTE = {
       optionen: nach.letzte.optionen,
       verdikt: nach.letzte.verdikt,
       gesamtuebersicht: gesamt ? gesamt.chips.map((c) => c.text) : null,
+      // CE QUE CE GESTE LAISSE, ET POURQUOI IL N Y A RIEN A RENDRE. Le clic
+      // ecrit le nom de la Baustelle dans `sessionStorage` (grep `analyse` et
+      // la clef `statistik:defizit:baustelle` dans modules/statistik/
+      // components) : c est un etat de l ONGLET, il meurt avec la session du
+      // navigateur, il n atteint ni le serveur ni un autre profil. Et il ne
+      // peut pas fabriquer un faux vert au rejeu : l ancre relit d abord ce
+      // que l ecran Defizit-Analyse choisit sans elle (`auswahl_vorher`) et
+      // refuse de viser cette Baustelle-la.
+      bleibt_in_der_sitzung: `la clef de session de l ecran Defizit-Analyse designe desormais « ${ziel.baustelle} » ; elle ne vit que dans cet onglet, aucune donnee de la campagne n a ete touchee`,
       wartezeit_s: nach.gewartet_s,
     } };
   },
@@ -2004,7 +2111,7 @@ export const GESTE = {
       zaehler: { vorher: vorher.zahl, nachher: kam.letzte.zahl },
       nach_neuladen: { massnahme: karteNach.massnahme, pastille: `${karteNach.statusFarbe} (${karteNach.statusWort})`, fakten: karteNach.fakten },
       pilotage_spalte_entscheidung: { vorher: ziel.entscheidung, nachher: zeileNach ? zeileNach.entscheidung : null },
-      cloche: "le domaine « sonstiges » adresse la cloche a l einsatzleiter (BEREICH_DROLE, entscheidungen.js l.78-79) ; le titre porte le nom de la Baustelle",
+      cloche: "le domaine « sonstiges » adresse la cloche a l einsatzleiter (modules/statistik/entscheidungen.js, grep `BEREICH_DROLE`, dont la valeur de repli est « einsatzleiter ») ; le titre porte le nom de la Baustelle",
       bleibt_im_monde: "une proposition ne disparait jamais et le Statistiker n a pas le domaine « entscheidung » pour la refuser : elle reste, marquee BE-ST2 et datee",
       wartezeit_s: kam.gewartet_s,
     } };
@@ -2025,15 +2132,34 @@ export const GESTE = {
   //     QUE les cartes marquees « BE-ST2 », et en fabrique une si aucune
   //     n existe (la fabrication est nommee dans `lu.vorbedingung`).
   //   · LE BOUTON PEUT NE PAS EXISTER, ET CE N EST PAS UN CAPRICE. Il est
-  //     rendu DANS le bloc `{darfEntscheiden && …}` (l.735), et
-  //     `darfEntscheiden = darfSchreiben("entscheidung", drole)` : le
-  //     domaine `entscheidung` est standard pour master, chefin et
-  //     teamleiter (roles.js l.855), pas pour le Statistiker. La fonction
-  //     que la fiche decrit — « une faute de frappe dans une proposition
-  //     qu IL vient de faire » — est donc hors de sa portee, alors que la
-  //     porte, elle, n exige aucun droit. L ancre le MESURE, le NOMME et
-  //     rend BLOCKED. Le geste complet est ecrit juste en dessous : il se
-  //     jouera tel quel le jour ou la matrice ouvrira la porte.
+  //     rendu DANS le bloc du droit (modules/statistik/components/
+  //     WirtschaftCockpit.jsx, grep `darfEntscheiden && <div className="uk-akt`),
+  //     et ce droit vient de grep `darfEntscheiden = darfSchreiben` sur le
+  //     domaine « entscheidung », dont le standard est master, chefin et
+  //     teamleiter (lib/roles.js, grep `Entscheidungen umsetzen`) : le
+  //     statistiker n y est pas. La fonction que la fiche decrit — « une
+  //     faute de frappe dans une proposition qu IL vient de faire » — est
+  //     donc hors de sa portee. L ancre le MESURE, le NOMME, rend BLOCKED.
+  //
+  //   · ET LA PORTE DIT LA MEME CHOSE. 23.09 — cet en-tete affirmait encore
+  //     « la porte, elle, n exige aucun droit » et promettait que le geste
+  //     « se jouera tel quel le jour ou la matrice ouvrira la porte ». LES
+  //     DEUX SONT FAUX, et le motif de BLOCKED de ce meme geste les refute
+  //     deja vingt lignes plus bas ; je les retire ici pour que le fichier
+  //     cesse de se contredire. Mesure : le corps de `korrigieren` (modules/
+  //     statistik/entscheidungen.js, grep `async korrigieren(`) ne teste
+  //     aucun droit, mais il ne se voit jamais nu — tout le repository est
+  //     enveloppe (grep `torWache("entscheidung")` dans ce fichier),
+  //     `korrigieren` n est PAS dans `nurLesen`, et l enveloppe LEVE avant la
+  //     methode (lib/storage.js, grep `const fehler=wache(name)`).
+  //     ET AUCUNE MATRICE N OUVRIRA CETTE PORTE-LA : cocher « Statistiker »
+  //     dans Stammdaten › 🔑 SCHREIBRECHTE ouvrirait la porte et PAS l ecran,
+  //     parce que le cockpit appelle `darfSchreiben` a DEUX arguments (grep
+  //     `darfEntscheiden = darfSchreiben`) et que la surcharge ne se lit
+  //     qu au TROISIEME (lib/roles.js, grep `export function darfSchreiben`).
+  //     Le geste complet reste ecrit en dessous, mais il ne se jouera que le
+  //     jour ou le document d Abbildung ou src/ aura tranche — decision de
+  //     Wilfrid, portee par `lu.zu_entscheiden`, pas par ce lot.
   // ----------------------------------------------------------
   "statistiker-entscheidung-korrigieren": async (page, o, g) => {
     await anfangLot(page);
@@ -2050,17 +2176,33 @@ export const GESTE = {
 
     // 1. LE DROIT SE MESURE AVANT LA MOINDRE ECRITURE.
     //
-    //  Le bouton « ✏ Vorschlag korrigieren » vit dans le bloc
-    //  `{darfEntscheiden && …}` (WirtschaftCockpit l.735). Quand ce droit
-    //  manque, fabriquer une proposition pour « avoir quoi corriger » ne sert
-    //  a RIEN et laisse dans le monde un objet que ce profil ne peut plus
-    //  retirer — une proposition ne disparait jamais et la refuser demande le
-    //  meme domaine. On lit donc le droit sur une carte DEJA presente : le
-    //  bloc `.uk-akt` n existe que si le droit est la, et l indice
-    //  « Nur Geschäftsführung, Administrator und Teamleiter … » (l.775) n est
-    //  rendu que s il manque. Ces deux signes sont des STRUCTURES, pas des
-    //  mots : le texte de l indice, lui, passe par `tt()`.
-    const rechtVon = (k) => (k && k.hinweis ? false : (k && k.knoepfe && k.knoepfe.length ? true : null));
+    //  Le bouton « ✏ Vorschlag korrigieren » vit dans le bloc ouvert par
+    //  `{darfEntscheiden && <div className="uk-akt` (grep, modules/statistik/
+    //  components/WirtschaftCockpit.jsx). Quand ce droit manque, fabriquer une
+    //  proposition pour « avoir quoi corriger » ne sert a RIEN et laisse dans
+    //  le monde un objet que ce profil ne peut plus retirer : une proposition
+    //  ne disparait jamais (en-tete de modules/statistik/entscheidungen.js),
+    //  la refuser demande le MEME domaine, et la porte de proposition est
+    //  elle-meme gardee (grep `torWache("entscheidung")`).
+    //
+    //  TROIS TEMOINS, TOUS STRUCTURELS, ET DANS CET ORDRE. Le texte de
+    //  l indice passe par `tt()` : on ne lit jamais le mot.
+    //   ① `.uk-akt` present — rendu par le seul test du droit : c est le
+    //     temoin SUR, il ne depend pas du statut de la carte ;
+    //   ② l indice `.hint` « Nur Geschäftsführung … » present (grep
+    //     `!darfEntscheiden &&`) — rendu par la seule negation du droit ;
+    //   ③ a defaut, un bouton dans `.uk-akt` — repli pour un rendu ou la
+    //     classe du div aurait change sans que le bloc disparaisse.
+    //  ① passe AVANT ③ parce que les boutons du bloc sont bornes au statut :
+    //  une carte dont aucun bouton ne correspond au sien rendrait « indecis »
+    //  un droit pourtant accorde.
+    const rechtVon = (k) => {
+      if (!k) return null;
+      if (k.aktBlock) return true;
+      if (k.hinweis) return false;
+      if (k.knoepfe && k.knoepfe.length) return true;
+      return null;
+    };
     const rechtAusListe = (l) => {
       for (const k of ((l && l.karten) || [])) { const r = rechtVon(k); if (r !== null) return r; }
       return null;
@@ -2087,21 +2229,95 @@ export const GESTE = {
     const rechtLu = {
       baustelle: ziel.baustelle,
       recht_gelesen_auf: rechtGelesenAuf,
-      bloc_der_rechte: "WirtschaftCockpit.jsx l.735 : `{darfEntscheiden && <div className=\"uk-akt no-print\">…}` — le bouton « ✏ Vorschlag korrigieren » (l.747-752) vit DANS ce bloc",
-      matrice: "roles.js l.855 : domaine « entscheidung » = master, chefin, teamleiter — le statistiker n y est pas",
+      // 23.09 — TOUTES LES PREUVES SONT DES ANCRES `grep`, PLUS AUCUN NUMERO
+      // DE LIGNE : src/ est reecrit d heure en heure et un numero ecrit ici
+      // est faux avant d etre lu.
+      bloc_der_rechte: "modules/statistik/components/WirtschaftCockpit.jsx, grep `darfEntscheiden && <div className=\"uk-akt` : le bouton « ✏ Vorschlag korrigieren » (grep `Vorschlag korrigieren`) vit DANS ce bloc, borne au statut de naissance ; le droit vient de `darfEntscheiden = darfSchreiben` (grep) sur le domaine « entscheidung »",
+      matrice: "lib/roles.js, grep `Entscheidungen umsetzen` : `entscheidung: { label: \"Entscheidungen umsetzen\", standard: [\"master\", \"chefin\", \"teamleiter\"] }` — le statistiker n y est pas",
+      // 23.09 — CORRECTION D UNE AFFIRMATION FAUSSE DU 17.09. J avais ecrit
+      // « la porte est ouverte, c est l ecran qui ferme » apres n avoir lu que
+      // le CORPS de `korrigieren`. Le repository est ENVELOPPE, et l enveloppe
+      // juge avant la methode.
+      tuer_mit_recht: "la porte refuse AUSSI. Le corps de `korrigieren` (modules/statistik/entscheidungen.js, grep `async korrigieren(`) ne teste aucun droit, mais il ne se voit jamais nu : grep `torWache(\"entscheidung\")` dans ce fichier enveloppe tout le repository, et grep `const fehler=wache(name)` dans lib/storage.js montre que la garde LEVE avant la methode. La garde (lib/torwache.js) se tait hors session et devant un mot qui n est pas un profil Dispo (grep `if (!istProfil`) — mais « statistiker » en est un (lib/roles.js, grep `statistiker:[` dans DISPO_ALLOW). Ecran et porte disent donc la MEME chose",
+      was_offen_bleibt: "ce n est pas un defaut de droit de l application mais une question du DOCUMENT d Abbildung : il attribue `statistiker-entscheidung-korrigieren` a un profil auquel la maison entiere refuse le domaine « entscheidung »",
+      die_asymmetrie: "l asymetrie reelle porte sur la PROPOSITION et va dans l autre sens : le bouton « + Entscheidung vorschlagen » (grep) est dans l en-tete de la section, HORS du bloc — l ecran laisse CLIQUER — alors que `vorschlagen` (grep `async vorschlagen(`) est sous la meme enveloppe `torWache(\"entscheidung\")`. C est un rouge pour l ancre jumelle `statistiker-entscheidung-vorschlagen`, pas pour celle-ci",
+      // 23.09 — LA « PRECONDITION » QUE CE MOTIF PROMETTAIT LE 17.09 N EN EST
+      // PAS UNE : mesuree, elle ouvre la porte et PAS l ecran. On ne promet
+      // donc plus un reglage qui ne debloquerait rien.
+      keine_einstellung_hilft: "cocher « Statistiker » dans Stammdaten › 🔑 SCHREIBRECHTE ouvrirait la PORTE et PAS l ECRAN : `darfSchreiben(bereich, drole, overrides)` (lib/roles.js, grep `export function darfSchreiben`) ne lit la surcharge que par son TROISIEME argument et `schreibRollen` (grep) retombe sur `def.standard` sans lui ; la garde le passe (grep `darfSchreiben(b, drole, schreibRechteAktuell())` dans lib/torwache.js), le Wirtschafts-Cockpit NON (grep `darfEntscheiden = darfSchreiben` : deux arguments). La maison connait cette forme de defaut et l a nommee ailleurs (grep `LA SURCHARGE N` dans modules/antraege/repository.js) ; les portes reparees passent les trois (grep `darfSchreiben(\"anschlaege\", r, schreibRechte)`)",
+      zu_entscheiden: "decision de Wilfrid, pas de ce lot : soit le document retire cette fonction au statistiker, soit src/ change (passer la surcharge au cockpit, et/ou sortir le bouton du bloc `darfEntscheiden`)",
+      nicht_von_diesem_los: "ce lot ne pose aucune surcharge : la matrice des Schreibrechte est un reglage PARTAGE du monde de la campagne (regle du 13.09), et les trois recettes qui visitent cet ecran (master-3 `master-schreibrecht-case`, gf-3 `chefin-schreibrechte`, teamleiter-3 `teamleiter-schreibrechte`) cochent puis DECOCHENT",
     };
     if (recht === false) {
-      return { statut: "BLOCKED", lu: { ...rechtLu, karten: liste.karten.map((k) => ({ massnahme: k.massnahme, pastille: k.statusFarbe, knoepfe: k.knoepfe.map((b) => b.text), hinweis: k.hinweis })) },
-        grund: "l ecran n offre le bloc d actions sur AUCUNE Entscheidung : le bouton « ✏ Vorschlag korrigieren » est rendu dans `{darfEntscheiden && …}` (darfSchreiben(\"entscheidung\", drole)), et le domaine « entscheidung » n est pas accorde au statistiker (roles.js l.855). La porte `entscheidungRepository.korrigieren`, elle, n exige aucun droit : c est l ecran qui ferme. La fiche decrit pourtant une fonction DU statistiker (« une faute de frappe dans une proposition qu il vient de faire »). Defaut de l application, releve au rapport, non corrige ici — et la recette ne fabrique AUCUNE proposition, puisqu elle ne pourrait ni la corriger ni la retirer" };
+      return { statut: "BLOCKED", lu: { ...rechtLu, karten: liste.karten.map((k) => ({ massnahme: k.massnahme, pastille: k.statusFarbe, akt_block: k.aktBlock, knoepfe: k.knoepfe.map((b) => b.text), hinweis: k.hinweis })) },
+        grund: "LE DOMAINE « entscheidung » EST REFUSE AU STATISTIKER PAR L ECRAN ET PAR LA PORTE — les deux, pas l un contre l autre. A L ECRAN : le bloc d actions `.uk-akt` manque sur TOUTES les Entscheidung et chaque carte porte l indice « Nur Geschäftsführung, Administrator und Teamleiter … » ; le bouton « ✏ Vorschlag korrigieren » vit dans ce bloc (modules/statistik/components/WirtschaftCockpit.jsx, grep `darfEntscheiden && <div className=\"uk-akt`, droit pris par grep `darfEntscheiden = darfSchreiben`), et le domaine a pour standard master, chefin, teamleiter (lib/roles.js, grep `Entscheidungen umsetzen`). A LA PORTE : le corps de `korrigieren` (modules/statistik/entscheidungen.js, grep `async korrigieren(`) ne teste aucun droit, mais tout le repository est enveloppe par grep `torWache(\"entscheidung\")` et l enveloppe LEVE avant la methode (lib/storage.js, grep `const fehler=wache(name)`) ; la garde ne se tait que hors session ou devant un mot qui n est pas un profil Dispo (lib/torwache.js, grep `if (!istProfil`), et « statistiker » en est un (lib/roles.js, grep `statistiker:[`). CE QUI RESTE OUVERT EST DONC LE DOCUMENT D ABBILDUNG, qui attribue cette fonction a un profil auquel la maison entiere refuse le domaine — la fiche decrit pourtant l auteur de la proposition (« une faute de frappe dans une proposition qu il vient de faire »), et l ecran lui laisse CLIQUER sur « + Entscheidung vorschlagen » (hors du bloc) alors que `vorschlagen` est sous la meme garde : cette asymetrie-la est ecran contre porte, et elle appartient a l ancre jumelle. AUCUN REGLAGE NE DEBLOQUE CETTE ANCRE : cocher « Statistiker » dans Stammdaten › 🔑 SCHREIBRECHTE ouvrirait la porte et pas l ecran, parce que le cockpit appelle `darfSchreiben` a DEUX arguments et que la surcharge ne se lit qu au troisieme (lib/roles.js, grep `export function darfSchreiben` et grep `export function schreibRollen`) tandis que la garde le passe (grep `darfSchreiben(b, drole, schreibRechteAktuell())`). A TRANCHER PAR WILFRID : soit le document retire cette fonction au statistiker, soit src/ change. La recette ne fabrique AUCUNE proposition ici, puisqu elle ne pourrait ensuite ni la corriger ni la retirer" };
     }
     if (recht === null) {
       return { statut: "BLOCKED", lu: { ...rechtLu, zeilen: cockpit.pilot.zeilen.map((z) => `${z.baustelle}: ${z.entscheidung}`) },
-        grund: "aucune Entscheidung n est affichee nulle part sur cet ecran : le droit de corriger ne peut se lire que sur une carte existante (bloc `.uk-akt` present, ou indice « Nur Geschäftsführung … » absent), et fabriquer une proposition pour l apprendre laisserait dans le monde un objet que ce profil ne peut plus retirer. Ce qui manque : une Entscheidung, quelle qu elle soit, sur une Baustelle du tableau" };
+        grund: "aucune Entscheidung n est affichee nulle part sur cet ecran : le droit de corriger ne se lit que sur une carte existante (div `.uk-akt` present — grep `darfEntscheiden && <div className=\"uk-akt` dans modules/statistik/components/WirtschaftCockpit.jsx — ou indice `.hint` « Nur Geschäftsführung … » absent, grep `!darfEntscheiden &&`), et fabriquer une proposition pour l apprendre laisserait dans le monde un objet que ce profil ne peut plus retirer (une proposition ne disparait jamais, en-tete de modules/statistik/entscheidungen.js). PRECONDITION MANQUANTE : une Entscheidung, quelle qu elle soit, sur une Baustelle du tableau. L ancre jumelle `statistiker-entscheidung-vorschlagen` de CE lot la poserait sous la marque « " + MARKE + " » — MAIS SA REUSSITE N EST PAS ACQUISE : `vorschlagen` est sous la meme garde `torWache(\"entscheidung\")` que `korrigieren` (grep dans entscheidungen.js), et ce profil n a pas le domaine ; l ecran la laisse cliquer, la porte la refusera. Si elle echoue, la precondition doit venir d un profil qui a le domaine (master, chefin, teamleiter — lib/roles.js, grep `Entscheidungen umsetzen`), et ce lot ne la pose pas a sa place" };
     }
 
-    // 2. NOTRE proposition, ou rien. Jamais celle du monde.
-    let meine = liste.karten.filter((k) => k.massnahme.startsWith(MARKE) && k.statusFarbe === "blue");
-    let vorbedingung = "aucune : une proposition de ce lot attendait deja sa correction";
+    // 2. NOTRE proposition, ET ENCORE CORRIGEABLE. Jamais celle du monde.
+    //
+    //  REJOUER NE DUPLIQUE PAS : on cherche d abord le depot des laufs
+    //  precedents, reconnaissable a la marque `BE-ST2` dans le `massnahme`.
+    //  Mais « bleu » ne dit PAS « encore a corriger » : la pastille est verte
+    //  pour « Wirkung bestätigt », rouge pour « Ohne Wirkung » et
+    //  « Abgelehnt », BLEUE POUR TOUT LE RESTE — grep `"wchip " + (e.status ===`
+    //  dans modules/statistik/components/WirtschaftCockpit.jsx —, tandis que
+    //  la porte borne la correction au seul statut de naissance (modules/
+    //  statistik/entscheidungen.js, grep `Nur ein noch nicht geprüfter`). Un
+    //  gf ou un teamleiter du balayage peut avoir fait avancer notre
+    //  proposition d hier : elle porte alors notre marque, une pastille encore
+    //  bleue, et plus aucun bouton « ✏ ».
+    //
+    //  DEUX MESURES, ET AUCUNE CAUSE AFFIRMEE.
+    //   · `korrigierbar` — presence du « ✏ » dans `.uk-akt`. Sans ambiguite
+    //     sur une carte BLEUE : l autre « ✏ » du fichier (grep
+    //     `Messung korrigieren`) n est rendu que pour « Wirkung bestätigt » et
+    //     « Ohne Wirkung », donc sur pastille verte ou rouge, que ce filtre a
+    //     deja ecartees.
+    //   · `nochAmAnfang` — la carte porte-t-elle ENCORE son statut de
+    //     naissance ? Lu SANS lire un mot allemand : le premier pas du verlauf
+    //     est celui de la naissance et passe par le MEME `tt()` que la
+    //     pastille, quelle que soit la langue du profil (six sont possibles).
+    //     Egalite des deux textes = la carte n a pas bouge. Pas de verlauf
+    //     rendu = un seul pas = naissance (grep `(e.verlauf || []).length > 1`).
+    //     La pastille est mise en CAPITALES par la feuille : on compare donc
+    //     sans la casse. RESERVE ASSUMEE : une capitalisation CSS rend « ß »
+    //     par « SS » et la comparaison echouerait sur un statut qui en
+    //     porterait un — aucun des huit statuts allemands n en a, et si une
+    //     traduction en portait un, la carte serait lue « a bougé » et la
+    //     recette AJOUTERAIT une proposition marquee de plus. Jamais une
+    //     suppression, et `vorbedingung` imprime les deux textes compares.
+    //
+    //  POURQUOI LES DEUX, ET PAS LE SEUL « ✏ ». Une carte marquee, encore a
+    //  sa naissance et DEPOURVUE du « ✏ » est exactement le defaut que cette
+    //  ancre traque. Sur le seul « ✏ » elle serait requalifiee en silence en
+    //  « carte avancee », une proposition neuve serait posee, et le defaut ne
+    //  serait ecrit nulle part. Elle RESTE donc dans `meine` et le motif du
+    //  `!korrKnopf` la fait voir. Ne sortent que les cartes qui ont VRAIMENT
+    //  quitte leur naissance — et meme pour celles-la, `vorbedingung` dit ce
+    //  qui a ete LU (pastille, premier pas du verlauf) sans nommer qui les a
+    //  fait avancer : la recette ne l a pas mesure.
+    const korrigierbar = (k) => (k.knoepfe || []).some((b) => b.text.startsWith("✏"));
+    const nochAmAnfang = (k) => {
+      const erster = ((k.verlauf || [])[0] || "").toLowerCase();
+      if (!erster) return true;                     // un seul pas : la naissance
+      const chip = String(k.statusWort || "").toLowerCase();
+      return !!chip && erster.startsWith(chip);
+    };
+    const markiert = liste.karten.filter((k) => k.massnahme.startsWith(MARKE) && k.statusFarbe === "blue");
+    const weitergerueckt = markiert.filter((k) => !korrigierbar(k) && !nochAmAnfang(k));
+    const bleiben = markiert.filter((k) => !weitergerueckt.includes(k));
+    // La carte corrigeable d abord ; a defaut, la carte marquee qui est restee
+    // a sa naissance sans porter le bouton — c est le defaut, il se montre.
+    let meine = bleiben.filter(korrigierbar);
+    const defektKarten = !meine.length && bleiben.length ? bleiben : [];
+    if (defektKarten.length) meine = defektKarten;
+    let vorbedingung = defektKarten.length
+      ? `aucune ecriture : ${defektKarten.length} proposition(s) de ce lot sont encore a leur statut de naissance (pastille = premier pas du verlauf) et NE PORTENT PAS le « ✏ » — ${defektKarten.map((k) => `« ${k.massnahme} » pastille « ${k.statusWort} », premier pas du verlauf « ${(k.verlauf || [])[0] || "aucun pas rendu"} »`).join(" ; ")}. C est le defaut meme que cette ancre traque : la recette ne pose donc RIEN de neuf et le fait voir tel quel`
+      : "aucune : une proposition de ce lot attendait deja sa correction — depot d un lauf precedent, relu et NON duplique (ausTourVorher)";
     if (!meine.length) {
       const marke = massnahmeMarke(tag);
       const nummer = naechsteNummer(liste.karten.map((k) => k.massnahme), marke);
@@ -2127,7 +2343,14 @@ export const GESTE = {
       }
       liste = kam.letzte;
       meine = liste.karten.filter((k) => k.massnahme === massnahme);
-      vorbedingung = `aucune proposition de ce lot n existait sur « ${ziel.baustelle} » : la recette en a pose une sous son propre nom (« ${massnahme} ») pour avoir quoi corriger`;
+      // LE CHEMIN D ECRITURE DE CETTE ANCRE, DIT MOT POUR MOT. On AJOUTE une
+      // proposition marquee `BE-ST2` ; on ne supprime, n annule ni n ecrase
+      // rien du monde de la campagne. Et on ne nomme PAS le coupable quand
+      // une carte a avance : la recette a lu une pastille et un verlauf, pas
+      // un acteur.
+      vorbedingung = weitergerueckt.length
+        ? `la ou les propositions de ce lot deja posees sur « ${ziel.baustelle} » ont QUITTE leur statut de naissance — lu a l ecran : ${weitergerueckt.map((k) => `« ${k.massnahme} » pastille « ${k.statusWort} » contre premier pas du verlauf « ${(k.verlauf || [])[0] || "aucun pas rendu"} »`).join(" ; ")} — et l ecran leur a retire le « ✏ », la porte bornant la correction au seul statut de naissance (modules/statistik/entscheidungen.js, grep \`Nur ein noch nicht geprüfter\`). QUI les a fait avancer n est PAS mesure par cette recette. Elle a donc AJOUTE une proposition neuve sous son propre nom (« ${massnahme} ») pour avoir quoi corriger : un ajout marque, aucune suppression`
+        : `aucune proposition de ce lot n existait sur « ${ziel.baustelle} » : la recette en a AJOUTE une sous son propre nom (« ${massnahme} ») pour avoir quoi corriger — un ajout marque, aucune suppression`;
     }
 
     const karte = meine[0];
@@ -2136,11 +2359,19 @@ export const GESTE = {
       return { statut: "BLOCKED", lu: {
         vorbedingung,
         baustelle: ziel.baustelle,
-        karte: { massnahme: karte.massnahme, pastille: `${karte.statusFarbe} (${karte.statusWort})`, knoepfe: karte.knoepfe.map((b) => b.text) },
+        karte: { massnahme: karte.massnahme, pastille: `${karte.statusFarbe} (${karte.statusWort})`, akt_block: karte.aktBlock,
+          erster_verlaufschritt: (karte.verlauf || [])[0] || null, noch_am_anfang: nochAmAnfang(karte),
+          knoepfe: karte.knoepfe.map((b) => b.text) },
         hinweis_auf_der_karte: karte.hinweis,
         ...rechtLu,
       },
-      grund: "le bloc d actions existe sur cet ecran, mais cette proposition « Vorgeschlagen » ne porte pas « ✏ Vorschlag korrigieren » : le bouton est rendu dans le bloc `{darfEntscheiden && …}` (darfSchreiben(\"entscheidung\", drole)) et borne au statut « Vorgeschlagen » (WirtschaftCockpit l.747-752). La porte `entscheidungRepository.korrigieren`, elle, n exige aucun droit : c est l ecran qui ferme"
+      // DEUX CHEMINS MENENT ICI, ET LE MOTIF NE CHOISIT PAS A LEUR PLACE :
+      // une carte que la recette VIENT de poser (donc nee a l instant), ou
+      // une carte marquee d un lauf precedent restee a son statut de
+      // naissance (etape 2, `defektKarten`). Dans les deux cas la carte est
+      // a sa naissance : l absence du bouton ne vient pas du statut. Le motif
+      // imprime ce qui a ete lu et nomme les deux causes possibles.
+      grund: "le bloc d actions `.uk-akt` existe sur cet ecran, mais cette proposition de ce lot — encore a son statut de naissance, pastille et premier pas du verlauf imprimes dans `lu.karte` — ne porte pas « ✏ Vorschlag korrigieren ». Le bouton est rendu dans le bloc du droit (modules/statistik/components/WirtschaftCockpit.jsx, grep `darfEntscheiden && <div className=\"uk-akt`, droit pris par grep `darfEntscheiden = darfSchreiben`) ET borne au statut de naissance (grep `Vorschlag korrigieren`). Puisque le statut est bien celui de la naissance, il reste deux causes : le droit `entscheidung` tombe entre la lecture qui a rendu `.uk-akt` present et celle-ci, ou un rendu que ce motif fait voir tel quel. A NOTER, contre ce que ce lot affirmait le 17.09 : la porte n est PAS ouverte — `korrigieren` est sous l enveloppe `torWache(\"entscheidung\")` (modules/statistik/entscheidungen.js, grep) qui leve avant la methode (lib/storage.js, grep `const fehler=wache(name)`)"
         + (karte.hinweis ? ` ; la carte affiche : « ${karte.hinweis} »` : "") };
     }
 
@@ -2180,7 +2411,11 @@ export const GESTE = {
       const k = s && [...s.querySelectorAll(".uk-karte")].find((x) => nu((x.querySelector(".uk-name") || {}).innerText) === m);
       const f = k && k.querySelector(".fgrid");
       if (!f) return { ok: false, grund: "le formulaire de correction n est plus ouvert" };
-      // Ordre du JSX (l.773-789) : [0] Problem, [1] Maßnahme, [2] Verantwortlich.
+      // Ordre du JSX du formulaire de correction — grep `korrForm && korrForm.id`
+      // dans modules/statistik/components/WirtschaftCockpit.jsx : [0] Problem,
+      // [1] « Entscheidung / Maßnahme », [2] Verantwortlich, puis la Frist, qui
+      // n est pas un `input[type=text]` (DatumFeld) et sort donc du filtre.
+      // On vise par le RANG et non par le libelle : celui-ci passe par `tt()`.
       const texte = [...f.querySelectorAll("input")].filter((i) => !i.type || i.type === "text");
       const el = texte[1];
       if (!el) return { ok: false, grund: "le champ « Entscheidung / Maßnahme » est absent du formulaire de correction" };
@@ -2323,7 +2558,7 @@ export const GESTE = {
     }
     if (!r0.aendernKnopf) {
       return { statut: "BLOCKED", lu: { regeln: r0 },
-        grund: `l ecran n offre pas « ✏ Regeln ändern » : le domaine « kosten » est refuse a ce profil (darfRegeln = darfSchreiben("kosten", drole), WirtschaftCockpit l.260)`
+        grund: `l ecran n offre pas « ✏ Regeln ändern » : le domaine « kosten » est refuse a ce profil (modules/statistik/components/WirtschaftCockpit.jsx, grep \`darfRegeln = darfSchreiben\`, domaine « kosten » ; les deux boutons sont sous grep \`{darfRegeln && <button\`)`
           + (r0.kein_recht ? ` ; l ecran affiche : « ${r0.kein_recht} »` : "") };
     }
 
@@ -2331,6 +2566,9 @@ export const GESTE = {
     // decimale ; le formulaire porte le chiffre stocke.
     const foto = await regelnFotografieren(page);
     if (!foto.ok) {
+      // On ne laisse pas l ecran en mode saisie derriere une sortie seche :
+      // la photographie a pu ouvrir « ✏ Regeln ändern » avant d echouer.
+      await regelFormAbbrechen(page);
       return { statut: "BLOCKED", lu: { regeln: r0, photographie: foto },
         grund: `${foto.grund} — un reglage partage qu on ne sait pas relire exactement ne se touche pas` };
     }
@@ -2345,8 +2583,17 @@ export const GESTE = {
       const gesetztZurueck = await regelSetzen(page, { margeGruen: w0.margeGruen });
       if (!gesetztZurueck.ok) await regelFormAbbrechen(page);
       const kontrolle = gesetztZurueck.ok ? await regelnFotografieren(page) : { ok: false, grund: gesetztZurueck.grund };
-      const gut = !!(gesetztZurueck.ok && kontrolle.ok && gleich(kontrolle.werte.margeGruen, w0.margeGruen, 1e-9));
-      const wieder = { auf: w0.margeGruen, gelesen_im_formular: kontrolle.ok ? kontrolle.werte : null, vollstaendig: gut };
+      // LE CHIFFRE EST RENDU — ET L ECRAN EST RENDU AVEC LUI. Deux conditions,
+      // pas une : la valeur stockee doit etre celle du depart, ET le
+      // formulaire ouvert pour la relire doit s etre referme. 23.09 : le
+      // second drapeau existait, il n entrait dans aucun predicat, et un PASS
+      // pouvait sortir en laissant « ✏ Regeln ändern » ouvert en saisie sur
+      // un reglage partage de la campagne.
+      const wertZurueck = !!(gesetztZurueck.ok && kontrolle.ok && gleich(kontrolle.werte.margeGruen, w0.margeGruen, 1e-9));
+      const formularZu = !!(kontrolle.ok && kontrolle.formular_geschlossen !== false);
+      const gut = wertZurueck && formularZu;
+      const wieder = { auf: w0.margeGruen, gelesen_im_formular: kontrolle.ok ? kontrolle.werte : null,
+        formular_geschlossen: kontrolle.ok ? kontrolle.formular_geschlossen : null, vollstaendig: gut };
       if (gut) {
         const fertig = { statut, lu: { ...lu, wiederherstellung: wieder } };
         if (grund) fertig.grund = grund;
@@ -2355,7 +2602,9 @@ export const GESTE = {
       return { statut: "FAIL",
         lu: { ...lu, wiederherstellung: wieder, toasts_der_wiederherstellung: gesetztZurueck.toasts || null },
         grund: (grund ? `${grund} ; ` : "")
-          + `la fonction a ete jouee, mais le seuil d origine n a PAS pu etre repose : « Grün ab Marge » est reste a ${neuerGruen} % et doit etre ramene A LA MAIN a ${w0.margeGruen} % dans « ✏ Regeln ändern » (les autres reglages trouves, a laisser tels quels : Orange ${w0.margeOrange} %, Qualität ${w0.qualitaetMin} %, Verwaltungs-Methode « ${w0.verwaltungMethode} », Verwaltungs-Wert ${w0.verwaltungWert})`
+          + (wertZurueck
+            ? `le seuil d origine a bien ete repose (« Grün ab Marge » ${w0.margeGruen} %), mais le formulaire « ✏ Regeln ändern » est RESTE OUVERT en mode saisie apres deux « Abbrechen ». A FERMER A LA MAIN avant tout autre geste sur ces reglages : ecran Statistik › Rentabilität, section ⚙ WIRTSCHAFTS-REGELN, bouton « Abbrechen » du formulaire. Aucune valeur n a ete changee — les cinq reglages lus sont Grün ${w0.margeGruen} %, Orange ${w0.margeOrange} %, Qualität ${w0.qualitaetMin} %, Verwaltungs-Methode « ${w0.verwaltungMethode} », Verwaltungs-Wert ${w0.verwaltungWert}`
+            : `la fonction a ete jouee, mais le seuil d origine n a PAS pu etre repose : « Grün ab Marge » est reste a ${neuerGruen} % et doit etre ramene A LA MAIN a ${w0.margeGruen} % dans « ✏ Regeln ändern » (ecran Statistik › Rentabilität, section ⚙ WIRTSCHAFTS-REGELN ; les autres reglages trouves, a laisser tels quels : Orange ${w0.margeOrange} %, Qualität ${w0.qualitaetMin} %, Verwaltungs-Methode « ${w0.verwaltungMethode} », Verwaltungs-Wert ${w0.verwaltungWert})`)
           + (gesetztZurueck.grund ? ` ; ${gesetztZurueck.grund}` : "")
           + (kontrolle.ok ? "" : ` ; ${kontrolle.grund || "la relecture du formulaire a echoue"}`) };
     };
@@ -2460,13 +2709,16 @@ export const GESTE = {
     const r0 = gelesen.letzte;
     if (!r0.resetKnopf) {
       return { statut: "BLOCKED", lu: { regeln: r0 },
-        grund: `l ecran n offre pas « ↺ Auf Standard zurücksetzen » : le domaine « kosten » est refuse a ce profil (darfRegeln = darfSchreiben("kosten", drole), WirtschaftCockpit l.260)`
+        grund: `l ecran n offre pas « ↺ Auf Standard zurücksetzen » : le domaine « kosten » est refuse a ce profil (modules/statistik/components/WirtschaftCockpit.jsx, grep \`darfRegeln = darfSchreiben\`, domaine « kosten » ; les deux boutons sont sous grep \`{darfRegeln && <button\`)`
           + (r0.kein_recht ? ` ; l ecran affiche : « ${r0.kein_recht} »` : "") };
     }
 
     // LES CINQ VALEURS EXACTES, AVANT LA MOINDRE ECRITURE.
     const foto = await regelnFotografieren(page);
     if (!foto.ok) {
+      // Meme raison que dans `…-aendern` : rien n a ete ecrit, mais le
+      // formulaire a pu rester ouvert, et on le referme avant de sortir.
+      await regelFormAbbrechen(page);
       return { statut: "BLOCKED", lu: { regeln: r0, photographie: foto },
         grund: `${foto.grund} — l effacement de la clef emporte les cinq reglages, et ce qu on ne sait pas relire exactement, on ne l efface pas` };
     }
@@ -2481,12 +2733,25 @@ export const GESTE = {
     // photographie, on n ecrit rien — sinon on repose les cinq, et on verifie
     // au chiffre stocke. Ce qui n a pas pu etre rendu est imprime en clair.
     const zurueckgeben = async (statut, lu, grund = null) => {
+      // UN FORMULAIRE LAISSE OUVERT EST UN ETAT NON RENDU. La photographie
+      // ouvre « ✏ Regeln ändern » pour lire les chiffres stockes ; si elle ne
+      // le referme pas (deux « Abbrechen » tentes dans le helper), la recette
+      // laisse un reglage PARTAGE en mode saisie. Aucune valeur n a bouge,
+      // mais c est un etat que la recette a pose et n a pas su defaire : FAIL,
+      // et le motif nomme l ecran et le bouton a actionner a la main.
+      const formularOffen = (f) => `${grund ? `${grund} ; ` : ""}le formulaire « ✏ Regeln ändern » est RESTE OUVERT en mode saisie apres deux « Abbrechen » : a fermer A LA MAIN sur l ecran Statistik › Rentabilität, section ⚙ WIRTSCHAFTS-REGELN, par le bouton « Abbrechen » du formulaire. Les cinq reglages a y lire, inchanges : Grün ${w0.margeGruen} %, Orange ${w0.margeOrange} %, Qualität ${w0.qualitaetMin} %, Verwaltungs-Methode « ${w0.verwaltungMethode} », Verwaltungs-Wert ${w0.verwaltungWert}${f && f.abbrechen_grund ? ` ; ${f.abbrechen_grund}` : ""}`;
+
       let jetzt = await regelnFotografieren(page);
       let setz = null;
       if (jetzt.ok && funfGleich(jetzt.werte, w0)) {
-        const fertig = { statut, lu: { ...lu,
-          wiederherstellung: { noetig: false, gefunden: w0, gelesen_im_formular: jetzt.werte,
-            bemerkung: "les cinq reglages presents sont exactement ceux qui ont ete photographies au depart : rien n a eu a etre repose" } } };
+        const wieder0 = { noetig: false, gefunden: w0, gelesen_im_formular: jetzt.werte,
+          formular_geschlossen: jetzt.formular_geschlossen,
+          bemerkung: "les cinq reglages presents sont exactement ceux qui ont ete photographies au depart : rien n a eu a etre repose" };
+        if (jetzt.formular_geschlossen === false) {
+          return { statut: "FAIL", lu: { ...lu, wiederherstellung: { ...wieder0, vollstaendig: false } },
+            grund: formularOffen(jetzt) };
+        }
+        const fertig = { statut, lu: { ...lu, wiederherstellung: wieder0 } };
         if (grund) fertig.grund = grund;
         return fertig;
       }
@@ -2496,18 +2761,26 @@ export const GESTE = {
       });
       if (!setz.ok) await regelFormAbbrechen(page);
       jetzt = setz.ok ? await regelnFotografieren(page) : { ok: false, grund: setz.grund };
-      const gut = !!(setz.ok && jetzt.ok && funfGleich(jetzt.werte, w0));
-      const wieder = { noetig: true, gefunden: w0, gelesen_im_formular: jetzt.ok ? jetzt.werte : null, vollstaendig: gut,
+      const werteZurueck = !!(setz.ok && jetzt.ok && funfGleich(jetzt.werte, w0));
+      const formularZu = !!(jetzt.ok && jetzt.formular_geschlossen !== false);
+      const gut = werteZurueck && formularZu;
+      const wieder = { noetig: true, gefunden: w0, gelesen_im_formular: jetzt.ok ? jetzt.werte : null,
+        formular_geschlossen: jetzt.ok ? jetzt.formular_geschlossen : null, vollstaendig: gut,
         bemerkung: "les cinq reglages trouves dans le monde — les trois seuils, la Verwaltungs-Methode et son montant — ont ete reposes par « ✏ Regeln ändern »" };
       if (gut) {
         const fertig = { statut, lu: { ...lu, wiederherstellung: wieder } };
         if (grund) fertig.grund = grund;
         return fertig;
       }
+      if (werteZurueck) {
+        return { statut: "FAIL",
+          lu: { ...lu, wiederherstellung: wieder, standard_des_hauses: REGELN_STANDARD, toasts_der_wiederherstellung: setz ? setz.toasts : null },
+          grund: formularOffen(jetzt) };
+      }
       return { statut: "FAIL",
         lu: { ...lu, wiederherstellung: wieder, standard_des_hauses: REGELN_STANDARD, toasts_der_wiederherstellung: setz ? setz.toasts : null },
         grund: (grund ? `${grund} ; ` : "")
-          + `les reglages trouves dans le monde n ont PAS pu etre reposes. A RE-SAISIR A LA MAIN dans « ✏ Regeln ändern » : Grün ab Marge ${w0.margeGruen} %, Orange ab Marge ${w0.margeOrange} %, Qualitäts-Schwelle ${w0.qualitaetMin} %, Verwaltungs-Methode « ${w0.verwaltungMethode} », Verwaltungs-Wert ${w0.verwaltungWert}`
+          + `les reglages trouves dans le monde n ont PAS pu etre reposes. A RE-SAISIR A LA MAIN dans « ✏ Regeln ändern » (ecran Statistik › Rentabilität, section ⚙ WIRTSCHAFTS-REGELN) : Grün ab Marge ${w0.margeGruen} %, Orange ab Marge ${w0.margeOrange} %, Qualitäts-Schwelle ${w0.qualitaetMin} %, Verwaltungs-Methode « ${w0.verwaltungMethode} », Verwaltungs-Wert ${w0.verwaltungWert}`
           + (setz && setz.grund ? ` ; ${setz.grund}` : "")
           + (jetzt.ok ? "" : ` ; ${jetzt.grund || "la relecture du formulaire a echoue"}`) };
     };
@@ -2522,7 +2795,7 @@ export const GESTE = {
       if (!pose.ok || !gleich(pose.nachher.margeGruen, erhoeht, 0.051)) {
         await regelFormAbbrechen(page);
         return { statut: "BLOCKED", lu: { regeln: r0.fakten, werte: w0, versuch: erhoeht, toasts: pose.toasts },
-          grund: `les reglages sont deja au standard de la maison — la porte refuserait le retour (« Die Regeln stehen bereits auf dem Haus-Standard », entscheidungen.js l.262) — et l ecart de controle n a pas pu etre fabrique : ${pose.grund || "le panneau n a pas repris la valeur posee"}` };
+          grund: `les reglages sont deja au standard de la maison — la porte refuserait le retour (modules/statistik/entscheidungen.js, grep \`Die Regeln stehen bereits\`) — et l ecart de controle n a pas pu etre fabrique : ${pose.grund || "le panneau n a pas repris la valeur posee"}` };
       }
       fabrikiert = erhoeht;
       vorbedingung = `les cinq reglages etaient au standard de la maison et la porte aurait refuse le retour : la recette a elle-meme pose l ecart (« Grün ab Marge » ${w0.margeGruen} % → ${erhoeht} %) pour avoir quoi ramener`;
@@ -2556,7 +2829,7 @@ export const GESTE = {
     if (!f.hatEingabe) {
       await frageAbbrechen(page);
       return await zurueckgeben("FAIL", { vorbedingung, frage: f },
-        "la boite du retour au standard ne demande aucun motif, alors que la porte l exige (entscheidungen.js l.258-259)");
+        "la boite du retour au standard ne demande aucun motif, alors que la porte l exige (modules/statistik/entscheidungen.js, grep `braucht einen Grund` dans `async zuruecksetzen(`)");
     }
     const grundText = GRUND(`Wirtschafts-Regeln auf Standard ${tag}`);
     const ja = await frageBestaetigen(page, grundText);
