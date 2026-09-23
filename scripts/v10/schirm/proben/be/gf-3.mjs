@@ -41,21 +41,26 @@
 //     visites sont dans `lu`, pour qu un refus dise ou il a cherche.
 //
 //  ③ CE QUE CE LOT REND AU MONDE, ET CE QU IL NE REND PAS.
-//     Cinq fonctions ecrivent un fait. Chacune le defait ELLE-MEME, a
-//     l ecran, sur l objet QU ELLE A FABRIQUE, et le statut de la fonction
-//     DEPEND de ce retour : un retour rate rend FAIL, avec un `grund` qui
-//     nomme ce qui reste pose. Un drapeau `wiederhergestellt` a cote d un
-//     PASS inconditionnel etait, jusqu au 17.09, un mensonge de plus.
-//       · la Freigabe posee (chefin-lohn-freigeben) est reprise par la
-//         fonction elle-meme, sur le MEME homme ;
-//       · chefin-lohn-freigabe-zurueck pose TOUJOURS sa propre Freigabe avant
-//         de la reprendre : il ne touche JAMAIS a une Freigabe trouvee dans le
-//         monde (la reprendre rouvre les heures et les taux d un homme, envoie
-//         sa cloche, et rien ne la repose) ;
-//       · le constat retire (chefin-durchfuehrung) est repose aussitot, et le
-//         bouton du FORMULAIRE de correction est vise nommement ;
-//       · le mois ferme (chefin-monat-schliessen) est rouvert, le mois rouvert
-//         (chefin-monat-oeffnen) est referme ;
+//     Trois fonctions ecrivent un fait et le defont ELLES-MEMES, a l ecran,
+//     sur l objet QU ELLES ONT FABRIQUE ; une quatrieme (la Rueckmeldung
+//     stellvertretend) CREE sans defaire, et se reconnait au tour suivant
+//     pour ne pas empiler. Le statut de chaque fonction DEPEND de son retour :
+//     un retour rate rend FAIL, avec un `grund` qui nomme ce qui reste pose.
+//     Un drapeau `wiederhergestellt` a cote d un PASS inconditionnel etait,
+//     jusqu au 17.09, un mensonge de plus. Et AUCUNE ancre ne confie son
+//     nettoyage a une autre : le conducteur ne rejoue que les non-PASS, rien
+//     ne garantit que l autre tournera.
+//       · le constat de chefin-durchfuehrung est POSE sur une Schicht ENCORE
+//         VIERGE (jeton « .kf-chip slate »), puis RETIRE : la branche
+//         `if (status === "offen")` de `durchfuehrung/repository.js#setzen`
+//         SUPPRIME la fiche, et `ziehOkGlockeZurueck` retire la cloche posee
+//         au passage — la Schicht revient a l etat exact ou elle etait, c est-
+//         a-dire sans fiche. L ordre inverse, retirer puis reposer, a ete
+//         retire le 23.09 : il remplacait `ts`, `akteur` et les
+//         `herkunftFelder` d un constat de la campagne (voir plus bas) ;
+//       · AUCUNE des deux fonctions du mois ne FERME plus quoi que ce soit
+//         (23.09) ; elles ROUVRENT le mois de l horloge trouve clos, et le
+//         laissent ouvert : voir ci-dessous ;
 //       · le droit d ecriture ajoute (chefin-schreibrechte) est rendu au
 //         standard par le bouton « Standard » de sa propre ligne ;
 //       · le Storno du Journal (chefin-material-admin) est leve par
@@ -64,35 +69,95 @@
 //     exactement comme elle a commence :
 //       · les lignes de Verlauf et les cloches de chaque aller-retour (elles
 //         sont le journal, il est en ajout seul) ;
-//       · une retenue Kraftstoff inscrite puis reprise finit « storniert » et
-//         non « vorgeschlagen » : l argent revient, la proposition non ;
-//       · un mois ferme puis rouvert garde une photo de cloture et une ligne
-//         de reouverture qu il n avait pas, et sa Dokumentation du mois a ete
-//         archivee (abschluss/repository.js#schliessen) ;
-//       · un mois rouvert puis referme voit sa PHOTO DE CLOTURE REMPLACEE par
-//         les chiffres du jour (`schnappschuss: schnappschuss || …`, l.227) et
-//         sa `notiz` repartir a null. C est pour cela que
-//         chefin-monat-schliessen ne rouvre JAMAIS un mois clos trouve : il
-//         rend BLOCKED ;
+//       · UN « REFAIRE » QUI ECRIT DES DONNEES NEUVES N EST PAS UN RETOUR,
+//         C EST UNE DESTRUCTION. C est la regle du 23.09, et elle a retire
+//         TROIS gestes a ce lot, et INVERSE un quatrieme :
+//         — refermer un mois. `abschluss/repository.js#schliessen` ecrit
+//           `geschlossenVon`/`geschlossenAm` du jour, les champs de
+//           `herkunftFelder`, remet `notiz` a null, perd `erzwungen`, et
+//           REMPLACE `schnappschuss` par les chiffres du jour puisque
+//           MonatsAbschluss.jsx en apporte toujours un neuf ; la cloture fait
+//           en outre archiver « endgueltig » le livre du mois de CHAQUE
+//           Abteilung (`dokumentationRepository.monatArchivieren`) et sonne
+//           deux cloches, que `#oeffnen` ne defait pas. Ce lot ne ferme donc
+//           AUCUN mois, et l outil de cloture a ete retire du fichier ;
+//         — reprendre une retenue Kraftstoff. `lohnabzugStornieren` ecrit
+//           `status: "storniert"` — jamais `vorgeschlagen` —, `storniertVon`,
+//           `storniertAm`, `stornoGrund`, et ajoute une seconde bewegung au
+//           compte de l homme. La proposition qui attendait la
+//           Lohnbuchhaltung n existe plus. `chefin-lohn-abzuege` rend donc
+//           BLOCKED avant le premier clic ;
+//         — liberer une paie, et la reprendre. Les deux ancres du Lohn
+//           choisissaient leur ligne par l ABSENCE du jeton vert, et ce jeton
+//           n est rendu que sous `istFreigegeben(...)`, donc
+//           `f.status === FREIGEGEBEN` : une ligne dont la campagne a DEJA
+//           repris la Freigabe porte `status: "zurückgenommen"`, n affiche
+//           aucun jeton et serait retenue. `lohn/repository.js#freigeben` y
+//           ecraserait `freigegebenVon` et `freigabeTs`, et
+//           `#freigabeZuruecknehmen` `freigabeZurueckVon`, `freigabeZurueckTs`
+//           et `freigabeZurueckGrund` : l histoire entiere de la Freigabe de
+//           cet homme sur ce mois deviendrait celle du banc. Et RIEN a l ecran
+//           ne separe une ligne vierge d une ligne reprise — la table des
+//           Freigaben n a qu un seul lecteur dans tout le Lohn-Monat, le
+//           booleen `istFreigegeben`. `chefin-lohn-freigeben` et
+//           `chefin-lohn-freigabe-zurueck` rendent donc BLOCKED, avant le
+//           premier clic, apres un parcours EN LECTURE de la barre des mois.
+//         ET UN QUATRIEME A ETE INVERSE PLUTOT QUE RETIRE :
+//         `chefin-durchfuehrung` ne retire plus le constat d une Schicht de la
+//         campagne pour le reposer (le repose ecrit `ts`, `akteur` et les
+//         `herkunftFelder` du jour, et l ecran affiche alors « Erfasst von
+//         Geschäftsführung ») : il POSE son propre constat sur une Schicht
+//         encore vierge et le RETIRE, ce qui SUPPRIME la fiche et rend l etat
+//         de depart. Voir le bloc de cette ancre.
+//         Chaque motif nomme (a) ce que le refaire ecrirait de neuf, en
+//         nommant les champs, (b) la precondition qui rendrait le geste
+//         jouable, (c) le profil et le geste qui la poseraient. Aucune de ces
+//         preconditions n est atteignable aujourd hui : la cloture n accepte
+//         aucun motif, la proposition de retenue n en porte aucun non plus, et
+//         le Lohn-Monat ne rend nulle part l histoire d une Freigabe. Les
+//         trois appartiennent donc a la liste des fonctions injouables sans
+//         detruire le monde
+//         (docs/AUTOPILOT/VT2609/BE-BEFUNDE/offene-anker.json) ;
+//       · CE QUI RESTE JOUE SUR LE MOIS : la REOUVERTURE. Rouvrir ne detruit
+//         rien — la porte pose d abord un point de restauration
+//         (`monatOeffnenSicherung`) et GARDE la photo de cloture. Les deux
+//         fonctions du mois rouvrent donc le mois de l HORLOGE des qu elles le
+//         trouvent clos avec sa porte de reouverture rendue, signature de
+//         cloture forcee ou non : un mois de l horloge clos verrouille les
+//         ecritures de TOUT le lauf. Elles savent le faire toutes les deux
+//         pour que le verrou tombe meme si le conducteur coupe le lot entre
+//         elles. chefin-monat-oeffnen y joue sa fonction entiere (PASS sur le
+//         📋 relu) ; pour chefin-monat-schliessen ce n est qu une reparation
+//         en passant, et il rend BLOCKED. Tout autre mois clos appartient a la
+//         campagne : BLOCKED, precondition nommee, rien touche. Le mois
+//         rouvert garde une ligne de reouverture et un point de restauration
+//         qu il n avait pas, et sa Dokumentation reste archivee ;
 //       · la Rueckmeldung stellvertretend attend sa validation par l
 //         Einsatzleitung — et ce lot NOMME dans `lu` la Schicht exacte qu il a
 //         mise dans la file, parce que c est un AUTRE lot qui la visera.
 //
 //  ④ CE QUE CE LOT NE FAIT PAS. Il ne pose aucun « nicht durchgeführt » sur
 //     une Schicht du monde (§7.10 : un geste qui retire un fait que le sol
-//     porte detruit de l argent que l oracle attend) ; il ne refuse aucune
-//     retenue (« Ablehnen » n a pas de porte de retour) ; il ne touche PAS au
+//     porte detruit de l argent que l oracle attend) ; il ne touche a AUCUNE
+//     retenue du Kraftstoff — ni « Ablehnen », qui n a pas de porte de
+//     retour, ni « 💶 Abzug bestätigen », dont la reprise n est pas un retour
+//     non plus (23.09) ; il ne ferme AUCUN mois ; il ne touche PAS au
 //     « 🗑 » du Journal ni au bouton « Material-Dashboard zurücksetzen » du
 //     panneau Administrator : les deux effacent sans retour. La fiche du
 //     document offre « ↩ Storno SUR UNE LIGNE, OU 🗑 pour l effacer » — le
 //     Storno, lui, se releve, et c est celui-la qui se joue.
 //
 //  ⑤ ON N ADRESSE RIEN PAR SON RANG. Le Storno du Journal AJOUTE un mouvement
-//     de retour horodate maintenant (material/repository.js l.955-958) et le
-//     Journal se trie du plus recent au plus ancien
-//     (MaterialVerfolgung.jsx l.343) : tous les index glissent de +1 des le
-//     premier clic. Les lignes, les cartes et les retenues se retrouvent donc
-//     par une SIGNATURE stable de leur contenu, jamais par `[i]`.
+//     de retour horodate maintenant (chercher `ausgabeStornieren` dans
+//     material/repository.js) et le Journal se trie du plus recent au plus
+//     ancien (MaterialVerfolgung.jsx, le `sort` de la liste) : tous les index
+//     glissent de +1 des le premier clic. Les lignes, les cartes et les
+//     retenues se retrouvent donc par une SIGNATURE stable de leur contenu,
+//     jamais par `[i]`. LA SEULE TABLE A RANG FIXE EST LA MATRICE DES DROITS
+//     (`Object.keys(SCHREIB_BEREICHE).map(...)`), et meme la le rang ne suffit
+//     pas : `chefin-schreibrechte` relit le LIBELLE du domaine et celui de la
+//     case DANS LE MEME `evaluate` que le clic, parce qu une garantie tiree
+//     d un fichier de src/ n est pas une mesure d ecran.
 // ============================================================
 import { warten, schreibungenAbwarten } from "../_vt2609-kampagne.mjs";
 import { naviZu } from "../_a9-navi.mjs";
@@ -119,6 +184,130 @@ async function neuerToast(page, vorher, sekunden = 30) {
     return neu.length ? neu : null;
   }, sekunden, 400);
   return r.ok ? r.wert : [];
+}
+
+// ============================================================
+//  17.09.2026 — LA GUETTE DES TOASTS, ARMEE AVANT LE CLIC.
+//
+//  CE QUI ETAIT MESURE (second tour) : « PDF → muet · Excel → muet · CSV →
+//  muet », alors que le Verlauf du MEME geste passait de « 0+ » a « 1+ » pour
+//  `export_pdf`, `export_excel` ET `export_csv` — les trois fichiers etaient
+//  donc bien partis. Le silence etait celui de l INSTRUMENT : un toast `ok`
+//  vit 2600 ms (App.jsx l.2292, `TOAST_MS`), et la boucle d export interposait
+//  entre le clic et la lecture un `aufFaktWarten(frageDa, 4)` qui, lorsque
+//  AUCUNE boite ne s ouvre, tourne ses quatre secondes pleines. Le mot de la
+//  porte naissait et mourait dans cette attente-la.
+//
+//  On n interroge donc plus l ecran APRES coup : on pose une guette DANS la
+//  page avant le geste (MutationObserver + WeakSet, patron de
+//  `be/unterkunft-2.mjs` l.206 et `be/mitarbeiter-4.mjs`), et chaque toast est
+//  ramasse PAR ELEMENT des qu il parait, quelle que soit la duree de son
+//  sejour. `toastWache` rend une MARQUE (la longueur courante) : ce qui suit
+//  cette marque est la reponse du geste, et rien d autre.
+// ============================================================
+async function toastWache(page) {
+  try {
+    return await page.evaluate(() => {
+      if (window.__gf3ToastWache) return (window.__gf3Toasts || []).length;
+      window.__gf3Toasts = [];
+      window.__gf3ToastGesehen = new WeakSet();
+      const sammeln = () => {
+        for (const t of document.querySelectorAll('[data-testid="toast"]')) {
+          if (window.__gf3ToastGesehen.has(t)) continue;
+          const txt = String(t.innerText || "").replace(/\s+/g, " ").trim();
+          if (!txt) continue;
+          window.__gf3ToastGesehen.add(t);
+          window.__gf3Toasts.push({ typ: t.getAttribute("data-typ") || "", text: txt.slice(0, 240), zeit: Date.now() });
+        }
+      };
+      window.__gf3ToastWache = new MutationObserver(sammeln);
+      window.__gf3ToastWache.observe(document.body, { childList: true, subtree: true, characterData: true });
+      sammeln();
+      return window.__gf3Toasts.length;
+    });
+  } catch { return null; }
+}
+
+/** Ce que la guette a ramasse depuis `marke`. `null` = aucune guette armee
+ *  dans cette page (rechargement, navigation) : un silence lu ainsi est un
+ *  defaut d instrument, et le `grund` doit le dire. */
+async function toastsSeit(page, marke) {
+  try {
+    const r = await page.evaluate((m) => (window.__gf3Toasts ? window.__gf3Toasts.slice(m) : null), marke || 0);
+    return r;
+  } catch { return null; }
+}
+
+/** Un refus de porte : le composant passe `e.message` avec le type « err »
+ *  (« warn » pour un champ vide). Le TYPE est le seul fait qu aucune langue ne
+ *  traduit. */
+const istRefus = (t) => !!t && (t.typ === "err" || t.typ === "warn");
+
+/**
+ * LA REPONSE DE LA PORTE (lecon B du 17.09).
+ *
+ * Sous le balayage, huit profils ecrivent en meme temps et le magasin
+ * serialise par clef : une porte met UNE A TROIS MINUTES a rendre la main, et
+ * son toast ne parait qu a ce moment-la. On attend donc le premier toast ne
+ * apres `marke` ; s il ne vient pas, on regarde si la page ECRIT encore
+ * (`window.__josanInFlight`, pose par le lanceur) et on lui laisse le temps de
+ * retomber, puis `nachlauf` secondes de plus pour le mot qui suit la derniere
+ * ecriture.
+ *
+ * Rend { antwort, toasts, refus, stumm, nach_s, schreibungen, wache_fehlt }.
+ */
+async function antwortAbwarten(page, marke, { sekunden = 120, nachlauf = 20 } = {}) {
+  const t0 = Date.now();
+  let wacheFehlt = false;
+  const bisToast = async (s) => {
+    const fin = Date.now() + s * 1000;
+    for (;;) {
+      const l = await toastsSeit(page, marke);
+      if (l === null) { wacheFehlt = true; return []; }
+      if (l.length) return l;
+      if (Date.now() > fin) return l;
+      await warten(400);
+    }
+  };
+  let toasts = await bisToast(sekunden);
+  let schreibungen = null;
+  if (!toasts.length && !wacheFehlt) {
+    schreibungen = await schreibungenAbwarten(page, 180);
+    toasts = await bisToast(nachlauf);
+  }
+  const antwort = toasts[0] || null;
+  return { antwort, toasts, refus: istRefus(antwort) ? antwort.text : null, stumm: !antwort,
+    nach_s: Math.round((Date.now() - t0) / 1000), schreibungen, wache_fehlt: wacheFehlt };
+}
+
+/** Le mot d une reponse, pour un `grund` : l accuse cite, ou le silence NOMME
+ *  (un silence d instrument ne s impute jamais a l app). */
+const antwortWort = (a) => !a ? "la porte n a pas ete ecoutee"
+  : a.antwort ? `la porte a dit « ${a.antwort.text} » (${a.antwort.typ}, apres ${a.nach_s} s)`
+    : `la porte n a rien dit en ${a.nach_s} s`
+      + (a.wache_fehlt ? " · la guette des toasts n etait pas armee dans la page (defaut d INSTRUMENT, pas de l app)" : "")
+      + (a.schreibungen ? ` · ecritures en vol a la fin de l attente : ${a.schreibungen.ok ? "aucune" : `${a.schreibungen.inFlight} apres ${a.schreibungen.sekunden} s`}` : "");
+
+/**
+ * ATTENDRE QU UN BOUTON S ALLUME (lecon B, seconde face).
+ *
+ * `lesen(page)` rend `{ da, aus, label, titel }`. Une porte de cette maison
+ * eteint ses boutons pendant qu elle ecrit (`busy`) : les lire UNE fois,
+ * 400 ms apres avoir tape un motif, c est les lire pendant l ecriture
+ * precedente. On attend qu ils s allument, et un refus rend l ETAT LU, pas un
+ * « introuvable » qui ne dit rien.
+ */
+async function knopfAbwarten(page, lesen, sekunden = 120) {
+  const r = await aufFaktWarten(page, async (p) => {
+    const e = await lesen(p);
+    return e && e.da && !e.aus ? e : null;
+  }, sekunden, 700);
+  if (r.ok) return { ok: true, ...r.wert, gewartet_s: r.sekunden };
+  const jetzt = await lesen(page).catch(() => null);
+  return { ok: false, gewartet_s: r.sekunden, lu: jetzt,
+    grund: !jetzt || !jetzt.da
+      ? `le bouton attendu n est pas rendu apres ${r.sekunden} s`
+      : `le bouton « ${jetzt.label} » est reste ETEINT ${r.sekunden} s : ${jetzt.titel || "sans infobulle"}` };
 }
 
 /** La boite `frage()` de la maison est-elle ouverte ? */
@@ -228,6 +417,22 @@ async function frageJa(page, { eingabe = null, wortAusPlatzhalter = false, sekun
   return { ok: true, frage: box, felder, bestaetigt: clic.label, geschlossen: !!zu.ok };
 }
 
+/**
+ * FERMER une boite `frage()` restee ouverte, par son bouton « Abbrechen »
+ * (`.m-actions button` qui n est PAS le `btn-prim` — Bestaetigen.jsx rend
+ * l annulation en premier, en `btn-ghost`). Un « oui » donne a une boite qu on
+ * n a pas ouverte pose un fait qu on ne vise pas : c est la 10e forme du faux
+ * vert, en pire. Rend vrai quand une boite a ete fermee.
+ */
+const frageNein = (page) => page.evaluate(() => {
+  const box = document.querySelector(".frage-box");
+  if (!box) return false;
+  const b = [...box.querySelectorAll(".m-actions button")].find((x) => !x.classList.contains("btn-prim") && !x.disabled);
+  if (!b) return false;
+  b.click();
+  return true;
+});
+
 /** Atteindre un ecran par le menu lateral. Le verdict de `naviZu` compare des
  *  LIBELLES ; sous une autre langue ce verdict se trompe alors que le clic a
  *  reussi. On relit donc l entree active par son `data-view`, qu aucune langue
@@ -318,9 +523,25 @@ async function lohnReiter(page, index) {
   return r;
 }
 
-/** La section du Monatsabschluss, reperee par son PICTOGRAMME d etat :
- *  `.sec-n` vaut 🔒 quand le mois est clos, 📋 quand il est ouvert
- *  (MonatsAbschluss.jsx l.243). Aucune langue ne traduit cela. */
+/**
+ * La section du Monatsabschluss, reperee par son PICTOGRAMME d etat :
+ * `.sec-n` vaut 🔒 quand le mois est clos, 📋 quand il est ouvert
+ * (MonatsAbschluss.jsx l.243). Aucune langue ne traduit cela.
+ *
+ * 17.09.2026 — LA PORTE DE REOUVERTURE EST EN DEUX TEMPS, ET LE PREMIER TEMPS
+ * EFFACE LE SECOND. `MonatsAbschluss.jsx` l.419-421 ne rend le `linkbtn`
+ * « Monat wieder öffnen » QUE tant que `oeffnenOffen` est faux ; des qu on l a
+ * clique (l.422-434) il DISPARAIT et cede la place a la rangee du motif. Or
+ * cet etat est de la memoire de composant : il survit a un changement de mois
+ * (la barre change la PROP `monat`, elle ne remonte pas le panneau) et a une
+ * navigation qui ne quitte pas l ecran. Le second tour l a paye deux fois :
+ * `chefin-monat-schliessen` a laisse le panneau au second temps, et
+ * `chefin-monat-oeffnen`, qui ne cherchait que le `linkbtn`, a lu « clos mais
+ * sans Monat wieder öffnen » sur 2026-10 ET sur 2026-09 — deux mois qui
+ * l offraient pourtant. La lage dit donc les DEUX temps, et ce qui les nomme :
+ * `oeffnenKnopf` (premier temps) et `oeffnenFormular` (second temps, deja
+ * ouvert), plus l etat exact du bouton « Öffnen ».
+ */
 const abschlussLage = (page) => page.evaluate(() => {
   const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
   const sec = [...document.querySelectorAll(".sec")].find((s) => {
@@ -331,6 +552,8 @@ const abschlussLage = (page) => page.evaluate(() => {
   const ic = n(sec.querySelector(".sec-h > .sec-n").innerText);
   const zuKnopf = [...sec.querySelectorAll("button")].find((b) => n(b.innerText).startsWith("🔒") && !b.disabled);
   const link = [...sec.querySelectorAll("button.linkbtn")].filter((b) => !b.disabled);
+  const feld = sec.querySelector(".kf-beleg-row textarea");
+  const abKnopf = [...sec.querySelectorAll(".kf-beleg-row button")].find((b) => !b.classList.contains("linkbtn"));
   return {
     titel: n((sec.querySelector(".sec-t") || {}).innerText || ""),
     geschlossen: ic === "🔒",
@@ -338,8 +561,23 @@ const abschlussLage = (page) => page.evaluate(() => {
     text: n(sec.innerText).slice(0, 900),
     schliessbar: !!zuKnopf,
     schliessKnopf: zuKnopf ? n(zuKnopf.innerText) : null,
+    // Premier temps : le lien qui OUVRE le formulaire de reouverture.
     oeffnenKnopf: link.length ? n(link[0].innerText) : null,
-    formular: !!sec.querySelector(".kf-beleg-row textarea"),
+    // Second temps : le formulaire EST deja ouvert (le lien a disparu).
+    oeffnenFormular: !!feld,
+    oeffnenFeldText: feld ? String(feld.value || "") : null,
+    oeffnenAb: abKnopf ? { label: n(abKnopf.innerText), aus: !!abKnopf.disabled, titel: abKnopf.title || "" } : null,
+    // La porte de retour EXISTE des que l un des deux temps est la : c est le
+    // MEME `darfSchliessen` qui garde la cloture (l.310) et la reouverture
+    // (l.419). Un mois clos sans aucun des deux = ce profil n a pas le domaine.
+    rueckwegDa: !!(link.length || feld),
+    formular: !!feld,
+    // `ab.erzwungen` : « ⚠ Beim Schließen waren noch N Punkte offen » — c est
+    // la signature d une cloture FORCEE, celle que « 🔒 Trotzdem schließen »
+    // laisse. Lue sur le pictogramme, pas sur la phrase.
+    erzwungen: [...sec.querySelectorAll(".hint")].some((h) => n(h.innerText).startsWith("⚠") && !/→/.test(n(h.innerText))),
+    // Le filet pose avant une reouverture (« ↶ Stand vom … »).
+    sicherung: /↶/.test(n(sec.innerText)),
   };
 });
 
@@ -365,7 +603,8 @@ const abschlussKlick = (page, rolle) => page.evaluate((rolle) => {
 }, rolle);
 
 /** Le motif de la reouverture se tape dans le champ de la section (et non dans
- *  la boite) : `label` + `textarea` (MonatsAbschluss.jsx l.427-430). */
+ *  la boite) : le `label` et le `textarea` de la rangee `.kf-beleg-row`, que
+ *  MonatsAbschluss.jsx rend une fois `oeffnenOffen` vrai. */
 const abschlussGrundSetzen = (page, grund) => page.evaluate((g) => {
   const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
   const sec = [...document.querySelectorAll(".sec")].find((s) => {
@@ -385,6 +624,121 @@ const abschlussGrundSetzen = (page, grund) => page.evaluate((g) => {
 /** Le mot de passage des motifs de ce lot : il nomme le lauf, pour que le
  *  Verlauf du staging se relise sans deviner qui a ecrit quoi. */
 const MOTIF = (quoi) => `VT2609 · bloc BE (gf) — ${quoi}`;
+/** La MARQUE seule, celle qu on cherche a l ecran pour reconnaitre un depot de
+ *  ce lot pose au tour precedent (lecon E du 17.09). */
+const MARKE = "VT2609 · bloc BE (gf)";
+
+// ============================================================
+//  LA REOUVERTURE D UN MOIS, EN DEUX TEMPS, ET SANS PRESSER LA PORTE.
+//
+//  CE QUI ETAIT MESURE (second tour, `chefin-monat-schliessen`) : le mois
+//  2026-10 a ete ferme, relu 🔒 en 2 secondes… et le bouton « Öffnen » du
+//  formulaire de reouverture a ete lu ETEINT, puis le geste a rendu FAIL en
+//  laissant le mois CLOS. Le `lu` porte la preuve de la cause :
+//  `toasts: []` — la porte de cloture n avait PAS ENCORE REPONDU. Le 🔒 lu en
+//  2 s venait d un rafraichissement de `useQuery(["abschluss", monat])`, pas
+//  du retour de `abschlussRepository.schliessen` ; pendant ce temps
+//  `MonatsAbschluss` tenait encore `busy = true` (l.186 → l.199), et le bouton
+//  « Öffnen » est `disabled={busy || !grund.trim()}` (l.432). La recette
+//  mesurait l EFFET avant la REPONSE, et demandait le geste suivant a un
+//  panneau qui ecrivait encore. C est mot pour mot la lecon B.
+//
+//  Les trois temps sont donc separes et chacun ATTEND ce qu il doit attendre :
+//  ① le formulaire parait (jusqu a 40 s : la section peut se remonter) ;
+//  ② le motif est pose, et on attend que le bouton S ALLUME (jusqu a 180 s :
+//     c est la duree d une ecriture sous le balayage) ;
+//  ③ la boite est confirmee, et le 📋 se relit APRES la reponse de la porte.
+// ============================================================
+
+/** ① Le formulaire de reouverture est-il la ? Sinon, on clique le lien, et on
+ *  l attend. Rend { ok, wie, lage, grund }. */
+async function abschlussFormularOeffnen(page, sekunden = 40) {
+  let lage = await abschlussLage(page);
+  if (!lage) return { ok: false, grund: "la section Monatsabschluss n est pas rendue sur cet ecran" };
+  if (lage.oeffnenFormular) return { ok: true, wie: "deja ouvert (second temps laisse par un geste precedent)", lage };
+  if (!lage.oeffnenKnopf) {
+    return { ok: false, lage,
+      grund: "le panneau clos n offre NI le lien « Monat wieder öffnen » NI le formulaire deja ouvert : "
+        + "le domaine « abschluss » ne porte pas ce profil (src/lib/roles.js, la ligne qui commence par `abschluss: { label:` — master, chefin, lohn au standard)" };
+  }
+  const c = await abschlussKlick(page, "oeffnen");
+  if (!c.ok) return { ok: false, lage, grund: c.grund };
+  const da = await aufFaktWarten(page, async (p) => {
+    const l = await abschlussLage(p);
+    return l && l.oeffnenFormular ? l : null;
+  }, sekunden, 700);
+  if (!da.ok) {
+    return { ok: false, lage: await abschlussLage(page), knopf: c.label,
+      grund: `« ${c.label} » a ete clique, mais le formulaire de motif (.kf-beleg-row textarea) n a pas paru en ${da.sekunden} s` };
+  }
+  return { ok: true, wie: `lien « ${c.label} » clique`, lage: da.wert };
+}
+
+/**
+ * ②③ Le motif, l attente de l allumage, la boite, puis le 📋 relu.
+ *
+ * 23.09.2026 — `ungewiss` : LE TROISIEME ETAT, ET IL N EXISTAIT PAS.
+ *
+ * Cette fonction rendait `{ ok: false }` pour DEUX choses qui n ont rien a
+ * voir : « la porte n a rien pris » (clic mort, boite non confirmee, refus
+ * cite) et « la boite a ete confirmee mais le pictogramme ne s est pas relu ».
+ * Le premier cas laisse le monde INTACT ; le second ne dit RIEN du monde — la
+ * porte a peut-etre ecrit. Les appelants lisaient les deux comme le premier et
+ * inscrivaient `wiederhergestellt: true` sur un monde dont ils ne savaient
+ * rien : c est le mensonge de la lecon H, sous une forme nouvelle. Le drapeau
+ * `ungewiss` le dit, et l appelant doit RELIRE le panneau avant de conclure.
+ */
+async function abschlussOeffnenAusfuehren(page, grund, { sekunden = 180 } = {}) {
+  if (!(await abschlussGrundSetzen(page, grund))) {
+    return { ok: false, ungewiss: false, grund: "le champ de motif de la reouverture a disparu entre l ouverture du formulaire et la frappe" };
+  }
+  // ON ATTEND QUE LE BOUTON S ALLUME. `disabled={busy || !grund.trim()}` : un
+  // bouton eteint dit soit « j ecris encore », soit « je n ai pas vu ton
+  // motif ». Les deux se distinguent par le TEXTE que le champ porte.
+  const bereit = await knopfAbwarten(page, async (p) => {
+    const l = await abschlussLage(p);
+    return l && l.oeffnenAb ? { da: true, aus: l.oeffnenAb.aus, label: l.oeffnenAb.label,
+      titel: `${l.oeffnenAb.titel || "sans infobulle"} · motif lu dans le champ : « ${String(l.oeffnenFeldText || "").slice(0, 60)} »` } : { da: false };
+  }, sekunden);
+  if (!bereit.ok) return { ok: false, ungewiss: false, grund: bereit.grund, gewartet_s: bereit.gewartet_s, lu: bereit.lu };
+
+  const marke = await toastWache(page);
+  const c = await abschlussKlick(page, "oeffnenAb");
+  if (!c.ok) return { ok: false, ungewiss: false, grund: c.grund };
+  const f = await frageJa(page, {});
+  if (!f.ok) return { ok: false, ungewiss: false, frage: f.frage, grund: `la question « Monat wieder öffnen » n a pas pu etre confirmee : ${f.grund}` };
+
+  const antwort = await antwortAbwarten(page, marke);
+  // Un refus CITE mot pour mot est un fait : la porte a rendu la main sans
+  // ecrire. C est le seul silence-qui-n en-est-pas-un que l on peut trancher.
+  if (antwort.refus) return { ok: false, ungewiss: false, antwort, grund: `la porte a refuse la reouverture : « ${antwort.refus} »` };
+  const offen = await aufFaktWarten(page, async (p) => {
+    const l = await abschlussLage(p);
+    return l && !l.geschlossen ? l : null;
+  }, 120, 1500);
+  // La boite est partie et rien ne l a refusee : si le 📋 ne se relit pas,
+  // l etat du mois est INCONNU, pas « inchange ».
+  return { ok: !!offen.ok, ungewiss: !offen.ok, lage: offen.wert, antwort, knopf: c.label, gewartet_s: offen.sekunden,
+    grund: offen.ok ? null : `le panneau porte toujours 🔒 apres ${offen.sekunden} s · ${antwortWort(antwort)}` };
+}
+
+/*
+ *  23.09.2026 — `abschlussSchliessenAusfuehren` A ETE RETIREE DE CE FICHIER.
+ *
+ *  Elle cliquait le bouton 🔒, confirmait la boite (le mot « SCHLIESSEN » lu
+ *  dans le champ) et attendait le cadenas. Aucune ancre de ce lot n a plus le
+ *  droit de fermer un mois : fermer fait archiver « endgueltig » le livre du
+ *  mois de chaque Abteilung (`dokumentationRepository.monatArchivieren`) et
+ *  sonner deux cloches, que la reouverture ne defait pas ; et refermer un
+ *  mois deja clos remplacerait sa photo par les chiffres du jour, effacerait
+ *  sa `notiz` et perdrait son drapeau `erzwungen`. Voir le motif de
+ *  `chefin-monat-schliessen`, points (a) (b) (c).
+ *
+ *  Le role « zu » de `abschlussKlick` n a donc plus aucun appelant : on le
+ *  laisse la parce qu il sert de DOCUMENTATION du bouton, jamais de geste.
+ *  On ne garde pas l outil de cloture lui-meme : un outil dormant dans une
+ *  recette que le conducteur rejoue finit par etre rebranche.
+ */
 
 // ============================================================
 //  LE LOHN-MONAT : LIRE UNE LIGNE, SES DEUX PORTES DE FREIGABE, ET CHOISIR
@@ -418,23 +772,24 @@ const lohnZeilen = (page) => page.evaluate(() => {
   });
 });
 
-/** Clique, sur la ligne de l homme NOMME (jamais sur un rang), le bouton de la
- *  cellule d action : `frei` = liberer (btn-prim), `zurueck` = reprendre
- *  (btn-ghost). */
-const lohnZeileKlick = (page, name, rolle) => page.evaluate(({ name, rolle }) => {
-  const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-  const trs = [...document.querySelectorAll("tr.lm-row")].filter((tr) => {
-    const td = tr.querySelector("td");
-    return n((td || {}).innerText || "").split("\n")[0] === name;
-  });
-  if (!trs.length) return { ok: false, grund: `aucune ligne « ${name} » dans le tableau du mois` };
-  if (trs.length > 1) return { ok: false, grund: `${trs.length} lignes portent le nom « ${name} » : la cible ne se designe pas sans ambiguite` };
-  const akt = trs[0].querySelector("td.lohn-zeile-akt");
-  const b = akt ? akt.querySelector(rolle === "frei" ? "button.btn-prim.sm" : "button.btn-ghost.sm") : null;
-  if (!b || b.disabled) return { ok: false, grund: `la ligne « ${name} » n offre pas le bouton « ${rolle} »` };
-  b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
-  return { ok: true, label: n(b.innerText) };
-}, { name, rolle });
+/*
+ *  23.09.2026 — `lohnZeileKlick` A ETE RETIREE DE CE FICHIER.
+ *
+ *  Elle cliquait, sur la ligne de l homme NOMME (jamais sur un rang), l un des
+ *  deux boutons de `td.lohn-zeile-akt` : `button.btn-prim.sm` pour liberer la
+ *  paie, `button.btn-ghost.sm` pour reprendre la Freigabe. Ses deux seuls
+ *  appelants, `chefin-lohn-freigeben` et `chefin-lohn-freigabe-zurueck`, ne
+ *  jouent plus leur geste : aucune ligne du Lohn-Monat ne distingue a l ecran
+ *  une paie JAMAIS liberee d une paie dont la campagne a deja REPRIS la
+ *  Freigabe, et liberer l une ou l autre ECRASE `freigegebenVon` /
+ *  `freigabeTs`, puis `freigabeZurueckVon` / `freigabeZurueckTs` /
+ *  `freigabeZurueckGrund` (voir les motifs des deux ancres, points (a) (b) (c)).
+ *
+ *  On ne garde pas l outil : comme pour `abschlussSchliessenAusfuehren` plus
+ *  haut, un outil d ecriture dormant dans une recette que le conducteur
+ *  rejoue finit par etre rebranche. Les deux selecteurs restent DITS ici, ce
+ *  qui suffit a documenter la porte sans offrir le geste.
+ */
 
 /** La barre du Lohn-Monat : les quatre boutons d export, dans l ordre du JSX
  *  (LohnBereich.jsx l.866-869 : PDF, Excel, CSV, DATEV — le `.mp` du selecteur
@@ -453,10 +808,84 @@ const exportLeiste = (page) => page.evaluate(() => {
 /** L ordre des quatre exports, et la clef que chacun laisse au Verlauf
  *  (`exportSpur`, LohnBereich.jsx l.219 → `logEreignis({aktion: "export_…"})`). */
 const EXPORT_ART = ["pdf", "excel", "csv", "datev"];
+
+// ============================================================
+//  17.09.2026 — LE FICHIER SE PROUVE PAR LE FICHIER, PAS PAR UN MOT.
+//
+//  Les quatre portes finissent toutes par un telechargement de navigateur :
+//  `ladeCsv` (LohnBereich.jsx l.148-154) et `ladeBlob` (lib/export/excel.js
+//  l.53-58) fabriquent un `Blob`, passent par `URL.createObjectURL` et posent
+//  une ancre `download` qu elles cliquent ; `doc.save()` de jsPDF fait de meme
+//  sous le capot. On CROCHETE donc `URL.createObjectURL` pour retenir l OBJET
+//  sous son URL, et `HTMLAnchorElement.prototype.click` pour lire le nom, le
+//  type et la taille SANS rien ecrire sur la machine du banc.
+//
+//  ON NE RELIT PAS L URL PAR `fetch`. La politique de la maison
+//  (public/_headers l.50) n autorise en `connect-src` que 'self', Supabase,
+//  Nominatim, Photon et OSRM : `fetch("blob:…")` est refuse par le navigateur
+//  avant tout reseau — c est le n°441 de la Vorschau, et la lecon de
+//  « mitarbeiter-wecker » (be/mitarbeiter-2.mjs l.600-620). On garde l objet.
+//
+//  CE CROCHET EST UNE TROISIEME LECTURE, pas la seule : un fichier peut naitre
+//  et la maison n en rien savoir (le Verlauf est l autre lecture). Les trois
+//  se disent dans `lu`, et le verdict les croise.
+// ============================================================
+const dateiWacheArmen = (page) => page.evaluate(() => {
+  window.__gf3Dateien = [];
+  window.__gf3Blobs = {};
+  if (!URL.__gf3OrigCreate) {
+    URL.__gf3OrigCreate = URL.createObjectURL;
+    URL.createObjectURL = function (obj) {
+      const href = URL.__gf3OrigCreate.call(URL, obj);
+      try { if (obj instanceof Blob) window.__gf3Blobs[href] = obj; } catch { /* un MediaSource n est pas un Blob */ }
+      return href;
+    };
+  }
+  const proto = HTMLAnchorElement.prototype;
+  if (!proto.__gf3OrigClick) {
+    proto.__gf3OrigClick = proto.click;
+    proto.click = function () {
+      const href = String(this.href || "");
+      if (this.download && href.startsWith("blob:")) {
+        const blob = (window.__gf3Blobs || {})[href] || null;
+        window.__gf3Dateien.push({
+          nom: String(this.download || ""), typ: blob ? String(blob.type || "") : null,
+          taille: blob ? blob.size : null, zeit: Date.now(),
+          leseFehler: blob ? null : "l URL blob: de l ancre n est passee par aucun URL.createObjectURL vu par la sonde",
+        });
+        return undefined;   // rien n est ecrit sur la machine du banc
+      }
+      return proto.__gf3OrigClick.call(this);
+    };
+  }
+  return window.__gf3Dateien.length;
+});
+
+/** Les fichiers proposes depuis `marke`. Les deux crochets sont RETIRES quel
+ *  que soit le chemin de sortie : une porte laissee armee retiendrait les
+ *  Blobs de tout le reste du lauf. */
+const dateienSeit = (page, marke) => page.evaluate((m) => (window.__gf3Dateien ? window.__gf3Dateien.slice(m) : null), marke || 0);
+const dateiWacheLoesen = (page) => page.evaluate(() => {
+  const proto = HTMLAnchorElement.prototype;
+  if (proto.__gf3OrigClick) { proto.click = proto.__gf3OrigClick; delete proto.__gf3OrigClick; }
+  if (URL.__gf3OrigCreate) { URL.createObjectURL = URL.__gf3OrigCreate; delete URL.__gf3OrigCreate; }
+  try { delete window.__gf3Blobs; } catch { window.__gf3Blobs = null; }
+}).catch(() => {});
+
+/** L extension et le type MIME que chaque porte promet (LohnBereich.jsx
+ *  l.148 « text/csv », lib/export/excel.js l.54 le type OOXML, jsPDF
+ *  « application/pdf »). Le NOM est un fait d ecran : il se juge. */
+const EXPORT_DATEI = {
+  pdf: { endung: /\.pdf$/i, typ: /pdf/i },
+  excel: { endung: /\.xlsx$/i, typ: /spreadsheetml|octet-stream/i },
+  csv: { endung: /\.csv$/i, typ: /csv|text\/plain/i },
+  datev: { endung: /\.csv$/i, typ: /csv|text\/plain/i },
+};
 /** Les deux seuls dont le TOAST prouve encore le depart : `csv` et `datev`
  *  n ont aucun `try/catch` — leur phrase ne parait qu apres `ladeCsv` et
  *  `exportSpur`. Le PDF et l Excel, eux, attrapent leur echec et le disent
- *  dans un toast NEUTRE (`toast(tt("Export fehlgeschlagen"))`, l.758 et l.785,
+ *  dans un toast NEUTRE (`toast(tt("Export fehlgeschlagen"))` dans le `catch`
+ *  de `const pdf = async () =>` et dans celui de `const excel = async () =>`,
  *  sans second argument, donc `data-typ="ok"`) : leur toast ne prouve rien. */
 const TOAST_BEWEIST = new Set(["csv", "datev"]);
 
@@ -479,13 +908,27 @@ async function lohnMonatOeffnen(page, o, cle) {
   return { ok: true, reiter: reiter.label, mois };
 }
 
-/** Tout ce qu un mois de paie dit de lui-meme, sur son ecran. */
+/**
+ * Tout ce qu un mois de paie dit de lui-meme, sur son ecran.
+ *
+ * 17.09.2026 — LE PANNEAU ARRIVE APRES LE MOIS. Changer de mois change la
+ * PROP `monat`, donc la clef de `useQuery(["abschluss", monat])`
+ * (MonatsAbschluss.jsx l.121-127) : sur un mois jamais visite il n y a pas de
+ * cache, `q.isLoading` est vrai et le composant rend `null` (l.238). Lu dans
+ * la seconde qui suit le pas de la barre, un mois parfaitement normal se lit
+ * « aucun panneau MonatsAbschluss » — et `lohnMonatSuchen` marque le mois
+ * comme VU, donc ne le regarde plus jamais. On lui laisse donc un second
+ * regard, et `abschluss_spaet` dit qu il a fallu le prendre.
+ */
 async function monatsStand(page) {
   const lage = await monatsLage(page);
+  let abschluss = await abschlussLage(page);
+  let spaet = false;
+  if (!abschluss) { await warten(1800); abschluss = await abschlussLage(page); spaet = !!abschluss; }
   return {
     monat: lage.schluessel, label: lage.text,
     zeilen: await lohnZeilen(page),
-    abschluss: await abschlussLage(page),
+    abschluss, abschluss_spaet: spaet,
     leiste: await exportLeiste(page),
   };
 }
@@ -543,6 +986,36 @@ const besuchtText = (besucht) => (besucht || []).length
   : "aucun mois lisible dans la barre";
 
 // ============================================================
+//  17.09.2026 — AVANT DE POSER UN FAIT QU IL FAUDRA DEFAIRE, ON VERIFIE QUE
+//  LA PORTE DE RETOUR N EST PAS FERMEE PAR LE MOIS.
+//
+//  CE QUI ETAIT MESURE (second tour, `chefin-material-admin`) : le Storno a
+//  ete pose sur l Ausgabe « VT2609 ATWS-Set · 07.10.2026 10:08 », relu, et n a
+//  JAMAIS pu etre leve — le materiel est reste compte au Lager alors qu il est
+//  sur la Baustelle. La cause est une ASYMETRIE de l application, et elle est
+//  nommable : dans `material/repository.js`, `stornoAufheben` est garde par
+//  `monatSperrePruefen(alt.storniertTs || alt.ts, "Storno aufheben")`, tandis
+//  que `ausgabeStornieren` n a AUCUN garde de mois. Un Storno pose
+//  pendant un mois clos est donc un Storno SANS RETOUR. Et le mois etait clos
+//  par le geste precedent DU MEME LOT (`chefin-monat-schliessen`).
+//
+//  Cette sonde va donc LIRE l etat du mois de l horloge sur l ecran qui le
+//  porte, et le geste refuse de poser quoi que ce soit quand il est clos.
+//  Elle ne touche a rien : elle navigue, elle lit, elle revient.
+// ============================================================
+async function monatZustandLesen(page, o, cle) {
+  const auf = await lohnMonatOeffnen(page, o, cle);
+  if (!auf.ok) return { ok: false, monat: cle, grund: auf.grund };
+  const l = await aufFaktWarten(page, abschlussLage, 40, 900);
+  if (!l.ok) {
+    return { ok: false, monat: cle,
+      grund: `le panneau MONATSABSCHLUSS de ${cle} n est pas rendu en ${l.sekunden} s (mois en lecture seule, ou chargement)` };
+  }
+  return { ok: true, monat: cle, geschlossen: !!l.wert.geschlossen, chip: l.wert.chip,
+    rueckwegDa: !!l.wert.rueckwegDa, erzwungen: !!l.wert.erzwungen };
+}
+
+// ============================================================
 //  LE VERLAUF COMME SECONDE LECTURE — pour ce qui QUITTE la maison.
 //
 //  `verlaufSuchen` (lib/konsequenzen.js l.191-196) cherche le texte dans
@@ -573,22 +1046,44 @@ async function verlaufZaehlen(page, o, schluessel) {
       const n = (x) => String(x || "").replace(/\s+/g, " ").trim();
       const b = document.querySelector(".vlf-zahl b");
       const txt = b ? n(b.innerText) : "";
-      // « 500+ » : la fenetre vive est pleine, le compte n est qu un plancher.
-      const genau = /^\d+$/.test(txt) ? Number(txt) : null;
-      return { genau, gezeigt: txt, zeilen: document.querySelectorAll(".vlf-liste .vlf-e").length };
+      // ------------------------------------------------------------
+      //  17.09.2026 — « 0+ » N EST PAS UNE ABSENCE DE COMPTE.
+      //
+      //  `eintraegeAnzeige(gefiltert.length, voll && !mitArchiv)`
+      //  (VerlaufView.jsx l.495) rend le nombre d entrees RETENUES PAR LE
+      //  FILTRE, suivi d un « + » quand la FENETRE VIVE est pleine. Le chiffre
+      //  devant le « + » est donc exact pour le filtre ; le « + » ne dit que
+      //  « il peut y avoir plus loin, hors fenetre ». Le second tour lisait
+      //  `/^\d+$/` et rejetait « 0+ » comme « compte non exact » : le geste
+      //  d export est passe de « 0+ » a « 1+ » pour PDF, Excel et CSV — la
+      //  preuve etait la, et elle a ete jetee. On garde le PLANCHER et le
+      //  drapeau, et une HAUSSE du plancher prouve une ligne neuve (la ligne
+      //  neuve est la plus recente : elle est toujours dans la fenetre vive).
+      // ------------------------------------------------------------
+      const m = /^(\d+)(\+?)$/.exec(txt);
+      return { boden: m ? Number(m[1]) : null, voll: !!(m && m[2]), genau: m && !m[2] ? Number(m[1]) : null,
+        gezeigt: txt, zeilen: document.querySelectorAll(".vlf-liste .vlf-e").length };
     });
   }
   return { ok: true, zahl };
 }
 
-/** Le delta d une clef entre deux comptes du Verlauf. Rend `null` quand l un
- *  des deux comptes n est pas EXACT (fenetre pleine) : on ne conclut pas
- *  d un plancher. */
+/**
+ * Le delta d une clef entre deux comptes du Verlauf.
+ *
+ * On compare les PLANCHERS. Un plancher qui MONTE prouve au moins une ligne
+ * neuve : elle est la plus recente, donc toujours dans la fenetre vive, donc
+ * toujours comptee. Un plancher qui ne bouge pas ne prouve rien dans un sens
+ * ni dans l autre quand la fenetre est pleine — on le dit, on ne l invente
+ * pas. Rend { delta, sicher } : `sicher` est vrai quand la lecture tranche.
+ */
 function spurDelta(vorher, nachher, key) {
   const a = vorher && vorher[key], b = nachher && nachher[key];
-  if (!a || !b) return null;
-  if (a.genau != null && b.genau != null) return b.genau - a.genau;
-  return null;
+  if (!a || !b || a.boden == null || b.boden == null) return { delta: null, sicher: false };
+  const d = b.boden - a.boden;
+  if (d > 0) return { delta: d, sicher: true };                       // une ligne de plus : certain
+  if (!a.voll && !b.voll) return { delta: d, sicher: true };          // deux comptes entiers : certain
+  return { delta: d, sicher: false };                                 // plancher fige, fenetre pleine
 }
 
 // ============================================================
@@ -601,20 +1096,24 @@ export const GESTE = {
   //  S47 · Durchführung › corriger le constat d une Schicht
   //
   //  La fiche : « Écran Durchführung → ligne de la Schicht → constat
-  //  positif/négatif. » CORRIGER, c est revenir sur un constat deja tranche.
-  //  On prend donc une Schicht deja constatee « durchgeführt », on RETIRE le
-  //  constat (« ↩ Feststellung zurücknehmen », motif obligatoire — la paie de
-  //  cette Schicht redevient indecise), on relit que le jeton est retombe au
-  //  gris, puis on REPOSE le constat et on relit le jeton vert.
+  //  positif/négatif. » CORRIGER, c est revenir sur un constat deja tranche —
+  //  et la porte qui le fait est « ↩ Feststellung zurücknehmen », motif
+  //  obligatoire. Ce lot la joue SUR SON PROPRE CONSTAT : il prend une Schicht
+  //  ENCORE VIERGE (jeton « .kf-chip slate »), POSE le constat
+  //  « ✓ Durchgeführt », relit le jeton vert, puis le RETIRE et relit le
+  //  retour au gris. Le retrait SUPPRIME la fiche : l objet revient a l etat
+  //  exact ou il etait. L ordre inverse — retirer le constat d un homme de la
+  //  campagne puis le reposer — a ete abandonne le 23.09 : voir le bloc
+  //  « L ORDRE EST INVERSE » dans le corps de l ancre.
   //
-  //  LE FILTRE D ABORD, SINON LA CIBLE N EXISTE PAS. `DurchfuehrungBoard.jsx`
+  //  LE FILTRE D ABORD, SINON LE TEMOIN N EXISTE PAS. `DurchfuehrungBoard.jsx`
   //  ouvre l ecran sur `useState("offen")` (l.69) et ne rend alors que les
-  //  Schichten `offen`, dont le jeton vaut `.kf-chip slate` (logic.js l.41) :
-  //  AUCUNE carte verte dans le DOM, jamais. On bascule donc le filtre sur
-  //  « Alle » et on VERIFIE que le `.on` a change de bouton avant de lire.
+  //  Schichten `offen` : la cible y serait, mais AUCUNE carte deja constatee,
+  //  donc aucun « ↩ » a constater avant de poser. On bascule donc le filtre
+  //  sur « Alle » et on VERIFIE que le `.on` a change de bouton avant de lire.
   //  Le filtre choisi est dans `lu`.
   //
-  //  LE REPOS DU CONSTAT VISE LE BOUTON DU FORMULAIRE. Sur un mois clos, le
+  //  LA POSE DU CONSTAT VISE LE BOUTON DU FORMULAIRE. Sur un mois clos, le
   //  premier « ✓ Durchgeführt 🔒 » n ecrit rien : il BASCULE le formulaire de
   //  correction (l.520-525). Le bouton qui enregistre est
   //  `.kf-lt-form .kf-lt-akt button.bst-ok` — chercher « ✓ » dans la carte
@@ -708,19 +1207,105 @@ export const GESTE = {
         grund: `l ecran Durchführung ne rend aucune carte de Schicht (.kf-item) dans la liste « ${filterGewaehlt || "?"} » : aucune Schicht de la semaine affichee n est terminee, il n y a pas de constat a corriger` };
     }
 
-    // Une carte deja constatee « durchgeführt » (jeton .kf-chip green) et qui
-    // offre la reprise. C est la SEULE qui permette de corriger sans detruire.
-    // Et sa signature doit etre UNIQUE : deux cartes identiques ne se
-    // distinguent pas apres le premier clic.
-    const kandidaten = vorher.filter((z) => /(^|\s)green(\s|$)/.test(z.chipKlasse) && z.hatZurueck);
-    const ziel = kandidaten.find((z) => vorher.filter((x) => x.sig === z.sig).length === 1);
+    // ------------------------------------------------------------
+    //  23.09.2026 — L ORDRE EST INVERSE : ON POSE, PUIS ON RETIRE.
+    //
+    //  CE QUE CE GESTE FAISAIT ENCORE CE MATIN : il prenait une Schicht DEJA
+    //  constatee « durchgeführt » PAR LA CAMPAGNE, retirait son constat, puis
+    //  le REPOSAIT « pour remettre en etat ». Ce n etait pas un retour.
+    //   · LE RETRAIT clique « ↩ Feststellung zurücknehmen » →
+    //     `DurchfuehrungBoard.jsx#feststellungZuruecknehmen` → `setze(z, "offen")`
+    //     → `durchfuehrung/repository.js#setzen`, branche
+    //     `if (status === "offen") { delete schichten[schichtKey]; }` : la FICHE
+    //     ENTIERE du constat est SUPPRIMEE — `st`, `ts`, `akteur`, `grundId`,
+    //     `notiz`, `maId` et les champs de `herkunftFelder` — et
+    //     `ziehOkGlockeZurueck(tag, schichtKey)` retire du meme coup la cloche
+    //     « Schicht erfasst » que l homme avait recue.
+    //   · LE REPOSE clique « ✓ Durchgeführt » → branche
+    //     `else if (status === "durchgefuehrt")`, qui ECRIT DU NEUF :
+    //     `ts: new Date().toISOString()`, `akteur: akteur || "Einsatzplanung"` —
+    //     donc le compte de la sonde, que `setze` passe depuis `drole` —,
+    //     `grundId: ""`, `notiz: clean(notiz) || ""` et
+    //     `...herkunftFelder(akteur, ts)`.
+    //   · ET L ECRAN LE MONTRE : `DurchfuehrungBoard.jsx` rend la ligne
+    //     « Erfasst von <qui> · <quand> » sous
+    //     `z.status === "durchgefuehrt" && herkunftText(z)`. La ligne
+    //     « Erfasst von <un homme de la campagne> · <sa date> » serait devenue
+    //     « Erfasst von Geschäftsführung · <aujourd hui> ». La memoire du
+    //     constat ne serait pas revenue : elle aurait ete REMPLACEE.
+    //
+    //  L ISSUE EXISTE, ET C EST LA MEME PORTE DANS L AUTRE SENS. Une Schicht
+    //  ENCORE SANS CONSTAT (jeton « .kf-chip slate », `DURCH_META.offen`) n a
+    //  AUCUNE fiche dans `state:durchfuehrung`. Ce lot lui en POSE une, la
+    //  relit, puis la RETIRE par « ↩ Feststellung zurücknehmen » : la branche
+    //  `offen` SUPPRIME la fiche, donc l objet revient a l etat exact ou il
+    //  etait — rien. La cloche « Schicht erfasst » posee au passage repart par
+    //  `ziehOkGlockeZurueck` sur le meme chemin (`status !== "durchgefuehrt"
+    //  && vorherSt === "durchgefuehrt"`). L objet vise est FABRIQUE PAR CE
+    //  LOT, comme la regle l exige, et aucun constat de la campagne n est
+    //  touche. La fonction de la fiche — « corriger le constat d une
+    //  Schicht » — est jouee entiere : les deux portes, dans l ordre qui rend.
+    //
+    //  ET ON NE POSE TOUJOURS AUCUN « nicht durchgeführt » : ce constat-la
+    //  RETIRE la paie de la journee, sa cloche est `kritisch`, il pose une
+    //  penalite de note, il fait tomber le conducteur de la Fahrgemeinschaft
+    //  du lendemain — et son retrait ne defait pas tout cela (§7.10).
+    //
+    //  CE QUI RESTE, ET QUE `lu` DIT : les deux lignes de Verlauf de
+    //  l aller-retour (`logEreignis`, journal en ajout seul), et le `ts` du
+    //  dossier de semaine `S[dwKey(tag, name)]` que `setzen` rafraichit a
+    //  chaque ecriture. Ce `ts`-la n est lu par personne : `woche.js
+    //  #durchfuehrungStatus` ne lit que `w.schichten[k].st`, et le livre
+    //  « Durchführung je Schicht » de la Dokumentation trie sur le `ts` de
+    //  CHAQUE constat (`schichtenFlach`), pas sur celui du dossier. On prefere
+    //  malgre tout un homme qui porte deja un constat dans la meme liste : son
+    //  dossier de semaine existe alors, et l aller-retour ne cree aucune clef.
+    // ------------------------------------------------------------
+    const ohneBefund = vorher.filter((z) => /(^|\s)slate(\s|$)/.test(z.chipKlasse)
+      && z.hatDurch && !z.hatZurueck);
+    const eindeutig = ohneBefund.filter((z) => vorher.filter((x) => x.sig === z.sig).length === 1);
+    const imDossier = (z) => vorher.some((x) => x.name === z.name && x.sig !== z.sig
+      && !/(^|\s)slate(\s|$)/.test(x.chipKlasse));
+    const ziel = eindeutig.find(imDossier) || eindeutig[0] || null;
     if (!ziel) {
+      const befundet = vorher.filter((z) => !/(^|\s)slate(\s|$)/.test(z.chipKlasse));
       return { statut: "BLOCKED",
-        lu: { filter: filterGewaehlt, posten: vorher.slice(0, 12), gruene: kandidaten.length },
-        grund: kandidaten.length
-          ? `les ${kandidaten.length} carte(s) constatees « durchgeführt » portent toutes une signature (nom + jour + chantier) partagee par une autre carte : la cible ne se retrouverait pas apres le clic`
-          : `aucune carte de la liste « ${filterGewaehlt || "?"} » ne porte a la fois le jeton « .kf-chip green » (constat positif) et le bouton « ↩ » (Feststellung zurücknehmen) : il n y a pas de constat deja tranche a corriger sans poser un « nicht durchgeführt », ce que ce lot s interdit (§7.10)` };
+        lu: { filter: filterGewaehlt, posten: vorher.slice(0, 12),
+          ohne_befund: ohneBefund.length, mit_befund: befundet.length, nichts_angefasst: true },
+        grund: ohneBefund.length
+          ? `les ${ohneBefund.length} carte(s) ENCORE SANS CONSTAT portent toutes une signature (nom + jour + heure + chantier) partagee par une autre carte : la cible ne se retrouverait pas apres le premier clic`
+          : `aucune carte de la liste « ${filterGewaehlt || "?"} » ne porte le jeton « .kf-chip slate » (statut « offen », DURCH_META.offen) avec un « ✓ » actif et sans « ↩ » : il n y a aucune Schicht vierge sur laquelle ce lot puisse poser SON PROPRE constat pour le retirer ensuite. `
+            + `Les ${befundet.length} carte(s) deja constatees appartiennent a la campagne et ne sont PAS touchees : retirer leur constat puis le reposer ecrirait un « ts » du jour, un « akteur » qui est la sonde et des « herkunftFelder » neufs (durchfuehrung/repository.js#setzen, la branche « else if » du statut « durchgefuehrt »), et l ecran dirait desormais « Erfasst von Geschäftsführung ». RIEN N A ETE TOUCHE.` };
     }
+
+    // ------------------------------------------------------------
+    //  LA PORTE DE RETRAIT SE CONSTATE AVANT DE POSER (regle 2).
+    //
+    //  Le « ↩ Feststellung zurücknehmen » N EXISTE PAS sur la carte visee tant
+    //  qu elle est vierge : `DurchfuehrungBoard.jsx` ne le rend que sous
+    //  `z.status !== "offen"`, dans la rangee `.kf-lt-akt` qui suit le garde
+    //  `{darf &&`. On le lit donc la ou il existe — sur une AUTRE carte de la
+    //  meme liste, deja constatee, dont le « ↩ » est rendu ET actif. A defaut,
+    //  la carte visee le prouve elle-meme : son « ✓ » ACTIF vit sous le MEME
+    //  garde `{darf &&` avec la condition COMPLEMENTAIRE
+    //  (`z.status !== "durchgefuehrt"` contre `z.status !== "offen"`), donc le
+    //  voir allume, c est lire `darf === true` et `df.busy === false` — le
+    //  « ↩ » paraitra des que le constat sera pose.
+    //
+    //  ET L ENJEU N EST PLUS LE MEME QU AVANT L INVERSION : un retrait qui
+    //  manque laisse une Schicht SANS constat, donc sa journee hors de la paie ;
+    //  une POSE qui ne se retire pas laisse un constat POSITIF sur une Schicht
+    //  qui n en avait aucun — aucun euro ne disparait, et le pupitre peut le
+    //  retirer. L ordre pose-puis-retire est donc aussi le plus sur des deux.
+    // ------------------------------------------------------------
+    const zeuge = vorher.find((z) => z.sig !== ziel.sig
+      && !/(^|\s)slate(\s|$)/.test(z.chipKlasse) && z.hatZurueck);
+    const rueckweg = { da: true,
+      wie: zeuge
+        ? `la carte « ${zeuge.name} » (${zeuge.wann}), deja constatee, porte un « ↩ » ACTIF : la porte de retrait est rendue et allumee pour ce profil, dans la meme liste`
+        : `la carte visee porte un « ✓ » ACTIF, que DurchfuehrungBoard.jsx ne rend que sous « {darf && » et « z.status !== "durchgefuehrt" » ; le « ↩ Feststellung zurücknehmen » vit sous le MEME garde « {darf && » avec la condition complementaire « z.status !== "offen" » — il paraitra donc des que le constat sera pose`,
+      zeuge: zeuge ? `${zeuge.name} ⟂ ${zeuge.wann}` : null,
+      dossier_schon_da: imDossier(ziel) };
 
     /** Le clic dans la carte retrouvee par sa SIGNATURE. `wo` vaut `akt`
      *  (la rangee des actions) ou `form` (le formulaire de correction). */
@@ -751,35 +1336,16 @@ export const GESTE = {
       return c ? [...c.classList].join(" ") : null;
     }, sig);
 
-    // ③ RETIRER le constat — motif obligatoire dans la boite de la maison.
+    // ③ POSER le constat sur la Schicht VIERGE — la PRECONDITION, fabriquee
+    //    par la recette elle-meme. Sur un mois clos, le premier clic n ecrit
+    //    rien : il OUVRE le formulaire de correction, et c est le bouton DU
+    //    FORMULAIRE (`.kf-lt-form .kf-lt-akt button.bst-ok`) qui enregistre —
+    //    le « ✓ » de la rangee d actions le refermerait sans rien ecrire.
     const t0 = await toasts(page);
-    const clicZurueck = await klickIn(ziel.sig, "akt", "↩");
-    if (!clicZurueck.ok) return { statut: "BLOCKED", lu: { filter: filterGewaehlt, ziel }, grund: clicZurueck.grund };
-    const f1 = await frageJa(page, { eingabe: MOTIF("Feststellung zurückgenommen, um die Korrektur zu prüfen") });
-    if (!f1.ok) return { statut: "BLOCKED", lu: { filter: filterGewaehlt, ziel, frage: f1.frage }, grund: `la reprise du constat n a pas pu etre confirmee : ${f1.grund}` };
-
-    const offen = await aufFaktWarten(page, async () => {
-      const l = await chipKlasseVon(ziel.sig);
-      return l && !/green/.test(l) ? l : null;
-    }, 45, 1000);
-    const nachZurueck = await karte(ziel.sig);
-    const toastsZurueck = await neuerToast(page, t0, 5);
-    if (!offen.ok) {
-      return { statut: "FAIL",
-        lu: { filter: filterGewaehlt, ziel, nachZurueck, toasts: toastsZurueck, gewartet_s: offen.sekunden },
-        grund: `le constat de « ${ziel.name} » (${ziel.wann}) n est pas retombe : le jeton porte encore « ${nachZurueck && nachZurueck.chipKlasse} » apres ${offen.sekunden} s` };
-    }
-
-    // ④ REPOSER le constat — le monde revient ou il etait. Sur un mois clos,
-    //    le premier clic n ecrit rien : il OUVRE le formulaire de correction,
-    //    et c est le bouton DU FORMULAIRE qui enregistre. On essaie jusqu a
-    //    trois fois : laisser une Schicht sans constat retire sa journee de la
-    //    paie, et l oracle compte cet argent.
-    const t1 = await toasts(page);
     const versuche = [];
-    let wieder = { ok: false, sekunden: 0 };
+    let gesetzt = { ok: false, sekunden: 0 };
     let korrekturformular = false;
-    for (let essai = 1; essai <= 3 && !wieder.ok; essai++) {
+    for (let essai = 1; essai <= 3 && !gesetzt.ok; essai++) {
       const v = { nr: essai };
       const clicDurch = await klickIn(ziel.sig, "akt", "✓");
       v.akt = clicDurch;
@@ -802,39 +1368,112 @@ export const GESTE = {
             t.dispatchEvent(new Event("input", { bubbles: true }));
             t.dispatchEvent(new Event("change", { bubbles: true }));
             return true;
-          }, { sig: ziel.sig, g: MOTIF("Korrektur: der Vorbefund wird unverändert wiederhergestellt") });
+          }, { sig: ziel.sig, g: MOTIF("Befund nur zur Prüfung der Rücknahme gesetzt — er wird sofort wieder zurückgenommen") });
           v.motif = !!pose;
           if (pose) {
             await warten(400);
-            // LE BOUTON DU FORMULAIRE, nommement : `.kf-lt-form .kf-lt-akt
-            // button.bst-ok`. Le « ✓ » de la rangee d actions refermerait le
-            // formulaire sans rien enregistrer.
             v.speichern = await klickIn(ziel.sig, "form", null);
           }
         }
       }
       versuche.push(v);
-      wieder = await aufFaktWarten(page, async () => {
+      gesetzt = await aufFaktWarten(page, async () => {
         const l = await chipKlasseVon(ziel.sig);
-        return l && /green/.test(l) ? l : null;
+        return l && /(^|\s)green(\s|$)/.test(l) ? l : null;
       }, essai < 3 ? 20 : 45, 1000);
-      if (!wieder.ok) await warten(1200);
+      if (!gesetzt.ok) await warten(1200);
+    }
+    // ------------------------------------------------------------
+    //  23.09.2026 — QUARANTE-CINQ SECONDES NE SONT PAS UNE REPONSE.
+    //
+    //  Sous le balayage, une ecriture met une a trois minutes a rendre la
+    //  main (huit profils, un magasin serialise par clef, la ligne de Verlauf
+    //  et la cloche a la suite) : `chefin-material-admin` l a appris avant ce
+    //  geste-ci et attend `schreibungenAbwarten(page, 240)`. Trois tentatives
+    //  courtes laisseraient le constat RETOMBER DERRIERE la recette, sur une
+    //  Schicht qui n en portait aucun et sans que l etape ④ l ait retire. On
+    //  attend donc la file d ecritures, puis on RELIT ; si le jeton vert a
+    //  paru entre-temps, le geste continue et RETIRE ce qu il a pose.
+    // ------------------------------------------------------------
+    if (!gesetzt.ok) {
+      await schreibungenAbwarten(page, 240);
+      gesetzt = await aufFaktWarten(page, async () => {
+        const l = await chipKlasseVon(ziel.sig);
+        return l && /(^|\s)green(\s|$)/.test(l) ? l : null;
+      }, 60, 1500);
     }
     const nachDurch = await karte(ziel.sig);
+    const toastsDurch = await neuerToast(page, t0, 5);
+    if (!gesetzt.ok) {
+      return { statut: "BLOCKED",
+        lu: { filter: filterGewaehlt, schicht: { name: ziel.name, wann: ziel.wann },
+          rueckweg_vorher_geprueft: rueckweg,
+          vorher: { chip: ziel.chipText, klasse: ziel.chipKlasse },
+          nach_befund: nachDurch && { chip: nachDurch.chipText, klasse: nachDurch.chipKlasse },
+          toasts: toastsDurch, korrekturformular, versuche,
+          gewartet_s: gesetzt.sekunden, schreibungen_abgewartet: true },
+        grund: `precondition impossible : le constat n a pas pu etre POSE sur la Schicht encore VIERGE de « ${ziel.name} » (${ziel.wann}) apres ${versuche.length} tentative(s), file d ecritures attendue comprise — le jeton porte « ${nachDurch && nachDurch.chipKlasse} ». `
+          + `MAIS IL PEUT ENCORE SE POSER DERRIERE CETTE RECETTE : « ✓ Durchgeführt » a ete clique${korrekturformular ? " et le formulaire de correction du mois clos rempli puis enregistre" : ""}. Si le jeton vert retombe apres ce depart, LA SCHICHT DE « ${ziel.name} » (${ziel.wann}) PORTE UN CONSTAT « durchgeführt » QU ELLE N AVAIT PAS, au nom du compte de la sonde, et l homme a recu la cloche « Schicht erfasst ». `
+          + `Le pupitre doit verifier cette carte et, si son jeton est vert, retirer le constat a la main (Durchführung › filtre « Alle » › la carte › « ↩ Feststellung zurücknehmen », motif obligatoire) : la branche « offen » de durchfuehrung/repository.js#setzen SUPPRIME la fiche et « ziehOkGlockeZurueck » retire la cloche, la Schicht redevient vierge. `
+          + `AUCUN CONSTAT DE LA CAMPAGNE N A ETE TOUCHE.` };
+    }
+
+    // ④ RETIRER le constat — LA FONCTION DE LA FICHE, motif obligatoire dans
+    //    la boite de la maison. La branche `if (status === "offen")` de
+    //    `setzen` SUPPRIME la fiche posee a l etape ③ : la Schicht revient a
+    //    l etat exact ou la campagne l avait laissee, c est-a-dire sans fiche.
+    const t1 = await toasts(page);
+    const clicZurueck = await klickIn(ziel.sig, "akt", "↩");
+    if (!clicZurueck.ok) {
+      return { statut: "FAIL",
+        lu: { filter: filterGewaehlt, schicht: { name: ziel.name, wann: ziel.wann },
+          rueckweg_vorher_geprueft: rueckweg, nach_befund: nachDurch, toasts: toastsDurch,
+          korrekturformular, versuche, wiederhergestellt: false },
+        grund: `${clicZurueck.grund} — LE CONSTAT POSE PAR CETTE RECETTE RESTE SUR LA SCHICHT DE « ${ziel.name} » (${ziel.wann}), qui n en portait AUCUN : le pupitre doit le retirer a la main (Durchführung › filtre « Alle » › la carte › « ↩ Feststellung zurücknehmen », motif obligatoire).` };
+    }
+    const f1 = await frageJa(page, { eingabe: MOTIF("Feststellung zurückgenommen — sie war nur zur Prüfung dieser Funktion gesetzt worden") });
+    if (!f1.ok) {
+      return { statut: "FAIL",
+        lu: { filter: filterGewaehlt, schicht: { name: ziel.name, wann: ziel.wann },
+          rueckweg_vorher_geprueft: rueckweg, nach_befund: nachDurch, frage: f1.frage,
+          korrekturformular, versuche, wiederhergestellt: false },
+        grund: `la reprise du constat n a pas pu etre confirmee : ${f1.grund} — LE CONSTAT POSE PAR CETTE RECETTE RESTE SUR LA SCHICHT DE « ${ziel.name} » (${ziel.wann}), qui n en portait AUCUN : le pupitre doit le retirer a la main (Durchführung › filtre « Alle » › la carte › « ↩ Feststellung zurücknehmen », motif obligatoire).` };
+    }
+
+    // Le retour a « offen » se lit sur la PASTILLE, et sur la sienne :
+    // `.kf-chip slate` (DURCH_META.offen). « pas vert » aurait accepte un
+    // « nicht durchgeführt » rouge, qui n est pas l etat de depart.
+    let offen = await aufFaktWarten(page, async () => {
+      const l = await chipKlasseVon(ziel.sig);
+      return l && /(^|\s)slate(\s|$)/.test(l) ? l : null;
+    }, 45, 1000);
+    if (!offen.ok) {
+      await schreibungenAbwarten(page, 240);
+      offen = await aufFaktWarten(page, async () => {
+        const l = await chipKlasseVon(ziel.sig);
+        return l && /(^|\s)slate(\s|$)/.test(l) ? l : null;
+      }, 60, 1500);
+    }
+    const nachZurueck = await karte(ziel.sig);
 
     const lu = {
       filter: filterGewaehlt,
       schicht: { name: ziel.name, wann: ziel.wann },
+      rueckweg_vorher_geprueft: rueckweg,
       vorher: { chip: ziel.chipText, klasse: ziel.chipKlasse },
-      nach_ruecknahme: nachZurueck && { chip: nachZurueck.chipText, klasse: nachZurueck.chipKlasse },
       nach_neuem_befund: nachDurch && { chip: nachDurch.chipText, klasse: nachDurch.chipKlasse },
-      toasts: [...toastsZurueck, ...(await neuerToast(page, t1, 5))],
-      korrekturformular, versuche,
-      wiederhergestellt: !!wieder.ok,
+      nach_ruecknahme: nachZurueck && { chip: nachZurueck.chipText, klasse: nachZurueck.chipKlasse },
+      toasts: [...toastsDurch, ...(await neuerToast(page, t1, 5))],
+      korrekturformular, versuche, gewartet_s: offen.sekunden,
+      wiederhergestellt: !!offen.ok,
+      anmerkung: "la Schicht visee etait ENCORE SANS CONSTAT (.kf-chip slate) : le constat pose puis retire est celui de CE LOT, et la branche « offen » de durchfuehrung/repository.js#setzen SUPPRIME la fiche — l objet revient a l etat exact ou il etait. Aucun constat de la campagne n a ete lu ni touche.",
+      rest: "restent les deux lignes de Verlauf de l aller-retour (logEreignis, journal en ajout seul) et le « ts » du dossier de semaine S[dwKey(tag, name)], que « setzen » rafraichit a chaque ecriture — aucun ecran ni aucun livre ne le lit (woche.js#durchfuehrungStatus ne lit que w.schichten[k].st, et le livre « Durchführung je Schicht » trie sur le ts de chaque constat). La cloche « Schicht erfasst » posee au passage est retiree par ziehOkGlockeZurueck sur le chemin du retrait.",
     };
-    if (!wieder.ok) {
+    if (!offen.ok) {
       return { statut: "FAIL", lu,
-        grund: `LE CONSTAT N A PAS PU ETRE REPOSE APRES ${versuche.length} TENTATIVES : la Schicht de « ${ziel.name} » — ${ziel.wann} — reste SANS CONSTAT (jeton « ${nachDurch && nachDurch.chipKlasse}»). Sa journee sort de la paie tant que le pupitre ne la reconstate pas a la main sur l ecran Durchführung.` };
+        grund: `LE CONSTAT POSE PAR CETTE RECETTE N A PAS PU ETRE RETIRE : la carte de « ${ziel.name} » (${ziel.wann}) porte « ${nachZurueck && nachZurueck.chipKlasse} » apres ${offen.sekunden} s, file d ecritures attendue comprise, au lieu de retrouver sa pastille « slate » (statut « offen »). `
+          + `CETTE SCHICHT NE PORTAIT AUCUN CONSTAT AVANT CE TOUR : elle en porte un maintenant, au nom du compte de la sonde, et l homme a recu la cloche « Schicht erfasst ». Le pupitre doit le retirer a la main (Durchführung › filtre « Alle » › la carte › « ↩ Feststellung zurücknehmen », motif obligatoire). `
+          + `LE TOUR SUIVANT NE LA RECONNAITRA PAS : la carte « durchgeführt » ne rend que « Erfasst von <qui> · <quand> » (DurchfuehrungBoard.jsx, sous « z.status === "durchgefuehrt" && herkunftText(z) ») et JAMAIS la notiz, donc la marque « ${MARKE} » du motif n est pas lisible a l ecran ; le filtre de cette ancre ne retient que les cartes « slate », il en visera donc une AUTRE et laissera celle-ci telle quelle.` };
     }
     return { statut: "PASS", lu };
   },
@@ -843,166 +1482,172 @@ export const GESTE = {
   //  S48 · Lohn (automatisch) › Lohn freigeben
   //
   //  La fiche : ligne du Mitarbeiter → « 💶 Lohn freigeben » → frage() →
-  //  `lohnRepository.freigeben`. Le fait se relit sur le JETON de la ligne
-  //  (`span.wchip.green`, LohnBereich.jsx l.1072), jamais sur le bouton.
+  //  `lohnRepository.freigeben`. Le fait se relirait sur le JETON de la ligne
+  //  (`span.wchip.green`, LohnBereich.jsx), jamais sur le bouton.
   //
-  //  LE MOIS SE CHERCHE A L ECRAN : le mois de paie VIVANT, c est-a-dire le
-  //  plus recent dont le panneau MonatsAbschluss porte 📋 (un mois clos refuse
-  //  la Freigabe, et ce refus n est pas la fonction demandee) et dont le
-  //  tableau offre au moins une ligne encore libre.
+  //  ------------------------------------------------------------
+  //  23.09.2026 — CE GESTE NE SE JOUE PLUS : IL RENDRAIT UN VERT PAYE PAR LA
+  //  MEMOIRE D UNE PAIE REELLE.
   //
-  //  ET ELLE SE REPREND ICI MEME, SUR LE MEME HOMME. La laisser au geste
-  //  suivant faisait deux ecritures du monde sur deux personnes differentes,
-  //  dans deux sens opposes. Le statut DEPEND de ce retour.
+  //  Jusqu ici, l ancre choisissait sa cible par `!z.freigegeben &&
+  //  z.kannFreigeben`, liberait la paie de cet homme, puis la reprenait
+  //  elle-meme. Le filtre paraissait sur : il ne visait qu une ligne SANS
+  //  jeton vert. Mais `z.freigegeben` se lit sur `span.wchip.green`, et
+  //  `LohnBereich.jsx` ne rend ce jeton que sous
+  //  `istFreigegeben(freigaben, mk, maIdVon(A.name))`, c est-a-dire
+  //  `f.status === FREIGEGEBEN`. Une ligne dont la campagne a DEJA repris la
+  //  Freigabe porte `status: "zurückgenommen"` : elle n affiche aucun jeton
+  //  vert, elle offre « 💶 Lohn freigeben », et le filtre la RETENAIT.
+  //
+  //  (a) CE QUE LE GESTE ECRIRAIT DE NEUF, champ par champ.
+  //   · `lohn/repository.js#freigeben` ecrit sur la clef
+  //     `freigabeSchluessel(monat, mitarbeiterId)` : `status: FREIGEGEBEN`,
+  //     `freigegebenVon: clean(akteur)` — le compte de la sonde — et
+  //     `freigabeTs: new Date().toISOString()`. Si la campagne avait deja
+  //     libere puis repris la paie de cet homme sur ce mois, le PREMIER
+  //     `freigegebenVon` et le PREMIER `freigabeTs` sont ECRASES, et rien ne
+  //     les rend : le depot ne reporte de l ancien enregistrement que
+  //     `freigabeZurueckVon` / `freigabeZurueckTs` / `freigabeZurueckGrund`
+  //     (chercher le commentaire « Une reprise PASSÉE reste au dossier »).
+  //   · Le retour, `#freigabeZuruecknehmen`, ecrit `status: ZURUECKGENOMMEN`,
+  //     `freigabeZurueckVon`, `freigabeZurueckTs` et `freigabeZurueckGrund` :
+  //     la reprise que la campagne avait posee, avec SON motif et SON auteur,
+  //     est remplacee par celle de la sonde. L histoire entiere de la Freigabe
+  //     de cet homme sur ce mois est alors celle du banc.
+  //   · Et meme sur une ligne VIERGE l aller-retour n est pas neutre : il
+  //     LAISSE un enregistrement la ou il n y en avait aucun, `status:
+  //     "zurückgenommen"` au nom de la sonde. Une Freigabe posee plus tard par
+  //     la campagne le garderait — `freigabeZurueckVon: (alt &&
+  //     alt.freigabeZurueckVon) || null` — et la ligne raconterait pour
+  //     toujours une reprise qui n a jamais eu lieu.
+  //   · Deux cloches `wichtig` partent au Mitarbeiter sur le chemin,
+  //     `lohn-freigabe:<clef>` puis `lohn-freigabe-zurueck:<clef>`, et le
+  //     Verlauf prend `lohn_freigegeben` puis `lohn_freigabe_zurueckgenommen`.
+  //
+  //  (b) LA PRECONDITION QUI RENDRAIT LE GESTE JOUABLE : une ligne dont on
+  //  SACHE qu elle n a jamais porte de Freigabe. ELLE EST INATTEIGNABLE
+  //  DEPUIS L ECRAN. Dans tout le Lohn-Monat, la table des Freigaben n a
+  //  qu UN seul lecteur — `istFreigegeben(...)`, un booleen — et la cellule
+  //  `td.lohn-zeile-akt` ne rend que `frei && <span className="wchip green">`
+  //  plus le cadenas documentaire. Ni `freigegebenVon`, ni `freigabeTs`, ni
+  //  `freigabeZurueckVon` / `freigabeZurueckTs` / `freigabeZurueckGrund`, ni
+  //  le statut « zurückgenommen » ne sont rendus nulle part sur cet ecran :
+  //  aucun texte, aucune pastille, aucun titre, aucun compteur d en-tete,
+  //  aucun ordre de tri. Une ligne vierge et une ligne reprise y sont
+  //  RIGOUREUSEMENT identiques. Le Verlauf ne tranche pas davantage :
+  //  `verlaufZaehlen` rend un PLANCHER (« 0+ ») des que la fenetre vive est
+  //  pleine, et un compte nul n y prouve donc pas une absence.
+  //
+  //  (c) QUI POSERAIT CETTE PRECONDITION : personne aujourd hui. Il faudrait
+  //  que le Lohn-Monat RENDE l histoire de la Freigabe sur la ligne — par
+  //  exemple un jeton « Freigabe zurückgenommen · <qui> · <quand> » a cote du
+  //  jeton vert, nourri par le meme `freigaben` que la cellule tient deja —
+  //  ou que `freigeben` accepte un motif que l ecran relise, comme
+  //  `freigabeZuruecknehmen` en exige deja un. Les deux sont des decisions de
+  //  conception : elles appartiennent a Wilfrid
+  //  (docs/AUTOPILOT/VT2609/BE-BEFUNDE/offene-anker.json).
+  //
+  //  CE QUI EST FAIT ICI, ET RIEN DE PLUS : la barre des mois est PARCOURUE
+  //  EN LECTURE, chaque mois dit ce qu il porte, et le premier mois qui aurait
+  //  ete retenu est nomme avec ses lignes. Aucun clic n est pose.
+  //  ------------------------------------------------------------
   // ==========================================================
   "chefin-lohn-freigeben": async (page, o) => {
+    let kandidat = null;
     const suche = await lohnMonatSuchen(page, o, (st) => {
       if (!st.zeilen.length) return { ok: false, grund: "aucune ligne (tr.lm-row)" };
       if (!st.abschluss) return { ok: false, grund: "aucun panneau MonatsAbschluss" };
       if (st.abschluss.geschlossen) return { ok: false, grund: "mois clos (🔒) — la porte refuse la Freigabe" };
-      if (!st.zeilen.some((z) => !z.freigegeben && z.kannFreigeben)) return { ok: false, grund: "aucune ligne libre a liberer" };
-      return { ok: true };
+      const frei = st.zeilen.filter((z) => !z.freigegeben && z.kannFreigeben);
+      if (!frei.length) return { ok: false, grund: "aucune ligne n offre « 💶 Lohn freigeben »" };
+      if (!kandidat) {
+        kandidat = { monat: st.monat, label: st.label,
+          zeilen_ohne_jeton: frei.map((z) => ({ name: z.name, brutto: z.brutto, auszahlung: z.auszahlung })),
+          zeilen_mit_jeton: st.zeilen.filter((z) => z.freigegeben).map((z) => ({ name: z.name, jeton: z.freiChip })),
+          zeilen_gelesen: st.zeilen.length };
+      }
+      return { ok: false, grund: `${frei.length} ligne(s) offrent « 💶 Lohn freigeben » (${frei.map((z) => z.name).join(", ")}) et AUCUNE N EST TOUCHEE : l ecran ne distingue pas une ligne JAMAIS liberee d une ligne dont la campagne a deja REPRIS la Freigabe (les deux sont sans jeton vert)` };
     });
-    if (!suche.ok) {
-      if (suche.grund) return { statut: "BLOCKED", lu: suche, grund: suche.grund };
-      return { statut: "BLOCKED", lu: { besucht: suche.besucht },
-        grund: `aucun mois de la barre n est un mois de paie vivant (panneau 📋 + au moins une ligne offrant « 💶 Lohn freigeben ») — ${besuchtText(suche.besucht)}` };
-    }
-    const cle = suche.stand.monat;
-    const vorher = suche.stand.zeilen;
-    const ziel = vorher.find((z) => !z.freigegeben && z.kannFreigeben);
 
-    const t0 = await toasts(page);
-    const clic = await lohnZeileKlick(page, ziel.name, "frei");
-    if (!clic.ok) return { statut: "BLOCKED", lu: { monat: cle, ziel, besucht: suche.besucht }, grund: clic.grund };
-    const f = await frageJa(page, {});
-    if (!f.ok) return { statut: "BLOCKED", lu: { monat: cle, ziel, frage: f.frage }, grund: `la question « Lohn für … freigeben? » n a pas pu etre confirmee : ${f.grund}` };
-
-    const da = await aufFaktWarten(page, async (p) => {
-      const z = (await lohnZeilen(p)).find((x) => x.name === ziel.name);
-      return z && z.freigegeben ? z : null;
-    }, 60, 1000);
-    const neu = await neuerToast(page, t0, 5);
-    const nach = (await lohnZeilen(page)).find((z) => z.name === ziel.name) || null;
-    const lu = {
-      monat: cle, monatLabel: suche.stand.label, besucht: suche.besucht,
-      mitarbeiter: ziel.name, brutto: ziel.brutto, auszahlung: ziel.auszahlung,
-      frage: f.frage, bestaetigt: f.bestaetigt,
-      vorher: { freigegeben: ziel.freigegeben, kannFreigeben: ziel.kannFreigeben },
-      nachher: nach && { freigegeben: nach.freigegeben, jeton: nach.freiChip, kannZurueck: nach.kannZurueck },
-      toasts: neu, gewartet_s: da.sekunden,
-    };
-    if (!da.ok) {
-      const fehler = neu.filter((t) => t.typ === "err").map((t) => t.text).join(" · ");
-      return { statut: fehler ? "BLOCKED" : "FAIL", lu,
-        grund: fehler
-          ? `la porte a refuse la Freigabe de ${ziel.name} : ${fehler}`
-          : `la ligne de ${ziel.name} ne porte pas le jeton « 🔒 freigegeben » (span.wchip.green) apres ${da.sekunden} s` };
-    }
-
-    // LE RETOUR, SUR LE MEME HOMME. La Freigabe rouvre la paie du mois pour
-    // lui ; la laisser posee changerait le monde que la campagne a laisse.
-    let zurueck = { ok: false, grund: "la ligne n offre pas « ↩ Freigabe zurücknehmen » apres la liberation" };
-    const t1 = await toasts(page);
-    const cz = await lohnZeileKlick(page, ziel.name, "zurueck");
-    if (cz.ok) {
-      const fz = await frageJa(page, { eingabe: MOTIF("Freigabe nur zur Prüfung gesetzt — sofort wieder aufgehoben") });
-      if (fz.ok) {
-        const weg = await aufFaktWarten(page, async (p) => {
-          const z = (await lohnZeilen(p)).find((x) => x.name === ziel.name);
-          return z && !z.freigegeben ? z : null;
-        }, 60, 1000);
-        zurueck = { ok: !!weg.ok, jeton: weg.wert && weg.wert.freiChip, gewartet_s: weg.sekunden, toasts: await neuerToast(page, t1, 5) };
-      } else zurueck = { ok: false, grund: fz.grund, frage: fz.frage };
-    } else zurueck = { ok: false, grund: cz.grund };
-    lu.freigabe_zurueckgenommen = zurueck;
-    lu.wiederhergestellt = !!zurueck.ok;
-
-    if (!zurueck.ok) {
-      return { statut: "FAIL", lu,
-        grund: `la Freigabe a bien ete posee et relue, MAIS ELLE N A PAS PU ETRE REPRISE : ${zurueck.grund || "le jeton vert est reste sur la ligne"}. La paie de ${ziel.name} pour ${cle} reste FREIGEGEBEN — le pupitre doit la reprendre a la main (Lohn (automatisch) › Lohn-Monat › ↩ Freigabe zurücknehmen).` };
-    }
-    return { statut: "PASS", lu };
+    return { statut: "BLOCKED",
+      lu: { besucht: suche.besucht, kandidat, nichts_angefasst: true, navigation: suche.grund || null,
+        gelesen: "la barre des mois a ete parcourue EN LECTURE ; aucun bouton « 💶 Lohn freigeben » n a ete clique" },
+      grund: `LA FREIGABE NE SE POSE PAS SANS DETRUIRE — ${suche.grund ? `et l ecran n a meme pas ete atteint : ${suche.grund}` : besuchtText(suche.besucht)}. `
+        + `(a) CE QUE LE GESTE ECRIRAIT DE NEUF : \`lohn/repository.js#freigeben\` ecrit sur la clef \`freigabeSchluessel(monat, mitarbeiterId)\` les champs \`status: FREIGEGEBEN\`, \`freigegebenVon: clean(akteur)\` (le compte de la sonde) et \`freigabeTs: new Date().toISOString()\` ; et son retour, \`#freigabeZuruecknehmen\`, ecrit \`status: ZURUECKGENOMMEN\`, \`freigabeZurueckVon\`, \`freigabeZurueckTs\` et \`freigabeZurueckGrund\`. `
+        + `Or la cible se choisissait par l ABSENCE du jeton vert, et ce jeton n est rendu que sous \`istFreigegeben(...)\`, c est-a-dire \`f.status === FREIGEGEBEN\` : une ligne dont la campagne a DEJA repris la Freigabe porte \`status: "zurückgenommen"\`, n affiche aucun jeton, offre « 💶 Lohn freigeben » — et serait retenue. Liberer puis reprendre ECRASERAIT alors le premier \`freigegebenVon\` et le premier \`freigabeTs\` de la campagne, puis son \`freigabeZurueckVon\`, son \`freigabeZurueckTs\` et son \`freigabeZurueckGrund\` : toute l histoire de la Freigabe de cet homme sur ce mois deviendrait celle du banc. `
+        + `Et meme sur une ligne VIERGE l aller-retour LAISSE un enregistrement la ou il n y en avait aucun, « zurückgenommen » au nom de la sonde, qu une Freigabe future de la campagne conserverait (\`freigabeZurueckVon: (alt && alt.freigabeZurueckVon) || null\`) ; deux cloches \`wichtig\` partent au Mitarbeiter au passage. Ce n est pas un retour, c est une destruction. `
+        + `(b) PRECONDITION QUI RENDRAIT LE GESTE JOUABLE : une ligne dont on sache qu elle n a JAMAIS porte de Freigabe. ELLE EST INATTEIGNABLE DEPUIS L ECRAN : dans LohnBereich.jsx la table des Freigaben n a qu un seul lecteur, \`istFreigegeben(freigaben, mk, maIdVon(A.name))\`, un booleen, et la cellule \`td.lohn-zeile-akt\` ne rend que le jeton vert et le cadenas documentaire — ni \`freigegebenVon\`, ni \`freigabeTs\`, ni \`freigabeZurueckVon/Ts/Grund\`, ni le statut « zurückgenommen », et aucun compteur d en-tete ni ordre de tri ne les distingue. Le Verlauf ne tranche pas non plus : \`verlaufZaehlen\` rend un PLANCHER (« 0+ ») des que la fenetre vive est pleine, donc un compte nul n y prouve aucune absence. `
+        + `(c) QUI POSERAIT CETTE PRECONDITION : personne aujourd hui. Il faudrait que le Lohn-Monat rende l histoire de la Freigabe sur la ligne (un jeton « Freigabe zurückgenommen · qui · quand » a cote du jeton vert, nourri par le meme \`freigaben\` que la cellule tient deja), ou que \`freigeben\` accepte un motif que l ecran relise, comme \`freigabeZuruecknehmen\` en exige deja un. La decision appartient a Wilfrid (docs/AUTOPILOT/VT2609/BE-BEFUNDE/offene-anker.json). RIEN N A ETE TOUCHE.` };
   },
 
   // ==========================================================
   //  S48 · Lohn (automatisch) › Lohn-Freigabe zurücknehmen
   //
   //  La fiche : « ↩ Freigabe zurücknehmen » → frage() AVEC MOTIF OBLIGATOIRE
-  //  → `lohnRepository.freigabeZuruecknehmen`. Le fait se relit sur la
+  //  → `lohnRepository.freigabeZuruecknehmen`. Le fait se relirait sur la
   //  DISPARITION du jeton vert et le retour du bouton qui libere.
   //
-  //  ON NE REPREND JAMAIS UNE FREIGABE TROUVEE. Prendre « la premiere ligne
-  //  freigegeben » attrapait une Freigabe du MONDE, posee par un autre acteur
-  //  sur un autre homme : la reprendre rouvre ses heures et ses taux, lui
-  //  envoie sa cloche, laisse la trace `lohn_freigabe_zurueckgenommen` — et
-  //  rien, dans tout le lot, ne la reposait. Cette fonction pose donc
-  //  TOUJOURS sa propre Freigabe d abord, sur une ligne encore libre, et ne
-  //  reprend QUE celle-la. Sans ligne libre : BLOCKED.
+  //  ------------------------------------------------------------
+  //  23.09.2026 — CE GESTE NE SE JOUE PLUS NON PLUS, ET POUR LA MEME RAISON
+  //  QUE SON JUMEAU (voir `chefin-lohn-freigeben`, points (a) (b) (c)).
+  //
+  //  IL EST PRIS ENTRE DEUX MURS.
+  //   · IL NE PEUT PAS REPRENDRE UNE FREIGABE TROUVEE. C etait deja ecrit ici
+  //     avant ce jour, et cela reste vrai : reprendre la Freigabe d un homme
+  //     du monde rouvre ses heures et ses taux, lui envoie sa cloche, ecrit
+  //     `freigabeZurueckVon` / `freigabeZurueckTs` / `freigabeZurueckGrund` au
+  //     nom de la sonde — et rien, dans tout le lot, ne la repose.
+  //   · IL NE PEUT PAS DAVANTAGE FABRIQUER LA SIENNE. Sa precondition etait
+  //     « poser une Freigabe sur une ligne encore libre », et cette ligne se
+  //     choisissait par `!z.freigegeben && z.kannFreigeben`. Or le jeton vert
+  //     n est rendu que sous `istFreigegeben(...)`, donc `f.status ===
+  //     FREIGEGEBEN` : une ligne que la campagne a DEJA reprise porte
+  //     `status: "zurückgenommen"`, n affiche aucun jeton et serait retenue.
+  //     Poser la Freigabe y ECRASERAIT le premier `freigegebenVon` et le
+  //     premier `freigabeTs` de la campagne (`lohn/repository.js#freigeben`),
+  //     et la reprise qui suit ECRASERAIT ses trois champs de reprise
+  //     (`#freigabeZuruecknehmen`).
+  //
+  //  ET LE TEMOIN QUI TRANCHERAIT N EXISTE PAS : dans LohnBereich.jsx la
+  //  table des Freigaben n a qu un seul lecteur, `istFreigegeben(freigaben,
+  //  mk, maIdVon(A.name))`, un booleen ; la cellule `td.lohn-zeile-akt` ne
+  //  rend que le jeton vert et le cadenas documentaire ; aucun texte, aucune
+  //  pastille, aucun titre, aucun compteur d en-tete, aucun ordre de tri ne
+  //  separe une ligne JAMAIS liberee d une ligne REPRISE. La precondition
+  //  « ma ligne est vierge » est INATTEIGNABLE depuis l ecran, et le Verlauf
+  //  ne la rattrape pas (`verlaufZaehlen` rend un plancher « 0+ », qui ne
+  //  prouve aucune absence).
+  //
+  //  ON NE JOUE DONC RIEN : la barre des mois est parcourue EN LECTURE, et le
+  //  motif nomme ce qu il faudrait pour que la fonction redevienne jouable.
+  //  ------------------------------------------------------------
   // ==========================================================
   "chefin-lohn-freigabe-zurueck": async (page, o) => {
+    let kandidat = null;
     const suche = await lohnMonatSuchen(page, o, (st) => {
       if (!st.zeilen.length) return { ok: false, grund: "aucune ligne (tr.lm-row)" };
       if (!st.abschluss) return { ok: false, grund: "aucun panneau MonatsAbschluss" };
-      if (st.abschluss.geschlossen) return { ok: false, grund: "mois clos (🔒) — la porte refuse la Freigabe" };
-      if (!st.zeilen.some((z) => !z.freigegeben && z.kannFreigeben)) return { ok: false, grund: "aucune ligne LIBRE : la precondition ne se fabrique pas sans toucher a une Freigabe du monde" };
-      return { ok: true };
+      if (st.abschluss.geschlossen) return { ok: false, grund: "mois clos (🔒) — la porte refuse la Freigabe et sa reprise" };
+      const frei = st.zeilen.filter((z) => !z.freigegeben && z.kannFreigeben);
+      const schonFrei = st.zeilen.filter((z) => z.freigegeben && z.kannZurueck);
+      if (!frei.length && !schonFrei.length) return { ok: false, grund: "aucune ligne n offre « 💶 Lohn freigeben » ni « ↩ Freigabe zurücknehmen »" };
+      if (!kandidat) {
+        kandidat = { monat: st.monat, label: st.label,
+          zeilen_ohne_jeton: frei.map((z) => ({ name: z.name, brutto: z.brutto, auszahlung: z.auszahlung })),
+          zeilen_mit_jeton: schonFrei.map((z) => ({ name: z.name, jeton: z.freiChip })),
+          zeilen_gelesen: st.zeilen.length };
+      }
+      return { ok: false, grund: `${schonFrei.length} ligne(s) portent le jeton vert de la campagne et ne sont PAS touchees ; ${frei.length} ligne(s) offrent « 💶 Lohn freigeben » mais l ecran ne dit pas si elles ont deja porte une Freigabe reprise : la precondition ne se fabrique pas sans risquer d ecraser l histoire d une paie reelle` };
     });
-    if (!suche.ok) {
-      if (suche.grund) return { statut: "BLOCKED", lu: suche, grund: suche.grund };
-      return { statut: "BLOCKED", lu: { besucht: suche.besucht },
-        grund: `aucun mois de la barre n offre une ligne ENCORE LIBRE a liberer. Cette fonction ne reprend jamais une Freigabe trouvee dans le monde (la reprendre rouvre les heures et les taux d un homme et lui envoie sa cloche, sans retour) : sans ligne libre, elle n est pas jouable — ${besuchtText(suche.besucht)}` };
-    }
-    const cle = suche.stand.monat;
-    const kandidat = suche.stand.zeilen.find((z) => !z.freigegeben && z.kannFreigeben);
 
-    // ① LA PRECONDITION, FABRIQUEE PAR LA RECETTE ELLE-MEME.
-    const cv = await lohnZeileKlick(page, kandidat.name, "frei");
-    if (!cv.ok) return { statut: "BLOCKED", lu: { monat: cle, kandidat, besucht: suche.besucht }, grund: `precondition impossible : ${cv.grund}` };
-    const fv = await frageJa(page, {});
-    if (!fv.ok) return { statut: "BLOCKED", lu: { monat: cle, kandidat, frage: fv.frage }, grund: `precondition impossible : ${fv.grund}` };
-    const posee = await aufFaktWarten(page, async (p) => {
-      const z = (await lohnZeilen(p)).find((x) => x.name === kandidat.name);
-      return z && z.freigegeben ? z : null;
-    }, 60, 1000);
-    if (!posee.ok) {
-      return { statut: "BLOCKED", lu: { monat: cle, kandidat, toasts: await toasts(page) },
-        grund: `precondition impossible : la Freigabe de ${kandidat.name} n a pas paru en ${posee.sekunden} s` };
-    }
-    const vorbedingung = `Freigabe posee a l ecran par CETTE recette pour ${kandidat.name} (${cle}), afin de pouvoir la reprendre — aucune Freigabe du monde n est touchee`;
-    const ziel = posee.wert;
-
-    // ② LE GESTE : la reprendre.
-    const t0 = await toasts(page);
-    const clic = await lohnZeileKlick(page, ziel.name, "zurueck");
-    if (!clic.ok) return { statut: "FAIL", lu: { monat: cle, ziel, vorbedingung }, grund: `${clic.grund} — LA FREIGABE POSEE PAR CETTE RECETTE RESTE SUR ${ziel.name} (${cle}) : le pupitre doit la reprendre a la main` };
-    const grund = MOTIF("Freigabe zur Prüfung der Rücknahme wieder aufgehoben");
-    const f = await frageJa(page, { eingabe: grund });
-    if (!f.ok) return { statut: "FAIL", lu: { monat: cle, ziel, vorbedingung, frage: f.frage }, grund: `la question « Lohn-Freigabe zurücknehmen » n a pas pu etre confirmee : ${f.grund} — LA FREIGABE POSEE PAR CETTE RECETTE RESTE SUR ${ziel.name} (${cle})` };
-
-    const weg = await aufFaktWarten(page, async (p) => {
-      const z = (await lohnZeilen(p)).find((x) => x.name === ziel.name);
-      return z && !z.freigegeben ? z : null;
-    }, 60, 1000);
-    const neu = await neuerToast(page, t0, 5);
-    const nach = (await lohnZeilen(page)).find((z) => z.name === ziel.name) || null;
-    const lu = {
-      monat: cle, monatLabel: suche.stand.label, besucht: suche.besucht, mitarbeiter: ziel.name,
-      vorbedingung, motif: grund, frage: f.frage, bestaetigt: f.bestaetigt,
-      vorher: { freigegeben: ziel.freigegeben, jeton: ziel.freiChip },
-      nachher: nach && { freigegeben: nach.freigegeben, jeton: nach.freiChip, kannFreigeben: nach.kannFreigeben },
-      toasts: neu, gewartet_s: weg.sekunden,
-      wiederhergestellt: !!(nach && !nach.freigegeben),
-    };
-    if (!weg.ok) {
-      const fehler = neu.filter((t) => t.typ === "err").map((t) => t.text).join(" · ");
-      return { statut: fehler ? "BLOCKED" : "FAIL", lu,
-        grund: (fehler
-          ? `la porte a refuse la reprise de la Freigabe de ${ziel.name} : ${fehler}`
-          : `le jeton « 🔒 freigegeben » est toujours sur la ligne de ${ziel.name} apres ${weg.sekunden} s`)
-          + ` — LA FREIGABE POSEE PAR CETTE RECETTE RESTE SUR ${ziel.name} (${cle}) : le pupitre doit la reprendre a la main` };
-    }
-    return { statut: "PASS", lu };
+    return { statut: "BLOCKED",
+      lu: { besucht: suche.besucht, kandidat, nichts_angefasst: true, navigation: suche.grund || null,
+        gelesen: "la barre des mois a ete parcourue EN LECTURE ; ni « 💶 Lohn freigeben » ni « ↩ Freigabe zurücknehmen » n a ete clique" },
+      grund: `LA REPRISE DE LA FREIGABE NE SE JOUE PAS SANS DETRUIRE — ${suche.grund ? `et l ecran n a meme pas ete atteint : ${suche.grund}` : besuchtText(suche.besucht)}. `
+        + `Cette fonction est prise entre deux murs. Elle NE REPREND JAMAIS une Freigabe trouvee dans le monde : cela rouvre les heures et les taux d un homme, lui envoie sa cloche, ecrit \`freigabeZurueckVon\`, \`freigabeZurueckTs\` et \`freigabeZurueckGrund\` au nom de la sonde, et rien ne la repose. Et elle ne peut plus FABRIQUER la sienne. `
+        + `(a) CE QUE LE GESTE ECRIRAIT DE NEUF : sa precondition etait de poser une Freigabe sur une ligne « encore libre », choisie par l ABSENCE du jeton vert. Or ce jeton n est rendu que sous \`istFreigegeben(...)\`, c est-a-dire \`f.status === FREIGEGEBEN\` : une ligne dont la campagne a DEJA repris la Freigabe porte \`status: "zurückgenommen"\`, n affiche aucun jeton, offre « 💶 Lohn freigeben » — et serait retenue. \`lohn/repository.js#freigeben\` y ecrirait \`status: FREIGEGEBEN\`, \`freigegebenVon\` (le compte de la sonde) et \`freigabeTs\` (l horodatage du jour) PAR-DESSUS le premier auteur et la premiere date de la campagne, puis \`#freigabeZuruecknehmen\` ecrirait \`freigabeZurueckVon\`, \`freigabeZurueckTs\` et \`freigabeZurueckGrund\` par-dessus sa reprise et son motif. Sur une ligne vierge, l aller-retour LAISSERAIT un enregistrement « zurückgenommen » qui n a jamais eu lieu, et qu une Freigabe future conserverait. `
+        + `(b) PRECONDITION QUI RENDRAIT LE GESTE JOUABLE : une ligne dont on sache qu elle n a JAMAIS porte de Freigabe, pour que celle-ci soit reconnaissable comme celle de CE LOT. ELLE EST INATTEIGNABLE DEPUIS L ECRAN : dans LohnBereich.jsx la table des Freigaben n a qu un seul lecteur, \`istFreigegeben(freigaben, mk, maIdVon(A.name))\`, un booleen ; la cellule \`td.lohn-zeile-akt\` ne rend que le jeton vert et le cadenas documentaire ; ni \`freigegebenVon\`, ni \`freigabeTs\`, ni \`freigabeZurueckVon/Ts/Grund\`, ni le statut « zurückgenommen » ne sont rendus, et aucun compteur d en-tete ni ordre de tri ne les separe. Le Verlauf ne tranche pas non plus : \`verlaufZaehlen\` rend un plancher (« 0+ ») des que la fenetre vive est pleine. `
+        + `(c) QUI POSERAIT CETTE PRECONDITION : personne aujourd hui. Il faudrait que le Lohn-Monat rende l histoire de la Freigabe sur la ligne (un jeton « Freigabe zurückgenommen · qui · quand » nourri par le meme \`freigaben\` que la cellule tient deja), ou que \`freigeben\` accepte un motif que l ecran relise, comme \`freigabeZuruecknehmen\` en exige deja un. La decision appartient a Wilfrid (docs/AUTOPILOT/VT2609/BE-BEFUNDE/offene-anker.json). RIEN N A ETE TOUCHE.` };
   },
 
   // ==========================================================
@@ -1014,8 +1659,9 @@ export const GESTE = {
   //
   //  LE TOAST NE PROUVE PAS LE DEPART. Le PDF et l Excel attrapent leur echec
   //  et le disent dans un toast NEUTRE : `catch { toast(tt("Export
-  //  fehlgeschlagen")); }` (l.758, l.785) — sans second argument, donc
-  //  `data-typ="ok"` (App.jsx l.679). Compter ces deux-la comme « exportiert »
+  //  fehlgeschlagen")); }` — le `catch` de `const pdf = async () =>` et celui
+  //  de `const excel = async () =>`, sans second argument, donc
+  //  `data-typ="ok"` (App.jsx#toast). Compter ces deux-la comme « exportiert »
   //  rendait PASS sur des fichiers qui ne sont jamais sortis de la maison.
   //
   //  CE QUI PROUVE : LA TRACE. `exportSpur` (l.219) n est appele que sur le
@@ -1027,6 +1673,34 @@ export const GESTE = {
   //    valable si le Verlauf n est pas atteignable sous ce profil.
   //  · PDF et Excel sans trace lisible restent INDECIDABLES, et un indecidable
   //    rend BLOCKED, jamais PASS.
+  //
+  //  ------------------------------------------------------------
+  //  17.09.2026 — POURQUOI TROIS EXPORTS SUR QUATRE ETAIENT « MUETS ».
+  //
+  //  Le second tour a rendu FAIL : « PDF → muet · Excel → muet · CSV → muet ».
+  //  Le MEME rapport portait pourtant, dans `lu.spur`, le compte du Verlauf
+  //  passant de « 0+ » a « 1+ » pour `export_pdf`, `export_excel` ET
+  //  `export_csv`. Les trois fichiers etaient partis ; ce sont DEUX defauts
+  //  d INSTRUMENT qui les ont juges morts.
+  //
+  //  ① LE MOT PERDU. Apres chaque clic, la boucle attendait quatre secondes
+  //     qu une boite `frage()` s ouvre — seul le DATEV en ouvre une. Un toast
+  //     `ok` vit 2600 ms (App.jsx l.2292, `TOAST_MS`) : le mot de la porte
+  //     naissait et mourait DANS cette attente. Le DATEV, lui, parle APRES sa
+  //     boite, donc il etait entendu : d ou « trois sur quatre ». La guette
+  //     est desormais armee AVANT le premier clic et ramasse chaque toast par
+  //     ELEMENT (`toastWache`) — la boite ne mange plus rien.
+  //  ② LA TRACE JETEE. `spurDelta` exigeait deux comptes « exacts » et
+  //     rejetait « 0+ » → « 1+ » comme un plancher illisible. Un plancher qui
+  //     MONTE prouve une ligne neuve : elle est la plus recente, donc toujours
+  //     dans la fenetre vive.
+  //
+  //  Et une TROISIEME lecture est ajoutee, la plus directe : LE FICHIER. Les
+  //  quatre portes posent une ancre `download` sur une URL `blob:` ; on retient
+  //  l objet a `URL.createObjectURL` et on lit son nom, son type et sa taille
+  //  sans rien ecrire sur la machine du banc (`dateiWacheArmen`). Le verdict
+  //  croise les trois lectures : le fichier, le mot, la trace.
+  //  ------------------------------------------------------------
   // ==========================================================
   "chefin-lohn-export": async (page, o) => {
     const spurVorher = await verlaufZaehlen(page, o, EXPORT_ART.map((a) => `export_${a}`));
@@ -1047,54 +1721,88 @@ export const GESTE = {
     const barre = suche.stand.leiste;
 
     const gemacht = [];
-    for (let i = 0; i < barre.knoepfe.length; i++) {
-      const art = EXPORT_ART[i] || `knopf${i}`;
-      if (barre.knoepfe[i].zu) { gemacht.push({ art, knopf: barre.knoepfe[i].label, statut: "eteint", titel: barre.knoepfe[i].titel }); continue; }
-      const t0 = await toasts(page);
-      const clic = await page.evaluate((i) => {
-        const b = document.querySelector(".sec-act.kf-lt-akt");
-        const x = b ? [...b.querySelectorAll("button.btn")][i] : null;
-        if (!x || x.disabled) return false;
-        x.scrollIntoView({ block: "center", behavior: "instant" }); x.click();
-        return true;
-      }, i);
-      if (!clic) { gemacht.push({ art, knopf: barre.knoepfe[i].label, statut: "introuvable" }); continue; }
-      // Le DATEV pose une question quand des lignes n ont pas de Freigabe :
-      // « Zeilen ohne Lohn-Freigabe bleiben draußen. » On repond oui — le
-      // fichier nomme leur nombre, c est la fonction meme de la porte.
-      let frage = null;
-      if (await aufFaktWarten(page, frageDa, 4, 300).then((r) => r.ok)) {
-        const f = await frageJa(page, {});
-        frage = f.frage;
-        if (!f.ok) { gemacht.push({ art, knopf: barre.knoepfe[i].label, statut: "boite non confirmee", frage, grund: f.grund }); continue; }
+    // LES DEUX GUETTES, ARMEES AVANT LE PREMIER CLIC (lecon B). Celle des
+    // toasts ramasse chaque mot par ELEMENT ; celle des fichiers retient le
+    // Blob a `URL.createObjectURL` et empeche l ecriture sur la machine.
+    await dateiWacheArmen(page);
+    try {
+      for (let i = 0; i < barre.knoepfe.length; i++) {
+        const art = EXPORT_ART[i] || `knopf${i}`;
+        if (barre.knoepfe[i].zu) { gemacht.push({ art, knopf: barre.knoepfe[i].label, statut: "eteint", titel: barre.knoepfe[i].titel }); continue; }
+        const marke = await toastWache(page);
+        const dMarke = await dateienSeit(page, 0).then((l) => (l ? l.length : 0));
+        const clic = await page.evaluate((i) => {
+          const b = document.querySelector(".sec-act.kf-lt-akt");
+          const x = b ? [...b.querySelectorAll("button.btn")][i] : null;
+          if (!x || x.disabled) return false;
+          x.scrollIntoView({ block: "center", behavior: "instant" }); x.click();
+          return true;
+        }, i);
+        if (!clic) { gemacht.push({ art, knopf: barre.knoepfe[i].label, statut: "introuvable" }); continue; }
+        // Le DATEV pose une question quand des lignes n ont pas de Freigabe :
+        // « Zeilen ohne Lohn-Freigabe bleiben draußen. » On repond oui — le
+        // fichier nomme leur nombre, c est la fonction meme de la porte. Cette
+        // attente ne coute plus le mot des trois autres : la guette tourne.
+        let frage = null;
+        if ((await aufFaktWarten(page, frageDa, 4, 300)).ok) {
+          const f = await frageJa(page, {});
+          frage = f.frage;
+          if (!f.ok) { gemacht.push({ art, knopf: barre.knoepfe[i].label, statut: "boite non confirmee", frage, grund: f.grund }); continue; }
+        }
+        // Le PDF et l Excel se fabriquent dans la bibliotheque premium
+        // (`await import("exceljs")`, jsPDF) : on laisse a la page le temps de
+        // charger le morceau et d ecrire le fichier avant de conclure.
+        const datei = await aufFaktWarten(page, async (p) => {
+          const l = await dateienSeit(p, dMarke);
+          return l && l.length ? l[0] : null;
+        }, 120, 500);
+        const antwort = await antwortAbwarten(page, marke, { sekunden: datei.ok ? 20 : 90, nachlauf: 10 });
+        gemacht.push({
+          art, knopf: barre.knoepfe[i].label, frage,
+          datei: datei.ok ? datei.wert : null, datei_nach_s: datei.sekunden,
+          toasts: antwort.toasts, antwort_nach_s: antwort.nach_s, wache_fehlt: antwort.wache_fehlt,
+          wort: antwort.refus ? "err" : (antwort.antwort ? "neutral" : "stumm"),
+        });
+        await warten(800);
       }
-      // Le PDF et l Excel se fabriquent dans la bibliotheque premium : on
-      // laisse a la page le temps d ecrire le fichier avant de lire son mot.
-      const neu = await neuerToast(page, t0, 90);
-      gemacht.push({
-        art, knopf: barre.knoepfe[i].label, frage, toasts: neu,
-        wort: neu.length ? (neu.some((t) => t.typ === "err") ? "err" : "neutral") : "stumm",
-      });
-      await warten(800);
-    }
+    } finally { await dateiWacheLoesen(page); }
 
     const spurNachher = await verlaufZaehlen(page, o, EXPORT_ART.map((a) => `export_${a}`));
 
-    // LE VERDICT, UN BOUTON A LA FOIS.
+    // ------------------------------------------------------------
+    //  LE VERDICT, UN BOUTON A LA FOIS, SUR TROIS LECTURES.
+    //  ① LE FICHIER : une ancre `download` avec un Blob, du bon nom et du bon
+    //     type. C est la preuve la plus directe — elle ne depend ni de la
+    //     langue, ni du journal, ni de la duree d un toast.
+    //  ② LE MOT : un toast `err` est un REFUS cite mot pour mot. Un toast
+    //     neutre ne prouve rien pour le PDF et l Excel (leur `catch` dit
+    //     « Export fehlgeschlagen » sans type : LohnBereich.jsx, le `catch` de
+    //     `const pdf = async () =>` et celui de `const excel = async () =>`).
+    //  ③ LA TRACE : `export_<art>` au Verlauf, ecrit par `exportSpur` sur le
+    //     SEUL chemin qui a reussi. Un plancher qui monte suffit.
+    // ------------------------------------------------------------
     for (const g of gemacht) {
       if (g.statut) continue;                               // eteint / introuvable / boite
-      const delta = (spurVorher.ok && spurNachher.ok)
-        ? spurDelta(spurVorher.zahl, spurNachher.zahl, `export_${g.art}`) : null;
-      g.spur_delta = delta;
+      const d = (spurVorher.ok && spurNachher.ok)
+        ? spurDelta(spurVorher.zahl, spurNachher.zahl, `export_${g.art}`) : { delta: null, sicher: false };
+      g.spur_delta = d.delta; g.spur_sicher = d.sicher;
       if (g.wort === "err") { g.statut = "refuse"; continue; }
+      const regel = EXPORT_DATEI[g.art];
+      if (g.datei && !g.datei.leseFehler) {
+        if (regel && !regel.endung.test(String(g.datei.nom || ""))) { g.statut = "falscher Dateiname"; continue; }
+        if (!(g.datei.taille > 0)) { g.statut = "leere Datei"; continue; }
+        g.statut = "exportiert"; g.beweis = "Datei"; continue;
+      }
+      if (d.sicher && d.delta > 0) { g.statut = "exportiert"; g.beweis = "Verlauf"; continue; }
       if (g.wort === "stumm") { g.statut = "muet"; continue; }
-      if (delta != null) { g.statut = delta > 0 ? "exportiert" : "ohne Spur"; continue; }
+      if (d.sicher && d.delta <= 0) { g.statut = "ohne Spur"; continue; }
       g.statut = TOAST_BEWEIST.has(g.art) ? "exportiert" : "unbeweisbar";
+      if (g.statut === "exportiert") g.beweis = "Toast (CSV/DATEV n ont aucun try/catch)";
     }
 
     const geklickt = gemacht.filter((g) => g.statut !== "eteint");
     const partis = gemacht.filter((g) => g.statut === "exportiert");
-    const gescheitert = gemacht.filter((g) => ["refuse", "muet", "ohne Spur", "introuvable", "boite non confirmee"].includes(g.statut));
+    const gescheitert = gemacht.filter((g) => ["refuse", "muet", "ohne Spur", "introuvable", "boite non confirmee", "falscher Dateiname", "leere Datei"].includes(g.statut));
     const unbeweisbar = gemacht.filter((g) => g.statut === "unbeweisbar");
     // Deux boutons premium qui rendent LE MEME mot : c est le texte unique de
     // l echec (les quatre phrases de reussite sont distinctes).
@@ -1107,17 +1815,26 @@ export const GESTE = {
       spur: { vorher: spurVorher.ok ? spurVorher.zahl : { fehler: spurVorher.grund },
         nachher: spurNachher.ok ? spurNachher.zahl : { fehler: spurNachher.grund } },
       gleiche_toast_texte: gleicheWorte,
+      anmerkung: "aucun fichier n a ete ecrit sur la machine du banc : l ancre `download` a ete interceptee et le Blob relu en memoire (meme procede que be/mitarbeiter-2.mjs, chercher `download` dans ce fichier — la CSP de la maison, public/_headers, refuse fetch(blob:))",
     };
     if (gescheitert.length) {
       return { statut: "FAIL", lu,
-        grund: `${gescheitert.length} export(s) sur ${geklickt.length} ne sont pas sortis de la maison : ${gescheitert.map((g) => `${g.knopf} → ${g.statut}${g.spur_delta === 0 ? " (aucune ligne export_" + g.art + " neuve au Verlauf)" : ""}`).join(" · ")}` };
+        grund: `${gescheitert.length} export(s) sur ${geklickt.length} ne sont pas sortis de la maison : `
+          + gescheitert.map((g) => `${g.knopf} → ${g.statut}`
+            + (g.statut === "refuse" ? ` (« ${(g.toasts[0] || {}).text} »)` : "")
+            + (g.statut === "muet" ? ` (aucun fichier propose en ${g.datei_nach_s} s, aucun mot en ${g.antwort_nach_s} s${g.wache_fehlt ? ", et la guette des toasts n etait pas armee — defaut d INSTRUMENT" : ""}, aucune ligne export_${g.art} neuve au Verlauf)` : "")
+            + (g.statut === "ohne Spur" ? ` (fichier absent ET aucune ligne export_${g.art} neuve au Verlauf, dont le compte est sur)` : "")
+            + (g.statut === "falscher Dateiname" ? ` (« ${(g.datei || {}).nom} »)` : "")).join(" · ") };
     }
     if (unbeweisbar.length) {
       return { statut: "BLOCKED", lu,
-        grund: `${unbeweisbar.map((g) => g.knopf).join(", ")} : leur toast NEUTRE ne distingue pas le depart de l echec (LohnBereich.jsx l.758 et l.785 : « Export fehlgeschlagen » part sans data-typ) et le Verlauf n a pas pu etre relu sous ce profil (${(spurNachher.grund || spurVorher.grund || "compte non exact")}) — il n existe aucune seconde lecture pour prouver ces fichiers` };
+        // 23.09.2026 — L ANCRE, PAS LE NUMERO (regle 4) : ces deux `catch` ont
+        // deja glisse de l.758/l.785 a l.768/l.795 depuis le 17.09. On cite ce
+        // qui se greppe.
+        grund: `${unbeweisbar.map((g) => g.knopf).join(", ")} : aucun fichier n a ete propose au telechargement, leur toast NEUTRE ne distingue pas le depart de l echec (LohnBereich.jsx : le \`catch\` de \`const pdf = async () =>\` et celui de \`const excel = async () =>\` disent tous deux \`toast(tt("Export fehlgeschlagen"))\` SANS second argument, donc sans data-typ) et le compte du Verlauf n a pas tranche (${(spurNachher.grund || spurVorher.grund || "plancher fige, fenetre vive pleine")}) — il n existe aucune seconde lecture pour prouver ces fichiers` };
     }
     if (!partis.length) {
-      return { statut: "BLOCKED", lu, grund: "aucun bouton d export n a pu etre juge : la barre n a laisse ni mot ni trace" };
+      return { statut: "BLOCKED", lu, grund: "aucun bouton d export n a pu etre juge : la barre n a laisse ni fichier, ni mot, ni trace" };
     }
     return { statut: "PASS", lu };
   },
@@ -1133,18 +1850,47 @@ export const GESTE = {
   //  (« 💶 Abzug bestätigen ») : « Erst deine Bestätigung zieht den Betrag ab
   //  UND setzt das Kraftstoff-Konto des Mitarbeiters auf 0. »
   //
-  //  ON MESURE L ARRIVEE, PAS L ABSENCE. Le statut `vorgeschlagen` porte la
-  //  classe `amber` (LohnabzuegeTab.jsx l.41) ; attendre « une classe qui ne
-  //  contient ni vorgeschlagen ni grau ni slate » etait donc vrai DES LE
-  //  PREMIER TOUR, avant que l app ait ecrit quoi que ce soit (aufFaktWarten
-  //  lit avant d attendre). On attend la classe de `bestaetigt` : `gruen`.
+  //  ------------------------------------------------------------
+  //  23.09.2026 — CE GESTE NE SE JOUE PLUS, ET VOICI POURQUOI.
   //
-  //  ET LE RETOUR VISE SON BOUTON PAR SON NOM. Sur une ligne encore
-  //  `vorgeschlagen` il y a DEUX `button.btn-ghost.sm` : « Ablehnen » (l.141)
-  //  et rien d autre ; « ↩ Entscheidung zurücknehmen » (l.165) n existe que
-  //  sur une ligne `bestaetigt`. Un `querySelector` nu attrapait « Ablehnen »
-  //  et REJETAIT definitivement la proposition du Kraftstoff — sans retour.
-  //  On filtre donc sur le prefixe « ↩ », et le PASS depend du retour.
+  //  Jusqu ici la recette prenait une proposition, la confirmait, puis la
+  //  reprenait par « ↩ Entscheidung zurücknehmen », et appelait cela une
+  //  remise en etat. Ce n en est pas une. Un « refaire » qui ECRIT DES
+  //  DONNEES NEUVES n est pas un retour, c est une destruction, et le depot
+  //  le dit mot pour mot (chercher `async lohnabzugStornieren` dans
+  //  `src/modules/kraftstoff/repository.js`) :
+  //
+  //    const neu = { ...alt, status: "storniert", storniertVon: bearbeiter,
+  //                  storniertAm: jetzt, stornoGrund: clean(grund), … }
+  //
+  //  `status` ne revient JAMAIS a `vorgeschlagen`. La proposition du
+  //  Kraftstoff — une decision qui attendait la Lohnbuchhaltung de la
+  //  campagne — est consommee, et l ecran le montre : le jeton finit `blau`
+  //  (chercher `storniert: { klasse: "blau"` dans `LohnabzuegeTab.jsx`),
+  //  jamais `amber`.
+  //
+  //  ET L ALLER ECRIT AUTANT QUE LE RETOUR. `lohnabzugBestaetigen` pose
+  //  `bestaetigtVon`, `bestaetigtAm`, `ausgleichId`, peut reduire `betrag`
+  //  (`gekuerzt`), ecrase `monat`, et ajoute au compte carburant de l homme
+  //  une bewegung `lohnabzug` ; la reprise en ajoute une seconde,
+  //  `lohnabzug_storno`. Les deux lignes restent dans son Verlauf pour
+  //  toujours. Les trois cloches portent le MEME id (chercher
+  //  `"ks-lohnabzug-ma:"` dans ce depot) : l avis « Die Lohnbuchhaltung
+  //  prüft » qu il avait recu est REMPLACE par son issue, pas double.
+  //
+  //  ET IL N EXISTE AUCUNE MARQUE POUR DISTINGUER UNE PROPOSITION SEMEE PAR
+  //  CE BLOC D UNE PROPOSITION DU MONDE. Le bouton « 💶 Vom Lohn abziehen »
+  //  de `LeitstandBelege.jsx` appelle `lohnabzugVorschlagen({ maId, maName,
+  //  bearbeiter })` SANS `grund` et SANS `monat` ; le depot ecrit alors
+  //  `grund: clean(grund) || "Tankbeleg-Differenz"`. Toutes les propositions
+  //  portent donc le meme motif, et la ligne des Abzüge ne rend que le nom,
+  //  le montant, le mois et ce motif (`.kf-saldozeile-n`, `.kf-bew-b`, les
+  //  deux `span.fns`). La precondition « un objet que ce lot a fabrique ET
+  //  MARQUE » n est pas atteignable par cet ecran.
+  //
+  //  On ne cherche donc plus a rendre cette ancre verte : on la rend VRAIE.
+  //  Elle lit, elle nomme, elle rend BLOCKED — avant le premier clic.
+  //  ------------------------------------------------------------
   // ==========================================================
   "chefin-lohn-abzuege": async (page, o) => {
     const nav = await zuAnsicht(page, o, "VERWALTUNG", "Lohn (automatisch)", "lohnauto");
@@ -1166,6 +1912,12 @@ export const GESTE = {
           i, name, betrag,
           monat: fns[0] || "", anlass: fns[1] || "",
           sig: [name, betrag, fns[0] || "", fns[1] || ""].join(" ⟂ "),
+          // Le texte ENTIER de la ligne : c est la ou le motif d une reprise
+          // se relit (`span.kf-bew-n` : ↩ qui · „motif“, LohnabzuegeTab l.181),
+          // donc la ou ce lot reconnait son propre depot d un tour precedent.
+          // 800 et non 400 : le motif de la reprise est le DERNIER span de la
+          // ligne (`kf-bew-n`), et une ligne longue coupait la marque du lot.
+          txt: n(el.innerText).slice(0, 800),
           chipKlasse: kl,
           chipText: chip ? n(chip.innerText) : null,
           kannBestaetigen: !!el.querySelector("button.btn-prim.sm"),
@@ -1177,136 +1929,117 @@ export const GESTE = {
       return { zeilen, sektionen };
     });
 
-    /** Clic dans la ligne retrouvee par sa signature. `rolle` : `bestaetigen`
-     *  (btn-prim), `zurueck` (le SEUL ghost commencant par « ↩ »), `senden`
-     *  (le bouton du formulaire de motif, jamais le `.linkbtn` d annulation). */
-    const zeileKlick = (sig, rolle) => page.evaluate(({ sig, rolle }) => {
-      const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-      const els = [...document.querySelectorAll(".kf-saldozeile")].filter((el) => {
-        const fns = [...el.querySelectorAll("span.fns")].map((x) => n(x.innerText));
-        return [n((el.querySelector(".kf-saldozeile-n") || {}).innerText || ""),
-          n((el.querySelector(".kf-bew-b") || {}).innerText || ""), fns[0] || "", fns[1] || ""].join(" ⟂ ") === sig;
-      });
-      if (!els.length) return { ok: false, grund: `la ligne « ${sig} » a disparu de l onglet Abzüge` };
-      if (els.length > 1) return { ok: false, grund: `${els.length} lignes portent la signature « ${sig} »` };
-      const el = els[0];
-      let b = null;
-      if (rolle === "bestaetigen") b = el.querySelector("button.btn-prim.sm");
-      if (rolle === "zurueck") b = [...el.querySelectorAll("button.btn-ghost.sm")].find((x) => n(x.innerText).startsWith("↩"));
-      if (rolle === "senden") b = [...el.querySelectorAll(".kf-beleg-row button")].find((x) => !x.classList.contains("linkbtn"));
-      if (!b || b.disabled) {
-        return { ok: false, grund: `la ligne n offre aucun bouton actif « ${rolle} »`,
-          gesehen: [...el.querySelectorAll("button")].map((x) => `${n(x.innerText)}${x.disabled ? " (eteint)" : ""}`) };
-      }
-      b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
-      return { ok: true, label: n(b.innerText) };
-    }, { sig, rolle });
-
-    const chipVon = (sig) => page.evaluate((sig) => {
-      const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-      const el = [...document.querySelectorAll(".kf-saldozeile")].find((x) => {
-        const fns = [...x.querySelectorAll("span.fns")].map((y) => n(y.innerText));
-        return [n((x.querySelector(".kf-saldozeile-n") || {}).innerText || ""),
-          n((x.querySelector(".kf-bew-b") || {}).innerText || ""), fns[0] || "", fns[1] || ""].join(" ⟂ ") === sig;
-      });
-      const c = el ? el.querySelector(".kf-chip") : null;
-      return c ? { klasse: [...c.classList].join(" "), text: n(c.innerText) } : null;
-    }, sig);
-
+    // 23.09.2026 — LES DEUX OUTILS D ECRITURE DE CETTE ANCRE ONT ETE RETIRES.
+    // `zeileKlick` (bestaetigen / zurueck / senden) et `chipVon` ne servaient
+    // qu au chemin « confirmer puis reprendre », et ce chemin n est plus
+    // jouable (voir l en-tete de l ancre). On ne garde pas un outil de coupe
+    // dormant dans un fichier que le conducteur rejoue : un jour quelqu un le
+    // rebranche. Il ne reste que la LECTURE.
     const vorher = await lesen();
     const refus = vorher.zeilen.filter((z) => z.rechtEntzogen);
     if (refus.length) {
       return { statut: "BLOCKED", lu: { ...vorher, refus: refus.map((z) => z.rechtEntzogen) },
         grund: `l onglet Abzüge refuse l ecriture a ce profil : « ${refus[0].rechtEntzogen} » (span[data-recht="lohn_abzuege"]) — le domaine lohn_abzuege ne porte pas la Geschäftsführung` };
     }
+    // ------------------------------------------------------------
+    //  ① CE QUE CE LOT A DEJA DEFAIT — ON LE NOMME, ON NE S EN DECERNE PLUS
+    //     UN PASS.
+    //
+    //  Jusqu au 23.09, une ligne `blau` (storniert) portant la marque de ce
+    //  lot valait PASS : « l aller et le retour sont tous deux ecrits a
+    //  l ecran ». C est un vert paye par la memoire d une donnee reelle. Ce
+    //  que la ligne prouve, c est qu une proposition de la campagne a ete
+    //  consommee par une recette : son `status` est passe de `vorgeschlagen`
+    //  a `bestaetigt` puis a `storniert`, et `lohnabzugStornieren` ne le
+    //  ramene jamais en arriere. La Lohnbuchhaltung de la campagne ne
+    //  tranchera plus cette proposition-la.
+    //
+    //  ON LE DIT DONC, ET ON DIT AUSSI LE GESTE QUI REND LA QUESTION AU MONDE
+    //  : la contre-ecriture `lohnabzug_storno` a RETABLI la dette au compte
+    //  carburant de l homme, et le jeton ambre a disparu de sa ligne du
+    //  Leitstand. Le Kraftstoff-Manager peut donc reproposer la coupe.
+    // ------------------------------------------------------------
+    const eigen = vorher.zeilen.find((z) => /\bblau\b/.test(z.chipKlasse) && String(z.txt || "").includes(MARKE));
+    if (eigen) {
+      return { statut: "BLOCKED",
+        lu: { ausTourVorher: true, mitarbeiter: eigen.name, betrag: eigen.betrag, monat: eigen.monat,
+          anlass: eigen.anlass, jeton: eigen.chipText, klasse: eigen.chipKlasse, zeile: eigen.txt,
+          zeilen_gelesen: vorher.zeilen.length,
+          rest: `la proposition de ${eigen.name} (${eigen.betrag}, ${eigen.monat}) est restee « storniert » : une recette l a consommee a un tour precedent et le depot ne la ramene pas a « vorgeschlagen » (chercher \`async lohnabzugStornieren\` dans kraftstoff/repository.js). Deux bewegungen restent a son compte carburant, \`lohnabzug\` puis \`lohnabzug_storno\`, et l avis qu il avait recu porte desormais l issue et non plus « Die Lohnbuchhaltung prüft ».` },
+        grund: `RIEN N A ETE TOUCHE CE TOUR-CI. La ligne de ${eigen.name} (${eigen.betrag}, ${eigen.monat}) porte le jeton « ${eigen.chipText} » (classe « ${eigen.chipKlasse} ») et la marque « ${MARKE} » : c est une proposition du KRAFTSTOFF que ce lot a confirmee puis reprise a un tour precedent. `
+          + `Elle n est pas une preuve de la fonction : la reprise n est pas un retour — elle ecrit \`status: "storniert"\`, \`storniertVon\` (le compte de la sonde), \`storniertAm\` (l horodatage du jour) et \`stornoGrund\`, et ne rend jamais \`vorgeschlagen\`. `
+          + `PRECONDITION POUR JOUER CETTE FONCTION : une proposition « vorgeschlagen » que ce lot puisse reconnaitre comme la SIENNE. `
+          + `LE GESTE QUI LA POSERAIT : le profil kraftstoff, Leitstand › « 🧾 Belege & Konten » › « 💶 Vom Lohn abziehen » sur ${eigen.name}, dont la dette a ete retablie par la contre-ecriture \`lohnabzug_storno\` — c est ce que joue \`be/kraftstoff-2.mjs · kraftstoff-lohnabzug-vorschlagen\`. `
+          + `MAIS LA RECONNAISSANCE RESTE IMPOSSIBLE : ce bouton appelle \`lohnabzugVorschlagen({ maId, maName, bearbeiter })\` sans \`grund\`, et le depot ecrit alors « Tankbeleg-Differenz » pour tout le monde. La decision appartient au pupitre (offene-anker).` };
+    }
+
+    // ------------------------------------------------------------
+    //  23.09.2026 — ③ LA PORTE DE RETOUR SE CONSTATE AVANT DE COUPER (lecon G).
+    //
+    //  CE GESTE COUPE LE SALAIRE D UN HOMME DU MONDE. Et les deux boutons ne
+    //  sont PAS gardes par le meme droit : dans `LohnabzuegeTab.jsx`, le bouton
+    //  qui inscrit depend de `darfAbzug` (domaine « lohn_abzuege ») tandis que
+    //  le « ↩ Entscheidung zurücknehmen » depend de `darfZurueck`, pose par
+    //  `rechteDienst.darf("abschluss", drole, schreibRechte)` — la ligne se
+    //  greppe sur `const darfZurueck =` dans ce fichier. Un profil peut donc
+    //  couper sans pouvoir rendre, et le 17.09 le grund accusait ce droit
+    //  APRES coup, l argent deja retenu.
+    //
+    //  LE « ↩ » N EXISTE QUE SUR UNE LIGNE DEJA `bestaetigt` : il est
+    //  invisible sur la ligne qu on vise. On lit donc le MEME domaine ailleurs
+    //  a l ecran — d abord sur une autre ligne deja confirmee, sinon sur le
+    //  panneau MONATSABSCHLUSS de l onglet Lohn-Monat, que le meme
+    //  `darf("abschluss")` garde (`darfSchliessen`, MonatsAbschluss.jsx).
+    //  Sans cette preuve : on ne pose rien, et le BLOCKED nomme le domaine.
+    //
+    //  23.09.2026 — ET CETTE LECTURE NE SUFFISAIT PAS. Constater le domaine
+    //  « abschluss » prouve que le bouton « ↩ » SERA RENDU ; cela ne prouve
+    //  rien de ce que « ↩ » ECRIT. On avait donc une porte de retour pour
+    //  L ARGENT (la contre-ecriture rend la dette au compte carburant) et
+    //  aucune pour L OBJET : la proposition. Le droit constate n est plus lu
+    //  du tout ici, parce que le geste ne se joue plus.
+    // ------------------------------------------------------------
+    const zeugeZeile = vorher.zeilen.find((z) => /\bgruen\b/.test(z.chipKlasse)
+      && (z.ghost || []).some((g) => g.startsWith("↩")));
     const kandidaten = vorher.zeilen.filter((z) => z.kannBestaetigen);
-    const ziel = kandidaten.find((z) => vorher.zeilen.filter((x) => x.sig === z.sig).length === 1);
-    if (!ziel) {
-      return { statut: "BLOCKED", lu: vorher,
-        grund: kandidaten.length
-          ? `les ${kandidaten.length} retenue(s) proposees portent une signature (nom + montant + mois + motif) partagee : la cible ne se retrouverait pas apres le clic`
-          : `aucune ligne de KRAFTSTOFF-ABZÜGE n offre « 💶 Abzug bestätigen » : ${vorher.zeilen.length} ligne(s) lues, statuts « ${vorher.zeilen.map((z) => z.chipText).join(" · ") || "aucun"} » — il n y a aucune retenue proposee a inscrire` };
-    }
 
-    const t0 = await toasts(page);
-    const clic = await zeileKlick(ziel.sig, "bestaetigen");
-    if (!clic.ok) return { statut: "BLOCKED", lu: { ziel }, grund: clic.grund };
-    const f = await frageJa(page, {});
-    if (!f.ok) return { statut: "BLOCKED", lu: { ziel, frage: f.frage }, grund: `la question « Abzug vom Lohn bestätigen? » n a pas pu etre confirmee : ${f.grund}` };
-
-    await schreibungenAbwarten(page, 45);
-    // L ARRIVEE : la classe de `bestaetigt`, c est-a-dire `gruen`.
-    const posee = await aufFaktWarten(page, async () => {
-      const c = await chipVon(ziel.sig);
-      return c && /\bgruen\b/.test(c.klasse) ? c : null;
-    }, 60, 1000);
-    const neu = await neuerToast(page, t0, 5);
-    const nach = (await lesen()).zeilen.find((z) => z.sig === ziel.sig) || null;
-    if (!posee.ok) {
-      const fehler = neu.filter((t) => t.typ === "err").map((t) => t.text).join(" · ");
-      return { statut: fehler ? "BLOCKED" : "FAIL",
-        lu: { ziel, nachher: nach, toasts: neu, gewartet_s: posee.sekunden },
-        grund: fehler
-          ? `la porte a refuse la retenue de ${ziel.name} : ${fehler}`
-          : `le jeton de la ligne de ${ziel.name} n est pas passe au vert (« kf-chip gruen », classe de bestaetigt) apres ${posee.sekunden} s : lu « ${nach && nach.chipKlasse}/${nach && nach.chipText} »` };
-    }
-
-    // ON REND CE QU ON VIENT DE PRENDRE — « ↩ Entscheidung zurücknehmen »,
-    // motif obligatoire. Jamais « Ablehnen », qui n a pas de porte de retour.
-    let zurueck = { ok: false, grund: "la ligne confirmee n offre aucun bouton « ↩ » (le domaine « abschluss » ne porte pas ce profil : seul lui peut reprendre une retenue)" };
-    const t1 = await toasts(page);
-    const cz = await zeileKlick(ziel.sig, "zurueck");
-    if (cz.ok) {
-      await warten(600);
-      const pose = await page.evaluate(({ sig, g }) => {
-        const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-        const el = [...document.querySelectorAll(".kf-saldozeile")].find((x) => {
-          const fns = [...x.querySelectorAll("span.fns")].map((y) => n(y.innerText));
-          return [n((x.querySelector(".kf-saldozeile-n") || {}).innerText || ""),
-            n((x.querySelector(".kf-bew-b") || {}).innerText || ""), fns[0] || "", fns[1] || ""].join(" ⟂ ") === sig;
-        });
-        const t = el ? el.querySelector(".kf-beleg-row textarea") : null;
-        if (!t) return false;
-        const setter = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, "value").set;
-        t.scrollIntoView({ block: "center", behavior: "instant" }); t.focus();
-        setter.call(t, String(g));
-        t.dispatchEvent(new Event("input", { bubbles: true }));
-        t.dispatchEvent(new Event("change", { bubbles: true }));
-        return true;
-      }, { sig: ziel.sig, g: MOTIF("Abzug nur zur Prüfung gesetzt — Betrag und Kraftstoff-Konto werden zurückgegeben") });
-      if (!pose) {
-        zurueck = { ok: false, grund: "le champ de motif de la reprise (.kf-beleg-row textarea) n a pas paru", knopf: cz.label };
-      } else {
-        await warten(400);
-        const cs = await zeileKlick(ziel.sig, "senden");
-        if (!cs.ok) zurueck = { ok: false, grund: cs.grund, knopf: cz.label };
-        else {
-          await schreibungenAbwarten(page, 45);
-          // `storniert` porte la classe `blau` (LohnabzuegeTab.jsx l.49).
-          const r = await aufFaktWarten(page, async () => {
-            const c = await chipVon(ziel.sig);
-            return c && /\bblau\b/.test(c.klasse) ? c : null;
-          }, 60, 1000);
-          zurueck = { ok: !!r.ok, jeton: r.wert, gewartet_s: r.sekunden, knopf: cz.label,
-            gesendet: cs.label, toasts: await neuerToast(page, t1, 5) };
-        }
-      }
-    } else zurueck = { ok: false, grund: cz.grund };
-
-    const lu = {
-      mitarbeiter: ziel.name, betrag: ziel.betrag, monat: ziel.monat, anlass: ziel.anlass,
-      vorher: { jeton: ziel.chipText, klasse: ziel.chipKlasse },
-      nachher: nach && { jeton: nach.chipText, klasse: nach.chipKlasse },
-      frage: f.frage, toasts: neu,
-      zurueckgenommen: zurueck,
-      wiederhergestellt: !!zurueck.ok,
-      anmerkung: "la retenue inscrite puis reprise finit « storniert » (jeton blau) et non « vorgeschlagen » : l argent et le compte carburant reviennent, la proposition du Kraftstoff, elle, ne revient pas",
-    };
-    if (!zurueck.ok) {
-      return { statut: "FAIL", lu,
-        grund: `la retenue a bien ete inscrite et relue au vert, MAIS ELLE N A PAS PU ETRE REPRISE : ${zurueck.grund || "le jeton n est pas passe au bleu (storniert)"}. ${ziel.betrag} RESTENT RETENUS SUR LE SALAIRE DE ${ziel.name} (${ziel.monat}) et son compte carburant est a zero — le pupitre doit reprendre la decision a la main (Lohn › Abzüge › ↩ Entscheidung zurücknehmen).` };
-    }
-    return { statut: "PASS", lu };
+    // ------------------------------------------------------------
+    //  ② LE REFUS, AVANT LE PREMIER CLIC.
+    //
+    //  Chaque ligne qui offre « 💶 Abzug bestätigen » est une PROPOSITION DU
+    //  MONDE : elle attend la Lohnbuchhaltung de la campagne. La confirmer
+    //  puis la reprendre ne la rend pas — elle la laisse `storniert`, et la
+    //  decision qui attendait n existe plus.
+    //
+    //  Ce lot ne peut pas non plus s en fabriquer une : proposer une coupe
+    //  exige une dette carburant OUVERTE (chercher `schuldVon` dans
+    //  `kraftstoff/repository.js`, fonction `lohnabzugVorschlagen`), et les
+    //  comptes negatifs du staging sont ceux de la campagne. La chaine
+    //  existe — `be/kraftstoff-2.mjs · kraftstoff-lohnabzug-vorschlagen`
+    //  fabrique sa propre creance puis propose la coupe, et `be/lohn-4.mjs ·
+    //  lohn-abzuege-kraftstoff-decide` la consomme — mais elle ne resout RIEN
+    //  ici : le bouton de l ecran ne transmet aucun `grund`, donc la
+    //  proposition semee est indiscernable d une proposition du monde.
+    //
+    //  ET LE SEMEUR LUI-MEME DEPEND DU MOIS : `lohnabzugVorschlagen` et
+    //  `lohnabzugBestaetigen` passent tous deux par `monatsTor`. Tant que le
+    //  mois de l horloge est clos, aucune proposition ne peut naitre ni etre
+    //  inscrite — une raison de plus de le rouvrir, ce que fait la branche de
+    //  reparation de `chefin-monat-schliessen`.
+    // ------------------------------------------------------------
+    return { statut: "BLOCKED",
+      lu: { ...vorher,
+        vorschlaege_der_welt: kandidaten.map((z) => ({ name: z.name, betrag: z.betrag, monat: z.monat, anlass: z.anlass, jeton: z.chipText })),
+        rueckweg_zeuge: zeugeZeile
+          ? `la ligne deja confirmee de ${zeugeZeile.name} offre « ${(zeugeZeile.ghost || []).find((g) => g.startsWith("↩"))} » : le domaine « abschluss » porte ce profil — mais ce droit ne garantit que le retour de L ARGENT, pas celui de l OBJET`
+          : null,
+        nichts_angefasst: true },
+      grund: (kandidaten.length
+        ? `${kandidaten.length} ligne(s) offrent « 💶 Abzug bestätigen » (${kandidaten.map((z) => `${z.name} ${z.betrag} ${z.monat}`).join(" · ")}), et AUCUNE N EST TOUCHEE. `
+        : `aucune ligne de KRAFTSTOFF-ABZÜGE n offre « 💶 Abzug bestätigen » : ${vorher.zeilen.length} ligne(s) lues, statuts « ${vorher.zeilen.map((z) => z.chipText).join(" · ") || "aucun"} ». `)
+        + `(a) CE QUE LE « REFAIRE » ECRIRAIT DE NEUF : « ↩ Entscheidung zurücknehmen » appelle \`lohnabzugStornieren\`, qui ecrit \`status: "storniert"\` — jamais \`vorgeschlagen\` —, \`storniertVon\` (le compte de la sonde), \`storniertAm\` (l horodatage du jour), \`stornoGrund\` et \`stornoBewegungId\`, et ajoute au compte carburant de l homme une bewegung \`lohnabzug_storno\` ; l aller, \`lohnabzugBestaetigen\`, a deja ecrit \`bestaetigtVon\`, \`bestaetigtAm\`, \`ausgleichId\`, une bewegung \`lohnabzug\`, et peut reduire \`betrag\` (\`gekuerzt\`) et ecraser \`monat\`. Les trois cloches partagent l id \`"ks-lohnabzug-ma:" + id\` : l avis « Die Lohnbuchhaltung prüft » que l homme avait recu serait REMPLACE par son issue. Ce n est pas un retour, c est une destruction. `
+        + `(b) PRECONDITION QUI RENDRAIT LE GESTE JOUABLE : une proposition « vorgeschlagen » fabriquee ET MARQUEE par ce lot. Elle n est pas atteignable aujourd hui : le bouton « 💶 Vom Lohn abziehen » de LeitstandBelege.jsx appelle \`lohnabzugVorschlagen({ maId, maName, bearbeiter })\` SANS \`grund\`, et le depot ecrit alors \`grund: clean(grund) || "Tankbeleg-Differenz"\` — toutes les propositions portent le meme motif, et la ligne des Abzüge ne rend que le nom, le montant, le mois et ce motif. `
+        + `(c) QUI POSERAIT CETTE PRECONDITION : le profil kraftstoff, Leitstand › « 🧾 Belege & Konten » › « 💶 Vom Lohn abziehen » sur un homme dont CE BLOC a fabrique la creance (\`be/kraftstoff-2.mjs · kraftstoff-lohnabzug-vorschlagen\`), et le lot lohn (\`be/lohn-4.mjs · lohn-abzuege-kraftstoff-decide\`) devrait lui laisser celle-la. Tant que le depot ne transmet pas de motif distinctif, la reconnaissance reste impossible et cette ancre appartient a la liste des fonctions injouables sans detruire le monde (docs/AUTOPILOT/VT2609/BE-BEFUNDE/offene-anker.json).` };
   },
 
   // ==========================================================
@@ -1317,101 +2050,208 @@ export const GESTE = {
   //  On ne recopie pas ce mot ici : on le lit dans le champ que Bestaetigen
   //  remplit avec le mot exige.
   //
-  //  ON NE ROUVRE JAMAIS UN MOIS CLOS POUR POUVOIR LE REFERMER. L aller-retour
-  //  n est PAS neutre : `MonatsAbschluss.jsx` l.194 envoie TOUJOURS une photo
-  //  neuve, et `abschluss/repository.js` l.227 ecrit alors
+  //  ON NE ROUVRE JAMAIS UN MOIS CLOS DU MONDE POUR POUVOIR LE REFERMER.
+  //  L aller-retour n est PAS neutre : `MonatsAbschluss.jsx` l.194 envoie
+  //  TOUJOURS une photo neuve, et `abschluss/repository.js` l.227 ecrit alors
   //  `schnappschuss: schnappschuss || …` — la photo que la campagne avait
   //  figee, seule preuve de l ecart que `abweichungZumSchnappschuss` compare,
   //  serait remplacee par les chiffres du jour, et l ecran dirait
   //  « ✓ Unverändert seit dem Abschluss » a tous les lecteurs a venir. La
   //  `notiz` d origine repartirait a `null`, et la Dokumentation du mois serait
-  //  rearchivee. Un mois deja clos rend donc BLOCKED, en le disant.
+  //  rearchivee.
   //
   //  LE MOIS SE CHERCHE A L ECRAN : le plus recent qui soit OUVERT (📋), qui
   //  offre un bouton de fermeture, et qui ne soit pas dans l avenir — la porte
   //  le refuse avec la MEME horloge (`zukunftFehler`). Le mois ferme ici est
   //  ROUVERT aussitot : le laisser clos verrouillerait toutes les ecritures de
   //  ce mois pour les autres lots du meme lauf. Le statut depend du retour.
+  //
+  //  ------------------------------------------------------------
+  //  17.09.2026 — CE GESTE A CASSE LE MONDE, ET IL LE REPARE.
+  //
+  //  CE QUI ETAIT MESURE (second tour) : 2026-10 a ete ferme, relu 🔒 en DEUX
+  //  SECONDES, et la reouverture a echoue sur « aucun bouton actif oeffnenAb ».
+  //  Le mois est reste CLOS, et toute la suite du lauf l a paye — la retenue
+  //  carburant (`monatsTor`), le Storno du materiel (`stornoAufheben`), les
+  //  deux BLOCKED du lot verwaltung.
+  //
+  //  LA CAUSE EST DANS LE `lu` DU MEME RAPPORT : `toasts: []`. La porte
+  //  n avait PAS ENCORE REPONDU. Le 🔒 lu en deux secondes venait d un
+  //  rafraichissement de `useQuery(["abschluss", monat])`, pas du retour de
+  //  `abschlussRepository.schliessen` : sous le balayage, une ecriture met une
+  //  a trois minutes (huit profils, un magasin serialise par clef, la ligne de
+  //  Verlauf et les cloches a la suite). Pendant tout ce temps le composant
+  //  tient `busy = true` (MonatsAbschluss.jsx l.186 → l.199) et le bouton
+  //  « Öffnen » est `disabled={busy || !grund.trim()}` (l.432). La recette
+  //  mesurait l EFFET avant la REPONSE, puis demandait le geste suivant a un
+  //  panneau qui ecrivait encore. C est la lecon B, mot pour mot.
+  //
+  //  SECONDE FAUTE, ET ELLE A EMPOISONNE LE GESTE VOISIN : en echouant, la
+  //  recette a laisse le panneau au SECOND TEMPS de la porte (`oeffnenOffen`
+  //  vrai), et ce second temps EFFACE le lien « Monat wieder öffnen »
+  //  (l.419-421). `chefin-monat-oeffnen`, qui ne cherchait que ce lien, a
+  //  ensuite lu « clos mais sans Monat wieder öffnen » sur 2026-10 ET sur
+  //  2026-09 — deux mois qui l offraient. `abschlussLage` lit desormais les
+  //  DEUX temps.
+  //
+  //  LA REPARATION. 2026-10 est clos par CE LOT, au tour precedent : c est un
+  //  objet que la recette a fabrique, et la regle du 13.09 autorise — exige —
+  //  qu elle le defasse. Quand le mois de l HORLOGE est trouve clos avec la
+  //  signature d une cloture FORCEE (« ⚠ Beim Schließen waren noch N Punkte
+  //  offen », l.383-387 : c est ce que « 🔒 Trotzdem schließen » laisse), ce
+  //  geste le relit comme son propre depot et le ROUVRE. Rien n est ferme ce
+  //  tour-la : la moitie « fermer » est prouvee par la trace qu elle a laissee
+  //  a l ecran, la moitie « rouvrir » est jouee pour de bon, et le monde
+  //  retrouve l etat que la campagne lui connaissait.
+  //
+  //  ET LA PORTE DE RETOUR SE VERIFIE AVANT D ECRIRE (regle F). Elle se
+  //  verifie sans rien poser : `darfSchliessen` garde le bouton de cloture
+  //  (l.310) ET le lien de reouverture (l.419). Un bouton « 🔒 » visible
+  //  PROUVE donc que « Monat wieder öffnen » sera rendu des que le mois sera
+  //  clos. Si le bouton de cloture manque, on ne ferme pas.
+  //  ------------------------------------------------------------
   // ==========================================================
   "chefin-monat-schliessen": async (page, o) => {
     const jetzt = await monatJetzt(page);
+
+    // 23.09.2026 — UN SEUL MOIS PEUT ETRE RETENU, ET CE N EST JAMAIS UN MOIS
+    // A FERMER : c est le mois de l HORLOGE trouve CLOS avec la signature
+    // d une cloture FORCEE, c est-a-dire le depot d une recette, qu il faut
+    // ROUVRIR. Le `grund` de chaque mois visite dit pourquoi il a ete ecarte,
+    // y compris pour les mois parfaitement FERMABLES : c est la que le refus
+    // se lit.
+    let rolle = null;
     const suche = await lohnMonatSuchen(page, o, (st) => {
-      if (!st.abschluss) return { ok: false, grund: "aucun panneau MonatsAbschluss (mois en lecture seule, aucun Einsatz)" };
-      if (st.abschluss.geschlossen) return { ok: false, grund: "deja clos (🔒) — le rouvrir pour le refermer ecraserait sa photo de cloture" };
+      if (!st.abschluss) return { ok: false, grund: "aucun panneau MonatsAbschluss (mois en lecture seule, aucun Einsatz, ou panneau encore en chargement apres deux regards)" };
+      if (st.abschluss.geschlossen) {
+        // LE MOIS DE L HORLOGE CLOS SE ROUVRE, SIGNATURE OU PAS.
+        //
+        // 23.09.2026 — jusqu ici la reouverture exigeait la signature d une
+        // cloture FORCEE, faute de quoi ce lot laissait le mois clos. Or les
+        // DEUX boutons de cloture commencent par « 🔒 » (chercher
+        // `🔒 {tt("Monat schließen")}` et `🔒 {tt("Trotzdem schließen")}`
+        // dans MonatsAbschluss.jsx) : une cloture posee par une recette sur
+        // un mois « bereit » ne laisse AUCUNE signature, et le mois de
+        // l horloge restait alors verrouille pour tout le balayage — c est
+        // exactement ce qui s est passe depuis le 17.09.
+        //
+        // ET ROUVRIR NE DETRUIT RIEN. `abschluss/repository.js#oeffnen` pose
+        // d abord un point de restauration (`monatOeffnenSicherung`), GARDE
+        // la photo de cloture (chercher le commentaire « La photo RESTE »),
+        // et ecrit `wiedergeoeffnetVon/Am/Grund` en plus, jamais a la place.
+        // Ce qui detruit, c est de REFERMER — et ce lot ne ferme plus rien.
+        // La signature, quand elle est la, reste dite dans `lu`.
+        if (st.monat === jetzt && st.abschluss.rueckwegDa) {
+          rolle = st.abschluss.erzwungen ? "unfall" : "unfall-ohne-signatur";
+          return { ok: true };
+        }
+        return { ok: false, grund: st.monat === jetzt
+          ? "clos (🔒) et le panneau n offre NI le lien « Monat wieder öffnen » NI son formulaire deja ouvert : le domaine « abschluss » ne porte pas ce profil, ce lot ne peut donc pas lever le verrou"
+          : "deja clos (🔒), et ce n est pas le mois de l horloge : sa cloture est un fait de la campagne, le rouvrir obligerait a le refermer, et refermer ECRASE (photo de cloture, notiz, drapeau erzwungen)" };
+      }
       if (st.monat > jetzt) return { ok: false, grund: `dans l avenir (horloge : ${jetzt}) — la porte refuse (zukunftFehler)` };
       if (!st.abschluss.schliessbar) return { ok: false, grund: "aucun bouton de fermeture (🔒) : le domaine « abschluss » ne porte pas ce profil, ou le mois est en lecture seule" };
-      return { ok: true };
+      return { ok: false, grund: `ouvert (📋) et FERMABLE — le bouton 🔒 est rendu — ET POURTANT ECARTE : fermer puis rouvrir n est pas un retour. La cloture fait produire et archiver « endgueltig » le livre du mois de CHAQUE Abteilung (chercher \`dokumentationRepository.monatArchivieren\` dans abschluss/repository.js), avec numero et version au registre, et \`oeffnen\` ne desarchive rien` };
     });
     if (!suche.ok) {
       if (suche.grund) return { statut: "BLOCKED", lu: suche, grund: suche.grund };
-      return { statut: "BLOCKED", lu: { horloge: jetzt, besucht: suche.besucht },
-        grund: `aucun mois de la barre n est FERMABLE sans detruire : ${besuchtText(suche.besucht)}. Cette fonction ne rouvre jamais un mois clos trouve pour se fabriquer une precondition — refermer ensuite remplacerait la photo de cloture de la campagne par les chiffres du jour, et l ecart deviendrait invisible pour tous les lecteurs a venir.` };
+      return { statut: "BLOCKED", lu: { horloge: jetzt, besucht: suche.besucht, nichts_angefasst: true },
+        grund: `AUCUN MOIS N EST FERMABLE SANS DETRUIRE — ${besuchtText(suche.besucht)}. `
+          + `(a) CE QUE LE « REFAIRE » ECRIRAIT DE NEUF : refermer un mois apres l avoir rouvert passe par \`abschluss/repository.js#schliessen\`, qui ecrit \`geschlossenAm: jetzt\` (l horodatage du jour), \`geschlossenVon: akteur\` (le compte de la sonde), les champs d origine de \`herkunftFelder(akteur, jetzt)\`, \`notiz: notiz || null\` — la note d origine repart donc a null, l ecran n en passe aucune — et \`erzwungen: !!erzwungen\`, qui perd le drapeau de cloture forcee ; \`schnappschuss: schnappschuss || (alt && alt.schnappschuss) || null\` garderait l ancienne photo SI l appelant n en apportait pas, mais MonatsAbschluss.jsx en apporte TOUJOURS une (\`schnappschuss: schnappschuss({ monat, lohnRes, pruefung })\`), donc la photo figee par la campagne serait REMPLACEE par les chiffres du jour et « ✓ Unverändert seit dem Abschluss » mentirait a tous les lecteurs a venir. `
+          + `Et fermer un mois OUVERT n est pas neutre non plus : la cloture fait archiver « endgueltig » le livre du mois de chaque Abteilung (\`dokumentationRepository.monatArchivieren\`) et sonne deux cloches deterministes ; la reouverture ne desarchive rien et n annule aucune cloche. `
+          + `(b) PRECONDITION QUI RENDRAIT LE GESTE JOUABLE : un mois que CE LOT a ferme lui-meme et qu il puisse RECONNAITRE a l ecran. Elle n est pas atteignable : la boite de cloture ne demande que le mot « SCHLIESSEN » (chercher \`wort: "SCHLIESSEN"\` dans MonatsAbschluss.jsx), aucun motif, donc la cloture n ecrit NULLE PART le nom du lot qui l a posee. La seule trace lisible est la signature d une cloture FORCEE, qu un autre lot ou le monde peuvent avoir laissee. `
+          + `(c) QUI POSERAIT CETTE PRECONDITION : personne aujourd hui. Il faudrait que la cloture accepte un motif (comme la reouverture l exige deja), ou que le pupitre designe lui-meme un mois de rebut fermable sans consequence. La decision appartient a Wilfrid (docs/AUTOPILOT/VT2609/BE-BEFUNDE/offene-anker.json). RIEN N A ETE TOUCHE.` };
     }
     const cle = suche.stand.monat;
     const lage = suche.stand.abschluss;
 
-    const t0 = await toasts(page);
-    const clic = await abschlussKlick(page, "zu");
-    if (!clic.ok) return { statut: "BLOCKED", lu: { monat: cle, lage, besucht: suche.besucht }, grund: clic.grund };
-    const f = await frageJa(page, { wortAusPlatzhalter: true });
-    if (!f.ok) return { statut: "BLOCKED", lu: { monat: cle, lage, frage: f.frage }, grund: `la question « Monat … endgültig schließen? » n a pas pu etre confirmee : ${f.grund}` };
-
-    const zu = await aufFaktWarten(page, async (p) => {
-      const l = await abschlussLage(p);
-      return l && l.geschlossen ? l : null;
-    }, 60, 1000);
-    const neu = await neuerToast(page, t0, 5);
-    const lu = {
-      monat: cle, monatLabel: suche.stand.label, besucht: suche.besucht, horloge: jetzt,
-      vorher: { geschlossen: lage.geschlossen, chip: lage.chip, titel: lage.titel },
-      knopf: clic.label, frage: f.frage, bestaetigt: f.bestaetigt,
-      nachher: zu.wert && { geschlossen: zu.wert.geschlossen, chip: zu.wert.chip, text: zu.wert.text.slice(0, 400) },
-      toasts: neu, gewartet_s: zu.sekunden,
-    };
-    if (!zu.ok) {
-      const fehler = neu.filter((t) => t.typ === "err").map((t) => t.text).join(" · ");
-      lu.wiederhergestellt = true;   // rien n a ete ferme : le mois est reste ouvert
-      return { statut: fehler ? "BLOCKED" : "FAIL", lu,
-        grund: fehler
-          ? `la porte a refuse la fermeture de ${cle} : ${fehler}`
-          : `le panneau de ${cle} porte toujours 📋 (mois ouvert) apres ${zu.sekunden} s` };
-    }
-
-    // ON ROUVRE CE QUE NOUS VENONS DE FERMER. Un mois clos verrouille toutes
-    // les ecritures datees de ce mois pour les autres lots du meme lauf.
-    let wieder = { ok: false, grund: "le panneau ferme n offre pas « Monat wieder öffnen »" };
-    const t1 = await toasts(page);
-    const ouvre = await abschlussKlick(page, "oeffnen");
-    if (ouvre.ok) {
-      await warten(700);
-      if (!(await abschlussGrundSetzen(page, MOTIF("Schließung geprüft — der Monat wird sofort wieder geöffnet")))) {
-        wieder = { ok: false, grund: "le champ de motif de la reouverture (.kf-beleg-row textarea) n a pas paru" };
-      } else {
-        await warten(400);
-        const ab = await abschlussKlick(page, "oeffnenAb");
-        if (!ab.ok) wieder = { ok: false, grund: ab.grund };
-        else {
-          const fo = await frageJa(page, {});
-          if (!fo.ok) wieder = { ok: false, grund: fo.grund };
-          else {
-            const r = await aufFaktWarten(page, async (p) => {
-              const l = await abschlussLage(p);
-              return l && !l.geschlossen ? l : null;
-            }, 60, 1000);
-            wieder = { ok: !!r.ok, chip: r.wert && r.wert.chip, gewartet_s: r.sekunden, toasts: await neuerToast(page, t1, 5) };
-          }
-        }
+    // ------------------------------------------------------------
+    //  ① LE MOIS DE L HORLOGE TROUVE CLOS : ON LE REPARE, ET ON NE S EN
+    //     DECERNE PAS UN PASS.
+    //
+    //  23.09.2026 — CE QUE L AGENT DU 17.09 AVAIT ECRIT ICI, ET POURQUOI JE LE
+    //  RABAISSE. Il rendait PASS : la moitie « fermer » etait, disait-il, relue
+    //  sur le depot du tour precedent (lecon E), et sa note citait meme un chip
+    //  « ✓ GESCHLOSSEN · GESCHÄFTSFÜHRUNG » que le code ne regardait pas.
+    //  Or la lecon E demande LA MARQUE DU LOT dans un texte visible, et ici il
+    //  n y en a aucune : la boite de cloture ne prend que le mot « SCHLIESSEN »
+    //  (MonatsAbschluss.jsx#schliessen, `wort: "SCHLIESSEN"`), aucun motif, donc
+    //  la cloture n ecrit NULLE PART le nom de ce lot. Ce qui est lu, c est la
+    //  signature d une cloture FORCEE et le nom du profil qui l a posee — deux
+    //  faits qu un autre lot, ou le monde, peuvent avoir poses. Un PASS bati
+    //  la-dessus est un PASS fragile, et un doute reste BLOCKED (lecon H).
+    //
+    //  CE QUI EST JOUE POUR DE BON, EN REVANCHE : LA REOUVERTURE. Le mois de
+    //  l horloge clos verrouille les ecritures de TOUT le lauf (Kraftstoff-
+    //  Abzug, Storno du materiel, Durchführung, Unterkunft) ; le laisser ainsi
+    //  serait la faute du 17.09 repetee. On le rouvre, on relit le 📋, et le
+    //  verdict de la FONCTION reste BLOCKED en nommant ce qui lui manque : un
+    //  mois qui ne soit ni celui de l horloge, ni un mois clos de la campagne.
+    // ------------------------------------------------------------
+    if (rolle === "unfall" || rolle === "unfall-ohne-signatur") {
+      const signatur = rolle === "unfall"
+        ? "AVEC la signature d une cloture forcee (« ⚠ Beim Schließen waren noch N Punkte offen »), donc le depot d une recette"
+        : "SANS signature de cloture forcee — les deux boutons de cloture commencent par « 🔒 », une cloture posee sur un mois « bereit » n en laisse aucune, la provenance ne se prouve donc pas";
+      const form = await abschlussFormularOeffnen(page);
+      if (!form.ok) {
+        return { statut: "FAIL", lu: { monat: cle, lage, besucht: suche.besucht, reparatur: true, signatur: rolle, wiederhergestellt: false },
+          grund: `${cle} est le mois de l HORLOGE et il a ete trouve CLOS, ${signatur} : il doit etre rouvert, mais le formulaire de reouverture ne s ouvre pas : ${form.grund}. LE MOIS ${cle} RESTE CLOS : toutes les ecritures datees de ${cle} sont verrouillees pour les autres lots du lauf (Kraftstoff-Abzug, Storno du materiel, Durchführung, Unterkunft…). Le pupitre doit le rouvrir a la main (Lohn-Monat › MONATSABSCHLUSS › « Monat wieder öffnen », puis un motif, puis « Öffnen »).` };
       }
-    } else wieder = { ok: false, grund: ouvre.grund };
-    lu.wieder_geoeffnet = wieder;
-    lu.wiederhergestellt = !!wieder.ok;
-    lu.rest = `${cle} n avait AUCUNE cloture avant ce geste : il porte desormais une photo de cloture, une ligne de reouverture et la Dokumentation du mois archivee (abschluss/repository.js#schliessen). Le journal est en ajout seul, cela ne se defait pas.`;
-
-    if (!wieder.ok) {
-      return { statut: "FAIL", lu,
-        grund: `${cle} a bien ete ferme et relu (🔒), MAIS IL N A PAS PU ETRE ROUVERT : ${wieder.grund || "le panneau porte toujours 🔒"}. LE MOIS ${cle} RESTE CLOS alors qu il etait OUVERT avant ce geste : toutes les ecritures datees de ${cle} sont verrouillees pour les autres lots du lauf, le pupitre doit le rouvrir a la main (Lohn-Monat › MonatsAbschluss › Monat wieder öffnen).` };
+      const auf = await abschlussOeffnenAusfuehren(page, MOTIF("Wiedereröffnung: der Monat war von einer Probe geschlossen worden und die Kampagne schreibt noch in ihn"));
+      // Le drapeau ne se DECLARE pas : il se relit sur le panneau.
+      const endLage = await abschlussLage(page);
+      const offen = !!(endLage && !endLage.geschlossen);
+      const lu = {
+        reparatur: true, monat: cle, monatLabel: suche.stand.label, besucht: suche.besucht, horloge: jetzt,
+        signatur: rolle, signatur_gelesen: signatur,
+        gelesen: { geschlossen: lage.geschlossen, chip: lage.chip, erzwungen: lage.erzwungen, titel: lage.titel, text: lage.text.slice(0, 400) },
+        formular: form.wie,
+        wieder_geoeffnet: { ok: auf.ok, ungewiss: !!auf.ungewiss, chip: auf.lage && auf.lage.chip, gewartet_s: auf.gewartet_s,
+          antwort: auf.antwort && auf.antwort.antwort, grund: auf.grund || null },
+        nachher_endgueltig: endLage && { geschlossen: endLage.geschlossen, chip: endLage.chip },
+        wiederhergestellt: offen,
+        anmerkung: "ce tour n a RIEN ferme : la moitie « fermer » de la fonction n est pas jouee, et elle n est pas non plus relue — la cloture d un mois n ecrit aucun motif, donc aucune marque de lot (MonatsAbschluss.jsx#schliessen ne demande que le mot « SCHLIESSEN »). Seule la REOUVERTURE est jouee, parce que le mois de l horloge clos verrouille les ecritures de tous les autres lots du lauf.",
+        rest: `la photo de cloture, la ligne de reouverture et les cloches restent au journal, qui est en ajout seul. La Dokumentation de ${cle} avait ete archivee par la cloture (abschluss/repository.js#schliessen) ; la reouverture ne la desarchive pas.`,
+      };
+      if (!offen) {
+        return { statut: "FAIL", lu,
+          grund: `${cle} est le mois de l HORLOGE, trouve CLOS, et IL N A PAS PU ETRE ROUVERT : ${auf.grund || "le panneau ne se relit pas 📋"}. LE MOIS ${cle} RESTE CLOS : toutes les ecritures datees de ${cle} sont verrouillees pour les autres lots du lauf, le pupitre doit le rouvrir a la main (Lohn-Monat › MONATSABSCHLUSS › « Monat wieder öffnen », puis un motif, puis « Öffnen »).` };
+      }
+      return { statut: "BLOCKED", lu,
+        grund: `REPARATION FAITE, FONCTION NON JOUEE. ${cle}, le mois de l HORLOGE, a ete trouve CLOS (${signatur}) ; il a ete ROUVERT et relu 📋 (${auf.gewartet_s} s), ce qui rend aux autres lots du lauf les ecritures datees de ${cle} — Kraftstoff-Abzug, Storno du materiel, Durchführung, Unterkunft. Rouvrir ne detruit rien : la porte pose d abord un point de restauration et GARDE la photo de cloture. `
+          + `Mais « Monat endgültig schließen » n a PAS ete joue ce tour-ci, et il ne le sera pas. `
+          + `(a) CE QU IL ECRIRAIT DE NEUF : la cloture fait produire et archiver « endgueltig » le livre du mois de CHAQUE Abteilung (\`dokumentationRepository.monatArchivieren\`) avec numero et version au registre, sonne deux cloches deterministes, et — sur un mois deja clos qu on referme — remplace \`schnappschuss\` par les chiffres du jour, remet \`notiz\` a null, perd \`erzwungen\`, reecrit \`geschlossenVon\`, \`geschlossenAm\` et les champs de \`herkunftFelder\`. \`#oeffnen\` ne desarchive rien et n annule aucune cloche. `
+          + `(b) PRECONDITION : un mois FERMABLE que ce lot puisse reconnaitre comme le SIEN. La boite de cloture ne demande que le mot « SCHLIESSEN » (chercher \`wort: "SCHLIESSEN"\` dans MonatsAbschluss.jsx), aucun motif : une cloture n ecrit nulle part le nom du lot qui l a posee, et les deux boutons commencent par « 🔒 », donc meme la signature d une cloture forcee ne prouve pas la provenance. `
+          + `(c) QUI LA POSERAIT : personne aujourd hui — il faudrait que la cloture accepte un motif, comme la reouverture l exige deja, ou que le pupitre designe un mois de rebut. La decision appartient a Wilfrid (docs/AUTOPILOT/VT2609/BE-BEFUNDE/offene-anker.json). Mois visites : ${besuchtText(suche.besucht)}.` };
     }
-    return { statut: "PASS", lu };
+
+    // ------------------------------------------------------------
+    //  ② IL N Y A PLUS DE SECONDE BRANCHE : FERMER NE SE JOUE PAS.
+    //
+    //  Jusqu au 23.09, ce geste fermait le mois OUVERT le plus recent puis le
+    //  rouvrait, et appelait cela une remise en etat. La cible normale etait
+    //  le mois de l HORLOGE — celui dans lequel la campagne ecrit encore.
+    //  L aller-retour n est pas neutre : la cloture fait archiver
+    //  « endgueltig » le livre du mois de CHAQUE Abteilung, avec numero et
+    //  version au registre, et `#oeffnen` ne desarchive rien ; elle sonne
+    //  deux cloches deterministes qu aucune reouverture n annule ; et si le
+    //  mois etait deja clos, la refermer remplacerait sa photo par les
+    //  chiffres du jour, effacerait sa note et perdrait son drapeau
+    //  `erzwungen`. Un « refaire » qui ecrit des donnees neuves n est pas un
+    //  retour.
+    //
+    //  Le predicat de recherche ci-dessus ne retient donc plus AUCUN mois
+    //  fermable, et `abschlussSchliessenAusfuehren` a ete retire du fichier :
+    //  on ne garde pas un outil de cloture dormant dans une recette que le
+    //  conducteur rejoue. La seule branche qui ecrit est la REPARATION
+    //  ci-dessus, qui ROUVRE.
+    //
+    //  Ce retour-ci n est atteignable que si `lohnMonatSuchen` rendait
+    //  `ok: true` sans avoir pose `rolle` : on le dit plutot que de le taire.
+    // ------------------------------------------------------------
+    return { statut: "BLOCKED",
+      lu: { monat: cle, lage, besucht: suche.besucht, horloge: jetzt, rolle, nichts_angefasst: true },
+      grund: `le mois ${cle} a ete retenu par la recherche sans role reconnu (« ${rolle || "aucun"} ») : la recette s arrete plutot que de cliquer. Cette fonction ne ferme plus aucun mois — voir le motif de la recherche ci-dessus, points (a) (b) (c).` };
   },
 
   // ==========================================================
@@ -1423,98 +2263,149 @@ export const GESTE = {
   //  remis a zero. La ligne « ↶ Stand vom … » est la trace de ce filet, et
   //  l ecran la rend : on la relit.
   //
-  //  LE MOIS SE CHERCHE A L ECRAN : le plus recent qui porte 🔒 et qui offre
-  //  « Monat wieder öffnen ». Il est REFERME aussitot — la campagne le laisse
-  //  clos, et le geste du 06.10 (Unterkunft) le suppose clos.
+  //  LA PORTE EST EN DEUX TEMPS, ET LE PREMIER EFFACE LE SECOND. Le `linkbtn`
+  //  « Monat wieder öffnen » (MonatsAbschluss.jsx, le bloc rendu tant que
+  //  `oeffnenOffen` est faux) ne fait que `setOeffnenOffen(true)` ; il
+  //  DISPARAIT alors, et cede la place a un textarea de motif OBLIGATOIRE et
+  //  a un bouton « Öffnen » `disabled={busy || !grund.trim()}`. Le second tour
+  //  cherchait le seul lien : 2026-10 et 2026-09, laisses au second temps par
+  //  le geste voisin, se sont lus « clos mais sans Monat wieder öffnen »,
+  //  c est-a-dire « ce profil n a pas le droit » — un verdict faux sur un
+  //  droit qu il a. On accepte donc les DEUX temps (`oeffnenKnopf` OU
+  //  `oeffnenFormular`).
   //
-  //  CE QUE CE RETOUR COUTE, ET QUI DOIT LE SAVOIR. Refermer envoie une photo
-  //  NEUVE (MonatsAbschluss.jsx l.194) et le depot l ecrit par-dessus
-  //  l ancienne (repository.js l.227) : la photo de cloture d origine du mois
-  //  est REMPLACEE par les chiffres du jour, et sa `notiz` repart a `null`.
-  //  C est dit dans `lu.rest`. Le statut depend du retour : un mois laisse
-  //  OUVERT est bien pire encore.
+  //  ------------------------------------------------------------
+  //  23.09.2026 — « ROUVRIR PUIS REFERMER » N EST PAS UNE REMISE EN ETAT,
+  //  ET CE GESTE NE LE FERA PLUS.
+  //
+  //  CE QUE CETTE FONCTION FAISAIT ENCORE CE MATIN : elle prenait le mois clos
+  //  le plus recent, QUEL QU IL SOIT, le rouvrait, puis le REFERMAIT « pour
+  //  restaurer » — et rendait PASS. Or refermer n est pas un retour, c est une
+  //  ecriture NEUVE par-dessus la precedente :
+  //   · `MonatsAbschluss.jsx#schliessen` passe TOUJOURS
+  //     `schnappschuss: schnappschuss({ monat, lohnRes, pruefung })` a la
+  //     porte, et `abschluss/repository.js#schliessen` ecrit
+  //     `schnappschuss: schnappschuss || (alt && alt.schnappschuss) || null` :
+  //     l appelant APPORTE une photo, donc celle que la campagne avait figee —
+  //     la seule contre laquelle `abweichungZumSchnappschuss` mesure l ecart —
+  //     est REMPLACEE par les chiffres du jour, et l ecran dirait desormais
+  //     « ✓ Unverändert seit dem Abschluss » a tous les lecteurs a venir ;
+  //   · la meme ligne `notiz: notiz || null` efface la note de cloture, car cet
+  //     appelant-la n en passe aucune ;
+  //   · `erzwungen: !!erzwungen` perd le drapeau de cloture forcee (la
+  //     reouverture l avait deja remis a `false`).
+  //  Il n existe AUCUNE porte de retour pour ces trois pertes. Et ce meme
+  //  fichier le savait : `chefin-monat-schliessen` refuse mot pour mot le meme
+  //  aller-retour (chercher « ON NE ROUVRE JAMAIS UN MOIS CLOS DU MONDE ») et
+  //  rend BLOCKED. Deux mesures pour la meme question dans un seul lot, c est
+  //  une de trop.
+  //
+  //  CE QUI RESTE JOUABLE, ET C EST LE SEUL CAS : LE MOIS DE L HORLOGE TROUVE
+  //  CLOS AVEC LA SIGNATURE D UNE CLOTURE FORCEE. La campagne ECRIT encore
+  //  dans ce mois-la (quatorze jours joues jusqu au 07.10) ; l y trouver clos,
+  //  avec le « ⚠ Beim Schließen waren noch N Punkte offen » que seul
+  //  « 🔒 Trotzdem schließen » laisse, c est y lire le depot d une recette, pas
+  //  un fait du monde. Le rouvrir REND l etat que la campagne connaissait : la
+  //  reouverture garde la photo (`abschluss/repository.js#oeffnen`, la ligne
+  //  de commentaire « La photo RESTE »), pose un point de restauration avant
+  //  d ecrire, et rend au lauf les ecritures datees de ce mois. On ne le
+  //  referme donc JAMAIS — le refermer rendrait le verrou qu on vient de
+  //  retirer.
+  //
+  //  TOUT AUTRE MOIS CLOS : BLOCKED, avec sa precondition nommee. Ce lot ne
+  //  ferme pas un mois ouvert pour se fabriquer une cible (la fermeture
+  //  verrouillerait le mois pour les autres lots du meme lauf), et il ne
+  //  touche pas a une cloture dont il ne peut pas prouver qu elle est la
+  //  sienne.
+  //  ------------------------------------------------------------
   // ==========================================================
   "chefin-monat-oeffnen": async (page, o) => {
+    const jetzt = await monatJetzt(page);
+    // LE MEME CRITERE QUE `chefin-monat-schliessen`, MOT POUR MOT (chercher
+    // `rolle = st.abschluss.erzwungen ? "unfall"` dans ce fichier) : deux
+    // fonctions du meme lot ne peuvent pas juger la MEME question par deux
+    // mesures differentes. Le mois de l HORLOGE trouve clos, avec la porte de
+    // reouverture rendue, se rouvre — signature de cloture forcee ou non.
+    //
+    // 23.09.2026 — POURQUOI LA SIGNATURE N EST PLUS EXIGEE. Les DEUX boutons
+    // de cloture commencent par « 🔒 » (chercher `🔒 {tt("Monat schließen")}`
+    // et `🔒 {tt("Trotzdem schließen")}` dans MonatsAbschluss.jsx) : une
+    // cloture posee par une recette sur un mois « bereit » ne laisse AUCUNE
+    // signature. L exiger laissait le mois de l horloge verrouille pour tout
+    // le balayage. Et rouvrir ne detruit rien : la porte pose d abord un
+    // point de restauration et GARDE la photo de cloture.
+    //
+    // ET CETTE ANCRE TROUVE SOUVENT LA PLACE VIDE : `chefin-monat-schliessen`
+    // la precede dans cette table et rouvre le meme mois au titre de la
+    // reparation (regle : chaque ancre retire ce qu elle a pose). Les deux
+    // savent le faire pour que le monde soit rendu meme si le conducteur
+    // coupe le lot entre elles ; celle qui arrive apres rend BLOCKED, et le
+    // dit.
     const suche = await lohnMonatSuchen(page, o, (st) => {
       if (!st.abschluss) return { ok: false, grund: "aucun panneau MonatsAbschluss" };
       if (!st.abschluss.geschlossen) return { ok: false, grund: "mois ouvert (📋) — rien a rouvrir" };
-      if (!st.abschluss.oeffnenKnopf) return { ok: false, grund: "clos mais sans « Monat wieder öffnen » : le domaine « abschluss » ne porte pas ce profil" };
+      if (!st.abschluss.rueckwegDa) {
+        return { ok: false, grund: "clos, et le panneau n offre NI « Monat wieder öffnen » NI le formulaire de motif deja ouvert : le domaine « abschluss » ne porte pas ce profil (src/lib/roles.js, la ligne qui commence par `abschluss: { label:`)" };
+      }
+      if (st.monat !== jetzt) {
+        return { ok: false, grund: `clos, et ce n est pas le mois de l horloge (${jetzt}) : sa cloture est un fait de la campagne. Le rouvrir obligerait a le refermer, et refermer ECRASE — photo de cloture remplacee par les chiffres du jour, notiz effacee, drapeau erzwungen perdu (abschluss/repository.js#schliessen) — sans aucune porte de retour` };
+      }
       return { ok: true };
     });
     if (!suche.ok) {
       if (suche.grund) return { statut: "BLOCKED", lu: suche, grund: suche.grund };
-      return { statut: "BLOCKED", lu: { besucht: suche.besucht },
-        grund: `aucun mois CLOS offrant « Monat wieder öffnen » dans la barre — ${besuchtText(suche.besucht)}. Cette fonction ne ferme pas un mois ouvert pour se fabriquer sa precondition : la fermeture verrouillerait les ecritures du mois pour les autres lots du lauf.` };
+      return { statut: "BLOCKED", lu: { besucht: suche.besucht, horloge: jetzt, nichts_angefasst: true },
+        grund: `AUCUN MOIS N EST ROUVRABLE SANS DETRUIRE — ${besuchtText(suche.besucht)}. `
+          + `PRECONDITION : le mois de l HORLOGE (${jetzt}) trouve 🔒 avec la porte de reouverture rendue. C est le SEUL mois clos qu on rouvre : la campagne y ecrit encore, et une recette de ce lot est la seule cause connue de sa cloture. `
+          + `LE PLUS SOUVENT IL EST DEJA OUVERT, et c est le bon etat : \`chefin-monat-schliessen\` precede cette ancre dans la table et rouvre ce mois-la au titre de la reparation. `
+          + `Tout autre mois clos appartient a la campagne : le rouvrir imposerait de le refermer, et refermer n est pas un retour — MonatsAbschluss.jsx#schliessen envoie TOUJOURS une photo neuve et abschluss/repository.js#schliessen l ecrit par-dessus (« schnappschuss: schnappschuss || (alt && alt.schnappschuss) »), la meme ligne remet « notiz » a null et « erzwungen » a la valeur du jour, et la cloture rearchive « endgueltig » le livre du mois de chaque Abteilung. `
+          + `Et ce lot ne ferme AUCUN mois pour se fabriquer une cible : la fermeture verrouillerait toutes les ecritures du mois pour les autres lots du meme lauf. RIEN N A ETE TOUCHE.` };
     }
     const cle = suche.stand.monat;
     const lage = suche.stand.abschluss;
 
-    const t0 = await toasts(page);
-    const ouvre = await abschlussKlick(page, "oeffnen");
-    if (!ouvre.ok) {
-      return { statut: "BLOCKED", lu: { monat: cle, lage, besucht: suche.besucht },
-        grund: `le panneau de ${cle} clos n offre pas « Monat wieder öffnen » : ${ouvre.grund}` };
+    const form = await abschlussFormularOeffnen(page);
+    if (!form.ok) {
+      return { statut: "BLOCKED", lu: { monat: cle, lage, besucht: suche.besucht, horloge: jetzt },
+        grund: `le panneau de ${cle} clos n ouvre pas son formulaire de reouverture : ${form.grund}` };
     }
-    await warten(700);
-    const grund = MOTIF("Wiedereröffnung geprüft — eine Korrektur am geschlossenen Monat");
-    if (!(await abschlussGrundSetzen(page, grund))) {
-      return { statut: "FAIL", lu: { monat: cle, lage, schirm: await schirmText(page, 800) },
-        grund: "le bouton de reouverture a ete clique, mais aucun champ de motif (.kf-beleg-row textarea) n a paru : le motif est pourtant Pflicht" };
-    }
-    await warten(400);
-    const ab = await abschlussKlick(page, "oeffnenAb");
-    if (!ab.ok) return { statut: "FAIL", lu: { monat: cle, lage }, grund: `le motif est pose mais le bouton « Öffnen » reste ferme : ${ab.grund}` };
-    const f = await frageJa(page, {});
-    if (!f.ok) return { statut: "BLOCKED", lu: { monat: cle, lage, frage: f.frage }, grund: `la question « Monat wieder öffnen » n a pas pu etre confirmee : ${f.grund}` };
+    const grund = MOTIF("Wiedereröffnung: der Monat war von einer Probe geschlossen worden und die Kampagne schreibt noch in ihn");
+    const auf = await abschlussOeffnenAusfuehren(page, grund);
+    // LE DERNIER MOT EST CELUI DU PANNEAU, PAS CELUI DE LA FONCTION QUI VIENT
+    // DE CLIQUER (lecon H) : on relit, et on ne declare rien.
+    const endLage = await abschlussLage(page);
+    const offen = !!(endLage && !endLage.geschlossen);
 
-    const offen = await aufFaktWarten(page, async (p) => {
-      const l = await abschlussLage(p);
-      return l && !l.geschlossen ? l : null;
-    }, 60, 1000);
-    const neu = await neuerToast(page, t0, 5);
     const lu = {
-      monat: cle, monatLabel: suche.stand.label, besucht: suche.besucht, motif: grund,
-      vorher: { geschlossen: lage.geschlossen, chip: lage.chip, titel: lage.titel },
-      frage: f.frage, bestaetigt: f.bestaetigt,
-      nachher: offen.wert && { geschlossen: offen.wert.geschlossen, chip: offen.wert.chip, text: offen.wert.text.slice(0, 500) },
-      // Le filet automatique se DIT a l ecran : « ↶ Stand vom … · Wiederherstellen: System-Health ».
-      sicherung: offen.wert ? /↶/.test(offen.wert.text) : null,
-      toasts: neu, gewartet_s: offen.sekunden,
+      monat: cle, monatLabel: suche.stand.label, besucht: suche.besucht, motif: grund, horloge: jetzt,
+      unfall_monat: true,
+      vorher: { geschlossen: lage.geschlossen, chip: lage.chip, titel: lage.titel, erzwungen: lage.erzwungen },
+      formular: form.wie, knopf: auf.knopf,
+      nachher: auf.lage && { geschlossen: auf.lage.geschlossen, chip: auf.lage.chip, text: auf.lage.text.slice(0, 500) },
+      nachher_endgueltig: endLage && { geschlossen: endLage.geschlossen, chip: endLage.chip },
+      // Le filet automatique se DIT a l ecran : « ↶ Stand vom … ».
+      sicherung: auf.lage ? !!auf.lage.sicherung : null,
+      antwort_der_tuer: auf.antwort && auf.antwort.antwort, antwort_nach_s: auf.antwort && auf.antwort.nach_s,
+      gewartet_s: auf.gewartet_s,
+      cloture_forcee_gelesen: !!lage.erzwungen,
+      wieder_geschlossen: { gespielt: false,
+        warum: `${cle} est le mois de l HORLOGE : la campagne y ecrit encore (quatorze jours joues jusqu au 07.10), et une recette de ce lot est la seule cause connue de sa cloture${lage.erzwungen ? " — elle portait d ailleurs la signature d une cloture FORCEE" : " (aucune signature de cloture forcee : les deux boutons commencent par « 🔒 », la provenance ne se prouve pas a l ecran)"}. Le refermer rendrait au lauf le verrou qu on vient de lui retirer — ET refermer n est pas un retour : la photo de cloture serait remplacee par les chiffres du jour, la notiz repartirait a null, le drapeau erzwungen serait perdu (abschluss/repository.js#schliessen), et le livre du mois de chaque Abteilung serait rearchive « endgueltig » (dokumentationRepository.monatArchivieren).` },
+      // Ici, « remettre en etat » VEUT DIRE rouvrir : la campagne avait laisse
+      // ce mois OUVERT, c est une recette qui l avait ferme.
+      wiederhergestellt: offen,
+      bewusst_offen_gelassen: `${cle} reste OUVERT apres ce geste, et c est l etat que la campagne lui connaissait : elle ecrit encore dedans, et les autres lots du lauf (Kraftstoff-Abzug, Storno du materiel, Durchführung, Unterkunft) y ecrivent aussi.`,
+      rest: `${cle} garde sa photo de cloture (abschluss/repository.js#oeffnen, la ligne de commentaire « La photo RESTE ») et porte desormais une ligne de reouverture et un point de restauration ; le journal est en ajout seul. Sa Dokumentation avait ete archivee par la cloture (abschluss/repository.js#schliessen) : la reouverture ne la desarchive pas.`,
     };
-    if (!offen.ok) {
-      const fehler = neu.filter((t) => t.typ === "err").map((t) => t.text).join(" · ");
-      lu.wiederhergestellt = true;   // rien n a ete rouvert : le mois est reste clos
-      return { statut: fehler ? "BLOCKED" : "FAIL", lu,
-        grund: fehler
-          ? `la porte a refuse la reouverture de ${cle} : ${fehler}`
-          : `le panneau de ${cle} porte toujours 🔒 apres ${offen.sekunden} s` };
-    }
 
-    // ON REFERME. La campagne laisse ce mois clos, et la fiche le decrit
-    // elle-meme (« la GF corrige, puis referme le mois »).
-    let wieder = { ok: false, grund: "le panneau rouvert n offre aucun bouton de fermeture" };
-    const t1 = await toasts(page);
-    const l2 = await abschlussLage(page);
-    if (l2 && l2.schliessbar) {
-      const cz = await abschlussKlick(page, "zu");
-      if (cz.ok) {
-        const fz = await frageJa(page, { wortAusPlatzhalter: true });
-        if (fz.ok) {
-          const r = await aufFaktWarten(page, async (p) => {
-            const l = await abschlussLage(p);
-            return l && l.geschlossen ? l : null;
-          }, 60, 1000);
-          wieder = { ok: !!r.ok, chip: r.wert && r.wert.chip, gewartet_s: r.sekunden, toasts: await neuerToast(page, t1, 5) };
-        } else wieder = { ok: false, grund: fz.grund, frage: fz.frage };
-      } else wieder = { ok: false, grund: cz.grund };
+    if (!offen) {
+      return { statut: auf.antwort && auf.antwort.refus ? "BLOCKED" : "FAIL", lu,
+        grund: `${cle} n a pas pu etre rouvert : ${auf.grund || "le panneau porte toujours 🔒"}`
+          + (endLage ? "" : " (et le panneau MonatsAbschluss ne se rend plus du tout : l etat n a meme pas pu etre relu)")
+          + `. LE MOIS ${cle} RESTE CLOS alors qu il est le mois de l HORLOGE : toutes les ecritures datees de ${cle} sont verrouillees pour les autres lots du lauf. Le pupitre doit le rouvrir a la main (Lohn (automatisch) › Lohn-Monat › MONATSABSCHLUSS › « Monat wieder öffnen », puis un motif, puis « Öffnen »).` };
     }
-    lu.wieder_geschlossen = wieder;
-    lu.wiederhergestellt = !!wieder.ok;
-    lu.rest = `refermer ${cle} envoie une photo NEUVE (MonatsAbschluss.jsx l.194) que le depot ecrit par-dessus l ancienne (abschluss/repository.js l.227) : la photo de cloture d origine de ${cle} est remplacee par les chiffres du jour et sa « notiz » repart a null. La ligne de reouverture et les cloches restent au journal, qui est en ajout seul.`;
-
-    if (!wieder.ok) {
+    if (auf.antwort && auf.antwort.refus) {
       return { statut: "FAIL", lu,
-        grund: `${cle} a bien ete rouvert et relu (📋), MAIS IL N A PAS PU ETRE REFERME : ${wieder.grund || "le panneau porte toujours 📋"}. LE MOIS ${cle} RESTE OUVERT alors que la campagne le laissait CLOS : les heures et les taux de tous les hommes de ${cle} sont a nouveau modifiables, le pupitre doit le refermer a la main (Lohn-Monat › MonatsAbschluss › 🔒).` };
+        grund: `le panneau de ${cle} se relit 📋, MAIS LA PORTE AVAIT CITE UN REFUS : « ${auf.antwort.refus} ». Les deux lectures se contredisent, et ce lot ne tranche pas un doute en vert. Le pupitre doit verifier l etat de ${cle} a la main (Lohn (automatisch) › Lohn-Monat › MONATSABSCHLUSS).` };
     }
     return { statut: "PASS", lu };
   },
@@ -1585,35 +2476,96 @@ export const GESTE = {
     }
     const kasten = ziel.kaesten.find((k) => !k.an && !k.gesperrt);
 
-    const kastenKlick = (i, j) => page.evaluate(({ i, j }) => {
+    // ------------------------------------------------------------
+    //  23.09.2026 — LA PORTE DE RETOUR, CONSTATEE AVANT (regle 2).
+    //
+    //  Cocher une case ECRASE la regle du Wortlaut pour ce domaine (« Ein
+    //  Haken ersetzt die Standard-Liste dieses Bereichs ») : c est un geste de
+    //  la famille visee par la regle 2. Le bouton « Standard » qui la rend
+    //  n existe pas encore sur la ligne choisie — on la choisit justement sans
+    //  surcharge, pour que le retour soit EXACT — mais l ecran dit deja qu il
+    //  existera : dans App.jsx, la section « SCHREIBRECHTE — WER DARF IN
+    //  WELCHEM BEREICH SCHREIBEN » est rendue tout entiere sous
+    //  `darfRegelnAendern`, et la troisieme cellule de chaque ligne porte
+    //  `{eigen && <button className="linkbtn" onClick={() => rechteStandard(b)}>`.
+    //  Une case COCHABLE (non `disabled`, donc hors `unentziehbar`) dans cette
+    //  section prouve donc `darfRegelnAendern`, et le bouton paraitra des que
+    //  la ligne aura sa surcharge. Quand une AUTRE ligne porte deja son
+    //  « Standard », c est la porte elle-meme qui est sous les yeux.
+    //
+    //  ET LE RANG EST STABLE ICI, contrairement au reste du lot : les lignes
+    //  viennent de `Object.keys(SCHREIB_BEREICHE).map(b => ...)`, une liste
+    //  CONSTANTE. Cocher une case ne retire ni ne reordonne aucune ligne, et
+    //  la relecture croise de toute facon le domaine par son libelle.
+    // ------------------------------------------------------------
+    const zeugeEigen = vorher.zeilen.find((z) => z.eigen);
+    const rueckweg = {
+      da: true,
+      wie: zeugeEigen
+        ? `la ligne « ${zeugeEigen.bereich} », qui porte deja une surcharge, offre son bouton « Standard » : la porte de retour est rendue et active a l ecran`
+        : `la case « ${kasten.rolle} » de « ${ziel.bereich} » est cochable (non disabled) dans la section SCHREIBRECHTE, que App.jsx ne rend qu entiere sous « darfRegelnAendern » ; la troisieme cellule de chaque ligne porte « {eigen && <button className="linkbtn" onClick={() => rechteStandard(b)}> » — le bouton « Standard » paraitra donc des que la ligne aura sa surcharge`,
+      zeuge: zeugeEigen ? zeugeEigen.bereich : null,
+    };
+
+    // ------------------------------------------------------------
+    //  23.09.2026 — L IDENTITE SE RELIT DANS LE MEME `evaluate` QUE LE CLIC
+    //  (regle 2). Le rang des lignes vient bien d une liste CONSTANTE, mais
+    //  une garantie qui repose sur la lecture d un fichier de src/ n est pas
+    //  une mesure : la seule preuve qui vaille est celle que l ecran rend au
+    //  moment ou l on agit. On croise donc le LIBELLE du domaine (tds[0]) et
+    //  celui de la case (son <label>) avant de toucher quoi que ce soit, et
+    //  a chaque relecture. Ces libelles servent d IDENTITE entre deux
+    //  lectures de la MEME page dans la MEME langue, jamais de verdict : la
+    //  regle 3 reste entiere.
+    // ------------------------------------------------------------
+    const zelle = (i, j, bereich, rolle) => page.evaluate(({ i, j, bereich, rolle }) => {
+      const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
       const t = [...document.querySelectorAll("table.tbl")].find((x) =>
         x.querySelectorAll("tbody tr").length >= 10
         && x.querySelectorAll('tbody tr input[type="checkbox"]').length >= 30);
       const tr = t ? [...t.querySelectorAll("tbody tr")][i] : null;
-      const c = tr ? [...tr.querySelectorAll('input[type="checkbox"]')][j] : null;
-      if (!c || c.disabled) return false;
+      if (!tr) return { ok: false, grund: `la ligne de rang ${i} a disparu de la matrice des droits` };
+      const tds = [...tr.querySelectorAll("td")];
+      const gelesen = n((tds[0] || {}).innerText || "");
+      if (gelesen !== bereich) return { ok: false, grund: `la ligne de rang ${i} porte « ${gelesen} » et non « ${bereich} » : la matrice a bouge entre la lecture et le geste` };
+      const c = [...tr.querySelectorAll('input[type="checkbox"]')][j];
+      if (!c) return { ok: false, grund: `la case de rang ${j} a disparu de la ligne « ${bereich} »` };
+      const cr = n((c.closest("label") || {}).innerText || "");
+      if (cr !== rolle) return { ok: false, grund: `la case de rang ${j} de « ${bereich} » porte « ${cr} » et non « ${rolle} »` };
+      return { ok: true, an: !!c.checked, gesperrt: !!c.disabled,
+        eigen: !!(tds[2] && tds[2].querySelector("button.linkbtn")) };
+    }, { i, j, bereich, rolle });
+
+    const kastenKlick = (i, j, bereich, rolle) => page.evaluate(({ i, j, bereich, rolle }) => {
+      const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+      const t = [...document.querySelectorAll("table.tbl")].find((x) =>
+        x.querySelectorAll("tbody tr").length >= 10
+        && x.querySelectorAll('tbody tr input[type="checkbox"]').length >= 30);
+      const tr = t ? [...t.querySelectorAll("tbody tr")][i] : null;
+      if (!tr) return { ok: false, grund: `la ligne de rang ${i} a disparu de la matrice des droits` };
+      const gelesen = n(((([...tr.querySelectorAll("td")])[0]) || {}).innerText || "");
+      if (gelesen !== bereich) return { ok: false, grund: `la ligne de rang ${i} porte « ${gelesen} » et non « ${bereich} » : la matrice a bouge entre la lecture et le clic, RIEN N A ETE COCHE` };
+      const c = [...tr.querySelectorAll('input[type="checkbox"]')][j];
+      if (!c) return { ok: false, grund: `la case de rang ${j} a disparu de la ligne « ${bereich} »` };
+      const cr = n((c.closest("label") || {}).innerText || "");
+      if (cr !== rolle) return { ok: false, grund: `la case de rang ${j} de « ${bereich} » porte « ${cr} » et non « ${rolle} » : RIEN N A ETE COCHE` };
+      if (c.disabled) return { ok: false, grund: `la case « ${rolle} » de « ${bereich} » s est verrouillee entre la lecture et le clic` };
       c.scrollIntoView({ block: "center", behavior: "instant" }); c.click();
-      return true;
-    }, { i, j });
+      return { ok: true };
+    }, { i, j, bereich, rolle });
 
     const t0 = await toasts(page);
-    if (!(await kastenKlick(ziel.i, kasten.j))) {
-      return { statut: "BLOCKED", lu: { bereich: ziel.bereich, rolle: kasten.rolle }, grund: "la case visee a disparu ou s est verrouillee entre la lecture et le clic" };
+    const klick = await kastenKlick(ziel.i, kasten.j, ziel.bereich, kasten.rolle);
+    if (!klick.ok) {
+      return { statut: "BLOCKED", lu: { bereich: ziel.bereich, rolle: kasten.rolle }, grund: `${klick.grund}. La matrice est intacte.` };
     }
-    const posee = await aufFaktWarten(page, async (p) => {
-      const m = await p.evaluate(({ i, j }) => {
-        const t = [...document.querySelectorAll("table.tbl")].find((x) =>
-          x.querySelectorAll("tbody tr").length >= 10
-          && x.querySelectorAll('tbody tr input[type="checkbox"]').length >= 30);
-        const tr = t ? [...t.querySelectorAll("tbody tr")][i] : null;
-        const tds = tr ? [...tr.querySelectorAll("td")] : [];
-        const c = tr ? [...tr.querySelectorAll('input[type="checkbox"]')][j] : null;
-        return c ? { an: !!c.checked, eigen: !!(tds[2] && tds[2].querySelector("button.linkbtn")) } : null;
-      }, { i: ziel.i, j: kasten.j });
-      return m && m.an && m.eigen ? m : null;
+    const posee = await aufFaktWarten(page, async () => {
+      const m = await zelle(ziel.i, kasten.j, ziel.bereich, kasten.rolle);
+      return m.ok && m.an && m.eigen ? m : null;
     }, 45, 1000);
     const neu = await neuerToast(page, t0, 5);
-    const zwischen = (await matrix()).zeilen[ziel.i];
+    // Et la ligne du rapport se retrouve par son LIBELLE, pas par son rang.
+    const zwischen = ((await matrix()) || { zeilen: [] }).zeilen.find((z) => z.bereich === ziel.bereich) || null;
 
     if (!posee.ok) {
       const fehler = neu.filter((t) => t.typ !== "").map((t) => `${t.typ}: ${t.text}`).join(" · ");
@@ -1624,39 +2576,49 @@ export const GESTE = {
           : `la case « ${kasten.rolle} » du domaine « ${ziel.bereich} » n est pas cochee ou le bouton « Standard » n a pas paru apres ${posee.sekunden} s — sans lui, rien ne prouve qu une surcharge a ete ecrite` };
     }
 
-    // Retour au standard : le bouton de la ligne, celui-la meme que la fiche nomme.
-    const retour = await page.evaluate((i) => {
+    // Retour au standard : le bouton de la ligne, celui-la meme que la fiche
+    // nomme — et la ligne se reconnait par son LIBELLE dans le meme evaluate.
+    const retour = await page.evaluate(({ i, bereich }) => {
+      const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
       const t = [...document.querySelectorAll("table.tbl")].find((x) =>
         x.querySelectorAll("tbody tr").length >= 10
         && x.querySelectorAll('tbody tr input[type="checkbox"]').length >= 30);
       const tr = t ? [...t.querySelectorAll("tbody tr")][i] : null;
-      const tds = tr ? [...tr.querySelectorAll("td")] : [];
+      if (!tr) return { ok: false, grund: `la ligne de rang ${i} a disparu de la matrice des droits` };
+      const tds = [...tr.querySelectorAll("td")];
+      const gelesen = n((tds[0] || {}).innerText || "");
+      if (gelesen !== bereich) return { ok: false, grund: `la ligne de rang ${i} porte « ${gelesen} » et non « ${bereich} » : le bouton « Standard » n a PAS ete clique` };
       const b = tds[2] ? tds[2].querySelector("button.linkbtn") : null;
-      if (!b) return false;
+      if (!b) return { ok: false, grund: `la ligne « ${bereich} » n offre aucun bouton « Standard » (troisieme cellule, button.linkbtn)` };
       b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
-      return true;
-    }, ziel.i);
-    let zurueck = { ok: false, grund: "le bouton « Standard » n a pas ete trouve apres l ajout" };
-    if (retour) {
-      const r = await aufFaktWarten(page, async (p) => {
-        const m = await p.evaluate(({ i, j }) => {
-          const t = [...document.querySelectorAll("table.tbl")].find((x) =>
-            x.querySelectorAll("tbody tr").length >= 10
-            && x.querySelectorAll('tbody tr input[type="checkbox"]').length >= 30);
-          const tr = t ? [...t.querySelectorAll("tbody tr")][i] : null;
-          const tds = tr ? [...tr.querySelectorAll("td")] : [];
-          const c = tr ? [...tr.querySelectorAll('input[type="checkbox"]')][j] : null;
-          return c ? { an: !!c.checked, eigen: !!(tds[2] && tds[2].querySelector("button.linkbtn")) } : null;
-        }, { i: ziel.i, j: kasten.j });
-        return m && !m.an && !m.eigen ? m : null;
+      return { ok: true };
+    }, { i: ziel.i, bereich: ziel.bereich });
+    let zurueck = { ok: false, grund: retour.grund || "le bouton « Standard » n a pas ete trouve apres l ajout" };
+    if (retour.ok) {
+      const r = await aufFaktWarten(page, async () => {
+        const m = await zelle(ziel.i, kasten.j, ziel.bereich, kasten.rolle);
+        return m.ok && !m.an && !m.eigen ? m : null;
       }, 45, 1000);
-      zurueck = { ok: !!r.ok, lu: r.wert, gewartet_s: r.sekunden };
+      // Sous le balayage une ecriture met une a trois minutes : on ne declare
+      // pas le retour manque avant d avoir attendu la file et relu.
+      if (!r.ok) {
+        await schreibungenAbwarten(page, 240);
+        const r2 = await aufFaktWarten(page, async () => {
+          const m = await zelle(ziel.i, kasten.j, ziel.bereich, kasten.rolle);
+          return m.ok && !m.an && !m.eigen ? m : null;
+        }, 60, 1500);
+        zurueck = { ok: !!r2.ok, lu: r2.wert, gewartet_s: r.sekunden + r2.sekunden, schreibungen_abgewartet: true,
+          grund: r2.ok ? null : "la case reste cochee ou le bouton « Standard » est reste, file d ecritures attendue comprise" };
+      } else {
+        zurueck = { ok: true, lu: r.wert, gewartet_s: r.sekunden };
+      }
     }
     await schreibungenAbwarten(page, 45);
 
     const lu = {
       matrix_titel: vorher.titel,
       bereich: ziel.bereich, rolle_hinzugefuegt: kasten.rolle,
+      rueckweg_vorher_geprueft: rueckweg,
       vorher: { an: kasten.an, eigen: ziel.eigen },
       nachher: { an: posee.wert.an, eigen: posee.wert.eigen, rollen: zwischen && zwischen.kaesten.filter((k) => k.an).map((k) => k.rolle) },
       standard_zurueck: zurueck,
@@ -1694,10 +2656,51 @@ export const GESTE = {
   //  voisine, un Storno du monde que personne n avait le droit de defaire.
   //  La ligne se retrouve donc par une SIGNATURE de son contenu, unique, et le
   //  statut depend de la levee du Storno.
+  //
+  //  ------------------------------------------------------------
+  //  LA PORTE DE RETOUR SE CONSTATE AVANT DE POSER (lecon G).
+  //
+  //  CE QUI A ETE CASSE LE 17.09 : le Storno a ete pose sur l Ausgabe
+  //  « VT2609 ATWS-Set · 07.10.2026 10:08 », relu, et n a JAMAIS pu etre leve.
+  //  Le materiel est reste compte au Lager alors qu il est sur la Baustelle,
+  //  et le motif accusait un droit manquant — a tort.
+  //
+  //  LA CAUSE EST UNE ASYMETRIE DE L APPLICATION, et elle se greppe :
+  //  `material/repository.js#stornoAufheben` garde son geste par
+  //  `monatSperrePruefen(alt.storniertTs || alt.ts, "Storno aufheben")`, tandis
+  //  que `material/repository.js#ausgabeStornieren` n a AUCUN garde de mois.
+  //  Poser un Storno pendant que le mois de l horloge est clos, c est poser un
+  //  Storno SANS RETOUR. Et le mois etait clos par le geste precedent du MEME
+  //  lot (`chefin-monat-schliessen`).
+  //
+  //  `storniertTs` est pose a `new Date()` par `ausgabeStornieren` : le mois
+  //  qui compte est donc celui de l HORLOGE, pas celui de l Ausgabe visee. Ce
+  //  geste commence donc par aller LIRE ce mois-la sur le panneau qui le porte
+  //  (Lohn-Monat › MONATSABSCHLUSS). Il ne touche a rien : il navigue, il lit,
+  //  il revient. Un mois clos, ou un mois illisible, rend BLOCKED en le
+  //  nommant — on ne pose rien dont on ne sache defaire.
+  //  ------------------------------------------------------------
   // ==========================================================
   "chefin-material-admin": async (page, o) => {
+    // ① LA PORTE DE RETOUR, AVANT TOUT LE RESTE.
+    const jetzt = await monatJetzt(page);
+    const monat = await monatZustandLesen(page, o, jetzt);
+    if (!monat.ok) {
+      return { statut: "BLOCKED", lu: { horloge: jetzt, monat },
+        grund: `la porte de retour du Storno n a pas pu etre CONSTATEE avant de poser : ${monat.grund}. `
+          + `« ↺ Storno aufheben » passe par monatSperrePruefen(storniertTs) (material/repository.js#stornoAufheben) alors que le Storno lui-meme n a aucun garde de mois (#ausgabeStornieren) : tant que l etat du mois ${jetzt} n est pas lu, poser un Storno peut le poser SANS RETOUR. Rien n a ete touche.` };
+    }
+    if (monat.geschlossen) {
+      return { statut: "BLOCKED", lu: { horloge: jetzt, monat },
+        grund: `PRECONDITION DU MONDE : le mois de l horloge ${jetzt} est CLOS (🔒${monat.chip ? ` · « ${monat.chip} »` : ""}). `
+          + `Le Storno d une Ausgabe n a aucun garde de mois (material/repository.js#ausgabeStornieren), mais sa levee en a un — `
+          + `monatSperrePruefen(alt.storniertTs || alt.ts, "Storno aufheben") dans #stornoAufheben — et storniertTs serait date de ${jetzt}. `
+          + `Poser le Storno maintenant le poserait SANS RETOUR, et le materiel resterait compte au Lager alors qu il est sur la Baustelle : c est exactement ce qui a ete casse le 17.09. RIEN N A ETE POSE. `
+          + `LE GESTE QUI LEVE CETTE PRECONDITION : « chefin-monat-schliessen » et « chefin-monat-oeffnen » de ce meme lot rouvrent le mois de l HORLOGE des qu ils le trouvent clos avec sa porte de reouverture rendue — les deux le font, pour que le verrou tombe meme si le conducteur coupe le lot entre elles. Ils passent tous deux AVANT cette ancre dans la table, donc si le mois est encore clos ici, c est que leur reouverture a echoue : leur propre motif le dit. Sinon le pupitre tranche a la main (Lohn (automatisch) › Lohn-Monat › MONATSABSCHLUSS › « Monat wieder öffnen », motif obligatoire, puis « Öffnen »)${monat.rueckwegDa ? "" : " — et le panneau n offre AUCUNE porte de reouverture a ce profil, il faut donc un profil qui porte le domaine « abschluss »"}.` };
+    }
+
     const nav = await zuAnsicht(page, o, "PLANUNG", "Material-QR", "matverfolgung");
-    if (!nav.ok) return { statut: "BLOCKED", lu: { aktiv: nav.aktiv }, grund: nav.grund };
+    if (!nav.ok) return { statut: "BLOCKED", lu: { aktiv: nav.aktiv, horloge: jetzt, monat }, grund: nav.grund };
 
     // L onglet Journal : son pictogramme 🕓 ne se traduit pas.
     const reiter = await page.evaluate(() => {
@@ -1800,51 +2803,133 @@ export const GESTE = {
 
     // Le bouton peut refuser AVANT la question (« Nichts mehr draußen ») : on
     // essaie les candidats l un apres l autre, jusqu a ce qu une boite s ouvre.
+    //
+    //  23.09.2026 — ET ON NE CLIQUE JAMAIS PAR-DESSUS UNE QUESTION OUVERTE.
+    //  Cinq secondes d attente sous le balayage, c est peu : une boite nee en
+    //  retard restait ouverte, le candidat SUIVANT etait clique, et le `oui`
+    //  donne plus bas confirmait alors le Storno du candidat PRECEDENT pendant
+    //  que la recette croyait viser l autre — un Storno pose sur une ligne que
+    //  personne n irait lever. On laisse donc 12 s a la boite, et toute boite
+    //  trouvee ouverte est FERMEE par « Abbrechen » avant le coup suivant.
     let ziel = null; const refus = [];
     for (const k of kandidaten.slice(0, 5)) {
+      if (await frageDa(page)) { await frageNein(page); await warten(500); }
       const t0 = await toasts(page);
       const c = await stornoKlick(k.sig, "↩");
       if (!c.ok) { refus.push({ zeile: k.material, grund: c.grund }); continue; }
-      if ((await aufFaktWarten(page, frageDa, 5, 300)).ok) { ziel = k; break; }
+      if ((await aufFaktWarten(page, frageDa, 12, 300)).ok) { ziel = k; break; }
       refus.push({ zeile: k.material, toasts: await neuerToast(page, t0, 3) });
+      if (await frageDa(page)) { await frageNein(page); await warten(500); }
     }
     if (!ziel) {
       return { statut: "BLOCKED", lu: { werkzeuge: vorher.werkzeuge, versuche: refus },
         grund: `aucun des ${Math.min(5, kandidaten.length)} boutons « ↩ Storno » essayes n a ouvert sa question : la porte refuse avant (rien ne serait rendu au Lager)` };
     }
 
-    const t0 = await toasts(page);
+    // La guette est armee AVANT la confirmation (lecon B) : le mot de la porte
+    // vit 2600 ms et la relecture qui suit le mangeait.
+    const marke = await toastWache(page);
     const f = await frageJa(page, { eingabe: MOTIF("Storno zur Prüfung der Administrator-Werkzeuge — wird sofort wieder aufgehoben") });
-    if (!f.ok) return { statut: "BLOCKED", lu: { ziel, frage: f.frage }, grund: `la question « Diese Ausgabe wirklich stornieren? » n a pas pu etre confirmee : ${f.grund}` };
+    if (!f.ok) {
+      // 23.09.2026 — DEUX FAUTES DANS UNE SEULE LIGNE DE SORTIE.
+      //  ① LA BOITE RESTAIT OUVERTE. La boucle des candidats ci-dessus appelle
+      //     `frageNein` avant et apres chaque coup precisement pour ne jamais
+      //     cliquer par-dessus une question ouverte — mais cette sortie-la
+      //     partait sans fermer. Le geste SUIVANT du lauf heritait alors d un
+      //     « Diese Ausgabe wirklich stornieren? » ouvert, et son premier
+      //     « oui » confirmait le Storno de CETTE ligne-ci. C est la 10e forme
+      //     du faux vert, en pire.
+      //  ② `wiederhergestellt: true` ETAIT DECLARE. On le RELIT sur la ligne
+      //     (lecon H) : `zeileVon` est sous la main, et un Storno peut fort
+      //     bien etre parti quand la boite a ete confirmee puis perdue.
+      await frageNein(page);
+      const l = await zeileVon(ziel.sig);
+      const intakt = !!(l && !l.chip);
+      return { statut: intakt ? "BLOCKED" : "FAIL",
+        lu: { horloge: jetzt, monat, ziel, frage: f.frage, zeile_jetzt: l, wiederhergestellt: intakt },
+        grund: `la question « Diese Ausgabe wirklich stornieren? » n a pas pu etre confirmee : ${f.grund}`
+          + (intakt
+            ? " — la boite a ete refermee par « Abbrechen » et la ligne se relit SANS le jeton .mv-storno : rien n a ete pose."
+            : ` — ET LA LIGNE NE SE RELIT PAS INTACTE (${l ? "elle porte le jeton .mv-storno" : "sa signature ne se retrouve plus dans le Journal"}) : l AUSGABE « ${ziel.material} · ${ziel.menge} · ${ziel.baustelle} · ${ziel.empfaenger} » DU ${ziel.wann} EST PEUT-ETRE STORNEE, et le materiel compte au Lager alors qu il est sur la Baustelle. Le pupitre doit verifier cette ligne et, si elle porte le Storno, cliquer « ↺ Storno aufheben » (Material-QR › 🕓 Journal).`) };
+    }
 
+    const antwortStorno = await antwortAbwarten(page, marke);
     const storniert = await aufFaktWarten(page, async () => {
       const l = await zeileVon(ziel.sig);
       return l && l.chip ? l : null;
-    }, 60, 1000);
-    const neuStorno = await neuerToast(page, t0, 5);
+    }, 180, 1500);
+    const neuStorno = antwortStorno.toasts;
+    // UN REFUS CITE : la porte n a rien ecrit, la ligne est intacte.
+    if (!storniert.ok && antwortStorno.refus) {
+      // Le drapeau se DERIVE de la ligne relue, il ne se declare pas : un refus
+      // cite dit que la porte a rendu la main, pas que la ligne est intacte.
+      const lRefus = await zeileVon(ziel.sig);
+      const intaktRefus = !!(lRefus && !lRefus.chip);
+      return { statut: intaktRefus ? "BLOCKED" : "FAIL",
+        lu: { horloge: jetzt, monat, ziel, toasts: neuStorno, gewartet_s: storniert.sekunden,
+          zeile_jetzt: lRefus, wiederhergestellt: intaktRefus },
+        grund: `la porte a refuse le Storno : « ${antwortStorno.refus} »`
+          + (intaktRefus
+            ? ` — la ligne « ${ziel.material} · ${ziel.baustelle} » (${ziel.wann}) se relit SANS le jeton .mv-storno : elle n a pas bouge`
+            : ` — MAIS LA LIGNE « ${ziel.material} · ${ziel.menge} · ${ziel.baustelle} · ${ziel.empfaenger} » DU ${ziel.wann} NE SE RELIT PAS INTACTE (${lRefus ? "elle porte le jeton .mv-storno" : "sa signature ne se retrouve plus dans le Journal"}) : le refus et l ecran se contredisent, le materiel est peut-etre compte au Lager alors qu il est sur la Baustelle. Le pupitre doit cliquer « ↺ Storno aufheben » sur cette ligne (Material-QR › 🕓 Journal)`) };
+    }
     if (!storniert.ok) {
-      const fehler = neuStorno.filter((t) => t.typ === "err").map((t) => t.text).join(" · ");
-      return { statut: fehler ? "BLOCKED" : "FAIL",
-        lu: { ziel, toasts: neuStorno, gewartet_s: storniert.sekunden, zeile_jetzt: await zeileVon(ziel.sig) },
-        grund: fehler
-          ? `la porte a refuse le Storno : ${fehler}`
-          : `la ligne « ${ziel.material} · ${ziel.baustelle} » (${ziel.wann}) ne porte pas le jeton « storniert » (.mv-storno) apres ${storniert.sekunden} s` };
+      // 23.09.2026 — ON NE PART PAS SANS AVOIR REGARDE UNE SECONDE FOIS. La
+      // boite a ete confirmee et rien ne l a refusee : le Storno peut etre
+      // encore EN FILE. Partir maintenant, c est le laisser se poser derriere
+      // nous sans que personne ne le leve — la faute du 17.09, a l identique.
+      await schreibungenAbwarten(page, 240);
+      const spaet = await aufFaktWarten(page, async () => {
+        const l = await zeileVon(ziel.sig);
+        return l && l.chip ? l : null;
+      }, 60, 1500);
+      if (!spaet.ok) {
+        const l = await zeileVon(ziel.sig);
+        return { statut: "FAIL",
+          lu: { horloge: jetzt, monat, ziel, toasts: neuStorno, gewartet_s: storniert.sekunden,
+            zeile_jetzt: l, wiederhergestellt: !!(l && !l.chip) },
+          grund: `la ligne « ${ziel.material} · ${ziel.baustelle} » (${ziel.wann}) ne porte pas le jeton « storniert » (.mv-storno) apres ${storniert.sekunden} s, puis apres une seconde attente ecritures retombees · ${antwortWort(antwortStorno)}`
+            + (l && !l.chip
+              ? " — la ligne se relit SANS jeton, donc le Storno n a pas pris et le monde est intact."
+              : ` — ET LA LIGNE NE SE RELIT PLUS (${l ? "jeton present" : "signature introuvable dans le Journal"}) : le Storno a PEUT-ETRE pris. Le pupitre doit verifier cette ligne et, si elle porte « storniert », cliquer « ↺ Storno aufheben » (Material-QR › 🕓 Journal).`) };
+      }
+      storniert.ok = true; storniert.wert = spaet.wert; storniert.sekunden += spaet.sekunden;
     }
 
-    // On leve le Storno : le materiel repart sur la Baustelle, le monde revient.
-    const t1 = await toasts(page);
+    // ------------------------------------------------------------
+    //  ON LEVE LE STORNO : le materiel repart sur la Baustelle.
+    //
+    //  23.09.2026 — CE RETOUR EST CE QUI COMPTE LE PLUS DANS CE GESTE, et il
+    //  etait le plus presse de tous : un `neuerToast(…, 5)` pour le mot de la
+    //  porte et 60 s pour la relecture. Sous le balayage, huit profils ecrivent
+    //  en meme temps et une ecriture met une a trois minutes (lecon B) : ces
+    //  deux durees jugeaient une ecriture ENCORE EN FILE, et le FAIL laissait
+    //  le materiel compte au Lager. La guette est donc armee AVANT le clic, on
+    //  attend la REPONSE de la porte, la relecture a 180 s, et un echec qui
+    //  n est pas un refus CITE se rejoue UNE fois apres que les ecritures en
+    //  vol sont retombees.
+    // ------------------------------------------------------------
     let aufheben = { ok: false, grund: "aucun bouton « ↺ » sur la ligne stornierte" };
-    const cAuf = await stornoKlick(ziel.sig, "↺");
-    if (cAuf.ok) {
+    for (let versuch = 1; versuch <= 2 && !aufheben.ok; versuch++) {
+      if (versuch === 2) await schreibungenAbwarten(page, 180);
+      const marke = await toastWache(page);
+      const cAuf = await stornoKlick(ziel.sig, "↺");
+      if (!cAuf.ok) { aufheben = { ok: false, versuch, grund: cAuf.grund }; continue; }
       const fa = await frageJa(page, { eingabe: MOTIF("Storno aufgehoben — der Vorbefund wird unverändert wiederhergestellt") });
-      if (fa.ok) {
-        const r = await aufFaktWarten(page, async () => {
-          const l = await zeileVon(ziel.sig);
-          return l && !l.chip ? l : null;
-        }, 60, 1000);
-        aufheben = { ok: !!r.ok, lu: r.wert, gewartet_s: r.sekunden, toasts: await neuerToast(page, t1, 5) };
-      } else aufheben = { ok: false, grund: fa.grund, frage: fa.frage };
-    } else aufheben = { ok: false, grund: cAuf.grund };
+      if (!fa.ok) { aufheben = { ok: false, versuch, grund: fa.grund, frage: fa.frage }; continue; }
+      const antwort = await antwortAbwarten(page, marke);
+      const r = await aufFaktWarten(page, async () => {
+        const l = await zeileVon(ziel.sig);
+        return l && !l.chip ? l : null;
+      }, 180, 1500);
+      aufheben = { ok: !!r.ok, versuch, lu: r.wert, gewartet_s: r.sekunden,
+        knopf: cAuf.label, toasts: antwort.toasts, antwort_nach_s: antwort.nach_s,
+        refus: antwort.refus || null,
+        grund: r.ok ? null : `la ligne porte toujours le jeton « storniert » (.mv-storno) apres ${r.sekunden} s · ${antwortWort(antwort)}` };
+      // Un refus CITE est la reponse de la porte, pas une lenteur : le rejouer
+      // ne ferait que le redire, et un second Storno n est pas en jeu ici.
+      if (antwort.refus) break;
+    }
 
     // L Audit des actions administratives — il n existe que pour l admin.
     const audit = await page.evaluate(() => {
@@ -1857,20 +2942,29 @@ export const GESTE = {
       return { summary: n(s ? s.innerText : ""), zeilen: [...d.querySelectorAll(".fns")].map((x) => n(x.innerText)).slice(0, 8) };
     });
 
+    // Le dernier mot est celui de la LIGNE, pas celui de la boucle qui vient de
+    // cliquer : `wiederhergestellt` se relit (lecon H).
+    const zeileEnde = await zeileVon(ziel.sig);
     const lu = {
+      horloge: jetzt,
+      rueckweg_vorher_geprueft: { monat: monat.monat, geschlossen: monat.geschlossen, chip: monat.chip,
+        warum: "« ↺ Storno aufheben » passe par monatSperrePruefen(storniertTs) — material/repository.js#stornoAufheben — alors que le Storno lui-meme n en a aucun (#ausgabeStornieren)" },
       werkzeuge: vorher.werkzeuge,
       zeile: { material: ziel.material, menge: ziel.menge, baustelle: ziel.baustelle, empfaenger: ziel.empfaenger, wann: ziel.wann },
       nach_storno: storniert.wert,
       toasts_storno: neuStorno,
       storno_aufgehoben: aufheben,
-      wiederhergestellt: !!aufheben.ok,
+      zeile_am_ende: zeileEnde,
+      wiederhergestellt: !!(zeileEnde && !zeileEnde.chip),
       audit,
       rest: "le mouvement de retour que le Storno a ajoute au Journal, et celui que sa levee y ajoute, restent : le Journal est en ajout seul (material/repository.js#ausgabeStornieren)",
       nicht_gespielt: "« 🗑 » (suppression d une ligne du Journal) et « Material-Dashboard zurücksetzen » : deux effacements sans retour, que ce lot s interdit — la fiche offre « ↩ Storno SUR UNE LIGNE, OU 🗑 »",
     };
-    if (!aufheben.ok) {
+    if (!lu.wiederhergestellt) {
       return { statut: "FAIL", lu,
-        grund: `le Storno a bien ete pose et relu, MAIS IL N A PAS PU ETRE LEVE : ${aufheben.grund || "la ligne porte toujours le jeton storniert"}. L AUSGABE « ${ziel.material} · ${ziel.menge} · ${ziel.baustelle} · ${ziel.empfaenger} » DU ${ziel.wann} RESTE STORNEE : le materiel est compte au Lager alors qu il est sur la Baustelle. Le pupitre doit cliquer « ↺ Storno aufheben » sur cette ligne (Material-QR › 🕓 Journal).` };
+        grund: `le Storno a bien ete pose et relu, MAIS IL N A PAS PU ETRE LEVE : ${aufheben.grund || (aufheben.refus ? `la porte a refuse « ${aufheben.refus} »` : "la ligne porte toujours le jeton storniert")}`
+          + (zeileEnde ? "" : " (et la ligne ne se retrouve plus par sa signature dans le Journal)")
+          + `. L AUSGABE « ${ziel.material} · ${ziel.menge} · ${ziel.baustelle} · ${ziel.empfaenger} » DU ${ziel.wann} RESTE STORNEE : le materiel est compte au Lager alors qu il est sur la Baustelle. Le pupitre doit cliquer « ↺ Storno aufheben » sur cette ligne (Material-QR › 🕓 Journal).` };
     }
     return { statut: "PASS", lu };
   },
@@ -1929,38 +3023,102 @@ export const GESTE = {
             kannErfassen: !!(el.querySelector(".ub-btns button.btn-ghost.sm") && !el.querySelector(".ub-btns button.btn-ghost.sm").disabled),
           };
         }),
-        rueckmeldungen: [...document.querySelectorAll(".ub-rk")].map((el) => n(el.innerText).slice(0, 220)),
+        // 400 et non 220 : la carte rend le MOTIF (`<span class="bst-grund">
+        // „…“`, UnbestaetigtBoard.jsx), et c est la seule marque par laquelle
+        // ce lot reconnait son propre depot d un tour precedent. A 220 le
+        // motif etait coupe sur les noms longs, et le tour suivant empilait
+        // une seconde Rückmeldung au nom du meme homme.
+        rueckmeldungen: [...document.querySelectorAll(".ub-rk")].map((el) => n(el.innerText).slice(0, 400)),
         sektionen: [...document.querySelectorAll(".sec-t")].map((x) => n(x.innerText)).slice(0, 10),
       };
     });
 
     const vorher = await lesen();
+
+    // ------------------------------------------------------------
+    //  ⓪ LE DEPOT DE CE LOT, S IL EST DEJA LA — IDEMPOTENCE.
+    //
+    //  23.09.2026. Ce geste CREE : il pose une Rückmeldung positive dans la
+    //  file de validation de l Einsatzleitung. Il n y a pas de porte de
+    //  retour, et il n en faut pas — la seule qui existe, « ✕ Verwerfen »,
+    //  l app la declare elle-meme irreversible, et rejeter la reponse d un
+    //  homme serait un second degat, pas une reparation.
+    //
+    //  MAIS UN GESTE QUI CREE DOIT SE RECONNAITRE AU TOUR SUIVANT, sinon le
+    //  conducteur — qui rejoue tout ce qui n est pas PASS — empile une
+    //  seconde, une troisieme reponse au nom du meme homme. La carte de la
+    //  file rend le MOTIF (`<span class="bst-grund"> „…“`, UnbestaetigtBoard
+    //  .jsx), donc la marque de ce lot : on la relit, et on ne repose rien.
+    // ------------------------------------------------------------
+    const schonGelegt = (vorher.rueckmeldungen || []).find((t) => String(t).includes(MARKE));
+    if (schonGelegt) {
+      return { statut: "PASS",
+        lu: { ausTourVorher: true, karte: schonGelegt,
+          rueckmeldungen_gelesen: vorher.rueckmeldungen.length,
+          anmerkung: "la Rückmeldung posee stellvertretend par ce lot a un tour precedent est relue dans la file de validation, avec son motif marque : le fait est ecrit a l ecran, et RIEN N A ETE POSE ce tour-ci (une seconde reponse au nom du meme homme serait un depot de plus, pas une preuve de plus).",
+          rest: "elle attend toujours le visa de l Einsatzleitung (section « VALIDIERUNG EINSATZLEITUNG »), qui est le geste d un autre profil. Ce lot ne la retire pas : la seule porte, « ✕ Verwerfen », est declaree irreversible par l app elle-meme." } };
+    }
+
     if (!vorher.zeilen.length) {
       return { statut: "BLOCKED", lu: vorher,
         grund: `l ecran Bestätigungen ne rend aucune carte de Mitarbeiter (.ub-row)${vorher.refus ? ` — l ecran dit : « ${vorher.refus} »` : " : tous les hommes planifies ont confirme leur semaine, il n y a personne a qui repondre stellvertretend"}` };
     }
-    const ziel = vorher.zeilen.find((z) => z.kannErfassen && z.offene_schichten.length);
+    // La carte doit se RETROUVER apres coup : on ne retient donc que celle
+    // dont le NOM est unique a l ecran (doctrine ⑤ de l en-tete — la reponse
+    // posee fait bouger et rerendre les cartes, et une Rückmeldung posee sur
+    // la mauvaise carte engage un AUTRE homme).
+    const ziel = vorher.zeilen.find((z) => z.kannErfassen && z.offene_schichten.length
+      && vorher.zeilen.filter((x) => x.name === z.name).length === 1);
     if (!ziel) {
       const erfassbar = vorher.zeilen.filter((z) => z.kannErfassen);
+      const doppelt = vorher.zeilen.filter((z) => z.kannErfassen && z.offene_schichten.length
+        && vorher.zeilen.filter((x) => x.name === z.name).length > 1);
+      if (doppelt.length) {
+        return { statut: "BLOCKED", lu: { ...vorher, doppelte_namen: doppelt.map((z) => z.name) },
+          grund: `les ${doppelt.length} carte(s) jouables portent un NOM partage par une autre carte (« ${doppelt.map((z) => z.name).join(" · ")} ») : la cible ne se retrouverait pas apres l ouverture du panneau, et une Rückmeldung stellvertretend posee sur la mauvaise carte engage un AUTRE homme` };
+      }
       return { statut: "BLOCKED", lu: vorher,
         grund: !erfassbar.length
           ? `aucune des ${vorher.zeilen.length} cartes n offre « 💬 Rückmeldung erfassen » actif${vorher.refus ? ` — l ecran dit : « ${vorher.refus} »` : " : le domaine « bestaetigung » ne porte pas ce profil"}`
           : `les ${erfassbar.length} carte(s) ouvertes a la saisie ne NOMMENT aucune Schicht en attente (aucun lien WhatsApp, donc wartend = 0 : elles ne sont la que pour un refus deja recu). Poser une Rückmeldung sur une Schicht prise au rang armerait le visa d un autre lot sur une Schicht arbitraire : ce lot s y refuse.` };
     }
 
-    const ouvre = await page.evaluate((i) => {
-      const el = [...document.querySelectorAll(".ub-row")][i];
-      const b = el ? el.querySelector(".ub-btns button.btn-ghost.sm") : null;
-      if (!b || b.disabled) return false;
+    // ------------------------------------------------------------
+    //  23.09.2026 — ON N ADRESSE RIEN PAR SON RANG, PAS MEME ICI.
+    //
+    //  Les quatre gestes de cette fonction (ouvrir le panneau, l attendre, y
+    //  poser le motif, cliquer la Schicht) visaient
+    //  `[...document.querySelectorAll(".ub-row")][ziel.i]`, c est-a-dire le
+    //  RANG lu AVANT l ouverture du panneau — contre la doctrine ⑤ de
+    //  l en-tete de ce fichier, et seule de tout le lot a le faire. Une carte
+    //  qui disparait (l homme confirme sa semaine depuis son telephone
+    //  pendant le balayage) ou qui se reordonne entre `lesen()` et le clic
+    //  fait poser une Rückmeldung stellvertretend au nom d un AUTRE homme —
+    //  et c est un autre lot qui viserait cette carte-la. On passe donc par
+    //  le NOM, dont l unicite vient d etre exigee ci-dessus.
+    // ------------------------------------------------------------
+    //  La recherche est RECOPIEE dans chaque `page.evaluate` plutot que passee
+    //  en source a `eval` : la politique de la maison (public/_headers) ne
+    //  laisse pas le navigateur compiler du texte, et un `eval` bloque se lit
+    //  comme une carte introuvable — un faux rouge de plus.
+    const ouvre = await page.evaluate((nm) => {
+      const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+      const els = [...document.querySelectorAll(".ub-row")].filter((x) =>
+        n((x.querySelector(".ub-name b") || {}).innerText || "") === nm);
+      if (els.length !== 1) return { ok: false, grund: els.length ? `${els.length} cartes portent le nom « ${nm} »` : `la carte de « ${nm} » a disparu de l ecran entre la lecture et le clic` };
+      const b = els[0].querySelector(".ub-btns button.btn-ghost.sm");
+      if (!b || b.disabled) return { ok: false, grund: `la carte de « ${nm} » n offre plus « 💬 Rückmeldung erfassen » actif` };
       b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
-      return true;
-    }, ziel.i);
-    if (!ouvre) return { statut: "BLOCKED", lu: { ziel }, grund: "le bouton « 💬 Rückmeldung erfassen » a disparu entre la lecture et le clic" };
+      return { ok: true };
+    }, ziel.name);
+    if (!ouvre.ok) return { statut: "BLOCKED", lu: { ziel }, grund: ouvre.grund };
 
-    const panneau = await aufFaktWarten(page, (p) => p.evaluate((i) => {
-      const el = [...document.querySelectorAll(".ub-row")][i];
-      return !!(el && el.querySelector(".ub-erf"));
-    }, ziel.i), 15, 400);
+    const panneau = await aufFaktWarten(page, (p) => p.evaluate((nm) => {
+      const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+      const els = [...document.querySelectorAll(".ub-row")].filter((x) =>
+        n((x.querySelector(".ub-name b") || {}).innerText || "") === nm);
+      return els.length === 1 && !!els[0].querySelector(".ub-erf");
+    }, ziel.name), 15, 400);
     if (!panneau.ok) {
       return { statut: "FAIL", lu: { ziel, schirm: await schirmText(page, 800) },
         grund: `le panneau de saisie (.ub-erf) ne s ouvre pas sur la carte de ${ziel.name}` };
@@ -1968,10 +3126,13 @@ export const GESTE = {
 
     // Source et motif : les deux que la porte exige sur le chemin stellvertretend.
     const grund = MOTIF("stellvertretend erfasst, Rückmeldung des Mitarbeiters");
-    const felder = await page.evaluate(({ i, g }) => {
+    const felder = await page.evaluate(({ nm, g }) => {
       const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-      const el = [...document.querySelectorAll(".ub-row")][i];
-      const erf = el ? el.querySelector(".ub-erf") : null;
+      const els = [...document.querySelectorAll(".ub-row")].filter((x) =>
+        n((x.querySelector(".ub-name b") || {}).innerText || "") === nm);
+      if (els.length !== 1) return { ok: false, grund: els.length ? `${els.length} cartes portent le nom « ${nm} »` : `la carte de « ${nm} » a disparu entre l ouverture du panneau et la frappe du motif` };
+      const el = els[0];
+      const erf = el.querySelector(".ub-erf");
       if (!erf) return { ok: false, grund: "panneau .ub-erf absent" };
       const sel = erf.querySelector("select.inp");
       const ta = erf.querySelector("textarea.inp");
@@ -1982,17 +3143,19 @@ export const GESTE = {
       ta.dispatchEvent(new Event("change", { bubbles: true }));
       return { ok: true, quelle: sel ? n(sel.options[sel.selectedIndex] ? sel.options[sel.selectedIndex].text : "") : null,
         quellen: sel ? [...sel.options].map((x) => n(x.text)) : [] };
-    }, { i: ziel.i, g: grund });
+    }, { nm: ziel.name, g: grund });
     if (!felder.ok) return { statut: "FAIL", lu: { ziel, panneau: await schirmText(page, 600) }, grund: felder.grund };
     await warten(400);
 
     // LA SCHICHT NOMMEE PAR LA CARTE, et elle seule. Effet le plus etroit :
     // une seule Schicht, celle que l homme doit encore confirmer.
     const t0 = await toasts(page);
-    const clic = await page.evaluate(({ i, offene }) => {
+    const clic = await page.evaluate(({ nm, offene }) => {
       const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-      const el = [...document.querySelectorAll(".ub-row")][i];
-      const erf = el ? el.querySelector(".ub-erf") : null;
+      const els = [...document.querySelectorAll(".ub-row")].filter((x) =>
+        n((x.querySelector(".ub-name b") || {}).innerText || "") === nm);
+      if (els.length !== 1) return { ok: false, grund: els.length ? `${els.length} cartes portent le nom « ${nm} » : le clic engagerait peut-etre un AUTRE homme` : `la carte de « ${nm} » a disparu entre la frappe du motif et le clic` };
+      const erf = els[0].querySelector(".ub-erf");
       if (!erf) return { ok: false, grund: "panneau .ub-erf absent" };
       const reihen = [...erf.querySelectorAll(".ub-erf-s")].map((r) => ({
         r, text: n((r.querySelector("span") || {}).innerText || ""),
@@ -2012,7 +3175,7 @@ export const GESTE = {
       gut.knopf.scrollIntoView({ block: "center", behavior: "instant" }); gut.knopf.click();
       return { ok: true, umfang: "schicht", schicht: gut.text, label: n(gut.knopf.innerText),
         gelesen: reihen.map((x) => x.text) };
-    }, { i: ziel.i, offene: ziel.offene_schichten });
+    }, { nm: ziel.name, offene: ziel.offene_schichten });
     if (!clic.ok) {
       return { statut: "BLOCKED", lu: { ziel, panneau: clic.gelesen, erwartet: clic.erwartet }, grund: clic.grund };
     }
@@ -2022,7 +3185,7 @@ export const GESTE = {
     const deja = vorher.rueckmeldungen.length;
     const eingetragen = await aufFaktWarten(page, async (p) => {
       const jetzt = await p.evaluate(() => [...document.querySelectorAll(".ub-rk")]
-        .map((el) => String(el.innerText || "").replace(/\s+/g, " ").trim().slice(0, 220)));
+        .map((el) => String(el.innerText || "").replace(/\s+/g, " ").trim().slice(0, 400)));
       const neuf = jetzt.filter((t) => !vorher.rueckmeldungen.includes(t));
       return jetzt.length > deja && neuf.length ? neuf : null;
     }, 60, 1000);
