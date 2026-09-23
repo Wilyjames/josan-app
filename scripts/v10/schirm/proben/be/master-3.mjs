@@ -214,6 +214,8 @@
 import { warten, schreibungenAbwarten } from "../_vt2609-kampagne.mjs";
 import { naviZu } from "../_a9-navi.mjs";
 import { toastsHorchen, toastsHolen } from "../_rz-el-gemeinsam.mjs";
+// 23.09.2026 — la sequence de fin : garde d hote, photo A, fichier d etat.
+import { stagingWache, photoAusStand, standSchreiben, standSchritt, STAND_DATEI } from "./_master-gemeinsam.mjs";
 
 // ------------------------------------------------------------
 //  LES CONSTANTES DU LOT
@@ -1247,6 +1249,144 @@ const speicherZeileKnopf = (page, nth) => page.evaluate((nth) => {
 //  LA TABLE DES GESTES. L ordre est celui des pages du document, et c est
 //  aussi l ordre dans lequel be-lauf les joue (tri par `pdf`).
 // ============================================================
+// ============================================================
+//  23.09.2026 — LA LIBERATION ARMEE (JOSAN_BE_SPEICHER_FREIGEBEN=1), POUR
+//  LA SEQUENCE DE FIN, SUR LE STAGING SEULEMENT.
+//
+//  « Le binaire serait perdu pour de bon » etait vrai SANS photo. Le binaire
+//  vit sous `file:<id>` dans le magasin ; `sammleBackup` l emporte pour
+//  chaque id de `state:fileindex` ; la liberation ne fait que
+//  `sSet("file:"+id, null)` et marque `freigegeben` dans `state:ln`
+//  (App.jsx, `freigebenWoche`) ; la restauration de la photo A reecrit les
+//  deux. La branche ne part donc QUE si la photo A est la (empreinte,
+//  fraicheur, sequence couverte) ET porte, pour la semaine choisie, TOUS ses
+//  binaires, avec le meme nombre de fichiers qu a l ecran. La semaine n est
+//  pas choisie au rang : c est la premiere qui remplit ces conditions.
+//
+//  Deux boites se suivent quand la semaine porte des LN non « geprüft » :
+//  « Nicht geprüfte LN freigeben? » (sans mot), puis « LN-Dateien endgültig
+//  löschen? » (mot LÖSCHEN, lu dans le placeholder ; si l ecran ajoute un
+//  jour un motif obligatoire, la marque de la recette y est posee — le
+//  champ du mot porte `autocapitalize="characters"`, celui du motif non).
+//  Les AU et les fiches de paie suivent, chacune seulement si SA ligne a un
+//  bouton et si la photo A porte tous leurs binaires. La preuve est relue
+//  APRES RECHARGEMENT : la ligne de la semaine a disparu, les tuiles ont
+//  baisse d exactement ce qui a ete libere.
+// ============================================================
+const SCHARF_SPEICHER = process.env.JOSAN_BE_SPEICHER_FREIGEBEN === "1";
+const SPEICHER_MARKE = "BE2609 · BE-master-3 · master-speicher-freigeben · Sequenz-Ende · Nachweis der Funktion";
+const erstZahl = (t) => { const m = /(\d+)/.exec(String(t || "")); return m ? Number(m[1]) : null; };
+const istWoche = (z) => /^\d{4}-\d{2}-\d{2}$/.test(String((z && z.was) || ""));
+
+/** Ouvre la porte d une ligne (par son rang parmi les lignes a bouton),
+ *  confirme ses boites, et attend que la ligne ait change. */
+async function speicherZeileFreigeben(page, nth, { erwartet, box1Max = null }) {
+  const geklickt = await speicherZeileKnopf(page, nth);
+  if (!geklickt.ok) return { ok: false, blockiert: true, grund: geklickt.grund };
+  let box = await modalAbwarten(page, 15);
+  if (!box) return { ok: false, grund: `« ${geklickt.text} » n ouvre aucune question : un binaire partirait sans confirmation`, geklickt };
+  let vorab = null;
+  if (!box.wortVerlangt && box1Max != null) {
+    // « Nicht geprüfte LN freigeben? » : son texte porte le nombre de LN non
+    // verifies, qui ne peut depasser celui de la semaine.
+    const n = erstZahl(box.text);
+    if (!(n >= 1 && n <= box1Max)) {
+      const ab = await modalAbbrechen(page);
+      return { ok: false, blockiert: true, geklickt, gelesen: box,
+        grund: `la premiere boite ne nomme pas un nombre de LN non verifies compris entre 1 et ${box1Max} (« ${box.titel} / ${box.text} ») : elle n est pas reconnue, rien n est confirme${ab.ok ? "" : " — et elle n a PAS pu etre fermee : A FERMER A LA MAIN"}` };
+    }
+    vorab = await modalBestaetigen(page, { erwartet: String(n), freitext: SPEICHER_MARKE, sekunden: 12 });
+    if (!vorab.ok) return { ok: false, blockiert: true, geklickt, vorab, grund: vorab.grund };
+    box = await modalAbwarten(page, 15);
+    if (!box) return { ok: false, geklickt, vorab, grund: "apres « Trotzdem freigeben », aucune boite ne demande le mot : la liberation partirait sans mot exige" };
+  }
+  if (!box.wortVerlangt) {
+    const ab = await modalAbbrechen(page);
+    return { ok: false, geklickt, gelesen: box, abgebrochen: ab.ok,
+      grund: `la boite de liberation n exige aucun mot (« ${box.titel} ») alors que la fiche dit « puis mot LÖSCHEN »` };
+  }
+  const bestaetigt = await modalBestaetigen(page, { erwartet, freitext: SPEICHER_MARKE, sekunden: 12 });
+  if (!bestaetigt.ok) return { ok: false, geklickt, vorab, grund: bestaetigt.grund, bestaetigt };
+  return { ok: true, geklickt, vorab: vorab ? { box: vorab.gelesen, zustand: vorab.zustand } : null,
+    box: { titel: bestaetigt.gelesen.titel, text: bestaetigt.gelesen.text, details: bestaetigt.gelesen.details, wortVerlangt: bestaetigt.gelesen.wortVerlangt },
+    wortTor: bestaetigt.zustand };
+}
+
+async function speicherFreigebenScharf(page, o, { vorher, nachher }) {
+  const wache = stagingWache(page);
+  if (!wache.ok) return { statut: "BLOCKED", lu: { wache }, grund: wache.grund };
+  const photo = photoAusStand({ fuerZerstoerung: true });
+  if (!photo.ok) return { statut: "BLOCKED", lu: { photo, stand_datei: STAND_DATEI }, grund: `la liberation ne part pas sans filet : ${photo.grund}` };
+  const lnA = photo.stand.lnWochen || {};
+  const mitKnopf = nachher.zeilen.filter((z) => z.knopf);
+  const wochen = mitKnopf.filter(istWoche).map((z) => ({ woche: z.was, am_schirm: erstZahl(z.menge), in_a: lnA[z.was] || null }));
+  const ziel = wochen.find((w) => w.in_a && w.in_a.dateien > 0 && w.in_a.mitBlob === w.in_a.dateien && w.am_schirm === w.in_a.dateien);
+  if (!ziel) {
+    return { statut: "BLOCKED", lu: { wochen, stand_datei: STAND_DATEI },
+      grund: "aucune semaine de LN dont la photo A porte TOUS les binaires et le meme nombre de fichiers qu a l ecran : la liberer effacerait une piece que la restauration ne rendrait pas. Rien n a ete libere" };
+  }
+  // Les deux lignes « WEITERE DATEIEN » (vollzugriff), dans l ordre du DOM :
+  // AU-Bescheinigungen, puis Lohnabrechnungen (App.jsx, SpeicherView). La
+  // troisieme, Qualis, n a pas de bouton.
+  const weitere = nachher.zeilen.filter((z) => !istWoche(z));
+  const plan = (zeile, inA, name) => {
+    if (!zeile || !zeile.knopf) return { name, gespielt: false, grund: "aucun fichier a liberer (pas de bouton)" };
+    const n = erstZahl(zeile.menge);
+    if (!(inA && inA.dateien === n && inA.mitBlob === inA.dateien)) {
+      return { name, gespielt: false, am_schirm: n, in_a: inA, grund: "la photo A ne porte pas tous ces binaires (ou pas le meme nombre) : non libere" };
+    }
+    return { name, gespielt: null, am_schirm: n, in_a: inA };
+  };
+  const au = plan(weitere[0], photo.stand.au, "AU-Bescheinigungen");
+  const lohn = plan(weitere[1], photo.stand.lohn, "Lohnabrechnungen");
+  const kachel = (l, i) => erstZahl(((l && l.kacheln) || [])[i] && l.kacheln[i].wert);
+  const kachelnVorher = { ln: kachel(nachher, 1), au: kachel(nachher, 2), lohn: kachel(nachher, 3) };
+
+  // ① la semaine
+  const nthWoche = mitKnopf.findIndex((z) => z.was === ziel.woche);
+  const woche = await speicherZeileFreigeben(page, nthWoche, { erwartet: ziel.woche, box1Max: ziel.in_a.dateien });
+  if (!woche.ok) return { statut: woche.blockiert ? "BLOCKED" : "FAIL", lu: { ziel, woche }, grund: woche.grund };
+  const weg = await warteBis(() => speicherLesen(page), (x) => x && x.da && !x.zeilen.some((z) => z.was === ziel.woche), { sekunden: 60, pas: 1000 });
+  if (!weg.ok) return { statut: "FAIL", lu: { ziel, woche }, grund: `la semaine ${ziel.woche} est toujours listee 60 s apres la confirmation : les binaires ne sont pas partis` };
+
+  // ② les AU, puis ③ les fiches de paie, chacune a son rang du moment.
+  for (const p of [au, lohn]) {
+    if (p.gespielt === false) continue;
+    const jetzt = await speicherLesen(page);
+    const knoepfe = jetzt.zeilen.filter((z) => z.knopf);
+    const zeileJetzt = jetzt.zeilen.filter((z) => !istWoche(z))[p === au ? 0 : 1];
+    const nth = zeileJetzt ? knoepfe.findIndex((z) => z === zeileJetzt || (z.was === zeileJetzt.was && z.menge === zeileJetzt.menge)) : -1;
+    if (nth < 0) { p.gespielt = false; p.grund = "la ligne n a plus de bouton au moment du geste"; continue; }
+    const r = await speicherZeileFreigeben(page, nth, { erwartet: String(p.am_schirm) });
+    p.gespielt = r.ok; p.geste = r;
+    if (!r.ok) return { statut: r.blockiert ? "BLOCKED" : "FAIL", lu: { ziel, woche, au, lohn }, grund: `${p.name} : ${r.grund}` };
+  }
+
+  // LA PREUVE : apres rechargement, la maison le redit.
+  const wieder = await neuLaden(page, o, SCHIRM.speicher);
+  if (!wieder.ok) return { statut: "BLOCKED", lu: { ziel, woche, au, lohn, schreibungen: wieder.schreibungen }, grund: `relecture apres rechargement impossible : ${wieder.grund}` };
+  const gm = await speicherMessen(page);
+  const kach = gm.ok ? await warteBis(() => speicherLesen(page), (x) => x && x.da && x.kacheln.length > 0, { sekunden: 90, pas: 1500 }) : { ok: false };
+  const nach = kach.letzte || null;
+  const kachelnNachher = { ln: kachel(nach, 1), au: kachel(nach, 2), lohn: kachel(nach, 3) };
+  const lu = {
+    armee: "JOSAN_BE_SPEICHER_FREIGEBEN=1", photo_a: { datei: photo.datei, sha256: photo.sha },
+    woche: { ...ziel, geste: woche }, au, lohn, kachelnVorher, kachelnNachher,
+    zurueck_durch: "master-backup-restaurer (photo A) : `file:<id>` et `state:ln` / `state:antraege` / `state:lohn` sont dans la photo",
+    schreibungen: wieder.schreibungen,
+  };
+  if (!kach.ok || !nach) return { statut: "BLOCKED", lu, grund: "apres rechargement, « Größen messen » ne rend plus ses tuiles : la relecture ne se fait pas" };
+  if (nach.zeilen.some((z) => z.was === ziel.woche)) return { statut: "FAIL", lu, grund: `apres rechargement, la semaine ${ziel.woche} est de nouveau listee : la liberation n a pas ete gardee par le serveur` };
+  if (kachelnNachher.ln !== kachelnVorher.ln - ziel.in_a.dateien) {
+    return { statut: "FAIL", lu, grund: `la tuile LN-Dateien passe de ${kachelnVorher.ln} a ${kachelnNachher.ln} ; ${ziel.in_a.dateien} fichier(s) ont ete liberes, elle devait valoir ${kachelnVorher.ln - ziel.in_a.dateien}` };
+  }
+  if (au.gespielt && kachelnNachher.au !== 0) return { statut: "FAIL", lu, grund: `les AU ont ete liberes et la tuile AU-Dateien dit encore ${kachelnNachher.au}` };
+  if (lohn.gespielt && kachelnNachher.lohn !== 0) return { statut: "FAIL", lu, grund: `les fiches de paie ont ete liberees et la tuile Lohn-Dateien dit encore ${kachelnNachher.lohn}` };
+  standSchreiben({ speicher: { woche: ziel.woche, dateien: ziel.in_a.dateien, au: au.gespielt ? au.am_schirm : 0, lohn: lohn.gespielt ? lohn.am_schirm : 0 } });
+  standSchritt({ anker: "master-speicher-freigeben", woche: ziel.woche });
+  return { statut: "PASS", lu };
+}
+
 export const GESTE = {
 
   // ----------------------------------------------------------
@@ -2298,6 +2438,12 @@ export const GESTE = {
     }
 
     // ---- LE GESTE COMPLET, ARME PAR LE PUPITRE ----
+    // 23.09.2026 : garde d hote avant la confirmation ; la boite est annulee.
+    const wacheRegel = stagingWache(page);
+    if (!wacheRegel.ok) {
+      const ab = await modalAbbrechen(page);
+      return { statut: "BLOCKED", lu: { wache: wacheRegel, abgebrochen: ab.ok }, grund: wacheRegel.grund };
+    }
     // `erwartet` : le `.frage-t` de la boite porte exactement le libelle du
     // regime vise (`text: tt(dokumentRegelLabel(r))`, le meme mot que le `<b>`
     // de la case radio).
@@ -2528,6 +2674,9 @@ export const GESTE = {
     }
     const nachher = kacheln.letzte;
 
+    // 23.09.2026 — ARME : la liberation pour de bon, derriere la photo A.
+    if (SCHARF_SPEICHER) return speicherFreigebenScharf(page, o, { vorher, nachher });
+
     // 2) la porte de liberation : ouverte, lue, ANNULEE.
     const mitKnopf = nachher.zeilen.filter((z) => z.knopf);
     let tor = null;
@@ -2590,11 +2739,11 @@ export const GESTE = {
         + " avait aucune, et les trois lignes reservees a `vollzugriff` sont la sous ce profil), ET LA LIBERATION N EST PAS"
         + " FRANCHIE : la boite de decision est ouverte, lue et annulee. « Dateien freigeben » efface DEFINITIVEMENT le"
         + " binaire des Leistungsnachweise, des AU et des fiches de paie de la campagne VT2609 ; le statut et le nom"
-        + " resteraient, la piece serait perdue et aucun ecran ne la reconstitue. Ordre du 13.09 : « ne pas effacer les"
-        + " donnees de test ». Aucun armement n est offert ici, contrairement a la Sperrregel : la perte serait sans retour."
-        + " Et cette recette ne peut pas se fabriquer un fichier a liberer — deposer un Leistungsnachweis est un geste du"
-        + " Mitarbeiter ou du LN-Management, jamais du Master. Pour rendre cette ligne verte, il faut un staging remis a"
-        + " neuf : le pupitre y depose un LN sous un compte mNN, puis joue cette fonction sur SA semaine.",
+        + " resteraient, et seule une photo prise AVANT rendrait la piece (le binaire vit sous `file:<id>`, que"
+        + " sammleBackup emporte et que la restauration reecrit). Le geste complet s arme par"
+        + " JOSAN_BE_SPEICHER_FREIGEBEN=1, dans la sequence de fin seulement : il exige la photo A de"
+        + " master-backup-herunterladen (fichier d etat, empreinte, fraicheur) et ne libere qu une semaine dont TOUS"
+        + " les binaires sont dans cette photo ; master-backup-restaurer les rend ensuite.",
     };
   },
 };

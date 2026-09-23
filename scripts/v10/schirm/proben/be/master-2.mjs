@@ -149,9 +149,19 @@
 //  ALLUME et a donc le droit de defaire ce qu il a fait ; au pupitre qui veut
 //  la confier a ce lot-ci, la variable `JOSAN_BE_DEMO_AUS=1`.
 // ============================================================
+import { mkdirSync, readdirSync } from "node:fs";
+import { join } from "node:path";
 import { warten, schreibungenAbwarten } from "../_vt2609-kampagne.mjs";
 import { naviZu, assurerAdministrator } from "../_a9-navi.mjs";
 import { toastsHorchen, toastsHolen } from "../_rz-el-gemeinsam.mjs";
+// 23.09.2026 — LA SEQUENCE DE FIN : garde d hote, fichier d etat, controle
+// hors ligne de la photo A, compte exact du Verlauf, attente par le fait.
+import { stagingWache, SICHERUNG_ORDNER, STAND_DATEI, SEPT_MONAT, standLesen, standSchreiben, standSchritt,
+  sha256Datei, photoPruefen, photoAusStand, codeZaehlen, seitenMinute, zeileMinute, summenErwartet, summenGleich,
+  sicherungsMarkeSetzen, sicherungsArbeitAbwarten, dateiGroesse } from "./_master-gemeinsam.mjs";
+// Le panneau MonatsAbschluss vit chez master-4 : on relit septembre avec SES
+// outils, pour qu une seule lecture du panneau existe.
+import { lohnMonatOeffnen, abschlussLage, abschlussSummen } from "./master-4.mjs";
 
 // ------------------------------------------------------------
 //  LES CONSTANTES DU LOT
@@ -898,6 +908,9 @@ async function demoAus(page) {
       wie_scharf_stellen: "JOSAN_BE_DEMO_AUS=1",
       grund: "la demo globale est ALLUMEE (ligne 🧪 du MASTER-SCHALTER, bouton « btn-mini red ») : tout ce que cet ecran rend parle de la COPIE `demo:`, et la carte de la Datensicherung ecarte meme les photos prises dans ce monde-la — un verdict rendu ici serait un faux d instrument. Cette recette ne l eteint PAS : `app:demoglobal` est un drapeau GLOBAL qu elle n a pas leve, et l abaisser ferait basculer les quatorze autres profils du bloc BE de la copie vers le monde reel en pleine saisie, en posant de surcroit une ligne demo_global_aus au Verlauf reel. L eteindre appartient a `master-1.mjs`, qui l a allume ; sinon le pupitre arme JOSAN_BE_DEMO_AUS=1." };
   }
+  // 23.09.2026 : branche armee, donc garde d hote avant le clic.
+  const wacheDemo = stagingWache(page);
+  if (!wacheDemo.ok) return { noetig: true, ok: false, blockiert: true, gelesen: z, grund: wacheDemo.grund };
   const k = await page.evaluate(() => {
     const nu = (s) => String(s || "").replace(/\s+/g, " ").trim();
     const ohne = (s) => nu(s).replace(/️/g, "");
@@ -1012,6 +1025,41 @@ async function verlaufZaehlen(page, o, code) {
       grund: `l ecran Verlauf a rendu sa ligne de compte pour « ${code} » mais elle ne porte aucun nombre (« ${r.zahl || ""} ») : le releve d avant n est pas exploitable` };
   }
   return { ok: true, anzahl, zahl: r.zahl, oberste: r.zeilen[0] || null };
+}
+
+// ------------------------------------------------------------
+//  LA SEQUENCE DE FIN (23.09.2026) — ce qui prouve une restauration
+// ------------------------------------------------------------
+/** Les deux comptes EXACTS qui disent ce qu une restauration a rendu, pris au
+ *  Verlauf archive depliee (`codeZaehlen`), puis retour a la Diagnose.
+ *  `backup_wiederhergestellt` s ecrit APRES le journal restaure : une
+ *  restauration rend donc le compte de sa photo PLUS UN, et une annulation
+ *  (qui restaure elle aussi) celui de la photo qu elle rend plus un. */
+async function sicherungsZaehler(page, o) {
+  const oeffnen = () => zumSchirm(page, o, SCHIRM.verlauf);
+  const wh = await codeZaehlen(page, CODE.wiederhergestellt, oeffnen);
+  const rg = await codeZaehlen(page, CODE.rueckgaengig, oeffnen);
+  const zurueck = await zumSchirm(page, o, SCHIRM.diagnose);
+  return { wh: wh.zahl, rg: rg.zahl, exakt: !!(wh.exakt && rg.exakt), zurueck: zurueck.ok,
+    gelesen: { wh: { roh: wh.roh, exakt: wh.exakt, grund: wh.grund }, rg: { roh: rg.roh, exakt: rg.exakt, grund: rg.grund } } };
+}
+
+/** LE POINT DE RETOUR « ↩ » EST-IL CELUI DE CE GESTE ? Chaque restauration
+ *  photographie la maison avant d ecrire (`VOR_WIEDERHERSTELLUNG_KEY`) : la
+ *  ligne ↩ de la carte doit donc porter, apres le geste, un instant qui n est
+ *  pas anterieur au clic, et differer de celle d avant quand il y en avait
+ *  une. « Le bouton ↩ est apparu » ne prouve rien des qu une restauration a
+ *  deja eu lieu dans la sequence : il etait deja la. */
+function rueckwegFrisch(zeileVorher, zeileNachher, klick) {
+  const minute = zeileMinute(zeileNachher, klick.tag);
+  const frisch = !!zeileNachher && minute != null && minute >= klick.schluessel
+    && (!zeileVorher || zeileVorher !== zeileNachher);
+  return { frisch, zeile_vorher: zeileVorher || null, zeile_nachher: zeileNachher || null, minute_zeile: minute, minute_klick: klick.schluessel,
+    grund: frisch ? null
+      : !zeileNachher ? "la carte ne porte aucune ligne « ↩ Stand vor letzter Wiederherstellung » apres le geste"
+      : minute == null ? `l instant de la ligne ↩ ne se lit pas (« ${zeileNachher} »)`
+      : minute < klick.schluessel ? `la ligne ↩ date de ${minute}, AVANT le clic (${klick.schluessel}) : c est le point de retour d une restauration precedente, pas celui de ce geste`
+      : "la ligne ↩ est identique a celle d avant le geste" };
 }
 
 export const GESTE = {
@@ -1407,6 +1455,27 @@ export const GESTE = {
     if (!zurueckVorher.ok) return { statut: "BLOCKED", lu: { zaehlerVorher }, grund: `apres le releve du Verlauf, ${zurueckVorher.grund}` };
     await toastsHolen(page).catch(() => []);
 
+    // 23.09.2026 — LE FICHIER EST LE PRODUIT DE LA PORTE, ET LE FILET DE LA
+    // SEQUENCE DE FIN. La fiche dit « produit un JSON telechargeable » ; sans
+    // lui, aucune restauration ne repare ce que les destructeurs vont vider.
+    // Le navigateur le depose dans un dossier connu (geste de la maison,
+    // projektmanager-1 « pm-pdf-export » : Page.setDownloadBehavior), HORS du
+    // depot et HORS du profil Chrome, et le fichier est ensuite relu hors
+    // ligne. Un navigateur qui refuse le dossier n est pas une panne de
+    // l application : c est un BLOCKED d instrument, dit comme tel.
+    let ablage = { ok: false, grund: "non tente" };
+    try {
+      mkdirSync(SICHERUNG_ORDNER, { recursive: true });
+      const cdp = typeof page.createCDPSession === "function"
+        ? await page.createCDPSession() : await page.target().createCDPSession();
+      await cdp.send("Page.setDownloadBehavior", { behavior: "allow", downloadPath: SICHERUNG_ORDNER });
+      ablage = { ok: true, wie: "Page.setDownloadBehavior", ordner: SICHERUNG_ORDNER };
+    } catch (e) {
+      ablage = { ok: false, ordner: SICHERUNG_ORDNER, grund: String((e && e.message) || e).slice(0, 140) };
+    }
+    const photoDateien = () => { try { return readdirSync(SICHERUNG_ORDNER).filter((d) => /^josan-backup_.*\.json$/i.test(d)); } catch { return []; } };
+    const dateienVorher = photoDateien();
+
     const klick = await werkzeugKlicken(page, SEK.sicherung, knopf.rang);
     if (!klick.ok) return { statut: "BLOCKED", lu: { werkzeuge, karteVorher, klick }, grund: klick.grund };
 
@@ -1452,6 +1521,27 @@ export const GESTE = {
     }
     const karteUnveraendert = karteText === karteVorher.vollbackup;
 
+    // Le fichier : il tombe apres la collecte (JSON.stringify puis un lien
+    // `download`). On attend qu il soit la, sans « .crdownload » a cote, et
+    // que sa taille ne bouge plus entre deux releves — AVANT le rechargement,
+    // qui couperait un telechargement en cours.
+    let datei = null, groesse = -1;
+    if (ablage.ok) {
+      const bis = Date.now() + 300000;
+      while (Date.now() < bis) {
+        const neu = photoDateien().filter((d) => !dateienVorher.includes(d));
+        const enCours = (() => { try { return readdirSync(SICHERUNG_ORDNER).some((d) => /\.crdownload$/i.test(d)); } catch { return false; } })();
+        if (neu.length && !enCours) {
+          const kandidat = join(SICHERUNG_ORDNER, neu.sort().slice(-1)[0]);
+          const g1 = dateiGroesse(kandidat);
+          await warten(1500);
+          const g2 = dateiGroesse(kandidat);
+          if (g1 > 0 && g1 === g2) { datei = kandidat; groesse = g2; break; }
+        }
+        await warten(1500);
+      }
+    }
+
     // ② le rechargement : la carte nait du journal du SERVEUR.
     const zurueck = await neuLaden(page, o, SCHIRM.diagnose);
     if (!zurueck.ok) return { statut: ladeStatut(zurueck), lu: { klick, karte_vorher: karteVorher, karte_nachher: karteNachKlick, toasts, schreibungen: zurueck.schreibungen }, grund: zurueck.grund };
@@ -1479,8 +1569,66 @@ export const GESTE = {
         grund: `le Verlauf portait ${vorher} ligne(s) « ${CODE.erstellt} » avant le geste et en porte ${nachher} apres : aucune trace nouvelle n a ete ecrite pour cette photo` };
     }
 
+    // ④ LE FICHIER, RELU HORS LIGNE (23.09.2026). La carte et le Verlauf
+    //    prouvent que la porte a photographie ; seul le fichier prouve que la
+    //    photo EST la maison. Ce qui est controle : l enveloppe (app, typ,
+    //    version 2, welt real), le poids hors journal, les cles et semaines
+    //    annoncees, chaque `file:*` present dans l index et porteur de ses
+    //    donnees. Ce qui est RELEVE pour les etapes suivantes : les semaines de
+    //    LN et leurs binaires, septembre et sa photo de cloture, les comptes
+    //    du Verlauf que chaque restauration devra rendre.
+    if (!ablage.ok) {
+      return { statut: "BLOCKED", lu: { ablage, karte_nach_neuladen: karteNachLaden.vollbackup, verlauf_vorher: vorher, verlauf_nachher: nachher },
+        grund: `la photo est prise et tracee (carte relue apres rechargement, Verlauf ${vorher} → ${nachher}), mais le navigateur a refuse le dossier de depot « ${SICHERUNG_ORDNER} » (${ablage.grund}) : le fichier n a pas pu etre capture ni relu, et sans lui la sequence de fin n a pas de filet` };
+    }
+    if (!datei) {
+      return { statut: "FAIL", lu: { ablage, dateien_vorher: dateienVorher, dateien_jetzt: photoDateien(), karte_nach_neuladen: karteNachLaden.vollbackup },
+        grund: `la porte annonce la photo (carte et Verlauf) mais aucun fichier josan-backup_*.json n est tombe dans « ${SICHERUNG_ORDNER} » en 300 s alors que le navigateur avait accepte ce dossier : la photo n est pas sortie de la maison. Si le lanceur et Chrome ne voient pas le meme %TEMP% (paquet MSIX), poser JOSAN_BE_BACKUP_ORDNER hors d AppData` };
+    }
+    const pruefung = photoPruefen(datei);
+    // L empreinte RELUE : une seconde lecture du disque doit rendre la meme.
+    let shaRelu = null;
+    try { shaRelu = sha256Datei(datei); } catch { shaRelu = null; }
+    if (!pruefung.ok) {
+      return { statut: "FAIL", lu: { datei, groesse, pruefung },
+        grund: `le fichier de la photo ne porte pas la maison : ${pruefung.fehler.join(" ; ")}` };
+    }
+    if (!shaRelu || shaRelu !== pruefung.sha) {
+      return { statut: "BLOCKED", lu: { datei, sha_lecture1: pruefung.sha, sha_lecture2: shaRelu },
+        grund: "l empreinte SHA-256 du fichier change entre deux lectures : il est encore ecrit ou modifie par un autre, il ne peut pas servir de photo A" };
+    }
+    const wache = stagingWache(page);
+    const genommen = await seitenMinute(page).catch(() => null);
+    const stand = {
+      version: 1, host: wache.host, datei, sha256: pruefung.sha, groesse,
+      genommen_am: new Date().toISOString(), seiten_uhr: genommen,
+      erstelltAm: pruefung.erstelltAm, welt: pruefung.welt, schluessel: pruefung.schluessel, wochen: pruefung.wochen,
+      gewicht: pruefung.gewicht, dateien: pruefung.dateien, lnWochen: pruefung.lnWochen, au: pruefung.au, lohn: pruefung.lohn,
+      sept: pruefung.sept, zaehler: pruefung.zaehler, warnungen: pruefung.warnungen,
+      // Une photo prise ailleurs que sur le staging ne devient JAMAIS le filet
+      // d une destruction : la garde d hote vaut aussi pour le fichier d etat.
+      bereit: pruefung.bereit && wache.ok,
+      bereit_grund: !wache.ok ? wache.grund : pruefung.bereit_grund,
+      letzte_wiederherstellung: null, monat_oeffnen: null, speicher: null, schritte: [],
+    };
+    let standGeschrieben = null;
+    try { standGeschrieben = standSchreiben(stand); standSchritt({ anker: "master-backup-herunterladen", datei, sha256: pruefung.sha }); }
+    catch (e) { standGeschrieben = { fehler: String((e && e.message) || e).slice(0, 140) }; }
+    // L environnement de CE processus seulement : l etape suivante lit le
+    // fichier d etat, pas cette variable.
+    process.env.JOSAN_BE_BACKUP_DATEI = datei;
+
     return { statut: "PASS", lu: {
       demo: start.demo, vorgefundene_frage: start.vorgefundene_frage,
+      photo_a: {
+        datei, groesse, sha256: pruefung.sha, sha256_relu: shaRelu, stand_datei: STAND_DATEI,
+        stand_geschrieben: !!(standGeschrieben && !standGeschrieben.fehler), stand_fehler: standGeschrieben && standGeschrieben.fehler || null,
+        wie_weiter: `JOSAN_BE_BACKUP_DATEI=${datei} (ecrit aussi dans ${STAND_DATEI})`,
+        erstelltAm: pruefung.erstelltAm, welt: pruefung.welt, schluessel: pruefung.schluessel, wochen: pruefung.wochen, gewicht: pruefung.gewicht,
+        dateien: pruefung.dateien, ln_wochen: Object.keys(pruefung.lnWochen).length, au: pruefung.au, lohn: pruefung.lohn,
+        september: pruefung.sept, verlauf_in_a: pruefung.zaehler,
+        sequenz_bereit: stand.bereit, sequenz_bereit_grund: stand.bereit_grund, warnungen: pruefung.warnungen,
+      },
       knopf: { text: knopf.text, klassen: knopf.klassen },
       waehrend_der_arbeit: waehrend.ok ? waehrend.letzte : { hinweis: "le libelle « ⏳ … wird erstellt … » n a pas ete surpris (collecte trop rapide) — mesure, pas verdict" },
       karte_vorher: karteVorher.vollbackup,
@@ -1560,64 +1708,98 @@ export const GESTE = {
     const abbruchVorher = await abbruchBandLesen(page);
 
     // --- Le geste arme : la restauration pour de bon --------------------
+    //
+    //  23.09.2026 — LA PREUVE EST RENFORCEE, ET RIEN N EST RAMOLLI.
+    //   · la photo est CELLE du fichier d etat de la sequence (la photo A),
+    //     son empreinte SHA-256 est recalculee sur le disque avant de la
+    //     presenter : un fichier change n entre pas ;
+    //   · « le bouton ↩ est apparu » ne prouvait rien des la seconde
+    //     restauration de la sequence (il etait deja la) : on exige que la
+    //     ligne ↩ de la carte date d un instant qui n est PAS anterieur au clic ;
+    //   · « une ligne backup_wiederhergestellt existe » ne prouvait rien non
+    //     plus (la photo en porte peut-etre) : la restauration ecrit le journal
+    //     de A PUIS sa propre ligne, donc le compte EXACT (archive depliee) doit
+    //     valoir celui de A plus un, calcule hors ligne dans le fichier ;
+    //   · on n attend plus 120 s + 150 s mais le FAIT : le libelle ♻ perd sa
+    //     classe `disabled`, ou la page se recharge d elle-meme.
+    //  Et une restauration ne se refuse JAMAIS pour l age de la photo ni pour
+    //  l etat de septembre : c est la reparation de la sequence.
     if (SCHARF.wiederherstellen) {
-      if (!SCHARF.datei) {
-        return { statut: "BLOCKED", lu: { werkzeuge, karteVorher },
-          grund: "JOSAN_BE_BACKUP_WIEDERHERSTELLEN=1 est pose mais JOSAN_BE_BACKUP_DATEI ne nomme aucun fichier : la recette ne choisit pas elle-meme a quel soir la maison revient" };
+      const wache = stagingWache(page);
+      if (!wache.ok) return { statut: "BLOCKED", lu: { wache }, grund: wache.grund };
+      const photo = photoAusStand();
+      if (!photo.ok) {
+        return { statut: "BLOCKED", lu: { photo, stand_datei: STAND_DATEI },
+          grund: `la photo a presenter n est pas etablie : ${photo.grund}. La recette ne choisit pas elle-meme a quel soir la maison revient.` };
       }
+      const erwartetWh = Number(photo.stand.zaehler && photo.stand.zaehler.backup_wiederhergestellt) + 1;
+      // Ce que la maison porte AVANT : les comptes (pour le retour que ce geste
+      // va rendre possible) et la ligne ↩ (pour la comparer apres).
+      const vorZaehler = await sicherungsZaehler(page, o);
+      const karteVorKlick = await sicherungKarteLesen(page);
       let feld = null;
       try { feld = await page.$("input.dg-datei-in"); } catch { feld = null; }
       if (!feld) {
         return { statut: "BLOCKED", lu: { werkzeuge },
           grund: "le champ de fichier « input.dg-datei-in » n a pas pu etre saisi par le lanceur : la photo ne peut pas etre presentee a la porte" };
       }
-      try { await feld.uploadFile(SCHARF.datei); }
+      try { await feld.uploadFile(photo.datei); }
       catch (e) {
-        return { statut: "BLOCKED", lu: { datei: SCHARF.datei },
-          grund: `le fichier « ${SCHARF.datei} » n a pas pu etre presente au champ : ${String((e && e.message) || e).slice(0, 140)}` };
+        return { statut: "BLOCKED", lu: { datei: photo.datei },
+          grund: `le fichier « ${photo.datei} » n a pas pu etre presente au champ : ${String((e && e.message) || e).slice(0, 140)}` };
       }
-      const frage = await frageAbwarten(page, 20);
+      const frage = await frageAbwarten(page, 60);
       if (!frage.ok) {
         const toasts = await toastsSammeln(page, { sekunden: 8 });
-        return { statut: "FAIL", lu: { datei: SCHARF.datei, toasts },
-          grund: "aucune boite « Backup wiederherstellen? » ne s est ouverte 20 s apres la lecture du fichier : la porte l a refuse (backupPruefen) ou ne l a pas lu" };
+        return { statut: "FAIL", lu: { datei: photo.datei, toasts },
+          grund: "aucune boite « Backup wiederherstellen? » ne s est ouverte 60 s apres la lecture du fichier : la porte l a refuse (backupPruefen) ou ne l a pas lu" };
       }
       const boite = frage.letzte;
+      const klickUhr = await seitenMinute(page);
+      // Ce que le retour « ↩ » rendra : la maison d AVANT ce clic. On l ecrit
+      // AVANT de confirmer, parce que la porte photographie des qu elle part.
+      standSchreiben({ letzte_wiederherstellung: { anker: "master-backup-restaurer", phase: "vor_klick",
+        wh_vor: vorZaehler.wh, rg_vor: vorZaehler.rg, exakt: vorZaehler.exakt, klick: klickUhr, datei: photo.datei } });
+      await sicherungsMarkeSetzen(page);
       const ok = await frageBestaetigen(page, { grund: GRUND("Wiederherstellung aus Datei", "master-backup-restaurer") });
       if (!ok.ok) { await frageSchliessen(page); return { statut: "BLOCKED", lu: { frage: boite, ok }, grund: ok.grund }; }
-      const toasts = await toastsSammeln(page, { sekunden: 120, passt: (t) => /Wiederherg|Wiederherstell/i.test(t.text) });
-      // L app se recharge toute seule 1,2 s apres le toast : on attend qu elle
-      // soit debout, puis on relit.
+      const arbeit = await sicherungsArbeitAbwarten(page, { sekunden: 3600 });
+      const toasts = await toastsSammeln(page, { sekunden: 4 });
+      if (!arbeit.ok) return { statut: "BLOCKED", lu: { frage: boite, arbeit, toasts }, grund: arbeit.grund };
       const zurueck = await neuLaden(page, o, SCHIRM.diagnose);
-      if (!zurueck.ok) return { statut: ladeStatut(zurueck), lu: { frage: boite, toasts, schreibungen: zurueck.schreibungen }, grund: zurueck.grund };
+      if (!zurueck.ok) return { statut: ladeStatut(zurueck), lu: { frage: boite, arbeit, toasts, schreibungen: zurueck.schreibungen }, grund: zurueck.grund };
       const karteNachher = await sicherungKarteLesen(page);
       const abbruch = await abbruchBandLesen(page);
       const werkzeugeNachher = await werkzeugeLesen(page, SEK.sicherung);
-      const spur = await verlaufSuchen(page, o, CODE.wiederhergestellt);
-      await zumSchirm(page, o, SCHIRM.diagnose);
+      const nachZaehler = await sicherungsZaehler(page, o);
+      const rueckweg = (werkzeugeNachher || []).find((w) => w.text.indexOf("↩") === 0) || null;
+      const frisch = rueckwegFrisch(karteVorKlick && karteVorKlick.vorWiederherstellung, karteNachher && karteNachher.vorWiederherstellung, klickUhr);
+      const lu = {
+        demo: start.demo, vorgefundene_frage: start.vorgefundene_frage,
+        photo: { datei: photo.datei, sha256: photo.sha, erstelltAm: photo.stand.erstelltAm },
+        frage: { titel: boite.titel, text: boite.text, details: boite.details, wort: boite.wort },
+        arbeit, toasts, karte_vorher: karteVorher, karte_nachher: karteNachher,
+        rueckweg_knopf: rueckweg, rueckweg_frisch: frisch,
+        verlauf: { erwartet_wh: erwartetWh, wh_in_a: erwartetWh - 1, vorher: vorZaehler, nachher: nachZaehler },
+        schreibungen: zurueck.schreibungen,
+      };
       if (abbruch) {
-        return { statut: "FAIL", lu: { frage: boite, toasts, karte_vorher: karteVorher, karte_nachher: karteNachher, abbruchband: abbruch },
+        return { statut: "FAIL", lu: { ...lu, abbruchband: abbruch },
           grund: `la restauration s est arretee en chemin : le bandeau persistant l annonce — « ${abbruch.slice(0, 200)} »` };
       }
-      if (!spur.ok) {
-        return { statut: "FAIL", lu: { frage: boite, toasts, karte_vorher: karteVorher, karte_nachher: karteNachher, werkzeuge_nachher: werkzeugeNachher },
-          grund: `la restauration a ete confirmee mais le Verlauf ne porte aucune ligne « ${CODE.wiederhergestellt} » : ${spur.grund}` };
+      if (!rueckweg) return { statut: "FAIL", lu, grund: "la restauration est confirmee mais le bouton « ↩ Letzte Wiederherstellung rückgängig » n est pas sur la carte : le chemin de retour que la fiche promet n existe pas" };
+      if (!frisch.frisch) return { statut: "FAIL", lu, grund: `le point de retour n est pas celui de ce geste : ${frisch.grund}` };
+      if (!nachZaehler.gelesen.wh.exakt) {
+        return { statut: "BLOCKED", lu, grund: `le compte des lignes « ${CODE.wiederhergestellt} » n est pas un total apres le geste (${nachZaehler.gelesen.wh.grund || nachZaehler.gelesen.wh.roh}) : la preuve principale ne se lit pas` };
       }
-      const rueckweg = (werkzeugeNachher || []).find((w) => w.text.indexOf("↩") === 0) || null;
-      if (!rueckweg) {
-        return { statut: "FAIL", lu: { frage: boite, toasts, karte_nachher: karteNachher, werkzeuge_nachher: werkzeugeNachher, verlauf_zeilen: spur.zeilen },
-          grund: "la restauration est tracee au Verlauf mais le bouton « ↩ Letzte Wiederherstellung rückgängig » n est pas apparu sur la carte : le chemin de retour que la fiche promet n existe pas" };
+      if (nachZaehler.wh !== erwartetWh) {
+        return { statut: "FAIL", lu,
+          grund: `le Verlauf porte ${nachZaehler.wh} ligne(s) « ${CODE.wiederhergestellt} » apres la restauration ; la photo A en porte ${erwartetWh - 1}, donc la maison rendue devait en porter ${erwartetWh} (le journal de A, puis la ligne de ce geste). Ce n est pas l etat de la photo` };
       }
-      return { statut: "PASS", lu: {
-        demo: start.demo, vorgefundene_frage: start.vorgefundene_frage, datei: SCHARF.datei,
-        frage: { titel: boite.titel, text: boite.text, details: boite.details, wort: boite.wort },
-        toasts,
-        karte_vorher: karteVorher, karte_nachher: karteNachher,
-        rueckweg_erschienen: rueckweg,
-        kein_abbruchband: true,
-        verlauf_zahl: spur.zahl, verlauf_zeilen: spur.zeilen,
-        schreibungen: zurueck.schreibungen,
-      } };
+      const alt = standLesen() || {};
+      standSchreiben({ letzte_wiederherstellung: { ...(alt.letzte_wiederherstellung || {}), phase: "fertig", wh_nach: nachZaehler.wh, rg_nach: nachZaehler.rg } });
+      standSchritt({ anker: "master-backup-restaurer", wh_nach: nachZaehler.wh, rueckweg: frisch.zeile_nachher });
+      return { statut: "PASS", lu };
     }
 
     // --- La porte desarmee : sa branche de REFUS, qui n ecrase rien ------
@@ -1746,6 +1928,36 @@ export const GESTE = {
     }
 
     // Le bouton existe : une restauration a eu lieu avant ce lauf.
+    //
+    // 23.09.2026 — ARME, LE GESTE SE PREPARE AVANT D OUVRIR LA BOITE. Il
+    // reecrit toute la maison : on ne le lance pas sans (1) la garde d hote,
+    // (2) le fichier de retour de la sequence intact (la photo A, empreinte
+    // recalculee : si le retour ramene un mauvais soir, c est elle qui
+    // repare), (3) ce que le ↩ ramene, mesure au moment ou la derniere
+    // restauration l a photographie (le fichier d etat) : sans ces comptes-la,
+    // on ne saurait pas dire apres coup si la maison rendue est la bonne.
+    let vorbereitung = null;
+    if (SCHARF.rueckgaengig) {
+      const wache = stagingWache(page);
+      if (!wache.ok) return { statut: "BLOCKED", lu: { wache }, grund: wache.grund };
+      const photo = photoAusStand();
+      if (!photo.ok) {
+        return { statut: "BLOCKED", lu: { photo, stand_datei: STAND_DATEI },
+          grund: `le retour reecrit toute la maison et le fichier qui la reparerait n est pas etabli : ${photo.grund}` };
+      }
+      const lw = photo.stand.letzte_wiederherstellung;
+      if (!lw || !lw.exakt || lw.wh_vor == null || lw.rg_vor == null) {
+        return { statut: "BLOCKED", lu: { letzte_wiederherstellung: lw || null },
+          grund: "ce que le bouton ↩ ramene n est pas connu : la derniere restauration de la sequence n a pas laisse ses comptes EXACTS du Verlauf dans le fichier d etat (restauration jouee hors de ces lots, ou compte non mesurable). Sans eux, la maison rendue ne peut pas etre jugee" };
+      }
+      const vorZaehler = await sicherungsZaehler(page, o);
+      const karteVorKlick = await sicherungKarteLesen(page);
+      vorbereitung = { photo, lw, vorZaehler, karteVorKlick,
+        // Le retour rend la photo prise au clic de la derniere restauration
+        // (comptes lw.*_vor), puis la porte interne ecrit
+        // `backup_wiederhergestellt`, puis le retour ecrit sa propre ligne.
+        erwartet: { wh: lw.wh_vor + 1, rg: lw.rg_vor + 1 } };
+    }
     const journalVorher = await journalKpiLesen(page);
     const klick = await werkzeugKlicken(page, SEK.sicherung, knopf.rang);
     if (!klick.ok) return { statut: "BLOCKED", lu: { werkzeuge: werkzeuge.map((w) => w.text), karte: karteVorher, klick }, grund: klick.grund };
@@ -1778,24 +1990,43 @@ export const GESTE = {
     }
 
     // --- Le geste arme -------------------------------------------------
+    const klickUhr = await seitenMinute(page);
+    // Ce que CE retour laissera derriere lui au ↩ : la maison d avant ce clic.
+    standSchreiben({ letzte_wiederherstellung: { anker: "master-backup-rueckgaengig", phase: "vor_klick",
+      wh_vor: vorbereitung.vorZaehler.wh, rg_vor: vorbereitung.vorZaehler.rg, exakt: vorbereitung.vorZaehler.exakt, klick: klickUhr } });
+    await sicherungsMarkeSetzen(page);
     const ok = await frageBestaetigen(page, { grund: GRUND("Wiederherstellung rückgängig", "master-backup-rueckgaengig") });
     if (!ok.ok) { await frageSchliessen(page); return { statut: "BLOCKED", lu: { tor: gelesen, ok }, grund: ok.grund }; }
-    const toasts = await toastsSammeln(page, { sekunden: 120, passt: (t) => /rückgängig|rueckgaengig/i.test(t.text) });
+    const arbeit = await sicherungsArbeitAbwarten(page, { sekunden: 3600 });
+    const toasts = await toastsSammeln(page, { sekunden: 4 });
+    if (!arbeit.ok) return { statut: "BLOCKED", lu: { tor: gelesen, arbeit, toasts }, grund: arbeit.grund };
     const zurueck = await neuLaden(page, o, SCHIRM.diagnose);
-    if (!zurueck.ok) return { statut: ladeStatut(zurueck), lu: { tor: gelesen, toasts, schreibungen: zurueck.schreibungen }, grund: zurueck.grund };
+    if (!zurueck.ok) return { statut: ladeStatut(zurueck), lu: { tor: gelesen, arbeit, toasts, schreibungen: zurueck.schreibungen }, grund: zurueck.grund };
     const karteNachher = await sicherungKarteLesen(page);
-    const spur = await verlaufSuchen(page, o, CODE.rueckgaengig);
-    await zumSchirm(page, o, SCHIRM.diagnose);
-    if (!spur.ok) {
-      return { statut: "FAIL", lu: { tor: gelesen, toasts, karte_vorher: karteVorher, karte_nachher: karteNachher },
-        grund: `le retour a ete confirme mais le Verlauf ne porte aucune ligne « ${CODE.rueckgaengig} » : ${spur.grund}` };
-    }
-    return { statut: "PASS", lu: {
-      demo: start.demo, vorgefundene_frage: start.vorgefundene_frage, tor: gelesen, toasts,
-      karte_vorher: karteVorher, karte_nachher: karteNachher,
-      verlauf_zahl: spur.zahl, verlauf_zeilen: spur.zeilen,
+    const abbruch = await abbruchBandLesen(page);
+    const nachZaehler = await sicherungsZaehler(page, o);
+    const frisch = rueckwegFrisch(vorbereitung.karteVorKlick && vorbereitung.karteVorKlick.vorWiederherstellung,
+      karteNachher && karteNachher.vorWiederherstellung, klickUhr);
+    const lu = {
+      demo: start.demo, vorgefundene_frage: start.vorgefundene_frage, tor: gelesen, arbeit, toasts,
+      karte_vorher: karteVorher, karte_nachher: karteNachher, rueckweg_frisch: frisch,
+      verlauf: { erwartet: vorbereitung.erwartet, ramene: vorbereitung.lw, vorher: vorbereitung.vorZaehler, nachher: nachZaehler },
+      photo_a_intakt: { datei: vorbereitung.photo.datei, sha256: vorbereitung.photo.sha },
       schreibungen: zurueck.schreibungen,
-    } };
+    };
+    if (abbruch) return { statut: "FAIL", lu: { ...lu, abbruchband: abbruch }, grund: `le retour s est arrete en chemin : « ${abbruch.slice(0, 200)} »` };
+    if (!frisch.frisch) return { statut: "FAIL", lu, grund: `le retour ne s est pas photographie avant d ecrire (le chemin inverse doit rester ouvert, fiche) : ${frisch.grund}` };
+    if (!nachZaehler.exakt) {
+      return { statut: "BLOCKED", lu, grund: "les comptes du Verlauf ne sont pas des totaux apres le retour : la maison rendue ne peut pas etre jugee" };
+    }
+    if (nachZaehler.wh !== vorbereitung.erwartet.wh || nachZaehler.rg !== vorbereitung.erwartet.rg) {
+      return { statut: "FAIL", lu,
+        grund: `apres le retour, le Verlauf porte ${nachZaehler.wh} « ${CODE.wiederhergestellt} » et ${nachZaehler.rg} « ${CODE.rueckgaengig} » ; la maison que le ↩ devait rendre en portait ${vorbereitung.lw.wh_vor} et ${vorbereitung.lw.rg_vor}, donc ${vorbereitung.erwartet.wh} et ${vorbereitung.erwartet.rg} apres les deux lignes de ce geste. Ce n est pas l etat d avant la derniere restauration` };
+    }
+    const alt = standLesen() || {};
+    standSchreiben({ letzte_wiederherstellung: { ...(alt.letzte_wiederherstellung || {}), phase: "fertig", wh_nach: nachZaehler.wh, rg_nach: nachZaehler.rg } });
+    standSchritt({ anker: "master-backup-rueckgaengig", wh_nach: nachZaehler.wh, rg_nach: nachZaehler.rg });
+    return { statut: "PASS", lu };
   },
 
   // ------------------------------------------------------------
@@ -1891,6 +2122,42 @@ export const GESTE = {
           : "la carte 💾 affiche une ligne « ↶ Stand vor Monats-Wiedereröffnung » mais n offre aucun bouton pour y revenir : le chemin de retour est annonce et ferme" };
     }
 
+    // 23.09.2026 — ARME, LE POINT DE RETOUR DU MOIS DOIT ETRE LE NOTRE, ET ON
+    // LE PROUVE AVANT DE CLIQUER. `monatOeffnenSicherung` garde la photo la
+    // plus LOURDE (`sicherungAblegen`, lib/backup.js) : une vieille photo plus
+    // pleine peut rester en place, et restaurer ELLE ramenerait la maison a un
+    // soir qu aucune etape de la sequence n a choisi. La ligne ↶ du mois doit
+    // donc nommer 2026-09, porter le motif ecrit par master-mois-reouvrir, et
+    // dater d un instant qui n est pas anterieur a son clic. Sinon rien n est
+    // clique. Et cette restauration n est pas A : elle exige la photo A
+    // intacte, recente et couvrant la sequence, qui reparera derriere elle.
+    let vorbereitung = null;
+    if (SCHARF.monat) {
+      const wache = stagingWache(page);
+      if (!wache.ok) return { statut: "BLOCKED", lu: { wache }, grund: wache.grund };
+      const photo = photoAusStand({ fuerZerstoerung: true });
+      if (!photo.ok) return { statut: "BLOCKED", lu: { photo, stand_datei: STAND_DATEI }, grund: `pas de filet pour une restauration complete : ${photo.grund}` };
+      const mo = photo.stand.monat_oeffnen;
+      if (!mo || mo.phase !== "fertig" || mo.monat !== SEPT_MONAT || !mo.exakt) {
+        return { statut: "BLOCKED", lu: { monat_oeffnen: mo || null },
+          grund: `la reouverture de ${SEPT_MONAT} n a pas ete jouee et relue par master-mois-reouvrir dans cette sequence (fichier d etat) : le point de retour du mois n a pas d origine connue, on ne le restaure pas` };
+      }
+      const monatZeile = String(zeile || "");
+      const zeileMin = zeileMinute(monatZeile, mo.klick && mo.klick.tag);
+      const passt = monatZeile.indexOf(SEPT_MONAT) >= 0 && monatZeile.indexOf(mo.grund) >= 0
+        && zeileMin != null && !!mo.klick && zeileMin >= mo.klick.schluessel;
+      if (!passt) {
+        return { statut: "BLOCKED", lu: { zeile: monatZeile, erwartet: { monat: SEPT_MONAT, grund: mo.grund, nicht_vor: mo.klick }, minute_zeile: zeileMin },
+          grund: `la ligne « ↶ Stand vor Monats-Wiedereröffnung » n est pas celle de la reouverture jouee par master-mois-reouvrir : elle doit nommer ${SEPT_MONAT}, porter le motif « ${mo.grund} » et ne pas dater d avant ${mo.klick ? mo.klick.tag + " " + mo.klick.hh + ":" + mo.klick.mm : "?"} ; elle dit « ${monatZeile.slice(0, 200)} ». Restaurer une autre photo ramenerait la maison a un soir que personne n a choisi : rien n a ete clique` };
+      }
+      const vorZaehler = await sicherungsZaehler(page, o);
+      const karteVorKlick = await sicherungKarteLesen(page);
+      vorbereitung = { photo, mo, vorZaehler, karteVorKlick, septErwartet: summenErwartet(photo.stand.sept),
+        // La photo du mois est celle du clic de la reouverture : ses comptes
+        // sont mo.*_vor, et la restauration ajoute sa propre ligne.
+        erwartet: { wh: mo.wh_vor + 1, rg: mo.rg_vor } };
+    }
+
     const journalVorher = await journalKpiLesen(page);
     const klick = await werkzeugKlicken(page, SEK.sicherung, knopf.rang);
     if (!klick.ok) return { statut: "BLOCKED", lu: { werkzeuge: werkzeuge.map((w) => w.text), karte: karteVorher, klick }, grund: klick.grund };
@@ -1923,26 +2190,54 @@ export const GESTE = {
     }
 
     // --- Le geste arme -------------------------------------------------
+    const klickUhr = await seitenMinute(page);
+    standSchreiben({ letzte_wiederherstellung: { anker: "master-backup-mois-reouvert", phase: "vor_klick",
+      wh_vor: vorbereitung.vorZaehler.wh, rg_vor: vorbereitung.vorZaehler.rg, exakt: vorbereitung.vorZaehler.exakt, klick: klickUhr } });
+    await sicherungsMarkeSetzen(page);
     const ok = await frageBestaetigen(page, { grund: GRUND("Stand vor Monats-Wiedereröffnung", "master-backup-mois-reouvert") });
     if (!ok.ok) { await frageSchliessen(page); return { statut: "BLOCKED", lu: { tor: gelesen, ok }, grund: ok.grund }; }
-    const toasts = await toastsSammeln(page, { sekunden: 120, passt: (t) => /Wiedereröffnung|Wiedererö|wiederhergestellt/i.test(t.text) });
+    const arbeit = await sicherungsArbeitAbwarten(page, { sekunden: 3600 });
+    const toasts = await toastsSammeln(page, { sekunden: 4 });
+    if (!arbeit.ok) return { statut: "BLOCKED", lu: { tor: gelesen, arbeit, toasts }, grund: arbeit.grund };
     const zurueck = await neuLaden(page, o, SCHIRM.diagnose);
-    if (!zurueck.ok) return { statut: ladeStatut(zurueck), lu: { tor: gelesen, toasts, schreibungen: zurueck.schreibungen }, grund: zurueck.grund };
+    if (!zurueck.ok) return { statut: ladeStatut(zurueck), lu: { tor: gelesen, arbeit, toasts, schreibungen: zurueck.schreibungen }, grund: zurueck.grund };
     const karteNachher = await sicherungKarteLesen(page);
-    const werkzeugeNachher = await werkzeugeLesen(page, SEK.sicherung);
-    const spur = await verlaufSuchen(page, o, CODE.wiederhergestellt);
-    await zumSchirm(page, o, SCHIRM.diagnose);
-    if (!spur.ok) {
-      return { statut: "FAIL", lu: { tor: gelesen, toasts, karte_vorher: karteVorher, karte_nachher: karteNachher },
-        grund: `le retour a ete confirme mais le Verlauf ne porte aucune ligne « ${CODE.wiederhergestellt} » : ${spur.grund}` };
-    }
-    return { statut: "PASS", lu: {
-      demo: start.demo, vorgefundene_frage: start.vorgefundene_frage, tor: gelesen, toasts,
-      karte_vorher: karteVorher, karte_nachher: karteNachher,
-      werkzeuge_nachher: (werkzeugeNachher || []).map((w) => w.text),
-      verlauf_zahl: spur.zahl, verlauf_zeilen: spur.zeilen,
+    const abbruch = await abbruchBandLesen(page);
+    const nachZaehler = await sicherungsZaehler(page, o);
+    const frisch = rueckwegFrisch(vorbereitung.karteVorKlick && vorbereitung.karteVorKlick.vorWiederherstellung,
+      karteNachher && karteNachher.vorWiederherstellung, klickUhr);
+    // SEPTEMBRE, relu a l ecran : clos, et avec les chiffres de sa photo de
+    // cloture telle que la photo A la porte. Pas « un » mois clos : CELUI-LA.
+    const sept = await lohnMonatOeffnen(page, o, SEPT_MONAT);
+    const septLage = sept.ok ? await abschlussLage(page) : null;
+    const septSummen = sept.ok ? await abschlussSummen(page) : null;
+    await zumSchirm(page, o, SCHIRM.diagnose).catch(() => null);
+    const lu = {
+      demo: start.demo, vorgefundene_frage: start.vorgefundene_frage, tor: gelesen, arbeit, toasts,
+      zeile_des_monats: zeile, karte_vorher: karteVorher, karte_nachher: karteNachher, rueckweg_frisch: frisch,
+      verlauf: { erwartet: vorbereitung.erwartet, vorher: vorbereitung.vorZaehler, nachher: nachZaehler },
+      september: { erreicht: sept.ok, grund: sept.ok ? null : sept.grund, zeichen: septLage && septLage.zeichen,
+        geschlossen: !!(septLage && septLage.geschlossen), werte: septSummen && septSummen.werte,
+        erwartet_aus_a: vorbereitung.septErwartet, panel_vor_der_wiedereroeffnung: vorbereitung.mo.panel_vorher },
       schreibungen: zurueck.schreibungen,
-    } };
+    };
+    if (abbruch) return { statut: "FAIL", lu: { ...lu, abbruchband: abbruch }, grund: `la restauration du mois s est arretee en chemin : « ${abbruch.slice(0, 200)} »` };
+    if (!frisch.frisch) return { statut: "FAIL", lu, grund: `la restauration ne s est pas photographiee avant d ecrire : ${frisch.grund}` };
+    if (!nachZaehler.exakt) return { statut: "BLOCKED", lu, grund: "les comptes du Verlauf ne sont pas des totaux apres la restauration : la maison rendue ne peut pas etre jugee" };
+    if (nachZaehler.wh !== vorbereitung.erwartet.wh || nachZaehler.rg !== vorbereitung.erwartet.rg) {
+      return { statut: "FAIL", lu,
+        grund: `apres la restauration du mois, le Verlauf porte ${nachZaehler.wh} « ${CODE.wiederhergestellt} » et ${nachZaehler.rg} « ${CODE.rueckgaengig} » ; la photo prise a la reouverture en portait ${vorbereitung.mo.wh_vor} et ${vorbereitung.mo.rg_vor}, donc ${vorbereitung.erwartet.wh} et ${vorbereitung.erwartet.rg} attendus. Ce n est pas l etat d avant la reouverture` };
+    }
+    if (!sept.ok || !septLage) return { statut: "BLOCKED", lu, grund: `le panneau de ${SEPT_MONAT} n a pas pu etre relu apres la restauration : ${sept.grund || "panneau MonatsAbschluss absent"}` };
+    if (!septLage.geschlossen) return { statut: "FAIL", lu, grund: `${SEPT_MONAT} n est pas redevenu clos (pictogramme « ${septLage.zeichen} ») : la fiche promet « le mois redevient geschlossen comme avant la reouverture »` };
+    if (!summenGleich(septSummen && septSummen.werte, vorbereitung.septErwartet)) {
+      return { statut: "FAIL", lu,
+        grund: `${SEPT_MONAT} est clos mais ne rend pas les chiffres de sa photo de cloture (${String((vorbereitung.photo.stand.sept || {}).geschlossenAm || "?").slice(0, 10)}) : l ecran dit « ${((septSummen && septSummen.werte) || []).join(" · ")} », la photo A porte « ${vorbereitung.septErwartet.join(" · ")} »` };
+    }
+    const alt = standLesen() || {};
+    standSchreiben({ letzte_wiederherstellung: { ...(alt.letzte_wiederherstellung || {}), phase: "fertig", wh_nach: nachZaehler.wh, rg_nach: nachZaehler.rg } });
+    standSchritt({ anker: "master-backup-mois-reouvert", september: septSummen.werte });
+    return { statut: "PASS", lu };
   },
 
   // ------------------------------------------------------------
@@ -2041,6 +2336,16 @@ export const GESTE = {
     }
 
     // --- Le geste arme -------------------------------------------------
+    // 23.09.2026 : garde d hote, et le FILET avant la destruction : la photo A
+    // de la sequence, intacte (empreinte), recente et couvrant la sequence.
+    // Sans elle, rien ne rendrait ce que ce geste va vider.
+    const wacheArm = stagingWache(page);
+    const netzArm = wacheArm.ok ? photoAusStand({ fuerZerstoerung: true }) : null;
+    if (!wacheArm.ok || !netzArm.ok) {
+      await frageSchliessen(page);
+      return { statut: "BLOCKED", lu: { tor, wache: wacheArm, netz: netzArm, stand_datei: STAND_DATEI },
+        grund: !wacheArm.ok ? wacheArm.grund : `la remise a zero des tableaux ne part pas sans filet : ${netzArm.grund}` };
+    }
     const ok = await frageBestaetigen(page, { grund: GRUND("Alle Dashboards zurücksetzen", "master-dashboards-zuruecksetzen") });
     if (!ok.ok) { await frageSchliessen(page); return { statut: "BLOCKED", lu: { tor, ok }, grund: ok.grund }; }
     const toasts = await toastsSammeln(page, { sekunden: 120, passt: (t) => /zurückgesetzt|zurueckgesetzt/i.test(t.text) });
@@ -2247,6 +2552,16 @@ export const GESTE = {
     }
 
     // --- Le geste arme -------------------------------------------------
+    // 23.09.2026 : garde d hote, et le FILET avant la destruction : la photo A
+    // de la sequence, intacte (empreinte), recente et couvrant la sequence.
+    // Sans elle, rien ne rendrait ce que ce geste va vider.
+    const wacheArm = stagingWache(page);
+    const netzArm = wacheArm.ok ? photoAusStand({ fuerZerstoerung: true }) : null;
+    if (!wacheArm.ok || !netzArm.ok) {
+      await frageSchliessen(page);
+      return { statut: "BLOCKED", lu: { tor, wache: wacheArm, netz: netzArm, stand_datei: STAND_DATEI },
+        grund: !wacheArm.ok ? wacheArm.grund : `le nettoyage des chantiers orphelins ne part pas sans filet : ${netzArm.grund}` };
+    }
     const ok = await frageBestaetigen(page, { grund: GRUND("Verwaiste Baustellendaten", "master-baustellen-waisen") });
     if (!ok.ok) { await frageSchliessen(page); return { statut: "BLOCKED", lu: { tor, ok }, grund: ok.grund }; }
     const nachToasts = await toastsSammeln(page, { sekunden: 120, passt: (t) => /bereinigt|Baustellen/i.test(t.text) });
@@ -2380,6 +2695,16 @@ export const GESTE = {
     }
 
     // --- Le geste arme -------------------------------------------------
+    // 23.09.2026 : garde d hote, et le FILET avant la destruction : la photo A
+    // de la sequence, intacte (empreinte), recente et couvrant la sequence.
+    // Sans elle, rien ne rendrait ce que ce geste va vider.
+    const wacheArm = stagingWache(page);
+    const netzArm = wacheArm.ok ? photoAusStand({ fuerZerstoerung: true }) : null;
+    if (!wacheArm.ok || !netzArm.ok) {
+      await frageSchliessen(page);
+      return { statut: "BLOCKED", lu: { tor, wache: wacheArm, netz: netzArm, stand_datei: STAND_DATEI },
+        grund: !wacheArm.ok ? wacheArm.grund : `le vidage des protocoles ne part pas sans filet : ${netzArm.grund}` };
+    }
     const ok = await frageBestaetigen(page, { grund: GRUND("Nur Protokolle leeren", "master-protokolle-leeren") });
     if (!ok.ok) { await frageSchliessen(page); return { statut: "BLOCKED", lu: { tor, ok }, grund: ok.grund }; }
     const toasts = await toastsSammeln(page, { sekunden: 120, passt: (t) => /Protokolle/i.test(t.text) });
@@ -2576,6 +2901,9 @@ export const GESTE = {
     }
 
     // --- Le geste arme -------------------------------------------------
+    // 23.09.2026 : branche armee, donc garde d hote avant tout champ rempli.
+    const wacheEinladen = stagingWache(page);
+    if (!wacheEinladen.ok) return { statut: "BLOCKED", lu: { wache: wacheEinladen }, grund: wacheEinladen.grund };
     if (!SCHARF.einladenEmail) {
       return { statut: "BLOCKED", lu: { rollen: k.rollen.map((r) => r.wert) },
         grund: "JOSAN_BE_EINLADEN=1 est pose mais JOSAN_BE_EINLADEN_EMAIL ne nomme aucune adresse : la recette n invente pas l adresse de quelqu un" };

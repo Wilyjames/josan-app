@@ -12,6 +12,8 @@
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { assurerAdministrator, aufDerMaison } from "./_a9-navi.mjs";
+// 23.09.2026 — la seconde chance d anfang (voir plus bas).
+import { kampagneKarteLesen, kampagneCoffreVorhanden, anmeldenVt2609ImFenster } from "../../oeil/vt2609-anmeldung.mjs";
 
 const lis = (rel) => JSON.parse(readFileSync(fileURLToPath(new URL(rel, import.meta.url)), "utf8"));
 export const ORAKEL = lis("../../../../src/__tests__/vt2609/welt/orakel.json");
@@ -43,6 +45,35 @@ export const seitenText = (page) => page.evaluate(() => {
   return (c.innerText || "").replace(/\s+/g, " ");
 });
 
+/** La seconde chance d `anfang` : connecter le compte de campagne DANS la page
+ *  de la recette. Rend { versucht, lebt, grund } et jamais le secret. */
+async function zweiteChance(page) {
+  const i = process.argv.indexOf("--profil");
+  const profil = i >= 0 ? process.argv[i + 1] : null;
+  const karte = kampagneKarteLesen(profil);
+  const coffre = kampagneCoffreVorhanden();
+  if (!karte.karte || !coffre.da) {
+    return { versucht: false, lebt: false, grund: !karte.karte ? karte.befund : coffre.grund };
+  }
+  const uhrVorher = await page.evaluate(() => (window.__josanUhr ? window.__josanUhr.ziel() : null)).catch(() => null);
+  const t0 = Date.now();
+  try {
+    if (uhrVorher) {
+      const echt = await page.evaluate(() => window.__josanUhr.echt());
+      await page.evaluate((iso) => window.__josanUhr.setzen(iso), new Date(echt).toISOString());
+    }
+    const geste = await anmeldenVt2609ImFenster(page, { karte: karte.karte, sekunden: 20 });
+    return { versucht: true, lebt: !!geste.lebt, grund: geste.grund, zustand: geste.zustand, sekunden: geste.sekunden };
+  } catch (e) {
+    return { versucht: true, lebt: false, grund: `connexion dans la fenetre : ${String((e && e.message) || e).slice(0, 120)}` };
+  } finally {
+    if (uhrVorher) {
+      const ziel = new Date(Date.parse(uhrVorher) + (Date.now() - t0)).toISOString();
+      await page.evaluate((iso) => window.__josanUhr && window.__josanUhr.setzen(iso), ziel).catch(() => null);
+    }
+  }
+}
+
 /** Le début commun : la maison, puis le profil. Rend false si la session manque.
  *  11.09.2026 — UN COMPTE DE RÔLE N'A PAS DE BASCULE. Les profils de la campagne
  *  (material, kraftstoff, lohn, m01…m15) sont des comptes à profil unique : ni
@@ -61,9 +92,28 @@ export async function anfang(page, o) {
   // Le motif est garde sur la fonction (anfang.letzterGrund) pour que le
   // BLOCKED nomme ce que l ecran montrait : un formulaire de connexion est
   // une session perdue, un ecran vide est une machine sans memoire.
-  const maison = await aufDerMaison(page, o, 60);
+  anfang.zweiteChance = null;
+  let maison = await aufDerMaison(page, o, 60);
+  // 23.09.2026 — LA SECONDE CHANCE, DANS LA FENETRE QUI MESURE. Le 17.09, les
+  // trente-deux « session absente » du master ne venaient pas d un profil
+  // vide : le lanceur avait VU la session vivante dans sa fenetre de
+  // controle (rapport VT2609-RZ-master-rz-be-master.json, sitzung VIVANTE,
+  // barre laterale rendue), puis la page de la recette, ouverte ensuite, est
+  // tombee sur le formulaire. Le lanceur ne connecte un compte de campagne que
+  // si SA fenetre voit le formulaire (schirm.mjs, `kampagneAnmeldungErlaubt`) ;
+  // ici, personne ne le rattrapait. La reparation est celle de K-1715 §2,
+  // deja au lanceur : la session nait DANS la fenetre qui mesure, par le
+  // coffre des comptes de campagne, horloge remise a l heure vraie le temps de
+  // la connexion. Seulement pour un profil qui porte une carte de campagne
+  // (JOSAN-VT2609.json) ; jamais pour le profil maitre de Wilfrid, qui n en
+  // porte pas. Le secret ne sort jamais de `anmeldenVt2609ImFenster`.
+  if (!maison.ok && /formulaire de connexion/.test(String(maison.grund || ""))) {
+    anfang.zweiteChance = await zweiteChance(page);
+    if (anfang.zweiteChance.lebt) maison = await aufDerMaison(page, o, 60);
+  }
   o.ok(maison.ok, `session connectée${maison.ok ? "" : " — " + maison.grund}`);
-  anfang.letzterGrund = maison.ok ? "" : maison.grund;
+  anfang.letzterGrund = maison.ok ? "" : maison.grund
+    + (anfang.zweiteChance ? ` ; seconde chance dans la fenetre : ${anfang.zweiteChance.grund}` : "");
   if (!maison.ok) return false;
   const profil = await page.evaluate(() => ({
     nav: !!document.querySelector(".side-nav"),

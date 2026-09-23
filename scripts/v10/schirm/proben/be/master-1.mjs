@@ -185,6 +185,8 @@
 import { warten, schreibungenAbwarten } from "../_vt2609-kampagne.mjs";
 import { naviZu, assurerAdministrator } from "../_a9-navi.mjs";
 import { toastsHorchen, toastsHolen } from "../_rz-el-gemeinsam.mjs";
+// 23.09.2026 — toute branche armee des lots master refuse de jouer hors du staging.
+import { stagingWache } from "./_master-gemeinsam.mjs";
 
 // ------------------------------------------------------------
 //  LES CONSTANTES DU LOT
@@ -1134,6 +1136,9 @@ export const GESTE = {
     }
 
     // --- Le geste arme -----------------------------------------------------
+    // 23.09.2026 : branche armee, donc garde d hote avant le geste.
+    const wacheArm = stagingWache(page);
+    if (!wacheArm.ok) { await frageAbbrechen(page); return { statut: "BLOCKED", lu: { wache: wacheArm }, grund: wacheArm.grund }; }
     const ok = await frageBestaetigen(page, { grund: GRUND("master-werksreset · Werksreset ausfuehren") });
     if (!ok.ok) { await frageAbbrechen(page); return { statut: "BLOCKED", lu: { tor, ok }, grund: ok.grund }; }
     const toasts = await toastsSammeln(page, { sekunden: 90, passt: (t) => /Werksreset|Reset|Backup/i.test(t.text) });
@@ -1413,6 +1418,12 @@ export const GESTE = {
       }, grund: `le journal technique porte ${vorher.fremde.length} entree(s) que cette recette n a pas fabriquee(s) — les vrais bugs JS captes par window.onerror pendant les heures de campagne de ce navigateur, dont c est la SEULE trace (la boite le dit elle-meme : « es wird nicht gesichert »). « Journal leeren » les emporterait toutes. Elles sont recopiees en entier dans lu.fremde_eintraege ; le geste s arme par JOSAN_BE_JOURNAL_LEEREN=1, au creneau du pupitre.` };
     }
 
+    if (vorher.fremde.length) {
+      // 23.09.2026 : branche armee, donc garde d hote avant le geste.
+      const wacheArm = stagingWache(page);
+      if (!wacheArm.ok) { return { statut: "BLOCKED", lu: { wache: wacheArm }, grund: wacheArm.grund }; }
+    }
+
     // Le semis, TOUJOURS : c est sur NOTRE entree, et sur elle seule, que
     // l effacement se lit.
     const vorbereitet = { journal_war_leer: !vorher.zeilen.length, eintraege_vorher: vorher.zeilen.length,
@@ -1617,6 +1628,10 @@ export const GESTE = {
         wie_scharf_stellen: "JOSAN_BE_BACKFILL=1",
       }, grund: "l Edge Function « backfill » ne fait pas que des upserts : elle SUPPRIME les schichten de l ancien format (index.ts l.192-196), toutes les schichten d une semaine absentes du KV (l.290-296) et les zuweisungen de chaque Schicht (l.264) — des lignes TROUVEES, que cette recette n a pas posees, et dont le nombre revient au milieu d une ligne de succes (altFormatBereinigt). La fiche ne promet l idempotence que des upserts. Le geste complet est ecrit et s arme par JOSAN_BE_BACKFILL=1, au creneau du pupitre, sur un staging dont il accepte l etat des tables." };
     }
+
+    // 23.09.2026 : branche armee, donc garde d hote avant le geste.
+    const wacheArm = stagingWache(page);
+    if (!wacheArm.ok) { return { statut: "BLOCKED", lu: { wache: wacheArm }, grund: wacheArm.grund }; }
 
     // Le second verrou : personne ne doit LIRE les tables pendant qu on les
     // reconcilie. Lecture pure — « 🎚 anzeigen » n appelle que leseReadFrom().
@@ -1920,6 +1935,9 @@ export const GESTE = {
     }
 
     // --- Le geste arme -----------------------------------------------------
+    // 23.09.2026 : branche armee, donc garde d hote avant le geste.
+    const wacheArm = stagingWache(page);
+    if (!wacheArm.ok) { return { statut: "BLOCKED", lu: { wache: wacheArm }, grund: wacheArm.grund }; }
     const anwenden = await werkzeugKlicken(page, WERKZEUG.setzen);
     if (!anwenden.ok) return { statut: "BLOCKED", lu: { simulation: planZeile, geaendert, anwenden }, grund: anwenden.grund };
     const frage = await frageAbwarten(page, 10);

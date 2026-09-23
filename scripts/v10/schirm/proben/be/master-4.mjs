@@ -236,9 +236,13 @@
 //  aussi pour un rapport de recette.
 // ============================================================
 import { warten, schreibungenAbwarten } from "../_vt2609-kampagne.mjs";
-import { naviZu } from "../_a9-navi.mjs";
+import { naviZu, assurerAdministrator } from "../_a9-navi.mjs";
 import { toastsHorchen, toastsHolen } from "../_rz-el-gemeinsam.mjs";
 import { aufFaktWarten, sektionsTitel, knoepfe, schirmText } from "../rz-frei-f1-gemeinsam.mjs";
+// 23.09.2026 — LA SEQUENCE DE FIN (septembre rouvert puis rendu par le point
+// de retour du mois) : garde d hote, photo A, fichier d etat, comptes exacts.
+import { stagingWache, photoAusStand, standSchreiben, standLesen, standSchritt, codeZaehlen, seitenMinute,
+  SEPT_MONAT, STAND_DATEI, summenErwartet, summenGleich } from "./_master-gemeinsam.mjs";
 
 // ------------------------------------------------------------
 //  LES CONSTANTES DU LOT
@@ -265,6 +269,17 @@ const MOTIF = (was) => `${MARKE} — ${was}`;
  *  et la reouverture n en retire rien (voir le bloc ① de l en-tete). On le lit
  *  encore pour une seule raison : le dire au pupitre qui l a arme. */
 const SCHARF_MONAT = process.env.JOSAN_BE_MONAT_SCHLIESSEN === "1";
+
+/** 23.09.2026 — L ARMEMENT DE LA SEQUENCE DE FIN, ET LUI SEUL : rouvrir
+ *  SEPTEMBRE (le seul mois clos que la campagne a ferme, le 04.10), et
+ *  seulement quand la photo A de la sequence existe, intacte et recente.
+ *  La reouverture pose d elle-meme son point de retour
+ *  (`monatOeffnenSicherung`, abschluss/repository.js), et c est l ancre
+ *  master-backup-mois-reouvert qui rend le mois clos EN RESTAURANT cette
+ *  photo : la photo de cloture du 04.10 revient telle quelle. Ce lot ne
+ *  REFERME JAMAIS le mois : refermer recalculerait la photo de cloture et
+ *  graverait des livres « endgueltig » (bloc ① de l en-tete). */
+const SCHARF_OEFFNEN_SEPT = process.env.JOSAN_BE_MONAT_OEFFNEN_SEPT === "1";
 
 // ------------------------------------------------------------
 //  LES OUTILS — rien ici n est propre a un seul ecran
@@ -487,7 +502,7 @@ async function monatWaehlen(page, cle, { max = 36, pas = 700 } = {}) {
  *  lit JAMAIS l etat dans le libelle d un bouton qui PROPOSE l acte (faux vert
  *  n°2) : « Monat wieder öffnen » est ce que le bouton propose, pas ce que le
  *  mois est. */
-const abschlussLage = (page) => page.evaluate(() => {
+export const abschlussLage = (page) => page.evaluate(() => {
   const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
   const sec = [...document.querySelectorAll("section.sec")].find((s) => {
     const ic = s.querySelector(".sec-h > .sec-n");
@@ -517,6 +532,20 @@ const abschlussLage = (page) => page.evaluate(() => {
     fussnoten: [...sec.querySelectorAll(".fns")].map((x) => n(x.innerText)).slice(0, 8),
     text: text.slice(0, 900),
   };
+});
+
+/** 23.09.2026 — Les chiffres de la photo de cloture, tels que le panneau d un
+ *  mois CLOS les rend (`.lohn-summen .kf-lt-b b`, MonatsAbschluss.jsx) :
+ *  Mitarbeiter, Netto-Stunden, Brutto, puis Auszahlung s il a ete fige. Des
+ *  chiffres, aucun libelle : rien ici ne se traduit. `null` sans panneau. */
+export const abschlussSummen = (page) => page.evaluate(() => {
+  const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+  const sec = [...document.querySelectorAll("section.sec")].find((s) => {
+    const ic = s.querySelector(".sec-h > .sec-n");
+    return ic && ["🔒", "📋"].includes(n(ic.innerText));
+  });
+  if (!sec) return null;
+  return { werte: [...sec.querySelectorAll(".lohn-summen .kf-lt-b b")].map((b) => n(b.innerText)) };
 });
 
 /** Clic dans le panneau, sur le bouton designe par son ROLE (jamais par son
@@ -572,7 +601,7 @@ const abschlussGrundSetzen = (page, grund) => page.evaluate((g) => {
 
 /** Amene l ecran « Lohn (automatisch) » sur son onglet Lohn-Monat et sur le
  *  mois demande. Un echec nomme ce qu il a vu. */
-async function lohnMonatOeffnen(page, o, cle) {
+export async function lohnMonatOeffnen(page, o, cle) {
   const nav = await zuAnsicht(page, o, SCHIRM.lohnauto);
   if (!nav.ok) return { ok: false, grund: nav.grund, aktiv: nav.aktiv };
   const reiter = await lohnReiter(page, 0);
@@ -756,6 +785,53 @@ export const GESTE = {
       return { statut: "BLOCKED", lu: { monat: cle, lage, vorbereitet },
         grund: `le panneau de ${cle} clos n offre aucun « Monat wieder öffnen » (aucun button.linkbtn actif) : le domaine « abschluss » ne porte pas ce profil, ou la matrice des droits le lui a retire` };
     }
+    // ------------------------------------------------------------
+    //  23.09.2026 — ARME PAR JOSAN_BE_MONAT_OEFFNEN_SEPT=1 (sequence de fin,
+    //  staging seulement). Tout se prepare AVANT le premier clic du panneau :
+    //   · la garde d hote ;
+    //   · le mois trouve est SEPTEMBRE, et aucun autre ;
+    //   · la photo A de la sequence existe, intacte, recente, et elle porte
+    //     septembre clos avec sa photo : c est elle qui reparera tout si le
+    //     retour du mois echoue ;
+    //   · le panneau rend EXACTEMENT les chiffres que la photo A porte pour
+    //     septembre (sinon le monde a bouge depuis A, et A ne rendrait pas ce
+    //     septembre-ci) ;
+    //   · les comptes EXACTS du Verlauf avant le clic : ils disent ce que la
+    //     photo que la reouverture va poser contiendra, et l ancre
+    //     master-backup-mois-reouvert en a besoin pour juger la maison rendue.
+    // ------------------------------------------------------------
+    let scharf = null;
+    if (SCHARF_OEFFNEN_SEPT) {
+      const wache = stagingWache(page);
+      if (!wache.ok) return { statut: "BLOCKED", lu: { monat: cle, wache }, grund: wache.grund };
+      if (cle !== SEPT_MONAT) {
+        return { statut: "BLOCKED", lu: { monat: cle, gesehen },
+          grund: `JOSAN_BE_MONAT_OEFFNEN_SEPT=1 n arme que la reouverture de ${SEPT_MONAT} ; le mois clos trouve est ${cle}. Rien n a ete touche` };
+      }
+      const photo = photoAusStand({ fuerZerstoerung: true });
+      if (!photo.ok) return { statut: "BLOCKED", lu: { monat: cle, photo, stand_datei: STAND_DATEI }, grund: `pas de filet pour rouvrir ${cle} : ${photo.grund}` };
+      const septErwartet = summenErwartet(photo.stand.sept);
+      const summen = await abschlussSummen(page);
+      if (!summenGleich(summen && summen.werte, septErwartet)) {
+        return { statut: "BLOCKED", lu: { monat: cle, panel: summen, erwartet_aus_a: septErwartet },
+          grund: `le panneau de ${cle} ne rend pas les chiffres que la photo A porte (ecran « ${((summen && summen.werte) || []).join(" · ")} », photo « ${septErwartet.join(" · ")} ») : le monde a bouge depuis A, et A ne rendrait pas ce septembre. Rien n a ete touche` };
+      }
+      const oeffnen = () => zuAnsicht(page, o, SCHIRM.verlauf);
+      const wh = await codeZaehlen(page, "backup_wiederhergestellt", oeffnen);
+      const rg = await codeZaehlen(page, "backup_wiederherstellung_rueckgaengig", oeffnen);
+      const wo = await codeZaehlen(page, "lohn_monat_wieder_geoeffnet", oeffnen);
+      if (!(wh.exakt && rg.exakt && wo.exakt)) {
+        return { statut: "BLOCKED", lu: { monat: cle, wh, rg, wo },
+          grund: "les comptes du Verlauf ne sont pas des totaux (archive non depliee ou plancher « + ») : la reouverture se jouerait, mais l etape suivante ne pourrait pas juger la maison que le point de retour du mois rendra. Rien n a ete touche" };
+      }
+      const wieder = await lohnMonatOeffnen(page, o, cle);
+      const lageWieder = wieder.ok ? await abschlussLage(page) : null;
+      if (!lageWieder || !lageWieder.geschlossen || !lageWieder.oeffnenLink) {
+        return { statut: "BLOCKED", lu: { monat: cle, wieder, lage: lageWieder },
+          grund: `retour au panneau de ${cle} apres le releve du Verlauf : ${wieder.ok ? "le mois n est plus clos ou la porte a disparu" : wieder.grund}` };
+      }
+      scharf = { photo, septErwartet, summen, wh: wh.zahl, rg: rg.zahl, wo: wo.zahl, oeffnen };
+    }
     const auf1 = await abschlussKlick(page, "oeffnen");
     if (!auf1.ok) return { statut: "BLOCKED", lu: { monat: cle, lage, vorbereitet, klick: auf1 }, grund: auf1.grund };
 
@@ -806,6 +882,68 @@ export const GESTE = {
       // l ecran la porte encore, sans en faire un verdict (elle est traduite).
       verspricht_benachrichtigung: /benachrichtig/i.test(box.wert.ganz || ""),
     };
+
+    // ------------------------------------------------------------
+    //  23.09.2026 — LE GESTE ARME : OUI a la question, puis la relecture
+    //  apres rechargement (le serveur a-t-il garde ?). Et JAMAIS la cloture :
+    //  le retour de septembre est l ancre master-backup-mois-reouvert.
+    // ------------------------------------------------------------
+    if (scharf) {
+      // Ce que la reouverture laissera au point de retour du mois : la maison
+      // a l instant de CE clic. On l ecrit AVANT de confirmer.
+      const klickUhr = await seitenMinute(page);
+      standSchreiben({ monat_oeffnen: { monat: cle, grund, klick: klickUhr, phase: "vor_klick",
+        wh_vor: scharf.wh, rg_vor: scharf.rg, wo_vor: scharf.wo, exakt: true, panel_vorher: scharf.summen.werte } });
+      const ja = await page.evaluate(() => {
+        const b = document.querySelector(".modal.frage-box") || document.querySelector(".frage-box");
+        const k = b && b.querySelector(".m-actions button.btn-prim");
+        if (!k || k.disabled) return false;
+        k.scrollIntoView({ block: "center", behavior: "instant" }); k.click();
+        return true;
+      }).catch(() => false);
+      if (!ja) {
+        const zu0 = await frageNein(page);
+        return { statut: "BLOCKED", lu: { monat: cle, frage: frageGelesen, abgebrochen: zu0 },
+          grund: "le bouton de confirmation de la question n est pas cliquable : rien n a ete rouvert" + (zu0.ok ? "" : ` — et la boite est RESTEE OUVERTE (${zu0.grund}) : a fermer a la main`) };
+      }
+      const zu = await aufFaktWarten(page, async (p) => !(await frageLage(p)), 20, 300);
+      if (!zu.ok) {
+        return { statut: "FAIL", lu: { monat: cle, frage: frageGelesen },
+          grund: "la question « Monat wieder öffnen » ne se referme pas apres le OUI : la porte n a pas repondu" };
+      }
+      const schreib = await schreibungenAbwarten(page, 240);
+      if (schreib && schreib.ok === false) {
+        return { statut: "BLOCKED", lu: { monat: cle, schreibungen: schreib },
+          grund: `des ecritures sont encore en vol apres ${schreib.sekunden} s : recharger maintenant les emporterait. Le mois a peut-etre ete rouvert ; relire le panneau de ${cle} a la main avant toute suite` };
+      }
+      await page.reload({ waitUntil: "domcontentloaded" }).catch(() => null);
+      await aufFaktWarten(page, (p) => p.evaluate(() => !!document.querySelector(".side-nav")
+        || /Profil w[äa]hlen/i.test((document.body || {}).innerText || "")), 90, 700);
+      if (!(await page.evaluate(() => !!document.querySelector(".side-nav")).catch(() => false))) {
+        await assurerAdministrator(page, o).catch(() => false);
+      }
+      const nach = await lohnMonatOeffnen(page, o, cle);
+      const lageNach = nach.ok ? await abschlussLage(page) : null;
+      const woNach = await codeZaehlen(page, "lohn_monat_wieder_geoeffnet", scharf.oeffnen);
+      const lu = {
+        monat: cle, armee: "JOSAN_BE_MONAT_OEFFNEN_SEPT=1", motif: grund, klick: klickUhr,
+        jeton_vorher: { zeichen: anfangsLage.zeichen, chip: anfangsLage.chip, summen: scharf.summen.werte },
+        pflicht_grund: pflicht, frage: frageGelesen,
+        nachher: lageNach && { zeichen: lageNach.zeichen, chip: lageNach.chip, geschlossen: lageNach.geschlossen, hatSicherung: lageNach.hatSicherung },
+        verlauf: { code: "lohn_monat_wieder_geoeffnet", vorher: scharf.wo, nachher: woNach.zahl, exakt: woNach.exakt, oberste: (woNach.zeilen || [])[0] || null },
+        nie_geschlossen: `ce lot ne referme jamais ${cle} : le retour est master-backup-mois-reouvert (JOSAN_BE_MONAT_RUECKGAENGIG=1), qui restaure la photo posee par CETTE reouverture`,
+      };
+      if (!nach.ok || !lageNach) return { statut: "BLOCKED", lu, grund: `le panneau de ${cle} n a pas pu etre relu apres le rechargement : ${nach.grund || "panneau absent"}` };
+      if (lageNach.geschlossen) return { statut: "FAIL", lu, grund: `${cle} porte encore 🔒 apres le OUI et le rechargement : la reouverture n a pas ete gardee par le serveur` };
+      if (!woNach.exakt) return { statut: "BLOCKED", lu, grund: `le compte des lignes « lohn_monat_wieder_geoeffnet » n est pas un total apres le geste (${woNach.grund || woNach.roh})` };
+      if (woNach.zahl !== scharf.wo + 1) {
+        return { statut: "FAIL", lu, grund: `le Verlauf portait ${scharf.wo} ligne(s) « lohn_monat_wieder_geoeffnet » avant le geste et en porte ${woNach.zahl} apres : la fiche promet UNE trace de la reouverture` };
+      }
+      const alt = standLesen() || {};
+      standSchreiben({ monat_oeffnen: { ...(alt.monat_oeffnen || {}), phase: "fertig", zeichen_nachher: lageNach.zeichen } });
+      standSchritt({ anker: "master-mois-reouvrir", monat: cle });
+      return { statut: "PASS", lu };
+    }
 
     // ------------------------------------------------------------
     //  ⑤ ON ANNULE — ET L ANNULATION EST UN FAIT DU VERDICT, PAS UNE LIGNE
