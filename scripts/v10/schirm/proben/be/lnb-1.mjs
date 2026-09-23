@@ -214,6 +214,10 @@ const SCHREIB_WARTE_S = 180;
  *  sans LN : « BE-EL2 Probekasten <jour du geste> ». C est la box a viser
  *  d abord, et la seule ou un refus se joue (point 8). */
 const EIGENE_BOX = "BE-EL2";
+/** 24.09.2026 — L A-Nummer que le moyeu du lot einsatzleiter-2 pose sur le
+ *  jeudi du Probekasten (contrat de noms ; roles des Kasten : voir
+ *  PROBE_KASTEN, ZIEL_KASTEN, ANFORDERUNGS_KASTEN plus bas). */
+const HUB_ANR = "BE-EL2-A1";
 /** Le prefixe des fichiers temoins des lots lnb. Il contient « be-lnb » :
  *  c est la marque BE-LNB, lue a l ecran dans le nom du fichier. On garde le
  *  prefixe de lnb-2 (`vt2609-be-lnb-`) pour que l autre lot reconnaisse ce
@@ -777,7 +781,7 @@ const panelSchreiben = (page, { i, pi, wert, feldRang = 0 }) => ev(page, ({ i, p
  *  `optionRang` compte a partir de la fin quand il est NEGATIF (-1 = la
  *  derniere option offerte) : c est ainsi qu on pose « bis = le dernier jour
  *  de la box » sans jamais avoir a deviner combien elle en porte. */
-const panelSelect = (page, { i, pi, rang = 0, wert = null, optionRang = null }) => ev(page, ({ i, pi, rang, wert, optionRang }) => {
+const panelSelect = (page, { i, pi, rang = 0, wert = null, optionRang = null, text = null }) => ev(page, ({ i, pi, rang, wert, optionRang, text }) => {
   const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
   const el = [...document.querySelectorAll(".ln-mgmt .ln-card")][i];
   const p = el ? [...el.querySelectorAll(".ln-panel")][pi] : null;
@@ -787,18 +791,22 @@ const panelSelect = (page, { i, pi, rang = 0, wert = null, optionRang = null }) 
   const optionen = [...sel.options].map((x) => ({ wert: x.value, text: n(x.text) }));
   const frei = [...sel.options].filter((x) => x.value !== "");
   const r = optionRang == null ? 0 : (optionRang < 0 ? frei.length + optionRang : optionRang);
+  // 24.09.2026 — `text` : l option qui PORTE ce texte (l A-Nummer du moyeu),
+  // jamais « la premiere venue », qui pouvait etre une A-Nummer de la campagne.
   const opt = wert != null
     ? [...sel.options].find((x) => x.value === String(wert))
-    : frei[r];
+    : text != null ? frei.find((x) => n(x.text).includes(n(text)))
+      : frei[r];
   if (!opt) {
     return { ok: false, optionen,
       grund: wert != null ? `la valeur « ${wert} » n est pas offerte`
-        : `la liste n offre pas d option au rang ${optionRang} (${frei.length} option(s) utile(s))` };
+        : text != null ? `aucune option ne porte « ${text} » (${frei.map((x) => n(x.text)).join(" | ") || "liste vide"})`
+          : `la liste n offre pas d option au rang ${optionRang} (${frei.length} option(s) utile(s))` };
   }
   Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value").set.call(sel, opt.value);
   sel.dispatchEvent(new Event("change", { bubbles: true }));
   return { ok: true, gewaehlt: { wert: opt.value, text: n(opt.text) }, optionen };
-}, { i, pi, rang, wert, optionRang });
+}, { i, pi, rang, wert, optionRang, text });
 
 /** Coche (ou decoche) la case a cocher d un panneau — « Nur im
  *  Einsatzzeitraum » du panneau A-Nummer. */
@@ -2304,13 +2312,14 @@ export const GESTE = {
       const c = wieder.etat.karten.find((y) => gleicheKarte(y, z.titel, z.tag));
       return !!c && (c.dateien.length > 0 || c.status !== "angefordert");
     };
-    // 24.09.2026 — L ANFORDERUNGSKASTEN N EST PAS UNE CIBLE : y deplacer notre
-    // LN le ferait « eingereicht » et lnb-2 « lnb-ln-anfordern » perdrait la
-    // seule box BE-EL2 « ohne LN » qu on lui a posee. Le Zielkasten passe en
-    // tete (c est son role), un autre jour BE-EL2 libre ensuite.
+    // 24.09.2026 — LA CIBLE EST LE SECOND JOUR DU PROBEKASTEN (vendredi,
+    // m01 : contrat du moyeu). Ni l Anforderungskasten (lnb-2
+    // « lnb-ln-anfordern » et teamleiter-ln-anfordern perdraient la seule box
+    // BE-EL2 « ohne LN » qu on leur pose), ni le Zielkasten : il est la cible
+    // de lnb-2 « lnb-box-neu-zuordnen » et doit rester SANS LN jusqu a elle ;
+    // y deplacer notre LN ici lui oterait sa precondition.
     const eigene = echte.filter((x) => x.text.includes(EIGENE_BOX) && !/✓\s*$/.test(x.text) && !belegt(x)
-      && !istKasten(zerlegen(x.text).titel, ANFORDERUNGS_KASTEN))
-      .sort((a, b) => Number(istKasten(zerlegen(b.text).titel, ZIEL_KASTEN)) - Number(istKasten(zerlegen(a.text).titel, ZIEL_KASTEN)));
+      && istKasten(zerlegen(x.text).titel, PROBE_KASTEN));
     lu.zieleEigen = eigene.map((x) => x.text);
     lu.zieleEigenBelegt = echte.filter((x) => x.text.includes(EIGENE_BOX) && !eigene.includes(x)).map((x) => x.text);
 
@@ -2329,7 +2338,7 @@ export const GESTE = {
       }
       return {
         statut: "BLOCKED", lu,
-        grund: `${WARUM} — le panneau annonce ${echte.length} cible(s), dont ${lu.zieleOhneLn.length} sans LN accepte, mais aucune cible « ${EIGENE_BOX} » libre${lu.zieleEigenBelegt.length ? ` (${lu.zieleEigenBelegt.length} cible(s) « ${EIGENE_BOX} » portent deja un LN ou un fichier)` : " : toutes sont des Baustellen-Tage de la campagne"}. Precondition : un second Baustellen-Tag « ${EIGENE_BOX} » zaehlend, sans LN, dans la semaine ouverte, pose par le lot einsatzleiter-2. Ce qui s est relu sans ecrire est dans « lu » : le bouton « ↔ » n existe que sur ce LN « eingereicht », et la liste des cibles.`,
+        grund: `${WARUM} — le panneau annonce ${echte.length} cible(s), dont ${lu.zieleOhneLn.length} sans LN accepte, mais aucune cible « ${EIGENE_BOX} » libre${lu.zieleEigenBelegt.length ? ` (${lu.zieleEigenBelegt.length} cible(s) « ${EIGENE_BOX} » portent deja un LN ou un fichier)` : " : toutes sont des Baustellen-Tage de la campagne"}. Precondition : le second jour du « ${PROBE_KASTEN} » (vendredi, m01, moyeu du lot einsatzleiter-2), zaehlend, sans LN ; le Zielkasten et l Anforderungskasten ne sont pas des cibles de ce geste. Ce qui s est relu sans ecrire est dans « lu » : le bouton « ↔ » n existe que sur ce LN « eingereicht », et la liste des cibles.`,
       };
     }
 
@@ -2689,8 +2698,14 @@ export const GESTE = {
       // reecrit pas.
       const gewaehlt = { modus: art };
       if (art === "anr") {
-        const liste = await panelSelect(page, { i, pi, rang: 0, optionRang: 0 });
-        if (!liste.ok) return { ok: false, grund: `le panneau « 🔑 LN nach A-Nummer zuordnen » n offre aucune A-Nummer : ${liste.grund}` };
+        // 24.09.2026 — l A-Nummer du MOYEU, choisie par son texte. La premiere
+        // option de la liste pouvait etre une A-Nummer de la campagne : la
+        // passe de masse aurait vise ses boxes.
+        const liste = await panelSelect(page, { i, pi, rang: 0, text: HUB_ANR });
+        if (!liste.ok) {
+          return { ok: false, optionen: liste.optionen || null,
+            grund: `le panneau « 🔑 LN nach A-Nummer zuordnen » n offre pas l A-Nummer du moyeu « ${HUB_ANR} » : ${liste.grund}. Precondition : le moyeu du lot einsatzleiter-2 pose « ${HUB_ANR} » sur le jeudi du Probekasten (voir sa mesure « be_el2_hub »)` };
+        }
         gewaehlt.anr = liste.gewaehlt;
         gewaehlt.angebotene = (liste.optionen || []).map((x) => x.text).slice(0, 8);
         // « Nur im Einsatzzeitraum » borne l A-Nummer a la periode de la box :
@@ -2713,7 +2728,12 @@ export const GESTE = {
             const o2 = s.options[s.selectedIndex];
             return o2 ? n(o2.text) : "";
           }),
-          chantiers: [...p.querySelectorAll(".wchip")].map((c) => n(c.innerText)),
+          // 24.09.2026 — textContent, pas innerText : `.wchip` porte
+          // text-transform:uppercase (styles.js:261), et innerText rend le texte
+          // TRANSFORME (« BE-EL2 PROBEKASTEN … »). Tour 4 : aucun nom annonce
+          // ne se retrouvait plus parmi les cartes, et le geste concluait
+          // « absent de l ecran ». textContent rend le nom tel qu il est ecrit.
+          chantiers: [...p.querySelectorAll(".wchip")].map((c) => n(c.textContent)),
           knopf: b ? { text: n(b.innerText), zu: !!b.disabled, titel: n(b.getAttribute("title")) } : null,
         };
       }, { i, pi });
@@ -2753,6 +2773,15 @@ export const GESTE = {
       if (fremdAngekuendigt.length) {
         return { ok: false, angekuendigt, gewaehlt,
           grund: `la portee annoncee contient ${fremdAngekuendigt.length} chantier(s) qui ne sont pas des Kasten « ${EIGENE_BOX} » : ${fremdAngekuendigt.join(", ")}. La passe de masse y poserait un box rec confirme et le haken LN : ce lot n ecrit pas sur la campagne` };
+      }
+      // 24.09.2026 — ET PAS LES DEUX AUTRES KASTEN DU MOYEU. Le Zielkasten doit
+      // rester SANS LN pour lnb-2 « lnb-box-neu-zuordnen », l Anforderungskasten
+      // « ohne LN » pour « lnb-ln-anfordern » et teamleiter-ln-anfordern : une
+      // passe de masse qui les couvrirait leur poserait un box rec confirme.
+      const nichtProbe = [...new Set(namen)].filter((nom) => !istKasten(nom, PROBE_KASTEN));
+      if (nichtProbe.length) {
+        return { ok: false, angekuendigt, gewaehlt,
+          grund: `la portee annoncee (${namen.length} chantier(s)) deborde du Probekasten : ${nichtProbe.join(" · ")}. La passe de masse y ecrirait un box rec {typ:"manuell"} — le geste n est pas joue` };
       }
       // Le compte que le bouton annonce entre parentheses : « ✓ Auf alle
       // anwenden (n) » (LnManagementView.jsx:830). C est le nombre de boxes
@@ -2885,7 +2914,7 @@ export const GESTE = {
     // pourquoi dans son infobulle), et la portee que ce lot refuse parce
     // qu elle deborderait sur des boxes deja servies. Dans ces cas l ancre
     // n est pas tenue — elle n est pas contredite non plus.
-    const nichtGespielt = (g) => /Vorschlag Leistungszeitraum|aucune Baustellenbox|est eteint|deja servie|Monatssperre|n annonce aucun chantier|ne sont pas des Kasten/.test(g);
+    const nichtGespielt = (g) => /Vorschlag Leistungszeitraum|aucune Baustellenbox|est eteint|deja servie|Monatssperre|n annonce aucun chantier|ne sont pas des Kasten|deborde du Probekasten|A-Nummer du moyeu/.test(g);
     const beide = nichtGespielt(zGrund) && nichtGespielt(aGrund);
     return {
       statut: beide ? "BLOCKED" : "FAIL", lu,

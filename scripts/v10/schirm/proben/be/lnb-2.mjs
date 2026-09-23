@@ -1414,7 +1414,13 @@ function karteWaehlen(karten, bevorzugt, passt, { kasten = null, meiden = [], nu
     || el2Kand.find((k) => istKasten(k.titel, PROBE_KASTEN)) || el2Kand[0];
   if (el2) return { karte: el2, bevorzugt: true, weg: `Kasten ${EIGENE_BOX}` };
   if (nurEigen) {
+    // 24.09.2026 — les cartes de la campagne qui auraient offert le geste
+    // sont NOMMEES, jamais touchees (tour 4 : Klärung ouverte sur B01).
+    const kampagne = (karten || []).filter((k) => !k.titel.includes(EIGENE_BOX) && passt(k));
     return { karte: null, bevorzugt: false, nurEigen: true,
+      grund: `aucune carte d un Kasten « ${EIGENE_BOX} » n offre le geste${meiden.length ? ` (hors ${meiden.join(", ")})` : ""}`
+        + (kampagne.length ? ` ; ${kampagne.length} carte(s) de la campagne l offrent (${kampagne.slice(0, 4).map((k) => k.titel).join(" · ")}) et ne sont PAS touchees : ce lot n ecrit rien de neuf sur un objet de la campagne` : "")
+        + ". Precondition : le moyeu BE-EL2 (semoir « be-hub » du lot einsatzleiter-2)",
       angeboten: (karten || []).map((k) => ({ titel: k.titel, tag: k.tag, chips: k.chips })) };
   }
   const bevorzugtName = bName(bevorzugt);
@@ -1997,7 +2003,7 @@ export const GESTE = {
     lu.karte_ziel_vorher = zielWahl.karte;
     if (!zielWahl.karte) {
       return { statut: "BLOCKED", lu,
-        grund: `aucune AUTRE Baustellenbox vide dans la semaine pour recevoir le Leistungszeitraum de `
+        grund: `aucun « ${ZIEL_KASTEN} … » vide dans la semaine pour recevoir le Leistungszeitraum de `
           + `« ${wahl.karte.titel} » : `
           + "`boxNeuZuordnen` ECRASE la cle de la cible (managementRepository l.621-641), sans corbeille et sans "
           + "trace de ce qui a ete perdu, et le lot ne defait pas ce deplacement. Une cible qui porte deja un "
@@ -2207,7 +2213,7 @@ export const GESTE = {
       if (!auf.ok) continue;
       karten = await kartenLesen(page);
       wahl = karteWaehlen(karten, BEVORZUGT.anschreiben,
-        (k) => hatKnopf(k, "Sakra anschreiben") || hatKnopf(k, "Team anschreiben"));
+        (k) => hatKnopf(k, "Sakra anschreiben") || hatKnopf(k, "Team anschreiben"), { nurEigen: true });
       if (wahl.karte) { lu.woche = auf.woche; lu.tag = tagISO; break; }
     }
     lu.aufstellung = auf;
@@ -2216,7 +2222,7 @@ export const GESTE = {
       knoepfe: k.knoepfe.map((b) => b.text + (b.aus ? " (ferme)" : "")) }));
     if (!wahl || !wahl.karte) {
       return { statut: "BLOCKED", lu,
-        grund: "aucune carte de « Nach Tag » n offre un bouton « 📨 Sakra anschreiben » / « 📨 Team anschreiben » ACTIF : "
+        grund: (wahl && wahl.grund ? `${wahl.grund} — ` : "") + "aucune carte de « Nach Tag » n offre un bouton « 📨 Sakra anschreiben » / « 📨 Team anschreiben » ACTIF : "
           + "soit plus aucun Baustellen-Tag n attend son LN, soit personne n est planifie dessus et l ecran ferme le "
           + "bouton en disant « Niemand ist für diese Baustelle eingeplant » (LnManagementView l.469-474)" };
     }
@@ -2411,11 +2417,11 @@ export const GESTE = {
     // donc qui reclamer), la Baustelle preferee ensuite, n importe quelle box
     // « ohne LN » enfin.
     const wahl = karteWaehlen(karten, BEVORZUGT.anfordern,
-      (k) => hatKnopf(k, "LN anfordern") || hatKnopf(k, "Erneut erinnern"), { kasten: ANFORDERUNGS_KASTEN });
+      (k) => hatKnopf(k, "LN anfordern") || hatKnopf(k, "Erneut erinnern"), { kasten: ANFORDERUNGS_KASTEN, nurEigen: true });
     lu.box_wahl = wahl.weg;
     if (!wahl.karte) {
       return { statut: "BLOCKED", lu,
-        grund: "aucune Baustellenbox « ohne LN » de la semaine n offre « 📨 LN anfordern » / « Erneut erinnern » "
+        grund: (wahl.grund ? `${wahl.grund} — ` : "") + "aucune Baustellenbox « ohne LN » de la semaine n offre « 📨 LN anfordern » / « Erneut erinnern » "
           + "(LnManagementView l.773-774 et l.792-793 : le bouton vit sur toute box qui attend encore son LN). "
           + VORAUSSETZUNG_LEERE_BOX };
     }
@@ -2798,7 +2804,7 @@ export const GESTE = {
       auf = await aufstellen(page, o, { reiterName: "Nach Tag", tagISO });
       if (!auf.ok) continue;
       karten = await kartenLesen(page);
-      wahl = karteWaehlen(karten, BEVORZUGT.klaerung, (k) => hatKnopf(k, "Einsatzleitung fragen"));
+      wahl = karteWaehlen(karten, BEVORZUGT.klaerung, (k) => hatKnopf(k, "Einsatzleitung fragen"), { nurEigen: true });
       if (wahl.karte) { lu.woche = auf.woche; lu.tag = tagISO; break; }
     }
     lu.aufstellung = auf;
@@ -2806,7 +2812,7 @@ export const GESTE = {
     lu.karten = karten.map((k) => ({ titel: k.titel, tag: k.tag, chips: k.chips }));
     if (!wahl || !wahl.karte) {
       return { statut: "BLOCKED", lu,
-        grund: "aucune carte dans l onglet « Nach Tag » : le lien « ❓ Einsatzleitung fragen » vit sur une EintragCard "
+        grund: (wahl && wahl.grund ? `${wahl.grund} — ` : "") + "aucune carte dans l onglet « Nach Tag » : le lien « ❓ Einsatzleitung fragen » vit sur une EintragCard "
           + "(LnManagementView l.500), et cette liste ne porte que les Baustellen-Tage encore sans LN et/ou sans RE "
           + "(arbeitsliste, management.js l.293). Une semaine entierement traitee n offre donc aucune porte de Klärung" };
     }
@@ -2974,14 +2980,18 @@ export const GESTE = {
       // UN FIL « BEANTWORTET », ET RIEN D AUTRE. Le repli qui rouvrait un fil
       // deja clos par « ↩ Korrigieren » a ete retire : il ecrasait la decision
       // finale d un autre sur un differend de la campagne.
-      gefunden = faeden.find((f) => f.hat_feld && f.hat_abschliessen) || null;
+      // 24.09.2026 — ET SUR UN KASTEN BE-EL2 SEULEMENT. Tour 4 : la decision
+      // finale a ete ecrite sur un fil de « VT2609-B01 », un differend de la
+      // campagne. Les fils des autres cartes sont lus et nommes, jamais clos.
+      lu[`faeden_kampagne_${tagISO}`] = faeden.filter((f) => !f.titel.includes(EIGENE_BOX) && f.hat_feld && f.hat_abschliessen).map((f) => f.titel);
+      gefunden = faeden.find((f) => f.titel.includes(EIGENE_BOX) && f.hat_feld && f.hat_abschliessen) || null;
       if (gefunden) { wo = tagISO; lu.woche = auf.woche; break; }
     }
     lu.aufstellung = auf;
     if (!auf || !auf.ok) return { statut: "BLOCKED", lu, grund: (auf && auf.grund) || "ecran inatteignable" };
     if (!gefunden) {
       return { statut: "BLOCKED", lu,
-        grund: "aucun fil de Klärung de la semaine du 05.10 ni de celle du 29.09 n est « beantwortet » (champ « Finale "
+        grund: `aucun fil de Klärung d un Kasten « ${EIGENE_BOX} » (semaine du 05.10 ou du 29.09) n est « beantwortet » ; les fils « beantwortet » de la campagne ne sont pas clos par ce lot. Precondition : lnb-klaerung-fragen sur un Kasten BE-EL2, puis la reponse de l Einsatzleitung. ` + "(champ « Finale "
           + "Entscheidung … » + « Abschließen »). La reponse ne peut pas etre fabriquee sous ce profil : "
           + "`klaerungRepository.antworten` vit sur l ecran « Durchführung » et `DISPO_ALLOW.lnb` (roles.js l.268) ne "
           + "contient pas cette vue. Et un fil DEJA CLOS ne sera pas rouvert par « ↩ Korrigieren » pour s en servir : "
@@ -3014,7 +3024,7 @@ export const GESTE = {
       return { statut: "FAIL", lu,
         grund: `le bouton « Abschließen » du fil n° ${gefunden.i} est introuvable — ${senden.grund}` };
     }
-    weltNotiz(lu, `Decision finale ECRITE sur un fil de Klärung de la campagne, Schicht « ${gefunden.titel} » : `
+    weltNotiz(lu, `Decision finale ECRITE sur un fil de Klärung d un Kasten BE-EL2, Schicht « ${gefunden.titel} » : `
       + `« ${entscheidung} ». Le fil etait « beantwortet » ; la decision est posee au nom du LN-Management et rien `
       + "ne la retire depuis l ecran");
 

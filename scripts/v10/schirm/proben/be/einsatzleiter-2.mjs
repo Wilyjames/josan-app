@@ -151,7 +151,7 @@
 //  mesurer, jamais pour decider.
 // ============================================================
 import {
-  warten, texte, norm, schreibungenAbwarten, DATENSATZ,
+  warten, texte, norm, schreibungenAbwarten, DATENSATZ, maName,
 } from "../_vt2609-kampagne.mjs";
 import { naviZu } from "../_a9-navi.mjs";
 import {
@@ -199,6 +199,9 @@ const SCHREIBEN_MS = 2100;
 const ZUSTAND = {
   woche: null, kasten: null, kopie: null, zuValidieren: null,
   benutzteNamen: new Set(), beNamen: new Set(), fremdOffen: null, beOffen: null,
+  // 24.09.2026 — le moyeu du bloc BE (`beHubSichern`) : son dernier releve,
+  // et le verrou qui empeche `arbeitsKasten` de le relancer depuis lui-meme.
+  hub: null, hubLaeuft: false,
   marke: new Date().toISOString().replace(/[-:]/g, "").slice(0, 15),
 };
 
@@ -831,6 +834,16 @@ async function arbeitsWoche(page, o, g) {
 //  y ont pose leurs objets : une cascade detruirait leurs preconditions et
 //  leurs preuves. Quand plus aucun homme libre ne reste a ajouter, la suite
 //  est une decision du pupitre, pas une suppression.
+//
+//  LA SEULE SUPPRESSION PREVUE n est pas une ancre : c est le semoir SAAT
+//  « be-hub-abbau » (fin de fichier), joue UNE fois par le conducteur, en fin
+//  de campagne, sous la condition de BE-SEMOIRE.json (les ancres qui
+//  consomment le moyeu sont PASS). Ce que la cascade emporte alors (LN, Ist,
+//  reponses, Fahrten, pieces des lots lnb, material, kraftstoff,
+//  fahrgemeinschaft) est exactement ce qu on veut retirer : des objets BE
+//  dont les preuves sont deja dans BEWEIS-BE-*.jsonl. Le nom porte la date
+//  (« … 2026-10-07 ») : la cascade par nom, dans toutes les semaines, ne vise
+//  que ce Kasten et sa copie eventuelle par « Woche kopieren ».
 // ------------------------------------------------------------
 
 /** LES COULEURS DE CONFIRMATION DE LA SEMAINE AFFICHEE, lues sur les noms de
@@ -998,17 +1011,33 @@ const letzteZeileVerlassen = (page, ab) => page.evaluate((ab) => {
  *  sont d abord CELLES DE L HOMME (`funktionen` du monde) : la porte juge les
  *  papiers de la fonction posee (`darfEingeplantWerden`, einsatzsteuerung/
  *  logic.js:416), et une fonction qu il ne tient pas n est qu un refus de
- *  plus. */
-async function personSetzen(page, o, ab, d, { ausser = [] } = {}) {
+ *  plus.
+ *
+ *  `nur` (24.09, moyeu du bloc BE) : la liste FERMEE des hommes a essayer,
+ *  dans cet ordre. Le contrat de noms veut m01 et m02 NOMMEMENT sur le
+ *  Probekasten : ils ne passent pas par l ecart `fremdOffen`, qui choisit
+ *  « un homme libre ». Les poser n ecrit rien sur la campagne ; ce qui vaut
+ *  pour l homme entier reste garde ailleurs (« ⏰ Alle erinnern » BLOCKED tant
+ *  qu ils attendent une Schicht de la campagne, `naechsterName` limite a
+ *  `beOffen`, confirmations du moyeu Schicht par Schicht, jamais « Ganze
+ *  Woche »). */
+async function personSetzen(page, o, ab, d, { ausser = [], nur = null } = {}) {
   const spalte = await kartenLesen(page, d);
   const belegt = new Set((spalte && spalte.karten ? spalte.karten : []).flatMap((k) => k.team.map((t) => norm(t.nm))).filter(Boolean));
   const draussen = new Set(ausser.map(norm));
   const fremd = ZUSTAND.fremdOffen ? [...ZUSTAND.fremdOffen].map(norm) : [];
-  const kandidaten = (DATENSATZ.mitarbeiter || [])
-    .filter((m) => m && m.name && !belegt.has(norm(m.name)) && !draussen.has(norm(m.name)) && !fremd.includes(norm(m.name)))
+  const genannt = Array.isArray(nur) && nur.length;
+  const welt = DATENSATZ.mitarbeiter || [];
+  const liste = genannt
+    ? nur.map((nm) => welt.find((m) => m && norm(m.name) === norm(nm)) || { name: nm })
+    : welt.filter((m) => m && m.name && !fremd.includes(norm(m.name)));
+  const kandidaten = liste
+    .filter((m) => m && m.name && !belegt.has(norm(m.name)) && !draussen.has(norm(m.name)))
     .slice(0, 6);
   if (!kandidaten.length) {
-    return { ok: false, grund: `aucun Mitarbeiter du monde n est libre ce jour la : ils sont deja sur une carte de la colonne, ou ils attendent encore une confirmation sur une carte de la campagne de cette semaine (${JSON.stringify(ZUSTAND.fremdOffen || [])})` };
+    return { ok: false, grund: genannt
+      ? `aucun des hommes demandes (${nur.join(", ")}) n est libre ce jour la dans la mosaique : ils sont deja sur une carte de la colonne, ou exclus`
+      : `aucun Mitarbeiter du monde n est libre ce jour la : ils sont deja sur une carte de la colonne, ou ils attendent encore une confirmation sur une carte de la campagne de cette semaine (${JSON.stringify(ZUSTAND.fremdOffen ? [...ZUSTAND.fremdOffen] : [])})` };
   }
   const angelegt = await zeileAnlegen(page, ab);
   if (!angelegt.ok) return { ok: false, grund: angelegt.grund };
@@ -1324,6 +1353,20 @@ async function kastenNeuOeffnen(page, o, g, d) {
  *  recoit tous les noms de la carte : ce sont les seuls hommes que les
  *  ancres du board ont le droit de toucher. */
 async function arbeitsKasten(page, o, g, { offen = 0 } = {}) {
+  // 24.09.2026 — LE MOYEU, UNE FOIS PAR LAUF, AVANT TOUT GESTE DU BOARD.
+  // Il s assure du contrat de noms que les lots en aval lisent (voir
+  // `beHubSichern`). Il passe AVANT les ancres « Bestätigungen » : m01 et m02
+  // y sont confirmes a leur place, et ne peuvent donc plus etre pris par
+  // `naechsterName` pour une reponse saisie puis ecartee. Son resultat ne
+  // decide d aucun verdict de CE lot : il est mesure (`be_el2_hub`) et garde
+  // dans ZUSTAND.hub pour le rapport.
+  if (!ZUSTAND.hub && !ZUSTAND.hubLaeuft) {
+    ZUSTAND.hubLaeuft = true;
+    try { ZUSTAND.hub = await beHubSichern(page, o, g); }
+    catch (e) { ZUSTAND.hub = { ok: false, grund: `le moyeu a rompu : ${String((e && e.message) || e).slice(0, 200)}` }; }
+    finally { ZUSTAND.hubLaeuft = false; }
+    try { o.mesure("be_el2_hub", ZUSTAND.hub); } catch { /* releve seulement */ }
+  }
   const w = await arbeitsWoche(page, o, g);
   if (!w.ok) return { ok: false, grund: w.grund, woche: w };
   const titel = titelVon(g);
@@ -1801,6 +1844,465 @@ const istBeName = (nom) => [...ZUSTAND.beNamen].some((b) => norm(b) === norm(nom
 /** Les lignes du board qui ne sont PAS a ce lot : des hommes de la
  *  campagne encore en attente sur cette semaine. */
 const fremdeZeilen = (board) => (board && board.zeilen || []).filter((z) => !istBeName(z.name)).map((z) => z.name);
+
+// ============================================================
+//  24.09.2026 — LE MOYEU DU BLOC BE : UN CONTRAT DE NOMS, POSE ICI, LU
+//  AILLEURS.
+//
+//  Huit ancres d autres lots attendent un objet que seul un profil qui
+//  planifie peut poser, et que la regle du 13.09 interdit de prendre dans la
+//  campagne. Ce lot le pose, sous des noms FIXES que chaque lot en aval
+//  connait (contrat du pupitre, 24.09) :
+//   · « BE-EL2 Probekasten <jour> » (le Kasten de ce lot), jeudi : m01 Jonas
+//     Weber (vehicule fz-05) ET m02, tous deux CONFIRMES a leur place par la
+//     porte du board (domaine bestaetigung), A-Nummer « BE-EL2-A1 », Kunde
+//     « BE-PM Kunde » ; et m01 AUSSI le vendredi, second jour du MEME Kasten
+//     (branche Kraftstoff, lnb-neu-zuordnen jour → jour) ;
+//   · « BE-EL2 Zielkasten <jour> », vendredi, sans homme (cible de
+//     lnb-box-neu-zuordnen) ;
+//   · « BE-EL2 Anforderungskasten <jour> », vendredi, avec un homme qui n est
+//     PAS m01 (teamleiter-ln-anfordern ; lnb ne le sert jamais).
+//
+//  CE QUI NE SE POSE PAS, ET POURQUOI. Le Kunde ne s ecrit que s il est DEJA
+//  au Kundenstamm (`#k2-kunden`) : un Kunde neuf declenche `kundeMerken`, qui
+//  reecrit l objet Stammdaten ENTIER depuis ce navigateur
+//  (`setStammdaten({...data.stammdaten,kunden:[...]})`, App.jsx) — c est la
+//  decision n°19 du pupitre, pas un geste de recette. Sans lui, le releve le
+//  DIT (`kunde: "nicht gesetzt — Entscheidung 19"`) et la ligne pm reste
+//  BLOCKED.
+//
+//  CE QUI NE SE RETIRE PAS EN FIN DE LOT, ET POURQUOI. Ce lot ne portait
+//  aucun « × » de fin (verifie : ni `k2-mini danger` ni `LÖSCHEN` ici avant
+//  le 24.09 ; l en-tete de `arbeitsKasten` le disait : « le pupitre peut
+//  supprimer le Kasten du lot par sa cascade, jamais la recette »). Le moyeu
+//  doit survivre au tour : lnb, statistiker, teamleiter et kraftstoff le
+//  lisent APRES einsatzleiter, et au tour suivant. Son retrait est la
+//  fonction exportee `beHubAbbauen`, a jouer UNE fois, a la toute fin, quand
+//  les consommateurs sont PASS (sauvegarde avant, comme l ordre du 23.09 le
+//  veut pour les injouables). Elle passe par la seule porte qui purge aussi
+//  les magasins lies (× du Kasten, `baustellenLoeschplan`, mot LÖSCHEN).
+//
+//  RIEN SUR UN OBJET DE LA CAMPAGNE. Toutes les poses visent un Kasten dont
+//  le nom porte « BE-EL2 », sur les colonnes d apres le 07.10 (le monde n y a
+//  aucune carte) ; les confirmations ne cochent que les Schichten dont le
+//  libelle porte l un de ces noms — jamais « Ganze Woche », qui reecrirait
+//  les Schichten de la campagne de ces hommes (rueck.js, gedeckteEinsaetze).
+// ============================================================
+const HUB_M01 = maName("m01");
+const HUB_M02 = maName("m02");
+const HUB_ANR = "BE-EL2-A1";
+const HUB_KUNDE = "BE-PM Kunde";
+const HUB_SEK = 240;
+const zielTitelVon = (g) => `BE-EL2 Zielkasten ${tagVon(g)}`;
+const anfTitelVon = (g) => `BE-EL2 Anforderungskasten ${tagVon(g)}`;
+/** Le second jour du moyeu : la colonne qui suit celle du Kasten du lot. */
+const zweiteSpalteVon = (g) => Math.min(6, spalteVon(g) + 1);
+/** Les noms des trois Kästen du moyeu. */
+const hubTitel = (g) => [titelVon(g), zielTitelVon(g), anfTitelVon(g)];
+
+/** Attend qu un fait soit VRAI (fonction asynchrone qui rend une valeur ou
+ *  null), par element, au plus `sekunden` : jamais un temps devine. */
+async function bis(pruef, { sekunden = HUB_SEK, pas = 600 } = {}) {
+  const t0 = Date.now();
+  let wert = null;
+  for (;;) {
+    try { wert = await pruef(); } catch { wert = null; }
+    if (wert) return { ok: true, wert, s: Math.round((Date.now() - t0) / 100) / 10 };
+    if (Date.now() - t0 > sekunden * 1000) return { ok: false, wert, s: Math.round((Date.now() - t0) / 100) / 10 };
+    await warten(pas);
+  }
+}
+
+/** Un champ de l EN-TETE d un jour du Kasten ouvert (section n° `ab`) :
+ *  l heure (`input.k2-in.t`), le Kunde (`input.k2-in[list=k2-kunden]`) ou
+ *  l A-Nr (`input.k2-in.s` hors `.k2-rech`). `wert === null` : lecture seule.
+ *  L ecriture passe par le setter natif puis `input`, et se termine par le
+ *  blur que `StabilesFeld` attend pour rendre la cellule a la verite du
+ *  magasin. */
+const tagFeld = (page, ab, was, wert) => page.evaluate(({ ab, was, wert }) => {
+  const tg = [...document.querySelectorAll("#k2-detail .k2-day")][ab];
+  if (!tg) return { ok: false, grund: `la section du jour n° ${ab} manque au Kasten` };
+  const kopf = tg.querySelector(".k2-dayh") || tg;
+  const el = was === "anr" ? [...kopf.querySelectorAll("input.k2-in.s")].find((e) => !e.closest(".k2-rech"))
+    : was === "kunde" ? kopf.querySelector('input.k2-in[list="k2-kunden"]')
+      : kopf.querySelector("input.k2-in.t");
+  if (!el) return { ok: false, grund: `le champ « ${was} » manque a l en-tete du jour` };
+  if (wert == null) return { ok: true, wert: String(el.value || "") };
+  if (el.readOnly || el.disabled) return { ok: false, grund: `le champ « ${was} » est en lecture seule pour ce profil` };
+  el.scrollIntoView({ block: "center", behavior: "instant" });
+  el.focus();
+  Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set.call(el, String(wert));
+  el.dispatchEvent(new Event("input", { bubbles: true }));
+  el.dispatchEvent(new Event("change", { bubbles: true }));
+  el.blur();
+  return { ok: true, wert: String(el.value || "") };
+}, { ab, was, wert });
+
+/** Le Kundenstamm tel que la liste `#k2-kunden` le rend (App.jsx). */
+const kundenstamm = (page) => page.evaluate(() => [...document.querySelectorAll("#k2-kunden option")]
+  .map((x) => String(x.value || "").replace(/\s+/g, " ").trim()).filter(Boolean));
+
+/** La puce du jour `d` du Kasten ouvert : lue, et allumee si `klicken`. */
+const tagChip = (page, d, klicken) => page.evaluate(({ d, klicken }) => {
+  const chips = [...document.querySelectorAll("#k2-detail .k2-days .daychip")];
+  if (chips.length !== 7) return { ok: false, grund: `le Kasten rend ${chips.length} puce(s) de jour au lieu de sept` };
+  const c = chips[d];
+  const an = c.classList.contains("on");
+  if (!klicken || an) return { ok: true, an };
+  c.scrollIntoView({ block: "center", behavior: "instant" });
+  c.click();
+  return { ok: true, an: false, geklickt: true };
+}, { d, klicken });
+
+/** Ouvre le Kasten qui porte `titel` sur la colonne `d` (par son nom, jamais
+ *  par un index retenu) et rend la section du jour. */
+async function kastenAufTitel(page, o, titel, d) {
+  const karten = (await eigeneKarten(page, titel)).filter((k) => k.d === d);
+  if (!karten.length) return { ok: false, grund: `aucune carte « ${titel} » sur la colonne n° ${d}` };
+  const auf = await kastenOeffnen(page, o, karten[0]);
+  if (!auf.ok) return { ok: false, grund: auf.grund };
+  return { ok: true, abschnitt: auf.abschnitt, karte: karten[0] };
+}
+
+/** Pose, s il manque, un Kasten nomme `titel` sur la colonne `d`, avec
+ *  l horaire `uhrzeit`, et le relit dans la mosaique. EXPORTE : le lot
+ *  einsatzleiter-4 pose ainsi son Kasten d essai du conducteur. */
+export async function beKastenPosieren(page, o, g, titel, d, { uhrzeit = UHRZEIT } = {}) {
+  const vorhanden = (await eigeneKarten(page, titel)).filter((k) => k.d === d);
+  if (vorhanden.length) return { ok: true, neu: false, karte: vorhanden[0] };
+  const gelegt = await kastenNeuOeffnen(page, o, g, d);
+  if (!gelegt.ok) return { ok: false, grund: `« ${titel} » ne peut pas etre pose : ${gelegt.grund}`, schritte: gelegt.schritte };
+  const wurzel = gelegt.id ? `#k2-detail #${gelegt.id}` : "#k2-detail";
+  const benannt = await feldSetzen(page, "input.k2-name", titel, { wurzel });
+  if (benannt !== true) return { ok: false, grund: `« ${titel} » : le champ « Baustellen-Name » du Kasten neuf a disparu avant d etre ecrit` };
+  await o.attendre(250);
+  await feldVerlassen(page, "input.k2-name", { wurzel });
+  await o.attendre(900);
+  // L horaire dans le MEME Kasten prouve que le nom (`wurzel`), comme
+  // `arbeitsKasten` : l horaire est de la paie.
+  const zeit = await feldSetzen(page, "input.k2-in.t", uhrzeit, { wurzel });
+  if (zeit === true) { await feldVerlassen(page, "input.k2-in.t", { wurzel }); await o.attendre(600); }
+  await kastenSchliessen(page);
+  const relu = await bis(async () => {
+    const k = (await eigeneKarten(page, titel)).filter((x) => x.d === d);
+    return k.length ? k[0] : null;
+  });
+  if (!relu.ok) return { ok: false, grund: `« ${titel} » vient d etre pose sur la colonne n° ${d} mais ne se relit pas dans la mosaique en ${relu.s} s` };
+  return { ok: true, neu: true, karte: relu.wert, uhrzeit_gesetzt: zeit === true };
+}
+
+/** Pose sur le jour `d` du Kasten OUVERT le premier homme de `namen` qui n y
+ *  est pas encore, et relit la ligne par element. Rend l homme pose ou deja
+ *  la. EXPORTE pour einsatzleiter-4. */
+export async function bePersonImTag(page, o, d, namen) {
+  const ab = await tagAbschnitt(page, d);
+  if (!ab.ok) return { ok: false, grund: ab.grund };
+  const zeilen = (await teamZeilen(page, ab.index)) || [];
+  const schon = namen.find((nm) => zeilen.some((z) => norm(z.gemeldet) === norm(nm)));
+  if (schon) return { ok: true, schon: true, name: schon };
+  const pose = await personSetzen(page, o, ab.index, d, { nur: namen });
+  if (!pose.ok) return { ok: false, grund: pose.grund, abgewiesen: pose.abgewiesen || null };
+  const relu = await bis(async () => {
+    const z = (await teamZeilen(page, ab.index)) || [];
+    return z.some((x) => norm(x.gemeldet) === norm(pose.name)) ? true : null;
+  });
+  if (!relu.ok) return { ok: false, grund: `« ${pose.name} » a ete tape sur le jour n° ${d} mais la ligne ne le relit pas en ${relu.s} s` };
+  return { ok: true, schon: false, name: pose.name, funktion: pose.funktion };
+}
+
+/** « ✓ » de la ligne du panneau dont le libelle porte `label` — le libelle de
+ *  la maison est `schichtLabel` (« Do 08:00-16:00 · <chantier> »,
+ *  UnbestaetigtBoard.jsx) : le jour y est ecrit sans tt(). */
+const schichtBestaetigenLabel = (page, name, label) => page.evaluate(({ name, label }) => {
+  const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+  const r = [...document.querySelectorAll(".ub .ub-row")].find((x) => n((x.querySelector(".ub-name b") || {}).innerText) === n(name));
+  const p = r ? r.querySelector(".ub-erf") : null;
+  if (!p) return { ok: false, grund: "le panneau de saisie n est pas ouvert" };
+  const z = [...p.querySelectorAll(".ub-erf-s")].find((x) => n(x.innerText).includes(n(label)));
+  if (!z) return { ok: false, grund: `aucune Schicht du panneau ne porte « ${label} »` };
+  const b = z.querySelector("button.bst-ok.mini");
+  if (!b || b.disabled) return { ok: false, grund: `le « ✓ » de la Schicht « ${n(z.innerText)} » est absent ou ferme` };
+  b.scrollIntoView({ block: "center", behavior: "instant" });
+  b.click();
+  return { ok: true, schicht: n(z.innerText).replace(/[✓✕]/g, "").trim() };
+}, { name, label });
+
+/** Un bouton d une entree de la file de validation — celle de `name` dont
+ *  l en-tete porte l un des `titel` (le libelle de la Schicht). Une entree du
+ *  meme homme pour une Schicht de la campagne n est jamais visee. */
+const rueckKnopfTitel = (page, name, titel, klasse) => page.evaluate(({ name, titel, klasse }) => {
+  const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+  const r = [...document.querySelectorAll(".ub .ub-rk")].find((x) => {
+    if (n((x.querySelector(".ub-rk-main b") || {}).innerText) !== n(name)) return false;
+    const kopf = n((x.querySelector(".ub-rk-main > div") || {}).innerText);
+    return titel.some((t) => kopf.includes(n(t)));
+  });
+  if (!r) return { ok: false, grund: "aucune entree de la file pour cette Schicht" };
+  const b = r.querySelector(`.ub-btns button.${klasse}`);
+  if (!b || b.disabled) return { ok: false, grund: `le bouton .${klasse} de l entree est absent ou ferme` };
+  b.scrollIntoView({ block: "center", behavior: "instant" });
+  b.click();
+  return { ok: true, kopf: n((r.querySelector(".ub-rk-main > div") || {}).innerText) };
+}, { name, titel, klasse });
+
+/** Les Schichten du moyeu encore EN ATTENTE pour `name` : ouvre son panneau
+ *  (s il a une ligne au board), lit les libelles, et referme. Rend [] quand
+ *  l homme n a plus aucune ligne au board. */
+async function hubOffeneSchichten(page, name, titel) {
+  const b = await boardLesen(page);
+  const z = b ? (b.zeilen || []).find((x) => norm(x.name) === norm(name)) : null;
+  if (!z) return { ok: true, offen: [], zeile: false };
+  const auf = await erfassenOeffnen(page, name);
+  if (!auf.ok) return { ok: false, grund: auf.grund, offen: null };
+  const p = await bis(async () => erfassenPanel(page, name), { sekunden: 30, pas: 400 });
+  const liste = p.ok ? (p.wert.schichten || []) : [];
+  // Referme le panneau : un panneau ouvert reste ouvert pour l ancre suivante.
+  await page.evaluate((nm) => {
+    const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+    const r = [...document.querySelectorAll(".ub .ub-row")].find((x) => n((x.querySelector(".ub-name b") || {}).innerText) === n(nm));
+    const bt = r && r.querySelector(".ub-erf") ? r.querySelector(".ub-btns button") : null;
+    if (bt && !bt.disabled) { bt.scrollIntoView({ block: "center", behavior: "instant" }); bt.click(); }
+  }, name);
+  if (!p.ok) return { ok: false, grund: `le panneau de « ${name} » ne s ouvre pas en ${p.s} s`, offen: null };
+  return { ok: true, zeile: true, offen: liste.filter((l) => titel.some((t) => norm(l).includes(norm(t)))) };
+}
+
+/** CONFIRME A SA PLACE chaque Schicht du moyeu de `name` : saisie « telefon »
+ *  Schicht par Schicht (jamais « Ganze Woche »), puis validation de chaque
+ *  entree de la file qui porte un nom du moyeu. Chaque pas s attend par
+ *  element ; la preuve finale est que le panneau de l homme ne liste plus
+ *  aucune Schicht du moyeu. */
+async function hubBestaetigen(page, o, g, name) {
+  const titel = hubTitel(g);
+  const grund = grundMarke("be-hub-bestaetigung", g);
+  const schritte = [];
+  const nav = await zuBestaetigungen(page, o);
+  if (!nav.ok) return { ok: false, grund: nav.grund, schritte };
+  await toastsHorchen(page);
+  for (let runde = 0; runde < 4; runde++) {
+    const vor = await hubOffeneSchichten(page, name, titel);
+    if (!vor.ok) return { ok: false, grund: vor.grund, schritte };
+    if (!vor.offen.length) break;
+    const label = vor.offen[0].replace(/[✓✕]/g, "").replace(/·\s*vorbei.*$/, "").trim();
+    const auf = await erfassenOeffnen(page, name);
+    if (!auf.ok) return { ok: false, grund: `« ${name} » : ${auf.grund}`, schritte };
+    const panel = await bis(async () => erfassenPanel(page, name), { sekunden: 30, pas: 400 });
+    if (!panel.ok) return { ok: false, grund: `le panneau de « ${name} » ne s ouvre pas`, schritte };
+    const q = await panelFeldSetzen(page, name, "quelle", "telefon");
+    await panelFeldSetzen(page, name, "grund", grund);
+    await o.attendre(500);
+    const vorFile = ((await boardLesen(page)) || { rueck: [] }).rueck.filter((r) => norm(r.name) === norm(name)).length;
+    const klick = await schichtBestaetigenLabel(page, name, label);
+    if (!klick.ok) return { ok: false, grund: `« ${name} » · ${label} : ${klick.grund}`, schritte, quelle: q };
+    const inFile = await bis(async () => {
+      const b = await boardLesen(page);
+      return b && (b.rueck || []).filter((r) => norm(r.name) === norm(name)).length > vorFile ? true : null;
+    });
+    schritte.push({ erfasst: klick.schicht, in_file_nach_s: inFile.s, ok: inFile.ok });
+    if (!inFile.ok) return { ok: false, grund: `la saisie de « ${name} » · ${klick.schicht} n entre pas dans la file de validation en ${inFile.s} s`, schritte };
+  }
+  // La validation, entree par entree, seulement sur les Schichten du moyeu.
+  for (let runde = 0; runde < 6; runde++) {
+    const k = await rueckKnopfTitel(page, name, titel, "bst-ok");
+    if (!k.ok) break;
+    const box = await frageAbwarten(page, 12);
+    if (!box) return { ok: false, grund: `« Validieren & übernehmen » de « ${k.kopf} » n ouvre aucune boite`, schritte };
+    const antwort = await frageAbschliessen(page, o, box, grund);
+    if (antwort.fehler.length) return { ok: false, grund: antwort.fehler.join(" ; "), schritte };
+    const weg = await bis(async () => {
+      const b = await boardLesen(page);
+      return b && !(b.rueck || []).some((r) => norm(r.name) === norm(name) && norm(r.kopf) === norm(k.kopf)) ? true : null;
+    });
+    schritte.push({ validiert: k.kopf, weg_nach_s: weg.s, ok: weg.ok });
+    if (!weg.ok) return { ok: false, grund: `l entree « ${k.kopf} » reste dans la file ${weg.s} s apres la validation`, schritte };
+  }
+  const nach = await bis(async () => {
+    const r = await hubOffeneSchichten(page, name, titel);
+    return r.ok && !r.offen.length ? r : null;
+  }, { sekunden: 60 });
+  if (!nach.ok) return { ok: false, grund: `« ${name} » porte encore des Schichten du moyeu en attente apres la validation`, schritte };
+  return { ok: true, schritte };
+}
+
+/** Ce que la mosaique rend du moyeu, carte par carte, en chiffres et en
+ *  noms — la relecture qui fait foi. */
+async function beHubLesen(page, g) {
+  const d1 = spalteVon(g);
+  const d2 = zweiteSpalteVon(g);
+  const karte = async (titel, d) => {
+    const k = (await eigeneKarten(page, titel)).find((x) => x.d === d) || null;
+    const s = await kartenLesen(page, d);
+    const m = s && s.karten ? s.karten.find((x) => norm(x.titel) === norm(titel)) : null;
+    return k ? { namen: k.namen, benannt: k.benannt, bestaetigt: k.bestaetigt, uhrzeit: k.uhrzeit,
+      anr: m ? m.anr : null, kunde: m ? m.kunde : null } : null;
+  };
+  return {
+    probe_do: await karte(titelVon(g), d1),
+    probe_fr: await karte(titelVon(g), d2),
+    ziel_fr: await karte(zielTitelVon(g), d2),
+    anf_fr: await karte(anfTitelVon(g), d2),
+  };
+}
+
+/** Juge le releve contre le contrat. Rend la liste de ce qui manque. */
+function hubPruefen(l) {
+  const f = [];
+  const hat = (k, nm) => !!k && (k.namen || []).some((x) => norm(x) === norm(nm));
+  if (!l.probe_do) f.push("le Probekasten ne se relit pas le jeudi");
+  else {
+    if (!hat(l.probe_do, HUB_M01)) f.push(`${HUB_M01} manque au Probekasten le jeudi`);
+    if (!hat(l.probe_do, HUB_M02)) f.push(`${HUB_M02} manque au Probekasten le jeudi`);
+    if (!String(l.probe_do.anr || "").includes(HUB_ANR)) f.push(`l A-Nummer « ${HUB_ANR} » ne se relit pas sur la carte du jeudi (lu « ${l.probe_do.anr || ""} »)`);
+  }
+  if (!l.probe_fr) f.push("le Probekasten ne se relit pas le vendredi (second jour)");
+  else if (!hat(l.probe_fr, HUB_M01)) f.push(`${HUB_M01} manque au Probekasten le vendredi`);
+  if (!l.ziel_fr) f.push("le Zielkasten ne se relit pas le vendredi");
+  else if ((l.ziel_fr.namen || []).length) f.push(`le Zielkasten porte des hommes (${l.ziel_fr.namen.join(", ")}) alors qu il doit rester vide`);
+  if (!l.anf_fr) f.push("l Anforderungskasten ne se relit pas le vendredi");
+  else {
+    if (!(l.anf_fr.namen || []).length) f.push("l Anforderungskasten ne porte aucun homme");
+    if (hat(l.anf_fr, HUB_M01)) f.push(`l Anforderungskasten porte ${HUB_M01}, que le contrat en exclut`);
+  }
+  return f;
+}
+
+/** LE MOYEU, pose ou complete, puis RELU apres un seul rechargement. Rend
+ *  { ok, lu, fehlen, kunde, bestaetigung } ; ne rend jamais d exception. */
+async function beHubSichern(page, o, g) {
+  const d1 = spalteVon(g);
+  const d2 = zweiteSpalteVon(g);
+  const r = { titel: hubTitel(g), spalten: [d1, d2], schritte: {} };
+  // ① Le Probekasten (celui du lot), un homme au moins.
+  const k = await arbeitsKasten(page, o, g, { offen: 0 });
+  r.schritte.probekasten = { ok: k.ok, grund: k.grund || "", namen: k.namen || null };
+  if (!k.ok) return { ...r, ok: false, grund: `Probekasten : ${k.grund}` };
+  // ② Jeudi : m01, m02, A-Nummer, Kunde (seulement s il est deja connu).
+  let auf = await kastenAufTitel(page, o, titelVon(g), d1);
+  if (!auf.ok) return { ...r, ok: false, grund: `Probekasten (jeudi) ne s ouvre pas : ${auf.grund}` };
+  r.schritte.m01_do = await bePersonImTag(page, o, d1, [HUB_M01]);
+  r.schritte.m02_do = await bePersonImTag(page, o, d1, [HUB_M02]);
+  const ab1 = await tagAbschnitt(page, d1);
+  if (ab1.ok) {
+    const anr = await tagFeld(page, ab1.index, "anr", null);
+    r.schritte.anr = anr.ok && anr.wert === HUB_ANR ? { schon: true } : await tagFeld(page, ab1.index, "anr", HUB_ANR);
+    const stamm = await kundenstamm(page);
+    const bekannt = stamm.some((x) => norm(x).toLowerCase() === norm(HUB_KUNDE).toLowerCase());
+    const kunde = await tagFeld(page, ab1.index, "kunde", null);
+    if (kunde.ok && norm(kunde.wert) === norm(HUB_KUNDE)) r.kunde = "deja pose";
+    else if (bekannt) { r.schritte.kunde = await tagFeld(page, ab1.index, "kunde", HUB_KUNDE); r.kunde = "pose (deja au Kundenstamm)"; }
+    else r.kunde = `nicht gesetzt — Entscheidung 19 : « ${HUB_KUNDE} » n est pas au Kundenstamm, et l ecrire le ferait ajouter par kundeMerken (reecriture de l objet Stammdaten entier)`;
+  } else r.schritte.anr = { ok: false, grund: ab1.grund };
+  // ③ Vendredi : le second jour du meme Kasten, et m01 dessus.
+  const chip = await tagChip(page, d2, true);
+  r.schritte.freitag_puce = chip;
+  if (chip.ok && !chip.an) {
+    const an = await bis(async () => { const c = await tagChip(page, d2, false); return c.ok && c.an ? c : null; });
+    r.schritte.freitag_puce_an_s = an.s;
+  }
+  const ab2 = await tagAbschnitt(page, d2);
+  if (ab2.ok) {
+    const zeit = await tagFeld(page, ab2.index, "zeit", null);
+    if (zeit.ok && zeit.wert !== UHRZEIT) r.schritte.freitag_zeit = await tagFeld(page, ab2.index, "zeit", UHRZEIT);
+    r.schritte.m01_fr = await bePersonImTag(page, o, d2, [HUB_M01]);
+  } else r.schritte.m01_fr = { ok: false, grund: ab2.grund };
+  await kastenSchliessen(page);
+  await o.attendre(SCHREIBEN_MS);
+  // ④ Zielkasten (vide) et Anforderungskasten (un homme, jamais m01).
+  r.schritte.zielkasten = await beKastenPosieren(page, o, g, zielTitelVon(g), d2);
+  r.schritte.anforderungskasten = await beKastenPosieren(page, o, g, anfTitelVon(g), d2);
+  if (r.schritte.anforderungskasten.ok) {
+    auf = await kastenAufTitel(page, o, anfTitelVon(g), d2);
+    if (auf.ok) {
+      const andere = (DATENSATZ.mitarbeiter || []).map((m) => m.name).filter((nm) => nm && norm(nm) !== norm(HUB_M01) && norm(nm) !== norm(HUB_M02));
+      r.schritte.anf_mann = await bePersonImTag(page, o, d2, [HUB_M02, ...andere]);
+      await kastenSchliessen(page);
+      await o.attendre(SCHREIBEN_MS);
+    } else r.schritte.anf_mann = { ok: false, grund: auf.grund };
+  }
+  // ⑤ Les confirmations, par la porte du board : m01, m02, et l homme de
+  //    l Anforderungskasten (sinon il resterait « offen » et les ancres du
+  //    board pourraient le prendre).
+  const zuBestaetigen = [HUB_M01, HUB_M02];
+  const anfMann = r.schritte.anf_mann && r.schritte.anf_mann.ok ? r.schritte.anf_mann.name : null;
+  if (anfMann && !zuBestaetigen.some((x) => norm(x) === norm(anfMann))) zuBestaetigen.push(anfMann);
+  r.bestaetigung = {};
+  for (const nm of zuBestaetigen) r.bestaetigung[nm] = await hubBestaetigen(page, o, g, nm);
+  // ⑥ UN seul rechargement, apres que les ecritures sont parties, puis la
+  //    relecture qui fait foi.
+  r.schreibungen = await schreibungenAbwarten(page, HUB_SEK);
+  await page.reload({ waitUntil: "networkidle2" });
+  const seite = await bis(async () => (await page.evaluate(() => !!document.querySelector(".side-nav"))) || null, { sekunden: 60, pas: 500 });
+  if (!seite.ok) return { ...r, ok: false, grund: "aucune barre laterale apres le rechargement du moyeu" };
+  const w = await arbeitsWoche(page, o, g);
+  if (!w.ok) return { ...r, ok: false, grund: `semaine du geste non retrouvee apres le rechargement : ${w.grund}` };
+  const lu = await bis(async () => {
+    const l = await beHubLesen(page, g);
+    return hubPruefen(l).length ? null : l;
+  }, { sekunden: 60 });
+  r.lu = lu.ok ? lu.wert : await beHubLesen(page, g);
+  r.fehlen = hubPruefen(r.lu);
+  const nichtBestaetigt = Object.entries(r.bestaetigung).filter(([, v]) => !v.ok).map(([nm, v]) => `${nm} : ${v.grund}`);
+  r.ok = !r.fehlen.length && !nichtBestaetigt.length;
+  r.grund = r.ok ? "" : [...r.fehlen, ...nichtBestaetigt].join(" ; ");
+  // ⑦ Ce que le moyeu laisse dans le monde, dit une fois pour toutes.
+  r.laesst_im_monde = "trois Kästen « BE-EL2 … » (jeudi et vendredi de la semaine du geste), m01/m02 confirmes a leur place sur leurs Schichten du moyeu (source « telefon », motif " + grundMarke("be-hub-bestaetigung", g) + "), l A-Nummer " + HUB_ANR + " (elle entre dans les « unbekannte Nummern » des Projekte tant que le Kasten vit), les cloches de nouvelle Schicht et de confirmation chez ces hommes. Retrait : `beHubAbbauen`, a la toute fin.";
+  return r;
+}
+
+/** LE RETRAIT DU MOYEU — a jouer UNE fois, a la toute fin, quand ses
+ *  consommateurs sont PASS. Chaque Kasten part par le « × » de son en-tete
+ *  (`.k2-hbtns .k2-mini.danger`) et sa boite (mot LÖSCHEN lu dans le
+ *  placeholder, motif marque), c est-a-dire par `baustellenLoeschplan`, qui
+ *  purge aussi les magasins lies a ces lignes (Ist, presences, chats…).
+ *  Chaque retrait se relit par element dans la mosaique, puis UN seul
+ *  rechargement confirme que le serveur a garde. EXPORTE. */
+export async function beKastenLoeschen(page, o, g, titel, grundText) {
+  const w = await arbeitsWoche(page, o, g);
+  if (!w.ok) return { ok: false, grund: w.grund };
+  const karten = await eigeneKarten(page, titel);
+  if (!karten.length) return { ok: true, schon_weg: true };
+  const auf = await kastenOeffnen(page, o, karten[0]);
+  if (!auf.ok) return { ok: false, grund: auf.grund };
+  await toastsHolen(page);
+  const geklickt = await page.evaluate(() => {
+    const k = document.querySelector("#k2-detail");
+    const b = k ? k.querySelector(".k2-hbtns button.k2-mini.danger") : null;
+    if (!b) return { ok: false, grund: "l en-tete du Kasten ne porte pas le « × » (.k2-mini.danger)" };
+    if (b.disabled) return { ok: false, grund: "le « × » est desactive (une cascade est deja en cours)" };
+    b.scrollIntoView({ block: "center", behavior: "instant" });
+    b.click();
+    return { ok: true };
+  });
+  if (!geklickt.ok) return { ok: false, grund: geklickt.grund };
+  const box = await frageAbwarten(page, 15);
+  if (!box) return { ok: false, grund: "le « × » n ouvre aucune boite" };
+  if (!box.wort_feld) return { ok: false, grund: `la boite « ${box.titel} » ne demande aucun mot : ce n est pas la suppression de Baustelle, rien n est confirme` };
+  const antwort = await frageAbschliessen(page, o, box, grundText, { zuSek: 60 });
+  if (antwort.fehler.length) return { ok: false, grund: antwort.fehler.join(" ; ") };
+  const weg = await bis(async () => ((await eigeneKarten(page, titel)).length ? null : true));
+  return weg.ok ? { ok: true, weg_nach_s: weg.s } : { ok: false, grund: `« ${titel} » est encore dans la mosaique ${weg.s} s apres la confirmation` };
+}
+
+export async function beHubAbbauen(page, o, g) {
+  const grundText = grundMarke("be-hub-abbau", g);
+  const out = {};
+  for (const t of hubTitel(g).slice().reverse()) out[t] = await beKastenLoeschen(page, o, g, t, grundText);
+  out.schreibungen = await schreibungenAbwarten(page, HUB_SEK);
+  await page.reload({ waitUntil: "networkidle2" });
+  const seite = await bis(async () => (await page.evaluate(() => !!document.querySelector(".side-nav"))) || null, { sekunden: 60, pas: 500 });
+  const w = seite.ok ? await arbeitsWoche(page, o, g) : { ok: false, grund: "aucune barre laterale apres le rechargement" };
+  const reste = [];
+  if (w.ok) for (const t of hubTitel(g)) if ((await eigeneKarten(page, t)).length) reste.push(t);
+  out.ok = w.ok && !reste.length && hubTitel(g).every((t) => out[t] && out[t].ok);
+  out.reste = reste;
+  out.grund = out.ok ? "" : (w.ok ? `restent apres le rechargement : ${reste.join(", ") || "aucun"} ; ${hubTitel(g).filter((t) => !(out[t] && out[t].ok)).map((t) => `${t} : ${out[t] && out[t].grund}`).join(" ; ")}` : w.grund);
+  return out;
+}
+
+/** Pour les lots voisins : les noms du contrat, et les portes du plan. */
+export const BE_HUB = { m01: HUB_M01, m02: HUB_M02, anr: HUB_ANR, kunde: HUB_KUNDE,
+  titel: titelVon, zielTitel: zielTitelVon, anfTitel: anfTitelVon, spalte: spalteVon, zweiteSpalte: zweiteSpalteVon };
+export { arbeitsWoche, eigeneKarten, kastenOeffnen, teamZeilen, spaltenTag };
 
 // ============================================================
 //  LA TABLE DES GESTES. L ordre est celui de la chaine : la creation
@@ -3138,5 +3640,47 @@ export const GESTE = {
     }
     if (fehler.length) return { statut: "FAIL", lu, grund: fehler.join(" ; ") };
     return { statut: "PASS", lu };
+  },
+};
+
+// ============================================================
+//  LES SEMOIRS DU LOT (24.09.2026) — table SAAT, jamais comptee dans les 469.
+//
+//  « be-hub » pose ou complete le moyeu du bloc BE (`beHubSichern`) et le
+//  RELIT apres un seul rechargement. Le conducteur le joue en tete de tour,
+//  sous le compte einsatzleiter, APRES le Vorspiel du mois et AVANT tout
+//  autre semoir ou lot qui lit le contrat de noms (lnb, statistiker,
+//  teamleiter-3, einsatzleiter-4, fahrgemeinschaft). Rejoue, il relit et ne
+//  repose que ce qui manque : chaque piece se retrouve par son nom (titre du
+//  Kasten, homme dans le jour, A-Nummer lue avant d etre ecrite, Schicht
+//  deja confirmee sautee). L accroche d `arbeitsKasten` reste en place pour
+//  un lauf qui n aurait pas joue le semoir ; le semoir la rend muette pour
+//  le reste du lauf (ZUSTAND.hub rempli).
+//
+//  « be-hub-abbau » retire les trois Kästen du moyeu par le « × » de leur
+//  en-tete (mot LÖSCHEN, motif marque), relit chaque retrait par element,
+//  puis UN rechargement. A jouer UNE fois, a la toute fin, quand les ancres
+//  qui consomment le moyeu sont PASS ; ce semoir ne le verifie pas lui-meme,
+//  c est au conducteur d en decider (il porte la liste des BEWEIS).
+// ============================================================
+export const SAAT = {
+  "be-hub": async (page, o, g) => {
+    if (ZUSTAND.hubLaeuft) return { statut: "BLOCKED", lu: null, grund: "le moyeu est deja en cours de pose dans ce lauf" };
+    ZUSTAND.hubLaeuft = true;
+    let r;
+    try { r = await beHubSichern(page, o, g); }
+    catch (e) { r = { ok: false, grund: `le moyeu a rompu : ${String((e && e.message) || e).slice(0, 200)}` }; }
+    finally { ZUSTAND.hubLaeuft = false; }
+    ZUSTAND.hub = r;
+    return r.ok ? { statut: "PASS", lu: r } : { statut: "FAIL", lu: r, grund: r.grund || "le moyeu ne se relit pas selon le contrat" };
+  },
+  "be-hub-abbau": async (page, o, g) => {
+    let r;
+    try { r = await beHubAbbauen(page, o, g); }
+    catch (e) { r = { ok: false, grund: `le retrait du moyeu a rompu : ${String((e && e.message) || e).slice(0, 200)}` }; }
+    // Jamais null : l accroche d `arbeitsKasten` reposerait le moyeu si un
+    // geste le suivait dans le meme lauf.
+    ZUSTAND.hub = { ok: false, abgebaut: true, abbau: r };
+    return r.ok ? { statut: "PASS", lu: r } : { statut: "FAIL", lu: r, grund: r.grund || "le moyeu se relit encore apres son retrait" };
   },
 };
