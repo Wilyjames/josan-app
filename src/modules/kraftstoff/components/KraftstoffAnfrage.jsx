@@ -401,7 +401,12 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
     // confirmée) et il refuse EN ALLEMAND. Ce toast était le seul de l'écran
     // à ne pas passer par `tt` — un Mitarbeiter polonais y lisait le refus
     // dans une langue qu'il n'a pas choisie.
-    } catch (err) { toast && toast(tt(err.message), "err"); }
+    // 23.09.2026 (bloc BE, « un refus exige son motif ») : le toast s eteint en
+    // quelques secondes et l ecran restait sur l etape ⑤ SANS un mot — le
+    // Mitarbeiter ne savait plus pourquoi rien n etait parti. Le motif reste
+    // ecrit dans la ligne d erreur (`.errbox`, traduite par tt au rendu),
+    // comme les controles locaux le font deja.
+    } catch (err) { toast && toast(tt(err.message), "err"); setFehler(String(err && err.message || err || "")); }
     setBusy(false);
   };
 

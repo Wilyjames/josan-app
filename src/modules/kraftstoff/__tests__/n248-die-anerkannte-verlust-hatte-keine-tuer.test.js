@@ -252,3 +252,25 @@ describe("KETTE — de la décision qui sort l'argent jusqu'aux écrans qui la l
     expect(L.belegverluste, "deux pertes, deux hommes, un seul mois").toHaveLength(2);
   });
 });
+
+// ------------------------------------------------------------
+//  23.09.2026 (bloc BE) — UNE PERTE REPRISE NE COMPTE PLUS DANS LE QUOTA.
+//  `belegverlustZuruecknehmen` ne supprime jamais l entree : il y ecrit
+//  `zurueckgenommenAm`. `belegverlustPruefung` la comptait quand meme, donc le
+//  droit du mois etait consomme POUR TOUJOURS par une perte que le pupitre
+//  avait retiree — la paire erfassen / zuruecknehmen ne pouvait se jouer
+//  qu une fois par mois d horloge, et la fiche promet le contraire.
+// ------------------------------------------------------------
+describe("UNIT — 23.09 : la perte reprise rend le droit du mois", () => {
+  it("une entree portant `zurueckgenommenAm` ne compte pas ; une entree vive compte", () => {
+    const reprise = [{ maId: MA, monat: MONAT, zurueckgenommenAm: "2026-10-07T10:00:00.000Z" }];
+    const r = belegverlustPruefung({ maId: MA, monat: MONAT, verlauf: reprise });
+    expect(r.erlaubt, "la perte reprise a rendu le droit").toBe(true);
+    expect(r.schonImMonat).toBe(0);
+
+    const vive = [...reprise, { maId: MA, monat: MONAT }];
+    const v = belegverlustPruefung({ maId: MA, monat: MONAT, verlauf: vive });
+    expect(v.erlaubt, "la perte vive, elle, consomme le droit").toBe(false);
+    expect(v.schonImMonat, "la reprise n est pas comptee a cote de la vive").toBe(1);
+  });
+});

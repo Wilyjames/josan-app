@@ -979,6 +979,15 @@ const _chatRepositoryRoh = {
 // Sans cette file, cinq enregistrements lancés ensemble n'en laissaient
 // qu'un. Les lectures pures restent hors file (elles ne perdent rien).
 export const chatRepository = seriellesRepository("chat:schreiben", _chatRepositoryRoh, {
+  // 23.09.2026 (bloc BE, tour 3) — LES LECTURES PURES SORTENT DE LA FILE. Le
+  // commentaire ci-dessus le promettait (« les lectures pures restent hors
+  // file ») et rien ne le faisait : `nachrichten`, `bilanz`, les fils
+  // d Abteilung et le Posteingang faisaient la queue derriere `alsGelesen`,
+  // les cloches et les badges que chaque envoi declenche par `invalidate()`.
+  // Mesure a l ecran : un message de groupe envoye (composeur vide, la porte
+  // a dit oui) et AUCUNE bulle ne le relisait 25 s plus tard. Les quatre
+  // methodes nommees ne font que lire (`sGet`) : les sortir ne perd rien.
+  nurLesen: ["nachrichten", "bilanz", "meineAbteilungsFaeden", "abteilungPosteingang"],
   // 17.09.2026 — domaine `nachrichten` : les quatorze profils, parce que les
   // quatorze ecrivent. Le FIL DE CHANTIER garde sa garde propre, plus
   // etroite : `dispoSenden` demande deja `darfDispoChatSchreiben`

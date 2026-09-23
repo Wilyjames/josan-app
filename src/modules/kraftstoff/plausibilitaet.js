@@ -214,7 +214,12 @@ export function belegverlustPruefung({ maId, monat, verlauf = [], istTankManager
   regeln = null) {
   const R = plausiRegelnMitStandard(regeln);
   const m = String(monat || "").slice(0, 7);
-  const schonImMonat = (verlauf || []).filter((v) => v
+  // 23.09.2026 (bloc BE) — UNE PERTE REPRISE NE COMPTE PLUS. `belegverlust-
+  // Zuruecknehmen` ne supprime jamais l entree : il y ecrit `zurueckgenommenAm`
+  // (repository.js, « Dieser Belegverlust ist bereits zurückgenommen »). Comptee
+  // ici, la perte reprise consommait le droit du mois pour toujours, alors
+  // que le code et la fiche promettent que le retrait rend le droit.
+  const schonImMonat = (verlauf || []).filter((v) => v && !v.zurueckgenommenAm
     && norm(v.maId) === norm(maId) && String(v.monat || "").slice(0, 7) === m).length;
   const ueberGrenze = schonImMonat >= R.belegverlustProMonat;
   return {
