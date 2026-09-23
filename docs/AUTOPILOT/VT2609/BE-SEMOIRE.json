@@ -423,7 +423,8 @@
     "kraftstoff:kraftstoff-rueckzahlung-erledigen",
     "kraftstoff:kraftstoff-nicht-zurueckgezahlt",
     "kraftstoff:kraftstoff-rueckzahlung-wieder-oeffnen",
-    "projektmanager:pm-baustellen-uebernehmen"
+    "projektmanager:pm-baustellen-uebernehmen",
+    "mitarbeiter:mitarbeiter-sakra-team"
    ],
    "beweis": [
     "scripts/v10/schirm/proben/be/einsatzleiter-2.mjs:1849-1890 (le contrat de noms, et qui le lit)",
@@ -473,7 +474,9 @@
     "kraftstoff:kraftstoff-belegverlust",
     "kraftstoff:kraftstoff-belegverlust-zuruecknehmen",
     "kraftstoff:kraftstoff-buchung-zuruecknehmen",
-    "mitarbeiter:mitarbeiter-kraftstoff-beleg"
+    "mitarbeiter:mitarbeiter-kraftstoff-beleg",
+    "gf:chefin-fuel-annehmen",
+    "gf:chefin-fuel-ablehnen"
    ],
    "beweis": [
     "scripts/v10/schirm/proben/be/mitarbeiter-2.mjs:2578 (export const SAAT, « kraftstoff-saat »)",

@@ -1021,7 +1021,7 @@ const letzteZeileVerlassen = (page, ab) => page.evaluate((ab) => {
  *  qu ils attendent une Schicht de la campagne, `naechsterName` limite a
  *  `beOffen`, confirmations du moyeu Schicht par Schicht, jamais « Ganze
  *  Woche »). */
-async function personSetzen(page, o, ab, d, { ausser = [], nur = null } = {}) {
+async function personSetzen(page, o, ab, d, { ausser = [], nur = null, bevorzugt = null, ohneSakra = false } = {}) {
   const spalte = await kartenLesen(page, d);
   const belegt = new Set((spalte && spalte.karten ? spalte.karten : []).flatMap((k) => k.team.map((t) => norm(t.nm))).filter(Boolean));
   const draussen = new Set(ausser.map(norm));
@@ -1048,8 +1048,14 @@ async function personSetzen(page, o, ab, d, { ausser = [], nur = null } = {}) {
   const abgewiesen = [];
   for (const ma of kandidaten) {
     const name = ma.name;
-    const eigene = (ma.funktionen || []).filter((f) => fns.includes(f));
-    for (const fn of (eigene.length ? eigene : fns).slice(0, 3)) {
+    // 24.09 : `bevorzugt` passe devant (le Sakra du moyeu), `ohneSakra` ecarte
+    // 150/175 (l autre homme du moyeu). Sans ces options : inchange.
+    const alle = (ma.funktionen || []).filter((f) => fns.includes(f));
+    let eigene = Array.isArray(bevorzugt) && bevorzugt.length
+      ? [...bevorzugt.filter((f) => alle.includes(f)), ...alle.filter((f) => !bevorzugt.includes(f))] : alle;
+    if (ohneSakra) eigene = eigene.filter((f) => !istSakraFunktion(f));
+    const repli = ohneSakra ? fns.filter((f) => !istSakraFunktion(f)) : fns;
+    for (const fn of (eigene.length ? eigene : repli).slice(0, 3)) {
       await letzteZeileSetzen(page, ab, "funktion", fn);
       await o.attendre(300);
       const gesetzt = await letzteZeileSetzen(page, ab, "gemeldet", name);
@@ -1893,6 +1899,24 @@ const HUB_M02 = maName("m02");
 const HUB_ANR = "BE-EL2-A1";
 const HUB_KUNDE = "BE-PM Kunde";
 const HUB_SEK = 240;
+/** 24.09.2026 — M01 EST LE SAKRA DU PROBEKASTEN LE JEUDI. L ancre
+ *  mitarbeiter-sakra-team (be/mitarbeiter-1.mjs) joue le bloc « ⭐ Team
+ *  melden (Sakra) » sur CETTE carte, a son jour (elle avance l horloge de la
+ *  page au jeudi) : le bloc n est rendu que si l homme qui joue est le Sakra
+ *  de la Schicht — la PREMIERE ligne du bloc et du jour en 150 SA ou
+ *  175 SA W (woche.js `sakraOf`) — et que le Kasten porte un autre homme
+ *  (M02). M01 sait « 150 SA » (datensatz.json) ; M02 sait « 175 SA W » et ne
+ *  doit JAMAIS la prendre ici (il passerait devant). La fonction se pose a la
+ *  pose, et AVANT les confirmations du moyeu (⑤) : changer la fonction d une
+ *  Schicht confirmee la remet « geaendert » (le fingerprint de
+ *  bestaetigung/logic.js porte la fonction), et ⑤ la reconfirme. */
+const HUB_SAKRA = "150 SA";
+/** Le CODE juge (lohn.js `isSakraFn` : 150 ou 175) ; la mosaique rend le
+ *  sigle d une paire (« SI/SA »), d ou la seconde forme. */
+const istSakraFunktion = (f) => {
+  const t = String(f || "").trim();
+  return /(^|\/)\s*(150|175)\b/.test(t) || /(^|\/)SA( W)?($|\/)/.test(t);
+};
 const zielTitelVon = (g) => `BE-EL2 Zielkasten ${tagVon(g)}`;
 const anfTitelVon = (g) => `BE-EL2 Anforderungskasten ${tagVon(g)}`;
 /** Le second jour du moyeu : la colonne qui suit celle du Kasten du lot. */
@@ -1994,13 +2018,13 @@ export async function beKastenPosieren(page, o, g, titel, d, { uhrzeit = UHRZEIT
 /** Pose sur le jour `d` du Kasten OUVERT le premier homme de `namen` qui n y
  *  est pas encore, et relit la ligne par element. Rend l homme pose ou deja
  *  la. EXPORTE pour einsatzleiter-4. */
-export async function bePersonImTag(page, o, d, namen) {
+export async function bePersonImTag(page, o, d, namen, optionen = {}) {
   const ab = await tagAbschnitt(page, d);
   if (!ab.ok) return { ok: false, grund: ab.grund };
   const zeilen = (await teamZeilen(page, ab.index)) || [];
   const schon = namen.find((nm) => zeilen.some((z) => norm(z.gemeldet) === norm(nm)));
   if (schon) return { ok: true, schon: true, name: schon };
-  const pose = await personSetzen(page, o, ab.index, d, { nur: namen });
+  const pose = await personSetzen(page, o, ab.index, d, { nur: namen, ...optionen });
   if (!pose.ok) return { ok: false, grund: pose.grund, abgewiesen: pose.abgewiesen || null };
   const relu = await bis(async () => {
     const z = (await teamZeilen(page, ab.index)) || [];
@@ -2008,6 +2032,50 @@ export async function bePersonImTag(page, o, d, namen) {
   });
   if (!relu.ok) return { ok: false, grund: `« ${pose.name} » a ete tape sur le jour n° ${d} mais la ligne ne le relit pas en ${relu.s} s` };
   return { ok: true, schon: false, name: pose.name, funktion: pose.funktion };
+}
+
+/** 24.09.2026 — M01 SAKRA SUR LE JOUR `d` DU KASTEN OUVERT. Pour un moyeu
+ *  pose avant cette regle (M01 en « 100 SI » au tour 4) : la ligne de M01
+ *  passe a « 150 SA ». Rien n est ecrit si elle l est deja ; rien si une
+ *  ligne AVANT M01 porte une fonction Sakra (sakraOf prend la premiere, et
+ *  on ne change pas la fonction d un autre homme). La porte de retour se
+ *  mesure AVANT : le selecteur est libre et offre la fonction d origine (le
+ *  retour est le meme geste). Relu par element. */
+async function hubSakraSichern(page, o, d) {
+  const ab = await tagAbschnitt(page, d);
+  if (!ab.ok) return { ok: false, grund: ab.grund };
+  const zeilen = (await teamZeilen(page, ab.index)) || [];
+  const i = zeilen.findIndex((z) => norm(z.gemeldet) === norm(HUB_M01));
+  if (i < 0) return { ok: false, grund: `${HUB_M01} n est pas sur le jour n° ${d} du Kasten` };
+  const davor = zeilen.slice(0, i).find((z) => istSakraFunktion(z.funktion));
+  if (davor) return { ok: false, grund: `une ligne AVANT ${HUB_M01} porte une fonction Sakra (« ${davor.gemeldet} », ${davor.funktion}) : sakraOf prend la premiere ; la fonction d un autre homme ne se change pas ici` };
+  const vorher = zeilen[i].funktion;
+  if (istSakraFunktion(vorher)) return { ok: true, schon: true, funktion: vorher };
+  const tuer = await page.evaluate(({ ab, i, vorher, soll }) => {
+    const tg = [...document.querySelectorAll("#k2-detail .k2-day")][ab];
+    const tr = tg ? [...tg.querySelectorAll("table.k2-team:not(.k2-mat) tbody tr")][i] : null;
+    const sel = tr ? tr.querySelector("select.k2-in.cell") : null;
+    if (!sel) return { ok: false, grund: "le selecteur de fonction de la ligne manque" };
+    if (sel.disabled) return { ok: false, grund: "le selecteur de fonction est ferme (droit d ecriture du plan ?)" };
+    const werte = [...sel.options].map((x) => x.value);
+    if (!werte.includes(vorher)) return { ok: false, grund: `la fonction d origine « ${vorher} » n est pas offerte : le retour ne serait pas le meme geste` };
+    if (!werte.includes(soll)) return { ok: false, grund: `« ${soll} » n est pas offert par le selecteur` };
+    sel.scrollIntoView({ block: "center", behavior: "instant" });
+    Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value").set.call(sel, soll);
+    sel.dispatchEvent(new Event("change", { bubbles: true }));
+    return { ok: true };
+  }, { ab: ab.index, i, vorher, soll: HUB_SAKRA });
+  if (!tuer.ok) return { ok: false, vorher, grund: tuer.grund };
+  const relu = await bis(async () => {
+    const z = ((await teamZeilen(page, ab.index)) || [])[i];
+    return z && norm(z.gemeldet) === norm(HUB_M01) && z.funktion === HUB_SAKRA ? z : null;
+  }, { sekunden: 30 });
+  if (!relu.ok) {
+    const toasts = await toastsHolen(page);
+    return { ok: false, vorher, toasts, grund: `la ligne de ${HUB_M01} ne relit pas « ${HUB_SAKRA} » en ${relu.s} s${toasts.length ? ` ; l ecran dit : ${toasts.map((t) => t.text).join(" · ")}` : ""} (la porte du plan juge les papiers de la fonction)` };
+  }
+  await o.attendre(SCHREIBEN_MS);
+  return { ok: true, schon: false, vorher, funktion: HUB_SAKRA };
 }
 
 /** « ✓ » de la ligne du panneau dont le libelle porte `label` — le libelle de
@@ -2133,8 +2201,9 @@ async function beHubLesen(page, g) {
     const k = (await eigeneKarten(page, titel)).find((x) => x.d === d) || null;
     const s = await kartenLesen(page, d);
     const m = s && s.karten ? s.karten.find((x) => norm(x.titel) === norm(titel)) : null;
+    const crew = k ? await karteCrew(page, d, k.i) : null;
     return k ? { namen: k.namen, benannt: k.benannt, bestaetigt: k.bestaetigt, uhrzeit: k.uhrzeit,
-      anr: m ? m.anr : null, kunde: m ? m.kunde : null } : null;
+      anr: m ? m.anr : null, kunde: m ? m.kunde : null, crew: crew ? crew.crew : null } : null;
   };
   return {
     probe_do: await karte(titelVon(g), d1),
@@ -2153,6 +2222,9 @@ function hubPruefen(l) {
     if (!hat(l.probe_do, HUB_M01)) f.push(`${HUB_M01} manque au Probekasten le jeudi`);
     if (!hat(l.probe_do, HUB_M02)) f.push(`${HUB_M02} manque au Probekasten le jeudi`);
     if (!String(l.probe_do.anr || "").includes(HUB_ANR)) f.push(`l A-Nummer « ${HUB_ANR} » ne se relit pas sur la carte du jeudi (lu « ${l.probe_do.anr || ""} »)`);
+    // 24.09 : le Sakra du jeudi est M01 (mitarbeiter-sakra-team en depend).
+    const sakra = (l.probe_do.crew || []).find((x) => istSakraFunktion(x.fn));
+    if (!sakra || norm(sakra.nm) !== norm(HUB_M01)) f.push(`${HUB_M01} n est pas le Sakra du Probekasten le jeudi (premiere ligne Sakra de la carte : ${sakra ? `« ${sakra.nm} » ${sakra.fn}` : "aucune"})`);
   }
   if (!l.probe_fr) f.push("le Probekasten ne se relit pas le vendredi (second jour)");
   else if (!hat(l.probe_fr, HUB_M01)) f.push(`${HUB_M01} manque au Probekasten le vendredi`);
@@ -2179,8 +2251,11 @@ async function beHubSichern(page, o, g) {
   // ② Jeudi : m01, m02, A-Nummer, Kunde (seulement s il est deja connu).
   let auf = await kastenAufTitel(page, o, titelVon(g), d1);
   if (!auf.ok) return { ...r, ok: false, grund: `Probekasten (jeudi) ne s ouvre pas : ${auf.grund}` };
-  r.schritte.m01_do = await bePersonImTag(page, o, d1, [HUB_M01]);
-  r.schritte.m02_do = await bePersonImTag(page, o, d1, [HUB_M02]);
+  r.schritte.m01_do = await bePersonImTag(page, o, d1, [HUB_M01], { bevorzugt: [HUB_SAKRA] });
+  r.schritte.m02_do = await bePersonImTag(page, o, d1, [HUB_M02], { ohneSakra: true });
+  // 24.09 : AVANT les confirmations (⑤) — elles reprennent la Schicht si la
+  // fonction vient de changer.
+  r.schritte.m01_sakra = await hubSakraSichern(page, o, d1);
   const ab1 = await tagAbschnitt(page, d1);
   if (ab1.ok) {
     const anr = await tagFeld(page, ab1.index, "anr", null);

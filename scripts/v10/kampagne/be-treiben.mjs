@@ -423,9 +423,20 @@ for (const profil of PROFILE) {
   //  « Mitnehmen » avant « Rückgabe einreichen » : la seconde trouve ainsi de
   //  quoi rendre sans dependre d une autre ancre. `--ohne-umspieler` le saute.
   // ============================================================
-  const UMSPIELER = { material: { spieler: "m01",
-    anker: ["material-ma-mitnehmen", "material-ma-rueckgabe-einreichen",
-      "material-ma-uebergabe-bestaetigen", "material-ma-mein-verlauf"] } };
+  const UMSPIELER = {
+    material: { spieler: "m01",
+      anker: ["material-ma-mitnehmen", "material-ma-rueckgabe-einreichen",
+        "material-ma-uebergabe-bestaetigen", "material-ma-mein-verlauf"] },
+    //  24.09 — trois ancres du document « fuhrpark » sont des gestes du SALARIE
+    //  (Fahrzeug anfragen, Panne melden, QR-Selfservice) : coquille Mitarbeiter
+    //  absente sous le compte fuhrpark ; le lot lui-meme nomme `--spieler m15`.
+    //  24.09 — le Tausch au statut « kollege » n a AUCUNE porte a la Dispo :
+    //  seule tauschKollegeAntwort, dans l app du COLLEGUE (m02). Le rejeu sous
+    //  m02 refuse les demandes « BE-TAUSCH-… » de M01 et libere leur case.
+    mitarbeiter: { spieler: "m02", anker: ["mitarbeiter-tausch-antwort"] },
+    fuhrpark: { spieler: "m15",
+      anker: ["fuhrpark-anfrage-ma", "fuhrpark-panne-melden-ma", "fuhrpark-qr-selfservice-ma"] },
+  };
   if (UMSPIELER[profil] && !drapeau("ohne-umspieler")) {
     const u = UMSPIELER[profil];
     console.log(`\n   ↺ rejeu de ${u.anker.length} ancre(s) du profil ${profil} sous ${u.spieler} : ${u.anker.join(", ")}`);

@@ -903,7 +903,19 @@ async function fahrerAbwarten(page, kz, name, { da = true, sekunden = 45 } = {})
   for (;;) {
     letzte = await zuordnungKarte(page, kz);
     const chip = (letzte.karte && letzte.karte.fahrerChip) || "";
-    const jetzt = name ? chip.includes(name) : false;
+    // 24.09.2026 — CONTRE-VERIFICATION : « capitales CSS » (piege deja connu,
+    // sonde-ecran-montants-casse). La pastille est lue par SON `.innerText`
+    // (zuordnungKarte l.823), qui rend le texte APRES mise en forme —
+    // `.kf-chip` majuscule tout son contenu par CSS (memes pastilles vues en
+    // « NIEMAND ZUGEORDNET », « M07 KAMIL NOWAK », « GÜLTIG » ailleurs dans ce
+    // meme lot). Le DOM garde la casse mixte de `FAHRER_NAME » (« M02 Emre
+    // Kaya »), et un `chip.includes(name)` sensible a la casse ne mord donc
+    // JAMAIS sur une pastille rendue — meme quand l affectation a reussi
+    // (toast « ✓ Zuordnung gespeichert » recu, `gesetzt.wert` correct). La
+    // fonction retombait alors en FAIL 45 s plus tard sur un ecran qui disait
+    // pourtant la verite. La comparaison se fait donc SANS tenir compte de la
+    // casse — la PRESENCE du nom est le fait qui compte, pas sa graphie.
+    const jetzt = name ? chip.toLowerCase().includes(name.toLowerCase()) : false;
     if (jetzt === da) return { ok: true, chip, dauer_s: Math.round((Date.now() - t0) / 100) / 10, karte: letzte.karte };
     if (Date.now() - t0 > sekunden * 1000)
       return { ok: false, chip, dauer_s: Math.round((Date.now() - t0) / 100) / 10, karte: letzte.karte };
@@ -1248,6 +1260,142 @@ const BASIS_FAHRZEUG = (g) => ({
   status: "verfuegbar",
   notiz: `BE-Lauf fuhrpark lot 1 · ${tagVon(g)}`,
 });
+
+// ------------------------------------------------------------
+//  24.09.2026 — CONTRE-VERIFICATION : L ECRAN « Kfz-Kosten », POUR LA SEMENCE
+//  DE `fuhrpark-unnoetige-kosten`.
+//
+//  Le radar 💡 (FuhrparkBereich.jsx#FahrzeuglisteTab) assemble `daten[f.id]`
+//  par vehicule a partir des SEULES sources sures du module : Ereignisse et
+//  Kfz-Kosten dates du mois courant pour `kostenMonat`, les periodes de
+//  Zuordnung pour `einsatzTage` — JAMAIS un kilometrage (« Le kilométrage
+//  n'a AUCUNE source sûre dans le Fuhrpark : on ne le déclare donc pas »,
+//  meme fichier). `unnoetigeFahrzeuge` (effizienz.js) en tire le motif
+//  « kosten_ohne_aktivitaet » des que `kostenMonat > 0` ET `km === 0` — et
+//  `km` vaut TOUJOURS 0 ici, puisqu il n est jamais pose. Une seule position
+//  de Kfz-Kosten posee sur N IMPORTE QUEL vehicule, datee d aujourd hui,
+//  suffit donc a faire paraitre la section, quel que soit le vehicule choisi.
+//
+//  CES OUTILS COPIENT, VERBATIM POUR LES SELECTEURS, LE GESTE DEJA PROUVE DE
+//  `fuhrpark-kfzkosten-erfassen` / `fuhrpark-kfzkosten-loeschen` (lot 4, PASS
+//  au tour 4) : meme formulaire `.kf-item.blau .fp-form` (Kostenart, vehicule
+//  « erstes » — la premiere option qui porte un id, jamais une plaque gravee),
+//  meme bouton « ＋ » de `.sec-h`, meme 🗑 de ligne. Ils restent LOCAUX a ce
+//  lot (aucun fichier partage, aucun import d un autre lot) : seule la
+//  CONNAISSANCE du DOM est reprise, pas le code.
+// ------------------------------------------------------------
+const KOSTEN_MARKE = "BE-FP1 Kostenradar";
+const KOSTEN_BETRAG = "77.70";
+const KOSTEN_ART = "sonstiges";
+
+/** Les lignes du ledger Kfz-Kosten, filtrees sur la Bezeichnung (colonne 2). */
+const kostenZeilenLesen = (page, marke) => page.evaluate((marke) => {
+  const nu = (s) => String(s || "").replace(/\s+/g, " ").trim();
+  const t = document.querySelector("section.sec table.tbl");
+  if (!t) return null;
+  const alle = [...t.querySelectorAll("tbody tr")].map((tr) => {
+    const td = [...tr.querySelectorAll("td")];
+    return { bezeichnung: nu((td[2] || {}).innerText), betrag: nu((td[4] || {}).innerText) };
+  });
+  return { alle, treffer: marke ? alle.filter((z) => z.bezeichnung.includes(marke)) : alle };
+}, marke || null);
+
+/** Ouvre le formulaire d AJOUT de l ecran Kfz-Kosten (son seul « ＋ », dans
+ *  l en-tete de section). */
+async function kostenPlusOeffnen(page) {
+  const k = await page.evaluate(() => {
+    const nu = (s) => String(s || "").replace(/\s+/g, " ").trim();
+    const kopf = document.querySelector("section.sec .sec-h");
+    if (!kopf) return { ok: false, grund: "l en-tete de l ecran Kfz-Kosten (.sec-h) n est pas rendu" };
+    const b = [...kopf.querySelectorAll("button")].find((el) => nu(el.innerText).startsWith("＋") && !el.disabled);
+    if (!b) return { ok: false, grund: "aucun bouton « ＋ Kfz-Kosten » dans l en-tete" };
+    b.scrollIntoView({ block: "center", behavior: "instant" });
+    b.click();
+    return { ok: true };
+  });
+  if (!k.ok) return k;
+  await warten(700);
+  const offen = await page.evaluate(() => !!document.querySelector(".kf-item.blau"));
+  if (!offen) return { ok: false, grund: "« ＋ Kfz-Kosten » a ete clique et aucun formulaire (.kf-item.blau) ne s est ouvert" };
+  return { ok: true };
+}
+
+/** Remplit le formulaire Kfz-Kosten ouvert. `fahrzeug` n est jamais vise par
+ *  plaque : la PREMIERE option qui porte un id (le parc du staging bouge). */
+const kostenFormFuellen = (page, w) => page.evaluate((w) => {
+  const nu = (s) => String(s || "").replace(/\s+/g, " ").trim();
+  const box = document.querySelector(".kf-item.blau");
+  if (!box) return { ok: false, grund: "formulaire Kfz-Kosten introuvable (.kf-item.blau)" };
+  const setTxt = (el, wert) => {
+    if (!el) return false;
+    const proto = el.tagName === "TEXTAREA" ? window.HTMLTextAreaElement.prototype : window.HTMLInputElement.prototype;
+    el.focus();
+    Object.getOwnPropertyDescriptor(proto, "value").set.call(el, String(wert));
+    el.dispatchEvent(new Event("input", { bubbles: true }));
+    el.dispatchEvent(new Event("change", { bubbles: true }));
+    return true;
+  };
+  const setSel = (sel, pred) => {
+    if (!sel) return null;
+    const opt = [...sel.options].find(pred);
+    if (!opt) return null;
+    Object.getOwnPropertyDescriptor(window.HTMLSelectElement.prototype, "value").set.call(sel, opt.value);
+    sel.dispatchEvent(new Event("change", { bubbles: true }));
+    return { wert: opt.value, text: nu(opt.textContent) };
+  };
+  const selects = [...box.querySelectorAll(".fp-form select")];
+  if (selects.length < 2) return { ok: false, grund: `${selects.length} select(s) dans le formulaire, 2 attendus (Kostenart, Fahrzeug)` };
+  const inputs = [...box.querySelectorAll(".fp-form input")];
+  const bezFeld = inputs.filter((i) => i.type === "text")[0] || null;
+  const betragFeld = inputs.filter((i) => i.type === "number")[0] || null;
+  const manque = [];
+  if (!setSel(selects[0], (o) => o.value === w.art)) manque.push("art");
+  if (!setSel(selects[1], (o) => !!o.value)) manque.push("fahrzeug");
+  if (!setTxt(bezFeld, w.bezeichnung)) manque.push("bezeichnung");
+  if (!setTxt(betragFeld, w.betrag)) manque.push("betrag");
+  return { ok: !manque.length, grund: manque.length ? `champ(s) manquant(s) : ${manque.join(", ")}` : undefined };
+}, w);
+
+/** « Speichern » du formulaire Kfz-Kosten ouvert. */
+const kostenFormSpeichern = (page) => page.evaluate(() => {
+  const box = document.querySelector(".kf-item.blau");
+  const b = box && box.querySelector(".kf-lt-akt button.btn-prim");
+  if (!b) return { ok: false, grund: "bouton d enregistrement absent du formulaire Kfz-Kosten" };
+  if (b.disabled) return { ok: false, grund: "le bouton d enregistrement est ferme" };
+  b.scrollIntoView({ block: "center", behavior: "instant" });
+  b.click();
+  return { ok: true };
+});
+
+async function kostenFormGeschlossen(page, sekunden = 30) {
+  const t0 = Date.now();
+  for (;;) {
+    if (!(await page.evaluate(() => !!document.querySelector(".kf-item.blau")))) return true;
+    if (Date.now() - t0 > sekunden * 1000) return false;
+    await warten(400);
+  }
+}
+
+/** Clique, DANS la ligne dont la Bezeichnung porte `marke`, le bouton qui
+ *  porte `pikto`. Refuse de choisir a l aveugle entre deux lignes d argent. */
+const kostenZeileKnopf = (page, marke, pikto) => page.evaluate(({ marke, pikto }) => {
+  const nu = (s) => String(s || "").replace(/\s+/g, " ").trim();
+  const t = document.querySelector("section.sec table.tbl");
+  if (!t) return { ok: false, grund: "aucun tableau sur l ecran Kfz-Kosten" };
+  const zeilen = [...t.querySelectorAll("tbody tr")]
+    .filter((tr) => nu(([...tr.querySelectorAll("td")][2] || {}).innerText).includes(marke));
+  if (!zeilen.length) return { ok: false, grund: `aucune ligne dont la Bezeichnung porte « ${marke} »` };
+  if (zeilen.length > 1) {
+    return { ok: false, anzahl: zeilen.length,
+      grund: `${zeilen.length} lignes portent « ${marke} » : le lot refuse de choisir a l aveugle entre deux positions de cout` };
+  }
+  const tr = zeilen[0];
+  const b = [...tr.querySelectorAll("button")].find((x) => nu(x.innerText).includes(pikto) && !x.disabled);
+  if (!b) return { ok: false, grund: `aucun bouton « ${pikto} » sur la ligne « ${marke} »` };
+  b.scrollIntoView({ block: "center", behavior: "instant" });
+  b.click();
+  return { ok: true };
+}, { marke, pikto });
 
 export const GESTE = {
 
@@ -1678,63 +1826,129 @@ export const GESTE = {
 
   // ----------------------------------------------------------
   //  S111 · Fahrzeugliste › WAS DER FUHRPARK UNNÖTIG KOSTET (lecture).
-  //  Fiche : radar de LECTURE, rien n est ecrit ni notifie. L ecran assemble
-  //  par vehicule le cout du MOIS COURANT (Ereignisse + Kfz-Kosten dates du
-  //  mois) et un indicateur d affectation, puis `unnoetigeFahrzeuge` note
-  //  chaque vehicule ; chaque ligne porte un chip plaque, la phrase-motif,
-  //  son « → empfehlung » et l economie mensuelle chiffree si elle est
-  //  connue. Un critere sans donnee se tait.
+  //  Fiche : radar de LECTURE — le GESTE ne clique rien sur cet ecran, il ne
+  //  fait QUE regarder. Mais un radar sans rien a montrer n a rien a relire,
+  //  et le tour 4 l a mesure : sans precondition, la section entiere manque.
   //
-  //  LA SECTION EST CONDITIONNELLE : `unnoetig.length > 0`. Quand le radar ne
-  //  retient rien, il n y a rien a relire — et c est un BLOCKED nomme, pas un
-  //  vert fabrique : le pupitre saura qu il faut un cout du mois courant sur
-  //  un vehicule pour que cette fonction ait matiere.
+  //  24.09.2026 — CONTRE-VERIFICATION : LA SEMENCE, ET POURQUOI ELLE EST
+  //  SANS RISQUE. `unnoetigeFahrzeuge` (effizienz.js) note « kosten_ohne_
+  //  aktivitaet » des que `kostenMonat > 0` ET `km === 0` pour un vehicule —
+  //  et `km` n a AUCUNE source dans ce module, il vaut donc TOUJOURS 0
+  //  (commentaire de FuhrparkBereich.jsx#FahrzeugeTab, cite dans les outils
+  //  ci-dessus). Une SEULE position de Kfz-Kosten posee aujourd hui, sur
+  //  N IMPORTE QUEL vehicule, suffit donc a faire paraitre le radar — quel
+  //  que soit le vehicule, une ligne de cout est un objet ADDITIF (elle ne
+  //  modifie ni la fiche du vehicule ni sa Zuordnung, `kfzKostenSpeichern`
+  //  ne fait qu ajouter a `state:fuhrpark.kfzKosten`) : ce n est pas une
+  //  ecriture sur un objet TROUVE, c est un objet NEUF, marque, que ce lot a
+  //  le droit de poser et de retirer (regle du 13.09). Le meme geste est deja
+  //  le PASS prouve de `fuhrpark-kfzkosten-erfassen` / `-loeschen` (lot 4).
+  //
+  //  LA SEMENCE EST RETIREE DANS TOUS LES CHEMINS DE SORTIE — y compris un
+  //  chemin de sortie en FAIL ou en BLOCKED : cette ancre ne laisse JAMAIS
+  //  sa propre ligne derriere elle. Si le retrait echoue, le rouge le NOMME
+  //  plutot que de le taire.
   // ----------------------------------------------------------
-  "fuhrpark-unnoetige-kosten": async (page, o) => {
+  "fuhrpark-unnoetige-kosten": async (page, o, g) => {
     await anfangLot(page);
+
+    // ---------- 1. LA SEMENCE : une position Kfz-Kosten marquee, sur le premier vehicule. ----------
+    const kzu = await zumSchirm(page, o, "fzkosten", "Kfz-Kosten");
+    if (!kzu.ok) return { statut: "BLOCKED", grund: `precondition (semence Kfz-Kosten) : ${kzu.grund}` };
+    let semence = (await kostenZeilenLesen(page, KOSTEN_MARKE) || { treffer: [] }).treffer[0] || null;
+    const semenceLu = { deja_la: !!semence };
+    if (!semence) {
+      const ouv = await kostenPlusOeffnen(page);
+      if (!ouv.ok) return { statut: "BLOCKED", lu: { semence: semenceLu }, grund: `precondition (semence Kfz-Kosten) : ${ouv.grund}` };
+      const rempli = await kostenFormFuellen(page, { art: KOSTEN_ART, bezeichnung: KOSTEN_MARKE, betrag: KOSTEN_BETRAG });
+      if (!rempli.ok) return { statut: "BLOCKED", lu: { semence: semenceLu }, grund: `precondition (semence Kfz-Kosten) : formulaire, ${rempli.grund}` };
+      const sp = await kostenFormSpeichern(page);
+      if (!sp.ok) return { statut: "BLOCKED", lu: { semence: semenceLu }, grund: `precondition (semence Kfz-Kosten) : ${sp.grund}` };
+      const zu = await kostenFormGeschlossen(page, 30);
+      if (!zu) return { statut: "FAIL", lu: { semence: semenceLu }, grund: "precondition (semence Kfz-Kosten) : le formulaire reste ouvert 30 s apres « Speichern »" };
+      for (let i = 0; i < 30 && !semence; i++) {
+        semence = (await kostenZeilenLesen(page, KOSTEN_MARKE) || { treffer: [] }).treffer[0] || null;
+        if (!semence) await warten(1000);
+      }
+      if (!semence) return { statut: "FAIL", lu: { semence: semenceLu }, grund: `precondition (semence Kfz-Kosten) : la ligne « ${KOSTEN_MARKE} » ne se relit pas au tableau apres « Speichern »` };
+    }
+    semenceLu.zeile = semence;
+
+    // ---------- 2. LA LECTURE DU RADAR, sur Fahrzeugliste. ----------
     const auf = await zumSchirm(page, o, "fzliste", "Fahrzeugliste");
-    if (!auf.ok) return { statut: "BLOCKED", grund: auf.grund };
-    // L ecran doit d abord avoir fini de charger le parc (squelette `kf-laden`).
+    if (!auf.ok) return { statut: "BLOCKED", lu: { semence: semenceLu }, grund: auf.grund };
     for (let i = 0; i < 30; i++) {
       const fertig = await page.evaluate(() => !document.querySelector(".kf-laden") && !!document.querySelector(".kf-liste"));
       if (fertig) break;
       await warten(700);
     }
-    const sek = await sektionLesen(page, SEK.unnoetig);
-    const liste = await page.evaluate(() => {
-      const nu = (s) => String(s || "").replace(/\s+/g, " ").trim();
-      const s = [...document.querySelectorAll("section.sec")]
-        .find((x) => nu((x.querySelector(".sec-n") || {}).innerText) === "💡");
-      if (!s) return null;
-      return {
-        titel: nu((s.querySelector(".sec-t") || {}).innerText),
-        hinweis: nu((s.querySelector(".hint") || {}).innerText),
-        zeilen: [...s.querySelectorAll(".drow")].map((d) => ({
-          plakette: nu((d.querySelector(".wchip.amber") || {}).innerText),
-          text: nu((d.querySelector(".grow") || {}).innerText),
-          empfehlung: nu((d.querySelector(".fns") || {}).innerText),
-          ersparnis: nu((d.querySelector(".wchip.green") || {}).innerText) || null,
-        })),
-      };
-    });
-    const parc = await kartenLesen(page, SEK.fahrzeuge);
-    if (!liste) {
-      return { statut: "BLOCKED", lu: { fahrzeuge: (parc || []).length, ecran: "Fahrzeugliste atteint" },
-        grund: "la section 💡 « WAS DER FUHRPARK UNNÖTIG KOSTET » n est pas rendue : elle est conditionnee a "
-          + "`unnoetig.length > 0` (FuhrparkBereich.jsx#FahrzeuglisteTab) et aucun vehicule n est retenu ce mois-ci. "
-          + "Precondition manquante : au moins un cout du MOIS COURANT (Ereignis ou Kfz-Kosten) sur un vehicule" };
+    let sek = null, liste = null;
+    for (let i = 0; i < 20; i++) {
+      sek = await sektionLesen(page, SEK.unnoetig);
+      liste = await page.evaluate(() => {
+        const nu = (s) => String(s || "").replace(/\s+/g, " ").trim();
+        const s = [...document.querySelectorAll("section.sec")]
+          .find((x) => nu((x.querySelector(".sec-n") || {}).innerText) === "💡");
+        if (!s) return null;
+        return {
+          titel: nu((s.querySelector(".sec-t") || {}).innerText),
+          hinweis: nu((s.querySelector(".hint") || {}).innerText),
+          zeilen: [...s.querySelectorAll(".drow")].map((d) => ({
+            plakette: nu((d.querySelector(".wchip.amber") || {}).innerText),
+            text: nu((d.querySelector(".grow") || {}).innerText),
+            empfehlung: nu((d.querySelector(".fns") || {}).innerText),
+            ersparnis: nu((d.querySelector(".wchip.green") || {}).innerText) || null,
+          })),
+        };
+      });
+      if (liste && liste.zeilen.length) break;
+      await warten(1000);
     }
+    const parc = await kartenLesen(page, SEK.fahrzeuge);
+
+    // ---------- 3. LE RETRAIT DE LA SEMENCE, DANS TOUS LES CHEMINS. ----------
+    const retrait = async () => {
+      const kzu2 = await zumSchirm(page, o, "fzkosten", "Kfz-Kosten");
+      if (!kzu2.ok) return { ok: false, grund: kzu2.grund };
+      const knopf = await kostenZeileKnopf(page, KOSTEN_MARKE, "🗑");
+      if (!knopf.ok) return { ok: false, grund: knopf.grund };
+      const boite = await frageBestaetigen(page, spur("fuhrpark-unnoetige-kosten · retrait", g));
+      if (!boite.ok) return { ok: false, grund: boite.grund };
+      for (let i = 0; i < 30; i++) {
+        const reste = (await kostenZeilenLesen(page, KOSTEN_MARKE) || { treffer: [] }).treffer;
+        if (!reste.length) return { ok: true };
+        await warten(1000);
+      }
+      return { ok: false, grund: `la ligne « ${KOSTEN_MARKE} » reste au tableau Kfz-Kosten 30 s apres le retrait` };
+    };
+
+    if (!liste) {
+      const r = await retrait();
+      return { statut: "BLOCKED", lu: { semence: semenceLu, fahrzeuge: (parc || []).length, ecran: "Fahrzeugliste atteint", retrait: r },
+        grund: "la section 💡 « WAS DER FUHRPARK UNNÖTIG KOSTET » n est pas rendue MEME APRES la semence d un cout du mois "
+          + "courant (FuhrparkBereich.jsx#FahrzeuglisteTab, `unnoetig.length > 0`) : soit l app juge sur un autre critere que "
+          + "celui documente ici, soit le radar met plus de 20 s a se recalculer"
+          + (r.ok ? "" : ` (ET LA SEMENCE N A PAS PU ETRE RETIREE : ${r.grund})`) };
+    }
+    const r = await retrait();
     if (!liste.zeilen.length) {
-      return { statut: "FAIL", lu: { sektion: sek, liste },
-        grund: "la section 💡 est rendue mais ne porte aucune ligne `.drow` : l en-tete annonce un compte que le corps ne montre pas" };
+      return { statut: "FAIL", lu: { semence: semenceLu, sektion: sek, liste, retrait: r },
+        grund: "la section 💡 est rendue mais ne porte aucune ligne `.drow` : l en-tete annonce un compte que le corps ne montre pas"
+          + (r.ok ? "" : ` (ET LA SEMENCE N A PAS PU ETRE RETIREE : ${r.grund})`) };
+    }
+    if (!r.ok) {
+      return { statut: "FAIL", lu: { semence: semenceLu, sektion: sek, liste, retrait: r },
+        grund: `le radar a ete lu (${liste.zeilen.length} ligne(s)), mais la semence « ${KOSTEN_MARKE} » n a pas pu etre retiree : ${r.grund}` };
     }
     const mitErsparnis = liste.zeilen.filter((z) => z.ersparnis).length;
     return { statut: "PASS", lu: {
-      titel: liste.titel, hinweis: liste.hinweis,
+      semence: semenceLu, titel: liste.titel, hinweis: liste.hinweis,
       anzahl: liste.zeilen.length, zeilen: liste.zeilen.slice(0, 8),
       zeilen_mit_ersparnis: mitErsparnis,
       fahrzeuge_im_parc: (parc || []).length,
-      hinweis_lecture: "radar de lecture : aucune ecriture, aucune cloche (fiche S111)",
+      retrait: r,
+      hinweis_lecture: "radar de lecture : la SEULE ecriture de cette ancre est sa propre semence (une ligne Kfz-Kosten "
+        + "du mois courant, sur le premier vehicule du select), retiree avant de rendre le verdict (fiche S111)",
     } };
   },
 
@@ -1763,21 +1977,41 @@ export const GESTE = {
     await anfangLot(page);
     const FAHRER = fahrerWaehlen(g);
     if (!FAHRER.id) return { statut: "BLOCKED", grund: FAHRER.grund };
-    const FAHRER_NAME = FAHRER.name;
     const auf = await zumSchirm(page, o, "fzzuord", "Auto ↔ Mitarbeiter");
     if (!auf.ok) return { statut: "BLOCKED", grund: auf.grund };
-    const vorher = await fuehrerscheinLesen(page, FAHRER_NAME);
-    if (!vorher.sektion) return { statut: "BLOCKED", grund: "la section 🪪 « FÜHRERSCHEIN-DATENBANK » n est pas rendue sur l ecran Zuordnung" };
-    if (!vorher.tabelle) return { statut: "BLOCKED", lu: { kopf: vorher.kopf }, grund: "la section 🪪 ne rend aucun tableau de permis" };
-    if (!vorher.zeile) {
-      return { statut: "BLOCKED", lu: { namen: vorher.namen, anzahl: vorher.anzahl },
-        grund: `aucune ligne au nom de « ${FAHRER_NAME} » : le tableau compte les HOMMES de la liste, et cet homme n y est pas` };
+
+    // 24.09.2026 — CONTRE-VERIFICATION : LE PREMIER CANDIDAT N EST PLUS
+    // FORCEMENT LIBRE. `fahrerWaehlen` choisit `frei[0]` sur des criteres
+    // STATIQUES du semis (`datensatz.json`) : aucun vehicule du monde, present
+    // le jour du lauf. Elle ne regarde PAS si un TOUR PRECEDENT de CETTE ANCRE
+    // a deja pose un papier sur cette ligne — et l ecriture est un AJOUT
+    // deliberement LAISSE en place (en-tete du fichier, « CE QUI EST DEFAIT,
+    // ET CE QUI NE L EST PAS » : le permis pose sur une ligne vide n est PAS
+    // repris, c est voulu). Un second tour retombait donc TOUJOURS sur le
+    // MEME homme (mesure : « M02 Emre Kaya », papier « FS-BE-FP1-2026-10-07 »
+    // — exactement le format que `fsNummer(g)` pose pour ce jour-la) et
+    // rendait BLOCKED en le nommant, alors que d autres candidats du meme
+    // jour restent VIDES. On essaie donc CHAQUE candidat de `fahrerWaehlen`,
+    // dans l ordre, jusqu au premier dont la ligne est encore vide.
+    let FAHRER_NAME = null;
+    let FAHRER_ID = null;
+    let vorher = null;
+    const essais = [];
+    for (const id of FAHRER.kandidaten) {
+      const nom = maName(id);
+      const v = await fuehrerscheinLesen(page, nom);
+      if (!v.sektion) return { statut: "BLOCKED", grund: "la section 🪪 « FÜHRERSCHEIN-DATENBANK » n est pas rendue sur l ecran Zuordnung" };
+      if (!v.tabelle) return { statut: "BLOCKED", lu: { kopf: v.kopf }, grund: "la section 🪪 ne rend aucun tableau de permis" };
+      if (!v.zeile) { essais.push({ nom, darf: false, grund: "aucune ligne a ce nom dans la FÜHRERSCHEIN-DATENBANK" }); continue; }
+      const darf = fuehrerscheinDarfSchreiben(v.zeile);
+      essais.push({ nom, zeile: v.zeile, darf: darf.darf, grund: darf.darf ? null : darf.grund });
+      if (darf.darf) { FAHRER_NAME = nom; FAHRER_ID = id; vorher = v; break; }
     }
-    // LE PAPIER D UN HOMME NE SE REECRIT PAS POUR FAIRE PASSER UNE RECETTE.
-    const darf = fuehrerscheinDarfSchreiben(vorher.zeile);
-    if (!darf.darf) {
-      return { statut: "BLOCKED", lu: { zeile: vorher.zeile, kandidaten: FAHRER.kandidaten, kopf: vorher.kopf },
-        grund: darf.grund };
+    if (!FAHRER_NAME) {
+      return { statut: "BLOCKED", lu: { kandidaten: FAHRER.kandidaten, essais },
+        grund: `les ${essais.length} candidat(s) libre(s) du jour (${essais.map((e) => e.nom).join(", ")}) portent tous DEJA un permis ou sont introuvables : `
+          + essais.map((e) => `${e.nom} — ${e.grund || "papier deja present"}`).join(" ; ")
+          + ". Le lot n ecrit un permis que sur une ligne vide, il ne reecrit pas le papier d un homme." };
     }
 
     const offen = await fuehrerscheinEditOeffnen(page, FAHRER_NAME);
@@ -1827,7 +2061,7 @@ export const GESTE = {
       vorher: vorher.zeile, nachher: zeile,
       nachRechargement: nachLaden && nachLaden.zeile,
       nummer, klasse: FS_KLASSE, gueltigBis: FS_BIS,
-      mitarbeiter_id: FAHRER.id, kandidaten: FAHRER.kandidaten,
+      mitarbeiter_id: FAHRER_ID, kandidaten: FAHRER.kandidaten, essais,
       dauer_s: Math.round((Date.now() - t0) / 100) / 10,
       toasts, schreibungen: neu.schreibungen,
       hinweis: "le compteur d en-tete est une MESURE : le fait est la ligne de l homme (REZEPTE §7.17)",

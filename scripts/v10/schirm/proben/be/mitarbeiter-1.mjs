@@ -149,7 +149,10 @@
 //  n a ete joue : la Schicht du jour est donc encore ouverte, et elle
 //  finit a 12:58, donc apres l heure du lauf — `selbstAntwortErlaubt` dit
 //  oui. Cette recette ne deplace jamais l horloge : tous ses gestes
-//  tiennent dans la meme heure.
+//  tiennent dans la meme heure — SAUF « mitarbeiter-sakra-team » (24.09) :
+//  le bloc Sakra n existe que le jour du Kasten marque BE-EL2 (jeudi 08.10),
+//  et ce geste seul avance la page au 08.10, puis la REND et le verifie
+//  avant de rendre son verdict (voir son en-tete).
 // ============================================================
 import { writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -1831,105 +1834,65 @@ export const GESTE = {
   //
   //  Trois conditions, toutes dans le code : isToday, etre le Sakra DESIGNE
   //  de ce Kasten (une fonction 150 SA ou 175 SA W dans le meme bloc et le
-  //  meme jour, lohn.js#isSakraFn), et que le Kasten porte au moins un autre
-  //  homme. On cherche le bloc sur TOUTES les cartes du jour, pas seulement
-  //  la premiere ; s il manque, le refus NOMME laquelle des trois conditions
-  //  tombe, avec ce que la carte dit d elle-meme.
+  //  meme jour, woche.js#sakraOf : la PREMIERE ligne Sakra du bloc ce jour la),
+  //  et que le Kasten porte au moins un autre homme.
+  //
+  //  24.09.2026 — LE BLOC NE SE JOUE PLUS QUE SUR LE KASTEN MARQUE DU LOT
+  //  einsatzleiter-2, ET A SON JOUR. Les quatre tours ont rendu le meme
+  //  BLOCKED : au 07.10 (horloge du lauf) la seule carte de M01 est la Schicht
+  //  d Ausgleich de la CAMPAGNE (VT2609-B05, 100 SI, seul dans son Kasten).
+  //  Deux chemins etaient ecartes :
+  //   . fabriquer un Sakra le 07.10 : c est ecrire une Schicht neuve un jour
+  //     de la campagne (24.09-07.10), pour des hommes du monde et leur paie ;
+  //   . jouer la carte de « demain » : le bloc n est rendu que sous `isToday`
+  //     (App.jsx, `{isToday&&sak&&gleicherName(sak.name,name)&&...}`), la
+  //     carte du 08.10 vue le 07.10 ne le porte jamais.
+  //  Le Kasten « BE-EL2 Probekasten 2026-10-07 » (einsatzleiter-2) vit le
+  //  JEUDI 08.10 et porte M01 et M02. La recette y va donc A SON JOUR : elle
+  //  avance l horloge de LA PAGE au 08.10 10:00 par `window.__josanUhr.setzen`
+  //  (schirm.mjs, la porte que les rz-frei-* empruntent deja), recharge, joue
+  //  le bloc sur la carte qui porte la marque « BE-EL2 Probekasten » et sur
+  //  elle seule, relit apres un rechargement, puis REND l horloge telle
+  //  qu elle l a trouvee (decalage ET cible de sessionStorage) et verifie que
+  //  la colonne du jour est redevenue celle d avant. Une horloge non rendue
+  //  ne laisse jamais un PASS : les ancres suivantes joueraient un autre jour.
+  //
+  //  CE QUE LE KASTEN DOIT PORTER (le moyeu, SAAT « be-hub » d einsatzleiter-2) :
+  //  M01 en « 150 SA » (ou 175 SA W) et en PREMIERE ligne Sakra du jour, M02
+  //  sous une fonction qui n est PAS Sakra. La fonction se pose A LA POSE du
+  //  Kasten : la changer ensuite remet la Schicht « geaendert » (le
+  //  fingerprint de bestaetigung/logic.js porte la fonction).
+  //
+  //  CE QUI RESTE DANS LE MONDE apres un PASS, et seulement sur l objet
+  //  marque : `anwesen[<ligne du coequipier>] = { st: "anwesend", von:
+  //  "sakra" }` sur BE-EL2 le 08.10, et deux lignes de Verlauf
+  //  « praesenz_sakra_gemeldet » (🔴 puis 🟢). Rien sur une Schicht de la
+  //  campagne. Ils partent avec le Kasten du lot (sa cascade, au pupitre).
   // ------------------------------------------------------------
-  "mitarbeiter-sakra-team": async (page, o) => {
+  "mitarbeiter-sakra-team": async (page, o, g) => {
     const vor = await vorbereiten(page);
     if (!vor.ok) return { statut: "BLOCKED", lu: null, grund: `l ecran du Plan n est pas atteint : ${vor.grund}` };
-    const lage = await page.evaluate(() => {
-      const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-      const sp = document.querySelector(".mday.today");
-      if (!sp) return { karten: [], tag: null, grund: "aucune colonne du jour" };
-      return {
-        tag: n((sp.querySelector(".mday-h") || {}).innerText),
-        karten: [...sp.querySelectorAll(".mcard")].map((k, i) => ({
-          i,
-          baustelle: n((k.querySelector(".mc-t b") || {}).textContent),
-          uhrzeit: n((k.querySelector(".mc-time") || {}).textContent),
-          funktion: n((k.querySelector(".tagfn") || {}).textContent),
-          sakra: n((k.querySelector(".mc-sakra") || {}).innerText) || null,
-          ich_bin_sakra: !!k.querySelector(".mc-sakra.self"),
-          kollegen: n((k.querySelector(".mc-kollegen") || {}).innerText) || null,
-          team_block: !!k.querySelector(".mc-team-meldung"),
-          zeilen: [...k.querySelectorAll(".mc-team-row")].length,
-        })),
-      };
-    });
-    const ziel = lage.karten.find((k) => k.team_block && k.zeilen > 0);
-    if (!ziel) {
-      const warum = lage.karten.map((k) => {
-        if (!k.sakra) return `carte « ${k.baustelle} ${k.uhrzeit} » (fonction ${k.funktion}) : aucun Sakra designe dans ce Kasten (aucune fonction 150 SA ni 175 SA W ce jour la dans ce bloc)`;
-        if (!k.ich_bin_sakra) return `carte « ${k.baustelle} ${k.uhrzeit} » : le Sakra est un autre (« ${k.sakra} »), le bloc appartient a lui seul`;
-        if (!k.kollegen) return `carte « ${k.baustelle} ${k.uhrzeit} » : Sakra oui, mais le Kasten ne porte aucun autre homme (l equipe est vide, le bloc ne se rend pas)`;
-        return `carte « ${k.baustelle} ${k.uhrzeit} » : Sakra et collegues presents, et pourtant aucun « .mc-team-meldung »`;
-      });
-      return {
-        statut: "BLOCKED",
-        lu: lage,
-        // Vraie precondition du MONDE, pas un bouton grise : le bloc n est
-        // rendu que sous `isToday && sak && gleicherName(sak.name, name)` et
-        // `team.length > 0` (App.jsx:14471-14473). Sans Sakra dans le Kasten
-        // du jour il n y a rien a cliquer ET rien a relire : BLOCKED reste le
-        // verdict honnete, meme au rejeu.
-        grund: `aucun bloc « ⭐ Team melden (Sakra) » sur les ${lage.karten.length} carte(s) du jour (« ${lage.tag} »). ${warum.join(" ; ") || "aucune carte du jour"}. Le bloc n est rendu que sous isToday && sak && gleicherName(sak.name, name) et team.length > 0 (App.jsx:14471-14473) : pour jouer cette fonction il faut, LE JOUR DU LAUF, un Kasten (meme Baustelle et memes heures) portant au moins deux hommes dont celui qui joue, avec la fonction 150 SA ou 175 SA W`,
-      };
+    const heuteVorher = await heuteZahl(page);
+    const alt = await uhrLesen(page);
+    if (!alt.da || typeof alt.offset !== "number") {
+      return { statut: "BLOCKED", lu: { uhr: alt },
+        grund: "l horloge de test n est pas installee dans la page (window.__josanUhr absent, schirm.mjs) : sans elle le jour du Kasten BE-EL2 (jeudi 08.10) ne s atteint pas, et cette recette ne joue le bloc Sakra sur AUCUNE Schicht de la campagne" };
     }
-
-    const etappen = [];
-    // ATTENTION : `karteLesen` ne lit que la PREMIERE carte du jour ; le bloc
-    // d equipe peut vivre sur une autre. On relit donc la ligne d equipe de
-    // LA carte trouvee, par son rang, et jamais par le releve general.
-    const teamZeileLesen = (i) => page.evaluate((k2) => {
-      const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-      const k = [...document.querySelectorAll(".mday.today .mcard")][k2];
-      const r = k && k.querySelector(".mc-team-row");
-      if (!r) return null;
-      return {
-        wer: n((r.querySelector("span") || {}).innerText),
-        knoepfe: [...r.querySelectorAll("button.anw")].map((b) => ({ text: n(b.innerText), on: b.classList.contains("on") })),
-      };
-    }, i);
-    const teamAbwarten = async (i, rang, ms = 12000) => {
-      const fin = Date.now() + ms;
-      let z = await teamZeileLesen(i);
-      const gut = (x) => !!(x && x.knoepfe[rang] && x.knoepfe[rang].on);
-      while (!gut(z) && Date.now() < fin) { await warten(500); z = await teamZeileLesen(i); }
-      return { ok: gut(z), zeile: z };
-    };
-    // On finit sur « 🟢 anwesend » : le Sakra MELDE, et l etat juste d un
-    // coequipier present est celui-la. « 🔴 abwesend » se joue d abord.
-    for (const [rang, picto] of [[1, "🔴"], [0, "🟢"]]) {
-      const clic = await page.evaluate(({ i, rang }) => {
-        const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-        const k = [...document.querySelectorAll(".mday.today .mcard")][i];
-        const r = k && k.querySelector(".mc-team-row");
-        const b = r ? [...r.querySelectorAll("button.anw")][rang] : null;
-        if (!b) return { ok: false, grund: `aucun bouton de rang ${rang} dans la premiere ligne d equipe` };
-        if (b.disabled) return { ok: false, grund: `le bouton de rang ${rang} est desactive` };
-        b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
-        return { ok: true, text: n(b.innerText) };
-      }, { i: ziel.i, rang });
-      if (!clic.ok) return { statut: "FAIL", lu: { lage, etappen }, grund: clic.grund };
-      let r = await teamAbwarten(ziel.i, rang, 12000);
-      if (!r.ok) {
-        // Meme discipline qu ailleurs : la file d ecriture d abord, le
-        // verdict ensuite. Ici la Meldung ecrit AUSSI une ligne de Verlauf
-        // (durchfuehrungRepository.sakraMeldung), donc elle prend son temps.
-        const attente = await schreibungenAbwarten(page, 60);
-        if (o && o.mesure) o.mesure(`be:sakra-team-${rang}:schreibungen`, attente);
-        r = await teamAbwarten(ziel.i, rang, 8000);
-      }
-      etappen.push({ rang, picto, bouton: clic.text, ligne_relue: r.zeile, ok: r.ok });
-      if (!r.ok) {
-        return { statut: "FAIL", lu: { lage, etappen }, grund: `la ligne d equipe ne relit pas l etat « ${picto} » apres le clic (lu : ${JSON.stringify(r.zeile)})` };
-      }
+    const etappen = { heute_vorher: heuteVorher, uhr_vorher: alt };
+    let ergebnis = null;
+    try {
+      ergebnis = await sakraAmKasten(page, o, g, etappen);
+    } catch (e) {
+      ergebnis = { statut: "FAIL", lu: null, grund: `exception pendant le geste au 08.10 : ${String((e && e.message) || e).slice(0, 200)}` };
+    } finally {
+      etappen.uhr_zurueck = await uhrHeimholen(page, alt, heuteVorher);
     }
-    const w = await schreibungenAbwarten(page, 60);
-    const fin = await teamZeileLesen(ziel.i);
-    return { statut: "PASS", lu: { carte: ziel, deux_meldungen: etappen, equipe_relue: fin, schreibungen: w } };
+    const lu = { ...(ergebnis.lu || {}), uhr: etappen };
+    if (!etappen.uhr_zurueck.ok) {
+      return { statut: ergebnis.statut === "PASS" ? "BLOCKED" : ergebnis.statut, lu,
+        grund: `l horloge de la page n a pas pu etre rendue au jour du lauf apres le geste au 08.10 (${etappen.uhr_zurueck.grund}) : les ancres suivantes de ce lot joueraient le mauvais jour, le PASS n est donc pas rendu${ergebnis.grund ? ` ; geste : ${ergebnis.grund}` : ` ; le geste lui-meme avait abouti (${ergebnis.statut})`}` };
+    }
+    return { ...ergebnis, lu };
   },
 
   // ------------------------------------------------------------
@@ -2254,3 +2217,205 @@ export const GESTE = {
     };
   },
 };
+
+// ------------------------------------------------------------
+//  LE SAKRA AU JOUR DE SON KASTEN (24.09.2026)
+//
+//  La marque visible du Kasten, sa date, et l heure du lauf ce jour-la. La
+//  marque est le NOM de la Baustelle (`.mc-t b`), une DONNEE jamais passee a
+//  `tt()` : lisible dans les six langues. Le nom complet est celui que pose
+//  einsatzleiter-2 (`titelVon`, « BE-EL2 Probekasten <jour du geste> ») ; on
+//  compare sur le prefixe, le jour du geste pouvant changer avec l horloge.
+// ------------------------------------------------------------
+const SAKRA_KASTEN_MARKE = "BE-EL2 Probekasten";
+const SAKRA_UHR = "2026-10-08T10:00:00+02:00";
+const SAKRA_TAG_ZAHL = "08";
+/** 240 s par element (regle du lot, tour 3 du 23.09). */
+const SAKRA_WARTE_S = 240;
+
+/** Le quantieme que porte la colonne du jour (« 07 », « 08 »…), lu dans
+ *  `.mday.today .mday-date b` : un chiffre, jamais traduit. */
+const heuteZahl = (page) => page.evaluate(() => {
+  const b = document.querySelector(".mday.today .mday-date b");
+  return b ? String(b.textContent || "").trim() : null;
+}).catch(() => null);
+
+/** L horloge de la page telle qu on la trouve : le decalage vivant et la
+ *  cible gardee en sessionStorage (`__josanUhrZiel`, posee par schirm.mjs
+ *  apres une connexion dans la fenetre). Les deux se rendent a la fin. */
+const uhrLesen = (page) => page.evaluate(() => {
+  let ziel = null;
+  try { ziel = sessionStorage.getItem("__josanUhrZiel"); } catch (e) { ziel = null; }
+  const u = window.__josanUhr;
+  return { da: !!u, offset: u ? u.offset() : null, ziel, jetzt: new Date().toISOString() };
+}).catch(() => ({ da: false, offset: null, ziel: null, jetzt: null }));
+
+/** Rend l horloge : le MEME decalage dans cette page, et la MEME cible de
+ *  sessionStorage (ou son absence) pour les rechargements qui suivront. */
+const uhrZuruecksetzen = (page, alt) => page.evaluate((a) => {
+  const u = window.__josanUhr;
+  if (!u) return { ok: false, grund: "window.__josanUhr absent" };
+  u.setzen(new Date(u.echt() + a.offset).toISOString());
+  try {
+    if (a.ziel == null) sessionStorage.removeItem("__josanUhrZiel");
+    else sessionStorage.setItem("__josanUhrZiel", a.ziel);
+  } catch (e) { return { ok: false, grund: `sessionStorage : ${String(e && e.message || e)}` }; }
+  return { ok: true, jetzt: new Date().toISOString(), ziel: a.ziel };
+}, alt).catch((e) => ({ ok: false, grund: String((e && e.message) || e).slice(0, 160) }));
+
+/** Recharge SANS couper une ecriture : la file d abord (240 s), le
+ *  rechargement ensuite, puis le Plan et la colonne du jour. */
+async function sakraNeuLaden(page) {
+  const w = await schreibungenAbwarten(page, SAKRA_WARTE_S);
+  if (!w.ok) return { ok: false, schreibungen: w, grund: `${w.inFlight} ecriture(s) encore en vol apres ${SAKRA_WARTE_S} s : on ne recharge pas par-dessus` };
+  try { await page.reload({ waitUntil: "networkidle2" }); } catch { /* la relecture tranche */ }
+  const vor = await vorbereiten(page);
+  return { ok: !!vor.ok, schreibungen: w, grund: vor.ok ? "" : `le Plan n est pas atteint apres le rechargement : ${vor.grund}` };
+}
+
+/** Le retour de l horloge, VERIFIE : la colonne du jour doit redevenir
+ *  celle d avant le saut. Joue dans le `finally` du geste, meme sur un
+ *  echec : une page laissee au 08.10 fausserait toutes les ancres suivantes. */
+async function uhrHeimholen(page, alt, heuteVorher) {
+  const w = await schreibungenAbwarten(page, SAKRA_WARTE_S);
+  const zurueck = await uhrZuruecksetzen(page, alt);
+  if (!zurueck.ok) return { ok: false, schreibungen: w, zurueck, grund: zurueck.grund };
+  try { await page.reload({ waitUntil: "networkidle2" }); } catch { /* la relecture tranche */ }
+  const vor = await vorbereiten(page);
+  const heute = await heuteZahl(page);
+  const ok = !!vor.ok && heute === heuteVorher;
+  return { ok, schreibungen: w, zurueck, heute, erwartet: heuteVorher,
+    grund: ok ? "" : `apres le retour et un rechargement, la colonne du jour porte « ${heute} » (attendu « ${heuteVorher} »)${vor.ok ? "" : ` ; ${vor.grund}`}` };
+}
+
+/** Les cartes de la colonne du jour, avec ce que chacune dit de son Sakra. */
+const sakraLage = (page) => page.evaluate(() => {
+  const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+  const sp = document.querySelector(".mday.today");
+  if (!sp) return { karten: [], tag: null };
+  return {
+    tag: n((sp.querySelector(".mday-h") || {}).textContent),
+    karten: [...sp.querySelectorAll(".mcard")].map((k, i) => ({
+      i,
+      baustelle: n((k.querySelector(".mc-t b") || {}).textContent),
+      uhrzeit: n((k.querySelector(".mc-time") || {}).textContent),
+      funktion: n((k.querySelector(".tagfn") || {}).textContent),
+      sakra: n((k.querySelector(".mc-sakra") || {}).textContent) || null,
+      ich_bin_sakra: !!k.querySelector(".mc-sakra.self"),
+      kollegen: n((k.querySelector(".mc-kollegen") || {}).textContent) || null,
+      bst_pille: n((k.querySelector(".bst-pill") || {}).textContent) || null,
+      team_block: !!k.querySelector(".mc-team-meldung"),
+      zeilen: [...k.querySelectorAll(".mc-team-row")].length,
+    })),
+  };
+});
+
+/** Une ligne d equipe de la carte `i` du jour, reperee par le NOM du
+ *  coequipier (`wer`, une donnee) quand on le connait, sinon la premiere. */
+const sakraZeile = (page, i, wer = null) => page.evaluate(({ i, wer }) => {
+  const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+  const k = [...document.querySelectorAll(".mday.today .mcard")][i];
+  if (!k) return null;
+  const reihen = [...k.querySelectorAll(".mc-team-row")];
+  const nameVon = (r) => n([...((r.querySelector("span") || {}).childNodes || [])].filter((t) => t.nodeType === 3).map((t) => t.textContent).join(""));
+  const r = wer ? reihen.find((x) => nameVon(x) === wer) : reihen[0];
+  if (!r) return null;
+  return {
+    wer: nameVon(r),
+    knoepfe: [...r.querySelectorAll("button.anw")].map((b) => ({ text: n(b.textContent), on: b.classList.contains("on"), aus: !!b.disabled })),
+  };
+}, { i, wer });
+
+/** Le geste lui-meme, horloge deja a sauter. Rend { statut, lu, grund }. */
+async function sakraAmKasten(page, o, g, etappen) {
+  // 1. le saut : jamais par-dessus une ecriture
+  const w0 = await schreibungenAbwarten(page, SAKRA_WARTE_S);
+  etappen.schreibungen_vor_dem_sprung = w0;
+  if (!w0.ok) return { statut: "BLOCKED", lu: null, grund: `${w0.inFlight} ecriture(s) encore en vol apres ${SAKRA_WARTE_S} s : le saut d horloge exige un rechargement, on ne recharge pas par-dessus une ecriture` };
+  etappen.uhr_gesetzt = await page.evaluate((z) => {
+    if (!window.__josanUhr) return null;
+    window.__josanUhr.setzen(z);
+    return new Date().toISOString();
+  }, SAKRA_UHR).catch(() => null);
+  try { await page.reload({ waitUntil: "networkidle2" }); } catch { /* la relecture tranche */ }
+  const vor = await vorbereiten(page);
+  if (!vor.ok) return { statut: "BLOCKED", lu: null, grund: `au 08.10, l ecran du Plan n est pas atteint : ${vor.grund}` };
+  const tag = await heuteZahl(page);
+  etappen.heute_am_kasten = tag;
+  if (tag !== SAKRA_TAG_ZAHL) return { statut: "BLOCKED", lu: null, grund: `apres le saut d horloge au ${SAKRA_UHR}, la colonne du jour porte « ${tag} » et non « ${SAKRA_TAG_ZAHL} » : la page n a pas pris l heure` };
+
+  // 2. la carte MARQUEE, et elle seule
+  const lage = await sakraLage(page);
+  const ziel = lage.karten.find((k) => k.baustelle.includes(SAKRA_KASTEN_MARKE));
+  if (!ziel) {
+    return { statut: "BLOCKED", lu: lage,
+      grund: `aucune carte « ${SAKRA_KASTEN_MARKE} … » dans la colonne du jeudi 08.10 de cet homme (${lage.karten.length} carte(s) : ${lage.karten.map((k) => `« ${k.baustelle} ${k.uhrzeit} »`).join(", ") || "aucune"}). Le moyeu BE-EL2 doit porter M01 ce jour-la (semoir SAAT « be-hub » de be/einsatzleiter-2.mjs, joue par le conducteur en tete de tour). Aucune carte de la campagne n est prise a sa place` };
+  }
+  if (!ziel.team_block || !ziel.zeilen) {
+    const warum = !ziel.sakra
+      ? `aucun Sakra designe dans ce Kasten ce jour-la (M01 y porte « ${ziel.funktion} ») : le moyeu (SAAT « be-hub », einsatzleiter-2 : hubSakraSichern) doit poser M01 en « 150 SA », AVANT ses confirmations — la changer apres remet la Schicht « geaendert »`
+      : !ziel.ich_bin_sakra
+        ? `le Sakra designe est un autre (« ${ziel.sakra} ») : sakraOf (woche.js) prend la PREMIERE ligne Sakra du bloc ; le moyeu (SAAT « be-hub ») doit poser M01 en premiere ligne Sakra, et M02 sous une fonction qui n est pas Sakra (M02 sait « 175 SA W »)`
+        : !ziel.kollegen
+          ? "M01 est Sakra, mais le Kasten ne porte aucun autre homme ce jour-la (l equipe est vide, le bloc ne se rend pas)"
+          : "Sakra et collegues presents, et pourtant aucun « .mc-team-meldung »";
+    return { statut: "BLOCKED", lu: { lage, ziel },
+      grund: `la carte « ${ziel.baustelle} ${ziel.uhrzeit} » du 08.10 ne rend pas le bloc « ⭐ Team melden (Sakra) » : ${warum}. Le bloc n est rendu que sous isToday && sak && gleicherName(sak.name, name) et team.length > 0 (App.jsx, MaPlan)` };
+  }
+
+  // 3. la porte de retour, MESUREE AVANT le premier clic : les deux boutons
+  //    de la ligne, libres. 🔴 ne se joue que si 🟢 peut le defaire.
+  const vorher = await sakraZeile(page, ziel.i);
+  etappen.zeile_vorher = vorher;
+  if (!vorher || vorher.knoepfe.length < 2 || vorher.knoepfe.some((k) => k.aus)) {
+    return { statut: "BLOCKED", lu: { lage, ziel, zeile: vorher },
+      grund: `la ligne d equipe n offre pas ses deux boutons 🟢 / 🔴 libres (lu : ${JSON.stringify(vorher)}) : sans le 🟢 qui ramene, on ne pose pas le 🔴` };
+  }
+  const wer = vorher.wer;
+  const abwarten = async (rang, ms) => {
+    const fin = Date.now() + ms;
+    let z = await sakraZeile(page, ziel.i, wer);
+    const gut = (x) => !!(x && x.knoepfe[rang] && x.knoepfe[rang].on);
+    while (!gut(z) && Date.now() < fin) { await warten(500); z = await sakraZeile(page, ziel.i, wer); }
+    return { ok: gut(z), zeile: z };
+  };
+
+  // 4. 🔴 puis 🟢 : on finit sur « anwesend », l etat juste d un present.
+  const meldungen = [];
+  for (const [rang, picto] of [[1, "🔴"], [0, "🟢"]]) {
+    const clic = await page.evaluate(({ i, rang, wer }) => {
+      const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+      const k = [...document.querySelectorAll(".mday.today .mcard")][i];
+      const nameVon = (r) => n([...((r.querySelector("span") || {}).childNodes || [])].filter((t) => t.nodeType === 3).map((t) => t.textContent).join(""));
+      const r = k ? [...k.querySelectorAll(".mc-team-row")].find((x) => nameVon(x) === wer) : null;
+      const b = r ? [...r.querySelectorAll("button.anw")][rang] : null;
+      if (!b) return { ok: false, grund: `aucun bouton de rang ${rang} sur la ligne de « ${wer} »` };
+      if (b.disabled) return { ok: false, grund: `le bouton de rang ${rang} de « ${wer} » est desactive` };
+      b.scrollIntoView({ block: "center", behavior: "instant" });
+      b.click();
+      return { ok: true, text: n(b.textContent) };
+    }, { i: ziel.i, rang, wer });
+    if (!clic.ok) return { statut: "FAIL", lu: { lage, ziel, meldungen }, grund: clic.grund };
+    let r = await abwarten(rang, 12000);
+    if (!r.ok) {
+      const attente = await schreibungenAbwarten(page, SAKRA_WARTE_S);
+      if (o && o.mesure) o.mesure(`be:sakra-team-${rang}:schreibungen`, attente);
+      r = await abwarten(rang, 8000);
+    }
+    meldungen.push({ rang, picto, bouton: clic.text, ligne_relue: r.zeile, ok: r.ok });
+    if (!r.ok) return { statut: "FAIL", lu: { lage, ziel, meldungen }, grund: `la ligne d equipe de « ${wer} » ne relit pas l etat « ${picto} » apres le clic (lu : ${JSON.stringify(r.zeile)})` };
+  }
+
+  // 5. la relecture qui compte : APRES un rechargement, toujours au 08.10
+  //    (la cible de sessionStorage tient l horloge a travers le rechargement).
+  const neu = await sakraNeuLaden(page);
+  if (!neu.ok) return { statut: "BLOCKED", lu: { lage, ziel, meldungen, neu }, grund: `les deux Meldungen se relisaient a l ecran, mais la relecture apres rechargement n a pas pu se faire : ${neu.grund}` };
+  const lage2 = await sakraLage(page);
+  const ziel2 = lage2.karten.find((k) => k.baustelle.includes(SAKRA_KASTEN_MARKE));
+  const nachher = ziel2 ? await sakraZeile(page, ziel2.i, wer) : null;
+  if (!nachher || !nachher.knoepfe[0] || !nachher.knoepfe[0].on) {
+    return { statut: "FAIL", lu: { lage, ziel, meldungen, nach_neuladen: nachher },
+      grund: `apres le rechargement, la ligne de « ${wer} » sur « ${ziel.baustelle} » ne relit pas « 🟢 anwesend » (lu : ${JSON.stringify(nachher)}) : la Meldung du Sakra n a pas tenu` };
+  }
+  return { statut: "PASS", lu: { carte: ziel, coequipier: wer, deux_meldungen: meldungen, nach_neuladen: nachher, schreibungen: neu.schreibungen } };
+}

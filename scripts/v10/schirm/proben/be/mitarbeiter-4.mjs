@@ -1067,8 +1067,34 @@ export const GESTE = {
         return { statut: "BLOCKED", lu: lu0,
           grund: `PushOptIn n'a pas tranché en 20 s : il rend toujours son message d'attente (« … », PushOptIn.jsx l.48, état \`laedt\`) et ne porte ni « aktiv » ni bouton d'activation ni aucun des quatre HINWEIS. \`getPushStatus()\` n'a pas rendu — service worker qui ne devient pas \`ready\`, ou \`pushManager.getSubscription()\` resté en vol. RIEN n'a été cliqué et AUCUNE cause n'est affirmée : le pupitre doit dire pourquoi le service worker ne se prépare pas sur ce navigateur` };
       }
+      //  24.09.2026 — LEQUEL DES QUATRE ? kein_schluessel et kein_sw rendent le
+      //  MEME texte (PushOptIn.jsx, HINWEIS) : on MESURE dans la page ce que
+      //  getPushStatus (push.js) teste, dans son ordre — support (serviceWorker,
+      //  PushManager, Notification), permission, enregistrement du service
+      //  worker —, et ce qui reste est la cle VAPID, cuite dans le build
+      //  (`import.meta.env.VITE_VAPID_PUBLIC_KEY`), illisible depuis la page.
+      const diag = await page.evaluate(async () => {
+        const d = { serviceWorker: "serviceWorker" in navigator, pushManager: "PushManager" in window,
+          notification: "Notification" in window,
+          permission: typeof Notification !== "undefined" ? Notification.permission : null, registriert: null };
+        try { const reg = navigator.serviceWorker ? await navigator.serviceWorker.getRegistration() : null; d.registriert = !!reg; } catch (e) { d.registriert = null; }
+        return d;
+      }).catch(() => null);
+      const etat = !diag ? "illisible"
+        : (!diag.serviceWorker || !diag.pushManager || !diag.notification) ? "unsupported"
+          : diag.permission === "denied" ? "verweigert"
+            : diag.registriert === false ? "kein_sw"
+              : diag.registriert === true ? "kein_schluessel" : "illisible";
+      const MANQUE = {
+        kein_schluessel: "le build servi par le staging n'embarque AUCUNE clé VITE_VAPID_PUBLIC_KEY (support complet, permission non refusée, service worker enregistré : il ne reste que la clé). Geste de Wilfrid : une paire VAPID (clé publique dans .env.staging au build, npm run build:staging puis deploy:staging ; clé privée VAPID_PRIVATE_KEY, VAPID_PUBLIC_KEY, VAPID_SUBJECT et PUSH_DISPATCH_SECRET en secrets de l'Edge Function push-dispatch du projet Supabase du staging, fonction déployée). Aucune de ces clés n'existe aujourd'hui, ni en staging ni en production (.env, .env.staging : aucune entrée VAPID)",
+        kein_sw: "le service worker (/sw.js) n'est pas enregistré dans ce navigateur : l'app ne l'enregistre qu'en build de production (main.jsx)",
+        verweigert: "la permission Notification de ce profil Chrome est « denied » : elle se rend au lanceur (overridePermissions), pas à la recette",
+        unsupported: "ce navigateur n'offre pas serviceWorker / PushManager / Notification",
+        illisible: "l'état n'a pas pu être mesuré dans la page",
+      };
+      lu0.diagnostic = { ...(diag || {}), etat };
       return { statut: "BLOCKED", lu: lu0,
-        grund: `PushOptIn a tranché et rend un message d'état, pas un geste : « ${hinweis || sek.text} ». C'est un des états verweigert / unsupported / kein_schluessel / kein_sw (push.js#getPushStatus) : le navigateur du lauf ou le serveur du staging ne permet pas l'abonnement, et l'application le dit correctement. Pour jouer l'acte il faut un navigateur dont la permission Notification est accordée ET une clé VITE_VAPID_PUBLIC_KEY servie par le staging` };
+        grund: `PushOptIn a tranché et rend un message d'état, pas un geste : « ${hinweis || sek.text} ». État mesuré : ${etat} — ${MANQUE[etat]}. L'application le dit correctement ; l'acte (s'abonner, puis se désabonner) ne se joue qu'une fois ce manque levé` };
     }
 
     const m = await toastWache(page);
@@ -1081,7 +1107,28 @@ export const GESTE = {
     const lu = { vorher: { zustand: "inaktiv", text: sek.text }, klick: k, toasts,
       nachher: { aktiv: nunAktiv, chips: nach.chips, hinweise: nach.hinweise, text: nach.text } };
 
-    if (nunAktiv) return { statut: "PASS", lu };
+    if (nunAktiv) {
+      //  24.09.2026 — LE RETRAIT, RELU. L abonnement pose ICI (on est parti de
+      //  « inaktiv ») se reprend par « Benachrichtigungen deaktivieren »
+      //  (`button.btn-ghost` de la carte aktiv, PushOptIn.jsx) : la ligne
+      //  push_subscriptions de cet appareil part, et le bouton d activation
+      //  revient. Le PASS depend de cette relecture.
+      const m2 = await toastWache(page);
+      const k2 = await am(page, { picto: "🔔", tun: "klicken", sel: "button.btn-ghost" });
+      lu.retrait = { klick: k2 };
+      if (!k2.ok) return { statut: "FAIL", lu, grund: `l'abonnement est posé et relu « aktiv », mais « Benachrichtigungen deaktivieren » ne se clique pas (${k2.grund}) : l'appareil reste abonné` };
+      lu.retrait.toasts = await toastSeit(page, m2, 20);
+      let wieder = null;
+      for (let i = 0; i < 40 && !wieder; i++) {
+        await warten(1000);
+        const r = await am(page, { picto: "🔔", tun: "lesen" });
+        if ((r.knoepfe || []).some((kn) => /\bbtn-prim\b/.test(kn.klasse) && !kn.aus)
+          && !(r.chips || []).some((c) => /\bgenehmigt\b/.test(c.klasse))) wieder = r;
+      }
+      lu.retrait.nachher = wieder ? { knoepfe: wieder.knoepfe, text: wieder.text } : null;
+      if (!wieder) return { statut: "FAIL", lu, grund: "l'abonnement est posé et relu « aktiv », mais après « deaktivieren » la carte ne rend pas le bouton d'activation en 40 s : le retrait ne se relit pas" };
+      return { statut: "PASS", lu };
+    }
     const fehler = toastFehler(toasts);
     return { statut: "BLOCKED", lu,
       grund: fehler

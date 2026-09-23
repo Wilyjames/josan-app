@@ -889,6 +889,20 @@ export const GESTE = {
     const chipKollegeVon = (carte) => statusOrange(carte);
     const wortInfo = (chip) => (chip ? { status_wort: chip.texte, status_wort_bekannt: KOLLEGE_WARTET.includes(chip.texte) } : {});
 
+    // 24.09.2026 — LE COLLEGUE NOMME EST TOUJOURS M02. Le lot prenait
+    // `forme.kollegen[0]` : au tour 3 c etait « BE-Probe Verwaltung », une
+    // fiche d essai du lot verwaltung-1 SANS COMPTE — personne ne pouvait
+    // repondre, et la demande (« BE-TAUSCH-MUEF5PKD ») tient sa case tant que
+    // cette fiche vit (le « × » de la fiche la ferait « entfallen » :
+    // antraege/repository.js `mitarbeiterEntfernt`, ENTFALLEN_KOLLEGE_WEG).
+    // M02 a un joueur (profil Chrome profil-vt2609-m02) : l ancre
+    // mitarbeiter-tausch-antwort, rejouee sous lui (UMSPIELER), REPOND et
+    // ferme la demande a chaque tour. Le nom est une DONNEE (Stammdaten).
+    const kollegeZiel = forme.kollegen.find((k) => k.t === M02_NAME);
+    if (!kollegeZiel)
+      return { statut: "BLOCKED", lu: { kollegen: forme.kollegen.map((k) => k.t) },
+        grund: `le selecteur « Tausch mit » n offre pas « ${M02_NAME} » : le lot ne nomme que lui (un collegue qui a un joueur, pour que mitarbeiter-tausch-antwort, sous M02, ferme la demande) ; rien n a ete envoye` };
+
     // AVANT DE DEPOSER : mes depots des tours precedents. La section « ≣ »
     // vit dans cette vue et arrive du magasin apres le formulaire ; on
     // l attend, parce que lue vide elle ferait redeposer — le doublon meme
@@ -901,7 +915,11 @@ export const GESTE = {
       };
     const karten = liste.karten;
     const vorher = vorherigeDepots(karten, "TAUSCH");
-    const wieder = vorher.find((k) => chipKollegeVon(k));
+    // 24.09 : seul un depot dont le motif NOMME M02 (forme « … mit <M02> [<case>] »)
+    // se relit comme le fait de la fiche ; un depot d avant cette forme ne dit
+    // pas a qui il s adresse (MUEF5PKD visait une fiche sans joueur). Il reste
+    // compte dans `belegt` (sa case est tenue), jamais relu comme un PASS.
+    const wieder = vorher.find((k) => chipKollegeVon(k) && String(k.grund || k.texte || "").includes(`mit ${M02_NAME}`));
     if (wieder) {
       // Le fait que la fiche veut prouver est deja a l ecran, sur MA demande
       // d un tour precedent, encore ouverte. « orange » = kollege, beantragt
@@ -954,7 +972,7 @@ export const GESTE = {
     // La Schicht visee ferme le motif, entre crochets : la carte ne montre
     // pas `schichtRef`, et le tour suivant doit savoir quelle case ce depot
     // tient (schichtImMotiv).
-    }, { schicht: ziel.v, kollege: forme.kollegen[0].v, text: `Tausch-Wunsch ${mark} [${ziel.t}]` });
+    }, { schicht: ziel.v, kollege: kollegeZiel.v, text: `Tausch-Wunsch ${mark} mit ${M02_NAME} [${ziel.t}]` });
     if (rempli !== "ok") return { statut: "BLOCKED", lu: forme, grund: `formulaire du Tausch : ${rempli}` };
     await warten(400);
 
@@ -970,9 +988,9 @@ export const GESTE = {
       const opt = sel.options[sel.selectedIndex];
       return { wert: String(sel.value || ""), name: opt ? String(opt.text || "").replace(/\s+/g, " ").trim() : "" };
     });
-    if (!kollegeImFormular || kollegeImFormular.wert !== forme.kollegen[0].v) {
+    if (!kollegeImFormular || kollegeImFormular.wert !== kollegeZiel.v) {
       return { statut: "BLOCKED", lu: { forme, kollegeImFormular },
-        grund: `le collegue choisi (« ${forme.kollegen[0].t} ») n a pas tenu dans le <select> « Tausch mit » : valeur relue « ${(kollegeImFormular && kollegeImFormular.wert) || ""} ». Rien n a ete envoye` };
+        grund: `le collegue choisi (« ${kollegeZiel.t} ») n a pas tenu dans le <select> « Tausch mit » : valeur relue « ${(kollegeImFormular && kollegeImFormular.wert) || ""} ». Rien n a ete envoye` };
     }
 
     const envoye = await page.evaluate(() => {
@@ -1081,85 +1099,121 @@ export const GESTE = {
   //  motif (boite `frage`, `pflicht: true`).
   //  Etapes : « ✓ Ich tausche mit dir » (`.bst-ok`) ou « ✕ Geht bei mir
   //  nicht » (`.bst-nein`).
-  //  RELECTURE : sur un oui, l Antrag quitte l etat « kollege » — la carte
-  //  SORT de cette section (le filtre `anMich` exige `status === "kollege"`,
-  //  MaSonstigeAntraege l.285-287). C est cette disparition-la qui prouve
-  //  l ecriture, pas le clic.
   //
-  //  PRECONDITION HORS DE PORTEE D UN LAUF MONO-COMPTE, et c est dit : cette
-  //  section n existe que si un AUTRE homme a depose un Tausch en nommant
-  //  celui qui joue. Le lauf BE ouvre un seul profil Chrome (be-lauf.mjs,
-  //  SPIELER_VON_PROFIL.mitarbeiter = m01). Quand la section manque, le geste
-  //  rend BLOCKED en nommant exactement ce qu il faut fabriquer.
+  //  24.09.2026 — CE GESTE SE JOUE SOUS LE COMPTE M02 (UMSPIELER de
+  //  be-treiben : `be-lauf --profil mitarbeiter --spieler m02 --anker
+  //  mitarbeiter-tausch-antwort`). La demande qu il consomme est CELLE DU LOT :
+  //  « mitarbeiter-tausch », joue sous M01, depose un Tausch marque
+  //  « BE-TAUSCH-<base36> » qui nomme TOUJOURS M02 (jamais une fiche sans
+  //  joueur). Sur l ecran du Disponent, un Tausch « kollege » n offre AUCUN
+  //  bouton (SonstigeAntraegeBereich.jsx) et le demandeur ne peut pas le
+  //  retirer : la seule porte qui le ferme est la reponse du collegue nomme,
+  //  ICI. Sous M01 (le lauf principal du profil), ce geste ne trouve donc rien
+  //  a repondre et le dit, sans rien toucher.
+  //
+  //  CE QU IL TOUCHE : les SEULES cartes de « 🙋 » dont le motif porte la
+  //  marque du lot ET dont le demandeur (`.kf-item-t`) est M01 — TOUTES, une a
+  //  une (« BE-TAUSCH-MU55FOK3 » du 17.09 tient sa case depuis ; un depot plus
+  //  recent la rejoint). Une demande du monde adressee a M02 se nomme dans
+  //  `lu`, jamais on n y repond.
+  //
+  //  POURQUOI « ✕ » ET PAS « ✓ ». La fiche offre les deux. « ✓ » remet la
+  //  demande a l Einsatzleitung (`status: "beantragt"`), qui l accorderait un
+  //  jour par `tauschUmsetzen` — une ecriture du PLAN — et elle continuerait de
+  //  tenir sa case. « ✕ » la ferme (`abgelehnt`) avec son motif Pflicht : c est
+  //  le RETRAIT de la semence de mitarbeiter-tausch, et la case se libere.
+  //  (Le retour de CE geste, s il le fallait, est la porte de la Disposition
+  //  « Antwort zurücknehmen », tauschKollegeAntwortZuruecknehmen : hors de
+  //  cette session, elle se nomme et ne se mesure pas.)
+  //
+  //  RELECTURE, PAR CLASSE ET PAR MARQUE : chaque carte marquee SORT de la
+  //  section (le filtre `anMich` exige `status === "kollege"`), un toast `err`
+  //  contredit ; puis UN rechargement (file videe d abord, 240 s) : aucune ne
+  //  revient, et la file hors ligne ne sert pas la cle des Anträge (sans quoi
+  //  l absence pourrait venir de l appareil).
   // ============================================================
   "mitarbeiter-tausch-antwort": async (page, o, g) => {
     if (!(await maSchale(page, o))) return { statut: "BLOCKED", lu: null, grund: "coquille du Mitarbeiter (nav.tabbar / .maapp) introuvable" };
-    const grid = await antraegeGrid(page);
-    if (!grid.ok) return { statut: "BLOCKED", lu: null, grund: grid.grund };
+    const auf = await tauschAnsichtOeffnen(page);
+    if (!auf.ok) return { statut: "BLOCKED", lu: null, grund: auf.grund };
 
-    const entre = await page.evaluate(() => {
-      const b = document.querySelector("button.kf-entry.antr-tausch");
-      if (!b) return "bouton_absent";
-      b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
-      return "ok";
-    });
-    if (entre !== "ok") return { statut: "BLOCKED", lu: null, grund: "entree « 🔄 Schicht-Tausch » (button.kf-entry.antr-tausch) absente de la grille" };
-    await bis(page, () => page.evaluate(() => !!document.querySelector("section.sec.antrag-einzeln.tausch")), { sekunden: 15 });
-
-    /** La section « 🙋 TAUSCH-ANFRAGEN AN MICH » se reconnait a son icone de
-     *  section (`.sec-n` = 🙋, une DONNEE non traduite) et a ses deux
-     *  boutons opposes `.bst-ok` / `.bst-nein`. */
-    const lireAnMich = () => page.evaluate(() => {
-      const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-      const sec = [...document.querySelectorAll("section.sec")].find((s) => {
-        const ic = s.querySelector(".sec-n");
-        return ic && n(ic.innerText) === "🙋" && s.querySelector("button.bst-ok");
-      });
-      if (!sec) return null;
-      const items = [...sec.querySelectorAll(".kf-item")].map((k) => ({
-        titre: n((k.querySelector(".kf-item-t") || {}).innerText || ""),
-        texte: n(k.innerText).slice(0, 240),
-        ja: !!k.querySelector("button.bst-ok:not([disabled])"),
-        nein: !!k.querySelector("button.bst-nein:not([disabled])"),
-      }));
-      return { kopf: n((sec.querySelector(".sec-t") || {}).innerText || ""), items };
-    });
-
-    const sec = await bis(page, lireAnMich, { sekunden: 10 });
-    if (!sec || !sec.items.length)
+    const unsere = (s) => ((s && s.items) || []).filter((x) => LOT_TAUSCH_MUSTER.test(x.texte) && x.titre.includes(M01_NAME));
+    const sec = await bis(page, async () => { const s = await anMichLesen(page); return s && unsere(s).length ? s : null; }, { sekunden: 20 }) || await anMichLesen(page);
+    const eigene = unsere(sec);
+    const fremde = ((sec && sec.items) || []).filter((x) => !eigene.includes(x)).map((x) => x.texte.slice(0, 100));
+    if (!eigene.length) {
       return {
-        statut: "BLOCKED", lu: sec,
-        grund: "aucune demande de Tausch adressee a l homme qui joue : la section « 🙋 TAUSCH-ANFRAGEN AN MICH » n est pas rendue (MaSonstigeAntraege.jsx l.341, `anMich` vide). Pour la jouer il faut qu un COLLEGUE depose d abord un Schicht-Tausch en nommant ce compte (ancre mitarbeiter-tausch, sous un second profil Chrome) : hors de portee d un lauf mono-compte (be-lauf.mjs ouvre le seul profil-vt2609-m01)",
+        statut: "BLOCKED", lu: { section: sec ? sec.kopf : null, fremde },
+        grund: `aucune demande de Tausch du lot (motif « BE-TAUSCH-… », demandeur « ${M01_NAME} ») adressee a l homme qui joue${sec ? ` (la section « 🙋 » porte ${sec.items.length} demande(s) d autres, auxquelles on ne repond pas)` : " (section « 🙋 TAUSCH-ANFRAGEN AN MICH » non rendue : `anMich` vide)"}. Ce geste se joue sous M02 (UMSPIELER de be-treiben) ; son semoir est l ancre mitarbeiter-tausch sous M01, qui nomme M02`,
       };
-    const cible = sec.items.find((x) => x.ja);
-    if (!cible) return { statut: "BLOCKED", lu: sec, grund: "la section « 🙋 TAUSCH-ANFRAGEN AN MICH » est la, mais aucun bouton « ✓ Ich tausche mit dir » (.bst-ok) n est arme" };
+    }
 
-    const clique = await page.evaluate((titre) => {
-      const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-      const sec = [...document.querySelectorAll("section.sec")].find((s) => {
-        const ic = s.querySelector(".sec-n");
-        return ic && n(ic.innerText) === "🙋" && s.querySelector("button.bst-ok");
-      });
-      if (!sec) return "section_absente";
-      const k = [...sec.querySelectorAll(".kf-item")].find((x) => n((x.querySelector(".kf-item-t") || {}).innerText || "") === titre);
-      if (!k) return "carte_absente";
-      const b = k.querySelector("button.bst-ok");
-      if (!b || b.disabled) return "bouton_ferme";
-      b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
-      return "ok";
-    }, cible.titre);
-    if (clique !== "ok") return { statut: "BLOCKED", lu: cible, grund: `« ✓ Ich tausche mit dir » : ${clique}` };
+    const beantwortet = [];
+    for (let n = 0; n < eigene.length; n++) {
+      const jetzt = unsere(await anMichLesen(page));
+      const cible = jetzt[0];
+      if (!cible) break;
+      const mark = (cible.texte.match(LOT_TAUSCH_MUSTER) || [""])[0];
+      // LA PORTE, MESUREE AVANT LE CLIC : les deux reponses sont libres.
+      if (!cible.nein || !cible.ja) {
+        return { statut: "BLOCKED", lu: { cible, beantwortet }, grund: `la demande ${mark} est la, mais ses deux reponses ne sont pas libres (✓ ${cible.ja ? "libre" : "fermee"}, ✕ ${cible.nein ? "libre" : "fermee"}) : vue empruntee (nurLesen) ?` };
+      }
+      await toastGuetteur(page);
+      const clique = await page.evaluate((m) => {
+        const q = (s) => String(s || "").replace(/\s+/g, " ").trim();
+        const sc = [...document.querySelectorAll("section.sec")].find((s) => {
+          const ic = s.querySelector(".sec-n");
+          return ic && q(ic.innerText) === "🙋" && s.querySelector("button.bst-ok");
+        });
+        if (!sc) return "section_absente";
+        const k = [...sc.querySelectorAll(".kf-item")].find((x) => q(x.textContent).includes(m));
+        if (!k) return "carte_absente";
+        const b = k.querySelector("button.bst-nein.solid");
+        if (!b || b.disabled) return "bouton_ferme";
+        b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
+        return "ok";
+      }, mark);
+      if (clique !== "ok") return { statut: "BLOCKED", lu: { cible, beantwortet }, grund: `« ✕ Geht bei mir nicht » sur ${mark} : ${clique}` };
+      const boite = await frageBestaetigen(page, { text: `${spur(g, "TAUSCHNEIN")} · Absage auf die Probe-Anfrage ${mark} (Rücknahme der Semence)`, sekunden: 15 });
+      if (!boite.ok) return { statut: "BLOCKED", lu: { cible, beantwortet, boite }, grund: `boite du refus de ${mark} : ${boite.grund}` };
+      const t0 = Date.now();
+      const issue = await bis(page, async () => {
+        const t = await toastsGesehen(page);
+        const err = t.find((x) => x.typ === "err");
+        if (err) return { err, toasts: t };
+        const s = await anMichLesen(page);
+        return s && s.items.some((x) => x.texte.includes(mark)) ? null : { toasts: t };
+      }, { sekunden: ANTWORT_S, pas: 700 });
+      if (!issue) return { statut: "FAIL", lu: { cible, beantwortet, boite: boite.boite }, grund: `apres « ✕ Geht bei mir nicht » et son motif, la demande ${mark} est toujours dans « TAUSCH-ANFRAGEN AN MICH » ${ANTWORT_S} s plus tard : l Antrag n a pas quitte l etat « kollege »` };
+      if (issue.err) return { statut: "FAIL", lu: { cible, beantwortet, toasts: issue.toasts }, grund: `l ecran refuse le refus de ${mark} : « ${issue.err.text} » (toast err)` };
+      beantwortet.push({ mark, demandeur: cible.titre, schicht: cible.chip, antwort: "nein", motif: boite.gegeben, antwort_s: Math.round((Date.now() - t0) / 1000), toasts: issue.toasts });
+    }
 
-    // La Zusage ne passe par aucune boite (seul le REFUS en demande une) :
-    // l effet attendu est la sortie de la carte de cette section.
-    const partie = await bis(page, async () => {
-      const s = await lireAnMich();
-      if (!s) return { vide: true };
-      return s.items.some((x) => x.titre === cible.titre) ? null : { reste: s.items.length };
-    }, { sekunden: 30 });
-
-    if (!partie) return { statut: "FAIL", lu: { cible, section: await lireAnMich() }, grund: `apres « ✓ Ich tausche mit dir », la carte « ${cible.titre} » est toujours dans « TAUSCH-ANFRAGEN AN MICH » 30 s plus tard : l Antrag n a pas quitte l etat « kollege »` };
-    return { statut: "PASS", lu: { beantwortet: cible.titre, antwort: "ja", ...partie } };
+    // UN SEUL RECHARGEMENT, file videe d abord : aucune ne doit revenir.
+    const w = await schreibungenAbwarten(page, ANTWORT_S);
+    if (!w.ok) return { statut: "BLOCKED", lu: { beantwortet, schreibungen: w }, grund: `les demandes ont quitte la section, mais ${w.inFlight} ecriture(s) sont encore en vol apres ${ANTWORT_S} s : on ne recharge pas par-dessus, le tour suivant relira` };
+    try { await page.reload({ waitUntil: "networkidle2" }); } catch { /* la relecture tranche */ }
+    if (!(await maSchale(page, o))) return { statut: "BLOCKED", lu: { beantwortet }, grund: "apres le rechargement, la coquille du Mitarbeiter ne revient pas" };
+    const auf2 = await tauschAnsichtOeffnen(page);
+    if (!auf2.ok) return { statut: "BLOCKED", lu: { beantwortet }, grund: `apres le rechargement : ${auf2.grund}` };
+    // La liste des Anträge se rend apres le formulaire : on lui laisse le
+    // temps de revenir (miroir de l appareil pour la duree, jamais pour le
+    // verdict), puis on relit deux fois, a dix secondes d ecart.
+    await meineDepotsAbwarten(page, "TAUSCH");
+    const marken = beantwortet.map((b) => b.mark);
+    const zurueck = [];
+    for (const pause of [0, 10000]) {
+      if (pause) await warten(pause);
+      const s = await anMichLesen(page);
+      for (const x of ((s && s.items) || [])) for (const m of marken) if (x.texte.includes(m) && !zurueck.includes(m)) zurueck.push(m);
+    }
+    if (zurueck.length) return { statut: "FAIL", lu: { beantwortet, zurueck }, grund: `apres le rechargement, ${zurueck.join(", ")} REVIENT dans « TAUSCH-ANFRAGEN AN MICH » : le refus n a pas tenu au magasin` };
+    const file = await warteschlangeLesen(page).catch(() => ({ lesbar: false, serviert: 0, eintraege: [] }));
+    if (file.serviert > 0) {
+      return { statut: "BLOCKED", lu: { beantwortet, file }, grund: "les demandes ne reviennent pas apres le rechargement, mais la file hors ligne (« ausstand:schreiben ») sert encore la cle des Anträge : l absence peut venir de l appareil et non du serveur ; le tour suivant relira" };
+    }
+    return { statut: "PASS", lu: { beantwortet, schreibungen: w, file, fremde_nicht_beruehrt: fremde,
+      rueckstand: "chaque demande du lot est « abgelehnt » avec le motif de M02 (elle reste lisible chez M01, fermee) ; M01 a recu la cloche « Dein Kollege sagt ab » ; la case du plan est liberee" } };
   },
 
   // ============================================================
@@ -1732,6 +1786,19 @@ export const GESTE = {
   //  fabrique cette carte. La sortie que le Mitarbeiter fait pour lui-meme
   //  (ancre mitarbeiter-material-qr) ne porte PAS ce champ et n en cree
   //  jamais. Quand la section manque, le geste le dit exactement.
+  //
+  //  24.09.2026 — LA REMISE DU SEMOIR, ET ELLE SEULE.
+  //  Le semoir `SAAT["material-uebergabe-saat"]` de be/material-2.mjs
+  //  (profil material, joue par le conducteur en tete de tour, AVANT le
+  //  profil mitarbeiter) depose vers M01 une remise « am Ausgabeort ablegen »
+  //  dont la NACHRICHT porte la marque du lot, « BE-MAT2 <jour> » (`notizVon`).
+  //  Ce geste ne vise que les remises qui la portent. Celles des autres chaines
+  //  — le transfert de material-3 (« BE-MAT3 Transfer … »), qu attendent
+  //  material-nicht-angekommen et material-uebergabe-korrigieren — et celles
+  //  de la campagne se nomment dans `lu`, jamais on n y repond.
+  //  CE QUI RESTE : la remise acceptee met ses pieces chez M01 (« NOCH BEI
+  //  MIR ») ; aucun retrait n est ecrit ici — il appartient au lot qui seme
+  //  (un « ↩ Zurücknehmen » ou le Storno de SA ligne marquee).
   // ============================================================
   "mitarbeiter-material-uebergabe": async (page, o, g) => {
     if (!(await maSchale(page, o))) return { statut: "BLOCKED", lu: null, grund: "coquille du Mitarbeiter (nav.tabbar / .maapp) introuvable" };
@@ -1757,6 +1824,11 @@ export const GESTE = {
           return {
             i,
             kopf: n((k.querySelector(".ma-mat-card-top") || {}).innerText || ""),
+            // La NACHRICHT du Lager (`b.notiz`, rendue telle quelle dans
+            // `.ma-mat-handover-info`) : c est la que la semence porte sa marque.
+            info: n((k.querySelector(".ma-mat-handover-info") || {}).textContent || ""),
+            artikel: n((k.querySelector(".ma-mat-card-top b") || {}).textContent || ""),
+            baustelle: n((k.querySelector(".ma-mat-card-top small") || {}).textContent || ""),
             texte: n(k.innerText).slice(0, 320),
             menge: n((k.querySelector(".ma-mat-qty") || {}).innerText || ""),
             laedt: !!k.querySelector(".mat-laedt"),
@@ -1779,13 +1851,20 @@ export const GESTE = {
       const l = await remises();
       return l.length && l.every((x) => !x.laedt) ? l : null;
     }, { sekunden: 30 }) || (await remises());
-    if (!liste.length)
+    // LA SEULE CARTE A NOUS : celle dont la Nachricht porte la marque du
+    // semoir. On attend encore un peu qu elle arrive (les remises viennent du
+    // magasin apres les autres), puis on tranche.
+    const markiert = (l) => (l || []).filter((x) => x.info.includes(UEB_M01_MARKE));
+    const eigene = markiert(liste).length ? markiert(liste)
+      : markiert(await bis(page, async () => { const l = await remises(); return markiert(l).length ? l : null; }, { sekunden: 15 }));
+    const fremde = (await remises()).filter((x) => !x.info.includes(UEB_M01_MARKE)).map((x) => `${x.kopf} — ${x.info.slice(0, 120)}`);
+    if (!eigene.length)
       return {
-        statut: "BLOCKED", lu: { cartes: 0 },
-        grund: "aucune remise en attente 30 s apres l ouverture de l onglet : la section « ÜBERGABE AM EINSATZORT BESTÄTIGEN » n est pas rendue (MaterialMaBereich.jsx l.191, `uebergaben` vide). Elle n existe que pour une ecriture du profil Material portant `uebergabeArt: \"depot\"` et `empfaengerId` = cet homme (material/logic.js l.1213) ; un lauf mono-compte ne peut pas la fabriquer. Precondition a poser par le pupitre sous le profil material, puis rejouer cette ancre",
+        statut: "BLOCKED", lu: { cartes: liste.length, fremde },
+        grund: `aucune remise MARQUEE « ${UEB_M01_MARKE} » en attente dans « ÜBERGABE AM EINSATZORT BESTÄTIGEN »${fremde.length ? ` (${fremde.length} remise(s) d autres chaines, jamais touchees ici : ${fremde.join(" | ")})` : " (section non rendue : `uebergaben` vide, MaterialMaBereich.jsx)"}. Semoir : SAAT « material-uebergabe-saat » de be/material-2.mjs, joue par le conducteur sous le profil material en tete de tour (Ausgabe « am Ausgabeort ablegen » vers M01, Nachricht « BE-MAT2 <jour> ») ; il seme et ce geste consomme au MEME tour. Il ne repose pas une remise deja repondue : quand la sienne l est, il faut qu il en pose une autre`,
       };
 
-    const carte = liste[0];
+    const carte = eigene[0];
     if (carte.laedt)
       return { statut: "BLOCKED", lu: { carte, cartes: liste.length }, grund: "la photo du lieu de depose de la premiere remise ne finit pas de se charger (« Foto wird geladen … » toujours la 30 s apres) : tant qu elle n a pas rendu, `fotoGeprueft` reste faux et « ✓ Alles annehmen » reste ferme (MaterialMaBereich l.255)" };
     if (!carte.kopf)
@@ -1795,8 +1874,10 @@ export const GESTE = {
     // qui doit baisser d une unite, et lui seul. Deux remises du meme article
     // sur la meme Baustelle et de meme quantite auraient le meme en-tete — le
     // compte les distingue la ou une egalite de texte mentirait.
-    const gleiche = (l) => l.filter((x) => x.kopf === carte.kopf).length;
-    const vorher = gleiche(liste);
+    //  24.09 : le compte ne porte que sur les remises MARQUEES (les autres
+    //  chaines peuvent bouger pendant l attente sans rien dire de ce geste).
+    const gleiche = (l) => (l || []).filter((x) => x.kopf === carte.kopf && x.info.includes(UEB_M01_MARKE)).length;
+    const vorher = gleiche(await remises());
     const motif = `Empfang geprueft ${marke("UEB")}`;
 
     // 1. la photo du lieu de depose : l homme la regarde avant de confirmer,
@@ -1810,11 +1891,12 @@ export const GESTE = {
     //    tout le reste du lauf.
     let vorschau = null;
     if (carte.foto) {
-      await page.evaluate((i) => {
+      await page.evaluate(({ i, m }) => {
         const k = [...document.querySelectorAll("article.ma-mat-card")].filter((x) => x.querySelector(".ma-mat-handover-info"))[i];
-        const b = k && k.querySelector("button.mat-foto-btn");
+        if (!k || !String((k.querySelector(".ma-mat-handover-info") || {}).textContent || "").includes(m)) return;
+        const b = k.querySelector("button.mat-foto-btn");
         if (b) b.click();
-      }, carte.i);
+      }, { i: carte.i, m: UEB_M01_MARKE });
       const offen = await bis(page, () => page.evaluate(() => !!document.querySelector(".datei-vorschau-bg")), { sekunden: 8 });
       await page.evaluate(() => {
         const x = document.querySelector(".datei-vorschau-bg .m-x") || document.querySelector(".modal-bg .m-x");
@@ -1831,20 +1913,24 @@ export const GESTE = {
     await setzerInstallieren(page);
     await page.evaluate((args) => {
       const k = [...document.querySelectorAll("article.ma-mat-card")].filter((x) => x.querySelector(".ma-mat-handover-info"))[args.i];
-      const inp = k && [...k.querySelectorAll("label.lbl input.inp")][0];
+      if (!k || !String((k.querySelector(".ma-mat-handover-info") || {}).textContent || "").includes(args.m)) return;
+      const inp = [...k.querySelectorAll("label.lbl input.inp")][0];
       if (inp) window.__beSetze(inp, args.motif);
-    }, { i: carte.i, motif });
+    }, { i: carte.i, motif, m: UEB_M01_MARKE });
     await warten(400);
 
-    const clique = await page.evaluate((i) => {
+    const clique = await page.evaluate(({ i, m }) => {
       const k = [...document.querySelectorAll("article.ma-mat-card")].filter((x) => x.querySelector(".ma-mat-handover-info"))[i];
       if (!k) return "carte_absente";
+      // La marque se verifie DANS le meme evaluate que le clic : la liste se
+      // rebatit, et le rang seul pourrait designer la remise d une autre chaine.
+      if (!String((k.querySelector(".ma-mat-handover-info") || {}).textContent || "").includes(m)) return "carte_non_marquee (la liste a bouge sous la recette : rien n a ete clique)";
       const b = k.querySelector("button.ma-mat-return");
       if (!b) return "bouton_absent";
       if (b.disabled) return "bouton_desactive:" + (b.getAttribute("title") || "la photo du lieu de depose n a pas fini de se charger (fotoGeprueft encore faux)");
       b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
       return "ok";
-    }, carte.i);
+    }, { i: carte.i, m: UEB_M01_MARKE });
     if (clique !== "ok") return { statut: "BLOCKED", lu: { carte, vorschau }, grund: `« ✓ Alles annehmen » : ${clique}` };
 
     // 3. la boite : un geste arrete sur une question ne rend rien. Le motif
@@ -1860,12 +1946,35 @@ export const GESTE = {
       const l = await remises();
       const jetzt = gleiche(l);
       return jetzt < vorher ? { reste: l.length, gleichVorher: vorher, gleichNachher: jetzt } : null;
-    }, { sekunden: 45 });
+    }, { sekunden: ANTWORT_S, pas: 700 });
     if (!partie) {
       const l = await remises();
-      return { statut: "FAIL", lu: { carte, vorschau, boite, remises: l, gleichVorher: vorher, gleichNachher: gleiche(l) }, grund: `la carte « ${carte.kopf} » est toujours ${gleiche(l)} fois dans « ÜBERGABE AM EINSATZORT BESTÄTIGEN » 45 s apres la confirmation (${vorher} avant) : la reponse n a pas ete ecrite — le magasin a peut-etre refuse (toast d erreur du catch de uebergabeBestaetigen, MaterialMaBereich l.262)` };
+      return { statut: "FAIL", lu: { carte, vorschau, boite, remises: l, gleichVorher: vorher, gleichNachher: gleiche(l) }, grund: `la carte « ${carte.kopf} » est toujours ${gleiche(l)} fois dans « ÜBERGABE AM EINSATZORT BESTÄTIGEN » ${ANTWORT_S} s apres la confirmation (${vorher} avant) : la reponse n a pas ete ecrite — le magasin a peut-etre refuse (toast d erreur du catch de uebergabeBestaetigen, MaterialMaBereich l.262)` };
     }
-    return { statut: "PASS", lu: { angenommen: carte.kopf, menge: carte.menge, vorschau, boite: boite.boite, restRemises: partie.reste, gleichVorher: vorher, gleichNachher: partie.gleichNachher, meineKarten: ((await meineKarten(page)) || []).length } };
+    // 5. LA RELECTURE QUI COMPTE : apres UN rechargement, file videe d abord
+    //    (240 s). Une liste VIDE ne prouve rien (le magasin n a peut-etre pas
+    //    encore repondu) : on attend un FAIT POSITIF, le couple accepte
+    //    (article, Baustelle) dans « NOCH BEI MIR » (`section.ma-mat-open`),
+    //    puis seulement on compte les remises marquees.
+    const w = await schreibungenAbwarten(page, ANTWORT_S);
+    if (!w.ok) return { statut: "BLOCKED", lu: { carte, boite: boite.boite, partie, schreibungen: w }, grund: `la remise marquee a quitte la section, mais ${w.inFlight} ecriture(s) sont encore en vol apres ${ANTWORT_S} s : on ne recharge pas par-dessus` };
+    try { await page.reload({ waitUntil: "networkidle2" }); } catch { /* la relecture tranche */ }
+    if (!(await maSchale(page, o))) return { statut: "BLOCKED", lu: { carte, partie }, grund: "apres le rechargement, la coquille du Mitarbeiter ne revient pas" };
+    const t2 = await tabOeffnen(page, 3);
+    if (!t2.ok) return { statut: "BLOCKED", lu: { carte, partie }, grund: `apres le rechargement, onglet « Material » : ${t2.grund}` };
+    const beiMir = await bis(page, async () => {
+      const k = (await meineKarten(page)) || [];
+      return k.find((x) => x.baustelle === carte.baustelle && x.kopf.includes(carte.artikel)) || null;
+    }, { sekunden: ANTWORT_S, pas: 1000 });
+    if (!beiMir) {
+      return { statut: "FAIL", lu: { carte, boite: boite.boite, partie, nochBeiMir: ((await meineKarten(page)) || []).map((x) => `${x.kopf} · ${x.baustelle}`) }, grund: `apres le rechargement, « NOCH BEI MIR » ne porte pas « ${carte.artikel} » sur « ${carte.baustelle} » ${ANTWORT_S} s durant : l acceptation « alles » n a pas mis le materiel chez cet homme` };
+    }
+    await bis(page, async () => { const l = await remises(); return l.every((x) => !x.laedt) ? l : null; }, { sekunden: 30 });
+    const nachLaden = gleiche(await remises());
+    if (nachLaden >= vorher) {
+      return { statut: "FAIL", lu: { carte, boite: boite.boite, partie, gleichNachNeuladen: nachLaden, gleichVorher: vorher }, grund: `la remise marquee « ${carte.kopf} » avait quitte la section, et elle y REVIENT apres le rechargement (${nachLaden} carte(s) marquee(s), ${vorher} avant) : la reponse n a pas tenu au magasin` };
+    }
+    return { statut: "PASS", lu: { angenommen: carte.kopf, nachricht: carte.info.slice(0, 160), menge: carte.menge, vorschau, boite: boite.boite, restRemises: partie.reste, gleichVorher: vorher, gleichNachher: partie.gleichNachher, gleichNachNeuladen: nachLaden, nochBeiMir: beiMir, fremde_nicht_beruehrt: fremde, schreibungen: w, meineKarten: ((await meineKarten(page)) || []).length } };
   },
 
   // ============================================================
@@ -1997,6 +2106,16 @@ export const GESTE = {
   //  changer — et on relit le nom de fichier qu il a vu passer. Un toast
   //  « Datei nicht gefunden » est l autre issue possible : elle contredit, et
   //  c est un FAIL.
+  //
+  //  24.09.2026 — LE BULLETIN VIENT D UN SEMOIR MARQUE. Aucun bulletin n est
+  //  depose pour M01 dans le monde. Le semoir `SAAT["lohnabrechnung-m01"]` de
+  //  be/lohn-4.mjs (profil lohn, ecran « Lohnabrechnungen ») depose un PDF
+  //  temoin dont le NOM DE FICHIER porte « BE-LOHN4-M01 » ; la ligne le rend
+  //  dans `.fns` (`l.fname`, une donnee) et le telechargement le rend dans
+  //  `a[download]` (`f.name`). Ce geste ne telecharge QUE ce bulletin-la, et
+  //  exige que le nom telecharge porte la marque. Il seme au tour N (lohn joue
+  //  apres mitarbeiter) ; ce geste le lit au tour N+1 ; le retrait est au lot
+  //  qui seme (`SAAT["lohnabrechnung-m01-zurueck"]`, la croix de SA ligne).
   // ============================================================
   "mitarbeiter-lohnabrechnung": async (page, o, g) => {
     if (!(await maSchale(page, o))) return { statut: "BLOCKED", lu: null, grund: "coquille du Mitarbeiter (nav.tabbar / .maapp) introuvable" };
@@ -2027,8 +2146,8 @@ export const GESTE = {
     if (!sec.zeilen.length)
       return { statut: "BLOCKED", lu: sec, grund: `aucun bulletin depose : la section dit « ${sec.leer} ». Le geste « Herunterladen » n existe pas tant que la Lohnbuchhaltung n a pas depose de Lohnabrechnung pour cet homme (precondition a poser sous le profil lohn, puis rejouer cette ancre)` };
 
-    const cible = sec.zeilen.find((z) => z.knopf);
-    if (!cible) return { statut: "BLOCKED", lu: sec, grund: "les lignes de bulletins sont la mais aucune ne porte de bouton « Herunterladen » (button.linkbtn)" };
+    const cible = sec.zeilen.find((z) => z.knopf && z.texte.includes(LOHN_M01_MARKE));
+    if (!cible) return { statut: "BLOCKED", lu: sec, grund: `aucune ligne de bulletin ne porte la marque « ${LOHN_M01_MARKE} » (${sec.zeilen.length} ligne(s) du monde, jamais telechargees ici : ${sec.zeilen.map((z) => z.texte.slice(0, 60)).join(" | ")}). Semoir : SAAT « lohnabrechnung-m01 » de be/lohn-4.mjs, joue par le conducteur sous le profil lohn` };
 
     // L observateur : capture, passif, et il ne touche a rien.
     await page.evaluate(() => {
@@ -2049,13 +2168,14 @@ export const GESTE = {
         return ic && n(ic.innerText) === "≡";
       });
       if (!sec) return "section_absente";
-      const d = [...sec.querySelectorAll(".drow")].find((x) => n(x.innerText).startsWith(sig));
+      // 24.09 : la ligne se reconnait a la MARQUE de son nom de fichier.
+      const d = [...sec.querySelectorAll(".drow")].find((x) => n((x.querySelector(".fns") || {}).textContent || "").includes(sig));
       if (!d) return "ligne_absente";
       const b = d.querySelector("button.linkbtn");
       if (!b || b.disabled) return "bouton_ferme";
       b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
       return "ok";
-    }, cible.texte.slice(0, 60));
+    }, LOHN_M01_MARKE);
     if (clique !== "ok") return { statut: "BLOCKED", lu: cible, grund: `« Herunterladen » : ${clique}` };
 
     const vu = await bis(page, () => page.evaluate(() => {
@@ -2070,6 +2190,102 @@ export const GESTE = {
       });
       return { statut: "FAIL", lu: { zeile: cible.texte, toast }, grund: `aucun telechargement 30 s apres « Herunterladen » (aucun <a download> clique)${toast ? ` ; l ecran ecrit : « ${toast} »` : " ; le fichier est peut-etre introuvable (down() rend « Datei nicht gefunden »)"}` };
     }
+    if (!String(vu.name || "").includes(LOHN_M01_MARKE)) {
+      return { statut: "FAIL", lu: { zeile: cible.texte, datei: vu.name, datenlaenge: vu.laenge }, grund: `le telechargement est parti, mais sous le nom « ${vu.name} » qui ne porte pas la marque « ${LOHN_M01_MARKE} » : ce n est pas le bulletin vise` };
+    }
+    if (!(vu.laenge > 30)) {
+      return { statut: "FAIL", lu: { zeile: cible.texte, datei: vu.name, datenlaenge: vu.laenge }, grund: `le telechargement « ${vu.name} » est parti sans contenu (lien de ${vu.laenge} caracteres) : le fichier du bulletin manque au magasin` };
+    }
     return { statut: "PASS", lu: { zeile: cible.texte, datei: vu.name, datenlaenge: vu.laenge, zeilen: sec.zeilen.length } };
   },
 };
+
+// ============================================================
+//  24.09.2026 — LES TROIS SEMENCES QUE CE LOT CONSOMME.
+//
+//  Trois ancres de ce lot attendaient un objet qu un AUTRE compte pose. Chaque
+//  objet porte une MARQUE dans un texte que l ecran du Mitarbeiter REND
+//  (jamais `tt()`), et chaque ancre ne touche que la carte qui la porte :
+//   . « BE-TAUSCH-<base36> » dans le MOTIF du Tausch que CE lot depose sous
+//     M01 (ancre mitarbeiter-tausch), qui nomme TOUJOURS M02 — consommee par
+//     « mitarbeiter-tausch-antwort », jouee sous M02 (UMSPIELER de be-treiben) ;
+//   . « BE-MAT2 » dans la NACHRICHT (`notiz`) de la remise « am Ausgabeort
+//     ablegen » vers M01 que le semoir `SAAT["material-uebergabe-saat"]` de
+//     be/material-2.mjs depose (notiz `BE-MAT2 <jour>`) — consommee par
+//     « mitarbeiter-material-uebergabe » ;
+//   . « BE-LOHN4-M01 » dans le NOM DE FICHIER d une Lohnabrechnung deposee
+//     pour M01 (semoir `SAAT["lohnabrechnung-m01"]` de be/lohn-4.mjs) —
+//     consommee par « mitarbeiter-lohnabrechnung ».
+//  Ces chaines sont le CONTRAT entre les lots : les changer ici, c est les
+//  changer dans le lot qui seme.
+// ============================================================
+/** La marque des Tausch du lot, telle que `marke("TAUSCH")` l ecrit. */
+const LOT_TAUSCH_MUSTER = /\bBE-TAUSCH-[0-9A-Z]{6,}\b/;
+const UEB_M01_MARKE = "BE-MAT2";
+const LOHN_M01_MARKE = "BE-LOHN4-M01";
+/** Les noms tels que les Stammdaten les rendent (des DONNEES du monde). M02
+ *  est le collegue que le Tausch du lot nomme : un homme qui a un JOUEUR
+ *  (profil Chrome profil-vt2609-m02), donc quelqu un qui peut repondre. */
+const M01_NAME = (((DATENSATZ.mitarbeiter || []).find((m) => m.id === "m01")) || {}).name || "M01 Jonas Weber";
+const M02_NAME = (((DATENSATZ.mitarbeiter || []).find((m) => m.id === "m02")) || {}).name || "M02 Emre Kaya";
+
+/** « Anträge » › « 🔄 Schicht-Tausch » : la vue du Tausch, sa section
+ *  rendue. Le meme chemin que « mitarbeiter-tausch ». */
+async function tauschAnsichtOeffnen(page) {
+  const grid = await antraegeGrid(page);
+  if (!grid.ok) return { ok: false, grund: grid.grund };
+  const entre = await page.evaluate(() => {
+    const b = document.querySelector("button.kf-entry.antr-tausch");
+    if (!b) return false;
+    b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
+    return true;
+  });
+  if (!entre) return { ok: false, grund: "entree « 🔄 Schicht-Tausch » (button.kf-entry.antr-tausch) absente de la grille" };
+  const da = await bis(page, () => page.evaluate(() => !!document.querySelector("section.sec.antrag-einzeln.tausch")), { sekunden: 15 });
+  return da ? { ok: true } : { ok: false, grund: "la section « SCHICHT-TAUSCH BEANTRAGEN » (.antrag-einzeln.tausch) ne se rend pas" };
+}
+
+/** La section « 🙋 TAUSCH-ANFRAGEN AN MICH » : son icone (`.sec-n` = 🙋, une
+ *  donnee) et ses deux reponses opposees. Chaque carte rend son texte ENTIER
+ *  par `textContent` (le motif du demandeur, qui porte la marque, vit dans
+ *  `.kf-item-z`), le demandeur (`.kf-item-t`), la Schicht visee (`.kf-chip`)
+ *  et l etat de ses boutons. */
+const anMichLesen = (page) => page.evaluate(() => {
+  const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+  const sec = [...document.querySelectorAll("section.sec")].find((s) => {
+    const ic = s.querySelector(".sec-n");
+    return ic && n(ic.innerText) === "🙋" && s.querySelector("button.bst-ok");
+  });
+  if (!sec) return null;
+  return {
+    kopf: n((sec.querySelector(".sec-t") || {}).textContent || ""),
+    items: [...sec.querySelectorAll(".kf-item")].map((k) => ({
+      titre: n((k.querySelector(".kf-item-t") || {}).textContent || ""),
+      texte: n(k.textContent).slice(0, 400),
+      chip: n((k.querySelector(".kf-chip") || {}).textContent || "") || null,
+      ja: !!k.querySelector("button.bst-ok:not([disabled])"),
+      nein: !!k.querySelector("button.bst-nein.solid:not([disabled])"),
+    })),
+  };
+}).catch(() => null);
+
+/** LE GUETTEUR DE TOASTS, arme AVANT le clic : un observateur passif qui
+ *  retient chaque `[data-testid=toast]` qui NAIT (App.jsx, `.toasts`), avec
+ *  sa classe de type (`data-typ`). Un toast qui passe en trois secondes est
+ *  ainsi relu meme s il a disparu quand on regarde. */
+const toastGuetteur = (page) => page.evaluate(() => {
+  window.__beToasts = [];
+  if (window.__beToastObs) { try { window.__beToastObs.disconnect(); } catch (e) { /* deja parti */ } }
+  const lesen = (el) => ({ typ: el.getAttribute("data-typ") || "", text: String(el.textContent || "").replace(/\s+/g, " ").trim().slice(0, 200), zeit: Date.now() });
+  const obs = new MutationObserver((muts) => {
+    for (const m of muts) for (const nd of m.addedNodes) {
+      if (!(nd instanceof Element)) continue;
+      const els = nd.matches('[data-testid="toast"]') ? [nd] : [...nd.querySelectorAll('[data-testid="toast"]')];
+      for (const el of els) window.__beToasts.push(lesen(el));
+    }
+  });
+  obs.observe(document.body, { childList: true, subtree: true });
+  window.__beToastObs = obs;
+  return true;
+}).catch(() => false);
+const toastsGesehen = (page) => page.evaluate(() => (window.__beToasts || []).slice()).catch(() => []);

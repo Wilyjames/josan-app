@@ -658,7 +658,24 @@ async function exportGeste(page, o, { rang, art, mimeMuster, kopfMuster }) {
   }
 
   // 4. LE FICHIER.
-  const fichier = await bisWahr(() => sondeZaehlen(page), (x) => x.blobs > 0, 90, 500);
+  //
+  // 24.09.2026 — CONTRE-VERIFICATION : « 0 objet(s) vus, ... toasts: [] ».
+  // Aucun toast d ECHEC n est ne (« Export fehlgeschlagen », LohnBereich.jsx —
+  // le `catch` autour de `erzeugePremiumPdf` en emettrait un), et aucun
+  // toast de REUSSITE non plus : la porte n avait tout simplement pas fini de
+  // repondre. `baueDokument` importe `jspdf` et `jspdf-autotable` A LA
+  // DEMANDE (import dynamique, lib/export/pdf.js) puis compose une table par
+  // AutoTable pour quinze hommes et leurs Schichten — un travail CPU dans
+  // l onglet, pas un aller-retour reseau. Sous le balayage (jusqu a huit
+  // profils Chrome ouverts a la fois, memoire « pool-chrome »), le CPU se
+  // partage et une fabrication normalement rapide peut deborder une attente
+  // de 90 s — c est la MEME lecon que celle du panneau MONATSABSCHLUSS
+  // (« sous le balayage, une ecriture peut mettre plusieurs minutes ») : la
+  // regle absolue en fixe le plancher a 240 s par element, et ce plancher
+  // n etait pas tenu ici. Excel, CSV et DATEV passent tous les trois a 90 s
+  // aujourd hui ; l attente est portee a 240 s pour LES QUATRE, par prudence
+  // et par regle, et non parce qu un signe distingue le PDF des trois autres.
+  const fichier = await bisWahr(() => sondeZaehlen(page), (x) => x.blobs > 0, 240, 500);
   const ernte = await sondeErnten(page);
   const toasts = await toastsSammeln(page, fichier.ok ? 5 : 10, vorherToasts);
   const passend = (ernte.blobs || []).filter((b) => b.groesse > 0 && (!mimeMuster || mimeMuster.test(b.typ)));
@@ -673,7 +690,7 @@ async function exportGeste(page, o, { rang, art, mimeMuster, kopfMuster }) {
       return { statut: "FAIL", lu, grund: `aucun fichier n est sorti et l ecran dit « ${toasts.fehler[0].text} »` };
     }
     return { statut: "FAIL", lu,
-      grund: `le bouton « ${clic.label} » a ete pousse${box ? " et la question confirmee" : ""} mais aucun fichier n a ete fabrique en 90 s (${(ernte.blobs || []).length} objet(s) vus, types : ${(ernte.blobs || []).map((b) => b.typ || "?").join(", ") || "aucun"})` };
+      grund: `le bouton « ${clic.label} » a ete pousse${box ? " et la question confirmee" : ""} mais aucun fichier n a ete fabrique en 240 s (${(ernte.blobs || []).length} objet(s) vus, types : ${(ernte.blobs || []).map((b) => b.typ || "?").join(", ") || "aucun"})` };
   }
   // Le fichier existe : l en-tete doit dire ce que la fiche promet.
   if (kopfMuster) {

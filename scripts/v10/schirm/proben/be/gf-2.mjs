@@ -225,6 +225,25 @@ const MARKE = "BE-GF2";
 /** 24.09.2026 — LA DECISION N°4 DU PUPITRE (meme question que la n°3 du lot
  *  einsatzleiter-4) : accorder un Urlaub sur la Schicht du moyeu BE-EL2
  *  decompte un jour du compte de conges de m01 et change sa paie d octobre. */
+/** 24.09.2026 — LES DEUX CHAINES KRAFTSTOFF DE LA GF. Au tour 4, les deux
+ *  gestes d argent rendaient BLOCKED : les seules Anfragen « eingereicht » du
+ *  monde tiennent a des Schichten de SEPTEMBRE, mois clos par la campagne et
+ *  qu on ne rouvre pas — et le lot refusait a raison d agir sur `offene[0]`.
+ *  Le semoir `SAAT["kraftstoff-saat"]` de be/mitarbeiter-2.mjs (joue par le
+ *  conducteur en tete de tour, sous m01) depose deux demandes de plus, par
+ *  « 📦 Material abholen » a ZERO kilometre (Vorschlag 0,00 €, Freigabe
+ *  0 €), dans le mois de l horloge, marquees dans leur Besonderheit :
+ *    « BE-KS1-GA » — que la chefin ACCEPTE (chefin-fuel-annehmen) ;
+ *    « BE-KS1-GR » — qu elle REFUSE puis ROUVRE (chefin-fuel-ablehnen).
+ *  Chaque geste ne vise QUE sa chaine, par le jeton ENTIER (`(?![\w-])`) :
+ *  jamais une carte de la campagne, jamais une chaine du Leitstand
+ *  (be/kraftstoff-1.mjs : A, R, V — `traegtKette` exige lui aussi le jeton
+ *  entier, « BE-KS1-A » ne se lit pas dans « BE-KS1-GA »). */
+const GF_KETTE = { GA: /BE-KS1-GA(?![\w-])/, GR: /BE-KS1-GR(?![\w-])/ };
+const gfKette = (a, k) => !!a && GF_KETTE[k].test(`${a.schicht || ""} ${a.voll || a.texte || ""}`);
+const gfKetteFehlt = (k, alle, offene) => `aucune Anfrage « eingereicht » de la chaine « BE-KS1-${k} » sur le Leitstand (${alle.length} carte(s), dont ${offene.length} ouverte(s) — du monde ou d une autre chaine, auxquelles ce geste ne touche pas). `
+  + `Semoir : SAAT « kraftstoff-saat » de be/mitarbeiter-2.mjs (SAAT_KETTEN porte « ${k} »), joue par le conducteur en tete de tour sous m01 : une Anfrage « 📦 Material abholen » a 0 km dans le mois de l horloge, Besonderheit « BE2609 mitarbeiter-kraftstoff-anfrage · BE-KS1-${k} »`;
+
 const ENTSCHEIDUNG_4 = "DECISION DU PUPITRE n°4 (rapport de conception, avec la n°3) : semer un Urlaub GENEHMIGT sur la Schicht du moyeu BE-EL2 decompte un jour du compte de conges de m01 et change sa paie d octobre jusqu a son retour — a trancher par Wilfrid avant tout semis";
 
 /** Le numero du lancement — meme forme que chez le lot PM (projektmanager-1
@@ -2067,6 +2086,8 @@ export const GESTE = {
           // tranchee : c'est elle qui porte la marque du lot.
           notiz: [...k.querySelectorAll(".hint")].map((h) => n(h.innerText)).find((t) => t.startsWith("📝")) || null,
           texte: n(k.innerText).slice(0, 260),
+          // 24.09 : le texte ENTIER, ou se lit le jeton de chaine (Besonderheit).
+          voll: n(k.textContent),
         };
       });
     });
@@ -2089,7 +2110,7 @@ export const GESTE = {
     //    Tankbeleg « fehlt » et peut-etre une Aufrechnung — de l'argent que
     //    le sol du monde ne porte pas.
     const ausTourVorher = alle.find((a) => String(a.notiz || "").includes(MARKE)
-      && istWort(a.status, "angenommen"));
+      && istWort(a.status, "angenommen") && gfKette(a, "GA"));
     if (ausTourVorher) {
       return {
         statut: "PASS",
@@ -2127,9 +2148,17 @@ export const GESTE = {
       return m ? `${m[2]}-${m[1]}` : null;
     };
     const monate = [...new Set(offene.map(monatVon).filter(Boolean))];
-    const ziel = offene.find((a) => /\.10\./.test(a.schicht) || /\.10\./.test(a.texte)) || offene[0];
-    const marke = [ziel.name, ziel.stempel].filter(Boolean);
-    const gleiche = (a) => marke.every((t) => a.texte.includes(t) || a.name === t || a.stempel === t);
+    // 24.09.2026 — LA SEULE CIBLE EST LA SEMENCE « BE-KS1-GA ». Jamais
+    // `offene[0]` : au tour 4, les demandes ouvertes etaient de SEPTEMBRE
+    // (mois clos de la campagne), et liberer l une d elles, c est de l argent
+    // que le sol ne porte pas.
+    const ziel = offene.find((a) => gfKette(a, "GA"));
+    if (!ziel) {
+      return { statut: "BLOCKED", lu: { karten: alle.length, offene: offene.map((a) => `${a.name} · ${a.schicht}`).slice(0, 12), monate_der_offenen: monate },
+        grund: gfKetteFehlt("GA", alle, offene) };
+    }
+    const marke = [ziel.name, ziel.stempel, "BE-KS1-GA"].filter(Boolean);
+    const gleiche = (a) => marke.every((t) => (a.voll || a.texte).includes(t) || a.name === t || a.stempel === t);
     const vorher = ziel;
 
     // ① Ouvrir CHAQUE justificatif — la garde compte tous les documents.
@@ -2231,7 +2260,8 @@ export const GESTE = {
       statut: "PASS",
       lu: {
         vorbedingung: "aucune : l'Anfrage etait « eingereicht »",
-        rueckstand: `la Freigabe « ${karte.name} · ${karte.stempel} » reste posee, sa notice porte « ${MARKE} » — le tour suivant la RELIT au lieu d'en poser une seconde`,
+        rueckstand: `la Freigabe « ${karte.name} · ${karte.stempel} » (chaine BE-KS1-GA, 0 €) reste posee, sa notice porte « ${MARKE} » — le tour suivant la RELIT au lieu d'en poser une seconde. Une Freigabe ne se rouvre pas (seul « ✎ Korrigieren » est offert) : la transaction a 0 € reste « Beleg fehlt » chez M01 (volet Belege), objet de la chaine GA, qu aucun geste de la chaine A/R/V ne vise`,
+        kette: "BE-KS1-GA",
         anfrage: karte.name,
         schicht: karte.schicht,
         status_vorher: vorher.status,
@@ -2312,8 +2342,16 @@ export const GESTE = {
           abgelehnt: !!k.querySelector(".kf-abl"),
           motif: n((k.querySelector(".kf-abl") || {}).innerText || "") || null,
           rueckweg: [...k.querySelectorAll(".kf-lt-akt button")].some((b) => /zur[üu]cknehmen/i.test(n(b.innerText))),
+          // 24.09 : le retour se reconnait a son PICTOGRAMME (« ↩ », hors tt()).
+          rueckwegPikto: [...k.querySelectorAll(".kf-lt-akt button")].some((b) => n(b.textContent).startsWith("↩")),
+          // Les DEUX boutons de decision : rendus sous `darfEntscheiden`, le meme
+          // droit que la porte de retour (`darfRevidieren = darfEntscheiden`,
+          // LeitstandAnfragen.jsx). Les voir prouve que le retour sera offert.
+          entscheidbar: !!k.querySelector(".kf-lt-akt .bst-ok") && !!nein,
           verrou: /Kein Schreibrecht/i.test(n(k.innerText)),
           texte: n(k.innerText).slice(0, 260),
+          voll: n(k.textContent),
+          revisionen: [...k.querySelectorAll(".hint")].map((h) => n(h.textContent)).filter((t) => t.startsWith("↩")),
         };
       });
     });
@@ -2336,7 +2374,7 @@ export const GESTE = {
     //    monde serait poser un fait de plus a chaque tour.
     const vorbedingung = [];
     const ausTourVorher = alle.find((a) => String(a.motif || "").includes(MARKE)
-      && istWort(a.status, "abgelehnt"));
+      && istWort(a.status, "abgelehnt") && gfKette(a, "GR"));
     if (ausTourVorher) {
       return {
         statut: "PASS",
@@ -2352,7 +2390,13 @@ export const GESTE = {
       };
     }
 
-    const ziel = alle.find((a) => a.offen);
+    // 24.09.2026 — LA SEULE CIBLE EST LA SEMENCE « BE-KS1-GR » (voir GF_KETTE).
+    const ziel = alle.find((a) => a.offen && gfKette(a, "GR"));
+    if (!ziel && alle.some((a) => a.offen && !a.verrou)) {
+      const offene = alle.filter((a) => a.offen);
+      return { statut: "BLOCKED", lu: { karten: alle.length, offene: offene.map((a) => `${a.name} · ${a.schicht}`).slice(0, 12) },
+        grund: gfKetteFehlt("GR", alle, offene) };
+    }
     if (!ziel) {
       return { statut: "BLOCKED",
         lu: { karten: alle.length, statuts: alle.map((a) => a.status).slice(0, 20),
@@ -2362,9 +2406,18 @@ export const GESTE = {
           : "aucune Anfrage « eingereicht » sur l'ecran Kraftstoff au 07.10 : le geste n'a rien a refuser. Le lot NE ROUVRE PAS un refus du monde pour s'en fabriquer un — rouvrir efface un refus prononce sur un homme reel, avec son motif, et aucun chemin de FAIL ne garantit qu'il sera repose (ordre du 13.09). Precondition a fabriquer par le pupitre : une Anfrage deposee sous un compte Mitarbeiter (rz-ma-kraftstoff-anfrage)" };
     }
 
-    const marke = [ziel.name, ziel.stempel].filter(Boolean);
-    const gleiche = (a) => marke.every((t) => a.name === t || a.stempel === t || a.texte.includes(t));
+    const marke = [ziel.name, ziel.stempel, "BE-KS1-GR"].filter(Boolean);
+    const gleiche = (a) => marke.every((t) => a.name === t || a.stempel === t || (a.voll || a.texte).includes(t));
     const vorher = ziel;
+
+    // LA PORTE DE RETOUR, MESUREE AVANT DE POSER : les deux boutons de
+    // decision sur la carte (`darfEntscheiden`) prouvent que « ↩ Entscheidung
+    // zurücknehmen » sera offert sur le refus (`darfRevidieren =
+    // darfEntscheiden`, LeitstandAnfragen.jsx). Sans eux, on ne refuse pas.
+    if (!ziel.entscheidbar) {
+      return { statut: "BLOCKED", lu: { vorher },
+        grund: "la semence « BE-KS1-GR » ne porte pas ses DEUX boutons de decision (« ✓ Annehmen » et « ✕ Ablehnen ») : le droit de decider (darfEntscheiden) — donc la porte de retour qui en depend — n est pas prouve ; on ne pose pas un refus qu on ne saurait reprendre" };
+    }
 
     // Le refus, lui aussi, exige d'avoir ouvert les justificatifs — c'est
     // pour cela que la carte a ete choisie sur la PRESENCE du bouton.
@@ -2431,15 +2484,73 @@ export const GESTE = {
     // pas la premiere qui porte le nom : le `rueckstand` affirme ce motif.
     const karte = nach.lu.find((a) => gleiche(a) && istWort(a.status, "abgelehnt")
       && String(a.motif || "").includes(grund.slice(0, 24))) || nach.lu.find((a) => gleiche(a));
+
+    // 24.09.2026 — LE RETOUR DE LA SEMENCE GR. Le refus est relu ; la chefin le
+    // REPREND (« ↩ Entscheidung zurücknehmen », motif Pflicht, « ↩ Wieder
+    // öffnen ») et la carte revient « eingereicht » : l objet du lot retrouve
+    // l etat ou le semoir l a laisse. Le PASS depend de CETTE relecture. Si la
+    // porte manque a l ecran malgre le droit mesure plus haut, le refus reste
+    // pose sur l objet du lot (il n appartient a personne d autre) et le PASS
+    // le dit.
+    const revGrund = `${MARKE} · Rücknahme der eigenen Probe-Ablehnung (Kette GR) — Anfrage zurück in die Prüfung`;
+    const rk = await page.evaluate((teile) => {
+      const n = (x) => String(x || "").replace(/\s+/g, " ").trim();
+      const k = [...document.querySelectorAll(".kf-item")].find((c) => teile.every((t) => n(c.textContent).includes(t)));
+      if (!k) return { ok: false, grund: "carte absente" };
+      const b = [...k.querySelectorAll(".kf-lt-akt button")].find((x) => n(x.textContent).startsWith("↩") && !x.disabled);
+      if (!b) return { ok: false, fehlt: true, grund: "aucun bouton « ↩ » libre sur la carte refusee" };
+      b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
+      return { ok: true };
+    }, marke);
+    if (!rk.ok && rk.fehlt) {
+      return { statut: "PASS", lu: { vorbedingung: vorbedingung.join(" ; ") || "aucune : la semence GR etait « eingereicht »",
+        rueckstand: `le refus « ${karte.name} · ${karte.stempel} » (chaine BE-KS1-GR, objet du lot) reste pose : la porte « ↩ Entscheidung zurücknehmen » n est pas offerte a l ecran ; son motif porte « ${MARKE} » et le tour suivant le RELIT`,
+        kette: "BE-KS1-GR", anfrage: karte.name, status_vorher: vorher.status, status_nachher: karte.status, motif_relu: karte.motif, wartete_s: nach.wartete_s } };
+    }
+    if (!rk.ok) return { statut: "FAIL", lu: { vorher, refus_relu: karte.motif, retour: rk }, grund: `le refus est relu, mais le retour « ↩ » ne se clique pas (${rk.grund}) : la semence GR reste refusee` };
+    await warten(500);
+    const rf = await feldInKarte(page, { karteSel: ".kf-item", marke, feldSel: ".kf-lt-form textarea", wert: revGrund });
+    if (!rf.ok) return { statut: "FAIL", lu: { vorher, retour: rf }, grund: `le champ « Grund (Pflicht) » du retour ne s est pas ouvert : ${rf.grund}` };
+    await warten(400);
+    const wr = await toastWache(page);
+    const ro = await page.evaluate((teile) => {
+      const n = (x) => String(x || "").replace(/\s+/g, " ").trim();
+      const k = [...document.querySelectorAll(".kf-item")].find((c) => teile.every((t) => n(c.textContent).includes(t)));
+      const b = k && k.querySelector(".kf-lt-form .bst-ok");
+      if (!b) return { ok: false, grund: "bouton « ↩ Wieder öffnen » absent du formulaire" };
+      if (b.disabled) return { ok: false, grund: `bouton « ↩ Wieder öffnen » ferme : ${b.getAttribute("title") || "sans motif"}` };
+      b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
+      return { ok: true };
+    }, marke);
+    if (!ro.ok) return { statut: "FAIL", lu: { vorher, retour: ro }, grund: `retour de la semence GR : ${ro.grund}` };
+    // Une boite de la maison, si la porte en gagne une un jour : on y repond.
+    const rb = await bis(() => frageLesen(page), (x) => !!x, 3, 300);
+    if (rb.ok) {
+      const bb = await frageBeantworten(page, revGrund, { anker: "chefin-fuel-ablehnen · Entscheidung zurücknehmen" });
+      if (!bb.ok) return { statut: "FAIL", lu: { vorher, boite: bb.boite }, grund: `boite du retour : ${bb.grund}` };
+    }
+    const zurueck = await wirkungAbwarten(page, { marke: wr, lesen,
+      erfuellt: (l) => l.some((a) => gleiche(a) && istWort(a.status, "eingereicht") && !a.abgelehnt
+        && (a.revisionen || []).some((t) => t.includes(MARKE))) });
+    if (!zurueck.ok) {
+      return { statut: zurueck.refus ? "BLOCKED" : "FAIL",
+        lu: { vorher, refus_relu: karte.motif, danach: (zurueck.lu || []).filter(gleiche), toasts: zurueck.toasts, refus: zurueck.refus },
+        grund: `le refus de la semence GR est relu, mais son RETOUR ne se relit pas (pastille « eingereicht » et revision « ↩ » portant « ${MARKE} ») : ${wirkungWort(zurueck)}` };
+    }
+    const wieder = zurueck.lu.find((a) => gleiche(a) && istWort(a.status, "eingereicht"));
     return {
       statut: "PASS",
       lu: {
-        vorbedingung: vorbedingung.join(" ; ") || "aucune : l'Anfrage etait « eingereicht »",
-        rueckstand: `le refus « ${karte.name} · ${karte.stempel} » reste pose, son motif porte « ${MARKE} » — le tour suivant le RELIT au lieu d'en poser un second`,
+        vorbedingung: vorbedingung.join(" ; ") || "aucune : la semence GR etait « eingereicht »",
+        kette: "BE-KS1-GR",
+        refus_relu: karte.motif,
+        status_apres_refus: karte.status,
+        retour: { status: wieder && wieder.status, revision: wieder && (wieder.revisionen || []).find((t) => t.includes(MARKE)), wartete_s: zurueck.wartete_s },
+        rueckstand: `la semence « ${karte.name} · ${karte.stempel} » (chaine BE-KS1-GR) est revenue « eingereicht » : refus puis retour relus, deux lignes « ↩ » d historique sur la carte ; rien d autre ne reste`,
         anfrage: karte.name,
         schicht: karte.schicht,
         status_vorher: vorher.status,
-        status_nachher: karte.status,
+        status_nachher: wieder ? wieder.status : null,
         motif_relu: karte.motif,
         wartete_s: nach.wartete_s,
       },

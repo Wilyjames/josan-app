@@ -124,6 +124,13 @@
 // ============================================================
 import { warten, schreibungenAbwarten, zahl } from "../_vt2609-kampagne.mjs";
 import { naviZu } from "../_a9-navi.mjs";
+// 24.09.2026 — LEÇON B (gf-3.mjs, S49 « Monat wieder öffnen », l.2218-2260) :
+// le bouton « Öffnen » reste `disabled={busy || !grund.trim()}` tant que
+// l ECRITURE de la porte n a pas fini de repondre (magasin serialise par clef,
+// Verlauf, cloches — plusieurs minutes sous le balayage). `aufFaktWarten`
+// existe deja pour ce role exact (gf-3.mjs en depend deja) ; on en depend
+// aussi, sans le modifier ni en recopier une seconde version locale.
+import { aufFaktWarten } from "../rz-frei-f1-gemeinsam.mjs";
 
 // ------------------------------------------------------------
 //  LES OUTILS DE CE LOT (locaux expres : un lot ne modifie aucun fichier
@@ -599,7 +606,14 @@ const abschlussPanel = (page) => page.evaluate(() => {
     offen_gesamt: punkte.filter((p) => p.offen).length,
     offen_summe: punkte.reduce((s, p) => s + (p.zahl || 0), 0),
     schliessen_bereit: !!sec.querySelector(".kf-beleg-row button.btn-prim"),
-    schliessen_trotzdem: !!sec.querySelector(".kf-beleg-row button.btn-ghost"),
+    // 24.09.2026 — CONTRE-VERIFICATION : « Trotzdem schließen » ET « Öffnen »
+    // portent TOUS LES DEUX la classe `.btn-ghost` (MonatsAbschluss.jsx l.315
+    // et l.432, ce dernier avec `sm` en plus). Sur un mois CLOS dont le
+    // formulaire de reouverture est deja ouvert (second temps de la porte,
+    // `oeffnenOffen` vrai), ce selecteur retombait SUR LE BOUTON « Öffnen » et
+    // affirmait a tort qu une clôture forcee restait offerte. `:not(.sm)` est
+    // la SEULE difference de classe entre les deux boutons.
+    schliessen_trotzdem: !!sec.querySelector(".kf-beleg-row button.btn-ghost:not(.sm)"),
     oeffnen_link: !!sec.querySelector("button.linkbtn"),
     oeffnen_offen: !!sec.querySelector(".kf-beleg-row textarea.inp.ta"),
     foto,
@@ -617,7 +631,10 @@ const abschlussKlick = (page, wahl) => page.evaluate((w) => {
   });
   if (!sec) return false;
   const el = w === "bereit" ? sec.querySelector(".kf-beleg-row button.btn-prim")
-    : w === "trotzdem" ? sec.querySelector(".kf-beleg-row button.btn-ghost")
+    // Meme correction que `schliessen_trotzdem` ci-dessus : `.btn-ghost` seul
+    // clique aussi bien le bouton « Öffnen » (`.btn-ghost.sm`) des qu il est
+    // rendu dans la MEME `.kf-beleg-row` sur un mois clos.
+    : w === "trotzdem" ? sec.querySelector(".kf-beleg-row button.btn-ghost:not(.sm)")
     : w === "oeffnen-link" ? sec.querySelector("button.linkbtn")
     : w === "oeffnen-ok" ? sec.querySelector(".kf-beleg-row button.btn-ghost.sm")
     : null;
@@ -730,12 +747,25 @@ async function abschlussOeffnenSpielen(page, monat, grundText, anker = "lohn-abs
   if (!vorher || !vorher.geschlossen) {
     return { ok: false, schritte, grund: `le panneau de ${monat} n est pas ferme au moment de la reouverture (etat relu : ${vorher ? vorher.kopf_chip : "panneau absent"})` };
   }
-  if (!vorher.oeffnen_link) {
+  // 24.09.2026 — LEÇON gf-3 (S49, « la porte de reouverture est en DEUX
+  // temps, et le premier efface le second ») : `MonatsAbschluss.jsx` l.419-421
+  // ne rend le lien QUE tant que `oeffnenOffen` est faux ; des qu il est
+  // clique (l.422-434) le lien DISPARAIT et cede la place au formulaire du
+  // motif. Cet etat est de la memoire de COMPOSANT : il survit a une tentative
+  // de reouverture precedente qui a echoue APRES le clic (motif jamais
+  // accepte, bouton jamais allume). N accepter que `oeffnen_link` fait donc
+  // manquer EXACTEMENT le mois qu une ancre soeur a laisse au second temps —
+  // celui que cette fonction est censee reparer.
+  if (!vorher.oeffnen_link && !vorher.oeffnen_offen) {
     return { ok: false, schritte,
-      grund: `le mois clos ${monat} ne porte aucun lien « Monat wieder öffnen » (button.linkbtn) : darfSchliessen est faux pour ce compte (domaine « abschluss », MonatsAbschluss.jsx l.419-421)` };
+      grund: `le mois clos ${monat} ne porte NI le lien « Monat wieder öffnen » NI le formulaire de motif deja ouvert : darfSchliessen est faux pour ce compte (domaine « abschluss », MonatsAbschluss.jsx l.419-421)` };
   }
-  if (!(await abschlussKlick(page, "oeffnen-link"))) {
-    return { ok: false, schritte, grund: "le lien « Monat wieder öffnen » etait relu et n a pas pu etre clique" };
+  if (!vorher.oeffnen_offen) {
+    if (!(await abschlussKlick(page, "oeffnen-link"))) {
+      return { ok: false, schritte, grund: "le lien « Monat wieder öffnen » etait relu et n a pas pu etre clique" };
+    }
+  } else {
+    schritte.formulaire_deja_ouvert = "second temps laisse par une tentative precedente (le lien avait deja disparu) : on ne le recherche pas, on reprend au formulaire";
   }
   const feldDa = await abwarten(page, () => {
     const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
@@ -746,18 +776,51 @@ async function abschlussOeffnenSpielen(page, monat, grundText, anker = "lohn-abs
     const t = sec && sec.querySelector(".kf-beleg-row textarea.inp.ta");
     if (!t) return null;
     const b = sec.querySelector(".kf-beleg-row button.btn-ghost.sm");
-    return { da: true, ok_zu: !!(b && b.disabled) };
+    return { da: true, ok_zu: !!(b && b.disabled), texte: String(t.value || "") };
   }, null, 12);
-  if (!feldDa) return { ok: false, schritte, grund: "le lien « Monat wieder öffnen » a ete clique et aucun champ de motif (textarea.inp.ta) ne s est ouvert en 12 s" };
-  // LE MOTIF EST OBLIGATOIRE : le bouton doit etre FERME avant la frappe.
-  schritte.ohne_grund = { ok_zu: feldDa.ok_zu };
-  if (!(await abschlussGrundSchreiben(page, grundText))) {
+  if (!feldDa) return { ok: false, schritte, grund: "aucun champ de motif (textarea.inp.ta) ne s est monte en 12 s" };
+  // LE MOTIF EST OBLIGATOIRE : le bouton doit etre FERME avant la frappe (sauf
+  // si un texte du LOT y est deja, laisse par une tentative precedente).
+  schritte.ohne_grund = { ok_zu: feldDa.ok_zu, texte_deja_present: feldDa.texte || null };
+  if (!String(feldDa.texte || "").trim() && !(await abschlussGrundSchreiben(page, grundText))) {
     return { ok: false, schritte, grund: "le champ de motif etait relu et n a pas accepte de texte" };
   }
-  await warten(500);
+  // ============================================================
+  //  24.09.2026 — LEÇON B (gf-3.mjs, S49 « Monat wieder öffnen », commentaire
+  //  du 17.09 « CE GESTE A CASSE LE MONDE, ET IL LE REPARE », l.2218-2260).
+  //
+  //  CE QUI ETAIT MESURE (contre-verification du tour 4) : le bouton « Öffnen »
+  //  est `disabled={busy || !grund.trim()}` (MonatsAbschluss.jsx l.432) —
+  //  `busy` reste VRAI pendant TOUTE la duree de l ECRITURE en cours (la
+  //  clôture qui vient d etre posee, ou une reouverture precedente), pas
+  //  seulement le temps du clic. Une attente FIXE de 500 ms apres la frappe du
+  //  motif mesurait l ecran PENDANT qu il ecrivait encore : le bouton se lisait
+  //  ferme, la fonction rendait FAIL, et le mois restait clos — c est
+  //  exactement la faute que gf-3 a nommee « lecon B, mot pour mot ». Sous le
+  //  balayage (huit profils, un magasin serialise par clef, le Verlauf et les
+  //  cloches a la suite), une ecriture peut mettre plusieurs minutes.
+  //
+  //  ON ATTEND DONC QUE LE BOUTON S ALLUME, JUSQU A 240 s (regle absolue :
+  //  240 s par element), au lieu de deviner qu il l est apres un delai fixe.
+  // ============================================================
+  const allume = await aufFaktWarten(page, async (p) => p.evaluate(() => {
+    const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+    const sec = [...document.querySelectorAll("section.sec")].find((s) => {
+      const ic = n((s.querySelector(".sec-n") || {}).innerText);
+      return ic === "🔒" || ic === "📋";
+    });
+    const bt = sec && sec.querySelector(".kf-beleg-row button.btn-ghost.sm");
+    if (!bt) return null;
+    return bt.disabled ? null : { da: true, titel: bt.getAttribute("title") || "" };
+  }), 240, 1000);
+  schritte.allumage = { ok: allume.ok, sekunden: allume.sekunden };
+  if (!allume.ok) {
+    return { ok: false, schritte,
+      grund: `le bouton « Öffnen » est reste FERME ${allume.sekunden} s apres la frappe du motif : l ecriture n a pas fini de repondre (magasin serialise, sous le balayage) — ce n est pas un refus, le pupitre doit rejouer cette ancre` };
+  }
   const marke = await toastMarke(page);
   if (!(await abschlussKlick(page, "oeffnen-ok"))) {
-    return { ok: false, schritte, grund: "le bouton « Öffnen » est reste ferme alors que le motif venait d etre saisi" };
+    return { ok: false, schritte, grund: "le bouton « Öffnen » etait relu ALLUME et n a pourtant pas pu etre clique (course avec un rendu)" };
   }
   const boite = await frageBestaetigen(page, grundMarke(anker));
   schritte.frage = boite.boite;
@@ -782,12 +845,12 @@ async function abschlussOeffnenSpielen(page, monat, grundText, anker = "lohn-abs
       fns: [...sec.querySelectorAll(".sec-b .fns")].map((x) => n(x.innerText).slice(0, 220)),
       schliessen_wieder_da: !!sec.querySelector(".kf-beleg-row button"),
     };
-  }, null, 90, marke);
+  }, null, 150, marke);
   schritte.toasts = auf.toasts;
   if (!auf.ok) {
     return { ok: false, schritte, refus: auf.refus,
       grund: auf.refus ? `la porte a refuse la reouverture : « ${auf.refus.text} »`
-        : `le panneau de ${monat} porte toujours le cadenas 🔒 90 s apres « Öffnen » : le mois ne s est pas rouvert` };
+        : `le panneau de ${monat} porte toujours le cadenas 🔒 150 s apres « Öffnen » : le mois ne s est pas rouvert (etat INCONNU, pas « inchange »)` };
   }
   schritte.relu = auf.wert;
   // Le filet : « ↶ Stand vom … · Wiederherstellen: System-Health ». Il se
@@ -1019,21 +1082,17 @@ const ksKey = (z) => [z.name, z.monat || "", z.grund || "", (z.spuren || [])[0] 
  *  ouvrage plutot qu un fait du monde. Un module se charge une fois par
  *  lancement : cet etat ne survit pas au lauf, et c est voulu.
  *
- *  `geschlossen` est une LISTE, pas une case. Deux ancres peuvent fermer deux
- *  mois differents ; une case unique perdait le premier et laissait un mois de
- *  paie de la campagne CLOS — or un mois clos verrouille toute ecriture datee
- *  dedans, et toutes les ancres suivantes heurtaient une porte fermee en
- *  rendant des rouges qui ne parlaient pas d elles. On pousse a la clôture, on
- *  retire a la reouverture, et ce qui reste dans la liste est dit dans `grund`. */
-const zustand = { vorschuss: null, ksAbzug: null, geschlossen: [] };
-
-/** La liste des mois que CE lauf a fermes et n a pas encore rouverts. Ce qui y
- *  reste a la sortie d une ancre est ECRIT dans son `grund` : la recette ne
- *  promet pas que la maison finit dans l etat ou elle est entree, elle dit ce
- *  qu elle a laisse. */
-const nochZu = () => zustand.geschlossen.map((x) => `${x.monat} (${x.wie})`).join(", ");
-const zuMerken = (monat, wie, extra = {}) => { zustand.geschlossen.push({ monat, wie, ...extra }); };
-const zuVergessen = (monat) => { zustand.geschlossen = zustand.geschlossen.filter((x) => x.monat !== monat); };
+ *  24.09.2026 — LE CHAMP `geschlossen` (ET SES TROIS ACCESSEURS, `nochZu`,
+ *  `zuMerken`, `zuVergessen`) A ETE RETIRE D ICI. Il gardait la liste des
+ *  mois que CE lauf avait fermes pour les rouvrir ensuite dans la MEME
+ *  execution — or aucune ancre de ce module ne ferme plus de mois pour de
+ *  vrai (voir l en-tete de `lohn-abschluss-schliessen` : fermer un mois
+ *  archive « endgueltig » le livre de chaque Abteilung, ce qu aucune
+ *  reouverture ne defait). Le meme sort que chez le lot gf, et pour la meme
+ *  raison (gf-3.mjs, « abschlussSchliessenAusfuehren A ETE RETIREE DE CE
+ *  FICHIER ») : un outil d ecriture dormant dans une recette que le
+ *  conducteur rejoue finit par etre rebranche — on ne le garde pas. */
+const zustand = { vorschuss: null, ksAbzug: null };
 
 // ------------------------------------------------------------
 
@@ -1923,27 +1982,57 @@ export const GESTE = {
   // ============================================================
   //  S76 · Monatsabschluss › fermer le mois (photo).
   //
-  //  CETTE ANCRE EXIGE UN MOIS PRET. Les deux boutons s excluent (④) : tant
-  //  que `pruefung.bereit` est faux, l ecran n offre QUE « Trotzdem
-  //  schließen », qui est l ancre suivante. Le lot balaie donc la barre des
-  //  mois, lit le panneau de chacun, et ne ferme que celui qui est pret.
-  //  S il n y en a aucun, il rend BLOCKED en NOMMANT, mois par mois, les
-  //  points restes ouverts — ce sont eux la precondition, et ils
-  //  appartiennent a d autres ecrans (Bestätigungen, Cockpit Ist-Zeiten,
-  //  Kraftstoff, Leistungsnachweise, Kosten-Zuordnung).
+  //  24.09.2026 — CONTRE-VERIFICATION DU TOUR 4 : CETTE ANCRE NE FERME PLUS
+  //  AUCUN MOIS POUR DE VRAI, ET C EST TRANCHE.
   //
-  //  LA PREUVE : le pictogramme de la section passe de 📋 a 🔒, la puce de
-  //  l en-tete porte le nom de qui a ferme, et la PHOTO paraît (Mitarbeiter,
-  //  Netto-Stunden, Brutto, Auszahlung) — c est elle que la fiche nomme.
+  //  CE QUI S EST PASSE AU TOUR 4. Cette ancre a ferme 2026-10 (le mois de
+  //  l HORLOGE), sa propre reouverture a echoue — la recette mesurait le
+  //  bouton « Öffnen » 500 ms apres la frappe du motif, alors qu il reste
+  //  `disabled={busy}` pendant TOUTE la duree de l ECRITURE de la clôture qui
+  //  venait d avoir lieu (magasin serialise par clef, sous le balayage) —, et
+  //  le mois est RESTE CLOS pour le reste du lauf : material a joue derriere
+  //  ce verrou. `abschlussOeffnenSpielen` attend desormais que le bouton
+  //  s ALLUME (jusqu a 240 s) au lieu de deviner un delai fixe — mais une
+  //  seconde faute, plus grave, restait entiere, et elle n est pas affaire de
+  //  delai :
   //
-  //  ELLE ROUVRE LE MOIS ELLE-MEME, AVANT DE RENDRE SON VERDICT. Elle le
-  //  confiait a `lohn-abschluss-oeffnen`, qui pouvait ne pas etre jouee, ou
-  //  rouvrir un AUTRE mois : un mois de paie ouvert avant le lauf restait
-  //  alors CLOS — or un mois clos verrouille TOUTE ecriture datee dedans (Ist,
-  //  Vorschuss-Abzug, couts Lohn), et toutes les ancres suivantes heurtaient
-  //  une porte fermee en rendant des rouges qui ne parlaient pas d elles.
-  //  Depuis la revue du 17.09, toute sortie posterieure a la clôture passe par
-  //  `fertig()`, qui tente d abord la reouverture et le dit dans `grund`.
+  //  FERMER UN MOIS N EST PAS REVERSIBLE, MEME QUAND LA REOUVERTURE REUSSIT.
+  //  `abschluss/repository.js#schliessen` appelle TOUJOURS
+  //  `dokumentationRepository.monatArchivieren({ monat, akteur, drole })` :
+  //  la clôture produit et archive « endgueltig » le livre du mois de CHAQUE
+  //  Abteilung, avec un numero et une version au registre, et sonne deux
+  //  cloches deterministes (`dispo:chefin`, `dispo:lohn`). `oeffnen`
+  //  (repository.js l.302-391) NE DESARCHIVE RIEN : il pose un point de
+  //  restauration, GARDE la photo, et ramene le seul STATUT a « offen » — la
+  //  Dokumentation, elle, reste archivee. Fermer PUIS rouvrir n est donc pas
+  //  un retour a l etat trouve : c est une ecriture NEUVE et irreversible sur
+  //  un objet de la CAMPAGNE (2026-10 est le mois de l HORLOGE, ecrit par la
+  //  campagne jusqu au 07.10) — exactement ce que la regle absolue interdit.
+  //  Le lot gf a tranche la MEME question le 23.09 pour
+  //  `chefin-monat-schliessen` (gf-3.mjs, chercher « ON NE ROUVRE JAMAIS UN
+  //  MOIS CLOS DU MONDE ») : deux mesures pour la meme question dans deux
+  //  lots seraient une de trop.
+  //
+  //  CE QUE CETTE ANCRE FAIT DESORMAIS. Elle MESURE toujours la barre des
+  //  mois et dit, mois par mois, lequel serait « bereit » — c est la fiche du
+  //  document. Mais elle NE CLIQUE PLUS « 🔒 Monat schließen », meme quand un
+  //  mois pret existe : (a) CE QUE LE « REFAIRE » ECRIRAIT DE NEUF, c est cet
+  //  archivage irreversible et les deux cloches ; (b) PRECONDITION QUI
+  //  RENDRAIT LE GESTE JOUABLE : un mois marque par CE lot dans un texte
+  //  VISIBLE de l ecran — elle n est pas atteignable, la boite de clôture ne
+  //  demande QUE le mot « SCHLIESSEN » (`wort: "SCHLIESSEN"`,
+  //  MonatsAbschluss.jsx l.171-186), aucun motif, et la clôture n ecrit donc
+  //  NULLE PART le nom du lot qui l a posee ; (c) QUI POSERAIT CETTE
+  //  PRECONDITION : personne aujourd hui — il faudrait que la clôture accepte
+  //  un motif (comme la reouverture l exige deja), ou qu un mois de rebut,
+  //  sans consequence sur la campagne, soit designe. La decision appartient a
+  //  Wilfrid (docs/AUTOPILOT/VT2609/BE-BEFUNDE/offene-anker.json).
+  //
+  //  ET SI LE MOIS DE L HORLOGE EST TROUVE DEJA CLOS (une cloture posee par
+  //  une recette — la campagne, elle, n arrete jamais le mois courant), cette
+  //  ancre le REPARE : elle le rouvre (ce geste-la ne detruit rien : il ajoute
+  //  un point de restauration et garde la photo), SANS s en attribuer un
+  //  PASS — reparer n est pas prouver la fonction « fermer ».
   // ============================================================
   "lohn-abschluss-schliessen": async (page, o) => {
     const nav = await zumLohn(page, o);
@@ -1957,120 +2046,74 @@ export const GESTE = {
     if (!monate.length) {
       return { statut: "BLOCKED", lu, grund: "la barre des mois (.mp) du Lohn-Monat ne rend aucun mois : l ecran n offre pas de clôture" };
     }
-    const kandidaten = monate.filter((m) => m.panel && !m.panel.geschlossen && m.panel.bereit);
-    const ziel = kandidaten.find((m) => m.monat === ZIEL_MONAT) || kandidaten[0] || null;
-    if (!ziel) {
-      const offen = monate.filter((m) => m.panel && !m.panel.geschlossen);
-      return { statut: "BLOCKED", lu,
-        grund: "aucun mois ouvert n est PRET : l ecran n offre nulle part « 🔒 Monat schließen » (.kf-beleg-row button.btn-prim). "
-          + (offen.length
-            ? offen.map((m) => `${m.monat} : ${m.panel.offen_gesamt} point(s) ouvert(s) [${m.panel.offene_punkte.join(", ")}]`
-              + `${m.panel.trotzdem ? " — seul « Trotzdem schließen » est offert (ancre lohn-abschluss-erzwungen)" : ""}`).join(" · ")
-            : "aucun mois ouvert dans la barre : " + monate.map((m) => `${m.monat}=${m.panel ? (m.panel.geschlossen ? "geschlossen" : "offen") : "sans panneau"}`).join(", "))
-          + ". Les points ouverts se traitent hors du Lohn (Bestätigungen, Cockpit Ist-Zeiten, Kraftstoff, Leistungsnachweise, Kosten-Zuordnung) : le pupitre fabrique la precondition." };
-    }
 
-    const gestellt = await monatStellen(page, ziel.monat);
-    lu.monat = ziel.monat;
-    lu.monat_gestellt = gestellt;
-    if (!gestellt.ok) return { statut: "FAIL", lu, grund: `le mois ${ziel.monat} a ete lu au balayage et n a pas pu etre rappele : ${gestellt.grund}` };
-    const vorher = await abschlussPanel(page);
-    lu.vorher = vorher;
-    if (!vorher || !vorher.schliessen_bereit) {
-      return { statut: "BLOCKED", lu,
-        grund: `le panneau MONATSABSCHLUSS de ${ziel.monat} n offre plus « 🔒 Monat schließen » au moment du geste (etat relu : ${vorher ? vorher.kopf_chip : "panneau absent"})` };
-    }
-
-    const marke = await toastMarke(page);
-    if (!(await abschlussKlick(page, "bereit"))) {
-      return { statut: "FAIL", lu, grund: "le bouton « 🔒 Monat schließen » etait relu et n a pas pu etre clique" };
-    }
-    const boite = await frageBestaetigen(page, grundMarke("lohn-abschluss-schliessen"));
-    lu.frage = boite.boite;
-    lu.frage_felder = boite.felder;
-    if (!boite.boite) {
-      return { statut: "FAIL", lu,
-        grund: "fermer un mois de paie n a ouvert AUCUNE boite frage() : le mot « SCHLIESSEN » n est plus demande (MonatsAbschluss.jsx l.171-186)" };
-    }
-    if (!(boite.boite.bloecke || []).some((b) => b.wort)) {
-      lu.frage_warnung = "la boite s est ouverte SANS champ de mot a taper : `wort: \"SCHLIESSEN\"` a disparu de la question";
-    }
-    if (!boite.valide) return { statut: "FAIL", lu, grund: `la boite de clôture n a pas pu etre confirmee : ${boite.grund}` };
-
-    const zu = await abwartenOderRefus(page, () => {
-      const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-      const sec = [...document.querySelectorAll("section.sec")].find((s) => {
-        const ic = n((s.querySelector(".sec-n") || {}).innerText);
-        return ic === "🔒" || ic === "📋";
-      });
-      if (!sec || n((sec.querySelector(".sec-n") || {}).innerText) !== "🔒") return null;
-      return {
-        kopf_chip: n((sec.querySelector(".sec-h .wchip") || {}).innerText),
-        foto: [...sec.querySelectorAll(".kf-lt-betraege .kf-lt-b")].map((b) => n(b.innerText)),
-        oeffnen_link: !!sec.querySelector("button.linkbtn"),
-        fns: [...sec.querySelectorAll(".sec-b .fns")].map((x) => n(x.innerText).slice(0, 200)),
-      };
-    }, null, 60, marke);
-    lu.toasts = zu.toasts;
-    if (!zu.ok) {
-      lu.nachher = await abschlussPanel(page);
-      return { statut: zu.refus ? "BLOCKED" : "FAIL", lu,
-        grund: zu.refus ? `la porte a refuse la clôture : « ${zu.refus.text} »`
-          : `le panneau de ${ziel.monat} ne porte pas le cadenas 🔒 60 s apres la confirmation : le mois ne s est pas ferme` };
-    }
-    // LE MOIS EST CLOS PAR CETTE RECETTE : on l inscrit, et toute sortie passe
-    // desormais par `fertig()`, qui le rouvre avant de rendre le verdict.
-    zuMerken(ziel.monat, "bereit");
-    lu.relu = zu.wert;
-    await schreibungenAbwarten(page, 30);
-
-    const fertig = async (statut, grund) => {
-      const auf = await abschlussOeffnenSpielen(page, ziel.monat,
-        `${GRUND} — Monat ${ziel.monat} nach dem Funktionsnachweis wieder geöffnet`,
-        "lohn-abschluss-schliessen · Rückbau");
-      lu.wieder_geoeffnet = auf;
-      if (auf.ok) {
-        zuVergessen(ziel.monat);
-        return { statut, lu, grund };
+    // ---------- 0. LA REPARATION D ABORD : le mois de l HORLOGE trouve clos. ----------
+    // Meme geste, meme raison que chez `lohn-abschluss-erzwungen` : les deux
+    // savent reparer pour que le monde soit rendu meme si le conducteur ne
+    // joue qu une des deux ancres.
+    const horloge = monate.find((m) => m.monat === ZIEL_MONAT);
+    if (horloge && horloge.panel && horloge.panel.geschlossen) {
+      const gestelltR = await monatStellen(page, ZIEL_MONAT);
+      lu.reparatur_monat_gestellt = gestelltR;
+      if (gestelltR.ok) {
+        const auf = await abschlussOeffnenSpielen(page, ZIEL_MONAT,
+          `${GRUND} — Monat ${ZIEL_MONAT} war geschlossen vorgefunden (nicht von dieser Funktion) und wird repariert, die Kampagne schreibt noch hinein`,
+          "lohn-abschluss-schliessen · Reparatur");
+        lu.reparatur = { versucht: true, ok: auf.ok, grund: auf.ok ? null : auf.grund, schritte: auf.schritte };
+      } else {
+        lu.reparatur = { versucht: false, grund: `le mois ${ZIEL_MONAT} a ete lu clos au balayage et n a pas pu etre rappele a l ecran : ${gestelltR.grund}` };
       }
-      return { statut: statut === "PASS" ? "FAIL" : statut, lu,
-        grund: `${grund ? grund + " — " : ""}ATTENTION : le mois de paie ${ziel.monat} a ete ferme par cette recette et RESTE CLOS`
-          + ` (${auf.grund}). Un mois clos verrouille toute ecriture datee dedans : le pupitre doit le rouvrir a la main`
-          + ` (Lohn-Monat › panneau MONATSABSCHLUSS › « Monat wieder öffnen »). Mois encore fermes par ce lauf : ${nochZu() || "—"}.` };
-    };
-
-    if (!zu.wert.foto.length) {
-      return fertig("FAIL", `le mois ${ziel.monat} est ferme et le panneau ne rend AUCUNE photo (.kf-lt-betraege .kf-lt-b) : la clôture n a rien fige, c est exactement ce que la fiche interdit`);
     }
-    return fertig("PASS", "");
+
+    const kandidaten = monate.filter((m) => m.panel && !m.panel.geschlossen && m.panel.bereit);
+    if (kandidaten.length) {
+      return { statut: "BLOCKED", lu,
+        grund: `${kandidaten.length} mois offre(nt) « 🔒 Monat schließen » (${kandidaten.map((m) => m.monat).join(", ")}), ET AUCUN N EST TOUCHE. `
+          + "(a) CE QUE LE « REFAIRE » ECRIRAIT DE NEUF : `abschluss/repository.js#schliessen` archive « endgueltig » le livre du mois de CHAQUE Abteilung (`dokumentationRepository.monatArchivieren`) et sonne deux cloches (`dispo:chefin`, `dispo:lohn`) ; `oeffnen` ne desarchive rien. Fermer PUIS rouvrir n est donc pas un retour, c est une ecriture NEUVE et irreversible sur un objet de la CAMPAGNE. "
+          + "(b) PRECONDITION QUI RENDRAIT LE GESTE JOUABLE : un mois marque par ce lot dans un texte VISIBLE — elle n est pas atteignable, la boite de clôture ne demande que le mot « SCHLIESSEN » (MonatsAbschluss.jsx l.171-186), aucun motif, la clôture n ecrit donc NULLE PART le nom du lot. "
+          + "(c) QUI POSERAIT CETTE PRECONDITION : personne aujourd hui — decision de Wilfrid (docs/AUTOPILOT/VT2609/BE-BEFUNDE/offene-anker.json). RIEN N A ETE FERME PAR CETTE EXECUTION." };
+    }
+    const offen = monate.filter((m) => m.panel && !m.panel.geschlossen);
+    return { statut: "BLOCKED", lu,
+      grund: "aucun mois ouvert n est PRET : l ecran n offre nulle part « 🔒 Monat schließen » (.kf-beleg-row button.btn-prim). "
+        + (offen.length
+          ? offen.map((m) => `${m.monat} : ${m.panel.offen_gesamt} point(s) ouvert(s) [${m.panel.offene_punkte.join(", ")}]`
+            + `${m.panel.trotzdem ? " — seul « Trotzdem schließen » est offert (ancre lohn-abschluss-erzwungen, meme politique de non-clôture)" : ""}`).join(" · ")
+          : "aucun mois ouvert dans la barre : " + monate.map((m) => `${m.monat}=${m.panel ? (m.panel.geschlossen ? "geschlossen" : "offen") : "sans panneau"}`).join(", "))
+        + ". Les points ouverts se traitent hors du Lohn (Bestätigungen, Cockpit Ist-Zeiten, Kraftstoff, Leistungsnachweise, Kosten-Zuordnung) : le pupitre fabrique la precondition. "
+        + "ET MEME UN MOIS PRET NE SERAIT PAS FERME PAR CETTE ANCRE : voir le motif rendu quand un mois « bereit » existe (archivage « endgueltig » de la Dokumentation, irreversible)." };
   },
 
   // ============================================================
   //  S77 · Monatsabschluss › fermer malgré des points ouverts.
   //
-  //  Le pendant exact de l ancre precedente : le bouton « 🔒 Trotzdem
-  //  schließen » (`button.btn-ghost` du meme `.kf-beleg-row`) n existe que
-  //  quand `pruefung.bereit` est faux. La fiche nomme DEUX faits a relire :
-  //  le compte de points nomme dans le DETAIL de la question, et
-  //  l avertissement ambre du mois clos, « Beim Schließen waren noch N
-  //  Punkte offen » (MonatsAbschluss.jsx l.383-387).
+  //  24.09.2026 — MEME POLITIQUE QUE `lohn-abschluss-schliessen`, ET POUR LA
+  //  MEME RAISON (chercher « CONTRE-VERIFICATION DU TOUR 4 » juste au-dessus
+  //  dans ce fichier) : forcer la clôture d un mois qui porte encore des
+  //  points ouverts est EXACTEMENT le geste qui a laisse 2026-10 clos au
+  //  tour 4, et l archivage « endgueltig » de la Dokumentation de chaque
+  //  Abteilung qu il declenche (`dokumentationRepository.monatArchivieren`,
+  //  abschluss/repository.js#schliessen) n est pas plus reversible ici qu au
+  //  geste voisin — au contraire : « 🔒 Trotzdem schließen » existe
+  //  PRECISEMENT pour les mois qui portent encore des points ouverts, donc le
+  //  plus souvent pour le mois de l HORLOGE lui-meme.
   //
-  //  LE NOMBRE N EST PAS RECALCULE PAR LA SONDE — C EST LE MEME DES DEUX
-  //  COTES, ET C EST EXACTEMENT CE QUE LA FICHE AFFIRME. L ancienne version
-  //  comptait les PASTILLES ambre et cherchait ce compte dans l avertissement ;
-  //  or `p.offen` est un NOMBRE (abschluss/logic.js : `offenGesamt =
-  //  punkte.reduce((s,p) => s + (+p.offen||0), 0)`) et l ecran ecrit
-  //  `ab.schnappschuss.offenBeimSchliessen`, c est-a-dire ce total-la. Trois
-  //  points ouverts a 4, 7 et 12 cas donnaient 3 cote recette et 23 cote
-  //  ecran : `\b3\b` ne mordait pas sur « waren noch 23 Punkte offen » et
-  //  l ancre rendait FAIL — sur un mois DEJA FERME. On prend donc le nombre LA
-  //  OU L APPLICATION LE POSE : dans le detail de sa propre question, et on
-  //  exige que l avertissement du mois clos porte LE MEME. Le compte des
-  //  pastilles et la somme des points sont conserves comme MESURES, jamais
-  //  comme verdict.
+  //  CETTE ANCRE MESURE TOUJOURS ce que l ecran offre — le mois « trotzdem »,
+  //  le compte de points ouverts que sa propre question va nommer, c est la
+  //  fiche du document — mais elle NE CLIQUE PLUS « 🔒 Trotzdem schließen » :
+  //  (a) CE QUE LE « REFAIRE » ECRIRAIT DE NEUF : le meme archivage
+  //  irreversible que l ancre voisine, PLUS le drapeau `erzwungen: true` et
+  //  la note « ⚠ Beim Schließen waren noch N Punkte offen » qu aucune
+  //  reouverture n efface de la photo gardee (repository.js l.302-391,
+  //  « La photo RESTE ») ; (b) PRECONDITION : un mois marque par ce lot dans
+  //  un texte VISIBLE — meme constat que l ancre voisine, la boite ne
+  //  demande que le mot « SCHLIESSEN », aucun motif ; (c) DECISION : Wilfrid
+  //  (docs/AUTOPILOT/VT2609/BE-BEFUNDE/offene-anker.json).
   //
-  //  ELLE ROUVRE LE MOIS ELLE-MEME. Elle le confiait a l ancre suivante, qui
-  //  peut ne pas etre jouee : sur un FAIL, le mois restait clos pour de bon.
+  //  ET SI LE MOIS DE L HORLOGE EST TROUVE DEJA CLOS, elle le REPARE (le
+  //  rouvre) sans s en attribuer de PASS — meme geste, meme raison que chez
+  //  l ancre voisine ; les deux savent le faire pour que le monde soit rendu
+  //  meme si le conducteur ne joue qu une des deux dans un `--anker` reduit.
   // ============================================================
   "lohn-abschluss-erzwungen": async (page, o) => {
     const nav = await zumLohn(page, o);
@@ -2081,148 +2124,89 @@ export const GESTE = {
 
     const monate = await monateScannen(page);
     const lu = { nav: nav.wie, onglet: seg.titel, monate };
-    const kandidaten = monate.filter((m) => m.panel && !m.panel.geschlossen && m.panel.trotzdem && m.panel.offen_gesamt > 0);
-    const ziel = kandidaten.find((m) => m.monat === ZIEL_MONAT) || kandidaten[0] || null;
-    if (!ziel) {
-      return { statut: "BLOCKED", lu,
-        grund: "aucun mois ouvert ne porte de point reste ouvert : l ecran n offre nulle part « 🔒 Trotzdem schließen » (.kf-beleg-row button.btn-ghost). "
-          + monate.map((m) => `${m.monat}=${m.panel ? (m.panel.geschlossen ? "geschlossen" : `offen, puce « ${m.panel.kopf_chip} », ${m.panel.offen_gesamt} pastille(s) ambre${m.panel.bereit ? ", PRET (ancre lohn-abschluss-schliessen)" : ""}`) : `sans panneau (${(m.ohne_panel || {}).grund || "non rendu"})`}`).join(" · ") };
-    }
 
-    const gestellt = await monatStellen(page, ziel.monat);
-    lu.monat = ziel.monat;
-    lu.monat_gestellt = gestellt;
-    if (!gestellt.ok) return { statut: "FAIL", lu, grund: `le mois ${ziel.monat} a ete lu au balayage et n a pas pu etre rappele : ${gestellt.grund}` };
-    const vorher = await abschlussPanel(page);
-    lu.vorher = vorher;
-    lu.offene_punkte = vorher ? vorher.punkte.filter((p) => p.offen).map((p) => p.label) : [];
-    if (!vorher || !vorher.schliessen_trotzdem) {
-      return { statut: "BLOCKED", lu,
-        grund: `le panneau MONATSABSCHLUSS de ${ziel.monat} n offre plus « 🔒 Trotzdem schließen » au moment du geste (etat relu : ${vorher ? vorher.kopf_chip : "panneau absent"})` };
-    }
-
-    const marke = await toastMarke(page);
-    if (!(await abschlussKlick(page, "trotzdem"))) {
-      return { statut: "FAIL", lu, grund: "le bouton « 🔒 Trotzdem schließen » etait relu et n a pas pu etre clique" };
-    }
-    const boite = await frageBestaetigen(page, grundMarke("lohn-abschluss-erzwungen"));
-    lu.frage = boite.boite;
-    lu.frage_felder = boite.felder;
-    if (!boite.boite) {
-      return { statut: "FAIL", lu,
-        grund: "fermer malgre des points ouverts n a ouvert AUCUNE boite frage() : le choix n est plus fait les yeux ouverts (MonatsAbschluss.jsx l.171-186)" };
-    }
-    // LE COMPTE VIENT DE L APPLICATION. Le detail de la question porte
-    // `${tt("Es sind noch")} ${pruefung.offenGesamt} ${tt("Punkte offen — …")}`
-    // (MonatsAbschluss.jsx l.176-182) et c est le SEUL nombre du detail : les
-    // deux autres lignes n en portent aucun.
-    const ziffern = String((boite.boite && boite.boite.details) || "").match(/\d+/g) || [];
-    const eindeutig = [...new Set(ziffern)];
-    const anzahl = eindeutig.length === 1 ? eindeutig[0] : null;
-    lu.punkte_messung = {
-      frage_ziffern: ziffern,
-      app_zahl: anzahl,
-      kopf_chip_vorher: vorher.kopf_chip,
-      kopf_zahl_vorher: vorher.offen_app,
-      pastillen_ambre: vorher.offen_gesamt,
-      summe_der_punkte: vorher.offen_summe,
-      hinweis: "le verdict ne porte QUE sur `app_zahl` — les pastilles et la somme sont des mesures, pas des references",
-    };
-    lu.frage_nennt_punkte = anzahl != null;
-    if (!boite.valide) return { statut: "FAIL", lu, grund: `la boite « Trotzdem schließen » n a pas pu etre confirmee : ${boite.grund}` };
-
-    const zu = await abwartenOderRefus(page, () => {
-      const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-      const sec = [...document.querySelectorAll("section.sec")].find((s) => {
-        const ic = n((s.querySelector(".sec-n") || {}).innerText);
-        return ic === "🔒" || ic === "📋";
-      });
-      if (!sec || n((sec.querySelector(".sec-n") || {}).innerText) !== "🔒") return null;
-      return {
-        kopf_chip: n((sec.querySelector(".sec-h .wchip") || {}).innerText),
-        foto: [...sec.querySelectorAll(".kf-lt-betraege .kf-lt-b")].map((b) => n(b.innerText)),
-        hinweise: [...sec.querySelectorAll(".sec-b .hint")].map((h) => n(h.innerText).slice(0, 220)),
-        oeffnen_link: !!sec.querySelector("button.linkbtn"),
-      };
-    }, null, 60, marke);
-    lu.toasts = zu.toasts;
-    if (!zu.ok) {
-      lu.nachher = await abschlussPanel(page);
-      return { statut: zu.refus ? "BLOCKED" : "FAIL", lu,
-        grund: zu.refus ? `la porte a refuse la clôture forcee : « ${zu.refus.text} »`
-          : `le panneau de ${ziel.monat} ne porte pas le cadenas 🔒 60 s apres la confirmation` };
-    }
-    zuMerken(ziel.monat, "erzwungen", { offen: anzahl });
-    lu.relu = zu.wert;
-    await schreibungenAbwarten(page, 30);
-
-    const fertig = async (statut, grund) => {
-      const auf = await abschlussOeffnenSpielen(page, ziel.monat,
-        `${GRUND} — Monat ${ziel.monat} nach dem Nachweis der erzwungenen Schließung wieder geöffnet`,
-        "lohn-abschluss-erzwungen · Rückbau");
-      lu.wieder_geoeffnet = auf;
-      if (auf.ok) {
-        zuVergessen(ziel.monat);
-        return { statut, lu, grund };
+    // ---------- 0. LA REPARATION D ABORD : le mois de l HORLOGE trouve clos. ----------
+    const horloge = monate.find((m) => m.monat === ZIEL_MONAT);
+    if (horloge && horloge.panel && horloge.panel.geschlossen) {
+      const gestelltR = await monatStellen(page, ZIEL_MONAT);
+      lu.reparatur_monat_gestellt = gestelltR;
+      if (gestelltR.ok) {
+        const auf = await abschlussOeffnenSpielen(page, ZIEL_MONAT,
+          `${GRUND} — Monat ${ZIEL_MONAT} war geschlossen vorgefunden (nicht von dieser Funktion) und wird repariert, die Kampagne schreibt noch hinein`,
+          "lohn-abschluss-erzwungen · Reparatur");
+        lu.reparatur = { versucht: true, ok: auf.ok, grund: auf.ok ? null : auf.grund, schritte: auf.schritte };
+      } else {
+        lu.reparatur = { versucht: false, grund: `le mois ${ZIEL_MONAT} a ete lu clos au balayage et n a pas pu etre rappele a l ecran : ${gestelltR.grund}` };
       }
-      return { statut: statut === "PASS" ? "FAIL" : statut, lu,
-        grund: `${grund ? grund + " — " : ""}ATTENTION : le mois de paie ${ziel.monat} a ete ferme par cette recette et RESTE CLOS`
-          + ` (${auf.grund}). Le pupitre doit le rouvrir a la main. Mois encore fermes par ce lauf : ${nochZu() || "—"}.` };
-    };
+    }
 
-    // L AVERTISSEMENT AMBRE EST LE FAIT PROPRE DE CETTE ANCRE : il dit que la
-    // clôture a ete FORCEE, et avec combien de points ouverts (l.383-387). On
-    // ecarte les deux avertissements d ECART (n°240), qui portent « → » entre
-    // deux montants et ne parlent pas de points ouverts.
-    const kandidatenHinweise = (zu.wert.hinweise || []).filter((h) => h.includes("⚠") && !h.includes("→"));
-    lu.erzwungen_kandidaten = kandidatenHinweise;
-    if (!kandidatenHinweise.length) {
-      return fertig("FAIL", `le mois ${ziel.monat} est ferme et le panneau ne porte AUCUN avertissement « ⚠ Beim Schließen waren noch N Punkte offen » :`
-        + ` la clôture forcee ne se distingue plus d une clôture normale (MonatsAbschluss.jsx l.383-387). Lu : ${JSON.stringify((zu.wert.hinweise || []).slice(0, 3))}`);
+    const kandidaten = monate.filter((m) => m.panel && !m.panel.geschlossen && m.panel.trotzdem && m.panel.offen_gesamt > 0);
+    if (kandidaten.length) {
+      return { statut: "BLOCKED", lu,
+        grund: `${kandidaten.length} mois offre(nt) « 🔒 Trotzdem schließen » (${kandidaten.map((m) => `${m.monat} : ${m.panel.offen_gesamt} point(s) ouvert(s) [${m.panel.offene_punkte.join(", ")}]`).join(" · ")}), ET AUCUN N EST TOUCHE. `
+          + "(a) CE QUE LE « REFAIRE » ECRIRAIT DE NEUF : `abschluss/repository.js#schliessen` archive « endgueltig » le livre du mois de CHAQUE Abteilung (`dokumentationRepository.monatArchivieren`), pose `erzwungen: true` et la note « ⚠ Beim Schließen waren noch N Punkte offen », et sonne deux cloches — `oeffnen` ne desarchive rien, ne retire pas la note de la photo gardee, et remet seulement le statut a « offen ». "
+          + "(b) PRECONDITION QUI RENDRAIT LE GESTE JOUABLE : un mois marque par ce lot dans un texte VISIBLE — la boite « Trotzdem schließen » ne demande que le mot « SCHLIESSEN » (MonatsAbschluss.jsx l.171-186), aucun motif. "
+          + "(c) QUI POSERAIT CETTE PRECONDITION : personne aujourd hui — decision de Wilfrid (docs/AUTOPILOT/VT2609/BE-BEFUNDE/offene-anker.json). RIEN N A ETE FERME PAR CETTE EXECUTION." };
     }
-    const warnung = kandidatenHinweise[0];
-    lu.erzwungen_hinweis = warnung;
-    if (anzahl == null) {
-      // L application n a pas nomme son compte dans la question : on ne
-      // fabrique pas un nombre a sa place, on le dit.
-      return fertig("FAIL", `la question « Trotzdem schließen » n a pas nomme UN compte de points ouverts dans son detail`
-        + ` (ziffres lues : ${JSON.stringify(ziffern)}) : la fiche exige « Es sind noch N Punkte offen » (MonatsAbschluss.jsx l.176-182).`
-        + ` Avertissement relu sur le mois clos : « ${warnung} ».`);
-    }
-    if (!new RegExp(`(^|\\D)${anzahl}(\\D|$)`).test(warnung)) {
-      return fertig("FAIL", `la question annoncait ${anzahl} point(s) ouvert(s) et l avertissement du mois clos ne porte pas ce nombre :`
-        + ` « ${warnung} ». Le compte fige (ab.schnappschuss.offenBeimSchliessen) ne correspond pas a celui qui a ete montre avant le clic.`);
-    }
-    lu.punkte_stimmen = `la question et l avertissement portent le meme compte : ${anzahl}`;
-    return fertig("PASS", "");
+    return { statut: "BLOCKED", lu,
+      grund: "aucun mois ouvert ne porte de point reste ouvert : l ecran n offre nulle part « 🔒 Trotzdem schließen » (.kf-beleg-row button.btn-ghost:not(.sm)). "
+        + monate.map((m) => `${m.monat}=${m.panel ? (m.panel.geschlossen ? "geschlossen" : `offen, puce « ${m.panel.kopf_chip} », ${m.panel.offen_gesamt} pastille(s) ambre${m.panel.bereit ? ", PRET (ancre lohn-abschluss-schliessen, meme politique de non-clôture)" : ""}`) : `sans panneau (${(m.ohne_panel || {}).grund || "non rendu"})`}`).join(" · ")
+        + ". ET MEME UN MOIS « TROTZDEM » NE SERAIT PAS FERME PAR CETTE ANCRE : voir le motif rendu quand un tel mois existe (archivage « endgueltig » de la Dokumentation, irreversible)." };
   },
 
   // ============================================================
   //  S77 · Monatsabschluss › rouvrir le mois (motif, point de restauration).
   //
-  //  ELLE NE ROUVRE JAMAIS UN MOIS TROUVE CLOS. L ancienne version visait,
-  //  a defaut du mois que le lauf avait ferme, « octobre s il est clos », puis
-  //  « n importe quel mois clos sauf septembre ». Le seul garde etait un motif
-  //  litteral : tout mois arrete par le Drehbuch ou par un lauf precedent
-  //  etait rouvert. Or `abschlussRepository.oeffnen` efface
-  //  `geschlossenVon/Am/erzwungen` et REND LE MOIS ECRIVABLE : les heures et
-  //  les taux de quinze hommes redevenaient modifiables, et rien ne refermait
-  //  derriere. Ordre du 13.09 : on ne defait pas un fait TROUVE dans le monde.
+  //  24.09.2026 — REVISION APRES CONTRE-VERIFICATION DU TOUR 4. Deux fautes
+  //  vivaient ici, et les deux sont corrigees.
   //
-  //  ELLE FABRIQUE DONC SA PROPRE PRECONDITION, EN FERMANT ELLE-MEME UN MOIS
-  //  OUVERT — un ouvrage qui lui appartient, qu elle a le droit de defaire, et
-  //  qu elle defait dans la MEME execution. Si une ancre soeur a laisse un
-  //  mois ferme derriere elle (sa reouverture a echoue), c est celui-la qu on
-  //  rouvre en premier : c est encore l ouvrage de ce lauf.
-  //  Aucun mois ouvert a fermer, et rien a reprendre : BLOCKED.
+  //  ①  LEÇON B (chercher `abschlussOeffnenSpielen` plus haut dans ce
+  //     fichier) : le bouton « Öffnen » reste `disabled={busy}` pendant
+  //     TOUTE la duree de l ECRITURE en cours, pas seulement le temps du
+  //     clic. La fonction partagee attend desormais qu il s ALLUME, jusqu a
+  //     240 s, au lieu d un delai fixe de 500 ms qui la mesurait PENDANT
+  //     qu elle ecrivait encore.
   //
-  //  TROIS FAITS A RELIRE, tous nommes par la fiche : le motif est
-  //  OBLIGATOIRE (le bouton reste ferme tant qu il est vide), le panneau
-  //  repasse a 📋 avec ses points de controle, et la ligne « ↶ Stand vom … ·
-  //  Wiederherstellen: System-Health » dit ou vit le filet (l.452-461). Cette
-  //  derniere ligne peut manquer sans que la reouverture soit fautive — le
-  //  depot l ECRIT quand le filet n a pas pu se poser (`sicherungFehler`) :
-  //  on la MESURE, elle ne tranche pas.
+  //  ②  CETTE ANCRE NE FERME PLUS AUCUN MOIS POUR SE FABRIQUER SA PROPRE
+  //     PRECONDITION. L ancienne version, « aucun mois ferme par ce lauf : on
+  //     en FABRIQUE un, en fermant un mois ouvert — et c est nous qui le
+  //     rouvrirons juste apres », posait EXACTEMENT le geste que
+  //     `lohn-abschluss-schliessen` et `lohn-abschluss-erzwungen` se sont vu
+  //     retirer le meme jour, et pour la MEME raison : fermer un mois
+  //     archive « endgueltig » le livre de chaque Abteilung
+  //     (`dokumentationRepository.monatArchivieren`,
+  //     abschluss/repository.js#schliessen) et sonne deux cloches, et
+  //     `oeffnen` (l.302-391) ne desarchive rien — la reouverture qui suit
+  //     n annule donc pas cet archivage, meme quand elle reussit. Trois
+  //     mesures pour la meme question dans un seul lot etaient deux de trop.
+  //
+  //  CE QUI RESTE JOUABLE, ET C EST LE SEUL CAS : LE MOIS DE L HORLOGE
+  //  (2026-10) TROUVE CLOS. La campagne y ecrit encore (quatorze jours joues
+  //  jusqu au 07.10) ; l y trouver clos, c est y lire le depot d une recette
+  //  — la sienne (une reouverture precedente qui a echoue) ou celle d une
+  //  ancre soeur —, jamais un fait de la campagne. La reouverture, ELLE, ne
+  //  detruit rien : elle pose un point de restauration, GARDE la photo, et
+  //  rend au lauf les ecritures datees de ce mois. On ne referme donc JAMAIS
+  //  apres avoir rouvert : refermer rendrait le verrou qu on vient de
+  //  retirer.
+  //
+  //  TOUT AUTRE MOIS CLOS (2026-09, ferme par le Drehbuch) : BLOCKED, cette
+  //  ancre n y touche pas — ce n est pas le mois de l horloge, sa clôture est
+  //  un fait de la campagne, et cette famille d ancres ne referme plus rien.
+  //
+  //  ET LE MOIS DE L HORLOGE EST LE PLUS SOUVENT DEJA OUVERT, ET C EST
+  //  L ETAT SAIN : `lohn-abschluss-schliessen` et `lohn-abschluss-erzwungen`
+  //  le reparent chacune en tete de leur propre execution si elles le
+  //  trouvent clos. Cette ancre rend alors BLOCKED, RIEN A ROUVRIR — un
+  //  resultat honnete, pas un silence.
+  //
+  //  TROIS FAITS A RELIRE quand une vraie reouverture a lieu, tous nommes par
+  //  la fiche : le motif est OBLIGATOIRE (le bouton reste ferme tant qu il
+  //  est vide), le panneau repasse a 📋 avec ses points de controle, et la
+  //  ligne « ↶ Stand vom … · Wiederherstellen: System-Health » dit ou vit le
+  //  filet (l.452-461). Cette derniere ligne peut manquer sans que la
+  //  reouverture soit fautive — le depot l ECRIT quand le filet n a pas pu se
+  //  poser (`sicherungFehler`) : on la MESURE, elle ne tranche pas.
   // ============================================================
   "lohn-abschluss-oeffnen": async (page, o) => {
     const nav = await zumLohn(page, o);
@@ -2232,83 +2216,37 @@ export const GESTE = {
     await abwarten(page, () => (document.querySelector(".mp .mp-l") ? { da: true } : null), null, 30);
 
     const monate = await monateScannen(page);
-    const lu = { nav: nav.wie, onglet: seg.titel, monate, eigene_schliessung: null };
-    const zuGefunden = monate.filter((m) => m.panel && m.panel.geschlossen);
-
-    // ---------- 1. LA CIBLE : UN MOIS QUE CE LAUF A FERME, OU AUCUNE ----------
-    let ziel = null;
-    let selbstGeschlossen = false;
-    const rest = zustand.geschlossen.find((x) => zuGefunden.some((m) => m.monat === x.monat));
-    if (rest) {
-      ziel = zuGefunden.find((m) => m.monat === rest.monat);
-      lu.eigene_schliessung = { weg: "une ancre soeur a laisse ce mois ferme (sa reouverture avait echoue) : c est l ouvrage de ce lauf", ...rest };
-    } else {
-      // Aucun mois ferme par ce lauf : on en FABRIQUE un, en fermant un mois
-      // ouvert — et c est nous qui le rouvrirons juste apres.
-      const offen = monate.filter((m) => m.panel && !m.panel.geschlossen && (m.panel.bereit || m.panel.trotzdem));
-      const kandidat = offen.find((m) => m.monat === ZIEL_MONAT) || offen[0] || null;
-      if (!kandidat) {
-        return { statut: "BLOCKED", lu,
-          grund: (zuGefunden.length
-            ? `les ${zuGefunden.length} mois clos de la barre (${zuGefunden.map((m) => m.monat).join(", ")}) n ont PAS ete fermes par ce lauf, et cette recette ne les rouvre pas :`
-              + " `abschlussRepository.oeffnen` rend le mois ECRIVABLE — les heures et les taux de quinze hommes redeviendraient modifiables,"
-              + " et toute ancre ulterieure passerait une porte qui aurait du refuser. Ordre du 13.09."
-            : "aucun mois clos dans la barre.")
-            + " Et aucun mois OUVERT n offre de porte de clôture (« 🔒 Monat schließen » ou « 🔒 Trotzdem schließen ») :"
-            + ` la recette ne peut pas fabriquer sa propre precondition. Etat lu : ${monate.map((m) => `${m.monat}=${m.panel ? (m.panel.geschlossen ? "geschlossen" : `offen${m.panel.bereit ? ", bereit" : ""}${m.panel.trotzdem ? ", trotzdem" : ""}`) : "sans panneau"}`).join(", ")}.`
-            + " Precondition : un mois de paie ouvert, atteignable par ce compte (domaine « abschluss »)." };
-      }
-      const gestelltV = await monatStellen(page, kandidat.monat);
-      lu.monat_gestellt_vor_schliessung = gestelltV;
-      if (!gestelltV.ok) return { statut: "FAIL", lu, grund: `le mois ${kandidat.monat} a ete lu au balayage et n a pas pu etre rappele : ${gestelltV.grund}` };
-      const pan = await abschlussPanel(page);
-      const wahl = pan && pan.schliessen_bereit ? "bereit" : pan && pan.schliessen_trotzdem ? "trotzdem" : null;
-      if (!wahl) {
-        return { statut: "BLOCKED", lu,
-          grund: `le panneau de ${kandidat.monat} n offre plus de porte de clôture au moment du geste (etat relu : ${pan ? pan.kopf_chip : "panneau absent"})` };
-      }
-      const marke0 = await toastMarke(page);
-      if (!(await abschlussKlick(page, wahl))) {
-        return { statut: "FAIL", lu, grund: `le bouton de clôture (« ${wahl} ») etait relu et n a pas pu etre clique sur ${kandidat.monat}` };
-      }
-      const b0 = await frageBestaetigen(page, grundMarke("lohn-abschluss-oeffnen · Vorbedingung"));
-      lu.frage_vorbedingung_felder = b0.felder;
-      if (!b0.boite) return { statut: "FAIL", lu, grund: "la clôture de precondition n a ouvert AUCUNE boite frage()" };
-      if (!b0.valide) return { statut: "FAIL", lu, grund: `la clôture de precondition n a pas pu etre confirmee : ${b0.grund}` };
-      const zu0 = await abwartenOderRefus(page, () => {
-        const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-        const sec = [...document.querySelectorAll("section.sec")].find((s) => {
-          const ic = n((s.querySelector(".sec-n") || {}).innerText);
-          return ic === "🔒" || ic === "📋";
-        });
-        if (!sec || n((sec.querySelector(".sec-n") || {}).innerText) !== "🔒") return null;
-        return { kopf_chip: n((sec.querySelector(".sec-h .wchip") || {}).innerText) };
-      }, null, 60, marke0);
-      lu.eigene_schliessung = { weg: `la recette a ferme elle-meme ${kandidat.monat} (« ${wahl} ») pour se fabriquer sa precondition`,
-        monat: kandidat.monat, wie: wahl, frage: b0.boite, toasts: zu0.toasts, relu: zu0.wert };
-      if (!zu0.ok) {
-        return { statut: zu0.refus ? "BLOCKED" : "FAIL", lu,
-          grund: zu0.refus ? `la porte a refuse la clôture de precondition : « ${zu0.refus.text} »`
-            : `le panneau de ${kandidat.monat} ne porte pas le cadenas 🔒 60 s apres la confirmation : la precondition n a pas ete fabriquee` };
-      }
-      zuMerken(kandidat.monat, `${wahl} (precondition de lohn-abschluss-oeffnen)`);
-      selbstGeschlossen = true;
-      await schreibungenAbwarten(page, 30);
-      ziel = { monat: kandidat.monat };
+    const lu = { nav: nav.wie, onglet: seg.titel, monate };
+    const horloge = monate.find((m) => m.monat === ZIEL_MONAT);
+    if (!horloge || !horloge.panel) {
+      return { statut: "BLOCKED", lu,
+        grund: `le mois de l horloge (${ZIEL_MONAT}) n apparait pas dans la barre avec un panneau lisible : `
+          + (horloge ? ((horloge.ohne_panel || {}).grund || "panneau absent") : "absent du balayage des mois") };
+    }
+    if (!horloge.panel.geschlossen) {
+      const autresClos = monate.filter((m) => m.monat !== ZIEL_MONAT && m.panel && m.panel.geschlossen);
+      return { statut: "BLOCKED", lu,
+        grund: `${ZIEL_MONAT} (mois de l horloge) est OUVERT (📋) — rien a rouvrir. C est l etat sain : « lohn-abschluss-schliessen » `
+          + "et « lohn-abschluss-erzwungen » reparent ce mois en tete de leur propre execution des qu elles le trouvent clos, et "
+          + "cette ancre ne ferme plus aucun mois pour se fabriquer sa propre precondition (fermer archive « endgueltig » le livre "
+          + "de chaque Abteilung — `dokumentationRepository.monatArchivieren`, abschluss/repository.js#schliessen — ce qu aucune "
+          + "reouverture ne defait). "
+          + (autresClos.length
+            ? `Mois clos par ailleurs : ${autresClos.map((m) => m.monat).join(", ")} — ce n est PAS le mois de l horloge, leur `
+              + "clôture est un fait de la campagne (2026-09 est ferme par le Drehbuch et ne se rouvre pas) : cette ancre n y touche pas."
+            : "Aucun autre mois clos dans la barre.") };
     }
 
-    // ---------- 2. LE GESTE : LA REOUVERTURE ----------
-    lu.monat = ziel.monat;
-    lu.eigener_abschluss = true;
-    if (!selbstGeschlossen) {
-      const gestellt = await monatStellen(page, ziel.monat);
-      lu.monat_gestellt = gestellt;
-      if (!gestellt.ok) return { statut: "FAIL", lu, grund: `le mois ${ziel.monat} a ete lu au balayage et n a pas pu etre rappele : ${gestellt.grund}` };
-    }
-    const auf = await abschlussOeffnenSpielen(page, ziel.monat, `${GRUND} — Monat ${ziel.monat} wieder geöffnet`,
+    // ---------- LE MOIS DE L HORLOGE EST CLOS : LA VRAIE REOUVERTURE. ----------
+    lu.monat = ZIEL_MONAT;
+    const gestellt = await monatStellen(page, ZIEL_MONAT);
+    lu.monat_gestellt = gestellt;
+    if (!gestellt.ok) return { statut: "FAIL", lu, grund: `le mois ${ZIEL_MONAT} a ete lu clos au balayage et n a pas pu etre rappele : ${gestellt.grund}` };
+    const auf = await abschlussOeffnenSpielen(page, ZIEL_MONAT, `${GRUND} — Monat ${ZIEL_MONAT} wieder geöffnet`,
       "lohn-abschluss-oeffnen");
     lu.vorher = auf.schritte.vorher;
     lu.ohne_grund = auf.schritte.ohne_grund || null;
+    lu.allumage = auf.schritte.allumage || null;
     lu.frage = auf.schritte.frage || null;
     lu.frage_felder = auf.schritte.frage_felder || null;
     lu.frage_nennt_grund = auf.schritte.frage_nennt_grund || false;
@@ -2316,18 +2254,16 @@ export const GESTE = {
     if (!auf.ok) {
       lu.nachher = await abschlussPanel(page);
       return { statut: auf.refus ? "BLOCKED" : "FAIL", lu,
-        grund: `${auf.grund}${selbstGeschlossen
-          ? ` — ATTENTION : le mois ${ziel.monat} a ete ferme par cette recette et RESTE CLOS, le pupitre doit le rouvrir a la main`
-          : ""}. Mois encore fermes par ce lauf : ${nochZu() || "—"}.` };
+        grund: `${auf.grund} — LE MOIS ${ZIEL_MONAT} RESTE CLOS alors qu il est le mois de l HORLOGE : toutes les ecritures `
+          + `datees de ${ZIEL_MONAT} sont verrouillees pour les autres lots du lauf. Le pupitre doit le rouvrir a la main `
+          + "(Lohn (automatisch) › Lohn-Monat › panneau MONATSABSCHLUSS › « Monat wieder öffnen »)." };
     }
-    zuVergessen(ziel.monat);
     lu.relu = auf.schritte.relu;
     lu.sicherung = auf.schritte.sicherung;
     if (auf.schritte.sicherung_hinweis) lu.sicherung_hinweis = auf.schritte.sicherung_hinweis;
     await schreibungenAbwarten(page, 30);
-    lu.weltaenderung = `le mois ${ziel.monat} a ete ferme puis rouvert par ce lauf : il ressort OUVERT, comme il est entre.`
-      + " Aucun mois trouve clos n a ete touche."
-      + (nochZu() ? ` Restent fermes par ce lauf : ${nochZu()} — a rouvrir a la main.` : "");
+    lu.weltaenderung = `le mois ${ZIEL_MONAT} a ete trouve CLOS (pas par cette execution) et a ete rouvert : c est l etat que `
+      + "la campagne lui connait, elle ecrit encore dedans jusqu au 07.10.";
     return { statut: "PASS", lu };
   },
 

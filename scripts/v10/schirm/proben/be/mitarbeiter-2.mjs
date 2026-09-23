@@ -1006,8 +1006,22 @@ const KS_ANKER = "mitarbeiter-kraftstoff-anfrage";
 const KS_MARKE = (kette) => `${MARQUE(KS_ANKER)} · BE-KS1-${kette}`;
 /** Les chaines que le semoir depose. Une quatrieme, « V » (une transaktion qui
  *  ne recoit JAMAIS de Tankbeleg, pour la paire Belegverlust), se declare ici
- *  d un mot : be/kraftstoff-1.mjs la prefere des qu elle existe. */
-const SAAT_KETTEN = ["A", "R", "V"];   // 23.09 : « V » declaree, la paire Belegverlust la prefere
+ *  d un mot : be/kraftstoff-1.mjs la prefere des qu elle existe.
+ *
+ *  24.09.2026 — DEUX CHAINES POUR LA GF (be/gf-2.mjs). Au tour 4,
+ *  chefin-fuel-annehmen et chefin-fuel-ablehnen restaient BLOCKED : les seules
+ *  Anfragen « eingereicht » du monde tiennent a des Schichten de SEPTEMBRE,
+ *  mois clos par la campagne. Meme forme que A/R/V (0 km, 0 €, mois de
+ *  l horloge), deux marques de plus :
+ *    « BE-KS1-GA »  que la chefin ACCEPTE (chefin-fuel-annehmen) — la Freigabe
+ *                   a 0 € ne se rouvre pas : la transaction « Beleg fehlt »
+ *                   reste, objet de cette chaine, qu aucun geste A/R/V ne vise ;
+ *    « BE-KS1-GR »  qu elle REFUSE puis ROUVRE (chefin-fuel-ablehnen) : la
+ *                   semence revient « eingereicht ».
+ *  Le jeton entier distingue les chaines des deux cotes : `karteTraegt` compare
+ *  la marque COMPLETE (« … · BE-KS1-A » n est pas dans « … · BE-KS1-GA »), et
+ *  kraftstoff-1 comme gf-2 exigent `(?![\w-])` apres le jeton. */
+const SAAT_KETTEN = ["A", "R", "V", "GA", "GR"];   // 23.09 : « V » ; 24.09 : « GA » et « GR » pour la GF (gf-2)
 
 /** Le Vorschlag du recapitulatif (`.kf-vorschlag .kf-vv`) : un nombre, ou
  *  null tant que la route n est pas calculee (et pour toujours hors ligne). */

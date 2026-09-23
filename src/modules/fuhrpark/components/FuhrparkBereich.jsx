@@ -757,16 +757,28 @@ function ZuordnungKarte({ f, zuordnungen, mitarbeiter, fuehrerscheine, zuordnen,
     const wann = z.bis
       ? `${tt("von")} ${tagLbl(z.von)} ${tt("bis")} ${tagLbl(z.bis)}`
       : `${tt("seit")} ${tagLbl(z.von)}`;
-    if (!await frage({
+    // 24.09.2026 (Gate Sweep ⑤, reste — trouve par contre-verification BE) :
+    // et le MOTIF, que la porte exige depuis le 17.09
+    // (repository.js#zuordnungPeriodeLoeschen, « Grund ist Pflicht »). Les
+    // quatre AUTRES suppressions du meme audit (Fahrzeug, Ereignis, Kfz-
+    // Kosten, Versicherung) ont deja recu leur `eingabe` le 23.09 ; celle-ci,
+    // qui demandait deja LE DROIT depuis S45/KONF2, ne demandait pas encore
+    // LE MOTIF que le meme depot exige. Sans ce champ le magasin refusait
+    // TOUJOURS — silencieusement pour l ecran, qui n annoncait ni la
+    // question posee ni le refus recu : la ligne restait dans l Historie,
+    // sans un mot.
+    const a = await frage({
       titel: tt("Zuordnung endgültig löschen?"),
       text: `${f.kennzeichen}${f.name ? " · " + f.name : ""} · ${werFuhr} · ${wann}`,
       details: tt("Damit verschwindet der Nachweis, wer dieses Fahrzeug in diesem Zeitraum gefahren hat.")
         + " " + tt("Dieser Schritt ist unwiderruflich."),
       gefahr: true, okLabel: tt("Ja, Zuordnung löschen"),
-    })) return;
+      eingabe: { label: tt("Grund (Pflicht)"), pflicht: true },
+    });
+    if (!a || !a.ok) return;
     setBusy(true);
     try {
-      await periodeLoeschen({ id: z.id });
+      await periodeLoeschen({ id: z.id, grund: String(a.text || "").trim() });
       toast && toast("✓ " + tt("Periode gelöscht"));
     } catch (e) { toast && toast(tt(e.message), "err"); }
     setBusy(false);
