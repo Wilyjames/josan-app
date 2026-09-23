@@ -19,7 +19,8 @@
 //  Sélection : DEMO → 'demo' ; sinon flag localStorage 'v2:read_from'
 //  ('tables' → tables, tout le reste → kv, comme le repository planung).
 // ============================================================
-import { sGet, sSet, sSeriell, DEMO, dualSchreiben } from "../../lib/storage.js";
+import { sGet, sSet, sSeriell, DEMO, dualSchreiben } from "../../lib/storage.js";
+import { torWache, mitWache } from "../../lib/torwache.js";
 import { backendFuer } from "../../data/backendFlag.js";
 import { DISPO_ALLOW } from "../../lib/roles.js";
 import { queryClient } from "../../data/queryClient.js";
@@ -434,6 +435,10 @@ const kv = {
     const liste = await this.list(who);
     const jetzt = new Date().toISOString();
     const offen = liste.filter((n) => n && !n.gelesen_am).map((n) => n.id);
+    // 23.09.2026 (Gate Sweep ⑦) — UNE CLOCHE DÉJÀ VIDE NE SE VIDE PAS DEUX
+    // FOIS. La trace le savait déjà (« un deuxième clic sur une cloche déjà
+    // vide n'est pas un second acte ») ; l'écriture, elle, repassait.
+    if (!offen.length) return;
     const r = await sSeriell(KV_STATUS_KEY, async () => {
       const raw = await sGet(KV_STATUS_KEY, {});
       const ns = nsVon(who);
@@ -581,6 +586,12 @@ const kv = {
       const eigen = { ...((raw || {})[ns] || {}) };
       const neu = { ...(eigen[id] || {}) };
       for (const [k, v] of Object.entries(patch)) if (!neu[k]) { neu[k] = v; gesetzt = true; }
+      // 23.09.2026 (Gate Sweep ⑦) — RIEN À POSER, RIEN À ÉCRIRE. Le second
+      // clic sur « gelesen » ou « erledigt » trouve ses dates déjà posées (la
+      // date appartient au geste qui l'a posée) ; il réécrivait pourtant tout
+      // le sidecar de statut de l'entreprise, version comprise — la famille
+      // exacte de l'écriture inutile mesurée le 08.08 sur `state:notifv2`.
+      if (!gesetzt) return;
       eigen[id] = neu;
       await sSet(KV_STATUS_KEY, { ...raw, [ns]: eigen });
     });
@@ -1104,9 +1115,11 @@ function pruefeEmpfaenger(n) {
   console.warn(`[notif] unbekanntes Adressformat „${an}"`, n && n.typ);
 }
 
-export const notificationsRepository = {
+const _notificationsRepositoryRoh = {
   async list(who) { return backends[notificationsBackend()].list(who); },
   async markGelesen(who, id) { return backends[notificationsBackend()].markGelesen(who, id); },
+  /** @rueckweg letzteLesemarkierungZuruecknehmen — « alles gelesen » se
+   *  défait depuis le 04.09 (R7) : le lot est relu au journal et rendu. */
   async markAlleGelesen(who) { return backends[notificationsBackend()].markAlleGelesen(who); },
   async bestaetigen(who, id) { return backends[notificationsBackend()].bestaetigen(who, id); },
   async ablehnen(who, id, grund) { return backends[notificationsBackend()].ablehnen(who, id, grund); },
@@ -1176,6 +1189,8 @@ export const notificationsRepository = {
   async savePushSubscription(sub, userAgent) { return backends[notificationsBackend()].savePushSubscription(sub, userAgent); },
   async deletePushSubscription(endpoint) { return backends[notificationsBackend()].deletePushSubscription(endpoint); },
   async hatPushSubscription(endpoint) { return backends[notificationsBackend()].hatPushSubscription(endpoint); },
+  /** @rueckweg zurueckziehen — §11.1 : l'émetteur retire sa cloche quand le
+   *  fait est réglé ; c'est le retour exact de l'émission. */
   async sende(n) {
     pruefeEmpfaenger(n); // adresse inconnue = notification perdue en silence
     // Bascule 24.07 — Doppelschreiben : le KV reste TOUJOURS écrit (rollback
@@ -1195,6 +1210,8 @@ export const notificationsRepository = {
    *  complète à chaque tour (26 lectures par ouverture de page, mesuré le
    *  08.08 sur josan-cockpit.de). Et une seule invalidation de la cloche,
    *  au lieu d'une par notification. */
+  /** @rueckweg zurueckziehenAlle — le lot émis se retire en lot (§11.1,
+   *  n°266 : la sortie d'une sentinelle). */
   async sendeAlle(liste) {
     const lot = Array.isArray(liste) ? liste.filter(Boolean) : [];
     if (!lot.length) return [];
@@ -1205,7 +1222,13 @@ export const notificationsRepository = {
     queryClient.invalidateQueries({ queryKey: ["notifications"] });
     return r;
   },
-};
+};
+// 17.09.2026 — domaine `meldungen` : la cloche appartient a tout le monde,
+// et c'est ecrit une fois pour toutes plutot que suppose par chaque module.
+// Les trois lectures restent libres — on ne refuse a personne de LIRE ses
+// propres notifications.
+export const notificationsRepository = mitWache(_notificationsRepositoryRoh, torWache("meldungen"), { nurLesen: ["list", "meldungenVomTyp", "hatPushSubscription"] });
+
 
 // ============================================================
 //  03.09.2026, R21 (défaut ⑤) — « CE QUI ENTRE NOTIFIE QUI DOIT LIRE ».

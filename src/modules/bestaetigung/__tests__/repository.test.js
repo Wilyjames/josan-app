@@ -133,7 +133,7 @@ describe("zuruecknehmen (Dispo) — le retrait v1 efface aussi le tri-état", ()
     const e = weekEinsaetze(w).find((x) => x.name === "Teddy Noumsi");
     await bestaetigungRepository.antwort({ tag: w.tag, name: e.name, schichtKey: sKey(e),
       status: "bestaetigt", snap: schnappschuss(e, w.monday), alleSchichten: alleSchichtenVon(w, e.name) });
-    await bestaetigungRepository.zuruecknehmen(w.tag, e.name);
+    await bestaetigungRepository.zuruecknehmen(w.tag, e.name, "Bestätigung war ein Irrtum");
     const map = wochenStatus(w, {}, (await bestaetigungRepository.list(w.tag)).conf2);
     expect(map.get(e.id).st).toBe("offen");
   });
@@ -195,7 +195,7 @@ describe("Bloc 2 — la Bestätigung écrit le Verlauf central", () => {
     await bestaetigungRepository.antwort({ tag: w.tag, name: e.name, schichtKey: sKey(e),
       status: "bestaetigt", snap: schnappschuss(e, w.monday),
       alleSchichten: alleSchichtenVon(w, e.name) });
-    await bestaetigungRepository.zuruecknehmen(w.tag, e.name);
+    await bestaetigungRepository.zuruecknehmen(w.tag, e.name, "Bestätigung war ein Irrtum");
     const ev = (await verlaufListe("bestaetigung"))
       .find((x) => x.aktion === "bestaetigung_zurueckgenommen");
     expect(ev, "l'annulation apparaît").toBeTruthy();

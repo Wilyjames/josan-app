@@ -12,8 +12,9 @@ import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
 import { queryClient } from "../../data/queryClient.js";
 import { isoDay } from "../../lib/dates.js";
 import { clean } from "../../lib/format.js";
-import { logEreignis } from "../../lib/verlauf.js";
+import { logEreignis, verlaufAkteur } from "../../lib/verlauf.js";
 import { darfSchreiben, istProfil } from "../../lib/roles.js";
+import { torWache } from "../../lib/torwache.js";
 import { dateienRepository } from "../dateien/repository.js";
 import { baueAnschlag, migriereBrett } from "./logic.js";
 
@@ -255,6 +256,16 @@ const _anschlaegeRepositoryRoh = {
     const store = await sGet(ANSCHLAEGE_KEY, { items: [] });
     const alte = (store && store.items) || [];
     const weg = alte.find((a) => a.id === id) || null;
+    // 23.09.2026 (Gate Sweep ⑦) — UNE ANNONCE DÉJÀ PARTIE NE REPART PAS. Le
+    // banc R16 tient la règle (« retirer une annonce inconnue n'écrit rien et
+    // ne casse rien ») ; la porte, elle, réécrivait le Brett entier et posait
+    // une ligne sans titre. Le second clic trouve le Brett déjà sans elle.
+    if (!weg) return { ok: true, unterschriften: 0, anhangArchiviert: null, unbekannt: true };
+    // 23.09.2026 (Gate Sweep ⑤) — ET LE RETRAIT DIT POURQUOI. L'écran l'exige
+    // (`SchwarzesBrett.jsx`, `eingabe.pflicht`) ; la porte l'écrivait au
+    // Verlauf sans le réclamer, et un appel direct retirait une consigne de
+    // sécurité du Brett sans un mot.
+    if (!(typeof grund === "string" && grund.trim())) throw new Error("Grund ist Pflicht");
     const items = alte.filter((a) => a.id !== id);
     await sSet(ANSCHLAEGE_KEY, { ...store, items });
     // 02.09.2026 — décision de Wilfrid, les 245 : retirer un Aushang GARDE ses
@@ -313,6 +324,7 @@ const _anschlaegeRepositoryRoh = {
   // le doubler au Verlauf écrirait une ligne par Aushang ouvert par chacun —
   // le journal deviendrait illisible, donc inutile, exactement ce que le
   // n°158 cherche à protéger. Reste dans la liste BEKANNT du banc n°158.
+  /** @rueckweg lesungZuruecknehmen — une signature posée par erreur se retire (R7, 04.09). */
   async alsGelesen({ id, leserId, wann }) {
     if (!id || !leserId) return;
     const les = await sGet(LESUNGEN_KEY, {});
@@ -349,6 +361,11 @@ const _anschlaegeRepositoryRoh = {
       const lesungenNeu = Object.keys(r.lesungen || {}).length - Object.keys(les || {}).length;
       await logEreignis({
         domaene: "anschlaege", aktion: "legacy_migriert", ref: "state:brett",
+        // 23.09.2026 (Gate Sweep ①) — QUI A FAIT PASSER L'ANCIEN BRETT. La
+        // bascule tourne au démarrage, pour la session qui se trouve là
+        // (legacy/App.jsx:988) : c'est elle qui la déclenche, et c'est son nom
+        // que la ligne porte. Sans session, la machine le dit.
+        akteur: (verlaufAkteur() && verlaufAkteur().name) || "System (Migration)",
         // Le journal est APPEND-ONLY et relu des années plus tard, par un
         // lecteur dont on ignore la langue : sa charge reste des CHIFFRES et
         // des ids, jamais une phrase figée dans la langue de celui qui écrit.
@@ -365,7 +382,28 @@ const _anschlaegeRepositoryRoh = {
 // ne se chevauchent plus — la seconde relit ce que la première a écrit.
 // Sans cette file, cinq enregistrements lancés ensemble n'en laissaient
 // qu'un. Les lectures pures restent hors file (elles ne perdent rien).
-export const anschlaegeRepository = seriellesRepository(ANSCHLAEGE_KEY, _anschlaegeRepositoryRoh, { nurLesen: ["list", "lesungen"] });
+export const anschlaegeRepository = seriellesRepository(ANSCHLAEGE_KEY, _anschlaegeRepositoryRoh, {
+  nurLesen: ["list", "lesungen"],
+  // ------------------------------------------------------------
+  //  17.09.2026 — LE DROIT, JUGE DEVANT LE MAGASIN (lib/torwache.js).
+  //  `erstellen`, `aendern` et `loeschen` le demandaient deja a `rollenSperre`
+  //  — MEME matrice, meme domaine : rien ne change pour elles. Ce qui change,
+  //  c'est que la porte SUIVANTE, celle qu'on ecrira un soir de semaine,
+  //  naitra gardee au lieu de naitre nue.
+  //  LES DEUX QUITTANCES NE SONT PAS DE LA GESTION : accuser reception d'un
+  //  Aushang, ou retirer une signature posee par erreur, est l'acte du
+  //  LECTEUR. Elles relevent donc de `lesequittung` (les quatorze profils),
+  //  et non du droit de tenir le Brett — sans quoi la Lohnbuchhaltung ne
+  //  pourrait plus signer « gelesen und verstanden ».
+  //  LA MIGRATION DU LEGACY tourne au demarrage, pour le profil qui se trouve
+  //  la (src/legacy/App.jsx:988) : aucun domaine ne dit qui a le droit de
+  //  faire passer l'ancien Brett dans le nouveau.
+  // ------------------------------------------------------------
+  wache: torWache("anschlaege", {
+    je: { alsGelesen: "lesequittung", lesungZuruecknehmen: "lesequittung" },
+    ohneWache: ["migriereVomLegacy"],
+  }),
+});
 
 // ============================================================
 //  Seed DÉMO — 2 annonces au Schwarzes Brett dont 1 CIBLÉE (Sakras).

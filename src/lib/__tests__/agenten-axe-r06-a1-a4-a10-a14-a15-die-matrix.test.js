@@ -177,6 +177,27 @@ describe("A1 · la matrice complete : quatorze profils fois quatre verbes", () =
       // (`modules/dokumentation/logic.js#abteilungenFuer`) : la matrice dit
       // QUI documente, le catalogue dit QUOI.
       dokumentation: ["dokumentation"],
+      // ------------------------------------------------------------
+      //  17.09.2026, ORDRE DE WILFRID — LES DOUZE DOMAINES DU GATE SWEEP.
+      //  « GATE SWEEP · REPOSITORY-TORE doit etre corrige et tout vert » : le
+      //  balayage du bloc BF a trouve 267 portes d ecriture qui ne demandaient
+      //  AUCUN droit, et pour la plupart parce que leur metier n avait pas de
+      //  domaine ou le demander. Douze entrent donc ici, et chaque liste est
+      //  EXACTEMENT l ensemble des profils qui ouvraient deja l ecran nomme a
+      //  droite — la regle de la maison depuis le 04.09 : une MESURE, pas un
+      //  arbitrage. La clause ci-dessous le verifie d elle-meme.
+      // ------------------------------------------------------------
+      antraege: ["antr"],
+      abwesenheit: ["abwesenheiten"],
+      // La cloche et la quittance de lecture ne sont pas des vues : elles
+      // vivent sur TOUTES. On nomme ici `msgs`, l ecran ou un profil traite ce
+      // qui lui arrive (messages, Aushaenge) — les quatorze l ont, donc la
+      // garde reste mecanique quelle que soit la liste qu on donnera demain.
+      nachrichten: ["msgs"], meldungen: ["msgs"], lesequittung: ["msgs"],
+      sakra: ["wa"],
+      koordination: ["todos"], ziele: ["ziele"],
+      notation: ["notation"], projekte: ["projekte"], verlauf: ["verlauf"],
+      verwaltung: ["dokumente"],
     };
     expect(Object.keys(TUER).sort()).toEqual(BEREICHE.slice().sort());
     for (const b of BEREICHE) {
@@ -385,7 +406,12 @@ describe("A15 · les charnieres du Wortlaut : 52, 139, 161, 162, 83", () => {
     // des droits comme les vingt-deux autres. La liste standard porte les
     // quatorze profils — « CHAQUE Abteilung », mot pour mot — et le catalogue
     // des Abteilungen borne ce que chacun documente.
-    expect(BEREICHE.length).toBe(23);
+    // 17.09.2026 : de vingt-trois a trente-cinq. Le chiffre monte parce que
+    // douze metiers qui ecrivaient DEJA — Antraege, Abwesenheiten,
+    // Nachrichten, Sakra-Kanal, Koordination, Ziele, Notation, Projekte,
+    // Verlauf, Verwaltung, Meldungen, Lesequittungen — entrent dans le
+    // tableau ou on les compte, pas parce qu un droit a ete donne.
+    expect(BEREICHE.length).toBe(35);
     expect(BEREICHE).toContain("anschlaege");
     expect(BEREICHE).toContain("berichte_lesen");
     for (const b of ["plan", "material", "fuhrpark"]) expect(BEREICHE).toContain(b);   // les trois d hier
@@ -449,9 +475,9 @@ describe("A15 · les charnieres du Wortlaut : 52, 139, 161, 162, 83", () => {
     // documentation »). L Administrator ecrit toujours partout ; ce qui cesse
     // d etre vrai, c est que lui seul ecrive partout SUR CE DOMAINE — et c est
     // l ordre qui le veut. Ce que chacun documente reste borne par le catalogue.
-    expect(audit.find((a) => a.profil === "master").schreibt).toBe(23);
+    expect(audit.find((a) => a.profil === "master").schreibt).toBe(35);
     // Les deux qui ecrivent PARTOUT sont donc a 23, et ce sont toujours les memes deux.
-    expect(audit.filter((a) => a.schreibt === 23).map((a) => a.profil)).toEqual(["master", "chefin"]);
+    expect(audit.filter((a) => a.schreibt === 35).map((a) => a.profil)).toEqual(["master", "chefin"]);
     // …et personne d autre ne s en approche : le troisieme au classement reste
     // loin derriere,  ne lui ayant valu qu UN domaine de plus.
     expect(Math.max(...audit.filter((a) => !istAdmin(a.profil)).map((a) => a.schreibt))).toBeLessThan(23);

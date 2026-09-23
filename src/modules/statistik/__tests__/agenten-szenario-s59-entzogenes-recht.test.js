@@ -138,8 +138,7 @@ describe("② S59, 09:00 — la porte lit la matrice reglee, pas seulement la li
       kategorie: "kfz", wirkung: "direkt", akteur: "Georg Winter", drole: "statistiker",
     })).rejects.toThrow(/Schreibrechte/);
     await expect(statistikRepository.kostenmodellZuruecksetzen({
-      kategorie: "material", akteur: "Georg Winter", drole: "statistiker",
-    })).rejects.toThrow(/Schreibrechte/);
+      kategorie: "material", akteur: "Georg Winter", drole: "statistiker", grund: "Zurück zum Standard" })).rejects.toThrow(/Schreibrechte/);
     await expect(statistikRepository.zuordnungSetzen({
       kostenId: "k-kfz", status: "manuell", baustelle: "P-S41-BAHNHOF-NORD",
       akteur: "Georg Winter", drole: "statistiker", datum: "2026-10-02",

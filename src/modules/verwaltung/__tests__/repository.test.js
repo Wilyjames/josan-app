@@ -41,11 +41,11 @@ describe("Dokumenttypen — catalogue", () => {
   it("n°70 : frei programmierbar — löschen inclus, mais jamais un typ encore porté", async () => {
     const t = await verwaltungRepository.dokumentTypSpeichern({ name: "Testschein", kategorie: "schein" });
     await verwaltungRepository.dokumentSpeichern({ mitarbeiterId: "m1", typId: t.id, ausgestelltAm: iso(-10), ablaufAm: iso(300) });
-    await expect(verwaltungRepository.dokumentTypLoeschen(t.id, "Verwaltung"),
+    await expect(verwaltungRepository.dokumentTypLoeschen(t.id, "Verwaltung", "Banc: geprüfte Löschung"),
       "un typ porté par des documents ne part pas en silence").rejects.toThrow(/erst entfernen/i);
     const u1 = await verwaltungRepository.uebersicht();
-    await verwaltungRepository.dokumentLoeschen(u1.maDokumente.find((d) => d.typId === t.id).id);
-    expect(await verwaltungRepository.dokumentTypLoeschen(t.id, "Verwaltung")).toBe(true);
+    await verwaltungRepository.dokumentLoeschen(u1.maDokumente.find((d) => d.typId === t.id).id, { grund: "Banc: geprüfte Löschung" });
+    expect(await verwaltungRepository.dokumentTypLoeschen(t.id, "Verwaltung", "Banc: geprüfte Löschung")).toBe(true);
     const u2 = await verwaltungRepository.uebersicht();
     expect(u2.dokumentTypen.find((x) => x.id === t.id)).toBeUndefined();
   });
@@ -79,7 +79,7 @@ describe("Dokumente d'un MA + blocage planbar (via la logic)", () => {
     let u = await verwaltungRepository.uebersicht();
     // Voraussetzung expirée → non planbar
     expect(maPlanbar(u.maDokumente.filter((x) => x.mitarbeiterId === "m1"), u.dokumentTypen, ["325 BÜP"]).planbar).toBe(false);
-    await verwaltungRepository.dokumentLoeschen(d.id);
+    await verwaltungRepository.dokumentLoeschen(d.id, { grund: "Banc: geprüfte Löschung" });
     u = await verwaltungRepository.uebersicht();
     expect(u.maDokumente).toHaveLength(1); // ligne conservée
     expect(u.maDokumente[0].deletedAt).toBeTruthy();
@@ -119,7 +119,7 @@ describe("Schulungen & Kosten & Urlaub", () => {
     expect(s.kosten).toBe(90);
     const s2 = await verwaltungRepository.schulungSpeichern({ thema: "Gruppe" });
     expect(s2.kosten).toBe(0);
-    await verwaltungRepository.schulungLoeschen(s.id);
+    await verwaltungRepository.schulungLoeschen(s.id, { grund: "Banc: geprüfte Löschung" });
     const u = await verwaltungRepository.uebersicht();
     expect(u.schulungen).toHaveLength(1);
     await expect(verwaltungRepository.schulungSpeichern({ thema: "" })).rejects.toThrow(/Thema/);
@@ -131,7 +131,7 @@ describe("Schulungen & Kosten & Urlaub", () => {
     const k = await verwaltungRepository.kostenSpeichern({ kategorie: "frei", kategorieFrei: "Büro", betrag: 50 });
     const u = await verwaltungRepository.uebersicht();
     expect(kostenSumme(u.kostenPositionen)).toBe(1470);
-    await verwaltungRepository.kostenLoeschen(k.id);
+    await verwaltungRepository.kostenLoeschen(k.id, { grund: "Banc: geprüfte Löschung" });
     expect((await verwaltungRepository.uebersicht()).kostenPositionen).toHaveLength(2);
   });
   it("Urlaub : par MA, refuse valeurs négatives", async () => {
@@ -154,7 +154,7 @@ describe("PSA & Kleidung — stock EPI + Bestellungen → kosten psa_kleidung", 
     expect(a2.name).toBe("Sicherheitsschuhe S3");
     let u = await verwaltungRepository.uebersicht();
     expect(u.psaArtikel).toHaveLength(1);
-    await verwaltungRepository.psaArtikelLoeschen(a.id);
+    await verwaltungRepository.psaArtikelLoeschen(a.id, { grund: "Banc: geprüfte Löschung" });
     u = await verwaltungRepository.uebersicht();
     expect(u.psaArtikel).toHaveLength(0);
   });
@@ -197,7 +197,7 @@ describe("PSA & Kleidung — stock EPI + Bestellungen → kosten psa_kleidung", 
     const a = await verwaltungRepository.psaArtikelSpeichern({ name: "Weste", bestand: 5, mindest: 3 });
     const b = await verwaltungRepository.psaBestellungSpeichern({ artikelId: a.id, menge: 10, betrag: 90 });
     const g = await verwaltungRepository.psaBestellungLiefern(b.id);
-    await verwaltungRepository.psaBestellungLoeschen(b.id);
+    await verwaltungRepository.psaBestellungLoeschen(b.id, { grund: "Banc: geprüfte Löschung" });
     const u = await verwaltungRepository.uebersicht();
     expect(u.psaBestellungen.find((x) => x.id === b.id)).toBeUndefined();
     expect(u.kostenPositionen.find((k) => k.id === g.kostenId)).toBeUndefined();
@@ -371,7 +371,7 @@ describe("Bloc 9 — Prüfung des documents", () => {
     const psych = u.dokumentTypen.find((t) => t.name === "Psychologische Untersuchung");
     const bahn = u.dokumentTypen.find((t) => t.name === "Bahnarzt-Untersuchung");
     await verwaltungRepository.dokumentTypSpeichern({ ...psych, name: "Psychologischer Eignungstest" });
-    await verwaltungRepository.dokumentTypLoeschen(bahn.id, "Verwaltung", "Hausstandard geändert");
+    await verwaltungRepository.dokumentTypLoeschen(bahn.id, "Verwaltung", "Hausstandard geändert", "Banc: geprüfte Löschung");
     expect(await verwaltungRepository.standardTypenSicherstellen()).toEqual({ angelegt: 0 });
     u = await verwaltungRepository.uebersicht();
     expect(u.dokumentTypen.some((t) => t.name === "Psychologische Untersuchung")).toBe(false);

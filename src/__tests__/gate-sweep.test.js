@@ -36,420 +36,23 @@
 //  LE DÉCOUPAGE DE LA SOURCE N'EST PAS RECOPIÉ ICI. Il vient de l'outil de
 //  la garde G8 (scripts/v10/gardes/g8-bildschirm-je-tuer.mjs), éprouvé
 //  depuis le 04.09 : deux vérités sur la même source, c'est une de trop.
+//
+//  LA MESURE A DÉMÉNAGÉ, PAS CHANGÉ (17.09.2026). Le balayage lui-même vit
+//  désormais dans scripts/v10/gardes/gate-sweep.mjs, à côté du découpage de
+//  source qu'il emprunte à la garde G8. Ce banc l'importe : il AFFIRME, et
+//  il écrit le registre. Le moteur, lui, se laisse INTERROGER porte par
+//  porte en ligne de commande — sans quoi on corrige un rouge à l'aveugle.
 // ============================================================
 import { describe, it, expect } from "vitest";
-import { readFileSync, readdirSync, statSync, existsSync, writeFileSync, mkdirSync } from "node:fs";
+import { readFileSync, existsSync, writeFileSync, mkdirSync } from "node:fs";
 import { join, dirname } from "node:path";
-import { fileURLToPath } from "node:url";
+import { repositoriesVon, nacktAlle } from "../../scripts/v10/gardes/g8-bildschirm-je-tuer.mjs";
 import {
-  repositoriesVon, schreibt, nacktAlle, methodenVonObjekt,
-} from "../../scripts/v10/gardes/g8-bildschirm-je-tuer.mjs";
+  SRC, KONTROLLEN, GRUENDE, RUECKWEG_WORT, KRITERIEN, balayen, zaehle,
+  hilfsObjekte, hilfsFunktionen, korpusVon, signaturVon, kontrollenVon,
+} from "../../scripts/v10/gardes/gate-sweep.mjs";
 
-const ICI = dirname(fileURLToPath(import.meta.url));
-const RACINE = join(ICI, "..", "..");
-const SRC = join(RACINE, "src");
 const ZIEL = join(SRC, "diagnose", "gate-sweep.json");
-
-// Les onze contrôles du bloc BF, dans l'ordre du cahier.
-export const KONTROLLEN = [
-  "GOOD ACTOR", "WRONG ACTOR", "LIVE RIGHT REMOVED", "CLOSED MONTH",
-  "MISSING REASON", "STALE VERSION/CAS", "DOUBLE CLICK", "IDEMPOTENCE",
-  "AUDIT", "NOTIFICATION", "RÜCKWEG",
-];
-
-// ------------------------------------------------------------
-//  LES IDIOMES DE LA MAISON — ce que chaque contrôle CHERCHE dans la
-//  source. Chacun est un mot que le dépôt écrit vraiment ; aucun n'est
-//  inventé pour ce banc.
-// ------------------------------------------------------------
-const IDIOM = {
-  // QUI AGIT — jamais le sujet du geste. `maId` dit sur QUI on écrit ;
-  // `akteur`, `rolle`, `bearbeiter`, `schreibRechte` disent QUI écrit. La
-  // nuance est tout le contrôle : une porte qui ne reçoit que le sujet ne
-  // sait pas de qui elle tient son ordre.
-  akteur: /\b(akteur|akteurName|akteurRolle|rolle|drole|rollen|bearbeiter|bearbeiterName|benutzer|wer|werName|absender|autor|ersteller|schreibRechte|schreibRecht|angemeldet)\b/,
-  // Le refus de droit, écrit avant le magasin. La maison a une famille
-  // entière de gardes nommées : …RechtFehler, …RolleFehler, …RolleWache,
-  // rollenWache(Geregelt), rollenSperre, idUndRecht — toutes lisent la
-  // matrice de lib/roles.js, aucune ne recopie une liste de profils.
-  recht: /\b(?:[a-zA-Z]*(?:RechtFehler|RolleFehler|RolleWache|RollenWache|RollenSperre)|rolleFehler|rollenWache|rollenWacheGeregelt|rollenSperre|idUndRecht|darfSchreiben|schreibRollen|zugriffVerweigert|istAdmin|darfDokumentRegel|darfRechteAendern|maAnsichtSchreibrecht|nurMaster)\s*\(|\b(?:SCHREIB_BEREICHE|MA_ANSICHT_SPERRWORT|[A-Z][A-Z_]*_SCHREIBT)\b/,
-  // Le verrou du mois de paie clos : monatsTor, monatsWache,
-  // monatSperrePruefen, istGeschlossen, et les verrous de libération.
-  monat: /\b(?:monats?(?:Tor|Wache|Sperre)[a-zA-Z]*|monatSperrePruefen|istGeschlossen|monatGeschlossen|geschlossenFehler|freigabeSperre|dokumentSperre|klaerungSperre)\s*\(|\babschlussRepository\s*\.\s*(?:fuerMonat|list)\s*\(/,
-  // La matière qu'un mois clos gèle : une date, un mois, un montant.
-  monatsStoff: /\b(monat|datum|zeitraum|betrag|stunden|lohn|kosten|vorschuss|abzug|zuschlag)\b/i,
-  // Le motif obligatoire. Forme dominante de la maison : `if (!clean(grund))
-  // throw new Error("Grund ist Pflicht")` — 91 fois — plus les gardes
-  // nommées (…GrundWache, …grundFehler).
-  grundFeld: /\b[a-zA-Z]*[Gg]rund\b/,
-  grundPflicht: /!\s*(?:clean\s*\(|String\s*\(|\s)*[a-zA-Z]*[Gg]rund\b|\b[a-zA-Z]*(?:GrundWache|GrundFehler|grundFehler)\s*\(/,
-  // …et le MESSAGE que la maison écrit, lu sur la ligne brute (la mesure
-  // neutralise les chaînes : sans cette seconde passe, 66 refus nommés
-  // « Grund ist Pflicht » resteraient invisibles).
-  grundText: /Grund (?:ist Pflicht|fehlt|erforderlich)/,
-  // L'écriture qui porte la version (storage.js : `versionen`, KOLLISION).
-  sSet: /\bsSet\s*\(/,
-  // Une écriture qui ne passe PAS par le magasin versionné.
-  fremdeSchreibung: /(\.setItem\s*\(|supabase\s*\.\s*from\([^)]*\)\s*\.\s*(insert|update|upsert|delete))/,
-  // LA MARQUE D'UNE ÉCRITURE, MESURÉE. La garde G8 PRÉSUME qu'une méthode
-  // écrit dès que son nom ne dit pas « lecture » — bonne règle pour elle
-  // (devant le doute, une garde accuse), mauvaise ici : les onze contrôles
-  // portent tous sur l'ÉCRITURE, et accuser une lecture de ne pas tracer
-  // serait un rouge d'outil. On exige donc la marque : un magasin touché,
-  // une trace, une cloche ou un appel serveur, quelque part dans le corps.
-  schreibMarke: /\bsSet\s*\(|\.setItem\s*\(|\bdualSchreiben\s*\(|\.rpc\s*\(|\.from\s*\([^)]*\)\s*\.\s*(?:insert|update|upsert|delete)|\blogEreignis\s*\(|\bmelde\s*\(|\bsende\s*\(|\bschreibungVormerken\s*\(/,
-  // La relecture de l'état, puis le refus, avant d'écrire.
-  liestZustand: /\b(await\s+sGet\s*\(|await\s+kv\s*\.|await\s+this\s*\.|await\s+[a-zA-Z]+Repository\s*\.)/,
-  refus: /(throw\s+new\s+Error\s*\(|return\s+\{\s*ok\s*:\s*false)/,
-  // Un identifiant stable : un rejeu remplace au lieu d'empiler.
-  kennung: /(\buid\s*\(\)|crypto\s*\.\s*randomUUID|clientRequestId|\bid\s*:|findIndex\s*\(|\.id\s*===|\bupsert\b)/,
-  // La trace au journal universel.
-  spur: /\b(logEreignis\s*\(|spure\s*\(|[A-Za-z]+Spur\s*\()/,
-  // La cloche.
-  meldung: /\b(?:melde|sende|sendeAlle|benachrichtige|zuweisungStatusNotif)\s*\(|\bnotificationsRepository\s*\.\s*sende|\bglocke/i,
-  // Les portes qui DÉCIDENT : ce sont elles qu'un silence prive d'un lecteur.
-  entscheidet: /(entscheid|genehmig|ablehn|freigeb|freigab|bestaetig|schliess|oeffn|zuweis|anforder|melden|storn|pruef|eskalier|zurueckweis|umsetz)/i,
-  // Les portes qui DÉFONT : elles exigent un motif, et elles SONT un retour.
-  // `oeffnen` en fait partie : dans cette maison, rouvrir un mois ou un cas
-  // clos, c'est défaire une clôture (abschluss/repository.js#oeffnen, le
-  // modèle que les autres modules recopient).
-  rueckweg: /(loesch|entfern|storn|zuruecknehm|zurueckzieh|aufheb|verwerf|widerruf|wiederherstell|oeffn|rueckgaengig|zuruecksetz|abbrech|absag|leeren|trennen)/i,
-};
-
-// Les verbes de création/décision et leur queue, pour retrouver le frère
-// qui défait ce que la porte a fait.
-const TAT_SUFFIX = /(Speichern|Anlegen|Erstellen|Erfassen|Hinzufuegen|Buchen|Setzen|Einreichen|Melden|Planen|Liefern|Zuordnen|Bestaetigen|Freigeben|Schliessen|Umschalten|Wechseln|Senden|Stellen|Uebernehmen|Entscheiden|Korrigieren|Anfordern|Vorschlagen|Belegen|Aendern)$/;
-const TAT_WORT = /^(speichern|anlegen|erstellen|erfassen|hinzufuegen|buchen|setzen|einreichen|melden|planen|liefern|zuordnen|bestaetigen|freigeben|schliessen|senden|stellen|uebernehmen|entscheiden|belegen|aendern|zuweisen|einsteigen)$/;
-
-// ------------------------------------------------------------
-//  LECTURE DU DÉPÔT
-// ------------------------------------------------------------
-function jsDateien(wurzel, aus = []) {
-  if (!existsSync(wurzel)) return aus;
-  for (const e of readdirSync(wurzel)) {
-    if (e === "__tests__" || e === "node_modules" || e.startsWith(".")) continue;
-    const p = join(wurzel, e);
-    if (statSync(p).isDirectory()) jsDateien(p, aus);
-    else if (e.endsWith(".js")) aus.push(p);
-  }
-  return aus;
-}
-
-const relSrc = (p) => "src/" + p.slice(SRC.length + 1).split("\\").join("/");
-
-/** Le module d'une porte : `src/modules/<mod>/…` → `<mod>` ; ailleurs, le
- *  dossier qui la porte (`data` pour src/data/repositories/…). */
-function modulVon(rel) {
-  const m = /^src\/modules\/([^/]+)\//.exec(rel);
-  if (m) return m[1];
-  const d = /^src\/([^/]+)\//.exec(rel);
-  return d ? d[1] : "src";
-}
-
-/** Les objets littéraux de premier niveau du fichier (`const kv = {`,
- *  `const tables = {` …) : c'est là que vit l'IMPLÉMENTATION derrière une
- *  façade d'une ligne. Sans eux, `return kv.annehmen(x)` donnerait une
- *  porte sans trace, sans cloche et sans verrou — trois rouges faux. */
-function hilfsObjekte(zeilen, nz) {
-  const raus = new Map();
-  for (let i = 0; i < nz.length; i++) {
-    const m = /^(?:const|let|var)\s+([A-Za-z_$][\w$]*)\s*=\s*\{\s*$/.exec(nz[i]);
-    if (!m) continue;
-    const methoden = new Map();
-    for (const me of methodenVonObjekt(zeilen, nz, i)) methoden.set(me.name, me);
-    if (methoden.size) raus.set(m[1], methoden);
-  }
-  return raus;
-}
-
-/** LES FONCTIONS LOCALES DU FICHIER. Une façade délègue aussi à une simple
- *  fonction du module (`chatRepository.senden` → `fassadeSenden`,
- *  `notation.*` → `spure`, `verwaltung.*` → ses helpers). Sans elles, ces
- *  portes paraîtraient muettes, sans cloche et sans verrou : trois rouges
- *  qui n'accuseraient que l'outil. Un seul niveau, comme pour les objets. */
-function hilfsFunktionen(zeilen, nz) {
-  const raus = new Map();
-  for (let i = 0; i < nz.length; i++) {
-    const m = /^(?:export\s+)?(?:async\s+)?function\s+([A-Za-z_$][\w$]*)\s*\(/.exec(nz[i])
-      || /^(?:export\s+)?const\s+([A-Za-z_$][\w$]*)\s*=\s*(?:async\s*)?\(/.exec(nz[i]);
-    if (!m) continue;
-    let tiefe = 0, begonnen = false, bis = i;
-    for (let j = i; j < zeilen.length && j < i + 220; j++) {
-      const auf = (nz[j].match(/\{/g) || []).length;
-      const zu = (nz[j].match(/\}/g) || []).length;
-      tiefe += auf - zu;
-      if (auf) begonnen = true;
-      bis = j;
-      if (begonnen && tiefe <= 0) break;
-      if (!begonnen && /;\s*$/.test(nz[j]) && j > i) break;   // une constante d'une ligne
-    }
-    if (bis > i) raus.set(m[1], { zeile: i + 1, bis: bis + 1 });
-  }
-  return raus;
-}
-
-/** Les lignes d'une méthode, avec leur NUMÉRO réel dans le fichier, leur
- *  texte brut (pour la preuve) et leur texte nu (pour la mesure). */
-function zeilenVon(methode, zeilen, nz) {
-  const von = methode.zeile - 1;
-  const anzahl = methode.koerper.split("\n").length;
-  const raus = [];
-  for (let i = von; i < Math.min(von + anzahl, zeilen.length); i++)
-    raus.push({ nr: i + 1, txt: zeilen[i], code: nz[i] });
-  return raus;
-}
-
-/** Le corps COMPLET d'une porte : sa façade, plus l'implémentation des
- *  objets locaux qu'elle appelle (un seul niveau — au delà, on mesurerait
- *  la maison entière à travers une porte). */
-function korpusVon(methode, zeilen, nz, objekte, funktionen) {
-  const eigen = zeilenVon(methode, zeilen, nz);
-  const raus = [...eigen];
-  const fassade = eigen.map((z) => z.code).join("\n");
-  const schonGesehen = new Set([methode.name]);
-  for (const [objName, methoden] of objekte) {
-    for (const [mName, me] of methoden) {
-      if (schonGesehen.has(objName + "." + mName)) continue;
-      const ruft = new RegExp("\\b" + objName + "\\s*\\.\\s*" + mName + "\\s*\\(");
-      if (!ruft.test(fassade)) continue;
-      if (me.zeile === methode.zeile) continue;         // la porte elle-même
-      schonGesehen.add(objName + "." + mName);
-      raus.push(...zeilenVon(me, zeilen, nz));
-    }
-  }
-  let geholt = 0;
-  for (const [fnName, fn] of funktionen || []) {
-    if (geholt >= 6) break;                             // on ne remonte pas la maison entière
-    if (fnName === methode.name || schonGesehen.has(fnName)) continue;
-    if (!new RegExp("\\b" + fnName + "\\s*\\(").test(fassade)) continue;
-    if (fn.zeile >= methode.zeile && fn.zeile <= methode.zeile + eigen.length) continue;
-    schonGesehen.add(fnName);
-    geholt++;
-    for (let i = fn.zeile - 1; i < fn.bis && i < zeilen.length; i++)
-      raus.push({ nr: i + 1, txt: zeilen[i], code: nz[i] });
-  }
-  return raus;
-}
-
-/** La signature : de la ligne du nom jusqu'à l'accolade ouvrante. */
-function signaturVon(korpus) {
-  let s = "";
-  for (const z of korpus.slice(0, 6)) {
-    s += " " + z.code;
-    if (/\)\s*\{/.test(z.code)) break;
-  }
-  return s;
-}
-
-/** Première ligne dont le CODE (commentaires et chaînes neutralisés)
- *  répond au motif. Rend { nr, beleg } ou null. */
-function suche(korpus, motif, bis = korpus.length) {
-  for (let i = 0; i < Math.min(bis, korpus.length); i++)
-    if (motif.test(korpus[i].code))
-      return { nr: korpus[i].nr, beleg: korpus[i].txt.trim().slice(0, 90) };
-  return null;
-}
-
-/** Même chose sur la ligne BRUTE, pour ce qui vit dans une CHAÎNE (« Grund
- *  ist Pflicht ») : la mesure neutralise les chaînes, donc un message de
- *  refus y est invisible. On n'accepte que les lignes qui portent VRAIMENT
- *  du code — sinon un commentaire qui cite le message ferait une preuve. */
-function sucheText(korpus, motif, bis = korpus.length) {
-  for (let i = 0; i < Math.min(bis, korpus.length); i++)
-    if (korpus[i].code.trim() && motif.test(korpus[i].txt))
-      return { nr: korpus[i].nr, beleg: korpus[i].txt.trim().slice(0, 90) };
-  return null;
-}
-
-const indexVon = (korpus, motif) => korpus.findIndex((z) => motif.test(z.code));
-
-// ------------------------------------------------------------
-//  LES MOTIFS, ÉCRITS UNE FOIS. Un rouge et un « sans objet » disent
-//  toujours la même phrase ; la recopier cinq mille fois pèserait un demi
-//  méga-octet DANS LE BUILD, pour rien. Le registre porte un code, et la
-//  légende voyage une seule fois — l'écran la relit.
-// ------------------------------------------------------------
-//  Les motifs sont RENDUS À L'ÉCRAN : ils parlent donc allemand, comme tout
-//  libellé de la maison (REZEPTE §4.7). Les commentaires, eux, restent en
-//  français.
-export const GRUENDE = {
-  L: "Nur Lesen: dieses Tor schreibt nichts in den Speicher",
-  A1: "Kein Akteur und keine Rolle in der Signatur: das Tor weiß nicht, wer handelt",
-  W1: "Keine Rechteprüfung vor dem Schreiben (weder darfSchreiben noch rolleFehler noch zugriffVerweigert)",
-  V1: "Keine Rechteprüfung vorhanden: es gibt nichts, was lebendig bleiben müsste (siehe WRONG ACTOR)",
-  V2: "Das Recht wird ohne ein Argument dieses Aufrufs gelesen: ein im laufenden Betrieb entzogenes Recht bliebe unbemerkt",
-  M0: "Dieses Modul IST die Monatssperre: es setzt sie, es fragt sie nicht ab",
-  M1: "Das Tor schreibt ein Datum, einen Monat oder einen Betrag, ohne die Monatssperre abzufragen",
-  M2: "Das Tor schreibt weder Datum noch Monat noch Betrag: ein geschlossener Monat friert hier nichts ein",
-  G0: "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet",
-  G1: "Ein Grund wird entgegengenommen, aber nie verlangt: eine Löschung ohne Grund geht durch",
-  G2: "Das Tor macht rückgängig oder löscht, ohne einen Grund zu verlangen",
-  S1: "Schreiben außerhalb des versionierten Speichers: keine Kollisionserkennung",
-  S2: "Kein Schreiben über sSet gefunden: die Version des Schlüssels wird nicht mitgeführt",
-  D1: "Zwischen dem erneuten Lesen des Zustands und dem Schreiben wird nichts abgelehnt: ein zweiter Klick spielt die Geste erneut",
-  I1: "Der Eintrag trägt keine Kennung: eine Wiederholung legt ein Duplikat an",
-  P1: "Stummes Schreiben: keine Zeile im Verlauf (Regel Nr. 158)",
-  N1: "Das Tor entscheidet und benachrichtigt niemanden",
-  N0: "Das Tor entscheidet nichts: kein Empfänger ist geschuldet",
-  R0: "Dieses Tor IST ein Rückweg",
-  R1: "Kein symmetrisches Tor in diesem Repository: was das Tor setzt, lässt sich nicht zurücknehmen",
-};
-/** Le vert du RÜCKWEG ne cite pas une ligne mais une PORTE : c'est la seule
- *  preuve qui ne vive pas dans un fichier. Le mot est allemand, il est rendu. */
-const RUECKWEG_WORT = "Symmetrisches Tor: ";
-
-const gruen = (beleg, wo) => (wo
-  ? { stand: "gruen", zeile: wo.nr, beleg: wo.beleg }
-  : { stand: "gruen", beleg });
-const rot = (code) => ({ stand: "rot", grund: code });
-const ohne = (code) => ({ stand: "ohne", grund: code });
-
-// ------------------------------------------------------------
-//  LES ONZE CONTRÔLES — un critère LISIBLE dans la source pour chacun.
-// ------------------------------------------------------------
-function kontrollenVon(tor) {
-  const { korpus, signatur, schreibend, geschwister, name } = tor;
-  const k = {};
-  const nichtSchreibend = "L";
-
-  // ① GOOD ACTOR — la porte reçoit un acteur ou un rôle.
-  k["GOOD ACTOR"] = !schreibend ? ohne(nichtSchreibend)
-    : (IDIOM.akteur.test(signatur)
-      ? gruen("", { nr: korpus[0].nr, beleg: korpus[0].txt.trim().slice(0, 90) })
-      : rot("A1"));
-
-  // ② WRONG ACTOR — un refus de droit est écrit AVANT le magasin.
-  const iSchreib = indexVon(korpus, IDIOM.sSet);
-  const rechtWo = suche(korpus, IDIOM.recht, iSchreib >= 0 ? iSchreib : korpus.length);
-  k["WRONG ACTOR"] = !schreibend ? ohne(nichtSchreibend) : (rechtWo ? gruen("", rechtWo) : rot("W1"));
-
-  // ③ LIVE RIGHT REMOVED — le droit est RELU à chaque appel : le contrôle
-  //    s'appuie sur un argument de CET appel, jamais sur une valeur gardée
-  //    au chargement du module.
-  if (!schreibend) k["LIVE RIGHT REMOVED"] = ohne(nichtSchreibend);
-  else if (!rechtWo) k["LIVE RIGHT REMOVED"] = ohne("V1");
-  else {
-    const argumente = (signatur.match(/[A-Za-z_$][\w$]*/g) || []);
-    const zeileDesRechts = korpus.find((z) => z.nr === rechtWo.nr);
-    const lebt = argumente.some((a) => a.length > 2 && new RegExp("\\b" + a + "\\b").test(zeileDesRechts.code))
-      || /\bawait\b/.test(zeileDesRechts.code);
-    k["LIVE RIGHT REMOVED"] = lebt ? gruen("", rechtWo) : rot("V2");
-  }
-
-  // ④ CLOSED MONTH — le verrou du mois de paie clos, là où un mois clos
-  //    gèle vraiment quelque chose (une date, un mois, un montant).
-  const monatWo = suche(korpus, IDIOM.monat);
-  const stoff = korpus.some((z) => IDIOM.monatsStoff.test(z.code));
-  // Le module `abschluss` EST le verrou : lui demander de se consulter
-  // lui-même n'a pas de sens (c'est lui qui ferme et qui rouvre).
-  k["CLOSED MONTH"] = !schreibend ? ohne(nichtSchreibend)
-    : (tor.modul === "abschluss" ? ohne("M0")
-      : (monatWo ? gruen("", monatWo) : (stoff ? rot("M1") : ohne("M2"))));
-
-  // ⑤ MISSING REASON — un motif est exigé quand la porte défait ou supprime.
-  const defait = IDIOM.rueckweg.test(name);
-  const grundWo = suche(korpus, IDIOM.grundPflicht) || sucheText(korpus, IDIOM.grundText);
-  k["MISSING REASON"] = !schreibend ? ohne(nichtSchreibend)
-    : (!defait ? ohne("G0")
-      : (grundWo ? gruen("", grundWo) : rot(IDIOM.grundFeld.test(signatur) ? "G1" : "G2")));
-
-  // ⑥ STALE VERSION/CAS — l'écriture passe par sSet, qui porte la version
-  //    (lib/storage.js : `versionen`, KOLLISION_MELDUNG, dix reprises).
-  const sSetWo = suche(korpus, IDIOM.sSet);
-  const fremdWo = suche(korpus, IDIOM.fremdeSchreibung);
-  k["STALE VERSION/CAS"] = !schreibend ? ohne(nichtSchreibend)
-    : (sSetWo ? gruen("", sSetWo) : rot(fremdWo ? "S1" : "S2"));
-
-  // ⑦ DOUBLE CLICK — le deuxième clic trouve l'état déjà posé. Le refus
-  //    compté est celui qui vient APRÈS la relecture de l'état et AVANT
-  //    l'écriture : un refus de DROIT, posé avant la lecture, ne dit rien
-  //    d'un second clic du même homme.
-  const iLies = indexVon(korpus, IDIOM.liestZustand);
-  let iRefus = -1;
-  if (iLies >= 0) {
-    for (let i = iLies + 1; i < korpus.length; i++) {
-      if (iSchreib >= 0 && i >= iSchreib) break;
-      if (IDIOM.refus.test(korpus[i].code)) { iRefus = i; break; }
-    }
-  }
-  k["DOUBLE CLICK"] = !schreibend ? ohne(nichtSchreibend)
-    : (iRefus >= 0
-      ? gruen("", { nr: korpus[iRefus].nr, beleg: korpus[iRefus].txt.trim().slice(0, 90) })
-      : rot("D1"));
-
-  // ⑧ IDEMPOTENCE — l'écrit est adressé par un identifiant stable, donc un
-  //    rejeu remplace au lieu d'empiler.
-  const kennWo = suche(korpus, IDIOM.kennung);
-  k["IDEMPOTENCE"] = !schreibend ? ohne(nichtSchreibend) : (kennWo ? gruen("", kennWo) : rot("I1"));
-
-  // ⑨ AUDIT — une entrée de Verlauf.
-  const spurWo = suche(korpus, IDIOM.spur);
-  k["AUDIT"] = !schreibend ? ohne(nichtSchreibend) : (spurWo ? gruen("", spurWo) : rot("P1"));
-
-  // ⑩ NOTIFICATION — la cloche, là où une DÉCISION attend un lecteur.
-  const meldWo = suche(korpus, IDIOM.meldung);
-  k["NOTIFICATION"] = !schreibend ? ohne(nichtSchreibend)
-    : (meldWo ? gruen("", meldWo) : (IDIOM.entscheidet.test(name) ? rot("N1") : ohne("N0")));
-
-  // ⑪ RÜCKWEG — une porte symétrique existe dans le même repository.
-  if (!schreibend) k["RÜCKWEG"] = ohne(nichtSchreibend);
-  else if (defait) k["RÜCKWEG"] = ohne("R0");
-  else {
-    const stamm = name.replace(TAT_SUFFIX, "");
-    const einWort = TAT_WORT.test(name);
-    const bruder = [...geschwister].find((g) => {
-      if (g === name) return false;
-      if (!IDIOM.rueckweg.test(g)) return false;
-      if (einWort) return true;                               // même domaine, même repository
-      return stamm.length >= 3 && g.startsWith(stamm);
-    });
-    k["RÜCKWEG"] = bruder ? gruen(RUECKWEG_WORT + bruder) : rot("R1");
-  }
-  return k;
-}
-
-// ------------------------------------------------------------
-//  LE BALAYAGE
-// ------------------------------------------------------------
-export function balayen(wurzel = SRC) {
-  const tore = [];
-  for (const p of jsDateien(wurzel)) {
-    const text = readFileSync(p, "utf8");
-    if (!/export\s+const\s+[A-Za-z_$][\w$]*\s*=\s*(seriellesRepository\s*\(|\{)/.test(text)) continue;
-    const zeilen = text.split("\n");
-    const nz = nacktAlle(zeilen);
-    const objekte = hilfsObjekte(zeilen, nz);
-    const funktionen = hilfsFunktionen(zeilen, nz);
-    const rel = relSrc(p);
-    for (const repo of repositoriesVon(text, p)) {
-      if (!/(Repository|Tor)$/.test(repo.exportName)) continue;
-      const namen = new Set(repo.methoden.map((m) => m.name));
-      for (const m of repo.methoden) {
-        const korpus = korpusVon(m, zeilen, nz, objekte, funktionen);
-        if (!korpus.length) continue;
-        const code = korpus.map((z) => z.code).join("\n");
-        const tor = {
-          porte: repo.exportName + "." + m.name,
-          name: m.name,
-          repository: repo.exportName,
-          modul: modulVon(rel),
-          datei: rel,
-          zeile: m.zeile,
-          schreibend: schreibt({ name: m.name, koerper: korpus.map((z) => z.txt).join("\n") }, repo.nurLesen)
-            && IDIOM.schreibMarke.test(code),
-          korpus,
-          signatur: signaturVon(korpus),
-          geschwister: namen,
-        };
-        tor.kontrollen = kontrollenVon(tor);
-        delete tor.korpus; delete tor.signatur; delete tor.geschwister; delete tor.name;
-        tore.push(tor);
-      }
-    }
-  }
-  tore.sort((a, b) => (a.modul + a.porte).localeCompare(b.modul + b.porte));
-  return tore;
-}
 
 /** UNE LIGNE PAR PORTE. Le registre pèse dans le BUILD (l'écran l'importe
  *  statiquement) et se relit dans un diff : indenté à la vitest, il faisait
@@ -464,29 +67,10 @@ function alsJson(o, tabellen) {
   return "{\n" + stuecke.join(",\n") + "\n}\n";
 }
 
-const zaehle = (tore) => {
-  const s = { portes: tore.length, gruen: 0, rot: 0, ohne: 0 };
-  for (const t of tore) for (const k of KONTROLLEN) {
-    const st = (t.kontrollen[k] || {}).stand;
-    if (st === "gruen") s.gruen++; else if (st === "rot") s.rot++; else s.ohne++;
-  }
-  return s;
-};
-
 const TORE = balayen();
 const SUMME = zaehle(TORE);
 
-/** L'EMPREINTE DES CRITÈRES. La mémoire ne vaut que pour un jeu de critères
- *  donné : si un idiome change (la maison se dote d'une nouvelle garde
- *  nommée, un mot de refus change), comparer l'ancien registre au nouveau
- *  accuserait le CODE d'une régression qui n'est que dans la RÈGLE. Le
- *  registre porte donc l'empreinte de la règle qui l'a écrit, et la garde
- *  ne parle que quand elle compare deux mesures comparables. */
-const KRITERIEN = JSON.stringify({
-  kontrollen: KONTROLLEN,
-  idiome: Object.fromEntries(Object.entries(IDIOM).map(([k, v]) => [k, v.source])),
-  tatSuffix: TAT_SUFFIX.source, tatWort: TAT_WORT.source,
-});
+// L'EMPREINTE DES CRITÈRES vit avec la règle qu'elle signe, dans le moteur.
 
 // La mémoire committée, si elle existe.
 const ALT = existsSync(ZIEL) ? JSON.parse(readFileSync(ZIEL, "utf8")) : null;
@@ -514,6 +98,7 @@ const RUECK = GLEICHE_REGEL ? rueckschritte(ALT, TORE) : [];
 // ------------------------------------------------------------
 //  ① LE DÉTECTEUR D'ABORD — un banc qui ne mesure rien ne prouve rien.
 // ------------------------------------------------------------
+
 describe("GATE SWEEP · le balayage lui-même", () => {
   it("SAIN — la maison rend bien un peuple de portes, réparties sur ses modules", () => {
     expect(TORE.length, "aucune porte trouvée : le balayage est cassé").toBeGreaterThan(400);
@@ -561,7 +146,16 @@ describe("GATE SWEEP · le balayage lui-même", () => {
     const TEMOIN = [
       'import { sSet, sGet, seriellesRepository } from "../../lib/storage.js";',
       "const kv = {",
-      "  async nackt({ id, monat, betrag }) { await sSet(KEY, { id, monat, betrag }); },",
+      // Le témoin nu POSE de l'argent, et il l'écrit comme la maison l'écrit :
+      // un CHAMP, avec son deux-points. L'instrument ne compte plus l'argent dont
+      // on PARLE (une cloche, une ligne de Verlauf en citent sans rien poser dans
+      // un mois) mais celui qu'une porte POSE — un témoin qui nommait `betrag`
+      // en raccourci ne portait donc plus la matière que ④ surveille.
+      // 23.09.2026 — et il EMPILE sur ce qu'il relit, sans rien refuser : c'est la
+      // forme réelle d'une porte que le second clic double. Une porte qui
+      // REMPLACE la clé entière par la valeur reçue (D4) ne double rien, et
+      // un témoin écrit ainsi n'aurait plus rien prouvé sur ⑦.
+      "  async nackt({ id, monat, betrag }) { const S = await sGet(KEY, []); await sSet(KEY, [...S, { id, monat, betrag: betrag }]); },",
       "  async voll({ id, monat, grund, rolle, schreibRechte }) {",
       "    if (!darfSchreiben(rolle, \"demo\", schreibRechte)) throw new Error(\"kein Recht\");",
       "    await monatsTor(monat, \"\");",

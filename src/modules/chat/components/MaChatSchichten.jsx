@@ -309,13 +309,18 @@ function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt, nurLesen 
   // distrait sur un téléphone ne doit pas retirer la parole de quelqu'un.
   const zieheZurueck = async (nachricht) => {
     const nachrichtId = nachricht && nachricht.id;
-    if (!await frage({
+    // 23.09.2026 (Gate Sweep ⑤) — et le MOTIF, que la règle du 04.09 exige et
+    // que la porte refuse désormais d'omettre. Avec `eingabe`, la boîte
+    // répond `{ ok, text }`.
+    const a = await frage({
       titel: tt("Nachricht zurückziehen?"),
       text: (nachricht && nachricht.text) || "",
       details: tt("Die Nachricht bleibt für alle sichtbar, aber nur noch als „Gelöscht“ — der Text ist dann weg."),
       okLabel: tt("Ja, zurückziehen"),
-    })) return;
-    const r = await konv.zuruecknehmen(nachrichtId, null, { nurLesen });
+      eingabe: { label: tt("Grund (Pflicht)"), pflicht: true },
+    });
+    if (!a || !a.ok) return;
+    const r = await konv.zuruecknehmen(nachrichtId, a.text, { nurLesen });
     if (r && r.verboten) { sageRefus(r.verboten); return; }
     setBearbeite(null); setHinweis(null);
   };

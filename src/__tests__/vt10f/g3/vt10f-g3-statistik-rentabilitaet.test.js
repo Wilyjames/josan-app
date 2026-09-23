@@ -264,8 +264,7 @@ describe("§5 NEGATIVE RIGHTS · le domaine kosten n'est ni Verwaltung ni Projek
       expect(res.kostenmodell.material).toBe("pauschal_tage");
       // Remise au standard pour ne pas polluer les bancs voisins de ce fichier.
       await alsAkteur(AKTEURE.statistiker, () => statistikRepository.kostenmodellZuruecksetzen({
-        kategorie: "material", akteur: AKTEURE.statistiker.name, drole: "statistiker", monat: null,
-      }));
+        kategorie: "material", akteur: AKTEURE.statistiker.name, drole: "statistiker", monat: null, grund: "Zurück zum Standard" }));
       const apres = await statistikRepository.uebersicht();
       expect(apres.einstellungen.kostenmodell.material, "retour exact au standard")
         .toBe(avant.einstellungen.kostenmodell.material);

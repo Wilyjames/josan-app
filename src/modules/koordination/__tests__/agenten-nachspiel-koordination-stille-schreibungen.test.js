@@ -45,9 +45,9 @@ describe("REJEU n°158 · koordination — les dix gestes tracent", () => {
       ["todoOrganisationAkzeptieren", () => koordinationRepository.todoOrganisationAkzeptieren({ id: t.id })],
       ["todoNachricht", () => koordinationRepository.todoNachricht({ id: t.id, von: "Wilfrid", text: "los geht's" })],
       ["zielStatus", () => koordinationRepository.zielStatus({ id: z.id, status: "erreicht", wer: "Wilfrid" })],
-      ["zielLoeschen", () => koordinationRepository.zielLoeschen(z.id)],
-      ["berichtLoeschen", () => koordinationRepository.berichtLoeschen(b.id)],
-      ["todoLoeschen", () => koordinationRepository.todoLoeschen(t.id)],
+      ["zielLoeschen", () => koordinationRepository.zielLoeschen(z.id, "Ziel ist hinfaellig")],
+      ["berichtLoeschen", () => koordinationRepository.berichtLoeschen(b.id, "Bericht doppelt abgelegt")],
+      ["todoLoeschen", () => koordinationRepository.todoLoeschen(t.id, "Aufgabe erledigt sich anders")],
     ];
     for (const [name, fn] of gestes) {
       const { neu } = await gespielt(fn);

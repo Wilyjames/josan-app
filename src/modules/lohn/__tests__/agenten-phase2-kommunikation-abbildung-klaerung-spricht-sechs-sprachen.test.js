@@ -85,7 +85,7 @@ async function achtGesten() {
   // Les deux retours : ils passent par la garde de rôle (matrice `abschluss`).
   await lohnKlaerungRepository.freigabeZuruecknehmen(f.id, "Falscher Monat", "Petra Ohm", "lohn");
   await lohnKlaerungRepository.fallVerwerfen(f.id, "Doppelt erfasst", "Petra Ohm", "lohn");
-  await lohnKlaerungRepository.verwerfenZuruecknehmen(f.id, "Petra Ohm", "lohn");
+  await lohnKlaerungRepository.verwerfenZuruecknehmen(f.id, "Nicht doppelt — zweite Schicht", "Petra Ohm", "lohn");
   return f;
 }
 

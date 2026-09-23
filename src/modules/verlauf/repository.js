@@ -42,7 +42,7 @@
 import { logEreignis, verlaufListe, verlaufAkteur } from "../../lib/verlauf.js";
 import { korrekturEintrag, istKorrektur } from "../../lib/konsequenzen.js";
 import { notificationsRepository } from "../notifications/repository.js";
-import { istAdmin, ansichtenVon } from "../../lib/roles.js";
+import { istAdmin, ansichtenVon, darfSchreiben, schreibRechteAktuell } from "../../lib/roles.js";
 
 const clean = (s) => String(s == null ? "" : s).trim();
 
@@ -143,7 +143,12 @@ export const verlaufRepository = {
     const rolle = clean(drole) || clean(sess.rolle);
     const o = original || {};
 
-    if (!darfRichtigstellen(rolle)) {
+    // 23.09.2026 (Gate Sweep ③) — ET LE DROIT DU JOUR, PAS SEULEMENT CELUI DE LA
+    // CARTE. `darfRichtigstellen` lit la carte des vues, figée dans le code ;
+    // le domaine `verlauf` de la matrice d'écriture porte les mêmes rôles par
+    // défaut, mais la Lohnbuchhaltung peut le retirer dans les Stammdaten — et
+    // ce retrait doit valoir à l'appel suivant, pas au prochain déploiement.
+    if (!darfRichtigstellen(rolle) || !darfSchreiben("verlauf", rolle, schreibRechteAktuell())) {
       return { ok: false, fehler: "Richtigstellung nicht erlaubt — nur wer den ganzen Verlauf liest, darf ihn richtigstellen." };
     }
     // Une correction ne se corrige pas en boucle : on corrige la ligne

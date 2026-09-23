@@ -57,6 +57,13 @@ export default function BaremEditor({ basis, wer, tt, onSpeichern, onAbbrechen }
   // toute bonne foi. Le champ ci-dessous est cette voie — et la garde y sert.
   const [einfuegen, setEinfuegen] = useState("");
   const [fremde, setFremde] = useState({});
+  // 23.09.2026 (Gate Sweep ⑧) — LA CLEF DE CET ENVOI, frappée à l'ouverture
+  // de l'éditeur (`clientRequestId`, comme kraftstoff et notation) : un second
+  // « Speichern » du même éditeur n'empile pas une seconde ligne d'historique,
+  // une nouvelle ouverture reste un nouveau geste. `onSpeichern` la reçoit en
+  // second argument et la remet à `baremRepository.wechseln`.
+  const [ruf] = useState(() => "bar-" + Math.random().toString(36).slice(2, 12)
+    + Date.now().toString(36));
 
   // On calcule le verdict À CHAQUE FRAPPE, pas au moment d'enregistrer :
   // découvrir qu'une clé a été écartée APRÈS avoir cliqué « enregistrer »
@@ -139,7 +146,7 @@ export default function BaremEditor({ basis, wer, tt, onSpeichern, onAbbrechen }
           le bouton dit à quoi ce gris tient, pour qui ne la lit pas. */}
       <button className="linkbtn" disabled={ungueltig.length > 0}
         title={ungueltig.length > 0 ? tt("Zuerst die ungültigen Werte korrigieren") : ""}
-        onClick={() => onSpeichern(pruefung.gewichte)}>{tt("Speichern")}</button>
+        onClick={() => onSpeichern(pruefung.gewichte, ruf)}>{tt("Speichern")}</button>
       <button className="linkbtn" onClick={onAbbrechen}>{tt("Abbrechen")}</button>
       {wer ? <span className="fns gb-note">{wer}</span> : null}
     </div>

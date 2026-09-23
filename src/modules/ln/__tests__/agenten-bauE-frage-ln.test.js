@@ -179,7 +179,10 @@ describe("§F · LN-Management — aucun chemin direct ne reste ouvert", () => {
 //  D · Sakra — retirer un Nachweis : l'autre moitié de la règle
 // ============================================================
 describe("règle du 04.09 · « entfernen » — l'acte IRRÉVERSIBLE le DIT", () => {
-  const b = () => bloc(SAKRA, "const zuruecknehmen = async (eintrag) => {", "await entfernen(eintrag);");
+  // 17.09.2026 — l'appel porte désormais le MOTIF saisi dans la boîte
+  // (Gate Sweep ⑤ : un retrait de preuve dit pourquoi). Le bloc que ce banc
+  // lit est le même, sa dernière ligne a juste un second argument.
+  const b = () => bloc(SAKRA, "const zuruecknehmen = async (eintrag) => {", "await entfernen(eintrag,");
 
   it("`frage` est importée dans l'écran du Sakra", () => {
     expect(SAKRA).toContain('import { frage } from "../../../lib/frage.js";');
@@ -199,7 +202,13 @@ describe("règle du 04.09 · « entfernen » — l'acte IRRÉVERSIBLE le DIT", (
   });
 
   it("③ un « non » arrête tout — la boîte précède `entfernen`", () => {
-    expect(b()).toMatch(/if \(!await frage\(\{[\s\S]*?\}\)\) return;/);
+    // 17.09.2026 — la boîte capture aussi le MOTIF (Gate Sweep ⑤). Elle rend
+    // alors `{ ok, text }` et non plus un booléen : le « non » se lit sur
+    // `ok`, et c'est toujours lui qui arrête tout avant `entfernen`.
+    expect(b()).toMatch(/if \(!antwort \|\| !antwort\.ok\) return;/);
+    // et la boîte vient bien AVANT ce refus : le bloc lu commence à la
+    // déclaration et s'arrête à l'appel, la question est donc dedans.
+    expect(b().indexOf("await frage({")).toBeGreaterThan(-1);
   });
 
   it("④ le mot d'irréversibilité EST là — le rec ne va dans aucune corbeille", () => {

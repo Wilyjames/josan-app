@@ -112,7 +112,7 @@ describe("S33 · KONF2 (2ᵉ passe) — la porte ne marque QUE ce qui est encore
   });
 
   it("② l'Ausgabe DÉJÀ RENDUE du partant n'est plus marquée — « encore sorties », le mot du scénario", async () => {
-    const r = await materialRepository.mitarbeiterEntfernt(WEG, "Wilfrid", NAME);
+    const r = await materialRepository.mitarbeiterEntfernt(WEG, "Wilfrid", NAME, "Banc: Austritt");
     const bs = await lies();
     expect(zeile(bs, "b-a-aus").austrittOffen,
       "les 3 Handlampen sont sur l'étagère depuis le 20.08 : rien à décider").toBeUndefined();
@@ -132,7 +132,7 @@ describe("S33 · KONF2 (2ᵉ passe) — la porte ne marque QUE ce qui est encore
       && !b.storniert && !b.fehlgeschlagen);
     expect(alt.map((b) => b.id).sort(), "avant : les TROIS, rendues comprises")
       .toEqual(["b-a-aus", "b-b-aus", "b-c-aus"]);
-    const r = await materialRepository.mitarbeiterEntfernt(WEG, "Wilfrid", NAME);
+    const r = await materialRepository.mitarbeiterEntfernt(WEG, "Wilfrid", NAME, "Banc: Austritt");
     expect(r.positionen, "après : les deux qu'il porte encore").toBe(2);
     // Et l'autorité qui tranche est bien celle que l'écran affiche sous la
     // ligne : le partant n'est PLUS porteur du couple soldé pour lui.
@@ -145,14 +145,14 @@ describe("S33 · KONF2 (2ᵉ passe) — la porte ne marque QUE ce qui est encore
   it("③b un article que l'inventaire ne connaît plus se juge comme les autres", async () => {
     const S = await sGet(MATERIAL_KEY, null);
     await sSet(MATERIAL_KEY, { ...S, inventar: [] });
-    const r = await materialRepository.mitarbeiterEntfernt(WEG, "Wilfrid", NAME);
+    const r = await materialRepository.mitarbeiterEntfernt(WEG, "Wilfrid", NAME, "Banc: Austritt");
     expect(r.positionen,
       "le verdict vient des MOUVEMENTS, pas de la fiche d'article — même compte").toBe(2);
     expect(zeile(await lies(), "b-a-aus").austrittOffen).toBeUndefined();
   });
 
   it("④ le Verlauf ne parle plus d'un matériel rentré, et la trace garde son sens", async () => {
-    await verwaltungRepository.mitarbeiterEntfernt(WEG, "Wilfrid", NAME);
+    await verwaltungRepository.mitarbeiterEntfernt(WEG, "Wilfrid", NAME, "Banc: Austritt");
     const v = (await verlaufListe()).filter((e) => e.aktion === "ausgabe_offen_nach_austritt");
     expect(v.map((e) => e.ref).sort(), "une ligne par position ENCORE dehors, pas une de plus")
       .toEqual(["b-b-aus", "b-c-aus"]);
@@ -166,7 +166,7 @@ describe("S33 · KONF2 (2ᵉ passe) — la porte ne marque QUE ce qui est encore
 
   it("⑤ la signature d'échec du scénario tient toujours : RIEN ne rentre tout seul", async () => {
     const vorher = await lies();
-    await materialRepository.mitarbeiterEntfernt(WEG, "Wilfrid", NAME);
+    await materialRepository.mitarbeiterEntfernt(WEG, "Wilfrid", NAME, "Banc: Austritt");
     const S = await sGet(MATERIAL_KEY, null);
     expect(S.bewegungen, "aucun mouvement ne s'invente").toHaveLength(vorher.length);
     expect(S.bewegungen.filter((b) => b.typ === "rueckgabe"),
@@ -179,7 +179,7 @@ describe("S33 · KONF2 (2ᵉ passe) — la porte ne marque QUE ce qui est encore
 
 describe("S33 · KONF2 (2ᵉ passe) — le chip « 🚪 Empfänger entfernt » et son accusation", () => {
   it("⑥ L'ACCUSATION FAUSSE EST LEVÉE : la position du COLLÈGUE ne porte plus le chip du partant", async () => {
-    await materialRepository.mitarbeiterEntfernt(WEG, "Wilfrid", NAME);
+    await materialRepository.mitarbeiterEntfernt(WEG, "Wilfrid", NAME, "Banc: Austritt");
     const S = await sGet(MATERIAL_KEY, null);
     const offen = offeneRueckgaben(S.inventar, S.bewegungen, [], new Date("2026-09-05T18:00:00.000Z"), []);
     const mitChip = offen
@@ -193,7 +193,7 @@ describe("S33 · KONF2 (2ᵉ passe) — le chip « 🚪 Empfänger entfernt » e
   });
 
   it("⑦ le chip NAÎT même quand la Baustelle a été saisie avec des espaces", async () => {
-    await materialRepository.mitarbeiterEntfernt(WEG, "Wilfrid", NAME);
+    await materialRepository.mitarbeiterEntfernt(WEG, "Wilfrid", NAME, "Banc: Austritt");
     const S = await sGet(MATERIAL_KEY, null);
     // La ligne `b-c-aus` porte « ␣␣P-KETTE-K2B-BAU␣ » ; la position, elle, est
     // clée « P-KETTE-K2B-BAU ». L'ancienne comparaison brute rendait `false` —
@@ -205,7 +205,7 @@ describe("S33 · KONF2 (2ᵉ passe) — le chip « 🚪 Empfänger entfernt » e
   });
 
   it("⑧ une marque ANNULÉE depuis ne se lit plus (storniert · fehlgeschlagen)", async () => {
-    await materialRepository.mitarbeiterEntfernt(WEG, "Wilfrid", NAME);
+    await materialRepository.mitarbeiterEntfernt(WEG, "Wilfrid", NAME, "Banc: Austritt");
     const S = await sGet(MATERIAL_KEY, null);
     const storniert = S.bewegungen.map((b) => (b.id === "b-b-aus" ? { ...b, storniert: true } : b));
     expect(empfaengerEntferntAuf(storniert, { artikelId: "MB-2", baustelle: BAU })).toBe(false);

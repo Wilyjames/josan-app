@@ -156,7 +156,7 @@ describe("CHAT · R6 — zurücknehmen : la bulle reste, vidée, et le DIT", () 
 
   it("une bulle déjà retirée ne se re-corrige pas", async () => {
     const { msg } = await schickeAlsMich("Falsche Ansage");
-    await chatRepository.nachrichtZuruecknehmen(FADEN, msg.id, { michId: MICH });
+    await chatRepository.nachrichtZuruecknehmen(FADEN, msg.id, { michId: MICH, grund: "Falscher Faden" });
     const r = await chatRepository.nachrichtBearbeiten(FADEN, msg.id,
       { text: "doch nicht", michId: MICH });
     expect(r.verboten).toBe("zurueckgezogen");

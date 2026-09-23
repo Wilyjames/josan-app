@@ -39,6 +39,7 @@
 //  depuis deux files différentes ne se protègent pas l'une de l'autre.
 // ============================================================
 import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
+import { torWache } from "../../lib/torwache.js";
 import { clean } from "../../lib/format.js";
 import { dateLabel } from "../../lib/dates.js";
 import { logEreignis } from "../../lib/verlauf.js";
@@ -389,7 +390,11 @@ const _lohnExportRepositoryRoh = {
 // ensemble ne se chevauchent plus — le second relit ce que le premier a écrit,
 // donc il archive vraiment ce qu'il remplace. Les lectures restent hors file.
 export const lohnExportRepository = seriellesRepository(
-  LOHNEXPORT_KEY, _lohnExportRepositoryRoh, { nurLesen: ["liste"] });
+  LOHNEXPORT_KEY, _lohnExportRepositoryRoh, { nurLesen: ["liste"],
+  // 17.09.2026 — domaine `lohn_export`, celui que les quatre exports portent
+  // deja a l'ecran.
+  wache: torWache("lohn_export"),
+});
 
 // ------------------------------------------------------------
 //  LA PORTE QUE L'ÉCRAN APPELLE — une seule, et elle ne lève JAMAIS.

@@ -92,8 +92,8 @@ describe("R07 · A13 — chaque decision laisse SA ligne", () => {
     const a = await verwaltungRepository.psaArtikelSpeichern({ name: "P-A13-Schuh", bestand: 0, mindest: 2 });
     const b = await verwaltungRepository.psaBestellungSpeichern({ artikelId: a.id, menge: 3, betrag: 150 });
     await verwaltungRepository.psaBestellungLiefern(b.id);
-    await verwaltungRepository.psaBestellungLoeschen(b.id);
-    await verwaltungRepository.psaArtikelLoeschen(a.id);
+    await verwaltungRepository.psaBestellungLoeschen(b.id, { grund: "Banc: geprüfte Löschung" });
+    await verwaltungRepository.psaArtikelLoeschen(a.id, { grund: "Banc: geprüfte Löschung" });
     const alle = await aktionen();
     for (const k of ["psa_artikel_angelegt", "psa_bestellung_angelegt", "psa_bestellung_geliefert",
       "psa_bestellung_geloescht", "psa_artikel_geloescht"])
@@ -111,12 +111,12 @@ describe("R07 · A13 — chaque decision laisse SA ligne", () => {
     });
     const ang = await letzte("schulung_angelegt");
     expect(ang.details).toMatchObject({ thema: "P-A13-Kurs", von: "2026-10-01", bis: "2026-10-02", kosten: 90 });
-    await verwaltungRepository.schulungLoeschen(s.id);
+    await verwaltungRepository.schulungLoeschen(s.id, { grund: "Banc: geprüfte Löschung" });
     const wegS = await letzte("schulung_geloescht");
     expect(wegS.vorher, "une suppression sans trace efface l'objet ET le fait qu'il ait existe").toBe("P-A13-Kurs");
 
     const t = await verwaltungRepository.dokumentTypSpeichern({ name: "P-A13-Weg", kategorie: "schein" });
-    await verwaltungRepository.dokumentTypLoeschen(t.id, "P-Verwaltung");
+    await verwaltungRepository.dokumentTypLoeschen(t.id, "P-Verwaltung", "Banc: geprüfte Löschung");
     const wegT = await letzte("dokumenttyp_geloescht");
     expect(wegT.vorher).toBe("P-A13-Weg");
     expect(wegT.nachher).toBeNull();

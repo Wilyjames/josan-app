@@ -71,7 +71,7 @@ describe("REJEU n°158 · fuhrpark — les ONZE gestes que le premier banc n'ava
 
     // Effacer une période, c'est effacer QUI roulait du … au … : la ligne doit
     // nommer ce qui part, sinon le passé du véhicule s'évapore (n°129).
-    const weg = await gespielt(() => fuhrparkRepository.zuordnungPeriodeLoeschen({ id: z.id }));
+    const weg = await gespielt(() => fuhrparkRepository.zuordnungPeriodeLoeschen({ id: z.id, grund: "Banc: geprüfte Löschung" }));
     ligneGeprueft(weg.neu, "zuordnungPeriodeLoeschen");
     expect(JSON.stringify(weg.neu[0]), "la suppression ne nomme pas la personne qui roulait")
       .toContain("ma-9");
@@ -85,7 +85,7 @@ describe("REJEU n°158 · fuhrpark — les ONZE gestes que le premier banc n'ava
     ligneGeprueft(e.neu, "ereignisSpeichern");
     const id = (e.res && (e.res.id || (e.res.ereignis || {}).id));
     expect(id, "aucun événement posé").toBeTruthy();
-    ligneGeprueft((await gespielt(() => fuhrparkRepository.ereignisLoeschen(id))).neu, "ereignisLoeschen");
+    ligneGeprueft((await gespielt(() => fuhrparkRepository.ereignisLoeschen({ id: id, grund: "Banc: geprüfte Löschung" }))).neu, "ereignisLoeschen");
   });
 
   it("le COÛT effacé se dit AVEC son montant (Q7 : une décision d'argent se trace avec son montant)", async () => {
@@ -93,7 +93,7 @@ describe("REJEU n°158 · fuhrpark — les ONZE gestes que le premier banc n'ava
     const k = await fuhrparkRepository.kfzKostenSpeichern(
       { fahrzeugId: f.id, art: "reparatur", betrag: 333.5, datum: "2026-09-01" });
     const id = k && (k.id || (k.kosten || {}).id);
-    const weg = await gespielt(() => fuhrparkRepository.kfzKostenLoeschen(id));
+    const weg = await gespielt(() => fuhrparkRepository.kfzKostenLoeschen({ id: id, grund: "Banc: geprüfte Löschung" }));
     ligneGeprueft(weg.neu, "kfzKostenLoeschen");
     expect(JSON.stringify(weg.neu[0]), "le montant effacé n'est nulle part dans la ligne")
       .toContain("333.5");
@@ -106,7 +106,7 @@ describe("REJEU n°158 · fuhrpark — les ONZE gestes que le premier banc n'ava
         bis: "2026-12-31", beitrag: 480 }));
     ligneGeprueft(v.neu, "versicherungSpeichern");
     const id = v.res && v.res.id;
-    ligneGeprueft((await gespielt(() => fuhrparkRepository.versicherungLoeschen(id))).neu,
+    ligneGeprueft((await gespielt(() => fuhrparkRepository.versicherungLoeschen({ id: id, grund: "Banc: geprüfte Löschung" }))).neu,
       "versicherungLoeschen");
   });
 
@@ -116,7 +116,7 @@ describe("REJEU n°158 · fuhrpark — les ONZE gestes que le premier banc n'ava
       { fahrzeugId: f.id, art: "schein", titel: "Fahrzeugschein",
         dateiId: "d-9", dateiName: "schein.pdf", wer: "Wilfrid" });
     const id = d && (d.id || (d.dokument || {}).id);
-    const weg = await gespielt(() => fuhrparkRepository.fahrzeugDokumentLoeschen(id));
+    const weg = await gespielt(() => fuhrparkRepository.fahrzeugDokumentLoeschen({ id: id, grund: "Banc: geprüfte Löschung" }));
     ligneGeprueft(weg.neu, "fahrzeugDokumentLoeschen");
     expect(JSON.stringify(weg.neu[0]), "la pièce part sans dire laquelle")
       .toContain("Fahrzeugschein");

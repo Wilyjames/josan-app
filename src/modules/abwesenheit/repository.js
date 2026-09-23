@@ -49,6 +49,7 @@
 //  qu'elle perd, c'est le dernier mot.
 // ============================================================
 import { sGet, seriellesRepository } from "../../lib/storage.js";
+import { torWache } from "../../lib/torwache.js";
 import { abwesenheitUeberschneidung, abwesenheitDatumFehler } from "./logic.js";
 import { ueberschneidungVerdikt } from "../antraege/logic.js";
 
@@ -153,4 +154,9 @@ export const _abwesenheitTorRoh = kv;
 /** La porte, dans la file d'ecriture de SA cle : deux gestes ne se
  *  chevauchent plus, et le second relit ce que le premier a ecrit. */
 export const abwesenheitTor = seriellesRepository(ABWESENHEIT_KEY, kv,
-  { nurLesen: ["liste"] });
+  { nurLesen: ["liste"],
+  // 17.09.2026 — domaine `abwesenheit` : EXACTEMENT les profils qui peuvent
+  // ouvrir la vue « abwesenheiten » aujourd'hui. Le Mitarbeiter, lui, n'a pas
+  // de profil Dispo : la garde se tait pour lui (il depose un Antrag).
+  wache: torWache("abwesenheit"),
+});

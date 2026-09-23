@@ -39,7 +39,7 @@ describe("REJEU n°158 · material", () => {
     const a = (await gespielt(() => materialRepository.inventarSpeichern(
       { name: "Nachspiel-Kegel", kategorie: "absperrung", bestand: 4 }))).res;
     const f = await gespielt(() => materialRepository.inventarFeld(a.id, "bestand", "9"));
-    const d = await gespielt(() => materialRepository.inventarLoeschen(a.id));
+    const d = await gespielt(() => materialRepository.inventarLoeschen(a.id, "Artikel wird nicht mehr geführt"));
     expect(f.neu.length, "une correction de stock est passée en silence").toBeGreaterThan(0);
     expect(d.neu.length, "une suppression d'article est passée en silence").toBeGreaterThan(0);
   });

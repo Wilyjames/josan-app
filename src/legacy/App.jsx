@@ -6990,9 +6990,12 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     })()}
     {baremOffen&&!nurLesen&&<BaremEditor basis={gewichte} wer={drole||"dispo"} tt={tt}
       onAbbrechen={()=>setBaremOffen(false)}
-      onSpeichern={(g)=>{setBaremOffen(false);
+      onSpeichern={(g,ruf)=>{setBaremOffen(false);
+        // 23.09.2026 (Gate Sweep ⑧) — la clef que l'éditeur frappe à l'ouverture
+        // (`ruf`) va jusqu'à la porte : un double « Speichern » ne pose qu'UN
+        // changement de barème dans l'historique.
         baremRepository.wechseln({nach:{strategie:STRATEGIE.BENUTZERDEFINIERT,gewichte:g},
-          wer:drole||"dispo",abIso:isoDay(new Date())},drole||"dispo")
+          wer:drole||"dispo",abIso:isoDay(new Date()),clientRequestId:ruf||null},drole||"dispo")
           .then(r=>{if(!r.ok)toast(tt("Barème nicht gespeichert"),"warn");
             else toast(tt("Barème gespeichert"),"ok");})
           .catch(err=>console.warn("[barem]",err));}}/>}
@@ -7957,9 +7960,18 @@ function WhatsAppExport({data,week,wi,hinweise,conf,setConf,waState,setWaState,t
   // n°323 : le pendant DISPO de la clé `state:conf`. `names` vient du plan,
   // donc déjà `clean` — rien ne change aujourd'hui ; mais la clé cesse d'avoir
   // deux fabricants, et c'est l'entrée que le salarié relit l. 9016.
+  // 23.09.2026 (Gate Sweep ⑤) — reprendre la confirmation d'un homme remet sa
+  // semaine à « offen » : la boîte le dit, et demande le MOTIF que la porte
+  // exige désormais.
   const toggleConf=async(name)=>{const key=wKey(week.tag,name);
-    if(conf[key]){const n={...conf};delete n[key];
-      await bestaetigungRepository.zuruecknehmen(week.tag,name); // P2 : le tri-état repart à « offen »
+    if(conf[key]){
+      const a=await frage({titel:tt("Bestätigung zurücknehmen?"),text:name,
+        details:tt("Die Woche steht danach wieder auf „offen“ — die Disposition fragt erneut nach."),
+        gefahr:true,okLabel:tt("Zurücknehmen"),
+        eingabe:{label:tt("Grund (Pflicht)"),pflicht:true}});
+      if(!a||!a.ok)return;
+      const n={...conf};delete n[key];
+      await bestaetigungRepository.zuruecknehmen(week.tag,name,a.text.trim()); // P2 : le tri-état repart à « offen »
       setConf(n);toast(`Bestätigung von ${name} zurückgenommen`);}
     else{setConf({...conf,[key]:new Date().toISOString()+"|whatsapp"});toast(`${name}: als bestätigt markiert (WhatsApp) ✓`);}};
   const eins=useMemo(()=>weekEinsaetze(week).filter(e=>e.wirk.zaehlt),[week]);
@@ -8386,8 +8398,12 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data}){
       const m0=maByName(data&&data.stammdaten,a.name);
       if(!m0)stornoSatz="Antrag storniert — kein Mitarbeiter zu diesem Namen: Konto NICHT geändert";
       else{
+        // 17.09.2026 (Gate Sweep ⑤) — la porte exige la CAUSE du storno. Ici
+        // elle est ecrite noir sur blanc par le geste qui vient d'avoir lieu :
+        // la demande passe de « genehmigt » au statut choisi.
         const r=await verwaltungRepository.urlaubStornieren({maId:m0.id,antragId:a.id,
-          akteur:DROLE_LABEL[drole]||"Verwaltung"})
+          akteur:DROLE_LABEL[drole]||"Verwaltung",
+          grund:`Antrag ${status||"storniert"} — Urlaub zurückgebucht`})
           .catch(e=>{console.warn("[urlaub] Storno",e);toast("Rückbuchung fehlgeschlagen — das Konto wurde NICHT geändert","err");return null;});
         stornoSatz=r&&r.tage>0?`Antrag storniert — Tage zurückgebucht: ${r.tage}`
           :(r?"Antrag storniert — 0 Tage zurückgebucht (nichts war abgezogen)":"Antrag storniert — Konto NICHT geändert");
@@ -10194,10 +10210,16 @@ function MaterialView({data,week,wi,updateWeek,msgs,setMsgs,toast,account,dispoP
     // 04.09.2026, règle (1) : « Backup » n'est pas l'un des trois mots que la
     // maison reconnaît comme irréversibilité — la phrase manquait.
     zeilen.push(tt("Dieser Schritt ist unwiderruflich."));
-    if(!await frage({titel:tt("Artikel wirklich aus dem Inventar entfernen?"),
+    // 17.09.2026 (Gate Sweep ⑤) — et le MOTIF, comme partout où la maison
+    // efface une preuve. Tout ce qui part est déjà nommé au-dessus ; ce qui
+    // manquait, c'est POURQUOI on l'a voulu — la seule chose qu'un lecteur ne
+    // pourra jamais reconstituer six mois plus tard.
+    const rep=await frage({titel:tt("Artikel wirklich aus dem Inventar entfernen?"),
       text:`${r.name} · ${tt("Bestand")} ${r.bestand}${r.einheit?" "+r.einheit:""}`,
-      details:zeilen.join("\n"),okLabel:tt("OK, löschen")}))return;
-    await mat.inventarLoeschen(r.id);toast(tt("Artikel entfernt"));};
+      details:zeilen.join("\n"),gefahr:true,okLabel:tt("OK, löschen"),
+      eingabe:{label:tt("Grund der Löschung (wird protokolliert)"),pflicht:true}});
+    if(!rep||!rep.ok)return;
+    await mat.inventarLoeschen(r.id,rep.text,verlaufAkteur()?.name||"Material");toast(tt("Artikel entfernt"));};
   // Aperçu intégré (DateiVorschau) — les navigateurs bloquent la navigation
   // vers une data:-URL (onglet blanc) → jamais de window.open ici.
   const[matVorschau,setMatVorschau]=useState(null);
@@ -12968,7 +12990,11 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
       // 05.09.2026, S33 (KONF2) : le NOM voyage avec l'identifiant — une
       // Ausgabe sortie au nom libre n'a pas d'`empfaengerId` et resterait
       // dehors sans marque (material/repository.js, `mitarbeiterEntfernt`).
-      if(m&&m.id)verwaltungRepository.mitarbeiterEntfernt(m.id,verlaufAkteur(),(m&&m.name)||null)
+      // 17.09.2026 (Gate Sweep) — LA CAUSE VOYAGE AVEC LA CASCADE. Ce retrait
+      // archive les Dokumente, les Nachweise, rend la voiture et libere le
+      // lit : chaque ligne de Verlauf porte desormais POURQUOI, et la porte
+      // l exige. Ici la cause est le depart lui-meme.
+      if(m&&m.id)verwaltungRepository.mitarbeiterEntfernt(m.id,verlaufAkteur(),(m&&m.name)||null,"Austritt")
         .then(()=>sGet("state:qualis",[]))
         .then((frisch)=>{if(Array.isArray(frisch)&&setQualis)setQualis(frisch);})
         .catch((e)=>console.warn("[verwaltung] Dokumente des entfernten Mitarbeiters:",e&&e.message));}};

@@ -180,7 +180,7 @@ describe("Szenario 8A — Material : le stock d'un bout à l'autre, seul", () =>
 
     // ⑭ une perte, puis un article obsolète supprimé
     await materialRepository.inventarFeld(artikel[7].id, "bestand", 19); // 1 perdu
-    await materialRepository.inventarLoeschen(artikel[8].id);
+    await materialRepository.inventarLoeschen(artikel[8].id, "Artikel wird nicht mehr geführt");
     u = await materialRepository.uebersicht();
     expect(u.inventar.map((a) => a.id), "⑭ l'article obsolète est parti").not.toContain(artikel[8].id);
     expect(u.inventar.length - basis, "…il en reste neuf des miens").toBe(9);

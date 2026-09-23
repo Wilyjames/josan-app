@@ -7,6 +7,7 @@
 //  inutile — il suffirait de rouvrir pour faire disparaître le passé.
 // ============================================================
 import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
+import { torWache } from "../../lib/torwache.js";
 import { herkunftFelder } from "../../lib/herkunft.js";
 import { queryClient } from "../../data/queryClient.js";
 import { abschlussFehler, exportKanal, EXPORT_KANAELE } from "./logic.js";
@@ -369,6 +370,22 @@ const kv = {
         // souvent aux journaux.
         sicherungVom, sicherungFehler },
     });
+    // 23.09.2026 (Gate Sweep ⑩) — ET CEUX QUI ONT APPRIS LA CLÔTURE APPRENNENT
+    // LA RÉOUVERTURE. La Geschäftsführung et la Lohnbuchhaltung ont reçu
+    // « Lohnmonat geschlossen » ; le mois rouvert, cette cloche affirmait un
+    // verrou qui n'existe plus, pendant que les heures d'un mois déjà payé
+    // redevenaient modifiables. MÊME id que l'avis de clôture : il n'est pas
+    // doublé, il est REMPLACÉ par son issue, avec le motif.
+    for (const an of ["dispo:chefin", "dispo:lohn"]) {
+      try {
+        await notificationsRepository.sende({
+          an, typ: "lohn_monat_wieder_geoeffnet", prioritaet: "wichtig",
+          id: `lohn-monat-geschlossen:${monat}:${an}`,
+          titel: `${tt("Lohnmonat wieder geöffnet")} — ${monat}`,
+          text: String(grund).trim(), ziel: { view: "lohn" },
+        });
+      } catch (e) { console.warn("[abschluss] Meldung", e); }
+    }
     try { queryClient.invalidateQueries({ queryKey: ["abschluss"] }); } catch { /* hors React */ }
     return neu;
   },
@@ -382,4 +399,9 @@ const kv = {
 };
 
 export const abschlussRepository = seriellesRepository(ABSCHLUSS_KEY, kv,
-  { nurLesen: ["list", "fuerMonat", "istGeschlossen"] });
+  { nurLesen: ["list", "fuerMonat", "istGeschlossen"],
+  // 17.09.2026 — la garde du domaine, devant le magasin (lib/torwache.js).
+  // Fermer et rouvrir un mois est deja le domaine `abschluss` : la porte
+  // le demande maintenant elle-meme, et plus seulement l'ecran.
+  wache: torWache("abschluss"),
+});

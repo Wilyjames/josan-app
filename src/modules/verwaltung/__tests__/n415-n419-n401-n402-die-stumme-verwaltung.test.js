@@ -89,7 +89,7 @@ describe("n°419 — le volet PSA n'est plus muet, sur ses cinq gestes", () => {
   it("⑥ article : créer, modifier, supprimer", async () => {
     const a = await verwaltungRepository.psaArtikelSpeichern({ name: "P-N419-ARTIKEL", bestand: 5, mindest: 2 });
     await verwaltungRepository.psaArtikelSpeichern({ id: a.id, name: "P-N419-ARTIKEL", bestand: 6, mindest: 2 });
-    await verwaltungRepository.psaArtikelLoeschen(a.id);
+    await verwaltungRepository.psaArtikelLoeschen(a.id, { grund: "Banc: geprüfte Löschung" });
     expect(await spuren(a.id)).toEqual(["psa_artikel_angelegt", "psa_artikel_geaendert", "psa_artikel_geloescht"]);
   });
 
@@ -100,7 +100,7 @@ describe("n°419 — le volet PSA n'est plus muet, sur ses cinq gestes", () => {
     expect(geliefert.status).toBe("geliefert");
     const u = await verwaltungRepository.uebersicht();
     expect(u.psaArtikel.find((x) => x.id === a.id).bestand, "K-0263 : 5 → 15").toBe(15);
-    await verwaltungRepository.psaBestellungLoeschen(b.id);
+    await verwaltungRepository.psaBestellungLoeschen(b.id, { grund: "Banc: geprüfte Löschung" });
     expect(await spuren(b.id)).toEqual(["psa_bestellung_angelegt", "psa_bestellung_geliefert", "psa_bestellung_geloescht"]);
     const liv = (await verlaufListe("verwaltung")).find((e) => e.aktion === "psa_bestellung_geliefert" && e.ref === b.id);
     expect(liv.details.betrag).toBe(55.55);

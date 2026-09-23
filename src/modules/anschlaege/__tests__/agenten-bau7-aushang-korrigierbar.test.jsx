@@ -59,7 +59,7 @@ describe("ANSCHLÄGE · R7 ① — aendern garde les signatures", () => {
     expect(Object.keys(les[id]).length).toBe(2);
     // Le seul chemin d'avant : supprimer puis recréer. Le nouvel Aushang
     // porte un AUTRE id — les deux signatures ne le désignent plus.
-    await anschlaegeRepository.loeschen({ id, von: "Chefin" });
+    await anschlaegeRepository.loeschen({ id, von: "Chefin", grund: "Aushang ist veraltet" });
     const neu = await anschlaegeRepository.erstellen({ titel: "Betriebsversammlung am Samstag", von: "Chefin" });
     const les2 = await sGet(LESUNGEN_KEY, {});
     expect(Object.keys(les2[neu.anschlag.id] || {}).length,

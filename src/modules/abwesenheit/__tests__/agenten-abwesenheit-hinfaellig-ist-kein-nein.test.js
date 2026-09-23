@@ -67,7 +67,7 @@ describe("Renvoi n°14 · l'état « hinfaellig » porte son propre mot", () => 
     });
     expect((await verwaltungRepository.einsatzFreigaben())[0].status).toBe("offen");
 
-    await verwaltungRepository.urlaubStornieren({ maId: MA, antragId: ANTRAG, akteur: "Büro" });
+    await verwaltungRepository.urlaubStornieren({ maId: MA, antragId: ANTRAG, akteur: "Büro", grund: "Banc: geprüfte Löschung" });
     const f = (await verwaltungRepository.einsatzFreigaben())[0];
     expect(f.status, "la demande orpheline survivait « offen »").toBe("hinfaellig");
 

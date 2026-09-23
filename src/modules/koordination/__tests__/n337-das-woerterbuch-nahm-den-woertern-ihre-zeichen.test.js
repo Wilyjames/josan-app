@@ -999,7 +999,11 @@ const PORTEURS_L209 = [
 // 04.09 (15 h 50, ronde des audits) : fr 10→8 (deux valeurs corrigees), pl 8→9, ro 7→11 — 228 traductions neuves.
 // 04.09 (17 h 15, Ziele recus par les Abteilungen) : tr 19→20 — « Belirleyen » (Gesetzt von) n a pas de signe, a juste titre.
 // 04.09 (21 h, cycle Ziele/Aufgaben) : fr 8→7 — l ancien hint de MeineZiele (sans signe en fr) n est plus emis.
-const PLAFOND = { fr: 9, tr: 19, pl: 8, ro: 11 };
+// 23.09 (Gate Sweep) : tr 19→18 — les boîtes de motif des corbeilles de
+// koordination (« Grund der Löschung (Pflicht) » → « Silme gerekçesi
+// (zorunlu) ») ont déplacé la digue dans le bon sens : une valeur turque de
+// moins sans ses signes. La digue descend, elle ne remonte pas.
+const PLAFOND = { fr: 9, tr: 18, pl: 8, ro: 11 };
 
 const GF = path.resolve(process.cwd(), "src/modules/koordination/components/GfCockpit.jsx");
 const GF_SOURCE = fs.readFileSync(GF, "utf8");

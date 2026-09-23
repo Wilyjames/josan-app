@@ -304,7 +304,7 @@ describe("E · Ziele (objectifs jour/semaine)", () => {
     expect(z.status).toBe("offen");
     const e = await repo.zielStatus({ id: z.id, status: "erreicht" });
     expect(e.status).toBe("erreicht");
-    await repo.zielLoeschen(z.id);
+    await repo.zielLoeschen(z.id, "Ziel ist hinfaellig");
     expect((await repo.uebersicht()).ziele).toHaveLength(0);
   });
   it("E3 · zieleDerPeriode sépare le JOUR de la SEMAINE", async () => {

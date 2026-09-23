@@ -69,6 +69,10 @@ export const LIB_TORE = ["backup.js", "roles.js", "baustelleCascade.js", "files.
 const LESE_NAMEN = [
   /^(list|liste|listen|uebersicht|quellen|einstellungen|status)$/,
   /^(get|ist|hat|lies|hole|lade|such|finde|zaehle|berechne|pruefe|kann|darf)[A-Z_]/,
+  // 17.09.2026 — le plan (src/data/repositories/planung.js) parle anglais :
+  // `readWeek`, `listWeeks`. Ce sont des LECTURES, et la présomption
+  // d'écriture les accusait de tout ce qu'une écriture doit.
+  /^(read|list|find|count)[A-Z]/,
   /(List|Liste|Listen|Uebersicht|Von|Fuer|Status)$/,
 ];
 // La marque d'une vraie écriture : elle retourne le verdict d'un nom de
@@ -182,6 +186,22 @@ export function repositoriesVon(text, datei) {
     const nurLesen = new Set(
       (nurLesenRoh || "").split(",").map((s) => s.trim().replace(/^["']|["']$/g, "")).filter(Boolean),
     );
+    const idx = nz.findIndex((l) => new RegExp(`^(?:const|let|var)\\s+${rohName}\\s*=\\s*\\{`).test(l));
+    if (idx < 0) continue;
+    raus.push({ datei, exportName: expName, nurLesen, methoden: methodenVonObjekt(zeilen, nz, idx) });
+  }
+  // (a bis) export const xRepository = mitWache(_roh, torWache("x"), { nurLesen: [...] })
+  //     17.09.2026 — la MÊME forme que (a), pour un magasin qui n'a pas besoin
+  //     d'être sérialisé mais qui doit, lui aussi, juger le droit devant la
+  //     porte (lib/torwache.js). Sans cette lecture, cinq repositories
+  //     disparaissaient du balayage le jour où ils recevaient leur garde.
+  const reWache = /export\s+const\s+([A-Za-z_$][\w$]*)\s*=\s*mitWache\(\s*([A-Za-z_$][\w$]*)\s*,([\s\S]{0,400}?);/g;
+  while ((m = reWache.exec(text))) {
+    const [, expName, rohName, schwanz] = m;
+    if (raus.some((r) => r.exportName === expName)) continue;
+    const nl = /nurLesen\s*:\s*\[([^\]]*)\]/.exec(schwanz);
+    const nurLesen = new Set((nl ? nl[1] : "").split(",")
+      .map((s) => s.trim().replace(/^["']|["']$/g, "")).filter(Boolean));
     const idx = nz.findIndex((l) => new RegExp(`^(?:const|let|var)\\s+${rohName}\\s*=\\s*\\{`).test(l));
     if (idx < 0) continue;
     raus.push({ datei, exportName: expName, nurLesen, methoden: methodenVonObjekt(zeilen, nz, idx) });

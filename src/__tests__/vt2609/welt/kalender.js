@@ -310,7 +310,11 @@ export async function kalenderSpielen(bisDatum = DATENSATZ.periode.bis) {
     if (k.entwurf || !bis(k.datum)) continue;
     const ma = maVon(k.maId);
     vi.setSystemTime(D(k.datum));
-    const anfrage = await alsAkteur(AKTEURE.einsatzleiter, () => kraftstoffRepository.einreichen({
+    // 17.09.2026 — l'Anfrage est celle de l'HOMME : l'app l'envoie depuis
+    // l'écran du Mitarbeiter (modules/kraftstoff/hooks.js), et la commande
+    // métier le dit — « le domaine kraftstoff gouverne qui TRAITE, pas qui
+    // demande ». Le monde jouait l'Einsatzleitung, qui n'a pas la vue « fuel ».
+    const anfrage = await alsAkteur(AKTEURE.ma[ma.id] || AKTEURE.einsatzleiter, () => kraftstoffRepository.einreichen({
       maId: ma.id, maName: ma.name, name: ma.name, betragVorschlag: k.refus ? 100 : k.betrag,
       besonderheit: true, grund: k.bezeichnung,
       schichtInfo: { baustelle: baustelleName(k.baustelle) },

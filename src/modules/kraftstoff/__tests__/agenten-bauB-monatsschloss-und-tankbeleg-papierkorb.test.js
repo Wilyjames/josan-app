@@ -204,7 +204,7 @@ describe("ARGENT — un Tankbeleg retiré va au Papierkorb, il ne meurt pas", ()
 
   it("SANS DROIT, SANS MOTIF, MOIS CLOS, PAS DANS LA CORBEILLE — les quatre refus", async () => {
     const { beleg } = await direkt();
-    await kraftstoffRepository.tankbelegDirektLoeschen({ belegId: beleg.id });
+    await kraftstoffRepository.tankbelegDirektLoeschen({ belegId: beleg.id, grund: MOTIF });
 
     for (const rolle of ["mitarbeiter", "material", "statistiker"])
       await expect(kraftstoffRepository.tankbelegWiederherstellen({

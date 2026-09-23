@@ -125,7 +125,7 @@ describe("S75/KONF2 ① — « remettre au standard » : la porte rend 80, et el
     expect(durci.regelnEigen, "le bouton ↺ Standard n'existe que si `eigen`").toBe(true);
 
     // LA PORTE REND LE BARÈME — c'est exactement ce que l'écran jetait.
-    const rendu = await notationRepository.regelnZuruecksetzen();
+    const rendu = await notationRepository.regelnZuruecksetzen("Zurueck zum Hausstandard");
     expect(rendu.stufen.gut, "la valeur avec laquelle le formulaire peut se resynchroniser").toBe(80);
 
     const apres = await notationRepository.uebersicht();
@@ -137,7 +137,7 @@ describe("S75/KONF2 ① — « remettre au standard » : la porte rend 80, et el
     await notationRepository.regelnSpeichern({
       ...NOTATION_REGELN_STANDARD, stufen: { gut: SEUIL_TROUVE, mittel: 60 },
     });
-    await notationRepository.regelnZuruecksetzen();
+    await notationRepository.regelnZuruecksetzen("Zurueck zum Hausstandard");
     const log = await verlaufListe("notation");
     const zurueck = log.find((e) => e.aktion === "bewertungsregeln_zurueckgesetzt");
     expect(zurueck, "un geste qui change ce que coûtera la prochaine faute se trace").toBeTruthy();

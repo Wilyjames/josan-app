@@ -228,7 +228,7 @@ describe("C · les Eigene Kosten du Statistiker", () => {
   it("C3 · un coût saisi à tort se supprime", async () => {
     const k = await repo.eigeneKostenSpeichern({
       bezeichnung: "Irrtum", betrag: 80, datum: "2026-08-04", kategorie: "frei", kategorieFrei: "X" });
-    await repo.eigeneKostenLoeschen(k.id);
+    await repo.eigeneKostenLoeschen(k.id, undefined, { grund: "Irrtum bei der Erfassung" });
     expect((await repo.uebersicht()).eigeneKosten).toHaveLength(0);
   });
   it("C4 · SYNCHRO : deux coûts propres au même instant — les deux restent", async () => {
@@ -277,7 +277,7 @@ describe("D · les coûts des autres services remontent TOUS", () => {
   it("D4 · un coût supprimé à la source EMPORTE sa décision — pas d'orphelin", async () => {
     const k = await verwaltungRepository.kostenSpeichern({ kategorie: "ausbildung", betrag: 480, datum: "2026-08-01" });
     await repo.zuordnungSetzen({ kostenId: k.id, status: "bestaetigt", akteur: ST });
-    await verwaltungRepository.kostenLoeschen(k.id);
+    await verwaltungRepository.kostenLoeschen(k.id, { grund: "Banc: geprüfte Löschung" });
     const st = await repo.uebersicht();
     expect(st.zuordnungen[k.id]).toBeUndefined();
   });

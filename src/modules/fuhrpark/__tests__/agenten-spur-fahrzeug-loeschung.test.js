@@ -42,7 +42,7 @@ beforeEach(async () => {
 
 describe("SPUR · A10 — la cascade du vehicule supprime", () => {
   it("SAIN — la cascade est REELLE : les sept collections sont nettoyees, aucun orphelin ne survit", async () => {
-    await fuhrparkRepository.loeschen("F1");
+    await fuhrparkRepository.loeschen("F1", null, { grund: "Banc: geprüfte Löschung" });
     const S = await sGet(FUHRPARK_KEY, null);
     expect(S.fahrzeuge, "le vehicule est parti").toEqual([]);
     for (const feld of ["zuordnungen", "ereignisse", "kfzKosten", "versicherungen", "dokumente", "protokolle"])
@@ -51,7 +51,7 @@ describe("SPUR · A10 — la cascade du vehicule supprime", () => {
 
   it("DEFAUT — la suppression du vehicule n'ecrit AUCUNE entree au Verlauf", async () => {
     // ENTREE : un vehicule reel, six objets accroches. UN clic sur la corbeille.
-    await fuhrparkRepository.loeschen("F1");
+    await fuhrparkRepository.loeschen("F1", null, { grund: "Banc: geprüfte Löschung" });
     // SORTIE FAUSSE : le journal universel est vide. Un vehicule, son
     // assurance, son TUEV, son constat d'accident a 1200 EUR et son
     // proces-verbal de remise ont quitte l'entreprise sans que personne
@@ -61,7 +61,7 @@ describe("SPUR · A10 — la cascade du vehicule supprime", () => {
   });
 
   it("DEFAUT — la cascade ne NOMME pas ce qu'elle detruit (clause n°129 : details.geloescht)", async () => {
-    await fuhrparkRepository.loeschen("F1");
+    await fuhrparkRepository.loeschen("F1", null, { grund: "Banc: geprüfte Löschung" });
     const log = await verlaufListe("fuhrpark");
     const e = log.find((x) => /geloescht|entfernt/.test(String(x.aktion)));
     expect(e, "aucune entree de suppression").toBeTruthy();
@@ -70,11 +70,11 @@ describe("SPUR · A10 — la cascade du vehicule supprime", () => {
   });
 
   it("DEFAUT — supprimer DEUX FOIS le meme vehicule reussit deux fois, en silence (A6, le rejeu)", async () => {
-    await fuhrparkRepository.loeschen("F1");
+    await fuhrparkRepository.loeschen("F1", null, { grund: "Banc: geprüfte Löschung" });
     // Double-clic, ou F5 puis re-clic sur un ecran perime : le second appel
     // ne trouve plus rien et repond quand meme {id} — l'appelant croit avoir
     // supprime une seconde fois, et REECRIT tout l'etat pour rien.
-    const zweite = await fuhrparkRepository.loeschen("F1");
+    const zweite = await fuhrparkRepository.loeschen("F1", null, { grund: "Banc: geprüfte Löschung" });
     // REPARE 02.09.2026 : l'assertion disait `toBeNull()`, mais la mesure SAINE
     // d'en dessous exige au contraire un retour TRUTHY sur un id inconnu (« l'appel
     // ne leve pas »). La regle retenue nomme donc le rejeu au lieu de le rendre nul :
@@ -83,7 +83,7 @@ describe("SPUR · A10 — la cascade du vehicule supprime", () => {
   });
 
   it("SAIN — un enregistrement de vehicule passe par la validation et ne casse pas sur un id inconnu", async () => {
-    const r = await fuhrparkRepository.loeschen("VEHICULE-QUI-N-EXISTE-PAS");
+    const r = await fuhrparkRepository.loeschen("VEHICULE-QUI-N-EXISTE-PAS", null, { grund: "Banc: geprüfte Löschung" });
     expect(r, "l'appel ne leve pas").toBeTruthy();
     const S = await sGet(FUHRPARK_KEY, null);
     expect(S.fahrzeuge.length, "aucun autre vehicule n'a ete touche").toBe(1);

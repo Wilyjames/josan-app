@@ -226,7 +226,11 @@ describe("R17 · A10 — le fait annule et sa notification", () => {
 
   it("A10 ④ — le retrait d'une cloche vaut dans les DEUX modes (tables → kv)", async () => {
     const REPO = lies("src/modules/notifications/repository.js");
-    const FASSADE = REPO.slice(REPO.indexOf("export const notificationsRepository"));
+    // 17.09.2026 — la façade porte maintenant sa garde de domaine : l'objet
+    // s'appelle `_notificationsRepositoryRoh` et l'export l'enveloppe
+    // (`mitWache`, lib/torwache.js). Ce que ce banc lit — les trois méthodes
+    // et leur routage vers le sidecar KV — n'a pas bougé d'une ligne.
+    const FASSADE = REPO.slice(REPO.indexOf("const _notificationsRepositoryRoh"));
     for (const nom of ["async zurueckziehen(id)", "async zurueckziehenAlle(ids)",
       "async meldungenVomTyp(typen)"]) {
       const debut = FASSADE.indexOf(nom);

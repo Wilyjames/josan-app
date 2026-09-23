@@ -222,7 +222,7 @@ describe("② bis · les portes", () => {
     await koordinationRepository.todoStatus({ id: t.id, status: "erledigt", rolle: "verwaltung" });
     await koordinationRepository.todoStatus({ id: t.id, status: "unzureichend", rolle: POSEUR,
       nachbesserung: "Fehlt noch." });
-    await koordinationRepository.todoLoeschen(t.id);
+    await koordinationRepository.todoLoeschen(t.id, "Aufgabe erledigt sich anders");
     for (const r of [POSEUR, "verwaltung"]) {
       expect((await glockeDispo(r)).filter((n) => String(n.id || "").startsWith(`aufgabe:${t.id}:`)),
         `« ${r} » garde une cloche vers une tâche effacée`).toEqual([]);

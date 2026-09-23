@@ -92,7 +92,7 @@ describe("R07 · A11 — chaque cout a sa ligne", () => {
     expect(u.psaArtikel.find((a) => a.id === art.id).bestand).toBe(12);
     expect(kostenSumme(u.kostenPositionen)).toBe(500);
 
-    await verwaltungRepository.psaBestellungLoeschen(b.id);
+    await verwaltungRepository.psaBestellungLoeschen(b.id, { grund: "Banc: geprüfte Löschung" });
     u = await verwaltungRepository.uebersicht();
     expect(kostenSumme(u.kostenPositionen), "l'argent s'en va").toBe(0);
     expect(u.psaArtikel.find((a) => a.id === art.id).bestand, "K-1517/Q52 : la marchandise s'en va AUSSI").toBe(2);
@@ -103,7 +103,7 @@ describe("R07 · A11 — chaque cout a sa ligne", () => {
   it("⑤ une Bestellung NON livree supprimee ne touche ni le stock ni l'argent (l'inverse ne s'invente pas)", async () => {
     const art = await verwaltungRepository.psaArtikelSpeichern({ name: "P-A11-Handschuh", bestand: 7, mindest: 5 });
     const b = await verwaltungRepository.psaBestellungSpeichern({ artikelId: art.id, menge: 10, betrag: 90 });
-    await verwaltungRepository.psaBestellungLoeschen(b.id);
+    await verwaltungRepository.psaBestellungLoeschen(b.id, { grund: "Banc: geprüfte Löschung" });
     const u = await verwaltungRepository.uebersicht();
     expect(u.psaArtikel.find((a) => a.id === art.id).bestand, "jamais livree : le stock est intact").toBe(7);
     expect(kostenSumme(u.kostenPositionen)).toBe(0);

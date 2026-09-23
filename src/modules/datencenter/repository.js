@@ -11,6 +11,7 @@
 //  des catégories. Clé à part, sans effet sur les données métier.
 // ============================================================
 import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
+import { torWache } from "../../lib/torwache.js";
 import { STAMMDATEN_KEY } from "../../lib/lohnsaetze.js";
 import { herkunftFelder } from "../../lib/herkunft.js";
 import { darfSchreiben } from "../../lib/roles.js";
@@ -101,6 +102,15 @@ const _datencenterRepositoryRoh = {
   async einstellungenSpeichern(patch, akteur) {
     const alt = await this.einstellungen();
     const neu = { ...alt, ...(patch || {}) };
+    // 23.09.2026 (Gate Sweep ⑦) — RÉENREGISTRER À L'IDENTIQUE N'EST PAS
+    // ENREGISTRER. Un second clic sur la même colonne de tri, ou le même
+    // patch rejoué, réécrivait tout le magasin du centre : une version de
+    // plus (la KOLLISION de l'autre navigateur ouvert sur le centre), et une
+    // diffusion à tous les écrans pour une préférence qui n'avait pas bougé
+    // — la même dépense que la cloche réémise à l'identique, mesurée le
+    // 08.08. Le journal, lui, se taisait déjà sur un no-op (Q20) : rien de
+    // ce qui était raconté ne disparaît. Rien n'a changé : on rend l'état.
+    if (JSON.stringify(neu) === JSON.stringify(alt)) return alt;
     await sSet(DATENCENTER_KEY, neu);
     try { queryClient.invalidateQueries({ queryKey: DATENCENTER_QK }); } catch { /* hors React */ }
     // La trace part APRÈS l'écriture, jamais avant : un témoin ne parle pas
@@ -279,17 +289,32 @@ const _datencenterRepositoryRoh = {
     if (!dokId || !maId) return null;
     if (!darfDatencenter(drole)) return null;
     const grund = String(notiz || "").trim();
+    const glocke = {
+      an: "ma:" + maId, typ: "unterlage_angefordert", prioritaet: "wichtig",
+      id: "unterlage-angefordert:" + dokId,
+      titel: "Dokument läuft ab — bitte neues Dokument hochladen",
+      text: (dok.name || "Dokument")
+        + (dok.gueltigBis ? " — gültig bis " + dok.gueltigBis : "")
+        + (grund ? " · " + grund : ""),
+      ziel: { tab: "profil" },
+    };
+    // 23.09.2026 (Gate Sweep ⑦) — LA MÊME DEMANDE, DEUX FOIS, NE SE RACONTE
+    // PAS DEUX FOIS. Le bord ① de S68 tenait déjà la cloche : l'id est
+    // déterministe, la réémission identique rend l'entrée d'origine avec son
+    // âge — l'homme ne reçoit RIEN de neuf. Le Verlauf, lui, écrivait une
+    // seconde `unterlage_angefordert` : le dossier disait « demandé le 28,
+    // redemandé le 30 » pour une demande que l'homme n'a jamais reçue une
+    // seconde fois. On relit donc la cloche AVANT : si la même demande est
+    // déjà posée, mot pour mot, on la rend telle qu'elle est. Une autre note
+    // change la cloche, et reste une nouvelle demande.
+    // Une cloche illisible ne retient pas la demande : on émet comme avant.
+    const gestellt = ((await notificationsRepository.meldungenVomTyp([glocke.typ]).catch(() => [])) || [])
+      .find((m) => m && m.id === glocke.id) || null;
+    if (gestellt && gestellt.an === glocke.an && gestellt.titel === glocke.titel
+      && gestellt.text === glocke.text) return { angefordert: true, an: maId, meldung: gestellt, unveraendert: true };
     let meldung = null;
     try {
-      meldung = await notificationsRepository.sende({
-        an: "ma:" + maId, typ: "unterlage_angefordert", prioritaet: "wichtig",
-        id: "unterlage-angefordert:" + dokId,
-        titel: "Dokument läuft ab — bitte neues Dokument hochladen",
-        text: (dok.name || "Dokument")
-          + (dok.gueltigBis ? " — gültig bis " + dok.gueltigBis : "")
-          + (grund ? " · " + grund : ""),
-        ziel: { tab: "profil" },
-      });
+      meldung = await notificationsRepository.sende(glocke);
     } catch (e) { console.warn("[datencenter] Anforderung nicht zugestellt", e); }
     try {
       await logEreignis({ domaene: "dateien", aktion: "unterlage_angefordert",
@@ -305,4 +330,8 @@ const _datencenterRepositoryRoh = {
 // ne se chevauchent plus — la seconde relit ce que la première a écrit.
 // Sans cette file, cinq enregistrements lancés ensemble n'en laissaient
 // qu'un. Les lectures pures restent hors file (elles ne perdent rien).
-export const datencenterRepository = seriellesRepository(DATENCENTER_KEY, _datencenterRepositoryRoh, { nurLesen: ["einstellungen", "quellen", "bearbStatusList"] });
+export const datencenterRepository = seriellesRepository(DATENCENTER_KEY, _datencenterRepositoryRoh, { nurLesen: ["einstellungen", "quellen", "bearbStatusList"],
+  // 17.09.2026 — MEME domaine que les fichiers : le Datencenter et le
+  // Baustellen-Postfach sont deux ecrans d'un seul magasin (n°250).
+  wache: torWache("dateien"),
+});

@@ -117,7 +117,7 @@ describe("n206 · KETTE — la trace atteint le journal, et le journal la rend",
 
   it("revenir au standard se trace aussi — ça change le prochain coût", async () => {
     await barème({ deltas: { ...NOTATION_REGELN_STANDARD.deltas, stellungnahme: -10 } });
-    await notationRepository.regelnZuruecksetzen();
+    await notationRepository.regelnZuruecksetzen("Zurueck zum Hausstandard");
     // le journal rend le PLUS RÉCENT d'abord (convention `verlaufListe`)
     const log = await journal();
     expect(log).toHaveLength(2);

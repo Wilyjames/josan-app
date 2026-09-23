@@ -298,6 +298,10 @@ export const DISPO_ALLOW={
 const PROFIL_NAMEN = new Set(Object.keys(DISPO_ALLOW));
 /** `drole` est-il un VRAI profil de la matrice ? (jamais un héritage d'Object) */
 export const istProfil = (drole) => PROFIL_NAMEN.has(drole);
+/** LES QUATORZE, dans l'ordre de la matrice. Un domaine ouvert à tous
+ *  (`chat`, `meldungen`, `lesequittung`…) le dit par cette liste et non par une
+ *  copie : une liste recopiée oublie le quinzième profil du jour où il naît. */
+export const ALLE_PROFILE = Object.keys(DISPO_ALLOW);
 /** Les vues d'un profil — [] pour tout ce qui n'en est pas un. */
 export const ansichtenVon = (drole) => (istProfil(drole) ? DISPO_ALLOW[drole] : []);
 
@@ -959,6 +963,79 @@ export const SCHREIB_BEREICHE = {
     standard: ["master", "chefin", "teamleiter", "einsatzleiter", "unterkunft",
       "fahrgemeinschaft", "statistiker", "projektmanager", "lohn", "kraftstoff",
       "fuhrpark", "verwaltung", "material", "lnb"] },
+  // ============================================================
+  //  17.09.2026 · LES DOUZE DOMAINES QUI MANQUAIENT — ordre de Wilfrid,
+  //  « GATE SWEEP · REPOSITORY-TORE doit être corrigé et tout vert ».
+  //
+  //  CE QUI ÉTAIT MESURÉ. Le balayage du bloc BF pose à chaque porte
+  //  d'écriture la question ② : « un refus de droit est-il écrit AVANT le
+  //  magasin ? ». 267 portes ont répondu non — et pour la plupart d'entre
+  //  elles, ce n'était pas un oubli du geste : leur MÉTIER n'avait pas de
+  //  domaine. On ne peut pas demander à la porte des Anträge de consulter
+  //  une matrice où « antraege » n'existe pas. Douze modules entiers
+  //  écrivaient donc hors de tout droit lisible : Anträge, Abwesenheiten,
+  //  Chat, Sakra-Kanal, Koordination, Ziele, Notation, Projekte, Verlauf,
+  //  Verwaltung, Meldungen, Lesequittungen.
+  //
+  //  CHAQUE LISTE EST UNE MESURE, PAS UN ARBITRAGE — la règle de la maison
+  //  depuis le 04.09 (`ln`, `einsatz_freigabe`, `buero`) : la liste est
+  //  EXACTEMENT l'ensemble des profils qui peuvent DÉJÀ ouvrir l'écran du
+  //  module (DISPO_ALLOW, la vue nommée en tête de chaque entrée). Personne
+  //  ne gagne ni ne perd un droit ce jour : qui écrivait hier écrit encore.
+  //  Ce qui change, c'est que le droit devient LISIBLE au tableau des
+  //  Stammdaten, RÉGLABLE par la Geschäftsführung, et OPPOSABLE à la porte —
+  //  y compris quand l'appel ne vient pas de l'écran (n°403 : « la porte
+  //  écran n'est pas la porte réseau »).
+  //
+  //  UN DOMAINE OUVERT AUX QUATORZE N'EST PAS UN DOMAINE VIDE. `chat`,
+  //  `meldungen`, `lesequittung`, `koordination` disent une vérité : tout le
+  //  monde écrit son message, sa cloche, sa quittance, sa tâche. Le domaine
+  //  existe pour que ce « tout le monde » soit ÉCRIT quelque part et puisse
+  //  être resserré d'un clic le jour où il ne sera plus vrai — exactement ce
+  //  que `dokumentation` fait depuis le 11.09.
+  // ============================================================
+  //  vue « antr » — la demande d'un homme, et la décision de la maison.
+  antraege: { label: "Anträge (Urlaub, Tausch, Vorschuss)",
+    standard: ["master", "chefin", "teamleiter", "einsatzleiter", "verwaltung", "lohn"] },
+  //  vue « abwesenheiten » — qui inscrit une absence sur le plan.
+  abwesenheit: { label: "Abwesenheiten",
+    standard: ["master", "chefin", "teamleiter", "einsatzleiter", "unterkunft",
+      "fahrgemeinschaft", "verwaltung", "lohn"] },
+  //  vue « msgs » — les quatorze : personne n'écrit à la place d'un autre,
+  //  mais tout le monde écrit.
+  //  LE NOM N'EST PAS « chat », ET C'EST VOULU. `modules/chat/logic.js:301`
+  //  attend une clé `chat` pour un TOUT AUTRE droit — écrire au fil d'un
+  //  chantier depuis la Disposition —, et il a écrit noir sur blanc que le
+  //  jour où cette clé naîtrait, elle ferait « autorité seule ». La poser ici
+  //  avec les quatorze profils ouvrirait ce fil-là à toute la maison, sans que
+  //  personne l'ait décidé. Le domaine des MESSAGES s'appelle donc
+  //  `nachrichten` ; la clé `chat` reste libre pour le jour où Wilfrid
+  //  tranchera le fil de chantier.
+  nachrichten: { label: "Nachrichten & Abteilungs-Postfach", standard: ALLE_PROFILE },
+  //  vue « wa » — le canal Sakra, tenu par la coordination.
+  sakra: { label: "Sakra-Kanal", standard: ["master", "chefin", "teamleiter", "einsatzleiter"] },
+  //  vue « todos » — une tâche se pose et se reprend dans toute la maison ;
+  //  les OBJECTIFS, eux, ont leur propre domaine juste en dessous.
+  koordination: { label: "Aufgaben & Berichte", standard: ALLE_PROFILE },
+  //  vue « ziele » — les objectifs du jour et de la semaine.
+  ziele: { label: "Tages- & Wochenziele", standard: ["master", "chefin", "teamleiter"] },
+  //  vue « notation » — noter un homme, et trancher une faute.
+  notation: { label: "Bewertungen & Schuldfrage",
+    standard: ["master", "chefin", "teamleiter", "einsatzleiter"] },
+  //  vue « projekte » — projets, catalogues et Nachträge.
+  projekte: { label: "Projekte & Kataloge",
+    standard: ["master", "chefin", "teamleiter", "statistiker", "projektmanager"] },
+  //  vue « verlauf » — le journal ne se corrige que par une RICHTIGSTELLUNG,
+  //  et seulement par ceux qui voient le journal entier.
+  verlauf: { label: "Verlauf richtigstellen", standard: ["master", "chefin", "teamleiter"] },
+  //  vues « dokumente / schulungen / urlaubverw / psakleidung / medizinisch /
+  //  bestaetigungen » — le dossier du personnel, d'un seul tenant.
+  verwaltung: { label: "Personalakte & Verwaltung", standard: ["master", "chefin", "verwaltung"] },
+  //  la cloche : chaque module en envoie une, donc les quatorze.
+  meldungen: { label: "Benachrichtigungen", standard: ALLE_PROFILE },
+  //  « gelesen und verstanden » : l'accusé de lecture est l'acte de son
+  //  lecteur — et il se retire, avec son motif, par les mêmes quatorze.
+  lesequittung: { label: "Lesebestätigungen", standard: ALLE_PROFILE },
 };
 /** Profils autorisés à MODIFIER les droits d'écriture (Wortlaut). */
 export const DARF_RECHTE_AENDERN = ["master", "chefin", "teamleiter"];

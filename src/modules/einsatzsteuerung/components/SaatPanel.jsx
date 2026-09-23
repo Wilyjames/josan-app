@@ -261,7 +261,8 @@ export default function SaatPanel({ data, setStammdaten, week, wi, updateWeek,
       // trouve » s ecrivaient pareil. Une purge muette sur zero est une purge
       // qu on croit complete. Elle parle desormais dans les deux cas.
       const fw = await faelleRepository.entfernenWo(
-        (k) => String(k).toLowerCase().includes(P.toLowerCase()), "saat-panel");
+        (k) => String(k).toLowerCase().includes(P.toLowerCase()), "saat-panel",
+        { grund: "Prüfdaten (Saat) purgiert" });
       sagen(`${fw} Fall-Faden entfernt`);
 
       const weg = await distanzenPurgieren("saat-panel");

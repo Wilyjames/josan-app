@@ -598,6 +598,12 @@ export const AKTION_LABEL = {
   nachricht_gepinnt: "Nachricht angeheftet",
   nachricht_entpinnt: "Nachricht nicht mehr angeheftet",
   nachricht_zurueckgenommen: "Nachricht zurückgenommen",
+  // 23.09.2026 — la réparation de l'index de sauvegarde du chat (n°442), qui
+  // écrivait sans laisser de ligne (Gate Sweep ⑨).
+  chatindex_repariert: "Chat-Index repariert (Sicherung)",
+  // 23.09.2026 — le dépôt de l'agrégat des coûts salariaux pour la
+  // Statistik (Q15 : sans montant), qui écrivait sans ligne (Gate Sweep ⑨).
+  lohnkosten_hinterlegt: "Lohnkosten für die Statistik hinterlegt",
   problem_wieder_geoeffnet: "Problem wieder geöffnet",
   zugang_aktiviert: "Zugang aktiviert",
   zugang_deaktiviert: "Zugang deaktiviert",

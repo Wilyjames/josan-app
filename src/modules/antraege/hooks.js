@@ -42,7 +42,7 @@ export function useSonstigeAntraege() {
       refresh,
       antragStellen: aktion((a) => sonstigeAntraegeRepository.antragStellen(a)),
       antragBearbeiten: aktion((a) => sonstigeAntraegeRepository.antragBearbeiten(a)),
-      antragLoeschen: aktion((a) => sonstigeAntraegeRepository.antragLoeschen(a)),
+      antragLoeschen: aktion((a, grund) => sonstigeAntraegeRepository.antragLoeschen(a, grund)),
       checkinBuchen: aktion((a) => sonstigeAntraegeRepository.checkinBuchen(a)),
       // 04.09.2026 — LA CORRECTION D'UN POINTAGE. L'heure du clic n'est pas
       // toujours l'heure d'arrivée, et le retard descendait dans la NOTE du

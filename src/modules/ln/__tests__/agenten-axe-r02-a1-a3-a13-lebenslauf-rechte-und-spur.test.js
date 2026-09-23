@@ -179,7 +179,7 @@ describe("R02 · A3 — le cycle de vie complet d un Leistungsnachweis", () => {
 
   it("SUPPRESSION — un depot encore modifiable se retire, et la journee redevient reclamee", async () => {
     await lnRepository.einreichen({ key: K_BEN_MO, fileId: "f1", fname: "LN.pdf", wer: "Ben" });
-    await lnRepository.entfernen({ key: K_BEN_MO });
+    await lnRepository.entfernen({ key: K_BEN_MO, grund: "Banc: Nachweis zurückgezogen" });
     const ln = await lnRepository.list();
     expect(ln[K_BEN_MO]).toBeUndefined();
     // La reclamation revient : c est « ce qu une suppression laisse ».
@@ -188,13 +188,13 @@ describe("R02 · A3 — le cycle de vie complet d un Leistungsnachweis", () => {
 
   it("SUPPRESSION REFUSEE — un Nachweis deja juge ne s efface pas dans le dos du controleur", async () => {
     await sSet(LN_KEY, { [K_BEN_MO]: { st: "geprueft", wer: "Ben", pruefer: "Dora" } });
-    const r = await lnRepository.entfernen({ key: K_BEN_MO });
+    const r = await lnRepository.entfernen({ key: K_BEN_MO, grund: "Banc: Nachweis zurückgezogen" });
     expect(r.verweigert).toBe(true);
     expect((await lnRepository.list())[K_BEN_MO].st).toBe("geprueft");
   });
 
   it("supprimer une clef inexistante ne fabrique ni etat ni trace", async () => {
-    const r = await lnRepository.entfernen({ key: "gibt-es-nicht|0|3" });
+    const r = await lnRepository.entfernen({ key: "gibt-es-nicht|0|3", grund: "Banc: Nachweis zurückgezogen" });
     expect(r.verweigert).toBeFalsy();
     expect(await spuren()).toHaveLength(0);
   });
@@ -214,7 +214,7 @@ describe("R02 · A13 — la trace nomme chaque main du cycle", () => {
     ln = await lnRepository.list();
     await lnManagementRepository.akzeptieren({ key: K_BEN_MO, rec: ln[K_BEN_MO],
       akteur: "Dora", baustelle: "Kaiserslautern Hbf", wer: "Ben" });
-    await lnRepository.entfernen({ key: lnKey(TAG, 0, 1) }); // rien a retirer : pas de trace
+    await lnRepository.entfernen({ key: lnKey(TAG, 0, 1), grund: "Banc: Nachweis zurückgezogen" }); // rien a retirer : pas de trace
 
     // Le journal se lit du plus RECENT au plus ancien (l ecran Verlauf) :
     // on le remet dans l ordre du recit pour lire le cycle.
@@ -238,7 +238,7 @@ describe("R02 · A13 — la trace nomme chaque main du cycle", () => {
 
   it("le retrait d un Nachweis nomme ce qu il emportait — l etat d ou il venait et son fichier", async () => {
     await lnRepository.einreichen({ key: K_BEN_MO, fileId: "f1", fname: "LN.pdf", wer: "Ben" });
-    await lnRepository.entfernen({ key: K_BEN_MO });
+    await lnRepository.entfernen({ key: K_BEN_MO, grund: "Banc: Nachweis zurückgezogen" });
     const v = await spuren();
     const weg = v.find((x) => x.aktion === "ln_entfernt");
     expect(weg, "retirer la preuve d une journee de travail sans temoin").toBeTruthy();

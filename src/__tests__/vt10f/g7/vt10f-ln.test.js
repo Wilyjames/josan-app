@@ -249,7 +249,7 @@ describe("④ LN · entfernen — un dépôt encore ouvert se retire, un LN jug�
     await alsAkteur(SAKRA, async () => lnRepository.einreichen({
       key, fileId: "vt10f-f6", fname: "a-retirer.pdf", wer: SAKRA.name, quelle: "sakra",
     }));
-    const res = await lnRepository.entfernen({ key });
+    const res = await lnRepository.entfernen({ key, grund: "VT10F: Nachweis zurückgezogen" });
     expect(res.verweigert).toBeFalsy();
     expect((await lnRepository.list())[key]).toBeUndefined();
   });
@@ -262,7 +262,7 @@ describe("④ LN · entfernen — un dépôt encore ouvert se retire, un LN jug�
     await alsAkteur(LNB, async () => lnManagementRepository.akzeptieren({
       key, rec: (await lnRepository.list())[key], akteur: LNB.name,
     }));
-    const res = await lnRepository.entfernen({ key });
+    const res = await lnRepository.entfernen({ key, grund: "VT10F: Nachweis zurückgezogen" });
     expect(res.verweigert).toBe(true);
     const apres = (await lnRepository.list())[key];
     expect(apres, "le LN accepté reste intact").toBeDefined();

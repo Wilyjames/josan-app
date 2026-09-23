@@ -106,7 +106,10 @@ export default function SakraLnBereich({ data, name, me, toast, onSync, onZuruec
     if (nurLesen) return toast && toast(tt(MA_ANSICHT_SPERRWORT), "warn");
     const namen = (eintrag.dateien || []).map((d) => d.fname).filter(Boolean);
     const zeit = eintrag.rec && eintrag.rec.zeitraum;
-    if (!await frage({
+    // La boîte rend `{ ok, text }` dès qu'elle capture un texte : c'est le
+    // contrat de `frage()` (lib/frage.js), et un objet est toujours vrai — le
+    // tester comme un booléen laisserait passer une ANNULATION.
+    const antwort = await frage({
       gefahr: true,
       titel: tt("Nachweis-Datei wirklich entfernen?"),
       text: [
@@ -119,8 +122,14 @@ export default function SakraLnBereich({ data, name, me, toast, onSync, onZuruec
       details: tt("Dieser Schritt ist unwiderruflich."),
       wort: tt("LÖSCHEN"),
       okLabel: tt("Ja, entfernen"),
-    })) return;
-    const r = await entfernen(eintrag);
+      // 17.09.2026 (Gate Sweep ⑤) — LE MOTIF PART AVEC LA PIÈCE. Ce qui
+      // disparaît ici est la preuve d'une journée de travail : le journal dit
+      // déjà QUOI et QUI, il lui manquait POURQUOI — la seule chose qu'un
+      // lecteur ne peut pas reconstituer six mois plus tard.
+      eingabe: { label: tt("Grund"), pflicht: true, platzhalter: tt("z. B. falsche Datei hochgeladen") },
+    });
+    if (!antwort || !antwort.ok) return;
+    const r = await entfernen(eintrag, String(antwort.text || "").trim());
     if (r && r.verweigert) toast && toast(tt("Bereits geprüft — kann nicht entfernt werden"), "warn");
     else toast && toast(tt("Upload entfernt"));
   };

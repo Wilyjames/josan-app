@@ -1240,14 +1240,26 @@ export function sSeriell(key,fn){
   return lauf;
 }
 /** Sérialise les écritures d'un repository sur SA clé. `nurLesen` : méthodes
- *  laissées hors file (lectures pures, très fréquentes). */
-export function seriellesRepository(key,repo,{nurLesen=[]}={}){
+ *  laissées hors file (lectures pures, très fréquentes).
+ *
+ *  17.09.2026 — `wache` : LA GARDE DU DROIT, DEVANT LE MAGASIN. Elle vient de
+ *  `lib/torwache.js` (`torWache("<bereich>")`) et rend un message de refus ou
+ *  `null`. Elle est appelée AVANT le geste, avec le NOM de la porte, et le
+ *  refus lève : rien n'est écrit, rien n'est tracé comme fait. Elle est posée
+ *  ICI et non dans chaque geste parce qu'une vérification recopiée trois cents
+ *  fois s'oublie à la trois-cent-unième. Elle ne touche pas les lectures, et
+ *  hors session (pas de profil Dispo) elle se tait — voir l'en-tête de
+ *  torwache.js. Sans l'option, ce wrapper est mot pour mot celui d'hier. */
+export function seriellesRepository(key,repo,{nurLesen=[],wache=null}={}){
   const raus={};
   for(const name of Object.keys(repo)){
     const wert=repo[name];
     if(typeof wert!=="function"){raus[name]=wert;continue;}
     if(nurLesen.includes(name)){raus[name]=(...a)=>wert.apply(repo,a);continue;}
-    raus[name]=(...a)=>sSeriell(key,()=>wert.apply(repo,a));
+    raus[name]=(...a)=>sSeriell(key,()=>{
+      if(wache){const fehler=wache(name);if(fehler)throw new Error(fehler);}
+      return wert.apply(repo,a);
+    });
   }
   return raus;
 }

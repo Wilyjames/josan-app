@@ -751,14 +751,19 @@ function MaDokumente({ vw, maId, mitarbeiter, toast, akteur, rolle = "", darfRue
     // n°360 (famille n°328/n°326, file v6 l.246) : la question DIT sur quoi
     // elle porte — type, porteur, échéance — au lieu d'un retrait aveugle.
     const d = docs.find((x) => x.id === id) || {};
-    if (!await frage({ titel: tt("Dokument wirklich entfernen?"),
+    // 17.09.2026 (Gate Sweep ⑤) — LE MOTIF PART AVEC LA PIECE. La boite le
+    // capture (`eingabe`) et rend alors `{ ok, text }` : un objet est toujours
+    // vrai, on lit donc `ok` et jamais la reponse comme un booleen.
+    const antwortDok = await frage({ titel: tt("Dokument wirklich entfernen?"),
       text: [d.typName, ma.name, d.ablaufAm ? `${tt("bis")} ${tag(d.ablaufAm)}` : ""]
-        .filter(Boolean).join(" · ") })) return;
+        .filter(Boolean).join(" · "),
+      eingabe: { label: tt("Grund"), pflicht: true } });
+    if (!antwortDok || !antwortDok.ok) return;
     // 05.09.2026, S39 — l'écran NOMME qui retire. Le nom était là, dans les
     // props, et il ne partait pas : la ligne de Verlauf du retrait restait
     // anonyme là où le retour, lui, était signé depuis le 04.09.
     const vorher = stempelNehmen();
-    await vw.dokumentLoeschen(id, { akteur });
+    await vw.dokumentLoeschen(id, { akteur, grund: String(antwortDok.text || "").trim() });
     // S41 : un retrait resté en file n'a rien retiré — et il a pourtant fait
     // partir la cloche au porteur de la pièce. L'écran ne dit plus « entfernt »
     // pour une écriture que la session morte a gardée.
@@ -2019,13 +2024,16 @@ function MedizinischTab({ vw, mitarbeiter, toast, akteur }) {
                         // et le nom ne suffisent pas — un homme peut porter
                         // deux pièces du même type, et c'est l'échéance qui
                         // les sépare (le dossier du personnel la nomme déjà).
-                        if (!await frage({ titel: tt("Medizinisches Dokument löschen?"),
+                        // 17.09.2026 (Gate Sweep ⑤) — et le motif avec.
+                        const antwortMed = await frage({ titel: tt("Medizinisches Dokument löschen?"),
                           text: [d.typName, d.maName, d.ablaufAm ? `${tt("bis")} ${tag(d.ablaufAm)}` : ""]
-                            .filter(Boolean).join(" · "), wort: tt("LÖSCHEN") })) return;
+                            .filter(Boolean).join(" · "), wort: tt("LÖSCHEN"),
+                          eingabe: { label: tt("Grund"), pflicht: true } });
+                        if (!antwortMed || !antwortMed.ok) return;
                         // 05.09.2026, S39 — le retrait d'une pièce MÉDICALE est
                         // le retrait qui doit le plus être signé : `akteur`
                         // part avec lui, et l'homme reçoit sa cloche.
-                        try { await vw.dokumentLoeschen(d.id, { akteur }); toast && toast("🗑 " + tt("Dokument gelöscht")); }
+                        try { await vw.dokumentLoeschen(d.id, { akteur, grund: String(antwortMed.text || "").trim() }); toast && toast("🗑 " + tt("Dokument gelöscht")); }
                         catch (e) { toast && toast(tt(e.message), "err"); }
                       }}>🗑</button>
                   </div>

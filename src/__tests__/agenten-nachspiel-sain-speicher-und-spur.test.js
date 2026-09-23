@@ -62,7 +62,7 @@ describe("SPUR · rejeu FONCTIONNEL — les suppressions écrivent-elles vraimen
       titel: "Fahrzeugschein", dateiId: "file:fzs-1", dateiName: "schein.pdf", wer: "Wilfrid" });
 
     const avant = (await sGet(EVENTLOG_KEY, [])).length;
-    const res = await fuhrparkRepository.loeschen(fz.id);
+    const res = await fuhrparkRepository.loeschen(fz.id, null, { grund: "Banc: geprüfte Löschung" });
     expect(res.geloescht, "la cascade rend son inventaire à l'appelant").toBeTruthy();
 
     const log = await sGet(EVENTLOG_KEY, []);
@@ -111,7 +111,7 @@ describe("SPUR · rejeu FONCTIONNEL — les suppressions écrivent-elles vraimen
     // second argument — sans quoi la mesure prouverait le repli, pas la façade.
     setVerlaufAkteur(null);
     try {
-      await fuhrparkRepository.loeschen(fz.id, "Wilfrid");
+      await fuhrparkRepository.loeschen(fz.id, "Wilfrid", { grund: "Banc: geprüfte Löschung" });
       const ligne = (await sGet(EVENTLOG_KEY, []))
         .find((e) => e && e.aktion === "fahrzeug_geloescht" && e.ref === fz.id);
       expect(ligne, "la trace existe").toBeTruthy();
@@ -127,7 +127,7 @@ describe("SPUR · rejeu FONCTIONNEL — les suppressions écrivent-elles vraimen
     const fz = await fuhrparkRepository.speichern({ kennzeichen: "HH-JO-888", typ: "auto" });
     setVerlaufAkteur(null);
     try {
-      await fuhrparkRepository.loeschen(fz.id);
+      await fuhrparkRepository.loeschen(fz.id, null, { grund: "Banc: geprüfte Löschung" });
       const ligne = (await sGet(EVENTLOG_KEY, []))
         .find((e) => e && e.aktion === "fahrzeug_geloescht" && e.ref === fz.id);
       expect(ligne, "la trace existe aussi sans nom").toBeTruthy();
@@ -146,7 +146,7 @@ describe("SPUR · rejeu FONCTIONNEL — les suppressions écrivent-elles vraimen
     await verwaltungRepository.psaBestellungLiefern(best.id);
 
     const avant = (await sGet(EVENTLOG_KEY, [])).length;
-    await verwaltungRepository.psaBestellungLoeschen(best.id);
+    await verwaltungRepository.psaBestellungLoeschen(best.id, { grund: "Banc: geprüfte Löschung" });
 
     const log = await sGet(EVENTLOG_KEY, []);
     expect(log.length).toBeGreaterThan(avant);

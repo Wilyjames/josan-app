@@ -420,7 +420,7 @@ describe("R18 réparé ④ — la porte du Mitarbeiter retiré", () => {
     const fremd = await repo.antragStellen({ mitarbeiterId: CARL, name: "Carl Dritt",
       typ: "vorschuss", betrag: 30, grund: "x" });
 
-    const zu = await repo.mitarbeiterEntfernt(ANNA, "Vera Klein");
+    const zu = await repo.mitarbeiterEntfernt(ANNA, "Vera Klein", null, "Banc: Austritt");
     expect(zu.map((x) => x.id).sort()).toEqual([v.id, t.id].sort());
     const A = (await repo.uebersicht()).antraege;
     // ON FERME, ON NE SUPPRIME PAS : trois lignes, toujours lisibles.
@@ -457,7 +457,7 @@ describe("R18 réparé ④ — la porte du Mitarbeiter retiré", () => {
   it("LE COLLÈGUE NOMMÉ QUI PART fait tomber le Tausch — et SON demandeur l'apprend", async () => {
     const t = await repo.antragStellen({ mitarbeiterId: ANNA, name: "Anna Muster",
       typ: "tausch", zielMitarbeiterId: BODO, grund: "Arzttermin", schichtRef: refMi });
-    const zu = await repo.mitarbeiterEntfernt(BODO, "Vera Klein");
+    const zu = await repo.mitarbeiterEntfernt(BODO, "Vera Klein", null, "Banc: Austritt");
     expect(zu.map((x) => x.id)).toEqual([t.id]);
     const x = (await repo.uebersicht()).antraege[0];
     expect(x.status).toBe("entfallen");
@@ -474,16 +474,16 @@ describe("R18 réparé ④ — la porte du Mitarbeiter retiré", () => {
     await repo.antragBearbeiten({ id: v.id, status: "abgelehnt", notiz: "Kasse leer",
       bearbeitetVon: "Vera Klein", darfEntscheiden: true });
     // Une décision PRISE est un fait : la cascade ne la réécrit pas.
-    expect(await repo.mitarbeiterEntfernt(ANNA, "Vera Klein")).toEqual([]);
+    expect(await repo.mitarbeiterEntfernt(ANNA, "Vera Klein", null, "Banc: Austritt")).toEqual([]);
     expect((await repo.uebersicht()).antraege[0].status).toBe("abgelehnt");
     // Un id vide ou inconnu ne fait rien, et ne jette pas : une cascade ne
     // doit pas faire échouer la suppression d'un Mitarbeiter chez le voisin.
     for (const arg of [null, undefined, "", "p-inconnu"])
-      expect(await repo.mitarbeiterEntfernt(arg, "Vera Klein"), String(arg)).toEqual([]);
+      expect(await repo.mitarbeiterEntfernt(arg, "Vera Klein", null, "Banc: Austritt"), String(arg)).toEqual([]);
     // Et la forme objet est acceptée — le voisin nomme ses paramètres.
     const t = await repo.antragStellen({ mitarbeiterId: CARL, name: "Carl Dritt",
       typ: "tausch", zielMitarbeiterId: BODO, grund: "x", schichtRef: refDo });
-    expect((await repo.mitarbeiterEntfernt({ mitarbeiterId: CARL, akteur: "Rita Chef" }))
+    expect((await repo.mitarbeiterEntfernt({ mitarbeiterId: CARL, akteur: "Rita Chef" }, null, "Banc: Austritt"))
       .map((x) => x.id)).toEqual([t.id]);
     expect((await repo.uebersicht()).antraege.find((x) => x.id === t.id).entfallenVon)
       .toBe("Rita Chef");

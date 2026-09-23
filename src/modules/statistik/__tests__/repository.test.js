@@ -66,7 +66,7 @@ describe("Kosten propres — flexible (Wortlaut §20)", () => {
     expect(u.eigeneKosten).toHaveLength(1);
     // Suppression (nettoie aussi une éventuelle décision liée).
     await statistikRepository.zuordnungSetzen({ kostenId: k.id, status: "bestaetigt" });
-    await statistikRepository.eigeneKostenLoeschen(k.id);
+    await statistikRepository.eigeneKostenLoeschen(k.id, undefined, { grund: "Rechnung storniert" });
     u = await statistikRepository.uebersicht();
     expect(u.eigeneKosten).toHaveLength(0);
     expect(u.zuordnungen[k.id]).toBeUndefined();

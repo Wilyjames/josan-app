@@ -17,6 +17,7 @@
 //               bascule tables n'est pas câblée.
 // ============================================================
 import { sGet, sSet, DEMO, dualSchreiben, seriellesRepository } from "../../lib/storage.js";
+import { torWache } from "../../lib/torwache.js";
 import { setAusfallBezahltZuschlaege } from "../../lib/lohn.js";
 // BEFUND LNS-005 : le régime du VMA, son autorité de lecture et sa forme.
 import { VMA_DEF, VMA_MODI, vmaRegelAm, gueltigAbVon } from "../../lib/lohn.js";
@@ -752,7 +753,14 @@ const _lohnRepositoryRoh = {
 // ne se chevauchent plus — la seconde relit ce que la première a écrit.
 // Sans cette file, cinq enregistrements lancés ensemble n'en laissaient
 // qu'un. Les lectures pures restent hors file (elles ne perdent rien).
-export const lohnRepository = seriellesRepository(LOHN_KONFIG_KEY, _lohnRepositoryRoh);
+export const lohnRepository = seriellesRepository(LOHN_KONFIG_KEY, _lohnRepositoryRoh, {
+  // 17.09.2026 — domaine `lohn` (la Freigabe du salaire). Les six LECTURES
+  // que toute la maison consulte (les verrous, la config) restent dehors :
+  // un verrou qu'on ne peut pas LIRE arreterait tout le monde.
+  wache: torWache("lohn", {
+    ohneWache: ["dokumentSperre", "freigaben", "freigabeSperre", "klaerungSperre", "konfig", "ohneSatzSperre"],
+  }),
+});
 
 // ============================================================
 //  Seed DÉMO — banc de recette. La configuration par défaut suffit

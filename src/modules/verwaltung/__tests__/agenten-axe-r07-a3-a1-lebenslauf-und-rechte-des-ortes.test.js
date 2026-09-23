@@ -64,11 +64,11 @@ describe("R07 · A3 — le cycle de vie, du depot au retrait", () => {
     expect(laeuftAbListe(u.maDokumente, u.dokumentTypen, MA, new Date("2026-10-01"))).toHaveLength(0);
 
     // (e) SUPPRIME — le vieux part, la couverture reste ; puis le NEUF part aussi.
-    await verwaltungRepository.dokumentLoeschen(d.id);
+    await verwaltungRepository.dokumentLoeschen(d.id, { grund: "Banc: geprüfte Löschung" });
     u = await verwaltungRepository.uebersicht();
     expect(maPlanbar(u.maDokumente, u.dokumentTypen, [], new Date("2026-10-01")).planbar).toBe(true);
     const neu = u.maDokumente.find((x) => x.id !== d.id);
-    await verwaltungRepository.dokumentLoeschen(neu.id);
+    await verwaltungRepository.dokumentLoeschen(neu.id, { grund: "Banc: geprüfte Löschung" });
     u = await verwaltungRepository.uebersicht();
     expect(maPlanbar(u.maDokumente, u.dokumentTypen, [], new Date("2026-10-01")).planbar,
       "plus rien au dossier : au regime doux, l'homme travaille").toBe(true);
@@ -80,8 +80,8 @@ describe("R07 · A3 — le cycle de vie, du depot au retrait", () => {
     expect(istVoraussetzung(t)).toBe(false);
     const t2 = await verwaltungRepository.dokumentTypPflichtUmschalten(t.id, "P-Verwaltung");
     expect(istVoraussetzung(t2)).toBe(true);
-    expect(await verwaltungRepository.dokumentTypLoeschen(t.id, "P-Verwaltung")).toBe(true);
-    await expect(verwaltungRepository.dokumentTypLoeschen(t.id, "P-Verwaltung")).rejects.toThrow(/nicht gefunden/);
+    expect(await verwaltungRepository.dokumentTypLoeschen(t.id, "P-Verwaltung", "Banc: geprüfte Löschung")).toBe(true);
+    await expect(verwaltungRepository.dokumentTypLoeschen(t.id, "P-Verwaltung", "Banc: geprüfte Löschung")).rejects.toThrow(/nicht gefunden/);
     const u = await verwaltungRepository.uebersicht();
     expect(u.dokumentTypen).toHaveLength(0);
   });
@@ -174,7 +174,7 @@ describe("R07 · A1 — les droits du lieu", () => {
   it("④ un document SUPPRIME ne s'ouvre plus, meme par la porte medicale", async () => {
     const med = await verwaltungRepository.dokumentTypSpeichern({ name: "P-A1-Med2", kategorie: "medizinisch" });
     const d = await verwaltungRepository.dokumentSpeichern({ mitarbeiterId: "P-A3-ma", typId: med.id, fname: "P-A1-x.pdf" });
-    await verwaltungRepository.dokumentLoeschen(d.id);
+    await verwaltungRepository.dokumentLoeschen(d.id, { grund: "Banc: geprüfte Löschung" });
     await expect(verwaltungRepository.medizinischOeffnen({ dokumentId: d.id, akteur: "P-Verwaltung" }))
       .rejects.toThrow(/nicht gefunden/);
     await expect(verwaltungRepository.dokumentPruefen({ id: d.id, status: "geprueft", akteur: "P-Verwaltung" }))

@@ -52,7 +52,10 @@ const lies = (p) => readFileSync(join(process.cwd(), p), "utf8");
 const REPO = lies("src/modules/notifications/repository.js");
 const CENTER = lies("src/modules/notifications/components/NotificationCenter.jsx");
 
-const FASSADE = REPO.slice(REPO.indexOf("export const notificationsRepository"));
+// 17.09.2026 — la façade porte sa garde de domaine : l'objet s'appelle
+// `_notificationsRepositoryRoh` et l'export l'enveloppe (`mitWache`,
+// lib/torwache.js). Les lignes que ce banc lit n'ont pas bougé.
+const FASSADE = REPO.slice(REPO.indexOf("const _notificationsRepositoryRoh"));
 const zeile = (nom) => FASSADE.split("\n").find((l) => l.includes(nom)) || "";
 const TABLES = REPO.slice(REPO.indexOf("const tables = {"), REPO.indexOf("\n};", REPO.indexOf("const tables = {")));
 

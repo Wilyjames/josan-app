@@ -14,6 +14,7 @@
 //  seedeDemoChat(data) — même convention que le Sakra-Kanal (ln/kanalRepository).
 // ============================================================
 import { sGet, sSet, DEMO, seriellesRepository } from "../../lib/storage.js";
+import { torWache } from "../../lib/torwache.js";
 import { queryClient } from "../../data/queryClient.js";
 import { backendFuer } from "../../data/backendFlag.js";
 import { baueChatNachricht, sortNachrichten, chatBilanz, maBaustellen, direktKonvId,
@@ -251,6 +252,12 @@ const kv = {
     const alt = liste.find((m) => m && m.id === nachrichtId) || null;
     const verdikt = darfBearbeiten(alt, { michId, jetzt: jetzt || Date.now(), archiviert, nurLesen });
     if (!verdikt.ok) return { verboten: verdikt.grund };
+    // 23.09.2026 (Gate Sweep ⑤) — LE MOTIF, COMME LA RÈGLE DU 04.09 L'EXIGE.
+    // Le texte d'un homme disparaît pour TOUS ceux qui lisent le fil ; le banc
+    // R6 dit la règle en toutes lettres, et l'écran envoyait `null`. Même
+    // forme de refus que les autres de cette porte (`verboten`) : l'écran la
+    // lit sans lever d'exception.
+    if (!clean(grund)) return { verboten: "grund" };
     const neu = { ...alt, text: "", dateiId: null, dateiName: null,
       zurueckgezogen: true, zurueckgezogenAm: new Date(jetzt || Date.now()).toISOString() };
     await sSet(CHAT_KONV_KEY(konvId), { ...store, messages: liste.map((m) => m.id === nachrichtId ? neu : m) });
@@ -767,6 +774,7 @@ const _chatRepositoryRoh = {
   //  que le bureau avait classé l'affaire. Le classement se trace (qui, quand,
   //  pourquoi) : il change ce qu'un écran montre, donc il se rend des comptes.
   // ------------------------------------------------------------
+  /** @rueckweg reaktivieren — un fil archivé se rouvre. */
   async archivieren(konvId, { akteur = null, drole = null, grund = "" } = {}) {
     if (!konvId) return { fehler: "keinFaden" };
     const store = (await sGet(CHAT_KONV_KEY(konvId), null)) || { messages: [] };
@@ -844,7 +852,22 @@ const _chatRepositoryRoh = {
       // On le répare maintenant, pour que la SAUVEGARDE le retrouve elle aussi
       // — c'est le second dommage que l'entrée manquante causait, et le plus
       // durable, puisque l'index est le seul chemin du backup vers les blobs.
-      if (!imIndex.has(konvId)) { imIndex.add(konvId); await chatIndexEintragen(konvId); }
+      if (!imIndex.has(konvId)) {
+        imIndex.add(konvId);
+        const repariert = await chatIndexEintragen(konvId);
+        // 23.09.2026 (Gate Sweep ⑨) — ET LA RÉPARATION SE DIT. Elle écrit
+        // l'index de la sauvegarde ; elle n'arrive qu'une fois par fil manqué,
+        // et c'est exactement la ligne qu'on cherchera le jour où un backup
+        // aura oublié une conversation (n°442). Seule une VRAIE réparation
+        // écrit (`neu`) : un fil déjà inscrit ne raconte rien.
+        if (repariert && repariert.neu) {
+          try {
+            await logEreignis({ domaene: "chat", aktion: "chatindex_repariert", ref: konvId,
+              vorher: "fehlt", nachher: "im Index",
+              details: { konvId, abteilung: t.abteilung || null } });
+          } catch (e) { console.warn("[chat] Verlauf", e); }
+        }
+      }
       const letzte = messages[messages.length - 1];
       const bilanz = chatBilanz({ messages }, michId);
       // Le NOM de l'homme se lit sur SES messages (ceux sans rôle) : un slug
@@ -955,7 +978,15 @@ const _chatRepositoryRoh = {
 // ne se chevauchent plus — la seconde relit ce que la première a écrit.
 // Sans cette file, cinq enregistrements lancés ensemble n'en laissaient
 // qu'un. Les lectures pures restent hors file (elles ne perdent rien).
-export const chatRepository = seriellesRepository("chat:schreiben", _chatRepositoryRoh);
+export const chatRepository = seriellesRepository("chat:schreiben", _chatRepositoryRoh, {
+  // 17.09.2026 — domaine `nachrichten` : les quatorze profils, parce que les
+  // quatorze ecrivent. Le FIL DE CHANTIER garde sa garde propre, plus
+  // etroite : `dispoSenden` demande deja `darfDispoChatSchreiben`
+  // (chat/logic.js:303), qui lit `plan` et `material`. Les deux jouent.
+  wache: torWache("nachrichten", {
+    je: { dispoSenden: "nachrichten" },
+  }),
+});
 
 // ============================================================
 //  Seed DÉMO — Daniel Hebinger, 2 Schichten AVEC équipe → 2 chats de groupe

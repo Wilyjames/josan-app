@@ -363,7 +363,14 @@ export async function kalenderSpielen(bisDatum = DATENSATZ.periode.bis) {
     if (!bis(k.datum)) continue;
     const ma = maVon(k.maId);
     vi.setSystemTime(D(k.datum));
-    const anfrage = await alsAkteur(AKTEURE.einsatzleiter, () => kraftstoffRepository.einreichen({
+    // 17.09.2026 — L'ANFRAGE EST CELLE DE L'HOMME, et le monde la joue comme
+    // l'app : `modules/kraftstoff/hooks.js` l'envoie depuis l'écran du
+    // Mitarbeiter, avec SON maId. La commande métier le dit mot pour mot —
+    // « le demandeur est le MITARBEITER : il demande pour lui-même ; le
+    // domaine kraftstoff gouverne qui TRAITE, pas qui demande »
+    // (lib/befehle.metier.js#tankAnfrageEinreichen). Le monde jouait
+    // l'Einsatzleitung, qui n'a même pas la vue « fuel ».
+    const anfrage = await alsAkteur(AKTEURE.ma[ma.id] || AKTEURE.einsatzleiter, () => kraftstoffRepository.einreichen({
       maId: ma.id, maName: ma.name, name: ma.name, betragVorschlag: k.betrag,
       besonderheit: true, grund: k.bezeichnung,
       // Sans `schichtInfo.baustelle`, `kostenAusKraftstoff` range l'euro en
@@ -418,7 +425,8 @@ export async function kalenderSpielen(bisDatum = DATENSATZ.periode.bis) {
         const T = KETTE.tage;
         if (!bis(T.vorschlag)) continue;
         vi.setSystemTime(D(T.anfrage));
-        const anfrage = await alsAkteur(AKTEURE.einsatzleiter, () => kraftstoffRepository.einreichen({
+        // Même règle qu'au premier dépôt : l'homme demande pour lui-même.
+        const anfrage = await alsAkteur(AKTEURE.ma[m.id] || AKTEURE.einsatzleiter, () => kraftstoffRepository.einreichen({
           maId: m.id, maName: m.name, name: m.name, betragVorschlag: KETTE.freigegeben,
           besonderheit: true, grund: "Tanken Werkstattfahrt",
           schichtInfo: { baustelle: baustelleName(abz.baustelle) },

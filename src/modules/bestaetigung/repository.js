@@ -21,8 +21,9 @@
 //  seedeDemoBestaetigung() avec les 4 états visibles.
 // ============================================================
 import { sGet, sSet, DEMO, dualSchreiben, seriellesRepository } from "../../lib/storage.js";
+import { torWache } from "../../lib/torwache.js";
 import { isoWeek } from "../../lib/dates.js";
-import { gleicherName } from "../../lib/format.js";
+import { clean, gleicherName } from "../../lib/format.js";
 import { weekEinsaetze, setBestaetigungsTor } from "../../lib/woche.js";
 import { queryClient } from "../../data/queryClient.js";
 import { notificationsRepository } from "../notifications/repository.js";
@@ -297,6 +298,7 @@ const _bestaetigungRepositoryRoh = {
 
   /** Réponse unitaire du MA. 'tables' : RPC en plus (best-effort), le
    *  sidecar KV reste le modèle de lecture jusqu'au câblage P3. */
+  /** @rueckweg zuruecknehmen — une confirmation posée à la place d'un homme se reprend. */
   async antwort(args) {
     // VT10F-G1-004 — le droit AVANT le magasin, et avant la RPC.
     const rf = antwortRechtFehler(args && args.name);
@@ -316,6 +318,7 @@ const _bestaetigungRepositoryRoh = {
   },
 
   /** « Ganze Woche bestätigen » — uniquement offen/pendeln (comme la RPC). */
+  /** @rueckweg zuruecknehmen — la semaine se reprend jour par jour. */
   async wocheBestaetigen(args) {
     // VT10F-G1-004 — même garde que `antwort` : la semaine entière aussi.
     const rf = antwortRechtFehler(args && args.name);
@@ -333,16 +336,22 @@ const _bestaetigungRepositoryRoh = {
   /** « Bestätigung zurücknehmen » (Dispo, vue WhatsApp) : efface AUSSI le
    *  tri-état du MA pour la semaine — sinon une réponse matérialisée
    *  garderait la semaine verte alors que l'entrée v1 vient d'être retirée. */
-  async zuruecknehmen(tag, name) {
+  async zuruecknehmen(tag, name, grund) {
     const conf2 = await sGet(CONF2_KEY, {});
     const k = wKey(tag, name);
     if (!(k in conf2)) return;
+    // 23.09.2026 (Gate Sweep ⑤) — LA CONFIRMATION REPRISE DIT POURQUOI. Elle
+    // remet la semaine d'un homme à « offen » : la Disposition le relance, la
+    // paie cesse de compter ce qu'il avait confirmé. Le geste partait d'un
+    // clic nu dans le plan ; la boîte demande désormais le mot (App.jsx,
+    // `toggleConf`), et la porte le refuse sans lui.
+    if (!clean(grund)) throw new Error("Grund ist Pflicht");
     const neu = { ...conf2 };
     delete neu[k];
     await sSet(CONF2_KEY, neu);
     // Annulation tracée (Bloc 2) — l'acteur/rôle Dispo viennent de la session.
     await spure({ aktion: "bestaetigung_zurueckgenommen", vorher: "bestaetigt",
-      nachher: "offen", ref: { tag, name } });
+      nachher: "offen", grund: clean(grund), ref: { tag, name } });
   },
 
   // ============================================================
@@ -404,7 +413,12 @@ const _bestaetigungRepositoryRoh = {
 // ne se chevauchent plus — la seconde relit ce que la première a écrit.
 // Sans cette file, cinq enregistrements lancés ensemble n'en laissaient
 // qu'un. Les lectures pures restent hors file (elles ne perdent rien).
-export const bestaetigungRepository = seriellesRepository(CONF2_KEY, _bestaetigungRepositoryRoh, { nurLesen: ["list"] });
+export const bestaetigungRepository = seriellesRepository(CONF2_KEY, _bestaetigungRepositoryRoh, { nurLesen: ["list"],
+  // 17.09.2026 — domaine `bestaetigung` : « qui repond A LA PLACE du
+  // Mitarbeiter ». Le Mitarbeiter qui repond pour lui-meme n'a pas de profil
+  // Dispo — la garde se tait, exactement comme le domaine le dit.
+  wache: torWache("bestaetigung"),
+});
 
 // ============================================================
 //  Repository Rückmeldung WhatsApp + relances + planungs_faelle
@@ -439,6 +453,16 @@ const _rueckRepositoryRoh = {
       if (fehler) throw new Error(fehler);
     }
     const all = await sGet(RUECK_KEY, []);
+    // 23.09.2026 (Gate Sweep ⑦) — LE MÊME RETOUR NE SE TRANSCRIT PAS DEUX
+    // FOIS. Le retour porte son identifiant dès sa fabrication
+    // (`neueRueckmeldung`, « wr-<instant>-<hasard> ») ; un rejeu de la même
+    // saisie — la commande relancée après une coupure, le même objet repassé
+    // deux fois — l'ajoutait une seconde fois à la file. L'Einsatzleitung
+    // aurait alors validé DEUX fois la même parole, et le Verlauf porté deux
+    // `whatsapp_rueckmeldung_erfasst` pour un seul appel reçu. Déjà rangé :
+    // on rend ce qui est rangé.
+    const schon = rueck && rueck.id ? (all || []).find((r) => r && r.id === rueck.id) : null;
+    if (schon) return schon;
     await sSet(RUECK_KEY, [...(all || []), rueck]);
     // 03.09.2026 — n°158, DETTE DES ÉCRITURES MUETTES. La saisie était le
     // SEUL geste durable de ce magasin sans une ligne au Verlauf : ses deux
@@ -509,6 +533,7 @@ const _rueckRepositoryRoh = {
    *  décision gagne, quelle que soit la source ; le MA peut toujours re-changer).
    *  Plus de blocage ni de planungs_fall décisionnel : une décision app
    *  strictement plus récente reste simplement gagnante (uebersprungen). */
+  /** @rueckweg verwerfen — valider et écarter sont les deux faces du même cas. */
   async validieren({ id, week, entschiedenVon }) {
     const all = await sGet(RUECK_KEY, []);
     const rueck = (all || []).find((r) => r.id === id && r.st === "offen");
@@ -557,10 +582,25 @@ const _rueckRepositoryRoh = {
    *  retour et part au Verlauf : sans lui, le registre dirait « verworfen »
    *  sans que personne puisse dire pourquoi la parole du MA n'a pas été
    *  retenue. Le paramètre est facultatif — les appels d'avant ce jour
-   *  continuent de fonctionner et écrivent simplement `null`. */
+   *  continuent de fonctionner et écrivent simplement `null`.
+   *
+   *  @grund-am-schirm modules/bestaetigung/components/UnbestaetigtBoard.jsx
+   *
+   *  23.09.2026 (Gate Sweep ⑤) — LE MOT SE DEMANDE À L'ÉCRAN, et c'est une
+   *  décision mesurée : le banc bauD (« un appel SANS motif reste possible :
+   *  le paramètre est facultatif ») la tient. La boîte de l'écran nommé
+   *  ci-dessus exige le motif (`eingabe.pflicht`, bouton OK mort tant que le
+   *  champ est vide — components/Bestaetigen.jsx:46) et la porte l'écrit dès
+   *  qu'il vient (`entscheid_grund`). */
   async verwerfen({ id, entschiedenVon, grund = null }) {
     const all = await sGet(RUECK_KEY, []);
     const alt = (all || []).find((r) => r.id === id && r.st === "offen");
+    // 23.09.2026 (Gate Sweep ⑦) — UN RETOUR DÉJÀ ÉCARTÉ (ou déjà validé) NE
+    // SE REJETTE PAS UNE SECONDE FOIS. Le second clic relisait la file, n'y
+    // trouvait plus rien d'ouvert, et réécrivait quand même tout le magasin :
+    // une version de plus, et une écriture qui pouvait écraser la décision
+    // d'un collègue posée entre-temps. Rien d'ouvert : rien à écrire.
+    if (!alt) return null;
     const ts = new Date().toISOString();
     await sSet(RUECK_KEY, (all || []).map((r) => r.id === id && r.st === "offen"
       ? { ...r, st: "verworfen", entschieden_von: entschiedenVon || "", entschieden_am: ts,
@@ -584,6 +624,13 @@ const _rueckRepositoryRoh = {
     const all = await sGet(FAELLE_KEY, []);
     const ts = new Date().toISOString();
     const alt = (all || []).find((f) => f.id === id);
+    // 23.09.2026 (Gate Sweep ⑦) — UN CAS DÉJÀ TRANCHÉ NE SE TRANCHE PAS
+    // DEUX FOIS. Le second clic sur « erledigt » réécrivait `entschieden_von`
+    // et `entschieden_am` : le dossier disait alors que le SECOND clic avait
+    // décidé (l'heure et parfois la main changeaient), et le Verlauf portait
+    // deux `planungs_fall_entschieden` « entschieden → entschieden ». Le cas
+    // introuvable n'a rien à écrire non plus.
+    if (!alt || alt.status === "entschieden") return alt || null;
     await sSet(FAELLE_KEY, (all || []).map((f) => f.id === id
       ? { ...f, status: "entschieden", entschieden_von: entschiedenVon || "", entschieden_am: ts }
       : f));
@@ -669,7 +716,13 @@ const _rueckRepositoryRoh = {
 // (RUECK_KEY), une réponse in-app simultanée à une validation WhatsApp se
 // perdait (lost update). Une seule file — celle des confirmations — protège
 // les deux magasins ; le débit ne compte pas ici, l'exactitude oui.
-export const rueckRepository = seriellesRepository(CONF2_KEY, _rueckRepositoryRoh, { nurLesen: ["list"] });
+export const rueckRepository = seriellesRepository(CONF2_KEY, _rueckRepositoryRoh, { nurLesen: ["list"],
+  // 17.09.2026 — meme domaine que les confirmations : c'est le meme magasin
+  // et le meme metier (le retour de la Schicht).
+  wache: torWache("bestaetigung", {
+    ohneWache: ["uebersicht"],
+  }),
+});
 
 // ============================================================
 //  Seed DÉMO — la semaine courante montre les 4 états (recette) :

@@ -51,7 +51,7 @@ describe("A · Inventar & Bestand", () => {
   it("A3 · un article se retire du parc", async () => {
     const basis = (await repo.uebersicht()).inventar.length;
     const a = await artikelNeu();
-    await repo.inventarLoeschen(a.id);
+    await repo.inventarLoeschen(a.id, "Artikel wird nicht mehr geführt");
     const u = await repo.uebersicht();
     expect(u.inventar).toHaveLength(basis);
     expect(u.inventar.some((x) => x.id === a.id)).toBe(false);

@@ -66,7 +66,7 @@ const NETT = (txt) => txt.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/
  *  FICHIER. Il coupait chaque corps a la methode SUIVANTE ; la derniere
  *  n'avait pas de suivante et avalait donc TOUTE LA QUEUE DU FICHIER — helpers
  *  de module, miroir tables, seed. Mesure : `verwaltung.psaBestellungLoeschen`
- *  (une facade d'une ligne, `return kv.psaBestellungLoeschen(id)`) heritait
+ *  (une facade d'une ligne, `return kv.psaBestellungLoeschen(id, { grund: "Banc: geprüfte Löschung" })`) heritait
  *  d'un corps de 10 439 caracteres et d'un `sSet(` qui n'etait pas le sien —
  *  alors que le VRAI corps trace deja par `spure(...)`. Meme illusion pour
  *  antraege.tauschUmsetzen, statistik.kostenmodellZuruecksetzen et les

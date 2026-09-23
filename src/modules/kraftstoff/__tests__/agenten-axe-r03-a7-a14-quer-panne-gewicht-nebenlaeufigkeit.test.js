@@ -260,7 +260,7 @@ describe("R03 · TRANSVERSAL/integrite — la dette et ce qui disparait autour d
       id: "va-1", abgezogenVon: "L", monat: "2026-09" });
     expect(abzuegeJeMitarbeiter({ antraege: await antraege(), kraftstoff: [], monat: "2026-09" })
       .get(ANNA.name)).toBe(500);
-    await sonstigeAntraegeRepository.antragLoeschen("va-1");
+    await sonstigeAntraegeRepository.antragLoeschen("va-1", "Antrag hat sich erledigt");
     expect(abzuegeJeMitarbeiter({ antraege: await antraege(), kraftstoff: [], monat: "2026-09" }).size,
       "la retenue survit a l'avance supprimee").toBe(0);
   });

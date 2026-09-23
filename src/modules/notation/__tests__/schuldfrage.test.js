@@ -126,7 +126,7 @@ describe("Schuldfrage — nommer n'est pas condamner", () => {
     const s = await anlegen();
     await notationRepository.schuldEntscheiden({ id: s.id, mitarbeiterId: "m1",
       entscheidung: "verschuldet", begruendung: "Verstoss eingeraeumt", entschiedenVon: "gf" });
-    await notationRepository.stellungnahmeLoeschen(s.id);
+    await notationRepository.stellungnahmeLoeschen(s.id, "Vorfall ist geklaert");
     const S = await lade();
     expect(S.bewertungEreignisse.filter((e) => e.quelle === "stellungnahme")).toEqual([]);
   });

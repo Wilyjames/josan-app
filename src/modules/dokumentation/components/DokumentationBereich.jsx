@@ -55,6 +55,9 @@ function Sec({ ic, t, sub, chip, children }) {
 /** Les profils qui règlent les seuils (décision ⑥) — la même porte que le dépôt. */
 const REGELT_SCHWELLEN = ["master", "chefin"];
 
+/** 23.09.2026 (Gate Sweep ⑦) — la clef d'UN envoi (`clientRequestId`). */
+const neuerSendeRuf = () => "dok-" + Math.random().toString(36).slice(2, 12) + Date.now().toString(36);
+
 export default function DokumentationBereich({ drole = "", akteur = "",
   schreibRechte = null, toast = null, mitarbeiter = [] }) {
   const meine = useMemo(() => abteilungenFuer(drole, schreibRechte), [drole, schreibRechte]);
@@ -106,6 +109,11 @@ export default function DokumentationBereich({ drole = "", akteur = "",
       // et sa clé dit pour quel choix ; télécharger et envoyer s'ouvrent après.
       setVorschau({
         schluessel: vorschauSchluessel(wahl()),
+        // 23.09.2026 (Gate Sweep ⑦) — la clef de l'ENVOI de cette pièce,
+        // frappée avec l'aperçu qui l'autorise (Wortlaut 191) : un second
+        // départ du même envoi rend celui déjà fait, au lieu de refaire
+        // sonner le destinataire (`dokumentationRepository.senden`).
+        sendeRuf: neuerSendeRuf(),
         dok: r.dok,
         abteilung: r.abteilung.label,
         zeitraum: r.spanne.label || r.spanne.schluessel,
@@ -180,7 +188,11 @@ export default function DokumentationBereich({ drole = "", akteur = "",
         abteilungId, spanne: r.spanne, an, datei, dok: dokFuer, fokus: clean(fokus),
         variante: dokFuer !== r.dok ? "ohneBetraege" : "",
         akteur, drole, schreibRechte: schreibRechte || null,
+        clientRequestId: (vorschau && vorschau.sendeRuf) || null,
       });
+      // L'envoi est parti : le suivant, s'il est voulu, est un NOUVEL envoi —
+      // il reçoit sa propre clef (deux envois délibérés restent deux envois).
+      setVorschau((v) => (v ? { ...v, sendeRuf: neuerSendeRuf() } : v));
       sagen(`Dokumentation an ${res.an.label} gesendet`);
       ladeArchiv();
     } catch (e) { sagen(e.message, "err"); }

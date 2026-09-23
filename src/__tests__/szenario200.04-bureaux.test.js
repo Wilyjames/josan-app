@@ -182,7 +182,7 @@ describe("④ la Verwaltung — les congés d'Anna", () => {
   it("113 · annuler un congé approuvé REND ses jours", async () => {
     await verwaltungRepository.urlaubSpeichern("ma-anna", { anspruch: 24, genommen: 0, uebertrag: 0, jahr: 2026 });
     await verwaltungRepository.urlaubVerbuchen({ maId: "ma-anna", antragId: "a-1", von: "2026-08-10", bis: "2026-08-14" });
-    const r = await verwaltungRepository.urlaubStornieren({ maId: "ma-anna", antragId: "a-1" });
+    const r = await verwaltungRepository.urlaubStornieren({ maId: "ma-anna", antragId: "a-1", grund: "Banc: geprüfte Löschung" });
     expect(r.tage).toBe(5);
     expect((await verwaltungRepository.uebersicht()).urlaubKonto["ma-anna"].genommen).toBe(0);
   });
@@ -191,7 +191,7 @@ describe("④ la Verwaltung — les congés d'Anna", () => {
     await verwaltungRepository.urlaubSpeichern("ma-anna", { anspruch: 24, genommen: 0, uebertrag: 0, jahr: 2026 });
     await verwaltungRepository.urlaubVerbuchen({ maId: "ma-anna", antragId: "a-1", von: "2026-08-10", bis: "2026-08-14" });
     await verwaltungRepository.urlaubSpeichern("ma-anna", { anspruch: 26, genommen: 5, uebertrag: 0, jahr: 2026 });
-    const r = await verwaltungRepository.urlaubStornieren({ maId: "ma-anna", antragId: "a-1" });
+    const r = await verwaltungRepository.urlaubStornieren({ maId: "ma-anna", antragId: "a-1", grund: "Banc: geprüfte Löschung" });
     expect(r.tage, "le geste que le n°64.2 invite ne doit pas coûter ses congés").toBe(5);
   });
 });

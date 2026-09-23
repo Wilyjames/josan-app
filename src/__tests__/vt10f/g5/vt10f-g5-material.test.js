@@ -137,7 +137,14 @@ describe("⑥ Material · droit — un acteur hors MATERIAL_SCHREIBT est refusé
       artikelId: ARTIKEL.id, art: "verlust", baustelle: baustelleName("B01"), menge: 1,
       grund: "tentative refusée", wer: AKTEURE.statistiker.name,
       rolle: "statistiker", schreibRechte: null,
-    }))).rejects.toThrow(/Materialverwaltung/i);
+      // 17.09.2026 — LE REFUS VIENT DÉSORMAIS D'UN CRAN PLUS HAUT, et il dit
+      // la même chose autrement : la garde de la porte (lib/torwache.js) juge
+      // le domaine AVANT le geste, et son message nomme le DROIT — « Rolle
+      // „Statistiker“ darf im Bereich „Material“ nicht schreiben » — au lieu
+      // du métier. C'est mot pour mot la doctrine S19 (« le refus nomme le
+      // droit, pas le métier »). Ce que ce banc protège n'a pas bougé d'un
+      // pouce : le geste est REFUSÉ, et rien n'est écrit.
+    }))).rejects.toThrow(/Material/i);
     const after = (await materialRepository.uebersicht()).inventar.find((a) => a.id === ARTIKEL.id).bestand;
     expect(after, "le refus n'a rien écrit — pas de silent overwrite").toBe(before);
   });

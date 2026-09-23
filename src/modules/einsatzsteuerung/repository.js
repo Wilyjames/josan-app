@@ -25,6 +25,7 @@
 //  ce fichier ne fait que ranger et rendre. Aucune règle ici.
 // ============================================================
 import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
+import { torWache } from "../../lib/torwache.js";
 import { queryClient } from "../../data/queryClient.js";
 import { logEreignis } from "../../lib/verlauf.js";
 import { matrixSchreiben, distanzSchluessel, adresseAktualisieren,
@@ -71,11 +72,26 @@ const _bareme = {
    *  « un classement qui change sans qu'on puisse dire qui l'a décidé n'est
    *  pas défendable devant la personne qu'il déclasse ». On ne contourne pas
    *  ce refus : on le remonte tel quel. */
-  async wechseln({ nach, wer, abIso }, akteur) {
+  async wechseln({ nach, wer, abIso, clientRequestId = null }, akteur) {
     const historie = await _bareme.lesen();
+    // 23.09.2026 (Gate Sweep ⑧) — LE MÊME ENVOI NE S'EMPILE PAS DEUX FOIS.
+    // L'historique EMPILE, et c'est voulu (U7.2 : le passé ne s'écrase pas).
+    // Mais un second envoi du MÊME formulaire — double clic sur « Speichern »,
+    // rejeu hors ligne — y posait une seconde ligne identique, et le cockpit
+    // annonçait deux changements de barème là où un seul homme avait décidé
+    // une seule fois. On ne reconnaît PAS le doublon au contenu : la règle
+    // ci-dessous le dit, un changement sans effet se garde quand même (un
+    // second choix délibéré du même barème EST un geste). On le reconnaît à
+    // la CLEF DE L'APPELANT, le mot que la maison emploie pour cela
+    // (`clientRequestId`, kraftstoff et notation) : l'éditeur la frappe en
+    // s'ouvrant, et la porte rend la ligne déjà posée.
+    const ruf = String(clientRequestId || "").trim() || null;
+    const schon = ruf ? historie.find((e) => e && e.clientRequestId === ruf) : null;
+    if (schon) return { ok: true, grund: "", eintrag: schon, schon: true };
     const von = historie.length ? historie[historie.length - 1] : null;
     const r = baremWechsel({ von, nach, wer, abIso });
     if (!r.ok) return r;
+    if (ruf) r.eintrag = { ...r.eintrag, clientRequestId: ruf };
     // UN CHANGEMENT SANS EFFET S'ENREGISTRE QUAND MÊME, marqué comme tel.
     // Quelqu'un a bien fait le geste ; le taire donnerait à croire que
     // personne n'a essayé, et c'est le genre de trou qu'on ne comble jamais
@@ -89,7 +105,11 @@ const _bareme = {
 };
 
 export const baremRepository =
-  seriellesRepository(BAREM_KEY, _bareme, { nurLesen: ["lesen"] });
+  seriellesRepository(BAREM_KEY, _bareme, { nurLesen: ["lesen"],
+  // 17.09.2026 — domaine `plan` : l'ecran de la matrice des distances le
+  // demande deja (DistanzKorrektur.jsx:25, darfSchreiben("plan", …)).
+  wache: torWache("plan"),
+});
 
 // ============================================================
 //  LES RÉPONSES AUX FÄLLE — `state:steuerfaelle`.
@@ -130,6 +150,21 @@ const _faelle = {
     const r = fallBeantworten(fall, { bereich, wer, text, am });
     if (!r.ok) return r;
     const alle = await _faelle.lesen();
+    // 23.09.2026 (Gate Sweep ⑦) — LA MÊME RÉPONSE, DEUX FOIS DE SUITE, N'EST
+    // QU'UNE RÉPONSE. Un second clic sur « Antworten » (ou un rejeu) relisait
+    // le fil et y reposait la même ligne : le fil montrait « 💬2 » pour une
+    // seule chose dite, et le Verlauf portait deux `fall_beantwortet`
+    // identiques. Si la DERNIÈRE réponse déjà rangée est la même main, le
+    // même texte, le même jour, c'est le même geste : on rend le fil tel
+    // qu'il est. Une autre phrase, un autre jour ou une autre main restent
+    // une nouvelle réponse.
+    const neue = r.fall.antwort[r.fall.antwort.length - 1];
+    const bisher = (alle[r.fall.schluessel] && Array.isArray(alle[r.fall.schluessel].antwort))
+      ? alle[r.fall.schluessel].antwort : [];
+    const zuletzt = bisher.length ? bisher[bisher.length - 1] : null;
+    if (zuletzt && zuletzt.wer === neue.wer && zuletzt.text === neue.text
+      && zuletzt.am === neue.am && (zuletzt.bereich || "") === (neue.bereich || ""))
+      return { ...r, fall: { ...r.fall, antwort: bisher }, schon: true };
     await sSet(FAELLE_KEY, { faeden: { ...alle,
       [r.fall.schluessel]: { antwort: r.fall.antwort } } });
     await logEreignis({ domaene: "einsatzsteuerung", aktion: "fall_beantwortet",
@@ -141,8 +176,15 @@ const _faelle = {
   },
 
   /** Retire les fils dont la clé satisfait le prédicat — pour la purge. */
-  async entfernenWo(pruefer, akteur) {
+  // 23.09.2026 (Gate Sweep ⑤) — CE QUI PART DIT POURQUOI. Un fil de réponse
+  // est ce que des humains ont dit (« une réponse est un fait humain ») ; le
+  // retirer sans motif laissait au Verlauf un `faelle_entfernt` que personne
+  // ne pouvait plus expliquer — semis de test ou geste de trop ? Le seul
+  // appelant (la purge du semis, SaatPanel) passe son motif ; un appelant
+  // muet est refusé avant toute lecture.
+  async entfernenWo(pruefer, akteur, { grund } = {}) {
     if (typeof pruefer !== "function") return 0;
+    if (!String(grund || "").trim()) throw new Error("Grund ist Pflicht");
     const alle = await _faelle.lesen();
     const bleibt = {}; let weg = 0;
     for (const k of Object.keys(alle)) {
@@ -152,14 +194,17 @@ const _faelle = {
     if (!weg) return 0;
     await sSet(FAELLE_KEY, { faeden: bleibt });
     await logEreignis({ domaene: "einsatzsteuerung", aktion: "faelle_entfernt",
-      akteur, ref: null, details: { anzahl: weg } });
+      akteur, ref: null, grund: String(grund).trim(), details: { anzahl: weg } });
     invalidiere();
     return weg;
   },
 };
 
 export const faelleRepository =
-  seriellesRepository(FAELLE_KEY, _faelle, { nurLesen: ["lesen"] });
+  seriellesRepository(FAELLE_KEY, _faelle, { nurLesen: ["lesen"],
+  // 17.09.2026 — meme domaine que la matrice : c'est la meme Einsatzsteuerung.
+  wache: torWache("plan"),
+});
 
 const _roh = {
   /** La matrice entière, telle que `matrixLesen` l'attend. */
@@ -188,6 +233,15 @@ const _roh = {
     const alt = await _roh.lesen();
     const vorher = alt[k] || null;
     const neu = matrixSchreiben(alt, kriterien, eintrag);
+    // 23.09.2026 (Gate Sweep ⑦) — LE MÊME KILOMÈTRE, POSÉ DEUX FOIS, N'EST
+    // POSÉ QU'UNE FOIS. Un second clic sur « Speichern » relisait la case,
+    // la trouvait déjà à 34 km `manuell`, et la réécrivait quand même : le
+    // Verlauf portait alors deux `distanz_gesetzt` « 34 → 34 », et qui
+    // relisait la matrice trois mois plus tard croyait à deux corrections.
+    // Une case STRICTEMENT identique (km, lage, source, jour, renoncement)
+    // n'a rien à changer : la porte rend la case telle qu'elle est. Un autre
+    // nombre, une autre source ou un autre jour restent une écriture.
+    if (vorher && JSON.stringify(vorher) === JSON.stringify(neu[k])) return vorher;
     await sSet(DISTANZ_KEY, { eintraege: neu });
     await logEreignis({ domaene: "einsatzsteuerung", aktion: "distanz_gesetzt",
       akteur, ref: k,
@@ -210,7 +264,20 @@ const _roh = {
     const liste = (paare || []).filter((p) => p && distanzSchluessel(p.kriterien));
     if (!liste.length) return 0;
     let neu = await _roh.lesen();
+    const vorher = neu;
     for (const p of liste) neu = matrixSchreiben(neu, p.kriterien, p.eintrag);
+    // 23.09.2026 (Gate Sweep ⑦) — LE MÊME PAQUET, REJOUÉ, NE S'ÉCRIT PAS DEUX
+    // FOIS. Le runner géo réécrit son dernier paquet dans son `catch`
+    // (GeoLauf.jsx#starten) : une erreur APRÈS l'écriture finale rejouait les
+    // mêmes cases, et le Verlauf comptait deux `distanzen_gesetzt` pour un
+    // seul passage — plus une invalidation, donc un re-rendu complet du plan
+    // pour rien. Si aucune case du paquet ne diffère de ce qui est rangé, il
+    // n'y a rien à écrire ni à raconter.
+    const geaendert = liste.some((p) => {
+      const k = distanzSchluessel(p.kriterien);
+      return JSON.stringify(vorher[k] || null) !== JSON.stringify(neu[k] || null);
+    });
+    if (!geaendert) return 0;
     await sSet(DISTANZ_KEY, { eintraege: neu });
     await logEreignis({ domaene: "einsatzsteuerung", aktion: "distanzen_gesetzt",
       akteur, ref: null, details: { anzahl: liste.length } });
@@ -244,8 +311,14 @@ const _roh = {
   /** Retire les cases dont la clé satisfait le prédicat.
    *  Existe pour la purge : une donnée semée doit pouvoir repartir sans
    *  emporter les cases légitimes voisines. */
-  async entfernenWo(pruefer, akteur) {
+  // 23.09.2026 (Gate Sweep ⑤) — UNE PURGE DIT POURQUOI. Une case retirée se
+  // redemande au service public, et un kilomètre corrigé à la main (U4.2,
+  // `manuell`) ne revient pas de lui-même : le Verlauf doit dire d'où venait
+  // l'ordre. Le seul appelant (`distanzenPurgieren`, la purge du semis) passe
+  // son motif ; un appelant muet est refusé avant toute lecture.
+  async entfernenWo(pruefer, akteur, { grund } = {}) {
     if (typeof pruefer !== "function") return 0;
+    if (!String(grund || "").trim()) throw new Error("Grund ist Pflicht");
     const alt = await _roh.lesen();
     const bleibt = {}; let weg = 0;
     for (const k of Object.keys(alt)) {
@@ -255,11 +328,14 @@ const _roh = {
     if (!weg) return 0;
     await sSet(DISTANZ_KEY, { eintraege: bleibt });
     await logEreignis({ domaene: "einsatzsteuerung", aktion: "distanzen_entfernt",
-      akteur, ref: null, details: { anzahl: weg } });
+      akteur, ref: null, grund: String(grund).trim(), details: { anzahl: weg } });
     invalidiere();
     return weg;
   },
 };
 
 export const distanzRepository =
-  seriellesRepository(DISTANZ_KEY, _roh, { nurLesen: ["lesen"] });
+  seriellesRepository(DISTANZ_KEY, _roh, { nurLesen: ["lesen"],
+  // 17.09.2026 — domaine `plan` (DistanzKorrektur.jsx / GeoLauf.jsx).
+  wache: torWache("plan"),
+});

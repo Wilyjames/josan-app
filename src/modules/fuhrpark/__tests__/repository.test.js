@@ -147,7 +147,7 @@ describe("zuordnungPeriode — Zuordnung par période précise (Wortlaut §126)"
     await fuhrparkRepository.zuordnen({ fahrzeugId: f.id, mitarbeiterId: "m1", mitarbeiterName: "M1" });
     let u = await fuhrparkRepository.uebersicht();
     const offen = u.zuordnungen.find((z) => !z.bis);
-    await fuhrparkRepository.zuordnungPeriodeLoeschen({ id: offen.id });
+    await fuhrparkRepository.zuordnungPeriodeLoeschen({ id: offen.id, grund: "Banc: geprüfte Löschung" });
     u = await fuhrparkRepository.uebersicht();
     expect(u.zuordnungen.some((z) => z.id === offen.id)).toBe(false);
     expect(u.fahrzeuge[0].mitarbeiterId).toBe(null);
@@ -248,7 +248,7 @@ describe("Ereignisse — CRUD (P5)", () => {
     expect(e2.typ).toBe("wartung");
     u = await fuhrparkRepository.uebersicht();
     expect(u.ereignisse).toHaveLength(1); // édition, pas ajout
-    await fuhrparkRepository.ereignisLoeschen(e.id);
+    await fuhrparkRepository.ereignisLoeschen({ id: e.id, grund: "Banc: geprüfte Löschung" });
     expect((await fuhrparkRepository.uebersicht()).ereignisse).toHaveLength(0);
   });
   it("Kosten vide = 0", async () => {
@@ -272,7 +272,7 @@ describe("Kfz-Kosten — CRUD (P5)", () => {
     expect(k2.art).toBe("reparatur");
     u = await fuhrparkRepository.uebersicht();
     expect(u.kfzKosten).toHaveLength(1);
-    await fuhrparkRepository.kfzKostenLoeschen(k.id);
+    await fuhrparkRepository.kfzKostenLoeschen({ id: k.id, grund: "Banc: geprüfte Löschung" });
     expect((await fuhrparkRepository.uebersicht()).kfzKosten).toHaveLength(0);
   });
 });
@@ -288,14 +288,14 @@ describe("Versicherung — CRUD und Fahrzeug-Kaskade", () => {
     expect((await fuhrparkRepository.uebersicht()).versicherungen).toHaveLength(1);
     await fuhrparkRepository.versicherungSpeichern({ ...v, beitrag: 130 });
     expect((await fuhrparkRepository.uebersicht()).versicherungen[0].beitrag).toBe(130);
-    await fuhrparkRepository.versicherungLoeschen(v.id);
+    await fuhrparkRepository.versicherungLoeschen({ id: v.id, grund: "Banc: geprüfte Löschung" });
     expect((await fuhrparkRepository.uebersicht()).versicherungen).toEqual([]);
   });
 
   it("supprime les données liées quand l'admin supprime le véhicule", async () => {
     const f = await fuhrparkRepository.speichern({ kennzeichen: "DA-AB 2000", typ: "auto" });
     await fuhrparkRepository.versicherungSpeichern({ fahrzeugId: f.id, versicherungsnummer: "68-200", beitrag: 99 });
-    await fuhrparkRepository.loeschen(f.id);
+    await fuhrparkRepository.loeschen(f.id, null, { grund: "Banc: geprüfte Löschung" });
     const u = await fuhrparkRepository.uebersicht();
     expect(u.fahrzeuge.some((x) => x.id === f.id)).toBe(false);
     expect(u.versicherungen.some((x) => x.fahrzeugId === f.id)).toBe(false);

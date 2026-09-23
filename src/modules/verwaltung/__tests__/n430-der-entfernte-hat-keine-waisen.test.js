@@ -37,9 +37,9 @@ describe("n°430 — les documents partent avec le Mitarbeiter, archivés et tra
     const mitarbeiter = [{ id: "ma-430", name: "P-N430-MA" }];
     let u = await verwaltungRepository.uebersicht();
     expect(laeuftAbListe(u.maDokumente, u.dokumentTypen, mitarbeiter), "avant : l'alarme compte 1").toHaveLength(1);
-    await expect(verwaltungRepository.dokumentTypLoeschen(t.id, "Verwaltung")).rejects.toThrow(/erst entfernen/i);
+    await expect(verwaltungRepository.dokumentTypLoeschen(t.id, "Verwaltung", "Banc: geprüfte Löschung")).rejects.toThrow(/erst entfernen/i);
 
-    const r = await verwaltungRepository.mitarbeiterEntfernt("ma-430", "Verwaltung");
+    const r = await verwaltungRepository.mitarbeiterEntfernt("ma-430", "Verwaltung", null, "Banc: Austritt");
     expect(r.archiviert).toBe(1);
 
     u = await verwaltungRepository.uebersicht();
@@ -47,7 +47,7 @@ describe("n°430 — les documents partent avec le Mitarbeiter, archivés et tra
     expect(d.deletedAt, "archivé, pas détruit").toBeTruthy();
     expect(d.archiviertGrund).toBe("mitarbeiter_entfernt");
     expect(laeuftAbListe(u.maDokumente, u.dokumentTypen, []), "K-0427 : l'alarme ne redescendait jamais").toHaveLength(0);
-    expect(await verwaltungRepository.dokumentTypLoeschen(t.id, "Verwaltung"), "K-0427 : le typ était verrouillé pour toujours").toBe(true);
+    expect(await verwaltungRepository.dokumentTypLoeschen(t.id, "Verwaltung", "Banc: geprüfte Löschung"), "K-0427 : le typ était verrouillé pour toujours").toBe(true);
 
     const ev = (await verlaufListe("verwaltung")).find((e) => e.aktion === "dokument_archiviert" && e.ref === d.id);
     expect(ev, "une ligne par document archivé").toBeTruthy();
@@ -69,8 +69,8 @@ describe("n°430 — les documents partent avec le Mitarbeiter, archivés et tra
   // la cascade atteint désormais aussi la Fahrgemeinschaft, l'Unterkunft et le
   // Material. Le compte rendu dit ses NEUF chiffres, y compris à zéro.
   it("② sans document vivant, le geste ne fait rien et ne trace rien", async () => {
-    expect(await verwaltungRepository.mitarbeiterEntfernt("ma-inconnu", "Verwaltung")).toEqual({ archiviert: 0, nachweise: 0, freigaben: 0, antraege: 0, sonstige: 0, fahrzeuge: 0, fahrgemeinschaften: 0, betten: 0, material: 0 });
-    expect(await verwaltungRepository.mitarbeiterEntfernt(null)).toEqual({ archiviert: 0, nachweise: 0, freigaben: 0, antraege: 0, sonstige: 0, fahrzeuge: 0, fahrgemeinschaften: 0, betten: 0, material: 0 });
+    expect(await verwaltungRepository.mitarbeiterEntfernt("ma-inconnu", "Verwaltung", null, "Banc: Austritt")).toEqual({ archiviert: 0, nachweise: 0, freigaben: 0, antraege: 0, sonstige: 0, fahrzeuge: 0, fahrgemeinschaften: 0, betten: 0, material: 0 });
+    expect(await verwaltungRepository.mitarbeiterEntfernt(null, null, null, "Banc: Austritt")).toEqual({ archiviert: 0, nachweise: 0, freigaben: 0, antraege: 0, sonstige: 0, fahrzeuge: 0, fahrgemeinschaften: 0, betten: 0, material: 0 });
     expect((await verlaufListe("verwaltung")).filter((e) => e.aktion === "dokument_archiviert")).toHaveLength(0);
     expect((await verlaufListe("verwaltung")).filter((e) => e.aktion === "nachweis_archiviert")).toHaveLength(0);
   });
@@ -79,7 +79,7 @@ describe("n°430 — les documents partent avec le Mitarbeiter, archivés et tra
     const t = await verwaltungRepository.dokumentTypSpeichern({ name: "P-N430-B", kategorie: "schein" });
     await verwaltungRepository.dokumentSpeichern({ mitarbeiterId: "ma-a", typId: t.id, ausgestelltAm: iso(-10), ablaufAm: iso(20) });
     await verwaltungRepository.dokumentSpeichern({ mitarbeiterId: "ma-b", typId: t.id, ausgestelltAm: iso(-10), ablaufAm: iso(20) });
-    await verwaltungRepository.mitarbeiterEntfernt("ma-a", "Verwaltung");
+    await verwaltungRepository.mitarbeiterEntfernt("ma-a", "Verwaltung", null, "Banc: Austritt");
     const u = await verwaltungRepository.uebersicht();
     expect(u.maDokumente.filter((x) => !x.deletedAt).map((x) => x.mitarbeiterId)).toEqual(["ma-b"]);
     expect(nichtPlanbar([{ id: "ma-b", name: "B" }], u.maDokumente, u.dokumentTypen, {})).toHaveLength(0);
@@ -87,7 +87,7 @@ describe("n°430 — les documents partent avec le Mitarbeiter, archivés et tra
 
   it("④ KETTE — la suppression à l'écran Stammdaten appelle la cascade", () => {
     const app = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "utf8");
-    expect(app).toContain("verwaltungRepository.mitarbeiterEntfernt(m.id");
+    expect(app).toContain("verwaltungRepository.mitarbeiterEntfernt(m.id", null, null, "Banc: Austritt");
     expect(app, "la boîte le DIT").toContain("Dokumente werden archiviert");
   });
 });
@@ -119,7 +119,7 @@ describe("02.09 — le retrait atteint aussi les Nachweise, archivés et tracés
 
   it("① les Nachweise de l'homme retiré sont archivés — pas détruits", async () => {
     await sSet("state:qualis", nachweise());
-    const r = await verwaltungRepository.mitarbeiterEntfernt("ma-430", "Verwaltung");
+    const r = await verwaltungRepository.mitarbeiterEntfernt("ma-430", "Verwaltung", null, "Banc: Austritt");
     expect(r.nachweise, "deux Nachweise partent avec lui").toBe(2);
     const q = await sGet("state:qualis", []);
     expect(q, "rien n'est détruit : les trois lignes sont toujours là").toHaveLength(3);
@@ -133,14 +133,14 @@ describe("02.09 — le retrait atteint aussi les Nachweise, archivés et tracés
 
   it("② le Nachweis d'un AUTRE homme ne bouge pas", async () => {
     await sSet("state:qualis", nachweise());
-    await verwaltungRepository.mitarbeiterEntfernt("ma-430", "Verwaltung");
+    await verwaltungRepository.mitarbeiterEntfernt("ma-430", "Verwaltung", null, "Banc: Austritt");
     const q = await sGet("state:qualis", []);
     expect(q.filter((x) => !x.deletedAt).map((x) => x.id)).toEqual(["q-430-3"]);
   });
 
   it("③ n°158 — une ligne au Verlauf par Nachweis, qui nomme l'homme et la pièce", async () => {
     await sSet("state:qualis", nachweise());
-    await verwaltungRepository.mitarbeiterEntfernt("ma-430", "Verwaltung");
+    await verwaltungRepository.mitarbeiterEntfernt("ma-430", "Verwaltung", null, "Banc: Austritt");
     const ev = (await verlaufListe("verwaltung")).filter((e) => e.aktion === "nachweis_archiviert");
     expect(ev, "deux pièces archivées, deux lignes").toHaveLength(2);
     const un = ev.find((e) => e.ref === "q-430-1");
@@ -151,8 +151,8 @@ describe("02.09 — le retrait atteint aussi les Nachweise, archivés et tracés
 
   it("④ le geste est idempotent : rejouer le retrait n'archive rien deux fois", async () => {
     await sSet("state:qualis", nachweise());
-    await verwaltungRepository.mitarbeiterEntfernt("ma-430", "Verwaltung");
-    const zweitens = await verwaltungRepository.mitarbeiterEntfernt("ma-430", "Verwaltung");
+    await verwaltungRepository.mitarbeiterEntfernt("ma-430", "Verwaltung", null, "Banc: Austritt");
+    const zweitens = await verwaltungRepository.mitarbeiterEntfernt("ma-430", "Verwaltung", null, "Banc: Austritt");
     expect(zweitens).toEqual({ archiviert: 0, nachweise: 0, freigaben: 0, antraege: 0, sonstige: 0, fahrzeuge: 0, fahrgemeinschaften: 0, betten: 0, material: 0 });
     expect((await verlaufListe("verwaltung")).filter((e) => e.aktion === "nachweis_archiviert")).toHaveLength(2);
   });
@@ -160,6 +160,6 @@ describe("02.09 — le retrait atteint aussi les Nachweise, archivés et tracés
   it("⑤ un homme sans Nachweis : le geste des Dokumente n'en souffre pas", async () => {
     const t = await verwaltungRepository.dokumentTypSpeichern({ name: "P-N430-Q", kategorie: "schein" });
     await verwaltungRepository.dokumentSpeichern({ mitarbeiterId: "ma-ohne", typId: t.id, ausgestelltAm: iso(-10), ablaufAm: iso(20) });
-    expect(await verwaltungRepository.mitarbeiterEntfernt("ma-ohne", "Verwaltung")).toEqual({ archiviert: 1, nachweise: 0, freigaben: 0, antraege: 0, sonstige: 0, fahrzeuge: 0, fahrgemeinschaften: 0, betten: 0, material: 0 });
+    expect(await verwaltungRepository.mitarbeiterEntfernt("ma-ohne", "Verwaltung", null, "Banc: Austritt")).toEqual({ archiviert: 1, nachweise: 0, freigaben: 0, antraege: 0, sonstige: 0, fahrzeuge: 0, fahrgemeinschaften: 0, betten: 0, material: 0 });
   });
 });

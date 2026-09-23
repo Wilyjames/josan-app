@@ -169,8 +169,8 @@ describe("Szenario 6A — Verwaltung : le dossier du personnel, seule", () => {
     const doppelt = await verwaltungRepository.psaBestellungSpeichern({
       artikelId: handschuhe.id, menge: 2, mitarbeiterId: BERND.id,
     });
-    await verwaltungRepository.psaBestellungLoeschen(doppelt.id);
-    await verwaltungRepository.psaArtikelLoeschen(veraltet.id);
+    await verwaltungRepository.psaBestellungLoeschen(doppelt.id, { grund: "Banc: geprüfte Löschung" });
+    await verwaltungRepository.psaArtikelLoeschen(veraltet.id, { grund: "Banc: geprüfte Löschung" });
     vw = await verwaltungRepository.uebersicht();
     expect(vw.psaBestellungen.map((b) => b.id), "⑬ le doublon est parti").not.toContain(doppelt.id);
     expect(vw.psaArtikel.map((a) => a.id), "…et l'article obsolète aussi").not.toContain(veraltet.id);
@@ -187,13 +187,13 @@ describe("Szenario 6A — Verwaltung : le dossier du personnel, seule", () => {
     });
     vw = await verwaltungRepository.uebersicht();
     expect(vw.kostenPositionen.find((k) => k.id === k1.id).betrag, "⑭ le coût corrigé").toBe(520);
-    await verwaltungRepository.kostenLoeschen(k2.id);
+    await verwaltungRepository.kostenLoeschen(k2.id, { grund: "Banc: geprüfte Löschung" });
     vw = await verwaltungRepository.uebersicht();
     expect(vw.kostenPositionen.map((k) => k.id), "…et celui supprimé est parti").not.toContain(k2.id);
 
     // ⑮ formation annulée et document remplacé, supprimés
-    await verwaltungRepository.schulungLoeschen(schulung.id);
-    await verwaltungRepository.dokumentLoeschen(annaSeh.id);
+    await verwaltungRepository.schulungLoeschen(schulung.id, { grund: "Banc: geprüfte Löschung" });
+    await verwaltungRepository.dokumentLoeschen(annaSeh.id, { grund: "Banc: geprüfte Löschung" });
     vw = await verwaltungRepository.uebersicht();
     expect(vw.schulungen.map((s) => s.id), "⑮ la formation annulée est partie").not.toContain(schulung.id);
     expect(vw.maDokumente.filter((d) => d.id === annaSeh.id && !d.deletedAt),

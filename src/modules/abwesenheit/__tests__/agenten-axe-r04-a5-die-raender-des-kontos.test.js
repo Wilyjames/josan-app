@@ -66,7 +66,7 @@ describe("R04 · A3 — demandée, approuvée, vécue, comptée, corrigée, rend
       .toContain("A-LEBEN");
 
     // LE CHEMIN DE RETOUR — le storno retrouve son entrée et rend ses 5 jours.
-    const s = await verwaltungRepository.urlaubStornieren({ maId: MA, antragId: "A-LEBEN", akteur: "Ida" });
+    const s = await verwaltungRepository.urlaubStornieren({ maId: MA, antragId: "A-LEBEN", akteur: "Ida", grund: "Banc: geprüfte Löschung" });
     expect(s.tage).toBe(5);
     expect(s.konto.genommen).toBe(0);
     expect(urlaubRest(s.konto, new Date("2026-06-10T09:00:00"))).toBe(26);
@@ -98,7 +98,7 @@ describe("R04 · A5 — zéro, chevauchement, cheval sur l'année, négatif, 24 
     expect(b.konto.genommen).toBe(7);
     // Et le retour du PREMIER ne rend pas les jours que le SECOND couvre
     // encore : ils lui sont transférés, le jour reste pris.
-    const s = await verwaltungRepository.urlaubStornieren({ maId: MA, antragId: "A-CHEV-1", akteur: "Ida" });
+    const s = await verwaltungRepository.urlaubStornieren({ maId: MA, antragId: "A-CHEV-1", akteur: "Ida", grund: "Banc: geprüfte Löschung" });
     expect(s.konto.genommen, "01 et 02 rendus ; 03-05 hérités par A-CHEV-2").toBe(5);
     expect(s.konto.gebuchteAntraege["A-CHEV-2"].tage).toBe(5);
   });
@@ -135,7 +135,7 @@ describe("R04 · A5 — zéro, chevauchement, cheval sur l'année, négatif, 24 
       .rejects.toThrow(/negativ/);
     // Un storno sans entrée au registre ne descend pas le compteur.
     await verwaltungRepository.urlaubSpeichern(MA, { anspruch: 24, genommen: 2, uebertrag: 0, jahr: 2026 }, "Ida");
-    const s = await verwaltungRepository.urlaubStornieren({ maId: MA, antragId: "A-JAMAIS-VU", akteur: "Ida" });
+    const s = await verwaltungRepository.urlaubStornieren({ maId: MA, antragId: "A-JAMAIS-VU", akteur: "Ida", grund: "Banc: geprüfte Löschung" });
     expect(s.tage).toBe(0);
     expect(s.konto.genommen).toBe(2);
   });

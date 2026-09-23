@@ -219,7 +219,7 @@ describe("15B — l'ordre : ce qui arrive après, et qui change tout", () => {
     await rechnungRepository.bestaetigen({
       key: `${TAG}|0`, nr: "RE-1", betrag: 100, akteur: "LNB", baustelle: "Speyer Bf",
     });
-    await rechnungRepository.aufheben({ key: `${TAG}|0`, akteur: "LNB", baustelle: "Speyer Bf" });
+    await rechnungRepository.aufheben({ key: `${TAG}|0`, akteur: "LNB", baustelle: "Speyer Bf", grund: "Zuordnung war falsch" });
     await rechnungRepository.bestaetigen({
       key: `${TAG}|1`, nr: "RE-1", betrag: 100, akteur: "LNB", baustelle: "Karlsruhe",
     });

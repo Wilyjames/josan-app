@@ -166,7 +166,7 @@ describe("Szenario 9A — Statistiker : trouver le chantier qui perd, seul", () 
     });
     let st2 = await statistikRepository.uebersicht();
     expect(st2.eigeneKosten.find((k) => k.id === eigen1.id).betrag, "⑦ le coût corrigé").toBe(320);
-    await statistikRepository.eigeneKostenLoeschen(eigen2.id);
+    await statistikRepository.eigeneKostenLoeschen(eigen2.id, undefined, { grund: "Doppelt erfasst" });
     st2 = await statistikRepository.uebersicht();
     expect(st2.eigeneKosten.map((k) => k.id), "…et celui supprimé est parti").not.toContain(eigen2.id);
 

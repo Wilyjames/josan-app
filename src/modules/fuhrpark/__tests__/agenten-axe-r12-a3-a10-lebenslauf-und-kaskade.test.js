@@ -77,7 +77,7 @@ describe("R12 · A3 — la vie entiere d'une voiture, etape par etape", () => {
     expect(PANNE_STATUS[0]).toBe("gemeldet");
 
     // SUPPRIMEE
-    const r = await fuhrparkRepository.loeschen(f.id, "Karl Kraft");
+    const r = await fuhrparkRepository.loeschen(f.id, "Karl Kraft", { grund: "Banc: geprüfte Löschung" });
     expect(r.geloescht.fahrzeuge).toBe(1);
     S = await sGet(FUHRPARK_KEY, null);
     expect(S.fahrzeuge).toEqual([]);
@@ -115,7 +115,7 @@ describe("R12 · A10 — la cascade, ses deux moities", () => {
       protokolle: [{ id: "P1", fahrzeugId: "F1" }, { id: "P2", fahrzeugId: "F2" }],
       fahrzeugAnfragen: [{ id: "A1", maId: "MA-EINS", grund: "P-Anfrage", status: "offen" }],
     });
-    await fuhrparkRepository.loeschen("F1", "Karl Kraft");
+    await fuhrparkRepository.loeschen("F1", "Karl Kraft", { grund: "Banc: geprüfte Löschung" });
     const S = await sGet(FUHRPARK_KEY, null);
     for (const feld of ["zuordnungen", "ereignisse", "kfzKosten", "versicherungen",
       "dokumente", "protokolle"]) {
@@ -134,7 +134,7 @@ describe("R12 · A10 — la cascade, ses deux moities", () => {
       zuordnungen: [{ id: "Z1", fahrzeugId: "F1", mitarbeiterId: "MA-EINS",
         mitarbeiterName: "Anna", von: new Date(Date.now() - 5 * 86400000).toISOString(), bis: null }],
     });
-    const r = await fuhrparkRepository.mitarbeiterEntfernt("MA-EINS", "Verwaltung");
+    const r = await fuhrparkRepository.mitarbeiterEntfernt("MA-EINS", "Verwaltung", null, "Banc: Austritt");
     expect(r).toEqual({ perioden: 1, fahrzeuge: 1 });
     const S = await sGet(FUHRPARK_KEY, null);
     expect(S.fahrzeuge[0].mitarbeiterId,
@@ -153,7 +153,7 @@ describe("R12 · A10 — la cascade, ses deux moities", () => {
       zuordnungen: [{ id: "Z1", fahrzeugId: "F1", mitarbeiterId: "MA-EINS",
         von: new Date(Date.now() - 5 * 86400000).toISOString(), bis: null }],
     });
-    await fuhrparkRepository.mitarbeiterEntfernt("MA-EINS", "Verwaltung");
+    await fuhrparkRepository.mitarbeiterEntfernt("MA-EINS", "Verwaltung", null, "Banc: Austritt");
     const log = await verlaufListe();
     const frei = log.find((e) => e.aktion === "fahrzeug_freigegeben");
     expect(frei, "la voiture liberee se nomme").toBeTruthy();
@@ -166,9 +166,9 @@ describe("R12 · A10 — la cascade, ses deux moities", () => {
   it("⑥ un homme sans voiture, ou un id vide, ne fabrique NI ecriture NI trace", async () => {
     await sSet(FUHRPARK_KEY, { ...basis(),
       fahrzeuge: [{ id: "F1", kennzeichen: "P-R12 9", typ: "auto", mitarbeiterId: "MA-ZWEI" }] });
-    expect(await fuhrparkRepository.mitarbeiterEntfernt("MA-EINS", "Verwaltung"))
+    expect(await fuhrparkRepository.mitarbeiterEntfernt("MA-EINS", "Verwaltung", null, "Banc: Austritt"))
       .toEqual({ perioden: 0, fahrzeuge: 0 });
-    expect(await fuhrparkRepository.mitarbeiterEntfernt(null, "Verwaltung"))
+    expect(await fuhrparkRepository.mitarbeiterEntfernt(null, "Verwaltung", null, "Banc: Austritt"))
       .toEqual({ perioden: 0, fahrzeuge: 0 });
     expect((await verlaufListe()).length, "n°307 : rien ne s'ecrit pour rien").toBe(0);
     const S = await sGet(FUHRPARK_KEY, null);

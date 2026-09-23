@@ -194,7 +194,7 @@ describe("R09 · A13 — la trace, et le nom qu'elle porte", () => {
     const e = einsaetze(w)[0];
     await schichtBestaetigen({ week: w, einsatz: e, name: MA, status: "bestaetigt",
       drole: "mitarbeiter" });
-    await bestaetigungRepository.zuruecknehmen(w.tag, MA);
+    await bestaetigungRepository.zuruecknehmen(w.tag, MA, "Bestätigung war ein Irrtum");
     await rueckRepository.erinnern(w.tag, [MA], new Date(2026, 9, 5, 9, 0));
     const aktionen = (await verlaufListe("bestaetigung")).map((l) => l.aktion);
     expect(aktionen).toContain("schicht_bestaetigt");

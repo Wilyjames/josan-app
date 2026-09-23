@@ -22,6 +22,7 @@
 //  actuelle, aucune requête réseau).
 // ============================================================
 import { sGet, sSet, DEMO, dualSchreiben, schreibungVormerken } from "../../lib/storage.js";
+import { torWache, mitWache } from "../../lib/torwache.js";
 import { packWeek, unpackWeek, emptyBlock } from "../../lib/woche.js";
 import { leereZeile } from "../../modules/einsatzsteuerung/logic.js";
 import { clean, isX, slug, splitUhrzeit } from "../../lib/format.js";
@@ -461,7 +462,7 @@ async function planRechtFehler(tag, week) {
   return `Keine Berechtigung: Rolle „${drole}“ hat kein Schreibrecht „Einsatztabelle“ — den Plan schreibt die Einsatzplanung`;
 }
 
-export const planungRepository = {
+const _planungRepositoryRoh = {
   /** Semaine dépliée (unpackWeek) ou null. */
   /** En 'tables', une semaine SANS Schicht n'a aucune ligne → rowsToWeek rend
    *  null et la semaine disparaîtrait de l'app. Repli KV : la structure vide
@@ -538,3 +539,16 @@ export const planungRepository = {
    *  vides (les tables ne les représentent pas) et l'ordre de navigation. */
   async writeIndex(tags) { await kv.writeIndex(tags); },
 };
+// 17.09.2026 — LE PLAN PASSE PAR SA GARDE (lib/torwache.js). `writeWeek`
+// demandait deja le droit lui-meme (`planRechtFehler`, VT10F-G1-003) ; ses
+// deux voisines — l'index des semaines et le depot du dernier souffle —
+// ecrivaient sans rien demander a personne. Les deux LECTURES restent
+// libres : toute la maison lit le plan.
+// `writeWeek` GARDE SA PROPRE PORTE, et c'est voulu : `planRechtFehler`
+// (ci-dessus) est PLUS FINE que le domaine. Elle laisse passer le
+// LN-Management quand la seule chose qui change est la COLONNE LN — une
+// nuance qu'un domaine ne sait pas dire, et que la garde grossière a
+// cassée à son premier essai (banc du 11.09, la colonne LN du plan).
+export const planungRepository = mitWache(_planungRepositoryRoh,
+  torWache("plan", { ohneWache: ["writeWeek"] }), { nurLesen: ["readWeek", "listWeeks"] });
+

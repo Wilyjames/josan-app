@@ -326,7 +326,7 @@ describe("16C — le Datencenter voit tout, ne possède rien", () => {
     expect(zurueck.name, "…avec son nom d'usage").toBe("Leistungsnachweis KW30 Speyer");
 
     // ⑤ SUPPRIMÉ À LA SOURCE → il disparaît du centre, sans trace fantôme
-    await lnRepository.entfernen({ key: `${TAG}|0|0` });
+    await lnRepository.entfernen({ key: `${TAG}|0|0`, grund: "Falsche Datei hochgeladen" });
     const q2 = await datencenterRepository.quellen();
     const alle2 = sammleDokumente({ weeks: [week], ...q2 });
     expect(alle2.find((d) => d.id === lnDok.id),
@@ -460,7 +460,7 @@ describe("16D — un document, de son arrivée à sa disparition", () => {
       "⑦ une pièce archivée peut toujours être rouverte").toBe("neu");
 
     // ⑧ SUPPRIMÉ POUR DE BON, à la source cette fois.
-    await lnRepository.entfernen({ key: `${TAG}|0|0` });
+    await lnRepository.entfernen({ key: `${TAG}|0|0`, grund: "Falsche Datei hochgeladen" });
     q = await datencenterRepository.quellen();
     const nachher = sammleDokumente({ weeks: [week], ...q });
     expect(nachher.find((d) => d.id === dokId),
@@ -481,7 +481,7 @@ describe("16D — un document, de son arrivée à sa disparition", () => {
       "① présent au centre").toBe(true);
 
     // La Verwaltung supprime le document du dossier du personnel.
-    await verwaltungRepository.dokumentLoeschen(dokRec.id);
+    await verwaltungRepository.dokumentLoeschen(dokRec.id, { grund: "Banc: geprüfte Löschung" });
     q = await datencenterRepository.quellen();
     expect(sammleDokumente({ weeks: [week], ...q }).some((d) => d.kategorie === "ma_dokument"),
       "② disparu du centre le jour même").toBe(false);

@@ -73,7 +73,8 @@ describe("SPUR · statistik — chaque écriture durable se relit dans le Verlau
 
   it("kostenmodellZuruecksetzen — le retour au standard nomme la règle effacée", async () => {
     await statistikRepository.kostenmodellSetzen({ kategorie: "unterkunft", wirkung: "aufteilen" });
-    await statistikRepository.kostenmodellZuruecksetzen({ kategorie: "unterkunft" });
+    await statistikRepository.kostenmodellZuruecksetzen({ kategorie: "unterkunft",
+      grund: "Aufteilung war ein Versuch" });
     const e = await zeile("kostenmodell_zurueckgesetzt", "unterkunft");
     formGeprueft(e, { aktion: "kostenmodell_zurueckgesetzt", ref: "unterkunft" });
     expect(e.vorher, "on efface une règle sans dire laquelle").toBe("aufteilen");
@@ -134,7 +135,7 @@ describe("SPUR · statistik — chaque écriture durable se relit dans le Verlau
       kategorie: "verpflegung", bezeichnung: "Kantine", betrag: 125.5,
       baustelle: "Homburg", verteilungsregel: "direkt",
     });
-    await statistikRepository.eigeneKostenLoeschen(k.id);
+    await statistikRepository.eigeneKostenLoeschen(k.id, undefined, { grund: "Kantine storniert" });
     const e = await zeile("eigene_kosten_geloescht", k.id);
     formGeprueft(e, { aktion: "eigene_kosten_geloescht", ref: k.id });
     expect(e.vorher, "un coût effacé sans son montant fait chuter une rentabilité en silence")
@@ -160,7 +161,7 @@ describe("SPUR · statistik — chaque écriture durable se relit dans le Verlau
     const k = await statistikRepository.eigeneKostenSpeichern({
       kategorie: "verpflegung", betrag: 12, baustelle: "BS Nord", verteilungsregel: "direkt",
     });
-    await statistikRepository.eigeneKostenLoeschen(k.id);
+    await statistikRepository.eigeneKostenLoeschen(k.id, undefined, { grund: "Falsch gebucht" });
     const log = await verlaufListe("statistik");
     for (const aktion of ["eigene_kosten_erfasst", "eigene_kosten_geloescht"])
       expect(log.filter((e) => e.aktion === aktion && e.ref === k.id).length, `${aktion} écrite deux fois`).toBe(1);

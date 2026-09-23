@@ -97,7 +97,10 @@ describe("① Abschluss VT10F · septembre se ferme sous un profil, avec sa phot
     const intrus = { name: "VT10F · Intrus Material", drole: "material" };
     await expect(alsAkteur(intrus, () => abschlussRepository.schliessen({
       monat: "2026-09", akteur: intrus.name, rolle: "material" })))
-      .rejects.toThrow(/schliessen einen Monat/);
+      // 17.09.2026 — la GARDE DU DÉPÔT (lib/torwache.js) refuse désormais avant
+      // la porte : même matrice, même domaine « Monatsabschluss », et la phrase
+      // nomme le rôle ET le domaine refusés.
+      .rejects.toThrow(/Keine Berechtigung: Rolle „Materialwirtschaft“ darf im Bereich „Monatsabschluss“ nicht schreiben/);
     expect(await abschlussRepository.istGeschlossen("2026-09")).toBe(false);
   });
 

@@ -110,7 +110,7 @@ describe("B · les Berichte — chaque Abteilung rapporte, la GF lit", () => {
   });
   it("B5 · un rapport erroné se supprime", async () => {
     const b = await repo.berichtSpeichern({ abteilung: "lohn", titel: "Falsch", datum: "2026-08-04" });
-    await repo.berichtLoeschen(b.id);
+    await repo.berichtLoeschen(b.id, "Bericht doppelt abgelegt");
     expect((await repo.uebersicht()).berichte).toHaveLength(0);
   });
   it("B6 · SYNCHRO : deux Abteilungen rapportent au même instant — les deux restent", async () => {

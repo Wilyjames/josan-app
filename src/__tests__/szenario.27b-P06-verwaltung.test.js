@@ -55,7 +55,7 @@ describe("A · les Dokumenttypen (n°75)", () => {
   });
   it("A3 · un type se LÖSCHT", async () => {
     const t = await repo.dokumentTypSpeichern({ name: "Veraltet" });
-    await repo.dokumentTypLoeschen(t.id, "Verwaltung");
+    await repo.dokumentTypLoeschen(t.id, "Verwaltung", "Banc: geprüfte Löschung");
     const vw = await repo.uebersicht();
     expect(vw.dokumentTypen.some((x) => x.id === t.id)).toBe(false);
   });
@@ -83,9 +83,9 @@ describe("A · les Dokumenttypen (n°75)", () => {
   it("A6 · un type ne se supprime PAS tant que des documents le portent — puis la voie propre débloque", async () => {
     const { typ, dok } = await pflichtDok({ ablaufAm: "2020-01-01", geprueft: true });
     expect(await gesperrtIds(ANNA)).toContain(ANNA.id);
-    await expect(repo.dokumentTypLoeschen(typ.id, "Verwaltung")).rejects.toThrow(/erst entfernen/);
-    await repo.dokumentLoeschen(dok.id);
-    await repo.dokumentTypLoeschen(typ.id, "Verwaltung");
+    await expect(repo.dokumentTypLoeschen(typ.id, "Verwaltung", "Banc: geprüfte Löschung")).rejects.toThrow(/erst entfernen/);
+    await repo.dokumentLoeschen(dok.id, { grund: "Banc: geprüfte Löschung" });
+    await repo.dokumentTypLoeschen(typ.id, "Verwaltung", "Banc: geprüfte Löschung");
     expect(await gesperrtIds(ANNA)).not.toContain(ANNA.id);
   });
   it("A7 · le catalogue des catégories couvre les familles de la mission", () => {
@@ -145,7 +145,7 @@ describe("B · documents, Prüfung & verrou planbar (Bloc 9)", () => {
   });
   it("B7 · un document se supprime — il disparaît du dossier", async () => {
     const { dok } = await pflichtDok();
-    await repo.dokumentLoeschen(dok.id);
+    await repo.dokumentLoeschen(dok.id, { grund: "Banc: geprüfte Löschung" });
     const vw = await repo.uebersicht();
     expect(dokumenteVon(vw.maDokumente, vw.dokumentTypen, ANNA.id)).toHaveLength(0);
   });
@@ -199,13 +199,13 @@ describe("C · medizinische Unterlagen (DSGVO)", () => {
   });
   it("C4 · un document médical est LÖSCHBAR (n°74)", async () => {
     const dok = await medDok();
-    await repo.dokumentLoeschen(dok.id);
+    await repo.dokumentLoeschen(dok.id, { grund: "Banc: geprüfte Löschung" });
     const vw = await repo.uebersicht();
     expect(dokumenteVon(vw.maDokumente, vw.dokumentTypen, ANNA.id)).toHaveLength(0);
   });
   it("C5 · après suppression, l'ouverture échoue proprement", async () => {
     const dok = await medDok();
-    await repo.dokumentLoeschen(dok.id);
+    await repo.dokumentLoeschen(dok.id, { grund: "Banc: geprüfte Löschung" });
     await expect(repo.medizinischOeffnen({ dokumentId: dok.id, akteur: "X" })).rejects.toThrow(/nicht gefunden/);
   });
 });
@@ -236,7 +236,7 @@ describe("D · Schulungen (période n°72)", () => {
   });
   it("D4 · une Schulung se supprime", async () => {
     const s = await repo.schulungSpeichern({ mitarbeiterId: ANNA.id, thema: "Irrtum", von: "2026-08-10" });
-    await repo.schulungLoeschen(s.id);
+    await repo.schulungLoeschen(s.id, { grund: "Banc: geprüfte Löschung" });
     expect((await repo.uebersicht()).schulungen).toHaveLength(0);
   });
   it("D5 · le thème est Pflicht", async () => {
@@ -269,7 +269,7 @@ describe("E · Urlaub (konto, verbuchen, verfall 30.03, Freigabe)", () => {
   it("E4 · storniert : les jours REVIENNENT sur le compte", async () => {
     await repo.urlaubSpeichern(ANNA.id, { anspruch: 30, genommen: 0, uebertrag: 0, jahr: 2026 });
     await repo.urlaubVerbuchen({ maId: ANNA.id, antragId: "a-1", von: "2026-08-10", bis: "2026-08-11", akteur: "V" });
-    await repo.urlaubStornieren({ maId: ANNA.id, antragId: "a-1", akteur: "V" });
+    await repo.urlaubStornieren({ maId: ANNA.id, antragId: "a-1", akteur: "V", grund: "Banc: geprüfte Löschung" });
     expect((await repo.uebersicht()).urlaubKonto[ANNA.id].genommen).toBe(0);
   });
   it("E5 · le verfall du 30.03 se documente UNE seule fois par année", async () => {
@@ -306,14 +306,14 @@ describe("F · Kosten & PSA/Kleidung", () => {
   it("F1 · une position de coût se saisit et se supprime", async () => {
     const k = await repo.kostenSpeichern({ kategorie: "psa_kleidung", bezeichnung: "Helme", betrag: 240, datum: "2026-08-01" });
     expect((await repo.uebersicht()).kostenPositionen).toHaveLength(1);
-    await repo.kostenLoeschen(k.id);
+    await repo.kostenLoeschen(k.id, { grund: "Banc: geprüfte Löschung" });
     expect((await repo.uebersicht()).kostenPositionen).toHaveLength(0);
   });
   it("F2 · supprimer un coût purge aussi sa Zuordnung chez le Statistiker (pas d'orphelin)", async () => {
     const k = await repo.kostenSpeichern({ kategorie: "psa_kleidung", bezeichnung: "X", betrag: 10, datum: "2026-08-01" });
     const { sSet, sGet } = await import("../lib/storage.js");
     await sSet("state:statistik", { zuordnungen: { [k.id]: { baustelle: "Speyer Bf" } } });
-    await repo.kostenLoeschen(k.id);
+    await repo.kostenLoeschen(k.id, { grund: "Banc: geprüfte Löschung" });
     const st = await sGet("state:statistik", {});
     expect(st.zuordnungen[k.id]).toBeUndefined();
   });
@@ -355,7 +355,7 @@ describe("F · Kosten & PSA/Kleidung", () => {
     const a = await repo.psaArtikelSpeichern({ name: "Helm", bestand: 3, mindest: 2 });
     const b = await repo.psaBestellungSpeichern({ artikelId: a.id, menge: 10, betrag: 320 });
     await repo.psaBestellungLiefern(b.id);
-    await repo.psaBestellungLoeschen(b.id);
+    await repo.psaBestellungLoeschen(b.id, { grund: "Banc: geprüfte Löschung" });
     const vw = await repo.uebersicht();
     expect(vw.psaBestellungen).toHaveLength(0);
     expect(vw.kostenPositionen.filter((k) => k.quelleId === b.id)).toHaveLength(0);
@@ -379,7 +379,7 @@ describe("G · interconnexion & synchro (n°85)", () => {
     expect(vw.maFunktionen[ANNA.id]).toEqual(["200 ARB"]); // le mapping Verwaltung fait foi
 
     // …et le même dossier, avec un type qui NOMME une autre fonction, la laisse travailler.
-    await repo.dokumentLoeschen((await repo.uebersicht()).maDokumente.find((d) => d.typId === pflicht.id).id);
+    await repo.dokumentLoeschen((await repo.uebersicht()).maDokumente.find((d) => d.typId === pflicht.id).id, { grund: "Banc: geprüfte Löschung" });
     const jeFunktion = await repo.dokumentTypSpeichern({ name: "Alt-Regel-Sakra", voraussetzungFuerFunktionen: ["150 SA"] });
     await repo.dokumentSpeichern({ mitarbeiterId: ANNA.id, typId: jeFunktion.id, ablaufAm: "2020-01-01" });
     expect(await gesperrtIds(ANNA)).not.toContain(ANNA.id);

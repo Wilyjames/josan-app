@@ -123,7 +123,8 @@ describe("fallVerwerfen — le cas sort de la file sans devenir une décision", 
     await lohnKlaerungRepository.fallVerwerfen(f.id, "Irrtum", "Lohnbüro", "lohn");
     await expect(lohnKlaerungRepository.fallVerwerfen(f.id, "nochmal", "Lohnbüro", "lohn"))
       .rejects.toThrow();
-    const zurueck = await lohnKlaerungRepository.verwerfenZuruecknehmen(f.id, "Lohnbüro", "lohn");
+    const zurueck = await lohnKlaerungRepository.verwerfenZuruecknehmen(f.id,
+      "Doch kein Irrtum — Schicht weiterhin offen", "Lohnbüro", "lohn");
     expect(zurueck.verworfen).toBe(false);
     expect(offeneFaelleImMonat(await lohnKlaerungRepository.liste(), MONAT).length,
       "et il retient de nouveau le mois — c'est tout l'enjeu").toBe(1);

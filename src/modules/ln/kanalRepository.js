@@ -9,6 +9,7 @@
 //  Mode DÉMO : backend 'kv' en mémoire, seedé par seedeDemoSakraKanal().
 // ============================================================
 import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
+import { torWache } from "../../lib/torwache.js";
 import { queryClient } from "../../data/queryClient.js";
 import { logEreignis } from "../../lib/verlauf.js";
 import { baueNachricht, sakraKanalMitglieder } from "./kanal.js";
@@ -36,6 +37,13 @@ const _kanalRepositoryRoh = {
       return { store: await sGet(SAKRA_KANAL_KEY, { messages: [] }), leer: true };
     const store = await sGet(SAKRA_KANAL_KEY, { messages: [] });
     const msg = baueNachricht({ text: t, vonName, vonRolle, vonId, an, dateien, schichtRef, baustelleRef });
+    // 17.09.2026 (Gate Sweep ⑦) — LE DOUBLE CLIC NE POSTE PAS DEUX FOIS. Le
+    // même auteur, le même texte, à quelques secondes : c'est un doigt qui a
+    // glissé, pas une seconde parole. On rend le message déjà posté.
+    const letzte = ((store && store.messages) || []).slice(-1)[0];
+    const zwilling = letzte && letzte.text === t && (letzte.vonId || null) === (vonId || null)
+      && Date.now() - Date.parse(letzte.ts || 0) < 4000;
+    if (zwilling) return { store, msg: letzte, doppelt: true };
     const messages = [...((store && store.messages) || []), msg].slice(-KANAL_MAX);
     const neu = { ...store, messages };
     await sSet(SAKRA_KANAL_KEY, neu);
@@ -103,7 +111,11 @@ const _kanalRepositoryRoh = {
 // ne se chevauchent plus — la seconde relit ce que la première a écrit.
 // Sans cette file, cinq enregistrements lancés ensemble n'en laissaient
 // qu'un. Les lectures pures restent hors file (elles ne perdent rien).
-export const kanalRepository = seriellesRepository(SAKRA_KANAL_KEY, _kanalRepositoryRoh, { nurLesen: ["list"] });
+export const kanalRepository = seriellesRepository(SAKRA_KANAL_KEY, _kanalRepositoryRoh, { nurLesen: ["list"],
+  // 17.09.2026 — domaine `sakra` : le canal est celui de la coordination
+  // (vue « wa » : master, chefin, teamleiter, einsatzleiter).
+  wache: torWache("sakra"),
+});
 
 // ============================================================
 //  Seed DÉMO — un fil réaliste : le LN-Manager relance sur les LN manquants,

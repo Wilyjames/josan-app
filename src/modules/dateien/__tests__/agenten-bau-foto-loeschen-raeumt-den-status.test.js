@@ -46,7 +46,7 @@ describe("le défaut mesuré, puis sa réparation", () => {
     expect(Object.keys(status()).sort(), "l'état de départ est bien celui de l'audit")
       .toEqual(["foto-1", "foto:foto-1"]);
 
-    await dateienRepository.fotoLoeschen(KEY, FOTO.id, "Julia Frank", "einsatzleiter");
+    await dateienRepository.fotoLoeschen(KEY, FOTO.id, "Julia Frank", "einsatzleiter", "Falsches Foto");
 
     expect(MEM[BAUSTELLENFOTOS_KEY][KEY], "la photo quitte le dossier").toHaveLength(0);
     expect(status()["foto-1"], "« bearbeitet · Julia Frank » ne survit plus à la pièce").toBeUndefined();
@@ -58,14 +58,14 @@ describe("le défaut mesuré, puis sa réparation", () => {
     MEM[BAUSTELLENFOTOS_KEY][KEY].push({ id: "foto-2", fileId: "file:foto-2", name: "Zweite.jpg" });
     await dateienRepository.statusSetzen("foto:foto-2", "in_bearbeitung", "Julia Frank", "verwaltung");
 
-    await dateienRepository.fotoLoeschen(KEY, FOTO.id, "Julia Frank", "einsatzleiter");
+    await dateienRepository.fotoLoeschen(KEY, FOTO.id, "Julia Frank", "einsatzleiter", "Falsches Foto");
     expect(status()["foto:foto-2"], "on ne balaie que ce qui part").toBeTruthy();
     expect(status()["foto:foto-2"].status).toBe("in_bearbeitung");
   });
 
   it("le balayage porte son auteur et son motif au Verlauf (n°158)", async () => {
     await postfachMitFoto();
-    await dateienRepository.fotoLoeschen(KEY, FOTO.id, "Julia Frank", "einsatzleiter");
+    await dateienRepository.fotoLoeschen(KEY, FOTO.id, "Julia Frank", "einsatzleiter", "Falsches Foto");
     const spur = (await verlaufListe("dateien")).find((e) => e.aktion === "datei_status_entfernt");
     expect(spur, "un suivi qui disparaît est une décision, pas un détail").toBeTruthy();
     expect(spur.akteur).toBe("Julia Frank");
@@ -92,8 +92,8 @@ describe("le défaut mesuré, puis sa réparation", () => {
 
   it("un second retrait de la même photo ne rougit pas et n'écrit pas deux fois", async () => {
     await postfachMitFoto();
-    await dateienRepository.fotoLoeschen(KEY, FOTO.id, "Julia Frank", "einsatzleiter");
-    await dateienRepository.fotoLoeschen(KEY, FOTO.id, "Julia Frank", "einsatzleiter");
+    await dateienRepository.fotoLoeschen(KEY, FOTO.id, "Julia Frank", "einsatzleiter", "Falsches Foto");
+    await dateienRepository.fotoLoeschen(KEY, FOTO.id, "Julia Frank", "einsatzleiter", "Falsches Foto");
     const spuren = (await verlaufListe("dateien")).filter((e) => e.aktion === "datei_status_entfernt");
     expect(spuren, "Q20 : un no-op n'est pas un acte").toHaveLength(1);
   });

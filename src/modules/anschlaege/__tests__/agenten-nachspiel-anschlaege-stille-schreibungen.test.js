@@ -64,7 +64,7 @@ describe("REJEU n°158 · anschlaege", () => {
   it("retirer un Aushang, LUI, est une décision : elle s'écrit", async () => {
     const a = await ersterAushang();
     const { neu } = await gespielt(() => anschlaegeRepository.loeschen(
-      { id: a.id, von: "Wilfrid", vonRolle: "Administrator" }));
+      { id: a.id, von: "Wilfrid", vonRolle: "Administrator", grund: "Aushang ist veraltet" }));
     expect(neu.length, "le retrait d'une annonce est passé en silence").toBeGreaterThan(0);
   });
 });

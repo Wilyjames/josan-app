@@ -94,7 +94,7 @@ describe("« Un homme parti garde sa voiture » — la cascade va enfin au Fuhrp
     const typ = await verwaltungRepository.dokumentTypSpeichern({ name: "SKA", kategorie: "sonstiges" });
     await verwaltungRepository.dokumentSpeichern({ mitarbeiterId: MA, typId: typ.id });
 
-    const r = await verwaltungRepository.mitarbeiterEntfernt(MA, "Verwaltung");
+    const r = await verwaltungRepository.mitarbeiterEntfernt(MA, "Verwaltung", null, "Banc: Austritt");
     expect(r.fahrzeuge, "le compte rendu DIT la nouvelle branche").toBe(1);
     const F = MEM[FUHRPARK_KEY];
     expect(F.fahrzeuge[0].mitarbeiterId, "la voiture n'est plus à un homme parti").toBe(null);
@@ -105,7 +105,7 @@ describe("« Un homme parti garde sa voiture » — la cascade va enfin au Fuhrp
   it("best-effort : sans Fuhrpark à atteindre, le retrait des Dokumente réussit quand même", async () => {
     const typ = await verwaltungRepository.dokumentTypSpeichern({ name: "SKA", kategorie: "sonstiges" });
     await verwaltungRepository.dokumentSpeichern({ mitarbeiterId: MA, typId: typ.id });
-    const r = await verwaltungRepository.mitarbeiterEntfernt(MA, "Verwaltung");
+    const r = await verwaltungRepository.mitarbeiterEntfernt(MA, "Verwaltung", null, "Banc: Austritt");
     expect(r.archiviert, "le retrait ne meurt pas d'une cascade").toBe(1);
     expect(r.fahrzeuge).toBe(0);
   });
@@ -117,7 +117,7 @@ describe("Le document archivé revient — dignité ET argent (planbar → paie)
     const typ = await verwaltungRepository.dokumentTypSpeichern({ name: "Bahnarzt", kategorie: "medizinisch" });
     const d = await verwaltungRepository.dokumentSpeichern({
       mitarbeiterId: MA, typId: typ.id, ausgestelltAm: "2026-01-02", ablaufAm: ablauf });
-    await verwaltungRepository.dokumentLoeschen(d.id);
+    await verwaltungRepository.dokumentLoeschen(d.id, { grund: "Banc: geprüfte Löschung" });
     return d;
   }
 

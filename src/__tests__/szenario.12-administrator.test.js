@@ -213,8 +213,7 @@ describe("Szenario 12B — Administrator × Mitarbeiter : réparer", () => {
 
     await lnManagementRepository.dateiLoeschen({
       key: `${TAG}|0|1`, rec: lnState[`${TAG}|0|1`], akteur: "LN-Management",
-      baustelle: "Speyer Bf", art: "ln",
-    });
+      baustelle: "Speyer Bf", art: "ln", grund: "Falsche Datei hochgeladen" });
     lnState = await lnRepository.list();
     expect(lnState[`${TAG}|0|1`] && lnState[`${TAG}|0|1`].fileId, "⑥ il a bien disparu").toBeFalsy();
 

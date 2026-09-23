@@ -68,13 +68,13 @@ describe("Le décompte sur le compte du Mitarbeiter", () => {
   it("retirer l'approbation REND les jours", async () => {
     await verwaltungRepository.urlaubVerbuchen({
       maId: ANNA.id, antragId: "a1", von: "2026-07-20", bis: "2026-07-24" });
-    await verwaltungRepository.urlaubStornieren({ maId: ANNA.id, antragId: "a1", akteur: "Verwaltung" });
+    await verwaltungRepository.urlaubStornieren({ maId: ANNA.id, antragId: "a1", akteur: "Verwaltung", grund: "Banc: geprüfte Löschung" });
     const u = await verwaltungRepository.uebersicht();
     expect(u.urlaubKonto[ANNA.id].genommen, "le solde remonte").toBe(0);
   });
 
   it("annuler un congé jamais décompté ne crée pas de crédit", async () => {
-    const r = await verwaltungRepository.urlaubStornieren({ maId: ANNA.id, antragId: "jamais" });
+    const r = await verwaltungRepository.urlaubStornieren({ maId: ANNA.id, antragId: "jamais", grund: "Banc: geprüfte Löschung" });
     expect(r.tage).toBe(0);
     const u = await verwaltungRepository.uebersicht();
     expect(u.urlaubKonto[ANNA.id].genommen).toBe(0);

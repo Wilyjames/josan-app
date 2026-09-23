@@ -106,7 +106,7 @@ describe("R09 · A13 — les écritures muettes", () => {
     await rueckRepository.uebersicht("03.08-09.08.26");
     const avant = (await verlaufListe()).length;
     const { bestaetigungRepository } = await import("../repository.js");
-    await bestaetigungRepository.zuruecknehmen("03.08-09.08.26", NOM_A);
+    await bestaetigungRepository.zuruecknehmen("03.08-09.08.26", NOM_A, "Bestätigung war ein Irrtum");
     expect((await verlaufListe()).length).toBe(avant + 1);
   });
 

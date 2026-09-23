@@ -112,7 +112,16 @@ describe("S404→S411 · chaque profil hors de son domaine", () => {
     // Abteilung … et pouvoir l'envoyer à la Chefin, au Teamleiter ou au
     // Master ». Produire une pièce et la faire SORTIR de la maison est un
     // acte : il se règle et se lit au tableau des droits ; 23 domaines.
-    expect(b).toEqual(["plan","material","fuhrpark","bestaetigung","durchfuehrung","nachtrag","nachtrag_entscheiden","abschluss","ln","einsatz_freigabe","buero","kraftstoff","unterkunft","fahrgemeinschaft","dateien","anschlaege","kosten","entscheidung","lohn","lohn_abzuege","lohn_export","berichte_lesen","dokumentation"]);
+    // 17.09 (ordre de Wilfrid, « GATE SWEEP · REPOSITORY-TORE … tout vert ») :
+    // + douze. Le balayage du bloc BF a trouvé 267 portes d'écriture qui ne
+    // demandaient aucun droit, et douze métiers entiers qui n'avaient AUCUN
+    // domaine où le demander : Anträge, Abwesenheiten, Nachrichten, Sakra,
+    // Koordination, Ziele, Notation, Projekte, Verlauf, Verwaltung, Meldungen,
+    // Lesequittungen. Chaque liste est EXACTEMENT l'ensemble des profils qui
+    // ouvraient déjà l'écran du métier (DISPO_ALLOW) : personne ne gagne ni ne
+    // perd un droit ce jour, mais douze métiers deviennent réglables ;
+    // 35 domaines.
+    expect(b).toEqual(["plan","material","fuhrpark","bestaetigung","durchfuehrung","nachtrag","nachtrag_entscheiden","abschluss","ln","einsatz_freigabe","buero","kraftstoff","unterkunft","fahrgemeinschaft","dateien","anschlaege","kosten","entscheidung","lohn","lohn_abzuege","lohn_export","berichte_lesen","dokumentation","antraege","abwesenheit","nachrichten","sakra","koordination","ziele","notation","projekte","verlauf","verwaltung","meldungen","lesequittung"]);
     for (const k of b) {
       expect(SCHREIB_BEREICHE[k].label, k).toBeTruthy();
       expect(Array.isArray(SCHREIB_BEREICHE[k].standard), k).toBe(true);

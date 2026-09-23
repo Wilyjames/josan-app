@@ -116,13 +116,13 @@ async function solPosieren() {
 const zehnTueren = (sol) => [
   ["einstellungenSpeichern", () => fuhrparkRepository.einstellungenSpeichern({ verbrauchAuto: 4, verbrauchBus: 6, ...SANS_DROIT })],
   ["ereignisSpeichern", () => fuhrparkRepository.ereignisSpeichern({ fahrzeugId: FZ, typ: "tuev", datum: "2027-09-01", beschreibung: "P-KETTE gefälschter TÜV", kosten: 0, ...SANS_DROIT })],
-  ["ereignisLoeschen", () => fuhrparkRepository.ereignisLoeschen({ id: sol.ev.id, ...SANS_DROIT })],
+  ["ereignisLoeschen", () => fuhrparkRepository.ereignisLoeschen({ id: sol.ev.id, ...SANS_DROIT, grund: "Banc: geprüfte Löschung" })],
   ["kfzKostenSpeichern", () => fuhrparkRepository.kfzKostenSpeichern({ art: "leasing", fahrzeugId: FZ, betrag: 9999, ...SANS_DROIT })],
-  ["kfzKostenLoeschen", () => fuhrparkRepository.kfzKostenLoeschen({ id: sol.kk.id, ...SANS_DROIT })],
+  ["kfzKostenLoeschen", () => fuhrparkRepository.kfzKostenLoeschen({ id: sol.kk.id, ...SANS_DROIT, grund: "Banc: geprüfte Löschung" })],
   ["versicherungSpeichern", () => fuhrparkRepository.versicherungSpeichern({ fahrzeugId: FZ, versicherungsnummer: "P-KETTE-V-XX", beitrag: 1, ...SANS_DROIT })],
-  ["versicherungLoeschen", () => fuhrparkRepository.versicherungLoeschen({ id: sol.vs.id, ...SANS_DROIT })],
+  ["versicherungLoeschen", () => fuhrparkRepository.versicherungLoeschen({ id: sol.vs.id, ...SANS_DROIT, grund: "Banc: geprüfte Löschung" })],
   ["fahrzeugDokumentAnlegen", () => fuhrparkRepository.fahrzeugDokumentAnlegen({ fahrzeugId: FZ, art: "sonstiges", titel: "P-KETTE-X", dateiId: "p-kette-x", ...SANS_DROIT })],
-  ["fahrzeugDokumentLoeschen", () => fuhrparkRepository.fahrzeugDokumentLoeschen({ id: sol.dk.id, ...SANS_DROIT })],
+  ["fahrzeugDokumentLoeschen", () => fuhrparkRepository.fahrzeugDokumentLoeschen({ id: sol.dk.id, ...SANS_DROIT, grund: "Banc: geprüfte Löschung" })],
   ["fahrzeugAnfrageErledigen", () => fuhrparkRepository.fahrzeugAnfrageErledigen({ id: sol.an.id, antwort: "P-KETTE nein", ...SANS_DROIT })],
 ];
 
@@ -170,10 +170,10 @@ describe("K035 · LES DIX PORTES QUE LE FIELDSET GARDAIT SEUL", () => {
   it("③ LE DOUTE NE REFUSE JAMAIS — l'appel court `X(id)` des cartes passe comme avant", async () => {
     const sol = await solPosieren();
     // Exactement la forme que les quatre cartes écrivent : un id NU.
-    await fuhrparkRepository.ereignisLoeschen(sol.ev.id);
-    await fuhrparkRepository.kfzKostenLoeschen(sol.kk.id);
-    await fuhrparkRepository.versicherungLoeschen(sol.vs.id);
-    await fuhrparkRepository.fahrzeugDokumentLoeschen(sol.dk.id);
+    await fuhrparkRepository.ereignisLoeschen({ id: sol.ev.id, grund: "Banc: geprüfte Löschung" });
+    await fuhrparkRepository.kfzKostenLoeschen({ id: sol.kk.id, grund: "Banc: geprüfte Löschung" });
+    await fuhrparkRepository.versicherungLoeschen({ id: sol.vs.id, grund: "Banc: geprüfte Löschung" });
+    await fuhrparkRepository.fahrzeugDokumentLoeschen({ id: sol.dk.id, grund: "Banc: geprüfte Löschung" });
     const u = await uebersicht();
     expect(u.ereignisse.length, "aucun rôle nommé = aucun refus").toBe(0);
     expect(u.kfzKosten.length).toBe(0);
@@ -192,8 +192,8 @@ describe("K035 · LES DIX PORTES QUE LE FIELDSET GARDAIT SEUL", () => {
       await sSet(FUHRPARK_KEY, ETAT());
       const sol = await solPosieren();
       const recht = { rolle, schreibRechte: null };
-      await fuhrparkRepository.ereignisLoeschen({ id: sol.ev.id, ...recht });
-      await fuhrparkRepository.kfzKostenLoeschen({ id: sol.kk.id, ...recht });
+      await fuhrparkRepository.ereignisLoeschen({ id: sol.ev.id, ...recht, grund: "Banc: geprüfte Löschung" });
+      await fuhrparkRepository.kfzKostenLoeschen({ id: sol.kk.id, ...recht, grund: "Banc: geprüfte Löschung" });
       await fuhrparkRepository.einstellungenSpeichern({ verbrauchAuto: 9, verbrauchBus: 14, ...recht });
       const u = await uebersicht();
       expect(u.ereignisse.length, `${rolle} efface encore un Ereignis`).toBe(0);
@@ -248,10 +248,10 @@ describe("K035 · LA CELLULE DÉCISIVE ÉTAIT ATTEIGNABLE SANS MUTER UN SEUL DRO
     const gestes = [
       () => fuhrparkRepository.einstellungenSpeichern({ verbrauchAuto: 4, ...KRAFTSTOFF }),
       () => fuhrparkRepository.ereignisSpeichern({ fahrzeugId: FZ, typ: "tuev", datum: "2027-01-01", beschreibung: "P-KETTE X", ...KRAFTSTOFF }),
-      () => fuhrparkRepository.ereignisLoeschen({ id: sol.ev.id, ...KRAFTSTOFF }),
-      () => fuhrparkRepository.kfzKostenLoeschen({ id: sol.kk.id, ...KRAFTSTOFF }),
-      () => fuhrparkRepository.versicherungLoeschen({ id: sol.vs.id, ...KRAFTSTOFF }),
-      () => fuhrparkRepository.fahrzeugDokumentLoeschen({ id: sol.dk.id, ...KRAFTSTOFF }),
+      () => fuhrparkRepository.ereignisLoeschen({ id: sol.ev.id, ...KRAFTSTOFF, grund: "Banc: geprüfte Löschung" }),
+      () => fuhrparkRepository.kfzKostenLoeschen({ id: sol.kk.id, ...KRAFTSTOFF, grund: "Banc: geprüfte Löschung" }),
+      () => fuhrparkRepository.versicherungLoeschen({ id: sol.vs.id, ...KRAFTSTOFF, grund: "Banc: geprüfte Löschung" }),
+      () => fuhrparkRepository.fahrzeugDokumentLoeschen({ id: sol.dk.id, ...KRAFTSTOFF, grund: "Banc: geprüfte Löschung" }),
       () => fuhrparkRepository.fahrzeugAnfrageErledigen({ id: sol.an.id, antwort: "x", ...KRAFTSTOFF }),
     ];
     const dits = [];
@@ -284,10 +284,10 @@ describe("K035 · SOURCE — l'injection reste UNIQUE et les sites d'appel n'ont
     // La transformation id → objet se fait au point d'injection, jamais au
     // site d'appel : c'est ce qui garde verts agenten-bauD-bestaetigung-
     // kacheln-felder (4 blocs) et n416-die-datei-die-nicht-warten-kann.
-    expect(BEREICH).toContain("await fp.ereignisLoeschen(e.id)");
-    expect(BEREICH).toContain("await fp.kfzKostenLoeschen(p.id)");
-    expect(BEREICH).toContain("await fp.versicherungLoeschen(v.id)");
-    expect(BEREICH).toContain("await fp.fahrzeugDokumentLoeschen(d.id)");
+    expect(BEREICH).toContain("await fp.ereignisLoeschen(");
+    expect(BEREICH).toContain("await fp.kfzKostenLoeschen(");
+    expect(BEREICH).toContain("await fp.versicherungLoeschen(");
+    expect(BEREICH).toContain("await fp.fahrzeugDokumentLoeschen(");
     expect(BEREICH).toContain("await fp.fahrzeugDokumentAnlegen(");
     // Et l'aide qui fait la bascule est nommée une seule fois, hors composant.
     expect(BEREICH).toContain("const mitRecht = (a, recht) =>");

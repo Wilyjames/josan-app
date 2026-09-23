@@ -292,7 +292,7 @@ describe("R02 · A12 — le temps du Nachweis", () => {
   it("RETIRER le Nachweis rend aussitot leur du aux journees qu il couvrait", async () => {
     await lnRepository.einreichen({ key: K(0), fileId: "f1", wer: "Ben",
       zeitraum: { von: "2026-06-29", bis: "2026-07-03" } });
-    await lnRepository.entfernen({ key: K(0) });
+    await lnRepository.entfernen({ key: K(0), grund: "Banc: Nachweis zurückgezogen" });
     const ln = await lnRepository.list();
     expect(lnManagementListe(mkWeek(), ln, null).every((z) => z.lnStatus === "angefordert")).toBe(true);
   });

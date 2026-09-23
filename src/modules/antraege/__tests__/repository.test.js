@@ -121,7 +121,7 @@ describe("Bloc 2 — les Anträge écrivent le Verlauf central", () => {
       grund: "Vorschuss nächster Lohn" });
     await sonstigeAntraegeRepository.antragBearbeiten({
       id: a.id, status: "genehmigt", notiz: "OK", bearbeitetVon: "Verwaltung Anna" });
-    await sonstigeAntraegeRepository.antragLoeschen(a.id);
+    await sonstigeAntraegeRepository.antragLoeschen(a.id, "Antrag hat sich erledigt");
     const v = await verlaufListe("antraege");
     const stellen = v.find((x) => x.aktion === "antrag_gestellt");
     const decide = v.find((x) => x.aktion === "antrag_genehmigt");

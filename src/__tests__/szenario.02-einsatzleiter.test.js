@@ -180,7 +180,7 @@ describe("Szenario 2A — Einsatzleiter : la semaine de zéro, seul", () => {
 
     // ⑲ reprendre une confirmation validée par erreur
     expect(st.get(aliMo.id).st).toBe("bestaetigt");
-    await bestaetigungRepository.zuruecknehmen(TAG, DARIO.name);
+    await bestaetigungRepository.zuruecknehmen(TAG, DARIO.name, "Bestätigung war ein Irrtum");
     d2 = await bestaetigungRepository.list(TAG);
     st = wochenStatus(week, d2.conf, d2.conf2);
     expect(st.get(aliMo.id).st, "⑲ la reprise remet la Schicht en attente").not.toBe("bestaetigt");
@@ -247,7 +247,7 @@ describe("Szenario 2A — Einsatzleiter : la semaine de zéro, seul", () => {
       titel: "Alte Regel", text: "veraltet", zielgruppe: ["ma"], von: "Einsatzleitung",
     });
     await anschlaegeRepository.alsGelesen({ id: a1.id, leserId: ANNA.id });
-    await anschlaegeRepository.loeschen({ id: a2.id });
+    await anschlaegeRepository.loeschen({ id: a2.id, grund: "Aushang ist veraltet" });
     const store = await anschlaegeRepository.list();
     const items = alleAnschlaege(store);
     expect(items.map((x) => x.id), "㉕ la périmée est partie").not.toContain(a2.id);

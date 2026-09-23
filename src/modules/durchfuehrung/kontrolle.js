@@ -14,6 +14,7 @@
 //  state:ln (remapMap), une entrée ne glisse jamais vers un autre Kasten.
 // ============================================================
 import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
+import { torWache } from "../../lib/torwache.js";
 import { queryClient } from "../../data/queryClient.js";
 import { logEreignis } from "../../lib/verlauf.js";
 import { clean } from "../../lib/format.js";
@@ -211,4 +212,7 @@ const _roh = {
   },
 };
 
-export const kontrolleRepository = seriellesRepository(KONTROLLE_KEY, _roh, { nurLesen: ["liste"] });
+export const kontrolleRepository = seriellesRepository(KONTROLLE_KEY, _roh, { nurLesen: ["liste"],
+  // 17.09.2026 — domaine `durchfuehrung` : le constat d'apres la Schicht.
+  wache: torWache("durchfuehrung"),
+});

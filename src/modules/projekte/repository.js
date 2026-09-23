@@ -7,6 +7,7 @@
 //  eingereicht/entschieden sonnent la cloche.
 // ============================================================
 import { sGet, sSet, sSeriell } from "../../lib/storage.js";
+import { torWache, mitWache } from "../../lib/torwache.js";
 import { uid, clean, euro } from "../../lib/format.js";
 import { logEreignis } from "../../lib/verlauf.js";
 import { queryClient } from "../../data/queryClient.js";
@@ -27,7 +28,7 @@ export const NACHTRAG_ABRECHENBAR_EMPFAENGER = ["lnb", "projektmanager"];
 const invalidiere = () => { try { queryClient.invalidateQueries({ queryKey: PROJEKTE_QK }); } catch { /* hors app */ } };
 const melde = (n) => notificationsRepository.sende(n).catch(() => {});
 
-export const projekteRepository = {
+const _projekteRepositoryRoh = {
   // ---------- Projekte ----------
   async liste() { return await sGet(PROJEKTE_KEY, []); },
 
@@ -35,8 +36,20 @@ export const projekteRepository = {
     if (!clean(felder && felder.titel) && !clean(felder && felder.pnr))
       throw new Error("Titel oder Projekt-Nr angeben");
     let neu = null;
+    let schon = null;
     await sSeriell(PROJEKTE_KEY, async () => {
       const alle = await sGet(PROJEKTE_KEY, []);
+      // 23.09.2026 (Gate Sweep ⑦) — LE MÊME PROJET CRÉÉ DEUX FOIS. Le
+      // formulaire (ou la proposition tirée du plan) reste ouvert le temps de
+      // l'écriture : un second clic posait un second projet identique, avec
+      // son propre id — les Nachträge et les Einsätze se rattachaient à l'un
+      // ou à l'autre, et le budget se lisait en double. La file (`sSeriell`) fait passer le
+      // second clic APRÈS le premier : il relit le magasin et y trouve le
+      // projet qu'il allait créer — même titre, même Projekt-Nr, même Kunde.
+      // C'est celui-là ; on le rend, sans seconde ligne au Verlauf.
+      schon = alle.find((p) => p && (p.titel || "") === clean(felder.titel)
+        && (p.pnr || "") === clean(felder.pnr) && (p.kunde || "") === clean(felder.kunde)) || null;
+      if (schon) return;
       neu = { id: uid(), titel: clean(felder.titel), kunde: clean(felder.kunde),
         pnr: clean(felder.pnr), shareId: clean(felder.shareId), sap: clean(felder.sap),
         anrs: (felder.anrs || []).map(clean).filter(Boolean),
@@ -49,6 +62,7 @@ export const projekteRepository = {
         anforderungen: clean(felder.anforderungen), angelegt: new Date().toISOString(), von_wem: akteur };
       await sSet(PROJEKTE_KEY, [...alle, neu]);
     });
+    if (schon) return schon;
     await logEreignis({ domaene: "projekte", aktion: "projekt_angelegt", akteur,
       ref: { projektId: neu.id, kunde: neu.kunde, pnr: neu.pnr }, nachher: neu.titel || neu.pnr });
     invalidiere();
@@ -96,12 +110,21 @@ export const projekteRepository = {
   async loeschen(id, akteur, grund) {
     if (!clean(grund)) throw new Error("Grund angeben — die Löschung wird protokolliert");
     let titel = "";
+    let schonWeg = false;
     await sSeriell(PROJEKTE_KEY, async () => {
       const alle = await sGet(PROJEKTE_KEY, []);
       const p = alle.find((x) => x.id === id);
-      titel = (p && (p.titel || p.pnr)) || id;
+      // 23.09.2026 (Gate Sweep ⑦) — LE SECOND CLIC TROUVE LE PROJET DÉJÀ PARTI.
+      // Il réécrivait le magasin à l'identique et posait une seconde ligne
+      // « projekt_geloescht » dont l'avant n'était plus un titre mais un id
+      // brut (`vorher: id`) : le Verlauf racontait deux suppressions, dont une
+      // d'un projet que personne ne pouvait plus nommer. Le premier clic a
+      // tout fait — projet ET avenants ; le second n'a rien à ajouter.
+      if (!p) { schonWeg = true; return; }
+      titel = p.titel || p.pnr || id;
       await sSet(PROJEKTE_KEY, alle.filter((x) => x.id !== id));
     });
+    if (schonWeg) return;
     let weg = 0;
     await sSeriell(NACHTRAG_KEY, async () => {
       const alle = await sGet(NACHTRAG_KEY, []);
@@ -134,13 +157,27 @@ export const projekteRepository = {
   async nachtraege() { return await sGet(NACHTRAG_KEY, []); },
 
   /** Erfassen — depuis un candidat de la machine OU librement. */
+  /** @rueckweg nachtragStatus — un Nachtrag saisi se retire par son statut (storniert). */
   async nachtragErfassen({ projektId, ref = null, typ = "frei", betreff, menge = 0, einheit = "",
     betrag = 0, begruendung = "", dateien = [] }, akteur) {
     if (!projektId) throw new Error("Projekt fehlt");
     if (!clean(betreff)) throw new Error("Betreff angeben");
     let neu = null;
+    let schon = null;
     await sSeriell(NACHTRAG_KEY, async () => {
       const alle = await sGet(NACHTRAG_KEY, []);
+      // 23.09.2026 (Gate Sweep ⑦) — LE MÊME AVENANT SAISI DEUX FOIS. Un second
+      // clic sur « Erfassen » (le candidat de la machine ou le formulaire
+      // libre, tous deux ouverts pendant l'écriture) posait N-002 à côté de
+      // N-001 : même objet, même montant, et une créance qui partait deux
+      // fois vers le circuit — puis vers la facture. La file fait passer le
+      // second clic après le premier : il relit et trouve, encore « erfasst »,
+      // l'avenant qu'il allait poser. C'est celui-là. Dès qu'il a avancé dans
+      // le circuit (Prüfung et au-delà), une nouvelle saisie est un acte neuf.
+      schon = alle.find((x) => x && x.projektId === projektId && x.status === "erfasst"
+        && (x.ref || null) === (ref || null) && x.typ === typ && x.betreff === clean(betreff)
+        && x.betrag === Math.round((+betrag || 0) * 100) / 100 && x.menge === (+menge || 0)) || null;
+      if (schon) return;
       neu = { id: uid(), projektId, nr: naechsteNachtragNr(alle, projektId),
         ref, typ, typLabel: NACHTRAG_TYP[typ] || typ, betreff: clean(betreff),
         menge: +menge || 0, einheit, betrag: Math.round((+betrag || 0) * 100) / 100,
@@ -148,6 +185,7 @@ export const projekteRepository = {
         status: "erfasst", erfasstVon: akteur, ts: new Date().toISOString(), verlauf: [] };
       await sSet(NACHTRAG_KEY, [...alle, neu]);
     });
+    if (schon) return schon;
     await logEreignis({ domaene: "projekte", aktion: "nachtrag_erfasst", akteur,
       ref: { projektId, nachtragId: neu.id, nr: neu.nr, typ }, nachher: neu.betreff });
     invalidiere();
@@ -214,3 +252,8 @@ export const projekteRepository = {
     return n;
   },
 };
+// 17.09.2026 — domaine `projekte` (vue du meme nom : master, chefin,
+// teamleiter, statistiker, projektmanager). Les trois lectures restent
+// libres : la Dokumentation et la statistique les consultent.
+export const projekteRepository = mitWache(_projekteRepositoryRoh, torWache("projekte"), { nurLesen: ["liste", "kataloge", "nachtraege"] });
+

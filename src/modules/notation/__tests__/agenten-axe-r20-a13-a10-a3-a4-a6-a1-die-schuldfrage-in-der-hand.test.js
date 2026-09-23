@@ -216,7 +216,7 @@ describe("R20 · A10 — ORPHELINS ET CASCADES", () => {
     expect(evVon(MA).length).toBe(2);
     expect(evVon(MA2).length).toBe(1);
 
-    await notationRepository.stellungnahmeLoeschen(st.id);
+    await notationRepository.stellungnahmeLoeschen(st.id, "Vorfall ist geklaert");
     // La cascade a bien couru : DEUX notes bougent d'un coup.
     expect(evVon(MA2).length, "le malus de l'affaire tombe").toBe(0);
     expect(evVon(MA).length, "mais la composante objective, elle, SURVIT").toBe(1);

@@ -41,7 +41,7 @@ describe("la saisie du Lohn-Managers — jamais l'Einsatztabelle", () => {
   // l'écran lisent tous les trois ; c'est elle qu'on interroge ici.
   it("supprimer retire l'écriture ET trace la suppression", async () => {
     const e = await bueroRepository.eintragen({ maId: "m1", datum: "2026-08-05", stunden: 3 });
-    expect(await bueroRepository.loeschen(e.id, "Lohnbüro")).toBe(true);
+    expect(await bueroRepository.loeschen(e.id, "Lohnbüro", "Falscher Tag erfasst")).toBe(true);
     expect(await bueroRepository.liste()).toEqual([]);
     const v = await verlaufListe("lohn");
     expect(v[0].aktion).toBe("buero_geloescht");

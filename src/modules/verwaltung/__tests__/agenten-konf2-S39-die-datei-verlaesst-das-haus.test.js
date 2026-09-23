@@ -90,7 +90,7 @@ async function dossierFreiMitDatei() {
 
 async function inDenPapierkorb() {
   const d = await dossierFreiMitDatei();
-  await verwaltungRepository.dokumentLoeschen(d.t4.id, { akteur: VW });
+  await verwaltungRepository.dokumentLoeschen(d.t4.id, { akteur: VW , grund: "Banc: geprüfte Löschung" });
   return d;
 }
 
@@ -222,7 +222,7 @@ describe("ligne (3), jouée avec un VRAI fichier — la purge emporte le binaire
   it("une pièce SANS fichier se purge comme avant — rien n'est inventé", async () => {
     const tEh = await verwaltungRepository.dokumentTypSpeichern({ name: "Erste-Hilfe", kategorie: "pruefung" });
     const d = await verwaltungRepository.dokumentSpeichern({ mitarbeiterId: FREI, typId: tEh.id, ablaufAm: "2028-01-15" });
-    await verwaltungRepository.dokumentLoeschen(d.id, { akteur: VW });
+    await verwaltungRepository.dokumentLoeschen(d.id, { akteur: VW , grund: "Banc: geprüfte Löschung" });
     const r = await purge(d.id);
     expect(r.endgueltig).toBe(true);
     expect(r.binaerEntfernt).toBe(false);

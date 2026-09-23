@@ -108,7 +108,7 @@ describe("R04 · A2 — un jour d'Urlaub, de la demande jusqu'au barème de paie
     await verwaltungRepository.urlaubVerbuchen({
       maId: VOLL.id, antragId: "A-R04-A2b", von: "2026-06-02", bis: "2026-06-02", akteur: "Verwaltung Ida" });
     const s = await verwaltungRepository.urlaubStornieren({
-      maId: VOLL.id, antragId: "A-R04-A2b", akteur: "Teamleiter Ott" });
+      maId: VOLL.id, antragId: "A-R04-A2b", akteur: "Teamleiter Ott", grund: "Banc: geprüfte Löschung" });
     expect(s.tage).toBe(1);
     expect(s.konto.genommen).toBe(0);
     expect(urlaubRest(s.konto, new Date("2026-06-03T09:00:00"))).toBe(24);
@@ -187,7 +187,7 @@ describe("R04 · A13 — chaque mouvement de compteur porte son humain et son re
     await verwaltungRepository.urlaubVerbuchen({
       maId: VOLL.id, antragId: "A-R04-SPUR", von: "2026-06-01", bis: "2026-06-05", akteur: "Teamleiter Ott" });
     await verwaltungRepository.urlaubStornieren({
-      maId: VOLL.id, antragId: "A-R04-SPUR", akteur: "Chefin Josan" });
+      maId: VOLL.id, antragId: "A-R04-SPUR", akteur: "Chefin Josan", grund: "Banc: geprüfte Löschung" });
 
     const spur = await verlaufListe("verwaltung");
     const meins = spur.filter((e) => JSON.stringify(e.details || {}).includes(VOLL.id)

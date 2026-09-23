@@ -15,6 +15,7 @@
 // `DEMO` est un `export let` : le lien ESM est vivant, la bascule de
 // `setDemo()` se voit ici sans relire le module.
 import { sGet, sSet, seriellesRepository, DEMO, istTeamModus } from "../../lib/storage.js";
+import { torWache } from "../../lib/torwache.js";
 import { queryClient } from "../../data/queryClient.js";
 // 05.09.2026 (16 h) · DÉCISION 29 — la clôture du bureau compte SES fichiers,
 // dans le même journal que le chantier et par le même compteur, à un canal
@@ -123,10 +124,21 @@ const laufenderMonat = () => {
 // Bloc 15 : un mois clôturé n'accepte plus AUCUNE écriture Büro.
 // Depuis la réouverture (A3), la clé SURVIT à la levée du verrou — elle porte
 // l'histoire des poses et des levées ; seul `status: "geschlossen"` ferme.
+//
+// 23.09.2026 (Gate Sweep ④) — « FERMÉ » SE DIT UNE SEULE FOIS. Les trois
+// portes du verrou (`wennOffen`, `monatSchliessen`, `monatOeffnen`) récitaient
+// chacune leur `status !== "offen"` : la clôture, qui GRAVE la photo des
+// montants du mois, demandait bien au verrou si le mois était déjà clos —
+// refermer un mois clos écraserait sa photo figée par une neuve — mais elle le
+// demandait en ligne, sous une forme que rien ne reliait aux deux autres. Une
+// seule définition désormais : le jour où « fermé » change de sens (un statut
+// de plus), les trois portes le liront ensemble.
+const monatGeschlossen = (rec) => !!rec && rec.status !== "offen";
+
 const wennOffen = async (monat) => {
   const ab = await sGet(BUERO_ABSCHLUSS_KEY, {});
   const rec = ab && ab[monat];
-  if (rec && rec.status !== "offen") throw new Error(`${tt("Büro-Monat")} ${monat} ${tt("ist geschlossen.")}`);
+  if (monatGeschlossen(rec)) throw new Error(`${tt("Büro-Monat")} ${monat} ${tt("ist geschlossen.")}`);
 };
 
 const _roh = {
@@ -168,6 +180,7 @@ const _roh = {
 
   /** Saisie du Lohn-Managers. Heures : soit von/bis (net, avec Pausenregel),
    *  soit un nombre d'heures direct. */
+  /** @rueckweg loeschen — une heure de bureau saisie se retire (corbeille). */
   async eintragen({ maId, datum, von = "", bis = "", stunden = null, notiz = "", akteur }) {
     if (!maId || !datum) throw new Error("Mitarbeiter und Datum sind Pflicht.");
     await wennOffen(String(datum).slice(0, 7));
@@ -204,6 +217,14 @@ const _roh = {
     if (rolle !== null && !darfSchreiben("buero", rolle, schreibRechte))
       throw new Error(`${tt("Nur")} ${schreibRollen("buero", schreibRechte).map((r) => DROLE_LABEL[r] || r).join(", ")} ${tt("dürfen Büro-Stunden erfassen")}`);
     await wennOffen(String(weg.datum).slice(0, 7));
+    // 23.09.2026 (Gate Sweep ⑤) — LE MOTIF PROMIS ÉTAIT FACULTATIF. L'en-tête
+    // de cette porte l'écrit (« Le motif est exigé »), l'écran le demande
+    // (BueroTab, `eingabe … pflicht`) — et la porte acceptait un appel sans
+    // lui : des heures payables partaient à la corbeille avec `loeschGrund:
+    // null`, et la paie du bureau perdait une ligne sans que personne puisse
+    // dire pourquoi. Le refus vient APRÈS celui du mois clos : les refus déjà
+    // mesurés gardent leur phrase (le verrou nomme toujours sa cause).
+    if (!String(grund || "").trim()) throw new Error(tt("Grund ist Pflicht"));
     const jetzt = new Date().toISOString();
     const neu = { ...weg, geloescht: true, deletedAt: jetzt,
       geloeschtVon: akteur || "Lohnbüro", loeschGrund: String(grund || "").trim() || null };
@@ -326,6 +347,23 @@ const _roh = {
     await sSet(BUERO_KEY, alt.map((x) => (x.id === id ? neu : x)));
     await logEreignis({ domaene: "lohn", aktion: "buero_geprueft", akteur: neu.geprueft.von,
       ref: `${e.maId}|${e.datum}`, details: { stunden: e.stunden } });
+    // 23.09.2026 (Gate Sweep ⑩) — LA VALIDATION SE TAISAIT, SA REPRISE SONNAIT.
+    // `pruefungAufheben` prévient l'homme que ses heures cessent de faire foi ;
+    // le geste inverse, qui les FAIT compter pour sa paie, ne lui disait rien.
+    // Même adresse que la reprise, mais SON type (`buero_geprueft`, comme sa
+    // ligne de Verlauf) : la reprise garde le sien, et qui compte les avis
+    // « validation retirée » ne compte pas les validations. `id` déterministe :
+    // revalider la même ligne ne sonne pas deux fois. Cible `tab: "stunden"` —
+    // l'onglet que l'application Mitarbeiter connaît (les cloches `ma:` de la
+    // Freigabe visent le même) ; la cloche ne peut pas défaire la validation.
+    try {
+      if (e.maId) await notificationsRepository.sende({
+        an: "ma:" + e.maId, typ: "buero_geprueft", prioritaet: "normal",
+        id: `buero-geprueft:${e.id}`,
+        titel: tt("Bürostunden geprüft"),
+        text: `${e.datum} · ${e.stunden} h`,
+        ziel: { tab: "stunden" } });
+    } catch (err) { console.warn("[buero]", err); }
     try { queryClient.invalidateQueries({ queryKey: BUERO_QK }); } catch { /* hors React */ }
     return neu;
   },
@@ -336,15 +374,34 @@ const _roh = {
     const alt = await _roh.liste();
     const wer = akteur || "Lohnbüro";
     let n = 0;
+    // Les heures validées PAR HOMME, pour lui dire ce qui compte désormais.
+    const je = {};
     const neu = alt.map((e) => {
       if (String(e.datum || "").slice(0, 7) !== monat || e.geprueft) return e;
       n++;
+      if (e.maId) je[e.maId] = Math.round(((je[e.maId] || 0) + (+e.stunden || 0)) * 100) / 100;
       return { ...e, geprueft: { von: wer, ts: new Date().toISOString() } };
     });
     if (n) {
       await sSet(BUERO_KEY, neu);
       await logEreignis({ domaene: "lohn", aktion: "buero_monat_geprueft", akteur: wer,
         ref: monat, details: { eintraege: n } });
+      // 23.09.2026 (Gate Sweep ⑩) — LE MOIS VALIDÉ D'UN COUP NE PRÉVENAIT
+      // PERSONNE. Chaque homme dont une heure vient de passer au vert
+      // l'apprend, une cloche par homme et par mois (`id` déterministe : un
+      // second passage qui valide une ligne ajoutée entre-temps remplace
+      // l'avis au lieu de l'empiler). Même type que `pruefen` ; la cloche ne
+      // peut pas défaire la validation.
+      for (const [maId, stunden] of Object.entries(je)) {
+        try {
+          await notificationsRepository.sende({
+            an: "ma:" + maId, typ: "buero_geprueft", prioritaet: "normal",
+            id: `buero-monat-geprueft:${monat}:${maId}`,
+            titel: `${tt("Büromonat geprüft")} — ${monat}`,
+            text: `${monat} · ${stunden} h`,
+            ziel: { tab: "stunden" } });
+        } catch (err) { console.warn("[buero]", err); }
+      }
       try { queryClient.invalidateQueries({ queryKey: BUERO_QK }); } catch { /* hors React */ }
     }
     return n;
@@ -456,7 +513,7 @@ const _roh = {
     if (mf) throw new Error(mf);
     const alt = await _roh.abschluesse();
     const vorher = alt[monat];
-    if (vorher && vorher.status !== "offen") throw new Error(`${tt("Büro-Monat")} ${monat} ${tt("ist bereits geschlossen.")}`);
+    if (monatGeschlossen(vorher)) throw new Error(`${tt("Büro-Monat")} ${monat} ${tt("ist bereits geschlossen.")}`);
     // 03.09.2026 (rejeu buero-foto) — ON NE FIGE PAS CE QU'ON N'A PAS LU.
     //
     // Depuis K-1675 cette porte GRAVE ce qu'elle lit. Or une lecture tombée
@@ -582,7 +639,7 @@ const _roh = {
     if (mf) throw new Error(mf);
     const alt = await _roh.abschluesse();
     const vorher = alt[monat];
-    if (!vorher || vorher.status === "offen") throw new Error(`${tt("Büro-Monat")} ${monat} ${tt("ist nicht geschlossen.")}`);
+    if (!monatGeschlossen(vorher)) throw new Error(`${tt("Büro-Monat")} ${monat} ${tt("ist nicht geschlossen.")}`);
     if (!grund || !String(grund).trim()) throw new Error("Grund ist Pflicht");
     const jetzt = new Date().toISOString();
     const rec = {
@@ -595,6 +652,23 @@ const _roh = {
     await sSet(BUERO_ABSCHLUSS_KEY, { ...alt, [monat]: rec });
     await logEreignis({ domaene: "lohn", aktion: "buero_monat_geoeffnet",
       akteur: rec.wiedergeoeffnetVon, ref: monat, details: { grund: rec.wiedergeoeffnetGrund } });
+    // 23.09.2026 (Gate Sweep ⑩) — LA CLÔTURE SONNAIT, LA RÉOUVERTURE SE
+    // TAISAIT. La Geschäftsführung et la Lohnbuchhaltung ont reçu « Büromonat
+    // geschlossen » (décision 29) : sans seconde cloche, elles tenaient pour
+    // figé un mois dont la photo peut de nouveau bouger. Mêmes destinataires
+    // que la clôture, le motif en texte. L'`id` porte l'instant : chaque
+    // levée est un acte distinct et se raconte, même mois, même lecteur. Et la
+    // cloche ne retient pas la réouverture — le verrou est déjà levé au-dessus.
+    for (const an of ["dispo:chefin", "dispo:lohn"]) {
+      try {
+        await notificationsRepository.sende({
+          an, typ: "buero_monat_geoeffnet", prioritaet: "wichtig",
+          id: `buero-monat-geoeffnet:${monat}:${an}:${jetzt}`,
+          titel: `${tt("Büromonat geöffnet")} — ${monat}`,
+          text: rec.wiedergeoeffnetGrund, ziel: { view: "lohn" },
+        });
+      } catch (e) { console.warn("[buero] Meldung", e); }
+    }
     try { queryClient.invalidateQueries({ queryKey: BUERO_QK }); } catch { /* hors React */ }
     return rec;
   },
@@ -621,7 +695,10 @@ export async function seedeDemoBuero(jetztD = new Date()) {
 }
 
 export const bueroRepository = seriellesRepository(BUERO_KEY, _roh,
-  { nurLesen: ["liste", "alle", "papierkorb", "konfigListe", "abschluesse"] });
+  { nurLesen: ["liste", "alle", "papierkorb", "konfigListe", "abschluesse"],
+  // 17.09.2026 — domaine `buero` (Q25, 03.09) : la saisie des heures de bureau.
+  wache: torWache("buero"),
+});
 
 // ============================================================
 //  Logique pure — la ventilation qui ne mélange JAMAIS

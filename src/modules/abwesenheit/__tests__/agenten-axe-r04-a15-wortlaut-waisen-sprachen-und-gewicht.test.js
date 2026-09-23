@@ -173,7 +173,7 @@ describe("R04 · A10 — supprimer un Mitarbeiter à compteurs vivants", () => {
       schichten: [{ baustelle: "B1", datum: "2026-06-02" }] });
     expect((await verwaltungRepository.einsatzFreigaben()).filter((f) => f.status === "offen")).toHaveLength(1);
 
-    await verwaltungRepository.mitarbeiterEntfernt(MA, "Chefin Josan");
+    await verwaltungRepository.mitarbeiterEntfernt(MA, "Chefin Josan", null, "Banc: Austritt");
 
     const S = await verwaltungRepository.uebersicht();
     // CE QUI EST VOULU (doctrine n°168/n°430) : les FAITS restent. Le compte
@@ -213,7 +213,7 @@ describe("R04 · A10 — supprimer un Mitarbeiter à compteurs vivants", () => {
       maId: MA, antragId: "A-CASC", von: "2026-06-01", bis: "2026-06-05", akteur: "Ida" });
     await verwaltungRepository.einsatzFreigabeAnfordern({
       antragId: "A-CASC", maId: MA, maName: "R04 Casc", von: "2026-06-01", bis: "2026-06-05", schichten: [] });
-    await verwaltungRepository.urlaubStornieren({ maId: MA, antragId: "A-CASC", akteur: "Ida" });
+    await verwaltungRepository.urlaubStornieren({ maId: MA, antragId: "A-CASC", akteur: "Ida", grund: "Banc: geprüfte Löschung" });
     const f = (await verwaltungRepository.einsatzFreigaben()).find((x) => x.antragId === "A-CASC");
     expect(f.status, "« hinfällig » n'est pas « abgelehnt » — renvoi n°14").toBe("hinfaellig");
     expect((await verwaltungRepository.einsatzFreigaben()).filter((x) => x.status === "offen")).toHaveLength(0);

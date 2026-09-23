@@ -30,6 +30,7 @@
 //  matériel qu'il porte).
 // ============================================================
 import { sGet, sSet, DEMO, seriellesRepository } from "../../lib/storage.js";
+import { torWache } from "../../lib/torwache.js";
 import { queryClient } from "../../data/queryClient.js";
 import { logEreignis } from "../../lib/verlauf.js";
 import { clean } from "../../lib/format.js";
@@ -239,11 +240,21 @@ const kv = {
     return neu;
   },
 
-  async inventarLoeschen(id) {
+  async inventarLoeschen(id, grund, wer) {
     const S = norm(await sGet(MATERIAL_KEY, null));
     // On retire aussi les bewegungen de l'article (pas d'orphelin dans le suivi).
     // Tombstone : un article Stammdaten supprime ne doit PLUS etre re-seede.
     const alt = S.inventar.find((a) => a.id === id);
+    // 17.09.2026 (Gate Sweep ⑦) — UN ARTICLE DEJA PARTI NE PART PAS DEUX
+    // FOIS : le second clic reecrivait le magasin et posait une seconde
+    // pierre tombale pour un article que plus rien ne nomme.
+    if (!alt && !(S.bewegungen || []).some((b) => b.artikelId === id)) return { id };
+    // 17.09.2026 (Gate Sweep ⑤) — ET IL DIT POURQUOI. Ce geste n'emporte pas
+    // que la fiche : les mouvements de l'article et ses Rueckgaben partent
+    // avec lui (la cascade ci-dessous), et une pierre tombale interdit au
+    // prochain demarrage de le recreer. L'ecran nomme deja tout ce qui
+    // disparait ; il manquait le mot qui dit POURQUOI on l'a voulu.
+    if (!clean(grund)) throw new Error("Grund der Löschung ist Pflicht");
     const tomb = (alt && alt.stammdatum) || String(id).startsWith("std-")
       ? [...(S.geloeschteStammdaten || []), id] : (S.geloeschteStammdaten || []);
     const mit = S.bewegungen.filter((b) => b.artikelId === id).length;
@@ -257,6 +268,7 @@ const kv = {
     // n°158 : cette suppression emporte AUSSI les mouvements de l'article —
     // la trace dit donc combien d'écritures partent avec lui.
     await logEreignis({ domaene: "material", aktion: "artikel_geloescht", ref: id,
+      akteur: clean(wer) || null, grund: clean(grund),
       vorher: alt ? `${alt.name} · ${alt.bestand}` : null, nachher: null,
       details: { name: alt ? alt.name : null, bewegungen: mit } });
     return { id };
@@ -411,6 +423,16 @@ const kv = {
     if (!vorschlag || !vorschlag.key) throw new Error("Vorschlag fehlt");
     if (status !== "akzeptiert" && status !== "abgelehnt") throw new Error("Ungültige Entscheidung");
     const a = vorschlag.aktion || {};
+    // 17.09.2026 (Gate Sweep ⑦) — LA MEME DECISION, REPOSEE, SORTAIT LE
+    // MATERIEL UNE SECONDE FOIS. La relecture de l'etat venait APRES
+    // `bewegungBuchen` : accepter deux fois la meme proposition (double clic,
+    // rejeu de file) bookait deux mouvements de stock, et seule la SECONDE
+    // decision restait au sidecar. On relit AVANT de reserver quoi que ce
+    // soit ; rejuger autrement reste possible, c'est le meme mot qui ne l'est
+    // plus (la re-decision est visible au journal, `vorher → nachher`).
+    const frueher = ((norm(await sGet(MATERIAL_KEY, null)).vorschlagEntscheidungen || {})
+      [vorschlag.key]) || null;
+    if (frueher && frueher.status === status) return { key: vorschlag.key, status };
     if (status === "akzeptiert" && !bereitsGebucht) {
       if (a.typ === "rueckgabe" || a.typ === "ausgabe") {
         await this.bewegungBuchen({ artikelId: a.artikelId, typ: a.typ, baustelle: a.baustelle, menge: a.menge, wer, empfaenger, empfaengerId });
@@ -418,7 +440,6 @@ const kv = {
       // nachbestellen : pas de mouvement de stock — la décision suffit (tracée).
     }
     const S = norm(await sGet(MATERIAL_KEY, null));
-    const frueher = (S.vorschlagEntscheidungen || {})[vorschlag.key] || null;
     await sSet(MATERIAL_KEY, {
       ...S,
       vorschlagEntscheidungen: {
@@ -453,6 +474,12 @@ const kv = {
     const S = norm(await sGet(MATERIAL_KEY, null));
     const alt = S.bewegungen.find((b) => b.id === id);
     if (!alt) return { id };
+    // 17.09.2026 (Gate Sweep ⑤) — LE MOTIF SE DEMANDE ICI AUSSI. L'ecran
+    // l'exige depuis le 04.09 (`MaterialVerfolgung.jsx`, `pflicht: true`) et
+    // la porte l'ecrivait sans jamais le reclamer : un appel direct, un rejeu
+    // de file ou un second ecran effacait la preuve d'un mouvement de stock
+    // en laissant « grund: null » au journal.
+    if (!clean(grund)) throw new Error("Grund der Löschung ist Pflicht");
     const audit = [...S.audit, { id: uid(), aktion: "bewegung_geloescht", zielId: id,
       wer: clean(wer) || "Administrator", grund: clean(grund) || null, ts: new Date().toISOString(), daten: alt }];
     await sSet(MATERIAL_KEY, { ...S, bewegungen: S.bewegungen.filter((b) => b.id !== id), audit });
@@ -469,7 +496,19 @@ const kv = {
   },
 
   async bewegungenLeeren(wer, grund) {
+    // 17.09.2026 (Gate Sweep ⑤) — c'est la suppression la plus large du
+    // module : TOUTES les Bewegungen, TOUTES les Rueckgaben, toutes les
+    // decisions de proposition. L'ecran exige le motif ET le mot
+    // « ZURUECKSETZEN » ; la porte, elle, acceptait un appel muet.
+    if (!clean(grund)) throw new Error("Grund für das Zurücksetzen ist Pflicht");
     const S = norm(await sGet(MATERIAL_KEY, null));
+    // 17.09.2026 (Gate Sweep ⑦) — UN TABLEAU DEJA VIDE NE SE VIDE PAS DEUX
+    // FOIS. Le second clic reecrivait le magasin et posait une seconde ligne
+    // de remise a zero : le journal racontait deux effacements dont le second
+    // n'a rien emporte.
+    if (!S.bewegungen.length && !(S.rueckgaben || []).length
+      && !Object.keys(S.vorschlagEntscheidungen || {}).length)
+      return { anzahl: 0 };
     const audit = [...S.audit, { id: uid(), aktion: "material_dashboard_zurueckgesetzt",
       wer: clean(wer) || "Administrator", grund: clean(grund) || null, ts: new Date().toISOString(), anzahl: S.bewegungen.length }];
     await sSet(MATERIAL_KEY, { ...S, bewegungen: [], rueckgaben: [], vorschlagEntscheidungen: {}, audit });
@@ -971,6 +1010,15 @@ const kv = {
   async qrEinzelKategorieSetzen(kategorie, aktiv, wer) {
     const S = norm(await sGet(MATERIAL_KEY, null));
     const vorher = !!(S.qrEinzelKategorien || {})[kategorie];
+    // 17.09.2026 (Gate Sweep ⑦) — LE SECOND CLIC EST NOMME, PAS AVALE. J'ai
+    // voulu le refuser ici ; le banc A13 tient la regle en clair : « on
+    // n'invente pas un changement qui n'a pas eu lieu, et on ne cache pas
+    // l'ecriture non plus — elle est nommee unveraendert ». C'est la doctrine
+    // K1690 de la cascade (`baustelleCascade.js` : nommee, pas effacee du
+    // recit), et elle vaut ici pour la meme raison : l'ecriture POSE une
+    // valeur (`[kategorie]: !!aktiv`), elle n'empile rien — reposer la meme
+    // valeur ne double aucun reglage, et le journal dit que le doigt a
+    // appuye sans que la maison change.
     const qrEinzelKategorien = { ...S.qrEinzelKategorien, [kategorie]: !!aktiv };
     const audit = [...S.audit, { id: uid(), aktion: "qr_einzel_kategorie", kategorie, aktiv: !!aktiv,
       wer: clean(wer) || null, ts: new Date().toISOString() }];
@@ -1788,11 +1836,13 @@ const _materialRepositoryRoh = {
   async uebersicht() { return kv.uebersicht(); },
   async inventarSpeichern(a) { return kv.inventarSpeichern(a); },
   async inventarFeld(id, feld, wert) { return kv.inventarFeld(id, feld, wert); },
-  async inventarLoeschen(id) { return kv.inventarLoeschen(id); },
+  async inventarLoeschen(id, grund, wer) { return kv.inventarLoeschen(id, grund, wer); },
   async bewegungBuchen(a) { return kv.bewegungBuchen(a); },
   async bewegungLoeschen(id, wer, grund) { return kv.bewegungLoeschen(id, wer, grund); },
   async bewegungenLeeren(wer, grund) { return kv.bewegungenLeeren(wer, grund); },
+  /** @rueckweg annahmeKorrigieren — une remise signée se corrige. */
   async uebergabeBestaetigen(id, maName, details) { return kv.uebergabeBestaetigen(id, maName, details); },
+  /** @rueckweg bewegungLoeschen — un mouvement se retire, quantité rendue. */
   async transferBuchen(a) { return kv.transferBuchen(a); },
   async ausgabeStornieren(id, wer, grund) { return kv.ausgabeStornieren(id, wer, grund); },
   async fehlschlagVerbuchen(id, wer, grund) { return kv.fehlschlagVerbuchen(id, wer, grund); },
@@ -1800,6 +1850,7 @@ const _materialRepositoryRoh = {
   async fehlschlagAufheben(id, wer, grund) { return kv.fehlschlagAufheben(id, wer, grund); },
   async qrEinzelKategorieSetzen(kategorie, aktiv, wer) { return kv.qrEinzelKategorieSetzen(kategorie, aktiv, wer); },
   async vorschlagEntscheiden(a) { return kv.vorschlagEntscheiden(a); },
+  /** @rueckweg ausgabeStornieren — le dépôt suit la sortie qu'il rend ; annuler la sortie l'emporte. */
   async rueckgabeEinreichen(a) { return kv.rueckgabeEinreichen(a); },
   // 04.09.2026, R7 — la révision de la décision de Rückgabe (ronde-6-offen n°7).
   // PLACÉE AVANT `rueckgabeEntscheiden` À DESSEIN : le détecteur de la garde
@@ -1821,17 +1872,25 @@ const _materialRepositoryRoh = {
   async bewegungMengeKorrigieren(id, menge, grund, wer, opt) { return kv.bewegungMengeKorrigieren(id, menge, grund, wer, opt); },
   async annahmeKorrigieren(bewegungId, daten, wer, opt) { return kv.annahmeKorrigieren(bewegungId, daten, wer, opt); },
   async stornoAufheben(id, grund, wer, opt) { return kv.stornoAufheben(id, grund, wer, opt); },
+  /** @rueckweg bewegungLoeschen — une perte écrite se retire si elle était fausse. */
   async verlustBuchen(a) { return kv.verlustBuchen(a); },
   // S33 (05.09.2026) : la branche Material de la cascade de l'Austritt. Elle
   // MARQUE, elle ne rembourse pas — voir le bloc en tête de `kv`.
   async mitarbeiterEntfernt(mitarbeiterId, akteur, mitarbeiterName = null) { return kv.mitarbeiterEntfernt(mitarbeiterId, akteur, mitarbeiterName); },
+  /** @rueckweg rueckgabeNeuEntscheiden — une décision de retour se rejuge (04.09). */
   async rueckgabeEntscheiden(a) { return kv.rueckgabeEntscheiden(a); },
 };
 // Écritures SÉRIALISÉES (25.07) : deux actions simultanées sur ce magasin
 // ne se chevauchent plus — la seconde relit ce que la première a écrit.
 // Sans cette file, cinq enregistrements lancés ensemble n'en laissaient
 // qu'un. Les lectures pures restent hors file (elles ne perdent rien).
-export const materialRepository = seriellesRepository(MATERIAL_KEY, _materialRepositoryRoh, { nurLesen: ["uebersicht"] });
+export const materialRepository = seriellesRepository(MATERIAL_KEY, _materialRepositoryRoh, { nurLesen: ["uebersicht"],
+  // 17.09.2026 — domaine `material`. `mitarbeiterEntfernt` reste dehors :
+  // cascade de l'Austritt (verwaltung/repository.js).
+  wache: torWache("material", {
+    ohneWache: ["mitarbeiterEntfernt"],
+  }),
+});
 
 // ============================================================
 //  Seed DÉMO — inventaire réaliste du Lager (banc de recette).

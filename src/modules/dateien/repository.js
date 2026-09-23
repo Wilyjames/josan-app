@@ -10,6 +10,7 @@
 //  + Storage) arrivera avec la bascule read_from=tables — même façade.
 // ============================================================
 import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
+import { torWache } from "../../lib/torwache.js";
 import { logEreignis } from "../../lib/verlauf.js";
 import { clean } from "../../lib/format.js";
 import { demoPreviewDataUrl } from "../../lib/files.js";
@@ -117,6 +118,14 @@ const _dateienRepositoryRoh = {
     const vorher = (S[dateiId] && S[dateiId].status) || null;
     const notizVorher = clean(S[dateiId] && S[dateiId].notiz) || "";
     const notizNachher = notiz === undefined || notiz === null ? notizVorher : clean(notiz);
+    // 23.09.2026 (Gate Sweep ⑦) — LE MÊME STATUT, REPOSÉ, NE RÉÉCRIT PAS LA
+    // PIÈCE. Le Q20 (plus bas) ne journalisait déjà plus un no-op ; mais le
+    // magasin, lui, était réécrit : `ts` repartait à l'instant et `bearbeiter`
+    // prenait le nom du SECOND clic. La pièce affichait alors « bearbeitet ·
+    // Julia Frank, à l'instant » quand le Verlauf nommait Meike, hier — deux
+    // récits du même fait, et le magasin mentait. Même statut, même note :
+    // la porte rend l'overlay tel qu'il est, avec la main qui a décidé.
+    if (vorher === status && notizVorher === notizNachher) return S;
     const neu = { ...S, [dateiId]: { status, ts: new Date().toISOString(), bearbeiter,
       ...(notizNachher ? { notiz: notizNachher } : {}) } };
     await sSet(DATEIEN_STATUS_KEY, neu);
@@ -193,6 +202,14 @@ const _dateienRepositoryRoh = {
     const liste = (Array.isArray(dateiIds) ? dateiIds : [dateiIds])
       .map((x) => clean(x && typeof x === "object" ? (x.id || x.fileId) : x)).filter(Boolean);
     if (!liste.length) return null;
+    // 23.09.2026 (Gate Sweep ⑤) — LE MOTIF N'EST PLUS FACULTATIF. Il était
+    // reçu, écrit au Verlauf… et jamais exigé : un appel sans motif effaçait
+    // le suivi (qui, quand, quelle note) sans qu'aucune ligne dise pourquoi,
+    // et ce retrait n'a pas de corbeille (audit §0.3). Ses deux appelants le
+    // passent déjà : la boîte du Datencenter le demande en Pflicht,
+    // `fotoLoeschen` écrit le sien. On le demande APRÈS le droit et la liste
+    // vide (un appel qui ne vise rien ne retire rien), AVANT le magasin.
+    if (!clean(grund)) throw new Error("Grund ist Pflicht");
     // Les trois adresses possibles du MÊME fichier.
     const treffer = new Set();
     for (const id of liste) { treffer.add(id); treffer.add("foto:" + id); treffer.add("tankbeleg:" + id); }
@@ -267,6 +284,7 @@ const _dateienRepositoryRoh = {
   //  Le rôle est jugé par la MÊME matrice `dateien` que ses trois voisines, et
   //  l'appelant muet passe (n°250 ⑥) — la cascade ne se nomme pas toujours.
   // ------------------------------------------------------------
+  /** @rueckweg wiederherstellen — une pièce archivée avec le chantier se ressort. */
   async baustelleArchivieren(stuecke, { wer = "", grund = "", drole = "", am = "" } = {}) {
     if (!darfDateien(drole)) return null;   // R21 ④ — la matrice, pas un mode d'affichage
     const liste = (Array.isArray(stuecke) ? stuecke : [stuecke])
@@ -408,6 +426,7 @@ const _dateienRepositoryRoh = {
   //  04.09.2026, ronde 7 — `grund` arrive en 5ᵉ argument, FACULTATIF : les
   //  appelants d'aujourd'hui n'en passent pas et continuent de marcher, le
   //  Postfach le demande désormais, et la corbeille le garde.
+  //  23.09.2026 (Gate Sweep ⑤) — il est désormais EXIGÉ (voir plus bas).
   async fotoLoeschen(baustelleKey, fotoId, wer = "", drole = "", grund = "") {
     // « Retirer une photo ÉCRIT une clé fantôme dans state:baustellenfotos »
     // (02.09.2026, agents). Sans Kasten choisi, l'écran appelle
@@ -425,6 +444,15 @@ const _dateienRepositoryRoh = {
     // Rien n'a été retiré ⇒ rien n'est écrit : une écriture sans objet créait
     // un dossier vide pour un Kasten qui n'a jamais eu de photo.
     if (!weg) return S;
+    // 23.09.2026 (Gate Sweep ⑤) — LE MOTIF, EXIGÉ À LA PORTE ET PLUS
+    // SEULEMENT À L'ÉCRAN. Le 04.09 l'avait laissé facultatif « pour les
+    // appelants d'aujourd'hui » ; l'écran du Postfach le demande en Pflicht
+    // depuis, et c'est le seul appelant. Une photo retirée sans motif
+    // arrivait à la corbeille avec `geloeschtGrund: null` — la pièce qu'on
+    // relira dans six mois, au litige de Nachtrag, sans personne pour dire
+    // pourquoi elle a quitté le dossier. Demandé quand une photo part
+    // VRAIMENT : un retrait qui ne trouve rien n'efface rien et ne doit rien.
+    if (!clean(grund)) throw new Error("Grund ist Pflicht");
     const liste = alte.filter((f) => f.id !== fotoId);
     const neu = { ...S, [baustelleKey]: liste };
     await sSet(BAUSTELLENFOTOS_KEY, neu);
@@ -625,7 +653,15 @@ const _dateienRepositoryRoh = {
 // ne se chevauchent plus — la seconde relit ce que la première a écrit.
 // Sans cette file, cinq enregistrements lancés ensemble n'en laissaient
 // qu'un. Les lectures pures restent hors file (elles ne perdent rien).
-export const dateienRepository = seriellesRepository(DATEIEN_STATUS_KEY, _dateienRepositoryRoh, { nurLesen: ["statusList", "fotosList", "fotoPapierkorb", "archivList"] });
+export const dateienRepository = seriellesRepository(DATEIEN_STATUS_KEY, _dateienRepositoryRoh, { nurLesen: ["statusList", "fotosList", "fotoPapierkorb", "archivList"],
+  // 17.09.2026 — domaine `dateien` (Dateien & Postfach). DEUX CASCADES
+  // RESTENT DEHORS : `statusSetzen` (le Datencenter et les Aushaenge la
+  // jouent — G8-BEKANNT n°250) et `baustelleArchivieren`
+  // (lib/baustelleCascade.js, la fermeture d'un chantier).
+  wache: torWache("dateien", {
+    ohneWache: ["statusSetzen", "baustelleArchivieren"],
+  }),
+});
 
 // ============================================================
 //  Seed DÉMO — remplit l'Eingang de plusieurs domaines et le Postfach d'une

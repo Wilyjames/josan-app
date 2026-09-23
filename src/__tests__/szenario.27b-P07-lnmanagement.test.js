@@ -231,19 +231,19 @@ describe("C · le Rechnung-Abgleich", () => {
     expect(rz[`${TAG}|2`].nr).toBe("RE-2026-119");
   });
   it("C3 · refuser une proposition — le refus est TRACÉ", async () => {
-    await rechnungRepository.ablehnen({ key: `${TAG}|0`, nr: "RE-999", betrag: 100, akteur: LNB, baustelle: "Speyer Bf" });
+    await rechnungRepository.ablehnen({ key: `${TAG}|0`, nr: "RE-999", betrag: 100, akteur: LNB, baustelle: "Speyer Bf", grund: "Vorschlag passt nicht" });
     const rz = await rechnungRepository.list();
     expect(rz[`${TAG}|0`].abgelehnt_von).toBe(LNB);
   });
   it("C4 · un refus se RÉTABLIT — rien n'est perdu", async () => {
-    await rechnungRepository.ablehnen({ key: `${TAG}|0`, nr: "RE-999", betrag: 100, akteur: LNB, baustelle: "Speyer Bf" });
+    await rechnungRepository.ablehnen({ key: `${TAG}|0`, nr: "RE-999", betrag: 100, akteur: LNB, baustelle: "Speyer Bf", grund: "Vorschlag passt nicht" });
     await rechnungRepository.vorschlagWiederherstellen({ key: `${TAG}|0`, akteur: LNB, baustelle: "Speyer Bf" });
     const rz = await rechnungRepository.list();
     expect(rz[`${TAG}|0`] && rz[`${TAG}|0`].abgelehnt_am).toBeFalsy();
   });
   it("C5 · une affectation erronée se retire VRAIMENT", async () => {
     await rechnungRepository.bestaetigen({ key: `${TAG}|2`, nr: "RE-77", betrag: 500, akteur: LNB, baustelle: "Homburg" });
-    await rechnungRepository.aufheben({ key: `${TAG}|2`, akteur: LNB, baustelle: "Homburg" });
+    await rechnungRepository.aufheben({ key: `${TAG}|2`, akteur: LNB, baustelle: "Homburg", grund: "Zuordnung war falsch" });
     const rz = await rechnungRepository.list();
     expect(rz[`${TAG}|2`]).toBeUndefined();
   });
@@ -264,7 +264,7 @@ describe("C · le Rechnung-Abgleich", () => {
     await rechnungRepository.zeitraumZuordnen({
       keys: [`${TAG}|1`, `${TAG}|2`], nr: "RE-2026-119", betrag: 12000,
       von: "2026-08-03", bis: "2026-08-07", akteur: LNB, baustellen: ["Karlsruhe Gbf", "Homburg"], anr: "A-4712" });
-    await rechnungRepository.aufheben({ key: `${TAG}|2`, akteur: LNB, baustelle: "Homburg" });
+    await rechnungRepository.aufheben({ key: `${TAG}|2`, akteur: LNB, baustelle: "Homburg", grund: "Zuordnung war falsch" });
     const rz = await rechnungRepository.list();
     expect(Object.values(rz).filter((r) => r && r.nr === "RE-2026-119")).toHaveLength(1);
   });
@@ -335,7 +335,7 @@ describe("E · fichiers, Verlauf & Datencenter", () => {
       key: `${TAG}|2|3`, fileId: "f-alt", fname: "alt.pdf", akteur: LNB, baustelle: "Homburg", tage: [3] });
     const lnState = await lnRepository.list();
     await lnManagementRepository.dateiLoeschen({
-      key: `${TAG}|2|3`, rec: lnState[`${TAG}|2|3`], akteur: LNB, baustelle: "Homburg", art: "ln" });
+      key: `${TAG}|2|3`, rec: lnState[`${TAG}|2|3`], akteur: LNB, baustelle: "Homburg", art: "ln", grund: "Falsche Datei hochgeladen" });
     expect(((await lnRepository.list())[`${TAG}|2|3`] || {}).fileId).toBeFalsy();
     const verlauf = await lnManagementRepository.verlaufListe();
     expect(verlauf.some((e) => /geloescht/.test(e.aktion))).toBe(true);
@@ -345,7 +345,7 @@ describe("E · fichiers, Verlauf & Datencenter", () => {
     await lnRein(`${TAG}|0|1`, "f-doppelt");
     const lnState = await lnRepository.list();
     await lnManagementRepository.dateiLoeschen({
-      key: `${TAG}|0|1`, rec: lnState[`${TAG}|0|1`], akteur: LNB, baustelle: "Speyer Bf", art: "ln" });
+      key: `${TAG}|0|1`, rec: lnState[`${TAG}|0|1`], akteur: LNB, baustelle: "Speyer Bf", art: "ln", grund: "Falsche Datei hochgeladen" });
     const neu = await lnRepository.list();
     expect((neu[`${TAG}|0|1`] || {}).fileId).toBeFalsy();
     expect(neu[`${TAG}|0|0`].fileId).toBe("f-gut");
@@ -486,7 +486,7 @@ describe("G · gardes & cycles complets", () => {
   it("G2 · retirer la facture d'un chantier n'affecte PAS l'autre", async () => {
     await rechnungRepository.bestaetigen({ key: `${TAG}|0`, nr: "RE-A", betrag: 100, akteur: LNB, baustelle: "Speyer Bf" });
     await rechnungRepository.bestaetigen({ key: `${TAG}|1`, nr: "RE-B", betrag: 200, akteur: LNB, baustelle: "Karlsruhe Gbf" });
-    await rechnungRepository.aufheben({ key: `${TAG}|0`, akteur: LNB, baustelle: "Speyer Bf" });
+    await rechnungRepository.aufheben({ key: `${TAG}|0`, akteur: LNB, baustelle: "Speyer Bf", grund: "Zuordnung war falsch" });
     const rz = await rechnungRepository.list();
     expect(rz[`${TAG}|0`]).toBeUndefined();
     expect(rz[`${TAG}|1`].nr).toBe("RE-B");
@@ -495,7 +495,7 @@ describe("G · gardes & cycles complets", () => {
     await lnRein(`${TAG}|0|0`, "f-alt");
     const lnState = await lnRepository.list();
     await lnManagementRepository.dateiLoeschen({
-      key: `${TAG}|0|0`, rec: lnState[`${TAG}|0|0`], akteur: LNB, baustelle: "Speyer Bf", art: "ln" });
+      key: `${TAG}|0|0`, rec: lnState[`${TAG}|0|0`], akteur: LNB, baustelle: "Speyer Bf", art: "ln", grund: "Falsche Datei hochgeladen" });
     await lnRein(`${TAG}|0|0`, "f-neu");
     expect((await lnRepository.list())[`${TAG}|0|0`].fileId).toBe("f-neu");
   });
@@ -541,7 +541,7 @@ describe("G · gardes & cycles complets", () => {
     await lnRein(`${TAG}|0|1`, "f-3");
     lnState = await lnRepository.list();
     await lnManagementRepository.dateiLoeschen({
-      key: `${TAG}|0|1`, rec: lnState[`${TAG}|0|1`], akteur: LNB, baustelle: "Speyer Bf", art: "ln" });
+      key: `${TAG}|0|1`, rec: lnState[`${TAG}|0|1`], akteur: LNB, baustelle: "Speyer Bf", art: "ln", grund: "Falsche Datei hochgeladen" });
     const verlauf = await lnManagementRepository.verlaufListe();
     const aktionen = new Set(verlauf.map((e) => e.aktion));
     expect(aktionen.size).toBeGreaterThanOrEqual(3);

@@ -316,7 +316,7 @@ describe("R18 · A15 — les clauses du Wortlaut que le geste traverse", () => {
       notiz: "Kasse leer", bearbeitetVon: "Vera Klein", darfEntscheiden: true });
     expect(ab.bearbeitungNotiz).toBe("Kasse leer");
     // — stornée : la ligne se retire, et son retrait est tracé et notifié (A3/A10).
-    await repo.antragLoeschen(b.id);
+    await repo.antragLoeschen(b.id, "Antrag hat sich erledigt");
     expect((await repo.uebersicht()).antraege.map((x) => x.id)).not.toContain(b.id);
   });
 

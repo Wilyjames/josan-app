@@ -448,7 +448,7 @@ describe("lnManagementRepository.tankbelegZuordnen — Tankbeleg → Kasten (+ n
     let z = await sGet(TANKBELEG_ZUORDNUNG_KEY, {});
     expect(z.bx.baustelle).toBe("Homburg");
     expect(z.bx.note).toBe("Diesel");
-    await lnManagementRepository.tankbelegAufheben({ belegId: "bx", akteur: "LN-Management" });
+    await lnManagementRepository.tankbelegAufheben({ belegId: "bx", akteur: "LN-Management", grund: "Banc: Zuordnung falsch" });
     z = await sGet(TANKBELEG_ZUORDNUNG_KEY, {});
     expect(z.bx).toBeUndefined();
   });

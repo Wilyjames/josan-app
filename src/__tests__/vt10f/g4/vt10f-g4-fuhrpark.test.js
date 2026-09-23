@@ -176,13 +176,26 @@ describe("③ Fuhrpark · Übergabe — le protocole signé, aller puis retour",
   });
 
   it("un TIERS ne peut pas signer la Rückgabe d'un véhicule qui n'est pas le sien", async () => {
-    // le véhicule FZ reste tenu par T02 (bloc ①) : un tiers non-Fuhrpark
-    // tente la Rückgabe en son nom.
+    // le véhicule FZ reste tenu par T02 (bloc ①) : un tiers tente la Rückgabe
+    // en son nom. C'est le scénario EXACT de Q58 — « un tiers scannait le QR
+    // (self-service, sans le Fuhrpark-Manager) et la voiture changeait de main
+    // au dossier » : l'homme qui scanne n'a pas de profil Dispo, donc la garde
+    // de domaine (lib/torwache.js, 17.09) se tait pour lui — et c'est bien la
+    // règle de Wilfrid, « seul le conducteur courant ou le rôle Fuhrpark »,
+    // qui doit l'arrêter.
+    await expect(alsAkteur({ name: "VT10F-G4 Tiers", drole: "mitarbeiter" },
+      () => fuhrparkRepository.protokollAnlegen({
+        fahrzeugId: FZ.id, maId: "vt10f-g4-tiers", maName: "VT10F-G4 Tiers",
+        art: "rueckgabe", km: 999999, tank: "leer", zustand: "unbekannt",
+        unterschriftId: "vt10f-g4-sig-x", rolle: "mitarbeiter",
+      }))).rejects.toThrow(/Nur der aktuelle Fahrer/);
+    // …et un profil Dispo étranger au Fuhrpark n'arrive même pas jusque-là :
+    // le domaine le refuse devant le magasin, en nommant le droit qui manque.
     await expect(alsAkteur(AKT_FREMD, () => fuhrparkRepository.protokollAnlegen({
       fahrzeugId: FZ.id, maId: "vt10f-g4-tiers", maName: "VT10F-G4 Tiers",
       art: "rueckgabe", km: 999999, tank: "leer", zustand: "unbekannt",
-      unterschriftId: "vt10f-g4-sig-x", rolle: "statistiker",
-    }))).rejects.toThrow(/Nur der aktuelle Fahrer/);
+      unterschriftId: "vt10f-g4-sig-y", rolle: "statistiker",
+    }))).rejects.toThrow(/Fuhrpark/);
   });
 });
 

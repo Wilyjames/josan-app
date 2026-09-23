@@ -127,7 +127,7 @@ describe("A3 · le cycle de vie", () => {
     expect(nach, "re-classer ne duplique pas").toHaveLength(3);
     expect(nach.find((f) => f.fileId === "f2").name).toBe("Bild 2 (Nachtrag)");
     // FERME : le retrait laisse un dossier propre — pas de trou, pas de fantome.
-    await dateienRepository.fotoLoeschen(key, "foto-f1", "Disposition");
+    await dateienRepository.fotoLoeschen(key, "foto-f1", "Disposition", "", "Doppelt hochgeladen");
     const rest = (await dateienRepository.fotosList())[key];
     expect(rest.map((f) => f.fileId)).toEqual(["f2", "f3"]);
     expect(rest.every(Boolean), "aucune case vide dans la liste").toBe(true);
@@ -143,7 +143,7 @@ describe("A3 · le cycle de vie", () => {
     try {
       const key = `${TAG}|0`;
       await dateienRepository.fotoHinzufuegen(key, { fileId: "fx", name: "Bild", von: "A" });
-      await dateienRepository.fotoLoeschen(key, "foto-fx", "B");
+      await dateienRepository.fotoLoeschen(key, "foto-fx", "B", "", "Falsch einsortiert");
       await dateienRepository.statusSetzen("foto:foto-fx", "geloescht", "B");
     } finally { queryClient.invalidateQueries = echt; }
     expect(gesehen.filter((k) => k.includes("dateien")), "depot, retrait et statut previennent chacun leur lecteur")
@@ -159,7 +159,7 @@ describe("A13 · la trace — qui a depose, qui a classe, qui a supprime", () =>
     await dateienRepository.fotoHinzufuegen(key, { fileId: "f7", name: "Absperrung", note: "Ostseite", von: "Daniel Hebinger" });
     await dateienRepository.fotoHinzufuegen(key, { fileId: "f7", name: "Absperrung montiert", note: "Ostseite", von: "Daniel Hebinger" });
     await dateienRepository.statusSetzen("foto:foto-f7", "bearbeitet", "Julia Frank");
-    await dateienRepository.fotoLoeschen(key, "foto-f7", "Sarah Kim");
+    await dateienRepository.fotoLoeschen(key, "foto-f7", "Sarah Kim", "", "Veraltetes Foto");
 
     const log = await journal();
     const arten = derDatei(log, "foto-f7").map((e) => e.aktion);

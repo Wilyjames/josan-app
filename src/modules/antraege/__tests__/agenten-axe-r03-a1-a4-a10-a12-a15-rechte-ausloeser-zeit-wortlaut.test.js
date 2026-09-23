@@ -228,7 +228,7 @@ describe("R03 · A10 — la dette supprimee, ses cloches et sa trace", () => {
         darfEntscheiden: true });
       expect((await glocken("dispo:lohn")).some((x) => x.id === "antrag-lohn:va-1")).toBe(true);
 
-      await sonstigeAntraegeRepository.antragLoeschen("va-1");
+      await sonstigeAntraegeRepository.antragLoeschen("va-1", "Antrag hat sich erledigt");
 
       expect(await alle(), "la ligne doit avoir disparu").toHaveLength(0);
       // Aucune cloche ne survit a la dette qu'elle annonce.
@@ -254,7 +254,7 @@ describe("R03 · A10 — la dette supprimee, ses cloches et sa trace", () => {
         darfEntscheiden: true });
       await sonstigeAntraegeRepository.vorschussAbziehen({
         id: "va-1", abgezogenVon: "L", monat: "2026-09" });
-      await sonstigeAntraegeRepository.antragLoeschen("va-1");
+      await sonstigeAntraegeRepository.antragLoeschen("va-1", "Antrag hat sich erledigt");
       expect(await alle()).toHaveLength(0);
     });
 });

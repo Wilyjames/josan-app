@@ -71,7 +71,7 @@ describe("n°158 · UNIT — un acte durable écrit son entrée", () => {
     expect(chg.vorher, "l'ancien état manque").toContain("4");
     expect(chg.nachher, "le nouvel état manque").toContain("9");
 
-    await materialRepository.inventarLoeschen(a.id);
+    await materialRepository.inventarLoeschen(a.id, "Artikel wird nicht mehr geführt");
     log = await verlaufListe("material");
     const del = log.find((e) => e.aktion === "artikel_geloescht");
     formGeprueft(del, { domaene: "material", aktion: "artikel_geloescht" });
@@ -82,8 +82,8 @@ describe("n°158 · UNIT — un acte durable écrit son entrée", () => {
     const s = await verwaltungRepository.schulungSpeichern({ thema: "P-Bank-Schulung", von: "2026-09-01", kosten: 120 });
     const k = await verwaltungRepository.kostenSpeichern({ kategorie: "frei", kategorieFrei: "Prüfung",
       bezeichnung: "P-Bank-Kosten", betrag: 42, datum: "2026-09-01" });
-    await verwaltungRepository.schulungLoeschen(s.id);
-    await verwaltungRepository.kostenLoeschen(k.id);
+    await verwaltungRepository.schulungLoeschen(s.id, { grund: "Banc: geprüfte Löschung" });
+    await verwaltungRepository.kostenLoeschen(k.id, { grund: "Banc: geprüfte Löschung" });
     const log = await verlaufListe("verwaltung");
     for (const aktion of ["schulung_angelegt", "kosten_erfasst", "schulung_geloescht", "kosten_geloescht"])
       formGeprueft(log.find((e) => e.aktion === aktion), { domaene: "verwaltung", aktion });
@@ -92,7 +92,7 @@ describe("n°158 · UNIT — un acte durable écrit son entrée", () => {
 
   it("③ aucune action n'est écrite DEUX fois (la seconde moitié de la clause)", async () => {
     const a = await materialRepository.inventarSpeichern({ name: "P-Bank-Doppel", kategorie: "sonstiges", bestand: 1 });
-    await materialRepository.inventarLoeschen(a.id);
+    await materialRepository.inventarLoeschen(a.id, "Artikel wird nicht mehr geführt");
     const log = await verlaufListe("material");
     for (const aktion of ["artikel_angelegt", "artikel_geloescht"])
       expect(log.filter((e) => e.aktion === aktion && e.ref === a.id).length, `${aktion} écrite deux fois`).toBe(1);

@@ -32,7 +32,7 @@ describe("transversal-frontieres-2 · R18 ↔ R07 (verwaltung.mitarbeiterEntfern
     const v = await sonstigeAntraegeRepository.antragStellen({
       mitarbeiterId: ANNA, name: "Anna T2", typ: "vorschuss", betrag: 50, grund: "x" });
 
-    const r = await verwaltungRepository.mitarbeiterEntfernt(ANNA, "Vera T2");
+    const r = await verwaltungRepository.mitarbeiterEntfernt(ANNA, "Vera T2", null, "Banc: Austritt");
     expect(r.sonstige).toBe(1);
 
     const A = (await sonstigeAntraegeRepository.uebersicht()).antraege;
@@ -46,7 +46,7 @@ describe("transversal-frontieres-2 · R18 ↔ R07 (verwaltung.mitarbeiterEntfern
       mitarbeiterId: ANNA, name: "Anna T2", typ: "tausch",
       zielMitarbeiterId: BODO, grund: "Arzttermin", schichtRef: { weekTag: "x", block: 0, tag: 2, label: "Mi" } });
 
-    const r = await verwaltungRepository.mitarbeiterEntfernt(BODO, "Vera T2");
+    const r = await verwaltungRepository.mitarbeiterEntfernt(BODO, "Vera T2", null, "Banc: Austritt");
     expect(r.sonstige).toBe(1);
 
     const A = (await sonstigeAntraegeRepository.uebersicht()).antraege;
@@ -57,14 +57,14 @@ describe("transversal-frontieres-2 · R18 ↔ R07 (verwaltung.mitarbeiterEntfern
 
   it("UN VOISIN INJOIGNABLE NE FAIT PAS ÉCHOUER LE RETRAIT (best-effort, comme state:qualis)", async () => {
     // Rien à faire tomber : la porte doit rendre sonstige=0 sans lever.
-    await expect(verwaltungRepository.mitarbeiterEntfernt("p-t2-personne", "Vera T2"))
+    await expect(verwaltungRepository.mitarbeiterEntfernt("p-t2-personne", "Vera T2", null, "Banc: Austritt"))
       .resolves.toMatchObject({ sonstige: 0 });
   });
 
   it("LA TRACE (n158) : le retrait via verwaltung produit bien la ligne antraege_entfallen au journal du module antraege, pas seulement chez verwaltung", async () => {
     await sonstigeAntraegeRepository.antragStellen({
       mitarbeiterId: ANNA, name: "Anna T2", typ: "vorschuss", betrag: 12, grund: "y" });
-    await verwaltungRepository.mitarbeiterEntfernt(ANNA, "Vera T2");
+    await verwaltungRepository.mitarbeiterEntfernt(ANNA, "Vera T2", null, "Banc: Austritt");
     const spurenAntraege = (await verlaufListe("antraege")).filter((e) => e.aktion === "antrag_entfallen");
     expect(spurenAntraege.length).toBeGreaterThanOrEqual(1);
     expect(spurenAntraege[0].grund).toBe(ENTFALLEN_MITARBEITER_WEG);

@@ -67,7 +67,7 @@ const tausch = () => sonstigeAntraegeRepository.antragStellen({
 describe("PORTE — un Antrag supprimé n'est plus détruit : il va au Papierkorb", () => {
   it("il sort des listes, il garde SON MONTANT, et il revient tel quel", async () => {
     const a = await vorschuss();
-    await sonstigeAntraegeRepository.antragLoeschen(a.id);
+    await sonstigeAntraegeRepository.antragLoeschen(a.id, "Antrag hat sich erledigt");
 
     const nach = await liste();
     expect(nach.antraege.find((x) => x.id === a.id),
@@ -88,7 +88,7 @@ describe("PORTE — un Antrag supprimé n'est plus détruit : il va au Papierkor
 
   it("SANS DROIT, SANS MOTIF, DEUX FOIS — les trois refus", async () => {
     const a = await vorschuss();
-    await sonstigeAntraegeRepository.antragLoeschen(a.id);
+    await sonstigeAntraegeRepository.antragLoeschen(a.id, "Antrag hat sich erledigt");
 
     await expect(sonstigeAntraegeRepository.antragWiederherstellen({
       id: a.id, grund: "x", akteur: "X", rolle: "mitarbeiter" }))
@@ -107,7 +107,7 @@ describe("PORTE — un Antrag supprimé n'est plus détruit : il va au Papierkor
 
   it("VERLAUF et CLOCHE — la demande revit, le demandeur l'apprend", async () => {
     const a = await vorschuss();
-    await sonstigeAntraegeRepository.antragLoeschen(a.id);
+    await sonstigeAntraegeRepository.antragLoeschen(a.id, "Antrag hat sich erledigt");
     await sonstigeAntraegeRepository.antragWiederherstellen({
       id: a.id, grund: MOTIF, akteur: "Frau Josan", rolle: "master" });
 
@@ -120,7 +120,7 @@ describe("PORTE — un Antrag supprimé n'est plus détruit : il va au Papierkor
 
   it("la cascade du storno ne va PAS chercher une pièce à la corbeille", async () => {
     const t = await tausch();
-    await sonstigeAntraegeRepository.antragLoeschen(t.id);
+    await sonstigeAntraegeRepository.antragLoeschen(t.id, "Antrag hat sich erledigt");
     const getroffen = await sonstigeAntraegeRepository.schichtStorniert({
       tag: "2026-W36", schichtKey: "3_2", akteur: "Dispo", grund: null });
     expect(getroffen, "une pièce supprimée n'est plus une demande ouverte à fermer")

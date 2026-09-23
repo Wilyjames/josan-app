@@ -180,7 +180,7 @@ describe("Kraftstoff — Zuordnung du Tankbeleg à un ou plusieurs chantiers", (
     await lnManagementRepository.tankbelegZuordnen({
       belegId: beleg.id, baustelleKey: "20.07-26.07|0", baustelle: "Speyer Bf", akteur: MANAGER,
     });
-    await lnManagementRepository.tankbelegAufheben({ belegId: beleg.id, akteur: MANAGER, baustelle: "Speyer Bf" });
+    await lnManagementRepository.tankbelegAufheben({ belegId: beleg.id, akteur: MANAGER, baustelle: "Speyer Bf", grund: "Banc: Zuordnung aufgehoben" });
     const z = await lnManagementRepository.tankbelegZuordnungList();
     expect(z[beleg.id]).toBeUndefined();
   });

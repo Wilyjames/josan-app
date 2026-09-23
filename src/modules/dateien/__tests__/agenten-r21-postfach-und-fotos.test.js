@@ -238,7 +238,7 @@ describe("R21 · state:baustellenfotos — retrait, repetition, trace", () => {
     await dateienRepository.fotoHinzufuegen(KEY, {
       fileId: "foto-1", name: "Gleisbereich (vorher)", von: "Daniel Hebinger", ts: "2027-02-15T07:30:00Z",
     });
-    await dateienRepository.fotoLoeschen(KEY, "foto-foto-1", "Teddy Noumsi");
+    await dateienRepository.fotoLoeschen(KEY, "foto-foto-1", "Teddy Noumsi", "", "Falsch einsortiert");
     expect((await dateienRepository.fotosList())[KEY], "la photo est bien partie").toEqual([]);
     const log = await sGet(EVENTLOG_KEY, []);
     const e = log.find((x) => x && x.aktion === "foto_geloescht");

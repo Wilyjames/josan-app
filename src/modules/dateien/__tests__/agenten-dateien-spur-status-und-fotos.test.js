@@ -149,7 +149,7 @@ describe("DATEIEN · le dépôt d'une photo de chantier laisse un témoin", () =
     await dateienRepository.fotoHinzufuegen(KASTEN, {
       fileId: "f-1", name: "Materiallieferung", von: "Daniel Hebinger",
     });
-    await dateienRepository.fotoLoeschen(KASTEN, "foto-f-1", "Anna Weber");
+    await dateienRepository.fotoLoeschen(KASTEN, "foto-f-1", "Anna Weber", "", "Falsches Foto");
     const v = await spuren();
     expect(v.map((e) => e.aktion)).toEqual(["foto_geloescht", "foto_hinzugefuegt"]);
     expect(v[0].akteur).toBe("Anna Weber");

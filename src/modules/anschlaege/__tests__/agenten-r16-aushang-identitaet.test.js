@@ -189,7 +189,7 @@ describe("R16 A10 · la suppression d'un Aushang et ses signatures (regle)", () 
     const r = await anschlaegeRepository.erstellen({ titel: "PSA-Pflicht", text: "ab Montag" });
     const id = r.anschlag.id;
     await anschlaegeRepository.alsGelesen({ id, leserId: "p-daniel", wann: "2026-09-01T07:00:00.000Z" });
-    await anschlaegeRepository.loeschen({ id });
+    await anschlaegeRepository.loeschen({ id, grund: "Aushang ist veraltet" });
     const lesungen = await sGet(LESUNGEN_KEY, {});
     expect(lesungen[id]).toBeDefined();
   });
@@ -198,7 +198,7 @@ describe("R16 A10 · la suppression d'un Aushang et ses signatures (regle)", () 
     const r = await anschlaegeRepository.erstellen({ titel: "PSA-Pflicht", text: "ab Montag" });
     const id = r.anschlag.id;
     await anschlaegeRepository.alsGelesen({ id, leserId: "p-daniel", wann: "2026-09-01T07:00:00.000Z" });
-    await anschlaegeRepository.loeschen({ id });
+    await anschlaegeRepository.loeschen({ id, grund: "Aushang ist veraltet" });
     const lesungen = await sGet(LESUNGEN_KEY, {});
     expect(lesungen[id] && lesungen[id]["p-daniel"]).toBe("2026-09-01T07:00:00.000Z");
     // et l'annonce, elle, a bien quitte le Brett
@@ -210,7 +210,7 @@ describe("R16 A10 · la suppression d'un Aushang et ses signatures (regle)", () 
     const r = await anschlaegeRepository.erstellen({ titel: "PSA-Pflicht", text: "ab Montag" });
     const id = r.anschlag.id;
     await anschlaegeRepository.alsGelesen({ id, leserId: "p-daniel", wann: "2026-09-01T07:00:00.000Z" });
-    await anschlaegeRepository.loeschen({ id, von: "Miriam", vonRolle: "dispo" });
+    await anschlaegeRepository.loeschen({ id, von: "Miriam", vonRolle: "dispo", grund: "Aushang ist veraltet" });
 
     const log = await sGet(EVENTLOG_KEY, []);
     const ev = log.filter((e) => e.domaene === "anschlaege" && e.aktion === "geloescht").pop();

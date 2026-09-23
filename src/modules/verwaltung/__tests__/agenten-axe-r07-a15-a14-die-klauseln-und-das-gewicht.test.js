@@ -57,7 +57,7 @@ describe("R07 · A15 — les clauses, VERBATIM puis jouees", () => {
     expect(WORTLAUT).toContain("les dokumentypen  register je funktion doit etre freiprogrammiertbar et surtout on doit pouvoir ajouter ou loschen");
     const t = await verwaltungRepository.dokumentTypSpeichern({ name: "P-A15-Frei", kategorie: "schein" });
     await verwaltungRepository.dokumentTypSpeichern({ ...t, name: "P-A15-Frei-modifie" });      // modifier
-    expect(await verwaltungRepository.dokumentTypLoeschen(t.id, "P-Verwaltung")).toBe(true);    // löschen
+    expect(await verwaltungRepository.dokumentTypLoeschen(t.id, "P-Verwaltung", "Banc: geprüfte Löschung")).toBe(true);    // löschen
     // « pro mitarbeiter un unterlagenkasten. ou tout es rangé documenter avec le ablaufdatum »
     expect(WORTLAUT).toContain("il doit avoir pro mitarbeiter un unterlagenkasten");
     const t2 = await verwaltungRepository.dokumentTypSpeichern({ name: "P-A15-Kasten", kategorie: "schein" });
@@ -94,7 +94,7 @@ describe("R07 · A15 — les clauses, VERBATIM puis jouees", () => {
     const d = await verwaltungRepository.dokumentSpeichern({
       mitarbeiterId: "P-A15-ma", typId: t.id, ablaufAm: "2027-04-04", fname: "P-A15.pdf", notiz: "P-A15 note" });
     await verwaltungRepository.medizinischOeffnen({ dokumentId: d.id, akteur: "P-Verwaltung" });
-    await verwaltungRepository.dokumentLoeschen(d.id);
+    await verwaltungRepository.dokumentLoeschen(d.id, { grund: "Banc: geprüfte Löschung" });
     const u = await verwaltungRepository.uebersicht();
     expect(u.maDokumente[0].deletedAt, "loeschbar : oui").toBeTruthy();
     expect(u.medizinischZugriffe, "« accès toujours loggé » : le journal survit a la suppression").toHaveLength(1);

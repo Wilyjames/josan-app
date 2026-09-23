@@ -256,7 +256,7 @@ describe("R11 · A10 — orphelins et cascades", () => {
     expect(portee.offeneRueckgaben, "un controle jamais tranche part avec le reste").toBe(1);
 
     // Et la cascade AGIT comme annoncee : aucun orphelin ne survit.
-    await materialRepository.inventarLoeschen(ID);
+    await materialRepository.inventarLoeschen(ID, "Artikel wird nicht mehr geführt");
     expect(state().inventar).toEqual([]);
     expect(state().bewegungen).toEqual([]);
     expect(state().rueckgaben).toEqual([]);

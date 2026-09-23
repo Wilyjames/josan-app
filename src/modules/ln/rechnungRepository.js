@@ -15,10 +15,12 @@
 //  Mode DÉMO : backend 'kv' en mémoire — le banc de recette exerce ce code réel.
 // ============================================================
 import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
+import { torWache } from "../../lib/torwache.js";
 import { clean, euro } from "../../lib/format.js";
 import { queryClient } from "../../data/queryClient.js";
 import { logEreignis } from "./managementRepository.js";
 import { notificationsRepository } from "../notifications/repository.js";
+import { abschlussRepository } from "../abschluss/repository.js";
 
 export const RECHNUNG_ZUORDNUNG_KEY = "state:rechnungzuordnung";
 export const RECHNUNG_QK = ["ln", "rechnungzuordnung"];
@@ -68,6 +70,21 @@ async function meldeZuordnung({ key, nr, betrag, baustelle, akteur }) {
   }
 }
 
+/** 17.09.2026 (Gate Sweep ④) — LE VERROU DU MOIS, ici aussi. Une Zuordnung
+ *  de facture porte un MONTANT : elle entre dans les chiffres du chantier, et
+ *  un mois clos les a déjà comptés. On pose donc la même question que partout
+ *  ailleurs (`abschlussRepository.istGeschlossen`), sur le Leistungszeitraum
+ *  quand il est nommé — sans zeitraum, il n'y a pas de mois à juger, et une
+ *  absence de donnée n'est jamais une preuve de faute. */
+async function rechnungMonatVerriegelt(datum) {
+  const m = String(datum || "").slice(0, 7);
+  if (!/^\d{4}-\d{2}$/.test(m)) return null;
+  let zu = false;
+  try { zu = !!(await abschlussRepository.istGeschlossen(m)); }
+  catch { return null; }
+  return zu ? `Monat ${m} ist geschlossen — die Rechnungs-Zuordnung lässt sich nicht mehr ändern. Erst den Monatsabschluss öffnen.` : null;
+}
+
 function invalidate() {
   try { queryClient.invalidateQueries({ queryKey: RECHNUNG_QK }); } catch { /* hors React */ }
 }
@@ -84,6 +101,14 @@ const _rechnungRepositoryRoh = {
    *  (= akteur, champ historique du sidecar). */
   async bestaetigen({ key, nr, betrag, akteur, baustelle, manuell = false, zrVon = null, zrBis = null }) {
     const z = await sGet(RECHNUNG_ZUORDNUNG_KEY, {});
+    const zuBest = await rechnungMonatVerriegelt(zrVon);
+    if (zuBest) throw new Error(zuBest);
+    // 17.09.2026 (Gate Sweep ⑦) — la même facture, sur le même Kasten, pour le
+    // même montant : rien à réécrire, et pas une seconde cloche à la
+    // Geschäftsführung ni au Projektmanager pour un seul geste.
+    const altBest = (z || {})[key];
+    if (altBest && altBest.bestaetigt && String(altBest.nr || "") === String(nr || "")
+      && String(altBest.betrag) === String(betrag)) return { zuordnung: z, rec: altBest };
     const rec = {
       nr: nr || "", betrag: betrag == null ? null : betrag,
       bestaetigt: true, manuell: !!manuell,
@@ -108,9 +133,19 @@ const _rechnungRepositoryRoh = {
    *  jour tombe dans [von,bis]. Le hook pose rechnr + RE sur chaque Baustelle
    *  (updateWeek) ; ici on écrit l'audit de chaque Zuordnung + UN Verlauf
    *  récapitulatif. Miroir KV du RPC rechnung_zeitraum_zuordnen. */
+  /** @rueckweg aufheben — une facture rattachée se détache. */
   async zeitraumZuordnen({ keys = [], nr, betrag, von, bis, akteur, baustellen = [], anr = null }) {
     if (!nr || !keys.length) return { zuordnung: await sGet(RECHNUNG_ZUORDNUNG_KEY, {}) };
     const z = await sGet(RECHNUNG_ZUORDNUNG_KEY, {});
+    const zuZeitraum = await rechnungMonatVerriegelt(von);
+    if (zuZeitraum) throw new Error(zuZeitraum);
+    // 17.09.2026 (Gate Sweep ⑦) — le lot est déjà posé, à l'identique : on ne
+    // réécrit pas et on ne renvoie pas la cloche du lot.
+    const alleDa = keys.every((k) => {
+      const a = (z || {})[k];
+      return a && a.bestaetigt && String(a.nr || "") === String(nr || "");
+    });
+    if (alleDa) return { zuordnung: z };
     const neu = { ...(z || {}) };
     const ts = new Date().toISOString();
     const perAnr = !!clean(anr);
@@ -138,19 +173,39 @@ const _rechnungRepositoryRoh = {
    *  pouvoir refuser »). N'attribue RIEN (ni rechnr ni RE) : marque le Vorschlag
    *  `abgelehnt` avec sa trace (abgelehnt_am/von) + un event_log. Le Vorschlag
    *  refusé peut être ré-attribué manuellement ou re-proposé plus tard. */
-  async ablehnen({ key, nr, betrag, akteur, baustelle }) {
+  async ablehnen({ key, nr, betrag, akteur, baustelle, grund = "" }) {
+    // 17.09.2026 (Gate Sweep ⑤) — REFUSER UNE PROPOSITION SE MOTIVE. C'est la
+    // règle de la maison depuis le 09.08 (« un refus exige son motif ») : la
+    // proposition refusée reste visible, et celui qui la reprendra doit lire
+    // POURQUOI elle a été écartée, pas seulement QU'ELLE l'a été.
+    if (!clean(grund)) throw new Error("Grund ist Pflicht");
+    // 17.09.2026 (Gate Sweep ④) — le mois se lit dans la clé du Kasten
+    // (`01.09-07.09.26|2` : le lundi de la semaine). Un mois clos ne se rejuge
+    // pas, dans un sens comme dans l'autre.
+    const wo = /^(\d{2})\.(\d{2})-\d{2}\.\d{2}\.(\d{2})/.exec(String(key || ""));
+    const zuAb = wo ? await rechnungMonatVerriegelt(`20${wo[3]}-${wo[2]}-01`) : null;
+    if (zuAb) throw new Error(zuAb);
     const z = await sGet(RECHNUNG_ZUORDNUNG_KEY, {});
+    // 17.09.2026 (Gate Sweep ⑦) — déjà refusée : on ne repose ni la trace ni
+    // la cloche.
+    const altAb = (z || {})[key];
+    if (altAb && altAb.abgelehnt) return { zuordnung: z, rec: altAb };
     const ts = new Date().toISOString();
     const rec = {
       nr: nr || "", betrag: betrag == null ? null : betrag,
-      bestaetigt: false, abgelehnt: true,
+      bestaetigt: false, abgelehnt: true, abgelehnt_grund: clean(grund),
       abgelehnt_von: akteur || "LN-Management", abgelehnt_am: ts,
       von: akteur || "LN-Management", ts,
     };
     const neu = { ...(z || {}), [key]: rec };
     await sSet(RECHNUNG_ZUORDNUNG_KEY, neu);
     await logEreignis({ aktion: "rechnung_vorschlag_abgelehnt", akteur, ref: key,
-      details: { baustelle, nr, betrag } });
+      grund: clean(grund), details: { baustelle, nr, betrag } });
+    // PAS DE CLOCHE ICI, ET C'EST MESURÉ : S16 ⑧ le dit mot pour mot — « le
+    // refus d'un Vorschlag ne sonne PAS, rien n'a été attribué ». La cloche de
+    // ce module annonce qu'une facture s'est POSÉE sur un chantier ; écarter
+    // une proposition de la machine ne change le chiffre de personne. Ce qui
+    // manquait n'était pas un lecteur, c'était le MOTIF — il est là.
     invalidate();
     return { zuordnung: neu, rec };
   },
@@ -160,6 +215,8 @@ const _rechnungRepositoryRoh = {
    *  a aucun). Le hook n'a rien à écrire côté semaine. */
   async vorschlagWiederherstellen({ key, akteur, baustelle }) {
     const z = await sGet(RECHNUNG_ZUORDNUNG_KEY, {});
+    // 17.09.2026 (Gate Sweep ⑦) — rien à rétablir deux fois.
+    if (!(z || {})[key]) return { zuordnung: z || {} };
     const neu = { ...(z || {}) };
     delete neu[key];
     await sSet(RECHNUNG_ZUORDNUNG_KEY, neu);
@@ -170,12 +227,21 @@ const _rechnungRepositoryRoh = {
   },
 
   /** Annulation d'une Zuordnung (le hook retire rechnr + RE en parallèle). */
-  async aufheben({ key, akteur, baustelle }) {
+  async aufheben({ key, akteur, baustelle, grund = "" }) {
+    // 17.09.2026 (Gate Sweep ⑤) — DÉTACHER UNE FACTURE SE MOTIVE : la Statistik
+    // cesse de compter cet argent sur ce chantier, et le journal doit dire
+    // pourquoi. Les trois appelants de la maison le passent (le
+    // Baustellen-Postfach le demande à l'écran, la Statistik nomme le geste
+    // qui l'a déclenché).
+    if (!clean(grund)) throw new Error("Grund ist Pflicht");
     const z = await sGet(RECHNUNG_ZUORDNUNG_KEY, {});
+    // 17.09.2026 (Gate Sweep ⑦) — rien à détacher deux fois.
+    if (!(z || {})[key]) return { zuordnung: z || {} };
     const neu = { ...(z || {}) };
     delete neu[key];
     await sSet(RECHNUNG_ZUORDNUNG_KEY, neu);
-    await logEreignis({ aktion: "rechnung_zuordnung_aufgehoben", akteur, ref: key, details: { baustelle } });
+    await logEreignis({ aktion: "rechnung_zuordnung_aufgehoben", akteur, ref: key,
+      grund: clean(grund), details: { baustelle } });
     invalidate();
     return { zuordnung: neu };
   },
@@ -184,4 +250,11 @@ const _rechnungRepositoryRoh = {
 // ne se chevauchent plus — la seconde relit ce que la première a écrit.
 // Sans cette file, cinq enregistrements lancés ensemble n'en laissaient
 // qu'un. Les lectures pures restent hors file (elles ne perdent rien).
-export const rechnungRepository = seriellesRepository(RECHNUNG_ZUORDNUNG_KEY, _rechnungRepositoryRoh);
+export const rechnungRepository = seriellesRepository(RECHNUNG_ZUORDNUNG_KEY, _rechnungRepositoryRoh, {
+  // 17.09.2026 — domaine `ln` ; les deux portes jouees depuis le
+  // Baustellen-Postfach prennent `dateien` (DARF_RECH y nomme le Teamleiter).
+  wache: torWache("ln", {
+    je: { zeitraumZuordnen: "dateien", aufheben: "dateien" },
+    ohneWache: ["list"],
+  }),
+});

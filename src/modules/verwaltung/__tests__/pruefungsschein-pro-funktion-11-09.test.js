@@ -216,7 +216,7 @@ describe("KETTE · du catalogue semé jusqu'à la porte de planification", () =>
     let u = await verwaltungRepository.uebersicht();
     const hibName = pruefungsscheinName(FUNKTIONS_KATALOG.find((f) => f.code === "375"));
     const hib = u.dokumentTypen.find((t) => t.name === hibName);
-    await verwaltungRepository.dokumentTypLoeschen(hib.id, "Verwaltung", "Wir haben keine Hilfsbediener");
+    await verwaltungRepository.dokumentTypLoeschen(hib.id, "Verwaltung", "Wir haben keine Hilfsbediener", "Banc: geprüfte Löschung");
     const psy = u.dokumentTypen.find((t) => t.name === "Psychologische Untersuchung");
     await verwaltungRepository.dokumentTypSpeichern({ ...psy, name: "Psychologischer Eignungstest" });
 

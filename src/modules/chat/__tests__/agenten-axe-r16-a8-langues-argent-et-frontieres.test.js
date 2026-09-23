@@ -152,7 +152,7 @@ describe("R16 · A15 — les charnieres du Wortlaut, relues a la source et jouee
   it("CLAUSE ① jouee — l'envoi et le retrait nomment QUI a fait QUOI, et QUAND", async () => {
     await chatRepository.senden("konv-w12", { text: "Kran 06:00", vonId: "ma-d", vonName: "Daniel Hebinger" });
     const r = await anschlaegeRepository.erstellen({ titel: "PSA", text: "Helm", von: "Sabine Wagner" });
-    await anschlaegeRepository.loeschen({ id: r.anschlag.id, von: "Sabine Wagner", vonRolle: "master" });
+    await anschlaegeRepository.loeschen({ id: r.anschlag.id, von: "Sabine Wagner", vonRolle: "master", grund: "Aushang ist veraltet" });
     const chat = ((await verlaufListe("chat")) || []).find((x) => x.aktion === "nachricht_gesendet");
     const brett = ((await verlaufListe("anschlaege")) || []).find((x) => x.aktion === "geloescht");
     expect(chat.akteur).toBe("Daniel Hebinger");

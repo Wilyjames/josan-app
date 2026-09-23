@@ -103,7 +103,7 @@ describe("R04 ③a · SAIN — aucune porte n'ecrit un Uebertrag sans son annee"
     await verwaltungRepository.urlaubSpeichern("P-SAIN-A3", { anspruch: 24, uebertrag: 6, jahr: 2026 });
     await verwaltungRepository.urlaubVerbuchen({ maId: "P-SAIN-A3", antragId: "a1",
       von: "2026-08-10", bis: "2026-08-12", akteur: "Chefin" });
-    await verwaltungRepository.urlaubStornieren({ maId: "P-SAIN-A3", antragId: "a1", akteur: "Chefin" });
+    await verwaltungRepository.urlaubStornieren({ maId: "P-SAIN-A3", antragId: "a1", akteur: "Chefin", grund: "Banc: geprüfte Löschung" });
     const k = await kontoImLager("P-SAIN-A3");
     expect(+k.uebertrag).toBe(6);
     expect(+k.jahr, "le storno rend les jours, il ne retire pas l'annee").toBe(2026);
@@ -128,7 +128,7 @@ describe("R04 ③a · SAIN — aucune porte n'ecrit un Uebertrag sans son annee"
     await verwaltungRepository.urlaubSpeichern("B1", { anspruch: 24, uebertrag: 5 });
     await verwaltungRepository.urlaubVerbuchen({ maId: "B2", antragId: "a", von: "2026-08-10", bis: "2026-08-11" });
     await verwaltungRepository.urlaubSpeichern("B3", { anspruch: 30, uebertrag: 9, jahr: 2026 });
-    await verwaltungRepository.urlaubStornieren({ maId: "B2", antragId: "a" });
+    await verwaltungRepository.urlaubStornieren({ maId: "B2", antragId: "a", grund: "Banc: geprüfte Löschung" });
     await verwaltungRepository.urlaubJahrUebernehmen("B3", 2027);
     const alle = (await verwaltungRepository.uebersicht()).urlaubKonto || {};
     const nackt = Object.entries(alle)
@@ -188,7 +188,7 @@ describe("R04 ④ · DEFAUT REPARE — la file de l'Einsatzleitung n'a plus d'or
       von: "2026-08-10", bis: "2026-08-12", akteur: "Chefin" });
     await verwaltungRepository.einsatzFreigabeAnfordern({ antragId: "an-1", maId: "P-R04-N",
       maName: "Anna", von: "2026-08-10", bis: "2026-08-12", schichten: [{ id: "s1" }] });
-    await verwaltungRepository.urlaubStornieren({ maId: "P-R04-N", antragId: "an-1", akteur: "Chefin" });
+    await verwaltungRepository.urlaubStornieren({ maId: "P-R04-N", antragId: "an-1", akteur: "Chefin", grund: "Banc: geprüfte Löschung" });
     const f = (await verwaltungRepository.einsatzFreigaben()).find((x) => x.antragId === "an-1");
     expect(f, "n158 : elle ne DISPARAIT pas de l'histoire").toBeTruthy();
     expect(f.status).toBe("hinfaellig");
@@ -211,7 +211,7 @@ describe("R04 ④ · DEFAUT REPARE — la file de l'Einsatzleitung n'a plus d'or
     // Le conge est annule. AVANT la reparation, `urlaubStornieren` sortait sur
     // `if (!eintrag) return` et la demande restait « offen » pour toujours :
     // l'Einsatzleitung devait trancher sur un conge qui n'existe plus.
-    await verwaltungRepository.urlaubStornieren({ maId: "P-R04-WE", antragId: "we-1", akteur: "Chefin" });
+    await verwaltungRepository.urlaubStornieren({ maId: "P-R04-WE", antragId: "we-1", akteur: "Chefin", grund: "Banc: geprüfte Löschung" });
     const f = (await verwaltungRepository.einsatzFreigaben()).find((x) => x.antragId === "we-1");
     expect(f.status, "la demande est retiree de la file").toBe("hinfaellig");
     expect(f.grund).toBe("Urlaub storniert — keine Freigabe mehr nötig");
@@ -227,7 +227,7 @@ describe("R04 ④ · DEFAUT REPARE — la file de l'Einsatzleitung n'a plus d'or
     // cet etat : aucune entree au registre, une demande dans la file.
     await verwaltungRepository.einsatzFreigabeAnfordern({ antragId: "off-1", maId: "P-R04-OFF",
       maName: "Cem", von: "2026-09-07", bis: "2026-09-11", schichten: [{ id: "s1" }, { id: "s2" }] });
-    const r = await verwaltungRepository.urlaubStornieren({ maId: "P-R04-OFF", antragId: "off-1", akteur: "Verwaltung" });
+    const r = await verwaltungRepository.urlaubStornieren({ maId: "P-R04-OFF", antragId: "off-1", akteur: "Verwaltung", grund: "Banc: geprüfte Löschung" });
     expect(r.tage, "il n'y avait rien a rendre").toBe(0);
     const f = (await verwaltungRepository.einsatzFreigaben()).find((x) => x.antragId === "off-1");
     expect(f.status).toBe("hinfaellig");
@@ -236,7 +236,7 @@ describe("R04 ④ · DEFAUT REPARE — la file de l'Einsatzleitung n'a plus d'or
   it("n158 — la sortie de file ECRIT sa ligne au Verlauf, meme sans un seul jour rendu", async () => {
     await verwaltungRepository.einsatzFreigabeAnfordern({ antragId: "spur-1", maId: "P-R04-SPUR2",
       maName: "Dana", von: "2026-08-15", bis: "2026-08-16", schichten: [{ id: "s1" }] });
-    await verwaltungRepository.urlaubStornieren({ maId: "P-R04-SPUR2", antragId: "spur-1", akteur: "Chefin" });
+    await verwaltungRepository.urlaubStornieren({ maId: "P-R04-SPUR2", antragId: "spur-1", akteur: "Chefin", grund: "Banc: geprüfte Löschung" });
     const spuren = await spurenFuer("spur-1");
     const ligne = spuren.find((e) => e.aktion === "urlaub_storniert");
     expect(ligne, "aucune decision sans trace").toBeTruthy();
@@ -248,7 +248,7 @@ describe("R04 ④ · DEFAUT REPARE — la file de l'Einsatzleitung n'a plus d'or
       maName: "Eda", von: "2026-08-15", bis: "2026-08-16", schichten: [{ id: "s1" }] });
     await verwaltungRepository.einsatzFreigabeEntscheiden({ antragId: "ent-1",
       status: "freigegeben", grund: "Ersatz gefunden", akteur: "Einsatzleitung" });
-    await verwaltungRepository.urlaubStornieren({ maId: "P-R04-ENT", antragId: "ent-1", akteur: "Chefin" });
+    await verwaltungRepository.urlaubStornieren({ maId: "P-R04-ENT", antragId: "ent-1", akteur: "Chefin", grund: "Banc: geprüfte Löschung" });
     const f = (await verwaltungRepository.einsatzFreigaben()).find((x) => x.antragId === "ent-1");
     expect(f.status, "ce qui a ete decide reste decide").toBe("freigegeben");
     expect(f.entschiedenVon).toBe("Einsatzleitung");

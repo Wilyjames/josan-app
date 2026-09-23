@@ -55,7 +55,7 @@ const delegierte = () => koordinationRepository.todoSpeichern({
 describe("RENVOI #13 · la suppression previent celui qui avait delegue", () => {
   it("l'avis part au `zugewiesenVon`, avec le titre, l'Abteilung, l'auteur et la Frist perdue", async () => {
     const t = await delegierte();
-    await koordinationRepository.todoLoeschen(t.id);
+    await koordinationRepository.todoLoeschen(t.id, "Aufgabe erledigt sich anders");
 
     const liste = await glockeDispo(TL);
     const n = liste.find((x) => x.typ === "aufgabe_geloescht");
@@ -70,7 +70,7 @@ describe("RENVOI #13 · la suppression previent celui qui avait delegue", () => 
 
   it("elle NOMME la personne de la session, jamais le porteur ni un role", async () => {
     const t = await delegierte();
-    await koordinationRepository.todoLoeschen(t.id);
+    await koordinationRepository.todoLoeschen(t.id, "Aufgabe erledigt sich anders");
     const n = (await glockeDispo(TL)).find((x) => x.typ === "aufgabe_geloescht");
     expect(n.text, "l'auteur de la suppression n'est pas nomme").toContain("Wilfrid Nya");
     expect(n.text, "on fait signer celui qui SUBIT la suppression").not.toContain("Anna Weber");
@@ -80,7 +80,7 @@ describe("RENVOI #13 · la suppression previent celui qui avait delegue", () => 
     const t = await koordinationRepository.todoSpeichern({
       besitzerRolle: "material", titel: "Regal aufraeumen", quelle: "selbst",
     });
-    await koordinationRepository.todoLoeschen(t.id);
+    await koordinationRepository.todoLoeschen(t.id, "Aufgabe erledigt sich anders");
     const alle = await glockeDispo("material");
     expect(alle.filter((x) => x.typ === "aufgabe_geloescht"),
       "une cloche pour une delegation qui n'existait pas").toHaveLength(0);
@@ -88,14 +88,14 @@ describe("RENVOI #13 · la suppression previent celui qui avait delegue", () => 
 
   it("le porteur ne recoit pas l'avis : il vient de la supprimer", async () => {
     const t = await delegierte();
-    await koordinationRepository.todoLoeschen(t.id);
+    await koordinationRepository.todoLoeschen(t.id, "Aufgabe erledigt sich anders");
     const chezDenPorteur = (await glockeDispo("material")).filter((x) => x.typ === "aufgabe_geloescht");
     expect(chezDenPorteur, "l'avis est livre en double, au porteur aussi").toHaveLength(0);
   });
 
   it("la cloche ne remplace pas la trace : le Verlauf porte le meme acte, signe de la meme personne", async () => {
     const t = await delegierte();
-    await koordinationRepository.todoLoeschen(t.id);
+    await koordinationRepository.todoLoeschen(t.id, "Aufgabe erledigt sich anders");
     const e = (await verlaufListe("koordination"))
       .find((x) => x.aktion === "aufgabe_geloescht" && x.ref === t.id);
     expect(e, "n°158 : une suppression sans trace n'a pas eu lieu").toBeTruthy();
@@ -112,7 +112,7 @@ describe("RENVOI #13 · la suppression previent celui qui avait delegue", () => 
   });
 
   it("une cible absente ne previent personne et n'ecrit rien — elle refuse", async () => {
-    await expect(koordinationRepository.todoLoeschen("gibt-es-nicht"))
+    await expect(koordinationRepository.todoLoeschen("gibt-es-nicht", "Aufgabe erledigt sich anders"))
       .rejects.toThrow("Aufgabe nicht gefunden");
     expect((await glockeDispo(TL)).filter((x) => x.typ === "aufgabe_geloescht")).toHaveLength(0);
   });

@@ -15,12 +15,14 @@
 //  recette exerce EXACTEMENT le code de prod, seedé par seedeDemoLn().
 // ============================================================
 import { sGet, sSet, DEMO, dualSchreiben, seriellesRepository } from "../../lib/storage.js";
+import { torWache } from "../../lib/torwache.js";
 import { backendFuer } from "../../data/backendFlag.js";
 import { queryClient } from "../../data/queryClient.js";
 import { weekEinsaetze } from "../../lib/woche.js";
 import { isSakraFn } from "../../lib/lohn.js";
 import { slug } from "../../lib/format.js";
 import { demoPreviewDataUrl } from "../../lib/files.js";
+import { abschlussRepository } from "../abschluss/repository.js";
 import { notificationsRepository } from "../notifications/repository.js";
 // 03.09.2026 — banc SPUR (A10) : `entfernen` retirait un Leistungsnachweis
 // déposé sans une ligne au journal universel. Le module n'appelait pas encore
@@ -65,6 +67,19 @@ const kv = {
    *  restent le premier (rétrocompat v1 : tous les anciens lecteurs vivent). */
   async einreichen({ key, fileId, fname, wer, quelle, dateien = null, zeitraum = null, baustelle = "" }) {
     const ln = await sGet(LN_KEY, {});
+    // 17.09.2026 (Gate Sweep ④) — UN MOIS CLOS NE REÇOIT PLUS DE NACHWEIS. Le
+    // mois se lit dans la clé du Kasten (`01.09-07.09.26|2|3` : le lundi de la
+    // semaine). Déposer une preuve après la clôture, c'est proposer de
+    // refacturer un mois dont les chiffres sont arrêtés — et personne ne le
+    // verrait. La date illisible ne refuse jamais : l'absence de donnée n'est
+    // pas une preuve de faute.
+    const wo = /^(\d{2})\.(\d{2})-\d{2}\.\d{2}\.(\d{2})/.exec(String(key || ""));
+    if (wo) {
+      let zu = false;
+      try { zu = !!(await abschlussRepository.istGeschlossen(`20${wo[3]}-${wo[2]}`)); }
+      catch { zu = false; }
+      if (zu) throw new Error(`Monat 20${wo[3]}-${wo[2]} ist geschlossen — kein Leistungsnachweis mehr. Erst den Monatsabschluss öffnen.`);
+    }
     const alt = ln[key] || null;
     const alle = Array.isArray(dateien) && dateien.length
       ? dateien.filter((d) => d && d.fileId).map((d) => ({ fileId: d.fileId, fname: d.fname || "" }))
@@ -271,6 +286,12 @@ const _lnRepositoryRoh = {
   },
 
   async entfernen(args) {
+    // 17.09.2026 (Gate Sweep ⑤) — RETIRER UN NACHWEIS DÉPOSÉ, C'EST RETIRER LA
+    // PREUVE D'UNE JOURNÉE DE TRAVAIL (n°129) : le geste dit pourquoi. Le
+    // journal le porte déjà (`ln_entfernt` nomme la clé, l'état d'où il vient
+    // et le fichier) ; il lui manquait la seule chose qu'un lecteur ne peut
+    // pas reconstituer — la raison.
+    if (!String((args && args.grund) || "").trim()) throw new Error("Grund ist Pflicht");
     const res = await kv.entfernen(args);
     if (!res.verweigert && dualSchreiben()) spiegleLnRec(args.key, null);
     return res;
@@ -337,7 +358,9 @@ async function meldeEingereicht(args, vorher) {
 // ne se chevauchent plus — la seconde relit ce que la première a écrit.
 // Sans cette file, cinq enregistrements lancés ensemble n'en laissaient
 // qu'un. Les lectures pures restent hors file (elles ne perdent rien).
-export const lnRepository = seriellesRepository(LN_KEY, _lnRepositoryRoh, { nurLesen: ["list", "uebersicht"] });
+export const lnRepository = seriellesRepository(LN_KEY, _lnRepositoryRoh, { nurLesen: ["list", "uebersicht"],
+  wache: torWache("ln"),
+});
 
 /** Aligne le sidecar v2kv (et le statut v2) sur le rec v1 — fire-and-forget. */
 function spiegleLnRec(key, rec) {

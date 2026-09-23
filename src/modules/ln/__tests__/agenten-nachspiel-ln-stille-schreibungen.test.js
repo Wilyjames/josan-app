@@ -69,7 +69,7 @@ describe("REJEU · ln — le depot et le retrait d'un Leistungsnachweis", () => 
 
   it("③ entfernen : retirer la preuve d'une journee nomme ce qu'elle emportait (n°129)", async () => {
     await lnRepository.einreichen({ key: KEY, fileId: "f-ln-1", wer: "Anna Weber" });
-    await lnRepository.entfernen({ key: KEY });
+    await lnRepository.entfernen({ key: KEY, grund: "Banc: Nachweis zurückgezogen" });
 
     const weg = (await verlaufListe("ln")).find((e) => e.aktion === "ln_entfernt");
     expect(weg, "retirer un LN depose est une suppression : elle se nomme").toBeTruthy();
@@ -86,7 +86,7 @@ describe("REJEU · ln — le depot et le retrait d'un Leistungsnachweis", () => 
     MEM["state:ln"] = { ...ln, [KEY]: { ...ln[KEY], st: "geprueft" } };
     const avant = (await verlaufListe("ln")).length;
 
-    const res = await lnRepository.entfernen({ key: KEY });
+    const res = await lnRepository.entfernen({ key: KEY, grund: "Banc: Nachweis zurückgezogen" });
     expect(res.verweigert, "un LN geprueft ne se retire pas").toBe(true);
     expect((await verlaufListe("ln")).length,
       "un refus n'ecrit pas le magasin : il n'ecrit pas le journal non plus").toBe(avant);

@@ -21,6 +21,7 @@
 //  par un flux LOGGÉ (miroir de dokument_medizinisch_oeffnen, Art. 9 DSGVO).
 // ============================================================
 import { sGet, sSet, DEMO, dualSchreiben, seriellesRepository } from "../../lib/storage.js";
+import { torWache } from "../../lib/torwache.js";
 import { queryClient } from "../../data/queryClient.js";
 import { herkunftFelder } from "../../lib/herkunft.js";
 import { isoDay, berlinDatum } from "../../lib/dates.js";
@@ -564,6 +565,11 @@ const kv = {
     const traeger = (S.maDokumente || []).filter((d) => d.typId === id && !d.deletedAt).length;
     if (traeger > 0)
       throw new Error(`Noch ${traeger} Dokument(e) dieses Typs — erst entfernen, dann löschen.`);
+    // 17.09.2026 (Gate Sweep ⑤) — retirer un type de document, c'est LEVER une
+    // règle qui bloque des hommes (n°75) : le journal doit dire pourquoi. Le
+    // motif se demande APRÈS le refus le plus précis : à qui tente de
+    // supprimer un type encore porté, on répond d'abord ce qui l'en empêche.
+    if (!clean(grund)) throw new Error("Grund ist Pflicht");
     // 04.09.2026, ronde ABC — LA CORBEILLE, PAS UN `filter` SEC. Un
     // Dokumenttyp `pflicht` est la RÈGLE qui bloque un homme pour toutes ses
     // fonctions quand son Schein a expiré (n°75) : le supprimer LÈVE ce
@@ -748,6 +754,10 @@ const kv = {
   async dokumentLoeschen(id, { akteur = null, grund = "" } = {}) {
     const S = norm(await sGet(VERWALTUNG_KEY, null));
     const altD = S.maDokumente.find((d) => d.id === id) || null;
+    // 17.09.2026 (Gate Sweep ⑤ / ⑦) — le motif est dû, et un document déjà
+    // archivé ne s'archive pas une seconde fois (ni sa cloche, ni sa ligne).
+    if (!clean(grund)) throw new Error("Grund ist Pflicht");
+    if (altD && altD.deletedAt) return { schon: true, dokument: altD };
     const wer = clean(akteur) || (verlaufAkteur() && verlaufAkteur().name) || null;
     const g = clean(grund);
     const typ = altD ? (S.dokumentTypen || []).find((t) => t.id === altD.typId) || null : null;
@@ -921,11 +931,16 @@ const kv = {
   //  une Ausgabe saisie au nom libre n'a pas d'`empfaengerId` et restait
   //  invisible à la marque (motif complet : material/repository.js, l.1583).
   //  Facultatif : sans nom, chaque branche se comporte comme avant.
-  async mitarbeiterEntfernt(mitarbeiterId, akteur, mitarbeiterName = null) {
+  async mitarbeiterEntfernt(mitarbeiterId, akteur, mitarbeiterName = null, grund = "") {
     // 04.09.2026, ronde 7 — le compte rendu porte une branche de plus (Fuhrpark) ;
     // le rendu « rien à faire » la nomme aussi, sinon il mentirait par omission.
     if (!mitarbeiterId) return { archiviert: 0, nachweise: 0, freigaben: 0, antraege: 0,
       sonstige: 0, fahrzeuge: 0, fahrgemeinschaften: 0, betten: 0, material: 0 };
+    // 17.09.2026 (Gate Sweep ⑤) — CE RETRAIT EMPORTE UN DOSSIER ENTIER :
+    // documents archivés, Nachweise, véhicules rendus, lits libérés. Sa cause
+    // est un fait de la maison (un départ) et elle s'écrit : l'appelant la
+    // nomme, la porte l'exige, et chaque ligne de Verlauf la porte.
+    if (!clean(grund)) throw new Error("Grund ist Pflicht");
     const S = norm(await sGet(VERWALTUNG_KEY, null));
     const jetzt = new Date().toISOString();
     const betroffen = (S.maDokumente || []).filter((d) => d.mitarbeiterId === mitarbeiterId && !d.deletedAt);
@@ -1080,6 +1095,18 @@ const kv = {
     await sSet(PERSONALAKTE_KEY, { ...A, dokumente: { ...A.dokumente, [id]: { ...(A.dokumente[id] || {}), pruefungNotiz } } });
     await sSet(VERWALTUNG_KEY, { ...S,
       maDokumente: S.maDokumente.map((d) => (d.id === id ? { ...ohneSensibles(d), pruefung } : d)) });
+    // 17.09.2026 (Gate Sweep ⑩) — UN DOCUMENT DECLARE « unklar » OU
+    // « ungueltig » EST UN TRAVAIL POUR SON PORTEUR : c'est lui qui doit en
+    // apporter un autre, et lui seul pouvait l'ignorer. La cloche ne dit PAS
+    // le type de document (Art. 9 DSGVO — un Attest nomme dans une cloche que
+    // d'autres relisent recreerait la fuite que le n°403 a fermee) : elle dit
+    // qu'une piece attend, et l'ecran de l'homme montre laquelle.
+    if (status !== "geprueft" && alt.mitarbeiterId)
+      await melde({ an: "ma:" + alt.mitarbeiterId, typ: "dokument_" + status,
+        id: `dok-pruefung:${id}`, prioritaet: "wichtig",
+        titel: status === "ungueltig" ? "Dokument ungültig" : "Dokument unklar",
+        text: `${pruefungNotiz || "Bitte bei der Verwaltung melden."}`,
+        ziel: { view: "konto" } });
     await spure({ aktion: "dokument_" + status, akteur: akteur || null,
       vorher: (alt.pruefung && alt.pruefung.status) || "ungeprueft", nachher: status,
       grund: clean(notiz) || null, ref: { dokumentId: id, typId: alt.typId, mitarbeiterId: alt.mitarbeiterId },
@@ -1480,6 +1507,9 @@ const kv = {
     const S = norm(await sGet(VERWALTUNG_KEY, null));
     const fehler = schulungFehler(s);
     if (fehler) throw new Error(fehler);
+    // 17.09.2026 (Gate Sweep ④) — une Schulung porte son coût (`kosten`) : il
+    // appartient au mois de sa date, et un mois clos ne le reprend plus.
+    await monatsWache(s && (s.von || s.datum));
     const felder = {
       mitarbeiterId: s.mitarbeiterId || null,
       thema: clean(s.thema),
@@ -1573,6 +1603,12 @@ const kv = {
   async schulungLoeschen(id, { grund = "", akteur = null } = {}) {
     const S = norm(await sGet(VERWALTUNG_KEY, null));
     const alt = S.schulungen.find((x) => x.id === id) || null;
+    // 17.09.2026 (Gate Sweep ⑤ / ⑦ / ④) — le motif est dû ; une Schulung déjà
+    // partie ne repart pas ; et son coût appartient à un mois : clos, il ne
+    // se retouche plus.
+    if (!clean(grund)) throw new Error("Grund ist Pflicht");
+    if (!alt) return { schon: true };
+    await monatsWache(alt.von || alt.datum);
     const korb = Array.isArray(S.schulungenPapierkorb) ? S.schulungenPapierkorb : [];
     const g = clean(grund) || null;
     await sSet(VERWALTUNG_KEY, { ...S,
@@ -1849,6 +1885,18 @@ const kv = {
         vorher: null, nachher: "offen",
         ref: { antragId, maName: offen[antragId].maName, von: offen[antragId].von, bis: offen[antragId].bis },
         details: { schichten: (schichten || []).length, maId: maId || null } });
+      // 17.09.2026 (Gate Sweep ⑩) — LA DEMANDE AVAIT UN DESTINATAIRE ET PAS DE
+      // CLOCHE. Elle immobilise un conge deja approuve : tant que
+      // l'Einsatzleitung n'a pas tranche, l'homme reste dans ses Schichten.
+      // Elle l'apprenait en ouvrant sa file, si elle y pensait. L'identifiant
+      // est determine par la demande : une re-saisine remplace, elle n'empile
+      // pas.
+      await melde({ an: "dispo:einsatzleiter", typ: "einsatz_freigabe_angefordert",
+        id: `einsatz-freigabe:${antragId}`, prioritaet: "wichtig",
+        titel: "Einsatz-Freigabe angefordert",
+        text: `${offen[antragId].maName || "—"} · ${offen[antragId].von || "?"} → ${offen[antragId].bis || "?"}`
+          + ` — ${(schichten || []).length} Schicht(en) betroffen.`,
+        ziel: { view: "abwesenheiten" } });
     }
     try { queryClient.invalidateQueries({ queryKey: ["verwaltung"] }); } catch { /* hors React */ }
     return offen[antragId];
@@ -1896,6 +1944,18 @@ const kv = {
       vorher: "offen", nachher: status, grund: neu.grund,
       ref: { antragId, maName: alt.maName, von: alt.von, bis: alt.bis },
       details: { schichten: (alt.schichten || []).length, rolle: clean(drole) || null } });
+    // 17.09.2026 (Gate Sweep ⑩) — LE VERDICT REVIENT A QUI L'ATTEND. La
+    // Verwaltung a saisi l'Einsatzleitung et tenait le conge en suspens ; sans
+    // cette cloche, elle apprenait la reponse en rouvrant l'ecran. Meme
+    // identifiant que la demande : la cloche de la saisine est REMPLACEE par
+    // celle du verdict, il n'en reste qu'une par affaire.
+    await melde({ an: "dispo:verwaltung", typ: "einsatz_freigabe_" + status,
+      id: `einsatz-freigabe:${antragId}`,
+      prioritaet: status === "abgelehnt" ? "wichtig" : "info",
+      titel: status === "freigegeben" ? "Einsatz-Freigabe erteilt" : "Einsatz-Freigabe abgelehnt",
+      text: `${alt.maName || "—"} · ${alt.von || "?"} → ${alt.bis || "?"}`
+        + (neu.grund ? ` — ${neu.grund}` : ""),
+      ziel: { view: "abwesenheiten" } });
     try { queryClient.invalidateQueries({ queryKey: ["verwaltung"] }); } catch { /* hors React */ }
     return neu;
   },
@@ -1989,6 +2049,9 @@ const kv = {
     if (!fileId) throw new Error("Datei fehlt");
     const S = norm(await sGet(VERWALTUNG_KEY, null));
     const alt = S.urlaubVorlage || null;
+    // 17.09.2026 (Gate Sweep ⑦) — le même fichier redéposé n'est pas un
+    // nouveau modèle : on rend celui qui est en place.
+    if (alt && alt.fileId === fileId) return alt;
     const neu = { fileId, fname: clean(fname) || "Urlaubsantrag-Vorlage",
       wer: clean(akteur) || null, ts: new Date().toISOString() };
     await sSet(VERWALTUNG_KEY, { ...S, urlaubVorlage: neu });
@@ -2201,11 +2264,21 @@ const kv = {
    *  encore ne se libère pas — il se transfère à cet Antrag (le jour reste
    *  pris). Un jour qu'une entrée restante compte déjà disparaît sans rendre
    *  (double historique). Le plan est calculé en pur par `urlaubStornoPlan`. */
-  async urlaubStornieren({ maId, antragId, akteur }) {
+  async urlaubStornieren({ maId, antragId, akteur, grund = "" }) {
+    // 17.09.2026 (Gate Sweep ⑤) — ANNULER UN CONGE DEJA COMPTE, c'est rendre
+    // des jours et remettre un homme dans ses Schichten : le journal dit
+    // pourquoi. L'ecran des Antraege pose la question avant d'appeler.
+    if (!clean(grund)) throw new Error("Grund ist Pflicht");
     const S = norm(await sGet(VERWALTUNG_KEY, null));
     const konto = { ...((S.urlaubKonto || {})[maId] || {}) };
     const gebucht = { ...(konto.gebuchteAntraege || {}) };
     const eintrag = antragId && gebucht[antragId];
+    // 17.09.2026 (Gate Sweep ⑦) — le meme storno deux fois ne rend pas les
+    // jours deux fois : si l'entree n'est plus au registre et qu'aucune
+    // demande de liberation n'attend, il n'y a rien a defaire.
+    const offenJetzt = antragId ? (S.urlaubFreigaben || {})[antragId] : null;
+    if (!eintrag && !(offenJetzt && offenJetzt.status === "offen"))
+      return { tage: 0, konto, schon: true };
     // 03.09.2026, agents (REJEU de R04 ④) — LA FILE DE L'EINSATZLEITUNG AVAIT
     // ENCORE SA POCHE D'ORPHELINS. La réparation du 02.09 retire la demande de
     // libération (« hinfaellig ») dans le corps du bas — c'est-à-dire SEULEMENT
@@ -2228,6 +2301,15 @@ const kv = {
           entschiedenVon: akteur || null, entschiedenAm: new Date().toISOString() };
         await sSet(VERWALTUNG_KEY, { ...S,
           urlaubFreigaben: { ...(S.urlaubFreigaben || {}), [antragId]: weg } });
+        // 17.09.2026 (Gate Sweep ⑩) — L'HOMME DOIT L'APPRENDRE. Son conge est
+        // annule : il retourne dans ses Schichten, et c'est lui que cela
+        // concerne d'abord. Identifiant determine par la demande : une seule
+        // cloche par Antrag, qui remplace la precedente.
+        if (maId) await melde({ an: "ma:" + maId, typ: "urlaub_storniert",
+          id: `urlaub-storno:${antragId}`, prioritaet: "wichtig",
+          titel: "Urlaub storniert",
+          text: `${offen0.von || "?"} → ${offen0.bis || "?"} — ${clean(grund)}`,
+          ziel: { view: "konto" } });
         await spure({ aktion: "urlaub_storniert", akteur: akteur || null,
           ref: { mitarbeiterId: maId, antragId, von: offen0.von, bis: offen0.bis },
           vorher: String(+konto.genommen || 0), nachher: String(+konto.genommen || 0),
@@ -2303,6 +2385,9 @@ const kv = {
     const S = norm(await sGet(VERWALTUNG_KEY, null));
     const fehler = kostenFehler(k);
     if (fehler) throw new Error(fehler);
+    // 17.09.2026 (Gate Sweep ④) — un coût s'inscrit dans un mois ; clos, il
+    // est compté, et une ligne de plus le ferait mentir.
+    await monatsWache(k && k.datum);
     const felder = {
       kategorie: k.kategorie,
       kategorieFrei: k.kategorie === "frei" ? clean(k.kategorieFrei) : null,
@@ -2346,6 +2431,12 @@ const kv = {
   async kostenLoeschen(id, { grund = "", akteur = null } = {}) {
     const S = norm(await sGet(VERWALTUNG_KEY, null));
     const altK = S.kostenPositionen.find((x) => x.id === id) || null;
+    // 17.09.2026 (Gate Sweep ⑤ / ⑦ / ④) — une position de coût est de
+    // l'argent : elle ne part pas sans motif, ni deux fois, ni d'un mois clos
+    // que la Statistik a déjà compté.
+    if (!clean(grund)) throw new Error("Grund ist Pflicht");
+    if (!altK) return { schon: true };
+    await monatsWache(altK.datum);
     const statistik = await sGet("state:statistik", null);
     const hatZuordnung = !!(statistik && statistik.zuordnungen
       && Object.prototype.hasOwnProperty.call(statistik.zuordnungen, id));
@@ -2422,6 +2513,9 @@ const kv = {
     const S = norm(await sGet(VERWALTUNG_KEY, null));
     const alt = Array.isArray(S.maFunktionen[maId]) ? S.maFunktionen[maId] : [];
     const neu = Array.isArray(funktionen) ? funktionen : [];
+    // 17.09.2026 (Gate Sweep ⑦) — reposer la MÊME liste n'est pas une
+    // décision : ni écriture, ni ligne de Verlauf (et `planbar` ne bouge pas).
+    if (alt.length === neu.length && alt.every((f, i) => f === neu[i])) return neu;
     await sSet(VERWALTUNG_KEY, {
       ...S,
       maFunktionen: { ...S.maFunktionen, [maId]: neu },
@@ -2477,6 +2571,10 @@ const kv = {
   async psaArtikelLoeschen(id, { grund = "", akteur = null } = {}) {
     const S = norm(await sGet(VERWALTUNG_KEY, null));
     const alt = S.psaArtikel.find((x) => x.id === id) || null;
+    // 17.09.2026 (Gate Sweep ⑤ / ⑦) — le motif est dû, et un article déjà
+    // retiré ne se retire pas une seconde fois.
+    if (!clean(grund)) throw new Error("Grund ist Pflicht");
+    if (!alt) return { schon: true };
     const korb = Array.isArray(S.psaArtikelPapierkorb) ? S.psaArtikelPapierkorb : [];
     const g = clean(grund) || null;
     await sSet(VERWALTUNG_KEY, { ...S,
@@ -2529,6 +2627,7 @@ const kv = {
     const S = norm(await sGet(VERWALTUNG_KEY, null));
     const fehler = psaBestellungFehler(b);
     if (fehler) throw new Error(fehler);
+    await monatsWache(b && b.datum);
     const artikelName = clean(b.artikelName)
       || (b.artikelId ? (S.psaArtikel.find((a) => a.id === b.artikelId) || {}).name : "") || null;
     const felder = {
@@ -2566,6 +2665,9 @@ const kv = {
     const b = S.psaBestellungen.find((x) => x.id === id);
     if (!b) throw new Error("Bestellung nicht gefunden");
     if (b.status === "geliefert") return b;
+    // 17.09.2026 (Gate Sweep ④) — la livraison POSE une Kostenposition
+    // (ci-dessous) : elle tombe dans un mois, et un mois clos n'en reçoit plus.
+    await monatsWache(b.datum);
     const artikelName = b.artikelName || (S.psaArtikel.find((a) => a.id === b.artikelId) || {}).name || "PSA";
     const kostenId = uid();
     const kosten = {
@@ -2639,6 +2741,11 @@ const kv = {
   async psaBestellungLoeschen(id, { grund = "", akteur = null } = {}) {
     const S = norm(await sGet(VERWALTUNG_KEY, null));
     const b = S.psaBestellungen.find((x) => x.id === id);
+    // 17.09.2026 (Gate Sweep ⑤ / ⑦ / ④) — la commande porte un montant et une
+    // livraison : motif dû, pas deux fois, et pas dans un mois clos.
+    if (!clean(grund)) throw new Error("Grund ist Pflicht");
+    if (!b) return { schon: true };
+    await monatsWache(b.datum);
     // Supprime aussi la Kostenposition liée (évite un coût orphelin dans le récap).
     const kostenPositionen = b && b.kostenId
       ? S.kostenPositionen.filter((k) => k.id !== b.kostenId)
@@ -2819,7 +2926,9 @@ const _verwaltungRepositoryRoh = {
     return neu;
   },
   // n°430 : les documents d'un Mitarbeiter supprimé sont archivés et tracés.
-  async mitarbeiterEntfernt(mitarbeiterId, akteur, mitarbeiterName = null) { return kv.mitarbeiterEntfernt(mitarbeiterId, akteur, mitarbeiterName); },
+  async mitarbeiterEntfernt(mitarbeiterId, akteur, mitarbeiterName = null, grund = "") {
+    return kv.mitarbeiterEntfernt(mitarbeiterId, akteur, mitarbeiterName, grund);
+  },
   // n°403 : la Personalakte à part — le déménagement, idempotent.
   async personalakteTrennen() { return kv.personalakteTrennen(); },
   async dokumentSpeichern(dok) {
@@ -2917,7 +3026,29 @@ const _verwaltungRepositoryRoh = {
 // ne se chevauchent plus — la seconde relit ce que la première a écrit.
 // Sans cette file, cinq enregistrements lancés ensemble n'en laissaient
 // qu'un. Les lectures pures restent hors file (elles ne perdent rien).
-export const verwaltungRepository = seriellesRepository(VERWALTUNG_KEY, _verwaltungRepositoryRoh, { nurLesen: ["uebersicht"] });
+export const verwaltungRepository = seriellesRepository(VERWALTUNG_KEY, _verwaltungRepositoryRoh, { nurLesen: ["uebersicht"],
+  // 17.09.2026 — LE DOSSIER DU PERSONNEL, D'UN SEUL TENANT. Le domaine
+  // `verwaltung` est EXACTEMENT la liste des profils qui ouvrent aujourd'hui
+  // « dokumente », « schulungen », « urlaubverw », « psakleidung »,
+  // « medizinisch » et « kosten » : master, chefin, verwaltung.
+  // QUATRE PORTES ONT UN AUTRE METIER, et il est nomme :
+  //  · la FREIGABE d'un Einsatz se demande depuis les Abwesenheiten et se
+  //    decide par `einsatz_freigabe` — le domaine que la porte lisait deja
+  //    en dur (EINSATZ_FREIGABE_ROLLEN, entre dans la matrice le 04.09) ;
+  //  · l'ALERTE d'expiration part au DEMARRAGE, pour le profil qui se
+  //    trouve la (App.jsx#ablaufAmBootMelden) : c'est une cloche, elle
+  //    releve de `meldungen`.
+  // DEUX GESTES SYSTEME restent dehors (le catalogue standard, la fusion des
+  // doublons) et une LECTURE (`einsatzFreigaben`).
+  wache: torWache("verwaltung", {
+    je: { einsatzFreigabeAnfordern: "abwesenheit", einsatzFreigabeEntscheiden: "einsatz_freigabe", einsatzFreigabeZurueckziehen: "einsatz_freigabe", dokumentAblaufMelden: "meldungen" },
+    // `personalakteTrennen` (17.09) : le demenagement des donnees sensibles
+    // vers `state:personalakte` (n^o403) tourne au CHARGEMENT de l'ecran, pour
+    // le profil qui se trouve la, et il est idempotent — il ne decide rien et
+    // n'efface rien, il range. Ce n'est pas un acte dont on demande le motif.
+    ohneWache: ["standardTypenSicherstellen", "dokumentTypenDublettenZusammenfuehren", "einsatzFreigaben", "personalakteTrennen"],
+  }),
+});
 
 // ============================================================
 //  S35 (04.09.2026) — LE RÉGIME DOCUMENTAIRE N'AVAIT PAS DE PORTE.

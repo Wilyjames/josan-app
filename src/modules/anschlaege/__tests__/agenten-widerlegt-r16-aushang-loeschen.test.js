@@ -48,7 +48,7 @@ describe("R16 rejoue · retirer un Aushang : ses signatures et sa trace", () => 
     const vorher = await anschlaegeRepository.lesungen();
     expect(Object.keys(vorher[anschlag.id] || {})).toHaveLength(2);
 
-    const r = await anschlaegeRepository.loeschen({ id: anschlag.id, von: "Vera Klein", vonRolle: "chefin" });
+    const r = await anschlaegeRepository.loeschen({ id: anschlag.id, von: "Vera Klein", vonRolle: "chefin", grund: "Aushang ist veraltet" });
 
     // L'annonce est partie du Brett…
     const { items } = await anschlaegeRepository.list();
@@ -66,7 +66,7 @@ describe("R16 rejoue · retirer un Aushang : ses signatures et sa trace", () => 
       titel: "Betriebsversammlung", text: "Freitag 15:00", von: "Disposition",
     });
     await anschlaegeRepository.alsGelesen({ id: anschlag.id, leserId: "m-daniel" });
-    await anschlaegeRepository.loeschen({ id: anschlag.id, von: "Vera Klein", vonRolle: "chefin" });
+    await anschlaegeRepository.loeschen({ id: anschlag.id, von: "Vera Klein", vonRolle: "chefin", grund: "Aushang ist veraltet" });
 
     const spuren = (await verlaufListe("anschlaege")).filter(
       (e) => e.aktion === "geloescht" && e.ref === anschlag.id);
@@ -82,7 +82,7 @@ describe("R16 rejoue · retirer un Aushang : ses signatures et sa trace", () => 
     const b = (await anschlaegeRepository.erstellen({ titel: "B", text: "b" })).anschlag;
     await anschlaegeRepository.alsGelesen({ id: a.id, leserId: "m1" });
     await anschlaegeRepository.alsGelesen({ id: b.id, leserId: "m1" });
-    await anschlaegeRepository.loeschen({ id: a.id, von: "Vera Klein" });
+    await anschlaegeRepository.loeschen({ id: a.id, von: "Vera Klein", grund: "Aushang ist veraltet" });
     const les = await anschlaegeRepository.lesungen();
     expect(Object.keys(les[b.id] || {})).toHaveLength(1);
     expect(Object.keys(les[a.id] || {})).toHaveLength(1);

@@ -212,7 +212,7 @@ describe("D) Verlauf : chaque décision reste imputable", () => {
 
   it("⑰ une action ANNULÉE laisse elle aussi sa trace (rien ne s'efface)", async () => {
     await rechnungRepository.bestaetigen({ key: "w|0", nr: "RE-1", betrag: 1, akteur: "A", baustelle: "X" });
-    await rechnungRepository.aufheben({ key: "w|0", akteur: "A", baustelle: "X" });
+    await rechnungRepository.aufheben({ key: "w|0", akteur: "A", baustelle: "X", grund: "Zuordnung war falsch" });
     const v = await lnManagementRepository.verlaufListe();
     const aktionen = v.map((e) => e.aktion);
     expect(aktionen.some((a) => /aufgehoben/.test(a)),

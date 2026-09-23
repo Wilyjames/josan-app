@@ -258,7 +258,7 @@ describe("B · la porte de Bestätigung", () => {
       tag: TAG, name: DARIO.name, schichtKey: sKey(mo), status: "bestaetigt",
       snap: schnappschuss(mo, week.monday), quelle: "app", alleSchichten: [],
     });
-    await bestaetigungRepository.zuruecknehmen(TAG, DARIO.name);
+    await bestaetigungRepository.zuruecknehmen(TAG, DARIO.name, "Bestätigung war ein Irrtum");
     expect((await statusKarte(week)).get(mo.id).st).not.toBe("bestaetigt");
   });
   it("B7 · Bestätigung VERSIONNÉE : l'heure change après le vert → la coche saute (re-confirmer)", async () => {

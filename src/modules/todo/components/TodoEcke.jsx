@@ -93,6 +93,13 @@ function BerichtBox({ drole, toast, akteur = "" }) {
   const ko = useKoordination({ drole, akteur });
   const [f, setF] = useState(null);
   const patch = (p) => setF((x) => ({ ...x, ...p }));
+  // 23.09.2026 (Gate Sweep ⑦) — LA CLEF DE CET ENVOI. Frappée au premier
+  // clic, gardée tant que l'envoi n'a pas réussi : un double clic repart
+  // avec la MÊME clef et la porte rend la pièce déjà née ; après un succès
+  // elle retombe, et le prochain formulaire est une pièce neuve.
+  const rufRef = useRef(null);
+  const ruf = () => (rufRef.current = rufRef.current
+    || ("r-" + Math.random().toString(36).slice(2, 12) + "-" + Date.now().toString(36)));
   const senden = async () => {
     try {
       // Le lundi est posé UNE fois, ici, à l'envoi : ce qui part est ce que
@@ -105,13 +112,14 @@ function BerichtBox({ drole, toast, akteur = "" }) {
       const fehler = berichtFehler({ abteilung: drole, titel: f.titel, periode, datum });
       if (fehler) throw new Error(fehler);
       await ko.berichtSpeichern({ abteilung: drole, titel: f.titel, text: f.text, periode, datum,
-        autor: akteur || null,
+        autor: akteur || null, clientRequestId: ruf(),
         // 05.09.2026 · ORDRE DE WILFRID — « tous les Berichte doivent pouvoir
         // porter un Anlage ». Le binaire est DÉJÀ dans `file:<id>` (déposé par
         // la porte de fichiers au moment du choix) : le rapport ne transporte
         // que sa référence, comme le Leistungsnachweis et l'Aushang.
         anlagen: f.anlagen || [] });
       toast && toast("✓ " + tt("Bericht an die Leitung gesendet"));
+      rufRef.current = null;
       setF(null);
     } catch (e) { toast && toast(tt(e.message), "err"); }
   };
@@ -400,7 +408,7 @@ function Nachrichten({ t, wer, onSend }) {
 //  monte un hôte qui répond non pour le vérifier.
 // ============================================================
 export async function aufgabeLoeschenMitFrage(t, loeschen) {
-  const ok = await frage({
+  const a = await frage({
     titel: tt("Wirklich löschen?"),
     // La tâche est NOMMÉE : une confirmation qui ne dit pas ce qu'elle
     // efface ne protège rien (n°124).
@@ -410,9 +418,13 @@ export async function aufgabeLoeschenMitFrage(t, loeschen) {
       // prévenir — exactement la condition du dépôt.
       + (t && t.zugewiesenVon ? "\n" + tt("Der/die Auftraggeber:in wird über die Löschung benachrichtigt.") : ""),
     okLabel: tt("OK, löschen"),
+    // 23.09.2026 (Gate Sweep ⑤) — le MOTIF, que la porte exige désormais :
+    // une délégation détruite se relit, et le délégant prévenu doit pouvoir
+    // lire pourquoi. Avec `eingabe`, la boîte répond `{ ok, text }`.
+    eingabe: { label: tt("Grund der Löschung (Pflicht)"), pflicht: true },
   });
-  if (!ok) return false;
-  await loeschen();
+  if (!a || !a.ok) return false;
+  await loeschen(a.text);
   return true;
 }
 
@@ -583,7 +595,7 @@ export function AufgabeKarte({ t, td, wer, toast }) {
             boîte de la maison ; sans un OUI, `td.todoLoeschen` n'est jamais
             appelé — et aucun toast ne ment sur une suppression. */}
         {t.quelle === "selbst" &&
-          <button className="linkbtn" onClick={() => aufgabeLoeschenMitFrage(t, () => wrap(() => td.todoLoeschen(t.id), "Aufgabe gelöscht"))}>🗑</button>}
+          <button className="linkbtn" onClick={() => aufgabeLoeschenMitFrage(t, (grund) => wrap(() => td.todoLoeschen(t.id, grund), "Aufgabe gelöscht"))}>🗑</button>}
       </div>
       {/* Le fil seul, pour qui n'ouvre pas le détail — jamais deux fois. */}
       {threadOpen && !detailOffen && <Nachrichten t={t} wer={wer.rolle} onSend={(a) => wrap(() => td.todoNachricht(a), "Nachricht gesendet")} />}
@@ -673,6 +685,13 @@ export default function TodoEcke({ drole, kontoId, toast, week, lnState, mitarbe
     return todosSortiert(td.meine);
   }, [td.meine, ansicht, selIso, bereich, tagPlan, fristen]);
 
+  // 23.09.2026 (Gate Sweep ⑦) — LA CLEF DE CET ENVOI. Frappée au premier
+  // clic, gardée tant que l'envoi n'a pas réussi : un double clic repart
+  // avec la MÊME clef et la porte rend la pièce déjà née ; après un succès
+  // elle retombe, et le prochain formulaire est une pièce neuve.
+  const rufRef = useRef(null);
+  const ruf = () => (rufRef.current = rufRef.current
+    || ("r-" + Math.random().toString(36).slice(2, 12) + "-" + Date.now().toString(36)));
   const save = async (f) => {
     try {
       // Meme defaut du 02.09.2026 : une echeance illisible (« 31.02.2026 »,
@@ -682,7 +701,8 @@ export default function TodoEcke({ drole, kontoId, toast, week, lnState, mitarbe
       // la REFUSE ici, dans le try, avec le message que la maison a deja.
       if (f.deadline && !deadlineTag({ deadline: f.deadline }))
         throw new Error("Bitte Datum wählen.");
-      await td.todoSpeichern(selbstTodo(f, wer));
+      await td.todoSpeichern({ ...selbstTodo(f, wer), clientRequestId: ruf() });
+      rufRef.current = null;
       toast && toast("✓ " + tt("Aufgabe hinzugefügt")); setForm(false);
     }
     catch (e) { toast && toast(tt(e.message), "err"); }

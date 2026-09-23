@@ -280,7 +280,7 @@ describe("SPUR · fuhrpark — le postfach, les demandes, les cles et les pannes
   it("⑮ aucune de ces actions n'ecrit sa ligne DEUX fois", async () => {
     const k = await fuhrparkRepository.kfzKostenSpeichern({ art: "leasing", fahrzeugId: "F1",
       betrag: 200, datum: "2026-09-01" });
-    await fuhrparkRepository.kfzKostenLoeschen(k.id);
+    await fuhrparkRepository.kfzKostenLoeschen({ id: k.id, grund: "Banc: geprüfte Löschung" });
     const log = await verlaufListe("fuhrpark");
     for (const aktion of ["kfz_kosten_erfasst", "kfz_kosten_geloescht"])
       expect(log.filter((e) => e.aktion === aktion && e.ref === k.id).length,

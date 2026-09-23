@@ -16,6 +16,7 @@
 //  Sidecar KV dédié (state:lnanfragen) — aucune clé v1 touchée.
 // ============================================================
 import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
+import { torWache } from "../../lib/torwache.js";
 import { queryClient } from "../../data/queryClient.js";
 import { clean, uid, gleicherName } from "../../lib/format.js";
 import { notificationsRepository } from "../notifications/repository.js";
@@ -52,11 +53,18 @@ const _lnAnfrageRepositoryRoh = {
    *  Sakras, ou toute l'équipe s'il n'y en a pas (calculé par l'appelant à
    *  partir de la règle métier). Une réclamation OUVERTE sur la même box est
    *  RELANCÉE plutôt que dupliquée — sinon le MA reçoit dix fois la même. */
+  /** @rueckweg erledigen — une réclamation se clôt quand le Nachweis arrive. */
   async anfordern({ key, tag, bi, titel, anr, von, bis, empfaenger = [], wer, ganzesTeam = false }) {
     if (!key) throw new Error("Baustellenbox fehlt");
     const liste = await this.list();
     const jetzt = new Date().toISOString();
     const offen = liste.find((a) => a.key === key && a.status === "offen");
+    // 17.09.2026 (Gate Sweep ⑦) — DEUX CLICS NE FONT PAS DEUX RELANCES. Le
+    // compteur `mahnungen` commande le ton du message et l'escalade : sans
+    // cette garde, un doigt qui glisse envoyait « 2e Mahnung » à un homme qui
+    // n'en avait reçu qu'une.
+    if (offen && offen.letzteMahnung
+      && Date.now() - Date.parse(offen.letzteMahnung) < 60000) return offen;
 
     const eintrag = offen
       ? { ...offen, mahnungen: (offen.mahnungen || 0) + 1, letzteMahnung: jetzt,
@@ -135,4 +143,8 @@ const _lnAnfrageRepositoryRoh = {
 // ne se chevauchent plus — la seconde relit ce que la première a écrit.
 // Sans cette file, cinq enregistrements lancés ensemble n'en laissaient
 // qu'un. Les lectures pures restent hors file (elles ne perdent rien).
-export const lnAnfrageRepository = seriellesRepository(LNANFRAGE_KEY, _lnAnfrageRepositoryRoh, { nurLesen: ["list", "fuerMitarbeiter"] });
+export const lnAnfrageRepository = seriellesRepository(LNANFRAGE_KEY, _lnAnfrageRepositoryRoh, { nurLesen: ["list", "fuerMitarbeiter"],
+  // 17.09.2026 — domaine `ln`. Le Mitarbeiter qui reclame son Nachweis n'a
+  // pas de profil Dispo : la garde se tait pour lui.
+  wache: torWache("ln"),
+});

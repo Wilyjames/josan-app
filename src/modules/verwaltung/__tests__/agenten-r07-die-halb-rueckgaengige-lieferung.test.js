@@ -59,7 +59,7 @@ describe("R07 · supprimer une Bestellung livrée", () => {
 
   it("DÉFAUT — la suppression retire le coût mais laisse la marchandise au stock", async () => {
     const { a, b } = await livrer();
-    await verwaltungRepository.psaBestellungLoeschen(b.id);
+    await verwaltungRepository.psaBestellungLoeschen(b.id, { grund: "Banc: geprüfte Löschung" });
     const u = await verwaltungRepository.uebersicht();
     expect(kostenSumme(u.kostenPositionen), "le coût, lui, a bien disparu").toBe(0);
     expect(u.psaArtikel.find((x) => x.id === a.id).bestand,
@@ -71,7 +71,7 @@ describe("R07 · supprimer une Bestellung livrée", () => {
   // suppression défait les DEUX gestes de la livraison, le stock comme le coût.
   it("MESURE — l'état exact APRÈS la suppression : zéro paire, zéro euro", async () => {
     const { a, b } = await livrer();
-    await verwaltungRepository.psaBestellungLoeschen(b.id);
+    await verwaltungRepository.psaBestellungLoeschen(b.id, { grund: "Banc: geprüfte Löschung" });
     const u = await verwaltungRepository.uebersicht();
     expect(u.psaBestellungen, "la Bestellung est partie").toHaveLength(0);
     expect(kostenSumme(u.kostenPositionen), "son coût aussi").toBe(0);

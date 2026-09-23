@@ -19,6 +19,7 @@
 //               non consommé tant que la bascule tables n'est pas câblée.
 // ============================================================
 import { sGet, sSet, DEMO, dualSchreiben, seriellesRepository } from "../../lib/storage.js";
+import { torWache } from "../../lib/torwache.js";
 import { herkunftFelder } from "../../lib/herkunft.js";
 import { queryClient } from "../../data/queryClient.js";
 import { isoDay } from "../../lib/dates.js";
@@ -186,6 +187,7 @@ const kv = {
     if (!kategorie) throw new Error("Kategorie fehlt");
     if (!KOSTEN_WIRKUNG.includes(wirkung)) throw new Error("Unbekannte Wirkung");
     const S = norm(await sGet(STATISTIK_KEY, null));
+    const vorher = (S.einstellungen.kostenmodell || {})[kategorie] || null;
     const einstellungen = {
       ...S.einstellungen,
       kostenmodell: { ...(S.einstellungen.kostenmodell || {}), [kategorie]: wirkung },
@@ -196,16 +198,33 @@ const kv = {
     // Régler une catégorie change le chantier d'atterrissage de TOUS ses coûts :
     // des milliers d'euros bougent d'un seul geste. Le journal dit qui, quand, et
     // quelle était la règle d'avant.
+    // 23.09.2026 (Gate Sweep ⑦) — LE SECOND CLIC EST NOMMÉ, PAS AVALÉ (K1690).
+    // La porte POSE une valeur (`[kategorie]: wirkung`), elle n'empile rien :
+    // reposer la même règle ne déplace aucun euro. Mais un double clic sur le
+    // sélecteur écrivait une seconde ligne « direkt → direkt » que le Verlauf
+    // lisait comme un second réglage de milliers d'euros. L'écriture a bien
+    // lieu (la provenance — qui, quand — est reposée), elle se dit donc, comme
+    // la remise au standard d'une catégorie vierge (banc nachspiel ④) — mais
+    // elle se dit pour ce qu'elle est.
     await logEreignis({ domaene: "statistik", aktion: "kostenmodell_gesetzt", akteur,
-      ref: kategorie, vorher: (S.einstellungen.kostenmodell || {})[kategorie] || null,
-      nachher: wirkung, details: { kategorie } });
+      ref: kategorie, vorher,
+      nachher: wirkung, details: { kategorie, unveraendert: vorher === wirkung } });
     try { queryClient.invalidateQueries({ queryKey: ["statistik"] }); } catch { /* hors React */ }
     return einstellungen;
   },
 
   /** Revenir au standard de la maison pour une catégorie. */
-  async kostenmodellZuruecksetzen({ kategorie, akteur, drole, monat }) {
+  // 23.09.2026 (Gate Sweep ⑤) — LE RETOUR AU STANDARD DIT POURQUOI, comme ses
+  // deux sœurs de ce module (`rechnungZeitraumZuruecksetzen` ici,
+  // `wirtschaftRegelnRepository.zuruecksetzen`). Il déplace « exactement les
+  // mêmes euros que `aendern`, dans l'autre sens » (KostenInventar, A1-10) —
+  // et il EFFACE la règle qu'un humain avait posée : sans motif, le Verlauf
+  // montrait « direkt → — » et personne ne pouvait dire le lendemain pourquoi
+  // tout un poste de coûts avait changé de chantiers. La boîte le demande.
+  async kostenmodellZuruecksetzen({ kategorie, akteur, drole, monat, grund }) {
     await rollenWacheGeregelt(drole);
+    if (!clean(grund))
+      throw new Error("Zurücksetzen braucht einen Grund — er bleibt im Verlauf.");
     // S59 : même serrure, même question que son jumeau ci-dessus.
     await monatsWache(monat ? String(monat).slice(0, 7) + "-01" : null, kategorie || null);
     const S = norm(await sGet(STATISTIK_KEY, null));
@@ -214,8 +233,13 @@ const kv = {
     delete modell[kategorie];
     const einstellungen = { ...S.einstellungen, kostenmodell: modell, ...herkunftFelder(akteur) };
     await sSet(STATISTIK_KEY, { ...S, einstellungen });
+    // 23.09.2026 (Gate Sweep ⑦) — K1690, comme `kostenmodellSetzen` : une
+    // catégorie déjà au standard (le second clic) se remet quand même — la
+    // provenance est reposée, le banc nachspiel ④ exige la ligne — mais la
+    // ligne NOMME qu'aucune règle n'est partie.
     await logEreignis({ domaene: "statistik", aktion: "kostenmodell_zurueckgesetzt", akteur,
-      ref: kategorie, vorher, nachher: null, details: { kategorie } });
+      ref: kategorie, vorher, nachher: null, grund: clean(grund),
+      details: { kategorie, unveraendert: vorher === null } });
     try { queryClient.invalidateQueries({ queryKey: ["statistik"] }); } catch { /* hors React */ }
     return einstellungen;
   },
@@ -430,10 +454,38 @@ const kv = {
       throw new Error("Einen übernommenen Leistungszeitraum zu ändern braucht einen Grund — er bleibt im Verlauf.");
     const zeit = (z) => (z && (z.von || z.bis) ? `${z.von || "—"} – ${z.bis || "—"}` : "—");
     const neu = { von: clean(von) || null, bis: clean(bis) || null, akzeptiert: !!akzeptiert };
+    // 23.09.2026 (Gate Sweep ⑦) — LE SECOND « ÜBERNEHMEN » EST NOMMÉ (K1690).
+    // Cette porte ne détient pas la donnée (`state:finanzen`, écrit par
+    // l'écran) : elle ne peut pas relire l'état pour refuser, elle ne connaît
+    // que l'état d'avant que l'écran lui tend. Quand cet état est déjà celui
+    // qu'on pose, aucun euro ne change de chantier — la ligne le dit, au lieu
+    // de raconter un second re-datage.
+    const unveraendert = !!vorher && !!vorher.akzeptiert === neu.akzeptiert && zeit(vorher) === zeit(neu);
+    const korrektur = !!(vorher && vorher.akzeptiert);
     await logEreignis({ domaene: "statistik", aktion: "rechnung_zeitraum_gesetzt", akteur,
       ref: clean(nr), grund: clean(grund) || null,
       vorher: vorher ? zeit(vorher) : null, nachher: zeit(neu),
-      details: { nr: clean(nr), von: neu.von, bis: neu.bis, korrektur: !!(vorher && vorher.akzeptiert) } });
+      details: { nr: clean(nr), von: neu.von, bis: neu.bis, korrektur, unveraendert } });
+    // 23.09.2026 (Gate Sweep ⑩) — LA CORRECTION SE TAISAIT, LE RETOUR SONNAIT.
+    // Changer une période DÉJÀ acceptée re-distribue l'Erlös d'une facture
+    // sur d'autres Baustellen, après qu'un humain s'est prononcé — exactement
+    // ce que fait `rechnungZeitraumZuruecksetzen`, qui prévient le
+    // Statistiker. La correction le prévient aussi, avec l'avant, l'après et
+    // le motif (exigé plus haut). La première acceptation d'un Vorschlag ne
+    // sonne pas : elle confirme ce que la facture proposait déjà. `id`
+    // déterministe : la même correction rejouée ne sonne pas deux fois.
+    if (korrektur && !unveraendert) {
+      try {
+        const { notificationsRepository } = await import("../notifications/repository.js");
+        await notificationsRepository.sende({
+          an: "dispo:statistiker", typ: "statistik_zeitraum_geaendert", prioritaet: "info",
+          id: `statistik-zeitraum:${clean(nr)}:${neu.von || ""}:${neu.bis || ""}`,
+          titel: "Leistungszeitraum übernommen",
+          text: `${clean(nr)} · ${zeit(vorher)} → ${zeit(neu)} — ${clean(grund)}`,
+          ziel: { view: "rentab" },
+        });
+      } catch (e) { console.warn("[statistik] notification", e); }
+    }
     return neu;
   },
 
@@ -446,10 +498,16 @@ const kv = {
       throw new Error("Zurücksetzen braucht einen Grund — er bleibt im Verlauf.");
     if (vorher) { await monatsWache(vorher.von); await monatsWache(vorher.bis); }
     const zeit = (z) => (z && (z.von || z.bis) ? `${z.von || "—"} – ${z.bis || "—"}` : "—");
+    // 23.09.2026 (Gate Sweep ⑦) — K1690, comme `rechnungZeitraumSetzen` : une
+    // Rechnung sans période posée (l'écran l'a déjà remise au Vorschlag, et
+    // le second clic arrive) ne rebouge aucun euro. La ligne le NOMME ; la
+    // cloche, elle, ne sonne pas pour un retour qui n'a rien ramené.
+    const unveraendert = zeit(vorher) === zeit(null);
     await logEreignis({ domaene: "statistik", aktion: "rechnung_zeitraum_zurueckgesetzt", akteur,
       ref: clean(nr), grund: clean(grund),
       vorher: zeit(vorher), nachher: "Vorschlag (auto)",
-      details: { nr: clean(nr) } });
+      details: { nr: clean(nr), unveraendert } });
+    if (unveraendert) return { nr: clean(nr), unveraendert };
     try {
       const { notificationsRepository } = await import("../notifications/repository.js");
       await notificationsRepository.sende({
@@ -552,8 +610,22 @@ const kv = {
 
   async eigeneKostenLoeschen(id, akteur, { drole, grund } = {}) {
     await rollenWacheGeregelt(drole);
+    // 23.09.2026 (Gate Sweep ⑤) — LE MOTIF QUE L'ÉCRAN DEMANDAIT, LA PORTE LE
+    // LAISSAIT FILER. StatistikBereich pose la question avec un champ
+    // obligatoire ; la porte, elle, acceptait un appel sans lui : un montant
+    // sortait de la rentabilité avec `geloeschtGrund: null`, et son retour de
+    // la corbeille — qui EXIGE un motif — n'avait plus rien en face de quoi se
+    // lire. Même forme de phrase que `eigeneKostenWiederherstellen` et que
+    // `rechnungZeitraumZuruecksetzen`.
+    if (!clean(grund)) throw new Error("Löschen braucht einen Grund — er bleibt im Verlauf.");
     const S = norm(await sGet(STATISTIK_KEY, null));
     const weg = S.eigeneKosten.find((x) => x.id === id) || null;
+    // 23.09.2026 (Gate Sweep ⑦) — LE SECOND CLIC TROUVE LA POSITION DÉJÀ À LA
+    // CORBEILLE. Il réécrivait le magasin et posait une seconde ligne
+    // « eigene_kosten_geloescht » SANS montant (`wiederherstellbar: false`) :
+    // le Verlauf racontait deux suppressions, dont une d'une position qui
+    // n'existait plus. Le premier clic a tout fait ; le second rend sa réponse.
+    if (!weg && S.papierkorb.some((x) => x.id === id)) return { id, papierkorb: true };
     // S59 : la position se remet entière — sa catégorie décide de la serrure.
     if (weg) await monatsWache(weg.datum, weg);
     // Retire aussi une éventuelle décision de Zuordnung liée (pas d'orphelin).
@@ -832,4 +904,8 @@ const _statistikRepositoryRoh = {
 // ne se chevauchent plus — la seconde relit ce que la première a écrit.
 // Sans cette file, cinq enregistrements lancés ensemble n'en laissaient
 // qu'un. Les lectures pures restent hors file (elles ne perdent rien).
-export const statistikRepository = seriellesRepository(STATISTIK_KEY, _statistikRepositoryRoh, { nurLesen: ["uebersicht"] });
+export const statistikRepository = seriellesRepository(STATISTIK_KEY, _statistikRepositoryRoh, { nurLesen: ["uebersicht"],
+  // 17.09.2026 — domaine `kosten` (Kosten-Zuordnung), celui que l'ecran de la
+  // statistique demande deja sept fois.
+  wache: torWache("kosten"),
+});

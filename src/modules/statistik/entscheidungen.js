@@ -11,6 +11,7 @@
 //  les seuls concernés (le responsable + la GF pour les rouges).
 // ============================================================
 import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
+import { torWache } from "../../lib/torwache.js";
 import { clean, euro } from "../../lib/format.js";
 import { queryClient } from "../../data/queryClient.js";
 import { logEreignis } from "../../lib/verlauf.js";
@@ -55,9 +56,26 @@ const _entscheidungen = {
   },
 
   /** §J — proposer : problème, mesure, responsable (règle 14), potentiel. */
+  /** @rueckweg korrigieren — une proposition se corrige. */
   async vorschlagen(daten, akteur) {
     const fehler = entscheidungFehler(daten);
     if (fehler) throw new Error(fehler);
+    const alt = await _entscheidungen.liste();
+    // 23.09.2026 (Gate Sweep ⑦) — LA MÊME PROPOSITION DÉPOSÉE DEUX FOIS. Le
+    // formulaire du Cockpit (WirtschaftCockpit, « Vorschlagen ») reste ouvert le
+    // temps de l'écriture : un second clic posait une seconde carte
+    // identique, sonnait une seconde fois « Entscheidung nötig » chez le
+    // responsable, et la doctrine §K (« une proposition ne disparaît JAMAIS »)
+    // interdisait ensuite d'effacer le double — il fallait le REFUSER, motif
+    // compris, pour une faute de doigt. Une proposition encore
+    // « Vorgeschlagen » qui dit déjà la même chose, sur la même Baustelle et
+    // au même responsable, EST celle-là : on la rend. Dès qu'un humain l'a
+    // regardée (« In Prüfung » et au-delà), reproposer la même mesure est un
+    // acte neuf et fait une carte neuve.
+    const schon = alt.find((x) => x.status === "Vorgeschlagen"
+      && x.baustelle === clean(daten.baustelle) && x.problem === clean(daten.problem)
+      && x.massnahme === clean(daten.massnahme) && x.verantwortlich === clean(daten.verantwortlich));
+    if (schon) return schon;
     const e = { id: rid(), baustelle: clean(daten.baustelle),
       problem: clean(daten.problem), massnahme: clean(daten.massnahme),
       verantwortlich: clean(daten.verantwortlich),
@@ -69,7 +87,7 @@ const _entscheidungen = {
       status: "Vorgeschlagen", erreicht: null, wirkung: null,
       verlauf: [{ status: "Vorgeschlagen", ts: new Date().toISOString(), von: akteur || null }],
       ts: new Date().toISOString() };
-    await sSet(ENTSCHEIDUNG_KEY, { entscheidungen: [...(await _entscheidungen.liste()), e] });
+    await sSet(ENTSCHEIDUNG_KEY, { entscheidungen: [...alt, e] });
     await logEreignis({ domaene: "statistik", aktion: "entscheidung_vorgeschlagen", akteur,
       ref: e.id, details: { baustelle: e.baustelle, massnahme: e.massnahme,
         potenzial: e.potenzialKosten + e.potenzialErloes } });
@@ -174,6 +192,7 @@ const _entscheidungen = {
 
   /** §K — la mesure du résultat : obtenu contre prévu, jugé par la règle
    *  (≥60 % du prévu = Wirkung bestätigt). Le chiffre ne se maquille pas. */
+  /** @rueckweg korrigieren — un effet mesuré se corrige. */
   async wirkungErfassen(id, erreicht, akteur, notiz, { erreichtKosten = null, erreichtErloes = null } = {}) {
     // Un OK sur un champ vide n'est pas un zéro mesuré — il ne clôt rien.
     if (erreicht == null || String(erreicht).trim() === "" || !isFinite(+erreicht) || +erreicht < 0)
@@ -208,7 +227,11 @@ const _entscheidungen = {
   },
 };
 export const entscheidungRepository =
-  seriellesRepository(ENTSCHEIDUNG_KEY, _entscheidungen, { nurLesen: ["liste"] });
+  seriellesRepository(ENTSCHEIDUNG_KEY, _entscheidungen, { nurLesen: ["liste"],
+  // 17.09.2026 — domaine `entscheidung` : « Entscheidungen umsetzen »,
+  // celui que le Wirtschafts-Cockpit demande deja.
+  wache: torWache("entscheidung"),
+});
 
 // ------------------------------------------------------------
 //  §H/§B.9 — les seuils économiques, réglés dans l'app.
@@ -276,4 +299,8 @@ const _regeln = {
   },
 };
 export const wirtschaftRegelnRepository =
-  seriellesRepository(WIRTSCHAFT_REGELN_KEY, _regeln, { nurLesen: ["lesen"] });
+  seriellesRepository(WIRTSCHAFT_REGELN_KEY, _regeln, { nurLesen: ["lesen"],
+  // 17.09.2026 — les regles de rentabilite sont du meme metier que la
+  // Kosten-Zuordnung : domaine `kosten`.
+  wache: torWache("kosten"),
+});

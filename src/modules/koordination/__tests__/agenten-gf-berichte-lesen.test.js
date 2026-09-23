@@ -76,8 +76,11 @@ describe("GfCockpit · Berichte — un rapport d Abteilung se LIT", () => {
     expect(i).toBeGreaterThan(-1);
     const porte = tab.slice(i);
     const iFrage = porte.indexOf("await frage({");
-    const iGarde = porte.indexOf("if (!a) return;");
-    const iTat = porte.indexOf("ko.berichtLoeschen(b.id)");
+    // 23.09.2026 (Gate Sweep ⑤) — la boîte demande désormais le MOTIF
+    // (`eingabe`) : elle répond `{ ok, text }`, la garde lit donc `a.ok`, et
+    // l'acte emporte le mot. Le même ordre, un élément de plus.
+    const iGarde = porte.indexOf("if (!a || !a.ok) return;");
+    const iTat = porte.indexOf("ko.berichtLoeschen(b.id, a.text)");
     expect(iFrage).toBeGreaterThan(-1);
     expect(iGarde).toBeGreaterThan(iFrage);   // on demande, PUIS on garde,
     expect(iTat).toBeGreaterThan(iGarde);     // et l acte vient en dernier.
@@ -85,6 +88,7 @@ describe("GfCockpit · Berichte — un rapport d Abteilung se LIT", () => {
     expect(porte).toMatch(/details: tt\("Dieser Schritt ist unwiderruflich\."\)/);
     expect(porte).toMatch(/gefahr: true/);
     expect(porte).toMatch(/okLabel: tt\("Ja, löschen"\)/);
+    expect(porte, "le motif est exigé dans la boîte").toMatch(/eingabe: \{[^}]*pflicht: true/);
     // `berichtLoeschen` n existe qu a UN seul endroit de l onglet : derriere la question.
     expect(tab.split("ko.berichtLoeschen(").length - 1).toBe(1);
   });

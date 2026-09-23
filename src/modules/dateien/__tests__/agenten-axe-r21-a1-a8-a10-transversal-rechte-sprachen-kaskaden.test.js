@@ -95,7 +95,7 @@ describe("A1 · les droits du lieu", () => {
     await dateienRepository.statusSetzen("foto:foto-f9", "bearbeitet", "Julia Frank", "material");
     expect((await dateienRepository.statusList())["foto:foto-f9"], "ni le statut").toBe(undefined);
     // Et celui qui l'a passe, par la meme porte.
-    await dateienRepository.fotoLoeschen(key, "foto-f9", "Sarah Kim", "einsatzleiter");
+    await dateienRepository.fotoLoeschen(key, "foto-f9", "Sarah Kim", "einsatzleiter", "Doppelt hochgeladen");
     expect((await dateienRepository.fotosList())[key]).toEqual([]);
   });
 
@@ -104,7 +104,7 @@ describe("A1 · les droits du lieu", () => {
     // Un profil qui n'existe meme pas passe : la porte ne regarde pas QUI.
     expect(istProfil("nicht-existierendes-profil")).toBe(false);
     await dateienRepository.fotoHinzufuegen(key, { fileId: "f1", name: "Bild", von: "Daniel Hebinger" });
-    await dateienRepository.fotoLoeschen(key, "foto-f1", "nicht-existierendes-profil");
+    await dateienRepository.fotoLoeschen(key, "foto-f1", "nicht-existierendes-profil", "", "Falsches Foto");
     expect((await dateienRepository.fotosList())[key], "la photo d'autrui est partie sans un refus").toEqual([]);
     // CE QUI EXISTE, et qui tient : le retrait est NOMME (A13, n°158).
     const log = await sGet(EVENTLOG_KEY, []);
@@ -432,7 +432,7 @@ describe("TRANSVERSAL · concurrence", () => {
     await dateienRepository.fotoHinzufuegen(key, { fileId: "x1", name: "Bild 1", von: "A" });
     await dateienRepository.fotoHinzufuegen(key, { fileId: "x2", name: "Bild 2", von: "A" });
     await Promise.all([
-      dateienRepository.fotoLoeschen(key, "foto-x1", "Sarah Kim"),
+      dateienRepository.fotoLoeschen(key, "foto-x1", "Sarah Kim", "", "Falsch einsortiert"),
       dateienRepository.statusSetzen("foto:foto-x2", "bearbeitet", "Julia Frank"),
     ]);
     expect((await dateienRepository.fotosList())[key].map((f) => f.fileId)).toEqual(["x2"]);
@@ -445,8 +445,8 @@ describe("TRANSVERSAL · concurrence", () => {
     const key = `${TAG}|0`;
     await dateienRepository.fotoHinzufuegen(key, { fileId: "y1", name: "Bild", von: "A" });
     await Promise.all([
-      dateienRepository.fotoLoeschen(key, "foto-y1", "Sarah Kim"),
-      dateienRepository.fotoLoeschen(key, "foto-y1", "Julia Frank"),
+      dateienRepository.fotoLoeschen(key, "foto-y1", "Sarah Kim", "", "Unscharf"),
+      dateienRepository.fotoLoeschen(key, "foto-y1", "Julia Frank", "", "Unscharf"),
     ]);
     expect((await dateienRepository.fotosList())[key]).toEqual([]);
     const weg = (await sGet(EVENTLOG_KEY, [])).filter((e) => e.aktion === "foto_geloescht");

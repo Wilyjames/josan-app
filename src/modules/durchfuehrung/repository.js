@@ -18,6 +18,7 @@
 //  Aucune de ces trois retombées ne doit faire échouer le constat lui-même.
 // ============================================================
 import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
+import { torWache } from "../../lib/torwache.js";
 import { queryClient } from "../../data/queryClient.js";
 import { setDurchfuehrung } from "../../lib/woche.js";
 import { clean } from "../../lib/format.js";
@@ -479,6 +480,7 @@ const _durchfuehrungRepositoryRoh = {
 
   /** Constat en MASSE : « toutes les Schichten encore ouvertes ont bien eu
    *  lieu » — le cas courant, où seules les exceptions se saisissent à la main. */
+  /** @rueckweg setzen — ce que le bouton « tout fait » a posé se repose jour par jour. */
   async alleDurchgefuehrt({ tag, eintraege = [], akteur }) {
     if (!tag || !eintraege.length) return { anzahl: 0, uebersprungen: [] };
     // §5.2 — un geste de masse ne peut pas porter de motif par Schicht : les
@@ -591,4 +593,7 @@ const _durchfuehrungRepositoryRoh = {
 // ne se chevauchent plus — la seconde relit ce que la première a écrit.
 // Sans cette file, cinq enregistrements lancés ensemble n'en laissaient
 // qu'un. Les lectures pures restent hors file (elles ne perdent rien).
-export const durchfuehrungRepository = seriellesRepository(DURCH_KEY, _durchfuehrungRepositoryRoh, { nurLesen: ["list"] });
+export const durchfuehrungRepository = seriellesRepository(DURCH_KEY, _durchfuehrungRepositoryRoh, { nurLesen: ["list"],
+  // 17.09.2026 — domaine `durchfuehrung`, celui que l'ecran demande deja.
+  wache: torWache("durchfuehrung"),
+});

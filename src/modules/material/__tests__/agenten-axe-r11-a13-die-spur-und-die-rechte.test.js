@@ -154,7 +154,7 @@ describe("R11 · A13 — le journal du magasin est complet et il NOMME", () => {
     const geaendert = (await spur("artikel_geaendert")).pop();
     expect(geaendert.vorher).toBe("bestand: 5");
     expect(geaendert.nachher).toBe("bestand: 7");
-    await materialRepository.inventarLoeschen(a.id);
+    await materialRepository.inventarLoeschen(a.id, "Artikel wird nicht mehr geführt");
     const [weg] = await spur("artikel_geloescht");
     expect(weg.nachher).toBeNull();
     expect(weg.details.name).toBe("P-A13 Warnleuchte");

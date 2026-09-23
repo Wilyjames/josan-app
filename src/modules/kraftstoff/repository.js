@@ -21,6 +21,7 @@
 //  abgelehnt), 1 transaction au Beleg manquant, saldo −12,40 €.
 // ============================================================
 import { sGet, sSet, DEMO, MEM, dualSchreiben, seriellesRepository } from "../../lib/storage.js";
+import { torWache } from "../../lib/torwache.js";
 import { logEreignis } from "../../lib/verlauf.js";
 import { backendFuer } from "../../data/backendFlag.js";
 import { queryClient } from "../../data/queryClient.js";
@@ -545,6 +546,14 @@ const kv = {
     // l'enregistrement existant et n'a rien de neuf à juger ; le refuser
     // ferait sonner le Fuhrpark une seconde fois pour un geste déjà jugé.
     await tuevTor(anfrage);
+    // 17.09.2026 (Gate Sweep ④) — ET LE MOIS, après le véhicule. La demande
+    // ouvre un dossier d'argent dans le mois de sa Schicht : ses deux suites
+    // (`annehmen`, `ablehnen`) refusent déjà sur un mois arrêté. Sans ce
+    // verrou, l'homme déposait une demande qu'aucune porte ne pourrait plus
+    // jamais trancher — une lettre morte, née close. Même lecture du mois que
+    // les portes de retour (`monatDerAnfrage`), et le doute ne refuse jamais :
+    // une Besonderheit sans Schicht passe.
+    await monatsTor(monatDerAnfrage(anfrage));
     const neu = {
       id: uid(), status: "eingereicht",
       createdAt: new Date().toISOString(),
@@ -622,6 +631,12 @@ const kv = {
     if (!tx) throw new Error("Transaktion nicht gefunden");
     const alt = S.belege.find((b) => b.transaktionId === transaktionId);
     if (alt && alt.status !== "fehlt") throw new Error("Tankbeleg bereits eingereicht");
+    // 17.09.2026 (Gate Sweep ④) — le dépôt du justificatif est le moment où
+    // l'argent versé devient une DETTE : une différence négative part au konto
+    // dans la même passe (`bewegungen`, plus bas). Elle tombe dans le mois de
+    // la demande, et un mois clos ne la reprend plus.
+    const aBeleg = S.anfragen.find((x) => x.id === tx.anfrageId) || null;
+    await monatsTor(aBeleg ? monatDerAnfrage(aBeleg) : String(tx.createdAt || "").slice(0, 7));
     const jetzt = new Date().toISOString();
     const diff = belegDifferenz(belegBetrag, tx.betrag);
     const beleg = {
@@ -746,6 +761,20 @@ const kv = {
    *  Aucun impact konto/bewegung (pas de transaction de référence). */
   async tankbelegDirektAnlegen({ dateiId, belegBetrag = null, note = "", akteur = "", von = null, bis = null, tankstelle = "" }) {
     const S = norm(await sGet(FUELREQ_KEY, null));
+    // 17.09.2026 (Gate Sweep ⑦) — LE MÊME JUSTIFICATIF, DÉPOSÉ DEUX FOIS, EST
+    // UN SEUL JUSTIFICATIF. Le Baustellen-Postfach envoie un fichier ; un
+    // second clic (réseau lent, double-tap) fabriquait un deuxième Beleg avec
+    // le même PDF et le même montant — et le chantier payait son plein deux
+    // fois dans `kraftstoffProBaustelle`. On rend celui qui existe déjà.
+    const dubl = dateiId
+      ? (S.belege || []).find((b) => b && b.direkt && !b.geloescht && b.dateiId === dateiId)
+      : null;
+    if (dubl) return { beleg: dubl };
+    // 17.09.2026 (Gate Sweep ④) — ce Beleg n'a pas de transaction, mais il
+    // porte un MONTANT que le Baustellenkasten compte dans ses Kosten et que
+    // le Statistiker relit (`kraftstoffProBaustelle`). Il tombe dans le mois
+    // de son Einsatzzeitraum, et un mois clos ne le reprend plus.
+    await monatsTor(monatAus(von) || String(von || "").slice(0, 7));
     const jetzt = new Date().toISOString();
     const beleg = {
       id: uid(), transaktionId: null, direkt: true, quelle: "postfach",
@@ -799,6 +828,12 @@ const kv = {
   //  `tankbelegWiederherstellen` la rend telle quelle, avec un motif.
   // ==========================================================
   async tankbelegDirektLoeschen({ belegId, grund = "", akteur = "" }) {
+    // 17.09.2026 (Gate Sweep ⑤) — LE MOTIF, COMME À LA PORTE DE RETOUR. La
+    // règle de la maison du 04.09 veut une corbeille ET un motif pour une
+    // pièce qui porte de l'argent ; `tankbelegWiederherstellen` l'exige déjà.
+    // Ici le champ existait, il était écrit au Verlauf — et jamais demandé :
+    // un justificatif partait du Postfach sans que personne sache pourquoi.
+    if (!clean(grund)) throw new Error("Grund ist Pflicht");
     const S = norm(await sGet(FUELREQ_KEY, null));
     // 03.09.2026 — banc SPUR (A10) : un Tankbeleg est une pièce comptable.
     // Il partait sans une ligne au Verlauf ; on relit son montant AVANT de
@@ -1117,6 +1152,10 @@ const kv = {
     const tx = S.transaktionen.find((t) => t.id === alt.transaktionId);
     const a = tx && S.anfragen.find((x) => x.id === tx.anfrageId);
     const maId = (tx && tx.maId) || (a && a.maId) || null;
+    // 17.09.2026 (Gate Sweep ④) — le complément S'AJOUTE au montant du Beleg
+    // (`summe`, plus bas) et déplace donc la différence portée au konto :
+    // même mois, même verrou que le dépôt.
+    await monatsTor(a ? monatDerAnfrage(a) : String((tx && tx.createdAt) || "").slice(0, 7));
 
     const dateien = [...new Set([...(alt.dateien || [alt.dateiId].filter(Boolean)), ...neueDateien])];
     // ① la saisie du MA fait foi ; l'OCR s'accumule à côté, en Vorschlag.
@@ -1238,6 +1277,12 @@ const kv = {
     const a = S.anfragen.find((x) => x.id === tx.anfrageId);
     const maId = tx.maId || (a && a.maId);
     const jetzt = new Date().toISOString();
+    // 17.09.2026 (Gate Sweep ④) — cette porte POSE une Bewegung négative sur
+    // le compte carburant : de l'argent, dans le mois de la demande. Le retour
+    // (`bewegungStornieren`) demande déjà ce verrou ; l'aller le devait aussi.
+    // Après le droit et après l'idempotence (K035) : une porte qui juge le
+    // magasin avant le droit a déjà ouvert.
+    await monatsTor(a ? monatDerAnfrage(a) : String(tx.createdAt || "").slice(0, 7));
     const bewegung = { id: uid(), maId, betrag: -rund2(tx.betrag), grund: "storno_vorschuss",
       refId: transaktionId, notiz: clean(grund), createdAt: jetzt };
     await sSet(FUELREQ_KEY, { ...S,
@@ -1597,11 +1642,30 @@ const kv = {
   },
 
   /** La paie refuse : la dette RESTE. Rien n'est écrit sur le compte. */
+  /** Le refus d'une retenue sur salaire.
+   *
+   *  @grund-am-schirm modules/lohn/components/LohnabzuegeTab.jsx
+   *
+   *  17.09.2026 (Gate Sweep ⑤) — LE MOT SE DEMANDE A L'ECRAN, PAS ICI, et
+   *  c'est une décision mesurée, pas un oubli : le banc n°237 la tient mot
+   *  pour mot (« un refus sans motif écrit dit quand même que rien ne sera
+   *  coupé »). Ce refus EST la seule nouvelle que le Mitarbeiter recevra —
+   *  c'était exactement le défaut n°237, « le refus que personne
+   *  n'apprenait ». Une porte qui lèverait faute de mot lui reprendrait la
+   *  cloche qu'on vient de lui rendre, et la coupure resterait « en cours
+   *  d'examen » pour toujours. L'écran nommé ci-dessus tient donc le bouton
+   *  mort tant que le champ est vide (`disabled={busy || !clean(grund)}`), et
+   *  la porte écrit le mot dès qu'il vient (`abgelehntGrund`). */
   async lohnabzugAblehnen({ id, grund, bearbeiter }) {
     const S = norm(await sGet(FUELREQ_KEY, null));
     const alt = (S.lohnabzuege || []).find((l) => l.id === id);
     if (!alt) throw new Error("Lohnabzug nicht gefunden");
     if (alt.status !== "vorgeschlagen") throw new Error("Lohnabzug bereits bearbeitet");
+    // 17.09.2026 (Gate Sweep ④) — et le mois de la retenue : refuser un abzug
+    // referme un compte de paie pour `alt.monat`. Sa sœur `lohnabzugBestaetigen`
+    // demande déjà ce verrou ; refuser d'un côté ce qu'on laisse entrer de
+    // l'autre ne protège rien.
+    await monatsTor(String(alt.monat || "").slice(0, 7));
     const neu = { ...alt, status: "abgelehnt", abgelehntGrund: clean(grund) || null,
       bestaetigtVon: bearbeiter || null, bestaetigtAm: new Date().toISOString() };
     await sSet(FUELREQ_KEY, { ...S,
@@ -1917,6 +1981,15 @@ const kv = {
   /** Freischaltung de l'Aufrechnung par MA (cahier §15) — miroir de la RPC. */
   async aufrechnungFreischalten({ maId, an }) {
     const S = norm(await sGet(FUELREQ_KEY, null));
+    // 17.09.2026 (Gate Sweep ⑦) — LE MÊME ÉTAT, REPOSÉ, N'EST PAS UNE NOUVELLE
+    // DÉCISION. Cette porte touche le SALAIRE et fait sonner le Mitarbeiter :
+    // un second clic lui annonçait une seconde fois une compensation déjà
+    // ouverte (ou déjà levée), et le Verlauf portait deux décisions là où il
+    // n'y en avait qu'une.
+    const kontoVorher = (S.konten || {})[maId] || {};
+    if (!!kontoVorher.aufrechnungFreigeschaltet === !!an)
+      return { maId, aufrechnungFreigeschaltet: !!an,
+        saldo: saldoAus(S.bewegungen.filter((b) => b.maId === maId)) };
     await sSet(FUELREQ_KEY, {
       ...S,
       konten: { ...(S.konten || {}), [maId]: { ...((S.konten || {})[maId] || {}), aufrechnungFreigeschaltet: !!an } },
@@ -2261,6 +2334,8 @@ const _kraftstoffRepositoryRoh = {
   // Cahier §7 (Bloc 4.2) : Belegverlust / fehlendes Geld / PDF nachreichen.
   async belegErgaenzen(a, akteur) { return kv.belegErgaenzen(a, akteur); },
   async belegverlustErfassen(a, akteur, rolle) { return kv.belegverlustErfassen(a, akteur, rolle); },
+  /** @rueckweg bewegungStornieren — la contre-écriture posée ici se reprend
+   *  comme toute autre Bewegung du compte carburant. */
   async vorschussFehlend(a, akteur, rolle) { return kv.vorschussFehlend(a, akteur, rolle); },
 
   /** Tankbeleg autonome depuis le Baustellen-Postfach (Wortlaut 18.07) — KV
@@ -2289,6 +2364,11 @@ const _kraftstoffRepositoryRoh = {
     const S = norm(await sGet(FUELREQ_KEY, null));
     if ((S.rueckzahlungen || []).some((r) => r.anfrageId === anfrageId && r.status === "offen"))
       throw new Error("Rückzahlung bereits angefordert");
+    // 17.09.2026 (Gate Sweep ④) — réclamer un remboursement pose un montant
+    // dû dans le mois de la demande, et sa suite (`rueckzahlungErledigt`)
+    // demande déjà ce verrou. Même lecture du mois qu'elle.
+    const aRueck = (S.anfragen || []).find((x) => x.id === anfrageId) || null;
+    await monatsTor(aRueck ? monatDerAnfrage(aRueck) : "");
     const neu = { id: uid(), anfrageId, maId: maId || null, maName: maName || null,
       betrag: Math.round((+betrag || 0) * 100) / 100, grund: grund || null,
       status: "offen", createdAt: new Date().toISOString(), wer: bearbeiter || null };
@@ -2342,6 +2422,7 @@ const _kraftstoffRepositoryRoh = {
     return neu;
   },
 
+  /** @rueckweg anfrageWiederOeffnen — une demande acceptée se rouvre (la décision n'est pas terminale). */
   async annehmen(args) {
     // S71 — le droit se demande AVANT le RPC : en mode 'tables' l'écriture
     // serveur partait la première, et un magasin KV qui refuse après coup
@@ -2405,6 +2486,9 @@ const _kraftstoffRepositoryRoh = {
   // tranchée par la Lohnbuchhaltung — elle seule remet le compte à zéro.
   async lohnabzugVorschlagen(args) { return kv.lohnabzugVorschlagen(args); },
   async lohnabzugBestaetigen(args) { return kv.lohnabzugBestaetigen(args); },
+  /** Le refus d'une retenue sur salaire — @grund-am-schirm modules/lohn/components/LohnabzuegeTab.jsx
+   *  (la raison entiere est sur l'implementation, plus haut : le mot se demande
+   *  a l'ecran, et la porte ne se tait pas quand il manque — n°237). */
   async lohnabzugAblehnen(args) { return kv.lohnabzugAblehnen(args); },
   // 04.09.2026 — les trois portes de RETOUR. Elles n'ont pas encore de RPC
   // serveur : elles vivent au sidecar KV, comme la relance et le chat, et
@@ -2431,7 +2515,18 @@ const _kraftstoffRepositoryRoh = {
 // ne se chevauchent plus — la seconde relit ce que la première a écrit.
 // Sans cette file, cinq enregistrements lancés ensemble n'en laissaient
 // qu'un. Les lectures pures restent hors file (elles ne perdent rien).
-export const kraftstoffRepository = seriellesRepository(FUELREQ_KEY, _kraftstoffRepositoryRoh, { nurLesen: ["uebersicht", "liste", "offeneAnfragen", "tankbelegPapierkorb"] });
+export const kraftstoffRepository = seriellesRepository(FUELREQ_KEY, _kraftstoffRepositoryRoh, { nurLesen: ["uebersicht", "liste", "offeneAnfragen", "tankbelegPapierkorb"],
+  // 17.09.2026 — domaine `kraftstoff`, avec DEUX METIERS VOISINS nommes :
+  // la RETENUE SUR SALAIRE se decide depuis l'ecran de la Lohnbuchhaltung
+  // (LohnabzuegeTab.jsx) et releve donc de `lohn_abzuege` ; le TANKBELEG
+  // depose au Baustellen-Postfach releve de `dateien` (l'ecran y admet
+  // deja teamleiter et lnb). Les trois lectures que d'autres modules
+  // appellent restent dehors.
+  wache: torWache("kraftstoff", {
+    je: { lohnabzugBestaetigen: "lohn_abzuege", lohnabzugAblehnen: "lohn_abzuege", lohnabzugStornieren: "lohn_abzuege", tankbelegDirektAnlegen: "dateien", tankbelegDirektLoeschen: "dateien" },
+    ohneWache: ["fahrzeuge", "leitstand", "lohnabzuege"],
+  }),
+});
 
 // ============================================================
 //  Seed DÉMO — recette réaliste, DEUX perspectives :

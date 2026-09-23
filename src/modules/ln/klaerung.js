@@ -15,6 +15,7 @@
 //  par Schicht pour le SAKRA, le LN-Manager et l'Einsatzleiter.
 // ============================================================
 import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
+import { torWache } from "../../lib/torwache.js";
 import { clean } from "../../lib/format.js";
 import { queryClient } from "../../data/queryClient.js";
 import { logEreignis } from "../../lib/verlauf.js";
@@ -48,6 +49,8 @@ const _roh = {
   },
 
   /** Le LN-Manager pose sa question — rattachée à la Schicht, avec pièces. */
+  /** @rueckweg abschliessen — une question posée ne se dépose pas : le FIL
+   *  qu'elle ouvre se ferme, et c'est la sortie que le module lui donne. */
   async fragen({ ref, baustelle, frage, dateien = [] }, akteur) {
     if (!ref || ref.weekTag == null || ref.bi == null || ref.tag == null)
       throw new Error("Schicht-Bezug fehlt");
@@ -60,7 +63,14 @@ const _roh = {
       entscheidung: null, entschiedenVon: null, abschlussTs: null,
       createdAt: new Date().toISOString() };
     const alt = await _roh.liste();
+    // 17.09.2026 (Gate Sweep ⑦) — la même question, sur la même Schicht, deux
+    // fois de suite : le fil n'en ouvre qu'un. Sans cela, l'Einsatzleitung
+    // recevait deux cloches et devait répondre deux fois à la même chose.
+    const schonGefragt = alt.find((x) => x && x.status === "offen"
+      && refKey(x.ref) === refKey(k.ref) && clean(x.frage) === k.frage);
+    if (schonGefragt) return schonGefragt;
     await sSet(KLAERUNG_KEY, [...alt, k]);
+
     await logEreignis({ domaene: "ln", aktion: "klaerung_gefragt", akteur: k.von,
       ref: refKey(k.ref), details: { baustelle: k.baustelle, frage: k.frage } });
     // ------------------------------------------------------------
@@ -126,12 +136,29 @@ const _roh = {
     await logEreignis({ domaene: "ln", aktion: "klaerung_abgeschlossen", akteur: neu.entschiedenVon,
       ref: refKey(k.ref), vorher: k.status, nachher: "abgeschlossen",
       details: { entscheidung: neu.entscheidung } });
+    // 17.09.2026 (Gate Sweep ⑩) — LA DÉCISION REVIENT À QUI A RÉPONDU. Le fil
+    // partait du LN-Management vers l'Einsatzleitung (`fragen`), la réponse
+    // revenait au LN-Management (`antworten`) — et la DÉCISION finale, qui
+    // clôt l'affaire, ne repartait vers personne : celui qui avait pris le
+    // temps de répondre ne savait jamais ce qu'on en avait fait.
+    await melde({ an: "dispo:einsatzleiter", typ: "ln_klaerung",
+      id: `ln-klaerung-zu:${k.id}`, prioritaet: "normal",
+      titel: "Klärung abgeschlossen — " + (k.baustelle || refKey(k.ref)),
+      text: neu.entscheidung,
+      ziel: { view: "durchfuehrung", weekTag: k.ref.weekTag, bi: k.ref.bi, tag: k.ref.tag } });
     invalidiere();
     return neu;
   },
 };
 
-export const klaerungRepository = seriellesRepository(KLAERUNG_KEY, _roh, { nurLesen: ["liste"] });
+export const klaerungRepository = seriellesRepository(KLAERUNG_KEY, _roh, { nurLesen: ["liste"],
+  // 17.09.2026 — domaine `ln`, SAUF la reponse : on repond a une Klaerung
+  // depuis le tableau de la Durchfuehrung (DurchfuehrungBoard.jsx), et c'est
+  // le domaine `durchfuehrung` qui dit qui tient ce tableau.
+  wache: torWache("ln", {
+    je: { antworten: "durchfuehrung" },
+  }),
+});
 
 // ============================================================
 //  Seed DÉMO (n°92) — une Klärung OUVERTE (l'Einsatzleitung la voit sur

@@ -96,7 +96,7 @@ beforeEach(async () => {
 // ------------------------------------------------------------
 describe("S33 · UNIT — les trois branches manquantes de la cascade", () => {
   it("① Fahrgemeinschaft : le trajet SURVIT sans conducteur, les passagers restent", async () => {
-    const r = await fahrgemeinschaftRepository.mitarbeiterEntfernt(WEG, "Wilfrid");
+    const r = await fahrgemeinschaftRepository.mitarbeiterEntfernt(WEG, "Wilfrid", null, "Banc: Austritt");
     expect(r.alsFahrer).toBe(1);
     const fahrten = await fahrgemeinschaftRepository.liste();
     // Signature d'échec nommée : « la Fahrgemeinschaft entièrement supprimée ».
@@ -115,7 +115,7 @@ describe("S33 · UNIT — les trois branches manquantes de la cascade", () => {
   });
 
   it("② Fahrgemeinschaft §23b : même règle sur l'autre registre, l'HISTOIRE close ne bouge pas", async () => {
-    const r = await fahrgemeinschaftenRepository.mitarbeiterEntfernt(WEG, "Wilfrid");
+    const r = await fahrgemeinschaftenRepository.mitarbeiterEntfernt(WEG, "Wilfrid", null, "Banc: Austritt");
     expect(r.alsFahrer, "seul le trajet vivant est touché").toBe(1);
     const liste = await fahrgemeinschaftenRepository.liste();
     const vivant = liste.find((x) => x.id === "fg-s33-1");
@@ -128,7 +128,7 @@ describe("S33 · UNIT — les trois branches manquantes de la cascade", () => {
   });
 
   it("③ Unterkunft : le lit se libère À LA DATE, le séjour n'est pas effacé", async () => {
-    const r = await unterkunftRepository.mitarbeiterEntfernt(WEG, "Wilfrid", "2026-09-21");
+    const r = await unterkunftRepository.mitarbeiterEntfernt(WEG, "Wilfrid", "2026-09-21", "Banc: Austritt");
     expect(r).toEqual({ belegungen: 1, haeuser: 1 });
     const [u] = await unterkunftRepository.liste();
     expect(u.belegungen, "on FERME, on ne supprime pas").toHaveLength(3);
@@ -142,7 +142,7 @@ describe("S33 · UNIT — les trois branches manquantes de la cascade", () => {
   });
 
   it("④ Unterkunft : une fin ne précède JAMAIS le début (la garde de `freigeben`)", async () => {
-    await unterkunftRepository.mitarbeiterEntfernt(WEG, "Wilfrid", "2026-07-01");
+    await unterkunftRepository.mitarbeiterEntfernt(WEG, "Wilfrid", "2026-07-01", "Banc: Austritt");
     const [u] = await unterkunftRepository.liste();
     expect(u.belegungen.find((x) => x.id === "b-s33-1").bis,
       "une occupation qui n'a jamais eu lieu fausse les nuits, donc les euros").toBe("2026-08-01");
@@ -150,7 +150,7 @@ describe("S33 · UNIT — les trois branches manquantes de la cascade", () => {
 
   it("⑤ Material : RIEN ne se rend tout seul — le stock ne bouge pas d'un gramme", async () => {
     const vorher = await sGet(MATERIAL_KEY, null);
-    const r = await materialRepository.mitarbeiterEntfernt(WEG, "Wilfrid");
+    const r = await materialRepository.mitarbeiterEntfernt(WEG, "Wilfrid", null, "Banc: Austritt");
     expect(r).toEqual({ positionen: 1, artikel: 1 });
     const S = await sGet(MATERIAL_KEY, null);
     // LA signature d'échec du scénario : « le matériel qui rentre tout seul ».
@@ -171,7 +171,7 @@ describe("S33 · UNIT — les trois branches manquantes de la cascade", () => {
 // ------------------------------------------------------------
 describe("S33 · KETTE — un seul clic, toute la cascade", () => {
   it("⑥ `verwaltungRepository.mitarbeiterEntfernt` sert les trois branches d'un coup", async () => {
-    const r = await verwaltungRepository.mitarbeiterEntfernt(WEG, "Wilfrid");
+    const r = await verwaltungRepository.mitarbeiterEntfernt(WEG, "Wilfrid", null, "Banc: Austritt");
     expect(r.fahrgemeinschaften, "les DEUX registres du module").toBe(2);
     expect(r.betten).toBe(1);
     expect(r.material).toBe(1);
@@ -184,7 +184,7 @@ describe("S33 · KETTE — un seul clic, toute la cascade", () => {
   });
 
   it("⑦ Verlauf : UNE ENTRÉE PAR CONSÉQUENCE, jamais une seule ligne fourre-tout", async () => {
-    await verwaltungRepository.mitarbeiterEntfernt(WEG, "Wilfrid");
+    await verwaltungRepository.mitarbeiterEntfernt(WEG, "Wilfrid", null, "Banc: Austritt");
     const v = await verlaufListe();
     const par = (aktion) => v.filter((e) => e.aktion === aktion);
     expect(par("fahrer_entfallen"), "un trajet ici, un trajet là").toHaveLength(2);
@@ -201,7 +201,7 @@ describe("S33 · KETTE — un seul clic, toute la cascade", () => {
   });
 
   it("⑧ Notifications : une cloche par domaine concerné, AUCUN doublon au rejeu", async () => {
-    await verwaltungRepository.mitarbeiterEntfernt(WEG, "Wilfrid");
+    await verwaltungRepository.mitarbeiterEntfernt(WEG, "Wilfrid", null, "Banc: Austritt");
     const fg = await notificationsRepository.list({ art: "dispo", drole: "fahrgemeinschaft" });
     const uk = await notificationsRepository.list({ art: "dispo", drole: "unterkunft" });
     const mat = await notificationsRepository.list({ art: "dispo", drole: "material" });
@@ -211,14 +211,14 @@ describe("S33 · KETTE — un seul clic, toute la cascade", () => {
     expect(mien(mat, "material_offen_nach_austritt")).toHaveLength(1);
     // Rejouer le geste REMPLACE l'avis (id déterministe) au lieu d'en empiler
     // un second — « 5 cloches, aucun doublon ».
-    await verwaltungRepository.mitarbeiterEntfernt(WEG, "Wilfrid");
+    await verwaltungRepository.mitarbeiterEntfernt(WEG, "Wilfrid", null, "Banc: Austritt");
     expect(mien(await notificationsRepository.list({ art: "dispo", drole: "unterkunft" }),
       "unterkunft_belegung_beendet")).toHaveLength(1);
   });
 
   it("⑨ rejouée, la cascade ne fabrique rien de nouveau (bord : le double clic)", async () => {
-    await verwaltungRepository.mitarbeiterEntfernt(WEG, "Wilfrid");
-    const zweite = await verwaltungRepository.mitarbeiterEntfernt(WEG, "Wilfrid");
+    await verwaltungRepository.mitarbeiterEntfernt(WEG, "Wilfrid", null, "Banc: Austritt");
+    const zweite = await verwaltungRepository.mitarbeiterEntfernt(WEG, "Wilfrid", null, "Banc: Austritt");
     expect(zweite.fahrgemeinschaften, "plus personne à retirer du volant").toBe(0);
     expect(zweite.betten, "l'occupation est déjà close").toBe(0);
     expect(zweite.material, "la position est déjà marquée").toBe(0);
@@ -227,10 +227,10 @@ describe("S33 · KETTE — un seul clic, toute la cascade", () => {
   });
 
   it("⑩ un id qui ne désigne personne ne détruit rien, et le rendu NOMME ses branches", async () => {
-    const r = await verwaltungRepository.mitarbeiterEntfernt(null, "Wilfrid");
+    const r = await verwaltungRepository.mitarbeiterEntfernt(null, "Wilfrid", null, "Banc: Austritt");
     expect(r).toEqual({ archiviert: 0, nachweise: 0, freigaben: 0, antraege: 0,
       sonstige: 0, fahrzeuge: 0, fahrgemeinschaften: 0, betten: 0, material: 0 });
-    const leer = await verwaltungRepository.mitarbeiterEntfernt("p-s33-niemand", "Wilfrid");
+    const leer = await verwaltungRepository.mitarbeiterEntfernt("p-s33-niemand", "Wilfrid", null, "Banc: Austritt");
     expect(leer.fahrgemeinschaften).toBe(0);
     expect(leer.betten).toBe(0);
     expect(leer.material).toBe(0);

@@ -189,8 +189,8 @@ describe("R04 · A6 — deux fois le même geste ne fait jamais deux fois l'effe
     await verwaltungRepository.urlaubSpeichern(MA, { anspruch: 24, genommen: 0, uebertrag: 0, jahr: 2026 }, "Ida");
     await verwaltungRepository.urlaubVerbuchen({
       maId: MA, antragId: "A-ST", von: "2026-06-01", bis: "2026-06-05", akteur: "Ida" });
-    const s1 = await verwaltungRepository.urlaubStornieren({ maId: MA, antragId: "A-ST", akteur: "Ida" });
-    const s2 = await verwaltungRepository.urlaubStornieren({ maId: MA, antragId: "A-ST", akteur: "Ida" });
+    const s1 = await verwaltungRepository.urlaubStornieren({ maId: MA, antragId: "A-ST", akteur: "Ida", grund: "Banc: geprüfte Löschung" });
+    const s2 = await verwaltungRepository.urlaubStornieren({ maId: MA, antragId: "A-ST", akteur: "Ida", grund: "Banc: geprüfte Löschung" });
     expect(s1.tage).toBe(5);
     expect(s2.tage).toBe(0);
     expect(s2.konto.genommen).toBe(0);

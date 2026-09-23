@@ -5,6 +5,7 @@
 //  quand, qui, ancien → nouveau, motif. Écritures sérialisées.
 // ============================================================
 import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
+import { torWache } from "../../lib/torwache.js";
 import { clean, euro, gleicherName } from "../../lib/format.js";
 import { queryClient } from "../../data/queryClient.js";
 import { logEreignis } from "../../lib/verlauf.js";
@@ -94,6 +95,14 @@ const _roh = {
       betten: Array.isArray(daten.betten) ? daten.betten.map((b) => clean(b)).filter(Boolean) : [],
       belegungen: [], zahlungen: [], ts: new Date().toISOString() };
     const alt = await _roh.liste();
+    // 17.09.2026 (Gate Sweep ⑦) — LA MEME MAISON N'EST PAS DEUX MAISONS. Un
+    // second envoi du formulaire (reseau lent, double clic) ouvrait une
+    // seconde fiche au meme nom et a la meme adresse : deux parcs, deux
+    // capacites, et la repartition des loyers coupee en deux. On rend celle
+    // qui existe deja.
+    const zwilling = alt.find((x) => x
+      && clean(x.name) === clean(u.name) && clean(x.adresse) === clean(u.adresse));
+    if (zwilling) return zwilling;
     await sSet(UNTERKUNFT_KEY, { unterkuenfte: [...alt, u] });
     await logEreignis({ domaene: "unterkunft", aktion: "angelegt", akteur, ref: u.id,
       details: { name: u.name, adresse: u.adresse } });
@@ -150,6 +159,13 @@ const _roh = {
     const alt = await _roh.liste();
     const u = alt.find((x) => x.id === id);
     if (!u) return false;
+    // 17.09.2026 (Gate Sweep ⑤) — ET ELLE DIT POURQUOI. Le geste emporte les
+    // affectations en cascade (plus bas) et sort du parc une adresse ou des
+    // hommes ont dormi ; l'ecran le demande deja (`UnterkunftHaeuser.jsx`, le
+    // motif part en troisieme argument), la porte ne s'en remettait qu'a lui.
+    // Meme mot que sa voisine `zahlungLoeschen` : la maison ne connait pas
+    // d'effacement muet.
+    if (!clean(grund)) throw new Error("Grund der Löschung ist Pflicht.");
     await sSet(UNTERKUNFT_KEY, { unterkuenfte: alt.filter((x) => x.id !== id) });
 
     // La cascade — on compte ce qui part, pour le dire au Verlauf.
@@ -449,6 +465,11 @@ const _roh = {
     const alt = await _roh.liste();
     const u = alt.find((x) => x.id === id);
     if (!u) throw new Error("Unterkunft nicht gefunden.");
+    // 17.09.2026 (Gate Sweep ④) — un loyer encaisse tombe dans le mois qu'il
+    // nomme, et sa voisine `zahlungLoeschen` refuse deja sur un mois clos.
+    // Encaisser dans un mois arrete pendant qu'on interdit d'y effacer ne
+    // protege rien : la paie de ce mois a deja ete lue.
+    await monatSperrePruefen(monat, "Zahlung erfassen");
     const z = { id: rid(), monat, betrag: +betrag,
       bezahltAm: bezahltAm || heuteIso(), notiz, akteur: akteur || "Verwaltung" };
     const neu = { ...u, zahlungen: [...(u.zahlungen || []), z] };
@@ -508,6 +529,19 @@ const _roh = {
     await sSet(UNTERKUNFT_KEY, { unterkuenfte: alt.map((x) => (x.id === u.id ? neu : x)) });
     await logEreignis({ domaene: "unterkunft", aktion: "freigegeben", akteur, ref: id,
       vorher: b.bis || "offen", nachher: ende, details: { wer: b.name || b.maId } });
+    // 17.09.2026 (Gate Sweep ⑩) — ET L'HOMME L'APPREND. L'entree lui ecrit
+    // « Unterkunft zugewiesen » (l.291) ; la sortie ne lui ecrivait rien, et
+    // sa cloche continuait d'annoncer un lit qu'il n'a plus. MEME id : l'avis
+    // n'est pas double, il est REMPLACE par son issue — sinon l'homme lit a la
+    // fois qu'il loge ici et qu'il en est parti.
+    if (b.maId) {
+      const woEnde = [u.name, clean(u.adresse)].filter(Boolean).join(" · ");
+      await melde({ id: `uk-belegt:${b.maId}:${b.id}`, an: "ma:" + b.maId,
+        typ: "unterkunft_beendet", prioritaet: "info",
+        titel: "Aufenthalt beendet",
+        text: `${woEnde} — ${tagVon(b)} → ${ende}.`,
+        ziel: { view: "unterkunft" } });
+    }
     // 05.09.2026 · S53 — l'autre porte du raccourcissement. « ↩ auszieht
     // heute » borne le séjour exactement comme le champ `bis` ; si le
     // double loyer disparaît, son avis doit partir par ICI aussi, sinon la
@@ -542,6 +576,19 @@ const _roh = {
       grund: clean(grund), ref: id,
       vorher: `${tagVon(b)}→${b.bis}`, nachher: `${tagVon(b)}→offen`,
       details: { wer: b.name || b.maId, haus: u.name } });
+    // 17.09.2026 (Gate Sweep ⑩) — ET L'HOMME L'APPREND. Decider qu'il dort
+    // encore la, c'est decider que ses nuits comptent et que le loyer se
+    // repartit autrement : il doit le lire, pas le deviner sur sa fiche de
+    // paie. Meme id que l'avis d'entree et que l'avis de fin : une seule
+    // cloche par sejour, qui porte toujours l'etat du jour.
+    if (b.maId) {
+      const woAuf = [u.name, clean(u.adresse)].filter(Boolean).join(" · ");
+      await melde({ id: `uk-belegt:${b.maId}:${b.id}`, an: "ma:" + b.maId,
+        typ: "unterkunft_zugewiesen", prioritaet: "wichtig",
+        titel: "Aufenthalt läuft weiter",
+        text: `${woAuf} — ${tagVon(b)} → offen.`,
+        ziel: { view: "unterkunft" } });
+    }
     invalidiere();
     return nb;
   },
@@ -655,7 +702,12 @@ const _roh = {
   },
 };
 
-export const unterkunftRepository = seriellesRepository(UNTERKUNFT_KEY, _roh, { nurLesen: ["liste"] });
+export const unterkunftRepository = seriellesRepository(UNTERKUNFT_KEY, _roh, { nurLesen: ["liste"],
+  // 17.09.2026 — domaine `unterkunft`.
+  wache: torWache("unterkunft", {
+    ohneWache: ["mitarbeiterEntfernt"],
+  }),
+});
 
 // ============================================================
 //  Seed DÉMO (n°92 : la démo respecte TOUTES les fonctionnalités) —
@@ -1022,6 +1074,7 @@ const _zuordnungen = {
   },
 
   /** Clore : la Zuordnung reste, bornée — l'histoire des coûts en a besoin. */
+  /** @rueckweg wiederOeffnen — une affectation close se rouvre. */
   async beenden(id, bis, akteur, grund) {
     const alt = await _zuordnungen.liste();
     const z = alt.find((x) => x.id === id);
@@ -1114,7 +1167,9 @@ const _zuordnungen = {
   },
 };
 export const unterkunftZuordnungRepository =
-  seriellesRepository(UNTERKUNFT_ZUORDNUNG_KEY, _zuordnungen, { nurLesen: ["liste"] });
+  seriellesRepository(UNTERKUNFT_ZUORDNUNG_KEY, _zuordnungen, { nurLesen: ["liste"],
+  wache: torWache("unterkunft"),
+});
 
 // ------------------------------------------------------------
 //  §5C — LES VERTRÄGE. Règle 13 : un contrat ne se SUPPRIME pas —
@@ -1212,6 +1267,7 @@ const _vertraege = {
     return nv;
   },
 
+  /** @rueckweg wiederOeffnen — un contrat clos se rouvre. */
   async beenden(id, bis, akteur, grund) {
     const alt = await _vertraege.liste();
     const v = alt.find((x) => x.id === id);
@@ -1243,7 +1299,9 @@ const _vertraege = {
   },
 };
 export const unterkunftVertragRepository =
-  seriellesRepository(UNTERKUNFT_VERTRAG_KEY, _vertraege, { nurLesen: ["liste"] });
+  seriellesRepository(UNTERKUNFT_VERTRAG_KEY, _vertraege, { nurLesen: ["liste"],
+  wache: torWache("unterkunft"),
+});
 
 // ------------------------------------------------------------
 //  §5D — LES ZAHLUNGEN : Soll contre Ist, échéance par échéance.
@@ -1265,6 +1323,10 @@ const _zahlungenNeu = {
     const alt = await _zahlungenNeu.liste();
     const schon = alt.find((x) => x.id === id);
     if (schon) return schon;                     // anti-doublon : l'existante fait foi
+    // 17.09.2026 (Gate Sweep ④) — l'echeance NAIT dans le mois qu'elle porte.
+    // Apres l'anti-doublon, comme partout ici : un plan rejoue rend ses
+    // echeances deja plantees sans rien juger de neuf.
+    await monatSperrePruefen(daten.monat, "Zahlung planen");
     const z = { id, unterkunftId: daten.unterkunftId || "", vertragId: daten.vertragId || "",
       monat: daten.monat || "", faelligAm: daten.faelligAm,
       betragSoll: +daten.betragSoll, betragIst: 0, bezahltAm: "",
@@ -1278,6 +1340,7 @@ const _zahlungenNeu = {
 
   /** Le plan d'échéances d'un contrat, mois par mois jusqu'à `bisMonat` —
    *  idempotent grâce aux ids déterministes : les mois déjà plantés restent. */
+  /** @rueckweg loeschen — une échéance du plan se retire. */
   async planErzeugen(vertragId, bisMonat, akteur) {
     const v = (await _vertraege.liste()).find((x) => x.id === vertragId);
     if (!v) throw new Error("Vertrag nicht gefunden.");
@@ -1298,6 +1361,10 @@ const _zahlungenNeu = {
     const alt = await _zahlungenNeu.liste();
     const z = alt.find((x) => x.id === id);
     if (!z) throw new Error("Zahlung nicht gefunden.");
+    // 17.09.2026 (Gate Sweep ④) — l'acompte s'ajoute au mois DE L'ECHEANCE
+    // (`z.monat`, que la ligne de Verlauf nomme plus bas) : ses deux voisines,
+    // `korrigieren` et `loeschen`, refusent deja sur un mois clos.
+    await monatSperrePruefen(z.monat, "Zahlung erfassen");
     const nz = { ...z, betragIst: Math.round(((+z.betragIst || 0) + +betrag) * 100) / 100,
       bezahltAm: bezahltAm || heuteIso(),
       notiz: notiz || z.notiz };
@@ -1310,6 +1377,7 @@ const _zahlungenNeu = {
   },
 
   /** « In Klärung » est une DÉCISION — posée et levée explicitement, tracée. */
+  /** @rueckweg korrigieren — une clarification se corrige. */
   async klaerung(id, an, akteur, grund) {
     const alt = await _zahlungenNeu.liste();
     const z = alt.find((x) => x.id === id);
@@ -1393,7 +1461,16 @@ const _zahlungenNeu = {
   },
 };
 export const unterkunftZahlungRepository =
-  seriellesRepository(UNTERKUNFT_ZAHLUNG_KEY, _zahlungenNeu, { nurLesen: ["liste"] });
+  seriellesRepository(UNTERKUNFT_ZAHLUNG_KEY, _zahlungenNeu, { nurLesen: ["liste"],
+  // 17.09.2026 — domaine `unterkunft`, SANS EXCEPTION. `planen` avait ete
+  // exceptee comme « porte interne » : c'est faux au sens de la garde.
+  // `planErzeugen` passe par l'objet brut (`_zahlungenNeu.planen`) et ne la
+  // voit donc jamais, et personne d'autre ne l'appelle du dehors (mesure du
+  // 17.09 : deux appelants, tous deux sur `planErzeugen`). L'exception
+  // n'ouvrait rien a la cascade — elle ne faisait qu'ouvrir la porte a qui
+  // n'en a pas le droit.
+  wache: torWache("unterkunft"),
+});
 
 // ------------------------------------------------------------
 //  §17 — LES REGELN : les seuils du module se règlent DANS l'app.
@@ -1411,6 +1488,11 @@ const _regeln = {
       throw new Error("vertragWarnTage: positive Zahl.");
     const alt = await _regeln.lesen();
     const neu = regelnMitStandard({ ...alt, ...p });
+    // 17.09.2026 (Gate Sweep ⑦) — LES MEMES SEUILS, REPOSES, NE SONT PAS UN
+    // REGLAGE. Un formulaire renvoye sans rien changer ecrivait une ligne de
+    // Verlauf « regeln_geaendert » avec un avant et un apres identiques : le
+    // journal racontait une decision qui n'a pas eu lieu (n°158 a l'envers).
+    if (JSON.stringify(neu) === JSON.stringify(alt)) return alt;
     await sSet(UNTERKUNFT_REGELN_KEY, neu);
     await logEreignis({ domaene: "unterkunft", aktion: "regeln_geaendert", akteur,
       vorher: JSON.stringify(alt), nachher: JSON.stringify(neu),
@@ -1420,7 +1502,9 @@ const _regeln = {
   },
 };
 export const unterkunftRegelnRepository =
-  seriellesRepository(UNTERKUNFT_REGELN_KEY, _regeln, { nurLesen: ["lesen"] });
+  seriellesRepository(UNTERKUNFT_REGELN_KEY, _regeln, { nurLesen: ["lesen"],
+  wache: torWache("unterkunft"),
+});
 
 // ------------------------------------------------------------
 //  §16 — SIGNALER UN PROBLÈME : l'acte est tracé, la Verwaltung et

@@ -59,7 +59,7 @@ describe("la saisie corrige les chiffres, elle n'efface pas l'histoire", () => {
     await verwaltungRepository.urlaubSpeichern("ma-ben",
       { anspruch: 30, genommen, uebertrag: 0, jahr: 2026 });
 
-    const r = await verwaltungRepository.urlaubStornieren({ maId: "ma-ben", antragId: "a-2" });
+    const r = await verwaltungRepository.urlaubStornieren({ maId: "ma-ben", antragId: "a-2", grund: "Banc: geprüfte Löschung" });
     expect(r.tage, "le salarié récupère ses jours").toBe(genommen);
     const fin = (await verwaltungRepository.uebersicht()).urlaubKonto["ma-ben"];
     expect(fin.genommen).toBe(0);

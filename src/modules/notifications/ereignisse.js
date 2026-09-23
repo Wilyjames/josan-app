@@ -1191,6 +1191,31 @@ export function aufgabeRueckmeldungNotif(gesetztVon, { aufgabeId, titel,
  * reste à faire. Un seul id (`aufgabe:<id>:<rolle>:status`) : le dernier
  * verdict remplace le précédent, comme du côté des Ziele.
  */
+/** 23.09.2026 (Gate Sweep ⑩) — L'ENDABNAHME LEVÉE. Même id que l'avis
+ *  « geprüft » de `aufgabeUrteilNotif` : l'Abteilung ne garde pas une cloche
+ *  qui affirme une réception annulée, elle lit à la place ce qui l'a
+ *  annulée, et pourquoi. */
+export function aufgabePruefungAufgehobenNotif(besitzerRolle, { aufgabeId, titel,
+  status = null, grund = null, wer = null } = {}) {
+  const r = clean(besitzerRolle);
+  const aid = clean(aufgabeId);
+  if (!r || !aid) return null;
+  const was = clean(titel) || "Aufgabe";
+  const g = clean(grund);
+  return {
+    id: `aufgabe:${aid}:${r}:status`,
+    an: "dispo:" + r,
+    typ: "aufgabe_pruefung_aufgehoben",
+    prioritaet: "wichtig",
+    titel: "Endabnahme aufgehoben",
+    text: `Aufgabe „${was}“ ist nicht mehr geprüft`
+      + (status ? ` (jetzt: ${status})` : "")
+      + (g ? ` — ${g}` : "")
+      + (clean(wer) ? ` · ${clean(wer)}` : "") + ".",
+    ziel: { view: ZIEL_VIEW },
+  };
+}
+
 export function aufgabeUrteilNotif(besitzerRolle, { aufgabeId, titel,
   status = null, nachbesserung = null, wer = null } = {}) {
   const r = clean(besitzerRolle);

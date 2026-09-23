@@ -217,7 +217,7 @@ describe("Szenario 1A — Mitarbeiter : sa semaine entière, seule", () => {
     // ⑰ photos : deux ajoutées, une supprimée
     await dateienRepository.fotoHinzufuegen(`${TAG}|0`, { id: "foto-1", fileId: "f1", name: "vorher.jpg", von: ANNA.name });
     await dateienRepository.fotoHinzufuegen(`${TAG}|0`, { id: "foto-2", fileId: "f2", name: "unscharf.jpg", von: ANNA.name });
-    await dateienRepository.fotoLoeschen(`${TAG}|0`, "foto-2");
+    await dateienRepository.fotoLoeschen(`${TAG}|0`, "foto-2", "", "", "Doppelt hochgeladen");
     const fotos = await dateienRepository.fotosList();
     expect(fotos[`${TAG}|0`], "⑰ une seule photo doit rester").toHaveLength(1);
     expect(fotos[`${TAG}|0`][0].id, "…et c'est la bonne").toBe("foto-1");

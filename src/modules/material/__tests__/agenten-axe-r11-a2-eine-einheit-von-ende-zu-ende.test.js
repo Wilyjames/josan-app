@@ -187,7 +187,7 @@ describe("R11 · A3 — le cycle de vie de l'article et celui de la position", (
     expect(portee.name, "la boite dit LAQUELLE des lignes elle efface").toBe("P-A3 Kabeltrommel");
     expect(portee.bewegungen, "elle dit combien d ecritures partent avec l article").toBe(3);
     expect(portee.draussen).toBe(0);
-    await materialRepository.inventarLoeschen(neu.id);
+    await materialRepository.inventarLoeschen(neu.id, "Artikel wird nicht mehr geführt");
     expect(state().inventar.find((a) => a.id === neu.id)).toBeUndefined();
     expect(bew().filter((b) => b.artikelId === neu.id), "aucun orphelin au suivi").toEqual([]);
   });

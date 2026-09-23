@@ -110,7 +110,7 @@ describe("le barème, réglé par l'entreprise", () => {
   it("revenir au standard efface le réglage", async () => {
     await notationRepository.regelnSpeichern({ deltas: { stellungnahme: -30 } });
     expect((await notationRepository.uebersicht()).regelnEigen).toBe(true);
-    await notationRepository.regelnZuruecksetzen();
+    await notationRepository.regelnZuruecksetzen("Zurueck zum Hausstandard");
     const u = await notationRepository.uebersicht();
     expect(u.regelnEigen).toBe(false);
     expect(u.regeln.deltas.stellungnahme).toBe(-5);

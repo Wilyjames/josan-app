@@ -13,10 +13,11 @@
 //  de la note, lui, ne sort pas d'ici (Wortlaut 32 : la note reste interne).
 // ============================================================
 import { sGet, sSet, DEMO, seriellesRepository } from "../../lib/storage.js";
+import { torWache } from "../../lib/torwache.js";
 import { queryClient } from "../../data/queryClient.js";
 import { notificationsRepository } from "../notifications/repository.js";
 import { clean } from "../../lib/format.js";
-import { logEreignis, verlaufListe } from "../../lib/verlauf.js";
+import { logEreignis, verlaufListe, verlaufAkteur } from "../../lib/verlauf.js";
 import {
   stellungnahmeFehler, verursacherEreignis, puenktlichkeitDelta, SCHULD_STATUS,
   regelnFehler, notationRegelnMitStandard, schuldEntscheidungFehler,
@@ -191,22 +192,36 @@ const kv = {
     const S = norm(await sGet(NOTATION_KEY, null));
     const regeln = notationRegelnMitStandard(r);
     const d = regelnDiff(S.regeln, regeln);
-    await sSet(NOTATION_KEY, { ...S, regeln });
     // n°206 : enregistrer un barème identique n'est pas un changement — une
     // trace de non-événement rend le journal illisible, donc inutile.
+    // 17.09.2026 (Gate Sweep ⑦) — ET L'ÉCRITURE NON PLUS. La règle du n°206
+    // ne tenait que le journal : le magasin, lui, était réécrit à chaque
+    // envoi du formulaire, version comprise. Un second clic faisait donc
+    // trébucher l'écriture SIMULTANÉE d'un autre écran (collision de version)
+    // pour un barème qui n'avait pas bougé d'un point.
+    if (!d.anzahl) return regeln;
+    await sSet(NOTATION_KEY, { ...S, regeln });
     if (d.anzahl) await spure({ aktion: "bewertungsregeln_geaendert",
       vorher: d.vorher, nachher: d.nachher, details: { geaendert: d.anzahl } });
     return regeln;
   },
 
   /** Revenir au barème d'origine. */
-  async regelnZuruecksetzen() {
+  async regelnZuruecksetzen(grund) {
+    // 17.09.2026 (Gate Sweep ⑤) — LE RETOUR AU STANDARD DIT POURQUOI. Ce
+    // geste change ce que coûtera la prochaine faute de chaque homme de la
+    // maison : le journal en garde l'avant et l'après, il lui manquait la
+    // seule chose qu'un lecteur ne pourra jamais reconstituer — la raison.
+    if (!clean(grund)) throw new Error("Grund ist Pflicht");
     const S = norm(await sGet(NOTATION_KEY, null));
     const d = regelnDiff(S.regeln, null);
+    // 17.09.2026 (Gate Sweep ⑦) — et un barème DÉJÀ au standard ne s'y remet
+    // pas une seconde fois : rien à écrire, rien à raconter.
+    if (!d.anzahl) return notationRegelnMitStandard(null);
     await sSet(NOTATION_KEY, { ...S, regeln: null });
     // Revenir au standard est un changement comme un autre : il change ce
     // que coûtera la prochaine faute, donc il se trace.
-    if (d.anzahl) await spure({ aktion: "bewertungsregeln_zurueckgesetzt",
+    await spure({ aktion: "bewertungsregeln_zurueckgesetzt", grund: clean(grund),
       vorher: d.vorher, nachher: d.nachher, details: { geaendert: d.anzahl } });
     return notationRegelnMitStandard(null);
   },
@@ -216,6 +231,13 @@ const kv = {
   async bewertungHinzufuegen(e) {
     if (!e || !e.mitarbeiterId) throw new Error("Mitarbeiter fehlt");
     const S = norm(await sGet(NOTATION_KEY, null));
+    // 17.09.2026 (Gate Sweep ⑦) — LE MEME POINT, POSE DEUX FOIS, COMPTE
+    // DOUBLE. C'est LE geste qui fait bouger une note : un rejeu de file ou un
+    // double clic retirait deux fois les mêmes points à un homme, et rien ne
+    // le disait. Quand l'appelant nomme son écriture (`e.id`), on rend celle
+    // qui existe déjà.
+    const schon = e.id && S.bewertungEreignisse.find((x) => x && x.id === e.id);
+    if (schon) return schon;
     const neu = {
       id: e.id || uid(), mitarbeiterId: e.mitarbeiterId,
       quelle: e.quelle || "manuell", delta: +e.delta || 0,
@@ -259,7 +281,7 @@ const kv = {
    *  durchgeführt », puis reconnaît son erreur). Sans cela, la note du
    *  Mitarbeiter reste punie pour une faute qui n'a pas eu lieu — et il n'a
    *  aucun moyen de le faire corriger. */
-  async bewertungZuruecknehmen({ mitarbeiterId, quelle, refId }) {
+  async bewertungZuruecknehmen({ mitarbeiterId, quelle, refId, akteur = null }) {
     if (!mitarbeiterId || !refId) return { entfernt: 0 };
     const S = norm(await sGet(NOTATION_KEY, null));
     const bleibt = S.bewertungEreignisse.filter((e) =>
@@ -274,7 +296,13 @@ const kv = {
     if (entfernt) {
       const weg = S.bewertungEreignisse.filter((e) => !bleibt.includes(e));
       const punkte = weg.reduce((s, e) => s + (+e.delta || 0), 0);
+      // 17.09.2026 (Gate Sweep ①) — ET LA MAIN QUI L'A VOULU. Cette cascade
+      // REMONTE la note d'un homme ; le journal disait quel malus partait,
+      // jamais qui l'avait décidé. L'appelant le sait toujours (la décision
+      // sur la proposition, la correction du constat, celle du pointage) : il
+      // le passe, et à défaut la session parle.
       await spure({ aktion: "bewertung_zurueckgenommen", ref: refId,
+        akteur: akteur || (verlaufAkteur() || {}).name || null,
         vorher: String(S.bewertungEreignisse.length), nachher: String(bleibt.length),
         details: { mitarbeiterId, quelle: quelle || null, entfernt, punkte } });
     }
@@ -307,7 +335,7 @@ const kv = {
   //  plus — la faute exacte que cette porte a été écrite pour éviter.
   //  `entfernt` compte tout ce qui est retiré ; `punkte`, LES POINTS RENDUS À
   //  LA NOTE — donc zéro quand rien n'avait encore été décidé.
-  async puenktlichkeitStornieren(refId) {
+  async puenktlichkeitStornieren(refId, akteur = null) {
     const ref = typeof refId === "object" && refId ? (refId.refId || refId.checkinId) : refId;
     if (!ref) return { entfernt: 0, punkte: 0, vorschlaege: 0 };
     const S = norm(await sGet(NOTATION_KEY, null));
@@ -326,7 +354,10 @@ const kv = {
       .filter((x) => x.mitarbeiterId === maId)
       .reduce((s, x) => s + (+x.delta || 0), 0);
     const punkte = weg.reduce((s, e) => s + (+e.delta || 0), 0);
+    // 17.09.2026 (Gate Sweep ①) — ET LA MAIN QUI L'A VOULU (voir la sœur
+    // `bewertungZuruecknehmen`).
     await spure({ aktion: "puenktlichkeit_storniert", ref,
+      akteur: akteur || (verlaufAkteur() || {}).name || null,
       vorher: String(total(S.bewertungEreignisse)), nachher: String(total(bleibt)),
       details: { mitarbeiterId: maId, entfernt: weg.length + vorSchlaege.length, punkte,
         vorschlaege: vorSchlaege.length,
@@ -479,6 +510,18 @@ const kv = {
       erstelltVon: s.erstelltVon || null,
     };
     const alt = s.id && S.stellungnahmen.find((x) => x.id === s.id);
+    // 17.09.2026 (Gate Sweep ⑦) — DEUX CONSTATS FONT DEUX AFFAIRES, UN DOUBLE
+    // CLIC N'EN FAIT QU'UNE. La décision de la maison est mesurée (banc R20,
+    // « le meme constat ouvert deux fois reste deux affaires distinctes ») :
+    // ce n'est donc pas au contenu qu'on reconnaît un doublon, c'est à la
+    // CLEF DE L'APPELANT — le mot que la maison emploie déjà pour cela
+    // (`clientRequestId`, kraftstoff l.359). Le formulaire la frappe en
+    // s'ouvrant : deux ouvertures font deux clefs, un second envoi du même
+    // formulaire n'en a qu'une, et la porte rend l'affaire déjà ouverte.
+    const clientRequestId = clean(s.clientRequestId) || null;
+    const gleicherRuf = clientRequestId
+      && S.stellungnahmen.find((x) => x && x.clientRequestId === clientRequestId);
+    if (gleicherRuf) return gleicherRuf;
     // DÉCISION 08.08.2026 : nommer quelqu'un n'abaisse plus sa note. On ne
     // garde que les décisions DÉJÀ prises, pour les gens encore nommés ;
     // retirer quelqu'un de la liste efface sa décision — et son malus.
@@ -496,7 +539,8 @@ const kv = {
       if (alteAntworten[maId]) antworten[maId] = alteAntworten[maId];
     const neu = alt
       ? { ...alt, ...felder, schuldfrage, antworten, updatedAt: jetzt() }
-      : { id: s.id || uid(), ...felder, schuldfrage, antworten, createdAt: jetzt(), updatedAt: jetzt() };
+      : { id: s.id || uid(), ...felder, schuldfrage, antworten, clientRequestId,
+          createdAt: jetzt(), updatedAt: jetzt() };
     let S2 = { ...S, stellungnahmen: alt ? S.stellungnahmen.map((x) => x.id === neu.id ? neu : x) : [...S.stellungnahmen, neu] };
     // Les malus des Mitarbeiter retirés de la liste tombent avec eux : la
     // note ne doit pas rester punie pour une mise en cause abandonnée.
@@ -902,6 +946,15 @@ const kv = {
     // Qui était nommé — À LIRE AVANT la suppression, sinon il ne reste
     // personne à qui reprendre la parole.
     const alt = S.stellungnahmen.find((x) => x.id === id);
+    // 17.09.2026 (Gate Sweep ⑦) — une affaire déjà partie ne repart pas : le
+    // second clic réécrivait le magasin et posait une seconde ligne pour un
+    // dossier que plus rien ne nomme.
+    if (!alt) return { id };
+    // 17.09.2026 (Gate Sweep ⑤) — ET ELLE DIT POURQUOI. Le geste efface
+    // l'affaire ET les points de note qu'elle avait posés ; l'écran l'exige
+    // depuis le 04.09 (`StellungnahmeBereich.jsx`, `eingabe.pflicht`), la
+    // porte ne s'en remettait qu'à lui.
+    if (!clean(grund)) throw new Error("Grund ist Pflicht");
     // Supprimer l'affaire efface le malus qu'elle avait posé : sans cela, la
     // note restait punie pour une Stellungnahme qui n'existe plus.
     await sSet(NOTATION_KEY, { ...S,
@@ -930,20 +983,26 @@ const kv = {
 const _notationRepositoryRoh = {
   async uebersicht() { return kv.uebersicht(); },
   async regelnSpeichern(a) { return kv.regelnSpeichern(a); },
-  async regelnZuruecksetzen() { return kv.regelnZuruecksetzen(); },
+  async regelnZuruecksetzen(grund) { return kv.regelnZuruecksetzen(grund); },
   async regelnVerlauf(n) { return kv.regelnVerlauf(n); },
   async bewertungHinzufuegen(a) { return kv.bewertungHinzufuegen(a); },
   async bewertungEinmalig(a) { return kv.bewertungEinmalig(a); },
   async bewertungZuruecknehmen(a) { return kv.bewertungZuruecknehmen(a); },
+  // 17.09.2026 — les deux cascades ci-dessus reçoivent maintenant l'`akteur`
+  // de qui les joue ; à défaut, elles lisent la session (`verlaufAkteur`).
   async puenktlichkeitBuchen(a) { return kv.puenktlichkeitBuchen(a); },
   // 04.09.2026 — la reprise du point posé par un check-in (cascade de
   // `antraege#checkinKorrigieren`, exposée aussi au hook de l'écran Notation :
   // une porte sans appelant d'écran est un travail mort).
-  async puenktlichkeitStornieren(refId) { return kv.puenktlichkeitStornieren(refId); },
+  async puenktlichkeitStornieren(refId, akteur) { return kv.puenktlichkeitStornieren(refId, akteur); },
   // 05.09.2026 — décision n°20 : la MAIN qui tranche la proposition. Elle
   // vivait sur le backend et n'était sur aucune façade : « proposition puis
   // décision humaine » se serait lu « proposition puis rien », personne
   // n'ayant de porte pour décider. Même rang que `schuldEntscheiden`.
+  /** @rueckweg bewertungZuruecknehmen — accepter une proposition POSE un
+   *  malus ; c'est lui qui se reprend, et la porte le fait elle-même quand on
+   *  rejuge (l.441 : un « angenommen » repris avant de trancher autrement).
+   *  La décision, elle, se rejuge par le même geste — comme la Schuldfrage. */
   async ereignisEntscheiden(a) { return kv.ereignisEntscheiden(a); },
   async stellungnahmeSpeichern(a) { return kv.stellungnahmeSpeichern(a); },
   async stellungnahmeAntworten(a) { return kv.stellungnahmeAntworten(a); },
@@ -953,6 +1012,10 @@ const _notationRepositoryRoh = {
   // donc pas attendre derrière la file d'écriture du magasin.
   async meineStellungnahmen(maId) { return kv.meineStellungnahmen(maId); },
   async stellungnahmeStatus(a) { return kv.stellungnahmeStatus(a); },
+  /** @rueckweg bewertungZuruecknehmen — trancher une faute POSE un malus ;
+   *  c'est lui qui se reprend, et la décision elle-même se rejuge (la
+   *  Schuldfrage est révisable par construction : le même geste repose
+   *  l'autre statut pour la même personne). */
   async schuldEntscheiden(a) { return kv.schuldEntscheiden(a); },
   async bewertungLoeschen(a) { return kv.bewertungLoeschen(a); },
   async stellungnahmeLoeschen(id, grund) { return kv.stellungnahmeLoeschen(id, grund); },
@@ -961,7 +1024,15 @@ const _notationRepositoryRoh = {
 // ne se chevauchent plus — la seconde relit ce que la première a écrit.
 // Sans cette file, cinq enregistrements lancés ensemble n'en laissaient
 // qu'un. Les lectures pures restent hors file (elles ne perdent rien).
-export const notationRepository = seriellesRepository(NOTATION_KEY, _notationRepositoryRoh, { nurLesen: ["uebersicht", "meineStellungnahmen"] });
+export const notationRepository = seriellesRepository(NOTATION_KEY, _notationRepositoryRoh, { nurLesen: ["uebersicht", "meineStellungnahmen"],
+  // 17.09.2026 — domaine `notation` (vue du meme nom). QUATRE CASCADES
+  // RESTENT DEHORS, toutes verifiees : la Durchfuehrung reprend ou pose une
+  // note quand le constat change, les Antraege posent et annulent la
+  // ponctualite d'un check-in.
+  wache: torWache("notation", {
+    ohneWache: ["bewertungZuruecknehmen", "bewertungEinmalig", "puenktlichkeitBuchen", "puenktlichkeitStornieren", "regelnVerlauf"],
+  }),
+});
 
 // ============================================================
 //  Seed DÉMO — 1 Stellungnahme ouverte (chantier + Verursacher → note

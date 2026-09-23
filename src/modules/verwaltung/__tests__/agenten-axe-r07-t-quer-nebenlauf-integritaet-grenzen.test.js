@@ -79,7 +79,7 @@ describe("R07 · TRANSVERSAL — INTEGRITE ET CASCADES", () => {
     const t = await verwaltungRepository.dokumentTypSpeichern({ name: "P-T-Traeger", kategorie: "schein", pflicht: true });
     await verwaltungRepository.dokumentSpeichern({ mitarbeiterId: "P-T-ma", typId: t.id, ablaufAm: "2027-01-01" });
     await verwaltungRepository.dokumentSpeichern({ mitarbeiterId: "P-T-autre", typId: t.id, ablaufAm: "2027-01-01" });
-    await expect(verwaltungRepository.dokumentTypLoeschen(t.id, "P-Verwaltung")).rejects.toThrow(/Noch 2 Dokument/);
+    await expect(verwaltungRepository.dokumentTypLoeschen(t.id, "P-Verwaltung", "Banc: geprüfte Löschung")).rejects.toThrow(/Noch 2 Dokument/);
     const u = await verwaltungRepository.uebersicht();
     expect(u.dokumentTypen, "le catalogue est intact apres le refus").toHaveLength(1);
   });
@@ -242,7 +242,7 @@ describe("R07 · TRANSVERSAL — LES FRONTIERES NOMMEES, prouvees de CE cote", (
     const t = await verwaltungRepository.dokumentTypSpeichern({ name: "P-T-R22", kategorie: "schein", pflicht: true });
     await verwaltungRepository.dokumentSpeichern({ mitarbeiterId: "P-T-ma", typId: t.id, ablaufAm: "2026-09-20" });
     await sSet(QUALIS_KEY, [{ id: "P-T-q1", maId: "P-T-ma", name: "P-T-Nachweis", ablauf: "2026-12-01" }]);
-    const r = await verwaltungRepository.mitarbeiterEntfernt("P-T-ma", "P-Verwaltung");
+    const r = await verwaltungRepository.mitarbeiterEntfernt("P-T-ma", "P-Verwaltung", null, "Banc: Austritt");
     // 05.09.2026, S33 : trois branches de plus au compte rendu (FG, UK, Material).
     expect(r, "R07 archive les deux cotes et le DIT en chiffres").toEqual({ archiviert: 1, nachweise: 1, freigaben: 0, antraege: 0, sonstige: 0, fahrzeuge: 0, fahrgemeinschaften: 0, betten: 0, material: 0 });
     const q = await sGet(QUALIS_KEY, []);

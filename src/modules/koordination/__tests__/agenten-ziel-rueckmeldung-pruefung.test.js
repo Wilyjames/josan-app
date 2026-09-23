@@ -269,7 +269,7 @@ describe("③ bis · les portes", () => {
   it("un Ziel SUPPRIMÉ emporte AUSSI la question posée au poseur", async () => {
     const z = await setzen("lohn");
     await koordinationRepository.zielRueckmelden({ id: z.id, wer: "lohn" });
-    await koordinationRepository.zielLoeschen(z.id);
+    await koordinationRepository.zielLoeschen(z.id, "Ziel ist hinfaellig");
     expect((await glockeDispo(POSEUR)).filter((n) => String(n.id || "").startsWith(`ziel:${z.id}:`)),
       "on invite à prüfer un objectif qui n'existe plus").toEqual([]);
   });

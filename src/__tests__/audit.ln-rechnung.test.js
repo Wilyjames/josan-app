@@ -152,15 +152,14 @@ describe("B) Rechnung : affecter une facture aux chantiers concernés", () => {
 
   it("⑩ refuser un Vorschlag laisse une TRACE (qui a refusé, quand)", async () => {
     await rechnungRepository.ablehnen({
-      key: BOX, nr: "RE-2026-121", betrag: 900, akteur: LNB, baustelle: "Speyer Bf",
-    });
+      key: BOX, nr: "RE-2026-121", betrag: 900, akteur: LNB, baustelle: "Speyer Bf", grund: "Vorschlag passt nicht" });
     const liste = await rechnungRepository.list();
     expect(liste[BOX].abgelehnt_von).toBe(LNB);
     expect(liste[BOX].abgelehnt_am).toBeTruthy();
   });
 
   it("⑪ un Vorschlag refusé peut être RÉTABLI — une erreur reste réparable", async () => {
-    await rechnungRepository.ablehnen({ key: BOX, nr: "RE-1", betrag: 100, akteur: LNB, baustelle: "Speyer Bf" });
+    await rechnungRepository.ablehnen({ key: BOX, nr: "RE-1", betrag: 100, akteur: LNB, baustelle: "Speyer Bf", grund: "Vorschlag passt nicht" });
     await rechnungRepository.vorschlagWiederherstellen({ key: BOX, akteur: LNB, baustelle: "Speyer Bf" });
     const liste = await rechnungRepository.list();
     expect(liste[BOX] && liste[BOX].abgelehnt_am).toBeFalsy();
@@ -168,7 +167,7 @@ describe("B) Rechnung : affecter une facture aux chantiers concernés", () => {
 
   it("⑫ retirer l'affectation efface bien le lien (pas de facture fantôme)", async () => {
     await rechnungRepository.bestaetigen({ key: BOX, nr: "RE-2", betrag: 300, akteur: LNB, baustelle: "Speyer Bf" });
-    await rechnungRepository.aufheben({ key: BOX, akteur: LNB, baustelle: "Speyer Bf" });
+    await rechnungRepository.aufheben({ key: BOX, akteur: LNB, baustelle: "Speyer Bf", grund: "Zuordnung war falsch" });
     const liste = await rechnungRepository.list();
     expect(liste[BOX]).toBeUndefined();
   });
@@ -180,7 +179,7 @@ describe("B) Rechnung : affecter une facture aux chantiers concernés", () => {
 describe("C) Verlauf : chaque décision LN/RE est traçable", () => {
   it("⑬ affectation et refus laissent chacun une entrée au journal", async () => {
     await rechnungRepository.bestaetigen({ key: BOX, nr: "RE-9", betrag: 100, akteur: LNB, baustelle: "Speyer Bf" });
-    await rechnungRepository.ablehnen({ key: `${TAG}|1`, nr: "RE-10", betrag: 200, akteur: LNB, baustelle: "Karlsruhe" });
+    await rechnungRepository.ablehnen({ key: `${TAG}|1`, nr: "RE-10", betrag: 200, akteur: LNB, baustelle: "Karlsruhe", grund: "Vorschlag passt nicht" });
     const v = await lnManagementRepository.verlaufListe();
     expect(v.length, "ohne Verlauf lässt sich später nichts mehr belegen").toBeGreaterThanOrEqual(2);
     expect(v.every((e) => e.akteur && e.ts)).toBe(true);

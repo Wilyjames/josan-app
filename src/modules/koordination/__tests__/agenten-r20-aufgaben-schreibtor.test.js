@@ -130,7 +130,7 @@ describe("R20 · la porte d'ecriture ne garde que la moitie de ce qu'on lui conf
   });
 
   it("supprimer une Aufgabe qui n'existe pas doit se dire, pas repondre succes", async () => {
-    await expect(koordinationRepository.todoLoeschen("id-qui-n-existe-pas"))
+    await expect(koordinationRepository.todoLoeschen("id-qui-n-existe-pas", "Aufgabe erledigt sich anders"))
       .rejects.toThrow();
   });
 

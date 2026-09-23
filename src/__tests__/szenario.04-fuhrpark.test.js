@@ -120,7 +120,7 @@ describe("Szenario 4A — Fuhrpark : l'inventaire du parc, seul", () => {
     fp = await fuhrparkRepository.uebersicht();
     const busHist = historieVon(fp.zuordnungen, bus.id);
     const irrtum = busHist.find((z) => z.mitarbeiterId === BERND.id);
-    await fuhrparkRepository.zuordnungPeriodeLoeschen({ id: irrtum.id });
+    await fuhrparkRepository.zuordnungPeriodeLoeschen({ id: irrtum.id, grund: "Banc: geprüfte Löschung" });
     fp = await fuhrparkRepository.uebersicht();
     expect(historieVon(fp.zuordnungen, bus.id).map((z) => z.id),
       "⑧ la période erronée est partie").not.toContain(irrtum.id);
@@ -133,7 +133,7 @@ describe("Szenario 4A — Fuhrpark : l'inventaire du parc, seul", () => {
     });
     fp = await fuhrparkRepository.uebersicht();
     expect(fp.ereignisse.some((e) => e.id === ev.id), "⑨ l'événement est enregistré").toBe(true);
-    await fuhrparkRepository.ereignisLoeschen(ev.id);
+    await fuhrparkRepository.ereignisLoeschen({ id: ev.id, grund: "Banc: geprüfte Löschung" });
     fp = await fuhrparkRepository.uebersicht();
     expect(fp.ereignisse.some((e) => e.id === ev.id), "…et retiré après vérification").toBe(false);
 
@@ -148,7 +148,7 @@ describe("Szenario 4A — Fuhrpark : l'inventaire du parc, seul", () => {
     });
     fp = await fuhrparkRepository.uebersicht();
     expect((fp.dokumente || []).length, "⑩ deux documents").toBe(2);
-    await fuhrparkRepository.fahrzeugDokumentLoeschen(veraltet.id);
+    await fuhrparkRepository.fahrzeugDokumentLoeschen({ id: veraltet.id, grund: "Banc: geprüfte Löschung" });
     fp = await fuhrparkRepository.uebersicht();
     expect((fp.dokumente || []).length, "…le périmé est parti").toBe(1);
 
@@ -168,7 +168,7 @@ describe("Szenario 4A — Fuhrpark : l'inventaire du parc, seul", () => {
     await fuhrparkRepository.kfzKostenSpeichern({ id: k1.id, fahrzeugId: auto1.id, art: "kfz_steuer", betrag: 340, datum: "2026-01-15" });
     fp = await fuhrparkRepository.uebersicht();
     expect(fp.kfzKosten.find((k) => k.id === k1.id).betrag, "⑪ le coût corrigé").toBe(340);
-    await fuhrparkRepository.kfzKostenLoeschen(k2.id);
+    await fuhrparkRepository.kfzKostenLoeschen({ id: k2.id, grund: "Banc: geprüfte Löschung" });
     fp = await fuhrparkRepository.uebersicht();
     expect(fp.kfzKosten.map((k) => k.id), "…et celui supprimé est parti").not.toContain(k2.id);
 
@@ -176,7 +176,7 @@ describe("Szenario 4A — Fuhrpark : l'inventaire du parc, seul", () => {
     const v1 = await fuhrparkRepository.versicherungSpeichern({
       fahrzeugId: auto1.id, gesellschaft: "Allianz", versicherungsnummer: "V-A-1", ablaufAm: inTagen(200), betrag: 480,
     });
-    await fuhrparkRepository.versicherungLoeschen(v1.id);
+    await fuhrparkRepository.versicherungLoeschen({ id: v1.id, grund: "Banc: geprüfte Löschung" });
     await fuhrparkRepository.versicherungSpeichern({
       fahrzeugId: auto1.id, gesellschaft: "HUK", versicherungsnummer: "V-H-9", ablaufAm: inTagen(365), betrag: 420,
     });
@@ -233,7 +233,7 @@ describe("Szenario 4A — Fuhrpark : l'inventaire du parc, seul", () => {
     expect(fp.protokolle.some((p) => p.id === prot.id), "⑱ le protocole est archivé").toBe(true);
 
     // ⑲ suppression d'un véhicule vendu
-    await fuhrparkRepository.loeschen(auto2.id);
+    await fuhrparkRepository.loeschen(auto2.id, null, { grund: "Banc: geprüfte Löschung" });
     fp = await fuhrparkRepository.uebersicht();
     expect(fp.fahrzeuge.map((f) => f.id), "⑲ le véhicule vendu est parti").not.toContain(auto2.id);
 

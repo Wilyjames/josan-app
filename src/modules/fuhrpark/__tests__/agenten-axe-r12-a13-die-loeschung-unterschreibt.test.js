@@ -66,7 +66,7 @@ beforeEach(async () => {
 
 describe("R12 · A13 — la suppression du vehicule signe de sa propre main", () => {
   it("① l'akteur passe a la facade arrive au Verlauf (l.891 le perdait)", async () => {
-    await fuhrparkRepository.loeschen("F1", "Karl Kraft");
+    await fuhrparkRepository.loeschen("F1", "Karl Kraft", { grund: "Banc: geprüfte Löschung" });
     const log = (await verlaufListe()).filter((e) => e.aktion === "fahrzeug_geloescht");
     expect(log.length, "n°158 : la suppression ecrit UNE ligne").toBe(1);
     expect(log[0].akteur,
@@ -75,13 +75,13 @@ describe("R12 · A13 — la suppression du vehicule signe de sa propre main", ()
   });
 
   it("② sans acteur de session, la trace ne retombe plus sur « System »", async () => {
-    await fuhrparkRepository.loeschen("F1", "Karl Kraft");
+    await fuhrparkRepository.loeschen("F1", "Karl Kraft", { grund: "Banc: geprüfte Löschung" });
     const log = (await verlaufListe()).filter((e) => e.aktion === "fahrzeug_geloescht");
     expect(log[0].akteur).not.toBe("System");
   });
 
   it("③ n°129 — la ligne NOMME ce qui est parti avec la voiture", async () => {
-    await fuhrparkRepository.loeschen("F1", "Karl Kraft");
+    await fuhrparkRepository.loeschen("F1", "Karl Kraft", { grund: "Banc: geprüfte Löschung" });
     const log = (await verlaufListe()).filter((e) => e.aktion === "fahrzeug_geloescht");
     const g = log[0].details && log[0].details.geloescht;
     expect(g, "details.geloescht est le proces-verbal du n°129").toBeTruthy();
@@ -93,7 +93,7 @@ describe("R12 · A13 — la suppression du vehicule signe de sa propre main", ()
   });
 
   it("④ un id inconnu ne fabrique NI suppression NI trace", async () => {
-    const r = await fuhrparkRepository.loeschen("F-INEXISTANT", "Karl Kraft");
+    const r = await fuhrparkRepository.loeschen("F-INEXISTANT", "Karl Kraft", { grund: "Banc: geprüfte Löschung" });
     expect(r.geloescht).toBe(false);
     const log = (await verlaufListe()).filter((e) => e.aktion === "fahrzeug_geloescht");
     expect(log.length, "n°307 : rien ne s'ecrit pour un geste qui n'a rien fait").toBe(0);
@@ -128,7 +128,7 @@ describe("R12 · A13 — la suppression du vehicule signe de sa propre main", ()
   it("⑦ SAIN — le journal est le MEME magasin pour toutes les portes du lieu", async () => {
     await fuhrparkRepository.kfzKostenSpeichern({ fahrzeugId: "F1", art: "leasing",
       betrag: 210, datum: inTagen(0), bezeichnung: "P-Leasing" });
-    await fuhrparkRepository.loeschen("F1", "Karl Kraft");
+    await fuhrparkRepository.loeschen("F1", "Karl Kraft", { grund: "Banc: geprüfte Löschung" });
     const arten = (await verlaufListe()).map((e) => e.aktion);
     expect(arten, "l'argent et la suppression se lisent au meme endroit")
       .toEqual(expect.arrayContaining(["kfz_kosten_erfasst", "fahrzeug_geloescht"]));

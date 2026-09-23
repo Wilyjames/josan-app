@@ -52,7 +52,7 @@ describe("REJEU n°158 · notation — la note et la mise en cause se disent", (
       { id: s.id, status: "erledigt", wer: "Wilfrid" }));
     expect(st.neu.length, "le changement de statut est passé en silence").toBeGreaterThan(0);
 
-    const del = await gespielt(() => notationRepository.stellungnahmeLoeschen(s.id));
+    const del = await gespielt(() => notationRepository.stellungnahmeLoeschen(s.id, "Vorfall ist geklaert"));
     expect(del.neu.length, "la suppression d'un dossier est passée en silence").toBeGreaterThan(0);
     expect(del.neu[0].domaene).toBe("notation");
   });

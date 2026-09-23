@@ -55,7 +55,7 @@ async function aushangFuerAlle() {
 describe("ANSCHLÄGE · ABC ① — ✎ change la Zielgruppe", () => {
   it("MESURE DU TORT : restreindre la cible voulait dire republier, donc zéro signature", async () => {
     const id = await aushangFuerAlle();
-    await anschlaegeRepository.loeschen({ id, von: "Chefin" });
+    await anschlaegeRepository.loeschen({ id, von: "Chefin", grund: "Aushang ist veraltet" });
     const neu = await anschlaegeRepository.erstellen({ titel: "Sicherheitsunterweisung",
       zielgruppe: ["sakra"], von: "Chefin" });
     const les = await sGet(LESUNGEN_KEY, {});

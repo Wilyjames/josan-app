@@ -176,7 +176,7 @@ describe("n°273 · KETTE — l'argent ET la trace passent la frontière", () =>
   it("⑩ le retrait par la porte Statistik efface la trace — plus d'orphelin", async () => {
     await rechnungRepository.bestaetigen({ key: KASTEN, nr: "RK-2026-3", betrag: 337.80,
       akteur: AKTEUR, baustelle: BAUSTELLE, manuell: true });
-    await rechnungRepository.aufheben({ key: KASTEN, akteur: AKTEUR, baustelle: BAUSTELLE });
+    await rechnungRepository.aufheben({ key: KASTEN, akteur: AKTEUR, baustelle: BAUSTELLE, grund: "Zuordnung war falsch" });
     expect((await rechnungRepository.list())[KASTEN],
       "sans ce nettoyage, la trace se recolle à la facture suivante").toBeUndefined();
   });

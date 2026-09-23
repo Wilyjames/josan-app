@@ -190,7 +190,7 @@ describe("③ Un Ziel qui change d'Abteilung sonne chez la NOUVELLE", () => {
   it("un Ziel SUPPRIMÉ emporte ses deux cloches — un avis vers le vide est un clic mort", async () => {
     const z = await setzen("lnb");
     await koordinationRepository.zielStatus({ id: z.id, status: "erreicht" });
-    await koordinationRepository.zielLoeschen(z.id);
+    await koordinationRepository.zielLoeschen(z.id, "Ziel ist hinfaellig");
     const rest = (await glockeDispo("lnb"))
       .filter((x) => String(x.id || "").startsWith(`ziel:${z.id}:`));
     expect(rest, "la cloche survit au Ziel qu'elle prétend ouvrir").toEqual([]);

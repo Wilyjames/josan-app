@@ -21,6 +21,7 @@
 //  (4 véhicules : 2 Autos, 2 Busse, 1 TÜV proche, 1 Werkstatt).
 // ============================================================
 import { sGet, sSet, DEMO, dualSchreiben, seriellesRepository } from "../../lib/storage.js";
+import { torWache } from "../../lib/torwache.js";
 import { herkunftFelder } from "../../lib/herkunft.js";
 import { queryClient } from "../../data/queryClient.js";
 import { isoDay, heuteIso } from "../../lib/dates.js";
@@ -133,6 +134,21 @@ function fuhrparkRechtFehler(rolle, schreibRechte) {
 //  RÈGLE INCHANGÉE : LE DOUTE NE REFUSE JAMAIS. Sans rôle nommé, rien ne
 //  change ; ce qui est refusé, c'est un rôle NOMMÉ sans le domaine `fuhrpark`.
 // ============================================================
+/** 17.09.2026 (Gate Sweep ④) — LE VERROU DU MOIS CLOS, pour le module. Les
+ *  Kfz-Kosten, les primes d'assurance et les frais d'un evenement entrent dans
+ *  les chiffres du mois : une fois la paie close, ils ne bougent plus. Une
+ *  date illisible ou un magasin muet ne deviennent JAMAIS un refus — l'absence
+ *  de donnee n'est pas une preuve de faute (modele `korrekturKontext`). */
+async function monatsWache(datum, was) {
+  const monat = String(datum || "").slice(0, 7);
+  if (!/^\d{4}-\d{2}$/.test(monat)) return;
+  let zu = false;
+  try { zu = !!(await abschlussRepository.istGeschlossen(monat)); }
+  catch { return; }
+  if (zu) throw new Error(`Monat ${monat} ist geschlossen — ${was} nicht mehr moeglich. Erst den Monatsabschluss oeffnen.`);
+}
+
+
 function idUndRecht(a) {
   return (a && typeof a === "object")
     ? { id: a.id, rolle: a.rolle ?? null, schreibRechte: a.schreibRechte ?? null }
@@ -478,7 +494,9 @@ const kv = {
 
   /** Suppression d'une période de l'historique. Si c'était la période ouverte,
    *  le véhicule perd son conducteur courant (mitarbeiterId → null). */
-  async zuordnungPeriodeLoeschen({ id, rolle = null, schreibRechte = null }) {
+  async zuordnungPeriodeLoeschen({ id, rolle = null, schreibRechte = null, grund = "" }) {
+    // 17.09.2026 (Gate Sweep ⑤) — ce geste DETRUIT la preuve de qui a conduit
+    // cette voiture pendant cette periode (S45) : il dit pourquoi.
     // 05.09.2026 · S45, KONF2 — la moitié la plus grave de l'asymétrie ci-dessus.
     // Ce geste DÉTRUIT la preuve : l'écran lui fait taper une confirmation qui
     // dit elle-même « Damit verschwindet der Nachweis, wer dieses Fahrzeug in
@@ -488,6 +506,9 @@ const kv = {
     const rfL = fuhrparkRechtFehler(rolle, schreibRechte);
     if (rfL) throw new Error(rfL);
     const S = norm(await sGet(FUHRPARK_KEY, null));
+    // 17.09.2026 (Gate Sweep (5)) — ce geste DETRUIT la preuve de qui a conduit
+    // cette voiture pendant cette periode (S45) : il dit pourquoi.
+    if (!clean(grund)) throw new Error("Grund ist Pflicht");
     const alt = (S.zuordnungen || []).find((z) => z.id === id);
     const zuordnungen = periodeLoeschen(S.zuordnungen, id);
     let fahrzeuge = S.fahrzeuge;
@@ -548,7 +569,17 @@ const kv = {
     if (rfE) throw new Error(rfE);
     const fehler = ereignisFehler(ereignis);
     if (fehler) throw new Error(fehler);
+    // 17.09.2026 (Gate Sweep (4)) — un evenement porte ses frais : ils tombent
+    // dans le mois de sa date, et un mois clos ne les reprend plus. APRES la
+    // serrure : une porte qui lit le magasin avant de juger a deja ouvert
+    // (K035, la clause qui a rougi la premiere ecriture de cette garde).
+    await monatsWache(ereignis && (ereignis.datum || ereignis.ts), "Ereignis speichern");
     const S = norm(await sGet(FUHRPARK_KEY, null));
+    // 17.09.2026 (Gate Sweep (7)) — reposer le MEME evenement (meme id, memes
+    // champs) n'est pas un second evenement : rien a reecrire, rien a tracer.
+    const eVorher = ereignis && ereignis.id
+      ? ((S.ereignisse || []).find((x) => x.id === ereignis.id) || null) : null;
+    if (eVorher && JSON.stringify({ ...eVorher, ...ereignis }) === JSON.stringify(eVorher)) return eVorher;
     const felder = {
       fahrzeugId: ereignis.fahrzeugId,
       typ: ereignis.typ,
@@ -611,9 +642,14 @@ const kv = {
     const rfE = fuhrparkRechtFehler(rolle, schreibRechte);
     if (rfE) throw new Error(rfE);
     const S = norm(await sGet(FUHRPARK_KEY, null));
+    // 17.09.2026 (Gate Sweep ⑤/⑦/④) — un evenement porte des frais : son
+    // retrait dit pourquoi, ne se rejoue pas, et ne touche pas un mois clos.
+    if (!clean(a && a.grund)) throw new Error("Grund ist Pflicht");
     // 03.09.2026 — banc SPUR (A10) : on relit l'événement AVANT de l'effacer,
     // sinon la trace n'aurait qu'un id à montrer (n°129, la suppression nomme).
     const alt = (S.ereignisse || []).find((e) => e.id === id) || null;
+    if (!alt) return { id, schon: true };
+    await monatsWache(alt.datum || alt.ts, "Ereignis loeschen");
     await sSet(FUHRPARK_KEY, { ...S, ereignisse: S.ereignisse.filter((e) => e.id !== id) });
     await spure({ aktion: "fahrzeug_ereignis_geloescht", ref: id,
       vorher: alt ? (alt.art || alt.typ || alt.titel || null) : null, nachher: null,
@@ -634,6 +670,10 @@ const kv = {
     if (rfK) throw new Error(rfK);
     const fehler = kfzKostenFehler(k);
     if (fehler) throw new Error(fehler);
+    // 17.09.2026 (Gate Sweep (4)) — une ligne d'argent tombe dans le mois de sa
+    // date : un mois clos n'en recoit plus. APRES la serrure du droit (K035) :
+    // une porte qui lit le magasin avant de juger a deja ouvert.
+    await monatsWache(k && k.datum, "Kfz-Kosten erfassen");
     const S = norm(await sGet(FUHRPARK_KEY, null));
     const felder = {
       art: k.art,
@@ -644,6 +684,9 @@ const kv = {
       ereignisId: k.ereignisId || null,
     };
     const alt = k.id && S.kfzKosten.find((x) => x.id === k.id);
+    // 17.09.2026 (Gate Sweep (7)) — la meme ligne de cout, reposee telle
+    // quelle, n'est pas un second cout : ni ecriture, ni ligne de Verlauf.
+    if (alt && JSON.stringify({ ...alt, ...felder }) === JSON.stringify(alt)) return alt;
     const neu = alt
       ? { ...alt, ...felder }
       : { id: k.id || uid(), ...felder, createdAt: new Date().toISOString() };
@@ -668,9 +711,12 @@ const kv = {
     const rfK = fuhrparkRechtFehler(rolle, schreibRechte);
     if (rfK) throw new Error(rfK);
     const S = norm(await sGet(FUHRPARK_KEY, null));
+    if (!clean(a && a.grund)) throw new Error("Grund ist Pflicht");
     // 03.09.2026 — banc SPUR (A10) : une ligne de coût qui disparaît change le
     // récap du véhicule. Le montant effacé est nommé, jamais recalculé après coup.
     const alt = (S.kfzKosten || []).find((x) => x.id === id) || null;
+    if (!alt) return { id, schon: true };
+    await monatsWache(alt.datum, "Kfz-Kosten loeschen");
     await sSet(FUHRPARK_KEY, { ...S, kfzKosten: S.kfzKosten.filter((x) => x.id !== id) });
     await spure({ aktion: "kfz_kosten_geloescht", ref: id,
       // `kfzKostenSpeichern` écrit `bezeichnung`, jamais `titel` : le seul
@@ -686,6 +732,9 @@ const kv = {
   },
 
   async versicherungSpeichern(v) {
+    // La prime court sur une periode : c'est son DEBUT qui la range dans un
+    // mois, comme la Statistik la lit.
+    await monatsWache(v && (v.von || v.datum), "Versicherung speichern");
     // K035 : la couverture d'un véhicule et sa prime. `felder` recopie champ
     // par champ ; le droit n'entre pas dans la police.
     const rfV = fuhrparkRechtFehler(v && v.rolle, v && v.schreibRechte);
@@ -755,9 +804,15 @@ const kv = {
   //  est refuse, c'est un role NOMME a qui `fuhrpark` a ete retire. Le droit
   //  arrive en TROISIEME argument, comme `protokollWiderrufen` le fait deja
   //  ici meme, et la garde se demande AVANT le magasin.
-  async loeschen(id, akteur, { rolle = null, schreibRechte = null } = {}) {
+  async loeschen(id, akteur, { rolle = null, schreibRechte = null, grund = "" } = {}) {
     const rfD = fuhrparkRechtFehler(rolle, schreibRechte);
     if (rfD) throw new Error(rfD);
+    // 17.09.2026 (Gate Sweep (5)) — CE RETRAIT EMPORTE TOUT CE QUI PEND SOUS
+    // LA VOITURE : periodes, evenements, couts, assurances, documents et
+    // proces-verbaux (`fahrzeugKaskadeUmfang`, juste dessous). L'ecran annonce
+    // deja l'emport ; la porte demande maintenant POURQUOI, et le journal le
+    // garde. Le motif voyage dans le meme objet que le droit (hooks.js:51).
+    if (!clean(grund)) throw new Error("Grund ist Pflicht");
     const S=norm(await sGet(FUHRPARK_KEY,null));
     const fz = S.fahrzeuge.find((f) => f.id === id);
     if (!fz) return { id, geloescht: false };
@@ -857,10 +912,12 @@ const kv = {
     const { id, rolle, schreibRechte } = idUndRecht(a); // K035
     const rfV = fuhrparkRechtFehler(rolle, schreibRechte);
     if (rfV) throw new Error(rfV);
+    if (!clean(a && a.grund)) throw new Error("Grund ist Pflicht");
     const S=norm(await sGet(FUHRPARK_KEY,null));
     // 03.09.2026 — banc SPUR (A10) : effacer une assurance, c'est laisser une
     // voiture rouler sans couverture au dossier. Qui l'a retirée doit se lire.
     const alt = (S.versicherungen || []).find((x) => x.id === id) || null;
+    if (!alt) return { id, schon: true };
     await sSet(FUHRPARK_KEY,{...S,versicherungen:(S.versicherungen||[]).filter((x)=>x.id!==id)});
     await spure({ aktion: "versicherung_geloescht", ref: id,
       // `versicherungSpeichern` écrit `versicherungsnummer`, `von` et `bis` —
@@ -890,6 +947,13 @@ const kv = {
     if (!maId) throw new Error("Mitarbeiter wählen");
     const S = norm(await sGet(FUHRPARK_KEY, null));
     const alt = (S.fuehrerscheine || {})[maId] || {};
+    // 17.09.2026 (Gate Sweep (7)) — LE MEME PERMIS, REPOSE A L'IDENTIQUE, n'est
+    // pas une seconde verification : ni ecriture, ni ligne de Verlauf. La garde
+    // vient APRES la serrure — une porte qui lit avant de juger a deja ouvert
+    // (S45/K035).
+    if (daten && Object.keys(alt).length
+      && JSON.stringify({ ...alt, ...daten, geprueftAm: alt.geprueftAm })
+        === JSON.stringify(alt)) return alt;
     const neu = { ...alt, nummer: clean(daten?.nummer) || null, klasse: clean(daten?.klasse) || "B",
       gueltigBis: daten?.gueltigBis || null, geprueftAm: heuteIso(),
       geprueftVon: clean(daten?.geprueftVon) || null,
@@ -946,10 +1010,15 @@ const kv = {
     const { id, rolle, schreibRechte } = idUndRecht(a);
     const rfD = fuhrparkRechtFehler(rolle, schreibRechte);
     if (rfD) throw new Error(rfD);
+    // 17.09.2026 (Gate Sweep ⑤) — et l'effacer sans MOTIF, c'est effacer la
+    // piece sans dire pourquoi : le journal garde le nom, il lui manquait la
+    // raison.
+    if (!clean(a && a.grund)) throw new Error("Grund ist Pflicht");
     const S = norm(await sGet(FUHRPARK_KEY, null));
     // 03.09.2026 — banc SPUR (A10) : une pièce du Fahrzeugpostfach (TÜV,
     // Fahrzeugschein, Übergabeprotokoll scanné) part avec son nom et sa datei.
     const alt = (S.dokumente || []).find((d) => d.id === id) || null;
+    if (!alt) return { id, schon: true };
     await sSet(FUHRPARK_KEY, { ...S, dokumente: (S.dokumente || []).filter((d) => d.id !== id) });
     await spure({ aktion: "fahrzeug_dokument_geloescht", ref: id,
       vorher: alt ? (alt.titel || alt.dateiName || null) : null, nachher: null,
@@ -1201,6 +1270,10 @@ const kv = {
     const fz = S.fahrzeuge.find((f) => f.id === fahrzeugId);
     if (!fz) throw new Error("Fahrzeug wählen");
     if (!clean(beschreibung)) throw new Error("Beschreibung der Panne ist Pflicht");
+    // 17.09.2026 (Gate Sweep ④) — une panne ouvre un cycle qui finit par une
+    // facture : elle se range dans le mois du jour, et un mois clos ne recoit
+    // plus de nouveau cout.
+    await monatsWache(heuteIso(), "Panne melden");
     const neu = { id: uid(), fahrzeugId, typ: "panne", datum: heuteIso(),
       beschreibung: clean(beschreibung), kosten: null, fotoId: fotoId || null,
       panneStatus: "gemeldet", meldungVon: clean(maName) || null, meldungMaId: maId || null,
@@ -1209,6 +1282,19 @@ const kv = {
     // 03.09.2026 — dette des écritures muettes (n°158) : la panne ouvre un
     // cycle qui finit par une facture à la Leitung. Son PREMIER pas — qui a
     // signalé quoi, sur quelle voiture, quel jour — est ce que la suite citera.
+    // 17.09.2026 (Gate Sweep ⑩) — QUI REPARE DOIT L'APPRENDRE. La panne est
+    // signalee par l'homme qui est devant la voiture ; le Fuhrpark, lui, la
+    // decouvrait en ouvrant son ecran. Identifiant determine par l'evenement :
+    // une cloche par panne, jamais deux.
+    try {
+      await notificationsRepository.sende({
+        id: `panne:${neu.id}`, an: "dispo:fuhrpark", typ: "fahrzeug_panne",
+        prioritaet: "wichtig", titel: "Panne gemeldet",
+        text: `${fz.kennzeichen || "—"} · ${clean(beschreibung)}`
+          + (neu.meldungVon ? ` — ${neu.meldungVon}` : ""),
+        ziel: { view: "fzereignis" },
+      });
+    } catch (e) { console.warn("[fuhrpark] Glocke Panne", e); }
     await spure({ aktion: "panne_gemeldet", ref: neu.id, akteur: neu.meldungVon || null,
       vorher: null, nachher: neu.panneStatus,
       dateien: neu.fotoId ? [neu.fotoId] : undefined,
@@ -1226,6 +1312,10 @@ const kv = {
     const S = norm(await sGet(FUHRPARK_KEY, null));
     const alt = S.ereignisse.find((e) => e.id === id);
     if (!alt) throw new Error("Ereignis nicht gefunden");
+    // 17.09.2026 (Gate Sweep (4)) — le statut d'une panne porte ses FRAIS
+    // (`kosten` dans le patch, remontes a la Leitung) : ils tombent dans le
+    // mois de l'evenement, et un mois clos ne les reprend plus.
+    await monatsWache(alt.datum || alt.ts, "Pannen-Status setzen");
     const status = patch?.panneStatus;
     if (status && !PANNE_STATUS.includes(status)) throw new Error("Unbekannter Status");
     // AUDIT 06.08 (JOSAN-P1-034) — le garde-fou avait le trou qu'il dit boucher
@@ -1403,6 +1493,7 @@ const _fuhrparkRepositoryRoh = {
   async protokollAnlegen(args) { return kv.protokollAnlegen(args); },
   // 04.09.2026, constructeur B — le PV signé se révoque (marqué, jamais effacé).
   async protokollWiderrufen(id, grund, wer, opt) { return kv.protokollWiderrufen(id, grund, wer, opt); },
+  /** @rueckweg panneStatusSetzen — une panne signalée se referme par son statut. */
   async panneMelden(args) { return kv.panneMelden(args); },
   async panneStatusSetzen(id, patch) { return kv.panneStatusSetzen(id, patch); },
 };
@@ -1410,7 +1501,15 @@ const _fuhrparkRepositoryRoh = {
 // ne se chevauchent plus — la seconde relit ce que la première a écrit.
 // Sans cette file, cinq enregistrements lancés ensemble n'en laissaient
 // qu'un. Les lectures pures restent hors file (elles ne perdent rien).
-export const fuhrparkRepository = seriellesRepository(FUHRPARK_KEY, _fuhrparkRepositoryRoh, { nurLesen: ["uebersicht"] });
+export const fuhrparkRepository = seriellesRepository(FUHRPARK_KEY, _fuhrparkRepositoryRoh, { nurLesen: ["uebersicht"],
+  // 17.09.2026 — domaine `fuhrpark`. DEHORS : `mitarbeiterEntfernt` (cascade
+  // de l'Austritt, G8-BEKANNT), et les deux LECTURES que d'autres modules
+  // appellent (`liste` depuis Kraftstoff, `einstellungen`) — une lecture ne
+  // se refuse pas.
+  wache: torWache("fuhrpark", {
+    ohneWache: ["mitarbeiterEntfernt", "liste", "einstellungen"],
+  }),
+});
 
 // ============================================================
 //  Seed DÉMO — 4 véhicules cohérents avec les Anfragen seedées du

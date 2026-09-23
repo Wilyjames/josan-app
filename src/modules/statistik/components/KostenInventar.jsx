@@ -110,20 +110,24 @@ function Zeile({ z, setzen, zuruecksetzen, toast, akteur, drole, darf = true, mo
      l'autre sens, et partait d'un clic nu. Même boîte, même chiffrage ; seul
      l'`okLabel` change, parce qu'une promesse nomme SON acte (n°145). Le
      geste vit hors du `onClick` pour que le banc l'atteigne. */
+  /* 23.09.2026 (Gate Sweep ⑤) — la porte exige désormais un motif (la règle
+     posée par un humain part) : la boîte le demande. Avec `eingabe`, `frage()`
+     rend `{ ok, text }`, plus un booléen. */
   const aufStandard = async () => {
     const standard = KOSTENMODELL_STANDARD[z.kategorie] || "pauschal_tage";
-    const ja = await frage({
+    const a = await frage({
       titel: tt("Auf Standard zurücksetzen?"),
       text: `${tt(katLabel(z.kategorie))}: ${tt(metaGestellt.label)} → ${tt(wirkungMeta(standard).label)}`,
       details: `${z.anzahl} ${tt("Position(en)")} · ${euro(z.summe)} — `
         + tt("werden ab sofort anders auf die Baustellen verteilt. Alle Auswertungen dieses Zeitraums ändern sich."),
       gefahr: true,
+      eingabe: { label: tt("Grund (Pflicht)"), pflicht: true },
       okLabel: tt("Auf Standard zurücksetzen"),
     });
-    if (!ja) return;
+    if (!a || !a.ok) return;
     setBusy(true);
     try {
-      await zuruecksetzen({ kategorie: z.kategorie, akteur, drole, monat });
+      await zuruecksetzen({ kategorie: z.kategorie, akteur, drole, monat, grund: a.text });
       toast && toast(tt("Auf Standard zurückgesetzt"));
     } catch (e) { toast && toast(e.message, "err"); }
     setBusy(false);

@@ -225,7 +225,13 @@ describe("S-083 · le refus arrive dans la langue du Sakra", () => {
   it("⑲ les cinq langues du catalogue répondent", async () => {
     const attendu = { de: "Unleserlich", fr: "Illisible", en: "Illegible", tr: "Okunaksız", pl: "Nieczytelne", ro: "Ilizibil" };
     for (const [L, mot] of Object.entries(attendu)) {
+      // 23.09.2026 — CHAQUE LANGUE, SON PROPRE MONDE. `_resetDemo()` ne vide que
+      // les cloches : le Nachweis restait refusé d'une langue à l'autre, et le
+      // second refus, porteur de la même photo périmée (`rec`), est désormais
+      // reconnu comme le rejeu d'un clic déjà tranché (n°211, Gate Sweep ⑦) —
+      // aucune cloche. Six refus indépendants veulent six mondes, comme ⑱.
       _resetDemo();
+      Object.keys(MEM).forEach((k) => delete MEM[k]);
       await refuser(L);
       const [n] = await anMa();
       expect(n.text, L).toContain(mot);

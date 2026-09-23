@@ -184,8 +184,7 @@ describe("Szenario 5A — LN-Management : vider la liste, seul", () => {
 
     // ⑬ refuser une proposition puis la rétablir
     await rechnungRepository.ablehnen({
-      key: `${TAG}|0`, nr: "RE-999", betrag: 100, akteur: LNB, baustelle: "Speyer Bf",
-    });
+      key: `${TAG}|0`, nr: "RE-999", betrag: 100, akteur: LNB, baustelle: "Speyer Bf", grund: "Vorschlag passt nicht" });
     rz = await rechnungRepository.list();
     expect(rz[`${TAG}|0`].abgelehnt_von, "⑬ le refus est tracé").toBe(LNB);
     await rechnungRepository.vorschlagWiederherstellen({
@@ -195,7 +194,7 @@ describe("Szenario 5A — LN-Management : vider la liste, seul", () => {
     expect(rz[`${TAG}|0`] && rz[`${TAG}|0`].abgelehnt_am, "…et réparable").toBeFalsy();
 
     // ⑭ retirer une affectation erronée
-    await rechnungRepository.aufheben({ key: `${TAG}|2`, akteur: LNB, baustelle: "Homburg" });
+    await rechnungRepository.aufheben({ key: `${TAG}|2`, akteur: LNB, baustelle: "Homburg", grund: "Zuordnung war falsch" });
     rz = await rechnungRepository.list();
     expect(rz[`${TAG}|2`], "⑭ l'affectation est vraiment retirée").toBeUndefined();
 
@@ -221,8 +220,7 @@ describe("Szenario 5A — LN-Management : vider la liste, seul", () => {
 
     // ⑱ supprimer la pièce d'un LN remplacé
     await lnManagementRepository.dateiLoeschen({
-      key: `${TAG}|2|3`, rec: lnState[`${TAG}|2|3`], akteur: LNB, baustelle: "Homburg", art: "ln",
-    });
+      key: `${TAG}|2|3`, rec: lnState[`${TAG}|2|3`], akteur: LNB, baustelle: "Homburg", art: "ln", grund: "Falsche Datei hochgeladen" });
     lnState = await lnRepository.list();
     expect(lnState[`${TAG}|2|3`] && lnState[`${TAG}|2|3`].fileId,
       "⑱ la pièce est partie").toBeFalsy();
@@ -337,8 +335,7 @@ describe("Szenario 5B — LN-Management × Sakra : la relance", () => {
     });
     lnState = await lnRepository.list();
     await lnManagementRepository.dateiLoeschen({
-      key: `${TAG}|0|1`, rec: lnState[`${TAG}|0|1`], akteur: LNB, baustelle: "Speyer Bf", art: "ln",
-    });
+      key: `${TAG}|0|1`, rec: lnState[`${TAG}|0|1`], akteur: LNB, baustelle: "Speyer Bf", art: "ln", grund: "Falsche Datei hochgeladen" });
     lnState = await lnRepository.list();
     expect(lnState[`${TAG}|0|1`] && lnState[`${TAG}|0|1`].fileId, "⑬ le doublon est parti").toBeFalsy();
     expect(lnState[`${TAG}|0|0`].fileId, "…et le LN valable est intact").toBe("f-ln");

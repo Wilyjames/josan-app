@@ -36,7 +36,7 @@ export function useMeineTodos(wer = {}) {
       todoStatus: aktion((a) => todoRepository.todoStatus(a)),
       todoOrganisation: aktion((a) => todoRepository.todoOrganisation(a)),
       todoNachricht: aktion((a) => todoRepository.todoNachricht(a)),
-      todoLoeschen: aktion((a) => todoRepository.todoLoeschen(a)),
+      todoLoeschen: aktion((a, grund) => todoRepository.todoLoeschen(a, grund)),
       vorschlagUebernehmen: aktion((a) => todoRepository.vorschlagUebernehmen(a)),
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps

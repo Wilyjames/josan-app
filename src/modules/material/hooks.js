@@ -43,7 +43,7 @@ export function useMaterial() {
       refresh,
       inventarSpeichern: aktion((a) => materialRepository.inventarSpeichern(a)),
       inventarFeld: aktion((id, feld, wert) => materialRepository.inventarFeld(id, feld, wert)),
-      inventarLoeschen: aktion((id) => materialRepository.inventarLoeschen(id)),
+      inventarLoeschen: aktion((id, grund, wer) => materialRepository.inventarLoeschen(id, grund, wer)),
       bewegungBuchen: aktion((a) => materialRepository.bewegungBuchen(a)),
       bewegungLoeschen: aktion((id, wer, grund) => materialRepository.bewegungLoeschen(id, wer, grund)),
       bewegungenLeeren: aktion((wer, grund) => materialRepository.bewegungenLeeren(wer, grund)),

@@ -51,7 +51,7 @@ describe("todos — CRUD & validation", () => {
   });
   it("todoLoeschen retire la tâche", async () => {
     const t = await koordinationRepository.todoSpeichern({ besitzerRolle: "lohn", titel: "A" });
-    await koordinationRepository.todoLoeschen(t.id);
+    await koordinationRepository.todoLoeschen(t.id, "Aufgabe erledigt sich anders");
     const { todos } = await koordinationRepository.uebersicht();
     expect(todos).toHaveLength(0);
   });
@@ -132,7 +132,7 @@ describe("ziele", () => {
     expect(z.status).toBe("offen");
     const e = await koordinationRepository.zielStatus({ id: z.id, status: "erreicht" });
     expect(e.status).toBe("erreicht");
-    await koordinationRepository.zielLoeschen(z.id);
+    await koordinationRepository.zielLoeschen(z.id, "Ziel ist hinfaellig");
     const { ziele } = await koordinationRepository.uebersicht();
     expect(ziele).toHaveLength(0);
   });
@@ -147,7 +147,7 @@ describe("berichte", () => {
     const b = await koordinationRepository.berichtSpeichern({ abteilung: "kraftstoff", titel: "Woche" });
     const { berichte } = await koordinationRepository.uebersicht();
     expect(berichte).toHaveLength(1);
-    await koordinationRepository.berichtLoeschen(b.id);
+    await koordinationRepository.berichtLoeschen(b.id, "Bericht doppelt abgelegt");
     const nach = await koordinationRepository.uebersicht();
     expect(nach.berichte).toHaveLength(0);
   });

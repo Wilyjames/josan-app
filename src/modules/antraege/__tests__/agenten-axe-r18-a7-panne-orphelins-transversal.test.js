@@ -251,7 +251,7 @@ describe("R18 · A10 — la Schicht annulée pendant l'examen, et le demandeur p
       bearbeitetVon: "Vera Klein", darfEntscheiden: true });
     // Toutes les cloches semées par son cycle sont là.
     expect(cloches("dispo:lohn").map((n) => n.id)).toContain("antrag-lohn:" + v.id);
-    await repo.antragLoeschen(v.id);
+    await repo.antragLoeschen(v.id, "Antrag hat sich erledigt");
     // §11.1 : le fait est réglé de la façon la plus définitive qui soit.
     for (const id of ["antrag:" + v.id, "antrag:" + v.id + ":lohn", "antrag-lohn:" + v.id,
       "antrag-entscheid:" + v.id])
@@ -273,7 +273,7 @@ describe("R18 · A10 — la Schicht annulée pendant l'examen, et le demandeur p
     // n'appelait. La cascade de `verwaltung` a désormais UNE adresse.
     expect(Object.keys(repo).filter((k) => /mitarbeiter|person/i.test(k)))
       .toEqual(["mitarbeiterEntfernt"]);
-    const zu = await repo.mitarbeiterEntfernt(ANNA, "Vera Klein");
+    const zu = await repo.mitarbeiterEntfernt(ANNA, "Vera Klein", null, "Banc: Austritt");
     expect(zu.map((x) => x.id).sort(), "ses demandes ET celles qui l'attendaient LUI")
       .toEqual([a.id, t.id].sort());
     const A = (await repo.uebersicht()).antraege;
@@ -322,7 +322,7 @@ describe("R18 · TRANSVERSAL — concurrence", () => {
     const a = await repo.antragStellen({ mitarbeiterId: ANNA, name: "Anna Muster",
       typ: "vorschuss", betrag: 120, grund: "Umzug" });
     const [, entscheid] = await Promise.all([
-      repo.antragLoeschen(a.id),
+      repo.antragLoeschen(a.id, "Antrag hat sich erledigt"),
       repo.antragBearbeiten({ id: a.id, status: "genehmigt", notiz: "ok",
         bearbeitetVon: "Vera Klein", darfEntscheiden: true }).catch((e) => e),
     ]);

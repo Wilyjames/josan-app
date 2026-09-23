@@ -89,8 +89,7 @@ describe("le Kostenmodell — réglé par catégorie, puis remis au standard, au
       kostenmodell(S1.einstellungen)), "sans Baustelle propre, la catégorie réglée décide").toBe("pauschal_tage");
 
     const retour = await alsAkteur(AKTEURE.statistiker, () => statistikRepository.kostenmodellZuruecksetzen({
-      kategorie: "kraftstoff", akteur: AKTEURE.statistiker.name, drole: "statistiker", monat: null,
-    }));
+      kategorie: "kraftstoff", akteur: AKTEURE.statistiker.name, drole: "statistiker", monat: null, grund: "Zurück zum Standard" }));
     expect(retour.kostenmodell.kraftstoff, "retour au standard = absence de réglage").toBeUndefined();
     const S2 = await statistikRepository.uebersicht();
     expect(S2.einstellungen.kostenmodell.kraftstoff ?? null, "retour exact au standard d'avant")
@@ -146,8 +145,7 @@ describe("la frontière Statistik ↔ Lohn/Nachweis — une porte à sens unique
 
     // Nettoyage.
     await alsAkteur(AKTEURE.statistiker, () => statistikRepository.kostenmodellZuruecksetzen({
-      kategorie: "unterkunft", akteur: AKTEURE.statistiker.name, drole: "statistiker", monat: null,
-    }));
+      kategorie: "unterkunft", akteur: AKTEURE.statistiker.name, drole: "statistiker", monat: null, grund: "Zurück zum Standard" }));
     await alsAkteur(AKTEURE.statistiker, () => statistikRepository.eigeneKostenLoeschen(
       pos.id, AKTEURE.statistiker.name, { drole: "statistiker", grund: "VT10F G3 — fin du test" }));
   });

@@ -93,7 +93,7 @@ describe("LN · le dépôt d'un Leistungsnachweis laisse un témoin", () => {
 
   it("KETTE · déposer puis retirer : les deux portes parlent, dans l'ordre", async () => {
     await lnRepository.einreichen({ key: KEY, fileId: "f-ln", fname: "LN.pdf", wer: "Mesut Akbas" });
-    await lnRepository.entfernen({ key: KEY });
+    await lnRepository.entfernen({ key: KEY, grund: "Banc: Nachweis zurückgezogen" });
     const v = await spuren();
     expect(v.map((e) => e.aktion)).toEqual(["ln_entfernt", "ln_eingereicht"]);
     expect(v[0].vorher).toBe("hochgeladen");
@@ -102,7 +102,7 @@ describe("LN · le dépôt d'un Leistungsnachweis laisse un témoin", () => {
 
   it("SAIN · un retrait REFUSÉ (Nachweis déjà jugé) n'écrit rien du tout", async () => {
     await sSet(LN_KEY, { [KEY]: { st: "geprueft", wer: "Mesut Akbas" } });
-    const res = await lnRepository.entfernen({ key: KEY });
+    const res = await lnRepository.entfernen({ key: KEY, grund: "Banc: Nachweis zurückgezogen" });
     expect(res.verweigert).toBe(true);
     expect(await spuren(), "un refus n'est pas un acte").toHaveLength(0);
   });

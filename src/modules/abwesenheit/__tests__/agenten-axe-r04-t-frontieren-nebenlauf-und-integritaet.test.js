@@ -80,7 +80,7 @@ describe("R04 · transversal — la concurrence sur le compteur", () => {
     // Et si la saisie est passée EN DERNIER, elle a écrasé `genommen` avec le
     // chiffre lu à l'ouverture de la fiche — c'est le risque documenté du
     // formulaire, pas une perte silencieuse : le storno retrouve son entrée.
-    const s = await verwaltungRepository.urlaubStornieren({ maId: MA.id, antragId: "Q-3", akteur: "Ott" });
+    const s = await verwaltungRepository.urlaubStornieren({ maId: MA.id, antragId: "Q-3", akteur: "Ott", grund: "Banc: geprüfte Löschung" });
     expect(s.tage, "les 5 jours se retrouvent, quel que soit l'ordre").toBe(5);
   });
 
@@ -142,7 +142,7 @@ describe("R04 · transversal — la panne et la répétition", () => {
     // L'écran peut appeler le storno sans que le décompte ait eu lieu (hors
     // ligne au moment de l'approbation, ou congé posé sur un week-end).
     const s = await verwaltungRepository.urlaubStornieren({
-      maId: MA.id, antragId: "Q-NIE", akteur: "Ida" });
+      maId: MA.id, antragId: "Q-NIE", akteur: "Ida", grund: "Banc: geprüfte Löschung" });
     expect(s.tage).toBe(0);
     expect(s.konto).toEqual({});
   });

@@ -241,7 +241,7 @@ describe("R20 · A5 — LES BORDS", () => {
       begruendung: "Motif", entschiedenVon: "P-el",
     })).rejects.toThrow(/nicht genannt/);
     // Et sur un dossier supprime : la porte se dit, elle ne fait pas semblant.
-    await notationRepository.stellungnahmeLoeschen(st.id);
+    await notationRepository.stellungnahmeLoeschen(st.id, "Vorfall ist geklaert");
     await expect(notationRepository.schuldEntscheiden({
       id: st.id, mitarbeiterId: "P-MA-2", entscheidung: "kein_verschulden",
       entschiedenVon: "P-el",
@@ -276,7 +276,7 @@ describe("R20 · A15 — SES CLAUSES DU WORTLAUT, UNE PAR UNE", () => {
   it("(119) LE BAREME DE NOTATION SE REGLE DANS L'APP — et se remet a l'origine", async () => {
     await notationRepository.regelnSpeichern({ deltas: { stellungnahme: -20 } });
     expect((await notationRepository.uebersicht()).regelnEigen, "un bareme propre est declare").toBe(true);
-    const zurueck = await notationRepository.regelnZuruecksetzen();
+    const zurueck = await notationRepository.regelnZuruecksetzen("Zurueck zum Hausstandard");
     expect(zurueck.deltas.stellungnahme, "et l'origine se retrouve").toBe(-5);
     expect((await notationRepository.uebersicht()).regelnEigen).toBe(false);
   });

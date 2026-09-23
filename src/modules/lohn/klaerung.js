@@ -18,6 +18,7 @@
 //  `continue` muet, elle remonte ici. Voir le bloc « Datum unlesbar » plus bas.
 // ============================================================
 import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
+import { torWache } from "../../lib/torwache.js";
 import { clean } from "../../lib/format.js";
 import { queryClient } from "../../data/queryClient.js";
 // 05.09.2026 (S59) — la garde de rôle de ce module trace ses REFUS, comme
@@ -478,6 +479,20 @@ const _roh = {
     if (!clean(name)) throw new Error("Mitarbeiter ist Pflicht");
     if (!clean(grund)) throw new Error("Der Grund ist Pflicht");
     const alt = await _roh.liste();
+    // 23.09.2026 (Gate Sweep ⑦) — LE MÊME CAS OUVERT DEUX FOIS. La liste des
+    // candidats (KlaerungTab) masque un candidat dès qu'un cas porte son
+    // `nom|Schicht`, mais seulement APRÈS le rechargement : un second clic sur
+    // « Fall anlegen » avant lui ouvrait un second cas identique, avec son
+    // propre numéro K-…, et le mois restait retenu deux fois — il fallait
+    // écarter le double à la main, motif compris. Un cas encore OUVERT (même
+    // autorité que la clôture : `offeneFaelle`) qui dit déjà la même chose,
+    // sur le même homme, le même mois et la même Schicht, EST ce cas-là : on
+    // le rend, on n'en fabrique pas un second. Un cas libéré ou écarté ne
+    // compte pas — rouvrir la même question après coup reste un acte neuf.
+    const schon = offeneFaelle(alt).find((x) => x.name === clean(name)
+      && (x.monat || "") === (clean(monat) || "") && (x.schicht || "") === (clean(schicht) || "")
+      && x.grund === clean(grund));
+    if (schon) return schon;
     const f = { id: rid(), name: clean(name), monat: clean(monat) || "",
       schicht: clean(schicht) || "", grund: clean(grund),
       // Le numéro naît AVEC le cas — jamais recalculé ensuite.
@@ -542,6 +557,7 @@ const _roh = {
 
   /** Le Lohnmanager tranche — « geklärt », la décision est documentée.
    *  Aussi possible SANS question envoyée (le cas s'est éclairci seul). */
+  /** @rueckweg verwerfenZuruecknehmen — un cas clarifié se rouvre par la reprise du rejet. */
   async geklaert(id, entscheidung, akteur) {
     if (!clean(entscheidung)) throw new Error("Die Entscheidung ist Pflicht");
     const alt = await _roh.liste();
@@ -670,9 +686,16 @@ const _roh = {
 
   /** Le retour : un cas écarté par erreur reprend sa place dans la file — et
    *  retient de nouveau le mois, ce qui est tout l'enjeu. */
-  async verwerfenZuruecknehmen(id, akteur, rolle = null, schreibRechte = null) {
+  // 23.09.2026 (Gate Sweep ⑤) — LA REPRISE DU RETRAIT DIT POURQUOI, comme ses
+  // deux sœurs (`fallVerwerfen`, `freigabeZuruecknehmen`). Rouvrir un cas
+  // écarté RE-BLOQUE la clôture du mois entier : sans motif, le dossier
+  // montrait « verworfen — Doppelt erfasst » puis un cas de nouveau ouvert,
+  // et personne ne pouvait lire pourquoi le mois se retrouvait retenu. Le
+  // motif rejoint le dossier ET la ligne de Verlauf.
+  async verwerfenZuruecknehmen(id, grund, akteur, rolle = null, schreibRechte = null) {
     const rf = await rolleFehler(rolle, schreibRechte, "lohnklaerung.verwerfenZuruecknehmen");
     if (rf) throw new Error(rf);
+    if (!clean(grund)) throw new Error(tt("Grund ist Pflicht"));
     const alt = await _roh.liste();
     const f = alt.find((x) => x.id === id);
     if (!f) throw new Error("Fall nicht gefunden");
@@ -680,13 +703,20 @@ const _roh = {
     const mv = await monatVerriegelt(f.monat);
     if (mv) throw new Error(mv);
     const neu = { ...f, verworfen: false,
-      verwerfenZurueckVon: akteur || "Lohn", verwerfenZurueckTs: new Date().toISOString() };
+      verwerfenZurueckVon: akteur || "Lohn", verwerfenZurueckTs: new Date().toISOString(),
+      verwerfenZurueckGrund: clean(grund) };
     await sSet(LOHN_KLAERUNG_KEY, alt.map((x) => (x.id === id ? neu : x)));
     await klaerungSpur("lohnklaerung_verwerfen_zurueckgenommen", neu,
-      { akteur: neu.verwerfenZurueckVon, vorher: "verworfen" });
+      { akteur: neu.verwerfenZurueckVon, vorher: "verworfen", grund: neu.verwerfenZurueckGrund });
     invalidiere();
     return neu;
   },
 };
 
-export const lohnKlaerungRepository = seriellesRepository(LOHN_KLAERUNG_KEY, _roh, { nurLesen: ["liste"] });
+export const lohnKlaerungRepository = seriellesRepository(LOHN_KLAERUNG_KEY, _roh, { nurLesen: ["liste"],
+  // 17.09.2026 — domaine `lohn` ; la REPONSE se donne depuis le tableau de la
+  // Durchfuehrung, dont le domaine dit deja qui le tient.
+  wache: torWache("lohn", {
+    je: { antworten: "durchfuehrung" },
+  }),
+});

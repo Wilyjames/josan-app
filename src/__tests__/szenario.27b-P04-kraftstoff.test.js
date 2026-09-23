@@ -234,7 +234,7 @@ describe("C · la Zuordnung des Belege et les coûts par chantier", () => {
   it("C4 · aufheben libère le Beleg — il retourne à traiter", async () => {
     const { beleg } = await bisBeleg({ ma: ANNA, freigegeben: 30, belegBetrag: 30 });
     await lnManagementRepository.tankbelegZuordnen({ belegId: beleg.id, baustelleKey: `${TAG}|0`, baustelle: "Speyer Bf", akteur: MANAGER });
-    await lnManagementRepository.tankbelegAufheben({ belegId: beleg.id, akteur: MANAGER, baustelle: "Speyer Bf" });
+    await lnManagementRepository.tankbelegAufheben({ belegId: beleg.id, akteur: MANAGER, baustelle: "Speyer Bf", grund: "Banc: Zuordnung aufgehoben" });
     expect((await lnManagementRepository.tankbelegZuordnungList())[beleg.id]).toBeUndefined();
   });
   it("C5 · le Beleg rattaché apparaît dans le DOSSIER de son chantier", async () => {
@@ -249,7 +249,7 @@ describe("C · la Zuordnung des Belege et les coûts par chantier", () => {
     const week = macheWoche();
     const { beleg } = await bisBeleg({ ma: ANNA, freigegeben: 30, belegBetrag: 30 });
     await lnManagementRepository.tankbelegZuordnen({ belegId: beleg.id, baustelleKey: `${TAG}|0`, baustelle: "Speyer Bf", akteur: MANAGER });
-    await lnManagementRepository.tankbelegAufheben({ belegId: beleg.id, akteur: MANAGER, baustelle: "Speyer Bf" });
+    await lnManagementRepository.tankbelegAufheben({ belegId: beleg.id, akteur: MANAGER, baustelle: "Speyer Bf", grund: "Banc: Zuordnung aufgehoben" });
     const z = await lnManagementRepository.tankbelegZuordnungList();
     const kasten = postfachBaustellen([week]).find((k) => k.title === "Speyer Bf");
     expect(postfachKraftstoff(MEM["state:fuelreq"], kasten, z, 7.5).belege).toHaveLength(0);

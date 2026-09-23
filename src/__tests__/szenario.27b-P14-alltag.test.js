@@ -386,7 +386,7 @@ describe("D · les papiers — documents, verrous, DSGVO", () => {
   it("D5 · le solde de congés reste juste après l'aller-retour storno", async () => {
     await verwaltungRepository.urlaubSpeichern(ANNA.id, { anspruch: 30, genommen: 0, uebertrag: 0, jahr: 2026 });
     await verwaltungRepository.urlaubVerbuchen({ maId: ANNA.id, antragId: "u-2", von: "2026-08-10", bis: "2026-08-12", akteur: "V" });
-    await verwaltungRepository.urlaubStornieren({ maId: ANNA.id, antragId: "u-2", akteur: "V" });
+    await verwaltungRepository.urlaubStornieren({ maId: ANNA.id, antragId: "u-2", akteur: "V", grund: "Banc: geprüfte Löschung" });
     const vw = await verwaltungRepository.uebersicht();
     expect(urlaubRest(vw.urlaubKonto[ANNA.id], new Date("2026-08-05"))).toBe(30);
   });
@@ -862,7 +862,7 @@ describe("I · la communication en continu", () => {
     const { anschlag: a2 } = await anschlaegeRepository.erstellen({
       titel: "Alt", text: "…", zielgruppe: ["ma"], von: "TL", vonRolle: "teamleiter" });
     await anschlaegeRepository.alsGelesen({ id: a1.id, leserId: ANNA.id });
-    await anschlaegeRepository.loeschen({ id: a2.id });
+    await anschlaegeRepository.loeschen({ id: a2.id, grund: "Aushang ist veraltet" });
     const { alleAnschlaege } = await import("../modules/anschlaege/logic.js");
     const items = alleAnschlaege(await anschlaegeRepository.list());
     expect(items.map((x) => x.id)).not.toContain(a2.id);

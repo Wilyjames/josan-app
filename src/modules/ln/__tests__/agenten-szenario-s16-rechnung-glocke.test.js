@@ -113,7 +113,7 @@ describe("S16 · la facture posee sur un chantier se sait", () => {
   });
 
   it("⑧ le refus d'un Vorschlag ne sonne PAS — rien n'a ete attribue", async () => {
-    await rechnungRepository.ablehnen({ key: BOX, nr: NR, betrag: BETRAG, akteur: LNB, baustelle: BAUSTELLE });
+    await rechnungRepository.ablehnen({ key: BOX, nr: NR, betrag: BETRAG, akteur: LNB, baustelle: BAUSTELLE, grund: "Banc: falscher Vorschlag" });
     for (const drole of RECHNUNG_GLOCKE_EMPFAENGER) expect(await meine(drole)).toHaveLength(0);
   });
 });

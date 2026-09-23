@@ -141,7 +141,7 @@ describe("S46 — annonce et trace ne peuvent plus se contredire", () => {
     // Ce que l'homme lit avant de taper LOESCHEN.
     const angekuendigt = fahrzeugKaskadeUmfang(kopie(), "FZ-412");
 
-    await fuhrparkRepository.loeschen("FZ-412", "Wilfrid");
+    await fuhrparkRepository.loeschen("FZ-412", "Wilfrid", { grund: "Banc: geprüfte Löschung" });
 
     const log = await verlaufListe();
     const zeile = log.find((l) => l.aktion === "fahrzeug_geloescht");
@@ -157,13 +157,13 @@ describe("S46 — annonce et trace ne peuvent plus se contredire", () => {
   });
 
   it("la cible reste nommee en clair, jamais un UUID (le VERT mesure a l'ecran tient)", async () => {
-    await fuhrparkRepository.loeschen("FZ-412", "Wilfrid");
+    await fuhrparkRepository.loeschen("FZ-412", "Wilfrid", { grund: "Banc: geprüfte Löschung" });
     const zeile = (await verlaufListe()).find((l) => l.aktion === "fahrzeug_geloescht");
     expect(zeile.vorher).toBe("P-FZ-HAN-JS-412");
   });
 
   it("un id inconnu n'annonce rien et ne touche rien", async () => {
-    const r = await fuhrparkRepository.loeschen("FZ-NICHT-DA", "Wilfrid");
+    const r = await fuhrparkRepository.loeschen("FZ-NICHT-DA", "Wilfrid", { grund: "Banc: geprüfte Löschung" });
     expect(r.geloescht).toBe(false);
     expect(fahrzeugKaskadeZeilen(fahrzeugKaskadeUmfang(kopie(), "FZ-NICHT-DA"))).toEqual([]);
   });

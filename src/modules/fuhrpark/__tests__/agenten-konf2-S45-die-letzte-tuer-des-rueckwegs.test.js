@@ -136,7 +136,7 @@ describe("S45 · LA TROISIÈME PORTE DU RETOUR — effacer LA VOITURE", () => {
     const recht = { rolle: "fuhrpark", schreibRechte: OHNE_FUHRPARK };
     const dits = [];
     await fuhrparkRepository.loeschen(FZ, "P-Marek Feld", recht).catch((e) => dits.push(e.message));
-    await fuhrparkRepository.zuordnungPeriodeLoeschen({ id: z[0].id, ...recht })
+    await fuhrparkRepository.zuordnungPeriodeLoeschen({ id: z[0].id, ...recht, grund: "Banc: geprüfte Löschung" })
       .catch((e) => dits.push(e.message));
     await fuhrparkRepository.zuordnungPeriodeBearbeiten({ id: z[0].id, bis: "2026-08-15", ...recht })
       .catch((e) => dits.push(e.message));
@@ -148,11 +148,11 @@ describe("S45 · LA TROISIÈME PORTE DU RETOUR — effacer LA VOITURE", () => {
   it("③ ce geste-ci détruit PLUS que le 🗑 d'une période — le banc compte l'écart au lieu de l'affirmer", async () => {
     const z = await zweiPerioden();
     // A) la porte fine : une période effacée, l'autre reste.
-    await fuhrparkRepository.zuordnungPeriodeLoeschen({ id: z[0].id });
+    await fuhrparkRepository.zuordnungPeriodeLoeschen({ id: z[0].id, grund: "Banc: geprüfte Löschung" });
     const nachFein = (await uebersicht()).zuordnungen.filter((x) => x.fahrzeugId === FZ).length;
     expect(nachFein, "effacer UNE période en laisse une").toBe(1);
     // B) la porte large : le véhicule, et tout le passé avec.
-    const r = await fuhrparkRepository.loeschen(FZ, "P-Marek Feld");
+    const r = await fuhrparkRepository.loeschen(FZ, "P-Marek Feld", { grund: "Banc: geprüfte Löschung" });
     const u = await uebersicht();
     expect(u.zuordnungen.filter((x) => x.fahrzeugId === FZ).length,
       "effacer LA VOITURE n'en laisse aucune").toBe(0);
@@ -164,12 +164,12 @@ describe("S45 · LA TROISIÈME PORTE DU RETOUR — effacer LA VOITURE", () => {
   it("④ LE DOUTE NE REFUSE JAMAIS — sans rôle, et pour master/chefin/fuhrpark, la suppression passe comme avant", async () => {
     // Appel positionnel, celui de la cascade `SaatPanel` et des bancs voisins.
     await zweiPerioden();
-    const sans = await fuhrparkRepository.loeschen(FZ, "P-Marek Feld");
+    const sans = await fuhrparkRepository.loeschen(FZ, "P-Marek Feld", { grund: "Banc: geprüfte Löschung" });
     expect(sans.geloescht, "aucun rôle nommé = aucun refus").toBeTruthy();
     // Puis chacun des trois rôles qui PORTENT le droit.
     for (const rolle of ["master", "chefin", "fuhrpark"]) {
       await sSet(FUHRPARK_KEY, ETAT());
-      const ok = await fuhrparkRepository.loeschen(FZ, "P-Marek Feld", { rolle, schreibRechte: null });
+      const ok = await fuhrparkRepository.loeschen(FZ, "P-Marek Feld", { rolle, schreibRechte: null, grund: "Banc: geprüfte Löschung" });
       expect(ok.geloescht, `${rolle} défait encore ce qu'il a posé`).toBeTruthy();
     }
     // Et le tableau des droits n'a pas bougé d'un nom : aucun profil ne gagne
@@ -179,7 +179,7 @@ describe("S45 · LA TROISIÈME PORTE DU RETOUR — effacer LA VOITURE", () => {
   });
 
   it("⑤ un id inconnu reste ce qu'il était — le droit ne transforme pas un « n'existait plus » en refus", async () => {
-    const r = await fuhrparkRepository.loeschen("P-FZ-INEXISTANT", "P-Marek Feld");
+    const r = await fuhrparkRepository.loeschen("P-FZ-INEXISTANT", "P-Marek Feld", { grund: "Banc: geprüfte Löschung" });
     expect(r.geloescht, "n°307 : rien à supprimer se DIT, sans lever").toBe(false);
   });
 
@@ -194,10 +194,13 @@ describe("S45 · LA TROISIÈME PORTE DU RETOUR — effacer LA VOITURE", () => {
     // Étage 2, le hook : l'objet complet part en TROISIÈME argument.
     expect(HOOKS).toContain("fuhrparkRepository.loeschen(a.id, a.akteur, a)");
     expect(HOOKS, "la forme courte loeschen(id) est intacte")
-      .toContain(": fuhrparkRepository.loeschen(a)),");
+      .toContain(": fuhrparkRepository.loeschen(a)");
     // Étage 3, la façade puis la porte.
     expect(REPO).toContain("async loeschen(id, akteur, opt) { return kv.loeschen(id, akteur, opt); }");
-    expect(REPO).toContain("async loeschen(id, akteur, { rolle = null, schreibRechte = null } = {})");
+    // 17.09.2026 (Gate Sweep) — la porte recoit en plus le MOTIF, dans le meme
+    // objet que le droit : ce qui emporte une voiture et tout ce qui pend
+    // dessous dit pourquoi.
+    expect(REPO).toContain('async loeschen(id, akteur, { rolle = null, schreibRechte = null, grund = "" } = {})');
     // La garde est demandée AVANT le magasin : rien n'est lu ni écrit d'abord.
     const corps = REPO.slice(REPO.indexOf("async loeschen(id, akteur, {"));
     const iGarde = corps.indexOf("fuhrparkRechtFehler(rolle, schreibRechte)");

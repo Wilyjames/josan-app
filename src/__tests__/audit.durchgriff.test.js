@@ -165,7 +165,7 @@ describe("2) un Tankbeleg rattaché doit alimenter les COÛTS du chantier", () =
   it("détacher le Beleg le retire AUSSI du dossier — pas de coût fantôme", async () => {
     const week = macheWoche();
     const beleg = await belegAufBaustelle();
-    await lnManagementRepository.tankbelegAufheben({ belegId: beleg.id, akteur: "Kraftstoff", baustelle: BAUSTELLE });
+    await lnManagementRepository.tankbelegAufheben({ belegId: beleg.id, akteur: "Kraftstoff", baustelle: BAUSTELLE, grund: "Banc: Zuordnung aufgehoben" });
 
     const fuelreq = MEM["state:fuelreq"];
     const tbZ = await lnManagementRepository.tankbelegZuordnungList();

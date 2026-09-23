@@ -40,6 +40,7 @@
 //  __tests__/agenten-koordination-stille-schreibungen.test.js.
 // ============================================================
 import { sGet, sSet, DEMO, seriellesRepository } from "../../lib/storage.js";
+import { torWache } from "../../lib/torwache.js";
 import { queryClient } from "../../data/queryClient.js";
 import { clean } from "../../lib/format.js";
 import { isoDay } from "../../lib/dates.js";
@@ -75,7 +76,7 @@ import { aufgabeZugewiesenNotif, organisationVorgeschlagenNotif, organisationAkz
   // 04.09.2026 (19 h 55 / 20 h 00) - les cloches qui REMONTENT vers celui qui
   // a pose, et le verdict qu il rend sur une Aufgabe.
   zielRueckmeldungNotif, aufgabeRueckmeldungNotif,
-  aufgabeUrteilNotif } from "../notifications/ereignisse.js";
+  aufgabeUrteilNotif, aufgabePruefungAufgehobenNotif } from "../notifications/ereignisse.js";
 
 // Envoi de notification best-effort : ne casse jamais l'écriture du todo.
 async function melde(payload) {
@@ -209,9 +210,21 @@ const kv = {
         : ((bisher && bisher.dateien) || []),
     };
     const alt = t.id && S.todos.find((x) => x.id === t.id);
+    // 23.09.2026 (Gate Sweep ⑦) — UN DOUBLE CLIC N'EST PAS DEUX TÂCHES. Une
+    // tâche NEUVE n'a pas d'id : un second envoi du même formulaire (réseau
+    // lent, doigt qui insiste) fabriquait une seconde tâche identique, et la
+    // cloche « Aufgabe zugewiesen » sonnait deux fois chez l'Abteilung. Le
+    // formulaire frappe sa clef en s'ouvrant (`clientRequestId`, le mot de la
+    // maison, kraftstoff l.359) : le second envoi rend la tâche déjà née.
+    // Deux formulaires ouverts l'un après l'autre restent deux tâches.
+    const clientRequestId = !t.id ? (clean(t.clientRequestId) || null) : null;
+    const gleicherRuf = clientRequestId
+      && S.todos.find((x) => x && x.clientRequestId === clientRequestId);
+    if (gleicherRuf) return gleicherRuf;
     const neu = alt
       ? { ...alt, ...felder, updatedAt: jetzt() }
-      : { id: t.id || uid(), ...felder, erledigtAm: null, createdAt: jetzt(), updatedAt: jetzt() };
+      : { id: t.id || uid(), ...felder, clientRequestId,
+          erledigtAm: null, createdAt: jetzt(), updatedAt: jetzt() };
     await sSet(KOORD_KEY, {
       ...S,
       todos: alt ? S.todos.map((x) => x.id === neu.id ? neu : x) : [...S.todos, neu],
@@ -477,6 +490,13 @@ const kv = {
       ref: id, vorher: "geprueft", nachher: status, grund: clean(grund),
       details: { titel: t.titel || null, besitzerRolle: t.besitzerRolle || null,
         geprueftVon: t.geprueftVon || null, geprueftAm: t.geprueftAm || null } });
+    // 23.09.2026 (Gate Sweep ⑩) — ET L'ABTEILUNG L'APPREND. Elle avait reçu
+    // « geprüft » (`aufgabeUrteilNotif`, l.330) ; l'Endabnahme levée, cette
+    // cloche affirmait une réception qui n'existe plus. MÊME id : l'avis n'est
+    // pas doublé, il est REMPLACÉ par son issue, avec le motif du Prüfer.
+    if (t.besitzerRolle)
+      await melde(aufgabePruefungAufgehobenNotif(t.besitzerRolle, { aufgabeId: id,
+        titel: t.titel, status, grund: clean(grund), wer: wer || null }));
     return neu;
   },
 
@@ -542,7 +562,7 @@ const kv = {
     return neu;
   },
 
-  async todoLoeschen(id) {
+  async todoLoeschen(id, grund) {
     const S = norm(await sGet(KOORD_KEY, null));
     // « Supprimer une Aufgabe qui n'existe pas repond "fait", et sans aucune
     // trace » (02.09.2026, agents). Les trois portes voisines (todoStatus,
@@ -551,6 +571,12 @@ const kv = {
     // action qui n'avait rien fait (le second clic de la corbeille).
     const t = S.todos.find((x) => x.id === id);
     if (!t) throw new Error("Aufgabe nicht gefunden");
+    // 23.09.2026 (Gate Sweep ⑤) — ET ELLE DIT POURQUOI. Une délégation
+    // détruite est précisément ce qu'on doit pouvoir relire (n°158, plus
+    // bas) : le journal disait qui l'avait effacée et ce qu'elle portait,
+    // jamais la raison — et le délégant, prévenu par la cloche du renvoi #13,
+    // apprenait qu'on avait jeté sa tâche sans savoir pourquoi.
+    if (!clean(grund)) throw new Error("Grund der Löschung ist Pflicht");
     // 03.09.2026 — RENVOI #13 : QUI SUPPRIME N'EST PAS QUI PORTAIT.
     // La trace nommait `t.besitzerName || t.besitzerRolle` — le PORTEUR de
     // la tâche, c'est-à-dire celui qui la SUBIT — dans la colonne « qui a
@@ -565,7 +591,7 @@ const kv = {
     await sSet(KOORD_KEY, { ...S, todos: S.todos.filter((x) => x.id !== id) });
     // Doctrine n°158 : une écriture sans trace est une faute — et une
     // délégation détruite est précisément ce qu'on doit pouvoir relire.
-    await spure({ aktion: "aufgabe_geloescht", akteur: wer, ref: id,
+    await spure({ aktion: "aufgabe_geloescht", akteur: wer, ref: id, grund: clean(grund),
       vorher: t.titel || null, nachher: null,
       details: { titel: t.titel, status: t.status, quelle: t.quelle,
         besitzerRolle: t.besitzerRolle || null, besitzerName: t.besitzerName || null,
@@ -842,11 +868,24 @@ const kv = {
     return neu;
   },
 
-  async zielLoeschen(id) {
+  async zielLoeschen(id, grund) {
     const S = norm(await sGet(KOORD_KEY, null));
     // 03.09.2026 — banc SPUR (A10) : un objectif d'Abteilung s'efface avec son
     // titre et son état, sinon le trimestre suivant ne sait plus ce qui fut visé.
     const z = S.ziele.find((x) => x.id === id) || null;
+    // 23.09.2026 (Gate Sweep ⑦) — UN OBJECTIF DÉJÀ PARTI NE REPART PAS. Le
+    // second clic réécrivait tout le magasin pour une pièce que plus rien ne
+    // nomme. Le geste, lui, garde sa ligne `{ unbekannt: true }` — même règle
+    // que le rapport (banc n°158, ③c) : un clic qui n'a rien trouvé se dit.
+    if (!z) {
+      await spure({ aktion: "ziel_geloescht", ref: id, grund: clean(grund) || null,
+        vorher: null, nachher: null, details: { unbekannt: true } });
+      return { id };
+    }
+    // 23.09.2026 (Gate Sweep ⑤) — ET IL DIT POURQUOI. Le Ziel emporte avec lui
+    // ce qui était déjà atteint (l'écran le dit) : le lecteur du trimestre
+    // suivant doit savoir si l'objectif était faux, dépassé ou abandonné.
+    if (!clean(grund)) throw new Error("Grund der Löschung ist Pflicht");
     await sSet(KOORD_KEY, { ...S, ziele: S.ziele.filter((x) => x.id !== id) });
     // 03.09.2026 — WILFRID TRANCHE (« toutes les corrections ») : la trace
     // nomme les champs QUE LE ZIEL PORTE. Elle citait `abteilung` et `frist`,
@@ -854,7 +893,7 @@ const kv = {
     // periode / datum / rolle) : la ligne du Verlauf affichait donc deux
     // « null » constants et taisait la période visée. Une trace qui nomme un
     // champ inexistant ment aussi sûrement qu'une trace absente.
-    await spure({ aktion: "ziel_geloescht", ref: id,
+    await spure({ aktion: "ziel_geloescht", ref: id, grund: clean(grund),
       vorher: z ? (z.titel || null) : null, nachher: null,
       details: z ? { titel: z.titel || null, rolle: z.rolle || null,
         status: z.status || null, periode: z.periode || null,
@@ -913,9 +952,18 @@ const kv = {
       ? berichtAnlagen({ anlagen: b.anlagen })
       : (alt ? berichtAnlagen(alt) : berichtAnlagen({ anlagen: [], dateiId: b.dateiId, dateiName: b.dateiName }));
     const anlagen = anlagenRoh.map((a) => ({ ...a, ts: a.ts || jetzt(), von: a.von || felder.autor || null }));
+    // 23.09.2026 (Gate Sweep ⑦) — UN DOUBLE ENVOI N'EST PAS DEUX RAPPORTS.
+    // Même clef que les tâches (`clientRequestId`, frappée par le formulaire
+    // en s'ouvrant) : le second envoi rend le rapport déjà remonté, au lieu
+    // d'en poser un second que la Geschäftsführung lirait deux fois — et dont
+    // les Kennzahlen compteraient double dans la série de la semaine.
+    const clientRequestId = !b.id ? (clean(b.clientRequestId) || null) : null;
+    const gleicherRuf = clientRequestId
+      && S.berichte.find((x) => x && x.clientRequestId === clientRequestId);
+    if (gleicherRuf) return gleicherRuf;
     const neu = alt
       ? { ...alt, ...felder, anlagen }
-      : { id: b.id || uid(), ...felder, anlagen, status: "neu", createdAt: jetzt() };
+      : { id: b.id || uid(), ...felder, anlagen, clientRequestId, status: "neu", createdAt: jetzt() };
     await sSet(KOORD_KEY, {
       ...S,
       berichte: alt ? S.berichte.map((x) => x.id === neu.id ? neu : x) : [...S.berichte, neu],
@@ -1095,14 +1143,29 @@ const kv = {
     return neu;
   },
 
-  async berichtLoeschen(id) {
+  async berichtLoeschen(id, grund) {
     const S = norm(await sGet(KOORD_KEY, null));
     // 03.09.2026 — banc SPUR (A10) : un rapport de semaine retiré emporte ses
     // Kennzahlen ; sans trace, la série statistique a un trou que rien n'explique.
     const b = S.berichte.find((x) => x.id === id) || null;
+    // 23.09.2026 (Gate Sweep ⑦) — UN RAPPORT DÉJÀ PARTI NE REPART PAS, MAIS LE
+    // GESTE SE DIT. Le banc n°158 (③c) tient la règle : un clic sur un rapport
+    // disparu laisse sa ligne `{ unbekannt: true }`, sinon on cherche un
+    // coupable. Ce qui tombe, c'est la réécriture du magasin (et de sa
+    // version) pour une pièce qui n'y est plus.
+    if (!b) {
+      await spure({ aktion: "bericht_geloescht", ref: id, grund: clean(grund) || null,
+        akteur: (verlaufAkteur() && verlaufAkteur().name) || null,
+        vorher: null, nachher: null, details: { unbekannt: true } });
+      return { id };
+    }
+    // 23.09.2026 (Gate Sweep ⑤) — ET LE TROU DE LA SÉRIE S'EXPLIQUE. La trace
+    // dit ce qui part ; elle ne disait pas pourquoi, et c'est exactement ce
+    // que la Geschäftsführung cherchera devant une semaine sans chiffres.
+    if (!clean(grund)) throw new Error("Grund der Löschung ist Pflicht");
     await sSet(KOORD_KEY, { ...S, berichte: S.berichte.filter((x) => x.id !== id) });
-    await spure({ aktion: "bericht_geloescht", ref: id,
-      akteur: b ? (b.autor || null) : null,
+    await spure({ aktion: "bericht_geloescht", ref: id, grund: clean(grund),
+      akteur: (verlaufAkteur() && verlaufAkteur().name) || (b ? (b.autor || null) : null),
       vorher: b ? (b.titel || null) : null, nachher: null,
       details: b ? { titel: b.titel || null, abteilung: b.abteilung || null,
         periode: b.periode || null, datum: b.datum || null } : { unbekannt: true } });
@@ -1126,12 +1189,12 @@ const _koordinationRepositoryRoh = {
   async todoOrganisationZurueckziehen(a) { return kv.todoOrganisationZurueckziehen(a); },
   async todoPruefungAufheben(a) { return kv.todoPruefungAufheben(a); },
   async todoNachricht(a) { return kv.todoNachricht(a); },
-  async todoLoeschen(id) { return kv.todoLoeschen(id); },
+  async todoLoeschen(id, grund) { return kv.todoLoeschen(id, grund); },
   async zielSpeichern(a) { return kv.zielSpeichern(a); },
   // 04.09.2026 (19 h 55) — la Rückmeldung de l Abteilung, sa propre porte.
   async zielRueckmelden(a) { return kv.zielRueckmelden(a); },
   async zielStatus(a) { return kv.zielStatus(a); },
-  async zielLoeschen(id) { return kv.zielLoeschen(id); },
+  async zielLoeschen(id, grund) { return kv.zielLoeschen(id, grund); },
   async berichtSpeichern(a) { return kv.berichtSpeichern(a); },
   // 04.09.2026 (14 h 32) — l archive d un rapport, et son retour.
   async berichtArchivieren(a) { return kv.berichtArchivieren(a); },
@@ -1141,13 +1204,22 @@ const _koordinationRepositoryRoh = {
   async berichtStatusSetzen(a) { return kv.berichtStatusSetzen(a); },
   async berichtGelesen(a) { return kv.berichtGelesen(a); },
   async berichtAnlageEntfernen(a) { return kv.berichtAnlageEntfernen(a); },
-  async berichtLoeschen(id) { return kv.berichtLoeschen(id); },
+  async berichtLoeschen(id, grund) { return kv.berichtLoeschen(id, grund); },
 };
 // Écritures SÉRIALISÉES (25.07) : deux actions simultanées sur ce magasin
 // ne se chevauchent plus — la seconde relit ce que la première a écrit.
 // Sans cette file, cinq enregistrements lancés ensemble n'en laissaient
 // qu'un. Les lectures pures restent hors file (elles ne perdent rien).
-export const koordinationRepository = seriellesRepository(KOORD_KEY, _koordinationRepositoryRoh, { nurLesen: ["uebersicht"] });
+export const koordinationRepository = seriellesRepository(KOORD_KEY, _koordinationRepositoryRoh, { nurLesen: ["uebersicht"],
+  // 17.09.2026 — domaine `koordination` : une tache se pose et se reprend
+  // dans toute la maison (les quatorze ont la vue « todos »). LES OBJECTIFS,
+  // eux, sont le domaine `ziele` — la vue du meme nom n'est ouverte qu'a la
+  // Geschaeftsfuehrung et au Teamleiter.
+  wache: torWache("koordination", {
+    je: { zielSpeichern: "ziele", zielLoeschen: "ziele" },
+    ohneWache: ["berichtGelesen"],
+  }),
+});
 
 // ============================================================
 //  Seed DÉMO — todos des 3 sources, objectifs jour/semaine (dont un

@@ -31,7 +31,7 @@ describe("inventaire — CRUD", () => {
     expect(a2.bestand).toBe(45);
     let u = await materialRepository.uebersicht();
     expect(u.inventar).toHaveLength(MATERIAL_STAMMDATEN.length + 1);
-    await materialRepository.inventarLoeschen(a.id);
+    await materialRepository.inventarLoeschen(a.id, "Artikel wird nicht mehr geführt");
     u = await materialRepository.uebersicht();
     expect(u.inventar).toHaveLength(MATERIAL_STAMMDATEN.length);
   });

@@ -76,7 +76,7 @@ describe("R20 rejoue · un objectif ATTEINT et les chemins que le produit offre"
     const b = await koordinationRepository.zielSpeichern({
       periode: "woche", datum: "2026-09-01", titel: "Null Pannen", rolle: "fuhrpark" });
     await koordinationRepository.zielStatus({ id: a.id, status: "erreicht" });
-    await koordinationRepository.zielLoeschen(b.id);
+    await koordinationRepository.zielLoeschen(b.id, "Ziel ist hinfaellig");
     const { ziele } = await koordinationRepository.uebersicht();
     expect(ziele.find((x) => x.id === a.id).status).toBe("erreicht");
     expect(ziele.find((x) => x.id === b.id)).toBeUndefined();

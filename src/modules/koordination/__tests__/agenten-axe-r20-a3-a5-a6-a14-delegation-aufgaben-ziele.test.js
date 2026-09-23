@@ -140,7 +140,7 @@ describe("R20 · A5 — LES BORDS", () => {
   });
 
   it("supprimer une Aufgabe qui n'existe pas SE DIT — un succes annonce pour rien est un mensonge", async () => {
-    await expect(koordinationRepository.todoLoeschen("P-unbekannt")).rejects.toThrow();
+    await expect(koordinationRepository.todoLoeschen("P-unbekannt", "Aufgabe erledigt sich anders")).rejects.toThrow();
   });
 });
 
@@ -211,7 +211,7 @@ describe("R20 · A12 — LE TEMPS : la tache en retard, l'objectif date", () => 
 describe("R20 · A10 — LA DELEGATION D'UN PARTI", () => {
   it("supprimer une tache DELEGUEE previent le delegant et laisse une trace lisible — jamais un blanc", async () => {
     const t = await zugewiesen({ deadline: "2026-06-20T00:00:00.000Z" });
-    await koordinationRepository.todoLoeschen(t.id);
+    await koordinationRepository.todoLoeschen(t.id, "Aufgabe erledigt sich anders");
     expect(todos().length).toBe(0);
     const weg = (await verlaufListe("koordination")).find((e) => e.aktion === "aufgabe_geloescht");
     expect(weg, "la suppression est nommee").toBeTruthy();
@@ -225,7 +225,7 @@ describe("R20 · A10 — LA DELEGATION D'UN PARTI", () => {
   it("une tache prise POUR SOI-MEME n'a pas de delegant : sa suppression ne reveille personne", async () => {
     const t = await koordinationRepository.todoSpeichern({
       besitzerRolle: "lohn", titel: "Fuer mich selbst", quelle: "selbst" });
-    await koordinationRepository.todoLoeschen(t.id);
+    await koordinationRepository.todoLoeschen(t.id, "Aufgabe erledigt sich anders");
     const weg = (await verlaufListe("koordination")).find((e) => e.aktion === "aufgabe_geloescht");
     expect(weg.details.zugewiesenVon, "personne a prevenir, et c'est dit").toBe(null);
   });
@@ -343,7 +343,7 @@ describe("R20 · TRANSVERSAL koordination — concurrence, integrite, panne, rep
       () => koordinationRepository.todoStatus({ id: "P-weg", status: "erledigt" }),
       () => koordinationRepository.todoOrganisation({ id: "P-weg" }),
       () => koordinationRepository.todoOrganisationAkzeptieren({ id: "P-weg" }),
-      () => koordinationRepository.todoLoeschen("P-weg"),
+      () => koordinationRepository.todoLoeschen("P-weg", "Aufgabe erledigt sich anders"),
     ]) await expect(g()).rejects.toThrow();
     await expect(koordinationRepository.zielStatus({ id: "P-weg", status: "erreicht" }))
       .rejects.toThrow(/nicht gefunden/);

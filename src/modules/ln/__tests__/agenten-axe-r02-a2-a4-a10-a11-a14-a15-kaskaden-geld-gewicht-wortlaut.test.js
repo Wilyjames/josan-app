@@ -379,7 +379,7 @@ describe("R02 · transversal — INTEGRITE ET CASCADES", () => {
     // Nachweis (le jour storniert aussi — il n est de toute facon reclame a
     // personne, `nachweisPflichtig` vaut false pour lui).
     expect(lnManagementListe(mkWeek(), ln, null).filter((z) => z.lnStatus === "eingereicht")).toHaveLength(5);
-    await lnRepository.entfernen({ key: K(0) });
+    await lnRepository.entfernen({ key: K(0), grund: "Banc: Nachweis zurückgezogen" });
     ln = await lnRepository.list();
     expect(lnManagementListe(mkWeek(), ln, null).filter((z) => z.lnStatus === "eingereicht"),
       "une journee restait eteinte par un Nachweis retire").toHaveLength(0);

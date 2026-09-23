@@ -477,7 +477,17 @@ export default function KlaerungTab({ einsaetze, sd, toast, suche, drole }) {
               {f.verworfen && darfZuruecknehmen &&
                 <div className="rowbtns klr-akt no-print">
                   <button className="linkbtn" onClick={async () => {
-                    try { await lohnKlaerungRepository.verwerfenZuruecknehmen(f.id, akteur,
+                    // 23.09.2026 (Gate Sweep ⑤) — rouvrir re-bloque le mois :
+                    // la porte exige désormais le motif, la boîte le demande.
+                    // Avec `eingabe`, `frage()` rend `{ ok, text }`.
+                    const a = await frage({
+                      titel: tt("Fall wieder öffnen"),
+                      text: `${f.name} · ${f.verwerfGrund || "—"}`,
+                      eingabe: { label: tt("Grund (Pflicht)"), pflicht: true, mehrzeilig: true },
+                      okLabel: tt("Fall wieder öffnen"),
+                    });
+                    if (!a || !a.ok) return;
+                    try { await lohnKlaerungRepository.verwerfenZuruecknehmen(f.id, a.text, akteur,
                       drole || null, schreibRechte);
                       toast && toast(tt("Fall wieder geöffnet"));
                     } catch (e) { toast && toast(tt(e.message), "err"); }

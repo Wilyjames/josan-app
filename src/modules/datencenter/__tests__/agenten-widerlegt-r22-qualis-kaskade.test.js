@@ -14,7 +14,7 @@
 //    · state:qualis + state:verwaltung remplis comme les deux ecrivains le
 //      font (ZertPflege / MaProfil pour les Nachweise, maDokumente pour la
 //      Verwaltung) ;
-//    · verwaltungRepository.mitarbeiterEntfernt(maId, akteur) — LA cascade ;
+//    · verwaltungRepository.mitarbeiterEntfernt(maId, akteur, null, "Banc: Austritt") — LA cascade ;
 //    · sammleDokumente(...) — la fabrique de la vue Datencenter ;
 //    · verlaufListe("verwaltung") — le journal (n°158).
 //
@@ -65,7 +65,7 @@ describe("R22 rejoue · retirer un Mitarbeiter et ses Nachweise", () => {
   });
 
   it("SAIN — la cascade atteint state:qualis : les Nachweise du retire sont archives", async () => {
-    const r = await verwaltungRepository.mitarbeiterEntfernt(MA, "Vera Klein");
+    const r = await verwaltungRepository.mitarbeiterEntfernt(MA, "Vera Klein", null, "Banc: Austritt");
     expect(r.nachweise, "la cascade doit compter ce qu'elle emporte").toBe(2);
 
     const qualis = await sGet(QUALIS_KEY, []);
@@ -79,7 +79,7 @@ describe("R22 rejoue · retirer un Mitarbeiter et ses Nachweise", () => {
   });
 
   it("SAIN — la cascade n'est pas muette : une ligne de Verlauf par piece emportee", async () => {
-    await verwaltungRepository.mitarbeiterEntfernt(MA, "Vera Klein");
+    await verwaltungRepository.mitarbeiterEntfernt(MA, "Vera Klein", null, "Banc: Austritt");
     const spuren = (await verlaufListe("verwaltung")).filter((e) => e.aktion === "nachweis_archiviert");
     expect(spuren, "n°158 : une piece archivee sans temoin est une ecriture muette").toHaveLength(2);
     expect(spuren.map((e) => e.ref).sort()).toEqual(["q1", "q2"]);
@@ -88,7 +88,7 @@ describe("R22 rejoue · retirer un Mitarbeiter et ses Nachweise", () => {
   });
 
   it("SAIN — la meme cascade emporte aussi le dossier Verwaltung, et le dit", async () => {
-    const r = await verwaltungRepository.mitarbeiterEntfernt(MA, "Vera Klein");
+    const r = await verwaltungRepository.mitarbeiterEntfernt(MA, "Vera Klein", null, "Banc: Austritt");
     expect(r.archiviert).toBe(1);
     const S = await sGet(VERWALTUNG_KEY, {});
     expect(S.maDokumente[0].archiviertGrund).toBe("mitarbeiter_entfernt");

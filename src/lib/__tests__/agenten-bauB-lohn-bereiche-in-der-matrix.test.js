@@ -187,9 +187,12 @@ describe("④ AUCUN domaine preexistant n'a bouge d'un profil", () => {
     // milieu de koordination/logic.js pour la matrice, aux memes profils. La
     // clause gardee ici ne bouge toujours pas d'un mot : la boucle ci-dessus
     // prouve qu'aucun domaine PREEXISTANT n'a change de profil.
+    // 17.09.2026, ordre de Wilfrid (Gate Sweep) — douze domaines de plus, et
+    // la clause gardee ici ne bouge toujours pas d'un mot : la boucle
+    // ci-dessus prouve qu'aucun domaine PREEXISTANT n'a change de profil.
     expect(Object.keys(SCHREIB_BEREICHE).length,
-      "dix-sept d'hier + les deux de C5 + `lohn` + `anschlaege` (S72) + `berichte_lesen` + `dokumentation`")
-      .toBe(Object.keys(AVANT).length + NEU.length + 3);
+      "dix-sept d'hier + les deux de C5 + `lohn` + `anschlaege` (S72) + `berichte_lesen` + `dokumentation` + les douze du 17.09")
+      .toBe(Object.keys(AVANT).length + NEU.length + 3 + 12);
   });
 
   it("et rien du reste de la matrice n'a bouge : accueils et vues intacts", () => {

@@ -185,8 +185,11 @@ describe("loeschen — la corbeille, jamais le néant", () => {
 
   it("l'appel HISTORIQUE — sans rôle — continue de passer : aucun écran n'est cassé", async () => {
     const e = await geprueft();
-    expect(await bueroRepository.loeschen(e.id, "Lohnbüro")).toBe(true);
+    // 23.09.2026 (Gate Sweep ⑤) : le motif est devenu obligatoire à la porte
+    // (l'écran le demandait déjà) ; ce banc juge l'appel SANS RÔLE.
+    expect(await bueroRepository.loeschen(e.id, "Lohnbüro", "Doppelt erfasst")).toBe(true);
     expect((await bueroRepository.liste()).length).toBe(0);
-    expect(await bueroRepository.loeschen(e.id, "Lohnbüro"), "deux fois ne jette pas deux fois").toBe(false);
+    expect(await bueroRepository.loeschen(e.id, "Lohnbüro", "Doppelt erfasst"),
+      "deux fois ne jette pas deux fois").toBe(false);
   });
 });

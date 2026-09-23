@@ -190,7 +190,7 @@ describe("n°278 · KETTE — l'argent ET la trace franchissent la frontière", 
   it("⑩ retirer la recette est un acte : la trace du Kasten s'efface", async () => {
     await rechnungRepository.bestaetigen({ key: KASTEN, nr: "P-N278-MAN", betrag: 500,
       akteur: AKTEUR, baustelle: BAUSTELLE, manuell: true });
-    await rechnungRepository.aufheben({ key: KASTEN, akteur: AKTEUR, baustelle: BAUSTELLE });
+    await rechnungRepository.aufheben({ key: KASTEN, akteur: AKTEUR, baustelle: BAUSTELLE, grund: "Zuordnung war falsch" });
     expect((await rechnungRepository.list())[KASTEN],
       "sinon la trace se recolle à la facture suivante (leçon n°273)").toBeUndefined();
   });

@@ -125,7 +125,7 @@ describe("n204 · UNIT — l'aller pose, le retour reprend", () => {
 
   it("supprimer l'affaire ne laisse pas « explique-toi » sur un dossier disparu", async () => {
     const s = await affaire(["m1", "m2"]);
-    await notationRepository.stellungnahmeLoeschen(s.id);
+    await notationRepository.stellungnahmeLoeschen(s.id, "Vorfall ist geklaert");
     expect(meldungen.has(BITTE(s.id, "m1"))).toBe(false);
     expect(meldungen.has(BITTE(s.id, "m2"))).toBe(false);
   });

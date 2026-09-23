@@ -1,0 +1,1301 @@
+// ============================================================
+//  GATE SWEEP DES PORTES DE REPOSITORY — LE MOTEUR DE MESURE (bloc BF).
+//
+//  POURQUOI CE FICHIER EXISTE, ET POURQUOI IL N'EST PAS LE BANC. La mesure
+//  est née le 11.09.2026 DANS le banc (src/__tests__/gate-sweep.test.js).
+//  Elle y était prisonnière : pour savoir ce que le balayage voit d'une
+//  porte, il fallait relancer vitest sur toute la maison et lire un JSON de
+//  450 ko. Le 17.09, l'ordre de Wilfrid — « GATE SWEEP · REPOSITORY-TORE
+//  doit être corrigé et tout vert » — a demandé de regarder porte par porte,
+//  des centaines de fois. Une mesure qu'on ne peut pas INTERROGER se corrige
+//  à l'aveugle, et corriger à l'aveugle, c'est fabriquer du faux vert.
+//
+//  LE MOTEUR EST DONC ICI, ET IL N'Y EN A QU'UN. Le banc l'importe et se
+//  contente d'AFFIRMER puis d'écrire le registre ; la ligne de commande
+//  l'importe et se contente de MONTRER. Deux lecteurs, une seule vérité —
+//  la même règle que le découpage de source, emprunté à la garde G8 et
+//  jamais recopié.
+//
+//  CE QUE LE MOTEUR MESURE. Les PORTES de la maison — les méthodes des
+//  objets `xxxRepository` (et `abwesenheitTor`) exportés par src/ — et,
+//  pour chacune, les onze contrôles du bloc BF, sur ce que la SOURCE dit.
+//  Chaque contrôle rend « gruen », « rot » ou « ohne » (sans objet) AVEC la
+//  ligne qui le prouve : un vert sans ligne ne vaudrait pas plus que la
+//  phrase du cahier.
+//
+//  IL NE DEVINE RIEN, ET IL LE DIT. Un contrôle lit un IDIOME de la maison
+//  (darfSchreiben, monatsTor, logEreignis, melde, sSet…). Il mesure donc ce
+//  qui est ÉCRIT, pas ce qui est vrai à l'exécution — la leçon « un banc
+//  n'est pas un navigateur ». Un rouge est une QUESTION posée à la porte,
+//  un vert une preuve textuelle, jamais une quittance de comportement.
+//
+//  USAGE :
+//    node scripts/v10/gardes/gate-sweep.mjs            — le compte
+//    node scripts/v10/gardes/gate-sweep.mjs --rot "AUDIT"   — les rouges
+//    node scripts/v10/gardes/gate-sweep.mjs --tor lohnRepository.buchen
+//                                                      — ce que le
+//        balayage VOIT de cette porte : ses onze verdicts, puis son corps
+//        résolu ligne à ligne. C'est la seule façon de distinguer un manque
+//        du code d'un défaut de l'instrument.
+// ============================================================
+import { readFileSync, readdirSync, statSync, existsSync } from "node:fs";
+import { join, dirname } from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
+import {
+  repositoriesVon, schreibt, nacktAlle, methodenVonObjekt,
+} from "./g8-bildschirm-je-tuer.mjs";
+
+/** Une barre oblique inverse, nommée. Les motifs de ce fichier se
+ *  construisent à la main (`new RegExp`) : écrite en clair dans une
+ *  chaîne, la barre se perd au premier outil qui relit ce fichier. */
+const BS = String.fromCharCode(92);
+
+const ICI = dirname(fileURLToPath(import.meta.url));
+export const RACINE = join(ICI, "..", "..", "..");
+export const SRC = join(RACINE, "src");
+
+// Les onze contrôles du bloc BF, dans l'ordre du cahier.
+export const KONTROLLEN = [
+  "GOOD ACTOR", "WRONG ACTOR", "LIVE RIGHT REMOVED", "CLOSED MONTH",
+  "MISSING REASON", "STALE VERSION/CAS", "DOUBLE CLICK", "IDEMPOTENCE",
+  "AUDIT", "NOTIFICATION", "RÜCKWEG",
+];
+
+// ------------------------------------------------------------
+//  LES IDIOMES DE LA MAISON — ce que chaque contrôle CHERCHE dans la
+//  source. Chacun est un mot que le dépôt écrit vraiment ; aucun n'est
+//  inventé pour ce banc.
+// ------------------------------------------------------------
+export const IDIOM = {
+  // QUI AGIT — jamais le sujet du geste. `maId` dit sur QUI on écrit ;
+  // `akteur`, `rolle`, `bearbeiter`, `schreibRechte` disent QUI écrit. La
+  // nuance est tout le contrôle : une porte qui ne reçoit que le sujet ne
+  // sait pas de qui elle tient son ordre.
+  // 17.09.2026 — LE VOCABULAIRE MESURÉ, PAS DEVINÉ. Les 176 rouges du
+  // premier jeu ont été relus un par un : la maison nomme aussi l'auteur
+  // `von` (et `vonRolle`, `vonName`, `vonId` — l'expéditeur d'un message,
+  // d'un Aushang, d'un todo), `…Von` quand l'acte est déjà fait
+  // (`zugewiesenVon`, `entschiedenVon`, `umgesetztVon`, `erstelltVon`),
+  // `melder` pour celui qui signale, `leserId`/`michId` pour celui qui
+  // accuse réception. Aucun de ces mots ne désigne le SUJET : `maId`,
+  // `mitarbeiterId`, `besitzerRolle` (à qui la tâche échoit) restent
+  // dehors, et c'est toute la valeur du contrôle.
+  akteur: /\b(akteur|akteurName|akteurRolle|akteurId|rolle|drole|rollen|bearbeiter|bearbeiterName|benutzer|wer|werName|absender|autor|ersteller|schreibRechte|schreibRecht|angemeldet|melder|leser|leserId|leserName|michId|von|vonRolle|vonName|vonId)\b|\b[a-zA-Z]+Von\b/,
+  // L'ACTEUR DE SESSION. La maison le pose au login et à chaque changement
+  // de profil (lib/verlauf.js : `setVerlaufAkteur`, « sans lui aucune garde
+  // de repository ne pouvait lire QUI pousse la porte »). Une porte qui le
+  // lit sait qui agit, exactement comme celle qui le reçoit en argument.
+  sitzungsAkteur: /\bverlaufAkteur\s*\(|\bakteurPerson\s*\(|\bverlaufDienst\s*\.\s*akteur\s*\(/,
+  // L'AUTEUR INSCRIT DANS L'ÉCRIT. `zugewiesenVon: …`, `melder: …`,
+  // `akteur: …` : la porte qui range l'auteur dans son enregistrement l'a
+  // forcément reçu — souvent par un objet qu'elle relaie champ par champ
+  // (`uebernehmen("zugewiesenVon", null)`), invisible à une signature.
+  akteurFeld: /\b(?:akteur|bearbeiter|absender|autor|ersteller|melder|leserId|michId|von|[a-zA-Z]+Von)\s*[:.]/,
+  // Le refus de droit, écrit avant le magasin. La maison a une famille
+  // entière de gardes nommées : …RechtFehler, …RolleFehler, …RolleWache,
+  // rollenWache(Geregelt), rollenSperre, idUndRecht — toutes lisent la
+  // matrice de lib/roles.js, aucune ne recopie une liste de profils.
+  recht: /\b(?:[a-zA-Z]*(?:RechtFehler|RolleFehler|RolleWache|RollenWache|RollenSperre)|rolleFehler|rollenWache|rollenWacheGeregelt|rollenSperre|idUndRecht|darfSchreiben|schreibRollen|zugriffVerweigert|istAdmin|darfDokumentRegel|darfRechteAendern|maAnsichtSchreibrecht|nurMaster)\s*\(|\b(?:SCHREIB_BEREICHE|MA_ANSICHT_SPERRWORT|[A-Z][A-Z_]*_SCHREIBT)\b/,
+  // Le verrou du mois de paie clos : monatsTor, monatsWache,
+  // monatSperrePruefen, istGeschlossen, et les verrous de libération.
+  monat: /\b(?:monats?(?:Tor|Wache|Sperre)[a-zA-Z]*|monatSperrePruefen|istGeschlossen|monatGeschlossen|geschlossenFehler|freigabeSperre|dokumentSperre|klaerungSperre)\s*\(|\babschlussRepository\s*\.\s*(?:fuerMonat|list)\s*\(/,
+  // LA MATIÈRE QU'UN MOIS CLOS GÈLE, EN DEUX DEGRÉS.
+  //  ① L'ARGENT ET LES HEURES : c'est exactement ce que la paie relit après
+  //     la clôture. Une porte qui en écrit doit demander le verrou, quel que
+  //     soit son module.
+  //  ② UNE DATE, UN MOIS : seulement dans un module que la clôture GOUVERNE.
+  //     Le premier jeu prenait `datum` partout, et demandait le verrou du
+  //     mois de paie à un rapport de coordination, à un fil de chat et à une
+  //     pièce de documentation — trois métiers qu'aucune clôture n'a jamais
+  //     gelés. Les modules gouvernés ne sont pas une liste d'humeur : ce sont
+  //     ceux qui INTERROGENT le verrou quelque part dans leur source
+  //     (`istGeschlossen`, `monatSperrePruefen`, `monatsTor`) — douze,
+  //     mesurés, et la mesure se refait à chaque course.
+  // L'ARGENT QUI S'ECRIT, pas l'argent dont on parle. Le premier jeu
+  // cherchait le MOT : une porte qui rappelle un Tankbeleg manquant, ou qui
+  // leve un drapeau sur un compte, cite un montant dans sa cloche sans rien
+  // poser dans un mois — et se voyait reclamer le verrou de la paie. Ce qui
+  // compte, c'est le CHAMP ECRIT : `betrag:`, `kosten:`, `stunden:`.
+  monatsGeld: /\b(betrag|summe|stunden|lohn|kosten|vorschuss|abzug|zuschlag|satz|brutto|netto)[A-Za-z]*\s*:/i,
+  monatsStoff: /\b(monat|datum|zeitraum)\b/i,
+  // L'ADRESSE D'UNE SOMME. `monat` en toutes lettres (le champ sur lequel la
+  // cloture est posee), ou la coupe qui fabrique un mois a partir d'une date
+  // (`.slice(0, 7)`), ou les fonctions maison qui le lisent. « kostenMonat »
+  // n'en est pas une : le mot y est colle a son objet, c'est un TARIF.
+  monatsAdresse: new RegExp("\\bmonate?\\b|\\bmonatsG(?:eld|renze)\\b"
+    + "|\\bmonatAus|\\bmonatVon|\\bmonatDer\\w|\\babrechnungsmonat"
+    + "|\\bslice\\s*\\(\\s*0\\s*,\\s*7\\s*\\)", "i"),
+  // Le motif obligatoire. Forme dominante de la maison : `if (!clean(grund))
+  // throw new Error("Grund ist Pflicht")` — 91 fois — plus les gardes
+  // nommées (…GrundWache, …grundFehler).
+  grundFeld: /\b[a-zA-Z]*[Gg]rund\b/,
+  grundPflicht: /!\s*(?:clean\s*\(|String\s*\(|\s)*[a-zA-Z]*[Gg]rund\b|\b[a-zA-Z]*(?:GrundWache|GrundFehler|grundFehler)\s*\(/,
+  // …et le MESSAGE que la maison écrit, lu sur la ligne brute (la mesure
+  // neutralise les chaînes : sans cette seconde passe, 66 refus nommés
+  // « Grund ist Pflicht » resteraient invisibles).
+  grundText: /Grund (?:ist Pflicht|fehlt|erforderlich)/,
+  // L'écriture qui porte la version (storage.js : `versionen`, KOLLISION).
+  sSet: /\bsSet\s*\(/,
+  // Une écriture qui ne passe PAS par le magasin versionné.
+  fremdeSchreibung: /(\.setItem\s*\(|supabase\s*\.\s*from\([^)]*\)\s*\.\s*(insert|update|upsert|delete))/,
+  // ÉCRIRE PAR UNE AUTRE PORTE. `notificationsRepository.sende` pose sa
+  // cloche par son backend, `verlaufRepository.richtigstellen` écrit par
+  // `logEreignis`, `planungRepository.vormerkenWeek` dépose par
+  // `schreibungVormerken`. Aucune ne touche un magasin elle-même : leur
+  // demander de porter la version d'une clé qu'elles n'écrivent pas serait
+  // poser la question à la mauvaise porte — celle qui écrit VRAIMENT la
+  // porte déjà (lib/storage.js, dix reprises).
+  fremdeSchreibkraft: /\blogEreignis\s*\(|\bspure\s*\(|\bschreibungVormerken\s*\(|\b[a-zA-Z]+Repository\s*\.|\bbackends\s*\[/,
+  // LA MARQUE D'UNE ÉCRITURE, MESURÉE. La garde G8 PRÉSUME qu'une méthode
+  // écrit dès que son nom ne dit pas « lecture » — bonne règle pour elle
+  // (devant le doute, une garde accuse), mauvaise ici : les onze contrôles
+  // portent tous sur l'ÉCRITURE, et accuser une lecture de ne pas tracer
+  // serait un rouge d'outil. On exige donc la marque : un magasin touché,
+  // une trace, une cloche ou un appel serveur, quelque part dans le corps.
+  schreibMarke: /\bsSet\s*\(|\.setItem\s*\(|\bdualSchreiben\s*\(|\.rpc\s*\(|\.from\s*\([^)]*\)\s*\.\s*(?:insert|update|upsert|delete)|\blogEreignis\s*\(|\bmelde\s*\(|\bsende\s*\(|\bschreibungVormerken\s*\(/,
+  // La relecture de l'état, puis le refus, avant d'écrire.
+  // LA RELECTURE DE L'ÉTAT, telle que la maison l'écrit vraiment. Le premier
+  // jeu ne connaissait que `sGet`, `kv.`, `this.` et `xRepository.` — or la
+  // moitié des modules appelle son objet interne `_roh` (`await _roh.liste()`),
+  // et des dizaines de portes qui refusent APRÈS avoir relu paraissaient ne
+  // rien relire du tout. On accepte donc aussi `await <objet>.<lecture>(` —
+  // et seulement une LECTURE : `await autreRepository.schreiben()` n'est pas
+  // une relecture, c'est une écriture de plus.
+  liestZustand: /\b(await\s+verlaufListe\s*\(|await\s+Promise\s*\.\s*all\s*\(\s*\[\s*(?:sGet\s*\(|$)|await\s+sGet\s*\(|await\s+(?:kv|_roh|this|_[A-Za-z]*Roh)\s*\.|await\s+[a-zA-Z]+(?:Repository|Tor)\s*\.|await\s+[A-Za-z_$][\w$]*\s*\.\s*(?:list|liste|listen|lesen|uebersicht|einstellungen|holen|laden|read|find|zaehle)[A-Za-z]*\s*\()/,
+  refus: /(throw\s+new\s+Error\s*\(|return\s+\{\s*ok\s*:\s*false)/,
+  // ET LE REFUS QUI NE LÈVE PAS. Le second clic le plus souvent ne lève
+  // rien : il REPART. `if (!(k in conf2)) return;`,
+  // `if (fuer[leserId]) return { store: les };` — mesuré dans tout le dépôt,
+  // c'est LA forme du garde-fou de rejeu, et la lire comme un silence
+  // accusait 225 portes qui refusent bel et bien. Le retour doit être
+  // CONDITIONNEL et tomber entre la relecture et l'écriture : un `return`
+  // nu en fin de corps n'est pas un refus, c'est une sortie.
+  bedingterAusstieg: /^\s*(?:\}\s*)?if\s*\(/,
+  // Un identifiant stable : un rejeu remplace au lieu d'empiler.
+  // Une adresse stable, sous ses deux formes : l'identifiant porté par
+  // l'écrit (`id:`, `uid()`, `upsert`) ET la CLÉ CALCULÉE à partir des
+  // arguments — `const k = wKey(tag, name); if (!(k in conf2)) return;`.
+  // La seconde est la plus répandue dans cette maison (un magasin est un
+  // objet indexé), et l'ignorer accusait 96 portes rigoureusement
+  // idempotentes d'empiler des doublons.
+  kennung: /(\buid\s*\(\)|crypto\s*\.\s*randomUUID|clientRequestId|\bid\s*:|findIndex\s*\(|\.id\s*===|\bupsert\b|\[\s*[A-Za-z_$][\w$]*\s*\]|\b[A-Za-z_$][\w$]*Key\s*\(|\bin\s+[A-Za-z_$][\w$]*\b|\.\s*(?:includes|has)\s*\(\s*(?:[A-Za-z_$][\w$]*(?:Id|id)|id)\s*\))/,
+  // EMPILER, OU REMPLACER. Une porte qui ajoute un élément à une liste
+  // (`[...alt, neu]`, `.push(`, `.concat(`) peut créer un doublon : elle doit
+  // une adresse stable. Une porte qui réécrit la CLÉ ENTIÈRE (un réglage, un
+  // barème, une semaine de plan, une carte revue par `map`) ne le peut pas :
+  // rejouer le même geste repose la même valeur au même endroit. Lui demander
+  // un identifiant, c'est lui demander de nommer ce qui n'a qu'un exemplaire.
+  anhaengen: /\[\s*\.\.\.[A-Za-z_$]|\.push\s*\(|\.concat\s*\(|\.\.\.[A-Za-z_$][\w$]*\s*,\s*[A-Za-z_$][\w$]*\s*\]|\{\s*\.\.\.[A-Za-z_$][\w$]*\s*,\s*\[/,
+  // La trace au journal universel.
+  spur: /\b(logEreignis\s*\(|spure\s*\(|[A-Za-z]+Spur\s*\()/,
+  // La cloche.
+  meldung: /\b(?:melde|sende|sendeAlle|benachrichtige|zuweisungStatusNotif)\s*\(|\bnotificationsRepository\s*\.\s*sende|\bglocke/i,
+  // Les portes qui DÉCIDENT : ce sont elles qu'un silence prive d'un lecteur.
+  // LA REPONSE A UNE CLOCHE : on la RETIRE. §11.1 de la maison — « l'emetteur
+  // retire, avec l'id qu'il avait utilise ».
+  glockeZurueck: new RegExp("\\bzurueckziehen\\s*\\(|\\bziehe[A-Za-z\\$_]*Zurueck\\s*\\("),
+  entscheidet: /(entscheid|genehmig|ablehn|freigeb|freigab|bestaetig|schliess|oeffn|zuweis|anforder|melden|storn|pruef|eskalier|zurueckweis|umsetz)/i,
+  // Les portes qui DÉFONT : elles exigent un motif, et elles SONT un retour.
+  // `oeffnen` en fait partie : dans cette maison, rouvrir un mois ou un cas
+  // clos, c'est défaire une clôture (abschluss/repository.js#oeffnen, le
+  // modèle que les autres modules recopient).
+  rueckweg: /(loesch|entfern|storn|zuruecknehm|zurueckzieh|zurueck|aufheb|verwerf|widerruf|wiederherstell|reaktivier|oeffn|rueckgaengig|zuruecksetz|abbrech|absag|aussteig|ausgetret|leeren|trennen|ablehn|abweis|zurueckweis|papierkorb|richtigstell|korrigier|entkoppel|abmeld)/i,
+  // LA PORTE QUI SE DÉFAIT ELLE-MÊME. `statusSetzen(id, status)`,
+  // `inventarFeld(id, feld, wert)`, `regelnSpeichern(r)` : le même geste
+  // repose l'autre valeur. Exiger d'elles une porte JUMELLE reviendrait à
+  // demander un `statusZuruecksetzen` qui ferait mot pour mot la même
+  // chose — du code mort écrit pour satisfaire un tableau.
+  // CE QUI EFFACE OU ANNULE — et qui doit donc un MOTIF (contrôle ⑤). Plus
+  // étroit que `rueckweg` ci-dessus, et c'est toute la nuance : `fahrerZurueck`
+  // (le conducteur tombé malade est de retour) EST un retour — il ferme la
+  // boucle de `fahrerAusgefallen` — mais il n'efface rien et ne doit aucun
+  // motif. `loeschen`, `stornieren`, `verwerfen`, si.
+  machtRueckgaengig: /(loesch|entfern|storn|zuruecknehm|zurueckzieh|aufheb|verwerf|widerruf|rueckgaengig|zuruecksetz|abbrech|absag|leeren|trennen|ablehn|abweis)/i,
+  selbstUmkehr: /(setzen|umschalten|wechseln|aendern|bearbeiten|korrigieren|feld|regeln|einstellungen|verschieben|write|sortier|markier|pinn|hinterleg|status)/i,
+  // LA PORTE QUI SUIT UN FAIT au lieu d'en créer un : un rapprochement, un
+  // rappel, une migration, une vérification. Il n'y a rien à reprendre —
+  // le fait vit ailleurs, et c'est LUI qui a son retour.
+  nachlaufend: /(abgleich|pruefen|pruefung|erinner|migrier|aktualisier|nachziehen|kaskade|sicherstellen|zusammenfuehren|vormerken|posteingang|bilanz)/i,
+  // LE GESTE SYSTÈME : il tourne au démarrage, pour le profil qui se trouve
+  // là, et n'appartient à personne. Son nom le dit, sinon la tolérance tombe.
+  systemTor: /(migrier|sicherstellen|standard|zusammenfuehren|abgleich|nachziehen|aufraeum|bereinig|indexier|vormerken|kaskade|trennen)/i,
+};
+
+// Les verbes de création/décision et leur queue, pour retrouver le frère
+// qui défait ce que la porte a fait.
+const TAT_SUFFIX = /(Speichern|Anlegen|Erstellen|Erfassen|Hinzufuegen|Buchen|Setzen|Einreichen|Melden|Planen|Liefern|Zuordnen|Bestaetigen|Freigeben|Schliessen|Umschalten|Wechseln|Senden|Stellen|Uebernehmen|Entscheiden|Korrigieren|Anfordern|Vorschlagen|Belegen|Aendern)$/;
+const TAT_WORT = /^(speichern|anlegen|erstellen|erfassen|hinzufuegen|buchen|setzen|einreichen|melden|planen|liefern|zuordnen|bestaetigen|freigeben|schliessen|senden|stellen|uebernehmen|entscheiden|belegen|aendern|zuweisen|einsteigen)$/;
+
+// ------------------------------------------------------------
+//  LECTURE DU DÉPÔT
+// ------------------------------------------------------------
+function jsDateien(wurzel, aus = []) {
+  if (!existsSync(wurzel)) return aus;
+  for (const e of readdirSync(wurzel)) {
+    if (e === "__tests__" || e === "node_modules" || e.startsWith(".")) continue;
+    const p = join(wurzel, e);
+    if (statSync(p).isDirectory()) jsDateien(p, aus);
+    else if (e.endsWith(".js")) aus.push(p);
+  }
+  return aus;
+}
+
+const relSrc = (p) => "src/" + p.slice(SRC.length + 1).split("\\").join("/");
+
+/** Les écrans : ils n'ont pas de porte, mais ils en APPELLENT (voir ruferVon). */
+function jsxDateien(wurzel, aus = []) {
+  if (!existsSync(wurzel)) return aus;
+  for (const e of readdirSync(wurzel)) {
+    if (e === "__tests__" || e === "node_modules" || e.startsWith(".")) continue;
+    const p = join(wurzel, e);
+    if (statSync(p).isDirectory()) jsxDateien(p, aus);
+    else if (e.endsWith(".jsx")) aus.push(p);
+  }
+  return aus;
+}
+
+/** Le module d'une porte : `src/modules/<mod>/…` → `<mod>` ; ailleurs, le
+ *  dossier qui la porte (`data` pour src/data/repositories/…). */
+export function modulVon(rel) {
+  const m = /^src\/modules\/([^/]+)\//.exec(rel);
+  if (m) return m[1];
+  const d = /^src\/([^/]+)\//.exec(rel);
+  return d ? d[1] : "src";
+}
+
+/** Les objets littéraux de premier niveau du fichier (`const kv = {`,
+ *  `const tables = {` …) : c'est là que vit l'IMPLÉMENTATION derrière une
+ *  façade d'une ligne. Sans eux, `return kv.annehmen(x)` donnerait une
+ *  porte sans trace, sans cloche et sans verrou — trois rouges faux. */
+export function hilfsObjekte(zeilen, nz) {
+  const raus = new Map();
+  for (let i = 0; i < nz.length; i++) {
+    const m = /^(?:const|let|var)\s+([A-Za-z_$][\w$]*)\s*=\s*\{\s*$/.exec(nz[i]);
+    if (!m) continue;
+    const methoden = new Map();
+    for (const me of methodenVonObjekt(zeilen, nz, i)) methoden.set(me.name, me);
+    if (methoden.size) raus.set(m[1], methoden);
+  }
+  return raus;
+}
+
+/** LES FONCTIONS LOCALES DU FICHIER. Une façade délègue aussi à une simple
+ *  fonction du module (`chatRepository.senden` → `fassadeSenden`,
+ *  `notation.*` → `spure`, `verwaltung.*` → ses helpers). Sans elles, ces
+ *  portes paraîtraient muettes, sans cloche et sans verrou : trois rouges
+ *  qui n'accuseraient que l'outil. Un seul niveau, comme pour les objets. */
+export function hilfsFunktionen(zeilen, nz) {
+  const raus = new Map();
+  for (let i = 0; i < nz.length; i++) {
+    const m = /^(?:export\s+)?(?:async\s+)?function\s+([A-Za-z_$][\w$]*)\s*\(/.exec(nz[i])
+      || /^(?:export\s+)?const\s+([A-Za-z_$][\w$]*)\s*=\s*(?:async\s*)?\(/.exec(nz[i]);
+    if (!m) continue;
+    let tiefe = 0, begonnen = false, bis = i;
+    for (let j = i; j < zeilen.length && j < i + 220; j++) {
+      const auf = (nz[j].match(/\{/g) || []).length;
+      const zu = (nz[j].match(/\}/g) || []).length;
+      tiefe += auf - zu;
+      if (auf) begonnen = true;
+      bis = j;
+      if (begonnen && tiefe <= 0) break;
+      if (!begonnen && /;\s*$/.test(nz[j]) && j > i) break;   // une constante d'une ligne
+    }
+    if (bis > i) raus.set(m[1], { zeile: i + 1, bis: bis + 1 });
+  }
+  return raus;
+}
+
+/** Les lignes d'une méthode, avec leur NUMÉRO réel dans le fichier, leur
+ *  texte brut (pour la preuve) et leur texte nu (pour la mesure). */
+function zeilenVon(methode, zeilen, nz) {
+  const von = methode.zeile - 1;
+  const anzahl = methode.koerper.split("\n").length;
+  const raus = [];
+  for (let i = von; i < Math.min(von + anzahl, zeilen.length); i++)
+    raus.push({ nr: i + 1, txt: zeilen[i], code: nz[i] });
+  return raus;
+}
+
+/** Le corps COMPLET d'une porte : sa façade, plus l'implémentation des
+ *  objets locaux qu'elle appelle (un seul niveau — au delà, on mesurerait
+ *  la maison entière à travers une porte). */
+/** Le motif « cet objet appelle-t-il cette methode ? », construit une fois.
+ *  (Ecrit sans echappement dans une chaine : c'est la forme qui s'est cassee
+ *  deux fois en une heure a la relecture d'un patch.) */
+function rufMuster(objName, mName) {
+  return new RegExp(BS + "b" + objName + BS + "s*" + BS + "." + BS + "s*" + mName + BS + "s*" + BS + "(");
+}
+
+/** LES TABLES DE BACKENDS DU FICHIER : `const backends = { demo, kv, tables };`
+ *  Rend { nomDeLaTable: Set(objets) }. Seuls les objets que le fichier y range
+ *  lui-meme sont suivis par un appel `table[…].methode(`. */
+function backendTabellen(zeilen) {
+  const raus = new Map();
+  for (const z of zeilen) {
+    const m = /^\s*const\s+([A-Za-z_$][\w$]*)\s*=\s*\{\s*([A-Za-z_$][\w$]*(?:\s*,\s*[A-Za-z_$][\w$]*)+)\s*,?\s*\}\s*;/
+      .exec(z || "");
+    // LA FRONTIERE DU BALAYAGE. Le membre `tables` est le client Supabase :
+    // ses methodes remettent l'acte au SERVEUR (`supabase.rpc`, `.from()`),
+    // ou le droit (RLS, security definer), l'unicite et le journal vivent en
+    // SQL — hors de portee d'une lecture de ce code, et audites a part. On
+    // suit donc la table vers les backends dont la logique est ICI (kv, demo).
+    if (m) raus.set(m[1], new Set(m[2].split(",").map((x) => x.trim()).filter((x) => x !== "tables")));
+  }
+  return raus;
+}
+
+export function korpusVon(methode, zeilen, nz, objekte, funktionen) {
+  const eigen = zeilenVon(methode, zeilen, nz);
+  const tabellen = backendTabellen(zeilen);
+  const raus = [...eigen];
+  const fassade = eigen.map((z) => z.code).join("\n");
+  const eigeneParams = parameterVon(eigen);
+  let segment = 1;                                   // 0 = la façade elle-même
+  const schonGesehen = new Set([methode.name]);
+  for (const [objName, methoden] of objekte) {
+    for (const [mName, me] of methoden) {
+      if (schonGesehen.has(objName + "." + mName)) continue;
+      // L'appel direct (`kv.sende(`), ou l'appel PAR LA TABLE des backends
+      // (`backends[…].sende(`) quand cette table range bien cet objet.
+      const tische = [...tabellen].filter(([, mitglieder]) => mitglieder.has(objName)).map(([t]) => t);
+      const ruft = new RegExp("\\b" + objName + "\\s*\\.\\s*" + mName + "\\s*\\("
+        + tische.map((t) => "|\\b" + t + "\\s*\\[[^\\]]*\\]\\s*\\.\\s*" + mName + "\\s*\\(").join(""));
+      if (!ruft.test(fassade)) continue;
+      if (me.zeile === methode.zeile) continue;         // la porte elle-même
+      schonGesehen.add(objName + "." + mName);
+      const zeilenDerTiefe = zeilenVon(me, zeilen, nz);
+      // La façade passe-t-elle SES arguments à cette implémentation ? Si oui,
+      // la signature de l'implémentation EST le contrat de la porte (voir
+      // `signaturVon`) ; sinon on ne prend que le corps.
+      if (zeilenDerTiefe.length && reichtDurch(fassade, ruft, eigeneParams))
+        zeilenDerTiefe[0] = { ...zeilenDerTiefe[0], kopf: true };
+      raus.push(...zeilenDerTiefe.map((z) => ({ ...z, seg: segment })));
+      segment++;
+    }
+  }
+  // UN SECOND NIVEAU, ET UN SEUL : une méthode de l'objet interne qui en
+  // appelle une AUTRE du même objet (`kv.pflichtUmschalten` → `kv.speichern`).
+  // Sans lui, la porte paraît écrire hors du magasin versionné et ne rien
+  // tracer — deux rouges qui n'accusent que l'outil. On reste dans le MÊME
+  // objet : au delà, on mesurerait la maison entière à travers une porte.
+  const zweiteRunde = raus.map((z) => z.code).join(String.fromCharCode(10));
+  for (const [objName, methoden] of objekte) {
+    for (const [mName, me] of methoden) {
+      if (schonGesehen.has(objName + "." + mName)) continue;
+      const ruft = rufMuster(objName, mName);
+      if (!ruft.test(zweiteRunde)) continue;
+      if (me.zeile === methode.zeile) continue;
+      schonGesehen.add(objName + "." + mName);
+      raus.push(...zeilenVon(me, zeilen, nz).map((z) => ({ ...z, seg: segment })));
+      segment++;
+    }
+  }
+  let geholt = 0;
+  for (const [fnName, fn] of funktionen || []) {
+    if (geholt >= 6) break;                             // on ne remonte pas la maison entière
+    if (fnName === methode.name || schonGesehen.has(fnName)) continue;
+    if (!new RegExp("\\b" + fnName + "\\s*\\(").test(fassade)) continue;
+    if (fn.zeile >= methode.zeile && fn.zeile <= methode.zeile + eigen.length) continue;
+    schonGesehen.add(fnName);
+    geholt++;
+    const durch = reichtDurch(fassade, new RegExp("\\b" + fnName + "\\s*\\("), eigeneParams);
+    for (let i = fn.zeile - 1; i < fn.bis && i < zeilen.length; i++)
+      raus.push({ nr: i + 1, txt: zeilen[i], code: nz[i], seg: segment,
+        ...(durch && i === fn.zeile - 1 ? { kopf: true } : {}) });
+    segment++;
+  }
+  return raus;
+}
+
+/** LA GARDE DU REPOSITORY, telle qu'elle est ÉCRITE à l'export :
+ *    export const xRepository = seriellesRepository(KEY, _roh,
+ *      { nurLesen: [...], wache: torWache("material", { ohneWache: [...] }) });
+ *  Rend, par nom de repository : le domaine, la ligne qui le dit, les portes
+ *  déclarées CASCADE (`ohneWache`) et les domaines particuliers (`je`).
+ *  Ce n'est pas une croyance : la garde est appelée par `seriellesRepository`
+ *  (lib/storage.js) et par `mitWache` (lib/torwache.js) AVANT chaque geste
+ *  d'écriture de ce magasin — une seule implémentation, lisible d'un bout à
+ *  l'autre, et la ligne citée ici est celle qui la branche. */
+/** L'index qui suit la parenthèse fermante ouverte en `auf`. */
+function klammerEnde(text, auf) {
+  let tiefe = 0;
+  for (let i = auf; i < text.length; i++) {
+    const c = text[i];
+    if (c === "(") tiefe++;
+    else if (c === ")") { tiefe--; if (tiefe <= 0) return i + 1; }
+  }
+  return Math.min(text.length, auf + 2000);
+}
+
+export function wachenVon(text, zeilen) {
+  const raus = new Map();
+  const re = /export\s+const\s+([A-Za-z_$][\w$]*)\s*=\s*(?:seriellesRepository|mitWache)\s*\(/g;
+  let m;
+  while ((m = re.exec(text))) {
+    // La DÉCLARATION VA JUSQU'À SA PARENTHÈSE, pas jusqu'au premier
+    // point-virgule : un `;` dans un commentaire français coupait la lecture
+    // en deux et faisait disparaître la garde de 27 portes (mesuré le 17.09).
+    const stueck = text.slice(m.index, klammerEnde(text, m.index + m[0].length - 1));
+    const bereich = /wache\s*:\s*torWache\s*\(\s*"([^"]+)"/.exec(stueck)
+      || /,\s*torWache\s*\(\s*"([^"]+)"/.exec(stueck);
+    if (!bereich) continue;
+    const zeileNr = text.slice(0, m.index).split("\n").length;
+    const wo = zeilen.findIndex((z, i) => i >= zeileNr - 1 && /torWache\s*\(/.test(z));
+    const ohne = /ohneWache\s*:\s*\[([^\]]*)\]/.exec(stueck);
+    const je = /je\s*:\s*\{([^}]*)\}/.exec(stueck);
+    raus.set(m[1], {
+      bereich: bereich[1],
+      zeile: (wo >= 0 ? wo : zeileNr - 1) + 1,
+      beleg: (zeilen[wo >= 0 ? wo : zeileNr - 1] || "").trim().slice(0, 90),
+      ohneWache: new Set((ohne ? ohne[1] : "").split(",")
+        .map((s) => s.trim().replace(/^["']|["']$/g, "")).filter(Boolean)),
+      je: Object.fromEntries([...(je ? je[1] : "").matchAll(/([A-Za-z_$][\w$]*)\s*:\s*"([^"]+)"/g)]
+        .map((x) => [x[1], x[2]])),
+    });
+  }
+  return raus;
+}
+
+/** `@rueckweg <soeur>` écrit dans les douze lignes au-dessus d'une porte :
+ *  la paire que le NOM ne dit pas (`antwort` ↔ `zuruecknehmen`). Elle est
+ *  VÉRIFIÉE par le contrôle ⑪ — la sœur doit exister dans le repository. */
+export function rueckwegErklaert(zeilen, zeile) {
+  for (let i = Math.max(0, zeile - 13); i < zeile - 1; i++) {
+    const m = /@rueckweg\s+([A-Za-z_$][\w$]*)/.exec(zeilen[i] || "");
+    if (m) return m[1];
+  }
+  return "";
+}
+
+/** LE MOTIF EXIGE A L'ECRAN, ET VERIFIE LA-BAS. Une poignee de portes ne
+ *  peuvent PAS refuser sans motif : leur refus est la seule nouvelle que le
+ *  sujet recevra (n°237 — « le refus que personne n'apprenait »), et se taire
+ *  faute de mot lui reprendrait sa cloche. La maison exige alors le mot a
+ *  l'ECRAN. La porte le declare, `@grund-am-schirm <fichier>`, et la
+ *  tolerance ne vaut que si ce fichier EXISTE et tient vraiment son bouton
+ *  mort tant que le champ est vide. Rend le fichier verifie, sinon "". */
+export function grundAmSchirm(zeilen, zeile, wurzel = SRC, name = "") {
+  let pfad = "";
+  for (let i = Math.max(0, zeile - 16); i < zeile - 1; i++) {
+    const m = /@grund-am-schirm\s+(\S+)/.exec(zeilen[i] || "");
+    if (m) { pfad = m[1]; break; }
+  }
+  if (!pfad) return "";
+  const datei = join(wurzel, pfad.replace(/^src\//, ""));
+  if (!existsSync(datei)) return "";
+  const text = readFileSync(datei, "utf8");
+  // LE BOUTON MORT : `disabled={busy || !clean(grund)}` — ou le depart refuse.
+  const totesteil = /disabled\s*=\s*\{[^}]*!\s*(?:clean|sauber)\s*\(\s*[a-zA-Z]*[Gg]rund/.test(text);
+  const kehrtUm = /!\s*(?:clean|sauber)\s*\(\s*[a-zA-Z]*[Gg]rund\s*\)[^;]*\s*return/.test(text);
+  // LA BOITE DE LA MAISON : `eingabe: { …, pflicht: true }` — et le fichier
+  // appelle bien CETTE porte, sinon le `pflicht` pourrait servir un autre geste.
+  const boxPflicht = /eingabe\s*:\s*\{[^}]*pflicht\s*:\s*true/.test(text)
+    && !!name && new RegExp("\\." + name + "\\s*\\(").test(text);
+  return totesteil || kehrtUm || boxPflicht ? pfad : "";
+}
+
+/** LES NOMS LOCAUX DE LA CLOCHE, LUS DANS LE FICHIER. Un module a le droit
+ *  d'appeler sa cloche autrement (`materialMelden`, `meldeNiedrigenBestand`)
+ *  pourvu que la definition, ICI, appelle `notificationsRepository.sende(`.
+ *  Rend un motif qui reconnait ces noms, ou `null`. Rien n'est declare : ce
+ *  qui n'est pas branche sur la vraie cloche ne compte pas. */
+export function glockenVon(zeilen) {
+  const namen = new Set();
+  for (let i = 0; i < zeilen.length; i++) {
+    const m = /^\s*(?:export \s*)?(?:const|let|var|(?:async \s*)?function)\s+([A-Za-z_$][\w\$]*)\s*[=(]/
+      .exec(zeilen[i] || "");
+    if (!m) continue;
+    const fenster = zeilen.slice(i, i + 5).join(" ");
+    if (/notificationsRepository\s*\.\s*sende\s*\(/.test(fenster)) namen.add(m[1]);
+  }
+  if (!namen.size) return null;
+  return new RegExp("\\b(?:" + [...namen].join("|") + ")\\s\*\\(");
+}
+
+/** Une signature : de la ligne donnee jusqu'a l'accolade ouvrante. */
+function signaturAb(korpus, i) {
+  let s = "";
+  for (const z of korpus.slice(i, i + 6)) {
+    s += " " + z.code;
+    if (/\)\s*\{/.test(z.code)) break;
+  }
+  return s;
+}
+
+/** Les noms des paramètres d'une signature : ce que la porte REÇOIT. */
+function parameterVon(eigen) {
+  const s = signaturAb(eigen, 0);
+  const klammer = s.indexOf("(");
+  if (klammer < 0) return [];
+  return (s.slice(klammer).match(/[A-Za-z_$][\w$]*/g) || []);
+}
+
+/** UNE FAÇADE PASSE-T-ELLE SA MAIN ? `async antragStellen(a) { return
+ *  kv.antragStellen(a); }` ne cache pas son acteur : elle le transmet. Le
+ *  contrat de la porte est alors celui de l'implémentation, et lire la
+ *  signature de la façade seule ferait rougir GOOD ACTOR sur 122 portes qui
+ *  reçoivent bel et bien leur acteur (mesuré le 17.09). On n'hérite QUE si
+ *  l'appel porte un argument de la façade — ou un `...` qui les porte tous ;
+ *  un appel à arguments fabriqués ne dit rien du contrat. */
+function reichtDurch(fassade, ruft, params) {
+  const zeile = fassade.split("\n").find((l) => ruft.test(l));
+  if (!zeile) return false;
+  const auf = zeile.search(ruft);
+  const args = zeile.slice(auf).replace(/^[^(]*\(/, "");
+  if (/^\s*\)/.test(args)) return false;                 // appel sans argument
+  if (args.includes("...")) return true;
+  return params.some((p) => p.length > 0 && new RegExp("\\b" + p + "\\b").test(args));
+}
+
+/** LA SIGNATURE DE LA PORTE : la sienne, et celles des implémentations
+ *  qu'elle nourrit de ses propres arguments (voir `reichtDurch`). */
+export function signaturVon(korpus) {
+  let s = signaturAb(korpus, 0);
+  for (let i = 1; i < korpus.length; i++) if (korpus[i].kopf) s += " " + signaturAb(korpus, i);
+  return s;
+}
+
+// LE RECIT D'UN ACTE : la ligne de Verlauf, la cloche, le refus consigne.
+const ERZAEHLUNG = /\b(?:logEreignis|spure|melde|sende|sendeAlle|zugriffVerweigert)\s*\(/;
+
+/** LE CORPS SANS SON RECIT. Une ligne de Verlauf et une cloche citent
+ *  volontiers un montant (`details: { betrag … }`) : c'est le RECIT d'un acte,
+ *  pas l'acte. Rend le corps prive de ces appels, en suivant leurs
+ *  parentheses — ce qui reste est ce que la porte FAIT. */
+function ohneErzaehlung(korpus) {
+  const raus = [];
+  let tiefe = 0;
+  for (const z of korpus) {
+    const auf = (z.code.match(/[(]/g) || []).length;
+    const zu = (z.code.match(/[)]/g) || []).length;
+    if (tiefe > 0) { tiefe = Math.max(0, tiefe + auf - zu); continue; }
+    if (ERZAEHLUNG.test(z.code)) { tiefe = Math.max(0, auf - zu); continue; }
+    raus.push(z);
+  }
+  return raus;
+}
+
+/** Première ligne dont le CODE (commentaires et chaînes neutralisés)
+ *  répond au motif. Rend { nr, beleg } ou null. */
+function suche(korpus, motif, bis = korpus.length) {
+  for (let i = 0; i < Math.min(bis, korpus.length); i++)
+    if (motif.test(korpus[i].code))
+      return { nr: korpus[i].nr, beleg: korpus[i].txt.trim().slice(0, 90) };
+  return null;
+}
+
+/** Même chose sur la ligne BRUTE, pour ce qui vit dans une CHAÎNE (« Grund
+ *  ist Pflicht ») : la mesure neutralise les chaînes, donc un message de
+ *  refus y est invisible. On n'accepte que les lignes qui portent VRAIMENT
+ *  du code — sinon un commentaire qui cite le message ferait une preuve. */
+function sucheText(korpus, motif, bis = korpus.length) {
+  for (let i = 0; i < Math.min(bis, korpus.length); i++)
+    if (korpus[i].code.trim() && motif.test(korpus[i].txt))
+      return { nr: korpus[i].nr, beleg: korpus[i].txt.trim().slice(0, 90) };
+  return null;
+}
+
+const indexVon = (korpus, motif) => korpus.findIndex((z) => motif.test(z.code));
+
+// ------------------------------------------------------------
+//  LES MOTIFS, ÉCRITS UNE FOIS. Un rouge et un « sans objet » disent
+//  toujours la même phrase ; la recopier cinq mille fois pèserait un demi
+//  méga-octet DANS LE BUILD, pour rien. Le registre porte un code, et la
+//  légende voyage une seule fois — l'écran la relit.
+// ------------------------------------------------------------
+//  Les motifs sont RENDUS À L'ÉCRAN : ils parlent donc allemand, comme tout
+//  libellé de la maison (REZEPTE §4.7). Les commentaires, eux, restent en
+//  français.
+export const GRUENDE = {
+  L: "Nur Lesen: dieses Tor schreibt nichts in den Speicher",
+  A1: "Kein Akteur und keine Rolle in der Signatur: das Tor weiß nicht, wer handelt",
+  W1: "Keine Rechteprüfung vor dem Schreiben (weder darfSchreiben noch rolleFehler noch zugriffVerweigert)",
+  W0: "Kaskade: dieses Tor wird von einem anderen Tor gerufen, das das Recht bereits geprüft hat — der Ruf ist geprüft, nicht behauptet",
+  W2: "Systemtor oder benannte Kaskade (Migration, Standardwerte, Abgleich, Storno-Kaskade): sie folgt einer Entscheidung, die anderswo getroffen und dort geprüft wurde",
+  V1: "Keine Rechteprüfung vorhanden: es gibt nichts, was lebendig bleiben müsste (siehe WRONG ACTOR)",
+  V2: "Das Recht wird ohne ein Argument dieses Aufrufs gelesen: ein im laufenden Betrieb entzogenes Recht bliebe unbemerkt",
+  M0: "Dieses Modul IST die Monatssperre: es setzt sie, es fragt sie nicht ab",
+  M1: "Das Tor schreibt ein Datum, einen Monat oder einen Betrag, ohne die Monatssperre abzufragen",
+  M2: "Das Tor schreibt weder Datum noch Monat noch Betrag: ein geschlossener Monat friert hier nichts ein",
+  M3: "Kaskade oder Systemtor: das Monatsschloss gehört dem Tor, das sie ruft — dort wird es gefragt, hier wäre es ein zweites Nein auf dieselbe Frage",
+  G3: "Kaskade oder Systemtor: der Grund ist das Ereignis, das sie auslöst (Austritt, Storno, Abgleich) — er steht in dessen eigener Zeile, nicht hier",
+  G0: "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet",
+  G1: "Ein Grund wird entgegengenommen, aber nie verlangt: eine Löschung ohne Grund geht durch",
+  G2: "Das Tor macht rückgängig oder löscht, ohne einen Grund zu verlangen",
+  G5: "Der Grund wird AM BILDSCHIRM verlangt (Knopf tot, solange das Feld leer ist — im Tor nachgeprüft): das Tor schreibt ihn mit, schweigt aber nicht, wenn das Wort fehlt — sonst erführe der Betroffene die Entscheidung nie (n°237)",
+  G6: "Es wird ARCHIVIERT, nicht zerstört (Doktrin Nr. 430, dieselbe, die ⑪ als R4 liest): das Stück bleibt lesbar, mit Datum und Hand markiert, und wird aus keiner Liste entfernt — es gibt keine Vernichtung zu begründen",
+  G7: "Die EIGENE Lesemarke: das Tor nimmt nur die Lesequittung des Aufrufers selbst zurück (michId) — niemandem sonst wird etwas genommen, keine Entscheidung eines anderen wird rückgängig gemacht (Q8: eine Lesung ist kein Akt)",
+  G8: "§11.1 — der ABSENDER zieht seine Glocke zurück, weil der Sachverhalt erledigt ist: die Glocke ist eine abgeleitete Nachricht, keine Fachdaten; den Grund trägt das Tor des Moduls, das den Sachverhalt entschieden hat, in seiner eigenen Zeile",
+  G4: "Protokoll-Tor: es macht nichts rückgängig, es SCHREIBT NIEDER, dass der Bildschirm abgelehnt hat — und trägt den berechneten Grund in seine Verlauf-Zeile",
+  S1: "Schreiben außerhalb des versionierten Speichers: keine Kollisionserkennung",
+  S2: "Kein Schreiben über sSet gefunden: die Version des Schlüssels wird nicht mitgeführt",
+  S3: "Das Tor schreibt nicht selbst: es lässt schreiben (Journal, Glocke, anderes Repository). Die Version führt das Tor, das wirklich schreibt",
+  D1: "Zwischen dem erneuten Lesen des Zustands und dem Schreiben wird nichts abgelehnt: ein zweiter Klick spielt die Geste erneut",
+  D3: "Das Tor behält keinen Zustand: seine EINZIGE Schreibung ist die Verlauf-Zeile, die eine Übergabe (einen Download) festhält — ein zweiter Klick ist eine zweite Übergabe, die ebenfalls ihre Zeile schuldet; ihn abzulehnen hieße, die Datei zu verweigern",
+  D4: "Das Tor ersetzt einen GANZEN Schlüssel durch den übergebenen Wert (ohne Verschmelzung mit dem vorigen Zustand, ohne Anhäufung): ein zweiter Klick setzt denselben Wert an dieselbe Stelle — nichts verdoppelt sich, und es gibt keinen Vorzustand zu vergleichen",
+  D5: "Ablösung: das Tor legt eine neue Fassung ab und ARCHIVIERT die vorige desselben Schlüssels (`status: archiviert`, `ersetztDurch`) — je Schlüssel bleibt genau eine aktuelle Fassung; ein zweiter Klick ist eine zweite reale Ausgabe (die Datei hat das Haus verlassen) und wird wahrheitsgemäß als solche festgehalten",
+  D2: "Das Tor SETZT einen Wert (es häuft nichts an) und BENENNT den zweiten Klick, statt ihn zu verschlucken: es vergleicht mit dem Zustand davor und schreibt „unveraendert“ mit (Hausregel K1690 — benannt, nicht aus der Erzählung gestrichen)",
+  I1: "Der Eintrag trägt keine Kennung: eine Wiederholung legt ein Duplikat an",
+  I0: "Das Tor schreibt den Schlüssel als Ganzes (Regel, Satz, Woche, ganze Karte): eine Wiederholung ersetzt, sie häuft nichts an",
+  P1: "Stummes Schreiben: keine Zeile im Verlauf (Regel Nr. 158)",
+  P5: "Speicher-Primitiv der Datenschicht: jede Datei, die es ruft, schreibt ihren Akt selbst ins Verlauf (dieselbe Domäne — beim Plan: schicht_zugewiesen, schicht_entfernt, schicht_geaendert, woche_angelegt …). Eine Zeile pro Speichern (alle 400 ms beim Tippen) verdoppelte jede Geste und füllte das Journal mit Nicht-Ereignissen",
+  P0: "Die Hausordnung nimmt dieses Tor ausdrücklich aus: es steht in der BEKANNT-Liste der Bank Nr. 158 (dort steht auch, warum — meist eine Lesequittung, die kein Akt ist)",
+  P3: "Das Tor schreibt nichts in den Speicher: es LÄUTET nur (Glocken mit fester Kennung). Eine Glocke ist kein Akt fürs Verlauf — und eine Zeile bei jedem Bildschirm-Aufbau wäre genau das stumme Schreiben, das Regel Nr. 158 verbietet",
+  P2: "Lesequittung: eine LESUNG geht nicht ins universelle Verlauf (Q8, von Wilfrid entschieden) — sie ist beim Leser datiert, und eine Zeile je geöffnetem Aushang machte das Journal unlesbar",
+  N1: "Das Tor entscheidet und benachrichtigt niemanden",
+  N6: "Das Tor lehnt einen MASCHINEN-VORSCHLAG ab: nichts wird zugeordnet, niemandes Stand ändert sich (bestaetigt: false) — es gibt keinen Leser, dem eine Nachricht geschuldet wäre (Bank S16 ⑧: „le refus d'un Vorschlag ne sonne PAS — rien n'a été attribué“); der Grund steht im Verlauf",
+  N4: "Das Tor ANTWORTET auf eine Glocke: es zieht die zurück, die gefragt hat (§11.1 — der Absender zieht zurück), und stellt keine neue — wer gefragt wurde, liest die Antwort daran, dass die Frage verschwindet",
+  N0: "Das Tor entscheidet nichts: kein Empfänger ist geschuldet",
+  N3: "Das Tor schreibt einen ZUGRIFF ins Protokoll (DSGVO): sein Leser ist das Protokoll selbst — eine Glocke würde melden, dass jemand nachgesehen hat, und niemand hat darauf zu warten",
+  R0: "Dieses Tor IST ein Rückweg",
+  R2: "Das Tor ersetzt einen Wert an einem bestehenden Eintrag: derselbe Griff setzt den vorigen zurück — ein Zwillingstor wäre dieselbe Zeile zweimal. (Wer etwas ANLEGT, schuldet dagegen ein Tor, das es zurücknimmt.)",
+  R5: "Lesemarke: sie entscheidet nichts, sie hält fest, dass gelesen wurde. Nur wo die Lesung eine UNTERSCHRIFT ist (Aushang), gibt es einen Rückweg — und dort existiert er",
+  R4: "Ein Archiv gibt nichts zurück (Doktrin Nr. 430: man archiviert, man zerstört nicht) — die abgelegte Kopie datiert einen Zustand, sie entscheidet nichts",
+  R3: "Das Tor folgt einem Ereignis (Abgleich, Erinnerung, Migration, Prüfung): es schafft nichts, was zurückzunehmen wäre",
+  R1: "Kein symmetrisches Tor in diesem Repository: was das Tor setzt, lässt sich nicht zurücknehmen",
+};
+/** Le vert du RÜCKWEG ne cite pas une ligne mais une PORTE : c'est la seule
+ *  preuve qui ne vive pas dans un fichier. Le mot est allemand, il est rendu. */
+export const RUECKWEG_WORT = "Symmetrisches Tor: ";
+
+const gruen = (beleg, wo) => (wo
+  ? { stand: "gruen", zeile: wo.nr, beleg: wo.beleg }
+  : { stand: "gruen", beleg });
+const rot = (code) => ({ stand: "rot", grund: code });
+const ohne = (code) => ({ stand: "ohne", grund: code });
+
+// ------------------------------------------------------------
+//  LES ONZE CONTRÔLES — un critère LISIBLE dans la source pour chacun.
+// ------------------------------------------------------------
+export function kontrollenVon(tor) {
+  const { korpus, signatur, schreibend, geschwister, name } = tor;
+  const k = {};
+  const nichtSchreibend = "L";
+
+  // ① GOOD ACTOR — la porte SAIT qui agit. Trois façons de le savoir, et
+  //    aucune n'est une devinette : elle le reçoit (signature), elle le lit
+  //    à la session (`verlaufAkteur()`), ou elle l'inscrit dans son écrit
+  //    (`zugewiesenVon: …`). Ce qu'elle reçoit du SUJET — `maId`,
+  //    `mitarbeiterId` — ne compte toujours pas.
+  // La garde de la porte (torWache) lit l'acteur de session À CHAQUE APPEL :
+  // une porte qu'elle couvre sait qui agit, sans rien changer à sa signature.
+  const akteurWo = tor.wache
+    ? { nr: tor.wache.zeile, beleg: tor.wache.beleg }
+    : (IDIOM.akteur.test(signatur)
+      ? { nr: korpus[0].nr, beleg: korpus[0].txt.trim().slice(0, 90) }
+      : (suche(korpus, IDIOM.sitzungsAkteur) || suche(korpus, IDIOM.akteurFeld)));
+  k["GOOD ACTOR"] = !schreibend ? ohne(nichtSchreibend)
+    : (akteurWo ? gruen("", akteurWo) : rot("A1"));
+
+  // ② WRONG ACTOR — un refus de droit est écrit AVANT le magasin.
+  const iSchreib = indexVon(korpus, IDIOM.sSet);
+  const rechtWo = tor.wache
+    ? { nr: tor.wache.zeile, beleg: tor.wache.beleg }
+    : (suche(korpus, IDIOM.recht, iSchreib >= 0 ? iSchreib : korpus.length)
+      // …ET LE PREDICAT NOMME QUI LE DEMANDE (carte dressee sur les
+      // definitions, 17.09.2026) : `darfBerichteLesen`, `darfAnlageEntfernen`,
+      // toute la famille des serrures que la maison range dans `logic.js`.
+      || (tor.rechtePruefer
+        ? suche(korpus, tor.rechtePruefer, iSchreib >= 0 ? iSchreib : korpus.length)
+        : null));
+  k["WRONG ACTOR"] = !schreibend ? ohne(nichtSchreibend)
+    : (rechtWo ? gruen("", rechtWo) : (tor.duldung ? ohne(tor.duldung) : rot("W1")));
+
+  // ③ LIVE RIGHT REMOVED — le droit est RELU à chaque appel : le contrôle
+  //    s'appuie sur un argument de CET appel, jamais sur une valeur gardée
+  //    au chargement du module.
+  if (!schreibend) k["LIVE RIGHT REMOVED"] = ohne(nichtSchreibend);
+  // La garde de la porte relit la session et la matrice à CHAQUE appel : un
+  // droit retiré en cours de session est vu au geste suivant, par construction.
+  else if (tor.wache) k["LIVE RIGHT REMOVED"] = gruen("", { nr: tor.wache.zeile, beleg: tor.wache.beleg });
+  else if (!rechtWo) k["LIVE RIGHT REMOVED"] = ohne("V1");
+  else {
+    const argumente = (signatur.match(/[A-Za-z_$][\w$]*/g) || []);
+    const zeileDesRechts = korpus.find((z) => z.nr === rechtWo.nr);
+    const lebt = argumente.some((a) => a.length > 2 && new RegExp("\\b" + a + "\\b").test(zeileDesRechts.code))
+      || /\bawait\b/.test(zeileDesRechts.code)
+      // L'ACCESSEUR VIVANT DE LA MAISON (23.09.2026) : `schreibRechteAktuell()`
+      // relit la matrice du jour — surcharges des Stammdaten comprises — à
+      // chaque appel. Un droit retiré en cours de session tombe au geste suivant.
+      || /\bschreibRechteAktuell\s*\(/.test(zeileDesRechts.code);
+    k["LIVE RIGHT REMOVED"] = lebt ? gruen("", rechtWo) : rot("V2");
+  }
+
+  // UNE PORTE N'EST « TOLÉRÉE » QUE SI ② A VRAIMENT SERVI SA TOLÉRANCE. Une
+  // porte hors garde de domaine qui tient SA PROPRE garde (le plan et sa
+  // colonne LN) n'est pas une cascade : elle doit son verrou et son motif
+  // comme n'importe quelle autre.
+  const geduldet = k["WRONG ACTOR"].stand === "ohne"
+    && ["W0", "W2"].includes(k["WRONG ACTOR"].grund);
+
+  // ④ CLOSED MONTH — le verrou du mois de paie clos, là où un mois clos
+  //    gèle vraiment quelque chose (une date, un mois, un montant).
+  const monatWo = suche(korpus, IDIOM.monat);
+  // CE QU'UN MOIS DE PAIE CLOS GÈLE, C'EST DE L'ARGENT ET DES HEURES. Le
+  // premier jeu ajoutait « une date, un mois » dès que le module connaissait
+  // le verrou : il demandait alors le verrou du mois de paie à une SCHULUNG
+  // (un thème et deux dates), à une pièce de documentation, à un rapport de
+  // coordination — trois métiers qu'aucune clôture n'a jamais gelés. Ce qui
+  // porte une DATE sans porter d'argent se lit ailleurs que dans la paie ; et
+  // là où un module gèle quand même ses dates (la Fahrgemeinschaft, dont les
+  // trajets nourrissent les coûts), il le fait par sa propre porte — et le
+  // contrôle la voit.
+  // 17.09.2026 — ET L'ARGENT QU'ELLE POSE, PAS CELUI QU'ELLE CITE. Le refus
+  // de TUV (`tuevAbweisen`) n'ecrit qu'un proces-verbal : sa ligne de journal
+  // nomme le montant refuse, et le controle lui reclamait le verrou de la
+  // paie. Un mois clos gele ce qu'on y POSE.
+  const tat = ohneErzaehlung(korpus);
+  const geld = tat.some((z) => IDIOM.monatsGeld.test(z.code));
+  // …ET ADRESSEE A UN MOIS. Un tarif porte sur la fiche d'un logement ou le
+  // loyer inscrit dans un bail sont des PRIX ; la paie d'un mois clos ne les
+  // relit pas. Ce qu'elle relit porte un `monat`, ou une date dont la porte
+  // tire un mois.
+  // L'adresse se lit sur TOUT le corps, journal compris : une porte qui ne
+  // renomme pas le mois de la somme qu'elle deplace (`erfassen` ajoute un
+  // acompte a une Zahlung deja datee) l'ecrit tout de meme dans sa ligne de
+  // Verlauf (`details: { monat: z.monat }`) — la maison dit elle-meme quel
+  // mois ce geste touche. Seul l'ARGENT se lit hors du recit : citer un
+  // montant n'est pas le poser, mais nommer le mois qu'on touche est vrai
+  // des deux cotes.
+  const adresse = korpus.some((z) => IDIOM.monatsAdresse.test(z.code));
+  const stoff = geld && adresse;
+  // Le module `abschluss` EST le verrou : lui demander de se consulter
+  // lui-même n'a pas de sens (c'est lui qui ferme et qui rouvre).
+  k["CLOSED MONTH"] = !schreibend ? ohne(nichtSchreibend)
+    : (tor.modul === "abschluss" ? ohne("M0")
+      : (monatWo ? gruen("", monatWo)
+        : (geduldet ? ohne("M3") : (stoff ? rot("M1") : ohne("M2")))));
+
+  // ⑤ MISSING REASON — un motif est exigé quand la porte EFFACE ou ANNULE.
+  const defait = IDIOM.machtRueckgaengig.test(name);
+  const grundWo = suche(korpus, IDIOM.grundPflicht) || sucheText(korpus, IDIOM.grundText)
+    // …ET LE VALIDATEUR NOMME QUI L'EXIGE A SA PLACE (carte dressee sur les
+    // definitions, 17.09.2026) : `bewertungKorrekturFehler`, `antragFehler`,
+    // toute la famille des regles que la maison range dans `logic.js`.
+    || (tor.gruendePruefer ? suche(korpus, tor.gruendePruefer) : null);
+  // LA PORTE QUI DRESSE UN PROCES-VERBAL. `tuevAbweisen` ne defait rien : hors
+  // de sa ligne de Verlauf et de sa cloche, elle n'ecrit nulle part (`tat` est
+  // sans marque d'ecriture) — et elle inscrit la cause qu'elle CALCULE
+  // (`grund: tuevAnfrageSperrText(sperre)`). Lui demander un motif SAISI
+  // serait demander a un homme d'expliquer une regle de la maison. Etroit :
+  // qu'une seule ligne pose quoi que ce soit au magasin, et le rouge revient.
+  // LE MOT EXIGE A L'ECRAN — et la porte l'ECRIT quand il vient. Les deux
+  // ensemble : une porte qui jetterait le mot recu ne serait pas tolerable
+  // sous pretexte que l'ecran le demande.
+  const amSchirm = !!tor.grundAmSchirm
+    && korpus.some((z) => /\b(?:clean|sauber|String)\s*\(\s*[a-zA-Z]*[Gg]rund\b/.test(z.code));
+  // ON ARCHIVE, ON NE DETRUIT PAS (doctrine n°430). La porte pose la marque
+  // d'archive, et elle n'ote aucune piece d'une liste : rien n'est detruit.
+  // La marque POSEE, pas la question LUE : `archiviert: konvArchiviert(id)`
+  // est un droit que la porte consulte (le chat d'une conversation rangee),
+  // pas une piece qu'elle range. Seul le `true` litteral compte.
+  const archiviert = tat.some((z) => /\barchiviert\s*:\s*true\b/.test(z.code))
+    && !tat.some((z) => /\.filter\s*\(|\.splice\s*\(|\bdelete\s+[A-Za-z_\$]/.test(z.code));
+  // SA PROPRE MARQUE DE LECTURE. La porte ne touche que des marques de
+  // lecture, et seulement celles de l'appelant : personne d'autre n'y perd.
+  const eigeneLesung = /(lesung|gelesen|lesemark)/i.test(name)
+    && tat.some((z) => /\b(?:michId|leserId)\b/.test(z.code))
+    && tat.some((z) => /\bgelesen(?:Von|Am|Durch)?\b/.test(z.code))
+    && !tat.some((z) => /\b(?:unterschrift|bestaetigt|signatur)/i.test(z.code));
+  // §11.1 — LA CLOCHE RETIREE PAR SON EMETTEUR. Le module des cloches, et le
+  // seul geste de retrait : aucune donnee de metier ne part.
+  const glockeZurueckgezogen = tor.modul === "notifications" && /zurueckzieh/i.test(name);
+  const nurProtokoll = !tat.some((z) => IDIOM.schreibMarke.test(z.code))
+    && korpus.some((z) => /\bgrund\s*:\s*(?!null)[A-Za-z_$(]/.test(z.code));
+  k["MISSING REASON"] = !schreibend ? ohne(nichtSchreibend)
+    : (!defait ? ohne("G0")
+      : (grundWo ? gruen("", grundWo)
+        : (geduldet ? ohne("G3")
+          : (nurProtokoll ? ohne("G4")
+            : (amSchirm ? ohne("G5")
+              : (archiviert ? ohne("G6")
+                : (eigeneLesung ? ohne("G7")
+                  : (glockeZurueckgezogen ? ohne("G8")
+                    : rot(IDIOM.grundFeld.test(signatur) ? "G1" : "G2")))))))));
+
+  // ⑥ STALE VERSION/CAS — l'écriture passe par sSet, qui porte la version
+  //    (lib/storage.js : `versionen`, KOLLISION_MELDUNG, dix reprises).
+  const sSetWo = suche(korpus, IDIOM.sSet);
+  const fremdWo = suche(korpus, IDIOM.fremdeSchreibung);
+  const fremdeKraft = suche(korpus, IDIOM.fremdeSchreibkraft);
+  k["STALE VERSION/CAS"] = !schreibend ? ohne(nichtSchreibend)
+    : (sSetWo ? gruen("", sSetWo)
+      : (fremdWo ? rot("S1") : (fremdeKraft ? ohne("S3") : rot("S2"))));
+
+  // LA PILE (⑧, calculee ici parce que ⑦ s'en sert aussi).
+  // Un ensemble LU (`[...weg][0]`, `[...weg].slice(…)`, `[...new Set(x)]`)
+  // n'ajoute rien a une liste : on l'ote de la ligne avant de chercher la pile.
+  const ohneLesung = (c) => c
+    .replace(/\[\s*\.\.\.new\s+Set\b[^\]]*\]/g, "")
+    .replace(/\[\s*\.\.\.[A-Za-z_$][\w$]*\s*\]\s*(?=[\[.])/g, "");
+  // …et elle se cherche dans CE QUI ECRIT LE MAGASIN : la facade (segment 0,
+  // ou la porte fabrique ce qu'elle remet) et les segments qui appellent
+  // `sSet`. Un helper qui ne tient que son journal d'erreurs local
+  // (`localStorage`, borne) n'y entre pas. Sans aucun `sSet`, tout compte.
+  const schreibSegmente = new Set(korpus.filter((z) => IDIOM.sSet.test(z.code)).map((z) => z.seg || 0));
+  const zaehltFuerStapel = (z) => !schreibSegmente.size || (z.seg || 0) === 0 || schreibSegmente.has(z.seg || 0);
+  const haeuftAn = korpus.some((z) => zaehltFuerStapel(z) && IDIOM.anhaengen.test(ohneLesung(z.code)));
+  // ⑪ garde sa lecture d'avant, sur TOUT le corps : sa question (« ce qui est
+  // AJOUTE doit pouvoir se reprendre ») n'est pas celle de l'idempotence, et
+  // la precision de ⑧ ne doit pas y changer un verdict.
+  const haeuftAnGanz = korpus.some((z) => IDIOM.anhaengen.test(ohneLesung(z.code)));
+  // LE REMPLACEMENT D'UNE CLE ENTIERE PAR LA VALEUR RECUE (⑦, D4).
+  const eigeneParameter = parameterVon(korpus).filter((p) => p.length > 1 && !/^(async|await|function)$/.test(p));
+  const schreibZeilen = korpus.filter((z) => /\b(?:sSet|schreibungVormerken)\s*\(/.test(z.code));
+  const ganzerWert = schreibZeilen.length > 0 && !haeuftAn && schreibZeilen.every((z) => {
+    const m = /\b(?:sSet|schreibungVormerken)\s*\([^,]*,(.*)$/.exec(z.code);
+    if (!m || /\.\.\./.test(m[1])) return false;               // pas de fusion avec l'etat d'avant
+    return eigeneParameter.some((p) => new RegExp("\\b" + p + "\\b").test(m[1]));
+  });
+
+  // ⑦ DOUBLE CLICK — le deuxième clic trouve l'état déjà posé. Le refus
+  //    compté est celui qui vient APRÈS la relecture de l'état et AVANT
+  //    l'écriture : un refus de DROIT, posé avant la lecture, ne dit rien
+  //    d'un second clic du même homme.
+  // LE REFUS SE CHERCHE DANS LE MORCEAU QUI ÉCRIT. Une façade délègue :
+  // sa relecture et son écriture ne sont pas les mêmes lignes que celles de
+  // l'implémentation, et les mesurer ensemble faisait disparaître 56 refus
+  // parfaitement placés (mesuré le 17.09).
+  let iRefus = -1;
+  for (const seg of [...new Set(korpus.map((z) => z.seg || 0))]) {
+    const von = korpus.findIndex((z) => (z.seg || 0) === seg);
+    const bis = korpus.findLastIndex((z) => (z.seg || 0) === seg);
+    let lies = -1, schreib = -1;
+    for (let i = von; i <= bis; i++) {
+      if (lies < 0 && IDIOM.liestZustand.test(korpus[i].code)) lies = i;
+      if (schreib < 0 && IDIOM.sSet.test(korpus[i].code)) schreib = i;
+    }
+    if (lies < 0 || (schreib >= 0 && schreib < lies)) continue;
+    for (let i = lies + 1; i <= bis; i++) {
+      if (schreib >= 0 && i >= schreib) break;
+      if (IDIOM.refus.test(korpus[i].code)) { iRefus = i; break; }
+      // Le retour conditionnel : `if (…)` suivi d'un `return` sur la même
+      // ligne ou dans les deux suivantes, toujours avant l'écriture.
+      if (!IDIOM.bedingterAusstieg.test(korpus[i].code)) continue;
+      for (let j = i; j <= i + 4 && j <= bis; j++) {
+        // `return` ferme la porte, `continue` saute la piece deja traitee,
+        // et une ECRITURE tenue par ce `if` est la meme garde ecrite
+        // autrement (`if (betroffen.length) { … await sSet(…) }`). La ligne
+        // d'ecriture est donc LUE avant qu'on s'arrete : c'est elle la
+        // preuve, et sortir juste avant l'aurait manquee a chaque fois.
+        const cible = korpus[j].code;
+        if (/[^A-Za-z](return|continue)[^A-Za-z]/.test(" " + cible + " ")
+          || IDIOM.schreibMarke.test(cible)) { iRefus = i; break; }
+        if (schreib >= 0 && j >= schreib) break;
+      }
+      if (iRefus >= 0) break;
+    }
+    if (iRefus >= 0) break;
+    // ET L'ÉCRITURE ELLE-MÊME PEUT ÊTRE LE REFUS. `if (geaendert) await
+    // sSet(…)` : le second clic ne trouve rien de changé et n'écrit pas. La
+    // garde n'est pas avant la ligne, elle EST la ligne.
+    if (schreib >= 0 && /^\s*if\s*\(.*\)\s*(?:await\s+)?sSet\s*\(/.test(korpus[schreib].code)) {
+      iRefus = schreib;
+      break;
+    }
+  }
+  // LE SECOND CLIC QUE LA PORTE NOMME AU LIEU DE LE REFUSER. Doctrine K1690 :
+  // une ecriture qui ne change rien se NOMME (`unveraendert`), elle ne
+  // disparait pas du recit. Verifie : le mot ET la comparaison qui le calcule,
+  // sur la meme ligne — le mot seul ne suffirait pas.
+  const benanntGleich = korpus.some((z) =>
+    /\bunveraendert\b/.test(z.code) && /[=!]==/.test(z.code));
+  k["DOUBLE CLICK"] = !schreibend ? ohne(nichtSchreibend)
+    : (iRefus >= 0
+      ? gruen("", { nr: korpus[iRefus].nr, beleg: korpus[iRefus].txt.trim().slice(0, 90) })
+      : (benanntGleich ? ohne("D2")
+        // LA SEULE ECRITURE EST LE RECIT : aucun etat a relire, rien a refuser.
+        : (!ohneErzaehlung(korpus).some((z) => IDIOM.schreibMarke.test(z.code)) ? ohne("D3")
+          : (ganzerWert ? ohne("D4")
+            // L'ABLOSUNG : la fois d'avant du meme schluessel est ARCHIVEE et
+            // nomme celle qui la remplace. Une seule version courante par cle.
+            : (korpus.some((z) => /\bersetztDurch\s*:/.test(z.code))
+              && korpus.some((z) => /status\s*:\s*"archiviert"/.test(z.txt || ""))
+              ? ohne("D5") : rot("D1"))))));
+
+  // ⑧ IDEMPOTENCE — l'écrit est adressé par un identifiant stable, donc un
+  //    rejeu remplace au lieu d'empiler.
+  const kennWo = suche(korpus, IDIOM.kennung);
+  k["IDEMPOTENCE"] = !schreibend ? ohne(nichtSchreibend)
+    : (kennWo ? gruen("", kennWo) : (haeuftAn ? rot("I1") : ohne("I0")));
+
+  // ⑨ AUDIT — une entrée de Verlauf.
+  const spurWo = suche(korpus, IDIOM.spur);
+  // UNE QUITTANCE DE LECTURE N'EST PAS UN ACTE. La maison l'a tranché deux
+  // fois (Q8, 03.09 : anschlaege puis chat) : doubler au Verlauf chaque Aushang
+  // ouvert par chacun rendrait le journal illisible, donc inutile — exactement
+  // ce que le n°158 protège. La règle vaut pour la maison entière, pas porte
+  // par porte : ce qui s'appelle « als gelesen » se date chez son lecteur.
+  const lesequittung = /(alsgelesen|markgelesen|markungelesen|lesequittung|lesung)/i.test(name);
+  // LA PORTE QUI NE FAIT QUE SONNER. `dokumentAblaufMelden` pose des cloches
+  // à identifiant déterministe et n'écrit RIEN dans un magasin : le module le
+  // dit en toutes lettres (« l'idempotence se lit chez le destinataire, elle
+  // ne s'écrit pas ici … il n'y a rien à raconter au Verlauf quand rien ne
+  // change »). Lui demander une ligne de Verlauf, ce serait lui demander
+  // d'écrire à chaque ouverture d'écran — l'écriture muette que le n°158
+  // interdit.
+  // LA CLOCHE, SOUS SON NOM DE MAISON AUSSI (17.09.2026). Le module peut
+  // l'appeler `materialMelden` : ce qui compte est qu'elle sonne vraiment.
+  const klingelt = (z) => IDIOM.meldung.test(z.code)
+    || (tor.glocken ? tor.glocken.test(z.code) : false);
+  const nurGlocke = !korpus.some((z) => IDIOM.sSet.test(z.code) || IDIOM.fremdeSchreibung.test(z.code))
+    && korpus.some(klingelt);
+  k["AUDIT"] = !schreibend ? ohne(nichtSchreibend)
+    : (spurWo ? gruen("", spurWo)
+      : (tor.ohneSpur ? ohne("P0")
+        : (lesequittung ? ohne("P2") : (nurGlocke ? ohne("P3")
+          : (tor.primitivBelegt ? ohne("P5") : rot("P1"))))));
+
+  // ⑩ NOTIFICATION — la cloche, là où une DÉCISION attend un lecteur.
+  const meldWo = suche(korpus, IDIOM.meldung)
+    || (tor.glocken ? suche(korpus, tor.glocken) : null);
+  // LE JOURNAL D'ACCÈS. Ouvrir un document médical n'est pas une décision :
+  // c'est un accès, et il s'écrit dans le registre que la DSGVO impose
+  // (`medizinischZugriffe`). Le lecteur de cet écrit, c'est le registre.
+  const zugriffsProtokoll = korpus.some((z) => /\bzugriff(e|s)?\b/i.test(z.code));
+  // LA PORTE QUI REPOND A UNE CLOCHE. Elle en retire une et n'en pose aucune :
+  // la reponse arrive au lecteur par la disparition de la question.
+  const antwortetGlocke = !meldWo && korpus.some((z) => IDIOM.glockeZurueck.test(z.code));
+  // LE REFUS D'UNE PROPOSITION DE LA MACHINE. Rien n'est attribue : le
+  // Vorschlag est marque `abgelehnt: true` et reste `bestaetigt: false`.
+  const vorschlagAbgelehnt = !meldWo
+    && korpus.some((z) => /\babgelehnt\s*:\s*true\b/.test(z.code))
+    && korpus.some((z) => /\bbestaetigt\s*:\s*false\b/.test(z.code))
+    && korpus.some((z) => /Vorschlag/.test(z.txt || ""));
+  k["NOTIFICATION"] = !schreibend ? ohne(nichtSchreibend)
+    : (meldWo ? gruen("", meldWo)
+      : (!IDIOM.entscheidet.test(name) ? ohne("N0")
+        : (zugriffsProtokoll ? ohne("N3")
+          : (antwortetGlocke ? ohne("N4")
+            : (vorschlagAbgelehnt ? ohne("N6") : rot("N1"))))));
+
+  // ⑪ RÜCKWEG — ce que la porte pose doit pouvoir se reprendre. Quatre
+  //    questions dans l'ordre, et la dernière seule accuse :
+  //      · la porte EST un retour (R0) ;
+  //      · elle POSE UNE VALEUR, donc elle se défait d'elle-même (R2) ;
+  //      · elle SUIT un fait au lieu d'en créer un (R3) ;
+  //      · sinon, une sœur du même repository la défait — nommée par la
+  //        racine du nom, ou déclarée à la main par `@rueckweg <soeur>`
+  //        au-dessus de la porte, et alors VÉRIFIÉE : une déclaration qui
+  //        nomme une sœur inexistante est refusée, la porte reste rouge.
+  if (!schreibend) k["RÜCKWEG"] = ohne(nichtSchreibend);
+  else if (IDIOM.rueckweg.test(name)) k["RÜCKWEG"] = ohne("R0");
+  // R2 SE LIT AUSSI DANS LA FORME DE L'ÉCRITURE, pas seulement dans le nom.
+  // Une porte qui REMPLACE un champ d'une pièce existante (`map`, une clé
+  // réécrite) se défait par le même geste : marquer « reçu », trancher une
+  // faute, lever une retenue, constater qu'un acompte manque — le geste
+  // suivant repose l'autre valeur. Une porte qui AJOUTE une pièce à une liste,
+  // elle, doit une porte pour la reprendre : c'est exactement ce que ⑪ demande.
+  else if (IDIOM.selbstUmkehr.test(name) || !haeuftAnGanz) k["RÜCKWEG"] = ohne("R2");
+  else if (IDIOM.nachlaufend.test(name)) k["RÜCKWEG"] = ohne("R3");
+  // UN ARCHIVE NE REND RIEN : « on archive, on ne détruit pas » (doctrine
+  // n°430). La pièce déposée aux archives n'est pas une décision qu'on
+  // reprend — c'est une copie qui date un état, et c'est sa raison d'être.
+  else if (/archiv/i.test(name)) k["RÜCKWEG"] = ohne("R4");
+  else {
+    const stamm = name.replace(TAT_SUFFIX, "");
+    const einWort = TAT_WORT.test(name);
+    // La RACINE du nom : les six premières lettres du premier mot. C'est
+    // ainsi que la maison apparie `ablehnen` / `ablehnungAufheben`,
+    // `empfangBestaetigen` / `empfangZurueckziehen` — une paire que le
+    // préfixe entier manquait d'une lettre.
+    const wurzel = (name.match(/^[a-z]+/) || [name])[0].slice(0, 6);
+    const erklaert = tor.rueckwegErklaert || "";
+    const bruder = [...geschwister].find((g) => {
+      if (g === name) return false;
+      if (erklaert && g === erklaert) return true;            // la paire déclarée, vérifiée ici
+      if (!IDIOM.rueckweg.test(g)) return false;
+      if (einWort) return true;                               // même domaine, même repository
+      if (stamm.length >= 3 && g.startsWith(stamm)) return true;
+      return wurzel.length >= 4 && g.toLowerCase().startsWith(wurzel);
+    });
+    // UNE MARQUE DE LECTURE N'A PAS DE RETOUR, et n'en a pas besoin : elle ne
+    // décide rien, elle date ce qui est déjà arrivé. La maison n'ouvre un
+    // chemin de retour que là où la lecture vaut SIGNATURE (« gelesen und
+    // verstanden » d'un Aushang : `anschlaege.lesungZuruecknehmen`, R7) — et
+    // là, la sœur existe, donc la recherche ci-dessus la trouve d'abord.
+    k["RÜCKWEG"] = bruder ? gruen(RUECKWEG_WORT + bruder)
+      : (/(alsgelesen|markgelesen|lesemark|lesung)/i.test(name) ? ohne("R5") : rot("R1"));
+  }
+  return k;
+}
+
+/** LES PORTES QUE LA MAISON DISPENSE DE TRACE, telles que la BANQUE n°158
+ *  les nomme (src/__tests__/n158-kein-akt-ohne-spur.test.js, `BEKANNT`). Ce
+ *  balayage ne s'invente pas de dispense : il LIT celle qui existe, écrite,
+ *  motivée et gardée par un autre banc — une quittance de lecture (Q8,
+ *  tranchée par Wilfrid), une normalisation qui se répare elle-même, un faux
+ *  positif déclaré. Deux listes auraient divergé au premier correctif.
+ *  Rend un jeu de « modul.methode ». */
+export function ohneSpurBekannt(wurzel = SRC) {
+  const datei = join(wurzel, "__tests__", "n158-kein-akt-ohne-spur.test.js");
+  const raus = new Set();
+  if (!existsSync(datei)) return raus;
+  const text = readFileSync(datei, "utf8");
+  const anfang = text.indexOf("const BEKANNT = {");
+  if (anfang < 0) return raus;
+  const stueck = text.slice(anfang, text.indexOf("\n};", anfang));
+  // les listes littérales : `modul: ["a", "b"]` et `modul: CONST`
+  const konstanten = {};
+  for (const m of text.matchAll(/const (BEKANNT_[A-Z]+) = \[([^\]]*)\]/g))
+    konstanten[m[1]] = m[2];
+  for (const m of stueck.matchAll(/^\s{2}([a-z_]+)\s*:\s*(?:\[([^\]]*)\]|(BEKANNT_[A-Z]+))/gm)) {
+    const roh = m[2] != null ? m[2] : (konstanten[m[3]] || "");
+    for (const n of roh.split(",").map((s) => s.trim().replace(/^["']|["']$/g, "")).filter(Boolean))
+      raus.add(m[1] + "." + n);
+  }
+  return raus;
+}
+
+/** LES MODULES QUE LA CLÔTURE DU MOIS GOUVERNE — ceux dont la source
+ *  INTERROGE le verrou quelque part. Un module qui ne l'a jamais demandé
+ *  n'est pas gelé par un mois de paie clos : lui reprocher de ne pas le
+ *  faire serait inventer une règle que la maison n'a pas. */
+export function monatsModuleVon(wurzel = SRC) {
+  const raus = new Set();
+  for (const p of jsDateien(wurzel)) {
+    const text = readFileSync(p, "utf8");
+    if (!/istGeschlossen\s*\(|monatSperrePruefen\s*\(|monats?(?:Tor|Wache|Sperre)[a-zA-Z]*\s*\(/.test(text)) continue;
+    raus.add(modulVon(relSrc(p)));
+  }
+  return raus;
+}
+
+/** LES PREDICATS DE DROIT, lus dans leur definition. La maison les nomme
+ *  `darfXxx(...)` et les range dans `logic.js` ; trois seulement etaient
+ *  ecrits a la main dans IDIOM.recht. Ne comptent que ceux dont le corps
+ *  consulte un ROLE ou la matrice des droits — un `darfXxx` qui ne regarde
+ *  qu'une date n'est pas une serrure. Rend un motif, ou `null`. */
+export function rechtePrueferVon(wurzel = SRC) {
+  const namen = new Set();
+  for (const p of jsDateien(wurzel)) {
+    const text = readFileSync(p, "utf8");
+    if (!/\bdarf[A-Z]/.test(text)) continue;
+    const zeilen = text.split(/\r?\n/);
+    for (let i = 0; i < zeilen.length; i++) {
+      const m = /^\s*(?:export\s+)?(?:const|function)\s+(darf[A-Za-z_\$][\w\$]*)\s*[=(]/
+        .exec(zeilen[i] || "");
+      if (!m) continue;
+      let ende = i + 1;
+      while (ende < zeilen.length && ende < i + 40 && !/^[})]/.test(zeilen[ende])) ende++;
+      const koerper = zeilen.slice(i, ende + 1).join("\n");
+      if (/\b(?:drole|rolle|rollen|schreibRechte|DISPO_ALLOW|SCHREIB_BEREICHE|darfSchreiben|istProfil)\b/
+        .test(koerper)) namen.add(m[1]);
+    }
+  }
+  return namen.size ? new RegExp("\\b(?:" + [...namen].join("|") + ")\\s\*\\(") : null;
+}
+
+/** LES VALIDATEURS QUI EXIGENT UN MOTIF, lus dans leur definition. La maison
+ *  ecrit ses regles dans des `xxxFehler({...})` de `logic.js` et les porte
+ *  appellent le nom ; le motif obligatoire y vit aussi souvent que dans la
+ *  porte. On lit la DEFINITION : ne comptent que ceux qui refusent vraiment
+ *  sans le mot. Rend un motif, ou `null`. */
+export function gruendePrueferVon(wurzel = SRC) {
+  const namen = new Set();
+  for (const p of jsDateien(wurzel)) {
+    const text = readFileSync(p, "utf8");
+    if (!/[Gg]rund|[Bb]egr(?:ue|\u00fc)ndung/.test(text)) continue;
+    const zeilen = text.split(/\r?\n/);
+    for (let i = 0; i < zeilen.length; i++) {
+      const m = /^\s*(?:export\s+)?(?:const|function)\s+([A-Za-z_\$][\w\$]*(?:Fehler|Wache|Pruefung))\s*[=(]/
+        .exec(zeilen[i] || "");
+      if (!m) continue;
+      // La fenetre s'arrete a la fin de la fonction (une accolade en colonne 0).
+      let ende = i + 1;
+      while (ende < zeilen.length && ende < i + 60 && !/^[})]/.test(zeilen[ende])) ende++;
+      const koerper = zeilen.slice(i, ende + 1).join("\n");
+      if (/!\s*(?:clean|sauber|String)?\s*\(?\s*[a-zA-Z]*[Gg]rund\b/.test(koerper)
+        || /[Gg]rund\s*\?\?\s*""/.test(koerper))
+        namen.add(m[1]);
+    }
+  }
+  return namen.size ? new RegExp("\\b(?:" + [...namen].join("|") + ")\\s\*\\(") : null;
+}
+
+/** LES APPELS D'UNE PORTE DEPUIS UN AUTRE FICHIER. Une porte déclarée
+ *  CASCADE (`ohneWache`) prétend qu'une autre porte la joue et a déjà jugé le
+ *  droit : cette carte le VÉRIFIE. Le fichier qui DÉFINIT le repository ne
+ *  compte pas (une porte qui s'appelle elle-même ne prouve rien), et une
+ *  déclaration que personne n'appelle retombe en rouge. */
+export function ruferVon(wurzel = SRC) {
+  const raus = new Map();
+  const dateien = [...jsDateien(wurzel), ...jsxDateien(wurzel)];
+  for (const f of dateien) {
+    const text = readFileSync(f, "utf8");
+    for (const m of text.matchAll(/\b([a-zA-Z_$][\w$]*(?:Repository|Tor))\s*\.\s*([a-zA-Z_$][\w$]*)\s*\(/g)) {
+      if (new RegExp("export\\s+const\\s+" + m[1] + "\\s*=").test(text)) continue;
+      const cle = m[1] + "." + m[2];
+      if (!raus.has(cle)) raus.set(cle, new Set());
+      raus.get(cle).add(relSrc(f));
+    }
+  }
+  return raus;
+}
+
+// ------------------------------------------------------------
+//  LE BALAYAGE
+// ------------------------------------------------------------
+export function balayen(wurzel = SRC, opt = {}) {
+  const tore = [];
+  const rufer = ruferVon(wurzel);
+  const monatsModule = monatsModuleVon(wurzel);
+  const ohneSpur = ohneSpurBekannt(wurzel);
+  // La carte des validateurs qui exigent un motif (dressee sur leurs definitions).
+  const gruendePruefer = gruendePrueferVon(wurzel);
+  // …et celle des predicats de droit (meme methode, meme prudence).
+  const rechtePruefer = rechtePrueferVon(wurzel);
+  for (const p of jsDateien(wurzel)) {
+    const text = readFileSync(p, "utf8");
+    // Les trois formes d'un magasin : la file (`seriellesRepository`), la
+    // garde seule (`mitWache`, 17.09) et l'objet nu.
+    if (!/export\s+const\s+[A-Za-z_$][\w$]*\s*=\s*(seriellesRepository\s*\(|mitWache\s*\(|\{)/.test(text)) continue;
+    const zeilen = text.split("\n");
+    const nz = nacktAlle(zeilen);
+    const wachen = wachenVon(text, zeilen);
+    // Les noms que CE fichier donne a sa cloche (verifies sur leur definition).
+    const glocken = glockenVon(zeilen);
+    const objekte = hilfsObjekte(zeilen, nz);
+    const funktionen = hilfsFunktionen(zeilen, nz);
+    const rel = relSrc(p);
+    for (const repo of repositoriesVon(text, p)) {
+      if (!/(Repository|Tor)$/.test(repo.exportName)) continue;
+      const namen = new Set(repo.methoden.map((m) => m.name));
+      for (const m of repo.methoden) {
+        const korpus = korpusVon(m, zeilen, nz, objekte, funktionen);
+        if (!korpus.length) continue;
+        const code = korpus.map((z) => z.code).join("\n");
+        const tor = {
+          porte: repo.exportName + "." + m.name,
+          name: m.name,
+          repository: repo.exportName,
+          modul: modulVon(rel),
+          datei: rel,
+          zeile: m.zeile,
+          schreibend: schreibt({ name: m.name, koerper: korpus.map((z) => z.txt).join("\n") }, repo.nurLesen)
+            && IDIOM.schreibMarke.test(code),
+          korpus,
+          signatur: signaturVon(korpus),
+          geschwister: namen,
+          rueckwegErklaert: rueckwegErklaert(zeilen, m.zeile),
+          grundAmSchirm: grundAmSchirm(zeilen, m.zeile, SRC, m.name),
+          glocken,
+          gruendePruefer,
+          // P5 — le primitif de la couche de donnees : CHAQUE appelant ecrit
+          // son acte au Verlauf dans le domaine de ce depot. Lu, pas declare.
+          primitivBelegt: (() => {
+            if (modulVon(rel) !== "data") return null;
+            const ruft = [...(rufer.get(repo.exportName + "." + m.name) || [])];
+            if (!ruft.length) return null;
+            const stamm = repo.exportName.replace(/Repository$/, "").slice(0, 4);
+            if (stamm.length < 4) return null;
+            const spur = new RegExp("logEreignis\\s*\\(\\s*\\{\\s*domaene\\s*:\\s*[\"']" + stamm);
+            return ruft.every((f) => {
+              try { return spur.test(readFileSync(join(RACINE, f), "utf8")); } catch { return false; }
+            }) ? ruft.join(", ") : null;
+          })(),
+          rechtePruefer,
+          monatsModul: monatsModule.has(modulVon(rel)),
+          ohneSpur: ohneSpur.has(modulVon(rel) + "." + m.name),
+          // La garde déclarée à l'export couvre cette porte — sauf si elle est
+          // déclarée CASCADE, et alors l'appel est VÉRIFIÉ : un fichier d'un
+          // autre module doit vraiment l'appeler, sinon la tolérance tombe.
+          wache: (() => {
+            const w = wachen.get(repo.exportName);
+            return w && !w.ohneWache.has(m.name) ? w : null;
+          })(),
+          // La TOLÉRANCE, et sa preuve. `W0` : un autre fichier de CODE joue
+          // cette porte (jamais un écran — un écran ne juge pas un droit à la
+          // place d'une porte). `W2` : un geste système, que son NOM dit.
+          duldung: (() => {
+            const w = wachen.get(repo.exportName);
+            if (!w) return null;
+            if (!w.ohneWache.has(m.name)) return null;
+            const ruft = [...(rufer.get(repo.exportName + "." + m.name) || [])]
+              .filter((f) => /\.js$/.test(f) && !/hooks\.js$/.test(f)
+                && !/(saat|demoData|demoWeltRest|global)\.js$/.test(f));
+            if (ruft.length) return "W0";
+            return IDIOM.systemTor.test(m.name) ? "W2" : null;
+          })(),
+        };
+        tor.kontrollen = kontrollenVon(tor);
+        delete tor.signatur; delete tor.geschwister; delete tor.name; delete tor.rueckwegErklaert;
+        delete tor.grundAmSchirm; delete tor.glocken; delete tor.gruendePruefer;
+        delete tor.rechtePruefer; delete tor.primitivBelegt;
+        delete tor.wache; delete tor.duldung; delete tor.monatsModul; delete tor.ohneSpur;
+        if (!opt.mitKorpus) delete tor.korpus;   // le corps ne va pas au registre : 450 ko deviendraient 12 Mo
+        tore.push(tor);
+      }
+    }
+  }
+  tore.sort((a, b) => (a.modul + a.porte).localeCompare(b.modul + b.porte));
+  return tore;
+}
+
+export const zaehle = (tore) => {
+  const s = { portes: tore.length, gruen: 0, rot: 0, ohne: 0 };
+  for (const t of tore) for (const k of KONTROLLEN) {
+    const st = (t.kontrollen[k] || {}).stand;
+    if (st === "gruen") s.gruen++; else if (st === "rot") s.rot++; else s.ohne++;
+  }
+  return s;
+};
+/** L'EMPREINTE DES CRITÈRES. La mémoire du registre ne vaut que pour un jeu
+ *  de critères donné : si un idiome change (la maison se dote d'une garde
+ *  nommée de plus, un mot de refus change), comparer l'ancien registre au
+ *  nouveau accuserait le CODE d'une régression qui n'est que dans la RÈGLE.
+ *  Le registre porte donc l'empreinte de la règle qui l'a écrit, et la garde
+ *  du banc ne parle que quand elle compare deux mesures comparables. */
+export const KRITERIEN = JSON.stringify({
+  kontrollen: KONTROLLEN,
+  idiome: Object.fromEntries(Object.entries(IDIOM).map(([k, v]) => [k, v.source])),
+  tatSuffix: TAT_SUFFIX.source, tatWort: TAT_WORT.source,
+});
+
+// ------------------------------------------------------------
+//  LA LIGNE DE COMMANDE — montrer, jamais écrire. Le registre n'est écrit
+//  que par le banc : un outil qui écrit écrase (leçon K-1750).
+// ------------------------------------------------------------
+function zeigeTor(name) {
+  const tore = balayen(SRC, { mitKorpus: true });
+  const t = tore.find((x) => x.porte === name)
+    || tore.find((x) => x.porte.toLowerCase().includes(name.toLowerCase()));
+  if (!t) { console.log("Keine solche Tür: " + name); return; }
+  console.log("=== " + t.porte + "  " + t.datei + ":" + t.zeile + "  [" + t.modul + "]"
+    + (t.schreibend ? "  SCHREIBT" : "  nur Lesen"));
+  for (const k of KONTROLLEN) {
+    const c = t.kontrollen[k] || {};
+    console.log("  " + k.padEnd(20) + (c.stand || "?").padEnd(6)
+      + String(c.zeile || "").padStart(5) + "  " + (c.beleg || GRUENDE[c.grund] || ""));
+  }
+  console.log("--- Korpus (was das Kehren sieht) ---");
+  for (const z of t.korpus) console.log(String(z.nr).padStart(5) + " | " + z.txt);
+}
+
+function main(argv) {
+  const iTor = argv.indexOf("--tor");
+  if (iTor >= 0) return zeigeTor(argv[iTor + 1] || "");
+  const tore = balayen();
+  const summe = zaehle(tore);
+  const iRot = argv.indexOf("--rot");
+  if (iRot >= 0) {
+    const nur = argv[iRot + 1] || "";
+    for (const t of tore) for (const k of KONTROLLEN) {
+      const c = t.kontrollen[k] || {};
+      if (c.stand !== "rot") continue;
+      if (nur && !k.toLowerCase().includes(nur.toLowerCase())) continue;
+      console.log(k.padEnd(20) + (c.grund || "").padEnd(4) + t.porte.padEnd(52)
+        + t.datei + ":" + t.zeile);
+    }
+    return;
+  }
+  const proKontrolle = {}; const proModul = {};
+  for (const t of tore) for (const k of KONTROLLEN) {
+    if ((t.kontrollen[k] || {}).stand !== "rot") continue;
+    proKontrolle[k] = (proKontrolle[k] || 0) + 1;
+    proModul[t.modul] = (proModul[t.modul] || 0) + 1;
+  }
+  console.log(JSON.stringify({ summe, proKontrolle, proModul }, null, 1));
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) main(process.argv.slice(2));

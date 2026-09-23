@@ -72,7 +72,7 @@ describe("A · le parc et le TÜV", () => {
   });
   it("A7 · un véhicule vendu se supprime", async () => {
     const fz = await auto();
-    await fuhrparkRepository.loeschen(fz.id);
+    await fuhrparkRepository.loeschen(fz.id, null, { grund: "Banc: geprüfte Löschung" });
     expect((await fuhrparkRepository.uebersicht()).fahrzeuge).toHaveLength(0);
   });
   it("A8 · VOLUME : 10 véhicules, rien ne se perd", async () => {
@@ -139,7 +139,7 @@ describe("B · la Zuordnung Auto ↔ Mitarbeiter", () => {
     await fuhrparkRepository.zuordnungPeriodeSpeichern({
       fahrzeugId: fz.id, mitarbeiterId: BERND.id, mitarbeiterName: BERND.name, von: "2026-06-01", bis: "2026-06-05", akteur: AKTEUR });
     const hist = historieVon((await fuhrparkRepository.uebersicht()).zuordnungen, fz.id);
-    await fuhrparkRepository.zuordnungPeriodeLoeschen({ id: hist[0].id });
+    await fuhrparkRepository.zuordnungPeriodeLoeschen({ id: hist[0].id, grund: "Banc: geprüfte Löschung" });
     expect(historieVon((await fuhrparkRepository.uebersicht()).zuordnungen, fz.id)).toHaveLength(0);
   });
   it("B6 · l'historique se lit PAR véhicule — pas de mélange", async () => {
@@ -192,7 +192,7 @@ describe("C · Ereignisse, pannes chiffrées & demandes de véhicule", () => {
     const fz = await auto();
     const ev = await fuhrparkRepository.ereignisSpeichern({
       fahrzeugId: fz.id, typ: "unfall", datum: "2026-08-04", beschreibung: "Irrtum", wer: AKTEUR });
-    await fuhrparkRepository.ereignisLoeschen(ev.id);
+    await fuhrparkRepository.ereignisLoeschen({ id: ev.id, grund: "Banc: geprüfte Löschung" });
     expect((await fuhrparkRepository.uebersicht()).ereignisse.some((e) => e.id === ev.id)).toBe(false);
   });
   it("C3 · une panne signalée par un MA entre au registre", async () => {
@@ -254,7 +254,7 @@ describe("D · documents, assurances & Kfz-Kosten", () => {
     const fz = await auto();
     const d = await fuhrparkRepository.fahrzeugDokumentAnlegen({
       fahrzeugId: fz.id, titel: "Alte Versicherung", dateiId: "f-alt", dateiName: "alt.pdf", wer: AKTEUR });
-    await fuhrparkRepository.fahrzeugDokumentLoeschen(d.id);
+    await fuhrparkRepository.fahrzeugDokumentLoeschen({ id: d.id, grund: "Banc: geprüfte Löschung" });
     expect((await fuhrparkRepository.uebersicht()).dokumente).toHaveLength(0);
   });
   it("D3 · le document véhicule est au DATENCENTER, catégorie fahrzeug, avec son immatriculation", async () => {
@@ -282,7 +282,7 @@ describe("D · documents, assurances & Kfz-Kosten", () => {
   it("D6 · un coût saisi à tort se supprime", async () => {
     const fz = await auto();
     const k = await fuhrparkRepository.kfzKostenSpeichern({ fahrzeugId: fz.id, art: "leasing", betrag: 199, datum: "2026-07-01" });
-    await fuhrparkRepository.kfzKostenLoeschen(k.id);
+    await fuhrparkRepository.kfzKostenLoeschen({ id: k.id, grund: "Banc: geprüfte Löschung" });
     expect((await fuhrparkRepository.uebersicht()).kfzKosten).toHaveLength(0);
   });
   it("D7 · l'assurance porte sa police et son échéance", async () => {
@@ -296,7 +296,7 @@ describe("D · documents, assurances & Kfz-Kosten", () => {
     const fz = await auto();
     const v1 = await fuhrparkRepository.versicherungSpeichern({
       fahrzeugId: fz.id, gesellschaft: "Allianz", versicherungsnummer: "V-A-1", ablaufAm: inTagen(200), betrag: 480 });
-    await fuhrparkRepository.versicherungLoeschen(v1.id);
+    await fuhrparkRepository.versicherungLoeschen({ id: v1.id, grund: "Banc: geprüfte Löschung" });
     await fuhrparkRepository.versicherungSpeichern({
       fahrzeugId: fz.id, gesellschaft: "HUK", versicherungsnummer: "V-H-9", ablaufAm: inTagen(365), betrag: 420 });
     const fp = await fuhrparkRepository.uebersicht();
@@ -433,7 +433,7 @@ describe("F · notifications & interconnexion (n°85)", () => {
     const f1 = await auto({ kennzeichen: "GG-H 1" });
     const f2 = await auto({ kennzeichen: "GG-H 2" });
     await fuhrparkRepository.kfzKostenSpeichern({ fahrzeugId: f2.id, art: "leasing", betrag: 199, datum: "2026-07-01" });
-    await fuhrparkRepository.loeschen(f1.id);
+    await fuhrparkRepository.loeschen(f1.id, null, { grund: "Banc: geprüfte Löschung" });
     const fp = await fuhrparkRepository.uebersicht();
     expect(fp.kfzKosten.filter((k) => k.fahrzeugId === f2.id)).toHaveLength(1);
   });

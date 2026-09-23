@@ -136,7 +136,7 @@ describe("R19 · A3 — le cycle de vie d'une facture (155, 34, étalon n°274)"
     await statistikRepository.zuordnungSetzen({ kostenId: neu.id, status: "manuell",
       baustelle: BAU_B, akteur: "Wilfrid" });
     expect((await statistikRepository.uebersicht()).zuordnungen[neu.id]).toBeTruthy();
-    await statistikRepository.eigeneKostenLoeschen(neu.id, "Wilfrid");
+    await statistikRepository.eigeneKostenLoeschen(neu.id, "Wilfrid", { grund: "Doppelt erfasst" });
     const S = await statistikRepository.uebersicht();
     expect(S.eigeneKosten.find((x) => x.id === neu.id)).toBeFalsy();
     expect(S.zuordnungen[neu.id], "une décision sans son coût est un orphelin").toBeUndefined();

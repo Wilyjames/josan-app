@@ -21,6 +21,7 @@
 //     fichier et il journalise. Un document ne change jamais ce qu'il décrit.
 // ============================================================
 import { sGet, sSet } from "../../lib/storage.js";
+import { torWache, mitWache } from "../../lib/torwache.js";
 import { clean, uid } from "../../lib/format.js";
 import { dayDate, isoDay } from "../../lib/dates.js";
 import { logEreignis } from "../../lib/verlauf.js";
@@ -852,7 +853,7 @@ export async function bilderBlockFuer(anlagen) {
   return bilderBlock({ titel: "Belege als Bild", bilder });
 }
 
-export const dokumentationRepository = {
+const _dokumentationRepositoryRoh = {
   /** Les seuils des Auffälligkeiten (décision ⑥) : le standard, recouvert par
    *  ce que la Geschäftsführung a réglé. */
   async regelnLesen() {
@@ -1041,9 +1042,19 @@ export const dokumentationRepository = {
         archiviert.push({ abteilung: a.label, nummer: e.eintrag.nummer, version: e.eintrag.version, neu: e.neu });
       } catch (e) { fehler.push({ abteilung: a.label, fehler: String((e && e.message) || e).slice(0, 160) }); }
     }
+    // 23.09.2026 (Gate Sweep ⑦) — LE SECOND PASSAGE SE NOMME. Le registre
+    // n'empile rien (⑮ : `archivieren` reconnaît un contenu déjà rangé à son
+    // empreinte et rend la version existante) ; mais la ligne de Verlauf
+    // disait « 12 archiviert » à chaque clôture, même quand un mois rouvert
+    // puis refermé sans un changement n'avait RIEN rangé de neuf. Doctrine
+    // K1690 : le geste qui ne change rien ne disparaît pas du récit, il se
+    // NOMME — `unveraendert` quand chaque livre était déjà au registre, et le
+    // compte de ce qui est vraiment entré.
+    const neuAbgelegt = archiviert.filter((x) => x.neu).length;
+    const unveraendert = !fehler.length && archiviert.every((x) => x.neu === false);
     await spure({ aktion: "dokumentation_monat_archiviert", akteur: clean(akteur) || null, rolle: ROLLEN_LABEL[drole] || drole || null,
-      ref: `dokumentation|monat|${String(monat).slice(0, 7)}`, details: { archiviert: archiviert.length, fehler, nummern: archiviert.map((x) => x.nummer) } });
-    return { archiviert, fehler };
+      ref: `dokumentation|monat|${String(monat).slice(0, 7)}`, details: { archiviert: archiviert.length, neu: neuAbgelegt, unveraendert, fehler, nummern: archiviert.map((x) => x.nummer) } });
+    return { archiviert, fehler, unveraendert };
   },
 
   // 12.09.2026 — la porte « Mein Buch » est RETIRÉE : ordre de Wilfrid, la
@@ -1063,6 +1074,15 @@ export const dokumentationRepository = {
         r.varianten.kunde = k.dok; r.archivKunde = k.eintrag;
       }
     } catch (e) { console.warn("[dokumentation] Archiv", e); r.archivFehler = String((e && e.message) || e); }
+    // 23.09.2026 (Gate Sweep ⑦) — LE MÊME LIVRE, PRODUIT DEUX FOIS, SE NOMME.
+    // Le second clic sur « Erstellen » ne crée pas de seconde version : le
+    // registre reconnaît l'empreinte et rend la pièce déjà numérotée
+    // (`archivNeu: false`, banc ⑮). Il ne faut pas pour autant TAIRE le
+    // geste : chaque « Erstellen » remet la pièce entre les mains de
+    // quelqu'un (téléchargement, envoi), et c'est ce que la ligne raconte.
+    // Doctrine K1690 : nommé, pas effacé — `unveraendert` dit que la pièce
+    // remise est celle que le registre portait déjà.
+    const unveraendert = r.archivNeu === false;
     await spure({
       aktion: "dokumentation_erstellt",
       akteur: clean(args && args.akteur) || null,
@@ -1074,6 +1094,7 @@ export const dokumentationRepository = {
         vorgaenge: r.eintraege.length, ausArchiv: r.ausArchiv,
         datensaetze: r.abschnitte.reduce((s, a) => s + (a.anzahl != null ? Number(a.anzahl) || 0 : (a.objekte || []).length), 0),
         datei: r.dok.dateiname,
+        unveraendert,
       },
     });
     return r;
@@ -1092,7 +1113,8 @@ export const dokumentationRepository = {
    *  où `data` est une data-URL.
    */
   async senden({ abteilungId, spanne, an, datei, akteur = null, drole = null,
-    schreibRechte = null, hinweis = "", dok = null, fokus = "", variante = "" } = {}) {
+    schreibRechte = null, hinweis = "", dok = null, fokus = "", variante = "",
+    clientRequestId = null } = {}) {
     const fehler = dokuFehler(drole, abteilungId, schreibRechte);
     if (fehler) throw new Error(fehler);
     const ziel = empfaengerVon(an);
@@ -1100,6 +1122,26 @@ export const dokumentationRepository = {
     if (!datei || !datei.data) throw new Error("Kein Dokument zum Senden");
     const abteilung = abteilungVon(abteilungId);
     const sp = spanne || periodeSpanne({});
+    const titel = `Dokumentation ${abteilung.label} — ${sp.label || sp.schluessel}`;
+    const { notificationsRepository } = await import("../notifications/repository.js");
+    // 23.09.2026 (Gate Sweep ⑦) — UN ENVOI, UNE CLOCHE, MÊME SI LE BOUTON
+    // PART DEUX FOIS. Le second départ du même envoi — double clic, rejeu
+    // après une coupure — redéposait la pièce (un second `file:<id>`),
+    // refaisait sonner la Geschäftsführung pour la même documentation, et le
+    // Verlauf portait deux `dokumentation_gesendet`. Deux envois délibérés
+    // restent deux envois : on ne reconnaît pas le doublon au contenu, mais à
+    // la CLEF DE L'APPELANT (`clientRequestId`, comme kraftstoff et notation),
+    // frappée par l'écran pour CET envoi. La cloche porte un id qui en
+    // dérive ; si elle est déjà posée chez ce destinataire, pour cette même
+    // pièce, la porte rend l'envoi déjà fait.
+    const ruf = clean(clientRequestId) || null;
+    const glockeId = ruf ? `dokumentation-gesendet:${ruf}:${ziel.an}` : null;
+    const schon = glockeId
+      ? (((await notificationsRepository.meldungenVomTyp(["dokumentation"]).catch(() => [])) || [])
+        .find((m) => m && m.id === glockeId && m.titel === titel) || null)
+      : null;
+    if (schon) return { dateiId: (Array.isArray(schon.dateien) && schon.dateien[0]) || null,
+      an: ziel, meldung: schon, titel, archiv: null, schon: true };
     // 12.09.2026 (⑮) : la pièce envoyée est archivée sous son numéro — avec la
     // fassung reçue (le Teamleiter reçoit celle sans montants, décision ③).
     let archivEintrag = null;
@@ -1137,9 +1179,8 @@ export const dokumentationRepository = {
       data: datei.data,
     });
 
-    const { notificationsRepository } = await import("../notifications/repository.js");
-    const titel = `Dokumentation ${abteilung.label} — ${sp.label || sp.schluessel}`;
     const meldung = await notificationsRepository.sende({
+      ...(glockeId ? { id: glockeId } : {}),
       an: ziel.an, typ: "dokumentation", prioritaet: "info",
       titel,
       text: `${clean(akteur) || DROLE_LABEL[drole] || "Disposition"} hat die Dokumentation der `
@@ -1271,6 +1312,12 @@ export const dokumentationRepository = {
     return { daten, name, motor, anzahl: Object.keys(dateien).length, fehlend, verzeichnis };
   },
 };
+// 17.09.2026 — domaine `dokumentation`, celui du 11.09 : « CHAQUE Abteilung
+// doit pouvoir telecharger une documentation ». Les quatorze profils y sont ;
+// ce que la garde arrete, c'est le profil a qui la Geschaeftsfuehrung
+// RETIRE ce droit au tableau des Stammdaten — la porte le sait aussitot.
+export const dokumentationRepository = mitWache(_dokumentationRepositoryRoh, torWache("dokumentation"), { nurLesen: ["archivListe", "fuerEmpfaenger", "regelnLesen", "zusammenstellen"] });
+
 
 /** Alias de banc (décision ⑭) : mesurer la règle sans passer par l'écran. */
 export const bilderBlockFuerTest = bilderBlockFuer;

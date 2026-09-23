@@ -134,7 +134,7 @@ describe("④ les portes d'ecriture LISENT le domaine", () => {
     await dateienRepository.fotoLoeschen(KEY, "foto-f1", "Sarah Kim", "material");
     expect((await dateienRepository.fotosList())[KEY]).toHaveLength(1);
     expect((await sGet(EVENTLOG_KEY, [])).length, "un refus n'est pas un acte").toBe(spurVorher);
-    await dateienRepository.fotoLoeschen(KEY, "foto-f1", "Sarah Kim", "einsatzleiter");
+    await dateienRepository.fotoLoeschen(KEY, "foto-f1", "Sarah Kim", "einsatzleiter", "Doppelt hochgeladen");
     expect((await dateienRepository.fotosList())[KEY]).toEqual([]);
   });
 

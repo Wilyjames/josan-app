@@ -128,7 +128,7 @@ describe("KOORDINATION · A13 — la decision de statut d'un Ziel", () => {
     // et la periode visee tue. Une trace qui nomme un champ inexistant ment
     // aussi surement qu'une trace absente.
     const z = await ziel();
-    await koordinationRepository.zielLoeschen(z.id);
+    await koordinationRepository.zielLoeschen(z.id, "Ziel ist hinfaellig");
     const e = (await verlaufListe("koordination"))
       .find((x) => x.aktion === "ziel_geloescht" && x.ref === z.id);
     expect(e, "la suppression d'un Ziel est muette").toBeTruthy();

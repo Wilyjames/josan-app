@@ -6,6 +6,7 @@
 //  dépendance à sens unique antraege → notation (pas de cycle).
 // ============================================================
 import { sGet, sSet, DEMO, seriellesRepository } from "../../lib/storage.js";
+import { torWache } from "../../lib/torwache.js";
 import { notificationsRepository } from "../notifications/repository.js";
 import { queryClient } from "../../data/queryClient.js";
 import { clean, euro } from "../../lib/format.js";
@@ -1052,18 +1053,27 @@ const kv = {
   //  filtre `geloescht`) et de la cascade du storno. Ce qui change : elle est
   //  dans le Papierkorb, et `antragWiederherstellen` la ramène telle quelle.
   // ============================================================
-  async antragLoeschen(id) {
+  async antragLoeschen(id, grund) {
     const S = norm(await sGet(SONSTIGE_KEY, null));
     const alt = S.antraege.find((x) => x.id === id && !x.geloescht);
+    // 23.09.2026 (Gate Sweep ⑦) — UN ANTRAG DÉJÀ À LA CORBEILLE N'Y RETOURNE
+    // PAS. Le second clic réécrivait le magasin (et sa version) pour ne rien
+    // changer ; il trouve désormais la pièce déjà partie et le dit.
+    if (!alt) return { id, geloescht: true, schon: true };
+    // 23.09.2026 (Gate Sweep ⑤) — ET LE RETRAIT DIT POURQUOI. Sa porte de
+    // retour (`antragWiederherstellen`) exige déjà le motif (« Pflicht comme
+    // partout ») ; l'aller le taisait, et le décideur qui voyait disparaître
+    // une demande de Vorschuss pendant son examen ne savait pas pourquoi.
+    if (!clean(grund)) throw new Error("Grund ist Pflicht");
     const jetztIso = jetzt();
     await sSet(SONSTIGE_KEY, { ...S,
       antraege: S.antraege.map((x) => (x.id === id && !x.geloescht
-        ? { ...x, geloescht: true, deletedAt: jetztIso, updatedAt: jetztIso }
+        ? { ...x, geloescht: true, deletedAt: jetztIso, updatedAt: jetztIso, loeschGrund: clean(grund) }
         : x)) });
     // Suppression tracée — l'entrée du Verlauf survit à l'Antrag (Bloc 2 :
     // « Conserve les historiques, même lorsque l'élément n'est plus actif »).
     if (alt) await spure({ aktion: "antrag_geloescht", vorher: alt.status, nachher: "geloescht",
-      ref: { antragId: id, typ: alt.typ, name: alt.name } });
+      grund: clean(grund), ref: { antragId: id, typ: alt.typ, name: alt.name } });
     // ------------------------------------------------------------
     //  Q33 · « L'Antrag supprimé laisse ses cloches sonner, et personne n'est
     //  prévenu » — 02.09.2026, agents (R18/A10-A4). Wilfrid : bug franc, on
@@ -1490,7 +1500,7 @@ const _sonstigeAntraegeRepositoryRoh = {
   },
   async antragStellen(a) { return kv.antragStellen(a); },
   async antragBearbeiten(a) { return kv.antragBearbeiten(a); },
-  async antragLoeschen(id) { return kv.antragLoeschen(id); },
+  async antragLoeschen(id, grund) { return kv.antragLoeschen(id, grund); },
   // 04.09.2026 (ronde 7) — la corbeille et la reprise de la parole du collègue.
   async antragWiederherstellen(a) { return kv.antragWiederherstellen(a); },
   async papierkorb() { return kv.papierkorb(); },
@@ -1510,6 +1520,7 @@ const _sonstigeAntraegeRepositoryRoh = {
   // ne réexpose que les clés de CET objet, donc le bouton « am 15. abgezogen »
   // levait `is not a function` à chaque clic. La coupe du n°115 était
   // inapplicable — le Vorschuss restait « à déduire » tous les mois.
+  /** @rueckweg abzugStornieren — la coupe du 15 se rend (n°115). */
   async vorschussAbziehen(a) { return kv.vorschussAbziehen(a); },
   // 11.08 — MÊME PIÈGE QUE CI-DESSUS, ÉVITÉ PARCE QU'IL EST ÉCRIT ICI.
   // Le banc du Schichttausch a levé `tauschKollegeAntwort is not a function`
@@ -1535,7 +1546,15 @@ const _sonstigeAntraegeRepositoryRoh = {
 // ne se chevauchent plus — la seconde relit ce que la première a écrit.
 // Sans cette file, cinq enregistrements lancés ensemble n'en laissaient
 // qu'un. Les lectures pures restent hors file (elles ne perdent rien).
-export const sonstigeAntraegeRepository = seriellesRepository(SONSTIGE_KEY, _sonstigeAntraegeRepositoryRoh, { nurLesen: ["uebersicht", "papierkorb"] });
+export const sonstigeAntraegeRepository = seriellesRepository(SONSTIGE_KEY, _sonstigeAntraegeRepositoryRoh, { nurLesen: ["uebersicht", "papierkorb"],
+  // 17.09.2026 — domaine `antraege` (vue « antr »). TROIS PORTES RESTENT
+  // DEHORS, et elles sont verifiees par le balayage : `mitarbeiterEntfernt`
+  // (cascade de l'Austritt, verwaltung/repository.js), `schichtenAbgleichen`
+  // et `schichtStorniert` (rapprochement du plan, joue par la maison).
+  wache: torWache("antraege", {
+    ohneWache: ["mitarbeiterEntfernt", "schichtenAbgleichen", "schichtStorniert"],
+  }),
+});
 
 // ============================================================
 //  Seed DÉMO — 1 Tausch (→ Einsatzleiter) + 1 Vorschuss (→ Lohn/GF), tous

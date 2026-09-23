@@ -40,7 +40,7 @@ describe("REJEU · statistik — le modele de couts", () => {
     const avant = (await verlaufListe("statistik")).length;
 
     const e = await statistikRepository.kostenmodellZuruecksetzen(
-      { kategorie: "kraftstoff", akteur: "Bernd Kraus" });
+      { kategorie: "kraftstoff", akteur: "Bernd Kraus", grund: "Tankkarten wieder je Baustelle" });
 
     // le magasin a REELLEMENT bouge : la categorie a quitte le modele
     expect(e.kostenmodell.kraftstoff).toBeUndefined();
@@ -88,7 +88,7 @@ describe("REJEU · statistik — le modele de couts", () => {
 
   it("④ remettre au standard une categorie qui n'y etait pas se dit quand meme — sans mentir sur l'avant", async () => {
     const e = await statistikRepository.kostenmodellZuruecksetzen(
-      { kategorie: "unterkunft", akteur: "Bernd Kraus" });
+      { kategorie: "unterkunft", akteur: "Bernd Kraus", grund: "Haus-Standard bestätigt" });
     expect(e.kostenmodell.unterkunft).toBeUndefined();
     const zur = (await verlaufListe("statistik"))
       .find((x) => x.aktion === "kostenmodell_zurueckgesetzt");

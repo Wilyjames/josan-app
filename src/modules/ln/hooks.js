@@ -86,8 +86,10 @@ export function useSakraLn(data, name, { onSync } = {}) {
       refresh();
       return dateien;
     };
-    const entfernen = async (eintrag) => {
-      const r = await lnRepository.entfernen({ key: eintrag.key });
+    const entfernen = async (eintrag, grund = "") => {
+      // 17.09.2026 (Gate Sweep ⑤) — le motif saisi à l'écran voyage jusqu'à la
+      // porte : c'est LUI qui refuse un retrait sans raison, pas le bouton.
+      const r = await lnRepository.entfernen({ key: eintrag.key, grund });
       if (onSyncRef.current) await onSyncRef.current();
       refresh();
       return r;
@@ -719,7 +721,20 @@ export function useLnManagement(data, week, wi, opts = {}) {
     };
 
     const tankbelegDateiLoeschen = async (b) => {
-      await lnManagementRepository.tankbelegDateiLoeschen({ belegId: b.belegId, dateiId: b.dateiId, akteur: ref.current.akteur });
+      // 17.09.2026 (Gate Sweep ⑤) — detacher la piece d'un Tankbeleg (qui
+      // porte de l'argent) se motive. La boite de la maison capture le texte
+      // et rend `{ ok, text }`.
+      const antwort = await frage({
+        titel: tt("Tankbeleg-Datei wirklich entfernen?"),
+        text: b && b.dateiName ? String(b.dateiName) : "",
+        gefahr: true,
+        details: tt("Die Datei wandert in den Papierkorb des Belegs — der Beleg selbst bleibt."),
+        okLabel: tt("Ja, Datei entfernen"),
+        eingabe: { label: tt("Grund"), pflicht: true },
+      });
+      if (!antwort || !antwort.ok) return;
+      await lnManagementRepository.tankbelegDateiLoeschen({ belegId: b.belegId, dateiId: b.dateiId,
+        akteur: ref.current.akteur, grund: String(antwort.text || "").trim() });
       fuelreqQ.refetch();
       verlaufQ.refetch();
       toast && toast(tt("Tankbeleg-Datei gelöscht"));

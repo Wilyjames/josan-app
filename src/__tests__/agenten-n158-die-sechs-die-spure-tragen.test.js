@@ -230,7 +230,7 @@ describe("n°158 · REJEU — les six « faux positifs » passes par la porte re
       datum: "2026-09-01", autor: "Statistiker Paul",
       kennzahlen: { stunden: 412, kosten: 18400 } });
 
-    await koordinationRepository.berichtLoeschen(b.id);
+    await koordinationRepository.berichtLoeschen(b.id, "Bericht doppelt abgelegt");
     expect((await koordinationRepository.uebersicht()).berichte.find((x) => x.id === b.id),
       "le rapport est encore la — le rejeu ne prouverait rien").toBeFalsy();
 
@@ -252,7 +252,7 @@ describe("n°158 · REJEU — les six « faux positifs » passes par la porte re
     const b = await koordinationRepository.berichtSpeichern({
       abteilung: "einsatzleiter", titel: "KW38 · sans autor", periode: "woche" });
     expect(b.autor, "l'ecran ne nomme aucun auteur — le rejeu doit partir de la").toBe(null);
-    await koordinationRepository.berichtLoeschen(b.id);
+    await koordinationRepository.berichtLoeschen(b.id, "Bericht doppelt abgelegt");
     const e = ligneGeprueft(await verlaufListe("koordination"), {
       domaene: "koordination", aktion: "bericht_geloescht",
       refPasst: (r) => r === b.id,
@@ -265,7 +265,7 @@ describe("n°158 · REJEU — les six « faux positifs » passes par la porte re
     // Le geste a bien eu lieu (l'ecran a clique) et il n'a rien trouve. Le
     // journal doit le dire — `{ unbekannt: true } ` — sinon un clic sur un
     // rapport deja parti ne laisse rien du tout et l'on cherche un coupable.
-    await koordinationRepository.berichtLoeschen("bericht-fantome");
+    await koordinationRepository.berichtLoeschen("bericht-fantome", "Bericht doppelt abgelegt");
     const e = ligneGeprueft(await verlaufListe("koordination"), {
       domaene: "koordination", aktion: "bericht_geloescht",
       refPasst: (r) => r === "bericht-fantome",
@@ -284,7 +284,7 @@ describe("n°158 · REJEU — les six « faux positifs » passes par la porte re
     await lnRepository.einreichen({ key, fileId: "datei-rejeu", fname: "ln-rejeu.pdf",
       wer: "Sakra Eins", quelle: "sakra" });
 
-    const res = await lnRepository.entfernen({ key });
+    const res = await lnRepository.entfernen({ key, grund: "Falsche Datei hochgeladen" });
     expect(res.verweigert, "le retrait a ete refuse — le rejeu ne prouverait rien").toBeFalsy();
     expect(key in res.ln, "le Nachweis est encore la").toBe(false);
 
@@ -306,7 +306,7 @@ describe("n°158 · REJEU — les six « faux positifs » passes par la porte re
       key, rec: dep.rec, akteur: "Eva Pruef", baustelle: "BAU-REJEU", wer: "Sakra Zwei" });
     const vorher = (await verlaufListe()).length;
 
-    const res = await lnRepository.entfernen({ key });
+    const res = await lnRepository.entfernen({ key, grund: "Falsche Datei hochgeladen" });
     expect(res.verweigert, "un Nachweis controle doit resister au retrait").toBe(true);
     expect((await verlaufListe()).length,
       "un geste REFUSE a laisse une ligne — le journal raconte un retrait qui n'a pas eu lieu")
@@ -412,7 +412,7 @@ describe("n°158 · REJEU — les six « faux positifs » passes par la porte re
       id: s.id, mitarbeiterId: "ma-1", entscheidung: "verschuldet",
       begruendung: "Werkzeug ohne Ruecksprache mitgenommen", entschiedenVon: "Chefin Maria" });
 
-    await notationRepository.stellungnahmeLoeschen(s.id);
+    await notationRepository.stellungnahmeLoeschen(s.id, "Vorfall ist geklaert");
     const U = await notationRepository.uebersicht();
     expect(U.stellungnahmen.find((x) => x.id === s.id),
       "l'affaire est encore la — le rejeu ne prouverait rien").toBeFalsy();
@@ -465,10 +465,10 @@ describe("n°158 · REJEU — les six « faux positifs » passes par la porte re
 
     await sonstigeAntraegeRepository.tauschUmsetzen({ id: a.id, umgesetztVon: "Dispo Anna" });
     await fuhrparkRepository.panneStatusSetzen(ev.id, { panneStatus: "geschaetzt", kosten: 480 });
-    await koordinationRepository.berichtLoeschen(b.id);
-    await lnRepository.entfernen({ key });
+    await koordinationRepository.berichtLoeschen(b.id, "Bericht doppelt abgelegt");
+    await lnRepository.entfernen({ key, grund: "Falsche Datei hochgeladen" });
     await lohnRepository.konfigSetzen({ zielStundenWoche: 38 }, "Lohnbuero Eva");
-    await notationRepository.stellungnahmeLoeschen(s.id);
+    await notationRepository.stellungnahmeLoeschen(s.id, "Vorfall ist geklaert");
 
     const nachher = await verlaufListe();
     expect(nachher.length - basis,

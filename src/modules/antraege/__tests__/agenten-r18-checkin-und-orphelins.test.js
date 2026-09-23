@@ -213,20 +213,20 @@ describe("R18 · A10 — l'orphelin qui survit à son parent", () => {
 
   it("supprimer la demande retire la cloche du décideur", async () => {
     const a = await tausch();
-    await repo.antragLoeschen(a.id);
+    await repo.antragLoeschen(a.id, "Antrag hat sich erledigt");
     expect(ZURUECK).toContain("antrag:" + a.id);
   });
 
   it("…et celle du collègue à qui l'on demandait sa Zusage", async () => {
     const a = await tausch();
-    await repo.antragLoeschen(a.id);
+    await repo.antragLoeschen(a.id, "Antrag hat sich erledigt");
     expect(ZURUECK).toContain("tausch-anfrage:" + a.id);
   });
 
   it("le demandeur apprend que sa demande a disparu — rien ne meurt en silence", async () => {
     const a = await tausch();
     GESENDET.length = 0;
-    await repo.antragLoeschen(a.id);
+    await repo.antragLoeschen(a.id, "Antrag hat sich erledigt");
     expect(GESENDET.filter((n) => n.an === "ma:m1")).not.toHaveLength(0);
   });
 });

@@ -156,7 +156,7 @@ describe("B · Bestätigung aux limites", () => {
     expect(wochenStatus(week, d.conf, d.conf2).get(mo.id).st).toBe("pendeln");
   });
   it("B2 · zurücknehmen sans la moindre réponse : rien ne casse", async () => {
-    await bestaetigungRepository.zuruecknehmen(TAG, ANNA.name);
+    await bestaetigungRepository.zuruecknehmen(TAG, ANNA.name, "Bestätigung war ein Irrtum");
     expect(await bestaetigungRepository.list(TAG)).toBeTruthy();
   });
   it("B3 · wochenStatus sur des magasins VIDES : tout est « offen », rien n'explose", async () => {
@@ -307,7 +307,7 @@ describe("D · LN & Rechnung aux limites", () => {
     expect(ln[`${TAG}|0|0`].fileId).toBe("f-2");
   });
   it("D2 · retirer une clé INCONNUE ne casse rien", async () => {
-    await lnRepository.entfernen({ key: "gibt|es|nicht" });
+    await lnRepository.entfernen({ key: "gibt|es|nicht", grund: "Banc: Nachweis zurückgezogen" });
     expect(await lnRepository.list()).toBeTruthy();
   });
   it("D3 · une facture à 0 € s'enregistre — le montant est l'affaire du LN-Managers", async () => {
@@ -315,7 +315,7 @@ describe("D · LN & Rechnung aux limites", () => {
     expect((await rechnungRepository.list())[`${TAG}|0`].nr).toBe("RE-0");
   });
   it("D4 · aufheben une clé JAMAIS affectée : silencieux, pas de crash", async () => {
-    await rechnungRepository.aufheben({ key: `${TAG}|9`, akteur: "LNB", baustelle: "X" }).catch(() => {});
+    await rechnungRepository.aufheben({ key: `${TAG}|9`, akteur: "LNB", baustelle: "X", grund: "Zuordnung war falsch" }).catch(() => {});
     expect(await rechnungRepository.list()).toBeTruthy();
   });
   it("D5 · le Kanal encaisse 50 messages d'affilée sans en perdre un", async () => {
@@ -437,8 +437,8 @@ describe("F · Verwaltung aux limites", () => {
   it("F1 · un document dont le TYPE a disparu ne bloque plus personne", async () => {
     const typ = await verwaltungRepository.dokumentTypSpeichern({ name: "T", pflicht: true });
     const d = await verwaltungRepository.dokumentSpeichern({ mitarbeiterId: ANNA.id, typId: typ.id, ablaufAm: "2020-01-01" });
-    await verwaltungRepository.dokumentLoeschen(d.id);
-    await verwaltungRepository.dokumentTypLoeschen(typ.id, "V");
+    await verwaltungRepository.dokumentLoeschen(d.id, { grund: "Banc: geprüfte Löschung" });
+    await verwaltungRepository.dokumentTypLoeschen(typ.id, "V", "Banc: geprüfte Löschung");
     const vw = await verwaltungRepository.uebersicht();
     const { nichtPlanbar } = await import("../modules/verwaltung/logic.js");
     expect(nichtPlanbar([ANNA], vw.maDokumente, vw.dokumentTypen, vw.maFunktionen)).toHaveLength(0);
@@ -453,7 +453,7 @@ describe("F · Verwaltung aux limites", () => {
   });
   it("F3 · stornieren un congé JAMAIS décompté : zéro jour rendu, zéro dégât", async () => {
     await verwaltungRepository.urlaubSpeichern(ANNA.id, { anspruch: 30, genommen: 5, uebertrag: 0, jahr: 2026 });
-    const r = await verwaltungRepository.urlaubStornieren({ maId: ANNA.id, antragId: "nie-gebucht", akteur: "V" });
+    const r = await verwaltungRepository.urlaubStornieren({ maId: ANNA.id, antragId: "nie-gebucht", akteur: "V", grund: "Banc: geprüfte Löschung" });
     expect(r.tage).toBe(0);
     expect((await verwaltungRepository.uebersicht()).urlaubKonto[ANNA.id].genommen).toBe(5);
   });
@@ -551,7 +551,7 @@ describe("G · Koordination aux limites", () => {
   });
   it("G10 · supprimer une tâche INCONNUE est refusé et ne touche pas la liste", async () => {
     // 02.09 : todoLoeschen refuse désormais une cible absente au lieu de se taire.
-    await expect(koordinationRepository.todoLoeschen("gibt-es-nicht")).rejects.toThrow("Aufgabe nicht gefunden");
+    await expect(koordinationRepository.todoLoeschen("gibt-es-nicht", "Aufgabe erledigt sich anders")).rejects.toThrow("Aufgabe nicht gefunden");
     expect((await koordinationRepository.uebersicht()).todos).toHaveLength(0);
   });
 });

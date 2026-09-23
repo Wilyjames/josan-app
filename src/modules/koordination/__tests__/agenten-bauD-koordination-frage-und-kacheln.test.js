@@ -65,7 +65,10 @@ describe("KOORDINATION · quatre gestes reçoivent enfin leur question", () => {
 
   it("A1-22 · le 🗑 d'un Ziel : la question, puis la suppression", () => {
     const b = bloc(TL, 'titel: tt("Ziel löschen?")');
-    expect(b).toMatch(/\}\)\) return;\s*\n\s*loeschen\(z\.id\)/);
+    // 23.09.2026 (Gate Sweep ⑤) — la boîte demande le MOTIF (`eingabe`) : la
+    // garde lit `a.ok`, et la suppression emporte le mot. Même ordre.
+    expect(b).toMatch(/if \(!a \|\| !a\.ok\) return;\s*\n\s*loeschen\(z\.id, a\.text\)/);
+    expect(b, "le motif est exigé").toMatch(/eingabe: \{[^}]*pflicht: true/);
     expect(b, "le Ziel est nommé").toContain("text: z.titel");
     expect(b, "audit §0.2 : une des trois phrases").toMatch(/endgültig/);
     expect(b).toMatch(/gefahr: true/);

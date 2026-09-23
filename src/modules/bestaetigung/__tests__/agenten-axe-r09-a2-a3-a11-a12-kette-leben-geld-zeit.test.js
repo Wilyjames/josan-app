@@ -107,7 +107,7 @@ describe("R09 · A2 — 450 minutes suivies du clic a la Bilanz", () => {
     const e = weekEinsaetze(w)[0];
     await schichtBestaetigen({ week: w, einsatz: e, name: MA, status: "bestaetigt",
       drole: "mitarbeiter" });
-    await bestaetigungRepository.zuruecknehmen(w.tag, MA);
+    await bestaetigungRepository.zuruecknehmen(w.tag, MA, "Bestätigung war ein Irrtum");
     const map = await karte(w);
     expect(wochenBilanz(w, map).minuten).toBe(0);
     expect(unbestaetigteZeilen(w, map, { jetzt: MONTAG })).toHaveLength(1);

@@ -10,7 +10,7 @@
 //                  Mitarbeiter-Dashboard, Aufgabe zuweisen)
 //    · berichte  — Berichte, die die Abteilungen hochmelden
 // ============================================================
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { tt, activeLocale } from "../../../i18n.js";
 import { euro, clean } from "../../../lib/format.js";
 import { frage } from "../../../lib/frage.js";
@@ -221,14 +221,23 @@ function useGfZahlen({ data, fin, fuelwk, week, lnState, waState, mitarbeiter })
 // ---------- Aufgabe zuweisen (compact) ----------
 function ZuweisenBox({ ko, akteur, toast }) {
   const [f, setF] = useState(null);
+  // 23.09.2026 (Gate Sweep ⑦) — LA CLEF DE CET ENVOI. Frappée au premier
+  // clic, gardée tant que l'envoi n'a pas réussi : un double clic repart
+  // avec la MÊME clef et la porte rend la pièce déjà née ; après un succès
+  // elle retombe, et le prochain formulaire est une pièce neuve.
+  const rufRef = useRef(null);
+  const ruf = () => (rufRef.current = rufRef.current
+    || ("r-" + Math.random().toString(36).slice(2, 12) + "-" + Date.now().toString(36)));
   const save = async () => {
     try {
       await ko.todoSpeichern({
+        clientRequestId: ruf(),
         besitzerRolle: f.besitzerRolle, titel: clean(f.titel),
         beschreibung: clean(f.beschreibung) || null,
         prioritaet: f.prioritaet, deadline: f.deadline ? new Date(f.deadline).toISOString() : null,
         quelle: "zugewiesen", zugewiesenVon: akteur,
       });
+      rufRef.current = null;
       toast && toast("✓ " + tt("Aufgabe zugewiesen")); setF(null);
     } catch (e) { toast && toast(tt(e.message), "err"); }
   };
@@ -569,9 +578,13 @@ export function BerichteTab({ ko, toast, akteur = "chefin", drole = akteur }) {
       details: tt("Dieser Schritt ist unwiderruflich."),
       gefahr: true,
       okLabel: tt("Ja, löschen"),
+      // 23.09.2026 (Gate Sweep ⑤) — le MOTIF, que la porte exige : la
+      // semaine sans chiffres doit dire pourquoi. Avec `eingabe`, la boîte
+      // répond `{ ok, text }` — c'est `a.ok` qu'on lit désormais.
+      eingabe: { label: tt("Grund der Löschung (Pflicht)"), pflicht: true },
     });
-    if (!a) return;
-    await ko.berichtLoeschen(b.id);
+    if (!a || !a.ok) return;
+    await ko.berichtLoeschen(b.id, a.text);
     toast && toast(tt("Bericht entfernt"));
   };
 

@@ -188,7 +188,7 @@ describe("R18 · A3 — créé, examiné, décidé (motif), exécuté, archivé"
   it("le RETRAIT avant décision : la ligne part, la trace reste, et rien ne sonne plus", async () => {
     const a = await tausch();
     expect(cloches("ma:" + BODO).map((n) => n.id)).toContain("tausch-anfrage:" + a.id);
-    await repo.antragLoeschen(a.id);
+    await repo.antragLoeschen(a.id, "Antrag hat sich erledigt");
     expect((await repo.uebersicht()).antraege, "la demande n'existe plus").toHaveLength(0);
     // Bloc 2 : « Conserve les historiques, même lorsque l'élément n'est plus actif ».
     const e = (await verlaufListe("antraege"))

@@ -51,13 +51,13 @@ export function useKoordination({ drole = "", akteur = "", schreibRechte = null 
       todoOrganisationZurueckziehen: aktion((a) => koordinationRepository.todoOrganisationZurueckziehen(a)),
       todoPruefungAufheben: aktion((a) => koordinationRepository.todoPruefungAufheben(a)),
       todoNachricht: aktion((a) => koordinationRepository.todoNachricht(a)),
-      todoLoeschen: aktion((a) => koordinationRepository.todoLoeschen(a)),
+      todoLoeschen: aktion((a, grund) => koordinationRepository.todoLoeschen(a, grund)),
       zielSpeichern: aktion((a) => koordinationRepository.zielSpeichern(a)),
       // 04.09.2026 (19 h 55) — Wilfrid : « celui chez qui c'est fixé doit
       // pouvoir faire une Rückmeldung comme quoi le Ziel est erledigt ».
       zielRueckmelden: aktion((a) => koordinationRepository.zielRueckmelden(a)),
       zielStatus: aktion((a) => koordinationRepository.zielStatus(a)),
-      zielLoeschen: aktion((a) => koordinationRepository.zielLoeschen(a)),
+      zielLoeschen: aktion((a, grund) => koordinationRepository.zielLoeschen(a, grund)),
       berichtSpeichern: aktion((a) => koordinationRepository.berichtSpeichern(a)),
       // 04.09.2026 (14 h 32) — Wilfrid : « le Bericht doit aussi être
       // ARCHIVABLE ». Ranger n'efface rien, et le retour demande un motif.
@@ -68,7 +68,7 @@ export function useKoordination({ drole = "", akteur = "", schreibRechte = null 
       berichtStatusSetzen: aktion((a) => koordinationRepository.berichtStatusSetzen(a)),
       berichtGelesen: aktion((a) => koordinationRepository.berichtGelesen(a)),
       berichtAnlageEntfernen: aktion((a) => koordinationRepository.berichtAnlageEntfernen(a)),
-      berichtLoeschen: aktion((a) => koordinationRepository.berichtLoeschen(a)),
+      berichtLoeschen: aktion((a, grund) => koordinationRepository.berichtLoeschen(a, grund)),
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [q.data, q.isLoading]);

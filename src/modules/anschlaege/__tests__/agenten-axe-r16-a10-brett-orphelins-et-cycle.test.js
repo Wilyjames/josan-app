@@ -64,7 +64,7 @@ describe("R16 · A3 — un anschlag : publie, signe, retire ; et ce que le retra
     const { anschlag } = await publiziere();
     await anschlaegeRepository.alsGelesen({ id: anschlag.id, leserId: LESER });
     await anschlaegeRepository.alsGelesen({ id: anschlag.id, leserId: LESER2 });
-    const r = await anschlaegeRepository.loeschen({ id: anschlag.id, von: DISPO.name, vonRolle: DISPO.drole });
+    const r = await anschlaegeRepository.loeschen({ id: anschlag.id, von: DISPO.name, vonRolle: DISPO.drole, grund: "Aushang ist veraltet" });
     expect(alleAnschlaege(await anschlaegeRepository.list()).length).toBe(0);
     const les = await anschlaegeRepository.lesungen();
     expect(Object.keys(les[anschlag.id] || {}).sort()).toEqual([LESER2, LESER].sort());
@@ -74,7 +74,7 @@ describe("R16 · A3 — un anschlag : publie, signe, retire ; et ce que le retra
   it("le retrait se DIT au Verlauf : qui, quand, quel titre, et combien de signatures il laisse debout (A13, A15 l.12)", async () => {
     const { anschlag } = await publiziere();
     await anschlaegeRepository.alsGelesen({ id: anschlag.id, leserId: LESER });
-    await anschlaegeRepository.loeschen({ id: anschlag.id, von: DISPO.name, vonRolle: DISPO.drole });
+    await anschlaegeRepository.loeschen({ id: anschlag.id, von: DISPO.name, vonRolle: DISPO.drole, grund: "Aushang ist veraltet" });
     const e = ((await verlaufListe("anschlaege")) || []).find((x) => x && x.aktion === "geloescht");
     expect(e, "le retrait d'un Aushang est reste muet").toBeTruthy();
     expect(e.akteur).toBe(DISPO.name);
@@ -131,7 +131,7 @@ describe("R16 · A10 — la retention n'abandonne plus de quittances orphelines"
   it("une quittance d'un lecteur PARTI reste lisible : elle date un fait, elle n'affirme pas un contrat", async () => {
     const { anschlag } = await publiziere();
     await anschlaegeRepository.alsGelesen({ id: anschlag.id, leserId: "ma-weg", wann: "2026-01-05T06:00:00.000Z" });
-    await anschlaegeRepository.loeschen({ id: anschlag.id, von: DISPO.name });
+    await anschlaegeRepository.loeschen({ id: anschlag.id, von: DISPO.name, grund: "Aushang ist veraltet" });
     const les = await anschlaegeRepository.lesungen();
     expect(les[anschlag.id]["ma-weg"]).toBe("2026-01-05T06:00:00.000Z");
   });

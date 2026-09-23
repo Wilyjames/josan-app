@@ -93,7 +93,7 @@ describe("REJEU n°158 · verwaltung — les autres noms de la dette, mesurés",
 
     const b = await verwaltungRepository.psaBestellungSpeichern(
       { maId: "ma-1", maName: "Anna", artikelId: "p1", groesse: "L", menge: 1 });
-    const d = await gespielt(() => verwaltungRepository.psaBestellungLoeschen(b.id));
+    const d = await gespielt(() => verwaltungRepository.psaBestellungLoeschen(b.id, { grund: "Banc: geprüfte Löschung" }));
     expect(d.neu.length, "verwaltung.psaBestellungLoeschen a écrit sans rien dire").toBeGreaterThan(0);
   });
 

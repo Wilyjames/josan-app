@@ -100,7 +100,10 @@ describe("NOTIFICATIONS · la cloche demande avant de balayer", () => {
 describe("CHAT · retirer sa parole se demande", () => {
   it("A1-29 · la question précède `konv.zuruecknehmen`", () => {
     const b = bloc(CHAT, 'titel: tt("Nachricht zurückziehen?")');
-    expect(b).toMatch(/\}\)\) return;\s*\n\s*const r = await konv\.zuruecknehmen/);
+    // 23.09.2026 (Gate Sweep ⑤) — la boîte demande le MOTIF (`eingabe`) : la
+    // garde lit `a.ok`, et le retrait emporte le mot. Même ordre.
+    expect(b).toMatch(/if \(!a \|\| !a\.ok\) return;\s*\n\s*const r = await konv\.zuruecknehmen\(nachrichtId, a\.text/);
+    expect(b, "le motif est exigé").toMatch(/eingabe: \{[^}]*pflicht: true/);
     expect(b, "le message retiré est nommé").toContain("nachricht.text");
     expect(b, "n°145").toMatch(/okLabel: tt\(/);
   });

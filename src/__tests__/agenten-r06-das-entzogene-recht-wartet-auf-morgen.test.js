@@ -267,8 +267,17 @@ describe("R06 · A12 — ce qui est DÉJÀ acquis, et qu'il ne faut pas défaire
     // « CHAQUE Abteilung doit pouvoir télécharger une documentation ». Le
     // chiffre porté à Wilfrid monte donc d'un domaine ici aussi ; ce que la
     // Lohnbuchhaltung peut documenter, en revanche, reste SA seule Abteilung.
+    // 17.09.2026 (ordre de Wilfrid, Gate Sweep) : + SIX. La Lohnbuchhaltung
+    // traitait deja les Antraege (LohnabzuegeTab joue `abzugStornieren` et
+    // `vorschussAbziehen`), inscrivait deja une Abwesenheit, ecrivait deja ses
+    // messages, ses taches, ses cloches et ses quittances de lecture — six
+    // metiers qui n avaient AUCUN domaine ou ce droit puisse se lire ni se
+    // retirer. Le chiffre monte parce que six droits deja exerces entrent dans
+    // le tableau, pas parce qu on les a donnes.
     expect(schreibt).toEqual(["durchfuehrung", "abschluss", "buero", "dateien",
-      "lohn", "lohn_abzuege", "lohn_export", "dokumentation"]);
+      "lohn", "lohn_abzuege", "lohn_export", "dokumentation",
+      "antraege", "abwesenheit", "nachrichten", "koordination",
+      "meldungen", "lesequittung"]);
   });
 
   // ------------------------------------------------------------

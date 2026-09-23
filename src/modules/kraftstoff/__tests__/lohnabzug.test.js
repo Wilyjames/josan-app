@@ -355,7 +355,8 @@ describe("Le Tankbeleg approuvé se range tout seul — Wortlaut 25.07 (31)", ()
       belegId: beleg.id, betragFinal: 48, ocrUebernommen: false, bearbeiter: "Leo" });
 
     await lnManagementRepository.tankbelegZuordnungVerwerfen({
-      belegId: beleg.id, akteur: "LN-Management" });
+      belegId: beleg.id, akteur: "LN-Management",
+      grund: "Vorschlag passt nicht zur Baustelle" });
     const z = await sGet("state:tankbelegzuordnung", {});
     expect(z[beleg.id], "une proposition rejetée ne traîne pas dans la file").toBeFalsy();
   });

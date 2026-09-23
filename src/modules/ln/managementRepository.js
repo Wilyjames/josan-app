@@ -15,6 +15,7 @@
 //  Mode DÉMO : backend 'kv' en mémoire — le banc de recette exerce le code réel.
 // ============================================================
 import { sGet, sSet, sSeriell, seriellesRepository } from "../../lib/storage.js";
+import { torWache } from "../../lib/torwache.js";
 import { logEreignis as logEreignisLib, verlaufListe, EVENTLOG_KEY } from "../../lib/verlauf.js";
 import { queryClient } from "../../data/queryClient.js";
 import { LN_KEY } from "./repository.js";
@@ -68,6 +69,29 @@ export { verlaufListe };
 // ============================================================
 //  Écriture des recs state:ln (format v1 strict)
 // ============================================================
+/** 17.09.2026 (Gate Sweep ⑦) — LE MÊME VERDICT, DEUX FOIS, N'EST PAS DEUX
+ *  VERDICTS. Les portes de ce magasin reçoivent l'état de l'ÉCRAN (`rec`) et
+ *  écrivent par `setRec` : rien ne relisait ce que le magasin porte VRAIMENT.
+ *  Un double clic réécrivait le même verdict et posait une seconde ligne au
+ *  Verlauf — et sur `ablehnen`, il comptait un refus de plus, donc escaladait
+ *  au Teamleiter pour un seul geste.
+ *
+ *  `schonSo` relit et répond « c'est déjà écrit », aux champs QUI COMPTENT :
+ *  l'horodatage change à chaque appel, le comparer ferait échouer la
+ *  comparaison à tous les coups. Rend l'état stocké, ou null.
+ */
+async function schonSo(key, felder) {
+  const ln = await sGet(LN_KEY, {});
+  const rec = (ln && ln[key]) || null;
+  if (!rec) return null;
+  for (const [k, v] of Object.entries(felder)) {
+    const a = rec[k] == null ? "" : String(rec[k]);
+    const b = v == null ? "" : String(v);
+    if (a !== b) return null;
+  }
+  return { ln, rec };
+}
+
 async function setRec(key, rec) {
   const ln = await sGet(LN_KEY, {});
   const neu = { ...ln, [key]: rec };
@@ -228,6 +252,8 @@ const _lnManagementRepositoryRoh = {
   /** Akzeptieren : coche le LN (le haken est posé par le hook via updateWeek).
    *  Écrit le rec v1 'geprueft' — le LNView v1 le relit à l'identique. */
   async akzeptieren({ key, rec, akteur, baustelle, wer }) {
+    const schonGeprueft = await schonSo(key, { st: "geprueft" });
+    if (schonGeprueft) return { ln: schonGeprueft.ln, rec: schonGeprueft.rec };
     if (tablesAktiv())
       await rpcPruefen({ lnId: rec && rec.lnId, akzeptiert: true }).catch((e) => console.error("[ln-mgmt] RPC", e));
     const neuRec = {
@@ -381,6 +407,31 @@ const _lnManagementRepositoryRoh = {
   /** Ablehnen avec motif standardisé + note libre → le Sakra est sommé de
    *  corriger. Compte les rejets ; escalade Teamleiter à partir du 2ᵉ. */
   async ablehnen({ key, rec, grundId, note, akteur, baustelle, wer, maId, sprache, datum = null }) {
+    // 17.09.2026 (Gate Sweep ⑤) — UN REFUS NOMME SON MOTIF. Le motif est SOIT
+    // celui du catalogue (`grundId`, que l'écran pose d'office), SOIT la note
+    // libre — c'est celui qui doit corriger qui les lit, et « abgelehnt » sans
+    // un mot ne se corrige pas. Les deux vides, en revanche, ne disent rien.
+    if (!String(grundId || "").trim() && !String(note || "").trim())
+      throw new Error("Grund ist Pflicht");
+    // 17.09.2026 (Gate Sweep ④) — un mois clos ne se rejuge pas : une facture
+    // s'appuie peut-être déjà sur ce Nachweis.
+    const zuAblehnen = await lnMonatVerriegelt(String(datum || "").slice(0, 7));
+    if (zuAblehnen) throw new Error(zuAblehnen);
+    // 17.09.2026 (Gate Sweep ⑦) — LE DOUBLE CLIC, PAS LE SECOND JUGEMENT. Un
+    // même Nachweis PEUT être refusé deux fois : c'est le n°211 (« le refus ne
+    // se comptait pas »), et le compteur doit avancer — deux refus, deux
+    // jugements. Ce qu'on arrête ici est le doigt qui glisse : le MÊME refus,
+    // le MÊME motif, à quelques secondes. Au-delà, c'est une décision.
+    const schonAbgelehnt = await schonSo(key,
+      { st: "abgelehnt", grundId: grundId || "", note: note || "" });
+    // LE DISCRIMINANT EST L'ÉTAT QUE L'APPELANT A VU. Un second jugement part
+    // de l'écran RAFRAÎCHI : son `rec` porte le compteur du premier refus. Un
+    // double clic, lui, parle encore de l'état d'AVANT — il propose un refus
+    // sur un Nachweis qu'il croit non refusé. C'est celui-là qu'on arrête.
+    const veraltet = !!schonAbgelehnt
+      && (((rec && rec.anzahlAblehnungen) || 0)
+        < ((schonAbgelehnt.rec || {}).anzahlAblehnungen || 0));
+    if (veraltet) return { ln: schonAbgelehnt.ln, rec: schonAbgelehnt.rec, eskalation: false };
     if (tablesAktiv())
       await rpcPruefen({ lnId: rec && rec.lnId, akzeptiert: false, grundId, note }).catch((e) => console.error("[ln-mgmt] RPC", e));
     const anzahl = ((rec && rec.anzahlAblehnungen) || 0) + 1;
@@ -484,6 +535,7 @@ const _lnManagementRepositoryRoh = {
    *  inconnu — les appelants qui ne savent pas dater (imports, bancs
    *  historiques) écrivent comme avant. C'est l'écran qui sait, et qui passe.
    *  ============================================================ */
+  /** @rueckweg entkoppeln — un LN rattaché se détache. */
   async neuZuordnen({ vonKey, zielKey, rec, akteur, vonBaustelle, zielBaustelle,
     monat = null, zielMonat = null }) {
     if (vonKey === zielKey) return { ln: await sGet(LN_KEY, {}), rec, unveraendert: true };
@@ -515,7 +567,11 @@ const _lnManagementRepositoryRoh = {
    *  la Zuordnung couvre TOUT le span (les haken LN de chaque jour du Zeitraum
    *  sont posés par le hook via updateWeek). Écrit la box rec `${tag}|${bi}|box`
    *  (inerte pour les lecteurs v1) + Verlauf. En 'tables' : RPC best-effort. */
+  /** @rueckweg akzeptanzZuruecknehmen — une acceptation se reprend. */
   async boxAkzeptieren({ tag, bi, von, bis, vonD, bisD, tage, baustelle, akteur, lnId }) {
+    const schonBox = await schonSo(boxKey(tag, bi),
+      { typ: "vorschlag", bestaetigt: true, von: von || null, bis: bis || null });
+    if (schonBox) return { ln: schonBox.ln, rec: schonBox.rec };
     if (tablesAktiv())
       await rpcZeitraumBestaetigen({ lnId }).catch((e) => console.error("[ln-mgmt] RPC", e));
     const rec = {
@@ -532,7 +588,11 @@ const _lnManagementRepositoryRoh = {
   /** P4-Korr — Zuordnung manuelle d'une Baustellenbox : la période (et, côté
    *  tables, la Baustelle) est ajustée par le LN-Manager puis confirmée d'emblée.
    *  Les jours retenus sont cochés, les autres décochés (par le hook). */
+  /** @rueckweg boxZuordnungAufheben — une affectation manuelle se défait. */
   async boxManuellZuordnen({ tag, bi, von, bis, vonD, bisD, tage, baustelle, baustelleId, akteur, lnId }) {
+    const schonManuell = await schonSo(boxKey(tag, bi),
+      { typ: "manuell", bestaetigt: true, von: von || null, bis: bis || null });
+    if (schonManuell) return { ln: schonManuell.ln, rec: schonManuell.rec };
     if (tablesAktiv())
       await rpcZeitraumManuell({ lnId, baustelleId, von, bis }).catch((e) => console.error("[ln-mgmt] RPC", e));
     const rec = {
@@ -552,8 +612,18 @@ const _lnManagementRepositoryRoh = {
    *  updateWeek) ; ici on persiste EN UNE PASSE les box recs des boxes
    *  entièrement couvertes (confirmation manuelle) + le Verlauf. Miroir KV du
    *  RPC ln_zeitraum_zuordnen. */
+  /** @rueckweg boxZuordnungAufheben — ce qu'une période a rattaché en bloc se défait pièce par pièce. */
   async zeitraumAlleZuordnen({ tag, von, bis, boxRecs = [], baustellen = [], anzahlTage = 0, akteur, anr = null }) {
     const ln = await sGet(LN_KEY, {});
+    // 17.09.2026 (Gate Sweep ⑦) — le même bloc, deux fois, n'est pas deux
+    // rattachements : si chaque box porte déjà son rec, rien n'est réécrit et
+    // le Verlauf ne reçoit pas une seconde ligne pour le même geste.
+    const alleSchon = boxRecs.length > 0 && boxRecs.every(({ key, rec }) => {
+      const a = (ln && ln[key]) || null;
+      return a && a.typ === rec.typ && String(a.von || "") === String(rec.von || "")
+        && String(a.bis || "") === String(rec.bis || "") && !!a.bestaetigt === !!rec.bestaetigt;
+    });
+    if (alleSchon) return { ln };
     const neu = { ...ln };
     for (const { key, rec } of boxRecs) neu[key] = rec;
     await sSet(LN_KEY, neu);
@@ -618,6 +688,7 @@ const _lnManagementRepositoryRoh = {
    *  05.09.2026 — S99 : même trou que `neuZuordnen`, même bouchon. Une box
    *  couvre un Leistungszeitraum ENTIER : la réaffecter décoche puis recoche
    *  une semaine de haken d'un coup. Les deux mois sont demandés. */
+  /** @rueckweg boxZuordnungAufheben — une réaffectation se défait comme la première. */
   async boxNeuZuordnen({ vonBoxKey, zielBoxKey, rec, akteur, vonBaustelle, zielBaustelle,
     monat = null, zielMonat = null }) {
     if (vonBoxKey === zielBoxKey) return { ln: await sGet(LN_KEY, {}), unveraendert: true };
@@ -645,6 +716,7 @@ const _lnManagementRepositoryRoh = {
    *  einsatzzeitraum »). Crée un rec quelle='ln_manager' à la clé cible (jour ou
    *  box) ; le Leistungszeitraum est ensuite posé via boxManuellZuordnen /
    *  boxAkzeptieren. Reste 'hochgeladen' (à prüfen/zuordnen). */
+  /** @rueckweg dateiLoeschen — un dépôt se retire (corbeille, puis dateiWiederherstellen). */
   async lnHochladen({ key, fileId, fname, akteur, baustelle, von, bis, tage }) {
     const jetzt = new Date().toISOString();
     // ----------------------------------------------------------
@@ -661,6 +733,11 @@ const _lnManagementRepositoryRoh = {
     const ln0 = await sGet(LN_KEY, {});
     const alt = ln0[key] || null;
     const altFile = alt && alt.fileId && alt.fileId !== fileId ? alt.fileId : null;
+    // 17.09.2026 (Gate Sweep ⑦) — DÉPOSER DEUX FOIS LE MÊME FICHIER n'est pas
+    // deux dépôts : sans cette relecture, le second clic remettait la pièce
+    // déjà posée à la corbeille et écrivait une ligne de plus.
+    if (alt && alt.fileId && alt.fileId === fileId && alt.st === "hochgeladen")
+      return { ln: ln0, rec: alt };
     const korb = alt && alt.dateiPapierkorb && alt.dateiPapierkorb.fileId
       // Le billet déjà posé ne se réécrit pas : deux dépôts successifs ne font
       // pas disparaître la première pièce retirée.
@@ -695,7 +772,10 @@ const _lnManagementRepositoryRoh = {
 
   /** « per WhatsApp / analog erhalten » : LN reçu hors app → rec 'whatsapp',
    *  le haken est posé par le hook (comme LNView v1). */
+  /** @rueckweg akzeptanzZuruecknehmen — la réception se défait avec l'acceptation qu'elle prépare. */
   async alsErhalten({ key, rec, akteur, baustelle, wer }) {
+    const schonErhalten = await schonSo(key, { st: "whatsapp" });
+    if (schonErhalten) return { ln: schonErhalten.ln, rec: schonErhalten.rec };
     const neuRec = {
       ...(rec && rec.st !== "excel" ? rec : {}),
       st: "whatsapp", wer: (rec && rec.wer) || wer || "",
@@ -731,6 +811,19 @@ const _lnManagementRepositoryRoh = {
   //  maison — comme partout où un geste se confirme.
   // ============================================================
   async dateiLoeschen({ key, rec, akteur, baustelle, art = "ln", grund = "" }) {
+    // 17.09.2026 (Gate Sweep ⑤) — LE MOTIF PASSE DE L'ÉCRAN À LA PORTE. Le
+    // 04.09 l'avait laissé facultatif ICI parce que six appelants historiques
+    // n'en passaient pas ; depuis, les deux écrans qui retirent une pièce le
+    // demandent (`frage()` dans LnManagementView et le Baustellen-Postfach) et
+    // le passent. La règle de la maison vaut donc pour la porte aussi : ce qui
+    // retire une preuve dit pourquoi (n°403 — la porte écran n'est pas la
+    // porte réseau).
+    if (!String(grund || "").trim()) throw new Error("Grund ist Pflicht");
+    // 17.09.2026 (Gate Sweep ⑦) — la pièce est déjà à la corbeille : le second
+    // clic ne repose pas un billet et n'écrit pas une seconde ligne.
+    const schonWeg = await schonSo(key, { fileId: null, freigegeben: true });
+    if (schonWeg && schonWeg.rec.dateiPapierkorb)
+      return { ln: schonWeg.ln, rec: schonWeg.rec };
     const jetzt = new Date().toISOString();
     const alt = rec || {};
     const neuRec = { ...alt, fileId: null, freigegeben: true, freiTs: jetzt,
@@ -812,6 +905,10 @@ const _lnManagementRepositoryRoh = {
   // ==========================================================
   /** Détache le fichier d'un Tankbeleg (le Beleg reste ; la pièce est gardée). */
   async tankbelegDateiLoeschen({ belegId, dateiId, akteur, grund = "" }) {
+    // 17.09.2026 (Gate Sweep ⑤) — même règle que pour un LN deux portes plus
+    // haut : détacher la pièce d'un Tankbeleg (qui porte de l'argent) se
+    // motive. Les deux boutons de l'écran posent la question avant d'appeler.
+    if (!sauber(grund)) throw new Error("Grund ist Pflicht");
     const jetzt = new Date().toISOString();
     // Audit 23.07 : sans purge de la référence, une LIGNE FANTÔME restait
     // listée (dateiId mort, rien à ouvrir). Le beleg garde son historique.
@@ -859,13 +956,32 @@ const _lnManagementRepositoryRoh = {
     await sSet(TANKBELEG_ZUORDNUNG_KEY, { ...(z || {}), [belegId]: rec });
     await logEreignis({ aktion: "tankbeleg_zuordnung_freigegeben", akteur, ref: belegId,
       details: { baustelle: alt.baustelle, art: "tankbeleg" } });
+    // 17.09.2026 (Gate Sweep ⑩) — LA LIBÉRATION A UN LECTEUR. Tant qu'une
+    // proposition de la machine n'est pas libérée, elle ne compte dans aucun
+    // chiffre (Wortlaut 25.07, 34) ; le jour où un homme la libère, l'euro du
+    // Beleg entre dans les coûts du chantier — et c'est le Kraftstoff, qui
+    // tient ce compte, qui doit l'apprendre. L'id est déterministe : une
+    // cloche par Beleg, qui se remplace au lieu de s'empiler.
+    try {
+      await notificationsRepository.sende({
+        id: `tankbeleg-frei:${belegId}`, an: "dispo:kraftstoff",
+        typ: "tankbeleg_zuordnung_freigegeben", prioritaet: "info",
+        titel: "Tankbeleg-Zuordnung freigegeben",
+        text: `${alt.baustelle || "—"} — die vorgeschlagene Zuordnung ist jetzt bestätigt und zählt.`,
+        ziel: { view: "fuel" },
+      });
+    } catch (e) { console.warn("[ln-mgmt] Glocke Freigabe", e); }
     try { queryClient.invalidateQueries({ queryKey: ["ln"] }); } catch { /* hors React */ }
     return rec;
   },
 
   /** Refuser la proposition : l'attribution disparaît, le Beleg redevient
    *  libre. On ne garde pas une proposition rejetée — elle repolluerait la file. */
-  async tankbelegZuordnungVerwerfen({ belegId, akteur }) {
+  async tankbelegZuordnungVerwerfen({ belegId, akteur, grund = "" }) {
+    // 17.09.2026 (Gate Sweep ⑤) — écarter une proposition se motive : elle
+    // disparaît de la file, et le journal doit dire pourquoi elle n'était pas
+    // la bonne (sinon la machine la reproposera, et personne ne saura).
+    if (!sauber(grund)) throw new Error("Grund ist Pflicht");
     const z = await sGet(TANKBELEG_ZUORDNUNG_KEY, {});
     const alt = (z || {})[belegId];
     if (!alt || !alt.automatisch || alt.status === "freigegeben") return null;
@@ -873,7 +989,7 @@ const _lnManagementRepositoryRoh = {
     delete neu[belegId];
     await sSet(TANKBELEG_ZUORDNUNG_KEY, neu);
     await logEreignis({ aktion: "tankbeleg_zuordnung_verworfen", akteur, ref: belegId,
-      details: { baustelle: alt.baustelle, art: "tankbeleg" } });
+      grund: sauber(grund), details: { baustelle: alt.baustelle, art: "tankbeleg" } });
     try { queryClient.invalidateQueries({ queryKey: ["ln"] }); } catch { /* hors React */ }
     return { belegId };
   },
@@ -881,6 +997,11 @@ const _lnManagementRepositoryRoh = {
   async tankbelegZuordnen({ belegId, baustelleKey, baustelle, note, akteur }) {
     if (!belegId || !baustelleKey) return { zuordnung: await sGet(TANKBELEG_ZUORDNUNG_KEY, {}) };
     const z = await sGet(TANKBELEG_ZUORDNUNG_KEY, {});
+    // 17.09.2026 (Gate Sweep ⑦) — la même attribution, deux fois, n'est pas
+    // deux décisions : le Beleg est déjà sur ce chantier avec cette note.
+    const altZu = (z || {})[belegId];
+    if (altZu && altZu.baustelleKey === baustelleKey
+      && String(altZu.note || "") === String(note || "")) return { zuordnung: z, rec: altZu };
     // Un geste humain EST la décision : il vaut tout de suite, sans libération.
     const rec = { baustelleKey, baustelle: baustelle || "", note: note || "",
       von: akteur || "LN-Management", ts: new Date().toISOString() };
@@ -899,6 +1020,14 @@ const _lnManagementRepositoryRoh = {
   async tankbelegMehrfachZuordnen({ belegId, ziele = [], note, modus, anr = null, zrVon = null, zrBis = null, akteur }) {
     if (!belegId || !ziele.length) return { zuordnung: await sGet(TANKBELEG_ZUORDNUNG_KEY, {}) };
     const z = await sGet(TANKBELEG_ZUORDNUNG_KEY, {});
+    // 17.09.2026 (Gate Sweep ⑦) — même bloc, mêmes cibles, même note : rien
+    // à réécrire, et surtout pas une seconde ligne au Verlauf.
+    const altMehr = (z || {})[belegId];
+    const gleicheZiele = !!altMehr && Array.isArray(altMehr.ziele)
+      && altMehr.ziele.length === ziele.length
+      && altMehr.ziele.every((x, i) => x.baustelleKey === ziele[i].baustelleKey)
+      && String(altMehr.note || "") === String(note || "");
+    if (gleicheZiele) return { zuordnung: z, rec: altMehr };
     const rec = {
       ziele: ziele.map((x) => ({ baustelleKey: x.baustelleKey, baustelle: x.baustelle || "" })),
       note: note || "", modus: modus === "anr" ? "anr" : "zeitraum", anr: anr || null,
@@ -915,12 +1044,20 @@ const _lnManagementRepositoryRoh = {
   },
 
   /** Annule l'attribution d'un Tankbeleg à un Baustellenkasten. */
-  async tankbelegAufheben({ belegId, akteur, baustelle }) {
+  async tankbelegAufheben({ belegId, akteur, baustelle, grund = "" }) {
+    // 17.09.2026 (Gate Sweep ⑤) — le Beleg retourne à la file libre : le
+    // journal dit pourquoi il quitte ce chantier (c'est un euro qui change de
+    // chantier, pas un détail d'affichage).
+    if (!sauber(grund)) throw new Error("Grund ist Pflicht");
     const z = await sGet(TANKBELEG_ZUORDNUNG_KEY, {});
+    // 17.09.2026 (Gate Sweep ⑦) — rien à défaire deux fois : si l'attribution
+    // n'existe plus, le second clic repart sans écrire ni tracer.
+    if (!(z || {})[belegId]) return { zuordnung: z || {} };
     const neu = { ...(z || {}) };
     delete neu[belegId];
     await sSet(TANKBELEG_ZUORDNUNG_KEY, neu);
-    await logEreignis({ aktion: "tankbeleg_aufgehoben", akteur, ref: belegId, details: { baustelle, art: "tankbeleg" } });
+    await logEreignis({ aktion: "tankbeleg_aufgehoben", akteur, ref: belegId,
+      grund: sauber(grund), details: { baustelle, art: "tankbeleg" } });
     try { queryClient.invalidateQueries({ queryKey: TANKBELEG_ZUORDNUNG_QK }); } catch { /* hors React */ }
     return { zuordnung: neu };
   },
@@ -936,7 +1073,15 @@ const _lnManagementRepositoryRoh = {
 // MÊME file sérielle que lnRepository. Sous une clé à part ("ln:management"),
 // un dépôt de LN et une acceptation simultanés s'écrasaient mutuellement
 // (lost update : le read-modify-write de l'un repassait par-dessus l'autre).
-export const lnManagementRepository = seriellesRepository(LN_KEY, _lnManagementRepositoryRoh);
+export const lnManagementRepository = seriellesRepository(LN_KEY, _lnManagementRepositoryRoh, {
+  // 17.09.2026 — domaine `ln`. LES SIX PORTES DU POSTFACH prennent `dateien` :
+  // le Baustellen-Postfach y admet deja le Teamleiter et le Kraftstoff
+  // (BaustellenPostfach.jsx : DARF_LN, DARF_TANK), que `ln` ne nomme pas.
+  wache: torWache("ln", {
+    je: { lnHochladen: "dateien", boxManuellZuordnen: "dateien", dateiLoeschen: "dateien", tankbelegAufheben: "dateien", tankbelegDateiLoeschen: "dateien", tankbelegMehrfachZuordnen: "dateien" },
+    ohneWache: ["list", "tankbelegZuordnungList"],
+  }),
+});
 
 // ============================================================
 //  Seed DÉMO — enrichit la recette du LN-Management (après seedeDemoLn) :

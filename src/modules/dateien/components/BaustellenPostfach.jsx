@@ -960,7 +960,7 @@ export default function BaustellenPostfach(props) {
     if (!kannSchreiben || !b) return;
     const belegVor = ((fuelreq && fuelreq.belege) || []).find((x) => x.id === b.belegId);
     const direkt = !!(belegVor && belegVor.direkt);
-    if (!await frage({
+    const antwortBeleg = await frage({
       titel: tt("Diesen Tankbeleg wirklich entfernen?"),
       text: `${b.maName || "—"} · ${eur(b.belegBetrag)}${kasten && kasten.title ? " · " + kasten.title : ""}`,
       gefahr: true,
@@ -968,7 +968,13 @@ export default function BaustellenPostfach(props) {
         ? tt("Dieser Beleg wurde hier erfasst: er wandert mit seiner Datei in den Papierkorb der Tankbelege und lässt sich dort mit Grund wiederherstellen. Der Betrag zählt ab sofort nicht mehr auf die Kraftstoffkosten dieser Baustelle.")
         : tt("Der Beleg gehört zu einer Kraftstoff-Anfrage des Mitarbeiters: nur die Zuordnung zu dieser Baustelle wird aufgehoben, der Beleg und seine Datei bleiben bestehen. Der Betrag zählt danach nicht mehr auf diese Baustelle."),
       okLabel: direkt ? tt("Ja, Beleg löschen") : tt("Ja, Zuordnung aufheben"),
-    })) return;
+      // 17.09.2026 (Gate Sweep ⑤) — CE BELEG PORTE DE L'ARGENT : ce qui le
+      // detache d'un chantier dit pourquoi, et la boite rend alors
+      // `{ ok, text }` (un objet est toujours vrai : on lit `ok`).
+      eingabe: { label: tt("Grund"), pflicht: true },
+    });
+    if (!antwortBeleg || !antwortBeleg.ok) return;
+    const belegGrund = String(antwortBeleg.text || "").trim();
     // Le maillon en cours, pour que l'échec dise LEQUEL a cédé.
     let schritt = tt("Papierkorb");
     try {
@@ -980,12 +986,12 @@ export default function BaustellenPostfach(props) {
         // ② sa pièce jointe est détachée et gardée (n°430 : rien n'est effacé).
         if (belegObj.dateiId) {
           schritt = tt("Datei");
-          await lnManagementRepository.tankbelegDateiLoeschen({ belegId: b.belegId, dateiId: belegObj.dateiId, akteur });
+          await lnManagementRepository.tankbelegDateiLoeschen({ belegId: b.belegId, dateiId: belegObj.dateiId, akteur, grund: belegGrund });
         }
       }
       // ③ le fil vers cette Baustelle est coupé en dernier.
       schritt = tt("Zuordnung");
-      await lnManagementRepository.tankbelegAufheben({ belegId: b.belegId, akteur, baustelle: kasten.title });
+      await lnManagementRepository.tankbelegAufheben({ belegId: b.belegId, akteur, baustelle: kasten.title, grund: belegGrund });
       qc.invalidateQueries({ queryKey: ["ln", "fuelreq"] });
       qc.invalidateQueries({ queryKey: ["kraftstoff"] });
       toast && toast(direkt ? tt("Tankbeleg entfernt") + " — " + tt("Papierkorb") : tt("Tankbeleg entfernt"));

@@ -305,7 +305,7 @@ describe("le formatage n'a RIEN changé au métier", () => {
 
   it("les portes d'écriture sont les mêmes : kostenSpeichern / kostenLoeschen / kostenWiederherstellen", () => {
     expect(KOSTEN_QUELLE).toContain("vw.kostenSpeichern(");
-    expect(KOSTEN_QUELLE).toContain("vw.kostenLoeschen(id,");
+    expect(KOSTEN_QUELLE).toContain("vw.kostenLoeschen(id,", { grund: "Banc: geprüfte Löschung" });
     expect(KOSTEN_QUELLE).toContain("vw.kostenWiederherstellen({ id: p.id");
   });
 

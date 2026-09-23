@@ -94,7 +94,7 @@ describe("SPUR anschlaege · loeschen ne peut pas redevenir muet", () => {
       von: "Wilfrid", vonRolle: "master", zielgruppe: "alle" });
     await anschlaegeRepository.alsGelesen({ id: anschlag.id, leserId: "ma-daniel" });
 
-    await anschlaegeRepository.loeschen({ id: anschlag.id, von: "Wilfrid", vonRolle: "master" });
+    await anschlaegeRepository.loeschen({ id: anschlag.id, von: "Wilfrid", vonRolle: "master", grund: "Aushang ist veraltet" });
     const e = (await verlaufListe("anschlaege")).find((x) => x.aktion === "geloescht");
     expect(e, "le retrait d'un Aushang est passe en silence").toBeTruthy();
     expect(e.ref).toBe(anschlag.id);

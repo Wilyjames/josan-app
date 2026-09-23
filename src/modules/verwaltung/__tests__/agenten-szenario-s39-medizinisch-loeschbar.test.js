@@ -89,7 +89,7 @@ beforeEach(async () => {
 describe("09:20 — le retrait NOMME celui qui retire (cellule Verlauf de S39)", () => {
   it("la ligne dokument_geloescht porte l'acteur, la catégorie… et JAMAIS le nom du fichier", async () => {
     const { t4 } = await dossierFrei();
-    await verwaltungRepository.dokumentLoeschen(t4.id, { akteur: VW });
+    await verwaltungRepository.dokumentLoeschen(t4.id, { akteur: VW , grund: "Banc: geprüfte Löschung" });
 
     const [z] = await spuren("dokument_geloescht");
     expect(z, "le retrait laisse sa ligne").toBeTruthy();
@@ -105,13 +105,13 @@ describe("09:20 — le retrait NOMME celui qui retire (cellule Verlauf de S39)",
 
   it("l'ancien appel `dokumentLoeschen(id)` reste vrai — aucun appelant n'est cassé", async () => {
     const { t4 } = await dossierFrei();
-    await expect(verwaltungRepository.dokumentLoeschen(t4.id)).resolves.toEqual({ id: t4.id });
+    await expect(verwaltungRepository.dokumentLoeschen(t4.id, { grund: "Banc: geprüfte Löschung" })).resolves.toEqual({ id: t4.id });
     expect(state().maDokumente.find((d) => d.id === t4.id).deletedAt).toBeTruthy();
   });
 
   it("le retrait ARCHIVE — la pièce reste au magasin, elle n'est pas détruite", async () => {
     const { t4 } = await dossierFrei();
-    await verwaltungRepository.dokumentLoeschen(t4.id, { akteur: VW });
+    await verwaltungRepository.dokumentLoeschen(t4.id, { akteur: VW , grund: "Banc: geprüfte Löschung" });
     const weg = state().maDokumente.find((d) => d.id === t4.id);
     expect(weg, "la corbeille garde la pièce (09:21, restaurable)").toBeTruthy();
     expect(weg.deletedAt).toBeTruthy();
@@ -122,7 +122,7 @@ describe("09:20 — le retrait NOMME celui qui retire (cellule Verlauf de S39)",
 describe("Notifications — Daniel apprend qu'on a retiré SA pièce (cellule cloche MA4)", () => {
   it("une cloche part chez le porteur, et elle ne nomme pas le fichier", async () => {
     const { t4 } = await dossierFrei();
-    await verwaltungRepository.dokumentLoeschen(t4.id, { akteur: VW });
+    await verwaltungRepository.dokumentLoeschen(t4.id, { akteur: VW , grund: "Banc: geprüfte Löschung" });
 
     const glocken = await glockenFuer(FREI, "dokument-geloescht:", t4.id);
     expect(glocken.length, "1 dokument_geloescht — la valeur attendue de S39").toBe(1);
@@ -134,7 +134,7 @@ describe("Notifications — Daniel apprend qu'on a retiré SA pièce (cellule cl
 
   it("la cloche part à LUI, pas à la Disposition — c'est son dossier", async () => {
     const { t4 } = await dossierFrei();
-    await verwaltungRepository.dokumentLoeschen(t4.id, { akteur: VW });
+    await verwaltungRepository.dokumentLoeschen(t4.id, { akteur: VW , grund: "Banc: geprüfte Löschung" });
     const beiEinemAnderen = await glockenFuer("p-a2-ma1", "dokument-geloescht:", t4.id);
     expect(beiEinemAnderen.length, "un collègue n'apprend rien du médical d'un autre").toBe(0);
   });
@@ -145,7 +145,7 @@ describe("Notifications — Daniel apprend qu'on a retiré SA pièce (cellule cl
     const S = state();
     MEM[VERWALTUNG_KEY] = { ...S, maDokumente: S.maDokumente.map((d) =>
       (d.id === t4.id ? { ...d, mitarbeiterId: null } : d)) };
-    await expect(verwaltungRepository.dokumentLoeschen(t4.id, { akteur: VW })).resolves.toBeTruthy();
+    await expect(verwaltungRepository.dokumentLoeschen(t4.id, { akteur: VW , grund: "Banc: geprüfte Löschung" })).resolves.toBeTruthy();
   });
 });
 
@@ -153,7 +153,7 @@ describe("Notifications — Daniel apprend qu'on a retiré SA pièce (cellule cl
 describe("09:25 — la purge : ce que la corbeille ne savait pas faire", () => {
   async function inDenPapierkorb() {
     const d = await dossierFrei();
-    await verwaltungRepository.dokumentLoeschen(d.t4.id, { akteur: VW });
+    await verwaltungRepository.dokumentLoeschen(d.t4.id, { akteur: VW , grund: "Banc: geprüfte Löschung" });
     return d;
   }
 
@@ -257,7 +257,7 @@ describe("« und alles andere bleibt » — la preuve du scénario", () => {
     const lesen = (id) => state().maDokumente.find((d) => d.id === id);
     const avant = JSON.stringify([lesen(t2.id), lesen(t3.id)]);
 
-    await verwaltungRepository.dokumentLoeschen(t4.id, { akteur: VW });
+    await verwaltungRepository.dokumentLoeschen(t4.id, { akteur: VW , grund: "Banc: geprüfte Löschung" });
     expect(JSON.stringify([lesen(t2.id), lesen(t3.id)]), "le retrait du médical ne touche rien d'autre")
       .toBe(avant);
 
@@ -273,7 +273,7 @@ describe("« und alles andere bleibt » — la preuve du scénario", () => {
     const autre = await verwaltungRepository.dokumentSpeichern({ mitarbeiterId: FREI, typId: tBuep.id,
       ablaufAm: "2027-09-30", fname: "buep-frei-2026.pdf" });
     const { t4 } = await dossierFrei();
-    await verwaltungRepository.dokumentLoeschen(t4.id, { akteur: VW });
+    await verwaltungRepository.dokumentLoeschen(t4.id, { akteur: VW , grund: "Banc: geprüfte Löschung" });
     await verwaltungRepository.dokumentEndgueltigLoeschen({
       id: t4.id, grund: "Antrag des Mitarbeiters", akteur: VW, drole: "verwaltung" });
     expect(akte().dokumente[autre.id].fname, "on ne purge QUE la pièce nommée").toBe("buep-frei-2026.pdf");

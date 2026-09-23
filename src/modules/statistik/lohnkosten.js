@@ -60,6 +60,8 @@
 //  taire reste préférable à afficher zéro.
 // ============================================================
 import { sGet, sSet } from "../../lib/storage.js";
+import { torWache, mitWache } from "../../lib/torwache.js";
+import { logEreignis } from "../../lib/verlauf.js";
 
 export const LOHNKOSTEN_KEY = "state:lohnkosten";
 export const LOHNKOSTEN_QK = ["lohnkosten"];
@@ -108,7 +110,7 @@ export function gleich(a, b) {
   return A.every(([k, v], i) => B[i][0] === k && B[i][1] === v);
 }
 
-export const lohnkostenRepository = {
+const _lohnkostenRepositoryRoh = {
   async liste() {
     return normLohnkosten(await sGet(LOHNKOSTEN_KEY, null));
   },
@@ -122,9 +124,25 @@ export const lohnkostenRepository = {
     const alt = await this.liste();
     if (gleich(alt[p], agregat)) return { geschrieben: false, grund: "unverändert" };
     await sSet(LOHNKOSTEN_KEY, { ...alt, [p]: { ...agregat, _ts: new Date().toISOString() } });
+    // 23.09.2026 (Gate Sweep ⑨) — LE DÉPÔT SE DIT. Cet agrégat franchit la
+    // frontière de la paie (Q15) : il met les coûts salariaux d'une période à
+    // la portée de la Statistik, qui ne lit pas les taux. Une publication
+    // de ce genre doit pouvoir se dater — quand, par quelle main, pour
+    // combien de chantiers. SANS MONTANT : la ligne du Verlauf se lit plus
+    // largement que la paie, et Q15 garde les chiffres de l'autre côté.
+    // Rare par construction : seul un agrégat qui a CHANGÉ arrive ici.
+    try {
+      await logEreignis({ domaene: "statistik", aktion: "lohnkosten_hinterlegt", ref: p,
+        vorher: alt[p] ? "vorhanden" : null, nachher: "aktualisiert",
+        details: { periode: p, baustellen: Object.keys(agregat).length } });
+    } catch (e) { console.warn("[lohnkosten] Verlauf", e); }
     return { geschrieben: true, periode: p, baustellen: Object.keys(agregat).length };
   },
 };
+// 17.09.2026 — domaine `kosten` (Kosten-Zuordnung), celui de l'ecran qui
+// depose cet agregat (StatistikBereich.jsx:320).
+export const lohnkostenRepository = mitWache(_lohnkostenRepositoryRoh, torWache("kosten"), { nurLesen: ["liste"] });
+
 
 // ------------------------------------------------------------
 //  COMPLÉTER UN RÉSULTAT DE RENTABILITÉ AVEC L'AGRÉGAT DÉPOSÉ.

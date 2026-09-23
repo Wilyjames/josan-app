@@ -106,7 +106,7 @@ describe("REJEU · dateien — les deux ecritures dites muettes", () => {
   it("⑥ la paire depot/retrait est SYMETRIQUE : les deux moities du magasin parlent", async () => {
     await dateienRepository.fotoHinzufuegen("bau-sued", {
       fileId: "f-200", name: "Baugrube", von: "Anna Weber" });
-    await dateienRepository.fotoLoeschen("bau-sued", "foto-f-200", "Bernd Kraus");
+    await dateienRepository.fotoLoeschen("bau-sued", "foto-f-200", "Bernd Kraus", "", "Doppelt hochgeladen");
     const aktionen = (await verlaufListe("dateien")).map((e) => e.aktion);
     expect(aktionen).toContain("foto_hinzugefuegt");
     expect(aktionen).toContain("foto_geloescht");

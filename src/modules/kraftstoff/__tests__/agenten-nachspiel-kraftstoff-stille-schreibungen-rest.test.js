@@ -98,7 +98,7 @@ describe("REJEU n°158 · kraftstoff — le justificatif et son contrôle", () =
       { dateiId: "d-1", belegBetrag: 42.5, note: "Aral A2", akteur: "Wilfrid" });
     const belegId = d && (d.id || (d.beleg || {}).id);
     ligneGeprueft((await gespielt(() => kraftstoffRepository.tankbelegDirektLoeschen(
-      { belegId }))).neu, "tankbelegDirektLoeschen");
+      { belegId, grund: "Doppelt eingereicht" }))).neu, "tankbelegDirektLoeschen");
   });
 });
 

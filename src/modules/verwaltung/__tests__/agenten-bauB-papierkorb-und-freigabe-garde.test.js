@@ -108,7 +108,7 @@ describe("dokumentTypLoeschen → corbeille, et le retour", () => {
 
   it("la suppression déménage la pièce au lieu de la détruire, motif à l'appui", async () => {
     const t = await typAnlegen();
-    await verwaltungRepository.dokumentTypLoeschen(t.id, "Verwaltung", "doppelt angelegt");
+    await verwaltungRepository.dokumentTypLoeschen(t.id, "Verwaltung", "doppelt angelegt", "Banc: geprüfte Löschung");
     const S = await lesen();
     expect(S.dokumentTypen.some((x) => x.id === t.id), "hors de la liste que lisent les règles").toBe(false);
     const korb = S.dokumentTypenPapierkorb.find((x) => x.id === t.id);
@@ -120,7 +120,7 @@ describe("dokumentTypLoeschen → corbeille, et le retour", () => {
 
   it("un rôle sans droit ne ramène rien, et un retour sans motif est refusé", async () => {
     const t = await typAnlegen();
-    await verwaltungRepository.dokumentTypLoeschen(t.id, "Verwaltung", "Irrtum");
+    await verwaltungRepository.dokumentTypLoeschen(t.id, "Verwaltung", "Irrtum", "Banc: geprüfte Löschung");
     for (const drole of OHNE_RECHT) {
       await expect(verwaltungRepository.dokumentTypWiederherstellen({
         id: t.id, grund: "zurück", akteur: "X", drole }),
@@ -133,7 +133,7 @@ describe("dokumentTypLoeschen → corbeille, et le retour", () => {
 
   it("le retour rend le type AVEC SON ID — les documents déjà saisis le retrouvent", async () => {
     const t = await typAnlegen();
-    await verwaltungRepository.dokumentTypLoeschen(t.id, "Verwaltung", "Irrtum");
+    await verwaltungRepository.dokumentTypLoeschen(t.id, "Verwaltung", "Irrtum", "Banc: geprüfte Löschung");
     const neu = await verwaltungRepository.dokumentTypWiederherstellen({
       id: t.id, grund: "war ein Fehlklick", akteur: "Anna", drole: "verwaltung" });
     expect(neu.id).toBe(t.id);
@@ -156,7 +156,7 @@ describe("dokumentTypLoeschen → corbeille, et le retour", () => {
 
   it("deux fois le même retour : le second dit non plutôt que de doubler la pièce", async () => {
     const t = await typAnlegen();
-    await verwaltungRepository.dokumentTypLoeschen(t.id, "Verwaltung", "Irrtum");
+    await verwaltungRepository.dokumentTypLoeschen(t.id, "Verwaltung", "Irrtum", "Banc: geprüfte Löschung");
     await verwaltungRepository.dokumentTypWiederherstellen({
       id: t.id, grund: "zurück", akteur: "Anna", drole: "verwaltung" });
     await expect(verwaltungRepository.dokumentTypWiederherstellen({
@@ -166,7 +166,7 @@ describe("dokumentTypLoeschen → corbeille, et le retour", () => {
 
   it("la corbeille permet la suppression définitive du type, avec droit et motif", async () => {
     const t = await typAnlegen();
-    await verwaltungRepository.dokumentTypLoeschen(t.id, "Verwaltung", "doppelt");
+    await verwaltungRepository.dokumentTypLoeschen(t.id, "Verwaltung", "doppelt", "Banc: geprüfte Löschung");
     await expect(verwaltungRepository.dokumentTypEndgueltigLoeschen({
       id: t.id, grund: "wirklich weg", akteur: "X", drole: "lohn",
     })).rejects.toThrow(/Berechtigung/);
@@ -188,8 +188,8 @@ describe("dokumentTypLoeschen → corbeille, et le retour", () => {
     const d = await verwaltungRepository.dokumentSpeichern({
       mitarbeiterId: "ma-typ", typId: t.id, ablaufAm: "2028-01-01",
     });
-    await verwaltungRepository.dokumentLoeschen(d.id);
-    await verwaltungRepository.dokumentTypLoeschen(t.id, "Verwaltung", "aufräumen");
+    await verwaltungRepository.dokumentLoeschen(d.id, { grund: "Banc: geprüfte Löschung" });
+    await verwaltungRepository.dokumentTypLoeschen(t.id, "Verwaltung", "aufräumen", "Banc: geprüfte Löschung");
     await expect(verwaltungRepository.dokumentTypEndgueltigLoeschen({
       id: t.id, grund: "aufräumen", akteur: "Anna", drole: "verwaltung",
     })).rejects.toThrow(/erst endgültig löschen/);

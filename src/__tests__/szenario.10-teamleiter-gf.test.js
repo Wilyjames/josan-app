@@ -159,14 +159,14 @@ describe("Szenario 10A — Teamleiter : la semaine de coordination, seul", () =>
       "⑫ une seule tâche pour une proposition").toHaveLength(1);
 
     // ⑬ supprimer une tâche sans objet
-    await koordinationRepository.todoLoeschen(todos[4].id);
+    await koordinationRepository.todoLoeschen(todos[4].id, "Aufgabe erledigt sich anders");
     ko = await koordinationRepository.uebersicht();
     expect(ko.todos.map((t) => t.id), "⑬ la tâche est partie").not.toContain(todos[4].id);
 
     // ⑭ objectifs : atteint, manqué, supprimé
     await koordinationRepository.zielStatus({ id: ziele[0].id, status: "erreicht" });
     await koordinationRepository.zielStatus({ id: ziele[1].id, status: "verfehlt" });
-    await koordinationRepository.zielLoeschen(ziele[4].id);
+    await koordinationRepository.zielLoeschen(ziele[4].id, "Ziel ist hinfaellig");
     ko = await koordinationRepository.uebersicht();
     const f = zielFortschritt(ko.ziele);
     expect(f.erreicht, "⑭ un atteint").toBe(1);
@@ -187,7 +187,7 @@ describe("Szenario 10A — Teamleiter : la semaine de coordination, seul", () =>
     const doppelt = await koordinationRepository.berichtSpeichern({
       abteilung: "kraftstoff", titel: "Wochenbericht (Duplikat)", datum: "2026-07-20", autor: "Kraftstoff",
     });
-    await koordinationRepository.berichtLoeschen(doppelt.id);
+    await koordinationRepository.berichtLoeschen(doppelt.id, "Bericht doppelt abgelegt");
     ko = await koordinationRepository.uebersicht();
     expect(ko.berichte.map((b) => b.id), "⑯ le doublon est parti").not.toContain(doppelt.id);
 

@@ -133,8 +133,7 @@ describe("S45 · ⑫⑬ LE RETOUR SUR LE MÊME DROIT QUE L'ALLER", () => {
     const z = await periodeOffen();
     let motif = "";
     await fuhrparkRepository.zuordnungPeriodeLoeschen({
-      id: z.id, rolle: "fuhrpark", schreibRechte: OHNE_FUHRPARK,
-    }).catch((e) => { motif = String(e.message); });
+      id: z.id, rolle: "fuhrpark", schreibRechte: OHNE_FUHRPARK, grund: "Banc: geprüfte Löschung" }).catch((e) => { motif = String(e.message); });
     expect(motif, "le refus existe ET nomme le domaine").toMatch(REFUS);
     expect((await uebersicht()).zuordnungen.some((x) => x.id === z.id),
       "la preuve de qui roulait est toujours là").toBe(true);
@@ -149,7 +148,7 @@ describe("S45 · ⑫⑬ LE RETOUR SUR LE MÊME DROIT QUE L'ALLER", () => {
     const retourB = await dire(() => fuhrparkRepository.zuordnungPeriodeBearbeiten({
       id: z.id, bis: "2026-09-20", rolle: "fuhrpark", schreibRechte: OHNE_FUHRPARK }));
     const retourL = await dire(() => fuhrparkRepository.zuordnungPeriodeLoeschen({
-      id: z.id, rolle: "fuhrpark", schreibRechte: OHNE_FUHRPARK }));
+      id: z.id, rolle: "fuhrpark", schreibRechte: OHNE_FUHRPARK, grund: "Banc: geprüfte Löschung" }));
     expect(aller, "la porte d'aller refusait déjà").not.toBeNull();
     expect(retourB, "les deux moitiés du même geste disent le même mot").toBe(aller);
     expect(retourL).toBe(aller);
@@ -159,7 +158,7 @@ describe("S45 · ⑫⑬ LE RETOUR SUR LE MÊME DROIT QUE L'ALLER", () => {
     const z = await periodeOffen();
     await fuhrparkRepository.zuordnungPeriodeBearbeiten({ id: z.id, bis: "2026-09-20" });
     expect((await uebersicht()).zuordnungen.find((x) => x.id === z.id).bis).toBeTruthy();
-    await fuhrparkRepository.zuordnungPeriodeLoeschen({ id: z.id });
+    await fuhrparkRepository.zuordnungPeriodeLoeschen({ id: z.id, grund: "Banc: geprüfte Löschung" });
     expect((await uebersicht()).zuordnungen.some((x) => x.id === z.id)).toBe(false);
     // Et les trois profils de la maison, eux, gardent la main.
     expect(schreibRollen("fuhrpark", null), "aucun profil ne gagne ni ne perd un droit")
@@ -167,7 +166,7 @@ describe("S45 · ⑫⑬ LE RETOUR SUR LE MÊME DROIT QUE L'ALLER", () => {
     expect(SCHREIB_BEREICHE.fuhrpark.standard).toEqual(["master", "chefin", "fuhrpark"]);
     for (const rolle of FUHRPARK_SCHREIBT) {
       const z2 = await periodeOffen();
-      await fuhrparkRepository.zuordnungPeriodeLoeschen({ id: z2.id, rolle, schreibRechte: null });
+      await fuhrparkRepository.zuordnungPeriodeLoeschen({ id: z2.id, rolle, schreibRechte: null, grund: "Banc: geprüfte Löschung" });
       expect((await uebersicht()).zuordnungen.some((x) => x.id === z2.id),
         `${rolle} défait encore ce qu'il a posé`).toBe(false);
     }

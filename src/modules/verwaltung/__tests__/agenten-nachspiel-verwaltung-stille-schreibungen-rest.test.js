@@ -67,7 +67,7 @@ describe("REJEU n°158 · verwaltung — le CONGÉ : poser le compte, décompter
     await verwaltungRepository.urlaubVerbuchen(
       { maId: "ma-3", antragId: "a-2", von: "2026-10-05", bis: "2026-10-07", akteur: "Wilfrid" });
     ligneGeprueft((await gespielt(() => verwaltungRepository.urlaubStornieren(
-      { maId: "ma-3", antragId: "a-2", akteur: "Wilfrid" }))).neu, "urlaubStornieren");
+      { maId: "ma-3", antragId: "a-2", akteur: "Wilfrid", grund: "Banc: geprüfte Löschung" }))).neu, "urlaubStornieren");
   });
 });
 
@@ -83,7 +83,7 @@ describe("REJEU n°158 · verwaltung — le CATALOGUE et la PSA", () => {
       { name: "Rest-Sicherheitsschuh", groesse: "44", einheit: "Paar", bestand: 12, mindest: 2 }));
     ligneGeprueft(a.neu, "psaArtikelSpeichern");
     expect(a.neu[0].nachher, "l'article ne se nomme pas dans sa ligne").toBe("Rest-Sicherheitsschuh");
-    ligneGeprueft((await gespielt(() => verwaltungRepository.psaArtikelLoeschen(a.res.id))).neu,
+    ligneGeprueft((await gespielt(() => verwaltungRepository.psaArtikelLoeschen(a.res.id, { grund: "Banc: geprüfte Löschung" }))).neu,
       "psaArtikelLoeschen");
   });
 

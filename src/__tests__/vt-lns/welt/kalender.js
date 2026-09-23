@@ -309,7 +309,11 @@ export async function kalenderSpielen(bisDatum = "2026-10-31") {
         // libérée : c'est la chaîne réelle (Anfrage → Freigabe → Beleg →
         // Prüfung), pas une dette posée à la main.
         vi.setSystemTime(D(`${abz.monat}-08`));
-        const anfrage = await alsAkteur(AKTEURE.einsatzleiter, () => kraftstoffRepository.einreichen({
+        // 17.09.2026 — l'Anfrage est celle de l'HOMME : l'app l'envoie depuis
+        // l'écran du Mitarbeiter (modules/kraftstoff/hooks.js), et la commande
+        // métier le dit — « le domaine kraftstoff gouverne qui TRAITE, pas qui
+        // demande ». Le monde jouait l'Einsatzleitung, qui n'a pas la vue « fuel ».
+        const anfrage = await alsAkteur({ name: m.name, drole: "mitarbeiter" }, () => kraftstoffRepository.einreichen({
           maId: m.id, maName: m.name, name: m.name, betragVorschlag: 100,
           besonderheit: true, grund: "Tanken Werkstattfahrt",
           // La part de carburant que cette chaîne libère appartient AU
@@ -362,7 +366,11 @@ export async function kalenderSpielen(bisDatum = "2026-10-31") {
     const rest = (+k.betrag || 0) - (+k.abzugAnteil || 0);
     if (!(rest > 0)) continue;
     vi.setSystemTime(D("2026-09-15"));
-    const anfrage = await alsAkteur(AKTEURE.einsatzleiter, () => kraftstoffRepository.einreichen({
+    // 17.09.2026 — l'Anfrage est celle de l'HOMME : l'app l'envoie depuis
+    // l'écran du Mitarbeiter (modules/kraftstoff/hooks.js), et la commande
+    // métier le dit — « le domaine kraftstoff gouverne qui TRAITE, pas qui
+    // demande ». Le monde jouait l'Einsatzleitung, qui n'a pas la vue « fuel ».
+    const anfrage = await alsAkteur({ name: DATENSATZ.mitarbeiter[0].name, drole: "mitarbeiter" }, () => kraftstoffRepository.einreichen({
       maId: DATENSATZ.mitarbeiter[0].id, maName: DATENSATZ.mitarbeiter[0].name,
       name: DATENSATZ.mitarbeiter[0].name, betragVorschlag: rest, besonderheit: true,
       grund: k.bezeichnung, schichtInfo: { baustelle: baustelleName(k.baustelle) },

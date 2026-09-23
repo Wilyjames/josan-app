@@ -126,13 +126,13 @@ describe("n217 · KETTE — approbation → compte → solde, aller et retour", 
       maId: MA.id, antragId: "a", von: "2026-08-24", bis: "2026-08-28" });
     await verwaltungRepository.urlaubVerbuchen({
       maId: MA.id, antragId: "b", von: "2026-08-27", bis: "2026-08-28" });
-    const r = await verwaltungRepository.urlaubStornieren({ maId: MA.id, antragId: "a", akteur: "V" });
+    const r = await verwaltungRepository.urlaubStornieren({ maId: MA.id, antragId: "a", akteur: "V", grund: "Banc: geprüfte Löschung" });
     expect(r.tage, "① trois jours rendus — 27+28 transférés, pas libérés").toBe(3);
     const u = await verwaltungRepository.uebersicht();
     expect(u.urlaubKonto[MA.id].genommen, "② le compte garde les deux jours du second").toBe(2);
     expect(u.urlaubKonto[MA.id].gebuchteAntraege.b.tage, "③ portés par le second désormais").toBe(2);
     // ④ storno du second ensuite : tout revient, le registre est vide.
-    await verwaltungRepository.urlaubStornieren({ maId: MA.id, antragId: "b", akteur: "V" });
+    await verwaltungRepository.urlaubStornieren({ maId: MA.id, antragId: "b", akteur: "V", grund: "Banc: geprüfte Löschung" });
     const u2 = await verwaltungRepository.uebersicht();
     expect(u2.urlaubKonto[MA.id].genommen).toBe(0);
     expect(Object.keys(u2.urlaubKonto[MA.id].gebuchteAntraege)).toEqual([]);
@@ -148,7 +148,7 @@ describe("n217 · KETTE — approbation → compte → solde, aller et retour", 
         b: { tage: 2, am: "2026-08-17T12:00:00.000Z", von: "2026-08-27", bis: "2026-08-28" },
       } } };
     MEM["state:verwaltung"] = S;
-    await verwaltungRepository.urlaubStornieren({ maId: MA.id, antragId: "b", akteur: "V" });
+    await verwaltungRepository.urlaubStornieren({ maId: MA.id, antragId: "b", akteur: "V", grund: "Banc: geprüfte Löschung" });
     const u = await verwaltungRepository.uebersicht();
     expect(u.urlaubKonto[MA.id].genommen, "7 − 2 : le double se dégonfle").toBe(5);
   });

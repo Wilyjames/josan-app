@@ -54,7 +54,7 @@ async function neunTaten() {
   await dateienRepository.fotoHinzufuegen("bau-nord",
     { fileId: "f-1", name: "Gleisbereich", von: "Anna Weber" });
   await lnRepository.einreichen({ key: "2026-09-01|0|1", fileId: "f-ln", wer: "Anna Weber" });
-  await lnRepository.entfernen({ key: "2026-09-01|0|1" });
+  await lnRepository.entfernen({ key: "2026-09-01|0|1", grund: "Banc: Nachweis zurückgezogen" });
 
   const a = await sonstigeAntraegeRepository.antragStellen({
     typ: "tausch", mitarbeiterId: "ma-1", name: "Anna Weber", zielMitarbeiterId: "ma-2",
@@ -77,7 +77,7 @@ async function neunTaten() {
   await statistikRepository.kostenmodellSetzen(
     { kategorie: "kraftstoff", wirkung: "direkt", akteur: "Anna Weber" });
   await statistikRepository.kostenmodellZuruecksetzen(
-    { kategorie: "kraftstoff", akteur: "Anna Weber" });
+    { kategorie: "kraftstoff", akteur: "Anna Weber", grund: "Banc: Tankkosten wieder pauschal" });
 }
 
 describe("REJEU · l'aveu « les ecritures muettes ne sont pas corrigees », joue et non plus lu", () => {

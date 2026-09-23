@@ -303,10 +303,12 @@ export async function distanzenSaen(akteur = "saat") {
 export async function distanzenPurgieren(akteur = "saat") {
   const teile = saatAdressen().map((a) =>
     clean(a).toLowerCase().replace(/\s+/g, " "));
+  // 23.09.2026 (Gate Sweep ⑤) — la porte exige le motif : c'est la purge
+  // du semis, et le Verlauf le dira en ces termes.
   return distanzRepository.entfernenWo((k) => {
     const bas = String(k).toLowerCase();
     return teile.some((t) => bas.includes(t.slice(0, 24)));
-  }, akteur);
+  }, akteur, { grund: "Prüfdaten (Saat) purgiert" });
 }
 
 // ------------------------------------------------------------

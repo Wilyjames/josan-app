@@ -56,6 +56,11 @@ function NoteChip({ wert, label, regeln }) {
 const LEER = { baustelle: "", betreff: "", text: "", verursacher: [] };
 function Formular({ week, mitarbeiter, akteur, onSave, onClose }) {
   const [f, setF] = useState(LEER);
+  // 17.09.2026 (Gate Sweep ⑦) — LA CLEF DE CET ENVOI-CI. Elle naît avec le
+  // formulaire et ne change plus : deux ouvertures font deux affaires (c'est
+  // la règle de la maison), un double clic sur « Speichern » n'en fait qu'une.
+  const [ruf] = useState(() => "st-" + Math.random().toString(36).slice(2, 12)
+    + "-" + Date.now().toString(36));
   const vorschlaege = useMemo(() => baustellenDerWoche(week), [week]);
   const patch = (p) => setF((x) => ({ ...x, ...p }));
   const toggleV = (id) => setF((x) => ({ ...x,
@@ -93,7 +98,7 @@ function Formular({ week, mitarbeiter, akteur, onSave, onClose }) {
         </div>
       </div>
       <div className="kf-lt-akt st-akt">
-        <button className="btn-prim fp-einst-btn" onClick={() => onSave({ ...f, erstelltVon: akteur })}>{tt("Speichern")}</button>
+        <button className="btn-prim fp-einst-btn" onClick={() => onSave({ ...f, erstelltVon: akteur, clientRequestId: ruf })}>{tt("Speichern")}</button>
         <button className="btn-ghost sm" onClick={onClose}>{tt("Abbrechen")}</button>
       </div>
     </div>

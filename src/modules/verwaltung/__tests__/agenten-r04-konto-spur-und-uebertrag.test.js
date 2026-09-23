@@ -143,7 +143,7 @@ describe("R04 · A13 — l'approbation et le storno face au Verlauf", () => {
     });
     expect(v.tage).toBe(5);
     expect(v.konto.akteur || v.konto.wer || v.konto.zugeordnetVon).toBeTruthy();
-    const s = await verwaltungRepository.urlaubStornieren({ maId: "P-R04-VERB", antragId: "A-R04-1", akteur: "Verwaltung" });
+    const s = await verwaltungRepository.urlaubStornieren({ maId: "P-R04-VERB", antragId: "A-R04-1", akteur: "Verwaltung", grund: "Banc: geprüfte Löschung" });
     expect(s.tage).toBe(5);
     expect(s.konto.genommen).toBe(0);
   });
@@ -152,7 +152,7 @@ describe("R04 · A13 — l'approbation et le storno face au Verlauf", () => {
     await verwaltungRepository.urlaubVerbuchen({
       maId: "P-R04-VERB2", antragId: "A-R04-2", von: "2026-06-01", bis: "2026-06-05", akteur: "Verwaltung",
     });
-    await verwaltungRepository.urlaubStornieren({ maId: "P-R04-VERB2", antragId: "A-R04-2", akteur: "Verwaltung" });
+    await verwaltungRepository.urlaubStornieren({ maId: "P-R04-VERB2", antragId: "A-R04-2", akteur: "Verwaltung", grund: "Banc: geprüfte Löschung" });
     const spuren = await spurenFuer("P-R04-VERB2");
     expect(spuren.length, "deux mouvements de compteur, deux lignes — comme la Vorlage d'à côté pour un simple fichier")
       .toBeGreaterThanOrEqual(2);
@@ -266,8 +266,7 @@ describe("R04 · A10 — orphelins et cascades autour du congé", () => {
       schichten: ["s1", "s2"],
     });
     const zurueck = await verwaltungRepository.urlaubStornieren({
-      maId: "P-R04-ORPH2", antragId: "A-R04-ORPH2", akteur: "Verwaltung",
-    });
+      maId: "P-R04-ORPH2", antragId: "A-R04-ORPH2", akteur: "Verwaltung", grund: "Banc: geprüfte Löschung" });
     expect(zurueck.tage).toBe(5);   // le compte, lui, est juste
     const nachher = (await verwaltungRepository.einsatzFreigaben())
       .filter((f) => f.antragId === "A-R04-ORPH2" && f.status === "offen");
@@ -377,8 +376,7 @@ describe("R04 · A12 — une absence à cheval sur le 31.12", () => {
     expect(r.konto.genommenJahre, "et les six de janvier sont mis de côté, pas perdus").toEqual({ 2027: 6 });
     // et le storno rend chaque jour à SON année.
     const s = await verwaltungRepository.urlaubStornieren({
-      maId: "P-R04-JAHR2", antragId: "A-R04-JAHR2", akteur: "Verwaltung",
-    });
+      maId: "P-R04-JAHR2", antragId: "A-R04-JAHR2", akteur: "Verwaltung", grund: "Banc: geprüfte Löschung" });
     expect(s.konto.genommen, "les quatre de décembre reviennent au droit 2026").toBe(0);
     expect(s.konto.genommenJahre, "et la poche 2027 se vide d'autant").toEqual({ 2027: 0 });
   });

@@ -51,7 +51,7 @@ describe("n390 — la cascade de suppression d'un véhicule", () => {
     const { f, d } = await autoMitPapieren("P-R12 ORPHAN");
     expect((await fuhrparkRepository.uebersicht()).dokumente.some((x) => x.id === d.id)).toBe(true);
 
-    await fuhrparkRepository.loeschen(f.id);
+    await fuhrparkRepository.loeschen(f.id, null, { grund: "Banc: geprüfte Löschung" });
 
     const u = await fuhrparkRepository.uebersicht();
     expect(u.fahrzeuge.some((x) => x.id === f.id)).toBe(false);
@@ -72,7 +72,7 @@ describe("n390 — la cascade de suppression d'un véhicule", () => {
     });
     expect((await fuhrparkRepository.uebersicht()).protokolle.some((p) => p.fahrzeugId === f.id)).toBe(true);
 
-    await fuhrparkRepository.loeschen(f.id);
+    await fuhrparkRepository.loeschen(f.id, null, { grund: "Banc: geprüfte Löschung" });
 
     const u = await fuhrparkRepository.uebersicht();
     expect(u.fahrzeuge.some((x) => x.id === f.id)).toBe(false);
@@ -89,7 +89,7 @@ describe("n390 — la cascade de suppression d'un véhicule", () => {
       maId: "p-ma-2", maName: "P-R12 Bittsteller", grund: "Brauche ein Auto für Montag",
     });
 
-    await fuhrparkRepository.loeschen(opfer.f.id);
+    await fuhrparkRepository.loeschen(opfer.f.id, null, { grund: "Banc: geprüfte Löschung" });
 
     const u = await fuhrparkRepository.uebersicht();
     expect(u.dokumente.some((x) => x.id === opfer.d.id)).toBe(false);

@@ -150,7 +150,7 @@ describe("n391 KETTE — repository → annonce → repository", () => {
     const annonce = artikelLoeschreichweite(u.inventar.find((a) => a.id === A),
       { bewegungen: u.bewegungen, rueckgaben: u.rueckgaben });
 
-    await materialRepository.inventarLoeschen(A);
+    await materialRepository.inventarLoeschen(A, "Artikel wird nicht mehr geführt");
     const nach = await materialRepository.uebersicht();
 
     // (le magasin sème ses Stammdaten à la lecture — on juge NOS deux articles)

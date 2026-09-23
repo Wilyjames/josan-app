@@ -5,6 +5,7 @@
 //  sérialisée empêche qu'ils s'écrasent. Chaque acte est tracé (§1).
 // ============================================================
 import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
+import { torWache } from "../../lib/torwache.js";
 import { clean, gleicherName } from "../../lib/format.js";
 import { queryClient } from "../../data/queryClient.js";
 import { logEreignis } from "../../lib/verlauf.js";
@@ -45,12 +46,21 @@ const gleich = (x) => String(x || "").trim().toLowerCase();
  *  le module. Modelé sur `korrekturKontext` (durchfuehrung/repository.js
  *  l.99-106) : une date inconnue ou un magasin illisible ne deviennent
  *  JAMAIS un refus — l'absence de donnée n'est pas une preuve de faute. */
+/** 17.09.2026 (Gate Sweep ④) — LE VERROU SE DEMANDE AUSSI SANS REFUSER. Un
+ *  contrôle d'actualité passe sur les Fahrten de plusieurs jours : il doit
+ *  pouvoir SAUTER celles d'un mois clos, pas lever au premier venu. Même
+ *  lecture, même indulgence devant l'inconnu (date illisible, magasin muet :
+ *  « pas fermé »), deux usages. */
+async function monatGeschlossen(datum) {
+  const m = String(datum || "").slice(0, 7);
+  if (!/^\d{4}-\d{2}$/.test(m)) return false;
+  try { return !!(await abschlussRepository.istGeschlossen(m)); }
+  catch { return false; }
+}
+
 async function monatSperrePruefen(datum, was) {
   const m = String(datum || "").slice(0, 7);
-  if (!/^\d{4}-\d{2}$/.test(m)) return;
-  let geschlossen;
-  try { geschlossen = await abschlussRepository.istGeschlossen(m); }
-  catch { return; }
+  const geschlossen = await monatGeschlossen(datum);
   if (geschlossen)
     throw new Error(`Monat ${m} ist geschlossen — ${was} nicht mehr möglich. Erst den Monatsabschluss öffnen.`);
 }
@@ -115,6 +125,8 @@ const _roh = {
     // des deux ne gardait la porte de la creation. Ici, TOUT chemin passe :
     // l ecran manuel comme la reprise d un Vorschlag.
     fuehrerscheinPruefen(daten.fahrerId, daten.fuehrerscheine, daten.datum);
+    // 17.09.2026 (Gate Sweep ④) — le mois clos gèle aussi les CRÉATIONS.
+    await monatSperrePruefen(daten.datum, "Fahrt anlegen");
     const alt = await _roh.liste();
     // Bloc 25 : « justification si plusieurs véhicules sont utilisés » —
     // un DEUXIÈME véhicule vers la même Baustelle le même jour exige un
@@ -146,6 +158,8 @@ const _roh = {
     const f = alt.find((x) => x.id === id);
     if (!f) throw new Error("Fahrt nicht gefunden.");
     const neu = { ...f, ...patch, id: f.id, mitfahrer: f.mitfahrer };
+    // 17.09.2026 (Gate Sweep ④) — on ne retouche pas une Fahrt d'un mois payé.
+    await monatSperrePruefen(f.datum, "Fahrt ändern");
     // Le rôle/droit est un PARAMÈTRE du contrôle, pas une donnée de la Fahrt —
     // exactement comme `fahrzeuge`/`fuehrerscheine` juste en dessous.
     delete neu.rolle;
@@ -210,9 +224,16 @@ const _roh = {
     // VT10F-G4-001 — le droit AVANT le magasin.
     const rfLoeschen = fahrgemeinschaftRechtFehler(rolle, schreibRechte);
     if (rfLoeschen) throw new Error(rfLoeschen);
+    // 17.09.2026 (Gate Sweep ⑤) — « Un refus exige son motif » (09.08) vaut
+    // pour un retrait : la corbeille garde `geloeschtGrund`, encore faut-il
+    // qu'il y en ait un. L'écran le demande déjà (FahrgemeinschaftBereich).
+    if (!clean(grund)) throw new Error("Grund ist Pflicht");
     const alt = await _roh.liste();
     const f = alt.find((x) => x.id === id);
     if (!f) return false;
+    // 17.09.2026 (Gate Sweep ④) — une Fahrt d'un mois clos ne se retire plus :
+    // `wiederherstellen` le disait déjà de l'autre côté du geste.
+    await monatSperrePruefen(f.datum, "Fahrt löschen");
     // ============================================================
     //  04.09.2026, constructeur B — LA CORBEILLE DE LA FAHRT (liste B).
     //
@@ -263,6 +284,9 @@ const _roh = {
     // « non » à l'octet près, c'est l'asseoir deux fois et manger une place.
     const schon = (f.mitfahrer || []).some((m) => (maId && m.maId === maId) || (name && gleicherName(m.name, name)));
     if (schon) throw new Error("Sitzt schon in diesem Auto.");
+    // 17.09.2026 (Gate Sweep ④) — monter dans une voiture d'un mois clos
+    // changerait le partage des frais d'un mois déjà payé.
+    await monatSperrePruefen(f.datum, "Einsteigen");
     if (freiePlaetze(f) < 1) throw new Error("Kein freier Platz — Auto ist voll.");
     const neu = { ...f, mitfahrer: [...(f.mitfahrer || []), { maId: maId || null, name: name || "" }] };
     await sSet(FAHRG_KEY, { fahrten: alt.map((x) => (x.id === id ? neu : x)) });
@@ -293,6 +317,7 @@ const _roh = {
     // fait, pas d'écriture, pas de trace.
     if (bleiben.length === (f.mitfahrer || []).length)
       throw new Error("Sitzt nicht in diesem Auto.");
+    await monatSperrePruefen(f.datum, "Aussteigen");
     const neu = { ...f, mitfahrer: bleiben };
     await sSet(FAHRG_KEY, { fahrten: alt.map((x) => (x.id === id ? neu : x)) });
     await logEreignis({ domaene: "fahrgemeinschaft", aktion: "ausgestiegen", akteur,
@@ -322,6 +347,9 @@ const _roh = {
     // VT10F-G4-001 — le droit AVANT le magasin.
     const rfWieder = fahrgemeinschaftRechtFehler(rolle, schreibRechte);
     if (rfWieder) throw new Error(rfWieder);
+    // 17.09.2026 (Gate Sweep ⑤) — ressusciter une Fahrt d'un mois compté est
+    // un acte : il se motive, comme le retrait qui l'a mise là.
+    if (!clean(grund)) throw new Error("Grund ist Pflicht");
     const korb = await sGet(FAHRG_PAPIERKORB_KEY, []);
     const weg = (Array.isArray(korb) ? korb : []).find((x) => x && x.id === id);
     if (!weg) throw new Error("Diese Fahrt ist nicht im Papierkorb.");
@@ -422,6 +450,7 @@ const _roh = {
     if (rfAusgefallen) throw new Error(rfAusgefallen);
     const tag = String(datum || "").slice(0, 10);
     if (!maId || !tag) return { fahrten: 0 };
+    await monatSperrePruefen(tag, "Fahrerausfall melden");
     const alt = await _roh.liste();
     const betroffen = alt.filter((f) => f && f.fahrerId === maId
       && String(f.datum || "").slice(0, 10) === tag && !f.fahrerFehlt);
@@ -452,6 +481,7 @@ const _roh = {
     if (rfZurueck) throw new Error(rfZurueck);
     const tag = String(datum || "").slice(0, 10);
     if (!maId || !tag) return { fahrten: 0 };
+    await monatSperrePruefen(tag, "Fahrer zurückmelden");
     const alt = await _roh.liste();
     const betroffen = alt.filter((f) => f && f.fahrerFehlt
       && f.fahrerAusgefallenId === maId
@@ -476,7 +506,13 @@ const _roh = {
 };
 
 export const fahrgemeinschaftRepository = seriellesRepository(FAHRG_KEY, _roh,
-  { nurLesen: ["liste", "papierkorb"] });
+  { nurLesen: ["liste", "papierkorb"],
+  // 17.09.2026 — domaine `fahrgemeinschaft`. `mitarbeiterEntfernt` reste
+  // dehors : c'est la cascade de l'Austritt (verwaltung/repository.js).
+  wache: torWache("fahrgemeinschaft", {
+    ohneWache: ["mitarbeiterEntfernt"],
+  }),
+});
 
 // ============================================================
 //  Seed DÉMO (n°92 : la démo respecte TOUTES les fonctionnalités) —
@@ -604,6 +640,19 @@ const _vorschlaege = {
       id: `fgv:${datum}:${slugig(baustelle)}:${(v.fahrer && (v.fahrer.maId || slugig(v.fahrer.name))) || "x"}`,
       ts: new Date().toISOString(),
     }));
+    // 17.09.2026 (Gate Sweep ④) — un mois clos ne reçoit plus de propositions :
+    // proposer un covoiturage pour un jour déjà payé n'a pas d'objet, et
+    // l'écran qui recalcule en feuilletant les semaines passées n'a pas à
+    // être arrêté par une exception.
+    if (await monatGeschlossen(datum)) return [];
+    // 17.09.2026 (Gate Sweep ⑦) — LE MÊME CALCUL DEUX FOIS N'EST PAS UN
+    // NOUVEAU CALCUL. L'écran recalcule à chaque ouverture : sans cette
+    // comparaison, chaque coup d'œil réécrivait la clé, posait une ligne au
+    // Verlauf et renvoyait les cloches aux deux profils.
+    const bisher = alt.filter((v) => v && v.datum === datum
+      && slugig(v.baustelle) === slugig(baustelle));
+    if (bisher.length === neu.length
+      && neu.every((v, i) => bisher[i] && bisher[i].id === v.id)) return bisher;
     await sSet(FAHRG_VORSCHLAG_KEY, { vorschlaege: [...fremd, ...neu], stand: new Date().toISOString() });
     await logEreignis({ domaene: "fahrgemeinschaft", aktion: "vorschlaege_berechnet", akteur,
       details: { datum, baustelle: clean(baustelle), anzahl: neu.length } });
@@ -624,6 +673,9 @@ const _vorschlaege = {
 
   async entfernen(id, akteur, grund) {
     const alt = await _vorschlaege.liste();
+    // 17.09.2026 (Gate Sweep ⑤) — retirer une proposition se motive : les deux
+    // appelants de la maison le font déjà (« bestätigt », « abgelehnt »).
+    if (!clean(grund)) throw new Error("Grund ist Pflicht");
     if (!alt.some((v) => v.id === id)) return false;
     await sSet(FAHRG_VORSCHLAG_KEY, { vorschlaege: alt.filter((v) => v.id !== id), stand: new Date().toISOString() });
     await logEreignis({ domaene: "fahrgemeinschaft", aktion: "vorschlag_entfernt", akteur,
@@ -633,7 +685,9 @@ const _vorschlaege = {
   },
 };
 export const fgVorschlagRepository =
-  seriellesRepository(FAHRG_VORSCHLAG_KEY, _vorschlaege, { nurLesen: ["liste"] });
+  seriellesRepository(FAHRG_VORSCHLAG_KEY, _vorschlaege, { nurLesen: ["liste"],
+  wache: torWache("fahrgemeinschaft"),
+});
 
 // ------------------------------------------------------------
 //  §23b — LES FAHRGEMEINSCHAFTEN traitées : le cycle §11.
@@ -672,6 +726,15 @@ const _fahrgemeinschaften = {
     const alt = await _fahrgemeinschaften.liste();
     // Règles 9/10 : personne dans deux FG confirmées de la même journée.
     pruefeKollision(alt, fg, null);
+    // 17.09.2026 (Gate Sweep ⑦) — LE SECOND CLIC NE CONFIRME PAS DEUX FOIS.
+    // `bestaetigen` fabrique une NOUVELLE pièce à chaque appel (`id: rid()`) :
+    // deux clics sur « bestätigen » faisaient deux Fahrgemeinschaften pour le
+    // même Vorschlag, deux lignes de Verlauf et deux volées de cloches.
+    const schonBestaetigt = fg.id
+      ? alt.find((x) => x && x.quelleVorschlagId === fg.id && x.status === "Bestätigt")
+      : null;
+    if (schonBestaetigt) return schonBestaetigt;
+    await monatSperrePruefen(fg.datum, "Fahrgemeinschaft bestätigen");
     // §12 : le dossier VALIDÉ ne transporte AUCUNE adresse privée — le
     // Treffpunkt suffit à tous. Seule la source du départ (wohnort/
     // unterkunft) et le détour restent, pour la Statistik.
@@ -698,6 +761,13 @@ const _fahrgemeinschaften = {
   async ablehnen(daten, grund, akteur) {
     if (!clean(grund)) throw new Error("Grund der Ablehnung ist Pflicht.");
     const alt = await _fahrgemeinschaften.liste();
+    // 17.09.2026 (Gate Sweep ⑦) — un refus déjà posé sur le même Vorschlag ne
+    // se repose pas : le second clic rend la pièce qui existe.
+    const schonAbgelehnt = daten && daten.id
+      ? alt.find((x) => x && x.quelleVorschlagId === daten.id && x.status === "Abgelehnt")
+      : null;
+    if (schonAbgelehnt) return schonAbgelehnt;
+    await monatSperrePruefen(daten && daten.datum, "Fahrgemeinschaft ablehnen");
     const neu = { ...daten, id: rid(), status: "Abgelehnt", ablehnGrund: clean(grund),
       quelleVorschlagId: daten.id || null, abgelehntVon: akteur || null, ts: new Date().toISOString() };
     await sSet(FAHRGN_KEY, { fahrgemeinschaften: [...alt, neu] });
@@ -719,6 +789,7 @@ const _fahrgemeinschaften = {
     const alt = await _fahrgemeinschaften.liste();
     const fg = alt.find((x) => x.id === id);
     if (!fg) throw new Error("Fahrgemeinschaft nicht gefunden.");
+    await monatSperrePruefen(fg.datum, "Fahrgemeinschaft ändern");
     const neu = { ...fg, ...patch, id: fg.id };
     delete neu.fahrzeuge;
     const fehler = fgFehler(neu);
@@ -945,6 +1016,7 @@ const _fahrgemeinschaften = {
   async fahrerAusgefallen(maId, datum, { grund, akteur } = {}) {
     const tag = String(datum || "").slice(0, 10);
     if (!maId || !tag) return { fahrten: 0 };
+    await monatSperrePruefen(tag, "Fahrerausfall melden");
     const alt = await _fahrgemeinschaften.liste();
     const lebt = (fg) => fg && fg.status !== "Beendet" && fg.status !== "Abgelehnt";
     const betroffen = alt.filter((fg) => lebt(fg) && !fg.fahrerFehlt
@@ -981,6 +1053,7 @@ const _fahrgemeinschaften = {
   async fahrerZurueck(maId, datum, { akteur } = {}) {
     const tag = String(datum || "").slice(0, 10);
     if (!maId || !tag) return { fahrten: 0 };
+    await monatSperrePruefen(tag, "Fahrer zurückmelden");
     const alt = await _fahrgemeinschaften.liste();
     const betroffen = alt.filter((fg) => fg && fg.fahrerFehlt
       && fg.fahrerAusgefallenId === maId
@@ -1013,6 +1086,7 @@ const _fahrgemeinschaften = {
     const alt = await _fahrgemeinschaften.liste();
     const fg = alt.find((x) => x.id === id);
     if (!fg) throw new Error("Fahrgemeinschaft nicht gefunden.");
+    await monatSperrePruefen(fg.datum, "Status setzen");
     // revenir en « Bestätigt » rejoue les règles 9/10 — le monde a pu changer.
     if (status === "Bestätigt") pruefeKollision(alt, fg, id);
     const neu = { ...fg, status };
@@ -1049,11 +1123,25 @@ const _fahrgemeinschaften = {
     if (!fg) throw new Error("Fahrgemeinschaft nicht gefunden.");
     const wer = maId || norm2(name);
     if (!wer) throw new Error("Wer bestätigt?");
+    // 17.09.2026 (Gate Sweep ⑦) — « ich komme » deux fois n'est pas deux
+    // réponses : la seconde rend la pièce telle quelle, sans trace de plus.
+    if (fg.empfangen && fg.empfangen[wer]) return fg;
+    await monatSperrePruefen(fg.datum, "Empfang bestätigen");
     const neu = { ...fg, empfangen: { ...(fg.empfangen || {}), [wer]: new Date().toISOString() } };
     await sSet(FAHRGN_KEY, { fahrgemeinschaften: alt.map((x) => (x.id === id ? neu : x)) });
     await logEreignis({ domaene: "fahrgemeinschaft", aktion: "empfang_bestaetigt", akteur,
       ref: id, details: { wer: name || maId } });
     invalidiereAlles();
+    // 17.09.2026 (Gate Sweep ⑩) — CELUI QUI CONDUIT DOIT L'APPRENDRE. « Je
+    // sais, je viens » était écrit dans la fiche et n'atteignait personne :
+    // le conducteur partait sans savoir qui l'attend. L'id est déterministe
+    // (une cloche par personne et par Fahrt) : elle se remplace, elle ne
+    // s'empile pas.
+    if (fg.fahrer && fg.fahrer.maId && fg.fahrer.maId !== maId)
+      await melde({ id: `fg-empfang:${id}:${wer}`, an: "ma:" + fg.fahrer.maId,
+        typ: "fahrgemeinschaft_empfang", prioritaet: "info",
+        titel: "Mitfahrer bestätigt", ziel: { view: "fahrgemeinschaft" },
+        text: `${name || maId} kommt mit — ${fg.baustelle || ""} am ${fg.datum || ""}.` });
     return neu;
   },
 
@@ -1192,6 +1280,12 @@ const _fahrgemeinschaften = {
     const neu = [];
     for (const fg of alt) {
       if (fg.datum !== datum || fg.status !== "Bestätigt") { neu.push(fg); continue; }
+      // 17.09.2026 (Gate Sweep ④) — UN MOIS CLOS NE SE FAIT PLUS CORRIGER. Le
+      // contrôle ne LÈVE pas ici (il passe sur toute une journée, et une
+      // exception emporterait les autres Fahrten avec elle) : il SAUTE la
+      // pièce d'un mois payé, exactement comme les portes de ce module
+      // refusent de la toucher.
+      if (await monatGeschlossen(fg.datum)) { neu.push(fg); continue; }
       const probleme = fgAktualitaet(fg, { eintraege, fahrzeuge, sperreFn, fuehrerscheine });
       if (!probleme.length) { neu.push(fg); continue; }
       geaendert = true;
@@ -1230,7 +1324,11 @@ const _fahrgemeinschaften = {
   },
 };
 export const fahrgemeinschaftenRepository =
-  seriellesRepository(FAHRGN_KEY, _fahrgemeinschaften, { nurLesen: ["liste"] });
+  seriellesRepository(FAHRGN_KEY, _fahrgemeinschaften, { nurLesen: ["liste"],
+  wache: torWache("fahrgemeinschaft", {
+    ohneWache: ["mitarbeiterEntfernt", "stornoKaskade"],
+  }),
+});
 
 // ------------------------------------------------------------
 //  05.09.2026 · S63 — LA PORTE UNIQUE DU DOMAINE, pour les appelants du
@@ -1268,6 +1366,10 @@ const _fgRegeln = {
       throw new Error("Kraftstoffpreis darf nicht negativ sein.");
     const alt = await _fgRegeln.lesen();
     const neu = fgRegelnMitStandard({ ...alt, ...p });
+    // 17.09.2026 (Gate Sweep ⑦) — un réglage reposé à l'identique n'est pas un
+    // changement : ni écriture, ni ligne de Verlauf (« un écran qui s'ouvre dix
+    // fois ne doit pas écrire dix fois », lohnkosten#hinterlegen).
+    if (JSON.stringify(neu) === JSON.stringify(alt)) return alt;
     await sSet(FAHRG_REGELN_KEY, neu);
     await logEreignis({ domaene: "fahrgemeinschaft", aktion: "regeln_geaendert", akteur,
       vorher: JSON.stringify(alt), nachher: JSON.stringify(neu), details: { felder: Object.keys(p) } });
@@ -1276,7 +1378,9 @@ const _fgRegeln = {
   },
 };
 export const fgRegelnRepository =
-  seriellesRepository(FAHRG_REGELN_KEY, _fgRegeln, { nurLesen: ["lesen"] });
+  seriellesRepository(FAHRG_REGELN_KEY, _fgRegeln, { nurLesen: ["lesen"],
+  wache: torWache("fahrgemeinschaft"),
+});
 
 // ------------------------------------------------------------
 //  §23d — LES PROBLEME : chaque cas qui exige une décision humaine,
@@ -1332,6 +1436,7 @@ const _probleme = {
     return p;
   },
 
+  /** @rueckweg wiederOeffnen — un cas clarifié se rouvre (04.09, R6). */
   async geklaert(id, akteur, grund) {
     const alt = await _probleme.liste();
     const p = alt.find((x) => x.id === id);
@@ -1374,7 +1479,9 @@ const _probleme = {
   },
 };
 export const fgProblemRepository =
-  seriellesRepository(FAHRG_PROBLEM_KEY, _probleme, { nurLesen: ["liste"] });
+  seriellesRepository(FAHRG_PROBLEM_KEY, _probleme, { nurLesen: ["liste"],
+  wache: torWache("fahrgemeinschaft"),
+});
 
 const norm2 = (s) => String(s || "").trim().toLowerCase();
 

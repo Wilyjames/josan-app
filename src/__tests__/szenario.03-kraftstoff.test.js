@@ -147,7 +147,7 @@ describe("Szenario 3A — Kraftstoff : la journée de contrôle, seul", () => {
     expect(z[b2.beleg.id].ziele, "…et peut couvrir plusieurs chantiers").toHaveLength(2);
 
     // ⑦ détacher puis remettre ailleurs
-    await lnManagementRepository.tankbelegAufheben({ belegId: b1.beleg.id, akteur: MANAGER, baustelle: "Speyer Bf" });
+    await lnManagementRepository.tankbelegAufheben({ belegId: b1.beleg.id, akteur: MANAGER, baustelle: "Speyer Bf", grund: "Banc: Zuordnung aufgehoben" });
     z = await lnManagementRepository.tankbelegZuordnungList();
     expect(z[b1.beleg.id], "⑦ le détachement libère vraiment").toBeUndefined();
     await lnManagementRepository.tankbelegZuordnen({
@@ -212,7 +212,7 @@ describe("Szenario 3A — Kraftstoff : la journée de contrôle, seul", () => {
     const doppelt = await kraftstoffRepository.tankbelegDirektAnlegen({
       dateiId: "f-doppelt", belegBetrag: 88, note: "versehentlich doppelt", akteur: MANAGER,
     });
-    await kraftstoffRepository.tankbelegDirektLoeschen({ belegId: doppelt.beleg.id });
+    await kraftstoffRepository.tankbelegDirektLoeschen({ belegId: doppelt.beleg.id, grund: "Beleg doppelt eingereicht" });
     const S3 = MEM["state:fuelreq"];
     // 04.09 (ronde ABC) : tankbelegDirektLoeschen est une CORBEILLE (geloescht:true + Papierkorb + wiederherstellen),
     // plus un filter sec — la piece reste au magasin, marquee ; les listes (leitstand, uebersicht) la filtrent.

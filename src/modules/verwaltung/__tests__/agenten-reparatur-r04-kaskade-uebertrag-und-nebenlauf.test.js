@@ -46,7 +46,7 @@ describe("REPARE ① — le retrait ferme la file de liberation de l'Einsatzleit
     expect((await verwaltungRepository.einsatzFreigaben()).filter((f) => f.status === "offen"),
       "avant : la file porte la demande").toHaveLength(1);
 
-    const r = await verwaltungRepository.mitarbeiterEntfernt(MA, "Chefin Josan");
+    const r = await verwaltungRepository.mitarbeiterEntfernt(MA, "Chefin Josan", null, "Banc: Austritt");
     expect(r.freigaben, "le compte rendu DIT combien de demandes sont tombees").toBe(1);
 
     expect((await verwaltungRepository.einsatzFreigaben()).filter((f) => f.status === "offen"),
@@ -76,7 +76,7 @@ describe("REPARE ① — le retrait ferme la file de liberation de l'Einsatzleit
   it("n°158 — la fermeture porte son avant → apres, son motif et son humain", async () => {
     await verwaltungRepository.einsatzFreigabeAnfordern({
       antragId: "A-REP-2", maId: MA, maName: "Rep Mann", von: "2026-07-01", bis: "2026-07-02" });
-    await verwaltungRepository.mitarbeiterEntfernt(MA, "Chefin Josan");
+    await verwaltungRepository.mitarbeiterEntfernt(MA, "Chefin Josan", null, "Banc: Austritt");
     const e = (await verlaufListe("verwaltung")).filter((x) => x.aktion === "einsatz_freigabe_entfallen");
     expect(e, "une ligne, et une seule").toHaveLength(1);
     expect(e[0].vorher).toBe("offen");
@@ -94,7 +94,7 @@ describe("REPARE ① — le retrait ferme la file de liberation de l'Einsatzleit
     await verwaltungRepository.einsatzFreigabeAnfordern({
       antragId: "A-REP-4", maId: "P-REP-autre", maName: "Autre", von: "2026-07-01", bis: "2026-07-02" });
 
-    const r = await verwaltungRepository.mitarbeiterEntfernt(MA, "Chefin Josan");
+    const r = await verwaltungRepository.mitarbeiterEntfernt(MA, "Chefin Josan", null, "Banc: Austritt");
     expect(r.freigaben, "rien d'ouvert pour lui : rien a fermer").toBe(0);
     const alle = await verwaltungRepository.einsatzFreigaben();
     expect(alle.find((x) => x.antragId === "A-REP-3").status,
@@ -106,8 +106,8 @@ describe("REPARE ① — le retrait ferme la file de liberation de l'Einsatzleit
   it("le geste est idempotent : rejoue, il ne ferme rien deux fois et n'ecrit pas de seconde ligne", async () => {
     await verwaltungRepository.einsatzFreigabeAnfordern({
       antragId: "A-REP-5", maId: MA, maName: "Rep Mann", von: "2026-07-01", bis: "2026-07-02" });
-    await verwaltungRepository.mitarbeiterEntfernt(MA, "Chefin Josan");
-    const zweitens = await verwaltungRepository.mitarbeiterEntfernt(MA, "Chefin Josan");
+    await verwaltungRepository.mitarbeiterEntfernt(MA, "Chefin Josan", null, "Banc: Austritt");
+    const zweitens = await verwaltungRepository.mitarbeiterEntfernt(MA, "Chefin Josan", null, "Banc: Austritt");
     expect(zweitens.freigaben).toBe(0);
     expect((await verlaufListe("verwaltung")).filter((x) => x.aktion === "einsatz_freigabe_entfallen"))
       .toHaveLength(1);
@@ -124,7 +124,7 @@ describe("REPARE ② — la meme cascade atteint les Antraege du partant (state:
       { id: "AN-3", mitarbeiterId: "P-REP-autre", name: "Autre", typ: "urlaub", status: "genehmigt",
         von: "2026-06-01", bis: "2026-06-02" },
     ]);
-    const r = await verwaltungRepository.mitarbeiterEntfernt(MA, "Chefin Josan");
+    const r = await verwaltungRepository.mitarbeiterEntfernt(MA, "Chefin Josan", null, "Banc: Austritt");
     expect(r.antraege, "deux demandes, et le compte rendu le dit").toBe(2);
 
     const alle = await sGet(ANTRAEGE_KEY, []);
@@ -151,22 +151,22 @@ describe("REPARE ② — la meme cascade atteint les Antraege du partant (state:
       { id: "AN-H", mitarbeiterId: "P-REP-jumeau", name: "Rep Mann", typ: "urlaub", status: "genehmigt",
         von: "2026-06-01", bis: "2026-06-02" },
     ]);
-    const r = await verwaltungRepository.mitarbeiterEntfernt(MA, "Chefin Josan");
+    const r = await verwaltungRepository.mitarbeiterEntfernt(MA, "Chefin Josan", null, "Banc: Austritt");
     expect(r.antraege, "le meme NOM ne suffit pas — c'est l'id qui designe").toBe(0);
     expect((await sGet(ANTRAEGE_KEY, []))[0].deletedAt).toBeFalsy();
   });
 
   it("idempotent, et un magasin voisin illisible ne fait pas echouer le retrait", async () => {
     await sSet(ANTRAEGE_KEY, [{ id: "AN-I", mitarbeiterId: MA, typ: "urlaub", status: "genehmigt" }]);
-    await verwaltungRepository.mitarbeiterEntfernt(MA, "Chefin Josan");
-    expect((await verwaltungRepository.mitarbeiterEntfernt(MA, "Chefin Josan")).antraege).toBe(0);
+    await verwaltungRepository.mitarbeiterEntfernt(MA, "Chefin Josan", null, "Banc: Austritt");
+    expect((await verwaltungRepository.mitarbeiterEntfernt(MA, "Chefin Josan", null, "Banc: Austritt")).antraege).toBe(0);
     expect((await verlaufListe("verwaltung")).filter((x) => x.aktion === "antrag_archiviert")).toHaveLength(1);
     // Best-effort : une clef qui ne rend pas une liste ne casse pas la cascade.
     for (const k of Object.keys(MEM)) delete MEM[k];
     await sSet(ANTRAEGE_KEY, { pas: "une liste" });
     const t = await verwaltungRepository.dokumentTypSpeichern({ name: "P-REP-Typ", kategorie: "schein" });
     await verwaltungRepository.dokumentSpeichern({ mitarbeiterId: MA, typId: t.id, ablaufAm: "2027-01-01" });
-    const r = await verwaltungRepository.mitarbeiterEntfernt(MA, "Chefin Josan");
+    const r = await verwaltungRepository.mitarbeiterEntfernt(MA, "Chefin Josan", null, "Banc: Austritt");
     expect(r.archiviert, "le geste d'ICI aboutit quand meme").toBe(1);
     expect(r.antraege).toBe(0);
   });
@@ -273,7 +273,7 @@ describe("REPARE ④ — une approbation concurrente n'est plus ecrasee par le f
     expect(k.gebuchteAntraege, "le registre des Antraege decomptes SURVIT a la saisie")
       .toBeTruthy();
     // Et le storno retrouve donc son entree : les jours sont rendus juste.
-    const st = await verwaltungRepository.urlaubStornieren({ maId: MA, antragId: "A-REP-REG", akteur: "Ida" });
+    const st = await verwaltungRepository.urlaubStornieren({ maId: MA, antragId: "A-REP-REG", akteur: "Ida", grund: "Banc: geprüfte Löschung" });
     expect(st, "le storno sait combien rendre").toBeTruthy();
   });
 

@@ -368,7 +368,7 @@ describe("E · mon LN de Sakra", () => {
   });
   it("E5 · un LN déposé par erreur se retire", async () => {
     await lnRepository.einreichen({ key: `${TAG}|0|1`, fileId: "f-x", fname: "falsch.jpg", wer: ANNA.name, quelle: "ma" });
-    await lnRepository.entfernen({ key: `${TAG}|0|1` });
+    await lnRepository.entfernen({ key: `${TAG}|0|1`, grund: "Falsche Datei hochgeladen" });
     const lnState = await lnRepository.list();
     expect(lnState[`${TAG}|0|1`] && lnState[`${TAG}|0|1`].fileId).toBeFalsy();
   });
@@ -439,7 +439,7 @@ describe("F · mes Anträge (Vorschuss, Tausch, décision, suivi)", () => {
   it("F6 · un Antrag déposé par erreur se supprime", async () => {
     const vs = await sonstigeAntraegeRepository.antragStellen({
       mitarbeiterId: ANNA.id, name: ANNA.name, typ: "vorschuss", betrag: 100, grund: "Fehler" });
-    await sonstigeAntraegeRepository.antragLoeschen(vs.id);
+    await sonstigeAntraegeRepository.antragLoeschen(vs.id, "Antrag hat sich erledigt");
     const u = await sonstigeAntraegeRepository.uebersicht();
     expect(u.antraege.some((a) => a.id === vs.id)).toBe(false);
   });
@@ -522,7 +522,7 @@ describe("H · matériel, Fuhrpark, photos, annonces, documents", () => {
   it("H5 · mes photos de chantier : j'ajoute deux, j'en retire une — la bonne reste", async () => {
     await dateienRepository.fotoHinzufuegen(`${TAG}|0`, { id: "foto-1", fileId: "f1", name: "vorher.jpg", von: ANNA.name });
     await dateienRepository.fotoHinzufuegen(`${TAG}|0`, { id: "foto-2", fileId: "f2", name: "unscharf.jpg", von: ANNA.name });
-    await dateienRepository.fotoLoeschen(`${TAG}|0`, "foto-2");
+    await dateienRepository.fotoLoeschen(`${TAG}|0`, "foto-2", "", "", "Doppelt hochgeladen");
     const fotos = await dateienRepository.fotosList();
     expect(fotos[`${TAG}|0`]).toHaveLength(1);
     expect(fotos[`${TAG}|0`][0].id).toBe("foto-1");

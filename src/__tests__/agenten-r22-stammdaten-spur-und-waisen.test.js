@@ -93,7 +93,7 @@ describe("R22 · garde-fou du banc — on lit bien les trois gestes de l'écran"
 //
 //  App.jsx l. 8551-8558, corps de `del` :
 //      setStammdaten(mitarbeiterEntfernen(sd,i));
-//      if(m&&m.id)verwaltungRepository.mitarbeiterEntfernt(m.id,verlaufAkteur())…
+//      if(m&&m.id)verwaltungRepository.mitarbeiterEntfernt(m.id,verlaufAkteur(), null, "Banc: Austritt")…
 //
 //  La seule trace produite vient de `verwaltungRepository.mitarbeiterEntfernt`
 //  (verwaltung/repository.js l. 321-338) et elle parle de DOCUMENTS

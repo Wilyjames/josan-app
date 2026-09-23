@@ -165,7 +165,7 @@ describe("n°250 UNIT — la photo entre dans le dossier et en ressort", () => {
   it("④ le retrait ne prend QUE la photo visée, et laisse le dossier debout", async () => {
     await dateienRepository.fotoHinzufuegen(KEY, { id: "foto-a", fileId: "f1", name: "vorher.jpg" });
     await dateienRepository.fotoHinzufuegen(KEY, { id: "foto-b", fileId: "f2", name: "unscharf.jpg" });
-    await dateienRepository.fotoLoeschen(KEY, "foto-b");
+    await dateienRepository.fotoLoeschen(KEY, "foto-b", "", "", "Unscharf");
     const liste = (await dateienRepository.fotosList())[KEY];
     expect(liste).toHaveLength(1);
     expect(liste[0].id).toBe("foto-a");
@@ -175,7 +175,7 @@ describe("n°250 UNIT — la photo entre dans le dossier et en ressort", () => {
     const autre = `${WEEK_TAG}|1`;
     await dateienRepository.fotoHinzufuegen(KEY, { id: "hier", fileId: "f1", name: "hier.jpg" });
     await dateienRepository.fotoHinzufuegen(autre, { id: "dort", fileId: "f2", name: "dort.jpg" });
-    await dateienRepository.fotoLoeschen(KEY, "hier");
+    await dateienRepository.fotoLoeschen(KEY, "hier", "", "", "Falsches Foto");
     const S = await dateienRepository.fotosList();
     expect(S[KEY]).toHaveLength(0);
     expect(S[autre]).toHaveLength(1);
@@ -237,7 +237,7 @@ describe("n°250 KETTE aval — le Datencenter et le reproche du §12.2", () => 
     expect(pruefung([...(await datencenterDokumente()), { bezug: BAUSTELLE, kategorie: "ln" }])
       .offen.map((z) => z.typ)).not.toContain("foto");
 
-    await dateienRepository.fotoLoeschen(KEY, "p-n250");
+    await dateienRepository.fotoLoeschen(KEY, "p-n250", "", "", "Falsches Foto");
 
     const zurueck = pruefung([...(await datencenterDokumente()), { bezug: BAUSTELLE, kategorie: "ln" }]);
     expect(zurueck.offen.map((z) => z.typ)).toContain("foto");

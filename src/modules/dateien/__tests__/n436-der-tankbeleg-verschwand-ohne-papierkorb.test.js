@@ -68,11 +68,11 @@ describe("n°436 · le 🗑 du Postfach conduit le Tankbeleg au Papierkorb", () 
     const beleg = await deponieren();
 
     // L'ordre de `delTankbeleg` depuis le n°436 : Papierkorb, Datei, Zuordnung.
-    await kraftstoffRepository.tankbelegDirektLoeschen({ belegId: beleg.id, akteur: AKTEUR });
+    await kraftstoffRepository.tankbelegDirektLoeschen({ belegId: beleg.id, akteur: AKTEUR, grund: "Banc: Beleg doppelt eingereicht" });
     await lnManagementRepository.tankbelegDateiLoeschen({
-      belegId: beleg.id, dateiId: "f-tank-1", akteur: AKTEUR });
+      belegId: beleg.id, dateiId: "f-tank-1", akteur: AKTEUR, grund: "Banc: Datei ersetzt" });
     await lnManagementRepository.tankbelegAufheben({
-      belegId: beleg.id, akteur: AKTEUR, baustelle: KASTEN.title });
+      belegId: beleg.id, akteur: AKTEUR, baustelle: KASTEN.title, grund: "Banc: Zuordnung aufgehoben" });
 
     const b = await beleg1(beleg.id);
     expect(b.geloescht).toBe(true);            // ② la pièce est au Papierkorb
@@ -86,7 +86,7 @@ describe("n°436 · le 🗑 du Postfach conduit le Tankbeleg au Papierkorb", () 
 
   it("le dossier de la Baustelle ne la liste plus, même avant la coupure du fil", async () => {
     const beleg = await deponieren();
-    await kraftstoffRepository.tankbelegDirektLoeschen({ belegId: beleg.id, akteur: AKTEUR });
+    await kraftstoffRepository.tankbelegDirektLoeschen({ belegId: beleg.id, akteur: AKTEUR, grund: "Banc: Beleg doppelt eingereicht" });
     // La Zuordnung tient ENCORE : c'est la corbeille, pas le fil, qui décide.
     const z = await lnManagementRepository.tankbelegZuordnungList();
     expect(Object.keys(z)).toEqual([beleg.id]);
@@ -97,7 +97,7 @@ describe("n°436 · le 🗑 du Postfach conduit le Tankbeleg au Papierkorb", () 
   it("un échec après la corbeille ne fabrique plus d'orphelin", async () => {
     const beleg = await deponieren();
     // On s'arrête après le premier maillon, comme si les suivants tombaient.
-    await kraftstoffRepository.tankbelegDirektLoeschen({ belegId: beleg.id, akteur: AKTEUR });
+    await kraftstoffRepository.tankbelegDirektLoeschen({ belegId: beleg.id, akteur: AKTEUR, grund: "Banc: Beleg doppelt eingereicht" });
     // La pièce a une porte de retour : elle n'est nulle part perdue.
     expect((await kraftstoffRepository.tankbelegPapierkorb()).map((x) => x.id)).toEqual([beleg.id]);
     const zurueck = await kraftstoffRepository.tankbelegWiederherstellen({
@@ -115,8 +115,8 @@ describe("n°436 · une clé, une file — la porte du LN n'écrase plus le Kraf
     const beleg = await deponieren();
     await Promise.all([
       lnManagementRepository.tankbelegDateiLoeschen({
-        belegId: beleg.id, dateiId: "f-tank-1", akteur: AKTEUR }),
-      kraftstoffRepository.tankbelegDirektLoeschen({ belegId: beleg.id, akteur: AKTEUR }),
+        belegId: beleg.id, dateiId: "f-tank-1", akteur: AKTEUR, grund: "Banc: Datei ersetzt" }),
+      kraftstoffRepository.tankbelegDirektLoeschen({ belegId: beleg.id, akteur: AKTEUR, grund: "Banc: Beleg doppelt eingereicht" }),
     ]);
     const b = await beleg1(beleg.id);
     expect(b.geloescht).toBe(true);
@@ -127,7 +127,7 @@ describe("n°436 · une clé, une file — la porte du LN n'écrase plus le Kraf
   it("un Beleg déposé pendant un retrait en vol n'est plus englouti", async () => {
     const premier = await deponieren("f-tank-1");
     const enVol = lnManagementRepository.tankbelegDateiLoeschen({
-      belegId: premier.id, dateiId: "f-tank-1", akteur: AKTEUR });
+      belegId: premier.id, dateiId: "f-tank-1", akteur: AKTEUR, grund: "Banc: Datei ersetzt" });
     const zweiter = kraftstoffRepository.tankbelegDirektAnlegen({
       dateiId: "f-tank-2", belegBetrag: 12, akteur: AKTEUR });
     await Promise.all([enVol, zweiter]);
@@ -140,7 +140,7 @@ describe("n°436 · une clé, une file — la porte du LN n'écrase plus le Kraf
     // Un magasin abîmé (belege absent) : la porte ne prétend rien avoir fait.
     MEM["state:fuelreq"] = { ...S, belege: "kaputt" };
     await lnManagementRepository.tankbelegDateiLoeschen({
-      belegId: beleg.id, dateiId: "f-tank-1", akteur: AKTEUR });
+      belegId: beleg.id, dateiId: "f-tank-1", akteur: AKTEUR, grund: "Banc: Datei ersetzt" });
     expect(MEM["state:fuelreq"].belege).toBe("kaputt");
   });
 });
@@ -151,9 +151,9 @@ describe("n°436 · une clé, une file — la porte du LN n'écrase plus le Kraf
 describe("n°436 · la pièce jointe n'est plus détruite", () => {
   it("le fichier est détaché, gardé, et raccroché au retour de la corbeille", async () => {
     const beleg = await deponieren();
-    await kraftstoffRepository.tankbelegDirektLoeschen({ belegId: beleg.id, akteur: AKTEUR });
+    await kraftstoffRepository.tankbelegDirektLoeschen({ belegId: beleg.id, akteur: AKTEUR, grund: "Banc: Beleg doppelt eingereicht" });
     await lnManagementRepository.tankbelegDateiLoeschen({
-      belegId: beleg.id, dateiId: "f-tank-1", akteur: AKTEUR });
+      belegId: beleg.id, dateiId: "f-tank-1", akteur: AKTEUR, grund: "Banc: Datei ersetzt" });
 
     const b = await beleg1(beleg.id);
     expect(b.dateiId).toBeNull();

@@ -23,7 +23,7 @@ export const todoRepository = {
   async todoStatus(a) { return koordinationRepository.todoStatus(a); },
   async todoOrganisation(a) { return koordinationRepository.todoOrganisation(a); },
   async todoNachricht(a) { return koordinationRepository.todoNachricht(a); },
-  async todoLoeschen(id) { return koordinationRepository.todoLoeschen(id); },
+  async todoLoeschen(id, grund) { return koordinationRepository.todoLoeschen(id, grund); },
 
   /** Übernimmt un Vorschlag auto (draft) dans le store — idempotent : si un
    *  todo porte déjà la même vorschlagKey (ou refTabelle+refId), no-op. */

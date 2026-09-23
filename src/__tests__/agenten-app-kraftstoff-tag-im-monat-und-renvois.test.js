@@ -148,7 +148,9 @@ describe("renvoi (c) · state:qualis est relu apres le retrait d'un Mitarbeiter"
     // marque (motif : material/repository.js, `mitarbeiterEntfernt`). On
     // continue de vérifier que l'appel part avec l'id ET l'auteur, et qu'il
     // enchaîne la relecture de `state:qualis` ci-dessous.
-    expect(APP).toContain("if(m&&m.id)verwaltungRepository.mitarbeiterEntfernt(m.id,verlaufAkteur(),(m&&m.name)||null)");
+    // 17.09.2026 (Gate Sweep ⑤) — la cascade de l'Austritt porte son motif,
+    // "Austritt" : l'appel de l'App est relu tel qu'il est écrit.
+    expect(APP).toContain('if(m&&m.id)verwaltungRepository.mitarbeiterEntfernt(m.id,verlaufAkteur(),(m&&m.name)||null,"Austritt")');
     expect(APP).toContain('.then(()=>sGet("state:qualis",[]))');
     expect(APP).toContain(".then((frisch)=>{if(Array.isArray(frisch)&&setQualis)setQualis(frisch);})");
     // Le `catch` reste : une lecture qui echoue ne doit pas casser l'ecran.

@@ -11,7 +11,7 @@
 //    · ziele         — Tages-/Wochenziele (« erreicht ? ») + anlegen
 //    · ueberwachung  — Überwachung der zugewiesenen Aufgaben (Organisation)
 // ============================================================
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { isoDay, dateLabel } from "../../../lib/dates.js";
 import { clean, euro, prozent } from "../../../lib/format.js";
@@ -723,7 +723,7 @@ export function AufgabeZeile({ t, ko, toast, akteur }) {
             delegant est annonce, et l erreur d un second clic se dit au lieu de
             remonter nue. */}
         <button className="linkbtn" onClick={async () => {
-          try { await aufgabeLoeschenMitFrage(t, () => ko.todoLoeschen(t.id)); }
+          try { await aufgabeLoeschenMitFrage(t, (grund) => ko.todoLoeschen(t.id, grund)); }
           catch (err) { toast && toast(tt(err.message), "err"); } }}>🗑</button>
       </div>
       {msgOpen &&
@@ -801,8 +801,19 @@ export function AlleAufgaben({ ko, toast, akteur, startRolle = "" }) {
     ? todosSortiert(gefiltert.filter((t) => t.deadline && isoDay(new Date(t.deadline)) === selIso))
     : []), [gefiltert, selIso]);
   const tz = todoZusammenfassung(ko.todos);
+  // 23.09.2026 (Gate Sweep ⑦) — LA CLEF DE CET ENVOI. Frappée au premier
+  // clic, gardée tant que l'envoi n'a pas réussi : un double clic repart
+  // avec la MÊME clef et la porte rend la pièce déjà née ; après un succès
+  // elle retombe, et le prochain formulaire est une pièce neuve.
+  const rufRef = useRef(null);
+  const ruf = () => (rufRef.current = rufRef.current
+    || ("r-" + Math.random().toString(36).slice(2, 12) + "-" + Date.now().toString(36)));
   const save = async (t) => {
-    try { await ko.todoSpeichern(t); toast && toast("✓ " + tt("Aufgabe zugewiesen")); }
+    try {
+      await ko.todoSpeichern(t && t.id ? t : { ...t, clientRequestId: ruf() });
+      rufRef.current = null;
+      toast && toast("✓ " + tt("Aufgabe zugewiesen"));
+    }
     catch (e) { toast && toast(tt(e.message), "err"); throw e; }
   };
   return (
@@ -1065,14 +1076,18 @@ export function ZielBlock({ titel, ziele, p, setStatus, loeschen, abschliessen, 
                       fichier l.510 — même geste, même question. */}
                   <button className="linkbtn" title={tt("Löschen")}
                     onClick={async () => {
-                      if (!await frage({
+                      // 23.09.2026 (Gate Sweep ⑤) — et le MOTIF, que la porte
+                      // exige : ce qui était visé part, la raison reste.
+                      const a = await frage({
                         titel: tt("Ziel löschen?"),
                         text: z.titel || "",
                         details: tt("Das Ziel wird endgültig entfernt — auch das, was daran schon erreicht war."),
                         gefahr: true,
                         okLabel: tt("OK, löschen"),
-                      })) return;
-                      loeschen(z.id);
+                        eingabe: { label: tt("Grund der Löschung (Pflicht)"), pflicht: true },
+                      });
+                      if (!a || !a.ok) return;
+                      loeschen(z.id, a.text);
                     }}>🗑</button>
                 </div>
               </div>
