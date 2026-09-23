@@ -198,6 +198,9 @@ describe("A1 · la matrice complete : quatorze profils fois quatre verbes", () =
       koordination: ["todos"], ziele: ["ziele"],
       notation: ["notation"], projekte: ["projekte"], verlauf: ["verlauf"],
       verwaltung: ["dokumente"],
+      // 23.09.2026, bloc BE : proposer / corriger sa proposition ; seul ecran,
+      // le Wirtschafts-Cockpit monte sous « rentab ».
+      entscheidung_vorschlag: ["rentab"],
     };
     expect(Object.keys(TUER).sort()).toEqual(BEREICHE.slice().sort());
     for (const b of BEREICHE) {
@@ -411,7 +414,8 @@ describe("A15 · les charnieres du Wortlaut : 52, 139, 161, 162, 83", () => {
     // Nachrichten, Sakra-Kanal, Koordination, Ziele, Notation, Projekte,
     // Verlauf, Verwaltung, Meldungen, Lesequittungen — entrent dans le
     // tableau ou on les compte, pas parce qu un droit a ete donne.
-    expect(BEREICHE.length).toBe(35);
+    // 23.09.2026 : trente-six, + `entscheidung_vorschlag` (bloc BE, proposer n est pas trancher).
+    expect(BEREICHE.length).toBe(36);
     expect(BEREICHE).toContain("anschlaege");
     expect(BEREICHE).toContain("berichte_lesen");
     for (const b of ["plan", "material", "fuhrpark"]) expect(BEREICHE).toContain(b);   // les trois d hier
@@ -475,9 +479,9 @@ describe("A15 · les charnieres du Wortlaut : 52, 139, 161, 162, 83", () => {
     // documentation »). L Administrator ecrit toujours partout ; ce qui cesse
     // d etre vrai, c est que lui seul ecrive partout SUR CE DOMAINE — et c est
     // l ordre qui le veut. Ce que chacun documente reste borne par le catalogue.
-    expect(audit.find((a) => a.profil === "master").schreibt).toBe(35);
+    expect(audit.find((a) => a.profil === "master").schreibt).toBe(36);
     // Les deux qui ecrivent PARTOUT sont donc a 23, et ce sont toujours les memes deux.
-    expect(audit.filter((a) => a.schreibt === 35).map((a) => a.profil)).toEqual(["master", "chefin"]);
+    expect(audit.filter((a) => a.schreibt === 36).map((a) => a.profil)).toEqual(["master", "chefin"]);
     // …et personne d autre ne s en approche : le troisieme au classement reste
     // loin derriere,  ne lui ayant valu qu UN domaine de plus.
     expect(Math.max(...audit.filter((a) => !istAdmin(a.profil)).map((a) => a.schreibt))).toBeLessThan(23);

@@ -874,6 +874,35 @@ export const SCHREIB_BEREICHE = {
   kosten: { label: "Kosten-Zuordnung", standard: ["master", "chefin", "statistiker"] },
   entscheidung: { label: "Entscheidungen umsetzen", standard: ["master", "chefin", "teamleiter"] },
   // ------------------------------------------------------------
+  //  23.09.2026 · BLOC BE, OBJECTIF 100 % — PROPOSER N EST PAS TRANCHER. LE
+  //  STATISTIKER RECOIT LA PROPOSITION, PAS LA DECISION.
+  //
+  //  CE QUI ETAIT MESURE. Le document d Abbildung du 05.09 donne au
+  //  Statistiker deux gestes du Wirtschafts-Cockpit. Fiche « statistiker-
+  //  entscheidung-vorschlagen » : « proposer ne demande PAS le domaine
+  //  entscheidung, seul le faire avancer le demande ». Fiche « statistiker-
+  //  entscheidung-korrigieren » : « une faute de frappe dans une proposition
+  //  qu il vient de faire ». Et sa fiche de profil : « Faire avancer une
+  //  Entscheidung (statut, Ablehnen, Wirkung erfassen) […] Il peut seulement
+  //  PROPOSER. » Le Gate Sweep du 23.09 (1f0173cb) a pose
+  //  torWache("entscheidung") sur TOUT entscheidungRepository : proposer et
+  //  corriger demandaient donc le droit de trancher. Le bloc BE l a mesure a
+  //  l ecran (korrigieren BLOCKED), et la proposition, verte le 17.09,
+  //  tombait au tour suivant.
+  //
+  //  CE QU IL GAGNE, NOMME : vorschlagen et korrigieren (le second borne par
+  //  la porte au seul statut « Vorgeschlagen »). CE QU IL NE GAGNE PAS :
+  //  statusSetzen, wirkungErfassen et la commande entscheidungUmsetzen restent
+  //  sous « entscheidung », ou il n est pas. Les trois qui tranchent proposent
+  //  aussi, comme avant : personne ne perd rien. Le Projektmanager voit
+  //  l ecran (vue « rentab ») mais sa fiche « pm-rentabilitaet » le dit en
+  //  lecture seule : il n entre pas, la Geschaeftsfuehrung peut l ajouter
+  //  d un clic. unentziehbar protege master + chefin + teamleiter (Q9).
+  //  Decision de droit : elle appartient a Wilfrid, elle lui est dite.
+  // ------------------------------------------------------------
+  entscheidung_vorschlag: { label: "Entscheidungen vorschlagen & berichtigen",
+    standard: ["master", "chefin", "teamleiter", "statistiker"] },
+  // ------------------------------------------------------------
   //  04.09.2026, ronde ABC — DECISION C5, TRANCHEE SUR RECOMMANDATION DE LA
   //  SESSION : LES DEUX DERNIERES PORTES D'ARGENT DE LA PAIE ENTRENT DANS LA
   //  MATRICE.

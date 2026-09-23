@@ -230,7 +230,13 @@ export const entscheidungRepository =
   seriellesRepository(ENTSCHEIDUNG_KEY, _entscheidungen, { nurLesen: ["liste"],
   // 17.09.2026 — domaine `entscheidung` : « Entscheidungen umsetzen »,
   // celui que le Wirtschafts-Cockpit demande deja.
-  wache: torWache("entscheidung"),
+  // 23.09.2026 (bloc BE, fiches statistiker-entscheidung-vorschlagen et
+  // -korrigieren) : proposer et corriger SA proposition ont leur domaine
+  // (« entscheidung_vorschlag », roles.js) ; trancher (statusSetzen) et
+  // mesurer (wirkungErfassen) restent sous « entscheidung ».
+  wache: torWache("entscheidung", {
+    je: { vorschlagen: "entscheidung_vorschlag", korrigieren: "entscheidung_vorschlag" },
+  }),
 });
 
 // ------------------------------------------------------------

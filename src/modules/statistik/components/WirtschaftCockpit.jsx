@@ -58,7 +58,9 @@ export function kraftstoffModusWort(info) {
 }
 
 export default function WirtschaftCockpit({ ctx }) {
-  const { rentab, toast, drole } = ctx;   // drole : le profil, pour les droits (§14.2)
+  // 23.09.2026 : la surcharge des Stammdaten descend aussi, sinon l ecran juge
+  // sur le standard pendant que la porte (torWache) juge sur la surcharge.
+  const { rentab, toast, drole, schreibRechte = null } = ctx;   // drole : le profil, pour les droits (§14.2)
   const { geld, res } = rentab;
   const akteur = drole || "Statistiker";
   const [offenRow, setOffenRow] = useState(null);     // baustelle dépliée
@@ -403,6 +405,7 @@ export default function WirtschaftCockpit({ ctx }) {
         if (!r) return null;
         return <BaustellenDetail key={r.baustelle} row={r} alle={pilot.rows}
           entscheidungen={entscheidungen} regeln={regeln} toast={toast} akteur={akteur} drole={drole}
+          schreibRechte={schreibRechte}
           unbestaetigt={unbestBy[schluessel(r.baustelle)] || 0}
           stunden={stundenBy[schluessel(r.baustelle)] || 0} />;
       })()}
@@ -464,7 +467,7 @@ export default function WirtschaftCockpit({ ctx }) {
 // §14.2 — `drole` descend jusqu ici : le droit de faire avancer une
 // decision se lit dans la matrice, il ne se devine pas du libelle d acteur.
 function BaustellenDetail({ row, alle, entscheidungen, regeln, toast, akteur, drole,
-  unbestaetigt = 0, stunden = 0 }) {
+  unbestaetigt = 0, stunden = 0, schreibRechte = null }) {
   const [neuForm, setNeuForm] = useState(null);
   const [massnahmen, setMassnahmen] = useState([]);
   const [simForm, setSimForm] = useState({ label: "", betrag: "", art: "kosten" });
@@ -504,7 +507,10 @@ function BaustellenDetail({ row, alle, entscheidungen, regeln, toast, akteur, dr
 
   // §14.2 — le droit de bouger une décision vient de la matrice, jamais d'une
   // liste recopiée dans un JSX (roles.js:756, domaine « entscheidung »).
-  const darfEntscheiden = darfSchreiben("entscheidung", drole);
+  const darfEntscheiden = darfSchreiben("entscheidung", drole, schreibRechte);
+  // 23.09.2026 : proposer et corriger SA proposition ont leur domaine
+  // (roles.js, « entscheidung_vorschlag ») ; trancher reste « entscheidung ».
+  const darfVorschlagen = darfSchreiben("entscheidung_vorschlag", drole, schreibRechte);
   const vorschlagen = async () => {
     try {
       await entscheidungRepository.vorschlagen({ ...neuForm, baustelle: row.baustelle }, akteur);
@@ -688,10 +694,12 @@ function BaustellenDetail({ row, alle, entscheidungen, regeln, toast, akteur, dr
         <div className="sec-h"><span className="sec-n">✅</span>
           <span className="sec-t">{tt("ENTSCHEIDUNGSCENTER")} ({meine.length})</span>
           <span className="grow" />
-          <button className="btn-ghost sm no-print" onClick={() => setNeuForm({ problem: "", massnahme: "",
+          {/* 23.09.2026 : le bouton suit le domaine « entscheidung_vorschlag »,
+              le meme que la porte (`je: { vorschlagen }` dans entscheidungen.js). */}
+          {darfVorschlagen && <button className="btn-ghost sm no-print" onClick={() => setNeuForm({ problem: "", massnahme: "",
             verantwortlich: "", bereich: "lohn", kostenAktuell: "", potenzialKosten: "",
             potenzialErloes: "", frist: "", vertrauen: "mittel" })}>
-            + {tt("Entscheidung vorschlagen")}</button>
+            + {tt("Entscheidung vorschlagen")}</button>}
         </div>
         <div className="sec-b">
           {meine.map((e) => (
@@ -728,7 +736,10 @@ function BaustellenDetail({ row, alle, entscheidungen, regeln, toast, akteur, dr
                   chacun avec son motif obligatoire, et ils ne s'affichent que
                   pour le profil qui a le droit (`darfSchreiben("entscheidung")`
                   — le Statistiker VOYAIT ces boutons sans en avoir le droit). */}
-              {darfEntscheiden && <div className="uk-akt no-print">
+              {/* 23.09.2026 : le bloc s ouvre a qui peut TRANCHER ou CORRIGER sa
+                  proposition ; chaque bouton garde son propre droit. */}
+              {(darfEntscheiden || darfVorschlagen) && <div className="uk-akt no-print">
+                {darfEntscheiden && <>
                 {["In Prüfung", "Entschieden", "In Umsetzung", "Umgesetzt"].includes(nextStatus(e.status)) &&
                   <button className="btn-ghost sm" onClick={() => statusWechsel(e, nextStatus(e.status))}>
                     → {tt(nextStatus(e.status))}</button>}
@@ -743,7 +754,8 @@ function BaustellenDetail({ row, alle, entscheidungen, regeln, toast, akteur, dr
                 {["Wirkung bestätigt", "Ohne Wirkung"].includes(e.status) &&
                   <button className="btn-ghost sm" onClick={() => wirkung(e, true)}>
                     ✏ {tt("Messung korrigieren")}</button>}
-                {e.status === "Vorgeschlagen" &&
+                </>}
+                {darfVorschlagen && e.status === "Vorgeschlagen" &&
                   <button className="btn-ghost sm" onClick={() => setKorrForm({ id: e.id,
                     problem: e.problem, massnahme: e.massnahme,
                     verantwortlich: e.verantwortlich, frist: e.frist || "" })}>

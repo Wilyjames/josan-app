@@ -4,12 +4,13 @@
 //  Wirkung MESURÉE (prévu contre obtenu). Les seuils §H se règlent
 //  dans l'app et se valident à l'entrée.
 // ============================================================
-import { describe, it, expect, beforeEach } from "vitest";
+import { describe, it, expect, beforeEach, afterEach } from "vitest";
 import { MEM, setDemo, sGet, setGlobalDemo } from "../../../lib/storage.js";
 import { entscheidungRepository, wirtschaftRegelnRepository,
   ENTSCHEIDUNG_KEY, WIRTSCHAFT_REGELN_KEY } from "../entscheidungen.js";
 import { notificationsRepository, _resetDemo } from "../../notifications/repository.js";
-import { verlaufListe } from "../../../lib/verlauf.js";
+import { verlaufListe, setVerlaufAkteur } from "../../../lib/verlauf.js";
+import { setSchreibRechteAktuell } from "../../../lib/roles.js";
 import { BACKUP_KEYS } from "../../../lib/backup.js";
 
 beforeEach(() => {
@@ -128,5 +129,28 @@ describe("revue 07.08 — les gardes resserrées", () => {
     await wirtschaftRegelnRepository.setzen({ margeGruen: 20 }, "C");
     await expect(wirtschaftRegelnRepository.setzen({ margeOrange: 25 }, "C"))
       .rejects.toThrow(/unter der Grün-Schwelle/);
+  });
+});
+
+// ------------------------------------------------------------
+//  23.09.2026 · LA PORTE : LE STATISTIKER PROPOSE ET CORRIGE, IL NE TRANCHE
+//  PAS. `torWache("entscheidung", { je: { vorschlagen, korrigieren } })` :
+//  les deux gestes de ses fiches passent par « entscheidung_vorschlag »,
+//  statusSetzen et wirkungErfassen restent sous « entscheidung ».
+// ------------------------------------------------------------
+describe("23.09 · la porte : le Statistiker propose et corrige, il ne tranche pas", () => {
+  afterEach(() => { setVerlaufAkteur(null); setSchreibRechteAktuell(null); });
+  it("vorschlagen et korrigieren passent ; statusSetzen et wirkungErfassen refuses", async () => {
+    setVerlaufAkteur({ name: "Statistiker", drole: "statistiker" });
+    const e = await entscheidungRepository.vorschlagen(VORSCHLAG(), "Statistiker");
+    const k = await entscheidungRepository.korrigieren({ id: e.id,
+      felder: { massnahme: "Unterkunft wechseln" }, grund: "Tippfehler", akteur: "Statistiker" });
+    expect(k.massnahme).toBe("Unterkunft wechseln");
+    await expect(entscheidungRepository.statusSetzen(e.id, "In Prüfung", "Statistiker")).rejects.toThrow(/Keine Berechtigung/);
+    await expect(entscheidungRepository.wirkungErfassen(e.id, 100, "Statistiker")).rejects.toThrow(/Keine Berechtigung/);
+  });
+  it("le Projektmanager ne propose pas", async () => {
+    setVerlaufAkteur({ name: "PM", drole: "projektmanager" });
+    await expect(entscheidungRepository.vorschlagen(VORSCHLAG(), "PM")).rejects.toThrow(/Keine Berechtigung/);
   });
 });

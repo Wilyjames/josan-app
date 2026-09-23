@@ -207,3 +207,36 @@ describe("③ « stamm » pour le Teamleiter — le droit existait, l'écran ét
     }
   });
 });
+
+// ============================================================
+//  23.09.2026 · BLOC BE, OBJECTIF 100 % — PROPOSER N EST PAS TRANCHER.
+//  Le Statistiker recoit « entscheidung_vorschlag » (fiches statistiker-
+//  entscheidung-vorschlagen / -korrigieren de l Abbildung du 05.09) ;
+//  « entscheidung » ne bouge pas d un profil : sa fiche de profil lui refuse
+//  de faire avancer une decision. Le Gate Sweep 1f0173cb avait pose la porte
+//  « entscheidung » sur vorschlagen aussi : la proposition, verte le 17.09,
+//  tombait au tour suivant. Decision de droit, dite a Wilfrid.
+// ============================================================
+describe("④ « entscheidung_vorschlag » : le Statistiker propose et corrige, il ne tranche pas", () => {
+  it("le domaine existe, avec EXACTEMENT les trois qui tranchent plus le Statistiker", () => {
+    expect(SCHREIB_BEREICHE.entscheidung_vorschlag).toBeTruthy();
+    expect(schreibRollen("entscheidung_vorschlag")).toEqual(["master", "chefin", "teamleiter", "statistiker"]);
+  });
+  it("« entscheidung » reste a ceux qui tranchent", () => {
+    expect(schreibRollen("entscheidung")).toEqual(["master", "chefin", "teamleiter"]);
+    expect(darfSchreiben("entscheidung", "statistiker")).toBe(false);
+  });
+  it("personne d autre ne gagne la proposition, le Projektmanager compris", () => {
+    const mit = ["master", "chefin", "teamleiter", "statistiker"];
+    for (const r of PROFILE.filter((p) => !mit.includes(p)))
+      expect(darfSchreiben("entscheidung_vorschlag", r), r).toBe(false);
+  });
+  it("master, chefin, teamleiter indecochables (Q9) ; le Statistiker se retire d un clic", () => {
+    expect(unentziehbar("entscheidung_vorschlag").sort()).toEqual(["chefin", "master", "teamleiter"]);
+    expect(schreibRechteFehler("entscheidung_vorschlag", ["master", "chefin", "teamleiter"])).toBeNull();
+  });
+  it("chaque porteur voit l ecran ou il ecrit (« rentab »)", () => {
+    for (const r of SCHREIB_BEREICHE.entscheidung_vorschlag.standard)
+      expect(ansichtenVon(r), r).toContain("rentab");
+  });
+});
