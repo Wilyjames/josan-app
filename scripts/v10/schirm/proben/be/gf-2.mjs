@@ -1415,6 +1415,12 @@ export const GESTE = {
   //     FAIL et les timeouts : une sonde qui pose un malus sur un homme reel ne
   //     rend jamais la main sans l avoir retire. Quand elle echoue malgre tout,
   //     le rapport NOMME le point reste, en toutes lettres, dans `rueckstand`.
+  //
+  //  24.09.2026 — CE CORPS EST DEVENU LE « KERN » (`noteKorrekturKern`). En
+  //  fin de fichier, `GESTE["chefin-note-korrektur"]` est reassigne a une
+  //  enveloppe : quand NOTEN-ÜBERSICHT ne porte aucune carte « ✎ », elle ouvre
+  //  la porte par la Schuldfrage du lot, fait jouer ce corps sur la carte ainsi
+  //  nee, puis la referme sur tous les chemins. Ce corps n est pas modifie.
   // ------------------------------------------------------------
   "chefin-note-korrektur": async (page, o, g) => {
     const grund = "BE-Lauf 07.10 — Punkt versehentlich gesetzt, wird zurückgenommen.";
@@ -3182,4 +3188,259 @@ export const GESTE = {
       },
     };
   },
+};
+
+// ============================================================
+//  24.09.2026 — « ✎ BEARBEITEN » N EXISTE QUE SUR UN HOMME DEJA NOTE : LA
+//  PORTE S OUVRE PAR LA SCHULDFRAGE DU LOT, ET SE REFERME SUR TOUS LES
+//  CHEMINS (chefin-note-korrektur).
+//
+//  CE QUE LE TOUR 4 A MESURE (23.09, 21:00). NOTEN-ÜBERSICHT est vide
+//  (« Noch keine Bewertungen. », seize hommes sous `.ma-ohne-note`) : aucune
+//  carte, donc aucun « ✎ Bearbeiten » — NotenPosten ne se rend que pour un
+//  homme qui porte deja un evenement de note. Le geste refusait, a raison
+//  (⑭), de semer un PREMIER point sans avoir vu sa porte de retour.
+//
+//  LA PORTE QUI EXISTE DEJA. chefin-schuldfrage (PASS le 23.09) laisse dans
+//  STELLUNGNAHMEN l affaire du lot « BE-GF2 · Schuldfrage », question
+//  ouverte, sans malus, M01 nomme. « ⚠ Verschulden festgestellt » y pose UN
+//  evenement de note (verursacherEreignis, source « stellungnahme ») : la
+//  carte de M01 parait dans NOTEN-ÜBERSICHT avec « ✎ Bearbeiten » pour ce
+//  profil (darfNoteKorrigieren : master, chefin, teamleiter, einsatzleiter).
+//  « ↺ Entscheidung zurücknehmen » le retire (schuldEntscheiden « offen »
+//  filtre le malus de CETTE affaire, et de nul autre). La porte de retour de
+//  cette porte-la est constatee AVANT de poser : « ⚖ Schuldfrage
+//  entscheiden » et « ↺ Entscheidung zurücknehmen » vivent dans le meme
+//  composant (SchuldZeile), sans garde de role — le meme argument que
+//  chefin-schuldfrage, qui a ete PASS dessus.
+//
+//  LA FICHE SE JOUE ALORS TELLE QUE LE GESTE LA JOUAIT DEJA sur une carte
+//  notee : un point objectif pose par les boutons de la carte, puis repris
+//  par « ✎ Bearbeiten › motif › ↺ Zurücknehmen » (bewertungLoeschen). La
+//  Schuldfrage n ouvre que la porte : le point repris est celui de la
+//  recette, jamais le malus de l affaire.
+//
+//  PUIS LA PORTE SE REFERME, QUEL QUE SOIT LE VERDICT DE LA FICHE, exception
+//  comprise : « ↺ Entscheidung zurücknehmen » avec son motif, relu (pastille
+//  orange, aucun jeton negatif), puis la carte de l homme relue ABSENTE de
+//  NOTEN-ÜBERSICHT (il ne portait rien avant). Un PASS exige la fiche ET la
+//  fermeture ; une fermeture ratee est un FAIL qui nomme le malus reste.
+//
+//  CE QUE L HOMME RECOIT, ET CE QUI RESTE. La note est interne (Wortlaut 32) :
+//  M01 ne voit aucun chiffre. `schuldEntscheiden` lui envoie « Stellungnahme
+//  abgeschlossen » a la decision, la RETIRE a la reprise et lui repose la
+//  demande de version (bitteUmStellungnahme) — ce que chefin-schuldfrage
+//  fait deja a chaque tour. Restent au Verlauf deux lignes
+//  « schuldfrage_entschieden » et une « bewertung_geloescht ».
+//
+//  Le geste d avant est garde tel quel (`noteKorrekturKern`) : quand le monde
+//  porte deja une carte « ✎ » et que l affaire du lot est ouverte, la porte
+//  ne s ouvre pas et il joue seul, comme avant.
+// ============================================================
+const SCHULD_BETREFF = `${MARKE} · Schuldfrage`;
+const TUER_SPUR = "chefin-note-korrektur · Tür";
+const TUER_BEGRUENDUNG = `${MARKE} · ${TUER_SPUR} — Verschulden nur gesetzt, damit ✎ Bearbeiten erscheint; wird im selben Geste zurückgenommen.`;
+const hatKlasse = (x, k) => String((x && x.klasse) || "").split(/\s+/).includes(k);
+const malusChip = (x) => ((x && x.chips) || []).find((c) => /^[-−–]\d/.test(c)) || null;
+
+/** L affaire du lot (section STELLUNGNAHMEN) et les cartes de NOTEN-ÜBERSICHT,
+ *  lues ensemble : la porte se juge sur les deux. `bereit` est faux tant que
+ *  le squelette de NotationSkelett tient la place des deux sections. */
+const tuerLage = (page) => page.evaluate((betreff) => {
+  const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+  const titel = (s) => n(((s.querySelector(".sec-t") || {}).innerText) || "");
+  const secs = [...document.querySelectorAll("section.sec")];
+  const stell = secs.find((s) => /STELLUNGNAHMEN/i.test(titel(s)));
+  const noten = secs.find((s) => /NOTEN-ÜBERSICHT/i.test(titel(s)));
+  const bereit = !!(stell && noten) && !document.querySelector(".skel-lade");
+  const k = stell ? [...stell.querySelectorAll(".st-liste .kf-item")].find((x) => n(x.innerText).includes(betreff)) : null;
+  const zeile = k ? k.querySelector(".st-schuld") : null;
+  const chipEls = zeile ? [...zeile.querySelectorAll(".kf-chip")] : [];
+  const karten = noten ? [...noten.querySelectorAll(".st-liste .kf-item")].map((c) => ({
+    name: n((c.querySelector(".kf-item-t") || {}).innerText),
+    bearbeiten: !!c.querySelector(".noten-posten .linkbtn, .noten-posten-z"),
+  })) : [];
+  return {
+    bereit,
+    affaire: k ? {
+      name: zeile ? n((zeile.querySelector("b") || {}).innerText) : null,
+      // SchuldZeile : rot = Verschulden festgestellt, orange = offen,
+      // gruen = kein Verschulden. La classe ne passe par aucune traduction.
+      klasse: chipEls[0] ? n(chipEls[0].className).replace("kf-chip", "").trim() : null,
+      wort: chipEls[0] ? n(chipEls[0].innerText) : null,
+      chips: chipEls.map((c) => n(c.innerText)),
+      zeile: zeile ? n(zeile.innerText).slice(0, 400) : null,
+    } : null,
+    karten,
+    korrekturTor: karten.some((c) => c.bearbeiten),
+  };
+}, SCHULD_BETREFF);
+
+/** Ouvre la porte : « ⚖ Schuldfrage entscheiden », le motif marque, puis
+ *  « ⚠ Verschulden festgestellt » ; relu quand l affaire est rouge ET que la
+ *  carte de l homme porte « ✎ Bearbeiten ». `gesetzt` dit si le clic qui
+ *  pose le malus est parti : a partir de la, la fermeture est due. */
+async function schuldTuerOeffnen(page, lage) {
+  const a = lage.affaire;
+  const name = a.name;
+  const r = await knopfInKarte(page, { karteSel: ".st-liste .kf-item", marke: SCHULD_BETREFF, wort: "Schuldfrage entscheiden" });
+  if (!r.ok) {
+    return { ok: false, gesetzt: false, statut: "BLOCKED", lu: { lage, clic: r },
+      grund: `le bouton « ⚖ Schuldfrage entscheiden » manque sur « ${SCHULD_BETREFF} » (${r.grund}) : « ↺ Entscheidung zurücknehmen » nait du meme composant, rien ne prouve qu il serait offert — aucun malus n est pose` };
+  }
+  await warten(500);
+  const pose = await feldInKarte(page, { karteSel: ".st-liste .kf-item", marke: SCHULD_BETREFF, feldSel: ".st-schuld input.inp", wert: TUER_BEGRUENDUNG });
+  if (!pose.ok) {
+    return { ok: false, gesetzt: false, statut: "FAIL", lu: { lage, champ: pose },
+      grund: `le champ « Begründung » de la Schuldfrage ne s est pas ouvert : ${pose.grund} — aucun malus n est pose` };
+  }
+  await warten(300);
+  const wv = await toastWache(page);
+  const r2 = await knopfInKarte(page, { karteSel: ".st-liste .kf-item", marke: SCHULD_BETREFF, wort: "Verschulden festgestellt" });
+  if (!r2.ok) {
+    return { ok: false, gesetzt: false, statut: "FAIL", lu: { lage, clic: r2 },
+      grund: `le bouton « ⚠ Verschulden festgestellt » est absent ou ferme alors que le motif est saisi (${r2.grund}) — aucun malus n est pose` };
+  }
+  const auf = await wirkungAbwarten(page, { marke: wv, lesen: () => tuerLage(page),
+    erfuellt: (x) => !!x.affaire && hatKlasse(x.affaire, "rot") && x.karten.some((c) => c.name === name && c.bearbeiten) });
+  if (!auf.ok) {
+    return { ok: false, gesetzt: true, statut: auf.refus ? "BLOCKED" : "FAIL", lu: { lage: auf.lu, toasts: auf.toasts },
+      grund: `la porte ne s ouvre pas : « ${SCHULD_BETREFF} » ne se relit pas « Verschulden festgestellt » avec la carte « ✎ Bearbeiten » de ${name} dans NOTEN-ÜBERSICHT (${auf.wartete_s} s) · ${wirkungWort(auf)}` };
+  }
+  return { ok: true, gesetzt: true, name, lage: auf.lu, wartete_s: auf.wartete_s, malus: malusChip(auf.lu.affaire) };
+}
+
+/** Referme la porte : « ↺ Entscheidung zurücknehmen » (motif obligatoire),
+ *  relu orange et sans jeton negatif ; puis la carte de l homme relue
+ *  ABSENTE. Rend { schuldZu, karteWeg, ok, noetig, grund }. */
+async function schuldTuerSchliessen(page, o, name) {
+  let lage = (await bis(() => tuerLage(page), (x) => x.bereit, 15, 700)).lu;
+  if (!lage.bereit) {
+    const nav = await ecran(page, o, "PLANUNG", "Notation & Stellungnahme", 3000);
+    if (!nav.ok) return { ok: false, schuldZu: false, karteWeg: false, grund: `ecran « Notation & Stellungnahme » inatteignable pour refermer la porte : ${nav.grund}` };
+    lage = (await bis(() => tuerLage(page), (x) => x.bereit, 40, 700)).lu;
+    if (!lage.bereit) return { ok: false, schuldZu: false, karteWeg: false, grund: "l ecran Notation ne se rend pas (squelette) : la porte n a pas pu etre refermee" };
+  }
+  const a = lage.affaire;
+  if (!a) return { ok: false, schuldZu: false, karteWeg: false, lu: lage, grund: `l affaire « ${SCHULD_BETREFF} » a disparu de STELLUNGNAHMEN : la reprise n a plus de porte` };
+  const offen = (x) => !!x.affaire && hatKlasse(x.affaire, "orange") && !malusChip(x.affaire);
+  let noetig = false;
+  let wartete = 0;
+  if (!offen(lage)) {
+    noetig = true;
+    const wz = await toastWache(page);
+    const r = await knopfInKarte(page, { karteSel: ".st-liste .kf-item", marke: SCHULD_BETREFF, wort: "Entscheidung zurücknehmen" });
+    if (!r.ok) return { ok: false, schuldZu: false, karteWeg: false, noetig, lu: lage, grund: `le bouton « ↺ Entscheidung zurücknehmen » manque sur l affaire (${r.grund})` };
+    const b = await frageBeantworten(page, "BE-Lauf 07.10 — Korrektur-Tür geschlossen, die Feststellung wird zurückgenommen.",
+      { anker: `${TUER_SPUR} · schließen` });
+    if (!b.ok) return { ok: false, schuldZu: false, karteWeg: false, noetig, lu: lage, grund: `« Entscheidung zur Schuldfrage zurücknehmen? » : ${b.grund}` };
+    const zu = await wirkungAbwarten(page, { marke: wz, lesen: () => tuerLage(page), erfuellt: offen });
+    if (!zu.ok) {
+      return { ok: false, schuldZu: false, karteWeg: false, noetig, lu: zu.lu, toasts: zu.toasts,
+        grund: `l affaire ne revient pas a « Schuldfrage offen » sans jeton negatif (${zu.wartete_s} s) · ${wirkungWort(zu)}` };
+    }
+    lage = zu.lu;
+    wartete = zu.wartete_s;
+  }
+  // L homme ne portait RIEN avant la porte : sa carte doit quitter la liste.
+  const weg = await bis(() => tuerLage(page), (x) => x.bereit && !x.karten.some((c) => c.name === name), 60, 800);
+  return { ok: weg.ok, schuldZu: true, karteWeg: weg.ok, noetig, wartete_s: wartete,
+    lu: { affaire: (weg.lu && weg.lu.affaire) || lage.affaire, karten: ((weg.lu && weg.lu.karten) || []).map((c) => c.name).slice(0, 8) },
+    grund: weg.ok ? "" : `l affaire est rouverte sans malus, mais la carte de ${name} reste dans NOTEN-ÜBERSICHT : il porte encore un point (celui de la fiche ?)` };
+}
+
+const noteKorrekturKern = GESTE["chefin-note-korrektur"];
+
+GESTE["chefin-note-korrektur"] = async (page, o, g) => {
+  const nav = await ecran(page, o, "PLANUNG", "Notation & Stellungnahme", 3000);
+  if (!nav.ok) return { statut: "BLOCKED", lu: nav, grund: `ecran « Notation & Stellungnahme » inatteignable : ${nav.grund}` };
+  const erst = await bis(() => tuerLage(page), (x) => x.bereit, 40, 700);
+  const lage0 = erst.lu;
+  if (!lage0.bereit) {
+    return { statut: "BLOCKED", lu: lage0,
+      grund: `l ecran « Notation & Stellungnahme » ne se rend pas en ${erst.wartete_s} s (ni STELLUNGNAHMEN ni NOTEN-ÜBERSICHT) : rien n est pose tant que l ecran n a pas parle` };
+  }
+  const aff0 = lage0.affaire;
+  const rotAmAnfang = !!aff0 && hatKlasse(aff0, "rot");
+
+  // ① Le monde porte deja une carte « ✎ », et l affaire du lot est ouverte :
+  //    pas de porte a ouvrir, le geste d avant joue seul.
+  if (lage0.korrekturTor && !rotAmAnfang) {
+    const r = (await noteKorrekturKern(page, o, g)) || {};
+    return { ...r, lu: { ...(r.lu || {}), tuer: "non ouverte : une carte « ✎ Bearbeiten » existait deja dans NOTEN-ÜBERSICHT" } };
+  }
+
+  // ② La porte. Une affaire du lot deja ROUGE a l arrivee est une porte
+  //    laissee ouverte (par ce geste, ou par chefin-schuldfrage) : elle est
+  //    reprise telle quelle, et refermee a la fin comme les autres.
+  let tuer;
+  if (rotAmAnfang) {
+    tuer = { ok: true, gesetzt: true, geerbt: true, name: aff0.name, lage: lage0, malus: malusChip(aff0),
+      von: String(aff0.zeile || "").includes(TUER_SPUR) ? "ce geste, a un tour precedent" : "chefin-schuldfrage, a un tour precedent" };
+  } else if (!aff0) {
+    return { statut: "BLOCKED", lu: { lage: lage0, rueckstand: "aucun : rien n a ete pose sur la note de personne" },
+      grund: `NOTEN-ÜBERSICHT ne porte aucune carte « ✎ Bearbeiten », et l affaire du lot « ${SCHULD_BETREFF} » n est pas dans STELLUNGNAHMEN : c est elle, fabriquee et laissee ouverte par chefin-schuldfrage, qui ouvre la porte de correction. Precondition : rejouer chefin-schuldfrage (be-lauf --profil gf --anker chefin-schuldfrage --register-nur PASS). Rien n a ete pose` };
+  } else if (!aff0.name) {
+    return { statut: "BLOCKED", lu: { lage: lage0, rueckstand: "aucun : rien n a ete pose sur la note de personne" },
+      grund: `l affaire « ${SCHULD_BETREFF} » ne nomme aucun Mitarbeiter : « Verschulden festgestellt » n aurait personne a noter, la porte ne peut pas s ouvrir` };
+  } else if (!hatKlasse(aff0, "orange")) {
+    return { statut: "BLOCKED", lu: { lage: lage0, rueckstand: "aucun : rien n a ete pose sur la note de personne" },
+      grund: `l affaire « ${SCHULD_BETREFF} » porte « ${aff0.wort} » (classe « ${aff0.klasse} ») : ni ouverte ni rouge, la porte ne s ouvre pas depuis cet etat` };
+  } else {
+    tuer = await schuldTuerOeffnen(page, lage0);
+  }
+
+  // ③ La fiche, seulement derriere une porte ouverte et relue.
+  let r = null;
+  if (tuer.ok) {
+    try { r = (await noteKorrekturKern(page, o, g)) || {}; }
+    catch (e) { r = { statut: "FAIL", lu: null, grund: `exception pendant la fiche : ${String((e && e.message) || e).slice(0, 200)}` }; }
+  }
+
+  // ④ La porte se referme sur TOUS les chemins ou le malus a pu etre pose.
+  let zu = { ok: true, schuldZu: true, karteWeg: true, noetig: false, grund: "" };
+  if (tuer.gesetzt) {
+    try { zu = await schuldTuerSchliessen(page, o, tuer.name); }
+    catch (e) { zu = { ok: false, schuldZu: false, karteWeg: false, grund: `exception pendant la fermeture : ${String((e && e.message) || e).slice(0, 200)}` }; }
+    if (!zu.schuldZu) {
+      // Un second essai : un echec ici laisse un malus sur un homme reel.
+      await warten(5000);
+      try { const z2 = await schuldTuerSchliessen(page, o, tuer.name); zu = { ...z2, ersterGrund: zu.grund, zweiterVersuch: true }; }
+      catch (e) { zu = { ...zu, zweiterGrund: String((e && e.message) || e).slice(0, 200) }; }
+    }
+  }
+  const tuerRueckstand = !tuer.gesetzt ? "aucun : la porte ne s est pas ouverte, rien n a ete pose"
+    : !zu.schuldZu ? `⚠ LE MALUS ${tuer.malus || "de la Schuldfrage"} EST RESTE sur la note INTERNE de ${tuer.name} — a reprendre au pupitre par « ↺ Entscheidung zurücknehmen » sur « ${SCHULD_BETREFF} » : ${zu.grund}`
+      : !zu.karteWeg ? `la Schuldfrage est rouverte sans malus, mais ${tuer.name} reste dans NOTEN-ÜBERSICHT : ${zu.grund}`
+        : `aucun : « ${SCHULD_BETREFF} » est revenue a « Schuldfrage offen », sans malus, et ${tuer.name} a quitte NOTEN-ÜBERSICHT`;
+  const tuerLu = {
+    geoeffnet: !!tuer.gesetzt, geerbt: !!tuer.geerbt, von: tuer.von || "ce geste", mitarbeiter: tuer.name || null,
+    malus: tuer.malus || null, oeffnen_s: tuer.wartete_s == null ? null : tuer.wartete_s,
+    schliessen: { schuld_zu: zu.schuldZu, karte_weg: zu.karteWeg, noetig: zu.noetig, zweiter_versuch: !!zu.zweiterVersuch, grund: zu.grund || "" },
+  };
+
+  if (!tuer.ok) {
+    return { statut: tuer.statut || "FAIL", lu: { ...(tuer.lu || {}), tuer: tuerLu, rueckstand: tuerRueckstand }, grund: tuer.grund };
+  }
+  const kernLu = r.lu || {};
+  const kernRueckstand = kernLu.rueckstand || "";
+  if (r.statut !== "PASS") {
+    return { statut: r.statut || "FAIL", lu: { ...kernLu, tuer: tuerLu, rueckstand: [kernRueckstand, tuerRueckstand].filter(Boolean).join(" · ") },
+      grund: r.grund || "la fiche n a rendu aucun statut" };
+  }
+  if (kernLu.mitarbeiter && kernLu.mitarbeiter !== tuer.name) {
+    return { statut: "FAIL", lu: { ...kernLu, tuer: tuerLu, rueckstand: [kernRueckstand, tuerRueckstand].filter(Boolean).join(" · ") },
+      grund: `la fiche a ete jouee sur la carte de ${kernLu.mitarbeiter}, pas sur celle que la porte a ouverte (${tuer.name}) : le point pose et repris n est pas celui que ce geste promettait` };
+  }
+  if (!zu.ok) {
+    return { statut: "FAIL", lu: { ...kernLu, tuer: tuerLu, rueckstand: [kernRueckstand, tuerRueckstand].filter(Boolean).join(" · ") },
+      grund: `la fiche est jouee et relue (point pose puis repris sur ${tuer.name}), mais la porte ne se referme pas : ${zu.grund}` };
+  }
+  return { statut: "PASS", lu: {
+    ...kernLu,
+    vorbedingung: [tuer.geerbt ? `porte laissee ouverte par ${tuer.von}, reprise` : `porte ouverte par « ${SCHULD_BETREFF} » : Verschulden festgestellt sur ${tuer.name} (motif « ${TUER_SPUR} »), carte « ✎ Bearbeiten » relue`,
+      kernLu.vorbedingung].filter(Boolean).join(" ; "),
+    tuer: tuerLu,
+    rueckstand: [kernRueckstand, tuerRueckstand].filter(Boolean).join(" · "),
+  } };
 };

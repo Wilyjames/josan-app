@@ -113,12 +113,39 @@
 //     la Monatssperre n a donc aucune prise ici, et aucun geste n a besoin de
 //     deplacer l horloge.
 // ============================================================
+//  24.09.2026 — CE QUE LE TOUR 4 A MESURE, ET CE QUI CHANGE (deux ancres).
+//
+//  ⑧ « BAUSTELLEN ÜBERNEHMEN » A UN OBJET, ET IL N EST PAS A LA CAMPAGNE.
+//     Le point 6 disait vrai : le monde VT2609 ne porte que des clients de la
+//     campagne, et ce lot refuse de les annexer. Le bloc BE s est donc donne
+//     un CONTRAT : le lot einsatzleiter-2 pose a chaque tour, AVANT ce profil,
+//     le Kasten « BE-EL2 Probekasten 2026-10-07 » (jeudi 08.10, A-Nummer
+//     BE-EL2-A1), et y ecrit le Kunde « BE-PM Kunde » une fois la decision
+//     n°19 prise (ENTSCHEIDUNG_19, plus bas). Le client de ce lot devient
+//     STABLE (il changeait a chaque lancement : « BE-PM Kunde <tampon> », que
+//     personne d autre ne pouvait porter), et le geste se joue dans un projet
+//     A LUI, « BE-PM Kundenprojekt », cree une seule fois et repris par son
+//     titre. Il rattache la SEULE vignette du contrat (« BE-EL2 … »), relit
+//     le rattachement apres un rechargement, puis le RETIRE par les « × » de
+//     « BAUSTELLEN DES PROJEKTS » et relit ce retrait apres un second
+//     rechargement : la vignette doit etre revenue. Le PASS porte les deux
+//     relectures ; le retrait est tente sur TOUS les chemins de sortie, et
+//     ce qui resterait est nomme dans `rueckstand`. Tant que le Kasten ne
+//     porte pas le Kunde, le geste rend BLOCKED en nommant la decision, et ne
+//     cree rien.
+//  ⑨ « ABGERECHNET » NE SE BRULE PAS SUR UN DELAI. La cible est sans retour :
+//     45 s pour relire la pastille bleue, sous le balayage ou une ecriture met
+//     une a trois minutes, faisaient d un Nachtrag facture un FAIL — et le
+//     genehmigt etait consomme. L effet s attend 240 s par element, puis se
+//     relit apres UN rechargement ; un FAIL ne se prononce qu apres lui.
+// ============================================================
 import { mkdirSync, readdirSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 import { warten, hatBetrag, schreibungenAbwarten, DATENSATZ } from "../_vt2609-kampagne.mjs";
 import { naviZu } from "../_a9-navi.mjs";
+import { toastsHorchen, toastsHolen } from "../_rz-el-gemeinsam.mjs";
 
 // Le tampon de CE lancement : les objets fabriques ici s en servent pour
 // porter un nom unique, relisible, et jamais confondu avec ceux d hier.
@@ -132,10 +159,12 @@ const MARKE = "BE-PM";
  *  « übernehmen » n existe que pour une Baustelle au plan dont le Kunde est
  *  celui du projet. Le moyeu du lot einsatzleiter-2 ne pose le Kunde « BE-PM
  *  Kunde » que s il est DEJA au Kundenstamm : l ecrire neuf ferait reecrire
- *  l objet Stammdaten entier par `kundeMerken` (App.jsx). Et ce lot donne a
- *  son projet un Kunde qui change a chaque lancement (`${MARKE} Kunde ${LAUF}`).
- *  Rien n est code ici avant la decision. */
-const ENTSCHEIDUNG_19 = "DECISION DU PUPITRE n°19 (rapport de conception) : le Kunde « BE-PM Kunde » doit exister au Kundenstamm (ou Wilfrid accepte que le moyeu l y ajoute par kundeMerken, qui reecrit l objet Stammdaten entier), et le projet de ce lot doit porter ce Kunde stable au lieu de « BE-PM Kunde <lancement> »";
+ *  l objet Stammdaten entier par `kundeMerken` (App.jsx).
+ *  24.09.2026 (plus tard) — la moitie qui appartient a CE lot est faite : le
+ *  Kunde est stable (`KUNDE_STABIL`) et le geste joue dans son propre
+ *  « BE-PM Kundenprojekt » (⑧ de l en-tete). Reste la moitie du moyeu : le
+ *  Kunde dans le Kasten, qui attend la decision. */
+const ENTSCHEIDUNG_19 = "DECISION DU PUPITRE n°19 (rapport de conception) : le Kunde « BE-PM Kunde » doit exister au Kundenstamm (ou Wilfrid accepte que le moyeu einsatzleiter-2 l y ajoute par kundeMerken, qui reecrit l objet Stammdaten entier) ; ce lot porte deja ce Kunde stable, dans « BE-PM Kundenprojekt »";
 const NOM_PROJEKT = `${MARKE} Massnahme ${LAUF}`;
 const PNR_PROJEKT = `${MARKE}-${LAUF}`;
 const SHARE_ID = `SHARE-${LAUF}`;
@@ -161,6 +190,18 @@ const KATALOG_PREIS = 88;
 const NOM_LOESCH = `${MARKE} Loeschprobe ${LAUF}`;
 // Le prefixe qui distingue les projets du bloc BE de ceux de la campagne.
 const BE_PREFIX = "BE-";
+// 24.09.2026 — LE CONTRAT DU BLOC BE (⑧ de l en-tete). Le Kunde est STABLE :
+// c est lui que le lot einsatzleiter-2 ecrit dans le Kasten « BE-EL2
+// Probekasten 2026-10-07 ». Le projet qui l accueille porte un titre stable
+// lui aussi : il se reprend, il ne se recree pas.
+const KUNDE_STABIL = `${MARKE} Kunde`;
+const KUNDEN_PROJEKT = `${MARKE} Kundenprojekt`;
+const KUNDEN_PNR = `${MARKE}-KUNDE`;
+// La seule vignette que ce lot a le droit de rattacher : celle du Kasten du
+// contrat. Toute autre, meme sous « BE-PM Kunde », est refusee.
+const EL2_MARKE = "BE-EL2";
+// REZEPTE et memoire du bloc BE : 240 s par element, jamais moins.
+const ELEMENT_S = 240;
 
 // Les emojis des sections, passes en ARGUMENT a chaque lecture de page :
 // une chaine d argument traverse la serialisation sans surprise.
@@ -752,6 +793,75 @@ const boxAbbrechen = (page) => page.evaluate(() => {
 const boxOffen = (page) => page.evaluate(() => !!document.querySelector(".modal-bg .modal.frage-box"));
 
 // ------------------------------------------------------------
+//  24.09.2026 — QUATRE OUTILS POUR LES GESTES QUI SE RELISENT AU MAGASIN
+//  (pm-baustellen-uebernehmen, pm-nachtrag-abrechnen).
+//
+//  ① LA GUETTE DES TOASTS est celle de la maison (`toastsHorchen`,
+//     _rz-el-gemeinsam.mjs) : posee AVANT tout script de la page, elle
+//     survit aux rechargements, et `toastsHolen` rend ce qui est ne depuis le
+//     dernier releve. On la vide juste avant le clic : ce qui vient ensuite
+//     appartient au clic.
+//  ② L EFFET S ATTEND PAR ELEMENT, 240 s au plus (`effektAbwarten`) : le
+//     fait relu, ou le refus cite, ou la collision (REZEPTE §6.4). Jamais une
+//     duree devinee.
+//  ③ UN SEUL RECHARGEMENT, APRES QUE LA PAGE A FINI D ECRIRE (§7.16) :
+//     `schreibungenAbwarten(page, 240)` puis `page.reload`. Apres lui, la
+//     requete relit le magasin : c est cette relecture qui tranche.
+//  ④ LA BOITE, QUELLE QU ELLE SOIT (`boxBeantworten`). Une boite peut porter
+//     un motif ET un mot a taper, sous la meme classe `.frage-voll` : le mot
+//     est le champ dont le placeholder EST le <b> de son etiquette
+//     (Bestaetigen.jsx), tout autre champ recoit le motif du lot. Un bouton
+//     qui reste ferme se dit avec son titre ; on ne force rien.
+// ------------------------------------------------------------
+async function effektAbwarten(page, lesen, pruefen, sekunden = ELEMENT_S) {
+  const t0 = Date.now();
+  const toasts = [];
+  for (;;) {
+    let lu = null;
+    try { lu = await lesen(); } catch { lu = null; }
+    try { toasts.push(...(await toastsHolen(page))); } catch { /* page en cours de rendu */ }
+    const dauer = Math.round((Date.now() - t0) / 100) / 10;
+    if (lu != null && pruefen(lu)) return { art: "effekt", lu, toasts, sekunden: dauer };
+    if (istKollision(toasts)) return { art: "kollision", lu, toasts, sekunden: dauer };
+    const refus = fehlerToast(toasts);
+    if (refus) return { art: "refus", refus, lu, toasts, sekunden: dauer };
+    if (Date.now() - t0 > sekunden * 1000) return { art: "zeit", lu, toasts, sekunden: dauer };
+    await warten(600);
+  }
+}
+
+/** La file videe, puis UN rechargement, puis la barre laterale. La guette
+ *  des toasts se rearme d elle-meme (evaluateOnNewDocument) ; on la rearme
+ *  aussi dans le document courant, par prudence. */
+async function nachSchreibenNeuLaden(page) {
+  const schreibungen = await schreibungenAbwarten(page, ELEMENT_S);
+  await page.reload({ waitUntil: "domcontentloaded" });
+  const seite = await bisWahr(() => page.evaluate(() => !!document.querySelector(".side-nav")), (x) => x === true, 30);
+  if (!seite.ok) return { ok: false, schreibungen, grund: "la barre laterale n est pas revenue 30 s apres le rechargement" };
+  try { await toastsHorchen(page); } catch { /* la guette posee avant les scripts suffit */ }
+  return { ok: true, schreibungen };
+}
+
+async function boxBeantworten(page, motif, sekunden = 15) {
+  const auf = await bisWahr(() => boxLesen(page), (x) => !!x, sekunden);
+  if (!auf.ok) return { ok: false, grund: "le clic n a ouvert aucune boite de confirmation" };
+  const box = auf.wert;
+  const wort = box.felder.findIndex((f) => f.platzhalter && f.marke && f.platzhalter === f.marke);
+  for (let i = 0; i < box.felder.length; i++) {
+    await boxFeldSetzen(page, i, i === wort ? box.felder[i].platzhalter : motif);
+    await warten(250);
+  }
+  const frei = await bisWahr(() => boxLesen(page), (x) => !!x && x.okFrei, 10);
+  if (!frei.ok) {
+    return { ok: false, box: frei.wert || box,
+      grund: `le bouton de la boite « ${box.kopf} » reste ferme apres que ses ${box.felder.length} champ(s) ont ete remplis (titre du bouton : « ${(frei.wert && frei.wert.okTitel) || "—"} »)` };
+  }
+  if (!(await boxOk(page))) return { ok: false, box, grund: "le bouton de confirmation de la boite ne se laisse pas cliquer" };
+  const zu = await bisWahr(() => boxOffen(page), (x) => x === false, 10);
+  return { ok: true, box, geschlossen: zu.ok };
+}
+
+// ------------------------------------------------------------
 //  LE PROJET DE TRAVAIL DE CE LOT.
 //  Un lancement complet le cree au premier geste ; un rejeu partiel
 //  (be-lauf --anker …) le retrouve par son prefixe, ou en refait un.
@@ -762,7 +872,10 @@ async function arbeitsProjekt(page, o, { erzwingen = false } = {}) {
   const karten = await kartenLesen(page);
   if (!erzwingen) {
     const gewollt = projektTitel && karten.find((k) => k.titel === projektTitel);
-    const irgendein = gewollt || [...karten].reverse().find((k) => k.titel.startsWith(BE_PREFIX) && !k.titel.startsWith(NOM_LOESCH));
+    // 24.09.2026 — le Kundenprojekt (⑧) n est PAS un projet de travail : il
+    // porte le Kunde du contrat et ne recoit ni Soll, ni Ist, ni Nachtrag.
+    const irgendein = gewollt || [...karten].reverse().find((k) => k.titel.startsWith(BE_PREFIX)
+      && !k.titel.startsWith(NOM_LOESCH) && k.titel !== KUNDEN_PROJEKT);
     if (irgendein) {
       const auf = await karteOeffnen(page, irgendein.titel);
       if (!auf.ok) return { ok: false, grund: auf.grund };
@@ -801,36 +914,161 @@ async function arbeitsProjekt(page, o, { erzwingen = false } = {}) {
  *  campagne. S il n en reste aucun — c est le cas du monde VT2609 —, le
  *  projet nait sous un client neuf, et « Baustellen übernehmen » rendra
  *  BLOCKED en nommant ce qui manque. Les huit autres gestes n ont besoin
- *  d aucun chantier reel (point 5 de l en-tete). */
+ *  d aucun chantier reel (point 5 de l en-tete).
+ *
+ *  24.09.2026 — LE CLIENT EST DESORMAIS STABLE : « BE-PM Kunde » (⑧). Il
+ *  n est plus pioche dans le registre : un groupe « hors campagne » peut
+ *  etre celui d un AUTRE lot du bloc BE, et le projet de travail aurait
+ *  alors propose (et un jour rattache) le Kasten d un voisin. Le registre
+ *  n est plus lu que pour le rapport. */
+const registerLesen = (page) => page.evaluate((E) => {
+  const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+  const kf = [...document.querySelectorAll(".kf-item")].find((k) => {
+    const h = k.querySelector(".kf-item-h");
+    return h && (h.innerText || "").includes(E.register);
+  });
+  if (!kf) return null;
+  return [...kf.querySelectorAll("button.linkbtn")].map((b) => {
+    const zeile = n(b.innerText);
+    const m = /(\d+)/.exec(zeile.replace(/^[^\s]+\s*/, ""));
+    return { kunde: n((b.querySelector("b") || {}).innerText), zeile, anzahl: m ? +m[1] : 0 };
+  });
+}, IC);
+
 async function kundeAusRegister(page) {
-  const gruppen = await page.evaluate((E) => {
-    const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-    const kf = [...document.querySelectorAll(".kf-item")].find((k) => {
-      const h = k.querySelector(".kf-item-h");
-      return h && (h.innerText || "").includes(E.register);
-    });
-    if (!kf) return null;
-    return [...kf.querySelectorAll("button.linkbtn")].map((b) => {
-      const zeile = n(b.innerText);
-      const m = /(\d+)/.exec(zeile.replace(/^[^\s]+\s*/, ""));
-      return { kunde: n((b.querySelector("b") || {}).innerText), zeile, anzahl: m ? +m[1] : 0 };
-    });
-  }, IC);
-  const liste = (gruppen || []).filter((g) => g.kunde);
-  const frei = liste.filter((g) => !istWeltKunde(g.kunde));
-  if (!frei.length) {
-    return {
-      kunde: `${MARKE} Kunde ${LAUF}`,
-      herkunft: liste.length
-        ? "client NEUF : tous les groupes du Baustellen-Register appartiennent au monde des quatorze jours"
-        : "client NEUF : le Baustellen-Register ne porte aucun groupe",
-      weltKunde: false,
-      ausgeschlagen: liste.map((g) => g.kunde).slice(0, 8),
-      hinweis: "un client de la campagne aurait rendu « Baustellen übernehmen » jouable, mais en annexant les numeros et les chantiers du plan a un projet de recette, sans retour (ordre du 13.09)",
-    };
+  const liste = ((await registerLesen(page)) || []).filter((g) => g.kunde);
+  return {
+    kunde: KUNDE_STABIL,
+    herkunft: "client stable du bloc BE (contrat du Kasten « BE-EL2 Probekasten 2026-10-07 »)",
+    weltKunde: false,
+    im_register: liste.some((g) => g.kunde === KUNDE_STABIL),
+    ausgeschlagen: liste.filter((g) => istWeltKunde(g.kunde)).map((g) => g.kunde).slice(0, 8),
+    hinweis: "un client de la campagne aurait rendu « Baustellen übernehmen » jouable, mais en annexant les numeros et les chantiers du plan a un projet de recette, sans retour (ordre du 13.09)",
+  };
+}
+
+// ------------------------------------------------------------
+//  24.09.2026 — LE KUNDENPROJEKT ET SA SECTION 🛠 (⑧ de l en-tete).
+// ------------------------------------------------------------
+/** Ce que rend « BAUSTELLEN DES PROJEKTS » du projet ouvert : chaque
+ *  Zuordnung (son texte, et si elle porte son « × »), les vignettes des
+ *  Vorschläge, et le champ « von Hand zuordnen ». Les « × », les vignettes et
+ *  ce champ vivent sous le MEME `darfSchreiben` (ProjekteBereich.jsx,
+ *  section 🛠) : voir une vignette PROUVE que le « × » sera rendu. */
+const baustellenAbschnittLesen = (page) => page.evaluate((E) => {
+  const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+  const sek = [...document.querySelectorAll("section.sec")].find((s) => {
+    const x = s.querySelector(".sec-n");
+    return x && (x.innerText || "").includes(E.baustellen);
+  });
+  if (!sek) return null;
+  return {
+    zugeordnet: [...sek.querySelectorAll(".uk-fakten > span")]
+      .filter((s) => !s.classList.contains("fns"))
+      .map((s) => ({ text: n(s.innerText), kreuz: !!s.querySelector("button.edp-del") })),
+    vorschlaege: [...sek.querySelectorAll(".kf-lt-akt button")].map((b) => n(b.innerText)),
+    handFeld: !!sek.querySelector(".fgrid input.inp"),
+  };
+}, IC);
+
+/** Le « × » d UNE Zuordnung, designee par son texte exact. */
+const zuordnungKreuzKlicken = (page, text) => page.evaluate(({ E, t }) => {
+  const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+  const sek = [...document.querySelectorAll("section.sec")].find((s) => {
+    const x = s.querySelector(".sec-n");
+    return x && (x.innerText || "").includes(E.baustellen);
+  });
+  const span = sek && [...sek.querySelectorAll(".uk-fakten > span")].find((s) => n(s.innerText) === n(t));
+  if (!span) return { ok: false, grund: `aucune Zuordnung « ${t} » dans BAUSTELLEN DES PROJEKTS` };
+  const b = span.querySelector("button.edp-del");
+  if (!b || b.disabled) return { ok: false, grund: `la Zuordnung « ${t} » ne porte pas son « × » (button.edp-del) : le droit d ecriture manque` };
+  b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
+  return { ok: true };
+}, { E: IC, t: text });
+
+/** La vignette « übernehmen » au texte exact. */
+const vignetteKlicken = (page, text) => page.evaluate(({ E, t }) => {
+  const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+  const sek = [...document.querySelectorAll("section.sec")].find((s) => {
+    const x = s.querySelector(".sec-n");
+    return x && (x.innerText || "").includes(E.baustellen);
+  });
+  const b = sek && [...sek.querySelectorAll(".kf-lt-akt button")].find((x) => n(x.innerText) === n(t));
+  if (!b || b.disabled) return false;
+  b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return true;
+}, { E: IC, t: text });
+
+/** Le Kundenprojekt : repris par son titre, cree UNE fois s il manque. Il
+ *  doit porter le Kunde du contrat, sinon ses Vorschläge ne sont pas ceux du
+ *  contrat et rien n est joue. */
+async function kundenProjektOeffnen(page, o) {
+  const liste = await zurListe(page, o);
+  if (!liste.ok) return { ok: false, grund: liste.grund };
+  const vorbedingung = [];
+  // ON NE CREE PAS SUR UNE LISTE QUI CHARGE ENCORE. Le monde porte deja une
+  // douzaine de projets : une liste vide juste apres la navigation est une
+  // requete pas encore revenue, et creer la-dessus doublerait le projet. On
+  // attend des cartes, puis on laisse au titre le temps de paraitre.
+  const geladen = await bisWahr(() => kartenLesen(page), (k) => Array.isArray(k) && k.length > 0, 20);
+  if (!geladen.ok) {
+    return { ok: false, grund: "la liste des projets reste vide 20 s apres la navigation : elle ne s est pas chargee, et le Kundenprojekt n est pas cree a l aveugle" };
   }
-  frei.sort((a, b) => b.anzahl - a.anzahl);
-  return { kunde: frei[0].kunde, herkunft: "Baustellen-Register, hors campagne", weltKunde: false, gruppen: frei.slice(0, 6) };
+  const gefunden = await bisWahr(() => kartenLesen(page), (k) => k.some((x) => x.titel === KUNDEN_PROJEKT), 8);
+  const karten = gefunden.wert || geladen.wert;
+  const treffer = karten.filter((k) => k.titel === KUNDEN_PROJEKT);
+  if (!treffer.length) {
+    await toastsRuhe(page, 14);
+    const a = await projektAnlegen(page, {
+      titel: KUNDEN_PROJEKT, kunde: KUNDE_STABIL, pnr: KUNDEN_PNR, von: ZEIT_VON, bis: ZEIT_BIS,
+    });
+    if (!a.ok) return { ok: false, grund: `le projet « ${KUNDEN_PROJEKT} » ne peut pas etre cree : ${a.grund}` };
+    if (istKollision(a.toasts)) return { ok: false, grund: "collision d ecriture sur state:projekte a la creation du Kundenprojekt (REZEPTE §6.4)" };
+    const fehler = fehlerToast(a.toasts);
+    if (fehler) return { ok: false, statut: "FAIL", lu: { toasts: a.toasts }, grund: `la creation du projet « ${KUNDEN_PROJEKT} » est refusee : « ${fehler.text} »` };
+    const auf = await bisWahr(() => wo(page), (x) => x.stufe === "projekt", 25);
+    if (!auf.ok) return { ok: false, grund: `le projet « ${KUNDEN_PROJEKT} » est cree mais l etage 2 ne s ouvre pas dessus` };
+    await schreibungenAbwarten(page, ELEMENT_S);
+    vorbedingung.push(`projet « ${KUNDEN_PROJEKT} » cree (Kunde « ${KUNDE_STABIL} », ${KUNDEN_PNR}) : il se reprend par son titre aux tours suivants, il ne se recree pas`);
+  } else {
+    if (treffer.length > 1) vorbedingung.push(`${treffer.length} cartes portent le titre « ${KUNDEN_PROJEKT} » : la premiere est reprise`);
+    const auf = await karteOeffnen(page, KUNDEN_PROJEKT);
+    if (!auf.ok) return { ok: false, grund: auf.grund };
+  }
+  const kopf = await projektKopfLesen(page);
+  const fakten = (kopf && kopf.fakten) || [];
+  if (!fakten.some((f) => f.replace(/^\S+\s*/, "") === KUNDE_STABIL)) {
+    return { ok: false, lu: { kopf },
+      grund: `le projet « ${KUNDEN_PROJEKT} » ne porte pas le Kunde « ${KUNDE_STABIL} » (en-tete : ${fakten.join(" | ") || "vide"}) : ses Vorschläge ne seraient pas ceux du contrat, rien n est rattache` };
+  }
+  return { ok: true, kopf, vorbedingung };
+}
+
+/** Retire, une par une, les Zuordnungen nommees : le « × », la boite, puis
+ *  la ligne relue ABSENTE avant la suivante. Le patch de `zuordnungEntfernen`
+ *  est calcule sur le projet du RENDU : deux clics sans relecture entre eux
+ *  pourraient se marcher dessus. */
+async function zuordnungenEntfernen(page, texte) {
+  const weg = [];
+  for (const t of texte) {
+    try { await toastsHolen(page); } catch { /* guette vide */ }
+    const k = await zuordnungKreuzKlicken(page, t);
+    if (!k.ok) return { ok: false, weg, grund: k.grund };
+    const b = await boxBeantworten(page, `${MARKE} ${LAUF} · pm-baustellen-uebernehmen : retrait de la Zuordnung posee par la recette`);
+    if (!b.ok) {
+      if (await boxOffen(page)) await boxAbbrechen(page);
+      return { ok: false, weg, box: b.box || null, grund: `« Zuordnung aus dem Projekt entfernen? » : ${b.grund}` };
+    }
+    const r = await effektAbwarten(page, () => baustellenAbschnittLesen(page),
+      (x) => !!x && !x.zugeordnet.some((z) => z.text === t));
+    if (r.art !== "effekt") {
+      return { ok: false, weg, toasts: r.toasts,
+        grund: r.art === "refus" ? `le retrait de « ${t} » est refuse : « ${r.refus.text} »`
+          : r.art === "kollision" ? `collision d ecriture sur state:projekte au retrait de « ${t} » (REZEPTE §6.4)`
+            : `la Zuordnung « ${t} » est encore la ${r.sekunden} s apres « Zuordnung entfernen »` };
+    }
+    weg.push({ text: t, sekunden: r.sekunden });
+  }
+  return { ok: true, weg };
 }
 
 /** Les clients du monde des quatorze jours, tels que le jeu de donnees les
@@ -1016,104 +1254,172 @@ export const GESTE = {
   //  porte un client de la campagne — et le projet de travail n en porte
   //  plus, depuis que kundeAusRegister les ecarte ; la garde couvre le cas
   //  d un projet BE repris d un lancement plus ancien.
+  //
+  //  24.09.2026 — LE GESTE SE JOUE DANS LE KUNDENPROJEKT, SUR LE SEUL KASTEN
+  //  DU CONTRAT, ET IL SE DEFAIT (⑧ de l en-tete). Quatre temps :
+  //   (0) le registre porte le groupe « BE-PM Kunde » ; sinon le Kasten
+  //       BE-EL2 n a pas (encore) son Kunde, et rien n est cree ;
+  //   (1) « BE-PM Kundenprojekt » est repris par son titre, ou cree une fois ;
+  //   (2) la vignette « BE-EL2 … » est cliquee, aucune autre ; le
+  //       rattachement se relit par element, PUIS apres un rechargement ;
+  //   (3) chaque Zuordnung posee se retire par son « × » (boite de la
+  //       maison), et apres un second rechargement la section ne la porte
+  //       plus et la vignette est revenue.
+  //  La porte de retour est constatee AVANT le clic : les « × » vivent sous le
+  //  meme `darfSchreiben` que les vignettes. Le retrait est tente sur TOUS les
+  //  chemins de sortie ; ce qui resterait est nomme dans `rueckstand`. Le PASS
+  //  porte les deux relectures, la pose et le retrait.
   // ----------------------------------------------------------
   "pm-baustellen-uebernehmen": async (page, o) => {
-    const p = await arbeitsProjekt(page, o);
-    if (!p.ok) return { statut: "BLOCKED", lu: null, grund: p.grund };
+    const liste = await zurListe(page, o);
+    if (!liste.ok) return { statut: "BLOCKED", lu: liste.w || null, grund: liste.grund };
 
-    const kopf = await projektKopfLesen(page);
-    const fakten = (kopf && kopf.fakten.join(" | ")) || "";
-    const weltTreffer = WELT_KUNDEN.filter((k) => fakten.includes(k));
-    if (weltTreffer.length) {
-      return { statut: "BLOCKED", lu: { projekt: p.titel, kopf, welt_kunde: weltTreffer },
-        grund: `le projet de travail « ${p.titel} » porte un client du monde des quatorze jours (« ${weltTreffer.join(", ")} »). « übernehmen » verserait les A-Nummern et les noms de chantier de la campagne dans un projet fabrique par la recette : unbekannteNummern cesserait de proposer ces numeros pour tout le monde, les Einsätze reels seraient rattaches a ce projet, et rien ne le defait (ordre du 13.09 : ne pas effacer les donnees de test). Precondition qui manque : une Baustelle au plan dont le Kunde n appartient PAS a la campagne, pour que « Passende Baustellen dieses Kunden » ait de quoi proposer sans rien annexer` };
+    // (0) LE CONTRAT. Le registre se remplit du plan (Kunde + numeros du
+    //     Kasten) : sans groupe « BE-PM Kunde », le Kasten du contrat n a pas
+    //     son Kunde, et creer un projet ne servirait a rien.
+    const gruppen = ((await registerLesen(page)) || []).filter((x) => x.kunde);
+    const gruppe = gruppen.find((x) => x.kunde === KUNDE_STABIL);
+    if (!gruppe) {
+      return { statut: "BLOCKED", lu: { register: gruppen.map((x) => x.zeile).slice(0, 12), welt_kunden: WELT_KUNDEN },
+        grund: `${ENTSCHEIDUNG_19}. Le Baustellen-Register ne porte aucun groupe « ${KUNDE_STABIL} » : le Kasten « ${EL2_MARKE} Probekasten 2026-10-07 » que le lot einsatzleiter-2 pose avant ce profil (jeudi 08.10, A-Nummer BE-EL2-A1) n a pas le Kunde du contrat. Precondition : « ${KUNDE_STABIL} » dans le champ Kunde du jour de ce Kasten (lot einsatzleiter-2). Rien n a ete cree ni rattache` };
     }
 
-    const lesen = () => page.evaluate((E) => {
-      const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-      const sek = [...document.querySelectorAll("section.sec")].find((s) => {
-        const x = s.querySelector(".sec-n");
-        return x && (x.innerText || "").includes(E.baustellen);
-      });
-      if (!sek) return null;
-      return {
-        zugeordnet: [...sek.querySelectorAll(".uk-fakten span")].map((s) => n(s.innerText)),
-        vorschlaege: [...sek.querySelectorAll(".kf-lt-akt button")].map((b) => n(b.innerText)),
-        handFeld: !!sek.querySelector(".fgrid input.inp"),
-      };
-    }, IC);
+    // (1) LE KUNDENPROJEKT.
+    const kp = await kundenProjektOeffnen(page, o);
+    if (!kp.ok) return { statut: kp.statut || "BLOCKED", lu: { gruppe, ...(kp.lu || {}) }, grund: kp.grund };
+    const vorbedingung = [...kp.vorbedingung];
 
-    const vorher = await lesen();
-    if (!vorher) return { statut: "BLOCKED", lu: null, grund: "aucune section « 🛠 » (BAUSTELLEN DES PROJEKTS) dans le projet ouvert" };
-    if (!vorher.vorschlaege.length) {
-      return { statut: "BLOCKED", lu: { vorher, projekt: p.titel, kopf, welt_kunden: WELT_KUNDEN },
-        grund: `${ENTSCHEIDUNG_19}. aucune vignette « übernehmen » : le bloc « Passende Baustellen dieses Kunden » est vide, donc le plan ne porte aucune Baustelle de ce client qui ne soit deja rattachee a ce projet. C est le cas ATTENDU sur le monde VT2609 : ses sept chantiers portent ${WELT_KUNDEN.length} clients, tous de la campagne, et ce lot refuse de donner l un d eux a son projet (point 6 de l en-tete). Precondition qui manque, et que seul le pupitre peut poser : une Baustelle au plan dont le Kunde n appartient pas a la campagne` };
+    const lesen = () => baustellenAbschnittLesen(page);
+    let vorher = (await bisWahr(lesen, (x) => !!x, 20)).wert;
+    if (!vorher) return { statut: "BLOCKED", lu: { projekt: KUNDEN_PROJEKT }, grund: "aucune section « 🛠 » (BAUSTELLEN DES PROJEKTS) dans le Kundenprojekt ouvert" };
+
+    // Un reste d un tour precedent (rattachement pose, retrait rate) : c est
+    // NOTRE Zuordnung, sur NOTRE projet ; elle se retire d abord.
+    const altRest = vorher.zugeordnet.filter((z) => z.text.includes(EL2_MARKE)).map((z) => z.text);
+    if (altRest.length) {
+      const r = await zuordnungenEntfernen(page, altRest);
+      if (!r.ok) {
+        return { statut: "BLOCKED", lu: { projekt: KUNDEN_PROJEKT, vorher, rest: altRest, ruecknahme: r,
+          rueckstand: `⚠ la Zuordnung d un tour precedent reste sur « ${KUNDEN_PROJEKT} » : ${altRest.join(" · ")} — a retirer par ses « × »` },
+          grund: `un rattachement laisse par un tour precedent ne se retire pas : ${r.grund}` };
+      }
+      vorbedingung.push(`rattachement d un tour precedent retire d abord : ${altRest.join(" · ")}`);
+      vorher = (await bisWahr(lesen, (x) => !!x, 20)).wert || vorher;
     }
 
-    const ziel = vorher.vorschlaege[0];
-    const vorherToasts = await toastSchluessel(page);
-    const geklickt = await page.evaluate(({ E, t }) => {
-      const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-      const sek = [...document.querySelectorAll("section.sec")].find((s) => {
-        const x = s.querySelector(".sec-n");
-        return x && (x.innerText || "").includes(E.baustellen);
-      });
-      const b = sek && [...sek.querySelectorAll(".kf-lt-akt button")].find((x) => n(x.innerText) === n(t));
-      if (!b || b.disabled) return false;
-      b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return true;
-    }, { E: IC, t: ziel });
-    if (!geklickt) return { statut: "FAIL", lu: { vorher }, grund: `la vignette « ${ziel} » ne se laisse pas cliquer` };
-
-    const toasts = await toaster(page, { sekunden: 20, vorher: vorherToasts });
-    if (istKollision(toasts)) return { statut: "BLOCKED", lu: { vorher, toasts }, grund: "collision d ecriture sur state:projekte (REZEPTE §6.4)" };
-    const fehler = fehlerToast(toasts);
-    if (fehler) return { statut: "FAIL", lu: { vorher, toasts }, grund: `« übernehmen » est refuse : « ${fehler.text} »` };
-
-    // Le nom du chantier tel que la vignette le porte : « ➕ <nom> · A-Nr … · n Schichten ».
+    // (2) LA VIGNETTE DU CONTRAT, ET ELLE SEULE.
+    const ziel = vorher.vorschlaege.find((v) => v.includes(EL2_MARKE));
+    if (!ziel) {
+      return { statut: "BLOCKED", lu: { projekt: KUNDEN_PROJEKT, gruppe, vorher },
+        grund: vorher.vorschlaege.length
+          ? `le bloc « Passende Baustellen dieses Kunden » propose ${vorher.vorschlaege.length} vignette(s) sous « ${KUNDE_STABIL} », aucune du Kasten « ${EL2_MARKE} … » : ce lot ne rattache que le Kasten du contrat (${vorher.vorschlaege.join(" | ")})`
+          : `le registre porte le groupe « ${KUNDE_STABIL} » (${gruppe.zeile}), mais « Passende Baustellen dieses Kunden » est vide pour « ${KUNDEN_PROJEKT} » : le Kasten du contrat y est deja rattache par un autre chemin (Projekt-Nr, A-Nummer ou nom)` };
+    }
+    // LA PORTE DE RETOUR, CONSTATEE AVANT DE POSER : les « × » de la section
+    // sont rendus sous le MEME `darfSchreiben` que cette vignette et que le
+    // champ « von Hand zuordnen ». Voir l une, c est savoir que l autre nait.
+    const rueckweg = { vignette: true, handFeld: vorher.handFeld,
+      beleg: "« × » (button.edp-del) rendu sous le meme darfSchreiben que la vignette (ProjekteBereich.jsx, section 🛠)" };
     const name = ziel.replace(/^\S+\s*/, "").split(" · ")[0].trim();
-    const nach = await bisWahr(lesen, (x) => x.zugeordnet.some((z) => z.includes(name)), 45);
-    await schreibungenAbwarten(page, 60);
-    if (!nach.ok) {
-      return { statut: "FAIL", lu: { vorher, nachher: nach.wert, name, toasts },
-        grund: `le chantier « ${name} » ne parait pas dans « BAUSTELLEN DES PROJEKTS » apres le clic « übernehmen »` };
-    }
-    const nochVorgeschlagen = (nach.wert.vorschlaege || []).includes(ziel);
+    const anrTeil = ziel.split(" · ").find((t) => t.startsWith("A-Nr "));
+    const anrs = anrTeil ? anrTeil.slice(5).split(",").map((x) => x.trim()).filter(Boolean) : [];
+    const vorherTexte = new Set(vorher.zugeordnet.map((z) => z.text));
+    /** Les Zuordnungen que CE geste a posees : absentes avant, et portant le
+     *  nom, une A-Nummer de la vignette, ou la marque du contrat. */
+    const unsere = (x) => ((x && x.zugeordnet) || []).map((z) => z.text)
+      .filter((t) => !vorherTexte.has(t) && (t.includes(name) || t.includes(EL2_MARKE) || anrs.some((a) => t.includes(a))));
+    const drin = (x) => !!x && x.zugeordnet.some((z) => z.text.includes(name))
+      && anrs.every((a) => x.zugeordnet.some((z) => z.text.includes(a)))
+      && !x.vorschlaege.some((v) => v.includes(name));
 
-    // Relecture severe : aller-retour par la liste, donc requete refaite.
-    const wieder = await neuLesen(page, o);
-    const endlich = wieder.ok ? await lesen() : null;
-    if (!endlich || !endlich.zugeordnet.some((z) => z.includes(name))) {
-      return { statut: "FAIL", lu: { nachher: nach.wert, endlich, name },
-        grund: `le rattachement de « ${name} » ne survit pas a la relecture du magasin` };
+    let ergebnis = null;
+    try {
+      await toastsHorchen(page);
+      await toastsHolen(page);
+      if (!(await vignetteKlicken(page, ziel))) {
+        ergebnis = { statut: "FAIL", lu: { vorher, ziel }, grund: `la vignette « ${ziel} » ne se laisse pas cliquer` };
+      } else {
+        const a = await effektAbwarten(page, lesen, drin);
+        if (a.art === "kollision") {
+          ergebnis = { statut: "BLOCKED", lu: { vorher, toasts: a.toasts }, grund: "collision d ecriture sur state:projekte (REZEPTE §6.4)" };
+        } else if (a.art === "refus") {
+          ergebnis = { statut: "FAIL", lu: { vorher, toasts: a.toasts }, grund: `« übernehmen » est refuse : « ${a.refus.text} »` };
+        } else {
+          // UN rechargement, meme quand l ecran a deja redit le fait : il peut
+          // peindre ce que le magasin n a pas garde (doctrine B).
+          const nl = await nachSchreibenNeuLaden(page);
+          const auf = nl.ok ? await kundenProjektOeffnen(page, o) : { ok: false, grund: nl.grund };
+          const relu = auf.ok ? await bisWahr(lesen, (x) => drin(x), ELEMENT_S) : { ok: false, wert: null };
+          if (!relu.ok) {
+            ergebnis = { statut: "FAIL",
+              lu: { vorher, am_schirm: a.lu, nach_dem_laden: relu.wert, anzeige_s: a.sekunden, schreibungen: nl.schreibungen, toasts: a.toasts },
+              grund: a.art === "effekt"
+                ? `le rattachement de « ${name} » se lisait a l ecran (${a.sekunden} s) et ne se relit plus apres le rechargement : state:projekte ne l a pas garde${auf.ok ? "" : ` (${auf.grund})`}`
+                : `« ${name} » ne parait pas dans « BAUSTELLEN DES PROJEKTS » ${a.sekunden} s apres « übernehmen », ni apres le rechargement${auf.ok ? "" : ` (${auf.grund})`}` };
+          } else {
+            ergebnis = { statut: "PASS", lu: { angehaengt: { name, anrs, anzeige_s: a.sekunden,
+              nach_dem_laden: relu.wert.zugeordnet.map((z) => z.text) } } };
+          }
+        }
+      }
+    } catch (e) {
+      ergebnis = { statut: "FAIL", lu: null, grund: `exception pendant le rattachement : ${String((e && e.message) || e).slice(0, 200)}` };
     }
 
-    // LA SECONDE MOITIE DU GESTE, jugee et non plus seulement notee. Si
-    // drin() (logic.js:80-83) cessait de reconnaitre le rattachement, la
-    // vignette resterait cliquable et un second clic ferait le geste deux
-    // fois : c est un defaut, pas une note en bas de page.
-    if (endlich.vorschlaege.includes(ziel)) {
-      return { statut: "FAIL", lu: { vorher, endlich, name, ziel, toasts },
-        grund: `le chantier « ${name} » est rattache, mais sa vignette « übernehmen » reste proposee : un second clic le rattacherait une deuxieme fois (drin() ne reconnait pas le rattachement qu il vient de faire)` };
-    }
-    // Le compte, lui, ne se compare que SOUS le plafond de l ecran : la
-    // liste est tronquee a huit (ProjekteBereich.jsx:717, slice(0, 8)), donc
-    // au-dela une vignette qui part est remplacee par la neuvieme et le
-    // total ne bouge pas. On le dit, au lieu de juger sur un chiffre que
-    // l ecran n a jamais promis.
-    const PLAFOND = 8;
-    const zaehlbar = vorher.vorschlaege.length < PLAFOND;
-    if (zaehlbar && endlich.vorschlaege.length !== vorher.vorschlaege.length - 1) {
-      return { statut: "FAIL", lu: { vorher, endlich, name, toasts },
-        grund: `les Vorschläge passent de ${vorher.vorschlaege.length} a ${endlich.vorschlaege.length} apres un seul « übernehmen » : une proposition, et une seule, devait disparaitre` };
+    // (3) LE RETRAIT — sur tous les chemins : un rattachement peut avoir ete
+    //     ecrit meme quand sa relecture a echoue.
+    let rueck = { ok: true, weg: [], noetig: false };
+    let zurueck = null;
+    try {
+      if ((await wo(page)).stufe !== "projekt") {
+        const wieder = await kundenProjektOeffnen(page, o);
+        if (!wieder.ok) throw new Error(`le Kundenprojekt ne se rouvre pas pour le retrait : ${wieder.grund}`);
+      }
+      const jetzt = (await bisWahr(lesen, (x) => !!x, 20)).wert;
+      const zuEntfernen = unsere(jetzt);
+      if (zuEntfernen.length) {
+        rueck = { ...(await zuordnungenEntfernen(page, zuEntfernen)), noetig: true, texte: zuEntfernen };
+        if (rueck.ok) {
+          const nl = await nachSchreibenNeuLaden(page);
+          const auf = nl.ok ? await kundenProjektOeffnen(page, o) : { ok: false, grund: nl.grund };
+          const relu = auf.ok
+            ? await bisWahr(lesen, (x) => !!x && !unsere(x).length && x.vorschlaege.some((v) => v.includes(name)), ELEMENT_S)
+            : { ok: false, wert: null };
+          zurueck = relu.wert;
+          if (!relu.ok) {
+            rueck = { ...rueck, ok: false,
+              grund: auf.ok
+                ? `apres le retrait et un rechargement, la section ne revient pas a son etat d avant : Zuordnungen du lot encore la « ${unsere(relu.wert).join(" · ") || "aucune"} », vignette « ${name} » ${relu.wert && relu.wert.vorschlaege.some((v) => v.includes(name)) ? "revenue" : "absente"}`
+                : `relecture du retrait impossible : ${auf.grund}` };
+          }
+        }
+      }
+    } catch (e) {
+      rueck = { ...rueck, ok: false, grund: `exception pendant le retrait : ${String((e && e.message) || e).slice(0, 200)}` };
     }
 
+    const rueckstand = rueck.ok
+      ? `aucun rattachement : « ${KUNDEN_PROJEKT} » (Kunde « ${KUNDE_STABIL} », ${KUNDEN_PNR}) ne porte pas « ${name} » ; le projet reste, sans Zuordnung, et se reprend au tour suivant`
+      : `⚠ « ${KUNDEN_PROJEKT} » porte PEUT-ETRE ENCORE ${(rueck.texte || unsere(zurueck)).join(" · ") || "le rattachement du Kasten du contrat"} — a retirer au pupitre par les « × » de « BAUSTELLEN DES PROJEKTS » : ${rueck.grund}`;
+
+    if (ergebnis.statut !== "PASS") {
+      return { statut: ergebnis.statut,
+        lu: { ...(ergebnis.lu || {}), projekt: KUNDEN_PROJEKT, ziel, vorbedingung, ruecknahme: rueck, rueckstand },
+        grund: ergebnis.grund };
+    }
+    if (!rueck.ok || !rueck.noetig) {
+      return { statut: "FAIL",
+        lu: { ...ergebnis.lu, projekt: KUNDEN_PROJEKT, ziel, vorbedingung, ruecknahme: rueck, rueckstand },
+        grund: rueck.noetig
+          ? `le rattachement est relu, mais son RETRAIT ne l est pas : ${rueck.grund}`
+          : "le rattachement est relu, mais aucune Zuordnung du lot n est retrouvee a retirer : le retrait n a pas ete joue" };
+    }
     return { statut: "PASS", lu: {
-      projekt: p.titel, uebernommen: ziel, name,
-      vorher_zugeordnet: vorher.zugeordnet, vorher_vorschlaege: vorher.vorschlaege.length,
-      nachher_zugeordnet: endlich.zugeordnet, nachher_vorschlaege: endlich.vorschlaege.length,
-      vignette_direkt_nach_dem_klick: nochVorgeschlagen,
-      anzahl_geprueft: zaehlbar ? `oui : ${vorher.vorschlaege.length} → ${endlich.vorschlaege.length}` : `non : l ecran plafonne la liste a ${PLAFOND} vignettes, le total ne peut pas baisser`,
-      toasts,
+      projekt: KUNDEN_PROJEKT, kunde: KUNDE_STABIL, gruppe: gruppe.zeile, uebernommen: ziel, ...ergebnis.lu,
+      rueckweg,
+      retrait: { weg: rueck.weg, nach_dem_laden: zurueck ? zurueck.zugeordnet.map((z) => z.text) : null, vignette_zurueck: true },
+      vorbedingung: vorbedingung.join(" ; ") || "aucune",
+      rueckstand,
     } };
   },
 
@@ -2090,6 +2396,22 @@ export const GESTE = {
   //  cartes la-dessus annoncerait au pupitre des accords qui n existent pas
   //  et cacherait ceux qui existent. On ouvre, et on lit la pastille de
   //  LIGNE dans la section ⚖ — la seule qui porte un statut de Nachtrag.
+  //
+  //  24.09.2026 — LA PAIRE SEMOIR / CONSOMMATEUR, ET LE DELAI QUI BRULAIT LA
+  //  CIBLE (⑨ de l en-tete).
+  //   · Ce geste CONSOMME un Nachtrag « genehmigt » marque BE-PM. Il nait de
+  //     deux semoirs : pm-nachtrag-circuit (ce lot) le DEPOSE « eingereicht »,
+  //     le maillon ⑦ de chefin-nachtrag (be/gf-2.mjs) l ACCORDE. Les deux
+  //     sont PASS, donc `--nur-offen` ne les rejoue plus : le stock est ce
+  //     qu ils ont laisse. Le tour 4 (23.09, 21:00) a accorde trois lignes
+  //     « N-001 » (0917070430, 0917091532, 0917100639) : trois essais.
+  //     Quand le stock est vide, le motif du BLOCKED le dit, compte les
+  //     « eingereicht » marques qui attendent l accord, et nomme les deux
+  //     lancements a rejouer — dans cet ordre.
+  //   · La cible est sans retour : l effet s attend 240 s par element, puis
+  //     se relit apres UN rechargement, et un FAIL ne se prononce qu apres
+  //     lui. 45 s sous le balayage transformaient un Nachtrag bel et bien
+  //     facture en FAIL, et le genehmigt etait perdu pour le tour suivant.
   // ----------------------------------------------------------
   "pm-nachtrag-abrechnen": async (page, o) => {
     const liste = await zurListe(page, o);
@@ -2108,13 +2430,18 @@ export const GESTE = {
         continue;
       }
       const n = await nachtraegeLesen(page);
+      const zeilen = (n && n.zeilen) || [];
       // La pastille verte, et elle seule : « abgerechnet » est bleue, un
       // refus est rouge. On ne trie pas sur le nombre de transitions, ce
       // serait supposer ce que ce geste va justement mesurer.
-      const gruen = ((n && n.zeilen) || [])
-        .filter((z) => String(z.statusKlasse || "").split(/\s+/).includes("gruen"));
+      const gruen = zeilen.filter((z) => String(z.statusKlasse || "").split(/\s+/).includes("gruen"));
+      // Le stock du semoir : les lignes marquees qui attendent l accord de la
+      // Geschäftsführung (orange, une seule suite offerte a ce profil).
+      const wartend = zeilen.filter((z) => String(z.statusKlasse || "").split(/\s+/).includes("orange")
+        && z.uebergaenge.length === 1 && String(z.begruendung || "").startsWith(MARKE));
       durchsucht.push({ projekt: k.titel, gelesen: true,
-        genehmigt: gruen.map((z) => ({ nr: z.nr, betreff: z.betreff, begruendung: z.begruendung, betrag: z.betrag })) });
+        genehmigt: gruen.map((z) => ({ nr: z.nr, betreff: z.betreff, begruendung: z.begruendung, betrag: z.betrag })),
+        eingereicht_markiert: wartend.map((z) => ({ nr: z.nr, betreff: z.betreff })) });
       const meins = gruen.find((z) => (nachtragNr && z.nr === nachtragNr)
         || String(z.begruendung || "").startsWith(MARKE));
       if (meins) { ziel = { projekt: k.titel, zeile: meins }; break; }
@@ -2123,12 +2450,18 @@ export const GESTE = {
     }
 
     if (!ziel) {
+      const wartend = durchsucht.reduce((s, d) => s + ((d.eingereicht_markiert || []).length), 0);
       return { statut: "BLOCKED", lu: {
         durchsucht,
         be_projekte: beProjekte.map((k) => k.titel),
         projekte_gesamt: karten.length,
         marke_verlangt: MARKE,
-      }, grund: `aucun Nachtrag « genehmigt » portant la marque « ${MARKE} » dans un projet du bloc BE. Ce pas part du seul statut « genehmigt » (NACHTRAG_UEBERGANG.genehmigt), et seule la Geschäftsführung peut accorder (SCHREIB_BEREICHE.nachtrag_entscheiden = master, chefin). Precondition a fabriquer par le pupitre : faire accorder par le compte chefin le Nachtrag « eingereicht » que pm-nachtrag-circuit vient de deposer — il porte la Begründung « ${MARKE} … » —, puis rejouer cette ancre seule (be-lauf --profil projektmanager --anker pm-nachtrag-abrechnen). Ce qui est vu et NON pris pour cible reste intact : ni les Nachträge de la campagne, ni le temoin « BE-GF2 » du lot gf-2, qui doit pouvoir etre rejoue — « abgerechnet » est sans retour et sans Papierkorb` };
+        stock: { genehmigt: 0, eingereicht_markiert: wartend },
+      }, grund: `aucun Nachtrag « genehmigt » portant la marque « ${MARKE} » dans les huit premiers projets du bloc BE : le stock du semoir est vide. Ce pas part du seul statut « genehmigt » (NACHTRAG_UEBERGANG.genehmigt), et seule la Geschäftsführung accorde (SCHREIB_BEREICHE.nachtrag_entscheiden = master, chefin). `
+        + (wartend
+          ? `${wartend} ligne(s) « eingereicht » marquee(s) ${MARKE} attendent l accord : rejouer le maillon ⑦ de chefin-nachtrag (be-lauf --profil gf --anker chefin-nachtrag --register-nur PASS), puis cette ancre seule. `
+          : `Aucune ligne « eingereicht » marquee ${MARKE} non plus : rejouer d abord le depot (be-lauf --profil projektmanager --anker pm-nachtrag-circuit --register-nur PASS), puis l accord (be-lauf --profil gf --anker chefin-nachtrag --register-nur PASS), puis cette ancre seule. `)
+        + `Ce qui est vu et NON pris pour cible reste intact : ni les Nachträge de la campagne, ni le temoin « BE-GF2 » du lot gf-2 — « abgerechnet » est sans retour et sans Papierkorb` };
     }
 
     const vorher = ziel.zeile;
@@ -2136,6 +2469,8 @@ export const GESTE = {
       return { statut: "FAIL", lu: { ziel },
         grund: `un Nachtrag « genehmigt » offre ${vorher.uebergaenge.length} transition(s) (${vorher.uebergaenge.join(" / ")}) alors que le chemin n en prevoit qu une : abgerechnet` };
     }
+    await toastsHorchen(page);
+    await toastsHolen(page);
     const k1 = await uebergangKlicken(page, vorher.nr, 0);
     if (!k1.ok) return { statut: "FAIL", lu: { ziel }, grund: k1.grund };
 
@@ -2147,24 +2482,43 @@ export const GESTE = {
     }
     const box = box0.wert;
     if (!box.text.includes(vorher.nr)) {
+      await boxAbbrechen(page);
       return { statut: "FAIL", lu: { box, vorher },
-        grund: `la boite ne nomme pas le Nachtrag ni son montant (lu : « ${box.text} »)` };
+        grund: `la boite ne nomme pas le Nachtrag ni son montant (lu : « ${box.text} ») — elle a ete refermee sans rien decider, le Nachtrag reste « genehmigt »` };
     }
-    const vorherToasts = await toastSchluessel(page);
-    if (!(await boxOk(page))) return { statut: "FAIL", lu: { box }, grund: "le bouton de confirmation de la boite ne se laisse pas cliquer" };
-
-    const toasts = await toaster(page, { sekunden: 25, vorher: vorherToasts });
-    if (istKollision(toasts)) return { statut: "BLOCKED", lu: { box, toasts }, grund: "collision d ecriture sur state:nachtraege (REZEPTE §6.4)" };
-    const fehler = fehlerToast(toasts);
-    if (fehler) return { statut: "FAIL", lu: { box, toasts }, grund: `le pas « abgerechnet » est refuse : « ${fehler.text} »` };
-
-    const nach = await statusAbwarten(page, vorher.nr, "blau", 45);
-    await schreibungenAbwarten(page, 60);
-    if (!nach.ok) {
-      return { statut: "FAIL", lu: { vorher, gelesen: nach.wert, box, toasts },
-        grund: `la pastille de ${vorher.nr} ne passe pas a la couleur de « abgerechnet » (classe lue : « ${nach.wert && nach.wert.statusKlasse} »)` };
+    // Une boite qui demanderait un jour un motif ou un mot est servie telle
+    // qu elle est : on remplit ce qu elle demande, on ne force aucun bouton.
+    const antwort = await boxBeantworten(page, `${MARKE} ${LAUF} · pm-nachtrag-abrechnen : Rechnung gestellt (Funktionsprüfung)`);
+    if (!antwort.ok) {
+      if (await boxOffen(page)) await boxAbbrechen(page);
+      return { statut: "FAIL", lu: { box: antwort.box || box, vorher },
+        grund: `« Bist du sicher? » sur « abgerechnet » : ${antwort.grund} — rien n a ete decide, le Nachtrag reste « genehmigt »` };
     }
-    const zeile = nach.wert;
+
+    // LA PASTILLE BLEUE, PAR ELEMENT, 240 s ; puis UN rechargement.
+    const zeileLesen = async () => {
+      const l = await nachtraegeLesen(page);
+      return (l && l.zeilen.find((z) => z.nr === vorher.nr)) || null;
+    };
+    const blau = (z) => !!z && String(z.statusKlasse || "").split(/\s+/).includes("blau");
+    const a = await effektAbwarten(page, zeileLesen, blau);
+    if (a.art === "kollision") return { statut: "BLOCKED", lu: { box, toasts: a.toasts }, grund: "collision d ecriture sur state:nachtraege (REZEPTE §6.4)" };
+    if (a.art === "refus") return { statut: "FAIL", lu: { box, toasts: a.toasts }, grund: `le pas « abgerechnet » est refuse : « ${a.refus.text} »` };
+    const nl = await nachSchreibenNeuLaden(page);
+    let relu = { ok: false, wert: null };
+    let wiederAuf = { ok: false, grund: nl.grund };
+    if (nl.ok) {
+      const l2 = await zurListe(page, o);
+      wiederAuf = l2.ok ? await karteOeffnen(page, ziel.projekt) : { ok: false, grund: l2.grund };
+      if (wiederAuf.ok) relu = await bisWahr(zeileLesen, blau, ELEMENT_S);
+    }
+    if (!relu.ok) {
+      return { statut: "FAIL", lu: { vorher, am_schirm: a.lu, anzeige_s: a.sekunden, nach_dem_laden: relu.wert, schreibungen: nl.schreibungen, box, toasts: a.toasts },
+        grund: a.art === "effekt"
+          ? `la pastille de ${vorher.nr} est passee au bleu a l ecran (${a.sekunden} s) mais ne se relit plus bleue apres le rechargement${wiederAuf.ok ? "" : ` (${wiederAuf.grund})`} : state:nachtraege n a pas garde « abgerechnet »`
+          : `la pastille de ${vorher.nr} ne passe pas a la couleur de « abgerechnet » (classe lue : « ${a.lu && a.lu.statusKlasse} », ${a.sekunden} s), ni apres le rechargement${wiederAuf.ok ? "" : ` (${wiederAuf.grund})`}` };
+    }
+    const zeile = relu.wert;
     if (zeile.uebergaenge.length) {
       return { statut: "FAIL", lu: { zeile },
         grund: `« abgerechnet » offre encore ${zeile.uebergaenge.length} transition(s) (${zeile.uebergaenge.join(" / ")}) : c est le seul statut terminal du circuit` };
@@ -2174,9 +2528,10 @@ export const GESTE = {
       projekt: ziel.projekt, nr: vorher.nr,
       vorher: { status: vorher.status, klasse: vorher.statusKlasse, betrag: vorher.betrag },
       box: { kopf: box.kopf, text: box.text, details: box.details, okLabel: box.okLabel },
-      nachher: { status: zeile.status, klasse: zeile.statusKlasse, uebergaenge: zeile.uebergaenge },
+      nachher: { status: zeile.status, klasse: zeile.statusKlasse, uebergaenge: zeile.uebergaenge, anzeige_s: a.art === "effekt" ? a.sekunden : null, nach_dem_laden: true },
       marke: { verlangt: MARKE, begruendung: vorher.begruendung, nummer_des_laufs: nachtragNr },
-      durchsucht, toasts,
+      durchsucht, toasts: a.toasts,
+      rueckstand: `le Nachtrag ${vorher.nr} de « ${ziel.projekt} » (objet du bloc BE, marque ${MARKE}) est « abgerechnet » : c est le geste, et il est sans retour. Les autres lignes « genehmigt » marquees restent en stock pour un rejeu`,
       hinweis: "seuls les projets du bloc BE ont ete ouverts, et seule une ligne portant la marque de ce lot a ete facturee : ce qui a ete VU ailleurs figure sous « durchsucht » et n a pas ete touche",
     } };
   },
