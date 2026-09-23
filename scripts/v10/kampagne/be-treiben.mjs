@@ -47,7 +47,7 @@
 //    node scripts/v10/kampagne/be-treiben.mjs --mit-sitzung       (piege : voir plus haut)
 // ============================================================
 import { spawnSync } from "node:child_process";
-import { readFileSync, writeFileSync, existsSync } from "node:fs";
+import { readFileSync, writeFileSync, existsSync, unlinkSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { SPIELER_VON_PROFIL } from "./be-lauf.mjs";
@@ -189,30 +189,127 @@ console.log(`build servi par le staging : ${gedient}`);
 //  des defauts. `--ohne-vorspiel` le saute, pour un essai a une ancre.
 // ============================================================
 const VORSPIEL_MONAT = "2026-10";   // le mois de l horloge des recettes (be-lauf, --tag 2026-10-07)
-if (!drapeau("ohne-vorspiel")) {
-  console.log(`\n── Vorspiel · le mois de l horloge (${VORSPIEL_MONAT}) doit etre ouvert : chefin-monat-oeffnen sous chefin ──`);
-  const AUSGABE = join(REPO, "docs", "AUTOPILOT", "VT2609", "PROBE", ".vorspiel-monat.json");
+// Le chemin est un CONTRAT : be/kraftstoff-1.mjs (`vorspielSagtOffen`) le relit
+// comme constat que le mois est ouvert. Il est ignore par git depuis a28228c2.
+const VORSPIEL_AUSGABE = join(REPO, "docs", "AUTOPILOT", "VT2609", "PROBE", ".vorspiel-monat.json");
+const schlafen = (ms) => { try { Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms); } catch { const t = Date.now(); while (Date.now() - t < ms) { /* attente */ } } };
+const zeitUeberschritten = (r) => !!(r && r.error && (r.error.code === "ETIMEDOUT" || /timed? ?out/i.test(String(r.error.message || "")))) || !!(r && r.signal === "SIGTERM");
+
+// ============================================================
+//  24.09.2026 — CONTRE-VERIFICATION DU VORSPIEL. Trois trous, et le premier
+//  a ete MESURE le 23.09 a 18:42Z sur ce meme geste.
+//
+//  ① UN ESSAI QUI N A RIEN LU N EST PAS UN MOIS CLOS. « la recette n a pas
+//     ete JOUEE — le coureur l a sautee : ecran INDECIS apres 312 s » (famine,
+//     ou service worker juste apres une bascule : la premiere sonde d ecran est
+//     jetable) rend BLOCKED avec `lu: null`. Le conducteur s arretait alors en
+//     ecrivant « LE MOIS N EST PAS OUVERT » — un fait qu aucun ecran n avait dit.
+//     On rejoue UNE fois, apres 30 s, et SEULEMENT si le premier essai n a pas
+//     LU 2026-10 (pas de ligne, recette sautee, navigation ratee, panneau non
+//     rendu). Un FAIL, un « clos sans porte », un mois relu clos ne se rejouent
+//     pas : ce sont des faits. Jamais apres un depassement du cap (le coureur
+//     orphelin tiendrait encore le profil chefin). Le second essai est juge par
+//     la MEME regle : rien ne se ramollit.
+//  ② UN FICHIER D HIER N EST PAS LE VERDICT DU JOUR. `--ausgabe` n etait pas
+//     efface avant le lancement : un be-lauf tue au cap, ou qui jette avant
+//     d ecrire, laissait le conducteur relire la ligne du tour precedent — un
+//     PASS d hier aurait ouvert le tour. On l efface avant CHAQUE essai.
+//  ③ LE PASS DOIT NOMMER LE MOIS. gf-3 rouvre le mois de l horloge DE LA PAGE
+//     (`monatJetzt`). Une horloge de page qui retomberait au temps reel
+//     (2026-09, clos par le Drehbuch) ferait rouvrir 2026-09 et rendre PASS :
+//     le PASS ne vaut que si `lu.monat` est VORSPIEL_MONAT.
+// ============================================================
+function vorspielEssai() {
+  try { unlinkSync(VORSPIEL_AUSGABE); } catch { /* absent : rien a effacer */ }
   const v = lauf([join(REPO, "scripts", "v10", "kampagne", "be-lauf.mjs"), "--profil", "gf", "--anker", "chefin-monat-oeffnen",
-    "--register-nur", "PASS,FAIL", "--ausgabe", AUSGABE], 20 * 60);
+    "--register-nur", "PASS,FAIL", "--ausgabe", VORSPIEL_AUSGABE], 20 * 60);
   const vs = String(v.stdout || "");
   process.stdout.write(vs.split("\n").map((l) => "   " + l).join("\n") + "\n");
   if (v.stderr && v.stderr.trim()) console.log("   [stderr] " + String(v.stderr).slice(0, 400).replace(/\n/g, "\n   "));
   let zeile = null;
-  try { zeile = JSON.parse(readFileSync(AUSGABE, "utf8")).find((x) => x && x.ref && x.ref.anker === "chefin-monat-oeffnen") || null; } catch { zeile = null; }
-  const besucht = (zeile && zeile.lu && Array.isArray(zeile.lu.besucht)) ? zeile.lu.besucht : [];
-  const schonOffen = besucht.some((b) => b && b.monat === VORSPIEL_MONAT && /rien a rouvrir/.test(String(b.warum || "")));
-  const wieder = !!(zeile && zeile.statut === "PASS");
-  if (!wieder && !schonOffen) {
-    console.error(`\nLE MOIS DE L HORLOGE ${VORSPIEL_MONAT} N EST PAS OUVERT, ON S ARRETE : `
-      + (zeile ? `${zeile.statut} — ${String(zeile.grund || "").slice(0, 600)}` : `aucune ligne de verdict (${v.error ? String(v.error.message) : "sortie vide, code " + v.status})`));
-    console.error("Tout ce qui serait mesure derriere ce verrou se lirait comme un defaut. Rouvrir a la main (Lohn-Monat › MONATSABSCHLUSS › « Monat wieder öffnen », un motif, « Öffnen ») ou corriger gf-3, puis relancer.");
-    process.exit(4);
+  try { zeile = JSON.parse(readFileSync(VORSPIEL_AUSGABE, "utf8")).find((x) => x && x.ref && x.ref.anker === "chefin-monat-oeffnen") || null; } catch { zeile = null; }
+  const lu = (zeile && zeile.lu) || null;
+  const besucht = (lu && Array.isArray(lu.besucht)) ? lu.besucht : [];
+  const hier = besucht.find((b) => b && b.monat === VORSPIEL_MONAT) || null;
+  const wieder = !!(zeile && zeile.statut === "PASS" && lu && lu.monat === VORSPIEL_MONAT);
+  const anderer = (zeile && zeile.statut === "PASS" && lu && lu.monat !== VORSPIEL_MONAT) ? String(lu.monat || "?") : null;
+  const schonOffen = !!(hier && /rien a rouvrir/.test(String(hier.warum || "")));
+  // LU : PASS et FAIL ont lu le mois ; une visite de ce mois aussi, sauf quand
+  // son panneau n etait meme pas rendu (« aucun panneau MonatsAbschluss »).
+  const gelesen = !!zeile && (zeile.statut === "PASS" || zeile.statut === "FAIL"
+    || (!!hier && !/^aucun panneau/.test(String(hier.warum || ""))));
+  return { v, zeile, wieder, anderer, schonOffen, gelesen, cap: zeitUeberschritten(v) };
+}
+
+/** Rend { ok } : vrai seulement si l ECRAN a dit, a cet essai, que le mois
+ *  de l horloge est ouvert (rouvert par PASS, ou relu « rien a rouvrir »). */
+function vorspiel(anlass) {
+  console.log(`\n── ${anlass} · le mois de l horloge (${VORSPIEL_MONAT}) doit etre ouvert : chefin-monat-oeffnen sous chefin ──`);
+  let e = vorspielEssai();
+  if (!e.wieder && !e.schonOffen && !e.gelesen && !e.cap) {
+    console.log(`   premier essai SANS LECTURE de ${VORSPIEL_MONAT} (${e.zeile ? `${e.zeile.statut} — ${String(e.zeile.grund || "").slice(0, 240)}` : `aucune ligne de verdict, code ${e.v.status}`}) :`
+      + " l ecran n a rien dit du mois. Second et dernier essai dans 30 s.");
+    schlafen(30000);
+    e = vorspielEssai();
   }
-  console.log(`   mois de l horloge ${VORSPIEL_MONAT} : ${wieder ? "ROUVERT par le Vorspiel (PASS inscrit au registre gf)" : "deja ouvert (rien inscrit)"}`);
+  if (e.wieder || e.schonOffen) {
+    console.log(`   mois de l horloge ${VORSPIEL_MONAT} : ${e.wieder ? "ROUVERT par le Vorspiel (PASS inscrit au registre gf)" : "deja ouvert (rien inscrit)"}`);
+    return { ok: true };
+  }
+  const was = e.anderer
+    ? `PASS, mais c est ${e.anderer} qui a ete rouvert et non ${VORSPIEL_MONAT} : l horloge de la page n etait pas celle du lauf. ${VORSPIEL_MONAT} n est PAS prouve ouvert, et ${e.anderer} doit etre verifie a la main`
+    : !e.gelesen
+      ? `l ecran n a PAS LU ${VORSPIEL_MONAT}${e.cap ? " (be-lauf coupe au cap de 20 min : son coureur peut encore tenir le profil chefin)" : " apres deux essais"} — on ne sait pas s il est ouvert`
+      : `${VORSPIEL_MONAT} N EST PAS OUVERT`;
+  console.error(`\n${anlass.toUpperCase()} : ${was}. `
+    + (e.zeile ? `${e.zeile.statut} — ${String(e.zeile.grund || "").slice(0, 600)}` : `aucune ligne de verdict (${e.v.error ? String(e.v.error.message) : "sortie vide, code " + e.v.status})`));
+  console.error("Tout ce qui serait mesure derriere ce verrou se lirait comme un defaut. Rouvrir a la main (Lohn-Monat › MONATSABSCHLUSS › « Monat wieder öffnen », un motif, « Öffnen ») ou corriger gf-3, puis relancer.");
+  return { ok: false };
+}
+
+if (!drapeau("ohne-vorspiel") && !vorspiel("Vorspiel").ok) process.exit(4);
+
+// ============================================================
+//  24.09.2026 — LES SEMOIRS, JOUES APRES LE VORSPIEL (le declencheur qui
+//  manquait). be/mitarbeiter-2.mjs ecrit : « Le conducteur la joue en tete de
+//  tour, apres le Vorspiel du mois, sous le compte m01 ». Personne ne la
+//  jouait : be-lauf ne connaissait pas `--saat`, et ce conducteur ne
+//  l appelait pas. Un semoir rate ne coupe PAS le tour : ses consommateurs
+//  rendent BLOCKED en nommant la semence, ce qui est honnete. Il n est joue
+//  que si un de ses consommateurs est dans le tour. `--ohne-saat` le saute.
+// ============================================================
+const SAATEN = [{ profil: "mitarbeiter", saat: "kraftstoff-saat", fuer: ["kraftstoff", "mitarbeiter"] }];
+if (!drapeau("ohne-saat")) for (const s of SAATEN) {
+  if (!s.fuer.some((p) => PROFILE.includes(p))) continue;
+  const aus = join(REPO, "docs", "AUTOPILOT", "local", `saat-${s.saat}.json`);   // docs/AUTOPILOT/local/ est ignore par git
+  try { unlinkSync(aus); } catch { /* absent */ }
+  console.log(`\n── Semoir · ${s.saat} sous ${SPIELER_VON_PROFIL[s.profil] || s.profil} (hors des 469 : registre SAAT-BE-${s.profil}.jsonl) ──`);
+  const r = lauf([join(REPO, "scripts", "v10", "kampagne", "be-lauf.mjs"), "--profil", s.profil, "--saat", s.saat, "--ausgabe", aus], 20 * 60);
+  process.stdout.write(String(r.stdout || "").split("\n").map((l) => "   " + l).join("\n") + "\n");
+  if (r.stderr && r.stderr.trim()) console.log("   [stderr] " + String(r.stderr).slice(0, 400).replace(/\n/g, "\n   "));
+  let z = null;
+  try { z = (JSON.parse(readFileSync(aus, "utf8")) || [])[0] || null; } catch { z = null; }
+  console.log(`   semoir ${s.saat} : ${z ? z.statut : "AUCUNE LIGNE"}${z && z.statut !== "PASS" ? " — " + String(z.grund || "").slice(0, 300) : ""}`
+    + `${z && z.statut === "PASS" ? "" : ` — le tour continue ; ${s.fuer.join(", ")} rendront BLOCKED en nommant la semence`}`);
+}
+
+/** Les lignes qu un profil vient d ecrire a son registre (horloge de ligne >= depart). */
+function zeilenSeit(profil, seitIso) {
+  const datei = join(REPO, "docs", "AUTOPILOT", "VT2609", "PROBE", `BEWEIS-BE-${profil}.jsonl`);
+  if (!existsSync(datei)) return [];
+  const aus = [];
+  for (const zeile of readFileSync(datei, "utf8").split("\n")) {
+    if (!zeile.trim()) continue;
+    let o = null;
+    try { o = JSON.parse(zeile); } catch { continue; }
+    if (o && String(o.zeit || "") >= seitIso) aus.push(o);
+  }
+  return aus;
 }
 
 console.log(`CONDUCTEUR BE · ${PROFILE.length} profil(s) : ${PROFILE.join(", ")}`);
 const bilan = [];
+let monatZu = null;   // le profil apres lequel le mois de l horloge n a pas pu etre rendu
 for (const profil of PROFILE) {
   const spieler = SPIELER_VON_PROFIL[profil] || profil;
   const n = plan.zeilen.filter((z) => z.profil === profil).length;
@@ -267,6 +364,29 @@ LE BUILD A CHANGE PENDANT LE TOUR : ${gedient} devient ${jetzt}. On s'arrete ici
     console.error("Les profils deja joues l ont ete contre l ancien build : les rejouer apres avoir fixe le nouveau (--build-festlegen).");
     break;
   }
+
+  // ============================================================
+  //  24.09.2026 — NACHSPIEL : UN PROFIL QUI DIT AVOIR LAISSE UN MOIS CLOS.
+  //  MESURE du tour 4 : le Vorspiel a rouvert 2026-10, le lot gf ne l a PAS
+  //  referme (chefin-monat-schliessen BLOCKED « ouvert (📋) et FERMABLE — ET
+  //  POURTANT ECARTE »), mais le lot lohn l a ferme (lohn-abschluss-erzwungen)
+  //  et n a pas su le rouvrir : « le mois de paie 2026-10 a ete ferme par
+  //  cette recette et RESTE CLOS ». material a joue derriere ce verrou, et
+  //  `.vorspiel-monat.json` disait encore « ouvert » a be/kraftstoff-1.mjs
+  //  pendant six heures. Quand un profil ecrit « RESTE CLOS », ou un FAIL sur
+  //  une ancre de mois, le Vorspiel est rejoue avant le profil suivant (et
+  //  apres le dernier : le fichier du Vorspiel redit alors l etat vrai). S il
+  //  ne peut pas rendre le mois, le tour s arrete la, bilan compris, code 4.
+  // ============================================================
+  if (!drapeau("ohne-vorspiel")) {
+    const verdaechtig = zeilenSeit(profil, new Date(t0).toISOString()).filter((l) => /RESTE CLOS/.test(String(l.grund || ""))
+      || (l.statut === "FAIL" && /abschluss|monat/.test(String((l.ref && l.ref.anker) || ""))));
+    if (verdaechtig.length) {
+      console.log(`   ${profil} a ecrit ${verdaechtig.length} ligne(s) qui disent un mois reste clos ou une porte de mois en echec`
+        + ` (${[...new Set(verdaechtig.map((l) => (l.ref && l.ref.anker) || l.id))].join(", ")}) : le Vorspiel est rejoue`);
+      if (!vorspiel(`Nachspiel apres ${profil}`).ok) { monatZu = profil; break; }
+    }
+  }
 }
 
 console.log("\n══ BILAN DU TOUR ══");
@@ -279,5 +399,9 @@ for (const b of bilan) {
 }
 const coupes = bilan.filter((b) => b.abgeschnitten);
 if (coupes.length) console.error(`\n${coupes.length} profil(s) coupe(s) au cap : ${coupes.map((b) => b.profil).join(", ")}. Le tour n est PAS complet.`);
+if (monatZu) {
+  console.error(`\nLE TOUR S EST ARRETE APRES « ${monatZu} » : le mois de l horloge ${VORSPIEL_MONAT} n a pas pu etre rendu ouvert. Les profils suivants n ont PAS ete joues.`);
+  process.exitCode = 4;
+}
 const r = lauf([join(REPO, "scripts", "v10", "kampagne", "be-bilan.mjs")], 120);
 process.stdout.write(String(r.stdout || ""));

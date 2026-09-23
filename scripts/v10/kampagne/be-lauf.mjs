@@ -25,6 +25,7 @@
 //    node scripts/v10/kampagne/be-lauf.mjs --profil fuhrpark --liste
 //    node scripts/v10/kampagne/be-lauf.mjs --profil fuhrpark
 //    node scripts/v10/kampagne/be-lauf.mjs --profil mitarbeiter --spieler m01 --anker mitarbeiter-psa,mitarbeiter-chat
+//    node scripts/v10/kampagne/be-lauf.mjs --profil mitarbeiter --saat kraftstoff-saat --ausgabe docs/AUTOPILOT/local/saat.json
 // ============================================================
 import { readFileSync, writeFileSync, appendFileSync, existsSync, mkdirSync } from "node:fs";
 import { join, dirname } from "node:path";
@@ -107,6 +108,50 @@ if (process.argv[1] && /be-lauf\.mjs$/.test(process.argv[1])) {
   const TAG = arg("tag", "2026-10-07");
   const UHR = arg("uhr", `${TAG}T10:00:00+02:00`);
   const REZEPT = arg("rezept", `rz-be-${PROFIL}`);
+  // 24.09.2026 — `--ausgabe <fichier>` : son dossier peut ne pas exister
+  // (docs/AUTOPILOT/local/ est ignore par git, donc absent d un arbre neuf).
+  // Sans lui, writeFileSync JETAIT apres l ecriture du registre : le
+  // conducteur ne trouvait aucune ligne et lisait « pas de verdict ».
+  const ausgabeSchreiben = (lignes) => {
+    const ziel = arg("ausgabe");
+    if (!ziel) return;
+    mkdirSync(dirname(ziel), { recursive: true });
+    writeFileSync(ziel, JSON.stringify(lignes, null, 1), "utf8");
+  };
+
+  // ============================================================
+  //  24.09.2026 — `--saat <nom>` : LE DECLENCHEUR QUI MANQUAIT.
+  //
+  //  Les recettes montees (rz-be-<profil>.schirm.mjs, 0a2e5eed) portent une
+  //  table SAAT — des semoirs qui ne prouvent aucune fonction du document —
+  //  et disent « be-lauf les joue par `--saat <nom>` et les inscrit dans
+  //  SAAT-BE-<profil>.jsonl, jamais dans BEWEIS ni dans les 469 ». Ce lanceur
+  //  ne connaissait pas le drapeau : le semoir `kraftstoff-saat` de
+  //  be/mitarbeiter-2.mjs n etait joue par personne, et les chaines BE-KS1-A/R/V
+  //  que kraftstoff-1 exige restaient vides (tour 4 : dix-neuf BLOCKED « aucune
+  //  Anfrage de la chaine … BE-KS1-A »). Le geste porte l ancre du SEMOIR dans
+  //  `params.anker` (c est la que la recette montee la lit), aucune ancre du
+  //  document dans `ref` ni dans `be` : la couverture des 191 pages ne peut
+  //  pas le compter, meme par erreur.
+  // ============================================================
+  const SAAT_NAME = arg("saat");
+  if (SAAT_NAME) {
+    const geste = {
+      id: `SAAT|${PROFIL}|${SAAT_NAME}`, tag: TAG, profil: PROFIL, familie: "be-saat",
+      text: `Semoir ${SAAT_NAME} (hors des 469)`, ref: { saat: SAAT_NAME }, be: [],
+      params: { anker: SAAT_NAME },
+    };
+    console.log(`▶ ${REZEPT} sous ${SPIELER} : semoir « ${SAAT_NAME} » (profil ${PROFIL}), horloge ${UHR}`);
+    const r = rezeptSpielen({ tag: TAG, profil: SPIELER, rezept: REZEPT, gesten: [geste], uhr: UHR });
+    ausgabeSchreiben(r.lignes);
+    mkdirSync(REGISTRE, { recursive: true });
+    const datei = join(REGISTRE, `SAAT-BE-${PROFIL}.jsonl`);
+    for (const l of r.lignes) appendFileSync(datei, JSON.stringify(l) + "\n");
+    for (const l of r.lignes) console.log(`   ${l.statut.padEnd(7)} ${SAAT_NAME}${l.statut !== "PASS" ? "  — " + String(l.grund).slice(0, 180) : ""}`);
+    console.log(`   registre des semoirs : ${datei}`);
+    process.exit(r.lignes.every((l) => l.statut === "PASS") ? 0 : 1);
+  }
+
   let zeilen = planLesen({ profil: PROFIL, anker: arg("anker") });
   if (!zeilen.length) { console.error(`aucune fonction pour le profil « ${PROFIL} » dans ${PLAN}`); process.exit(2); }
   if (drapeau("nur-offen")) {
@@ -139,8 +184,10 @@ if (process.argv[1] && /be-lauf\.mjs$/.test(process.argv[1])) {
   // conducteur juge sur le fait relu, pas sur 180 caracteres de motif.
   const registerNur = arg("register-nur")
     ? new Set(String(arg("register-nur")).split(",").map((s) => s.trim()).filter(Boolean)) : null;
+  // 24.09.2026 : la sortie du conducteur d ABORD. Si l ecriture du registre
+  // jette, le conducteur a quand meme la ligne entiere pour juger.
+  ausgabeSchreiben(r.lignes);
   for (const l of r.lignes) if (!registerNur || registerNur.has(l.statut)) appendFileSync(datei, JSON.stringify(l) + "\n");
-  if (arg("ausgabe")) writeFileSync(arg("ausgabe"), JSON.stringify(r.lignes, null, 1), "utf8");
   let pass = 0;
   for (const l of r.lignes) {
     if (l.statut === "PASS") pass++;

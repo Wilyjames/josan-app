@@ -211,7 +211,7 @@
 //     le build servi ne le porte pas, la seconde pose du mois est refusee par
 //     le quota, et la paire le dit (`QUOTEN_ABSAGE_HINWEIS`).
 // ============================================================
-import { readFileSync, statSync } from "node:fs";
+import { readFileSync, statSync, readdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { warten, eur, schreibungenAbwarten } from "../_vt2609-kampagne.mjs";
@@ -335,11 +335,45 @@ const torMerken = (c) => { const m = monatDerKarte(c); if (m) TOR_MONATE.add(m);
  *  (moins de six heures) et pour le mois qu il nomme. Il ne remplace pas un
  *  refus : un mois que CE lauf a vu clos (`GESPERRTE_MONATE`) l emporte. */
 const REPO = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..", "..", "..");
+
+/** 24.09.2026 — UN CONSTAT QU UNE RECETTE A DEMENTI APRES COUP NE VAUT PLUS.
+ *
+ *  MESURE du tour 4 (23.09) : le Vorspiel a ecrit « 2026-10 rouvert » a
+ *  19:40Z ; a 21:38Z `lohn-abschluss-erzwungen` (be/lohn-4, joue treizieme)
+ *  a ferme 2026-10 et a ecrit « le mois de paie 2026-10 a ete ferme par cette
+ *  recette et RESTE CLOS ». Le fichier du Vorspiel, lui, restait « frais »
+ *  jusqu a six heures apres son ecriture : tout rejeu de ce lot dans cette
+ *  fenetre aurait pose un Belegverlust (aller SANS verrou de mois) dont le
+ *  retour (`belegverlustZuruecknehmen` → `monatsTor`) est refuse.
+ *  Rend l ancre et l heure de la premiere ligne de registre BE, posterieure au
+ *  Vorspiel, qui dit CE mois « RESTE CLOS » — ou `null`. Un registre illisible
+ *  ne prouve rien : il fait tomber le constat (`?` rendu). */
+function spaeterGeschlossen(monat, seitMs) {
+  const dir = join(REPO, "docs", "AUTOPILOT", "VT2609", "PROBE");
+  const seit = new Date(seitMs).toISOString();
+  let namen;
+  try { namen = readdirSync(dir).filter((f) => /^BEWEIS-BE-.*\.jsonl$/.test(f)); } catch { return "? (registres BE illisibles)"; }
+  for (const f of namen) {
+    let text;
+    try { text = readFileSync(join(dir, f), "utf8"); } catch { return `? (${f} illisible)`; }
+    for (const l of text.split("\n")) {
+      if (!l.includes("RESTE CLOS") || !l.includes(monat)) continue;
+      let o;
+      try { o = JSON.parse(l); } catch { continue; }
+      const g = String(o.grund || "");
+      if (String(o.zeit || "") > seit && /RESTE CLOS/.test(g) && g.includes(monat)) return `${(o.ref && o.ref.anker) || o.id} (${o.zeit})`;
+    }
+  }
+  return null;
+}
+
 function vorspielSagtOffen(monat) {
   if (!monat || GESPERRTE_MONATE.has(monat)) return null;
   const datei = join(REPO, "docs", "AUTOPILOT", "VT2609", "PROBE", ".vorspiel-monat.json");
   try {
-    if (Date.now() - statSync(datei).mtimeMs > 6 * 3600 * 1000) return null;
+    const mtime = statSync(datei).mtimeMs;
+    if (Date.now() - mtime > 6 * 3600 * 1000) return null;
+    if (spaeterGeschlossen(monat, mtime)) return null;
     const zeile = (JSON.parse(readFileSync(datei, "utf8")) || []).find((x) => x && x.ref && x.ref.anker === "chefin-monat-oeffnen");
     if (!zeile) return null;
     const besucht = (zeile.lu && Array.isArray(zeile.lu.besucht)) ? zeile.lu.besucht : [];
@@ -2493,10 +2527,8 @@ export const GESTE = {
     const v = await volet(page, VOLET.belege);
     if (!v.ok) return { statut: "BLOCKED", grund: v.grund };
 
-    // 23.09 : `nurEigene` — la relance fait monter `erinnerungsStufe`, qui compte
-    // pour une retenue sur salaire, et AUCUNE porte ne le fait redescendre : on
-    // ne relance que la transaktion marquee du lot, jamais une carte trouvee.
-    // 23.09.2026 : la chaine « BE-KS1-A » seule. La relance n a PAS de porte de
+    // 23.09.2026 : la chaine « BE-KS1-A » seule (le drapeau `nurEigene` de
+    // 79084441 n existe plus : `sorgeFuerFehlendenBeleg` exige une chaine). La relance n a PAS de porte de
     // retour dans l application (aucune ne fait redescendre `erinnerungsStufe`) :
     // ce PASS repose sur la relecture du compteur, sur la semence de la suite BE,
     // jamais sur une transaction de la campagne.
@@ -2794,21 +2826,30 @@ export const GESTE = {
         offene_rueckzahlungen: offene == null ? null : offene.length,
         erkannte_faelle: faelle == null ? null : faelle.length,
       },
-        grund: `aucune dette « ✗ Fehlendes Geld gebucht » PORTANT LA MARQUE « ${PRAEFIX} » a reprendre `
+        grund: `aucune dette « ✗ Fehlendes Geld gebucht » PORTANT LA MARQUE « BE-KS1 » ou « BE-KS2 » a reprendre `
           + `(${alleSchulden.length} bloc(s) « ✗ » a l ecran, tous de la campagne VT2609). `
           + "Ce lot ne la fabrique plus : « ✗ Nicht zurückgezahlt → fehlendes Geld » clot DEFINITIVEMENT la Rückzahlung "
           + "(deux ecritures, `vorschussFehlend` + `rueckzahlungErledigen`) alors que la porte de retour n en defait qu une, "
           + "et « ↩ Rückzahlung anfordern » sur un cas reconnu fabriquerait contre un Mitarbeiter une demande de remboursement que rien n annule. "
           + `Il faut une Rückzahlung OUVERTE semee par la recette, portee en « fehlendes Geld » avec un motif contenant « ${PRAEFIX} » `
           + "(c est l ancre `kraftstoff-nicht-zurueckgezahlt` du lot 2, jouee sous CE MEME profil `kraftstoff`, ou un semis P-* dedie). "
-          + "Et meme semee, elle ne se reprendrait pas aujourd hui : les DEUX portes de cette chaine passent par `monatsTor` — "
-          + "`vorschussFehlend` a l aller et `bewegungStornieren` au retour (grep ces deux noms dans src/modules/kraftstoff/repository.js : chacun appelle `monatsTor`) — "
-          + "or le mois 2026-10 est clos sur ce staging" };
+          + "Et meme semee, elle ne se reprendrait que sur un mois OUVERT : les DEUX portes de cette chaine passent par `monatsTor` — "
+          + "`vorschussFehlend` a l aller et `bewegungStornieren` au retour (grep ces deux noms dans src/modules/kraftstoff/repository.js : chacun appelle `monatsTor`)" };
     }
 
-    const vorbedingung = `une dette « fehlendes Geld » marquee « ${PRAEFIX} » attendait sa porte de retour : `
-      + "aucune Rückzahlung de la campagne n a ete close pour la fabriquer";
     const bloc = cible.bloecke.find((b) => b.zeichen === "✗");
+    // 24.09.2026 : la phrase disait « marquee BE-KS1 » et « aucune Rückzahlung
+    // de la campagne n a ete close pour la fabriquer ». Depuis 79084441 la dette
+    // peut porter BE-KS2 : elle vient alors de kraftstoff-2 ·
+    // kraftstoff-nicht-zurueckgezahlt, qui prend la PREMIERE creance ouverte de
+    // l ecran (`sorgeFuerOffeneRueckzahlung`, `frei[0]`) et la solde en
+    // « fehlendes Geld gebucht ». Ce geste-ci ne defait que la DETTE ; la
+    // creance reste soldee. On dit la marque LUE, et on ne pretend rien de la
+    // creance.
+    const marqueLue = (String(bloc.txt || "").match(MARKEN) || [])[0] || "?";
+    const vorbedingung = `une dette « fehlendes Geld » portant la marque « ${marqueLue} » attendait sa porte de retour. `
+      + "La creance qui l a fait naitre a ete soldee « fehlendes Geld gebucht » par la porte d aller (deux ecritures : "
+      + "`vorschussFehlend` + `rueckzahlungErledigen`) et le RESTE : « ↩ Buchung zurücknehmen » ne defait que la dette";
     const montant = betragAus(bloc.txt);
     const saldeVon = (l, nom) => { const s = (l || []).find((x) => x.name === nom); return s ? s.saldo : null; };
     const sv = saldeVon(await saldenLesen(page), cible.name);

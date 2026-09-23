@@ -437,12 +437,23 @@ const tagImBild = (page) => page.evaluate(() => {
  * que la boite DISAIT, `gefuellt` ce qu on y a ecrit, pour qu un refus comme
  * un PASS nomme l ecran qu il a lu.
  */
-async function frageJa(page, { eingabe = null, anker = null, wortAusPlatzhalter = false, sekunden = 15 } = {}) {
+async function frageJa(page, { eingabe = null, anker = null, wortAusPlatzhalter = false, wortVerboten = false, sekunden = 15 } = {}) {
   const da = await aufFaktWarten(page, frageDa, sekunden, 300);
   if (!da.ok) return { ok: false, grund: "aucune boite frage() ne s est ouverte en " + sekunden + " s" };
   const box = await frageLesen(page);
   const felder = await frageFelder(page);
   if (!felder) return { ok: false, frage: box, grund: "la boite s est refermee avant d avoir pu etre lue" };
+  // 24.09.2026 — `wortVerboten` : ASSERTION INVERSE de `wortAusPlatzhalter`.
+  // Ce remplisseur tape de lui-meme le mot qu une boite annonce ; la question
+  // de REOUVERTURE n en demande aucun (MonatsAbschluss.jsx#oeffnen : pas de
+  // `wort:`), celle de CLOTURE exige « SCHLIESSEN ». Une boite a mot parue
+  // derriere un geste de reouverture n est donc pas la notre : on l ANNULE,
+  // sans rien taper.
+  if (wortVerboten && felder.wort) {
+    const zu = await frageNein(page);
+    return { ok: false, frage: box, felder,
+      grund: `la boite demande un mot de securite (« ${felder.wort.platzhalter || felder.wort.wortAusEtikett || "?"} ») alors que la question attendue n en porte aucun : ce n est pas elle — ${zu ? "annulee" : "ET ELLE N A PAS PU ETRE ANNULEE"}, rien n a ete tape` };
+  }
 
   const tag = await tagImBild(page);
   const queue = [anker, tag].filter(Boolean).join(" · ");
@@ -668,7 +679,16 @@ const abschlussLage = (page) => page.evaluate(() => {
   const zuKnopf = [...sec.querySelectorAll("button")].find((b) => n(b.innerText).startsWith("🔒") && !b.disabled);
   const link = [...sec.querySelectorAll("button.linkbtn")].filter((b) => !b.disabled);
   const feld = sec.querySelector(".kf-beleg-row textarea");
-  const abKnopf = [...sec.querySelectorAll(".kf-beleg-row button")].find((b) => !b.classList.contains("linkbtn"));
+  // 24.09.2026 — LE BOUTON « Öffnen » SE CHERCHE DANS LA RANGEE DU MOTIF, ET
+  // NULLE PART AILLEURS. Sur un mois OUVERT, `.kf-beleg-row` porte le bouton de
+  // CLOTURE (« 🔒 Monat schließen » / « 🔒 Trotzdem schließen »,
+  // MonatsAbschluss.jsx, le bloc `darfSchliessen && !nurZustand`) : « le
+  // premier bouton de .kf-beleg-row qui n est pas un linkbtn » designait alors
+  // la cloture. Il suffisait que le mois repasse 📋 entre la frappe du motif et
+  // le clic (temps reel, autre fenetre) pour que la reouverture clique « 🔒 ».
+  const reihe = feld ? feld.closest(".kf-beleg-row") : null;
+  const abKnopf = reihe ? [...reihe.querySelectorAll("button")]
+    .find((b) => !b.classList.contains("linkbtn") && !n(b.innerText).startsWith("🔒")) : null;
   return {
     titel: n((sec.querySelector(".sec-t") || {}).innerText || ""),
     geschlossen: ic === "🔒",
@@ -708,10 +728,22 @@ const abschlussKlick = (page, rolle) => page.evaluate((rolle) => {
     return ic && ["🔒", "📋"].includes(n(ic.innerText));
   });
   if (!sec) return { ok: false, grund: "la section Monatsabschluss est absente de cet ecran" };
+  // 24.09.2026 — LES DEUX ROLES DE REOUVERTURE NE CLIQUENT QUE SUR UN MOIS
+  // RELU CLOS DANS LE MEME `evaluate` QUE LE CLIC. Sur un mois ouvert, le
+  // premier `.linkbtn` est un Prüfpunkt (« N offen → », qui QUITTE l ecran) et
+  // le premier bouton de `.kf-beleg-row` est la CLOTURE.
+  if ((rolle === "oeffnen" || rolle === "oeffnenAb") && n(sec.querySelector(".sec-h > .sec-n").innerText) !== "🔒") {
+    return { ok: false, grund: `le mois affiche n est plus clos (pictogramme « ${n(sec.querySelector(".sec-h > .sec-n").innerText)} ») : aucun clic de reouverture` };
+  }
   let b = null;
   if (rolle === "zu") b = [...sec.querySelectorAll("button")].find((x) => n(x.innerText).startsWith("🔒") && !x.disabled);
   if (rolle === "oeffnen") b = [...sec.querySelectorAll("button.linkbtn")].find((x) => !x.disabled);
-  if (rolle === "oeffnenAb") b = [...sec.querySelectorAll(".kf-beleg-row button")].find((x) => !x.disabled && !x.classList.contains("linkbtn"));
+  if (rolle === "oeffnenAb") {
+    const feld = sec.querySelector(".kf-beleg-row textarea");
+    const reihe = feld ? feld.closest(".kf-beleg-row") : null;
+    b = reihe ? [...reihe.querySelectorAll("button")]
+      .find((x) => !x.disabled && !x.classList.contains("linkbtn") && !n(x.innerText).startsWith("🔒")) : null;
+  }
   if (!b) return { ok: false, grund: `aucun bouton actif « ${rolle} » dans la section Monatsabschluss`, gesehen: [...sec.querySelectorAll("button")].map((x) => n(x.innerText)).slice(0, 12) };
   b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
   return { ok: true, label: n(b.innerText) };
@@ -820,7 +852,7 @@ async function abschlussOeffnenAusfuehren(page, grund, { sekunden = 180, anker =
   const marke = await toastWache(page);
   const c = await abschlussKlick(page, "oeffnenAb");
   if (!c.ok) return { ok: false, ungewiss: false, grund: c.grund };
-  const f = await frageJa(page, { anker });
+  const f = await frageJa(page, { anker, wortVerboten: true });
   if (!f.ok) return { ok: false, ungewiss: false, frage: f.frage, gefuellt: f.gefuellt, grund: `la question « Monat wieder öffnen » n a pas pu etre confirmee : ${f.grund}` };
 
   const antwort = await antwortAbwarten(page, marke);
