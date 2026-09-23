@@ -911,6 +911,28 @@ const zuordLesen = (page) => page.evaluate(() => {
 const zuordVon = (liste, schluessel) => (liste || []).find((c) => c.schluessel === schluessel) || null;
 const zuordStatus = (c) => (c ? (ZUORD_STATUS[c.farbe] || "") : "");
 
+/** 23.09.2026 · LES DEUX MARQUES DU BLOC BE DESIGNENT LE MEME MONDE.
+ *  « BE-KS1 » (be/kraftstoff-1.mjs et les semences de be/mitarbeiter-2.mjs,
+ *  « … · BE-KS1-A » dans la Besonderheit) et « BE-KS2 » (ce lot) sont deux
+ *  prefixes d objets de la SUITE : la ligne de mission d un Tankbeleg de
+ *  semence (`.kf-item-g`, lue ici dans `fahrt`) porte « BE-KS1-A ». */
+const MARKEN_DER_SUITE = /BE-KS[12](?:-[A-Z])?(?![\w])/;
+const vonDerSuite = (c) => !!c && MARKEN_DER_SUITE.test(`${c.fahrt || ""} ${c.zeile || ""}`);
+
+/** Les cartes LIBRES qu un rattachement puis un detachement rendent
+ *  EXACTEMENT : celles de la suite d abord (quel que soit leur statut libre),
+ *  puis les cartes « offen » de la campagne, qui n ont aucun enregistrement.
+ *  Jamais une carte « auto » ou « pauschal » de la campagne : leur
+ *  enregistrement serait ecrase par `tankbelegZuordnen` puis supprime par
+ *  `tankbelegAufheben` (ln/managementRepository.js). */
+const freiOhneZerstoerung = (liste) => {
+  const libre = (c) => ["offen", "auto", "pauschal"].includes(zuordStatus(c));
+  return [
+    ...(liste || []).filter((c) => libre(c) && vonDerSuite(c)),
+    ...(liste || []).filter((c) => zuordStatus(c) === "offen" && !vonDerSuite(c)),
+  ];
+};
+
 /** La carte est-elle SEULE a porter cette clef ? Deux pleins du meme homme, du
  *  meme trajet et du meme montant partagent `.kf-item-t` + `.kf-item-g` +
  *  `.kf-item-d` ; `zuordVon` rendrait alors la premiere, et le geste mesurerait
@@ -1795,15 +1817,24 @@ export const GESTE = {
     const meine = manuelles.filter((c) => c.zeile.includes(PRAEFIX));
     // ① la mienne, ② une libre — « offen » d abord, c est le cas que la fiche
     // nomme (« OHNE ZUORDNUNG — BITTE ZUORDNEN »).
-    const frei = ["offen", "auto", "pauschal"]
-      .flatMap((s) => liste.filter((c) => zuordStatus(c) === s));
+    // 23.09.2026 : ② se restreint. Le Tankbeleg d une SEMENCE de la suite
+    // (`freiDerSuite` : Besonderheit « … BE-KS1-A », ou un objet BE-KS2) passe
+    // avant tout, puis une carte « offen » de la campagne SEULEMENT : elle n a
+    // aucun enregistrement dans state:tankbelegzuordnung, le rattachement en
+    // pose un et `tankbelegAufheben` le SUPPRIME — l etat revient exactement.
+    // Une carte « auto » ou « pauschal » de la campagne porte, elle, un
+    // enregistrement (la proposition de `belegAutoZuordnen`, ou le rec
+    // multi-cibles de `tankbelegMehrfachZuordnen`) que `tankbelegZuordnen`
+    // ECRASE et que `tankbelegAufheben` SUPPRIME : la couleur peut revenir, la
+    // donnee non. Elle n est plus visee.
+    const frei = freiOhneZerstoerung(liste);
     const cible = meine[0] || frei[0] || null;
     if (!cible)
       return { statut: "BLOCKED", lu: { karten: liste.length, status: liste.map((c) => zuordStatus(c)),
           fremde_manuelle: manuelles.map((c) => c.zeile).slice(0, 5) },
         grund: `les ${manuelles.length} carte(s) rattachee(s) de l ecran l ont ete par des humains, et aucune carte libre n attend son rattachement.`
           + " Corriger un rattachement etranger ecraserait sa note explicative et son `herkunft` (qui, quand), que rien ne recopie."
-          + " Ce qui manque : un Tankbeleg « ohne Zuordnung », « auto » ou « pauschal », ou un rattachement pose par ce lot" };
+          + " Ce qui manque : le Tankbeleg d une semence de la suite (« BE-KS1-A »), un Tankbeleg « ohne Zuordnung » de la campagne (jamais « auto » ni « pauschal » : leur enregistrement serait ecrase puis supprime), ou un rattachement pose par ce lot" };
 
     // Deux pleins du meme homme, meme trajet, meme montant : la clef ne
     // distingue plus les cartes, et la mesure porterait sur la mauvaise.
@@ -2015,9 +2046,12 @@ export const GESTE = {
 
     if (!cible) {
       // Fabriquer proprement : on rattache une carte qui ne l est PAS, on la
-      // detache ensuite, et le monde revient exactement a son etat.
-      const frei = ["offen", "auto", "pauschal"]
-        .flatMap((s) => liste.filter((c) => zuordStatus(c) === s));
+      // detache ensuite, et le monde revient exactement a son etat — ce qui
+      // n est vrai que pour une carte SANS enregistrement (voir
+      // `freiOhneZerstoerung`, 23.09.2026) : la semence de la suite d abord,
+      // une carte « offen » de la campagne ensuite, jamais « auto » ni
+      // « pauschal ».
+      const frei = freiOhneZerstoerung(liste);
       if (!frei.length)
         return { statut: "BLOCKED", lu: { karten: liste.length, status: liste.map((c) => zuordStatus(c)),
             fremde_manuelle: manuelles.map((c) => c.zeile).slice(0, 5) },
@@ -2025,7 +2059,7 @@ export const GESTE = {
             ? `aucune carte libre a rattacher, et les ${manuelles.length} carte(s) verte(s) de l ecran portent des rattachements HUMAINS.`
               + " Detacher l un d eux sortirait son montant des Kosten d un chantier de la campagne, et le remettre est impossible :"
               + " le panneau ne pre-selectionne plus le chantier d origine une fois la Zuordnung levee (LeitstandZuordnung.jsx l.54-58),"
-              + " et ni la note ni le `herkunft` ne se recopient. Ce qui manque : un Tankbeleg « ohne Zuordnung », « auto » ou « pauschal »"
+              + " et ni la note ni le `herkunft` ne se recopient. Ce qui manque : le Tankbeleg d une semence de la suite (« BE-KS1-A ») ou un Tankbeleg « ohne Zuordnung » de la campagne (jamais « auto » ni « pauschal » : leur enregistrement serait ecrase puis supprime)"
             : "aucune carte « manuell » (pastille verte) et aucune carte libre a rattacher pour en fabriquer une : le bouton « ✕ Zuordnung aufheben » ne se rend que sur un rattachement" };
       const quelle = frei[0];
       if (!zuordEindeutig(liste, quelle.schluessel))

@@ -121,34 +121,32 @@
 //     convergence, DOIT etre inchange : ce n est plus une remarque au
 //     rapport, c est la CONDITION du PASS.
 //
-//  LA CHAINE DES SEMENCES, ETABLIE LE 17.09.2026, ET CE QU ELLE PRODUIT.
-//  La semence existe depuis le commit 7ee84b9f : `be/mitarbeiter-2.mjs`,
-//  ancre « mitarbeiter-kraftstoff-anfrage », depose une Kraftstoff-Anfrage
-//  dont le texte visible porte « BE2609 mitarbeiter-kraftstoff-anfrage ·
-//  BE-KS1 » (dans la Besonderheit de l etape ① ET dans le motif du detour de
-//  l etape ③). Elle n en depose qu UNE et la relit ensuite quel que soit son
-//  statut : LA SEMENCE EST UNIQUE. Le plan joue `kraftstoff-annehmen` EN
-//  PREMIER, et accepter consomme la demande pour toujours. D ou, par ancre :
-//   · annehmen, freigabe-korrigieren, erinnern, belegverlust,
-//     belegverlust-zuruecknehmen : servis par cette semence-la, dans cet
-//     ordre, au meme lauf (l acceptation fabrique la transaction dont les
-//     trois dernieres ont besoin).
-//   · ablehnen et wieder-oeffnen : il leur faut une SECONDE Anfrage marquee.
-//     Elles savent ensuite se la rendre a tour de role indefiniment (refuser,
-//     puis rouvrir, laisse la carte « eingereicht » pour le tour suivant).
-//   · tankbeleg-pruefen et pruefung-wieder-oeffnen : il leur faut, EN PLUS,
-//     que `be/mitarbeiter-2.mjs` (ancre « mitarbeiter-kraftstoff-beleg »)
-//     depose le Tankbeleg sur la transaction nee de notre Freigabe — cette
-//     recette-la prend la PREMIERE carte `belegFehlt` du salarie, elle ne vise
-//     pas la marque : c est un point a regler au pupitre. Il faut donc au
-//     moins DEUX tours de balayage.
-//   · buchung-zuruecknehmen : il lui faut une bewegung `storno_vorschuss`
-//     marquee, que seule l ancre `kraftstoff-nicht-zurueckgezahlt` du lot 2
-//     peut poser — et elle clot definitivement une Rückzahlung. Ce lot ne la
-//     fabrique pas.
-//  ET AU-DESSUS DE TOUT CELA : le mois 2026-10 est clos sur ce staging, donc
-//  huit des dix portes refusent AVANT meme de regarder la semence. Voir ① plus
-//  bas.
+//  LES CHAINES DE SEMENCES, 23.09.2026 (remplace la semence unique du 17.09).
+//  La semence « … · BE-KS1 » de 7ee84b9f etait UNIQUE : `kraftstoff-annehmen`,
+//  joue en premier, la consommait pour toujours, et les ancres qui refusent,
+//  rouvrent ou controlent n avaient plus rien. be/mitarbeiter-2.mjs depose
+//  desormais, toutes par « 📦 Material abholen » a zero kilometre (Vorschlag
+//  0,00 €, Freigabe 0 € : aucun euro ne bouge, aucune Baustelle n est
+//  rattachee, la marque se lit des DEUX cotes dans `.kf-item-g`) :
+//   · « BE-KS1-B » par l ancre mitarbeiter-kraftstoff-anfrage — AUCUN geste de
+//     ce lot ne la touche ;
+//   · « BE-KS1-A » par le semoir `SAAT["kraftstoff-saat"]` : annehmen,
+//     freigabe-korrigieren (0 → 1 → 0 €), puis le Tankbeleg du Mitarbeiter
+//     (ancre mitarbeiter-kraftstoff-beleg, qui vise CETTE marque, au tour
+//     suivant), tankbeleg-pruefen, pruefung-wieder-oeffnen, et erinnern tant
+//     que le Beleg manque ;
+//   · « BE-KS1-R » par le semoir : ablehnen puis wieder-oeffnen, a tour de role ;
+//   · « BE-KS1-V », si le semoir la porte : la paire Belegverlust, sur une
+//     transaction qui ne recoit jamais de Tankbeleg ; sans elle, la paire
+//     prend A tant que son Tankbeleg manque (un seul tour pour reussir).
+//  Chaque consommateur filtre SA chaine (`traegtKette`), jamais « la premiere
+//  carte marquee », jamais une carte de la campagne. Et chaque PASS depend de
+//  la relecture de son retrait quand l application offre une porte de retour
+//  (ablehnen → rouvrir, pose → reprise de la perte, controle ↔ reouverture) ;
+//  annehmen et erinnern n en ont AUCUNE dans l application : leur PASS repose
+//  sur la relecture du fait, sur la semence de la suite.
+//  Le mois de la semence est celui de l horloge de la page (`createdAt`),
+//  que le Vorspiel du conducteur rouvre en tete de tour (be-treiben).
 //
 //  CE QUI EST LU DANS LE CODE, JAMAIS DEVINE :
 //   · LeitstandAnfragen.jsx l.98-183 (les quatre gestes), l.258-272 (les deux
@@ -204,19 +202,18 @@
 //     pour ce lot : une fois rouverte par lui, la carte porte SA MARQUE a
 //     l ecran, et tous les tours suivants la reconnaissent sans souvenir.
 //
-//  ET UN FAIT D APPLICATION NEUF, QUI RESTE OUVERT (au rapport) :
-//   ③ UNE PERTE REPRISE CONTINUE DE CONSOMMER LE DROIT DU MOIS. La fiche de
-//     « ↩ Belegverlust zurücknehmen » promet que l entree reprise « ne compte
-//     donc plus dans la limite du mois » et que « le compteur mensuel redevient
-//     disponible » ; le commentaire de `belegverlustZuruecknehmen`
-//     (grep « async belegverlustZuruecknehmen » dans repository.js) le repete
-//     mot pour mot. Mais `belegverlustPruefung` (grep « const schonImMonat »
-//     dans plausibilitaet.js) compte toutes les
-//     entrees du mois de cet homme SANS filtrer `zurueckgenommenAm` : le droit
-//     n est jamais rendu. Le lot ne peut pas trancher a l ecran (les entrees
-//     reprises n y sont plus rendues) ; il dit donc les deux causes possibles
-//     dans son motif, avec les deux fichiers:lignes.
+//  ET UN FAIT D APPLICATION CORRIGE LE 23.09 (47ea1501) :
+//   ③ UNE PERTE REPRISE REND LE DROIT DU MOIS. `belegverlustPruefung` (grep
+//     « const schonImMonat » dans plausibilitaet.js) comptait toutes les
+//     entrees du mois SANS filtrer `zurueckgenommenAm` : une perte reprise
+//     consommait le droit pour toujours, contre la fiche et le commentaire de
+//     `belegverlustZuruecknehmen`. Filtre depuis 47ea1501 (banc n248). Tant que
+//     le build servi ne le porte pas, la seconde pose du mois est refusee par
+//     le quota, et la paire le dit (`QUOTEN_ABSAGE_HINWEIS`).
 // ============================================================
+import { readFileSync, statSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { warten, eur, schreibungenAbwarten } from "../_vt2609-kampagne.mjs";
 import { toastsHorchen, toastsHolen } from "../_rz-el-gemeinsam.mjs";
 import { naviZu } from "../_a9-navi.mjs";
@@ -279,6 +276,81 @@ const signaturIn = (txt, signaturen) => signaturen.find((s) => String(txt || "")
  *  rouvre passe par ce filtre — jamais par « la premiere carte de la liste ». */
 const istUnsere = (c) => !!c && String(c.txt || "").includes(PRAEFIX);
 
+/** 23.09.2026 · LES CHAINES DE SEMENCES, ET LE FILTRE DE CHAQUE CONSOMMATEUR.
+ *
+ *  `istUnsere` ne dit que « un texte du lot est quelque part sur la carte ».
+ *  Il ne suffit plus : la semence unique « … · BE-KS1 » etait consommee par
+ *  `kraftstoff-annehmen` (joue en premier) et les ancres qui refusent,
+ *  rouvrent ou controlent n avaient plus rien, ou prenaient la meme carte.
+ *  be/mitarbeiter-2.mjs depose desormais, TOUTES par « 📦 Material abholen »
+ *  a zero kilometre (Vorschlag 0,00 €, Freigabe 0 €) :
+ *    · « BE-KS1-B » : la demande de l ancre mitarbeiter-kraftstoff-anfrage,
+ *      qu AUCUN geste de ce lot ne touche ;
+ *    · « BE-KS1-A » (semoir) : annehmen, freigabe-korrigieren, le Tankbeleg
+ *      du Mitarbeiter, tankbeleg-pruefen, pruefung-wieder-oeffnen, erinnern ;
+ *    · « BE-KS1-R » (semoir) : ablehnen, wieder-oeffnen, a tour de role ;
+ *    · « BE-KS1-V » (si le semoir la porte) : la paire Belegverlust, sur une
+ *      transaktion qui ne recoit jamais de Tankbeleg — sans elle, la paire
+ *      prend la chaine A tant que son Beleg manque.
+ *  Le jeton se lit sur la ligne de mission (`.kf-item-g`, ou la Besonderheit
+ *  est rendue des deux cotes, Anfragen ET Belege) ou dans le texte de la
+ *  carte (le detour). La regle ne mord que sur le jeton ENTIER : « BE-KS1-A »
+ *  n est ni « BE-KS1 » ni « BE-KS1-AB ». Aucun texte ecrit par ce lot (motifs
+ *  « BE-KS1 Annahme … ») ne le porte. */
+const KETTE = { A: /BE-KS1-A(?![\w-])/, R: /BE-KS1-R(?![\w-])/, V: /BE-KS1-V(?![\w-])/ };
+const traegtKette = (c, kette) => !!c && !!KETTE[kette]
+  && (KETTE[kette].test(String(c.gruppe || "")) || KETTE[kette].test(String(c.txt || "")));
+/** La marque ecrite en toutes lettres, pour les motifs de BLOCKED. */
+const ketteMarke = (kette) => `BE2609 mitarbeiter-kraftstoff-anfrage · BE-KS1-${kette}`;
+/** Une carte du volet Belege de la chaine : PAR SA MARQUE, et par elle seule.
+ *  Les semences sont des Besonderheiten : `TransaktionsKarte` rend leur motif
+ *  dans `.kf-item-g`, marque comprise, a chaque tour. Le souvenir du lauf
+ *  (`EIGENE_BELEGE`) ne sert plus a reconnaitre : il melangerait les chaines. */
+const istKetteBeleg = (c, kette) => traegtKette(c, kette);
+
+/** LES MOIS DONT UNE PORTE GARDEE PAR `monatsTor` A LAISSE PASSER UNE
+ *  ECRITURE, DANS CE LAUF.
+ *
+ *  `monatsTor(monat)` ne regarde que le MOIS : une ecriture qui vient de le
+ *  franchir sur n importe quelle Anfrage de ce mois prouve que le verrou est
+ *  ouvert pour toutes les Anfragen du meme mois, a cet instant. C est le
+ *  constat POSITIF que la paire Belegverlust exige avant de poser un fait
+ *  dont le retour est garde (`belegverlustZuruecknehmen`) et l aller non
+ *  (`belegverlustErfassen`). Il etait tenu par un drapeau `torBestanden` qui
+ *  n etait vrai QUE si la precondition de la paire acceptait elle-meme une
+ *  demande : sur le chemin normal, `kraftstoff-annehmen` (joue avant) venait
+ *  de franchir le verrou sur la chaine A, la transaction etait « trouvee »,
+ *  et la paire rendait BLOCKED « transaction que ce lauf n a pas fabriquee ».
+ *  Alimente par chaque porte gardee de ce fichier qui reussit. */
+const TOR_MONATE = new Set();
+const torBestandenFuer = (c) => { const m = monatDerKarte(c); return !!m && TOR_MONATE.has(m); };
+const torMerken = (c) => { const m = monatDerKarte(c); if (m) TOR_MONATE.add(m); };
+
+/** LE SECOND CONSTAT : le Vorspiel du conducteur. be-treiben joue
+ *  chefin-monat-oeffnen (gf-3) EN TETE DE TOUR, s arrete si le mois de
+ *  l horloge reste clos, et depose la ligne entiere du verdict dans
+ *  docs/AUTOPILOT/VT2609/PROBE/.vorspiel-monat.json. Ce fichier est un fait
+ *  RELU A L ECRAN par la chefin quelques minutes plus tot : PASS (le mois a
+ *  ete rouvert) ou « rien a rouvrir » sur ce mois. On ne le croit que frais
+ *  (moins de six heures) et pour le mois qu il nomme. Il ne remplace pas un
+ *  refus : un mois que CE lauf a vu clos (`GESPERRTE_MONATE`) l emporte. */
+const REPO = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..", "..", "..");
+function vorspielSagtOffen(monat) {
+  if (!monat || GESPERRTE_MONATE.has(monat)) return null;
+  const datei = join(REPO, "docs", "AUTOPILOT", "VT2609", "PROBE", ".vorspiel-monat.json");
+  try {
+    if (Date.now() - statSync(datei).mtimeMs > 6 * 3600 * 1000) return null;
+    const zeile = (JSON.parse(readFileSync(datei, "utf8")) || []).find((x) => x && x.ref && x.ref.anker === "chefin-monat-oeffnen");
+    if (!zeile) return null;
+    const besucht = (zeile.lu && Array.isArray(zeile.lu.besucht)) ? zeile.lu.besucht : [];
+    const hier = besucht.find((b) => b && b.monat === monat);
+    // Le PASS porte le mois rouvert dans `lu.monat` (gf-3, « chefin-monat-oeffnen »).
+    if (zeile.statut === "PASS" && zeile.lu && zeile.lu.monat === monat) return `Vorspiel du conducteur : chefin-monat-oeffnen a ROUVERT ${monat} (PASS)`;
+    if (hier && /rien a rouvrir/.test(String(hier.warum || ""))) return `Vorspiel du conducteur : ${monat} relu OUVERT par chefin-monat-oeffnen (« rien a rouvrir »)`;
+    return null;
+  } catch { return null; }
+}
+
 /** Le motif de BLOCKED quand il n y a pas d objet a nous. Il nomme la
  *  semence, parce qu un pupitre qui lit « rien a l ecran » cherche au mauvais
  *  endroit : ce qui manque n est pas une carte, c est une DONNEE SEMEE.
@@ -297,7 +369,13 @@ const istUnsere = (c) => !!c && String(c.txt || "").includes(PRAEFIX);
  *  par ↩ Entscheidung zurücknehmen — son argent est deja parti »). Le motif
  *  le dit, pour que le pupitre sache qu il manque une DEUXIEME semence et non
  *  une correction de recette. */
-const saatFehlt = (was) => `${was} — ce lot ne joue plus ce geste sur un dossier de la campagne VT2609 `
+const saatFehlt = (was, kette = null) => kette
+  ? `${was} — ce lot ne joue ce geste que sur la semence de SA chaine, « ${ketteMarke(kette)} », jamais sur un dossier `
+    + "de la campagne VT2609 ni sur la semence d une autre chaine. Elle est deposee cote Mitarbeiter (compte m01), par "
+    + "« 📦 Material abholen » a zero kilometre, par le semoir `SAAT[\"kraftstoff-saat\"]` de be/mitarbeiter-2.mjs que le "
+    + "conducteur joue en tete de tour. Si la carte est la mais dans un autre statut, c est que la chaine l a deja "
+    + "menee plus loin : A est acceptee une fois pour toutes (la fiche : « son argent est deja parti »)."
+  : `${was} — ce lot ne joue plus ce geste sur un dossier de la campagne VT2609 `
   + `(il le supprimerait, l ecraserait ou le rouvrirait sans pouvoir le remettre en etat sur un chemin de FAIL). `
   + `Il faut une semence portant « ${PRAEFIX} » dans un texte visible de la carte : une Kraftstoff-Anfrage deposee `
   + `COTE MITARBEITER (le profil kraftstoff ne peut pas en deposer — KraftstoffFuelView rend le Leitstand et JAMAIS `
@@ -436,36 +514,12 @@ const toastsLeeren = (page) => toastsHolen(page).then(() => null, () => null);
  *  voulu, il ne sert qu a enchainer les ancres d une meme session. */
 const EIGENE_BELEGE = new Set();
 
-/** Une carte du volet Belege est-elle a nous ? Par la marque lue a l ecran,
- *  ou par le souvenir du lauf. Jamais « la premiere de la liste ». */
-const istUnserBeleg = (c) => !!c && (istUnsere(c) || EIGENE_BELEGE.has(c.schluessel));
-
-/** LES MOTIFS NOMMES QUI PROUVENT QU UNE CARTE DU VOLET BELEGE EST A NOUS.
- *
- *  23.09.2026 — SECONDE CONTRE-VERIFICATION. `istUnsere` n est qu un
- *  `includes("BE-KS1")` sur les 1200 premiers caracteres de la carte, alors
- *  que les relectures voisines ont toutes ete durcies par `signaturIn`. Il
- *  commande `istUnserBeleg`, donc le filtre de `kraftstoff-pruefung-wieder-
- *  oeffnen` — une porte qui ROUVRE un dossier CLOS. Une carte de campagne
- *  contaminee par un lauf anterieur (l en-tete raconte que des « 🚫 » ont ete
- *  poses en serie sur des transactions de campagne) se relit comme « a nous »
- *  et redevient rouvrable. La marque qui autorise a DEFAIRE doit donc exiger
- *  un motif NOMME, jamais un prefixe trouve quelque part. */
-const SAAT_MARKE = "BE2609 mitarbeiter-kraftstoff-anfrage";
-const UNSERE_BELEG_SIGNATUREN = [
-  // La Besonderheit de la semence, rendue dans `.kf-item-g` par
-  // `TransaktionsKarte` (grep « kf-item-g » dans LeitstandBelege.jsx).
-  SAAT_MARKE,
-  // Le motif d une reouverture posee par CE lot, rendu par `RevisionsVerlauf`
-  // des que la Prüfung est ouverte (grep « RevisionsVerlauf » dans le meme
-  // fichier) et sous le bloc « ✓ » une fois refermee.
-  `${PRAEFIX} Pruefung wieder geoeffnet`,
-];
-/** La version STRICTE de « cette carte est a nous », reservee aux gestes qui
- *  DEFONT. Un echec de reconnaissance sort en BLOCKED motive, jamais en PASS :
- *  se tromper ici coute un dossier de la campagne rouvert. */
-const istUnserBelegStreng = (c) => !!c
-  && (EIGENE_BELEGE.has(c.schluessel) || !!signaturIn(c.txt, UNSERE_BELEG_SIGNATUREN));
+/** 23.09.2026 · `istUnserBeleg`, `istUnserBelegStreng` et leurs signatures
+ *  (« BE2609 mitarbeiter-kraftstoff-anfrage », « BE-KS1 Pruefung wieder
+ *  geoeffnet ») sont RETIRES : ils reconnaissaient « une carte a nous » sans
+ *  dire de quelle chaine, et deux ancres pouvaient viser la meme semence. Le
+ *  volet Belege se lit desormais par `istKetteBeleg(c, kette)`, c est-a-dire
+ *  par le jeton de chaine de la Besonderheit (`.kf-item-g`), et par lui seul. */
 
 /** LES PERTES QUE **CE LAUF** A POSEES, PAR LA CLEF DE LEUR CARTE.
  *
@@ -485,14 +539,12 @@ const istUnserBelegStreng = (c) => !!c
 const VERLUSTE_DIESES_LAUFS = new Set();
 
 /** Le refus de QUOTA d un Belegverlust, et ce qu il prouve. */
-const QUOTEN_ABSAGE_HINWEIS = "La fiche de « ↩ Belegverlust zurücknehmen » promet pourtant, mot pour mot, que l entree reprise "
-  + "« ne compte donc plus dans la limite du mois » et que « le compteur mensuel redevient disponible » — et le commentaire de "
-  + "`belegverlustZuruecknehmen` (grep « async belegverlustZuruecknehmen » dans src/modules/kraftstoff/repository.js) le repete. "
-  + "Or `belegverlustPruefung` (grep « const schonImMonat » dans src/modules/kraftstoff/plausibilitaet.js) compte TOUTES les "
-  + "entrees du mois de cet homme sans jamais filtrer "
-  + "`zurueckgenommenAm` : une perte reprise continue de consommer le droit du mois. Si ce refus suit une reprise du meme "
-  + "Mitarbeiter dans le meme mois, c est ce defaut-la ; s il suit une perte de la campagne VT2609, c est la regle qui joue "
-  + "normalement. L ecran ne rend pas les entrees reprises, il ne permet donc pas de trancher entre les deux ici.";
+const QUOTEN_ABSAGE_HINWEIS = "Depuis 47ea1501 (23.09.2026), `belegverlustPruefung` (grep « const schonImMonat » dans "
+  + "src/modules/kraftstoff/plausibilitaet.js) ignore les pertes REPRISES (`zurueckgenommenAm`) : poser, reprendre et reposer ne "
+  + "consomme plus le droit du mois. Ce refus a donc deux causes possibles, que l ecran ne departage pas (il ne rend pas le compteur) : "
+  + "le build servi par le staging ne porte pas encore ce correctif (comparer le build servi au commit, be-treiben le fait), "
+  + "ou une perte NON reprise de cet homme existe deja ce mois-ci — de la campagne, ou de la suite (bloc « 🚫 » reste sur une "
+  + "semence : les deux ancres de la paire le reprennent d abord).";
 
 /** Les cinq volets du Leitstand, par leur signe (jamais par leur mot). */
 const VOLET = {
@@ -1114,7 +1166,7 @@ async function frageBestaetigen(page, { text = null, sekunden = 40, erwarte = []
  *  Ce qu on ne fait toujours PAS ici : recharger. Un rechargement par-dessus
  *  une ecriture en vol la perd — seul l appelant, qui sait ce qu il vient de
  *  poser, a le droit de le decider (et une seule fois). */
-async function warteAufKarte(page, art, schluessel, pruefung, { sekunden = 180 } = {}) {
+async function warteAufKarte(page, art, schluessel, pruefung, { sekunden = 240 } = {}) {
   const lecteur = art === "anfrage" ? anfragenLesen : belegeLesen;
   const depart = Date.now();
   let carte = null;
@@ -1198,9 +1250,14 @@ async function dokumenteOeffnen(page, schluessel) {
  *  Les deux gestes de retour restent ecrits plus bas (`wiederOeffnenTun`,
  *  `ablehnenTunIntern`, `annehmenTun`, `korrigierenTunIntern`) : ils sont
  *  exacts, ils ont juste besoin d un objet a nous. */
-async function sorgeFuerEingereichte(page, o, g, { motifWas = "Vorbedingung wieder geoeffnet" } = {}) {
+async function sorgeFuerEingereichte(page, o, g, { motifWas = "Vorbedingung wieder geoeffnet", kette = null } = {}) {
+  // 23.09.2026 — LA CHAINE EST OBLIGATOIRE. `istUnsere` seul laissait deux
+  // chaines se disputer la meme carte (et, avant elles, une semence unique
+  // consommee par la premiere ancre venue). Chaque appelant nomme la sienne.
+  if (!KETTE[kette])
+    return { ok: false, grund: `appel sans chaine de semence (« ${kette} ») : ce lot ne choisit jamais « la premiere carte marquee »` };
   let liste = await anfragenLesen(page);
-  const unsere = liste.filter(istUnsere);
+  const unsere = liste.filter((c) => traegtKette(c, kette));
   const offene = gutenMonatZuerst(unsere.filter((c) => c.pastille === "orange" && (c.hatAnnehmen || c.hatAblehnen)));
   if (offene.length) {
     const c = offene[0];
@@ -1214,7 +1271,7 @@ async function sorgeFuerEingereichte(page, o, g, { motifWas = "Vorbedingung wied
     // rouvrir lui-meme (cas plus bas), la refuser ne fait que la remettre
     // comme il l a trouvee. Cette nuance decide d un FAIL.
     return { ok: true, schluessel: c.schluessel, carte: frisch, warOffen: true,
-      vorbedingung: `une demande marquee « ${PRAEFIX} » attendait dans la file (« ${c.name} ») : aucun dossier de la campagne n a ete touche`,
+      vorbedingung: `la semence « ${ketteMarke(kette)} » attendait dans la file (« ${c.name} ») : aucun dossier de la campagne n a ete touche`,
       dokumente: doc };
   }
 
@@ -1227,13 +1284,13 @@ async function sorgeFuerEingereichte(page, o, g, { motifWas = "Vorbedingung wied
     // a ete CONSOMMEE par `kraftstoff-annehmen`, joue en premier dans le plan,
     // et la fiche interdit de la ramener (« son argent est deja parti »). Sans
     // cette phrase, le pupitre cherche une semence qui est sous ses yeux.
-    const angenommene = unsere.filter((c) => c.pastille === "gruen");
+    const angenommene = unsere.filter((c) => c.pastille === "gruen" || c.pastille === "grau");
     return { ok: false,
-      grund: `${saatFehlt("aucune Anfrage marquee « " + PRAEFIX + " » au statut « eingereicht » ni « abgelehnt »")} `
-        + `Vu au volet Anfragen : ${liste.length} carte(s), dont ${unsere.length} portant la marque`
+      grund: `${saatFehlt(`aucune Anfrage de la chaine « ${ketteMarke(kette)} » au statut « eingereicht » ni « abgelehnt »`, kette)} `
+        + `Vu au volet Anfragen : ${liste.length} carte(s), dont ${unsere.length} de cette chaine`
         + (angenommene.length
-          ? ` — et ${angenommene.length} d entre elles est/sont DEJA « angenommen » (« ${angenommene.map((c) => c.name).join(", ")} ») : `
-            + "la semence unique a ete consommee par l ancre `kraftstoff-annehmen`, qui passe avant dans le plan"
+          ? ` — et ${angenommene.length} d entre elles est/sont DEJA liberee(s) (« ${angenommene.map((c) => c.name).join(", ")} », pastille ${angenommene.map((c) => c.pastille).join("/")}) : `
+            + "la chaine l a deja menee plus loin, elle ne revient jamais a « eingereicht »"
           : "") + "." };
   }
 
@@ -1277,9 +1334,10 @@ async function wiederOeffnenTun(page, schluessel, grundText) {
   const envoi = await karteKlick(page, "anfrage", schluessel, ".kf-lt-form button.bst-ok");
   if (!envoi.ok) return { ok: false, grund: `le bouton « ↩ Wieder öffnen » du formulaire est introuvable ou ferme (${envoi.grund})` };
   const attendu = await warteAufKarte(page, "anfrage", schluessel,
-    (c) => c.pastille === "orange" && c.historie.some((h) => h.includes(grundText)), { sekunden: 180 });
+    (c) => c.pastille === "orange" && c.historie.some((h) => h.includes(grundText)), { sekunden: 240 });
   if (!attendu.ok) return { ok: false, carte: attendu.carte, dauer_s: attendu.dauer_s,
     grund: `la carte ne redevient pas « eingereicht » avec la ligne « ↩ … ${grundText} » en ${attendu.dauer_s} s (pastille lue : « ${attendu.carte ? attendu.carte.pastille : "carte absente"} »)` };
+  torMerken(attendu.carte);   // `anfrageWiederOeffnen` appelle `monatsTor`
   return { ok: true, carte: attendu.carte, dauer_s: attendu.dauer_s };
 }
 
@@ -1309,21 +1367,31 @@ async function annehmenTun(page, schluessel, { betrag = null, notizText, name = 
   const boite = await frageBestaetigen(page, { text: notizText, erwarte: name ? [name] : [] });
   if (!boite.ok) return { ok: false, grund: `la question « Anfrage freigeben? » : ${boite.grund}`, boite: boite.boite };
   const attendu = await warteAufKarte(page, "anfrage", schluessel,
-    (c) => c.pastille === "gruen" && c.hinweise.some((h) => h.includes(notizText)), { sekunden: 180 });
+    (c) => c.pastille === "gruen" && c.hinweise.some((h) => h.includes(notizText)), { sekunden: 240 });
   if (!attendu.ok) return { ok: false, carte: attendu.carte, dauer_s: attendu.dauer_s, boite: boite.boite,
     grund: `la carte ne passe pas « angenommen » avec sa Notiz « ${notizText} » en ${attendu.dauer_s} s (pastille lue : « ${attendu.carte ? attendu.carte.pastille : "carte absente"} »)` };
+  torMerken(attendu.carte);   // `annehmen` appelle `monatsTor(monatDerAnfrage(a))`
   return { ok: true, carte: attendu.carte, dauer_s: attendu.dauer_s, boite: boite.boite };
 }
+
+/** 23.09.2026 · LE MONTANT D UNE SEMENCE EST ZERO, ET CELA SE CONSTATE.
+ *  Les semences partent a zero kilometre (be/mitarbeiter-2.mjs) : Vorschlag
+ *  0,00 €, ou « — » quand la route n a pas pu etre calculee. On libere
+ *  EXACTEMENT 0 € ; un Vorschlag non nul dit que la carte n est pas la
+ *  semence attendue, et on n invente ni un ecart ni une justification. */
+const semenceNulle = (c) => !c || c.vorschlag == null || Math.abs(c.vorschlag) < 0.005;
+const semenceNonNulle = (c, kette) => `la semence « ${ketteMarke(kette)} » de « ${c.name} » porte un Vorschlag de ${eur(c.vorschlag)} : `
+  + "le semoir la depose a zero kilometre (depart = arrivee = detour), elle devrait porter 0,00 €. On ne libere rien : "
+  + "liberer ce montant ferait partir de l argent, liberer 0 € imposerait une justification d ecart que la semence ne merite pas";
 
 /** Une carte du volet Belege en phase « freigegeben » sans perte reconnue :
  *  trouvee, ou fabriquee en acceptant une demande.
  *
- *  `nurEigene` : quand le geste appelant DEFAIT quelque chose sur cette carte
- *  (« 🚫 Beleg verloren » arrete la chasse au justificatif, pose
- *  `anfrage.belegVerlust=true` et consomme le quota du mois de cet homme),
- *  une transaction TROUVEE ne convient pas — seule une transaction nee d une
- *  Freigabe de la recette convient. Pour « 🔔 Erinnern », qui n incremente
- *  qu un compteur et remplace sa propre cloche, une carte trouvee convient.
+ *  `kette` : la chaine de semence dont la transaction est servie (« A » par
+ *  defaut, « V » pour la paire Belegverlust quand elle existe). Depuis le
+ *  23.09.2026 une transaction TROUVEE de la campagne ne convient plus a aucun
+ *  appelant, pas meme « 🔔 Erinnern » : sa relance fait monter
+ *  `erinnerungsStufe`, qui compte pour une retenue sur salaire.
  *
  *  17.09.2026 — LA CARTE MARQUEE D HIER SE RECONNAIT (regle du rejeu). Il
  *  etait ecrit ici qu une transaction ne pouvait etre « a nous » que si la
@@ -1332,52 +1400,54 @@ async function annehmenTun(page, schluessel, { betrag = null, notizText, name = 
  *  (LeitstandBelege.jsx l.239-243), marque comprise. On cherche donc d abord la
  *  carte MARQUEE — celle que le lot a deja servie au tour precedent — avant
  *  d en fabriquer une seconde. Fabriquer deux fois, c est deux versements. */
-async function sorgeFuerFehlendenBeleg(page, o, g, { was = "Vorbedingung Freigabe", nurEigene = false } = {}) {
+async function sorgeFuerFehlendenBeleg(page, o, g, { was = "Vorbedingung Freigabe", kette = "A" } = {}) {
+  // 23.09.2026 — LA CHAINE, ET ELLE SEULE. Le mode « une transaction trouvee
+  // convient pour un geste additif » est retire : « 🔔 Erinnern » fait monter
+  // `erinnerungsStufe`, qui compte pour une retenue sur salaire, et aucune
+  // porte ne le fait redescendre. Tous les appelants passent par leur chaine.
+  if (!KETTE[kette])
+    return { ok: false, grund: `appel sans chaine de semence (« ${kette} ») : ce lot ne prend jamais une transaction trouvee` };
   let liste = await belegeLesen(page);
   const offene = liste.filter((c) => c.phase === "freigegeben" && c.hatErinnern
     && !c.bloecke.some((b) => b.zeichen === "🚫"));
-  // ① LA NOTRE D ABORD, dans les deux modes : rejouer ne doit pas fabriquer
-  //    un second versement quand celui d hier attend encore son Tankbeleg.
-  // `torBestanden` : ce lauf a-t-il fait PASSER `monatsTor` sur l Anfrage de
-  // cette transaction ? Seule la fabrication le prouve (`annehmenTun` franchit
-  // le verrou du mois sur cette Anfrage-la, grep « async annehmen » puis
-  // « await monatsTor » dans repository.js). Une carte TROUVEE ne prouve rien :
-  // elle peut dater d un tour precedent, dans un mois ferme depuis.
-  // L appelant qui s apprete a poser un fait IRREVERSIBLE s en sert comme
-  // constat de sa porte de retour.
-  const unsereOffene = offene.filter(istUnserBeleg);
-  if (unsereOffene.length)
-    return { ok: true, schluessel: unsereOffene[0].schluessel, carte: unsereOffene[0], ausTourVorher: !EIGENE_BELEGE.has(unsereOffene[0].schluessel),
-      torBestanden: false,
-      vorbedingung: `aucune : une transaction PORTANT LA MARQUE « ${PRAEFIX} » attendait deja son Tankbeleg `
-        + `(« ${unsereOffene[0].name} » · « ${unsereOffene[0].gruppe} ») — c est le depot d un tour precedent, relu au lieu d etre refait` };
-  // ② Une transaction trouvee ne convient que pour un geste qui ne defait rien.
-  if (offene.length && !nurEigene)
-    return { ok: true, schluessel: offene[0].schluessel, carte: offene[0], torBestanden: false,
-      vorbedingung: "aucune : une transaction attendait deja son Tankbeleg (geste additif, rien n est defait sur elle)" };
+  // ① LA NOTRE D ABORD : rejouer ne doit pas fabriquer un second versement
+  //    quand celui d hier attend encore son Tankbeleg. Elle se reconnait a sa
+  //    marque de chaine, rendue dans `.kf-item-g` (la Besonderheit).
+  // `torBestanden` : une porte gardee par `monatsTor` a-t-elle laisse passer
+  // une ecriture sur CE mois dans CE lauf (`TOR_MONATE`) ? C est le constat
+  // positif de la porte de retour que la paire Belegverlust exige. Le second,
+  // le Vorspiel du conducteur, est lu par l appelant (`vorspielSagtOffen`).
+  const unsereOffene = offene.filter((c) => istKetteBeleg(c, kette));
+  if (unsereOffene.length) {
+    const c = unsereOffene[0];
+    const ausTourVorher = !EIGENE_BELEGE.has(c.schluessel);
+    EIGENE_BELEGE.add(c.schluessel);
+    return { ok: true, schluessel: c.schluessel, carte: c, ausTourVorher,
+      torBestanden: torBestandenFuer(c),
+      vorbedingung: `aucune : la transaction de la chaine « ${ketteMarke(kette)} » attendait deja son Tankbeleg `
+        + `(« ${c.name} » · « ${c.gruppe} ») — relue, jamais refaite` };
+  }
 
-  // Rien d utilisable a l ecran : on en fabrique une en acceptant une demande
-  // A NOUS. On ECARTE (on ne se contente plus de signaler) un Mitarbeiter dont
-  // le solde est negatif : l Aufrechnung, si elle est deverrouillee pour lui,
-  // deduirait sa dette du versement — la recette ecrirait alors sur une dette
-  // de campagne sans l avoir voulu.
+  // Rien d utilisable a l ecran : on la fabrique en acceptant la semence de
+  // la chaine, a 0 €. On ECARTE un Mitarbeiter dont le solde est negatif :
+  // l Aufrechnung, si elle est deverrouillee pour lui, deduirait sa dette du
+  // versement — meme a 0 € la ligne « aufrechnung » ne partirait pas, mais on
+  // ne s en remet pas a une arithmetique pour toucher une dette de campagne.
   const salden = await saldenLesen(page);
   const negatifs = new Set((salden || []).filter((s) => s.saldo != null && s.saldo < 0).map((s) => s.name));
 
   const vAnf = await volet(page, VOLET.anfragen);
-  if (!vAnf.ok) return { ok: false, grund: `aucune transaction « Beleg fehlt » utilisable, et le volet Anfragen n a pas pu etre ouvert pour en fabriquer une : ${vAnf.grund}` };
-  const pret = await sorgeFuerEingereichte(page, o, g, { motifWas: `${was} wieder geoeffnet` });
+  if (!vAnf.ok) return { ok: false, grund: `aucune transaction « Beleg fehlt » de la chaine « ${ketteMarke(kette)} », et le volet Anfragen n a pas pu etre ouvert pour en fabriquer une : ${vAnf.grund}` };
+  const pret = await sorgeFuerEingereichte(page, o, g, { motifWas: `${was} wieder geoeffnet`, kette });
   if (!pret.ok) return { ok: false, monatsAbsage: pret.monatsAbsage || null,
-    grund: `aucune transaction « Beleg fehlt » marquee « ${PRAEFIX} » (${liste.filter((c) => c.phase === "freigegeben").length} carte(s) en phase « FREIGEGEBEN — BELEG FEHLT » a l ecran), `
-      + `et aucune demande decidable pour en fabriquer une : ${pret.grund}` };
+    grund: `aucune transaction « Beleg fehlt » de la chaine « ${ketteMarke(kette)} » (${liste.filter((c) => c.phase === "freigegeben").length} carte(s) en phase « FREIGEGEBEN — BELEG FEHLT » a l ecran, aucune de cette chaine), `
+      + `et aucune demande de cette chaine a liberer : ${pret.grund}` };
   if (negatifs.has(pret.carte.name))
-    return { ok: false, grund: `la demande marquee est celle de « ${pret.carte.name} », dont le solde carburant est NEGATIF dans « MITARBEITER-KONTEN — SALDEN & AUFRECHNUNG » : `
-      + "une Freigabe partirait diminuee d une Aufrechnung et toucherait une dette de la campagne. Il faut semer la demande sur un homme au solde non negatif" };
+    return { ok: false, grund: `la semence « ${ketteMarke(kette)} » est celle de « ${pret.carte.name} », dont le solde carburant est NEGATIF dans « MITARBEITER-KONTEN — SALDEN & AUFRECHNUNG » : `
+      + "une Freigabe toucherait l Aufrechnung d une dette de la campagne. Il faut semer sur un homme au solde non negatif" };
+  if (!semenceNulle(pret.carte)) return { ok: false, grund: semenceNonNulle(pret.carte, kette) };
 
-  // Le Vorschlag exactement : un ecart imposerait une justification d ecart
-  // et changerait l argent d une campagne close. Sans Vorschlag, zero euro,
-  // qui est un montant que la porte accepte explicitement (betrag >= 0).
-  const betrag = pret.carte.vorschlag != null ? pret.carte.vorschlag : 0;
+  const betrag = 0;
   const notizText = motiv(g, was);
   const acc = await annehmenTun(page, pret.schluessel, { betrag, notizText, name: pret.carte.name });
   if (!acc.ok) return { ok: false, grund: `la Freigabe de fabrication a echoue : ${acc.grund}` };
@@ -1387,96 +1457,116 @@ async function sorgeFuerFehlendenBeleg(page, o, g, { was = "Vorbedingung Freigab
   const depart = Date.now();
   for (;;) {
     liste = await belegeLesen(page);
-    const neuves = liste.filter((c) => c.phase === "freigegeben" && c.hatErinnern
-      && c.name === pret.carte.name && !c.bloecke.some((b) => b.zeichen === "🚫"));
-    const exacte = neuves.find((c) => c.freigegeben != null && Math.abs(c.freigegeben - betrag) < 0.005) || neuves[0];
+    // PAR LA MARQUE, jamais par (nom, montant) : la campagne porte des
+    // Freigaben a 0,00 € du meme homme.
+    const exacte = liste.find((c) => c.phase === "freigegeben" && c.hatErinnern
+      && traegtKette(c, kette) && !c.bloecke.some((b) => b.zeichen === "🚫"));
     if (exacte) {
-      // Le souvenir du lauf : la carte du volet Belege n a ni id ni marque
-      // quand la semence tient a une Schicht. C est la SEULE facon de la
-      // reconnaitre ensuite dans les ancres suivantes de la meme session.
       EIGENE_BELEGE.add(exacte.schluessel);
-      // `torBestanden: true` : `annehmenTun` vient de franchir `monatsTor` sur
-      // CETTE Anfrage. Les portes de retour du module se gardent sur le meme
-      // mois (`monatDerAnfrage`) : le retour est donc constate ouvert.
+      // `annehmenTun` vient de franchir `monatsTor` sur CETTE Anfrage et l a
+      // note dans `TOR_MONATE` : les portes de retour du module se gardent sur
+      // le meme mois (`monatDerAnfrage`).
       return { ok: true, schluessel: exacte.schluessel, carte: exacte, torBestanden: true,
         vorbedingung: `${pret.vorbedingung} ; puis la demande de « ${pret.carte.name} » a ete liberee a ${eur(betrag)} (Notiz « ${notizText} ») pour creer la transaction en attente de Tankbeleg` };
     }
-    // 17.09.2026 : trois minutes, parce que la Freigabe traine ses suites
-    // (transaction, Beleg, ligne de Verlauf, deux cloches) dans une file que
-    // huit profils se partagent — voir `warteAufKarte`.
-    if (Date.now() - depart > 180000) break;
+    if (Date.now() - depart > 240000) break;
     await warten(1500);
   }
-  return { ok: false, grund: `la demande de « ${pret.carte.name} » a bien ete liberee, mais aucune carte « FREIGEGEBEN — BELEG FEHLT » a son nom n apparait au volet Belege en 180 s` };
+  return { ok: false, grund: `la semence « ${ketteMarke(kette)} » de « ${pret.carte.name} » a bien ete liberee, mais aucune carte « FREIGEGEBEN — BELEG FEHLT » portant cette marque n apparait au volet Belege en 240 s` };
 }
 
-/** Une carte dont la Prüfung est OUVERTE, ET SUR LAQUELLE « ✓ Eingabe
- *  behalten » ne peut pas deplacer un euro.
+/** 23.09.2026 · OU EN EST LE TANKBELEG DE LA CHAINE ?
  *
- *  CE QUI A CHANGE, ET POURQUOI. Cette fonction rouvrait le controle d un
- *  Tankbeleg deja verifie quand aucune Prüfung n etait ouverte — c est-a-dire
- *  qu elle ROUVRAIT un dossier clos de la campagne pour s en servir. Ce chemin
- *  est retire : un objet trouve ne se rouvre pas, et l ancre
- *  `kraftstoff-pruefung-wieder-oeffnen` rend BLOCKED pour la meme raison.
- *
- *  CE QUI RESTE, ET POURQUOI C EST SUR. Fermer une Prüfung TROUVEE par
- *  « ✓ Eingabe behalten » est un pas EN AVANT (rien n est defait) ; encore
- *  faut-il qu aucun euro ne bouge. Le magasin rebooke
- *  `delta = min(final − gesendet, 0) − verbuchtDifferenz` (repository.js
- *  grep « async belegPruefen » puis « const delta » dans repository.js).
- *  Quand l ecran montre deja « 🧾 Beleg » EGAL a « Gesendet »,
- *  `min(final − gesendet, 0)` vaut zero, et `verbuchtDifferenz` vaut zero lui
- *  aussi — que le Beleg vienne de `belegEinreichen` (grep
- *  « verbuchtDifferenz: Math.min » : `min(diff, 0)`,
- *  donc zero ici) ou d une semence posee a la main avec `verbuchtDifferenz: 0`.
- *  Le delta est nul dans les deux lectures. C est la SEULE forme acceptee. */
-async function sorgeFuerOffenePruefung(page, o, g, { was = "Vorbedingung Pruefung" } = {}) {
+ *  Remplace `sorgeFuerOffenePruefung`, qui se rabattait sur « une Prüfung
+ *  trouvee dont l ecart est deja nul » : fermer le controle d un Tankbeleg de
+ *  la campagne ecrivait `geprueftVon` (la sonde) et `geprueftAm` (aujourd hui)
+ *  a la place du Kraftstoff-Manager, passait l Anfrage « abgeschlossen » et
+ *  rangeait le ticket au Postfach de sa Baustelle (`belegAutoZuordnen`).
+ *  Seul le Tankbeleg de la chaine se lit ici, par SA MARQUE (`.kf-item-g`).
+ *  Rend { ok, carte, zustand: "offen" | "zu" } ou { ok:false, grund, lu }. */
+async function pruefLage(page, kette) {
   const liste = await belegeLesen(page);
-  const offene = liste.filter((c) => c.pruefungOffen);
-  // D abord la Prüfung MARQUEE, s il en existe une ; sinon une Prüfung trouvee
-  // dont l ecart est deja nul.
+  const derKette = liste.filter((c) => istKetteBeleg(c, kette));
   const ohneAbweichung = (c) => c.belegBetrag != null && c.gesendet != null
     && Math.abs(c.belegBetrag - c.gesendet) < 0.005;
-  const unsere = offene.filter((c) => istUnserBeleg(c) && ohneAbweichung(c));
-  const neutre = offene.filter(ohneAbweichung);
-  const cible = unsere[0] || neutre[0];
-  // `unser` COMMANDE UN DROIT DE ROUVRIR, il se lit donc au sens STRICT
-  // (23.09.2026, second tour). L appelant, « kraftstoff-tankbeleg-pruefen »,
-  // inscrit la carte dans `EIGENE_BELEGE` quand ce drapeau est vrai — et
-  // `EIGENE_BELEGE` autorise ensuite « ↩ Prüfung wieder öffnen » a la rouvrir.
-  // Un simple `includes("BE-KS1")` faisait donc entrer une carte de campagne
-  // contaminee par un lauf anterieur dans la liste des cartes rouvrables.
-  // La PREFERENCE, elle, reste au sens large : choisir la carte marquee plutot
-  // qu une autre ne defait rien, et fermer une Prüfung est un pas en avant.
-  const unserStreng = istUnserBelegStreng(cible);
-  if (cible)
-    return { ok: true, schluessel: cible.schluessel, carte: cible, unser: unserStreng,
-      vorbedingung: `un Tankbeleg attendait deja son controle et son ecart est DEJA nul `
-        + `(🧾 Beleg ${eur(cible.belegBetrag)} = Gesendet ${eur(cible.gesendet)}) : `
-        + "« ✓ Eingabe behalten » y rebooke un delta de zero, aucun euro ne bouge"
-        + (unserStreng
-          ? ` ; de plus cette carte est A NOUS AU SENS STRICT (signature nommee « ${signaturIn(cible.txt, UNSERE_BELEG_SIGNATUREN) || "—"} » relue a l ecran, ou carte nee d une Freigabe de ce lauf) — `
-            + "c est d ailleurs elle que « ↩ Prüfung wieder öffnen » vient de laisser ouverte au tour precedent, "
-            + "et ce geste-ci la referme : les deux ancres se rendent l objet a tour de role"
-          : " ; cette carte n est PAS reconnue a nous au sens strict, on ne fait donc que la FERMER — elle n entrera pas dans la liste des cartes que « ↩ Prüfung wieder öffnen » a le droit de rouvrir") };
+  const offen = derKette.find((c) => c.pruefungOffen) || null;
+  if (offen) {
+    if (!ohneAbweichung(offen))
+      return { ok: false, lu: { carte: offen.txt, beleg: offen.belegBetrag, gesendet: offen.gesendet },
+        grund: `la Prüfung de la chaine « ${ketteMarke(kette)} » est ouverte mais porte un ECART (🧾 Beleg ${eur(offen.belegBetrag)} ≠ Gesendet ${eur(offen.gesendet)}) : `
+          + "« ✓ Eingabe behalten » rebookerait un delta au compte carburant du Mitarbeiter. Le Tankbeleg doit etre depose au montant exact verse (0,00 €)" };
+    EIGENE_BELEGE.add(offen.schluessel);
+    return { ok: true, carte: offen, zustand: "offen" };
+  }
+  const zu = derKette.find((c) => c.phase === "abgeschlossen"
+    && c.bloecke.some((b) => b.zeichen === "✓" && (b.revKnopf || []).some((t) => String(t).startsWith("↩")))) || null;
+  if (zu) {
+    if (!ohneAbweichung(zu))
+      return { ok: false, lu: { carte: zu.txt },
+        grund: `le Tankbeleg de la chaine « ${ketteMarke(kette)} » est « ✓ geprüft » avec un ECART : le rouvrir puis le refermer rebookerait un delta` };
+    EIGENE_BELEGE.add(zu.schluessel);
+    return { ok: true, carte: zu, zustand: "zu" };
+  }
+  return { ok: false,
+    lu: { karten: liste.length, der_kette: derKette.map((c) => ({ name: c.name, phase: c.phase, pruefung_offen: c.pruefungOffen })) },
+    grund: `aucun Tankbeleg de la chaine « ${ketteMarke(kette)} » a controler ni a rouvrir `
+      + `(${derKette.length ? `carte(s) de la chaine au volet Belege : ${derKette.map((c) => `${c.name} · ${c.phase}`).join(", ")}` : "aucune carte de la chaine au volet Belege"} ; `
+      + `${liste.filter((c) => c.pruefungOffen).length} Prüfung(en) ouverte(s) de la campagne a l ecran, que ce lot ne touche pas). `
+      + "LA PRECONDITION, DANS L ORDRE : (1) la semence deposee par le semoir `SAAT[\"kraftstoff-saat\"]` de be/mitarbeiter-2.mjs ; "
+      + "(2) liberee a 0 € par « kraftstoff-annehmen » ; (3) le Tankbeleg depose par l ancre « mitarbeiter-kraftstoff-beleg » "
+      + "(be/mitarbeiter-2.mjs), qui vise DESORMAIS cette marque et aucune autre carte, au montant exact verse. Le profil "
+      + "mitarbeiter joue avant kraftstoff dans le tour : (3) arrive donc au tour qui SUIT (2)" };
+}
 
-  if (offene.length)
-    return { ok: false, grund: `les ${offene.length} Prüfung(en) ouverte(s) du volet Belege portent toutes un ECART entre « 🧾 Beleg » et « Gesendet » `
-      + `(${JSON.stringify(offene.map((c) => ({ ma: c.name, beleg: c.belegBetrag, gesendet: c.gesendet })))}) : `
-      + "« ✓ Eingabe behalten » y rebookerait un delta au compte carburant d un homme de la campagne, qui remonterait ensuite en Lohnabzug. "
-      + `Il faut un Tankbeleg seme par la recette (marque « ${PRAEFIX} »), ou une Prüfung dont l ecart est deja nul` };
-
-  return { ok: false, grund: `aucune Prüfung ouverte (.kf-pruef) parmi les ${liste.length} carte(s) du volet Belege `
-    + `(dont ${liste.filter((c) => c.phase === "freigegeben").length} en « FREIGEGEBEN — BELEG FEHLT » et `
-    + `${liste.filter((c) => c.phase === "abgeschlossen").length} en « ✓ ABGESCHLOSSEN »). `
-    + "Ce lot ne rouvre plus le controle d un Tankbeleg deja « ✓ geprüft » de la campagne pour s en fabriquer une : "
-    + "la reouverture laisse le dossier a mi-chemin (Beleg « eingereicht », Anfrage « angenommen », Zuordnung automatique retiree, Mitarbeiter prevenu) "
-    + "et rien ne garantit sa refermeture sur un chemin de FAIL. "
-    + "LA PRECONDITION, AVEC SON PROFIL ET SON GESTE : le profil `mitarbeiter` doit deposer un Tankbeleg sur la transaction nee "
-    + `de la Freigabe marquee « ${PRAEFIX} » — c est l ancre « mitarbeiter-kraftstoff-beleg » de be/mitarbeiter-2.mjs, `
-    + "qui remplit le formulaire `.kf-beleg` de la carte « 🧾 Tankbeleg fehlt » et clique « Beleg senden ». "
-    + "ATTENTION : cette recette-la vise la PREMIERE carte `belegFehlt` de la liste du salarie, sans regarder la marque — "
-    + "tant qu une carte de la campagne la precede, le Beleg part sur un dossier VT2609 et ce lot n a toujours pas de Prüfung a lui" };
+/** « ✓ Eingabe behalten » sur la carte `schluessel`, relu : le bloc « ✓ », la
+ *  phase « abgeschlossen », et le SOLDE du Mitarbeiter inchange (condition du
+ *  PASS depuis la revue 2-3), attendu jusqu a sa convergence. Un solde absent
+ *  AVANT et APRES se lit comme inchange : la ligne n existe que si une
+ *  bewegung existe, et un delta non nul en ecrirait une.
+ *  Rend { ok, carte, bloc, saldoBlock, saldo, dauer_s, nachladen, toasts } ou
+ *  { ok:false, statut, grund, monat, toasts }. */
+async function pruefungSchliessenTun(page, o, schluessel) {
+  const vor = parSchluessel(await belegeLesen(page), schluessel);
+  if (!vor || !vor.pruefungOffen) return { ok: false, statut: "BLOCKED", grund: "la carte n offre pas de Prüfung ouverte (.kf-pruef)" };
+  const saldeVon = (l, nom) => { const s = (l || []).find((x) => x.name === nom); return s ? s.saldo : null; };
+  const sv = saldeVon(await saldenLesen(page), vor.name);
+  await toastsLeeren(page);
+  const clic = await karteKlick(page, "beleg", schluessel, ".kf-pruef .kf-lt-akt button.bst-ok");
+  if (!clic.ok) return { ok: false, statut: "FAIL", grund: `le bouton « ✓ Eingabe behalten » (.kf-pruef .bst-ok) est introuvable ou ferme (${clic.grund})` };
+  const fertig = (c) => c.phase === "abgeschlossen" && !c.pruefungOffen && c.bloecke.some((b) => b.zeichen === "✓");
+  let attendu = await warteAufKarte(page, "beleg", schluessel, fertig, { sekunden: 240 });
+  let nachladen = null;
+  if (!attendu.ok) {
+    nachladen = await nachladenUndZurueck(page, o, VOLET.belege);
+    if (nachladen.ok) attendu = await warteAufKarte(page, "beleg", schluessel, fertig, { sekunden: 90 });
+  }
+  const toasts = await toastsWort(page);
+  if (!attendu.ok) {
+    const monat = monatsVerdikt(toasts, `la porte « ✓ Eingabe behalten » refuse le Tankbeleg de « ${vor.name} »`);
+    return { ok: false, statut: "FAIL", monat, toasts,
+      grund: `la carte ne relit pas « ✓ geprüft » (bloc .kf-belegok commencant par « ✓ ») en ${attendu.dauer_s} s${nachladen ? ", ni apres rechargement de l ecran" : ""}${toasts ? ` ; toasts : ${toasts}` : ""}` };
+  }
+  torMerken(attendu.carte);   // `belegPruefen` appelle `monatsTor`
+  let sn = null;
+  const departSaldo = Date.now();
+  for (;;) {
+    sn = saldeVon(await saldenLesen(page), vor.name);
+    if ((sv == null && sn == null) || (sv != null && sn != null && Math.abs(sv - sn) < 0.005)) break;
+    if (Date.now() - departSaldo > 240000) break;
+    await warten(1500);
+  }
+  const unveraendert = (sv == null && sn == null) || (sv != null && sn != null && Math.abs(sv - sn) < 0.005);
+  const saldoBlock = { vorher: sv == null ? null : eur(sv), nachher: sn == null ? null : eur(sn), unveraendert };
+  if (!unveraendert)
+    return { ok: false, statut: "FAIL", toasts, saldoBlock,
+      grund: `« ✓ Eingabe behalten » a DEPLACE de l argent : le solde carburant de « ${vor.name} » passe de ${sv == null ? "aucune ligne" : eur(sv)} a ${sn == null ? "aucune ligne" : eur(sn)}. `
+        + "La semence a pourtant « 🧾 Beleg » egal a « Gesendet » : le magasin a rebooke un delta contre un `verbuchtDifferenz` non nul (grep « async belegPruefen » puis « const delta » dans src/modules/kraftstoff/repository.js)" };
+  return { ok: true, carte: attendu.carte, dauer_s: attendu.dauer_s, nachladen, toasts,
+    bloc: (attendu.carte.bloecke.find((b) => b.zeichen === "✓") || {}).txt || null,
+    saldoBlock,
+    saldo: sv == null && sn == null
+      ? `aucune ligne de solde pour « ${vor.name} » avant ni apres : aucune bewegung n a ete ecrite`
+      : `solde de « ${vor.name} » identique avant et apres (${eur(sv)}), apres attente de sa convergence` };
 }
 
 /** Le geste « ↩ Prüfung wieder öffnen », isole. */
@@ -1491,9 +1581,10 @@ async function pruefungWiederOeffnenTun(page, schluessel, grundText) {
   const envoi = await karteKlick(page, "beleg", schluessel, ".kf-revision button.bst-ok", { block: "✓" });
   if (!envoi.ok) return { ok: false, grund: `le bouton de confirmation du RevisionKnopf est introuvable ou ferme (${envoi.grund})` };
   const attendu = await warteAufKarte(page, "beleg", schluessel,
-    (c) => c.phase === "beleg_erhalten" && c.pruefungOffen, { sekunden: 180 });
+    (c) => c.phase === "beleg_erhalten" && c.pruefungOffen, { sekunden: 240 });
   if (!attendu.ok) return { ok: false, carte: attendu.carte, dauer_s: attendu.dauer_s,
     grund: `la carte ne revient pas dans « 🔍 BELEG ERHALTEN — PRÜFUNG » en ${attendu.dauer_s} s (phase lue : « ${attendu.carte ? attendu.carte.phase : "carte absente"} », Prüfung ouverte : ${attendu.carte ? attendu.carte.pruefungOffen : "?"})` };
+  torMerken(attendu.carte);   // `pruefungWiederOeffnen` appelle `monatsTor`
   return { ok: true, carte: attendu.carte, dauer_s: attendu.dauer_s };
 }
 
@@ -1553,7 +1644,7 @@ async function belegverlustTun(page, candidats, grundText) {
     const envoi = await karteKlick(page, "beleg", c.schluessel, ".kf-lt-akt.no-print > button.bst-ok");
     if (!envoi.ok) { essais.push({ mitarbeiter: c.name, grund: `le bouton « ✓ Verlust erfassen » est introuvable ou ferme (${envoi.grund})` }); continue; }
     const attendu = await warteAufKarte(page, "beleg", c.schluessel,
-      (x) => x.bloecke.some((b) => b.zeichen === "🚫"), { sekunden: 180 });
+      (x) => x.bloecke.some((b) => b.zeichen === "🚫"), { sekunden: 240 });
     if (attendu.ok) {
       // LE SOUVENIR DU LAUF, POSE ICI ET NULLE PART AILLEURS. C est le seul
       // endroit du fichier qui clique « 🚫 Beleg verloren » : les deux ancres
@@ -1586,6 +1677,77 @@ async function belegverlustTun(page, candidats, grundText) {
   return { ok: false, essais,
     grund: `les ${candidats.length} transaction(s) candidate(s) ont toutes vu leur Belegverlust refuse par la limite « 1 par mois et par Mitarbeiter » : ${JSON.stringify(essais).slice(0, 500)}` };
 }
+
+/** 23.09.2026 · LA CHAINE DE LA PAIRE BELEGVERLUST. « BE-KS1-V » des que le
+ *  semoir la porte (sa transaction ne recoit jamais de Tankbeleg : la paire
+ *  se rejoue a chaque tour), sinon « BE-KS1-A » — qui perd son objet des que
+ *  le Mitarbeiter y depose son Tankbeleg (tour suivant). Lu au volet Belege,
+ *  puis, a defaut, au volet Anfragen (la semence V pas encore liberee). */
+async function verlustKette(page) {
+  if ((await belegeLesen(page)).some((c) => traegtKette(c, "V"))) return "V";
+  const va = await volet(page, VOLET.anfragen);
+  const hatV = va.ok ? (await anfragenLesen(page)).some((c) => traegtKette(c, "V")) : false;
+  await volet(page, VOLET.belege);
+  return hatV ? "V" : "A";
+}
+
+/** LA PORTE DE RETOUR D UNE PERTE, CONSTATEE AVANT DE LA POSER (lecon G).
+ *  `belegverlustErfassen` n appelle ni `monatsTor` ni `revisionRechtFehler` ;
+ *  `belegverlustZuruecknehmen` appelle les deux. Trois constats, du moins cher
+ *  au plus sur : le droit de revision lu sur un bloc « ↩ » du volet, le mois
+ *  jamais dit clos dans ce lauf, et un constat POSITIF que ce mois est ouvert
+ *  — une porte gardee par `monatsTor` passee sur ce mois dans ce lauf
+ *  (`TOR_MONATE`, dont `pret.torBestanden`), ou le Vorspiel du conducteur. */
+function verlustTuerFeststellen(liste, pret) {
+  if (!ruecknahmeTuerDa(liste))
+    return { ok: false, grund: "on REFUSE de poser un Belegverlust : la porte de retour n a pas pu etre CONSTATEE. Aucun bloc « ↩ … » "
+      + "n est visible dans les blocs `.kf-belegok` du volet Belege (`RevisionKnopf` s efface quand le droit manque, et les trois blocs "
+      + "d une carte partagent le meme `darfRevidieren`). « 🚫 Beleg verloren » passerait quand meme ; la reprise exige `revisionRechtFehler`. "
+      + `L ecran porte ${bloeckeAmSchirm(liste)} bloc(s) \`.kf-belegok\` en tout : a zero, le constat ne dit rien du droit, il dit qu il n y avait rien a lire` };
+  const monat = monatDerKarte(pret.carte);
+  if (monat && GESPERRTE_MONATE.has(monat))
+    return { ok: false, grund: `on REFUSE de poser un Belegverlust : la transaction tient au mois ${monat}, qu une porte de ce lauf a deja dit clos. `
+      + "« 🚫 Beleg verloren » passerait (pas de verrou de mois) mais « ↩ Belegverlust zurücknehmen » serait refuse (`monatsTor`)" };
+  if (pret.torBestanden) return { ok: true, wie: `une porte gardee par \`monatsTor\` a laisse passer une ecriture sur ${monat || "ce mois"} dans ce lauf, et un bloc « ↩ » dit le droit de revision` };
+  const vorspiel = vorspielSagtOffen(monat);
+  if (vorspiel) return { ok: true, wie: `${vorspiel}, et un bloc « ↩ » dit le droit de revision` };
+  return { ok: false, grund: `on REFUSE de poser un Belegverlust : aucun constat POSITIF que le mois ${monat || "?"} est ouvert. `
+    + "Ni une porte gardee par `monatsTor` passee sur ce mois dans ce lauf (annehmen, freigabe-korrigieren, les deux portes de la Prüfung, "
+    + "ablehnen, wieder-oeffnen), ni le Vorspiel du conducteur (docs/AUTOPILOT/VT2609/PROBE/.vorspiel-monat.json, frais de moins de six heures, "
+    + "qui nomme ce mois). Poser sans ce constat, c est risquer une perte que plus personne ne peut reprendre" };
+}
+
+/** « ↩ Belegverlust zurücknehmen » sur la carte `schluessel`, relu : le bloc
+ *  « 🚫 » disparait (240 s). `belegverlustZuruecknehmen` appelle `monatsTor`. */
+async function verlustZuruecknehmenTun(page, schluessel, grundText) {
+  const ouvre = await karteKlick(page, "beleg", schluessel, "button.btn-ghost.sm", { text: "↩", block: "🚫" });
+  if (!ouvre.ok) return { ok: false, grund: `le bouton « ↩ Belegverlust zurücknehmen » du bloc « 🚫 » est introuvable ou ferme (${ouvre.grund})` };
+  await warten(600);
+  const pose = await karteSchreiben(page, "beleg", schluessel, ".kf-revision textarea", grundText, { block: "🚫" });
+  if (!pose.ok) return { ok: false, grund: `le champ « Grund (Pflicht) » du RevisionKnopf ne s est pas ouvert (${pose.grund})` };
+  await warten(400);
+  await toastsLeeren(page);
+  const envoi = await karteKlick(page, "beleg", schluessel, ".kf-revision button.bst-ok", { block: "🚫" });
+  if (!envoi.ok) return { ok: false, grund: `le bouton « ↩ Zurücknehmen » est introuvable ou ferme (${envoi.grund})` };
+  const attendu = await warteAufKarte(page, "beleg", schluessel, (c) => !c.bloecke.some((b) => b.zeichen === "🚫"), { sekunden: 240 });
+  const toast = await toastsWort(page);
+  if (!attendu.ok) {
+    const m = monatAusAbsage(toast);
+    if (m) GESPERRTE_MONATE.add(m);
+    return { ok: false, carte: attendu.carte, toast,
+      grund: `le bloc « 🚫 Belegverlust erfasst » ne disparait pas en ${attendu.dauer_s} s${toast ? ` — mot pour mot : « ${String(toast).trim()} »` : ""}` };
+  }
+  torMerken(attendu.carte);
+  return { ok: true, carte: attendu.carte, dauer_s: attendu.dauer_s, toast };
+}
+
+/** Ce qui reste quand une perte posee par la suite n est pas reprise : sur
+ *  la semence, la chasse au justificatif est arretee ; chez le Mitarbeiter,
+ *  le droit du mois reste consomme TANT QU ELLE N EST PAS REPRISE. */
+const restHinweis = (c) => ` RESTE A REPRENDRE : la perte posee sur la semence de « ${c.name} » (${c.gruppe}) est toujours reconnue — `
+  + "le droit du mois de cet homme reste consomme tant qu elle n est pas reprise (la reprise le rend depuis 47ea1501). "
+  + `A REPRENDRE : volet Belege, carte « ${c.name} », bloc « 🚫 », « ↩ Belegverlust zurücknehmen », motif obligatoire ; `
+  + "« kraftstoff-belegverlust » ou « kraftstoff-belegverlust-zuruecknehmen » le fait lui-meme au tour suivant.";
 
 // ============================================================
 //  5. LA TABLE DES GESTES
@@ -1634,10 +1796,15 @@ export const GESTE = {
     const liste = await anfragenLesen(page);
     // La marque se lit dans le MOTIF DU REFUS, pas ailleurs dans la carte : ce
     // qu on va defaire, c est ce refus-la, et c est lui qui doit etre a nous.
+    // 23.09.2026 : ET LA CARTE EST CELLE DE LA CHAINE « BE-KS1-R ». Le motif
+    // du refus porte le prefixe du lot ; la carte, elle, doit porter le jeton
+    // de la chaine qui refuse puis rouvre : jamais la semence A (acceptee
+    // pour toujours) ni B (celle que la fonction du Mitarbeiter prouve).
     let refusees = gutenMonatZuerst(liste.filter((c) => c.pastille === "rot"
+      && traegtKette(c, "R")
       && String(c.ablehnungsgrund || "").includes(PRAEFIX)
       && c.revKnopf.some((t) => t.startsWith("↩"))));
-    let vorbedingung = `aucune : un refus marque « ${PRAEFIX} » attendait deja sa porte de retour`;
+    let vorbedingung = `aucune : un refus de la chaine « ${ketteMarke("R")} » attendait deja sa porte de retour`;
     // 23.09.2026 — CE LAUF A-T-IL FERME UNE DEMANDE QUI ETAIT OUVERTE ?
     // La precondition, quand elle fabrique, REFUSE une demande marquee. Si
     // cette demande etait « eingereicht » en arrivant et que la reouverture
@@ -1651,12 +1818,12 @@ export const GESTE = {
     // (✕ Ablehnen), qui est elle aussi une fonction de ce lot — sur une
     // demande marquee, jamais sur une demande de la campagne.
     if (!refusees.length) {
-      const pret = await sorgeFuerEingereichte(page, o, g, { motifWas: "Vorbedingung Wiedereroeffnung" });
+      const pret = await sorgeFuerEingereichte(page, o, g, { motifWas: "Vorbedingung Wiedereroeffnung", kette: "R" });
       if (!pret.ok)
         return { statut: "BLOCKED", lu: { karten: liste.length, pastillen: liste.map((c) => c.pastille),
           abgelehnte_gesamt: liste.filter((c) => c.pastille === "rot").length,
           abgelehnte_von_uns: 0 },
-          grund: `aucune Anfrage « abgelehnt » PORTANT LA MARQUE « ${PRAEFIX} » a rouvrir `
+          grund: `aucune Anfrage « abgelehnt » de la chaine « ${ketteMarke("R")} » a rouvrir `
             + "(les refus rouges de l ecran sont ceux de la campagne VT2609 : les rouvrir efface leur motif de la carte et laisse la demande ouverte apres le lauf), "
             + `et aucune demande marquee pour en fabriquer un : ${pret.grund}` };
       const grundAbl = motiv(g, "Vorbedingung Ablehnung");
@@ -1751,7 +1918,9 @@ export const GESTE = {
     const v = await volet(page, VOLET.anfragen);
     if (!v.ok) return { statut: "BLOCKED", grund: v.grund };
 
-    const pret = await sorgeFuerEingereichte(page, o, g, { motifWas: "Vorbedingung Ablehnung" });
+    // 23.09.2026 : la chaine « BE-KS1-R », qui se rend l objet a tour de role
+    // avec « ↩ Entscheidung zurücknehmen » (refuser, puis rouvrir).
+    const pret = await sorgeFuerEingereichte(page, o, g, { motifWas: "Vorbedingung Ablehnung", kette: "R" });
     if (!pret.ok) return { statut: "BLOCKED", grund: pret.grund };
     if (pret.carte.gesperrt)
       return { statut: "BLOCKED", lu: { carte: pret.carte.txt },
@@ -1768,6 +1937,20 @@ export const GESTE = {
         grund: `${r.grund}${toast ? ` ; toasts : ${toast}` : ""}` };
     }
 
+    // 23.09.2026 · LE PASS DEPEND DE LA RELECTURE DU RETRAIT. La semence R
+    // etait « eingereicht » en arrivant (la precondition l y ramene sinon) :
+    // on la ROUVRE par la porte de retour de la fiche, « ↩ Entscheidung
+    // zurücknehmen », et on relit la pastille orange avec la ligne « ↩ » du
+    // motif. Le refus descend dans `revisionen[]` (il ne s efface jamais) ; la
+    // semence est rendue a l etat ou ce geste l a prise.
+    const grundZurueck = motiv(g, "Ablehnung zurueckgenommen");
+    const z = await wiederOeffnenTun(page, pret.schluessel, grundZurueck);
+    const toastZ = await toastsWort(page);
+    if (!z.ok)
+      return { statut: "FAIL", lu: { vorbedingung: pret.vorbedingung, refus_relu: r.carte.ablehnungsgrund, carte: z.carte ? z.carte.txt : r.carte.txt, toasts: toastZ },
+        grund: `le refus a ete pose et relu, mais LA SEMENCE « ${ketteMarke("R")} » RESTE REFUSEE : ${z.grund}${toastZ ? ` ; toasts : ${toastZ}` : ""}. `
+          + "Elle n appartient qu a la suite BE ; « kraftstoff-wieder-oeffnen » (ou la precondition de ce geste au tour suivant) la rouvre" };
+
     return { statut: "PASS", lu: {
       vorbedingung: pret.vorbedingung,
       mitarbeiter: pret.carte.name, mission: pret.carte.gruppe,
@@ -1776,8 +1959,10 @@ export const GESTE = {
       pastille_nachher: `${r.carte.pastille} (${r.carte.pastilleWort})`,
       ablehnungsgrund_relu: r.carte.ablehnungsgrund,
       motif_pose: grundText,
+      retrait: { porte: "↩ Entscheidung zurücknehmen", motif: grundZurueck, pastille: `${z.carte.pastille} (${z.carte.pastilleWort})`,
+        ligne_relue: (z.carte.historie || []).find((h) => h.includes(grundZurueck)) || null, dauer_s: z.dauer_s },
       kein_geld: "aucune transaction, aucun mouvement d argent : c est la seule decision du module qui ne touche aucun compte",
-      karte: r.carte.txt, dauer_s: r.dauer_s,
+      karte: z.carte.txt, dauer_s: r.dauer_s,
     } };
   },
 
@@ -1851,26 +2036,29 @@ export const GESTE = {
     //  portant une signature que `annehmenTun` ecrit.
     const vorherigeListe = await anfragenLesen(page);
     const unsereNotiz = (c) => (c.hinweise || []).find((h) => !h.startsWith("↩") && signaturIn(h, UNSERE_ANNAHME_NOTIZEN));
-    const schonAngenommen = gutenMonatZuerst(vorherigeListe.filter((c) => c.pastille === "gruen" && istUnsere(c)
-      && !!unsereNotiz(c)));
+    // 23.09.2026 : la chaine « BE-KS1-A », et sa Freigabe relue verte OU grise :
+    // la chaine la mene ensuite a « abgeschlossen » (Tankbeleg controle), puis
+    // la rouvre (« ↩ Prüfung wieder öffnen » la rend « angenommen »).
+    const schonAngenommen = gutenMonatZuerst(vorherigeListe.filter((c) => (c.pastille === "gruen" || c.pastille === "grau")
+      && traegtKette(c, "A") && !!unsereNotiz(c)));
     if (schonAngenommen.length) {
       const c = schonAngenommen[0];
       // « Ce que voit l autre cote » : la transaction nee de cette Freigabe.
       let andereSeite = null;
       const vb0 = await volet(page, VOLET.belege);
       if (vb0.ok) {
-        const bel = (await belegeLesen(page)).find((x) => x.name === c.name
-          && x.freigegeben != null && c.freigegeben != null && Math.abs(x.freigegeben - c.freigegeben) < 0.005);
+        // PAR LA MARQUE : la campagne porte des Freigaben a 0,00 € du meme homme.
+        const bel = (await belegeLesen(page)).find((x) => traegtKette(x, "A"));
         if (bel) {
           EIGENE_BELEGE.add(bel.schluessel);
           andereSeite = { gefunden: true, phase: bel.phase, karte: bel.txt,
             gesendet: bel.gesendet == null ? null : eur(bel.gesendet) };
-        } else andereSeite = { gefunden: false, grund: "aucune carte a ce nom et ce montant au volet Belege" };
+        } else andereSeite = { gefunden: false, grund: "aucune carte portant la marque de la chaine A au volet Belege" };
         await volet(page, VOLET.anfragen);
       }
       return { statut: "PASS", lu: {
         ausTourVorher: true,
-        vorbedingung: `aucune : la demande marquee « ${PRAEFIX} » de « ${c.name} » avait deja ete liberee par CE geste a un tour precedent`,
+        vorbedingung: `aucune : la semence « ${ketteMarke("A")} » de « ${c.name} » avait deja ete liberee par CE geste a un tour precedent`,
         mitarbeiter: c.name, mission: c.gruppe,
         pastille: `${c.pastille} (${c.pastilleWort})`,
         freigegeben_relu: c.freigegeben == null ? null : eur(c.freigegeben),
@@ -1884,9 +2072,10 @@ export const GESTE = {
       } };
     }
 
-    const pret = await sorgeFuerEingereichte(page, o, g, { motifWas: "Vorbedingung Freigabe" });
+    const pret = await sorgeFuerEingereichte(page, o, g, { motifWas: "Vorbedingung Freigabe", kette: "A" });
     if (!pret.ok) return { statut: "BLOCKED", lu: {
       karten: vorherigeListe.length, markierte: vorherigeListe.filter(istUnsere).length,
+      chaine_a: vorherigeListe.filter((c) => traegtKette(c, "A")).map((c) => `${c.name} · ${c.pastille}`),
     }, grund: pret.grund };
     if (pret.carte.gesperrt)
       return { statut: "BLOCKED", lu: { carte: pret.carte.txt },
@@ -1899,7 +2088,11 @@ export const GESTE = {
           + "si l Aufrechnung est deverrouillee pour lui, la Freigabe partirait diminuee de sa dette (bewegung « aufrechnung », grep « grund: \\\"aufrechnung\\\" » dans src/modules/kraftstoff/repository.js) "
           + "et la recette ecrirait sur une dette de la campagne. Il faut semer la demande sur un Mitarbeiter au solde non negatif" };
 
-    const betrag = pret.carte.vorschlag != null ? pret.carte.vorschlag : 0;
+    // 23.09.2026 : ZERO EURO, constate. La semence part a zero kilometre ; un
+    // Vorschlag non nul dit qu elle n est pas celle que le semoir depose.
+    if (!semenceNulle(pret.carte))
+      return { statut: "BLOCKED", lu: { vorbedingung: pret.vorbedingung, carte: pret.carte.txt }, grund: semenceNonNulle(pret.carte, "A") };
+    const betrag = 0;
     const notizText = motiv(g, "Annahme dokumentiert");
     const r = await annehmenTun(page, pret.schluessel, { betrag, notizText, name: pret.carte.name });
     const toast = await toastsWort(page);
@@ -1922,15 +2115,14 @@ export const GESTE = {
     else {
       const depart = Date.now();
       for (;;) {
-        const c = (await belegeLesen(page)).find((x) => x.phase === "freigegeben" && x.name === pret.carte.name
-          && x.freigegeben != null && Math.abs(x.freigegeben - betrag) < 0.005);
+        const c = (await belegeLesen(page)).find((x) => x.phase === "freigegeben" && traegtKette(x, "A"));
         if (c) {
           // Le souvenir du lauf : les ancres suivantes (🔔, 🚫) ont besoin de
           // savoir QUELLE carte du volet Belege est nee de cette Freigabe.
           EIGENE_BELEGE.add(c.schluessel);
           belegSeite = { gefunden: true, karte: c.txt, erinnern_knopf: c.hatErinnern, gesendet: c.gesendet == null ? null : eur(c.gesendet) }; break;
         }
-        if (Date.now() - depart > 180000) { belegSeite = { gefunden: false, grund: "aucune carte « FREIGEGEBEN — BELEG FEHLT » a ce nom et ce montant en 180 s (les ecritures en vol ont pourtant ete attendues)" }; break; }
+        if (Date.now() - depart > 240000) { belegSeite = { gefunden: false, grund: "aucune carte « FREIGEGEBEN — BELEG FEHLT » portant la marque de la chaine A en 240 s (les ecritures en vol ont pourtant ete attendues)" }; break; }
         await warten(1500);
       }
       await volet(page, VOLET.anfragen);
@@ -2011,16 +2203,20 @@ export const GESTE = {
     //  besoin, pour un objet qui etait deja la. On regarde donc d abord
     //  l ecran, et on ne fabrique que s il n offre rien.
     // ------------------------------------------------------------
-    cible = gutenMonatZuerst(liste.filter((c) => c.pastille === "gruen" && istUnsere(c)
+    // 23.09.2026 : la chaine « BE-KS1-A » seule, liberee a 0 € : l aller-retour
+    // 0 → 1 → 0 € ne touche que la semence, et son montant revient exactement.
+    cible = gutenMonatZuerst(liste.filter((c) => c.pastille === "gruen" && traegtKette(c, "A")
       && c.revKnopf.some((t) => t.startsWith("✎"))))[0] || null;
     if (cible)
-      vorbedingung = `aucune : une Freigabe marquee « ${PRAEFIX} » (« ${cible.name} ») portait deja sa porte « ✎ Freigegeben — Korrigieren » `
+      vorbedingung = `aucune : la Freigabe de la chaine « ${ketteMarke("A")} » (« ${cible.name} ») portait deja sa porte « ✎ Freigegeben — Korrigieren » `
         + "— c est celle que « kraftstoff-annehmen » a posee, ici ou a un tour precedent";
 
     const pret = cible ? { ok: false, grund: "inutile : la cible etait deja a l ecran" }
-      : await sorgeFuerEingereichte(page, o, g, { motifWas: "Vorbedingung Korrektur" });
+      : await sorgeFuerEingereichte(page, o, g, { motifWas: "Vorbedingung Korrektur", kette: "A" });
+    if (!cible && pret.ok && !semenceNulle(pret.carte))
+      return { statut: "BLOCKED", lu: { vorbedingung: pret.vorbedingung, carte: pret.carte.txt }, grund: semenceNonNulle(pret.carte, "A") };
     if (!cible && pret.ok) {
-      const betrag0 = pret.carte.vorschlag != null ? pret.carte.vorschlag : 0;
+      const betrag0 = 0;
       const notizText = motiv(g, "Vorbedingung Annahme");
       const acc = await annehmenTun(page, pret.schluessel, { betrag: betrag0, notizText, name: pret.carte.name });
       if (!acc.ok)
@@ -2035,8 +2231,8 @@ export const GESTE = {
     } else if (!cible) {
       return { statut: "BLOCKED", lu: { karten: liste.length,
         gruene_gesamt: liste.filter((c) => c.pastille === "gruen").length,
-        gruene_von_uns: liste.filter((c) => c.pastille === "gruen" && istUnsere(c)).length },
-        grund: `aucune Anfrage « angenommen » PORTANT LA MARQUE « ${PRAEFIX} » avec sa porte « ✎ Freigegeben — Korrigieren » `
+        gruene_von_uns: liste.filter((c) => c.pastille === "gruen" && traegtKette(c, "A")).length },
+        grund: `aucune Anfrage « angenommen » de la chaine « ${ketteMarke("A")} » avec sa porte « ✎ Freigegeben — Korrigieren » `
           + "(corriger une Freigabe de la campagne change le versement ET le « Gesendet » du Beleg, et sonne deux fois chez le Mitarbeiter), "
           + `et aucune demande marquee pour en fabriquer une : ${pret.grund}` };
     }
@@ -2108,129 +2304,79 @@ export const GESTE = {
   //  « Nur ein geprüfter Tankbeleg wird wieder geöffnet ». Aucune bewegung
   //  n est ecrite ici : c est la NOUVELLE Prüfung qui rebookera la
   //  difference. La preuve est le DEPLACEMENT de la carte, de la section
-  //  « ✓ ABGESCHLOSSEN » vers « 🔍 BELEG ERHALTEN — PRÜFUNG », avec sa
-  //  Prüfung rouverte et ses trois boutons. Le motif, lui, ne redevient
-  //  lisible qu apres le prochain controle (voir ② de l en-tete) : on le
-  //  note au rapport, on ne l exige pas de l ecran.
+  //  « ✓ ABGESCHLOSSEN » vers « 🔍 BELEG ERHALTEN — PRÜFUNG », Prüfung
+  //  rouverte et ses trois boutons.
   //
-  //  CE GESTE N A PAS DE GESTE D ALLER (revue 2-3). L ancienne version prenait
-  //  `fertig[0]`, c est-a-dire un dossier VT2609 CLOS, le rouvrait, et rendait
-  //  PASS : apres le lauf il restait a mi-chemin (Beleg « eingereicht »,
-  //  Anfrage « angenommen », rattachement automatique du justificatif au
-  //  Baustellen-Postfach retire, Mitarbeiter prevenu que son ticket est
-  //  re-examine). Rien dans le lot ne le refermait.
-  //  Refermer ici par « ✓ Eingabe behalten » aurait ete un contournement : la
-  //  refermeture n est garantie sur AUCUN chemin de FAIL, et la regle du
-  //  13.09 interdit de rouvrir un objet TROUVE — c est meme le verbe exact.
-  //  On ne rouvre donc plus qu un Tankbeleg MARQUE `BE-KS1`, et on rend
-  //  BLOCKED sinon, en nommant la semence.
+  //  23.09.2026 · LA CHAINE A, ET LE PASS DEPEND DU RETRAIT.
+  //  L objet est le Tankbeleg de la semence « BE-KS1-A » (0 €, Besonderheit :
+  //  aucune Baustelle), reconnu a sa marque sur la carte (`.kf-item-g`), jamais
+  //  un dossier de la campagne. La fonction ramene l objet a l etat ou elle l a
+  //  pris :
+  //   · controle FERME en arrivant : on ROUVRE (la fonction), on relit la
+  //     Prüfung ouverte, puis on REFERME par « ✓ Eingabe behalten » (ecart nul :
+  //     Beleg = Gesendet = 0,00 €, le magasin rebooke un delta de zero) et on
+  //     relit le bloc « ✓ » : c est le retrait, et le PASS en depend ;
+  //   · Prüfung OUVERTE en arrivant (le Beleg du Mitarbeiter vient d arriver,
+  //     ou « kraftstoff-tankbeleg-pruefen » l a laissee ainsi) : la precondition
+  //     la FERME, puis la fonction la ROUVRE — l objet revient ouvert, comme
+  //     il etait.
+  //  Les deux portes se gardent sur le MEME mois (`pruefungWiederOeffnen` et
+  //  `belegPruefen` appellent `monatsTor(monatDerAnfrage(a))`) : un aller qui
+  //  passe garantit que le retour passera son verrou.
   // ------------------------------------------------------------
   "kraftstoff-pruefung-wieder-oeffnen": async (page, o, g) => {
     await toastsHorchen(page);
-    // La boite aux toasts se VIDE au debut de chaque ancre : l observateur
-    // de `toastsHorchen` accumule tout depuis le chargement de la page, et
-    // `toastsHolen` est le seul qui vide. Sans ce geste, le refus d une ancre
-    // precedente restait dans la boite et se lisait comme la reponse de
-    // celle-ci : un « Monat 2026-10 ist abgeschlossen » de l ancre d avant
-    // cite mot pour mot sous un geste qui n avait rien demande.
     await toastsLeeren(page);
     const ecran = await zumLeitstand(page, o);
     if (!ecran.ok) return { statut: "BLOCKED", grund: ecran.grund };
     const v = await volet(page, VOLET.belege);
     if (!v.ok) return { statut: "BLOCKED", grund: v.grund };
 
-    const liste = await belegeLesen(page);
-    const fertigAlle = liste.filter((c) => c.phase === "abgeschlossen"
-      && c.bloecke.some((b) => b.zeichen === "✓" && b.revKnopf.length));
-    // ------------------------------------------------------------
-    //  A NOUS, AU SENS STRICT — 23.09.2026, SECOND TOUR.
-    //
-    //  Ce filtre passait par `istUnserBeleg`, dont la moitie `istUnsere` n est
-    //  qu un `includes("BE-KS1")` sur le texte de la carte. Or c est la porte
-    //  la plus dangereuse du lot : elle ROUVRE un dossier CLOS, et la laisse
-    //  ouverte jusqu a ce qu un tour suivant la referme. Une carte de campagne
-    //  contaminee par un lauf anterieur — l en-tete raconte que des « 🚫 » ont
-    //  ete poses en serie sur des transactions de campagne — portait la marque
-    //  quelque part et redevenait rouvrable.
-    //  On exige desormais une SIGNATURE NOMMEE (la Besonderheit de la semence,
-    //  ou le motif d une reouverture posee par ce lot et rendu par
-    //  `RevisionsVerlauf` — grep « RevisionsVerlauf » dans
-    //  src/modules/kraftstoff/components/LeitstandBelege.jsx), ou le souvenir
-    //  du lauf. Jamais « la premiere ✓ de l ecran », jamais un prefixe trouve
-    //  n importe ou.
-    //
-    //  LA PORTE DE RETOUR, ELLE, EST SYMETRIQUE ET VERIFIEE DANS LE CODE :
-    //  `pruefungWiederOeffnen` (grep « async pruefungWiederOeffnen » dans
-    //  repository.js) appelle `monatsTor(monatDerAnfrage(a))` ET
-    //  `revisionRechtFehler` ; `belegPruefen` (grep « async belegPruefen »),
-    //  qui referme, appelle `monatsTor(monatDerAnfrage(a))` sur le MEME mois
-    //  et n exige pas le droit de revision. L aller est donc garde AU MOINS
-    //  aussi fort que le retour : un refus de l aller ne laisse aucun residu,
-    //  et un aller qui passe garantit que le retour passera le verrou du mois.
-    //  C est pourquoi cette ancre-ci n a pas besoin du constat indirect exige
-    //  par « 🚫 Beleg verloren » — ici la porte de retour EST constatee, par
-    //  construction.
-    // ------------------------------------------------------------
-    const fertig = fertigAlle.filter(istUnserBelegStreng);
-    if (!fertig.length)
-      return { statut: "BLOCKED", lu: { karten: liste.length, phasen: liste.map((c) => c.phase),
-        geprueft_gesamt: fertigAlle.length, geprueft_von_uns: 0,
-        gesuchte_signaturen: UNSERE_BELEG_SIGNATUREN },
-        grund: `aucun Tankbeleg « ✓ geprüft » PORTANT UNE SIGNATURE NOMMEE DE CE LOT (${JSON.stringify(UNSERE_BELEG_SIGNATUREN)}) `
-          + "avec sa porte « ↩ Prüfung wieder öffnen » "
-          + `(${fertigAlle.length} carte(s) « ✓ geprüft » a l ecran, toutes de la campagne VT2609). `
-          + "Ce lot ne rouvre plus un dossier clos qui n est pas le sien : la reouverture le laisse a mi-chemin "
-          + "(Beleg « eingereicht », Anfrage « angenommen », Zuordnung automatique retiree, cloche au Mitarbeiter) "
-          + "et rien ne garantit sa refermeture sur un chemin de FAIL. "
-          + "LA CHAINE QUI MANQUE, DANS L ORDRE : (1) `be/mitarbeiter-2.mjs`, ancre « mitarbeiter-kraftstoff-anfrage », depose "
-          + `l Anfrage marquee « BE2609 mitarbeiter-kraftstoff-anfrage · ${PRAEFIX} » ; (2) ce lot l accepte `
-          + "(« kraftstoff-annehmen ») ; (3) `be/mitarbeiter-2.mjs`, ancre « mitarbeiter-kraftstoff-beleg », y depose le Tankbeleg "
-          + "— ATTENTION, cette recette-la prend la PREMIERE carte `belegFehlt` de la liste du salarie, elle ne vise pas la marque ; "
-          + "(4) ce lot controle le Beleg (« kraftstoff-tankbeleg-pruefen ») ; (5) seulement alors cette ancre-ci a son objet. "
-          + "Les etapes (1) et (3) sont dans un AUTRE lauf que celui-ci : il faut donc au moins deux tours de balayage" };
+    const lage = await pruefLage(page, "A");
+    if (!lage.ok) return { statut: "BLOCKED", lu: lage.lu || null, grund: lage.grund };
+    const start = lage.carte;
+    const vorher = lage.zustand;   // "zu" (✓ geprueft) ou "offen" (Prüfung ouverte)
 
-    const cible = fertig[0];
+    let vorbedingung = "aucune : le Tankbeleg de la chaine A etait deja « ✓ geprüft »";
+    if (vorher === "offen") {
+      const zu = await pruefungSchliessenTun(page, o, start.schluessel);
+      if (!zu.ok) return zu.monat ? { ...zu.monat, lu: { carte: start.txt, toasts: zu.toasts } }
+        : { statut: "BLOCKED", lu: { carte: start.txt, toasts: zu.toasts || null }, grund: `precondition : la Prüfung ouverte de la chaine A n a pas pu etre fermee — ${zu.grund}` };
+      vorbedingung = `la Prüfung de la chaine A etait OUVERTE : elle a ete fermee par « ✓ Eingabe behalten » (ecart nul, ${zu.saldo || "solde non lu"}) pour offrir un controle a rouvrir`;
+    }
+
     const grundText = motiv(g, "Pruefung wieder geoeffnet");
-    const r = await pruefungWiederOeffnenTun(page, cible.schluessel, grundText);
+    const r = await pruefungWiederOeffnenTun(page, start.schluessel, grundText);
     const toast = await toastsWort(page);
     if (!r.ok) {
-      const absage = monatsVerdikt(toast, `la porte « ↩ Prüfung wieder öffnen » refuse le Tankbeleg de « ${cible.name} »`);
-      if (absage) return { ...absage, lu: { carte: cible.txt, monat_der_karte: monatDerKarte(cible), toasts: toast } };
+      const absage = monatsVerdikt(toast, `la porte « ↩ Prüfung wieder öffnen » refuse le Tankbeleg de « ${start.name} »`);
+      if (absage) return { ...absage, lu: { vorbedingung, carte: start.txt, monat_der_karte: monatDerKarte(start), toasts: toast } };
       return { statut: r.carte ? "FAIL" : "BLOCKED",
-        lu: { carte: r.carte ? r.carte.txt : null, toasts: toast },
+        lu: { vorbedingung, carte: r.carte ? r.carte.txt : null, toasts: toast },
         grund: `${r.grund}${toast ? ` ; toasts : ${toast}` : ""}` };
     }
 
-    const apres = await belegeLesen(page);
-    const zaehl = (l, p) => l.filter((c) => c.phase === p).length;
+    // LE RETRAIT, quand l objet etait ferme en arrivant : on le referme.
+    let retrait = "sans objet : la Prüfung etait ouverte en arrivant, la fonction l a rendue ouverte";
+    if (vorher === "zu") {
+      const zu = await pruefungSchliessenTun(page, o, start.schluessel);
+      if (!zu.ok)
+        return { statut: "FAIL", lu: { vorbedingung, rouverte: r.carte.txt, motif_pose: grundText, toasts: zu.toasts || null },
+          grund: `la reouverture est relue (Prüfung ouverte), mais LE RETRAIT A ECHOUE : la Prüfung de la chaine A n a pas pu etre refermee — ${zu.grund}. `
+            + "Elle reste ouverte sur la semence de la suite BE ; « kraftstoff-tankbeleg-pruefen » la refermera au tour suivant" };
+      retrait = { porte: "✓ Eingabe behalten", bloc_relu: zu.bloc, saldo: zu.saldo || null, dauer_s: zu.dauer_s };
+    }
 
     return { statut: "PASS", lu: {
-      vorbedingung: "un Tankbeleg controle reconnu A NOUS AU SENS STRICT attendait sa porte de retour : "
-        + (signaturIn(cible.txt, UNSERE_BELEG_SIGNATUREN)
-          ? `signature nommee relue sur la carte, « ${signaturIn(cible.txt, UNSERE_BELEG_SIGNATUREN)} »`
-          : "carte inscrite au souvenir de CE lauf (nee d une Freigabe de ce lot, ou fermee par « kraftstoff-tankbeleg-pruefen » alors qu elle etait deja a nous)")
-        + ". Aucun dossier de la campagne n a ete rouvert",
-      porte_de_retour_constatee: "`pruefungWiederOeffnen` et `belegPruefen` (grep ces deux noms dans "
-        + "src/modules/kraftstoff/repository.js) se gardent sur le MEME mois, `monatDerAnfrage(a)`, et seul l ALLER exige "
-        + "en plus `revisionRechtFehler`. L aller qui vient de passer prouve donc que le retour passera son verrou de mois",
-      mitarbeiter: cible.name, baustelle: cible.gruppe,
-      bloc_geprueft_vorher: (cible.bloecke.find((b) => b.zeichen === "✓") || {}).txt || null,
-      phase_vorher: "abgeschlossen", phase_nachher: r.carte.phase,
-      pruefung_offen: r.carte.pruefungOffen,
-      pruef_knoepfe: r.carte.pruefKnoepfe,
-      sektionen: {
-        abgeschlossen: { vorher: zaehl(liste, "abgeschlossen"), nachher: zaehl(apres, "abgeschlossen") },
-        pruefung: { vorher: zaehl(liste, "beleg_erhalten"), nachher: zaehl(apres, "beleg_erhalten") },
-      },
+      vorbedingung,
+      kette: ketteMarke("A"),
+      mitarbeiter: start.name, mission: start.gruppe,
+      zustand_vorher: vorher === "zu" ? "✓ geprüft (abgeschlossen)" : "Prüfung ouverte",
+      rouverte_relue: { phase: r.carte.phase, pruefung_offen: r.carte.pruefungOffen, pruef_knoepfe: r.carte.pruefKnoepfe },
       motif_pose: grundText,
-      bemerkung: "17.09.2026 — le motif de la reouverture EST desormais lisible pendant la Prüfung : `RevisionsVerlauf` est rendu "
-        + "aussi en phase `beleg_erhalten` (grep « RevisionsVerlauf » dans "
-        + "src/modules/kraftstoff/components/LeitstandBelege.jsx : la definition, puis l appel sous la phase `beleg_erhalten`), "
-        + "ce qui n etait pas le cas quand cette recette a ete ecrite. La carte porte donc maintenant la signature nommee "
-        + `« ${PRAEFIX} Pruefung wieder geoeffnet » pour tous les tours suivants`,
-      zustand_am_ende: "la Prüfung reste OUVERTE sur cette carte, qui est la NOTRE : c est l etat que la fonction produit, et c est "
-        + "« kraftstoff-tankbeleg-pruefen » — joue juste avant dans le plan — qui la refermera au tour suivant. Les deux ancres se "
-        + "rendent l objet a tour de role, sans qu aucun dossier de la campagne ne bouge",
+      retrait,
+      zustand_nachher: vorher === "zu" ? "✓ geprüft (refermee par le retrait)" : "Prüfung ouverte (comme en arrivant)",
+      porte_de_retour_constatee: "`pruefungWiederOeffnen` et `belegPruefen` se gardent sur le MEME mois, `monatDerAnfrage(a)`",
       karte: r.carte.txt, dauer_s: r.dauer_s,
     } };
   },
@@ -2241,128 +2387,86 @@ export const GESTE = {
   //  Trois chemins : « ✓ Eingabe behalten », « 🔍 OCR übernehmen »,
   //  « ✎ Korrigieren ». On JOUE le premier — la saisie du Mitarbeiter fait
   //  foi par principe (cahier §15) — et on RELIT les deux autres sans les
-  //  cliquer : ils fixeraient un montant different et rebookeraient un delta
-  //  au compte d un homme, dans une campagne deja arretee.
-  //  LE SOLDE INCHANGE EST LA CONDITION DU PASS (revue 2-3). L en-tete
-  //  promettait cette preuve negative ; le code la CALCULAIT et rendait PASS
-  //  quoi qu il arrive, avec un `unveraendert: false` range a l interieur de
-  //  `lu` que personne ne lisait. Et il relisait le solde immediatement apres
-  //  la bascule de la carte, sans laisser a la section « € » le temps de se
-  //  refaire : meme exigee, la mesure aurait ete prise trop tot.
-  //  Desormais : la cible est choisie SANS ecart (voir `sorgeFuerOffenePruefung`),
-  //  le solde est attendu jusqu a sa convergence dans une boucle bornee, un
-  //  ecart de plus d un centime rend FAIL en citant les deux montants, et un
-  //  solde illisible rend BLOCKED. Jamais PASS.
+  //  cliquer : ils fixeraient un autre montant et rebookeraient un delta.
+  //  LE SOLDE INCHANGE EST LA CONDITION DU PASS (revue 2-3).
+  //
+  //  23.09.2026 · LA CHAINE A, ET LE PASS DEPEND DU RETRAIT.
+  //  Le repli « une Prüfung trouvee dont l ecart est nul » est retire : fermer
+  //  le controle d un Tankbeleg de la campagne ecrivait `geprueftVon` (la sonde)
+  //  et `geprueftAm` (aujourd hui) a la place du Kraftstoff-Manager, passait
+  //  l Anfrage « abgeschlossen » et rangeait le ticket au Postfach de sa
+  //  Baustelle. Seul le Tankbeleg de la semence « BE-KS1-A » se controle ici,
+  //  et la fonction le rend dans l etat ou elle l a pris :
+  //   · Prüfung OUVERTE en arrivant : on FERME (la fonction), on relit le bloc
+  //     « ✓ » et le solde, puis on ROUVRE par « ↩ Prüfung wieder öffnen » et on
+  //     relit la Prüfung ouverte : c est le retrait, et le PASS en depend ;
+  //   · controle FERME en arrivant : la precondition le ROUVRE, la fonction le
+  //     FERME — l objet revient ferme, comme il etait.
   // ------------------------------------------------------------
   "kraftstoff-tankbeleg-pruefen": async (page, o, g) => {
     await toastsHorchen(page);
-    // La boite aux toasts se VIDE au debut de chaque ancre : l observateur
-    // de `toastsHorchen` accumule tout depuis le chargement de la page, et
-    // `toastsHolen` est le seul qui vide. Sans ce geste, le refus d une ancre
-    // precedente restait dans la boite et se lisait comme la reponse de
-    // celle-ci : un « Monat 2026-10 ist abgeschlossen » de l ancre d avant
-    // cite mot pour mot sous un geste qui n avait rien demande.
     await toastsLeeren(page);
     const ecran = await zumLeitstand(page, o);
     if (!ecran.ok) return { statut: "BLOCKED", grund: ecran.grund };
     const v = await volet(page, VOLET.belege);
     if (!v.ok) return { statut: "BLOCKED", grund: v.grund };
 
-    const pret = await sorgeFuerOffenePruefung(page, o, g, { was: "Vorbedingung Pruefung" });
-    if (!pret.ok) return { statut: "BLOCKED", grund: pret.grund };
+    const lage = await pruefLage(page, "A");
+    if (!lage.ok) return { statut: "BLOCKED", lu: lage.lu || null, grund: lage.grund };
+    const start = lage.carte;
+    const vorher = lage.zustand;
 
-    const avant = pret.carte;
-    const chemins = (avant.pruefKnoepfe || []).map((k) => k.txt);
-    const saldenVorher = await saldenLesen(page);
-    const saldeVon = (l, nom) => { const s = (l || []).find((x) => x.name === nom); return s ? s.saldo : null; };
-    const sv = saldeVon(saldenVorher, avant.name);
-
-    await toastsLeeren(page);
-    const clic = await karteKlick(page, "beleg", pret.schluessel, ".kf-pruef .kf-lt-akt button.bst-ok");
-    if (!clic.ok)
-      return { statut: "FAIL", lu: { vorbedingung: pret.vorbedingung, drei_wege: chemins, carte: avant.txt },
-        grund: `le bouton « ✓ Eingabe behalten » (.kf-pruef .bst-ok) est introuvable ou ferme (${clic.grund}${clic.gesehen ? " ; vus : " + JSON.stringify(clic.gesehen) : ""})` };
-
-    const fertig = (c) => c.phase === "abgeschlossen" && !c.pruefungOffen
-      && c.bloecke.some((b) => b.zeichen === "✓");
-    let attendu = await warteAufKarte(page, "beleg", pret.schluessel, fertig, { sekunden: 180 });
-    let nachladen = null;
-    if (!attendu.ok) {
-      // Un rafraichissement manque n est pas un defaut d ecriture : on
-      // recharge, on relit, et on MESURE le manque au lieu de le taire.
-      nachladen = await nachladenUndZurueck(page, o, VOLET.belege);
-      if (nachladen.ok) attendu = await warteAufKarte(page, "beleg", pret.schluessel, fertig, { sekunden: 90 });
-    }
-    const toast = await toastsWort(page);
-    if (!attendu.ok) {
-      // `belegPruefen` passe par `monatsTor` (grep « async belegPruefen » dans repository.js) : sur ce
-      // staging, un Tankbeleg d octobre est refuse AVANT toute ecriture.
-      const absage = monatsVerdikt(toast, `la porte « ✓ Eingabe behalten » refuse le Tankbeleg de « ${avant.name} »`);
-      if (absage) return { ...absage, lu: { vorbedingung: pret.vorbedingung, drei_wege: chemins, carte: avant.txt, monat_der_karte: monatDerKarte(avant), toasts: toast } };
-      return { statut: "FAIL",
-        lu: { vorbedingung: pret.vorbedingung, drei_wege: chemins, carte: attendu.carte ? attendu.carte.txt : null, nachladen, toasts: toast },
-        grund: `la carte ne relit pas « ✓ geprüft » (bloc .kf-belegok commencant par « ✓ ») en ${attendu.dauer_s} s${nachladen ? ", ni apres rechargement de l ecran" : ""}${toast ? ` ; toasts : ${toast}` : ""}` };
+    let vorbedingung = "aucune : la Prüfung du Tankbeleg de la chaine A etait deja ouverte";
+    if (vorher === "zu") {
+      const grundAuf = motiv(g, "Vorbedingung Pruefung wieder geoeffnet");
+      const auf = await pruefungWiederOeffnenTun(page, start.schluessel, grundAuf);
+      const toastAuf = await toastsWort(page);
+      if (!auf.ok) {
+        const absage = monatsVerdikt(toastAuf, `la porte « ↩ Prüfung wieder öffnen » refuse le Tankbeleg de « ${start.name} »`);
+        if (absage) return { ...absage, lu: { carte: start.txt, monat_der_karte: monatDerKarte(start), toasts: toastAuf } };
+        return { statut: "BLOCKED", lu: { carte: start.txt, toasts: toastAuf },
+          grund: `precondition : le controle ferme de la chaine A n a pas pu etre rouvert — ${auf.grund}` };
+      }
+      vorbedingung = `le Tankbeleg de la chaine A etait deja « ✓ geprüft » : son controle a ete ROUVERT (motif « ${grundAuf} ») pour offrir une Prüfung a fermer`;
     }
 
-    // LE SOLDE, ATTENDU JUSQU A SA CONVERGENCE. La section « € » se refait
-    // apres la carte : relire tout de suite, c est mesurer l etat d avant.
-    // On boucle jusqu a ce que le solde soit EGAL a celui d avant, ou jusqu au
-    // cap — et c est la derniere lecture qui juge.
-    let sn = null;
-    const departSaldo = Date.now();
-    for (;;) {
-      sn = saldeVon(await saldenLesen(page), avant.name);
-      if (sv != null && sn != null && Math.abs(sv - sn) < 0.005) break;
-      if (Date.now() - departSaldo > 120000) break;
-      await warten(1500);
+    const k0 = parSchluessel(await belegeLesen(page), start.schluessel);
+    const chemins = k0 ? (k0.pruefKnoepfe || []).map((x) => x.txt) : [];
+    const zu = await pruefungSchliessenTun(page, o, start.schluessel);
+    if (!zu.ok) {
+      if (zu.monat) return { ...zu.monat, lu: { vorbedingung, drei_wege: chemins, carte: start.txt, toasts: zu.toasts } };
+      return { statut: zu.statut || "FAIL", lu: { vorbedingung, drei_wege: chemins, carte: start.txt, saldo: zu.saldoBlock || null, toasts: zu.toasts || null },
+        grund: zu.grund + (vorher === "zu" ? ". LA PRÜFUNG ROUVERTE PAR LA PRECONDITION RESTE OUVERTE sur la semence A : ce geste la refermera au tour suivant" : "") };
     }
-    const saldoLesbar = sv != null && sn != null;
-    const unveraendert = saldoLesbar && Math.abs(sv - sn) < 0.005;
-    const saldoBlock = { vorher: sv == null ? null : eur(sv), nachher: sn == null ? null : eur(sn), unveraendert };
 
-    if (!saldoLesbar)
-      return { statut: "BLOCKED", lu: {
-        vorbedingung: pret.vorbedingung, mitarbeiter: avant.name, baustelle: avant.gruppe,
-        saldo_mitarbeiter: saldoBlock, carte: attendu.carte.txt,
-      },
-        grund: `la Prüfung a bien ete fermee, mais le solde de « ${avant.name} » n est pas lisible dans « MITARBEITER-KONTEN — SALDEN & AUFRECHNUNG » `
-          + `(${sv == null ? "absent AVANT" : "lu avant"}, ${sn == null ? "absent APRES" : "lu apres"}) : `
-          + "la preuve negative « aucun euro n a bouge » ne peut pas etre faite, et sans elle il n y a pas de PASS" };
-
-    if (!unveraendert)
-      return { statut: "FAIL", lu: {
-        vorbedingung: pret.vorbedingung, mitarbeiter: avant.name, baustelle: avant.gruppe,
-        gesendet: avant.gesendet == null ? null : eur(avant.gesendet),
-        beleg_betrag: attendu.carte.belegBetrag == null ? null : eur(attendu.carte.belegBetrag),
-        saldo_mitarbeiter: saldoBlock, toasts: toast, carte: attendu.carte.txt,
-      },
-        grund: `« ✓ Eingabe behalten » a DEPLACE de l argent : le solde carburant de « ${avant.name} » passe de ${eur(sv)} a ${eur(sn)} `
-          + `(ecart ${eur(sn - sv)}). La cible avait pourtant « 🧾 Beleg » egal a « Gesendet » : le magasin a donc rebooke un delta `
-          + "contre un `verbuchtDifferenz` qui ne valait pas zero (grep « async belegPruefen » puis « const delta » dans src/modules/kraftstoff/repository.js). Une dette de campagne vient de bouger, a verifier au pupitre" };
-
-    // Le souvenir du lauf : si la carte etait deja a nous, elle le reste apres
-    // avoir ete fermee — c est ainsi que « ↩ Prüfung wieder öffnen », joue
-    // juste apres, sait qu elle peut la rouvrir. Si elle ne l etait pas, on ne
-    // l inscrit PAS : fermer une Prüfung trouvee est un pas en avant permis,
-    // la rouvrir ne le serait pas.
-    if (pret.unser) EIGENE_BELEGE.add(pret.schluessel);
+    // LE RETRAIT, quand la Prüfung etait ouverte en arrivant : on la rouvre.
+    let retrait = "sans objet : le controle etait ferme en arrivant, la fonction l a rendu ferme";
+    if (vorher === "offen") {
+      const grundZurueck = motiv(g, "Pruefung wieder geoeffnet nach Kontrolle");
+      const auf = await pruefungWiederOeffnenTun(page, start.schluessel, grundZurueck);
+      const toastAuf = await toastsWort(page);
+      if (!auf.ok)
+        return { statut: "FAIL", lu: { vorbedingung, bloc_relu: zu.bloc, saldo: zu.saldoBlock, toasts: toastAuf },
+          grund: `le controle est relu (« ✓ geprüft », solde inchange), mais LE RETRAIT A ECHOUE : la Prüfung de la chaine A n a pas pu etre rouverte — ${auf.grund}${toastAuf ? ` ; toasts : ${toastAuf}` : ""}. `
+            + "Le Tankbeleg reste ferme sur la semence de la suite BE ; « kraftstoff-pruefung-wieder-oeffnen » le rouvre" };
+      retrait = { porte: "↩ Prüfung wieder öffnen", motif: grundZurueck, phase: auf.carte.phase, pruefung_offen: auf.carte.pruefungOffen, dauer_s: auf.dauer_s };
+    }
 
     return { statut: "PASS", lu: {
-      vorbedingung: pret.vorbedingung,
-      unser_beleg: !!pret.unser,
-      mitarbeiter: avant.name, baustelle: avant.gruppe,
+      vorbedingung,
+      kette: ketteMarke("A"),
+      mitarbeiter: start.name, mission: start.gruppe,
+      zustand_vorher: vorher === "offen" ? "Prüfung ouverte" : "✓ geprüft (abgeschlossen)",
       drei_wege_am_schirm: chemins,
       gespielt: "✓ Eingabe behalten (la saisie du Mitarbeiter fait foi, cahier §15)",
-      nicht_gespielt: "« 🔍 OCR übernehmen » et « ✎ Korrigieren » sont lus a l ecran mais non cliques : ils fixeraient un autre montant et rebookeraient un delta au compte d un homme, campagne close",
-      gesendet: avant.gesendet == null ? null : eur(avant.gesendet),
-      beleg_betrag: attendu.carte.belegBetrag == null ? null : eur(attendu.carte.belegBetrag),
-      bloc_relu: (attendu.carte.bloecke.find((b) => b.zeichen === "✓") || {}).txt || null,
-      phase_nachher: attendu.carte.phase,
-      saldo_mitarbeiter: saldoBlock,
-      kein_euro_bewegt: `le solde de « ${avant.name} » est le MEME avant et apres (${eur(sv)}), apres attente de sa convergence : `
-        + "c est la condition du PASS, pas une remarque",
-      rafraichissement: nachladen ? "la carte n a relu son etat qu apres rechargement de l ecran (defaut d ecran, consigne)" : "immediat",
-      karte: attendu.carte.txt, dauer_s: attendu.dauer_s,
+      nicht_gespielt: "« 🔍 OCR übernehmen » et « ✎ Korrigieren » sont lus a l ecran mais non cliques : ils fixeraient un autre montant et rebookeraient un delta",
+      bloc_relu: zu.bloc,
+      saldo_mitarbeiter: zu.saldoBlock,
+      kein_euro_bewegt: zu.saldo,
+      retrait,
+      zustand_nachher: vorher === "offen" ? "Prüfung ouverte (rouverte par le retrait)" : "✓ geprüft (comme en arrivant)",
+      rafraichissement: zu.nachladen ? "la carte n a relu son etat qu apres rechargement de l ecran (defaut d ecran, consigne)" : "immediat",
+      karte: zu.carte.txt, dauer_s: zu.dauer_s,
     } };
   },
 
@@ -2392,7 +2496,11 @@ export const GESTE = {
     // 23.09 : `nurEigene` — la relance fait monter `erinnerungsStufe`, qui compte
     // pour une retenue sur salaire, et AUCUNE porte ne le fait redescendre : on
     // ne relance que la transaktion marquee du lot, jamais une carte trouvee.
-    const pret = await sorgeFuerFehlendenBeleg(page, o, g, { was: "Vorbedingung Erinnerung", nurEigene: true });
+    // 23.09.2026 : la chaine « BE-KS1-A » seule. La relance n a PAS de porte de
+    // retour dans l application (aucune ne fait redescendre `erinnerungsStufe`) :
+    // ce PASS repose sur la relecture du compteur, sur la semence de la suite BE,
+    // jamais sur une transaction de la campagne.
+    const pret = await sorgeFuerFehlendenBeleg(page, o, g, { was: "Vorbedingung Erinnerung", kette: "A" });
     if (!pret.ok) return { statut: "BLOCKED", grund: pret.grund };
 
     const avant = pret.carte.erinnertN;
@@ -2403,7 +2511,7 @@ export const GESTE = {
         grund: `le bouton « 🔔 Erinnern » est introuvable ou ferme (${clic.grund}${clic.gesehen ? " ; vus : " + JSON.stringify(clic.gesehen) : ""})` };
 
     const attendu = await warteAufKarte(page, "beleg", pret.schluessel,
-      (c) => c.erinnertN === avant + 1, { sekunden: 180 });
+      (c) => c.erinnertN === avant + 1, { sekunden: 240 });
     const toast = await toastsWort(page);
     if (!attendu.ok)
       return { statut: "FAIL",
@@ -2428,512 +2536,196 @@ export const GESTE = {
   //  S125 · Leitstand › Belege › 🚫 Beleg verloren
   //
   //  Reserve au Kraftstoff-Manager (ou au master), UNE fois par mois et par
-  //  Mitarbeiter, motif obligatoire dans un vrai textarea (le `window.prompt`
-  //  d avant faisait croire a un bouton mort). La limite mensuelle peut
-  //  refuser un candidat : on lit le refus du magasin dans son toast, et c est
-  //  le SEUL cas ou l on regarde une autre transaction.
+  //  Mitarbeiter (`R.belegverlustProMonat`), motif obligatoire dans un vrai
+  //  textarea. La porte `belegverlustErfassen` ajoute une entree a
+  //  `belegverluste` et pose `anfrage.belegVerlust = true` : la chasse au
+  //  justificatif s arrete (plus de badge, plus de 🔔).
   //
-  //  LA TRANSACTION EST LA NOTRE, JAMAIS UNE TRANSACTION DE CAMPAGNE
-  //  (revue 2-3). Reconnaitre une perte arrete la chasse au justificatif,
-  //  pose `anfrage.belegVerlust = true` et CONSOMME le droit du mois de cet
-  //  homme. La version d avant le posait sur la premiere carte
-  //  « FREIGEGEBEN — BELEG FEHLT » venue puis, la relecture du signe « 🚫 »
-  //  etant cassee, sur la suivante, et la suivante. `nurEigene: true` interdit
-  //  desormais une carte trouvee.
-  //
-  //  17.09.2026 — DEUX AJOUTS.
-  //  ① LE DEPOT D HIER SE RELIT. Si un bloc « 🚫 » portant la marque du lot
-  //     est deja a l ecran, c est que ce geste a ete joue a un tour precedent
-  //     et que « ↩ Belegverlust zurücknehmen » n a pas pu le reprendre (mois
-  //     clos, le plus souvent). On le RELIT et on rend PASS dessus, au lieu
-  //     d en poser un second sur un autre homme — ce que le quota interdirait
-  //     de toute facon, et qui serait une ecriture de plus sur la campagne.
-  //  ② LE REFUS DE QUOTA A DEUX CAUSES POSSIBLES, ET L ECRAN N EN DEPARTAGE
-  //     AUCUNE. `belegverlustPruefung` (grep « const schonImMonat » dans
-  //     plausibilitaet.js) compte
-  //     toutes les entrees du mois de cet homme SANS filtrer
-  //     `zurueckgenommenAm`, alors que la fiche et le commentaire de
-  //     `belegverlustZuruecknehmen` (grep ce nom dans repository.js) promettent que
-  //     le droit revient. Le motif du BLOCKED nomme les deux causes et les
-  //     deux fichiers : c est au pupitre de trancher, pas a la recette.
+  //  23.09.2026 · LA SEMENCE DE LA SUITE, ET LE PASS DEPEND DU RETRAIT.
+  //   · L objet est la transaction d une semence : « BE-KS1-V » quand le semoir
+  //     la porte (elle ne recoit jamais de Tankbeleg, la paire se rejoue a
+  //     chaque tour), sinon « BE-KS1-A » tant que son Tankbeleg manque. Jamais
+  //     une transaction de la campagne.
+  //   · Le geste POSE la perte, la RELIT (bloc « 🚫 » portant son motif), puis
+  //     la REPREND par « ↩ Belegverlust zurücknehmen » et relit le bloc absent
+  //     et le 🔔 revenu : la semence est rendue telle qu il l a prise.
+  //   · Le droit du mois : depuis 47ea1501, `belegverlustPruefung` ignore les
+  //     pertes reprises (`zurueckgenommenAm`), donc poser, reprendre, reposer
+  //     ne consomme rien durablement. Tant que le build servi ne porte pas ce
+  //     correctif, la seconde pose du mois est refusee par le quota : BLOCKED,
+  //     le motif le dit.
+  //   · Avant de poser, la porte de retour se CONSTATE (lecon G) : le droit de
+  //     revision lu sur un autre bloc « ↩ », le mois jamais dit clos dans ce
+  //     lauf, et un constat POSITIF que ce mois est ouvert — une porte gardee
+  //     par `monatsTor` passee dans ce lauf (`TOR_MONATE`), ou le Vorspiel du
+  //     conducteur (`vorspielSagtOffen`).
   // ------------------------------------------------------------
   "kraftstoff-belegverlust": async (page, o, g) => {
     await toastsHorchen(page);
-    // La boite aux toasts se VIDE au debut de chaque ancre : l observateur
-    // de `toastsHorchen` accumule tout depuis le chargement de la page, et
-    // `toastsHolen` est le seul qui vide. Sans ce geste, le refus d une ancre
-    // precedente restait dans la boite et se lisait comme la reponse de
-    // celle-ci : un « Monat 2026-10 ist abgeschlossen » de l ancre d avant
-    // cite mot pour mot sous un geste qui n avait rien demande.
     await toastsLeeren(page);
     const ecran = await zumLeitstand(page, o);
     if (!ecran.ok) return { statut: "BLOCKED", grund: ecran.grund };
     const v = await volet(page, VOLET.belege);
     if (!v.ok) return { statut: "BLOCKED", grund: v.grund };
 
-    // ① La perte d un tour precedent, relue au lieu d etre refaite.
-    //
-    //   23.09.2026 — ELLE DOIT PORTER UN MOTIF DE CETTE PORTE-CI. Le filtre
-    //   se contentait de `BE-KS1` dans le bloc. Or la PRECONDITION de
-    //   « ↩ Belegverlust zurücknehmen » pose, elle aussi, un « 🚫 » marque
-    //   `BE-KS1` : cette ancre-ci rendait donc PASS sur le residu d une
-    //   VOISINE, sans avoir jamais clique « 🚫 Beleg verloren ». On exige un
-    //   des motifs que CETTE porte ecrit, et on dit lequel.
-    //
-    //   23.09.2026, SECOND TOUR — LA CORRECTION N AVAIT PAS ETE FAITE : la
-    //   liste `UNSERE_VERLUST_MOTIVE` contenait ENCORE
-    //   « BE-KS1 Vorbedingung Verlust », c est-a-dire le motif de la
-    //   precondition de la voisine. Le filtre acceptait donc toujours le
-    //   residu qu il pretendait exclure : une reprise ratee chez
-    //   « ↩ Belegverlust zurücknehmen » fabriquait, au tour suivant, le vert
-    //   de cette ancre-ci. On ne lit plus que `VERLUST_MOTIV_DER_PORTE`.
-    const listeAnfang = await belegeLesen(page);
-    const schonDa = listeAnfang.find((c) => c.bloecke.some((b) => b.zeichen === "🚫"
-      && signaturIn(b.txt, VERLUST_MOTIV_DER_PORTE)));
-    if (schonDa) {
-      const blocAlt = schonDa.bloecke.find((b) => b.zeichen === "🚫" && signaturIn(b.txt, VERLUST_MOTIV_DER_PORTE));
-      EIGENE_BELEGE.add(schonDa.schluessel);
-      return { statut: "PASS", lu: {
-        ausTourVorher: true,
-        vorbedingung: `aucune : un bloc « 🚫 Belegverlust erfasst » portant le motif « ${signaturIn(blocAlt.txt, VERLUST_MOTIV_DER_PORTE)} … » etait deja sur la carte `
-          + `de « ${schonDa.name} » — pose par la porte « 🚫 Beleg verloren » de CE fichier a un tour precedent, et non repris depuis`,
-        signatur: signaturIn(blocAlt.txt, VERLUST_MOTIV_DER_PORTE),
-        mitarbeiter: schonDa.name, baustelle: schonDa.gruppe,
-        bloc_relu: blocAlt.txt,
-        erinnern_knopf_verschwunden: !schonDa.hatErinnern,
-        keine_schuld: "la carte redit « Ein Verlust erzeugt KEINE automatische Schuld » (§4.3, erzeugtSchuld:false)",
-        ruecknahme_moeglich: blocAlt.revKnopf,
-        kein_zweiter_verlust: "on n en pose pas un second : §4.3 n en autorise qu UN par mois et par Mitarbeiter, "
-          + "et le poser sur un AUTRE homme serait une ecriture sur un dossier de la campagne",
-        karte: schonDa.txt,
-      } };
+    const kette = await verlustKette(page);
+    let liste = await belegeLesen(page);
+    const vorbedingungen = [];
+
+    // Un reste d un tour precedent (perte posee par la suite, jamais reprise) :
+    // on le REPREND d abord, par la porte de retour, avant de rejouer.
+    const rest = liste.find((c) => istKetteBeleg(c, kette) && c.bloecke.some((b) => b.zeichen === "🚫"
+      && (b.revKnopf || []).length && signaturIn(b.txt, UNSERE_VERLUST_MOTIVE)));
+    if (rest) {
+      const z0 = await verlustZuruecknehmenTun(page, rest.schluessel, motiv(g, "Vorbedingung Rest zurueckgenommen"));
+      if (!z0.ok) {
+        const absage = monatsVerdikt(z0.toast, `la porte « ↩ Belegverlust zurücknehmen » refuse la perte restee sur « ${rest.name} »`);
+        if (absage) return { ...absage, lu: { kette: ketteMarke(kette), carte: rest.txt, toasts: z0.toast } };
+        return { statut: "BLOCKED", lu: { kette: ketteMarke(kette), carte: rest.txt, toasts: z0.toast },
+          grund: `une perte de la suite restait sur la semence « ${ketteMarke(kette)} » et n a pas pu etre reprise avant de rejouer : ${z0.grund}` };
+      }
+      vorbedingungen.push(`une perte d un tour precedent restait sur la semence de « ${rest.name} » : reprise d abord (bloc « 🚫 » absent, 🔔 revenu)`);
+      liste = await belegeLesen(page);
     }
 
-    const pret = await sorgeFuerFehlendenBeleg(page, o, g, { was: "Vorbedingung Belegverlust", nurEigene: true });
-    if (!pret.ok) return { statut: "BLOCKED", grund: pret.grund };
+    const pret = await sorgeFuerFehlendenBeleg(page, o, g, { was: "Vorbedingung Belegverlust", kette });
+    if (!pret.ok) return { statut: "BLOCKED", lu: { kette: ketteMarke(kette), vorbedingungen }, grund: pret.grund };
+    vorbedingungen.push(pret.vorbedingung);
+    liste = await belegeLesen(page);
 
-    // ------------------------------------------------------------
-    //  LECON G — LA PORTE DE RETOUR SE CONSTATE AVANT DE POSER, ET C EST ICI
-    //  QUE LE FAIT IRREVERSIBLE SE POSE.
-    //
-    //  23.09.2026, SECOND TOUR. Le garde du mois clos avait ete ecrit chez la
-    //  VOISINE (« ↩ Belegverlust zurücknehmen », dans sa branche de
-    //  fabrication), pas dans l ancre qui fait le mal. Celle-ci, qui est la
-    //  seule a cliquer « 🚫 Beleg verloren » pour de bon, ne constatait RIEN :
-    //  ni le droit de reprise, ni le mois.
-    //
-    //  CE QUE LE GESTE COUTE, ET POURQUOI IL EXIGE SA PORTE. Reconnaitre une
-    //  perte arrete la chasse au justificatif chez le Mitarbeiter, pose
-    //  `anfrage.belegVerlust = true` et CONSOMME son droit du mois (§4.3).
-    //  Et les deux portes ne sont PAS gardees pareil, verifie dans le code :
-    //  `belegverlustErfassen` (grep « async belegverlustErfassen » dans
-    //  src/modules/kraftstoff/repository.js) n appelle NI `monatsTor` NI
-    //  `revisionRechtFehler` ; `belegverlustZuruecknehmen` (grep
-    //  « async belegverlustZuruecknehmen ») appelle les DEUX, le verrou du
-    //  mois portant sur `monatDerAnfrage(a)`. L ALLER EST TOUJOURS OUVERT ET
-    //  LE RETOUR PEUT ETRE FERME : poser sans constater, c est laisser une
-    //  perte que plus personne ne peut reprendre.
-    //
-    //  LES TROIS CONSTATS, DANS L ORDRE DU MOINS CHER AU PLUS SUR.
-    // ------------------------------------------------------------
-    //  ⓐ LE DROIT DE REPRISE, LU A L ECRAN. Tous les blocs `.kf-belegok` de
-    //     la liste recoivent le meme `darfRevidieren` : un seul bouton « ↩ »
-    //     visible quelque part prouve que ce compte pourra reprendre la perte
-    //     qu il s apprete a poser.
-    if (!ruecknahmeTuerDa(listeAnfang))
-      return { statut: "BLOCKED", lu: { vorbedingung: pret.vorbedingung, mitarbeiter: pret.carte.name,
-        karten: listeAnfang.length, carte: pret.carte.txt },
-        grund: "on REFUSE de poser un Belegverlust : la porte de retour n a pas pu etre CONSTATEE. Aucun bloc « ↩ … » "
-          + "n est visible dans les blocs `.kf-belegok` du volet Belege, alors que `RevisionKnopf` s efface quand le droit "
-          + "manque (grep « if (!darf) return null » dans src/modules/kraftstoff/components/RevisionKnopf.jsx) et que les "
-          + "trois blocs d une carte partagent le meme `darfRevidieren` (grep « const darfRevidieren » dans "
-          + "LeitstandBelege.jsx). Or « 🚫 Beleg verloren » passerait quand meme : `belegverlustErfassen` n exige que le "
-          + "profil kraftstoff/master, `belegverlustZuruecknehmen` exige en plus `revisionRechtFehler`. La perte resterait "
-          + "posee, le Tankbeleg ne serait plus reclame au Mitarbeiter et son quota §4.3 du mois serait brule. "
-          + "POUR DEBLOQUER : rendre a ce compte le droit d ecriture `kraftstoff` dans Stammdaten › Schreibrechte, "
-          + "ou jouer cette ancre sous le profil `kraftstoff` ou `master`. "
-          + `ATTENTION AVANT D ACCUSER LE DROIT : l ecran porte ${bloeckeAmSchirm(listeAnfang)} bloc(s) \`.kf-belegok\` en tout. `
-          + "A zero, le constat ne dit rien du droit — il dit qu il n y avait rien a lire, et la precondition qui manque est "
-          + "alors une carte de campagne « ✓ geprüft » ou une perte deja reconnue, pas un droit" };
-    //  ⓑ LE MOIS DEJA DIT CLOS. Si une porte de ce lauf a refuse ce mois, la
-    //     reprise sera refusee de la meme facon : on ne pose rien.
-    const monatZiel = monatDerKarte(pret.carte);
-    if (monatZiel && GESPERRTE_MONATE.has(monatZiel))
-      return { statut: "BLOCKED", lu: { vorbedingung: pret.vorbedingung, mitarbeiter: pret.carte.name,
-        monat_der_karte: monatZiel, carte: pret.carte.txt },
-        grund: `on REFUSE de poser un Belegverlust sur cette transaction : elle tient au mois ${monatZiel}, dont une porte `
-          + "de ce lauf a deja dit qu il etait clos. « 🚫 Beleg verloren » passerait (`belegverlustErfassen` n a pas de "
-          + "verrou de mois) mais « ↩ Belegverlust zurücknehmen » serait refuse (`belegverlustZuruecknehmen` appelle "
-          + "`monatsTor` sur le mois de l Anfrage) : la perte resterait posee, le Tankbeleg ne serait plus reclame au "
-          + "Mitarbeiter et son quota du mois (§4.3, un par mois) serait brule. "
-          + `POUR DEBLOQUER : la chefin rouvre ${monatZiel} dans Lohn › Monatsabschluss (droit \`abschluss\`, grep `
-          + "« abschluss: { label: » dans src/lib/roles.js), en deux temps : le lien « Monat wieder öffnen » ouvre le "
-          + "formulaire, le motif est obligatoire, puis « Öffnen »" };
-    //  ⓒ LE MOIS CONSTATE OUVERT, ET C EST LE SEUL CONSTAT POSITIF POSSIBLE.
-    //     « pas connu ferme » n est pas « constate ouvert » : sur ce staging,
-    //     2026-10 est clos et `GESPERRTE_MONATE` peut etre encore vide si
-    //     aucune porte gardee n a parle. La seule preuve est qu une ecriture
-    //     gardee par `monatsTor` VIENT de passer sur cette Anfrage-la — c est
-    //     ce que `torBestanden` rapporte quand la transaction a ete fabriquee
-    //     a l instant par « ✓ Annehmen & senden ». Une transaction TROUVEE ne
-    //     prouve rien : elle peut dater d un tour precedent.
-    if (!pret.torBestanden)
-      return { statut: "BLOCKED", lu: { vorbedingung: pret.vorbedingung, mitarbeiter: pret.carte.name,
-        monat_der_karte: monatZiel, aus_tour_vorher: !!pret.ausTourVorher, carte: pret.carte.txt },
-        grund: "on REFUSE de poser un Belegverlust sur une transaction que ce lauf n a pas fabriquee : la porte de retour "
-          + "« ↩ Belegverlust zurücknehmen » ne peut pas etre constatee AVANT le geste (elle n existe a l ecran qu une fois "
-          + "la perte posee), et son verrou de mois n est pas le meme que celui de l aller — `belegverlustErfassen` n en a "
-          + "aucun, `belegverlustZuruecknehmen` appelle `monatsTor` sur `monatDerAnfrage`. Le seul constat positif que ce "
-          + "lot sait faire est indirect : qu une ecriture gardee par `monatsTor` vienne de passer sur CETTE Anfrage, "
-          + "c est-a-dire que la transaction ait ete creee a l instant par « ✓ Annehmen & senden ». Ce n est pas le cas ici"
-          + (pret.ausTourVorher ? " (la transaction vient d un tour precedent)" : "")
-          + `${monatZiel ? ` — mois lu sur la carte : ${monatZiel}` : ""}. `
-          + "LA PRECONDITION QUI MANQUE : une Anfrage marquee « " + PRAEFIX + " » encore « eingereicht », deposee cote "
-          + "Mitarbeiter (ancre « mitarbeiter-kraftstoff-anfrage » de be/mitarbeiter-2.mjs), pour que ce lot puisse la "
-          + "liberer lui-meme et poser la perte sur une transaction dont il vient de franchir le verrou du mois" };
+    const tuer = verlustTuerFeststellen(liste, pret);
+    if (!tuer.ok) return { statut: "BLOCKED", lu: { kette: ketteMarke(kette), vorbedingungen, mitarbeiter: pret.carte.name, carte: pret.carte.txt }, grund: tuer.grund };
 
-    // UN SEUL candidat : celui que la recette vient de fabriquer ou de
-    // retrouver par sa marque. Le quota mensuel peut le refuser (la
-    // transaction peut dater d un tour precedent), et `belegverlustTun`
-    // n ira jamais chercher un autre homme pour autant.
-    const liste = await belegeLesen(page);
     const candidats = [parSchluessel(liste, pret.schluessel)].filter((c) => c && c.hatVerlustKnopf);
     if (!candidats.length)
       return { statut: "BLOCKED", lu: { carte: pret.carte.txt, knoepfe: pret.carte.knoepfe },
-        grund: "aucun bouton « 🚫 Beleg verloren » sur la transaction fabriquee : l ecran le reserve au profil kraftstoff ou "
-          + "master (grep « const darfVerlust » dans src/modules/kraftstoff/components/LeitstandBelege.jsx), le compte joue "
-          + "n a donc pas ce profil" };
+        grund: "aucun bouton « 🚫 Beleg verloren » sur la transaction de la semence : l ecran le reserve au profil kraftstoff ou "
+          + "master (grep « const darfVerlust » dans src/modules/kraftstoff/components/LeitstandBelege.jsx)" };
 
     const grundText = motiv(g, "Beleg verloren");
     const r = await belegverlustTun(page, candidats, grundText);
     if (!r.ok) {
-      // ② Le refus de quota : on le cite, et on nomme ses deux causes possibles
-      //    avec les deux fichiers:lignes. L ecran ne rend pas les pertes
-      //    reprises : il ne permet donc pas de trancher ici, et un doute ne
-      //    devient jamais un PASS.
       const quote = (r.essais || []).map((e) => e.toast).find((t) => istQuotenAbsage(t));
       if (quote)
-        return { statut: "BLOCKED", lu: { vorbedingung: pret.vorbedingung, versuche: r.essais,
-          mitarbeiter: pret.carte.name, absage: quote },
+        return { statut: "BLOCKED", lu: { vorbedingungen, versuche: r.essais, mitarbeiter: pret.carte.name, absage: quote },
           grund: `la porte refuse mot pour mot : « ${quote} ». ${QUOTEN_ABSAGE_HINWEIS}` };
-      // Une issue INCERTAINE (l ecriture a peut-etre eu lieu) est un FAIL, pas
-      // un BLOCKED : le pupitre doit aller regarder cette transaction.
-      return { statut: r.ungewiss ? "FAIL" : "BLOCKED",
-        lu: { vorbedingung: pret.vorbedingung, versuche: r.essais }, grund: r.grund };
+      return { statut: r.ungewiss ? "FAIL" : "BLOCKED", lu: { vorbedingungen, versuche: r.essais }, grund: r.grund };
     }
-
     const bloc = r.carte.bloecke.find((b) => b.zeichen === "🚫");
     if (!bloc || !bloc.txt.includes(grundText))
-      return { statut: "FAIL", lu: { vorbedingung: pret.vorbedingung, bloc: bloc ? bloc.txt : null, carte: r.carte.txt },
-        grund: `le bloc « 🚫 Belegverlust erfasst » est la mais ne relit pas le motif « ${grundText} »` };
+      return { statut: "FAIL", lu: { vorbedingungen, bloc: bloc ? bloc.txt : null, carte: r.carte.txt },
+        grund: `le bloc « 🚫 Belegverlust erfasst » est la mais ne relit pas le motif « ${grundText} »${restHinweis(r.carte)}` };
 
-    EIGENE_BELEGE.add(r.schluessel);
+    // LE RETRAIT : la perte posee par ce geste est REPRISE, et relue.
+    const grundZurueck = motiv(g, "Beleg verloren zurueckgenommen");
+    const z = await verlustZuruecknehmenTun(page, r.schluessel, grundZurueck);
+    if (!z.ok)
+      return { statut: "FAIL", lu: { vorbedingungen, bloc_pose: bloc.txt, toasts: z.toast || null },
+        grund: `la perte est posee et relue (motif « ${grundText} »), mais LE RETRAIT A ECHOUE : ${z.grund}.${restHinweis(r.carte)}` };
+    if (!z.carte.hatErinnern)
+      return { statut: "FAIL", lu: { vorbedingungen, carte: z.carte.txt },
+        grund: "la perte est reprise (bloc « 🚫 » absent) mais le bouton « 🔔 Erinnern » ne revient pas : la chasse au justificatif ne repart pas a l ecran" };
+
     return { statut: "PASS", lu: {
-      vorbedingung: pret.vorbedingung,
-      mitarbeiter: r.carte.name, baustelle: r.carte.gruppe,
-      versuche: r.essais,
-      bloc_relu: bloc.txt,
-      motif_pose: grundText,
-      erinnern_knopf_verschwunden: !r.carte.hatErinnern,
+      vorbedingungen, kette: ketteMarke(kette),
+      mitarbeiter: r.carte.name, mission: r.carte.gruppe,
+      tuer_vorher_festgestellt: tuer.wie,
+      bloc_relu: bloc.txt, motif_pose: grundText,
+      erinnern_knopf_waehrend_verlust: !r.carte.hatErinnern,
       keine_schuld: "la carte redit « Ein Verlust erzeugt KEINE automatische Schuld » (§4.3, erzeugtSchuld:false)",
-      ruecknahme_moeglich: bloc.revKnopf,
-      tuer_vorher_festgestellt: "avant de poser : le bouton « ↩ » d un bloc `.kf-belegok` etait rendu (donc le droit de "
-        + "revision est accorde a ce compte), le mois de la carte n avait ete dit clos par aucune porte de ce lauf, et la "
-        + "transaction venait d etre creee par « ✓ Annehmen & senden », qui franchit `monatsTor` sur la MEME Anfrage que "
-        + "la porte de retour",
-      was_jetzt_offen_bleibt: `la perte reste RECONNUE sur la transaction de « ${r.carte.name} » : c est l etat que cette `
-        + "fonction produit, et « ↩ Belegverlust zurücknehmen » — joue juste apres dans le plan — la reprend. Si cette "
-        + "ancre-la rend FAIL, c est elle qui nomme la ligne a reparer a la main",
-      karte: r.carte.txt, dauer_s: r.dauer_s,
+      retrait: { porte: "↩ Belegverlust zurücknehmen", motif: grundZurueck, bloc_verlust_nachher: "absent", erinnern_knopf: z.carte.hatErinnern, dauer_s: z.dauer_s },
+      quota: "le droit du mois est rendu par la reprise depuis 47ea1501 (`belegverlustPruefung` ignore `zurueckgenommenAm`) — non relu a l ecran, qui ne montre pas le compteur ; un refus de quota au prochain geste le dementirait",
+      karte: z.carte.txt, dauer_s: r.dauer_s,
     } };
   },
 
   // ------------------------------------------------------------
   //  S125 · Leitstand › Belege › ↩ Belegverlust zurücknehmen
   //
-  //  L entree n est PAS effacee (zurueckgenommenAm / stornoGrund) et
-  //  `anfrage.belegVerlust` repasse a faux : a l ecran, le bloc « 🚫 »
-  //  disparait et le bouton « 🔔 Erinnern » revient. La chasse au
-  //  justificatif reprend, et c est exactement la preuve attendue.
+  //  L entree n est PAS effacee (`zurueckgenommenAm`, `zurueckgenommenVon`,
+  //  `stornoGrund`) et `anfrage.belegVerlust` repasse a faux : a l ecran, le
+  //  bloc « 🚫 » disparait et le bouton « 🔔 Erinnern » revient. La chasse au
+  //  justificatif reprend, et c est la preuve attendue — le bloc PRESENT avant,
+  //  ABSENT apres (une negation vraie d avance ne prouve rien).
   //
-  //  UNE PREUVE POSITIVE, ET UNE PERTE QUI EST LA NOTRE (revue 2-3).
-  //  L unique controle etait « aucun bloc 🚫 sur la carte » — une negation que
-  //  la lecture cassee du signe rendait VRAIE AVANT MEME LE GESTE. On exige
-  //  desormais le bloc « 🚫 » PRESENT avant, puis ABSENT apres. Et la perte
-  //  reprise doit porter notre motif : reprendre une perte reconnue par la
-  //  campagne rendrait au Mitarbeiter un badge « Tankbeleg fehlt » qu on lui
-  //  avait retire, et relancerait le Waechter sur un dossier arrete.
+  //  23.09.2026 · LE MODELE DU 23.09 : ON POSE, PUIS ON RETIRE. L objet est la
+  //  transaction d une semence (« BE-KS1-V », sinon « BE-KS1-A » tant que son
+  //  Tankbeleg manque). La precondition POSE la perte (motif « Vorbedingung
+  //  Verlust »), la fonction la REPREND : la semence revient exactement a
+  //  l etat ou le geste l a prise. Une perte de la campagne n est jamais
+  //  reprise ici (elle rendrait a un homme un badge qu on lui avait retire).
   // ------------------------------------------------------------
   "kraftstoff-belegverlust-zuruecknehmen": async (page, o, g) => {
     await toastsHorchen(page);
-    // La boite aux toasts se VIDE au debut de chaque ancre : l observateur
-    // de `toastsHorchen` accumule tout depuis le chargement de la page, et
-    // `toastsHolen` est le seul qui vide. Sans ce geste, le refus d une ancre
-    // precedente restait dans la boite et se lisait comme la reponse de
-    // celle-ci : un « Monat 2026-10 ist abgeschlossen » de l ancre d avant
-    // cite mot pour mot sous un geste qui n avait rien demande.
     await toastsLeeren(page);
     const ecran = await zumLeitstand(page, o);
     if (!ecran.ok) return { statut: "BLOCKED", grund: ecran.grund };
     const v = await volet(page, VOLET.belege);
     if (!v.ok) return { statut: "BLOCKED", grund: v.grund };
 
+    const kette = await verlustKette(page);
     let liste = await belegeLesen(page);
-    // La marque se lit DANS LE BLOC de la perte (il rend `verlust.grund` —
-    // grep « Belegverlust erfasst » dans
-    // src/modules/kraftstoff/components/LeitstandBelege.jsx), pas ailleurs
-    // dans la carte. Cette ancre-ci, et elle seule, a le droit de lire
-    // l UNION des deux motifs : elle peut reprendre aussi bien la perte posee
-    // par « 🚫 Beleg verloren » que celle posee par sa propre precondition.
-    const unsereVerluste = liste.filter((c) => c.bloecke.some((b) => b.zeichen === "🚫"
-      && b.revKnopf.length && signaturIn(b.txt, UNSERE_VERLUST_MOTIVE)));
-    let cible = unsereVerluste[0] || null;
-    let vorbedingung = `aucune : une perte reconnue marquee « ${PRAEFIX} » portait deja sa porte de retour`;
-    // ------------------------------------------------------------
-    //  CE DRAPEAU DECIDE DU VERDICT PLUS BAS. Une perte TROUVEE, posee a un
-    //  tour ANTERIEUR, qui ne se reprend pas laisse le monde tel qu il etait
-    //  en arrivant : BLOCKED. Une perte que CE lauf a posee et qu il ne
-    //  reprend pas laisse le monde AMPUTE par nous : FAIL, jamais autre
-    //  chose, et le motif nomme l objet et le geste de reparation.
-    //
-    //  23.09.2026, SECOND TOUR — IL NE SE LIT PLUS DANS LA SEULE BRANCHE DE
-    //  FABRICATION. Il ne passait a `true` que quand CETTE ancre fabriquait
-    //  sa perte. Or « kraftstoff-belegverlust » tourne AVANT elle dans le plan
-    //  (ordre lu dans docs/AUTOPILOT/V10/VT2609-RZ-kraftstoff-rz-be-kraftstoff.json)
-    //  et pose, lui aussi, une perte que `unsereVerluste` accepte : sur le
-    //  chemin NORMAL, la cible trouvee etait celle que le lauf venait de poser
-    //  quelques minutes plus tot, le drapeau restait faux, et un refus de
-    //  reprise sortait en BLOCKED en affirmant deux choses fausses — que la
-    //  perte « etait DEJA sur la carte en arrivant » et que « ce lauf n a rien
-    //  ampute de plus ». C etait exactement la faute que la lecon H nomme.
-    //  Le souvenir est desormais tenu par `belegverlustTun`, le seul endroit
-    //  du fichier qui clique « 🚫 Beleg verloren ».
-    // ------------------------------------------------------------
-    let selbstGelegt = !!cible && VERLUSTE_DIESES_LAUFS.has(cible.schluessel);
+    // Une perte de la suite deja posee (reste d un tour, ou pose par « 🚫 Beleg
+    // verloren » dont le retrait a echoue) : c est l objet de la fonction.
+    let cible = liste.find((c) => istKetteBeleg(c, kette) && c.bloecke.some((b) => b.zeichen === "🚫"
+      && (b.revKnopf || []).length && signaturIn(b.txt, UNSERE_VERLUST_MOTIVE))) || null;
+    let vorbedingung = cible ? `aucune : une perte de la suite attendait deja sa reprise sur la semence de « ${cible.name} »` : null;
+    let selbstGelegt = false;
 
     if (!cible) {
-      const pret = await sorgeFuerFehlendenBeleg(page, o, g, { was: "Vorbedingung Verlust-Ruecknahme", nurEigene: true });
-      if (!pret.ok) {
-        const fremde = liste.filter((c) => c.bloecke.some((b) => b.zeichen === "🚫" && b.revKnopf.length)).length;
-        return { statut: "BLOCKED", lu: { verluste_gesamt: fremde, verluste_von_uns: 0 },
-          grund: `aucune perte reconnue PORTANT LA MARQUE « ${PRAEFIX} » a reprendre `
-            + `(${fremde} bloc(s) « 🚫 » a l ecran, tous de la campagne VT2609 : les reprendre rendrait au Mitarbeiter un badge « Tankbeleg fehlt » `
-            + "qu on lui avait retire et relancerait le Waechter sur un dossier arrete), "
-            + `et impossible d en fabriquer une : ${pret.grund}` };
-      }
+      const pret = await sorgeFuerFehlendenBeleg(page, o, g, { was: "Vorbedingung Verlust-Ruecknahme", kette });
+      if (!pret.ok) return { statut: "BLOCKED", lu: { kette: ketteMarke(kette) }, grund: pret.grund };
       liste = await belegeLesen(page);
+      const tuer = verlustTuerFeststellen(liste, pret);
+      if (!tuer.ok) return { statut: "BLOCKED", lu: { kette: ketteMarke(kette), vorbedingung: pret.vorbedingung, mitarbeiter: pret.carte.name, carte: pret.carte.txt }, grund: tuer.grund };
       const candidats = [parSchluessel(liste, pret.schluessel)].filter((c) => c && c.hatVerlustKnopf);
       if (!candidats.length)
         return { statut: "BLOCKED", lu: { carte: pret.carte.txt, knoepfe: pret.carte.knoepfe },
-          grund: "aucune perte reconnue a reprendre, et aucun bouton « 🚫 Beleg verloren » sur la transaction fabriquee : "
-            + "le compte joue n a pas le profil kraftstoff (grep « const darfVerlust » dans "
-            + "src/modules/kraftstoff/components/LeitstandBelege.jsx)" };
-      // ------------------------------------------------------------
-      //  LECON G — LA PORTE DE RETOUR SE CONSTATE AVANT DE POSER.
-      //
-      //  23.09.2026, contre-verification. Ce qui suit fabrique une perte
-      //  DANS LE SEUL BUT de la reprendre. Or les deux portes ne sont pas
-      //  gardees pareil, et le fichier de reparation l ecrivait lui-meme sans
-      //  en tirer la consequence : `belegverlustErfassen` (repository.js,
-      //  ancre `async belegverlustErfassen`) n appelle PAS `monatsTor` ;
-      //  `belegverlustZuruecknehmen` (ancre `async belegverlustZuruecknehmen`)
-      //  l appelle, sur le mois de l Anfrage. L ALLER EST DONC TOUJOURS
-      //  OUVERT ET LE RETOUR PEUT ETRE FERME. Sur ce staging, ou 2026-10 est
-      //  clos, poser d abord revenait a laisser une perte que plus personne
-      //  ne peut reprendre : le Mitarbeiter garde un Tankbeleg qu on ne lui
-      //  reclame plus, et son quota du mois (§4.3, un par mois) est brule.
-      //
-      //  On ne peut pas lire CE bouton-la avant le geste — il n existe qu une
-      //  fois la perte posee. Trois constats indirects le remplacent, les
-      //  memes que dans « kraftstoff-belegverlust » : le DROIT de revision lu
-      //  sur un autre bloc `.kf-belegok`, le mois qu une porte de ce lauf a
-      //  deja dit clos, et — seul constat POSITIF — le fait qu une ecriture
-      //  gardee par `monatsTor` vienne de passer sur cette Anfrage.
-      //
-      //  23.09.2026, SECOND TOUR : les deux premiers manquaient ici, et le
-      //  troisieme n existait pas. « Pas connu ferme » n est pas « constate
-      //  ouvert » : sur ce staging 2026-10 est clos, et `GESPERRTE_MONATE`
-      //  peut etre vide si aucune porte gardee n a encore parle.
-      // ------------------------------------------------------------
-      if (!ruecknahmeTuerDa(liste))
-        return { statut: "BLOCKED", lu: { vorbedingung: pret.vorbedingung, mitarbeiter: pret.carte.name,
-          karten: liste.length, carte: pret.carte.txt },
-          grund: "aucune perte marquee a reprendre, et on REFUSE d en fabriquer une : la porte de retour n a pas pu etre "
-            + "CONSTATEE. Aucun bouton « ↩ … » n est visible dans les blocs `.kf-belegok` du volet Belege, alors que "
-            + "`RevisionKnopf` s efface quand le droit manque (grep « if (!darf) return null » dans "
-            + "src/modules/kraftstoff/components/RevisionKnopf.jsx) et que les trois blocs d une carte partagent le meme "
-            + "`darfRevidieren` (grep « const darfRevidieren » dans LeitstandBelege.jsx). Or « 🚫 Beleg verloren » "
-            + "passerait quand meme : `belegverlustErfassen` n exige que le profil kraftstoff/master, "
-            + "`belegverlustZuruecknehmen` exige en plus `revisionRechtFehler`. "
-            + "POUR DEBLOQUER : rendre a ce compte le droit d ecriture `kraftstoff` dans Stammdaten › Schreibrechte, "
-            + "ou jouer cette ancre sous le profil `kraftstoff` ou `master`. "
-            + `ATTENTION AVANT D ACCUSER LE DROIT : l ecran porte ${bloeckeAmSchirm(liste)} bloc(s) \`.kf-belegok\` en tout. `
-            + "A zero, le constat ne dit rien du droit — il dit qu il n y avait rien a lire" };
-      const monatZiel = monatDerKarte(pret.carte);
-      if (monatZiel && GESPERRTE_MONATE.has(monatZiel))
-        return { statut: "BLOCKED", lu: { vorbedingung: pret.vorbedingung, mitarbeiter: pret.carte.name,
-          monat_der_karte: monatZiel, carte: pret.carte.txt },
-          grund: `aucune perte marquee a reprendre, et on REFUSE d en fabriquer une sur cette transaction : elle tient au mois ${monatZiel}, `
-            + `dont une porte de ce lauf a deja dit qu il etait clos. « 🚫 Beleg verloren » passerait (belegverlustErfassen n a pas de verrou de mois) `
-            + "mais « ↩ Belegverlust zurücknehmen » serait refuse (belegverlustZuruecknehmen appelle monatsTor sur le mois de l Anfrage) : "
-            + "la perte resterait posee, le Tankbeleg ne serait plus reclame au Mitarbeiter et son quota du mois (§4.3, un par mois) serait brule. "
-            + `POUR DEBLOQUER : la chefin rouvre ${monatZiel} dans Lohn › Monatsabschluss (droit \`abschluss\` = master, chefin, lohn — `
-            + "grep « abschluss: { label: » dans src/lib/roles.js), en deux temps : le lien « Monat wieder öffnen » ouvre "
-            + "le formulaire, le motif est obligatoire, puis « Öffnen »" };
-      // LE CONSTAT POSITIF. `torBestanden` n est vrai que si la transaction
-      // vient d etre creee par « ✓ Annehmen & senden », qui franchit
-      // `monatsTor` sur la MEME Anfrage que la porte de retour. Sans lui, on
-      // ne sait rien du mois et on ne pose pas un fait irreversible.
-      if (!pret.torBestanden)
-        return { statut: "BLOCKED", lu: { vorbedingung: pret.vorbedingung, mitarbeiter: pret.carte.name,
-          monat_der_karte: monatZiel, aus_tour_vorher: !!pret.ausTourVorher, carte: pret.carte.txt },
-          grund: "aucune perte marquee a reprendre, et on REFUSE d en fabriquer une sur une transaction que ce lauf n a "
-            + "pas creee : la porte de retour n existe a l ecran qu une fois la perte posee, et son verrou de mois n est "
-            + "pas celui de l aller (`belegverlustErfassen` n en a aucun, `belegverlustZuruecknehmen` appelle `monatsTor` "
-            + "sur `monatDerAnfrage`). Le seul constat positif possible est indirect : qu une ecriture gardee par "
-            + "`monatsTor` vienne de passer sur CETTE Anfrage, c est-a-dire que la transaction ait ete creee a l instant "
-            + "par « ✓ Annehmen & senden ». Ce n est pas le cas ici"
-            + (pret.ausTourVorher ? " (la transaction vient d un tour precedent)" : "")
-            + `${monatZiel ? ` — mois lu sur la carte : ${monatZiel}` : ""}. `
-            + `LA PRECONDITION QUI MANQUE : une Anfrage marquee « ${PRAEFIX} » encore « eingereicht », deposee cote `
-            + "Mitarbeiter (ancre « mitarbeiter-kraftstoff-anfrage » de be/mitarbeiter-2.mjs), pour que ce lot puisse la "
-            + "liberer lui-meme et poser la perte sur une transaction dont il vient de franchir le verrou du mois" };
-
+          grund: "aucun bouton « 🚫 Beleg verloren » sur la transaction de la semence pour poser la perte a reprendre : "
+            + "le compte joue n a pas le profil kraftstoff (grep « const darfVerlust » dans src/modules/kraftstoff/components/LeitstandBelege.jsx)" };
       const grundVerlust = motiv(g, "Vorbedingung Verlust");
       const pose = await belegverlustTun(page, candidats, grundVerlust);
       if (!pose.ok) {
         const quote = (pose.essais || []).map((e) => e.toast).find((t) => istQuotenAbsage(t));
         if (quote)
           return { statut: "BLOCKED", lu: { versuche: pose.essais, mitarbeiter: pret.carte.name, absage: quote },
-            grund: `impossible de fabriquer une perte a reprendre : la porte refuse mot pour mot « ${quote} ». ${QUOTEN_ABSAGE_HINWEIS}` };
+            grund: `impossible de poser la perte a reprendre : la porte refuse mot pour mot « ${quote} ». ${QUOTEN_ABSAGE_HINWEIS}` };
         return { statut: pose.ungewiss ? "FAIL" : "BLOCKED", lu: { versuche: pose.essais },
-          grund: `impossible de fabriquer une perte a reprendre : ${pose.grund}` };
+          grund: `impossible de poser la perte a reprendre : ${pose.grund}` };
       }
-      vorbedingung = `${pret.vorbedingung} ; puis un Belegverlust a ete pose sur cette transaction (motif « ${grundVerlust} ») pour offrir une perte a reprendre`;
+      vorbedingung = `${pret.vorbedingung} ; puis une perte a ete posee sur la semence (motif « ${grundVerlust} », porte constatee avant : ${tuer.wie})`;
       cible = pose.carte;
       selbstGelegt = true;
     }
 
-    /** LE MOTIF D UN ECHEC QUAND C EST NOUS QUI AVONS POSE LA PERTE.
-     *  Il nomme l objet reste casse et le geste qui le repare a la main : une
-     *  perte reconnue arrete la chasse au justificatif chez le Mitarbeiter et
-     *  consomme son quota du mois. Sans cette phrase, le rouge ne dit pas ou
-     *  aller. */
-    const restMahnung = (nom, grpe) => ` LA MAISON RESTE MODIFIEE PAR CE LAUF : le Belegverlust pose AUJOURD HUI sur la transaction de `
-      + `« ${nom} » / « ${grpe} » — par la precondition de cette ancre, ou par « 🚫 Beleg verloren » qui passe juste avant elle dans le plan — `
-      + "est TOUJOURS reconnu. Consequences : le Tankbeleg n est plus reclame a cet homme (plus de badge, plus de 🔔), "
-      + "et son quota §4.3 du mois est consomme — `belegverlustPruefung` (src/modules/kraftstoff/plausibilitaet.js, ancre `schonImMonat`) "
-      + "compte les entrees du mois SANS filtrer `zurueckgenommenAm`, donc meme reprise plus tard elle continuera de compter. "
-      + `A REPARER A LA MAIN : volet Belege, carte « ${nom} », bloc « 🚫 Belegverlust erfasst », bouton « ↩ Belegverlust zurücknehmen », `
-      + "motif obligatoire, puis « Zurücknehmen ». Si la porte refuse le mois, la chefin le rouvre d abord dans Lohn › Monatsabschluss (droit `abschluss`).";
-
-    // LA PREUVE POSITIVE : le bloc « 🚫 » DOIT etre la avant le geste.
     const blocVorher = cible.bloecke.find((b) => b.zeichen === "🚫");
     if (!blocVorher)
-      return { statut: selbstGelegt ? "FAIL" : "BLOCKED", lu: { vorbedingung, carte: cible.txt,
-        bloecke: cible.bloecke.map((b) => b.zeichen) },
-        grund: "la carte visee ne porte PAS de bloc « 🚫 Belegverlust erfasst » avant le geste : sans lui, « le bloc a disparu » serait vrai d avance et ne prouverait rien"
-          + (selbstGelegt ? restMahnung(cible.name, cible.gruppe) : "") };
+      return { statut: selbstGelegt ? "FAIL" : "BLOCKED", lu: { vorbedingung, carte: cible.txt, bloecke: cible.bloecke.map((b) => b.zeichen) },
+        grund: "la carte visee ne porte PAS de bloc « 🚫 Belegverlust erfasst » avant le geste : sans lui, « le bloc a disparu » serait vrai d avance"
+          + (selbstGelegt ? restHinweis(cible) : "") };
     const erinnernVorher = cible.hatErinnern;
     const grundText = motiv(g, "Belegverlust zurueckgenommen");
-
-    const ouvre = await karteKlick(page, "beleg", cible.schluessel, "button.btn-ghost.sm", { text: "↩", block: "🚫" });
-    const rest = selbstGelegt ? restMahnung(cible.name, cible.gruppe) : "";
-    if (!ouvre.ok)
-      return { statut: "FAIL", lu: { vorbedingung, carte: cible.txt, selbst_gelegt: selbstGelegt },
-        grund: `le bouton « ↩ Belegverlust zurücknehmen » du bloc « 🚫 » est introuvable ou ferme (${ouvre.grund}${ouvre.gesehen ? " ; vus : " + JSON.stringify(ouvre.gesehen) : ""})${rest}` };
-    await warten(600);
-    const pose = await karteSchreiben(page, "beleg", cible.schluessel, ".kf-revision textarea", grundText, { block: "🚫" });
-    if (!pose.ok)
-      return { statut: "FAIL", lu: { vorbedingung, carte: cible.txt, selbst_gelegt: selbstGelegt },
-        grund: `le champ « Grund (Pflicht) » du RevisionKnopf ne s est pas ouvert (${pose.grund})${rest}` };
-    await warten(400);
-    await toastsLeeren(page);
-    const envoi = await karteKlick(page, "beleg", cible.schluessel, ".kf-revision button.bst-ok", { block: "🚫" });
-    if (!envoi.ok)
-      return { statut: "FAIL", lu: { vorbedingung, carte: cible.txt, selbst_gelegt: selbstGelegt },
-        grund: `le bouton « ↩ Zurücknehmen » est introuvable ou ferme (${envoi.grund})${rest}` };
-
-    const attendu = await warteAufKarte(page, "beleg", cible.schluessel,
-      (c) => !c.bloecke.some((b) => b.zeichen === "🚫"), { sekunden: 180 });
-    const toast = await toastsWort(page);
-    if (!attendu.ok) {
-      // ------------------------------------------------------------
-      //  LECON H — UN VERDICT NE SE RAMOLLIT PAS, ET IL NE COMMENTE PAS LE
-      //  DESASTRE. 23.09.2026, contre-verification.
-      //
-      //  Ce chemin rendait BLOCKED avec un champ `achtung` disant que « la
-      //  perte reste RECONNUE … et sera reprise des que le mois sera
-      //  rouvert ». C est la faute exacte que la lecon nomme : le monde reste
-      //  ampute par CE lauf, et le rapport sort vert-pale. La promesse etait
-      //  fausse de surcroit — rien ni personne ne repasse reprendre cette
-      //  perte, aucun chemin de ce fichier ne le fait, et le quota §4.3 du
-      //  mois reste brule meme apres une reprise.
-      //
-      //  Desormais : si c est NOUS qui avons pose la perte dans ce lauf, le
-      //  verdict est FAIL, quel que soit le refus, et le motif nomme l objet
-      //  casse et le geste manuel. Si la perte etait deja la en arrivant (un
-      //  tour precedent l avait posee), le monde n a pas ete ampute
-      //  MAINTENANT : le refus de mois reste un BLOCKED motive, mais il dit
-      //  lui aussi ce qui reste ouvert et comment le refermer.
-      // ------------------------------------------------------------
-      const was = `la porte « ↩ Belegverlust zurücknehmen » refuse la perte de « ${cible.name} »`;
-      if (selbstGelegt) {
-        const m = monatAusAbsage(toast);
-        if (m) GESPERRTE_MONATE.add(m);
-        return { statut: "FAIL",
-          lu: { vorbedingung, carte: attendu.carte ? attendu.carte.txt : cible.txt,
-            monat_der_karte: monatDerKarte(cible), selbst_gelegt: true, toasts: toast },
-          grund: `${was}${toast ? ` — mot pour mot : « ${String(toast).trim()} »` : ` (le bloc « 🚫 » ne disparait pas en ${attendu.dauer_s} s)`}.`
-            + restMahnung(cible.name, cible.gruppe)
-            + " LA CAUSE, LUE DANS LE CODE : `belegverlustErfassen` (src/modules/kraftstoff/repository.js, ancre `async belegverlustErfassen`)"
-            + " n appelle PAS `monatsTor` tandis que `belegverlustZuruecknehmen` (ancre `async belegverlustZuruecknehmen`) l appelle sur le mois"
-            + " de l Anfrage : l aller est toujours ouvert, le retour non. La precondition n aurait pas du etre posee sans cette porte constatee" };
-      }
-      const absage = monatsVerdikt(toast, was);
-      if (absage) return { statut: "BLOCKED",
-        grund: `${absage.grund} La perte, elle, portait DEJA son bloc « 🚫 » quand cette ancre est arrivee (motif « ${blocVorher.txt} »), `
-          + "et le souvenir de ce lauf ne contient pas cette carte : ni « 🚫 Beleg verloren » ni la precondition de cette "
-          + "ancre ne l ont posee AUJOURD HUI (le souvenir est tenu par `belegverlustTun`, le seul endroit du fichier qui "
-          + "clique ce bouton). Ce lauf n a donc rien ampute de plus, mais elle reste reconnue et personne ne repasse la reprendre. "
-          + `A REPRENDRE A LA MAIN une fois le mois rouvert : volet Belege, carte « ${cible.name} », bloc « 🚫 », « ↩ Belegverlust zurücknehmen ».`,
-        lu: { vorbedingung, carte: cible.txt, monat_der_karte: monatDerKarte(cible), selbst_gelegt: false, toasts: toast } };
-      return { statut: "FAIL", lu: { vorbedingung, carte: attendu.carte ? attendu.carte.txt : null, selbst_gelegt: false, toasts: toast },
-        grund: `le bloc « 🚫 Belegverlust erfasst » ne disparait pas de la carte en ${attendu.dauer_s} s${toast ? ` ; toasts : ${toast}` : ""}` };
+    const z = await verlustZuruecknehmenTun(page, cible.schluessel, grundText);
+    if (!z.ok) {
+      const absage = monatsVerdikt(z.toast, `la porte « ↩ Belegverlust zurücknehmen » refuse la perte de « ${cible.name} »`);
+      if (absage && !selbstGelegt) return { ...absage, lu: { vorbedingung, carte: cible.txt, toasts: z.toast } };
+      return { statut: "FAIL", lu: { vorbedingung, carte: z.carte ? z.carte.txt : cible.txt, selbst_gelegt: selbstGelegt, toasts: z.toast },
+        grund: `${z.grund}${selbstGelegt ? restHinweis(cible) : ""}` };
     }
-    if (!attendu.carte.hatErinnern)
-      return { statut: "FAIL", lu: { vorbedingung, carte: attendu.carte.txt },
+    if (!z.carte.hatErinnern)
+      return { statut: "FAIL", lu: { vorbedingung, carte: z.carte.txt },
         grund: "la perte est bien reprise mais le bouton « 🔔 Erinnern » ne revient pas : la chasse au justificatif ne repart pas a l ecran" };
 
     return { statut: "PASS", lu: {
-      vorbedingung,
-      mitarbeiter: cible.name, baustelle: cible.gruppe,
+      vorbedingung, kette: ketteMarke(kette),
+      mitarbeiter: cible.name, mission: cible.gruppe,
       bloc_verlust_vorher: blocVorher.txt,
-      bloc_verlust_nachher: "absent de la carte (present AVANT, absent APRES : preuve positive, pas une negation vraie d avance)",
-      erinnern_knopf: { vorher: erinnernVorher, nachher: attendu.carte.hatErinnern },
+      bloc_verlust_nachher: "absent de la carte (present AVANT, absent APRES)",
+      erinnern_knopf: { vorher: erinnernVorher, nachher: z.carte.hatErinnern },
       motif_pose: grundText,
-      toast: toast || null,
-      // 23.09.2026, SECOND TOUR — CE CHAMP AFFIRMAIT UNE RESTITUTION QUI N A
-      // PAS LIEU. Il disait « le compteur du mois redevient disponible pour ce
-      // Mitarbeiter ». Le fichier le dement trois fois (l en-tete §③,
-      // `QUOTEN_ABSAGE_HINWEIS`, `restMahnung`) et le code aussi :
-      // `belegverlustPruefung` (grep « const schonImMonat » dans
-      // src/modules/kraftstoff/plausibilitaet.js) ne filtre que `maId` et
-      // `monat`, jamais `zurueckgenommenAm`, et son appelant lui passe
-      // `S.belegverluste` ENTIER (grep « belegverlustPruefung({ » dans
-      // repository.js). Le PASS sortait donc avec une lecture fausse du monde,
-      // sur le seul point ou ce lauf modifie durablement un homme de la
-      // campagne. On dit ce qui a ete RELU, et on dit ce qui n est pas prouve.
       keine_loeschung: "le magasin marque l entree zurueckgenommenAm / stornoGrund, il ne l efface pas : l entree reste au Verlauf",
-      quota_nicht_zurueck: "CE QUI N EST PAS RENDU, et que la fiche promet pourtant : le droit du mois. "
-        + "`belegverlustPruefung` (grep « const schonImMonat » dans src/modules/kraftstoff/plausibilitaet.js) compte toutes "
-        + "les entrees du mois de cet homme sans filtrer `zurueckgenommenAm`, et `belegverlustErfassen` (grep "
-        + "« async belegverlustErfassen » dans repository.js) lui passe `S.belegverluste` entier. Le quota §4.3 de "
-        + `« ${cible.name} » pour ce mois reste donc consomme malgre la reprise. L ecran ne rend pas les entrees reprises : `
-        + "ce lot ne peut ni le prouver ni le dementir a l ecran, il ne l affirme donc dans aucun sens. "
-        + "Ce qui EST relu ici, et qui fait le PASS : le bloc « 🚫 » present avant et absent apres, et le bouton "
-        + "« 🔔 Erinnern » revenu — c est-a-dire la chasse au justificatif qui repart",
-      karte: attendu.carte.txt, dauer_s: attendu.dauer_s,
+      quota: "rendu par la reprise depuis 47ea1501 (`belegverlustPruefung` ignore `zurueckgenommenAm`) — non relu a l ecran, qui ne montre pas le compteur",
+      karte: z.carte.txt, dauer_s: z.dauer_s,
     } };
   },
 
@@ -3039,7 +2831,7 @@ export const GESTE = {
         grund: `le bouton « ↩ Zurücknehmen » est introuvable ou ferme (${envoi.grund})` };
 
     const attendu = await warteAufKarte(page, "beleg", cible.schluessel,
-      (c) => !c.bloecke.some((b) => b.zeichen === "✗"), { sekunden: 180 });
+      (c) => !c.bloecke.some((b) => b.zeichen === "✗"), { sekunden: 240 });
     const toast = await toastsWort(page);
     if (!attendu.ok) {
       const absage = monatsVerdikt(toast, `la porte « ↩ Buchung zurücknehmen » refuse la dette de « ${cible.name} »`);
@@ -3129,9 +2921,10 @@ async function ablehnenTunIntern(page, schluessel, grundText, { name = null } = 
   const boite = await frageBestaetigen(page, { text: grundText, erwarte: name ? [name] : [] });
   if (!boite.ok) return { ok: false, grund: `la question « Anfrage ablehnen? » : ${boite.grund}`, boite: boite.boite };
   const attendu = await warteAufKarte(page, "anfrage", schluessel,
-    (c) => c.pastille === "rot" && String(c.ablehnungsgrund || "").includes(grundText), { sekunden: 180 });
+    (c) => c.pastille === "rot" && String(c.ablehnungsgrund || "").includes(grundText), { sekunden: 240 });
   if (!attendu.ok) return { ok: false, carte: attendu.carte, dauer_s: attendu.dauer_s, boite: boite.boite,
     grund: `la carte ne relit pas son refus avec le motif « ${grundText} » dans .kf-abl en ${attendu.dauer_s} s (pastille lue : « ${attendu.carte ? attendu.carte.pastille : "carte absente"} », motif lu : « ${attendu.carte ? attendu.carte.ablehnungsgrund : "-"} »)` };
+  torMerken(attendu.carte);   // `ablehnen` appelle `monatsTor`
   return { ok: true, carte: attendu.carte, dauer_s: attendu.dauer_s, boite: boite.boite };
 }
 
@@ -3154,8 +2947,9 @@ async function korrigierenTunIntern(page, schluessel, betragNeu, grundText) {
   const attendu = await warteAufKarte(page, "anfrage", schluessel,
     (c) => c.pastille === "gruen" && !c.formOffen
       && c.freigegeben != null && Math.abs(c.freigegeben - betragNeu) < 0.005
-      && c.historie.some((h) => h.includes(grundText)), { sekunden: 180 });
+      && c.historie.some((h) => h.includes(grundText)), { sekunden: 240 });
   if (!attendu.ok) return { ok: false, carte: attendu.carte, dauer_s: attendu.dauer_s,
     grund: `la carte ne relit pas « Freigegeben ${eur(betragNeu)} » avec sa ligne « ↩ Korrigieren … ${grundText} » en ${attendu.dauer_s} s (montant lu : ${attendu.carte && attendu.carte.freigegeben != null ? eur(attendu.carte.freigegeben) : "aucun"})` };
+  torMerken(attendu.carte);   // `freigabeKorrigieren` appelle `monatsTor`
   return { ok: true, carte: attendu.carte, dauer_s: attendu.dauer_s };
 }

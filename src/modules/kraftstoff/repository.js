@@ -2422,7 +2422,12 @@ const _kraftstoffRepositoryRoh = {
     return neu;
   },
 
-  /** @rueckweg anfrageWiederOeffnen — une demande acceptée se rouvre (la décision n'est pas terminale). */
+  /** @rueckweg freigabeKorrigieren — une Freigabe se CORRIGE (montant, motif Pflicht, ligne de
+   *  `revisionen[]`), elle ne se reprend pas : `anfrageWiederOeffnen` refuse tout statut autre
+   *  que « abgelehnt » (« Nur eine abgelehnte Anfrage wird wieder geöffnet ») — l'argent est parti.
+   *  23.09.2026 : cette ligne nommait `anfrageWiederOeffnen` et disait « une demande acceptée se
+   *  rouvre » ; le contrôle ⑪ du Gate Sweep ne vérifie que l'EXISTENCE de la sœur, il la tenait
+   *  donc pour vraie. */
   async annehmen(args) {
     // S71 — le droit se demande AVANT le RPC : en mode 'tables' l'écriture
     // serveur partait la première, et un magasin KV qui refuse après coup

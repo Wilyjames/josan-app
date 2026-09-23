@@ -858,6 +858,304 @@ function freierTag(zeilen, ab, tage = 20) {
   return null;
 }
 
+// ============================================================
+//  23.09.2026 · LES SEMENCES KRAFTSTOFF : TROIS MARQUES, UNE ANCRE, UN SEMOIR.
+//
+//  Le Leitstand (be/kraftstoff-1.mjs) ne decide que des Anfragen qu un
+//  Mitarbeiter a deposees sous une marque de CHAINE, et chaque consommateur
+//  ne lit que la sienne (jamais « la premiere carte », jamais une carte de la
+//  campagne) :
+//    « BE-KS1-B »  la demande que CETTE ancre prouve. Aucun geste du Leitstand
+//                  ne la touche : elle reste « eingereicht ».
+//    « BE-KS1-A »  la chaine « accepter » : annehmen, freigabe-korrigieren
+//                  (0 → 1 → 0 €), le Tankbeleg (ancre suivante, sur CETTE
+//                  marque), tankbeleg-pruefen, pruefung-wieder-oeffnen, erinnern.
+//    « BE-KS1-R »  la chaine « refuser puis rouvrir », qui se rend l objet a
+//                  tour de role (eingereicht, abgelehnt, eingereicht).
+//  B se depose ici. A et R se deposent par le semoir `SAAT["kraftstoff-saat"]`
+//  (fin de fichier) : pourquoi pas dans l ancre, voir son en-tete.
+//
+//  TOUTES PAR « 📦 Material abholen », A ZERO KILOMETRE. Depart, arrivee et
+//  detour sont le point de depart du Mitarbeiter : `schaetzeRoute` rend 0 km,
+//  `betragVorschlag` 0,00 €, et le Leitstand libere 0 € (la garde de
+//  `annehmen` admet `betrag >= 0`, n°108). Aucun euro ne bouge ; aucune
+//  Baustelle de la campagne n est rattachee (`belegAutoZuordnen` rend null
+//  sans Schicht) ; le mois de l Anfrage est celui de l horloge de la page
+//  (`monatDerAnfrage` retombe sur `createdAt`), celui que le Vorspiel du
+//  conducteur rouvre en tete de tour. Une Besonderheit porte sa marque dans
+//  `.kf-item-g`, rendu des DEUX cotes (« Meine Anfragen » et la carte de
+//  transaction du volet Belege) : elle se relit d un tour a l autre, sans
+//  souvenir de processus.
+// ============================================================
+const KS_ANKER = "mitarbeiter-kraftstoff-anfrage";
+/** La marque d une chaine : « BE2609 mitarbeiter-kraftstoff-anfrage · BE-KS1-A ». */
+const KS_MARKE = (kette) => `${MARQUE(KS_ANKER)} · BE-KS1-${kette}`;
+/** Les chaines que le semoir depose. Une quatrieme, « V » (une transaktion qui
+ *  ne recoit JAMAIS de Tankbeleg, pour la paire Belegverlust), se declare ici
+ *  d un mot : be/kraftstoff-1.mjs la prefere des qu elle existe. */
+const SAAT_KETTEN = ["A", "R", "V"];   // 23.09 : « V » declaree, la paire Belegverlust la prefere
+
+/** Le Vorschlag du recapitulatif (`.kf-vorschlag .kf-vv`) : un nombre, ou
+ *  null tant que la route n est pas calculee (et pour toujours hors ligne). */
+const vorschlagLesen = (page) => page.evaluate(() => {
+  const el = document.querySelector(".kfs-body .kf-vorschlag .kf-vv");
+  if (!el) return { da: false, wert: null, text: null };
+  const t = String(el.innerText || "").replace(/\s+/g, " ").trim();
+  const m = t.replace(/[−–]/g, "-").match(/(-?\d[\d.]*,\d{2})/);
+  const wert = m ? Number(m[1].replace(/\./g, "").replace(",", ".")) : null;
+  return { da: true, wert: Number.isFinite(wert) ? wert : null, text: t };
+});
+
+/** Le brouillon du stepper (S50) vit dans localStorage : on le releve avant
+ *  le premier depot, on l ote avant CHAQUE depot (le stepper repart sinon a
+ *  l etape deja atteinte), et l appelant le REPOSE dans son `finally`. */
+const entwurfLesen = (page, k) => page.evaluate((k) => { try { return localStorage.getItem(k); } catch { return null; } }, k).catch(() => null);
+const entwurfOeter = (page, k) => page.evaluate((k) => { try { localStorage.removeItem(k); } catch { /* indisponible */ } }, k).catch(() => {});
+const entwurfSetzen = (page, k, v) => page.evaluate(({ k, v }) => {
+  try { localStorage.setItem(k, v); return localStorage.getItem(k) === v; } catch { return false; }
+}, { k, v }).catch(() => false);
+
+/** UN depot par le stepper, sous `marque`, relu SANS recharger.
+ *
+ *  Rend { ok:true, neue, weg, recap, marqueAuRecap, porte } ou
+ *  { ok:false, statut, lu, grund }. Le rechargement de preuve est fait UNE
+ *  fois par l appelant, apres tous ses depots (`ksNachNeuladen`) : deux
+ *  depots ne font pas deux rechargements. */
+async function ksAnfrageStellen(page, o, { marque, startAdresse, entwurfCle }) {
+  if (entwurfCle) await entwurfOeter(page, entwurfCle);
+  const liste = await kraftstoffBereich(page, o, 0);
+  if (!liste.ok) return { ok: false, statut: "BLOCKED", lu: liste.schirm || null, grund: liste.grund };
+  await bis(page, listeGeladen, 45);
+  const avant = await kfKarten(page);
+  const zuNeu = await kraftstoffBereich(page, o, 1);
+  if (!zuNeu.ok) return { ok: false, statut: "BLOCKED", grund: zuNeu.grund };
+
+  // ① « 📦 Material abholen », jamais une Schicht : voir l en-tete des semences.
+  const weg = {};
+  const opt = await bis(page, () => {
+    const b = [...document.querySelectorAll(".kfs-opts .kfs-opt")].find((x) => String(x.innerText || "").includes("📦"));
+    if (!b || b.disabled) return null;
+    b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
+    return { ok: true };
+  }, 20);
+  if (!opt || !opt.ok) return { ok: false, statut: "BLOCKED", grund: "l etape ① n offre pas la tuile « 📦 Material abholen » (.kfs-opts .kfs-opt) en 20 s" };
+  await warten(400);
+  const grund = `Material abholen · ${marque}`;
+  const grundPose = await page.evaluate((txt) => {
+    const ta = document.querySelector(".kfs-body textarea.ta");
+    if (!ta) return false;
+    const setter = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, "value").set;
+    ta.focus(); setter.call(ta, txt);
+    ta.dispatchEvent(new Event("input", { bubbles: true }));
+    ta.dispatchEvent(new Event("change", { bubbles: true }));
+    return true;
+  }, grund);
+  if (!grundPose) return { ok: false, statut: "FAIL", grund: "le motif de la Besonderheit (Pflicht) n a pas de champ a l etape ①" };
+  weg.etape1 = { art: "Besonderheit", grund };
+  await warten(300);
+  const w1 = await kfsWeiter(page, 1);
+  if (!w1.ok) return { ok: false, statut: "FAIL", lu: { weg, w1 }, grund: `l etape ① ne se ferme pas : ${w1.errbox || "le stepper n avance pas et l ecran ne dit rien"}` };
+
+  // ② Depart = arrivee : zero kilometre, deux adresses exactes du sol.
+  await kfsFeld(page, 0, startAdresse);
+  await kfsFeld(page, 1, startAdresse);
+  await warten(500);
+  const w2 = await kfsWeiter(page, 2);
+  if (!w2.ok) return { ok: false, statut: "FAIL", lu: { weg, start: startAdresse, w2 }, grund: `l etape ② Start/Ziel est refusee : ${w2.errbox || "le stepper n avance pas"}` };
+  weg.etape2 = { start: startAdresse, ziel: startAdresse };
+
+  // ③ Un detour AU MEME POINT : il porte la marque une seconde fois
+  //    (`.kf-pt.umweg em`) et `umwegMehrKm` le compte 0 km.
+  const ajout = await page.evaluate(() => {
+    const b = [...document.querySelectorAll(".kfs-body button.btn-ghost.sm")].find((x) => String(x.innerText || "").includes("+"));
+    if (!b || b.disabled) return false;
+    b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return true;
+  });
+  if (ajout) {
+    await warten(400);
+    const posee = await page.evaluate(({ adr, grund }) => {
+      const u = document.querySelector(".kfs-umweg");
+      if (!u) return false;
+      const champs = [...u.querySelectorAll("input.inp")];
+      if (champs.length < 2) return false;
+      const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set;
+      const pose = (el, v) => { el.focus(); setter.call(el, v); el.dispatchEvent(new Event("input", { bubbles: true })); el.dispatchEvent(new Event("change", { bubbles: true })); el.blur(); };
+      pose(champs[0], adr); pose(champs[1], grund);
+      return true;
+    }, { adr: startAdresse, grund: marque });
+    if (!posee) return { ok: false, statut: "FAIL", lu: { weg }, grund: "le detour a ete ajoute mais ses deux champs (adresse, motif) sont introuvables a l etape ③" };
+    weg.etape3 = { umweg: startAdresse, grund: marque };
+    await warten(600);
+  } else {
+    weg.etape3 = { grund: "le bouton « + Umweg hinzufügen » est absent : la marque ne vit que dans la Besonderheit (.kf-item-g)" };
+  }
+  const w3 = await kfsWeiter(page, 3);
+  if (!w3.ok) return { ok: false, statut: "FAIL", lu: { weg, w3 }, grund: `l etape ③ Umwege est refusee : ${w3.errbox || "le stepper n avance pas"}` };
+
+  // ④ Fahrzeug : l etoile d office, sinon la premiere ligne non bloquee.
+  const fz0 = await page.evaluate(() => {
+    const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+    const on = document.querySelector(".kfs-body .kfs-schicht.on");
+    const sperre = document.querySelector(".kfs-body .okrow.warte");
+    return { gewaehlt: on ? n(on.innerText).slice(0, 120) : null,
+      sperre: sperre ? n(sperre.innerText).slice(0, 160) : null,
+      angeboten: [...document.querySelectorAll(".kfs-body .kfs-schicht")].map((b, i) => ({ i, texte: n(b.innerText).slice(0, 100), aus: !!b.disabled })) };
+  });
+  if (fz0.sperre) return { ok: false, statut: "BLOCKED", lu: { weg, fz0 }, grund: `l etape ④ refuse le vehicule (TÜV) : ${fz0.sperre}` };
+  let fz = fz0;
+  if (!fz.gewaehlt) {
+    const libre = fz0.angeboten.find((x) => !x.aus && !x.texte.includes("⛔"));
+    if (libre) {
+      await page.evaluate((i) => {
+        const b = [...document.querySelectorAll(".kfs-body .kfs-schicht")][i];
+        if (b && !b.disabled) { b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); }
+      }, libre.i);
+      await warten(600);
+      fz = await page.evaluate(() => {
+        const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+        const on = document.querySelector(".kfs-body .kfs-schicht.on");
+        return { gewaehlt: on ? n(on.innerText).slice(0, 120) : null };
+      });
+    }
+  }
+  weg.etape4 = { fahrzeug: fz.gewaehlt || "(aucun vehicule choisi : le type seul suffit, la porte l accepte)" };
+  const w4 = await kfsWeiter(page, 4);
+  if (!w4.ok) return { ok: false, statut: "FAIL", lu: { weg, w4 }, grund: `l etape ④ Fahrzeug est refusee : ${w4.errbox || "le stepper n avance pas"}` };
+
+  // ⑤ Recapitulatif : il relit ce qu on a pose, AVANT l envoi.
+  const recap = await bis(page, () => {
+    const r = document.querySelector(".kfs-recap");
+    if (!r) return null;
+    return { ok: true, texte: String(r.innerText || "").replace(/\s+/g, " ").trim().slice(0, 500) };
+  }, 20);
+  if (!recap || !recap.ok) return { ok: false, statut: "FAIL", lu: { weg }, grund: "l etape ⑤ ne rend aucun recapitulatif (.kfs-recap)" };
+  const marqueAuRecap = recap.texte.includes(marque);
+
+  // LE VORSCHLAG DOIT ETRE NUL. Il se calcule apres l entree dans l etape
+  // (`schaetzeRoute`, en ligne) : on l attend 60 s. « — » ensuite veut dire
+  // « aucune route calculee » (hors ligne) : le Leitstand liberera 0 € quand
+  // meme. Un montant NON NUL arrete tout AVANT l envoi : la semence ne
+  // partirait pas a 0 €, et de l argent bougerait.
+  let vs = null;
+  const vsFin = Date.now() + 60000;
+  for (;;) {
+    vs = await vorschlagLesen(page).catch(() => null);
+    if ((vs && vs.wert != null) || Date.now() > vsFin) break;
+    await warten(1000);
+  }
+  weg.vorschlag = vs;
+  if (vs && vs.wert != null && Math.abs(vs.wert) >= 0.005)
+    return { ok: false, statut: "BLOCKED", lu: { weg, recap: recap.texte },
+      grund: `le recapitulatif annonce un Vorschlag de « ${vs.text} » alors que depart, arrivee et detour sont la meme adresse (« ${startAdresse} ») : la semence ne partirait pas a 0 €. Rien n a ete envoye` };
+
+  // LA REPONSE DE LA PORTE SE GUETTE AVANT LE CLIC (voir l ancre du 23.09,
+  // tour 3) : un refus du magasin ne vit que dans un toast `err`, le oui
+  // remonte « Meine Anfragen ». Chaque sonde est bornee a `.kf-bereich`.
+  await toastsHorchen(page);
+  await toastsHolen(page);
+  const envoye = await page.evaluate(() => {
+    const b = document.querySelector(".kfs-body .btn-prim");
+    if (!b || b.disabled) return false;
+    b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return true;
+  });
+  if (!envoye) return { ok: false, statut: "FAIL", lu: { weg, recap: recap.texte }, grund: "le bouton « ⛽ Anfrage senden » (.kfs-body .btn-prim) est absent ou desactive a l etape ⑤" };
+
+  const t0 = Date.now();
+  const toasts = [];
+  let porte = null, ecran = null;
+  for (;;) {
+    toasts.push(...(await toastsHolen(page).catch(() => [])));
+    const err = toasts.find((t) => t.typ === "err");
+    if (err) { porte = { refus: err.text, quelle: "toast data-typ=err" }; break; }
+    ecran = await page.evaluate(() => {
+      const e = document.querySelector(".kf-bereich .errbox");
+      const b = document.querySelector(".kfs-body .btn-prim");
+      const dots = [...document.querySelectorAll(".kfs-dot")];
+      const i = dots.findIndex((d) => d.classList.contains("on"));
+      return {
+        errbox: e ? String(e.innerText || "").replace(/\s+/g, " ").trim() : null,
+        stepper: !!document.querySelector(".kfs-body"),
+        stufe: i < 0 ? null : i + 1,
+        liste: !!document.querySelector(".kf-bereich .kf-liste"),
+        knopf_aus: b ? !!b.disabled : null,
+      };
+    }).catch(() => null);
+    if (ecran && ecran.errbox) { porte = { refus: ecran.errbox, quelle: "errbox" }; break; }
+    if (ecran && ecran.liste && !ecran.stepper) { porte = { ja: true }; break; }
+    if (ecran && ecran.stepper && ecran.stufe != null && ecran.stufe < 5) {
+      porte = { refus: `l ecran est revenu a l etape ${ecran.stufe} sans toast ni .errbox (renvoi muet de \`senden\`)`, quelle: "stepper" };
+      break;
+    }
+    if (Date.now() - t0 > ANTWORT_S * 1000) break;
+    await warten(700);
+  }
+  const antwortS = Math.round((Date.now() - t0) / 1000);
+  const toastsLu = toasts.map((t) => `${t.typ}: ${t.text}`);
+  if (!porte) {
+    return { ok: false, statut: "FAIL", lu: { weg, toasts: toastsLu, ecran, attente_s: antwortS },
+      grund: `la porte n a pas repondu ${ANTWORT_S} s apres « ⛽ Anfrage senden » : aucun toast d erreur, aucun .errbox, et « Meine Anfragen » n est pas revenue (etape ${(ecran && ecran.stufe) || "?"})` };
+  }
+  if (porte.refus) {
+    const qui = porte.quelle === "errbox" ? "l ecran (.errbox)" : porte.quelle === "stepper" ? "l ecran (stepper)" : "le magasin (toast data-typ=err)";
+    return { ok: false, statut: "FAIL", lu: { weg, refus: porte.refus, quelle: porte.quelle, toasts: toastsLu, attente_s: antwortS },
+      grund: `l envoi de la semence « ${marque} » est refuse par ${qui} apres ${antwortS} s : « ${porte.refus} »` };
+  }
+
+  // La relecture SANS recharger, par element et jusqu a 240 s.
+  let karten = [], neue = null;
+  const fin = Date.now() + ANTWORT_S * 1000;
+  for (;;) {
+    karten = await kfKarten(page);
+    neue = marqueAuRecap
+      ? karten.find((k) => karteTraegt(k, marque)) || null
+      : (karten.length > avant.length ? karten[0] : null);
+    if (neue || Date.now() > fin) break;
+    await warten(1500);
+  }
+  if (!neue) {
+    return { ok: false, statut: "FAIL", lu: { weg, toasts: toastsLu, antwort_s: antwortS, karten_vorher: avant.length, karten_nachher: karten.length },
+      grund: `la porte a repondu oui (« Meine Anfragen » est revenue apres ${antwortS} s) mais aucune carte ne porte « ${marque} » (ni en .kf-pt.umweg em, ni en .kf-item-g) apres ${ANTWORT_S} s supplementaires` };
+  }
+  if (!neue.eingereicht) {
+    return { ok: false, statut: "FAIL", lu: { weg, karte: neue.texte },
+      grund: "la carte parait mais sa pastille n est pas orange (kf-chip.orange = eingereicht) : le statut pose n est pas celui que la porte promet" };
+  }
+  return { ok: true, neue, weg, recap: recap.texte, marqueAuRecap, porte: { antwort_s: antwortS, toasts: toastsLu } };
+}
+
+/** LE rechargement de preuve, une fois, apres tous les depots : la file videe
+ *  d abord (on ne recharge jamais par-dessus une ecriture en vol), puis
+ *  chaque marque doit se relire APRES lui, sinon React l affichait sans que
+ *  le serveur l ait gardee. */
+async function ksNachNeuladen(page, o, marken) {
+  const schreibungen = await schreibungenAbwarten(page, ANTWORT_S);
+  if (!schreibungen.ok) {
+    return { ok: false, statut: "BLOCKED", schreibungen,
+      grund: `la page a encore ${schreibungen.inFlight} ecriture(s) en vol apres ${ANTWORT_S} s (\`window.__josanInFlight\`) : la preuve apres rechargement couperait l ecriture. Rien n a ete recharge ; rejouer une fois la file videe (les marques font RELIRE, pas redeposer)` };
+  }
+  try { await page.reload({ waitUntil: "networkidle2" }); } catch { /* la relecture suivante tranche */ }
+  await tabbarDa(page, 60);
+  const retour = await kraftstoffBereich(page, o, 0);
+  if (!retour.ok) return { ok: false, statut: "BLOCKED", schreibungen, grund: `« Meine Anfragen » n a pas pu etre rouverte apres le rechargement : ${retour.grund}` };
+  await bis(page, listeGeladen, 60);
+  let gefunden = {};
+  const fin = Date.now() + ANTWORT_S * 1000;
+  for (;;) {
+    const apres = await kfKarten(page);
+    gefunden = Object.fromEntries(marken.map((m) => [m, apres.find((k) => karteTraegt(k, m)) || null]));
+    if (marken.every((m) => gefunden[m]) || Date.now() > fin) break;
+    await warten(1500);
+  }
+  const fehlen = marken.filter((m) => !gefunden[m]);
+  if (fehlen.length) {
+    return { ok: false, statut: "FAIL", schreibungen,
+      gefunden: Object.fromEntries(Object.entries(gefunden).map(([m, k]) => [m, k ? k.texte : null])),
+      grund: `apres le rechargement (${ANTWORT_S} s accordees), aucune carte ne porte ${fehlen.map((m) => `« ${m} »`).join(", ")} : le serveur n a pas garde ce que l ecran affichait avant lui` };
+  }
+  return { ok: true, schreibungen, gefunden };
+}
+
+
 export const GESTE = {
   // ============================================================
   //  S13 · Plan › Wecker laden (.ics) & Browser-Erinnerung
@@ -1648,46 +1946,39 @@ export const GESTE = {
   //  status:"eingereicht" ; la carte parait dans « Meine Anfragen » avec sa
   //  pastille orange.
   //
-  //  DEUX CHOSES SE JOUENT ICI ET NULLE PART AILLEURS.
-  //  1) L UMWEG porte la MARQUE de la recette. C est le seul champ que le
-  //     Mitarbeiter ecrit librement et que la carte relit ensuite (`.kf-pt`
-  //     avec son « — motif ») : il sert a la fois de preuve de l etape ③ et
-  //     d ancre d idempotence, pour qu un second lauf ne fabrique pas une
-  //     seconde Anfrage.
-  //  2) SI AUCUNE SCHICHT CONFIRMEE n est offerte a l etape ①, on ne
-  //     confirme RIEN a sa place : on prend la porte que la fiche nomme
-  //     elle-meme, « 📦 Material abholen » (Besonderheit), et on le dit.
+  //  23.09.2026 · CE GESTE DEPOSE UNE SEULE ANFRAGE, « BE-KS1-B », ET PLUS
+  //  AUCUNE SEMENCE DU LEITSTAND. La fiche decrit UNE demande ; elle se prouve
+  //  ici par la porte « 📦 Material abholen » que la fiche nomme, a zero
+  //  kilometre (voir l en-tete des semences, plus haut). Les semences A et R
+  //  que le Leitstand consomme vivent dans le semoir `SAAT["kraftstoff-saat"]`
+  //  (fin de fichier), pour deux raisons :
+  //   · `--nur-offen` ne rejoue jamais une ancre PASS : une semence logee ici
+  //     ne serait plus jamais reposee une fois ce geste vert, et le Leitstand
+  //     la consomme (A est acceptee pour toujours) ;
+  //   · le verdict de CETTE fiche ne doit pas parler au nom d un autre profil :
+  //     un depot de semence qui echoue n est pas un defaut de « Neue
+  //     Anfrage ».
+  //  La marque vit dans la Besonderheit (`.kf-item-g`) ET dans le detour
+  //  (`.kf-pt.umweg em`) : elle sert de preuve et d ancre d idempotence, un
+  //  second lauf RELIT la demande au lieu d en fabriquer une autre.
   //  Les adresses sont VERIFIEES EN LIGNE par la porte (Nominatim/Photon) :
-  //  on n en invente aucune, on reprend le point de depart du Mitarbeiter et
-  //  l adresse d une Baustelle du monde.
+  //  on n en invente aucune, on reprend le point de depart du Mitarbeiter.
   // ============================================================
   "mitarbeiter-kraftstoff-anfrage": async (page, o, g) => {
-    const anker = "mitarbeiter-kraftstoff-anfrage";
-    // LA SEMENCE DU LOT KRAFTSTOFF (17.09). Le Leitstand (kraftstoff-1.mjs)
-    // ne decide, ne refuse, ne rouvre et ne corrige QUE des Anfragen dont un
-    // texte visible porte « BE-KS1 » : le profil kraftstoff ne peut pas en
-    // deposer lui-meme (KraftstoffAnfrage.jsx), seul un Mitarbeiter le
-    // peut. Ce motif est ecrit dans la Besonderheit et dans chaque detour,
-    // et LeitstandAnfragen.jsx les rend tous deux (l.228, l.235) : la marque
-    // de cette recette porte donc aussi le mot du lot Kraftstoff, et les
-    // vingt ancres du Leitstand se jouent sur cet objet-la, jamais sur un
-    // dossier de la campagne.
-    const marque = `${MARQUE(anker)} · BE-KS1`;
+    const anker = KS_ANKER;
+    const marque = KS_MARKE("B");
 
-    // D abord la liste : la marque y est-elle deja ?
+    // D abord la liste POSEE : la marque y est-elle deja ?
     const liste = await kraftstoffBereich(page, o, 0);
     if (!liste.ok) return { statut: "BLOCKED", lu: liste.schirm || null, grund: liste.grund };
-    // La liste POSEE, pas le solde : `.kf-saldo` est rendu des le montage,
-    // pendant que `.kf-laden` dit encore « Wird geladen … » (MeineAnfragen.jsx).
-    // Lue a ce moment-la, la liste est vide, la marque d un tour precedent
-    // n y est pas, et la recette deposerait une seconde Anfrage.
     await bis(page, listeGeladen, 45);
     const avant = await kfKarten(page);
     const deja = avant.find((k) => karteTraegt(k, marque));
     if (deja) {
       return { statut: "PASS", lu: {
-        wiedergelesen: true, karte: deja.texte, eingereicht: deja.eingereicht,
-        hinweis: "l Anfrage portant la marque de cette recette etait deja au dossier : un lauf precedent l a deposee, celui-ci la relit sans en fabriquer une seconde (clientRequestId ne dedoublonne qu un MEME brouillon)",
+        wiedergelesen: true, marque, karte: deja.texte, eingereicht: deja.eingereicht,
+        besonderheit: deja.besonderheit, umwege: deja.umwegGruende,
+        hinweis: "l Anfrage portant la marque de cette ancre etait deja au dossier : un lauf precedent l a deposee, celui-ci la relit sans en fabriquer une seconde (clientRequestId ne dedoublonne qu un MEME brouillon)",
         anker,
       } };
     }
@@ -1700,345 +1991,40 @@ export const GESTE = {
         grund: `le sol ne donne aucun point de depart pour « ${mNom} » : l etape ② exige une adresse exacte (rue + numero + PLZ + ville) et la recette n en invente pas` };
     }
 
-    // ------------------------------------------------------------
-    //  LE BROUILLON N EST PAS A NOUS : ON LE PHOTOGRAPHIE AVANT DE L OTER.
-    //  Le stepper lit son brouillon (localStorage, S50) AU MONTAGE et repart a
-    //  l etape deja atteinte (`ersteOffeneStufe`), jamais a l etape ① que cette
-    //  recette attend : il faut donc que la cle soit vide au moment du montage.
-    //  Mais la fiche fait de ce brouillon un BORD a part entiere — « fermer
-    //  l app et revenir reprend exactement ou on en etait », et c est la meme
-    //  cle qui porte le `clientRequestId` qui empeche un double depot. L effacer
-    //  sans retour detruisait un etat TROUVE, et le geste ne le disait pas.
-    //  On le releve, on l ote, et on le REPOSE dans un `finally` qui couvre
-    //  tous les chemins de sortie du geste — y compris les FAIL et les levees.
-    //  Ce que le `finally` ne peut pas couvrir (une page morte) est dit tel
-    //  quel dans le rapport : `entwurf.wiederhergestellt` vaut alors false.
-    //  De toute facon, jouer le stepper REECRIT cette cle : il n y a pas de
-    //  chemin ou le brouillon d origine survivrait sans cette remise en place.
-    // ------------------------------------------------------------
+    // LE BROUILLON N EST PAS A NOUS : releve avant, repose dans le `finally`
+    // quel que soit le chemin de sortie (S50 : « fermer l app et revenir
+    // reprend exactement ou on en etait »).
     const entwurfCle = ma ? "v2:kraftstoff:entwurf:" + ma.id : null;
-    const entwurfAlt = entwurfCle
-      ? await page.evaluate((k) => { try { return localStorage.getItem(k); } catch { return null; } }, entwurfCle).catch(() => null)
-      : null;
+    const entwurfAlt = entwurfCle ? await entwurfLesen(page, entwurfCle) : null;
     const entwurf = { schluessel: entwurfCle, gefunden: entwurfAlt != null, wiederhergestellt: null };
-    if (entwurfCle) await page.evaluate((k) => { try { localStorage.removeItem(k); } catch { /* indisponible */ } }, entwurfCle).catch(() => {});
 
     let ergebnis;
     try {
-      ergebnis = await (async () => {
-    const zuNeu = await kraftstoffBereich(page, o, 1);
-    if (!zuNeu.ok) return { statut: "BLOCKED", grund: zuNeu.grund };
-
-    // ------------------------------------------------------------
-    //  LA LISTE DES SCHICHTEN SE LIT UNE FOIS POSEE, PAS PENDANT SON CHARGEMENT.
-    //  `useMeineSchichten` (kraftstoff/hooks.js) parcourt TOUTES les semaines
-    //  du plan avant de rendre ; pendant ce temps KraftstoffAnfrage.jsx l.457
-    //  monte un `.kfs-list .hint` (« Schichten werden geladen … »). L ancienne
-    //  attente se contentait de N IMPORTE QUEL `.hint` dans la liste : elle
-    //  rendait vrai sur celui du chargement, lisait zero carte, et prenait la
-    //  porte « 📦 Material abholen » en disant « aucune Schicht confirmee
-    //  n etait offerte » — alors que la liste n avait pas encore parle.
-    //  Le temoin de la liste VIDE est structurel (l.458-464) : ce hint-la
-    //  porte un `.fns` enfant (l explication de la regle des 3 semaines), le
-    //  hint de chargement n en porte pas. Aucun mot n est lu.
-    // ------------------------------------------------------------
-    const listeLa = await bis(page, () => {
-      if (document.querySelector(".kfs-list .kfs-schicht")) return { ok: true, leer: false };
-      if (document.querySelector(".kfs-list .hint .fns")) return { ok: true, leer: true };
-      return null;
-    }, 45);
-    const schichten = await page.evaluate(() => {
-      const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-      return [...document.querySelectorAll(".kfs-list .kfs-schicht")].map((c, i) => ({
-        i, texte: n(c.innerText).slice(0, 140), unbestaetigt: n(c.innerText).includes("⛔"), aus: !!c.disabled,
-        // La date de la carte (`dateLabel(s.datum)`, lib/dates.js) : une DONNEE,
-        // mais au format de la LOCALE — « jj.mm.aa » en de/tr/pl/ro. Sous une
-        // autre langue la preference ci-dessous ne reconnait rien et la
-        // recette reprend la premiere Schicht, comme avant.
-        datum: n((c.querySelector(".kfs-sd b") || {}).textContent),
-      }));
-    });
-    // ------------------------------------------------------------
-    //  23.09.2026 (tour 3) — LA SCHICHT DU MOIS DE L HORLOGE D ABORD.
-    //  L etape ① offre « les Schichten des 3 dernieres semaines et toutes les
-    //  suivantes », sans rien marquer d un mois deja clos ; la porte
-    //  `kraftstoff.einreichen` refuse ensuite par `monatsTor(monatDerAnfrage(…))`
-    //  toute Schicht d un mois arrete — par un toast seul. Au tour 3 la recette
-    //  prenait la PREMIERE, du 24.09.26, et septembre 2026 se lisait deja clos
-    //  au staging le 17.09 (« Monat 2026-09 ist abgeschlossen », preuves BE
-    //  kraftstoff et statistiker). On prefere donc une Schicht confirmee du
-    //  mois de l horloge de la PAGE ; a defaut la premiere, comme avant — et
-    //  si la porte refuse, son mot est cite plus bas, jamais contourne.
-    // ------------------------------------------------------------
-    const uhr = await page.evaluate(() => { const d = new Date(); return { mm: String(d.getMonth() + 1).padStart(2, "0"), jj: String(d.getFullYear()).slice(-2) }; }).catch(() => null);
-    const imUhrMonat = (s) => { const m = /^\d{2}\.(\d{2})\.(\d{2})$/.exec(s.datum || ""); return !!(uhr && m && m[1] === uhr.mm && m[2] === uhr.jj); };
-    const bestaetigte = schichten.filter((s) => !s.unbestaetigt && !s.aus);
-    const bonne = bestaetigte.find(imUhrMonat) || bestaetigte[0] || null;
-
-    const weg = { etape1: null };
-    if (bonne) {
-      const ok = await page.evaluate((i) => {
-        const c = [...document.querySelectorAll(".kfs-list .kfs-schicht")][i];
-        if (!c || c.disabled) return false;
-        c.scrollIntoView({ block: "center", behavior: "instant" }); c.click(); return true;
-      }, bonne.i);
-      if (!ok) return { statut: "FAIL", lu: { schichten }, grund: "la carte de Schicht confirmee n a pas pu etre cliquee a l etape ①" };
-      weg.etape1 = { art: "Schicht", karte: bonne.texte, datum: bonne.datum,
-        im_monat_der_uhr: imUhrMonat(bonne), bestaetigte: bestaetigte.map((s) => s.datum) };
-    } else {
-      // La porte que la fiche nomme : « 📦 Material abholen » (Besonderheit).
-      const opt = await page.evaluate(() => {
-        const b = [...document.querySelectorAll(".kfs-opts .kfs-opt")].find((x) => String(x.innerText || "").includes("📦"));
-        if (!b || b.disabled) return false;
-        b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return true;
-      });
-      if (!opt) {
-        return { statut: "BLOCKED", lu: { schichten, listeLa },
-          grund: "aucune Schicht CONFIRMEE a l etape ① (Bloc 17) et aucune tuile « 📦 Material abholen » pour la remplacer : la recette ne confirme pas une Schicht a la place du Mitarbeiter" };
+      const d = await ksAnfrageStellen(page, o, { marque, startAdresse, entwurfCle });
+      if (!d.ok) {
+        ergebnis = { statut: d.statut, lu: d.lu || null, grund: d.grund };
+      } else {
+        const nach = await ksNachNeuladen(page, o, [marque]);
+        if (!nach.ok) {
+          ergebnis = { statut: nach.statut, lu: { weg: d.weg, karte: d.neue.texte, schreibungen: nach.schreibungen, gefunden: nach.gefunden || null },
+            grund: `la carte « ${marque} » se relisait AVANT le rechargement ; ${nach.grund}` };
+        } else {
+          const gardee = nach.gefunden[marque];
+          ergebnis = { statut: "PASS", lu: {
+            mitarbeiter: mNom, marque, weg: d.weg, recap: d.recap,
+            marke_im_recap: d.marqueAuRecap,
+            porte: d.porte,
+            karte: d.neue.texte, eingereicht: d.neue.eingereicht, zeile: d.neue.zeile,
+            umwege: d.neue.umwegGruende, besonderheit: d.neue.besonderheit,
+            nach_neuladen: { karte: gardee.texte, eingereicht: gardee.eingereicht, schreibungen: nach.schreibungen },
+            null_euro: "depart, arrivee et detour sont la meme adresse : Vorschlag relu au recapitulatif avant l envoi (weg.vorschlag)",
+            hinweis: "l ecran ne porte aucun numero d Anfrage : la correspondance avec le monde se fait par la marque, lue dans la Besonderheit et dans le detour",
+            anker,
+          } };
+        }
       }
-      await warten(400);
-      const grundPose = await page.evaluate((txt) => {
-        const ta = document.querySelector(".kfs-body textarea.ta");
-        if (!ta) return false;
-        const setter = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, "value").set;
-        ta.focus(); setter.call(ta, txt);
-        ta.dispatchEvent(new Event("input", { bubbles: true }));
-        ta.dispatchEvent(new Event("change", { bubbles: true }));
-        return true;
-      }, `Material abholen · ${marque}`);
-      if (!grundPose) return { statut: "FAIL", grund: "le motif de la Besonderheit (Pflicht) n a pas de champ a l etape ①" };
-      weg.etape1 = { art: "Besonderheit", grund: `Material abholen · ${marque}`,
-        warum: "aucune Schicht confirmee n etait offerte a l etape ①" };
-    }
-    await warten(300);
-    const w1 = await kfsWeiter(page, 1);
-    if (!w1.ok) return { statut: "FAIL", lu: { weg, w1 }, grund: `l etape ① ne se ferme pas : ${w1.errbox || "le stepper n avance pas et l ecran ne dit rien"}` };
-
-    // ② Start / Ziel — deux vraies adresses allemandes du sol.
-    const zielB = (DATENSATZ.baustellen || []).find((b) => b.key === ((ma && ma.zellen && ma.zellen.H && ma.zellen.H.baustelle) || "B05"))
-      || (DATENSATZ.baustellen || [])[0];
-    const zielAdresse = (zielB && zielB.adresse) || "";
-    await kfsFeld(page, 0, startAdresse);
-    await kfsFeld(page, 1, zielAdresse);
-    await warten(500);
-    const w2 = await kfsWeiter(page, 2);
-    if (!w2.ok) return { statut: "FAIL", lu: { start: startAdresse, ziel: zielAdresse, w2 }, grund: `l etape ② Start/Ziel est refusee : ${w2.errbox || "le stepper n avance pas"}` };
-    weg.etape2 = { start: startAdresse, ziel: zielAdresse };
-
-    // ③ Umwege — un detour, avec son motif marque.
-    const ajout = await page.evaluate(() => {
-      const b = [...document.querySelectorAll(".kfs-body button.btn-ghost.sm")].find((x) => String(x.innerText || "").includes("+"));
-      if (!b || b.disabled) return false;
-      b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return true;
-    });
-    if (ajout) {
-      await warten(400);
-      const posee = await page.evaluate(({ adr, grund }) => {
-        const u = document.querySelector(".kfs-umweg");
-        if (!u) return false;
-        const champs = [...u.querySelectorAll("input.inp")];
-        if (champs.length < 2) return false;
-        const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set;
-        const pose = (el, v) => { el.focus(); setter.call(el, v); el.dispatchEvent(new Event("input", { bubbles: true })); el.dispatchEvent(new Event("change", { bubbles: true })); el.blur(); };
-        pose(champs[0], adr); pose(champs[1], grund);
-        return true;
-      }, { adr: startAdresse, grund: marque });
-      if (!posee) return { statut: "FAIL", grund: "le detour a ete ajoute mais ses deux champs (adresse, motif) sont introuvables a l etape ③" };
-      weg.etape3 = { umweg: startAdresse, grund: marque };
-      await warten(600);
-    } else {
-      weg.etape3 = { grund: "le bouton « + Umweg hinzufügen » est absent : l etape ③ est passee sans detour, et l Anfrage n emportera pas la marque de la recette" };
-    }
-    const w3 = await kfsWeiter(page, 3);
-    if (!w3.ok) return { statut: "FAIL", lu: { weg, w3 }, grund: `l etape ③ Umwege est refusee : ${w3.errbox || "le stepper n avance pas"}` };
-
-    // ④ Fahrzeug — l etoile est cochee d office quand un vehicule lui est
-    // attribue ; sinon on prend la premiere ligne offerte qui n est pas
-    // bloquee (dans la maison, un homme sans voiture attitree en prend une).
-    const fz0 = await page.evaluate(() => {
-      const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-      const on = document.querySelector(".kfs-body .kfs-schicht.on");
-      const sperre = document.querySelector(".kfs-body .okrow.warte");
-      return { gewaehlt: on ? n(on.innerText).slice(0, 120) : null,
-        sperre: sperre ? n(sperre.innerText).slice(0, 160) : null,
-        angeboten: [...document.querySelectorAll(".kfs-body .kfs-schicht")].map((b, i) => ({ i, texte: n(b.innerText).slice(0, 100), aus: !!b.disabled })) };
-    });
-    if (fz0.sperre) return { statut: "BLOCKED", lu: fz0, grund: `l etape ④ refuse le vehicule (TÜV) : ${fz0.sperre}` };
-    let fz = fz0;
-    if (!fz.gewaehlt) {
-      const libre = fz0.angeboten.find((x) => !x.aus && !x.texte.includes("⛔"));
-      if (libre) {
-        await page.evaluate((i) => {
-          const b = [...document.querySelectorAll(".kfs-body .kfs-schicht")][i];
-          if (b && !b.disabled) { b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); }
-        }, libre.i);
-        await warten(600);
-        fz = await page.evaluate(() => {
-          const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-          const on = document.querySelector(".kfs-body .kfs-schicht.on");
-          return { gewaehlt: on ? n(on.innerText).slice(0, 120) : null };
-        });
-      }
-    }
-    weg.etape4 = { fahrzeug: fz.gewaehlt || "(aucun vehicule choisi : le type seul suffit, la porte l accepte)" };
-    const w4 = await kfsWeiter(page, 4);
-    if (!w4.ok) return { statut: "FAIL", lu: { weg, w4 }, grund: `l etape ④ Fahrzeug est refusee : ${w4.errbox || "le stepper n avance pas"}` };
-
-    // ⑤ Recapitulatif : il doit relire ce qu on a pose, AVANT l envoi.
-    const recap = await bis(page, () => {
-      const r = document.querySelector(".kfs-recap");
-      if (!r) return null;
-      return { ok: true, texte: String(r.innerText || "").replace(/\s+/g, " ").trim().slice(0, 500) };
-    }, 20);
-    if (!recap || !recap.ok) return { statut: "FAIL", lu: weg, grund: "l etape ⑤ ne rend aucun recapitulatif (.kfs-recap)" };
-    const marqueAuRecap = recap.texte.includes(marque);
-
-    // ------------------------------------------------------------
-    //  23.09.2026 (tour 3) — LA REPONSE DE LA PORTE SE GUETTE AVANT LE CLIC.
-    //  Lu dans KraftstoffAnfrage.jsx (`const senden = async`) : `.errbox` ne
-    //  porte que les controles LOCAUX (etapes, adresses `adressePruefen`). Le
-    //  refus du MAGASIN (`kraftstoff.einreichen` : mois clos `monatsTor`,
-    //  Schicht `torPruefen`, TÜV `tuevTor`, destinataire absent) sort par le
-    //  seul `toast(tt(err.message), "err")`, et l ecran reste sur l etape ⑤
-    //  SANS un mot. Le oui est un toast `ok` qui vit 2,6 s, puis `onFertig`
-    //  qui remonte « Meine Anfragen ». L ancienne attente ne lisait que
-    //  `.errbox`, et se closait sur N IMPORTE QUEL `.kf-item` — ceux de
-    //  MaStellungnahme, sur le meme onglet, la closaient a l instant —, puis
-    //  cherchait 60 s une carte dans une liste que l ecran n avait pas encore
-    //  rendue : sous le balayage, `einreichen` (magasin serialise, puis
-    //  cloche `dispo:kraftstoff`, puis Verlauf) met une a trois minutes, et
-    //  un refus du magasin s y lisait lui aussi « aucune carte ». Le guetteur
-    //  est donc arme AVANT le clic, chaque sonde est bornee a `.kf-bereich`,
-    //  et l attente se clot sur l ELEMENT qui repond, jusqu a 240 s.
-    // ------------------------------------------------------------
-    await toastsHorchen(page);
-    await toastsHolen(page);   // vide la boite : seuls les toasts de CE clic comptent
-
-    const envoye = await page.evaluate(() => {
-      const b = document.querySelector(".kfs-body .btn-prim");
-      if (!b || b.disabled) return false;
-      b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return true;
-    });
-    if (!envoye) return { statut: "FAIL", lu: { weg, recap: recap.texte }, grund: "le bouton « ⛽ Anfrage senden » (.kfs-body .btn-prim) est absent ou desactive a l etape ⑤" };
-
-    const t0 = Date.now();
-    const toasts = [];
-    let porte = null, ecran = null;
-    for (;;) {
-      toasts.push(...(await toastsHolen(page).catch(() => [])));
-      const err = toasts.find((t) => t.typ === "err");
-      if (err) { porte = { refus: err.text, quelle: "toast data-typ=err" }; break; }
-      ecran = await page.evaluate(() => {
-        const e = document.querySelector(".kf-bereich .errbox");
-        const b = document.querySelector(".kfs-body .btn-prim");
-        const dots = [...document.querySelectorAll(".kfs-dot")];
-        const i = dots.findIndex((d) => d.classList.contains("on"));
-        return {
-          errbox: e ? String(e.innerText || "").replace(/\s+/g, " ").trim() : null,
-          stepper: !!document.querySelector(".kfs-body"),
-          stufe: i < 0 ? null : i + 1,
-          liste: !!document.querySelector(".kf-bereich .kf-liste"),
-          knopf_aus: b ? !!b.disabled : null,
-        };
-      }).catch(() => null);
-      if (ecran && ecran.errbox) { porte = { refus: ecran.errbox, quelle: "errbox" }; break; }
-      if (ecran && ecran.liste && !ecran.stepper) { porte = { ja: true }; break; }
-      // Le renvoi MUET : une Schicht qui a perdu sa confirmation entre le
-      // choix et l envoi (`bestaetigungFehlt`) ramene le stepper a l etape ①
-      // sans toast ni `.errbox`. Le point allume le dit, pas un mot.
-      if (ecran && ecran.stepper && ecran.stufe != null && ecran.stufe < 5) {
-        porte = { refus: `l ecran est revenu a l etape ${ecran.stufe} sans toast ni .errbox (renvoi muet de \`senden\`, p. ex. \`bestaetigungFehlt\` sur la Schicht choisie)`, quelle: "stepper" };
-        break;
-      }
-      if (Date.now() - t0 > ANTWORT_S * 1000) break;
-      await warten(700);
-    }
-    const antwortS = Math.round((Date.now() - t0) / 1000);
-    const toastsLu = toasts.map((t) => `${t.typ}: ${t.text}`);
-    if (!porte) {
-      return { statut: "FAIL", lu: { weg, toasts: toastsLu, ecran, attente_s: antwortS },
-        grund: `la porte n a pas repondu ${ANTWORT_S} s apres « ⛽ Anfrage senden » : aucun toast d erreur${toastsLu.length ? ` (toasts vus : ${toastsLu.join(" | ")})` : ""}, aucun .errbox, et « Meine Anfragen » n est pas revenue (etape ${(ecran && ecran.stufe) || "?"}, bouton d envoi ${ecran && ecran.knopf_aus ? "ferme : l envoi est encore en vol" : "rouvert sans suite"})` };
-    }
-    if (porte.refus) {
-      const qui = porte.quelle === "errbox" ? "l ecran (.errbox)"
-        : porte.quelle === "stepper" ? "l ecran (stepper)" : "le magasin (toast data-typ=err)";
-      return { statut: "FAIL", lu: { weg, refus: porte.refus, quelle: porte.quelle, toasts: toastsLu, attente_s: antwortS },
-        grund: `l envoi est refuse par ${qui} apres ${antwortS} s : « ${porte.refus} »` };
-    }
-
-    // La RELECTURE SANS RECHARGER : la carte, sa pastille, dans « Meine
-    // Anfragen », par element et jusqu a 240 s. La marque se cherche la ou la
-    // carte la rend (voir `karteTraegt`), jamais dans un texte tronque.
-    let karten = [], neue = null;
-    const fin = Date.now() + ANTWORT_S * 1000;
-    for (;;) {
-      karten = await kfKarten(page);
-      neue = marqueAuRecap
-        ? karten.find((k) => karteTraegt(k, marque)) || null
-        : (karten.length > avant.length ? karten[0] : null);
-      if (neue || Date.now() > fin) break;
-      await warten(1500);
-    }
-    if (!neue) {
-      return { statut: "FAIL", lu: { weg, toasts: toastsLu, antwort_s: antwortS, karten_vorher: avant.length, karten_nachher: karten.length, karten: karten.slice(0, 3).map((k) => ({ texte: k.texte.slice(0, 200), umwege: k.umwegGruende, besonderheit: k.besonderheit })) },
-        grund: `la porte a repondu oui (la liste « Meine Anfragen » est revenue apres ${antwortS} s${toasts.some((t) => t.typ === "ok") ? ", toast ok vu" : ""}) mais aucune carte ne porte ${marqueAuRecap ? `« ${marque} » (ni en .kf-pt.umweg em, ni en .kf-item-g)` : "de plus qu avant l envoi"} apres ${ANTWORT_S} s supplementaires` };
-    }
-    if (!neue.eingereicht) {
-      return { statut: "FAIL", lu: { weg, karte: neue.texte },
-        grund: "la carte parait mais sa pastille n est pas orange (kf-chip.orange = eingereicht) : le statut pose n est pas celui que la porte promet" };
-    }
-
-    // UN SEUL RECHARGEMENT, file videe d abord : la carte doit se relire
-    // apres lui, sinon React l affichait sans que le serveur l ait gardee.
-    const schreibungen = await schreibungenAbwarten(page, ANTWORT_S);
-    if (!schreibungen.ok) {
-      return { statut: "BLOCKED", lu: { weg, karte: neue.texte, schreibungen },
-        grund: `la carte se relit a l ecran, mais la page a encore ${schreibungen.inFlight} ecriture(s) en vol apres ${ANTWORT_S} s (\`window.__josanInFlight\`) : la preuve apres rechargement couperait l ecriture. Rien n a ete recharge ; rejouer la fonction une fois la file videe (la marque la fera RELIRE, pas redeposer)` };
-    }
-    try { await page.reload({ waitUntil: "networkidle2" }); } catch { /* la relecture suivante tranche */ }
-    await tabbarDa(page, 60);
-    const retour = await kraftstoffBereich(page, o, 0);
-    if (!retour.ok) {
-      return { statut: "BLOCKED", lu: { weg, karte: neue.texte, schreibungen },
-        grund: `la carte se relisait avant le rechargement, mais « Meine Anfragen » n a pas pu etre rouverte apres lui : ${retour.grund}` };
-    }
-    await bis(page, listeGeladen, 60);
-    let apres = [], gardee = null;
-    const fin2 = Date.now() + ANTWORT_S * 1000;
-    for (;;) {
-      apres = await kfKarten(page);
-      gardee = marqueAuRecap
-        ? apres.find((k) => karteTraegt(k, marque)) || null
-        : (apres.length > avant.length ? apres[0] : null);
-      if (gardee || Date.now() > fin2) break;
-      await warten(1500);
-    }
-    if (!gardee) {
-      return { statut: "FAIL", lu: { weg, karte_avant_rechargement: neue.texte, karten_nach_neuladen: apres.length, schreibungen },
-        grund: `la carte se relisait AVANT le rechargement mais plus APRES (${ANTWORT_S} s accordees) : le serveur n a pas garde l Anfrage que l ecran avait affichee` };
-    }
-
-    return { statut: "PASS", lu: {
-      mitarbeiter: mNom, weg, recap: recap.texte,
-      marke_im_recap: marqueAuRecap,
-      porte: { antwort_s: antwortS, toasts: toastsLu },
-      karte: neue.texte, eingereicht: neue.eingereicht, zeile: neue.zeile,
-      umwege: neue.umwegGruende, besonderheit: neue.besonderheit,
-      karten_vorher: avant.length, karten_nachher: karten.length,
-      nach_neuladen: { karte: gardee.texte, eingereicht: gardee.eingereicht, schreibungen },
-      hinweis: "l ecran ne porte aucun numero d Anfrage : la correspondance avec le monde se fait par (Mitarbeiter, Baustelle, jour) et, ici, par le motif du detour",
-      anker,
-    } };
-      })();
     } finally {
-      // Le brouillon trouve retourne a sa place, quel que soit le chemin de
-      // sortie. `entwurf` est l objet que le rapport porte deja : le mettre a
-      // jour ici se voit dans TOUS les retours ci-dessus, y compris les FAIL.
-      if (entwurfCle && entwurfAlt != null) {
-        entwurf.wiederhergestellt = await page.evaluate(({ k, v }) => {
-          try { localStorage.setItem(k, v); return localStorage.getItem(k) === v; } catch { return false; }
-        }, { k: entwurfCle, v: entwurfAlt }).catch(() => false);
-      }
+      if (entwurfCle && entwurfAlt != null) entwurf.wiederhergestellt = await entwurfSetzen(page, entwurfCle, entwurfAlt);
     }
     if (ergebnis) ergebnis.lu = { ...(ergebnis.lu || {}), entwurf };
     return ergebnis;
@@ -2053,29 +2039,46 @@ export const GESTE = {
   //     qui la libere, pas le Mitarbeiter.
   //  2) « ➕ Beleg nachreichen » (n°249) ne se monte que tant que le
   //     gestionnaire n a pas tranche (a.beleg.status === "eingereicht").
-  //  La recette prend la premiere des deux qui existe, et si aucune n existe
-  //  elle rend BLOCKED en nommant exactement ce qui manque : elle ne libere
-  //  pas une Anfrage a la place du Kraftstoff.
+  //
+  //  23.09.2026 · LA CARTE EST CELLE DE LA CHAINE « BE-KS1-A », ET AUCUNE
+  //  AUTRE. La recette prenait la PREMIERE carte `belegFehlt` de la liste :
+  //  tant qu une demande de la campagne la precedait, le Beleg partait sur un
+  //  dossier VT2609, et le Leitstand n avait toujours pas de Prüfung a lui
+  //  (kraftstoff-tankbeleg-pruefen ne controle QUE la chaine A). Le
+  //  « ➕ nachreichen » aussi : il ajoutait une photo a un Beleg de campagne
+  //  en attente de controle. Les deux portes ne visent donc plus que la carte
+  //  qui porte « BE-KS1-A » (Besonderheit `.kf-item-g` ou detour
+  //  `.kf-pt.umweg em`), et la retrouvent PAR SA MARQUE apres l envoi, jamais
+  //  par son rang (la liste se retrie).
+  //  Et les sondes sont bornees a `.kf-bereich` : `kfKarten` l etait depuis le
+  //  tour 3, mais les clics visaient `document.querySelectorAll(".kf-item")[i]`
+  //  SANS portee, et les cartes de MaStellungnahme (meme onglet) decalaient
+  //  l index : le fichier partait sur la mauvaise carte.
   //
   //  LE MONTANT. Un Beleg inferieur au montant verse cree une DETTE au compte
-  //  du salarie dans le MEME geste (repository.js:508-511). La recette ne
-  //  fabrique donc pas de dette : elle depose EXACTEMENT le montant que la
-  //  carte relit comme verse, et 0 € pour un nachreichen (la fiche le dit :
-  //  « Trage 0 € ein, wenn es nur ein weiteres Foto desselben Tickets ist »).
+  //  du salarie dans le MEME geste (`belegEinreichen`, « verbuchtDifferenz:
+  //  Math.min »). La recette depose EXACTEMENT le montant que la carte relit
+  //  comme verse — 0,00 € pour la chaine A — et 0 € pour un nachreichen (la
+  //  fiche : « Trage 0 € ein, wenn es nur ein weiteres Foto desselben Tickets
+  //  ist »). La porte admet 0 (`b >= 0`, MeineAnfragen.jsx).
   // ============================================================
   "mitarbeiter-kraftstoff-beleg": async (page, o, g) => {
     const anker = "mitarbeiter-kraftstoff-beleg";
+    const markeA = KS_MARKE("A");
     const b = await kraftstoffBereich(page, o, 0);
     if (!b.ok) return { statut: "BLOCKED", lu: b.schirm || null, grund: b.grund };
-    await bis(page, () => (document.querySelector(".kf-item") || document.querySelector(".empty") ? { ok: true } : null), 30);
+    await bis(page, listeGeladen, 45);
     const karten = await kfKarten(page);
+    const unsere = karten.filter((k) => karteTraegt(k, markeA));
+    const unsereLesen = async () => (await kfKarten(page)).find((k) => karteTraegt(k, markeA)) || null;
+    // L index DANS `.kf-bereich`, relu a chaque clic : la liste se retrie.
+    const rangVon = async () => (await kfKarten(page)).findIndex((k) => karteTraegt(k, markeA));
 
-    const zuBeleg = karten.find((k) => k.belegFehlt);
+    const zuBeleg = unsere.find((k) => k.belegFehlt) || null;
     if (zuBeleg) {
-      // Le montant verse, relu sur la carte : `.kf-frei` porte le montant
-      // libere ; a defaut on prend le dernier montant de la ligne de chiffres.
+      const i0 = await rangVon();
       const betrag = await page.evaluate((i) => {
-        const c = document.querySelectorAll(".kf-item")[i];
+        const c = document.querySelectorAll(".kf-bereich .kf-item")[i];
         if (!c) return null;
         const t = String(((c.querySelector(".kf-item-z") || {}).innerText) || "").replace(/\s+/g, " ");
         const tous = t.match(/(\d[\d.]*,\d{2})\s*€/g) || [];
@@ -2084,18 +2087,18 @@ export const GESTE = {
         const brut = dernier.replace(/[^\d.,]/g, "").replace(/\./g, "").replace(",", ".");
         const n = Number(brut);
         return Number.isFinite(n) ? n : null;
-      }, zuBeleg.i);
+      }, i0);
       if (betrag == null) {
-        return { statut: "BLOCKED", lu: { karte: zuBeleg.texte },
-          grund: "la carte reclame un Tankbeleg mais ne relit aucun montant verse : deposer un montant devine creerait une dette au compte du salarie, la recette s en abstient" };
+        return { statut: "BLOCKED", lu: { karte: zuBeleg.texte, marque: markeA },
+          grund: "la carte de la chaine A reclame un Tankbeleg mais ne relit aucun montant verse : deposer un montant devine creerait une dette au compte du salarie, la recette s en abstient" };
       }
-      const champ = await page.$$(".kf-item");
-      const inputFichier = champ[zuBeleg.i] ? await champ[zuBeleg.i].$(".kf-beleg input[type=file]") : null;
-      if (!inputFichier) return { statut: "FAIL", lu: { karte: zuBeleg.texte }, grund: "le formulaire .kf-beleg de la carte ne porte aucun input[type=file]" };
+      const cartes = await page.$$(".kf-bereich .kf-item");
+      const inputFichier = cartes[i0] ? await cartes[i0].$(".kf-beleg input[type=file]") : null;
+      if (!inputFichier) return { statut: "FAIL", lu: { karte: zuBeleg.texte }, grund: "le formulaire .kf-beleg de la carte « BE-KS1-A » ne porte aucun input[type=file]" };
       await inputFichier.uploadFile(pngEcrire("tankbeleg"));
       await warten(900);
       const pose = await page.evaluate(({ i, v }) => {
-        const c = document.querySelectorAll(".kf-item")[i];
+        const c = document.querySelectorAll(".kf-bereich .kf-item")[i];
         const el = c && c.querySelector(".kf-beleg input.kf-betrag");
         if (!el) return false;
         const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set;
@@ -2103,62 +2106,58 @@ export const GESTE = {
         el.dispatchEvent(new Event("input", { bubbles: true }));
         el.dispatchEvent(new Event("change", { bubbles: true }));
         return true;
-      }, { i: zuBeleg.i, v: betrag });
-      if (!pose) return { statut: "FAIL", lu: { karte: zuBeleg.texte }, grund: "le champ « Betrag € » (.kf-beleg input.kf-betrag) est introuvable" };
+      }, { i: await rangVon(), v: betrag });
+      if (!pose) return { statut: "FAIL", lu: { karte: zuBeleg.texte }, grund: "le champ « Betrag € » (.kf-beleg input.kf-betrag) est introuvable sur la carte « BE-KS1-A »" };
       await warten(400);
       const envoye = await page.evaluate((i) => {
-        const c = document.querySelectorAll(".kf-item")[i];
+        const c = document.querySelectorAll(".kf-bereich .kf-item")[i];
         const bt = c && c.querySelector(".kf-beleg .btn-prim.kf-beleg-send");
         if (!bt || bt.disabled) return false;
         bt.scrollIntoView({ block: "center", behavior: "instant" }); bt.click(); return true;
-      }, zuBeleg.i);
-      if (!envoye) return { statut: "FAIL", lu: { karte: zuBeleg.texte }, grund: "le bouton « Beleg senden » (.kf-beleg-send) est absent ou desactive" };
+      }, await rangVon());
+      if (!envoye) return { statut: "FAIL", lu: { karte: zuBeleg.texte }, grund: "le bouton « Beleg senden » (.kf-beleg-send) est absent ou desactive sur la carte « BE-KS1-A »" };
 
-      // Le montant se relit dans le BLOC du Beleg, jamais dans le texte de la
-      // carte : celui-ci est coupe a 420 caracteres et le « 🧾 Beleg: … » est
-      // le dernier element, derriere la route, la ligne de chiffres et le fil
-      // du Tankbeleg qui s ouvre tout seul. Sur une carte bavarde, le montant
-      // tombait au-dela de la coupe et le geste rendait FAIL pour un fait que
-      // l ecran affichait.
+      // Le montant se relit dans le BLOC du Beleg de CETTE carte, retrouvee
+      // par sa marque, jusqu a 240 s (la porte est serialisee sous le balayage).
       let apres = null;
-      const fin = Date.now() + 40000;
+      const fin = Date.now() + ANTWORT_S * 1000;
       for (;;) {
-        const alle = await kfKarten(page);
-        const c = alle[zuBeleg.i] || null;
-        if (c && !c.belegFehlt && c.belegOk && hatBetrag(c.belegok, betrag)) { apres = c; break; }
-        if (Date.now() > fin) { apres = c; break; }
+        apres = await unsereLesen();
+        if (apres && !apres.belegFehlt && apres.belegOk && hatBetrag(apres.belegok, betrag)) break;
+        if (Date.now() > fin) break;
         await warten(1200);
       }
       if (!apres || apres.belegFehlt || !apres.belegOk || !hatBetrag(apres.belegok, betrag)) {
         return { statut: "FAIL", lu: { vorher: zuBeleg.texte, nachher: apres ? apres.texte : null, belegok: apres ? apres.belegok : null, betrag: eur(betrag) },
-          grund: `la carte ne relit pas le Beleg de ${eur(betrag)} apres l envoi (40 s accordees) : le formulaire « Tankbeleg fehlt » devait ceder la place au bloc .kf-belegok` };
+          grund: `la carte « BE-KS1-A » ne relit pas le Beleg de ${eur(betrag)} apres l envoi (${ANTWORT_S} s accordees) : le formulaire « Tankbeleg fehlt » devait ceder la place au bloc .kf-belegok` };
       }
       return { statut: "PASS", lu: {
-        mitarbeiter: b.mitarbeiter, porte: "🧾 Tankbeleg fehlt (BelegUpload)",
+        mitarbeiter: b.mitarbeiter, porte: "🧾 Tankbeleg fehlt (BelegUpload)", marque: markeA,
         betrag_hinterlegt: eur(betrag), karte_vorher: zuBeleg.texte, karte_nachher: apres.texte,
         belegok: apres.belegok, anhaenge: apres.anhaenge,
-        hinweis: "le montant depose est EXACTEMENT celui que la carte relit comme verse : deposer moins inscrirait une dette au compte du salarie dans le meme geste",
+        hinweis: "le montant depose est EXACTEMENT celui que la carte relit comme verse (0,00 € pour la chaine A) : aucun ecart, donc aucune dette",
         anker,
       } };
     }
 
-    const zuNach = karten.find((k) => k.nachreichen);
+    const zuNach = unsere.find((k) => k.nachreichen) || null;
     if (zuNach) {
       const ouvert = await page.evaluate((i) => {
-        const c = document.querySelectorAll(".kf-item")[i];
+        const c = document.querySelectorAll(".kf-bereich .kf-item")[i];
         const bt = c && [...c.querySelectorAll(".kf-belegok .linkbtn")].find((x) => String(x.innerText || "").includes("➕"));
         if (!bt || bt.disabled) return false;
         bt.scrollIntoView({ block: "center", behavior: "instant" }); bt.click(); return true;
-      }, zuNach.i);
-      if (!ouvert) return { statut: "FAIL", lu: { karte: zuNach.texte }, grund: "le bouton « ➕ Beleg nachreichen » n a pas pu etre clique" };
+      }, await rangVon());
+      if (!ouvert) return { statut: "FAIL", lu: { karte: zuNach.texte }, grund: "le bouton « ➕ Beleg nachreichen » de la carte « BE-KS1-A » n a pas pu etre clique" };
       await warten(700);
-      const cartes = await page.$$(".kf-item");
-      const inputFichier = cartes[zuNach.i] ? await cartes[zuNach.i].$(".kf-beleg input[type=file]") : null;
+      const cartes = await page.$$(".kf-bereich .kf-item");
+      const i1 = await rangVon();
+      const inputFichier = cartes[i1] ? await cartes[i1].$(".kf-beleg input[type=file]") : null;
       if (!inputFichier) return { statut: "FAIL", lu: { karte: zuNach.texte }, grund: "le formulaire de nachreichen ne porte aucun input[type=file]" };
       await inputFichier.uploadFile(pngEcrire("nachreichen"));
       await warten(1200);
       const pose = await page.evaluate((i) => {
-        const c = document.querySelectorAll(".kf-item")[i];
+        const c = document.querySelectorAll(".kf-bereich .kf-item")[i];
         const el = c && c.querySelector(".kf-beleg input.kf-betrag");
         if (!el) return false;
         const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set;
@@ -2166,35 +2165,26 @@ export const GESTE = {
         el.dispatchEvent(new Event("input", { bubbles: true }));
         el.dispatchEvent(new Event("change", { bubbles: true }));
         return true;
-      }, zuNach.i);
+      }, await rangVon());
       if (!pose) return { statut: "FAIL", lu: { karte: zuNach.texte }, grund: "le champ « Betrag des Nachtrags € » est introuvable" };
       await warten(400);
       const envoye = await page.evaluate((i) => {
-        const c = document.querySelectorAll(".kf-item")[i];
+        const c = document.querySelectorAll(".kf-bereich .kf-item")[i];
         const bt = c && c.querySelector(".kf-beleg .btn-prim.kf-beleg-send");
         if (!bt || bt.disabled) return false;
         bt.scrollIntoView({ block: "center", behavior: "instant" }); bt.click(); return true;
-      }, zuNach.i);
+      }, await rangVon());
       if (!envoye) return { statut: "FAIL", lu: { karte: zuNach.texte }, grund: "le bouton « Nachreichen » est absent ou desactive (piece jointe ou montant manquant)" };
 
-      // ------------------------------------------------------------
-      //  UNE PIECE JOINTE SE COMPTE, UN BOUTON NE SE COMPTE PAS.
-      //  `anhaenge` ne retient que les boutons « 📎 n » (voir kfKarten) : le
-      //  compte brut des `.kf-belegok .linkbtn` incluait le « ➕ Beleg
-      //  nachreichen » et, formulaire OUVERT, le « ✕ » de chaque photo plus
-      //  le « Abbrechen ». La barriere cedait donc AU PREMIER TOUR, avant la
-      //  moindre ecriture, et rendait PASS pour un ticket jamais parti.
-      //  On exige en plus que le formulaire soit REFERME : tant qu il est
-      //  ouvert (busy, ou porte qui a leve et laisse tout en place), l ecran
-      //  est encore en vol et ne dit rien.
-      // ------------------------------------------------------------
+      // UNE PIECE JOINTE SE COMPTE, UN BOUTON NE SE COMPTE PAS (voir
+      // `kfKarten`) ; et le formulaire doit etre REFERME : ouvert, l ecran est
+      // encore en vol et ne dit rien.
       let apres = null;
-      const fin = Date.now() + 40000;
+      const fin = Date.now() + ANTWORT_S * 1000;
       for (;;) {
-        const alle = await kfKarten(page);
-        const c = alle[zuNach.i] || null;
-        if (c && !c.nachformular && c.anhaenge > zuNach.anhaenge) { apres = c; break; }
-        if (Date.now() > fin) { apres = c; break; }
+        apres = await unsereLesen();
+        if (apres && !apres.nachformular && apres.anhaenge > zuNach.anhaenge) break;
+        if (Date.now() > fin) break;
         await warten(1200);
       }
       if (!apres || apres.nachformular || !(apres.anhaenge > zuNach.anhaenge)) {
@@ -2202,11 +2192,11 @@ export const GESTE = {
         return { statut: "FAIL", lu: { anhaenge_vorher: zuNach.anhaenge, anhaenge_nachher: apres ? apres.anhaenge : null,
           formular_offen: apres ? apres.nachformular : null, belegok: apres ? apres.belegok : null, karte: apres ? apres.texte : null, toast },
           grund: apres && apres.nachformular
-            ? "le formulaire « ➕ Beleg nachreichen » est reste OUVERT 40 s apres le clic : l envoi n a pas abouti (la porte a leve, l ecran garde la saisie)"
-            : "le second ticket est parti mais le bloc .kf-belegok ne porte pas une piece jointe « 📎 » de plus apres 40 s" };
+            ? `le formulaire « ➕ Beleg nachreichen » est reste OUVERT ${ANTWORT_S} s apres le clic : l envoi n a pas abouti (la porte a leve, l ecran garde la saisie)`
+            : `le second ticket est parti mais le bloc .kf-belegok ne porte pas une piece jointe « 📎 » de plus apres ${ANTWORT_S} s` };
       }
       return { statut: "PASS", lu: {
-        mitarbeiter: b.mitarbeiter, porte: "➕ Beleg nachreichen (n°249)",
+        mitarbeiter: b.mitarbeiter, porte: "➕ Beleg nachreichen (n°249)", marque: markeA,
         betrag_nachtrag: eur(0), anhaenge_vorher: zuNach.anhaenge, anhaenge_nachher: apres.anhaenge,
         karte: apres.texte,
         hinweis: "0 € est le montant que l ecran lui-meme prescrit pour un second cliche du MEME ticket : il n ajoute ni argent ni dette",
@@ -2215,9 +2205,12 @@ export const GESTE = {
     }
 
     return { statut: "BLOCKED", lu: {
-      karten: karten.map((k) => ({ eingereicht: k.eingereicht, belegFehlt: k.belegFehlt, belegOk: k.belegOk, nachreichen: k.nachreichen, texte: k.texte.slice(0, 200) })).slice(0, 8),
+      marque: markeA,
+      carte_a: unsere.map((k) => ({ eingereicht: k.eingereicht, belegFehlt: k.belegFehlt, belegOk: k.belegOk, nachreichen: k.nachreichen, texte: k.texte.slice(0, 200) })),
       anzahl: karten.length,
-    }, grund: "aucune carte de « Meine Anfragen » ne porte le formulaire « 🧾 Tankbeleg fehlt » (.kf-beleg input[type=file]) ni le bouton « ➕ Beleg nachreichen » (.kf-belegok .linkbtn avec ➕). Il faut une Anfrage LIBEREE et payee dont le Beleg manque, ou un Beleg encore « eingereicht » que le gestionnaire n a pas tranche. Au 07.10 la campagne a depose et fait controler tous les Belege du monde : la precondition se fabrique cote Kraftstoff (Freigabe d une Anfrage)" };
+    }, grund: unsere.length
+      ? `la carte « ${markeA} » est la, mais elle ne porte ni « 🧾 Tankbeleg fehlt » ni « ➕ Beleg nachreichen » : elle n est pas encore liberee par le Leitstand (kraftstoff-annehmen, chaine A), ou son Beleg est deja CONTROLE (le nachreichen se ferme a la Prüfung ; kraftstoff-pruefung-wieder-oeffnen le rouvre). Aucune carte de la campagne n est prise a sa place`
+      : `aucune carte « ${markeA} » dans « Meine Anfragen » : la semence de la chaine A n est pas deposee (semoir SAAT["kraftstoff-saat"] de ce fichier, joue par le conducteur). Aucune carte de la campagne n est prise a sa place` };
   },
 
   // ============================================================
@@ -2317,5 +2310,82 @@ export const GESTE = {
         return { thema_gesetzt: true };
       },
     });
+  },
+};
+
+// ============================================================
+//  LE SEMOIR KRAFTSTOFF : HORS DES ANCRES, JOUE PAR LE CONDUCTEUR.
+//
+//  POURQUOI PAS DANS L ANCRE « mitarbeiter-kraftstoff-anfrage » (23.09.2026).
+//  Trois depots dans une ancre qui n en decrit qu un rendraient le verdict de
+//  la fiche dependant de preconditions d un AUTRE profil (le Leitstand), et
+//  `--nur-offen` ne rejouerait plus jamais ces depots une fois l ancre verte.
+//  Or la semence A est CONSOMMEE par le Leitstand (acceptee pour toujours) et
+//  R tourne entre refus et reouverture : il faut qu un tour puisse constater
+//  qu elles sont la, et les reposer si elles manquent, sans rejouer la fiche.
+//
+//  LA FORME. `SAAT` n est PAS une table d ancres : aucune ligne de BE-PLAN.json
+//  ne la nomme, le registre des 191 pages ne la lit pas, et son verdict ne
+//  s inscrit pas dans BEWEIS-BE-mitarbeiter.jsonl. Le conducteur la joue en
+//  tete de tour, apres le Vorspiel du mois (be-treiben), sous le compte m01,
+//  et en ecrit la ligne entiere dans son propre fichier (voir le rapport du
+//  23.09 : `be-lauf --saat kraftstoff-saat --ausgabe …`).
+//
+//  CE QU ELLE FAIT. Pour chaque chaine de `SAAT_KETTEN` : si une carte de
+//  « Meine Anfragen » porte deja sa marque — quel que soit son statut —, elle
+//  la RELIT et n en depose pas d autre. Sinon elle la depose par le meme
+//  stepper que l ancre, a zero kilometre. UN rechargement a la fin, apres la
+//  file videe, et chaque marque doit se relire apres lui. PASS : toutes les
+//  marques relues apres le rechargement (ou deja la en arrivant).
+// ============================================================
+export const SAAT = {
+  "kraftstoff-saat": async (page, o, g) => {
+    const marken = SAAT_KETTEN.map(KS_MARKE);
+    const liste = await kraftstoffBereich(page, o, 0);
+    if (!liste.ok) return { statut: "BLOCKED", lu: liste.schirm || null, grund: liste.grund };
+    await bis(page, listeGeladen, 45);
+    const avant = await kfKarten(page);
+    const schon = Object.fromEntries(marken.map((m) => [m, avant.find((k) => karteTraegt(k, m)) || null]));
+    const fehlen = marken.filter((m) => !schon[m]);
+    const relu = marken.filter((m) => schon[m]).map((m) => ({ marque: m, karte: schon[m].texte, eingereicht: schon[m].eingereicht }));
+    if (!fehlen.length) return { statut: "PASS", lu: { wiedergelesen: true, semences: relu } };
+
+    const mNom = liste.mitarbeiter || "";
+    const ma = maDuMonde(mNom);
+    const startAdresse = (ma && ma.startpunkt) || "";
+    if (!startAdresse) {
+      return { statut: "BLOCKED", lu: { mitarbeiter: mNom, fehlen },
+        grund: `le sol ne donne aucun point de depart pour « ${mNom} » : l etape ② exige une adresse exacte et la recette n en invente pas` };
+    }
+    const entwurfCle = ma ? "v2:kraftstoff:entwurf:" + ma.id : null;
+    const entwurfAlt = entwurfCle ? await entwurfLesen(page, entwurfCle) : null;
+    const entwurf = { schluessel: entwurfCle, gefunden: entwurfAlt != null, wiederhergestellt: null };
+
+    let ergebnis = null;
+    const deposes = [];
+    try {
+      for (const m of fehlen) {
+        const d = await ksAnfrageStellen(page, o, { marque: m, startAdresse, entwurfCle });
+        if (!d.ok) {
+          // On s arrete : la semence suivante se deposera au tour suivant,
+          // et celles deja posees se RELIRONT (la marque fait l idempotence).
+          ergebnis = { statut: d.statut, lu: { relu, deposes, echec: m, ...(d.lu || {}) }, grund: `semence « ${m} » : ${d.grund}` };
+          break;
+        }
+        deposes.push({ marque: m, karte: d.neue.texte, weg: d.weg, porte: d.porte });
+      }
+      if (!ergebnis) {
+        const nach = await ksNachNeuladen(page, o, marken);
+        ergebnis = nach.ok
+          ? { statut: "PASS", lu: { relu, deposes,
+              nach_neuladen: Object.fromEntries(marken.map((m) => [m, nach.gefunden[m].texte])),
+              schreibungen: nach.schreibungen } }
+          : { statut: nach.statut, lu: { relu, deposes, gefunden: nach.gefunden || null, schreibungen: nach.schreibungen }, grund: nach.grund };
+      }
+    } finally {
+      if (entwurfCle && entwurfAlt != null) entwurf.wiederhergestellt = await entwurfSetzen(page, entwurfCle, entwurfAlt);
+    }
+    ergebnis.lu = { ...(ergebnis.lu || {}), entwurf };
+    return ergebnis;
   },
 };
