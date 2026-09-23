@@ -778,12 +778,16 @@ td.r,th.r{white-space:nowrap}
     que de la largeur. Morte depuis l'arrivée du tiroir mobile (commit e0c31dca). Vérifié hors ligne par simulation
     de cascade (93 largeurs de 240 à 1100 px, tiroir ouvert et fermé, thème clair et sombre) : aucune valeur
     calculée ne change ; témoin positif, retirer le tiroir en change 5 560. */
- .side-brand,.side-foot .mode-pill,.side-out span{display:none}
- .side-nav{flex-direction:row;flex:1;gap:2px;overflow-x:auto}
+ /* 23.09.2026 : ici vivaient aussi cinq règles de l'ancienne barre du bas, retirées comme code mort :
+    ".side-brand,.side-foot .mode-pill,.side-out span{display:none}", ".side-nav{flex-direction:row;…}",
+    ".side-nav button.on:before{…bottom:0;height:3px}", ".side-foot{flex-direction:row;padding:0}" et
+    ".side-out{border:none;padding:8px}". Le tiroir, dans le second bloc @media(max-width:1020px) plus bas,
+    les supplante toutes (!important ou deux classes contre une), et le "flex-direction:row" du pied reste posé
+    par la règle ".side-foot" du premier bloc 1020px. Preuve dans un vrai navigateur (page de banc, iframes de
+    320 à 1280 px, tiroir ouvert et fermé, thème clair et sombre) : retirées ensemble avec les six du bloc
+    1020px, aucune propriété calculée ni aucun rectangle ne change ; témoins positifs vivants. La règle
+    ".side-nav button" qui suit RESTE : elle donne encore min-width:58px aux en-têtes de groupe (.side-grp-h). */
  .side-nav button{flex-direction:column;gap:3px;font-size:var(--fs-3xs);padding:7px 6px;min-width:58px}
- .side-nav button.on:before{left:8px;right:8px;top:auto;bottom:0;width:auto;height:3px}
- .side-foot{flex-direction:row;padding:0}
- .side-out{border:none;padding:8px}
  .content{padding:16px 14px 96px}
  .kpis,.kpis.big{grid-template-columns:repeat(2,1fr)}
  .param-grid{grid-template-columns:1fr}
@@ -948,13 +952,14 @@ td.r,th.r{white-space:nowrap}
     ligne par simulation de cascade (93 largeurs de 240 à 1100 px, tiroir ouvert et fermé, thème clair et sombre,
     raccourcis overflow, gap, padding et border décomposés) : aucune valeur calculée ne change ; témoin positif,
     retirer le tiroir en change 6 232. */
- .side-brand{display:none}
- .side-nav{display:flex;flex-direction:row;flex:1;overflow-x:auto}
- .side-grp{display:flex;margin:0}
- .side-grp-l{display:none}
- .side-nav button{white-space:nowrap;padding:9px 10px}
+ /* 23.09.2026 : ici vivaient aussi six règles de l'ancienne barre du bas, retirées comme code mort :
+    ".side-brand{display:none}", ".side-nav{display:flex;flex-direction:row;…}", ".side-grp{display:flex;margin:0}",
+    ".side-grp-l{display:none}" (aucun élément ne porte cette classe), ".side-nav button{white-space:nowrap;…}"
+    et ".mode-pill{display:none}" (la pastille n'est plus rendue nulle part). Le tiroir, dans le second bloc
+    @media(max-width:1020px) plus bas, les supplantait toutes. Même preuve dans un vrai navigateur que pour les
+    cinq du bloc 820px. La règle ".side-foot" qui suit RESTE : son align-items:center s'applique encore au pied
+    du tiroir, et son flex-direction:row est désormais le seul à poser cette valeur sous 820 px. */
  .side-foot{display:flex;flex-direction:row;align-items:center;gap:6px;padding:0;border:none}
- .mode-pill{display:none}
  .mainbar{flex-wrap:wrap;gap:8px}
  .kpis.big{grid-template-columns:repeat(2,1fr)}
  .cock-cols{grid-template-columns:1fr}
