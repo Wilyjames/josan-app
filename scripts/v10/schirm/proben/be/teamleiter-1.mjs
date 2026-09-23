@@ -581,32 +581,50 @@ const zeileLesen = (page, titel) => page.evaluate((t) => {
 /** Clique un bouton de LA LIGNE qui porte ce titre — par son pictogramme.
  *  Meme regle que `zeileLesen` : la fin du titre, et UNE SEULE ligne. Cliquer
  *  la premiere de plusieurs homonymes, c est jouer le geste sur la tache d un
- *  autre tour — et, pour la corbeille, la detruire. */
-async function zeileKlick(page, titel, ic, { index = 0 } = {}) {
-  const r = await page.evaluate(({ t, g, i }) => {
-    const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-    const treffer = [...document.querySelectorAll(".taa-zeile")]
-      .filter((x) => n((x.querySelector(".taa-t") || {}).innerText).endsWith(t));
-    if (treffer.length > 1) {
-      return { ok: false, mehrdeutig: true,
-        grund: `${treffer.length} lignes portent le titre « ${t} » sur « Alle Aufgaben » : aucun geste n est joue sur une cible ambigue` };
-    }
-    const z = treffer[0];
-    if (!z) return { ok: false, grund: `aucune ligne « ${t} » sur l ecran « Alle Aufgaben »` };
-    const alle = [...z.querySelectorAll(".taa-akt button")];
-    const kand = alle.filter((b) => n(b.innerText).startsWith(g) && !b.disabled && b.getClientRects().length > 0);
-    if (!kand.length) {
-      return { ok: false, grund: `aucun bouton actif commencant par « ${g} » sur la ligne « ${t} »`,
-        vorhanden: alle.map((b) => ({ text: n(b.innerText).slice(0, 40), zu: !!b.disabled })) };
-    }
-    const b = i < 0 ? kand[kand.length - 1] : kand[i];
-    if (!b) return { ok: false, grund: `le bouton d index ${i} n existe pas`, kandidaten: kand.map((x) => n(x.innerText)) };
-    b.scrollIntoView({ block: "center", behavior: "instant" });
-    const q = b.getBoundingClientRect();
-    b.click();
-    return { ok: true, geklickt: n(b.innerText), kandidaten: kand.map((x) => n(x.innerText)),
-      rechteck: { x: Math.round(q.x), y: Math.round(q.y), b: Math.round(q.width), h: Math.round(q.height) } };
-  }, { t: titel, g: ic, i: index });
+ *  autre tour — et, pour la corbeille, la detruire.
+ *
+ *  23.09.2026, tour 5 — UNE LIGNE FRAICHEMENT CREEE PEUT MANQUER UN INSTANT.
+ *  `zeileLesen`/`zustandAbwarten` reessaient deja avant de conclure ; ce clic
+ *  concluait sur UNE SEULE lecture. `teamleiter-aufgabe-statut` cree sa tache,
+ *  la voit « offen » (zustandAbwarten a reussi juste avant), puis clique
+ *  « In Bearbeitung » et trouve ZERO ligne — meme ecran, meme session, aucune
+ *  navigation entre les deux clics : le rouge « aucune ligne … #003 » (tour 4,
+ *  BEWEIS-BE-teamleiter.jsonl) n est jamais un « mehrdeutig ». La ligne n est
+ *  pas partie : une liste qui se reconcilie apres sa propre ecriture peut la
+ *  faire disparaitre un instant du DOM avant de revenir. On reessaie donc une
+ *  ligne ABSENTE comme on reessaie sa lecture ; une ligne AMBIGUE ou un bouton
+ *  absent sur une ligne trouvee restent des faits immediats, jamais reessayes. */
+async function zeileKlick(page, titel, ic, { index = 0, sekunden = 8 } = {}) {
+  const fin = Date.now() + sekunden * 1000;
+  let r;
+  for (;;) {
+    r = await page.evaluate(({ t, g, i }) => {
+      const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+      const treffer = [...document.querySelectorAll(".taa-zeile")]
+        .filter((x) => n((x.querySelector(".taa-t") || {}).innerText).endsWith(t));
+      if (treffer.length > 1) {
+        return { ok: false, mehrdeutig: true,
+          grund: `${treffer.length} lignes portent le titre « ${t} » sur « Alle Aufgaben » : aucun geste n est joue sur une cible ambigue` };
+      }
+      const z = treffer[0];
+      if (!z) return { ok: false, absente: true, grund: `aucune ligne « ${t} » sur l ecran « Alle Aufgaben »` };
+      const alle = [...z.querySelectorAll(".taa-akt button")];
+      const kand = alle.filter((b) => n(b.innerText).startsWith(g) && !b.disabled && b.getClientRects().length > 0);
+      if (!kand.length) {
+        return { ok: false, grund: `aucun bouton actif commencant par « ${g} » sur la ligne « ${t} »`,
+          vorhanden: alle.map((b) => ({ text: n(b.innerText).slice(0, 40), zu: !!b.disabled })) };
+      }
+      const b = i < 0 ? kand[kand.length - 1] : kand[i];
+      if (!b) return { ok: false, grund: `le bouton d index ${i} n existe pas`, kandidaten: kand.map((x) => n(x.innerText)) };
+      b.scrollIntoView({ block: "center", behavior: "instant" });
+      const q = b.getBoundingClientRect();
+      b.click();
+      return { ok: true, geklickt: n(b.innerText), kandidaten: kand.map((x) => n(x.innerText)),
+        rechteck: { x: Math.round(q.x), y: Math.round(q.y), b: Math.round(q.width), h: Math.round(q.height) } };
+    }, { t: titel, g: ic, i: index });
+    if (r.ok || !r.absente || Date.now() > fin) break;
+    await warten(500);
+  }
   await warten(700);
   return r;
 }

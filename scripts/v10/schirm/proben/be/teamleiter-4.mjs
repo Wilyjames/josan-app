@@ -1009,13 +1009,31 @@ export const GESTE = {
       return { statut: "BLOCKED", lu, grund: "la section SCHWARZES BRETT ne revient pas après le rechargement" };
     }
 
-    const nachher = await brettLesen(page);
+    // 23.09.2026, tour 5 — LA RELECTURE APRÈS RECHARGEMENT SE REESSAIE, COMME
+    // CELLE D'AVANT (étape 4, boucle de 25 s ci-dessus). `neuLaden` attend le
+    // réseau (`networkidle2`) puis la barre latérale ; il ne dit rien de la
+    // requête TanStack Query du Brett (`useAnschlaege`), rechargée à vide
+    // après un `page.reload()`. `warteAufSelektor` n'attend que la SECTION
+    // (`SchwarzesBrett` arrive par un morceau à la demande) : le composant
+    // n'a AUCUN état de chargement visible (pas de `.skel-*`, pas de
+    // `an.laedt` rendu) — tant que la requête n'a pas résolu, la section
+    // existe et rend zéro `.an-item`, indiscernable d'un Brett réellement
+    // vide. Le tour 4 lisait donc parfois « le Brett en porte 0 » alors que
+    // les 9 avis (dont le nôtre, déjà publié à un tour précédent) étaient
+    // encore en vol. On réessaie ici EXACTEMENT comme à l'étape 4.
+    const finNach = Date.now() + 25000;
+    let nachher = await brettLesen(page);
+    let relu = ((nachher && nachher.items) || []).find(istUnserAushang) || null;
+    while (!relu && Date.now() < finNach) {
+      await warten(700);
+      nachher = await brettLesen(page);
+      relu = ((nachher && nachher.items) || []).find(istUnserAushang) || null;
+    }
     lu.brett_nachher = { anzahl: nachher && nachher.anzahl };
-    const relu = ((nachher && nachher.items) || []).find(istUnserAushang) || null;
     lu.gelesen = relu;
     if (!relu) {
       return { statut: "FAIL", lu,
-        grund: `après rechargement, l'avis « ${AUSHANG_TITEL} » n'est plus au Brett : il n'a pas été écrit au serveur `
+        grund: `après rechargement et 25 s d'attente, l'avis « ${AUSHANG_TITEL} » n'est plus au Brett : il n'a pas été écrit au serveur `
           + `(le Brett en porte ${(nachher && nachher.anzahl) || 0})` };
     }
     if (!norm(relu.text).includes(norm(AUSHANG_TEXT).slice(0, 40))) {
