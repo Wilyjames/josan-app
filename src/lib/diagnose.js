@@ -108,8 +108,24 @@ export function diagnose(daten = {}) {
   });
 
   // ⑤ notifications sans destinataire — technique : elles ne servent à rien
-  wenn("Meldungen", d.meldungen, () => {
-    const ziele = new Set(d.gueltigeZiele || []);
+  //
+  //  24.09.2026 — CE CONTRÔLE POUVAIT RENDRE UN VERT QUI NE MESURAIT RIEN, et
+  //  il l'a fait à l'écran le jour même de son câblage. Il écarte une cloche
+  //  si son adresse est vide, OU si la liste des adresses valides est non vide
+  //  et ne la contient pas. Quand cette liste MANQUE, l'ensemble est vide, la
+  //  seconde condition ne se déclenche jamais, et il ne reste qu'un contrôle
+  //  de chaîne vide — mais l'écran, lui, affiche « alle Benachrichtigungen
+  //  haben einen Empfänger », c'est-à-dire beaucoup plus que ce qui a été
+  //  regardé. Le cas arrive pour de vrai : le collecteur rend `null` pour les
+  //  adresses valides dès que les comptes ne sont pas lisibles, et la
+  //  plomberie transmettait les cloches quand même.
+  //
+  //  LA RÈGLE APPARTIENT AU CONTRÔLE, pas à la plomberie : c'est lui qui sait
+  //  qu'il a besoin de DEUX entrées, et lui qui doit refuser de juger sans
+  //  elles. Un « nicht geprüft » honnête vaut mieux qu'un vert qui n'a rien
+  //  mesuré — c'est la règle du §13.2, appliquée à l'endroit où elle coûte.
+  wenn("Meldungen", d.meldungen && Array.isArray(d.gueltigeZiele) ? d.meldungen : null, () => {
+    const ziele = new Set(d.gueltigeZiele);
     const tot = d.meldungen.filter((m) => m
       && (!clean(m.an) || (ziele.size > 0 && !ziele.has(clean(m.an)))));
     out.push(tot.length

@@ -237,8 +237,14 @@ describe("§11.2 — Todo : dépendances, priorité, charge", () => {
 // ─────────────────────────── §13.2 ───────────────────────────
 describe("§13.2 — les auto-contrôles, et la ligne technique/métier", () => {
   it("une base saine se dit saine", () => {
-    const d = diagnose({ referenzen: [], kosten: [], meldungen: [], schichten: [],
-      aktionen: [], demoSpuren: [], syncFehler: [], schluesselListe: [],
+    // 24.09.2026 — `gueltigeZiele` entre dans le montage, et ce n'est pas une
+    //  rustine. ⑤ exige désormais SES DEUX entrées : sans la liste des
+    //  adresses valides, il ne pouvait comparer à rien et rendait pourtant un
+    //  vert qui n'avait mesuré que la chaîne vide. « Une base saine » est une
+    //  base dont TOUT est lisible ; ce montage disait le contraire en taisant
+    //  l'une des deux sources.
+    const d = diagnose({ referenzen: [], kosten: [], meldungen: [], gueltigeZiele: [],
+      schichten: [], aktionen: [], demoSpuren: [], syncFehler: [], schluesselListe: [],
       legacySchluessel: [], rollen: [] });
     expect(d.sauber).toBe(true);
     expect(d.text).toBe("alles sauber");

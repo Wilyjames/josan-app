@@ -34,6 +34,7 @@
 import { describe, it, expect } from "vitest";
 import { diagnose } from "../../../lib/diagnose.js";
 import {
+  diagnoseDaten,
   meldungenFuerDiagnose, gueltigeZieleFuerDiagnose,
   aktionenFuerDiagnose, aktionenQuelleFuerDiagnose,
 } from "../sammler.js";
@@ -208,5 +209,66 @@ describe("n°448 ⑤ — le registre RÉEL du dépôt tient cette règle", () =>
     const quelle = aktionenQuelleFuerDiagnose(GATE);
     expect(quelle).toMatch(/\d{4}-\d{2}-\d{2}$/);
     expect(aktionenQuelleFuerDiagnose(null)).toBe("");
+  });
+});
+
+// ---------------------------------------------------------------------------
+//  ⑥ LE VERT QUI NE MESURE RIEN, ET LA CHAÎNE QUI PERD LA DONNÉE
+//
+//  MESURÉ À L'ÉCRAN le 24.09 par la fenêtre Gate Sweep, le jour même du
+//  câblage, sur le staging : ⑥ restait « Nicht geprüft » parce que
+//  `diagnoseDaten` ne recopiait pas `aktionen` — le contrôle et son banc
+//  étaient justes, c'est LA CHAÎNE qui perdait la donnée en route. Mon banc
+//  éprouvait `diagnose()` en direct et ne l'aurait jamais vu : « un banc
+//  n'est pas un navigateur », et ce jour-là ça a coûté deux contrôles.
+//
+//  Le second est pire, et il est de moi. ⑤ écarte une cloche si son adresse
+//  est vide OU si la liste des adresses valides est non vide et ne la
+//  contient pas. Liste manquante = ensemble vide = seconde condition jamais
+//  déclenchée : il ne reste qu'un contrôle de chaîne vide, et l'écran affiche
+//  pourtant « alle Benachrichtigungen haben einen Empfänger ». Un vert qui
+//  n'a rien mesuré est plus dangereux qu'un « nicht geprüft » honnête.
+// ---------------------------------------------------------------------------
+describe("n°448 ⑥ — ⑤ refuse de juger sans ses DEUX entrées", () => {
+  const meldungen = meldungenFuerDiagnose([{ id: "n1", an: "dispo:master" }]);
+
+  it("sans la liste des adresses valides, il ne rend AUCUN verdict", () => {
+    const r = diagnose({ meldungen });
+    expect(befundVon(r, "meldungen_ohne_empfaenger"),
+      "un vert sans les adresses valides n'aurait mesuré que la chaîne vide").toBeNull();
+    expect(r.nichtGeprueft || []).toContain("Meldungen");
+  });
+
+  it("une liste VIDE est une mesure et fait juger, une liste absente non", () => {
+    const r = diagnose({ meldungen, gueltigeZiele: [] });
+    expect(befundVon(r, "meldungen_ohne_empfaenger")).toBeTruthy();
+    expect(r.nichtGeprueft || []).not.toContain("Meldungen");
+  });
+});
+
+describe("n°448 ⑦ — la CHAÎNE entière, pas seulement le contrôle", () => {
+  it("⑤ traverse diagnoseDaten quand ses deux entrées sont là", () => {
+    const daten = diagnoseDaten({
+      meldungen: meldungenFuerDiagnose([{ id: "n1", an: "dispo:hausmeister" }]),
+      gueltigeZiele: gueltigeZieleFuerDiagnose({ mitarbeiter: [], konten: [] }),
+    });
+    expect(daten.meldungen, "la plomberie perdait la donnée en route").toBeTruthy();
+    expect(Array.isArray(daten.gueltigeZiele)).toBe(true);
+    const b = befundVon(diagnose(daten), "meldungen_ohne_empfaenger");
+    expect(b.betroffen).toEqual(["n1"]);
+  });
+
+  it("⑥ traverse diagnoseDaten avec sa provenance", () => {
+    const daten = diagnoseDaten({
+      aktionen: aktionenFuerDiagnose(GATE),
+      aktionenQuelle: aktionenQuelleFuerDiagnose(GATE),
+    });
+    expect(daten.aktionen, "diagnoseDaten ne recopiait pas aktionen").toBeTruthy();
+    const r = diagnose(daten);
+    expect(r.nichtGeprueft || [], "⑥ doit avoir un verdict, pas une absence")
+      .not.toContain("Aktionen");
+    const b = befundVon(r, "aktionen_ohne_verlauf");
+    expect(b).toBeTruthy();
+    expect(b.text, "un verdict dit d'où il vient").toMatch(/gate-sweep|Gate Sweep|\d{4}-\d{2}-\d{2}/);
   });
 });
