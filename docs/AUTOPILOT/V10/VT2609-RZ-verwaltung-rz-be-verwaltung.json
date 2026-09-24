@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-23T21:00:18.837Z",
+  "joue_le": "2026-09-24T02:30:53.332Z",
   "rapport": "VT2609-RZ-verwaltung-rz-be-verwaltung.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-verwaltung --filtre rz-be-verwaltung",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -21,81 +21,41 @@
         },
         {
           "ok": false,
-          "phrase": "BE|verwaltung|verwaltung-sperrregel · Stammdaten › « Sperrregel für die Planung ändern? » — le régime docume : BLOCKED — PREMIER TEMPS JOUE, SECOND TEMPS REFUSE. Le radio du regime oppose a bien ouvert la question de la fiche (« Sperrregel für die Planung ändern? » · « Nur abgelaufene Nachweise sperren » · bouton « Regel ändern » · pictogramme « ? »), et la recette y a repondu NON (Abbrechen) : grep « const dokRegelWechseln » dans src/legacy/App.jsx — « if(!await frage(…))return; » sort alors AVANT dokumentRegelSetzen ; le regime coche est relu inchange et aucun toast n est venu. LA BASCULE ELLE-MEME NE SE JOUE PAS, et ce n est pas un manque de droit : (a) le reglage est UNIQUE pour toute la maison, il n existe aucun objet d essai a basculer ; (b) dokumentRegelSetzen (grep « export async function dokumentRegelSetzen » dans src/modules/verwaltung/repository.js) envoie une cloche « nicht_planbar » a CHAQUE Mitarbeiter que le regime strict bloque en plus, et le retour ne calcule neuGesperrt que dans l autre sens : la liste revient vide, aucune cloche n est retiree, aucun chemin de la porte ne les reprend ; (c) huit profils mesurent EN MEME TEMPS sur ce staging — un regime strict en vigueur une a trois minutes (le temps que l ecriture retombe) fausserait la planification et la liberation de paie de tous les autres lots ; (d) chaque sens laisse sa ligne « dokumentregel_geaendert » au Verlauf de la maison. L ecran EST la et le droit EST accorde (regimes lus : [\"NUR ABGELAUFENE NACHWEISE SPERREN\",\"FEHLENDE UND ABGELAUFENE NACHWEISE SPERREN\"], en vigueur : « FEHLENDE UND ABGELAUFENE NACHWEISE SPERREN »). PRECONDITION NOMMEE : une maison d essai (un locataire dedie) ou un creneau ou aucun autre lot ne mesure ; le geste se joue alors a la main, par un profil de DOKUMENTREGEL_ROLLEN (master, chefin, teamleiter, verwaltung), qui bascule, relit le radar « WER IST NICHT PLANBAR », rebascule, et reprend a la main les cloches « nicht_planbar » posees entre-temps. Aucun autre lot du balayage ne peut semer cette precondition : elle n est pas un objet, c est l etat de la maison."
-        },
-        {
-          "ok": true,
-          "phrase": "BE|verwaltung|verwaltung-dokumenttyp-loeschen-retour · Dokumenttypen-Register › 🗑 supprimer et ↩ rendre un Dokumenttyp : PASS"
-        },
-        {
-          "ok": true,
-          "phrase": "BE|verwaltung|verwaltung-dokument-pruefen · Unterlagenkasten › « ✓ geprüft / ? unklar / ✕ ungültig » — le contrôle : PASS"
+          "phrase": "BE|verwaltung|verwaltung-sperrregel · Stammdaten › « Sperrregel für die Planung ändern? » — le régime docume : BLOCKED — PREMIER TEMPS JOUE, SECOND TEMPS REFUSE. Le radio du regime oppose a bien ouvert la question de la fiche (« Sperrregel für die Planung ändern? » · « Nur abgelaufene Nachweise sperren » · bouton « Regel ändern » · pictogramme « ? »), et la recette y a repondu NON (Abbrechen) : grep « const dokRegelWechseln » dans src/legacy/App.jsx — « if(!await frage(…))return; » sort alors AVANT dokumentRegelSetzen ; le regime coche est relu inchange et aucun toast n est venu. LA BASCULE ELLE-MEME NE SE JOUE PAS, et ce n est pas un manque de droit : (a) le reglage est UNIQUE pour toute la maison, il n existe aucun objet d essai a basculer ; (b) dokumentRegelSetzen (grep « export async function dokumentRegelSetzen » dans src/modules/verwaltung/repository.js) envoie une cloche « nicht_planbar » a CHAQUE Mitarbeiter que le regime strict bloque en plus, et le retour ne calcule neuGesperrt que dans l autre sens : la liste revient vide, aucune cloche n est retiree, aucun chemin de la porte ne les reprend ; (c) huit profils mesurent EN MEME TEMPS sur ce staging — un regime strict en vigueur une a trois minutes (le temps que l ecriture retombe) fausserait la planification et la liberation de paie de tous les autres lots ; (d) chaque sens laisse sa ligne « dokumentregel_geaendert » au Verlauf de la maison. L ecran EST la et le droit EST accorde (regimes lus : [\"NUR ABGELAUFENE NACHWEISE SPERREN\",\"FEHLENDE UND ABGELAUFENE NACHWEISE SPERREN\"], en vigueur : « FEHLENDE UND ABGELAUFENE NACHWEISE SPERREN »). PRECONDITION NOMMEE : la SEQUENCE FINALE (24.09 : JOSAN_V10_SCHLUSSSEQUENZ=spielen, apres la sauvegarde relue et avant sa restauration — ce geste y joue alors l aller-retour entier, relu, et la restauration efface cloches et lignes), ou une maison d essai (un locataire dedie) ou un creneau ou aucun autre lot ne mesure ; hors sequence, le geste se joue a la main, par un profil de DOKUMENTREGEL_ROLLEN (master, chefin, teamleiter, verwaltung), qui bascule, relit le radar « WER IST NICHT PLANBAR », rebascule, et reprend a la main les cloches « nicht_planbar » posees entre-temps. Aucun autre lot du balayage ne peut semer cette precondition : elle n est pas un objet, c est l etat de la maison."
         },
         {
           "ok": false,
-          "phrase": "BE|verwaltung|verwaltung-dokument-entfernen-retour · Unterlagenkasten › 🗑 retirer et ↩ rendre un document : BLOCKED — 2 pieces de la corbeille portent l echeance de la recette (2027-11-26) : on ne sait plus laquelle vient d un tour precedent, et aucun bouton de retour ou de purge ne sera clique"
-        },
-        {
-          "ok": false,
-          "phrase": "BE|verwaltung|verwaltung-dokument-endgueltig · Archivierte Dokumente › « 🗑 Endgültig löschen » — la purge Art. 17 DS : BLOCKED — 2 pieces de la corbeille portent l echeance de la recette (2027-11-26) : on ne sait plus laquelle vient d un tour precedent, et aucun bouton de retour ou de purge ne sera clique"
+          "phrase": "BE|verwaltung|verwaltung-dokument-entfernen-retour · Unterlagenkasten › 🗑 retirer et ↩ rendre un document : BLOCKED — RIEN N A ETE POSE : l etat du mois courant ne se lit pas avant le geste (l ecran « Monat & Statistik » ne rend pas la barre des mois (span.mp-l[title=\"YYYY-MM\"]) en 40 s) — on n archive pas une piece dont on ne sait pas si elle se purgera"
         },
         {
           "ok": true,
-          "phrase": "BE|verwaltung|verwaltung-schulung-bezahlt · Schulungen › « ⏳ offen — bezahlt? » — marquer réglé : PASS"
-        },
-        {
-          "ok": false,
-          "phrase": "BE|verwaltung|verwaltung-urlaub-vorlage · Urlaub-Verwaltung › « 📤 Vorlage hochladen » — le formulaire officiel : BLOCKED — geste non joue — la maison ne porte aucun modele officiel : televerser n ecraserait rien, mais installerait le PNG d un pixel de la recette comme formulaire officiel de demande de conge pour toute la maison, et AUCUN ecran ne permet de le retirer ensuite (aucune porte urlaubVorlageEntfernen n existe dans src/modules/verwaltung/repository.js). Le geste ne se joue pas."
+          "phrase": "BE|verwaltung|verwaltung-dokument-endgueltig · Archivierte Dokumente › « 🗑 Endgültig löschen » — la purge Art. 17 DS : PASS"
         },
         {
           "ok": true,
-          "phrase": "BE|verwaltung|verwaltung-urlaubskonto-bearbeiten · Urlaub-Verwaltung › « ✎ bearbeiten » — corriger le compte de congés : PASS"
+          "phrase": "BE|verwaltung|verwaltung-urlaub-vorlage · Urlaub-Verwaltung › « 📤 Vorlage hochladen » — le formulaire officiel : PASS"
         },
         {
           "ok": true,
-          "phrase": "BE|verwaltung|verwaltung-kosten-loeschen-retour · Kosten › 🗑 entfernen et ↩ wiederherstellen : PASS"
-        },
-        {
-          "ok": false,
-          "phrase": "BE|verwaltung|verwaltung-medizinisch-hochladen · Medizinische Unterlagen › « ＋ Hochladen » : FAIL — la pièce médicale de M15 Burak Şahin (échéance 2027-10-09) ne se relit pas dans « MEDIZINISCHE UNTERLAGEN » après 180.7 s · la porte a dit « ✓ Medizinisches Dokument gespeichert » (ok, après 4 s)"
-        },
-        {
-          "ok": false,
-          "phrase": "BE|verwaltung|verwaltung-medizinisch-oeffnen · Medizinische Unterlagen › « 🔓 Öffnen (protokolliert) » : BLOCKED — aucune pièce médicale à ouvrir, et le dépôt d essai a échoué : la pièce médicale de M15 Burak Şahin (échéance 2027-10-10) ne se relit pas dans « MEDIZINISCHE UNTERLAGEN » après 180.7 s · la porte a dit « ✓ Medizinisches Dokument gespeichert » (ok, après 4 s)"
-        },
-        {
-          "ok": false,
-          "phrase": "BE|verwaltung|verwaltung-medizinisch-loeschen · Medizinische Unterlagen › « 🗑 löschen » : FAIL — la pièce à retirer n a pas pu être déposée : la pièce médicale de M15 Burak Şahin (échéance 2028-10-08) ne se relit pas dans « MEDIZINISCHE UNTERLAGEN » après 180.8 s · la porte a dit « ✓ Medizinisches Dokument gespeichert » (ok, après 4 s)"
+          "phrase": "BE|verwaltung|verwaltung-medizinisch-hochladen · Medizinische Unterlagen › « ＋ Hochladen » : PASS"
         },
         {
           "ok": true,
-          "phrase": "BE|verwaltung|verwaltung-psa-livraison · PSA & Kleidung › « ✓ Buchen » et « ↩ zurücknehmen » — la livraison : PASS"
+          "phrase": "BE|verwaltung|verwaltung-medizinisch-oeffnen · Medizinische Unterlagen › « 🔓 Öffnen (protokolliert) » : PASS"
         },
         {
           "ok": true,
-          "phrase": "BE|verwaltung|verwaltung-psa-bestellung-loeschen-retour · PSA & Kleidung › 🗑 entfernen et ↩ wiederherstellen la Bestellung : PASS"
-        },
-        {
-          "ok": false,
-          "phrase": "BE|verwaltung|verwaltung-datencenter-pruefen · Datencenter › « Dokument prüfen » — Bearbeitungsstand & Notiz : BLOCKED — aucune des 226 pieces du Datencenter ne porte la marque « VT2609 BE verwaltung ». Le cycle neu → in_bearbeitung → neu ne se joue que sur une piece VIERGE dont l enregistrement appartient a la recette. POURQUOI PAS SUR UNE PIECE DU MONDE, alors que 226 d entre elles paraissent vierges : l ecran ne sait pas distinguer une piece SANS entree dans state:dateien_status d une piece dont l entree porte deja status:\"neu\" — meme « neu » affiche (chercher `value={d.bearbStatus || \"neu\"}` dans DatencenterView) et meme absence du bouton de retrait (chercher `d.bearbStatus && d.bearbStatus !== \"neu\"`). Or reposer « neu » apres « in_bearbeitung » n est pas un retour : `statusSetzen` remplace l enregistrement entier (chercher `const neu = { ...S, [dateiId]: { status, ts: new Date().toISOString(), bearbeiter` dans dateien/repository.js), donc il poserait le ts de l instant et le bearbeiter du controle par-dessus ceux de celui qui a ramene la piece (`wiederherstellen` pose justement une entree « neu » signee), plus deux lignes de Verlauf. Et « ✕ Stand entfernen » (`statusEntfernen`), le seul effaceur, detruirait cette entree au lieu de la rendre. CE QUE LA PRECONDITION EXIGERAIT : une piece deposee au Datencenter sous un nom portant « VT2609 BE verwaltung ». Cet ecran ne sait pas en deposer (il ne rend que 👁, 🔍, ✎ et 🗑) ; elle se seme par PERSONAL & KOSTEN › Personalakte › Dokumente & Scheine › ＋ Dokument, ou par un depot de Nachweis, sous un compte qui a ce droit"
+          "phrase": "BE|verwaltung|verwaltung-medizinisch-loeschen · Medizinische Unterlagen › « 🗑 löschen » : PASS"
         },
         {
           "ok": true,
-          "phrase": "BE|verwaltung|verwaltung-datencenter-anfordern · Datencenter › « 📨 Dokument anfordern » — réclamer la pièce à celui qu : PASS"
-        },
-        {
-          "ok": true,
-          "phrase": "BE|verwaltung|verwaltung-unterkunft-vertrag · Unterkunft › contrats & paiements — co-écriture : PASS"
-        },
-        {
-          "ok": false,
-          "phrase": "4 erreur(s) console qu'aucune declaration n'attendait — la premiere : Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen"
+          "phrase": "BE|verwaltung|verwaltung-datencenter-pruefen · Datencenter › « Dokument prüfen » — Bearbeitungsstand & Notiz : PASS"
         }
       ],
       "mesures": {
         "build_beim_start": {
-          "serviert": "DNveLhfq",
-          "seite": "DNveLhfq",
+          "serviert": "Bc8aVToH",
+          "seite": "Bc8aVToH",
           "nachgeladen": 0
         },
         "sprache": {
@@ -104,9 +64,14 @@
           "nachher": "de",
           "grund": "déjà dans cette langue"
         },
+        "warteschlange": {
+          "geleert": true,
+          "avant": "Wieder online 1 Änderung wartet — nichts geht verloren, sie werden automatisch gesendet. 1 wartet auf dein OK (die Sitzung war abgelaufen, als du sie eingegeben",
+          "apres": "Wieder online 2 Änderungen warten — nichts geht verloren, sie werden automatisch gesendet."
+        },
         "bloc-be": {
           "profil": "verwaltung",
-          "gefragt": 17,
+          "gefragt": 8,
           "bekannt": 35
         },
         "geste:BE|verwaltung|verwaltung-sperrregel": {
@@ -145,246 +110,129 @@
               "wege": []
             }
           },
-          "grund": "PREMIER TEMPS JOUE, SECOND TEMPS REFUSE. Le radio du regime oppose a bien ouvert la question de la fiche (« Sperrregel für die Planung ändern? » · « Nur abgelaufene Nachweise sperren » · bouton « Regel ändern » · pictogramme « ? »), et la recette y a repondu NON (Abbrechen) : grep « const dokRegelWechseln » dans src/legacy/App.jsx — « if(!await frage(…))return; » sort alors AVANT dokumentRegelSetzen ; le regime coche est relu inchange et aucun toast n est venu. LA BASCULE ELLE-MEME NE SE JOUE PAS, et ce n est pas un manque de droit : (a) le reglage est UNIQUE pour toute la maison, il n existe aucun objet d essai a basculer ; (b) dokumentRegelSetzen (grep « export async function dokumentRegelSetzen » dans src/modules/verwaltung/repository.js) envoie une cloche « nicht_planbar » a CHAQUE Mitarbeiter que le regime strict bloque en plus, et le retour ne calcule neuGesperrt que dans l autre sens : la liste revient vide, aucune cloche n est retiree, aucun chemin de la porte ne les reprend ; (c) huit profils mesurent EN MEME TEMPS sur ce staging — un regime strict en vigueur une a trois minutes (le temps que l ecriture retombe) fausserait la planification et la liberation de paie de tous les autres lots ; (d) chaque sens laisse sa ligne « dokumentregel_geaendert » au Verlauf de la maison. L ecran EST la et le droit EST accorde (regimes lus : [\"NUR ABGELAUFENE NACHWEISE SPERREN\",\"FEHLENDE UND ABGELAUFENE NACHWEISE SPERREN\"], en vigueur : « FEHLENDE UND ABGELAUFENE NACHWEISE SPERREN »). PRECONDITION NOMMEE : une maison d essai (un locataire dedie) ou un creneau ou aucun autre lot ne mesure ; le geste se joue alors a la main, par un profil de DOKUMENTREGEL_ROLLEN (master, chefin, teamleiter, verwaltung), qui bascule, relit le radar « WER IST NICHT PLANBAR », rebascule, et reprend a la main les cloches « nicht_planbar » posees entre-temps. Aucun autre lot du balayage ne peut semer cette precondition : elle n est pas un objet, c est l etat de la maison.",
+          "grund": "PREMIER TEMPS JOUE, SECOND TEMPS REFUSE. Le radio du regime oppose a bien ouvert la question de la fiche (« Sperrregel für die Planung ändern? » · « Nur abgelaufene Nachweise sperren » · bouton « Regel ändern » · pictogramme « ? »), et la recette y a repondu NON (Abbrechen) : grep « const dokRegelWechseln » dans src/legacy/App.jsx — « if(!await frage(…))return; » sort alors AVANT dokumentRegelSetzen ; le regime coche est relu inchange et aucun toast n est venu. LA BASCULE ELLE-MEME NE SE JOUE PAS, et ce n est pas un manque de droit : (a) le reglage est UNIQUE pour toute la maison, il n existe aucun objet d essai a basculer ; (b) dokumentRegelSetzen (grep « export async function dokumentRegelSetzen » dans src/modules/verwaltung/repository.js) envoie une cloche « nicht_planbar » a CHAQUE Mitarbeiter que le regime strict bloque en plus, et le retour ne calcule neuGesperrt que dans l autre sens : la liste revient vide, aucune cloche n est retiree, aucun chemin de la porte ne les reprend ; (c) huit profils mesurent EN MEME TEMPS sur ce staging — un regime strict en vigueur une a trois minutes (le temps que l ecriture retombe) fausserait la planification et la liberation de paie de tous les autres lots ; (d) chaque sens laisse sa ligne « dokumentregel_geaendert » au Verlauf de la maison. L ecran EST la et le droit EST accorde (regimes lus : [\"NUR ABGELAUFENE NACHWEISE SPERREN\",\"FEHLENDE UND ABGELAUFENE NACHWEISE SPERREN\"], en vigueur : « FEHLENDE UND ABGELAUFENE NACHWEISE SPERREN »). PRECONDITION NOMMEE : la SEQUENCE FINALE (24.09 : JOSAN_V10_SCHLUSSSEQUENZ=spielen, apres la sauvegarde relue et avant sa restauration — ce geste y joue alors l aller-retour entier, relu, et la restauration efface cloches et lignes), ou une maison d essai (un locataire dedie) ou un creneau ou aucun autre lot ne mesure ; hors sequence, le geste se joue a la main, par un profil de DOKUMENTREGEL_ROLLEN (master, chefin, teamleiter, verwaltung), qui bascule, relit le radar « WER IST NICHT PLANBAR », rebascule, et reprend a la main les cloches « nicht_planbar » posees entre-temps. Aucun autre lot du balayage ne peut semer cette precondition : elle n est pas un objet, c est l etat de la maison.",
           "be": [
             "verwaltung-sperrregel"
           ]
         },
-        "geste:BE|verwaltung|verwaltung-dokumenttyp-loeschen-retour": {
-          "statut": "PASS",
-          "lu": {
-            "typ": "BE-Probe Papierkorb",
-            "typ_wie": null,
-            "aus_tour_vorher": false,
-            "rueckweg_vor_dem_akt": {
-              "bekannt": false,
-              "da": null,
-              "wie": "aucune corbeille rendue (elle ne nait qu avec une ligne) : le droit au retour ne se lit pas d avance"
-            },
-            "id_vor_dem_loeschen": "2053ac42-f81b-4975-8f0b-54ef61991bce",
-            "id_im_korb": "2053ac42-f81b-4975-8f0b-54ef61991bce",
-            "id_nach_dem_retour": "2053ac42-f81b-4975-8f0b-54ef61991bce",
-            "korb_grund": "BE2609 · verwaltung-1 · verwaltung-dokumenttyp-loeschen-retour · 07.10.2026 · retrait du Dokumenttyp d essai vers le Papierkorb",
-            "korb_entfernt": "07.10.26 · Verwaltung",
-            "frage_loeschen": {
-              "da": true,
-              "titel": "Dokumenttyp löschen — warum? (Pflicht)",
-              "text": "BE-Probe Papierkorb · Schein",
-              "details": "Der Typ wandert in den Papierkorb — er behält seine Kennung, kann mit Grund zurückgeholt werden, und die bereits erfassten Dokumente finden ihn dann wieder.",
-              "wort": null,
-              "grundFeld": true,
-              "grund_art": "textarea",
-              "grund_gesetzt": "BE2609 · verwaltung-1 · verwaltung-dokumenttyp-loeschen-retour · 07.10.2026 · retrait du Dokumenttyp d essai vers le Papierkorb",
-              "knopf": "In den Papierkorb"
-            },
-            "frage_retour": {
-              "da": true,
-              "titel": "Dokumenttyp wiederherstellen — Grund ist Pflicht",
-              "text": "BE-Probe Papierkorb",
-              "details": "Der Typ kehrt mit seiner Kennung zurück: bereits erfasste Dokumente finden ihn wieder, und eine Pflicht-Regel sperrt wieder wie zuvor.",
-              "wort": null,
-              "grundFeld": true,
-              "grund_art": "textarea",
-              "grund_gesetzt": "BE2609 · verwaltung-1 · verwaltung-dokumenttyp-loeschen-retour · 07.10.2026 · retour du Dokumenttyp d essai, le registre doit le retrouver avec la meme Kennung",
-              "knopf": "Wiederherstellen"
-            },
-            "selbe_kennung": true,
-            "tuer_loeschen": {
-              "typ": "ok",
-              "text": "🗑 Dokumenttyp entfernt — im Papierkorb",
-              "zeit": 1791360022193
-            },
-            "tuer_retour": {
-              "typ": "ok",
-              "text": "Dokumenttyp wiederhergestellt — im Verlauf dokumentiert",
-              "zeit": 1791360028723
-            },
-            "welt_wie_vorher": "le type d essai est revenu au registre : le monde finit ou il a commence"
-          },
-          "grund": "",
-          "be": [
-            "verwaltung-dokumenttyp-loeschen-retour"
-          ]
-        },
-        "navi_wahl_personal_kosten_dokumente_scheine": {
+        "navi_wahl_steuerung_monat_statistik": {
           "wo": "data-view",
-          "imGruppe": 7,
+          "imGruppe": 1,
           "imMenu": 24
         },
-        "geste:BE|verwaltung|verwaltung-dokument-pruefen": {
-          "statut": "PASS",
-          "lu": {
-            "mitarbeiter": "M15 Burak Şahin",
-            "dokument": "BE-Probe Nachweis",
-            "marke": "VT2609-BE-DOK",
-            "etappen": [
-              {
-                "wann": "depose",
-                "chip": "kf-chip orange",
-                "text": "⚠ NOCH NICHT KONTROLLIERT",
-                "knoepfe": [
-                  "✓ geprüft",
-                  "? unklar",
-                  "✕ ungültig"
-                ]
-              },
-              {
-                "wann": "remise a geprueft (etat de depart)",
-                "chip": "kf-chip gruen",
-                "knoepfe": [
-                  "? unklar",
-                  "✕ ungültig"
-                ]
-              },
-              {
-                "wann": "unklar",
-                "chip": "kf-chip rot",
-                "text": "⚠ UNKLAR · P-ROLLE-VERWALTUNG@JOSAN-TEST.INVALID · 07.10.2026, 10:00",
-                "knoepfe": [
-                  "✓ geprüft",
-                  "✕ ungültig"
-                ],
-                "motiv": "relu sous la ligne",
-                "boite": {
-                  "titel": "? Dokument als unklar markieren? ×",
-                  "text": "BE-Probe Nachweis",
-                  "details": "Ein nicht kontrolliertes Dokument blockiert Planung und Lohnfreigabe.",
-                  "eingabe": true,
-                  "wort": null
-                }
-              },
-              {
-                "wann": "ungueltig",
-                "chip": "kf-chip rot",
-                "text": "⚠ UNGÜLTIG · P-ROLLE-VERWALTUNG@JOSAN-TEST.INVALID · 07.10.2026, 10:00",
-                "knoepfe": [
-                  "✓ geprüft",
-                  "? unklar"
-                ],
-                "boite": {
-                  "titel": "? Dokument als ungültig markieren? ×",
-                  "text": "BE-Probe Nachweis",
-                  "details": "Ein nicht kontrolliertes Dokument blockiert Planung und Lohnfreigabe.",
-                  "eingabe": true,
-                  "wort": null
-                }
-              },
-              {
-                "wann": "geprueft",
-                "chip": "kf-chip gruen",
-                "text": "✓ GEPRÜFT · P-ROLLE-VERWALTUNG@JOSAN-TEST.INVALID · 07.10.2026, 10:00",
-                "knoepfe": [
-                  "? unklar",
-                  "✕ ungültig"
-                ]
-              }
-            ],
-            "kontrolle_signiert": true,
-            "hinweis": "les traces dokument_unklar / dokument_ungueltig / dokument_geprueft ne sont pas relues au Verlauf par cette recette",
-            "aufraeumen": {
-              "versucht": false,
-              "grund": "la piece etait deja la avant ce geste : elle ne lui appartient pas"
-            }
-          },
-          "grund": "",
-          "be": [
-            "verwaltung-dokument-pruefen"
-          ]
-        },
+        "kontext_zerstoert": 1,
         "geste:BE|verwaltung|verwaltung-dokument-entfernen-retour": {
           "statut": "BLOCKED",
           "lu": {
-            "treffer": [
-              {
-                "id": "15522cba-3bcf-496f-a9a3-5acffd28fa37",
-                "typ": "🗃 BE-Probe Nachweis",
-                "ablauf": "⏳ bis: 26.11.27",
-                "ziffern": "261127",
-                "zurueck": true,
-                "endgueltig": true,
-                "text": "🗃 BE-Probe Nachweis ENTFERNT · 07.10.2026, 10:04 ↩ Wiederherstellen 🗑 Endgültig löschen ⏳ bis: 26.11.27"
-              },
-              {
-                "id": "5f6d5cab-cbed-4693-ba9c-c3a9e377f22b",
-                "typ": "🗃 BE-Probe Nachweis",
-                "ablauf": "⏳ bis: 26.11.27",
-                "ziffern": "261127",
-                "zurueck": true,
-                "endgueltig": true,
-                "text": "🗃 BE-Probe Nachweis ENTFERNT · 07.10.2026, 10:03 ↩ Wiederherstellen 🗑 Endgültig löschen ⏳ bis: 26.11.27"
+            "monat": {
+              "bekannt": false,
+              "offen": null,
+              "monat": "2026-10",
+              "grund": "l ecran « Monat & Statistik » ne rend pas la barre des mois (span.mp-l[title=\"YYYY-MM\"]) en 40 s",
+              "lu": {
+                "ok": false,
+                "geschlossen": [],
+                "grund": "l ecran « Monat & Statistik » ne rend pas la barre des mois (span.mp-l[title=\"YYYY-MM\"]) en 40 s"
               }
-            ],
+            },
             "aufraeumen": {
               "versucht": false,
               "grund": "rien n a ete depose par ce geste"
             }
           },
-          "grund": "2 pieces de la corbeille portent l echeance de la recette (2027-11-26) : on ne sait plus laquelle vient d un tour precedent, et aucun bouton de retour ou de purge ne sera clique",
+          "grund": "RIEN N A ETE POSE : l etat du mois courant ne se lit pas avant le geste (l ecran « Monat & Statistik » ne rend pas la barre des mois (span.mp-l[title=\"YYYY-MM\"]) en 40 s) — on n archive pas une piece dont on ne sait pas si elle se purgera",
           "be": [
             "verwaltung-dokument-entfernen-retour"
           ]
         },
+        "navi_wahl_personal_kosten_dokumente_scheine": {
+          "wo": "gruppe",
+          "imGruppe": 7,
+          "imMenu": 24
+        },
         "geste:BE|verwaltung|verwaltung-dokument-endgueltig": {
-          "statut": "BLOCKED",
+          "statut": "PASS",
           "lu": {
-            "treffer": [
+            "mitarbeiter": "M15 Burak Şahin",
+            "gepurgt": [
               {
+                "ok": true,
                 "id": "15522cba-3bcf-496f-a9a3-5acffd28fa37",
                 "typ": "🗃 BE-Probe Nachweis",
-                "ablauf": "⏳ bis: 26.11.27",
-                "ziffern": "261127",
-                "zurueck": true,
-                "endgueltig": true,
-                "text": "🗃 BE-Probe Nachweis ENTFERNT · 07.10.2026, 10:04 ↩ Wiederherstellen 🗑 Endgültig löschen ⏳ bis: 26.11.27"
+                "wie": "Rest des Laufs vom 17.09 (15522cba-3bcf-496f-a9a3-5acffd28fa37)",
+                "boite": {
+                  "titel": "🗑 Dokument endgültig löschen — Grund ist Pflicht ×",
+                  "text": "BE-Probe Nachweis · M15 Burak Şahin",
+                  "details": "Die Datei und ihr Name verlassen die Personalakte für immer. Im Verlauf bleibt stehen, DASS ein Dokument dieser Art gelöscht wurde, durch wen und warum — der Inhalt nie. Der Mitarbeiter wird benachrichtigt.",
+                  "eingabe": true,
+                  "wort": null
+                },
+                "nach_der_purge": {
+                  "im_korb": false,
+                  "knopf_weg": true,
+                  "archiv_rest": 1
+                },
+                "gesagt": [],
+                "quelle": "BEWEIS-BE-verwaltung 17.09.2026 13:21 · verwaltung-dokument-entfernen-retour · lu.archiviert.id (↩ refuse, mois clos) · entfernt 07.10.2026, 10:04"
               },
               {
+                "ok": true,
                 "id": "5f6d5cab-cbed-4693-ba9c-c3a9e377f22b",
                 "typ": "🗃 BE-Probe Nachweis",
-                "ablauf": "⏳ bis: 26.11.27",
-                "ziffern": "261127",
-                "zurueck": true,
-                "endgueltig": true,
-                "text": "🗃 BE-Probe Nachweis ENTFERNT · 07.10.2026, 10:03 ↩ Wiederherstellen 🗑 Endgültig löschen ⏳ bis: 26.11.27"
+                "wie": "Rest des Laufs vom 17.09 (5f6d5cab-cbed-4693-ba9c-c3a9e377f22b)",
+                "boite": {
+                  "titel": "🗑 Dokument endgültig löschen — Grund ist Pflicht ×",
+                  "text": "BE-Probe Nachweis · M15 Burak Şahin",
+                  "details": "Die Datei und ihr Name verlassen die Personalakte für immer. Im Verlauf bleibt stehen, DASS ein Dokument dieser Art gelöscht wurde, durch wen und warum — der Inhalt nie. Der Mitarbeiter wird benachrichtigt.",
+                  "eingabe": true,
+                  "wort": null
+                },
+                "nach_der_purge": {
+                  "im_korb": false,
+                  "knopf_weg": true,
+                  "archiv_rest": 0
+                },
+                "gesagt": [
+                  "ok: Dokument endgültig gelöscht — im Verlauf dokumentiert"
+                ],
+                "quelle": "BEWEIS-BE-verwaltung 17.09.2026 13:21 · verwaltung-dokument-pruefen · lu.aufraeumen.id (purge refusee, mois clos) · entfernt 07.10.2026, 10:03"
+              },
+              {
+                "ok": true,
+                "id": "e5fec160-df62-4375-9c23-9233faeeef71",
+                "typ": null,
+                "wie": "aktives Probestueck (Notiz VT2609-BE-DOK)",
+                "boite": {
+                  "titel": "🗑 Dokument endgültig löschen — Grund ist Pflicht ×",
+                  "text": "BE-Probe Nachweis · M15 Burak Şahin",
+                  "details": "Die Datei und ihr Name verlassen die Personalakte für immer. Im Verlauf bleibt stehen, DASS ein Dokument dieser Art gelöscht wurde, durch wen und warum — der Inhalt nie. Der Mitarbeiter wird benachrichtigt.",
+                  "eingabe": true,
+                  "wort": null
+                },
+                "nach_der_purge": {
+                  "im_korb": false,
+                  "knopf_weg": true,
+                  "archiv_rest": 0
+                },
+                "gesagt": [
+                  "ok: Dokument entfernt"
+                ],
+                "erst_archiviert": "🗃 BE-Probe Nachweis ENTFERNT · 07.10.2026, 10:06 ↩ Wiederherstellen 🗑 Endgültig löschen ⏳ bis: 26.11.27"
               }
             ],
+            "rest": {
+              "aktiv": 0,
+              "korb": 0
+            },
+            "hinweis": "la trace dokument_endgueltig_geloescht et sa promesse Art. 9 (« ni le nom du fichier ni celui du type ») ne sont PAS mesurees ici : elles se lisent a l ecran Verlauf",
             "aufraeumen": {
               "versucht": false,
               "grund": "rien n a ete depose par ce geste"
             }
           },
-          "grund": "2 pieces de la corbeille portent l echeance de la recette (2027-11-26) : on ne sait plus laquelle vient d un tour precedent, et aucun bouton de retour ou de purge ne sera clique",
-          "be": [
-            "verwaltung-dokument-endgueltig"
-          ]
-        },
-        "navi_wahl_personal_kosten_schulungen": {
-          "wo": "data-view",
-          "imGruppe": 7,
-          "imMenu": 24
-        },
-        "geste:BE|verwaltung|verwaltung-schulung-bezahlt": {
-          "statut": "PASS",
-          "lu": {
-            "war_schon_bezahlt_und_zurueckgesetzt": {
-              "text": "⏳ offen — bezahlt?"
-            },
-            "avant": {
-              "bezahlt": "⏳ offen — bezahlt?",
-              "klasse": null,
-              "knopf": true
-            },
-            "geklickt": "⏳ offen — bezahlt?",
-            "apres": {
-              "klasse": "kf-chip gruen",
-              "text": "✓ BEZAHLT",
-              "knopf": false,
-              "zeile": "🎓 VT2609 BE Probe Schulung M15 Burak Şahin 15.12.26 – 16.12.26 GEPLANT 0,00 € · allgemein ✓ BEZAHLT ✎ 🗑"
-            },
-            "hinweis": "la trace schulung_bezahlt n est pas relue au Verlauf par cette recette"
-          },
           "grund": "",
           "be": [
-            "verwaltung-schulung-bezahlt"
+            "verwaltung-dokument-endgueltig"
           ]
         },
         "navi_wahl_personal_kosten_urlaub": {
@@ -393,220 +241,253 @@
           "imMenu": 24
         },
         "geste:BE|verwaltung|verwaltung-urlaub-vorlage": {
-          "statut": "BLOCKED",
+          "statut": "PASS",
           "lu": {
             "ecran": {
               "ok": true,
               "wie": "libelle actif",
               "aktiv": "Urlaub"
             },
-            "vorlage_zeile": "📄 Urlaubsantrag-Vorlage: noch keine — bitte hochladen; die Mitarbeiter laden sie herunter, füllen sie aus und reichen sie mit dem Antrag ein. 📤 Vorlage hochladen",
-            "vorlage_datei": null,
-            "datei_feld": true,
-            "was_fehlt": "une porte de RETRAIT ou de REMPLACEMENT REVERSIBLE du modele officiel — soit un `urlaubVorlageEntfernen` cote repository, soit un fileId de l ancien modele lisible a l ecran. Tant qu aucune des deux n existe, ce geste ne peut etre joue que sur un staging SANS campagne, ou pas du tout.",
-            "wer_koennte_es_posen": "personne : ce n est pas une precondition qu un autre profil poserait, c est une porte de retour qui manque a l application"
-          },
-          "grund": "geste non joue — la maison ne porte aucun modele officiel : televerser n ecraserait rien, mais installerait le PNG d un pixel de la recette comme formulaire officiel de demande de conge pour toute la maison, et AUCUN ecran ne permet de le retirer ensuite (aucune porte urlaubVorlageEntfernen n existe dans src/modules/verwaltung/repository.js). Le geste ne se joue pas.",
-          "be": [
-            "verwaltung-urlaub-vorlage"
-          ]
-        },
-        "geste:BE|verwaltung|verwaltung-urlaubskonto-bearbeiten": {
-          "statut": "PASS",
-          "lu": {
-            "mitarbeiter": "🏖 M15 Burak Şahin",
-            "warum_diese_zeile": "son Anspruch est deja saisi a la main (cellule sans attribut title) : la porte ne materialise donc aucun droit derive du contrat",
             "vorher": {
-              "uebertrag": "2VERFALLEN",
-              "anspruch": "28",
-              "genommen": "7",
-              "rest": "21"
+              "vorlage_zeile": "📄 Urlaubsantrag-Vorlage: noch keine — bitte hochladen; die Mitarbeiter laden sie herunter, füllen sie aus und reichen sie mit dem Antrag ein. 📤 Vorlage hochladen",
+              "vorlage_datei": null
             },
-            "korrigiert": {
-              "uebertrag": "3VERFALLEN",
-              "anspruch": "28",
-              "anspruch_titel": "",
-              "genommen": "7",
-              "rest": "21",
-              "zeile": "🏖 M15 Burak Şahin 28 7 3VERFALLEN 21 30.03.2026 ✎ bearbeiten"
+            "rueckweg_zeuge": "urlaubvorlage-entfernen",
+            "schluss_phase": null,
+            "datei": "VT2609 BE verwaltung urlaub-vorlage EX0KQ5.png",
+            "gesetzt": {
+              "r": {
+                "knopf": "📎 VT2609 BE verwaltung urlaub-vorlage EX0KQ5.png",
+                "zeile": "📄 Urlaubsantrag-Vorlage:📎 VT2609 BE verwaltung urlaub-vorlage EX0KQ5.png· p-rolle-verwaltung@josan-test.invalid · 07.10.2026, 10:06🗑 Vorlage entfernen📤 Vorlage hochladen"
+              },
+              "toasts": [
+                {
+                  "typ": "ok",
+                  "text": "Dokument endgültig gelöscht — im Verlauf dokumentiert"
+                }
+              ],
+              "nach_s": 7
             },
-            "wieder_hergestellt": {
-              "uebertrag": "2VERFALLEN",
-              "anspruch": "28",
-              "anspruch_titel": "",
-              "genommen": "7",
-              "rest": "21",
-              "zeile": "🏖 M15 Burak Şahin 28 7 2VERFALLEN 21 30.03.2026 ✎ bearbeiten"
-            },
-            "unveraendert": [
-              "anspruch",
-              "genommen",
-              "rest",
-              "aus-Vertrag-Flagge"
-            ],
-            "unvermeidbarer_abdruck": "zugeordnetVon / zugeordnetAm du compte (herkunftFelder, pose par urlaubSpeichern) portent desormais le compte de test et l heure du rejeu ; aucune porte ne les rend, aucun ecran de la Verwaltung ne les affiche",
-            "hinweis": "la trace urlaubkonto_korrigiert (deux lignes : l aller et le retour) n est pas relue au Verlauf par cette recette"
-          },
-          "grund": "",
-          "be": [
-            "verwaltung-urlaubskonto-bearbeiten"
-          ]
-        },
-        "navi_wahl_personal_kosten_kosten": {
-          "wo": "gruppe",
-          "imGruppe": 7,
-          "imMenu": 24
-        },
-        "geste:BE|verwaltung|verwaltung-kosten-loeschen-retour": {
-          "statut": "PASS",
-          "lu": {
-            "tag_der_probe": "2026-11-16",
-            "papierkorb_details": {
-              "n": 1,
-              "summaries": [
-                "🗑 Papierkorb — entfernte Kostenpositionen (2)"
+            "nach_neuladen": {
+              "vorlage_zeile": "📄 Urlaubsantrag-Vorlage: 📎 VT2609 BE verwaltung urlaub-vorlage EX0KQ5.png · p-rolle-verwaltung@josan-test.invalid · 07.10.2026, 10:06 🗑 Vorlage entfernen 📤 Vorlage hochladen",
+              "vorlage_zeile_roh": "📄 Urlaubsantrag-Vorlage:📎 VT2609 BE verwaltung urlaub-vorlage EX0KQ5.png· p-rolle-verwaltung@josan-test.invalid · 07.10.2026, 10:06🗑 Vorlage entfernen📤 Vorlage hochladen",
+              "vorlage_datei": "📎 VT2609 BE verwaltung urlaub-vorlage EX0KQ5.png",
+              "datei_feld": true,
+              "verfall_knopf": true,
+              "verfall_testid": "verfall-zurueck-2026",
+              "verfall_bandeau": "⚠ Der Verfall des Vorjahres-Übertrags ist für dieses Jahr gebucht · 07.10.2026, 10:07 ↩ Verfall aufheben",
+              "zeilen": [
+                {
+                  "i": 0,
+                  "mitarbeiter": "🏖 BE-Probe Verwaltung",
+                  "anspruch": "—",
+                  "anspruch_titel": "",
+                  "genommen": "0",
+                  "uebertrag": "0",
+                  "rest": "—",
+                  "verfaellt": "30.03.2026",
+                  "bearbeitbar": true,
+                  "in_bearbeitung": false
+                },
+                {
+                  "i": 1,
+                  "mitarbeiter": "🏖 M01 Jonas Weber",
+                  "anspruch": "28",
+                  "anspruch_titel": "",
+                  "genommen": "7",
+                  "uebertrag": "1VERFALLEN",
+                  "rest": "21",
+                  "verfaellt": "30.03.2026",
+                  "bearbeitbar": true,
+                  "in_bearbeitung": false
+                },
+                {
+                  "i": 2,
+                  "mitarbeiter": "🏖 M02 Emre Kaya",
+                  "anspruch": "28",
+                  "anspruch_titel": "",
+                  "genommen": "7",
+                  "uebertrag": "1VERFALLEN",
+                  "rest": "21",
+                  "verfaellt": "30.03.2026",
+                  "bearbeitbar": true,
+                  "in_bearbeitung": false
+                },
+                {
+                  "i": 3,
+                  "mitarbeiter": "🏖 M03 Camille Perrin",
+                  "anspruch": "28",
+                  "anspruch_titel": "",
+                  "genommen": "7",
+                  "uebertrag": "1VERFALLEN",
+                  "rest": "21",
+                  "verfaellt": "30.03.2026",
+                  "bearbeitbar": true,
+                  "in_bearbeitung": false
+                },
+                {
+                  "i": 4,
+                  "mitarbeiter": "🏖 M04 Oliver Grant",
+                  "anspruch": "28",
+                  "anspruch_titel": "",
+                  "genommen": "6",
+                  "uebertrag": "1VERFALLEN",
+                  "rest": "22",
+                  "verfaellt": "30.03.2026",
+                  "bearbeitbar": true,
+                  "in_bearbeitung": false
+                },
+                {
+                  "i": 5,
+                  "mitarbeiter": "🏖 M05 Lukas Brandt",
+                  "anspruch": "28",
+                  "anspruch_titel": "",
+                  "genommen": "6",
+                  "uebertrag": "1VERFALLEN",
+                  "rest": "22",
+                  "verfaellt": "30.03.2026",
+                  "bearbeitbar": true,
+                  "in_bearbeitung": false
+                },
+                {
+                  "i": 6,
+                  "mitarbeiter": "🏖 M06 Andrei Popescu",
+                  "anspruch": "28",
+                  "anspruch_titel": "",
+                  "genommen": "6",
+                  "uebertrag": "1VERFALLEN",
+                  "rest": "22",
+                  "verfaellt": "30.03.2026",
+                  "bearbeitbar": true,
+                  "in_bearbeitung": false
+                },
+                {
+                  "i": 7,
+                  "mitarbeiter": "🏖 M07 Kamil Nowak",
+                  "anspruch": "28",
+                  "anspruch_titel": "",
+                  "genommen": "6",
+                  "uebertrag": "1VERFALLEN",
+                  "rest": "22",
+                  "verfaellt": "30.03.2026",
+                  "bearbeitbar": true,
+                  "in_bearbeitung": false
+                },
+                {
+                  "i": 8,
+                  "mitarbeiter": "🏖 M08 Léa Martin",
+                  "anspruch": "28",
+                  "anspruch_titel": "",
+                  "genommen": "6",
+                  "uebertrag": "1VERFALLEN",
+                  "rest": "22",
+                  "verfaellt": "30.03.2026",
+                  "bearbeitbar": true,
+                  "in_bearbeitung": false
+                },
+                {
+                  "i": 9,
+                  "mitarbeiter": "🏖 M09 Mehmet Yıldız",
+                  "anspruch": "28",
+                  "anspruch_titel": "",
+                  "genommen": "6",
+                  "uebertrag": "1VERFALLEN",
+                  "rest": "22",
+                  "verfaellt": "30.03.2026",
+                  "bearbeitbar": true,
+                  "in_bearbeitung": false
+                },
+                {
+                  "i": 10,
+                  "mitarbeiter": "🏖 M10 Tobias Reim",
+                  "anspruch": "28",
+                  "anspruch_titel": "",
+                  "genommen": "6",
+                  "uebertrag": "1VERFALLEN",
+                  "rest": "22",
+                  "verfaellt": "30.03.2026",
+                  "bearbeitbar": true,
+                  "in_bearbeitung": false
+                },
+                {
+                  "i": 11,
+                  "mitarbeiter": "🏖 M11 Sarah Collins",
+                  "anspruch": "28",
+                  "anspruch_titel": "",
+                  "genommen": "6",
+                  "uebertrag": "1VERFALLEN",
+                  "rest": "22",
+                  "verfaellt": "30.03.2026",
+                  "bearbeitbar": true,
+                  "in_bearbeitung": false
+                },
+                {
+                  "i": 12,
+                  "mitarbeiter": "🏖 M12 Ioana Dumitru",
+                  "anspruch": "14",
+                  "anspruch_titel": "",
+                  "genommen": "6",
+                  "uebertrag": "1VERFALLEN",
+                  "rest": "8",
+                  "verfaellt": "30.03.2026",
+                  "bearbeitbar": true,
+                  "in_bearbeitung": false
+                },
+                {
+                  "i": 13,
+                  "mitarbeiter": "🏖 M13 Piotr Zieliński",
+                  "anspruch": "28",
+                  "anspruch_titel": "",
+                  "genommen": "6",
+                  "uebertrag": "1VERFALLEN",
+                  "rest": "22",
+                  "verfaellt": "30.03.2026",
+                  "bearbeitbar": true,
+                  "in_bearbeitung": false
+                },
+                {
+                  "i": 14,
+                  "mitarbeiter": "🏖 M14 Stefan Huber",
+                  "anspruch": "28",
+                  "anspruch_titel": "",
+                  "genommen": "6",
+                  "uebertrag": "1VERFALLEN",
+                  "rest": "22",
+                  "verfaellt": "30.03.2026",
+                  "bearbeitbar": true,
+                  "in_bearbeitung": false
+                },
+                {
+                  "i": 15,
+                  "mitarbeiter": "🏖 M15 Burak Şahin",
+                  "anspruch": "28",
+                  "anspruch_titel": "",
+                  "genommen": "7",
+                  "uebertrag": "2VERFALLEN",
+                  "rest": "21",
+                  "verfaellt": "30.03.2026",
+                  "bearbeitbar": true,
+                  "in_bearbeitung": false
+                }
               ]
             },
-            "rueckstand_im_korb": 1,
-            "rueckstaende": [
-              {
-                "testid": "kosten-zurueck-25fd8259-d9cb-425a-bab6-16afdb1f134f",
-                "zeile": "VT2609-BE Kostenposition zum Entfernen 9,99 € ENTFERNT · 07.10.2026, 10:08 ↩ Wiederherstellen 07.10.26 📝 VT2609-BE retr",
-                "weg": true,
-                "refus": null,
-                "ausgang": "revenue au tableau des coûts"
-              }
-            ],
-            "rueckstand": "les 1 pièce(s) laissées par les tours précédents sont revenues au tableau",
-            "papierkorb_n": 1,
-            "rueckweg_bezeugt": 1,
-            "vorbereitung": {
-              "bezeichnung": "VT2609-BE Kostenposition zum Entfernen #197224484",
-              "betrag": 9.99,
-              "formular": {
-                "da": true,
-                "labels": [
-                  "KATEGORIE * Steuern & Versicherung (Kfz) PSA & K",
-                  "BEZEICHNUNG",
-                  "BETRAG (€) *",
-                  "DATUM Datum wählen 📅",
-                  "VERTEILUNG Direkt (Baustelle/global) Pauschal (p",
-                  "BAUSTELLE (OPTIONAL, FÜR DIREKTE ZUORDNUNG) — ke",
-                  "FAHRZEUG (LEASING/VERSICHERUNG — AUS FUHRPARK) —",
-                  "MITARBEITER (OPTIONAL) — kein Mitarbeiter genann"
-                ],
-                "felder": 8,
-                "knoepfe": [
-                  "Speichern",
-                  "Abbrechen"
-                ],
-                "gesperrt": []
-              },
-              "felder": {
-                "kategorie": {
-                  "ok": true,
-                  "gewaehlt": "Ausbildung",
-                  "wegen": "label"
-                },
-                "bezeichnung": {
-                  "ok": true,
-                  "gelesen": "VT2609-BE Kostenposition zum Entfernen #197224484",
-                  "wegen": "label"
-                },
-                "betrag": {
-                  "ok": true,
-                  "gelesen": "9.99",
-                  "wegen": "label"
-                },
-                "datum": {
-                  "ok": true,
-                  "gelesen": "2026-11-16",
-                  "wegen": "label"
-                },
-                "verteilung": {
-                  "ok": true,
-                  "gewaehlt": "Direkt (Baustelle/global)",
-                  "wegen": "label"
-                }
-              },
-              "gewaehlt": {
-                "kategorie": "Ausbildung",
-                "verteilung": "Direkt (Baustelle/global)"
-              },
-              "antwort": {
-                "text": "✓ Kostenposition gespeichert",
-                "typ": "ok",
-                "nach_s": 11
-              },
-              "sekunden": 0,
-              "schreibungen": null
-            },
-            "zeile_vorher": "AUSBILDUNG VT2609-BE Kostenposition zum Entfernen #197224484 global Direkt (Baustelle/global) 16.11.26 9,99 € ✎ 🗑",
-            "klick_entfernen": {
+            "entfernt": {
               "ok": true,
-              "text": "🗑",
-              "rect": {
-                "x": 1215,
-                "y": 442,
-                "w": 8,
-                "h": 16
+              "boite": {
+                "titel": "🗑 Urlaubsantrag-Vorlage entfernen — Grund ist Pflicht ×",
+                "text": "VT2609 BE verwaltung urlaub-vorlage EX0KQ5.png",
+                "details": "Die Mitarbeiter finden danach keine Vorlage mehr beim Urlaubsantrag, bis eine neue hochgeladen wird. Die Datei wird gelöscht; im Verlauf bleibt stehen, welche Vorlage entfernt wurde, durch wen und warum.",
+                "eingabe": true,
+                "wort": null
               },
-              "zeile": "AUSBILDUNG VT2609-BE Kostenposition zum Entfernen #197224484 global Direkt (Baustelle/global) 16.11.26 9,99 € ✎ 🗑"
-            },
-            "frage_entfernen": {
-              "da": true,
-              "text": "🗑 Kostenposition wirklich entfernen? × VT2609-BE Kostenposition zum Entfernen #197224484 · 9,99 € · 16.11.26 Die Position wandert in den Papierkorb — Betrag und Zuordnung bleiben lesbar und können mit Grund zurückgeholt werden. Grund (Pflicht) Abbrechen Entfernen",
-              "wort": null,
-              "hatEingabe": true,
-              "knoepfe": [
-                "Abbrechen",
-                "Entfernen"
-              ],
-              "okOffen": false
-            },
-            "antwort_entfernen": {
-              "typ": "ok",
-              "text": "Kostenposition entfernt",
-              "zeit": 1791360110014
-            },
-            "verschwunden_sekunden": 0,
-            "im_papierkorb": "VT2609-BE Kostenposition zum Entfernen #197224484 9,99 € ENTFERNT · 07.10.2026, 10:01 ↩ Wiederherstellen 16.11.26 📝 VT2609-BE retrait d essai (bloc BE, fonction verwaltung-kosten-loeschen-retour)",
-            "testids_im_korb": [
-              "kosten-zurueck-20cebe28-61e6-432e-b896-d5d6dd1c7ac4"
-            ],
-            "klick_retour": {
-              "ok": true,
-              "text": "↩ Wiederherstellen",
-              "rect": {
-                "x": 1073,
-                "y": 715,
-                "w": 143,
-                "h": 36
-              },
-              "zeile": "VT2609-BE Kostenposition zum Entfernen #197224484 9,99 € ENTFERNT · 07.10.2026, 10:01 ↩ Wiederherstellen 16.11.26 📝 VT2609-BE retrait d essai (bloc BE, fonction verwaltung-kosten-loeschen-retour)"
-            },
-            "frage_retour": {
-              "da": true,
-              "text": "? Kostenposition wiederherstellen — Grund ist Pflicht × VT2609-BE Kostenposition zum Entfernen #197224484 · 9,99 € · 16.11.26 Der Betrag zählt wieder in der Rentabilität, mit seiner Zuordnung. Der Vorgang steht mit deinem Namen und diesem Grund im Verlauf. Grund (Pflicht) Abbrechen Wiederherstellen",
-              "wort": null,
-              "hatEingabe": true,
-              "knoepfe": [
-                "Abbrechen",
-                "Wiederherstellen"
-              ],
-              "okOffen": false
-            },
-            "antwort_retour": {
-              "typ": "ok",
-              "text": "Kostenposition wiederhergestellt — im Verlauf dokumentiert",
-              "zeit": 1791360121258
-            },
-            "retour_sekunden": 0,
-            "zeile_nachher": "AUSBILDUNG VT2609-BE Kostenposition zum Entfernen #197224484 global Direkt (Baustelle/global) 16.11.26 9,99 € ✎ 🗑"
+              "zeile_vorher_neuladen": "📄 Urlaubsantrag-Vorlage:noch keine — bitte hochladen; die Mitarbeiter laden sie herunter, füllen sie aus und reichen sie mit dem Antrag ein.📤 Vorlage hochladen",
+              "zeile_nachher": "📄 Urlaubsantrag-Vorlage: noch keine — bitte hochladen; die Mitarbeiter laden sie herunter, füllen sie aus und reichen sie mit dem Antrag ein. 📤 Vorlage hochladen",
+              "gesagt": []
+            }
           },
           "grund": "",
           "be": [
-            "verwaltung-kosten-loeschen-retour"
+            "verwaltung-urlaub-vorlage"
           ]
         },
         "navi_wahl_personal_kosten_medizin_unterlagen": {
@@ -615,16 +496,29 @@
           "imMenu": 24
         },
         "geste:BE|verwaltung|verwaltung-medizinisch-hochladen": {
-          "statut": "FAIL",
+          "statut": "PASS",
           "lu": {
-            "karten_vorher": 35,
-            "kopf_vorher": "MEDIZINISCHE UNTERLAGEN (35)",
-            "echeances_prises": [
-              "2027-10-07",
-              "2027-10-08"
-            ],
-            "ablauf": "2027-10-09",
+            "monat": {
+              "bekannt": true,
+              "offen": true,
+              "monat": "2026-10",
+              "geschlossen": [
+                "2026-09"
+              ],
+              "lu": {
+                "angezeigt": "2026-10",
+                "ikone": "📋",
+                "andere": [
+                  "2026-09"
+                ]
+              }
+            },
+            "karten_vorher": 32,
+            "kopf_vorher": "MEDIZINISCHE UNTERLAGEN (32)",
+            "echeances_prises": [],
+            "ablauf": "2027-10-07",
             "saisie": {
+              "ids_vorher": 32,
               "formular": {
                 "da": true,
                 "labels": [
@@ -656,31 +550,111 @@
               "antwort": {
                 "text": "✓ Medizinisches Dokument gespeichert",
                 "typ": "ok",
-                "nach_s": 4
+                "nach_s": 5
               },
-              "sekunden": 180.7,
-              "schreibungen": {
+              "sekunden": 0.2,
+              "schreibungen": null
+            },
+            "dokument_id": "b41f00d7-6cdd-4f62-8ce4-e5f15e715323",
+            "karten_nachher": 33,
+            "karte": "🔒 Psychologische Untersuchung👤 M15 Burak Şahin⏳ 07.10.27🔓 Öffnen (protokolliert)🗑",
+            "kopf_nachher": "MEDIZINISCHE UNTERLAGEN (33)",
+            "karten_mit_ablauf": 1,
+            "piece": {
+              "id": "b41f00d7-6cdd-4f62-8ce4-e5f15e715323",
+              "stand": "weg"
+            },
+            "retrait": {
+              "ok": true,
+              "archiviert": true,
+              "archiv": {
                 "ok": true,
                 "sekunden": 0,
-                "inFlight": 0
+                "wort": "LÖSCHEN",
+                "antwort": {
+                  "typ": "ok",
+                  "text": "🗑 Dokument gelöscht",
+                  "zeit": 1791360663682
+                }
+              },
+              "purge": {
+                "ok": true,
+                "sekunden": 0,
+                "antwort": {
+                  "typ": "ok",
+                  "text": "Dokument endgültig gelöscht — im Verlauf dokumentiert",
+                  "zeit": 1791360681162
+                }
               }
+            },
+            "nachlese": {
+              "ergebnisse": [
+                {
+                  "ablauf": "2027-10-07",
+                  "quelle": "17.09 · verwaltung-medizinisch-hochladen",
+                  "id": "a671c5f8-1942-4ce2-a9bf-5cf2945d39dd",
+                  "stand": "entfernt"
+                },
+                {
+                  "ablauf": "2027-10-08",
+                  "quelle": "17.09 · verwaltung-medizinisch-oeffnen",
+                  "id": "9804e3ae-6195-4400-98bb-56b9bda84fc3",
+                  "stand": "entfernt"
+                },
+                {
+                  "ablauf": "2028-10-07",
+                  "quelle": "17.09 · verwaltung-medizinisch-loeschen",
+                  "id": "b9710f8b-608b-4ffa-9952-cc9a27b43c75",
+                  "stand": "entfernt"
+                },
+                {
+                  "ablauf": "2027-10-09",
+                  "quelle": "23.09 tour 4 · verwaltung-medizinisch-hochladen",
+                  "id": "4a59bb1f-b27b-429c-b3f2-5d6c07227ef6",
+                  "stand": "entfernt"
+                },
+                {
+                  "ablauf": "2027-10-10",
+                  "quelle": "23.09 tour 4 · verwaltung-medizinisch-oeffnen",
+                  "id": "e34b2862-aacf-4330-9bdc-e1b656923c34",
+                  "stand": "entfernt"
+                },
+                {
+                  "ablauf": "2028-10-08",
+                  "quelle": "23.09 tour 4 · verwaltung-medizinisch-loeschen",
+                  "id": "3818891a-626b-4d68-9bd6-433ed05f18c1",
+                  "stand": "entfernt"
+                }
+              ],
+              "halb": []
             }
           },
-          "grund": "la pièce médicale de M15 Burak Şahin (échéance 2027-10-09) ne se relit pas dans « MEDIZINISCHE UNTERLAGEN » après 180.7 s · la porte a dit « ✓ Medizinisches Dokument gespeichert » (ok, après 4 s)",
+          "grund": "",
           "be": [
             "verwaltung-medizinisch-hochladen"
           ]
         },
         "geste:BE|verwaltung|verwaltung-medizinisch-oeffnen": {
-          "statut": "BLOCKED",
+          "statut": "PASS",
           "lu": {
-            "karten_des_traegers": 0,
-            "echeances_prises": [
-              "2027-10-07",
-              "2027-10-08",
-              "2027-10-09"
-            ],
+            "monat": {
+              "bekannt": true,
+              "offen": true,
+              "monat": "2026-10",
+              "geschlossen": [
+                "2026-09"
+              ],
+              "lu": {
+                "angezeigt": "2026-10",
+                "ikone": "📋",
+                "andere": [
+                  "2026-09"
+                ]
+              }
+            },
+            "echeances_prises": [],
             "vorbereitung": {
+              "ids_vorher": 32,
               "formular": {
                 "da": true,
                 "labels": [
@@ -714,26 +688,87 @@
                 "typ": "ok",
                 "nach_s": 4
               },
-              "sekunden": 180.7,
-              "schreibungen": {
+              "sekunden": 0,
+              "schreibungen": null
+            },
+            "ablauf": "2027-10-07",
+            "dokument_id": "7d6a6a6f-8ad5-4038-b514-96cdfc7508bf",
+            "karte": "🔒 Psychologische Untersuchung👤 M15 Burak Şahin⏳ 07.10.27🔓 Öffnen (protokolliert)🗑",
+            "protokoll_vorher": 0,
+            "protokoll_erste_vorher": null,
+            "klick": {
+              "ok": true,
+              "text": "🔓 Öffnen (protokolliert)",
+              "rect": {
+                "x": 994,
+                "y": 488,
+                "w": 171,
+                "h": 36
+              },
+              "zeile": "🔒 Psychologische Untersuchung 👤 M15 BURAK ŞAHIN ⏳ 07.10.27 🔓 Öffnen (protokolliert) 🗑"
+            },
+            "antwort": {
+              "typ": "ok",
+              "text": "🔒 Zugriff protokolliert (DSGVO) · keine Datei hinterlegt",
+              "zeit": 1791360691816
+            },
+            "sekunden": 0,
+            "protokoll_nachher": 1,
+            "protokoll_erste_nachher": "7.10.2026, 10:11:28 M15 Burak Şahin Verwaltung",
+            "piece": {
+              "id": "7d6a6a6f-8ad5-4038-b514-96cdfc7508bf",
+              "stand": "weg"
+            },
+            "retrait": {
+              "ok": true,
+              "archiviert": true,
+              "archiv": {
                 "ok": true,
                 "sekunden": 0,
-                "inFlight": 0
+                "wort": "LÖSCHEN",
+                "antwort": {
+                  "typ": "ok",
+                  "text": "🗑 Dokument gelöscht",
+                  "zeit": 1791360701849
+                }
+              },
+              "purge": {
+                "ok": true,
+                "sekunden": 0,
+                "antwort": {
+                  "typ": "ok",
+                  "text": "Dokument endgültig gelöscht — im Verlauf dokumentiert",
+                  "zeit": 1791360729549
+                }
               }
             }
           },
-          "grund": "aucune pièce médicale à ouvrir, et le dépôt d essai a échoué : la pièce médicale de M15 Burak Şahin (échéance 2027-10-10) ne se relit pas dans « MEDIZINISCHE UNTERLAGEN » après 180.7 s · la porte a dit « ✓ Medizinisches Dokument gespeichert » (ok, après 4 s)",
+          "grund": "",
           "be": [
             "verwaltung-medizinisch-oeffnen"
           ]
         },
         "geste:BE|verwaltung|verwaltung-medizinisch-loeschen": {
-          "statut": "FAIL",
+          "statut": "PASS",
           "lu": {
-            "echeances_prises": [
-              "2028-10-07"
-            ],
+            "monat": {
+              "bekannt": true,
+              "offen": true,
+              "monat": "2026-10",
+              "geschlossen": [
+                "2026-09"
+              ],
+              "lu": {
+                "angezeigt": "2026-10",
+                "ikone": "📋",
+                "andere": [
+                  "2026-09"
+                ]
+              }
+            },
+            "echeances_prises": [],
             "vorbereitung": {
+              "ids_vorher": 32,
               "formular": {
                 "da": true,
                 "labels": [
@@ -765,335 +800,81 @@
               "antwort": {
                 "text": "✓ Medizinisches Dokument gespeichert",
                 "typ": "ok",
-                "nach_s": 4
+                "nach_s": 8
               },
-              "sekunden": 180.8,
-              "schreibungen": {
-                "ok": true,
-                "sekunden": 0,
-                "inFlight": 0
-              }
-            }
-          },
-          "grund": "la pièce à retirer n a pas pu être déposée : la pièce médicale de M15 Burak Şahin (échéance 2028-10-08) ne se relit pas dans « MEDIZINISCHE UNTERLAGEN » après 180.8 s · la porte a dit « ✓ Medizinisches Dokument gespeichert » (ok, après 4 s)",
-          "be": [
-            "verwaltung-medizinisch-loeschen"
-          ]
-        },
-        "navi_wahl_personal_kosten_psa_kleidung": {
-          "wo": "data-view",
-          "imGruppe": 7,
-          "imMenu": 24
-        },
-        "geste:BE|verwaltung|verwaltung-psa-livraison": {
-          "statut": "PASS",
-          "lu": {
-            "tag_der_probe": "2026-11-16",
-            "artikel": {
-              "schon_da": true,
-              "zeile": "🦺 VT2609-BE Warnweste L 5 Stück — ✎ 🗑"
+              "sekunden": 0,
+              "schreibungen": null
             },
-            "bestand_beim_ankommen": 5,
-            "geliefert_aus_fruheren_touren": 1,
-            "rueckstaende": [
-              {
-                "token": "VT2609-BE Lieferant 650359491",
-                "zeile": "🛒 VT2609-BE Warnweste 5 VT2609-BE Lieferant 650359491 07.10.26 99,00 € GELIEFERT ↩ Lieferung zurücknehmen 🗑",
-                "weg": true,
-                "refus": null,
-                "ausgang": "repassé à « bestellt » : stock et Kostenposition rendus"
-              }
-            ],
-            "rueckstand_lieferant": [
-              "VT2609-BE Lieferant 650359491"
-            ],
-            "rueckstand": "les 1 livraison(s) laissées par les tours précédents sont reprises",
-            "vorbereitung": {
-              "form": {
-                "da": true,
-                "labels": [
-                  "ARTIKEL — frei (ohne Bestandsbuchung) — VT2609-B",
-                  "BEZEICHNUNG (FREI)",
-                  "MENGE *",
-                  "LIEFERANT",
-                  "BETRAG (€)",
-                  "DATUM Datum wählen 📅",
-                  "STATUS offen bestellt"
-                ],
-                "felder": 7,
-                "knoepfe": [
-                  "Speichern",
-                  "Abbrechen"
-                ],
-                "gesperrt": []
-              },
-              "felder": {
-                "artikel": {
-                  "ok": true,
-                  "gewaehlt": "VT2609-BE Warnweste",
-                  "wegen": "label"
-                },
-                "menge": {
-                  "ok": true,
-                  "gelesen": "5",
-                  "wegen": "label"
-                },
-                "lieferant": {
-                  "ok": true,
-                  "gelesen": "VT2609-BE Lieferant 197224484",
-                  "wegen": "label"
-                },
-                "betrag": {
-                  "ok": true,
-                  "gelesen": "99",
-                  "wegen": "label"
-                },
-                "datum": {
-                  "ok": true,
-                  "gelesen": "2026-11-16",
-                  "wegen": "label"
-                },
-                "status": {
-                  "ok": true,
-                  "gewaehlt": "bestellt",
-                  "wegen": "label"
-                }
-              },
-              "sekunden": 0
-            },
-            "zeile_vorher": "🛒 VT2609-BE Warnweste 5 VT2609-BE Lieferant 197224484 16.11.26 99,00 € BESTELLT 📦 geliefert✎ 🗑",
-            "status_vorher": {
-              "klasse": "blau",
-              "text": "BESTELLT"
-            },
-            "bestand_vorher": 0,
-            "kosten_vorher": {
-              "ok": true,
+            "typ": "Psychologische Untersuchung",
+            "ablauf": "2028-10-07",
+            "karte": "🔒 Psychologische Untersuchung👤 M15 Burak Şahin⏳ 07.10.28🔓 Öffnen (protokolliert)🗑",
+            "dokument_id": "e08dfd58-c66e-40e8-8623-2585c7805a98",
+            "karten_mit_ablauf": 1,
+            "karten_vorher": 33,
+            "cible": "07.10.28",
+            "archiv_vorher": {
               "n": 0,
-              "zeilen": [],
-              "rueckweg_zeugen": 1
+              "ids": []
             },
-            "rueckweg_bezeugt": [
-              "1 × kosten-zurueck-… (Papierkorb des Kostenpositionen)"
-            ],
-            "klick_buchen": {
+            "klick": {
               "ok": true,
-              "text": "📦 geliefert",
+              "text": "🗑",
               "rect": {
-                "x": 1094,
-                "y": 441,
-                "w": 97,
-                "h": 36
+                "x": 1172,
+                "y": 566,
+                "w": 44,
+                "h": 44
               },
-              "zeile": "🛒 VT2609-BE Warnweste 5 VT2609-BE Lieferant 197224484 16.11.26 99,00 € BESTELLT 📦 geliefert✎ 🗑"
+              "zeile": "🔒 Psychologische Untersuchung 👤 M15 BURAK ŞAHIN ⏳ 07.10.28 🔓 Öffnen (protokolliert) 🗑"
             },
-            "frage_buchen": {
+            "frage": {
               "da": true,
-              "text": "? Bestellung als geliefert buchen? × Bestand wird erhöht und die Kosten fließen in die Statistik (PSA & Kleidung). Abbrechen Buchen",
-              "wort": null,
-              "hatEingabe": false,
-              "knoepfe": [
-                "Abbrechen",
-                "Buchen"
-              ],
-              "okOffen": true
-            },
-            "antwort_buchen": {
-              "typ": "ok",
-              "text": "✓ Geliefert — Bestand & Kosten gebucht",
-              "zeit": 1791360701794
-            },
-            "lieferung_sekunden": 0,
-            "bestand_nach_lieferung": 5,
-            "status_nach_lieferung": {
-              "klasse": "gruen",
-              "text": "GELIEFERT"
-            },
-            "kosten_nach_lieferung": {
-              "ok": true,
-              "n": 1,
-              "zeilen": [
-                "PSA & KLEIDUNG PSA-Bestellung: VT2609-BE Warnweste ×5 global Pauschal (pro Kopf & Tag) 16.11.26 99,00 € ✎ 🗑"
-              ],
-              "rueckweg_zeugen": 1
-            },
-            "klick_storno": {
-              "ok": true,
-              "text": "↩ Lieferung zurücknehmen",
-              "rect": {
-                "x": 1031,
-                "y": 547,
-                "w": 189,
-                "h": 36
-              },
-              "zeile": "🛒 VT2609-BE Warnweste 5 VT2609-BE Lieferant 197224484 16.11.26 99,00 € GELIEFERT ↩ Lieferung zurücknehmen 🗑"
-            },
-            "frage_storno": {
-              "da": true,
-              "text": "? Lieferung zurücknehmen — Grund ist Pflicht × VT2609-BE Warnweste · ×5 · 99,00 € Der Bestand geht um die gelieferte Menge zurück und die Kostenposition verlässt die Statistik. Die Bestellung bleibt bestehen und steht wieder auf „bestellt“. Grund (Pflicht) Abbrechen Zurücknehmen",
-              "wort": null,
+              "text": "🗑 Medizinisches Dokument löschen? × Psychologische Untersuchung · M15 Burak Şahin · bis 07.10.28 Grund * Zum Bestätigen dieses Wort eingeben: LÖSCHEN Abbrechen OK, löschen",
+              "wort": "LÖSCHEN",
               "hatEingabe": true,
               "knoepfe": [
                 "Abbrechen",
-                "Zurücknehmen"
+                "OK, löschen"
               ],
               "okOffen": false
             },
-            "antwort_storno": {
+            "wort": "LÖSCHEN",
+            "frage_grund": {
+              "verlangt": true,
+              "gelesen": "VT2609-BE retrait de la pièce d essai déposée par ce lot (bloc BE, fonction verwaltung-medizinisch-loeschen, lauf 217060845)"
+            },
+            "antwort": {
               "typ": "ok",
-              "text": "Lieferung zurückgenommen — im Verlauf dokumentiert",
-              "zeit": 1791360714373
+              "text": "🗑 Dokument gelöscht",
+              "zeit": 1791360760895
             },
-            "storno_sekunden": 0,
-            "bestand_nach_storno": 0,
-            "status_nach_storno": {
-              "klasse": "blau",
-              "text": "BESTELLT"
-            },
-            "kosten_nach_storno": {
-              "ok": true,
-              "n": 0,
-              "zeilen": [],
-              "rueckweg_zeugen": 1
-            },
-            "bilanz": {
-              "bestand": [
-                0,
-                5,
-                0
-              ],
-              "kosten": [
-                0,
-                1,
-                0
+            "sekunden": 0,
+            "karten_nachher": 32,
+            "archiv_nachher": {
+              "n": 1,
+              "ids": [
+                "e08dfd58-c66e-40e8-8623-2585c7805a98"
               ]
             },
-            "schreibungen": {
+            "archiv_zeile": "🗃 Psychologische Untersuchung ENTFERNT · 07.10.2026, 10:12 ↩ Wiederherstellen 🗑 Endgültig löschen ⏳ bis: 07.10.28",
+            "archiv_neue_id": "e08dfd58-c66e-40e8-8623-2585c7805a98",
+            "purge": {
               "ok": true,
               "sekunden": 0,
-              "inFlight": 0
+              "antwort": {
+                "typ": "ok",
+                "text": "Dokument endgültig gelöscht — im Verlauf dokumentiert",
+                "zeit": 1791360782318
+              }
+            },
+            "piece": {
+              "id": "e08dfd58-c66e-40e8-8623-2585c7805a98",
+              "stand": "weg"
             }
           },
           "grund": "",
           "be": [
-            "verwaltung-psa-livraison"
-          ]
-        },
-        "navi_wahl_steuerung_monat_statistik": {
-          "wo": "data-view",
-          "imGruppe": 1,
-          "imMenu": 24
-        },
-        "geste:BE|verwaltung|verwaltung-psa-bestellung-loeschen-retour": {
-          "statut": "PASS",
-          "lu": {
-            "bestellung": "🛒 VT2609 BE verwaltung 2026-10-07",
-            "schluessel": "VT2609 BE verwaltung 2026-10-07",
-            "herkunft": "reprise du Papierkorb d un lauf precedent (le retour a abouti : le mois de cette commande est ouvert)",
-            "lieferant": "VT2609 BE verwaltung (Probe)",
-            "datum": "2026-10-07",
-            "monate_geschlossen": [
-              "2026-09"
-            ],
-            "monate_gelesen": true,
-            "monate_grund": null,
-            "kandidaten": [
-              "2026-10-07",
-              "2026-11-07",
-              "2026-12-07",
-              "2027-01-07"
-            ],
-            "anlegen_versuche": [],
-            "korb_versuche": [
-              {
-                "titel": "🛒 VT2609 BE verwaltung 2026-10-07",
-                "datum": "2026-10-07",
-                "ok": true,
-                "grund": null
-              }
-            ],
-            "reste_gesperrt": [],
-            "vorher": {
-              "anzahl": 3,
-              "summen": [
-                "OFFEN/BESTELLT 253,50 €",
-                "GELIEFERT (IN STATISTIK) 0,00 €"
-              ]
-            },
-            "rueckweg_vorab": "prouve par le retour deja reussi d un reste du Papierkorb",
-            "angelegt": {
-              "i": 3,
-              "artikel": "🛒 VT2609 BE verwaltung 2026-10-07",
-              "menge": "1",
-              "lieferant": "VT2609 BE verwaltung (Probe)",
-              "datum": "07.10.26",
-              "betrag": "0,00 €",
-              "stand": "OFFEN",
-              "standKlasse": "kf-chip orange"
-            },
-            "betrag_null_gelesen": true,
-            "frage_zurueck_vorab": {
-              "texte": "? Bestellung wiederherstellen — Grund ist Pflicht × VT2609 BE verwaltung 2026-10-07 · VT2609 BE verwaltung (Probe) · 0,00 € Die Bestellung kehrt mit Lieferant, Betrag und Datum zurück. War sie geliefert, kommen Bestand und Kostenposition genauso zurück — auf einem abgeschlossenen Monat verweigert die Tür. Grund (Pflicht) Abbrechen Wiederherstellen",
-              "hatEingabe": true,
-              "knoepfe": [
-                "Abbrechen",
-                "Wiederherstellen"
-              ]
-            },
-            "frage_loeschen": {
-              "texte": "? Bestellung entfernen — warum? (Pflicht) × VT2609 BE verwaltung 2026-10-07 · ×1 · VT2609 BE verwaltung (Probe) · 0,00 € Die Bestellung wandert in den Papierkorb. War sie geliefert, gehen Bestand und Kostenposition zurück — beim Wiederherstellen kommen beide genau so zurück. Grund (Pflicht) Abbrechen In den Papierkorb",
-              "hatEingabe": true,
-              "knoepfe": [
-                "Abbrechen",
-                "In den Papierkorb"
-              ]
-            },
-            "frage_zurueck": {
-              "texte": "? Bestellung wiederherstellen — Grund ist Pflicht × VT2609 BE verwaltung 2026-10-07 · VT2609 BE verwaltung (Probe) · 0,00 € Die Bestellung kehrt mit Lieferant, Betrag und Datum zurück. War sie geliefert, kommen Bestand und Kostenposition genauso zurück — auf einem abgeschlossenen Monat verweigert die Tür. Grund (Pflicht) Abbrechen Wiederherstellen",
-              "hatEingabe": true,
-              "knoepfe": [
-                "Abbrechen",
-                "Wiederherstellen"
-              ]
-            },
-            "im_papierkorb": {
-              "titel": "🛒 VT2609 BE verwaltung 2026-10-07",
-              "chip": "×1 0,00 €",
-              "hinweis": "07.10.26 · Verwaltung · „VT2609 BE verwaltung — retrait de la commande de controle, aller du geste 🗑/↩“",
-              "zurueck": true,
-              "rueckweg": true
-            },
-            "wieder_in_der_liste": {
-              "i": 3,
-              "artikel": "🛒 VT2609 BE verwaltung 2026-10-07",
-              "menge": "1",
-              "lieferant": "VT2609 BE verwaltung (Probe)",
-              "datum": "07.10.26",
-              "betrag": "0,00 €",
-              "stand": "OFFEN",
-              "standKlasse": "kf-chip orange"
-            },
-            "anzahl_nachher": 4,
-            "summen_nachher": [
-              "OFFEN/BESTELLT 253,50 €",
-              "GELIEFERT (IN STATISTIK) 0,00 €"
-            ],
-            "toasts": [
-              "ok: Bestellung wiederhergestellt — im Verlauf dokumentiert",
-              "ok: Bestellung entfernt — im Papierkorb"
-            ],
-            "gewartet_s": {
-              "anlegen": null,
-              "loeschen": 5.1,
-              "zurueck": 2
-            },
-            "rest": "la commande de controle reste dans la liste, statut « offen », 0,00 € : sans livraison elle n ecrit ni stock ni Kostenposition",
-            "nicht_lesbar": "le Verlauf n est pas au menu du profil verwaltung (DISPO_ALLOW) : la trace psa_bestellung_geloescht / _wiederhergestellt existe mais ne se relit pas depuis ce compte",
-            "identisch": true
-          },
-          "grund": "",
-          "be": [
-            "verwaltung-psa-bestellung-loeschen-retour"
+            "verwaltung-medizinisch-loeschen"
           ]
         },
         "navi_wahl_planung_datencenter": {
@@ -1102,342 +883,179 @@
           "imMenu": 24
         },
         "geste:BE|verwaltung|verwaltung-datencenter-pruefen": {
-          "statut": "BLOCKED",
-          "lu": {
-            "zeilen_gesamt": 226,
-            "staende": {
-              "neu": 226
-            },
-            "ohne_sichtbares_suivi": 226,
-            "mit_marke": 0,
-            "mit_notiz": 0,
-            "mit_stand_weg": 0,
-            "gesehen": [
-              {
-                "kategorie": "🩺 KRANK- & URLAUBSNACHWEISE",
-                "name": "be2609-au-bescheinigung-1789626525496.png",
-                "stand": "neu",
-                "notiz": "",
-                "standWeg": false
-              },
-              {
-                "kategorie": "🎓 MITARBEITER-DOKUMENTE",
-                "name": "P-VT2609-M01-Psychologische Untersuchung.pdf",
-                "stand": "neu",
-                "notiz": "",
-                "standWeg": false
-              },
-              {
-                "kategorie": "🎓 MITARBEITER-DOKUMENTE",
-                "name": "P-VT2609-M01-Bahnarzt-Untersuchung.pdf",
-                "stand": "neu",
-                "notiz": "",
-                "standWeg": false
-              },
-              {
-                "kategorie": "🎓 MITARBEITER-DOKUMENTE",
-                "name": "P-VT2609-M01-Aufenthaltstitel und Arbeitserlaubnis.pdf",
-                "stand": "neu",
-                "notiz": "",
-                "standWeg": false
-              },
-              {
-                "kategorie": "🎓 MITARBEITER-DOKUMENTE",
-                "name": "P-VT2609-M01-Prüfungsschein.pdf",
-                "stand": "neu",
-                "notiz": "",
-                "standWeg": false
-              },
-              {
-                "kategorie": "🎓 MITARBEITER-DOKUMENTE",
-                "name": "P-VT2609-M01-Prüfungsschein 100 SI Sicherungsposten.pdf",
-                "stand": "neu",
-                "notiz": "",
-                "standWeg": false
-              },
-              {
-                "kategorie": "🎓 MITARBEITER-DOKUMENTE",
-                "name": "P-VT2609-M01-Prüfungsschein 150 SA Sakra.pdf",
-                "stand": "neu",
-                "notiz": "",
-                "standWeg": false
-              },
-              {
-                "kategorie": "🎓 MITARBEITER-DOKUMENTE",
-                "name": "P-VT2609-M01-Prüfungsschein 200 ARB Arbeiter.pdf",
-                "stand": "neu",
-                "notiz": "",
-                "standWeg": false
-              },
-              {
-                "kategorie": "🎓 MITARBEITER-DOKUMENTE",
-                "name": "P-VT2609-M01-Prüfungsschein 250 BE Bahnerder.pdf",
-                "stand": "neu",
-                "notiz": "",
-                "standWeg": false
-              },
-              {
-                "kategorie": "🎓 MITARBEITER-DOKUMENTE",
-                "name": "P-VT2609-M01-Prüfungsschein 275 MO LF Monteur / Lokführer.pdf",
-                "stand": "neu",
-                "notiz": "",
-                "standWeg": false
-              },
-              {
-                "kategorie": "🎓 MITARBEITER-DOKUMENTE",
-                "name": "P-VT2609-M01-Prüfungsschein 300 SAS Sakra Selbstsicherung.pdf",
-                "stand": "neu",
-                "notiz": "",
-                "standWeg": false
-              },
-              {
-                "kategorie": "🎓 MITARBEITER-DOKUMENTE",
-                "name": "P-VT2609-M01-Prüfungsschein 325 BÜP Bahnübergangsposten.pdf",
-                "stand": "neu",
-                "notiz": "",
-                "standWeg": false
-              }
-            ],
-            "boite_ouverte_sans_ecrire": {
-              "auf": "be2609-au-bescheinigung-1789626525496.png",
-              "status": "neu",
-              "notiz_leer": true,
-              "stand_chip": {
-                "text": "● NEU",
-                "klasse": "wchip blue"
-              },
-              "knoepfe": [
-                "Abbrechen",
-                "Speichern"
-              ],
-              "gueltig_bis": "ohne Ablaufdatum"
-            },
-            "bilanz": [
-              {
-                "wert": "226",
-                "label": "NEU"
-              },
-              {
-                "wert": "0",
-                "label": "IN BEARBEITUNG"
-              },
-              {
-                "wert": "0",
-                "label": "BEARBEITET"
-              },
-              {
-                "wert": "0",
-                "label": "ARCHIVIERT"
-              }
-            ],
-            "leiste": [
-              {
-                "text": "📥 Mein Bereich",
-                "gedrueckt": true
-              },
-              {
-                "text": "🗄 Ganzes Haus",
-                "gedrueckt": false
-              },
-              {
-                "text": "● Nur unerledigte (226)",
-                "gedrueckt": false
-              }
-            ],
-            "schreibend": false,
-            "rest": "RIEN N A ETE ECRIT : aucune boite n a ete enregistree, aucun Bearbeitungsstand n a ete pose"
-          },
-          "grund": "aucune des 226 pieces du Datencenter ne porte la marque « VT2609 BE verwaltung ». Le cycle neu → in_bearbeitung → neu ne se joue que sur une piece VIERGE dont l enregistrement appartient a la recette. POURQUOI PAS SUR UNE PIECE DU MONDE, alors que 226 d entre elles paraissent vierges : l ecran ne sait pas distinguer une piece SANS entree dans state:dateien_status d une piece dont l entree porte deja status:\"neu\" — meme « neu » affiche (chercher `value={d.bearbStatus || \"neu\"}` dans DatencenterView) et meme absence du bouton de retrait (chercher `d.bearbStatus && d.bearbStatus !== \"neu\"`). Or reposer « neu » apres « in_bearbeitung » n est pas un retour : `statusSetzen` remplace l enregistrement entier (chercher `const neu = { ...S, [dateiId]: { status, ts: new Date().toISOString(), bearbeiter` dans dateien/repository.js), donc il poserait le ts de l instant et le bearbeiter du controle par-dessus ceux de celui qui a ramene la piece (`wiederherstellen` pose justement une entree « neu » signee), plus deux lignes de Verlauf. Et « ✕ Stand entfernen » (`statusEntfernen`), le seul effaceur, detruirait cette entree au lieu de la rendre. CE QUE LA PRECONDITION EXIGERAIT : une piece deposee au Datencenter sous un nom portant « VT2609 BE verwaltung ». Cet ecran ne sait pas en deposer (il ne rend que 👁, 🔍, ✎ et 🗑) ; elle se seme par PERSONAL & KOSTEN › Personalakte › Dokumente & Scheine › ＋ Dokument, ou par un depot de Nachweis, sous un compte qui a ce droit",
-          "be": [
-            "verwaltung-datencenter-pruefen"
-          ]
-        },
-        "geste:BE|verwaltung|verwaltung-datencenter-anfordern": {
           "statut": "PASS",
           "lu": {
-            "dokument": {
-              "id": "md:6c5edbb4-52fc-4d7b-9dee-9f55e89b3910",
-              "name": "P-VT2609-M06-Psychologische Untersuchung.pdf",
-              "kategorie": "🎓 MITARBEITER-DOKUMENTE",
-              "bezug": "M06 Andrei Popescu"
+            "monat": {
+              "bekannt": true,
+              "offen": true,
+              "monat": "2026-10",
+              "geschlossen": [
+                "2026-09"
+              ]
             },
-            "dialog": {
-              "titel": "Dokument prüfen",
-              "text": "🔍 Dokument prüfen × 🎓 Mitarbeiter-Dokumente P-VT2609-M06-Psychologische Untersuchung.pdf Zuordnung M06 Andrei Popescu gültig bis 30.09.2026 Stand ● NEU BEARBEITUNGSSTAND ● Neu ◐ In Bearbeitung ✓ Bearbeitet 📦 Archiviert NOTIZ ZUR PRÜFUNG Notiz und Stand gehören zusammen: sie sagen dem nächsten Kollegen, warum diese Datei noch offen ist. Die Datei selbst und ihre Akte bleiben unverändert. Abbrechen 📨 Dokument anfordern Speichern",
-              "gueltigBis": "30.09.2026",
+            "reste_vorher": [],
+            "saat": {
+              "datei": "VT2609 BE verwaltung datencenter-pruefen EX0KQ6.png",
+              "id": "3956600b-a865-4651-9255-d95bc927fa06",
+              "spur": {
+                "ids_vorher": 32,
+                "formular": {
+                  "da": true,
+                  "labels": [
+                    "MITARBEITER * — Mitarbeiter wählen — BE-Probe Ve",
+                    "DOKUMENTTYP (MEDIZINISCH) * — wählen — Psycholog",
+                    "AUSGESTELLT AM Datum wählen 📅",
+                    "ABLAUFDATUM Datum wählen 📅"
+                  ],
+                  "felder": 4,
+                  "knoepfe": [
+                    "📎 Datei anhängen",
+                    "Abbrechen"
+                  ],
+                  "gesperrt": [
+                    {
+                      "text": "Speichern",
+                      "titel": "Zuerst den Mitarbeiter wählen"
+                    }
+                  ]
+                },
+                "garde_vor_wahl": [
+                  {
+                    "text": "Speichern",
+                    "titel": "Zuerst den Mitarbeiter wählen"
+                  }
+                ],
+                "typ": "Psychologische Untersuchung",
+                "datei": "VT2609 BE verwaltung datencenter-pruefen EX0KQ6.png",
+                "datei_angehaengt": "📎 VT2609 BE verwaltung datencenter-pruefen EX0KQ6.png",
+                "garde_nach_wahl": [],
+                "antwort": {
+                  "text": "✓ Medizinisches Dokument gespeichert",
+                  "typ": "ok",
+                  "nach_s": 5
+                },
+                "sekunden": 0,
+                "schreibungen": null
+              }
+            },
+            "dokument": {
+              "id": "md:3956600b-a865-4651-9255-d95bc927fa06",
+              "name": "VT2609 BE verwaltung datencenter-pruefen EX0KQ6.png"
+            },
+            "zeile_vorher": {
+              "id": "md:3956600b-a865-4651-9255-d95bc927fa06",
+              "kategorie": "🎓 MITARBEITER-DOKUMENTE",
+              "name": "VT2609 BE verwaltung datencenter-pruefen EX0KQ6.png",
+              "bezug": "M15 Burak Şahin",
+              "datum": "07.10.26",
+              "von": "—",
+              "stand": "neu",
+              "standText": "● Neu",
+              "notiz": "",
+              "standWeg": false
+            },
+            "dialog_vorher": {
+              "status": "neu",
+              "notiz": "",
               "standChip": {
                 "text": "● NEU",
                 "klasse": "wchip blue"
               },
-              "status": "neu",
-              "notiz": "",
-              "anfordern": true,
-              "anfordernTestId": "pruef-anfordern-md:6c5edbb4-52fc-4d7b-9dee-9f55e89b3910",
               "knoepfe": [
                 "Abbrechen",
                 "📨 Dokument anfordern",
                 "Speichern"
-              ]
+              ],
+              "gueltigBis": "ohne Ablaufdatum"
             },
-            "geprueft": [
-              {
-                "woher": "⏳ abgelaufen",
-                "name": "P-VT2609-M06-Psychologische Untersuchung.pdf",
+            "gesetzt": {
+              "stand": "in_bearbeitung",
+              "notiz": "VT2609 BE verwaltung — controle d ecran du 2026-10-07, piece d essai EX0KQ6",
+              "zeile": {
+                "id": "md:3956600b-a865-4651-9255-d95bc927fa06",
                 "kategorie": "🎓 MITARBEITER-DOKUMENTE",
-                "bezug": "M06 Andrei Popescu",
-                "traeger": true,
-                "gueltig_bis": "30.09.2026",
-                "tage": -7
+                "name": "VT2609 BE verwaltung datencenter-pruefen EX0KQ6.png",
+                "bezug": "M15 Burak Şahin",
+                "datum": "07.10.26",
+                "von": "—",
+                "stand": "in_bearbeitung",
+                "standText": "◐ In Bearbeitung",
+                "notiz": "VT2609 BE verwaltung — controle d ecran du 2026-10-07, piece d essai EX0KQ6",
+                "standWeg": true
+              },
+              "toasts": [],
+              "sekunden": 0
+            },
+            "entfernt": {
+              "ok": true,
+              "noetig": true,
+              "frage": {
+                "texte": "🗑 Bearbeitungsstand ganz entfernen — Grund ist Pflicht × VT2609 BE verwaltung datencenter-pruefen EX0KQ6.png Der Bearbeitungsstand dieser Datei verschwindet ganz: sie zählt wieder als unberührt. Die Datei selbst und alle Daten der App bleiben unverändert. Dieser Schritt ist unwiderruflich — Bearbeiter und Zeitpunkt des Standes sind danach nicht mehr abrufbar. Der Vorgang steht mit deinem Namen und diesem Grund im Verlauf. Grund (Pflicht) Abbrechen Ja, Stand entfernen",
+                "hatEingabe": true,
+                "knoepfe": [
+                  "Abbrechen",
+                  "Ja, Stand entfernen"
+                ]
+              },
+              "zeile": {
+                "id": "md:3956600b-a865-4651-9255-d95bc927fa06",
+                "kategorie": "🎓 MITARBEITER-DOKUMENTE",
+                "name": "VT2609 BE verwaltung datencenter-pruefen EX0KQ6.png",
+                "bezug": "M15 Burak Şahin",
+                "datum": "07.10.26",
+                "von": "—",
+                "stand": "neu",
+                "standText": "● Neu",
+                "notiz": "",
+                "standWeg": false
+              },
+              "sekunden": 1.1,
+              "toasts": []
+            },
+            "dialog_nachher": {
+              "status": "neu",
+              "notiz": "",
+              "standChip": {
+                "text": "● NEU",
+                "klasse": "wchip blue"
               }
-            ],
-            "knopf": "📨 Dokument anfordern",
-            "testid": "pruef-anfordern-md:6c5edbb4-52fc-4d7b-9dee-9f55e89b3910",
-            "gefunden_durch": "⏳ abgelaufen",
-            "pruefung_reiter": "⏳ 2 abgelaufen",
-            "gueltig_bis": "30.09.2026",
-            "tage_bis_ablauf": -7,
-            "lage": "abgelaufen",
-            "heute": "2026-10-07",
-            "fenster_tage": 30,
-            "frage": {
-              "texte": "🗑 Dokument beim Mitarbeiter anfordern? × P-VT2609-M06-Psychologische Untersuchung.pdf Der Mitarbeiter erhält eine wichtige Meldung in SEINER Sprache mit dem Hinweis, das neue Dokument in seiner Personalakte hochzuladen. Die vorhandene Datei wird nicht verändert. Der Vorgang steht mit deinem Namen im Verlauf. Grund / Hinweis (optional) Abbrechen Anforderung senden",
-              "hatEingabe": true,
-              "knoepfe": [
-                "Abbrechen",
-                "Anforderung senden"
-              ]
             },
-            "grund": "VT2609 BE verwaltung — reclamation de la piece a son porteur, controle d ecran",
-            "notiz_zurueck": "VT2609 BE verwaltung — reclamation de la piece a son porteur, controle d ecran",
-            "toasts": [
-              "ok: Anforderung gesendet — im Verlauf dokumentiert."
-            ],
-            "gewartet_s": 0,
-            "rest": "un ajout seul : une cloche chez le porteur (id deterministe unterlage-angefordert:<dokId> — un rejeu n en fait pas deux) et une ligne au Verlauf. Le fichier n est pas touche, la boite est refermee SANS « Speichern » : la note de reclamation n est pas ecrite sur la piece",
-            "nicht_lesbar": "la cloche « ma:<maId> » (prioritaet wichtig) et la trace unterlage_angefordert vivent chez le Mitarbeiter et au Verlauf : ni l un ni l autre n est au menu du profil verwaltung (DISPO_ALLOW)"
+            "aufraeumen": {
+              "piece": {
+                "ok": true,
+                "archiviert": true,
+                "archiv": {
+                  "ok": true,
+                  "sekunden": 0,
+                  "wort": "LÖSCHEN",
+                  "antwort": {
+                    "typ": "ok",
+                    "text": "🗑 Dokument gelöscht",
+                    "zeit": 1791360826787
+                  }
+                },
+                "purge": {
+                  "ok": true,
+                  "sekunden": 0.2,
+                  "antwort": {
+                    "typ": "ok",
+                    "text": "Dokument endgültig gelöscht — im Verlauf dokumentiert",
+                    "zeit": 1791360845049
+                  }
+                }
+              },
+              "datencenter_ohne_piece": true
+            },
+            "rest": "RIEN DE LA PIECE NE RESTE : l entree de suivi a ete supprimee par « ✕ Stand entfernen » (etat de naissance), la piece archivee puis purgee (fichier, nom et ligne d index). Restent les lignes de Verlauf (dokument_erfasst, datei_status_in_bearbeitung, datei_status_entfernt, dokument_geloescht, dokument_endgueltig_geloescht) et les cloches des deux portes de retrait, au motif marque."
           },
           "grund": "",
           "be": [
-            "verwaltung-datencenter-anfordern"
-          ]
-        },
-        "navi_wahl_unterkunft_fahrten_unterkunft": {
-          "wo": "data-view",
-          "imGruppe": 1,
-          "imMenu": 24
-        },
-        "geste:BE|verwaltung|verwaltung-unterkunft-vertrag": {
-          "statut": "PASS",
-          "lu": {
-            "haus": "VT2609-U01 Mannheim",
-            "haus_id": "vt2609-uk-01",
-            "partner": "VT2609 BE verwaltung 2026-10-07",
-            "von": "2026-07-01",
-            "autoritaet_kopiert": {
-              "name": "📄 VT2609-U01 Mannheim · VT2609-TEST Vertrag Campagne",
-              "von": "2026-07-01",
-              "bis": null,
-              "geld": "800,00 €/MONAT"
-            },
-            "betrag": 800,
-            "betrag_quelle": "vertrag_am_schirm (« 800,00 €/MONAT », von 2026-07-01 → offen)",
-            "betrag_am_schirm": "800,00 €/MONAT",
-            "betrag_gelesen": true,
-            "bis_gesetzt": null,
-            "bis_am_schirm": null,
-            "term_gelesen": true,
-            "von_gesetzt": "2026-07-01",
-            "von_am_schirm": "2026-07-01",
-            "von_gelesen": true,
-            "kuendigungsfrist_tage": 0,
-            "reiter": [
-              "📊 Übersicht",
-              "🏠 Unterkünfte",
-              "🏗 Baustellen",
-              "📄 Verträge & Zahlungen"
-            ],
-            "gewaehlt": "📄 Verträge & Zahlungen",
-            "karten_vorher": 5,
-            "angelegt": {
-              "name": "📄 VT2609-U01 Mannheim · VT2609 BE verwaltung 2026-10-07",
-              "chips": [
-                {
-                  "text": "AKTIV",
-                  "klasse": "wchip green"
-                },
-                {
-                  "text": "800,00 €/MONAT",
-                  "klasse": "wchip blue"
-                }
-              ],
-              "fakten": [
-                "📆 2026-07-01 → offen"
-              ],
-              "aktionen": [
-                "📅 Zahlungsplan bis heute",
-                "⏹ Vertrag beenden"
-              ]
-            },
-            "aktiv_chip": "AKTIV",
-            "beenden_versuche": [],
-            "frage_beenden": {
-              "texte": "🗑 Vertrag beenden? × VT2609-U01 Mannheim · VT2609 BE verwaltung 2026-10-07 Der Vertrag bleibt dokumentiert — nur die Laufzeit endet. Grund (Pflicht) Abbrechen Beenden",
-              "hatEingabe": true,
-              "knoepfe": [
-                "Abbrechen",
-                "Beenden"
-              ]
-            },
-            "beendet": {
-              "i": 4,
-              "name": "📄 VT2609-U01 Mannheim · VT2609 BE verwaltung 2026-10-07",
-              "hausName": "VT2609-U01 Mannheim",
-              "chips": [
-                {
-                  "text": "BEENDET",
-                  "klasse": "wchip slate"
-                },
-                {
-                  "text": "800,00 €/MONAT",
-                  "klasse": "wchip blue"
-                }
-              ],
-              "fakten": [
-                "📆 2026-07-01 → 2026-10-07"
-              ],
-              "zeitraum": "📆 2026-07-01 → 2026-10-07",
-              "von": "2026-07-01",
-              "bis": "2026-10-07",
-              "beendet": true,
-              "geld": "800,00 €/MONAT",
-              "dim": true,
-              "formular": false,
-              "aktionen": [
-                "↺ Vertrag wieder öffnen"
-              ],
-              "hinweis": ""
-            },
-            "toasts": [],
-            "gewartet_s": {
-              "anlegen": 1,
-              "beenden": 1
-            },
-            "rest": "le contrat reste DOCUMENTE (regle 13 du module : un Vertrag ne se supprime pas). Beendet, il sort de vertragAktivAm ET de vertragsZeitraum : la maison retrouve exactement l autorite d avant, montant ET terme. Aucun Zahlungsplan n a ete engendre, donc aucune echeance, aucun euro.",
-            "nicht_lesbar": "les cloches « unterkunft_vertrag_beendet » partent aux profils UNTERKUNFT_VERTRAG_EMPFAENGER ; ce compte ne les relit pas"
-          },
-          "grund": "",
-          "be": [
-            "verwaltung-unterkunft-vertrag"
+            "verwaltung-datencenter-pruefen"
           ]
         }
       },
-      "console_erreurs": [
-        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
-        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
-        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
-        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen"
-      ],
-      "ladungen": 2
+      "console_erreurs": [],
+      "ladungen": 5
     }
   ],
   "verdict": "ROUGE",
@@ -1449,7 +1067,7 @@
     "lebt": true,
     "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
     "zustand": "angemeldet",
-    "sekunden": 3.1,
+    "sekunden": 2.3,
     "gesehen": {
       "seitenleiste": true,
       "maApp": false,
@@ -1470,7 +1088,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-23T22:00:19.000Z",
+    "echeance": "2026-09-24T03:30:56.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"
@@ -1489,12 +1107,12 @@
   },
   "takt_couloir_a_min": 180,
   "ladungen": {
-    "app": 3,
+    "app": 6,
     "garde": 1,
     "fremd": 0,
     "sondes_die_luden": 1,
-    "je_sonde": 2,
-    "hochrechnung_je_tag": 24,
+    "je_sonde": 5,
+    "hochrechnung_je_tag": 48,
     "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
     "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
   }

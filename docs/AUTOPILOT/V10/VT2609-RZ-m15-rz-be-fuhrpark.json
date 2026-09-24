@@ -1,0 +1,602 @@
+{
+  "joue_le": "2026-09-24T02:52:19.867Z",
+  "rapport": "VT2609-RZ-m15-rz-be-fuhrpark.json",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m15 --filtre rz-be-fuhrpark",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "rz-be-fuhrpark",
+      "origine": "VT2609 · bloc BE (BE-PLAN.json, profil fuhrpark)",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "compte Mitarbeiter : la coquille .maapp / nav.tabbar n'a ni barre latérale ni bascule de profil, rien à assurer"
+        },
+        {
+          "ok": false,
+          "phrase": "BE|fuhrpark|fuhrpark-panne-melden-ma · (côté Mitarbeiter) Mein Fahrzeug › ⚠ Panne melden : BLOCKED — aucun vehicule n est attribue a ce compte : la fiche exige « un vehicule doit lui etre affecte » et l ecran se comporte comme elle le dit (« ⚠ Panne melden » est bien absent). Rejouer sous un compte qui tient un vehicule, ou apres qu un Fuhrpark lui en a attribue un"
+        },
+        {
+          "ok": true,
+          "phrase": "BE|fuhrpark|fuhrpark-anfrage-ma · (côté Mitarbeiter) Mein Fahrzeug › 🙋 Fahrzeug anfragen : PASS"
+        },
+        {
+          "ok": false,
+          "phrase": "BE|fuhrpark|fuhrpark-qr-selfservice-ma · (côté Mitarbeiter) QR self-service › Übernahme / Rückgabe sans Manager : BLOCKED — « BE-FP1 A » ne porte AUCUN proces-verbal anterieur (la fiche n ecrit pas sa ligne `.fz-prot-kmvor`). Deux choses manquent alors d un coup : le plancher du compteur, qu il faudrait inventer — et un nombre invente devient le plancher de tous les releves suivants — et la preuve que la voiture n est dans la main de personne (une attribution posee par le Fuhrpark sans proces-verbal ne se lit nulle part sur l ecran du salarie). Il manque un PREMIER proces-verbal portant le vrai releve, pose au pupitre sous le profil fuhrpark (ecran « Übergabe-Protokolle »)"
+        }
+      ],
+      "mesures": {
+        "build_beim_start": {
+          "serviert": "Bc8aVToH",
+          "seite": "Bc8aVToH",
+          "nachgeladen": 0
+        },
+        "sprache": {
+          "gesetzt": false,
+          "vorher": "de",
+          "nachher": "de",
+          "grund": "déjà dans cette langue"
+        },
+        "profil_einzig": "mitarbeiter",
+        "bloc-be": {
+          "profil": "fuhrpark",
+          "gefragt": 3,
+          "bekannt": 35
+        },
+        "geste:BE|fuhrpark|fuhrpark-panne-melden-ma": {
+          "statut": "BLOCKED",
+          "lu": {
+            "anker": "fuhrpark-panne-melden-ma",
+            "stempel": "XS66R",
+            "schale": {
+              "dispo": false,
+              "mitarbeiter": true,
+              "nurLesen": false,
+              "mvs": false,
+              "tabs": [
+                "Planı",
+                "Saatler",
+                "Sohbet 5",
+                "Malzeme 1",
+                "Talepler",
+                "Profil"
+              ],
+              "wer": null
+            },
+            "reiter_profil": {
+              "ok": true
+            },
+            "mein_fahrzeug": {
+              "sektion": true,
+              "laedt": false,
+              "hat_fahrzeug": false,
+              "titel": null,
+              "kennzeichen": null,
+              "chip": null,
+              "hinweis": "Şu anda size atanmış bir araç yok; başvurmak için aracın üzerindeki QR kodunu tarayın.",
+              "knoepfe": [
+                {
+                  "text": "🙋 Araç hakkında bilgi isteyin",
+                  "aus": false,
+                  "titel": ""
+                }
+              ],
+              "abgelaufen": false,
+              "wartefrist_s": 45,
+              "gewartet_s": 0
+            },
+            "bord_ohne_fahrzeug": {
+              "nur_anfrage": true,
+              "knoepfe": [
+                "🙋 Araç hakkında bilgi isteyin"
+              ]
+            }
+          },
+          "grund": "aucun vehicule n est attribue a ce compte : la fiche exige « un vehicule doit lui etre affecte » et l ecran se comporte comme elle le dit (« ⚠ Panne melden » est bien absent). Rejouer sous un compte qui tient un vehicule, ou apres qu un Fuhrpark lui en a attribue un",
+          "be": [
+            "fuhrpark-panne-melden-ma"
+          ]
+        },
+        "geste:BE|fuhrpark|fuhrpark-anfrage-ma": {
+          "statut": "PASS",
+          "lu": {
+            "anker": "fuhrpark-anfrage-ma",
+            "stempel": "XS66R",
+            "schale": {
+              "dispo": false,
+              "mitarbeiter": true,
+              "nurLesen": false,
+              "mvs": false,
+              "tabs": [
+                "Planı",
+                "Saatler",
+                "Sohbet 5",
+                "Malzeme 1",
+                "Talepler",
+                "Profil"
+              ],
+              "wer": null
+            },
+            "reiter_profil": {
+              "ok": true
+            },
+            "mein_fahrzeug": {
+              "sektion": true,
+              "laedt": false,
+              "hat_fahrzeug": false,
+              "titel": null,
+              "kennzeichen": null,
+              "chip": null,
+              "hinweis": "Şu anda size atanmış bir araç yok; başvurmak için aracın üzerindeki QR kodunu tarayın.",
+              "knoepfe": [
+                {
+                  "text": "🙋 Araç hakkında bilgi isteyin",
+                  "aus": false,
+                  "titel": ""
+                }
+              ],
+              "abgelaufen": false,
+              "wartefrist_s": 45,
+              "gewartet_s": 0
+            },
+            "oeffnen": {
+              "ok": true,
+              "klick": {
+                "ok": true,
+                "text": "🙋 Araç hakkında bilgi isteyin",
+                "im_fenster": true,
+                "rect": {
+                  "x": 97,
+                  "y": 427,
+                  "b": 257,
+                  "h": 46
+                }
+              },
+              "box": {
+                "titel": "Araç hakkında bilgi isteyin",
+                "select_da": true,
+                "erste_option_leer": true,
+                "optionen": [
+                  {
+                    "wert": "",
+                    "text": "- araç yok -"
+                  },
+                  {
+                    "wert": "vt2609-fz-08",
+                    "text": "AB-VT 2608 · Pritsche Aschaffenburg"
+                  },
+                  {
+                    "wert": "8e4a0901-513f-4454-b242-e0d4b8abd35a",
+                    "text": "BE-FP1 A · BE-FP1 Prüfwagen"
+                  },
+                  {
+                    "wert": "vt2609-fz-05",
+                    "text": "DA-VT 2605 · Transporter Darmstadt"
+                  },
+                  {
+                    "wert": "vt2609-fz-01",
+                    "text": "F-VT 2601 · Transporter Frankfurt"
+                  },
+                  {
+                    "wert": "vt2609-fz-03",
+                    "text": "KA-VT 2603 · Pritsche Karlsruhe"
+                  },
+                  {
+                    "wert": "vt2609-fz-07",
+                    "text": "KL-VT 2607 · Kombi Kaiserslautern"
+                  },
+                  {
+                    "wert": "vt2609-fz-02",
+                    "text": "MA-VT 2602 · Kombi Mannheim"
+                  },
+                  {
+                    "wert": "vt2609-fz-06",
+                    "text": "N-VT 2606 · Sprinter Nürnberg"
+                  },
+                  {
+                    "wert": "vt2609-fz-04",
+                    "text": "SB-VT 2604 · Kombi Saarbrücken"
+                  }
+                ],
+                "grund_wert": "",
+                "ok": {
+                  "text": "Talebi gönder",
+                  "aus": true,
+                  "titel": "Lütfen zorunlu alanı doldurun"
+                },
+                "abbrechen_da": true
+              }
+            },
+            "box_leer": {
+              "titel": "Araç hakkında bilgi isteyin",
+              "select_da": true,
+              "erste_option_leer": true,
+              "optionen": [
+                {
+                  "wert": "",
+                  "text": "- araç yok -"
+                },
+                {
+                  "wert": "vt2609-fz-08",
+                  "text": "AB-VT 2608 · Pritsche Aschaffenburg"
+                },
+                {
+                  "wert": "8e4a0901-513f-4454-b242-e0d4b8abd35a",
+                  "text": "BE-FP1 A · BE-FP1 Prüfwagen"
+                },
+                {
+                  "wert": "vt2609-fz-05",
+                  "text": "DA-VT 2605 · Transporter Darmstadt"
+                },
+                {
+                  "wert": "vt2609-fz-01",
+                  "text": "F-VT 2601 · Transporter Frankfurt"
+                },
+                {
+                  "wert": "vt2609-fz-03",
+                  "text": "KA-VT 2603 · Pritsche Karlsruhe"
+                },
+                {
+                  "wert": "vt2609-fz-07",
+                  "text": "KL-VT 2607 · Kombi Kaiserslautern"
+                },
+                {
+                  "wert": "vt2609-fz-02",
+                  "text": "MA-VT 2602 · Kombi Mannheim"
+                },
+                {
+                  "wert": "vt2609-fz-06",
+                  "text": "N-VT 2606 · Sprinter Nürnberg"
+                },
+                {
+                  "wert": "vt2609-fz-04",
+                  "text": "SB-VT 2604 · Kombi Saarbrücken"
+                }
+              ],
+              "grund_wert": "",
+              "ok": {
+                "text": "Talebi gönder",
+                "aus": true,
+                "titel": "Lütfen zorunlu alanı doldurun"
+              },
+              "abbrechen_da": true
+            },
+            "pflicht_bord": {
+              "ok_gesperrt_leer": true,
+              "titel": "Lütfen zorunlu alanı doldurun",
+              "select_da": true,
+              "erste_option_leer": true,
+              "fahrzeuge_in_der_liste": 10
+            },
+            "grund": "VT2609-BE-FP4 XS66R — Ersatzfahrzeug für die Fahrt zur Baustelle, Montag bis Freitag, Werkstatttermin läuft.",
+            "box_gefuellt": {
+              "titel": "Araç hakkında bilgi isteyin",
+              "select_da": true,
+              "erste_option_leer": true,
+              "optionen": [
+                {
+                  "wert": "",
+                  "text": "- araç yok -"
+                },
+                {
+                  "wert": "vt2609-fz-08",
+                  "text": "AB-VT 2608 · Pritsche Aschaffenburg"
+                },
+                {
+                  "wert": "8e4a0901-513f-4454-b242-e0d4b8abd35a",
+                  "text": "BE-FP1 A · BE-FP1 Prüfwagen"
+                },
+                {
+                  "wert": "vt2609-fz-05",
+                  "text": "DA-VT 2605 · Transporter Darmstadt"
+                },
+                {
+                  "wert": "vt2609-fz-01",
+                  "text": "F-VT 2601 · Transporter Frankfurt"
+                },
+                {
+                  "wert": "vt2609-fz-03",
+                  "text": "KA-VT 2603 · Pritsche Karlsruhe"
+                },
+                {
+                  "wert": "vt2609-fz-07",
+                  "text": "KL-VT 2607 · Kombi Kaiserslautern"
+                },
+                {
+                  "wert": "vt2609-fz-02",
+                  "text": "MA-VT 2602 · Kombi Mannheim"
+                },
+                {
+                  "wert": "vt2609-fz-06",
+                  "text": "N-VT 2606 · Sprinter Nürnberg"
+                },
+                {
+                  "wert": "vt2609-fz-04",
+                  "text": "SB-VT 2604 · Kombi Saarbrücken"
+                }
+              ],
+              "grund_wert": "VT2609-BE-FP4 XS66R — Ersatzfahrzeug für die Fahrt zur Baustelle, Montag bis Freitag, Werkstatttermin läuft.",
+              "ok": {
+                "text": "Talebi gönder",
+                "aus": false,
+                "titel": ""
+              },
+              "abbrechen_da": true
+            },
+            "toasts_vorher_geleert": [],
+            "senden": {
+              "ok": true,
+              "text": "Talebi gönder",
+              "rect": {
+                "x": 722,
+                "y": 606,
+                "b": 150,
+                "h": 45
+              }
+            },
+            "box_geschlossen": true,
+            "toasts": [
+              {
+                "typ": "ok",
+                "text": "✓ Araç talebi gönderildi - filo yanıt veriyor"
+              }
+            ],
+            "neu_geladen": {
+              "ok": true,
+              "schreibungen": {
+                "ok": true,
+                "sekunden": 0,
+                "inFlight": 0
+              }
+            },
+            "relecture_grenze": "aucun ecran de la coquille du Mitarbeiter ne relit une Fahrzeug-Anfrage envoyee : la cloche part a `dispo:fuhrpark` (ziel fzprotokoll) et rien ne revient a `ma:<id>` avant la reponse. La carte se relit sous le profil fuhrpark, ecran « Übergabe-Protokolle », section « FAHRZEUG-ANFRAGEN DER MITARBEITER » (lot 2)."
+          },
+          "grund": "",
+          "be": [
+            "fuhrpark-anfrage-ma"
+          ]
+        },
+        "kontext_zerstoert": 1,
+        "geste:BE|fuhrpark|fuhrpark-qr-selfservice-ma": {
+          "statut": "BLOCKED",
+          "lu": {
+            "anker": "fuhrpark-qr-selfservice-ma",
+            "stempel": "XS66R",
+            "welt_kennzeichen": [
+              "F-VT 2601",
+              "MA-VT 2602",
+              "KA-VT 2603",
+              "SB-VT 2604",
+              "DA-VT 2605",
+              "N-VT 2606",
+              "KL-VT 2607",
+              "AB-VT 2608"
+            ],
+            "schale": {
+              "dispo": false,
+              "mitarbeiter": true,
+              "nurLesen": false,
+              "mvs": false,
+              "tabs": [
+                "Planı",
+                "Saatler",
+                "Sohbet 5",
+                "Malzeme 1",
+                "Talepler",
+                "Profil"
+              ],
+              "wer": null
+            },
+            "reiter_profil": {
+              "ok": true
+            },
+            "mein_fahrzeug_vorher": {
+              "sektion": true,
+              "laedt": false,
+              "hat_fahrzeug": false,
+              "titel": null,
+              "kennzeichen": null,
+              "chip": null,
+              "hinweis": "Şu anda size atanmış bir araç yok; başvurmak için aracın üzerindeki QR kodunu tarayın.",
+              "knoepfe": [
+                {
+                  "text": "🙋 Araç hakkında bilgi isteyin",
+                  "aus": false,
+                  "titel": ""
+                }
+              ],
+              "abgelaufen": false,
+              "wartefrist_s": 45,
+              "gewartet_s": 0
+            },
+            "fahrzeugliste": {
+              "anzahl": 10,
+              "optionen": [
+                {
+                  "wert": "",
+                  "text": "- araç yok -"
+                },
+                {
+                  "wert": "vt2609-fz-08",
+                  "text": "AB-VT 2608 · Pritsche Aschaffenburg"
+                },
+                {
+                  "wert": "8e4a0901-513f-4454-b242-e0d4b8abd35a",
+                  "text": "BE-FP1 A · BE-FP1 Prüfwagen"
+                },
+                {
+                  "wert": "vt2609-fz-05",
+                  "text": "DA-VT 2605 · Transporter Darmstadt"
+                },
+                {
+                  "wert": "vt2609-fz-01",
+                  "text": "F-VT 2601 · Transporter Frankfurt"
+                },
+                {
+                  "wert": "vt2609-fz-03",
+                  "text": "KA-VT 2603 · Pritsche Karlsruhe"
+                },
+                {
+                  "wert": "vt2609-fz-07",
+                  "text": "KL-VT 2607 · Kombi Kaiserslautern"
+                },
+                {
+                  "wert": "vt2609-fz-02",
+                  "text": "MA-VT 2602 · Kombi Mannheim"
+                },
+                {
+                  "wert": "vt2609-fz-06",
+                  "text": "N-VT 2606 · Sprinter Nürnberg"
+                },
+                {
+                  "wert": "vt2609-fz-04",
+                  "text": "SB-VT 2604 · Kombi Saarbrücken"
+                }
+              ]
+            },
+            "box_abgebrochen": true,
+            "bord_unbekanntes_fahrzeug": {
+              "gescannt": "vt2609-be-fp4-kein-fahrzeug-XS66R",
+              "sheet": false,
+              "toasts": [
+                {
+                  "typ": "err",
+                  "text": "Araç bulunamadı"
+                }
+              ],
+              "fehler_toast": true
+            },
+            "meins": null,
+            "be_kandidaten": [
+              "BE-FP1 A"
+            ],
+            "weg": "uebernahme-dann-rueckgabe",
+            "ziel": {
+              "wert": "8e4a0901-513f-4454-b242-e0d4b8abd35a",
+              "text": "BE-FP1 A · BE-FP1 Prüfwagen"
+            },
+            "kennzeichen": "BE-FP1 A",
+            "scan": {
+              "ok": true,
+              "ziel": "https://josan-app-staging.josan-cockpit.workers.dev/?fz=8e4a0901-513f-4454-b242-e0d4b8abd35a",
+              "sheet": true,
+              "gewartet_s": 0
+            },
+            "sheet_beim_scan": {
+              "titel": "🚗 BE-FP1 A · BE-FP1 Prüfwagen ×",
+              "seg": [
+                {
+                  "text": "➡ Devralma",
+                  "gewaehlt": true
+                },
+                {
+                  "text": "↩ Dönüş",
+                  "gewaehlt": false
+                }
+              ],
+              "ma_feld_da": false,
+              "okrows": [
+                {
+                  "text": "🪪 Ehliyet: Kayıtlı ehliyet yok — Devralma mümkün değil · Dosyada eksik — Araç filosunda „Ehliyetler“ altına girin, sonra yeniden atayın.",
+                  "warnt": true
+                }
+              ],
+              "km_plancher": null,
+              "checks": [
+                false,
+                false
+              ],
+              "signatur_fuss": "✍ Burayı parmağınızla imzalayın Sil",
+              "knopf": {
+                "text": "✓ Devralmayı bağlayıcı bir şekilde imzalayın",
+                "aus": true,
+                "titel": "Kayıtlı ehliyet yok — Devralma mümkün değil · Dosyada eksik — Araç filosunda „Ehliyetler“ altına girin, sonra yeniden atayın."
+              },
+              "fehler": null
+            },
+            "selbstbedienung": {
+              "ohne_ma_feld": true,
+              "titel_traegt_kennzeichen": true
+            },
+            "ausgangslage": {
+              "start_segment_uebernahme": true,
+              "letzter_vermerk": null,
+              "hat_plancher": false
+            }
+          },
+          "grund": "« BE-FP1 A » ne porte AUCUN proces-verbal anterieur (la fiche n ecrit pas sa ligne `.fz-prot-kmvor`). Deux choses manquent alors d un coup : le plancher du compteur, qu il faudrait inventer — et un nombre invente devient le plancher de tous les releves suivants — et la preuve que la voiture n est dans la main de personne (une attribution posee par le Fuhrpark sans proces-verbal ne se lit nulle part sur l ecran du salarie). Il manque un PREMIER proces-verbal portant le vrai releve, pose au pupitre sous le profil fuhrpark (ecran « Übergabe-Protokolle »)",
+          "be": [
+            "fuhrpark-qr-selfservice-ma"
+          ]
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 6
+    }
+  ],
+  "verdict": "ROUGE",
+  "kamera": null,
+  "sitzung": "VIVANTE",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m15",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la coquille du Mitarbeiter est rendue (.maapp / nav.tabbar) : l'app ne se rend pas sans session",
+    "zustand": "angemeldet_ma",
+    "sekunden": 2.4,
+    "gesehen": {
+      "seitenleiste": false,
+      "maApp": true,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "M · Günaydın, M15 👋 · M15 Burak Şahin"
+    },
+    "profilwahlDurchschritten": false,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
+    "echeance": "2026-09-24T03:52:23.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_couloir",
+    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
+    "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m15\\JOSAN-COULOIR.json absent)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": false,
+    "durchschritten": false,
+    "durch_die_garde": false
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 7,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 6,
+    "hochrechnung_je_tag": 56,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

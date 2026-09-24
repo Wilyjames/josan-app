@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-23T20:47:33.841Z",
+  "joue_le": "2026-09-24T02:22:16.595Z",
   "rapport": "VT2609-RZ-master-rz-be-master.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master --filtre rz-be-master",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -12,142 +12,142 @@
       "verdict": "ROUGE",
       "assertions": [
         {
-          "ok": false,
-          "phrase": "session connectée — formulaire de connexion — la session du couloir n'est pas vivante"
+          "ok": true,
+          "phrase": "session connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "Administrator actif"
+        },
+        {
+          "ok": true,
+          "phrase": "BE|master|master-demo-globale-on · Diagnose › MASTER-SCHALTER › Demo einschalten : PASS"
         },
         {
           "ok": false,
-          "phrase": "BE|master|master-demo-globale-on · Diagnose › MASTER-SCHALTER › Demo einschalten : BLOCKED — session absente — formulaire de connexion — la session du couloir n'est pas vivante"
+          "phrase": "BE|master|master-demo-globale-off · Diagnose › MASTER-SCHALTER › Demo AUSSCHALTEN : BLOCKED — la demo globale etait eteinte et n a pas pu etre allumee pour jouer l extinction : le bouton « Demo einschalten » est ferme : « sans motif affiche »"
         },
         {
           "ok": false,
-          "phrase": "BE|master|master-demo-globale-off · Diagnose › MASTER-SCHALTER › Demo AUSSCHALTEN : BLOCKED — session absente — formulaire de connexion — la session du couloir n'est pas vivante"
+          "phrase": "BE|master|master-werksreset · Diagnose › MASTER-SCHALTER › Werksreset ausführen (Sortie d'usine) : BLOCKED — le bouton « Werksreset ausführen » est ferme : « sans motif affiche »"
+        },
+        {
+          "ok": true,
+          "phrase": "BE|master|master-auto-pruefungen · Diagnose › AUTOMATISCHE PRÜFUNGEN — les onze auto-contrôles : PASS"
         },
         {
           "ok": false,
-          "phrase": "BE|master|master-werksreset · Diagnose › MASTER-SCHALTER › Werksreset ausführen (Sortie d'usine) : BLOCKED — session absente — formulaire de connexion — la session du couloir n'est pas vivante"
+          "phrase": "BE|master|master-journal-leeren · Diagnose › FEHLER & BUGS › Journal leeren : FAIL — ni barre laterale ni porte « Profil wählen » 90 s apres le rechargement"
         },
         {
           "ok": false,
-          "phrase": "BE|master|master-auto-pruefungen · Diagnose › AUTOMATISCHE PRÜFUNGEN — les onze auto-contrôles : BLOCKED — session absente — formulaire de connexion — la session du couloir n'est pas vivante"
+          "phrase": "BE|master|master-warnungen-bereiche · Diagnose › WARNUNGEN ALLER BEREICHE : BLOCKED — ecran « System-Health » (vue diagnose) hors d atteinte : entree « System-Health » absente du groupe « SYSTEM » ; aucun bouton du menu ne porte cette vue — le profil ouvert n est peut-etre pas l Administrator"
         },
         {
           "ok": false,
-          "phrase": "BE|master|master-journal-leeren · Diagnose › FEHLER & BUGS › Journal leeren : BLOCKED — session absente — formulaire de connexion — la session du couloir n'est pas vivante"
+          "phrase": "BE|master|master-backfill-tables · Diagnose › SYNCHRO › Tables aus KV befüllen (Backfill) : BLOCKED — ecran « System-Health » (vue diagnose) hors d atteinte : entree « System-Health » absente du groupe « SYSTEM » ; aucun bouton du menu ne porte cette vue — le profil ouvert n est peut-etre pas l Administrator"
         },
         {
           "ok": false,
-          "phrase": "BE|master|master-warnungen-bereiche · Diagnose › WARNUNGEN ALLER BEREICHE : BLOCKED — session absente — formulaire de connexion — la session du couloir n'est pas vivante"
+          "phrase": "BE|master|master-lese-umschalter · Diagnose › SYNCHRO › Lese-Umschalter (Team) — bascule KV/Tables par do : BLOCKED — ecran « System-Health » (vue diagnose) hors d atteinte : entree « System-Health » absente du groupe « SYSTEM » ; aucun bouton du menu ne porte cette vue — le profil ouvert n est peut-etre pas l Administrator"
         },
         {
           "ok": false,
-          "phrase": "BE|master|master-backfill-tables · Diagnose › SYNCHRO › Tables aus KV befüllen (Backfill) : BLOCKED — session absente — formulaire de connexion — la session du couloir n'est pas vivante"
+          "phrase": "BE|master|master-v2-rollen · Diagnose › SYNCHRO › v2-Rollen simulieren / setzen : BLOCKED — ecran « System-Health » (vue diagnose) hors d atteinte : entree « System-Health » absente du groupe « SYSTEM » ; aucun bouton du menu ne porte cette vue — le profil ouvert n est peut-etre pas l Administrator"
         },
         {
           "ok": false,
-          "phrase": "BE|master|master-lese-umschalter · Diagnose › SYNCHRO › Lese-Umschalter (Team) — bascule KV/Tables par do : BLOCKED — session absente — formulaire de connexion — la session du couloir n'est pas vivante"
+          "phrase": "BE|master|master-lupe-sentinelle · Diagnose › SYSTEM-LUPE › Sentinelle (Konstate) : BLOCKED — ecran « System-Health » (vue diagnose) hors d atteinte : entree « System-Health » absente du groupe « SYSTEM » ; aucun bouton du menu ne porte cette vue — le profil ouvert n est peut-etre pas l Administrator"
         },
         {
           "ok": false,
-          "phrase": "BE|master|master-v2-rollen · Diagnose › SYNCHRO › v2-Rollen simulieren / setzen : BLOCKED — session absente — formulaire de connexion — la session du couloir n'est pas vivante"
+          "phrase": "BE|master|master-lupe-warteschlange · Diagnose › SYSTEM-LUPE › Warteschlange : BLOCKED — ecran « System-Health » (vue diagnose) hors d atteinte : entree « System-Health » absente du groupe « SYSTEM » ; aucun bouton du menu ne porte cette vue — le profil ouvert n est peut-etre pas l Administrator"
         },
         {
           "ok": false,
-          "phrase": "BE|master|master-lupe-sentinelle · Diagnose › SYSTEM-LUPE › Sentinelle (Konstate) : BLOCKED — session absente — formulaire de connexion — la session du couloir n'est pas vivante"
+          "phrase": "BE|master|master-backup-herunterladen · Diagnose › DATENSICHERUNG › Backup herunterladen : BLOCKED — ecran « System-Health » (vue diagnose) hors d atteinte : entree « System-Health » absente du groupe « SYSTEM » ; aucun bouton du menu ne porte cette vue — le profil ouvert n est peut-etre pas l Administrator"
         },
         {
           "ok": false,
-          "phrase": "BE|master|master-lupe-datei · Diagnose › SYSTEM-LUPE › Datei-Integrität : BLOCKED — session absente — formulaire de connexion — la session du couloir n'est pas vivante"
+          "phrase": "BE|master|master-backup-restaurer · Diagnose › DATENSICHERUNG › Aus Datei wiederherstellen : BLOCKED — ecran « System-Health » (vue diagnose) hors d atteinte : entree « System-Health » absente du groupe « SYSTEM » ; aucun bouton du menu ne porte cette vue — le profil ouvert n est peut-etre pas l Administrator"
         },
         {
           "ok": false,
-          "phrase": "BE|master|master-lupe-warteschlange · Diagnose › SYSTEM-LUPE › Warteschlange : BLOCKED — session absente — formulaire de connexion — la session du couloir n'est pas vivante"
+          "phrase": "BE|master|master-backup-rueckgaengig · Diagnose › DATENSICHERUNG › Letzte Wiederherstellung rückgängig : BLOCKED — ecran « System-Health » (vue diagnose) hors d atteinte : entree « System-Health » absente du groupe « SYSTEM » ; aucun bouton du menu ne porte cette vue — le profil ouvert n est peut-etre pas l Administrator"
         },
         {
           "ok": false,
-          "phrase": "BE|master|master-backup-herunterladen · Diagnose › DATENSICHERUNG › Backup herunterladen : BLOCKED — session absente — formulaire de connexion — la session du couloir n'est pas vivante"
+          "phrase": "BE|master|master-backup-mois-reouvert · Diagnose › DATENSICHERUNG › Stand vor Monats-Wiedereröffnung wiederher : BLOCKED — ecran « System-Health » (vue diagnose) hors d atteinte : entree « System-Health » absente du groupe « SYSTEM » ; aucun bouton du menu ne porte cette vue — le profil ouvert n est peut-etre pas l Administrator"
         },
         {
           "ok": false,
-          "phrase": "BE|master|master-backup-restaurer · Diagnose › DATENSICHERUNG › Aus Datei wiederherstellen : BLOCKED — session absente — formulaire de connexion — la session du couloir n'est pas vivante"
+          "phrase": "BE|master|master-dashboards-zuruecksetzen · Diagnose › ADMINISTRATOR-WERKZEUGE › Alle Dashboards zurücksetzen : BLOCKED — ecran « System-Health » (vue diagnose) hors d atteinte : entree « System-Health » absente du groupe « SYSTEM » ; aucun bouton du menu ne porte cette vue — le profil ouvert n est peut-etre pas l Administrator"
         },
         {
           "ok": false,
-          "phrase": "BE|master|master-backup-rueckgaengig · Diagnose › DATENSICHERUNG › Letzte Wiederherstellung rückgängig : BLOCKED — session absente — formulaire de connexion — la session du couloir n'est pas vivante"
+          "phrase": "BE|master|master-baustellen-waisen · Diagnose › ADMINISTRATOR-WERKZEUGE › Verwaiste Baustellendaten löschen : BLOCKED — ecran « System-Health » (vue diagnose) hors d atteinte : entree « System-Health » absente du groupe « SYSTEM » ; aucun bouton du menu ne porte cette vue — le profil ouvert n est peut-etre pas l Administrator"
         },
         {
           "ok": false,
-          "phrase": "BE|master|master-backup-mois-reouvert · Diagnose › DATENSICHERUNG › Stand vor Monats-Wiedereröffnung wiederher : BLOCKED — session absente — formulaire de connexion — la session du couloir n'est pas vivante"
+          "phrase": "BE|master|master-protokolle-leeren · Diagnose › ADMINISTRATOR-WERKZEUGE › Nur Protokolle leeren : BLOCKED — ecran « System-Health » (vue diagnose) hors d atteinte : entree « System-Health » absente du groupe « SYSTEM » ; aucun bouton du menu ne porte cette vue — le profil ouvert n est peut-etre pas l Administrator"
         },
         {
           "ok": false,
-          "phrase": "BE|master|master-dashboards-zuruecksetzen · Diagnose › ADMINISTRATOR-WERKZEUGE › Alle Dashboards zurücksetzen : BLOCKED — session absente — formulaire de connexion — la session du couloir n'est pas vivante"
+          "phrase": "BE|master|master-einladen · Mein Konto › Team & Rollen › Einladen : BLOCKED — ecran « System-Health » (vue diagnose) hors d atteinte : entree « System-Health » absente du groupe « SYSTEM » ; aucun bouton du menu ne porte cette vue — le profil ouvert n est peut-etre pas l Administrator"
         },
         {
           "ok": false,
-          "phrase": "BE|master|master-baustellen-waisen · Diagnose › ADMINISTRATOR-WERKZEUGE › Verwaiste Baustellendaten löschen : BLOCKED — session absente — formulaire de connexion — la session du couloir n'est pas vivante"
+          "phrase": "BE|master|master-rollen-editer · Mein Konto › Team & Rollen › ✎ Rollen (changer les profils d'un compte : BLOCKED — ecran « Mein Konto » (vue konto) non atteint : entree « Mein Konto » absente du groupe « TEAM »"
         },
         {
           "ok": false,
-          "phrase": "BE|master|master-protokolle-leeren · Diagnose › ADMINISTRATOR-WERKZEUGE › Nur Protokolle leeren : BLOCKED — session absente — formulaire de connexion — la session du couloir n'est pas vivante"
+          "phrase": "BE|master|master-passwort-reset · Mein Konto › Team & Rollen › Passwort zurücksetzen : BLOCKED — ecran « Mein Konto » (vue konto) non atteint : entree « Mein Konto » absente du groupe « TEAM »"
         },
         {
           "ok": false,
-          "phrase": "BE|master|master-einladen · Mein Konto › Team & Rollen › Einladen : BLOCKED — session absente — formulaire de connexion — la session du couloir n'est pas vivante"
+          "phrase": "BE|master|master-aktivieren-deaktivieren · Mein Konto › Team & Rollen › Aktivieren / Deaktivieren : BLOCKED — ecran « Mein Konto » (vue konto) non atteint : entree « Mein Konto » absente du groupe « TEAM »"
         },
         {
           "ok": false,
-          "phrase": "BE|master|master-rollen-editer · Mein Konto › Team & Rollen › ✎ Rollen (changer les profils d'un compte : BLOCKED — session absente — formulaire de connexion — la session du couloir n'est pas vivante"
+          "phrase": "BE|master|master-compte-supprimer · Mein Konto › Team & Rollen › Löschen (supprimer un accès) : BLOCKED — ecran « Mein Konto » (vue konto) non atteint : entree « Mein Konto » absente du groupe « TEAM »"
         },
         {
           "ok": false,
-          "phrase": "BE|master|master-passwort-reset · Mein Konto › Team & Rollen › Passwort zurücksetzen : BLOCKED — session absente — formulaire de connexion — la session du couloir n'est pas vivante"
+          "phrase": "BE|master|master-ma-konto-einladen · Stammdaten › Mitarbeiter › Konto › Einladen (compte du Mitarbeiter) : BLOCKED — ecran « Stammdaten » (vue stamm) non atteint : entree « Stammdaten » absente du groupe « VERWALTUNG »"
         },
         {
           "ok": false,
-          "phrase": "BE|master|master-aktivieren-deaktivieren · Mein Konto › Team & Rollen › Aktivieren / Deaktivieren : BLOCKED — session absente — formulaire de connexion — la session du couloir n'est pas vivante"
+          "phrase": "BE|master|master-schreibrecht-case · Stammdaten › Schreibrechte › cocher/décocher une case : BLOCKED — ecran « Stammdaten » (vue stamm) non atteint : entree « Stammdaten » absente du groupe « VERWALTUNG »"
         },
         {
           "ok": false,
-          "phrase": "BE|master|master-compte-supprimer · Mein Konto › Team & Rollen › Löschen (supprimer un accès) : BLOCKED — session absente — formulaire de connexion — la session du couloir n'est pas vivante"
+          "phrase": "BE|master|master-schreibrecht-standard · Stammdaten › Schreibrechte › Standard (effacer une surcharge) : BLOCKED — ecran « Stammdaten » (vue stamm) non atteint : entree « Stammdaten » absente du groupe « VERWALTUNG »"
         },
         {
           "ok": false,
-          "phrase": "BE|master|master-ma-konto-einladen · Stammdaten › Mitarbeiter › Konto › Einladen (compte du Mitarbeiter) : BLOCKED — session absente — formulaire de connexion — la session du couloir n'est pas vivante"
+          "phrase": "BE|master|master-sperrregel · Stammdaten › Nachweise › Sperrregel für die Planung : BLOCKED — ecran « Stammdaten » (vue stamm) non atteint : entree « Stammdaten » absente du groupe « VERWALTUNG »"
         },
         {
           "ok": false,
-          "phrase": "BE|master|master-schreibrecht-case · Stammdaten › Schreibrechte › cocher/décocher une case : BLOCKED — session absente — formulaire de connexion — la session du couloir n'est pas vivante"
+          "phrase": "BE|master|master-mitarbeiter-crud · Stammdaten › Mitarbeiter › ajouter / retirer un Mitarbeiter : BLOCKED — ecran « Stammdaten » (vue stamm) non atteint : entree « Stammdaten » absente du groupe « VERWALTUNG »"
         },
         {
           "ok": false,
-          "phrase": "BE|master|master-schreibrecht-standard · Stammdaten › Schreibrechte › Standard (effacer une surcharge) : BLOCKED — session absente — formulaire de connexion — la session du couloir n'est pas vivante"
+          "phrase": "BE|master|master-speicher-freigeben · Speicher › libérer les fichiers (LN, AU, Lohn) : BLOCKED — ecran « Speicher » (vue speicher) non atteint : entree « Speicher » absente du groupe « VERWALTUNG »"
         },
         {
           "ok": false,
-          "phrase": "BE|master|master-sperrregel · Stammdaten › Nachweise › Sperrregel für die Planung : BLOCKED — session absente — formulaire de connexion — la session du couloir n'est pas vivante"
+          "phrase": "BE|master|master-mois-reouvrir · Lohn-Monat › Monat wieder öffnen (réouverture d'un mois clos) : BLOCKED — aucun mois clos n a ete trouve dans la barre des mois (essayes : 2026-09, 2026-10) : la reouverture n a aucun objet a jouer"
         },
         {
           "ok": false,
-          "phrase": "BE|master|master-mitarbeiter-crud · Stammdaten › Mitarbeiter › ajouter / retirer un Mitarbeiter : BLOCKED — session absente — formulaire de connexion — la session du couloir n'est pas vivante"
-        },
-        {
-          "ok": false,
-          "phrase": "BE|master|master-speicher-freigeben · Speicher › libérer les fichiers (LN, AU, Lohn) : BLOCKED — session absente — formulaire de connexion — la session du couloir n'est pas vivante"
-        },
-        {
-          "ok": false,
-          "phrase": "BE|master|master-mois-reouvrir · Lohn-Monat › Monat wieder öffnen (réouverture d'un mois clos) : BLOCKED — session absente — formulaire de connexion — la session du couloir n'est pas vivante"
-        },
-        {
-          "ok": false,
-          "phrase": "BE|master|master-personalakte-trennen · Verwaltung › Personalakte trennen (migration automatique, PAS un bouto : BLOCKED — session absente — formulaire de connexion — la session du couloir n'est pas vivante"
+          "phrase": "BE|master|master-personalakte-trennen · Verwaltung › Personalakte trennen (migration automatique, PAS un bouto : BLOCKED — l ecran Verlauf n a pas pu etre lu avant le montage : ecran « Verlauf (wer hat was getan) » (vue verlauf) hors d atteinte : entree « Verlauf (wer hat was getan) » absente du groupe « PROTOKOLL » ; aucune entree active dans le menu — sans cette mesure, un « rien n a bouge » ne prouverait rien"
         }
       ],
       "mesures": {
         "build_beim_start": {
-          "serviert": "DNveLhfq",
-          "seite": "DNveLhfq",
+          "serviert": "Bc8aVToH",
+          "seite": "Bc8aVToH",
           "nachgeladen": 0
         },
         "sprache": {
@@ -156,202 +156,528 @@
           "nachher": "de",
           "grund": "déjà dans cette langue"
         },
+        "bloc-be": {
+          "profil": "master",
+          "gefragt": 31,
+          "bekannt": 32
+        },
+        "navi_wahl_system_system_health": {
+          "wo": "data-view",
+          "imGruppe": 1,
+          "imMenu": 62
+        },
         "geste:BE|master|master-demo-globale-on": {
-          "statut": "BLOCKED",
-          "lu": null,
-          "grund": "session absente — formulaire de connexion — la session du couloir n'est pas vivante",
+          "statut": "PASS",
+          "lu": {
+            "vorbereitet": {
+              "demo_war_an": false
+            },
+            "frage": {
+              "titel": "Globale Demo EINSCHALTEN?",
+              "details": "Alle Benutzer arbeiten dann in einer Kopie — nichts zählt im echten Betrieb.",
+              "knoepfe": [
+                "Abbrechen",
+                "Einschalten"
+              ]
+            },
+            "demo_knopf_vorher": {
+              "text": "Demo einschalten",
+              "klassen": "btn-mini",
+              "rot": false,
+              "aus": false,
+              "titel": null
+            },
+            "demo_knopf_nachher": {
+              "text": "Demo AUSSCHALTEN",
+              "klassen": "btn-mini red",
+              "rot": true,
+              "aus": false,
+              "titel": null
+            },
+            "werksreset_geschlossen": {
+              "text": "Werksreset ausführen",
+              "klassen": "btn-mini red",
+              "rot": true,
+              "aus": true,
+              "titel": "Erst die Demo ausschalten"
+            },
+            "toasts": [
+              {
+                "typ": "ok",
+                "text": "Globale Demo AN — Momentaufnahme erstellt (75)"
+              }
+            ],
+            "gewartet_s": 161.9,
+            "nach_neuladen": true,
+            "schreibungen": {
+              "ok": true,
+              "sekunden": 0,
+              "inFlight": 0
+            },
+            "wieder_ausgeschaltet": true,
+            "demo_knopf_am_ende": {
+              "text": "Demo einschalten",
+              "klassen": "btn-mini",
+              "rot": false,
+              "aus": true,
+              "titel": null
+            },
+            "werksreset_am_ende": {
+              "text": "Werksreset ausführen",
+              "klassen": "btn-mini red",
+              "rot": true,
+              "aus": true,
+              "titel": null
+            },
+            "hinweis": "la maison est ressortie de la demo par CETTE ancre : le drapeau durable a ete prouve par le rechargement, rien n obligeait a y rester. L ancre voisine (master-demo-globale-off) refabrique sa propre precondition."
+          },
+          "grund": "",
           "be": [
             "master-demo-globale-on"
           ]
         },
         "geste:BE|master|master-demo-globale-off": {
           "statut": "BLOCKED",
-          "lu": null,
-          "grund": "session absente — formulaire de connexion — la session du couloir n'est pas vivante",
+          "lu": {
+            "vorher": {
+              "titel": "MASTER-SCHALTER",
+              "zeilen": 2,
+              "demo": {
+                "marke": "🧪 Globale Demo",
+                "erklaerung": "Eingeschaltet arbeiten ALLE Benutzer in einer Online-Kopie (Momentaufnahme des echten Bestands) — nichts davon zählt. Ausgeschaltet ist der echte Betrieb unberührt zurück.",
+                "knopf": {
+                  "text": "Demo einschalten",
+                  "klassen": "btn-mini",
+                  "rot": false,
+                  "aus": true,
+                  "titel": null
+                }
+              },
+              "werksreset": {
+                "marke": "🏭 Werksreset",
+                "erklaerung": "Werksreset: Test-Eingaben weg, Referenz-Daten (Mitarbeiter, Funktionen, Fuhrpark, Lager, Unterkünfte, Konten, Einstellungen) bleiben. Vollbackup vorher: —",
+                "knopf": {
+                  "text": "Werksreset ausführen",
+                  "klassen": "btn-mini red",
+                  "rot": true,
+                  "aus": true,
+                  "titel": null
+                }
+              }
+            },
+            "ein": {
+              "ok": false,
+              "grund": "le bouton « Demo einschalten » est ferme : « sans motif affiche »",
+              "titel": null
+            }
+          },
+          "grund": "la demo globale etait eteinte et n a pas pu etre allumee pour jouer l extinction : le bouton « Demo einschalten » est ferme : « sans motif affiche »",
           "be": [
             "master-demo-globale-off"
           ]
         },
         "geste:BE|master|master-werksreset": {
           "statut": "BLOCKED",
-          "lu": null,
-          "grund": "session absente — formulaire de connexion — la session du couloir n'est pas vivante",
+          "lu": {
+            "garde": {
+              "demo_an": false
+            },
+            "vorher": {
+              "marke": "🏭 Werksreset",
+              "erklaerung": "Werksreset: Test-Eingaben weg, Referenz-Daten (Mitarbeiter, Funktionen, Fuhrpark, Lager, Unterkünfte, Konten, Einstellungen) bleiben. Vollbackup vorher: —",
+              "knopf": {
+                "text": "Werksreset ausführen",
+                "klassen": "btn-mini red",
+                "rot": true,
+                "aus": true,
+                "titel": null
+              }
+            },
+            "klick": {
+              "ok": false,
+              "grund": "le bouton « Werksreset ausführen » est ferme : « sans motif affiche »",
+              "titel": null
+            }
+          },
+          "grund": "le bouton « Werksreset ausführen » est ferme : « sans motif affiche »",
           "be": [
             "master-werksreset"
           ]
         },
         "geste:BE|master|master-auto-pruefungen": {
-          "statut": "BLOCKED",
-          "lu": null,
-          "grund": "session absente — formulaire de connexion — la session du couloir n'est pas vivante",
+          "statut": "PASS",
+          "lu": {
+            "heil": {
+              "gemessen": true,
+              "noetig": false,
+              "demo_war_an": false
+            },
+            "zeuge": {
+              "marke": "BE-Lauf master Los 1 · Zeuge fuer « neu pruefen » #1790216767078",
+              "vor_dem_klick_sichtbar": false,
+              "nach_dem_klick_sichtbar": true,
+              "gewartet_s": 0.1,
+              "hinweis": "cette ligne marquee reste dans le journal technique du NAVIGATEUR (tampon + miroir localStorage) : rien du serveur n a ete touche"
+            },
+            "ampel": {
+              "text": "🟢 NICHTS GEFUNDEN — ABER 2 PRÜFUNG(EN) KONNTEN NICHT LAUFEN",
+              "klassen": "kf-chip"
+            },
+            "befunde": [
+              {
+                "titel": "🟢 alle Verweise gültig",
+                "klasse": "kf-item gruen",
+                "chip": null,
+                "aktion": null
+              },
+              {
+                "titel": "🟢 keine Doppelerfassung",
+                "klasse": "kf-item gruen",
+                "chip": null,
+                "aktion": null
+              },
+              {
+                "titel": "🟢 keine Zeitkonflikte",
+                "klasse": "kf-item gruen",
+                "chip": null,
+                "aktion": null
+              },
+              {
+                "titel": "🟢 alle Kosten zugeordnet",
+                "klasse": "kf-item gruen",
+                "chip": null,
+                "aktion": null
+              },
+              {
+                "titel": "🟢 keine Demo-Spuren in den Echtdaten",
+                "klasse": "kf-item gruen",
+                "chip": null,
+                "aktion": null
+              },
+              {
+                "titel": "🟢 Synchronisation sauber",
+                "klasse": "kf-item gruen",
+                "chip": null,
+                "aktion": null
+              },
+              {
+                "titel": "🟢 alle Schlüssel folgen dem Schema",
+                "klasse": "kf-item gruen",
+                "chip": null,
+                "aktion": null
+              },
+              {
+                "titel": "🟢 kein Altformat mehr im Bestand",
+                "klasse": "kf-item gruen",
+                "chip": null,
+                "aktion": null
+              },
+              {
+                "titel": "🟢 Rollen stimmig",
+                "klasse": "kf-item gruen",
+                "chip": null,
+                "aktion": null
+              }
+            ],
+            "anzahl_befunde": 9,
+            "nicht_geprueft": "ⓘ Nicht geprüft (keine Daten geladen): Meldungen, Aktionen",
+            "plan": "0 technisch reparierbar, 0 brauchen eine Entscheidung",
+            "detail": null,
+            "nach_neu_pruefen": {
+              "titel": "AUTOMATISCHE PRÜFUNGEN",
+              "anzahl": 9,
+              "ampel": {
+                "text": "🟢 NICHTS GEFUNDEN — ABER 2 PRÜFUNG(EN) KONNTEN NICHT LAUFEN",
+                "klassen": "kf-chip"
+              }
+            }
+          },
+          "grund": "",
           "be": [
             "master-auto-pruefungen"
           ]
         },
         "geste:BE|master|master-journal-leeren": {
-          "statut": "BLOCKED",
-          "lu": null,
-          "grund": "session absente — formulaire de connexion — la session du couloir n'est pas vivante",
+          "statut": "FAIL",
+          "lu": {
+            "frage": {
+              "titel": "Fehler-Journal wirklich leeren?",
+              "text": "2 Einträge",
+              "details": "Das Journal ist die einzige Spur der letzten Fehler — es wird nicht gesichert. Dieser Schritt kann nicht rückgängig gemacht werden.",
+              "hatEingabe": false,
+              "eingabeMehrzeilig": null,
+              "eingabeAria": null,
+              "eingabeWert": null,
+              "eingabeLabel": null,
+              "wort": null,
+              "wortWert": null,
+              "primAus": false,
+              "primTitel": null,
+              "knoepfe": [
+                {
+                  "text": "Abbrechen",
+                  "klassen": "btn-ghost",
+                  "aus": false,
+                  "titel": null
+                },
+                {
+                  "text": "Journal leeren",
+                  "klassen": "btn-prim",
+                  "aus": false,
+                  "titel": null
+                }
+              ],
+              "ganz": "🗑 Fehler-Journal wirklich leeren? × 2 Einträge Das Journal ist die einzige Spur der letzten Fehler — es wird nicht gesichert. Dieser Schritt kann nicht rückgängig gemacht werden. Abbrechen Journal leeren"
+            },
+            "nachher": {
+              "titel": "FEHLER & BUGS",
+              "knopf": null,
+              "hatKnopf": false,
+              "leer": true,
+              "leerText": "Keine Fehler erfasst — sauber. 🎉",
+              "zeilen": [],
+              "hatTestfehler": false,
+              "fremde": [],
+              "kpis": [
+                {
+                  "label": "EINTRÄGE GESAMT",
+                  "wert": "0"
+                },
+                {
+                  "label": "FEHLER",
+                  "wert": "0"
+                },
+                {
+                  "label": "WARNUNGEN",
+                  "wert": "0"
+                },
+                {
+                  "label": "LETZTES EREIGNIS",
+                  "wert": "—"
+                }
+              ]
+            },
+            "toasts": [
+              {
+                "typ": "ok",
+                "text": "Fehler-Journal geleert"
+              }
+            ]
+          },
+          "grund": "ni barre laterale ni porte « Profil wählen » 90 s apres le rechargement",
           "be": [
             "master-journal-leeren"
           ]
         },
+        "navi_gruppe_fehlt_system": [],
         "geste:BE|master|master-warnungen-bereiche": {
           "statut": "BLOCKED",
-          "lu": null,
-          "grund": "session absente — formulaire de connexion — la session du couloir n'est pas vivante",
+          "lu": {
+            "ok": false,
+            "grund": "ecran « System-Health » (vue diagnose) hors d atteinte : entree « System-Health » absente du groupe « SYSTEM » ; aucun bouton du menu ne porte cette vue — le profil ouvert n est peut-etre pas l Administrator"
+          },
+          "grund": "ecran « System-Health » (vue diagnose) hors d atteinte : entree « System-Health » absente du groupe « SYSTEM » ; aucun bouton du menu ne porte cette vue — le profil ouvert n est peut-etre pas l Administrator",
           "be": [
             "master-warnungen-bereiche"
           ]
         },
         "geste:BE|master|master-backfill-tables": {
           "statut": "BLOCKED",
-          "lu": null,
-          "grund": "session absente — formulaire de connexion — la session du couloir n'est pas vivante",
+          "lu": {
+            "ok": false,
+            "grund": "ecran « System-Health » (vue diagnose) hors d atteinte : entree « System-Health » absente du groupe « SYSTEM » ; aucun bouton du menu ne porte cette vue — le profil ouvert n est peut-etre pas l Administrator"
+          },
+          "grund": "ecran « System-Health » (vue diagnose) hors d atteinte : entree « System-Health » absente du groupe « SYSTEM » ; aucun bouton du menu ne porte cette vue — le profil ouvert n est peut-etre pas l Administrator",
           "be": [
             "master-backfill-tables"
           ]
         },
         "geste:BE|master|master-lese-umschalter": {
           "statut": "BLOCKED",
-          "lu": null,
-          "grund": "session absente — formulaire de connexion — la session du couloir n'est pas vivante",
+          "lu": {
+            "ok": false,
+            "grund": "ecran « System-Health » (vue diagnose) hors d atteinte : entree « System-Health » absente du groupe « SYSTEM » ; aucun bouton du menu ne porte cette vue — le profil ouvert n est peut-etre pas l Administrator"
+          },
+          "grund": "ecran « System-Health » (vue diagnose) hors d atteinte : entree « System-Health » absente du groupe « SYSTEM » ; aucun bouton du menu ne porte cette vue — le profil ouvert n est peut-etre pas l Administrator",
           "be": [
             "master-lese-umschalter"
           ]
         },
         "geste:BE|master|master-v2-rollen": {
           "statut": "BLOCKED",
-          "lu": null,
-          "grund": "session absente — formulaire de connexion — la session du couloir n'est pas vivante",
+          "lu": {
+            "ok": false,
+            "grund": "ecran « System-Health » (vue diagnose) hors d atteinte : entree « System-Health » absente du groupe « SYSTEM » ; aucun bouton du menu ne porte cette vue — le profil ouvert n est peut-etre pas l Administrator"
+          },
+          "grund": "ecran « System-Health » (vue diagnose) hors d atteinte : entree « System-Health » absente du groupe « SYSTEM » ; aucun bouton du menu ne porte cette vue — le profil ouvert n est peut-etre pas l Administrator",
           "be": [
             "master-v2-rollen"
           ]
         },
         "geste:BE|master|master-lupe-sentinelle": {
           "statut": "BLOCKED",
-          "lu": null,
-          "grund": "session absente — formulaire de connexion — la session du couloir n'est pas vivante",
+          "lu": {
+            "ok": false,
+            "grund": "ecran « System-Health » (vue diagnose) hors d atteinte : entree « System-Health » absente du groupe « SYSTEM » ; aucun bouton du menu ne porte cette vue — le profil ouvert n est peut-etre pas l Administrator"
+          },
+          "grund": "ecran « System-Health » (vue diagnose) hors d atteinte : entree « System-Health » absente du groupe « SYSTEM » ; aucun bouton du menu ne porte cette vue — le profil ouvert n est peut-etre pas l Administrator",
           "be": [
             "master-lupe-sentinelle"
           ]
         },
-        "geste:BE|master|master-lupe-datei": {
-          "statut": "BLOCKED",
-          "lu": null,
-          "grund": "session absente — formulaire de connexion — la session du couloir n'est pas vivante",
-          "be": [
-            "master-lupe-datei"
-          ]
-        },
         "geste:BE|master|master-lupe-warteschlange": {
           "statut": "BLOCKED",
-          "lu": null,
-          "grund": "session absente — formulaire de connexion — la session du couloir n'est pas vivante",
+          "lu": {
+            "ok": false,
+            "vorgefundene_frage": null,
+            "grund": "ecran « System-Health » (vue diagnose) hors d atteinte : entree « System-Health » absente du groupe « SYSTEM » ; aucun bouton du menu ne porte cette vue — le profil ouvert n est peut-etre pas l Administrator"
+          },
+          "grund": "ecran « System-Health » (vue diagnose) hors d atteinte : entree « System-Health » absente du groupe « SYSTEM » ; aucun bouton du menu ne porte cette vue — le profil ouvert n est peut-etre pas l Administrator",
           "be": [
             "master-lupe-warteschlange"
           ]
         },
         "geste:BE|master|master-backup-herunterladen": {
           "statut": "BLOCKED",
-          "lu": null,
-          "grund": "session absente — formulaire de connexion — la session du couloir n'est pas vivante",
+          "lu": {
+            "ok": false,
+            "vorgefundene_frage": null,
+            "grund": "ecran « System-Health » (vue diagnose) hors d atteinte : entree « System-Health » absente du groupe « SYSTEM » ; aucun bouton du menu ne porte cette vue — le profil ouvert n est peut-etre pas l Administrator"
+          },
+          "grund": "ecran « System-Health » (vue diagnose) hors d atteinte : entree « System-Health » absente du groupe « SYSTEM » ; aucun bouton du menu ne porte cette vue — le profil ouvert n est peut-etre pas l Administrator",
           "be": [
             "master-backup-herunterladen"
           ]
         },
         "geste:BE|master|master-backup-restaurer": {
           "statut": "BLOCKED",
-          "lu": null,
-          "grund": "session absente — formulaire de connexion — la session du couloir n'est pas vivante",
+          "lu": {
+            "ok": false,
+            "vorgefundene_frage": null,
+            "grund": "ecran « System-Health » (vue diagnose) hors d atteinte : entree « System-Health » absente du groupe « SYSTEM » ; aucun bouton du menu ne porte cette vue — le profil ouvert n est peut-etre pas l Administrator"
+          },
+          "grund": "ecran « System-Health » (vue diagnose) hors d atteinte : entree « System-Health » absente du groupe « SYSTEM » ; aucun bouton du menu ne porte cette vue — le profil ouvert n est peut-etre pas l Administrator",
           "be": [
             "master-backup-restaurer"
           ]
         },
         "geste:BE|master|master-backup-rueckgaengig": {
           "statut": "BLOCKED",
-          "lu": null,
-          "grund": "session absente — formulaire de connexion — la session du couloir n'est pas vivante",
+          "lu": {
+            "ok": false,
+            "vorgefundene_frage": null,
+            "grund": "ecran « System-Health » (vue diagnose) hors d atteinte : entree « System-Health » absente du groupe « SYSTEM » ; aucun bouton du menu ne porte cette vue — le profil ouvert n est peut-etre pas l Administrator"
+          },
+          "grund": "ecran « System-Health » (vue diagnose) hors d atteinte : entree « System-Health » absente du groupe « SYSTEM » ; aucun bouton du menu ne porte cette vue — le profil ouvert n est peut-etre pas l Administrator",
           "be": [
             "master-backup-rueckgaengig"
           ]
         },
         "geste:BE|master|master-backup-mois-reouvert": {
           "statut": "BLOCKED",
-          "lu": null,
-          "grund": "session absente — formulaire de connexion — la session du couloir n'est pas vivante",
+          "lu": {
+            "ok": false,
+            "vorgefundene_frage": null,
+            "grund": "ecran « System-Health » (vue diagnose) hors d atteinte : entree « System-Health » absente du groupe « SYSTEM » ; aucun bouton du menu ne porte cette vue — le profil ouvert n est peut-etre pas l Administrator"
+          },
+          "grund": "ecran « System-Health » (vue diagnose) hors d atteinte : entree « System-Health » absente du groupe « SYSTEM » ; aucun bouton du menu ne porte cette vue — le profil ouvert n est peut-etre pas l Administrator",
           "be": [
             "master-backup-mois-reouvert"
           ]
         },
         "geste:BE|master|master-dashboards-zuruecksetzen": {
           "statut": "BLOCKED",
-          "lu": null,
-          "grund": "session absente — formulaire de connexion — la session du couloir n'est pas vivante",
+          "lu": {
+            "ok": false,
+            "vorgefundene_frage": null,
+            "grund": "ecran « System-Health » (vue diagnose) hors d atteinte : entree « System-Health » absente du groupe « SYSTEM » ; aucun bouton du menu ne porte cette vue — le profil ouvert n est peut-etre pas l Administrator"
+          },
+          "grund": "ecran « System-Health » (vue diagnose) hors d atteinte : entree « System-Health » absente du groupe « SYSTEM » ; aucun bouton du menu ne porte cette vue — le profil ouvert n est peut-etre pas l Administrator",
           "be": [
             "master-dashboards-zuruecksetzen"
           ]
         },
         "geste:BE|master|master-baustellen-waisen": {
           "statut": "BLOCKED",
-          "lu": null,
-          "grund": "session absente — formulaire de connexion — la session du couloir n'est pas vivante",
+          "lu": {
+            "ok": false,
+            "vorgefundene_frage": null,
+            "grund": "ecran « System-Health » (vue diagnose) hors d atteinte : entree « System-Health » absente du groupe « SYSTEM » ; aucun bouton du menu ne porte cette vue — le profil ouvert n est peut-etre pas l Administrator"
+          },
+          "grund": "ecran « System-Health » (vue diagnose) hors d atteinte : entree « System-Health » absente du groupe « SYSTEM » ; aucun bouton du menu ne porte cette vue — le profil ouvert n est peut-etre pas l Administrator",
           "be": [
             "master-baustellen-waisen"
           ]
         },
         "geste:BE|master|master-protokolle-leeren": {
           "statut": "BLOCKED",
-          "lu": null,
-          "grund": "session absente — formulaire de connexion — la session du couloir n'est pas vivante",
+          "lu": {
+            "ok": false,
+            "vorgefundene_frage": null,
+            "grund": "ecran « System-Health » (vue diagnose) hors d atteinte : entree « System-Health » absente du groupe « SYSTEM » ; aucun bouton du menu ne porte cette vue — le profil ouvert n est peut-etre pas l Administrator"
+          },
+          "grund": "ecran « System-Health » (vue diagnose) hors d atteinte : entree « System-Health » absente du groupe « SYSTEM » ; aucun bouton du menu ne porte cette vue — le profil ouvert n est peut-etre pas l Administrator",
           "be": [
             "master-protokolle-leeren"
           ]
         },
         "geste:BE|master|master-einladen": {
           "statut": "BLOCKED",
-          "lu": null,
-          "grund": "session absente — formulaire de connexion — la session du couloir n'est pas vivante",
+          "lu": {
+            "ok": false,
+            "vorgefundene_frage": null,
+            "grund": "ecran « System-Health » (vue diagnose) hors d atteinte : entree « System-Health » absente du groupe « SYSTEM » ; aucun bouton du menu ne porte cette vue — le profil ouvert n est peut-etre pas l Administrator"
+          },
+          "grund": "ecran « System-Health » (vue diagnose) hors d atteinte : entree « System-Health » absente du groupe « SYSTEM » ; aucun bouton du menu ne porte cette vue — le profil ouvert n est peut-etre pas l Administrator",
           "be": [
             "master-einladen"
           ]
         },
+        "navi_gruppe_fehlt_protokoll": [],
+        "navi_gruppe_fehlt_team": [],
         "geste:BE|master|master-rollen-editer": {
           "statut": "BLOCKED",
           "lu": null,
-          "grund": "session absente — formulaire de connexion — la session du couloir n'est pas vivante",
+          "grund": "ecran « Mein Konto » (vue konto) non atteint : entree « Mein Konto » absente du groupe « TEAM »",
           "be": [
             "master-rollen-editer"
           ]
         },
         "geste:BE|master|master-passwort-reset": {
           "statut": "BLOCKED",
-          "lu": null,
-          "grund": "session absente — formulaire de connexion — la session du couloir n'est pas vivante",
+          "lu": {
+            "toasts": null
+          },
+          "grund": "ecran « Mein Konto » (vue konto) non atteint : entree « Mein Konto » absente du groupe « TEAM »",
           "be": [
             "master-passwort-reset"
           ]
         },
         "geste:BE|master|master-aktivieren-deaktivieren": {
           "statut": "BLOCKED",
-          "lu": null,
-          "grund": "session absente — formulaire de connexion — la session du couloir n'est pas vivante",
+          "lu": {
+            "toasts": null
+          },
+          "grund": "ecran « Mein Konto » (vue konto) non atteint : entree « Mein Konto » absente du groupe « TEAM »",
           "be": [
             "master-aktivieren-deaktivieren"
           ]
         },
         "geste:BE|master|master-compte-supprimer": {
           "statut": "BLOCKED",
-          "lu": null,
-          "grund": "session absente — formulaire de connexion — la session du couloir n'est pas vivante",
+          "lu": {
+            "toasts": null
+          },
+          "grund": "ecran « Mein Konto » (vue konto) non atteint : entree « Mein Konto » absente du groupe « TEAM »",
           "be": [
             "master-compte-supprimer"
           ]
         },
+        "navi_gruppe_fehlt_verwaltung": [],
         "geste:BE|master|master-ma-konto-einladen": {
           "statut": "BLOCKED",
           "lu": null,
-          "grund": "session absente — formulaire de connexion — la session du couloir n'est pas vivante",
+          "grund": "ecran « Stammdaten » (vue stamm) non atteint : entree « Stammdaten » absente du groupe « VERWALTUNG »",
           "be": [
             "master-ma-konto-einladen"
           ]
@@ -359,7 +685,7 @@
         "geste:BE|master|master-schreibrecht-case": {
           "statut": "BLOCKED",
           "lu": null,
-          "grund": "session absente — formulaire de connexion — la session du couloir n'est pas vivante",
+          "grund": "ecran « Stammdaten » (vue stamm) non atteint : entree « Stammdaten » absente du groupe « VERWALTUNG »",
           "be": [
             "master-schreibrecht-case"
           ]
@@ -367,7 +693,7 @@
         "geste:BE|master|master-schreibrecht-standard": {
           "statut": "BLOCKED",
           "lu": null,
-          "grund": "session absente — formulaire de connexion — la session du couloir n'est pas vivante",
+          "grund": "ecran « Stammdaten » (vue stamm) non atteint : entree « Stammdaten » absente du groupe « VERWALTUNG »",
           "be": [
             "master-schreibrecht-standard"
           ]
@@ -375,7 +701,7 @@
         "geste:BE|master|master-sperrregel": {
           "statut": "BLOCKED",
           "lu": null,
-          "grund": "session absente — formulaire de connexion — la session du couloir n'est pas vivante",
+          "grund": "ecran « Stammdaten » (vue stamm) non atteint : entree « Stammdaten » absente du groupe « VERWALTUNG »",
           "be": [
             "master-sperrregel"
           ]
@@ -383,7 +709,7 @@
         "geste:BE|master|master-mitarbeiter-crud": {
           "statut": "BLOCKED",
           "lu": null,
-          "grund": "session absente — formulaire de connexion — la session du couloir n'est pas vivante",
+          "grund": "ecran « Stammdaten » (vue stamm) non atteint : entree « Stammdaten » absente du groupe « VERWALTUNG »",
           "be": [
             "master-mitarbeiter-crud"
           ]
@@ -391,30 +717,57 @@
         "geste:BE|master|master-speicher-freigeben": {
           "statut": "BLOCKED",
           "lu": null,
-          "grund": "session absente — formulaire de connexion — la session du couloir n'est pas vivante",
+          "grund": "ecran « Speicher » (vue speicher) non atteint : entree « Speicher » absente du groupe « VERWALTUNG »",
           "be": [
             "master-speicher-freigeben"
           ]
         },
         "geste:BE|master|master-mois-reouvrir": {
           "statut": "BLOCKED",
-          "lu": null,
-          "grund": "session absente — formulaire de connexion — la session du couloir n'est pas vivante",
+          "lu": {
+            "gesucht": [
+              "2026-09",
+              "2026-10"
+            ],
+            "gesehen": [
+              {
+                "monat": "2026-09",
+                "fehler": "ecran « Lohn (automatisch) » (vue lohnauto) hors d atteinte : entree « Lohn (automatisch) » absente du groupe « VERWALTUNG » ; aucune entree active dans le menu"
+              },
+              {
+                "monat": "2026-10",
+                "fehler": "ecran « Lohn (automatisch) » (vue lohnauto) hors d atteinte : entree « Lohn (automatisch) » absente du groupe « VERWALTUNG » ; aucune entree active dans le menu"
+              }
+            ],
+            "armement_abgelehnt": null,
+            "sektionen": [],
+            "knoepfe": [
+              "Mitarbeiter",
+              "Disposition",
+              "👁",
+              "Anmelden",
+              "Passwort vergessen?"
+            ]
+          },
+          "grund": "aucun mois clos n a ete trouve dans la barre des mois (essayes : 2026-09, 2026-10) : la reouverture n a aucun objet a jouer",
           "be": [
             "master-mois-reouvrir"
           ]
         },
         "geste:BE|master|master-personalakte-trennen": {
           "statut": "BLOCKED",
-          "lu": null,
-          "grund": "session absente — formulaire de connexion — la session du couloir n'est pas vivante",
+          "lu": {
+            "schritt": "journal avant",
+            "fehler": "ecran « Verlauf (wer hat was getan) » (vue verlauf) hors d atteinte : entree « Verlauf (wer hat was getan) » absente du groupe « PROTOKOLL » ; aucune entree active dans le menu"
+          },
+          "grund": "l ecran Verlauf n a pas pu etre lu avant le montage : ecran « Verlauf (wer hat was getan) » (vue verlauf) hors d atteinte : entree « Verlauf (wer hat was getan) » absente du groupe « PROTOKOLL » ; aucune entree active dans le menu — sans cette mesure, un « rien n a bouge » ne prouverait rien",
           "be": [
             "master-personalakte-trennen"
           ]
         }
       },
       "console_erreurs": [],
-      "ladungen": 2
+      "ladungen": 4
     }
   ],
   "verdict": "ROUGE",
@@ -435,7 +788,7 @@
       "neuesPasswort": false,
       "keinZugang": false,
       "keinNetz": false,
-      "titel": "? · Guten Abend 👋 · ✕"
+      "titel": "? · Schöne Nacht 👋 · ✕"
     },
     "profilwahlDurchschritten": false,
     "lesefehler": null,
@@ -463,8 +816,8 @@
     "ergebnis": {
       "lebt": true,
       "zustand": "seitenleiste",
-      "grund": "session ouverte pour master (barre laterale a l'ecran apres 15 s)",
-      "sekunden": 14.8
+      "grund": "session ouverte pour master (barre laterale a l'ecran apres 20 s)",
+      "sekunden": 19.9
     }
   },
   "profilwahl": {
@@ -475,12 +828,12 @@
   },
   "takt_couloir_a_min": 180,
   "ladungen": {
-    "app": 4,
-    "garde": 2,
+    "app": 5,
+    "garde": 1,
     "fremd": 0,
     "sondes_die_luden": 1,
-    "je_sonde": 2,
-    "hochrechnung_je_tag": 32,
+    "je_sonde": 4,
+    "hochrechnung_je_tag": 40,
     "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
     "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
   }

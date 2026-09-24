@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-23T20:32:18.793Z",
+  "joue_le": "2026-09-24T02:15:41.415Z",
   "rapport": "VT2609-RZ-statistiker-rz-be-statistiker.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-statistiker --filtre rz-be-statistiker",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -21,29 +21,21 @@
         },
         {
           "ok": false,
-          "phrase": "BE|statistiker|statistiker-alle-zuruecksetzen · Kosten-Zuordnung › Alle Zuordnungen zurücksetzen : BLOCKED — « ↩ Alle Zuordnungen zurücksetzen » emporterait les 27 decision(s) que porte la section ✅, dont 26 appartiennent au monde VT2609 (par exemple « Innenreinigung » · 150,00 € · manuell zugeordnet → VT2609-B07 Kaiserslautern ; « Bremsen hinten » · 250,00 € · manuell zugeordnet → VT2609-B07 Kaiserslautern ; « Reparatur nach Panne — Getriebe » · 2200,00 € · manuell zugeordnet → VT2609-B06 Nürnberg) — le geste est GLOBAL, l application n offre aucune variante sur une selection. (a) CE QUE LE RETOUR ECRIRAIT DE NEUF, CHAMP PAR CHAMP : defaire fait `delete zuordnungen[kostenId]` (`zuordnungenZuruecksetzen`), ce qui DETRUIT `zugeordnetVon`, `zugeordnetAm` et `ts` de chaque decision ; refaire passe par `zuordnungSetzen`, qui compose `{ status, baustelle, ts: new Date().toISOString(), ...herkunftFelder(akteur) }` : `zugeordnetVon` deviendrait le compte de cette sonde, `zugeordnetAm` et `ts` le jour de la manche, et chaque position gagnerait deux lignes de Verlauf (`kosten_zuordnung`) plus la ligne de recapitulatif du geste de masse. L objet ne serait pas revenu : sa memoire aurait ete remplacee — et ni la recette (`passtZuEntscheidung` ne lit que le statut et la cible) ni l ecran (la carte ne montre ni auteur ni date) ne pourraient le constater. (b) PRECONDITION POUR QUE LE GESTE SE JOUE : la section ✅ ne porte QUE des decisions posees par CE lot sur ses propres positions marquees (« BE-ST1 Zuordnung », « BE-ST1 Masse ») — alors le geste global n emporte que des objets fabriques ici, et les reposer avec l horodatage du jour ne remplace la memoire de personne. (c) QUI POSERAIT CETTE PRECONDITION : aucun profil de la campagne ne le peut sans detruire ce qu il faut preserver — c est le pupitre (compte `master`) sur un monde ou aucune decision de Zuordnung n a encore ete prise (sortie d usine du staging, ou lot joue avant la campagne). A defaut, c est une decision de conception pour Wilfrid : un « Auswahl zurücksetzen » sur les cases a cocher, comme en ont deja les deux gestes de refus, rendrait cette fonction jouable sans toucher au monde. Aucun geste n a ete pose."
+          "phrase": "BE|statistiker|statistiker-alle-zuruecksetzen · Kosten-Zuordnung › Alle Zuordnungen zurücksetzen : BLOCKED — « ↩ Alle Zuordnungen zurücksetzen » emporterait les 28 decision(s) que porte la section ✅, dont 27 appartiennent au monde VT2609 (par exemple « Innenreinigung » · 150,00 € · manuell zugeordnet → VT2609-B07 Kaiserslautern ; « Bremsen hinten » · 250,00 € · manuell zugeordnet → VT2609-B07 Kaiserslautern ; « Reparatur nach Panne — Getriebe » · 2200,00 € · manuell zugeordnet → VT2609-B06 Nürnberg) — le geste est GLOBAL, l application n offre aucune variante sur une selection. (a) CE QUE LE RETOUR ECRIRAIT DE NEUF, CHAMP PAR CHAMP : defaire fait `delete zuordnungen[kostenId]` (`zuordnungenZuruecksetzen`), ce qui DETRUIT `zugeordnetVon`, `zugeordnetAm` et `ts` de chaque decision ; refaire passe par `zuordnungSetzen`, qui compose `{ status, baustelle, ts: new Date().toISOString(), ...herkunftFelder(akteur) }` : `zugeordnetVon` deviendrait le compte de cette sonde, `zugeordnetAm` et `ts` le jour de la manche, et chaque position gagnerait deux lignes de Verlauf (`kosten_zuordnung`) plus la ligne de recapitulatif du geste de masse. L objet ne serait pas revenu : sa memoire aurait ete remplacee — et ni la recette (`passtZuEntscheidung` ne lit que le statut et la cible) ni l ecran (la carte ne montre ni auteur ni date) ne pourraient le constater. (b) PRECONDITION POUR QUE LE GESTE SE JOUE : la section ✅ ne porte QUE des decisions posees par CE lot sur ses propres positions marquees (« BE-ST1 Zuordnung », « BE-ST1 Masse ») — alors le geste global n emporte que des objets fabriques ici, et les reposer avec l horodatage du jour ne remplace la memoire de personne. (c) QUI POSERAIT CETTE PRECONDITION : aucun profil de la campagne ne le peut sans detruire ce qu il faut preserver — c est le pupitre (compte `master`) sur un monde ou aucune decision de Zuordnung n a encore ete prise (sortie d usine du staging, ou lot joue avant la campagne). A defaut, c est une decision de conception pour Wilfrid : un « Auswahl zurücksetzen » sur les cases a cocher, comme en ont deja les deux gestes de refus, rendrait cette fonction jouable sans toucher au monde. Aucun geste n a ete pose."
         },
         {
           "ok": true,
-          "phrase": "BE|statistiker|statistiker-entscheidung-korrigieren · Wirtschafts-Cockpit › Vorschlag korrigieren (avant qu'un humain n'ait  : PASS"
+          "phrase": "BE|statistiker|statistiker-finanzen-rechnung · Kosten & Erlöse (Finanzen) › Rechnungs-Nr. am Kasten setzen / manuelle : PASS"
         },
         {
           "ok": false,
-          "phrase": "BE|statistiker|statistiker-finanzen-rechnung · Kosten & Erlöse (Finanzen) › Rechnungs-Nr. am Kasten setzen / manuelle : BLOCKED — les deux voies du titre sont a l ecran et ouvertes a ce profil, mais aucune des deux n est jouable sans toucher au monde : `setKasten` comme la saisie manuelle appellent `reSync` (App.jsx l.11676-11681), qui RECALCULE la croix « RE » de chaque jour du Kasten a partir des seules factures qui le couvrent, et la RETIRE aux jours qu aucune facture ne couvre. Les Kasten de la campagne VT2609 portent quatorze jours de croix RE posees par le module LN ; le retrait de notre propre saisie ne les reposerait pas, et le Statistiker n a pas la vue `ln` pour les relever avant le geste. La recette refuse donc d ecrire plutot que de payer un vert avec des donnees de test detruites (ordre du 13.09). Ce qui manque au pupitre pour la jouer : un releve des croix RE du bloc avant le geste, ou un compte qui porte a la fois `finanzen` et `ln`."
-        },
-        {
-          "ok": true,
-          "phrase": "BE|statistiker|statistiker-projekte-lecture · Projekte & Nachträge › lecture seule : PASS"
-        },
-        {
-          "ok": false,
-          "phrase": "6 erreur(s) console qu'aucune declaration n'attendait — la premiere : Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen"
+          "phrase": "4 erreur(s) console qu'aucune declaration n'attendait — la premiere : Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen"
         }
       ],
       "mesures": {
         "build_beim_start": {
-          "serviert": "DNveLhfq",
-          "seite": "DNveLhfq",
+          "serviert": "Bc8aVToH",
+          "seite": "Bc8aVToH",
           "nachgeladen": 0
         },
         "sprache": {
@@ -54,7 +46,7 @@
         },
         "bloc-be": {
           "profil": "statistiker",
-          "gefragt": 4,
+          "gefragt": 2,
           "bekannt": 29
         },
         "navi_wahl_statistik_kosten_zuordnung": {
@@ -65,8 +57,8 @@
         "geste:BE|statistiker|statistiker-alle-zuruecksetzen": {
           "statut": "BLOCKED",
           "lu": {
-            "entschieden": 27,
-            "davonAusDerWelt": 26,
+            "entschieden": 28,
+            "davonAusDerWelt": 27,
             "eigenePositionen": 1,
             "betroffene": [
               {
@@ -108,41 +100,9 @@
             "selbstGelegtePositionEntfernt": null,
             "selbstGelegteGrund": null
           },
-          "grund": "« ↩ Alle Zuordnungen zurücksetzen » emporterait les 27 decision(s) que porte la section ✅, dont 26 appartiennent au monde VT2609 (par exemple « Innenreinigung » · 150,00 € · manuell zugeordnet → VT2609-B07 Kaiserslautern ; « Bremsen hinten » · 250,00 € · manuell zugeordnet → VT2609-B07 Kaiserslautern ; « Reparatur nach Panne — Getriebe » · 2200,00 € · manuell zugeordnet → VT2609-B06 Nürnberg) — le geste est GLOBAL, l application n offre aucune variante sur une selection. (a) CE QUE LE RETOUR ECRIRAIT DE NEUF, CHAMP PAR CHAMP : defaire fait `delete zuordnungen[kostenId]` (`zuordnungenZuruecksetzen`), ce qui DETRUIT `zugeordnetVon`, `zugeordnetAm` et `ts` de chaque decision ; refaire passe par `zuordnungSetzen`, qui compose `{ status, baustelle, ts: new Date().toISOString(), ...herkunftFelder(akteur) }` : `zugeordnetVon` deviendrait le compte de cette sonde, `zugeordnetAm` et `ts` le jour de la manche, et chaque position gagnerait deux lignes de Verlauf (`kosten_zuordnung`) plus la ligne de recapitulatif du geste de masse. L objet ne serait pas revenu : sa memoire aurait ete remplacee — et ni la recette (`passtZuEntscheidung` ne lit que le statut et la cible) ni l ecran (la carte ne montre ni auteur ni date) ne pourraient le constater. (b) PRECONDITION POUR QUE LE GESTE SE JOUE : la section ✅ ne porte QUE des decisions posees par CE lot sur ses propres positions marquees (« BE-ST1 Zuordnung », « BE-ST1 Masse ») — alors le geste global n emporte que des objets fabriques ici, et les reposer avec l horodatage du jour ne remplace la memoire de personne. (c) QUI POSERAIT CETTE PRECONDITION : aucun profil de la campagne ne le peut sans detruire ce qu il faut preserver — c est le pupitre (compte `master`) sur un monde ou aucune decision de Zuordnung n a encore ete prise (sortie d usine du staging, ou lot joue avant la campagne). A defaut, c est une decision de conception pour Wilfrid : un « Auswahl zurücksetzen » sur les cases a cocher, comme en ont deja les deux gestes de refus, rendrait cette fonction jouable sans toucher au monde. Aucun geste n a ete pose.",
+          "grund": "« ↩ Alle Zuordnungen zurücksetzen » emporterait les 28 decision(s) que porte la section ✅, dont 27 appartiennent au monde VT2609 (par exemple « Innenreinigung » · 150,00 € · manuell zugeordnet → VT2609-B07 Kaiserslautern ; « Bremsen hinten » · 250,00 € · manuell zugeordnet → VT2609-B07 Kaiserslautern ; « Reparatur nach Panne — Getriebe » · 2200,00 € · manuell zugeordnet → VT2609-B06 Nürnberg) — le geste est GLOBAL, l application n offre aucune variante sur une selection. (a) CE QUE LE RETOUR ECRIRAIT DE NEUF, CHAMP PAR CHAMP : defaire fait `delete zuordnungen[kostenId]` (`zuordnungenZuruecksetzen`), ce qui DETRUIT `zugeordnetVon`, `zugeordnetAm` et `ts` de chaque decision ; refaire passe par `zuordnungSetzen`, qui compose `{ status, baustelle, ts: new Date().toISOString(), ...herkunftFelder(akteur) }` : `zugeordnetVon` deviendrait le compte de cette sonde, `zugeordnetAm` et `ts` le jour de la manche, et chaque position gagnerait deux lignes de Verlauf (`kosten_zuordnung`) plus la ligne de recapitulatif du geste de masse. L objet ne serait pas revenu : sa memoire aurait ete remplacee — et ni la recette (`passtZuEntscheidung` ne lit que le statut et la cible) ni l ecran (la carte ne montre ni auteur ni date) ne pourraient le constater. (b) PRECONDITION POUR QUE LE GESTE SE JOUE : la section ✅ ne porte QUE des decisions posees par CE lot sur ses propres positions marquees (« BE-ST1 Zuordnung », « BE-ST1 Masse ») — alors le geste global n emporte que des objets fabriques ici, et les reposer avec l horodatage du jour ne remplace la memoire de personne. (c) QUI POSERAIT CETTE PRECONDITION : aucun profil de la campagne ne le peut sans detruire ce qu il faut preserver — c est le pupitre (compte `master`) sur un monde ou aucune decision de Zuordnung n a encore ete prise (sortie d usine du staging, ou lot joue avant la campagne). A defaut, c est une decision de conception pour Wilfrid : un « Auswahl zurücksetzen » sur les cases a cocher, comme en ont deja les deux gestes de refus, rendrait cette fonction jouable sans toucher au monde. Aucun geste n a ete pose.",
           "be": [
             "statistiker-alle-zuruecksetzen"
-          ]
-        },
-        "navi_wahl_statistik_rentabilit_t_je_baustelle": {
-          "wo": "data-view",
-          "imGruppe": 4,
-          "imMenu": 17
-        },
-        "geste:BE|statistiker|statistiker-entscheidung-korrigieren": {
-          "statut": "PASS",
-          "lu": {
-            "vorbedingung": "aucune : une proposition de ce lot attendait deja sa correction — depot d un lauf precedent, relu et NON duplique (ausTourVorher)",
-            "baustelle": "VT2609-B07 Kaiserslautern",
-            "massnahme_vorher": "BE-ST2 Maßnahme 2026-10-07 #1",
-            "massnahme_nachher": "BE-ST2 Maßnahme 2026-10-07 #1 · korrigiert",
-            "feld_vorher_im_formular": "BE-ST2 Maßnahme 2026-10-07 #1",
-            "frage": "Grund der Korrektur? (Pflicht)",
-            "grund_gepostet": "BE-ST2 Korrektur des Vorschlags 2026-10-07 — Nachweis der Funktion (BE-Lauf statistiker Los 2 · statistiker-entscheidung-korrigieren)",
-            "pastille_unveraendert": "blue (VORGESCHLAGEN)",
-            "verlauf": {
-              "vorher": 0,
-              "nachher": 2,
-              "zeilen": [
-                "Vorgeschlagen 2026-10-07 · statistiker",
-                "→ Vorgeschlagen 2026-10-07 · statistiker"
-              ]
-            },
-            "nach_neuladen": "BE-ST2 Maßnahme 2026-10-07 #1 · korrigiert",
-            "wartezeit_s": 1.5
-          },
-          "grund": "",
-          "be": [
-            "statistiker-entscheidung-korrigieren"
           ]
         },
         "navi_wahl_steuerung_kosten_erl_se": {
@@ -151,165 +111,60 @@
           "imMenu": 17
         },
         "geste:BE|statistiker|statistiker-finanzen-rechnung": {
-          "statut": "BLOCKED",
-          "lu": {
-            "schirm": "Kosten & Erlöse",
-            "reiter": [
-              {
-                "text": "Baustellen",
-                "on": true
-              },
-              {
-                "text": "Überblick",
-                "on": false
-              },
-              {
-                "text": "Zeit & Trend",
-                "on": false
-              },
-              {
-                "text": "Rentabilität",
-                "on": false
-              },
-              {
-                "text": "Bericht",
-                "on": false
-              },
-              {
-                "text": "Stammdaten",
-                "on": false
-              }
-            ],
-            "kpis": [
-              "56 BAUSTELLEN IN DER PERIODE",
-              "53 MIT ERLÖS",
-              "3 NOCH OHNE ERLÖS",
-              "83559,55 € ERLÖS DER PERIODE"
-            ],
-            "baustellenKarten": 56,
-            "karte": {
-              "titel": "BE-EL2 Probekasten 2026-10-07",
-              "kopf": "05.10-11.10.26 · 08.10.26–08.10.26 · — · ohne A-Nr. · 7.5 h",
-              "chips": [
-                "NOCH OHNE ERLÖS",
-                "⬆ 0,00 €",
-                "GEWINN 0,00 €"
-              ],
-              "storno": null,
-              "kastenFeld": {
-                "da": true,
-                "wert": "",
-                "platzhalter": "z. B. 26001",
-                "aus": false
-              },
-              "registerChip": [],
-              "vorschlaege": [],
-              "manuellZeile": "2 · Manuell: Betrag für Einsatzzeitraum eintragen …",
-              "manuellKnopf": true,
-              "tage": 1
-            },
-            "manuellesFormular": {
-              "eingaben": [
-                {
-                  "typ": "text",
-                  "marke": "Rechnungs-Nr."
-                },
-                {
-                  "typ": "number",
-                  "marke": "Betrag € netto"
-                },
-                {
-                  "typ": "date",
-                  "marke": "Zeitraum von"
-                },
-                {
-                  "typ": "date",
-                  "marke": "Zeitraum bis"
-                },
-                {
-                  "typ": "checkbox",
-                  "marke": ""
-                }
-              ],
-              "knoepfe": [
-                "speichern ✓",
-                "abbrechen"
-              ]
-            },
-            "formularGeschlossen": {
-              "ok": true,
-              "geklickt": true,
-              "knoepfe": [
-                {
-                  "text": "speichern ✓",
-                  "stil": ""
-                },
-                {
-                  "text": "abbrechen",
-                  "stil": "color: rgb(95, 101, 111);"
-                }
-              ],
-              "label": "abbrechen",
-              "formularNochOffen": false
-            },
-            "voieAutomatisch": {
-              "da": true,
-              "wert": "",
-              "platzhalter": "z. B. 26001",
-              "aus": false
-            },
-            "voieManuell": {
-              "knopf": true,
-              "geoeffnet": true
-            }
-          },
-          "grund": "les deux voies du titre sont a l ecran et ouvertes a ce profil, mais aucune des deux n est jouable sans toucher au monde : `setKasten` comme la saisie manuelle appellent `reSync` (App.jsx l.11676-11681), qui RECALCULE la croix « RE » de chaque jour du Kasten a partir des seules factures qui le couvrent, et la RETIRE aux jours qu aucune facture ne couvre. Les Kasten de la campagne VT2609 portent quatorze jours de croix RE posees par le module LN ; le retrait de notre propre saisie ne les reposerait pas, et le Statistiker n a pas la vue `ln` pour les relever avant le geste. La recette refuse donc d ecrire plutot que de payer un vert avec des donnees de test detruites (ordre du 13.09). Ce qui manque au pupitre pour la jouer : un releve des croix RE du bloc avant le geste, ou un compte qui porte a la fois `finanzen` et `ln`.",
-          "be": [
-            "statistiker-finanzen-rechnung"
-          ]
-        },
-        "navi_wahl_projektmanagement_projekte_nachtr_ge": {
-          "wo": "data-view",
-          "imGruppe": 1,
-          "imMenu": 17
-        },
-        "geste:BE|statistiker|statistiker-projekte-lecture": {
           "statut": "PASS",
           "lu": {
-            "sektion": "PROJEKTE & NACHTRÄGE (12)",
-            "projekte": 12,
-            "neuKnopfAbwesend": true,
-            "neuFormularAbwesend": true,
-            "baustellenRegister": true,
-            "projektfiche": {
-              "offen": true,
-              "titel": "VT2609-B01 Frankfurt",
-              "sigel": [
-                "📁",
-                "🛠",
-                "🎯",
-                "📈",
-                "💡",
-                "⚖"
+            "nr": "BE-ST-RE-0924T021623",
+            "reihenfolge": [
+              "BE-EL2 Anforderungskasten",
+              "BE-EL2 Zielkasten",
+              "BE-EL2 Probekasten"
+            ],
+            "moyeu_vorher": [
+              {
+                "i": 0,
+                "titel": "BE-EL2 Probekasten 2026-10-07",
+                "rang": 2,
+                "wert": "",
+                "feld": true,
+                "aus": false,
+                "chips": []
+              }
+            ],
+            "karte": "BE-EL2 Probekasten 2026-10-07",
+            "gesetzt": {
+              "gewartet_s": 0.4,
+              "chips": [
+                "Nr. BE-ST-RE-0924T021623 nicht im Register"
               ],
-              "felder": 45,
-              "gesperrt": 45,
-              "offeneFelder": [],
-              "loeschKnopf": false
+              "toasts": "Rechnungs-Nr. BE-ST-RE-0924T021623 am Kasten gespeichert | Zuordnung gespeichert — der Verlauf konnte nicht geschrieben werden | Keine Berechtigung: Rolle „statistiker“ hat kein Schreibrecht „Einsatztabelle“ — den Plan schreibt die Einsatzplanung"
             },
-            "alleFelderGesperrt": true,
-            "hinweis": null,
-            "nurLesen": true
+            "geleert": {
+              "gewartet_s": 1,
+              "toasts": "Rechnungs-Nr. entfernt | Zuordnung gespeichert — der Verlauf konnte nicht geschrieben werden | Keine Berechtigung: Rolle „statistiker“ hat kein Schreibrecht „Einsatztabelle“ — den Plan schreibt die Einsatzplanung"
+            },
+            "schreibungen": {
+              "ok": true,
+              "sekunden": 2.7,
+              "inFlight": 0
+            },
+            "nach_neuladen": {
+              "i": 0,
+              "titel": "BE-EL2 Probekasten 2026-10-07",
+              "rang": 2,
+              "wert": "",
+              "feld": true,
+              "aus": false,
+              "chips": []
+            },
+            "laesst_im_monde": "deux lignes de Verlauf (Zuordnung posee, puis retiree : `auditZuordnung`) ; les croix RE de la carte du moyeu recalculees par `reSync` (aucune facture ne la couvre : aucune croix)"
           },
           "grund": "",
           "be": [
-            "statistiker-projekte-lecture"
+            "statistiker-finanzen-rechnung"
           ]
         }
       },
       "console_erreurs": [
-        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
-        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
         "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
         "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
         "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
@@ -327,7 +182,7 @@
     "lebt": true,
     "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
     "zustand": "angemeldet",
-    "sekunden": 2.2,
+    "sekunden": 2.1,
     "gesehen": {
       "seitenleiste": true,
       "maApp": false,
@@ -348,7 +203,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-23T21:32:20.000Z",
+    "echeance": "2026-09-24T03:15:43.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"

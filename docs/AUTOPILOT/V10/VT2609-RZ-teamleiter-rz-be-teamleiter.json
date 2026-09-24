@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-23T20:33:08.218Z",
+  "joue_le": "2026-09-24T02:16:42.877Z",
   "rapport": "VT2609-RZ-teamleiter-rz-be-teamleiter.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-teamleiter --filtre rz-be-teamleiter",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -21,43 +21,11 @@
         },
         {
           "ok": false,
-          "phrase": "BE|teamleiter|teamleiter-aufgabe-statut · Alle Aufgaben › ligne d'une tâche — cycle de statut : BLOCKED — « In Bearbeitung » n est pas offert sur la ligne : aucune ligne « BE-TL statut 2026-10-07 #003 » sur l ecran « Alle Aufgaben »"
-        },
-        {
-          "ok": true,
-          "phrase": "BE|teamleiter|teamleiter-aufgabe-pruefung · Alle Aufgaben › Abschließen (geprüft) / Unzureichend : PASS"
-        },
-        {
-          "ok": true,
-          "phrase": "BE|teamleiter|teamleiter-aufgabe-pruefung-aufheben · Alle Aufgaben › Prüfung aufheben : PASS"
-        },
-        {
-          "ok": true,
-          "phrase": "BE|teamleiter|teamleiter-aufgabe-organisation · Überwachung › Organisation akzeptieren : PASS"
-        },
-        {
-          "ok": true,
-          "phrase": "BE|teamleiter|teamleiter-aufgabe-organisation-zurueck · Überwachung › Organisation zurücknehmen : PASS"
-        },
-        {
-          "ok": true,
-          "phrase": "BE|teamleiter|teamleiter-aufgabe-loeschen · Alle Aufgaben › 🗑 (corbeille d'une tâche) : PASS"
-        },
-        {
-          "ok": true,
-          "phrase": "BE|teamleiter|teamleiter-aufgabe-kommentare · Alle Aufgaben › 💬 Kommentare : PASS"
-        },
-        {
-          "ok": true,
-          "phrase": "BE|teamleiter|teamleiter-berichte-lesen · Koordination › Berichte der Abteilungen — lesen : PASS"
-        },
-        {
-          "ok": true,
-          "phrase": "BE|teamleiter|teamleiter-berichte-archiv · Koordination › Berichte — archivieren / wiederherstellen : PASS"
+          "phrase": "BE|teamleiter|teamleiter-aufgabe-statut · Alle Aufgaben › ligne d'une tâche — cycle de statut : FAIL — apres « ▶ In Bearbeitung » la ligne ne relit pas l etat « in_arbeit » en 20 s (pastille lue : wchip amber)"
         },
         {
           "ok": false,
-          "phrase": "BE|teamleiter|teamleiter-eskalation-aufgabe-fallige · Aufgaben › escalade automatique (24 h sans réponse) : BLOCKED — la regle de la fiche (eskalationsFaelligeAufgaben : assignee, encore offen/zugewiesen, SANS Organisation, nee depuis plus de 24 h) n est pas mesurable sur cet ecran : aucune cloche d escalade n est adressee a ce profil — elle ne part qu au POSEUR de la tache et a la GF — et l age de 24 h ne se lit sur aucune carte, ni l horloge de la page ne se remonte. Il manque une Aufgabe POSEE PAR CE PROFIL, assignee, sans Organisation et vieille de plus de 24 h. Le radar et la tuile, eux, comptent `istUeberfaellig`, qui est une autre regle"
+          "phrase": "BE|teamleiter|teamleiter-eskalation-aufgabe-fallige · Aufgaben › escalade automatique (24 h sans réponse) : BLOCKED — DECISION DU PUPITRE n°30 (rapport de conception) : une Aufgabe ne peut avoir plus de 24 h que si elle est posee a une AUTRE horloge — be-lauf fixe la page a `${TAG}T10:00:00+02:00` a chaque lancement, et `createdAt` est pris a cette horloge. Il faut autoriser une passe de semis `be-lauf --profil teamleiter --uhr 2026-10-06T08:00:00+02:00` (ou jouer cette ancre a une horloge posterieure) : a trancher par Wilfrid. la regle de la fiche (eskalationsFaelligeAufgaben : assignee, encore offen/zugewiesen, SANS Organisation, nee depuis plus de 24 h) n est pas mesurable sur cet ecran : aucune cloche d escalade n est adressee a ce profil — elle ne part qu au POSEUR de la tache et a la GF — et l age de 24 h ne se lit sur aucune carte, ni l horloge de la page ne se remonte. Il manque une Aufgabe POSEE PAR CE PROFIL, assignee, sans Organisation et vieille de plus de 24 h. Le radar et la tuile, eux, comptent `istUeberfaellig`, qui est une autre regle"
         },
         {
           "ok": false,
@@ -69,33 +37,21 @@
         },
         {
           "ok": false,
-          "phrase": "BE|teamleiter|teamleiter-ln-anfordern · LN-Management › réclamer un Nachweis (LN anfordern) — chasser, pas déc : BLOCKED — le journal filtre rend plus de lignes que l ecran n en affiche (plafond de 150, VerlaufView.jsx l.252) : le compte des traces de « VT2609-B07 Kaiserslautern » n est pas fiable, aucun verdict ne se prend sur une liste tronquee"
+          "phrase": "BE|teamleiter|teamleiter-ln-anfordern · LN-Management › réclamer un Nachweis (LN anfordern) — chasser, pas déc : BLOCKED — le journal filtre rend plus de lignes que l ecran n en affiche (plafond de 150, VerlaufView.jsx l.252) : le compte des traces de « BE-EL2 Anforderungskasten 2026-10-07 » n est pas fiable, aucun verdict ne se prend sur une liste tronquee"
         },
         {
           "ok": true,
-          "phrase": "BE|teamleiter|teamleiter-entscheidung-umsetzen · Entscheidungen umsetzen — un droit sans écran atteignable : PASS"
-        },
-        {
-          "ok": true,
-          "phrase": "BE|teamleiter|teamleiter-verlauf-lire · Verlauf › lire le journal global de l'application : PASS"
-        },
-        {
-          "ok": true,
-          "phrase": "BE|teamleiter|teamleiter-unbest-board · Bestätigungen (unbest) — surveiller les confirmations, sans les signer : PASS"
+          "phrase": "BE|teamleiter|teamleiter-schwarzes-brett · Schwarzes Brett (msgs) — publier un Aushang : PASS"
         },
         {
           "ok": false,
-          "phrase": "BE|teamleiter|teamleiter-schwarzes-brett · Schwarzes Brett (msgs) — publier un Aushang : FAIL — après rechargement, l'avis « BE S63 · Aushang der Teamleitung » n'est plus au Brett : il n'a pas été écrit au serveur (le Brett en porte 0)"
-        },
-        {
-          "ok": false,
-          "phrase": "11 erreur(s) console qu'aucune declaration n'attendait — la premiere : Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen"
+          "phrase": "7 erreur(s) console qu'aucune declaration n'attendait — la premiere : Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen"
         }
       ],
       "mesures": {
         "build_beim_start": {
-          "serviert": "DNveLhfq",
-          "seite": "DNveLhfq",
+          "serviert": "Bc8aVToH",
+          "seite": "Bc8aVToH",
           "nachgeladen": 0
         },
         "sprache": {
@@ -106,7 +62,7 @@
         },
         "bloc-be": {
           "profil": "teamleiter",
-          "gefragt": 17,
+          "gefragt": 6,
           "bekannt": 32
         },
         "navi_wahl_koordination_alle_aufgaben": {
@@ -114,751 +70,40 @@
           "imGruppe": 4,
           "imMenu": 33
         },
-        "kontext_zerstoert": 1,
         "geste:BE|teamleiter|teamleiter-aufgabe-statut": {
-          "statut": "BLOCKED",
+          "statut": "FAIL",
           "lu": {
-            "titel": "BE-TL statut 2026-10-07 #003",
-            "schritte": [],
-            "letzter_klick": {
-              "ok": false,
-              "grund": "aucune ligne « BE-TL statut 2026-10-07 #003 » sur l ecran « Alle Aufgaben »"
-            }
+            "box": {
+              "war_offen": false
+            },
+            "titel": "BE-TL statut 2026-10-07 #004",
+            "schritte": [
+              {
+                "was": "In Bearbeitung",
+                "geklickt": "▶ In Bearbeitung",
+                "kandidaten": [
+                  "▶ In Bearbeitung"
+                ],
+                "rechteck": {
+                  "x": 794,
+                  "y": 532,
+                  "b": 127,
+                  "h": 36
+                },
+                "erwartet": "in_arbeit",
+                "gelesen": {
+                  "status_text": "OFFEN",
+                  "status_klasse": "wchip amber",
+                  "zeile_klasse": "taa-zeile kf-item orange",
+                  "status_verlauf": null
+                }
+              }
+            ],
+            "toasts": []
           },
-          "grund": "« In Bearbeitung » n est pas offert sur la ligne : aucune ligne « BE-TL statut 2026-10-07 #003 » sur l ecran « Alle Aufgaben »",
+          "grund": "apres « ▶ In Bearbeitung » la ligne ne relit pas l etat « in_arbeit » en 20 s (pastille lue : wchip amber)",
           "be": [
             "teamleiter-aufgabe-statut"
-          ]
-        },
-        "geste:BE|teamleiter|teamleiter-aufgabe-pruefung": {
-          "statut": "PASS",
-          "lu": {
-            "box": {
-              "war_offen": false
-            },
-            "endabnahme": {
-              "titel": "BE-TL geprueft 2026-10-07 #002",
-              "weg": [
-                {
-                  "geklickt": "✓ Erledigt",
-                  "kandidaten": [
-                    "✓ Erledigt"
-                  ],
-                  "erwartet": "erledigt",
-                  "gelesen": {
-                    "status_text": "ERLEDIGT",
-                    "status_klasse": "wchip green",
-                    "marken": []
-                  }
-                }
-              ],
-              "geklickt": "✓ Abschließen (geprüft)",
-              "kandidaten": [
-                "✓ Abschließen (geprüft)"
-              ],
-              "gelesen": {
-                "status_text": "GEPRÜFT",
-                "status_klasse": "wchip green",
-                "marken": [
-                  {
-                    "text": "🔎 TEAMLEITER",
-                    "klasse": "kf-chip gruen"
-                  }
-                ],
-                "knoepfe": [
-                  "↺ Prüfung",
-                  "💬 Kommentare",
-                  "🗑"
-                ]
-              },
-              "toasts": [
-                {
-                  "typ": "ok",
-                  "text": "✓ Aufgabe aktualisiert"
-                }
-              ],
-              "erreicht": true
-            },
-            "renvoi": {
-              "gespielt": true,
-              "titel": "BE-TL unzureich 2026-10-07 #001",
-              "geklickt": "↩ Unzureichend",
-              "boite": {
-                "boite": {
-                  "titel": "Aufgabe zurückgeben?",
-                  "text": "BE-TL unzureich 2026-10-07 #001",
-                  "details": "Die Abteilung erhält die Aufgabe zurück, zusammen mit dem, was noch fehlt.",
-                  "eingabe": true,
-                  "motiv_art": "textarea",
-                  "motiv_label": "Was ist nachzubessern?",
-                  "motiv_wert": "",
-                  "wort_verlangt": null,
-                  "wort_wert": null,
-                  "felder": 1,
-                  "ok_zu": true,
-                  "ok_titel": "Bitte das Pflichtfeld ausfüllen"
-                },
-                "valide": true,
-                "geklickt": "Zurückgeben",
-                "gefuellt": {
-                  "ok": true,
-                  "felder": 1,
-                  "motiv": {
-                    "art": "textarea",
-                    "label": "Was ist nachzubessern?",
-                    "gesetzt": "VT2609 · BE-TL · pruefung-unzureichend · 2026-10-07 — es fehlt der Nachweis der Durchfuehrung."
-                  },
-                  "wort": null
-                },
-                "leer_geblieben": null,
-                "grund": "",
-                "abbruch": null,
-                "boite_reste": false
-              },
-              "motif": "VT2609 · BE-TL · pruefung-unzureichend · 2026-10-07 — es fehlt der Nachweis der Durchfuehrung.",
-              "gelesen": {
-                "status_text": "UNZUREICHEND",
-                "status_klasse": "wchip amber",
-                "nachbesserung": "↩ Nachzubessern: VT2609 · BE-TL · pruefung-unzureichend · 2026-10-07 — es fehlt der Nachweis der Durchfuehrung.",
-                "knoepfe": [
-                  "▶ In Bearbeitung",
-                  "✓ Erledigt",
-                  "✓ Abschließen (geprüft)",
-                  "✕ Stornieren",
-                  "💬 Kommentare",
-                  "🗑"
-                ]
-              },
-              "toasts": [
-                {
-                  "typ": "ok",
-                  "text": "✓ Aufgabe aktualisiert"
-                }
-              ],
-              "erreicht": true
-            }
-          },
-          "grund": "",
-          "be": [
-            "teamleiter-aufgabe-pruefung"
-          ]
-        },
-        "geste:BE|teamleiter|teamleiter-aufgabe-pruefung-aufheben": {
-          "statut": "PASS",
-          "lu": {
-            "box": {
-              "war_offen": false
-            },
-            "titel": "BE-TL aufheben 2026-10-07 #001",
-            "weg": [
-              {
-                "geklickt": "✓ Erledigt",
-                "kandidaten": [
-                  "✓ Erledigt"
-                ],
-                "erwartet": "erledigt",
-                "gelesen": {
-                  "status_text": "ERLEDIGT",
-                  "status_klasse": "wchip green",
-                  "marken": []
-                }
-              },
-              {
-                "geklickt": "✓ Abschließen (geprüft)",
-                "kandidaten": [
-                  "✓ Abschließen (geprüft)"
-                ],
-                "erwartet": "geprueft",
-                "gelesen": {
-                  "status_text": "GEPRÜFT",
-                  "status_klasse": "wchip green",
-                  "marken": [
-                    {
-                      "text": "🔎 TEAMLEITER",
-                      "klasse": "kf-chip gruen"
-                    }
-                  ]
-                }
-              }
-            ],
-            "toasts": [
-              {
-                "typ": "ok",
-                "text": "✓ Aufgabe aktualisiert"
-              }
-            ],
-            "zeile_vorher": {
-              "status_klasse": "wchip green",
-              "marken": [
-                {
-                  "text": "🔎 TEAMLEITER",
-                  "klasse": "kf-chip gruen"
-                }
-              ],
-              "textfelder": 1
-            },
-            "oeffnen": {
-              "ok": true,
-              "geklickt": "↺ Prüfung",
-              "kandidaten": [
-                "↺ Prüfung"
-              ],
-              "rechteck": {
-                "x": 1138,
-                "y": 532,
-                "b": 88,
-                "h": 36
-              }
-            },
-            "feld_erschienen": {
-              "felder": 2,
-              "aria": [
-                "Begründung",
-                "+ Unteraufgabe"
-              ]
-            },
-            "motif": "VT2609 · bloc BE — Endabnahme irrtuemlich gesetzt.",
-            "feld": {
-              "ok": true,
-              "wert": "VT2609 · bloc BE — Endabnahme irrtuemlich gesetzt.",
-              "aria": "Begründung"
-            },
-            "zweiter_klick": {
-              "ok": true,
-              "geklickt": "↺ Prüfung",
-              "kandidaten": [
-                "↺ Prüfung"
-              ],
-              "rechteck": {
-                "x": 1066,
-                "y": 532,
-                "b": 88,
-                "h": 36
-              }
-            },
-            "boite": {
-              "boite": {
-                "titel": "Endabnahme dieser Aufgabe aufheben?",
-                "text": "BE-TL aufheben 2026-10-07 #001",
-                "details": "Die Aufgabe gilt danach wieder als nicht geprüft. Der Grund wird mit dem Schritt festgehalten.",
-                "eingabe": false,
-                "motiv_art": null,
-                "motiv_label": null,
-                "motiv_wert": null,
-                "wort_verlangt": null,
-                "wort_wert": null,
-                "felder": 0,
-                "ok_zu": false,
-                "ok_titel": ""
-              },
-              "valide": true,
-              "geklickt": "Ja, Prüfung aufheben",
-              "gefuellt": {
-                "ok": true,
-                "felder": 0,
-                "motiv": null,
-                "wort": null
-              },
-              "leer_geblieben": null,
-              "grund": "",
-              "abbruch": null,
-              "boite_reste": false
-            },
-            "zeile_nachher": {
-              "status_text": "ERLEDIGT",
-              "status_klasse": "wchip green",
-              "marken": [],
-              "knoepfe": [
-                "✓ Abschließen (geprüft)",
-                "↩ Unzureichend",
-                "↺ Wieder öffnen",
-                "✕ Stornieren",
-                "💬 Kommentare",
-                "🗑"
-              ]
-            }
-          },
-          "grund": "",
-          "be": [
-            "teamleiter-aufgabe-pruefung-aufheben"
-          ]
-        },
-        "navi_wahl_meine_aufgaben_meine_aufgaben": {
-          "wo": "data-view",
-          "imGruppe": 1,
-          "imMenu": 33
-        },
-        "navi_wahl_koordination_berwachung": {
-          "wo": "data-view",
-          "imGruppe": 4,
-          "imMenu": 33
-        },
-        "geste:BE|teamleiter|teamleiter-aufgabe-organisation": {
-          "statut": "PASS",
-          "lu": {
-            "box": {
-              "war_offen": false
-            },
-            "titel": "BE-TL orga 2026-10-07 #001",
-            "kette": {
-              "anlegen": {
-                "da": true,
-                "treffer": 1,
-                "titel": "📌 BE-TL orga 2026-10-07 #001",
-                "status_text": "OFFEN",
-                "status_klasse": "wchip amber",
-                "zeile_klasse": "taa-zeile kf-item orange",
-                "meta": "Zugewiesen · von Teamleiter · 📅 07.10.26 · Wichtig",
-                "marken": [
-                  {
-                    "text": "⏰ ÜBERFÄLLIG",
-                    "klasse": "kf-chip rot"
-                  }
-                ],
-                "beschreibung": "VT2609 · bloc BE — cycle Organisation, joue a l ecran.",
-                "nachbesserung": null,
-                "status_verlauf": null,
-                "knoepfe": [
-                  {
-                    "text": "▶ In Bearbeitung",
-                    "zu": false
-                  },
-                  {
-                    "text": "⛔ Blockiert",
-                    "zu": false
-                  },
-                  {
-                    "text": "✓ Erledigt",
-                    "zu": false
-                  },
-                  {
-                    "text": "✕ Stornieren",
-                    "zu": false
-                  },
-                  {
-                    "text": "💬 Kommentare",
-                    "zu": false
-                  },
-                  {
-                    "text": "🗑",
-                    "zu": false
-                  }
-                ],
-                "textfelder": [
-                  {
-                    "aria": "+ Unteraufgabe",
-                    "platz": "+ Unteraufgabe",
-                    "wert": ""
-                  }
-                ],
-                "faden_offen": false,
-                "faden": []
-              },
-              "vorschlag": {
-                "zeile": "📌 Zugewiesen · von Teamleiter 📅 bis 07.10.26 🗂 Organisation: vorgeschlagen (07.10.26)"
-              }
-            },
-            "karte_vorher": {
-              "da": true,
-              "titel": "📌 BE-TL orga 2026-10-07 #001",
-              "chips": [
-                {
-                  "text": "TEAMLEITER",
-                  "klasse": "kf-chip grau"
-                },
-                {
-                  "text": "IN BEARBEITUNG",
-                  "klasse": "kf-chip blau"
-                },
-                {
-                  "text": "⏰ ÜBERFÄLLIG",
-                  "klasse": "kf-chip rot"
-                }
-              ],
-              "zeile": "📅 Deadline: 07.10.26 🗂 Organisation: vorgeschlagen (07.10.26)",
-              "wartet": false,
-              "knoepfe": [
-                {
-                  "text": "✓ Organisation akzeptieren",
-                  "klasse": "btn-prim fp-einst-btn",
-                  "zu": false
-                }
-              ],
-              "annahme_knopf": true,
-              "ruecknahme_knopf": false,
-              "textfelder": []
-            },
-            "geklickt": "✓ Organisation akzeptieren",
-            "rechteck": {
-              "x": 301,
-              "y": 431,
-              "b": 221,
-              "h": 37
-            },
-            "karte_nachher": {
-              "da": true,
-              "titel": "📌 BE-TL orga 2026-10-07 #001",
-              "chips": [
-                {
-                  "text": "TEAMLEITER",
-                  "klasse": "kf-chip grau"
-                },
-                {
-                  "text": "IN BEARBEITUNG",
-                  "klasse": "kf-chip blau"
-                },
-                {
-                  "text": "⏰ ÜBERFÄLLIG",
-                  "klasse": "kf-chip rot"
-                }
-              ],
-              "zeile": "📅 Deadline: 07.10.26 🗂 Organisation: akzeptiert (07.10.26)",
-              "wartet": false,
-              "knoepfe": [
-                {
-                  "text": "↺ Organisation",
-                  "klasse": "btn-ghost sm",
-                  "zu": false
-                }
-              ],
-              "annahme_knopf": false,
-              "ruecknahme_knopf": true,
-              "textfelder": []
-            },
-            "annahme_relue": true,
-            "org_zeile_vorher": "📅 Deadline: 07.10.26 🗂 Organisation: vorgeschlagen (07.10.26)",
-            "org_zeile_nachher": "📅 Deadline: 07.10.26 🗂 Organisation: akzeptiert (07.10.26)",
-            "org_datum_vorher": {
-              "ok": true,
-              "gefunden": [
-                7,
-                10,
-                26
-              ]
-            },
-            "org_datum_nachher": {
-              "ok": true,
-              "gefunden": [
-                7,
-                10,
-                26
-              ]
-            },
-            "zweiter_klick": {
-              "ok": false,
-              "grund": "aucun bouton actif commencant par « ✓ » sur la carte « BE-TL orga 2026-10-07 #001 »"
-            },
-            "toasts": []
-          },
-          "grund": "",
-          "be": [
-            "teamleiter-aufgabe-organisation"
-          ]
-        },
-        "geste:BE|teamleiter|teamleiter-aufgabe-organisation-zurueck": {
-          "statut": "PASS",
-          "lu": {
-            "box": {
-              "war_offen": false
-            },
-            "titel": "BE-TL orgaweg 2026-10-07 #001",
-            "annahme": {
-              "geklickt": "✓ Organisation akzeptieren",
-              "relue": true
-            },
-            "karte_vorher": {
-              "da": true,
-              "titel": "📌 BE-TL orgaweg 2026-10-07 #001",
-              "chips": [
-                {
-                  "text": "TEAMLEITER",
-                  "klasse": "kf-chip grau"
-                },
-                {
-                  "text": "IN BEARBEITUNG",
-                  "klasse": "kf-chip blau"
-                },
-                {
-                  "text": "⏰ ÜBERFÄLLIG",
-                  "klasse": "kf-chip rot"
-                }
-              ],
-              "zeile": "📅 Deadline: 07.10.26 🗂 Organisation: akzeptiert (07.10.26)",
-              "wartet": false,
-              "knoepfe": [
-                {
-                  "text": "↺ Organisation",
-                  "klasse": "btn-ghost sm",
-                  "zu": false
-                }
-              ],
-              "annahme_knopf": false,
-              "ruecknahme_knopf": true,
-              "textfelder": []
-            },
-            "oeffnen": {
-              "ok": true,
-              "geklickt": "↺ Organisation",
-              "kandidaten": [
-                "↺ Organisation"
-              ],
-              "rechteck": {
-                "x": 301,
-                "y": 432,
-                "b": 116,
-                "h": 36
-              }
-            },
-            "feld_erschienen": {
-              "aria": "Begründung",
-              "platz": "Begründung"
-            },
-            "motif": "VT2609 · bloc BE — Frist wurde vorschnell angenommen.",
-            "feld": {
-              "ok": true,
-              "wert": "VT2609 · bloc BE — Frist wurde vorschnell angenommen."
-            },
-            "zweiter_klick": {
-              "ok": true,
-              "geklickt": "↺ Zurücknehmen",
-              "kandidaten": [
-                "↺ Zurücknehmen"
-              ],
-              "rechteck": {
-                "x": 301,
-                "y": 449,
-                "b": 130,
-                "h": 36
-              }
-            },
-            "boite": {
-              "boite": {
-                "titel": "Übernahme der Organisation zurücknehmen?",
-                "text": "BE-TL orgaweg 2026-10-07 #001",
-                "details": "Die Aufgabe gilt danach wieder als nicht übernommen. Der/die Auftraggeber:in wird mit dem Grund benachrichtigt.",
-                "eingabe": false,
-                "motiv_art": null,
-                "motiv_label": null,
-                "motiv_wert": null,
-                "wort_verlangt": null,
-                "wort_wert": null,
-                "felder": 0,
-                "ok_zu": false,
-                "ok_titel": ""
-              },
-              "valide": true,
-              "geklickt": "Ja, Übernahme zurücknehmen",
-              "gefuellt": {
-                "ok": true,
-                "felder": 0,
-                "motiv": null,
-                "wort": null
-              },
-              "leer_geblieben": null,
-              "grund": "",
-              "abbruch": null,
-              "boite_reste": false
-            },
-            "karte_nachher": {
-              "da": true,
-              "titel": "📌 BE-TL orgaweg 2026-10-07 #001",
-              "chips": [
-                {
-                  "text": "TEAMLEITER",
-                  "klasse": "kf-chip grau"
-                },
-                {
-                  "text": "IN BEARBEITUNG",
-                  "klasse": "kf-chip blau"
-                },
-                {
-                  "text": "⏰ ÜBERFÄLLIG",
-                  "klasse": "kf-chip rot"
-                }
-              ],
-              "zeile": "📅 Deadline: 07.10.26 🗂 Organisation: vorgeschlagen (07.10.26)",
-              "wartet": false,
-              "knoepfe": [
-                {
-                  "text": "✓ Organisation akzeptieren",
-                  "klasse": "btn-prim fp-einst-btn",
-                  "zu": false
-                }
-              ],
-              "annahme_knopf": true,
-              "ruecknahme_knopf": false,
-              "textfelder": []
-            },
-            "annahme_knopf_zurueck": true,
-            "toasts": []
-          },
-          "grund": "",
-          "be": [
-            "teamleiter-aufgabe-organisation-zurueck"
-          ]
-        },
-        "geste:BE|teamleiter|teamleiter-aufgabe-loeschen": {
-          "statut": "PASS",
-          "lu": {
-            "box": {
-              "war_offen": false
-            },
-            "titel": "BE-TL korb 2026-10-07 #001",
-            "zeile_vorher": {
-              "status_klasse": "wchip amber",
-              "titel": "📌 BE-TL korb 2026-10-07 #001"
-            },
-            "geklickt": "🗑",
-            "rechteck": {
-              "x": 1218,
-              "y": 542,
-              "b": 8,
-              "h": 16
-            },
-            "boite": {
-              "boite": {
-                "titel": "Wirklich löschen?",
-                "text": "BE-TL korb 2026-10-07 #001",
-                "details": "Die Aufgabe wird endgültig entfernt. Der/die Auftraggeber:in wird über die Löschung benachrichtigt.",
-                "eingabe": true,
-                "motiv_art": "input",
-                "motiv_label": "Grund der Löschung (Pflicht)",
-                "motiv_wert": "",
-                "wort_verlangt": null,
-                "wort_wert": null,
-                "felder": 1,
-                "ok_zu": true,
-                "ok_titel": "Bitte das Pflichtfeld ausfüllen"
-              },
-              "valide": true,
-              "geklickt": "OK, löschen",
-              "gefuellt": {
-                "ok": true,
-                "felder": 1,
-                "motiv": {
-                  "art": "input",
-                  "label": "Grund der Löschung (Pflicht)",
-                  "gesetzt": "VT2609 · BE-TL · aufgabe-loeschen · 2026-10-07 · BE-TL korb 2026-10-07 #001"
-                },
-                "wort": null
-              },
-              "leer_geblieben": null,
-              "grund": "",
-              "abbruch": null,
-              "boite_reste": false
-            },
-            "zeile_nachher": {
-              "da": false,
-              "zeilen_auf_dem_schirm": 30,
-              "treffer": 0,
-              "titel_auf_dem_schirm": [
-                "📌 Sonde VT2609 — Aufgabe bloquée (échéance dépassée, KW39)",
-                "🤖 LN abgelehnt: BE-EL2 Probekasten 2026-10-07",
-                "📌 Sonde VT2609 — préparer l'Abschnitt 1 (einsatzleiter)",
-                "📌 Sonde VT2609 — préparer l'Abschnitt 1 (einsatzleiter)",
-                "📌 BE-GF2 · Aufgabe prüfen",
-                "📌 Sonde VT2609 2026-09-29|teamleiter|0 — Prüfung aufheben",
-                "📌 Sonde VT2609 2026-09-29|teamleiter|0 — Aufgabe blockiert",
-                "📌 Sonde VT2609 2026-09-29|teamleiter|0 — Aufgabe blockiert",
-                "📌 Sonde VT2609 2026-09-29|teamleiter|0 — Aufgabe blockiert",
-                "📌 Sonde VT2609 — préparer l'Abschnitt 1 (verwaltung)",
-                "📌 Sonde VT2609 — préparer l'Abschnitt 1 (verwaltung)",
-                "📌 Sonde VT2609 — préparer l'Abschnitt 1 (material)"
-              ]
-            },
-            "toasts": []
-          },
-          "grund": "",
-          "be": [
-            "teamleiter-aufgabe-loeschen"
-          ]
-        },
-        "geste:BE|teamleiter|teamleiter-aufgabe-kommentare": {
-          "statut": "PASS",
-          "lu": {
-            "box": {
-              "war_offen": false
-            },
-            "titel": "BE-TL reden 2026-10-07 #001",
-            "geklickt": "💬 Kommentare",
-            "faden": {
-              "offen": true,
-              "platz": "Kommentar …"
-            },
-            "gesendet": "VT2609 · bloc BE — bitte den Stand bis 2026-10-07 melden.",
-            "saisie": {
-              "ok": true,
-              "wert": "VT2609 · bloc BE — bitte den Stand bis 2026-10-07 melden."
-            },
-            "gelesen": {
-              "nachrichten": [
-                "Teamleiter: VT2609 · bloc BE — bitte den Stand bis 2026-10-07 melden. · 07.10.26"
-              ],
-              "treffer": [
-                "Teamleiter: VT2609 · bloc BE — bitte den Stand bis 2026-10-07 melden. · 07.10.26"
-              ],
-              "knopf_text": "💬 Kommentare (1)"
-            },
-            "zeile": {
-              "da": true,
-              "treffer": 1,
-              "titel": "📌 BE-TL reden 2026-10-07 #001",
-              "status_text": "OFFEN",
-              "status_klasse": "wchip amber",
-              "zeile_klasse": "taa-zeile kf-item orange",
-              "meta": "Zugewiesen · von Teamleiter · 📅 07.10.26 · Wichtig",
-              "marken": [
-                {
-                  "text": "⏰ ÜBERFÄLLIG",
-                  "klasse": "kf-chip rot"
-                }
-              ],
-              "beschreibung": "VT2609 · bloc BE — Kommentarfaden einer Aufgabe.",
-              "nachbesserung": null,
-              "status_verlauf": null,
-              "knoepfe": [
-                {
-                  "text": "▶ In Bearbeitung",
-                  "zu": false
-                },
-                {
-                  "text": "⛔ Blockiert",
-                  "zu": false
-                },
-                {
-                  "text": "✓ Erledigt",
-                  "zu": false
-                },
-                {
-                  "text": "✕ Stornieren",
-                  "zu": false
-                },
-                {
-                  "text": "💬 Kommentare (1)",
-                  "zu": false
-                },
-                {
-                  "text": "🗑",
-                  "zu": false
-                }
-              ],
-              "textfelder": [
-                {
-                  "aria": "+ Unteraufgabe",
-                  "platz": "+ Unteraufgabe",
-                  "wert": ""
-                }
-              ],
-              "faden_offen": true,
-              "faden": [
-                "Teamleiter: VT2609 · bloc BE — bitte den Stand bis 2026-10-07 melden. · 07.10.26"
-              ]
-            },
-            "toasts": []
-          },
-          "grund": "",
-          "be": [
-            "teamleiter-aufgabe-kommentare"
           ]
         },
         "navi_wahl_koordination_koordination": {
@@ -866,163 +111,10 @@
           "imGruppe": 4,
           "imMenu": 33
         },
-        "geste:BE|teamleiter|teamleiter-berichte-lesen": {
-          "statut": "PASS",
-          "lu": {
-            "titel": "BE-TL Lagebericht lesen 0923203312",
-            "neu_geschrieben": true,
-            "vorher": {
-              "status": {
-                "text": "● NEU",
-                "farbe": "blau"
-              },
-              "chips": [
-                "TEAMLEITER",
-                "● NEU",
-                "☀ TAGESBERICHT",
-                "07.10.2026"
-              ],
-              "gelesen": null,
-              "knoepfe": [
-                "📖 Lesen",
-                "👁 Gelesen",
-                "◐ In Bearbeitung",
-                "✓ Erledigt",
-                "🗂 Archivieren"
-              ]
-            },
-            "boite": {
-              "kopf": "🗑 BE-TL Lagebericht lesen 0923203312 ×",
-              "text": "Teamleiter · Tagesbericht · 07.10.2026",
-              "details": "Bloc BE — Lage des Tages: alles im Plan, keine Eskalation offen.",
-              "okLabel": "Schließen",
-              "okFrei": true,
-              "okTitel": "",
-              "hatEingabe": false,
-              "grundFeld": null,
-              "wortFeld": null
-            },
-            "nachher": {
-              "status": {
-                "text": "👁 GELESEN",
-                "farbe": "grau"
-              },
-              "gelesen": "👁 gelesen von teamleiter am 07.10.2026"
-            },
-            "kein_papierkorb": true,
-            "menue": [
-              "koord",
-              "todosall",
-              "ziele",
-              "ueberwachung",
-              "cockpit",
-              "monat",
-              "finanzen",
-              "rentab",
-              "plan",
-              "quartal",
-              "bilanz",
-              "postfach",
-              "datencenter",
-              "fuel",
-              "material",
-              "matverfolgung",
-              "ln",
-              "notation",
-              "wa",
-              "unbest",
-              "durchfuehrung",
-              "msgs",
-              "antr",
-              "abwesenheiten",
-              "todos",
-              "unterkunft",
-              "fahrgemeinschaft",
-              "stamm",
-              "projekte",
-              "dokumentation",
-              "verlauf",
-              "konto",
-              "showroom"
-            ],
-            "menue_hat_berichte": false,
-            "aufgeraeumt": {
-              "ok": true,
-              "wo": "🗂",
-              "grund": null
-            }
-          },
-          "grund": "",
-          "be": [
-            "teamleiter-berichte-lesen"
-          ]
-        },
-        "geste:BE|teamleiter|teamleiter-berichte-archiv": {
-          "statut": "PASS",
-          "lu": {
-            "titel": "BE-TL Lagebericht archivieren 0923203312",
-            "vor_archiv": {
-              "status": {
-                "text": "● NEU",
-                "farbe": "blau"
-              },
-              "chips": [
-                "TEAMLEITER",
-                "● NEU",
-                "☀ TAGESBERICHT",
-                "07.10.2026"
-              ]
-            },
-            "nach_archiv_in_liste": false,
-            "im_archiv": {
-              "titel": "🗂 BE-TL Lagebericht archivieren 0923203312",
-              "chips": [
-                "TEAMLEITER",
-                "🗂 ARCHIVIERT",
-                "☀ TAGESBERICHT",
-                "07.10.2026"
-              ],
-              "knoepfe": [
-                "📖 Lesen",
-                "↩ Wiederherstellen"
-              ]
-            },
-            "boite_wiederherstellen": {
-              "kopf": "🗑 Bericht wiederherstellen? ×",
-              "text": "BE-TL Lagebericht archivieren 0923203312",
-              "details": "Bitte den Grund angeben — er steht im Verlauf.",
-              "okLabel": "Wiederherstellen",
-              "okFrei": false,
-              "okTitel": "Bitte das Pflichtfeld ausfüllen",
-              "hatEingabe": true,
-              "grundFeld": {
-                "art": "textarea",
-                "label": "Grund",
-                "gefuellt": false
-              },
-              "wortFeld": null
-            },
-            "ok_frei_ohne_text": false,
-            "ok_frei_mit_text": true,
-            "pflicht_garde_geprueft": true,
-            "nach_wiederherstellung": {
-              "in_liste": true,
-              "im_archiv": false,
-              "status": {
-                "text": "● NEU",
-                "farbe": "blau"
-              }
-            },
-            "aufgeraeumt": {
-              "ok": true,
-              "wo": "🗂",
-              "grund": null
-            }
-          },
-          "grund": "",
-          "be": [
-            "teamleiter-berichte-archiv"
-          ]
+        "navi_wahl_koordination_berwachung": {
+          "wo": "data-view",
+          "imGruppe": 4,
+          "imMenu": 33
         },
         "geste:BE|teamleiter|teamleiter-eskalation-aufgabe-fallige": {
           "statut": "BLOCKED",
@@ -1033,10 +125,10 @@
               "zeilen": [
                 {
                   "zeichen": "📄",
-                  "text": "📄 LN fehlt (8)",
-                  "zahl": 8,
+                  "text": "📄 LN fehlt (10)",
+                  "zahl": 10,
                   "schwere": "rot",
-                  "objekte": "VT2609-B07 Kaiserslautern · VT2609-B01 Frankfurt · VT2609-B02 Mannheim · VT2609-B03 Karlsruhe · +4"
+                  "objekte": "VT2609-B01 Frankfurt · VT2609-B07 Kaiserslautern · VT2609-B02 Mannheim · VT2609-B03 Karlsruhe · +6"
                 },
                 {
                   "zeichen": "⛔",
@@ -1047,24 +139,24 @@
                 },
                 {
                   "zeichen": "⏰",
-                  "text": "⏰ 9 Aufgabe(n) überfällig",
-                  "zahl": 9,
+                  "text": "⏰ 10 Aufgabe(n) überfällig",
+                  "zahl": 10,
                   "schwere": "rot",
                   "objekte": null
                 },
                 {
                   "zeichen": "⛽",
-                  "text": "⛽ 6 Kraftstoff-Anfrage(n) offen",
-                  "zahl": 6,
+                  "text": "⛽ 5 Kraftstoff-Anfrage(n) offen",
+                  "zahl": 5,
                   "schwere": "orange",
                   "objekte": null
                 }
               ],
-              "ueberfaellig_radar": 9
+              "ueberfaellig_radar": 10
             },
             "kachel_alle_aufgaben": {
               "label": "ÜBERFÄLLIG",
-              "wert": 9
+              "wert": 10
             },
             "beide_zaehlen_istUeberfaellig": true,
             "ueberwachung": [
@@ -1111,6 +203,12 @@
                 "organisation": "📅 Deadline: 07.10.26 ⏳ Organisation noch nicht vorgeschlagen"
               },
               {
+                "titel": "BE-TL statut 2026-10-07 #004",
+                "statusFarbe": "orange",
+                "wartet": true,
+                "organisation": "📅 Deadline: 07.10.26 ⏳ Organisation noch nicht vorgeschlagen"
+              },
+              {
                 "titel": "BE-TL statut 2026-10-07 #003",
                 "statusFarbe": "orange",
                 "wartet": true,
@@ -1133,12 +231,6 @@
                 "statusFarbe": "orange",
                 "wartet": true,
                 "organisation": "📅 Deadline: 09.10.26 ⏳ Organisation noch nicht vorgeschlagen"
-              },
-              {
-                "titel": "Sonde VT2609 2026-09-29|teamleiter|0 — Organisation zurücknehmen",
-                "statusFarbe": "blau",
-                "wartet": false,
-                "organisation": "🗂 Organisation: vorgeschlagen (06.10.26)"
               }
             ],
             "ohne_organisation": [
@@ -1147,18 +239,18 @@
               "BE-TL unzureich 2026-10-07 #001",
               "BE-TL statut 2026-10-07 #002",
               "BE-TL zuweisen 2026-10-07 #001",
+              "BE-TL statut 2026-10-07 #004",
               "BE-TL statut 2026-10-07 #003",
               "BE-TL zuweisen 2026-10-07 #002",
               "BE-GF Zuweisung 0917124437",
+              "BE-TL eskal 2026-10-06 #001",
               "Sonde VT2609 2026-09-29|teamleiter|0 — Aufgabe blockiert",
-              "Sonde VT2609 2026-09-29|teamleiter|0 — Aufgabe blockiert",
-              "Sonde VT2609 2026-09-29|teamleiter|0 — Aufgabe blockiert",
-              "Sonde VT2609 — préparer l'Abschnitt 1 (material)"
+              "Sonde VT2609 2026-09-29|teamleiter|0 — Aufgabe blockiert"
             ],
             "glocke_geoeffnet": true,
             "kritische_meldungen": []
           },
-          "grund": "la regle de la fiche (eskalationsFaelligeAufgaben : assignee, encore offen/zugewiesen, SANS Organisation, nee depuis plus de 24 h) n est pas mesurable sur cet ecran : aucune cloche d escalade n est adressee a ce profil — elle ne part qu au POSEUR de la tache et a la GF — et l age de 24 h ne se lit sur aucune carte, ni l horloge de la page ne se remonte. Il manque une Aufgabe POSEE PAR CE PROFIL, assignee, sans Organisation et vieille de plus de 24 h. Le radar et la tuile, eux, comptent `istUeberfaellig`, qui est une autre regle",
+          "grund": "DECISION DU PUPITRE n°30 (rapport de conception) : une Aufgabe ne peut avoir plus de 24 h que si elle est posee a une AUTRE horloge — be-lauf fixe la page a `${TAG}T10:00:00+02:00` a chaque lancement, et `createdAt` est pris a cette horloge. Il faut autoriser une passe de semis `be-lauf --profil teamleiter --uhr 2026-10-06T08:00:00+02:00` (ou jouer cette ancre a une horloge posterieure) : a trancher par Wilfrid. la regle de la fiche (eskalationsFaelligeAufgaben : assignee, encore offen/zugewiesen, SANS Organisation, nee depuis plus de 24 h) n est pas mesurable sur cet ecran : aucune cloche d escalade n est adressee a ce profil — elle ne part qu au POSEUR de la tache et a la GF — et l age de 24 h ne se lit sur aucune carte, ni l horloge de la page ne se remonte. Il manque une Aufgabe POSEE PAR CE PROFIL, assignee, sans Organisation et vieille de plus de 24 h. Le radar et la tuile, eux, comptent `istUeberfaellig`, qui est une autre regle",
           "be": [
             "teamleiter-eskalation-aufgabe-fallige"
           ]
@@ -1174,11 +266,11 @@
             "kopf": "PRÄSENZ-KONTROLLE — PLAN ⇄ REALITÄT",
             "hinweise": [
               "Der Plan ist NICHT automatisch die Realität — hier steht, wer wirklich da war, wer ersetzt hat, und die echten Zeiten. Der SAKRA meldet, die Einsatzleitung korr",
-              "⚠ Schicht ohne Namen — Wochenplan › Gemeldet als (1) BE-S63-TL Probe-Kasten · Do 08:00-16:00 · 0× Name …"
+              "⚠ Schicht ohne Namen — Wochenplan › Gemeldet als (2) BE-S63-TL Probe-Kasten · Do 08:00-16:00 · 0× Name … BE-EL2 Zielkasten 2026-10-07 · Fr 08:00-16:00 · 0× Name"
             ],
-            "karten_gesamt": 27,
-            "mit_schreibrecht": 27,
-            "offen": 27,
+            "karten_gesamt": 29,
+            "mit_schreibrecht": 29,
+            "offen": 29,
             "abgeschlossen": 0,
             "mit_s63_warnung": 0,
             "bord_95_ist_felder_weg_auf_geschlossenen_karten": null,
@@ -1578,14 +670,14 @@
           "statut": "BLOCKED",
           "lu": {
             "box": {
-              "idx": 0,
-              "roh_titel": "🛠 VT2609-B07 Kaiserslautern",
-              "titel": "VT2609-B07 Kaiserslautern",
+              "idx": 22,
+              "roh_titel": "🛠 BE-EL2 Anforderungskasten 2026-10-07",
+              "titel": "BE-EL2 Anforderungskasten 2026-10-07",
               "knopf": "📨 LN anfordern",
               "panel_mit_depot": false,
               "im_bild": null
             },
-            "nadel": "VT2609-B07 Kaiserslautern",
+            "nadel": "BE-EL2 Anforderungskasten 2026-10-07",
             "boite": "aucune boite (le clic agit directement)",
             "klick": {
               "im_bild": true,
@@ -1597,401 +689,23 @@
             "toasts": [],
             "journal_vorher": {
               "anzahl": 0,
-              "gefiltert": "2+ Einträge",
+              "gefiltert": "1+ Einträge",
               "gedeckelt": true,
               "ok": true
             },
             "journal_nachher": {
               "anzahl": 0,
-              "gefiltert": "2+ Einträge",
+              "gefiltert": "1+ Einträge",
               "gedeckelt": true,
               "ok": true,
               "zeilen": []
             },
-            "journal_gewachsen": false
+            "journal_gewachsen": false,
+            "rueckweg": "reclamation ouverte sur « BE-EL2 Anforderungskasten » : elle ne se ferme que par un depot LN (profil ln) ; ni ce profil ni la cascade du Kasten ne la retirent"
           },
-          "grund": "le journal filtre rend plus de lignes que l ecran n en affiche (plafond de 150, VerlaufView.jsx l.252) : le compte des traces de « VT2609-B07 Kaiserslautern » n est pas fiable, aucun verdict ne se prend sur une liste tronquee",
+          "grund": "le journal filtre rend plus de lignes que l ecran n en affiche (plafond de 150, VerlaufView.jsx l.252) : le compte des traces de « BE-EL2 Anforderungskasten 2026-10-07 » n est pas fiable, aucun verdict ne se prend sur une liste tronquee",
           "be": [
             "teamleiter-ln-anfordern"
-          ]
-        },
-        "navi_wahl_statistik_rentabilit_t_je_baustelle": {
-          "wo": "data-view",
-          "imGruppe": 1,
-          "imMenu": 33
-        },
-        "geste:BE|teamleiter|teamleiter-entscheidung-umsetzen": {
-          "statut": "PASS",
-          "lu": {
-            "navigation": {
-              "ok": true,
-              "wie": "libelle actif",
-              "aktiv": "Rentabilität je Baustelle"
-            },
-            "besucht": [
-              {
-                "baustelle": "VT2609-B01 Frankfurt",
-                "karten": 0,
-                "meine": [],
-                "vorschlagen_knopf": true
-              },
-              {
-                "baustelle": "BE-EL2 Probekasten 2026-10-07",
-                "karten": 0,
-                "meine": [],
-                "vorschlagen_knopf": true
-              },
-              {
-                "baustelle": "VT2609-B04 Saarbrücken",
-                "karten": 1,
-                "meine": [],
-                "vorschlagen_knopf": true
-              },
-              {
-                "baustelle": "VT2609-B07 Kaiserslautern",
-                "karten": 1,
-                "meine": [],
-                "vorschlagen_knopf": true
-              },
-              {
-                "baustelle": "VT2609-B05 Darmstadt",
-                "karten": 0,
-                "meine": [],
-                "vorschlagen_knopf": true
-              },
-              {
-                "baustelle": "VT2609-B02 Mannheim",
-                "karten": 0,
-                "meine": [],
-                "vorschlagen_knopf": true
-              },
-              {
-                "baustelle": "VT2609-B03 Karlsruhe",
-                "karten": 0,
-                "meine": [],
-                "vorschlagen_knopf": true
-              },
-              {
-                "baustelle": "VT2609-B06 Nürnberg",
-                "karten": 0,
-                "meine": [],
-                "vorschlagen_knopf": true
-              }
-            ],
-            "vorgeschlagen": {
-              "neu": true,
-              "massnahme": "VT2609-BE-TL3 · Entscheidung Nr. 1",
-              "baustelle": "VT2609-B04 Saarbrücken",
-              "toasts": [
-                {
-                  "typ": "ok",
-                  "text": "Entscheidung vorgeschlagen ✓ — der Verantwortliche ist informiert"
-                }
-              ],
-              "abschicken": {
-                "ok": true,
-                "im_bild": true
-              },
-              "hinweis": "une cloche « Entscheidung nötig » est partie au profil einsatzleiter (bereich sonstiges, entscheidungen.js l.80-89) : c est l effet de la proposition"
-            },
-            "baustelle": "VT2609-B04 Saarbrücken",
-            "karte_vorher": {
-              "i": 1,
-              "name": "VT2609-BE-TL3 · Entscheidung Nr. 1",
-              "meins": true,
-              "chip": {
-                "text": "VORGESCHLAGEN",
-                "klasse": "wchip blue"
-              },
-              "schritte": 1,
-              "schritt": "→ In Prüfung",
-              "knoepfe": [
-                "→ In Prüfung",
-                "✗ Ablehnen (mit Grund)",
-                "✏ Vorschlag korrigieren"
-              ],
-              "recht_fehlt": false
-            },
-            "klick": {
-              "ok": true,
-              "text": "→ In Prüfung",
-              "im_bild": true
-            },
-            "toasts": [
-              {
-                "typ": "ok",
-                "text": "Status gesetzt ✓ · Der Vorschlag bleibt offen, solange niemand ihn misst"
-              }
-            ],
-            "boite": "aucune boite (le pas « → » agit directement)",
-            "karte_ohne_laden": {
-              "i": 1,
-              "name": "VT2609-BE-TL3 · Entscheidung Nr. 1",
-              "meins": true,
-              "chip": {
-                "text": "IN PRÜFUNG",
-                "klasse": "wchip blue"
-              },
-              "schritte": 2,
-              "schritt": "→ Entschieden",
-              "knoepfe": [
-                "→ Entschieden",
-                "✗ Ablehnen (mit Grund)"
-              ],
-              "recht_fehlt": false
-            },
-            "neu_geladen": {
-              "ok": true,
-              "schreibungen": {
-                "ok": true,
-                "sekunden": 0,
-                "inFlight": 0
-              }
-            },
-            "nach_dem_laden": {
-              "lage": "carte relue",
-              "karte": {
-                "i": 1,
-                "name": "VT2609-BE-TL3 · Entscheidung Nr. 1",
-                "meins": true,
-                "chip": {
-                  "text": "IN PRÜFUNG",
-                  "klasse": "wchip blue"
-                },
-                "schritte": 2,
-                "schritt": "→ Entschieden",
-                "knoepfe": [
-                  "→ Entschieden",
-                  "✗ Ablehnen (mit Grund)"
-                ],
-                "recht_fehlt": false
-              }
-            },
-            "erwartete_schritte": 2,
-            "warum": "« VT2609-BE-TL3 · Entscheidung Nr. 1 » est passee de 1 a 2 pas par « → In Prüfung », relue avant ET apres rechargement ; aucune decision de la campagne n a ete touchee"
-          },
-          "grund": "",
-          "be": [
-            "teamleiter-entscheidung-umsetzen"
-          ]
-        },
-        "geste:BE|teamleiter|teamleiter-verlauf-lire": {
-          "statut": "PASS",
-          "lu": {
-            "navigation": {
-              "ok": true,
-              "wie": "libelle actif",
-              "aktiv": "Verlauf (wer hat was getan)"
-            },
-            "erste_lesung": {
-              "kopf": "VERLAUF — WER HAT WAS GETAN",
-              "kpis": [
-                {
-                  "wert": "500+",
-                  "was": "EINTRÄGE (AKTUELL)"
-                },
-                {
-                  "wert": "493",
-                  "was": "HEUTE"
-                },
-                {
-                  "wert": "21",
-                  "was": "BEREICHE"
-                },
-                {
-                  "wert": "4876",
-                  "was": "IM ARCHIV"
-                }
-              ],
-              "csv_knopf": true,
-              "filter": {
-                "bereiche": [
-                  "",
-                  "antraege",
-                  "bestaetigung",
-                  "chat",
-                  "dateien",
-                  "durchfuehrung",
-                  "fahrgemeinschaft",
-                  "koordination",
-                  "kraftstoff",
-                  "ln",
-                  "lohn",
-                  "material",
-                  "notation",
-                  "notifications",
-                  "plan",
-                  "planung",
-                  "projekte",
-                  "stammdaten",
-                  "statistik",
-                  "system",
-                  "unterkunft",
-                  "verwaltung"
-                ],
-                "person": true,
-                "periode": [
-                  "tag",
-                  "woche",
-                  "monat",
-                  "jahr",
-                  "alle"
-                ],
-                "suche": true,
-                "archiv_knopf": 1
-              },
-              "gefiltert": "500+ Einträge · angezeigt: 150",
-              "tage": [
-                "MITTWOCH · 07.10.2026 · 150"
-              ],
-              "zeilen": 150
-            },
-            "archiv": {
-              "knopf_da": true,
-              "an": true,
-              "versucht": true,
-              "geklickt": true,
-              "wieder_zu": true
-            },
-            "filter_probe": {
-              "domaene": "anschlaege",
-              "ohne_filter": {
-                "echt": 5376,
-                "boden": false,
-                "roh": "5376",
-                "gerendert": 150
-              },
-              "mit_filter": {
-                "echt": 4,
-                "boden": false,
-                "roh": "4",
-                "gerendert": 4
-              },
-              "mit_suche": {
-                "marke": "VT2609-BE-TL3",
-                "echt": 7,
-                "boden": false,
-                "roh": "7",
-                "gerendert": 7
-              },
-              "gemessen_an": ".vlf-zahl b (compte reel, archive depliee quand la fenetre vive est pleine), jamais le nombre de .vlf-e rendus (plafonne a 150)"
-            },
-            "domaenen_angeboten": [
-              "anschlaege",
-              "antraege",
-              "bestaetigung",
-              "chat",
-              "dateien",
-              "dokumentation",
-              "durchfuehrung",
-              "fahrgemeinschaft",
-              "fuhrpark",
-              "koordination",
-              "kraftstoff",
-              "ln",
-              "lohn",
-              "material",
-              "notation",
-              "notifications",
-              "plan",
-              "planung",
-              "projekte",
-              "stammdaten",
-              "statistik",
-              "system",
-              "unterkunft",
-              "verwaltung"
-            ]
-          },
-          "grund": "",
-          "be": [
-            "teamleiter-verlauf-lire"
-          ]
-        },
-        "navi_wahl_kommunikation_best_tigungen": {
-          "wo": "data-view",
-          "imGruppe": 6,
-          "imMenu": 33
-        },
-        "geste:BE|teamleiter|teamleiter-unbest-board": {
-          "statut": "PASS",
-          "lu": {
-            "navigation": {
-              "ok": true,
-              "wie": "libelle actif",
-              "aktiv": "Bestätigungen 2"
-            },
-            "board": {
-              "kopf": "WER HAT NICHT BESTÄTIGT (2)",
-              "sektionen": [
-                {
-                  "ic": "!",
-                  "titel": "WER HAT NICHT BESTÄTIGT (2)"
-                },
-                {
-                  "ic": "✓",
-                  "titel": "WHATSAPP-RÜCKMELDUNGEN — VALIDIERUNG EINSATZLEITUNG (0)"
-                },
-                {
-                  "ic": "⚠",
-                  "titel": "PLANUNGS-FÄLLE (0)"
-                }
-              ],
-              "refus": null,
-              "alle_erinnern": true,
-              "zeilen": [
-                {
-                  "name": "M02 Emre Kaya 2 offen",
-                  "meta": "📤 Plan noch nicht gesendet Stufe 1 ⌛ SCHICHT LIEGT IN DER VERGANGENHEIT — NUR DER EINSATZLEITER KANN NOCH NACHTRAGEN",
-                  "ueberfaellig": false,
-                  "relance_chip": {
-                    "text": "⌛ SCHICHT LIEGT IN DER VERGANGENHEIT — NUR DER EINSATZLEITER",
-                    "klasse": "kf-chip gruen"
-                  },
-                  "knopf_da": true,
-                  "knopf_zu": false,
-                  "knopf_offen": true,
-                  "erfassen_titel": null,
-                  "wartend_chips": 1,
-                  "whatsapp": false,
-                  "kein_telefon": true
-                },
-                {
-                  "name": "M01 Jonas Weber 1 offen",
-                  "meta": "📤 Plan noch nicht gesendet Stufe 1 ⌛ SCHICHT LIEGT IN DER VERGANGENHEIT — NUR DER EINSATZLEITER KANN NOCH NACHTRAGEN",
-                  "ueberfaellig": false,
-                  "relance_chip": {
-                    "text": "⌛ SCHICHT LIEGT IN DER VERGANGENHEIT — NUR DER EINSATZLEITER",
-                    "klasse": "kf-chip gruen"
-                  },
-                  "knopf_da": true,
-                  "knopf_zu": false,
-                  "knopf_offen": true,
-                  "erfassen_titel": null,
-                  "wartend_chips": 1,
-                  "whatsapp": false,
-                  "kein_telefon": true
-                }
-              ],
-              "leer_zeile": null
-            },
-            "darf_stellvertretend": true,
-            "zeilen_ohne_knopf": 0,
-            "zeilen_ohne_relance": 0,
-            "relance": {
-              "wartend": 2,
-              "mit_link": [],
-              "kein_telefon": [
-                "M02 Emre Kaya 2 offen",
-                "M01 Jonas Weber 1 offen"
-              ],
-              "stumm": []
-            },
-            "warum": "le domaine `bestaetigung` a ete accorde a ce profil (Schreibrechte) : les commandes de confirmation stellvertretend sont rendues et relues, jamais actionnees"
-          },
-          "grund": "",
-          "be": [
-            "teamleiter-unbest-board"
           ]
         },
         "navi_wahl_kommunikation_mitteilungen": {
@@ -2008,7 +722,7 @@
           "nav": true
         },
         "geste:BE|teamleiter|teamleiter-schwarzes-brett": {
-          "statut": "FAIL",
+          "statut": "PASS",
           "lu": {
             "anker": "teamleiter-schwarzes-brett",
             "titel": "BE S63 · Aushang der Teamleitung",
@@ -2083,14 +797,13 @@
               },
               "knopf": true,
               "knopf_gesperrt": false,
-              "anschlaege": 9
+              "anschlaege": 8
             },
             "brett_vorher": {
-              "anzahl": 9,
+              "anzahl": 8,
               "titel": [
                 "📌 BE S63 · Aushang der Teamleitung",
                 "📌 VT2609-BE-EL4 Anschlag",
-                "📌 BE-Probe Bettenplan",
                 "📌 BE S63 · Aushang der Teamleitung",
                 "📌 BE-PM Aushang BE-PM-0923181721",
                 "📌 BE-PM Aushang BE-PM-0917115059",
@@ -2117,11 +830,50 @@
               }
             },
             "brett_nachher": {
-              "anzahl": 0
+              "anzahl": 8
             },
-            "gelesen": null
+            "gelesen": {
+              "titel": "📌 BE S63 · Aushang der Teamleitung",
+              "text": "Nachweis der Funktion Schwarzes Brett (Abbildung, Seite 63): ein Aushang der Teamleitung. Zielgruppe: Disposition. Dieser Aushang gehört zum Prüflauf BE und ändert keine Zahl der Kampagne.",
+              "marken": [
+                "DISPOSITION (ALLE PROFILE)"
+              ],
+              "fuss": "p-rolle-teamleiter@josan-test.invalid · 07.10. 0/14 Disposition gelesen & verstanden ✓",
+              "offene": "▸ 14 ohne Lesebestätigung 🔔 Erinnern"
+            },
+            "lesebestaetigung": {
+              "fuss": "p-rolle-teamleiter@josan-test.invalid · 07.10. 0/14 Disposition gelesen & verstanden ✓",
+              "offene_leser": "▸ 14 ohne Lesebestätigung 🔔 Erinnern",
+              "marken": [
+                "DISPOSITION (ALLE PROFILE)"
+              ]
+            },
+            "formular_nachher": {
+              "sektion": true,
+              "form": true,
+              "titel_feld": true,
+              "text_feld": true,
+              "datum_feld": true,
+              "zielgruppe": {
+                "da": true,
+                "wert": "alle",
+                "werte": [
+                  "alle",
+                  "mitarbeiter",
+                  "sakra",
+                  "dispo"
+                ]
+              },
+              "knopf": true,
+              "knopf_gesperrt": false,
+              "anschlaege": 8
+            },
+            "bleibt_stehen": {
+              "was": "un Aushang « BE S63 · Aushang der Teamleitung », cible « dispo », au Schwarzes Brett de la campagne",
+              "warum": "la recette ne supprime aucun avis : la suppression est un geste de gestion sur un magasin partagé. La validité courte le retire des cibles et des compteurs du jour au lendemain"
+            }
           },
-          "grund": "après rechargement, l'avis « BE S63 · Aushang der Teamleitung » n'est plus au Brett : il n'a pas été écrit au serveur (le Brett en porte 0)",
+          "grund": "",
           "be": [
             "teamleiter-schwarzes-brett"
           ]
@@ -2132,15 +884,11 @@
         "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
         "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
         "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
-        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
-        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
         "Error: Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Leistungsnachweise“ nicht schreiben",
-        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
-        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
         "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
         "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen"
       ],
-      "ladungen": 5
+      "ladungen": 3
     }
   ],
   "verdict": "ROUGE",
@@ -2152,7 +900,7 @@
     "lebt": true,
     "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
     "zustand": "angemeldet",
-    "sekunden": 1,
+    "sekunden": 4.3,
     "gesehen": {
       "seitenleiste": true,
       "maApp": false,
@@ -2173,7 +921,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-23T21:33:09.000Z",
+    "echeance": "2026-09-24T03:16:46.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"
@@ -2192,12 +940,12 @@
   },
   "takt_couloir_a_min": 180,
   "ladungen": {
-    "app": 6,
+    "app": 4,
     "garde": 1,
     "fremd": 0,
     "sondes_die_luden": 1,
-    "je_sonde": 5,
-    "hochrechnung_je_tag": 48,
+    "je_sonde": 3,
+    "hochrechnung_je_tag": 32,
     "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
     "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
   }

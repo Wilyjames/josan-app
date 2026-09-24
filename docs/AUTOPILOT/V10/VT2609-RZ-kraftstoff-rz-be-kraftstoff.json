@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-23T20:31:05.883Z",
+  "joue_le": "2026-09-24T02:14:34.494Z",
   "rapport": "VT2609-RZ-kraftstoff-rz-be-kraftstoff.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-kraftstoff --filtre rz-be-kraftstoff",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -57,31 +57,23 @@
         },
         {
           "ok": false,
-          "phrase": "BE|kraftstoff|kraftstoff-buchung-zuruecknehmen · Leitstand › Belege › ↩ Buchung zurücknehmen (dette « argent manquant » : BLOCKED — aucune dette « ✗ Fehlendes Geld gebucht » PORTANT LA MARQUE « BE-KS1 » a reprendre (0 bloc(s) « ✗ » a l ecran, tous de la campagne VT2609). Ce lot ne la fabrique plus : « ✗ Nicht zurückgezahlt → fehlendes Geld » clot DEFINITIVEMENT la Rückzahlung (deux ecritures, `vorschussFehlend` + `rueckzahlungErledigen`) alors que la porte de retour n en defait qu une, et « ↩ Rückzahlung anfordern » sur un cas reconnu fabriquerait contre un Mitarbeiter une demande de remboursement que rien n annule. Il faut une Rückzahlung OUVERTE semee par la recette, portee en « fehlendes Geld » avec un motif contenant « BE-KS1 » (c est l ancre `kraftstoff-nicht-zurueckgezahlt` du lot 2, jouee sous CE MEME profil `kraftstoff`, ou un semis P-* dedie). Et meme semee, elle ne se reprendrait pas aujourd hui : les DEUX portes de cette chaine passent par `monatsTor` — `vorschussFehlend` a l aller et `bewegungStornieren` au retour (grep ces deux noms dans src/modules/kraftstoff/repository.js : chacun appelle `monatsTor`) — or le mois 2026-10 est clos sur ce staging"
-        },
-        {
-          "ok": true,
-          "phrase": "BE|kraftstoff|kraftstoff-aufrechnung · Leitstand › Belege › Aufrechnung (case à cocher par Mitarbeiter) : PASS"
+          "phrase": "BE|kraftstoff|kraftstoff-buchung-zuruecknehmen · Leitstand › Belege › ↩ Buchung zurücknehmen (dette « argent manquant » : BLOCKED — aucune dette « ✗ Fehlendes Geld gebucht » PORTANT LA MARQUE « BE-KS1 » ou « BE-KS2 » a reprendre (0 bloc(s) « ✗ » a l ecran, tous de la campagne VT2609). Ce lot ne la fabrique plus : « ✗ Nicht zurückgezahlt → fehlendes Geld » clot DEFINITIVEMENT la Rückzahlung (deux ecritures, `vorschussFehlend` + `rueckzahlungErledigen`) alors que la porte de retour n en defait qu une, et « ↩ Rückzahlung anfordern » sur un cas reconnu fabriquerait contre un Mitarbeiter une demande de remboursement que rien n annule. Il faut une Rückzahlung OUVERTE semee par la recette, portee en « fehlendes Geld » avec un motif contenant « BE-KS1 » (c est l ancre `kraftstoff-nicht-zurueckgezahlt` du lot 2, jouee sous CE MEME profil `kraftstoff`, ou un semis P-* dedie). Et meme semee, elle ne se reprendrait que sur un mois OUVERT : les DEUX portes de cette chaine passent par `monatsTor` — `vorschussFehlend` a l aller et `bewegungStornieren` au retour (grep ces deux noms dans src/modules/kraftstoff/repository.js : chacun appelle `monatsTor`)"
         },
         {
           "ok": false,
-          "phrase": "BE|kraftstoff|kraftstoff-lohnabzug-vorschlagen · Leitstand › Belege › 💶 Vom Lohn abziehen (proposer une retenue sur sa : BLOCKED — aucune dette fabricable par ce lot, et les 0 compte(s) negatif(s) lus a l ecran appartiennent au MONDE : une proposition de retenue s y deposerait dans la file de la Lohnbuchhaltung, et ce profil ne pourrait plus l en retirer. aucune creance ouverte (« ⏳ OFFENE RÜCKZAHLUNGEN » : 0 carte(s)) : un cas NEUF nait d une Schicht Storniert/Ausfall ou d un homme retire du plan, c est-a-dire d un geste de l Einsatzleitung, et le profil kraftstoff n a le Wochenplan qu en LECTURE (roles.js l.60, l.233). Ce geste NE FABRIQUE PAS sa creance : rouvrir une quittance de « ✓ ERLEDIGTE » (section absente) la reclorait ensuite d une AUTRE maniere que celle qu elle portait, et ce profil n a pas de porte de retour (« Buchung zurücknehmen » est un autre article) — la campagne VT2609 y perdrait une decision d argent, sans remise en etat possible"
-        },
-        {
-          "ok": true,
-          "phrase": "BE|kraftstoff|kraftstoff-tankbeleg-papierkorb · Leitstand › Belege › Papierkorb — Tankbeleg wiederherstellen : PASS"
+          "phrase": "BE|kraftstoff|kraftstoff-lohnabzug-vorschlagen · Leitstand › Belege › 💶 Vom Lohn abziehen (proposer une retenue sur sa : BLOCKED — aucune dette fabricable par ce lot, et les 0 compte(s) negatif(s) lus a l ecran appartiennent au MONDE : une proposition de retenue s y deposerait dans la file de la Lohnbuchhaltung, et ce profil ne pourrait plus l en retirer. aucune creance ouverte DE LA CHAINE « BE-KS1-S » (« ⏳ OFFENE RÜCKZAHLUNGEN » : 0 carte(s), toutes du monde ou d une autre chaine) : un cas NEUF nait d une Schicht Storniert/Ausfall ou d un homme retire du plan, c est-a-dire d un geste de l Einsatzleitung, et le profil kraftstoff n a le Wochenplan qu en LECTURE (roles.js l.60, l.233). Ce lot ne prend plus JAMAIS la premiere creance trouvee : une creance de la campagne est de l argent reel qu il n a pas seme (danger releve le 24.09.2026). Ce geste NE FABRIQUE PAS sa creance : rouvrir une quittance de « ✓ ERLEDIGTE » (section absente) la reclorait ensuite d une AUTRE maniere que celle qu elle portait, et ce profil n a pas de porte de retour (« Buchung zurücknehmen » est un autre article) — la campagne VT2609 y perdrait une decision d argent, sans remise en etat possible"
         },
         {
           "ok": false,
-          "phrase": "BE|kraftstoff|kraftstoff-rueckzahlung-anfordern · Leitstand › Rückzahlungen › ↩ Rückzahlung anfordern : BLOCKED — la section « 🔎 ERKANNTE FÄLLE — GELD MUSS ZURÜCK » est vide (« Kein offener Fall — alles sauber. ») : un cas nait d une Schicht Storniert / Ausfallschicht, d un homme retire du plan, d un Kasten supprime ou d une Schicht « nicht durchgeführt », c est-a-dire d un geste de l Einsatzleitung ou de la Durchführung — le profil kraftstoff n a le Wochenplan qu en LECTURE (roles.js l.60, l.233). Un cas deja demande ou deja solde ne reapparait jamais ici (logic.js l.1283)"
+          "phrase": "BE|kraftstoff|kraftstoff-rueckzahlung-anfordern · Leitstand › Rückzahlungen › ↩ Rückzahlung anfordern : BLOCKED — aucun cas reconnu DE LA CHAINE « BE-KS1-S » (0 cas au total, tous du monde ou d une autre chaine) : un cas nait d une Schicht Storniert / Ausfallschicht, d un homme retire du plan, d un Kasten supprime ou d une Schicht « nicht durchgeführt », c est-a-dire d un geste de l Einsatzleitung ou de la Durchführung — le profil kraftstoff n a le Wochenplan qu en LECTURE (roles.js l.60, l.233). Ce lot ne prend plus JAMAIS le premier cas trouve : un cas de la campagne est de l argent reel qu il n a pas seme (danger releve le 24.09.2026). Un cas deja demande ou deja solde ne reapparait jamais ici (logic.js l.1283)"
         },
         {
           "ok": false,
-          "phrase": "BE|kraftstoff|kraftstoff-rueckzahlung-erledigen · Leitstand › Rückzahlungen › ✓ Zurückgezahlt / ⚖ Mit Lohn aufgerechnet : BLOCKED — aucune creance ouverte (« ⏳ OFFENE RÜCKZAHLUNGEN » : 0 carte(s)) : un cas NEUF nait d une Schicht Storniert/Ausfall ou d un homme retire du plan, c est-a-dire d un geste de l Einsatzleitung, et le profil kraftstoff n a le Wochenplan qu en LECTURE (roles.js l.60, l.233), et aucune quittance rouvrable ET reclosable a l identique dans « ✓ ERLEDIGTE » (section absente, donc aucune creance soldee)"
+          "phrase": "BE|kraftstoff|kraftstoff-rueckzahlung-erledigen · Leitstand › Rückzahlungen › ✓ Zurückgezahlt / ⚖ Mit Lohn aufgerechnet : BLOCKED — aucune creance ouverte DE LA CHAINE « BE-KS1-S » (« ⏳ OFFENE RÜCKZAHLUNGEN » : 0 carte(s), toutes du monde ou d une autre chaine) : un cas NEUF nait d une Schicht Storniert/Ausfall ou d un homme retire du plan, c est-a-dire d un geste de l Einsatzleitung, et le profil kraftstoff n a le Wochenplan qu en LECTURE (roles.js l.60, l.233). Ce lot ne prend plus JAMAIS la premiere creance trouvee : une creance de la campagne est de l argent reel qu il n a pas seme (danger releve le 24.09.2026), et aucune quittance rouvrable ET reclosable a l identique dans « ✓ ERLEDIGTE » (section absente, donc aucune creance soldee)"
         },
         {
           "ok": false,
-          "phrase": "BE|kraftstoff|kraftstoff-nicht-zurueckgezahlt · Leitstand › Rückzahlungen › ✗ Nicht zurückgezahlt → fehlendes Geld : BLOCKED — aucune creance ouverte (« ⏳ OFFENE RÜCKZAHLUNGEN » : 0 carte(s)) : un cas NEUF nait d une Schicht Storniert/Ausfall ou d un homme retire du plan, c est-a-dire d un geste de l Einsatzleitung, et le profil kraftstoff n a le Wochenplan qu en LECTURE (roles.js l.60, l.233). Ce geste NE FABRIQUE PAS sa creance : rouvrir une quittance de « ✓ ERLEDIGTE » (section absente) la reclorait ensuite d une AUTRE maniere que celle qu elle portait, et ce profil n a pas de porte de retour (« Buchung zurücknehmen » est un autre article) — la campagne VT2609 y perdrait une decision d argent, sans remise en etat possible"
+          "phrase": "BE|kraftstoff|kraftstoff-nicht-zurueckgezahlt · Leitstand › Rückzahlungen › ✗ Nicht zurückgezahlt → fehlendes Geld : BLOCKED — aucune creance ouverte DE LA CHAINE « BE-KS1-S » (« ⏳ OFFENE RÜCKZAHLUNGEN » : 0 carte(s), toutes du monde ou d une autre chaine) : un cas NEUF nait d une Schicht Storniert/Ausfall ou d un homme retire du plan, c est-a-dire d un geste de l Einsatzleitung, et le profil kraftstoff n a le Wochenplan qu en LECTURE (roles.js l.60, l.233). Ce lot ne prend plus JAMAIS la premiere creance trouvee : une creance de la campagne est de l argent reel qu il n a pas seme (danger releve le 24.09.2026). Ce geste NE FABRIQUE PAS sa creance : rouvrir une quittance de « ✓ ERLEDIGTE » (section absente) la reclorait ensuite d une AUTRE maniere que celle qu elle portait, et ce profil n a pas de porte de retour (« Buchung zurücknehmen » est un autre article) — la campagne VT2609 y perdrait une decision d argent, sans remise en etat possible"
         },
         {
           "ok": false,
@@ -101,7 +93,7 @@
         },
         {
           "ok": false,
-          "phrase": "BE|kraftstoff|kraftstoff-whatsapp-bericht · Kraftstoff › Auswertung › 📲 WhatsApp-Bericht (Woche / Monat) à la Che : BLOCKED — aucune semaine du tableau ne porte de kilometres : sans enregistrement chiffre, `moBericht` rend null (`if(!s.n)return null`) et `sendWA` ne fait qu avertir (`Erst berechnen — keine Daten`). 1 semaine(s) encore ouverte(s) portent des Einsatz « mit Auto » (05.10-11.10.26 : 1) : il ne manque que leur calcul. PRECONDITION : une semaine de la campagne CALCULEE ET CHIFFREE (des kilometres, pas un releve a 0,0 km). Elle se pose en deux temps, et aucun des deux n appartient a ce geste : ① a la Planung, des Schichten « mit Auto » sur une semaine ouverte — profil dispo ou einsatzleiter, case « mit Auto » de la Schicht ; ② puis le bouton « berechnen » de la ligne de cette semaine dans Kraftstoff › Auswertung — profil kraftstoff, c est la fonction voisine du document `kraftstoff-auswertung-berechnen`, dont c est precisement l acte mesure. CE GESTE NE LA POSE PLUS LUI-MEME : calculer une semaine ecrit `state:fuelwk[<semaine>]` et aucun ecran ne retire cette entree (« ↻ neu » REMPLACE, `computeFuel` AJOUTE) ; elle pese ensuite sur le Cockpit (`buildGeld(data,fin,{fuelwk`), sur PlanEdit et sur FinanzenView. Une semaine de campagne brulee pour s ouvrir une porte est une destruction, pas une precondition."
+          "phrase": "BE|kraftstoff|kraftstoff-whatsapp-bericht · Kraftstoff › Auswertung › 📲 WhatsApp-Bericht (Woche / Monat) à la Che : BLOCKED — aucune semaine du tableau ne porte de kilometres : sans enregistrement chiffre, `moBericht` rend null (`if(!s.n)return null`) et `sendWA` ne fait qu avertir (`Erst berechnen — keine Daten`). Aucune semaine encore ouverte ne porte d Einsatz « mit Auto ». PRECONDITION : une semaine de la campagne CALCULEE ET CHIFFREE (des kilometres, pas un releve a 0,0 km). Elle se pose en deux temps, et aucun des deux n appartient a ce geste : ① a la Planung, des Schichten « mit Auto » sur une semaine ouverte — profil dispo ou einsatzleiter, case « mit Auto » de la Schicht ; ② puis le bouton « berechnen » de la ligne de cette semaine dans Kraftstoff › Auswertung — profil kraftstoff, c est la fonction voisine du document `kraftstoff-auswertung-berechnen`, dont c est precisement l acte mesure. CE GESTE NE LA POSE PLUS LUI-MEME : calculer une semaine ecrit `state:fuelwk[<semaine>]` et aucun ecran ne retire cette entree (« ↻ neu » REMPLACE, `computeFuel` AJOUTE) ; elle pese ensuite sur le Cockpit (`buildGeld(data,fin,{fuelwk`), sur PlanEdit et sur FinanzenView. Une semaine de campagne brulee pour s ouvrir une porte est une destruction, pas une precondition."
         },
         {
           "ok": false,
@@ -110,8 +102,8 @@
       ],
       "mesures": {
         "build_beim_start": {
-          "serviert": "DNveLhfq",
-          "seite": "DNveLhfq",
+          "serviert": "Bc8aVToH",
+          "seite": "Bc8aVToH",
           "nachgeladen": 0
         },
         "sprache": {
@@ -122,7 +114,7 @@
         },
         "bloc-be": {
           "profil": "kraftstoff",
-          "gefragt": 21,
+          "gefragt": 19,
           "bekannt": 28
         },
         "geste:BE|kraftstoff|kraftstoff-annehmen": {
@@ -155,7 +147,7 @@
               "orange",
               "orange",
               "orange",
-              "orange",
+              "rot",
               "grau",
               "grau",
               "rot",
@@ -191,7 +183,7 @@
               "grau",
               "grau"
             ],
-            "abgelehnte_gesamt": 7,
+            "abgelehnte_gesamt": 8,
             "abgelehnte_von_uns": 0
           },
           "grund": "aucune Anfrage « abgelehnt » de la chaine « BE2609 mitarbeiter-kraftstoff-anfrage · BE-KS1-R » a rouvrir (les refus rouges de l ecran sont ceux de la campagne VT2609 : les rouvrir efface leur motif de la carte et laisse la demande ouverte apres le lauf), et aucune demande marquee pour en fabriquer un : aucune Anfrage de la chaine « BE2609 mitarbeiter-kraftstoff-anfrage · BE-KS1-R » au statut « eingereicht » ni « abgelehnt » — ce lot ne joue ce geste que sur la semence de SA chaine, « BE2609 mitarbeiter-kraftstoff-anfrage · BE-KS1-R », jamais sur un dossier de la campagne VT2609 ni sur la semence d une autre chaine. Elle est deposee cote Mitarbeiter (compte m01), par « 📦 Material abholen » a zero kilometre, par le semoir `SAAT[\"kraftstoff-saat\"]` de be/mitarbeiter-2.mjs que le conducteur joue en tete de tour. Si la carte est la mais dans un autre statut, c est que la chaine l a deja menee plus loin : A est acceptee une fois pour toutes (la fiche : « son argent est deja parti »). Vu au volet Anfragen : 40 carte(s), dont 0 de cette chaine.",
@@ -270,38 +262,9 @@
             "offene_rueckzahlungen": 0,
             "erkannte_faelle": 0
           },
-          "grund": "aucune dette « ✗ Fehlendes Geld gebucht » PORTANT LA MARQUE « BE-KS1 » a reprendre (0 bloc(s) « ✗ » a l ecran, tous de la campagne VT2609). Ce lot ne la fabrique plus : « ✗ Nicht zurückgezahlt → fehlendes Geld » clot DEFINITIVEMENT la Rückzahlung (deux ecritures, `vorschussFehlend` + `rueckzahlungErledigen`) alors que la porte de retour n en defait qu une, et « ↩ Rückzahlung anfordern » sur un cas reconnu fabriquerait contre un Mitarbeiter une demande de remboursement que rien n annule. Il faut une Rückzahlung OUVERTE semee par la recette, portee en « fehlendes Geld » avec un motif contenant « BE-KS1 » (c est l ancre `kraftstoff-nicht-zurueckgezahlt` du lot 2, jouee sous CE MEME profil `kraftstoff`, ou un semis P-* dedie). Et meme semee, elle ne se reprendrait pas aujourd hui : les DEUX portes de cette chaine passent par `monatsTor` — `vorschussFehlend` a l aller et `bewegungStornieren` au retour (grep ces deux noms dans src/modules/kraftstoff/repository.js : chacun appelle `monatsTor`) — or le mois 2026-10 est clos sur ce staging",
+          "grund": "aucune dette « ✗ Fehlendes Geld gebucht » PORTANT LA MARQUE « BE-KS1 » ou « BE-KS2 » a reprendre (0 bloc(s) « ✗ » a l ecran, tous de la campagne VT2609). Ce lot ne la fabrique plus : « ✗ Nicht zurückgezahlt → fehlendes Geld » clot DEFINITIVEMENT la Rückzahlung (deux ecritures, `vorschussFehlend` + `rueckzahlungErledigen`) alors que la porte de retour n en defait qu une, et « ↩ Rückzahlung anfordern » sur un cas reconnu fabriquerait contre un Mitarbeiter une demande de remboursement que rien n annule. Il faut une Rückzahlung OUVERTE semee par la recette, portee en « fehlendes Geld » avec un motif contenant « BE-KS1 » (c est l ancre `kraftstoff-nicht-zurueckgezahlt` du lot 2, jouee sous CE MEME profil `kraftstoff`, ou un semis P-* dedie). Et meme semee, elle ne se reprendrait que sur un mois OUVERT : les DEUX portes de cette chaine passent par `monatsTor` — `vorschussFehlend` a l aller et `bewegungStornieren` au retour (grep ces deux noms dans src/modules/kraftstoff/repository.js : chacun appelle `monatsTor`)",
           "be": [
             "kraftstoff-buchung-zuruecknehmen"
-          ]
-        },
-        "geste:BE|kraftstoff|kraftstoff-aufrechnung": {
-          "statut": "PASS",
-          "lu": {
-            "vorbedingung": "aucune : le compte existait au volet « 🧾 Belege & Konten »",
-            "mitarbeiter": "M01 Jonas Weber",
-            "saldo": "0,00 €",
-            "aufrechnung_vorher": false,
-            "nach_dem_umschalten": {
-              "on": true,
-              "dauer_s": 7.9
-            },
-            "wieder_hergestellt": {
-              "on": false,
-              "versuche": 1,
-              "dauer_s": 6.3
-            },
-            "kaestchen_releve": {
-              "nach_dem_umschalten": true,
-              "wieder_hergestellt": false
-            },
-            "toasts": "ok: Aufrechnung gestoppt — M01 Jonas Weber || ok: ✓ Aufrechnung freigeschaltet — M01 Jonas Weber",
-            "zeile": "M01 Jonas Weber 0,00 € Verlauf (0) ▾ Aufrechnung",
-            "bemerkung": "la porte est jouee dans les DEUX sens et le retour est MESURE ; le temoin est la classe « on » du label, seule source du modele"
-          },
-          "grund": "",
-          "be": [
-            "kraftstoff-aufrechnung"
           ]
         },
         "geste:BE|kraftstoff|kraftstoff-lohnabzug-vorschlagen": {
@@ -309,39 +272,20 @@
           "lu": {
             "negative_konten_der_welt": []
           },
-          "grund": "aucune dette fabricable par ce lot, et les 0 compte(s) negatif(s) lus a l ecran appartiennent au MONDE : une proposition de retenue s y deposerait dans la file de la Lohnbuchhaltung, et ce profil ne pourrait plus l en retirer. aucune creance ouverte (« ⏳ OFFENE RÜCKZAHLUNGEN » : 0 carte(s)) : un cas NEUF nait d une Schicht Storniert/Ausfall ou d un homme retire du plan, c est-a-dire d un geste de l Einsatzleitung, et le profil kraftstoff n a le Wochenplan qu en LECTURE (roles.js l.60, l.233). Ce geste NE FABRIQUE PAS sa creance : rouvrir une quittance de « ✓ ERLEDIGTE » (section absente) la reclorait ensuite d une AUTRE maniere que celle qu elle portait, et ce profil n a pas de porte de retour (« Buchung zurücknehmen » est un autre article) — la campagne VT2609 y perdrait une decision d argent, sans remise en etat possible",
+          "grund": "aucune dette fabricable par ce lot, et les 0 compte(s) negatif(s) lus a l ecran appartiennent au MONDE : une proposition de retenue s y deposerait dans la file de la Lohnbuchhaltung, et ce profil ne pourrait plus l en retirer. aucune creance ouverte DE LA CHAINE « BE-KS1-S » (« ⏳ OFFENE RÜCKZAHLUNGEN » : 0 carte(s), toutes du monde ou d une autre chaine) : un cas NEUF nait d une Schicht Storniert/Ausfall ou d un homme retire du plan, c est-a-dire d un geste de l Einsatzleitung, et le profil kraftstoff n a le Wochenplan qu en LECTURE (roles.js l.60, l.233). Ce lot ne prend plus JAMAIS la premiere creance trouvee : une creance de la campagne est de l argent reel qu il n a pas seme (danger releve le 24.09.2026). Ce geste NE FABRIQUE PAS sa creance : rouvrir une quittance de « ✓ ERLEDIGTE » (section absente) la reclorait ensuite d une AUTRE maniere que celle qu elle portait, et ce profil n a pas de porte de retour (« Buchung zurücknehmen » est un autre article) — la campagne VT2609 y perdrait une decision d argent, sans remise en etat possible",
           "be": [
             "kraftstoff-lohnabzug-vorschlagen"
-          ]
-        },
-        "geste:BE|kraftstoff|kraftstoff-tankbeleg-papierkorb": {
-          "statut": "PASS",
-          "lu": {
-            "vorbedingung": "aucune : la corbeille portait deja une piece — ce geste n en fabrique pas",
-            "piece": "🧾 0,07 € BE-LNB3 POSTFACH 2026-10-07 10:09 entfernt von LN-Management — BE-LNB3 lnb-postfach-dokument menage du Tankbeleg d essai au dossier 2026-10-07 ↩ Tankbeleg wiederherstellen",
-            "motif_relu": "BE-KS2 Tankbeleg wiederhergestellt 2026-10-07 #k5unjmuw-1",
-            "papierkorb_vorher": 4,
-            "papierkorb_nachher": 3,
-            "papierkorb_stabil": 3,
-            "section_verschwunden": false,
-            "beweisform": "3 autre(s) piece(s) toujours lisible(s) apres le geste : la liste etait bien rendue, l absence de la piece visee est un FAIT",
-            "toasts": "ok: ↩ Tankbeleg wiederhergestellt",
-            "dauer_s": 6.6,
-            "zuordnung_nach_wiederherstellung": "non mesuree : la piece etait deja dans la corbeille avant ce lauf, et ce geste ne coupe plus de Zuordnung pour se fabriquer une precondition"
-          },
-          "grund": "",
-          "be": [
-            "kraftstoff-tankbeleg-papierkorb"
           ]
         },
         "geste:BE|kraftstoff|kraftstoff-rueckzahlung-anfordern": {
           "statut": "BLOCKED",
           "lu": {
             "erkannte_faelle": 0,
+            "erkannte_faelle_chaine_s": 0,
             "offene": 0,
             "erledigte": null
           },
-          "grund": "la section « 🔎 ERKANNTE FÄLLE — GELD MUSS ZURÜCK » est vide (« Kein offener Fall — alles sauber. ») : un cas nait d une Schicht Storniert / Ausfallschicht, d un homme retire du plan, d un Kasten supprime ou d une Schicht « nicht durchgeführt », c est-a-dire d un geste de l Einsatzleitung ou de la Durchführung — le profil kraftstoff n a le Wochenplan qu en LECTURE (roles.js l.60, l.233). Un cas deja demande ou deja solde ne reapparait jamais ici (logic.js l.1283)",
+          "grund": "aucun cas reconnu DE LA CHAINE « BE-KS1-S » (0 cas au total, tous du monde ou d une autre chaine) : un cas nait d une Schicht Storniert / Ausfallschicht, d un homme retire du plan, d un Kasten supprime ou d une Schicht « nicht durchgeführt », c est-a-dire d un geste de l Einsatzleitung ou de la Durchführung — le profil kraftstoff n a le Wochenplan qu en LECTURE (roles.js l.60, l.233). Ce lot ne prend plus JAMAIS le premier cas trouve : un cas de la campagne est de l argent reel qu il n a pas seme (danger releve le 24.09.2026). Un cas deja demande ou deja solde ne reapparait jamais ici (logic.js l.1283)",
           "be": [
             "kraftstoff-rueckzahlung-anfordern"
           ]
@@ -354,7 +298,7 @@
               "erledigt": null
             }
           },
-          "grund": "aucune creance ouverte (« ⏳ OFFENE RÜCKZAHLUNGEN » : 0 carte(s)) : un cas NEUF nait d une Schicht Storniert/Ausfall ou d un homme retire du plan, c est-a-dire d un geste de l Einsatzleitung, et le profil kraftstoff n a le Wochenplan qu en LECTURE (roles.js l.60, l.233), et aucune quittance rouvrable ET reclosable a l identique dans « ✓ ERLEDIGTE » (section absente, donc aucune creance soldee)",
+          "grund": "aucune creance ouverte DE LA CHAINE « BE-KS1-S » (« ⏳ OFFENE RÜCKZAHLUNGEN » : 0 carte(s), toutes du monde ou d une autre chaine) : un cas NEUF nait d une Schicht Storniert/Ausfall ou d un homme retire du plan, c est-a-dire d un geste de l Einsatzleitung, et le profil kraftstoff n a le Wochenplan qu en LECTURE (roles.js l.60, l.233). Ce lot ne prend plus JAMAIS la premiere creance trouvee : une creance de la campagne est de l argent reel qu il n a pas seme (danger releve le 24.09.2026), et aucune quittance rouvrable ET reclosable a l identique dans « ✓ ERLEDIGTE » (section absente, donc aucune creance soldee)",
           "be": [
             "kraftstoff-rueckzahlung-erledigen"
           ]
@@ -362,7 +306,7 @@
         "geste:BE|kraftstoff|kraftstoff-nicht-zurueckgezahlt": {
           "statut": "BLOCKED",
           "lu": null,
-          "grund": "aucune creance ouverte (« ⏳ OFFENE RÜCKZAHLUNGEN » : 0 carte(s)) : un cas NEUF nait d une Schicht Storniert/Ausfall ou d un homme retire du plan, c est-a-dire d un geste de l Einsatzleitung, et le profil kraftstoff n a le Wochenplan qu en LECTURE (roles.js l.60, l.233). Ce geste NE FABRIQUE PAS sa creance : rouvrir une quittance de « ✓ ERLEDIGTE » (section absente) la reclorait ensuite d une AUTRE maniere que celle qu elle portait, et ce profil n a pas de porte de retour (« Buchung zurücknehmen » est un autre article) — la campagne VT2609 y perdrait une decision d argent, sans remise en etat possible",
+          "grund": "aucune creance ouverte DE LA CHAINE « BE-KS1-S » (« ⏳ OFFENE RÜCKZAHLUNGEN » : 0 carte(s), toutes du monde ou d une autre chaine) : un cas NEUF nait d une Schicht Storniert/Ausfall ou d un homme retire du plan, c est-a-dire d un geste de l Einsatzleitung, et le profil kraftstoff n a le Wochenplan qu en LECTURE (roles.js l.60, l.233). Ce lot ne prend plus JAMAIS la premiere creance trouvee : une creance de la campagne est de l argent reel qu il n a pas seme (danger releve le 24.09.2026). Ce geste NE FABRIQUE PAS sa creance : rouvrir une quittance de « ✓ ERLEDIGTE » (section absente) la reclorait ensuite d une AUTRE maniere que celle qu elle portait, et ce profil n a pas de porte de retour (« Buchung zurücknehmen » est un autre article) — la campagne VT2609 y perdrait une decision d argent, sans remise en etat possible",
           "be": [
             "kraftstoff-nicht-zurueckgezahlt"
           ]
@@ -545,7 +489,7 @@
               },
               {
                 "woche": "05.10-11.10.26",
-                "einsaetze": "1",
+                "einsaetze": "0",
                 "km": "–",
                 "berechnet": false
               },
@@ -562,12 +506,7 @@
                 "berechnet": false
               }
             ],
-            "offene_mit_autos": [
-              {
-                "woche": "05.10-11.10.26",
-                "einsaetze": "1"
-              }
-            ],
+            "offene_mit_autos": [],
             "nicht_angefasst": "aucun clic : la recette n a rien ecrit a ce tour",
             "spur": {
               "geschrieben": false,
@@ -583,7 +522,7 @@
               ]
             }
           },
-          "grund": "aucune semaine du tableau ne porte de kilometres : sans enregistrement chiffre, `moBericht` rend null (`if(!s.n)return null`) et `sendWA` ne fait qu avertir (`Erst berechnen — keine Daten`). 1 semaine(s) encore ouverte(s) portent des Einsatz « mit Auto » (05.10-11.10.26 : 1) : il ne manque que leur calcul. PRECONDITION : une semaine de la campagne CALCULEE ET CHIFFREE (des kilometres, pas un releve a 0,0 km). Elle se pose en deux temps, et aucun des deux n appartient a ce geste : ① a la Planung, des Schichten « mit Auto » sur une semaine ouverte — profil dispo ou einsatzleiter, case « mit Auto » de la Schicht ; ② puis le bouton « berechnen » de la ligne de cette semaine dans Kraftstoff › Auswertung — profil kraftstoff, c est la fonction voisine du document `kraftstoff-auswertung-berechnen`, dont c est precisement l acte mesure. CE GESTE NE LA POSE PLUS LUI-MEME : calculer une semaine ecrit `state:fuelwk[<semaine>]` et aucun ecran ne retire cette entree (« ↻ neu » REMPLACE, `computeFuel` AJOUTE) ; elle pese ensuite sur le Cockpit (`buildGeld(data,fin,{fuelwk`), sur PlanEdit et sur FinanzenView. Une semaine de campagne brulee pour s ouvrir une porte est une destruction, pas une precondition.",
+          "grund": "aucune semaine du tableau ne porte de kilometres : sans enregistrement chiffre, `moBericht` rend null (`if(!s.n)return null`) et `sendWA` ne fait qu avertir (`Erst berechnen — keine Daten`). Aucune semaine encore ouverte ne porte d Einsatz « mit Auto ». PRECONDITION : une semaine de la campagne CALCULEE ET CHIFFREE (des kilometres, pas un releve a 0,0 km). Elle se pose en deux temps, et aucun des deux n appartient a ce geste : ① a la Planung, des Schichten « mit Auto » sur une semaine ouverte — profil dispo ou einsatzleiter, case « mit Auto » de la Schicht ; ② puis le bouton « berechnen » de la ligne de cette semaine dans Kraftstoff › Auswertung — profil kraftstoff, c est la fonction voisine du document `kraftstoff-auswertung-berechnen`, dont c est precisement l acte mesure. CE GESTE NE LA POSE PLUS LUI-MEME : calculer une semaine ecrit `state:fuelwk[<semaine>]` et aucun ecran ne retire cette entree (« ↻ neu » REMPLACE, `computeFuel` AJOUTE) ; elle pese ensuite sur le Cockpit (`buildGeld(data,fin,{fuelwk`), sur PlanEdit et sur FinanzenView. Une semaine de campagne brulee pour s ouvrir une porte est une destruction, pas une precondition.",
           "be": [
             "kraftstoff-whatsapp-bericht"
           ]
@@ -607,7 +546,7 @@
     "lebt": true,
     "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
     "zustand": "angemeldet",
-    "sekunden": 2.1,
+    "sekunden": 2.4,
     "gesehen": {
       "seitenleiste": true,
       "maApp": false,
@@ -628,7 +567,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-23T21:31:07.000Z",
+    "echeance": "2026-09-24T03:14:37.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"

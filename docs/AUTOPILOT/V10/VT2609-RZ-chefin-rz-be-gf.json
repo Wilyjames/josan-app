@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-23T20:53:09.939Z",
+  "joue_le": "2026-09-24T02:28:28.036Z",
   "rapport": "VT2609-RZ-chefin-rz-be-gf.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-chefin --filtre rz-be-gf",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -20,44 +20,24 @@
           "phrase": "Administrator actif"
         },
         {
-          "ok": true,
-          "phrase": "BE|gf|chefin-bericht-lesen · Berichte › Bericht lesen : PASS"
-        },
-        {
-          "ok": true,
-          "phrase": "BE|gf|chefin-aufgabe-pruefen · Alle Aufgaben › Aufgabe prüfen (abschließen ou renvoyer « unzureichend : PASS"
-        },
-        {
-          "ok": true,
-          "phrase": "BE|gf|chefin-ziel-pruefen · Ziele › Ziel prüfen (jour/semaine) : PASS"
-        },
-        {
-          "ok": true,
-          "phrase": "BE|gf|chefin-schuldfrage · Notation & Stellungnahme › Schuldfrage entscheiden : PASS"
+          "ok": false,
+          "phrase": "BE|gf|chefin-note-korrektur · Notation & Stellungnahme › Note corriger (retirer un point manuellemen : BLOCKED — la carte de M01 Jonas Weber n'offre pas « ✎ Bearbeiten » (NotenPosten) : darfNoteKorrigieren refuse ce profil, ou la carte ne porte aucun evenement de note (bouton absent ou desactive)"
         },
         {
           "ok": false,
-          "phrase": "BE|gf|chefin-note-korrektur · Notation & Stellungnahme › Note corriger (retirer un point manuellemen : BLOCKED — la porte de retour n'est visible NULLE PART dans NOTEN-ÜBERSICHT : aucune carte ne porte « ✎ Bearbeiten » (NotenPosten, rendu sous `darfNoteKorrigieren(drole)`), et le bloc du premier point (.ma-ohne-note) s'ouvre pour tout le monde sans rien prouver. Semer le PREMIER point d'un Mitarbeiter de la campagne sans savoir le retirer laisserait un malus sur la note interne d'un homme reel. Precondition a fabriquer par le pupitre : au moins un Mitarbeiter DEJA note (sa carte rendra « ✎ Bearbeiten » et prouvera le droit), ou le droit de correction rendu a ce profil"
+          "phrase": "BE|gf|chefin-vorschuss · Anträge › Vorschuss genehmigen / ablehnen : BLOCKED — aucune carte Vorschuss n'est decidable au 07.10 (aucune au statut beantragt / in Prüfung / Rückfrage). La recette NE ROUVRE PAS une decision deja prise : `zurueckziehbar` couvre le refus autant que l'accord, et rouvrir puis accorder retournerait le refus prononce sur un homme reel — une `abzugFaelligkeit` naitrait et la Lohnbuchhaltung verrait au 15 une coupe que l'oracle ne prevoit pas. Precondition a fabriquer par le pupitre : un Vorschuss depose sous un compte Mitarbeiter (rz-ma-vorschuss)"
         },
         {
           "ok": false,
-          "phrase": "BE|gf|chefin-fuel-annehmen · Kraftstoff › Anfrage freigeben (« Annehmen ») : BLOCKED — la carte ne relit pas la pastille « angenommen » (0.6 s) · la porte refuse : « Monat 2026-09 ist abgeschlossen — zuerst den Monat wieder öffnen ». C'est un BORD de la fiche, pas un defaut : « le mois de la Schicht ne doit pas etre clos (monatsTor) ». Le mois 2026-10 a ete ferme le 17.09 par une autre recette, sans pouvoir etre rouvert — la reouverture est en DEUX temps et la chefin en a le droit (roles.js, chercher `monat_wieder_oeffnen` ; MonatsAbschluss.jsx, chercher « Monat wieder öffnen » : un linkbtn, puis un motif OBLIGATOIRE et le bouton « Öffnen »). Geste a jouer au pupitre avant de rejouer ce lot"
+          "phrase": "BE|gf|chefin-fuel-annehmen · Kraftstoff › Anfrage freigeben (« Annehmen ») : BLOCKED — aucune Anfrage « eingereicht » de la chaine « BE-KS1-GA » sur le Leitstand (40 carte(s), dont 5 ouverte(s) — du monde ou d une autre chaine, auxquelles ce geste ne touche pas). Semoir : SAAT « kraftstoff-saat » de be/mitarbeiter-2.mjs (SAAT_KETTEN porte « GA »), joue par le conducteur en tete de tour sous m01 : une Anfrage « 📦 Material abholen » a 0 km dans le mois de l horloge, Besonderheit « BE2609 mitarbeiter-kraftstoff-anfrage · BE-KS1-GA »"
         },
         {
           "ok": false,
-          "phrase": "BE|gf|chefin-fuel-ablehnen · Kraftstoff › Anfrage ablehnen : BLOCKED — la carte ne relit pas le refus avec son motif (1.2 s) · la porte refuse : « Monat 2026-09 ist abgeschlossen — zuerst den Monat wieder öffnen ». C'est un BORD de la fiche (« Mois clos → refusee par monatsTor comme l'acceptation »), pas un defaut : le mois 2026-10 a ete ferme le 17.09 par une autre recette. Reouverture au pupitre, en deux temps, par la chefin (MonatsAbschluss.jsx, chercher « Monat wieder öffnen »)"
+          "phrase": "BE|gf|chefin-fuel-ablehnen · Kraftstoff › Anfrage ablehnen : BLOCKED — aucune Anfrage « eingereicht » de la chaine « BE-KS1-GR » sur le Leitstand (40 carte(s), dont 5 ouverte(s) — du monde ou d une autre chaine, auxquelles ce geste ne touche pas). Semoir : SAAT « kraftstoff-saat » de be/mitarbeiter-2.mjs (SAAT_KETTEN porte « GR »), joue par le conducteur en tete de tour sous m01 : une Anfrage « 📦 Material abholen » a 0 km dans le mois de l horloge, Besonderheit « BE2609 mitarbeiter-kraftstoff-anfrage · BE-KS1-GR »"
         },
         {
           "ok": false,
-          "phrase": "BE|gf|chefin-einsatzfreigabe-zurueck · Urlaub › Einsatz-Freigabe zurücknehmen : BLOCKED — la section « EINSATZ FREIGEBEN — GENEHMIGTER URLAUB TRIFFT GEPLANTE SCHICHT » n'est pas rendue en 40 s (l'ecran est rendu, la section n'existe simplement pas). CE N'EST PAS UN DEFAUT : `EinsatzFreigaben` rend `null` tant qu'aucune Freigabe n'existe (AbwesenheitenView.jsx, chercher `if (!offen.length && !entschieden.length) return null`), et `urlaubFreigaben` est ECRIT par une seule porte — `einsatzFreigabeAnfordern` (verwaltung/repository.js), appelee depuis src/legacy/App.jsx a l endroit ou `freigabeAnfordern` lit `einsaetzeImZeitraum` (greppable par ces deux noms) quand un Urlaub-Antrag est GENEHMIGT pour un homme qui a des Schichten planifiees dans la periode (`einsaetzeImZeitraum`). CE LOT NE PEUT PAS LA SEMER : approuver un Urlaub decompte les jours de conges d'un homme reel (`urlaubVerbuchen`) et sort ensuite un homme de ses Schichten — c'est le monde de la campagne, pas un objet du lot (ordre du 13.09). CHAINE A FAIRE : le lot `teamleiter-3` joue deja « teamleiter-antrag-urlaub » (Anträge › decider une demande OUVERTE) mais PREFERE expressement une demande qui n'est PAS un Urlaub. Qu'il decide un URLAUB d'un homme ayant des Schichten au 24.09–07.10, et cette section naitra ; `verwaltung-*` peut le faire aussi depuis le meme ecran Anträge."
-        },
-        {
-          "ok": true,
-          "phrase": "BE|gf|chefin-nachtrag · Projekte › Nachtrag genehmigen / ablehnen : PASS"
-        },
-        {
-          "ok": true,
-          "phrase": "BE|gf|chefin-lohn-export · Lohn-Monat › Export (CSV / DATEV / PDF / Excel) : PASS"
+          "phrase": "BE|gf|chefin-einsatzfreigabe-zurueck · Urlaub › Einsatz-Freigabe zurücknehmen : BLOCKED — DECISION DU PUPITRE n°4 (rapport de conception, avec la n°3) : semer un Urlaub GENEHMIGT sur la Schicht du moyeu BE-EL2 decompte un jour du compte de conges de m01 et change sa paie d octobre jusqu a son retour — a trancher par Wilfrid avant tout semis. la section « EINSATZ FREIGEBEN — GENEHMIGTER URLAUB TRIFFT GEPLANTE SCHICHT » n'est pas rendue en 40 s (l'ecran est rendu, la section n'existe simplement pas). CE N'EST PAS UN DEFAUT : `EinsatzFreigaben` rend `null` tant qu'aucune Freigabe n'existe (AbwesenheitenView.jsx, chercher `if (!offen.length && !entschieden.length) return null`), et `urlaubFreigaben` est ECRIT par une seule porte — `einsatzFreigabeAnfordern` (verwaltung/repository.js), appelee depuis src/legacy/App.jsx a l endroit ou `freigabeAnfordern` lit `einsaetzeImZeitraum` (greppable par ces deux noms) quand un Urlaub-Antrag est GENEHMIGT pour un homme qui a des Schichten planifiees dans la periode (`einsaetzeImZeitraum`). CE LOT NE PEUT PAS LA SEMER : approuver un Urlaub decompte les jours de conges d'un homme reel (`urlaubVerbuchen`) et sort ensuite un homme de ses Schichten — c'est le monde de la campagne, pas un objet du lot (ordre du 13.09). CHAINE A FAIRE : le lot `teamleiter-3` joue deja « teamleiter-antrag-urlaub » (Anträge › decider une demande OUVERTE) mais PREFERE expressement une demande qui n'est PAS un Urlaub. Qu'il decide un URLAUB d'un homme ayant des Schichten au 24.09–07.10, et cette section naitra ; `verwaltung-*` peut le faire aussi depuis le meme ecran Anträge."
         },
         {
           "ok": false,
@@ -68,26 +48,18 @@
           "phrase": "BE|gf|chefin-monat-schliessen · Monat & Statistik › Monat endgültig schließen : BLOCKED — AUCUN MOIS N EST FERMABLE SANS DETRUIRE — 2026-10 : ouvert (📋) et FERMABLE — le bouton 🔒 est rendu — ET POURTANT ECARTE : fermer puis rouvrir n est pas un retour. La cloture fait produire et archiver « endgueltig » le livre du mois de CHAQUE Abteilung (chercher `dokumentationRepository.monatArchivieren` dans abschluss/repository.js), avec numero et version au registre, et `oeffnen` ne desarchive rien · 2026-09 : deja clos (🔒), et ce n est pas le mois de l horloge : sa cloture est un fait de la campagne, le rouvrir obligerait a le refermer, et refermer ECRASE (photo de cloture, notiz, drapeau erzwungen) · 2026-11 : aucun panneau MonatsAbschluss (mois en lecture seule, aucun Einsatz, ou panneau encore en chargement apres deux regards). (a) CE QUE LE « REFAIRE » ECRIRAIT DE NEUF : refermer un mois apres l avoir rouvert passe par `abschluss/repository.js#schliessen`, qui ecrit `geschlossenAm: jetzt` (l horodatage du jour), `geschlossenVon: akteur` (le compte de la sonde), les champs d origine de `herkunftFelder(akteur, jetzt)`, `notiz: notiz || null` — la note d origine repart donc a null, l ecran n en passe aucune — et `erzwungen: !!erzwungen`, qui perd le drapeau de cloture forcee ; `schnappschuss: schnappschuss || (alt && alt.schnappschuss) || null` garderait l ancienne photo SI l appelant n en apportait pas, mais MonatsAbschluss.jsx en apporte TOUJOURS une (`schnappschuss: schnappschuss({ monat, lohnRes, pruefung })`), donc la photo figee par la campagne serait REMPLACEE par les chiffres du jour et « ✓ Unverändert seit dem Abschluss » mentirait a tous les lecteurs a venir. Et fermer un mois OUVERT n est pas neutre non plus : la cloture fait archiver « endgueltig » le livre du mois de chaque Abteilung (`dokumentationRepository.monatArchivieren`) et sonne deux cloches deterministes ; la reouverture ne desarchive rien et n annule aucune cloche. (b) PRECONDITION QUI RENDRAIT LE GESTE JOUABLE : un mois que CE LOT a ferme lui-meme et qu il puisse RECONNAITRE a l ecran. Elle n est pas atteignable : la boite de cloture ne demande que le mot « SCHLIESSEN » (chercher `wort: \"SCHLIESSEN\"` dans MonatsAbschluss.jsx), aucun motif, donc la cloture n ecrit NULLE PART le nom du lot qui l a posee. La seule trace lisible est la signature d une cloture FORCEE, qu un autre lot ou le monde peuvent avoir laissee. (c) QUI POSERAIT CETTE PRECONDITION : personne aujourd hui. Il faudrait que la cloture accepte un motif (comme la reouverture l exige deja), ou que le pupitre designe lui-meme un mois de rebut fermable sans consequence. La decision appartient a Wilfrid (docs/AUTOPILOT/VT2609/BE-BEFUNDE/offene-anker.json). RIEN N A ETE TOUCHE."
         },
         {
-          "ok": true,
-          "phrase": "BE|gf|chefin-material-admin · Material-QR › Administrator-Werkzeuge (Storno, Suppression, Audit) : PASS"
-        },
-        {
           "ok": false,
           "phrase": "BE|gf|chefin-bestaetigung-stellvertretend · Bestätigungen › répondre stellvertretend (à la place du Mitarbeiter) : BLOCKED — les 2 carte(s) ouvertes a la saisie ne NOMMENT aucune Schicht en attente (aucun lien WhatsApp, donc wartend = 0 : elles ne sont la que pour un refus deja recu). Poser une Rückmeldung sur une Schicht prise au rang armerait le visa d un autre lot sur une Schicht arbitraire : ce lot s y refuse."
         },
         {
           "ok": false,
           "phrase": "BE|gf|chefin-kosten-zuordnung · Kosten-Zuordnung / Kostenmodell — lire et corriger la répartition : BLOCKED — aucune categorie de l inventaire n est a la fois au standard ET vide sur l annee (sous-ligne sans chiffre, 0,00 €, sans position a regle propre). Regler une categorie qui porte des positions rebascule TOUTES ses positions, toutes dates confondues (grep « kostenmodell: { ...(S.einstellungen.kostenmodell » dans src/modules/statistik/repository.js) : la Rentabilität de chantiers de la campagne changerait le temps de la mesure, et le verrou du mois clos ne l arreterait pas — il est inerte hors periode « monat » (grep « const monat = periode === » dans src/modules/statistik/components/KostenInventar.jsx : le « monat » passe a monatsWache vaut null partout ailleurs)"
-        },
-        {
-          "ok": false,
-          "phrase": "1 erreur(s) console qu'aucune declaration n'attendait — la premiere : Failed to load resource: the server responded with a status of 400 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen"
         }
       ],
       "mesures": {
         "build_beim_start": {
-          "serviert": "DNveLhfq",
-          "seite": "DNveLhfq",
+          "serviert": "Bc8aVToH",
+          "seite": "Bc8aVToH",
           "nachgeladen": 0
         },
         "sprache": {
@@ -98,168 +70,87 @@
         },
         "bloc-be": {
           "profil": "gf",
-          "gefragt": 15,
+          "gefragt": 9,
           "bekannt": 33
-        },
-        "navi_wahl_gesch_ftsf_hrung_berichte": {
-          "wo": "data-view",
-          "imGruppe": 2,
-          "imMenu": 61
-        },
-        "navi_wahl_meine_aufgaben_meine_aufgaben": {
-          "wo": "data-view",
-          "imGruppe": 1,
-          "imMenu": 61
-        },
-        "geste:BE|gf|chefin-bericht-lesen": {
-          "statut": "PASS",
-          "lu": {
-            "titel": "BE-GF Lagebericht 0923205314",
-            "wo": "aktiv",
-            "box": {
-              "kopf": "🗑 BE-GF Lagebericht 0923205314 ×",
-              "text": "Geschäftsführung · Tagesbericht · 07.10.2026",
-              "details": "Lage der Geschaeftsfuehrung am 2026-10-07 — Pruefung der Abbildung, Block BE.",
-              "okLabel": "Schließen",
-              "okFrei": true,
-              "okTitel": null,
-              "hatEingabe": false,
-              "motivMehrzeilig": false,
-              "motivLabel": null,
-              "motivWert": null,
-              "hatWort": false,
-              "wort": null,
-              "wortWert": null,
-              "felder": 0
-            },
-            "gelesenZeile": "👁 gelesen von chefin am 07.10.2026",
-            "statusChip": "👁 GELESEN",
-            "abweichung": {
-              "dokument": "fiche chefin-bericht-lesen : « Pure lecture — aucune ecriture, aucune trace » ; « Rien de visible pour l auteur du rapport — la lecture n ecrit ni accuse ni notification »",
-              "code": "src/modules/koordination/components/GfCockpit.jsx, `const lesen = async (b)` : « OUVRIR, C EST LIRE » — ko.berichtGelesen({id, akteur, rolle}) est appele avant frage(), sous `if (ko.berichtGelesen && !b.gelesenAm)` et en best-effort (try/catch qui avale), et l accuse parait sur la carte",
-              "amSchirm": "la marque « gelesen von … » EST parue apres la fermeture : c est le CODE qui dit vrai, et la fiche du document est perimee sur ce point",
-              "fuerDasPult": "divergence a trancher hors de ce lot : la recette ne choisit pas entre le document et le code, elle les oppose"
-            }
-          },
-          "grund": "",
-          "be": [
-            "chefin-bericht-lesen"
-          ]
-        },
-        "navi_wahl_koordination_alle_aufgaben": {
-          "wo": "gruppe",
-          "imGruppe": 4,
-          "imMenu": 61
-        },
-        "geste:BE|gf|chefin-aufgabe-pruefen": {
-          "statut": "PASS",
-          "lu": {
-            "vorbedingung": "aucune",
-            "rueckstand": "une Aufgabe « BE-GF2 · Aufgabe prüfen », close (geprüft), reste dans ALLE AUFGABEN",
-            "aufgabe": "BE-GF2 · Aufgabe prüfen",
-            "wieder_eroeffnet": false,
-            "issue_1_unzureichend": {
-              "status": "UNZUREICHEND",
-              "klasse": "amber",
-              "nachzubessern": "↩ Nachzubessern: Der Nachweis der Prüfung fehlt noch — bitte ergänzen (BE-Lauf). · BE-GF2 · chefin-aufgabe-pruefen · unzureichend · 07.10.2026"
-            },
-            "issue_2_geprueft": {
-              "status": "GEPRÜFT",
-              "klasse": "green",
-              "pruefer_chip": "🔎 CHEFIN",
-              "texte": "GEPRÜFT 📌 BE-GF2 · Aufgabe prüfen Zugewiesen · von Geschäftsführung · Wichtig 🔎 CHEFIN 🕓 unzureichend → geprüft · chefin · 2026-10-07 08:01 ↺ Prüfung 💬 Kommentare 📎 Anhang 🗑"
-            },
-            "wartete_s": 25.2
-          },
-          "grund": "",
-          "be": [
-            "chefin-aufgabe-pruefen"
-          ]
-        },
-        "navi_wahl_koordination_ziele": {
-          "wo": "gruppe",
-          "imGruppe": 4,
-          "imMenu": 61
-        },
-        "geste:BE|gf|chefin-ziel-pruefen": {
-          "statut": "PASS",
-          "lu": {
-            "vorbedingung": "aucune",
-            "rueckstand": "un Tagesziel « BE-GF2 · Ziel prüfen » du 07.10, « erreicht », reste dans TAGESZIELE HEUTE",
-            "ziel": "BE-GF2 · Ziel prüfen",
-            "urteil_1_verfehlt": "VERFEHLT",
-            "urteil_2_erreicht": "ERREICHT",
-            "erreicht_am": "07.10.26 ✗ ver",
-            "zeile": "✓ BE-GF2 · Ziel prüfen ERREICHT 📅 07.10.26 ✓ erreicht am 07.10.26 ✗ verfehlt ↺ offen 🗑"
-          },
-          "grund": "",
-          "be": [
-            "chefin-ziel-pruefen"
-          ]
         },
         "navi_wahl_planung_notation_stellungnahme": {
           "wo": "gruppe",
           "imGruppe": 10,
           "imMenu": 61
         },
-        "geste:BE|gf|chefin-schuldfrage": {
-          "statut": "PASS",
-          "lu": {
-            "vorbedingung": "decision du lauf precedent reprise (l'affaire porte la marque du lot)",
-            "rueckstand": "une Stellungnahme « BE-GF2 · Schuldfrage », question ouverte et sans malus, reste dans STELLUNGNAHMEN ; M01 Jonas Weber ne porte aucun point de ce lot",
-            "affaire": "BE-GF2 · Schuldfrage",
-            "mitarbeiter": "M01 Jonas Weber",
-            "stand_vorher": "SCHULDFRAGE OFFEN",
-            "stand_vorher_klasse": "orange",
-            "urteil_1_verschuldet": "VERSCHULDEN FESTGESTELLT",
-            "urteil_1_klasse": "rot",
-            "malus_chip": "-5",
-            "begruendung_relue": true,
-            "urteil_2_zurueckgenommen": "SCHULDFRAGE OFFEN",
-            "urteil_2_klasse": "orange",
-            "chips_nachher": [
-              "SCHULDFRAGE OFFEN",
-              "💬 ANTWORT STEHT AUS"
-            ],
-            "zeile": "👤 M01 Jonas Weber SCHULDFRAGE OFFEN 💬 ANTWORT STEHT AUS — BE-Lauf 07.10 — Prüfung der Funktion beendet, die Feststellung wird zurückgenommen. · BE-GF2 · chefin-schuldfrage · Entscheidung zurücknehmen · 07.10.2026 (chefin, 07.10.26) 💬 Antwort erfassen ⚖ Schuldfrage entscheiden",
-            "wartete_s": 14.7
-          },
-          "grund": "",
-          "be": [
-            "chefin-schuldfrage"
-          ]
-        },
         "geste:BE|gf|chefin-note-korrektur": {
           "statut": "BLOCKED",
           "lu": {
-            "karte": {
-              "bereit": true,
-              "da": false,
-              "name": null,
-              "korrekturTor": false,
-              "saat": {
-                "da": true,
-                "anzahl": 16,
-                "namen": [
-                  "BE-Probe Verwaltung",
-                  "M01 Jonas Weber",
-                  "M02 Emre Kaya",
-                  "M03 Camille Perrin",
-                  "M04 Oliver Grant"
-                ],
-                "knoepfe": [
-                  "📄 LN verspätet -3",
-                  "⛽ Tankbeleg fehlt -2",
-                  "🗂 Dokument spät -2"
-                ]
-              },
-              "grund": "aucune carte de Mitarbeiter dans NOTEN-ÜBERSICHT (« Noch keine Bewertungen. »)"
+            "marke": "M01 Jonas Weber",
+            "avant": {
+              "da": true,
+              "offen": false,
+              "anzahl": 0,
+              "letzte": null,
+              "zeilen": [],
+              "bearbeiten": "✎ Bearbeiten (1)",
+              "kopf_chips": [
+                "OBJEKTIV: 50",
+                "BESTÄTIGUNGS-QUOTE: 50% (2/4)",
+                "GESAMT: 95",
+                "📝 1"
+              ]
             },
-            "rueckstand": "aucun : rien n'a ete pose sur la note de personne"
+            "clic": {
+              "ok": false,
+              "grund": "bouton absent ou desactive",
+              "boutons": []
+            },
+            "rueckstand": "aucun : le lot n'a rien seme · aucun : « BE-GF2 · Schuldfrage » est revenue a « Schuldfrage offen », sans malus, et M01 Jonas Weber a quitte NOTEN-ÜBERSICHT",
+            "tuer": {
+              "geoeffnet": true,
+              "geerbt": false,
+              "von": "ce geste",
+              "mitarbeiter": "M01 Jonas Weber",
+              "malus": "-5",
+              "oeffnen_s": 3.2,
+              "schliessen": {
+                "schuld_zu": true,
+                "karte_weg": true,
+                "noetig": true,
+                "zweiter_versuch": false,
+                "grund": ""
+              }
+            }
           },
-          "grund": "la porte de retour n'est visible NULLE PART dans NOTEN-ÜBERSICHT : aucune carte ne porte « ✎ Bearbeiten » (NotenPosten, rendu sous `darfNoteKorrigieren(drole)`), et le bloc du premier point (.ma-ohne-note) s'ouvre pour tout le monde sans rien prouver. Semer le PREMIER point d'un Mitarbeiter de la campagne sans savoir le retirer laisserait un malus sur la note interne d'un homme reel. Precondition a fabriquer par le pupitre : au moins un Mitarbeiter DEJA note (sa carte rendra « ✎ Bearbeiten » et prouvera le droit), ou le droit de correction rendu a ce profil",
+          "grund": "la carte de M01 Jonas Weber n'offre pas « ✎ Bearbeiten » (NotenPosten) : darfNoteKorrigieren refuse ce profil, ou la carte ne porte aucun evenement de note (bouton absent ou desactive)",
           "be": [
             "chefin-note-korrektur"
+          ]
+        },
+        "navi_wahl_kommunikation_antr_ge": {
+          "wo": "gruppe",
+          "imGruppe": 6,
+          "imMenu": 61
+        },
+        "geste:BE|gf|chefin-vorschuss": {
+          "statut": "BLOCKED",
+          "lu": {
+            "karten": [
+              {
+                "i": 0,
+                "kopf": "💶 Vorschuss — M01 Jonas Weber",
+                "stempel": "📅 07.10.26",
+                "status": "GENEHMIGT",
+                "betrag": "137,00 €",
+                "boutons": [],
+                "hatGenehmigen": false,
+                "genehmigenFrei": false,
+                "belegKnopf": false,
+                "belegZuOeffnen": false,
+                "notiz": null,
+                "texte": "💶 Vorschuss — M01 Jonas Weber 137,00 € GENEHMIGT ➜ zuständig: Geschäftsführung / Teamleiter 📅 07.10.26 Vorschuss-Grund BE-VORSCH-MU55GHEV EINGEREICHT IN PRÜFUNG GENEHMIGT UMGESETZT GRUND (PFLICHT) ↩"
+              }
+            ]
+          },
+          "grund": "aucune carte Vorschuss n'est decidable au 07.10 (aucune au statut beantragt / in Prüfung / Rückfrage). La recette NE ROUVRE PAS une decision deja prise : `zurueckziehbar` couvre le refus autant que l'accord, et rouvrir puis accorder retournerait le refus prononce sur un homme reel — une `abzugFaelligkeit` naitrait et la Lohnbuchhaltung verrait au 15 une coupe que l'oracle ne prevoit pas. Precondition a fabriquer par le pupitre : un Vorschuss depose sous un compte Mitarbeiter (rz-ma-vorschuss)",
+          "be": [
+            "chefin-vorschuss"
           ]
         },
         "navi_wahl_planung_kraftstoff": {
@@ -270,79 +161,20 @@
         "geste:BE|gf|chefin-fuel-annehmen": {
           "statut": "BLOCKED",
           "lu": {
-            "vorher": {
-              "i": 2,
-              "name": "M01 Jonas Weber",
-              "stempel": "01.10.2026 06:00",
-              "status": "EINGEREICHT",
-              "schicht": "🛠 Schicht: VT2609-B01 Frankfurt · Freitag 25.09.26 · 06:00-18:12",
-              "offen": true,
-              "annehmenFrei": true,
-              "dateien": 0,
-              "verrou": false,
-              "betraege": "VORSCHLAG 13,37 € FREIGEGEBEN",
-              "notiz": null,
-              "texte": "M01 Jonas Weber EINGEREICHT UNGEWÖHNLICH 01.10.2026 06:00 DIESE STRECKE WURDE FÜR DEN TAG BEREITS VERGÜTET 🛠 Schicht: VT2609-B01 Frankfurt · Freitag 25.09.26 · 06:00-18:12 ● Bahnhofstraße 1, 64293 Darmstadt ◉ Bahnhofstraße 1, 60329 Frankfurt ↩ … und zurück 🚐"
-            },
-            "danach": [
-              {
-                "i": 2,
-                "name": "M01 Jonas Weber",
-                "stempel": "01.10.2026 06:00",
-                "status": "EINGEREICHT",
-                "schicht": "🛠 Schicht: VT2609-B01 Frankfurt · Freitag 25.09.26 · 06:00-18:12",
-                "offen": true,
-                "annehmenFrei": true,
-                "dateien": 0,
-                "verrou": false,
-                "betraege": "VORSCHLAG 13,37 € FREIGEGEBEN",
-                "notiz": null,
-                "texte": "M01 Jonas Weber EINGEREICHT UNGEWÖHNLICH 01.10.2026 06:00 DIESE STRECKE WURDE FÜR DEN TAG BEREITS VERGÜTET 🛠 Schicht: VT2609-B01 Frankfurt · Freitag 25.09.26 · 06:00-18:12 ● Bahnhofstraße 1, 64293 Darmstadt ◉ Bahnhofstraße 1, 60329 Frankfurt ↩ … und zurück 🚐"
-              },
-              {
-                "i": 14,
-                "name": "M01 Jonas Weber",
-                "stempel": "01.10.2026 06:00",
-                "status": "ABGESCHLOSSEN",
-                "schicht": "🛠 Schicht: VT2609-B01 Frankfurt · Freitag 25.09.26 · 06:00-18:12",
-                "offen": false,
-                "annehmenFrei": false,
-                "dateien": 0,
-                "verrou": false,
-                "betraege": "VORSCHLAG 13,37 € FREIGEGEBEN 300,00 €",
-                "notiz": "📝 Freigegeben gemäß Fahrtantrag (VT2609).",
-                "texte": "M01 Jonas Weber ABGESCHLOSSEN 01.10.2026 06:00 🛠 Schicht: VT2609-B01 Frankfurt · Freitag 25.09.26 · 06:00-18:12 ● Bahnhofstraße 1, 64293 Darmstadt ◉ Bahnhofstraße 1, 60329 Frankfurt ↩ … und zurück 🚐 Bus · DA-VT 2605 · Transporter Darmstadt ≈ 68,2 km VORSCHLA"
-              },
-              {
-                "i": 17,
-                "name": "M01 Jonas Weber",
-                "stempel": "01.10.2026 06:00",
-                "status": "ABGESCHLOSSEN",
-                "schicht": "🛠 Schicht: VT2609-B05 Darmstadt · Donnerstag 01.10.26 · 13:00-19:00",
-                "offen": false,
-                "annehmenFrei": false,
-                "dateien": 0,
-                "verrou": false,
-                "betraege": "VORSCHLAG 0,00 € FREIGEGEBEN 200,00 €",
-                "notiz": "📝 Freigegeben gemäß Fahrtantrag (VT2609).",
-                "texte": "M01 Jonas Weber ABGESCHLOSSEN 01.10.2026 06:00 🛠 Schicht: VT2609-B05 Darmstadt · Donnerstag 01.10.26 · 13:00-19:00 ● Bahnhofstraße 1, 64293 Darmstadt ◉ Bahnhofstraße 1, 64293 Darmstadt ↩ … und zurück 🚐 Bus · DA-VT 2605 · Transporter Darmstadt ≈ 0 km VORSCHLA"
-              }
+            "karten": 40,
+            "offene": [
+              "M01 Jonas Weber · 🛠 Schicht: VT2609-B05 Darmstadt · Donnerstag 24.09.26 · 06:00-18:00",
+              "M14 Stefan Huber · 🛠 Schicht: VT2609-B06 Nürnberg · Donnerstag 24.09.26 · 06:00-18:00",
+              "M01 Jonas Weber · 🛠 Schicht: VT2609-B01 Frankfurt · Freitag 25.09.26 · 06:00-18:12",
+              "M13 Piotr Zieliński · 🛠 Schicht: VT2609-B04 Saarbrücken · Donnerstag 01.10.26 · 13:00-19:00",
+              "M07 Kamil Nowak · 🛠 Schicht: VT2609-B06 Nürnberg · Donnerstag 01.10.26 · 13:00-19:00"
             ],
-            "toasts": [
-              {
-                "typ": "err",
-                "text": "Monat 2026-09 ist abgeschlossen — zuerst den Monat wieder öffnen",
-                "zeit": 1791360153148
-              }
-            ],
-            "refus": "Monat 2026-09 ist abgeschlossen — zuerst den Monat wieder öffnen",
-            "monat_der_anfrage": "2026-10",
             "monate_der_offenen": [
               "2026-09",
               "2026-10"
             ]
           },
-          "grund": "la carte ne relit pas la pastille « angenommen » (0.6 s) · la porte refuse : « Monat 2026-09 ist abgeschlossen — zuerst den Monat wieder öffnen ». C'est un BORD de la fiche, pas un defaut : « le mois de la Schicht ne doit pas etre clos (monatsTor) ». Le mois 2026-10 a ete ferme le 17.09 par une autre recette, sans pouvoir etre rouvert — la reouverture est en DEUX temps et la chefin en a le droit (roles.js, chercher `monat_wieder_oeffnen` ; MonatsAbschluss.jsx, chercher « Monat wieder öffnen » : un linkbtn, puis un motif OBLIGATOIRE et le bouton « Öffnen »). Geste a jouer au pupitre avant de rejouer ce lot",
+          "grund": "aucune Anfrage « eingereicht » de la chaine « BE-KS1-GA » sur le Leitstand (40 carte(s), dont 5 ouverte(s) — du monde ou d une autre chaine, auxquelles ce geste ne touche pas). Semoir : SAAT « kraftstoff-saat » de be/mitarbeiter-2.mjs (SAAT_KETTEN porte « GA »), joue par le conducteur en tete de tour sous m01 : une Anfrage « 📦 Material abholen » a 0 km dans le mois de l horloge, Besonderheit « BE2609 mitarbeiter-kraftstoff-anfrage · BE-KS1-GA »",
           "be": [
             "chefin-fuel-annehmen"
           ]
@@ -350,63 +182,16 @@
         "geste:BE|gf|chefin-fuel-ablehnen": {
           "statut": "BLOCKED",
           "lu": {
-            "vorher": {
-              "i": 0,
-              "name": "M01 Jonas Weber",
-              "stempel": "24.09.2026 06:00",
-              "status": "EINGEREICHT",
-              "schicht": "🛠 Schicht: VT2609-B05 Darmstadt · Donnerstag 24.09.26 · 06:00-18:00",
-              "offen": true,
-              "ablehnenFrei": true,
-              "dateien": 0,
-              "abgelehnt": false,
-              "motif": null,
-              "rueckweg": false,
-              "verrou": false,
-              "texte": "M01 Jonas Weber EINGEREICHT UNGEWÖHNLICH 24.09.2026 06:00 DIESE STRECKE WURDE FÜR DEN TAG BEREITS VERGÜTET 🛠 Schicht: VT2609-B05 Darmstadt · Donnerstag 24.09.26 · 06:00-18:00 ● Bahnhofstraße 1, 64293 Darmstadt ◉ Bahnhofstraße 1, 64293 Darmstadt ↩ … und zurück"
-            },
-            "danach": [
-              {
-                "i": 0,
-                "name": "M01 Jonas Weber",
-                "stempel": "24.09.2026 06:00",
-                "status": "EINGEREICHT",
-                "schicht": "🛠 Schicht: VT2609-B05 Darmstadt · Donnerstag 24.09.26 · 06:00-18:00",
-                "offen": true,
-                "ablehnenFrei": true,
-                "dateien": 0,
-                "abgelehnt": false,
-                "motif": null,
-                "rueckweg": false,
-                "verrou": false,
-                "texte": "M01 Jonas Weber EINGEREICHT UNGEWÖHNLICH 24.09.2026 06:00 DIESE STRECKE WURDE FÜR DEN TAG BEREITS VERGÜTET 🛠 Schicht: VT2609-B05 Darmstadt · Donnerstag 24.09.26 · 06:00-18:00 ● Bahnhofstraße 1, 64293 Darmstadt ◉ Bahnhofstraße 1, 64293 Darmstadt ↩ … und zurück"
-              },
-              {
-                "i": 39,
-                "name": "M01 Jonas Weber",
-                "stempel": "24.09.2026 06:00",
-                "status": "ABGESCHLOSSEN",
-                "schicht": "🛠 Schicht: VT2609-B05 Darmstadt · Donnerstag 24.09.26 · 06:00-18:00",
-                "offen": false,
-                "ablehnenFrei": false,
-                "dateien": 0,
-                "abgelehnt": false,
-                "motif": null,
-                "rueckweg": false,
-                "verrou": false,
-                "texte": "M01 Jonas Weber ABGESCHLOSSEN 24.09.2026 06:00 🛠 Schicht: VT2609-B05 Darmstadt · Donnerstag 24.09.26 · 06:00-18:00 ● Bahnhofstraße 1, 64293 Darmstadt ◉ Bahnhofstraße 1, 64293 Darmstadt ↩ … und zurück 🚐 Bus · DA-VT 2605 · Transporter Darmstadt ≈ 0 km VORSCHLA"
-              }
-            ],
-            "toasts": [
-              {
-                "typ": "err",
-                "text": "Monat 2026-09 ist abgeschlossen — zuerst den Monat wieder öffnen",
-                "zeit": 1791360161144
-              }
-            ],
-            "refus": "Monat 2026-09 ist abgeschlossen — zuerst den Monat wieder öffnen"
+            "karten": 40,
+            "offene": [
+              "M01 Jonas Weber · 🛠 Schicht: VT2609-B05 Darmstadt · Donnerstag 24.09.26 · 06:00-18:00",
+              "M14 Stefan Huber · 🛠 Schicht: VT2609-B06 Nürnberg · Donnerstag 24.09.26 · 06:00-18:00",
+              "M01 Jonas Weber · 🛠 Schicht: VT2609-B01 Frankfurt · Freitag 25.09.26 · 06:00-18:12",
+              "M13 Piotr Zieliński · 🛠 Schicht: VT2609-B04 Saarbrücken · Donnerstag 01.10.26 · 13:00-19:00",
+              "M07 Kamil Nowak · 🛠 Schicht: VT2609-B06 Nürnberg · Donnerstag 01.10.26 · 13:00-19:00"
+            ]
           },
-          "grund": "la carte ne relit pas le refus avec son motif (1.2 s) · la porte refuse : « Monat 2026-09 ist abgeschlossen — zuerst den Monat wieder öffnen ». C'est un BORD de la fiche (« Mois clos → refusee par monatsTor comme l'acceptation »), pas un defaut : le mois 2026-10 a ete ferme le 17.09 par une autre recette. Reouverture au pupitre, en deux temps, par la chefin (MonatsAbschluss.jsx, chercher « Monat wieder öffnen »)",
+          "grund": "aucune Anfrage « eingereicht » de la chaine « BE-KS1-GR » sur le Leitstand (40 carte(s), dont 5 ouverte(s) — du monde ou d une autre chaine, auxquelles ce geste ne touche pas). Semoir : SAAT « kraftstoff-saat » de be/mitarbeiter-2.mjs (SAAT_KETTEN porte « GR »), joue par le conducteur en tete de tour sous m01 : une Anfrage « 📦 Material abholen » a 0 km dans le mois de l horloge, Besonderheit « BE2609 mitarbeiter-kraftstoff-anfrage · BE-KS1-GR »",
           "be": [
             "chefin-fuel-ablehnen"
           ]
@@ -429,343 +214,15 @@
               "NICHT VERFÜGBAR (SELBST GEMELDET) (0)"
             ]
           },
-          "grund": "la section « EINSATZ FREIGEBEN — GENEHMIGTER URLAUB TRIFFT GEPLANTE SCHICHT » n'est pas rendue en 40 s (l'ecran est rendu, la section n'existe simplement pas). CE N'EST PAS UN DEFAUT : `EinsatzFreigaben` rend `null` tant qu'aucune Freigabe n'existe (AbwesenheitenView.jsx, chercher `if (!offen.length && !entschieden.length) return null`), et `urlaubFreigaben` est ECRIT par une seule porte — `einsatzFreigabeAnfordern` (verwaltung/repository.js), appelee depuis src/legacy/App.jsx a l endroit ou `freigabeAnfordern` lit `einsaetzeImZeitraum` (greppable par ces deux noms) quand un Urlaub-Antrag est GENEHMIGT pour un homme qui a des Schichten planifiees dans la periode (`einsaetzeImZeitraum`). CE LOT NE PEUT PAS LA SEMER : approuver un Urlaub decompte les jours de conges d'un homme reel (`urlaubVerbuchen`) et sort ensuite un homme de ses Schichten — c'est le monde de la campagne, pas un objet du lot (ordre du 13.09). CHAINE A FAIRE : le lot `teamleiter-3` joue deja « teamleiter-antrag-urlaub » (Anträge › decider une demande OUVERTE) mais PREFERE expressement une demande qui n'est PAS un Urlaub. Qu'il decide un URLAUB d'un homme ayant des Schichten au 24.09–07.10, et cette section naitra ; `verwaltung-*` peut le faire aussi depuis le meme ecran Anträge.",
+          "grund": "DECISION DU PUPITRE n°4 (rapport de conception, avec la n°3) : semer un Urlaub GENEHMIGT sur la Schicht du moyeu BE-EL2 decompte un jour du compte de conges de m01 et change sa paie d octobre jusqu a son retour — a trancher par Wilfrid avant tout semis. la section « EINSATZ FREIGEBEN — GENEHMIGTER URLAUB TRIFFT GEPLANTE SCHICHT » n'est pas rendue en 40 s (l'ecran est rendu, la section n'existe simplement pas). CE N'EST PAS UN DEFAUT : `EinsatzFreigaben` rend `null` tant qu'aucune Freigabe n'existe (AbwesenheitenView.jsx, chercher `if (!offen.length && !entschieden.length) return null`), et `urlaubFreigaben` est ECRIT par une seule porte — `einsatzFreigabeAnfordern` (verwaltung/repository.js), appelee depuis src/legacy/App.jsx a l endroit ou `freigabeAnfordern` lit `einsaetzeImZeitraum` (greppable par ces deux noms) quand un Urlaub-Antrag est GENEHMIGT pour un homme qui a des Schichten planifiees dans la periode (`einsaetzeImZeitraum`). CE LOT NE PEUT PAS LA SEMER : approuver un Urlaub decompte les jours de conges d'un homme reel (`urlaubVerbuchen`) et sort ensuite un homme de ses Schichten — c'est le monde de la campagne, pas un objet du lot (ordre du 13.09). CHAINE A FAIRE : le lot `teamleiter-3` joue deja « teamleiter-antrag-urlaub » (Anträge › decider une demande OUVERTE) mais PREFERE expressement une demande qui n'est PAS un Urlaub. Qu'il decide un URLAUB d'un homme ayant des Schichten au 24.09–07.10, et cette section naitra ; `verwaltung-*` peut le faire aussi depuis le meme ecran Anträge.",
           "be": [
             "chefin-einsatzfreigabe-zurueck"
           ]
-        },
-        "navi_wahl_projektmanagement_projekte_nachtr_ge": {
-          "wo": "gruppe",
-          "imGruppe": 1,
-          "imMenu": 61
-        },
-        "geste:BE|gf|chefin-nachtrag": {
-          "statut": "PASS",
-          "lu": {
-            "vorbedingung": "Nachtrag fabrique a l'ecran, 0,00 € (l'Erlös du projet ne bouge pas)",
-            "rueckstand": "un Nachtrag « BE-GF2 · Nachtrag 0923205314 » a 0,00 € reste « genehmigt » sur le projet VT2609-B01 Frankfurt — il n'ajoute aucun euro a l'Erlös, et il ne se defait pas (NACHTRAG_UEBERGANG.genehmigt = [\"abgerechnet\"]). Un temoin par lauf, au pupitre de les effacer s'ils genent · ET 3 Nachtrag/Nachträge marques « BE-PM » ont ete ACCORDES par le maillon de service ⑦ : c'est leur precondition, ils sont censes rester « genehmigt » jusqu'a ce que le lot projektmanager les facture (voir pm_vorbereitet pour le detail projet par projet)",
-            "projekt": "VT2609-B01 Frankfurt",
-            "nachtrag": "N-001 · BE-GF2 · Nachtrag 0923205314 · 0,00 €",
-            "urteil_1_abgelehnt": {
-              "nach": "abgelehnt",
-              "status": "Abgelehnt",
-              "zeile": "⚖ Abgelehnt · Geschäftsführung — BE-Lauf 07.10 — der Kunde erkennt den Nachtrag nicht an."
-            },
-            "urteil_2_genehmigt": {
-              "nach": "genehmigt",
-              "status": "Genehmigt",
-              "zeile": "⚖ Genehmigt · Geschäftsführung — BE-Lauf 07.10 — Kunde bestätigt, Auftragsnummer folgt."
-            },
-            "etappen": [
-              {
-                "nach": "pruefung",
-                "status": "In Prüfung"
-              },
-              {
-                "nach": "eingereicht",
-                "status": "Eingereicht"
-              },
-              {
-                "nach": "abgelehnt",
-                "status": "Abgelehnt",
-                "zeile": "⚖ Abgelehnt · Geschäftsführung — BE-Lauf 07.10 — der Kunde erkennt den Nachtrag nicht an."
-              },
-              {
-                "nach": "pruefung",
-                "status": "In Prüfung"
-              },
-              {
-                "nach": "eingereicht",
-                "status": "Eingereicht"
-              },
-              {
-                "nach": "genehmigt",
-                "status": "Genehmigt",
-                "zeile": "⚖ Genehmigt · Geschäftsführung — BE-Lauf 07.10 — Kunde bestätigt, Auftragsnummer folgt."
-              }
-            ],
-            "texte": "N-001 Genehmigt BE-GF2 · Nachtrag 0923205314 0,00 € Frei erfasst Frei erfasst 💬 BE-Lauf 07.10 — Prüfung der Entscheidungs-Tür (§9.3). 📄 PDF (für den Kunden) → abgerechnet ⚖ Genehmigt · Geschäftsführung — BE-Lauf 07.10 — Kunde bestätigt, Auftragsnummer folgt.",
-            "pm_vorbereitet": [
-              {
-                "projekt": "BE-PM Massnahme 0917070430",
-                "nr": "N-001",
-                "betreff": "Funktion 100: 40 h geleistet, 10 h vereinbart",
-                "begruendung": "BE-PM 0917070430 : ecart releve par la machine, erfasst a la main",
-                "status_vorher": "Eingereicht",
-                "status_nachher": "Genehmigt",
-                "klasse_nachher": "gruen",
-                "pastille_gruen": true,
-                "abrechnen_findet": true,
-                "notiz": "BE-Lauf 07.10 — Freigabe für pm-nachtrag-abrechnen (Vorbedingung)"
-              },
-              {
-                "projekt": "BE-PM Massnahme 0917091532",
-                "nr": "N-001",
-                "betreff": "Funktion 100: 40 h geleistet, 10 h vereinbart",
-                "begruendung": "BE-PM 0917091532 : ecart releve par la machine, erfasst a la main",
-                "status_vorher": "Eingereicht",
-                "status_nachher": "Genehmigt",
-                "klasse_nachher": "gruen",
-                "pastille_gruen": true,
-                "abrechnen_findet": true,
-                "notiz": "BE-Lauf 07.10 — Freigabe für pm-nachtrag-abrechnen (Vorbedingung)"
-              },
-              {
-                "projekt": "BE-PM Massnahme 0917100639",
-                "nr": "N-001",
-                "betreff": "Funktion 100: 40 h geleistet, 10 h vereinbart",
-                "begruendung": "BE-PM 0917100639 : ecart releve par la machine, erfasst a la main",
-                "status_vorher": "Eingereicht",
-                "status_nachher": "Genehmigt",
-                "klasse_nachher": "gruen",
-                "pastille_gruen": true,
-                "abrechnen_findet": true,
-                "notiz": "BE-Lauf 07.10 — Freigabe für pm-nachtrag-abrechnen (Vorbedingung)"
-              }
-            ]
-          },
-          "grund": "",
-          "be": [
-            "chefin-nachtrag"
-          ]
-        },
-        "navi_wahl_protokoll_verlauf_wer_hat_was_getan_": {
-          "wo": "data-view",
-          "imGruppe": 2,
-          "imMenu": 61
         },
         "navi_wahl_verwaltung_lohn_automatisch_": {
           "wo": "data-view",
           "imGruppe": 6,
           "imMenu": 61
-        },
-        "geste:BE|gf|chefin-lohn-export": {
-          "statut": "PASS",
-          "lu": {
-            "monat": "2026-10",
-            "monatLabel": "Oktober 2026",
-            "besucht": [
-              {
-                "monat": "2026-10",
-                "warum": "retenu"
-              }
-            ],
-            "barre": {
-              "knoepfe": [
-                {
-                  "label": "PDF",
-                  "zu": false,
-                  "titel": "Premium-PDF (Navy/Gold, Kopf & Logo)"
-                },
-                {
-                  "label": "Excel",
-                  "zu": false,
-                  "titel": "Premium-Excel mit Summenformeln"
-                },
-                {
-                  "label": "CSV",
-                  "zu": false,
-                  "titel": ""
-                },
-                {
-                  "label": "DATEV",
-                  "zu": false,
-                  "titel": "Eine Zeile je Mitarbeiter und Lohnart — für DATEV/Steuerberater"
-                }
-              ],
-              "hinweis": ""
-            },
-            "exporte": [
-              {
-                "art": "pdf",
-                "knopf": "PDF",
-                "frage": null,
-                "datei": null,
-                "datei_nach_s": 120,
-                "toasts": [
-                  {
-                    "typ": "ok",
-                    "text": "PDF exportiert",
-                    "zeit": 1791360239945
-                  },
-                  {
-                    "typ": "ok",
-                    "text": "Gespeichert ✓ · Der Betrag zählt jetzt als Erlös",
-                    "zeit": 1791360240273
-                  },
-                  {
-                    "typ": "warn",
-                    "text": "Ersetzt die Datei vom 07.10.26",
-                    "zeit": 1791360253976
-                  }
-                ],
-                "antwort_nach_s": 0,
-                "wache_fehlt": false,
-                "wort": "neutral",
-                "spur_delta": 1,
-                "spur_sicher": true,
-                "statut": "exportiert",
-                "beweis": "Verlauf"
-              },
-              {
-                "art": "excel",
-                "knopf": "Excel",
-                "frage": null,
-                "datei": {
-                  "nom": "Josan_Lohn_2026-10_2026-10-07.xlsx",
-                  "typ": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-                  "taille": 7434,
-                  "zeit": 1791360365357,
-                  "leseFehler": null
-                },
-                "datei_nach_s": 0,
-                "toasts": [
-                  {
-                    "typ": "ok",
-                    "text": "Excel exportiert",
-                    "zeit": 1791360365425
-                  }
-                ],
-                "antwort_nach_s": 0,
-                "wache_fehlt": false,
-                "wort": "neutral",
-                "spur_delta": 1,
-                "spur_sicher": true,
-                "statut": "exportiert",
-                "beweis": "Datei"
-              },
-              {
-                "art": "csv",
-                "knopf": "CSV",
-                "frage": null,
-                "datei": {
-                  "nom": "Josan_Lohn_2026-10.csv",
-                  "typ": "text/csv;charset=utf-8",
-                  "taille": 329,
-                  "zeit": 1791360370065,
-                  "leseFehler": null
-                },
-                "datei_nach_s": 0,
-                "toasts": [
-                  {
-                    "typ": "ok",
-                    "text": "Lohn-CSV exportiert",
-                    "zeit": 1791360370076
-                  }
-                ],
-                "antwort_nach_s": 0,
-                "wache_fehlt": false,
-                "wort": "neutral",
-                "spur_delta": 1,
-                "spur_sicher": true,
-                "statut": "exportiert",
-                "beweis": "Datei"
-              },
-              {
-                "art": "datev",
-                "knopf": "DATEV",
-                "frage": {
-                  "texte": "🗑 DATEV-Export × Zeilen ohne Lohn-Freigabe bleiben draußen. Die Datei nennt ihre Zahl. 15 / 15 — M01 Jonas Weber, M02 Emre Kaya, M03 Camille Perrin, M04 Oliver Grant, M05 Lukas Brandt, M06 Andrei Popescu, M07 Kamil Nowak, M08 Léa Martin, M09 Mehmet Yıldız, M10 Tobias Reim, M11 Sarah Collins, M12 Ioana Dumitru, M13 Piotr Zieliński, M14 Stefan Huber, M15 Burak Şahin Abbrechen Datei jetzt erstellen",
-                  "hatEingabe": false,
-                  "knoepfe": [
-                    "Abbrechen",
-                    "Datei jetzt erstellen"
-                  ]
-                },
-                "datei": {
-                  "nom": "Josan_DATEV_Lohn_2026-10.csv",
-                  "typ": "text/csv;charset=utf-8",
-                  "taille": 204,
-                  "zeit": 1791360375218,
-                  "leseFehler": null
-                },
-                "datei_nach_s": 0,
-                "toasts": [
-                  {
-                    "typ": "ok",
-                    "text": "DATEV-Export erstellt",
-                    "zeit": 1791360375227
-                  }
-                ],
-                "antwort_nach_s": 0,
-                "wache_fehlt": false,
-                "wort": "neutral",
-                "spur_delta": 0,
-                "spur_sicher": false,
-                "statut": "exportiert",
-                "beweis": "Datei"
-              }
-            ],
-            "anzahl_exportiert": 4,
-            "spur": {
-              "vorher": {
-                "export_pdf": {
-                  "boden": 1,
-                  "voll": true,
-                  "genau": null,
-                  "gezeigt": "1+",
-                  "zeilen": 1
-                },
-                "export_excel": {
-                  "boden": 1,
-                  "voll": true,
-                  "genau": null,
-                  "gezeigt": "1+",
-                  "zeilen": 1
-                },
-                "export_csv": {
-                  "boden": 1,
-                  "voll": true,
-                  "genau": null,
-                  "gezeigt": "1+",
-                  "zeilen": 1
-                },
-                "export_datev": {
-                  "boden": 1,
-                  "voll": true,
-                  "genau": null,
-                  "gezeigt": "1+",
-                  "zeilen": 1
-                }
-              },
-              "nachher": {
-                "export_pdf": {
-                  "boden": 2,
-                  "voll": true,
-                  "genau": null,
-                  "gezeigt": "2+",
-                  "zeilen": 2
-                },
-                "export_excel": {
-                  "boden": 2,
-                  "voll": true,
-                  "genau": null,
-                  "gezeigt": "2+",
-                  "zeilen": 2
-                },
-                "export_csv": {
-                  "boden": 2,
-                  "voll": true,
-                  "genau": null,
-                  "gezeigt": "2+",
-                  "zeilen": 2
-                },
-                "export_datev": {
-                  "boden": 1,
-                  "voll": true,
-                  "genau": null,
-                  "gezeigt": "1+",
-                  "zeilen": 1
-                }
-              }
-            },
-            "gleiche_toast_texte": [],
-            "anmerkung": "aucun fichier n a ete ecrit sur la machine du banc : l ancre `download` a ete interceptee et le Blob relu en memoire (meme procede que be/mitarbeiter-2.mjs, chercher `download` dans ce fichier — la CSP de la maison, public/_headers, refuse fetch(blob:))"
-          },
-          "grund": "",
-          "be": [
-            "chefin-lohn-export"
-          ]
         },
         "geste:BE|gf|chefin-lohn-abzuege": {
           "statut": "BLOCKED",
@@ -906,86 +363,6 @@
             "chefin-monat-schliessen"
           ]
         },
-        "navi_wahl_planung_material_qr": {
-          "wo": "data-view",
-          "imGruppe": 10,
-          "imMenu": 61
-        },
-        "geste:BE|gf|chefin-material-admin": {
-          "statut": "PASS",
-          "lu": {
-            "horloge": "2026-10",
-            "rueckweg_vorher_geprueft": {
-              "monat": "2026-10",
-              "geschlossen": false,
-              "chip": "161 OFFEN",
-              "warum": "« ↺ Storno aufheben » passe par monatSperrePruefen(storniertTs) — material/repository.js#stornoAufheben — alors que le Storno lui-meme n en a aucun (#ausgabeStornieren)"
-            },
-            "werkzeuge": "🔐 Administrator-Werkzeuge Material-Dashboard zurücksetzen Jede Löschung wird mit Name, Zeitpunkt, Grund und den gelöschten Daten im Audit dokumentiert.",
-            "zeile": {
-              "material": "VT2609 Absperrmaterial",
-              "menge": "1",
-              "baustelle": "VT2609-B01 Frankfurt",
-              "empfaenger": "M01 Jonas Weber",
-              "wann": "07.10.2026, 10:03"
-            },
-            "nach_storno": {
-              "klassen": "storniert",
-              "chip": true
-            },
-            "toasts_storno": [
-              {
-                "typ": "ok",
-                "text": "Storniert — Menge zurück im Lager ✓",
-                "zeit": 1791360410544
-              }
-            ],
-            "storno_aufgehoben": {
-              "ok": true,
-              "versuch": 1,
-              "lu": {
-                "klassen": "",
-                "chip": false
-              },
-              "gewartet_s": 0,
-              "knopf": "↺ Storno aufheben",
-              "toasts": [
-                {
-                  "typ": "ok",
-                  "text": "Storno aufgehoben — die Ausgabe gilt wieder ✓",
-                  "zeit": 1791360413836
-                }
-              ],
-              "antwort_nach_s": 3,
-              "refus": null,
-              "grund": null
-            },
-            "zeile_am_ende": {
-              "klassen": "",
-              "chip": false
-            },
-            "wiederhergestellt": true,
-            "audit": {
-              "summary": "Audit der administrativen Aktionen (60)",
-              "zeilen": [
-                "07.10.2026, 10:06 · p-rolle-chefin@josan-test.invalid · ausgabe_storno_aufgehoben · VT2609 · bloc BE (gf) — Storno aufgehoben — der Vorbefund wird unverändert wiederhergestellt · chefin-material-admin · 07.10.2026",
-                "07.10.2026, 10:06 · p-rolle-chefin@josan-test.invalid · ausgabe_storniert · VT2609 · bloc BE (gf) — Storno zur Prüfung der Administrator-Werkzeuge — wird sofort wieder aufgehoben · chefin-material-admin · 07.10.2026",
-                "07.10.2026, 10:02 · M01 Jonas Weber · rueckgabe_eingereicht",
-                "07.10.2026, 10:19 · p-rolle-chefin@josan-test.invalid · ausgabe_storniert · VT2609 · bloc BE (gf) — Storno zur Prüfung der Administrator-Werkzeuge — wird sofort wieder aufgehoben",
-                "07.10.2026, 10:03 · M01 Jonas Weber · ausgabe_gebucht",
-                "07.10.2026, 10:08 · M01 Jonas Weber · ausgabe_gebucht",
-                "06.10.2026, 06:00 · p-rolle-material@josan-test.invalid · rueckgabe_freigegeben",
-                "06.10.2026, 06:00 · M14 Stefan Huber · rueckgabe_eingereicht"
-              ]
-            },
-            "rest": "le mouvement de retour que le Storno a ajoute au Journal, et celui que sa levee y ajoute, restent : le Journal est en ajout seul (material/repository.js#ausgabeStornieren)",
-            "nicht_gespielt": "« 🗑 » (suppression d une ligne du Journal) et « Material-Dashboard zurücksetzen » : deux effacements sans retour, que ce lot s interdit — la fiche offre « ↩ Storno SUR UNE LIGNE, OU 🗑 »"
-          },
-          "grund": "",
-          "be": [
-            "chefin-material-admin"
-          ]
-        },
         "navi_wahl_kommunikation_best_tigungen": {
           "wo": "data-view",
           "imGruppe": 6,
@@ -998,10 +375,11 @@
             "zeilen": [
               {
                 "i": 0,
-                "name": "M02 Emre Kaya",
-                "kopf": "M02 Emre Kaya 2 offen",
+                "name": "M01 Jonas Weber",
+                "kopf": "M01 Jonas Weber 2 offen 1 neu zu bestätigen",
                 "chips": [
-                  "2 offen"
+                  "2 offen",
+                  "1 neu zu bestätigen"
                 ],
                 "meta": "📤 Plan noch nicht gesendet Stufe 1 ⌛ SCHICHT LIEGT IN DER VERGANGENHEIT — NUR DER EINSATZLEITER KANN NOCH NACHTRAGEN",
                 "offene_schichten": [],
@@ -1009,10 +387,10 @@
               },
               {
                 "i": 1,
-                "name": "M01 Jonas Weber",
-                "kopf": "M01 Jonas Weber 1 offen",
+                "name": "M02 Emre Kaya",
+                "kopf": "M02 Emre Kaya 2 offen",
                 "chips": [
-                  "1 offen"
+                  "2 offen"
                 ],
                 "meta": "📤 Plan noch nicht gesendet Stufe 1 ⌛ SCHICHT LIEGT IN DER VERGANGENHEIT — NUR DER EINSATZLEITER KANN NOCH NACHTRAGEN",
                 "offene_schichten": [],
@@ -1085,10 +463,10 @@
                 "inventar": "KOSTEN-INVENTAR (11)",
                 "inventar_chips": [
                   "2026",
-                  "45878,84 €"
+                  "47458,22 €"
                 ],
-                "vorschlaege": "KOSTEN-ZUORDNUNG — VORSCHLÄGE (105)",
-                "erledigt": "BEREITS ZUGEORDNET (27)"
+                "vorschlaege": "KOSTEN-ZUORDNUNG — VORSCHLÄGE (112)",
+                "erledigt": "BEREITS ZUGEORDNET (28)"
               },
               "kandidaten": [
                 {
@@ -1112,7 +490,7 @@
                   "wirkung": "direkt",
                   "standard": true,
                   "leer": false,
-                  "betrag": "6200,00 €",
+                  "betrag": "7250,00 €",
                   "eigene_regel": true
                 },
                 {
@@ -1120,7 +498,7 @@
                   "wirkung": "pauschal_tage",
                   "standard": true,
                   "leer": false,
-                  "betrag": "6160,00 €",
+                  "betrag": "6640,00 €",
                   "eigene_regel": true
                 },
                 {
@@ -1144,7 +522,7 @@
                   "wirkung": "pauschal_tage",
                   "standard": true,
                   "leer": false,
-                  "betrag": "3600,00 €",
+                  "betrag": "3728,40 €",
                   "eigene_regel": true
                 },
                 {
@@ -1160,7 +538,7 @@
                   "wirkung": "pauschal_tage",
                   "standard": true,
                   "leer": false,
-                  "betrag": "1452,34 €",
+                  "betrag": "1472,32 €",
                   "eigene_regel": true
                 },
                 {
@@ -1168,7 +546,7 @@
                   "wirkung": "pauschal_tage",
                   "standard": true,
                   "leer": false,
-                  "betrag": "949,00 €",
+                  "betrag": "850,00 €",
                   "eigene_regel": true
                 },
                 {
@@ -1188,11 +566,13 @@
           "be": [
             "chefin-kosten-zuordnung"
           ]
+        },
+        "schreibungen_vor_schliessen": {
+          "sekunden": 4.9,
+          "noch_in_flug": 0
         }
       },
-      "console_erreurs": [
-        "Failed to load resource: the server responded with a status of 400 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen"
-      ],
+      "console_erreurs": [],
       "ladungen": 2
     }
   ],
@@ -1205,7 +585,7 @@
     "lebt": true,
     "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
     "zustand": "angemeldet",
-    "sekunden": 1.1,
+    "sekunden": 2.3,
     "gesehen": {
       "seitenleiste": true,
       "maApp": false,
@@ -1226,7 +606,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-23T21:53:10.000Z",
+    "echeance": "2026-09-24T03:28:31.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"

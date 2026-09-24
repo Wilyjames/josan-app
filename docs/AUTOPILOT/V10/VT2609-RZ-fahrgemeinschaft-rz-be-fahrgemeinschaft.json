@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-23T20:06:51.676Z",
+  "joue_le": "2026-09-24T01:54:37.462Z",
   "rapport": "VT2609-RZ-fahrgemeinschaft-rz-be-fahrgemeinschaft.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-fahrgemeinschaft --filtre rz-be-fahrgemeinschaft",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -9,45 +9,657 @@
     {
       "nom": "rz-be-fahrgemeinschaft",
       "origine": "VT2609 · bloc BE (BE-PLAN.json, profil fahrgemeinschaft)",
-      "verdict": "UEBERSPRUNGEN",
-      "assertions": [],
-      "mesures": {},
-      "console_erreurs": [],
-      "motif": "SANS MESURE : ecran INDECIS apres 311.8 s (etat « unentschieden »), JETON VALIDE dans le profil (jeton encore valide) — l'app n'a pas fini de se poser, la session n'est PAS declaree absente et aucun vert ne se rend sur ce lauf (K-1713)",
-      "ohne_messung": true
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "Administrator actif"
+        },
+        {
+          "ok": true,
+          "phrase": "BE|fahrgemeinschaft|fg-analyse · Vorschläge › Analyse aktualisieren (calcul des propositions) : PASS"
+        },
+        {
+          "ok": false,
+          "phrase": "BE|fahrgemeinschaft|fg-bestaetigen · Vorschläge › ✓ Bestätigen : BLOCKED — rien a confirmer : l analyse du 2026-10-08 sur BE-EL2 Probekasten 2026-10-07 ne produit aucune proposition ; l ecran dit : « Nicht vorgeschlagen — und warum ALLEIN M01 Jonas Weber niemand aus derselben Gegend zur selben Zeit ALLEIN M02 Emre Kaya niemand aus derselben Gegend zur selben Zeit » ; etat vide : « 🎯 Keine offenen Vorschläge — Analyse aktualisieren, oder alles ist schon entschieden. »"
+        },
+        {
+          "ok": false,
+          "phrase": "BE|fahrgemeinschaft|fg-ablehnen · Vorschläge › ✗ Ablehnen : BLOCKED — rien a refuser : l analyse du 2026-10-08 sur BE-EL2 Probekasten 2026-10-07 ne produit aucune proposition ; l ecran dit : « Nicht vorgeschlagen — und warum ALLEIN M01 Jonas Weber niemand aus derselben Gegend zur selben Zeit ALLEIN M02 Emre Kaya niemand aus derselben Gegend zur selben Zeit » ; etat vide : « 🎯 Keine offenen Vorschläge — Analyse aktualisieren, oder alles ist schon entschieden. ». La recette ne refuse QUE des propositions qu elle vient de calculer."
+        },
+        {
+          "ok": false,
+          "phrase": "BE|fahrgemeinschaft|fg-bestaetigung-aufheben · Vorschläge › ↩ Bestätigung zurücknehmen : BLOCKED — mon equipage manque et ne peut pas etre fabrique : l analyse du 2026-10-08 sur BE-EL2 Probekasten 2026-10-07 ne produit aucune proposition ; l ecran dit : « Nicht vorgeschlagen — und warum ALLEIN M01 Jonas Weber niemand aus derselben Gegend zur selben Zeit ALLEIN M02 Emre Kaya niemand aus derselben Gegend zur selben Zeit » ; etat vide : « 🎯 Keine offenen Vorschläge — Analyse aktualisieren, oder alles ist schon entschieden. »"
+        },
+        {
+          "ok": false,
+          "phrase": "BE|fahrgemeinschaft|fg-ablehnung-aufheben · Vorschläge › ↩ Ablehnung aufheben : BLOCKED — aucun refus de la recette a lever, et impossible d en poser un : l analyse du 2026-10-08 sur BE-EL2 Probekasten 2026-10-07 ne produit aucune proposition ; l ecran dit : « Nicht vorgeschlagen — und warum ALLEIN M01 Jonas Weber niemand aus derselben Gegend zur selben Zeit ALLEIN M02 Emre Kaya niemand aus derselben Gegend zur selben Zeit » ; etat vide : « 🎯 Keine offenen Vorschläge — Analyse aktualisieren, oder alles ist schon entschieden. ». La recette ne leve JAMAIS un refus trouve dans le monde."
+        },
+        {
+          "ok": false,
+          "phrase": "BE|fahrgemeinschaft|fg-fahrer-wechseln · Vorschläge › 🔁 Fahrer wechseln : BLOCKED — mon equipage manque et ne peut pas etre fabrique : l analyse du 2026-10-08 sur BE-EL2 Probekasten 2026-10-07 ne produit aucune proposition ; l ecran dit : « Nicht vorgeschlagen — und warum ALLEIN M01 Jonas Weber niemand aus derselben Gegend zur selben Zeit ALLEIN M02 Emre Kaya niemand aus derselben Gegend zur selben Zeit » ; etat vide : « 🎯 Keine offenen Vorschläge — Analyse aktualisieren, oder alles ist schon entschieden. »"
+        },
+        {
+          "ok": false,
+          "phrase": "BE|fahrgemeinschaft|fg-treffpunkt-aendern · Vorschläge › ✏ ändern (Treffpunkt / Abfahrtszeit) : BLOCKED — mon equipage manque et ne peut pas etre fabrique : l analyse du 2026-10-08 sur BE-EL2 Probekasten 2026-10-07 ne produit aucune proposition ; l ecran dit : « Nicht vorgeschlagen — und warum ALLEIN M01 Jonas Weber niemand aus derselben Gegend zur selben Zeit ALLEIN M02 Emre Kaya niemand aus derselben Gegend zur selben Zeit » ; etat vide : « 🎯 Keine offenen Vorschläge — Analyse aktualisieren, oder alles ist schon entschieden. »"
+        },
+        {
+          "ok": false,
+          "phrase": "BE|fahrgemeinschaft|fg-problem-melden-vorschlaege · Vorschläge › ⚠ Problem melden : BLOCKED — mon equipage manque et ne peut pas etre fabrique : l analyse du 2026-10-08 sur BE-EL2 Probekasten 2026-10-07 ne produit aucune proposition ; l ecran dit : « Nicht vorgeschlagen — und warum ALLEIN M01 Jonas Weber niemand aus derselben Gegend zur selben Zeit ALLEIN M02 Emre Kaya niemand aus derselben Gegend zur selben Zeit » ; etat vide : « 🎯 Keine offenen Vorschläge — Analyse aktualisieren, oder alles ist schon entschieden. »"
+        },
+        {
+          "ok": false,
+          "phrase": "BE|fahrgemeinschaft|fg-durchgefuehrt · Vorschläge › ✓ durchgeführt / ↩ Durchführung zurücknehmen : BLOCKED — mon equipage manque et ne peut pas etre fabrique : l analyse du 2026-10-08 sur BE-EL2 Probekasten 2026-10-07 ne produit aucune proposition ; l ecran dit : « Nicht vorgeschlagen — und warum ALLEIN M01 Jonas Weber niemand aus derselben Gegend zur selben Zeit ALLEIN M02 Emre Kaya niemand aus derselben Gegend zur selben Zeit » ; etat vide : « 🎯 Keine offenen Vorschläge — Analyse aktualisieren, oder alles ist schon entschieden. »"
+        },
+        {
+          "ok": true,
+          "phrase": "BE|fahrgemeinschaft|fg-fahrt-anlegen · Fahrten › + Fahrt anlegen (manuelle) : PASS"
+        },
+        {
+          "ok": false,
+          "phrase": "8 erreur(s) console qu'aucune declaration n'attendait — la premiere : Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen"
+        }
+      ],
+      "mesures": {
+        "build_beim_start": {
+          "serviert": "Bc8aVToH",
+          "seite": "Bc8aVToH",
+          "nachgeladen": 0
+        },
+        "sprache": {
+          "gesetzt": false,
+          "vorher": "de",
+          "nachher": "de",
+          "grund": "déjà dans cette langue"
+        },
+        "bloc-be": {
+          "profil": "fahrgemeinschaft",
+          "gefragt": 10,
+          "bekannt": 18
+        },
+        "navi_wahl_unterkunft_fahrten_fahrgemeinschaft": {
+          "wo": "gruppe",
+          "imGruppe": 2,
+          "imMenu": 16
+        },
+        "geste:BE|fahrgemeinschaft|fg-analyse": {
+          "statut": "PASS",
+          "lu": {
+            "tag": "2026-10-08",
+            "uhr": "2026-10-07",
+            "baustellen_angeboten": [
+              "BE-EL2 Probekasten 2026-10-07 (2 👷)"
+            ],
+            "selektor_gewartet_s": 0,
+            "baustelle": "BE-EL2 Probekasten 2026-10-07",
+            "personen_im_selektor": 2,
+            "vorschlaege_vorher": [],
+            "panel_vorher": false,
+            "analyse": {
+              "lauf": true,
+              "fertig": true,
+              "gesehen": true,
+              "grund": ""
+            },
+            "toasts": [
+              {
+                "typ": "ok",
+                "text": "Analyse aktualisiert ✓ — 0 Vorschlag/Vorschläge"
+              }
+            ],
+            "vorschlaege_nachher": [],
+            "neu_erschienen": 0,
+            "panel_nachher": "Nicht vorgeschlagen — und warum ALLEIN M01 Jonas Weber niemand aus derselben Gegend zur selben Zeit ALLEIN M02 Emre Kaya niemand aus derselben Gegend zur selben Zeit",
+            "leer_text": "🎯 Keine offenen Vorschläge — Analyse aktualisieren, oder alles ist schon entschieden.",
+            "frische_beweise": [
+              "le panneau « Nicht vorgeschlagen » a paru : il vit dans l etat `letzteAnalyse`, donc le calcul a tourne dans CETTE page",
+              "l application a repondu au calcul : « Analyse aktualisiert ✓ — 0 Vorschlag/Vorschläge »"
+            ],
+            "angekuendigt": 0,
+            "rechargement": {
+              "ok": true,
+              "grund": "",
+              "schreibungen": {
+                "ok": true,
+                "sekunden": 0,
+                "inFlight": 0
+              }
+            },
+            "nach_neuladen": [],
+            "reste": "aucune proposition : la file du chantier reste vide",
+            "beweis": "aucune proposition possible sur BE-EL2 Probekasten 2026-10-07 le 2026-10-08, et le panneau « Nicht vorgeschlagen » a paru : il vit dans l etat `letzteAnalyse`, donc le calcul a tourne dans CETTE page ; l application a repondu au calcul : « Analyse aktualisiert ✓ — 0 Vorschlag/Vorschläge »"
+          },
+          "grund": "",
+          "be": [
+            "fg-analyse"
+          ]
+        },
+        "geste:BE|fahrgemeinschaft|fg-bestaetigen": {
+          "statut": "BLOCKED",
+          "lu": {
+            "tag": "2026-10-08",
+            "uhr": "2026-10-07",
+            "baustellen_angeboten": [
+              "BE-EL2 Probekasten 2026-10-07 (2 👷)"
+            ],
+            "porte_de_retour": "7 bouton(s) « ↩ Wiederherstellen » de la corbeille et 0 « ✎ Fahrt bearbeiten », rendus sous `darfIchSchreiben` (FahrgemeinschaftBereich.jsx) — la meme matrice `darfSchreiben(\"fahrgemeinschaft\", drole, schreibRechte)` que les retours",
+            "vorlauf": {
+              "ok": true,
+              "schritte": []
+            },
+            "analysen": [
+              {
+                "baustelle": "BE-EL2 Probekasten 2026-10-07",
+                "lauf": true,
+                "fertig": true,
+                "grund": "",
+                "toasts": [
+                  "ok: Analyse aktualisiert ✓ — 0 Vorschlag/Vorschläge"
+                ]
+              }
+            ],
+            "warum": {
+              "panel": "Nicht vorgeschlagen — und warum ALLEIN M01 Jonas Weber niemand aus derselben Gegend zur selben Zeit ALLEIN M02 Emre Kaya niemand aus derselben Gegend zur selben Zeit",
+              "vide": "🎯 Keine offenen Vorschläge — Analyse aktualisieren, oder alles ist schon entschieden."
+            }
+          },
+          "grund": "rien a confirmer : l analyse du 2026-10-08 sur BE-EL2 Probekasten 2026-10-07 ne produit aucune proposition ; l ecran dit : « Nicht vorgeschlagen — und warum ALLEIN M01 Jonas Weber niemand aus derselben Gegend zur selben Zeit ALLEIN M02 Emre Kaya niemand aus derselben Gegend zur selben Zeit » ; etat vide : « 🎯 Keine offenen Vorschläge — Analyse aktualisieren, oder alles ist schon entschieden. »",
+          "be": [
+            "fg-bestaetigen"
+          ]
+        },
+        "geste:BE|fahrgemeinschaft|fg-ablehnen": {
+          "statut": "BLOCKED",
+          "lu": {
+            "tag": "2026-10-08",
+            "uhr": "2026-10-07",
+            "baustellen_angeboten": [
+              "BE-EL2 Probekasten 2026-10-07 (2 👷)"
+            ],
+            "porte_de_retour": "7 bouton(s) « ↩ Wiederherstellen » de la corbeille et 0 « ✎ Fahrt bearbeiten », rendus sous `darfIchSchreiben` (FahrgemeinschaftBereich.jsx) — la meme matrice `darfSchreiben(\"fahrgemeinschaft\", drole, schreibRechte)` que les retours",
+            "vorlauf": {
+              "ok": true,
+              "schritte": []
+            },
+            "analysen": [
+              {
+                "baustelle": "BE-EL2 Probekasten 2026-10-07",
+                "lauf": true,
+                "fertig": true,
+                "grund": "",
+                "toasts": [
+                  "ok: Analyse aktualisiert ✓ — 0 Vorschlag/Vorschläge"
+                ]
+              }
+            ],
+            "serie": null,
+            "klick": null,
+            "box": null
+          },
+          "grund": "rien a refuser : l analyse du 2026-10-08 sur BE-EL2 Probekasten 2026-10-07 ne produit aucune proposition ; l ecran dit : « Nicht vorgeschlagen — und warum ALLEIN M01 Jonas Weber niemand aus derselben Gegend zur selben Zeit ALLEIN M02 Emre Kaya niemand aus derselben Gegend zur selben Zeit » ; etat vide : « 🎯 Keine offenen Vorschläge — Analyse aktualisieren, oder alles ist schon entschieden. ». La recette ne refuse QUE des propositions qu elle vient de calculer.",
+          "be": [
+            "fg-ablehnen"
+          ]
+        },
+        "geste:BE|fahrgemeinschaft|fg-bestaetigung-aufheben": {
+          "statut": "BLOCKED",
+          "lu": {
+            "ok": false,
+            "grund": "mon equipage manque et ne peut pas etre fabrique : l analyse du 2026-10-08 sur BE-EL2 Probekasten 2026-10-07 ne produit aucune proposition ; l ecran dit : « Nicht vorgeschlagen — und warum ALLEIN M01 Jonas Weber niemand aus derselben Gegend zur selben Zeit ALLEIN M02 Emre Kaya niemand aus derselben Gegend zur selben Zeit » ; etat vide : « 🎯 Keine offenen Vorschläge — Analyse aktualisieren, oder alles ist schon entschieden. »",
+            "analysen": [
+              {
+                "baustelle": "BE-EL2 Probekasten 2026-10-07",
+                "lauf": true,
+                "fertig": true,
+                "grund": "",
+                "toasts": [
+                  "ok: Analyse aktualisiert ✓ — 0 Vorschlag/Vorschläge"
+                ]
+              }
+            ],
+            "angeboten": [
+              "BE-EL2 Probekasten 2026-10-07 (2 👷)"
+            ]
+          },
+          "grund": "mon equipage manque et ne peut pas etre fabrique : l analyse du 2026-10-08 sur BE-EL2 Probekasten 2026-10-07 ne produit aucune proposition ; l ecran dit : « Nicht vorgeschlagen — und warum ALLEIN M01 Jonas Weber niemand aus derselben Gegend zur selben Zeit ALLEIN M02 Emre Kaya niemand aus derselben Gegend zur selben Zeit » ; etat vide : « 🎯 Keine offenen Vorschläge — Analyse aktualisieren, oder alles ist schon entschieden. »",
+          "be": [
+            "fg-bestaetigung-aufheben"
+          ]
+        },
+        "geste:BE|fahrgemeinschaft|fg-ablehnung-aufheben": {
+          "statut": "BLOCKED",
+          "lu": {
+            "tag": "2026-10-08",
+            "uhr": "2026-10-07",
+            "baustellen_angeboten": [
+              "BE-EL2 Probekasten 2026-10-07 (2 👷)"
+            ],
+            "porte_de_retour": "7 bouton(s) « ↩ Wiederherstellen » de la corbeille et 0 « ✎ Fahrt bearbeiten », rendus sous `darfIchSchreiben` (FahrgemeinschaftBereich.jsx) — la meme matrice `darfSchreiben(\"fahrgemeinschaft\", drole, schreibRechte)` que les retours",
+            "vorlauf": {
+              "ok": true,
+              "schritte": []
+            },
+            "fabrication": {
+              "ok": false,
+              "grund": "l analyse du 2026-10-08 sur BE-EL2 Probekasten 2026-10-07 ne produit aucune proposition ; l ecran dit : « Nicht vorgeschlagen — und warum ALLEIN M01 Jonas Weber niemand aus derselben Gegend zur selben Zeit ALLEIN M02 Emre Kaya niemand aus derselben Gegend zur selben Zeit » ; etat vide : « 🎯 Keine offenen Vorschläge — Analyse aktualisieren, oder alles ist schon entschieden. »",
+              "serie": null,
+              "analysen": [
+                {
+                  "baustelle": "BE-EL2 Probekasten 2026-10-07",
+                  "lauf": true,
+                  "fertig": true,
+                  "grund": "",
+                  "toasts": [
+                    "ok: Analyse aktualisiert ✓ — 0 Vorschlag/Vorschläge"
+                  ]
+                }
+              ]
+            }
+          },
+          "grund": "aucun refus de la recette a lever, et impossible d en poser un : l analyse du 2026-10-08 sur BE-EL2 Probekasten 2026-10-07 ne produit aucune proposition ; l ecran dit : « Nicht vorgeschlagen — und warum ALLEIN M01 Jonas Weber niemand aus derselben Gegend zur selben Zeit ALLEIN M02 Emre Kaya niemand aus derselben Gegend zur selben Zeit » ; etat vide : « 🎯 Keine offenen Vorschläge — Analyse aktualisieren, oder alles ist schon entschieden. ». La recette ne leve JAMAIS un refus trouve dans le monde.",
+          "be": [
+            "fg-ablehnung-aufheben"
+          ]
+        },
+        "geste:BE|fahrgemeinschaft|fg-fahrer-wechseln": {
+          "statut": "BLOCKED",
+          "lu": {
+            "ok": false,
+            "grund": "mon equipage manque et ne peut pas etre fabrique : l analyse du 2026-10-08 sur BE-EL2 Probekasten 2026-10-07 ne produit aucune proposition ; l ecran dit : « Nicht vorgeschlagen — und warum ALLEIN M01 Jonas Weber niemand aus derselben Gegend zur selben Zeit ALLEIN M02 Emre Kaya niemand aus derselben Gegend zur selben Zeit » ; etat vide : « 🎯 Keine offenen Vorschläge — Analyse aktualisieren, oder alles ist schon entschieden. »",
+            "analysen": [
+              {
+                "baustelle": "BE-EL2 Probekasten 2026-10-07",
+                "lauf": true,
+                "fertig": true,
+                "grund": "",
+                "toasts": [
+                  "ok: Analyse aktualisiert ✓ — 0 Vorschlag/Vorschläge"
+                ]
+              }
+            ],
+            "angeboten": [
+              "BE-EL2 Probekasten 2026-10-07 (2 👷)"
+            ]
+          },
+          "grund": "mon equipage manque et ne peut pas etre fabrique : l analyse du 2026-10-08 sur BE-EL2 Probekasten 2026-10-07 ne produit aucune proposition ; l ecran dit : « Nicht vorgeschlagen — und warum ALLEIN M01 Jonas Weber niemand aus derselben Gegend zur selben Zeit ALLEIN M02 Emre Kaya niemand aus derselben Gegend zur selben Zeit » ; etat vide : « 🎯 Keine offenen Vorschläge — Analyse aktualisieren, oder alles ist schon entschieden. »",
+          "be": [
+            "fg-fahrer-wechseln"
+          ]
+        },
+        "geste:BE|fahrgemeinschaft|fg-treffpunkt-aendern": {
+          "statut": "BLOCKED",
+          "lu": {
+            "ok": false,
+            "grund": "mon equipage manque et ne peut pas etre fabrique : l analyse du 2026-10-08 sur BE-EL2 Probekasten 2026-10-07 ne produit aucune proposition ; l ecran dit : « Nicht vorgeschlagen — und warum ALLEIN M01 Jonas Weber niemand aus derselben Gegend zur selben Zeit ALLEIN M02 Emre Kaya niemand aus derselben Gegend zur selben Zeit » ; etat vide : « 🎯 Keine offenen Vorschläge — Analyse aktualisieren, oder alles ist schon entschieden. »",
+            "analysen": [
+              {
+                "baustelle": "BE-EL2 Probekasten 2026-10-07",
+                "lauf": true,
+                "fertig": true,
+                "grund": "",
+                "toasts": [
+                  "ok: Analyse aktualisiert ✓ — 0 Vorschlag/Vorschläge"
+                ]
+              }
+            ],
+            "angeboten": [
+              "BE-EL2 Probekasten 2026-10-07 (2 👷)"
+            ]
+          },
+          "grund": "mon equipage manque et ne peut pas etre fabrique : l analyse du 2026-10-08 sur BE-EL2 Probekasten 2026-10-07 ne produit aucune proposition ; l ecran dit : « Nicht vorgeschlagen — und warum ALLEIN M01 Jonas Weber niemand aus derselben Gegend zur selben Zeit ALLEIN M02 Emre Kaya niemand aus derselben Gegend zur selben Zeit » ; etat vide : « 🎯 Keine offenen Vorschläge — Analyse aktualisieren, oder alles ist schon entschieden. »",
+          "be": [
+            "fg-treffpunkt-aendern"
+          ]
+        },
+        "geste:BE|fahrgemeinschaft|fg-problem-melden-vorschlaege": {
+          "statut": "BLOCKED",
+          "lu": {
+            "ok": false,
+            "grund": "mon equipage manque et ne peut pas etre fabrique : l analyse du 2026-10-08 sur BE-EL2 Probekasten 2026-10-07 ne produit aucune proposition ; l ecran dit : « Nicht vorgeschlagen — und warum ALLEIN M01 Jonas Weber niemand aus derselben Gegend zur selben Zeit ALLEIN M02 Emre Kaya niemand aus derselben Gegend zur selben Zeit » ; etat vide : « 🎯 Keine offenen Vorschläge — Analyse aktualisieren, oder alles ist schon entschieden. »",
+            "analysen": [
+              {
+                "baustelle": "BE-EL2 Probekasten 2026-10-07",
+                "lauf": true,
+                "fertig": true,
+                "grund": "",
+                "toasts": [
+                  "ok: Analyse aktualisiert ✓ — 0 Vorschlag/Vorschläge"
+                ]
+              }
+            ],
+            "angeboten": [
+              "BE-EL2 Probekasten 2026-10-07 (2 👷)"
+            ]
+          },
+          "grund": "mon equipage manque et ne peut pas etre fabrique : l analyse du 2026-10-08 sur BE-EL2 Probekasten 2026-10-07 ne produit aucune proposition ; l ecran dit : « Nicht vorgeschlagen — und warum ALLEIN M01 Jonas Weber niemand aus derselben Gegend zur selben Zeit ALLEIN M02 Emre Kaya niemand aus derselben Gegend zur selben Zeit » ; etat vide : « 🎯 Keine offenen Vorschläge — Analyse aktualisieren, oder alles ist schon entschieden. »",
+          "be": [
+            "fg-problem-melden-vorschlaege"
+          ]
+        },
+        "geste:BE|fahrgemeinschaft|fg-durchgefuehrt": {
+          "statut": "BLOCKED",
+          "lu": {
+            "ok": false,
+            "grund": "mon equipage manque et ne peut pas etre fabrique : l analyse du 2026-10-08 sur BE-EL2 Probekasten 2026-10-07 ne produit aucune proposition ; l ecran dit : « Nicht vorgeschlagen — und warum ALLEIN M01 Jonas Weber niemand aus derselben Gegend zur selben Zeit ALLEIN M02 Emre Kaya niemand aus derselben Gegend zur selben Zeit » ; etat vide : « 🎯 Keine offenen Vorschläge — Analyse aktualisieren, oder alles ist schon entschieden. »",
+            "analysen": [
+              {
+                "baustelle": "BE-EL2 Probekasten 2026-10-07",
+                "lauf": true,
+                "fertig": true,
+                "grund": "",
+                "toasts": [
+                  "ok: Analyse aktualisiert ✓ — 0 Vorschlag/Vorschläge"
+                ]
+              }
+            ],
+            "angeboten": [
+              "BE-EL2 Probekasten 2026-10-07 (2 👷)"
+            ]
+          },
+          "grund": "mon equipage manque et ne peut pas etre fabrique : l analyse du 2026-10-08 sur BE-EL2 Probekasten 2026-10-07 ne produit aucune proposition ; l ecran dit : « Nicht vorgeschlagen — und warum ALLEIN M01 Jonas Weber niemand aus derselben Gegend zur selben Zeit ALLEIN M02 Emre Kaya niemand aus derselben Gegend zur selben Zeit » ; etat vide : « 🎯 Keine offenen Vorschläge — Analyse aktualisieren, oder alles ist schon entschieden. »",
+          "be": [
+            "fg-durchgefuehrt"
+          ]
+        },
+        "geste:BE|fahrgemeinschaft|fg-fahrt-anlegen": {
+          "statut": "PASS",
+          "lu": {
+            "tag": "2026-10-08",
+            "uhr": "2026-10-07",
+            "baustelle": "VT2609-BE-FG1 Probefahrt 2026-10-08",
+            "abfahrt": "05:15",
+            "lauf": "20260924T0154",
+            "porte_de_retour": "7 bouton(s) « ↩ Wiederherstellen » de la corbeille et 0 « ✎ Fahrt bearbeiten », rendus sous `darfIchSchreiben` (FahrgemeinschaftBereich.jsx) — la meme matrice `darfSchreiben(\"fahrgemeinschaft\", drole, schreibRechte)` que les retours",
+            "fahrten_vorher": [],
+            "erste": {
+              "abfahrtsort": "VT2609-BE-FG1 Abfahrt 2026-10-08 #1",
+              "formular": {
+                "felder_ruhe": 4,
+                "felder_nach": 4,
+                "ok": true
+              },
+              "gesetzt": {
+                "baustelle": {
+                  "ok": true,
+                  "gelesen": "VT2609-BE-FG1 Probefahrt 2026-10-08"
+                },
+                "plaetze": {
+                  "ok": true,
+                  "gelesen": "3"
+                },
+                "abfahrt": {
+                  "ok": true,
+                  "gelesen": "05:15"
+                },
+                "abfahrtsort": {
+                  "ok": true,
+                  "gelesen": "VT2609-BE-FG1 Abfahrt 2026-10-08 #1"
+                },
+                "fahrzeug": {
+                  "ok": true,
+                  "gelesen": "vt2609-fz-08"
+                }
+              },
+              "mehrfahrzeug_feld": {
+                "erwartet": false,
+                "gelesen": false
+              },
+              "versuche": [
+                {
+                  "fahrer": "M03 Camille Perrin",
+                  "ok": true,
+                  "dauer_s": 6.4,
+                  "fehler": null,
+                  "klick": {
+                    "ok": true,
+                    "text": "Anlegen",
+                    "sichtbar": true
+                  },
+                  "toasts": []
+                }
+              ],
+              "angelegt": {
+                "fahrer": "M03 Camille Perrin",
+                "name": "🚗 VT2609-BE-FG1 Probefahrt 2026-10-08",
+                "chips": [
+                  {
+                    "klasse": "wchip slate",
+                    "text": "🕓 05:15"
+                  },
+                  {
+                    "klasse": "wchip green",
+                    "text": "3 PLATZ/PLÄTZE FREI"
+                  }
+                ],
+                "fakten": [
+                  "👤 Fahrer: M03 Camille Perrin",
+                  "🚙 AB-VT 2608",
+                  "📍 Abfahrtsort: VT2609-BE-FG1 Abfahrt 2026-10-08 #1",
+                  "🧑‍🤝‍🧑 noch niemand"
+                ]
+              },
+              "formular_zurueckgesetzt": [
+                "",
+                "",
+                "",
+                ""
+              ],
+              "formular_leer_nach_s": 5.9
+            },
+            "fahrzeuge_offen": [
+              "AB-VT 2608",
+              "BE-FP1 A",
+              "DA-VT 2605",
+              "F-VT 2601",
+              "KA-VT 2603",
+              "MA-VT 2602",
+              "N-VT 2606"
+            ],
+            "fahrzeuge_gesperrt": [
+              "KL-VT 2607 — TÜV abgelaufen — Fahrzeug darf nicht genutzt/zugeordnet werden (erst neuen TÜV eintragen)",
+              "SB-VT 2604 — TÜV abgelaufen — Fahrzeug darf nicht genutzt/zugeordnet werden (erst neuen TÜV eintragen)"
+            ],
+            "zweite": {
+              "abfahrtsort": "VT2609-BE-FG1 Abfahrt 2026-10-08 #2",
+              "formular": {
+                "felder_ruhe": 4,
+                "felder_nach": 5,
+                "gewartet_s": 0,
+                "ok": true
+              },
+              "gesetzt": {
+                "baustelle": {
+                  "ok": true,
+                  "gelesen": "VT2609-BE-FG1 Probefahrt 2026-10-08"
+                },
+                "plaetze": {
+                  "ok": true,
+                  "gelesen": "3"
+                },
+                "abfahrt": {
+                  "ok": true,
+                  "gelesen": "05:15"
+                },
+                "abfahrtsort": {
+                  "ok": true,
+                  "gelesen": "VT2609-BE-FG1 Abfahrt 2026-10-08 #2"
+                },
+                "fahrzeug": {
+                  "ok": true,
+                  "gelesen": "vt2609-fz-08"
+                }
+              },
+              "mehrfahrzeug_feld": {
+                "erwartet": true,
+                "gelesen": true
+              },
+              "ohne_grund": [
+                {
+                  "fahrer": "M09 Mehmet Yıldız",
+                  "ok": false,
+                  "dauer_s": 0.9,
+                  "fehler": "Für diese Baustelle fährt an dem Tag schon ein Fahrzeug — Grund für das weitere Fahrzeug ist Pflicht",
+                  "klick": {
+                    "ok": true,
+                    "text": "Anlegen",
+                    "sichtbar": true
+                  },
+                  "toasts": [
+                    {
+                      "typ": "ok",
+                      "text": "Fahrt angelegt ✓"
+                    },
+                    {
+                      "typ": "err",
+                      "text": "Für diese Baustelle fährt an dem Tag schon ein Fahrzeug — Grund für das weitere Fahrzeug ist Pflicht"
+                    }
+                  ]
+                }
+              ],
+              "refus_ohne_grund": "Für diese Baustelle fährt an dem Tag schon ein Fahrzeug — Grund für das weitere Fahrzeug ist Pflicht",
+              "felder_vor_grund": 5,
+              "grund_gesetzt": {
+                "ok": true,
+                "gelesen": "VT2609-BE-FG1 Probefahrt 2026-10-08 · 20260924T0154 : deuxieme voiture de la recette sur son propre chantier d essai."
+              },
+              "versuche": [
+                {
+                  "fahrer": "M03 Camille Perrin",
+                  "ok": true,
+                  "dauer_s": 1.6,
+                  "fehler": "Für diese Baustelle fährt an dem Tag schon ein Fahrzeug — Grund für das weitere Fahrzeug ist Pflicht",
+                  "klick": {
+                    "ok": true,
+                    "text": "Anlegen",
+                    "sichtbar": true
+                  },
+                  "toasts": [
+                    {
+                      "typ": "ok",
+                      "text": "Fahrt angelegt ✓"
+                    },
+                    {
+                      "typ": "err",
+                      "text": "Für diese Baustelle fährt an dem Tag schon ein Fahrzeug — Grund für das weitere Fahrzeug ist Pflicht"
+                    }
+                  ]
+                }
+              ],
+              "angelegt": {
+                "fahrer": "M03 Camille Perrin",
+                "name": "🚗 VT2609-BE-FG1 Probefahrt 2026-10-08",
+                "chips": [
+                  {
+                    "klasse": "wchip slate",
+                    "text": "🕓 05:15"
+                  },
+                  {
+                    "klasse": "wchip green",
+                    "text": "3 PLATZ/PLÄTZE FREI"
+                  }
+                ],
+                "fakten": [
+                  "👤 Fahrer: M03 Camille Perrin",
+                  "🚙 AB-VT 2608",
+                  "📍 Abfahrtsort: VT2609-BE-FG1 Abfahrt 2026-10-08 #2",
+                  "🧑‍🤝‍🧑 noch niemand",
+                  "🚗+ Weiteres Fahrzeug — begründet: VT2609-BE-FG1 Probefahrt 2026-10-08 · 20260924T0154 : deuxieme voiture de la recette sur son propre chantier d essai."
+                ]
+              }
+            },
+            "fahrer": [
+              "M03 Camille Perrin",
+              "M03 Camille Perrin"
+            ],
+            "aufraeumen": {
+              "ok": true,
+              "offen": 0,
+              "schritte": [
+                {
+                  "karte": "🚗 VT2609-BE-FG1 Probefahrt 2026-10-08",
+                  "weg": true,
+                  "fehler": null
+                },
+                {
+                  "karte": "🚗 VT2609-BE-FG1 Probefahrt 2026-10-08",
+                  "weg": true,
+                  "fehler": null
+                }
+              ],
+              "entfernt": 2
+            },
+            "rechargement": {
+              "ok": true,
+              "grund": "",
+              "schreibungen": {
+                "ok": true,
+                "sekunden": 0,
+                "inFlight": 0
+              }
+            },
+            "nach_neuladen": {
+              "am_tag": [],
+              "im_papierkorb": [
+                "🗑 2026-10-08VT2609-BE-FG1 Probefahrt 2026-10-08 · M03 Camille Perrin · 0 👥gelöscht von Fahrgemeinschaft · VT2609-BE-FG1 Probefahrt 2026-10-08 · 20260924T0154 · retrait : Fahrt d essai posee par la recette BE le 2026-10",
+                "🗑 2026-10-08VT2609-BE-FG1 Probefahrt 2026-10-08 · M03 Camille Perrin · 0 👥gelöscht von Fahrgemeinschaft · VT2609-BE-FG1 Probefahrt 2026-10-08 · 20260924T0154 · retrait : Fahrt d essai posee par la recette BE le 2026-10"
+              ]
+            },
+            "beweis": "deux Fahrten manuelles posees le 2026-10-08 sur le chantier d essai de la recette, lues avec leur conducteur, leur heure et leur point de depart ; le champ du motif du deuxieme vehicule est absent a la premiere et present a la seconde, et « Anlegen » sans motif a bien ete refuse par « Für diese Baustelle fährt an dem Tag schon ein Fahrzeug — Grund für das weitere Fahrzeug ist Pflicht » ; puis les deux Fahrten sont parties au Papierkorb par le 🗑, et, apres rechargement, le 2026-10-08 n en porte plus aucune et la corbeille les redit avec leur conducteur et le motif de ce lauf (20260924T0154)"
+          },
+          "grund": "",
+          "be": [
+            "fg-fahrt-anlegen"
+          ]
+        }
+      },
+      "console_erreurs": [
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen"
+      ],
+      "ladungen": 4
     }
   ],
-  "verdict": "OHNE MESSUNG",
+  "verdict": "ROUGE",
   "kamera": null,
-  "sitzung": "UNBEKANNT",
+  "sitzung": "VIVANTE",
   "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-fahrgemeinschaft",
   "sitzung_schirm": {
-    "gesetzt": false,
-    "lebt": false,
-    "zustand": "unentschieden",
-    "sekunden": 311.8,
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 1.3,
     "gesehen": {
-      "seitenleiste": false,
+      "seitenleiste": true,
       "maApp": false,
       "profilwahl": false,
       "anmeldeformular": false,
       "neuesPasswort": false,
       "keinZugang": false,
       "keinNetz": false,
-      "titel": "Profil wird geladen … · ⚠ STAGING · TEST"
+      "titel": "? · Guten Morgen 👋 · ✕"
     },
     "profilwahlDurchschritten": false,
-    "lesefehler": "Execution context was destroyed, most likely because of a navigation.",
+    "lesefehler": null,
     "jetonLebt": true,
     "geplant_sekunden": 150,
-    "ohneMessung": true,
-    "grund": "l'ecran n'a pas fini de se poser en 150 s (dernier etat lu : unentschieden, derniere lecture en erreur : Execution context was destroyed, most likely because of a navigation.)",
-    "sprungGrund": "SANS MESURE : ecran INDECIS apres 311.8 s (etat « unentschieden »), JETON VALIDE dans le profil (jeton encore valide) — l'app n'a pas fini de se poser, la session n'est PAS declaree absente et aucun vert ne se rend sur ce lauf (K-1713)"
+    "ohneMessung": false,
+    "sprungGrund": null
   },
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-23T21:06:52.000Z",
+    "echeance": "2026-09-24T02:54:40.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"
@@ -64,24 +676,14 @@
     "durchschritten": false,
     "durch_die_garde": false
   },
-  "ohne_messung": {
-    "warum": "SANS MESURE : ecran INDECIS apres 311.8 s (etat « unentschieden »), JETON VALIDE dans le profil (jeton encore valide) — l'app n'a pas fini de se poser, la session n'est PAS declaree absente et aucun vert ne se rend sur ce lauf (K-1713)",
-    "uebersprungen": 1,
-    "ohne_objekt": 0,
-    "ohne_objekt_sondes": [],
-    "daumen_ohne_zaehlung": [],
-    "gespielt": 0,
-    "geplant": 1,
-    "fuer_den_leser": "SANS MESURE n'est ni un vert ni un rouge de l'app : c'est un ROUGE D'INSTRUMENT. La Porte (P5/P7) et la ronde du couloir A ne deploient rien sur ce lauf et ne concluent rien de la production."
-  },
   "takt_couloir_a_min": 180,
   "ladungen": {
-    "app": 2,
-    "garde": 2,
+    "app": 5,
+    "garde": 1,
     "fremd": 0,
-    "sondes_die_luden": 0,
-    "je_sonde": 0,
-    "hochrechnung_je_tag": 16,
+    "sondes_die_luden": 1,
+    "je_sonde": 4,
+    "hochrechnung_je_tag": 40,
     "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
     "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
   }
