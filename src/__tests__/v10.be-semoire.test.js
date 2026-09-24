@@ -234,9 +234,9 @@ describe("⑤ les semoirs SAAT : l ordre du conducteur, et des retraits sous con
   it("l ordre du conducteur : be-hub, ziel-el, kraftstoff-saat, material-uebergabe-saat apres le Vorspiel, puis ziel-el-abbau et be-hub-abbau en dernier", () => {
     const tour = { profile: PROFILE, register: registerAlles({ "lnb:lnb-entkoppeln": "BLOCKED", "einsatzleiter:einsatzleiter-todos-ziele-bericht": "BLOCKED" }) };
     expect(saatFaellig(TABLE.saat, "nach-vorspiel", tour).map((f) => `${f.s.profil}:${f.s.nom}`))
-      .toEqual(["fahrgemeinschaft:fg-reste-abbau", "kraftstoff:ks-reste-abbau", "unterkunft:uk-reste-abbau", "einsatzleiter:be-hub", "teamleiter:ziel-el", "mitarbeiter:kraftstoff-saat", "material:material-uebergabe-saat", "lohn:lohnabrechnung-m01"]);
+      .toEqual(["fahrgemeinschaft:fg-reste-abbau", "kraftstoff:ks-reste-abbau", "unterkunft:uk-reste-abbau", "einsatzleiter:be-hub", "teamleiter:ziel-el", "teamleiter:aufgabe-gestern", "mitarbeiter:kraftstoff-saat", "material:material-uebergabe-saat", "lohn:lohnabrechnung-m01"]);
     expect(saatFaellig(TABLE.saat, "ende", tour).map((f) => `${f.s.profil}:${f.s.nom}`))
-      .toEqual(["lohn:lohnabrechnung-m01-zurueck", "teamleiter:ziel-el-abbau", "einsatzleiter:be-hub-abbau"]);
+      .toEqual(["lohn:lohnabrechnung-m01-zurueck", "teamleiter:ziel-el-abbau", "teamleiter:aufgabe-gestern-abbau", "einsatzleiter:be-hub-abbau"]);
     const letzte = TABLE.saat[TABLE.saat.length - 1];
     expect(`${letzte.profil}:${letzte.nom}`).toBe("einsatzleiter:be-hub-abbau");
   });
@@ -293,5 +293,19 @@ describe("⑤ les semoirs SAAT : l ordre du conducteur, et des retraits sous con
     // seiten-abdeckung.test.js lit /^BEWEIS-.*\.jsonl$/, be-bilan /^BEWEIS-BE-.*\.jsonl$/
     expect(/^BEWEIS-.*\.jsonl$/.test("SAAT-BE-mitarbeiter.jsonl")).toBe(false);
     expect(/^BEWEIS-BE-.*\.jsonl$/.test("SAAT-BE-mitarbeiter.jsonl")).toBe(false);
+  });
+});
+
+describe("⑥ un semoir peut poser sous une autre horloge (--uhr)", () => {
+  it("aufgabe-gestern porte une horloge anterieure d au moins 24 h a celle du tour, son retrait aucune", () => {
+    const pose = TABLE.saat.find((s) => s.nom === "aufgabe-gestern");
+    const abbau = TABLE.saat.find((s) => s.nom === "aufgabe-gestern-abbau");
+    expect(pose && pose.uhr).toBeTruthy();
+    expect(Date.parse("2026-10-07T10:00:00+02:00") - Date.parse(pose.uhr)).toBeGreaterThanOrEqual(24 * 3600 * 1000);
+    expect(abbau.uhr).toBeUndefined();
+  });
+  it("be-treiben relaie l horloge du semoir en --uhr vers be-lauf", () => {
+    const treiben = readFileSync(join(RACINE, "scripts", "v10", "kampagne", "be-treiben.mjs"), "utf8");
+    expect(treiben).toContain('if (s.uhr) args.push("--uhr", s.uhr)');
   });
 });

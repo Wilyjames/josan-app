@@ -1106,6 +1106,137 @@ async function verlaufSpurLesen(page, o, titel) {
   return { messbar: true, gefunden: true, nav, suche: gesetzt.gesetzt, ...gelesen };
 }
 
+// ============================================================
+//  24.09.2026 — LE SEMOIR « aufgabe-gestern » (DECISION N°30 DU PUPITRE,
+//  ENTSCHEIDUNG_30 de teamleiter-2.mjs, TRANCHEE PAR WILFRID LE 24.09).
+//
+//  LA PANNE. be-lauf pose l horloge de la page a `${TAG}T10:00:00+02:00` a
+//  CHAQUE lancement — la meme pour poser une Aufgabe et pour la relire.
+//  teamleiter-eskalation-aufgabe-fallige (teamleiter-2.mjs) exige une Aufgabe
+//  ASSIGNEE, encore ouverte, SANS Organisation, et NEE DEPUIS PLUS DE 24 H
+//  (koordination/logic.js, eskalationsFaelligeAufgaben : `createdAt` compare
+//  a `now`, tous deux lus par `new Date()` DANS LA PAGE — donc par l horloge
+//  simulee). Dans un seul lancement, l age est toujours nul : la regle ne se
+//  franchit jamais, quel que soit ce que la recette ecrirait.
+//
+//  LA REPARATION, DECIDEE PAR WILFRID : semer la tache sous une horloge
+//  ANTERIEURE. BE-SEMOIRE.json porte sur cette entree un champ optionnel
+//  « uhr » (2026-10-06T08:00:00+02:00, 26 h avant l horloge normale du
+//  07.10 10:00) ; be-treiben.mjs (saatSpielen) le relaie a
+//  `be-lauf --uhr`, deja generique des le 24.09 (arg("uhr", …), passe tel
+//  quel a rezeptSpielen → JOSAN_V10_UHR → window.__josanUhr.setzen). La
+//  tache nait donc a 2026-10-06 08:00 ; l ancre consommatrice, jouee plus
+//  tard a l horloge normale du tour, la trouve agee de plus de 24 h.
+//
+//  LE GESTE REUTILISE `aufgabeAnlegen` (S54, ci-dessus) tel quel : meme
+//  formulaire « ＋ Aufgabe zuweisen », meme Abteilung « teamleiter » (la
+//  raison en est ecrite en tete de ce fichier — KOORD_ROLLEN la nomme, la
+//  cloche reste locale, et « Organisation vorschlagen » exige le porteur).
+//  Rien ne touche ensuite a son statut : ni Organisation proposee, ni
+//  cycle avance — l ancre consommatrice le dit elle-meme, « elle DESIGNE,
+//  elle ne juge rien et ne change aucun statut » : la tache reste offene
+//  jusqu au retrait de son poseur, « aufgabe-gestern-abbau ».
+//
+//  IDEMPOTENT (comme kraftstoff-saat) : une ligne « BE-TL eskal … » deja
+//  presente est relue par son PREFIXE — jamais reposee. Le rang et le jour
+//  exacts du titre varient d un lancement a l autre (titelBauen), jamais le
+//  prefixe : c est donc lui qui identifie la marque de ce semoir, la ou
+//  `zeileLesen`/`zeileKlick` du lot (fin de titre exacte) ne conviennent pas.
+// ============================================================
+const AUFGABE_ESKAL_PRAEFIX = "BE-TL eskal ";
+
+/** La ligne « BE-TL eskal … » de « Alle Aufgaben », trouvee par PREFIXE (le
+ *  jour et le rang du titre varient a chaque semis, jamais le prefixe). */
+const aufgabeGesternZeile = (page) => page.evaluate((praefix) => {
+  const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+  const alle = [...document.querySelectorAll(".taa-zeile")];
+  const treffer = alle.filter((x) => n((x.querySelector(".taa-t") || {}).innerText).startsWith(praefix));
+  if (!treffer.length) return { da: false };
+  if (treffer.length > 1) {
+    return { da: false, mehrdeutig: true, treffer: treffer.length,
+      titel_auf_dem_schirm: treffer.map((x) => n((x.querySelector(".taa-t") || {}).innerText)) };
+  }
+  const z = treffer[0];
+  const chip = z.querySelector(".drow .dchip .wchip");
+  return {
+    da: true,
+    titel: n((z.querySelector(".taa-t") || {}).innerText),
+    status_text: chip ? n(chip.innerText) : null,
+    status_klasse: chip ? String(chip.className) : null,
+    meta: n((z.querySelector(".drow-sub") || {}).innerText).slice(0, 200),
+  };
+}, AUFGABE_ESKAL_PRAEFIX);
+
+/** LE SEMIS : relit une ligne deja posee (rien d ecrit), sinon en fabrique
+ *  une neuve par le formulaire de l ancre « zuweisen ». */
+async function aufgabeGesternSaeen(page, o) {
+  const nav = await zurAnsichtGemalt(page, o, "KOORDINATION", "Alle Aufgaben", "todosall");
+  if (!nav.ok) return { statut: "BLOCKED", lu: { nav }, grund: `ecran « Alle Aufgaben » (todosall) non atteint : ${nav.grund}` };
+  const tag = await heuteIso(page);
+  const vorher = await aufgabeGesternZeile(page);
+  if (vorher.mehrdeutig) {
+    return { statut: "FAIL", lu: { tag, zeile: vorher },
+      grund: `${vorher.treffer} lignes portent le prefixe « ${AUFGABE_ESKAL_PRAEFIX} » : une cible ambigue, ni relue ni reposee` };
+  }
+  if (vorher.da) {
+    return { statut: "PASS", lu: { tag, zeile: vorher,
+      wie: "une ligne « BE-TL eskal … » est deja posee : relue, rien d ecrit" } };
+  }
+  const a = await aufgabeAnlegen(page, o, { marke: "eskal", tag,
+    beschreibung: "VT2609 · bloc BE — semoir aufgabe-gestern (decision n°30 du pupitre) : Aufgabe posee sous une horloge anterieure pour que teamleiter-eskalation-aufgabe-fallige la trouve agee de plus de 24 h.",
+    frist: null });
+  if (!a.ok) return { statut: "BLOCKED", lu: { tag, ...a }, grund: `precondition impossible : ${a.grund}` };
+  const nachher = await aufgabeGesternZeile(page);
+  if (!nachher.da) {
+    return { statut: "FAIL", lu: { tag, anlegen: a, nachher },
+      grund: `« ${a.titel} » a ete cree mais ne se relit pas par son prefixe « ${AUFGABE_ESKAL_PRAEFIX} »` };
+  }
+  return { statut: "PASS", lu: { tag, titel: a.titel, zeile: nachher,
+    wie: "aucune ligne « BE-TL eskal … » trouvee : une Aufgabe assignee, sans Organisation, est posee sous l horloge de ce semoir" } };
+}
+
+/** LE RETRAIT : le 🗑 du poseur sur SA ligne (motif marque, comme
+ *  teamleiter-aufgabe-loeschen), et son absence relue par prefixe. */
+async function aufgabeGesternAbbauen(page, o) {
+  const nav = await zurAnsichtGemalt(page, o, "KOORDINATION", "Alle Aufgaben", "todosall");
+  if (!nav.ok) return { statut: "BLOCKED", lu: { nav }, grund: `ecran « Alle Aufgaben » (todosall) non atteint : ${nav.grund}` };
+  const zeile = await aufgabeGesternZeile(page);
+  if (!zeile.da) {
+    if (zeile.mehrdeutig) {
+      return { statut: "BLOCKED", lu: { zeile },
+        grund: `${zeile.treffer} lignes portent le prefixe « ${AUFGABE_ESKAL_PRAEFIX} » : le retrait ne vise jamais une cible ambigue` };
+    }
+    return { statut: "BLOCKED", lu: { zeile },
+      grund: `aucune ligne « ${AUFGABE_ESKAL_PRAEFIX}… » sur « Alle Aufgaben » : rien a retirer (deja retiree, ou jamais semee)` };
+  }
+  const titel = zeile.titel;
+  const tag = await heuteIso(page);
+  const frei = await boxFreiMachen(page);
+  if (frei.war_offen && !frei.geschlossen) return { statut: "BLOCKED", lu: { box: frei, zeile }, grund: frei.grund };
+  const k = await zeileKlick(page, titel, IC.korb);
+  if (!k.ok) {
+    return { statut: "BLOCKED", lu: { box: frei, titel, zeile, klick: k },
+      grund: `le bouton « 🗑 » n est pas offert sur la ligne « ${titel} » : ${k.grund}` };
+  }
+  const box = await frageBestaetigen(page, { erwarteterTitel: titel,
+    grund: spur("aufgabe-gestern-abbau", tag, titel) });
+  if (!box.valide || box.boite_reste) {
+    return { statut: "FAIL", lu: { box: frei, titel, zeile, klick: k, boite: box },
+      grund: `la question de danger s est ouverte et n a pas pu etre confirmee : ${box.grund}` };
+  }
+  const weg = await abwarten(page, (praefix) => {
+    const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+    const zahl = [...document.querySelectorAll(".taa-zeile .taa-t")].filter((x) => n(x.innerText).startsWith(praefix)).length;
+    return zahl === 0 ? { zeilen_avec_ce_prefixe: 0 } : null;
+  }, AUFGABE_ESKAL_PRAEFIX, 25);
+  await schreibungenAbwarten(page, 45);
+  if (!weg) {
+    return { statut: "FAIL", lu: { box, titel, zeile },
+      grund: `la boite a ete confirmee et une ligne « ${AUFGABE_ESKAL_PRAEFIX}… » se relit encore 25 s apres` };
+  }
+  return { statut: "PASS", lu: { titel, tag, boite: box, retire: true } };
+}
+
 export const GESTE = {
   // ============================================================
   //  S53 · Koordinations-Cockpit — l ecran d atterrissage du profil.
@@ -2057,5 +2188,25 @@ export const GESTE = {
       return { statut: "FAIL", lu, grund: `le Ziel a ete pose sur l Abteilung Teamleitung et sa ligne ne porte aucun jeton d Abteilung — pastilles lues : ${JSON.stringify(gelesen.chips)}` };
     }
     return { statut: "PASS", lu };
+  },
+};
+
+// ============================================================
+//  LE SEMOIR DU LOT (24.09.2026, DECISION N°30 DU PUPITRE) — table SAAT,
+//  jamais comptee dans les 469. « aufgabe-gestern » se joue sous une horloge
+//  ANTERIEURE (BE-SEMOIRE.json porte « uhr », relayee par be-treiben a
+//  `be-lauf --uhr`) pour que teamleiter-eskalation-aufgabe-fallige
+//  (teamleiter-2.mjs) trouve, a l horloge normale du tour, une Aufgabe agee
+//  de plus de 24 h ; « aufgabe-gestern-abbau » la retire (🗑 + motif) quand
+//  cette ancre est PASS au registre.
+// ============================================================
+export const SAAT = {
+  "aufgabe-gestern": async (page, o) => {
+    try { return await aufgabeGesternSaeen(page, o); }
+    catch (e) { return { statut: "FAIL", lu: null, grund: String((e && e.message) || e).slice(0, 220) }; }
+  },
+  "aufgabe-gestern-abbau": async (page, o) => {
+    try { return await aufgabeGesternAbbauen(page, o); }
+    catch (e) { return { statut: "FAIL", lu: null, grund: String((e && e.message) || e).slice(0, 220) }; }
   },
 };

@@ -309,12 +309,26 @@ const SEMOIRE = (() => {
 })();
 const saatBilan = [];
 
-/** Joue UN semoir SAAT (be-lauf --saat) ; son echec ne coupe rien. */
+/** Joue UN semoir SAAT (be-lauf --saat) ; son echec ne coupe rien.
+ *
+ *  24.09.2026 — DECISION N°30 DU PUPITRE (ENTSCHEIDUNG_30, be/teamleiter-2.mjs) :
+ *  un champ optionnel « uhr » sur l entree SAAT (BE-SEMOIRE.json) voyage
+ *  jusqu a be-lauf --uhr. Sans lui, be-lauf pose l horloge de la page a
+ *  `${TAG}T10:00:00+02:00` a CHAQUE lancement — la meme, pour la pose et
+ *  pour la lecture — et aucune Aufgabe posee par un semoir ne peut jamais
+ *  franchir un delai mesure en heures depuis sa naissance (`createdAt`,
+ *  koordination/logic.js `eskalationsFaelligeAufgaben`). « uhr » permet de
+ *  semer sous une horloge ANTERIEURE a celle du tour normal ; le consommateur,
+ *  joue plus tard sous l horloge normale (sans « uhr »), trouve alors l objet
+ *  aussi vieux que l ecart entre les deux. Absent, be-lauf retombe sur son
+ *  defaut habituel : rien ne change pour les semoirs qui ne le portent pas. */
 function saatSpielen(s, warum) {
   const aus = join(REPO, "docs", "AUTOPILOT", "local", `saat-${s.nom}.json`);   // docs/AUTOPILOT/local/ est ignore par git
   try { unlinkSync(aus); } catch { /* absent */ }
-  console.log(`\n── Semoir · ${s.profil}:${s.nom} sous ${SPIELER_VON_PROFIL[s.profil] || s.profil} (hors des 469 : registre SAAT-BE-${s.profil}.jsonl) · ${warum} ──`);
-  const r = lauf([join(REPO, "scripts", "v10", "kampagne", "be-lauf.mjs"), "--profil", s.profil, "--saat", s.nom, "--ausgabe", aus], 20 * 60);
+  console.log(`\n── Semoir · ${s.profil}:${s.nom} sous ${SPIELER_VON_PROFIL[s.profil] || s.profil} (hors des 469 : registre SAAT-BE-${s.profil}.jsonl) · ${warum}${s.uhr ? ` · horloge ${s.uhr}` : ""} ──`);
+  const args = [join(REPO, "scripts", "v10", "kampagne", "be-lauf.mjs"), "--profil", s.profil, "--saat", s.nom, "--ausgabe", aus];
+  if (s.uhr) args.push("--uhr", s.uhr);
+  const r = lauf(args, 20 * 60);
   process.stdout.write(String(r.stdout || "").split("\n").map((l) => "   " + l).join("\n") + "\n");
   if (r.stderr && r.stderr.trim()) console.log("   [stderr] " + String(r.stderr).slice(0, 400).replace(/\n/g, "\n   "));
   let z = null;

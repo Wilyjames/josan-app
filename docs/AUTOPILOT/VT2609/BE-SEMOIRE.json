@@ -497,6 +497,22 @@
    ]
   },
   {
+   "profil": "teamleiter",
+   "nom": "aufgabe-gestern",
+   "uhr": "2026-10-06T08:00:00+02:00",
+   "fuer": [
+    "teamleiter"
+   ],
+   "warum": "teamleiter-eskalation-aufgabe-fallige exige une Aufgabe posee par CE profil, assignee, sans Organisation, vieille de plus de 24 h ; be-lauf fixe l horloge de la page a 2026-10-07 10:00 a chaque lancement, pose et lecture confondues. Le semoir pose la tache « BE-TL eskal … » sous l horloge du 06.10 08:00 (26 h avant) ; koordination/logic.js eskalationsFaelligeAufgaben compare createdAt et now, tous deux lus dans la page. Idempotent : une ligne « BE-TL eskal » existante se relit par prefixe.",
+   "verbraucher": [
+    "teamleiter:teamleiter-eskalation-aufgabe-fallige"
+   ],
+   "beweis": [
+    "scripts/v10/schirm/proben/be/teamleiter-1.mjs:728 (aufgabeAnlegen, deja utilisee par neuf ancres du lot)",
+    "scripts/v10/schirm/proben/be/teamleiter-2.mjs:1643 (teamleiter-eskalation-aufgabe-fallige)"
+   ]
+  },
+  {
    "profil": "mitarbeiter",
    "nom": "kraftstoff-saat",
    "fuer": [
@@ -576,6 +592,16 @@
    "beweis": [
     "scripts/v10/schirm/proben/be/teamleiter-2.mjs:2076 (« ziel-el-abbau »)",
     "scripts/v10/schirm/proben/be/einsatzleiter-5.mjs:1388-1391 (« supprime par son poseur … joue quand cette ancre est PASS »)"
+   ]
+  },
+  {
+   "profil": "teamleiter",
+   "nom": "aufgabe-gestern-abbau",
+   "wann": "ende",
+   "abbauVon": "teamleiter:aufgabe-gestern",
+   "warum": "Retire la tache « BE-TL eskal » par le 🗑 de son poseur (boite de danger, motif obligatoire, disparition relue), meme mecanique que teamleiter-aufgabe-loeschen, en fin de tour complet quand le consommateur est PASS.",
+   "beweis": [
+    "scripts/v10/schirm/proben/be/teamleiter-1.mjs:728 (aufgabeAnlegen et la suppression de teamleiter-aufgabe-loeschen)"
    ]
   },
   {
