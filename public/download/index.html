@@ -207,10 +207,9 @@ b,strong{color:var(--ink); font-weight:700}
 .telefon::after{content:""; position:absolute; left:-3px; top:18%; width:3px; height:6%; border-radius:3px 0 0 3px; background:linear-gradient(270deg,#2A303A,#8A93A1); box-shadow:0 38px 0 #555D69}
 .schirm{position:relative; aspect-ratio:390/844; border-radius:14.6% / 6.8%; overflow:hidden; background:#000}
 .schirm img{display:block; width:100%; height:100%; object-fit:cover}
-/* Dans le téléphone : l'écran « Profil wählen », capturé dans l'app réelle en
-   largeur téléphone (390 × 844, 14 profils, aucune donnée de salarié).
-   Wilfrid, 24.09 : « mets un screenshot à l'intérieur, là où on choisit les
-   profils ». */
+/* Dans le téléphone : l'écran de connexion de l'app, capturé en largeur
+   téléphone (390 × 844) sur son image d'attente, droite. Wilfrid, 24.09, après
+   avoir vu l'écran « Profil wählen » : « remets l'écran du login, c'est mieux ». */
 .insel{position:absolute; top:1.9%; left:50%; width:31%; height:3.6%; transform:translateX(-50%); border-radius:99px; background:#000; box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
 .glanz{position:absolute; inset:0; pointer-events:none; background:linear-gradient(118deg,rgba(255,255,255,.18) 0%,rgba(255,255,255,.05) 28%,transparent 42%)}
 .toast-deko{
@@ -678,7 +677,7 @@ h2 em{font-style:italic; font-weight:500; padding-right:.08em; background:var(--
         </div>
         <div class="telefon">
           <div class="schirm">
-            <img src="/download/app-profilwahl.jpg" alt="" width="780" height="1688" decoding="async">
+            <img src="/download/app-anmeldung-mobil.jpg" alt="" width="390" height="844" decoding="async">
             <span class="insel"></span>
             <span class="glanz"></span>
           </div>
@@ -715,7 +714,7 @@ h2 em{font-style:italic; font-weight:500; padding-right:.08em; background:var(--
         <article class="karte auf" id="k-ios">
           <span class="chip" hidden data-t="dein_geraet">Dein Gerät</span>
           <div class="buehne" aria-hidden="true"><span class="auto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 4v5h-5"/></svg><span data-t="auto_kurz">Auto-Update</span></span>
-            <div class="g-phone"><div class="g-glas"><img src="/download/app-profilwahl.jpg" alt="" width="780" height="1688" loading="lazy" decoding="async"><span class="g-insel"></span></div></div>
+            <div class="g-phone"><div class="g-glas"><img src="/download/app-anmeldung-mobil.jpg" alt="" width="390" height="844" loading="lazy" decoding="async"><span class="g-insel"></span></div></div>
           </div>
           <div class="k-koerper">
             <h3 data-t="ios_titel">iPhone und iPad</h3>
@@ -730,7 +729,7 @@ h2 em{font-style:italic; font-weight:500; padding-right:.08em; background:var(--
         <article class="karte auf" id="k-android">
           <span class="chip" hidden data-t="dein_geraet">Dein Gerät</span>
           <div class="buehne" aria-hidden="true"><span class="auto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 4v5h-5"/></svg><span data-t="auto_kurz">Auto-Update</span></span>
-            <div class="g-phone g-android"><div class="g-glas"><img src="/download/app-profilwahl.jpg" alt="" width="780" height="1688" loading="lazy" decoding="async"><span class="g-kamera"></span></div></div>
+            <div class="g-phone g-android"><div class="g-glas"><img src="/download/app-anmeldung-mobil.jpg" alt="" width="390" height="844" loading="lazy" decoding="async"><span class="g-kamera"></span></div></div>
           </div>
           <div class="k-koerper">
             <h3>Android</h3>
