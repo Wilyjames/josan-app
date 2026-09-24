@@ -79,6 +79,17 @@ describe("le miroir local", () => {
     expect(lokal.has("spiegel:" + EVENTLOG_ARCHIV_KEY), "la copie de 2,6 Mo est partie").toBe(false);
   });
 
+  it("la vieille copie part dès le chargement, sans attendre une lecture de l'archive", async () => {
+    // Mesuré au staging après la bascule du 24.09 : qui n'ouvre jamais
+    // l'archive ne la relisait jamais, et gardait ses 2 589 k.
+    lokal.set("spiegel:" + EVENTLOG_ARCHIV_KEY, JSON.stringify(eintraege(3)));
+    lokal.set("spiegel:" + EVENTLOG_KEY, JSON.stringify(eintraege(2)));
+    vi.resetModules();
+    await import("../storage.js");
+    expect(lokal.has("spiegel:" + EVENTLOG_ARCHIV_KEY)).toBe(false);
+    expect(lokal.has("spiegel:" + EVENTLOG_KEY), "témoin : le reste du miroir ne bouge pas").toBe(true);
+  });
+
   it("témoin positif : le journal vivant, lui, reste recopié pour le hors ligne", async () => {
     serveur(EVENTLOG_KEY, eintraege(2));
     await sGet(EVENTLOG_KEY, []);
