@@ -48,6 +48,7 @@ import { fileURLToPath } from "node:url";
 import { homedir } from "node:os";
 import puppeteer from "puppeteer-core";
 import { nimmWennFrei, gib } from "../moteur/schleuse.mjs";
+import { chromePfad, chromeSandkastenArgs } from "../gemeinsam.mjs";
 // n436 : les FAITS du sol (prendre un port par un bind, savoir si
 // quelqu'un repond, savoir si NOTRE serveur vit encore) sont mesures et
 // tenus par un banc dans le module de la Porte. On les importe ; on ne
@@ -135,11 +136,15 @@ let BASE = URL_DONNEE || SOL_HABITUEL;
 const AVEC_SERVEUR = drapeau("--serveur");
 const APPROUVER = drapeau("--referenz");
 
-const CHROME = [
-  "C:/Program Files/Google/Chrome/Application/chrome.exe",
-  "C:/Program Files (x86)/Google/Chrome/Application/chrome.exe",
-  "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
-].find((p) => existsSync(p));
+// 24.09.2026 — UNE SEULE AUTORITE POUR LE NAVIGATEUR. Cette liste etait la
+// COPIE de celle de `gemeinsam.mjs`, et elle est restee en arriere le jour ou
+// l originale a appris Linux et macOS : l Oeil refusait de prendre son sol
+// (« aucun navigateur trouve », code 2) sur une machine ou schirm, lui,
+// mesurait. Deux listes pour un seul fait, c est une liste de trop. Le motif
+// d echec et le code de sortie ne bougent pas : c est un contrat, deux bancs
+// le lisent.
+let CHROME = null;
+try { CHROME = chromePfad(); } catch { CHROME = null; }
 if (!CHROME) { console.error("OEIL: aucun navigateur trouve (Chrome/Edge)."); process.exit(2); }
 
 const MAISON = join(homedir(), "JosanV10");
@@ -549,7 +554,7 @@ async function jouer() {
   }
   navigateur = await puppeteer.launch({
     executablePath: CHROME, headless: "new",
-    args: ["--no-first-run", "--disable-extensions", "--hide-scrollbars",
+    args: [...chromeSandkastenArgs(), "--no-first-run", "--disable-extensions", "--hide-scrollbars",
       "--disable-gpu", "--force-color-profile=srgb", "--force-device-scale-factor=1",
       "--disable-lcd-text", "--font-render-hinting=none",
       // 29.08 — un couloir est JETABLE : il ne doit rien telecharger ni
