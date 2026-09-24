@@ -407,11 +407,44 @@ export async function baustelleSidecarsLoeschen(plan, { wer = "Disposition", gru
   //  l'homme a demandee — elle rend seulement la cascade aussi peu
   //  rattrapable qu'avant, et l'audit le NOMME (`journalGefuehrt:false`).
   // ------------------------------------------------------------
-  const kaskade = kaskadeId(KASKADE_ART_BAUSTELLE, planNamen(plan));
+  // ------------------------------------------------------------
+  //  24.09.2026 — UNE INTENTION SANS CIBLE NE SE REPREND JAMAIS.
+  //
+  //  MESURÉ EN PRODUCTION ce jour-là : l'entrée `baustelle_geloescht:alles`,
+  //  cinq branches sur six, la branche des tables tombée le 17.09 sur l'ancien
+  //  « rpc(...).catch is not a function », et plus jamais rejouée depuis.
+  //  Pas par malchance : par construction.
+  //
+  //  LE MÉCANISME. Les cibles se lisaient dans `plan.baustellen` et
+  //  `plan.baustelle` SEULEMENT. Un plan qui ne porte que des `refs` — la
+  //  garde trois lignes plus haut le laisse passer exprès, `refs` suffit à
+  //  faire une suppression — ouvrait donc une intention à cibles VIDES. Deux
+  //  conséquences, et la seconde est la pire. `kaskadeId` retombe alors sur
+  //  son suffixe de repli « alles », donc toutes les suppressions sans nom
+  //  partagent UN SEUL identifiant et se confondent. Et surtout
+  //  `baustelleKaskadenWiederaufnehmen` commence par « si aucun nom, on
+  //  saute » : l'entrée reste ouverte À CHAQUE démarrage, sans jamais être
+  //  reprise ni fermée. Une promesse de retour qui ne peut pas être tenue.
+  //
+  //  LE REMÈDE EXISTAIT DÉJÀ TROIS CENTS LIGNES PLUS BAS : l'audit lit les
+  //  titres dans `plan.refs[].titel`. On lit la MÊME liste, en REPLI
+  //  seulement — quand des noms existent, rien ne change, ni les cibles ni
+  //  l'identifiant, et aucune intention en vol ne se dédouble.
+  // ------------------------------------------------------------
+  const zielNamen = [...new Set([...(plan.baustellen || []), plan.baustelle]
+    .map(clean).filter(Boolean))];
+  // Le nom porte « Absicht » : `refTitel` tout court existe DÉJÀ plus bas dans
+  //  cette même fonction, pour l'audit, et deux `const` du même nom dans une
+  //  seule portée ne compilent pas. Le compilateur l'a dit tout de suite.
+  const absichtRefTitel = [...new Set((plan.refs || [])
+    .map((r) => clean(r && r.titel)).filter(Boolean))];
+  const ziele = zielNamen.length ? zielNamen : absichtRefTitel;
+  const idNamen = planNamen(plan);
+  const kaskade = kaskadeId(KASKADE_ART_BAUSTELLE, idNamen.length ? idNamen : absichtRefTitel);
   let journalGefuehrt = true;
   try {
     await absichtSchreiben({ id: kaskade, art: KASKADE_ART_BAUSTELLE, wer, drole, grund,
-      ziele: [...new Set([...(plan.baustellen || []), plan.baustelle].map(clean).filter(Boolean))],
+      ziele,
       zweige: KASKADE_ZWEIGE });
   } catch (e) { journalGefuehrt = false; console.warn("[cascade] Kaskade-Journal", e); }
   // Les deux marques sont best-effort par DESIGN : une marque perdue laisse
