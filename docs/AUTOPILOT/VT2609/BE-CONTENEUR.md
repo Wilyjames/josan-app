@@ -1,6 +1,8 @@
 # Jouer le bloc BE depuis un conteneur Linux
 
-État du 24.09.2026, écrit sur la tête `399b852`. Ce document dit **ce qu'il faut poser
+État du 24.09.2026, écrit sur la tête `399b852`, complété le 25.09.2026 par ce qu'une
+première tentative de lauf dans un conteneur a mesuré (l'autorité TLS du poste, et les
+deux variables arrivées en gabarit). Ce document dit **ce qu'il faut poser
 une fois** et **dans quel ordre jouer** quand la campagne ne tourne pas sur le poste
 Windows de Wilfrid mais dans un conteneur de session (Claude Code sur le web). Il ne
 remplace ni `REZEPTE.md` (les règles des recettes), ni `BE-SCHLUSS.md` (la séquence
@@ -43,6 +45,44 @@ faut ouvrir une session neuve.
 Le conteneur doit aussi pouvoir joindre `josan-app-staging.josan-cockpit.workers.dev`,
 `josan-cockpit.de` et `*.supabase.co` : c'est le réglage d'accès réseau de
 l'environnement, et un refus s'y lit en 403 au proxy, jamais comme un défaut de l'app.
+
+### Une variable posée n'est pas une variable vraie (25.09.2026)
+
+Mesuré dans un conteneur : les deux secrets étaient arrivés dans les réglages sous leur
+forme de **gabarit**, `<…>` — le texte de la colonne « ce que c'est » recopié, pas la
+valeur. Rien ne le dit au démarrage ; chacun se lit à l'endroit où il sert, et ce qu'on
+lit alors accuse l'application ou la recette :
+
+| Ce que l'écran ou l'outil rend | Ce qui manque vraiment |
+|---|---|
+| l'app dit « Falsche E-Mail oder Passwort », `POST /auth/v1/token?grant_type=password` répond 400, et la pose des profils échoue en « formulaire toujours là après 45 s » | `JOSAN_V10_KAMPAGNE_PASSWORT` n'est pas le mot de passe des 29 comptes |
+| la porte SQL rend `staging 401: {"message":"JWT could not be decoded"}` | `SUPABASE_ACCESS_TOKEN` n'est pas un jeton `sbp_` |
+
+Un gabarit se reconnaît sans jamais dire la valeur — `<` au début, `>` à la fin, et le
+jeton de Supabase commence par `sbp_`. Trente secondes de lecture avant le premier geste
+valent une heure de rouges qui ne parlent pas de l'application.
+
+### Le navigateur doit connaître l'autorité du proxy de session
+
+Un conteneur Claude Code fait sortir tout le HTTPS par un proxy qui **re-termine TLS** :
+le certificat que la page reçoit est signé par l'autorité du poste
+(`/root/.ccr/agent-proxy-ca.crt`), pas par celle du site. `curl` et Node la connaissent
+déjà (magasin système, `NODE_EXTRA_CA_CERTS`) ; **Chrome, non** — il lit le magasin NSS
+de l'utilisateur, vide dans un conteneur neuf. Mesure du 25.09 : chaque compte tombait
+en `net::ERR_CERT_AUTHORITY_INVALID` en 0,0 s, avant le premier geste, et le lauf entier
+aurait rendu BLOCKED pour une raison qui n'est pas celle de l'app. À poser une fois par
+conteneur, avant la pose des profils :
+
+```bash
+apt-get install -y libnss3-tools
+certutil -A -n "ccr-agent-proxy" -t "C,," -d sql:$HOME/.pki/nssdb -i /root/.ccr/agent-proxy-ca.crt
+```
+
+Le magasin est celui de l'UTILISATEUR (`~/.pki/nssdb`), pas celui d'un profil : les 29
+dossiers de `~/JosanV10/` le lisent tous, et `vt2609-profile.mjs` n'a rien à changer. On
+ne désarme jamais la vérification : `--ignore-certificate-errors` ferait accepter
+n'importe quelle autorité, et un lauf doit mesurer l'application, pas un tunnel dont
+personne ne répond.
 
 ## L'ordre
 
@@ -115,3 +155,12 @@ dépôt disait 405/469 quand l'écran en ligne en disait encore 402.
 
 C'est donc l'étape 2 qui décide du reste : un tour joué sur un build en retard refait
 rougir ce qui est déjà réparé.
+
+**25.09.2026 — l'étape 2 est faite.** Le staging sert `index-CEsr82_1.js`, et ce paquet
+porte bien les deux correctifs de 21 h 46 : le morceau servi
+`assets/FuhrparkBereich-r00o9kJA.js` contient `data-anfrage-id`, né avec eux (`2f00ac0`).
+Le build attendu a donc été accepté dessus (`be-treiben.mjs --build-festlegen`,
+`BE-BUILD.txt` : `index-CUeptk42.js` → `index-CEsr82_1.js`) : les six rouges fuhrpark et
+material ne se mesurent plus contre l'ancien paquet. Comparer les empreintes d'un build
+local à celui du staging ne prouve rien — le build inline les `VITE_*` du poste, et un
+poste sans `.env` rend un autre nom pour la même source ; c'est le contenu servi qu'on lit.
