@@ -201,6 +201,11 @@
 // ============================================================
 import { maName, warten, zahl, schreibungenAbwarten } from "../_vt2609-kampagne.mjs";
 import { naviZu } from "../_a9-navi.mjs";
+// 24.09.2026 — LA SEQUENCE FINALE (JOSAN_V10_SCHLUSSSEQUENZ=spielen) : la
+// phase vient de verwaltung-1/-2, la garde d hote des lots master. Voir le
+// bloc « SEQUENCE FINALE » de `chefin-kosten-zuordnung`.
+import { SCHLUSS_PHASE } from "./_verwaltung-gemeinsam.mjs";
+import { stagingWache } from "./_master-gemeinsam.mjs";
 
 // ------------------------------------------------------------
 //  LES OUTILS DE CE LOT (locaux exprès : un lot ne modifie aucun fichier
@@ -893,6 +898,20 @@ export const GESTE = {
   "chefin-kosten-zuordnung": async (page, o) => {
     await zurDisposition(page);
 
+    // 24.09.2026 — LA SEQUENCE FINALE (JOSAN_V10_SCHLUSSSEQUENZ=spielen).
+    // Dans la fenetre photo A → restauration de A, les deux refus de ce geste
+    // tombent : `state:statistik` (kostenmodell ET zuordnungen) est dans
+    // STATE_KEYS, donc la restauration rend la Rentabilität de la campagne.
+    // A se joue alors sur une categorie REELLE (qui porte des positions), et
+    // B tranche un Vorschlag du monde (voir `kostenVorschlagImFenster`, en fin
+    // de fichier). La garde d hote passe AVANT tout clic.
+    const fensterWache = SCHLUSS_PHASE === "spielen" ? stagingWache(page) : null;
+    if (fensterWache && !fensterWache.ok) {
+      return { statut: "BLOCKED", lu: { schluss: { phase: SCHLUSS_PHASE, wache: fensterWache } },
+        grund: `chefin-kosten-zuordnung · SEQUENCE FINALE REFUSEE, RIEN N A ETE TOUCHE : ${fensterWache.grund}` };
+    }
+    const imFenster = !!(fensterWache && fensterWache.ok);
+
     // La periode AVANT tout : un montant lu sur « Tag » ou « Woche » ne dit
     // rien de ce que le reglage va deplacer, qui porte sur tous les temps.
     const per = await periodeAufJahr(page, o);
@@ -981,7 +1000,23 @@ export const GESTE = {
     // une ligne que la recette ne sait pas nommer — et ni le rapport ni la
     // remise en etat ne pourraient la designer ensuite.
     const ohneLabel = inventar0.filter((z) => !z.kategorie).length;
-    const zeile = offenZumStellen.find((z) => z.kategorie && z.standard && z.leer && zahl(z.betrag) === 0 && !z.eigene_regel) || null;
+    const zeileLeer = offenZumStellen.find((z) => z.kategorie && z.standard && z.leer && zahl(z.betrag) === 0 && !z.eigene_regel) || null;
+    // SEQUENCE FINALE : sans categorie vide, une categorie REELLE — au
+    // standard, sans regle propre, avec une Wirkung sans cible a offrir — et,
+    // parmi elles, celle qui porte le PLUS PETIT montant sur l annee : la
+    // Rentabilität de la campagne bouge (c est ce que la fenetre permet), le
+    // moins possible pendant les minutes de la mesure.
+    const zeileFenster = !zeileLeer && imFenster
+      ? offenZumStellen
+        .filter((z) => z.kategorie && z.standard && !z.eigene_regel
+          && z.optionen.some((w) => w !== z.wirkung && !["direkt", "aufteilen"].includes(w)))
+        .sort((a, b) => (a.leer === b.leer ? 0 : a.leer ? 1 : -1) || ((zahl(a.betrag) || 0) - (zahl(b.betrag) || 0)))[0] || null
+      : null;
+    const zeile = zeileLeer || zeileFenster;
+    if (zeileFenster) {
+      lu.kostenmodell.schluss = { phase: SCHLUSS_PHASE, kategorie_real: zeileFenster.kategorie, positionen: zeileFenster.positionen, betrag: zeileFenster.betrag,
+        warum: "aucune categorie n est a la fois au standard ET vide sur l annee : dans la fenetre, une categorie qui porte des positions est reglee puis rendue au standard ; ses positions rebasculent le temps de la mesure, et la restauration de la photo A rend state:statistik tel quel" };
+    }
     if (!zeile) {
       lu.kostenmodell.kandidaten = offenZumStellen.map((z) => ({ kategorie: z.kategorie, wirkung: z.wirkung, standard: z.standard, leer: z.leer, betrag: z.betrag, eigene_regel: z.eigene_regel }));
       lu.kostenmodell.zeilen_ohne_label = ohneLabel;
@@ -1274,6 +1309,11 @@ export const GESTE = {
       entscheidung: "non jouee — voir le motif du BLOCKED",
       proben: z0.offen.slice(0, 3).concat(z0.erledigt.slice(0, 3)),
     };
+    // SEQUENCE FINALE : B se joue — un Vorschlag du monde est tranche
+    // (« Vorschlag annehmen »), et le PASS tombe sur sa carte relue VERTE
+    // dans ✅. Aucun retrait : « Zurücksetzen » detruirait `ts` et
+    // `herkunftFelder`, la restauration, elle, rend `state:statistik` entier.
+    if (imFenster) return kostenVorschlagImFenster(page, lu, z0);
     return { statut: "BLOCKED", lu,
       grund: `aucune position fabriquee par la recette : trancher un Vorschlag trouve dans le monde changerait la Rentabilität d une Baustelle de la campagne. Les deux chemins passent par la meme porte, « zuordnungSetzen » (grep « async zuordnungSetzen » dans src/modules/statistik/repository.js) : « Vorschlag annehmen » y ecrit zuordnungen[kostenId] = {status:"bestaetigt", ts, …herkunftFelder} puis appelle la RPC « kosten_zuordnung_bestaetigen », sans retour ; et « Zurücksetzen » y prend la branche status === "vorschlag", qui fait delete zuordnungen[kostenId] — elle DETRUIT le ts et les herkunftFelder que le Wortlaut 24.07 impose sur toute Zuordnung, et un second clic les recreerait au nom de la sonde. L ecran est relu et rendu dans « lu » : ${z0.offen.length} Vorschlag(s) ouvert(s) dont ${grau.length} decidable(s), ${z0.erledigt.length} decision(s) deja prise(s). Le reglage du Kostenmodell, lui, a ete joue et rendu. Pour jouer la decision il faut une Kostenposition creee par la recette sous une marque qui n appartient qu a elle` };
   },
@@ -1472,3 +1512,109 @@ export const GESTE = {
     return { statut: "PASS", lu };
   },
 };
+
+// ============================================================
+//  24.09.2026 — LA SEQUENCE FINALE, PARTIE B DE chefin-kosten-zuordnung :
+//  TRANCHER UN VORSCHLAG DU MONDE (« Vorschlag annehmen »).
+//
+//  Hors fenetre, B rend BLOCKED : trancher une carte trouvee colle un montant
+//  sur la Baustelle d un chantier de la campagne, et « Zurücksetzen » n est
+//  pas un retour (`delete zuordnungen[kostenId]` detruit `ts` et les
+//  `herkunftFelder`). Dans la fenetre photo A → restauration de A, les deux
+//  objections tombent : `zuordnungSetzen` ecrit dans `state:statistik`
+//  (STATE_KEYS), rendu entier par la restauration. La RPC serveur
+//  `kosten_zuordnung_bestaetigen` n est appelee que sous `dualSchreiben()`
+//  (localStorage `v2:write_to` = « tables », coupe par defaut) : la recette le
+//  LIT dans la page et refuse de jouer s il est arme, parce que la table
+//  serveur, elle, ne serait pas rendue.
+//
+//  LA CARTE : une carte GRISE de 📥 (« Vorschlag offen ») dont le bouton
+//  `button.btn.ok` est ouvert, reconnue par sa SIGNATURE (titre, montant,
+//  categorie, date, source) — jamais par son rang. Une porte qui refuse (mois
+//  du cout clos : `monatsWache(kp.datum)`, septembre l est) fait passer a la
+//  carte suivante, trois au plus. LE FAIT : une carte de plus a cette
+//  signature dans ✅, pastille `gruen`, et une de moins dans 📥 — relues dans
+//  la MEME lecture, 240 s au plus. Aucun retrait.
+// ============================================================
+async function kostenVorschlagImFenster(page, lu, z0) {
+  lu.schluss = {
+    phase: SCHLUSS_PHASE,
+    schreibt: "state:statistik (zuordnungen[kostenId] = { status: « bestaetigt », ts, zugeordnetVon/Am }) — et avant, pour A : state:statistik.einstellungen.kostenmodell (pose puis efface) ; state:eventlog (kosten_zuordnung, kostenmodell_gesetzt/zurueckgesetzt) ; state:notifv2 si la porte sonne",
+    backup_keys: ["state:statistik", "state:eventlog", "state:notifv2"],
+    retrait: "aucun dans la recette : la restauration de la photo A (master-backup-restaurer) rend la Zuordnung et la Rentabilität d avant",
+    nicht_rueckgaengig: "rien du magasin ; seule une RPC serveur (mode tables) ne le serait pas — la recette refuse de jouer quand il est arme",
+  };
+  const tabellen = await page.evaluate(() => { try { return localStorage.getItem("v2:write_to"); } catch { return null; } }).catch(() => null);
+  if (tabellen === "tables") {
+    return { statut: "BLOCKED", lu,
+      grund: "SEQUENCE FINALE · ce profil Chrome ecrit AUSSI dans les tables serveur (localStorage v2:write_to = « tables ») : « Vorschlag annehmen » appellerait la RPC kosten_zuordnung_bestaetigen, que la restauration de la photo A ne rend pas. Rien n a ete tranche" };
+  }
+  const sig = (c) => [c.titel, c.betrag, c.kategorie, c.datum, c.quelle].map((x) => String(x || "").replace(/\s+/g, " ").trim()).join(" ¦ ");
+  const grau = (z0.offen || []).filter((c) => (c.chip_klassen || []).includes("grau")
+    && c.knoepfe.some((b) => (b.klassen || []).includes("ok") && !b.zu));
+  if (!grau.length) {
+    return { statut: "BLOCKED", lu,
+      grund: `SEQUENCE FINALE · le Kostenmodell a ete joue et rendu (A), mais la file 📥 ne porte aucun Vorschlag decidable (pastille grise et bouton « ok » ouvert) : ${(z0.offen || []).length} carte(s) ouverte(s). Precondition : un Vorschlag ouvert — l ordre du fragment place cette ancre AVANT statistiker-alle-annehmen, qui les ferme tous` };
+  }
+  const versuche = [];
+  const gesehen = new Set();
+  for (const ziel of grau) {
+    const s = sig(ziel);
+    if (gesehen.has(s)) continue;
+    gesehen.add(s);
+    if (versuche.length >= 3) break;
+    const vorherGruen = (z0.erledigt || []).filter((c) => sig(c) === s && (c.chip_klassen || []).includes("gruen")).length;
+    const vorherOffen = (z0.offen || []).filter((c) => sig(c) === s).length;
+    const alteToasts = new Set((await toastsLesen(page).catch(() => [])).map((t) => `${t.typ}|${t.text}`));
+    const clic = await page.evaluate((sg) => {
+      const n = (x) => String(x || "").replace(/\s+/g, " ").trim();
+      const sec = [...document.querySelectorAll("section.sec")].find((x) => n((x.querySelector(".sec-n") || {}).innerText) === "📥");
+      if (!sec) return { ok: false, grund: "la section 📥 n est plus rendue" };
+      const karte = [...sec.querySelectorAll(".kf-liste .kf-item")].find((k) => {
+        const z = [...k.querySelectorAll(".kf-item-z span")].map((x) => n(x.innerText));
+        const t = n((k.querySelector(".kf-item-t") || {}).innerText);
+        return [t, z[0] || "", z[1] || "", z[2] || "", z[3] || ""].join(" ¦ ") === sg;
+      });
+      const b = karte && karte.querySelector(".st-actions button.btn.ok");
+      if (!b || b.disabled) return { ok: false, grund: "la carte n offre plus « Vorschlag annehmen » (button.btn.ok)" };
+      b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
+      return { ok: true, label: n(b.innerText) };
+    }, s);
+    if (!clic.ok) { versuche.push({ karte: s, grund: clic.grund }); continue; }
+    // Une boite eventuelle (aujourd hui : aucune, `entscheide` ecrit au clic)
+    // recoit la marque du lot : on ne la contourne pas, on la remplit.
+    const boite = await abwarten(page, () => (document.querySelector(".frage-box") ? { da: true } : null), null, 3);
+    if (boite) {
+      const b = await frageBestaetigen(page, boxNotiz("chefin-kosten-zuordnung", `Schlusssequenz · Vorschlag annehmen · ${ziel.titel}`));
+      if (!b.valide) { versuche.push({ karte: s, grund: `la boite n a pas pu etre confirmee : ${b.grund}` }); continue; }
+    }
+    const fin = Date.now() + 240 * 1000;
+    let relu = null, refus = null;
+    for (;;) {
+      const z1 = await zuordnungLesen(page).catch(() => null);
+      if (z1) {
+        const gruen = (z1.erledigt || []).filter((c) => sig(c) === s && (c.chip_klassen || []).includes("gruen")).length;
+        const offen = (z1.offen || []).filter((c) => sig(c) === s).length;
+        if (gruen > vorherGruen && offen < vorherOffen) { relu = { gruen_vorher: vorherGruen, gruen_nachher: gruen, offen_vorher: vorherOffen, offen_nachher: offen, kopf: z1.kopf }; break; }
+      }
+      const t = (await toastsLesen(page).catch(() => [])).filter((x) => !alteToasts.has(`${x.typ}|${x.text}`));
+      refus = t.find((x) => x.typ === "err") || null;
+      if (refus || Date.now() > fin) break;
+      await warten(1000);
+    }
+    if (relu) {
+      lu.zuordnung.entscheidung = "jouee dans la fenetre — voir lu.zuordnung.gespielt";
+      lu.zuordnung.gespielt = { karte: { titel: ziel.titel, betrag: ziel.betrag, kategorie: ziel.kategorie, datum: ziel.datum, quelle: ziel.quelle, vorschlag: ziel.vorschlag },
+        knopf: clic.label, relu, versuche };
+      return { statut: "PASS", lu };
+    }
+    versuche.push({ karte: s, grund: refus ? `la porte refuse : « ${refus.text} »` : "la carte ne se relit pas verte dans ✅ en 240 s" });
+    // Un silence n est pas un refus : la decision a PEUT-ETRE ete ecrite, on
+    // ne tranche pas une seconde carte par-dessus un doute.
+    if (!refus) break;
+  }
+  lu.zuordnung.versuche = versuche;
+  const alleRefus = versuche.length && versuche.every((v) => /refuse/.test(v.grund));
+  return { statut: alleRefus ? "BLOCKED" : "FAIL", lu,
+    grund: `SEQUENCE FINALE · le Kostenmodell a ete joue et rendu (A), mais aucun Vorschlag ne se relit « bestätigt » : ${versuche.map((v) => `${v.karte} — ${v.grund}`).join(" · ")}` };
+}

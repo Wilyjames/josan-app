@@ -82,6 +82,11 @@ import { writeFileSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { DATENSATZ, hatBetrag, warten, schreibungenAbwarten } from "../_vt2609-kampagne.mjs";
+// 24.09.2026 — LA SEQUENCE FINALE (JOSAN_V10_SCHLUSSSEQUENZ=spielen) : la
+// phase de verwaltung-1/-2, la garde d hote des lots master. Voir
+// `mitarbeiter-vorschuss` (« UN VORSCHUSS NEUF »).
+import { SCHLUSS_PHASE } from "./_verwaltung-gemeinsam.mjs";
+import { stagingWache } from "./_master-gemeinsam.mjs";
 
 // ------------------------------------------------------------------
 //  LES OUTILS DE CE LOT. Ils vivent ici et nulle part ailleurs : aucun
@@ -1293,7 +1298,27 @@ export const GESTE = {
       };
     const karten = liste.karten;
     const vorher = vorherigeDepots(karten, "VORSCH");
-    if (vorher.length) {
+    // 24.09.2026 — LA SEQUENCE FINALE (JOSAN_V10_SCHLUSSSEQUENZ=spielen) : UN
+    // VORSCHUSS NEUF. Hors fenetre, un depot du lot deja la se RELIT (point 5) :
+    // au tour 5 c etait BE-VORSCH-MU55GHEV, deja « genehmigt », et
+    // chefin-vorschuss n avait donc jamais de carte decidable. La porte du jour
+    // (`offenerVorschussAmTag`, timeline.js) ne compte pas un Vorschuss decide :
+    // un nouveau depot est accepte. Dans la fenetre photo A → restauration de A,
+    // `state:sonstige_antraege` (STATE_KEYS) est rendu par la restauration : on
+    // depose donc un Vorschuss NEUF, sous une marque neuve, des qu AUCUN depot du
+    // lot n attend encore une decision (« orange » = beantragt ; « blau » =
+    // pruefung ou abgezogen, que la classe ne separe pas : on s abstient). Il
+    // ouvre la chaine d argent de la fenetre : chefin-vorschuss l accorde,
+    // lohn-abzuege-vorschuss le coupe au 15, lohn-abzuege-vorschuss-storno rend
+    // la coupe. Hors du staging : BLOCKED, rien n est depose.
+    const fensterNeu = SCHLUSS_PHASE === "spielen" && vorher.length > 0
+      && !vorher.some((x) => x.farbe === "orange" || x.farbe === "blau");
+    if (fensterNeu) {
+      const wache = stagingWache(page);
+      if (!wache.ok) return { statut: "BLOCKED", lu: { schluss: { phase: SCHLUSS_PHASE, wache }, vorher: vorher.map((x) => x.mark) },
+        grund: `mitarbeiter-vorschuss · SEQUENCE FINALE REFUSEE, RIEN N A ETE DEPOSE : ${wache.grund}` };
+    }
+    if (vorher.length && !fensterNeu) {
       const k = vorher.find((x) => hatBetrag(x.texte, BETRAG)) || vorher[0];
       return relesen(k, { hinweis: `relecture d un depot du tour precedent (${k.abgegebenAm || "date illisible dans la marque"}) ; rien n a ete redepose` });
     }
