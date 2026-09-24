@@ -441,7 +441,7 @@
     "mitarbeiter",
     "gf"
    ],
-   "warum": "Le MOYEU BE-EL2, contrat de noms du pupitre (24.09) : « BE-EL2 Probekasten <jour> » jeudi (m01 et m02 confirmes, A-Nummer BE-EL2-A1, m01 aussi le vendredi), « BE-EL2 Zielkasten <jour> » vendredi sans homme, « BE-EL2 Anforderungskasten <jour> » vendredi avec un homme qui n est pas m01 ; depuis la decision n°5 (24.09), le Probekasten porte aussi m01 SEUL le SAMEDI 10.10 (la Freigabe-Probe sans paie : un Urlaub de ce samedi ne decompte aucun jour et ouvre quand meme la Freigabe). Seme EN PREMIER apres le Vorspiel, avant tout lot qui lit ces noms ; rejoue, il relit et ne repose que ce qui manque.",
+   "warum": "Le MOYEU BE-EL2, contrat de noms du pupitre (24.09) : « BE-EL2 Probekasten <jour> » jeudi (m01 et m02 confirmes, A-Nummer BE-EL2-A1, Kunde « Fwd », m01 aussi le vendredi), « BE-EL2 Zielkasten <jour> » vendredi sans homme, « BE-EL2 Anforderungskasten <jour> » vendredi avec un homme qui n est pas m01 ; depuis la decision n°5 (24.09), le Probekasten porte aussi m01 SEUL le SAMEDI 10.10 (la Freigabe-Probe sans paie : un Urlaub de ce samedi ne decompte aucun jour et ouvre quand meme la Freigabe). Seme EN PREMIER apres le Vorspiel, avant tout lot qui lit ces noms ; rejoue, il relit et ne repose que ce qui manque. Le Kunde « Fwd » n est PAS un nom « BE- » et c est voulu : le champ Kunde d un jour est le seul ecrivain de stammdaten.kunden (kundeMerken, App.jsx:6142 → 4081) et aucun ecran ne retire jamais un Kunde ; un nom neuf serait sans retour. « Fwd » est de KUNDEN_STANDARD (src/lib/stammdaten.js:4), donc toujours au Kundenstamm : kundeMerken sort a sa premiere ligne, rien n est ecrit, et le groupe du Baustellen-Register s en va avec le Kasten a be-hub-abbau. C est la precondition de projektmanager:pm-baustellen-uebernehmen, et hubPruefen la relit.",
    "verbraucher": [
     "einsatzleiter:einsatzleiter-plan-material-auto",
     "einsatzleiter:einsatzleiter-plan-stellungnahme-banner",
@@ -497,7 +497,7 @@
     "scripts/v10/schirm/proben/be/statistiker-3.mjs:1581 et 1636 (finanzen-rechnung : les trois Kästen du moyeu)",
     "scripts/v10/schirm/proben/be/teamleiter-3.mjs:824 et 841 (ln-anfordern : « BE-EL2 Anforderungskasten »)",
     "scripts/v10/schirm/proben/be/kraftstoff-2.mjs:193-205 (la chaine S : la Schicht BE-EL2 du 09.10 de m01 ; S_BETRAG encore null)",
-    "scripts/v10/schirm/proben/be/projektmanager-1.mjs:131-138 (pm-baustellen-uebernehmen : le Kunde « BE-PM Kunde » du moyeu, decision n°19)",
+    "scripts/v10/schirm/proben/be/projektmanager-1.mjs:131-138 (pm-baustellen-uebernehmen : le Kunde du contrat, KUNDE_STABIL — « Fwd », de KUNDEN_STANDARD ; la decision n°19 du pupitre n a plus d objet, rien n est ajoute au Kundenstamm)",
     "scripts/v10/schirm/proben/be/einsatzleiter-2.mjs:2385 (24.09, decision n°5 : le samedi du Probekasten, m01 seul — ligne de 6e310563 + freigabe-1a + freigabe-1b)",
     "scripts/v10/schirm/proben/be/einsatzleiter-2.mjs:2206 (hubFaellig : le samedi ne se confirme que rouge, jamais reconfirme apres le « pendeln » de l accord)"
    ]

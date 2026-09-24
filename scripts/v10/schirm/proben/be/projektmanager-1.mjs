@@ -120,8 +120,8 @@
 //     campagne, et ce lot refuse de les annexer. Le bloc BE s est donc donne
 //     un CONTRAT : le lot einsatzleiter-2 pose a chaque tour, AVANT ce profil,
 //     le Kasten « BE-EL2 Probekasten 2026-10-07 » (jeudi 08.10, A-Nummer
-//     BE-EL2-A1), et y ecrit le Kunde « BE-PM Kunde » une fois la decision
-//     n°19 prise (ENTSCHEIDUNG_19, plus bas). Le client de ce lot devient
+//     BE-EL2-A1), et y ecrit le Kunde du contrat (KUNDE_STABIL, plus bas).
+//     Le client de ce lot devient
 //     STABLE (il changeait a chaque lancement : « BE-PM Kunde <tampon> », que
 //     personne d autre ne pouvait porter), et le geste se joue dans un projet
 //     A LUI, « BE-PM Kundenprojekt », cree une seule fois et repris par son
@@ -155,16 +155,19 @@ const LAUF = new Date().toISOString().slice(5, 19).replace(/[-:T]/g, "");
 // sur une ligne. Le lot gf-2 porte « BE-GF2 », la campagne n en porte
 // aucune : un objet sans marque BE-PM n appartient pas a cette recette.
 const MARKE = "BE-PM";
-/** 24.09.2026 — LA DECISION N°19 DU PUPITRE, NOMMEE LA OU ELLE BLOQUE. La vignette
- *  « übernehmen » n existe que pour une Baustelle au plan dont le Kunde est
- *  celui du projet. Le moyeu du lot einsatzleiter-2 ne pose le Kunde « BE-PM
- *  Kunde » que s il est DEJA au Kundenstamm : l ecrire neuf ferait reecrire
- *  l objet Stammdaten entier par `kundeMerken` (App.jsx).
- *  24.09.2026 (plus tard) — la moitie qui appartient a CE lot est faite : le
- *  Kunde est stable (`KUNDE_STABIL`) et le geste joue dans son propre
- *  « BE-PM Kundenprojekt » (⑧ de l en-tete). Reste la moitie du moyeu : le
- *  Kunde dans le Kasten, qui attend la decision. */
-const ENTSCHEIDUNG_19 = "DECISION DU PUPITRE n°19 (rapport de conception) : le Kunde « BE-PM Kunde » doit exister au Kundenstamm (ou Wilfrid accepte que le moyeu einsatzleiter-2 l y ajoute par kundeMerken, qui reecrit l objet Stammdaten entier) ; ce lot porte deja ce Kunde stable, dans « BE-PM Kundenprojekt »";
+/** 24.09.2026 (tour 8) — LE CONTRAT DU KUNDE, NOMME LA OU IL MANQUE. La
+ *  vignette « übernehmen » n existe que pour une Baustelle au plan dont le
+ *  Kunde est celui du projet. Le moyeu du lot einsatzleiter-2 ecrit ce Kunde
+ *  sur le jeudi du Kasten du contrat.
+ *  La decision n°19 du pupitre — « faut-il accepter que la recette ajoute un
+ *  Kunde au Kundenstamm ? » — n a plus d objet : le contrat prend un nom de
+ *  `KUNDEN_STANDARD` (src/lib/stammdaten.js:4), que le Kundenstamm porte
+ *  toujours. `kundeMerken` (App.jsx:4080) sort alors a sa premiere ligne, rien
+ *  n est ecrit aux Stammdaten, et le groupe du Baustellen-Register s en va
+ *  avec le Kasten (`beHubAbbauen`). Un nom NEUF aurait ete sans retour :
+ *  `kunden:` n est ecrit qu en App.jsx:4081 et aucun ecran ne retire un
+ *  Kunde. */
+const KUNDE_VERTRAG = "CONTRAT DU BLOC BE : le Kunde du Kasten du moyeu est ecrit par le lot einsatzleiter-2 (semoir SAAT « be-hub »), sur le jeudi du « BE-EL2 Probekasten »";
 const NOM_PROJEKT = `${MARKE} Massnahme ${LAUF}`;
 const PNR_PROJEKT = `${MARKE}-${LAUF}`;
 const SHARE_ID = `SHARE-${LAUF}`;
@@ -194,11 +197,26 @@ const BE_PREFIX = "BE-";
 // c est lui que le lot einsatzleiter-2 ecrit dans le Kasten « BE-EL2
 // Probekasten 2026-10-07 ». Le projet qui l accueille porte un titre stable
 // lui aussi : il se reprend, il ne se recree pas.
-const KUNDE_STABIL = `${MARKE} Kunde`;
+// 24.09.2026 (tour 8) — CE N EST PAS UN NOM « BE- », ET C EST VOULU. Ecrire un
+// Kunde INCONNU dans le champ Kunde d un jour declenche `kundeMerken`
+// (App.jsx:6142 → 4081), le seul ecrivain de `stammdaten.kunden` de toute
+// l app — et aucun ecran ne retire jamais un Kunde de cette liste. Un
+// « BE-PM Kunde » serait donc une trace SANS RETOUR dans les Stammdaten du
+// monde. On prend un nom de `KUNDEN_STANDARD` (src/lib/stammdaten.js:4), que
+// `mitStandardStammdaten` refond dans `kunden` a chaque lecture : la liste
+// `#k2-kunden` le porte toujours, `kundeMerken` sort a sa premiere ligne, et
+// rien n est ecrit. « Fwd » n apparait nulle part dans le jeu de donnees de la
+// campagne : le groupe du Baustellen-Register ne contient donc que le Kasten
+// du contrat, et il s en va avec lui. La SEULE vignette cliquee reste celle
+// qui porte EL2_MARKE (plus bas) : meme si ce groupe portait un jour autre
+// chose, ce lot le refuserait en le nommant.
+// Il DOIT valoir HUB_KUNDE de be/einsatzleiter-2.mjs ; le banc
+// src/__tests__/v10.be-hub-kunde.test.js tient les deux ensemble.
+const KUNDE_STABIL = "Fwd";
 const KUNDEN_PROJEKT = `${MARKE} Kundenprojekt`;
 const KUNDEN_PNR = `${MARKE}-KUNDE`;
 // La seule vignette que ce lot a le droit de rattacher : celle du Kasten du
-// contrat. Toute autre, meme sous « BE-PM Kunde », est refusee.
+// contrat. Toute autre, meme sous le Kunde du contrat, est refusee.
 const EL2_MARKE = "BE-EL2";
 // REZEPTE et memoire du bloc BE : 240 s par element, jamais moins.
 const ELEMENT_S = 240;
@@ -916,7 +934,7 @@ async function arbeitsProjekt(page, o, { erzwingen = false } = {}) {
  *  BLOCKED en nommant ce qui manque. Les huit autres gestes n ont besoin
  *  d aucun chantier reel (point 5 de l en-tete).
  *
- *  24.09.2026 — LE CLIENT EST DESORMAIS STABLE : « BE-PM Kunde » (⑧). Il
+ *  24.09.2026 — LE CLIENT EST DESORMAIS STABLE : `KUNDE_STABIL` (⑧). Il
  *  n est plus pioche dans le registre : un groupe « hors campagne » peut
  *  etre celui d un AUTRE lot du bloc BE, et le projet de travail aurait
  *  alors propose (et un jour rattache) le Kasten d un voisin. Le registre
@@ -1257,7 +1275,7 @@ export const GESTE = {
   //
   //  24.09.2026 — LE GESTE SE JOUE DANS LE KUNDENPROJEKT, SUR LE SEUL KASTEN
   //  DU CONTRAT, ET IL SE DEFAIT (⑧ de l en-tete). Quatre temps :
-  //   (0) le registre porte le groupe « BE-PM Kunde » ; sinon le Kasten
+  //   (0) le registre porte le groupe du Kunde du contrat ; sinon le Kasten
   //       BE-EL2 n a pas (encore) son Kunde, et rien n est cree ;
   //   (1) « BE-PM Kundenprojekt » est repris par son titre, ou cree une fois ;
   //   (2) la vignette « BE-EL2 … » est cliquee, aucune autre ; le
@@ -1275,13 +1293,13 @@ export const GESTE = {
     if (!liste.ok) return { statut: "BLOCKED", lu: liste.w || null, grund: liste.grund };
 
     // (0) LE CONTRAT. Le registre se remplit du plan (Kunde + numeros du
-    //     Kasten) : sans groupe « BE-PM Kunde », le Kasten du contrat n a pas
-    //     son Kunde, et creer un projet ne servirait a rien.
+    //     Kasten) : sans le groupe du Kunde du contrat, le Kasten du contrat
+    //     n a pas son Kunde, et creer un projet ne servirait a rien.
     const gruppen = ((await registerLesen(page)) || []).filter((x) => x.kunde);
     const gruppe = gruppen.find((x) => x.kunde === KUNDE_STABIL);
     if (!gruppe) {
       return { statut: "BLOCKED", lu: { register: gruppen.map((x) => x.zeile).slice(0, 12), welt_kunden: WELT_KUNDEN },
-        grund: `${ENTSCHEIDUNG_19}. Le Baustellen-Register ne porte aucun groupe « ${KUNDE_STABIL} » : le Kasten « ${EL2_MARKE} Probekasten 2026-10-07 » que le lot einsatzleiter-2 pose avant ce profil (jeudi 08.10, A-Nummer BE-EL2-A1) n a pas le Kunde du contrat. Precondition : « ${KUNDE_STABIL} » dans le champ Kunde du jour de ce Kasten (lot einsatzleiter-2). Rien n a ete cree ni rattache` };
+        grund: `${KUNDE_VERTRAG}. Le Baustellen-Register ne porte aucun groupe « ${KUNDE_STABIL} » : le Kasten « ${EL2_MARKE} Probekasten 2026-10-07 » que le lot einsatzleiter-2 pose avant ce profil (jeudi 08.10, A-Nummer BE-EL2-A1) n a pas le Kunde du contrat. Precondition : « ${KUNDE_STABIL} » dans le champ Kunde du jour de ce Kasten — le semoir SAAT « einsatzleiter:be-hub » l ecrit et \`hubPruefen\` le relit ; un moyeu vert le garantit. Rien n a ete cree ni rattache` };
     }
 
     // (1) LE KUNDENPROJEKT.

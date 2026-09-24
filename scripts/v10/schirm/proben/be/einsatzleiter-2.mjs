@@ -1892,7 +1892,8 @@ const fremdeZeilen = (board) => (board && board.zeilen || []).filter((z) => !ist
 //   · « BE-EL2 Probekasten <jour> » (le Kasten de ce lot), jeudi : m01 Jonas
 //     Weber (vehicule fz-05) ET m02, tous deux CONFIRMES a leur place par la
 //     porte du board (domaine bestaetigung), A-Nummer « BE-EL2-A1 », Kunde
-//     « BE-PM Kunde » ; et m01 AUSSI le vendredi, second jour du MEME Kasten
+//     « Fwd » (HUB_KUNDE, deja au Kundenstamm — voir plus bas) ; et m01 AUSSI
+//     le vendredi, second jour du MEME Kasten
 //     (branche Kraftstoff, lnb-neu-zuordnen jour → jour) ;
 //   · « BE-EL2 Zielkasten <jour> », vendredi, sans homme (cible de
 //     lnb-box-neu-zuordnen) ;
@@ -1911,13 +1912,32 @@ const fremdeZeilen = (board) => (board && board.zeilen || []).filter((z) => !ist
 //     `abwesenheitAbgleichen` pose quand le conge est accorde, et c est lui
 //     qui fait naitre le Planungs-Fall — le reconfirmer le ferait renaitre.
 //
-//  CE QUI NE SE POSE PAS, ET POURQUOI. Le Kunde ne s ecrit que s il est DEJA
-//  au Kundenstamm (`#k2-kunden`) : un Kunde neuf declenche `kundeMerken`, qui
-//  reecrit l objet Stammdaten ENTIER depuis ce navigateur
-//  (`setStammdaten({...data.stammdaten,kunden:[...]})`, App.jsx) — c est la
-//  decision n°19 du pupitre, pas un geste de recette. Sans lui, le releve le
-//  DIT (`kunde: "nicht gesetzt — Entscheidung 19"`) et la ligne pm reste
-//  BLOCKED.
+//  LE KUNDE DU JEUDI, ET POURQUOI C EST « Fwd » (24.09, tour 8).
+//  Le champ Kunde du jour est le SEUL endroit de l app qui ecrive au
+//  Kundenstamm : son `onBlur` appelle `kundeMerken` (App.jsx:6142 → 4080), et
+//  pour un nom INCONNU celui-ci repose l objet Stammdaten entier
+//  (`setStammdaten({...data.stammdaten,kunden:[...]})`, App.jsx:4081).
+//  L ecriture elle-meme n est PAS un clobber : elle passe par `sSet`, donc par
+//  le compare-and-swap de la cle `app:stammdaten` (storage.js:468 →
+//  supabase.js:239-247, `.eq("version", v)`), et un concurrent la fait REFUSER,
+//  jamais ecraser. Ce qui l interdit a une recette est autre chose : elle est
+//  SANS RETOUR. `kunden:` n est ecrit qu en App.jsx:4081, aucun ecran ne retire
+//  un Kunde, et `mitStandardStammdaten` (lib/stammdaten.js:66-69) ne fait qu en
+//  rajouter a chaque lecture. Un nom neuf resterait donc pour toujours dans les
+//  Stammdaten du monde, et « pose puis retire » serait faux.
+//  On prend donc un nom que le Kundenstamm porte DEJA et TOUJOURS :
+//  `KUNDEN_STANDARD` (lib/stammdaten.js:4) est refondu dans `kunden` a chaque
+//  lecture, donc present dans la liste `#k2-kunden`. « Fwd » en fait partie et
+//  n apparait NULLE PART dans le jeu de donnees de la campagne (verifie ;
+//  contrairement a « InfraGo », morceau de « DB InfraGO · RB … », et a
+//  « Sonstige ») : le groupe « Fwd » du Baustellen-Register ne contient que le
+//  Kasten de ce lot, et il s en va avec lui a `beHubAbbauen`. `kundeMerken`
+//  sort a sa premiere ligne, AUCUNE ecriture de Stammdaten ne part, et la
+//  decision n°19 du pupitre n a plus d objet.
+//  Le Kunde n entre pas dans le fingerprint d une Schicht (woche.js:43-45 :
+//  date, horaire, lieu, Treffpunkt, fonction) : l ecrire ne remet en cause
+//  aucune confirmation. `hubPruefen` le RELIT sur la carte du jeudi : le moyeu
+//  ne se dit vert que si la precondition de pm-baustellen-uebernehmen y est.
 //
 //  CE QUI NE SE RETIRE PAS EN FIN DE LOT, ET POURQUOI. Ce lot ne portait
 //  aucun « × » de fin (verifie : ni `k2-mini danger` ni `LÖSCHEN` ici avant
@@ -1939,7 +1959,11 @@ const fremdeZeilen = (board) => (board && board.zeilen || []).filter((z) => !ist
 const HUB_M01 = maName("m01");
 const HUB_M02 = maName("m02");
 const HUB_ANR = "BE-EL2-A1";
-const HUB_KUNDE = "BE-PM Kunde";
+// Un nom de `KUNDEN_STANDARD` (src/lib/stammdaten.js:4) : le Kundenstamm le
+// porte toujours, donc `kundeMerken` (App.jsx:4080) sort a sa premiere ligne
+// et AUCUNE ecriture de Stammdaten ne part. Voir l en-tete du moyeu.
+// Banc : src/__tests__/v10.be-hub-kunde.test.js.
+const HUB_KUNDE = "Fwd";
 const HUB_SEK = 240;
 /** 24.09.2026 — M01 EST LE SAKRA DU PROBEKASTEN LE JEUDI. L ancre
  *  mitarbeiter-sakra-team (be/mitarbeiter-1.mjs) joue le bloc « ⭐ Team
@@ -2493,6 +2517,21 @@ function hubPruefen(l) {
     // 24.09 : le Sakra du jeudi est M01 (mitarbeiter-sakra-team en depend).
     const sakra = (l.probe_do.crew || []).find((x) => istSakraFunktion(x.fn));
     if (!sakra || norm(sakra.nm) !== norm(HUB_M01)) f.push(`${HUB_M01} n est pas le Sakra du Probekasten le jeudi (premiere ligne Sakra de la carte : ${sakra ? `« ${sakra.nm} » ${sakra.fn}` : "aucune"})`);
+    // 24.09 (tour 8) : LE KUNDE, lu sur la carte comme l A-Nummer. Il etait
+    // releve par `beHubLesen` (l.2471) et jamais juge — un fait mesure qui
+    // n influencait pas le verdict. C est la precondition de
+    // « pm-baustellen-uebernehmen » : sans lui, le Baustellen-Register ne porte
+    // aucun groupe pour le Kunde du Kundenprojekt et la vignette n existe pas.
+    //   La comparaison est EXACTE, pas un `includes` comme pour l A-Nummer :
+    //   le Kunde du contrat tient en trois lettres, et « contient Fwd » se
+    //   dirait vrai pour un tout autre client qui les porterait dans un mot.
+    //   Elle ignore la casse parce que `kartenLesen` lit `innerText`, qui rend ce
+    //   que la feuille de style PEINT (une capitalisation CSS se lirait comme
+    //   un autre nom) ; `norm` mange l espace insecable au passage. Le groupe
+    //   du Baustellen-Register, lui, se cherche deja sans casse
+    //   (projekte/logic.js:76).
+    const kundeDo = norm(l.probe_do.kunde);
+    if (kundeDo.toLowerCase() !== norm(HUB_KUNDE).toLowerCase()) f.push(`le Kunde « ${HUB_KUNDE} » ne se relit pas sur la carte du jeudi (lu « ${kundeDo} ») : le Baustellen-Register n aura pas son groupe, et pm-baustellen-uebernehmen restera sans vignette`);
   }
   if (!l.probe_fr) f.push("le Probekasten ne se relit pas le vendredi (second jour)");
   else {
@@ -2633,12 +2672,24 @@ async function beHubSichern(page, o, g) {
   if (ab1.ok) {
     const anr = await tagFeld(page, ab1.index, "anr", null);
     r.schritte.anr = anr.ok && anr.wert === HUB_ANR ? { schon: true } : await tagFeld(page, ab1.index, "anr", HUB_ANR);
+    // LE KUNDE DU CONTRAT. Il est de `KUNDEN_STANDARD` : la liste `#k2-kunden`
+    // le porte toujours, donc le `onBlur` de `tagFeld` trouve `kundeMerken`
+    // deja satisfait et n ecrit RIEN aux Stammdaten. On le constate quand meme
+    // A L ECRAN avant d ecrire : si la liste ne le portait pas, l ecrire
+    // ajouterait un Kunde que plus aucun ecran ne retire — on s en abstient, et
+    // `hubPruefen` fera rougir le moyeu au lieu de laisser pm le decouvrir.
     const stamm = await kundenstamm(page);
+    // Ce que la liste a VRAIMENT rendu, garde dans le releve. `hubPruefen`
+    // fait desormais rougir TOUT le moyeu quand le Kunde manque, et neuf
+    // profils attendent ce moyeu : si la datalist revenait vide (ecran pas
+    // encore monte, autre page), le refus ci-dessous serait juste mais
+    // illisible. Ici le tour dit de lui-meme ce qu il a lu.
+    r.kundenstamm = { anzahl: stamm.length, probe: stamm.slice(0, 12) };
     const bekannt = stamm.some((x) => norm(x).toLowerCase() === norm(HUB_KUNDE).toLowerCase());
     const kunde = await tagFeld(page, ab1.index, "kunde", null);
     if (kunde.ok && norm(kunde.wert) === norm(HUB_KUNDE)) r.kunde = "deja pose";
     else if (bekannt) { r.schritte.kunde = await tagFeld(page, ab1.index, "kunde", HUB_KUNDE); r.kunde = "pose (deja au Kundenstamm)"; }
-    else r.kunde = `nicht gesetzt — Entscheidung 19 : « ${HUB_KUNDE} » n est pas au Kundenstamm, et l ecrire le ferait ajouter par kundeMerken (reecriture de l objet Stammdaten entier)`;
+    else r.kunde = `PAS POSE : « ${HUB_KUNDE} » n est pas dans la liste #k2-kunden de cet ecran, alors qu il est de KUNDEN_STANDARD (src/lib/stammdaten.js:4) — l ecrire l ajouterait au Kundenstamm par kundeMerken (App.jsx:4081), et aucun ecran ne l en retire. Rien n est ecrit`;
   } else r.schritte.anr = { ok: false, grund: ab1.grund };
   // ③ Vendredi : le second jour du meme Kasten, et m01 dessus.
   const chip = await tagChip(page, d2, true);
@@ -2743,7 +2794,7 @@ async function beHubSichern(page, o, g) {
   r.ok = !r.fehlen.length && !nichtBestaetigt.length && !fgFehlt.length;
   r.grund = r.ok ? "" : [...r.fehlen, ...nichtBestaetigt, ...fgFehlt].join(" ; ");
   // ⑦ Ce que le moyeu laisse dans le monde, dit une fois pour toutes.
-  r.laesst_im_monde = "trois Kästen « BE-EL2 … » (jeudi et vendredi de la semaine du geste ; le Probekasten aussi le samedi, m01 seul, pour la Freigabe-Probe), m01/m02 confirmes a leur place sur leurs Schichten du moyeu (source « telefon », motif " + grundMarke("be-hub-bestaetigung", g) + "), l A-Nummer " + HUB_ANR + " (elle entre dans les « unbekannte Nummern » des Projekte tant que le Kasten vit), les cloches de nouvelle Schicht et de confirmation chez ces hommes. Retrait : `beHubAbbauen`, a la toute fin.";
+  r.laesst_im_monde = "trois Kästen « BE-EL2 … » (jeudi et vendredi de la semaine du geste ; le Probekasten aussi le samedi, m01 seul, pour la Freigabe-Probe), m01/m02 confirmes a leur place sur leurs Schichten du moyeu (source « telefon », motif " + grundMarke("be-hub-bestaetigung", g) + "), l A-Nummer " + HUB_ANR + " (elle entre dans les « unbekannte Nummern » des Projekte tant que le Kasten vit), le Kunde « " + HUB_KUNDE + " » sur le jeudi (un nom de KUNDEN_STANDARD : il fait naitre le groupe du Baustellen-Register que pm-baustellen-uebernehmen consomme, il s en va avec le Kasten, et il n ajoute RIEN au Kundenstamm), les cloches de nouvelle Schicht et de confirmation chez ces hommes. Retrait : `beHubAbbauen`, a la toute fin.";
   // 24.09 (tour 5) : et la maison du depart commun du jeudi.
   r.laesst_im_monde += ` Et la maison d essai « ${hubFgPraefix(g)} #n » (0 € par mois, aucun contrat, adresse ${HUB_FG_ADRESSE}) ou m01 et m02 sont loges le seul jeudi du Probekasten (depart commun de la Fahrgemeinschaft), avec la cloche « Unterkunft zugewiesen » chez chacun ; retiree par \`beHubAbbauen\` (🗑 de la maison, qui emporte ses sejours).`;
   return r;
