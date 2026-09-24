@@ -135,24 +135,74 @@ async function bis(page, fn, sekunden = 15, pas = 400, arg = undefined) {
   }
 }
 
+/** 24.09.2026 — L ECRAN DE CHARGEMENT, LU PAR SES CLASSES, JAMAIS PAR SON MOT.
+ *  Deux formes : le voile a froid d index.html (`#boot0`, avant que React ne
+ *  monte) et celui d App.jsx tant que `loaded` est faux (`.boot`). Leur
+ *  phrase (« JOSAN COCKPIT WIRD GELADEN ») passe par six langues ; les
+ *  classes, non. */
+const LADESCHIRM = "#boot0, .boot";
+
+/** LE DELAI D UN FAIT DU PREMIER ECRAN NE COURT PAS PENDANT LE CHARGEMENT.
+ *
+ *  POURQUOI. Tour 5, kraftstoff-saat : « la grille des Anträge (.antr-btns)
+ *  n est pas revenue en 20s, l ecran montre : JOSAN COCKPIT WIRD GELADEN ».
+ *  Les 20 s s etaient ecoulees sur l ecran de chargement : elles mesuraient
+ *  la vitesse du staging, pas l ecran vise, et la semence manquait ensuite a
+ *  tout le lot kraftstoff (annehmen, ablehnen BLOCKED « aucune Anfrage de la
+ *  chaine »).
+ *
+ *  LA REGLE. `fin` est l echeance du fait. Chaque releve qui voit l ecran de
+ *  chargement la repousse a « maintenant + sekunden », sans jamais depasser
+ *  `ANTWORT_S` (240 s) depuis le debut de l attente : l app a tout ce temps
+ *  pour se poser, puis le fait a de nouveau ses `sekunden` a lui. Le PASS ne
+ *  change pas de critere : on attend le FAIT, jamais une duree. */
+const fristNachLadeschirm = (t0, sekunden, fin, laedt) => (laedt
+  ? Math.max(fin, Math.min(Date.now() + sekunden * 1000, t0 + ANTWORT_S * 1000))
+  : fin);
+
+/** Le fait `fn` (evalue dans la page, comme `bis`) sous la regle ci-dessus.
+ *  Rend la derniere valeur lue et, pour un motif de rouge, si l ecran de
+ *  chargement etait encore la au dernier releve. */
+async function bisNachLadeschirm(page, fn, sekunden = 20, pas = 400, arg = undefined) {
+  const t0 = Date.now();
+  let fin = t0 + sekunden * 1000;
+  for (;;) {
+    let wert = null;
+    try { wert = await page.evaluate(fn, arg); } catch { wert = null; }
+    if (wert) return { ok: true, wert, laedt: false };
+    const laedt = await page.evaluate((sel) => !!document.querySelector(sel), LADESCHIRM).catch(() => true);
+    fin = fristNachLadeschirm(t0, sekunden, fin, laedt);
+    if (Date.now() > fin) return { ok: false, wert, laedt, s: Math.round((Date.now() - t0) / 1000) };
+    await warten(pas);
+  }
+}
+
 /** La coquille du Mitarbeiter est-elle a l ecran, et sur quel onglet ?
- *  Doctrine 7 : on attend que la page soit POSEE avant de mesurer. */
+ *  Doctrine 7 : on attend que la page soit POSEE avant de mesurer.
+ *  24.09.2026 : l ecran de chargement repousse l echeance (voir
+ *  `fristNachLadeschirm`) — un `tabbarDa(page, 8)` n abandonne plus une page
+ *  qui se charge encore. */
 async function tabbarDa(page, sekunden = 20) {
-  const fin = Date.now() + sekunden * 1000;
+  const t0 = Date.now();
+  let fin = t0 + sekunden * 1000;
   for (;;) {
     let etat = null;
     try {
-      etat = await page.evaluate(() => ({
+      etat = await page.evaluate((sel) => ({
         form: !!document.querySelector("input[type=password]"),
         tabs: document.querySelectorAll("nav.tabbar button").length,
         nom: (document.querySelector(".ma-name") || {}).innerText || null,
-      }));
+        laedt: !!document.querySelector(sel),
+      }), LADESCHIRM);
     } catch { etat = null; }
     if (etat && etat.form) return { ok: false, grund: "formulaire de connexion a l ecran : la session du Mitarbeiter n est pas vivante" };
     if (etat && etat.tabs >= 5) return { ok: true, nom: N(etat.nom) };
+    // Une sonde qui tombe (navigation en cours) se lit « en chargement ».
+    fin = fristNachLadeschirm(t0, sekunden, fin, !etat || etat.laedt);
     if (Date.now() > fin) {
       const dernier = await page.evaluate(() => (document.body ? document.body.innerText : "").replace(/\s+/g, " ").slice(0, 160)).catch(() => "");
-      return { ok: false, grund: `aucun nav.tabbar Mitarbeiter en ${sekunden}s, l ecran montre : « ${dernier} »` };
+      const s = Math.round((Date.now() - t0) / 1000);
+      return { ok: false, grund: `aucun nav.tabbar Mitarbeiter en ${s}s (${sekunden}s hors ecran de chargement, ${ANTWORT_S}s au plus avec lui), l ecran montre : « ${dernier} »` };
     }
     await warten(500);
   }
@@ -170,7 +220,7 @@ async function maDepart(page, o, idx, nom = "") {
   // l ecran de chargement (#boot0 / .boot, des CLASSES), on attend la coquille
   // 240 s ; ailleurs, on revient a la maison et on l attend 240 s.
   if (!etat.ok) {
-    const laedt = await page.evaluate(() => !!document.querySelector("#boot0, .boot")).catch(() => true);
+    const laedt = await page.evaluate((sel) => !!document.querySelector(sel), LADESCHIRM).catch(() => true);
     if (laedt) etat = await tabbarDa(page, ANTWORT_S);
   }
   if (!etat.ok) {
@@ -187,13 +237,19 @@ async function maDepart(page, o, idx, nom = "") {
   // `mitarbeiter-chat-schicht` au tour 4, sans rien dire de l ecran. L onglet
   // actif porte `on` (App.jsx, nav.tabbar : `className={tab===id?"on":""}`) :
   // c est lui qu on attend.
-  const aktiv = await bis(page, (i) => {
+  //  24.09.2026 — ET SI LA PAGE SE RECHARGE ENTRE LE CLIC ET L EFFET (service
+  //  worker, voir `swRuhe`), l app revient sur son onglet d accueil : l onglet
+  //  voulu est RECLIQUE des que la coquille est de nouveau la sans lui, et
+  //  l ecran de chargement ne compte pas dans les 60 s (`bisNachLadeschirm`).
+  const aktiv = await bisNachLadeschirm(page, (i) => {
     const b = document.querySelectorAll("nav.tabbar button")[i];
-    return b && b.classList.contains("on") ? { ok: true } : null;
+    if (b && b.classList.contains("on")) return { ok: true };
+    if (b && !b.disabled) { b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); }
+    return null;
   }, 60, 400, idx);
-  if (!aktiv || !aktiv.ok) {
+  if (!aktiv.ok) {
     const ecran = await page.evaluate(() => String((document.body && document.body.innerText) || "").replace(/\s+/g, " ").slice(0, 200)).catch(() => "");
-    return { ok: false, grund: `l onglet ${nom || "#" + idx} (bouton ${idx + 1} de nav.tabbar) a ete clique mais n est pas devenu actif (classe « on ») en 60 s, l ecran montre : « ${ecran} »` };
+    return { ok: false, grund: `l onglet ${nom || "#" + idx} (bouton ${idx + 1} de nav.tabbar) a ete clique mais n est pas devenu actif (classe « on ») en ${aktiv.s} s${aktiv.laedt ? " (l ecran de chargement etait encore la)" : ""}, l ecran montre : « ${ecran} »` };
   }
   await warten(400);
   return { ok: true, mitarbeiter: etat.nom };
@@ -221,16 +277,18 @@ const antraegeZeilen = (page) => page.evaluate(() => {
 
 /** Les deux boutons du segment d un ecran (`.seg2.wide`), par POSITION.
  *  24.09.2026 : ATTENDU jusqu a `sekunden`, plus lu une seule fois (tour 4 :
- *  « segment introuvable » juste apres le clic sur l onglet Chat). */
+ *  « segment introuvable » juste apres le clic sur l onglet Chat).
+ *  24.09.2026 (second temps) : l ecran de chargement ne compte pas dans ces
+ *  `sekunden` (`bisNachLadeschirm`, 240 s au plus avec lui). */
 const segment = async (page, idx, sekunden = 30) => {
-  const r = await bis(page, (i) => {
+  const r = await bisNachLadeschirm(page, (i) => {
     const s = document.querySelector(".seg2.wide");
     if (!s) return null;
     const b = [...s.querySelectorAll(":scope > button")][i];
     if (!b) return null;
     b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return { ok: true };
   }, sekunden, 500, idx);
-  return !!(r && r.ok);
+  return r.ok;
 };
 
 // ------------------------------------------------------------
@@ -732,12 +790,39 @@ const listeGeladen = () => (document.querySelector(".kf-bereich .kf-liste") && !
 //  _a9-navi.mjs) et l app, revenue, se pose sur son onglet d accueil. Avec
 //  `tabIdx`, l onglet Anträge est reclique quand la coquille est la et qu il
 //  n est pas actif (classe `on`) ; l appelant du semoir attend 240 s.
-async function antraegeGrundriss(page, sekunden = 20, { tabIdx = null } = {}) {
-  const fin = Date.now() + sekunden * 1000;
+//
+//  24.09.2026 (second temps) — L ECRAN DE CHARGEMENT NE COMPTE PLUS, ET UN
+//  RECHARGEMENT UNIQUE EN DERNIER RECOURS. Les `sekunden` ne courent que hors
+//  de l ecran de chargement (`fristNachLadeschirm`, 240 s au plus avec lui).
+//  Si la grille ne vient toujours pas et que l appelant le permet
+//  (`neuLaden`), la page est rechargee UNE fois, apres que la file
+//  d ecritures s est videe (on ne recharge jamais par-dessus une ecriture),
+//  la coquille est attendue, l onglet Anträge reclique, et la grille a de
+//  nouveau le meme delai. Jamais un second rechargement.
+async function antraegeGrundriss(page, sekunden = 20, { tabIdx = null, neuLaden = false } = {}) {
+  const erster = await grundrissWarten(page, sekunden, tabIdx);
+  if (erster.ok || !neuLaden) return erster;
+  const ruhe = await schreibungenAbwarten(page, ANTWORT_S);
+  if (!ruhe.ok) {
+    return { ok: false, grund: `${erster.grund} ; la page n a pas ete rechargee : ${ruhe.inFlight} ecriture(s) encore en vol apres ${ANTWORT_S} s (un rechargement les couperait)` };
+  }
+  try { await page.reload({ waitUntil: "networkidle2" }); } catch { /* la coquille attendue ci-dessous tranche */ }
+  const coque = await tabbarDa(page, ANTWORT_S);
+  if (!coque.ok) return { ok: false, grund: `${erster.grund} ; apres UN rechargement : ${coque.grund}` };
+  const zweiter = await grundrissWarten(page, sekunden, tabIdx);
+  return zweiter.ok ? { ...zweiter, neu_geladen: true, vorher: erster.grund }
+    : { ok: false, grund: `${zweiter.grund} (apres UN rechargement ; avant lui : ${erster.grund})` };
+}
+
+/** Une attente de la grille, sans rechargement (voir `antraegeGrundriss`). */
+async function grundrissWarten(page, sekunden, tabIdx) {
+  const t0 = Date.now();
+  let fin = t0 + sekunden * 1000;
   for (;;) {
-    const etat = await page.evaluate((tabIdx) => {
+    const etat = await page.evaluate(({ tabIdx, sel }) => {
       const grille = document.querySelector(".antr-btns");
       if (grille) return { ok: true, liste: !!document.querySelector(".antr-list .antr-item"), leer: !!document.querySelector(".empty") };
+      if (document.querySelector(sel)) return { ok: false, laedt: true };
       if (tabIdx != null) {
         const tab = document.querySelectorAll("nav.tabbar button")[tabIdx];
         if (tab && !tab.classList.contains("on") && !tab.disabled) {
@@ -749,11 +834,14 @@ async function antraegeGrundriss(page, sekunden = 20, { tabIdx = null } = {}) {
         .find((b) => String(b.innerText || "").trim().startsWith("‹"));
       if (zurueck && !zurueck.disabled) { zurueck.scrollIntoView({ block: "center", behavior: "instant" }); zurueck.click(); return { ok: false, zurueck: true }; }
       return { ok: false, zurueck: false, unterschirm: !!document.querySelector(".kf-bereich") };
-    }, tabIdx).catch(() => null);
+    }, { tabIdx, sel: LADESCHIRM }).catch(() => null);
     if (etat && etat.ok) return etat;
+    // Une sonde qui tombe (navigation en cours) se lit « en chargement ».
+    fin = fristNachLadeschirm(t0, sekunden, fin, !etat || !!etat.laedt);
     if (Date.now() > fin) {
       const ecran = await page.evaluate(() => String((document.body && document.body.innerText) || "").replace(/\s+/g, " ").slice(0, 200)).catch(() => "");
-      return { ok: false, grund: `la grille des Anträge (.antr-btns) n est pas revenue en ${sekunden}s, l ecran montre : « ${ecran} »` };
+      const s = Math.round((Date.now() - t0) / 1000);
+      return { ok: false, grund: `la grille des Anträge (.antr-btns) n est pas revenue en ${s}s (${sekunden}s hors ecran de chargement, ${ANTWORT_S}s au plus avec lui), l ecran montre : « ${ecran} »` };
     }
     await warten(500);
   }
@@ -762,49 +850,47 @@ async function antraegeGrundriss(page, sekunden = 20, { tabIdx = null } = {}) {
 /** Atteint l ecran Kraftstoff du Mitarbeiter : onglet Anträge, tuile ⛽,
  *  puis le sous-onglet demande (0 = Meine Anfragen, 1 = Neue Anfrage). */
 async function kraftstoffBereich(page, o, seg) {
-  let d = await maDepart(page, o, MA_TAB.antr, "Anträge");
+  const d = await maDepart(page, o, MA_TAB.antr, "Anträge");
   if (!d.ok) return d;
   // La grille D ABORD : sans elle, la boucle ci-dessous cherche une tuile qui
   // n est pas dans le DOM et rend un faux « aucune tuile ⛽ ».
-  let grille = await antraegeGrundriss(page, 20);
   // 24.09.2026 — tour 5, kraftstoff-saat : « la grille des Anträge n est pas
   // revenue en 20s, l ecran montre : JOSAN COCKPIT WIRD GELADEN ». La page
   // avait ete renaviguee APRES `maDepart` (service worker) : l app revient sur
-  // son onglet d accueil, la grille ne reviendra pas seule. On refait le
-  // depart UNE fois (il attend la coquille 240 s sur l ecran de chargement),
-  // puis la grille 240 s par element.
-  if (!grille.ok) {
-    const erster = grille.grund;
-    d = await maDepart(page, o, MA_TAB.antr, "Anträge");
-    if (!d.ok) return { ok: false, grund: `${d.grund} (second depart ; premier : ${erster})` };
-    grille = await antraegeGrundriss(page, ANTWORT_S);
-    if (!grille.ok) return { ok: false, grund: `${grille.grund} (second depart ; premier : ${erster})` };
-  }
-  let clique = false;
-  for (let i = 0; i < 20 && !clique; i++) {
-    clique = await page.evaluate(() => {
-      const b = [...document.querySelectorAll(".kf-entry")].find((x) => String(x.innerText || "").trim().startsWith("⛽"));
-      if (!b || b.disabled) return false;
-      b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return true;
-    });
-    if (!clique) await warten(500);
-  }
-  if (!clique) {
+  // son onglet d accueil, la grille ne reviendra pas seule. Les 20 s ne
+  // courent plus pendant l ecran de chargement (240 s au plus avec lui),
+  // l onglet Anträge est reclique quand la coquille revient sans lui
+  // (`tabIdx`), et si la grille manque encore, UN rechargement (`neuLaden`),
+  // file d ecritures videe d abord. (Le « second depart » d avant est
+  // remplace par ce rechargement : il ne rechargeait pas, et revisait la meme
+  // page.)
+  const grille = await antraegeGrundriss(page, 20, { tabIdx: MA_TAB.antr, neuLaden: true });
+  if (!grille.ok) return { ok: false, grund: grille.grund };
+  //  La tuile ⛽ : 20 s hors ecran de chargement (elle suivait la grille en
+  //  10 s fixes, et une page rechargee entre les deux la rendait « absente »).
+  const tuile = await bisNachLadeschirm(page, () => {
+    const b = [...document.querySelectorAll(".kf-entry")].find((x) => String(x.innerText || "").trim().startsWith("⛽"));
+    if (!b || b.disabled) return null;
+    b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return { ok: true };
+  }, 20, 500);
+  if (!tuile.ok) {
     const schirm = await page.evaluate(() => ({
       texte: (document.body.innerText || "").replace(/\s+/g, " ").slice(0, 300),
       kfEntries: document.querySelectorAll(".kf-entry").length,
-    }));
-    return { ok: false, grund: `aucune tuile « ⛽ » (.kf-entry) sur l ecran Anträge en 10 s, l ecran montre : « ${schirm.texte.slice(0, 140)} »`, schirm };
+    })).catch(() => ({ texte: "", kfEntries: null }));
+    return { ok: false, grund: `aucune tuile « ⛽ » (.kf-entry) sur l ecran Anträge en ${tuile.s} s${tuile.laedt ? " (l ecran de chargement etait encore la)" : ""}, l ecran montre : « ${schirm.texte.slice(0, 140)} »`, schirm };
   }
   await warten(900);
-  const segOk = await page.evaluate((i) => {
+  //  Le sous-onglet : lu une seule fois jusqu ici ; 20 s hors ecran de
+  //  chargement desormais (meme regle que la grille et la tuile).
+  const segOk = await bisNachLadeschirm(page, (i) => {
     const s = document.querySelector(".kf-bereich .seg2.wide");
-    if (!s) return false;
+    if (!s) return null;
     const b = [...s.querySelectorAll(":scope > button")][i];
-    if (!b) return false;
-    b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return true;
-  }, seg);
-  if (!segOk) return { ok: false, grund: `le sous-onglet ${seg === 0 ? "« Meine Anfragen »" : "« Neue Anfrage »"} (bouton ${seg + 1} de .kf-bereich .seg2.wide) est introuvable` };
+    if (!b) return null;
+    b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return { ok: true };
+  }, 20, 400, seg);
+  if (!segOk.ok) return { ok: false, grund: `le sous-onglet ${seg === 0 ? "« Meine Anfragen »" : "« Neue Anfrage »"} (bouton ${seg + 1} de .kf-bereich .seg2.wide) est introuvable en ${segOk.s} s${segOk.laedt ? " (l ecran de chargement etait encore la)" : ""}` };
   await warten(900);
   return { ok: true, mitarbeiter: d.mitarbeiter };
 }
@@ -816,7 +902,9 @@ async function antragStellen(page, o, { anker, icone, marque, remplir }) {
   if (!d.ok) return { statut: "BLOCKED", grund: d.grund };
   // La grille avant tout : une recette precedente a pu laisser l onglet dans
   // le sous-ecran Kraftstoff, ou l ecran peut n etre pas encore monte.
-  const grundriss = await antraegeGrundriss(page, 20);
+  // 24.09.2026 : meme regle que `kraftstoffBereich` (ecran de chargement hors
+  // delai, onglet reclique, UN rechargement en dernier recours).
+  const grundriss = await antraegeGrundriss(page, 20, { tabIdx: MA_TAB.antr, neuLaden: true });
   if (!grundriss.ok) return { statut: "BLOCKED", grund: grundriss.grund };
 
   // Le rejeu : la ligne portant NOTRE marque existe-t-elle deja ?
@@ -1398,7 +1486,9 @@ export const GESTE = {
     const d = await maDepart(page, o, MA_TAB.plan, "Plan");
     if (!d.ok) return { statut: "BLOCKED", grund: d.grund };
 
-    const rang = await bis(page, () => {
+    // 24.09.2026 : premier ecran de l onglet, meme regle que la coquille
+    // (l ecran de chargement ne compte pas dans les 12 s).
+    const { wert: rang } = await bisNachLadeschirm(page, () => {
       const r = document.querySelector(".wecker-row");
       if (!r) return null;
       const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
@@ -1610,7 +1700,8 @@ export const GESTE = {
     const d = await maDepart(page, o, MA_TAB.stunden, "Stunden");
     if (!d.ok) return { statut: "BLOCKED", grund: d.grund };
 
-    const hero = await bis(page, () => {
+    // 24.09.2026 : premier ecran de l onglet, meme regle que la coquille.
+    const { wert: hero } = await bisNachLadeschirm(page, () => {
       const h = document.querySelector(".geld-hero");
       if (!h) return null;
       const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
