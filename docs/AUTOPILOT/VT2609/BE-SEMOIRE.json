@@ -369,6 +369,48 @@
  ],
  "saat": [
   {
+   "profil": "fahrgemeinschaft",
+   "nom": "fg-reste-abbau",
+   "fuer": [
+    "fahrgemeinschaft"
+   ],
+   "warum": "MENAGE du 24.09 (ordre de Wilfrid, « fais tout pour avoir 100% ») : des tours d avant la regle « chaque lot retire ce qu il pose » ont laisse sur le JOUR DE L HORLOGE (07.10, jamais le 08.10 de l equipage du lot) trois residus marques BE qui faussent toute analyse de covoiturage du jour ou bloquent une case du Vorschlag. Cinq Fahrten manuelles « BE-FG2 … » (deja mises a la corbeille par une autre fenetre le 24.09 a 02h00, motif « BE Reparatur 24.09 », 0 Fahrt active relue, Papierkorb 7 — le semoir en relit seulement l absence). La Fahrgemeinschaft « VT2609-B06 Nürnberg » (M14 Stefan Huber, M07 Kamil Nowak), confirmee par l ANCIEN lot einsatzleiter-4 au Treffpunkt « VT2609-BE-EL4 Treffpunkt », restee « Bestätigt » : rendue par « ↩ Bestätigung zurücknehmen », reconnue SEULEMENT a ce Treffpunkt (la preuve exigee par l ordre). Le probleme ⚠ ouvert dont le motif commence par « VT2609 · bloc BE (recette d'écran, 07.10.2026) » (pose par le lot mitarbeiter) : ferme par « ✓ klären ».",
+   "verbraucher": [],
+   "beweis": [
+    "scripts/v10/schirm/proben/be/fahrgemeinschaft-1.mjs:2300 (export const SAAT, « fg-reste-abbau » — reutilise meineFahrtenLoeschen, kartenLesen/gesteSpielen/istGruen/treffpunktVon et problemKlaeren, deja ecrits pour les propres cartes du lot)",
+    "scripts/v10/schirm/proben/be/fahrgemeinschaft-1.mjs:57 et 731-736 (fremdGrund : « celui qui l a posee … doit le rendre par ↩ Bestätigung zurücknehmen », deja la preuve documentee du Treffpunkt BE-EL4)",
+    "scripts/v10/schirm/proben/be/mitarbeiter-4.mjs:376 (MOTIF = « VT2609 · bloc BE (recette d'écran, 07.10.2026) : … », le probleme ⚠ pose par ce lot)"
+   ]
+  },
+  {
+   "profil": "kraftstoff",
+   "nom": "ks-reste-abbau",
+   "fuer": [
+    "kraftstoff"
+   ],
+   "warum": "MENAGE du 24.09 : la semence UNIQUE « … · BE-KS1 » de 7ee84b9f (avant les chaines A/R/V/B du 23.09.2026) a laisse une Anfrage ORPHELINE au Leitstand — Schicht B05 du 01.10, « offline eingereicht », sans Vorschlag ni Freigabe, sans lettre de chaine — qu aucun consommateur actuel ne reconnait (`traegtKette` ne mord que sur un jeton ENTIER). Le Leitstand peut la REFUSER par « ✕ Ablehnen » (porte deja ecrite pour kraftstoff-ablehnen, `ablehnenTunIntern`), avec un motif marque « BE-KS1 reste-abbau » que le semoir relit avant de reposer.",
+   "verbraucher": [],
+   "beweis": [
+    "scripts/v10/schirm/proben/be/kraftstoff-1.mjs:3028 (export const SAAT, « ks-reste-abbau » — reutilise zumLeitstand/volet/anfragenLesen/ablehnenTunIntern/monatsVerdikt/nachladenUndZurueck, deja ecrits pour kraftstoff-ablehnen)",
+    "scripts/v10/schirm/proben/be/kraftstoff-1.mjs:124-141 (les chaines A/R/V/B de 23.09.2026, qui remplacent la semence unique de 7ee84b9f)"
+   ]
+  },
+  {
+   "profil": "unterkunft",
+   "nom": "uk-reste-abbau",
+   "fuer": [
+    "unterkunft"
+   ],
+   "warum": "MENAGE du 24.09 : le quatrieme tour a laisse (1) quatre sejours de M01 sur la maison d essai « BE-UK belegung 2026-10-07 #1 », posee avant que ce lot ait son propre retrait — aucune porte ne retire UN sejour seul, le 🗑 de LA MAISON (marquee BE-UK, jamais une maison du monde) emporte tout en cascade ; (2) l Aushang « BE-Probe Bettenplan » toujours au Schwarzes Brett — son bouton « × » (`.edp-del`, SchwarzesBrett.jsx) existe pour ce compte et retire l annonce pour de bon. Le semoir NE TOUCHE PAS les trois « BE-Probe Zuordnung » ni le contrat « BE-Probe Vermieter » de VT2609-U01 Mannheim (maison DU MONDE, sans porte de suppression) : ceux-la restent a la fenetre finale.",
+   "verbraucher": [],
+   "beweis": [
+    "scripts/v10/schirm/proben/be/unterkunft-2.mjs:2476 (export const SAAT, « uk-reste-abbau » — reutilise hausProbeRueckbau/hausReste du lot 1, et frageBeantworten/bis/zuMitteilungen du lot 2)",
+    "scripts/v10/schirm/proben/be/unterkunft-1.mjs:836-850 (« LA SEULE PORTE QUI RETIRE SANS RIEN LAISSER est le 🗑 de la maison … Aucune porte ne retire UNE occupation »)",
+    "scripts/v10/schirm/proben/be/unterkunft-2.mjs:1121-1126 (les trois Zuordnungen de VT2609-U01 : « Aucune porte ne supprime une Zuordnung : on REFERME les actives »)",
+    "scripts/v10/schirm/proben/be/unterkunft-2.mjs:2476 (retire l Aushang « BE-Probe Bettenplan » par la porte de SchwarzesBrett.jsx : bouton « .edp-del », title « Löschen », visible quand darfVerwalten ; `an.loeschen(a.id, r.text)` le retire POUR DE BON)"
+   ]
+  },
+  {
    "profil": "einsatzleiter",
    "nom": "be-hub",
    "fuer": [

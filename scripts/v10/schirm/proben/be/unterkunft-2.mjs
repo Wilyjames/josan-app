@@ -96,7 +96,7 @@ import { warten, schreibungenAbwarten, uhrSetzen, berlin, hatBetrag, zahl } from
 import { naviZu } from "../_a9-navi.mjs";
 // 24.09 — la maison d essai qui s en va (lot 1) : porte de retour mesuree
 // avant de poser, maison marquee, retrait relu apres rechargement.
-import { hausTuerMessen, hausProbeAnlegen, hausProbeRueckbau, mitRueckbau } from "./unterkunft-1.mjs";
+import { hausTuerMessen, hausProbeAnlegen, hausProbeRueckbau, hausReste, mitRueckbau } from "./unterkunft-1.mjs";
 
 // ---------- le jour du lauf et les chiffres d essai ----------
 /** Le jour de la campagne. Le lanceur pose deja l horloge ; chaque geste la
@@ -2428,6 +2428,159 @@ export const GESTE = {
       gewaehlter_faden: wahl && wahl.gewaehlt, gegenueber: wer.name,
       gesendet: text, blase: kam.lu, thema_der_blase: kam.lu.thema,
       blasen_vorher: wer.bubbles, blasen_nachher: kam.lu.anzahl, uhr: nav.uhr,
+    } };
+  },
+};
+
+// ============================================================
+//  24.09.2026 — LE SEMOIR DE MENAGE « uk-reste-abbau » : HORS DES ANCRES,
+//  JOUE PAR LE CONDUCTEUR (BE-SEMOIRE.json, cle « saat », fuer: ["unterkunft"]).
+//
+//  CE QU IL RETIRE, ET POURQUOI CE SONT DEUX PORTES DIFFERENTES.
+//   · la maison d essai « BE-UK belegung 2026-10-07 #1 » (quatre sejours de
+//     M01 poses par un tour avant que ce lot ait son propre retrait, un PASS
+//     anterieur a la regle « chaque lot retire ce qu il pose ») : AUCUNE
+//     porte ne retire UN sejour seul (`einquartieren` n a pas de porte
+//     inverse par lit) ; le 🗑 de LA MAISON emporte tout en cascade
+//     (`hausProbeRueckbau`, lot 1 — deja la porte de ce module pour ses
+//     propres maisons d essai), et la maison EST du lot : son nom porte la
+//     marque BE-UK, jamais une maison du monde ;
+//   · l Aushang « BE-Probe Bettenplan » du Schwarzes Brett (S140,
+//     `unterkunft-schwarzes-brett` plus haut) : `SchwarzesBrett.jsx` rend un
+//     bouton `.edp-del` (« × », title « Löschen ») sur CHAQUE carte, visible
+//     des que `darfVerwalten` est vrai pour ce compte (grep « edp-del » dans
+//     src/modules/anschlaege/components/SchwarzesBrett.jsx) ; son clic ouvre
+//     la MEME boite que les autres gestes destructeurs de ce fichier
+//     (« .modal.frage-box », motif Pflicht, `frageBeantworten`), et
+//     `anschlaegeRepository.loeschen` retire l annonce POUR DE BON — elle ne
+//     revient pas au tableau du monde (« verschwindet endgültig »,
+//     04.09.2026 ; les Lesebestätigungen deja donnees restent, mais rien de
+//     ce menage n en depend).
+//
+//  CE QU IL NE TOUCHE JAMAIS. Les trois « BE-Probe Zuordnung » de
+//  VT2609-U01 Mannheim (maison DU MONDE) sont deja refermees a chaque rejeu
+//  de « unterkunft-zuordnung-beenden » par `altlastSchliessen` (plus haut) :
+//  aucune porte ne les SUPPRIME (U01 n a pas de 🗑, et lui en poser un
+//  emporterait une maison du monde). Le contrat « BE-Probe Vermieter »
+//  beendet sur U01 n a pas davantage de porte de suppression (seul ⏹/↺
+//  existe, et le retrait de ce lot le laisse au repos, « beendet », jamais
+//  absent). Les deux restent A LA FENETRE FINALE (schluss-reste.json) : la
+//  seule porte qui les emporterait est le 🗑 d une maison du monde, exclu
+//  ici (REZEPTE §4.1/§4.2, « ne pas effacer les donnees de test »).
+//
+//  IDEMPOTENT. Chaque sous-geste RELIT l absence avant d agir : une maison
+//  deja partie ou un Aushang deja retire ne redeclenchent rien, et le
+//  semoir rend PASS des que les deux relectures sont vides.
+// ============================================================
+export const SAAT = {
+  "uk-reste-abbau": async (page, o, g) => {
+    const anker = "uk-reste-abbau";
+    const HAUS_PRAEFIX = "BE-UK belegung 2026-10-07";
+    const AUSHANG_PRAEFIX = "BE-Probe Bettenplan";
+
+    // ---- ① la maison d essai et ses quatre sejours : le 🗑 de la maison ----
+    const avantHaus = await hausReste(page, o, HAUS_PRAEFIX);
+    const haus = await hausProbeRueckbau(page, o, HAUS_PRAEFIX,
+      motiv(anker, "BE-Probe: Haus vor dem eigenen Rueckbau dieses Lots angelegt, jetzt mit seinen Aufenthalten entfernt"));
+    if (!haus.ok) {
+      return { statut: "FAIL", lu: { avant: avantHaus.namen || [], haus },
+        grund: `la maison d essai « ${HAUS_PRAEFIX}* » ne se laisse pas retirer : ${haus.grund}` };
+    }
+
+    // ---- ② l Aushang « BE-Probe Bettenplan » du Schwarzes Brett : son × ----
+    const nav = await zuMitteilungen(page, o);
+    if (!nav.ok) {
+      return { statut: "BLOCKED", lu: { haus_geloescht: haus.geloescht, haus_rien_a_faire: haus.nichts },
+        grund: `la maison d essai est retiree, mais l ecran Mitteilungen n est pas atteint pour le Schwarzes Brett : ${nav.grund}` };
+    }
+    const sek = await bis(page, () => !!document.querySelector("section.anschlaege"), null, (x) => x, 40);
+    if (!sek.ok) {
+      return { statut: "BLOCKED", lu: { haus_geloescht: haus.geloescht },
+        grund: "la section « section.anschlaege » (SCHWARZES BRETT) ne se rend pas en 40 s : impossible de constater l absence ou la presence de l Aushang" };
+    }
+    const lireAushaenge = () => page.evaluate((p) => {
+      const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+      const sec = document.querySelector("section.anschlaege");
+      if (!sec) return null;
+      return [...sec.querySelectorAll(".an-item")]
+        .map((x) => n((x.querySelector(".an-item-titel") || {}).innerText).replace(/^📌\s*/, ""))
+        .filter((t) => t.startsWith(p));
+    }, AUSHANG_PRAEFIX);
+    const aushangLoeschenKlick = (titel) => page.evaluate((t) => {
+      const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+      const sec = document.querySelector("section.anschlaege");
+      if (!sec) return { ok: false, grund: "section.anschlaege absente" };
+      const item = [...sec.querySelectorAll(".an-item")]
+        .find((x) => n((x.querySelector(".an-item-titel") || {}).innerText).replace(/^📌\s*/, "") === t);
+      if (!item) return { ok: false, grund: `aucun Aushang « ${t} » a l ecran` };
+      const b = item.querySelector("button.edp-del");
+      if (!b) return { ok: false, grund: "le bouton « × » (edp-del) n est pas rendu sur cette carte : darfVerwalten refuse peut-etre a ce compte" };
+      if (b.disabled) return { ok: false, grund: "le bouton « × » est desactive" };
+      b.scrollIntoView({ block: "center", behavior: "instant" });
+      const r = b.getBoundingClientRect();
+      const oben = document.elementFromPoint(Math.round(r.left + r.width / 2), Math.round(r.top + r.height / 2));
+      b.click();
+      return { ok: true, getroffen: !!oben && (oben === b || b.contains(oben) || oben.contains(b)) };
+    }, titel);
+
+    const geloeschte = [];
+    for (let tour = 0; tour < 6; tour++) {
+      const reste = await lireAushaenge();
+      if (!reste || !reste.length) break;
+      const titel = reste[0];
+      const klick = await aushangLoeschenKlick(titel);
+      if (!klick.ok) {
+        return { statut: "FAIL", lu: { haus_geloescht: haus.geloescht, aushaenge_avant: reste, geloeschte },
+          grund: `« × » sur l Aushang « ${titel} » : ${klick.grund}` };
+      }
+      const boite = await frageBeantworten(page,
+        motiv(anker, "BE-Probe: Aushang der Rezeptur entfernt, die Tuer des × existiert fuer dieses Konto"), { sekunden: 12 });
+      if (!boite.ok) {
+        return { statut: "FAIL", lu: { haus_geloescht: haus.geloescht, aushaenge_avant: reste, geloeschte, boite },
+          grund: `la boite « Diesen Anschlag löschen? » de « ${titel} » : ${boite.grund}` };
+      }
+      const parti = await bis(page, (t) => {
+        const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+        const sec = document.querySelector("section.anschlaege");
+        const titres = sec ? [...sec.querySelectorAll(".an-item .an-item-titel")].map((x) => n(x.innerText).replace(/^📌\s*/, "")) : [];
+        return { da: titres.includes(t), titres };
+      }, titel, (x) => !x.da, 60);
+      geloeschte.push({ titel, ok: parti.ok, boite_titel: boite.gelesen && boite.gelesen.titel });
+      if (!parti.ok) {
+        return { statut: "FAIL", lu: { haus_geloescht: haus.geloescht, geloeschte },
+          grund: `« ${titel} » est toujours au tableau 60 s apres le « OK, löschen » de la boite` };
+      }
+    }
+
+    // ---- ③ UN rechargement, relecture finale des deux portes ----
+    const schreibungen = await schreibungenAbwarten(page, 120);
+    try { await page.reload({ waitUntil: "networkidle2" }); }
+    catch (e) { return { statut: "FAIL", lu: { haus_geloescht: haus.geloescht, geloeschte, schreibungen },
+      grund: `le rechargement final a echoue : ${String((e && e.message) || e).slice(0, 120)}` }; }
+    await warten(1500);
+    const zurueck = await zuMitteilungen(page, o);
+    const apresAushaenge = zurueck.ok ? await lireAushaenge() : null;
+    const apresHaus = await hausReste(page, o, HAUS_PRAEFIX);
+    if (apresAushaenge && apresAushaenge.length) {
+      return { statut: "FAIL", lu: { geloeschte, apres_neuladen: apresAushaenge, haus_apres: apresHaus.namen },
+        grund: `apres rechargement, « ${apresAushaenge.join(", ")} » est de retour au Schwarzes Brett : le retrait n a pas tenu` };
+    }
+    if (!zurueck.ok) {
+      return { statut: "FAIL", lu: { geloeschte, haus_apres: apresHaus.namen },
+        grund: `apres rechargement, l ecran Mitteilungen n est pas revenu pour relire l absence de l Aushang : ${zurueck.grund}` };
+    }
+    if (!apresHaus.ok || apresHaus.namen.length) {
+      return { statut: "FAIL", lu: { geloeschte, haus_apres: apresHaus.namen },
+        grund: `apres rechargement, l onglet Unterkünfte porte encore une maison « ${HAUS_PRAEFIX}* » : ${apresHaus.namen ? JSON.stringify(apresHaus.namen) : apresHaus.grund}` };
+    }
+    return { statut: "PASS", lu: {
+      maison: { praefix: HAUS_PRAEFIX, avant: avantHaus.namen || [], geloescht: haus.geloescht, rien_a_faire: haus.nichts },
+      aushang: { praefix: AUSHANG_PRAEFIX, retires: geloeschte },
+      fenetre_finale: [
+        "3x BE-Probe Zuordnung sur VT2609-U01 Mannheim (refermees par altlastSchliessen a chaque rejeu, jamais supprimees : aucune porte)",
+        "contrat BE-Probe Vermieter beendet sur VT2609-U01 Mannheim (aucune porte de suppression, seul ⏹/↺ existe)",
+      ],
+      apres_neuladen: { aushaenge: apresAushaenge, maisons: apresHaus.namen },
     } };
   },
 };

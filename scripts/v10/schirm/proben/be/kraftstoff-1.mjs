@@ -2994,3 +2994,84 @@ async function korrigierenTunIntern(page, schluessel, betragNeu, grundText) {
   torMerken(attendu.carte);   // `freigabeKorrigieren` appelle `monatsTor`
   return { ok: true, carte: attendu.carte, dauer_s: attendu.dauer_s };
 }
+
+// ============================================================
+//  24.09.2026 — LE SEMOIR DE MENAGE « ks-reste-abbau » : HORS DES ANCRES,
+//  JOUE PAR LE CONDUCTEUR (BE-SEMOIRE.json, cle « saat », fuer: ["kraftstoff"]).
+//
+//  POURQUOI. La semence UNIQUE « … · BE-KS1 » de 7ee84b9f (avant les
+//  chaines A/R/V/B du 23.09.2026, voir l en-tete de ce fichier) a laisse une
+//  Anfrage ORPHELINE : Schicht B05 du 01.10, « offline eingereicht », SANS
+//  Vorschlag ni Freigabe, et son texte ne porte NI « -A » NI « -R » NI
+//  « -V » NI « -B » — aucun consommateur actuel ne la reconnait
+//  (`traegtKette` ne mord que sur un jeton ENTIER, jamais sur « BE-KS1 »
+//  seul). Elle reste « eingereicht » (orange) au Leitstand pour toujours,
+//  sans qu aucune des dix ancres de ce fichier ne la touche jamais.
+//
+//  LA PORTE. Le Leitstand peut REFUSER une Anfrage eingereicht par
+//  « ✕ Ablehnen » (`ablehnenTunIntern`, deja ecrite plus haut pour
+//  `kraftstoff-ablehnen`) : c est une porte qui existe pour CETTE carte
+//  precisement (aucun mois ne la garde, une Anfrage « offline eingereicht »
+//  n a pas de Freigabe a defaire), et le motif du refus est visible du
+//  Mitarbeiter — un menage qui se signe, jamais un silence.
+//
+//  IDEMPOTENT. Le menage RELIT d abord une carte deja refusee PAR LUI (motif
+//  « BE-KS1 reste-abbau », .kf-abl) : trouvee, il ne repose rien. Sans carte
+//  orange ni carte deja refusee par lui, il rend PASS « rien a faire » — la
+//  semence unique a pu deja etre nettoyee, ou n a jamais existe sous ce
+//  compte. Un SEUL objet est vise : le premier « BE-KS1 » NU (sans lettre de
+//  chaine) trouve « eingereicht » ; jamais une carte -A/-R/-V/-B (chaines
+//  vivantes, jouees par les dix ancres de ce fichier), jamais une carte de
+//  la campagne (le filtre `BARE` ne mord que sur « BE-KS1 »).
+// ============================================================
+export const SAAT = {
+  "ks-reste-abbau": async (page, o, g) => {
+    await toastsHorchen(page);
+    await toastsLeeren(page);
+    const ecran = await zumLeitstand(page, o);
+    if (!ecran.ok) return { statut: "BLOCKED", grund: ecran.grund };
+    const v = await volet(page, VOLET.anfragen);
+    if (!v.ok) return { statut: "BLOCKED", grund: v.grund };
+
+    // « BE-KS1 » sans lettre de chaine : ni -A, ni -R, ni -V, ni -B, jamais
+    // au milieu d un mot plus long (« BE-KS10 » par exemple).
+    const BARE = /BE-KS1(?![\w-])/;
+    const SPUR_MOTIF = "BE-KS1 reste-abbau";
+    const treffer = (c) => BARE.test(String(c.gruppe || "")) || BARE.test(String(c.txt || ""));
+
+    const liste = await anfragenLesen(page);
+    const cartesBe = liste.filter(treffer);
+    const dejaTraitee = cartesBe.find((c) => c.pastille === "rot" && String(c.ablehnungsgrund || "").includes(SPUR_MOTIF));
+    if (dejaTraitee) {
+      return { statut: "PASS", lu: { deja_traitee: true, carte: dejaTraitee.txt, cartes_be_ks1_vues: cartesBe.length } };
+    }
+    const orange = cartesBe.find((c) => c.pastille === "orange");
+    if (!orange) {
+      return { statut: "PASS", lu: { rien_a_faire: true,
+        cartes_be_ks1_vues: cartesBe.map((c) => ({ nom: c.name, gruppe: c.gruppe, pastille: c.pastille })) } };
+    }
+    if (orange.gesperrt) {
+      return { statut: "BLOCKED", lu: { carte: orange.txt },
+        grund: "l ecran affiche « 🔒 Kein Schreibrecht „Kraftstoff“ — Freigabe und Ablehnung sind entzogen. » : le droit du domaine a ete retire a ce compte" };
+    }
+
+    const grundText = `${SPUR_MOTIF} ${tagVon(g)} : Anfrage orpheline de la semence unique 7ee84b9f (Schicht B05 du `
+      + "01.10, offline eingereicht, sans Vorschlag), sans lettre de chaine reconnue par aucun consommateur actuel — refusee par le menage BE.";
+    const r = await ablehnenTunIntern(page, orange.schluessel, grundText, { name: orange.name });
+    const toast = await toastsWort(page);
+    if (!r.ok) {
+      const absage = monatsVerdikt(toast, `la porte « ✕ Ablehnen » (menage ks-reste-abbau) refuse la demande de « ${orange.name} »`);
+      if (absage) return { ...absage, lu: { carte: orange.txt, monat_der_karte: monatDerKarte(orange), toasts: toast } };
+      return { statut: r.carte ? "FAIL" : "BLOCKED", lu: { carte: orange.txt, toasts: toast }, grund: r.grund };
+    }
+
+    const zurueck = await nachladenUndZurueck(page, o, VOLET.anfragen);
+    if (!zurueck.ok) return { statut: "FAIL", lu: { carte: r.carte.txt }, grund: `rechargement final : ${zurueck.grund}` };
+    const apres = (await anfragenLesen(page)).find((c) => c.schluessel === orange.schluessel);
+    if (!apres || apres.pastille !== "rot" || !String(apres.ablehnungsgrund || "").includes(SPUR_MOTIF)) {
+      return { statut: "FAIL", lu: { avant: orange.txt, apres: apres ? apres.txt : "carte absente de l ecran" },
+        grund: "apres rechargement, la carte ne relit pas son refus avec le motif du menage BE" };
+    }
+    return { statut: "PASS", lu: { carte_avant: orange.txt, carte_apres: apres.txt, motif: grundText, toasts: toast } };
+  },
+};

@@ -2249,3 +2249,136 @@ async function fahrtAbwarten(page, baustelle, ort, sekunden = 240) {
   return { ok: !!karte, karte, toasts: [...vus.values()], fehler: neu.find((t) => t.typ === "err") || null,
     dauer_s: Math.round((Date.now() - t0) / 100) / 10 };
 }
+
+// ============================================================
+//  24.09.2026 — LE SEMOIR DE MENAGE « fg-reste-abbau » : HORS DES ANCRES,
+//  JOUE PAR LE CONDUCTEUR, AVANT LE PROFIL (BE-SEMOIRE.json, cle « saat »,
+//  fuer: ["fahrgemeinschaft"]).
+//
+//  POURQUOI. Les tours d avant la regle « chaque lot retire ce qu il pose »
+//  ont laisse, sur le JOUR DE L HORLOGE (07.10, jamais le 08.10 ou joue
+//  l equipage de ce lot), trois residus marques BE qui faussent toute
+//  analyse de covoiturage de ce jour-la (ils tenaient M01, M03, M04, M05,
+//  M07, M09, M13 « unterwegs ») ou bloquent une case du Vorschlag :
+//   · cinq Fahrten manuelles « BE-FG2 … » (posees par le lot 2, PASS
+//     anterieur au retrait) : deja mises a la corbeille par une autre
+//     fenetre le 24.09 a 02h00 (motif « BE Reparatur 24.09 », 0 Fahrt
+//     active relue, Papierkorb 7 — contre-verifie par le pupitre). Ce
+//     sous-geste RELIT seulement l absence (par `meineFahrtenLoeschen`, deja
+//     ecrite plus haut pour les Fahrten d essai de ce lot), et ne pose rien
+//     de nouveau s il n en retrouve plus aucune ;
+//   · la Fahrgemeinschaft « VT2609-B06 Nürnberg » (M14 Stefan Huber
+//     conducteur, M07 Kamil Nowak passager), confirmee par l ANCIEN lot
+//     einsatzleiter-4 au Treffpunkt « VT2609-BE-EL4 Treffpunkt », restee
+//     « Bestätigt » : exactement le cas que `halterLesen`/`fremdGrund`
+//     nomment deja plus haut (« celui qui l a posee … doit le rendre par
+//     ↩ Bestätigung zurücknehmen »). Ce lot n a jamais le droit de poser ni
+//     de reprendre l objet d un autre lot pour son PROPRE geste — mais ici
+//     c est NOTRE degat (elle empeche toute analyse BE-EL2 du 07.10 et tient
+//     deux hommes du monde pour toute la journee) : le menage la reprend par
+//     la MEME porte que ce fichier utilise pour rendre SES propres cartes au
+//     repos (`bestaetigung-zuruecknehmen`, data-geste), reconnue SEULEMENT a
+//     son Treffpunkt BE-EL4 (la preuve exigee), jamais a une carte sans
+//     marque ;
+//   · le probleme ⚠ ouvert dont le motif COMMENCE PAR « VT2609 · bloc BE
+//     (recette d'écran, 07.10.2026) » (pose par le lot mitarbeiter, motif
+//     marque VT2609-BE, be/mitarbeiter-4.mjs), toujours OUVERT : ferme par
+//     « ✓ klären », l unique porte de l onglet ⚠ (`problemKlaeren`, deja
+//     ecrite plus haut pour les cas « sonstiges » de ce lot).
+//
+//  IDEMPOTENT. Les trois sous-gestes RELISENT l absence avant d agir (aucune
+//  Fahrt « BE-FG2 », aucune carte au Treffpunkt BE-EL4/nommee B06, aucun cas
+//  ⚠ ouvert a ce motif) et rendent PASS sans rien reposer ni reprendre une
+//  seconde fois. LE JOUR EST TOUJOURS CELUI DE L HORLOGE (`tagSetzen`,
+//  jamais `zumTag`, qui vivrait sur le 08.10 de l equipage du lot).
+//
+//  CE QU IL NE TOUCHE JAMAIS : un objet SANS la marque BE, sauf la seule
+//  carte nommee ici (B06), dont le Treffpunkt BE-EL4 est la preuve exigee
+//  par l ordre du 24.09.
+// ============================================================
+export const SAAT = {
+  "fg-reste-abbau": async (page, o, g) => {
+    const anker = "fg-reste-abbau";
+    const TAG = "2026-10-07";
+    const EL4 = "VT2609-BE-EL4 Treffpunkt";
+    const B06 = "VT2609-B06";
+    const PROBLEM_MARKE = "VT2609 · bloc BE (recette d'écran, 07.10.2026)";
+    const lu = {};
+
+    // ---- ecran, jour de l horloge (jamais celui de l equipage du lot) ----
+    const auf = await zumBereich(page, o);
+    if (!auf.ok) return { statut: "BLOCKED", grund: `ecran Fahrgemeinschaft non atteint : ${auf.grund}` };
+    if (!(await tagSetzen(page, TAG))) {
+      return { statut: "BLOCKED", grund: `le champ de jour de l ecran n accepte pas ${TAG}` };
+    }
+
+    // ---- ① les cinq Fahrten « BE-FG2 … » : deja a la corbeille (24.09
+    //      02h00) — relecture, retrait si il en reparaissait une ----
+    if (!(await segmentZu(page, "🚗"))) {
+      return { statut: "BLOCKED", grund: "le segment « 🚗 Fahrten » n est pas offert par la barre" };
+    }
+    const fahrten = await meineFahrtenLoeschen(page, "BE-FG2", TAG, "fg-reste-abbau");
+    lu.fahrten_be_fg2 = { ok: fahrten.ok, offen_avant: fahrten.offen, retirees: fahrten.entfernt || 0, grund: fahrten.grund || "" };
+    if (!fahrten.ok) return { statut: "FAIL", lu, grund: `Fahrten « BE-FG2 » du ${TAG} : ${fahrten.grund}` };
+
+    // ---- ② la FG « VT2609-B06 Nürnberg » au Treffpunkt BE-EL4, toujours
+    //      « Bestätigt » : reprise par sa propre porte ----
+    if (!(await segmentZu(page, "✓"))) {
+      return { statut: "BLOCKED", lu, grund: "le segment « ✓ » (FG decidees du jour) n est pas offert par la barre" };
+    }
+    let karten = await kartenLesen(page, "✓");
+    let cible = (karten || []).find((k) => istGruen(k) && ((treffpunktVon(k) || "").includes(EL4) || k.name.includes(B06)));
+    if (!cible) {
+      lu.fg_b06 = { ok: true, deja_absente: true };
+    } else {
+      const sel = selVon(cible, EL4);
+      const motif = `${B06} Nürnberg · ${EL4} : Vorschlag confirme par l ancien lot einsatzleiter-4, residu du `
+        + `${TAG} qui empeche toute analyse de covoiturage du jour ; rendu au repos par le menage BE (fg-reste-abbau).`;
+      const r = await gesteSpielen(page, sel, "bestaetigung-zuruecknehmen", { boxen: [{ wert: motif, motif: true }], anker, pruef: istBernstein });
+      lu.fg_b06 = { avant: kurzKarte(cible), geste: kurz(r) };
+      if (!r.ok) return { statut: "FAIL", lu, grund: `« ${B06} » au Treffpunkt « ${EL4} » : ${r.grund}` };
+    }
+
+    // ---- ③ le probleme ⚠ ouvert du 07.10, motif marque ----
+    if (!(await segmentZu(page, "⚠"))) {
+      return { statut: "BLOCKED", lu, grund: "le segment « ⚠ Probleme » n est pas offert par la barre" };
+    }
+    const zeilesAvant = await problemeLesen(page);
+    const ouvert = (zeilesAvant || []).find((z) => z.offen && !z.geklaert && z.text.includes(PROBLEM_MARKE));
+    if (!ouvert) {
+      lu.probleme_be = { ok: true, deja_absent: true };
+    } else {
+      const kl = await problemKlaeren(page, PROBLEM_MARKE,
+        `${SPUR(anker)} : cas de recette du ${TAG} referme par le menage BE (fg-reste-abbau), lisible sous « Geklärt ».`, anker);
+      lu.probleme_be = kl;
+      if (!kl.ok) return { statut: "FAIL", lu, grund: `probleme ⚠ « ${PROBLEM_MARKE} » : ${kl.grund}` };
+    }
+
+    // ---- UN rechargement, relecture finale des trois portes (jamais
+    //      `neuLaden`/`zumTag`, qui reviendraient au 08.10 de l equipage) ----
+    const schreibungen = await schreibungenAbwarten(page, 240);
+    lu.rechargement = { schreibungen };
+    try { await page.reload({ waitUntil: "networkidle2" }); }
+    catch (e) { return { statut: "FAIL", lu, grund: `rechargement final : ${String((e && e.message) || e).slice(0, 160)}` }; }
+    let sideNav = false;
+    for (let i = 0; i < 80; i++) {
+      sideNav = await page.evaluate(() => !!document.querySelector(".side-nav"));
+      if (sideNav) break;
+      await warten(500);
+    }
+    if (!sideNav) return { statut: "FAIL", lu, grund: "aucune barre laterale 40 s apres le rechargement final" };
+    const auf2 = await zumBereich(page, o);
+    if (!auf2.ok) return { statut: "FAIL", lu, grund: `apres rechargement, ecran Fahrgemeinschaft non atteint : ${auf2.grund}` };
+    if (!(await tagSetzen(page, TAG))) return { statut: "FAIL", lu, grund: `apres rechargement, le champ de jour n accepte plus ${TAG}` };
+    if (!(await segmentZu(page, "✓"))) return { statut: "FAIL", lu, grund: "apres rechargement, le segment « ✓ » n est pas offert" };
+    karten = await kartenLesen(page, "✓");
+    const resteFremd = (karten || []).find((k) => istGruen(k) && ((treffpunktVon(k) || "").includes(EL4) || k.name.includes(B06)));
+    if (resteFremd) return { statut: "FAIL", lu, grund: `apres rechargement, « ${B06} » reste « Bestätigt » au Treffpunkt « ${EL4} »` };
+    if (!(await segmentZu(page, "⚠"))) return { statut: "FAIL", lu, grund: "apres rechargement, le segment « ⚠ » n est pas offert" };
+    const zeilesApres = await problemeLesen(page);
+    const resteOuvert = (zeilesApres || []).find((z) => z.offen && !z.geklaert && z.text.includes(PROBLEM_MARKE));
+    if (resteOuvert) return { statut: "FAIL", lu, grund: `apres rechargement, le cas « ${PROBLEM_MARKE} » reste OUVERT` };
+
+    return { statut: "PASS", lu: { ...lu, jour: TAG } };
+  },
+};
