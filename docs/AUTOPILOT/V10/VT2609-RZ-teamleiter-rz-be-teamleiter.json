@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-24T09:42:05.519Z",
+  "joue_le": "2026-09-24T10:14:15.214Z",
   "rapport": "VT2609-RZ-teamleiter-rz-be-teamleiter.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-teamleiter --filtre rz-be-teamleiter",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -21,7 +21,7 @@
         },
         {
           "ok": true,
-          "phrase": "SAAT|teamleiter|ziel-el-abbau · Semoir ziel-el-abbau (hors des 469) : PASS"
+          "phrase": "SAAT|teamleiter|aufgabe-gestern · Semoir aufgabe-gestern (hors des 469) : PASS"
         }
       ],
       "mesures": {
@@ -42,7 +42,7 @@
           "s": 0.2,
           "stand": {
             "seite": "DhlQMt9P",
-            "marke": "muxthwmumocbk",
+            "marke": "muw9ruihnci5w",
             "servi": "DhlQMt9P",
             "sw": "da",
             "aktiv": true,
@@ -59,31 +59,49 @@
           "gefragt": 1,
           "bekannt": 32
         },
-        "navi_wahl_koordination_ziele": {
+        "navi_wahl_koordination_alle_aufgaben": {
           "wo": "data-view",
           "imGruppe": 4,
           "imMenu": 33
         },
-        "geste:SAAT|teamleiter|ziel-el-abbau": {
+        "geste:SAAT|teamleiter|aufgabe-gestern": {
           "statut": "PASS",
           "lu": {
-            "titel": "BE-TL Ziel EL 2026-10-07",
-            "tag": "2026-10-07",
-            "konsument": "einsatzleiter/einsatzleiter-todos-ziele-bericht : PASS",
-            "entfernt": true,
-            "schreibungen": {
-              "ok": true,
-              "sekunden": 0,
-              "inFlight": 0
-            },
-            "wie": "Ziel retire par son poseur et absent apres rechargement"
+            "tag": "2026-10-06",
+            "zeilen": [
+              {
+                "titel": "BE-TL eskal 2026-10-06 #002",
+                "roh": "📌 BE-TL eskal 2026-10-06 #002",
+                "zugewiesen": true,
+                "unberuehrt": true,
+                "status_klasse": "wchip amber",
+                "meta": "Zugewiesen · von Teamleiter · Wichtig"
+              },
+              {
+                "titel": "BE-TL eskal 2026-10-06 #003",
+                "roh": "📌 BE-TL eskal 2026-10-06 #003",
+                "zugewiesen": true,
+                "unberuehrt": true,
+                "status_klasse": "wchip amber",
+                "meta": "Zugewiesen · von Teamleiter · Wichtig"
+              },
+              {
+                "titel": "BE-TL eskal 2026-10-06 #001",
+                "roh": "📌 BE-TL eskal 2026-10-06 #001",
+                "zugewiesen": true,
+                "unberuehrt": true,
+                "status_klasse": "wchip amber",
+                "meta": "Zugewiesen · von Teamleiter · Wichtig"
+              }
+            ],
+            "wie": "3 ligne(s) « BE-TL eskal … » assignee(s) (📌) et encore ouverte(s) (pastille amber) : relue(s), rien d ecrit ; 3 lignes marquees en tout (residu des tours 5 et 6, ou la relecture ratait l icone) : aufgabe-gestern-abbau les retire toutes"
           },
           "grund": "",
           "be": []
         }
       },
       "console_erreurs": [],
-      "ladungen": 3
+      "ladungen": 2
     }
   ],
   "verdict": "VERT",
@@ -95,7 +113,7 @@
     "lebt": true,
     "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
     "zustand": "angemeldet",
-    "sekunden": 4.1,
+    "sekunden": 3.1,
     "gesehen": {
       "seitenleiste": true,
       "maApp": false,
@@ -117,7 +135,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-24T09:44:22.000Z",
+    "echeance": "2026-09-24T10:42:24.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"
@@ -136,12 +154,12 @@
   },
   "takt_couloir_a_min": 180,
   "ladungen": {
-    "app": 4,
+    "app": 3,
     "garde": 1,
     "fremd": 0,
     "sondes_die_luden": 1,
-    "je_sonde": 3,
-    "hochrechnung_je_tag": 32,
+    "je_sonde": 2,
+    "hochrechnung_je_tag": 24,
     "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
     "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
   }

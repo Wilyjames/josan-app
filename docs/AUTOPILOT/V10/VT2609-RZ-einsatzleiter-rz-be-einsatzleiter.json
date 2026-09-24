@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-24T08:16:12.609Z",
+  "joue_le": "2026-09-24T10:22:40.467Z",
   "rapport": "VT2609-RZ-einsatzleiter-rz-be-einsatzleiter.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-einsatzleiter --filtre rz-be-einsatzleiter",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -29,26 +29,18 @@
         },
         {
           "ok": true,
-          "phrase": "BE|einsatzleiter|einsatzleiter-unbest-fall-erledigt · Bestätigungen — marquer un Planungs-Fall comme résolu : PASS"
+          "phrase": "BE|einsatzleiter|einsatzleiter-durch-klaerung-lohn · Durchführung › Klärungen des Lohnbüros — répondre (Bloc 13) : PASS"
         },
         {
           "ok": false,
-          "phrase": "BE|einsatzleiter|einsatzleiter-durch-klaerung-lohn · Durchführung › Klärungen des Lohnbüros — répondre (Bloc 13) : FAIL — la section « KLÄRUNGEN DES LOHNBÜROS » comptait 1 cas de l'identité « M03 Camille Perrin · 🚧 BE-LOHN-S68 · 2026-10-07 · Lohnbüro · 07.10., 10:08 — ❓ BE-LOHN-S68 : War der Mitarbeiter an diesem Tag wirklich auf der Baustelle? Bitte um Bestaetigung der Einsatzleitung. » et en compte 1 (1 → 1 au total) 240.7 s après l'envoi : le cas n'est pas passé « Antwort erhalten » (src/modules/lohn/klaerung.js:533) · l'écran a répondu : « Kollision: state:lohnklaerung »"
-        },
-        {
-          "ok": true,
-          "phrase": "BE|einsatzleiter|einsatzleiter-fg-fahrer-fehlt · Fahrgemeinschaft — « Fahrer fehlt » (cascade automatique depuis la Dur : PASS"
-        },
-        {
-          "ok": false,
-          "phrase": "4 erreur(s) console qu'aucune declaration n'attendait — la premiere : Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen"
+          "phrase": "6 erreur(s) console qu'aucune declaration n'attendait — la premiere : Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen"
         }
       ],
       "mesures": {
         "build_beim_start": {
-          "serviert": "DhlQMt9P",
-          "seite": "DhlQMt9P",
-          "nachgeladen": 0
+          "serviert": "CHFQuPkj",
+          "seite": "CHFQuPkj",
+          "nachgeladen": 1
         },
         "sprache": {
           "gesetzt": false,
@@ -59,24 +51,24 @@
         "sw_ruhe": {
           "ok": true,
           "navigiert": false,
-          "s": 0.1,
+          "s": 0.3,
           "stand": {
-            "seite": "DhlQMt9P",
-            "marke": "muxthvretqb7u",
-            "servi": "DhlQMt9P",
+            "seite": "CHFQuPkj",
+            "marke": "muxti8ytkite9",
+            "servi": "CHFQuPkj",
             "sw": "da",
             "aktiv": true,
             "installing": false,
             "waiting": false,
-            "build": "DhlQMt9P",
+            "build": "CHFQuPkj",
             "kontrolliert": true
           },
-          "servi": "DhlQMt9P",
-          "wie": "service worker au build de la page (DhlQMt9P)"
+          "servi": "CHFQuPkj",
+          "wie": "service worker au build de la page (CHFQuPkj)"
         },
         "bloc-be": {
           "profil": "einsatzleiter",
-          "gefragt": 5,
+          "gefragt": 3,
           "bekannt": 44
         },
         "navi_wahl_steuerung_cockpit": {
@@ -125,7 +117,8 @@
                 "M01 Jonas Weber",
                 "M02 Emre Kaya",
                 "M03 Camille Perrin",
-                "M04 Oliver Grant"
+                "M04 Oliver Grant",
+                "M05 Lukas Brandt"
               ]
             },
             "m01_do": {
@@ -223,7 +216,7 @@
               "relu_s": 0,
               "schreibungen": {
                 "ok": true,
-                "sekunden": 0,
+                "sekunden": 1,
                 "inFlight": 0
               },
               "ok": true
@@ -301,7 +294,7 @@
           },
           "schreibungen": {
             "ok": true,
-            "sekunden": 0,
+            "sekunden": 1,
             "inFlight": 0
           },
           "lu": {
@@ -310,9 +303,10 @@
                 "M01 Jonas Weber",
                 "M02 Emre Kaya",
                 "M03 Camille Perrin",
-                "M04 Oliver Grant"
+                "M04 Oliver Grant",
+                "M05 Lukas Brandt"
               ],
-              "benannt": 4,
+              "benannt": 5,
               "bestaetigt": 4,
               "uhrzeit": "08:00-16:00",
               "anr": "BE-EL2-A1",
@@ -336,6 +330,11 @@
                 {
                   "nm": "M04 Oliver Grant",
                   "fn": "175 SA W",
+                  "auto": false
+                },
+                {
+                  "nm": "M05 Lukas Brandt",
+                  "fn": "100 SI",
                   "auto": false
                 }
               ]
@@ -404,7 +403,7 @@
           "fehlen": [],
           "ok": true,
           "grund": "",
-          "laesst_im_monde": "trois Kästen « BE-EL2 … » (jeudi et vendredi de la semaine du geste ; le Probekasten aussi le samedi, m01 seul, pour la Freigabe-Probe), m01/m02 confirmes a leur place sur leurs Schichten du moyeu (source « telefon », motif VT2609 BE-EL2 · be-hub-bestaetigung · 2026-10-07 · Probe 20260924T081618), l A-Nummer BE-EL2-A1 (elle entre dans les « unbekannte Nummern » des Projekte tant que le Kasten vit), les cloches de nouvelle Schicht et de confirmation chez ces hommes. Retrait : `beHubAbbauen`, a la toute fin. Et la maison d essai « BE-UK be-hub-fg 2026-10-07 #n » (0 € par mois, aucun contrat, adresse Luisenplatz 1, 64283 Darmstadt) ou m01 et m02 sont loges le seul jeudi du Probekasten (depart commun de la Fahrgemeinschaft), avec la cloche « Unterkunft zugewiesen » chez chacun ; retiree par `beHubAbbauen` (🗑 de la maison, qui emporte ses sejours)."
+          "laesst_im_monde": "trois Kästen « BE-EL2 … » (jeudi et vendredi de la semaine du geste ; le Probekasten aussi le samedi, m01 seul, pour la Freigabe-Probe), m01/m02 confirmes a leur place sur leurs Schichten du moyeu (source « telefon », motif VT2609 BE-EL2 · be-hub-bestaetigung · 2026-10-07 · Probe 20260924T102245), l A-Nummer BE-EL2-A1 (elle entre dans les « unbekannte Nummern » des Projekte tant que le Kasten vit), les cloches de nouvelle Schicht et de confirmation chez ces hommes. Retrait : `beHubAbbauen`, a la toute fin. Et la maison d essai « BE-UK be-hub-fg 2026-10-07 #n » (0 € par mois, aucun contrat, adresse Luisenplatz 1, 64283 Darmstadt) ou m01 et m02 sont loges le seul jeudi du Probekasten (depart commun de la Fahrgemeinschaft), avec la cloche « Unterkunft zugewiesen » chez chacun ; retiree par `beHubAbbauen` (🗑 de la maison, qui emporte ses sejours)."
         },
         "geste:BE|einsatzleiter|einsatzleiter-unbest-erinnern": {
           "statut": "BLOCKED",
@@ -457,154 +456,6 @@
           "imGruppe": 7,
           "imMenu": 31
         },
-        "navi_wahl_kommunikation_best_tigungen": {
-          "wo": "data-view",
-          "imGruppe": 6,
-          "imMenu": 31
-        },
-        "be_el3_samstag_wieder": {
-          "ok": true,
-          "schritte": [
-            {
-              "plaetze_vorher": [
-                {
-                  "titel": "BE-EL2 Probekasten 2026-10-07",
-                  "d": 3,
-                  "tag": "Do",
-                  "farbe": "gruen",
-                  "samstag": false
-                },
-                {
-                  "titel": "BE-EL2 Probekasten 2026-10-07",
-                  "d": 4,
-                  "tag": "Fr",
-                  "farbe": "gruen",
-                  "samstag": false
-                },
-                {
-                  "titel": "BE-EL2 Probekasten 2026-10-07",
-                  "d": 5,
-                  "tag": "Sa",
-                  "farbe": "orange",
-                  "samstag": true
-                }
-              ]
-            },
-            {
-              "uhr": {
-                "ok": true,
-                "ziel": "2026-10-07T11:23:01.072Z",
-                "schon": false,
-                "grund": null
-              }
-            },
-            {
-              "erfasst": "Sa 08:00-16:00 · BE-EL2 Probekasten 2026-10-07",
-              "in_file_nach_s": 6.2,
-              "ok": true
-            },
-            {
-              "validiert": "M01 Jonas Weber · Sa 08:00-16:00 · BE-EL2 Probekasten 2026-10-07✓ bestätigt „VT2609 BE-EL2 · be-samstag-wieder · 2026-10-07 · Probe 20260924T081618“",
-              "gleiche_vorher": 1,
-              "weg_nach_s": 4.9,
-              "ok": true
-            },
-            {
-              "uhr_zurueck": {
-                "ok": true,
-                "offset": 1122221088,
-                "jetzt": "2026-10-07T08:01:59.280Z"
-              }
-            }
-          ],
-          "samstag": {
-            "titel": "BE-EL2 Probekasten 2026-10-07",
-            "d": 5,
-            "tag": "Sa",
-            "farbe": "orange",
-            "samstag": true
-          },
-          "farbe": "orange"
-        },
-        "be_el3_planungsfaelle_vorher": {
-          "abschnitt": "PLANUNGS-FÄLLE (1)",
-          "hinweis": "",
-          "board": true,
-          "faelle": [
-            {
-              "i": 0,
-              "kopf": "M01 Jonas Weber · 07.10., 10:02",
-              "text": "M01 Jonas Weber ist am 2026-10-10 abwesend (Urlaub), war aber für BE-EL2 Probekasten 2026-10-07 bestätigt eingeplant. Die Zuweisung wurde auf „pendeln\" gesetzt — Ersatz prüfen oder Einsatz anpassen.",
-              "knopfDa": true,
-              "unser": true
-            }
-          ]
-        },
-        "be_el3_planungsfaelle_nachher": {
-          "nachher": {
-            "abschnitt": "PLANUNGS-FÄLLE (0)",
-            "hinweis": "Keine offenen Planungs-Fälle. (2 entschieden)",
-            "board": true,
-            "faelle": []
-          },
-          "toasts": [
-            "Rückmeldung erfasst — wartet auf Validierung durch die Einsatzleitung",
-            "1 Schichten übernommen",
-            "1 bestätigte Zuweisung(en) wegen Abwesenheit auf „pendeln\" gesetzt — Einsatzleitung benachrichtigt.",
-            "Fall als entschieden markiert"
-          ],
-          "dauer_s": 5.7
-        },
-        "navi_menu_abgewartet_wochenplan": {
-          "s": 1.1,
-          "versuch": 0
-        },
-        "geste:BE|einsatzleiter|einsatzleiter-unbest-fall-erledigt": {
-          "statut": "PASS",
-          "lu": {
-            "woche": "Montag 05.10 – Sonntag 11.10.2026",
-            "fall": {
-              "kopf": "M01 Jonas Weber · 07.10., 10:02",
-              "text": "M01 Jonas Weber ist am 2026-10-10 abwesend (Urlaub), war aber für BE-EL2 Probekasten 2026-10-07 bestätigt eingeplant. Die Zuweisung wurde auf „pendeln\" gesetzt — Ersatz prüfen oder Einsatz anpassen.",
-              "knopf": "✓ Als entschieden markieren"
-            },
-            "vorher": {
-              "abschnitt": "PLANUNGS-FÄLLE (1)",
-              "offen": 1
-            },
-            "nachher": {
-              "abschnitt": "PLANUNGS-FÄLLE (0)",
-              "offen": 0,
-              "hinweis": "Keine offenen Planungs-Fälle. (2 entschieden)"
-            },
-            "toasts": [
-              "Rückmeldung erfasst — wartet auf Validierung durch die Einsatzleitung",
-              "1 Schichten übernommen",
-              "1 bestätigte Zuweisung(en) wegen Abwesenheit auf „pendeln\" gesetzt — Einsatzleitung benachrichtigt.",
-              "Fall als entschieden markiert"
-            ],
-            "verlauf": null,
-            "samstag_wieder": {
-              "ok": true,
-              "farbe": "orange",
-              "grund": null
-            },
-            "schreibungen": {
-              "ok": true,
-              "sekunden": 0,
-              "inFlight": 0
-            },
-            "nach_neuladen": {
-              "abschnitt": "PLANUNGS-FÄLLE (0)",
-              "offen": 0,
-              "hinweis": "Keine offenen Planungs-Fälle. (2 entschieden)"
-            }
-          },
-          "grund": "",
-          "be": [
-            "einsatzleiter-unbest-fall-erledigt"
-          ]
-        },
         "navi_wahl_kommunikation_durchf_hrung": {
           "wo": "data-view",
           "imGruppe": 6,
@@ -638,19 +489,17 @@
             "text": "M03 Camille Perrin · 🚧 BE-LOHN-S68 · 2026-10-07 · Lohnbüro · 07.10., 10:08 ⚖ BE-LOHN-S68 (0923212032) : Pruefung der Abbildung, Fall zum Wiederlesen angelegt. ❓ BE-LOHN-S68 : War der Mitarbeiter an diesem Tag wirklich auf der Baustelle? Bitte um Bestaetigung der Einsatzleitung. 💬 Antworten"
           },
           "gleiche_vorher": 1,
-          "gleiche_nachher": 1,
+          "gleiche_nachher": 0,
           "antwort": "VT2609 · Bloc BE · einsatzleiter-3 · 2026-10-07 — Funktionsprüfung am Bildschirm · BE-LOHN-S68 — die Schicht wurde geleistet, die Feststellung ist in der Durchführung nachgetragen.",
-          "abschnitt_nachher": "KLÄRUNGEN DES LOHNBÜROS (1)",
+          "abschnitt_nachher": null,
           "offen_vorher": 1,
-          "offen_nachher": 1,
-          "toasts": [
-            "Kollision: state:lohnklaerung"
-          ],
-          "dauer_s": 240.7,
+          "offen_nachher": 0,
+          "toasts": [],
+          "dauer_s": 5.4,
           "verlauf": null
         },
         "geste:BE|einsatzleiter|einsatzleiter-durch-klaerung-lohn": {
-          "statut": "FAIL",
+          "statut": "PASS",
           "lu": {
             "woche": "Montag 05.10 – Sonntag 11.10.2026",
             "abschnitt_vorher": "KLÄRUNGEN DES LOHNBÜROS (1)",
@@ -660,163 +509,28 @@
               "text": "M03 Camille Perrin · 🚧 BE-LOHN-S68 · 2026-10-07 · Lohnbüro · 07.10., 10:08 ⚖ BE-LOHN-S68 (0923212032) : Pruefung der Abbildung, Fall zum Wiederlesen angelegt. ❓ BE-LOHN-S68 : War der Mitarbeiter an diesem Tag wirklich auf der Baustelle? Bitte um Bestaetigung der Einsatzleitung. 💬 Antworten"
             },
             "gleiche_vorher": 1,
-            "gleiche_nachher": 1,
+            "gleiche_nachher": 0,
             "antwort": "VT2609 · Bloc BE · einsatzleiter-3 · 2026-10-07 — Funktionsprüfung am Bildschirm · BE-LOHN-S68 — die Schicht wurde geleistet, die Feststellung ist in der Durchführung nachgetragen.",
-            "abschnitt_nachher": "KLÄRUNGEN DES LOHNBÜROS (1)",
+            "abschnitt_nachher": null,
             "offen_vorher": 1,
-            "offen_nachher": 1,
-            "toasts": [
-              "Kollision: state:lohnklaerung"
-            ],
-            "dauer_s": 240.7,
+            "offen_nachher": 0,
+            "toasts": [],
+            "dauer_s": 5.4,
             "verlauf": null
           },
-          "grund": "la section « KLÄRUNGEN DES LOHNBÜROS » comptait 1 cas de l'identité « M03 Camille Perrin · 🚧 BE-LOHN-S68 · 2026-10-07 · Lohnbüro · 07.10., 10:08 — ❓ BE-LOHN-S68 : War der Mitarbeiter an diesem Tag wirklich auf der Baustelle? Bitte um Bestaetigung der Einsatzleitung. » et en compte 1 (1 → 1 au total) 240.7 s après l'envoi : le cas n'est pas passé « Antwort erhalten » (src/modules/lohn/klaerung.js:533) · l'écran a répondu : « Kollision: state:lohnklaerung »",
+          "grund": "",
           "be": [
             "einsatzleiter-durch-klaerung-lohn"
           ]
         },
-        "navi_wahl_unterkunft_fahrten_fahrgemeinschaft": {
-          "wo": "data-view",
-          "imGruppe": 2,
-          "imMenu": 31
-        },
-        "geste:BE|einsatzleiter|einsatzleiter-fg-fahrer-fehlt": {
-          "statut": "PASS",
-          "lu": {
-            "titel": "BE-EL4 Fahrerprobe 2026-10-07",
-            "fahrer": "M01 Jonas Weber",
-            "fahrzeug": "DA-VT 2605",
-            "tage": [
-              {
-                "spalte": 1,
-                "tag": "2026-10-06",
-                "m01_belegt": true,
-                "klasse": "neben",
-                "karten": [
-                  "VT2609-B01 Frankfurt 08:00-19:46"
-                ]
-              },
-              {
-                "spalte": 0,
-                "tag": "2026-10-05",
-                "m01_belegt": false,
-                "klasse": "abwesend",
-                "karten": [],
-                "abwesend": "urlaub 2026-10-05"
-              },
-              {
-                "spalte": 2,
-                "tag": "2026-10-07",
-                "m01_belegt": true,
-                "klasse": "neben",
-                "karten": [
-                  "VT2609-B05 Darmstadt 08:00-12:58"
-                ]
-              }
-            ],
-            "versuche": [],
-            "kasten": {
-              "tag": "2026-10-06",
-              "ok": true,
-              "neu": true,
-              "grund": ""
-            },
-            "tag": "2026-10-06",
-            "klasse": "neben",
-            "person": {
-              "ok": true,
-              "schon": false,
-              "name": "M01 Jonas Weber",
-              "funktion": "100 SI"
-            },
-            "fahrt": {
-              "ok": true,
-              "schon": false,
-              "fakten": [
-                "👤 Fahrer: M01 Jonas Weber",
-                "🚙 DA-VT 2605",
-                "📍 Abfahrtsort: VT2609-BE-EL4 Abfahrt Fahrerprobe",
-                "🧑‍🤝‍🧑 noch niemand"
-              ],
-              "chips": [
-                {
-                  "t": "🕓 05:30",
-                  "k": "wchip slate",
-                  "title": ""
-                },
-                {
-                  "t": "3 PLATZ/PLÄTZE FREI",
-                  "k": "wchip green",
-                  "title": ""
-                }
-              ]
-            },
-            "zeile_vorher": {
-              "chip": "○ NOCH NICHT BESTÄTIGT",
-              "stand": "offen"
-            },
-            "konstat": {
-              "ok": true,
-              "pastille_s": 2,
-              "toast": "✓ Nicht durchgeführt"
-            },
-            "fahrer_fehlt": {
-              "pastille": {
-                "t": "⚠ FAHRER FEHLT",
-                "k": "wchip red",
-                "title": "Sonstiges"
-              },
-              "fakten": [
-                "👤 Fahrer: M01 Jonas Weber",
-                "🚙 DA-VT 2605",
-                "📍 Abfahrtsort: VT2609-BE-EL4 Abfahrt Fahrerprobe",
-                "🧑‍🤝‍🧑 noch niemand"
-              ]
-            },
-            "zurueck": {
-              "ok": true,
-              "pastille_s": 2.2,
-              "toast": "✓ Noch nicht bestätigt"
-            },
-            "fahrer_zurueck": true,
-            "menage": {
-              "fahrt": {
-                "ok": true,
-                "schritte": [
-                  {
-                    "weg": true,
-                    "s": 1.6
-                  }
-                ]
-              },
-              "kasten": {
-                "ok": true,
-                "weg_nach_s": 7.7
-              }
-            },
-            "schreibungen": {
-              "ok": true,
-              "sekunden": 2.8,
-              "inFlight": 0
-            },
-            "nach_neuladen": {
-              "kasten": 0,
-              "fahrt": 0
-            },
-            "laesst_im_monde": "les lignes de Verlauf du constat, de son retrait, de la Fahrt et de la cascade du Kasten ; la Fahrt au Papierkorb ; les cloches « neue Schicht » puis « Baustelle gelöscht » chez m01"
-          },
-          "grund": "",
-          "be": [
-            "einsatzleiter-fg-fahrer-fehlt"
-          ]
-        },
         "schreibungen_vor_schliessen": {
-          "sekunden": 7.8,
+          "sekunden": 70.5,
           "noch_in_flug": 0
         }
       },
       "console_erreurs": [
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
         "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
         "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
         "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
@@ -856,7 +570,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-24T09:00:27.000Z",
+    "echeance": "2026-09-24T10:53:34.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"

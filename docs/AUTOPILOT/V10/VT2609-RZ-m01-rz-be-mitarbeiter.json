@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-24T09:41:12.799Z",
+  "joue_le": "2026-09-24T10:20:34.852Z",
   "rapport": "VT2609-RZ-m01-rz-be-mitarbeiter.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m01 --filtre rz-be-mitarbeiter",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -9,7 +9,7 @@
     {
       "nom": "rz-be-mitarbeiter",
       "origine": "VT2609 · bloc BE (BE-PLAN.json, profil mitarbeiter)",
-      "verdict": "VERT",
+      "verdict": "ROUGE",
       "assertions": [
         {
           "ok": true,
@@ -21,7 +21,35 @@
         },
         {
           "ok": true,
-          "phrase": "SAAT|mitarbeiter|urlaub-samstag-quittung · Semoir urlaub-samstag-quittung (hors des 469) : PASS"
+          "phrase": "BE|mitarbeiter|mitarbeiter-kraftstoff-beleg · Anträge › ⛽ Kraftstoff — Tankbeleg einreichen / nachreichen : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "BE|mitarbeiter|mitarbeiter-lohnabrechnung · Profil › Lohnabrechnungen herunterladen : PASS"
+        },
+        {
+          "ok": false,
+          "phrase": "BE|mitarbeiter|mitarbeiter-push · Profil › Benachrichtigungen (Push) : BLOCKED — PushOptIn a tranché et rend un message d'état, pas un geste : « Push ist auf diesem Server noch nicht eingerichtet — kommt mit dem neuen Server. ». État mesuré : kein_schluessel — le build servi par le staging n'embarque AUCUNE clé VITE_VAPID_PUBLIC_KEY (support complet, permission non refusée, service worker enregistré : il ne reste que la clé, lue par push.js dans `import.meta.env`). Geste de Wilfrid : une paire VAPID ; la clé PUBLIQUE dans .env (le build unique `npm run build` ne lit pas .env.staging, et il sert les deux mondes : elle partira aussi en production au prochain déploiement de production), puis `npm run deploy:staging` et BE-BUILD.txt refixé ; la clé privée, VAPID_PUBLIC_KEY, VAPID_SUBJECT et PUSH_DISPATCH_SECRET en secrets de l'Edge Function push-dispatch du projet Supabase du staging, fonction déployée (--no-verify-jwt). Aucune de ces clés n'existe aujourd'hui. L'application le dit correctement ; l'acte (s'abonner, puis se désabonner) ne se joue qu'une fois ce manque levé"
+        },
+        {
+          "ok": false,
+          "phrase": "BE|mitarbeiter|mitarbeiter-passwort · Profil › Passwort ändern : BLOCKED — geste non jouable par une recette : REZEPTE §1.3 (« aucun mot de passe n'est jamais tapé, lu ni écrit par une recette ») et §4.3. `savePassword()` change le mot de passe du compte mNN de la campagne, dont les profils Chrome portent la session : le jouer casserait toute reconnexion ultérieure. La section, ses deux champs `type=password`, son bouton 👁 (basculé et remis, effet relu) et son bouton « Passwort speichern » sont relevés dans `lu`. À jouer à la main par le pupitre, sur un compte jetable"
+        },
+        {
+          "ok": false,
+          "phrase": "BE|mitarbeiter|mitarbeiter-fahrzeug · Profil › Mein Fahrzeug — Übernahme/Rückgabe, Panne, Fahrzeug anfragen : FAIL — une seule des deux portes d'écriture a été posée et relue ; l'autre a échoué : ⚠ Panne melden : aucun toast en 25 s après la validation du motif ; 📝 Rückgabe / Protokoll : la signature et l'enregistrement du protocole ne sont pas posés (voir `protokoll_nicht_unterschrieben`)"
+        },
+        {
+          "ok": false,
+          "phrase": "BE|mitarbeiter|mitarbeiter-erstlogin · FirstLogin — premier démarrage (assistant de bienvenue) : BLOCKED — l'assistant de bienvenue n'est pas monté, et l'écran a été regardé 8.1 s : il ne s'ouvre que pour une fiche dont `setupOk` est ABSENT (grep src/legacy/App.jsx : `me&&!me.setupOk&&!nurLesen`), le semis de la campagne le pose à true sur les quinze fiches (grep src/modules/einsatzsteuerung/saat.js : l'unique `setupOk: true`), et l'assistant le repose lui-même en partant (grep App.jsx : `function FirstLogin`, son `const patch=(extra)=>`) — 1/7 champ(s) porté(s) par l'onglet Profil. AUCUNE porte de l'écran du Mitarbeiter ne remet setupOk à zéro : ses six tuiles (grep App.jsx : `<nav className=\"tabbar\">`) n'ouvrent ni les Stammdaten ni le mode démo. LA CHAÎNE EXISTE ET ELLE APPARTIENT AU PROFIL MASTER (ou chefin), entièrement jouable à l'écran et sans toucher le monde : Stammdaten → la section `t=\"DEMO-MODUS\"` (rendue sous isAdmin) → le bouton `tt(\"Demo-Modus starten\")` et sa question → `const setDemoMode=` → barre de démo → sélecteur → l'entrée `tt(\"Neuer Mitarbeiter (Einrichtung)\")` du DemoRolePicker → `const applyDemoRole=`, branche `if(v===\"new\")`, qui pose setupOk:false sur le premier Mitarbeiter des DONNÉES DE DÉMONSTRATION (grep src/lib/demoData.js) et ouvre l'assistant. Le mode démo coupe le magasin du vrai monde (grep src/lib/storage.js : `export function setDemo(v)`, `if(DEMO)return withFallback(MEM[key],fb)` pour la lecture, `if(DEMO){meldeSchreiben(key);return;}` pour l'écriture qui ne part pas) et la porte de retour est visible et active dans le même écran (le « ✕ » de la barre, grep App.jsx : `className=\"demo-exit\"`). L'autre chaîne, celle du monde réel (fiche neuve sans setupOk, grep `const neuerMitarbeiterMitSpur=`, puis « einladen », grep `const inviteMA=`), finit par une CONNEXION : une recette ne tape jamais de mot de passe (REZEPTE §1.3). Ce lot reste donc BLOCKED, la chaîne est à porter par un lot master-* ou gf-*. AUCUN NUMÉRO DE LIGNE dans ce motif : une autre fenêtre réécrit App.jsx d'heure en heure, et un numéro écrit ici serait faux avant d'être lu."
+        },
+        {
+          "ok": false,
+          "phrase": "BE|mitarbeiter|mitarbeiter-sans-fiche · Compte sans fiche — « Kein Mitarbeiter-Datensatz » : BLOCKED — le compte du joueur EST relié à une fiche Stammdaten : l'app rend son tabbar de Mitarbeiter (6 tuiles), jamais l'écran « Kein Mitarbeiter-Datensatz ». Cet écran demande un compte `profiles.role = \"mitarbeiter\"` dont NI `mitarbeiter_id` NI l'e-mail ne retrouvent une fiche (grep src/lib/profil-laden.js : `export function maStartZiel`, sortie `return { ziel: \"keine_akte\", name: null }` ; côté App.jsx, `const maOhneAkte=` le calcule et `tt(\"Kein Mitarbeiter-Datensatz\")` le rend), et il ne se rend QUE tant qu'aucune session n'est posée (`const maOhneAkte=!!account&&!session`) : une fois le routage fait, aucune navigation n'y ramène. CETTE PRÉCONDITION N'A AUCUNE CHAÎNE D'ÉCRAN, vérifié porte par porte : la seule porte de toute l'app qui crée un compte de rôle mitarbeiter est « einladen » des Stammdaten (grep App.jsx : `const inviteMA=`, sous isAdmin), et son `callAdmin({action:\"invite\",…})` attache TOUJOURS `mitarbeiter_id:m.id` d'une fiche existante ; produire l'orphelin exigerait de SUPPRIMER ensuite la fiche d'un compte invité, c'est-à-dire casser le monde de la campagne sur un objet qui n'est pas à nous (règle F). Aucun autre lot du balayage ne le sème. Reste l'écriture directe au pupitre (une ligne `profiles` de rôle mitarbeiter, `mitarbeiter_id` orphelin), hors de portée d'une recette. AUCUN NUMÉRO DE LIGNE dans ce motif : App.jsx est réécrit d'heure en heure par une autre fenêtre, les ancres ci-dessus se greppent."
+        },
+        {
+          "ok": false,
+          "phrase": "6 erreur(s) console qu'aucune declaration n'attendait — la premiere : Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen"
         }
       ],
       "mesures": {
@@ -42,7 +70,7 @@
           "s": 0.2,
           "stand": {
             "seite": "DhlQMt9P",
-            "marke": "muxthwfat9uab",
+            "marke": "muxthwgov184f",
             "servi": "DhlQMt9P",
             "sw": "da",
             "aktiv": true,
@@ -57,131 +85,310 @@
         "profil_einzig": "mitarbeiter",
         "bloc-be": {
           "profil": "mitarbeiter",
-          "gefragt": 1,
+          "gefragt": 7,
           "bekannt": 45
         },
-        "geste:SAAT|mitarbeiter|urlaub-samstag-quittung": {
+        "geste:BE|mitarbeiter|mitarbeiter-kraftstoff-beleg": {
           "statut": "PASS",
           "lu": {
-            "marke": "BE-EL2 Freigabe-Probe",
-            "tag": "2026-10-10",
-            "antraege": {
-              "grille": true,
-              "alle": 11,
-              "zeilen": [
-                {
-                  "texte": "🏖 Urlaub / Abwesenheit Urlaub – BE-EL2 Freigabe-Probe · Samstag 2026-10-10 · Probe der Einsatz-Freigabe (BE-Lauf, kein Urlaubstag) · 2026-10-10→2026-10-10 STORNIERT",
-                  "status": "storniert",
-                  "unser": true
-                }
-              ]
-            },
-            "plan_samstag": {
-              "tag": true,
-              "karten": [
-                {
-                  "baustelle": "BE-EL2 Probekasten 2026-10-07",
-                  "uhrzeit": "08:00-16:00",
-                  "pille": "⏳ unsicher",
-                  "klasse": "mcard storno"
-                }
-              ],
-              "unsere": [
-                {
-                  "baustelle": "BE-EL2 Probekasten 2026-10-07",
-                  "uhrzeit": "08:00-16:00",
-                  "pille": "⏳ unsicher",
-                  "klasse": "mcard storno"
-                }
-              ],
-              "abwesend": false
-            },
-            "entfaltet": {
-              "ok": true,
-              "periode": {
-                "ok": true,
-                "geklickt": true,
-                "items": 23,
-                "gruppen": 20,
-                "gruppen_zu": 20,
-                "zu_erledigen": "66",
-                "periode": "Woche"
-              },
-              "modus": {
-                "ok": true,
-                "geklickt": true,
-                "items": 23,
-                "gruppen": 20,
-                "gruppen_zu": 20,
-                "zu_erledigen": "66",
-                "periode": "Alle"
-              },
-              "gruppen": {
-                "ok": true,
-                "geoeffnet": 0,
-                "items": 89,
-                "gruppen": 0,
-                "gruppen_zu": 0,
-                "zu_erledigen": "66",
-                "periode": "Alle"
-              },
-              "nachher": {
-                "ok": true,
-                "items": 89,
-                "gruppen": 0,
-                "gruppen_zu": 0,
-                "zu_erledigen": "66",
-                "periode": "Alle"
-              },
-              "grund": null
-            },
-            "glocke": {
-              "offen": true,
-              "anzahl": 89,
-              "treffer": [
-                {
-                  "x": "2026-10-10 → 2026-10-10 — Antrag storniert — Urlaub zurückgebucht",
-                  "klasse": "nc-item p-wichtig"
-                }
-              ]
-            },
-            "neuladen": {
-              "ok": true,
-              "ruhe": {
-                "erster": {
-                  "ok": true,
-                  "sekunden": 0,
-                  "inFlight": 0
-                },
-                "zweiter": {
-                  "ok": true,
-                  "sekunden": 0,
-                  "inFlight": 0
-                },
-                "ok": true
-              }
-            },
-            "nach_neuladen": {
-              "grille": true,
-              "alle": 11,
-              "zeilen": [
-                {
-                  "texte": "🏖 Urlaub / Abwesenheit Urlaub – BE-EL2 Freigabe-Probe · Samstag 2026-10-10 · Probe der Einsatz-Freigabe (BE-Lauf, kein Urlaubstag) · 2026-10-10→2026-10-10 STORNIERT",
-                  "status": "storniert",
-                  "unser": true
-                }
-              ]
-            }
+            "mitarbeiter": "M01 Jonas Weber",
+            "porte": "➕ Beleg nachreichen (n°249)",
+            "marque": "BE2609 mitarbeiter-kraftstoff-anfrage · BE-KS1-A",
+            "betrag_nachtrag": "0,00 €",
+            "anhaenge_vorher": 2,
+            "anhaenge_nachher": 3,
+            "karte": "⭐ Besonderheit ANGENOMMEN 10:00 „Material abholen · BE2609 mitarbeiter-kraftstoff-anfrage · BE-KS1-A“ ● Rheinstr. 5, 64293 Darmstadt ○ Rheinstr. 5, 64293 Darmstadt — BE2609 mitarbeiter-kraftstoff-anfrage · BE-KS1-A ◉ Rheinstr. 5, 64293 Darmstadt ≈ 0 km ⇄ Vorschlag: 0,00 € ✓ Freigegeben: 0,00 € Gesendet: 0,00 € 💬 Nachrichten zum Tankbeleg (0) ▾ 🧾 Beleg: 0,00 €📎 1📎 2📎 3 ↩ Prüfung wieder geöffnet · 0,00 € — BE-KS1 ",
+            "hinweis": "0 € est le montant que l ecran lui-meme prescrit pour un second cliche du MEME ticket : il n ajoute ni argent ni dette",
+            "anker": "mitarbeiter-kraftstoff-beleg"
           },
           "grund": "",
-          "be": []
+          "be": [
+            "mitarbeiter-kraftstoff-beleg"
+          ]
+        },
+        "geste:BE|mitarbeiter|mitarbeiter-lohnabrechnung": {
+          "statut": "PASS",
+          "lu": {
+            "zeile": "Oktober 2026 BE-LOHN4-M01-Probe-2026-10.pdf Herunterladen",
+            "datei": "BE-LOHN4-M01-Probe-2026-10.pdf",
+            "datenlaenge": 572,
+            "zeilen": 1
+          },
+          "grund": "",
+          "be": [
+            "mitarbeiter-lohnabrechnung"
+          ]
+        },
+        "geste:BE|mitarbeiter|mitarbeiter-push": {
+          "statut": "BLOCKED",
+          "lu": {
+            "zustand": "ni chip actif ni bouton d'activation",
+            "entschieden": true,
+            "chips": [],
+            "knoepfe": [],
+            "hinweis": "Push ist auf diesem Server noch nicht eingerichtet — kommt mit dem neuen Server.",
+            "text": "🔔 BENACHRICHTIGUNGEN Push aufs Handy — Schicht-Zuweisungen, Änderungen und Erinnerungen, auch bei geschlossener App. Push ist auf diesem Server noch nicht eingerichtet — kommt mit dem neuen Server.",
+            "diagnostic": {
+              "serviceWorker": true,
+              "pushManager": true,
+              "notification": true,
+              "permission": "default",
+              "registriert": true,
+              "etat": "kein_schluessel"
+            }
+          },
+          "grund": "PushOptIn a tranché et rend un message d'état, pas un geste : « Push ist auf diesem Server noch nicht eingerichtet — kommt mit dem neuen Server. ». État mesuré : kein_schluessel — le build servi par le staging n'embarque AUCUNE clé VITE_VAPID_PUBLIC_KEY (support complet, permission non refusée, service worker enregistré : il ne reste que la clé, lue par push.js dans `import.meta.env`). Geste de Wilfrid : une paire VAPID ; la clé PUBLIQUE dans .env (le build unique `npm run build` ne lit pas .env.staging, et il sert les deux mondes : elle partira aussi en production au prochain déploiement de production), puis `npm run deploy:staging` et BE-BUILD.txt refixé ; la clé privée, VAPID_PUBLIC_KEY, VAPID_SUBJECT et PUSH_DISPATCH_SECRET en secrets de l'Edge Function push-dispatch du projet Supabase du staging, fonction déployée (--no-verify-jwt). Aucune de ces clés n'existe aujourd'hui. L'application le dit correctement ; l'acte (s'abonner, puis se désabonner) ne se joue qu'une fois ce manque levé",
+          "be": [
+            "mitarbeiter-push"
+          ]
+        },
+        "geste:BE|mitarbeiter|mitarbeiter-passwort": {
+          "statut": "BLOCKED",
+          "lu": {
+            "felder_vorher": [
+              "password",
+              "password"
+            ],
+            "felder_sichtbar": [
+              "text",
+              "text"
+            ],
+            "felder_wieder": [
+              "password",
+              "password"
+            ],
+            "auge": {
+              "ok": true,
+              "text": "👁 Passwort anzeigen",
+              "sichtbar": true,
+              "rechteck": {
+                "x": 97,
+                "y": 442,
+                "b": 128,
+                "h": 16
+              }
+            },
+            "auge_zurueck": {
+              "ok": true,
+              "text": "🙈 verbergen",
+              "sichtbar": true,
+              "rechteck": {
+                "x": 97,
+                "y": 442,
+                "b": 81,
+                "h": 16
+              }
+            },
+            "zwei_passwortfelder": true,
+            "speichern_knopf": {
+              "text": "Passwort speichern",
+              "picto": "P",
+              "klasse": "btn-prim",
+              "aus": false
+            },
+            "hinweis": "Mindestens 6 Zeichen. Ändert dein Login-Passwort.",
+            "gespielt": [
+              "la section est atteinte et lue",
+              "le bouton 👁/🙈 bascule les deux champs password ↔ text et les ramène"
+            ],
+            "nicht_gespielt": [
+              "la frappe d'un mot de passe",
+              "les deux gardes (6 caractères, saisies identiques)",
+              "supabase.auth.updateUser"
+            ]
+          },
+          "grund": "geste non jouable par une recette : REZEPTE §1.3 (« aucun mot de passe n'est jamais tapé, lu ni écrit par une recette ») et §4.3. `savePassword()` change le mot de passe du compte mNN de la campagne, dont les profils Chrome portent la session : le jouer casserait toute reconnexion ultérieure. La section, ses deux champs `type=password`, son bouton 👁 (basculé et remis, effet relu) et son bouton « Passwort speichern » sont relevés dans `lu`. À jouer à la main par le pupitre, sur un compte jetable",
+          "be": [
+            "mitarbeiter-passwort"
+          ]
+        },
+        "geste:BE|mitarbeiter|mitarbeiter-fahrzeug": {
+          "statut": "FAIL",
+          "lu": {
+            "fahrzeug_zugeordnet": true,
+            "karte": "🚗 MEIN FAHRZEUG Übernahme und Rückgabe finden im Betrieb statt — Protokoll in der App, Unterschrift auf dem Telefon. Ist der Fuhrpark-Manager nicht da: QR-Code am Fahrzeug scannen. 🚗 DA-VT 2605 · Transporter Darmstadt BEI MIR 📝 Rückgabe / Protokoll ⚠ Panne ",
+            "knoepfe": [
+              "📝 Rückgabe / Protokoll",
+              "⚠ Panne melden",
+              "🙋 Fahrzeug anfragen"
+            ],
+            "anfrage_boite": {
+              "grundfeld": true,
+              "select": true,
+              "optionen": 10,
+              "prim_aus": true,
+              "prim_titel": "Bitte das Pflichtfeld ausfüllen"
+            },
+            "anfrage_senden": {
+              "ok": true
+            },
+            "anfrage_toasts": [
+              {
+                "typ": "ok",
+                "text": "✓ Fahrzeug-Anfrage gesendet — der Fuhrpark meldet sich",
+                "zeit": 1791360057108
+              }
+            ],
+            "anfrage_modale_geschlossen": true,
+            "panne_frage": {
+              "titel": "? Panne melden ×",
+              "feld": true,
+              "prim": true
+            },
+            "panne_box": {
+              "ok": true,
+              "feld": true,
+              "valide": true
+            },
+            "panne_toasts": [],
+            "protokoll_sheet": {
+              "kopf": "🚗 DA-VT 2605 · Transporter Darmstadt ×",
+              "segmente": [
+                {
+                  "text": "➡ Übernahme",
+                  "an": true
+                },
+                {
+                  "text": "↩ Rückgabe",
+                  "an": false
+                }
+              ],
+              "felder": [
+                {
+                  "typ": "number",
+                  "wert": ""
+                },
+                {
+                  "typ": "select-one",
+                  "wert": "voll"
+                },
+                {
+                  "typ": "textarea",
+                  "wert": ""
+                },
+                {
+                  "typ": "textarea",
+                  "wert": ""
+                },
+                {
+                  "typ": "textarea",
+                  "wert": ""
+                },
+                {
+                  "typ": "checkbox",
+                  "wert": "on"
+                },
+                {
+                  "typ": "checkbox",
+                  "wert": "on"
+                }
+              ],
+              "unterschrift": true,
+              "sperren": [
+                "🪪 Führerschein: gültig"
+              ],
+              "bindend": {
+                "text": "✓ Übernahme verbindlich unterschreiben",
+                "aus": false,
+                "titel": ""
+              }
+            },
+            "protokoll_nicht_unterschrieben": "acte SIGNÉ au doigt qui engage le salarié sur les dégâts et les amendes (FahrzeugProtokollSheet.jsx l.163-165) ; une Rückgabe sort le véhicule de la circulation (l.54-56). Une recette ne signe pas au nom d'un homme : la fiche est ouverte, lue et refermée",
+            "protokoll_geschlossen": true,
+            "gespielt": [
+              "🙋 Fahrzeug anfragen (toast ✓ et modale refermée par la porte)",
+              "📝 Rückgabe / Protokoll (fiche ouverte et relue : deux segments ➡/↩, compteur, pavé de signature, bouton contraignant ; NON signée)"
+            ],
+            "nicht_gespielt": [
+              "⚠ Panne melden : aucun toast en 25 s après la validation du motif",
+              "📝 Rückgabe / Protokoll : la signature et l'enregistrement du protocole ne sont pas posés (voir `protokoll_nicht_unterschrieben`)"
+            ]
+          },
+          "grund": "une seule des deux portes d'écriture a été posée et relue ; l'autre a échoué : ⚠ Panne melden : aucun toast en 25 s après la validation du motif ; 📝 Rückgabe / Protokoll : la signature et l'enregistrement du protocole ne sont pas posés (voir `protokoll_nicht_unterschrieben`)",
+          "be": [
+            "mitarbeiter-fahrzeug"
+          ]
+        },
+        "geste:BE|mitarbeiter|mitarbeiter-erstlogin": {
+          "statut": "BLOCKED",
+          "lu": {
+            "assistent": {
+              "da": false,
+              "modale": 0,
+              "wartete_s": 8.1
+            },
+            "haus": {
+              "tabbar": 6,
+              "aktiv": 0,
+              "tabTexte": [
+                "Plan",
+                "Stunden",
+                "Chat 4",
+                "Material 4",
+                "Anträge",
+                "Profil"
+              ],
+              "seitenleiste": false,
+              "passwortfeld": false,
+              "kopfzeile": true,
+              "maName": "M01 Jonas Weber",
+              "profilwahl": false,
+              "text": "M01 Jonas Weber Josan-Bahnbetrieb 🇩🇪 DE 🇫🇷 FR 🇬🇧 EN 🇹🇷 TR 🇵🇱 PL 🇷🇴 RO 🔎 🌙 100 % Wie im Haus Standard System Gut lesbar Serif Schmal Feste Breite Technisch Geometrisch Elegant Klassisch B"
+            },
+            "profil_des_spielers": {
+              "onglet_geoeffnet": true,
+              "geklickt": "onglet Profil ouvert par un clic (lecture seule), puis retour sur la première tuile",
+              "felder": 7,
+              "gefuellt": 1,
+              "assistent_offen": false,
+              "zurueck_auf_plan": true
+            }
+          },
+          "grund": "l'assistant de bienvenue n'est pas monté, et l'écran a été regardé 8.1 s : il ne s'ouvre que pour une fiche dont `setupOk` est ABSENT (grep src/legacy/App.jsx : `me&&!me.setupOk&&!nurLesen`), le semis de la campagne le pose à true sur les quinze fiches (grep src/modules/einsatzsteuerung/saat.js : l'unique `setupOk: true`), et l'assistant le repose lui-même en partant (grep App.jsx : `function FirstLogin`, son `const patch=(extra)=>`) — 1/7 champ(s) porté(s) par l'onglet Profil. AUCUNE porte de l'écran du Mitarbeiter ne remet setupOk à zéro : ses six tuiles (grep App.jsx : `<nav className=\"tabbar\">`) n'ouvrent ni les Stammdaten ni le mode démo. LA CHAÎNE EXISTE ET ELLE APPARTIENT AU PROFIL MASTER (ou chefin), entièrement jouable à l'écran et sans toucher le monde : Stammdaten → la section `t=\"DEMO-MODUS\"` (rendue sous isAdmin) → le bouton `tt(\"Demo-Modus starten\")` et sa question → `const setDemoMode=` → barre de démo → sélecteur → l'entrée `tt(\"Neuer Mitarbeiter (Einrichtung)\")` du DemoRolePicker → `const applyDemoRole=`, branche `if(v===\"new\")`, qui pose setupOk:false sur le premier Mitarbeiter des DONNÉES DE DÉMONSTRATION (grep src/lib/demoData.js) et ouvre l'assistant. Le mode démo coupe le magasin du vrai monde (grep src/lib/storage.js : `export function setDemo(v)`, `if(DEMO)return withFallback(MEM[key],fb)` pour la lecture, `if(DEMO){meldeSchreiben(key);return;}` pour l'écriture qui ne part pas) et la porte de retour est visible et active dans le même écran (le « ✕ » de la barre, grep App.jsx : `className=\"demo-exit\"`). L'autre chaîne, celle du monde réel (fiche neuve sans setupOk, grep `const neuerMitarbeiterMitSpur=`, puis « einladen », grep `const inviteMA=`), finit par une CONNEXION : une recette ne tape jamais de mot de passe (REZEPTE §1.3). Ce lot reste donc BLOCKED, la chaîne est à porter par un lot master-* ou gf-*. AUCUN NUMÉRO DE LIGNE dans ce motif : une autre fenêtre réécrit App.jsx d'heure en heure, et un numéro écrit ici serait faux avant d'être lu.",
+          "be": [
+            "mitarbeiter-erstlogin"
+          ]
+        },
+        "geste:BE|mitarbeiter|mitarbeiter-sans-fiche": {
+          "statut": "BLOCKED",
+          "lu": {
+            "ecran": {
+              "tabbar": 6,
+              "seitenleiste": false,
+              "passwortfeld": false,
+              "linkknoepfe": [
+                "hochladen",
+                "digital erfasst ✓",
+                "Zeiten erfassen",
+                "entfernen",
+                "hochladen",
+                "digital erfasst ✓"
+              ],
+              "knoepfe": 58,
+              "email": null,
+              "hint_adresse": false,
+              "wortlaut_sprache": null,
+              "text": "M Guten Morgen, M01 👋 M01 Jonas Weber Josan-Bahnbetrieb 🇩🇪 DE 🇫🇷 FR 🇬🇧 EN 🇹🇷 TR 🇵🇱 PL 🇷🇴 RO 🔎 🌙 100 % Wie im Haus Standard System Gut lesbar Serif Schmal Feste Breite Technisch Geometrisch Elegant Klassisch Buchschrift Zeitung Englische Antiqua "
+            }
+          },
+          "grund": "le compte du joueur EST relié à une fiche Stammdaten : l'app rend son tabbar de Mitarbeiter (6 tuiles), jamais l'écran « Kein Mitarbeiter-Datensatz ». Cet écran demande un compte `profiles.role = \"mitarbeiter\"` dont NI `mitarbeiter_id` NI l'e-mail ne retrouvent une fiche (grep src/lib/profil-laden.js : `export function maStartZiel`, sortie `return { ziel: \"keine_akte\", name: null }` ; côté App.jsx, `const maOhneAkte=` le calcule et `tt(\"Kein Mitarbeiter-Datensatz\")` le rend), et il ne se rend QUE tant qu'aucune session n'est posée (`const maOhneAkte=!!account&&!session`) : une fois le routage fait, aucune navigation n'y ramène. CETTE PRÉCONDITION N'A AUCUNE CHAÎNE D'ÉCRAN, vérifié porte par porte : la seule porte de toute l'app qui crée un compte de rôle mitarbeiter est « einladen » des Stammdaten (grep App.jsx : `const inviteMA=`, sous isAdmin), et son `callAdmin({action:\"invite\",…})` attache TOUJOURS `mitarbeiter_id:m.id` d'une fiche existante ; produire l'orphelin exigerait de SUPPRIMER ensuite la fiche d'un compte invité, c'est-à-dire casser le monde de la campagne sur un objet qui n'est pas à nous (règle F). Aucun autre lot du balayage ne le sème. Reste l'écriture directe au pupitre (une ligne `profiles` de rôle mitarbeiter, `mitarbeiter_id` orphelin), hors de portée d'une recette. AUCUN NUMÉRO DE LIGNE dans ce motif : App.jsx est réécrit d'heure en heure par une autre fenêtre, les ancres ci-dessus se greppent.",
+          "be": [
+            "mitarbeiter-sans-fiche"
+          ]
         }
       },
-      "console_erreurs": [],
-      "ladungen": 3
+      "console_erreurs": [
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen"
+      ],
+      "ladungen": 4
     }
   ],
-  "verdict": "VERT",
+  "verdict": "ROUGE",
   "kamera": null,
   "sitzung": "VIVANTE",
   "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m01",
@@ -190,7 +397,7 @@
     "lebt": true,
     "grund": "la coquille du Mitarbeiter est rendue (.maapp / nav.tabbar) : l'app ne se rend pas sans session",
     "zustand": "angemeldet_ma",
-    "sekunden": 4,
+    "sekunden": 6.1,
     "gesehen": {
       "seitenleiste": false,
       "maApp": true,
@@ -231,12 +438,12 @@
   },
   "takt_couloir_a_min": 180,
   "ladungen": {
-    "app": 4,
+    "app": 5,
     "garde": 1,
     "fremd": 0,
     "sondes_die_luden": 1,
-    "je_sonde": 3,
-    "hochrechnung_je_tag": 32,
+    "je_sonde": 4,
+    "hochrechnung_je_tag": 40,
     "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
     "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
   }
