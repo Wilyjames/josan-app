@@ -123,6 +123,11 @@ export function diagnoseDaten(q = {}) {
     daten.aktionen = q.aktionen;
     if (q.aktionenQuelle) daten.aktionenQuelle = q.aktionenQuelle;
   }
+  // 24.09.2026 — ⑫ la marque de divergence. Le passage se fait ICI, et pas
+  //  seulement dans la vue : c'est exactement par cet oubli que ⑥ est resté
+  //  muet à l'écran le matin même de son câblage, alors que le contrôle et
+  //  son banc étaient justes. La chaîne compte autant que la pièce.
+  if (q.divergenz) daten.divergenz = q.divergenz;
 
   return daten;
 }
@@ -355,4 +360,46 @@ export function aktionenQuelleFuerDiagnose(registre) {
   const wann = clean(registre.erzeugtAm).slice(0, 10);
   const woher = clean(registre.quelle) || "Gate Sweep";
   return wann ? `${woher}, ${wann}` : woher;
+}
+
+/**
+ * La marque de divergence, vue par le contrôle ⑫.
+ *
+ * CE QU'EST UNE MARQUE DE DIVERGENCE. Quand un geste lourd — sortie d'usine,
+ * restauration, cascade de suppression — n'atteint pas le second étage (les
+ * tables), la maison POSE une marque : elle déclare savoir que le magasin et
+ * les tables ne disent plus la même chose. Lever cette marque exige un motif
+ * signé par un humain, par conception du serveur : c'est un humain qui
+ * affirme que les deux étages se sont rejoints, jamais un programme.
+ *
+ * 24.09.2026, DÉCISION DE WILFRID. Mesuré le 17.09 par la porte SQL sur les
+ * DEUX mondes : une marque OUVERTE depuis le 12.09, posée par la migration
+ * elle-même, jamais levée — et `divergenz_offen()`, la fonction qui la
+ * révèle, ouverte à tout compte connecté mais appelée par AUCUN fichier de
+ * `src/`. La maison écrivait un avertissement que personne ne lisait.
+ *
+ * ON LIT LA TABLE PLUTÔT QUE `divergenz_offen()`, et c'est délibéré : la
+ * fonction rend un booléen, et un booléen ne dit ni depuis quand ni pourquoi.
+ * Un écran qui afficherait « divergence ouverte » sans le motif ni la date
+ * n'aiderait personne à décider ; il inviterait même à lever la marque sans
+ * savoir ce qu'on signe. La table porte les deux.
+ *
+ * La PLUS ANCIENNE des marques ouvertes est celle qui compte : c'est depuis
+ * elle que la maison diverge. Rend `null` si la liste n'est pas lisible —
+ * contrôle non exécuté, jamais vert par défaut.
+ */
+export function divergenzFuerDiagnose(marken) {
+  if (!Array.isArray(marken)) return null;
+  const offen = marken.filter((m) => m && !m.aufgehoben_am);
+  if (!offen.length) return { offen: false, anzahl: 0, seit: "", geste: "", wer: "", grund: "" };
+  const aelteste = offen.slice().sort((a, b) =>
+    String(a.gesetzt_am || "").localeCompare(String(b.gesetzt_am || "")))[0];
+  return {
+    offen: true,
+    anzahl: offen.length,
+    seit: clean(aelteste.gesetzt_am).slice(0, 10),
+    geste: clean(aelteste.geste),
+    wer: clean(aelteste.wer),
+    grund: clean(aelteste.grund),
+  };
 }

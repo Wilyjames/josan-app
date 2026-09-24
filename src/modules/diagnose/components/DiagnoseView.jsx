@@ -66,12 +66,13 @@ import {
   STUFE, schlimmsteStufe, speicherStatistik, supabaseSpeicherStatistik, fmtBytes,
   anomalienKarten, anomalienGesamt, anomalienNachStufe, fehlerZusammenfassung, hatSpeicherWarnung, synchroStatus,
 } from "../logic.js";
-// Konzept Optimierung 08.08 §13.2 — les onze contrôles + le partage
+// Konzept Optimierung 08.08 §13.2 — les douze contrôles (onze au concept,
+// plus la marque de divergence décidée le 24.09) + le partage
 // technique / métier.
 import { diagnose, reparaturPlan } from "../../../lib/diagnose.js";
 import { diagnoseDaten, syncFehlerAusJournal, kostenFuerDiagnose, rollenFuerDiagnose,
   referenzenFuerDiagnose, meldungenFuerDiagnose, gueltigeZieleFuerDiagnose,
-  aktionenFuerDiagnose, aktionenQuelleFuerDiagnose } from "../sammler.js";
+  aktionenFuerDiagnose, aktionenQuelleFuerDiagnose, divergenzFuerDiagnose } from "../sammler.js";
 // 17.09.2026 — les trois contrôles qui n'avaient jamais reçu leurs données
 // lisent les MÊMES sources que les écrans qui en répondent : le modèle de coûts
 // de la statistique, le parc du Fuhrpark, la liste des accès de l'Administrator.
@@ -313,6 +314,28 @@ export default function DiagnoseView(props) {
   //  L'import est DYNAMIQUE et c'est voulu : `notifications/repository.js` est
   //  déjà chargé par presque tous les autres modules, on ne lui ajoute pas une
   //  arête statique depuis un écran réservé au seul Administrator.
+  // 24.09.2026 — ⑫ LA MARQUE DE DIVERGENCE, décidée par Wilfrid.
+  //  On lit la TABLE et non `divergenz_offen()`, qui ne rend qu'un booléen :
+  //  un écran qui dirait « divergence ouverte » sans le motif ni la date
+  //  n'aiderait personne à décider, et inviterait même à lever la marque sans
+  //  savoir ce qu'on signe. `select` sur cette table est ouvert au compte
+  //  connecté depuis la migration du 12.09.
+  //  Pas de `.catch` sur le constructeur : il porte `then` et rien d'autre
+  //  (n°447). Une lecture qui échoue laisse `null` : contrôle non exécuté.
+  const [divergenzRoh, setDivergenzRoh] = useState(null);
+  useEffect(() => {
+    let lebt = true;
+    (async () => {
+      try {
+        if (!supabase || !supabase.from) return;
+        const { data, error } = await supabase.from("divergenz_marken")
+          .select("gesetzt_am, geste, wer, grund, aufgehoben_am");
+        if (lebt) setDivergenzRoh(!error && Array.isArray(data) ? data : null);
+      } catch { if (lebt) setDivergenzRoh(null); }
+    })();
+    return () => { lebt = false; };
+  }, [bump]);
+
   const [meldungenRoh, setMeldungenRoh] = useState(null);
   useEffect(() => {
     let lebt = true;
@@ -371,7 +394,7 @@ export default function DiagnoseView(props) {
   const stufen = anomalienNachStufe(anomalien);
   const warnStufe = schlimmsteStufe(anomalien.map((k) => k.stufe));
 
-  // ---- §13.2 : les onze auto-contrôles, sur ce qui est réellement chargé.
+  // ---- §13.2 : les douze auto-contrôles, sur ce qui est réellement chargé.
   //      Ce qui n'est pas lisible n'est PAS transmis : la diagnose répond
   //      alors « nicht geprüft » au lieu de « en ordre ».
   const autoPruefung = useMemo(() => {
@@ -402,6 +425,7 @@ export default function DiagnoseView(props) {
       //  lecture de plus, et une seule vérité pour les deux surfaces.
       aktionen: aktionenFuerDiagnose(GATE_SWEEP),
       aktionenQuelle: aktionenQuelleFuerDiagnose(GATE_SWEEP),
+      divergenz: divergenzFuerDiagnose(divergenzRoh),
       kosten: vw && !vw.laedt ? kostenFuerDiagnose(vw.kostenPositionen, st && st.einstellungen) : null,
       referenzen: verweise ? verweise.referenzen : null,
       vorhandeneIds: verweise ? verweise.vorhandeneIds : null,
@@ -414,7 +438,7 @@ export default function DiagnoseView(props) {
     });
     return diagnose(daten);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [bump, fehler, props.data, vw.kostenPositionen, vw.laedt, st.einstellungen, fp.fahrzeuge, fp.zuordnungen, fp.laedt, konten, meldungenRoh]);
+  }, [bump, fehler, props.data, vw.kostenPositionen, vw.laedt, st.einstellungen, fp.fahrzeuge, fp.zuordnungen, fp.laedt, konten, meldungenRoh, divergenzRoh]);
 
   // ---- Gesamt-Gesundheit (agrégat worst-wins) ----
   const gesamt = schlimmsteStufe([zus.stufe, warnStufe, speicher.stufe, sync.stufe]);
@@ -877,7 +901,7 @@ export default function DiagnoseView(props) {
 
   return (
     <div className="diagnose">
-      {/* Konzept Optimierung 08.08 §13.2 — les onze auto-contrôles. */}
+      {/* Konzept Optimierung 08.08 §13.2 — les douze auto-contrôles. */}
       <AutoPruefung befunde={autoPruefung} bump={bump} />
       {/* Bloc 6 (Wortlaut 41/42) : les interrupteurs du master. */}
       <section className="sec">

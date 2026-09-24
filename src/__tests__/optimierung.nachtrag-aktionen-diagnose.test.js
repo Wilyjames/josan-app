@@ -243,9 +243,13 @@ describe("§13.2 — les auto-contrôles, et la ligne technique/métier", () => 
     //  vert qui n'avait mesuré que la chaîne vide. « Une base saine » est une
     //  base dont TOUT est lisible ; ce montage disait le contraire en taisant
     //  l'une des deux sources.
+    // 24.09.2026 (suite) — ⑫ entre dans le montage : « une base saine » est
+    //  une base dont TOUT est lisible, y compris l'état de la marque de
+    //  divergence. `offen: false` est une MESURE (la maison ne diverge pas),
+    //  là où l'absence du champ dirait « je n'ai pas pu regarder ».
     const d = diagnose({ referenzen: [], kosten: [], meldungen: [], gueltigeZiele: [],
       schichten: [], aktionen: [], demoSpuren: [], syncFehler: [], schluesselListe: [],
-      legacySchluessel: [], rollen: [] });
+      legacySchluessel: [], rollen: [], divergenz: { offen: false } });
     expect(d.sauber).toBe(true);
     expect(d.text).toBe("alles sauber");
   });

@@ -7,6 +7,11 @@
 //    erreurs de synchro, clés invalides, legacy non migré, incohérences
 //    de rôles. »
 //
+//  24.09.2026 — UN DOUZIÈME S'AJOUTE, décidé par Wilfrid : la MARQUE DE
+//  DIVERGENCE. Le concept du 08.08 n'en parlait pas, parce qu'elle n'existait
+//  pas encore ; depuis le 12.09 la maison la pose, et jusqu'à ce jour rien ne
+//  la montrait. Elle ne se répare pas, elle se SIGNE.
+//
 //  Et la ligne de partage qui compte : la réparation TECHNIQUE peut se
 //  faire toute seule (recalculer, réindexer, reconstruire) ; toute
 //  correction MÉTIER attend un responsable. Un outil qui « répare » une
@@ -25,7 +30,9 @@ const befund = (pruefung, schwere, text, { art = "keine", betroffen = [], aktion
     anzahl: betroffen.length || undefined });
 
 /**
- * §13.2 — les onze contrôles. Chacun reçoit ce qu'il lui faut ; ce qui
+ * §13.2 — les DOUZE contrôles : les onze du concept du 08.08, plus la marque
+ * de divergence (⑫), décidée par Wilfrid le 24.09.2026 parce que la maison la
+ * posait sans que rien ne la montre. Chacun reçoit ce qu'il lui faut ; ce qui
  * n'est pas fourni n'est pas contrôlé, et se DIT (« nicht geprüft »)
  * plutôt que de passer pour vert.
  *
@@ -40,6 +47,7 @@ const befund = (pruefung, schwere, text, { art = "keine", betroffen = [], aktion
  *    legacySchluessel: [string],
  *    rollen: [{ konto, rollen: [], erlaubteRollen: [] }],
  *    syncFehler: [{ schluessel, grund }],
+ *    divergenz: { offen, anzahl, seit, geste, wer, grund },
  *  }
  */
 export function diagnose(daten = {}) {
@@ -227,6 +235,42 @@ export function diagnose(daten = {}) {
       ? befund("rollen", "fehler", `${falsch.length} Konto/Konten mit unstimmigen Rollen`,
         { art: "fachlich", betroffen: falsch, aktion: "von der Leitung prüfen lassen" })
       : befund("rollen", "hinweis", "Rollen stimmig"));
+  });
+
+  // ============================================================
+  //  ⑫ LA MARQUE DE DIVERGENCE — la maison la posait, personne ne la voyait.
+  //
+  //  DÉCIDÉ PAR WILFRID le 24.09.2026. Mesuré le 17.09 par la porte SQL, sur
+  //  les DEUX mondes : une marque OUVERTE depuis le 12.09, posée par la
+  //  migration elle-même, motif « la sortie d'usine et la restauration
+  //  n'atteignent aucune table », jamais levée. La fonction qui la révèle,
+  //  `divergenz_offen()`, est ouverte à tout compte connecté — et AUCUN
+  //  fichier de `src/` ne l'appelait. La maison écrivait donc un
+  //  avertissement que personne ne lisait : la famille du déclencheur
+  //  manquant, sur l'avertissement le plus grave qu'elle sache poser.
+  //
+  //  CE CONTRÔLE NE LÈVE RIEN, et c'est voulu par la conception du serveur :
+  //  lever une marque exige un MOTIF signé par un humain, parce que c'est un
+  //  humain qui affirme que les deux étages se sont rejoints. Le contrôle
+  //  MONTRE, il ne décide pas. D'où `art: "keine"` : ni réparation technique,
+  //  ni arbitrage métier, mais une signature.
+  //
+  //  IL NE COMPTE PAS LES JOURS, et ce n'est pas un oubli. Cette fonction est
+  //  PURE ; lui donner l'horloge ferait un banc dont le verdict change avec le
+  //  calendrier, ce qui a déjà coûté une suite entière à la maison le 16.09.
+  //  La DATE est dite, le lecteur juge de l'ancienneté.
+  wenn("Divergenz", d.divergenz, () => {
+    const m = d.divergenz;
+    if (!m.offen) { out.push(befund("divergenz_offen", "hinweis", "keine offene Divergenz")); return; }
+    const seit = clean(m.seit);
+    const grund = clean(m.grund);
+    const wer = clean(m.wer);
+    const wieviele = +m.anzahl > 1 ? `${m.anzahl} offene Divergenzmarken, älteste ` : "Divergenz ";
+    out.push(befund("divergenz_offen", "warnung",
+      `${wieviele}${seit ? `seit ${seit} ` : ""}offen${grund ? ` — ${grund}` : ""}`,
+      { art: "keine",
+        betroffen: [`${clean(m.geste) || "manuell"}${wer ? ` · ${wer}` : ""}${seit ? ` · ${seit}` : ""}`],
+        aktion: "Ein Mensch hebt sie mit einem Grund auf — sie hebt sich nie von selbst" }));
   });
 
   const probleme = out.filter((b) => b.schwere !== "hinweis");
