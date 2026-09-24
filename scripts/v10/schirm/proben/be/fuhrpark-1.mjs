@@ -1866,7 +1866,13 @@ export const GESTE = {
       if (!sp.ok) return { statut: "BLOCKED", lu: { semence: semenceLu }, grund: `precondition (semence Kfz-Kosten) : ${sp.grund}` };
       const zu = await kostenFormGeschlossen(page, 30);
       if (!zu) return { statut: "FAIL", lu: { semence: semenceLu }, grund: "precondition (semence Kfz-Kosten) : le formulaire reste ouvert 30 s apres « Speichern »" };
-      for (let i = 0; i < 30 && !semence; i++) {
+      // 24.09.2026 — Doctrine B (le serveur converge) : `fuhrpark-kfzkosten-erfassen`
+      // (lot 4, zeileAbwarten) attend 45 s la MEME ligne, sur la MEME table, et
+      // c est son PASS prouve. Cette semence ne relisait que 30 s : sous la
+      // charge du ledger Kfz-Kosten accumule par les tours precedents, la
+      // fenetre etait plus courte que celle deja etablie comme suffisante
+      // ailleurs dans ce module pour la meme ecriture.
+      for (let i = 0; i < 45 && !semence; i++) {
         semence = (await kostenZeilenLesen(page, KOSTEN_MARKE) || { treffer: [] }).treffer[0] || null;
         if (!semence) await warten(1000);
       }
