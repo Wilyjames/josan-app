@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-24T03:55:49.621Z",
+  "joue_le": "2026-09-24T05:18:50.497Z",
   "rapport": "VT2609-RZ-m01-rz-be-mitarbeiter.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m01 --filtre rz-be-mitarbeiter",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -21,7 +21,7 @@
         },
         {
           "ok": false,
-          "phrase": "BE|mitarbeiter|mitarbeiter-sakra-team · Plan › Team melden (Sakra) : FAIL — apres le rechargement, la ligne de « M02 Emre Kaya » sur « BE-EL2 Probekasten 2026-10-07 » ne relit pas « 🟢 anwesend » (lu : {\"wer\":\"M02 Emre Kaya\",\"knoepfe\":[{\"text\":\"🟢 anwesend\",\"on\":false,\"aus\":false},{\"text\":\"🔴 abwesend\",\"on\":true,\"aus\":false}]}) : la Meldung du Sakra n a pas tenu"
+          "phrase": "BE|mitarbeiter|mitarbeiter-sakra-team · Plan › Team melden (Sakra) : BLOCKED — l horloge de la page n a pas pu etre rendue au jour du lauf apres le geste au 08.10 (apres le retour et un rechargement, la colonne du jour porte « null » (attendu « 07 ») ; aucune barre d onglets (nav.tabbar) : ce n est pas la coquille du Mitarbeiter) : les ancres suivantes de ce lot joueraient le mauvais jour, le PASS n est donc pas rendu ; geste : au 08.10, l ecran du Plan n est pas atteint : aucune barre d onglets (nav.tabbar) : ce n est pas la coquille du Mitarbeiter"
         },
         {
           "ok": false,
@@ -41,7 +41,7 @@
         },
         {
           "ok": false,
-          "phrase": "BE|mitarbeiter|mitarbeiter-erstlogin · FirstLogin — premier démarrage (assistant de bienvenue) : BLOCKED — l'assistant de bienvenue n'est pas monté, et l'écran a été regardé 8.3 s : il ne s'ouvre que pour une fiche dont `setupOk` est ABSENT (grep src/legacy/App.jsx : `me&&!me.setupOk&&!nurLesen`), le semis de la campagne le pose à true sur les quinze fiches (grep src/modules/einsatzsteuerung/saat.js : l'unique `setupOk: true`), et l'assistant le repose lui-même en partant (grep App.jsx : `function FirstLogin`, son `const patch=(extra)=>`) — 1/7 champ(s) porté(s) par l'onglet Profil. AUCUNE porte de l'écran du Mitarbeiter ne remet setupOk à zéro : ses six tuiles (grep App.jsx : `<nav className=\"tabbar\">`) n'ouvrent ni les Stammdaten ni le mode démo. LA CHAÎNE EXISTE ET ELLE APPARTIENT AU PROFIL MASTER (ou chefin), entièrement jouable à l'écran et sans toucher le monde : Stammdaten → la section `t=\"DEMO-MODUS\"` (rendue sous isAdmin) → le bouton `tt(\"Demo-Modus starten\")` et sa question → `const setDemoMode=` → barre de démo → sélecteur → l'entrée `tt(\"Neuer Mitarbeiter (Einrichtung)\")` du DemoRolePicker → `const applyDemoRole=`, branche `if(v===\"new\")`, qui pose setupOk:false sur le premier Mitarbeiter des DONNÉES DE DÉMONSTRATION (grep src/lib/demoData.js) et ouvre l'assistant. Le mode démo coupe le magasin du vrai monde (grep src/lib/storage.js : `export function setDemo(v)`, `if(DEMO)return withFallback(MEM[key],fb)` pour la lecture, `if(DEMO){meldeSchreiben(key);return;}` pour l'écriture qui ne part pas) et la porte de retour est visible et active dans le même écran (le « ✕ » de la barre, grep App.jsx : `className=\"demo-exit\"`). L'autre chaîne, celle du monde réel (fiche neuve sans setupOk, grep `const neuerMitarbeiterMitSpur=`, puis « einladen », grep `const inviteMA=`), finit par une CONNEXION : une recette ne tape jamais de mot de passe (REZEPTE §1.3). Ce lot reste donc BLOCKED, la chaîne est à porter par un lot master-* ou gf-*. AUCUN NUMÉRO DE LIGNE dans ce motif : une autre fenêtre réécrit App.jsx d'heure en heure, et un numéro écrit ici serait faux avant d'être lu."
+          "phrase": "BE|mitarbeiter|mitarbeiter-erstlogin · FirstLogin — premier démarrage (assistant de bienvenue) : BLOCKED — l'assistant de bienvenue n'est pas monté, et l'écran a été regardé 8.4 s : il ne s'ouvre que pour une fiche dont `setupOk` est ABSENT (grep src/legacy/App.jsx : `me&&!me.setupOk&&!nurLesen`), le semis de la campagne le pose à true sur les quinze fiches (grep src/modules/einsatzsteuerung/saat.js : l'unique `setupOk: true`), et l'assistant le repose lui-même en partant (grep App.jsx : `function FirstLogin`, son `const patch=(extra)=>`) — 1/7 champ(s) porté(s) par l'onglet Profil. AUCUNE porte de l'écran du Mitarbeiter ne remet setupOk à zéro : ses six tuiles (grep App.jsx : `<nav className=\"tabbar\">`) n'ouvrent ni les Stammdaten ni le mode démo. LA CHAÎNE EXISTE ET ELLE APPARTIENT AU PROFIL MASTER (ou chefin), entièrement jouable à l'écran et sans toucher le monde : Stammdaten → la section `t=\"DEMO-MODUS\"` (rendue sous isAdmin) → le bouton `tt(\"Demo-Modus starten\")` et sa question → `const setDemoMode=` → barre de démo → sélecteur → l'entrée `tt(\"Neuer Mitarbeiter (Einrichtung)\")` du DemoRolePicker → `const applyDemoRole=`, branche `if(v===\"new\")`, qui pose setupOk:false sur le premier Mitarbeiter des DONNÉES DE DÉMONSTRATION (grep src/lib/demoData.js) et ouvre l'assistant. Le mode démo coupe le magasin du vrai monde (grep src/lib/storage.js : `export function setDemo(v)`, `if(DEMO)return withFallback(MEM[key],fb)` pour la lecture, `if(DEMO){meldeSchreiben(key);return;}` pour l'écriture qui ne part pas) et la porte de retour est visible et active dans le même écran (le « ✕ » de la barre, grep App.jsx : `className=\"demo-exit\"`). L'autre chaîne, celle du monde réel (fiche neuve sans setupOk, grep `const neuerMitarbeiterMitSpur=`, puis « einladen », grep `const inviteMA=`), finit par une CONNEXION : une recette ne tape jamais de mot de passe (REZEPTE §1.3). Ce lot reste donc BLOCKED, la chaîne est à porter par un lot master-* ou gf-*. AUCUN NUMÉRO DE LIGNE dans ce motif : une autre fenêtre réécrit App.jsx d'heure en heure, et un numéro écrit ici serait faux avant d'être lu."
         },
         {
           "ok": false,
@@ -71,103 +71,15 @@
           "bekannt": 45
         },
         "geste:BE|mitarbeiter|mitarbeiter-sakra-team": {
-          "statut": "FAIL",
+          "statut": "BLOCKED",
           "lu": {
-            "lage": {
-              "tag": "08DoDonnerstagHEUTE",
-              "karten": [
-                {
-                  "i": 0,
-                  "baustelle": "BE-EL2 Probekasten 2026-10-07",
-                  "uhrzeit": "08:00-16:00",
-                  "funktion": "150 SA",
-                  "sakra": "⭐ Du bist Sakra dieser Schicht (150 SA)",
-                  "ich_bin_sakra": true,
-                  "kollegen": "👥 Mit: M02 Emre Kaya",
-                  "bst_pille": "⚠ neu zu bestätigen",
-                  "team_block": true,
-                  "zeilen": 1
-                }
-              ]
-            },
-            "ziel": {
-              "i": 0,
-              "baustelle": "BE-EL2 Probekasten 2026-10-07",
-              "uhrzeit": "08:00-16:00",
-              "funktion": "150 SA",
-              "sakra": "⭐ Du bist Sakra dieser Schicht (150 SA)",
-              "ich_bin_sakra": true,
-              "kollegen": "👥 Mit: M02 Emre Kaya",
-              "bst_pille": "⚠ neu zu bestätigen",
-              "team_block": true,
-              "zeilen": 1
-            },
-            "meldungen": [
-              {
-                "rang": 1,
-                "picto": "🔴",
-                "bouton": "🔴 abwesend",
-                "ligne_relue": {
-                  "wer": "M02 Emre Kaya",
-                  "knoepfe": [
-                    {
-                      "text": "🟢 anwesend",
-                      "on": false,
-                      "aus": false
-                    },
-                    {
-                      "text": "🔴 abwesend",
-                      "on": true,
-                      "aus": false
-                    }
-                  ]
-                },
-                "ok": true
-              },
-              {
-                "rang": 0,
-                "picto": "🟢",
-                "bouton": "🟢 anwesend",
-                "ligne_relue": {
-                  "wer": "M02 Emre Kaya",
-                  "knoepfe": [
-                    {
-                      "text": "🟢 anwesend",
-                      "on": true,
-                      "aus": false
-                    },
-                    {
-                      "text": "🔴 abwesend",
-                      "on": false,
-                      "aus": false
-                    }
-                  ]
-                },
-                "ok": true
-              }
-            ],
-            "nach_neuladen": {
-              "wer": "M02 Emre Kaya",
-              "knoepfe": [
-                {
-                  "text": "🟢 anwesend",
-                  "on": false,
-                  "aus": false
-                },
-                {
-                  "text": "🔴 abwesend",
-                  "on": true,
-                  "aus": false
-                }
-              ]
-            },
             "uhr": {
               "heute_vorher": "07",
               "uhr_vorher": {
                 "da": true,
-                "offset": 1137843415,
+                "offset": 1132858441,
                 "ziel": null,
-                "jetzt": "2026-10-07T08:00:06.192Z"
+                "jetzt": "2026-10-07T08:00:07.415Z"
               },
               "schreibungen_vor_dem_sprung": {
                 "ok": true,
@@ -175,24 +87,8 @@
                 "inFlight": 0
               },
               "uhr_gesetzt": "2026-10-08T08:00:00.000Z",
-              "heute_am_kasten": "08",
-              "zeile_vorher": {
-                "wer": "M02 Emre Kaya",
-                "knoepfe": [
-                  {
-                    "text": "🟢 anwesend",
-                    "on": false,
-                    "aus": false
-                  },
-                  {
-                    "text": "🔴 abwesend",
-                    "on": true,
-                    "aus": false
-                  }
-                ]
-              },
               "uhr_zurueck": {
-                "ok": true,
+                "ok": false,
                 "schreibungen": {
                   "ok": true,
                   "sekunden": 0,
@@ -200,16 +96,16 @@
                 },
                 "zurueck": {
                   "ok": true,
-                  "jetzt": "2026-10-07T08:00:15.623Z",
+                  "jetzt": "2026-10-07T08:00:09.097Z",
                   "ziel": null
                 },
-                "heute": "07",
+                "heute": null,
                 "erwartet": "07",
-                "grund": ""
+                "grund": "apres le retour et un rechargement, la colonne du jour porte « null » (attendu « 07 ») ; aucune barre d onglets (nav.tabbar) : ce n est pas la coquille du Mitarbeiter"
               }
             }
           },
-          "grund": "apres le rechargement, la ligne de « M02 Emre Kaya » sur « BE-EL2 Probekasten 2026-10-07 » ne relit pas « 🟢 anwesend » (lu : {\"wer\":\"M02 Emre Kaya\",\"knoepfe\":[{\"text\":\"🟢 anwesend\",\"on\":false,\"aus\":false},{\"text\":\"🔴 abwesend\",\"on\":true,\"aus\":false}]}) : la Meldung du Sakra n a pas tenu",
+          "grund": "l horloge de la page n a pas pu etre rendue au jour du lauf apres le geste au 08.10 (apres le retour et un rechargement, la colonne du jour porte « null » (attendu « 07 ») ; aucune barre d onglets (nav.tabbar) : ce n est pas la coquille du Mitarbeiter) : les ancres suivantes de ce lot joueraient le mauvais jour, le PASS n est donc pas rendu ; geste : au 08.10, l ecran du Plan n est pas atteint : aucune barre d onglets (nav.tabbar) : ce n est pas la coquille du Mitarbeiter",
           "be": [
             "mitarbeiter-sakra-team"
           ]
@@ -335,7 +231,7 @@
             "assistent": {
               "da": false,
               "modale": 0,
-              "wartete_s": 8.3
+              "wartete_s": 8.4
             },
             "haus": {
               "tabbar": 6,
@@ -343,7 +239,7 @@
               "tabTexte": [
                 "Plan",
                 "Stunden",
-                "Chat 2",
+                "Chat 3",
                 "Material 4",
                 "Anträge",
                 "Profil"
@@ -364,7 +260,7 @@
               "zurueck_auf_plan": true
             }
           },
-          "grund": "l'assistant de bienvenue n'est pas monté, et l'écran a été regardé 8.3 s : il ne s'ouvre que pour une fiche dont `setupOk` est ABSENT (grep src/legacy/App.jsx : `me&&!me.setupOk&&!nurLesen`), le semis de la campagne le pose à true sur les quinze fiches (grep src/modules/einsatzsteuerung/saat.js : l'unique `setupOk: true`), et l'assistant le repose lui-même en partant (grep App.jsx : `function FirstLogin`, son `const patch=(extra)=>`) — 1/7 champ(s) porté(s) par l'onglet Profil. AUCUNE porte de l'écran du Mitarbeiter ne remet setupOk à zéro : ses six tuiles (grep App.jsx : `<nav className=\"tabbar\">`) n'ouvrent ni les Stammdaten ni le mode démo. LA CHAÎNE EXISTE ET ELLE APPARTIENT AU PROFIL MASTER (ou chefin), entièrement jouable à l'écran et sans toucher le monde : Stammdaten → la section `t=\"DEMO-MODUS\"` (rendue sous isAdmin) → le bouton `tt(\"Demo-Modus starten\")` et sa question → `const setDemoMode=` → barre de démo → sélecteur → l'entrée `tt(\"Neuer Mitarbeiter (Einrichtung)\")` du DemoRolePicker → `const applyDemoRole=`, branche `if(v===\"new\")`, qui pose setupOk:false sur le premier Mitarbeiter des DONNÉES DE DÉMONSTRATION (grep src/lib/demoData.js) et ouvre l'assistant. Le mode démo coupe le magasin du vrai monde (grep src/lib/storage.js : `export function setDemo(v)`, `if(DEMO)return withFallback(MEM[key],fb)` pour la lecture, `if(DEMO){meldeSchreiben(key);return;}` pour l'écriture qui ne part pas) et la porte de retour est visible et active dans le même écran (le « ✕ » de la barre, grep App.jsx : `className=\"demo-exit\"`). L'autre chaîne, celle du monde réel (fiche neuve sans setupOk, grep `const neuerMitarbeiterMitSpur=`, puis « einladen », grep `const inviteMA=`), finit par une CONNEXION : une recette ne tape jamais de mot de passe (REZEPTE §1.3). Ce lot reste donc BLOCKED, la chaîne est à porter par un lot master-* ou gf-*. AUCUN NUMÉRO DE LIGNE dans ce motif : une autre fenêtre réécrit App.jsx d'heure en heure, et un numéro écrit ici serait faux avant d'être lu.",
+          "grund": "l'assistant de bienvenue n'est pas monté, et l'écran a été regardé 8.4 s : il ne s'ouvre que pour une fiche dont `setupOk` est ABSENT (grep src/legacy/App.jsx : `me&&!me.setupOk&&!nurLesen`), le semis de la campagne le pose à true sur les quinze fiches (grep src/modules/einsatzsteuerung/saat.js : l'unique `setupOk: true`), et l'assistant le repose lui-même en partant (grep App.jsx : `function FirstLogin`, son `const patch=(extra)=>`) — 1/7 champ(s) porté(s) par l'onglet Profil. AUCUNE porte de l'écran du Mitarbeiter ne remet setupOk à zéro : ses six tuiles (grep App.jsx : `<nav className=\"tabbar\">`) n'ouvrent ni les Stammdaten ni le mode démo. LA CHAÎNE EXISTE ET ELLE APPARTIENT AU PROFIL MASTER (ou chefin), entièrement jouable à l'écran et sans toucher le monde : Stammdaten → la section `t=\"DEMO-MODUS\"` (rendue sous isAdmin) → le bouton `tt(\"Demo-Modus starten\")` et sa question → `const setDemoMode=` → barre de démo → sélecteur → l'entrée `tt(\"Neuer Mitarbeiter (Einrichtung)\")` du DemoRolePicker → `const applyDemoRole=`, branche `if(v===\"new\")`, qui pose setupOk:false sur le premier Mitarbeiter des DONNÉES DE DÉMONSTRATION (grep src/lib/demoData.js) et ouvre l'assistant. Le mode démo coupe le magasin du vrai monde (grep src/lib/storage.js : `export function setDemo(v)`, `if(DEMO)return withFallback(MEM[key],fb)` pour la lecture, `if(DEMO){meldeSchreiben(key);return;}` pour l'écriture qui ne part pas) et la porte de retour est visible et active dans le même écran (le « ✕ » de la barre, grep App.jsx : `className=\"demo-exit\"`). L'autre chaîne, celle du monde réel (fiche neuve sans setupOk, grep `const neuerMitarbeiterMitSpur=`, puis « einladen », grep `const inviteMA=`), finit par une CONNEXION : une recette ne tape jamais de mot de passe (REZEPTE §1.3). Ce lot reste donc BLOCKED, la chaîne est à porter par un lot master-* ou gf-*. AUCUN NUMÉRO DE LIGNE dans ce motif : une autre fenêtre réécrit App.jsx d'heure en heure, et un numéro écrit ici serait faux avant d'être lu.",
           "be": [
             "mitarbeiter-erstlogin"
           ]
@@ -382,9 +278,11 @@
                 "Zeiten erfassen",
                 "entfernen",
                 "hochladen",
+                "digital erfasst ✓",
+                "hochladen",
                 "digital erfasst ✓"
               ],
-              "knoepfe": 50,
+              "knoepfe": 56,
               "email": "p-rolle-einsatzleiter@josan-test.invalid",
               "hint_adresse": false,
               "wortlaut_sprache": null,
@@ -427,7 +325,7 @@
         }
       },
       "console_erreurs": [],
-      "ladungen": 8
+      "ladungen": 7
     }
   ],
   "verdict": "ROUGE",
@@ -439,7 +337,7 @@
     "lebt": true,
     "grund": "la coquille du Mitarbeiter est rendue (.maapp / nav.tabbar) : l'app ne se rend pas sans session",
     "zustand": "angemeldet_ma",
-    "sekunden": 1.7,
+    "sekunden": 3.8,
     "gesehen": {
       "seitenleiste": false,
       "maApp": true,
@@ -460,7 +358,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-24T04:06:12.000Z",
+    "echeance": "2026-09-24T06:15:09.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"
@@ -479,12 +377,12 @@
   },
   "takt_couloir_a_min": 180,
   "ladungen": {
-    "app": 9,
+    "app": 8,
     "garde": 1,
     "fremd": 0,
     "sondes_die_luden": 1,
-    "je_sonde": 8,
-    "hochrechnung_je_tag": 72,
+    "je_sonde": 7,
+    "hochrechnung_je_tag": 64,
     "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
     "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
   }

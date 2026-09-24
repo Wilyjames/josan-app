@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-24T02:01:28.974Z",
+  "joue_le": "2026-09-24T05:29:46.238Z",
   "rapport": "VT2609-RZ-lnb-rz-be-lnb.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-lnb --filtre rz-be-lnb",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -25,7 +25,7 @@
         },
         {
           "ok": false,
-          "phrase": "BE|lnb|lnb-akzeptanz-zurueck · Leistungsnachweise › Akzeptanz zurücknehmen : BLOCKED — aucune acceptation a nous a reprendre, et notre carte n a pas pu etre fabriquee (aucune carte a nous dans la file par jour (marque BE-LNB) et aucune box ou deposer un temoin : aucun Kasten « BE-EL2 Probekasten … » vide ou portant notre seul depot dans la semaine ouverte — precondition : le Kasten « BE-EL2 Probekasten … » que le lot einsatzleiter-2 pose le jeudi de la semaine ouverte, sans LN. Aucune box de la campagne n est empruntee (repli supprime le 23.09) : y deposer fermerait sa reclamation et reecrirait ses jumelles (hooks.js#lnSelbstHochladen, gleicheBaustellenLnRec) ; le Zielkasten et l Anforderungskasten gardent leur role). 5 carte(s) « Akzeptiert » sont a l ecran, mais elles appartiennent a la campagne : les reprendre effacerait leur controleur et leur horodatage et decocherait le haken LN de leur journee"
+          "phrase": "BE|lnb|lnb-akzeptanz-zurueck · Leistungsnachweise › Akzeptanz zurücknehmen : BLOCKED — aucune acceptation a nous a reprendre, et notre carte n a pas pu etre fabriquee (aucune carte a nous dans la file par jour (marque BE-LNB) et aucune box ou deposer un temoin : aucun Kasten « BE-EL2 Probekasten … » vide ou portant notre seul depot dans la semaine ouverte — precondition : le Kasten « BE-EL2 Probekasten … » que le lot einsatzleiter-2 pose le jeudi de la semaine ouverte, sans LN. Aucune box de la campagne n est empruntee (repli supprime le 23.09) : y deposer fermerait sa reclamation et reecrirait ses jumelles (hooks.js#lnSelbstHochladen, gleicheBaustellenLnRec) ; le Zielkasten et l Anforderungskasten gardent leur role). 6 carte(s) « Akzeptiert » sont a l ecran, mais elles appartiennent a la campagne : les reprendre effacerait leur controleur et leur horodatage et decocherait le haken LN de leur journee"
         },
         {
           "ok": false,
@@ -37,11 +37,11 @@
         },
         {
           "ok": false,
-          "phrase": "BE|lnb|lnb-box-manuell · Leistungsnachweise › Zuordnung manuelle (période ajustée à la main) : FAIL — la Zuordnung manuelle a ete confirmee et AUCUNE pastille de jour n a change d etat (DO LN?, FR LN?) : l ecran n a rien pose"
+          "phrase": "BE|lnb|lnb-box-manuell · Leistungsnachweise › Zuordnung manuelle (période ajustée à la main) : FAIL — la Zuordnung manuelle a ete confirmee et AUCUNE pastille de jour n a change d etat (DO LN?, FR LN?, SA LN?) : l ecran n a rien pose"
         },
         {
           "ok": false,
-          "phrase": "BE|lnb|lnb-zeitraum-multi · Leistungsnachweise › Un LN sur PLUSIEURS chantiers (par période ou par : FAIL — aucun des deux modes n a abouti — par periode : la portee annoncee contient 1 chantier(s) qui ne sont pas des Kasten « BE-EL2 » : BE-S63-TL Probe-Kasten. La passe de masse y poserait un box rec confirme et le haken LN : ce lot n ecrit pas sur la campagne · par A-Nummer : la box de depart « BE-EL2 Probekasten 2026-10-07 », annoncee dans la portee avec 0 autre(s) chantier(s), ne porte pas le haken LN sur tous ses jours en 180 s"
+          "phrase": "BE|lnb|lnb-zeitraum-multi · Leistungsnachweise › Un LN sur PLUSIEURS chantiers (par période ou par : FAIL — aucun des deux modes n a abouti — par periode : aucune Baustellenbox de la semaine ouverte n offre le panneau « Vorschlag Leistungszeitraum » (BE-EL2 Probekasten 2026-10-07 : notre carte y est « eingereicht » (eine eigene Karte « eingereicht » mit Datei lag schon vor (Marke BE-LNB, Idempotenz) — nichts wurde geschrieben) et la box n offre pourtant pas de Vorschlag) — 2 box offre(nt) « ↩ Zeitraum-Zuordnung aufheben », mais leur Leistungszeitraum a ete confirme par la campagne : le retirer decocherait le haken LN de tous les jours qu il couvre, et ce lot ne defait que ce qu il a pose lui-meme · 35 box a l ecran · par A-Nummer : la box de depart « BE-EL2 Probekasten 2026-10-07 », annoncee dans la portee avec 0 autre(s) chantier(s), ne porte pas le haken LN sur tous ses jours en 180 s"
         },
         {
           "ok": false,
@@ -64,10 +64,6 @@
           "phrase": "BE|lnb|lnb-klaerung-fragen · Klärung › Poser une question à l'Einsatzleitung : PASS"
         },
         {
-          "ok": true,
-          "phrase": "BE|lnb|lnb-klaerung-reponse-cloture · Klärung › Lire la réponse et clore par une décision : PASS"
-        },
-        {
           "ok": false,
           "phrase": "BE|lnb|lnb-rechnung-abgleich · Rechnung › Bestätigen & RE setzen / Ablehnen / Wiederherstellen : BLOCKED — aucun Kasten marque « BE-EL2 » n est offert a l onglet Rechnungen de la semaine KW 41 · 05.10-11.10.26 — ni comme Vorschlag, ni comme ligne ZUGEORDNET — et les trois boutons de l ancre (« ✕ Vorschlag ablehnen », « ↩ Wieder als Vorschlag », « ✓ Bestätigen & RE setzen ») ne se jouent PAS sur un chantier de la campagne. (a) CE QUE LE REFAIRE ECRIRAIT DE NEUF, champ par champ : « ✕ Vorschlag ablehnen » (src/modules/ln/rechnungRepository.js, ancre « async ablehnen( ») ne marque pas la fiche du Kasten, elle la REMPLACE — « const neu = { ...(z || {}), [key]: rec } » — par un rec qui porte « abgelehnt_von », « abgelehnt_am », « von » et « ts » de la SONDE ; « ↩ Wieder als Vorschlag » (ancre « async vorschlagWiederherstellen( ») ne repose rien, elle fait « delete neu[key] » ; et « ✓ Bestätigen & RE setzen » (ancre « async bestaetigen( ») ecrit un rec neuf avec « von: akteur || \"LN-Management\" » et « ts: new Date().toISOString() ». Ce qui disparait est la memoire de la campagne sur ce Kasten : « bestaetigt », l acteur qui avait tranche, son « ts », et selon le cas « manuell », « zeitraum », « zr_von », « zr_bis », « anr ». Et rien ne la repose : « async aufheben( » commence par « if (!clean(grund)) throw new Error(\"Grund ist Pflicht\") » et aucun de ses quatre appelants ne lui passe de grund (grep « rechnungRepository.aufheben »), donc la fiche d audit est indelebile depuis l ecran. La destruction se VERRAIT a l ecran : la ligne ZUGEORDNET rend « · bestätigt · <acteur> » (src/modules/ln/components/RechnungAbgleich.jsx, ancre « e.bestaetigt && e.zrec ») et lit aujourd hui : « VT2609-B07 Kaiserslautern NR. RE-VT2609-9007 18700,00 € · im Register · manuell · LN-Management RE ✓ ✕ aufheben » | « VT2609-B05 Darmstadt NR. RE-VT2609-9005 21000,00 € · im Register · manuell · LN-Management RE ✓ ✕ aufheben » | « VT2609-B03 Karlsruhe NR. RE-VT2609-9003-N1 2600,00 € · im Register · manuell · LN-Management RE ✓ ✕ aufheben ». (b) PRECONDITION QUI RENDRAIT LE GESTE JOUABLE — un Kasten fabrique et marque par les lots BE (titre portant « BE-EL2 »), ET une ligne du Rechnungsausgang qui ne touche QUE lui, par son A-Nummer ou par son titre exact. Les deux ensemble, sans quoi l ecran n offre pas le geste : src/modules/ln/rechnung.js ne classe un Kasten « vorschlag » que si « valide.length === 1 » (branche « klasse: \"vorschlag\" »), et « const istMultiChantier » ecarte toute facture dont la ligne du registre touche deux Kästen ; sans aucune ligne au registre le Kasten tombe en « offen » et n offre aucun des trois boutons. (c) QUI LA POSERAIT — le Kasten : le profil qui planifie (einsatzleiter ou master) au Wochenboard ; le lot einsatzleiter-2 le pose deja (« BE-EL2 Probekasten <jour> », jeudi de la semaine ouverte), il lui manque une A-Nummer a lui. La ligne du registre : PERSONNE, aujourd hui, a l ecran. La seule porte qui ecrit « state:rechnreg » est le televersement du Rechnungsausgang (src/legacy/App.jsx, ancre « const upReg »), et elle REMPLACE le registre entier (« setRechnreg({ stand: ..., rows }) » apres « parseRegister ») : elle effacerait celui de la campagne. Cette ancre rejoint donc celles qui sont injouables sans detruire le monde et attend la decision de Wilfrid (docs/AUTOPILOT/VT2609/BE-BEFUNDE/offene-anker.json)."
         },
@@ -85,7 +81,7 @@
         },
         {
           "ok": false,
-          "phrase": "8 erreur(s) console qu'aucune declaration n'attendait — la premiere : Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen"
+          "phrase": "6 erreur(s) console qu'aucune declaration n'attendait — la premiere : Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen"
         }
       ],
       "mesures": {
@@ -100,15 +96,28 @@
           "nachher": "de",
           "grund": "déjà dans cette langue"
         },
+        "sw_ruhe": {
+          "ok": true,
+          "navigiert": false,
+          "s": 0.1,
+          "stand": {
+            "seite": "Bc8aVToH",
+            "marke": "muxti74fg9yr5",
+            "servi": "Bc8aVToH",
+            "sw": "da",
+            "aktiv": true,
+            "installing": false,
+            "waiting": false,
+            "build": "Bc8aVToH",
+            "kontrolliert": true
+          },
+          "servi": "Bc8aVToH",
+          "wie": "service worker au build de la page (Bc8aVToH)"
+        },
         "bloc-be": {
           "profil": "lnb",
-          "gefragt": 16,
+          "gefragt": 15,
           "bekannt": 25
-        },
-        "navi_wahl_planung_leistungsnachweise": {
-          "wo": "gruppe",
-          "imGruppe": 6,
-          "imMenu": 13
         },
         "geste:BE|lnb|lnb-akzeptieren": {
           "statut": "BLOCKED",
@@ -606,7 +615,7 @@
               },
               "deckt": true
             },
-            "anzahl": 30,
+            "anzahl": 32,
             "vorbedingung": {
               "fabriziert": false,
               "wie": null,
@@ -657,10 +666,18 @@
                   "€ RE setzen ✓",
                   "❓ Einsatzleitung fragen"
                 ]
+              },
+              {
+                "titel": "BE-EL2 Probekasten 2026-10-07",
+                "tag": "Fr 09.10.26",
+                "aktionen": [
+                  "€ RE setzen ✓",
+                  "❓ Einsatzleitung fragen"
+                ]
               }
             ]
           },
-          "grund": "aucune acceptation a nous a reprendre, et notre carte n a pas pu etre fabriquee (aucune carte a nous dans la file par jour (marque BE-LNB) et aucune box ou deposer un temoin : aucun Kasten « BE-EL2 Probekasten … » vide ou portant notre seul depot dans la semaine ouverte — precondition : le Kasten « BE-EL2 Probekasten … » que le lot einsatzleiter-2 pose le jeudi de la semaine ouverte, sans LN. Aucune box de la campagne n est empruntee (repli supprime le 23.09) : y deposer fermerait sa reclamation et reecrirait ses jumelles (hooks.js#lnSelbstHochladen, gleicheBaustellenLnRec) ; le Zielkasten et l Anforderungskasten gardent leur role). 5 carte(s) « Akzeptiert » sont a l ecran, mais elles appartiennent a la campagne : les reprendre effacerait leur controleur et leur horodatage et decocherait le haken LN de leur journee",
+          "grund": "aucune acceptation a nous a reprendre, et notre carte n a pas pu etre fabriquee (aucune carte a nous dans la file par jour (marque BE-LNB) et aucune box ou deposer un temoin : aucun Kasten « BE-EL2 Probekasten … » vide ou portant notre seul depot dans la semaine ouverte — precondition : le Kasten « BE-EL2 Probekasten … » que le lot einsatzleiter-2 pose le jeudi de la semaine ouverte, sans LN. Aucune box de la campagne n est empruntee (repli supprime le 23.09) : y deposer fermerait sa reclamation et reecrirait ses jumelles (hooks.js#lnSelbstHochladen, gleicheBaustellenLnRec) ; le Zielkasten et l Anforderungskasten gardent leur role). 6 carte(s) « Akzeptiert » sont a l ecran, mais elles appartiennent a la campagne : les reprendre effacerait leur controleur et leur horodatage et decocherait le haken LN de leur journee",
           "be": [
             "lnb-akzeptanz-zurueck"
           ]
@@ -847,7 +864,7 @@
                 ],
                 "schreib": {
                   "ok": true,
-                  "sekunden": 0,
+                  "sekunden": 0.1,
                   "inFlight": 0
                 },
                 "nachher": {
@@ -868,12 +885,13 @@
                 "text": "Do 08.10.26"
               },
               "bis": {
-                "wert": "4",
-                "text": "Fr 09.10.26"
+                "wert": "5",
+                "text": "Sa 10.10.26"
               },
               "angeboten": [
                 "Do 08.10.26",
-                "Fr 09.10.26"
+                "Fr 09.10.26",
+                "Sa 10.10.26"
               ]
             },
             "tageVorher": [
@@ -883,6 +901,10 @@
               },
               {
                 "text": "FR LN?",
+                "gruen": false
+              },
+              {
+                "text": "SA LN?",
                 "gruen": false
               }
             ],
@@ -898,34 +920,38 @@
                 {
                   "text": "FR ✓",
                   "gruen": true
+                },
+                {
+                  "text": "SA ✓",
+                  "gruen": true
                 }
               ],
               "aktionen": [
                 "↔ Anderer Baustelle zuordnen"
               ]
             },
-            "toasts": [
-              "ok:Entscheidung zurückgenommen"
-            ],
+            "toasts": [],
             "schreibungen": {
               "ok": true,
-              "sekunden": 6.4,
+              "sekunden": 0,
               "inFlight": 0
             },
             "pastillen": {
               "vorher": [
                 "DO LN?",
-                "FR LN?"
+                "FR LN?",
+                "SA LN?"
               ],
               "nachher": [
                 "DO ✓ ✓",
-                "FR ✓ ✓"
+                "FR ✓ ✓",
+                "SA ✓ ✓"
               ],
               "gewechselt": [],
               "fensterDeckteAlleTage": true
             }
           },
-          "grund": "la Zuordnung manuelle a ete confirmee et AUCUNE pastille de jour n a change d etat (DO LN?, FR LN?) : l ecran n a rien pose",
+          "grund": "la Zuordnung manuelle a ete confirmee et AUCUNE pastille de jour n a change d etat (DO LN?, FR LN?, SA LN?) : l ecran n a rien pose",
           "be": [
             "lnb-box-manuell"
           ]
@@ -936,28 +962,10 @@
             "modi": {
               "zeitraum": {
                 "ok": false,
-                "angekuendigt": {
-                  "titel": "🗓 Leistungszeitraum einstellen → auf alle Baustellen der Periode",
-                  "fenster": [
-                    "Do 08.10.26",
-                    "Fr 09.10.26"
-                  ],
-                  "chantiers": [
-                    "🛠 BE-EL2 Probekasten 2026-10-07 · 2 Tage",
-                    "🛠 BE-S63-TL Probe-Kasten · 1 Tage",
-                    "🛠 BE-EL2 Anforderungskasten 2026-10-07 · 1 Tage",
-                    "🛠 BE-EL2 Zielkasten 2026-10-07 · 1 Tage"
-                  ],
-                  "knopf": {
-                    "text": "✓ Auf alle anwenden (4)",
-                    "zu": false,
-                    "titel": ""
-                  }
-                },
-                "gewaehlt": {
-                  "modus": "zeitraum"
-                },
-                "grund": "la portee annoncee contient 1 chantier(s) qui ne sont pas des Kasten « BE-EL2 » : BE-S63-TL Probe-Kasten. La passe de masse y poserait un box rec confirme et le haken LN : ce lot n ecrit pas sur la campagne"
+                "grund": "aucune Baustellenbox de la semaine ouverte n offre le panneau « Vorschlag Leistungszeitraum » (BE-EL2 Probekasten 2026-10-07 : notre carte y est « eingereicht » (eine eigene Karte « eingereicht » mit Datei lag schon vor (Marke BE-LNB, Idempotenz) — nichts wurde geschrieben) et la box n offre pourtant pas de Vorschlag) — 2 box offre(nt) « ↩ Zeitraum-Zuordnung aufheben », mais leur Leistungszeitraum a ete confirme par la campagne : le retirer decocherait le haken LN de tous les jours qu il couvre, et ce lot ne defait que ce qu il a pose lui-meme · 35 box a l ecran",
+                "refus": [
+                  "BE-EL2 Probekasten 2026-10-07 : notre carte y est « eingereicht » (eine eigene Karte « eingereicht » mit Datei lag schon vor (Marke BE-LNB, Idempotenz) — nichts wurde geschrieben) et la box n offre pourtant pas de Vorschlag"
+                ]
               },
               "anr": {
                 "ok": false,
@@ -987,7 +995,7 @@
                   "fenster": [
                     "🔑 BE-EL2-A1 · 1 Baustellen",
                     "Do 08.10.26",
-                    "Fr 09.10.26"
+                    "Sa 10.10.26"
                   ],
                   "chantiers": [
                     "🛠 BE-EL2 Probekasten 2026-10-07 · 1 Tage ⚠"
@@ -997,11 +1005,11 @@
                 "vorher": [
                   {
                     "titel": "BE-EL2 Probekasten 2026-10-07",
-                    "tag": "🗓 08.10.26 – 09.10.26 · 2 Tage",
+                    "tag": "🗓 08.10.26 – 10.10.26 · 3 Tage",
                     "status": "eingereicht",
                     "ohneLn": true,
                     "ohneRe": true,
-                    "tage": "DO LN? FR LN?"
+                    "tage": "DO LN? FR LN? SA LN?"
                   }
                 ],
                 "nachher": [
@@ -1016,6 +1024,10 @@
                       {
                         "text": "FR LN?",
                         "gruen": false
+                      },
+                      {
+                        "text": "SA LN?",
+                        "gruen": false
                       }
                     ]
                   }
@@ -1026,35 +1038,35 @@
                     "muster": null,
                     "ic": "🗓",
                     "vorher": {
-                      "anzahl": 9,
-                      "kopfText": "↩ LN-Zeitraum aufgehoben · BE-EL2 Probekasten 2026-10-07 Grund: BE-LNB 0924020140 · Vorbedingung: eigene Zuordnung wieder öffnen p-rolle-lnb@josan-test.invalid · 7.10.2026, 10:05:42"
+                      "anzahl": 29,
+                      "kopfText": "🗓 LN-Zeitraum manuell zugeordnet · BE-EL2 Probekasten 2026-10-07 p-rolle-lnb@josan-test.invalid · 7.10.2026, 10:00:41"
                     }
                   },
                   "kopf": {
                     "ic": "🗓",
                     "klasse": "wchip green",
                     "titel": "LN per A-Nummer zugeordnet",
-                    "text": "🗓 LN per A-Nummer zugeordnet p-rolle-lnb@josan-test.invalid · 7.10.2026, 10:05:50"
+                    "text": "🗓 LN per A-Nummer zugeordnet p-rolle-lnb@josan-test.invalid · 7.10.2026, 10:01:21"
                   },
-                  "anzahl": 10,
+                  "anzahl": 31,
                   "ersteZeilen": [
                     {
                       "ic": "🗓",
                       "klasse": "wchip green",
                       "titel": "LN per A-Nummer zugeordnet",
-                      "text": "🗓 LN per A-Nummer zugeordnet p-rolle-lnb@josan-test.invalid · 7.10.2026, 10:05:50"
+                      "text": "🗓 LN per A-Nummer zugeordnet p-rolle-lnb@josan-test.invalid · 7.10.2026, 10:01:21"
                     },
                     {
                       "ic": "↩",
                       "klasse": "wchip amber",
                       "titel": "LN-Zeitraum aufgehoben",
-                      "text": "↩ LN-Zeitraum aufgehoben · BE-EL2 Probekasten 2026-10-07 Grund: BE-LNB 0924020140 · Vorbedingung: eigene Zuordnung wieder öffnen p-rolle-lnb@josan-test.invalid · 7.10.2026, 10:05:42"
+                      "text": "↩ LN-Zeitraum aufgehoben · BE-EL2 Probekasten 2026-10-07 Grund: BE-LNB 0924052955 · Vorbedingung: eigene Zuordnung wieder öffnen p-rolle-lnb@josan-test.invalid · 7.10.2026, 10:01:13"
                     },
                     {
                       "ic": "🗓",
                       "klasse": "wchip blue",
                       "titel": "LN-Zeitraum manuell zugeordnet",
-                      "text": "🗓 LN-Zeitraum manuell zugeordnet · BE-EL2 Probekasten 2026-10-07 p-rolle-lnb@josan-test.invalid · 7.10.2026, 10:05:29"
+                      "text": "🗓 LN-Zeitraum manuell zugeordnet · BE-EL2 Probekasten 2026-10-07 p-rolle-lnb@josan-test.invalid · 7.10.2026, 10:00:41"
                     }
                   ]
                 },
@@ -1070,10 +1082,15 @@
               }
             }
           },
-          "grund": "aucun des deux modes n a abouti — par periode : la portee annoncee contient 1 chantier(s) qui ne sont pas des Kasten « BE-EL2 » : BE-S63-TL Probe-Kasten. La passe de masse y poserait un box rec confirme et le haken LN : ce lot n ecrit pas sur la campagne · par A-Nummer : la box de depart « BE-EL2 Probekasten 2026-10-07 », annoncee dans la portee avec 0 autre(s) chantier(s), ne porte pas le haken LN sur tous ses jours en 180 s",
+          "grund": "aucun des deux modes n a abouti — par periode : aucune Baustellenbox de la semaine ouverte n offre le panneau « Vorschlag Leistungszeitraum » (BE-EL2 Probekasten 2026-10-07 : notre carte y est « eingereicht » (eine eigene Karte « eingereicht » mit Datei lag schon vor (Marke BE-LNB, Idempotenz) — nichts wurde geschrieben) et la box n offre pourtant pas de Vorschlag) — 2 box offre(nt) « ↩ Zeitraum-Zuordnung aufheben », mais leur Leistungszeitraum a ete confirme par la campagne : le retirer decocherait le haken LN de tous les jours qu il couvre, et ce lot ne defait que ce qu il a pose lui-meme · 35 box a l ecran · par A-Nummer : la box de depart « BE-EL2 Probekasten 2026-10-07 », annoncee dans la portee avec 0 autre(s) chantier(s), ne porte pas le haken LN sur tous ses jours en 180 s",
           "be": [
             "lnb-zeitraum-multi"
           ]
+        },
+        "navi_wahl_planung_leistungsnachweise": {
+          "wo": "gruppe",
+          "imGruppe": 6,
+          "imMenu": 13
         },
         "geste:BE|lnb|lnb-box-zuordnung-aufheben": {
           "statut": "BLOCKED",
@@ -1085,7 +1102,7 @@
               "schirm": {
                 "ok": true,
                 "navi": true,
-                "aktiv": "Leistungsnachweise 24"
+                "aktiv": "Leistungsnachweise 25"
               },
               "woche": {
                 "ok": true,
@@ -1200,6 +1217,17 @@
                   "📄 ANGEFORDERT",
                   "OHNE LN",
                   "OHNE RE",
+                  "DI LN?"
+                ],
+                "depot": false,
+                "eigen": false
+              },
+              {
+                "titel": "🛠 VT2609-B05 Darmstadt",
+                "tag": "🗓 06.10.26",
+                "chips": [
+                  "📄 ANGEFORDERT",
+                  "OHNE LN",
                   "DI LN?"
                 ],
                 "depot": false,
@@ -1363,14 +1391,15 @@
               },
               {
                 "titel": "🛠 BE-EL2 Probekasten 2026-10-07",
-                "tag": "🗓 08.10.26 – 09.10.26 · 2 Tage",
+                "tag": "🗓 08.10.26 – 10.10.26 · 3 Tage",
                 "chips": [
                   "⏳ EINGEREICHT",
                   "QUELLE: 🗂 LN-MANAGEMENT",
                   "OHNE LN",
                   "OHNE RE",
                   "DO ✓",
-                  "FR LN?"
+                  "FR LN?",
+                  "SA LN?"
                 ],
                 "depot": true,
                 "eigen": true
@@ -1506,17 +1535,6 @@
                 ],
                 "depot": false,
                 "eigen": false
-              },
-              {
-                "titel": "🛠 VT2609-B05 Darmstadt",
-                "tag": "🗓 06.10.26",
-                "chips": [
-                  "✓ AKZEPTIERT",
-                  "DI ✓",
-                  "GEPRÜFT?"
-                ],
-                "depot": false,
-                "eigen": false
               }
             ],
             "box_wahl": {
@@ -1528,12 +1546,13 @@
             "box_eigen": true,
             "verlauf_vorher": {
               "ok": true,
-              "gesamt": 10,
-              "anzahl": 2,
+              "gesamt": 31,
+              "anzahl": 4,
               "stueck": "BE-EL2 Probekasten 2026-10-07",
               "neueste": [
-                "↩ LN-Zeitraum aufgehoben · BE-EL2 Probekasten 2026-10-07 Grund: BE-LNB 0924020140 · Vorbedingung: eigene Zuordnung wieder öffnen p-rolle-lnb@josan-test.invalid · 7.10.2026, 10:05:42",
-                "↩ LN-Zeitraum aufgehoben · BE-EL2 Probekasten 2026-10-07 Grund: BE-LNB 0924020140 · Vorbedingung: eigene Zuordnung wieder öffnen p-rolle-lnb@josan-test.invalid · 7.10.2026, 10:05:22"
+                "↩ LN-Zeitraum aufgehoben · BE-EL2 Probekasten 2026-10-07 Grund: BE-LNB 0924052955 · Vorbedingung: eigene Zuordnung wieder öffnen p-rolle-lnb@josan-test.invalid · 7.10.2026, 10:01:13",
+                "↩ LN-Zeitraum aufgehoben · BE-EL2 Probekasten 2026-10-07 Grund: BE-LNB 0924052955 · Vorbedingung: eigene Zuordnung wieder öffnen p-rolle-lnb@josan-test.invalid · 7.10.2026, 10:00:27",
+                "↩ LN-Zeitraum aufgehoben · BE-EL2 Probekasten 2026-10-07 Grund: BE-LNB 0924020140 · Vorbedingung: eigene Zuordnung wieder öffnen p-rolle-lnb@josan-test.invalid · 7.10.2026, 10:05:42"
               ]
             },
             "vorbereitung": {
@@ -1542,16 +1561,17 @@
                 "ok": true,
                 "uebernommen": true,
                 "karte": {
-                  "i": 21,
+                  "i": 22,
                   "titel": "🛠 BE-EL2 Probekasten 2026-10-07",
-                  "tag": "🗓 08.10.26 – 09.10.26 · 2 Tage",
+                  "tag": "🗓 08.10.26 – 10.10.26 · 3 Tage",
                   "chips": [
                     "⏳ EINGEREICHT",
                     "QUELLE: 🗂 LN-MANAGEMENT",
                     "OHNE LN",
                     "OHNE RE",
                     "DO ✓",
-                    "FR LN?"
+                    "FR LN?",
+                    "SA LN?"
                   ],
                   "kopf_chips": [
                     "⏳ EINGEREICHT",
@@ -1566,6 +1586,10 @@
                     },
                     {
                       "text": "FR LN?",
+                      "klasse": "wchip amber"
+                    },
+                    {
+                      "text": "SA LN?",
                       "klasse": "wchip amber"
                     }
                   ],
@@ -1599,7 +1623,7 @@
                       "aus": false
                     }
                   ],
-                  "text": "🗓 08.10.26 – 09.10.26 · 2 Tage 🛠 BE-EL2 Probekasten 2026-10-07 ⏳ EINGEREICHT QUELLE: 🗂 LN-MANAGEMENT OHNE LN OHNE RE 08:00-16:00 · BE-EL2-A1 ⭐ M01 Jonas Weber DO ✓ FR LN? 🗓 Vorschlag Leistungszeitraum: 08.10.26 – 09.10.26 · 2 Tage Ein LN je Baustellenbox über den ganzen Zeitraum. Vorschlag akzeptieren, Zeitraum manuell anpassen — oder einen Leistungszeitraum auf ALLE Baustellen der Periode anwenden. ✓ Vorschlag a",
+                  "text": "🗓 08.10.26 – 10.10.26 · 3 Tage 🛠 BE-EL2 Probekasten 2026-10-07 ⏳ EINGEREICHT QUELLE: 🗂 LN-MANAGEMENT OHNE LN OHNE RE 08:00-16:00 · BE-EL2-A1 ⭐ M01 Jonas Weber DO ✓ FR LN? SA LN? 🗓 Vorschlag Leistungszeitraum: 08.10.26 – 10.10.26 · 3 Tage Ein LN je Baustellenbox über den ganzen Zeitraum. Vorschlag akzeptieren, Zeitraum manuell anpassen — oder einen Leistungszeitraum auf ALLE Baustellen der Periode anwenden. ✓ Vors",
                   "im_bild": true
                 },
                 "gruppe_anzahl": 1
@@ -1611,17 +1635,18 @@
                   "text": "✓ Vorschlag akzeptieren",
                   "tag": "button",
                   "nachgeholt": false,
-                  "karte_index": 21
+                  "karte_index": 22
                 },
                 "karte": {
-                  "i": 28,
+                  "i": 29,
                   "titel": "🛠 BE-EL2 Probekasten 2026-10-07",
-                  "tag": "🗓 08.10.26 – 09.10.26 · 2 Tage",
+                  "tag": "🗓 08.10.26 – 10.10.26 · 3 Tage",
                   "chips": [
                     "✓ AKZEPTIERT",
                     "OHNE RE",
                     "DO ✓",
                     "FR ✓",
+                    "SA ✓",
                     "GEPRÜFT?"
                   ],
                   "kopf_chips": [
@@ -1636,6 +1661,10 @@
                     {
                       "text": "FR ✓",
                       "klasse": "wchip green"
+                    },
+                    {
+                      "text": "SA ✓",
+                      "klasse": "wchip green"
                     }
                   ],
                   "knoepfe": [
@@ -1644,20 +1673,21 @@
                       "aus": false
                     }
                   ],
-                  "text": "🗓 08.10.26 – 09.10.26 · 2 Tage 🛠 BE-EL2 Probekasten 2026-10-07 ✓ AKZEPTIERT OHNE RE 08:00-16:00 · BE-EL2-A1 ⭐ M01 Jonas Weber DO ✓ FR ✓ GEPRÜFT? Ist dieser LN der richtigen Baustelle zugeordnet? ↔ Anderer Baustelle zuordnen",
+                  "text": "🗓 08.10.26 – 10.10.26 · 3 Tage 🛠 BE-EL2 Probekasten 2026-10-07 ✓ AKZEPTIERT OHNE RE 08:00-16:00 · BE-EL2-A1 ⭐ M01 Jonas Weber DO ✓ FR ✓ SA ✓ GEPRÜFT? Ist dieser LN der richtigen Baustelle zugeordnet? ↔ Anderer Baustelle zuordnen",
                   "im_bild": true
                 },
-                "index": 28
+                "index": 29
               },
               "karte": {
-                "i": 28,
+                "i": 29,
                 "titel": "🛠 BE-EL2 Probekasten 2026-10-07",
-                "tag": "🗓 08.10.26 – 09.10.26 · 2 Tage",
+                "tag": "🗓 08.10.26 – 10.10.26 · 3 Tage",
                 "chips": [
                   "✓ AKZEPTIERT",
                   "OHNE RE",
                   "DO ✓",
                   "FR ✓",
+                  "SA ✓",
                   "GEPRÜFT?"
                 ],
                 "kopf_chips": [
@@ -1672,6 +1702,10 @@
                   {
                     "text": "FR ✓",
                     "klasse": "wchip green"
+                  },
+                  {
+                    "text": "SA ✓",
+                    "klasse": "wchip green"
                   }
                 ],
                 "knoepfe": [
@@ -1680,10 +1714,10 @@
                     "aus": false
                   }
                 ],
-                "text": "🗓 08.10.26 – 09.10.26 · 2 Tage 🛠 BE-EL2 Probekasten 2026-10-07 ✓ AKZEPTIERT OHNE RE 08:00-16:00 · BE-EL2-A1 ⭐ M01 Jonas Weber DO ✓ FR ✓ GEPRÜFT? Ist dieser LN der richtigen Baustelle zugeordnet? ↔ Anderer Baustelle zuordnen",
+                "text": "🗓 08.10.26 – 10.10.26 · 3 Tage 🛠 BE-EL2 Probekasten 2026-10-07 ✓ AKZEPTIERT OHNE RE 08:00-16:00 · BE-EL2-A1 ⭐ M01 Jonas Weber DO ✓ FR ✓ SA ✓ GEPRÜFT? Ist dieser LN der richtigen Baustelle zugeordnet? ↔ Anderer Baustelle zuordnen",
                 "im_bild": true
               },
-              "index": 28
+              "index": 29
             },
             "welt_veraendert": [
               "Le temoin (BE-LNB) deja present de ce lot a ete repris, puis son Leistungszeitraum confirme, sur la Baustellenbox « 🛠 BE-EL2 Probekasten 2026-10-07 » (Kasten BE-EL2 Probekasten (portant le seul temoin de ce lot)), pour pouvoir jouer le retrait sur un objet de ce lot ; le retrait qui suit est la sortie que la fiche connait, le temoin lui-meme reste (aucune porte de cette fiche ne le retire)"
@@ -1693,12 +1727,13 @@
             },
             "karten_gleichen_namens": [
               {
-                "i": 28,
+                "i": 29,
                 "chips": [
                   "✓ AKZEPTIERT",
                   "OHNE RE",
                   "DO ✓",
                   "FR ✓",
+                  "SA ✓",
                   "GEPRÜFT?"
                 ],
                 "knoepfe": [
@@ -1706,12 +1741,13 @@
                 ]
               },
               {
-                "i": 33,
+                "i": 34,
                 "chips": [
                   "✓ AKZEPTIERT",
                   "OHNE RE",
                   "DO ✓",
                   "FR ✓",
+                  "SA ✓",
                   "GEPRÜFT?"
                 ],
                 "knoepfe": [
@@ -1857,6 +1893,17 @@
                 "eigen": false
               },
               {
+                "titel": "🛠 VT2609-B05 Darmstadt",
+                "tag": "🗓 06.10.26",
+                "chips": [
+                  "📄 ANGEFORDERT",
+                  "OHNE LN",
+                  "DI LN?"
+                ],
+                "depot": false,
+                "eigen": false
+              },
+              {
                 "titel": "🛠 VT2609-B06 Nürnberg",
                 "tag": "🗓 06.10.26",
                 "chips": [
@@ -2098,12 +2145,13 @@
               },
               {
                 "titel": "🛠 BE-EL2 Probekasten 2026-10-07",
-                "tag": "🗓 08.10.26 – 09.10.26 · 2 Tage",
+                "tag": "🗓 08.10.26 – 10.10.26 · 3 Tage",
                 "chips": [
                   "✓ AKZEPTIERT",
                   "OHNE RE",
                   "DO ✓",
                   "FR ✓",
+                  "SA ✓",
                   "GEPRÜFT?"
                 ],
                 "depot": false,
@@ -2159,23 +2207,13 @@
               },
               {
                 "titel": "🛠 BE-EL2 Probekasten 2026-10-07",
-                "tag": "🗓 08.10.26 – 09.10.26 · 2 Tage",
+                "tag": "🗓 08.10.26 – 10.10.26 · 3 Tage",
                 "chips": [
                   "✓ AKZEPTIERT",
                   "OHNE RE",
                   "DO ✓",
                   "FR ✓",
-                  "GEPRÜFT?"
-                ],
-                "depot": false,
-                "eigen": false
-              },
-              {
-                "titel": "🛠 VT2609-B05 Darmstadt",
-                "tag": "🗓 06.10.26",
-                "chips": [
-                  "✓ AKZEPTIERT",
-                  "DI ✓",
+                  "SA ✓",
                   "GEPRÜFT?"
                 ],
                 "depot": false,
@@ -2327,6 +2365,22 @@
                 ]
               },
               {
+                "titel": "🛠 VT2609-B05 Darmstadt",
+                "tag": "🗓 06.10.26",
+                "chips": [
+                  "📄 ANGEFORDERT",
+                  "OHNE LN",
+                  "DI LN?"
+                ],
+                "depot": false,
+                "eigen": false,
+                "knoepfe": [
+                  "📨 Team anschreiben",
+                  "📨 LN anfordern",
+                  "🗂 LN selbst hochladen"
+                ]
+              },
+              {
                 "titel": "🛠 VT2609-B06 Nürnberg",
                 "tag": "🗓 06.10.26",
                 "chips": [
@@ -2660,12 +2714,13 @@
               },
               {
                 "titel": "🛠 BE-EL2 Probekasten 2026-10-07",
-                "tag": "🗓 08.10.26 – 09.10.26 · 2 Tage",
+                "tag": "🗓 08.10.26 – 10.10.26 · 3 Tage",
                 "chips": [
                   "✓ AKZEPTIERT",
                   "OHNE RE",
                   "DO ✓",
                   "FR ✓",
+                  "SA ✓",
                   "GEPRÜFT?"
                 ],
                 "depot": false,
@@ -2737,12 +2792,13 @@
               },
               {
                 "titel": "🛠 BE-EL2 Probekasten 2026-10-07",
-                "tag": "🗓 08.10.26 – 09.10.26 · 2 Tage",
+                "tag": "🗓 08.10.26 – 10.10.26 · 3 Tage",
                 "chips": [
                   "✓ AKZEPTIERT",
                   "OHNE RE",
                   "DO ✓",
                   "FR ✓",
+                  "SA ✓",
                   "GEPRÜFT?"
                 ],
                 "depot": false,
@@ -2750,20 +2806,6 @@
                 "knoepfe": [
                   "↔ Anderer Baustelle zuordnen",
                   "↩ Zeitraum-Zuordnung aufheben"
-                ]
-              },
-              {
-                "titel": "🛠 VT2609-B05 Darmstadt",
-                "tag": "🗓 06.10.26",
-                "chips": [
-                  "✓ AKZEPTIERT",
-                  "DI ✓",
-                  "GEPRÜFT?"
-                ],
-                "depot": false,
-                "eigen": false,
-                "knoepfe": [
-                  "↔ Anderer Baustelle zuordnen"
                 ]
               }
             ]
@@ -2949,6 +2991,22 @@
                 ]
               },
               {
+                "titel": "🛠 VT2609-B05 Darmstadt",
+                "tag": "🗓 06.10.26",
+                "chips": [
+                  "📄 ANGEFORDERT",
+                  "OHNE LN",
+                  "DI LN?"
+                ],
+                "depot": false,
+                "eigen": false,
+                "knoepfe": [
+                  "📨 Team anschreiben",
+                  "📨 LN anfordern",
+                  "🗂 LN selbst hochladen"
+                ]
+              },
+              {
                 "titel": "🛠 VT2609-B06 Nürnberg",
                 "tag": "🗓 06.10.26",
                 "chips": [
@@ -3282,12 +3340,13 @@
               },
               {
                 "titel": "🛠 BE-EL2 Probekasten 2026-10-07",
-                "tag": "🗓 08.10.26 – 09.10.26 · 2 Tage",
+                "tag": "🗓 08.10.26 – 10.10.26 · 3 Tage",
                 "chips": [
                   "✓ AKZEPTIERT",
                   "OHNE RE",
                   "DO ✓",
                   "FR ✓",
+                  "SA ✓",
                   "GEPRÜFT?"
                 ],
                 "depot": false,
@@ -3359,12 +3418,13 @@
               },
               {
                 "titel": "🛠 BE-EL2 Probekasten 2026-10-07",
-                "tag": "🗓 08.10.26 – 09.10.26 · 2 Tage",
+                "tag": "🗓 08.10.26 – 10.10.26 · 3 Tage",
                 "chips": [
                   "✓ AKZEPTIERT",
                   "OHNE RE",
                   "DO ✓",
                   "FR ✓",
+                  "SA ✓",
                   "GEPRÜFT?"
                 ],
                 "depot": false,
@@ -3372,20 +3432,6 @@
                 "knoepfe": [
                   "↔ Anderer Baustelle zuordnen",
                   "↩ Zeitraum-Zuordnung aufheben"
-                ]
-              },
-              {
-                "titel": "🛠 VT2609-B05 Darmstadt",
-                "tag": "🗓 06.10.26",
-                "chips": [
-                  "✓ AKZEPTIERT",
-                  "DI ✓",
-                  "GEPRÜFT?"
-                ],
-                "depot": false,
-                "eigen": false,
-                "knoepfe": [
-                  "↔ Anderer Baustelle zuordnen"
                 ]
               }
             ],
@@ -3534,6 +3580,22 @@
                 ]
               },
               {
+                "titel": "🛠 VT2609-B05 Darmstadt",
+                "tag": "🗓 06.10.26",
+                "chips": [
+                  "📄 ANGEFORDERT",
+                  "OHNE LN",
+                  "DI LN?"
+                ],
+                "depot": false,
+                "eigen": false,
+                "knoepfe": [
+                  "📨 Team anschreiben",
+                  "📨 LN anfordern",
+                  "🗂 LN selbst hochladen"
+                ]
+              },
+              {
                 "titel": "🛠 VT2609-B06 Nürnberg",
                 "tag": "🗓 06.10.26",
                 "chips": [
@@ -3867,12 +3929,13 @@
               },
               {
                 "titel": "🛠 BE-EL2 Probekasten 2026-10-07",
-                "tag": "🗓 08.10.26 – 09.10.26 · 2 Tage",
+                "tag": "🗓 08.10.26 – 10.10.26 · 3 Tage",
                 "chips": [
                   "✓ AKZEPTIERT",
                   "OHNE RE",
                   "DO ✓",
                   "FR ✓",
+                  "SA ✓",
                   "GEPRÜFT?"
                 ],
                 "depot": false,
@@ -3944,12 +4007,13 @@
               },
               {
                 "titel": "🛠 BE-EL2 Probekasten 2026-10-07",
-                "tag": "🗓 08.10.26 – 09.10.26 · 2 Tage",
+                "tag": "🗓 08.10.26 – 10.10.26 · 3 Tage",
                 "chips": [
                   "✓ AKZEPTIERT",
                   "OHNE RE",
                   "DO ✓",
                   "FR ✓",
+                  "SA ✓",
                   "GEPRÜFT?"
                 ],
                 "depot": false,
@@ -3957,20 +4021,6 @@
                 "knoepfe": [
                   "↔ Anderer Baustelle zuordnen",
                   "↩ Zeitraum-Zuordnung aufheben"
-                ]
-              },
-              {
-                "titel": "🛠 VT2609-B05 Darmstadt",
-                "tag": "🗓 06.10.26",
-                "chips": [
-                  "✓ AKZEPTIERT",
-                  "DI ✓",
-                  "GEPRÜFT?"
-                ],
-                "depot": false,
-                "eigen": false,
-                "knoepfe": [
-                  "↔ Anderer Baustelle zuordnen"
                 ]
               }
             ]
@@ -4576,6 +4626,15 @@
                 ]
               },
               {
+                "titel": "🛠 VT2609-B05 Darmstadt",
+                "tag": "Di 06.10.26",
+                "chips": [
+                  "📄 ANGEFORDERT",
+                  "QUELLE: 🦺 SAKRA",
+                  "OHNE LN"
+                ]
+              },
+              {
                 "titel": "🛠 VT2609-B06 Nürnberg",
                 "tag": "Di 06.10.26",
                 "chips": [
@@ -4771,27 +4830,43 @@
                   "✓ AKZEPTIERT",
                   "OHNE RE"
                 ]
+              },
+              {
+                "titel": "🛠 BE-EL2 Probekasten 2026-10-07",
+                "tag": "Sa 10.10.26",
+                "chips": [
+                  "✓ AKZEPTIERT",
+                  "OHNE RE"
+                ]
               }
             ],
             "baustelle": "🛠 BE-EL2 Probekasten 2026-10-07",
             "jour": "Do 08.10.26",
             "bevorzugt_genommen": true,
-            "karte_index": 28,
+            "karte_index": 29,
             "oeffnen": {
               "ok": true,
               "text": "❓ Einsatzleitung fragen",
               "tag": "button",
               "nachgeholt": false,
-              "karte_index": 28
+              "karte_index": 29
             },
-            "frage": "VT2609-BE-LNB 02:11:07 Laut LN mehr Mann als geplant auf 🛠 BE-EL2 Probekasten 2026-10-07 — wer war zusaetzlich da?",
+            "frage": "VT2609-BE-LNB 05:34:53 Laut LN mehr Mann als geplant auf 🛠 BE-EL2 Probekasten 2026-10-07 — wer war zusaetzlich da?",
             "faeden_vorher": {
               "ok": true,
-              "anzahl": 1,
+              "anzahl": 2,
               "faeden": [
                 {
                   "i": 0,
-                  "text": "❓ LN-Management: VT2609-BE-LNB 20:28:25 Laut LN mehr Mann als geplant auf 🛠 BE-EL2 Probekasten 2026-10-07 — wer war zusaetzlich da? 💬 Einsatzleitung: VT2609 · Bloc BE · einsatzleiter-3 · 2026-10-07 — Funktionsprüfung am Bildschirm — die Nacht war durchgehend besetzt; die Ist-Zeiten stehen in der Präsenz-Kontrolle. Abschließen",
+                  "text": "❓ LN-Management: VT2609-BE-LNB 20:28:25 Laut LN mehr Mann als geplant auf 🛠 BE-EL2 Probekasten 2026-10-07 — wer war zusaetzlich da? 💬 Einsatzleitung: VT2609 · Bloc BE · einsatzleiter-3 · 2026-10-07 — Funktionsprüfung am Bildschirm — die Nacht war durchgehend besetzt; die Ist-Zeiten stehen in der Präsenz-Kontrolle. ✓ LN-Management: VT2609-BE-LNB 02:11:35 Klärung abgeschlossen : Einsatz bestaetigt, LN gilt wie gemeldet ↩ Korrigieren",
+                  "chips": [],
+                  "hat_feld": false,
+                  "hat_abschliessen": false,
+                  "hat_korrigieren": true
+                },
+                {
+                  "i": 1,
+                  "text": "❓ LN-Management: VT2609-BE-LNB 02:11:07 Laut LN mehr Mann als geplant auf 🛠 BE-EL2 Probekasten 2026-10-07 — wer war zusaetzlich da? 💬 Einsatzleitung: VT2609 · Bloc BE · einsatzleiter-3 · 2026-10-07 — Funktionsprüfung am Bildschirm — die Nacht war durchgehend besetzt; die Ist-Zeiten stehen in der Präsenz-Kontrolle. Abschließen",
                   "chips": [],
                   "hat_feld": true,
                   "hat_abschliessen": true,
@@ -4808,29 +4883,37 @@
               "text": "Fragen",
               "tag": "button",
               "nachgeholt": false,
-              "karte_index": 28
+              "karte_index": 29
             },
             "welt_veraendert": [
               "Klärung ouverte sur la Schicht « 🛠 BE-EL2 Probekasten 2026-10-07 » du Do 08.10.26, adressee a l Einsatzleitung, qui recoit une cloche sur son ecran Durchführung"
             ],
             "toasts": [
-              "LN-Zeitraum akzeptiert · BE-EL2 Probekasten 2026-10-07 (2 Tage) ✓"
+              "LN-Zeitraum akzeptiert · BE-EL2 Probekasten 2026-10-07 (3 Tage) ✓"
             ],
             "faeden_nachher": {
               "ok": true,
-              "anzahl": 2,
+              "anzahl": 3,
               "faeden": [
                 {
                   "i": 0,
-                  "text": "❓ LN-Management: VT2609-BE-LNB 20:28:25 Laut LN mehr Mann als geplant auf 🛠 BE-EL2 Probekasten 2026-10-07 — wer war zusaetzlich da? 💬 Einsatzleitung: VT2609 · Bloc BE · einsatzleiter-3 · 2026-10-07 — Funktionsprüfung am Bildschirm — die Nacht war durchgehend besetzt; die Ist-Zeiten stehen in der Präsenz-Kontrolle. Abschließen",
+                  "text": "❓ LN-Management: VT2609-BE-LNB 20:28:25 Laut LN mehr Mann als geplant auf 🛠 BE-EL2 Probekasten 2026-10-07 — wer war zusaetzlich da? 💬 Einsatzleitung: VT2609 · Bloc BE · einsatzleiter-3 · 2026-10-07 — Funktionsprüfung am Bildschirm — die Nacht war durchgehend besetzt; die Ist-Zeiten stehen in der Präsenz-Kontrolle. ✓ LN-Management: VT2609-BE-LNB 02:11:35 Klärung abgeschlossen : Einsatz bestaetigt, LN gilt wie gemeldet ↩ Korrigieren",
+                  "chips": [],
+                  "hat_feld": false,
+                  "hat_abschliessen": false,
+                  "hat_korrigieren": true
+                },
+                {
+                  "i": 1,
+                  "text": "❓ LN-Management: VT2609-BE-LNB 02:11:07 Laut LN mehr Mann als geplant auf 🛠 BE-EL2 Probekasten 2026-10-07 — wer war zusaetzlich da? 💬 Einsatzleitung: VT2609 · Bloc BE · einsatzleiter-3 · 2026-10-07 — Funktionsprüfung am Bildschirm — die Nacht war durchgehend besetzt; die Ist-Zeiten stehen in der Präsenz-Kontrolle. Abschließen",
                   "chips": [],
                   "hat_feld": true,
                   "hat_abschliessen": true,
                   "hat_korrigieren": false
                 },
                 {
-                  "i": 1,
-                  "text": "❓ LN-Management: VT2609-BE-LNB 02:11:07 Laut LN mehr Mann als geplant auf 🛠 BE-EL2 Probekasten 2026-10-07 — wer war zusaetzlich da? WARTET AUF DIE EINSATZLEITUNG",
+                  "i": 2,
+                  "text": "❓ LN-Management: VT2609-BE-LNB 05:34:53 Laut LN mehr Mann als geplant auf 🛠 BE-EL2 Probekasten 2026-10-07 — wer war zusaetzlich da? WARTET AUF DIE EINSATZLEITUNG",
                   "chips": [
                     "WARTET AUF DIE EINSATZLEITUNG"
                   ],
@@ -4841,8 +4924,8 @@
               ]
             },
             "faden": {
-              "i": 1,
-              "text": "❓ LN-Management: VT2609-BE-LNB 02:11:07 Laut LN mehr Mann als geplant auf 🛠 BE-EL2 Probekasten 2026-10-07 — wer war zusaetzlich da? WARTET AUF DIE EINSATZLEITUNG",
+              "i": 2,
+              "text": "❓ LN-Management: VT2609-BE-LNB 05:34:53 Laut LN mehr Mann als geplant auf 🛠 BE-EL2 Probekasten 2026-10-07 — wer war zusaetzlich da? WARTET AUF DIE EINSATZLEITUNG",
               "chips": [
                 "WARTET AUF DIE EINSATZLEITUNG"
               ],
@@ -4855,7 +4938,7 @@
               "ok": true,
               "schreibungen": {
                 "ok": true,
-                "sekunden": 2.1,
+                "sekunden": 3.7,
                 "inFlight": 0
               }
             },
@@ -4876,19 +4959,27 @@
             },
             "faeden_nach_reload": {
               "ok": true,
-              "anzahl": 2,
+              "anzahl": 3,
               "faeden": [
                 {
                   "i": 0,
-                  "text": "❓ LN-Management: VT2609-BE-LNB 20:28:25 Laut LN mehr Mann als geplant auf 🛠 BE-EL2 Probekasten 2026-10-07 — wer war zusaetzlich da? 💬 Einsatzleitung: VT2609 · Bloc BE · einsatzleiter-3 · 2026-10-07 — Funktionsprüfung am Bildschirm — die Nacht war durchgehend besetzt; die Ist-Zeiten stehen in der Präsenz-Kontrolle. Abschließen",
+                  "text": "❓ LN-Management: VT2609-BE-LNB 20:28:25 Laut LN mehr Mann als geplant auf 🛠 BE-EL2 Probekasten 2026-10-07 — wer war zusaetzlich da? 💬 Einsatzleitung: VT2609 · Bloc BE · einsatzleiter-3 · 2026-10-07 — Funktionsprüfung am Bildschirm — die Nacht war durchgehend besetzt; die Ist-Zeiten stehen in der Präsenz-Kontrolle. ✓ LN-Management: VT2609-BE-LNB 02:11:35 Klärung abgeschlossen : Einsatz bestaetigt, LN gilt wie gemeldet ↩ Korrigieren",
+                  "chips": [],
+                  "hat_feld": false,
+                  "hat_abschliessen": false,
+                  "hat_korrigieren": true
+                },
+                {
+                  "i": 1,
+                  "text": "❓ LN-Management: VT2609-BE-LNB 02:11:07 Laut LN mehr Mann als geplant auf 🛠 BE-EL2 Probekasten 2026-10-07 — wer war zusaetzlich da? 💬 Einsatzleitung: VT2609 · Bloc BE · einsatzleiter-3 · 2026-10-07 — Funktionsprüfung am Bildschirm — die Nacht war durchgehend besetzt; die Ist-Zeiten stehen in der Präsenz-Kontrolle. Abschließen",
                   "chips": [],
                   "hat_feld": true,
                   "hat_abschliessen": true,
                   "hat_korrigieren": false
                 },
                 {
-                  "i": 1,
-                  "text": "❓ LN-Management: VT2609-BE-LNB 02:11:07 Laut LN mehr Mann als geplant auf 🛠 BE-EL2 Probekasten 2026-10-07 — wer war zusaetzlich da? WARTET AUF DIE EINSATZLEITUNG",
+                  "i": 2,
+                  "text": "❓ LN-Management: VT2609-BE-LNB 05:34:53 Laut LN mehr Mann als geplant auf 🛠 BE-EL2 Probekasten 2026-10-07 — wer war zusaetzlich da? WARTET AUF DIE EINSATZLEITUNG",
                   "chips": [
                     "WARTET AUF DIE EINSATZLEITUNG"
                   ],
@@ -4899,8 +4990,8 @@
               ]
             },
             "faden_nach_reload": {
-              "i": 1,
-              "text": "❓ LN-Management: VT2609-BE-LNB 02:11:07 Laut LN mehr Mann als geplant auf 🛠 BE-EL2 Probekasten 2026-10-07 — wer war zusaetzlich da? WARTET AUF DIE EINSATZLEITUNG",
+              "i": 2,
+              "text": "❓ LN-Management: VT2609-BE-LNB 05:34:53 Laut LN mehr Mann als geplant auf 🛠 BE-EL2 Probekasten 2026-10-07 — wer war zusaetzlich da? WARTET AUF DIE EINSATZLEITUNG",
               "chips": [
                 "WARTET AUF DIE EINSATZLEITUNG"
               ],
@@ -4914,187 +5005,6 @@
           "grund": "",
           "be": [
             "lnb-klaerung-fragen"
-          ]
-        },
-        "geste:BE|lnb|lnb-klaerung-reponse-cloture": {
-          "statut": "PASS",
-          "lu": {
-            "anker": "lnb-klaerung-reponse-cloture",
-            "faeden_2026-10-07": [
-              {
-                "titel": "🛠 VT2609-B01 Frankfurt",
-                "i": 0,
-                "hat_feld": false,
-                "hat_abschliessen": false,
-                "hat_korrigieren": true,
-                "text": "❓ LN-Management: Sonde VT2609 (mise au point) — VT2609-B01 Frankfurt 07.10.26 : présence de M01 Jonas Weber confirmée ? 💬 Einsatzleitung: VT2609 · Bloc BE — Funktionsprüfung am Bildschirm — die Nacht"
-              },
-              {
-                "titel": "🛠 VT2609-B01 Frankfurt",
-                "i": 1,
-                "hat_feld": true,
-                "hat_abschliessen": true,
-                "hat_korrigieren": false,
-                "text": "❓ LN-Management: Sonde VT2609 (mise au point) — VT2609-B01 Frankfurt 07.10.26 : présence de M01 Jonas Weber confirmée ? 💬 Einsatzleitung: VT2609 · Bloc BE — Funktionsprüfung am Bildschirm — die Nacht"
-              },
-              {
-                "titel": "🛠 VT2609-B01 Frankfurt",
-                "i": 2,
-                "hat_feld": true,
-                "hat_abschliessen": true,
-                "hat_korrigieren": false,
-                "text": "❓ LN-Management: Sonde VT2609 (mise au point) — VT2609-B01 Frankfurt 07.10.26 : présence de M01 Jonas Weber confirmée ? 💬 Einsatzleitung: VT2609 · Bloc BE · einsatzleiter-3 · 2026-10-07 — Funktionspr"
-              },
-              {
-                "titel": "🛠 BE-EL2 Probekasten 2026-10-07",
-                "i": 0,
-                "hat_feld": true,
-                "hat_abschliessen": true,
-                "hat_korrigieren": false,
-                "text": "❓ LN-Management: VT2609-BE-LNB 20:28:25 Laut LN mehr Mann als geplant auf 🛠 BE-EL2 Probekasten 2026-10-07 — wer war zusaetzlich da? 💬 Einsatzleitung: VT2609 · Bloc BE · einsatzleiter-3 · 2026-10-07 "
-              },
-              {
-                "titel": "🛠 BE-EL2 Probekasten 2026-10-07",
-                "i": 1,
-                "hat_feld": false,
-                "hat_abschliessen": false,
-                "hat_korrigieren": false,
-                "text": "❓ LN-Management: VT2609-BE-LNB 02:11:07 Laut LN mehr Mann als geplant auf 🛠 BE-EL2 Probekasten 2026-10-07 — wer war zusaetzlich da? WARTET AUF DIE EINSATZLEITUNG"
-              }
-            ],
-            "faeden_kampagne_2026-10-07": [
-              "🛠 VT2609-B01 Frankfurt",
-              "🛠 VT2609-B01 Frankfurt"
-            ],
-            "woche": {
-              "ok": true,
-              "woche": "KW 41 · 05.10-11.10.26",
-              "essais": 0
-            },
-            "aufstellung": {
-              "ok": true,
-              "schirm": {
-                "ok": true,
-                "navi": true,
-                "aktiv": "Leistungsnachweise 23"
-              },
-              "woche": {
-                "ok": true,
-                "woche": "KW 41 · 05.10-11.10.26",
-                "essais": 0
-              },
-              "reiter": "Nach Tag",
-              "tag": "2026-10-07"
-            },
-            "tag": "2026-10-07",
-            "baustelle": "🛠 BE-EL2 Probekasten 2026-10-07",
-            "fil_vorher": {
-              "i": 0,
-              "text": "❓ LN-Management: VT2609-BE-LNB 20:28:25 Laut LN mehr Mann als geplant auf 🛠 BE-EL2 Probekasten 2026-10-07 — wer war zusaetzlich da? 💬 Einsatzleitung: VT2609 · Bloc BE · einsatzleiter-3 · 2026-10-07 — Funktionsprüfung am Bildschirm — die Nacht war durchgehend besetzt; die Ist-Zeiten stehen in der Präsenz-Kontrolle. Abschließen"
-            },
-            "karte_index": 28,
-            "weg": "fil « beantwortet » : le champ de decision et « Abschließen » sont offerts d emblee",
-            "faden_abdruck": "❓ LN-Management: VT2609-BE-LNB 20:28:25 Laut LN mehr Mann als geplant auf 🛠 BE-EL2 Probek",
-            "entscheidung": "VT2609-BE-LNB 02:11:35 Klärung abgeschlossen : Einsatz bestaetigt, LN gilt wie gemeldet",
-            "entscheidung_gesetzt": {
-              "ok": true,
-              "laenge": 87
-            },
-            "senden": {
-              "ok": true,
-              "text": "Abschließen",
-              "nachgeholt": false
-            },
-            "welt_veraendert": [
-              "Decision finale ECRITE sur un fil de Klärung d un Kasten BE-EL2, Schicht « 🛠 BE-EL2 Probekasten 2026-10-07 » : « VT2609-BE-LNB 02:11:35 Klärung abgeschlossen : Einsatz bestaetigt, LN gilt wie gemeldet ». Le fil etait « beantwortet » ; la decision est posee au nom du LN-Management et rien ne la retire depuis l ecran"
-            ],
-            "porte": {
-              "ok": true,
-              "gewartet_s": 24.2,
-              "ausgelaufen": false,
-              "fehler": null
-            },
-            "toasts": [
-              "Klärung abgeschlossen ✓"
-            ],
-            "faeden_nachher": {
-              "ok": true,
-              "anzahl": 2,
-              "faeden": [
-                {
-                  "i": 0,
-                  "text": "❓ LN-Management: VT2609-BE-LNB 20:28:25 Laut LN mehr Mann als geplant auf 🛠 BE-EL2 Probekasten 2026-10-07 — wer war zusaetzlich da? 💬 Einsatzleitung: VT2609 · Bloc BE · einsatzleiter-3 · 2026-10-07 — Funktionsprüfung am Bildschirm — die Nacht war durchgehend besetzt; die Ist-Zeiten stehen in der Präsenz-Kontrolle. ✓ LN-Management: VT2609-BE-LNB 02:11:35 Klärung abgeschlossen : Einsatz bestaetigt, LN gilt wie gemeldet ↩ Korrigieren",
-                  "chips": [],
-                  "hat_feld": false,
-                  "hat_abschliessen": false,
-                  "hat_korrigieren": true
-                },
-                {
-                  "i": 1,
-                  "text": "❓ LN-Management: VT2609-BE-LNB 02:11:07 Laut LN mehr Mann als geplant auf 🛠 BE-EL2 Probekasten 2026-10-07 — wer war zusaetzlich da? WARTET AUF DIE EINSATZLEITUNG",
-                  "chips": [
-                    "WARTET AUF DIE EINSATZLEITUNG"
-                  ],
-                  "hat_feld": false,
-                  "hat_abschliessen": false,
-                  "hat_korrigieren": false
-                }
-              ]
-            },
-            "faden_nachher": {
-              "i": 0,
-              "text": "❓ LN-Management: VT2609-BE-LNB 20:28:25 Laut LN mehr Mann als geplant auf 🛠 BE-EL2 Probekasten 2026-10-07 — wer war zusaetzlich da? 💬 Einsatzleitung: VT2609 · Bloc BE · einsatzleiter-3 · 2026-10-07 — Funktionsprüfung am Bildschirm — die Nacht war durchgehend besetzt; die Ist-Zeiten stehen in der Präsenz-Kontrolle. ✓ LN-Management: VT2609-BE-LNB 02:11:35 Klärung abgeschlossen : Einsatz bestaetigt, LN gilt wie gemeldet ↩ Korrigieren",
-              "chips": [],
-              "hat_feld": false,
-              "hat_abschliessen": false,
-              "hat_korrigieren": true
-            },
-            "andere_faeden_betroffen": [],
-            "neu_geladen": {
-              "ok": true,
-              "schreibungen": {
-                "ok": true,
-                "sekunden": 0,
-                "inFlight": 0
-              }
-            },
-            "faeden_nach_reload": {
-              "ok": true,
-              "anzahl": 2,
-              "faeden": [
-                {
-                  "i": 0,
-                  "text": "❓ LN-Management: VT2609-BE-LNB 20:28:25 Laut LN mehr Mann als geplant auf 🛠 BE-EL2 Probekasten 2026-10-07 — wer war zusaetzlich da? 💬 Einsatzleitung: VT2609 · Bloc BE · einsatzleiter-3 · 2026-10-07 — Funktionsprüfung am Bildschirm — die Nacht war durchgehend besetzt; die Ist-Zeiten stehen in der Präsenz-Kontrolle. ✓ LN-Management: VT2609-BE-LNB 02:11:35 Klärung abgeschlossen : Einsatz bestaetigt, LN gilt wie gemeldet ↩ Korrigieren",
-                  "chips": [],
-                  "hat_feld": false,
-                  "hat_abschliessen": false,
-                  "hat_korrigieren": true
-                },
-                {
-                  "i": 1,
-                  "text": "❓ LN-Management: VT2609-BE-LNB 02:11:07 Laut LN mehr Mann als geplant auf 🛠 BE-EL2 Probekasten 2026-10-07 — wer war zusaetzlich da? WARTET AUF DIE EINSATZLEITUNG",
-                  "chips": [
-                    "WARTET AUF DIE EINSATZLEITUNG"
-                  ],
-                  "hat_feld": false,
-                  "hat_abschliessen": false,
-                  "hat_korrigieren": false
-                }
-              ]
-            },
-            "faden_nach_reload": {
-              "i": 0,
-              "text": "❓ LN-Management: VT2609-BE-LNB 20:28:25 Laut LN mehr Mann als geplant auf 🛠 BE-EL2 Probekasten 2026-10-07 — wer war zusaetzlich da? 💬 Einsatzleitung: VT2609 · Bloc BE · einsatzleiter-3 · 2026-10-07 — Funktionsprüfung am Bildschirm — die Nacht war durchgehend besetzt; die Ist-Zeiten stehen in der Präsenz-Kontrolle. ✓ LN-Management: VT2609-BE-LNB 02:11:35 Klärung abgeschlossen : Einsatz bestaetigt, LN gilt wie gemeldet ↩ Korrigieren",
-              "chips": [],
-              "hat_feld": false,
-              "hat_abschliessen": false,
-              "hat_korrigieren": true
-            },
-            "bestaendig": true
-          },
-          "grund": "",
-          "be": [
-            "lnb-klaerung-reponse-cloture"
           ]
         },
         "geste:BE|lnb|lnb-rechnung-abgleich": {
@@ -5139,10 +5049,10 @@
               "VT2609-B06 Nürnberg : Sammelrechnung (mehrere Baustellen)"
             ],
             "kpi": {
-              "OHNE LN": "24",
-              "OHNE RE": "28",
+              "OHNE LN": "25",
+              "OHNE RE": "29",
               "ZU PRÜFEN": "1",
-              "KOMPLETT (LN & RE)": "1/31",
+              "KOMPLETT (LN & RE)": "0/32",
               "ZUGEORDNET": "3/30",
               "VORSCHLÄGE (1:1)": "0",
               "MANUELL (STORNO/SAMMEL)": "23",
@@ -5171,10 +5081,10 @@
               "VT2609-B03 Karlsruhe NR. RE-VT2609-9003-N1 2600,00 € · im Register · manuell · LN-Management RE ✓ ✕ aufheben"
             ],
             "kpi": {
-              "OHNE LN": "24",
-              "OHNE RE": "28",
+              "OHNE LN": "25",
+              "OHNE RE": "29",
               "ZU PRÜFEN": "1",
-              "KOMPLETT (LN & RE)": "1/31",
+              "KOMPLETT (LN & RE)": "0/32",
               "ZUGEORDNET": "3/30",
               "VORSCHLÄGE (1:1)": "0",
               "MANUELL (STORNO/SAMMEL)": "23",
@@ -5196,14 +5106,14 @@
         "geste:BE|lnb|lnb-tankbeleg": {
           "statut": "BLOCKED",
           "lu": {
-            "vorbedingung": "piece d essai du tour precedent RELUE dans le dossier de « VT2609-B01 Frankfurt » (0,07 €), au lieu d en deposer une seconde — aucune seconde piece n a ete deposee",
-            "aus_tour_vorher": true,
+            "vorbedingung": "Tankbeleg d essai cree au Baustellen-Postfach de « VT2609-B01 Frankfurt » (0,07 €, note « BE-LNB3 TB 2026-10-07 », 3 cible(s)) : ⛽ — 0,07 € 📝 „BE-LNB3 TB 2026-10-07 · Einsatzzeitraum 07.10.26 – 07.10.26“ · LN-Management · 07.10.26 📎 öffnen 🗑",
+            "aus_tour_vorher": false,
             "woche": "KW 41 · 05.10-11.10.26",
             "kpi_vorher": {
-              "OHNE LN": "24",
-              "OHNE RE": "28",
+              "OHNE LN": "25",
+              "OHNE RE": "29",
               "ZU PRÜFEN": "1",
-              "KOMPLETT (LN & RE)": "1/31",
+              "KOMPLETT (LN & RE)": "0/32",
               "TANKBELEGE GESAMT": "28",
               "OHNE KASTEN": "0",
               "BAUSTELLENKÄSTEN BELEGT": "28"
@@ -5215,7 +5125,7 @@
               "bestaetigt_mit": "Zuordnung aufheben",
               "karte": "⛽ — BELEG 0,07 € OHNE KASTEN 🛠 Baustellenkasten zuordnen ⬇ öffnen 🗑 Datei löschen",
               "notiz_weg": true,
-              "dauer_s": 2.3
+              "dauer_s": 1.1
             },
             "knopfe_der_karte": [
               "🛠 Baustellenkasten zuordnen",
@@ -5234,7 +5144,7 @@
               "kasten_cle": "05.10-11.10.26|14",
               "notiz": "BE-LNB3 TB 2026-10-07 manuell",
               "zeile": "⛽ — 0,07 € 📝 „BE-LNB3 TB 2026-10-07 manuell“ ✎ ändern ⬇ öffnen ✕ aufheben",
-              "dauer_s": 1.6
+              "dauer_s": 1
             },
             "zeitraum": {
               "knopf": "Zuordnen",
@@ -5266,7 +5176,7 @@
                 "🛠 VT2609-B04 SAARBRÜCKEN · 1 TAGE",
                 "🛠 VT2609-B06 NÜRNBERG · 1 TAGE",
                 "🛠 BE-S63-TL PROBE-KASTEN · 1 TAGE",
-                "🛠 BE-EL2 PROBEKASTEN 2026-10-07 · 2 TAGE",
+                "🛠 BE-EL2 PROBEKASTEN 2026-10-07 · 3 TAGE",
                 "🛠 BE-EL2 ZIELKASTEN 2026-10-07 · 1 TAGE",
                 "🛠 BE-EL2 ANFORDERUNGSKASTEN 2026-10-07 · 1 TAGE"
               ],
@@ -5304,7 +5214,7 @@
               ],
               "notiz": "BE-LNB3 TB 2026-10-07 zeitraum",
               "zeile": "⛽ — 0,07 € 📝 „BE-LNB3 TB 2026-10-07 zeitraum“ ✎ ändern ⬇ öffnen ✕ aufheben",
-              "dauer_s": 1.1
+              "dauer_s": 0.5
             },
             "anr": {
               "knopf": "Zuordnen",
@@ -5324,7 +5234,7 @@
                 "🛠 VT2609-B01 Frankfurt"
               ],
               "zeile": "⛽ — 0,07 € 📝 „BE-LNB3 TB 2026-10-07 anr“ ✎ ändern ⬇ öffnen ✕ aufheben",
-              "dauer_s": 1.5
+              "dauer_s": 1.1
             },
             "retrait_final": {
               "knopf": "✕ aufheben",
@@ -5338,11 +5248,11 @@
             },
             "verlauf": [
               "⛽ Tankbeleg-Zuordnung aufgehoben · VT2609-B01 Frankfurt Grund: BE-LNB3 lnb-tankbeleg retrait final du Tankbeleg d essai 2026-10-07 · Tankbeleg p-rolle-lnb@josan",
-              "⛽ Tankbeleg per A-Nummer zugeordnet Tankbeleg p-rolle-lnb@josan-test.invalid · 7.10.2026, 10:10:57",
-              "⛽ Tankbeleg per Leistungszeitraum zugeordnet Tankbeleg p-rolle-lnb@josan-test.invalid · 7.10.2026, 10:10:49",
+              "⛽ Tankbeleg per A-Nummer zugeordnet Tankbeleg p-rolle-lnb@josan-test.invalid · 7.10.2026, 10:05:54",
+              "⛽ Tankbeleg per Leistungszeitraum zugeordnet Tankbeleg p-rolle-lnb@josan-test.invalid · 7.10.2026, 10:05:47",
               "⛽ Tankbeleg einem Baustellenkasten zugeordnet · VT2609-B01 Frankfurt „BE-LNB3 TB 2026-10-07 manuell“ · Tankbeleg p-rolle-lnb@josan-test.invalid · 7.10.2026, 10:",
               "⛽ Tankbeleg-Zuordnung aufgehoben · VT2609-B01 Frankfurt Grund: BE-LNB3 lnb-tankbeleg retrait de la Zuordnung du Tankbeleg d essai 2026-10-07 · Tankbeleg p-rolle",
-              "✓ Klärung abgeschlossen p-rolle-lnb@josan-test.invalid · 7.10.2026, 10:10:03"
+              "⛽ Tankbeleg per A-Nummer zugeordnet Tankbeleg p-rolle-lnb@josan-test.invalid · 7.10.2026, 10:05:26"
             ],
             "freigeben_verwerfen": {
               "am_bildschirm": false,
@@ -5439,11 +5349,9 @@
         "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
         "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
         "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
-        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
-        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
         "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen"
       ],
-      "ladungen": 5
+      "ladungen": 3
     }
   ],
   "verdict": "ROUGE",
@@ -5455,10 +5363,11 @@
     "lebt": true,
     "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
     "zustand": "angemeldet",
-    "sekunden": 6.2,
+    "sekunden": 2.2,
     "gesehen": {
       "seitenleiste": true,
       "maApp": false,
+      "maOhneAkte": false,
       "profilwahl": false,
       "anmeldeformular": false,
       "neuesPasswort": false,
@@ -5476,10 +5385,10 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-23T21:21:16.000Z",
-    "perime": true,
+    "echeance": "2026-09-24T06:29:49.000Z",
+    "perime": false,
     "relevable": true,
-    "motif": "jeton perime, mais son refresh_token permet de le relever"
+    "motif": "jeton encore valide"
   },
   "anmeldung_im_fenster": {
     "ja": false,
@@ -5495,12 +5404,12 @@
   },
   "takt_couloir_a_min": 180,
   "ladungen": {
-    "app": 6,
+    "app": 4,
     "garde": 1,
     "fremd": 0,
     "sondes_die_luden": 1,
-    "je_sonde": 5,
-    "hochrechnung_je_tag": 48,
+    "je_sonde": 3,
+    "hochrechnung_je_tag": 32,
     "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
     "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
   }

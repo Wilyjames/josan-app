@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-24T03:38:47.087Z",
+  "joue_le": "2026-09-24T05:16:52.927Z",
   "rapport": "VT2609-RZ-unterkunft-rz-be-unterkunft.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-unterkunft --filtre rz-be-unterkunft",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -85,7 +85,7 @@
     "lebt": true,
     "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
     "zustand": "angemeldet",
-    "sekunden": 2.5,
+    "sekunden": 2.2,
     "gesehen": {
       "seitenleiste": true,
       "maApp": false,
@@ -106,7 +106,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-24T04:38:48.000Z",
+    "echeance": "2026-09-24T05:50:05.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"

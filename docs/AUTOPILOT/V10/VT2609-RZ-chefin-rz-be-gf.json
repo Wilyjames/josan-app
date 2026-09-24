@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-24T03:37:12.946Z",
+  "joue_le": "2026-09-24T05:17:12.764Z",
   "rapport": "VT2609-RZ-chefin-rz-be-gf.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-chefin --filtre rz-be-gf",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -9,7 +9,7 @@
     {
       "nom": "rz-be-gf",
       "origine": "VT2609 · bloc BE (BE-PLAN.json, profil gf)",
-      "verdict": "ROUGE",
+      "verdict": "VERT",
       "assertions": [
         {
           "ok": true,
@@ -20,8 +20,8 @@
           "phrase": "Administrator actif"
         },
         {
-          "ok": false,
-          "phrase": "BE|gf|chefin-monat-oeffnen · Monat & Statistik › Monat wieder öffnen : BLOCKED — AUCUN MOIS N EST ROUVRABLE SANS DETRUIRE — 2026-10 : mois ouvert (📋) — rien a rouvrir · 2026-09 : clos, et ce n est pas le mois de l horloge (2026-10) : sa cloture est un fait de la campagne. Le rouvrir obligerait a le refermer, et refermer ECRASE — photo de cloture remplacee par les chiffres du jour, notiz effacee, drapeau erzwungen perdu (abschluss/repository.js#schliessen) — sans aucune porte de retour · 2026-11 : aucun panneau MonatsAbschluss. PRECONDITION : le mois de l HORLOGE (2026-10) trouve 🔒 avec la porte de reouverture rendue. C est le SEUL mois clos qu on rouvre : la campagne y ecrit encore, et une recette de ce lot est la seule cause connue de sa cloture. LE PLUS SOUVENT IL EST DEJA OUVERT, et c est le bon etat : `chefin-monat-schliessen` precede cette ancre dans la table et rouvre ce mois-la au titre de la reparation. Tout autre mois clos appartient a la campagne : le rouvrir imposerait de le refermer, et refermer n est pas un retour — MonatsAbschluss.jsx#schliessen envoie TOUJOURS une photo neuve et abschluss/repository.js#schliessen l ecrit par-dessus (« schnappschuss: schnappschuss || (alt && alt.schnappschuss) »), la meme ligne remet « notiz » a null et « erzwungen » a la valeur du jour, et la cloture rearchive « endgueltig » le livre du mois de chaque Abteilung. Et ce lot ne ferme AUCUN mois pour se fabriquer une cible : la fermeture verrouillerait toutes les ecritures du mois pour les autres lots du meme lauf. RIEN N A ETE TOUCHE."
+          "ok": true,
+          "phrase": "SAAT|gf|urlaub-samstag-genehmigen · Semoir urlaub-samstag-genehmigen (hors des 469) : PASS"
         }
       ],
       "mesures": {
@@ -36,52 +36,142 @@
           "nachher": "de",
           "grund": "déjà dans cette langue"
         },
-        "warteschlange": {
-          "geleert": true,
-          "avant": "Wieder online 1 Änderung wartet — nichts geht verloren, sie werden automatisch gesendet. 1 wartet auf dein OK (die Sitzung war abgelaufen, als du sie eingegeben",
-          "apres": "Wieder online 1 Änderung wartet — nichts geht verloren, sie werden automatisch gesendet."
-        },
         "bloc-be": {
           "profil": "gf",
           "gefragt": 1,
           "bekannt": 33
         },
-        "navi_wahl_verwaltung_lohn_automatisch_": {
+        "navi_wahl_kommunikation_antr_ge": {
           "wo": "data-view",
           "imGruppe": 6,
           "imMenu": 61
         },
-        "geste:BE|gf|chefin-monat-oeffnen": {
-          "statut": "BLOCKED",
+        "navi_wahl_kommunikation_abwesenheiten": {
+          "wo": "data-view",
+          "imGruppe": 6,
+          "imMenu": 61
+        },
+        "navi_wahl_kommunikation_best_tigungen": {
+          "wo": "data-view",
+          "imGruppe": 6,
+          "imMenu": 61
+        },
+        "geste:SAAT|gf|urlaub-samstag-genehmigen": {
+          "statut": "PASS",
           "lu": {
-            "besucht": [
-              {
-                "monat": "2026-10",
-                "warum": "mois ouvert (📋) — rien a rouvrir"
-              },
-              {
-                "monat": "2026-09",
-                "warum": "clos, et ce n est pas le mois de l horloge (2026-10) : sa cloture est un fait de la campagne. Le rouvrir obligerait a le refermer, et refermer ECRASE — photo de cloture remplacee par les chiffres du jour, notiz effacee, drapeau erzwungen perdu (abschluss/repository.js#schliessen) — sans aucune porte de retour"
-              },
-              {
-                "monat": "2026-11",
-                "warum": "aucun panneau MonatsAbschluss"
+            "marke": "BE-EL2 Freigabe-Probe",
+            "tag": "2026-10-10",
+            "m01": "M01 Jonas Weber",
+            "samstag_vorher": {
+              "ok": true,
+              "d": 5,
+              "titel": "BE-EL2 Probekasten 2026-10-07",
+              "namen": [
+                "M01 Jonas Weber"
+              ],
+              "farbe": "gruen"
+            },
+            "vorher": {
+              "da": true,
+              "gruppen": 6,
+              "zeilen": [
+                {
+                  "status": "eingereicht",
+                  "titel": "M01 Jonas Weber · Urlaub / Abwesenheit",
+                  "detail": "Urlaub – BE-EL2 Freigabe-Probe · Samstag 2026-10-10 · Probe der Einsatz-Freigabe (BE-Lauf, kein Urlaubstag)",
+                  "meta": "7.10.2026 · 2026-10-10 → 2026-10-10",
+                  "ok": true,
+                  "okAus": false,
+                  "no": true,
+                  "pille": "",
+                  "links": 0
+                }
+              ]
+            },
+            "accord": {
+              "ok": true,
+              "toasts": [
+                {
+                  "typ": "ok",
+                  "text": "Antrag genehmigt",
+                  "zeit": 1791360020489
+                },
+                {
+                  "typ": "warn",
+                  "text": "⚠ 1 geplante Schicht(en) — Einsatzleitung muss freigeben",
+                  "zeit": 1791360020490
+                }
+              ],
+              "wartete_s": 1
+            },
+            "freigabe": {
+              "da": true,
+              "offen": [
+                {
+                  "texte": "🏖 M01 Jonas Weber · 10.10.26 – 10.10.26 · 1 geplante Schicht(en) betroffen BE-EL2 Probekasten 2026-10-07 · 10.10.26 · ✓ bestätigt GRUND (BEI ABLEHNUNG PFLICHT) ✓ Freigeben — er geht aus der Schicht ✕ Ablehnen — Schicht bleibt"
+                }
+              ],
+              "entschieden": []
+            },
+            "samstag_nachher": {
+              "karte": true,
+              "zeile": true,
+              "farbe": "orange"
+            },
+            "planungsfall": {
+              "da": true,
+              "anzahl": 1,
+              "unser": [
+                {
+                  "kopf": "M01 Jonas Weber",
+                  "text": "M01 Jonas Weber ist am 2026-10-10 abwesend (Urlaub), war aber für BE-EL2 Probekasten 2026-10-07 bestätigt eingeplant. Die Zuweisung wurde auf „pendeln\" gesetzt — Ersatz prüfen oder Einsatz anpassen."
+                }
+              ]
+            },
+            "neuladen": {
+              "ok": true,
+              "schreib": {
+                "ok": true,
+                "sekunden": 0,
+                "inFlight": 0
               }
-            ],
-            "horloge": "2026-10",
-            "nichts_angefasst": true
+            },
+            "nachher": {
+              "da": true,
+              "gruppen": 6,
+              "zeilen": [
+                {
+                  "status": "genehmigt",
+                  "titel": "M01 Jonas Weber · Urlaub / Abwesenheit",
+                  "detail": "Urlaub – BE-EL2 Freigabe-Probe · Samstag 2026-10-10 · Probe der Einsatz-Freigabe (BE-Lauf, kein Urlaubstag)",
+                  "meta": "7.10.2026 · 2026-10-10 → 2026-10-10",
+                  "ok": false,
+                  "okAus": false,
+                  "no": false,
+                  "pille": "stpill g",
+                  "links": 3
+                }
+              ]
+            },
+            "freigabe_nach_neuladen": {
+              "da": true,
+              "offen": [
+                {
+                  "texte": "🏖 M01 Jonas Weber · 10.10.26 – 10.10.26 · 1 geplante Schicht(en) betroffen BE-EL2 Probekasten 2026-10-07 · 10.10.26 · ✓ bestätigt GRUND (BEI ABLEHNUNG PFLICHT) ✓ Freigeben — er geht aus der Schicht ✕ Ablehnen — Schicht bleibt"
+                }
+              ],
+              "entschieden": []
+            }
           },
-          "grund": "AUCUN MOIS N EST ROUVRABLE SANS DETRUIRE — 2026-10 : mois ouvert (📋) — rien a rouvrir · 2026-09 : clos, et ce n est pas le mois de l horloge (2026-10) : sa cloture est un fait de la campagne. Le rouvrir obligerait a le refermer, et refermer ECRASE — photo de cloture remplacee par les chiffres du jour, notiz effacee, drapeau erzwungen perdu (abschluss/repository.js#schliessen) — sans aucune porte de retour · 2026-11 : aucun panneau MonatsAbschluss. PRECONDITION : le mois de l HORLOGE (2026-10) trouve 🔒 avec la porte de reouverture rendue. C est le SEUL mois clos qu on rouvre : la campagne y ecrit encore, et une recette de ce lot est la seule cause connue de sa cloture. LE PLUS SOUVENT IL EST DEJA OUVERT, et c est le bon etat : `chefin-monat-schliessen` precede cette ancre dans la table et rouvre ce mois-la au titre de la reparation. Tout autre mois clos appartient a la campagne : le rouvrir imposerait de le refermer, et refermer n est pas un retour — MonatsAbschluss.jsx#schliessen envoie TOUJOURS une photo neuve et abschluss/repository.js#schliessen l ecrit par-dessus (« schnappschuss: schnappschuss || (alt && alt.schnappschuss) »), la meme ligne remet « notiz » a null et « erzwungen » a la valeur du jour, et la cloture rearchive « endgueltig » le livre du mois de chaque Abteilung. Et ce lot ne ferme AUCUN mois pour se fabriquer une cible : la fermeture verrouillerait toutes les ecritures du mois pour les autres lots du meme lauf. RIEN N A ETE TOUCHE.",
-          "be": [
-            "chefin-monat-oeffnen"
-          ]
+          "grund": "",
+          "be": []
         }
       },
       "console_erreurs": [],
-      "ladungen": 2
+      "ladungen": 3
     }
   ],
-  "verdict": "ROUGE",
+  "verdict": "VERT",
   "kamera": null,
   "sitzung": "VIVANTE",
   "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-chefin",
@@ -90,7 +180,7 @@
     "lebt": true,
     "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
     "zustand": "angemeldet",
-    "sekunden": 2.2,
+    "sekunden": 1.4,
     "gesehen": {
       "seitenleiste": true,
       "maApp": false,
@@ -111,7 +201,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-24T04:37:15.000Z",
+    "echeance": "2026-09-24T05:46:54.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"
@@ -130,12 +220,12 @@
   },
   "takt_couloir_a_min": 180,
   "ladungen": {
-    "app": 3,
+    "app": 4,
     "garde": 1,
     "fremd": 0,
     "sondes_die_luden": 1,
-    "je_sonde": 2,
-    "hochrechnung_je_tag": 24,
+    "je_sonde": 3,
+    "hochrechnung_je_tag": 32,
     "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
     "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
   }

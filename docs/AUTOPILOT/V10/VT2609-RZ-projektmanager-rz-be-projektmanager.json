@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-24T01:52:54.586Z",
+  "joue_le": "2026-09-24T05:27:08.812Z",
   "rapport": "VT2609-RZ-projektmanager-rz-be-projektmanager.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-projektmanager --filtre rz-be-projektmanager",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -24,20 +24,8 @@
           "phrase": "BE|projektmanager|pm-baustellen-uebernehmen · Projekte › Baustellen übernehmen (rattacher les numéros du plan) : BLOCKED — DECISION DU PUPITRE n°19 (rapport de conception) : le Kunde « BE-PM Kunde » doit exister au Kundenstamm (ou Wilfrid accepte que le moyeu einsatzleiter-2 l y ajoute par kundeMerken, qui reecrit l objet Stammdaten entier) ; ce lot porte deja ce Kunde stable, dans « BE-PM Kundenprojekt ». Le Baustellen-Register ne porte aucun groupe « BE-PM Kunde » : le Kasten « BE-EL2 Probekasten 2026-10-07 » que le lot einsatzleiter-2 pose avant ce profil (jeudi 08.10, A-Nummer BE-EL2-A1) n a pas le Kunde du contrat. Precondition : « BE-PM Kunde » dans le champ Kunde du jour de ce Kasten (lot einsatzleiter-2). Rien n a ete cree ni rattache"
         },
         {
-          "ok": true,
-          "phrase": "BE|projektmanager|pm-katalog-preis · Projekte › Kundenkatalog — prix de vente par code, par client : PASS"
-        },
-        {
-          "ok": true,
-          "phrase": "BE|projektmanager|pm-nachtrag-circuit · Nachträge › Faire avancer le circuit (Prüfung → Eingereicht) : PASS"
-        },
-        {
-          "ok": true,
-          "phrase": "BE|projektmanager|pm-nachtrag-abrechnen · Nachträge › Abrechnet (dernière étape, définitive) : PASS"
-        },
-        {
           "ok": false,
-          "phrase": "8 erreur(s) console qu'aucune declaration n'attendait — la premiere : Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen"
+          "phrase": "4 erreur(s) console qu'aucune declaration n'attendait — la premiere : Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen"
         }
       ],
       "mesures": {
@@ -52,9 +40,27 @@
           "nachher": "de",
           "grund": "déjà dans cette langue"
         },
+        "sw_ruhe": {
+          "ok": true,
+          "navigiert": false,
+          "s": 0.1,
+          "stand": {
+            "seite": "Bc8aVToH",
+            "marke": "muxti2pyv0bw6",
+            "servi": "Bc8aVToH",
+            "sw": "da",
+            "aktiv": true,
+            "installing": false,
+            "waiting": false,
+            "build": "Bc8aVToH",
+            "kontrolliert": true
+          },
+          "servi": "Bc8aVToH",
+          "wie": "service worker au build de la page (Bc8aVToH)"
+        },
         "bloc-be": {
           "profil": "projektmanager",
-          "gefragt": 4,
+          "gefragt": 1,
           "bekannt": 14
         },
         "navi_wahl_projektmanagement_projekte_nachtr_ge": {
@@ -66,7 +72,7 @@
           "statut": "BLOCKED",
           "lu": {
             "register": [
-              "▸ — ohne Kunde — · 2 Baustelle(n) · 4 Schichten",
+              "▸ — ohne Kunde — · 2 Baustelle(n) · 6 Schichten",
               "▸ AVG Karlsruhe · 1 Baustelle(n) · 33 Schichten",
               "▸ DB InfraGO · RB Mitte · 1 Baustelle(n) · 37 Schichten",
               "▸ DB InfraGO · RB Süd · 1 Baustelle(n) · 32 Schichten",
@@ -88,183 +94,18 @@
             "pm-baustellen-uebernehmen"
           ]
         },
-        "geste:BE|projektmanager|pm-katalog-preis": {
-          "statut": "PASS",
-          "lu": {
-            "kunde": "BE-PM Katalog 0924015303",
-            "code": "100",
-            "preis": 88,
-            "spalten": [
-              "100",
-              "150",
-              "175",
-              "200",
-              "225",
-              "250",
-              "275",
-              "300",
-              "325",
-              "350",
-              "375",
-              "400",
-              "425"
-            ],
-            "gesetzt": {
-              "wert": "88",
-              "standard": "88",
-              "zu": false
-            },
-            "nach_leeren": {
-              "wert": "",
-              "standard": "",
-              "zu": false
-            },
-            "wieder_gesetzt": {
-              "wert": "88",
-              "standard": "88",
-              "zu": false
-            },
-            "antwort_s": {
-              "setzen": 2.8,
-              "leeren": 1.3,
-              "wieder": 1.8
-            },
-            "remontiert": {
-              "setzen": 0,
-              "leeren": 1,
-              "wieder": 0
-            },
-            "blur": {
-              "setzen": "natif",
-              "leeren": "natif",
-              "wieder": "natif"
-            },
-            "hinweis": "client dedie au bloc BE : aucun projet de la campagne ne prend ce prix comme defaut"
-          },
-          "grund": "",
-          "be": [
-            "pm-katalog-preis"
-          ]
-        },
-        "geste:BE|projektmanager|pm-nachtrag-circuit": {
-          "statut": "PASS",
-          "lu": {
-            "projekt": "BE-PM Massnahme 0917100639",
-            "nr": "N-002",
-            "frei_erfasst": "N-002",
-            "pas_1": {
-              "geklickt": "→ zur Prüfung geben",
-              "angeboten": [
-                "→ zur Prüfung geben"
-              ],
-              "status": "In Prüfung",
-              "klasse": "orange"
-            },
-            "pas_2": {
-              "geklickt": "→ einreichen",
-              "angeboten": [
-                "→ einreichen",
-                "→ zurück zu erfasst"
-              ],
-              "status": "Eingereicht",
-              "klasse": "orange"
-            },
-            "nach_relecture": {
-              "nr": "N-002",
-              "status": "Eingereicht",
-              "statusKlasse": "orange",
-              "karteKlasse": "orange",
-              "betreff": "BE-PM Kreislauf 0924015303",
-              "betrag": "200,00 €",
-              "begruendung": "BE-PM 0924015303",
-              "uebergaenge": [
-                "→ zur Prüfung geben"
-              ],
-              "pdfKnopf": true,
-              "grundFeld": false,
-              "entscheidung": null,
-              "zeile": "N-002 Eingereicht BE-PM Kreislauf 0924015303 200,00 € 2 h Frei erfasst 💬 BE-PM 0924015303 📄 PDF (für den Kunden) → zur Prüfung geben"
-            },
-            "toasts": [
-              {
-                "typ": "ok",
-                "text": "Gespeichert ✓ · Solange der Kunde nicht zugestimmt hat, ist das eine Forderung — kein Erlös"
-              },
-              {
-                "typ": "ok",
-                "text": "Gespeichert ✓ · Solange der Kunde nicht zugestimmt hat, ist das eine Forderung — kein Erlös"
-              }
-            ]
-          },
-          "grund": "",
-          "be": [
-            "pm-nachtrag-circuit"
-          ]
-        },
-        "geste:BE|projektmanager|pm-nachtrag-abrechnen": {
-          "statut": "PASS",
-          "lu": {
-            "projekt": "BE-PM Massnahme 0917070430",
-            "nr": "N-001",
-            "vorher": {
-              "status": "Genehmigt",
-              "klasse": "gruen",
-              "betrag": "1500,00 €"
-            },
-            "box": {
-              "kopf": "🗑 Bist du sicher? ×",
-              "text": "N-001 · Funktion 100: 40 h geleistet, 10 h vereinbart — 1500,00 €",
-              "details": "Dieser Schritt ist endgültig: ein abgerechneter Nachtrag hat keinen weiteren Schritt mehr.",
-              "okLabel": "abgerechnet"
-            },
-            "nachher": {
-              "status": "Abgerechnet",
-              "klasse": "blau",
-              "uebergaenge": [],
-              "anzeige_s": 1.9,
-              "nach_dem_laden": true
-            },
-            "marke": {
-              "verlangt": "BE-PM",
-              "begruendung": "BE-PM 0917070430 : ecart releve par la machine, erfasst a la main",
-              "nummer_des_laufs": "N-002"
-            },
-            "durchsucht": [
-              {
-                "projekt": "BE-PM Massnahme 0917070430",
-                "gelesen": true,
-                "genehmigt": [
-                  {
-                    "nr": "N-001",
-                    "betreff": "Funktion 100: 40 h geleistet, 10 h vereinbart",
-                    "begruendung": "BE-PM 0917070430 : ecart releve par la machine, erfasst a la main",
-                    "betrag": "1500,00 €"
-                  }
-                ],
-                "eingereicht_markiert": []
-              }
-            ],
-            "toasts": [],
-            "rueckstand": "le Nachtrag N-001 de « BE-PM Massnahme 0917070430 » (objet du bloc BE, marque BE-PM) est « abgerechnet » : c est le geste, et il est sans retour. Les autres lignes « genehmigt » marquees restent en stock pour un rejeu",
-            "hinweis": "seuls les projets du bloc BE ont ete ouverts, et seule une ligne portant la marque de ce lot a ete facturee : ce qui a ete VU ailleurs figure sous « durchsucht » et n a pas ete touche"
-          },
-          "grund": "",
-          "be": [
-            "pm-nachtrag-abrechnen"
-          ]
+        "schreibungen_vor_schliessen": {
+          "sekunden": 5.7,
+          "noch_in_flug": 0
         }
       },
       "console_erreurs": [
         "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
         "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
         "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
-        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
-        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
-        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
-        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
         "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen"
       ],
-      "ladungen": 5
+      "ladungen": 2
     }
   ],
   "verdict": "ROUGE",
@@ -276,10 +117,11 @@
     "lebt": true,
     "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
     "zustand": "angemeldet",
-    "sekunden": 4.2,
+    "sekunden": 2,
     "gesehen": {
       "seitenleiste": true,
       "maApp": false,
+      "maOhneAkte": false,
       "profilwahl": false,
       "anmeldeformular": false,
       "neuesPasswort": false,
@@ -297,7 +139,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-24T02:52:57.000Z",
+    "echeance": "2026-09-24T06:27:10.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"
@@ -316,12 +158,12 @@
   },
   "takt_couloir_a_min": 180,
   "ladungen": {
-    "app": 6,
+    "app": 3,
     "garde": 1,
     "fremd": 0,
     "sondes_die_luden": 1,
-    "je_sonde": 5,
-    "hochrechnung_je_tag": 48,
+    "je_sonde": 2,
+    "hochrechnung_je_tag": 24,
     "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
     "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
   }
