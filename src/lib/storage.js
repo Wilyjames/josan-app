@@ -99,8 +99,29 @@ const withFallback=(value,fb)=>value==null?repliKopie(fb):value;
 // Hors ligne, l'app relit ce miroir au lieu d'afficher du vide. Les binaires
 // (file:/foto:) et backups sont exclus (quota localStorage ~5 Mo).
 const SPIEGEL_AUS=(k)=>k.startsWith("file:")||k.startsWith("foto:")||k.startsWith("backup:");
-const spiegel=(k,json)=>{if(SPIEGEL_AUS(k))return;try{localStorage.setItem("spiegel:"+k,json);}catch{/* quota plein → tant pis */}};
-const spiegelLesen=(k,fb)=>{if(SPIEGEL_AUS(k))return repliKopie(fb);
+// ============================================================
+//  24.09.2026 — L'ARCHIVE DU JOURNAL NE VIT QUE SUR LE SERVEUR.
+//
+//  Mesuré sur le staging (Diagnose › System-Health : « Speicher 100 % ») :
+//  le miroir local pesait 4,7 Mo à l'ouverture, dont 2,6 Mo pour la SEULE
+//  copie de `state:eventlog_archiv` — l'histoire ancienne du Verlauf, que
+//  personne ne consulte hors ligne. Le quota localStorage est d'environ
+//  5 Mo : au-delà, `spiegel` échoue en silence (« quota plein → tant pis »)
+//  et ce sont les clés VIVANTES qui cessent d'être recopiées.
+//
+//  Liste DISTINCTE de SPIEGEL_AUS, et c'est voulu : SPIEGEL_AUS dit aussi
+//  « cette écriture ne peut pas attendre en file » (n°416, un binaire), et
+//  sa lecture hors ligne rend le repli. Ici seule la COPIE LOCALE disparaît :
+//  la file, la version datée (S50) et le refus restent ceux de toute clé.
+//  L'écrivain de l'archive (lib/verlauf.js) ne la touche plus que sur une
+//  lecture FRAÎCHE du serveur (`frischGelesen`) : un repli vide ne peut
+//  donc jamais être réécrit par-dessus l'archive réelle.
+// ============================================================
+const SPIEGEL_NUR_SERVER=new Set(["state:eventlog_archiv"]);
+const spiegel=(k,json)=>{if(SPIEGEL_AUS(k))return;
+  if(SPIEGEL_NUR_SERVER.has(k)){try{localStorage.removeItem("spiegel:"+k);}catch{/* pas de miroir */}return;}
+  try{localStorage.setItem("spiegel:"+k,json);}catch{/* quota plein → tant pis */}};
+const spiegelLesen=(k,fb)=>{if(SPIEGEL_AUS(k)||SPIEGEL_NUR_SERVER.has(k))return repliKopie(fb);
   try{const v=localStorage.getItem("spiegel:"+k);return v!=null?withFallback(JSON.parse(v),fb):repliKopie(fb);}catch{return repliKopie(fb);}};
 // ============================================================
 //  05.09.2026 · S50 — LA SAISIE COMPOSÉE ENTIÈREMENT HORS LIGNE REPARTAIT
@@ -182,6 +203,16 @@ const echteKey=(key)=>inDemoWelt(key)?GLOBAL_DEMO_PREFIX+key:key;
 // AUTRE navigateur est passé entre notre lecture et notre écriture.
 const versionen=new Map();
 export function versionVergessen(key){versionen.delete(key);}
+/** 24.09.2026 — la dernière lecture (ou écriture) de cette clé a-t-elle
+ *  abouti AU SERVEUR ? Faux après une lecture tombée hors ligne : `sGet` a
+ *  alors rendu le miroir ou le repli, et oublié la version. Un écrivain qui
+ *  AJOUTE à ce qu'il a lu (l'archive du journal) s'en sert pour ne jamais
+ *  réécrire un repli par-dessus la valeur réelle. Hors mode équipe, et en
+ *  démo, la mémoire locale fait foi : vrai. */
+export function frischGelesen(rohKey){
+  if(DEMO||!istTeamModus())return true;
+  return versionen.has(echteKey(rohKey));
+}
 export const istKollision=(e)=>!!(e&&e.kollision);
 // ============================================================
 //  29.08 · DEFAUT n°428 — APRES UN REFUS, LA PAGE PERIMEE REECRIVAIT SANS

@@ -23,7 +23,7 @@
 //      dateien,                   — ids des documents/justificatifs associés
 //      ref, details }             — ancrage métier libre (semaine, bloc, id…)
 // ============================================================
-import { sGet, sSet, sSeriell } from "./storage.js";
+import { sGet, sSet, sSeriell, frischGelesen } from "./storage.js";
 import { queryClient } from "../data/queryClient.js";
 import { DISPO_ALLOW, DROLE_LABEL } from "./roles.js";
 
@@ -135,12 +135,24 @@ export function logEreignis({ aktion, akteur, rolle, domaene = "app", ref = null
       ref, details, demo: !!demo,
     };
     const alle = [...(Array.isArray(log) ? log : []), ev];
-    const neu = alle.slice(-EVENTLOG_MAX);
+    let neu = alle.slice(-EVENTLOG_MAX);
     // Bloc 2 (mission 48) : « Conserve les historiques » — ce que la fenêtre
     // vive laisse sortir n'est PAS supprimé, il rejoint les archives.
     const ueberlauf = alle.slice(0, alle.length - neu.length);
+    // 24.09.2026 — L'ARCHIVE NE SE RÉÉCRIT QUE SUR UNE LECTURE FRAÎCHE.
+    // Elle n'a plus de copie locale (storage.js, SPIEGEL_NUR_SERVER) : hors
+    // ligne, `sGet` rend le repli `[]`, et l'écrire ici remplacerait des
+    // milliers d'entrées réelles par le seul débordement. Tant que l'archive
+    // n'a pas été relue au serveur, RIEN ne sort de la fenêtre vive : elle
+    // dépasse un moment sa borne, la prochaine écriture en ligne archive.
     if (ueberlauf.length) {
       const archiv = await sGet(EVENTLOG_ARCHIV_KEY, []);
+      if (!frischGelesen(EVENTLOG_ARCHIV_KEY)) {
+        neu = alle;
+        await sSet(EVENTLOG_KEY, neu);
+        try { queryClient.invalidateQueries({ queryKey: ["eventlog"] }); } catch { /* hors React */ }
+        return ev;
+      }
       const vorher = Array.isArray(archiv) ? archiv : [];
       const zusammen = [...vorher, ...ueberlauf];
       // 02.09.2026 — décision de Wilfrid, les 245 : RIEN N'EST JETÉ EN DOUCE,
