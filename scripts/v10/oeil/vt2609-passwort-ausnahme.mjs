@@ -72,6 +72,11 @@ import process from "node:process";
 import { schirmLesen, schirmDeutung, schirmUrteil, chromePfad } from "../gemeinsam.mjs";
 import { geheimnisLesen } from "./vt2609-profile.mjs";
 import { kampagneKarteLesen, kampagneCoffreVorhanden } from "./vt2609-anmeldung.mjs";
+// L ECLUSE DU NAVIGATEUR (29.08, decision de Wilfrid ; banc v10.ecluse-navigateur) :
+// --zurueck ouvre son propre Chrome, il prend donc le jeton CHROME comme tout
+// lanceur, sous un nom unique par processus, et le rend dans son finally.
+import { nimmWennFrei, gib } from "../moteur/schleuse.mjs";
+const MOI_CHROME = `passwort-ausnahme-${process.pid}`;
 // La garde d hote existe UNE fois, chez le master (be/_master-gemeinsam.mjs) :
 // on lit son hote, on ne le recopie pas.
 import { STAGING_HOST } from "../schirm/proben/be/_master-gemeinsam.mjs";
@@ -911,10 +916,16 @@ async function zurueckHolen(kurz) {
   const schirm = puppeteerSchirm();
   const { MA_TAB_PROFIL } = await import("../schirm/proben/_rz-fg-gemeinsam.mjs");
   const puppeteer = (await import("puppeteer-core")).default;
+  const j = await nimmWennFrei("CHROME", MOI_CHROME, { pollMs: 10000, maxWartenMs: 20 * 60000 });
+  if (!j.genommen) {
+    console.log(`ECHEC  l'ecluse du navigateur est tenue depuis ${j.alterMin ?? "?"} min par ${j.wer ?? "un autre mesureur"} : rien n'est touche, l'entree ${basename(pfad)} est GARDEE. Relancer quand aucun tour ne joue.`);
+    return 1;
+  }
   const dossier = mkdtempSync(join(tmpdir(), "josan-pwp-"));
-  const nav = await puppeteer.launch({ executablePath: chromePfad(), headless: true, userDataDir: dossier, args: ["--no-first-run", "--window-size=1280,900"] });
+  let nav = null;
   let alt = null, temp = null;
   try {
+    nav = await puppeteer.launch({ executablePath: chromePfad(), headless: true, userDataDir: dossier, args: ["--no-first-run", "--window-size=1280,900"] });
     alt = coffre.altLesen();
     const a = await schirm.frischAnmelden(nav, { base: STAGING_URL, konto: kp.konto, geheimnis: alt });
     console.log(`  ancien secret, connexion neuve : ${a.ergebnis}${a.fehler ? ` (« ${a.fehler} »)` : ""}`);
@@ -960,8 +971,9 @@ async function zurueckHolen(kurz) {
     return 1;
   } finally {
     alt = null; temp = null;
-    await nav.close().catch(() => {});
+    if (nav) await nav.close().catch(() => {});
     try { rmSync(dossier, { recursive: true, force: true }); } catch { /* dossier jetable */ }
+    try { gib("CHROME", MOI_CHROME); } catch { /* la maison a disparu */ }
   }
 }
 
