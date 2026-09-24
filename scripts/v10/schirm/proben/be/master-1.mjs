@@ -183,7 +183,10 @@
 //  exactement le cas du lauf BE.
 // ============================================================
 import { warten, schreibungenAbwarten } from "../_vt2609-kampagne.mjs";
-import { naviZu, assurerAdministrator } from "../_a9-navi.mjs";
+import { naviZu } from "../_a9-navi.mjs";
+// 24.09.2026 — apres un rechargement : la maison attendue par element, le
+// formulaire de connexion releve par la seconde chance d anfang.
+import { nachDemNeuladen } from "../_vt2609-gemeinsam.mjs";
 import { toastsHorchen, toastsHolen } from "../_rz-el-gemeinsam.mjs";
 // 23.09.2026 — toute branche armee des lots master refuse de jouer hors du staging.
 import { stagingWache } from "./_master-gemeinsam.mjs";
@@ -315,23 +318,37 @@ async function zumSchirm(page, o, wohin) {
  *  role Administrator si la porte du choix de profil est revenue, et retourne
  *  a l ecran demande. C est LUI qui separe « React affiche » de « le serveur a
  *  garde ». */
+//
+//  24.09.2026 — CE QUI REVIENT APRES LE RECHARGEMENT SE LIT, IL NE SE DEVINE
+//  PAS. Au tour 5, le rechargement de master-journal-leeren est tombe sur le
+//  formulaire de connexion : l attente ne connaissait que la barre et « Profil
+//  wählen », elle a compte 90 s dans le vide et rendu FAIL — un rouge qui
+//  accusait l ecran alors que l ecran n avait rien contredit (le journal etait
+//  vide, le toast « Fehler-Journal geleert » lu). `nachDemNeuladen`
+//  (_vt2609-gemeinsam.mjs) attend l etat par element (240 s), releve le
+//  formulaire par la seconde chance d anfang, et rend `blockiert` quand la
+//  session ne revient pas : l ancre rend BLOCKED (`ladeStatut`). Et, comme
+//  master-2 depuis le 23.09, on ne recharge plus par-dessus une ecriture en
+//  vol : ce serait emporter la trace que le geste vient de poser.
 async function neuLaden(page, o, wohin) {
   const schreibungen = await schreibungenAbwarten(page, 150);
-  await page.reload({ waitUntil: "domcontentloaded" }).catch(() => null);
-  const debout = await warteBis(() => page.evaluate(() => ({
-    nav: !!document.querySelector(".side-nav"),
-    wahl: /Profil w[äa]hlen/i.test((document.body || {}).innerText || ""),
-  })), (x) => x && (x.nav || x.wahl), { sekunden: 90, pas: 700 });
-  if (!debout.ok) return { ok: false, schreibungen, grund: "ni barre laterale ni porte « Profil wählen » 90 s apres le rechargement" };
-  if (!debout.letzte.nav) {
-    const role = await assurerAdministrator(page, o).catch(() => false);
-    if (!role) return { ok: false, schreibungen, grund: "le role Administrator n a pas pu etre repris apres le rechargement" };
+  if (schreibungen && schreibungen.ok === false) {
+    return { ok: false, blockiert: true, schreibungen,
+      grund: `des ecritures sont encore en vol apres ${schreibungen.sekunden} s (window.__josanInFlight = ${schreibungen.inFlight}) : recharger maintenant les emporterait. La page n a PAS ete rechargee ; la relecture cote serveur n a pas pu etre faite.` };
   }
+  await page.reload({ waitUntil: "domcontentloaded" }).catch(() => null);
+  const debout = await nachDemNeuladen(page, o);
+  if (!debout.ok) return { ok: false, blockiert: !!debout.blockiert, sitzung: debout.nachgeholt || null, schreibungen, grund: debout.grund };
   await toastsHorchen(page).catch(() => null);
   const nav = await zumSchirm(page, o, wohin);
-  if (!nav.ok) return { ok: false, schreibungen, grund: `apres rechargement, ${nav.grund}` };
-  return { ok: true, schreibungen };
+  if (!nav.ok) return { ok: false, schreibungen, sitzung: debout.nachgeholt || null, grund: `apres rechargement, ${nav.grund}` };
+  return { ok: true, schreibungen, ...(debout.nachgeholt ? { sitzung_nachgeholt: debout.nachgeholt } : {}) };
 }
+
+/** Le statut que vaut un `neuLaden` rate (meme regle que master-2) : BLOCKED
+ *  quand la recette a refuse de recharger ou que la SESSION est tombee — l ecran
+ *  n a rien contredit —, FAIL quand la page est revenue et que l ecran manque. */
+const ladeStatut = (z) => (z && z.blockiert ? "BLOCKED" : "FAIL");
 
 // ------------------------------------------------------------
 //  LES TOASTS — souvent la seule parole d un refus de porte
@@ -635,7 +652,7 @@ const schalterLesen = (page) => page.evaluate(() => {
 
 /** Clique le bouton d une ligne du MASTER-SCHALTER. Un bouton FERME n est pas
  *  clique : on rend son titre, qui DIT pourquoi il est ferme. */
-const schalterKlicken = (page, sigel) => page.evaluate((sigel) => {
+const schalterKlickenJetzt = (page, sigel) => page.evaluate((sigel) => {
   const nu = (s) => String(s || "").replace(/\s+/g, " ").trim();
   const ohne = (s) => nu(s).replace(/️/g, "");
   const s = [...document.querySelectorAll("section.sec")]
@@ -652,6 +669,50 @@ const schalterKlicken = (page, sigel) => page.evaluate((sigel) => {
   return { ok: true, text: nu(b.innerText), klassen: b.className,
     wo: { x: Math.round(vor.left), y: Math.round(vor.top), b: Math.round(vor.width), h: Math.round(vor.height) } };
 }, sigel);
+
+// ------------------------------------------------------------
+//  24.09.2026 — UN BOUTON FERME SANS MOTIF EST UN BOUTON OCCUPE.
+//
+//  MESURE (tour 5, BEWEIS-BE-master.jsonl, 02:28:20Z) : master-demo-globale-on
+//  rend PASS et relit, apres son extinction de fin d ancre, « Demo
+//  einschalten » FERME et le Werksreset FERME, tous deux SANS titre
+//  (`demo_knopf_am_ende.aus: true`). Les deux ancres suivantes ont alors rendu
+//  BLOCKED « ferme : sans motif affiche » en quelques millisecondes.
+//  L ecran dit pourquoi, et ce n est pas un refus : les deux boutons portent
+//  `disabled={busy6}` et `disabled={busy6||demoAn}` (DiagnoseView.jsx l.890 et
+//  l.926), le titre « Erst die Demo ausschalten » n existe que si la demo
+//  tourne, et `busy6` ne retombe qu a la FIN de `demoSchalten` (l.788-816),
+//  c est-a-dire quand `globalDemoDeaktivieren` a rendu la main — apres
+//  l ecriture durable, la baisse du drapeau local ET la ligne de Verlauf
+//  `demo_global_aus` (`logEreignis`, demo/global.js l.192-232). La classe
+//  rouge tombe des `setGlobalDemo(false)`, AVANT la ligne de Verlauf : « la
+//  demo est eteinte » et « le bouton est libre » sont deux faits distincts.
+//
+//  ON ATTEND DONC LE FAIT : un bouton ferme SANS titre est relu jusqu a ce
+//  qu il s ouvre ou qu il DISE un motif, 240 s au plus. Un bouton ferme AVEC
+//  un titre est un refus de l ecran, rendu tout de suite comme avant. Au bout
+//  des 240 s, le motif nomme `busy6` : une bascule qui ne rend jamais la main
+//  n est plus un chargement, c est un constat a presenter a Wilfrid.
+// ------------------------------------------------------------
+const SCHALTER_WARTE_S = 240;
+async function schalterFreiWarten(page, sigel, sekunden = SCHALTER_WARTE_S) {
+  const zeile = sigel === ZEILE.werksreset ? "werksreset" : "demo";
+  // Une carte ou une ligne ABSENTE n est pas un bouton occupe : on n attend
+  // pas, le clic dira ce qui manque (comme avant).
+  const w = await warteBis(() => schalterLesen(page), (s) => {
+    const k = s && s[zeile] && s[zeile].knopf;
+    return !k || !k.aus || !!k.titel;
+  }, { sekunden, pas: 1000 });
+  const k = w.letzte && w.letzte[zeile] ? w.letzte[zeile].knopf : null;
+  return { ok: w.ok && !!k && !k.aus, knopf: k, gewartet_s: w.gewartet_s, gesagt: !!(k && k.aus && k.titel) };
+}
+async function schalterKlicken(page, sigel) {
+  const frei = await schalterFreiWarten(page, sigel);
+  const k = await schalterKlickenJetzt(page, sigel);
+  if (k.ok || k.titel || frei.gesagt) return frei.gewartet_s >= 1 ? { ...k, busy_gewartet_s: frei.gewartet_s } : k;
+  return { ...k, busy_gewartet_s: frei.gewartet_s,
+    grund: `${k.grund} pendant ${frei.gewartet_s} s : le bouton est reste ferme SANS titre, c est-a-dire occupe (busy6, DiagnoseView.jsx l.788, l.890, l.926) — la bascule precedente de la carte 🎛 (globalDemoAktivieren / globalDemoDeaktivieren, demo/global.js) n a pas rendu la main` };
+}
 
 /** L etat de la demo globale, en une lecture. */
 async function demoZustand(page) {
@@ -936,7 +997,13 @@ export const GESTE = {
 
     // ③ le drapeau est-il celui du SERVEUR ? Le rechargement seul le dit.
     const zurueck = await neuLaden(page, o, SCHIRM.diagnose);
-    if (!zurueck.ok) return { statut: "FAIL", lu: { frage: gelesen, toasts, nach_klick: an.letzte.schalter }, grund: zurueck.grund };
+    if (!zurueck.ok) {
+      // La demo vient d etre ALLUMEE et la page n est pas revenue : le staging
+      // est peut-etre encore dans la copie. On le dit, et l ancre suivante
+      // (echteWeltSichern, apres la releve de session du monteur) l eteint.
+      return { statut: ladeStatut(zurueck), lu: { frage: gelesen, toasts, nach_klick: an.letzte.schalter, sitzung: zurueck.sitzung || null },
+        grund: `${zurueck.grund} — LA DEMO GLOBALE A ETE ALLUMEE PAR CETTE ANCRE ET N A PAS ETE ETEINTE : l ancre suivante du lot l eteint (echteWeltSichern) ; sinon, l eteindre a la main avant de continuer` };
+    }
     const nachher = await demoZustand(page);
     if (!nachher.da || nachher.an !== true) {
       return { statut: "FAIL", lu: { frage: gelesen, toasts, nach_klick: an.letzte.schalter, nach_neuladen: nachher.schalter },
@@ -956,6 +1023,14 @@ export const GESTE = {
       return { statut: "FAIL", lu: { frage: gelesen, toasts, nach_neuladen: nachher.schalter, heraus, jetzt: zurueckImEchten.schalter },
         grund: "apres l extinction de fin d ancre, la carte ne redit pas que la maison est revenue au reel : LE STAGING EST PEUT-ETRE ENCORE EN DEMO GLOBALE" };
     }
+    // 24.09.2026 — la classe rouge tombe AVANT que l extinction ait rendu la
+    // main (voir `schalterFreiWarten`) : on attend le bouton LIBRE, pour que
+    // l ancre suivante trouve la carte telle qu un humain la retrouverait, et
+    // on rapporte ce que l attente a coute. Ce n est pas une condition du
+    // PASS : l allumage est prouve, et la maison est au reel.
+    const freiAmEnde = await schalterFreiWarten(page, ZEILE.demo);
+    const neuGelesen = freiAmEnde.ok ? await demoZustand(page) : null;
+    const amEnde = neuGelesen && neuGelesen.da ? neuGelesen : zurueckImEchten;
 
     return { statut: "PASS", lu: {
       vorbereitet,
@@ -965,8 +1040,11 @@ export const GESTE = {
       werksreset_geschlossen: nachher.schalter.werksreset.knopf,
       toasts, gewartet_s: an.gewartet_s, nach_neuladen: true, schreibungen: zurueck.schreibungen,
       wieder_ausgeschaltet: true,
-      demo_knopf_am_ende: zurueckImEchten.schalter.demo.knopf,
-      werksreset_am_ende: zurueckImEchten.schalter.werksreset && zurueckImEchten.schalter.werksreset.knopf,
+      demo_knopf_am_ende: amEnde.schalter.demo.knopf,
+      werksreset_am_ende: amEnde.schalter.werksreset && amEnde.schalter.werksreset.knopf,
+      extinction_rendue: { knopf_frei: freiAmEnde.ok, gewartet_s: freiAmEnde.gewartet_s,
+        hinweis: freiAmEnde.ok ? "busy6 est retombe : globalDemoDeaktivieren a rendu la main (Verlauf compris)"
+          : `busy6 ne retombe pas en ${freiAmEnde.gewartet_s} s apres l extinction : la carte 🎛 reste fermee sans motif (DiagnoseView.jsx l.788, l.890, l.926) — a presenter a Wilfrid` },
       hinweis: "la maison est ressortie de la demo par CETTE ancre : le drapeau durable a ete prouve par le rechargement, rien n obligeait a y rester. L ancre voisine (master-demo-globale-off) refabrique sa propre precondition.",
     } };
   },
@@ -1046,7 +1124,7 @@ export const GESTE = {
     }
 
     const zurueck = await neuLaden(page, o, SCHIRM.diagnose);
-    if (!zurueck.ok) return { statut: "FAIL", lu: { klick, toasts }, grund: zurueck.grund };
+    if (!zurueck.ok) return { statut: ladeStatut(zurueck), lu: { klick, toasts, sitzung: zurueck.sitzung || null }, grund: zurueck.grund };
     const nachher = await demoZustand(page);
     if (!nachher.da || nachher.an !== false) {
       return { statut: "FAIL", lu: { toasts, nach_klick: aus.letzte.schalter, nach_neuladen: nachher.schalter },
@@ -1180,7 +1258,7 @@ export const GESTE = {
     if (!ok.ok) { await frageAbbrechen(page); return { statut: "BLOCKED", lu: { tor, ok }, grund: ok.grund }; }
     const toasts = await toastsSammeln(page, { sekunden: 90, passt: (t) => /Werksreset|Reset|Backup/i.test(t.text) });
     const zurueck = await neuLaden(page, o, SCHIRM.diagnose);
-    if (!zurueck.ok) return { statut: "FAIL", lu: { tor, toasts }, grund: zurueck.grund };
+    if (!zurueck.ok) return { statut: ladeStatut(zurueck), lu: { tor, toasts, sitzung: zurueck.sitzung || null }, grund: zurueck.grund };
     const nachher = await schalterLesen(page);
     const wiederherstellen = await page.evaluate(() => {
       const nu = (s) => String(s || "").replace(/\s+/g, " ").trim();
@@ -1507,9 +1585,17 @@ export const GESTE = {
     }
 
     const zurueck = await neuLaden(page, o, SCHIRM.diagnose);
-    if (!zurueck.ok) return { statut: "FAIL", lu: { frage: boite, nachher: leer.letzte, toasts }, grund: zurueck.grund };
-    const nachLaden = await lesen();
-    if (nachLaden && nachLaden.hatTestfehler) {
+    if (!zurueck.ok) return { statut: ladeStatut(zurueck), lu: { frage: boite, nachher: leer.letzte, toasts, sitzung: zurueck.sitzung || null }, grund: zurueck.grund };
+    // 24.09.2026 — une relecture ABSENTE n est pas une relecture propre : sans
+    // la section 🐛 apres le rechargement, rien ne dit que notre entree n est
+    // pas revenue, et le PASS se serait rendu sur `nach_neuladen: null`.
+    const relu = await warteBis(lesen, (x) => !!x, { sekunden: 30, pas: 600 });
+    const nachLaden = relu.letzte && !relu.letzte.lesefehler ? relu.letzte : null;
+    if (!nachLaden) {
+      return { statut: "BLOCKED", lu: { frage: boite, nachher: leer.letzte, toasts, schreibungen: zurueck.schreibungen, sitzung_nachgeholt: zurueck.sitzung_nachgeholt || null },
+        grund: "le journal a ete vide a l ecran (liste vide, bouton disparu, toast lu), mais la section « FEHLER & BUGS » (🐛) n a pas pu etre relue 30 s apres le rechargement : le retrait du miroir localStorage n est pas mesure" };
+    }
+    if (nachLaden.hatTestfehler) {
       return { statut: "FAIL", lu: { frage: boite, nachher: leer.letzte, nach_neuladen: nachLaden, toasts },
         grund: "apres rechargement l entree effacee est revenue : le miroir localStorage du journal n a pas ete retire" };
     }
@@ -1528,6 +1614,9 @@ export const GESTE = {
       kpis_nachher: leer.letzte.kpis,
       toasts, nach_neuladen: nachLaden ? { hatTestfehler: nachLaden.hatTestfehler, zeilen: nachLaden.zeilen.length } : null,
       schreibungen: zurueck.schreibungen,
+      // 24.09.2026 : le miroir localStorage du journal survit a une reconnexion ;
+      // si la session a du etre relevee apres le rechargement, on le dit.
+      sitzung_nachgeholt: zurueck.sitzung_nachgeholt || null,
     } };
   },
 
@@ -1859,7 +1948,7 @@ export const GESTE = {
 
     // ④ Le serveur a-t-il garde ? Rechargement, puis relecture par la porte.
     const zurueck = await neuLaden(page, o, SCHIRM.diagnose);
-    if (!zurueck.ok) return { statut: "FAIL", lu: { domain: bevorzugt.domain, toasts }, grund: zurueck.grund };
+    if (!zurueck.ok) return { statut: ladeStatut(zurueck), lu: { domain: bevorzugt.domain, toasts, sitzung: zurueck.sitzung || null }, grund: zurueck.grund };
     const wieder = await werkzeugKlicken(page, WERKZEUG.umschalter);
     if (!wieder.ok) return { statut: "FAIL", lu: { domain: bevorzugt.domain, toasts, wieder }, grund: `apres rechargement, l outil 🎚 est hors d atteinte : ${wieder.grund}` };
     const zurueckGeladen = await warteBis(() => synchroLesen(page), (s) => s && s.bereiche.length > 0, { sekunden: 60, pas: 1200 });

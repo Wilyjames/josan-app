@@ -12,7 +12,7 @@
 //  non par un rapprochement de mots.
 // ============================================================
 import { gestenLesen, gesteErgebnis, warten } from "./_vt2609-kampagne.mjs";
-import { anfang } from "./_vt2609-gemeinsam.mjs";
+import { anfang, sitzungNachholen } from "./_vt2609-gemeinsam.mjs";
 import * as M1 from "./be/teamleiter-1.mjs";
 import * as M2 from "./be/teamleiter-2.mjs";
 import * as M3 from "./be/teamleiter-3.mjs";
@@ -45,9 +45,24 @@ export const probe = {
         gesteErgebnis(o, g, "BLOCKED", null, `aucune recette pour l'ancre ${anker} : le lot qui la porte n'est pas ecrit`);
         continue;
       }
+      // 24.09.2026 — LA SESSION PERDUE AU MILIEU DU LOT (tour 5, master : 26
+      // ancres jouees sur le formulaire de connexion apres un rechargement,
+      // chacune ecrivant « entree absente du groupe »). anfang() ne passe
+      // qu une fois : avant CHAQUE ancre, le formulaire a l ecran se releve
+      // par la seconde chance d anfang (_vt2609-gemeinsam.mjs), et une
+      // releve ratee rend BLOCKED en nommant la session, jamais le menu.
+      const wach = await sitzungNachholen(page, o, { wo: anker });
+      if (wach.noetig && !wach.lebt) {
+        gesteErgebnis(o, g, "BLOCKED", { sitzung: wach }, `session perdue avant cette fonction (formulaire de connexion a l ecran) et non relevee : ${wach.grund}`);
+        continue;
+      }
       try {
         const r = (await f(page, o, g)) || {};
-        gesteErgebnis(o, g, r.statut || "FAIL", r.lu === undefined ? null : r.lu, r.grund || (r.statut ? "" : "la recette de l'ancre n'a rendu aucun statut"));
+        let lu = r.lu === undefined ? null : r.lu;
+        if (wach.noetig && lu && typeof lu === "object" && !Array.isArray(lu)) {
+          lu = { ...lu, sitzung_nachgeholt: { vor: anker, s: wach.s, anzahl: wach.anzahl, vorher: wach.vorher } };
+        }
+        gesteErgebnis(o, g, r.statut || "FAIL", lu, r.grund || (r.statut ? "" : "la recette de l'ancre n'a rendu aucun statut"));
       } catch (e) {
         gesteErgebnis(o, g, "FAIL", null, String((e && e.message) || e).slice(0, 220));
       }

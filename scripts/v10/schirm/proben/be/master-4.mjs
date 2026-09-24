@@ -236,7 +236,10 @@
 //  aussi pour un rapport de recette.
 // ============================================================
 import { warten, schreibungenAbwarten } from "../_vt2609-kampagne.mjs";
-import { naviZu, assurerAdministrator } from "../_a9-navi.mjs";
+import { naviZu } from "../_a9-navi.mjs";
+// 24.09.2026 — apres un rechargement : la maison attendue par element, le
+// formulaire de connexion releve par la seconde chance d anfang.
+import { nachDemNeuladen } from "../_vt2609-gemeinsam.mjs";
 import { toastsHorchen, toastsHolen } from "../_rz-el-gemeinsam.mjs";
 import { aufFaktWarten, sektionsTitel, knoepfe, schirmText } from "../rz-frei-f1-gemeinsam.mjs";
 // 23.09.2026 — LA SEQUENCE DE FIN (septembre rouvert puis rendu par le point
@@ -934,10 +937,12 @@ export const GESTE = {
           grund: `des ecritures sont encore en vol apres ${schreib.sekunden} s : recharger maintenant les emporterait. Le mois a peut-etre ete rouvert ; relire le panneau de ${cle} a la main avant toute suite` };
       }
       await page.reload({ waitUntil: "domcontentloaded" }).catch(() => null);
-      await aufFaktWarten(page, (p) => p.evaluate(() => !!document.querySelector(".side-nav")
-        || /Profil w[äa]hlen/i.test((document.body || {}).innerText || "")), 90, 700);
-      if (!(await page.evaluate(() => !!document.querySelector(".side-nav")).catch(() => false))) {
-        await assurerAdministrator(page, o).catch(() => false);
+      // 24.09.2026 — ce qui revient se LIT : barre, « Profil wählen » ou
+      // formulaire de connexion (releve par la seconde chance d anfang).
+      const debout = await nachDemNeuladen(page, o);
+      if (!debout.ok) {
+        return { statut: "BLOCKED", lu: { monat: cle, frage: frageGelesen, sitzung: debout.nachgeholt || null },
+          grund: `le OUI est parti, mais apres le rechargement ${debout.grund}. Le mois a peut-etre ete rouvert ; relire le panneau de ${cle} a la main avant toute suite` };
       }
       const nach = await lohnMonatOeffnen(page, o, cle);
       const lageNach = nach.ok ? await abschlussLage(page) : null;

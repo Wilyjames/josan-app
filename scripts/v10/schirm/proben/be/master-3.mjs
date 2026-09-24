@@ -217,6 +217,9 @@ import { homedir } from "node:os";
 import { createHash } from "node:crypto";
 import { warten, schreibungenAbwarten, maName } from "../_vt2609-kampagne.mjs";
 import { naviZu } from "../_a9-navi.mjs";
+// 24.09.2026 — apres un rechargement : la maison attendue par element, le
+// formulaire de connexion releve par la seconde chance d anfang.
+import { nachDemNeuladen } from "../_vt2609-gemeinsam.mjs";
 import { toastsHorchen, toastsHolen } from "../_rz-el-gemeinsam.mjs";
 // 23.09.2026 — la sequence de fin : garde d hote, photo A, fichier d etat.
 import { stagingWache, photoAusStand, standLesen, standSchreiben, standSchritt, STAND_DATEI } from "./_master-gemeinsam.mjs";
@@ -362,19 +365,27 @@ async function zumSchirm(page, o, wohin) {
 /** Recharge la page, attend que les ecritures soient parties, et revient a
  *  l ecran demande. C est LUI qui fait la difference entre « React affiche »
  *  et « le serveur a garde » (REZEPTE §7.16). */
+//
+//  24.09.2026 — CE QUI REVIENT SE LIT (voir master-1, `neuLaden`). Cette
+//  attente ne connaissait que la barre laterale (40 s) : ni la porte « Profil
+//  wählen », ni le formulaire de connexion, et un `reload` qui jetait
+//  (delai de navigation) faisait tomber l ancre entiere sans verdict. Le
+//  formulaire se releve desormais par la seconde chance d anfang, et une
+//  session qui ne revient pas rend `blockiert` : l ancre rend BLOCKED
+//  (`ladeStatut`), jamais un FAIL qui accuserait un ecran qui n a rien dit.
 async function neuLaden(page, o, wohin) {
   const schreibungen = await schreibungenAbwarten(page, 240);
-  await page.reload({ waitUntil: "networkidle2" });
-  let nav = false;
-  for (let i = 0; i < 80; i++) {
-    nav = await page.evaluate(() => !!document.querySelector(".side-nav"));
-    if (nav) break;
-    await warten(500);
-  }
-  if (!nav) return { ok: false, grund: "aucune barre laterale apres le rechargement", schreibungen };
+  await page.reload({ waitUntil: "networkidle2" }).catch(() => null);
+  const debout = await nachDemNeuladen(page, o);
+  if (!debout.ok) return { ok: false, blockiert: !!debout.blockiert, sitzung: debout.nachgeholt || null, grund: debout.grund, schreibungen };
   const auf = await zumSchirm(page, o, wohin);
-  return { ok: auf.ok, grund: auf.grund, schreibungen };
+  return { ok: auf.ok, grund: auf.grund, schreibungen, ...(debout.nachgeholt ? { sitzung_nachgeholt: debout.nachgeholt } : {}) };
 }
+
+/** Le statut que vaut un `neuLaden` rate : BLOCKED quand la SESSION est tombee
+ *  au rechargement (le formulaire de connexion ne contredit aucun fait), FAIL
+ *  quand la page est revenue et que l ecran manque. Meme regle que master-2. */
+const ladeStatut = (z) => (z && z.blockiert ? "BLOCKED" : "FAIL");
 
 // ------------------------------------------------------------
 //  LA BOITE DE LA MAISON (`Bestaetigen`). Un clic qui ouvre une question ne
@@ -406,12 +417,32 @@ const modalLesen = (page) => page.evaluate(() => {
   };
 });
 
-/** La valeur du secret, pour les seules verifications qui l exigent (elle ne
- *  part dans aucun `lu`, dans aucun rapport, dans aucun registre). */
-const geheimnisWert = (page) => page.evaluate(() => {
+/** 24.09.2026 — LE SECRET NE QUITTE PLUS LA PAGE (REZEPTE §1.3 : « aucun mot
+ *  de passe n est jamais tape, lu ni ecrit par une recette »). `geheimnisWert`
+ *  rapatriait la valeur du mot de passe temporaire dans Node pour la chercher
+ *  ensuite dans le texte du Verlauf : elle ne partait dans aucun `lu`, mais la
+ *  recette l avait LUE. Elle est desormais SCELLEE dans la page : une
+ *  fermeture non enumerable, qu on ne peut qu interroger (« ce texte la
+ *  porte-t-il ? »), et Node ne recoit que deux booleens — « un secret non vide
+ *  est pose », puis « l ecran le montre ». Le sceau est retire des que la
+ *  comparaison est faite (ou que l ancre s arrete avant). */
+const GEHEIM_SIEGEL = "__beMaster3GeheimSiegel";
+const geheimnisVersiegeln = (page) => page.evaluate((k) => {
   const el = document.querySelector(".modal-bg .frage-geheim input");
-  return el ? String(el.value || "") : "";
-});
+  const w = el ? String(el.value || "") : "";
+  if (!w) return { da: false };
+  Object.defineProperty(window, k, { value: (t) => String(t || "").indexOf(w) >= 0, configurable: true, enumerable: false });
+  return { da: true };
+}, GEHEIM_SIEGEL);
+/** L ecran porte-t-il le secret scelle ? `null` si le sceau manque. */
+const geheimnisImSchirm = (page) => page.evaluate((k) => {
+  const f = window[k];
+  return typeof f === "function" ? f((document.body && document.body.innerText) || "") : null;
+}, GEHEIM_SIEGEL);
+const geheimnisVergessen = (page) => page.evaluate((k) => {
+  try { delete window[k]; } catch { /* deja parti */ }
+  return !(k in window);
+}, GEHEIM_SIEGEL).catch(() => false);
 
 async function modalAbwarten(page, sekunden = 12) {
   const fin = Date.now() + sekunden * 1000;
@@ -1634,49 +1665,52 @@ export const GESTE = {
         grund: "aucune boite « Neues Passwort » ne s ouvre apres la confirmation : la porte `resetPassword` a refuse ou n a rien rendu" };
     }
     const box = secBox.letzte;
-    const geheim = await geheimnisWert(page);
-    if (!geheim) {
+    // Le secret est SCELLE dans la page (voir `geheimnisVersiegeln`) : Node ne
+    // le lit pas, ne le tape pas, ne l ecrit pas (REZEPTE §1.3).
+    const siegel = await geheimnisVersiegeln(page).catch(() => ({ da: false }));
+    if (!siegel.da) {
       return { statut: "FAIL", lu: { box }, grund: "la boite du secret est la, mais son champ est vide : aucun mot de passe temporaire n a ete pose" };
     }
+    // Toute sortie a partir d ici retire le sceau de la page.
+    const ende = async (r) => { await geheimnisVergessen(page); return r; };
     // Le bord de la fiche : ni Echap, ni le clic a cote ne referment cette boite.
     await page.keyboard.press("Escape").catch(() => null);
     await warten(600);
     const nachEscape = await modalLesen(page);
     const escapeHaelt = !!(nachEscape && nachEscape.geheimnis && nachEscape.geheimnis.da);
     if (!escapeHaelt) {
-      return { statut: "FAIL", lu: { box, escapeHaelt, nachEscape },
+      return ende({ statut: "FAIL", lu: { box, escapeHaelt, nachEscape },
         grund: "LA BOITE DU SECRET S EST FERMEE SUR ECHAP. Le mot de passe temporaire est deja pose cote serveur quand"
           + " elle s ouvre : s il disparait d un geste, personne ne peut plus le retrouver et la personne reste dehors."
           + " La fiche et Bestaetigen.jsx (l.52-62) promettent l inverse. Le compte vise est celui que cette recette a"
-          + " invite : aucun acces du monde n est concerne." };
+          + " invite : aucun acces du monde n est concerne." });
     }
 
     // `erwartet` : la boite du secret porte l adresse du compte dans son
     // `.frage-t` (`frage({titel:"Neues Passwort", text:acc.email, …})`).
     const notiert = await modalBestaetigen(page, { erwartet: zugang.mail, sekunden: 10 });
-    if (!notiert.ok) return { statut: "FAIL", lu: { box, escapeHaelt }, grund: notiert.grund };
+    if (!notiert.ok) return ende({ statut: "FAIL", lu: { box, escapeHaelt }, grund: notiert.grund });
 
     // 3) la preuve durable : une ligne DE PLUS au journal, et le mot de passe
     //    absent de ce que le journal MONTRE.
     const nachlauf = await verlaufZaehlen(page, o, "passwort_zurueckgesetzt");
-    if (!nachlauf.ok) return { statut: "FAIL", lu: { box, escapeHaelt }, grund: nachlauf.grund };
+    if (!nachlauf.ok) return ende({ statut: "FAIL", lu: { box, escapeHaelt }, grund: nachlauf.grund });
     const spur = zuwachsUrteil(vorlauf, nachlauf, 1);
     if (spur.ok === null) {
-      return { statut: "FAIL", lu: { box, escapeHaelt, verlauf: spur },
+      return ende({ statut: "FAIL", lu: { box, escapeHaelt, verlauf: spur },
         grund: "le journal ne se lit ni avant ni apres de facon exploitable : impossible de dire si la trace est neuve."
-          + " Ni l ecart des compteurs (archive depliee) ni les lignes de tete n ont pu servir." };
+          + " Ni l ecart des compteurs (archive depliee) ni les lignes de tete n ont pu servir." });
     }
     if (spur.ok === false) {
-      return { statut: "FAIL", lu: { box, escapeHaelt, verlauf: spur },
-        grund: `${spur.grund} : l acte de securite le plus lourd de l app ne laisse pas de trace` };
+      return ende({ statut: "FAIL", lu: { box, escapeHaelt, verlauf: spur },
+        grund: `${spur.grund} : l acte de securite le plus lourd de l app ne laisse pas de trace` });
     }
     // LE SECRET DANS LE RENDU. On balaie tout le texte de l ecran du Verlauf,
-    // pas huit lignes tronquees a 240 signes. La valeur ne sort pas d ici : le
-    // `evaluate` rend un booleen, jamais le mot.
-    const imSchirm = await page.evaluate((w) => {
-      const t = (document.body && document.body.innerText) || "";
-      return t.indexOf(w) >= 0;
-    }, geheim).catch(() => null);
+    // pas huit lignes tronquees a 240 signes. La comparaison se fait DANS la
+    // page, contre le sceau : l `evaluate` rend un booleen (ou null si le sceau
+    // a ete perdu), jamais le mot — et Node ne l a jamais tenu.
+    const imSchirm = await geheimnisImSchirm(page).catch(() => null);
+    const siegelWeg = await geheimnisVergessen(page);
     if (imSchirm === true) {
       return { statut: "FAIL", lu: { box, escapeHaelt, verlauf: spur },
         grund: "LE MOT DE PASSE TEMPORAIRE EST LISIBLE SUR L ECRAN DU VERLAUF : la fiche promet le contraire"
@@ -1710,8 +1744,10 @@ export const GESTE = {
             + " prouve RIEN de ce qui dort dans `state:eventlog`. La lire demanderait l export CSV du Verlauf, qui"
             + " sort neuf colonnes dont Bezug — geste non joue ici.",
         },
-        hinweis: "la valeur du mot de passe temporaire n est ecrite nulle part : elle n a servi qu a verifier son"
-          + " absence DU RENDU du journal, et le champ `geheimnisImRendu.portee` dit ce que cela ne prouve pas",
+        hinweis: "la valeur du mot de passe temporaire n a jamais quitte la page : scellee dans la boite du secret,"
+          + " comparee DANS la page au texte du Verlauf, puis le sceau retire ; la recette ne l a ni lue, ni tapee,"
+          + " ni ecrite (REZEPTE §1.3), et le champ `geheimnisImRendu.portee` dit ce que cette comparaison ne prouve pas",
+        sceau_retire: siegelWeg,
       } };
   },
 
@@ -2552,7 +2588,7 @@ export const GESTE = {
 
     // 2) LE SERVEUR A-T-IL GARDE ? On recharge et on relit.
     const wieder = await neuLaden(page, o, SCHIRM.stamm);
-    if (!wieder.ok) return { statut: "FAIL", lu: { marke: marke.name }, grund: `le rechargement ne ramene pas aux Stammdaten : ${wieder.grund}` };
+    if (!wieder.ok) return { statut: ladeStatut(wieder), lu: { marke: marke.name, sitzung: wieder.sitzung || null }, grund: `le rechargement ne ramene pas aux Stammdaten : ${wieder.grund}` };
     const nachF5 = await warteBis(() => maZeilenLesen(page), (x) => x && x.da, { sekunden: 30, pas: 800 });
     if (!nachF5.ok || !nachF5.letzte.zeilen.some((z) => z.name === marke.name)) {
       return { statut: "FAIL", lu: { marke: marke.name, anzahlVorher, nachF5: nachF5.letzte && nachF5.letzte.anzahl },
@@ -2593,6 +2629,12 @@ export const GESTE = {
 
     // 4) et le retrait aussi doit survivre au rechargement.
     const wieder2 = await neuLaden(page, o, SCHIRM.stamm);
+    // 24.09.2026 — un rechargement qui ne ramene pas l ecran ne dit pas que la
+    // fiche « revient » : il ne dit rien. Le motif du rechargement est rendu.
+    if (!wieder2.ok) {
+      return { statut: ladeStatut(wieder2), lu: { marke: marke.name, anzahlVorher, anzahlMit, sitzung: wieder2.sitzung || null },
+        grund: `le retrait a ete confirme et la ligne a quitte la table, mais le rechargement ne ramene pas aux Stammdaten : ${wieder2.grund}` };
+    }
     const nachF5b = wieder2.ok ? await warteBis(() => maZeilenLesen(page), (x) => x && x.da, { sekunden: 30, pas: 800 }) : { ok: false };
     if (!nachF5b.ok || nachF5b.letzte.zeilen.some((z) => z.name === marke.name)) {
       return { statut: "FAIL", lu: { marke: marke.name, anzahlVorher, anzahlMit },

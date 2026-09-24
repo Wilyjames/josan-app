@@ -14,6 +14,9 @@ import { fileURLToPath } from "node:url";
 import { assurerAdministrator, aufDerMaison, swRuhe } from "./_a9-navi.mjs";
 // 23.09.2026 — la seconde chance d anfang (voir plus bas).
 import { kampagneKarteLesen, kampagneCoffreVorhanden, anmeldenVt2609ImFenster } from "../../oeil/vt2609-anmeldung.mjs";
+// 24.09.2026 — l etat de l ecran se NOMME par la lecture de la page de garde
+// (une seule grille pour l instrument et pour les recettes).
+import { schirmLesen, schirmDeutung } from "../../gemeinsam.mjs";
 
 const lis = (rel) => JSON.parse(readFileSync(fileURLToPath(new URL(rel, import.meta.url)), "utf8"));
 export const ORAKEL = lis("../../../../src/__tests__/vt2609/welt/orakel.json");
@@ -175,6 +178,169 @@ export async function anfang(page, o) {
   o.ok(await assurerAdministrator(page, o), "Administrator actif");
   await warteschlangeLeeren(page, o);
   return true;
+}
+
+// ============================================================
+//  24.09.2026 — LA SESSION PERDUE AU MILIEU D UN LOT.
+//
+//  MESURE (tour 5 du bloc BE, paquet index-Bc8aVToH, BEWEIS-BE-master.jsonl,
+//  lignes du 2026-09-24T02:28:20Z ; rapport VT2609-RZ-master-rz-be-master.json
+//  du commit 94123557). La session du master est ouverte : `anfang` voit la
+//  barre laterale, « Administrator actif », le menu porte 62 entrees et
+//  System-Health est trouvee par `data-view`. Trois ancres jouent, puis le
+//  rechargement de master-journal-leeren rend « ni barre laterale ni porte
+//  Profil wählen 90 s apres le rechargement ». `anfang` ne passe qu une fois
+//  par lot : les 26 ancres suivantes ont joue sur le FORMULAIRE DE CONNEXION
+//  et ecrit « entree absente du groupe ». Le rapport le prouve deux fois :
+//  `navi_gruppe_fehlt_system/_team/_verwaltung/_protokoll` valent `[]` (AUCUN
+//  en-tete de groupe dans la page), et master-4 relit les boutons du
+//  formulaire (« Mitarbeiter », « Disposition », « 👁 », « Anmelden »,
+//  « Passwort vergessen? » : AuthGate.jsx l.765-781). Le menu n etait ni
+//  replie, ni renomme, ni filtre par un droit : il n y avait plus de session.
+//
+//  LA REPARATION EST CELLE D ANFANG, AU MOMENT OU LE FAIT ARRIVE. Quand
+//  l ecran montre le formulaire de connexion, la session renait DANS la page
+//  de la recette par la seconde chance d `anfang` (le coffre des comptes de
+//  campagne, `anmeldenVt2609ImFenster` : le secret ne sort jamais de
+//  l instrument, aucune recette ne le tape ni ne le lit — REZEPTE §1.3), la
+//  maison est reattendue (240 s), et le profil est repris comme `anfang` le
+//  reprend. UNE tentative ratee par page suffit : les appels suivants rendent
+//  aussitot le meme motif, et aucune ancre ne paie 240 s pour une page morte.
+//
+//  ON NE CACHE PAS LA PERTE, ON LA MESURE. Chaque releve rend ce que la page
+//  montrait (le titre de l ecran : « Deine Sitzung ist abgelaufen » y dit que
+//  l app a ferme la session elle-meme, AuthGate.jsx l.346), si la cle
+//  `sb-*-auth-token` etait encore au magasin, son echeance en clair et s il
+//  restait de quoi la relever — jamais le jeton, les trois memes faits que
+//  `sitzungBefund` du lanceur — et l heure de la page contre l heure vraie.
+//  POURQUOI la session tombe n est pas etabli par les fichiers du tour 5 ;
+//  cette mesure est celle qui le tranchera, ce module ne l invente pas.
+// ============================================================
+const nachholenVersuche = new WeakMap();
+const LEBENDE_ZUSTAENDE = ["angemeldet", "profilwahl", "angemeldet_ma", "ma_ohne_akte"];
+
+/** L etat NOMME de l ecran (la grille `schirmDeutung` de la page de garde) et
+ *  les faits non secrets de la session du magasin. Ne jette jamais. */
+export async function sitzungsLage(page) {
+  let zustand = "unlesbar", titel = null;
+  try {
+    const v = await schirmLesen(page);
+    zustand = schirmDeutung(v);
+    titel = v.titel || null;
+  } catch (e) { titel = `lecture impossible : ${String((e && e.message) || e).slice(0, 100)}`; }
+  const magazin = await page.evaluate(() => {
+    const echt = window.__josanUhr ? window.__josanUhr.echt() : Date.now();
+    const uhr = window.__josanUhr ? { seite: window.__josanUhr.ziel(), echt: new Date(echt).toISOString() } : null;
+    try {
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (!/^sb-.+-auth-token$/.test(String(k || ""))) continue;
+        let s = null;
+        try { const o = JSON.parse(localStorage.getItem(k)); s = (o && o.currentSession) || o; } catch { s = null; }
+        const e = Number(s && s.expires_at);
+        const lisible = Number.isFinite(e) && e > 0;
+        return {
+          cle: k,
+          jeton_da: !!(s && typeof s.access_token === "string" && s.access_token.length),
+          echeance: lisible ? new Date(e * 1000).toISOString() : null,
+          perime_a_l_heure_vraie: lisible ? e * 1000 <= echt : null,
+          relevable: !!(s && typeof s.refresh_token === "string" && s.refresh_token.length),
+          uhr,
+        };
+      }
+      return { cle: null, jeton_da: false, uhr };
+    } catch (e) { return { cle: null, lesefehler: String((e && e.message) || e).slice(0, 80), uhr }; }
+  }).catch(() => null);
+  return { zustand, titel, magazin };
+}
+
+/** Le formulaire de connexion est-il a l ecran ? Alors la session renait par
+ *  la seconde chance d `anfang`. Rend `{ noetig:false, zustand }` quand
+ *  l ecran n est PAS le formulaire ; sinon `{ noetig:true, lebt, wo, vorher,
+ *  zweite_chance, maison, rolle, s, anzahl, grund }`. Ne jette jamais. */
+export async function sitzungNachholen(page, o, { wo = null } = {}) {
+  const lage = await sitzungsLage(page);
+  if (lage.zustand !== "anmeldeformular") return { noetig: false, zustand: lage.zustand };
+  const t0 = Date.now();
+  const bisher = nachholenVersuche.get(page) || { anzahl: 0, gescheitert: null };
+  if (bisher.gescheitert) {
+    return { noetig: true, lebt: false, wo, vorher: lage, s: 0, wiederholt: true, anzahl: bisher.anzahl,
+      grund: `formulaire de connexion a l ecran ; la session de cette page est deja tombee`
+        + (bisher.gescheitert.wo ? ` (constat : « ${bisher.gescheitert.wo} »)` : "")
+        + ` et la seconde chance a echoue (${bisher.gescheitert.grund}) : aucune nouvelle tentative sur cette page` };
+  }
+  let zc;
+  try { zc = await zweiteChance(page); } catch (e) { zc = { versucht: true, lebt: false, grund: String((e && e.message) || e).slice(0, 120) }; }
+  let maison = { ok: false, grund: zc.grund || "seconde chance non tentee" };
+  if (zc.lebt) maison = await aufDerMaison(page, o, 240).catch((e) => ({ ok: false, grund: String((e && e.message) || e).slice(0, 120) }));
+  let rolle = null;
+  if (maison.ok && !maison.maOhneAkte) {
+    // La meme regle que la fin d `anfang` : la coquille du Mitarbeiter et le
+    // compte a profil unique n ont rien a assurer ; tout autre compte reprend
+    // l Administrator.
+    const p = await page.evaluate(() => ({
+      nav: !!document.querySelector(".side-nav"),
+      maApp: !!document.querySelector(".maapp") || !!document.querySelector("nav.tabbar"),
+      protokoll: [...document.querySelectorAll(".side-grp-h")].some((b) => /PROTOKOLL/.test((b.innerText || "").trim())),
+      bascule: !!document.querySelector(".side-wechsel"),
+    })).catch(() => null);
+    if (p && !p.maApp && !(p.nav && !p.protokoll && !p.bascule)) rolle = await assurerAdministrator(page, o).catch(() => false);
+    if (rolle !== false) await warteschlangeLeeren(page, o).catch(() => null);
+  }
+  const lebt = !!maison.ok && rolle !== false;
+  const r = {
+    noetig: true, lebt, wo, s: Math.round((Date.now() - t0) / 100) / 10, anzahl: bisher.anzahl + 1,
+    vorher: lage,
+    zweite_chance: { versucht: !!zc.versucht, lebt: !!zc.lebt, grund: zc.grund || null, sekunden: zc.sekunden == null ? null : zc.sekunden },
+    maison: maison.ok ? (maison.wo || "maison") : (maison.grund || null),
+    rolle,
+    grund: lebt ? ""
+      : !zc.lebt ? `formulaire de connexion a l ecran, et la seconde chance n a pas rouvert la session : ${zc.grund || "motif non rendu"}`
+        : !maison.ok ? `la seconde chance a connecte le compte, mais la maison n est pas revenue : ${maison.grund}`
+          : "la session est revenue, mais le role Administrator n a pas pu etre repris",
+  };
+  nachholenVersuche.set(page, { anzahl: r.anzahl, gescheitert: lebt ? null : { wo, grund: r.grund } });
+  if (o && typeof o.mesure === "function") {
+    o.mesure(`sitzung_nachgeholt_${r.anzahl}${wo ? "_" + String(wo).toLowerCase().replace(/[^a-z0-9]+/g, "_") : ""}`, r);
+  }
+  return r;
+}
+
+/** APRES UN `page.reload` : l un des etats vivants de la maison (barre
+ *  laterale, choix du profil, coquille du Mitarbeiter, impasse sans fiche),
+ *  attendu PAR ELEMENT, 240 s au plus — ou le formulaire de connexion, releve
+ *  alors par `sitzungNachholen`. Le choix du profil ramene l Administrator.
+ *  Rend `{ ok, s, wo, nachgeholt?, blockiert?, sitzung_verloren?, grund }` et
+ *  ne jette jamais. `blockiert` dit a l appelant que l ecran n a RIEN
+ *  contredit : la session est tombee, c est un BLOCKED, jamais un FAIL. */
+export async function nachDemNeuladen(page, o, { sekunden = 240 } = {}) {
+  const t0 = Date.now();
+  const s = () => Math.round((Date.now() - t0) / 100) / 10;
+  let lage = null;
+  for (;;) {
+    lage = await sitzungsLage(page);
+    if (LEBENDE_ZUSTAENDE.includes(lage.zustand) || lage.zustand === "anmeldeformular") break;
+    if (Date.now() - t0 > sekunden * 1000) break;
+    await new Promise((r) => setTimeout(r, 700));
+  }
+  if (lage.zustand === "anmeldeformular") {
+    const nachgeholt = await sitzungNachholen(page, o, { wo: "nach_dem_neuladen" });
+    if (!nachgeholt.lebt) {
+      return { ok: false, blockiert: true, sitzung_verloren: true, s: s(), nachgeholt,
+        grund: `le rechargement est tombe sur le FORMULAIRE DE CONNEXION : la session du compte n est plus vivante, l ecran n a rien contredit — ${nachgeholt.grund}` };
+    }
+    return { ok: true, s: s(), wo: "session relevee apres le rechargement", nachgeholt };
+  }
+  if (!LEBENDE_ZUSTAENDE.includes(lage.zustand)) {
+    return { ok: false, s: s(), lage,
+      grund: `ni barre laterale, ni choix du profil, ni formulaire de connexion ${s()} s apres le rechargement (etat « ${lage.zustand} », ecran : « ${lage.titel || "illisible"} »)` };
+  }
+  if (lage.zustand === "profilwahl") {
+    const rolle = await assurerAdministrator(page, o).catch(() => false);
+    if (!rolle) return { ok: false, s: s(), grund: "le role Administrator n a pas pu etre repris apres le rechargement (porte « Profil wählen »)" };
+    return { ok: true, s: s(), wo: "Profil wählen → Administrator" };
+  }
+  return { ok: true, s: s(), wo: lage.zustand };
 }
 
 /** ============================================================

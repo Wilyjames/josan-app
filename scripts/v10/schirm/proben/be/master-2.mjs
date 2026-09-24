@@ -152,7 +152,10 @@
 import { mkdirSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { warten, schreibungenAbwarten } from "../_vt2609-kampagne.mjs";
-import { naviZu, assurerAdministrator } from "../_a9-navi.mjs";
+import { naviZu } from "../_a9-navi.mjs";
+// 24.09.2026 — apres un rechargement : la maison attendue par element, le
+// formulaire de connexion releve par la seconde chance d anfang.
+import { nachDemNeuladen } from "../_vt2609-gemeinsam.mjs";
 import { toastsHorchen, toastsHolen } from "../_rz-el-gemeinsam.mjs";
 // 23.09.2026 — LA SEQUENCE DE FIN : garde d hote, fichier d etat, controle
 // hors ligne de la photo A, compte exact du Verlauf, attente par le fait.
@@ -370,25 +373,22 @@ async function neuLaden(page, o, wohin) {
       grund: `des ecritures sont encore en vol apres ${schreibungen.sekunden} s (window.__josanInFlight = ${schreibungen.inFlight}) : recharger maintenant les emporterait, y compris la trace que ce geste vient de poser. La page n a PAS ete rechargee et rien n a ete perdu ; la relecture cote serveur n a simplement pas pu etre faite.` };
   }
   await page.reload({ waitUntil: "domcontentloaded" }).catch(() => null);
-  const debout = await warteBis(() => page.evaluate(() => ({
-    nav: !!document.querySelector(".side-nav"),
-    wahl: /Profil w[äa]hlen/i.test((document.body || {}).innerText || ""),
-  })), (x) => x && (x.nav || x.wahl), { sekunden: 90, pas: 700 });
-  if (!debout.ok) return { ok: false, schreibungen, grund: "ni barre laterale ni porte « Profil wählen » 90 s apres le rechargement" };
-  if (!debout.letzte.nav) {
-    const role = await assurerAdministrator(page, o).catch(() => false);
-    if (!role) return { ok: false, schreibungen, grund: "le role Administrator n a pas pu etre repris apres le rechargement" };
-  }
+  // 24.09.2026 — ce qui revient se LIT (voir master-1, `neuLaden`) : le
+  // formulaire de connexion se releve par la seconde chance d anfang, et une
+  // session qui ne revient pas rend `blockiert` (BLOCKED par `ladeStatut`).
+  const debout = await nachDemNeuladen(page, o);
+  if (!debout.ok) return { ok: false, blockiert: !!debout.blockiert, sitzung: debout.nachgeholt || null, schreibungen, grund: debout.grund };
   await toastsHorchen(page).catch(() => null);
   const nav = await zumSchirm(page, o, wohin);
-  if (!nav.ok) return { ok: false, schreibungen, grund: `apres rechargement, ${nav.grund}` };
-  return { ok: true, schreibungen };
+  if (!nav.ok) return { ok: false, schreibungen, sitzung: debout.nachgeholt || null, grund: `apres rechargement, ${nav.grund}` };
+  return { ok: true, schreibungen, ...(debout.nachgeholt ? { sitzung_nachgeholt: debout.nachgeholt } : {}) };
 }
 
 /** Le statut que vaut un `neuLaden` rate : BLOCKED quand la recette a REFUSE
  *  de recharger (des ecritures etaient en vol — l instrument s est arrete,
- *  l application n a rien dit), FAIL quand le rechargement a bien eu lieu et
- *  que l ecran n est pas revenu. */
+ *  l application n a rien dit) ou que la SESSION est tombee au rechargement
+ *  (24.09.2026 : le formulaire de connexion ne contredit aucun fait), FAIL
+ *  quand le rechargement a bien eu lieu et que l ecran n est pas revenu. */
 const ladeStatut = (z) => (z && z.blockiert ? "BLOCKED" : "FAIL");
 
 // ------------------------------------------------------------
