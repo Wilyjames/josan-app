@@ -190,33 +190,19 @@ b,strong{color:var(--ink); font-weight:700}
 .l-app img{display:block; width:100%; height:100%; object-fit:cover; object-position:center top}
 .l-basis{position:relative; height:13px; margin:0 -7%; border-radius:2px 2px 16px 16px; background:linear-gradient(180deg,#5A6372 0%,#2A303A 55%,#161A21 100%); box-shadow:0 30px 50px -18px rgba(0,0,0,.9)}
 .l-basis::before{content:""; position:absolute; top:0; left:50%; width:18%; height:5px; margin-left:-9%; border-radius:0 0 8px 8px; background:#1E232C}
-.telefon{position:absolute; right:0; top:0; width:41%; aspect-ratio:272/560; padding:2.6%; border-radius:clamp(30px,17%,48px)/clamp(30px,8.2%,48px);
-  background:linear-gradient(150deg,#3B4556 0%,#161D28 38%,#0B1017 100%);
-  box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.14), 0 60px 110px -40px rgba(0,0,0,.95), 0 0 0 1px rgba(0,0,0,.6);
+/* Téléphone récent : cadre titane sombre, bords fins, Dynamic Island, boutons
+   latéraux, reflet ; à l'écran, l'app réelle comme sur le portable. */
+.telefon{position:absolute; right:1%; top:1%; width:35%; aspect-ratio:390/844; padding:2.3%;
+  border-radius:17% / 7.9%;
+  background:linear-gradient(135deg,#6E7785 0%,#2A303A 20%,#12161D 50%,#2A303A 80%,#6E7785 100%);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.28), inset 0 0 0 3px rgba(0,0,0,.6), 0 70px 120px -40px rgba(0,0,0,.95), 0 24px 70px -34px rgba(212,188,133,.45);
   animation:schweben 7s ease-in-out infinite}
-.schirm{position:relative; height:100%; border-radius:clamp(22px,14%,38px)/clamp(22px,6.6%,38px); overflow:hidden; background:
-    radial-gradient(120% 70% at 18% 8%, rgba(212,188,133,.45), transparent 58%),
-    radial-gradient(110% 80% at 92% 96%, rgba(44,118,214,.62), transparent 60%),
-    linear-gradient(165deg,#1C2D48 0%,#0B1629 100%)}
-.insel{position:absolute; top:2.3%; left:50%; transform:translateX(-50%); width:34%; height:4.6%; border-radius:99px; background:#04070B; z-index:2}
-.status{display:flex; justify-content:space-between; align-items:center; padding:7% 11% 0 12%; font-size:11px; font-weight:700; color:#fff}
-.status-sym{display:flex; gap:3px; align-items:flex-end}
-.status-sym i{display:block; width:3px; border-radius:1px; background:#fff}
-.status-sym i:nth-child(1){height:4px}.status-sym i:nth-child(2){height:7px}.status-sym i:nth-child(3){height:10px}
-.status-sym em{display:block; width:19px; height:10px; margin-left:4px; border-radius:3px; border:1.5px solid rgba(255,255,255,.9); position:relative}
-.status-sym em::after{content:""; position:absolute; inset:1.5px 4px 1.5px 1.5px; border-radius:1px; background:#fff}
-.raster{display:grid; grid-template-columns:repeat(4,1fr); gap:16px 11%; padding:17% 8% 0; column-gap:7%}
-.app{display:flex; flex-direction:column; align-items:center; gap:5px}
-.app i{display:block; width:100%; aspect-ratio:1; border-radius:24%; background:linear-gradient(150deg,rgba(255,255,255,.22),rgba(255,255,255,.06)); box-shadow:inset 0 0 0 1px rgba(255,255,255,.10)}
-.app u{display:block; width:70%; height:4px; border-radius:3px; background:rgba(255,255,255,.22)}
-.app.t1 i{background:linear-gradient(150deg,rgba(125,170,235,.55),rgba(60,100,170,.30))}
-.app.t2 i{background:linear-gradient(150deg,rgba(120,205,190,.45),rgba(40,120,120,.25))}
-.app.t3 i{background:linear-gradient(150deg,rgba(240,200,130,.45),rgba(180,120,50,.25))}
-.app.t4 i{background:linear-gradient(150deg,rgba(235,150,160,.40),rgba(160,70,90,.22))}
-.app.josan i{background:#fff url("/icon-192.png") center / cover no-repeat; box-shadow:0 0 0 2px var(--gold), 0 0 26px 6px rgba(212,188,133,.6)}
-.app.josan b{font-size:8.5px; font-weight:650; color:#fff; white-space:nowrap; line-height:1}
-.dock{position:absolute; left:5%; right:5%; bottom:2.6%; display:grid; grid-template-columns:repeat(4,1fr); gap:9%; padding:5% 6%; border-radius:26px; background:rgba(255,255,255,.14); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px)}
-.dock span{aspect-ratio:1; border-radius:24%; background:linear-gradient(150deg,rgba(255,255,255,.34),rgba(255,255,255,.10))}
+.telefon::before{content:""; position:absolute; right:-3px; top:25%; width:3px; height:11%; border-radius:0 3px 3px 0; background:linear-gradient(90deg,#2A303A,#8A93A1)}
+.telefon::after{content:""; position:absolute; left:-3px; top:18%; width:3px; height:6%; border-radius:3px 0 0 3px; background:linear-gradient(270deg,#2A303A,#8A93A1); box-shadow:0 38px 0 #555D69}
+.schirm{position:relative; height:100%; border-radius:14.6% / 6.8%; overflow:hidden; background:#000}
+.schirm img{display:block; width:100%; height:100%; object-fit:cover}
+.insel{position:absolute; top:1.9%; left:50%; width:31%; height:3.6%; transform:translateX(-50%); border-radius:99px; background:#000; box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
+.glanz{position:absolute; inset:0; pointer-events:none; background:linear-gradient(118deg,rgba(255,255,255,.18) 0%,rgba(255,255,255,.05) 28%,transparent 42%)}
 .toast-deko{
   position:absolute; left:6%; bottom:5%; display:flex; align-items:center; gap:12px; padding:13px 18px 13px 13px;
   border-radius:18px; background:rgba(13,26,43,.88); border:1px solid var(--line-2); box-shadow:var(--schatten);
@@ -246,14 +232,17 @@ h2{margin:0; font-family:var(--serif); font-size:clamp(36px,5vw,56px); line-heig
 h2 em{font-style:italic; font-weight:500; padding-right:.08em; background:var(--gold-verlauf); -webkit-background-clip:text; background-clip:text; color:transparent}
 .s-lead{margin:16px 0 0; font-size:clamp(16px,1.8vw,18.5px); line-height:1.65; color:var(--mute)}
 
-/* ---------- Cartes des versions : une vitrine par appareil ---------- */
-.versionen{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:26px}
+/* ---------- Cartes des versions ----------
+   Une seule structure pour les quatre : la scène à gauche (même lumière, même
+   ombre au sol, l'appareil ENTIER dans la même matière titane), le texte à
+   droite, un bouton doré et un seul lien. Rien qui se répète d'une carte à
+   l'autre sans rien dire. */
+.versionen{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px}
 .karte{
-  position:relative; display:flex; flex-direction:column; border-radius:var(--r-lg);
-  background:linear-gradient(180deg,rgba(255,255,255,.06) 0%,rgba(255,255,255,.02) 100%);
+  position:relative; display:flex; flex-direction:column;
+  border-radius:var(--r-lg); background:linear-gradient(180deg,rgba(255,255,255,.055) 0%,rgba(255,255,255,.02) 100%);
   border:1px solid var(--line); box-shadow:inset 0 1px 0 rgba(255,255,255,.06);
 }
-/* Anneau doré en dégradé, visible au survol et sur la carte de l'appareil. */
 .karte::before{
   content:""; position:absolute; inset:-1px; z-index:2; border-radius:inherit; padding:1px; pointer-events:none;
   background:linear-gradient(140deg,rgba(235,218,176,.95),rgba(212,188,133,.15) 35%,rgba(46,108,196,.3) 70%,rgba(212,188,133,.65));
@@ -264,68 +253,73 @@ h2 em{font-style:italic; font-weight:500; padding-right:.08em; background:var(--
 .karte:hover::before,.karte.dein::before{opacity:1}
 /* Plus spécifique que `.auf.da` (apparition au défilement), sinon le survol ne soulève plus rien. */
 .versionen .karte{transition:opacity .7s ease, transform .35s ease, box-shadow .35s ease}
-.versionen .karte:hover{transform:translateY(-6px); box-shadow:0 44px 90px -46px rgba(0,0,0,.95), inset 0 1px 0 rgba(255,255,255,.06)}
+.versionen .karte:hover{transform:translateY(-5px); box-shadow:0 44px 90px -46px rgba(0,0,0,.95), inset 0 1px 0 rgba(255,255,255,.06)}
 .karte.dein{box-shadow:0 48px 100px -50px rgba(212,188,133,.5), inset 0 1px 0 rgba(255,255,255,.08)}
 .karte > .chip{position:absolute; top:-13px; right:24px; z-index:3; box-shadow:0 10px 24px -8px rgba(212,188,133,.8)}
 .chip{display:inline-flex; align-items:center; gap:6px; padding:6px 12px; border-radius:999px; font-size:11px; font-weight:850; letter-spacing:.12em; text-transform:uppercase; color:var(--gold-ink); background:var(--gold-verlauf)}
 
-/* La scène : lumière dorée et bleue, l'appareil qui sort du bas du cadre */
 .buehne{
-  position:relative; height:250px; overflow:hidden; border-radius:var(--r-lg) var(--r-lg) 0 0;
-  display:flex; justify-content:center; align-items:flex-end;
+  position:relative; margin:10px 10px 0; height:280px; border-radius:18px; overflow:hidden;
+  display:flex; flex-direction:column; justify-content:flex-end; align-items:center; padding:34px 14px 30px;
   background:
-    radial-gradient(60% 90% at 50% 100%, rgba(212,188,133,.26), transparent 70%),
-    radial-gradient(50% 70% at 12% 0%, rgba(46,108,196,.30), transparent 70%),
-    radial-gradient(40% 60% at 92% 10%, rgba(212,188,133,.14), transparent 70%),
-    linear-gradient(180deg,#0F2038 0%,#0B1829 100%);
-  border-bottom:1px solid var(--line);
+    radial-gradient(75% 45% at 50% 100%, rgba(212,188,133,.30), transparent 72%),
+    radial-gradient(70% 70% at 0% 0%, rgba(46,108,196,.34), transparent 70%),
+    linear-gradient(180deg,#11233D 0%,#0B1829 100%);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.06), inset 0 1px 0 rgba(255,255,255,.08);
 }
-.buehne::before{content:""; position:absolute; inset:0; background-image:linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px); background-size:32px 32px; -webkit-mask-image:radial-gradient(ellipse 80% 70% at 50% 40%, #000 20%, transparent 80%); mask-image:radial-gradient(ellipse 80% 70% at 50% 40%, #000 20%, transparent 80%)}
-.buehne::after{content:""; position:absolute; left:0; right:0; bottom:0; height:46px; background:linear-gradient(180deg,transparent,rgba(11,24,41,.85)); pointer-events:none}
-.buehne > *{position:relative; transition:transform .5s cubic-bezier(.2,.7,.2,1)}
-.karte:hover .buehne > *{transform:translateY(-8px)}
+/* L'ombre au sol, la même sous chaque appareil. */
+.buehne::after{content:""; position:absolute; left:50%; bottom:22px; width:72%; height:16px; transform:translateX(-50%); border-radius:50%; background:radial-gradient(closest-side, rgba(0,0,0,.6), transparent); pointer-events:none}
+.buehne > .auto{position:absolute; top:12px; left:12px; z-index:1; display:inline-flex; align-items:center; gap:6px; padding:5px 10px; border-radius:999px; font-size:11.5px; font-weight:750; color:var(--gruen); background:rgba(6,13,23,.55); border:1px solid rgba(143,217,174,.28); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px)}
+.buehne > .auto svg{width:13px; height:13px}
+.buehne > :not(.auto){position:relative; z-index:1; transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.karte:hover .buehne > :not(.auto){transform:translateY(-6px)}
 .buehne img{display:block; width:100%; height:100%; object-fit:cover; object-position:center top}
 
-.g-telefon{width:132px; aspect-ratio:9/19.5; margin-bottom:-120px; padding:6px; border-radius:26px; background:linear-gradient(150deg,#46505F,#171D27 45%,#0B0F15); box-shadow:inset 0 0 0 1.2px rgba(255,255,255,.16), 0 30px 60px -24px rgba(0,0,0,.95)}
-.g-telefon img{border-radius:20px}
-.g-insel{position:absolute; z-index:1; top:12px; left:50%; width:40px; height:12px; margin-left:-20px; border-radius:99px; background:#04070B}
-.g-android{border-radius:18px; background:linear-gradient(150deg,#3A4150,#151A22 45%,#0A0D12)}
-.g-android img{border-radius:13px}
-.g-kamera{position:absolute; z-index:1; top:13px; left:50%; width:9px; height:9px; margin-left:-4.5px; border-radius:50%; background:#04070B; box-shadow:0 0 0 1.5px rgba(255,255,255,.08)}
+/* Matière commune : titane sombre, liseré de lumière */
+.g-phone,.g-monitor,.g-mac-schirm{
+  background:linear-gradient(135deg,#6E7785 0%,#2A303A 20%,#12161D 50%,#2A303A 80%,#6E7785 100%);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.26), inset 0 0 0 2.5px rgba(0,0,0,.6), 0 30px 50px -24px rgba(0,0,0,.95);
+}
+/* Les quatre appareils à la même hauteur (environ 210 px) : c'est elle qui
+   donne l'équilibre d'une carte à l'autre, pas la largeur. */
+.g-phone{width:97px; aspect-ratio:390/844; padding:4px; border-radius:19px}
+.g-glas{position:relative; height:100%; overflow:hidden; border-radius:16px; background:#000}
+.g-insel{position:absolute; top:6px; left:50%; width:32px; height:9px; transform:translateX(-50%); border-radius:99px; background:#000}
+.g-android{border-radius:15px}
+.g-android .g-glas{border-radius:11px}
+.g-kamera{position:absolute; top:7px; left:50%; width:7px; height:7px; transform:translateX(-50%); border-radius:50%; background:#000; box-shadow:0 0 0 1.5px rgba(255,255,255,.1)}
 
-.g-monitor{width:300px; margin-bottom:26px; padding:7px; border-radius:12px; background:linear-gradient(160deg,#3A4351,#141A23 50%,#0B0F15); box-shadow:inset 0 0 0 1px rgba(255,255,255,.14), 0 34px 60px -26px rgba(0,0,0,.95)}
-.g-fenster{border-radius:6px; overflow:hidden; background:#0A1523}
-.g-titelleiste{display:flex; align-items:center; gap:6px; height:18px; padding:0 6px; background:#F3F3F3; color:#222}
-.g-titelleiste img{width:11px; height:11px; border-radius:3px; object-fit:cover}
-.g-titelleiste b{font-size:8.5px; font-weight:600; color:#222; letter-spacing:.01em}
-.g-knoepfe{display:flex; gap:9px; margin-left:auto}
-.g-knoepfe i{display:block; width:7px; height:7px; border:1px solid #666; border-radius:1px}
+.g-monitor{width:92%; max-width:272px; padding:5px; border-radius:10px}
+.g-fenster{overflow:hidden; border-radius:6px; background:#0A1523}
+.g-titelleiste{display:flex; align-items:center; gap:5px; height:15px; padding:0 6px; background:#1C2330; color:#C9D3DF}
+.g-titelleiste img{width:9px; height:9px; border-radius:2px; object-fit:cover}
+.g-titelleiste b{font-size:7.5px; font-weight:600; color:#C9D3DF}
+.g-knoepfe{display:flex; gap:7px; margin-left:auto}
+.g-knoepfe i{display:block; width:6px; height:6px; border:1px solid #8793A3; border-radius:1px}
 .g-knoepfe i:first-child{height:0; border-width:1px 0 0; margin-top:3px}
-.g-fenster > img{aspect-ratio:16/9.4}
-.g-fuss{position:absolute; bottom:0; left:50%; width:84px; height:26px; margin-left:-42px; background:linear-gradient(180deg,#2A313C,#12171F); clip-path:polygon(34% 0,66% 0,74% 70%,100% 72%,100% 100%,0 100%,0 72%,26% 70%)}
+.g-fenster > img{aspect-ratio:16/9.6}
+.g-staender{position:relative; z-index:1; width:70px; height:24px; background:linear-gradient(180deg,#3A424E,#161B23); clip-path:polygon(38% 0,62% 0,68% 72%,100% 74%,100% 100%,0 100%,0 74%,32% 72%)}
 
-.g-macbook{width:330px; margin-bottom:22px}
-.g-mac-schirm{position:relative; aspect-ratio:16/10.3; padding:6px 6px 8px; border-radius:12px 12px 4px 4px; background:#0B0E13; box-shadow:inset 0 0 0 1.5px #3A414D, 0 34px 60px -26px rgba(0,0,0,.95)}
+.g-macbook{width:88%; max-width:292px}
+.g-mac-schirm{position:relative; aspect-ratio:16/10.4; padding:5px 5px 7px; border-radius:11px 11px 3px 3px}
 .g-mac-schirm img{border-radius:4px}
-.g-notch{position:absolute; z-index:1; top:6px; left:50%; width:44px; height:8px; margin-left:-22px; border-radius:0 0 6px 6px; background:#0B0E13}
-.g-mac-basis{position:relative; height:10px; margin:0 -26px; border-radius:1px 1px 10px 10px; background:linear-gradient(180deg,#C8CDD5 0%,#8C939E 55%,#5B616B 100%)}
-.g-mac-basis::before{content:""; position:absolute; top:0; left:50%; width:56px; height:4px; margin-left:-28px; border-radius:0 0 6px 6px; background:#6E747E}
+.g-notch{position:absolute; top:5px; left:50%; width:36px; height:7px; transform:translateX(-50%); border-radius:0 0 5px 5px; background:#12161D}
+.g-mac-basis{position:relative; height:9px; margin:0 -9%; border-radius:1px 1px 9px 9px; background:linear-gradient(180deg,#8C949F 0%,#4A515C 60%,#2A2F37 100%)}
+.g-mac-basis::before{content:""; position:absolute; top:0; left:50%; width:46px; height:3px; transform:translateX(-50%); border-radius:0 0 5px 5px; background:#3A414C}
 
-.k-koerper{display:flex; flex:1; flex-direction:column; gap:10px; padding:26px 30px 24px}
-.k-zeile{display:flex; align-items:center; gap:12px; margin:0}
-.k-nr{font-family:var(--serif); font-size:15px; font-weight:600; font-style:italic; color:var(--gold); padding-right:12px; border-right:1px solid var(--line-2)}
-.k-meta{margin:0; font-size:13px; font-weight:700; color:var(--mute); letter-spacing:.04em; text-transform:uppercase}
-.karte h3{margin:2px 0 0; font-family:var(--serif); font-size:30px; font-weight:600; letter-spacing:-.008em; color:var(--ink); line-height:1.12}
-.k-text{margin:2px 0 12px; font-size:15px; line-height:1.65; color:var(--mute)}
-.k-aktionen{margin-top:auto; display:grid; gap:10px}
-.k-aktionen .btn{width:100%; min-height:56px; justify-content:center; text-align:center}
-.k-fuss{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 16px; margin-top:8px; padding-top:16px; border-top:1px solid var(--line)}
-.k-link{display:inline-flex; align-items:center; gap:8px; min-height:44px; font-size:14px; font-weight:750; color:var(--gold); text-decoration:none}
-.k-link svg{width:17px; height:17px; transition:transform .25s}
+.k-koerper{display:flex; flex:1; flex-direction:column; gap:8px; padding:26px 30px 26px}
+.karte h3{margin:0; font-family:var(--serif); font-size:28px; font-weight:600; letter-spacing:-.008em; color:var(--ink); line-height:1.12}
+.k-meta{margin:0; font-size:13.5px; font-weight:650; color:var(--gold); letter-spacing:.01em}
+.k-text{margin:6px 0 14px; font-size:15px; line-height:1.65; color:var(--mute)}
+.k-aktionen{margin-top:auto; display:flex; flex-direction:column; align-items:flex-start; gap:12px}
+.k-aktionen .btn{width:100%; min-height:54px; justify-content:center; text-align:center}
+.k-link{display:inline-flex; align-items:center; flex-wrap:wrap; gap:4px 8px; min-height:40px; padding:0; border:0; background:none; font:inherit; font-size:14.5px; font-weight:750; color:var(--gold); text-decoration:none; cursor:pointer; text-align:left}
+.k-link small{font-size:12.5px; font-weight:600; color:var(--mute)}
+.k-link small::before{content:"· "}
+.k-link small:empty{display:none}
+.k-link svg{width:17px; height:17px; flex:none; transition:transform .25s}
 .k-link:hover{color:var(--ink)}
 .k-link:hover svg{transform:translateX(4px)}
-.k-upd{display:inline-flex; align-items:center; gap:8px; font-size:13px; font-weight:650; color:var(--gruen)}
-.k-upd svg{width:17px; height:17px; flex:none}
 /* Icône de carte : encore utilisée par « Nach der Installation ». */
 .k-ic{position:relative; display:grid; place-items:center; flex:none; width:58px; height:58px; border-radius:18px; color:var(--gold);
   background:linear-gradient(150deg,rgba(212,188,133,.26),rgba(212,188,133,.05) 70%); box-shadow:inset 0 0 0 1px rgba(212,188,133,.3), inset 0 1px 0 rgba(255,255,255,.18), 0 12px 26px -14px rgba(212,188,133,.5)}
@@ -484,11 +478,11 @@ h2 em{font-style:italic; font-weight:500; padding-right:.08em; background:var(--
   .qr{justify-self:center}
 }
 @media (max-width:640px){
-  .buehne{height:210px}
-  .g-telefon{width:116px; margin-bottom:-110px}
-  .g-monitor{width:250px}
-  .g-macbook{width:262px}
-  .k-koerper{padding:24px 22px 22px}
+  .buehne{height:250px; margin:8px 8px 0; padding:30px 12px 28px}
+  .g-phone{width:88px}
+  .g-monitor{max-width:246px}
+  .g-macbook{max-width:262px}
+  .k-koerper{padding:22px 22px 24px}
   .karte h3{font-size:27px}
   .marke-text{display:none}
   .marke img{height:38px}
@@ -573,24 +567,10 @@ h2 em{font-style:italic; font-weight:500; padding-right:.08em; background:var(--
           <div class="l-basis"></div>
         </div>
         <div class="telefon">
-          <div class="insel"></div>
           <div class="schirm">
-            <div class="status"><span>9:41</span><span class="status-sym"><i></i><i></i><i></i><em></em></span></div>
-            <div class="raster">
-              <span class="app t1"><i></i><u></u></span>
-              <span class="app"><i></i><u></u></span>
-              <span class="app t2"><i></i><u></u></span>
-              <span class="app"><i></i><u></u></span>
-              <span class="app"><i></i><u></u></span>
-              <span class="app josan"><i></i><b>Josan Cockpit</b></span>
-              <span class="app t3"><i></i><u></u></span>
-              <span class="app"><i></i><u></u></span>
-              <span class="app t4"><i></i><u></u></span>
-              <span class="app"><i></i><u></u></span>
-              <span class="app t1"><i></i><u></u></span>
-              <span class="app"><i></i><u></u></span>
-            </div>
-            <div class="dock"><span></span><span></span><span></span><span></span></div>
+            <img src="/download/app-anmeldung-mobil.jpg" alt="" width="390" height="844" decoding="async">
+            <span class="insel"></span>
+            <span class="glanz"></span>
           </div>
         </div>
         <div class="toast-deko">
@@ -624,89 +604,61 @@ h2 em{font-style:italic; font-weight:500; padding-right:.08em; background:var(--
       <div class="versionen">
         <article class="karte auf" id="k-ios">
           <span class="chip" hidden data-t="dein_geraet">Dein Gerät</span>
-          <div class="buehne" aria-hidden="true">
-            <div class="g-telefon g-iphone"><span class="g-insel"></span><img src="/download/app-anmeldung-mobil.jpg" alt="" width="390" height="844" loading="lazy" decoding="async"></div>
+          <div class="buehne" aria-hidden="true"><span class="auto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 4v5h-5"/></svg><span data-t="auto_kurz">Auto-Update</span></span>
+            <div class="g-phone"><div class="g-glas"><img src="/download/app-anmeldung-mobil.jpg" alt="" width="390" height="844" loading="lazy" decoding="async"><span class="g-insel"></span></div></div>
           </div>
           <div class="k-koerper">
-            <p class="k-zeile"><span class="k-nr">01</span><span class="k-meta" data-t="ios_meta">Web-App · iOS 16.4 oder neuer</span></p>
             <h3 data-t="ios_titel">iPhone und iPad</h3>
+            <p class="k-meta" data-t="ios_meta">Web-App · iOS 16.4 oder neuer</p>
             <p class="k-text" data-t="ios_text">Liegt auf dem Home-Bildschirm wie jede andere App und startet ohne Browserleiste. Die Installation dauert drei Fingertipps.</p>
             <div class="k-aktionen">
               <button class="btn btn-gold" type="button" data-aktion="ios"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8"/><path d="M8 12h8"/></svg><span data-t="installieren">Installieren</span></button>
-              <a class="btn btn-glas" href="#teilen" data-ausser="ios"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3z"/><path d="M20 14v.01"/><path d="M14 20h.01"/><path d="M17 20h3v-3"/></svg><span data-t="ios_qr">Per QR-Code aufs iPhone</span></a>
-            </div>
-            <div class="k-fuss">
               <a class="k-link" href="#anleitung" data-tab="ios"><span data-t="anleitung">Anleitung</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
-              <span class="k-upd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 4v5h-5"/></svg><span data-t="auto_update">Aktualisiert sich automatisch</span></span>
             </div>
           </div>
         </article>
-
         <article class="karte auf" id="k-android">
           <span class="chip" hidden data-t="dein_geraet">Dein Gerät</span>
-          <div class="buehne" aria-hidden="true">
-            <div class="g-telefon g-android"><span class="g-kamera"></span><img src="/download/app-anmeldung-mobil.jpg" alt="" width="390" height="844" loading="lazy" decoding="async"></div>
+          <div class="buehne" aria-hidden="true"><span class="auto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 4v5h-5"/></svg><span data-t="auto_kurz">Auto-Update</span></span>
+            <div class="g-phone g-android"><div class="g-glas"><img src="/download/app-anmeldung-mobil.jpg" alt="" width="390" height="844" loading="lazy" decoding="async"><span class="g-kamera"></span></div></div>
           </div>
           <div class="k-koerper">
-            <p class="k-zeile"><span class="k-nr">02</span><span class="k-meta" data-t="and_meta">Web-App über Chrome · oder APK</span></p>
             <h3>Android</h3>
+            <p class="k-meta" data-t="and_meta">Web-App über Chrome · oder APK</p>
             <p class="k-text" data-t="and_text">Ein Tipp genügt. Wer lieber eine Datei installiert, lädt die Android-App als APK herunter.</p>
             <div class="k-aktionen">
               <button class="btn btn-gold" type="button" data-aktion="android"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8"/><path d="M8 12h8"/></svg><span data-t="app_installieren">App installieren</span></button>
-              <a class="btn btn-glas" href="/download/JosanCockpit.apk" download="JosanCockpit.apk" data-datei="android"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg><span class="btn-zeilen"><span data-t="apk_laden">APK herunterladen</span><small data-info="android">JosanCockpit.apk</small></span></a>
-            </div>
-            <div class="k-fuss">
-              <a class="k-link" href="#anleitung" data-tab="android"><span data-t="anleitung">Anleitung</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
-              <span class="k-upd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 4v5h-5"/></svg><span data-t="auto_update">Aktualisiert sich automatisch</span></span>
+              <a class="k-link" href="/download/JosanCockpit.apk" download="JosanCockpit.apk" data-datei="android"><span data-t="apk_laden">APK herunterladen</span><small data-info="android"></small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
             </div>
           </div>
         </article>
-
         <article class="karte auf" id="k-windows">
           <span class="chip" hidden data-t="dein_geraet">Dein Gerät</span>
-          <div class="buehne" aria-hidden="true">
-            <div class="g-monitor">
-              <div class="g-fenster">
-                <div class="g-titelleiste"><img src="/icon-192.png" alt=""><b>Josan Cockpit</b><span class="g-knoepfe"><i></i><i></i><i></i></span></div>
-                <img src="/download/app-anmeldung.jpg" alt="" width="1280" height="800" loading="lazy" decoding="async">
-              </div>
-            </div>
-            <div class="g-fuss"></div>
+          <div class="buehne" aria-hidden="true"><span class="auto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 4v5h-5"/></svg><span data-t="auto_kurz">Auto-Update</span></span>
+            <div class="g-monitor"><div class="g-fenster"><div class="g-titelleiste"><img src="/icon-192.png" alt=""><b>Josan Cockpit</b><span class="g-knoepfe"><i></i><i></i><i></i></span></div><img src="/download/app-anmeldung.jpg" alt="" width="1280" height="800" loading="lazy" decoding="async"></div></div><div class="g-staender"></div>
           </div>
           <div class="k-koerper">
-            <p class="k-zeile"><span class="k-nr">03</span><span class="k-meta" data-t="win_meta">Programm für Windows 10 und 11</span></p>
             <h3>Windows</h3>
+            <p class="k-meta" data-t="win_meta">Programm für Windows 10 und 11</p>
             <p class="k-text" data-t="win_text">Legt Josan Cockpit ins Startmenü und auf den Desktop, ohne Administratorrechte. Oder als Web-App direkt aus Edge oder Chrome.</p>
             <div class="k-aktionen">
               <a class="btn btn-gold" href="/download/JosanCockpit-Setup.exe" download="JosanCockpit-Setup.exe" data-datei="windows"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg><span class="btn-zeilen"><span data-t="win_laden">Programm herunterladen</span><small data-info="windows">JosanCockpit-Setup.exe</small></span></a>
-              <button class="btn btn-glas" type="button" data-aktion="windows-web"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8"/><path d="M8 12h8"/></svg><span data-t="als_webapp">Als Web-App installieren</span></button>
-            </div>
-            <div class="k-fuss">
-              <a class="k-link" href="#anleitung" data-tab="windows"><span data-t="anleitung">Anleitung</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
-              <span class="k-upd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 4v5h-5"/></svg><span data-t="auto_update">Aktualisiert sich automatisch</span></span>
+              <button class="k-link" type="button" data-aktion="windows-web"><span data-t="als_webapp">Als Web-App installieren</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button>
             </div>
           </div>
         </article>
-
         <article class="karte auf" id="k-mac">
           <span class="chip" hidden data-t="dein_geraet">Dein Gerät</span>
-          <div class="buehne" aria-hidden="true">
-            <div class="g-macbook">
-              <div class="g-mac-schirm"><span class="g-notch"></span><img src="/download/app-anmeldung.jpg" alt="" width="1280" height="800" loading="lazy" decoding="async"></div>
-              <div class="g-mac-basis"></div>
-            </div>
+          <div class="buehne" aria-hidden="true"><span class="auto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 4v5h-5"/></svg><span data-t="auto_kurz">Auto-Update</span></span>
+            <div class="g-macbook"><div class="g-mac-schirm"><img src="/download/app-anmeldung.jpg" alt="" width="1280" height="800" loading="lazy" decoding="async"><span class="g-notch"></span></div><div class="g-mac-basis"></div></div>
           </div>
           <div class="k-koerper">
-            <p class="k-zeile"><span class="k-nr">04</span><span class="k-meta" data-t="mac_meta">App für macOS · Safari, Chrome oder Edge</span></p>
             <h3>Mac</h3>
+            <p class="k-meta" data-t="mac_meta">App für macOS · Safari, Chrome oder Edge</p>
             <p class="k-text" data-t="mac_text">Wird als eigene App angelegt: im Dock, im Programme-Ordner und in der Spotlight-Suche.</p>
             <div class="k-aktionen">
               <button class="btn btn-gold" type="button" data-aktion="mac"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8"/><path d="M8 12h8"/></svg><span data-t="mac_installieren">Mac-App installieren</span></button>
-              <button class="btn btn-glas" type="button" data-aktion="mac-safari"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg><span data-t="mac_safari">Mit Safari installieren</span></button>
-            </div>
-            <div class="k-fuss">
-              <a class="k-link" href="#anleitung" data-tab="mac"><span data-t="anleitung">Anleitung</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
-              <span class="k-upd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 4v5h-5"/></svg><span data-t="auto_update">Aktualisiert sich automatisch</span></span>
+              <button class="k-link" type="button" data-aktion="mac-safari"><span data-t="mac_safari">Mit Safari installieren</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button>
             </div>
           </div>
         </article>
