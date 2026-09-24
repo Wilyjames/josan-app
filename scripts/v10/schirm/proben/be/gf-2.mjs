@@ -1643,7 +1643,20 @@ export const GESTE = {
         grund: "la carte du Mitarbeiter a disparu entre la reconnaissance et la lecture" };
     }
     if (!avant.offen) {
-      const r = await knopfInKarte(page, { karteSel: ".st-liste .kf-item", marke, wort: "Bearbeiten", btnSel: ".noten-posten .linkbtn" });
+      // 24.09.2026 (tour 5) — LE BOUTON EST LU PAR `postenLesen` (querySelector,
+      // sans filtre) UN INSTANT AVANT D ETRE CLIQUABLE (`knopfInKarte` exige
+      // largeur>0 et non desactive) : la carte de l homme vient de naitre dans
+      // `.st-liste`, et sa mise en page n est pas toujours stabilisee au
+      // premier passage. Mesure du tour 5 : `avant.bearbeiten` disait
+      // « ✎ Bearbeiten (1) », le clic immediat rendait « bouton absent ou
+      // desactive » (boutons: []). On retente le clic pendant 5 s au lieu
+      // d un seul essai — la carte ne change pas de nom entre-temps, seul
+      // son rendu se stabilise.
+      let r = { ok: false, grund: "pas encore essaye" };
+      for (let essai = 0; essai < 10 && !r.ok; essai++) {
+        if (essai) await warten(500);
+        r = await knopfInKarte(page, { karteSel: ".st-liste .kf-item", marke, wort: "Bearbeiten", btnSel: ".noten-posten .linkbtn" });
+      }
       if (!r.ok) {
         return { statut: "BLOCKED", lu: { marke, avant, clic: r, rueckstand: saatRueckstand() },
           grund: `la carte de ${marke} n'offre pas « ✎ Bearbeiten » (NotenPosten) : darfNoteKorrigieren refuse ce profil, ou la carte ne porte aucun evenement de note (${r.grund})` };
