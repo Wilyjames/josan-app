@@ -178,6 +178,7 @@ export const AKTION_LABEL = {
   buero_geloescht: "Bürostunden gelöscht",
   buero_geprueft: "Bürostunden geprüft",
   buero_kondition: "Bürokondition geändert",
+  buero_kondition_entfernt: "Bürokondition entfernt",
   buero_monat_geoeffnet: "Büromonat geöffnet",
   buero_monat_geprueft: "Büromonat geprüft",
   buero_monat_geschlossen: "Büromonat geschlossen",
