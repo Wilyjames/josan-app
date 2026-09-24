@@ -53,6 +53,7 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
   SPIELER_VON_PROFIL, SEMOIRE_DATEI, semoireLesen, saatFaellig, saatStand, registerAlle, profileDerTabelle,
+  umspielerVon, umspielerSaatFaellig,
 } from "./be-lauf.mjs";
 
 const ICI = dirname(fileURLToPath(import.meta.url));
@@ -417,8 +418,54 @@ for (const profil of PROFILE) {
   //  avec ce que le registre a reellement retenu — il s ecrit au fil du jeu,
   //  donc les gestes joues avant la coupure sont comptes.
   const CAP_S = 3 * 3600;
+  // ============================================================
+  //  24.09.2026 — LE REJEU SOUS UN AUTRE COMPTE (UMSPIELER).
+  //  Des ancres du document decrivent un geste du SALARIE (ou du master) : la
+  //  fiche vit dans un profil Disposition (BE-PLAN.json), mais l ecran n existe
+  //  que sous la coquille Mitarbeiter (nav.tabbar / .maapp). Ce sont de VRAIES
+  //  fonctions des 469 (pas un semoir) : le rejeu ecrit dans le MEME registre
+  //  BEWEIS-BE-<profil>.jsonl, --nur-offen les saute des qu elles sont PASS.
+  //  `--ohne-umspieler` le saute.
+  //  LA TABLE A MIGRE dans be-lauf.mjs (`UMSPIELER`) : le lauf principal d un
+  //  profil la lit pour laisser de cote ces ancres (sous le compte du profil
+  //  elles rendaient BLOCKED « coquille absente », et un semoir deja PASS
+  //  rejoue sous le mauvais compte perdait son PASS), et le banc
+  //  v10.be-semoire la tient. Une etape `vorher` se joue AVANT le lauf
+  //  principal (m01 pour material : ses pieces sont la precondition de trois
+  //  ancres du profil) ; une etape `saat` joue un semoir du profil a cet
+  //  endroit de la liste (`umspielerSaatFaellig`, be-lauf).
+  // ============================================================
+  const umspielerLaufen = (u) => {
+    console.log(`\n   ↺ rejeu de ${u.anker.length} ancre(s) du profil ${profil} sous ${u.spieler}${u.vorher ? " (AVANT le profil)" : ""} : ${u.anker.join(", ")}`);
+    const ru = lauf([join(REPO, "scripts", "v10", "kampagne", "be-lauf.mjs"),
+      "--profil", profil, "--spieler", u.spieler, "--anker", u.anker.join(","), "--nur-offen"], CAP_S);
+    process.stdout.write(String(ru.stdout || "").split("\n").map((l) => "   " + l).join("\n") + "\n");
+    if (ru.stderr && ru.stderr.trim()) console.log("   [stderr] " + String(ru.stderr).slice(0, 400).replace(/\n/g, "\n   "));
+    const mu = /(\d+)\/(\d+) PASS/.exec(String(ru.stdout || ""));
+    if (!mu && !/tout est deja PASS/.test(String(ru.stdout || ""))) console.error(`   rejeu sous ${u.spieler} : PAS DE LIGNE DE BILAN dans la sortie — non compte`);
+    return mu ? { pass: Number(mu[1]), gespielt: Number(mu[2]) } : { pass: 0, gespielt: 0 };
+  };
+  const umspielerSaat = (u, gesaet) => {
+    const s = SEMOIRE && SEMOIRE.saat.find((x) => x && x.profil === profil && x.nom === u.saat);
+    if (drapeau("ohne-saat")) { console.log(`   semoir ${profil}:${u.saat} saute (--ohne-saat)`); return; }
+    const profile = SEMOIRE ? profileDerTabelle(SEMOIRE) : [profil];
+    const f = umspielerSaatFaellig(s, { register: registerAlle([profil, ...profile]), stand: saatStand([profil, ...profile]), gesaet });
+    if (!f.jouer) { console.log(`   semoir ${profil}:${u.saat} non joue : ${f.warum}`); return; }
+    saatSpielen(s, `rejeu du profil ${profil} : ${f.warum}`);
+    gesaet.add(`${profil}:${u.saat}`);
+  };
+  const etappen = drapeau("ohne-umspieler") ? [] : umspielerVon(profil);
+  const umZaehler = { pass: 0, gespielt: 0 };
+  for (const u of etappen.filter((x) => x && x.vorher && x.spieler)) {
+    const z = umspielerLaufen(u);
+    umZaehler.pass += z.pass; umZaehler.gespielt += z.gespielt;
+  }
+
   const t0 = Date.now();
-  const r = lauf([join(REPO, "scripts", "v10", "kampagne", "be-lauf.mjs"), "--profil", profil, "--nur-offen"], CAP_S);
+  // Sous --ohne-umspieler, le lauf principal rejoue AUSSI les ancres des
+  // autres comptes (sinon personne ne les jouerait) : le comportement d avant.
+  const r = lauf([join(REPO, "scripts", "v10", "kampagne", "be-lauf.mjs"), "--profil", profil, "--nur-offen",
+    ...(drapeau("ohne-umspieler") ? ["--mit-umspieler-anker"] : [])], CAP_S);
   const dauerMin = Math.round((Date.now() - t0) / 60000);
   const sortie = String(r.stdout || "");
   process.stdout.write(sortie.split("\n").map((l) => "   " + l).join("\n") + "\n");
@@ -440,65 +487,20 @@ for (const profil of PROFILE) {
     bilan.push({ profil, pass: Number(m[1]), gespielt: Number(m[2]), exit: r.status, abgeschnitten: false, dauerMin, semoire });
   }
 
-  // ============================================================
-  //  24.09.2026 — LE REJEU SOUS UN AUTRE COMPTE (UMSPIELER).
-  //  Quatre ancres du document « material » decrivent un geste du SALARIE
-  //  (Mitarbeiter › Material) : la fiche vit dans le profil material
-  //  (BE-PLAN.json), mais l ecran n existe que sous la coquille Mitarbeiter
-  //  (nav.tabbar / .maapp), jamais sous un compte Disposition — mesure tour 4,
-  //  les quatre rendent BLOCKED « coquille Mitarbeiter absente » et NOMMENT
-  //  deja le rejeu qu il leur faut : « be-lauf.mjs --profil material
-  //  --spieler m01 --anker … ». Ce sont de VRAIES fonctions des 469 (pas un
-  //  semoir) : le rejeu ecrit dans le MEME registre BEWEIS-BE-material.jsonl,
-  //  --nur-offen les saute des qu elles sont PASS. L ordre du plan pose
-  //  « Mitnehmen » avant « Rückgabe einreichen » : la seconde trouve ainsi de
-  //  quoi rendre sans dependre d une autre ancre. `--ohne-umspieler` le saute.
-  // ============================================================
-  //  24.09.2026 — UN PROFIL PEUT AVOIR PLUSIEURS REJEUX, UN PAR COMPTE. La
-  //  valeur est une LISTE d entrees { spieler, anker } (une entree seule, la
-  //  forme d avant, est encore acceptee) : chaque entree est un be-lauf de
-  //  plus, dans l ordre de la liste, et ses ancres s ajoutent au bilan du
-  //  profil comme avant.
-  const UMSPIELER = {
-    material: [
-      { spieler: "m01",
-        anker: ["material-ma-mitnehmen", "material-ma-rueckgabe-einreichen",
-          "material-ma-uebergabe-bestaetigen", "material-ma-mein-verlauf"] },
-      //  24.09 — material-etiketten-qr-einzel a DEUX moities et deux droits :
-      //  l impression (droit material, jouee et relue sous le compte material,
-      //  tour 4 : planche lue, quatre etiquettes comptees) et l interrupteur
-      //  « ◈ Individuelle QR-Codes je Kategorie », rendu sous `admin` =
-      //  istAdmin(drole) seulement (master ou chefin). Le lot le dit et nomme
-      //  le rejeu (« demande un rejeu avec --spieler master ») ; sous master,
-      //  la recette joue les DEUX moities (le master imprime aussi), allume une
-      //  categorie ETEINTE, relit apres rechargement, et la remet dans un
-      //  `finally` relu. Rien d autre du profil material ne passe sous master.
-      { spieler: "master", anker: ["material-etiketten-qr-einzel"] },
-    ],
-    //  24.09 — trois ancres du document « fuhrpark » sont des gestes du SALARIE
-    //  (Fahrzeug anfragen, Panne melden, QR-Selfservice) : coquille Mitarbeiter
-    //  absente sous le compte fuhrpark ; le lot lui-meme nomme `--spieler m15`.
-    //  24.09 — le Tausch au statut « kollege » n a AUCUNE porte a la Dispo :
-    //  seule tauschKollegeAntwort, dans l app du COLLEGUE (m02). Le rejeu sous
-    //  m02 refuse les demandes « BE-TAUSCH-… » de M01 et libere leur case.
-    mitarbeiter: [{ spieler: "m02", anker: ["mitarbeiter-tausch-antwort"] }],
-    fuhrpark: [{ spieler: "m15",
-      anker: ["fuhrpark-anfrage-ma", "fuhrpark-panne-melden-ma", "fuhrpark-qr-selfservice-ma"] }],
-  };
-  const umspielerVon = (p) => { const e = UMSPIELER[p]; return Array.isArray(e) ? e : e ? [e] : []; };
-  if (!drapeau("ohne-umspieler")) for (const u of umspielerVon(profil)) {
-    console.log(`\n   ↺ rejeu de ${u.anker.length} ancre(s) du profil ${profil} sous ${u.spieler} : ${u.anker.join(", ")}`);
-    const ru = lauf([join(REPO, "scripts", "v10", "kampagne", "be-lauf.mjs"),
-      "--profil", profil, "--spieler", u.spieler, "--anker", u.anker.join(","), "--nur-offen"], CAP_S);
-    process.stdout.write(String(ru.stdout || "").split("\n").map((l) => "   " + l).join("\n") + "\n");
-    if (ru.stderr && ru.stderr.trim()) console.log("   [stderr] " + String(ru.stderr).slice(0, 400).replace(/\n/g, "\n   "));
-    const mu = /(\d+)\/(\d+) PASS/.exec(String(ru.stdout || ""));
-    const dernier = bilan[bilan.length - 1];
-    if (mu && dernier && dernier.profil === profil) {
-      dernier.pass += Number(mu[1]); dernier.gespielt += Number(mu[2]);
-    } else if (!mu) {
-      console.error(`   rejeu sous ${u.spieler} : PAS DE LIGNE DE BILAN dans la sortie — non compte`);
+  // Les etapes de rejeu d APRES le lauf principal, dans l ordre de la table
+  // (be-lauf.mjs, UMSPIELER) : rejeux sous un autre compte et semoirs du
+  // profil. Leurs comptes s ajoutent au bilan du profil, avec ceux des
+  // etapes « vorher ».
+  {
+    const gesaet = new Set();
+    for (const u of etappen.filter((x) => x && !x.vorher)) {
+      if (u.saat) { umspielerSaat(u, gesaet); continue; }
+      if (!u.spieler || !Array.isArray(u.anker)) continue;
+      const z = umspielerLaufen(u);
+      umZaehler.pass += z.pass; umZaehler.gespielt += z.gespielt;
     }
+    const dernier = bilan[bilan.length - 1];
+    if (dernier && dernier.profil === profil) { dernier.pass += umZaehler.pass; dernier.gespielt += umZaehler.gespielt; }
   }
 
   // Un deploiement qui traverse un lauf le coupe : mieux vaut s arreter avec ce

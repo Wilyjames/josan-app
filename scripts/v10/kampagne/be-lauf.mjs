@@ -299,6 +299,107 @@ export function saatFaellig(saat, moment, { profile = [], register = new Map(), 
   return rendu;
 }
 
+// ============================================================
+//  24.09.2026 — LE REJEU SOUS UN AUTRE COMPTE (UMSPIELER), TABLE DEPLACEE ICI
+//  depuis be-treiben : le lauf principal d un profil doit la connaitre (voir
+//  `umspielerAnker` plus bas), le conducteur la joue, et le banc
+//  v10.be-semoire la tient.
+//
+//  Chaque profil porte une LISTE d etapes, jouees dans cet ordre :
+//   · { spieler, anker, vorher? } : un be-lauf de plus sous ce compte, sur ces
+//     ancres (--nur-offen). `vorher: true` le joue AVANT le lauf principal du
+//     profil, sinon apres.
+//   · { saat } : un semoir SAAT du profil, joue sous le compte du profil a CET
+//     endroit de la liste. Son entree de BE-SEMOIRE.json porte
+//     `wann: "umspieler"` (le conducteur ne la seme jamais ailleurs), ses
+//     consommateurs, et un retrait eventuel (`abbauVon`) ; qui se joue, et
+//     pourquoi pas : `umspielerSaatFaellig`, plus bas.
+//
+//  POURQUOI m01 PASSE AVANT LE PROFIL material. Trois ancres du profil material
+//  attendent une piece que SEUL un salarie pose : material-rueckgabe-ablehnen
+//  (la Rückgabe « BE-MAT4-RUECK » de material-ma-rueckgabe-einreichen),
+//  material-rueckgabe-decision-changer (la decision que la premiere pose), et
+//  material-annahme-korrigieren (la remise « BE-MAT4-UEB » confirmee par
+//  material-ma-uebergabe-bestaetigen). Joue APRES le profil, le rejeu posait
+//  ces pieces trop tard pour le tour (tour 5 : la Rückgabe BE-MAT4 est nee a
+//  03:06:44, le lot material-3 etait passe a 03:06:07).
+//
+//  POURQUOI m02 ET DEUX SEMOIRS POUR LE fuhrpark. fuhrpark-panne-melden-ma
+//  exige un vehicule attribue au salarie (MaFahrzeugPanel), et
+//  fuhrpark-qr-selfservice-ma un vehicule « BE- » qui porte deja un
+//  proces-verbal (le plancher du compteur) et un permis `fahrbereit` pour le
+//  scanneur. m15 n a ni l un ni l autre (austritt 2026-10-05 : fahrerWaehlen,
+//  lot fuhrpark-1, ne lui pose plus de permis) ; m02 est le conducteur que le
+//  lot 1 choisit et a qui il pose le permis. Le semoir fp-pruefwagen-uebergabe
+//  (fuhrpark-2) lui remet « BE-FP1 A » par un proces-verbal signe au pupitre
+//  du Fuhrpark, les deux ancres jouent, et fp-pruefwagen-rueckgabe reprend la
+//  voiture : aucun autre profil du tour ne voit m02 avec un vehicule.
+//  fuhrpark-anfrage-ma reste sous m15 : elle PASSE sous lui (elle ne demande
+//  qu un compte SANS vehicule).
+// ============================================================
+export const UMSPIELER = {
+  //  24.09 — le Tausch au statut « kollege » n a AUCUNE porte a la Dispo :
+  //  seule tauschKollegeAntwort, dans l app du COLLEGUE (m02).
+  mitarbeiter: [{ spieler: "m02", anker: ["mitarbeiter-tausch-antwort"] }],
+  material: [
+    { spieler: "m01", vorher: true,
+      anker: ["material-ma-mitnehmen", "material-ma-rueckgabe-einreichen",
+        "material-ma-uebergabe-bestaetigen", "material-ma-mein-verlauf"] },
+    //  material-etiketten-qr-einzel a deux moities et deux droits ; sous
+    //  master, la recette joue les DEUX (le master imprime aussi). `hauptlauf:
+    //  true` : le lauf principal du profil la joue TOUJOURS aussi, tel qu avant
+    //  le 24.09 (cette ancre n est pas de ce lot de corrections).
+    { spieler: "master", hauptlauf: true, anker: ["material-etiketten-qr-einzel"] },
+  ],
+  fuhrpark: [
+    { spieler: "m15", anker: ["fuhrpark-anfrage-ma"] },
+    { saat: "fp-pruefwagen-uebergabe" },
+    { spieler: "m02", anker: ["fuhrpark-panne-melden-ma", "fuhrpark-qr-selfservice-ma"] },
+    { saat: "fp-pruefwagen-rueckgabe" },
+  ],
+};
+
+/** Les etapes de rejeu d un profil (liste ; une entree seule est acceptee). */
+export const umspielerVon = (profil, tabelle = UMSPIELER) => {
+  const e = (tabelle || {})[profil];
+  return Array.isArray(e) ? e : e ? [e] : [];
+};
+
+/** Les ancres qu un rejeu sous un autre compte joue pour ce profil. Le lauf
+ *  principal (compte du profil, sans --anker) les laisse de cote : sous le
+ *  compte du profil elles rendaient BLOCKED « coquille Mitarbeiter absente »,
+ *  et quand l une d elles etait un SEMOIR deja PASS (BE-SEMOIRE.json,
+ *  material-ma-rueckgabe-einreichen, fuhrpark-anfrage-ma), son rejeu sous le
+ *  mauvais compte ecrasait son PASS au registre (dernier verdict gagne).
+ *  Une etape `hauptlauf: true` laisse ses ancres dans le lauf principal. */
+export const umspielerAnker = (profil, tabelle = UMSPIELER) =>
+  new Set(umspielerVon(profil, tabelle).flatMap((u) => (u && !u.hauptlauf && Array.isArray(u.anker) ? u.anker : [])));
+
+/** UN SEMOIR D UNE LISTE DE REJEU, fonction pure. `s` est son entree de
+ *  BE-SEMOIRE.json (`wann: "umspieler"`), `gesaet` les cles « profil:nom »
+ *  des semoirs deja joues dans CE passage du profil.
+ *   · une POSE se joue quand un de ses consommateurs n est pas PASS ;
+ *   · un RETRAIT (`abbauVon`) se joue quand sa pose a ete jouee dans ce
+ *     passage, ou quand la derniere ligne de la pose est plus recente que le
+ *     dernier PASS du retrait (une pose d un tour coupe n est jamais laissee
+ *     derriere) — QUEL QUE SOIT le verdict des consommateurs : ce qu une pose
+ *     de rejeu remet a un salarie ne reste pas a d autres profils. */
+export function umspielerSaatFaellig(s, { register = new Map(), stand = new Map(), gesaet = new Set() } = {}) {
+  if (!s || !s.profil || !s.nom) return { jouer: false, warum: "semoir absent de BE-SEMOIRE.json (profil et nom)" };
+  if (s.wann !== "umspieler") return { jouer: false, warum: `« ${s.profil}:${s.nom} » porte wann « ${s.wann || "nach-vorspiel"} » : il ne se joue pas dans une liste de rejeu` };
+  if (s.abbauVon) {
+    if (gesaet.has(s.abbauVon)) return { jouer: true, warum: `${s.abbauVon} a ete joue dans ce passage` };
+    const ab = stand.get(`${s.profil}:${s.nom}`), quelle = stand.get(s.abbauVon);
+    const quellZeit = quelle && quelle.letzte && quelle.letzte.zeit;
+    const abPass = ab && ab.letzterPass;
+    if (quellZeit && (!abPass || quellZeit > abPass)) return { jouer: true, warum: `une pose de ${s.abbauVon} (${quellZeit}) n est pas retiree` };
+    return { jouer: false, warum: `${s.abbauVon} n a pas ete joue${abPass ? ` depuis le dernier retrait (${abPass})` : ""} : rien a reprendre` };
+  }
+  const offen = (s.verbraucher || []).filter((v) => statutIn(register, v) !== "PASS");
+  if (!offen.length) return { jouer: false, warum: `ses ${(s.verbraucher || []).length} consommateur(s) sont PASS : rien a semer` };
+  return { jouer: true, warum: `${offen.length} consommateur(s) pas encore PASS (${offen.slice(0, 3).join(", ")})` };
+}
+
 if (process.argv[1] && /be-lauf\.mjs$/.test(process.argv[1])) {
   const { rezeptSpielen } = await import("./spielen.mjs");
   const PROFIL = arg("profil");
@@ -353,6 +454,21 @@ if (process.argv[1] && /be-lauf\.mjs$/.test(process.argv[1])) {
 
   let zeilen = planLesen({ profil: PROFIL, anker: arg("anker") });
   if (!zeilen.length) { console.error(`aucune fonction pour le profil « ${PROFIL} » dans ${PLAN}`); process.exit(2); }
+  // 24.09.2026 — LE LAUF PRINCIPAL NE JOUE PAS LES ANCRES D UN AUTRE COMPTE
+  // (`umspielerAnker`). Seulement sans --anker et sous le compte du profil :
+  // une demande explicite, ou un rejeu sous un autre compte, joue ce qu on lui
+  // nomme. `--mit-umspieler-anker` rend l ancien comportement (be-treiben le
+  // passe sous --ohne-umspieler, pour qu elles soient jouees quelque part).
+  if (!arg("anker") && SPIELER === (SPIELER_VON_PROFIL[PROFIL] || PROFIL) && !drapeau("mit-umspieler-anker")) {
+    const fremd = umspielerAnker(PROFIL);
+    const vorher = zeilen.length;
+    zeilen = zeilen.filter((z) => !fremd.has(z.anker));
+    if (zeilen.length < vorher) {
+      console.log(`${vorher - zeilen.length} ancre(s) laissee(s) au rejeu sous un autre compte (UMSPIELER) : `
+        + `${umspielerVon(PROFIL).filter((u) => u.spieler).map((u) => `${u.spieler} : ${u.anker.join(", ")}`).join(" ; ")}`);
+    }
+    if (!zeilen.length) { console.log(`${PROFIL} : toutes ses ancres se jouent sous un autre compte`); process.exit(0); }
+  }
   /** Les semoirs PASS que ce lauf rejoue, et pour qui (ancre → chemins). */
   const semoirFuer = new Map();
   if (drapeau("nur-offen")) {

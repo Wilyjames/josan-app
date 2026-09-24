@@ -1,5 +1,5 @@
 {
- "_lire": "Table des SEMOIRS du bloc BE, lue par scripts/v10/kampagne/be-lauf.mjs (--nur-offen) et be-treiben.mjs. DEUX LISTES. « semoire » : une ANCRE du plan dont le geste laisse dans le monde la precondition d une autre ancre (le « verbraucher », souvent d un autre profil). Sous --nur-offen, une ancre deja PASS est REJOUEE quand l un de ses consommateurs n est pas PASS dans le registre de SON profil, ou, de proche en proche, quand un consommateur PASS est lui-meme un semoir a rejouer. Seules les entrees « statut » « prouvé » sans « aktiv » false agissent ; « à confirmer » documente une paire que le code ne prouve pas. « idempotent » dit, d apres le code du semoir, si un rejeu relit sans reposer ou repose et retire (true), ou s il repose sans retirer, ou peut rendre BLOCKED sur son propre fait (false) : l instrument ne le garantit pas, il le rend lisible. « saat » : des semoirs HORS des 469 (table SAAT d un lot, `be-lauf --saat <nom>`), repris tels quels de la constante SAATEN de be-treiben (0654ad2e) : joues par be-treiben dans l ORDRE de la liste, a leur moment « wann » : « nach-vorspiel » (defaut, apres le Vorspiel du mois) ou « ende » (en fin de tour complet). Un semoir n est joue que si un de ses profils « fuer » est du tour ; un semoir qui a un RETRAIT ne se seme plus quand tous ses « verbraucher » sont PASS ; un RETRAIT (« abbauVon ») ne se joue que quand TOUS les « verbraucher » du semoir qu il defait sont PASS au registre, une seule fois par pose, et jamais sur un tour incomplet. Ils s inscrivent dans PROBE/SAAT-BE-<profil>.jsonl, jamais dans BEWEIS-BE-*. Profils et ancres : ceux de BE-PLAN.json (gf, projektmanager, fahrgemeinschaft sont des profils du document). Etabli le 24.09.2026 sur la tete 0654ad2e ; les numeros de ligne des preuves sont ceux de cette tete, sauf les entrees de la Freigabe-Probe (decision n°5), relevees sur 6e310563 + freigabe-*.diff.",
+ "_lire": "Table des SEMOIRS du bloc BE, lue par scripts/v10/kampagne/be-lauf.mjs (--nur-offen) et be-treiben.mjs. DEUX LISTES. « semoire » : une ANCRE du plan dont le geste laisse dans le monde la precondition d une autre ancre (le « verbraucher », souvent d un autre profil). Sous --nur-offen, une ancre deja PASS est REJOUEE quand l un de ses consommateurs n est pas PASS dans le registre de SON profil, ou, de proche en proche, quand un consommateur PASS est lui-meme un semoir a rejouer. Seules les entrees « statut » « prouvé » sans « aktiv » false agissent ; « à confirmer » documente une paire que le code ne prouve pas. « idempotent » dit, d apres le code du semoir, si un rejeu relit sans reposer ou repose et retire (true), ou s il repose sans retirer, ou peut rendre BLOCKED sur son propre fait (false) : l instrument ne le garantit pas, il le rend lisible. « saat » : des semoirs HORS des 469 (table SAAT d un lot, `be-lauf --saat <nom>`), repris tels quels de la constante SAATEN de be-treiben (0654ad2e) : joues par be-treiben dans l ORDRE de la liste, a leur moment « wann » : « nach-vorspiel » (defaut, apres le Vorspiel du mois), « ende » (en fin de tour complet) ou « umspieler » (24.09.2026 : a l endroit ou la liste de rejeu d un profil le nomme, be-lauf.mjs UMSPIELER, jamais ailleurs ; decide par umspielerSaatFaellig). Un semoir n est joue que si un de ses profils « fuer » est du tour ; un semoir qui a un RETRAIT ne se seme plus quand tous ses « verbraucher » sont PASS ; un RETRAIT (« abbauVon ») ne se joue que quand TOUS les « verbraucher » du semoir qu il defait sont PASS au registre, une seule fois par pose, et jamais sur un tour incomplet. Ils s inscrivent dans PROBE/SAAT-BE-<profil>.jsonl, jamais dans BEWEIS-BE-*. Profils et ancres : ceux de BE-PLAN.json (gf, projektmanager, fahrgemeinschaft sont des profils du document). Etabli le 24.09.2026 sur la tete 0654ad2e ; les numeros de ligne des preuves sont ceux de cette tete, sauf les entrees de la Freigabe-Probe (decision n°5), relevees sur 6e310563 + freigabe-*.diff.",
  "semoire": [
   {
    "semoir": "einsatzleiter:einsatzleiter-unbest-board-lecture",
@@ -223,14 +223,14 @@
    "verbraucher": [
     "fuhrpark:fuhrpark-anfrage-beantworten"
    ],
-   "warum": "La reponse ne vise qu une demande dont le motif porte « VT2609-BE » ; fuhrpark-anfrage-ma la depose avec « VT2609-BE-FP4 ».",
+   "warum": "La reponse ne vise qu une demande dont le motif porte « VT2609-BE » ou le motif du bloc « VT2609 · bloc BE (recette d ecran » ; fuhrpark-anfrage-ma la depose avec « VT2609-BE-FP4 ».",
    "beweis": [
-    "scripts/v10/schirm/proben/be/fuhrpark-2.mjs:1208-1227 (« jouer d abord fuhrpark-anfrage-ma ou mitarbeiter-fahrzeug »)",
-    "scripts/v10/schirm/proben/be/fuhrpark-4.mjs:2037 (motif « VT2609-BE-FP4 … »)"
+    "scripts/v10/schirm/proben/be/fuhrpark-2.mjs:233 (BLOC_MOTIF et traegtLotMarke : les deux marques reconnues)",
+    "scripts/v10/schirm/proben/be/fuhrpark-4.mjs:2080 (motif « VT2609-BE-FP4 … »)"
    ],
    "statut": "prouvé",
    "idempotent": false,
-   "achtung": "Le semoir n est jamais PASS sous le compte fuhrpark (« coquille Mitarbeiter absente ») : l entree ne rejoue rien tant qu il ne l est pas. Chaque depot est une demande de plus."
+   "achtung": "Joue sous m15 par le rejeu d APRES le profil fuhrpark (be-lauf.mjs, UMSPIELER.fuhrpark) : le lauf principal ne le joue plus sous le compte fuhrpark. Rejoue comme semoir dans CE rejeu, il depose la demande que fuhrpark-anfrage-beantworten trouvera au tour suivant ; au tour meme, c est mitarbeiter-fahrzeug (profil mitarbeiter, joue avant) qui la fournit. Chaque depot est une demande de plus."
   },
   {
    "semoir": "material:material-ma-rueckgabe-einreichen",
@@ -240,12 +240,26 @@
    ],
    "warum": "La Prüfung ne tranche qu une Rückgabe deposee AVEC PHOTO par un Mitarbeiter depuis « Mein Material », ancre nommee par les deux consommateurs.",
    "beweis": [
-    "scripts/v10/schirm/proben/be/material-3.mjs:1331 (material-rueckgabe-freigeben)",
-    "scripts/v10/schirm/proben/be/material-3.mjs:1422 (material-rueckgabe-ablehnen)"
+    "scripts/v10/schirm/proben/be/material-3.mjs:1375 (material-rueckgabe-freigeben)",
+    "scripts/v10/schirm/proben/be/material-3.mjs:1463 (material-rueckgabe-ablehnen, eigeneRueckgabe : marque BE-MAT4-RUECK)"
    ],
    "statut": "prouvé",
    "idempotent": false,
-   "achtung": "Le semoir n est jamais PASS sous le compte material (« coquille Mitarbeiter absente ») : l entree ne rejoue rien. Une Rückgabe ne sert qu une decision : freigeben et ablehnen en consomment chacun une."
+   "achtung": "Joue sous m01 par le rejeu d AVANT le profil material (be-lauf.mjs, UMSPIELER.material, vorher) : zuRejouer le reprend dans CE rejeu quand un consommateur n est pas PASS, et la Rückgabe « BE-MAT4-RUECK » est au Prüfung quand le lot material-3 passe. Le lauf principal ne le joue plus sous le compte material (il y rendait BLOCKED et ecrasait son PASS). Une Rückgabe ne sert qu une decision : freigeben et ablehnen en consomment chacun une."
+  },
+  {
+   "semoir": "material:material-rueckgabe-ablehnen",
+   "verbraucher": [
+    "material:material-rueckgabe-decision-changer"
+   ],
+   "warum": "« Entscheidung ändern » ne dement qu une decision posee par ce lot (« 📝 » a la marque BE-MAT3) : c est material-rueckgabe-ablehnen qui la pose, sur la Rückgabe BE-MAT4 que material-ma-rueckgabe-einreichen depose. De proche en proche, le semoir de ablehnen se rejoue aussi.",
+   "beweis": [
+    "scripts/v10/schirm/proben/be/material-3.mjs:1634 (« Precondition manquante : une decision posee par ce lot (ancre material-rueckgabe-ablehnen … »)",
+    "scripts/v10/schirm/proben/be/material-3.mjs:1463 (material-rueckgabe-ablehnen)"
+   ],
+   "statut": "prouvé",
+   "idempotent": false,
+   "achtung": "Chaque rejeu refuse une Rückgabe d essai de plus (article BE-MAT4 Verlustprobe, M01 debiteur de sa piece d essai) : il exige une Rückgabe BE-MAT4 fraiche, donc le rejeu de material-ma-rueckgabe-einreichen sous m01 avant le profil."
   },
   {
    "semoir": "mitarbeiter:mitarbeiter-material-zurueck",
@@ -265,13 +279,14 @@
    "verbraucher": [
     "fuhrpark:fuhrpark-anfrage-beantworten"
    ],
-   "warum": "Nomme par le consommateur, mais sa demande porte le motif « VT2609 · bloc BE … » et le consommateur cherche « VT2609-BE » : la marque ne colle pas, la demande deposee ne sera jamais reconnue (les deux demandes ouvertes que le Fuhrpark voit sans marque viennent vraisemblablement de la).",
+   "warum": "Sa demande (sous m01, profil mitarbeiter, joue avant le fuhrpark) porte le motif du bloc « VT2609 · bloc BE (recette d ecran, … » ; depuis le 24.09 le consommateur reconnait ce motif a cote de « VT2609-BE ». Au tour 5 il voyait deux de ces demandes et les rendait pour des demandes de la campagne.",
    "beweis": [
-    "scripts/v10/schirm/proben/be/fuhrpark-2.mjs:211 (MARKE = « VT2609-BE »)",
-    "scripts/v10/schirm/proben/be/mitarbeiter-4.mjs:376 (MOTIF = « VT2609 · bloc BE (recette d ecran, 07.10.2026) : … »)"
+    "scripts/v10/schirm/proben/be/fuhrpark-2.mjs:233 (BLOC_MOTIF et traegtLotMarke)",
+    "scripts/v10/schirm/proben/be/mitarbeiter-4.mjs:407 (MOTIF = « VT2609 · bloc BE (recette d ecran, 07.10.2026) : … »)"
    ],
-   "statut": "à confirmer",
-   "idempotent": false
+   "statut": "prouvé",
+   "idempotent": false,
+   "achtung": "Chaque rejeu depose une demande de plus au nom de M01 ; le consommateur n en ferme qu une. Les demandes de trop restent ouvertes jusqu au rejeu suivant du consommateur (elles portent le motif du bloc, jamais un objet de la campagne)."
   },
   {
    "semoir": "mitarbeiter:mitarbeiter-urlaub",
@@ -514,6 +529,22 @@
    ]
   },
   {
+   "profil": "einsatzleiter",
+   "nom": "material-stornokasten",
+   "fuer": [
+    "material"
+   ],
+   "warum": "material-kaskade-storno exige un jour « Storniert » sur une Baustelle, pose par l Einsatzleitung ; la campagne n en offre que sur des Schichten d hommes. Le semoir pose, sous le compte einsatzleiter, un Kasten VIDE « BE-MAT1 Stornokasten <jour> » dans la semaine du jour de la page, met son jour a « Storniert » (boite « Grund für diesen Status? » remplie de sa marque), relit apres rechargement, et refuse s il trouve un homme dans la case. Aucune paie, aucune cloche. Relit sans reposer. Le nom est un contrat de deux lots (material-1 STORNO_KASTEN_PRAEFIX, einsatzleiter-2 STORNO_KASTEN), tenu par le banc.",
+   "verbraucher": [
+    "material:material-kaskade-storno"
+   ],
+   "beweis": [
+    "scripts/v10/schirm/proben/be/einsatzleiter-2.mjs:4570 (SAAT « material-stornokasten »)",
+    "scripts/v10/schirm/proben/be/material-1.mjs:153 (STORNO_KASTEN_PRAEFIX)",
+    "scripts/v10/schirm/proben/be/material-1.mjs:2230 (material-kaskade-storno)"
+   ]
+  },
+  {
    "profil": "teamleiter",
    "nom": "ziel-el",
    "fuer": [
@@ -580,14 +611,30 @@
     "material",
     "mitarbeiter"
    ],
-   "warum": "La remise « am Ausgabeort ablegen » NON REPONDUE vers M01, deposee par le semoir SAAT de material-2 sous le compte material (24.09). mitarbeiter-material-uebergabe (profil mitarbeiter, sous m01) et material-ma-uebergabe-bestaetigen (profil material, rejouee sous m01 par UMSPIELER) l attendent ; le lot material, joue APRES le mitarbeiter, la deposait toujours trop tard pour le tour du salarie. Relit sans reposer si la remise du lot existe deja. Pas de retrait : la confirmation par le salarie la consomme.",
+   "warum": "La remise « am Ausgabeort ablegen » NON REPONDUE vers M01 (« VT2609 Verbrauchsmaterial », marque BE-MAT2), deposee par le semoir SAAT de material-2 sous le compte material (24.09). mitarbeiter-material-uebergabe (profil mitarbeiter, sous m01) l attend ; le lot material, joue APRES le mitarbeiter, la deposait toujours trop tard pour le tour du salarie. Relit sans reposer si la remise du lot existe deja. Pas de retrait : la confirmation par le salarie la consomme. 24.09 : material-ma-uebergabe-bestaetigen n est PAS son consommateur (il ne repond qu a une remise de l article d essai de material-4) : c est ma-uebergabe-saat qui la sert.",
    "verbraucher": [
-    "mitarbeiter:mitarbeiter-material-uebergabe",
-    "material:material-ma-uebergabe-bestaetigen"
+    "mitarbeiter:mitarbeiter-material-uebergabe"
    ],
    "beweis": [
-    "scripts/v10/schirm/proben/be/material-2.mjs:2686 (export const SAAT, « material-uebergabe-saat »)",
-    "scripts/v10/kampagne/be-treiben.mjs:426 (UMSPIELER : les quatre ancres du salarie rejouees sous m01)"
+    "scripts/v10/schirm/proben/be/material-2.mjs:2810 (export const SAAT, « material-uebergabe-saat »)",
+    "scripts/v10/schirm/proben/be/material-4.mjs:3353 (ma-uebergabe-saat : la remise de material-ma-uebergabe-bestaetigen)"
+   ]
+  },
+  {
+   "profil": "material",
+   "nom": "ma-uebergabe-saat",
+   "fuer": [
+    "material"
+   ],
+   "warum": "material-ma-uebergabe-bestaetigen (rejouee sous m01 AVANT le profil material) ne repond qu a une remise « am Ausgabeort ablegen » de l article d essai de material-4 ; material-uebergabe-saat (material-2) en pose une de « VT2609 Verbrauchsmaterial », que mitarbeiter-material-uebergabe consomme. Ce semoir pose, sous le compte material, UNE piece de « BE-MAT4 Verlustprobe <jour> » en route vers M01, Notiz « BE-MAT4-UEB <jour> », relue au Journal de Material-QR apres rechargement ; material-annahme-korrigieren reconnait ensuite cette marque sur la remise confirmee. Relit sans reposer si une remise du lot attend deja.",
+   "verbraucher": [
+    "material:material-ma-uebergabe-bestaetigen",
+    "material:material-annahme-korrigieren"
+   ],
+   "beweis": [
+    "scripts/v10/schirm/proben/be/material-4.mjs:3353 (SAAT « ma-uebergabe-saat »)",
+    "scripts/v10/schirm/proben/be/material-4.mjs:2248 (material-ma-uebergabe-bestaetigen)",
+    "scripts/v10/schirm/proben/be/material-3.mjs:2288 (material-annahme-korrigieren, eigeneRemise : marque BE-MAT4-UEB)"
    ]
   },
   {
@@ -721,6 +768,55 @@
    "warum": "Le retrait de TOUTE la famille « BE-EL2 LNB-… » par le × de chaque Kasten (boite remplie de son motif et du mot LÖSCHEN, cascade baustellenLoeschplan par le NOM : elle emporte les LN temoins, Zuordnungen, marquages et reclamations poses par les ancres lnb, objets de la suite deja prouves au registre), puis un rechargement et l absence relue. Joue en fin de tour complet, une fois par pose, quand les onze consommateurs sont PASS (les quatre de la fenetre compris) ; avant be-hub-abbau. Tant qu un consommateur attend, les boxes restent, et le semis du tour suivant retire et repose celles du tour.",
    "beweis": [
     "scripts/v10/schirm/proben/be/einsatzleiter-2.mjs:4458 (« lnb-boxen-abbau » → lnbBoxenAbbauen, l.2982)"
+   ]
+  },
+  {
+   "profil": "material",
+   "nom": "ma-uebergabe-saat-quittung",
+   "wann": "ende",
+   "abbauVon": "material:ma-uebergabe-saat",
+   "warum": "La cloture de la pose, en fin de tour complet quand ses deux consommateurs sont PASS : le Journal ne porte plus aucune remise « BE-MAT4-UEB » en attente de reponse. Elle ne defait rien (une Übergabe acceptee est une decision de l homme, et la piece reste chez M01) ; elle rend BLOCKED tant qu une remise attend, et se rejoue au tour suivant.",
+   "beweis": [
+    "scripts/v10/schirm/proben/be/material-4.mjs:3396 (SAAT « ma-uebergabe-saat-quittung »)"
+   ]
+  },
+  {
+   "profil": "einsatzleiter",
+   "nom": "material-stornokasten-abbau",
+   "wann": "ende",
+   "abbauVon": "einsatzleiter:material-stornokasten",
+   "warum": "Le poseur supprime son Kasten « BE-MAT1 Stornokasten <jour> » par le « × » du Kasten (mot LÖSCHEN, motif marque), en fin de tour complet, une fois par pose, quand material-kaskade-storno est PASS ; la cascade du Kasten emporte la position material que la cascade de storno y a laissee. Absence relue apres rechargement.",
+   "beweis": [
+    "scripts/v10/schirm/proben/be/einsatzleiter-2.mjs:4576 (SAAT « material-stornokasten-abbau »)"
+   ]
+  },
+  {
+   "profil": "fuhrpark",
+   "nom": "fp-pruefwagen-uebergabe",
+   "wann": "umspieler",
+   "fuer": [
+    "fuhrpark"
+   ],
+   "warum": "fuhrpark-panne-melden-ma exige un vehicule attribue au salarie, fuhrpark-qr-selfservice-ma un vehicule « BE- » qui porte un proces-verbal et un permis fahrbereit pour le scanneur ; m15 n a ni l un ni l autre (austritt 2026-10-05). Joue par le conducteur dans la liste de rejeu du profil fuhrpark, juste AVANT le rejeu sous m02 : le Fuhrpark signe l Übernahme de « BE-FP1 A » (vehicule du lot fuhrpark-1) pour son conducteur (fahrerWaehlen : m02) apres avoir pose vehicule et permis s ils manquent ; relue au tableau des proces-verbaux et sur la carte apres rechargement. Refuse une voiture dans la main d un tiers ; relit sans resigner une voiture deja remise. Premier releve de compteur : PRUEFWAGEN_START_KM (decision du pupitre, ce vehicule seul).",
+   "verbraucher": [
+    "fuhrpark:fuhrpark-panne-melden-ma",
+    "fuhrpark:fuhrpark-qr-selfservice-ma"
+   ],
+   "beweis": [
+    "scripts/v10/schirm/proben/be/fuhrpark-2.mjs:1946 (SAAT « fp-pruefwagen-uebergabe »)",
+    "scripts/v10/schirm/proben/be/fuhrpark-2.mjs:856 (PRUEFWAGEN_START_KM)",
+    "scripts/v10/schirm/proben/be/fuhrpark-4.mjs:352 (SPIELER_FUER)",
+    "scripts/v10/kampagne/be-lauf.mjs:340 (UMSPIELER.fuhrpark)"
+   ]
+  },
+  {
+   "profil": "fuhrpark",
+   "nom": "fp-pruefwagen-rueckgabe",
+   "wann": "umspieler",
+   "abbauVon": "fuhrpark:fp-pruefwagen-uebergabe",
+   "warum": "Juste APRES le rejeu sous m02, quel que soit son verdict (umspielerSaatFaellig) : le Fuhrpark signe la Rückgabe de « BE-FP1 A » pour son conducteur, relue au tableau et sur la carte (personne) apres rechargement. Aucun profil du tour suivant ne voit m02 avec un vehicule. Une voiture deja libre : PASS sans rien signer.",
+   "beweis": [
+    "scripts/v10/schirm/proben/be/fuhrpark-2.mjs:1985 (SAAT « fp-pruefwagen-rueckgabe »)"
    ]
   },
   {
