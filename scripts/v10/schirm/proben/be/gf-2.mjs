@@ -222,6 +222,11 @@ import { BE_HUB, arbeitsWoche, eigeneKarten, farbeAufKarte } from "./einsatzleit
 // « SEQUENCE FINALE » de chefin-vorschuss en fin de fichier.
 import { SCHLUSS_PHASE } from "./_verwaltung-gemeinsam.mjs";
 import { stagingWache } from "./_master-gemeinsam.mjs";
+// 24.09.2026 — les deux lectures de l ecran « Notation & Stellungnahme »,
+// ecrites pour la page et MESURABLES hors navigateur (banc
+// src/__tests__/v10.be-gf-note-korrektur.test.jsx) : la carte d un homme dans
+// NOTEN-ÜBERSICHT, et son « ✎ Bearbeiten ».
+import { notenUebersichtLesen, notenBearbeitenKlicken } from "./_noten-karte.mjs";
 
 // ------------------------------------------------------------
 //  Les outils de ce lot — ecrits ici parce qu ils n appartiennent qu a lui.
@@ -249,8 +254,39 @@ const MARKE = "BE-GF2";
  *  entier, « BE-KS1-A » ne se lit pas dans « BE-KS1-GA »). */
 const GF_KETTE = { GA: /BE-KS1-GA(?![\w-])/, GR: /BE-KS1-GR(?![\w-])/ };
 const gfKette = (a, k) => !!a && GF_KETTE[k].test(`${a.schicht || ""} ${a.voll || a.texte || ""}`);
-const gfKetteFehlt = (k, alle, offene) => `aucune Anfrage « eingereicht » de la chaine « BE-KS1-${k} » sur le Leitstand (${alle.length} carte(s), dont ${offene.length} ouverte(s) — du monde ou d une autre chaine, auxquelles ce geste ne touche pas). `
-  + `Semoir : SAAT « kraftstoff-saat » de be/mitarbeiter-2.mjs (SAAT_KETTEN porte « ${k} »), joue par le conducteur en tete de tour sous m01 : une Anfrage « 📦 Material abholen » a 0 km dans le mois de l horloge, Besonderheit « BE2609 mitarbeiter-kraftstoff-anfrage · BE-KS1-${k} »`;
+/** 24.09.2026 — DEUX CAUSES OPPOSEES PORTAIENT LE MEME MOT, ET LA MAUVAISE A
+ *  ETE CRUE. Le motif renvoyait TOUJOURS au semoir (« il manque une
+ *  semence »). Or la carte de la chaine peut etre A L ECRAN, deja tranchee :
+ *  le semoir `SAAT["kraftstoff-saat"]` (be/mitarbeiter-2.mjs, `schon`)
+ *  reconnait sa marque QUEL QUE SOIT le statut de la carte et ne repose que
+ *  ce qui MANQUE — une semence consommee n est donc jamais remplacee. Lire
+ *  « il manque un semoir » la ou la semence existe mene a en fabriquer un
+ *  second, c est-a-dire a doubler une Freigabe : de l argent que le sol ne
+ *  porte pas. Le verdict dit desormais LEQUEL des deux cas il a mesure, en
+ *  citant la carte et sa trace. Aucune garde n est touchee : les deux
+ *  chemins restent BLOCKED, et aucune carte de plus n est visee. */
+const gfKetteFehlt = (k, alle, offene) => {
+  const sienne = alle.filter((a) => gfKette(a, k));
+  const tete = `aucune Anfrage « eingereicht » de la chaine « BE-KS1-${k} » sur le Leitstand (${alle.length} carte(s), dont ${offene.length} ouverte(s) — du monde ou d une autre chaine, auxquelles ce geste ne touche pas). `;
+  if (sienne.length) {
+    // La trace du lot se lit dans la Bearbeitungs-Notiz (`notiz`, cote
+    // Freigabe) ou dans l Ablehnungsgrund (`motif`, cote refus) : les deux
+    // lecteurs de ce fichier ne rendent pas le meme champ.
+    const dire = (a) => {
+      const spur = a.notiz || a.motif || null;
+      return `« ${a.name} · ${a.stempel} » ${a.status || "statut illisible"}`
+        + (spur ? ` · trace lue : « ${spur} »` : " · AUCUNE trace de ce lot (ni Bearbeitungs-Notiz ni Ablehnungsgrund)");
+    };
+    return tete
+      + `LA SEMENCE EST POURTANT A L ECRAN, DEJA TRANCHEE : ${sienne.map(dire).join(" ; ")}. `
+      + "Le semoir SAAT « kraftstoff-saat » NE LA REMPLACE PAS : il relit sa marque quel que soit le statut et ne repose que ce qui manque. "
+      + `Ce n est donc pas une semence qui manque : soit ce lot l a tranchee sans y laisser « ${MARKE} » — « ausTourVorher » ne reconnait plus son propre depot —, soit un autre geste l a prise. `
+      + `REPRISE AU PUPITRE, ET JAMAIS EN ECRIVANT « ${MARKE} » A LA MAIN sur une carte que ce lot n a pas tranchee : « ausTourVorher » rendrait alors PASS sur la decision d un autre, c est-a-dire un vert fabrique. La carte porte « BE-KS1-${k} » : c est un objet de la campagne, pas du monde. Abgelehnt, elle revient « eingereicht » par « ↩ Entscheidung zuruecknehmen » (motif obligatoire) et le lot se rejoue seul ; angenommen, la Freigabe NE SE ROUVRE PAS (seul « ✎ Korrigieren » existe) : la semence est consommee, et en reposer une neuve serait une SECONDE Freigabe — de l argent — qui se demande avant de se faire`;
+  }
+  return tete
+    + `AUCUNE carte de cette chaine, tranchee ou non, n est a l ecran : le semoir SAAT « kraftstoff-saat » de be/mitarbeiter-2.mjs (SAAT_KETTEN porte « ${k} » ; BE-SEMOIRE.json le declare « fuer » gf et nomme ce geste dans ses consommateurs) n a pas tourne dans ce tour, ou son depot a echoue — son verdict se lit dans PROBE/SAAT-BE-mitarbeiter.jsonl. `
+    + `Il pose, sous m01, une Anfrage « 📦 Material abholen » a 0 km dans le mois de l horloge, Besonderheit « BE2609 mitarbeiter-kraftstoff-anfrage · BE-KS1-${k} »`;
+};
 
 /** 24.09.2026, DECISION N°5 — la variante SANS PAIE : l Urlaub de m01 est
  *  pose le SAMEDI 10.10 (samedi du Probekasten, m01 seul), ou il ne decompte
@@ -1453,9 +1489,21 @@ export const GESTE = {
   //  fin de fichier, `GESTE["chefin-note-korrektur"]` est reassigne a une
   //  enveloppe : quand NOTEN-ÜBERSICHT ne porte aucune carte « ✎ », elle ouvre
   //  la porte par la Schuldfrage du lot, fait jouer ce corps sur la carte ainsi
-  //  nee, puis la referme sur tous les chemins. Ce corps n est pas modifie.
+  //  nee, puis la referme sur tous les chemins.
+  //
+  //  24.09.2026 (apres le tour 5) — DEUX RETOUCHES, ET SEULEMENT DEUX.
+  //   · « ✎ Bearbeiten » se clique par `notenBearbeitenKlicken`
+  //     (_noten-karte.mjs) : la carte est designee par son titre DANS
+  //     NOTEN-ÜBERSICHT. `knopfInKarte` prenait la premiere `.st-liste
+  //     .kf-item` du DOCUMENT qui CONTIENT le nom — c est-a-dire l affaire
+  //     « BE-GF2 · Schuldfrage » de STELLUNGNAHMEN, qui nomme M01 et ne porte
+  //     aucun NotenPosten (tour 5, un seul essai : « boutons: [] »).
+  //   · `kern.ziel` : derriere la porte, l enveloppe nomme l homme qu elle
+  //     vient de noter ; le corps ne joue QUE sur sa carte, et ne seme jamais
+  //     un point sur un homme de la campagne qui se trouvait deja note.
   // ------------------------------------------------------------
-  "chefin-note-korrektur": async (page, o, g) => {
+  "chefin-note-korrektur": async (page, o, g, kern = {}) => {
+    const ziel = kern.ziel || null;
     const grund = "BE-Lauf 07.10 — Punkt versehentlich gesetzt, wird zurückgenommen.";
     const nav = await ecran(page, o, "PLANUNG", "Notation & Stellungnahme", 3000);
     if (!nav.ok) return { statut: "BLOCKED", lu: nav, grund: `ecran « Notation & Stellungnahme » inatteignable : ${nav.grund}` };
@@ -1481,51 +1529,22 @@ export const GESTE = {
     //  lot, la reprise est tentee sur TOUS les chemins de sortie, et ce qui
     //  resterait est nomme en toutes lettres dans `rueckstand`.
     // ------------------------------------------------------------
-    const uebersichtLesen = () => page.evaluate(() => {
-      const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-      const secs = [...document.querySelectorAll("section.sec")];
-      const sec = secs.find((s) => /NOTEN-ÜBERSICHT/i.test(n(((s.querySelector(".sec-t") || {}).innerText) || "")));
-      // `StellungnahmeBereich` rend un SQUELETTE tant que le module charge
-      // (l.705, `if (no.laedt) return <NotationSkelett/>`) : conclure « aucune
-      // carte » la-dessus serait accuser l'app d'un ecran pas encore rendu.
-      if (!sec) {
-        return { bereit: false, da: false,
-          skelett: !!document.querySelector(".skel-lade, .skel"),
-          sektionen: [...document.querySelectorAll("section.sec .sec-t")].map((x) => n(x.innerText)).slice(0, 8),
-          grund: "aucune section « NOTEN-ÜBERSICHT » sur l'ecran" };
-      }
-      const k = [...sec.querySelectorAll(".st-liste .kf-item")]
-        .find((x) => x.querySelector(".kf-lt-akt.st-akt button"));
-      const tor = sec.querySelector(".ma-ohne-note");
-      const sel = tor && tor.querySelector("select");
-      const namen = sel ? [...sel.options].filter((o) => o.value) : [];
-      return {
-        bereit: true,
-        da: !!k,
-        name: k ? n((k.querySelector(".kf-item-t") || {}).innerText || "") : null,
-        // 23.09.2026 — LA PREUVE QUE LA PORTE DE RETOUR EXISTE POUR CE PROFIL.
-        // `NotenPosten` ne rend « ✎ Bearbeiten » que sous `darfNoteKorrigieren
-        // (drole)` (chercher `if (!darfNoteKorrigieren(drole)` dans
-        // StellungnahmeBereich.jsx). Le bloc du PREMIER point (`.ma-ohne-note`),
-        // lui, n a AUCUNE garde de role : il s ouvre des que quelqu un n est pas
-        // note. Semer par lui sans voir « ✎ Bearbeiten » ailleurs, c est poser
-        // un point sur la note d un homme reel sans savoir le retirer.
-        korrekturTor: !!sec.querySelector(".noten-posten .linkbtn, .noten-posten-z"),
-        saat: {
-          da: !!tor,
-          anzahl: namen.length,
-          namen: namen.map((o) => n(o.text)).slice(0, 5),
-          knoepfe: tor ? [...tor.querySelectorAll(".kf-lt-akt.st-akt button")].map((b) => n(b.innerText)).slice(0, 5) : [],
-        },
-        grund: k ? null : "aucune carte de Mitarbeiter dans NOTEN-ÜBERSICHT (« Noch keine Bewertungen. »)",
-      };
-    });
+    // La lecture vit dans `_noten-karte.mjs` : elle s execute dans la page,
+    // ne reference rien hors d elle-meme, et le banc la joue contre l ecran
+    // exact du tour 5. `ziel` = l homme que la porte a note, ou null.
+    const uebersichtLesen = () => page.evaluate(notenUebersichtLesen, ziel);
 
-    const ueber = await bis(uebersichtLesen, (x) => x.bereit && (x.da || (x.saat && x.saat.da)), 40, 700);
+    // Derriere la porte (`ziel`), c est la carte de CET homme qu on attend :
+    // la porte du premier point ne conclut rien pour lui.
+    const ueber = await bis(uebersichtLesen, (x) => x.bereit && (x.da || (!ziel && x.saat && x.saat.da)), 40, 700);
     const karte = ueber.lu;
     if (!karte.bereit) {
       return { statut: "BLOCKED", lu: karte,
         grund: `la porte de correction n'a aucun objet : ${karte.grund} (40 s accordees${karte.skelett ? ", le squelette de chargement est encore la" : ""})` };
+    }
+    if (ziel && !karte.da) {
+      return { statut: "BLOCKED", lu: { karte, ziel, rueckstand: "aucun : la fiche n'a rien pose" },
+        grund: `la carte que la porte vient d'ouvrir (${ziel}) ne se lit pas dans NOTEN-ÜBERSICHT avec ses boutons de notation (${ueber.wartete_s} s) : la fiche ne se joue que sur elle, et ne seme rien sur un autre homme` };
     }
     if (!karte.da && !(karte.saat && karte.saat.da && karte.saat.anzahl > 0)) {
       return { statut: "BLOCKED", lu: karte,
@@ -1648,23 +1667,31 @@ export const GESTE = {
         grund: "la carte du Mitarbeiter a disparu entre la reconnaissance et la lecture" };
     }
     if (!avant.offen) {
-      // 24.09.2026 (tour 5) — LE BOUTON EST LU PAR `postenLesen` (querySelector,
-      // sans filtre) UN INSTANT AVANT D ETRE CLIQUABLE (`knopfInKarte` exige
-      // largeur>0 et non desactive) : la carte de l homme vient de naitre dans
-      // `.st-liste`, et sa mise en page n est pas toujours stabilisee au
-      // premier passage. Mesure du tour 5 : `avant.bearbeiten` disait
-      // « ✎ Bearbeiten (1) », le clic immediat rendait « bouton absent ou
-      // desactive » (boutons: []). On retente le clic pendant 5 s au lieu
-      // d un seul essai — la carte ne change pas de nom entre-temps, seul
-      // son rendu se stabilise.
+      // 24.09.2026 (tour 5, 02:30 UTC) — `avant.bearbeiten` disait
+      // « ✎ Bearbeiten (1) » et le clic rendait « bouton absent ou desactive »
+      // (boutons: []). CE QUI A ETE MESURE, ET CE QUI NE L A PAS ETE : la
+      // boucle de dix essais ci-dessous n existait pas encore a cette
+      // heure-la (97952b08, 04:08 UTC), le tour 5 n a donc essaye QU UNE
+      // fois ; les dix essais n ont jamais tourne.
+      // Ce n etait pas une course de rendu, et dix essais n y auraient rien
+      // change : `knopfInKarte` prend la premiere `.st-liste .kf-item` du
+      // DOCUMENT dont le texte CONTIENT le nom — une designation
+      // DETERMINISTE —, et l affaire « BE-GF2 · Schuldfrage »
+      // (STELLUNGNAHMEN, rendue AVANT NOTEN-ÜBERSICHT) nomme l homme dans sa
+      // SchuldZeile sans porter aucun NotenPosten. Tant que la porte est
+      // ouverte, c est donc TOUJOURS elle que le find trouve.
+      // `notenBearbeitenKlicken` designe la carte comme `postenLesen` et
+      // comme la reprise : titre EGAL au nom, DANS NOTEN-ÜBERSICHT. Les dix
+      // essais restent pour une carte qui vient de naitre et dont la mise en
+      // page n est pas encore stabilisee.
       let r = { ok: false, grund: "pas encore essaye" };
       for (let essai = 0; essai < 10 && !r.ok; essai++) {
         if (essai) await warten(500);
-        r = await knopfInKarte(page, { karteSel: ".st-liste .kf-item", marke, wort: "Bearbeiten", btnSel: ".noten-posten .linkbtn" });
+        r = await page.evaluate(notenBearbeitenKlicken, marke);
       }
       if (!r.ok) {
         return { statut: "BLOCKED", lu: { marke, avant, clic: r, rueckstand: saatRueckstand() },
-          grund: `la carte de ${marke} n'offre pas « ✎ Bearbeiten » (NotenPosten) : darfNoteKorrigieren refuse ce profil, ou la carte ne porte aucun evenement de note (${r.grund})` };
+          grund: `la carte de ${marke} dans NOTEN-ÜBERSICHT n'offre pas « ✎ Bearbeiten » cliquable (NotenPosten, rendu sous darfNoteKorrigieren) : ${r.grund}` };
       }
       const auf = await bis(postenLesen, (x) => x.da && x.offen, 10);
       if (!auf.ok) {
@@ -2157,12 +2184,22 @@ export const GESTE = {
     const offene = alle.filter((a) => a.offen);
     if (!offene.length) {
       const verrou = alle.some((a) => a.verrou);
+      // 24.09.2026 — LE MEME PIEGE QUE CHEZ LA SOEUR, ET DU COTE LE PLUS CHER.
+      // Si la semence « BE-KS1-GA » est A L ECRAN, deja tranchee, le motif
+      // generique envoie le pupitre « fabriquer une Anfrage » : ce serait une
+      // SECONDE Freigabe, donc de l argent que le sol ne porte pas. On NOMME
+      // alors la carte au lieu d accuser un semoir qui a fait son travail.
+      // Le verrou garde sa priorite : c est un autre fait, et il se dit d abord.
+      const sienne = alle.filter((a) => gfKette(a, "GA"));
       return {
         statut: "BLOCKED",
-        lu: { karten: alle.length, statuts: alle.map((a) => a.status).slice(0, 20), verrou },
+        lu: { karten: alle.length, statuts: alle.map((a) => a.status).slice(0, 20), verrou,
+          chaine_ga: sienne.map((a) => `${a.name} · ${a.stempel} · ${a.status}`) },
         grund: verrou
           ? "les cartes portent « 🔒 Kein Schreibrecht „Kraftstoff“ » : le domaine kraftstoff a ete retire a ce compte au tableau des Schreibrechte"
-          : "aucune Anfrage au statut « EINGEREICHT » sur l'ecran Kraftstoff au 07.10 — les demandes du monde sont toutes tranchees. La recette ne rouvre PAS un refus pour s'en fabriquer une : une Freigabe fait naitre une transaction, un Tankbeleg « fehlt » et une eventuelle Aufrechnung, c'est-a-dire de l'argent que le sol du monde ne porte pas (REZEPTE §8.10). Precondition a fabriquer par le pupitre : une Anfrage deposee sous un compte Mitarbeiter (rz-ma-kraftstoff-anfrage)",
+          : sienne.length
+            ? gfKetteFehlt("GA", alle, offene)
+            : "aucune Anfrage au statut « EINGEREICHT » sur l'ecran Kraftstoff au 07.10 — les demandes du monde sont toutes tranchees. La recette ne rouvre PAS un refus pour s'en fabriquer une : une Freigabe fait naitre une transaction, un Tankbeleg « fehlt » et une eventuelle Aufrechnung, c'est-a-dire de l'argent que le sol du monde ne porte pas (REZEPTE §8.10). Precondition a fabriquer par le pupitre : une Anfrage deposee sous un compte Mitarbeiter (rz-ma-kraftstoff-anfrage)",
       };
     }
 
@@ -2425,12 +2462,21 @@ export const GESTE = {
         grund: gfKetteFehlt("GR", alle, offene) };
     }
     if (!ziel) {
+      // 24.09.2026 — LA CARTE GR PEUT ETRE LA, DEJA TRANCHEE, ET AUCUNE AUTRE
+      // OUVERTE : ce n est pas « rien a refuser », c est SA chaine qui n est
+      // plus ouverte. Le motif qui la NOMME vaut mieux que celui qui envoie au
+      // pupitre fabriquer une semence deja posee. Le verrou garde sa priorite :
+      // c est un autre fait, et il se dit d abord.
+      const sienne = alle.filter((a) => gfKette(a, "GR"));
       return { statut: "BLOCKED",
         lu: { karten: alle.length, statuts: alle.map((a) => a.status).slice(0, 20),
-          verrou: alle.some((a) => a.verrou), abgelehnte_mit_rueckweg: alle.filter((a) => a.abgelehnt && a.rueckweg).length },
+          verrou: alle.some((a) => a.verrou), abgelehnte_mit_rueckweg: alle.filter((a) => a.abgelehnt && a.rueckweg).length,
+          chaine_gr: sienne.map((a) => `${a.name} · ${a.stempel} · ${a.status}`) },
         grund: alle.some((a) => a.verrou)
           ? "les cartes portent « 🔒 Kein Schreibrecht „Kraftstoff“ » : le domaine kraftstoff a ete retire a ce compte au tableau des Schreibrechte"
-          : "aucune Anfrage « eingereicht » sur l'ecran Kraftstoff au 07.10 : le geste n'a rien a refuser. Le lot NE ROUVRE PAS un refus du monde pour s'en fabriquer un — rouvrir efface un refus prononce sur un homme reel, avec son motif, et aucun chemin de FAIL ne garantit qu'il sera repose (ordre du 13.09). Precondition a fabriquer par le pupitre : une Anfrage deposee sous un compte Mitarbeiter (rz-ma-kraftstoff-anfrage)" };
+          : sienne.length
+            ? gfKetteFehlt("GR", alle, alle.filter((a) => a.offen))
+            : "aucune Anfrage « eingereicht » sur l'ecran Kraftstoff au 07.10 : le geste n'a rien a refuser. Le lot NE ROUVRE PAS un refus du monde pour s'en fabriquer un — rouvrir efface un refus prononce sur un homme reel, avec son motif, et aucun chemin de FAIL ne garantit qu'il sera repose (ordre du 13.09). Precondition a fabriquer par le pupitre : une Anfrage deposee sous un compte Mitarbeiter (rz-ma-kraftstoff-anfrage)" };
     }
 
     const marke = [ziel.name, ziel.stempel, "BE-KS1-GR"].filter(Boolean);
@@ -3370,9 +3416,10 @@ export const GESTE = {
 //  fait deja a chaque tour. Restent au Verlauf deux lignes
 //  « schuldfrage_entschieden » et une « bewertung_geloescht ».
 //
-//  Le geste d avant est garde tel quel (`noteKorrekturKern`) : quand le monde
-//  porte deja une carte « ✎ » et que l affaire du lot est ouverte, la porte
-//  ne s ouvre pas et il joue seul, comme avant.
+//  Le geste d avant est garde (`noteKorrekturKern`) : quand le monde porte
+//  deja une carte « ✎ » et que l affaire du lot est ouverte, la porte ne
+//  s ouvre pas et il joue seul, comme avant. Derriere la porte, il recoit
+//  `{ ziel: tuer.name }` et ne joue que sur la carte de cet homme.
 // ============================================================
 const SCHULD_BETREFF = `${MARKE} · Schuldfrage`;
 const TUER_SPUR = "chefin-note-korrektur · Tür";
@@ -3530,7 +3577,7 @@ GESTE["chefin-note-korrektur"] = async (page, o, g) => {
   // ③ La fiche, seulement derriere une porte ouverte et relue.
   let r = null;
   if (tuer.ok) {
-    try { r = (await noteKorrekturKern(page, o, g)) || {}; }
+    try { r = (await noteKorrekturKern(page, o, g, { ziel: tuer.name })) || {}; }
     catch (e) { r = { statut: "FAIL", lu: null, grund: `exception pendant la fiche : ${String((e && e.message) || e).slice(0, 200)}` }; }
   }
 

@@ -622,6 +622,10 @@ async function frageLesen(page, sekunden = 8) {
       titel: n((m.querySelector(".modal-h b") || {}).innerText),
       text: n((m.querySelector(".frage-t") || {}).innerText),
       details: n((m.querySelector(".frage-det") || {}).innerText).slice(0, 400),
+      // `gefahr:true` se voit a l ICONE de la boite : Bestaetigen.jsx:74-75
+      // rend « 🗑 » quand la question est dangereuse, « ? » sinon. C est un
+      // caractere, pas un libelle : aucune des six langues ne le traduit.
+      gefahr: n((m.querySelector(".antrag-ic") || {}).textContent) === "🗑",
       wort: wortFeld ? n(wortFeld.placeholder) : null,
       grundFeld: !!grundFeld,
       grund_art: grundFeld ? grundFeld.tagName.toLowerCase() : null,
@@ -740,6 +744,49 @@ async function nichtPlanbarLesen(page, o) {
   return r.ok ? { ok: true, ...r.lu } : { ok: false, grund: "la section 🚫 « WER IST NICHT PLANBAR » ne se rend pas en 45 s" };
 }
 
+/** LE JOURNAL FILTRE DE LA VERWALTUNG, sur Stammdaten (meme ecran, meme
+ *  composant que le geste « verwaltung-eigener-verlauf » : la condition est
+ *  view==="stamm" && !allow.includes("verlauf") && EIGENE_VERLAUF_DOMAENEN[drole],
+ *  src/legacy/App.jsx:3513-3514). De chaque entree on ne garde que DEUX
+ *  choses : son empreinte (pour reconnaitre celles que NOTRE geste vient
+ *  d ecrire) et son couple « avant → apres » (.vlf-wandel,
+ *  VerlaufView.jsx:561).
+ *
+ *  AUCUN LIBELLE N EST LU ICI, ET C EST VOULU : `aktionLabel` passe par
+ *  tt() (k1676 : tout code d action porte ses cinq langues), donc
+ *  « Dokumentregel geandert » n est pas le meme mot sur un poste laisse en
+ *  francais. Le MIROIR de deux couples, lui, ne depend d aucune langue. */
+async function eigenerVerlaufLesen(page, o) {
+  const nav = await zumStamm(page, o);
+  if (!nav.ok) return { ok: false, grund: nav.grund };
+  // VerlaufView est chargee paresseusement : elle passe par son squelette.
+  const da = await bis(page, () => ({
+    liste: !!document.querySelector(".vlf-liste"),
+    zaehler: !!document.querySelector(".vlf-zahl"),
+    skelett: !!document.querySelector(".vlf-skel"),
+  }), null, (x) => !x.skelett && x.liste, 45);
+  if (!da.ok) {
+    return { ok: false, lu: da.lu,
+      grund: "le journal filtre de Stammdaten ne rend pas sa liste (.vlf-liste) en 45 s"
+        + ` · lu : ${JSON.stringify(da.lu)}` };
+  }
+  const eintraege = await page.evaluate(() => {
+    const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+    return [...document.querySelectorAll(".vlf-liste .vlf-e")].map((e) => ({
+      abdruck: n(e.innerText).slice(0, 240),
+      wandel: n((e.querySelector(".vlf-wandel") || {}).textContent),
+    }));
+  });
+  return { ok: true, anzahl: eintraege.length, eintraege };
+}
+
+/** « X → Y » d une ligne de Verlauf, coupe en deux. `null` quand la ligne
+ *  ne porte pas de changement, ou quand les deux cotes sont egaux. */
+const wandelPaar = (w) => {
+  const t = String(w || "").split(/\s*(?:→|->)\s*/).map((x) => nn(x));
+  return t.length === 2 && t[0] && t[1] && t[0] !== t[1] ? { von: t[0], nach: t[1] } : null;
+};
+
 /** UN SENS DE LA BASCULE : le radio `i`, la question LUE (son texte doit etre
  *  celui du regime vise, compare sans la casse — voir l en-tete), OUI, puis le
  *  radio coche relu. Rend { ok, frage, antwort, grund }. */
@@ -764,26 +811,103 @@ async function sperrregelSetzen(page, o, avant, i) {
     return { ok: false, frage: box.gelesen,
       grund: `la boite ouverte ne porte pas le regime « ${avant.labels[i]} » mais « ${box.gelesen.text} » : on n y repond pas OUI (NON donne)` };
   }
+  // ============================================================
+  //  LA FICHE DEMANDE `gefahr:true` AU PASSAGE AU STRICT, ET RIEN D AUTRE.
+  //  App.jsx:12725 ecrit `gefahr:r==="auch_fehlend"` ; Bestaetigen.jsx:74-75
+  //  le rend par l icone « 🗑 » (sinon « ? »). On juge donc sur un
+  //  CARACTERE, qu aucune des six langues ne traduit, jamais sur le texte.
+  //  DOKUMENT_REGELN = ["nur_abgelaufen","auch_fehlend"] : l index 1 est le
+  //  strict. Une boite qui se trompe de couleur ne se confirme PAS : on
+  //  annule, et rien n est ecrit.
+  // ============================================================
+  const sollGefahr = i === 1;
+  if (box.gelesen.gefahr !== sollGefahr) {
+    await frageAbbrechen(page);
+    return { ok: false, frage: box.gelesen,
+      grund: `la question du regime « ${avant.labels[i]} » ${sollGefahr ? "NE porte PAS" : "porte"} la marque du danger`
+        + ` (icone « ${sollGefahr ? "🗑" : "?"} » attendue, « ${box.gelesen.gefahr ? "🗑" : "?"} » lue) : `
+        + (sollGefahr
+          ? "le passage au regime strict ferme la planification de tout dossier incomplet et doit le dire"
+          : "le retour au regime standard n ouvre aucun risque et ne doit pas se peindre en rouge")
+        + ". NON donne, rien n est ecrit" };
+  }
+  if (!box.gelesen.details) {
+    await frageAbbrechen(page);
+    return { ok: false, frage: box.gelesen,
+      grund: `la question du regime « ${avant.labels[i]} » n a AUCUN detail (.frage-det vide) : la fiche exige que chaque regime dise ce qu il bloque. NON donne, rien n est ecrit` };
+  }
   const ja = await frageBeantworten(page, { anker: "verwaltung-sperrregel", was: `SEQUENCE FINALE · Regel ${avant.labels[i]}` });
   if (!ja.ok) return { ok: false, frage: box.gelesen, grund: `la question n a pas pu etre confirmee : ${ja.grund}` };
   const gesetzt = await bis(page, () => {
     const radios = [...document.querySelectorAll('input[type=radio][name="dokregel"]')];
     return { gewaehlt: radios.findIndex((r) => r.checked) };
   }, null, (x) => x.gewaehlt === i, 90);
-  const antwort = await antwortAbwarten(page, marke, { sekunden: 6, nachlauf: 0 });
+  // LE TOAST EST LA SEULE PAROLE DE L ECRAN SUR LES CLOCHES (fiche, temps 4) :
+  // App.jsx:12733 ne le sonne QUE quand des hommes deviennent bloques, et la
+  // porte envoie UNE cloche par homme avant de rendre la main. Du cote strict
+  // on lui laisse donc le temps de la file ; de l autre, un coup d oeil suffit
+  // (il n y a rien a annoncer). `bisToast` rend des le premier toast venu :
+  // l attente longue ne coute rien quand la porte parle tout de suite.
+  const antwort = await antwortAbwarten(page, marke,
+    sollGefahr ? { sekunden: 90, nachlauf: 20 } : { sekunden: 6, nachlauf: 0 });
   if (!gesetzt.ok) return { ok: false, frage: box.gelesen, antwort: antwort.toasts,
     grund: antwort.refus ? `la porte refuse : « ${antwort.refus} »` : `le radio « ${avant.labels[i]} » n est pas relu coche 90 s apres le OUI` };
-  return { ok: true, frage: box.gelesen, antwort: antwort.toasts };
+  return { ok: true, frage: box.gelesen, antwort: antwort.toasts, antwort_lage: antwort };
 }
 
-/** L ALLER-RETOUR ENTIER, et sa preuve : le regime relu a chaque sens, et le
- *  radar « nicht planbar » revenu a la liste d avant. */
+/** L ALLER-RETOUR ENTIER, ET LES CINQ TEMPS DE LA FICHE, CHACUN RELU.
+ *
+ *   ① LE REGIME : le radio relu coche apres chaque OUI (sperrregelSetzen).
+ *   ② LA QUESTION : son texte, son DETAIL, et sa DANGEROSITE — strict rouge,
+ *     standard non (juge sur l icone, dans sperrregelSetzen).
+ *   ③ L EFFET : le radar « WER IST NICHT PLANBAR ». Le regime strict doit en
+ *     porter STRICTEMENT PLUS, et les memes noms plus d autres. SANS CELA ON
+ *     NE REND PAS DE VERT : « le radar est le meme avant et apres » serait
+ *     vrai d un radio clique deux fois sur un monde ou personne ne distingue
+ *     les deux regimes — le faux vert du « critere vrai AVANT le geste »
+ *     nomme en tete de ce fichier.
+ *   ④ LES CLOCHES : la Verwaltung ne peut pas ouvrir la boite d un
+ *     Mitarbeiter. Le seul temoin que SON ecran en donne est le toast
+ *     « N Mitarbeiter neu gesperrt » (src/legacy/App.jsx:12733), que la porte
+ *     sonne avec `res.neuGesperrt.length` — c est-a-dire le nombre exact de
+ *     cloches parties. On exige donc que ce NOMBRE soit celui des noms que le
+ *     radar vient de gagner. Que la boite se VIDE au retour est prouve au
+ *     banc (src/modules/verwaltung/__tests__/agenten-be-sperrregel-die-glocke-
+ *     nicht-planbar-kannte-keinen-rueckweg.test.js), pas ici.
+ *   ⑤ LA TRACE : le journal filtre de Stammdaten gagne DEUX entrees, et
+ *     leurs « avant → apres » sont miroir l un de l autre. Aucun libelle
+ *     n est compare (voir `eigenerVerlaufLesen`).
+ *
+ *  ET LE MONDE EST RENDU : le regime d origine, et le radar mot pour mot. */
 async function sperrregelHinUndZurueck(page, o, avant) {
   const start = avant.gewaehlt;
   const ziel = start === 0 ? 1 : 0;
+  const STRENG = 1;                    // DOKUMENT_REGELN[1] = "auch_fehlend"
+  // ============================================================
+  //  LA RECETTE POSE SON PROPRE SUJET AVANT DE BASCULER.
+  //
+  //  Le regime strict ne se distingue du standard que par un homme a qui il
+  //  MANQUE un Nachweis exige et jamais depose. Sans un tel homme, les deux
+  //  regimes rendent le MEME radar : la bascule n aurait aucun effet
+  //  relisible, et un vert ne prouverait rien. On ne va pas le chercher parmi
+  //  les quinze hommes du monde VT2609 — c est la fiche d essai du lot
+  //  (« BE-Probe Verwaltung », creee sans aucune piece au dossier) qui sert
+  //  de sujet, et `probeMitarbeiterSicherstellen` est IDEMPOTENT : si elle est
+  //  deja la, rien n est ecrit.
+  // ============================================================
+  const probe = await probeMitarbeiterSicherstellen(page, o);
+  if (!probe.ok) {
+    return { statut: "BLOCKED", lu: { ...avant, probe },
+      grund: `RIEN N A ETE BASCULE : la fiche d essai qui distingue les deux regimes (un homme sans aucun Nachweis) n a pu etre ni retrouvee ni posee : ${probe.grund}. Sans elle, l aller-retour rendrait le meme radar sous les deux regimes et ne prouverait pas la fiche` };
+  }
+  // Une fiche qui vient de naitre doit avoir fini d etre ecrite avant qu on
+  // lise le journal : sa propre ligne appartient a l ETAT DE DEPART, pas aux
+  // deux lignes que la bascule va y ajouter.
+  if (probe.neu) await schreibungenAbwarten(page, 240);
+  const journalVorher = await eigenerVerlaufLesen(page, o);
   const radarVorher = await nichtPlanbarLesen(page, o);
   const hin = await sperrregelSetzen(page, o, avant, ziel);
-  if (!hin.ok) return { statut: "FAIL", lu: { ...avant, radar_vorher: radarVorher, hin },
+  if (!hin.ok) return { statut: "FAIL", lu: { ...avant, verlauf_vorher: journalVorher.anzahl, radar_vorher: radarVorher, hin },
     grund: `SEQUENCE FINALE, ALLER vers « ${avant.labels[ziel]} » : ${hin.grund}` };
   await schreibungenAbwarten(page, 240);
   const radarHin = await nichtPlanbarLesen(page, o);
@@ -792,14 +916,85 @@ async function sperrregelHinUndZurueck(page, o, avant) {
     grund: `SEQUENCE FINALE, RETOUR vers « ${avant.labels[start]} » : ${zurueck.grund}` };
   await schreibungenAbwarten(page, 240);
   const radarZurueck = await nichtPlanbarLesen(page, o);
-  const lu = { regimes: avant.labels, regime_vorher: avant.labels[start], regime_hin: avant.labels[ziel],
+  const journalNachher = await eigenerVerlaufLesen(page, o);
+
+  // Le sens STRICT est celui qui bloque : c est lui qui sonne et qui allonge
+  // le radar, quel que soit le regime dans lequel la maison a ete trouvee.
+  const strengSeite = ziel === STRENG ? hin : zurueck;
+  const lockerSeite = ziel === STRENG ? zurueck : hin;
+  const strengRadar = ziel === STRENG ? radarHin : radarVorher;
+  const lockerRadar = ziel === STRENG ? radarVorher : radarHin;
+  const radarOk = radarVorher.ok && radarHin.ok && radarZurueck.ok;
+  const neueGesperrte = radarOk
+    ? (strengRadar.namen || []).filter((x) => !(lockerRadar.namen || []).includes(x)) : [];
+  const befreite = radarOk
+    ? (lockerRadar.namen || []).filter((x) => !(strengRadar.namen || []).includes(x)) : [];
+  const toastTreffer = (strengSeite.antwort || [])
+    .map((t) => /^\s*(\d+)\b/.exec(String((t && t.text) || ""))).find(Boolean) || null;
+  const toastZahl = toastTreffer ? Number(toastTreffer[1]) : null;
+
+  const journalOk = journalVorher.ok && journalNachher.ok;
+  const alteAbdruecke = new Set((journalVorher.eintraege || []).map((e) => e.abdruck));
+  const journalNeu = journalOk
+    ? (journalNachher.eintraege || []).filter((e) => !alteAbdruecke.has(e.abdruck)) : [];
+  const paare = journalNeu.map((e) => wandelPaar(e.wandel)).filter(Boolean);
+  const spiegel = paare.find((a) => paare.some((b) => b !== a && b.von === a.nach && b.nach === a.von)) || null;
+
+  const lu = {
+    regimes: avant.labels, regime_vorher: avant.labels[start], regime_hin: avant.labels[ziel],
+    regime_streng: avant.labels[STRENG], probe,
     hin: { frage: hin.frage, antwort: hin.antwort }, zurueck: { frage: zurueck.frage, antwort: zurueck.antwort },
+    gefahr: { streng: !!(strengSeite.frage && strengSeite.frage.gefahr),
+      locker: !!(lockerSeite.frage && lockerSeite.frage.gefahr) },
+    details: { streng: strengSeite.frage && strengSeite.frage.details,
+      locker: lockerSeite.frage && lockerSeite.frage.details },
     radar: { vorher: radarVorher, hin: radarHin, zurueck: radarZurueck },
-    rest: "les cloches « nicht_planbar » du sens strict (id deterministe nicht-planbar:auch_fehlend:<maId>), l ecriture d app:stammdaten et les deux lignes dokumentregel_geaendert : effacees par la restauration de la sauvegarde de la sequence finale" };
-  const gleicheNamen = radarVorher.ok && radarZurueck.ok
-    && JSON.stringify(radarVorher.namen) === JSON.stringify(radarZurueck.namen);
-  if (!gleicheNamen) return { statut: "FAIL", lu,
-    grund: `SEQUENCE FINALE : le regime est revenu, mais le radar « WER IST NICHT PLANBAR » ne relit pas la liste d avant la bascule (${radarVorher.ok ? radarVorher.namen.length : "?"} nom(s) avant, ${radarZurueck.ok ? radarZurueck.namen.length : "?"} apres)` };
+    neu_gesperrt: { namen: neueGesperrte, toast: toastZahl },
+    verlauf: { vorher: journalVorher.anzahl != null ? journalVorher.anzahl : null,
+      nachher: journalNachher.anzahl != null ? journalNachher.anzahl : null,
+      neue: journalNeu.map((e) => e.wandel).slice(0, 8), spiegel },
+    rest: "ce que ce geste laisse derriere lui : les DEUX lignes « dokumentregel_geaendert » du Verlauf (une trace ne se retire jamais) et, du sens strict, une cloche « nicht_planbar » par homme nouvellement bloque. Depuis la sortie §11.1 de dokumentRegelSetzen, le sens qui LIBERE reprend lui-meme les cloches devenues fausses ; la boite du Mitarbeiter n etant pas lisible sous le compte verwaltung (EIGENE_VERLAUF_DOMAENEN.verwaltung = verwaltung, antraege, dateien — le domaine notifications n y est pas), c est le banc agenten-be-sperrregel-die-glocke-nicht-planbar-kannte-keinen-rueckweg qui le prouve. Le reste part avec la restauration de la sauvegarde de la sequence finale (state:notifv2 et state:eventlog sont dans STATE_KEYS, app:stammdaten dans la photo).",
+  };
+
+  if (!radarOk) {
+    return { statut: "BLOCKED", lu,
+      grund: "le radar « WER IST NICHT PLANBAR » ne s est pas laisse lire aux trois temps "
+        + `(avant : ${radarVorher.ok ? "lu" : radarVorher.grund} · apres l aller : ${radarHin.ok ? "lu" : radarHin.grund} · apres le retour : ${radarZurueck.ok ? "lu" : radarZurueck.grund}). `
+        + "L EFFET du regime est la moitie de la fiche (« le radar de la Verwaltung s allonge immediatement ») : il ne se commente pas a cote d un vert. Le regime, lui, est relu par l appelant" };
+  }
+  if (!neueGesperrte.length && !befreite.length) {
+    return { statut: "BLOCKED", lu,
+      grund: `LA BASCULE N A RIEN CHANGE DE MESURABLE : sous les deux regimes le radar porte exactement les memes noms (${JSON.stringify(strengRadar.namen)}). `
+        + "Le regime strict n ajoute un homme que s il lui manque un Nachweis EXIGE et jamais depose (src/modules/verwaltung/logic.js, la branche « if (dokumentRegel(einstellungen) === \"auch_fehlend\") ») ; dans ce monde, personne n est dans ce cas. "
+        + "Un vert rendu ici ne prouverait qu un radio clique deux fois, pas la fonction de la fiche (« chaque Mitarbeiter nouvellement bloque recoit sa cloche »). "
+        + "PRECONDITION NOMMEE : une fiche d essai sans aucune piece — celle que pose le geste « verwaltung-stamm-nouveau-mitarbeiter » du meme lot (« BE-Probe Verwaltung ») — doit exister AVANT ce geste" };
+  }
+  if (befreite.length) {
+    return { statut: "FAIL", lu,
+      grund: `le regime STRICT libere des hommes que le regime standard bloquait (${JSON.stringify(befreite)}) : « auch_fehlend » ne fait qu AJOUTER des motifs a ceux de « nur_abgelaufen » (logic.js, maPlanbar : la branche du regime strict ne fait que pousser dans « gruende »). Le radar se contredit d un regime a l autre` };
+  }
+  if (toastZahl === null) {
+    return { statut: "FAIL", lu,
+      grund: `le regime strict a ferme ${neueGesperrte.length} homme(s) de plus (${JSON.stringify(neueGesperrte)}) et l ecran n en a rien dit : aucun toast portant un nombre apres le OUI (releve : ${JSON.stringify((strengSeite.antwort || []).map((t) => t && t.text).slice(0, 5))}`
+        + `${strengSeite.antwort_lage && strengSeite.antwort_lage.wache_fehlt ? " · la guette des toasts n etait pas armee dans la page : defaut d INSTRUMENT, pas de l app" : ""}). `
+        + "La fiche promet « N Mitarbeiter neu gesperrt » (src/legacy/App.jsx:12733) et c est le SEUL temoin que l ecran de la Verwaltung donne des cloches parties aux hommes" };
+  }
+  if (toastZahl !== neueGesperrte.length) {
+    return { statut: "FAIL", lu,
+      grund: `l ecran annonce ${toastZahl} nouveau(x) bloque(s) — donc ${toastZahl} cloche(s) partie(s) — et le radar en gagne ${neueGesperrte.length} (${JSON.stringify(neueGesperrte)}) : le compte des cloches et l effet relu ne disent pas la meme chose` };
+  }
+  if (!journalOk) {
+    return { statut: "BLOCKED", lu,
+      grund: `le journal filtre de Stammdaten ne s est pas laisse lire aux deux temps (avant : ${journalVorher.ok ? "lu" : journalVorher.grund} · apres : ${journalNachher.ok ? "lu" : journalNachher.grund}). La TRACE est le cinquieme temps de la fiche : elle ne se suppose pas` };
+  }
+  if (!spiegel) {
+    return { statut: "FAIL", lu,
+      grund: `le journal filtre de Stammdaten ne porte pas les DEUX lignes du geste : ${journalNeu.length} entree(s) neuve(s) depuis le debut, et parmi elles aucune paire miroir « X → Y » / « Y → X » (couples lus : ${JSON.stringify(journalNeu.map((e) => e.wandel).slice(0, 6))}). La fiche exige une trace « dokumentregel_geaendert » a CHAQUE sens, avant et apres en toutes lettres` };
+  }
+  if (JSON.stringify(radarVorher.namen) !== JSON.stringify(radarZurueck.namen)) {
+    return { statut: "FAIL", lu,
+      grund: `SEQUENCE FINALE : le regime est revenu, mais le radar « WER IST NICHT PLANBAR » ne relit pas la liste d avant la bascule (${JSON.stringify(radarVorher.namen)} avant, ${JSON.stringify(radarZurueck.namen)} apres)` };
+  }
   return { statut: "PASS", lu };
 }
 
@@ -1699,23 +1894,33 @@ export const GESTE = {
   //      Zuweisungen et la liberation de paie se fermait — pour toute
   //      l entreprise, jusqu a ce qu une main le remette.
   //
-  //   ② LES CLOCHES. `dokumentRegelSetzen` (verwaltung/repository.js) envoie
-  //      une notification « nicht_planbar », prioritaite « wichtig », a CHAQUE
-  //      Mitarbeiter qui devient bloque. Le retour vers le regime standard ne
-  //      calcule `neuGesperrt` que dans l autre sens : la liste est vide,
-  //      aucune cloche n est retiree, et la porte n a aucun chemin qui les
-  //      reprenne. Un aller-retour laissait donc un avis permanent dans les
-  //      boites de reception des quinze hommes du monde VT2609 — des objets
-  //      que la recette n a pas fabriques.
+  //   ② LES CLOCHES — ET C ETAIT UN DEFAUT D APP, PAS UNE FATALITE DE
+  //      RECETTE. `dokumentRegelSetzen` (verwaltung/repository.js) envoie une
+  //      notification « nicht_planbar », prioritaite « wichtig », a CHAQUE
+  //      Mitarbeiter qui devient bloque. Jusqu au 24.09 le retour vers le
+  //      regime standard ne calculait `neuGesperrt` que dans l autre sens :
+  //      la liste revenait vide, aucune cloche n etait retiree, et AUCUN
+  //      chemin du depot ne venait derriere. Un aller-retour laissait donc un
+  //      avis PERMANENT — affirmant « Nicht planbar » a un homme redevenu
+  //      planifiable — dans les boites des hommes du monde VT2609, des objets
+  //      que la recette n a pas fabriques. La porte a desormais sa SORTIE
+  //      (§11.1 : elle reprend les cloches que le nouveau regime rend
+  //      fausses ; banc src/modules/verwaltung/__tests__/agenten-be-sperrregel-
+  //      die-glocke-nicht-planbar-kannte-keinen-rueckweg.test.js). Le sens qui
+  //      LIBERE rend les boites telles qu il les a trouvees.
   //
   //   ③ LE JOURNAL. Chaque sens ecrit sa ligne `dokumentregel_geaendert` au
   //      Verlauf de la maison. Une trace ne se retire pas.
   //
-  //  On ne peut donc pas prouver que la remise en place aboutit — elle
-  //  n aboutit meme pas pour ② et ③. Le geste reste dans la table, LIT ce que
-  //  l ecran offre (les deux regimes, celui en vigueur, le droit qui rend la
-  //  section) et rend BLOCKED en nommant ce qui manque : une maison d essai,
-  //  ou une decision du pupitre.
+  //  RESTENT ① — un lauf coupe entre l aller et le retour laisse la maison en
+  //  regime strict — et ③, qu aucune main ne defait. Le geste ne bascule donc
+  //  de lui-meme QUE dans la SEQUENCE FINALE (JOSAN_V10_SCHLUSSSEQUENZ=spielen :
+  //  entre la photo A et sa restauration, et be-schluss.mjs refuse de tourner
+  //  si un autre jeu d ecran vit sur la machine — aucun autre lot ne mesure
+  //  pendant la fenetre). Hors d elle, il LIT ce que l ecran offre (les deux
+  //  regimes, celui en vigueur, le droit qui rend la section), ouvre la
+  //  question, la lit, dit NON, desarme, et rend BLOCKED en nommant ce qui
+  //  manque.
   // ------------------------------------------------------------
   "verwaltung-sperrregel": async (page, o) => {
     const nav = await zumStamm(page, o);
@@ -1971,13 +2176,13 @@ export const GESTE = {
       + `(« ${box.gelesen.titel} » · « ${box.gelesen.text} » · bouton « ${box.gelesen.knopf} » · pictogramme « ${ic} »), et la recette y a repondu NON (${zu.wie}) : `
       + "grep « const dokRegelWechseln » dans src/legacy/App.jsx — « if(!await frage(…))return; » sort alors AVANT dokumentRegelSetzen ; le regime coche est relu inchange et aucun toast n est venu. "
       + "LA BASCULE ELLE-MEME NE SE JOUE PAS, et ce n est pas un manque de droit : (a) le reglage est UNIQUE pour toute la maison, il n existe aucun objet d essai a basculer ; "
-      + "(b) dokumentRegelSetzen (grep « export async function dokumentRegelSetzen » dans src/modules/verwaltung/repository.js) envoie une cloche « nicht_planbar » a CHAQUE Mitarbeiter que le regime strict bloque en plus, et le retour ne calcule neuGesperrt que dans l autre sens : la liste revient vide, aucune cloche n est retiree, aucun chemin de la porte ne les reprend ; "
+      + "(b) dokumentRegelSetzen (grep « export async function dokumentRegelSetzen » dans src/modules/verwaltung/repository.js) envoie une cloche « nicht_planbar » a CHAQUE Mitarbeiter que le regime strict bloque en plus — le sens qui LIBERE les reprend depuis le 24.09 (sortie §11.1), mais le sens STRICT, lui, pose bel et bien un avis « wichtig » dans la boite d hommes que la recette n a pas fabriques ; "
       + "(c) huit profils mesurent EN MEME TEMPS sur ce staging — un regime strict en vigueur une a trois minutes (le temps que l ecriture retombe) fausserait la planification et la liberation de paie de tous les autres lots ; "
       + "(d) chaque sens laisse sa ligne « dokumentregel_geaendert » au Verlauf de la maison. "
       + `L ecran EST la et le droit EST accorde (regimes lus : ${JSON.stringify(avant.labels)}, en vigueur : « ${avant.labels[avant.gewaehlt]} »). `
       + "PRECONDITION NOMMEE : la SEQUENCE FINALE (24.09 : JOSAN_V10_SCHLUSSSEQUENZ=spielen, apres la sauvegarde relue et avant sa restauration — ce geste y joue alors l aller-retour entier, relu, et la restauration efface cloches et lignes), ou une maison d essai (un locataire dedie) ou un creneau ou aucun autre lot ne mesure ; hors sequence, le geste se joue a la main, "
       + "par un profil de DOKUMENTREGEL_ROLLEN (master, chefin, teamleiter, verwaltung), qui bascule, relit le radar « WER IST NICHT PLANBAR », rebascule, "
-      + "et reprend a la main les cloches « nicht_planbar » posees entre-temps. Aucun autre lot du balayage ne peut semer cette precondition : elle n est pas un objet, c est l etat de la maison." };
+      + "et laisse la porte reprendre elle-meme, au retour, les cloches « nicht_planbar » posees entre-temps. Aucun autre lot du balayage ne peut semer cette precondition : elle n est pas un objet, c est l etat de la maison." };
     };
 
     // ============================================================

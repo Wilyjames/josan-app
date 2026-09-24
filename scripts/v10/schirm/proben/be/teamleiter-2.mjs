@@ -931,6 +931,123 @@ const berichtKnopf = (page, titel, sektionZeichen, zeichen) => page.evaluate(({ 
   return { ok: true, text: n(b.innerText) };
 }, { t: titel, s: sektionZeichen, z: zeichen });
 
+// ---- La cloche (NotificationBell › NotificationCenter) --------------------
+
+// ============================================================
+//  24.09.2026 — LE PANNEAU DE LA CLOCHE NE SE LIT PAS SANS LE DEPLIER.
+//
+//  MESURE (BEWEIS-BE-teamleiter.jsonl). Le 17.09 a 11 h 10, DANS LE MEME
+//  LANCEMENT, deux lectures de la MEME cloche : `glockeLesen` (teamleiter-1,
+//  qui deplie) rend `badge 90, 90 entrees` dont trois « Aufgabe eskaliert —
+//  keine Rückmeldung … hat seit über 24 Stunden nicht reagiert » (l.2), et
+//  cette ancre-ci rend `kritische_meldungen: []` (l.18). Deux millisecondes
+//  d ecart, le meme ecran, deux verdicts contraires : ce n est pas l ecran
+//  qui se taisait. Les tours suivants le repetent (l.46, l.65, l.74, l.80).
+//
+//  POURQUOI. NotificationCenter.jsx groupe « Zu erledigen » des SIX lignes
+//  (`GRUPPE_AB = 6`, l.30 ; `gruppiert = … zuErledigen.length >= GRUPPE_AB`,
+//  l.331) et `Gruppe` naît FERMEE (`useState(false)`, l.286 ; `{offen &&
+//  g.meldungen.map(…)}`, l.298) : aucun `.nc-item` des lignes groupees n est
+//  alors dans le DOM. Seules les `infos` restent rendues une a une — et une
+//  info n est jamais `p-kritisch`. Une escalade, elle, est `kritisch` et reste
+//  « zu erledigen » jusqu a un accuse explicite (logic.js `istOffen`, l.216) :
+//  elle etait donc TOUJOURS dans un groupe, donc TOUJOURS invisible a une
+//  lecture de `.nc-item`. Le geste lisait un ecran qu il n avait pas ouvert.
+//
+//  ET LA LECTURE ACCEPTAIT LE VIDE. `bisWahr(…, (x) => Array.isArray(x))`
+//  est satisfait par un tableau VIDE des que `.nbell-panel` existe — c est-a-
+//  dire pendant le squelette de chargement (`.nc-skel`, l.438). Un panneau qui
+//  n a pas fini de charger se lisait « aucune cloche ».
+//
+//  CE QUE CETTE LECTURE FAIT, ET CE QU ELLE NE FAIT PAS.
+//   · elle attend un ecran DECIDE : plus de squelette, et soit des lignes,
+//     soit des groupes, soit le mot propre de la maison (`.nc-leer`) ;
+//   · elle deplie tous les groupes replies — le chevron est un SIGNE (« ▸ »),
+//     jamais un mot (regle 2 de ce lot) —, en quatre passes au plus, et elle
+//     DIT combien en restent replies : une lecture partielle ne se maquille
+//     pas en lecture complete ;
+//   · un repli est un `useState` de `Gruppe` : il n ecrit rien, ne marque rien
+//     comme lu, ne part sur aucun reseau ;
+//   · elle ne clique JAMAIS une ligne. `Eintrag` porte `onClick={() =>
+//     onOeffnen(n)}` (NotificationCenter.jsx l.198) et `oeffne` appelle
+//     `markGelesen` (NotificationBell.jsx l.57) : ouvrir une notification est
+//     une ECRITURE sur le monde de la campagne. Une sonde lit, elle n accuse
+//     rien a la place de personne.
+//
+//  (Meme patron que `glockeLesen` de teamleiter-1 l.1060, qui n est pas
+//  exportee et ne rend pas la priorite ligne par ligne : ici il faut la
+//  CLASSE `p-kritisch` de chaque entree, pas seulement leur nombre.)
+// ============================================================
+
+/** Ouvre la cloche, attend un panneau DECIDE, deplie tout, rend ce qui s y
+ *  lit. `messbar: false` quand l instrument n a pas pu voir — jamais un vide
+ *  rendu comme un fait. */
+async function glockeAufklappen(page, sekunden = 30) {
+  const auf = await page.evaluate(() => {
+    const b = document.querySelector(".nbell-wrap button.nbell");
+    if (!b) return { ok: false, grund: "aucune cloche (.nbell-wrap button.nbell) dans la barre" };
+    const badge = b.querySelector(".nbell-badge");
+    if (!document.querySelector(".nbell-panel")) b.click();
+    return { ok: true, badge: badge ? String(badge.innerText || "").trim() : "0" };
+  });
+  if (!auf.ok) return { messbar: false, grund: auf.grund };
+  const stand = await bisWahr(() => page.evaluate(() => {
+    const p = document.querySelector(".nbell-panel");
+    if (!p) return null;
+    return { skelett: !!p.querySelector(".nc-skel"), leer: !!p.querySelector(".nc-leer"),
+      items: p.querySelectorAll(".nc-item").length, gruppen: p.querySelectorAll(".nc-gruppe").length };
+  }), (x) => x && !x.skelett && (x.leer || x.items > 0 || x.gruppen > 0), sekunden);
+  if (!stand.ok) {
+    const s = stand.wert;
+    return { messbar: false, badge: auf.badge, stand: s,
+      grund: `le panneau de la cloche (.nbell-panel) n a rien montre de decidable en ${sekunden} s : `
+        + (!s ? "le panneau ne s est pas ouvert"
+          : s.skelett ? "le squelette de chargement (.nc-skel) est encore la"
+            : "ni ligne (.nc-item), ni groupe (.nc-gruppe), ni « aucune notification » (.nc-leer)") };
+  }
+  let aufgefaltet = 0;
+  for (let i = 0; i < 4; i++) {
+    const zu = await page.evaluate(() => {
+      const kopf = [...document.querySelectorAll(".nbell-panel .nc-gruppe-h")]
+        .filter((h) => String((h.querySelector(".nc-gruppe-pf") || {}).innerText || "").includes("▸"));
+      kopf.forEach((h) => h.click());
+      return kopf.length;
+    });
+    aufgefaltet += zu;
+    if (!zu) break;
+    await warten(350);
+  }
+  const gelesen = await page.evaluate(() => {
+    const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+    const p = document.querySelector(".nbell-panel");
+    if (!p) return null;
+    return {
+      noch_zu: [...p.querySelectorAll(".nc-gruppe-h")]
+        .filter((h) => String((h.querySelector(".nc-gruppe-pf") || {}).innerText || "").includes("▸")).length,
+      gruppen: [...p.querySelectorAll(".nc-gruppe-h b")].map((b) => n(b.innerText)),
+      eintraege: [...p.querySelectorAll(".nc-item")].map((i) => ({
+        titel: n((i.querySelector(".nc-t") || {}).innerText),
+        text: n((i.querySelector(".nc-x") || {}).innerText).slice(0, 300),
+        kritisch: /(^|\s)p-kritisch(\s|$)/.test(String(i.className || "")),
+      })),
+    };
+  });
+  if (!gelesen) return { messbar: false, badge: auf.badge, grund: "le panneau de la cloche s est referme pendant la lecture" };
+  return { messbar: true, badge: auf.badge, aufgefaltet, noch_zu: gelesen.noch_zu,
+    anzahl: gelesen.eintraege.length, gruppen: gelesen.gruppen.slice(0, 14),
+    eintraege: gelesen.eintraege };
+}
+
+/** Referme le panneau par la cloche elle-meme — jamais par une ligne. */
+async function glockeSchliessen(page) {
+  await page.evaluate(() => {
+    if (!document.querySelector(".nbell-panel")) return;
+    const b = document.querySelector(".nbell-wrap button.nbell");
+    if (b) b.click();
+  });
+  await warten(350);
+}
+
 // ---- La Durchfuehrung (DurchfuehrungBoard + PraesenzKontrolle) ------------
 
 /** Passe le filtre de « DURCHFÜHRUNG DER SCHICHTEN » sur « Alle » : sans lui,
@@ -1875,24 +1992,66 @@ export const GESTE = {
   //  construction — un verdict qui ne mesure rien. Ils restent LUS, dans `lu`,
   //  et ne decident plus de rien.
   //
-  //  La regle de la fiche, elle, se juge par la CLOCHE, qui est le seul endroit
-  //  ou `eskalationsFaelligeAufgaben` parle a l ecran (KoordinationWaechter →
-  //  aufgabeEskalationNotifikationen : prioritaet « kritisch », le NOM de la
-  //  tache en clair, « seit über 24 Stunden »). Le critere de CHOIX est la
-  //  cloche ; ce qui est VERIFIE est l autre bout — la carte que la cloche
-  //  nomme doit, sur l Überwachung, porter `.koo-wartet` (aucune Organisation)
-  //  et un etat encore ouvert. Les deux bouts viennent de deux chemins de code
-  //  differents : l accord n est pas acquis d avance.
+  //  OU LA REGLE PARLE A L ECRAN. `eskalationsFaelligeAufgaben` n a qu un seul
+  //  appelant dans l application : `KoordinationWaechter` (monte dans la barre
+  //  du shell Dispo, App.jsx l.3313 — donc present sur les trois ecrans de ce
+  //  geste). Il recalcule a chaque changement de `ko.todos` avec `new Date()`
+  //  — l horloge de la PAGE, celle du lauf —, fabrique les cloches par
+  //  `aufgabeEskalationNotifikationen` (notifications/ereignisse.js l.1398) et
+  //  les ecrit par `sendeAlle`, qui invalide la liste de la cloche
+  //  (notifications/repository.js l.1222). Le destinataire est le POSEUR
+  //  (`aufgabePoseur` → `zugewiesenVon`) et la GF : c est pourquoi la tache de
+  //  la precondition est posee PAR ce profil ET POUR lui.
   //
-  //  ET QUAND AUCUNE CLOCHE N EST ADRESSEE A CE PROFIL, LE GESTE REND BLOCKED.
-  //  La cloche ne part qu au POSEUR de la tache et a la GF ; et l age de 24 h
-  //  ne se lit sur AUCUNE carte de l ecran, ni l horloge de la page ne se
-  //  remonte. Sans cloche, la regle n est pas mesurable ici : le dire vaut
-  //  mieux qu un PASS pose sur trois lectures qui parlent d autre chose.
+  //  LA PRECONDITION EST UN SEMOIR, PAS UN GESTE D ICI (DECISION N°30 DU
+  //  PUPITRE, TRANCHEE PAR WILFRID LE 24.09). be-lauf pose l horloge de la page
+  //  a `${TAG}T10:00:00+02:00` a CHAQUE lancement, et `createdAt` est pris a
+  //  cette horloge-la (koordination/repository.js l.120 `jetzt()`, l.227) :
+  //  dans un seul lancement, une tache posee ici aurait toujours l age zero et
+  //  la regle ne se franchirait jamais. L entree `teamleiter:aufgabe-gestern`
+  //  de docs/AUTOPILOT/VT2609/BE-SEMOIRE.json porte donc un champ `uhr`
+  //  (2026-10-06T08:00:00+02:00, 26 h avant), relaye par be-treiben en
+  //  `be-lauf --uhr` ; le semoir (be/teamleiter-1.mjs, SAAT) pose « BE-TL eskal
+  //  <veille> #NNN » sous cette horloge-la, et `aufgabe-gestern-abbau` la
+  //  retire en fin de tour. CE GESTE-CI N ECRIT RIEN : il lit.
+  //
+  //  CE QUI FAIT LE PASS, ET DANS QUEL SENS.
+  //   ① la cloche, DEPLIEE (voir `glockeAufklappen` : un panneau replie se
+  //      lisait « aucune escalade »), porte une ligne `kritisch` qui NOMME la
+  //      tache du semoir et dit le delai en chiffres ;
+  //   ② cette meme tache, sur l Überwachung — ecran dont le selecteur ne
+  //      retient QUE `quelle === "zugewiesen"` (koordination/logic.js
+  //      `ueberwachung` l.345 : « assignee » est donc un fait de code, pas une
+  //      icone) — porte `.koo-wartet` (aucune Organisation) et une pastille
+  //      d etat encore ouvert. Deux chemins de code : l accord n est pas acquis ;
+  //   ③ LE SENS INVERSE, qui est la seule facon de mesurer le DELAI sans lire
+  //      une date que l ecran ne montre pas : aucune tache marquee du JOUR de
+  //      la page (nee a l horloge de ce lauf, donc d age nul) ne doit etre
+  //      escaladee. Un delai casse se voit la, tout de suite.
+  //  Les escalades du MONDE (« Sonde VT2609 … ») restent LUES dans `lu` et ne
+  //  decident de rien : le verdict ne tient qu a l objet de ce semoir.
+  //
+  //  CE QUE CE GESTE NE PROUVE PAS, ET LE DIT. L etape ② de la fiche (« une
+  //  tache qui remonte est nommee dans le radar Aufgabe(n) überfällig ») ne se
+  //  mesure pas ici : cette ligne de radar compte `istUeberfaellig` (ouverte +
+  //  Frist depassee), ne porte AUCUN nom (`objekte: null` dans tous les
+  //  registres), et la tache du semoir est posee SANS Frist — elle n y entre
+  //  meme pas. Le radar reste LU dans `lu` ; l ecart entre la fiche et l ecran
+  //  est porte au pupitre, il ne se tranche pas dans une recette.
+  //
+  //  BLOCKED reste reserve a ce que l ecran n offre pas : panneau illisible ou
+  //  lu a moitie, ou precondition absente (le semoir n a pas joue). Quand la
+  //  tache EST la, agee, sans Organisation, et que rien ne sonne, c est
+  //  l application qui contredit la fiche : FAIL, et le compte des lignes lues
+  //  est dans `lu` pour qu on ne confonde pas avec un instrument aveugle.
   // ----------------------------------------------------------
   "teamleiter-eskalation-aufgabe-fallige": async (page, o) => {
-    // 24.09.2026 — CETTE ANCRE ATTEND LA DECISION N°30 (voir ENTSCHEIDUNG_30) :
-    // elle n est pas codee plus avant ; son BLOCKED nomme la decision.
+    // La marque du semoir, et celle de tout le lot. Jamais un mot d ecran.
+    const LOT_MARKE = "BE-TL ";
+    const ESKAL_MARKE = "BE-TL eskal ";
+    const SEMOIR = "docs/AUTOPILOT/VT2609/BE-SEMOIRE.json, entree « teamleiter:aufgabe-gestern » (uhr 2026-10-06T08:00:00+02:00)";
+    const zu = (k) => ["gruen", "grau"].includes(String(k.statusFarbe || ""));
+
     const nav = await zuKoord(page, o);
     if (!nav.ok) return { statut: "BLOCKED", lu: nav, grund: `cockpit Koordination non atteint : ${nav.grund || "?"}` };
 
@@ -1976,38 +2135,58 @@ export const GESTE = {
     });
     const ohneOrganisation = karten.filter((k) => k.wartet).map((k) => k.titel);
 
-    const glocke = await page.evaluate(() => {
-      const b = document.querySelector("button.nbell");
-      if (!b) return { da: false };
-      b.click();
-      return { da: true };
-    });
-    let meldungen = [];
-    if (glocke.da) {
-      const gelesen = await bisWahr(() => page.evaluate(() => {
-        const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-        const p = document.querySelector(".nbell-panel");
-        if (!p) return null;
-        return [...p.querySelectorAll(".nc-item")].map((i) => ({
-          titel: n((i.querySelector(".nc-t") || {}).innerText),
-          text: n((i.querySelector(".nc-x") || {}).innerText).slice(0, 200),
-          kritisch: /p-kritisch/.test(String(i.className || "")),
-        }));
-      }), (x) => Array.isArray(x), 15);
-      meldungen = gelesen.wert || [];
-      await page.evaluate(() => { const b = document.querySelector("button.nbell"); if (b) b.click(); });
-      await warten(400);
+    // Le jour de l HORLOGE DE LA PAGE — celle que `eskalationsFaelligeAufgaben`
+    // lit elle aussi (`new Date()` dans la page). Les marques de ce lot portent
+    // le jour de leur naissance dans leur titre (`titelBauen`, teamleiter-1) :
+    // c est la seule date de naissance que l ecran laisse lire.
+    const tag = await gespielterTag(page);
+    const eigene = karten.filter((k) => k.titel.startsWith(LOT_MARKE));
+    const gesaet = eigene.filter((k) => k.titel.startsWith(ESKAL_MARKE));
+    const gesaetAlt = gesaet.filter((k) => !k.titel.includes(tag));
+    const heutige = eigene.filter((k) => !k.titel.startsWith(ESKAL_MARKE) && k.titel.includes(tag));
+
+    // ④ LA CLOCHE, DEPLIEE. Elle est refermee apres chaque lecture, et aucune
+    // ligne n est cliquee : ouvrir une notification la marquerait lue.
+    //
+    //  ON RELIT, PARCE QUE L EMISSION EST ASYNCHRONE. La sentinelle n ecrit pas
+    //  pendant le rendu : son `useEffect` part quand `ko.todos` est charge,
+    //  `sendeAlle` ecrit le magasin PUIS invalide la liste de la cloche
+    //  (notifications/repository.js l.1222), et la requete se refait ensuite.
+    //  Lire une seule fois, c est risquer de lire AVANT — et de rendre FAIL sur
+    //  une application qui allait parler. Trois lectures espacees, et le compte
+    //  des essais reste dans `lu`.
+    let glocke = null;
+    let kritische = [];
+    let eskalationen = [];
+    let versuche = 0;
+    for (let versuch = 1; versuch <= 3; versuch++) {
+      versuche = versuch;
+      glocke = await glockeAufklappen(page);
+      kritische = (glocke.messbar ? glocke.eintraege : []).filter((m) => m.kritisch);
+      // La signature de CETTE regle dans la cloche, en trois marques dont aucune
+      // ne se traduit : la priorite `kritisch` (une CLASSE), le NOM de la tache
+      // (jamais traduit), et le delai en chiffres (« über 24 Stunden »). Le
+      // titre, lui, passe par tt() : il ne sert pas de critere. Quand plusieurs
+      // titres de cartes tiennent dans le meme texte, le PLUS LONG gagne : un
+      // titre court qui serait le debut d un autre ne vole pas la cloche.
+      eskalationen = kritische
+        .filter((m) => /\b24\b/.test(m.text))
+        .map((m) => ({ ...m, karte: karten
+          .filter((k) => k.titel && m.text.includes(k.titel))
+          .sort((a, b) => b.titel.length - a.titel.length)[0] || null }))
+        .filter((m) => m.karte);
+      await glockeSchliessen(page);
+      if (!glocke.messbar || glocke.noch_zu) break;
+      // Sans precondition a l ecran, il n y a rien a attendre : on ne fait pas
+      // mijoter deux minutes un BLOCKED que la premiere lecture connait deja.
+      if (!gesaetAlt.length) break;
+      if (eskalationen.some((m) => m.karte.titel.startsWith(ESKAL_MARKE)
+        && !m.karte.titel.includes(tag))) break;
+      if (versuch < 3) await warten(5000);
     }
-    // La signature de CETTE regle dans la cloche, en trois marques dont aucune
-    // ne se traduit : la priorite `kritisch` (une CLASSE), le NOM de la tache
-    // (jamais traduit), et le delai en chiffres (« über 24 Stunden »). Le
-    // titre, lui, passe par tt() : il ne sert pas de critere.
-    const eskalationen = meldungen
-      .filter((m) => m.kritisch && /\b24\b/.test(m.text))
-      .map((m) => ({ ...m, karte: karten.find((k) => k.titel && m.text.includes(k.titel)) || null }))
-      .filter((m) => m.karte);
 
     const gelesenes = {
+      tag_der_seite: tag,
       radar: { kopf: r.kopf, ruhig: r.ruhig, zeilen: r.zeilen, ueberfaellig_radar: radarZahl },
       kachel_alle_aufgaben: k0,
       // Les deux nombres sont LUS, pas opposes : meme regle, meme fonction —
@@ -2015,27 +2194,71 @@ export const GESTE = {
       beide_zaehlen_istUeberfaellig: true,
       ueberwachung: karten.slice(0, 12),
       ohne_organisation: ohneOrganisation.slice(0, 12),
-      glocke_geoeffnet: glocke.da,
-      kritische_meldungen: meldungen.filter((m) => m.kritisch).slice(0, 8),
+      glocke: { messbar: glocke.messbar, badge: glocke.badge || null,
+        gelesene_zeilen: glocke.anzahl || 0, aufgefaltet: glocke.aufgefaltet || 0,
+        noch_zu: glocke.noch_zu == null ? null : glocke.noch_zu,
+        gruppen: glocke.gruppen || [], versuche, grund: glocke.grund || null },
+      kritische_meldungen: kritische.slice(0, 10),
+      gesaete_karten: gesaet.slice(0, 6),
+      heutige_karten: heutige.slice(0, 8),
+      eskalationen_die_eine_karte_nennen: eskalationen.map((m) => m.karte.titel).slice(0, 12),
     };
 
-    if (!eskalationen.length) {
+    // ⑤ L INSTRUMENT D ABORD : une cloche qu on n a pas su ouvrir, ou qu on n a
+    // deplie qu a moitie, n est pas un fait de l application.
+    if (!glocke.messbar) {
       return { statut: "BLOCKED", lu: gelesenes,
-        grund: `${ENTSCHEIDUNG_30}. ` + "la regle de la fiche (eskalationsFaelligeAufgaben : assignee, encore offen/zugewiesen, SANS Organisation, nee depuis plus de 24 h) n est pas mesurable sur cet ecran : aucune cloche d escalade n est adressee a ce profil — elle ne part qu au POSEUR de la tache et a la GF — et l age de 24 h ne se lit sur aucune carte, ni l horloge de la page ne se remonte. Il manque une Aufgabe POSEE PAR CE PROFIL, assignee, sans Organisation et vieille de plus de 24 h. Le radar et la tuile, eux, comptent `istUeberfaellig`, qui est une autre regle" };
+        grund: `la cloche ne se lit pas : ${glocke.grund}` };
+    }
+    if (glocke.noch_zu) {
+      return { statut: "BLOCKED", lu: gelesenes,
+        grund: `${glocke.noch_zu} groupe(s) du panneau sont restes replies apres quatre passes : le panneau n a ete lu qu a moitie, aucune conclusion ne s en tire` };
     }
 
-    // La cloche a choisi ; c est l ECRAN qui est maintenant interroge — deux
-    // chemins de code, et la fiche dit qu ils doivent s accorder.
-    const widerspruch = eskalationen.filter((m) => !m.karte.wartet
-      || ["gruen", "grau"].includes(String(m.karte.statusFarbe || "")));
+    // ⑥ LA PRECONDITION. Sans tache de ce profil, agee de plus de 24 h, la
+    // regle n a rien a designer : c est le semoir qui manque, pas l application.
+    if (!gesaetAlt.length) {
+      const wie = gesaet.length
+        ? `${gesaet.length} carte(s) « ${ESKAL_MARKE}… » portent le jour de la page (${tag}) : le semoir a joue a l horloge du tour, son champ « uhr » n a pas voyage jusqu a be-lauf`
+        : `aucune carte « ${ESKAL_MARKE}… » sur l Überwachung`;
+      return { statut: "BLOCKED", lu: gelesenes,
+        grund: `${wie} — la precondition de cette ancre n est pas en place : ${SEMOIR}. ${ENTSCHEIDUNG_30}` };
+    }
+
+    // ⑦ LE SENS DIRECT : la tache du semoir doit etre NOMMEE par une escalade.
+    const unsere = eskalationen.filter((m) => m.karte.titel.startsWith(ESKAL_MARKE)
+      && !m.karte.titel.includes(tag));
+    if (!unsere.length) {
+      const offen = gesaetAlt.filter((k) => k.wartet && !zu(k));
+      return { statut: "FAIL", lu: gelesenes,
+        grund: `la precondition est a l ecran (${gesaetAlt.map((k) => `« ${k.titel} »`).join(", ")}${offen.length ? `, dont ${offen.length} sans Organisation et encore ouverte(s)` : ""}) et le panneau de la cloche a ete lu en entier, ${versuche} fois (${glocke.anzahl} ligne(s), ${glocke.aufgefaltet} groupe(s) deplie(s), badge « ${glocke.badge} », ${kritische.length} ligne(s) kritisch) : aucune escalade ne nomme cette tache. La regle de la fiche designe, et la seule voix qu elle a a l ecran — KoordinationWaechter → aufgabeEskalationNotifikationen vers le POSEUR — n a pas parle` };
+    }
+
+    // ⑧ L AUTRE BOUT : ce que la cloche nomme, l ecran doit le confirmer.
+    const widerspruch = unsere.filter((m) => !m.karte.wartet || zu(m.karte));
     if (widerspruch.length) {
       const w = widerspruch[0];
-      return { statut: "FAIL", lu: { ...gelesenes, eskalationen, widerspruch },
-        grund: `la cloche escalade « ${w.karte.titel} » comme restee sans reponse, mais l Überwachung la rend ${w.karte.wartet ? "" : `avec une Organisation (« ${w.karte.organisation} ») `}${["gruen", "grau"].includes(String(w.karte.statusFarbe || "")) ? `et son etat n est plus ouvert (pastille « ${w.karte.statusFarbe} ») ` : ""}: la regle designe une tache a laquelle il a ete repondu` };
+      return { statut: "FAIL", lu: { ...gelesenes, unsere, widerspruch },
+        grund: `la cloche escalade « ${w.karte.titel} » comme restee sans reponse, mais l Überwachung la rend ${w.karte.wartet ? "" : `avec une Organisation (« ${w.karte.organisation} ») `}${zu(w.karte) ? `et son etat n est plus ouvert (pastille « ${w.karte.statusFarbe} ») ` : ""}: la regle designe une tache a laquelle il a ete repondu` };
     }
+
+    // ⑨ LE SENS INVERSE — le DELAI. Une tache nee a l horloge de ce lauf a
+    // l age zero : si elle est escaladee, les 24 h ne sont pas tenues.
+    const zuFrueh = eskalationen.filter((m) => m.karte.titel.startsWith(LOT_MARKE)
+      && m.karte.titel.includes(tag));
+    if (zuFrueh.length) {
+      return { statut: "FAIL", lu: { ...gelesenes, zu_frueh: zuFrueh },
+        grund: `« ${zuFrueh[0].karte.titel} » est nee a l horloge de ce lauf (${tag}) et la cloche l escalade deja : le delai de 24 h de la fiche n est pas tenu` };
+    }
+    const gegenprobe = heutige.filter((k) => k.wartet && !zu(k)).map((k) => k.titel);
+
     return { statut: "PASS", lu: { ...gelesenes,
-      eskalationen_die_eine_aufgabe_nennen: eskalationen.slice(0, 8),
-      geprueft: "chaque tache que la cloche escalade est relue sur l Überwachung : aucune Organisation proposee (.koo-wartet) et un etat encore ouvert",
+      eskalationen_der_saat: unsere.slice(0, 6),
+      gegenprobe_nicht_eskaliert: gegenprobe.slice(0, 8),
+      geprueft: `la tache semee la veille (${unsere.map((m) => `« ${m.karte.titel} »`).join(", ")}) est NOMMEE par une cloche kritisch qui dit le delai en chiffres, et l Überwachung — dont le selecteur ne retient que les taches assignees — la rend sans Organisation (.koo-wartet) et encore ouverte`
+        + (gegenprobe.length
+          ? ` ; la contre-epreuve du delai tient sur le meme ecran : ${gegenprobe.length} tache(s) nee(s) du jour (${tag}), sans Organisation et ouverte(s), ne sont escaladee(s) par aucune cloche`
+          : ` ; aucune tache marquee du jour (${tag}) sans Organisation n etait a l ecran : la contre-epreuve du delai n a pas pu etre relevee ce tour-ci`),
     } };
   },
 

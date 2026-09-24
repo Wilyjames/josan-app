@@ -2148,6 +2148,33 @@ export const GESTE = {
       if (!boite.valide) return { statut: "BLOCKED", lu: { boite },
         grund: `la boite « Dokument wirklich entfernen? » ne s est pas validee : ${boite.grund}` };
 
+      //  LA FICHE EXIGE UNE QUESTION NOMMEE, PAS UNE QUESTION. « 🗑 sur la
+      //  ligne → frage() « Dokument wirklich entfernen? », texte nomme « type ·
+      //  nom · echeance » » (ABBILDUNG, ancre
+      //  verwaltung-dokument-entfernen-retour, « Avant : confirmation nommee
+      //  (type, porteur, echeance) ») ; VerwaltungBereich.jsx l.768-771 le
+      //  compose : [d.typName, ma.name, `${tt("bis")} ${tag(d.ablaufAm)}`].
+      //  Sans cette relecture, le vert prouvait qu une boite s ouvre — jamais
+      //  qu elle DIT sur quoi elle porte.
+      //  ON NE LIT NI LE TITRE NI LE MOT « bis » : ils sont traduits. On lit
+      //  les deux faits qui ne le sont pas — le PORTEUR, et les chiffres de
+      //  l echeance dans leurs trois graphies (ABLAUF_ZIFFERN, meme regle que
+      //  la corbeille). Le TYPE est rapporte sans faire verdict : le libelle du
+      //  registre peut porter une mention que la ligne de la fiche n a pas.
+      //  LE VERDICT, LUI, ATTEND LA FIN DU CYCLE. La boite vient d etre
+      //  VALIDEE : la piece part a la corbeille. Rendre FAIL ICI la laisserait
+      //  archivee derriere nous — `dokumentAufraeumen` s abstient des qu elle a
+      //  quitte la liste active (l.1176), et la recette aurait touche le monde
+      //  sans le rendre. On joue donc le cycle entier, la piece revient a sa
+      //  place, ET ALORS on dit ce que la boite n a pas nomme.
+      const nomme = (() => {
+        const t = String((boite.boite || {}).text || "");
+        const z = t.replace(/\D+/g, "");
+        return { text: t, ma: maName(MA), ma_da: t.includes(maName(MA)),
+          ablauf: DOK_ABLAUF, ablauf_da: ABLAUF_ZIFFERN.some((x) => z.includes(x)),
+          typ: gelegt.typ, typ_da: !!gelegt.typ && t.includes(gelegt.typ) };
+      })();
+
       // EFFET ①: la piece quitte la liste active ET entre dans la corbeille.
       const nachEntfernen = await abwartenMitToast(page, ({ alt, m }) => {
         const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
@@ -2219,14 +2246,22 @@ export const GESTE = {
           grund: `apres « ↩ Wiederherstellen » confirme, la piece ne revient pas dans la liste active (ou reste dans la corbeille) — ${stilleWort(zurueck)}` };
       }
       MONAT_OFFEN = true;
-      return { statut: "PASS", lu: {
+      //  LE CYCLE EST JOUE ET LA PIECE EST REVENUE A SA PLACE : le monde est
+      //  rendu, on peut dire maintenant ce que la boite du retrait ne disait
+      //  pas (voir le bloc « LA FICHE EXIGE UNE QUESTION NOMMEE » plus haut).
+      const lu = {
         mitarbeiter: maName(MA), dokument_id: archiviert.id, dokument_typ: gelegt.typ,
         ...(ausTourVorher ? { aus_tour_vorher: ausTourVorher } : {}),
         ...(bekannteReste ? { gestrandet_bekannt: bekannteReste } : {}),
-        entfernt: { boite: boite.boite, archiv_text: archiviert.text },
+        entfernt: { boite: boite.boite, nomme, archiv_text: archiviert.text },
         zurueck: { boite: boite2.boite, aktiv_text: zurueck.r.aktiv_text, nach_s: zurueck.nach_s },
         hinweis: "les traces dokument_entfernt / dokument_wiederhergestellt et la cloche « dispo:verwaltung » ne sont pas relues au Verlauf par cette recette",
-      } };
+      };
+      if (!nomme.ma_da || !nomme.ablauf_da) return { statut: "FAIL", lu,
+        grund: `le cycle entier est joue et la piece est rendue, mais la boite « Dokument wirklich entfernen? » ne NOMME pas la piece : son texte « ${nomme.text} » ne porte pas `
+          + [!nomme.ma_da ? `le porteur « ${nomme.ma} »` : null, !nomme.ablauf_da ? `l echeance ${DOK_ABLAUF}` : null].filter(Boolean).join(" ni ")
+          + " (fiche : « texte nomme « type · nom · echeance » » ; VerwaltungBereich.jsx l.768-771)" };
+      return { statut: "PASS", lu };
     };
 
     let r, putz = null;

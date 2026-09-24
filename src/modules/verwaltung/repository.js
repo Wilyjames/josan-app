@@ -3135,15 +3135,90 @@ export const verwaltungRepository = seriellesRepository(VERWALTUNG_KEY, _verwalt
 //  sous cette adresse depuis le 04.09, et un renommage n'apprendrait rien.
 export { DOKUMENTREGEL_ROLLEN, darfDokumentRegel };
 
-/** LA PORTE du régime documentaire. Rend `{stammdaten, geaendert, neuGesperrt}`.
+// ============================================================
+//  24.09.2026 — LA CLOCHE « NICHT PLANBAR » NE SAVAIT QU'ENTRER (§11.1,
+//  n°266, famille (iii) : « le déclencheur manquant », côté SORTIE).
+//
+//  MESURÉ. La porte ci-dessous sonne à chaque homme que le régime vient de
+//  fermer, sous un id déterministe `nicht-planbar:<regel>:<maId>`. Le retour
+//  au régime souple, lui, ne calcule `neuGesperrt` que dans l'autre sens : la
+//  liste est vide, la boucle ne tourne pas, et AUCUN chemin du dépôt ne
+//  reprend les cloches déjà posées (grep « nicht_planbar » dans src/ : trois
+//  lignes, toutes dans ce fichier). L'homme redevenu planifiable garde donc,
+//  pour toujours et en « wichtig », un avis qui affirme « Nicht planbar —
+//  Nachweis fehlt » : un fait qui n'est plus vrai. C'est exactement le
+//  matériel « FINALTEST Funkgerät » intégralement rentré dont trois cloches
+//  disaient encore le contraire (19.08), et le §11.1 le nomme : l'émetteur
+//  retire sa cloche quand le fait est réglé.
+//
+//  LA SORTIE EST CELLE DE LA MAISON : se relire par SA marque, puis retirer
+//  en lot — `meldungenVomTyp` + `zurueckziehenAlle`, le geste de
+//  `raeumeFadenGlocken` (chat/repository.js) et des quatre Wächter.
+//
+//  ET ELLE SE CLASSE PAR L'HOMME, PAS PAR L'ID. L'id porte le régime SOUS
+//  LEQUEL la cloche est partie ; une comparaison d'ids (le `sollIds` de
+//  `raeumeAuf`) retirerait la cloche VRAIE d'un homme encore bloqué sous le
+//  nouveau régime, au seul motif que l'estampille a changé. Ce qui décide est
+//  donc : cet homme est-il ENCORE dans `nichtPlanbar` ?
+//
+//  ET ON NE BALAIE JAMAIS SUR UNE SOURCE QU'ON N'A PAS LUE — ET UN
+//  TRY/CATCH N'EN DIT RIEN. `kv.uebersicht()` NE LÈVE PAS quand la lecture
+//  échoue : `sGet` (lib/storage.js) rattrape hors ligne, sur un 401 et sur une
+//  clé absente, et rend son repli — ici `null`, que `norm` transforme en
+//  magasin VIDE. `nichtPlanbar` y répond alors « personne n'est bloqué », ce
+//  qui n'est pas un fait mais l'absence de la question : sans un seul
+//  Dokumenttyp, et sans un seul Mitarbeiter, la règle ne PEUT refuser
+//  personne (logic.js, `maPlanbar` : tout part de `istVoraussetzung`). Un
+//  balayage sur cette liste-là effacerait toutes les cloches de la maison, y
+//  compris les vraies, et personne ne les reposerait — l'id déterministe ne
+//  repart qu'à un CHANGEMENT de régime. C'est mot pour mot l'avertissement de
+//  `hinfaelligeMeldungIds` (notifications/ereignisse.js) et « le garde-fou qui
+//  cache le manque » : `null` n'est pas `[]`. La liste des bloqués reste donc
+//  `null` — et rien n'est retiré — tant que la lecture n'a pas RAPPORTÉ de
+//  quoi bloquer quelqu'un.
+// ============================================================
+const NICHT_PLANBAR_TYP = "nicht_planbar";
+const NICHT_PLANBAR_PRAEFIX = "nicht-planbar:";
+/** L'id déterministe de la cloche : la marque, le régime, l'homme. */
+const nichtPlanbarGlockeId = (regel, maId) => `${NICHT_PLANBAR_PRAEFIX}${regel}:${maId}`;
+/** L'homme dont parle une cloche de cette famille — le régime est au milieu,
+ *  et un id de Mitarbeiter qui porterait lui-même un « : » reste entier. */
+const nichtPlanbarGlockeMa = (id) => String(id || "").split(":").slice(2).join(":");
+
+/** Retire les cloches « nicht planbar » que le nouveau régime rend fausses.
+ *  `gesperrtJetzt` = les ids ENCORE bloqués, ou `null` quand la source n'a
+ *  pas été lue — et alors rien n'est retiré. Rend le nombre réellement retiré.
+ *  Muette à l'échec, comme l'émission juste au-dessus : une cloche qui ne
+ *  part pas ne défait pas une décision déjà écrite. */
+async function nichtPlanbarGlockenRaeumen(gesperrtJetzt) {
+  if (!gesperrtJetzt) return 0;
+  try {
+    const posee = await notificationsRepository.meldungenVomTyp([NICHT_PLANBAR_TYP]);
+    const hinfaellig = (posee || [])
+      .filter((n) => n && n.id && String(n.id).startsWith(NICHT_PLANBAR_PRAEFIX))
+      .filter((n) => !gesperrtJetzt.has(nichtPlanbarGlockeMa(n.id)))
+      .map((n) => n.id);
+    if (!hinfaellig.length) return 0;
+    const r = await notificationsRepository.zurueckziehenAlle(hinfaellig);
+    return (r && r.entfernt) || 0;
+  } catch (err) {
+    console.warn("[verwaltung] Glocken nicht_planbar zurückziehen", err);
+    return 0;
+  }
+}
+
+/** LA PORTE du régime documentaire. Rend
+ *  `{stammdaten, geaendert, neuGesperrt, zurueckgezogen}`.
  *
  *  `schreiben(sdNeu)` est le point d'écriture de l'appelant (App.jsx passe
  *  `setStammdaten`) : le régime vit dans `app:stammdaten`, PAS dans
  *  `state:verwaltung` — le banc `agenten-axe-r07-t-quer` le fige (« le régime
  *  ne vit pas dans state:verwaltung ») et rien ici ne l'y déplace.
  *
- *  L'ORDRE : le droit, puis la valeur, puis l'écriture, puis les cloches, puis
- *  la trace. Une cloche muette ou un Verlauf hors de portée ne défont jamais
+ *  L'ORDRE : le droit, puis la valeur, puis l'écriture, puis les cloches
+ *  POSÉES, puis les cloches REPRISES (§11.1 : le retour de l'émission vit
+ *  dans le geste qui émet), puis la trace.
+ *  Une cloche muette ou un Verlauf hors de portée ne défont jamais
  *  une décision déjà écrite (modèle `melde` de tout le dépôt) — mais une
  *  écriture refusée arrête tout avant elles. */
 export async function dokumentRegelSetzen(regel, {
@@ -3157,7 +3232,7 @@ export async function dokumentRegelSetzen(regel, {
   const vorher = dokumentRegel(sd);
   // Le même régime deux fois n'est pas une décision : ni écriture, ni cloche,
   // ni ligne de Verlauf (sinon l'aller-retour de S35 en laisserait quatre).
-  if (vorher === neu) return { stammdaten: sd, geaendert: false, neuGesperrt: [] };
+  if (vorher === neu) return { stammdaten: sd, geaendert: false, neuGesperrt: [], zurueckgezogen: 0 };
   const sdNeu = { ...sd, dokumentRegel: neu };
   if (typeof schreiben === "function") {
     const ok = await schreiben(sdNeu);
@@ -3166,13 +3241,26 @@ export async function dokumentRegelSetzen(regel, {
   // QUI DEVIENT BLOQUÉ PAR CE SEUL GESTE — la différence des deux listes, pas
   // la liste d'arrivée : celui qui était déjà bloqué hier n'apprend rien.
   let neuGesperrt = [];
+  // `null` tant que la source n'a pas été lue : la sortie ci-dessous ne
+  // retire RIEN sur un magasin qu'elle n'a pas vu.
+  let gesperrtJetzt = null;
   try {
     const S = await kv.uebersicht();
     const mitarbeiter = (sd.mitarbeiter || []);
     // Le réglage se passe EN CLAIR (interaktion.planbar-regel compte les
     // arguments de chaque appel) : d'abord l'ancien, puis le nouveau.
     const vorId = new Set(nichtPlanbar(mitarbeiter, S.maDokumente, S.dokumentTypen, S.maFunktionen, jetzt, sd).map((x) => x.id));
-    neuGesperrt = nichtPlanbar(mitarbeiter, S.maDokumente, S.dokumentTypen, S.maFunktionen, jetzt, sdNeu).filter((x) => !vorId.has(x.id));
+    const nachListe = nichtPlanbar(mitarbeiter, S.maDokumente, S.dokumentTypen, S.maFunktionen, jetzt, sdNeu);
+    neuGesperrt = nachListe.filter((x) => !vorId.has(x.id));
+    // LA SOURCE A-T-ELLE RAPPORTÉ DE QUOI BLOQUER QUELQU'UN ? Sans catalogue
+    // et sans effectif, « la liste des bloqués est vide » ne distingue pas une
+    // maison en règle d'un magasin qu'on n'a pas lu (voir le pavé ci-dessus :
+    // `sGet` ne lève jamais). On ne retient la liste — donc on n'autorise le
+    // balayage — que dans le premier cas. La fiche le dit déjà pour les
+    // Stammdaten : « un magasin illisible ne casse pas la porte » ; il ne doit
+    // pas non plus lui faire effacer les cloches des autres.
+    if (mitarbeiter.length && (S.dokumentTypen || []).length)
+      gesperrtJetzt = new Set(nachListe.map((x) => x.id));
   } catch (err) { console.warn("[verwaltung] Dokumentregel — wer neu gesperrt ist", err); }
   for (const m of neuGesperrt) {
     try {
@@ -3182,7 +3270,7 @@ export async function dokumentRegelSetzen(regel, {
       // le traduit dans SA langue.
       await notificationsRepository.sende({ an: "ma:" + m.id,
         typ: "nicht_planbar", prioritaet: "wichtig",
-        id: "nicht-planbar:" + neu + ":" + m.id,
+        id: nichtPlanbarGlockeId(neu, m.id),
         titel: "Nicht planbar — Nachweis fehlt",
         // 11.09.2026 — LA CLOCHE DIT AUSSI POUR QUELLE FONCTION. Depuis
         // l'ordre du CEO, un homme peut être fermé comme Hilfsbediener et
@@ -3206,11 +3294,16 @@ export async function dokumentRegelSetzen(regel, {
         ziel: { tab: "profil" } });
     } catch (err) { console.warn("[verwaltung] Glocke nicht_planbar", err); }
   }
+  // §11.1 — LE RETOUR DE L'ÉMISSION, dans le geste qui émet. Le régime
+  // souple retrouvé rend planifiables des hommes à qui la maison a sonné
+  // « Nicht planbar » : cet avis-là n'a plus d'objet, et personne d'autre ne
+  // viendra le reprendre.
+  const zurueckgezogen = await nichtPlanbarGlockenRaeumen(gesperrtJetzt);
   await spure({ aktion: "dokumentregel_geaendert", ref: "dokumentregel",
     vorher: dokumentRegelLabel(vorher), nachher: dokumentRegelLabel(neu),
     details: { vorher, nachher: neu, rolle: clean(drole) || null,
-      neuGesperrt: neuGesperrt.length } });
-  return { stammdaten: sdNeu, geaendert: true, neuGesperrt };
+      neuGesperrt: neuGesperrt.length, zurueckgezogen } });
+  return { stammdaten: sdNeu, geaendert: true, neuGesperrt, zurueckgezogen };
 }
 
 // ============================================================

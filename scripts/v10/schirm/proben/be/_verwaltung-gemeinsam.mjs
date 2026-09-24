@@ -38,6 +38,10 @@ import { fileURLToPath } from "node:url";
 import { warten } from "../_vt2609-kampagne.mjs";
 import { naviZu } from "../_a9-navi.mjs";
 import { aufFaktWarten } from "../rz-frei-f1-gemeinsam.mjs";
+// 24.09.2026 — une session peut tomber en plein lot (8169216a) : c est
+// l INSTRUMENT qui la releve, par son coffre ; aucune recette ne tape ni ne
+// lit de mot de passe (REZEPTE §1.3).
+import { sitzungNachholen } from "../_vt2609-gemeinsam.mjs";
 
 const ICI = dirname(fileURLToPath(import.meta.url));
 /** `scripts/v10/tmp/` — le meme dossier que les temoins de fuhrpark-2 et
@@ -64,6 +68,52 @@ async function ansicht(page, o, gruppe, eintrag, vue) {
   return { ok: false, aktiv, grund: r.grund || `ecran « ${eintrag} » (${vue}) non atteint` };
 }
 
+// ------------------------------------------------------------
+//  24.09.2026 — L ECRAN PEUT PARTIR PENDANT QU ON L ATTEND.
+//
+//  MESURE (docs/AUTOPILOT/VT2609/PROBE/BEWEIS-BE-verwaltung.jsonl,
+//  2026-09-24T02:45:13Z, ancre verwaltung-dokument-entfernen-retour) :
+//  « l ecran « Monat & Statistik » ne rend pas la barre des mois
+//  (span.mp-l[title="YYYY-MM"]) en 40 s », et le geste rend BLOCKED sans
+//  avoir rien pose. Or la MEME page, dans le MEME lauf, a lu cette barre pour
+//  verwaltung-medizinisch-hochladen : « angezeigt: 2026-10, ikone: 📋,
+//  andere: [2026-09] » — le mois COURANT etait OUVERT et le geste etait
+//  jouable. Ce qui s est passe entre les deux est inscrit sur la ligne de la
+//  sonde : « kontext_zerstoert: 1 ».
+//
+//  LE MECANISME. Le Service Worker du build precedent renavigue TOUTES les
+//  fenetres a son activation (public/sw.js l.134-139, `activate` →
+//  `client.navigate(client.url)`, decision du 06.09) — le meme fait que
+//  _a9-navi.mjs l.58-74 et que 5df5509f. L app repart alors sur l ecran
+//  d ATTERRISSAGE DU PROFIL (`startAnsicht`, src/lib/roles.js l.357 ;
+//  `DROLE_START.verwaltung = "dokumente"`, l.353) : MonatView est demonte
+//  et `.mp .mp-l` ne reviendra JAMAIS. Une attente d un seul passage fixait
+//  donc quarante secondes un ecran qui n etait plus la, et privait tout le lot
+//  de sa precondition.
+//
+//  LA REPARATION N EST PAS UNE ATTENTE PLUS LONGUE : c est celle que la maison
+//  ecrit partout depuis le 12.09 — on surveille l ECRAN pendant l attente
+//  (`data-view` de l entree active, le seul nom du menu qui ne se traduit
+//  pas). Des qu il n est plus « monat », on Y RETOURNE et l on recommence,
+//  trois passages au plus. Aucune garde n est touchee : la barre reste exigee,
+//  le panneau MONATSABSCHLUSS aussi, et CHAQUE passage perdu est NOMME dans le
+//  motif — un BLOCKED continue de dire lequel des deux manquait, l ecran lent
+//  ou l ecran parti.
+// ------------------------------------------------------------
+const PASSAGEN = 3;
+const BALKEN_S = 40;
+
+/** Le mot d une lecture qui n a pas abouti : il nomme CHAQUE passage, pour
+ *  qu on lise au registre si la barre a manque (ecran lent) ou si l ecran est
+ *  parti (renavigation). PUR — le banc le lit sans navigateur. */
+export function monatLeseWort(passagen) {
+  const p = Array.isArray(passagen) ? passagen : [];
+  return "l ecran « Monat & Statistik » ne rend pas la barre des mois"
+    + " (span.mp-l[title=\"YYYY-MM\"])"
+    + ` — ${p.length} passage(s) : `
+    + (p.length ? p.map((t, i) => `${i + 1}) ${t}`).join(" ; ") : "aucun passage n a ete tente");
+}
+
 /**
  * LES MOIS CLOS, LUS A L ECRAN DU PROFIL.
  *
@@ -80,19 +130,46 @@ async function ansicht(page, o, gruppe, eintrag, vue) {
  * Rend { ok, geschlossen:[...], angezeigt, ikone, grund } — un echec n est
  * JAMAIS fatal a lui seul : l appelant decide de ce qu il ne pose pas.
  */
-export async function monateGeschlossen(page, o) {
-  const nav = await ansicht(page, o, "STEUERUNG", "Monat & Statistik", "monat");
-  if (!nav.ok) return { ok: false, geschlossen: [], grund: `ecran « Monat & Statistik » non atteint : ${nav.grund}` };
-  //  (C) MonatView agrege toutes les semaines : la barre des mois peut mettre
-  //  du temps a paraitre. 40 s, et on dit ce qu on a vu si elle manque.
-  const da = await aufFaktWarten(page, (p) => p.evaluate(() => {
-    const mp = document.querySelector(".mp .mp-l");
-    return !!(mp && /^\d{4}-\d{2}$/.test(String(mp.getAttribute("title") || "")));
-  }), 40, 900);
-  if (!da.ok) {
-    return { ok: false, geschlossen: [],
-      grund: "l ecran « Monat & Statistik » ne rend pas la barre des mois (span.mp-l[title=\"YYYY-MM\"]) en 40 s" };
+export async function monateGeschlossen(page, o, opts = {}) {
+  //  Le banc seul serre ces trois-la (il ne dort pas quarante secondes) ; en
+  //  campagne personne ne les passe.
+  const runden = opts.passagen == null ? PASSAGEN : opts.passagen;
+  const balkenS = opts.balkenS == null ? BALKEN_S : opts.balkenS;
+  const pas = opts.pas == null ? 900 : opts.pas;
+  const passagen = [];
+  let balken = false;
+  for (let i = 0; i < runden && !balken; i++) {
+    const nav = await ansicht(page, o, "STEUERUNG", "Monat & Statistik", "monat");
+    if (!nav.ok) {
+      //  L ecran n est pas atteint : la session a pu tomber en plein lot. On
+      //  la releve UNE fois (l instrument, pas la recette), puis on rejoue le
+      //  passage ; une session qui ne revient pas se DIT et l on s arrete la.
+      const sitz = await sitzungNachholen(page, o, { wo: "monat_statistik" });
+      passagen.push(`ecran « Monat & Statistik » non atteint : ${nav.grund}`
+        + (sitz.noetig ? ` — session : ${sitz.lebt ? "relevee, on rejoue" : sitz.grund}` : ""));
+      if (sitz.noetig && !sitz.lebt) break;
+      continue;
+    }
+    //  (C) MonatView agrege toutes les semaines : la barre des mois peut mettre
+    //  du temps a paraitre. 40 s PAR PASSAGE — et l ecran est relu a CHAQUE
+    //  battement : parti, on cesse d attendre et l on y retourne.
+    const da = await aufFaktWarten(page, (p) => p.evaluate(() => {
+      const mp = document.querySelector(".mp .mp-l");
+      if (mp && /^\d{4}-\d{2}$/.test(String(mp.getAttribute("title") || ""))) return { balken: true };
+      const b = document.querySelector(".side-grp-items button.on");
+      const vue = b ? b.getAttribute("data-view") : null;
+      return vue === "monat" ? null : { balken: false, vue };
+    }), balkenS, pas);
+    if (!da.ok) { passagen.push(`${balkenS} s sur l ecran « monat » sans barre des mois`); continue; }
+    if (!da.wert.balken) {
+      passagen.push(`l ecran est parti sur « ${da.wert.vue || "aucune entree active"} » apres ${da.sekunden} s`
+        + " (le Service Worker du build precedent renavigue les fenetres a son activation, public/sw.js `activate`)"
+        + " — on y retourne");
+      continue;
+    }
+    balken = true;
   }
+  if (!balken) return { ok: false, geschlossen: [], passagen, grund: monatLeseWort(passagen) };
   const lu = await page.evaluate(() => {
     const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
     const mp = document.querySelector(".mp .mp-l");
@@ -115,12 +192,14 @@ export async function monateGeschlossen(page, o) {
       kopf: sec ? n((sec.querySelector(".sec-t") || {}).innerText || "") : null };
   });
   if (!lu.panel) {
-    return { ok: false, geschlossen: [], ...lu,
+    return { ok: false, geschlossen: [], ...lu, ...(passagen.length ? { passagen } : {}),
       grund: "l ecran « Monat & Statistik » ne rend aucun panneau MONATSABSCHLUSS (.sec-n = 🔒/📋 avec sa pastille)" };
   }
   const menge = new Set(lu.andere);
   if (lu.ikone === "🔒" && lu.angezeigt) menge.add(lu.angezeigt);
-  return { ok: true, geschlossen: [...menge].sort(), ...lu };
+  //  Les passages perdus restent au registre MEME quand la lecture aboutit :
+  //  un vert obtenu au deuxieme passage se lit comme tel.
+  return { ok: true, geschlossen: [...menge].sort(), ...lu, ...(passagen.length ? { passagen } : {}) };
 }
 
 /** LE MOIS DU RETRAIT EST-IL OUVERT ? Le mois que `monatsWache(deletedAt)`
@@ -128,7 +207,7 @@ export async function monateGeschlossen(page, o) {
  *  on le lit la, puis on le cherche parmi les mois clos lus a l ecran.
  *  Rend { bekannt, offen, monat, geschlossen, grund }. `bekannt:false` n est
  *  PAS « ouvert » : l appelant ne pose alors rien qu il devrait reprendre. */
-export async function monatOffen(page, o) {
+export async function monatOffen(page, o, opts = {}) {
   let monat = null;
   try {
     monat = String(await page.evaluate(() => {
@@ -136,7 +215,7 @@ export async function monatOffen(page, o) {
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
     }));
   } catch { monat = null; }
-  const r = await monateGeschlossen(page, o);
+  const r = await monateGeschlossen(page, o, opts);
   if (!r.ok || !/^\d{4}-\d{2}$/.test(String(monat || ""))) {
     return { bekannt: false, offen: null, monat,
       grund: r.grund || "le mois de l horloge de la page ne se lit pas", lu: r };

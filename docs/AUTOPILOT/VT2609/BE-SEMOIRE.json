@@ -430,6 +430,7 @@
    "nom": "be-hub",
    "fuer": [
     "einsatzleiter",
+    "gf",
     "lnb",
     "fahrgemeinschaft",
     "kraftstoff",
@@ -437,7 +438,8 @@
     "teamleiter",
     "projektmanager",
     "material",
-    "mitarbeiter"
+    "mitarbeiter",
+    "gf"
    ],
    "warum": "Le MOYEU BE-EL2, contrat de noms du pupitre (24.09) : « BE-EL2 Probekasten <jour> » jeudi (m01 et m02 confirmes, A-Nummer BE-EL2-A1, m01 aussi le vendredi), « BE-EL2 Zielkasten <jour> » vendredi sans homme, « BE-EL2 Anforderungskasten <jour> » vendredi avec un homme qui n est pas m01 ; depuis la decision n°5 (24.09), le Probekasten porte aussi m01 SEUL le SAMEDI 10.10 (la Freigabe-Probe sans paie : un Urlaub de ce samedi ne decompte aucun jour et ouvre quand meme la Freigabe). Seme EN PREMIER apres le Vorspiel, avant tout lot qui lit ces noms ; rejoue, il relit et ne repose que ce qui manque.",
    "verbraucher": [

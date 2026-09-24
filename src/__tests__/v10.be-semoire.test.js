@@ -304,6 +304,43 @@ describe("⑤ les semoirs SAAT : l ordre du conducteur, et des retraits sous con
     expect(gf.filter((f) => f.jouer).map((f) => f.s.nom)).toEqual(["kraftstoff-saat"]);
   });
 
+  // 24.09.2026 — UN CONSOMMATEUR HORS DE « fuer » NE FAIT PAS JOUER SON
+  // SEMOIR, ET RIEN NE LE DIT. `saatFaellig` ne retombe sur les profils des
+  // consommateurs QUE si `fuer` est absent (be-lauf.mjs) : des qu il est
+  // ecrit, il commande seul. Un profil oublie rend la precondition muette —
+  // le tour joue l ancre sans son objet, rend BLOCKED, et son motif accuse un
+  // semoir qui n a jamais ete appele. Mesure du 24.09 : « einsatzleiter:
+  // be-hub » nomme « gf:chefin-einsatzfreigabe-zurueck » dans ses
+  // consommateurs sans porter « gf » dans son `fuer` — un tour du seul profil
+  // gf ne posait donc pas le moyeu.
+  it("le `fuer` de chaque semoir couvre TOUS les profils de ses consommateurs", () => {
+    for (const s of TABLE.saat.filter((x) => !x.abbauVon && (x.verbraucher || []).length && (x.fuer || []).length)) {
+      const fuer = new Set(s.fuer);
+      const manque = [...new Set(s.verbraucher.map((v) => schluessel(v).profil))].filter((p) => !fuer.has(p));
+      expect(manque, `${s.profil}:${s.nom} : ses consommateurs ${manque.join(", ")} ne sont pas dans « fuer » — un tour de ce seul profil ne semerait rien pour eux`).toEqual([]);
+    }
+  });
+
+  // KETTE — la VRAIE table, la VRAIE fonction du conducteur, et le tour que la
+  // reprise du 24.09 va jouer : gf seul, ses deux gestes Kraftstoff et sa
+  // Freigabe-Probe rouges. Les quatre semoirs dont ces trois ancres dependent
+  // doivent etre joues, dans l ordre de la table, et eux seuls.
+  it("un tour du seul profil gf seme be-hub, kraftstoff-saat et la Freigabe-Probe", () => {
+    const rouges = {
+      "gf:chefin-fuel-annehmen": "BLOCKED",
+      "gf:chefin-fuel-ablehnen": "BLOCKED",
+      "gf:chefin-einsatzfreigabe-zurueck": "BLOCKED",
+    };
+    const joues = saatFaellig(TABLE.saat, "nach-vorspiel", { profile: ["gf"], register: registerAlles(rouges) })
+      .filter((f) => f.jouer).map((f) => `${f.s.profil}:${f.s.nom}`);
+    expect(joues).toEqual([
+      "einsatzleiter:be-hub",
+      "mitarbeiter:kraftstoff-saat",
+      "mitarbeiter:urlaub-samstag",
+      "gf:urlaub-samstag-genehmigen",
+    ]);
+  });
+
   it("be-hub-abbau attend que TOUS les consommateurs du moyeu soient PASS", () => {
     expect(HUB.verbraucher.length).toBeGreaterThan(10);
     for (const v of [HUB.verbraucher[0], HUB.verbraucher[HUB.verbraucher.length - 1], "lnb:lnb-entkoppeln"]) {
@@ -554,5 +591,89 @@ describe("⑧ le rejeu sous un autre compte (UMSPIELER) et les contrats de noms 
     expect(`${praefix} Stornokasten`).toBe(el2Name);
     const s = TABLE.saat.find((x) => x.profil === "einsatzleiter" && x.nom === "material-stornokasten");
     expect(s && s.verbraucher).toEqual(["material:material-kaskade-storno"]);
+  });
+});
+
+// ============================================================
+//  ⑨ LE CONSOMMATEUR DE « aufgabe-gestern » — 24.09.2026.
+//
+//  CE QUI A ETE MESURE. Le semoir posait bien sa tache sous l horloge de la
+//  veille (SAAT-BE-teamleiter.jsonl, PASS du 06:13), la tache etait bien sur
+//  l Überwachung du tour suivant — et l ancre consommatrice rendait
+//  `kritische_meldungen: []` (BEWEIS-BE-teamleiter.jsonl, l.74 et l.80). Le
+//  panneau de la cloche n etait pas vide : il etait REPLIE. La contre-preuve
+//  est dans le meme registre, au meme lancement du 17.09 : `glockeLesen`
+//  (teamleiter-1, qui deplie) lisait 90 entrees dont les escalades (l.2)
+//  pendant que cette ancre en lisait zero (l.18). NotificationCenter groupe
+//  « Zu erledigen » des six lignes (`GRUPPE_AB = 6`) et les groupes naissent
+//  fermes — aucun `.nc-item` dans le DOM. L escalade, `kritisch`, y est
+//  toujours. La precondition etait bonne, l instrument aveugle, et le BLOCKED
+//  accusait la decision du pupitre au lieu de la lecture.
+//
+//  CE BANC TIENT LA LECTURE, pas le monde : que l ancre deplie avant de lire,
+//  qu elle ne clique jamais une ligne (ouvrir une notification la marque LUE),
+//  qu un squelette de chargement ne passe pas pour une liste vide, que son
+//  verdict tienne a la marque du semoir et non aux escalades du monde, et
+//  qu une cloche muette sur une tache pourtant agee soit un FAIL — un defaut
+//  de l application — et non un BLOCKED d instrument.
+// ============================================================
+const LOT_TL2 = readFileSync(join(LOTS, "teamleiter-2.mjs"), "utf8");
+/** Le morceau de source entre deux reperes, ou null : une extraction ratee est
+ *  un verdict de CE bloc, jamais une erreur de chargement du fichier entier. */
+const stueck = (anfang, ende) => {
+  const i = LOT_TL2.indexOf(anfang);
+  if (i < 0) return null;
+  const j = LOT_TL2.indexOf(ende, i + anfang.length);
+  return j < 0 ? null : LOT_TL2.slice(i, j + ende.length);
+};
+const ANKER_ESK = stueck('"teamleiter-eskalation-aufgabe-fallige": async (page, o) =>', "\n  },\n");
+const AUFKLAPPEN = stueck("async function glockeAufklappen(", "\n}\n");
+
+describe("⑨ le consommateur d aufgabe-gestern lit la cloche DEPLIEE et ne touche rien", () => {
+  it("le panneau se deplie par le chevron, jamais par un mot, et un squelette ne passe pas pour une liste vide", () => {
+    expect(AUFKLAPPEN, "l outil glockeAufklappen manque a teamleiter-2.mjs").toBeTruthy();
+    expect(AUFKLAPPEN).toContain(".nc-gruppe-h");
+    expect(AUFKLAPPEN).toContain("nc-gruppe-pf");
+    expect(AUFKLAPPEN, "le chevron replie « ▸ » est le critere — un SIGNE, jamais un mot").toContain("▸");
+    expect(AUFKLAPPEN, "le squelette de chargement doit etre attendu").toContain(".nc-skel");
+    expect(AUFKLAPPEN, "un panneau illisible rend messbar:false, jamais une liste vide").toContain("messbar: false");
+    expect(AUFKLAPPEN, "le nombre de groupes restes replies est rendu").toContain("noch_zu");
+    expect(/einzeln zeigen|gruppieren|Alle als gelesen/.test(AUFKLAPPEN),
+      "aucun libelle traduit ne sert de critere (regle 2 du lot)").toBe(false);
+  });
+
+  it("l ancre passe par cet outil, referme la cloche, et ne clique jamais une ligne", () => {
+    expect(ANKER_ESK, "l ancre teamleiter-eskalation-aufgabe-fallige ne se lit pas").toBeTruthy();
+    expect(ANKER_ESK).toContain("glockeAufklappen(page)");
+    expect(ANKER_ESK).toContain("glockeSchliessen(page)");
+    expect(/\.nc-item[^\n]*\.click\(\)/.test(ANKER_ESK + (AUFKLAPPEN || "")),
+      "ouvrir une ligne de la cloche la marque LUE : une sonde ne le fait pas").toBe(false);
+    expect(/markGelesen|nc-alle|bestaetigen\(/.test(ANKER_ESK)).toBe(false);
+  });
+
+  it("le verdict tient a la marque du semoir, et ne confond pas l instrument avec l application", () => {
+    expect(ANKER_ESK).toBeTruthy();
+    expect(ANKER_ESK).toContain('const ESKAL_MARKE = "BE-TL eskal "');
+    expect(ANKER_ESK, "cloche illisible = instrument = BLOCKED")
+      .toMatch(/if \(!glocke\.messbar\)[\s\S]{0,260}statut: "BLOCKED"/);
+    expect(ANKER_ESK, "panneau lu a moitie = instrument = BLOCKED")
+      .toMatch(/if \(glocke\.noch_zu\)[\s\S]{0,260}statut: "BLOCKED"/);
+    expect(ANKER_ESK, "precondition absente = BLOCKED, et le semoir est nomme")
+      .toMatch(/if \(!gesaetAlt\.length\) \{[\s\S]{0,800}statut: "BLOCKED"/);
+    expect(ANKER_ESK).toContain("teamleiter:aufgabe-gestern");
+    expect(ANKER_ESK, "tache agee a l ecran et rien qui sonne = defaut d application = FAIL")
+      .toMatch(/if \(!unsere\.length\)[\s\S]{0,300}statut: "FAIL"/);
+    expect(ANKER_ESK, "une tache nee du jour qui serait escaladee = delai casse = FAIL")
+      .toMatch(/zuFrueh\.length\)[\s\S]{0,300}statut: "FAIL"/);
+    // L emission de la sentinelle est asynchrone (sendeAlle puis invalidation
+    // de la liste) : une seule lecture pourrait tomber AVANT. On relit.
+    expect(ANKER_ESK, "la cloche est relue avant de conclure au silence")
+      .toMatch(/for \(let versuch = 1; versuch <= 3; versuch\+\+\)/);
+  });
+
+  it("l ancre n ecrit rien : ni formulaire, ni boite de danger, ni rechargement", () => {
+    expect(ANKER_ESK).toBeTruthy();
+    expect(/aufgabeAnlegen|boxDurchlaufen|zeileKlick|page\.reload\(/.test(ANKER_ESK),
+      "la fiche dit « aucun geste du Teamleiter n est requis » : ce geste LIT").toBe(false);
   });
 });
