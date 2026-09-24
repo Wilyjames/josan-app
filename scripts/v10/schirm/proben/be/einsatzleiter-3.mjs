@@ -2747,6 +2747,16 @@ export const GESTE = {
   //  « offen » doit exister. Aucun ecran de l'Einsatzleitung ne peut la
   //  POSER — c'est le LN-Management qui la pose depuis son propre ecran.
   //  Sans question ouverte, le verdict est BLOCKED et il nomme la porte.
+  //
+  //  24.09.2026 (tour 6c) — LA PRECONDITION A SON SEMOIR, ET LA REPONSE SA
+  //  CIBLE. Le semoir SAAT « lnb:klaerung-el » (be/lnb-2.mjs) pose, sous le
+  //  compte lnb et AVANT ce profil, une Klärung « offen » sur le moyeu BE-EL2
+  //  quand cette ancre n est pas PASS (lnb-klaerung-fragen, qui la posait
+  //  aussi, se joue APRES l einsatzleiter et ne se rejoue plus une fois PASS).
+  //  On ne repond qu a une Klärung du LOT lnb (marque « VT2609-BE-LNB ») sur
+  //  un Kasten BE-EL2 : la reponse ne se reprend pas depuis cet ecran, et une
+  //  Klärung de la campagne n est jamais touchee. La reponse EST le retour du
+  //  semoir : le fil quitte les « offen ».
   // ==========================================================
   "einsatzleiter-durch-klaerung-ln": async (page, o) => {
     await frageAbbrechen(page);
@@ -2762,25 +2772,38 @@ export const GESTE = {
         grund: `aucune section « KLÄRUNGEN DES LN-MANAGEMENTS » sur l'écran Durchführung de la semaine du ${TAG} : `
           + "elle ne se rend que sous `darf && offeneFragen.length > 0` (src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx:383), "
           + "c'est-à-dire quand le LN-Management a posé au moins une Klärung au statut « offen » (klaerungRepository, src/modules/ln/klaerung.js). "
-          + "L'Einsatzleitung n'a aucune porte pour la poser elle-même. Précondition à fabriquer par le pupitre : une Klärung déposée "
-          + `sous le profil « lnb » sur une Schicht de la semaine du ${TAG}. Sections lues à l'écran : ${(vorher.abschnitte || []).join(" · ")}`,
+          + "L'Einsatzleitung n'a aucune porte pour la poser elle-même. Précondition : le semoir SAAT « lnb:klaerung-el » (be/lnb-2.mjs), "
+          + "joué par be-treiben avant ce profil, qui pose une Klärung « offen » sur le moyeu BE-EL2 (voir SAAT-BE-lnb.jsonl). "
+          + `Sections lues à l'écran : ${(vorher.abschnitte || []).join(" · ")}`,
       };
     }
 
-    const p = vorher.panels[0];
+    const LNB_MARKE = "VT2609-BE-LNB";
+    const pi = vorher.panels.findIndex((x) => `${x.frage || ""} ${x.text || ""}`.includes(LNB_MARKE)
+      && `${x.kopf || ""} ${x.frage || ""}`.includes("BE-EL2"));
+    if (pi < 0) {
+      return {
+        statut: "BLOCKED",
+        lu: { woche: an.woche.spanne, panels: vorher.panels.map((x) => ({ kopf: x.kopf, frage: x.frage })) },
+        grund: `la section « KLÄRUNGEN DES LN-MANAGEMENTS » porte ${vorher.panels.length} Klärung(s), mais AUCUNE du lot lnb `
+          + `(marque « ${LNB_MARKE} ») sur un Kasten BE-EL2 : ce sont des Klärungen de la campagne, et y répondre écrirait une `
+          + "réponse de l'Einsatzleitung que ce profil ne peut pas reprendre. Précondition : le semoir SAAT « lnb:klaerung-el » (be/lnb-2.mjs)",
+      };
+    }
+    const p = vorher.panels[pi];
     const identitaet = panelIdentitaet(p);
     const gleicheVorher = gleicheZaehlen(vorher, identitaet);
-    const oeffnen = await klaerungAntworten(page, "❓", 0, null, "oeffnen");
+    const oeffnen = await klaerungAntworten(page, "❓", pi, null, "oeffnen");
     if (!oeffnen.ok) return { statut: "BLOCKED", lu: { panel: p }, grund: `« 💬 Antworten » : ${oeffnen.grund}` };
     await warten(900);
     const antwort = `${MOTIF} — die Nacht war durchgehend besetzt; die Ist-Zeiten stehen in der Präsenz-Kontrolle.`;
-    const schreiben = await klaerungAntworten(page, "❓", 0, antwort, "schreiben");
+    const schreiben = await klaerungAntworten(page, "❓", pi, antwort, "schreiben");
     if (!schreiben.ok) return { statut: "FAIL", lu: { panel: p, oeffnen }, grund: schreiben.grund };
     await warten(400);
     // La boîte aux toasts se vide AVANT l'envoi : un toast d'une commande
     // antérieure (« ✓ Noch nicht bestätigt » au 2e tour) ne parle pas de celle-ci.
     await toastTexte(page);
-    const senden = await klaerungSenden(page, "❓", 0);
+    const senden = await klaerungSenden(page, "❓", pi);
     if (!senden.ok) return { statut: "FAIL", lu: { panel: p, oeffnen, schreiben }, grund: senden.grund };
 
     // L'EFFET, PAR CONCEPTION. `antworten` passe la Klärung à « beantwortet »

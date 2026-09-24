@@ -733,11 +733,16 @@ export const GESTE = {
   //      `ln_anfrage_erinnert` (« Mahnung n → Mahnung n+1 ») dans le domaine
   //      `ln`. C est la seule preuve possible d une RELANCE, dont l ecran ne
   //      montre rien de neuf — a condition de la MESURER, pas de la constater.
-  //      On COMPTE ces lignes AVANT le clic et APRES : une lecture qui aurait
-  //      ete vraie avant le geste ne prouve rien (9e forme du faux vert), et
-  //      quatorze jours de campagne en ont ecrit des dizaines. Les deux etats
-  //      se reconnaissent par la colonne « avant → apres » (`.vlf-wandel`), qui
-  //      porte des valeurs BRUTES : aucun catalogue ne les traduit.
+  //      24.09.2026 : on ne COMPTE plus les lignes (un compte sur une liste
+  //      mal attendue se lisait « plafonne », tours 5 a 6c). On lit, sous un
+  //      filtre ETROIT (Bereich ln, Tag, la Baustelle), les SIGNATURES des
+  //      traces — l identifiant de la reclamation (« #xxxxxxxx » du Bezug) et
+  //      le passage « avant → apres » (`.vlf-wandel`, valeurs BRUTES) — avant
+  //      et apres le clic : une signature NEUVE est la trace de CE geste (voir
+  //      `lnSpurenLesen`). Une lecture vraie avant le geste ne prouve toujours
+  //      rien (9e forme du faux vert).
+  //  (3) La porte parle d abord : un toast « err »/« warn » est un refus, et
+  //      le refus du droit (`torWache("ln")`) est une decision du pupitre.
   //
   //  L AIGUILLE EST NUE. Le titre de la carte vaut « 🛠 <Baustelle> »
   //  (LnManagementView.jsx l.678) ; le journal, lui, ecrit le titre SANS
@@ -754,23 +759,71 @@ export const GESTE = {
       return { ok: true, wo, seg };
     };
 
-    /** Les lignes du journal qui portent une reclamation ou une relance POUR
-     *  cette Baustelle. Le domaine et la recherche bornent la lecture ; le
-     *  couple « avant → apres » distingue les deux actes sans lire un mot
-     *  traduit. Rend aussi le compte reel et le plafond d affichage : un
-     *  plafond atteint interdit de conclure a une absence. */
-    const lnSpuren = async (nadel, sekunden) => {
-      const j = await verlaufLesen(page, o, { domaene: "ln", suche: nadel, sekunden });
-      if (!j.ok) return { ok: false, grund: j.grund, treffer: [], anzahl: 0 };
-      const treffer = (j.zeilen || []).filter((z) => {
-        if (!JSON.stringify(z).includes(nadel)) return false;
-        const w = String(z.wandel || "");
-        return /→\s*offen\b/.test(w) || /Mahnung\s*\d+\s*→\s*Mahnung\s*\d+/.test(w);
-      });
-      const gefiltert = String((j.zahl && j.zahl.gefiltert) || "");
-      const zahl = parseInt((gefiltert.match(/\d+/) || ["0"])[0], 10);
-      return { ok: true, treffer: treffer.slice(0, 6), anzahl: treffer.length,
-        gezeigt: (j.zeilen || []).length, gefiltert, gedeckelt: zahl > (j.zeilen || []).length };
+    /** 24.09.2026 (tours 5 a 6c) — LES TRACES DE CETTE BOX, SOUS UN FILTRE
+     *  ETROIT, LUES EN ENTIER, ET RECONNUES PAR LEURS VALEURS.
+     *
+     *  Ce qui rendait « plafond de 150 » : `verlaufLesen` n attendait que 8 s
+     *  (25 s apres le geste) une ligne dont le texte AFFICHE contienne
+     *  l aiguille, bornait sa lecture a 40 lignes, et le compte « gedeckelt »
+     *  valait `nombre du filtre > lignes rendues` — vrai des que l attente
+     *  echouait (tour 6c : « 2+ Einträge » et 0 ligne lue avant ; ecran encore
+     *  vide apres). Le plafond reel (`limit`, VerlaufView.jsx:252) n y etait
+     *  pour rien.
+     *
+     *  Ici : Bereich « ln », Zeitraum « Tag » (le jour de la PAGE, que la vue
+     *  pose a son ouverture, VerlaufView.jsx:262-273) et recherche = la
+     *  Baustelle (`verlaufSuchen` lit aussi les details, konsequenzen.js:
+     *  181-199). La liste est attendue par element jusqu a ce que le compte du
+     *  filtre (`.vlf-zahl`) et les lignes rendues disent la meme chose (240 s),
+     *  lue EN ENTIER. Chaque trace de reclamation porte l identifiant de SA
+     *  reclamation (« · #xxxxxxxx », `bezugText`, konsequenzen.js:155-165) et
+     *  son passage « — → offen » ou « Mahnung n → Mahnung n+1 » : ce couple
+     *  est la SIGNATURE d une trace, et deux gestes n en ecrivent jamais la
+     *  meme (le compteur de relances ne fait que monter). Le geste se prouve
+     *  par UNE signature neuve apres le clic — pas par un compte.
+     *  `gedeckelt` ne vaut plus que pour le vrai plafond : plus de lignes
+     *  filtrees que la vue n en rend. */
+    const REKLAMATION = (w) => /→\s*offen\b/.test(String(w || "")) || /Mahnung\s*\d+\s*→\s*Mahnung\s*\d+/.test(String(w || ""));
+    const signatur = (z) => `${(String(z.bezug || "").match(/#[0-9a-f]{8}/i) || ["#?"])[0]}|${String(z.wandel || "").replace(/\s+/g, " ").trim()}`;
+    const lnSpurenLesen = async (suche) => {
+      const wo = await zumBereich(page, o, "PROTOKOLL", "Verlauf (wer hat was getan)", "verlauf");
+      if (!wo.ok) return { ok: false, grund: wo.grund, zeilen: [] };
+      const da = await abwarten(page, () => (document.querySelector(".vlf .vlf-filter") ? { da: true } : null), null, 240);
+      if (!da) return { ok: false, grund: "l ecran Verlauf ne rend pas sa barre de filtres (.vlf .vlf-filter) en 240 s", zeilen: [] };
+      await setzeWert(page, ".vlf-filter select.vlf-einheit", "tag");
+      await setzeWert(page, ".vlf-filter select.inp:not(.vlf-einheit)", "ln");
+      await setzeWert(page, ".vlf-filter input.vlf-such", suche);
+      const stand = await bisWahr(() => page.evaluate((q) => {
+        const n = (x) => String(x || "").replace(/\s+/g, " ").trim();
+        const such = document.querySelector(".vlf-filter input.vlf-such");
+        const einheit = document.querySelector(".vlf-filter select.vlf-einheit");
+        const bereich = document.querySelector(".vlf-filter select.inp:not(.vlf-einheit)");
+        const zahlText = n((document.querySelector(".vlf-zahl") || {}).innerText);
+        const zahl = parseInt((zahlText.match(/\d+/) || ["-1"])[0], 10);
+        const zeilen = [...document.querySelectorAll(".vlf-e")].map((e) => ({
+          zeit: n((e.querySelector(".vlf-zeit") || {}).innerText),
+          aktion: n((e.querySelector(".vlf-akt") || {}).innerText),
+          wer: n((e.querySelector(".vlf-e-m .kf-chip") || {}).innerText).slice(0, 120),
+          bezug: n((e.querySelector(".vlf-ref") || {}).innerText),
+          wandel: n((e.querySelector(".vlf-wandel") || {}).innerText).slice(0, 160),
+          grund: n((e.querySelector(".vlf-grund") || {}).innerText).slice(0, 240),
+        }));
+        const leer = !!document.querySelector(".vlf .empty");
+        const gefiltert = !!such && such.value === q && !!einheit && einheit.value === "tag";
+        const stabil = gefiltert && zahl >= 0 && ((zahl === 0 && leer) || (zeilen.length > 0 && zeilen.length === Math.min(zahl, 150)));
+        return { zahlText, zahl, zeilen, leer, stabil, bereich: bereich ? bereich.value : null };
+      }, suche), (s) => s.stabil, 240);
+      const s = stand.wert || { zeilen: [], zahl: -1, zahlText: "" };
+      if (!stand.ok) return { ok: false, grund: `la liste filtree du Verlauf ne se stabilise pas en 240 s (compte « ${s.zahlText || "illisible"} », ${s.zeilen.length} ligne(s) rendue(s))`, zeilen: s.zeilen };
+      return { ok: true, zahl: s.zahl, zahlText: s.zahlText, bereich: s.bereich, zeilen: s.zeilen, gedeckelt: s.zahl > s.zeilen.length };
+    };
+    /** Les signatures des traces de reclamation de la liste lue. */
+    const lnSpuren = async (nadel) => {
+      const j = await lnSpurenLesen(nadel);
+      if (!j.ok) return { ok: false, grund: j.grund, signaturen: [], treffer: [] };
+      const treffer = j.zeilen.filter((z) => REKLAMATION(z.wandel));
+      return { ok: true, zahl: j.zahl, zahlText: j.zahlText, bereich: j.bereich, gedeckelt: j.gedeckelt,
+        signaturen: treffer.map(signatur), treffer };
     };
 
     /** LA BOX ET SON BOUTON DE RECLAMATION, par une regle qui ne lit aucun
@@ -847,9 +900,18 @@ export const GESTE = {
         grund: "la carte de la box ne rend aucun titre lisible (.ln-card-t vide une fois le pictogramme retire) : sans nom de Baustelle, aucune trace du journal ne peut etre rattachee a ce geste" };
     }
 
-    // (1) LE COMPTE D AVANT. Sans lui, toute ligne du domaine « ln » ecrite il
-    //     y a quatorze jours declarerait la relance posee.
-    const vorher = await lnSpuren(nadel, 8);
+    // (1) LES SIGNATURES D AVANT. Sans elles, une trace ecrite par un tour
+    //     precedent (ou par le lot lnb sur la meme box) declarerait le geste
+    //     pose. On ne clique pas si on ne peut pas prouver ensuite.
+    const vorher = await lnSpuren(nadel);
+    if (!vorher.ok) {
+      return { statut: "BLOCKED", lu: { box, nadel, journal_vorher: vorher },
+        grund: `le Verlauf n a pas pu etre lu AVANT le geste (${vorher.grund}) : sans les traces d avant, la reclamation ne se prouverait pas — rien n a ete clique` };
+    }
+    if (vorher.gedeckelt) {
+      return { statut: "BLOCKED", lu: { box, nadel, journal_vorher: { zahl: vorher.zahl, zahlText: vorher.zahlText } },
+        grund: `meme filtre etroit (Bereich ln, Tag, « ${nadel} »), le Verlauf rend plus de lignes (${vorher.zahl}) que la vue n en affiche (plafond de 150, VerlaufView.jsx:252) : rien n a ete clique` };
+    }
 
     // Retour a l ecran LN : la lecture du journal a change de vue.
     const zurueck = await zumLn();
@@ -882,23 +944,40 @@ export const GESTE = {
     // (B) La porte peut mettre une a trois minutes sous le balayage : on
     // attend son toast par element avant de relire, et on ne recharge pas.
     const toasts = await toastAbwarten(page, 200);
-    const nachKnopf = (await boxAbwarten(nadel, 240)).wert;
+    // LA REPONSE DE LA PORTE D ABORD (24.09.2026). Un toast « err »/« warn »
+    // est un refus : « Kein Team auf dieser Baustelle » (hooks.js
+    // `lnAnfordern`), ou, depuis le correctif du meme jour, le motif de
+    // `torWache("ln")` — « Keine Berechtigung: Rolle „Teamleiter“ darf im
+    // Bereich „Leistungsnachweise“ nicht schreiben ». La matrice `ln`
+    // (roles.js, SCHREIB_BEREICHE.ln.standard) ne porte que master, chefin et
+    // lnb, alors que le document donne ce geste au Teamleiter (BE-PLAN S60,
+    // « chasser, pas décider ») : c est une DECISION DE DROIT, au pupitre.
+    const refus = toasts.find((t) => t.typ === "err" || t.typ === "warn") || null;
+    const RECHT = "DECISION DU PUPITRE : la matrice d ecriture `ln` (roles.js, SCHREIB_BEREICHE.ln.standard = master, chefin, lnb ; surcharge par les Stammdaten « Schreibrechte ») ne donne pas au Teamleiter la porte `lnAnfrageRepository.anfordern` (anfrageRepository.js:146-150, torWache(\"ln\")), que le document lui attribue (BE-PLAN S60, « réclamer un Nachweis — chasser, pas décider »). Donner `ln` au Teamleiter lui ouvrirait AUSSI le depot et l acceptation des LN (meme domaine) ; un domaine propre a la reclamation serait une decision de conception";
+    const nachKnopf = refus ? null : (await boxAbwarten(nadel, 240)).wert;
     await schreibungenAbwarten(page, 240);
 
-    // (2) LE COMPTE D APRES.
-    const nachher = await lnSpuren(nadel, 25);
+    // (2) LES SIGNATURES D APRES, sous le meme filtre etroit.
+    const nachher = refus ? { ok: false, grund: "non lu : la porte a refuse", signaturen: [], treffer: [] } : await lnSpuren(nadel);
+    const vorSet = new Set(vorher.signaturen);
+    const neue = (nachher.treffer || []).filter((z) => !vorSet.has(signatur(z)));
 
-    const gewachsen = vorher.ok && nachher.ok && nachher.anzahl > vorher.anzahl;
     const lu = {
       box, nadel, boite: boite.boite ? boite : "aucune boite (le clic agit directement)",
       klick: { im_bild: clic.im_bild, panel_mit_depot: clic.panel_mit_depot },
       knopf_vorher: clic.knopf, knopf_nachher: nachKnopf && nachKnopf.knopf,
       knopf_gewechselt: !!(nachKnopf && nachKnopf.knopf !== clic.knopf),
       toasts,
-      journal_vorher: { anzahl: vorher.anzahl, gefiltert: vorher.gefiltert, gedeckelt: vorher.gedeckelt, ok: vorher.ok },
-      journal_nachher: { anzahl: nachher.anzahl, gefiltert: nachher.gefiltert, gedeckelt: nachher.gedeckelt, ok: nachher.ok, zeilen: nachher.treffer },
-      journal_gewachsen: gewachsen,
+      journal_filtre: { bereich: vorher.bereich, zeitraum: "Tag (jour de la page)", suche: nadel },
+      journal_vorher: { zahl: vorher.zahl, zahlText: vorher.zahlText, signaturen: vorher.signaturen.slice(0, 12) },
+      journal_nachher: { ok: nachher.ok, zahl: nachher.zahl, zahlText: nachher.zahlText, gedeckelt: nachher.gedeckelt, signaturen: (nachher.signaturen || []).slice(0, 12) },
+      eigene_spur: neue.length ? neue[0] : null,
     };
+    if (refus) {
+      lu.rueckweg = "rien n a ete ecrit : la porte a refuse";
+      return { statut: "BLOCKED", lu,
+        grund: `la porte refuse la reclamation : « ${refus.text} »${/Berechtigung/.test(refus.text) ? ` — ${RECHT}` : ""}` };
+    }
     if (!nachKnopf) {
       return { statut: "FAIL", lu, grund: "apres le clic, la box ne rend plus son bouton de reclamation (« 📨 » sans title) en 240 s : le panneau a disparu au lieu de rendre « Erneut erinnern »" };
     }
@@ -910,20 +989,36 @@ export const GESTE = {
     // nomme : une reclamation ouverte sur l Anforderungskasten du moyeu, et
     // ses cloches chez l homme qui y est pose.
     lu.rueckweg = "reclamation ouverte sur « BE-EL2 Anforderungskasten » : elle ne se ferme que par un depot LN (profil ln) ; ni ce profil ni la cascade du Kasten ne la retirent";
-    if (gewachsen) return { statut: "PASS", lu };
+    // LE PASS : UNE trace de reclamation dont la signature (#reclamation,
+    // passage) n existait pas avant le clic — ecrite par CE geste.
+    if (neue.length) return { statut: "PASS", lu };
     if (toasts.some((t) => KOLLISION.test(t.text))) {
       return { statut: "BLOCKED", lu, grund: "collision d ecriture sur la liste des reclamations : la reprise a renonce (REZEPTE §6)" };
     }
-    if (!vorher.ok || !nachher.ok) {
+    if (!nachher.ok) {
       return { statut: "BLOCKED", lu,
-        grund: `l ecran Verlauf n a pas pu etre lu de part et d autre du geste (${vorher.grund || nachher.grund}) : sans ces deux comptes, la relance ne se prouve pas, et le libelle du bouton ne le peut pas non plus au rejeu` };
+        grund: `le Verlauf n a pas pu etre relu APRES le geste (${nachher.grund}) : la trace de la reclamation ne se prouve pas, et le libelle du bouton ne le peut pas au rejeu` };
     }
-    if (vorher.gedeckelt || nachher.gedeckelt) {
+    if (nachher.gedeckelt) {
       return { statut: "BLOCKED", lu,
-        grund: `le journal filtre rend plus de lignes que l ecran n en affiche (plafond de 150, VerlaufView.jsx l.252) : le compte des traces de « ${nadel} » n est pas fiable, aucun verdict ne se prend sur une liste tronquee` };
+        grund: `meme filtre etroit (Bereich ln, Tag, « ${nadel} »), le Verlauf rend plus de lignes (${nachher.zahl}) que la vue n en affiche (plafond de 150, VerlaufView.jsx:252) : aucune signature neuve lue, aucun verdict sur une liste tronquee` };
+    }
+    // NI TOAST NI TRACE : la porte a-t-elle refuse EN SILENCE ? Avant le
+    // correctif de hooks.js (24.09), son refus finissait dans
+    // `unhandledrejection`. Il laisse pourtant sa ligne au Verlauf
+    // (`zugriff_verweigert`, torwache.js → verlauf.js `zugriffVerweigert`,
+    // une par jour, porte et role), qu on lit sous le meme filtre.
+    if (!toasts.length) {
+      const zv = await lnSpurenLesen("zugriff_verweigert");
+      const stumm = zv.ok ? zv.zeilen.find((z) => /Berechtigung/.test(z.grund) && /anfordern/.test(`${z.bezug} ${z.grund}`)) : null;
+      lu.stummer_refus = stumm || (zv.ok ? null : zv.grund);
+      if (stumm) {
+        return { statut: "BLOCKED", lu,
+          grund: `aucun toast et aucune trace de reclamation neuve, et le Verlauf porte le refus de la porte (« ${stumm.grund} », ${stumm.zeit}) : la porte a refuse EN SILENCE (build sans le correctif de hooks.js du 24.09) — ${RECHT}` };
+      }
     }
     return { statut: "FAIL", lu,
-      grund: `le clic a ete pose et le journal du domaine « ln » ne gagne AUCUNE ligne « → offen » ni « Mahnung n → Mahnung n+1 » pour « ${nadel} » (${vorher.anzahl} avant, ${nachher.anzahl} apres) : la reclamation n a pas ete enregistree${lu.knopf_gewechselt ? "" : ", et le libelle du bouton n a pas bascule non plus"}` };
+      grund: `le clic a ete pose et le Verlauf (Bereich ln, Tag, « ${nadel} ») ne porte AUCUNE trace « → offen » ni « Mahnung n → Mahnung n+1 » dont la signature soit neuve (${vorher.signaturen.length} avant, ${(nachher.signaturen || []).length} apres) : la reclamation n a pas ete enregistree${lu.knopf_gewechselt ? "" : ", et le libelle du bouton n a pas bascule non plus"}${toasts.length ? ` — l ecran a dit : « ${toasts.map((t) => t.text).join(" · ").slice(0, 200)} »` : ""}` };
   },
 
   // ============================================================

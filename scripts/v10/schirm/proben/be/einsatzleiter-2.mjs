@@ -168,6 +168,8 @@ import {
   hausTuerMessen, hausReste, hausProbeAnlegen, hausProbeRueckbau,
   einquartieren as ukEinquartieren, karteLesen as ukKarteLesen,
 } from "./unterkunft-1.mjs";
+// 24.09.2026 — le contrat des boxes de la famille lnb (semoir « lnb-boxen »).
+import { lnbBoxenVon, LNB_FAMILIE, LNB_UHRZEIT, LNB_RECHNUNG } from "./_lnb-boxen.mjs";
 
 // ------------------------------------------------------------
 //  LE TEMPS QU ON LAISSE A UNE ECRITURE. `schreibFile` repose 400 ms avant
@@ -2842,6 +2844,161 @@ export const BE_HUB = { m01: HUB_M01, m02: HUB_M02, anr: HUB_ANR, kunde: HUB_KUN
 export { arbeitsWoche, eigeneKarten, kastenOeffnen, teamZeilen, spaltenTag, farbeAufKarte };
 
 // ============================================================
+//  24.09.2026 — LES BOXES DE LA FAMILLE lnb (semoir SAAT « lnb-boxen »).
+//
+//  Le contrat de noms vit dans ./_lnb-boxen.mjs (lu aussi par lnb-1, lnb-2 et
+//  lnb-3) : une box PAR ANCRE lnb qui consomme une box, plus une seconde pour
+//  les deux ancres de deplacement, et deux boxes de la fenetre de la sequence
+//  finale (Rechnung, Postfach). Toutes portent « BE-EL2 LNB-<role> <jour> »,
+//  aucune ne porte d homme (aucune Schicht, donc ni paie, ni board, ni
+//  cloche chez un Mitarbeiter) ; celles du tour vivent le LUNDI de la semaine
+//  du geste, la box Rechnung SEULE le DIMANCHE.
+//
+//  CE QUE LE SEMOIR FAIT, box par box, dans l ordre de la table :
+//   · une box « erneuern » deja presente est RETIREE (× du Kasten, boite
+//     remplie de son motif et du mot LÖSCHEN, `beKastenLoeschen` — la cascade
+//     `baustellenLoeschplan` vise le NOM dans toutes les semaines et emporte
+//     ce qui s y rattache : LN, Tankbeleg-Zuordnungen, fichiers, reclamations ;
+//     ce ne sont que des objets de la famille, deja prouves au registre), puis
+//     REPOSEE neuve : l etat qu un tour a laisse (depot, acceptation,
+//     « per WhatsApp erhalten », deplacement) ne se relit jamais au suivant ;
+//   · une box de la fenetre (Rechnung, Postfach) n est posee que si elle
+//     manque (aucun tour ne la consomme ; la restauration de la photo A la
+//     rend neuve apres chaque fenetre) ; une box posee deux fois, ou portant
+//     un homme, ou hors de sa colonne, est retiree puis reposee ;
+//   · la box Rechnung recoit son A-Nummer (lue avant d etre ecrite).
+//  Puis UN rechargement, et la relecture qui fait foi : chaque titre une fois,
+//  sur SA colonne, sans homme, l A-Nummer relue.
+//
+//  LE TEMPS. be-treiben coupe un semoir a 20 min (`lauf(args, 20 * 60)`,
+//  demarrage du navigateur et relecture compris) : au-dela de LNB_BUDGET_MS,
+//  le semoir ne COMMENCE plus de box, il rend FAIL en nommant celles qui
+//  manquent (le tour continue, leurs ancres rendent BLOCKED en nommant la
+//  precondition). Les boxes de la fenetre, posees une fois pour toutes,
+//  passent EN TETE : un budget epuise par le recyclage ne les prive jamais.
+//
+//  LE RETRAIT « lnb-boxen-abbau » retire TOUTES les boxes de la famille par
+//  la meme porte, puis un rechargement ; le conducteur ne le joue qu en fin
+//  de tour complet, quand tous les consommateurs sont PASS (BE-SEMOIRE.json).
+// ============================================================
+const LNB_BUDGET_MS = 13 * 60 * 1000;
+
+/** L A-Nummer du jour `d` du Kasten `titel` : lue, et posee si `soll` differe. */
+async function lnbAnrSichern(page, o, titel, d, soll) {
+  const auf = await kastenAufTitel(page, o, titel, d);
+  if (!auf.ok) return { ok: false, grund: `« ${titel} » ne s ouvre pas pour son A-Nummer : ${auf.grund}` };
+  const ab = await tagAbschnitt(page, d);
+  if (!ab.ok) { await kastenSchliessen(page); return { ok: false, grund: ab.grund }; }
+  const vor = await tagFeld(page, ab.index, "anr", null);
+  let r = { ok: true, schon: true, wert: vor.wert };
+  if (!vor.ok || vor.wert !== soll) {
+    const w = await tagFeld(page, ab.index, "anr", soll);
+    r = w.ok ? { ok: true, schon: false, vorher: vor.wert || "", wert: w.wert } : { ok: false, grund: w.grund };
+    await o.attendre(SCHREIBEN_MS);
+  }
+  await kastenSchliessen(page);
+  return r;
+}
+
+/** Relit l A-Nummer du jour `d` du Kasten `titel` (apres le rechargement). */
+async function lnbAnrLesen(page, o, titel, d) {
+  const auf = await kastenAufTitel(page, o, titel, d);
+  if (!auf.ok) return { ok: false, grund: auf.grund };
+  const ab = await tagAbschnitt(page, d);
+  const r = ab.ok ? await tagFeld(page, ab.index, "anr", null) : { ok: false, grund: ab.grund };
+  await kastenSchliessen(page);
+  return r;
+}
+
+export async function lnbBoxenSichern(page, o, g) {
+  const t0 = Date.now();
+  const tag = tagVon(g);
+  // Les boxes de la fenetre (jamais recyclees) d abord, puis celles du tour.
+  const boxen = lnbBoxenVon(tag).sort((a, b) => Number(!!a.erneuern) - Number(!!b.erneuern));
+  const grundText = grundMarke("lnb-boxen", g);
+  const r = { tag, boxen: [], budget_s: LNB_BUDGET_MS / 1000 };
+  const w = await arbeitsWoche(page, o, g);
+  if (!w.ok) return { ...r, ok: false, statut: "BLOCKED", grund: `semaine du geste introuvable au Wochenplan : ${w.grund}` };
+  r.woche = { kw: w.kw, montag: w.montag };
+  for (const b of boxen) {
+    const e = { rolle: b.rolle, titel: b.titel, spalte: b.spalte, anker: b.anker, erneuern: !!b.erneuern };
+    r.boxen.push(e);
+    if (Date.now() - t0 > LNB_BUDGET_MS) { e.ok = false; e.grund = `non commencee : le budget du semoir (${LNB_BUDGET_MS / 60000} min) est epuise`; continue; }
+    const aw = await arbeitsWoche(page, o, g);
+    if (!aw.ok) { e.ok = false; e.grund = `semaine perdue : ${aw.grund}`; continue; }
+    const vorhanden = await eigeneKarten(page, b.titel);
+    e.vorher = vorhanden.map((k) => ({ spalte: k.d, namen: k.namen, uhrzeit: k.uhrzeit }));
+    const schief = vorhanden.length > 1 || vorhanden.some((k) => k.d !== b.spalte || (k.namen || []).length > 0);
+    if (vorhanden.length && (b.erneuern || schief)) {
+      const weg = await beKastenLoeschen(page, o, g, b.titel, grundText);
+      e.entfernt = weg;
+      if (!weg.ok) { e.ok = false; e.grund = `la box du tour precedent ne se retire pas : ${weg.grund}`; continue; }
+    }
+    const gelegt = await beKastenPosieren(page, o, g, b.titel, b.spalte, { uhrzeit: LNB_UHRZEIT });
+    e.gelegt = { ok: gelegt.ok, neu: !!gelegt.neu, grund: gelegt.grund || null };
+    if (!gelegt.ok) { e.ok = false; e.grund = gelegt.grund; continue; }
+    if (b.anr) {
+      e.anr = await lnbAnrSichern(page, o, b.titel, b.spalte, b.anr);
+      if (!e.anr.ok) { e.ok = false; e.grund = `A-Nummer « ${b.anr} » : ${e.anr.grund}`; continue; }
+    }
+    e.ok = true;
+  }
+  // UN rechargement, apres que les ecritures sont parties, puis la relecture.
+  r.schreibungen = await schreibungenAbwarten(page, HUB_SEK);
+  await page.reload({ waitUntil: "networkidle2" });
+  const seite = await bis(async () => (await page.evaluate(() => !!document.querySelector(".side-nav"))) || null, { sekunden: 60, pas: 500 });
+  if (!seite.ok) return { ...r, ok: false, grund: "aucune barre laterale apres le rechargement du semis lnb" };
+  const w2 = await arbeitsWoche(page, o, g);
+  if (!w2.ok) return { ...r, ok: false, grund: `semaine du geste non retrouvee apres le rechargement : ${w2.grund}` };
+  const fehlen = [];
+  for (const b of boxen) {
+    const e = r.boxen.find((x) => x.titel === b.titel);
+    // Une box qui n a pas pu etre retiree puis reposee n est PAS neuve, meme
+    // si elle se relit a sa place : son ancre la trouverait consommee.
+    if (e && e.ok === false) { fehlen.push(`« ${b.titel} » : ${e.grund}`); continue; }
+    const relu = await bis(async () => {
+      const k = await eigeneKarten(page, b.titel);
+      return k.length === 1 && k[0].d === b.spalte ? k : null;
+    }, { sekunden: 45 });
+    const karten = relu.wert || await eigeneKarten(page, b.titel);
+    e.relu = karten.map((k) => ({ spalte: k.d, namen: k.namen, uhrzeit: k.uhrzeit }));
+    if (!relu.ok) { fehlen.push(`« ${b.titel} » se relit ${karten.length} fois (colonnes ${karten.map((k) => k.d).join(", ") || "aucune"}) au lieu d une fois sur la colonne ${b.spalte}${e.grund ? ` — ${e.grund}` : ""}`); continue; }
+    if ((karten[0].namen || []).length) { fehlen.push(`« ${b.titel} » porte des hommes (${karten[0].namen.join(", ")}) : une box de la famille n en porte aucun`); continue; }
+    if (b.anr) {
+      const a = await lnbAnrLesen(page, o, b.titel, b.spalte);
+      e.anr_relu = a.ok ? a.wert : null;
+      if (!a.ok || a.wert !== b.anr) fehlen.push(`« ${b.titel} » : l A-Nummer se relit « ${a.ok ? a.wert : a.grund} » au lieu de « ${b.anr} »`);
+    }
+  }
+  r.dauer_s = Math.round((Date.now() - t0) / 1000);
+  r.ok = !fehlen.length;
+  r.grund = r.ok ? "" : fehlen.join(" ; ");
+  r.laesst_im_monde = `${boxen.length} Kästen « ${LNB_FAMILIE}<role> ${tag} » sans homme dans la semaine du geste (horaire ${LNB_UHRZEIT} ; les boxes du tour le lundi, la box Rechnung seule le dimanche avec l A-Nummer ${LNB_RECHNUNG.anr}). `
+    + "Ce que les ancres lnb y deposent (temoins PNG « vt2609-be-lnb-* », acceptations, Zeitraum, marquage WhatsApp, deplacement) reste jusqu au semis suivant, qui retire et repose les boxes du tour, ou jusqu au retrait « lnb-boxen-abbau ». "
+    + "Aucune Schicht, aucune paie, aucune cloche chez un Mitarbeiter ; l A-Nummer de la box Rechnung entre dans les « unbekannte Nummern » des Projekte tant que la box vit.";
+  return r;
+}
+
+export async function lnbBoxenAbbauen(page, o, g) {
+  const tag = tagVon(g);
+  const boxen = lnbBoxenVon(tag);
+  const grundText = grundMarke("lnb-boxen-abbau", g);
+  const out = { tag, boxen: {} };
+  for (const b of boxen) out.boxen[b.titel] = await beKastenLoeschen(page, o, g, b.titel, grundText);
+  out.schreibungen = await schreibungenAbwarten(page, HUB_SEK);
+  await page.reload({ waitUntil: "networkidle2" });
+  const seite = await bis(async () => (await page.evaluate(() => !!document.querySelector(".side-nav"))) || null, { sekunden: 60, pas: 500 });
+  const w = seite.ok ? await arbeitsWoche(page, o, g) : { ok: false, grund: "aucune barre laterale apres le rechargement" };
+  const reste = [];
+  if (w.ok) for (const b of boxen) if ((await eigeneKarten(page, b.titel)).length) reste.push(b.titel);
+  const nichtWeg = boxen.filter((b) => !(out.boxen[b.titel] && out.boxen[b.titel].ok)).map((b) => `${b.titel} : ${out.boxen[b.titel] && out.boxen[b.titel].grund}`);
+  out.reste = reste;
+  out.ok = w.ok && !reste.length && !nichtWeg.length;
+  out.grund = out.ok ? "" : (w.ok ? `restent apres le rechargement : ${reste.join(", ") || "aucune"}${nichtWeg.length ? ` ; ${nichtWeg.join(" ; ")}` : ""}` : w.grund);
+  return out;
+}
+
+// ============================================================
 //  LA TABLE DES GESTES. L ordre est celui de la chaine : la creation
 //  precede la modification, et la precondition precede le geste.
 // ============================================================
@@ -4282,6 +4439,27 @@ export const SAAT = {
     // geste le suivait dans le meme lauf.
     ZUSTAND.hub = { ok: false, abgebaut: true, abbau: r };
     return r.ok ? { statut: "PASS", lu: r } : { statut: "FAIL", lu: r, grund: r.grund || "le moyeu se relit encore apres son retrait" };
+  },
+
+  // ------------------------------------------------------------
+  //  24.09.2026 · « lnb-boxen » — UNE BOX NEUVE PAR ANCRE lnb, A CHAQUE TOUR.
+  //  Voir `lnbBoxenSichern` et ./_lnb-boxen.mjs. Joue par be-treiben apres
+  //  be-hub, avant tout profil ; le registre est SAAT-BE-einsatzleiter.jsonl.
+  //  « lnb-boxen-abbau » retire toute la famille (fin de tour complet, quand
+  //  tous les consommateurs sont PASS — BE-SEMOIRE.json).
+  // ------------------------------------------------------------
+  "lnb-boxen": async (page, o, g) => {
+    let r;
+    try { r = await lnbBoxenSichern(page, o, g); }
+    catch (e) { r = { ok: false, grund: `le semis des boxes lnb a rompu : ${String((e && e.message) || e).slice(0, 200)}` }; }
+    if (r.ok) return { statut: "PASS", lu: r };
+    return { statut: r.statut || "FAIL", lu: r, grund: r.grund || "les boxes de la famille lnb ne se relisent pas selon le contrat" };
+  },
+  "lnb-boxen-abbau": async (page, o, g) => {
+    let r;
+    try { r = await lnbBoxenAbbauen(page, o, g); }
+    catch (e) { r = { ok: false, grund: `le retrait des boxes lnb a rompu : ${String((e && e.message) || e).slice(0, 200)}` }; }
+    return r.ok ? { statut: "PASS", lu: r } : { statut: "FAIL", lu: r, grund: r.grund || "une box de la famille lnb se relit encore apres son retrait" };
   },
 
   // ------------------------------------------------------------

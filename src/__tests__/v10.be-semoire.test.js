@@ -231,13 +231,13 @@ describe("⑤ les semoirs SAAT : l ordre du conducteur, et des retraits sous con
     expect(fautes).toEqual([]);
   });
 
-  it("l ordre du conducteur : menages, be-hub, ziel-el, aufgabe-gestern, kraftstoff-saat, material-uebergabe-saat, lohnabrechnung-m01 puis la Freigabe-Probe apres le Vorspiel ; en fin de tour les retraits, be-hub-abbau en dernier", () => {
+  it("l ordre du conducteur : menages, be-hub, lnb-boxen, ziel-el, aufgabe-gestern, kraftstoff-saat, material-uebergabe-saat, lohnabrechnung-m01 puis la Freigabe-Probe et la Klärung du moyeu apres le Vorspiel ; en fin de tour les retraits, lnb-boxen-abbau puis be-hub-abbau en dernier", () => {
     const tour = { profile: PROFILE, register: registerAlles({ "lnb:lnb-entkoppeln": "BLOCKED", "einsatzleiter:einsatzleiter-todos-ziele-bericht": "BLOCKED" }) };
     expect(saatFaellig(TABLE.saat, "nach-vorspiel", tour).map((f) => `${f.s.profil}:${f.s.nom}`))
-      .toEqual(["fahrgemeinschaft:fg-reste-abbau", "kraftstoff:ks-reste-abbau", "unterkunft:uk-reste-abbau", "einsatzleiter:be-hub", "teamleiter:ziel-el", "teamleiter:aufgabe-gestern", "mitarbeiter:kraftstoff-saat", "material:material-uebergabe-saat", "lohn:lohnabrechnung-m01",
-        "mitarbeiter:urlaub-samstag", "gf:urlaub-samstag-genehmigen"]);
+      .toEqual(["fahrgemeinschaft:fg-reste-abbau", "kraftstoff:ks-reste-abbau", "unterkunft:uk-reste-abbau", "einsatzleiter:be-hub", "einsatzleiter:lnb-boxen", "teamleiter:ziel-el", "teamleiter:aufgabe-gestern", "mitarbeiter:kraftstoff-saat", "material:material-uebergabe-saat", "lohn:lohnabrechnung-m01",
+        "mitarbeiter:urlaub-samstag", "gf:urlaub-samstag-genehmigen", "lnb:klaerung-el"]);
     expect(saatFaellig(TABLE.saat, "ende", tour).map((f) => `${f.s.profil}:${f.s.nom}`))
-      .toEqual(["lohn:lohnabrechnung-m01-zurueck", "gf:urlaub-samstag-storno", "mitarbeiter:urlaub-samstag-quittung", "teamleiter:ziel-el-abbau", "teamleiter:aufgabe-gestern-abbau", "einsatzleiter:be-hub-abbau"]);
+      .toEqual(["lohn:lohnabrechnung-m01-zurueck", "gf:urlaub-samstag-storno", "mitarbeiter:urlaub-samstag-quittung", "teamleiter:ziel-el-abbau", "teamleiter:aufgabe-gestern-abbau", "einsatzleiter:lnb-boxen-abbau", "einsatzleiter:be-hub-abbau"]);
     const letzte = TABLE.saat[TABLE.saat.length - 1];
     expect(`${letzte.profil}:${letzte.nom}`).toBe("einsatzleiter:be-hub-abbau");
   });
@@ -318,7 +318,28 @@ describe("⑤ les semoirs SAAT : l ordre du conducteur, et des retraits sous con
     expect(saatFaellig(TABLE.saat, "ende", { ...vert, stand }).find((x) => x.s.nom === "be-hub-abbau").jouer).toBe(true);
     // tout vert : ni be-hub ni ziel-el ne se sement (leur retrait les suit) ; kraftstoff-saat, sans retrait, garde la regle du conducteur
     const saat = saatFaellig(TABLE.saat, "nach-vorspiel", vert);
-    expect(saat.filter((f) => f.jouer).map((f) => f.s.nom)).toEqual(["fg-reste-abbau", "ks-reste-abbau", "uk-reste-abbau", "kraftstoff-saat", "material-uebergabe-saat"]);   // les menages de residus et les semoirs sans retrait restent ; lohnabrechnung-m01 a un retrait : tout vert, il ne se seme pas
+    expect(saat.filter((f) => f.jouer).map((f) => f.s.nom)).toEqual(["fg-reste-abbau", "ks-reste-abbau", "uk-reste-abbau", "kraftstoff-saat", "material-uebergabe-saat", "klaerung-el"]);   // les menages de residus et les semoirs sans retrait restent ; lohnabrechnung-m01 a un retrait : tout vert, il ne se seme pas
+  });
+
+  // 24.09.2026 (tour 6c) — LA KLÄRUNG DU MOYEU : semee sous lnb avant le
+  // profil einsatzleiter, sans retrait (la reponse de l ancre la fait quitter
+  // les « offen »), et le moyeu la porte jusqu a ce que son consommateur soit
+  // PASS.
+  it("klaerung-el : un semoir lnb pour einsatzleiter-durch-klaerung-ln, apres be-hub, sans retrait, porte par le moyeu", () => {
+    const name = (s) => `${s.profil}:${s.nom}`;
+    const reihe = TABLE.saat.map(name);
+    const k = TABLE.saat.find((s) => name(s) === "lnb:klaerung-el");
+    expect(k).toBeTruthy();
+    expect(k.verbraucher).toEqual(["einsatzleiter:einsatzleiter-durch-klaerung-ln"]);
+    expect(k.fuer).toEqual(["einsatzleiter"]);
+    expect(k.wann || "nach-vorspiel").toBe("nach-vorspiel");
+    expect(reihe.indexOf("einsatzleiter:be-hub")).toBeLessThan(reihe.indexOf("lnb:klaerung-el"));
+    expect(TABLE.saat.some((s) => s.abbauVon === "lnb:klaerung-el")).toBe(false);
+    expect(HUB.verbraucher).toContain("einsatzleiter:einsatzleiter-durch-klaerung-ln");
+    const rouge = { profile: PROFILE, register: registerAlles({ "einsatzleiter:einsatzleiter-durch-klaerung-ln": "BLOCKED" }) };
+    expect(saatFaellig(TABLE.saat, "nach-vorspiel", rouge).find((f) => f.s.nom === "klaerung-el").jouer).toBe(true);
+    // sans le profil einsatzleiter dans le tour, rien ne se seme
+    expect(saatFaellig(TABLE.saat, "nach-vorspiel", { profile: ["lnb"], register: rouge.register }).find((f) => f.s.nom === "klaerung-el").jouer).toBe(false);
   });
 
   it("le registre d un semoir n est pas un BEWEIS : ni le registre des 191 pages ni be-bilan ne le lisent", () => {
@@ -327,6 +348,71 @@ describe("⑤ les semoirs SAAT : l ordre du conducteur, et des retraits sous con
     // seiten-abdeckung.test.js lit /^BEWEIS-.*\.jsonl$/, be-bilan /^BEWEIS-BE-.*\.jsonl$/
     expect(/^BEWEIS-.*\.jsonl$/.test("SAAT-BE-mitarbeiter.jsonl")).toBe(false);
     expect(/^BEWEIS-BE-.*\.jsonl$/.test("SAAT-BE-mitarbeiter.jsonl")).toBe(false);
+  });
+});
+
+// 24.09.2026 — LES BOXES DE LA FAMILLE lnb (tour 6c : 1/15 PASS). Une box par
+// ancre lnb qui en consomme une, reposee neuve a chaque tour par le semoir
+// « lnb-boxen » (einsatzleiter-2), retiree par « lnb-boxen-abbau ».
+describe("⑦ la famille lnb : une box par ancre, a chaque tour", () => {
+  const POSE = TABLE.saat.find((s) => s.profil === "einsatzleiter" && s.nom === "lnb-boxen");
+  const ABBAU = TABLE.saat.find((s) => s.profil === "einsatzleiter" && s.nom === "lnb-boxen-abbau");
+
+  it("le semoir et son retrait sont dans la table, le retrait avant celui du moyeu", () => {
+    expect(POSE, "lnb-boxen").toBeTruthy();
+    expect(ABBAU && ABBAU.abbauVon).toBe("einsatzleiter:lnb-boxen");
+    const reihe = TABLE.saat.map((s) => `${s.profil}:${s.nom}`);
+    expect(reihe.indexOf("einsatzleiter:be-hub")).toBeLessThan(reihe.indexOf("einsatzleiter:lnb-boxen"));
+    expect(reihe.indexOf("einsatzleiter:lnb-boxen-abbau")).toBeLessThan(reihe.indexOf("einsatzleiter:be-hub-abbau"));
+    expect(POSE.fuer).toEqual(["lnb"]);
+  });
+
+  it("les consommateurs de la table sont exactement les ancres du contrat _lnb-boxen.mjs, chacune a SON role", async () => {
+    const { LNB_VERBRAUCHER, LNB_BOXEN, lnbBoxenVon, istLnbBox, istLnbKasten } = await import("../../scripts/v10/schirm/proben/be/_lnb-boxen.mjs");
+    expect([...POSE.verbraucher].sort()).toEqual([...LNB_VERBRAUCHER].sort());
+    const boxen = lnbBoxenVon("2026-10-07");
+    const titel = boxen.map((b) => b.titel);
+    expect(new Set(titel).size).toBe(titel.length);
+    for (const b of boxen) {
+      expect(b.titel.startsWith("BE-EL2 LNB-"), b.titel).toBe(true);
+      expect(istLnbKasten(`🛠 ${b.titel}`), b.titel).toBe(true);
+      // un titre ne repond qu a SON role (« Tag-Quelle » n est ni « Tag-Ziel » ni « Box-Quelle »)
+      const treffer = LNB_BOXEN.filter((x) => istLnbBox(b.titel, x.rolle)).map((x) => x.rolle);
+      expect(treffer, b.titel).toEqual([b.rolle]);
+    }
+    expect(istLnbKasten("BE-EL2 Probekasten 2026-10-07")).toBe(false);
+    // les boxes du tour vivent hors de la fenetre du Probekasten (jeudi a samedi), la box Rechnung seule le dimanche
+    for (const b of LNB_BOXEN) expect([0, 1, 2, 6], b.rolle).toContain(b.spalte);
+    expect(LNB_BOXEN.filter((b) => b.spalte === 6).map((b) => b.rolle)).toEqual(["Rechnung"]);
+  });
+
+  it("un seul consommateur rouge seme les boxes ; tout vert, rien ne se seme et le retrait se joue une fois", () => {
+    const rouge = saatFaellig(TABLE.saat, "nach-vorspiel", { profile: PROFILE, register: registerAlles({ "lnb:lnb-als-erhalten": "BLOCKED" }) })
+      .find((f) => f.s.nom === "lnb-boxen");
+    expect(rouge.jouer).toBe(true);
+    const retraitRouge = saatFaellig(TABLE.saat, "ende", { profile: PROFILE, register: registerAlles({ "lnb:lnb-rechnung-abgleich": "BLOCKED" }) })
+      .find((f) => f.s.nom === "lnb-boxen-abbau");
+    expect(retraitRouge.jouer).toBe(false);
+    expect(retraitRouge.warum).toMatch(/pas encore PASS/);
+    const vert = { profile: PROFILE, register: registerAlles() };
+    expect(saatFaellig(TABLE.saat, "nach-vorspiel", vert).find((f) => f.s.nom === "lnb-boxen").jouer).toBe(false);
+    expect(saatFaellig(TABLE.saat, "ende", vert).find((f) => f.s.nom === "lnb-boxen-abbau").jouer).toBe(true);
+    // sans le profil lnb dans le tour, le semoir ne se joue pas
+    expect(saatFaellig(TABLE.saat, "nach-vorspiel", { profile: ["einsatzleiter"], register: registerAlles({ "lnb:lnb-als-erhalten": "BLOCKED" }) })
+      .find((f) => f.s.nom === "lnb-boxen").jouer).toBe(false);
+  });
+
+  it("le lot einsatzleiter-2 pose et retire par les portes du Wochenplan, jamais par le magasin", () => {
+    const t = readFileSync(join(LOTS, "einsatzleiter-2.mjs"), "utf8");
+    const i = t.indexOf("export async function lnbBoxenSichern");
+    const j = t.indexOf("export async function lnbBoxenAbbauen");
+    expect(i).toBeGreaterThan(0);
+    expect(j).toBeGreaterThan(i);
+    const koerper = t.slice(i, t.indexOf("\n}\n", j) + 3);
+    expect(koerper).toContain("beKastenPosieren(");
+    expect(koerper).toContain("beKastenLoeschen(");
+    expect(koerper).toContain("page.reload(");
+    expect(/sSet\(|localStorage|fetch\(/.test(koerper)).toBe(false);
   });
 });
 

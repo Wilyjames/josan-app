@@ -583,11 +583,26 @@ export function useLnManagement(data, week, wi, opts = {}) {
         return null;
       }
       const iso = (dd) => (dd instanceof Date ? isoDay(dd) : dd || null);
-      const a = await lnAnfrageRepository.anfordern({
-        key: box.key, tag: week.tag, bi: box.bi, titel: box.title, anr: box.anr,
-        von: iso(box.von), bis: iso(box.bis), wer,
-        empfaenger: v.personen, ganzesTeam: v.ganzesTeam,
-      });
+      // 24.09.2026 (bloc BE, teamleiter-ln-anfordern, tours 5 a 6c) — UN REFUS
+      // EXIGE SON MOTIF (decision du 09.08). La porte `lnAnfrageRepository`
+      // juge le domaine `ln` (anfrageRepository.js:146-150, `torWache("ln")`)
+      // et JETTE son refus (storage.js, `seriellesRepository`) ; les deux
+      // boutons de LnManagementView appellent `mgmt.lnAnfordern(box)` sans
+      // `catch`. Un profil hors de la matrice `ln` (roles.js, `ln.standard`)
+      // cliquait donc « 📨 LN anfordern » et rien ne se passait, sans un mot :
+      // trois tours de suite, ni toast, ni libelle change, ni trace. Le refus
+      // reste le MEME ; il est dit, avec le texte de la porte.
+      let a;
+      try {
+        a = await lnAnfrageRepository.anfordern({
+          key: box.key, tag: week.tag, bi: box.bi, titel: box.title, anr: box.anr,
+          von: iso(box.von), bis: iso(box.bis), wer,
+          empfaenger: v.personen, ganzesTeam: v.ganzesTeam,
+        });
+      } catch (e) {
+        toast && toast(String((e && e.message) || e), "err");
+        return null;
+      }
       anfragenQ.refetch();
       const namen = v.personen.map((x) => x.name).join(", ");
       toast && toast(a.mahnungen

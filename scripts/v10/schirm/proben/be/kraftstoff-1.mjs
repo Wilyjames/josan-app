@@ -1921,6 +1921,13 @@ async function annehmenKetteS(page, o, g, fenster) {
   } };
 }
 
+// 24.09.2026 — LES PORTES DU LEITSTAND, PRETEES A lnb-3 (lnb-tankbeleg, dans
+// la fenetre de la sequence finale seulement) : la proposition machine d un
+// Tankbeleg ne nait que de « ✓ Eingabe behalten » (`belegPruefen` →
+// `belegAutoZuordnen`). Aucune n est modifiee ici : on les exporte telles
+// quelles, avec leurs gardes (mois, solde inchange, relecture par element).
+export { zumLeitstand, volet, VOLET, belegeLesen, monatDerKarte, pruefungWiederOeffnenTun, pruefungSchliessenTun };
+
 // ============================================================
 //  5. LA TABLE DES GESTES
 //

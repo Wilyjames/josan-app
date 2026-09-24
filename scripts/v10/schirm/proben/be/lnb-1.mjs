@@ -201,6 +201,15 @@ import { writeFileSync } from "node:fs";
 import { join, basename } from "node:path";
 import { warten, schreibungenAbwarten, DATENSATZ } from "../_vt2609-kampagne.mjs";
 import { naviZu, evaluateGeduldig } from "../_a9-navi.mjs";
+// 24.09.2026 — LES BOXES DE LA FAMILLE lnb (tour 6c : 1/15 PASS, dix BLOCKED
+// « aucune box ou deposer un temoin »). Chaque ancre qui CONSOMME une box a
+// desormais la sienne, « BE-EL2 LNB-<role> <jour> », posee neuve a chaque tour
+// par le semoir SAAT « lnb-boxen » d einsatzleiter-2 (contrat : _lnb-boxen.mjs).
+// Ici : lnb-akzeptieren, lnb-akzeptanz-zurueck, lnb-entkoppeln et
+// lnb-neu-zuordnen (depart ET arrivee). Les ancres du Probekasten (ouvrir,
+// ablehnen, box-akzeptieren, box-manuell, zeitraum-multi) restent sur lui et
+// ne touchent JAMAIS une box de la famille (`istLnbKasten`).
+import { LNB_ROLLE, istLnbKasten, istLnbBox, lnbTitel, lnbVoraussetzung } from "./_lnb-boxen.mjs";
 
 /** Le tampon de CE lancement : les motifs ecrits par ce lot le portent, et se
  *  relisent donc sans se confondre avec ceux d hier. */
@@ -1078,7 +1087,7 @@ async function boxHochladen(page, o, { titel, anker, eigeneTitel = new Set() }) 
  *  depot etranger ou un LN : `lnSelbstHochladen` (hooks.js:641-645) propage
  *  le rec aux boxes de meme nom et meme A-Nummer, et l ecran ne dit ce rayon
  *  qu apres coup. `nurEigenerKasten` n admet que (1) et (2). */
-function depotBoxWaehlen(etat, { eigeneTitel = new Set(), nurEigenerKasten = false } = {}) {
+function depotBoxWaehlen(etat, { eigeneTitel = new Set(), nurEigenerKasten = false, kasten = null } = {}) {
   const alle = etat.karten || [];
   const fremdBelegt = (x) => !x.ohneLn || (vorschlagRang(x) >= 0 && !boxMitEigenemDepot(x, eigeneTitel));
   const zwillingBelegt = (k) => alle.some((x) => x !== k && x.titel === k.titel && fremdBelegt(x));
@@ -1088,6 +1097,20 @@ function depotBoxWaehlen(etat, { eigeneTitel = new Set(), nurEigenerKasten = fal
   // Zielkasten et l Anforderungskasten ; et `leer` passant AVANT `eigen`, le
   // depot aurait pris une de ces boxes vides plutot que le Probekasten qui
   // porte deja notre temoin — detruisant la precondition de l ancre qui l attend.
+  // 24.09.2026 — LA BOX DE L ANCRE, QUAND ELLE EN A UNE (`kasten` = son role
+  // dans la famille lnb) : elle seule, vide d abord, portant notre seul depot
+  // ensuite. Jamais le Probekasten, jamais la box d une autre ancre.
+  if (kasten) {
+    const lnbLeer = leer.find((k) => istLnbBox(k.titel, kasten));
+    if (lnbLeer) return { karte: lnbLeer, weg: `box « ${lnbTitel(kasten)} », sans aucun depot` };
+    const lnbEigen = eigen.find((k) => istLnbBox(k.titel, kasten));
+    if (lnbEigen) return { karte: lnbEigen, weg: `box « ${lnbTitel(kasten)} », portant deja notre seul depot (redepot)` };
+    return {
+      karte: null,
+      grund: `la box « ${lnbTitel(kasten)} » n est pas a l ecran, ou n est ni vide ni porteuse de notre seul depot — ${lnbVoraussetzung(kasten)}`,
+      angeboten: alle.filter((k) => istLnbKasten(k.titel)).slice(0, 14).map((k) => ({ titel: k.titel, tag: k.tag, status: k.status, ohneLn: k.ohneLn, quelle: k.quelle, vorschlag: vorschlagRang(k) >= 0 })),
+    };
+  }
   const el2Leer = leer.find(istProbeKasten);
   if (el2Leer) return { karte: el2Leer, weg: `Kasten ${PROBE_KASTEN}, sans aucun depot` };
   const el2Eigen = eigen.find(istProbeKasten);
@@ -1124,9 +1147,12 @@ function depotBoxWaehlen(etat, { eigeneTitel = new Set(), nurEigenerKasten = fal
  *  `nurEigenerKasten` : la carte doit vivre sur le Kasten BE-EL2 (le refus).
  *  Rend { ok, i, karte, etat, vorbedingung } ; `vorbedingung` dit ce qui a
  *  ete fabrique et par quel chemin, pour que `lu` le redise. */
-async function eigeneKarteSichern(page, o, { anker = "lnb", nurEigenerKasten = false } = {}) {
+async function eigeneKarteSichern(page, o, { anker = "lnb", nurEigenerKasten = false, kasten = null } = {}) {
   const vorbedingung = { fabriziert: false, wie: null, schritte: [] };
-  const passt = (k) => istEigeneKarte(k) && (!nurEigenerKasten || istEigenerKasten(k));
+  // 24.09.2026 : `kasten` (un role de la famille lnb) borne la carte a SA box ;
+  // sans lui, la carte est celle du Probekasten et jamais une box de la famille.
+  const passt = (k) => istEigeneKarte(k) && (kasten ? istLnbBox(k.titel, kasten) : !istLnbKasten(k.titel))
+    && (!nurEigenerKasten || istEigenerKasten(k));
   const fertig = (x) => x.k.status === "eingereicht" && x.k.dateien.length > 0;
   const suchen = async () => {
     const nav = await zuTagen(page, o);
@@ -1184,7 +1210,7 @@ async function eigeneKarteSichern(page, o, { anker = "lnb", nurEigenerKasten = f
     const b = boxen.karten.find((k) => k.titel === rot.k.titel && boxMitEigenemDepot(k, eigeneTitel));
     if (b) wahl = { karte: b, weg: `la box de notre carte refusee « ${rot.k.titel} » (redepot par-dessus NOTRE rec)` };
   }
-  if (!wahl) wahl = depotBoxWaehlen(boxen, { eigeneTitel, nurEigenerKasten });
+  if (!wahl) wahl = depotBoxWaehlen(boxen, { eigeneTitel, nurEigenerKasten, kasten });
   if (!wahl.karte) {
     return { ok: false, etat: boxen, vorbedingung, angeboten: wahl.angeboten,
       grund: `aucune carte a nous dans la file par jour (marque BE-LNB) et aucune box ou deposer un temoin : ${wahl.grund}` };
@@ -1215,8 +1241,8 @@ async function eigeneKarteSichern(page, o, { anker = "lnb", nurEigenerKasten = f
  *  On attend d abord que la file soit REELLEMENT chargee (`kartenAbwarten`) :
  *  conclure « aucune carte eingereicht » sur une lecture prise une image trop
  *  tot etait precisement ce qui declenchait autrefois une fabrique. */
-async function eingereichtSichern(page, o, { anker = "lnb", nurEigen = false } = {}) {
-  const eigen = await eigeneKarteSichern(page, o, { anker });
+async function eingereichtSichern(page, o, { anker = "lnb", nurEigen = false, kasten = null } = {}) {
+  const eigen = await eigeneKarteSichern(page, o, { anker, kasten });
   if (eigen.ok) return { ...eigen, neu: !!eigen.vorbedingung.fabriziert, eigen: true };
   if (nurEigen) return { ok: false, etat: eigen.etat, vorbedingung: eigen.vorbedingung, grund: eigen.grund };
 
@@ -1227,7 +1253,8 @@ async function eingereichtSichern(page, o, { anker = "lnb", nurEigen = false } =
     return { ok: false, etat, vorbedingung: eigen.vorbedingung,
       grund: "la file par jour ne s est pas chargee : ni carte ni ligne « Alle Baustellen dieser Woche haben LN und RE » en 25 s" };
   }
-  const passt = (k) => k.status === "eingereicht" && k.dateien.length > 0;
+  // 24.09.2026 : jamais la carte d une box de la famille lnb (chacune sert SON ancre).
+  const passt = (k) => k.status === "eingereicht" && k.dateien.length > 0 && !istLnbKasten(k.titel);
   const schon = etat.karten.findIndex(passt);
   if (schon >= 0) {
     return { ok: true, i: schon, karte: etat.karten[schon], neu: false, eigen: false, etat,
@@ -1400,7 +1427,11 @@ async function vorschlagBoxSichern(page, o, { bevorzugt = null, anker = "box" } 
   // bestaetigt:true} et haken sur un jour de la campagne
   // (hooks.js#boxManuellZuordnen). Seules nos boxes (Kasten BE-EL2) se
   // prennent ; la preference ne departage qu elles.
-  const mitPanel = mitPanelVon(etat).filter((x) => istEigenerKasten(x.k) && !istKasten(x.k.titel, ANFORDERUNGS_KASTEN));
+  // 24.09.2026 : ni les boxes de la famille lnb — chacune sert SON ancre, et
+  // `SPUR.eingereichtTitel` peut nommer l une d elles (akzeptanz-zurueck,
+  // neu-zuordnen) : le Vorschlag d une box de la famille n est pas a nous ici.
+  const mitPanel = mitPanelVon(etat).filter((x) => istEigenerKasten(x.k) && !istKasten(x.k.titel, ANFORDERUNGS_KASTEN)
+    && !istLnbKasten(x.k.titel));
   if (mitPanel.length) {
     const gewollt = bevorzugt ? mitPanel.find((x) => x.k.titel === bevorzugt) : null;
     const w = gewollt || mitPanel.find((x) => istProbeKasten(x.k)) || mitPanel[0];
@@ -1409,6 +1440,7 @@ async function vorschlagBoxSichern(page, o, { bevorzugt = null, anker = "box" } 
 
   // Les candidates a rouvrir : les box zugeordnet par ce lancement, et notre Kasten.
   const eigene = etat.karten.filter((k) => (SPUR.eigeneBoxen.includes(k.titel) || istEigenerKasten(k))
+    && !istLnbKasten(k.titel)
     && k.aktionen.some((a) => a.text.includes("↩") && !a.zu));
   const refus = [];
   for (const k of eigene.slice(0, 3)) {
@@ -1719,7 +1751,8 @@ export const GESTE = {
     // Sakra (hooks.js#akzeptieren → managementRepository.akzeptieren,
     // notifySakra) — la Prüfung d un Nachweis que personne n a ouvert, sur un
     // objet de l oracle VT2609. Sans carte a nous : BLOCKED qui nomme le Kasten.
-    const ziel = await eingereichtSichern(page, o, { anker: "akzeptieren", nurEigen: true });
+    // 24.09.2026 — SUR SA BOX : « BE-EL2 LNB-Akzeptieren <jour> » (semoir lnb-boxen).
+    const ziel = await eingereichtSichern(page, o, { anker: "akzeptieren", nurEigen: true, kasten: LNB_ROLLE.AKZEPTIEREN });
     if (!ziel.ok) {
       return { statut: "BLOCKED", lu: { woche, vorbedingung: ziel.vorbedingung || null, etat: ziel.etat ? ziel.etat.karten.slice(0, 8) : null, refus: ziel.refus || null }, grund: ziel.grund };
     }
@@ -1993,7 +2026,9 @@ export const GESTE = {
     const hatKnopf = (k) => k.aktionen.some((a) => a.text.includes("↩") && !a.zu);
     // Notre carte verte : celle que ce lancement a acceptee, ou celle que la
     // marque BE-LNB designe (elle a alors ete acceptee par un lot lnb hier).
-    const eigenGruen = (k) => k.status === "akzeptiert" && hatKnopf(k)
+    // 24.09.2026 — SUR SA BOX : « BE-EL2 LNB-Zuruecknehmen <jour> ». La carte
+    // acceptee par lnb-akzeptieren vit sur une AUTRE box et n est plus reprise ici.
+    const eigenGruen = (k) => k.status === "akzeptiert" && hatKnopf(k) && istLnbBox(k.titel, LNB_ROLLE.ZURUECK)
       && (gleicheKarte(k, SPUR.akzeptiertTitel, SPUR.akzeptiertTag) || (istEigeneKarte(k) && k.dateien.length > 0));
     let i = etat.karten.findIndex(eigenGruen);
     let vorbedingung = { fabriziert: false,
@@ -2001,7 +2036,7 @@ export const GESTE = {
         ? "die von DIESEM Lauf akzeptierte Karte" : "eine eigene Karte (Marke BE-LNB) in « Akzeptiert » mit « ↩ »" };
     if (i < 0) {
       // Fabriquer : notre carte « eingereicht », acceptee par ce geste.
-      const ziel = await eigeneKarteSichern(page, o, { anker: "akzeptanz-zurueck" });
+      const ziel = await eigeneKarteSichern(page, o, { anker: "akzeptanz-zurueck", kasten: LNB_ROLLE.ZURUECK });
       if (!ziel.ok) {
         const gruen = etat.karten.filter((k) => k.status === "akzeptiert");
         return {
@@ -2128,7 +2163,8 @@ export const GESTE = {
     //    ou une box acceptee par son Leistungszeitraum. On ACCEPTE donc
     //    d abord notre carte « eingereicht » : son `st` est alors « geprueft »,
     //    et le decouplage ne defera qu une decision nee dans la suite BE.
-    const ziel = await eigeneKarteSichern(page, o, { anker: "entkoppeln" });
+    // 24.09.2026 — SUR SA BOX : « BE-EL2 LNB-Entkoppeln <jour> ».
+    const ziel = await eigeneKarteSichern(page, o, { anker: "entkoppeln", kasten: LNB_ROLLE.ENTKOPPELN });
     let vorbereitung = null;
     let etat = await kartenAbwarten(page);
     let i = -1;
@@ -2264,7 +2300,10 @@ export const GESTE = {
     const woche = await wochePruefen(page);
     const WARUM = `la porte supprime le rec du jour de depart et ECRASE celui du jour d arrivee : ce lot ne deplace que SON LN, et seulement vers un second Baustellen-Tag « ${EIGENE_BOX} » sans LN`;
 
-    const ziel = await eigeneKarteSichern(page, o, { anker: "neu-zuordnen" });
+    // 24.09.2026 — DEPART ET ARRIVEE : deux boxes de la famille, « BE-EL2
+    // LNB-Tag-Quelle <jour> » (notre temoin) et « BE-EL2 LNB-Tag-Ziel <jour> »
+    // (vide). Le second jour du Probekasten n est plus une cible.
+    const ziel = await eigeneKarteSichern(page, o, { anker: "neu-zuordnen", kasten: LNB_ROLLE.TAG_QUELLE });
     if (!ziel.ok) {
       return { statut: "BLOCKED", lu: { woche, vorbedingung: ziel.vorbedingung || null, etat: ziel.etat ? ziel.etat.karten.slice(0, 8).map((k) => ({ titel: k.titel, tag: k.tag, status: k.status })) : null },
         grund: `${WARUM} · notre carte n a pas pu etre fabriquee : ${ziel.grund}` };
@@ -2339,7 +2378,7 @@ export const GESTE = {
     // de lnb-2 « lnb-box-neu-zuordnen » et doit rester SANS LN jusqu a elle ;
     // y deplacer notre LN ici lui oterait sa precondition.
     const eigene = echte.filter((x) => x.text.includes(EIGENE_BOX) && !/✓\s*$/.test(x.text) && !belegt(x)
-      && istKasten(zerlegen(x.text).titel, PROBE_KASTEN));
+      && istLnbBox(zerlegen(x.text).titel, LNB_ROLLE.TAG_ZIEL));
     lu.zieleEigen = eigene.map((x) => x.text);
     lu.zieleEigenBelegt = echte.filter((x) => x.text.includes(EIGENE_BOX) && !eigene.includes(x)).map((x) => x.text);
 
@@ -2358,7 +2397,7 @@ export const GESTE = {
       }
       return {
         statut: "BLOCKED", lu,
-        grund: `${WARUM} — le panneau annonce ${echte.length} cible(s), dont ${lu.zieleOhneLn.length} sans LN accepte, mais aucune cible « ${EIGENE_BOX} » libre${lu.zieleEigenBelegt.length ? ` (${lu.zieleEigenBelegt.length} cible(s) « ${EIGENE_BOX} » portent deja un LN ou un fichier)` : " : toutes sont des Baustellen-Tage de la campagne"}. Precondition : le second jour du « ${PROBE_KASTEN} » (vendredi, m01, moyeu du lot einsatzleiter-2), zaehlend, sans LN ; le Zielkasten et l Anforderungskasten ne sont pas des cibles de ce geste. Ce qui s est relu sans ecrire est dans « lu » : le bouton « ↔ » n existe que sur ce LN « eingereicht », et la liste des cibles.`,
+        grund: `${WARUM} — le panneau annonce ${echte.length} cible(s), dont ${lu.zieleOhneLn.length} sans LN accepte, mais aucune cible « ${EIGENE_BOX} » libre${lu.zieleEigenBelegt.length ? ` (${lu.zieleEigenBelegt.length} cible(s) « ${EIGENE_BOX} » portent deja un LN ou un fichier, ou ne sont pas la box d arrivee de ce geste)` : " : toutes sont des Baustellen-Tage de la campagne"}. Cible attendue : « ${lnbTitel(LNB_ROLLE.TAG_ZIEL)} », zaehlend, sans LN ni fichier — ${lnbVoraussetzung(LNB_ROLLE.TAG_ZIEL)}. Ce qui s est relu sans ecrire est dans « lu » : le bouton « ↔ » n existe que sur ce LN « eingereicht », et la liste des cibles.`,
       };
     }
 

@@ -119,7 +119,9 @@
 //  l arrivee : deux pieces a 0,07 € = un lauf precedent a laisse un debris, et
 //  le lot le dit au lieu de deviner laquelle est la sienne.
 //
-//  TROIS PORTES DE LA FICHE NE SE JOUENT PAS, ET LE VERDICT LES NOMME :
+//  TROIS PORTES DE LA FICHE NE SE JOUENT PAS, ET LE VERDICT LES NOMME
+//  (24.09.2026 : HORS de la fenetre de la sequence finale — dans la fenetre,
+//  la section 7 les joue ; voir aussi e95109a4 pour les deux boutons) :
 //   ① `tankbelegZuordnungFreigeben` et ② `tankbelegZuordnungVerwerfen`
 //     (src/modules/ln/managementRepository.js, chercher `tankbelegZuordnungFreigeben` et `tankbelegZuordnungVerwerfen`) n ont AUCUN bouton : `grep` ne les
 //     trouve que dans le magasin et dans un banc. Elles ne s appliquent qu a
@@ -233,7 +235,23 @@ import { warten, hatBetrag, eur, baustelleName, DATENSATZ, schreibungenAbwarten,
 import { naviZu } from "../_a9-navi.mjs";
 import { writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { join, basename } from "node:path";
+// 24.09.2026 — LA FAMILLE lnb ET LA FENETRE DE LA SEQUENCE FINALE (section 7).
+// Le contrat des boxes (semoir « lnb-boxen » d einsatzleiter-2) ; la fenetre
+// (JOSAN_V10_SCHLUSSSEQUENZ=spielen, staging, photo A) ; le Leitstand
+// Kraftstoff (proposition machine d un Tankbeleg) ; SheetJS pour ecrire le
+// Rechnungsausgang refait (dossier temporaire du systeme, jamais le depot).
+import * as XLSX from "xlsx";
+import { LNB_ROLLE, LNB_RECHNUNG, LNB_POSTFACH_RECHNUNG, LNB_SPALTE_TOUR, LNB_SPALTE_RECHNUNG,
+  lnbTitel, istLnbBox, istLnbKasten, lnbVoraussetzung } from "./_lnb-boxen.mjs";
+import { fensterPruefen } from "./_schluss-fenster.mjs";
+import { SCHLUSS_PHASE } from "./_verwaltung-gemeinsam.mjs";
+import { stagingWache } from "./_master-gemeinsam.mjs";
+import {
+  zumLeitstand as ksZumLeitstand, volet as ksVolet, VOLET as KS_VOLET, belegeLesen as ksBelegeLesen,
+  monatDerKarte as ksMonatDerKarte, pruefungWiederOeffnenTun as ksPruefungWiederOeffnenTun,
+  pruefungSchliessenTun as ksPruefungSchliessenTun,
+} from "./kraftstoff-1.mjs";
 
 // ------------------------------------------------------------
 //  LES CONSTANTES DU LOT. Tout ce que ce lot ecrit porte le prefixe
@@ -366,9 +384,8 @@ const VORAUSSETZUNG_RECHNUNG =
   + `ET une ligne du Rechnungsausgang qui ne touche QUE lui, par son A-Nummer ou par son titre exact. Les deux ensemble, sans quoi l ecran n offre pas le geste : `
   + `src/modules/ln/rechnung.js ne classe un Kasten « vorschlag » que si « valide.length === 1 » (branche « klasse: "vorschlag" »), et « const istMultiChantier » ecarte toute facture dont la ligne du registre touche deux Kästen ; `
   + `sans aucune ligne au registre le Kasten tombe en « offen » et n offre aucun des trois boutons. `
-  + `(c) QUI LA POSERAIT — le Kasten : le profil qui planifie (einsatzleiter ou master) au Wochenboard ; le lot ${EL2_LOT} le pose deja (« ${EIGENE_BOX} Probekasten <jour> », jeudi de la semaine ouverte), il lui manque une A-Nummer a lui. `
-  + `La ligne du registre : PERSONNE, aujourd hui, a l ecran. La seule porte qui ecrit « state:rechnreg » est le televersement du Rechnungsausgang (src/legacy/App.jsx, ancre « const upReg »), et elle REMPLACE le registre entier (« setRechnreg({ stand: ..., rows }) » apres « parseRegister ») : elle effacerait celui de la campagne. `
-  + `Cette ancre rejoint donc celles qui sont injouables sans detruire le monde et attend la decision de Wilfrid (docs/AUTOPILOT/VT2609/BE-BEFUNDE/offene-anker.json).`;
+  + `(c) QUI LA POSE (24.09.2026) — le Kasten : « ${EIGENE_BOX} LNB-Rechnung <jour> », seul le dimanche de la semaine du geste, A-Nummer ${LNB_RECHNUNG.anr}, pose par le semoir SAAT « lnb-boxen » du lot ${EL2_LOT}. `
+  + `La ligne du registre (${LNB_RECHNUNG.nr}) : dans la FENETRE de la sequence finale seulement (fragment docs/AUTOPILOT/VT2609/BE-SCHLUSS.d/lnb.json, compte chefin, JOSAN_V10_SCHLUSSSEQUENZ=spielen) — la seule porte qui ecrit « state:rechnreg » est le televersement du Rechnungsausgang (src/legacy/App.jsx, ancre « const upReg »), et elle REMPLACE le registre entier (« setRechnreg({ stand: ..., rows }) » apres « parseRegister ») ; hors fenetre elle effacerait celui de la campagne, dans la fenetre la restauration de la photo A le rend.`;
 
 /** Une image minuscule, ECRITE ICI, jamais un fichier du depot. */
 const PNG_1PX = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=", "base64");
@@ -1929,6 +1946,709 @@ async function tankbelegAufraeumen(page, o, g, stueck) {
 }
 
 // ============================================================
+//  7. LA FENETRE DE LA SEQUENCE FINALE (24.09.2026) — CE QU UN TOUR NE PEUT
+//     PAS POSER SANS DETRUIRE, ET QUI SE POSE LA.
+//
+//  Trois preconditions de ce lot s ecrivent hors de toute porte de retour :
+//   ① la ligne du Rechnungsausgang de la box « BE-EL2 LNB-Rechnung <jour> »
+//     (et celle de la box « BE-EL2 LNB-Postfach <jour> ») : la seule porte qui
+//     ecrit `state:rechnreg` est le televersement de « Kosten & Erlöse ›
+//     Stammdaten » (src/legacy/App.jsx, ancre « const upReg »), et elle
+//     REMPLACE le registre entier (« setRechnreg({stand: …, rows}) ») ;
+//   ② la proposition MACHINE d un Tankbeleg (`automatisch: true`, statut
+//     « vorschlag ») : seule `belegPruefen` l ecrit (src/modules/kraftstoff/
+//     repository.js, ancre « async function belegAutoZuordnen »), sur un Beleg
+//     SANS Zuordnung dont l Anfrage porte une Schicht ; c est elle que
+//     « ✓ freigeben » / « ✕ verwerfen » tranchent (LnManagementView.jsx,
+//     `b.vorschlagOffen && darfFreigeben`) ;
+//   ③ « 🗑 Datei löschen » de la piece d essai, qui la rend injoignable
+//     (sans fichier elle quitte la liste du LN-Management).
+//  Ces gestes ne se jouent QUE dans la fenetre : fragment
+//  docs/AUTOPILOT/VT2609/BE-SCHLUSS.d/lnb.json, compte « chefin » (seul
+//  profil qui porte a la fois « Kosten & Erlöse », le Leitstand Kraftstoff et
+//  le LN-Management, roles.js DISPO_ALLOW), JOSAN_V10_SCHLUSSSEQUENZ=spielen,
+//  la page sur le staging (`stagingWache`) et la photo A relue
+//  (`fensterPruefen`) AVANT tout clic. Le retour est la restauration de la
+//  photo A : state:rechnreg, state:rechnungzuordnung, state:tankbelegzuordnung,
+//  state:fuelreq, state:ln, state:notifv2, state:eventlog et plan:week:* sont
+//  dans BACKUP_KEYS (src/lib/backup.js, STATE_KEYS).
+//
+//  LE REGISTRE REMPLACE N EFFACE RIEN DE LA CAMPAGNE PENDANT LA FENETRE : il
+//  est reconstruit a partir des lignes que l ecran tient deja (prop
+//  « rechnreg » de l ecran ouvert, lue sans rien ecrire), dates rendues dans
+//  le fuseau de la page, et seules les deux lignes BE-LNB s y ajoutent. Le
+//  fichier est ecrit dans le dossier temporaire du systeme, jamais au depot.
+//  Si l ecran ne rend pas ces lignes, RIEN n est televerse.
+// ============================================================
+const reBoxTitel = (g) => lnbTitel(LNB_ROLLE.RECHNUNG, tagVon(g));
+const pfBoxTitel = (g) => lnbTitel(LNB_ROLLE.POSTFACH, tagVon(g));
+const istReBox = (titel) => istLnbBox(titel, LNB_ROLLE.RECHNUNG);
+/** Un Kasten dont les gestes Rechnung de ce lot ont le droit d ecrire : la box
+ *  Rechnung de la famille lnb (semoir lnb-boxen), ou le Probekasten du moyeu. */
+const istRechnungsKasten = (titel) => istReBox(titel) || istEigenerKasten(titel);
+
+const isoPlus = (iso, n) => {
+  const d = new Date(`${iso}T12:00:00`);
+  d.setDate(d.getDate() + n);
+  const p = (x) => String(x).padStart(2, "0");
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+};
+/** Le jour ISO de la colonne `spalte` (lundi = 0) de la semaine du geste. */
+const spalteIso = (g, spalte) => {
+  const t = tagVon(g);
+  const wt = (new Date(`${t}T12:00:00`).getDay() + 6) % 7;
+  return isoPlus(t, spalte - wt);
+};
+const deDatum = (iso) => { const [y, m, d] = String(iso).split("-"); return `${d}.${m}.${y}`; };
+
+/** La fenetre est-elle demandee, et ouverte pour CETTE page ? `armiert:false`
+ *  : tour ordinaire, le chemin d aujourd hui. `armiert:true, ok:false` : la
+ *  variable est la mais une garde refuse — BLOCKED, rien n est touche. */
+function fensterLnb(page) {
+  if (SCHLUSS_PHASE !== "spielen") return { armiert: false, ok: false };
+  const w = stagingWache(page);
+  if (!w.ok) return { armiert: true, ok: false, grund: w.grund };
+  const f = fensterPruefen(page);
+  if (!f.ok) return { armiert: true, ok: false, grund: f.grund };
+  return { armiert: true, ok: true, host: w.host, photo: String(f.sha || "").slice(0, 16), alter_h: f.alter_h };
+}
+
+/** LE RECHNUNGSAUSGANG TEL QUE L ECRAN LE TIENT. La prop « rechnreg » de
+ *  l ecran ouvert (FinanzenView ou RechnungAbgleich, src/legacy/App.jsx et
+ *  src/modules/ln/components/RechnungAbgleich.jsx), lue en remontant l arbre
+ *  React depuis un element de la page : une LECTURE, rien n est ecrit. Les
+ *  dates du Leistungszeitraum sont rendues « JJ.MM.AAAA » dans le fuseau de la
+ *  page — la forme exacte que `parseZeitraum` (src/lib/excel.js) relit en
+ *  dates locales ; « Datum » et « Fälligkeit » gardent leur ISO, que
+ *  `revDate` relit a l identique. */
+const registerLesen = (page) => page.evaluate(() => {
+  const p2 = (x) => String(x).padStart(2, "0");
+  const lokal = (iso) => {
+    if (!iso) return "";
+    const d = new Date(iso);
+    return Number.isNaN(d.getTime()) ? "" : `${p2(d.getDate())}.${p2(d.getMonth() + 1)}.${d.getFullYear()}`;
+  };
+  const anker = [...document.querySelectorAll("input[type=file], .ln-mgmt, section.sec, main, #root > *")];
+  for (const el of anker) {
+    const k = Object.keys(el).find((x) => x.startsWith("__reactFiber$"));
+    if (!k) continue;
+    let f = el[k];
+    for (let t = 0; f && t < 120; t++, f = f.return) {
+      const pr = f.memoizedProps;
+      if (!pr || typeof pr !== "object" || !pr.rechnreg || !Array.isArray(pr.rechnreg.rows)) continue;
+      const rr = pr.rechnreg;
+      return {
+        ok: true, stand: rr.stand || "", anzahl: rr.rows.length,
+        zeilen: rr.rows.map((r) => ({
+          nr: r.nr == null ? "" : String(r.nr), anr: r.anr || "", baustelle: r.baustelle || "", kunde: r.kunde || "",
+          netto: r.netto == null ? null : Number(r.netto), brutto: r.brutto == null ? null : Number(r.brutto),
+          eingB: r.eingB == null ? null : Number(r.eingB), status: r.status || "",
+          offen: r.offen == null ? null : Number(r.offen), jahr: r.jahr == null ? null : Number(r.jahr),
+          zeitraum: r.von ? ((r.bis && lokal(r.bis) !== lokal(r.von)) ? `${lokal(r.von)} - ${lokal(r.bis)}` : lokal(r.von)) : "",
+          datum: r.datum || "", faellig: r.faellig || "",
+        })),
+      };
+    }
+  }
+  return { ok: false, grund: "aucune prop « rechnreg » lisible dans l arbre React de l ecran ouvert" };
+});
+
+/** Les deux lignes de la famille lnb. Montant symbolique, statut « offen »,
+ *  rien d encaisse ; chacune ne touche QUE sa box (A-Nummer a elle pour la
+ *  box Rechnung, titre exact pour la box Postfach). */
+const registerZusatz = (g) => [
+  { nr: LNB_RECHNUNG.nr, anr: LNB_RECHNUNG.anr, baustelle: reBoxTitel(g), kunde: LNB_RECHNUNG.kunde,
+    netto: LNB_RECHNUNG.netto, brutto: LNB_RECHNUNG.brutto, eingB: 0, status: LNB_RECHNUNG.status,
+    zeitraum: deDatum(spalteIso(g, LNB_SPALTE_RECHNUNG)), datum: "", faellig: "", jahr: Number(tagVon(g).slice(0, 4)), offen: LNB_RECHNUNG.brutto },
+  { nr: LNB_POSTFACH_RECHNUNG.nr, anr: "", baustelle: pfBoxTitel(g), kunde: LNB_POSTFACH_RECHNUNG.kunde,
+    netto: LNB_POSTFACH_RECHNUNG.netto, brutto: LNB_POSTFACH_RECHNUNG.brutto, eingB: 0, status: LNB_POSTFACH_RECHNUNG.status,
+    zeitraum: deDatum(spalteIso(g, LNB_SPALTE_TOUR)), datum: "", faellig: "", jahr: Number(tagVon(g).slice(0, 4)), offen: LNB_POSTFACH_RECHNUNG.brutto },
+];
+
+/** Le fichier .xlsx que `parseRegister` (src/lib/excel.js) relit : une ligne
+ *  d en-tete aux noms qu il cherche (nummer, netto, baustelle/objekt, …),
+ *  puis une ligne par facture. Ecrit dans le dossier temporaire du systeme. */
+function registerDateiBauen(zeilen) {
+  const zahl = (x) => (x == null || Number.isNaN(Number(x)) ? null : Number(x));
+  const aoa = [["Nummer", "Objekt", "Baustelle", "Kunde", "Netto", "Brutto", "Eingegangenes Brutto", "Status",
+    "Leistungszeitraum", "Datum", "Fälligkeit", "Jahr", "Offen"]];
+  for (const r of zeilen) {
+    aoa.push([r.nr, r.anr || "", r.baustelle || "", r.kunde || "", zahl(r.netto), zahl(r.brutto), zahl(r.eingB),
+      r.status || "", r.zeitraum || "", r.datum || "", r.faellig || "", zahl(r.jahr), zahl(r.offen)]);
+  }
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(aoa), "Rechnungsausgang");
+  const pfad = join(tmpdir(), `vt2609-belnb3-rechnungsausgang-${Date.now()}.xlsx`);
+  writeFileSync(pfad, XLSX.write(wb, { type: "buffer", bookType: "xlsx" }));
+  return pfad;
+}
+
+/** Le champ de televersement du Rechnungsausgang (section « 🗄 » de l onglet
+ *  « Stammdaten » de Kosten & Erlöse) est-il a l ecran ? */
+const registerFeldDa = (page) => page.evaluate(() => {
+  const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+  const sec = [...document.querySelectorAll("section.sec")].find((s) => n((s.querySelector(".sec-n") || {}).innerText) === "🗄");
+  return !!(sec && sec.querySelector("input[type=file][accept='.xlsx']"));
+});
+
+/** « Kosten & Erlöse » (data-view « finanzen », groupe STEUERUNG) puis son
+ *  sixieme onglet « Stammdaten » (TABS de FinanzenView : l ordre est ecrit
+ *  dans le JSX, le libelle passe par tt()). */
+async function zuRegisterDaten(page, o) {
+  if (await registerFeldDa(page)) return { ok: true, wie: "deja a l ecran" };
+  const k = await page.evaluate(() => {
+    const b = document.querySelector('.side-grp:not(.mvs-grp) .side-grp-items button[data-view="finanzen"]');
+    if (!b) return false;
+    const grp = b.closest(".side-grp");
+    const h = grp ? grp.querySelector(".side-grp-h") : null;
+    if (h && !b.getClientRects().length) h.click();
+    b.scrollIntoView({ block: "center", behavior: "instant" });
+    b.click();
+    return true;
+  });
+  if (!k) {
+    const nav = await naviZu(page, o, "STEUERUNG", "Kosten & Erlöse");
+    if (!nav.ok) return { ok: false, grund: `« Kosten & Erlöse » inatteignable (ni data-view « finanzen », ni le menu) : ${nav.grund}. Le compte joue doit porter la vue « finanzen » (chefin, master)` };
+  }
+  const leiste = await abwarten(() => page.evaluate(() => [...document.querySelectorAll(".seg2")]
+    .filter((s) => s.querySelectorAll(":scope > button").length === 6).length), (x) => x > 0, 40);
+  if (!leiste.ok) return { ok: false, grund: "« Kosten & Erlöse » est ouvert mais sa barre de six onglets (.seg2) ne se rend pas en 40 s" };
+  await page.evaluate(() => {
+    const s = [...document.querySelectorAll(".seg2")].find((x) => x.querySelectorAll(":scope > button").length === 6);
+    const b = s ? s.querySelectorAll(":scope > button")[5] : null;
+    if (b) { b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); }
+  });
+  const w = await abwarten(() => registerFeldDa(page), (x) => x === true, 30);
+  if (!w.ok) return { ok: false, grund: "l onglet « Stammdaten » de Kosten & Erlöse ne rend pas la section « 🗄 RECHNUNGSAUSGANG » et son champ .xlsx en 30 s" };
+  return { ok: true, wie: "Kosten & Erlöse › Stammdaten" };
+}
+
+/** LA LIGNE DU REGISTRE DES BOXES lnb, idempotente : si les deux numeros sont
+ *  deja au Rechnungsausgang, rien n est televerse. Sinon le registre est
+ *  REFAIT : les lignes de l ecran + les deux lignes BE-LNB, televerse par le
+ *  champ .xlsx de l ecran (l evenement `change` appelle `upReg`), puis relu :
+ *  le compte attendu, les deux numeros, et AUCUNE ligne de la campagne perdue. */
+async function lnbRegisterSichern(page, o, g) {
+  const zusatz = registerZusatz(g);
+  const r = { zusatz: zusatz.map((z) => `${z.nr} → ${z.baustelle} (${z.zeitraum})`) };
+  const nav = await zuRegisterDaten(page, o);
+  if (!nav.ok) return { ...r, ok: false, grund: nav.grund };
+  const vor = await abwarten(() => registerLesen(page), (x) => !!x && x.ok, 20);
+  if (!vor.ok) {
+    return { ...r, ok: false, grund: `le Rechnungsausgang de l ecran ne se lit pas (${(vor.wert || {}).grund || "?"}) : sans les lignes de la campagne, le televersement les effacerait — rien n est televerse` };
+  }
+  const alt = vor.wert;
+  r.vorher = { anzahl: alt.anzahl, stand: alt.stand };
+  const fehlt = zusatz.filter((z) => !alt.zeilen.some((x) => nl(x.nr) === nl(z.nr)));
+  if (!fehlt.length) return { ...r, ok: true, schon: true, wie: "les deux lignes BE-LNB sont deja au Rechnungsausgang : rien n est televerse" };
+  const neu = [...alt.zeilen.filter((x) => !zusatz.some((z) => nl(z.nr) === nl(x.nr))), ...zusatz];
+  const pfad = registerDateiBauen(neu);
+  r.datei = basename(pfad);
+  const handle = await page.evaluateHandle(() => {
+    const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+    const sec = [...document.querySelectorAll("section.sec")].find((s) => n((s.querySelector(".sec-n") || {}).innerText) === "🗄");
+    return sec ? sec.querySelector("input[type=file][accept='.xlsx']") : null;
+  });
+  const feld = handle.asElement();
+  if (!feld) return { ...r, ok: false, grund: "le champ .xlsx de la section « 🗄 » a disparu avant le televersement" };
+  const marke = await toastWache(page);
+  await feld.uploadFile(pfad);
+  const antwort = await antwortAbwarten(page, marke, { sekunden: 90 });
+  r.antwort = antwort.antwort;
+  if (antwort.refus) return { ...r, ok: false, grund: `le televersement du Rechnungsausgang a ete refuse : ${antwortWort(antwort)}` };
+  const soll = alt.anzahl + fehlt.length;
+  const nach = await abwarten(() => registerLesen(page),
+    (x) => !!x && x.ok && x.anzahl === soll && zusatz.every((z) => x.zeilen.some((y) => nl(y.nr) === nl(z.nr))), FAKT_S);
+  r.nachher = nach.wert && nach.wert.ok ? { anzahl: nach.wert.anzahl, stand: nach.wert.stand } : null;
+  if (!nach.ok) {
+    return { ...r, ok: false, fatal: !!(nach.wert && nach.wert.ok && nach.wert.stand !== alt.stand),
+      grund: `le Rechnungsausgang televerse ne se relit pas avec ${soll} lignes dont ${zusatz.map((z) => z.nr).join(" et ")} en ${FAKT_S} s (${antwortWort(antwort)} ; lu : ${nach.wert && nach.wert.ok ? `${nach.wert.anzahl} ligne(s), stand ${nach.wert.stand}` : "illisible"})` };
+  }
+  const verloren = alt.zeilen.filter((x) => !nach.wert.zeilen.some((y) => nl(y.nr) === nl(x.nr))).map((x) => x.nr);
+  if (verloren.length) {
+    return { ...r, ok: false, fatal: true,
+      grund: `le Rechnungsausgang televerse a PERDU ${verloren.length} ligne(s) de la campagne (${verloren.slice(0, 8).join(", ")}) : parseRegister ne relit pas la forme ecrite. La restauration de la photo A les rend` };
+  }
+  r.schreibungen = await schreibungenAbwarten(page, 120);
+  return { ...r, ok: true, schon: false, wie: `Rechnungsausgang refait : ${alt.anzahl} ligne(s) de la campagne relues a l ecran + ${fehlt.length} ligne(s) BE-LNB, relu ${nach.wert.anzahl} ligne(s)` };
+}
+
+/** LES QUATRE GESTES DE lnb-rechnung-manuel-zeitraum-anr SUR LA BOX Rechnung
+ *  (fenetre seulement). Chaque mode ne prouve qu il a ECRIT que par une ligne
+ *  neuve au ⟲ Verlauf — et les deux portes rendent AVANT `logEreignis` quand
+ *  la fiche d audit du Kasten porte deja ce numero (`bestaetigen` : garde
+ *  « altBest.bestaetigt » meme nr et meme montant ; `zeitraumZuordnen` :
+ *  « alleDa », src/modules/ln/rechnungRepository.js). Enchaines sur une box
+ *  deja ZUGEORDNET, ② et ③ ne pourraient donc rien prouver. L ordre joue ici
+ *  est celui ou chaque geste ecrit pour de vrai : ④ « ✕ Zuordnung aufheben »
+ *  (la fiche disparait, `delete neu[key]`), ① Manuell, ✕, ② A-Nummer, ✕,
+ *  ③ Leistungszeitraum borne au DIMANCHE — le seul jour ou la box vit, seule.
+ *  Chaque mode exige que le panneau n annonce QUE la box ; la box finit
+ *  ZUGEORDNET a BE-LNB-RE1 avec son haken RE, jusqu a la restauration. */
+async function rechnungModiFensterSpielen(page, o, g, fensterLu) {
+  const titel = reBoxTitel(g);
+  const nr = LNB_RECHNUNG.nr;
+  const anr = LNB_RECHNUNG.anr;
+  const sonntag = String(LNB_SPALTE_RECHNUNG);
+  const schritte = {};
+  const lu = { fenster: fensterLu, baustelle: titel, rechnung: nr, a_nummer: anr, schritte };
+  const istZu = (e) => (e.zugeordnet || []).some((z) => istReBox(z.titel) && nl(z.nr) === nl(nr));
+  const heim = async () => { const h = await zumAbgleich(page, o, g); return h; };
+
+  const aufheben = async (was) => {
+    const foto = await verlaufFoto(page);
+    if (!foto.ok) return { ok: false, statut: "BLOCKED", grund: `${was} : ${foto.grund}` };
+    const h = await heim();
+    if (!h.ok) return { ok: false, statut: "BLOCKED", grund: `${was} : ${h.grund}` };
+    let frage = null;
+    const gA = await schreibgeste(page, {
+      was: `${was} : « ✕ Zuordnung aufheben » sur « ${titel} »`,
+      klicken: async () => {
+        const k = await zugeordnetAufhebenKlick(page, titel);
+        if (!k.ok) return k;
+        const fr = await frageBestaetigen(page, 10, `${was} (${titel})`);
+        if (!fr.ok) return { ok: false, grund: fr.grund };
+        frage = fr.frage;
+        return { ok: true, text: k.text };
+      },
+      lesen: () => abgleichLesen(page),
+      passt: (e) => !istZu(e),
+    });
+    if (!gA.ok) return { ok: false, statut: gA.phase === "klick" ? "BLOCKED" : "FAIL", grund: gA.grund };
+    const vl = await verlaufNeu(page, foto);
+    if (!vl.ok) return { ok: false, statut: "FAIL", grund: `${was} : la ligne a quitte ZUGEORDNET mais ${vl.grund}` };
+    return { ok: true, knopf: gA.klick.text, frage: frage && frage.titel, verlauf_neu: vl.neueste, dauer_s: gA.dauer_s };
+  };
+
+  const modus = async (zeichen, name, auswaehlen) => {
+    const foto = await verlaufFoto(page);
+    if (!foto.ok) return { ok: false, statut: "BLOCKED", grund: `mode « ${name} » : ${foto.grund}` };
+    const h = await heim();
+    if (!h.ok) return { ok: false, statut: "BLOCKED", grund: `mode « ${name} » : ${h.grund}` };
+    const m = await panelModus(page, zeichen);
+    if (!m.ok) return { ok: false, statut: "BLOCKED", grund: `mode « ${name} » : ${m.grund}` };
+    await warten(400);
+    const rn = await panelSelect(page, 0, `Nr. ${nr}`);
+    if (!rn.ok) return { ok: false, statut: "BLOCKED", grund: `mode « ${name} » : « Nr. ${nr} » absente du selecteur ① : ${rn.grund}` };
+    await warten(400);
+    const aw = await auswaehlen();
+    if (!aw.ok) return { ok: false, statut: "BLOCKED", grund: `mode « ${name} » : ${aw.grund}` };
+    await warten(600);
+    const panel = await panelLesen(page);
+    const beruehrt = (panel.betroffene || []).map((c) => norm(c).replace(/^🏗\s*/, "").split(" · ")[0]);
+    if (aw.zaehlt && !(beruehrt.length === 1 && istReBox(beruehrt[0]))) {
+      return { ok: false, statut: "BLOCKED", panel,
+        grund: `mode « ${name} » : le panneau annonce ${beruehrt.length} Baustelle(s) (« ${beruehrt.join(" · ") || "aucune"} ») au lieu de la seule box « ${titel} » — le lot ne pose pas ${nr} sur un voisin` };
+    }
+    const gM = await schreibgeste(page, {
+      was: `mode « ${name} » (${nr} → « ${titel} »)`,
+      klicken: () => panelAktion(page),
+      lesen: () => abgleichLesen(page),
+      passt: (e) => istZu(e),
+    });
+    if (!gM.ok) return { ok: false, statut: gM.phase === "klick" ? "BLOCKED" : "FAIL", panel, grund: gM.grund };
+    const zeile = (gM.wert.zugeordnet || []).find((z) => istReBox(z.titel));
+    const vl = await verlaufNeu(page, foto);
+    if (!vl.ok) return { ok: false, statut: "FAIL", panel, grund: `mode « ${name} » : la box relit ${nr}, mais ${vl.grund}` };
+    return { ok: true, knopf: gM.klick.text, auswahl: aw.gewaehlt || null, angekuendigt: panel.betroffene, zeile: zeile && zeile.txt, re: zeile && zeile.re,
+      toasts: ((gM.antwort || {}).toasts || []).map((t) => t.text), verlauf_neu: vl.neueste, dauer_s: gM.dauer_s };
+  };
+
+  const h0 = await heim();
+  if (!h0.ok) return { statut: "BLOCKED", lu, grund: h0.grund };
+  const e0 = await abgleichLesen(page);
+  if (istZu(e0)) {
+    const a0 = await aufheben("④ Zuordnung aufheben (depart)");
+    schritte.aufheben = a0;
+    if (!a0.ok) return { statut: a0.statut, lu, grund: a0.grund };
+  } else if (!(e0.vorschlag || []).some((v) => istReBox(v.titel))) {
+    return { statut: "BLOCKED", lu, grund: `la box « ${titel} » n est ni ZUGEORDNET ni offerte en Vorschlag a l onglet Rechnungen : la ligne ${nr} du registre manque — ${lnbVoraussetzung(LNB_ROLLE.RECHNUNG, tagVon(g))}` };
+  }
+  const s1 = await modus("🏗", "Manuell", async () => {
+    const r = await panelSelect(page, 1, titel);
+    return r.ok ? { ok: true, gewaehlt: r.gewaehlt, zaehlt: false } : r;
+  });
+  schritte.manuell = s1;
+  if (!s1.ok) return { statut: s1.statut, lu, grund: s1.grund };
+  const breit = (s1.toasts || []).map((t) => { const m = norm(t).match(/→\s*(\d+)/); return m ? Number(m[1]) : null; }).find((x) => x != null && x > 1);
+  if (breit) return { statut: "FAIL", lu, grund: `le mode Manuell annonce avoir touche ${breit} chantiers (« ${s1.toasts.join(" | ")} ») au lieu de la seule box « ${titel} »` };
+  const a1 = await aufheben("④ Zuordnung aufheben (entre ① et ②)");
+  schritte.aufheben_1 = a1;
+  if (!a1.ok) return { statut: a1.statut, lu, grund: a1.grund };
+  if (!schritte.aufheben) schritte.aufheben = a1;
+  const s2 = await modus("🔑", "Nach A-Nummer", async () => {
+    const r = await panelSelect(page, 1, anr);
+    return r.ok ? { ok: true, gewaehlt: r.gewaehlt, zaehlt: true } : r;
+  });
+  schritte.anr = s2;
+  if (!s2.ok) return { statut: s2.statut, lu, grund: s2.grund };
+  const a2 = await aufheben("④ Zuordnung aufheben (entre ② et ③)");
+  schritte.aufheben_2 = a2;
+  if (!a2.ok) return { statut: a2.statut, lu, grund: a2.grund };
+  const s3 = await modus("🗓", "Leistungszeitraum", async () => {
+    const v = await panelSelectWert(page, 1, sonntag);
+    if (!v.ok) return v;
+    const b = await panelSelectWert(page, 2, sonntag);
+    return b.ok ? { ok: true, gewaehlt: `${v.gewaehlt} → ${b.gewaehlt}`, zaehlt: true } : b;
+  });
+  schritte.zeitraum = s3;
+  if (!s3.ok) return { statut: s3.statut, lu, grund: s3.grund };
+  if (!s3.re) return { statut: "FAIL", lu, grund: `le mode Leistungszeitraum a pose ${nr} sur « ${titel} » mais la ligne porte « RE fehlt » : le haken RE du dimanche manque` };
+  lu.rueckweg = `la box « ${titel} » finit ZUGEORDNET a ${nr} (fiche d audit « zeitraum », haken RE du dimanche) ; la restauration de la photo A la rend sans numero, et le registre sans ${nr}`;
+  return { statut: "PASS", lu };
+}
+
+// ------------------------------------------------------------
+//  LA PROPOSITION MACHINE D UN TANKBELEG (fenetre seulement).
+//
+//  L onglet Tankbelege du LN-Management rend « ⏳ » et « ✓ freigeben » /
+//  « ✕ verwerfen » sur une ligne « pro Baustellenkasten » dont la Zuordnung
+//  est une proposition de la machine. Si la fenetre en offre deja, on les
+//  prend (la restauration rend la campagne). Sinon on en FAIT NAITRE une, par
+//  les gestes de l app, sur un Beleg de la campagne du mois ouvert :
+//   ⓐ l homme et le montant se lisent sur la ligne, puis la carte du MEME
+//     homme au MEME montant est cherchee au Leitstand › Belege, du mois de
+//     l horloge, controlee (« ✓ » + « ↩ ») ou Prüfung ouverte — sinon on passe
+//     au Beleg suivant SANS avoir rien ecrit ;
+//   ⓑ « ✕ Zuordnung aufheben » sur la ligne (la boite exige un Grund) : le
+//     Beleg n a plus de Zuordnung ;
+//   ⓒ au Leitstand : « ↩ Prüfung wieder öffnen » (si controle), puis « ✓
+//     Eingabe behalten » (`belegPruefen` → `belegAutoZuordnen`, depuis la
+//     Schicht de son Anfrage) ;
+//   ⓓ la ligne revient au LN-Management, sous son Kasten, avec « ⏳ ».
+// ------------------------------------------------------------
+const tbVorschlagZeilen = (page) => page.evaluate(() => {
+  const n = (s) => String(s || "").replace(/[\s  ]+/g, " ").trim();
+  const sec = [...document.querySelectorAll("section.sec")].find((s) => n((s.querySelector(".sec-n") || {}).innerText) === "🛠");
+  if (!sec) return [];
+  const betrag = (t) => {
+    const m = n(t).replace(/[−–]/g, "-").match(/(-?\d[\d.]*,\d{2})/);
+    return m ? Number(m[1].replace(/\./g, "").replace(",", ".")) : null;
+  };
+  const out = [];
+  [...sec.querySelectorAll(":scope > .sec-b > .ln-card")].forEach((grp, gi) => {
+    const kasten = n((grp.querySelector(".ln-card-t") || {}).innerText).replace(/^🛠\s*/, "");
+    [...grp.querySelectorAll(".drow")].forEach((d, di) => {
+      const spans = [...d.querySelectorAll(":scope > span")];
+      const knoepfe = [...d.querySelectorAll("button")].map((b) => n(b.innerText));
+      out.push({ gi, di, kasten,
+        name: n((d.querySelector(".b.w150") || {}).innerText).replace(/^⛽\s*/, ""),
+        betrag: spans[1] ? betrag(spans[1].innerText) : null,
+        vorschlag: !!d.querySelector(".wchip.amber") && knoepfe.some((t) => t.startsWith("✓")),
+        knoepfe, txt: n(d.innerText).slice(0, 240) });
+    });
+  });
+  return out;
+});
+
+/** Clique, sur la ligne (gi, di) de la section « 🛠 », le bouton `welcher` :
+ *  « freigeben » (le « ✓ »), « verwerfen » (le PREMIER « ✕ » d une ligne qui
+ *  porte un « ✓ ») ou « aufheben » (le DERNIER « ✕ »). Les signes, jamais les
+ *  mots (traduits). La ligne est reverifiee par son homme et son montant. */
+const tbZeileGeste = (page, z, welcher) => page.evaluate(({ z, welcher }) => {
+  const n = (s) => String(s || "").replace(/[\s  ]+/g, " ").trim();
+  const sec = [...document.querySelectorAll("section.sec")].find((s) => n((s.querySelector(".sec-n") || {}).innerText) === "🛠");
+  const grp = sec ? [...sec.querySelectorAll(":scope > .sec-b > .ln-card")][z.gi] : null;
+  const d = grp ? [...grp.querySelectorAll(".drow")][z.di] : null;
+  if (!d) return { ok: false, grund: "la ligne n est plus a sa place dans la section « 🛠 »" };
+  if (n((d.querySelector(".b.w150") || {}).innerText).replace(/^⛽\s*/, "") !== z.name) return { ok: false, grund: `la ligne a change d homme (« ${n(d.innerText).slice(0, 80)} »)` };
+  const bs = [...d.querySelectorAll("button")];
+  const kreuz = bs.filter((b) => n(b.innerText).startsWith("✕"));
+  const b = welcher === "freigeben" ? bs.find((x) => n(x.innerText).startsWith("✓"))
+    : welcher === "verwerfen" ? (bs.some((x) => n(x.innerText).startsWith("✓")) && kreuz.length >= 2 ? kreuz[0] : null)
+      : kreuz[kreuz.length - 1];
+  if (!b) return { ok: false, grund: `la ligne n offre pas le bouton « ${welcher} » (${bs.map((x) => n(x.innerText)).join(" · ")})` };
+  if (b.disabled) return { ok: false, grund: `le bouton « ${n(b.innerText)} » est desactive` };
+  b.scrollIntoView({ block: "center", behavior: "instant" });
+  b.click();
+  return { ok: true, text: n(b.innerText) };
+}, { z, welcher });
+
+const gleicheTbZeile = (a, b) => !!a && !!b && a.name === b.name && a.betrag != null && b.betrag != null
+  && Math.abs(a.betrag - b.betrag) < 0.005 && nl(a.kasten) === nl(b.kasten);
+/** Le premier montant « 12,34 » d un texte d ecran (la carte « ohne Kasten »
+ *  rend « Beleg 12,34 € » en premier montant ; l espace insecable d eur() et
+ *  les capitales du CSS n y touchent pas). */
+const betragImText = (t) => {
+  const m = norm(t).replace(/[−–]/g, "-").match(/(-?\d[\d.]*,\d{2})/);
+  return m ? Number(m[1].replace(/\./g, "").replace(",", ".")) : null;
+};
+const gleicherBetrag = (a, b) => a != null && b != null && Math.abs(a - b) < 0.005;
+
+async function zumTankbelegReiter(page, o, g) {
+  const ecran = await zumLnManagement(page, o);
+  if (!ecran.ok) return { ok: false, grund: ecran.grund };
+  const w = await wocheWaehlen(page, tagVon(g));
+  if (!w.ok) return { ok: false, grund: w.grund };
+  const r = await reiter(page, "tankbeleg");
+  return r.ok ? { ok: true } : { ok: false, grund: r.grund };
+}
+
+async function tbMaschinenVorschlagErzeugen(page, o, g, { ausser = [] } = {}) {
+  const versuche = [];
+  const monat = tagVon(g).slice(0, 7);
+  const t1 = await zumTankbelegReiter(page, o, g);
+  if (!t1.ok) return { ok: false, grund: t1.grund, versuche };
+  const zeilen = (await tbVorschlagZeilen(page))
+    .filter((z) => !z.vorschlag && z.betrag != null && !istTestBeleg(z.txt) && !istLnbKasten(z.kasten)
+      && !ausser.some((a) => gleicheTbZeile(a, z)) && z.knoepfe.some((t) => t.startsWith("✕")));
+  if (!zeilen.length) return { ok: false, grund: "l onglet Tankbelege n offre aucune ligne « pro Baustellenkasten » d un Beleg de la campagne a proposer de nouveau", versuche };
+  for (const z of zeilen.slice(0, 8)) {
+    // ⓐ au Leitstand, SANS rien ecrire : la carte du meme homme au meme montant, du mois ouvert.
+    const ls = await ksZumLeitstand(page, o);
+    if (!ls.ok) return { ok: false, grund: `Leitstand Kraftstoff : ${ls.grund}`, versuche };
+    const v = await ksVolet(page, KS_VOLET.belege);
+    if (!v.ok) return { ok: false, grund: `volet Belege du Leitstand : ${v.grund}`, versuche };
+    const karten = (await ksBelegeLesen(page)).filter((c) => c.name === z.name && c.belegBetrag != null
+      && Math.abs(c.belegBetrag - z.betrag) < 0.005 && ksMonatDerKarte(c) === monat
+      // une Anfrage de Schicht (« 🛠 <Baustelle> ») : une « ⭐ Besonderheit » n a pas de
+      // Kasten, et belegAutoZuordnen ne proposerait rien (schichtId absent)
+      && String(c.gruppe || "").startsWith("🛠")
+      && (c.pruefungOffen || (c.phase === "abgeschlossen" && (c.bloecke || []).some((b) => b.zeichen === "✓"
+        && (b.revKnopf || []).some((t) => String(t).startsWith("↩"))))));
+    if (karten.length !== 1) {
+      versuche.push(`${z.name} ${eur(z.betrag)} (${z.kasten}) : ${karten.length} carte(s) du Leitstand au meme homme, meme montant, mois ${monat} — ${karten.length ? "ambigu" : "aucune"}, rien n est ecrit`);
+      continue;
+    }
+    const karte = karten[0];
+    // ⓑ la Zuordnung humaine de la campagne est levee (Grund obligatoire).
+    const t2 = await zumTankbelegReiter(page, o, g);
+    if (!t2.ok) return { ok: false, grund: t2.grund, versuche };
+    const hier = (await tbVorschlagZeilen(page)).find((x) => gleicheTbZeile(x, z));
+    if (!hier) { versuche.push(`${z.name} : la ligne a disparu entre deux lectures`); continue; }
+    const auf = await schreibgeste(page, {
+      was: `ⓑ « ✕ Zuordnung aufheben » sur le Beleg de ${z.name} (${eur(z.betrag)}, ${z.kasten})`,
+      klicken: async () => {
+        const k = await tbZeileGeste(page, hier, "aufheben");
+        if (!k.ok) return k;
+        const fr = await frageBestaetigen(page, 10, `fenetre : Zuordnung levee pour faire naitre une proposition machine (${z.name})`);
+        return fr.ok ? { ok: true, text: k.text } : { ok: false, grund: fr.grund };
+      },
+      lesen: () => tankbelegeLesen(page),
+      passt: (t) => (t.ohneKasten || []).some((c) => nl(c.name).includes(nl(z.name)) && gleicherBetrag(betragImText(c.txt), z.betrag)),
+    });
+    if (!auf.ok) { versuche.push(`${z.name} : ${auf.grund}`); if (auf.phase !== "klick") return { ok: false, grund: auf.grund, versuche }; continue; }
+    // ⓒ le controle, rouvert puis ferme : `belegPruefen` range le Beleg lui-meme.
+    const ls2 = await ksZumLeitstand(page, o);
+    if (!ls2.ok) return { ok: false, grund: `Leitstand Kraftstoff : ${ls2.grund}`, versuche };
+    await ksVolet(page, KS_VOLET.belege);
+    if (!karte.pruefungOffen) {
+      const auf2 = await ksPruefungWiederOeffnenTun(page, karte.schluessel, frageGrund(`Pruefung wieder geoeffnet, Vorschlag der Maschine (${z.name})`));
+      if (!auf2.ok) return { ok: false, grund: `ⓒ « ↩ Prüfung wieder öffnen » : ${auf2.grund}`, versuche };
+    }
+    const zu = await ksPruefungSchliessenTun(page, o, karte.schluessel);
+    if (!zu.ok) return { ok: false, grund: `ⓒ « ✓ Eingabe behalten » : ${zu.grund}`, versuche };
+    // ⓓ la proposition, relue au LN-Management.
+    const t3 = await zumTankbelegReiter(page, o, g);
+    if (!t3.ok) return { ok: false, grund: t3.grund, versuche };
+    const da = await abwarten(() => tbVorschlagZeilen(page),
+      (l) => (l || []).some((x) => x.vorschlag && x.name === z.name && x.betrag != null && Math.abs(x.betrag - z.betrag) < 0.005), FAKT_S);
+    if (!da.ok) {
+      return { ok: false, versuche,
+        grund: `le controle de « ${z.name} » (${eur(z.betrag)}) est ferme, mais aucune ligne « ⏳ » ne parait a l onglet Tankbelege en ${FAKT_S} s : belegAutoZuordnen n a rien propose (Anfrage sans Schicht, ou Zuordnung deja revenue)` };
+    }
+    const neu = da.wert.find((x) => x.vorschlag && x.name === z.name && Math.abs(x.betrag - z.betrag) < 0.005);
+    return { ok: true, zeile: neu, herkunft: { leitstand: karte.txt.slice(0, 200), war_geprueft: !karte.pruefungOffen, saldo: zu.saldo }, versuche };
+  }
+  return { ok: false, grund: `aucun Beleg de la campagne ne s est laisse reproposer : ${versuche.join(" | ").slice(0, 700)}`, versuche };
+}
+
+/** ✓ freigeben, puis ✕ verwerfen, chacun sur SA proposition machine. */
+async function tbFreigebenVerwerfen(page, o, g) {
+  const r = { erzeugt: [] };
+  const holen = async (ausser) => {
+    const t = await zumTankbelegReiter(page, o, g);
+    if (!t.ok) return { ok: false, grund: t.grund };
+    const da = (await tbVorschlagZeilen(page)).filter((z) => z.vorschlag && !ausser.some((a) => gleicheTbZeile(a, z)));
+    if (da.length) return { ok: true, zeile: da[0], wie: "proposition deja offerte par l ecran" };
+    const e = await tbMaschinenVorschlagErzeugen(page, o, g, { ausser });
+    if (e.ok) r.erzeugt.push({ zeile: e.zeile.txt, herkunft: e.herkunft });
+    return e.ok ? { ok: true, zeile: e.zeile, wie: "proposition fabriquee (ⓐ-ⓓ)", versuche: e.versuche } : e;
+  };
+  const eins = await holen([]);
+  if (!eins.ok) return { ...r, ok: false, grund: `aucune proposition machine a « freigeben » : ${eins.grund}` };
+  const a = eins.zeile;
+  const g1 = await schreibgeste(page, {
+    was: `« ✓ freigeben » sur la proposition de ${a.name} (${eur(a.betrag)} → ${a.kasten})`,
+    klicken: () => tbZeileGeste(page, a, "freigeben"),
+    lesen: () => tbVorschlagZeilen(page),
+    passt: (l) => (l || []).some((x) => !x.vorschlag && x.name === a.name && Math.abs(x.betrag - a.betrag) < 0.005 && nl(x.kasten) === nl(a.kasten)),
+  });
+  r.freigeben = { zeile_vorher: a.txt, wie: eins.wie, ok: g1.ok, antwort: g1.antwort && g1.antwort.antwort, grund: g1.ok ? null : g1.grund, dauer_s: g1.dauer_s };
+  if (!g1.ok) return { ...r, ok: false, statut: g1.phase === "klick" ? "BLOCKED" : "FAIL", grund: g1.grund };
+  const zwei = await holen([a]);
+  if (!zwei.ok) return { ...r, ok: false, grund: `« freigeben » est pose et relu ; aucune seconde proposition a « verwerfen » : ${zwei.grund}` };
+  const b = zwei.zeile;
+  let frageV = null;
+  const g2 = await schreibgeste(page, {
+    was: `« ✕ verwerfen » sur la proposition de ${b.name} (${eur(b.betrag)} → ${b.kasten})`,
+    klicken: async () => {
+      const k = await tbZeileGeste(page, b, "verwerfen");
+      if (!k.ok) return k;
+      const fr = await frageBestaetigen(page, 10, `fenetre : proposition machine ecartee (${b.name})`);
+      if (!fr.ok) return { ok: false, grund: fr.grund };
+      frageV = fr.frage;
+      return { ok: true, text: k.text };
+    },
+    lesen: () => tankbelegeLesen(page),
+    passt: (t) => (t.ohneKasten || []).some((c) => nl(c.name).includes(nl(b.name)) && gleicherBetrag(betragImText(c.txt), b.betrag)),
+  });
+  r.verwerfen = { zeile_vorher: b.txt, wie: zwei.wie, frage: frageV && frageV.titel, ok: g2.ok, grund: g2.ok ? null : g2.grund, dauer_s: g2.dauer_s };
+  if (!g2.ok) return { ...r, ok: false, statut: g2.phase === "klick" ? "BLOCKED" : "FAIL", grund: g2.grund };
+  return { ...r, ok: true };
+}
+
+/** « 🗑 Datei löschen » sur la piece d essai « ohne Kasten » : la boite exige
+ *  un Grund ; relu, la piece quitte l onglet (plus de fichier = plus de ligne,
+ *  management.js `tankbelegDateien` filtre `b.dateiId`). Le Beleg sans fichier
+ *  reste dans state:fuelreq jusqu a la restauration de la photo A. */
+async function tbDateiLoeschenFenster(page, such) {
+  let frage = null;
+  const gD = await schreibgeste(page, {
+    was: `« 🗑 Datei löschen » sur la piece d essai (${eur(0.07)})`,
+    klicken: async () => {
+      const k = await tbKarteKnopf(page, such, "🗑");
+      if (!k.ok) return k;
+      const fr = await frageBestaetigen(page, 10, "fenetre : fichier de la piece d essai retire");
+      if (!fr.ok) return { ok: false, grund: fr.grund };
+      frage = fr.frage;
+      return { ok: true, text: k.text };
+    },
+    lesen: () => tankbelegeLesen(page),
+    passt: (t) => !(t.ohneKasten || []).some((c) => istTestBeleg(c.txt))
+      && !(t.proKasten || []).some((grp) => grp.zeilen.some((z) => istTestBeleg(z))),
+  });
+  return gD.ok ? { ok: true, knopf: gD.klick.text, frage: frage && frage.titel, frage_details: frage && frage.details, dauer_s: gD.dauer_s }
+    : { ok: false, statut: gD.phase === "klick" ? "BLOCKED" : "FAIL", grund: gD.grund };
+}
+
+/** LES TROIS PORTES DU POSTFACH SUR LA BOX « BE-EL2 LNB-Postfach <jour> »
+ *  (fenetre seulement). Le depot LN, le numero BE-LNB-RE2 et la piece d essai
+ *  s ecrivent sur un Kasten de la famille, vierge, que le semoir pose et
+ *  qu aucun tour ne touche ; la restauration de la photo A le rend vierge. */
+const postfachNrWaehlen = (page, nr) => page.evaluate((nr) => {
+  const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+  const nl2 = (s) => n(s).toLowerCase();
+  const sec = [...document.querySelectorAll("section.sec")].find((s) => n((s.querySelector(".sec-n") || {}).innerText) === "➕");
+  if (!sec) return { ok: false, grund: "le panneau ➕ n est pas rendu" };
+  const sel = [...sec.querySelectorAll("select")].find((s) => [...s.options].some((op) => nl2(op.text).startsWith(nl2(`Nr. ${nr}`))));
+  if (!sel) return { ok: false, grund: `aucun selecteur du panneau ➕ n offre « Nr. ${nr} » (le Rechnungsausgang ne porte pas cette ligne)` };
+  const opt = [...sel.options].find((op) => nl2(op.text).startsWith(nl2(`Nr. ${nr}`)));
+  Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value").set.call(sel, opt.value);
+  sel.dispatchEvent(new Event("change", { bubbles: true }));
+  return { ok: true, gewaehlt: n(opt.text) };
+}, nr);
+
+const postfachKnopf = (page, zeichen) => page.evaluate((z) => {
+  const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+  const sec = [...document.querySelectorAll("section.sec")].find((s) => n((s.querySelector(".sec-n") || {}).innerText) === "➕");
+  if (!sec) return { ok: false, grund: "le panneau ➕ n est pas rendu" };
+  const b = [...sec.querySelectorAll("button")].filter((x) => !x.closest(".seg")).find((x) => n(x.innerText).startsWith(z));
+  if (!b) return { ok: false, grund: `le panneau ➕ n offre aucun bouton « ${z} … »` };
+  if (b.disabled) return { ok: false, grund: `le bouton « ${n(b.innerText)} » est desactive (${n(b.getAttribute("title")) || "sans motif"})` };
+  b.scrollIntoView({ block: "center", behavior: "instant" });
+  b.click();
+  return { ok: true, text: n(b.innerText) };
+}, zeichen);
+
+async function postfachFensterSpielen(page, o, g, fenster) {
+  const titel = pfBoxTitel(g);
+  const lu = { fenster: { host: fenster.host, photo: fenster.photo }, dossier: titel };
+  const reg = await lnbRegisterSichern(page, o, g);
+  lu.register = reg;
+  if (!reg.ok) return { statut: reg.fatal ? "FAIL" : "BLOCKED", lu, grund: `precondition de la fenetre non posee — ${reg.grund}` };
+  const ecran = await zumPostfach(page, o);
+  if (!ecran.ok) return { statut: "BLOCKED", lu, grund: ecran.grund };
+  const liste = await postfachBaustellen(page);
+  const op = ((liste && liste.optionen) || []).find((x) => nl(x.text).includes(nl(titel)));
+  if (!op) return { statut: "BLOCKED", lu, grund: `la box « ${titel} » n est pas dans le selecteur « 🗂 Baustelle » du Postfach — ${lnbVoraussetzung(LNB_ROLLE.POSTFACH, tagVon(g))}` };
+  const s = await postfachBaustelleWaehlen(page, op.wert);
+  if (!s.ok) return { statut: "BLOCKED", lu, grund: s.grund };
+  const d0 = await abwarten(() => dossierLesen(page), (d) => !!d && nl(d.titel).includes(nl(titel)), 20);
+  if (!d0.ok) return { statut: "BLOCKED", lu, grund: `le dossier de « ${titel} » ne se rend pas` };
+  const dossier = d0.wert;
+  if (!dossier.hatPanel) return { statut: "BLOCKED", lu, grund: "le dossier se rend SANS le panneau « ➕ DOKUMENT HINZUFÜGEN » : le compte joue n a pas le droit d ecriture « Dateien & Postfach »" };
+  const vierge = (t) => !t.ln && !t.re && !t.datei && (!norm(t.herkunft) || norm(t.herkunft) === "—");
+  const tagObj = (dossier.tage || [])[0] || null;
+  lu.tage_vorher = dossier.tage;
+  if (!tagObj || !vierge(tagObj)) {
+    return { statut: "BLOCKED", lu, grund: `le jour de « ${titel} » n est pas vierge (ou absent) : ${JSON.stringify(dossier.tage || []).slice(0, 240)} — la box a ete consommee avant la photo A. ${lnbVoraussetzung(LNB_ROLLE.POSTFACH, tagVon(g))}` };
+  }
+  const tagIso = spalteIso(g, LNB_SPALTE_TOUR);
+  const schritte = {};
+  const panelZiel = async (zeichen) => {
+    const t = await postfachTyp(page, zeichen);
+    if (!t.ok) return t;
+    await warten(400);
+    const nom = await postfachFeld(page, "select", 0, titel);
+    if (!nom.ok) return { ok: false, grund: `cible du panneau ➕ : ${nom.grund}` };
+    await warten(300);
+    await postfachFeld(page, "datum", 0, tagIso);
+    await postfachFeld(page, "datum", 1, tagIso);
+    await warten(600);
+    const p = await postfachPanelLesen(page);
+    if (p.zieleAnzahl !== 1) return { ok: false, grund: `le panneau ➕ annonce « ${p.ziele || "aucune cible"} » au lieu d UNE Baustelle (${p.zieleTitel || "—"}) : le lot n ecrit que sur sa box` };
+    return { ok: true, text: t.text, panel: p };
+  };
+  // ✅ LEISTUNGSNACHWEIS — le depot, sur le jour vierge de la box.
+  const p1 = await panelZiel("✅");
+  if (!p1.ok) return { statut: "BLOCKED", lu: { ...lu, schritte }, grund: `✅ : ${p1.grund}` };
+  const g1 = await schreibgeste(page, {
+    was: `✅ depot d un LN temoin sur « ${titel} »`,
+    klicken: async () => {
+      const leg = await postfachDateiLegen(page, pieceSchreiben("ln"));
+      return leg.ok ? { ok: true, text: "📎 LN temoin joint au panneau ➕" } : leg;
+    },
+    lesen: () => dossierLesen(page),
+    passt: (d) => (d.tage || []).some((t) => t.tag === tagObj.tag && (t.ln || t.datei)),
+  });
+  if (!g1.ok) return { statut: g1.phase === "klick" ? "BLOCKED" : "FAIL", lu: { ...lu, schritte }, grund: `✅ : ${g1.grund}` };
+  schritte.leistungsnachweis = { gespielt: true, onglet: p1.text, ziele: p1.panel.ziele,
+    tag: (g1.wert.tage || []).find((t) => t.tag === tagObj.tag), dauer_s: g1.dauer_s };
+  // 🧾 RECHNUNG — le numero BE-LNB-RE2 du Rechnungsausgang, sur la meme box.
+  const p2 = await panelZiel("🧾");
+  if (!p2.ok) return { statut: "BLOCKED", lu: { ...lu, schritte }, grund: `🧾 : ${p2.grund}` };
+  const nrW = await postfachNrWaehlen(page, LNB_POSTFACH_RECHNUNG.nr);
+  if (!nrW.ok) return { statut: "BLOCKED", lu: { ...lu, schritte }, grund: `🧾 : ${nrW.grund}` };
+  await warten(400);
+  const g2 = await schreibgeste(page, {
+    was: `🧾 « Rechnung zuordnen » ${LNB_POSTFACH_RECHNUNG.nr} sur « ${titel} »`,
+    klicken: () => postfachKnopf(page, "🧾"),
+    lesen: () => dossierLesen(page),
+    passt: (d) => (d.kopfChips || []).some((c) => nl(c).includes(nl(LNB_POSTFACH_RECHNUNG.nr)))
+      && (d.tage || []).some((t) => t.tag === tagObj.tag && t.re),
+  });
+  if (!g2.ok) return { statut: g2.phase === "klick" ? "BLOCKED" : "FAIL", lu: { ...lu, schritte }, grund: `🧾 : ${g2.grund}` };
+  schritte.rechnung = { gespielt: true, onglet: p2.text, nr: nrW.gewaehlt, kopf: g2.wert.kopfChips, dauer_s: g2.dauer_s };
+  // ⛽ TANKBELEG — la piece d essai a 0,07 €, puis le 🗑 du dossier.
+  const note = notiz(g, "POSTFACH");
+  const p3 = await panelZiel("⛽");
+  if (!p3.ok) return { statut: "BLOCKED", lu: { ...lu, schritte }, grund: `⛽ : ${p3.grund}` };
+  await postfachFeld(page, "text", 0, TB_BETRAG_FELD);
+  const tbNotiz = await postfachFeld(page, "text", 1, note);
+  if (!tbNotiz.ok) return { statut: "BLOCKED", lu: { ...lu, schritte }, grund: `⛽ : champ « Notiz » : ${tbNotiz.grund}` };
+  await warten(300);
+  const g3 = await schreibgeste(page, {
+    was: `⛽ depot du Tankbeleg d essai « ${note} » sur « ${titel} »`,
+    klicken: async () => {
+      const leg = await postfachDateiLegen(page, pieceSchreiben("tb"));
+      return leg.ok ? { ok: true, text: "📎 piece jointe au panneau ➕" } : leg;
+    },
+    lesen: () => dossierLesen(page),
+    passt: (d) => (d.tankbelege || []).some((t) => nl(t).includes(nl(note))),
+  });
+  if (!g3.ok) return { statut: g3.phase === "klick" ? "BLOCKED" : "FAIL", lu: { ...lu, schritte }, grund: `⛽ : ${g3.grund}` };
+  schritte.tankbeleg = { gespielt: true, onglet: p3.text, notiz: note, zeile: (g3.wert.tankbelege || []).find((t) => nl(t).includes(nl(note))), dauer_s: g3.dauer_s };
+  await schreibungenAbwarten(page, 60);
+  const putz = await tankbelegAufraeumen(page, o, g, { notiz: note, baustelle: titel, kastenWert: op.wert });
+  lu.aufgeraeumt = putz.ok ? (putz.wie || "piece d essai retiree") : `NON RETIREE : ${putz.grund}`;
+  lu.schritte = schritte;
+  lu.rueckweg = "le LN temoin, le numero BE-LNB-RE2 (rechnr, haken RE, fiche d audit, deux cloches) et la ligne du Rechnungsausgang vivent sur la box de la famille jusqu a la restauration de la photo A, qui les retire ; la piece d essai est deja repartie par le 🗑 du dossier";
+  if (!putz.ok) return { statut: "BLOCKED", lu, grund: `les trois portes sont jouees et relues, mais la piece d essai ne se retire pas : ${putz.grund} (la restauration de la photo A la retirera)` };
+  return { statut: "PASS", lu };
+}
+
+// ============================================================
 //  LES CINQ GESTES
 // ============================================================
 export const GESTE = {
@@ -1982,8 +2702,20 @@ export const GESTE = {
   // ------------------------------------------------------------
   "lnb-rechnung-abgleich": async (page, o, g) => {
     markeSetzen("lnb-rechnung-abgleich", g);
+    // 24.09.2026 — LA FENETRE (section 7) : la ligne du Rechnungsausgang de la
+    // box « BE-EL2 LNB-Rechnung <jour> » se pose ICI, avant tout, et l ancre
+    // joue ensuite sur ce Vorschlag marque comme sur tout autre. Hors fenetre,
+    // rien ne change : BLOCKED tant que la box n a pas sa ligne.
+    const fenster = fensterLnb(page);
+    let fensterLu = null;
+    if (fenster.armiert) {
+      if (!fenster.ok) return { statut: "BLOCKED", lu: { fenster }, grund: `sequence finale demandee, mais la fenetre n est pas ouverte pour cette page : ${fenster.grund}. Rien n a ete touche` };
+      const reg = await lnbRegisterSichern(page, o, g);
+      fensterLu = { host: fenster.host, photo: fenster.photo, register: reg };
+      if (!reg.ok) return { statut: reg.fatal ? "FAIL" : "BLOCKED", lu: { fenster: fensterLu }, grund: `precondition de la fenetre non posee — ${reg.grund}` };
+    }
     const bereit = await rechnungenBereit(page, o, g);
-    if (!bereit.ok) return { statut: "BLOCKED", grund: bereit.grund };
+    if (!bereit.ok) return { statut: "BLOCKED", lu: fensterLu ? { fenster: fensterLu } : undefined, grund: bereit.grund };
     const av = bereit.etat;
     // La ligne ZUGEORDNET est rendue ENTIERE : elle porte la trace d audit du
     // monde (« · bestätigt · <acteur> ») — c est elle que le refus remplace,
@@ -1991,6 +2723,7 @@ export const GESTE = {
     const protokoll = { woche: bereit.woche,
       zugeordnet_vorher: (av.zugeordnet || []).map((z) => `${z.titel} · ${z.nr}${z.re ? " · RE ✓" : ""}`),
       zugeordnet_mit_pruefspur: (av.zugeordnet || []).map((z) => z.txt) };
+    if (fensterLu) protokoll.fenster = fensterLu;
 
     // ------------------------------------------------------------
     //  LE GESTE NE SE JOUE PAS SUR UN OBJET DE LA CAMPAGNE.
@@ -2002,8 +2735,8 @@ export const GESTE = {
     //  substitution de memoire. Le controle se fait AVANT tout, meme avant
     //  d interroger le panneau : rien n est touche, pas meme le mode affiche.
     // ------------------------------------------------------------
-    const eigeneVorschlaege = (av.vorschlag || []).filter((v) => istEigenerKasten(v.titel));
-    const eigeneZugeordnet = (av.zugeordnet || []).filter((z) => istEigenerKasten(z.titel) && z.nr);
+    const eigeneVorschlaege = (av.vorschlag || []).filter((v) => istRechnungsKasten(v.titel));
+    const eigeneZugeordnet = (av.zugeordnet || []).filter((z) => istRechnungsKasten(z.titel) && z.nr);
     if (!eigeneVorschlaege.length && !eigeneZugeordnet.length) {
       return { statut: "BLOCKED",
         lu: { ...protokoll,
@@ -2476,6 +3209,21 @@ export const GESTE = {
   // ------------------------------------------------------------
   "lnb-rechnung-manuel-zeitraum-anr": async (page, o, g) => {
     markeSetzen("lnb-rechnung-manuel-zeitraum-anr", g);
+    // 24.09.2026 — LA FENETRE (section 7) : le registre porte la ligne de la
+    // box « BE-EL2 LNB-Rechnung <jour> » (posee par lnb-rechnung-abgleich, ou
+    // ici si l etape est jouee seule), et les quatre gestes se jouent sur elle
+    // seule, dans l ordre ou chacun ECRIT (`rechnungModiFensterSpielen`).
+    // Hors fenetre, le chemin d aujourd hui : BLOCKED sans ligne marquee.
+    const fenster = fensterLnb(page);
+    if (fenster.armiert) {
+      if (!fenster.ok) return { statut: "BLOCKED", lu: { fenster }, grund: `sequence finale demandee, mais la fenetre n est pas ouverte pour cette page : ${fenster.grund}. Rien n a ete touche` };
+      const reg = await lnbRegisterSichern(page, o, g);
+      const fensterLu = { host: fenster.host, photo: fenster.photo, register: reg };
+      if (!reg.ok) return { statut: reg.fatal ? "FAIL" : "BLOCKED", lu: { fenster: fensterLu }, grund: `precondition de la fenetre non posee — ${reg.grund}` };
+      const bereitF = await rechnungenBereit(page, o, g);
+      if (!bereitF.ok) return { statut: "BLOCKED", lu: { fenster: fensterLu }, grund: bereitF.grund };
+      return await rechnungModiFensterSpielen(page, o, g, fensterLu);
+    }
     const bereit = await rechnungenBereit(page, o, g);
     if (!bereit.ok) return { statut: "BLOCKED", grund: bereit.grund };
     const av = bereit.etat;
@@ -2508,7 +3256,7 @@ export const GESTE = {
     //  ne porte plus son numero, et la remise repose le haken RE sur TOUS les
     //  jours. Le controle est donc AVANT le premier clic.
     // ------------------------------------------------------------
-    const eigene = (av.zugeordnet || []).filter((z) => istEigenerKasten(z.titel) && z.nr);
+    const eigene = (av.zugeordnet || []).filter((z) => istRechnungsKasten(z.titel) && z.nr);
     if (!eigene.length) {
       return { statut: "BLOCKED",
         lu: { ...protokoll, kpi: av.kpi, eigene_kaesten: [] },
@@ -2527,6 +3275,8 @@ export const GESTE = {
     // NOTE POUR LE JOUR OU LA PRECONDITION EXISTERA : l A-Nummer est prise ici
     // dans le jeu de donnees de la campagne ; un Kasten marque, lui, portera la
     // sienne, qu il faudra lire au selecteur 🔑 du panneau et non dans DATENSATZ.
+    // 24.09.2026 — la box Rechnung de la famille lnb ne passe pas par ce chemin :
+    // dans la fenetre, `rechnungModiFensterSpielen` (section 7) joue sur elle.
     const kandidat = eigene
       .map((z) => {
         const w = WELT_RECHNUNGEN.find((r) => nl(r.nr) === nl(z.nr) && nl(r.titel) === nl(z.titel));
@@ -3010,6 +3760,13 @@ export const GESTE = {
   // ------------------------------------------------------------
   "lnb-tankbeleg": async (page, o, g) => {
     markeSetzen("lnb-tankbeleg", g);
+    // 24.09.2026 — LA FENETRE (section 7) : « freigeben », « verwerfen » (sur
+    // une proposition machine, offerte ou fabriquee ⓐ-ⓓ) et « 🗑 Datei
+    // löschen » sur la piece d essai ne se jouent que la. Garde AVANT tout clic.
+    const fenster = fensterLnb(page);
+    if (fenster.armiert && !fenster.ok) {
+      return { statut: "BLOCKED", lu: { fenster }, grund: `sequence finale demandee, mais la fenetre n est pas ouverte pour cette page : ${fenster.grund}. Rien n a ete touche` };
+    }
     const neu = await tankbelegAnlegen(page, o, g, "TB");
     if (!neu.ok) return { statut: "BLOCKED", grund: `impossible de fabriquer le Tankbeleg d essai au Baustellen-Postfach : ${neu.grund}` };
     const note = neu.notiz;
@@ -3024,7 +3781,11 @@ export const GESTE = {
     /** Quoi qu il arrive ensuite, la piece d essai repart — et si elle ne
      *  repart pas, le rapport NOMME le debris au lieu de dire « retiree ». */
     const schluss = async (statut, grund, extra = {}) => {
-      const putz = await tankbelegAufraeumen(page, o, g, stueck);
+      // Dans la fenetre, apres « 🗑 Datei löschen », la piece n a plus de porte
+      // d ecran : c est la restauration de la photo A qui la retire.
+      const putz = stueck.fensterWeg
+        ? { ok: true, wie: "fichier retire par « 🗑 Datei löschen » dans la fenetre ; le Beleg sans fichier reste dans state:fuelreq jusqu a la restauration de la photo A, qui le retire" }
+        : await tankbelegAufraeumen(page, o, g, stueck);
       const lu = { ...schritte, ...extra,
         aufgeraeumt: putz.ok ? (putz.wie || "retiree") : `NON RETIREE : ${putz.grund}` };
       if (putz.ok) return { statut, grund, lu };
@@ -3259,6 +4020,24 @@ export const GESTE = {
     if (!g5.ok) return schluss("FAIL", `${g5.grund} — la piece n apparait pas dans « TANKBELEGE OHNE KASTEN »`, { toasts: (g5.antwort || {}).toasts });
     schritte.retrait_final = { knopf: g5.klick.text, frage: frage4 && frage4.titel, dauer_s: g5.dauer_s };
 
+    // ---- g. LA FENETRE : freigeben, verwerfen, puis 🗑 Datei löschen ------
+    if (fenster.ok) {
+      schritte.fenster = { host: fenster.host, photo: fenster.photo };
+      const fv = await tbFreigebenVerwerfen(page, o, g);
+      schritte.freigeben_verwerfen = fv;
+      if (!fv.ok) return schluss(fv.statut || "BLOCKED", `quatre gestes poses et relus, mais dans la fenetre : ${fv.grund}`);
+      const zur = await zumTankbelegReiter(page, o, g);
+      if (!zur.ok) return schluss("BLOCKED", `« freigeben » et « verwerfen » sont poses et relus, mais l onglet Tankbelege ne se rouvre pas pour « 🗑 Datei löschen » : ${zur.grund}`);
+      const del = await tbDateiLoeschenFenster(page, such);
+      schritte.datei_loeschen = { gespielt: del.ok, ...del };
+      if (!del.ok) return schluss(del.statut || "BLOCKED", `six gestes poses et relus, mais « 🗑 Datei löschen » : ${del.grund}`);
+      stueck.fensterWeg = true;
+      await schreibungenAbwarten(page, 60);
+      return schluss("PASS", undefined, {
+        rueckweg: "la proposition liberee, celle ecartee, le Beleg de la campagne dont la Zuordnung a ete levee puis reproposee et le Beleg d essai sans fichier vivent jusqu a la restauration de la photo A (state:tankbelegzuordnung, state:fuelreq, state:eventlog, state:notifv2 : BACKUP_KEYS), qui les rend",
+      });
+    }
+
     // ---- « 🗑 Datei löschen » : offert, et pourtant NON JOUE --------------
     //  Le bouton existe sur la carte (LnManagementView.jsx l.1320) et le lot
     //  pourrait le cliquer : c est sa propre piece. Mais `tankbelegDateien`
@@ -3288,18 +4067,17 @@ export const GESTE = {
 
     await schreibungenAbwarten(page, 60);
     return schluss("BLOCKED",
-      `quatre gestes de la fiche sont poses et relus (aufheben, Ein Kasten, Leistungszeitraum, Nach A-Nummer, chacun sur sa propre marque) ; TROIS ne se jouent pas et l ancre ne se declare donc pas verte. ① « freigeben » et ② « verwerfen » ne sont offerts par AUCUN ecran : tankbelegZuordnungFreigeben / …Verwerfen (src/modules/ln/managementRepository.js ; un grep de tankbelegZuordnungFreigeben sur src/ ne rend que le repository, son test unitaire et le registre gate-sweep.json, AUCUN composant) ne sont appelees par aucun composant et ne s appliquent qu a une Zuordnung « automatisch:true », qu aucune porte de l app n ecrit jamais. ③ « 🗑 Datei löschen » est offert mais rendrait la piece d essai injoignable — le lot ne laisse pas un Beleg orphelin dans le monde joue pour une couverture d ecran.`,
+      `quatre gestes de la fiche sont poses et relus (aufheben, Ein Kasten, Leistungszeitraum, Nach A-Nummer, chacun sur sa propre marque) ; TROIS ne se jouent pas HORS de la fenetre de la sequence finale, et l ancre ne se declare donc pas verte en tour ordinaire. ① « ✓ freigeben » et ② « ✕ verwerfen » (LnManagementView.jsx, « b.vorschlagOffen && darfFreigeben », depuis e95109a4) ne s offrent que sur une proposition MACHINE, que seule « belegPruefen » ecrit (src/modules/kraftstoff/repository.js, ancre « async function belegAutoZuordnen ») sur un Beleg sans Zuordnung : la faire naitre leve la Zuordnung d un Beleg de la campagne et rouvre sa Prüfung. ③ « 🗑 Datei löschen » rendrait la piece d essai injoignable. Les trois se jouent dans la fenetre (docs/AUTOPILOT/VT2609/BE-SCHLUSS.d/lnb.json, compte chefin, JOSAN_V10_SCHLUSSSEQUENZ=spielen), ou la restauration de la photo A est le retour.`,
       {
         freigeben_verwerfen: {
-          // Le verdict repose sur le GREP nomme dans le motif, pas sur les
-          // deux mots allemands : ceux-ci ne sont qu un indice, aveugle des
-          // que le compte n est pas en allemand.
-          am_bildschirm: false,
-          beweis: "grep de tankbelegZuordnungFreigeben / …Verwerfen sur src/ : seulement le repository, son test et gate-sweep.json — aucun composant",
+          // 24.09.2026 : les deux boutons existent depuis e95109a4, sur une
+          // proposition machine seulement ; la fenetre (section 7) les joue.
+          am_bildschirm: "seulement sur une ligne « ⏳ » (proposition machine), jamais sur la piece d essai",
+          beweis: "src/modules/ln/components/LnManagementView.jsx : « b.vorschlagOffen && darfFreigeben » ; src/modules/kraftstoff/repository.js : belegAutoZuordnen (automatisch: true, status « vorschlag »), appelee par belegPruefen",
           indiz_wortsuche: "« freigeb » / « verwerf » cherches dans les boutons de la carte — INDICE seulement, les libelles passent par tt()",
           knopfe_der_karte: schritte.karte_knopfe,
           gefunden: schritte.freigabe_knopf_indiz,
-          grund: "aucune Zuordnung n est jamais posee avec « automatisch:true » (tankbelegZuordnen et tankbelegMehrfachZuordnen posent un geste HUMAIN, qui vaut tout de suite) : la proposition machine que ces deux portes liberent n existe pas a l ecran",
+          grund: "la proposition machine ne nait que de « ✓ Eingabe behalten » au Leitstand Kraftstoff, sur un Beleg sans Zuordnung dont l Anfrage porte une Schicht : la fabriquer touche un Beleg de la campagne, donc seulement dans la fenetre (BE-SCHLUSS.d/lnb.json)",
         },
       });
   },
@@ -3347,6 +4125,15 @@ export const GESTE = {
   // ------------------------------------------------------------
   "lnb-postfach-dokument": async (page, o, g) => {
     markeSetzen("lnb-postfach-dokument", g);
+    // 24.09.2026 — LA FENETRE (section 7) : les trois portes se jouent sur la
+    // box « BE-EL2 LNB-Postfach <jour> » (vierge, aucune ancre du tour ne la
+    // touche), dont le registre porte BE-LNB-RE2. Hors fenetre : le chemin
+    // d aujourd hui, qui ne depose rien sur la campagne.
+    const fenster = fensterLnb(page);
+    if (fenster.armiert) {
+      if (!fenster.ok) return { statut: "BLOCKED", lu: { fenster }, grund: `sequence finale demandee, mais la fenetre n est pas ouverte pour cette page : ${fenster.grund}. Rien n a ete touche` };
+      return await postfachFensterSpielen(page, o, g, fenster);
+    }
     const ecran = await zumPostfach(page, o);
     if (!ecran.ok) return { statut: "BLOCKED", grund: ecran.grund };
     const liste = await postfachBaustellen(page);
@@ -3456,7 +4243,7 @@ export const GESTE = {
       grund: freierTag
         ? `le jour ${freierTag.tag} de « ${dossier.titel} » est vierge (ni haken LN, ni piece, ni Status, ni « Zugeordnet von ») et le panneau annonce « ${panelLn.ziele} » : le depot ECRIRAIT. Il ne se defait pourtant pas — « 🗑 LN entfernen » (BaustellenPostfach.jsx, chercher delLn) efface les LN de TOUS les jours du chantier et decoche TOUS les hakens, et rien ne ramene la box reecrite par boxManuellZuordnen. Un LN d essai (PNG de 1 pixel, quelle « ln_manager ») resterait donc dans la campagne VT2609, compte par la Sakra-Qualität, la Wochenbilanz et la facturation.`
         : `aucun jour d Einsatz de « ${dossier.titel} » n est vierge : tous portent deja un haken LN, une piece, un Status ou une provenance. Deposer la ecraserait le rec du jour en entier (lnHochladen fait un setRec complet : src/modules/ln/managementRepository.js, ancres « lnHochladen » et « setRec ») — statut, motif de refus, nom du Sakra et pointeur dateiPapierkorb compris.`,
-      was_fehlt: "un chantier jetable (hors campagne VT2609) avec au moins un jour d Einsatz, OU une porte d ecran qui retire UN seul Leistungsnachweis — celle qui existe les efface tous.",
+      was_fehlt: `un chantier jetable (hors campagne VT2609) avec au moins un jour d Einsatz — c est la box « ${pfBoxTitel(g)} » (semoir lnb-boxen, vierge, qu aucun tour ne touche) ; les trois portes s y jouent dans la fenetre de la sequence finale (BE-SCHLUSS.d/lnb.json), ou la restauration de la photo A retire le depot. Hors fenetre, la seule porte d ecran qui retire un Leistungsnachweis les efface tous.`,
     };
     if (panelLn.zieleAnzahl && panelLn.zieleAnzahl > 1) {
       schritte.leistungsnachweis.zusatz = `le panneau vise ${panelLn.zieleAnzahl} chantiers a la fois (« ${panelLn.zieleTitel} ») : un depot en toucherait plusieurs d un coup.`;

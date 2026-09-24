@@ -180,13 +180,21 @@
 //  la bulle du canal. Et, la ou l ecrit doit avoir atteint le serveur, elle
 //  attend la fin des ecritures puis RECHARGE la page avant de conclure.
 // ============================================================
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, writeFileSync, readFileSync, existsSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { warten, schreibungenAbwarten, baustelleName } from "../_vt2609-kampagne.mjs";
 import { toastsHorchen, toastsHolen } from "../_rz-el-gemeinsam.mjs";
 import { naviZu } from "../_a9-navi.mjs";
+// 24.09.2026 — LES BOXES DE LA FAMILLE lnb (tour 6c : ln-hochladen,
+// als-erhalten, box-zuordnung-aufheben et box-neu-zuordnen BLOCKED « il manque
+// une Baustellenbox ohne LN sans depot etranger »). Chacune de ces ancres a
+// desormais SA box, « BE-EL2 LNB-<role> <jour> », posee neuve a chaque tour par
+// le semoir SAAT « lnb-boxen » d einsatzleiter-2 (contrat : _lnb-boxen.mjs) ;
+// box-neu-zuordnen en a deux (depart et arrivee). Les autres ancres du lot ne
+// prennent JAMAIS une box de la famille (`karteWaehlen`, `istLnbKasten`).
+import { LNB_ROLLE, istLnbKasten, lnbTitel, lnbVoraussetzung } from "./_lnb-boxen.mjs";
 
 // ------------------------------------------------------------
 //  LE MONDE, LU DANS LE SOL — jamais recopie en dur.
@@ -713,6 +721,13 @@ function depotBoxWaehlen(karten, bevorzugt, zeugen, { nurLeer = false, ausser = 
   // c est une precondition (einsatzleiter-2 le pose), pas une box a emprunter.
   // `bevorzugt` reste dans la signature pour les appelants, il ne choisit plus.
   void bName; void bevorzugt;
+  // 24.09.2026 : la box d une ancre de la famille lnb — sa precondition a un nom.
+  if (istLnbKasten(kasten)) {
+    return { karte: null, kandidaten: kand.length,
+      grund: `la box « ${kasten} » n est pas libre a l ecran (absente, ou portant un depot etranger ou une Zuordnung) — ${lnbVoraussetzung(String(kasten).replace(/^BE-EL2 LNB-/, "").replace(/ \d{4}-\d{2}-\d{2}$/, ""))}`,
+      angeboten: alle.filter((k) => istLnbKasten(k.titel)).map((k) => ({ titel: k.titel, tag: k.tag, chips: k.chips, depot: hatDepot(k),
+        eigen: eigeneBox(k, zeugen), knoepfe: (k.knoepfe || []).map((b) => b.text) })) };
+  }
   return { karte: null, kandidaten: kand.length,
     grund: `aucune box du Kasten « ${kasten} … » libre dans la semaine (${kand.length} box(es) libres ailleurs, mais on n emprunte plus une box de la campagne depuis le 23.09 — y deposer fermerait sa reclamation et reecrirait ses jumelles — ni un Kasten BE-EL2 d un autre role)`,
     angeboten: alle.map((k) => ({ titel: k.titel, tag: k.tag, chips: k.chips, depot: hatDepot(k),
@@ -1398,6 +1413,19 @@ async function boxBestaetigen(page, boxTitel, dateiName, { eigen = false } = {})
  *  `passt`, sinon la premiere carte qui la satisfait. Rend aussi ce qui a ete
  *  ecarte, pour qu un BLOCKED nomme ce que l ecran offrait vraiment. */
 function karteWaehlen(karten, bevorzugt, passt, { kasten = null, meiden = [], nurEigen = false } = {}) {
+  // 24.09.2026 — UNE BOX DE LA FAMILLE lnb NE SERT QUE SON ANCRE. Demandee
+  // (`kasten` = son titre), elle est la seule candidate ; non demandee, elle
+  // n est jamais prise (le « premier Kasten BE-EL2 » l aurait ete).
+  if (kasten && istLnbKasten(kasten)) {
+    const eigene = (karten || []).find((k) => istKasten(k.titel, kasten) && passt(k));
+    if (eigene) return { karte: eigene, bevorzugt: true, weg: `box ${kasten}` };
+    const da = (karten || []).filter((k) => istKasten(k.titel, kasten));
+    return { karte: null, bevorzugt: false, nurEigen: true, lnbBox: kasten,
+      grund: da.length
+        ? `la box « ${kasten} » est a l ecran (${da.length} carte(s)) mais n offre pas le geste (pastilles : ${da.map((k) => (k.chips || []).join(" · ")).join(" | ")})`
+        : `la box « ${kasten} » n est pas a l ecran`,
+      angeboten: (karten || []).filter((k) => istLnbKasten(k.titel)).map((k) => ({ titel: k.titel, tag: k.tag, chips: k.chips })) };
+  }
   // 17.09.2026 — LE KASTEN DU LOT VOISIN D ABORD. Quand une carte du Kasten
   // « BE-EL2 Probekasten » (pose par einsatzleiter-2, sans LN, hommes du
   // monde) offre le geste, on la prend AVANT toute Baustelle de la campagne :
@@ -1408,7 +1436,7 @@ function karteWaehlen(karten, bevorzugt, passt, { kasten = null, meiden = [], nu
   // Anforderungskasten pour la reclamation), `meiden` ecarte les Kasten dont
   // un autre geste a besoin intacts, et `nurEigen` interdit la campagne
   // (geste irreversible : aucune porte ne le defait).
-  const el2Kand = (karten || []).filter((k) => k.titel.includes(EIGENE_BOX) && passt(k)
+  const el2Kand = (karten || []).filter((k) => k.titel.includes(EIGENE_BOX) && !istLnbKasten(k.titel) && passt(k)
     && !meiden.some((m) => istKasten(k.titel, m)));
   const el2 = (kasten && el2Kand.find((k) => istKasten(k.titel, kasten)))
     || el2Kand.find((k) => istKasten(k.titel, PROBE_KASTEN)) || el2Kand[0];
@@ -1488,12 +1516,13 @@ export const GESTE = {
     // vide que sur une box qui porte le Nachweis d un Sakra. `depotBoxWaehlen`
     // ne retient qu une box vide ou une box dont le seul depot est le temoin
     // de ce lot, le Kasten BE-EL2 d abord.
-    const wahl = depotBoxWaehlen(karten, BEVORZUGT.hochladen, zeugen);
+    // 24.09.2026 — SA box : « BE-EL2 LNB-Hochladen <jour> » (semoir lnb-boxen).
+    const wahl = depotBoxWaehlen(karten, BEVORZUGT.hochladen, zeugen, { kasten: lnbTitel(LNB_ROLLE.HOCHLADEN, TAG) });
     lu.box_wahl = { weg: wahl.weg, kandidaten: wahl.kandidaten, grund: wahl.grund || null };
     if (!wahl.karte) {
       lu.angeboten = wahl.angeboten;
       return { statut: "BLOCKED", lu,
-        grund: `aucune Baustellenbox libre dans la semaine « ${(auf.woche && auf.woche.woche) || "?"} » : ${VORAUSSETZUNG_LEERE_BOX}` };
+        grund: `aucune Baustellenbox libre pour ce geste dans la semaine « ${(auf.woche && auf.woche.woche) || "?"} » : ${wahl.grund}` };
     }
     lu.box = wahl.karte.titel;
     lu.box_eigen = eigeneBox(wahl.karte, zeugen);
@@ -1618,8 +1647,10 @@ export const GESTE = {
       // alsErhalten). Meme classe que le depot supprime le 23.09. Le
       // Zielkasten et l Anforderungskasten sont ecartes : le haken les sortirait
       // de « ohne LN ». Sans jour BE-EL2 qui offre le bouton : BLOCKED.
+      // 24.09.2026 — SA box : « BE-EL2 LNB-Erhalten <jour> », neuve a chaque tour
+      // (le geste est irreversible : c est le semis qui rend le jour « ohne LN »).
       wahl = karteWaehlen(karten, BEVORZUGT.erhalten, (k) => hatKnopf(k, "per WhatsApp erhalten"),
-        { meiden: [ZIEL_KASTEN, ANFORDERUNGS_KASTEN], nurEigen: true });
+        { kasten: lnbTitel(LNB_ROLLE.ERHALTEN, TAG), meiden: [ZIEL_KASTEN, ANFORDERUNGS_KASTEN], nurEigen: true });
       if (wahl.karte) { lu.woche = auf.woche; lu.tag = tagISO; break; }
     }
     lu.aufstellung = auf;
@@ -1627,10 +1658,10 @@ export const GESTE = {
     lu.karten = karten.map((k) => ({ titel: k.titel, tag: k.tag, chips: k.chips }));
     if (wahl && !wahl.karte && wahl.nurEigen) {
       return { statut: "BLOCKED", lu,
-        grund: `aucun Baustellen-Tag d un Kasten « ${EIGENE_BOX} » (hors Zielkasten et Anforderungskasten) n offre `
-          + "« 📱 per WhatsApp erhalten ✓ » : le geste est irreversible (st « whatsapp », haken, pruefer, cloche au Sakra ; "
-          + "aucune porte ne le defait) et ne se joue plus sur un jour de la campagne. Precondition : un jour BE-EL2 "
-          + "« ohne LN » dont le Nachweis n est pas « eingereicht » (le Probekasten porte le temoin des ancres de depot)" };
+        grund: `aucun Baustellen-Tag de la box « ${lnbTitel(LNB_ROLLE.ERHALTEN, TAG)} » n offre `
+          + "« 📱 per WhatsApp erhalten ✓ » : le geste est irreversible (st « whatsapp », haken, pruefer ; "
+          + "aucune porte ne le defait) et ne se joue que sur SA box, jamais sur un jour de la campagne ni du moyeu"
+          + `${wahl.grund ? ` (${wahl.grund})` : ""}. Precondition : ce jour « ohne LN », sans Nachweis « eingereicht » — ${lnbVoraussetzung(LNB_ROLLE.ERHALTEN, TAG)}` };
     }
     if (!wahl || !wahl.karte) {
       return { statut: "BLOCKED", lu,
@@ -1804,15 +1835,16 @@ export const GESTE = {
     // ne le remettait. On exige une box SANS depot etranger : le temoin, le
     // Zeitraum et le retrait portent tous sur un objet de ce lot — vide, ou
     // portant le seul temoin que ce lot y a deja pose.
-    const wahl = depotBoxWaehlen(karten, BEVORZUGT.aufheben, zeugen);
+    // 24.09.2026 — SA box : « BE-EL2 LNB-Aufheben <jour> » (semoir lnb-boxen).
+    const wahl = depotBoxWaehlen(karten, BEVORZUGT.aufheben, zeugen, { kasten: lnbTitel(LNB_ROLLE.AUFHEBEN, TAG) });
     lu.box_wahl = { weg: wahl.weg, kandidaten: wahl.kandidaten, grund: wahl.grund || null };
     if (!wahl.karte) {
       lu.angeboten = wahl.angeboten;
       return { statut: "BLOCKED", lu,
-        grund: "aucune Baustellenbox libre dans la semaine : la precondition de ce geste — un Leistungszeitraum "
+        grund: "aucune Baustellenbox libre pour ce geste : la precondition — un Leistungszeitraum "
           + "confirme PAR LA PORTE — ne se fabrique que sur une box sans Nachweis etranger, en y deposant un temoin "
           + "puis en acceptant SON Vorschlag. Confirmer une box qui porte le document d un Sakra serait decider a sa "
-          + `place. ${VORAUSSETZUNG_LEERE_BOX}` };
+          + `place. ${wahl.grund}` };
     }
     lu.box = wahl.karte.titel;
     lu.box_eigen = eigeneBox(wahl.karte, zeugen);
@@ -2023,13 +2055,17 @@ export const GESTE = {
     // Kasten BE-EL2 est unique et trois ancres se le partagent). Deplacer le
     // Leistungszeitraum d un Sakra hors de sa Baustelle, sans jamais l y
     // remettre, serait la destruction vue de l autre bout.
-    const wahl = depotBoxWaehlen(karten, BEVORZUGT.neuZuordnen, zeugen);
+    // 24.09.2026 — DEPART ET ARRIVEE : « BE-EL2 LNB-Box-Quelle <jour> » et
+    // « BE-EL2 LNB-Box-Ziel <jour> » (semoir lnb-boxen). Le Zielkasten du moyeu
+    // n est plus la cible : consomme au premier tour, il ne se reposait pas.
+    const ZIEL_BOX = lnbTitel(LNB_ROLLE.BOX_ZIEL, TAG);
+    const wahl = depotBoxWaehlen(karten, BEVORZUGT.neuZuordnen, zeugen, { kasten: lnbTitel(LNB_ROLLE.BOX_QUELLE, TAG) });
     lu.quelle_wahl = { weg: wahl.weg, kandidaten: wahl.kandidaten, grund: wahl.grund || null };
     if (!wahl.karte) {
       lu.angeboten = wahl.angeboten;
       return { statut: "BLOCKED", lu,
         grund: "aucune Baustellenbox du lot ne peut porter le Leistungszeitraum de depart : le lot ne deplace que ce "
-          + `qu il a lui-meme fabrique. ${VORAUSSETZUNG_LEERE_BOX}` };
+          + `qu il a lui-meme fabrique. ${wahl.grund}` };
     }
     lu.quelle = wahl.karte.titel;
     lu.quelle_eigen = eigeneBox(wahl.karte, zeugen);
@@ -2039,18 +2075,16 @@ export const GESTE = {
     // l ecrasement n emportera rien puisqu il n y a rien — pas meme un temoin
     // de ce lot.
     const zielWahl = depotBoxWaehlen(karten, BEVORZUGT.neuZuordnenZiel, zeugen,
-      { nurLeer: true, ausser: wahl.karte.titel, kasten: ZIEL_KASTEN });
+      { nurLeer: true, ausser: wahl.karte.titel, kasten: ZIEL_BOX });
     lu.ziel_wahl = { weg: zielWahl.weg, kandidaten: zielWahl.kandidaten };
     lu.karte_ziel_vorher = zielWahl.karte;
     if (!zielWahl.karte) {
       return { statut: "BLOCKED", lu,
-        grund: `aucun « ${ZIEL_KASTEN} … » vide dans la semaine pour recevoir le Leistungszeitraum de `
+        grund: `aucune box « ${ZIEL_BOX} » vide dans la semaine pour recevoir le Leistungszeitraum de `
           + `« ${wahl.karte.titel} » : `
           + "`boxNeuZuordnen` ECRASE la cle de la cible (managementRepository l.621-641), sans corbeille et sans "
           + "trace de ce qui a ete perdu, et le lot ne defait pas ce deplacement. Une cible qui porte deja un "
-          + `Leistungszeitraum ou un depot ne se joue pas. Il manque la box cible « ${ZIEL_KASTEN} … », vide et sans jumelle `
-          + `servie, dans la semaine du geste : le lot ${EL2_LOT} ne pose que « ${EL2_KASTEN} », et aucune box de la campagne `
-          + "ni aucun autre Kasten BE-EL2 n est prise a sa place" };
+          + `Leistungszeitraum ou un depot ne se joue pas ; aucune box de la campagne ni aucun autre Kasten BE-EL2 n est prise a sa place. ${zielWahl.grund || lnbVoraussetzung(LNB_ROLLE.BOX_ZIEL, TAG)}` };
     }
     lu.ziel_vorgesehen = zielWahl.karte.titel;
     lu.ziel_vorher_ohne_ln = ohneLn(zielWahl.karte);
@@ -2135,9 +2169,9 @@ export const GESTE = {
     // depot. Le suffixe du libelle et la carte doivent dire la meme chose.
     const zielKarte = karteVon(await kartenLesen(page), lu.ziel);
     lu.karte_ziel_vorher = zielKarte;
-    if (!zielKarte || !istKasten(zielKarte.titel, ZIEL_KASTEN)) {
+    if (!zielKarte || !istKasten(zielKarte.titel, ZIEL_BOX)) {
       return { statut: "BLOCKED", lu,
-        grund: `la cible retenue par le selecteur « ${lu.ziel} » n est pas le Kasten « ${ZIEL_KASTEN} … » choisi `
+        grund: `la cible retenue par le selecteur « ${lu.ziel} » n est pas la box « ${ZIEL_BOX} » choisie `
           + `(« ${zielWahl.karte.titel} ») : « Verschieben » ecraserait la cle d une box qui n est pas au lot. Le geste n est pas joue` };
     }
     if (!ohneLn(zielKarte) || hatDepot(zielKarte)) {
@@ -3345,5 +3379,188 @@ export const GESTE = {
           + `epingle : ${lu.bestaendig_pin ? "oui" : "non"}) : l ecriture n a pas atteint state:sakrakanal` };
     }
     return { statut: "PASS", lu };
+  },
+};
+
+// ============================================================
+//  LE SEMOIR DU LOT (24.09.2026, tour 6c) — table SAAT, jamais comptee dans
+//  les 469 (registre SAAT-BE-lnb.jsonl).
+//
+//  « klaerung-el » : UNE Klärung OUVERTE du LN-Management sur le moyeu
+//  BE-EL2, posee sous le compte lnb AVANT le profil einsatzleiter, pour
+//  einsatzleiter-durch-klaerung-ln.
+//
+//  POURQUOI. La section « KLÄRUNGEN DES LN-MANAGEMENTS » de la Durchführung
+//  ne se rend que sous `darf && offeneFragen.length > 0`
+//  (DurchfuehrungBoard.jsx:383), `offeneFragen` gardant les Klärungen au
+//  statut « offen » (l.73), toutes semaines confondues. La seule porte qui en
+//  POSE une est `klaerungRepository.fragen` (ln/klaerung.js:54), sur l ecran
+//  du LN-Management (« ❓ Einsatzleitung fragen »), que l Einsatzleitung n a
+//  pas. L ancre de ce lot qui la pose (lnb-klaerung-fragen) se joue APRES le
+//  profil einsatzleiter dans le tour, et une fois PASS elle ne se rejoue
+//  plus : au tour 6c (05:27Z) il n y avait plus aucune Klärung « offen » —
+//  celle de 02:11 avait deja recu sa reponse — et la suivante n a ete posee
+//  qu a 05:34, par le lnb du meme tour.
+//
+//  LE RETOUR EST LA REPONSE ELLE-MEME. L ancre consommatrice repond
+//  (`klaerungRepository.antworten`, klaerung.js:104-111) : le fil passe
+//  « beantwortet » et quitte la section ; lnb-klaerung-reponse-cloture le
+//  clot comme tout fil repondu d un Kasten BE-EL2, et le retrait du moyeu
+//  (be-hub-abbau, cascade `baustellenLoeschplan`,
+//  lib/baustelleCascade.js:797-812) l emporte avec le Kasten.
+//
+//  IDEMPOTENT. Consommateur deja PASS au registre : rien n est pose. Un fil
+//  du lot (marque « VT2609-BE-LNB ») encore « offen » (pastille « WARTET AUF
+//  DIE EINSATZLEITUNG ») sur une carte BE-EL2 : relu, rien d ecrit. Sinon une
+//  question neuve, marquee « BE-LNB-SAAT klaerung-el », relue dans son fil
+//  (texte entier) puis apres UN rechargement, pastille comprise.
+// ============================================================
+const KLAERUNG_EL_KONSUMENT = { profil: "einsatzleiter", anker: "einsatzleiter-durch-klaerung-ln" };
+const KLAERUNG_EL_ZEICHEN = "BE-LNB-SAAT klaerung-el";
+const KLAERUNG_SEK = 240;
+/** La pastille d un fil « offen » (LnManagementView), lue en minuscules. */
+const wartetAufEl = (f) => ((f && f.chips) || []).some((c) => bas(c).includes("wartet auf die einsatzleitung"));
+
+/** Le dernier verdict d une ancre, lu dans le registre append-only de son
+ *  profil (docs/AUTOPILOT/VT2609/PROBE/BEWEIS-BE-<profil>.jsonl). Rend null
+ *  quand le registre manque ou ne nomme pas l ancre. Lecture seule (meme
+ *  lecture que teamleiter-2 `letzterVerdikt`). */
+function letzterVerdikt(profil, anker) {
+  try {
+    const datei = fileURLToPath(new URL(`../../../../../docs/AUTOPILOT/VT2609/PROBE/BEWEIS-BE-${profil}.jsonl`, import.meta.url));
+    if (!existsSync(datei)) return null;
+    let letzte = null;
+    for (const zeile of readFileSync(datei, "utf8").split("\n")) {
+      if (!zeile.trim()) continue;
+      let x = null;
+      try { x = JSON.parse(zeile); } catch { continue; }
+      const a = (x && ((x.ref && x.ref.anker) || x.anker)) || null;
+      if (a === anker) letzte = x.statut || null;
+    }
+    return letzte;
+  } catch { return null; }
+}
+
+/** Les fils de Klärung du LOT (marque de `marke`) encore « offen », sur les
+ *  cartes BE-EL2 de l onglet affiche, texte entier. */
+async function offeneEigeneFaeden(page) {
+  const karten = await kartenLesen(page);
+  const offen = [];
+  for (const k of karten.filter((x) => x.titel.includes(EIGENE_BOX))) {
+    const lesung = await klaerungLesen(page, k.titel, k.i);
+    if (!lesung || !lesung.ok) continue;
+    for (const f of lesung.faeden) {
+      if (f.text.includes("VT2609-BE-LNB") && wartetAufEl(f)) offen.push({ titel: k.titel, karte_index: k.i, i: f.i, text: f.text });
+    }
+  }
+  return { karten, offen };
+}
+
+/** Le fil qui porte `stueck`, cherche sur TOUTES les cartes BE-EL2 : un
+ *  rechargement peut deplacer l indice d une carte, pas la question. */
+async function eigenerFaden(page, stueck) {
+  for (const k of (await kartenLesen(page)).filter((x) => x.titel.includes(EIGENE_BOX))) {
+    const f = fadenMitFrage(await klaerungLesen(page, k.titel, k.i), stueck);
+    if (f) return { titel: k.titel, karte_index: k.i, ...f };
+  }
+  return null;
+}
+
+async function klaerungElSaeen(page, o) {
+  const verdikt = letzterVerdikt(KLAERUNG_EL_KONSUMENT.profil, KLAERUNG_EL_KONSUMENT.anker);
+  const lu = { konsument: `${KLAERUNG_EL_KONSUMENT.profil}/${KLAERUNG_EL_KONSUMENT.anker} : ${verdikt || "sans verdict"}` };
+  if (verdikt === "PASS") return { statut: "PASS", lu: { ...lu, wie: "consommateur deja PASS : rien n est pose" } };
+  await toastsHorchen(page);
+  let auf = null, wahl = null;
+  lu.gelesen = [];
+  for (const tagISO of TAGE_KANDIDATEN) {
+    auf = await aufstellen(page, o, { reiterName: "Nach Tag", tagISO });
+    if (!auf.ok) { lu.gelesen.push({ tag: tagISO, grund: auf.grund }); continue; }
+    const r = await offeneEigeneFaeden(page);
+    lu.gelesen.push({ tag: tagISO, woche: auf.woche,
+      be_el2: r.karten.filter((k) => k.titel.includes(EIGENE_BOX)).map((k) => `${k.titel} · ${k.tag}`), offen: r.offen.length });
+    if (r.offen.length) {
+      return { statut: "PASS", lu: { ...lu, tag: tagISO,
+        offen: r.offen.map((f) => ({ titel: f.titel, text: f.text.slice(0, 240) })),
+        wie: "une Klärung du lot est deja ouverte sur le moyeu : relue, rien d ecrit" } };
+    }
+    wahl = karteWaehlen(r.karten, BEVORZUGT.klaerung, (k) => hatKnopf(k, "Einsatzleitung fragen"), { nurEigen: true });
+    if (wahl.karte) { lu.tag = tagISO; lu.woche = auf.woche; break; }
+  }
+  lu.aufstellung = auf;
+  if (!auf || !auf.ok) return { statut: "BLOCKED", lu, grund: (auf && auf.grund) || "ecran du LN-Management inatteignable" };
+  if (!wahl || !wahl.karte) {
+    return { statut: "BLOCKED", lu,
+      grund: `${(wahl && wahl.grund) || "aucune carte BE-EL2 n offre « ❓ Einsatzleitung fragen »"} — la question se pose sur le moyeu BE-EL2 (SAAT einsatzleiter:be-hub), dont la carte doit etre dans l onglet « Nach Tag » (Baustellen-Tage sans LN et/ou sans RE)` };
+  }
+  lu.baustelle = wahl.karte.titel;
+  lu.jour = wahl.karte.tag;
+  lu.karte_index = wahl.karte.i;
+
+  const oeffnen = await karteKnopf(page, wahl.karte.titel, "Einsatzleitung fragen", wahl.karte.i);
+  lu.oeffnen = oeffnen;
+  if (!oeffnen.ok) return { statut: "BLOCKED", lu, grund: `« ❓ Einsatzleitung fragen » : ${oeffnen.grund}` };
+  await warten(700);
+  const frageText = marke(`${KLAERUNG_EL_ZEICHEN} · Laut LN mehr Mann als geplant auf ${wahl.karte.titel} — wer war zusaetzlich da?`);
+  lu.frage = frageText;
+  const feld = await karteFeld(page, wahl.karte.titel, ".ln-panel textarea.inp", frageText, wahl.karte.i);
+  lu.frage_gesetzt = feld;
+  if (!feld.ok) {
+    return { statut: "FAIL", lu,
+      grund: `le champ « Frage an die Einsatzleitung » ne se remplit pas — ${feld.grund} (vide, la porte refuse : « Die Frage ist Pflicht », klaerung.js:57)` };
+  }
+  const senden = await karteKnopf(page, wahl.karte.titel, "Fragen", wahl.karte.i);
+  lu.senden = senden;
+  if (!senden.ok) return { statut: "FAIL", lu, grund: `le bouton « Fragen » est introuvable apres la saisie — ${senden.grund}` };
+
+  // Le fait, dans SON fil (texte entier), ou le refus de la porte (toast), par
+  // element, 240 s au plus.
+  let faden = null, fehler = null;
+  lu.toasts = [];
+  const t0 = Date.now();
+  while (!faden && !fehler && Date.now() - t0 < KLAERUNG_SEK * 1000) {
+    await warten(500);
+    const neu = await toastsHolen(page);
+    lu.toasts.push(...neu.map((t) => t.text));
+    fehler = neu.find((t) => /^(err|warn)$/.test(t.typ)) || null;
+    if (!fehler) faden = fadenMitFrage(await klaerungLesen(page, wahl.karte.titel, wahl.karte.i), frageText);
+  }
+  if (fehler) return { statut: "BLOCKED", lu, grund: `la porte refuse la question : « ${fehler.text} »` };
+  if (!faden) {
+    return { statut: "FAIL", lu,
+      grund: `la question posee ne se relit dans aucun fil de « ${wahl.karte.titel} » en ${KLAERUNG_SEK} s`
+        + (lu.toasts.length ? ` — la porte a repondu : « ${lu.toasts.join(" | ")} »` : " — et la porte n a rien repondu") };
+  }
+  lu.faden = { text: faden.text, chips: faden.chips };
+  weltNotiz(lu, `Klärung OUVERTE sur « ${wahl.karte.titel} » (${wahl.karte.tag}), adressee a l Einsatzleitung, `
+    + "qui recoit une cloche ; elle quitte les « offen » par la reponse de einsatzleiter-durch-klaerung-ln");
+
+  // Le serveur : apres UN rechargement, le fil est encore la, et encore « offen ».
+  lu.neu_geladen = await neuLaden(page);
+  const auf2 = await aufstellen(page, o, { reiterName: "Nach Tag", tagISO: lu.tag });
+  lu.aufstellung_relecture = auf2;
+  if (!auf2.ok) return { statut: "FAIL", lu, grund: `la question est posee mais l ecran n est pas retrouve apres le rechargement : ${auf2.grund}` };
+  let spaet = null;
+  const t1 = Date.now();
+  while (!spaet && Date.now() - t1 < KLAERUNG_SEK * 1000) {
+    spaet = await eigenerFaden(page, frageText);
+    if (!spaet) await warten(1000);
+  }
+  lu.faden_nach_reload = spaet ? { titel: spaet.titel, text: spaet.text, chips: spaet.chips } : null;
+  if (!spaet) {
+    return { statut: "FAIL", lu,
+      grund: "la question s affichait apres le clic, mais apres rechargement aucun fil BE-EL2 ne la porte : l entree n a pas ete gardee dans state:lnklaerung" };
+  }
+  if (!wartetAufEl(spaet)) {
+    return { statut: "FAIL", lu,
+      grund: `le fil est garde mais ne porte pas la pastille « wartet auf die Einsatzleitung » (lu : ${(spaet.chips || []).join(" · ") || "aucune"}) : le statut « offen » ne se lit pas` };
+  }
+  return { statut: "PASS", lu: { ...lu, wie: "question posee sur le moyeu BE-EL2, relue « offen » apres rechargement" } };
+}
+
+export const SAAT = {
+  "klaerung-el": async (page, o) => {
+    try { return await klaerungElSaeen(page, o); }
+    catch (e) { return { statut: "FAIL", lu: null, grund: String((e && e.message) || e).slice(0, 220) }; }
   },
 };

@@ -467,7 +467,8 @@
     "kraftstoff:kraftstoff-nicht-zurueckgezahlt",
     "kraftstoff:kraftstoff-rueckzahlung-wieder-oeffnen",
     "projektmanager:pm-baustellen-uebernehmen",
-    "mitarbeiter:mitarbeiter-sakra-team"
+    "mitarbeiter:mitarbeiter-sakra-team",
+    "einsatzleiter:einsatzleiter-durch-klaerung-ln"
    ],
    "beweis": [
     "scripts/v10/schirm/proben/be/einsatzleiter-2.mjs:1849-1890 (le contrat de noms, et qui le lit)",
@@ -482,6 +483,34 @@
     "scripts/v10/schirm/proben/be/projektmanager-1.mjs:131-138 (pm-baustellen-uebernehmen : le Kunde « BE-PM Kunde » du moyeu, decision n°19)",
     "scripts/v10/schirm/proben/be/einsatzleiter-2.mjs:2385 (24.09, decision n°5 : le samedi du Probekasten, m01 seul — ligne de 6e310563 + freigabe-1a + freigabe-1b)",
     "scripts/v10/schirm/proben/be/einsatzleiter-2.mjs:2206 (hubFaellig : le samedi ne se confirme que rouge, jamais reconfirme apres le « pendeln » de l accord)"
+   ]
+  },
+  {
+   "profil": "einsatzleiter",
+   "nom": "lnb-boxen",
+   "fuer": [
+    "lnb"
+   ],
+   "warum": "Tour 6c (24.09 ~07:35, paquet index-Bc8aVToH.js) : lnb 1/15 PASS, dix BLOCKED « aucune box ou deposer un temoin ». Treize ancres lnb se partageaient le seul « BE-EL2 Probekasten » du moyeu, que chaque geste laisse dans un etat different (depot, acceptation, Zeitraum, « per WhatsApp erhalten » irreversible, deplacement) ; au tour suivant la box n etait plus « ohne LN sans depot etranger ». Le semoir pose, sous le compte einsatzleiter (seul a poser un Kasten), UNE box par ancre qui consomme une box, plus une seconde pour les deux ancres de deplacement : « BE-EL2 LNB-<role> <jour> » (contrat _lnb-boxen.mjs), sans homme (aucune Schicht : ni paie, ni board, ni cloche), le LUNDI de la semaine du geste (hors de la fenetre jeudi-samedi du Probekasten que balaie la passe de masse de lnb-zeitraum-multi) ; la box Rechnung SEULE le dimanche avec son A-Nummer BE-LNB-A1. Chaque box du tour deja presente est RETIREE (× du Kasten, cascade baustellenLoeschplan par le NOM, mot LÖSCHEN) puis reposee neuve : l etat qu un tour a laisse ne se relit jamais au suivant. Les deux boxes de la fenetre (Rechnung, Postfach) ne sont posees que si elles manquent : aucun tour ne les consomme, la restauration de la photo A les rend neuves. Un rechargement, puis la relecture qui fait foi (chaque titre une fois, sur SA colonne, sans homme, l A-Nummer relue). Seme APRES be-hub et avant tout profil ; budget de 13 min (be-treiben coupe un semoir a 20, demarrage et relecture compris ; les deux boxes de la fenetre passent en tete), au-dela il rend FAIL en nommant les boxes manquantes. Pas idempotent au sens strict : un rejeu RE-RETIRE et repose les boxes du tour (voulu : neuves a chaque semis).",
+   "verbraucher": [
+    "lnb:lnb-akzeptieren",
+    "lnb:lnb-akzeptanz-zurueck",
+    "lnb:lnb-entkoppeln",
+    "lnb:lnb-neu-zuordnen",
+    "lnb:lnb-ln-hochladen",
+    "lnb:lnb-als-erhalten",
+    "lnb:lnb-box-zuordnung-aufheben",
+    "lnb:lnb-box-neu-zuordnen",
+    "lnb:lnb-postfach-dokument",
+    "lnb:lnb-rechnung-abgleich",
+    "lnb:lnb-rechnung-manuel-zeitraum-anr"
+   ],
+   "beweis": [
+    "scripts/v10/schirm/proben/be/einsatzleiter-2.mjs:4451 (export const SAAT, « lnb-boxen » → lnbBoxenSichern, l.2913)",
+    "scripts/v10/schirm/proben/be/_lnb-boxen.mjs:86 (LNB_BOXEN : le role, l ancre, la colonne, « erneuern »)",
+    "scripts/v10/schirm/proben/be/lnb-1.mjs:1755 (lnb-akzeptieren sur « LNB-Akzeptieren » ; l.2039, 2167, 2306 et 2381 : zurueck, entkoppeln, neu-zuordnen depart et arrivee)",
+    "scripts/v10/schirm/proben/be/lnb-2.mjs:1520 (lnb-ln-hochladen sur « LNB-Hochladen » ; l.1653, 1839, 2062 : als-erhalten, box-zuordnung-aufheben, box-neu-zuordnen)",
+    "scripts/v10/schirm/proben/be/lnb-3.mjs:1983 (la box Rechnung et la box Postfach de la fenetre, section 7)"
    ]
   },
   {
@@ -617,6 +646,23 @@
    ]
   },
   {
+   "profil": "lnb",
+   "nom": "klaerung-el",
+   "fuer": [
+    "einsatzleiter"
+   ],
+   "warum": "La section « KLÄRUNGEN DES LN-MANAGEMENTS » de la Durchführung ne se rend que s il existe une Klärung du LN-Management au statut « offen » (DurchfuehrungBoard.jsx:383, offeneFragen l.73, toutes semaines confondues). Seul le LN-Management la pose (klaerungRepository.fragen, ln/klaerung.js:54, bouton « ❓ Einsatzleitung fragen ») ; l ancre lnb-klaerung-fragen la posait, mais elle se joue APRES le profil einsatzleiter et ne se rejoue plus une fois PASS : au tour 6c (24.09 05:27Z) plus aucune Klärung n etait « offen » et einsatzleiter-durch-klaerung-ln rendait BLOCKED. Le semoir pose, sous le compte lnb et avant le profil einsatzleiter, une Klärung marquee « BE-LNB-SAAT klaerung-el » sur le moyeu BE-EL2 (nurEigen, jamais une carte de la campagne), la relit dans son fil puis apres un rechargement, pastille « WARTET AUF DIE EINSATZLEITUNG » comprise. Idempotent : consommateur deja PASS au registre, rien n est pose ; un fil du lot (« VT2609-BE-LNB ») encore « offen » sur une carte BE-EL2 est relu sans rien ecrire. Pas de retrait : la reponse de l ancre consommatrice (klaerungRepository.antworten, klaerung.js:104-111) fait quitter les « offen » au fil, lnb-klaerung-reponse-cloture le clot, et be-hub-abbau l emporte avec le Kasten (baustelleCascade.js:797-812).",
+   "verbraucher": [
+    "einsatzleiter:einsatzleiter-durch-klaerung-ln"
+   ],
+   "beweis": [
+    "scripts/v10/schirm/proben/be/lnb-2.mjs:3527 (export const SAAT, « klaerung-el » — reutilise aufstellen/kartenLesen/karteWaehlen nurEigen/karteKnopf/karteFeld/klaerungLesen de lnb-klaerung-fragen)",
+    "scripts/v10/schirm/proben/be/lnb-2.mjs:3352 (en-tete : pourquoi, retour, idempotence)",
+    "scripts/v10/schirm/proben/be/einsatzleiter-3.mjs:2748 (einsatzleiter-durch-klaerung-ln : ne repond qu a une Klärung du lot lnb, marque « VT2609-BE-LNB », sur un Kasten BE-EL2)",
+    "scripts/v10/schirm/proben/be/lnb-2.mjs:2840 (lnb-klaerung-fragen : la meme porte, jouee apres le profil einsatzleiter)"
+   ]
+  },
+  {
    "profil": "lohn",
    "nom": "lohnabrechnung-m01-zurueck",
    "wann": "ende",
@@ -665,6 +711,16 @@
    "warum": "Retire la tache « BE-TL eskal » par le 🗑 de son poseur (boite de danger, motif obligatoire, disparition relue), meme mecanique que teamleiter-aufgabe-loeschen, en fin de tour complet quand le consommateur est PASS.",
    "beweis": [
     "scripts/v10/schirm/proben/be/teamleiter-1.mjs:728 (aufgabeAnlegen et la suppression de teamleiter-aufgabe-loeschen)"
+   ]
+  },
+  {
+   "profil": "einsatzleiter",
+   "nom": "lnb-boxen-abbau",
+   "wann": "ende",
+   "abbauVon": "einsatzleiter:lnb-boxen",
+   "warum": "Le retrait de TOUTE la famille « BE-EL2 LNB-… » par le × de chaque Kasten (boite remplie de son motif et du mot LÖSCHEN, cascade baustellenLoeschplan par le NOM : elle emporte les LN temoins, Zuordnungen, marquages et reclamations poses par les ancres lnb, objets de la suite deja prouves au registre), puis un rechargement et l absence relue. Joue en fin de tour complet, une fois par pose, quand les onze consommateurs sont PASS (les quatre de la fenetre compris) ; avant be-hub-abbau. Tant qu un consommateur attend, les boxes restent, et le semis du tour suivant retire et repose celles du tour.",
+   "beweis": [
+    "scripts/v10/schirm/proben/be/einsatzleiter-2.mjs:4458 (« lnb-boxen-abbau » → lnbBoxenAbbauen, l.2982)"
    ]
   },
   {
