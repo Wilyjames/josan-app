@@ -766,11 +766,33 @@ try {
           await new Promise((r) => setTimeout(r, 1500));
         }
       } catch { /* la lecture de session dira */ }
-      befund = sitzungBefund(await speicherSchluessel(sonde));
-      // K-1713 : le jeton ne decide pas de la session (n°379) — il decide
-      // de la PATIENCE (l'app met > 40 s a se poser en production, K-1714)
-      // et du droit de conclure a une absence.
-      schirm = await sitzungAmSchirm(sonde, { jetonLebt: !!befund.lebt, jetonMotif: befund.motif, aufProfilwahl: durchDieProfilwahl });
+      // ============================================================
+      //  24.09.2026, 09 h 30 — LA PAGE DE GARDE RENAVIGUEE PENDANT QU ON LA
+      //  LIT. Premier passage du profil master apres la bascule de 09:03
+      //  (index-DhlQMt9P) : le nouveau Service Worker s active et renavigue
+      //  ses clients AU MILIEU de la lecture ; puppeteer jette « Execution
+      //  context was destroyed, most likely because of a navigation », le
+      //  catch plus bas fige `unlesbar`, aucune connexion n est tentee, et
+      //  les 29 ancres du profil sautent sous « le profil ne porte AUCUNE
+      //  session (n°364) » — faux. Une navigation n est pas une reponse :
+      //  on attend que la page se pose et on relit, trois fois au plus.
+      // ============================================================
+      const renavigiert = (e) => /Execution context was destroyed|most likely because of a navigation|Cannot find context with specified id|Target closed|detached Frame/i.test(String((e && e.message) || e));
+      for (let lecture = 1; ; lecture++) {
+        try {
+          befund = sitzungBefund(await speicherSchluessel(sonde));
+          // K-1713 : le jeton ne decide pas de la session (n°379) — il decide
+          // de la PATIENCE (l'app met > 40 s a se poser en production, K-1714)
+          // et du droit de conclure a une absence.
+          schirm = await sitzungAmSchirm(sonde, { jetonLebt: !!befund.lebt, jetonMotif: befund.motif, aufProfilwahl: durchDieProfilwahl });
+          if (lecture > 1) console.log(`  profil : page de garde relue apres ${lecture - 1} renavigation(s) du Service Worker`);
+          break;
+        } catch (e) {
+          if (!renavigiert(e) || lecture >= 3) throw e;
+          await sonde.waitForNavigation({ waitUntil: "domcontentloaded", timeout: 20000 }).catch(() => null);
+          await new Promise((r) => setTimeout(r, 2500));
+        }
+      }
 
       // ============================================================
       //  03.09.2026 (soir) — K-1715 §2 · UN COULOIR SE FAIT SA PROPRE
