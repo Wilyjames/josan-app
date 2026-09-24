@@ -1,9 +1,9 @@
 // Relire le corps d'une fonction de bord TEL QUE LE SERVEUR LE PORTE.
 // Un numéro de version qui monte ne prouve pas que le bon code est parti.
-import { refs, token } from "./sql-mondes.mjs";
+import { refs, jeton } from "./sql-mondes.mjs";
 const [, , env, slug, motif] = process.argv;
 const r = await fetch(`https://api.supabase.com/v1/projects/${refs[env]}/functions/${slug}/body`,
-  { headers: { Authorization: `Bearer ${token}` } });
+  { headers: { Authorization: `Bearer ${jeton()}` } });
 const t = await r.text();
 if (!r.ok) { console.log(`ECHEC ${r.status} : ${t.slice(0, 200)}`); process.exit(1); }
 console.log(`corps lu : ${t.length} octets`);

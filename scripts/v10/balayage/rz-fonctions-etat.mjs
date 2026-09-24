@@ -1,8 +1,8 @@
 // Quelles fonctions de bord le serveur porte, et depuis quand. Lecture seule.
-import { refs, token } from "./sql-mondes.mjs";
+import { refs, jeton } from "./sql-mondes.mjs";
 const env = process.argv[2] || "staging";
 const r = await fetch(`https://api.supabase.com/v1/projects/${refs[env]}/functions`, {
-  headers: { Authorization: `Bearer ${token}` } });
+  headers: { Authorization: `Bearer ${jeton()}` } });
 const j = await r.json();
 if (!Array.isArray(j)) { console.log(env, JSON.stringify(j).slice(0, 300)); process.exit(1); }
 for (const f of j) {

@@ -17,7 +17,7 @@
 //  se donne donc explicitement ; sans lui, rien ne change (l'existant, sinon
 //  true). Et la version relue doit porter la porte demandée.
 // ============================================================
-import { refs, token } from "./sql-mondes.mjs";
+import { refs, jeton } from "./sql-mondes.mjs";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 
@@ -34,7 +34,7 @@ const src = readFileSync(path.join(repo, "supabase", "functions", slug, "index.t
 
 const lire = async () => {
   const r = await fetch(`https://api.supabase.com/v1/projects/${refs[env]}/functions/${slug}`,
-    { headers: { Authorization: `Bearer ${token}` } });
+    { headers: { Authorization: `Bearer ${jeton()}` } });
   return r.ok ? await r.json() : null;
 };
 const avant = await lire();
@@ -47,7 +47,7 @@ const forme = new FormData();
 forme.append("file", new Blob([src], { type: "application/typescript" }), "index.ts");
 forme.append("metadata", JSON.stringify({ name: slug, entrypoint_path: "index.ts", verify_jwt: verifyJwt }));
 const r = await fetch(`https://api.supabase.com/v1/projects/${refs[env]}/functions/deploy?slug=${encodeURIComponent(slug)}`,
-  { method: "POST", headers: { Authorization: `Bearer ${token}` }, body: forme });
+  { method: "POST", headers: { Authorization: `Bearer ${jeton()}` }, body: forme });
 const corps = await r.text();
 if (!r.ok) { console.log(`ECHEC ${r.status} : ${corps.slice(0, 300)}`); process.exit(1); }
 

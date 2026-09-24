@@ -31,6 +31,7 @@
 // ============================================================
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
+import { homedir } from "node:os";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -49,14 +50,66 @@ const lireRef = (fichier, nom) => {
 //  10.09.2026 — UN SEUL BUILD, DEUX MONDES : `.env` porte
 //  VITE_SUPABASE_URL_PRODUKTION et VITE_SUPABASE_URL_STAGING. Les anciennes
 //  clefs restent en repli, pour les postes qui n'ont pas encore migré.
-export const refs = {
-  production: lireRef(".env", "VITE_SUPABASE_URL_PRODUKTION") || lireRef(".env", "VITE_SUPABASE_URL"),
-  staging: lireRef(".env", "VITE_SUPABASE_URL_STAGING") || lireRef(".env.staging", "VITE_SUPABASE_URL"),
+/** 24.09.2026 — l'adresse d'un monde peut aussi venir de l'ENVIRONNEMENT.
+ *  Un poste qui n'a pas de `.env` (un conteneur qui vient de cloner) portait
+ *  `refs.staging === undefined`, et toute requête mourait sur « monde inconnu »
+ *  — un message qui accuse le monde alors que c'est le fichier qui manque.
+ *  Le `.env` reste la source normale : il passe EN PREMIER. */
+const ausUmgebung = (nom) => {
+  const v = String(process.env[nom] || "").trim();
+  const m = v.match(/^https:\/\/([a-z0-9]+)\.supabase\.co/i);
+  return m ? m[1] : undefined;
 };
 
-export const token = execFileSync("powershell.exe",
-  ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", join(ici, "jeton-lesen.ps1")],
-  { encoding: "utf8", timeout: 60_000, windowsHide: true }).trim();
+export const refs = {
+  production: lireRef(".env", "VITE_SUPABASE_URL_PRODUKTION") || lireRef(".env", "VITE_SUPABASE_URL")
+    || ausUmgebung("VITE_SUPABASE_URL_PRODUKTION") || ausUmgebung("VITE_SUPABASE_URL"),
+  staging: lireRef(".env", "VITE_SUPABASE_URL_STAGING") || lireRef(".env.staging", "VITE_SUPABASE_URL")
+    || ausUmgebung("VITE_SUPABASE_URL_STAGING"),
+};
+
+// ============================================================
+//  24.09.2026 — LE JETON SE LIT TARD, ET PAS QUE PAR POWERSHELL.
+//
+//  DEUX DÉFAUTS EN UNE LIGNE. Le jeton était lu À L'IMPORT, par
+//  `powershell.exe` : (1) hors de Windows, l'import LUI-MÊME levait, et les
+//  sept modules qui importent cette porte — dont la séquence finale du bloc
+//  BE, qui l'appelle en processus fils — mouraient avant d'avoir dit ce
+//  qu'ils voulaient faire ; (2) même sous Windows, un outil qui n'avait
+//  besoin que de `refs` dérangeait le Credential Manager pour rien.
+//
+//  Le jeton se lit donc À LA PREMIÈRE REQUÊTE, et d'où il se trouve :
+//  SUPABASE_ACCESS_TOKEN (ce que `supabase` lui-même lit), puis le fichier
+//  que `supabase login` dépose (~/.supabase/access-token), puis le pont
+//  PowerShell du Credential Manager — l'ordre normal du poste de Wilfrid
+//  reste le dernier recours parce qu'il est le plus cher, pas parce qu'il
+//  vaut moins.
+//
+//  LES GARDES NE BOUGENT PAS : le jeton ne s'imprime pas, ne part dans aucun
+//  fichier et ne quitte pas ce processus. On ne dit jamais sa valeur — au
+//  plus, d'où il vient, et seulement quand aucun des trois ne répond.
+// ============================================================
+let jetonZwischen = null;
+
+export function jeton() {
+  if (jetonZwischen) return jetonZwischen;
+  const ausDerUmgebung = String(process.env.SUPABASE_ACCESS_TOKEN || "").trim();
+  if (ausDerUmgebung) { jetonZwischen = ausDerUmgebung; return jetonZwischen; }
+  const datei = join(homedir(), ".supabase", "access-token");
+  try {
+    const t = readFileSync(datei, "utf8").trim();
+    if (t) { jetonZwischen = t; return jetonZwischen; }
+  } catch { /* pas de fichier : on essaie le pont suivant */ }
+  if (process.platform === "win32") {
+    const t = execFileSync("powershell.exe",
+      ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", join(ici, "jeton-lesen.ps1")],
+      { encoding: "utf8", timeout: 60_000, windowsHide: true }).trim();
+    if (t) { jetonZwischen = t; return jetonZwischen; }
+  }
+  throw new Error("aucun jeton Supabase : ni SUPABASE_ACCESS_TOKEN dans l'environnement, "
+    + `ni ${datei} (que « supabase login » dépose)`
+    + (process.platform === "win32" ? ", ni le Credential Manager (jeton-lesen.ps1)" : ""));
+}
 
 //  24.09.2026 — LE PLAFOND DU CLIENT N EST PAS UNE MESURE. Abandonner un
 //  appel n'arrête pas le serveur : il finit, et il commite. Un appelant qui
@@ -79,7 +132,7 @@ export async function sql(env, query, { fristMs = FRIST_MS } = {}) {
   if (!ref) throw new Error(`monde « ${env} » inconnu — attendu production ou staging, et .env doit porter son adresse`);
   const r = await fetch(`https://api.supabase.com/v1/projects/${ref}/database/query`, {
     method: "POST",
-    headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+    headers: { Authorization: `Bearer ${jeton()}`, "Content-Type": "application/json" },
     body: JSON.stringify({ query }),
     signal: AbortSignal.timeout(frist(fristMs)),
   });
