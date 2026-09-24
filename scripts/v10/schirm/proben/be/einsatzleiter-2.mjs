@@ -161,6 +161,13 @@ import {
   kastenSchliessen, feldSetzen, feldVerlassen, toastsHorchen, toastsHolen,
   tagIndex, montagVon, wochenTage,
 } from "../_rz-el-gemeinsam.mjs";
+// 24.09.2026 (tour 5) — le depart commun du jeudi (Fahrgemeinschaft) : la
+// maison d essai du moyeu se pose, se remplit et se retire par les portes du
+// lot unterkunft (voir `hubFgUnterkunft`).
+import {
+  hausTuerMessen, hausReste, hausProbeAnlegen, hausProbeRueckbau,
+  einquartieren as ukEinquartieren, karteLesen as ukKarteLesen,
+} from "./unterkunft-1.mjs";
 
 // ------------------------------------------------------------
 //  LE TEMPS QU ON LAISSE A UNE ECRITURE. `schreibFile` repose 400 ms avant
@@ -2163,6 +2170,129 @@ const rueckZahl = (page, name, kopf) => page.evaluate(({ name, kopf }) => {
       && n((x.querySelector(".ub-rk-main > div") || {}).innerText) === kopf).length;
 }, { name, kopf });
 
+/** Un bouton de L entree de la file de validation de `name` dont le motif
+ *  (`.bst-grund`, « „…“ ») porte `motiv` — la reponse que la recette vient de
+ *  saisir, et aucune autre (jamais un doublon d un tour precedent). */
+const rueckKnopfMotiv = (page, name, motiv, klasse) => page.evaluate(({ name, motiv, klasse }) => {
+  const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+  const r = [...document.querySelectorAll(".ub .ub-rk")].find((x) => n((x.querySelector(".ub-rk-main b") || {}).innerText) === n(name)
+    && n((x.querySelector(".bst-grund") || {}).innerText).includes(motiv));
+  if (!r) return { ok: false, grund: `aucune entree de « ${name} » portant le motif « ${motiv} » dans la file de validation` };
+  const b = r.querySelector(`.ub-btns button.${klasse}`);
+  if (!b) return { ok: false, grund: `l entree de « ${name} » ne porte pas de bouton .${klasse} (droit d ecriture du domaine bestaetigung ?)` };
+  if (b.disabled) return { ok: false, grund: `le bouton .${klasse} de l entree est ferme (disabled)` };
+  b.scrollIntoView({ block: "center", behavior: "instant" });
+  b.click();
+  return { ok: true, kopf: n((r.querySelector(".ub-rk-main > div") || {}).innerText) };
+}, { name, motiv, klasse });
+
+// ------------------------------------------------------------
+//  24.09.2026 (tour 5) — UNE REPONSE RECUE APRES TOUT CE QUI EST DEJA AU
+//  DOSSIER.
+//
+//  MESURE (BEWEIS-BE-einsatzleiter.jsonl, einsatzleiter-unbest-valider du
+//  24.09 01:52 ; SAAT-BE-einsatzleiter.jsonl, be-hub de 01:13 et 03:49). Le
+//  tour 4 a valide pour M01, sur le jeudi du Probekasten, une reponse recue
+//  le 07.10 a 10:06 — heure de la PAGE. Le tour 5 a passe M01 en « 150 SA »
+//  (`hubSakraSichern`) : cette confirmation ne couvre plus la version
+//  courante (le fingerprint porte la fonction), le nom est orange. Le moyeu
+//  du tour 5 a saisi, et l ancre a valide, des reponses recues a
+//  10:03-10:05 — heure de la page, que le lauf remet a 10:00 a CHAQUE
+//  chargement (`${TAG}T10:00:00+02:00`). `wendeRueckAn`
+//  (bestaetigung/rueck.js:167) garde alors la decision STRICTEMENT plus
+//  recente : toast « 0 Schichten übernommen · 1 übersprungen (neuere
+//  Entscheidung gilt) », historique « validiert · 07.10., 10:05 · 1
+//  übersprungen » puis « 10:10 · 1 übersprungen », M01 reste orange, sa
+//  ligne compte 3 attentes avant et apres.
+//
+//  LA PORTE A RAISON : dans le monde, une reponse recue AVANT une decision
+//  ne l ecrase pas (elle parlait d une version que personne n a revue). C est
+//  l horloge du BANC qui recule d un lauf a l autre, pas l application.
+//
+//  LE REMEDE EST DONC COTE BANC, et il ne touche aucune garde : le temps de
+//  la saisie ET de la validation, la page avance son horloge au 07.10 apres
+//  midi — au-dela de toute heure qu un lauf remis a 10:00 atteint — d un pas
+//  qui ne recule jamais d un tour a l autre (une seconde de page par
+//  `UHR_TEILER` secondes reelles depuis le 24.09 0 h UTC). Puis elle la REND,
+//  decalage et cible de sessionStorage compris (meme geste que
+//  mitarbeiter-sakra-team, be/mitarbeiter-1.mjs), et le verifie. Le jour
+//  reste le 07.10 : les Schichten du moyeu (jeudi, vendredi) sont a venir,
+//  la saisie n est pas retroactive, aucun motif de plus n est exige.
+// ------------------------------------------------------------
+const UHR_AB = Date.parse("2026-10-07T12:00:00+02:00");
+const UHR_EPOCHE = Date.parse("2026-09-24T00:00:00Z");
+const UHR_BIS = Date.parse("2026-10-08T06:00:00+02:00");
+const UHR_TEILER = 6;
+
+/** L horloge de la page telle qu on la trouve, pour la rendre a l identique. */
+const uhrStand = (page) => page.evaluate(() => {
+  let ziel = null;
+  try { ziel = sessionStorage.getItem("__josanUhrZiel"); } catch { ziel = null; }
+  const u = window.__josanUhr;
+  return { da: !!u, offset: u ? u.offset() : null, ziel, jetzt: new Date().toISOString() };
+}).catch(() => ({ da: false, offset: null, ziel: null, jetzt: null }));
+
+/** La plus tardive des decisions que « Zuletzt entschieden » montre pour le
+ *  07.10 (`.ub-hist-i`, « … · 07.10., 10:10 »), en millisecondes calculees
+ *  DANS la page (son fuseau), ou null. Seuls des CHIFFRES sont lus : le jour,
+ *  le mois, l heure. C est le plancher des saisies avancees d un tour : une
+ *  decision prise plus tot dans ce meme tour, sous une horloge deja avancee,
+ *  reste en dessous de la reponse d apres. */
+const verlaufBoden = (page) => page.evaluate(() => {
+  let max = null;
+  for (const h of document.querySelectorAll(".ub .ub-hist-i")) {
+    const t = String(h.innerText || "").replace(/\s+/g, " ");
+    const d = /\b0?7\D{1,3}10\b/.test(t);
+    const z = [...t.matchAll(/\b(\d{1,2}):(\d{2})\b/g)].pop();
+    if (!d || !z) continue;
+    const ms = new Date(2026, 9, 7, Number(z[1]), Number(z[2]), 59, 999).getTime();
+    if (max == null || ms > max) max = ms;
+  }
+  return max;
+}).catch(() => null);
+
+/** Avance l horloge de la page a l instant « apres tout le dossier » : le pas
+ *  qui ne recule jamais d un tour a l autre, et au moins une minute apres la
+ *  derniere decision du 07.10 que le board montre. Rend { ok, alt, ziel,
+ *  schon, grund } ; `schon` : la page est deja au-dela, rien n est touche (et
+ *  rien ne sera rendu). */
+async function uhrNachDemDossier(page) {
+  const alt = await uhrStand(page);
+  if (!alt.da || typeof alt.offset !== "number") {
+    return { ok: false, alt, grund: "l horloge de test n est pas installee dans la page (window.__josanUhr absent, schirm.mjs) : la reponse saisie porterait l heure d un lauf remis a 10:00, et une decision d un tour precedent, plus recente a cette horloge, la ferait sauter (bestaetigung/rueck.js:167)" };
+  }
+  const boden = await verlaufBoden(page);
+  const ziel = Math.max(UHR_AB + Math.floor((Date.now() - UHR_EPOCHE) / UHR_TEILER), boden == null ? 0 : boden + 60000);
+  if (!(ziel < UHR_BIS)) {
+    return { ok: false, alt, grund: `l instant « apres tout le dossier » (${new Date(ziel).toISOString()}) atteint le 08.10 06:00 : la fenetre de ce banc est epuisee (UHR_AB, UHR_TEILER a revoir au pupitre)` };
+  }
+  if (Date.parse(alt.jetzt) >= ziel) return { ok: true, alt, ziel: null, schon: true, jetzt: alt.jetzt };
+  const jetzt = await page.evaluate((iso) => { window.__josanUhr.setzen(iso); return new Date().toISOString(); }, new Date(ziel).toISOString()).catch(() => null);
+  if (!jetzt || Math.abs(Date.parse(jetzt) - ziel) > 60000) {
+    return { ok: false, alt, grund: `l horloge de la page n a pas pris ${new Date(ziel).toISOString()} (lu : ${jetzt || "rien"})` };
+  }
+  return { ok: true, alt, ziel: new Date(ziel).toISOString(), jetzt };
+}
+
+/** Rend l horloge avancee par `uhrNachDemDossier` : le MEME decalage, la
+ *  MEME cible de sessionStorage (ou son absence) pour les rechargements qui
+ *  suivront. Verifie le decalage relu. */
+async function uhrZurueck(page, v) {
+  if (!v || !v.ok || !v.ziel) return { ok: true, nichts: true };
+  const r = await page.evaluate((a) => {
+    const u = window.__josanUhr;
+    if (!u) return { ok: false, grund: "window.__josanUhr absent" };
+    u.setzen(new Date(u.echt() + a.offset).toISOString());
+    try {
+      if (a.ziel == null) sessionStorage.removeItem("__josanUhrZiel");
+      else sessionStorage.setItem("__josanUhrZiel", a.ziel);
+    } catch (e) { return { ok: false, grund: `sessionStorage : ${String((e && e.message) || e)}` }; }
+    return { ok: true, offset: u.offset(), jetzt: new Date().toISOString() };
+  }, { offset: v.alt.offset, ziel: v.alt.ziel }).catch((e) => ({ ok: false, grund: String((e && e.message) || e).slice(0, 160) }));
+  if (r.ok && Math.abs(r.offset - v.alt.offset) > 2000) return { ...r, ok: false, grund: `decalage relu ${r.offset} ms au lieu de ${v.alt.offset} ms` };
+  return r;
+}
+
 /** 24.09.2026 — LES PLACES DE `name` DANS LE MOYEU, A LEUR COULEUR.
  *
  *  LE PANNEAU « RÜCKMELDUNG ERFASSEN » N EST PAS LA LISTE DES ATTENTES. Il rend
@@ -2229,39 +2359,64 @@ async function hubBestaetigen(page, o, g, name) {
   const nav = await zuBestaetigungen(page, o);
   if (!nav.ok) return { ok: false, grund: nav.grund, schritte };
   await toastsHorchen(page);
-  for (const p of faellig) {
-    const auf = await erfassenOeffnen(page, name);
-    if (!auf.ok) return { ok: false, grund: `« ${name} » : ${auf.grund}`, schritte };
-    const panel = await bis(async () => erfassenPanel(page, name), { sekunden: 30, pas: 400 });
-    if (!panel.ok) return { ok: false, grund: `le panneau de « ${name} » ne s ouvre pas`, schritte };
-    const q = await panelFeldSetzen(page, name, "quelle", "telefon");
-    await panelFeldSetzen(page, name, "grund", grund);
-    await o.attendre(500);
-    const vorFile = ((await boardLesen(page)) || { rueck: [] }).rueck.filter((r) => norm(r.name) === norm(name)).length;
-    const klick = await schichtBestaetigenTag(page, name, p.tag, p.titel);
-    if (!klick.ok) return { ok: false, grund: `« ${name} » · ${p.tag} · ${p.titel} : ${klick.grund}`, schritte, quelle: q };
-    const inFile = await bis(async () => {
-      const b = await boardLesen(page);
-      return b && (b.rueck || []).filter((r) => norm(r.name) === norm(name)).length > vorFile ? true : null;
-    });
-    schritte.push({ erfasst: klick.schicht, in_file_nach_s: inFile.s, ok: inFile.ok });
-    if (!inFile.ok) return { ok: false, grund: `la saisie de « ${name} » · ${klick.schicht} n entre pas dans la file de validation en ${inFile.s} s`, schritte };
+  // 24.09.2026 (tour 5) — la saisie ET la validation se font APRES tout le
+  // dossier (voir `uhrNachDemDossier`) : sans cela, la reponse du jour, recue
+  // a 10:0x a l horloge d un lauf remis a 10:00, perd contre la decision
+  // perimee d un tour precedent (10:06 du tour 4 pour M01, jeudi), et la
+  // place reste orange quoi qu on valide. Seulement quand il y a une place a
+  // confirmer ; l horloge est rendue avant la relecture du plan.
+  const uhr = faellig.length ? await uhrNachDemDossier(page) : null;
+  if (uhr) schritte.push({ uhr: { ok: uhr.ok, ziel: uhr.ziel || null, schon: !!uhr.schon, grund: uhr.grund || null } });
+  if (uhr && !uhr.ok) return { ok: false, grund: `« ${name} » : ${uhr.grund}`, schritte };
+  let fehler = null;
+  try {
+    fehler = await (async () => {
+      for (const p of faellig) {
+        const auf = await erfassenOeffnen(page, name);
+        if (!auf.ok) return { ok: false, grund: `« ${name} » : ${auf.grund}`, schritte };
+        const panel = await bis(async () => erfassenPanel(page, name), { sekunden: 30, pas: 400 });
+        if (!panel.ok) return { ok: false, grund: `le panneau de « ${name} » ne s ouvre pas`, schritte };
+        const q = await panelFeldSetzen(page, name, "quelle", "telefon");
+        await panelFeldSetzen(page, name, "grund", grund);
+        await o.attendre(500);
+        const vorFile = ((await boardLesen(page)) || { rueck: [] }).rueck.filter((r) => norm(r.name) === norm(name)).length;
+        const klick = await schichtBestaetigenTag(page, name, p.tag, p.titel);
+        if (!klick.ok) return { ok: false, grund: `« ${name} » · ${p.tag} · ${p.titel} : ${klick.grund}`, schritte, quelle: q };
+        const inFile = await bis(async () => {
+          const b = await boardLesen(page);
+          return b && (b.rueck || []).filter((r) => norm(r.name) === norm(name)).length > vorFile ? true : null;
+        });
+        schritte.push({ erfasst: klick.schicht, in_file_nach_s: inFile.s, ok: inFile.ok });
+        if (!inFile.ok) return { ok: false, grund: `la saisie de « ${name} » · ${klick.schicht} n entre pas dans la file de validation en ${inFile.s} s`, schritte };
+      }
+      // La validation, entree par entree, jusqu a ce que la file ne porte plus
+      // aucune place du moyeu de cet homme ; chaque entree se prouve partie par le
+      // COMPTE de son en-tete, qui doit baisser. Les doublons d un tour precedent
+      // (recus plus tot) passent « übersprungen » : c est la reponse du jour,
+      // recue apres tout le dossier, qui s applique.
+      for (let runde = 0; runde < 12; runde++) {
+        const k = await rueckPlatzValidieren(page, name, erlaubt);
+        if (k.keine) break;
+        if (!k.ok) return { ok: false, grund: `« ${name} » : ${k.grund}`, schritte };
+        const box = await frageAbwarten(page, 12);
+        if (!box) return { ok: false, grund: `« Validieren & übernehmen » de « ${k.kopf} » n ouvre aucune boite`, schritte };
+        const antwort = await frageAbschliessen(page, o, box, grund);
+        if (antwort.fehler.length) return { ok: false, grund: antwort.fehler.join(" ; "), schritte };
+        const weg = await bis(async () => ((await rueckZahl(page, name, k.kopf)) < k.gleich ? true : null));
+        schritte.push({ validiert: k.kopf, gleiche_vorher: k.gleich, weg_nach_s: weg.s, ok: weg.ok });
+        if (!weg.ok) return { ok: false, grund: `l entree « ${k.kopf} » (${k.gleich} identique(s)) reste dans la file ${weg.s} s apres la validation`, schritte };
+      }
+      return null;
+    })();
+  } finally {
+    const zurueck = await uhrZurueck(page, uhr);
+    schritte.push({ uhr_zurueck: zurueck });
+    if (!zurueck.ok && !fehler) {
+      fehler = { ok: false, schritte,
+        grund: `l horloge de la page n a pas pu etre rendue apres les saisies de « ${name} » (${zurueck.grund}) : les ancres suivantes joueraient a la mauvaise heure` };
+    }
   }
-  // La validation, entree par entree, jusqu a ce que la file ne porte plus
-  // aucune place du moyeu de cet homme ; chaque entree se prouve partie par le
-  // COMPTE de son en-tete, qui doit baisser.
-  for (let runde = 0; runde < 12; runde++) {
-    const k = await rueckPlatzValidieren(page, name, erlaubt);
-    if (k.keine) break;
-    if (!k.ok) return { ok: false, grund: `« ${name} » : ${k.grund}`, schritte };
-    const box = await frageAbwarten(page, 12);
-    if (!box) return { ok: false, grund: `« Validieren & übernehmen » de « ${k.kopf} » n ouvre aucune boite`, schritte };
-    const antwort = await frageAbschliessen(page, o, box, grund);
-    if (antwort.fehler.length) return { ok: false, grund: antwort.fehler.join(" ; "), schritte };
-    const weg = await bis(async () => ((await rueckZahl(page, name, k.kopf)) < k.gleich ? true : null));
-    schritte.push({ validiert: k.kopf, gleiche_vorher: k.gleich, weg_nach_s: weg.s, ok: weg.ok });
-    if (!weg.ok) return { ok: false, grund: `l entree « ${k.kopf} » (${k.gleich} identique(s)) reste dans la file ${weg.s} s apres la validation`, schritte };
-  }
+  if (fehler) return fehler;
   if (!faellig.length) return { ok: true, schon: true, schritte };
   // La preuve : chaque place visee relue VERTE sur le plan, par sa classe.
   let rest = faellig;
@@ -2320,7 +2475,11 @@ function hubPruefen(l) {
     if (!sakra || norm(sakra.nm) !== norm(HUB_M01)) f.push(`${HUB_M01} n est pas le Sakra du Probekasten le jeudi (premiere ligne Sakra de la carte : ${sakra ? `« ${sakra.nm} » ${sakra.fn}` : "aucune"})`);
   }
   if (!l.probe_fr) f.push("le Probekasten ne se relit pas le vendredi (second jour)");
-  else if (!hat(l.probe_fr, HUB_M01)) f.push(`${HUB_M01} manque au Probekasten le vendredi`);
+  else {
+    if (!hat(l.probe_fr, HUB_M01)) f.push(`${HUB_M01} manque au Probekasten le vendredi`);
+    // 24.09 (tour 5) : l A-Nummer aussi le vendredi (lnb-zeitraum-multi).
+    if (!String(l.probe_fr.anr || "").includes(HUB_ANR)) f.push(`l A-Nummer « ${HUB_ANR} » ne se relit pas sur la carte du vendredi (lu « ${l.probe_fr.anr || ""} »)`);
+  }
   if (!l.ziel_fr) f.push("le Zielkasten ne se relit pas le vendredi");
   else if ((l.ziel_fr.namen || []).length) f.push(`le Zielkasten porte des hommes (${l.ziel_fr.namen.join(", ")}) alors qu il doit rester vide`);
   if (!l.anf_fr) f.push("l Anforderungskasten ne se relit pas le vendredi");
@@ -2340,6 +2499,96 @@ function hubPruefen(l) {
     }
   }
   return f;
+}
+
+// ------------------------------------------------------------
+//  24.09.2026 (tour 5) — LE DEPART COMMUN DU JEUDI (Fahrgemeinschaft).
+//
+//  MESURE (BEWEIS-BE-fahrgemeinschaft.jsonl, fg-analyse PASS et huit BLOCKED
+//  du 24.09 01:57). L analyse du 08.10 sur « BE-EL2 Probekasten » rend :
+//  « Nicht vorgeschlagen — und warum · ALLEIN M01 Jonas Weber · niemand aus
+//  derselben Gegend zur selben Zeit · ALLEIN M02 Emre Kaya · (idem) ». Ce
+//  motif est celui d une grappe d heures qui a DEUX hommes (08:00 tous deux)
+//  mais deux « pots » de depart (fahrgemeinschaft/logic.js:790-821) : la cle
+//  d un pot est la maison du jour (`uk:<id>`) ou, a defaut, la zone de la
+//  Wohnadresse (`plz:<PLZ>`), et deux pots ne fusionnent qu a 30 km au plus
+//  (`startDistanzMaxKm`) ou dans la meme region de PLZ. Or le point de depart
+//  de M01 au monde du staging n est PAS celui de datensatz.json : la fiche
+//  « Meine Daten » relue par mitarbeiter-meine-daten (BEWEIS-BE-mitarbeiter,
+//  17.09) porte « Bahnhofstrasse 1, 68159 Mannheim » (datensatz :
+//  « Rheinstr. 5, 64293 Darmstadt ») ; M02 part de Darmstadt. 68 contre 64,
+//  une cinquantaine de kilometres : deux pots, deux « allein », aucun Vorschlag.
+//
+//  CE QUI MANQUE N EST PAS UNE REGLE, C EST UN FAIT DU MONDE : un depart
+//  commun ce jour-la. L app en connait un sans toucher aux Stammdaten de la
+//  campagne (l adresse de M01 nourrit ses Kraftstoff-Anfragen) ni aux Regeln
+//  de la Fahrgemeinschaft : la MAISON DU JOUR, priorite 1 de l analyse
+//  (`startpunktVon`, logic.js:551-562 ; « §9 : la MEME UNTERKUNFT »). Le moyeu
+//  pose donc SA maison d essai (« BE-UK be-hub-fg <jour> #n », 0 € par mois,
+//  aucun contrat, par les portes du lot unterkunft — l Einsatzleitung ecrit le
+//  domaine unterkunft, roles.js:810) et y loge M01 et M02 pour le SEUL jeudi
+//  du Probekasten (von = bis). La porte de retour (le 🗑 d une maison) est
+//  mesuree avant de poser ; le retrait est `beHubAbbauen`. Ce qui reste chez
+//  les deux hommes : la cloche « Unterkunft zugewiesen » (sans id que la
+//  maison retire, unterkunft-1 point 9).
+// ------------------------------------------------------------
+const HUB_FG_MARKE = "be-hub-fg";
+/** Une adresse REELLE : une adresse que le geocodeur ne trouve pas ferait
+ *  lever « Adresse prüfen » (cloche Verwaltung, cas fg « adresse_pruefen »)
+ *  a chaque analyse (FgVorschlaege.jsx, `ungeo`). */
+const HUB_FG_ADRESSE = "Luisenplatz 1, 64283 Darmstadt";
+const hubFgPraefix = (g) => `BE-UK ${HUB_FG_MARKE} ${tagVon(g)}`;
+/** La date ISO de la colonne `d` (lundi = 0) de la semaine du geste. */
+const spaltenIso = (g, d) => {
+  const m = montagVon(tagVon(g));
+  if (!m) return null;
+  const x = new Date(`${m}T12:00:00`);
+  x.setDate(x.getDate() + d);
+  const p = (v) => String(v).padStart(2, "0");
+  return `${x.getFullYear()}-${p(x.getMonth() + 1)}-${p(x.getDate())}`;
+};
+const deckt = (b, tag) => !!(b && b.von && b.von <= tag && (!b.bis || b.bis >= tag));
+
+/** La maison du depart commun, posee s il le faut, M01 et M02 loges le jeudi,
+ *  RELUE sur sa carte (240 s). Rend { ok, haus, gaeste, grund }. */
+async function hubFgUnterkunft(page, o, g) {
+  const tag = spaltenIso(g, spalteVon(g));
+  const praefix = hubFgPraefix(g);
+  const r = { praefix, tag, gaeste: {} };
+  if (!tag) return { ...r, ok: false, grund: `le jour du geste « ${tagVon(g)} » n est pas une date lisible` };
+  const reste = await hausReste(page, o, praefix);
+  if (!reste.ok) return { ...r, ok: false, grund: reste.grund };
+  let name = reste.namen[reste.namen.length - 1] || null;
+  if (!name) {
+    // LA PORTE DE RETOUR AVANT LA POSE : sans 🗑 offert, rien n est pose.
+    const tuer = await hausTuerMessen(page, o);
+    r.tuer = tuer.ok ? { ok: true } : tuer;
+    if (!tuer.ok) return { ...r, ok: false, grund: tuer.grund };
+    const neu = await hausProbeAnlegen(page, o, HUB_FG_MARKE, tagVon(g), {
+      adresse: HUB_FG_ADRESSE, plaetze: 2, km: 0, kostenMonat: 0,
+      notiz: `VT2609 · bloc BE · moyeu BE-EL2 — depart commun du ${tag} (Fahrgemeinschaft), retire par be-hub-abbau`,
+    });
+    r.angelegt = { ok: neu.ok, name: neu.name, grund: neu.grund || null };
+    if (!neu.ok) return { ...r, ok: false, grund: `la maison « ${neu.name} » ne se pose pas : ${neu.grund}` };
+    name = neu.name;
+  }
+  r.haus = name;
+  for (const wer of [HUB_M01, HUB_M02]) {
+    const k = await ukKarteLesen(page, name);
+    const schon = ((k && k.belegungen) || []).find((b) => String(b.wer || "").includes(wer) && deckt(b, tag));
+    if (schon) { r.gaeste[wer] = { schon: true, von: schon.von, bis: schon.bis }; continue; }
+    const e = await ukEinquartieren(page, name, { wer, von: tag, bis: tag, bettWaehlen: false });
+    r.gaeste[wer] = { ok: e.ok, grund: e.grund || null, zeile: e.zeile || null };
+    if (!e.ok) return { ...r, ok: false, grund: `« ${wer} » ne se loge pas le ${tag} dans « ${name} » : ${e.grund}` };
+  }
+  const relu = await bis(async () => {
+    const k = await ukKarteLesen(page, name);
+    return [HUB_M01, HUB_M02].every((wer) => ((k && k.belegungen) || []).some((b) => String(b.wer || "").includes(wer) && deckt(b, tag))) ? k : null;
+  }, { sekunden: HUB_SEK, pas: 1000 });
+  r.relu_s = relu.s;
+  if (!relu.ok) return { ...r, ok: false, grund: `la carte « ${name} » ne relit pas ${HUB_M01} ET ${HUB_M02} loges le ${tag} en ${relu.s} s` };
+  r.schreibungen = await schreibungenAbwarten(page, HUB_SEK);
+  return { ...r, ok: true };
 }
 
 /** LE MOYEU, pose ou complete, puis RELU apres un seul rechargement. Rend
@@ -2382,6 +2631,17 @@ async function beHubSichern(page, o, g) {
   if (ab2.ok) {
     const zeit = await tagFeld(page, ab2.index, "zeit", null);
     if (zeit.ok && zeit.wert !== UHRZEIT) r.schritte.freitag_zeit = await tagFeld(page, ab2.index, "zeit", UHRZEIT);
+    // 24.09 (tour 5) — l A-Nummer du moyeu AUSSI le vendredi. lnb-zeitraum-multi
+    // joue « 🔑 LN nach A-Nummer » : la porte ne coche que les jours qui PORTENT
+    // l A-Nummer et ne confirme la box (box rec) que si elle est entierement
+    // couverte. Avec « BE-EL2-A1 » sur le seul jeudi, la passe laissait le
+    // Probekasten a moitie coche, sans box rec : aucune porte ne le rend « ohne
+    // LN » au tour suivant, et le geste ne pourrait plus rien prouver. Sur les
+    // deux jours, la passe confirme la box, et `boxZuordnungAufheben` la rend.
+    // L A-Nummer n entre pas dans le fingerprint d une Schicht (date, horaire,
+    // lieu, Treffpunkt, fonction) : aucune confirmation n est remise en cause.
+    const anr2 = await tagFeld(page, ab2.index, "anr", null);
+    r.schritte.freitag_anr = anr2.ok && anr2.wert === HUB_ANR ? { schon: true } : await tagFeld(page, ab2.index, "anr", HUB_ANR);
     r.schritte.m01_fr = await bePersonImTag(page, o, d2, [HUB_M01]);
   } else r.schritte.m01_fr = { ok: false, grund: ab2.grund };
   // ③ bis 24.09 — Samedi (decision n°5, Freigabe-Probe sans paie) : le
@@ -2430,6 +2690,11 @@ async function beHubSichern(page, o, g) {
       await o.attendre(SCHREIBEN_MS);
     } else r.schritte.anf_mann = { ok: false, grund: auf.grund };
   }
+  // ④ bis 24.09 (tour 5) — le depart commun du jeudi (voir `hubFgUnterkunft`).
+  //    Une maison ne change pas le fingerprint d une Schicht (date, horaire,
+  //    lieu, Treffpunkt, fonction) : aucune confirmation n est remise en cause.
+  try { r.schritte.fg_unterkunft = await hubFgUnterkunft(page, o, g); }
+  catch (e) { r.schritte.fg_unterkunft = { ok: false, grund: `exception : ${String((e && e.message) || e).slice(0, 200)}` }; }
   // ⑤ Les confirmations, par la porte du board : m01, m02, et l homme de
   //    l Anforderungskasten (sinon il resterait « offen » et les ancres du
   //    board pourraient le prendre).
@@ -2453,10 +2718,14 @@ async function beHubSichern(page, o, g) {
   r.lu = lu.ok ? lu.wert : await beHubLesen(page, g);
   r.fehlen = hubPruefen(r.lu);
   const nichtBestaetigt = Object.entries(r.bestaetigung).filter(([, v]) => !v.ok).map(([nm, v]) => `${nm} : ${v.grund}`);
-  r.ok = !r.fehlen.length && !nichtBestaetigt.length;
-  r.grund = r.ok ? "" : [...r.fehlen, ...nichtBestaetigt].join(" ; ");
+  const fgFehlt = r.schritte.fg_unterkunft && !r.schritte.fg_unterkunft.ok
+    ? [`depart commun du jeudi (Fahrgemeinschaft) : ${r.schritte.fg_unterkunft.grund}`] : [];
+  r.ok = !r.fehlen.length && !nichtBestaetigt.length && !fgFehlt.length;
+  r.grund = r.ok ? "" : [...r.fehlen, ...nichtBestaetigt, ...fgFehlt].join(" ; ");
   // ⑦ Ce que le moyeu laisse dans le monde, dit une fois pour toutes.
   r.laesst_im_monde = "trois Kästen « BE-EL2 … » (jeudi et vendredi de la semaine du geste ; le Probekasten aussi le samedi, m01 seul, pour la Freigabe-Probe), m01/m02 confirmes a leur place sur leurs Schichten du moyeu (source « telefon », motif " + grundMarke("be-hub-bestaetigung", g) + "), l A-Nummer " + HUB_ANR + " (elle entre dans les « unbekannte Nummern » des Projekte tant que le Kasten vit), les cloches de nouvelle Schicht et de confirmation chez ces hommes. Retrait : `beHubAbbauen`, a la toute fin.";
+  // 24.09 (tour 5) : et la maison du depart commun du jeudi.
+  r.laesst_im_monde += ` Et la maison d essai « ${hubFgPraefix(g)} #n » (0 € par mois, aucun contrat, adresse ${HUB_FG_ADRESSE}) ou m01 et m02 sont loges le seul jeudi du Probekasten (depart commun de la Fahrgemeinschaft), avec la cloche « Unterkunft zugewiesen » chez chacun ; retiree par \`beHubAbbauen\` (🗑 de la maison, qui emporte ses sejours).`;
   return r;
 }
 
@@ -2498,15 +2767,18 @@ export async function beHubAbbauen(page, o, g) {
   const grundText = grundMarke("be-hub-abbau", g);
   const out = {};
   for (const t of hubTitel(g).slice().reverse()) out[t] = await beKastenLoeschen(page, o, g, t, grundText);
+  // 24.09 (tour 5) : la maison du depart commun du jeudi, par son 🗑 (il
+  // emporte ses sejours), relue absente apres rechargement.
+  out.fg_unterkunft = await hausProbeRueckbau(page, o, hubFgPraefix(g), grundText);
   out.schreibungen = await schreibungenAbwarten(page, HUB_SEK);
   await page.reload({ waitUntil: "networkidle2" });
   const seite = await bis(async () => (await page.evaluate(() => !!document.querySelector(".side-nav"))) || null, { sekunden: 60, pas: 500 });
   const w = seite.ok ? await arbeitsWoche(page, o, g) : { ok: false, grund: "aucune barre laterale apres le rechargement" };
   const reste = [];
   if (w.ok) for (const t of hubTitel(g)) if ((await eigeneKarten(page, t)).length) reste.push(t);
-  out.ok = w.ok && !reste.length && hubTitel(g).every((t) => out[t] && out[t].ok);
+  out.ok = w.ok && !reste.length && hubTitel(g).every((t) => out[t] && out[t].ok) && !!(out.fg_unterkunft && out.fg_unterkunft.ok);
   out.reste = reste;
-  out.grund = out.ok ? "" : (w.ok ? `restent apres le rechargement : ${reste.join(", ") || "aucun"} ; ${hubTitel(g).filter((t) => !(out[t] && out[t].ok)).map((t) => `${t} : ${out[t] && out[t].grund}`).join(" ; ")}` : w.grund);
+  out.grund = out.ok ? "" : (w.ok ? `restent apres le rechargement : ${reste.join(", ") || "aucun"} ; ${hubTitel(g).filter((t) => !(out[t] && out[t].ok)).map((t) => `${t} : ${out[t] && out[t].grund}`).join(" ; ")}${out.fg_unterkunft && !out.fg_unterkunft.ok ? ` ; maison du depart commun : ${out.fg_unterkunft.grund}` : ""}` : w.grund);
   return out;
 }
 
@@ -3595,104 +3867,140 @@ export const GESTE = {
     // tour 5, « erfassen » (PASS au tour 4) ne joue pas, la file est vide, et
     // cette ancre rendait BLOCKED « la precondition est Rückmeldung erfassen »
     // — la promesse de l en-tete (« chaque fonction est NEANMOINS autonome »)
-    // ne tenait pas. Sans reponse des notres en file, on en saisit une, par
-    // le meme chemin d ecran, sur la Schicht du lot d un homme qui l attend
-    // encore (`naechsterName`, qui lit la couleur de NOTRE carte).
+    // ne tenait pas.
+    //
+    // 24.09.2026 (tour 5, 01:52) — ET ELLE NE VALIDE QUE CE QU ELLE VIENT DE
+    // SAISIR. Elle prenait `meine[0]`, la premiere entree des notres dans la
+    // file : un des onze doublons que l ancien moyeu y avait laisses (quatre
+    // saisies du jeudi par homme et par tour, `hubOffeneSchichten` lisait le
+    // panneau comme une liste d attentes). Deux defauts d instrument en un :
+    //  · la preuve « l entree de M01 quitte la file » ne pouvait pas tenir —
+    //    ses quatre jumelles, meme en-tete, meme motif, y restaient ;
+    //  · l entree choisie etait RECUE a 10:05 du tour 5, et la Schicht portait
+    //    la decision du tour 4 (10:06) : « 0 Schichten übernommen · 1
+    //    übersprungen (neuere Entscheidung gilt) » — la porte avait raison
+    //    (voir `uhrNachDemDossier`).
+    // L ancre saisit donc SA reponse, marquee d un motif qui n appartient qu a
+    // ce geste, sur la place de l homme qui attend VRAIMENT (sa couleur sur le
+    // plan, par sa classe, pas le panneau), recue APRES tout le dossier ; elle
+    // valide CETTE entree, la voit quitter la file par son motif, et relit
+    // l homme vert sur CETTE place.
     const k = await arbeitsKasten(page, o, g, { offen: 1 });
     if (!k.ok) return { statut: "BLOCKED", lu: { woche: k.woche || null, kasten: k.schritte || null }, grund: k.grund };
     const w = ZUSTAND.woche;
-    const nav = await zuBestaetigungen(page, o);
+    let nav = await zuBestaetigungen(page, o);
     if (!nav.ok) return { statut: "BLOCKED", lu: { woche: w, navigation: nav }, grund: nav.grund };
-    await toastsHorchen(page);
 
-    const wart = await boardAbwarten(page, (b) => (b.rueck || []).some((r) => istBeName(r.name)) || (b.zeilen || []).some((z) => istBeName(z.name)), { sekunden: 25 });
-    let vorher = wart.board;
+    const wart = await boardAbwarten(page, (b) => (b.zeilen || []).some((z) => istBeName(z.name)), { sekunden: 25 });
+    const vorher = wart.board;
     if (!vorher) return { statut: "BLOCKED", lu: { woche: w, kasten: { titel: k.titel, namen: k.namen } }, grund: "le board (.ub) ne se lit pas" };
-    const vorbedingung = { fabriziert: false };
-    let meine = (vorher.rueck || []).filter((r) => istBeName(r.name));
-    if (!meine.length) {
-      const kandidat = naechsterName(vorher);
-      if (!kandidat) {
-        return { statut: "BLOCKED", lu: { woche: w, kasten: { titel: k.titel, namen: k.namen }, file: (vorher.rueck || []).map((r) => r.name), zeilen: (vorher.zeilen || []).map((z) => z.name), be_offen: ZUSTAND.beOffen ? [...ZUSTAND.beOffen] : null },
-          grund: `ni reponse des notres dans la file, ni homme du Kasten du lot (${JSON.stringify(k.namen)}) dont la Schicht du lot attende encore sur le board : la precondition (une reponse recueillie) ne peut pas etre fabriquee sans toucher un homme de la campagne (regle du 13.09)` };
-      }
-      vorbedingung.name = kandidat;
-      const auf = await erfassenOeffnen(page, kandidat);
-      vorbedingung.panel = auf;
-      if (!auf.ok) return { statut: "BLOCKED", lu: { woche: w, vorbedingung }, grund: `la precondition n a pas pu etre posee : ${auf.grund}` };
-      await o.attendre(900);
-      vorbedingung.quelle = await panelFeldSetzen(page, kandidat, "quelle", "telefon");
-      vorbedingung.grund = await panelFeldSetzen(page, kandidat, "grund", `VT2609 BE · telefonisch bestätigt (Probe ${new Date().toISOString().slice(0, 10)})`);
-      await o.attendre(600);
-      const erf = await schichtBestaetigen(page, kandidat, k.titel);
-      vorbedingung.erfasst = erf;
-      if (!erf.ok) return { statut: "BLOCKED", lu: { woche: w, vorbedingung }, grund: `la precondition n a pas pu etre posee : ${erf.grund}` };
-      await o.attendre(SCHREIBEN_MS);
-      const nachErf = await boardAbwarten(page, (b) => (b.rueck || []).some((r) => r.name === kandidat), { sekunden: 30 });
-      if (!nachErf.ok) {
-        return { statut: "BLOCKED", lu: { woche: w, vorbedingung, board: nachErf.board },
-          grund: `la reponse saisie pour « ${kandidat} » n arrive pas dans la file de validation en ${nachErf.gewartet_s} s : rien a valider` };
-      }
-      vorher = nachErf.board;
-      vorbedingung.fabriziert = true;
-      ZUSTAND.zuValidieren = kandidat;
-      meine = (vorher.rueck || []).filter((r) => istBeName(r.name));
+    // L homme : celui que « erfassen » vient de servir s il attend encore sur
+    // NOTRE carte, sinon le suivant des notres qui y attend.
+    const offenBeiUns = (nm) => !ZUSTAND.beOffen || imSatz(ZUSTAND.beOffen, nm);
+    const frei = (nm) => (vorher.zeilen || []).some((z) => norm(z.name) === norm(nm) && z.erfassen_da && !z.erfassen_gesperrt);
+    const name = (ZUSTAND.zuValidieren && offenBeiUns(ZUSTAND.zuValidieren) && frei(ZUSTAND.zuValidieren))
+      ? ZUSTAND.zuValidieren : naechsterName(vorher);
+    if (!name) {
+      return { statut: "BLOCKED", lu: { woche: w, kasten: { titel: k.titel, namen: k.namen }, file: (vorher.rueck || []).map((r) => r.name), zeilen: (vorher.zeilen || []).map((z) => z.name), be_offen: ZUSTAND.beOffen ? [...ZUSTAND.beOffen] : null },
+        grund: `aucun homme du Kasten du lot (${JSON.stringify(k.namen)}) dont une Schicht du lot attende encore sur le board : la reponse a valider ne peut pas etre saisie sans toucher un homme de la campagne (regle du 13.09)` };
     }
-    if (!meine.length) {
-      return { statut: "BLOCKED", lu: { woche: w, kasten: { titel: k.titel, namen: k.namen }, file: (vorher.rueck || []).map((r) => r.name), vorbedingung },
-        grund: `la file porte ${(vorher.rueck || []).length} reponse(s) en attente, mais aucune pour un homme du Kasten du lot (${JSON.stringify(k.namen)}) : valider celle d un homme de la campagne ecrirait sur ses Schichten a lui (regle du 13.09).` };
-    }
-    const bevorzugt = ZUSTAND.zuValidieren && meine.find((r) => r.name === ZUSTAND.zuValidieren);
-    const eintrag = bevorzugt || meine[0];
-    const name = eintrag.name;
     // Combien de Schichten cet homme attend-il encore ? Une seule (la notre)
     // : il doit QUITTER le board. Plusieurs : les autres ne sont pas a nous,
-    // et la preuve de l application devient « la Schicht du lot n est plus
-    // dans sa liste ».
+    // et la preuve de l application devient « son compte d attentes baisse ».
     const zeileVorher = (vorher.zeilen || []).find((z) => z.name === name) || null;
     const nurUnsere = zeileVorher ? zeileVorher.wartend <= 1 : null;
 
-    const klick = await rueckKnopf(page, name, "bst-ok");
-    if (!klick.ok) return { statut: "BLOCKED", lu: { woche: w, name, file: vorher.rueck }, grund: klick.grund };
-
-    const box = await frageAbwarten(page, 12);
-    if (!box) {
-      return { statut: "FAIL", lu: { woche: w, name, geklickt: klick },
-        grund: "le clic sur « ✓ Validieren & übernehmen » n ouvre aucune boite frage() : la decision du 04.09 veut la question, meme sans mot d irreversibilite" };
+    // LA PLACE QUI ATTEND, lue sur le plan par sa classe (`hubPlaetze`) : une
+    // Schicht de NOTRE Kasten, pas le samedi de la Freigabe-Probe (son orange
+    // est le « pendeln » du conge accorde, que rien ici ne doit reconfirmer).
+    const plaetze = await hubPlaetze(page, o, g, name);
+    const platz = plaetze.ok
+      ? (plaetze.plaetze.filter((p) => p.titel === k.titel && !p.samstag && p.farbe !== "gruen")
+        .sort((a, b) => (a.d === k.d ? -1 : 0) - (b.d === k.d ? -1 : 0))[0] || null)
+      : null;
+    if (!platz) {
+      return { statut: "BLOCKED", lu: { woche: w, kasten: { titel: k.titel }, name, plaetze },
+        grund: plaetze.ok
+          ? `« ${name} » ne porte, sur « ${k.titel} », aucune place encore rouge ou orange hors du samedi (places lues : ${JSON.stringify(plaetze.plaetze.map((p) => `${p.tag} ${p.farbe}`))}) : il n y a rien a appliquer`
+          : `les places de « ${name} » ne se lisent pas sur le plan : ${plaetze.grund}` };
     }
-    // Motif obligatoire possible depuis le 23.09 : rempli avec la marque du
-    // lot, il rend cette validation reconnaissable dans « Zuletzt entschieden ».
-    const antwort = await frageAbschliessen(page, o, box, grundMarke("unbest-valider", g));
+    nav = await zuBestaetigungen(page, o);
+    if (!nav.ok) return { statut: "BLOCKED", lu: { woche: w, name, platz, navigation: nav }, grund: nav.grund };
+    await toastsHorchen(page);
+
+    const motiv = `${grundMarke("unbest-valider", g)} · ${Date.now().toString(36)}`;
+    const unsere = (b) => ((b && b.rueck) || []).filter((r) => norm(r.name) === norm(name) && String(r.grund || "").includes(motiv));
+    const vorbedingung = { name, platz: { tag: platz.tag, d: platz.d, farbe: platz.farbe }, motiv };
+    const uhr = await uhrNachDemDossier(page);
+    vorbedingung.uhr = { ok: uhr.ok, ziel: uhr.ziel || null, schon: !!uhr.schon };
+    if (!uhr.ok) return { statut: "BLOCKED", lu: { woche: w, vorbedingung }, grund: uhr.grund };
+    let geste = null;
+    try {
+      geste = await (async () => {
+        const auf = await erfassenOeffnen(page, name);
+        vorbedingung.panel = auf;
+        if (!auf.ok) return { statut: "BLOCKED", grund: `la reponse a valider n a pas pu etre saisie : ${auf.grund}` };
+        const panel = await bis(async () => erfassenPanel(page, name), { sekunden: 30, pas: 400 });
+        if (!panel.ok) return { statut: "BLOCKED", grund: `le panneau « Rückmeldung erfassen » de « ${name} » ne s ouvre pas en ${panel.s} s` };
+        vorbedingung.quelle = await panelFeldSetzen(page, name, "quelle", "telefon");
+        vorbedingung.grund = await panelFeldSetzen(page, name, "grund", motiv);
+        await o.attendre(600);
+        const erf = await schichtBestaetigenTag(page, name, platz.tag, k.titel);
+        vorbedingung.erfasst = erf;
+        if (!erf.ok) return { statut: "BLOCKED", grund: `la reponse a valider n a pas pu etre saisie : ${erf.grund}` };
+        const da = await boardAbwarten(page, (b) => unsere(b).length > 0, { sekunden: HUB_SEK });
+        if (!da.ok) {
+          return { statut: "BLOCKED", board: da.board ? { rueck: da.board.rueck } : null,
+            grund: `la reponse saisie pour « ${name} » (motif « ${motiv} ») n arrive pas dans la file de validation en ${da.gewartet_s} s : rien a valider` };
+        }
+        vorbedingung.eintrag = unsere(da.board)[0];
+        const klick = await rueckKnopfMotiv(page, name, motiv, "bst-ok");
+        if (!klick.ok) return { statut: "BLOCKED", grund: klick.grund };
+        const box = await frageAbwarten(page, 12);
+        if (!box) {
+          return { statut: "FAIL", geklickt: klick,
+            grund: "le clic sur « ✓ Validieren & übernehmen » n ouvre aucune boite frage() : la decision du 04.09 veut la question, meme sans mot d irreversibilite" };
+        }
+        // Motif obligatoire possible depuis le 23.09 : rempli avec la marque du
+        // lot, il rend cette validation reconnaissable dans « Zuletzt entschieden ».
+        const antwort = await frageAbschliessen(page, o, box, grundMarke("unbest-valider", g));
+        await o.attendre(SCHREIBEN_MS);
+        const toasts = await toastsAbwarten(page, 25);
+        const nach = await boardAbwarten(page, (b) => !unsere(b).length, { sekunden: HUB_SEK });
+        return { box, antwort, toasts, nach };
+      })();
+    } finally {
+      vorbedingung.uhr_zurueck = await uhrZurueck(page, uhr);
+    }
+    const uhrGrund = vorbedingung.uhr_zurueck.ok ? ""
+      : `l horloge de la page n a pas pu etre rendue apres le geste (${vorbedingung.uhr_zurueck.grund}) : les ancres suivantes de ce lot joueraient a la mauvaise heure`;
+    if (geste.statut) {
+      return { statut: geste.statut, lu: { woche: w, kasten: { titel: k.titel }, vorbedingung, board: geste.board || null, geklickt: geste.geklickt || null },
+        grund: uhrGrund ? `${geste.grund} ; ${uhrGrund}` : geste.grund };
+    }
+    const { box, antwort, toasts, nach } = geste;
     const bestaetigt = antwort.bestaetigt;
     const zu = antwort.geschlossen;
-    await o.attendre(SCHREIBEN_MS);
-    const toasts = await toastsAbwarten(page, 25);
-
-    const nach = await boardAbwarten(page, (b) => !(b.rueck || []).some((r) => r.name === name), { sekunden: 35 });
     const nachher = nach.board;
     const historie = nachher ? (nachher.historie || []).filter((h) => h.text.includes(name)) : [];
     const nochImBoard = nachher ? (nachher.zeilen || []).some((z) => z.name === name) : null;
-    // 24.09.2026 — LE PANNEAU N EST PAS LA LISTE DES ATTENTES. L ancre ouvrait
-    // « Rückmeldung erfassen » et concluait « la Schicht du lot est encore en
-    // attente » des que son libelle y figurait. Or le panneau rend
+    // 24.09.2026 — LE PANNEAU N EST PAS LA LISTE DES ATTENTES. Il rend
     // `alleVon(name)` = `weekEinsaetze(week).filter(e => (e.wirk.zaehlt ||
     // e.unbestaetigt) && …)` (UnbestaetigtBoard.jsx:144-145, 480-492) : TOUTES
-    // les Schichten qui comptent, CONFIRMEES COMPRISES. Tour 4 le montre :
-    // M01 portait « 2 offen » et son panneau trois Schichten. Une Schicht
-    // validee y reste : l ancre rendait FAIL sur une validation reussie.
-    // On mesure donc en CHIFFRES, comme le reste du board : le nombre
-    // d attentes de la ligne (`wartend`, puces rot/orange) doit BAISSER ; et
-    // sur le plan, le nom de l homme sur NOTRE carte doit passer au vert
-    // (`bst-nm-gruen`, App.jsx:3875) — c est l application au plan elle-meme.
+    // les Schichten qui comptent, CONFIRMEES COMPRISES. On mesure donc en
+    // CHIFFRES, comme le reste du board : le nombre d attentes de la ligne
+    // (`wartend`, puces rot/orange) doit BAISSER ; et sur le plan, le nom de
+    // l homme sur la place visee doit passer au vert (`bst-nm-gruen`,
+    // App.jsx:3875) — c est l application au plan elle-meme.
     const zeileNach = nochImBoard ? (nachher.zeilen || []).find((z) => z.name === name) || null : null;
     const gesunken = nochImBoard && zeileVorher && zeileNach ? zeileNach.wartend < zeileVorher.wartend : null;
     let planFarbe = null;
     if (bestaetigt) {
       const w2 = await arbeitsWoche(page, o, g);
       if (w2.ok) {
-        const fin = Date.now() + 25000;
+        const fin = Date.now() + HUB_SEK * 1000;
         for (;;) {
-          planFarbe = await farbeAufKarte(page, k.d, k.titel, name);
+          planFarbe = await farbeAufKarte(page, platz.d, k.titel, name);
           if ((planFarbe && planFarbe.farbe === "gruen") || Date.now() > fin) break;
           await o.attendre(800);
         }
@@ -3706,7 +4014,6 @@ export const GESTE = {
       kasten: { titel: k.titel },
       name,
       vorbedingung,
-      eintrag_vorher: eintrag,
       wartend_vorher: zeileVorher ? zeileVorher.wartend : null,
       wartend_nachher: zeileNach ? zeileNach.wartend : (nochImBoard === false ? 0 : null),
       plan_farbe: planFarbe,
@@ -3721,14 +4028,14 @@ export const GESTE = {
       historie,
       noch_unbestaetigt: nochImBoard,
       gewartet_s: nach.gewartet_s,
-      andere_seite: "le statut de confirmation de l homme passe vert dans le plan, comme s il avait repondu lui-meme ; la preuve prise ici est sa SORTIE du board des non confirmes",
+      andere_seite: "le statut de confirmation de l homme passe vert dans le plan, comme s il avait repondu lui-meme ; la preuve prise ici est sa couleur sur la place visee et sa SORTIE (ou le compte qui baisse) au board des non confirmes",
       letzte_entscheidung_gilt: "un Mitarbeiter peut toujours repondre lui-meme apres coup et ecraser cette validation (UnbestaetigtBoard.jsx:502)",
-      toast_nicht_beweiskraeftig: "« N Schichten übernommen » passe par tt() (UnbestaetigtBoard.jsx:249) : le toast est releve ici, il ne pese pas dans le verdict. La preuve de l application au plan est la SORTIE de l homme du board des non confirmes, celle de l entree hors de la file, et sa classe « validiert » a l historique.",
+      toast_nicht_beweiskraeftig: "« N Schichten übernommen » passe par tt() (UnbestaetigtBoard.jsx:249) : le toast est releve ici, il ne pese pas dans le verdict. La preuve de l application au plan est la couleur de la place, la SORTIE de l homme du board des non confirmes (ou son compte qui baisse), celle de l entree hors de la file par son motif, et sa classe « validiert » a l historique.",
     };
 
     const fehler = [];
     fehler.push(...antwort.fehler);
-    if (!nach.ok) fehler.push(`l entree de « ${name} » est encore dans la file de validation apres ${nach.gewartet_s} s`);
+    if (!nach.ok) fehler.push(`l entree de « ${name} » portant le motif « ${motiv} » est encore dans la file de validation apres ${nach.gewartet_s} s`);
     if (!historie.some((h) => /validiert/.test(h.klasse))) {
       fehler.push(`« Zuletzt entschieden » ne porte pas « ${name} » avec la classe « validiert » (lu : ${JSON.stringify((nachher && nachher.historie || []).map((h) => h.klasse))})`);
     }
@@ -3742,13 +4049,14 @@ export const GESTE = {
         fehler.push(`« ${name} » attendait ${zeileVorher.wartend} Schicht(en) ; apres la validation sa ligne en compte ${zeileNach ? zeileNach.wartend : "?"} (puces rot/orange) : le compte n a pas baisse, la reponse validee n a pas ete appliquee a la Schicht qu elle visait`);
       }
     }
-    // Le plan, quand il se lit : le nom sur NOTRE carte doit etre vert. Une
+    // Le plan, quand il se lit : le nom sur la place visee doit etre vert. Une
     // carte ou une ligne introuvable se dit dans `lu` ; une couleur lue qui
-    // reste rouge ou orange 25 s est une contradiction.
+    // reste rouge ou orange 240 s est une contradiction.
     if (planFarbe && planFarbe.zeile && planFarbe.farbe !== "gruen") {
-      fehler.push(`sur le plan, « ${name} » reste « ${planFarbe.farbe || "sans couleur"} » sur la carte « ${k.titel} » 25 s apres la validation : la Schicht du lot n est pas confirmee dans le plan`);
+      fehler.push(`sur le plan, « ${name} » reste « ${planFarbe.farbe || "sans couleur"} » sur la carte « ${k.titel} » (${platz.tag}) ${HUB_SEK} s apres la validation : la Schicht du lot n est pas confirmee dans le plan`);
     }
-    if (fehler.length) return { statut: "FAIL", lu, grund: fehler.join(" ; ") };
+    if (fehler.length) return { statut: "FAIL", lu, grund: uhrGrund ? `${fehler.join(" ; ")} ; ${uhrGrund}` : fehler.join(" ; ") };
+    if (uhrGrund) return { statut: "BLOCKED", lu, grund: `${uhrGrund} ; le geste lui-meme a abouti (PASS non rendu)` };
     return { statut: "PASS", lu };
   },
 

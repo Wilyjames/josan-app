@@ -209,7 +209,7 @@ const MARKE = `BE-LNB ${LAUF}`;
 /** Le temps qu on laisse a une porte pour repondre sous le balayage (point
  *  11) : une commande met une a trois minutes a rendre la main. On sort bien
  *  avant si le fait parait ou si un toast d erreur parle. */
-const SCHREIB_WARTE_S = 180;
+const SCHREIB_WARTE_S = 240; // 24.09 : 240 s par element, la regle du lot BE (etait 180)
 /** Le Kasten que le lot einsatzleiter-2 pose le jeudi de la semaine ouverte,
  *  sans LN : « BE-EL2 Probekasten <jour du geste> ». C est la box a viser
  *  d abord, et la seule ou un refus se joue (point 8). */
@@ -2570,11 +2570,31 @@ export const GESTE = {
     // passe pas a Akzeptiert »). Meme idiome que `schluessel` plus bas dans ce
     // fichier (l.2769 : `${x.titel}|${x.tag}`) : on revise a la fenetre exacte
     // avant de retomber, a defaut, sur le premier titre.
+    //
+    // 24.09.2026 (tour 5, 02:14) — CE QUE LA CARTE DIT D ABORD N EST PAS LE
+    // FAIT. `boxManuellZuordnen` (ln/hooks.js:375-386) coche les haken du plan
+    // AVANT d attendre la porte : la carte passe « ✓ Akzeptiert » tout de suite
+    // (management.js:381-382, `alleGecoched`), puis seulement, au retour de
+    // `setRec` ET de la trace (`logEreignis`, la reecriture du journal), le
+    // `sync(r.ln)` pose le box rec `{ typ: "manuell", bestaetigt: true }` que
+    // rend la pastille bleue « manuell » (LnManagementView.jsx:729). Le geste
+    // prenait la premiere image : « akzeptiert », sans la marque. On attend
+    // donc le FAIT DE LA PORTE : une carte de cette box (meme titre, meme
+    // fenetre — la box se rend DEUX fois, dans la file et dans le repli des
+    // boxes servies) portant la marque bleue, ses jours tous verts, et le
+    // nombre de ces cartes marquees plus grand qu avant le clic. 240 s par
+    // element (regle du lot BE), un refus de la porte arrete l attente.
+    const gleicheBox = (x) => x && x.titel === k.titel && x.tag === k.tag;
+    const manuellVorher = etat.karten.filter((x) => gleicheBox(x) && x.manuellMarke).length;
     const fertig = await bisWahrOderFehler(page, async () => {
       const e = await kartenLesen(page);
-      return e.karten.find((x) => x.titel === k.titel && x.tag === k.tag)
+      const gleiche = e.karten.filter(gleicheBox);
+      const markiert = gleiche.filter((x) => x.manuellMarke);
+      const wert = markiert.find((x) => x.status === "akzeptiert" && vorschlagRang(x) < 0) || gleiche[0]
         || e.karten.find((x) => x.titel === k.titel) || null;
-    }, (x) => x && x.status === "akzeptiert" && vorschlagRang(x) < 0, SCHREIB_WARTE_S, 900);
+      return wert ? { ...wert, markiert: markiert.length } : null;
+    }, (x) => x && x.status === "akzeptiert" && vorschlagRang(x) < 0 && x.manuellMarke
+      && x.markiert > manuellVorher && x.tage.length > 0 && x.tage.every((t) => t.gruen), 240, 900);
     const toasts = { kurz: fertig.toasts, fehler: fertig.fehler ? [{ text: fertig.fehler }] : [] };
     const schreib = await schreibungenAbwarten(page, 120);
 
@@ -2584,23 +2604,30 @@ export const GESTE = {
       karte: k.titel,
       gewaehlt: { von: von.gewaehlt, bis: bis.gewaehlt, angeboten: (von.optionen || []).map((x) => x.text) },
       tageVorher,
-      nachher: fertig.wert ? { status: fertig.wert.status, statusText: fertig.wert.statusText, manuellMarke: fertig.wert.manuellMarke, tage: fertig.wert.tage, aktionen: fertig.wert.aktionen.map((a) => a.text) } : null,
+      nachher: fertig.wert ? { status: fertig.wert.status, statusText: fertig.wert.statusText, manuellMarke: fertig.wert.manuellMarke, tage: fertig.wert.tage, aktionen: fertig.wert.aktionen.map((a) => a.text),
+        karten_markiert: fertig.wert.markiert, karten_markiert_vorher: manuellVorher } : null,
       toasts: toasts.kurz, schreibungen: schreib,
     };
     if (!fertig.ok) {
       const fehler = toasts.fehler[0] ? toasts.fehler[0].text : "";
       if (istMonatssperre(fehler)) return { statut: "BLOCKED", lu, grund: `la porte oppose la Monatssperre : « ${fehler} »` };
       return { statut: "FAIL", lu, grund: fehler ? `la porte a refuse : « ${fehler} »`
-        : `la periode a ete posee mais la box ne passe pas a « Akzeptiert » sans panneau de Vorschlag en ${SCHREIB_WARTE_S} s` };
+        : `la periode a ete posee mais aucune carte de la box « ${k.titel} » (${k.tag}) ne relit, en 240 s, « Akzeptiert » sans panneau de Vorschlag AVEC la marque bleue « manuell » et tous ses jours verts (cartes marquees : ${fertig.wert ? fertig.wert.markiert : "?"}, ${manuellVorher} avant le clic)` };
     }
 
     // LA PREUVE SE JUGE, ELLE NE SE RANGE PAS DANS `lu`.
     // 1. Les pastilles par jour ont-elles BASCULE ? Une pastille relue
     //    identique a celle d avant ne prouve rien : l ecran n aurait rien
-    //    pose. On compare jour par jour, sur le TEXTE de la pastille.
+    //    pose. On compare jour par jour, PAR LE RANG de la pastille dans sa
+    //    rangee (`tageOpts`, LnManagementView.jsx:747-751 : les jours de la box,
+    //    dans l ordre) — jamais par son TEXTE : « DO LN? » devient « DO ✓ »,
+    //    le texte change AVEC l etat, et une cle de texte ne retrouvait aucun
+    //    jour (tour 5 : « DO LN?, FR LN? » → « DO ✓, FR ✓ » lu « aucune
+    //    pastille n a change »).
     const tage = lu.nachher.tage || [];
-    const vorherNach = new Map((tageVorher || []).map((t) => [t.text, !!t.gruen]));
-    const gewechselt = tage.filter((t) => vorherNach.has(t.text) && vorherNach.get(t.text) !== !!t.gruen);
+    const vorherTage = tageVorher || [];
+    const gewechselt = vorherTage.length === tage.length
+      ? tage.filter((t, j) => !!vorherTage[j].gruen !== !!t.gruen) : [];
     const ambre = tage.filter((t) => !t.gruen);
     lu.pastillen = {
       vorher: (tageVorher || []).map((t) => `${t.text}${t.gruen ? " ✓" : ""}`),
@@ -2611,6 +2638,10 @@ export const GESTE = {
     if (ambre.length) {
       return { statut: "FAIL", lu,
         grund: `la periode posee couvre TOUS les jours de la box (von « ${von.gewaehlt.text} » → bis « ${bis.gewaehlt.text} ») et ${ambre.length} jour(s) ne portent pourtant pas le haken LN : ${ambre.map((t) => t.text).join(", ")}` };
+    }
+    if (vorherTage.length !== tage.length) {
+      return { statut: "FAIL", lu,
+        grund: `la box portait ${vorherTage.length} pastille(s) de jour avant le geste et en porte ${tage.length} apres (${lu.pastillen.vorher.join(", ")} → ${lu.pastillen.nachher.join(", ")}) : la fenetre posee couvrait tous ses jours, aucun ne devait ni naitre ni disparaitre` };
     }
     if (tage.length && !gewechselt.length) {
       return { statut: "FAIL", lu,
@@ -2851,16 +2882,46 @@ export const GESTE = {
       if (!anwenden.ok) return { ok: false, angekuendigt, vorher: vorherStatus, grund: `le bouton de validation reste inatteignable : ${anwenden.grund}` };
 
       // LE FAIT SE LIT SUR TOUT L ECRAN. La box de depart est toujours dans la
-      // portee (la fenetre est la sienne) : ses jours doivent tous porter le
-      // haken et son panneau de Vorschlag disparaitre. Mais c est la moitie de
-      // la preuve seulement — l autre moitie est que les chantiers annonces
-      // aient bouge, et que les AUTRES n aient pas bouge du tout.
+      // portee : les jours que le panneau lui ANNONCE doivent porter le haken.
+      // Mais c est la moitie de la preuve seulement — l autre moitie est que
+      // les chantiers annonces aient bouge, et que les AUTRES n aient pas bouge
+      // du tout.
+      //
+      // 24.09.2026 (tour 5, 02:14) — COMBIEN DE JOURS, C EST LE PANNEAU QUI LE
+      // DIT, PAS LA BOX. Le geste exigeait « tous les jours de la box de depart
+      // verts, et son Vorschlag disparu ». Or la porte ne coche que les jours
+      // COUVERTS : par A-Nummer, ceux qui PORTENT l A-Nummer (`boxenNachAnr`,
+      // ln/management.js ; hooks.js `zeitraumAufAlleAnwenden` : haken jour par
+      // jour, box rec confirme seulement pour une box `vollGedeckt`). Le moyeu
+      // ne pose « BE-EL2-A1 » que sur le JEUDI du Probekasten : le panneau
+      // l annoncait lui-meme, « 🛠 BE-EL2 Probekasten 2026-10-07 · 1 Tage ⚠ »,
+      // la porte a coche le jeudi (« DO ✓ »), laisse le vendredi (« FR LN? »),
+      // toaste « LN per A-Nummer BE-EL2-A1 → 1 Baustellen ✓ » et trace « 🗓 LN
+      // per A-Nummer zugeordnet » (BEWEIS-BE-lnb.jsonl, lnb-zeitraum-multi,
+      // 24.09 02:14) — et le geste a rendu FAIL « ne porte pas le haken LN sur
+      // tous ses jours en 180 s ». L application avait fait exactement ce que
+      // son panneau promettait. On attend donc, sur la box de depart, AU MOINS
+      // autant de jours verts de plus que le panneau lui en annonce ; et son
+      // Vorschlag ne doit disparaitre que quand TOUS ses jours sont couverts.
+      const tageAngesagt = (() => {
+        const chip = (angekuendigt.chantiers || []).find((t) => gleicherName(t.replace(/^🛠\s*/, "").split("·")[0].trim(), k.titel));
+        const m = chip ? /·\s*(\d+)\s/.exec(`${chip} `) : null;
+        return m ? Number(m[1]) : null;
+      })();
+      const gruenVorher = (k.tage || []).filter((t) => t.gruen).length;
+      const startGehalten = (s) => {
+        if (!s || !s.tage.length) return false;
+        const gruen = s.tage.filter((t) => t.gruen).length;
+        const soll = tageAngesagt == null ? s.tage.length : Math.min(s.tage.length, gruenVorher + tageAngesagt);
+        if (gruen < soll) return false;
+        return gruen < s.tage.length || vorschlagRang(s) < 0;
+      };
       const nach = await bisWahrOderFehler(page, async () => {
         const e = await kartenLesen(page);
-        const start = e.karten.find((x) => x.titel === k.titel) || null;
+        const start = e.karten.find((x) => x.titel === k.titel && x.tag === k.tag) || e.karten.find((x) => x.titel === k.titel) || null;
         const betroffen = e.karten.filter((x) => angekuendigtVon(x.titel));
         return { e, start, betroffen };
-      }, (x) => x.start && x.start.tage.length > 0 && x.start.tage.every((t) => t.gruen) && vorschlagRang(x.start) < 0, SCHREIB_WARTE_S, 900);
+      }, (x) => startGehalten(x.start), 240, 900);
       const toasts = { kurz: nach.toasts, fehler: nach.fehler ? [{ text: nach.fehler }] : [] };
       const schreib = await schreibungenAbwarten(page, 120);
       const v = await verlaufPruefen(page, o, { ic: "🗓", stand });
@@ -2869,7 +2930,8 @@ export const GESTE = {
         ok: false, art, ausgangsBox: k.titel,
         gewaehlt,
         angekuendigt: { titel: angekuendigt.titel, knopf: angekuendigt.knopf.text, fenster: angekuendigt.fenster,
-          chantiers: angekuendigt.chantiers, angesagteAnzahl: angesagt },
+          chantiers: angekuendigt.chantiers, angesagteAnzahl: angesagt,
+          tage_der_startbox: tageAngesagt, gruen_vorher: gruenVorher },
         vorher: vorherStatus,
         nachher: nach.wert ? (nach.wert.betroffen || []).map((x) => ({ titel: x.titel, status: x.status, tage: x.tage })) : null,
         verlauf: v, toasts: toasts.kurz, schreibungen: schreib,
@@ -2879,7 +2941,7 @@ export const GESTE = {
         const fehler = toasts.fehler[0] ? toasts.fehler[0].text : "";
         if (istMonatssperre(fehler)) return { ...res, monatssperre: true, grund: `la porte oppose la Monatssperre : « ${fehler} »` };
         return { ...res, grund: fehler ? `la porte a refuse : « ${fehler} »`
-          : `la box de depart « ${k.titel} », annoncee dans la portee avec ${namen.length - 1} autre(s) chantier(s), ne porte pas le haken LN sur tous ses jours en ${SCHREIB_WARTE_S} s` };
+          : `la box de depart « ${k.titel} », annoncee dans la portee avec ${namen.length - 1} autre(s) chantier(s) et ${tageAngesagt == null ? "tous ses jours" : `${tageAngesagt} jour(s)`}, ne porte pas ce haken LN en 240 s (${gruenVorher} jour(s) vert(s) avant le geste)` };
       }
 
       // LA RELECTURE DES DEUX MOITIES.

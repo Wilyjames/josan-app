@@ -1846,17 +1846,43 @@ export const GESTE = {
     // rendait alors le BLOCKED trompeur « la box est confirmee mais n offre
     // pas ↩ Zeitraum-Zuordnung aufheben ». On relit, et on prend celle qui
     // offre vraiment le bouton.
-    await zugeordneteZeigen(page);
-    const wo = await karteIndex(page, wahl.karte.titel, (k) => hatKnopf(k, "Zeitraum-Zuordnung aufheben"));
-    lu.karte_gesucht = { mehrere: wo.mehrere, anzahl: wo.anzahl };
+    //
+    // 24.09.2026 (tour 5, 02:14) — LE BOUTON ATTEND LA PORTE, PAS LA CARTE.
+    // « ✓ Vorschlag akzeptieren » (ln/hooks.js:361-372) coche d abord les
+    // haken du plan : la carte passe « ✓ Akzeptiert » TOUT DE SUITE
+    // (management.js:381-382, `alleGecoched`) — c est ce que `vorschlagAkzeptieren`
+    // attend. Le box rec `{ bestaetigt: true }` n arrive dans l etat de l ecran
+    // qu au `sync(r.ln)`, APRES `setRec` et la trace `logEreignis` (une a trois
+    // minutes sous le balayage), et c est lui seul qui rend « ↩ Zeitraum-
+    // Zuordnung aufheben » (`box.bestaetigt && darfEntscheidungZurueck`,
+    // LnManagementView.jsx:924). Le tour 5 lisait les cartes UNE fois, dans la
+    // seconde : les deux rendus de la box (file et repli des boxes servies)
+    // n offraient que « ↔ ». On attend donc le bouton, par element, 240 s, et
+    // un refus de la porte (toast `err`) arrete l attente.
+    const debut = Date.now();
+    const gesehen = [];
+    let wo = null;
+    for (;;) {
+      await zugeordneteZeigen(page);
+      wo = await karteIndex(page, wahl.karte.titel, (k) => hatKnopf(k, "Zeitraum-Zuordnung aufheben"));
+      if (wo.ok) break;
+      let neu = [];
+      try { neu = await toastsHolen(page); } catch { neu = []; }
+      gesehen.push(...neu.map((t) => `${t.typ}:${t.text}`));
+      if (neu.some((t) => t.typ === "err") || Date.now() - debut > 240000) break;
+      await warten(1000);
+    }
+    lu.karte_gesucht = { mehrere: wo.mehrere, anzahl: wo.anzahl, gewartet_s: Math.round((Date.now() - debut) / 1000), toasts: gesehen };
     if (!wo.ok) {
       const alle = kartenVon(await kartenLesen(page), wahl.karte.titel);
       lu.karten_gleichen_namens = alle.map((k) => ({ i: k.i, chips: k.chips,
         knoepfe: (k.knoepfe || []).map((b) => b.text) }));
+      const schonGekocht = bereit.schon
+        ? " La box etait deja « Akzeptiert » a l arrivee (`boxBestaetigen` : schon) : si ce statut ne vient que des haken du plan, aucun box rec ne le porte, et la porte comme l ecran refusent le retrait." : "";
       return { statut: "BLOCKED", lu,
         grund: `aucune des ${alle.length} carte(s) « ${wahl.karte.titel} » n offre « ↩ Zeitraum-Zuordnung aufheben » `
-          + "apres la confirmation : ce bouton exige `box.bestaetigt` ET un role habilite (lnEntscheider = master, "
-          + `chefin, lnb — LnManagementView l.870). ${wo.grund}` };
+          + `${lu.karte_gesucht.gewartet_s} s apres la confirmation : ce bouton exige \`box.bestaetigt\` ET un role habilite (lnEntscheider = master, `
+          + `chefin, lnb — LnManagementView l.924).${schonGekocht} ${wo.grund}${gesehen.length ? ` · toasts : ${gesehen.join(" · ").slice(0, 240)}` : ""}` };
     }
     lu.karte_index = wo.i;
     lu.karte_vorher = wo.karte;

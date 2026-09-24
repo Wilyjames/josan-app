@@ -180,6 +180,19 @@ const toastsLesen = (page) => page.evaluate(() => [...document.querySelectorAll(
  *  l attente, et on garde le PREMIER instantane non vide. */
 function toastKorb() { return { erste: null, alle: [] }; }
 
+/** 24.09.2026 (tour 5) — 240 s PAR ELEMENT, la regle du lot BE. Les etats
+ *  d une ligne d « Alle Aufgaben » se relisaient en 20 s : au tour 5, apres
+ *  « ▶ In Bearbeitung », la ligne est restee « OFFEN » (wchip amber) et AUCUN
+ *  toast n est tombe en 20 s — ni « ✓ Aufgabe aktualisiert » (TeamleiterBereich
+ *  .jsx:551-560, qui ne part qu APRES `await ko.todoStatus`), ni refus. La
+ *  porte n avait pas encore rendu la main : sa file (sSeriell, par cle) passe
+ *  derriere les ecritures de la tache neuve (la tache, sa trace au Verlauf,
+ *  sa cloche). Le 17.09 le meme cycle avait tenu ses quatre pas en 20 s, et
+ *  le meme jour « ✓ Erledigt » avait rendu son toast de succes sans que la
+ *  ligne se relise dans les 20 s. On attend donc le FAIT jusqu a 240 s, et un
+ *  refus de la porte (toast `err`) arrete l attente et se cite. */
+const ELEMENT_S = 240;
+
 async function toastsAufsammeln(page, korb) {
   if (!korb) return;
   let t = null;
@@ -652,16 +665,23 @@ function zustandStimmt(l, zustand) {
 /** Attend que la ligne relise CET etat. La doctrine B laisse une ecriture
  *  mettre quelques secondes a se relire : on relit en boucle avant de
  *  conclure, jamais une fois apres un delai devine. */
-async function zustandAbwarten(page, titel, zustand, sekunden = 20, korb = null) {
+async function zustandAbwarten(page, titel, zustand, sekunden = ELEMENT_S, korb = null) {
   const fin = Date.now() + sekunden * 1000;
+  const debut = Date.now();
+  // Les toasts deja au panier avant CETTE attente ne l arretent pas : un refus
+  // d un pas precedent a deja ete juge par son pas.
+  const schon = korb ? korb.alle.length : 0;
   let l = null;
   for (;;) {
     l = await zeileLesen(page, titel);
     // Le motif du refus vit dans un toast qui s efface en quelques secondes :
     // on le releve ICI, pas a la fin d une attente de vingt-cinq secondes.
     await toastsAufsammeln(page, korb);
-    if (zustandStimmt(l, zustand)) return { ok: true, zeile: l, toasts: korb ? korb.erste : null };
-    if (Date.now() > fin) return { ok: false, zeile: l, toasts: korb ? korb.erste : null };
+    const s = Math.round((Date.now() - debut) / 100) / 10;
+    if (zustandStimmt(l, zustand)) return { ok: true, zeile: l, toasts: korb ? korb.erste : null, sekunden: s };
+    const refus = korb ? korb.alle.slice(schon).find((t) => t.typ === "err") : null;
+    if (refus) return { ok: false, zeile: l, toasts: korb.erste, refus, sekunden: s };
+    if (Date.now() > fin) return { ok: false, zeile: l, toasts: korb ? korb.erste : null, sekunden: s };
     await warten(500);
   }
 }
@@ -804,7 +824,7 @@ async function aufgabeAnlegen(page, o, { marke, tag, beschreibung, prioritaet = 
   // en dure vingt-cinq. Lus apres coup, ils sont TOUJOURS vides — et la
   // reprise sur collision promise au §6 ne partait donc jamais.
   const korb = toastKorb();
-  let zu = await zustandAbwarten(page, titel, "offen", 25, korb);
+  let zu = await zustandAbwarten(page, titel, "offen", ELEMENT_S, korb);
   if (!zu.ok) {
     // §6 du contrat : une collision d ecriture n est pas un defaut. On relit
     // l etat reel apres un rechargement, et on rejoue UNE fois.
@@ -813,13 +833,13 @@ async function aufgabeAnlegen(page, o, { marke, tag, beschreibung, prioritaet = 
       await schreibungenAbwarten(page, 60);
       await page.reload({ waitUntil: "networkidle2" });
       await warten(2500);
-      zu = await zustandAbwarten(page, titel, "offen", 20, korb);
+      zu = await zustandAbwarten(page, titel, "offen", ELEMENT_S, korb);
     }
   }
   const toasts = korb.alle;
   if (!zu.ok) {
     return { ok: false, titel, nav, auf, felder, speichern, toasts, toasts_sofort: korb.erste, zeile: zu.zeile,
-      grund: `« Zuweisen » a ete clique et aucune ligne « ${titel} » a l etat offen n a ete relue en 25 s sur « Alle Aufgaben »`
+      grund: `« Zuweisen » a ete clique et aucune ligne « ${titel} » a l etat offen n a ete relue en ${ELEMENT_S} s sur « Alle Aufgaben »`
         + (zu.zeile && zu.zeile.mehrdeutig ? ` — ${zu.zeile.treffer} lignes portent ce titre` : "")
         + (toasts.length ? ` — toasts releves pendant l attente : ${JSON.stringify(toasts).slice(0, 240)}` : " — aucun toast pendant l attente") };
   }
@@ -837,7 +857,7 @@ async function bisZustand(page, titel, ziel) {
   for (const [ic, zustand] of (pfad[ziel] || [])) {
     const k = await zeileKlick(page, titel, ic);
     if (!k.ok) return { ok: false, schritte, grund: k.grund, letzter_klick: k, toasts: korb.alle };
-    const z = await zustandAbwarten(page, titel, zustand, 20, korb);
+    const z = await zustandAbwarten(page, titel, zustand, ELEMENT_S, korb);
     schritte.push({ geklickt: k.geklickt, kandidaten: k.kandidaten, erwartet: zustand,
       gelesen: z.zeile && { status_text: z.zeile.status_text, status_klasse: z.zeile.status_klasse, marken: z.zeile.marken } });
     if (!z.ok) {
@@ -1514,14 +1534,14 @@ export const GESTE = {
         return { statut: "BLOCKED", lu: { titel: a.titel, schritte, letzter_klick: k },
           grund: `« ${s.was} » n est pas offert sur la ligne : ${k.grund}` };
       }
-      const z = await zustandAbwarten(page, a.titel, s.erwartet, 20, zyklusKorb);
+      const z = await zustandAbwarten(page, a.titel, s.erwartet, ELEMENT_S, zyklusKorb);
       schritte.push({ was: s.was, geklickt: k.geklickt, kandidaten: k.kandidaten, rechteck: k.rechteck,
         erwartet: s.erwartet,
         gelesen: z.zeile && { status_text: z.zeile.status_text, status_klasse: z.zeile.status_klasse,
           zeile_klasse: z.zeile.zeile_klasse, status_verlauf: z.zeile.status_verlauf } });
       if (!z.ok) {
         return { statut: "FAIL", lu: { box: frei, titel: a.titel, schritte, toasts: zyklusKorb.alle },
-          grund: `apres « ${k.geklickt} » la ligne ne relit pas l etat « ${s.erwartet} » en 20 s (pastille lue : ${z.zeile && z.zeile.status_klasse})`
+          grund: `apres « ${k.geklickt} » la ligne ne relit pas l etat « ${s.erwartet} » en ${z.sekunden} s${z.refus ? ` — la porte a refuse : « ${z.refus.text} »` : ""} (pastille lue : ${z.zeile && z.zeile.status_klasse})`
             + (zyklusKorb.alle.length ? ` — toasts releves pendant l attente : ${JSON.stringify(zyklusKorb.alle).slice(0, 240)}` : "") };
       }
     }
@@ -1545,7 +1565,7 @@ export const GESTE = {
           grund: spur("statut-stornieren", tag, b.titel) });
         const stornoKorb = toastKorb();
         const z = box.valide
-          ? await zustandAbwarten(page, b.titel, "storniert", 20, stornoKorb)
+          ? await zustandAbwarten(page, b.titel, "storniert", ELEMENT_S, stornoKorb)
           : { ok: false, zeile: await zeileLesen(page, b.titel) };
         storno = { gespielt: true, titel: b.titel, geklickt: k.geklickt, boite: box,
           gelesen: z.zeile && { status_text: z.zeile.status_text, status_klasse: z.zeile.status_klasse,
@@ -1605,7 +1625,7 @@ export const GESTE = {
         grund: `« ✓ Abschließen (geprüft) » n est pas offert sur une tache « erledigt » : ${kA.grund}` };
     }
     const korbA = toastKorb();
-    const zA = await zustandAbwarten(page, a.titel, "geprueft", 20, korbA);
+    const zA = await zustandAbwarten(page, a.titel, "geprueft", ELEMENT_S, korbA);
     await schreibungenAbwarten(page, 45);
 
     // ② LE RENVOI MOTIVE, sur une seconde tache rendue.
@@ -1632,7 +1652,7 @@ export const GESTE = {
           const box = await frageBestaetigen(page, { grund: motif, erwarteterTitel: b.titel });
           const korbB = toastKorb();
           const zB = box.valide
-            ? await zustandAbwarten(page, b.titel, "unzureichend", 20, korbB)
+            ? await zustandAbwarten(page, b.titel, "unzureichend", ELEMENT_S, korbB)
             : { ok: false, zeile: await zeileLesen(page, b.titel) };
           renvoi = { gespielt: true, titel: b.titel, geklickt: kB.geklickt, boite: box, motif,
             gelesen: zB.zeile && { status_text: zB.zeile.status_text, status_klasse: zB.zeile.status_klasse,
@@ -1749,7 +1769,7 @@ export const GESTE = {
       grund: spur("pruefung-aufheben", tag, a.titel) });
     const korb = toastKorb();
     const nach = box.valide
-      ? await zustandAbwarten(page, a.titel, "erledigt", 20, korb)
+      ? await zustandAbwarten(page, a.titel, "erledigt", ELEMENT_S, korb)
       : { ok: false, zeile: await zeileLesen(page, a.titel) };
     await schreibungenAbwarten(page, 45);
 
@@ -1768,7 +1788,7 @@ export const GESTE = {
       return { statut: "FAIL", lu, grund: `la question de danger s est ouverte et n a pas pu etre confirmee : ${box.grund}` };
     }
     if (!nach.ok) {
-      return { statut: "FAIL", lu, grund: `la levee a ete confirmee et la ligne ne relit pas l etat « erledigt » sans la marque « 🔎 » en 20 s (pastille : ${nach.zeile && nach.zeile.status_klasse}, marques : ${JSON.stringify(nach.zeile && nach.zeile.marken)})` };
+      return { statut: "FAIL", lu, grund: `la levee a ete confirmee et la ligne ne relit pas l etat « erledigt » sans la marque « 🔎 » en ${ELEMENT_S} s (pastille : ${nach.zeile && nach.zeile.status_klasse}, marques : ${JSON.stringify(nach.zeile && nach.zeile.marken)})` };
     }
     return { statut: "PASS", lu };
   },

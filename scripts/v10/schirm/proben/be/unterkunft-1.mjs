@@ -1211,6 +1211,12 @@ async function einquartierenMessen(page, o, hausName, tag) {
 // ------------------------------------------------------------
 //  LA TABLE DES GESTES — une ancre, un geste, une relecture.
 // ------------------------------------------------------------
+// 24.09.2026 — le moyeu BE-EL2 (einsatzleiter-2, semoir `be-hub`) loge m01
+// et m02 le jeudi du Probekasten dans SA maison d essai (le depart commun que
+// la Fahrgemeinschaft attend) : il lit la carte et pose les sejours par les
+// memes portes que ce lot, et la retire par `hausProbeRueckbau`.
+export { einquartieren, karteLesen };
+
 export const GESTE = {
 
   // ============================================================
