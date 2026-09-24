@@ -23,7 +23,15 @@
 //  atteint) retire ses propres relances. Voir `hinfaelligeMeldungIds`.
 import { useEffect, useRef } from "react";
 import { useLeitstand } from "../hooks.js";
-import { belegFehltSeitTagen, MAHN_STUFEN } from "../logic.js";
+//  24.09.2026 · n°453 — LA FABRIQUE DES RELANCES A QUITTÉ CE FICHIER.
+//  Même patron que le KoordinationWaechter (l.18-21) : « la RÈGLE vit dans le
+//  module, la FABRIQUE des cloches […] ; ce fichier ne fait que les rapprocher
+//  et écrire ». Elle vit désormais dans `logic.js#tankbelegMahnungen`, avec
+//  son horloge en paramètre, pour que le banc joue l'AUTORITÉ de cet écran et
+//  non une copie de son gabarit — le dépôt n'a ni jsdom ni testing-library,
+//  aucun banc ne peut monter ce composant, et une copie qui dérive rend un
+//  PASS qui commente le désastre.
+import { tankbelegMahnungen } from "../logic.js";
 import { notificationsRepository } from "../../notifications/repository.js";
 
 
@@ -33,45 +41,16 @@ export default function KraftstoffWaechter({ aktiv = true }) {
 
   useEffect(() => {
     if (!aktiv || !lt.anfragen || !lt.anfragen.length) return;
-    const jetzt = new Date();
     // Rassembler puis envoyer EN UN LOT — une lecture pour tout le paquet.
-    const lot = [];
-    const soll = []; // ce que la règle émettrait MAINTENANT — cache ignoré
-    for (const a of lt.anfragen) {
-      const tage = belegFehltSeitTagen(a, jetzt);
-      if (tage == null) continue;
-      // L'étage le plus haut atteint — pas tous les étages franchis, sinon le
-      // Mitarbeiter recevrait trois messages le quatorzième jour.
-      const stufe = [...MAHN_STUFEN].reverse().find((s) => tage >= s.tage);
-      if (!stufe) continue;
-      const beleg = a.beleg;
-      const belegId = (beleg && beleg.id) || a.id;
-      const key = `ks-beleg-mahnung:${belegId}:${stufe.tage}`;
-      if (a.maId) soll.push(key);
-      if (stufe.tage >= 14) soll.push(key + ":kf");
-      if (gesendet.current.has(key)) continue;
-      gesendet.current.add(key);
-
-      if (a.maId) {
-        lot.push({
-          id: key, an: "ma:" + a.maId, typ: "tankbeleg_mahnung",
-          prioritaet: stufe.prioritaet,
-          titel: stufe.titel,
-          text: `${stufe.text} (${tage} ${tage === 1 ? "Tag" : "Tage"} offen)`,
-          ziel: { tab: "antr", bereich: "kraftstoff" },
-        });
-      }
-      // Passé deux semaines, ce n'est plus au Mitarbeiter seul de s'en occuper.
-      if (stufe.tage >= 14) {
-        lot.push({
-          id: key + ":kf", an: "dispo:kraftstoff", typ: "tankbeleg_mahnung",
-          prioritaet: "wichtig",
-          titel: "Tankbeleg seit zwei Wochen offen",
-          text: `${a.name || a.maId}: ${tage} Tage ohne Beleg — bitte klären.`,
-          ziel: { view: "fuel" },
-        });
-      }
-    }
+    const { meldungen, soll } = tankbelegMahnungen(lt.anfragen, new Date());
+    // Le cache de SESSION : ce que cet onglet a déjà posé ne se repose pas.
+    // 24.09.2026 · n°453 — il ne juge plus que l'IDENTIFIANT, seul porteur de
+    // l'étage, donc seul fait dont le changement doit réveiller la cloche.
+    const lot = meldungen.filter((m) => {
+      if (gesendet.current.has(m.id)) return false;
+      gesendet.current.add(m.id);
+      return true;
+    });
     // n°266 — SORTIE (§11.1) : le Beleg arrivé fait taire sa relance, et
     // l'étage franchi remplace le précédent au lieu de s'y ajouter (Wortlaut
     // §39 : pas de doublons). Le garde plus haut assure que la source existe.

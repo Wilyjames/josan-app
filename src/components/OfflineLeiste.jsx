@@ -123,8 +123,30 @@ export default function OfflineLeiste({ nurLesen = false } = {}) {
     // réseau. Coût quand il n'y a rien : une lecture (le journal se lit avant
     // le plan). Best-effort : une reprise impossible se retentera au prochain
     // démarrage — elle ne doit jamais empêcher l'écran de s'afficher.
+    // 24.09.2026 — LA LISTE PORTE AUSSI CE QUI DORT. Une cascade qu'un
+    // Abklingzeit laisse en sommeil revient avec `wiederaufgenommen:false` :
+    // la compter comme reprise annoncerait un travail qui n'a pas eu lieu.
+    // On compte ce qui a RÉELLEMENT rejoué, et le sommeil se dit à part, avec
+    // son motif — un refus muet est un mensonge.
+    // 24.09.2026 — CE QUE L'ABKLINGZEIT RETIRE AU PAVÉ S33 CI-DESSUS, dit ici
+    // au lieu d'être tu. Le RETOUR DU RÉSEAU (`auf`, plus bas) ne FORCE pas la
+    // reprise. Un tour joué hors ligne consomme son budget comme un autre — la
+    // branche `tabellen` passe par le serveur, donc elle tombe —, si bien
+    // qu'un réseau revenu dans la même fenêtre trouve la reprise ENDORMIE et
+    // attend l'Abklingzeit. Rien n'est perdu : passé la fenêtre elle repart
+    // d'elle-même, et un nouveau clic de la personne part, lui, tout de suite.
+    // Mais « au démarrage ET au retour du réseau » n'est plus immédiat dans ce
+    // cas-là. C'est un RÉGLAGE, pas un fait mesuré : la valeur vit dans
+    // `KASKADE_ABKLINGZEIT_MS` (lib/kaskade-journal.js) et une seule ligne la
+    // change.
     const kaskadenNachholen = () => baustelleKaskadenWiederaufnehmen()
-      .then((r) => { if (r && r.length) console.info(`[kaskade] ${r.length} Kaskade(n) wieder aufgenommen`); })
+      .then((r) => {
+        const liste = Array.isArray(r) ? r : [];
+        const getan = liste.filter((x) => x && x.wiederaufgenommen).length;
+        const schlaeft = liste.filter((x) => x && x.abklingend).length;
+        if (getan) console.info(`[kaskade] ${getan} Kaskade(n) wieder aufgenommen`);
+        if (schlaeft) console.info(`[kaskade] ${schlaeft} Kaskade(n) warten (Abklingzeit — der letzte Versuch hat nichts bewegt)`);
+      })
       .catch(() => { /* le prochain démarrage repassera */ });
     kaskadenNachholen();
     const auf = () => { setOnline(true); zaehlen(); kaskadenNachholen(); };

@@ -15,7 +15,7 @@
 // 05.09.2026 · S23 (confirmation KONF2) — `istTagesDatum` est LE juge de forme
 // des jours de la maison ; la porte des absences ne s'en écrit pas un second,
 // elle l'appelle.
-import { isoDay, dateLabel, istTagesDatum } from "../../lib/dates.js";
+import { isoDay, dateLabel, istTagesDatum, berlinDatum } from "../../lib/dates.js";
 // 02.09.2026, agents — « Le bandeau des absences dit “Urlaub” là où la paie dit
 // “Krank” » : le barème « un jour porte UNE catégorie » existe déjà, et il ne
 // doit en exister QU'UN — celui du Nachweis (n°111, n°235, « Krank statt
@@ -288,6 +288,102 @@ export function krankOhneAU(antraege, heute = new Date()) {
         tageNachEnde, abgeschlossen, grund: abgeschlossen ? AU_ABSCHLUSS_GRUND : null };
     })
     .sort((x, y) => y.tage - x.tage);
+}
+
+// ------------------------------------------------------------
+//  24.09.2026 · n°453 — LA FABRIQUE DES RELANCES D'AU, ET LE ZEITRAUM À LA
+//  PLACE DU COMPTE À REBOURS.
+//
+//  Elle vivait dans le JSX de l'AbwesenheitWaechter. Elle descend ici, au même
+//  titre que `AU_MAHN_STUFEN` ci-dessus et pour la même raison : une règle de
+//  relance doit être lisible et testable sans monter d'écran. Le dépôt n'a ni
+//  jsdom ni testing-library — aucun banc ne peut faire partir un `useEffect`,
+//  et un banc qui recopierait le gabarit resterait vert le jour où le
+//  composant dérive.
+//
+//  `jetzt` EST UN PARAMÈTRE. `krankOhneAU(antraege)` était appelé avec son
+//  horloge par défaut : aucun banc ne pouvait montrer deux matins de suite, et
+//  une preuve qu'on ne peut pas rejouer n'en est pas une.
+//
+//  CE QUI A CHANGÉ DANS LE TEXTE (n°453). Il portait « · 9 Tage », où `f.tage`
+//  est calculé sur l'horloge (l.280), alors que l'identifiant ne porte que
+//  l'ÉTAGE (`au-fehlt:<antragId>:3|7|14`, plus le rôle pour l'escalade).
+//  L'avis restait donc « le même » pour le dépôt et changeait de CONTENU
+//  chaque nuit : `meldungUnveraendert` (notifications/repository.js l.295)
+//  répond « changé », `sendeAlle` réécrit `state:notifv2` (l.883) et pose une
+//  ligne `notifications_gesendet` au Verlauf (l.889) — au premier chargement
+//  du jour nouveau, sans un geste. Et l'entrée réécrite repart avec un
+//  `created_at` neuf (l.869) : une AU réclamée depuis trois semaines
+//  s'affichait « gerade eben » tous les matins, chez le Mitarbeiter comme à la
+//  Verwaltung.
+//
+//  CE QUE `sendeAlle` NE FAIT PAS, et qu'il ne faut écrire nulle part : il
+//  n'appelle PAS `statusVergessen` — cet appel-là vit dans `sende` (l.822)
+//  seulement. L'accusé de lecture n'était donc pas effacé.
+//
+//  RÉPARATION R07/A12 du 03.09 (verwaltung/repository.js l.2240 : « le texte
+//  dit la DATE, jamais un compte à rebours »), jamais faite ici. Rien n'est
+//  perdu : l'étage est dans le titre, et `zeitraum` porte déjà les deux dates
+//  de l'arrêt — elles ne bougent pas. Franchir un étage change l'identifiant :
+//  la cloche NEUVE part comme avant.
+//
+//  L'ÉCRAN, lui, garde son compte de jours (AbwesenheitenView l.386) : il se
+//  recalcule à chaque rendu et n'écrit rien.
+//
+//  `soll` ignore le cache de session à dessein (n°266) : c'est ce que la règle
+//  émettrait MAINTENANT, la seule liste qui autorise un retrait.
+// ------------------------------------------------------------
+export function auMahnungen(antraege = [], mitarbeiter = [], jetzt = new Date()) {
+  const idVon = new Map((mitarbeiter || [])
+    .filter((m) => m && m.name).map((m) => [String(m.name).trim().toLowerCase(), m.id]));
+  const meldungen = [];
+  const soll = [];
+  for (const f of krankOhneAU(antraege, jetzt)) {
+    if (!f.stufe) continue;                      // trop tôt : la liste suffit
+    // Q12 (02.09.2026, agents) — « la relance ne clôt jamais un dossier :
+    // sept mois après, même étage kritisch ». RÈGLE DE WILFRID : passé
+    // AU_ABSCHLUSS_TAGE jours après la FIN de l'arrêt, on clôt la relance et
+    // le dossier porte « AU nie erhalten ». Il reste VISIBLE à l'écran
+    // (n°112) — mais il sort du `soll`, donc `raeumeAuf` (n°266) retire
+    // aussi les avis déjà partis : une liste qu'on ne peut plus vider est ce
+    // qui a fait naître le n°213.
+    if (f.abgeschlossen) continue;
+    const cle = `au-fehlt:${f.id}:${f.stufe.tage}`;
+    // 24.09.2026 · n°453 (relecture) — LE ZEITRAUM SE LIT EN ALLEMAND.
+    // Depuis que le compte de jours a quitté ce message, ces deux dates SONT
+    // le fait qu'il rapporte : elles ne peuvent pas rester en ISO brut. La
+    // règle est celle de la porte jumelle du 03.09 (verwaltung/repository.js
+    // l.2202 : « la date se lit en ALLEMAND (`berlinDatum`, JJ.MM.AAAA),
+    // jamais en ISO brut »), déjà tenue par le Tankbeleg ci-contre
+    // (kraftstoff/logic.js#tankbelegMahnungen), et c'est déjà la forme que
+    // l'écran montre (AbwesenheitenView l.386, `tagLabel`).
+    // `berlinDatum` et non `tagLabel` : un message ÉCRIT dans le magasin ne
+    // doit pas figer le format de celui qui l'émet — `tagLabel` suit la
+    // locale active, `berlinDatum` dit toujours le même jour de Berlin.
+    const zeitraum = `${berlinDatum(f.von)} – ${berlinDatum(f.bis)}`;
+    const maId = idVon.get(String(f.name || "").trim().toLowerCase());
+    if (maId) {
+      soll.push(cle);
+      meldungen.push({ id: cle, an: "ma:" + maId, typ: "au_fehlt",
+        prioritaet: f.stufe.prioritaet, titel: f.stufe.titel,
+        // n°453 — le message ne porte que ce que son identifiant porte : `cle`
+        // contient l'ÉTAGE (3 / 7 / 14), jamais le compte vivant. Le Zeitraum
+        // dit DÉJÀ depuis quand.
+        text: `${f.stufe.text} (${zeitraum})`,
+        ziel: { tab: "antr" } });
+    }
+    if (f.stufe.tage >= 14) {
+      for (const rolle of AU_ESKALATION_EMPFAENGER) {
+        soll.push(`${cle}:${rolle}`);
+        meldungen.push({ id: `${cle}:${rolle}`, an: "dispo:" + rolle, typ: "au_fehlt",
+          prioritaet: "wichtig", titel: "AU-Bescheinigung seit zwei Wochen offen",
+          // L'ÉTAGE (14), pas l'âge : il vit dans l'identifiant, il ne bouge pas.
+          text: `${f.name}: ${zeitraum} — seit über ${f.stufe.tage} Tagen ohne AU. Bitte klären.`,
+          ziel: { view: "abwesenheiten" } });
+      }
+    }
+  }
+  return { meldungen, soll };
 }
 
 // ============================================================

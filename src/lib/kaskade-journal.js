@@ -48,6 +48,76 @@ export const KASKADE_JOURNAL_KEY = "state:kaskade_journal";
  *  finit par ne plus s'écrire. */
 export const KASKADE_JOURNAL_ARCHIV = 20;
 
+// ============================================================
+//  24.09.2026 — « LA REPRISE REPARTAIT À CHAQUE OUVERTURE DE PAGE ».
+//
+//  CE QUI EST MESURÉ, en production, par lecture SQL du magasin partagé :
+//  quatre intentions OUVERTES depuis les 13 et 17.09, cinq branches sur six
+//  faites, la seule branche `tabellen` tombée — et REJOUÉES JUSQU'À 46 FOIS.
+//  `state:baustelle_delete_audit` portait 109 lignes dont 99 de rejeu, soit
+//  131 Ko pour un geste que personne n'avait reposé. Sur le staging, où les
+//  cinq intentions sont pourtant CLOSES, l'audit portait 308 lignes de rejeu
+//  (421 Ko). Le poste S1 de la garde de chargement constatait les deux clefs
+//  sous des profils qui n'avaient rien supprimé.
+//
+//  LA CAUSE : une intention qu'une session NE PEUT PAS finir. La branche
+//  `tabellen` ouvre un Löschlauf que le serveur refuse à tout rôle sans
+//  `config.write` ; la branche retombe à chaque passage, l'intention reste
+//  ouverte, et la reprise est armée au MONTAGE du bandeau
+//  (`components/OfflineLeiste.jsx`) ainsi qu'à chaque retour du réseau.
+//
+//  CE QUI EST POSÉ, et rien de plus : un ABKLINGZEIT sur les REPRISES. La
+//  PREMIÈRE reprise part tout de suite — c'est elle qui répare le cas
+//  fondateur du S33 (coupure réseau, F5 en pleine cascade), et la loi
+//  « entière ou nulle » n'est pas touchée. C'est la DEUXIÈME QUI N'A RIEN
+//  FAIT AVANCER qui attend : ce qu'elle rejoue est idempotent, différer ne
+//  perd rien, marteler abîme. On ne renonce JAMAIS : passé l'Abklingzeit,
+//  elle repart d'elle-même, et rien n'est fermé de force.
+//
+//  ON COMPTE LES REPRISES STÉRILES, ET C'EST LE POINT DÉLICAT — deux pièges
+//  ont été mesurés au banc avant d'écrire ces lignes :
+//   ① PAS `versuche`. Ce compteur monte AUSSI quand un humain reclique
+//     « Löschen » : s'en servir ici gèlerait six heures le filet qui existe
+//     précisément pour la personne qui montre qu'elle y tient. Le compteur du
+//     rejeu automatique est donc à part, et c'est LA REPRISE qui le tient.
+//   ② PAS DANS `absichtSchreiben`. Les deux sorties les plus muettes de la
+//     cascade — le refus de droit, et l'intention sans cible — jettent ou
+//     rendent AVANT que le rejoueur n'écrive son intention : un compteur posé
+//     là ne bougerait jamais et la borne ne mordrait pas. Il est donc marqué
+//     ICI, par `kaskadenWiederaufnahme`, AVANT d'appeler le rejoueur : le seul
+//     endroit qui voit tous les tours, quoi qu'il advienne ensuite.
+//
+//  ET UNE REPRISE QUI TRAVAILLE N'EST JAMAIS ESPACÉE : toute branche
+//  NOUVELLEMENT marquée `erledigt` remet le compteur à zéro (voir
+//  `zweigErledigt`). Une cascade porte six branches ; une reprise qui en
+//  rattrape une par passage doit pouvoir aller au bout sans attendre.
+//  La nuance qui fait tout : REMARQUER une branche déjà faite n'est pas un
+//  progrès — sans elle, les cinq branches que la cascade refait à chaque tour
+//  remettraient le compteur à zéro à chaque tour et rien ne s'espacerait.
+//
+//  CE QUE CE N'EST PAS : un moyen de faire taire la garde de chargement. Le
+//  constat qui reste — au plus une reprise par fenêtre — est JUSTE et doit
+//  rester visible : une suppression inachevée est un fait, pas un bruit.
+// ============================================================
+export const KASKADE_ABKLINGZEIT_MS = 6 * 60 * 60 * 1000;
+
+/** Cette intention doit-elle être REJOUÉE MAINTENANT ? Décision PURE — ni
+ *  horloge ni magasin, le banc la joue sans monde.
+ *  Une horloge qui RECULE (les recettes posent `uhrSetzen` ; un poste peut
+ *  être à l'heure d'hier) ne doit pas geler la reprise pour des semaines :
+ *  une date postérieure à maintenant vaut « dû ». */
+export function wiederaufnahmeFaellig(eintrag, jetzt = Date.now(),
+  abklingzeit = KASKADE_ABKLINGZEIT_MS) {
+  if (!eintrag || !eintrag.offen) return false;
+  // Jamais encore rejouée automatiquement — ou revenue à zéro parce qu'une
+  // branche est réellement tombée du bon côté : elle part tout de suite.
+  if (!((+eintrag.wiederaufnahmen || 0) > 0)) return true;
+  const t = Date.parse(eintrag.letzteWiederaufnahmeAm || "");
+  if (!Number.isFinite(t)) return true;   // sans date lisible, on reprend
+  if (t > jetzt) return true;             // horloge reculée : on ne gèle pas
+  return (jetzt - t) >= abklingzeit;
+}
+
 /** L'identifiant d'une cascade est DÉTERMINISTE : le même geste sur les mêmes
  *  cibles rend le même identifiant, à la reprise comme au premier essai.
  *  C'est toute l'idempotence — deux tentatives ne peuvent pas fabriquer deux
@@ -113,6 +183,13 @@ export async function absichtSchreiben({ id = null, art = null, wer = null, drol
       : { id: kid, art: clean(art) || null, wer: wer ?? null, drole: drole ?? null,
         grund: grund ?? null, ziele: zl, zweige: zw, erledigt: {}, fehler: {},
         offen: true, versuche: 1, begonnenAm: jetzt, letzterVersuchAm: jetzt,
+        // 24.09.2026 — LE REJEU AUTOMATIQUE SE COMPTE À PART DE L'ESSAI
+        // HUMAIN, et le champ est DÉCLARÉ dès la naissance : un `undefined`
+        // se lirait « on ne sait pas » là où la vérité est « aucun rejeu ».
+        // Ni cette porte ni un second clic ne le touchent ensuite — seule la
+        // reprise le monte (`wiederaufnahmeVermerken`) et seule une branche
+        // nouvellement faite le remet à zéro (`zweigErledigt`).
+        wiederaufnahmen: 0, letzteWiederaufnahmeAm: null,
         details: details ?? null };
     return [beschneiden([...alt.filter((e) => !(e && e.id === kid && e.offen)), eintrag]), eintrag];
   });
@@ -127,10 +204,21 @@ export async function zweigErledigt(id, zweig, ergebnis = null) {
     const vorhanden = alt.find((e) => e && e.id === kid && e.offen) || null;
     if (!vorhanden) return [null, null];
     const fehler = { ...(vorhanden.fehler || {}) }; delete fehler[z];
+    // 24.09.2026 — UNE BRANCHE QUI ARRIVE REND SON BUDGET À LA REPRISE, ET
+    // SEULEMENT SI ELLE ARRIVE VRAIMENT. L'Abklingzeit compte les tours
+    // STÉRILES : six branches rattrapées une par une ne doivent pas être
+    // espacées de six heures chacune. Mais la cascade REFAIT toutes ses
+    // branches à chaque tour et remarque celles qui étaient déjà là : mesuré
+    // en production, cinq branches sur six sont remarquées à chaque rejeu.
+    // Prendre cela pour un progrès remettrait le compteur à zéro à chaque
+    // tour et l'Abklingzeit ne mordrait JAMAIS. Le progrès, c'est une branche
+    // qui était OUVERTE avant cette marque-ci.
+    const warOffen = !((vorhanden.erledigt || {})[z]);
     const eintrag = { ...vorhanden,
       zweige: vorhanden.zweige && vorhanden.zweige.includes(z)
         ? vorhanden.zweige : [...(vorhanden.zweige || []), z],
       erledigt: { ...(vorhanden.erledigt || {}), [z]: { am: jetzt, ergebnis } },
+      wiederaufnahmen: warOffen ? 0 : (+vorhanden.wiederaufnahmen || 0),
       fehler };
     return [alt.map((e) => (e === vorhanden ? eintrag : e)), eintrag];
   });
@@ -218,18 +306,65 @@ export async function kaskadeLesen(id) {
 // ------------------------------------------------------------
 const inFlug = new Map();
 
+/** 24.09.2026 — LE TOUR SE COMPTE ICI, et il se compte AVANT le rejoueur.
+ *  Ce que le rejoueur fait, ou ne fait pas, ne peut plus décider de la borne :
+ *  les deux sorties les plus muettes de la cascade de suppression — le refus
+ *  de droit, et l'intention dont la cible a disparu — rendent AVANT d'écrire
+ *  quoi que ce soit au journal, et c'est justement dans ces deux cas que la
+ *  reprise repartait à chaque chargement, pour toujours.
+ *  Best-effort : un journal qui refuse cette marque ne doit pas empêcher la
+ *  reprise, mais il le DIT — parce qu'alors la borne ne tient plus. */
+export async function wiederaufnahmeVermerken(id) {
+  const kid = clean(id);
+  if (!kid) return null;
+  const jetzt = new Date().toISOString();
+  return journalSchreiben((alt) => {
+    const vorhanden = alt.find((e) => e && e.id === kid && e.offen) || null;
+    if (!vorhanden) return [null, null];
+    const eintrag = { ...vorhanden,
+      wiederaufnahmen: (+vorhanden.wiederaufnahmen || 0) + 1,
+      letzteWiederaufnahmeAm: jetzt };
+    return [alt.map((e) => (e === vorhanden ? eintrag : e)), eintrag];
+  });
+}
+
 /** Rejoue les cascades restées ouvertes.
  *  `laeufer(eintrag, offeneZweige)` porte la règle du module ; il DOIT
  *  refermer l'intention (par ses propres marques de branches) — ce fichier ne
  *  ferme jamais à sa place, pour qu'un rejoueur à moitié réussi laisse
- *  l'intention ouverte au tour suivant. */
-export async function kaskadenWiederaufnahme(art = null, laeufer = null) {
+ *  l'intention ouverte au tour suivant.
+ *  `jetzt` / `abklingzeit` ne sont là que pour le banc et pour un appelant qui
+ *  veut forcer sa main : l'appelant normal ne les passe pas. */
+export async function kaskadenWiederaufnahme(art = null, laeufer = null,
+  { jetzt = Date.now(), abklingzeit = KASKADE_ABKLINGZEIT_MS } = {}) {
   if (typeof laeufer !== "function") return [];
   const offen = await offeneKaskaden(art);
   const raus = [];
   for (const eintrag of offen) {
+    // L'ORDRE DES DEUX GARDES COMPTE. Une reprise EN VOL a déjà passé la
+    // borne et porte déjà sa marque : si l'Abklingzeit se lisait d'abord, le
+    // second appel simultané (l'écran qui remonte et le réseau qui revient
+    // dans la même seconde) se verrait refuser au lieu de partager la même
+    // promesse, et « double reprise sans effet double » ne tiendrait plus.
     if (inFlug.has(eintrag.id)) { raus.push(await inFlug.get(eintrag.id)); continue; }
+    // Un sommeil se DIT, avec son motif : l'appelant compte ce qui a rejoué,
+    // jamais ce qui attend (voir `OfflineLeiste`). Un refus muet est un
+    // mensonge, même quand il ne dure que six heures. L'intention, elle,
+    // reste OUVERTE : rien n'est fermé de force, rien n'est abandonné.
+    if (!wiederaufnahmeFaellig(eintrag, jetzt, abklingzeit)) {
+      raus.push({ id: eintrag.id, art: eintrag.art || null, ziele: eintrag.ziele || [],
+        wiederaufgenommen: false, ergebnis: null, offen: true, fehler: null,
+        abklingend: true, versuche: eintrag.versuche || 1,
+        wiederaufnahmen: +eintrag.wiederaufnahmen || 0,
+        letzteWiederaufnahmeAm: eintrag.letzteWiederaufnahmeAm || null });
+      continue;
+    }
     const lauf = (async () => {
+      // La marque est prise DANS la promesse partagée, et avant la moindre
+      // ligne du rejoueur : deux appels simultanés attendent cette promesse-là
+      // (`inFlug`) au lieu de compter deux tours pour une seule reprise.
+      try { await wiederaufnahmeVermerken(eintrag.id); }
+      catch (e) { console.warn("[kaskade] Wiederaufnahme nicht vermerkt — die Abklingzeit greift nicht:", e); }
       try {
         const ergebnis = await laeufer(eintrag, offeneZweige(eintrag));
         const nachher = await kaskadeLesen(eintrag.id);

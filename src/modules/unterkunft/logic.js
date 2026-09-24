@@ -17,7 +17,9 @@ import { clean, euro, gleicherName } from "../../lib/format.js";
 // dans la langue du lecteur. Les autres logic.js du dépôt (abschluss,
 // kraftstoff, notifications) importent déjà `tt` pour la même raison.
 import { tt } from "../../i18n.js";
-import { isoDay, heuteIso } from "../../lib/dates.js";
+// 24.09.2026 · n°453 — `berlinDatum` : le titre d'une cloche dit la DATE,
+// jamais un compte à rebours. Voir le pavé devant `vertragGlockeTitel`.
+import { isoDay, heuteIso, berlinDatum } from "../../lib/dates.js";
 import { naehe } from "../../lib/geo.js";
 
 const tag = (d) => (d instanceof Date ? isoDay(d) : String(d || "").slice(0, 10));
@@ -1382,6 +1384,51 @@ export function kuendigungsDeadline(v) {
   const d = new Date(ende + "T12:00:00");
   d.setDate(d.getDate() - frist);
   return isoDay(d);
+}
+
+// ------------------------------------------------------------
+//  24.09.2026 · n°453 — LE TITRE DE LA CLOCHE DE CONTRAT DIT LA DATE, JAMAIS
+//  UN COMPTE À REBOURS.
+//
+//  CE QUI ÉTAIT MESURÉ DANS LA SOURCE. `UnterkunftUebersicht` composait
+//  « Vertrag endet in 28 Tagen: <maison> » et « Kündigungsfrist: 3 Tage
+//  (2026-08-16) », où `a.tage` est recalculé à chaque rendu contre le jour
+//  courant. Or l'identifiant de cette cloche — `uk-vertrag:<drole>:<art>:<id>`
+//  — ne porte AUCUN palier : rien n'absorbait le mouvement. Le titre changeait
+//  donc chaque jour pendant toute la fenêtre d'avertissement (60 jours par
+//  défaut), `meldungUnveraendert` (notifications/repository.js l.295)
+//  répondait « changé », `sendeAlle` réécrivait `state:notifv2` (l.883),
+//  l'entrée repartait avec un `created_at` NEUF (l.869) et une ligne
+//  `notifications_gesendet` partait au Verlauf (l.889) — au premier
+//  chargement du jour nouveau, sans un geste.
+//
+//  LE TITRE PORTE DÉSORMAIS LA DATE : doctrine R07/A12 du 03.09
+//  (verwaltung/repository.js l.2240). Un contrat qui finit le 30.09.2026 le
+//  dit tous les jours de la même façon. Les deux clés `tt()` employées ici
+//  existent déjà dans les cinq langues (i18n.auto.js) : aucune clé neuve.
+//
+//  LE PANNEAU, LUI, GARDE SON COMPTE À REBOURS (UnterkunftUebersicht l.695,
+//  l.697) : c'est un ÉCRAN, il se recalcule à chaque rendu et n'écrit rien.
+//
+//  LA RÈGLE VIT ICI, pas dans le JSX, pour la même raison que
+//  `AU_MAHN_STUFEN` et `MAHN_STUFEN` : le dépôt n'a ni jsdom ni
+//  testing-library, aucun banc ne peut faire partir l'effet de cet écran — et
+//  un banc qui recopierait le gabarit resterait vert le jour où l'écran dérive.
+//
+//  CE QUE CECI NE TRANCHE PAS : l'identifiant reste sans palier, alors que ses
+//  trois sœurs en ont un (`fz-tuev:…:<stufe>`, `dok-ablauf:…:<stufe>`,
+//  `ks-beleg-mahnung:…:<stufe>`). Conséquence, vérifiée : `prioritaet` bascule
+//  UNE fois d'« info » à « wichtig » au 14ᵉ jour, ce qui réécrit la cloche ce
+//  jour-là — une fois, pas soixante. Le nombre de marches est une règle de
+//  métier, pas une décision de code : la question est posée à Wilfrid, elle
+//  n'est pas tranchée ici.
+// ------------------------------------------------------------
+export function vertragGlockeTitel(a) {
+  const alarm = a || {};
+  const v = alarm.v || {};
+  return alarm.art === "ablauf"
+    ? `${tt("Vertrag endet")} ${berlinDatum(v.bis)}: ${alarm.haus ? alarm.haus.name : ""}`
+    : `${tt("Kündigungsfrist")}: ${berlinDatum(alarm.deadline)}`;
 }
 
 // ============================================================

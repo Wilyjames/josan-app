@@ -12,6 +12,9 @@ import { clean } from "../../lib/format.js";
 import { herkunftText } from "../../lib/herkunft.js";
 import { weekEinsaetze, niemandVorOrt } from "../../lib/woche.js";
 import { belegverlustPruefung } from "./plausibilitaet.js";
+// 24.09.2026 · n°453 — `berlinDatum` : la relance dit le JOUR du fait, jamais
+// son âge. Voir le pavé devant `tankbelegMahnungen`.
+import { berlinDatum } from "../../lib/dates.js";
 
 // 03.09 (17 h 30) : les refus de l'entrée 76 portaient leur ADRESSE D'EXEMPLE
 // et leur « Straße + Ort » DANS la chaîne — un littéral d'un seul bloc que le
@@ -539,14 +542,125 @@ export const MAHN_STUFEN = [
     text: "Bitte umgehend hochladen oder mit dem Kraftstoff-Manager klären." },
 ];
 
-export function belegFehltSeitTagen(anfrage, now = new Date()) {
+// ------------------------------------------------------------
+//  24.09.2026 · n°453 — LE JOUR DU FAIT, ET LE COMPTE QUI EN DÉCOULE.
+//
+//  `belegFehltSeitTagen` sert à CHOISIR l'étage de relance (3 / 7 / 14), et
+//  l'étage seul entre dans l'identifiant de la cloche
+//  (`ks-beleg-mahnung:<belegId>:<stufe>`). Un TEXTE qui porte le compte, lui,
+//  change chaque matin sous un identifiant qui, lui, ne bouge pas :
+//  `meldungUnveraendert` compare le CONTENU (notifications/repository.js
+//  l.295), répond « changé », et `sendeAlle` réécrit toute la liste
+//  `state:notifv2` avec un `created_at` NEUF (l.869) plus une ligne
+//  `notifications_gesendet` au Verlauf (l.889) — au premier chargement du
+//  jour nouveau, avant le moindre geste. Mesuré dans la source, ligne à
+//  ligne ; aucun navigateur n'a été ouvert pour l'établir.
+//
+//  La règle existait déjà, appliquée à la Verwaltung le 03.09 (R07/A12,
+//  verwaltung/repository.js l.2240) : « le texte dit la DATE, jamais un
+//  compte à rebours ». Elle n'avait jamais été appliquée ici.
+//
+//  UNE SEULE LECTURE DES DEUX CHAMPS, pour les deux fonctions : le jour
+//  montré et le jour compté ne peuvent plus diverger. `belegFehltSeitTagen`
+//  garde exactement son comportement — même signature, mêmes gardes, même
+//  résultat : c'est le témoin de non-régression de cette réparation.
+// ------------------------------------------------------------
+export function belegFehltSeit(anfrage) {
   if (!belegFehlt(anfrage)) return null;
   const ab = (anfrage.transaktion && anfrage.transaktion.gesendetAm)
     || (anfrage.beleg && anfrage.beleg.createdAt) || null;
   if (!ab) return null;
   const d = new Date(ab);
-  if (isNaN(d)) return null;
+  return isNaN(d) ? null : d;
+}
+
+export function belegFehltSeitTagen(anfrage, now = new Date()) {
+  const d = belegFehltSeit(anfrage);
+  if (!d) return null;
   return Math.max(0, Math.floor((now - d) / 86400000));
+}
+
+// ------------------------------------------------------------
+//  24.09.2026 · n°453 — LA FABRIQUE DES RELANCES DU TANKBELEG.
+//
+//  Elle vivait dans le JSX du KraftstoffWaechter. Elle descend ici, au même
+//  titre que `MAHN_STUFEN` ci-dessus et pour la même raison : une règle de
+//  relance doit être lisible et testable sans monter d'écran. Le dépôt n'a ni
+//  jsdom ni testing-library — aucun banc ne peut faire partir un `useEffect`.
+//  Sans cette porte, un banc recopierait le gabarit du composant et resterait
+//  vert le jour où le composant dérive : un PASS qui commente le désastre.
+//
+//  `jetzt` EST UN PARAMÈTRE, comme pour `belegFehltSeitTagen` : une preuve
+//  qu'on ne peut pas rejouer deux matins de suite n'en est pas une.
+//
+//  CE QUI A CHANGÉ DANS LE TEXTE (n°453). Il portait « (7 Tage offen) », un
+//  compte recalculé sur l'horloge, alors que l'identifiant ne porte que
+//  l'ÉTAGE (`ks-beleg-mahnung:<belegId>:3|7|14`). Le même avis restait donc
+//  « le même » pour le dépôt et changeait de CONTENU chaque nuit :
+//  `meldungUnveraendert` (notifications/repository.js l.295) répond
+//  « changé », `sendeAlle` réécrit `state:notifv2` (l.883), l'entrée repart
+//  avec un `created_at` NEUF (l.869) — un Tankbeleg ouvert depuis trois
+//  semaines s'affichait « gerade eben », indéfiniment — et une ligne
+//  `notifications_gesendet` part au Verlauf (l.889) au premier chargement du
+//  jour nouveau, sans un geste. C'est mot pour mot le tort que le pavé du
+//  08.08 (repository.js l.287-291) croyait fermé : cette garde ne peut rien
+//  quand c'est le TEXTE qui bouge.
+//
+//  CE QUE `sendeAlle` NE FAIT PAS, et qu'il ne faut écrire nulle part : il
+//  n'appelle PAS `statusVergessen` — cet appel-là vit dans `sende` (l.822)
+//  seulement. L'accusé de lecture n'était donc pas effacé.
+//
+//  LA RÉPARATION est celle de la Verwaltung, R07/A12 du 03.09
+//  (verwaltung/repository.js l.2240) : « le texte dit la DATE, jamais un
+//  compte à rebours ». Rien n'est perdu — l'étage est dans le titre, le jour
+//  du fait dans le texte, et ce jour ne bouge plus. Franchir un étage change
+//  l'identifiant : la cloche NEUVE part comme avant.
+//
+//  `soll` ignore le cache de session à dessein (n°266) : c'est ce que la
+//  règle émettrait MAINTENANT, la seule liste qui autorise un retrait.
+// ------------------------------------------------------------
+export function tankbelegMahnungen(anfragen = [], jetzt = new Date()) {
+  const meldungen = [];
+  const soll = [];
+  for (const a of anfragen || []) {
+    const tage = belegFehltSeitTagen(a, jetzt);
+    if (tage == null) continue;
+    // L'étage le plus haut atteint — pas tous les étages franchis, sinon le
+    // Mitarbeiter recevrait trois messages le quatorzième jour.
+    const stufe = [...MAHN_STUFEN].reverse().find((s) => tage >= s.tage);
+    if (!stufe) continue;
+    const beleg = a.beleg;
+    const belegId = (beleg && beleg.id) || a.id;
+    const key = `ks-beleg-mahnung:${belegId}:${stufe.tage}`;
+    // n°453 — `tage` CHOISIT l'étage, donc l'identifiant ; il n'entre PLUS
+    // dans le message. Le fait, lui, a UN jour, et ce jour ne bouge jamais.
+    const seit = belegFehltSeit(a);
+    const seitWort = seit ? berlinDatum(seit) : null;
+    if (a.maId) {
+      soll.push(key);
+      meldungen.push({
+        id: key, an: "ma:" + a.maId, typ: "tankbeleg_mahnung",
+        prioritaet: stufe.prioritaet,
+        titel: stufe.titel,
+        text: seitWort ? `${stufe.text} (offen seit ${seitWort})` : stufe.text,
+        ziel: { tab: "antr", bereich: "kraftstoff" },
+      });
+    }
+    // Passé deux semaines, ce n'est plus au Mitarbeiter seul de s'en occuper.
+    if (stufe.tage >= 14) {
+      soll.push(key + ":kf");
+      meldungen.push({
+        id: key + ":kf", an: "dispo:kraftstoff", typ: "tankbeleg_mahnung",
+        prioritaet: "wichtig",
+        titel: "Tankbeleg seit zwei Wochen offen",
+        text: seitWort
+          ? `${a.name || a.maId}: ohne Beleg seit ${seitWort} — bitte klären.`
+          : `${a.name || a.maId}: ohne Beleg — bitte klären.`,
+        ziel: { view: "fuel" },
+      });
+    }
+  }
+  return { meldungen, soll };
 }
 
 /** Écart montant saisi MA ↔ montant lu OCR (surligné, jamais arbitré

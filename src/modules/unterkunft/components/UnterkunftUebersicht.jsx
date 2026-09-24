@@ -41,7 +41,10 @@ import { verschwendung, doppelBelegungen, zahlungsStand, unterkunftImpakt,
   // n°256 — le total du KPI des échéances, écrit une seule fois.
   fristenImBlick,
   // 05.09.2026 · S98 — « armée pour B3/B4 seulement, B1/B2 muets ».
-  nachfassLage, NACHFASS_STUNDEN } from "../logic.js";
+  nachfassLage, NACHFASS_STUNDEN,
+  // 24.09.2026 · n°453 — le titre de la cloche de contrat : il dit la DATE,
+  // jamais un compte à rebours. La règle vit dans le module, pas dans ce JSX.
+  vertragGlockeTitel } from "../logic.js";
 
 // ============================================================
 //  n°316 — LA MARQUE DE CET ÉMETTEUR : le préfixe de ses ids et les types
@@ -423,10 +426,23 @@ export default function UnterkunftUebersicht({ unterkuenfte = [], zuordnungen = 
         vertragSoll.push(id);
         lot.push({ id, an: "dispo:" + drole,
           typ: a.art === "ablauf" ? "unterkunft_vertrag_ablauf" : "unterkunft_kuendigungsfrist",
+          // La PRIORITÉ, elle, a le droit de bouger : elle bascule UNE fois
+          // (info → wichtig au 14ᵉ jour) et c'est un vrai changement d'état.
           prioritaet: a.tage <= 14 ? "wichtig" : "info",
-          titel: a.art === "ablauf"
-            ? `${tt("Vertrag endet in")} ${a.tage} ${tt("Tagen")}: ${a.haus ? a.haus.name : ""}`
-            : `${tt("Kündigungsfrist")}: ${a.tage} ${tt("Tage")} (${a.deadline})`,
+          // 24.09.2026 · n°453 — LE TITRE PORTAIT UN COMPTE À REBOURS.
+          // Il disait « Vertrag endet in 28 Tagen » / « Kündigungsfrist:
+          // 3 Tage », où `a.tage` est recalculé à chaque rendu contre le jour
+          // courant (l.302 `rest`, l.307 `kr`), alors que l'identifiant
+          // ci-dessus ne porte AUCUN palier : rien n'absorbait le mouvement.
+          // Le titre changeait donc chaque jour pendant toute la fenêtre
+          // d'avertissement (60 jours par défaut, l.297), `sendeAlle`
+          // réécrivait `state:notifv2` avec un `created_at` neuf
+          // (notifications/repository.js l.869) et posait une ligne
+          // `notifications_gesendet` au Verlauf (l.889) — au premier
+          // chargement du jour nouveau, sans un geste.
+          // La règle du titre vit dans le module (`vertragGlockeTitel`), pas
+          // dans ce JSX : c'est elle que le banc joue, et non une copie.
+          titel: vertragGlockeTitel(a),
           text: `${a.haus ? a.haus.name : a.v.unterkunftId} · ${a.v.partner || ""} · ${tt("bis")} ${a.v.bis || "—"}`,
           ziel: { view: "unterkunft" } });
       }

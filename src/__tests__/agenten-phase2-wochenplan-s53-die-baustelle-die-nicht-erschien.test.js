@@ -118,11 +118,40 @@ describe("S53 · le geste qui crée une Baustelle aboutit, une fois, et se voit"
     expect(boot, "la branche « aujourd'hui n'est nulle part » ne se tait plus")
       .toContain("laufendeWocheFehlt(weeks,today0(),idx||[])");
     expect(boot, "l'écran saute DESSUS").toContain("setWi(alle.findIndex(w=>w.tag===neuW.tag))");
+    // ------------------------------------------------------------
+    //  24.09.2026 — CES TROIS EXIGENCES ONT CHANGÉ D'ADRESSE, PAS DE FORCE.
+    //  L'écriture de la semaine née toute seule tenait en six lignes ICI, et
+    //  ce banc était le seul à pouvoir en dire quelque chose : par
+    //  sous-chaînes, sur la source d'App.jsx. Il ne voyait donc PAS que la
+    //  ligne de Verlauf partait À CÔTÉ de `writeWeek` — alors que cette
+    //  porte refuse tout profil sans le droit `plan` (mitarbeiter, lohn,
+    //  statistiker, kraftstoff…). La séquence vit maintenant dans
+    //  `lib/laufendeWoche.js#laufendeWocheAnlegen`, où
+    //  `lib/__tests__/agenten-sentinelle-s1-die-woche-die-nie-angelegt-wurde`
+    //  la JOUE (droit réel, magasin réel, journal réel). Les trois exigences
+    //  d'origine restent, mot pour mot, là où le code est parti ; ici on
+    //  vérifie le CÂBLAGE — l'écran appelle bien la séquence, et il n'en
+    //  garde pas une copie.
+    // ------------------------------------------------------------
+    expect(boot, "l'écran délègue la persistance").toContain("laufendeWocheAnlegen(neuW,idx)");
+    expect(boot, "plus de seconde écriture en parallèle dans App.jsx")
+      .not.toContain("planungRepository.writeWeek(neuW.tag,neuW)");
+    const SEQ = fs.readFileSync(path.resolve(SRC, "lib", "laufendeWoche.js"), "utf8");
+    // Les trois positions AVANT de les comparer : `indexOf` rend −1 quand il
+    // ne trouve rien, et « −1 < n » ferait passer un ordre sur du vide.
+    const iWoche = SEQ.indexOf("await planungRepository.writeWeek(neuW.tag, neuW)");
+    const iIndex = SEQ.indexOf("await planungRepository.writeIndex(idx)");
+    const iSpur = SEQ.indexOf("aktion: \"woche_angelegt\"");
+    expect(iWoche, "l'écriture de la semaine a disparu de la séquence").toBeGreaterThan(0);
+    expect(iIndex, "l'écriture de l'index a disparu de la séquence").toBeGreaterThan(0);
+    expect(iSpur, "la ligne de Verlauf a disparu de la séquence").toBeGreaterThan(0);
     // L'ordre qui ne perd rien : le magasin d'abord, l'index ensuite — une
     // semaine absente de `plan:index` serait balayée par l'hydratation.
-    expect(boot.indexOf("planungRepository.writeWeek(neuW.tag,neuW)"))
-      .toBeLessThan(boot.indexOf("planungRepository.writeIndex(idx)"));
+    expect(iWoche).toBeLessThan(iIndex);
     // n°158 : la semaine née toute seule laisse sa ligne, avec son motif.
-    expect(boot).toContain("quelle:\"laufende_woche_fehlte\"");
+    expect(SEQ).toContain("quelle: \"laufende_woche_fehlte\"");
+    // …et 24.09 : elle ne la laisse qu'APRÈS les deux écritures.
+    expect(iIndex, "la ligne de Verlauf suit l'index, elle ne le précède jamais")
+      .toBeLessThan(iSpur);
   });
 });

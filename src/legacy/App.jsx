@@ -35,13 +35,18 @@ import { namensWaechter } from "../modules/verlauf/baustellenName.js";
 // dépend — vivent dans schichtZeit.js, avec leur banc.
 import { zeitWaechter, schichtAenderungsPlan } from "../modules/verlauf/schichtZeit.js";
 // 05.09.2026 · décision 25 de Wilfrid — la semaine courante manquante se
-// CRÉE et l'écran y saute. La règle est pure (elle se mesure sans DOM) ;
-// l'écriture reste ici, où vivent le magasin et l'index.
+// CRÉE et l'écran y saute. La règle est pure (elle se mesure sans DOM).
+// 24.09.2026 — L'ÉCRITURE A QUITTÉ CE FICHIER. Elle tenait en six lignes au
+// milieu de l'effet de chargement, et aucun banc ne pouvait la JOUER : ni le
+// refus de droit de `writeWeek`, ni la ligne de Verlauf qui partait quand
+// même. Elle vit dans `lib/laufendeWoche.js`, avec sa chaîne mesurée ; ici
+// il ne reste que l'écran (setData/setWi) et l'appel.
 // 06.09.2026 · S61 — `wocheNeuVerankern` : la semaine affichée se retrouve
 // par son TAG chaque fois que `data.weeks` change de longueur (voir le bloc
 // de commentaire de ladeplan.js). Sans elle, l'écran dérivait en silence.
 import { wochenFenster, inBloecken, ordneNachIndex, laufendeWocheFehlt, indexMitWoche,
   wocheNeuVerankern } from "../lib/ladeplan.js";
+import { laufendeWocheAnlegen } from "../lib/laufendeWoche.js";
 import { letzterTagMitTeam, teamVomVortagAnwenden } from "../lib/vortag.js";
 import { emLow, tsLabel, clean, gleicherName, namensSchluessel, arbzgHinweise, schluesselKarteNormalisieren, isX, euro, parseHM, fmtH, initials, normTel, formatTel, waLink, slug, uid, fmtCountdown, splitUhrzeit } from "../lib/format.js";
 import { planNachricht, planNachrichtenAlle, findetStatt } from "../lib/planNachricht.js";
@@ -931,13 +936,22 @@ export default function App({account,onSignOut}={}){
       //
       //  La règle (quoi créer, et quand ne rien faire — monde vide, semaine
       //  hors fenêtre) vit dans `lib/ladeplan.js#laufendeWocheFehlt` avec son
-      //  banc. Ici : l'écriture, dans l'ordre qui ne perd rien — le magasin
-      //  d'abord, l'index ensuite (une semaine absente de `plan:index` serait
-      //  balayée par la vague d'hydratation, qui range par l'index).
+      //  banc.
       //
       //  BEST-EFFORT, JAMAIS BLOQUANT : si l'écriture échoue, l'écran montre
       //  quand même la semaine courante — c'est ce que Wilfrid a demandé —
-      //  et le journal dit pourquoi elle n'est pas partie.
+      //  et la console dit pourquoi elle n'est pas partie.
+      //
+      //  24.09.2026 — L'ÉCRITURE ET SA TRACE ONT QUITTÉ CE FICHIER, avec leur
+      //  défaut : la ligne de Verlauf « plan/woche_angelegt » partait À CÔTÉ
+      //  de `writeWeek`, jamais après, alors que cette porte REFUSE tout
+      //  profil sans le droit `plan` (mitarbeiter, lohn, statistiker,
+      //  kraftstoff…). Chez eux le journal affirmait à CHAQUE chargement une
+      //  semaine que personne n'avait posée. La séquence entière — magasin,
+      //  index, puis la ligne si et seulement si les deux ont abouti — vit
+      //  dans `lib/laufendeWoche.js#laufendeWocheAnlegen`, où un banc la
+      //  joue vraiment. Ici ne reste que l'écran, et il ne change pas : elle
+      //  s'affiche avant même de savoir si elle s'écrira.
       // ============================================================
       const neuW=laufendeWocheFehlt(weeks,today0(),idx||[]);
       if(neuW){
@@ -945,12 +959,7 @@ export default function App({account,onSignOut}={}){
         idx=indexMitWoche(idx||[],neuW.tag);
         setData(d=>({...(d||{stammdaten:normSd(sd)}),weeks:alle}));
         setWi(alle.findIndex(w=>w.tag===neuW.tag));
-        planungRepository.writeWeek(neuW.tag,neuW)
-          .then(()=>planungRepository.writeIndex(idx))
-          .catch(e=>console.warn("[plan] laufende Woche nicht angelegt",e));
-        logEreignis({domaene:"plan",aktion:"woche_angelegt",ref:neuW.tag,
-          vorher:null,nachher:neuW.tag,
-          details:{woche:neuW.tag,quelle:"laufende_woche_fehlte"}}).catch(()=>{});
+        laufendeWocheAnlegen(neuW,idx);
       }
     }
     // 03.09.2026 — UNE SEULE VAGUE au lieu de vingt-cinq allers-retours en serie

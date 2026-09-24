@@ -927,10 +927,41 @@ export async function baustelleSidecarsLoeschen(plan, { wer = "Disposition", gru
   // Fuhrpark peut conserver des trajets/coûts enrichis avec une Baustelle.
   // Les véhicules, conducteurs et réglages restent, seules les références au
   // chantier supprimé disparaissent.
-  const fuhrpark = lese("state:fuhrpark", {}); const fuhrNeu = { ...(fuhrpark || {}) };
-  for (const feld of ["zuordnungen", "ereignisse", "kfzKosten"])
-    if (Array.isArray(fuhrNeu[feld])) fuhrNeu[feld] = filterListe(fuhrNeu[feld], plan, removed);
-  await schreibe("state:fuhrpark", fuhrNeu);
+  // ============================================================
+  //  24.09.2026 — « LES VÉHICULES RESTENT » : LE PARC ENTIER TENAIT DANS UN
+  //  SPREAD, ET C'EST UNE ÉCRITURE DU CHARGEMENT QUI POUVAIT LE PERDRE.
+  //
+  //  `state:fuhrpark` a DEUX formes vivantes : l'objet, et le TABLEAU NU de
+  //  véhicules des seeds d'avant P3. Le module le dit et le rattrape à CHAQUE
+  //  lecture (`norm`, modules/fuhrpark/repository.js l.200) ; Kraftstoff le
+  //  rattrape aussi (modules/kraftstoff/repository.js l.447-448) ; et la
+  //  cascade elle-même sait le faire quatre-vingts lignes plus haut, pour les
+  //  clefs de Fahrgemeinschaft (`Array.isArray(alt)`).
+  //  Ici, `{ ...tableau }` ne rattrapait rien : il fabriquait un objet à clefs
+  //  NUMÉRIQUES `{0:…,1:…}`, où `norm()` ne trouve plus `fahrzeuge` — il repart
+  //  à `[]` depuis LEER et TOUS les véhicules disparaissent de l'écran. Le
+  //  garde-fou du K-1690 (`unveraendertBleibt`, plus bas) ne retenait pas le
+  //  coup : la valeur AVAIT changé, donc elle partait.
+  //  CE QUI REND LE FAIT GRAVE : cette branche est rejouée AU CHARGEMENT par
+  //  la reprise des cascades restées ouvertes (`baustelleKaskadenWiederaufnehmen`,
+  //  appelée dans l'effet de montage de components/OfflineLeiste.jsx) ; la
+  //  perte serait arrivée sans que personne n'ait cliqué.
+  //  UN TABLEAU NU NE PORTE QUE DES VÉHICULES : ni Zuordnungen, ni Ereignisse,
+  //  ni Kfz-Kosten à purger. Il n'y a donc RIEN à changer — mais on le pose
+  //  QUAND MÊME dans le lot, INCHANGÉ : `unveraendertBleibt` le reconnaît
+  //  identique, il n'est jamais envoyé au serveur, ET l'audit continue de le
+  //  NOMMER dans `unveraendert` (K-1690 : « nommées dans l'audit, pas effacées
+  //  du récit »). Le compte `bereiche` ne bouge pas d'un cran.
+  // ============================================================
+  const fuhrpark = lese("state:fuhrpark", {});
+  if (Array.isArray(fuhrpark)) {
+    await schreibe("state:fuhrpark", fuhrpark);
+  } else {
+    const fuhrNeu = { ...(fuhrpark || {}) };
+    for (const feld of ["zuordnungen", "ereignisse", "kfzKosten"])
+      if (Array.isArray(fuhrNeu[feld])) fuhrNeu[feld] = filterListe(fuhrNeu[feld], plan, removed);
+    await schreibe("state:fuhrpark", fuhrNeu);
+  }
 
   // Une adresse de chantier dans les Stammdaten n'a plus de raison de vivre
   // lorsque ce chantier n'existe plus dans l'Einsatzplanung.
@@ -1256,13 +1287,49 @@ export async function baustelleSidecarsLoeschen(plan, { wer = "Disposition", gru
     kaskadeGeschlossen = !!(zu && zu.geschlossen);
   } catch (e) { console.warn("[cascade] Kaskade-Journal schliessen", e); }
   const altAudit = lese(BAUSTELLE_DELETE_AUDIT_KEY, []);
-  const eintrag = { id: `bst-audit-${Date.now()}`, baustelle: plan.baustelle || null,
+  const altListe = Array.isArray(altAudit) ? altAudit : [];
+  // ============================================================
+  //  24.09.2026 — L'AUDIT D'UNE REPRISE NE S'EMPILE PLUS.
+  //  MESURE EN PRODUCTION : `state:baustelle_delete_audit` portait 109 lignes
+  //  dont 99 de REJEU — 131 Ko — pour quatre suppressions posees les 13 et
+  //  17.09 ; sur le staging, 308 lignes de rejeu, 421 Ko. Une reprise qui ne
+  //  trouve plus rien a supprimer ecrivait une ligne d'audit ENTIERE a chaque
+  //  chargement de page, et de chaque profil : le protocole du Datencenter
+  //  (`modules/datencenter/components/DatencenterView.jsx`, qui le lit dans
+  //  son effet de montage) grossissait d'une ligne pour un geste que personne
+  //  n'avait pose. La reprise d'une MEME cascade tient desormais dans UNE
+  //  ligne, qui COMPTE ses essais et porte la date du premier — rien ne
+  //  s'empile.
+  //  CE QUE CETTE LIGNE NE GARDE PAS, et il faut le dire au lieu d'ecrire
+  //  « rien n'est cache » : elle porte l'etat du DERNIER rejeu. Les comptes
+  //  d'un rejeu precedent — `unvollstaendig`, `bereiche`, `geschrieben`,
+  //  `glocken` — sont REMPLACES, pas conserves, et son `ts` avance pendant que
+  //  sa place dans la liste ne bouge pas. Ce qui a echoue reste nomme
+  //  AILLEURS, branche par branche : `fehler` dans `state:kaskade_journal`, et
+  //  la ligne `kaskade_wiederaufgenommen` du Verlauf. Le protocole du
+  //  Datencenter, lui, ne montre plus que le dernier etat de chaque reprise.
+  //  LA LIGNE DU GESTE HUMAIN (`wiederaufnahme:false`) N'EST JAMAIS TOUCHEE :
+  //  c'est elle qui fait foi. La recherche ci-dessous ne regarde QUE les
+  //  lignes de reprise, et seulement celles de la MEME cascade.
+  //  UNE SEULE LECTURE D'HORLOGE (`auditJetzt`) sert au `ts` et au repli de
+  //  `ersterVersuchAm` : deux lectures dans le meme objet feraient deux
+  //  instants pour un seul fait.
+  // ============================================================
+  const auditJetzt = new Date().toISOString();
+  let alterIndex = -1;
+  if (wiederaufnahme) for (let i = altListe.length - 1; i >= 0; i -= 1) {
+    const a = altListe[i];
+    if (a && a.wiederaufnahme && a.kaskade === kaskade) { alterIndex = i; break; }
+  }
+  const alterVersuch = alterIndex >= 0 ? altListe[alterIndex] : null;
+  const eintrag = { id: alterVersuch ? alterVersuch.id : `bst-audit-${Date.now()}`,
+    baustelle: plan.baustelle || null,
     baustellen: planNamen(plan), wer, grund,
     // Ronde ABC : QUI, avec QUEL droit — et si ce droit a seulement ete
     // DEMANDE. `rolleGeprueft:false` = l'appelant n'a pas declare son role ;
     // l'audit le dit au lieu de laisser croire a un controle qui n'a pas eu lieu.
     drole: drole || null, rolleGeprueft: recht.geprueft,
-    ts: new Date().toISOString(), kaesten: (plan.refs || []).length, bereiche, dateien: fileIds.size,
+    ts: auditJetzt, kaesten: (plan.refs || []).length, bereiche, dateien: fileIds.size,
     // R21 (03.09.2026) : combien de LIGNES d'index sont parties avec eux.
     indexzeilen: indexZeilen.length,
     // R08 (03.09.2026, K-1690/K-1691) : ce que le lot n'a PAS réussi à écrire.
@@ -1282,12 +1349,22 @@ export async function baustelleSidecarsLoeschen(plan, { wer = "Disposition", gru
     // S77, moitie DOCUMENTS : combien de pieces sont passees `archiviert` au
     // Datencenter — originaux intacts, origine conservee. Zero n'est pas un
     // aveu : un chantier sans piece n'en archive aucune.
-    archiviert };
+    archiviert,
+    // Combien de fois CETTE reprise a rejoue, et depuis quand. Le compte
+    // remplace la pile : une ligne par cascade reprise, jamais une ligne par
+    // ouverture de page. Zero sur un geste humain — il n'a rien rejoue.
+    wiederaufnahmeVersuche: wiederaufnahme
+      ? ((alterVersuch && alterVersuch.wiederaufnahmeVersuche) || 0) + 1 : 0,
+    ersterVersuchAm: wiederaufnahme
+      ? ((alterVersuch && (alterVersuch.ersterVersuchAm || alterVersuch.ts)) || auditJetzt)
+      : auditJetzt };
   let auditFehler = null;
   // L'audit s'écrit MÊME quand le lot est tombé : c'est précisément le cas où
   // il fait foi (K-1690 : l'écran ne montrait qu'un toast, le disque rien).
   try {
-    await sSet(BAUSTELLE_DELETE_AUDIT_KEY, [...(Array.isArray(altAudit) ? altAudit : []), eintrag]);
+    await sSet(BAUSTELLE_DELETE_AUDIT_KEY, alterVersuch
+      ? altListe.map((a, i) => (i === alterIndex ? eintrag : a))
+      : [...altListe, eintrag]);
   } catch (e) { auditFehler = e; }
   // La trace universelle (cahier §1) reçoit l'acte de suppression. Le champ
   // s'appelle `geloescht`, PAS `baustelle(n)` : une cascade ULTÉRIEURE d'un
@@ -1383,7 +1460,12 @@ export async function baustelleSidecarsLoeschen(plan, { wer = "Disposition", gru
 //  il a été vérifié quand l'intention s'est écrite, et le journal a gardé le
 //  `drole` de ce moment-là. C'est lui qu'on repasse, jamais un droit neuf.
 // ============================================================
-export async function baustelleKaskadenWiederaufnehmen(weeks = null, { wer = null } = {}) {
+// 24.09.2026 — `jetzt` / `abklingzeit` TRAVERSENT jusqu'au journal. Sans ce
+//  passage, l'Abklingzeit n'aurait eu aucun reglage et aucun banc n'aurait pu
+//  jouer son contre-essai : une porte qu'on ne peut pas mesurer n'est pas une
+//  porte. L'appelant normal (`OfflineLeiste`) ne les passe pas.
+export async function baustelleKaskadenWiederaufnehmen(weeks = null,
+  { wer = null, jetzt, abklingzeit } = {}) {
   // Les semaines ne se lisent QUE s'il y a quelque chose a reprendre. Cette
   // porte est appelee a CHAQUE demarrage : quand le journal est vide (le cas
   // normal), elle coute UNE lecture, jamais le plan entier.
@@ -1417,7 +1499,7 @@ export async function baustelleKaskadenWiederaufnehmen(weeks = null, { wer = nul
           zweige: eintrag.zweige || [], nachgeholt: offeneZweigeVor(eintrag) } });
     } catch { /* la trace ne fait jamais echouer la reprise */ }
     return ergebnis;
-  });
+  }, { jetzt, abklingzeit });
 }
 /** Les branches qui manquaient AVANT la reprise — lues sur l'entree telle
  *  qu'elle etait, pour que la trace dise ce qui a ete rattrape. */
