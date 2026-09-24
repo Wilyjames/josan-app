@@ -653,6 +653,36 @@ async function frageSchliessen(page) {
   return { geklickt, zu: zu.ok };
 }
 
+/** 24.09.2026 — ON NE CONFIRME JAMAIS UNE QUESTION QU ON N A PAS POSEE.
+ *
+ *  Ce lot porte SIX portes qui ouvrent une boite (`master-backup-restaurer`,
+ *  `-rueckgaengig`, `-mois-reouvert`, `master-dashboards-zuruecksetzen`,
+ *  `master-baustellen-waisen`, `master-protokolle-leeren`), et
+ *  `frageBestaetigen` (plus haut dans ce fichier) lit et confirme QUELLE QUE
+ *  SOIT la boite presente : elle ne sait pas dire si c est la SIENNE ou une
+ *  boite laissee par une fonction PRECEDENTE dont le propre
+ *  `frageSchliessen` aurait echoue. C est exactement le mecanisme que ce
+ *  fichier decrit deja pour `master-baustellen-waisen` (voir son en-tete,
+ *  plus bas) : « l ancre suivante cliquait son propre bouton par-dessus le
+ *  voile, une seconde boite s empilait, frageLesen rendait la PREMIERE
+ *  [...] et une confirmation armee aurait recopie le mot [...] puis lance
+ *  le nettoyage des chantiers a la place du vidage des protocoles ». Ce
+ *  recit ne couvre qu UNE des six portes de ce lot ; le meme risque existe
+ *  entre chacune des cinq autres. `master-3.mjs` a ce garde
+ *  (`keineModaleOffen`) depuis la meme decouverte ; on le pose ici aussi. */
+async function keineModaleOffen(page) {
+  const m = await frageLesen(page);
+  if (!m) return { ok: true };
+  const zu = await frageSchliessen(page);
+  return { ok: false, gelesen: m,
+    grund: `une boite de decision etait DEJA ouverte a l arrivee de cette fonction : « ${m.titel || "sans titre"}`
+      + ` / ${(m.text || "").slice(0, 160)} »` + (m.wort ? ` (mot exige : ${m.wort})` : "")
+      + `. Elle vient d une fonction precedente de ce lot. ${zu.zu ? "Elle a ete ANNULEE et rien n a ete ecrit."
+        : "Elle n a PAS pu etre fermee : A FERMER A LA MAIN avant de rejouer."}`
+      + " Cette fonction ne joue pas : confirmer une question qu on n a pas posee est le chemin par lequel ce lot a"
+      + " failli confondre deux portes destructrices." };
+}
+
 // ------------------------------------------------------------
 //  LECTURE DES SECTIONS DE L ECRAN
 // ------------------------------------------------------------
@@ -1696,6 +1726,8 @@ export const GESTE = {
   "master-backup-restaurer": async (page, o) => {
     const start = await aufDiagnose(page, o);
     if (!start.ok) return { statut: "BLOCKED", lu: start, grund: start.grund };
+    const frei = await keineModaleOffen(page);
+    if (!frei.ok) return { statut: "BLOCKED", lu: frei.gelesen, grund: frei.grund };
 
     const werkzeuge = await werkzeugeLesen(page, SEK.sicherung);
     if (!werkzeuge) return { statut: "BLOCKED", lu: null, grund: "aucune section « DATENSICHERUNG & WIEDERHERSTELLUNG » (💾) sur l ecran Diagnose" };
@@ -1900,6 +1932,8 @@ export const GESTE = {
   "master-backup-rueckgaengig": async (page, o) => {
     const start = await aufDiagnose(page, o);
     if (!start.ok) return { statut: "BLOCKED", lu: start, grund: start.grund };
+    const frei = await keineModaleOffen(page);
+    if (!frei.ok) return { statut: "BLOCKED", lu: frei.gelesen, grund: frei.grund };
 
     const werkzeuge = await werkzeugeLesen(page, SEK.sicherung);
     if (!werkzeuge) return { statut: "BLOCKED", lu: null, grund: "aucune section « DATENSICHERUNG & WIEDERHERSTELLUNG » (💾) sur l ecran Diagnose" };
@@ -2074,6 +2108,8 @@ export const GESTE = {
   "master-backup-mois-reouvert": async (page, o) => {
     const start = await aufDiagnose(page, o);
     if (!start.ok) return { statut: "BLOCKED", lu: start, grund: start.grund };
+    const frei = await keineModaleOffen(page);
+    if (!frei.ok) return { statut: "BLOCKED", lu: frei.gelesen, grund: frei.grund };
 
     const werkzeuge = await werkzeugeLesen(page, SEK.sicherung);
     if (!werkzeuge) return { statut: "BLOCKED", lu: null, grund: "aucune section « DATENSICHERUNG & WIEDERHERSTELLUNG » (💾) sur l ecran Diagnose" };
@@ -2277,6 +2313,8 @@ export const GESTE = {
   "master-dashboards-zuruecksetzen": async (page, o) => {
     const start = await aufDiagnose(page, o);
     if (!start.ok) return { statut: "BLOCKED", lu: start, grund: start.grund };
+    const frei = await keineModaleOffen(page);
+    if (!frei.ok) return { statut: "BLOCKED", lu: frei.gelesen, grund: frei.grund };
 
     const adminVorher = await adminWerkzeugeLesen(page);
     if (!adminVorher || !adminVorher.knoepfe) {
@@ -2409,6 +2447,8 @@ export const GESTE = {
   "master-baustellen-waisen": async (page, o) => {
     const start = await aufDiagnose(page, o);
     if (!start.ok) return { statut: "BLOCKED", lu: start, grund: start.grund };
+    const frei = await keineModaleOffen(page);
+    if (!frei.ok) return { statut: "BLOCKED", lu: frei.gelesen, grund: frei.grund };
 
     const adminVorher = await adminWerkzeugeLesen(page);
     if (!adminVorher || !adminVorher.knoepfe || adminVorher.knoepfe.length < 3) {
@@ -2627,6 +2667,8 @@ export const GESTE = {
   "master-protokolle-leeren": async (page, o) => {
     const start = await aufDiagnose(page, o);
     if (!start.ok) return { statut: "BLOCKED", lu: start, grund: start.grund };
+    const frei = await keineModaleOffen(page);
+    if (!frei.ok) return { statut: "BLOCKED", lu: frei.gelesen, grund: frei.grund };
 
     const adminVorher = await adminWerkzeugeLesen(page);
     if (!adminVorher || !adminVorher.knoepfe || adminVorher.knoepfe.length < 3) {

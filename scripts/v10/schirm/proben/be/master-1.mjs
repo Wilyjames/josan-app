@@ -533,6 +533,41 @@ const frageAbbrechen = (page) => page.evaluate(() => {
   return true;
 }).catch(() => false);
 
+/** 24.09.2026 — ON NE CONFIRME JAMAIS UNE QUESTION QU ON N A PAS POSEE.
+ *
+ *  `frageBestaetigen` lit et confirme QUELLE QUE SOIT la boite `.frage-box`
+ *  presente a l ecran : elle ne sait pas distinguer la sienne d une boite
+ *  laissee par une fonction PRECEDENTE de ce lot, dont le propre
+ *  `frageAbbrechen` aurait echoue (plusieurs branches de ce fichier nomment
+ *  deja ce risque : « A FERMER A LA MAIN »). C est le chemin exact que
+ *  l en-tete de `master-baustellen-waisen` (master-2.mjs) decrit pour ce
+ *  meme lot : « l ancre suivante cliquait son propre bouton par-dessus le
+ *  voile, une seconde boite s empilait, frageLesen rendait la PREMIERE
+ *  [...] et une confirmation armee aurait [...] lance le nettoyage des
+ *  chantiers a la place du vidage des protocoles ». Sur ce lot, la meme
+ *  boite pourrait tout aussi bien etre celle du WERKSRESET : le motif de
+ *  « Fehler-Journal leeren » s ecrirait alors dans la question qui efface
+ *  le monde de la campagne. `master-3.mjs` a ce garde (`keineModaleOffen`)
+ *  depuis la meme decouverte ; on le pose ici pour les portes de ce lot qui
+ *  ouvrent une boite (Werksreset, Journal leeren, Backfill, Lese-Umschalter,
+ *  v2-Rollen).
+ *
+ *  Rend `{ ok:true }` quand l ecran est libre. Sinon, la boite etrangere est
+ *  ANNULEE (jamais confirmee) et l appelant rend BLOCKED en la nommant. */
+async function keineModaleOffen(page) {
+  const m = await frageLesen(page);
+  if (!m) return { ok: true };
+  await frageAbbrechen(page);
+  const zu = await warteBis(() => frageLesen(page), (x) => !x, { sekunden: 10, pas: 300 });
+  return { ok: false, gelesen: m,
+    grund: `une boite de decision etait DEJA ouverte a l arrivee de cette fonction : « ${m.titel || "sans titre"}`
+      + ` / ${(m.text || "").slice(0, 160)} »` + (m.wort ? ` (mot exige : ${m.wort})` : "")
+      + `. Elle vient d une fonction precedente de ce lot. ${zu.ok ? "Elle a ete ANNULEE et rien n a ete ecrit."
+        : "Elle n a PAS pu etre fermee : A FERMER A LA MAIN avant de rejouer."}`
+      + " Cette fonction ne joue pas : confirmer une question qu on n a pas posee est le chemin par lequel ce lot a"
+      + " failli confondre deux portes destructrices (voir l en-tete de master-baustellen-waisen, master-2.mjs)." };
+}
+
 // ------------------------------------------------------------
 //  LECTURE DES SECTIONS DE L ECRAN DIAGNOSE
 // ------------------------------------------------------------
@@ -1091,6 +1126,8 @@ export const GESTE = {
     await anfangLot(page);
     const nav = await zumSchirm(page, o, SCHIRM.diagnose);
     if (!nav.ok) return { statut: "BLOCKED", lu: nav, grund: nav.grund };
+    const frei = await keineModaleOffen(page);
+    if (!frei.ok) return { statut: "BLOCKED", lu: frei.gelesen, grund: frei.grund };
 
     // La garde de la fiche se mesure AVANT de la lever : demo allumee, le
     // bouton doit etre ferme et DIRE pourquoi.
@@ -1375,6 +1412,8 @@ export const GESTE = {
     await anfangLot(page);
     const nav = await zumSchirm(page, o, SCHIRM.diagnose);
     if (!nav.ok) return { statut: "BLOCKED", lu: nav, grund: nav.grund };
+    const frei = await keineModaleOffen(page);
+    if (!frei.ok) return { statut: "BLOCKED", lu: frei.gelesen, grund: frei.grund };
     const { heil, blockiert } = await heilOderBlockiert(page, o);
     if (blockiert) return blockiert;
 
@@ -1615,6 +1654,8 @@ export const GESTE = {
     await anfangLot(page);
     const nav = await zumSchirm(page, o, SCHIRM.diagnose);
     if (!nav.ok) return { statut: "BLOCKED", lu: nav, grund: nav.grund };
+    const frei = await keineModaleOffen(page);
+    if (!frei.ok) return { statut: "BLOCKED", lu: frei.gelesen, grund: frei.grund };
     const { heil, blockiert } = await heilOderBlockiert(page, o);
     if (blockiert) return blockiert;
 
@@ -1742,6 +1783,8 @@ export const GESTE = {
     await anfangLot(page);
     const nav = await zumSchirm(page, o, SCHIRM.diagnose);
     if (!nav.ok) return { statut: "BLOCKED", lu: nav, grund: nav.grund };
+    const frei = await keineModaleOffen(page);
+    if (!frei.ok) return { statut: "BLOCKED", lu: frei.gelesen, grund: frei.grund };
     const { heil, blockiert } = await heilOderBlockiert(page, o);
     if (blockiert) return blockiert;
     if (!(await synchroLesen(page))) return { statut: "BLOCKED", lu: { heil }, grund: "la carte « Synchronisation / Echtzeit » (🔄) n est pas rendue sur l ecran Diagnose" };
@@ -1879,6 +1922,8 @@ export const GESTE = {
     await anfangLot(page);
     const nav = await zumSchirm(page, o, SCHIRM.diagnose);
     if (!nav.ok) return { statut: "BLOCKED", lu: nav, grund: nav.grund };
+    const frei = await keineModaleOffen(page);
+    if (!frei.ok) return { statut: "BLOCKED", lu: frei.gelesen, grund: frei.grund };
     const { heil, blockiert } = await heilOderBlockiert(page, o);
     if (blockiert) return blockiert;
     const start = await synchroLesen(page);

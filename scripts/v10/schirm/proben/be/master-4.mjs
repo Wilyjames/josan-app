@@ -730,6 +730,23 @@ export const GESTE = {
   // ==========================================================
   "master-mois-reouvrir": async (page, o) => {
     await anfangLot(page);
+    // 24.09.2026 — ON NE CONFIRME JAMAIS UNE QUESTION QU ON N A PAS POSEE.
+    // `master-speicher-freigeben`, l ancre precedente du plan sur cette meme
+    // page (S189), ouvre elle aussi une boite et peut echouer a la refermer
+    // — elle le dit elle-meme : « A FERMER A LA MAIN avant tout autre geste
+    // sur ce poste ». Si cette boite-la restait ouverte, le clic de CETTE
+    // fonction sur « Öffnen » pourrait tomber a cote et `frageAbwarten` plus
+    // bas lirait alors la boite ETRANGERE — le motif de la reouverture
+    // ecrit dans la question de liberation des Leistungsnachweise, ou
+    // l inverse. C est le meme risque que l en-tete de
+    // `master-baustellen-waisen` (master-2.mjs) decrit pour son propre lot ;
+    // on verifie donc que l ecran est libre avant d y toucher.
+    const dejaOuverte = await frageLage(page).catch(() => null);
+    if (dejaOuverte) {
+      const zu = await frageNein(page);
+      return { statut: "BLOCKED", lu: { boite_etrangere: dejaOuverte, fermeture: zu },
+        grund: `une boite de decision etait DEJA ouverte a l arrivee de cette fonction (« ${dejaOuverte.titel || "sans titre"} ») : elle vient d une fonction precedente de ce plan (probablement master-speicher-freigeben, meme page S189). ${zu.ok ? "Elle a ete ANNULEE et rien n a ete ecrit." : "Elle n a PAS pu etre fermee : A FERMER A LA MAIN avant de rejouer."} Cette fonction ne joue pas : confirmer une question qu on n a pas posee est le chemin par lequel ce lot a failli confondre deux portes destructrices.` };
+    }
     const jetzt = await monatJetzt(page);
     const davor = monatDavor(jetzt);
 
