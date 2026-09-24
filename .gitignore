@@ -111,3 +111,13 @@ outputs/
 
 # 23.09.2026 : sortie du Vorspiel de be-treiben (ligne entiere du verdict chefin-monat-oeffnen), regeneree a chaque tour
 docs/AUTOPILOT/VT2609/PROBE/.vorspiel-monat.json
+
+# 24.09.2026 : la porte qui empeche les deux mondes de diverger.
+#   .deploy-zeuge.json  ecrit par la bascule staging APRES un wrangler sain,
+#                       il prouve que ce build y est parti pendant que le bord
+#                       de Cloudflare converge encore ;
+#   .deploy-journal.log une publication de production SEULE, avec son motif.
+# Les deux sont locaux a la machine qui bascule : ils n ont rien a faire
+# dans un commit, et un temoin partage mentirait pour les autres.
+.deploy-zeuge.json
+.deploy-journal.log

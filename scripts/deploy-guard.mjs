@@ -156,3 +156,89 @@ const attendu = ATTENDU[CIBLE];
 console.log(`✓ Build unique vérifié : il porte les deux mondes (${hotes.join(", ")}) et choisit par l'hôte`
   + ` — publication « ${CIBLE} » (${attendu.worker}).`);
 console.log(`✓ Deux clefs distinctes présentes (${[...porteurs].join(", ")}) — jamais imprimées.`);
+
+// ------------------------------------------------------------
+//  24.09.2026 · LES DEUX MONDES NE DOIVENT PLUS DIVERGER.
+//
+//  MESURE du jour : à 14 h 12 la production servait index-B1m_uECL.js et le
+//  staging index-CHFQuPkj.js, un paquet de plusieurs heures plus ancien. Un
+//  SEUL build sert pourtant les deux mondes depuis le 10.09. La cause n'est
+//  pas technique : `npm run deploy` ne publie que la production, et la
+//  commande courte finit toujours par être prise. ORDRE DE WILFRID, verbatim :
+//  « ca ne doit plus diverger ».
+//
+//  Un staging en retard ne ment pas seulement sur lui-même : il ment sur
+//  toutes les preuves qu'on y prend. On ferme donc la porte, au lieu
+//  d'afficher un avertissement de plus — un avertissement finit ignoré.
+//
+//  La décision elle-même est PURE et se mesure au banc n°459
+//  (scripts/lib/divergenz.mjs) ; ici on ne fait que lui apporter les faits.
+// ------------------------------------------------------------
+if (CIBLE === "produktion") {
+  const { entscheide, LESUNGEN_NOETIG } = await import("./lib/divergenz.mjs");
+  const { paketAusDist, zeugeLesen, JOURNAL_DATEI } = await import("./lib/divergenz-datei.mjs");
+
+  // L'adresse réellement servie par le Worker de staging. Elle n'a PAS de route
+  // sur josan-cockpit.de : staging.josan-cockpit.de ne se résout pas, et s'en
+  // servir donnerait un refus fantôme à chaque bascule.
+  const STAGING_URL = "https://josan-app-staging.josan-cockpit.workers.dev";
+
+  const racine = process.cwd();
+  const paket = paketAusDist(racine);
+  const zeuge = zeugeLesen(racine);
+  const iMotiv = process.argv.indexOf("--nur-produktion");
+  const motiv = iMotiv >= 0 ? String(process.argv[iMotiv + 1] || "").trim() : "";
+
+  const stagingPaketLesen = async () => {
+    try {
+      const r = await fetch(`${STAGING_URL}/?v=${Date.now()}${Math.random()}`,
+        { headers: { "cache-control": "no-cache" }, signal: AbortSignal.timeout(15000) });
+      if (!r.ok) return "";
+      const m = (await r.text()).match(/index-[A-Za-z0-9_-]+\.js/);
+      return m ? m[0] : "";
+    } catch { return ""; }
+  };
+
+  // Chemin rapide : quand le témoin local est frais, le bord n'a plus rien à
+  // dire — et c'est le cas normal d'un `npm run deploy:beide`.
+  const schnell = entscheide({ paket, zeuge, jetzt: Date.now(), stagingLesungen: [], motiv: "" });
+  const lesungen = [];
+  if (!schnell.ok) {
+    process.stdout.write("  … lecture du staging (trois fois, le bord converge lentement) ");
+    for (let k = 0; k < LESUNGEN_NOETIG; k++) {
+      if (k) await new Promise((r) => setTimeout(r, 4000));
+      lesungen.push(await stagingPaketLesen());
+      process.stdout.write(".");
+    }
+    process.stdout.write("\n");
+  }
+
+  const urteil = entscheide({ paket, zeuge, jetzt: Date.now(), stagingLesungen: lesungen, motiv });
+
+  if (!urteil.ok) {
+    console.error("\n╔══════════════════════════════════════════════════════╗");
+    console.error("║  DÉPLOIEMENT REFUSÉ — LES DEUX MONDES DIVERGERAIENT  ║");
+    console.error("╚══════════════════════════════════════════════════════╝");
+    console.error(urteil.grund);
+    console.error("");
+    console.error("Publier les DEUX mondes avec le même build :");
+    console.error("    npm run deploy:beide");
+    console.error("");
+    console.error("Et si la production seule est vraiment voulue, il faut l'écrire,");
+    console.error("AVANT de publier, car le motif doit exister avant le geste :");
+    console.error("    node scripts/deploy-guard.mjs produktion --nur-produktion \"le motif\"");
+    console.error("    npx wrangler deploy");
+    console.error("Le motif est obligatoire, il est affiché et journalisé.\n");
+    process.exitCode = 1;
+  } else if (urteil.weg === "motiv") {
+    const ligne = `${new Date().toISOString()} PRODUKTION SEULE paket=${paket} ${urteil.grund}`;
+    try { fs.appendFileSync(path.join(racine, JOURNAL_DATEI), ligne + "\n", "utf8"); } catch { /* le journal ne bloque pas */ }
+    console.warn("");
+    console.warn("⚠  PRODUCTION SEULE, ASSUMÉE — le staging restera derrière.");
+    console.warn("   " + urteil.grund);
+    console.warn("   Écrit dans " + JOURNAL_DATEI + ".");
+    console.warn("");
+  } else {
+    console.log(`✓ Les deux mondes resteront identiques — ${urteil.grund}`);
+  }
+}
