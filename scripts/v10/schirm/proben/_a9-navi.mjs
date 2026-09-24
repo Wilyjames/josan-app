@@ -26,6 +26,7 @@
 import { klickText, schirmLesen, schirmDeutung } from "../../gemeinsam.mjs";
 import { MESURE_ECRAN } from "./_lohn-ecran-mesure.mjs";
 import { l2Urteil } from "./_a9-daumen.mjs";
+import { ladewacheSchliessen } from "../ladewache.mjs";
 
 /** Le role master/Administrator, actif — copie du geste de
  *  `lohn-ecran-oeil` (le groupe PROTOKOLL n'existe que pour lui). */
@@ -142,6 +143,12 @@ export async function naviZu(page, o, gruppe, eintrag, opts = {}) {
     if (bereit.s >= 1 && o && typeof o.mesure === "function") {
       o.mesure(`navi_menu_abgewartet_${String(eintrag)}`.toLowerCase().replace(/[^a-z0-9]+/g, "_"), { s: bereit.s, versuch });
     }
+    // 24.09.2026 — UN DOCUMENT NEUF (rechargement de la recette, ou du
+    // service worker pendant le geste) porte une fenetre de chargement de la
+    // Sentinelle NEUVE, et les clics qui suivent sont des `element.click()`
+    // qui ne la ferment pas. Le geste neutre la ferme avant eux ; sur un
+    // document deja ferme, il coute une lecture et ne clique pas.
+    await ladewacheSchliessen(page, o, { wo: "navi" });
     r = await naviZuEinmal(page, o, gruppe, eintrag, opts);
     if (r.ok) return versuch ? { ...r, zweiter_versuch: true } : r;
     // La barre est-elle encore la ? Oui : le refus est un fait du menu rendu.

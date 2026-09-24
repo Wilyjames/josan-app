@@ -17,6 +17,9 @@ import { kampagneKarteLesen, kampagneCoffreVorhanden, anmeldenVt2609ImFenster } 
 // 24.09.2026 — l etat de l ecran se NOMME par la lecture de la page de garde
 // (une seule grille pour l instrument et pour les recettes).
 import { schirmLesen, schirmDeutung } from "../../gemeinsam.mjs";
+// 24.09.2026 — le geste neutre qui ferme la fenetre de chargement de la
+// Sentinelle apres chaque chargement de l instrument.
+import { ladewacheSchliessen } from "../ladewache.mjs";
 
 const lis = (rel) => JSON.parse(readFileSync(fileURLToPath(new URL(rel, import.meta.url)), "utf8"));
 export const ORAKEL = lis("../../../../src/__tests__/vt2609/welt/orakel.json");
@@ -132,6 +135,14 @@ export async function anfang(page, o) {
     + (anfang.zweiteChance ? ` ; seconde chance dans la fenetre : ${anfang.zweiteChance.grund}` : "")
     + (anfang.swRuhe && anfang.swRuhe.navigiert ? " ; apres le rechargement impose par le service worker" : "");
   if (!maison.ok) return false;
+  // 24.09.2026 — LA FENETRE DE CHARGEMENT DE LA SENTINELLE SE FERME ICI, PAR
+  // UN VRAI GESTE, juste avant le premier acte de l instrument (le choix du
+  // profil d `assurerAdministrator`, l envoi de la file, la premiere
+  // recette) : un `element.click()` ne la fermait jamais, et ce que la
+  // recette faisait ecrire passait pour une ecriture de l app au chargement
+  // (S1). Le point est un fond prouve inerte ; aucun point sur, aucun clic
+  // (voir ../ladewache.mjs).
+  await ladewacheSchliessen(page, o, { wo: "anfang" });
   // 24.09.2026 — le compte connecte SANS fiche (impasse « Kein Mitarbeiter-
   // Datensatz ») n a ni barre laterale ni tabbar : il n y a rien a assurer, et
   // `assurerAdministrator` y rendrait un rouge de cadre. La recette de
@@ -335,6 +346,12 @@ export async function nachDemNeuladen(page, o, { sekunden = 240 } = {}) {
     return { ok: false, s: s(), lage,
       grund: `ni barre laterale, ni choix du profil, ni formulaire de connexion ${s()} s apres le rechargement (etat « ${lage.zustand} », ecran : « ${lage.titel || "illisible"} »)` };
   }
+  // 24.09.2026 — le rechargement a pose une fenetre de chargement NEUVE : le
+  // geste neutre la ferme avant le premier acte de l instrument (le choix du
+  // profil, la relecture de la recette). Le chemin du formulaire plus haut
+  // n en a pas besoin : la connexion tape et clique pour de vrai
+  // (`page.click`, `page.type`), ce qui la ferme deja. Voir ../ladewache.mjs.
+  await ladewacheSchliessen(page, o, { wo: "nach_dem_neuladen" });
   if (lage.zustand === "profilwahl") {
     const rolle = await assurerAdministrator(page, o).catch(() => false);
     if (!rolle) return { ok: false, s: s(), grund: "le role Administrator n a pas pu etre repris apres le rechargement (porte « Profil wählen »)" };

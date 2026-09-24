@@ -103,6 +103,7 @@ import { anmeldenImFenster, coffreVorhanden } from "../oeil/anmeldung-im-fenster
 import { laufVerdikt, messungVerdikt, daumenVerdikt } from "./verdikt.mjs";
 import { kontextUeberleben } from "./kontext-ueberleben.mjs";
 import { spracheFestlegen } from "./sprache-festlegen.mjs";
+import { ladewacheSchliessen } from "./ladewache.mjs";
 // K-1948 (04.09.2026) — une SECONDE ligne, deliberement : la ligne
 // ci-dessus est relue mot pour mot par le banc de K-1928
 // (agenten-fix-instrument-k1928-daumen-ohne-ziel.test.js, ⑦ « la loi est
@@ -383,7 +384,23 @@ if (KAMERA) console.log(`  caméra : factice depuis ${KAMERA}`
   + ` (BarcodeDetector polyfillé par jsQR — décodage réel, aucun texte reposé d'avance)`);
 
 let profilwahlGeklickt = null;   // null = jamais rencontree ; true/false = clic rendu
+// 24.09.2026 — LA PAGE DE GARDE FAIT ECRIRE L APP. Le choix du profil
+// ci-dessous est un ACTE de l instrument, par `element.click()` (`klickText`,
+// gemeinsam.mjs) : il ne ferme pas la fenetre de chargement de la Sentinelle
+// (src/lib/sentinelle.js l.91-92 n ecoute que pointerdown et keydown), et ce
+// que la coquille ainsi montee ecrit dans la fenetre (les Waechter de la
+// barre, legacy/App.jsx l.3296-3313, deposent leurs relances des le montage)
+// etait inscrit « schreiben_beim_laden » comme si l app avait ecrit seule. Le
+// geste neutre (./ladewache.mjs) ferme la fenetre juste avant le choix ; ce
+// qu il a fait est porte au rapport (`profilwahl.ladewache`).
+let gardeLadewache = null;
 const durchDieProfilwahl = async (page) => {
+  gardeLadewache = await ladewacheSchliessen(page, null, { wo: "page_de_garde" });
+  if (!gardeLadewache.schon) {
+    console.log(`  profil : fenetre de chargement de la Sentinelle ${gardeLadewache.geschlossen
+      ? `fermee par un geste neutre (${gardeLadewache.x}/${gardeLadewache.y} sur ${gardeLadewache.ziel})`
+      : `NON fermee : ${gardeLadewache.grund}`}`);
+  }
   profilwahlGeklickt = await klickText(page, PROFIL_NAME);
   console.log(`  profil : porte « Profil wählen » rencontree — clic sur « ${PROFIL_NAME} » ${profilwahlGeklickt ? "RENDU" : "IMPOSSIBLE (aucune tuile ne porte ce nom)"}`);
   return profilwahlGeklickt;
@@ -958,6 +975,9 @@ try {
       angetroffen: profilwahlGeklickt !== null,
       durchschritten: profilwahlGeklickt === true,
       durch_die_garde: !!schirm.profilwahlDurchschritten,
+      // 24.09.2026 — le geste neutre avant le choix du profil (null : la porte
+      // n a pas ete rencontree, rien n a ete clique).
+      ladewache: gardeLadewache,
     };
     console.log(`  profil : ${PROFIL}`);
     console.log(`  profil : session ${rapport.sitzung} a l'ECRAN`
