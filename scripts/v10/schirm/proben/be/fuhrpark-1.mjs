@@ -66,6 +66,13 @@
 //     compter), puis supprime dans la meme fonction, pour qu aucune fiche du
 //     monde ne parte a la corbeille (« Es gibt keinen Papierkorb für
 //     Fahrzeuge ») ;
+//   · `BE-FP1 K<marque du lauf>` — la voiture du radar 💡
+//     (`fuhrpark-unnoetige-kosten`) : plaque NEUVE a chaque lauf, vierge de
+//     conducteur et de periode, avec UNE position Kfz-Kosten du mois posee sur
+//     elle. C est la seule facon de remplir le motif « kaum genutzt » sans
+//     retirer sa voiture a personne — les huit du monde et `BE-FP1 A` portent
+//     tous une Zuordnung du mois. Les DEUX semences sont retirees a la sortie,
+//     sur tous les chemins ;
 //   · le permis du conducteur du lot — choisi au JOUR DU LAUF par
 //     `fahrerWaehlen` (sans vehicule du monde, present ce jour-la) et pose
 //     UNIQUEMENT si sa ligne est vide. Les quatre ancres de Zuordnung
@@ -77,10 +84,20 @@
 //     posee sur `BE-FP1 A` (effacee par l ancre qui porte cette suppression),
 //     les deux Einstellungen de Verbrauch (reposees ET relues APRES un
 //     rechargement — sans cette preuve, l ancre est rouge), les fiches
-//     `BE-FP1 N…` et `BE-FP1 X` ;
+//     `BE-FP1 N…`, `BE-FP1 X` et `BE-FP1 K…` avec sa ligne de cout ;
 //   · laisse : `BE-FP1 A`, et le permis pose sur une ligne vide. Un chemin de
 //     sortie en FAIL peut aussi laisser une fiche `BE-FP1 N…` : le menage le
 //     dit alors dans `lu.aufgeraeumt.rest_im_parc`, il ne se tait pas.
+//
+//  ET UN MENAGE NE CONCLUT JAMAIS SUR UNE LISTE QU IL N A PAS LUE (relecture
+//  du 24.09). `kartenLesen` rend `[]` tant que la section 🚙 charge, et `[]`
+//  est VRAI : un garde `if (!alle)` laissait passer « rien a retirer » sur un
+//  ecran vide, et le registre ecrivait `aufgeraeumt: {ok:true}` pendant que la
+//  fiche restait dans le monde. Les deux menages de `fuhrpark-unnoetige-kosten`
+//  attendent donc leur ecran (`fahrzeugListeAbwarten`, `kostenLedgerAbwarten`),
+//  refusent de juger sur un parc ou un ledger vides, et FINISSENT par la
+//  preuve de LEUR PROPRE OBJET — la plaque et sa ligne — jamais par l absence
+//  de cible.
 //
 //  CE QUE LE LOT NE FAIT JAMAIS. Il ne supprime, n annule, n ecrase et ne
 //  rouvre AUCUN objet trouve dans le monde. Les gardes sont dans le code, pas
@@ -185,6 +202,21 @@ const KZ_WEG = "BE-FP1 X";
  *  sortant : c est un objet fabrique par le lot, sa perte ne coute rien. */
 const LAUF_MARKE = Date.now().toString(36).slice(-5).toUpperCase();
 const KZ_NEU = `BE-FP1 N${LAUF_MARKE}`;
+
+/** LE VEHICULE DU RADAR (S111, `fuhrpark-unnoetige-kosten`).
+ *
+ *  Le seul motif que le radar 💡 peut encore rendre demande un vehicule QUI
+ *  N A AUCUNE Zuordnung sur le mois courant (voir le bloc de contre-
+ *  verification qui precede les outils Kfz-Kosten). Ni les huit vehicules du
+ *  monde, ni « BE-FP1 A » ne peuvent l etre : les huit portent une periode
+ *  ouverte depuis le 22.09, et « BE-FP1 A » porte les periodes que les ancres
+ *  de Zuordnung de ce lot lui ont posees. L ancre amene donc SA voiture, comme
+ *  `fuhrpark-fahrzeug-anlegen` amene la sienne : plaque NEUVE a chaque lauf,
+ *  jamais une plaque du monde, retiree en sortant. Le prefixe est distinct de
+ *  `BE-FP1 N…` (anlegen), `BE-FP1 A` (Pruefwagen) et `BE-FP1 X` (loeschen), de
+ *  sorte que le menage de cette ancre ne peut emporter la fiche d une autre. */
+const KZ_RADAR_PRAEFIX = "BE-FP1 K";
+const KZ_RADAR = `${KZ_RADAR_PRAEFIX}${LAUF_MARKE}`;
 
 /** LA TRACE QUE LE LOT LAISSE DANS LE CHAMP DU MOTIF.
  *
@@ -346,6 +378,54 @@ async function karteAbwarten(page, sigel, kz, { da = true, sekunden = 45 } = {})
     if (jetzt === da) return { ...letzte, gewartet_s: Math.round((Date.now() - t0) / 100) / 10 };
     if (Date.now() - t0 > sekunden * 1000) return { ...letzte, gewartet_s: Math.round((Date.now() - t0) / 100) / 10, abgelaufen: true };
     await warten(800);
+  }
+}
+
+/** L ETAT DE CHARGEMENT DE LA SECTION 🚙, lu DANS la section et non dans la
+ *  page : `.kf-liste` existe sur cinq autres ecrans du module, et un releve
+ *  fait a la racine du document repondrait « la liste est posee » depuis
+ *  n importe lequel d entre eux. */
+const fahrzeugListeLage = (page) => page.evaluate(() => {
+  const nu = (s) => String(s || "").replace(/\s+/g, " ").trim();
+  const ohne = (s) => nu(s).replace(/️/g, "");
+  const s = [...document.querySelectorAll("section.sec")]
+    .find((x) => ohne((x.querySelector(".sec-n") || {}).innerText) === "🚙");
+  if (!s) return { sektion: false, laedt: false, liste: false, karten: 0 };
+  return { sektion: true,
+    laedt: !!s.querySelector(".kf-laden"),
+    liste: !!s.querySelector(".kf-liste"),
+    karten: [...s.querySelectorAll(".kf-item")].filter((k) => !k.classList.contains("blau")).length };
+});
+
+/** ATTEND QUE LA SECTION 🚙 AIT FINI DE CHARGER — le squelette `.kf-laden`
+ *  parti ET la liste `.kf-liste` posee (FuhrparkBereich.jsx l.464 et 470).
+ *
+ *  24.09.2026, RELECTURE — POURQUOI CETTE ATTENTE EST UN OUTIL ET NON UNE
+ *  POLITESSE. Entre le moment ou la section est rendue et celui ou ses cartes
+ *  arrivent, `fp.laedt` est vrai : la section existe, la liste est VIDE, et
+ *  `kartenLesen` rend `[]`. Or `[]` est VRAI au sens de JavaScript : un garde
+ *  ecrit `if (!alle)` ne se declenche pas, la boucle de menage ne tourne sur
+ *  rien, et la fonction rend « ok, rien a retirer » sur une liste qui n avait
+ *  simplement pas encore ete peuplee. C est le meme faux vert que partout
+ *  ailleurs : l absence de CIBLE lue comme la preuve que l objet n est plus
+ *  la. Le chemin de LECTURE de `fuhrpark-unnoetige-kosten` attendait deja
+ *  ainsi ; le chemin de MENAGE, lui, ne le faisait pas. */
+async function fahrzeugListeAbwarten(page, sekunden = 30) {
+  const t0 = Date.now();
+  let lage = null;
+  for (;;) {
+    lage = (await fahrzeugListeLage(page).catch(() => null)) || { unlesbar: true };
+    if (lage.sektion && !lage.laedt && lage.liste) {
+      return { ok: true, lage, gewartet_s: Math.round((Date.now() - t0) / 100) / 10 };
+    }
+    if (Date.now() - t0 > sekunden * 1000) {
+      return { ok: false, lage,
+        grund: lage.sektion === false
+          ? "la section 🚙 (FUHRPARK — FAHRZEUGE) n est pas rendue"
+          : `la section 🚙 n a pas fini de charger en ${sekunden} s `
+            + `(squelette « Wird geladen … » ${lage.laedt ? "toujours la" : "parti"}, liste ${lage.liste ? "posee" : "absente"})` };
+    }
+    await warten(700);
   }
 }
 
@@ -1261,6 +1341,14 @@ const BASIS_FAHRZEUG = (g) => ({
   notiz: `BE-Lauf fuhrpark lot 1 · ${tagVon(g)}`,
 });
 
+/** La voiture que S111 amene pour le radar : une fiche vierge, sans conducteur
+ *  et sans periode, qui ne sert qu a porter la position de cout du mois. */
+const BASIS_RADAR = (g) => ({
+  ...BASIS_FAHRZEUG(g),
+  name: "BE-FP1 Kostenradar",
+  notiz: `BE-Lauf fuhrpark lot 1 · S111 · ${tagVon(g)}`,
+});
+
 // ------------------------------------------------------------
 //  24.09.2026 — CONTRE-VERIFICATION : L ECRAN « Kfz-Kosten », POUR LA SEMENCE
 //  DE `fuhrpark-unnoetige-kosten`.
@@ -1270,17 +1358,46 @@ const BASIS_FAHRZEUG = (g) => ({
 //  Kfz-Kosten dates du mois courant pour `kostenMonat`, les periodes de
 //  Zuordnung pour `einsatzTage` — JAMAIS un kilometrage (« Le kilométrage
 //  n'a AUCUNE source sûre dans le Fuhrpark : on ne le déclare donc pas »,
-//  meme fichier). `unnoetigeFahrzeuge` (effizienz.js) en tire le motif
-//  « kosten_ohne_aktivitaet » des que `kostenMonat > 0` ET `km === 0` — et
-//  `km` vaut TOUJOURS 0 ici, puisqu il n est jamais pose. Une seule position
-//  de Kfz-Kosten posee sur N IMPORTE QUEL vehicule, datee d aujourd hui,
-//  suffit donc a faire paraitre la section, quel que soit le vehicule choisi.
+//  meme fichier).
+//
+//  LE TOUR 5 A CRU QU UNE LIGNE DE COUT SUFFISAIT, ET C ETAIT FAUX. Le
+//  raisonnement ecrit ici visait le motif « kosten_ohne_aktivitaet » de
+//  `unnoetigeFahrzeuge` (kostenMonat > 0 ET km === 0). Or l ecran RETIRE ce
+//  motif-la, a la ligne meme qui appelle la fonction :
+//      .filter((u) => u.typ !== "kosten_ohne_aktivitaet")
+//  « Le motif “… ohne gefahrene Kilometer” affirmerait une absence de
+//  kilomètres que personne ici n'a relevée : il se tait tant que le parc n'en
+//  mesure pas. » La semence s appuyait donc sur le SEUL motif que l app avait
+//  decide de taire, et la section ne pouvait pas paraitre — quel que soit le
+//  vehicule, quelle que soit la duree d attente. C est la cause du BLOCKED du
+//  tour 5, et elle est dans la recette, pas dans l app.
+//
+//  CE QUE L ECRAN PEUT ENCORE RENDRE, ET LUI SEUL. `daten[f.id]` ne pose que
+//  `periodeTage`, `einsatzTage`, `kostenMonat` et `pannen` : sans
+//  `alleinFahrten`, sans `personenSchnitt` et sans `baustellenTage`, les
+//  motifs ②, ③ et ④ se taisent eux aussi. Il reste ① « kaum_genutzt », et il
+//  demande DEUX faits sur le MEME vehicule :
+//    · `kostenMonat > 0` — une position Kfz-Kosten (ou un Ereignis chiffre)
+//      datee du mois que la PAGE croit courant (l horloge de be-lauf, `--uhr`);
+//    · `auslastung <= 0.3` — c est-a-dire AUCUNE Zuordnung dont `von` soit au
+//      plus ce mois et `bis` au moins ce mois (l ecran met `einsatzTage` a 30
+//      des qu il en trouve une, et a 0 sinon : il n y a pas d entre-deux).
+//  Aucun des huit vehicules du monde ne peut porter le second fait (tous ont
+//  une periode ouverte depuis le 22.09), et « BE-FP1 A » non plus (les ancres
+//  de Zuordnung de ce lot lui en posent). La semence amene donc SA voiture,
+//  `KZ_RADAR`, vierge de toute periode, et lui pose SA ligne de cout : les
+//  deux faits sont alors vrais du meme objet, et la ligne que le radar rend
+//  nomme cette plaque-la. Les deux sont retires en sortant.
 //
 //  CES OUTILS COPIENT, VERBATIM POUR LES SELECTEURS, LE GESTE DEJA PROUVE DE
 //  `fuhrpark-kfzkosten-erfassen` / `fuhrpark-kfzkosten-loeschen` (lot 4, PASS
 //  au tour 4) : meme formulaire `.kf-item.blau .fp-form` (Kostenart, vehicule
-//  « erstes » — la premiere option qui porte un id, jamais une plaque gravee),
-//  meme bouton « ＋ » de `.sec-h`, meme 🗑 de ligne. Ils restent LOCAUX a ce
+//  vise par la PLAQUE que la semence vient de fabriquer — `fahrzeugAuswahlLabel`
+//  ouvre l option par le Kennzeichen, logic.js l.81-87 — et jamais une plaque
+//  du monde), meme bouton « ＋ » de `.sec-h`, meme 🗑 de ligne. Le vehicule
+//  n est plus « le premier du select » : cette voiture-la est toujours une
+//  voiture du monde, qui porte une Zuordnung ouverte, et le radar se tait sur
+//  elle. Ils restent LOCAUX a ce
 //  lot (aucun fichier partage, aucun import d un autre lot) : seule la
 //  CONNAISSANCE du DOM est reprise, pas le code.
 // ------------------------------------------------------------
@@ -1343,7 +1460,10 @@ const kostenZeilenLesen = (page, marke) => page.evaluate((marke) => {
   if (!t) return null;
   const alle = [...t.querySelectorAll("tbody tr")].map((tr) => {
     const td = [...tr.querySelectorAll("td")];
-    return { bezeichnung: nu((td[2] || {}).innerText), datum: nu((td[3] || {}).innerText), betrag: nu((td[4] || {}).innerText) };
+    // La colonne 1 porte « 🚗 <plaque> · <nom> » (ou « Flotte ») : sans elle,
+    // la semence ne savait pas SUR QUELLE voiture sa ligne etait posee.
+    return { fahrzeug: nu((td[1] || {}).innerText), bezeichnung: nu((td[2] || {}).innerText),
+      datum: nu((td[3] || {}).innerText), betrag: nu((td[4] || {}).innerText) };
   });
   // L EGALITE, pas la sous-chaine : « BE-FP1 Kostenradar » est un nom entier.
   return { alle: alle.length, treffer: marke ? alle.filter((z) => z.bezeichnung === marke) : alle };
@@ -1392,9 +1512,11 @@ async function kostenPlusOeffnen(page) {
   return { ok: true };
 }
 
-/** Remplit le formulaire Kfz-Kosten ouvert (racine `.content`). `fahrzeug`
- *  n est jamais vise par plaque : la PREMIERE option qui porte un id. La date
- *  est celle du jour du lauf (le radar lit le mois courant). */
+/** Remplit le formulaire Kfz-Kosten ouvert (racine `.content`). Le vehicule
+ *  est vise par SA PLAQUE — celle que la semence vient de fabriquer, jamais
+ *  une plaque du monde : le radar ne parle que d un vehicule sans Zuordnung du
+ *  mois. La date est celle du jour du lauf (le radar lit le mois courant, tel
+ *  que la PAGE le croit : `--uhr` de be-lauf). */
 const kostenFormFuellen = (page, w) => page.evaluate((w) => {
   const nu = (s) => String(s || "").replace(/\s+/g, " ").trim();
   const W = document.querySelector(".content") || document;
@@ -1425,11 +1547,16 @@ const kostenFormFuellen = (page, w) => page.evaluate((w) => {
   const datumFeld = inputs.filter((i) => i.type === "date")[0] || null;
   const manque = [];
   if (!setSel(selects[0], (o) => o.value === w.art)) manque.push("art");
-  if (!setSel(selects[1], (o) => !!o.value)) manque.push("fahrzeug");
+  // L option porte « <plaque> · <nom> » (fahrzeugAuswahlLabel) : on ouvre la
+  // NOTRE par sa plaque, et si elle n y est pas on le DIT — poser le cout sur
+  // une autre voiture rendrait un radar qui ne parle pas de notre objet.
+  const fz = setSel(selects[1], (o) => !!o.value && nu(o.textContent).startsWith(w.kennzeichen));
+  if (!fz) manque.push(`fahrzeug (aucune option « ${w.kennzeichen} … » dans le select du formulaire)`);
   if (!setTxt(bezFeld, w.bezeichnung)) manque.push("bezeichnung");
   if (!setTxt(betragFeld, w.betrag)) manque.push("betrag");
   if (w.datum && !setTxt(datumFeld, w.datum)) manque.push("datum");
-  return { ok: !manque.length, grund: manque.length ? `champ(s) manquant(s) : ${manque.join(", ")}` : undefined };
+  return { ok: !manque.length, fahrzeug: fz,
+    grund: manque.length ? `champ(s) manquant(s) : ${manque.join(", ")}` : undefined };
 }, w);
 
 /** « Speichern » du formulaire Kfz-Kosten ouvert. */
@@ -1472,6 +1599,164 @@ const kostenZeileKnopf = (page, marke, pikto) => page.evaluate(({ marke, pikto }
   b.click();
   return { ok: true, anzahl: zeilen.length };
 }, { marke, pikto });
+
+/** ATTEND QUE LE CORPS DU LEDGER Kfz-Kosten SOIT PEUPLE, et rend la lecture
+ *  filtree sur la marque du lot.
+ *
+ *  24.09.2026, RELECTURE — `zumKostenSchirm` attend l EN-TETE (la bande de
+ *  totaux et les six colonnes du `thead`), pas le CORPS. Entre les deux,
+ *  `kostenZeilenLesen` rend `{ alle: 0, treffer: [] }` : un menage qui lit ce
+ *  zero-la conclut « rien a retirer » sur une table qui n a pas fini de se
+ *  peupler, exactement comme `kartenLesen` rend `[]` sous le squelette de la
+ *  section 🚙. Le ledger du monde VT2609 porte des dizaines de lignes et cette
+ *  ancre vient d en poser une : on exige donc AU MOINS UNE ligne avant de
+ *  juger quoi que ce soit. Un tableau qui reste vide n est pas un tableau
+ *  propre, c est un tableau qu on n a pas lu. */
+async function kostenLedgerAbwarten(page, sekunden = 30) {
+  const t0 = Date.now();
+  let letzte = null;
+  for (;;) {
+    letzte = await kostenZeilenLesen(page, KOSTEN_MARKE);
+    if (letzte && letzte.alle > 0) {
+      return { ok: true, alle: letzte.alle, treffer: letzte.treffer, gewartet_s: Math.round((Date.now() - t0) / 100) / 10 };
+    }
+    if (Date.now() - t0 > sekunden * 1000) {
+      return { ok: false, alle: letzte ? letzte.alle : null, treffer: letzte ? letzte.treffer : [],
+        grund: letzte
+          ? `le tableau Kfz-Kosten n a rendu AUCUNE ligne en ${sekunden} s : le menage ne conclut pas sur un ledger vide`
+          : `aucun tableau (section.sec table.tbl) sur l ecran Kfz-Kosten ${sekunden} s apres son ouverture` };
+    }
+    await warten(700);
+  }
+}
+
+/** RETIRE DU LEDGER Kfz-Kosten TOUTES les lignes dont la Bezeichnung EST la
+ *  marque du lot — celle de ce lauf comme celles qu un lauf interrompu aurait
+ *  laissees : la marque est un nom ENTIER que seule cette ancre ecrit. Chaque
+ *  🗑 passe par sa boite (motif Pflicht), et l absence se relit en boucle,
+ *  30 s par ligne. Au plus six : au-dela, quelque chose d autre ecrit cette
+ *  marque, et l ancre le DIT plutot que de le taire.
+ *
+ *  ET LA FIN PROUVE L ABSENCE DE SON PROPRE OBJET (relecture du 24.09) : la
+ *  derniere relecture attend un ledger PEUPLE, puis exige qu aucune ligne a la
+ *  marque ne porte encore la plaque `kz` — celle que l ancre a semee. Un
+ *  compte a zero sur une table qui n a pas fini de se peupler ne prouve rien ;
+ *  la plaque, elle, est l objet que le menage doit avoir fait disparaitre.
+ *  L ecran Kfz-Kosten doit etre pose (zumKostenSchirm). */
+async function kostenZeilenEntfernen(page, g, kz = KZ_RADAR) {
+  let entfernt = 0;
+  const bereit = await kostenLedgerAbwarten(page, 30);
+  if (!bereit.ok) return { ok: false, entfernt, grund: bereit.grund };
+  for (let runde = 0; runde < 6; runde++) {
+    const vorher = (await kostenZeilenLesen(page, KOSTEN_MARKE) || { treffer: [] }).treffer.length;
+    if (!vorher) break;
+    const knopf = await kostenZeileKnopf(page, KOSTEN_MARKE, "🗑");
+    if (!knopf.ok) return { ok: false, entfernt, grund: knopf.grund };
+    const boite = await frageBestaetigen(page, spur("fuhrpark-unnoetige-kosten · retrait", g));
+    if (!boite.ok) { await frageSchliessen(page); return { ok: false, entfernt, grund: boite.grund }; }
+    let weniger = false;
+    for (let i = 0; i < 30 && !weniger; i++) {
+      const jetzt = (await kostenZeilenLesen(page, KOSTEN_MARKE) || { treffer: [] }).treffer.length;
+      weniger = jetzt < vorher;
+      if (!weniger) await warten(1000);
+    }
+    if (!weniger) return { ok: false, entfernt, grund: `la ligne « ${KOSTEN_MARKE} » reste au tableau Kfz-Kosten 30 s apres le retrait` };
+    entfernt += 1;
+  }
+  // LA PREUVE, PAS LE COMPTE : on relit un ledger peuple, et on y cherche SA
+  // plaque. Une relecture qui retombe sur une table vide n est pas un succes.
+  const schluss = await kostenLedgerAbwarten(page, 30);
+  if (!schluss.ok) return { ok: false, entfernt, grund: `relecture finale du menage : ${schluss.grund}` };
+  const meine = schluss.treffer.filter((z) => String(z.fahrzeug || "").includes(kz));
+  if (meine.length) {
+    return { ok: false, entfernt, zeilen_im_ledger: schluss.alle,
+      grund: `la ligne « ${KOSTEN_MARKE} » posee sur « ${kz} » est ENCORE au tableau Kfz-Kosten apres le menage `
+        + `(${meine.length} ligne(s), ledger de ${schluss.alle} lignes)` };
+  }
+  if (schluss.treffer.length) {
+    return { ok: false, entfernt, zeilen_im_ledger: schluss.alle,
+      grund: `${schluss.treffer.length} ligne(s) « ${KOSTEN_MARKE} » restent apres six retraits `
+        + "(residu d un lauf interrompu, sur une autre plaque)" };
+  }
+  return { ok: true, entfernt, zeilen_im_ledger: schluss.alle, ohne_plakette: kz };
+}
+
+/** RETIRE DU PARC TOUTES les fiches dont la plaque commence par `BE-FP1 K` :
+ *  la voiture du radar de ce lauf, et celle qu un lauf interrompu aurait
+ *  laissee. Ce prefixe n est ecrit que par cette ancre — `BE-FP1 N…` est a
+ *  `fahrzeug-anlegen`, `BE-FP1 A` au Pruefwagen, `BE-FP1 X` a `fahrzeug-
+ *  loeschen` — et `fahrzeugEntfernen` refuse de lui-meme toute plaque hors
+ *  `BE-FP1`. La suite du nom ne porte que des majuscules et des chiffres
+ *  (`LAUF_MARKE`) : « BE-FP1 Kostenradar », qui est le NOM de la fiche et non
+ *  sa plaque, ne peut pas etre pris pour une cible.
+ *
+ *  24.09.2026, RELECTURE — TROIS CHOSES QUE CE MENAGE DOIT FAIRE AVANT DE DIRE
+ *  « ok », et qu il ne faisait pas :
+ *   (1) ATTENDRE LA LISTE comme le chemin de lecture l attend. `zumSchirm`
+ *       rend la main 900 ms apres le clic de menu ; la section 🚙 est alors
+ *       rendue mais ses cartes arrivent encore (`fp.laedt`), et `kartenLesen`
+ *       rend `[]` — qui est VRAI. Le garde `if (!alle)` ne se declenchait pas,
+ *       `ziele` etait vide, et la fonction rendait « ok, rien a retirer » sans
+ *       avoir jamais regarde le parc.
+ *   (2) REFUSER DE CONCLURE SUR UN PARC VIDE. Le monde VT2609 porte huit
+ *       vehicules et le lot en ajoute les siens : zero carte n est pas un parc
+ *       propre, c est un ecran qu on n a pas lu.
+ *   (3) FINIR PAR LA PREUVE DE SON PROPRE OBJET. L absence de CIBLE ne dit
+ *       rien de la fiche que l ancre a posee : la fin exige les trois faits
+ *       ensemble — la section a fini de charger, elle rend des cartes, et
+ *       AUCUNE ne porte `kz` — et laisse 45 s a une suppression en vol pour
+ *       atteindre le serveur (doctrine B). Les trois ensemble, parce que le
+ *       parc vide d un rechargement suffirait sinon a « prouver » l absence.
+ *  L ecran Fahrzeugliste doit etre pose. */
+async function radarWagenEntfernen(page, g, kz = KZ_RADAR) {
+  const bereit = await fahrzeugListeAbwarten(page, 30);
+  if (!bereit.ok) return { ok: false, entfernt: [], grund: bereit.grund };
+  const alle = await kartenLesen(page, SEK.fahrzeuge);
+  if (!alle) return { ok: false, entfernt: [], grund: "la section 🚙 (FUHRPARK — FAHRZEUGE) n est pas rendue" };
+  if (!alle.length) {
+    return { ok: false, entfernt: [],
+      grund: "le parc n a rendu AUCUNE carte : le menage ne conclut pas sur une liste vide "
+        + `(le monde VT2609 en porte huit, et la fiche « ${kz} » de cette ancre devrait s y ajouter)` };
+  }
+  const ziele = [...new Set(alle.map((k) => (/BE-FP1 K[A-Z0-9]{3,}/.exec(k.titel) || [])[0]).filter(Boolean))];
+  const entfernt = [], geblieben = [];
+  for (const ziel of ziele) {
+    const fort = await fahrzeugEntfernen(page, ziel, spur("fuhrpark-unnoetige-kosten · Aufraeumen", g));
+    if (fort.ok) entfernt.push(ziel);
+    else geblieben.push(`« ${ziel} » : ${fort.grund}`);
+  }
+  if (geblieben.length) {
+    return { ok: false, entfernt, geblieben, karten_im_parc: alle.length,
+      grund: `fiche(s) du radar restee(s) au parc — ${geblieben.join(" ; ")}` };
+  }
+  // LA PREUVE DE SON PROPRE OBJET, ET SUR UNE LISTE PEUPLEE. Un
+  // `karteAbwarten(da:false)` seul se contenterait du parc vide que la section
+  // rend pendant qu elle recharge apres la suppression : « aucune carte ne
+  // porte cette plaque » serait alors vrai de TOUTES les plaques du monde. On
+  // exige donc les trois faits ensemble — la section a fini de charger, elle
+  // rend des cartes, et aucune ne porte `kz` — et on laisse 45 s a une
+  // suppression en vol pour atteindre le serveur (doctrine B).
+  const t0 = Date.now();
+  let letzte = null, lage = null;
+  for (;;) {
+    lage = await fahrzeugListeAbwarten(page, 20);
+    letzte = lage.ok ? await kartenLesen(page, SEK.fahrzeuge) : null;
+    const rest = (letzte || []).filter((k) => k.titel.includes(kz));
+    if (letzte && letzte.length && !rest.length) {
+      return { ok: true, entfernt, karten_im_parc: letzte.length, ohne_plakette: kz,
+        gewartet_s: Math.round((Date.now() - t0) / 100) / 10 };
+    }
+    if (Date.now() - t0 > 45 * 1000) {
+      return { ok: false, entfernt, karten_im_parc: letzte ? letzte.length : null,
+        grund: rest.length
+          ? `la fiche « ${kz} » est ENCORE au parc 45 s apres le menage (titre « ${rest[0].titel} ») : `
+            + "le menage a balaye le prefixe sans faire disparaitre son propre objet"
+          : `le parc n a pas rendu de liste lisible dans les 45 s qui suivent le menage `
+            + `(${lage.ok ? "0 carte" : lage.grund}) : l absence de « ${kz} » n y est pas prouvee` };
+    }
+    await warten(1000);
+  }
+}
 
 export const GESTE = {
 
@@ -1906,95 +2191,160 @@ export const GESTE = {
   //  fait QUE regarder. Mais un radar sans rien a montrer n a rien a relire,
   //  et le tour 4 l a mesure : sans precondition, la section entiere manque.
   //
-  //  24.09.2026 — CONTRE-VERIFICATION : LA SEMENCE, ET POURQUOI ELLE EST
-  //  SANS RISQUE. `unnoetigeFahrzeuge` (effizienz.js) note « kosten_ohne_
-  //  aktivitaet » des que `kostenMonat > 0` ET `km === 0` pour un vehicule —
-  //  et `km` n a AUCUNE source dans ce module, il vaut donc TOUJOURS 0
-  //  (commentaire de FuhrparkBereich.jsx#FahrzeugeTab, cite dans les outils
-  //  ci-dessus). Une SEULE position de Kfz-Kosten posee aujourd hui, sur
-  //  N IMPORTE QUEL vehicule, suffit donc a faire paraitre le radar — quel
-  //  que soit le vehicule, une ligne de cout est un objet ADDITIF (elle ne
-  //  modifie ni la fiche du vehicule ni sa Zuordnung, `kfzKostenSpeichern`
-  //  ne fait qu ajouter a `state:fuhrpark.kfzKosten`) : ce n est pas une
-  //  ecriture sur un objet TROUVE, c est un objet NEUF, marque, que ce lot a
-  //  le droit de poser et de retirer (regle du 13.09). Le meme geste est deja
-  //  le PASS prouve de `fuhrpark-kfzkosten-erfassen` / `-loeschen` (lot 4).
+  //  24.09.2026, TOUR 6 — CE QUE LA PRECONDITION DOIT VRAIMENT PORTER.
+  //  Le tour 5 a seme une ligne de Kfz-Kosten et rendu BLOCKED : la section ne
+  //  paraissait pas. La cause etait dans la recette, et elle est nommee en
+  //  entier au-dessus des outils Kfz-Kosten : la semence visait le motif
+  //  « kosten_ohne_aktivitaet », le SEUL que l ecran retire avant de rendre
+  //  (`.filter((u) => u.typ !== "kosten_ohne_aktivitaet")`), et elle posait sa
+  //  ligne sur « le premier vehicule du select » — une voiture du monde, qui
+  //  porte une Zuordnung ouverte depuis le 22.09 et que le radar ne peut donc
+  //  pas appeler « kaum genutzt ». Aucune attente, si longue soit-elle,
+  //  n aurait fait paraitre la section : rien dans le monde ne remplissait le
+  //  seul motif qui reste.
   //
-  //  LA SEMENCE EST RETIREE DANS TOUS LES CHEMINS DE SORTIE — y compris un
-  //  chemin de sortie en FAIL ou en BLOCKED : cette ancre ne laisse JAMAIS
-  //  sa propre ligne derriere elle. Si le retrait echoue, le rouge le NOMME
-  //  plutot que de le taire.
+  //  LA PRECONDITION EST DONC DOUBLE, ET SUR UN SEUL OBJET : une voiture SANS
+  //  Zuordnung du mois, ET un cout de ce mois sur elle. L ancre les fabrique
+  //  toutes les deux, et sur SA voiture — `KZ_RADAR`, plaque neuve a chaque
+  //  lauf, vierge de conducteur et de periode, comme `fahrzeug-anlegen`
+  //  fabrique la sienne. Ce n est pas une ecriture sur un objet TROUVE : la
+  //  fiche et la ligne de cout sont deux objets NEUFS, marques, que ce lot a
+  //  le droit de poser et de retirer (regle du 13.09) ; aucune fiche du monde,
+  //  aucune Zuordnung du monde n est touchee.
+  //
+  //  LE FAIT SE RELIT APRES RECHARGEMENT. La semence posee, l ancre attend les
+  //  ecritures en vol, recharge, et ne lit le radar qu ensuite : la ligne
+  //  qu elle rapporte est alors calculee sur ce que le SERVEUR a garde, pas
+  //  sur l etat React qui a suivi le clic (doctrine B, REZEPTE §7.16).
+  //  Et elle exige SA ligne — pastille « BE-FP1 K… », « 0 % genutzt », son
+  //  montant, sa pastille d epargne — jamais « la section est la ».
+  //
+  //  LES DEUX SEMENCES SONT RETIREES DANS TOUS LES CHEMINS DE SORTIE — y
+  //  compris un chemin en FAIL ou en BLOCKED : la ligne de cout d abord (elle
+  //  pend a la voiture), la fiche ensuite. Si le menage echoue, le rouge le
+  //  NOMME plutot que de le taire, et le PASS lui est refuse.
+  //
+  //  24.09.2026, RELECTURE — LE MENAGE EST ARME AVANT LA PREMIERE ECRITURE.
+  //  Il etait defini APRES `fahrzeugSichern`, et le chemin `!wagen.ok` sortait
+  //  donc sans menage. Or ce chemin-la est precisement celui de la doctrine B :
+  //  `fahrzeugSichern` rend FAIL quand la carte ne se relit pas 45 s apres
+  //  « Fahrzeug speichern » — une ecriture en file, qui arrive au serveur
+  //  ensuite. La fiche serait restee dans le monde, muette au registre, et
+  //  chaque lauf en aurait ajoute une de plus, puisque la plaque change a
+  //  chaque passage et que le balayage du prefixe n etait jamais atteint. Le
+  //  menage est arme AVANT, et il commence par attendre les ecritures en vol :
+  //  quand rien n a ete pose il ne trouve rien, et quand une fiche arrive en
+  //  retard il est la seule chose qui la rattrape.
   // ----------------------------------------------------------
   "fuhrpark-unnoetige-kosten": async (page, o, g) => {
     await anfangLot(page);
 
-    // ---------- 1. LA SEMENCE : une position Kfz-Kosten marquee, sur le premier vehicule. ----------
-    // 24.09.2026 — l ecran se juge a sa SIGNATURE dans `.content` (voir les
-    // outils Kfz-Kosten plus haut), et la marque se relit dans CE tableau-la.
+    // ---------- 1. LE MENAGE DES DEUX SEMENCES, ARME AVANT LA PREMIERE ECRITURE. ----------
+    let aufgeraeumt = null;
+    const aufraeumen = async () => {
+      if (aufgeraeumt) return aufgeraeumt;
+      const a = { kosten: null, fahrzeuge: null };
+      try {
+        await frageSchliessen(page);
+        // DOCTRINE B : ce que la page est en train d ecrire arrivera au
+        // serveur, meme si l ecran ne l a pas encore relu. On attend donc que
+        // le compte des ecritures en vol retombe a zero AVANT de balayer :
+        // sans cela le menage passerait a cote de la fiche qu il doit retirer.
+        a.schreibungen = await schreibungenAbwarten(page, 60);
+        const kzu = await zumKostenSchirm(page, o);
+        a.kosten = kzu.ok ? await kostenZeilenEntfernen(page, g, KZ_RADAR) : { ok: false, grund: kzu.grund };
+        const auf = await zumSchirm(page, o, "fzliste", "Fahrzeugliste");
+        a.fahrzeuge = auf.ok ? await radarWagenEntfernen(page, g, KZ_RADAR) : { ok: false, grund: auf.grund };
+      } catch (e) { a.fehler = String((e && e.message) || e); }
+      a.ok = !!(a.kosten && a.kosten.ok && a.fahrzeuge && a.fahrzeuge.ok);
+      aufgeraeumt = a;
+      return aufgeraeumt;
+    };
+    const menageGrund = (a) => [
+      a.schreibungen && a.schreibungen.ok === false
+        ? `les ecritures de la page n etaient pas retombees a zero au moment du balayage (${a.schreibungen.inFlight} en vol)` : null,
+      a.kosten && a.kosten.grund, a.fahrzeuge && a.fahrzeuge.grund, a.fehler,
+    ].filter(Boolean).join(" ; ");
+    const raus = async (ergebnis, zusatz = null) => {
+      const a = await aufraeumen();
+      // Le menage ne PROUVE pas toujours qu une semence est restee : quand
+      // l ecran est hors d atteinte, il n a rien pu lire. Le mot le dit tel
+      // quel, plutot que d affirmer un residu que personne n a vu.
+      return { ...ergebnis,
+        grund: (ergebnis.grund || "") + (zusatz ? zusatz(a) : "")
+          + (a.ok ? "" : ` (ET LE MENAGE N A PAS PU PROUVER QUE « ${KZ_RADAR} » ET SA LIGNE DE COUT ONT QUITTE LE MONDE : ${menageGrund(a)})`),
+        lu: { ...(ergebnis.lu || {}), aufgeraeumt: a } };
+    };
+
+    // ---------- 2. LA VOITURE DU RADAR : vierge, sans conducteur ni periode. ----------
+    const wagen = await fahrzeugSichern(page, o, g, KZ_RADAR, BASIS_RADAR(g));
+    if (!wagen.ok) {
+      // LE MENAGE PEUT DEMENTIR LE MOTIF DE L ECHEC, et il faut alors le dire :
+      // s il RETROUVE au parc la fiche que `fahrzeugSichern` n a pas vue venir
+      // en 45 s, c est que l ecriture etait en file et a bien atteint le
+      // serveur — ce n est pas la porte de creation qui a refuse, c est la
+      // relecture qui a ete trop courte. Sans cette phrase, le tour suivant
+      // chercherait le defaut au mauvais endroit.
+      return raus({ statut: wagen.art || "BLOCKED", lu: { voiture: KZ_RADAR, fahrzeug: wagen.lu || null },
+        grund: `precondition (voiture du radar « ${KZ_RADAR} ») : ${wagen.grund}` },
+      (a) => (a.fahrzeuge && (a.fahrzeuge.entfernt || []).includes(KZ_RADAR)
+        ? ` ; ET POURTANT LA FICHE EXISTAIT : le menage l a retrouvee au parc et retiree — l ecriture etait en file `
+          + "et a atteint le serveur APRES les 45 s de relecture (doctrine B)"
+        : ""));
+    }
+
+    // ---------- 3. LA SEMENCE : une position Kfz-Kosten marquee, SUR CETTE voiture. ----------
     const kzu = await zumKostenSchirm(page, o);
-    if (!kzu.ok) return { statut: "BLOCKED", grund: `precondition (semence Kfz-Kosten) : ${kzu.grund}` };
+    if (!kzu.ok) return raus({ statut: "BLOCKED", lu: { voiture: KZ_RADAR }, grund: `precondition (semence Kfz-Kosten) : ${kzu.grund}` });
     const vorLesen = await kostenZeilenLesen(page, KOSTEN_MARKE) || { alle: 0, treffer: [] };
-    let semence = vorLesen.treffer[0] || null;
-    const semenceLu = { deja_la: !!semence, residus: vorLesen.treffer.length, lignes_du_ledger: vorLesen.alle };
+    // Une ligne a la marque posee sur une AUTRE plaque est le residu d un lauf
+    // interrompu : elle ne vaut pas semence ici, et le menage l emportera.
+    let semence = vorLesen.treffer.find((z) => String(z.fahrzeug || "").includes(KZ_RADAR)) || null;
+    const semenceLu = { voiture: KZ_RADAR, voiture_neu: !wagen.schon, deja_la: !!semence,
+      residus_anderer_laeufe: vorLesen.treffer.length - (semence ? 1 : 0), lignes_du_ledger: vorLesen.alle,
+      datum: tagVon(g), betrag: KOSTEN_BETRAG };
     if (!semence) {
       const ouv = await kostenPlusOeffnen(page);
-      if (!ouv.ok) return { statut: "BLOCKED", lu: { semence: semenceLu }, grund: `precondition (semence Kfz-Kosten) : ${ouv.grund}` };
-      const rempli = await kostenFormFuellen(page, { art: KOSTEN_ART, bezeichnung: KOSTEN_MARKE, betrag: KOSTEN_BETRAG, datum: tagVon(g) });
-      if (!rempli.ok) return { statut: "BLOCKED", lu: { semence: semenceLu }, grund: `precondition (semence Kfz-Kosten) : formulaire, ${rempli.grund}` };
+      if (!ouv.ok) return raus({ statut: "BLOCKED", lu: { semence: semenceLu }, grund: `precondition (semence Kfz-Kosten) : ${ouv.grund}` });
+      const rempli = await kostenFormFuellen(page, { art: KOSTEN_ART, kennzeichen: KZ_RADAR,
+        bezeichnung: KOSTEN_MARKE, betrag: KOSTEN_BETRAG, datum: tagVon(g) });
+      if (!rempli.ok) return raus({ statut: "BLOCKED", lu: { semence: semenceLu }, grund: `precondition (semence Kfz-Kosten) : formulaire, ${rempli.grund}` });
+      semenceLu.option_gewaehlt = rempli.fahrzeug || null;
       const sp = await kostenFormSpeichern(page);
-      if (!sp.ok) return { statut: "BLOCKED", lu: { semence: semenceLu }, grund: `precondition (semence Kfz-Kosten) : ${sp.grund}` };
+      if (!sp.ok) return raus({ statut: "BLOCKED", lu: { semence: semenceLu }, grund: `precondition (semence Kfz-Kosten) : ${sp.grund}` });
       const zu = await kostenFormGeschlossen(page, 30);
-      if (!zu) return { statut: "FAIL", lu: { semence: semenceLu }, grund: "precondition (semence Kfz-Kosten) : le formulaire reste ouvert 30 s apres « Speichern »" };
-      // 24.09.2026 — Doctrine B (le serveur converge) : `fuhrpark-kfzkosten-erfassen`
-      // (lot 4, zeileAbwarten) attend 45 s la MEME ligne, sur la MEME table, et
-      // c est son PASS prouve. Cette semence ne relisait que 30 s : sous la
-      // charge du ledger Kfz-Kosten accumule par les tours precedents, la
-      // fenetre etait plus courte que celle deja etablie comme suffisante
-      // ailleurs dans ce module pour la meme ecriture.
+      if (!zu) return raus({ statut: "FAIL", lu: { semence: semenceLu }, grund: "precondition (semence Kfz-Kosten) : le formulaire reste ouvert 30 s apres « Speichern »" });
+      // Doctrine B : `fuhrpark-kfzkosten-erfassen` (lot 4) attend 45 s la MEME
+      // ligne sur la MEME table, et c est son PASS prouve.
       let apres = null;
       for (let i = 0; i < 45 && !semence; i++) {
         apres = await kostenZeilenLesen(page, KOSTEN_MARKE) || { alle: 0, treffer: [] };
-        semence = apres.treffer[0] || null;
+        semence = apres.treffer.find((z) => String(z.fahrzeug || "").includes(KZ_RADAR)) || null;
         if (!semence) await warten(1000);
       }
       semenceLu.lignes_apres_speichern = apres ? apres.alle : null;
-      // 24.09.2026 — AVANT DE CONCLURE, LE SERVEUR. Doctrine B : une ecriture
-      // mise en file resout `sSet` sans erreur (le formulaire se referme) et
-      // n arrive au serveur qu apres. On attend les ecritures en vol, on
-      // recharge, et on relit l ecran pose : la ligne qui y est alors etait
-      // bien ecrite, et le rouge n en est plus un.
-      if (!semence) {
-        const neu = await neuLaden(page, o);
-        const wieder = neu.ok ? await zumKostenSchirm(page, o) : { ok: false, grund: neu.grund };
-        semenceLu.rechargement = { ok: !!(neu.ok && wieder.ok), schreibungen: neu.schreibungen || null, grund: wieder.ok ? undefined : wieder.grund };
-        for (let i = 0; wieder.ok && i < 30 && !semence; i++) {
-          apres = await kostenZeilenLesen(page, KOSTEN_MARKE) || { alle: 0, treffer: [] };
-          semence = apres.treffer[0] || null;
-          if (!semence) await warten(1000);
-        }
-        semenceLu.lignes_apres_rechargement = apres ? apres.alle : null;
-      }
       if (!semence) {
         const toasts = await toastsHolen(page).catch(() => []);
-        return { statut: "FAIL", lu: { semence: semenceLu, toasts },
-          grund: `precondition (semence Kfz-Kosten) : la ligne « ${KOSTEN_MARKE} » ne se relit pas au tableau apres « Speichern », `
-            + `ni 45 s sur l ecran, ni 30 s apres rechargement (tableau de ${semenceLu.lignes_du_ledger} ligne(s) avant, `
-            + `${semenceLu.lignes_apres_speichern ?? "?"} apres Speichern, ${semenceLu.lignes_apres_rechargement ?? "?"} apres rechargement)` };
+        return raus({ statut: "FAIL", lu: { semence: semenceLu, toasts },
+          grund: `precondition (semence Kfz-Kosten) : la ligne « ${KOSTEN_MARKE} » sur « ${KZ_RADAR} » ne se relit pas au tableau `
+            + `45 s apres « Speichern » (tableau de ${semenceLu.lignes_du_ledger} ligne(s) avant, `
+            + `${semenceLu.lignes_apres_speichern ?? "?"} apres)` });
       }
-      semenceLu.relue_apres_rechargement = !!semenceLu.rechargement;
     }
     semenceLu.zeile = semence;
 
-    // ---------- 2. LA LECTURE DU RADAR, sur Fahrzeugliste. ----------
+    // ---------- 4. RECHARGER — puis LIRE LE RADAR sur Fahrzeugliste. ----------
+    const neu = await neuLaden(page, o);
+    if (!neu.ok) return raus({ statut: "FAIL", lu: { semence: semenceLu }, grund: neu.grund });
+    semenceLu.schreibungen = neu.schreibungen || null;
     const auf = await zumSchirm(page, o, "fzliste", "Fahrzeugliste");
-    if (!auf.ok) return { statut: "BLOCKED", lu: { semence: semenceLu }, grund: auf.grund };
-    for (let i = 0; i < 30; i++) {
-      const fertig = await page.evaluate(() => !document.querySelector(".kf-laden") && !!document.querySelector(".kf-liste"));
-      if (fertig) break;
-      await warten(700);
-    }
-    let sek = null, liste = null;
-    for (let i = 0; i < 20; i++) {
+    if (!auf.ok) return raus({ statut: "BLOCKED", lu: { semence: semenceLu }, grund: auf.grund });
+    // LA MEME ATTENTE QUE LE MENAGE, ecrite une seule fois : la section 🚙 a
+    // fini de charger quand son squelette est parti et que sa liste est posee.
+    const listeBereit = await fahrzeugListeAbwarten(page, 30);
+    semenceLu.parc_bereit = listeBereit.ok ? listeBereit.lage : { grund: listeBereit.grund };
+    let sek = null, liste = null, zeile = null;
+    for (let i = 0; i < 40; i++) {
       sek = await sektionLesen(page, SEK.unnoetig);
       liste = await page.evaluate(() => {
         const nu = (s) => String(s || "").replace(/\s+/g, " ").trim();
@@ -2012,67 +2362,59 @@ export const GESTE = {
           })),
         };
       });
-      if (liste && liste.zeilen.length) break;
+      zeile = liste ? (liste.zeilen.find((z) => z.plakette === KZ_RADAR) || null) : null;
+      if (zeile) break;
       await warten(1000);
     }
     const parc = await kartenLesen(page, SEK.fahrzeuge);
 
-    // ---------- 3. LE RETRAIT DE LA SEMENCE, DANS TOUS LES CHEMINS. ----------
-    // 24.09.2026 — TOUTES les lignes a la marque du lot partent (le residu du
-    // tour 5 compris), une par une ; chaque 🗑 passe par sa boite (motif
-    // Pflicht, `frageBestaetigen`), et l absence se relit en boucle, 30 s par
-    // ligne. Au plus six : au-dela, quelque chose d autre ecrit cette marque.
-    const retrait = async () => {
-      const kzu2 = await zumKostenSchirm(page, o);
-      if (!kzu2.ok) return { ok: false, grund: kzu2.grund };
-      let entfernt = 0;
-      for (let runde = 0; runde < 6; runde++) {
-        const vorher = (await kostenZeilenLesen(page, KOSTEN_MARKE) || { treffer: [] }).treffer.length;
-        if (!vorher) return { ok: true, entfernt };
-        const knopf = await kostenZeileKnopf(page, KOSTEN_MARKE, "🗑");
-        if (!knopf.ok) return { ok: false, entfernt, grund: knopf.grund };
-        const boite = await frageBestaetigen(page, spur("fuhrpark-unnoetige-kosten · retrait", g));
-        if (!boite.ok) return { ok: false, entfernt, grund: boite.grund };
-        let weniger = false;
-        for (let i = 0; i < 30 && !weniger; i++) {
-          const jetzt = (await kostenZeilenLesen(page, KOSTEN_MARKE) || { treffer: [] }).treffer.length;
-          weniger = jetzt < vorher;
-          if (!weniger) await warten(1000);
-        }
-        if (!weniger) return { ok: false, entfernt, grund: `la ligne « ${KOSTEN_MARKE} » reste au tableau Kfz-Kosten 30 s apres le retrait` };
-        entfernt += 1;
-      }
-      const rest = (await kostenZeilenLesen(page, KOSTEN_MARKE) || { treffer: [] }).treffer.length;
-      return rest ? { ok: false, entfernt, grund: `${rest} ligne(s) « ${KOSTEN_MARKE} » restent apres six retraits` } : { ok: true, entfernt };
-    };
-
+    // ---------- 5. LE VERDICT, puis le menage dans tous les cas. ----------
     if (!liste) {
-      const r = await retrait();
-      return { statut: "BLOCKED", lu: { semence: semenceLu, fahrzeuge: (parc || []).length, ecran: "Fahrzeugliste atteint", retrait: r },
-        grund: "la section 💡 « WAS DER FUHRPARK UNNÖTIG KOSTET » n est pas rendue MEME APRES la semence d un cout du mois "
-          + "courant (FuhrparkBereich.jsx#FahrzeuglisteTab, `unnoetig.length > 0`) : soit l app juge sur un autre critere que "
-          + "celui documente ici, soit le radar met plus de 20 s a se recalculer"
-          + (r.ok ? "" : ` (ET LA SEMENCE N A PAS PU ETRE RETIREE : ${r.grund})`) };
+      return raus({ statut: "FAIL", lu: { semence: semenceLu, fahrzeuge: (parc || []).length, ecran: "Fahrzeugliste atteint" },
+        grund: `la section 💡 « WAS DER FUHRPARK UNNÖTIG KOSTET » n est pas rendue alors que « ${KZ_RADAR} » porte, apres `
+          + `rechargement, un cout du mois (${KOSTEN_BETRAG} € au ${tagVon(g)}) et AUCUNE Zuordnung : c est exactement le motif `
+          + "« kaum_genutzt » (effizienz.js ①), et l ecran le rend des que `unnoetig.length > 0`" });
     }
-    const r = await retrait();
-    if (!liste.zeilen.length) {
-      return { statut: "FAIL", lu: { semence: semenceLu, sektion: sek, liste, retrait: r },
-        grund: "la section 💡 est rendue mais ne porte aucune ligne `.drow` : l en-tete annonce un compte que le corps ne montre pas"
-          + (r.ok ? "" : ` (ET LA SEMENCE N A PAS PU ETRE RETIREE : ${r.grund})`) };
+    if (!zeile) {
+      return raus({ statut: "FAIL", lu: { semence: semenceLu, sektion: sek, liste, fahrzeuge: (parc || []).length },
+        grund: `la section 💡 est rendue (${liste.zeilen.length} ligne(s)) mais AUCUNE ne porte la pastille « ${KZ_RADAR} », `
+          + "la seule voiture du parc qui coute ce mois-ci sans avoir ete affectee un seul jour" });
     }
-    if (!r.ok) {
-      return { statut: "FAIL", lu: { semence: semenceLu, sektion: sek, liste, retrait: r },
-        grund: `le radar a ete lu (${liste.zeilen.length} ligne(s)), mais la semence « ${KOSTEN_MARKE} » n a pas pu etre retiree : ${r.grund}` };
+    // Le fait, lu dans SA ligne : la plaque, le taux d utilisation, le montant.
+    const einfach = (s) => String(s || "").replace(/[\u00a0\u202f\u2007]/g, " ").replace(/\s+/g, " ").trim();
+    const betragWort = `${Number(KOSTEN_BETRAG).toFixed(2).replace(".", ",")} €`;   // euro() de l app
+    const pruefungen = {
+      nennt_die_plakette: einfach(zeile.text).includes(`${KZ_RADAR}:`),
+      sagt_null_prozent: /(^|[^\d])0 %/.test(einfach(zeile.text)),
+      traegt_den_betrag: einfach(zeile.text).includes(betragWort),
+      ersparnis_traegt_den_betrag: einfach(zeile.ersparnis).includes(betragWort),
+      hat_empfehlung: !!einfach(zeile.empfehlung),
+    };
+    const gelesen = { plakette: zeile.plakette, text: einfach(zeile.text),
+      empfehlung: einfach(zeile.empfehlung), ersparnis: einfach(zeile.ersparnis), ...pruefungen };
+    const fehlt = Object.entries(pruefungen).filter(([, v]) => !v).map(([k]) => k);
+    if (fehlt.length) {
+      return raus({ statut: "FAIL", lu: { semence: semenceLu, sektion: sek, liste, gelesen, erwartet: { betrag: betragWort, plakette: KZ_RADAR } },
+        grund: `la ligne du radar pour « ${KZ_RADAR} » ne dit pas ce que la semence a pose (${fehlt.join(", ")}) : `
+          + `lue « ${gelesen.text} », pastille d epargne « ${gelesen.ersparnis || "—"} »` });
     }
-    const mitErsparnis = liste.zeilen.filter((z) => z.ersparnis).length;
+
+    const weg = await aufraeumen();
+    if (!weg.ok) {
+      return { statut: "FAIL", lu: { semence: semenceLu, sektion: sek, liste, gelesen, aufgeraeumt: weg },
+        grund: `le radar a ete relu apres rechargement et nomme bien « ${KZ_RADAR} », mais la semence n a pas pu etre retiree : ${menageGrund(weg)}` };
+    }
+    const toasts = await toastsHolen(page).catch(() => []);
     return { statut: "PASS", lu: {
       semence: semenceLu, titel: liste.titel, hinweis: liste.hinweis,
       anzahl: liste.zeilen.length, zeilen: liste.zeilen.slice(0, 8),
-      zeilen_mit_ersparnis: mitErsparnis,
+      meine_zeile: gelesen, erwartet: { plakette: KZ_RADAR, betrag: betragWort },
+      zeilen_mit_ersparnis: liste.zeilen.filter((z) => z.ersparnis).length,
       fahrzeuge_im_parc: (parc || []).length,
-      retrait: r,
-      hinweis_lecture: "radar de lecture : la SEULE ecriture de cette ancre est sa propre semence (une ligne Kfz-Kosten "
-        + "du mois courant, sur le premier vehicule du select), retiree avant de rendre le verdict (fiche S111)",
+      aufgeraeumt: weg, toasts,
+      hinweis_lecture: "radar de LECTURE : les seules ecritures de cette ancre sont ses deux semences — une fiche de vehicule "
+        + `neuve (« ${KZ_RADAR} », sans conducteur ni periode) et une position Kfz-Kosten du mois courant posee sur elle. `
+        + "La ligne du radar est relue APRES rechargement, puis les deux semences sont retirees avant le verdict (fiche S111)",
     } };
   },
 

@@ -1225,6 +1225,43 @@ export const GESTE = {
   //  dans la cloche du Mitarbeiter, deux endroits qu aucune vue du groupe
   //  FUHRPARK n ouvre. L ancre le consigne au lieu de faire croire qu elle
   //  l a verifie.
+  //
+  //  24.09.2026 — QUATRE DEMANDES QUI SE RESSEMBLENT MOT POUR MOT.
+  //  L ancre rendait FAIL en disant « la demande est TOUJOURS dans les
+  //  ouvertes », alors que l app avait bel et bien ferme la sienne : l entete
+  //  passait de « (5) » a « (4) » et y restait apres rechargement, et le
+  //  SELECT sur le monde montre la ligne fermee, reponse comprise. Ce n etait
+  //  pas l app, c etait la relecture. Elle cherchait la cible par
+  //  `titel === ziel.titel && grund === ziel.grund`, et `mitarbeiter-fahrzeug`
+  //  (lot mitarbeiter-4) pose a CHAQUE tour une demande de plus sous « 🙋 M01
+  //  Jonas Weber » avec le MEME motif. En repondre une en laissait deux — et
+  //  la question « en reste-t-il une qui te ressemble ? » repondait oui pour
+  //  toujours.
+  //
+  //  COMPARER LES LISTES NE SUFFIT PAS NON PLUS, ET C EST LE PIEGE DU PIEGE.
+  //  Exiger que la suite lue au clic, PRIVEE DU RANG CLIQUE, soit le debut de
+  //  la suite relue semble plus strict — mais si les cartes du rang clique
+  //  jusqu au bout sont identiques, la liste INCHANGEE satisfait ce debut,
+  //  puisque `avant[k+1] === avant[k]` partout apres le rang. Un ecran qui n a
+  //  pas bouge passerait pour un succes. Pire : « quatre jumelles, rien ne se
+  //  ferme » et « quatre jumelles, une se ferme et une jumelle arrive »
+  //  donnent le MEME ecran avant et le MEME ecran apres. Aucune mesure fondee
+  //  sur le seul CONTENU ne peut les separer.
+  //
+  //  L ECRAN NOMME DONC CE QU IL MONTRE. `FuhrparkBereich.jsx` pose
+  //  `data-anfrage-id={a.id}` sur la carte (il ecrivait deja des `data-l` sur
+  //  le tableau des permis) : une cle React ne s ecrit nulle part dans le
+  //  document, un attribut si. L ancre releve l identifiant de la carte
+  //  cliquee et la liste des identifiants ouverts a l instant du clic, puis
+  //  exige apres rechargement que CELUI-LA ait disparu et que tous les autres
+  //  soient encore la. Ce qu un autre poste ajoute pendant le tour est NOMME
+  //  (`neue_anfragen_waehrend_des_laufs`), jamais avale.
+  //
+  //  ET SI LE PAQUET SERVI EST PLUS VIEUX QUE CET ATTRIBUT, on retombe sur la
+  //  mesure par la liste, mais SOUS CONDITION : il faut qu au moins une carte,
+  //  a partir du rang vise, DIFFERE de celle qu on va cliquer. Cette condition
+  //  est tranchee AVANT le clic — repondre est sans retour — et son absence
+  //  rend BLOCKED en nommant la precondition, jamais PASS.
   // ----------------------------------------------------------
   "fuhrpark-anfrage-beantworten": async (page, o, g) => {
     const lu = { anker: "fuhrpark-anfrage-beantworten" };
@@ -1243,6 +1280,11 @@ export const GESTE = {
       return {
         sektion: true, kopf, anzahl: m ? Number(m[1]) : null,
         karten: [...sec.querySelectorAll(".kf-item")].map((it) => ({
+          //  L IDENTITE DE LA DEMANDE, ECRITE PAR L APP SUR LA CARTE
+          //  (`data-anfrage-id={a.id}`). C est la SEULE chose qui distingue
+          //  deux demandes du meme homme portant le meme motif : tout le reste
+          //  de la carte est identique au mot pres.
+          id: it.getAttribute("data-anfrage-id") || null,
           titel: nn((it.querySelector(".kf-item-t") || {}).innerText),
           grund: nn((it.querySelector(".kf-item-g") || {}).innerText),
           chips: [...it.querySelectorAll(".kf-chip")].map((c) => nn(c.innerText)),
@@ -1286,21 +1328,58 @@ export const GESTE = {
     if (!ziel.knopf) return { statut: "BLOCKED", lu,
       grund: `la demande « ${ziel.titel} » est rendue mais ne porte aucun bouton « ✓ Beantworten » actif` };
 
+    //  L EMPREINTE D UNE CARTE : tout ce que l ecran en dit, mot pour mot.
+    const abdruck = (k) => [k.titel, k.grund, (k.chips || []).join(" ")].join(" ⁞ ");
+    //  LA MESURE SERA-T-ELLE SEULEMENT DECIDABLE ? On le tranche AVANT de
+    //  consommer quoi que ce soit : repondre est sans retour
+    //  (`fahrzeugAnfrageErledigen` n a aucune porte pour rouvrir une demande).
+    const zielRang = lu.vorher.karten.findIndex((k) => traegtLotMarke(k.grund));
+    lu.ziel_rang = zielRang;
+    lu.id_am_bildschirm = lu.vorher.karten.every((k) => !!k.id);
+    //  A DEFAUT D IDENTIFIANT : il faut qu au moins une carte, a partir du
+    //  rang vise, DIFFERE de celle qu on va cliquer. Sans cela, la liste
+    //  INCHANGEE est elle aussi « la liste d avant privee de ce rang », et un
+    //  ecran qui n a pas bouge se lirait comme un succes.
+    const schwanz = lu.vorher.karten.slice(zielRang).map(abdruck);
+    lu.karten_ab_dem_ziel_unterscheidbar = schwanz.some((s) => s !== schwanz[0]);
+    if (!lu.id_am_bildschirm && !lu.karten_ab_dem_ziel_unterscheidbar) return { statut: "BLOCKED", lu,
+      grund: `les ${schwanz.length} demande(s) ouverte(s) a partir du rang ${zielRang} sont IDENTIQUES a `
+        + `l ecran (« ${schwanz[0]} ») et la carte ne porte pas son identifiant : le paquet servi est plus `
+        + "vieux que `data-anfrage-id={a.id}` (FuhrparkBereich.jsx, section « 🙋 FAHRZEUG-ANFRAGEN DER "
+        + "MITARBEITER »), et `key={a.id}` est une cle React qui ne s ecrit nulle part dans le document. "
+        + "Repondre fermerait bien une demande, mais AUCUNE relecture ne pourrait dire LAQUELLE est "
+        + "partie : rien ne serait prouve, et la liste inchangee passerait pour un succes. PRECONDITION A "
+        + "FABRIQUER PAR LE PUPITRE : deployer le paquet qui porte `data-anfrage-id` sur la carte, puis "
+        + "rejouer cette ancre-ci" };
+
     const geklickt = await page.evaluate(({ marke, motif }) => {
       const nn = (s) => String(s || "").replace(/\s+/g, " ").trim();
       const sec = [...document.querySelectorAll("section.sec")]
         .find((s) => /FAHRZEUG-ANFRAGEN|🙋/.test(nn((s.querySelector(".sec-h") || {}).innerText)));
       if (!sec) return { ok: false, grund: "la section des Anfragen a disparu" };
+      //  L ETAT DE LA LISTE A L INSTANT DU CLIC — identifiants et empreintes.
+      //  C est cette photo-la, et non celle d il y a quelques secondes, qui
+      //  sert de reference a la relecture.
+      const karten = [...sec.querySelectorAll(".kf-item")];
+      const empreinte = (x) => [
+        nn((x.querySelector(".kf-item-t") || {}).innerText),
+        nn((x.querySelector(".kf-item-g") || {}).innerText),
+        [...x.querySelectorAll(".kf-chip")].map((c) => nn(c.innerText)).join(" "),
+      ].join(" ⁞ ");
+      const ids = karten.map((x) => x.getAttribute("data-anfrage-id") || null);
+      const liste = karten.map(empreinte);
       //  LE VERROU DE SURETE, REPETE DANS LA PAGE : on ne clique que sur une
       //  carte dont le motif porte la marque du lot.
-      const it = [...sec.querySelectorAll(".kf-item")]
-        .find((x) => { const g = nn((x.querySelector(".kf-item-g") || {}).innerText).toUpperCase(); return g.includes(marke) || g.includes(motif); });
-      if (!it) return { ok: false, grund: `aucune carte dont le motif porte « ${marke} » ou « ${motif}… »` };
+      const rang = karten
+        .findIndex((x) => { const g = nn((x.querySelector(".kf-item-g") || {}).innerText).toUpperCase(); return g.includes(marke) || g.includes(motif); });
+      if (rang < 0) return { ok: false, ids, liste, grund: `aucune carte dont le motif porte « ${marke} » ou « ${motif}… »` };
+      const it = karten[rang];
       const b = [...it.querySelectorAll("button")].find((x) => nn(x.innerText).includes("✓") && !x.disabled);
-      if (!b) return { ok: false, grund: "la carte du lot n offre aucun « ✓ Beantworten » actif" };
+      if (!b) return { ok: false, ids, liste, rang, grund: "la carte du lot n offre aucun « ✓ Beantworten » actif" };
       b.scrollIntoView({ block: "center", behavior: "instant" });
       b.click();
-      return { ok: true, titel: nn((it.querySelector(".kf-item-t") || {}).innerText),
+      return { ok: true, rang, ids, liste, id: ids[rang], abdruck: liste[rang],
+        titel: nn((it.querySelector(".kf-item-t") || {}).innerText),
         grund_der_karte: nn((it.querySelector(".kf-item-g") || {}).innerText).slice(0, 120) };
     }, { marke: MARKE, motif: BLOC_MOTIF });
     lu.geklickt = geklickt;
@@ -1313,7 +1392,11 @@ export const GESTE = {
       grund: `la boite de reponse n a pas pu etre servie : ${lu.dialog.grund || "absente"}` };
     //  La boite doit NOMMER le demandeur, et le champ doit porter le texte au
     //  moment du clic : sans cela, `onOk(freitext)` partirait a vide.
-    lu.boite_nennt_den_ma = String(lu.dialog.corps || "").includes(ziel.titel.replace(/^🙋\s*/, ""));
+    //  Sur la carte REELLEMENT cliquee, jamais sur celle qu on avait reperee
+    //  quelques secondes plus tot : une arrivee entre les deux lectures
+    //  ferait mentir la comparaison.
+    lu.boite_nennt_den_ma = String(lu.dialog.corps || "")
+      .includes(String(geklickt.titel || "").replace(/^🙋\s*/, ""));
     lu.antwort_im_feld = lu.dialog.feld_traegt_den_text === true;
     lu.antwort_nicht_nachlesbar = "le CONTENU de la reponse ne se relit sur aucun ecran du profil fuhrpark "
       + "(seules les demandes `offen` sont rendues) : il vit dans `details.antwort` de la ligne "
@@ -1326,11 +1409,60 @@ export const GESTE = {
     //  L EFFET : la demande passe a « erledigt » et SORT de la liste des
     //  ouvertes. On attend le fait, puis on recharge pour le faire redire au
     //  serveur.
-    const fin = Date.now() + 45000;
+    //
+    //  ON MESURE L IDENTITE, PAS LE CONTENU NI LE NOMBRE. Comparer titre et
+    //  motif mentait (quatre « 🙋 M01 Jonas Weber » identiques au mot pres),
+    //  compter ne disait pas LAQUELLE etait partie, et comparer les listes
+    //  laissait passer une liste inchangee des que les cartes du rang clique
+    //  jusqu au bout se ressemblaient.
+    const idsBeimKlick = geklickt.ids || [];
+    const listeBeimKlick = geklickt.liste || [];
+    lu.liste_beim_klick = listeBeimKlick;
+    lu.id_der_geklickten = geklickt.id || null;
+    //  L identifiant est-il lisible sur TOUTE la liste ET sur la carte
+    //  cliquee ? Sinon on retombe sur la liste, et seulement si elle est
+    //  decidable a cet instant-la.
+    const nachId = !!geklickt.id && idsBeimKlick.length > 0 && idsBeimKlick.every((x) => !!x);
+    const erwartet = listeBeimKlick.filter((_, k) => k !== geklickt.rang);
+    const schwanzBeimKlick = listeBeimKlick.slice(geklickt.rang);
+    lu.unterscheidbar_beim_klick = schwanzBeimKlick.some((s) => s !== schwanzBeimKlick[0]);
+    lu.mess_art = nachId ? "id" : (lu.unterscheidbar_beim_klick ? "liste" : "unentscheidbar");
+    if (!nachId) lu.erwartet_nach_der_antwort = erwartet;
+
+    /** La demande CLIQUEE a-t-elle quitte les ouvertes, elle et elle seule ?
+     *  Par identifiant quand l ecran le porte : celui-la doit avoir disparu et
+     *  tous les autres etre encore la. A defaut, par la liste : la suite lue
+     *  au clic, privee du rang clique, doit etre le DEBUT de la suite relue —
+     *  mesure qui n a de sens que si cette suite est decidable. Ce qu un autre
+     *  poste a pose pendant le tour arrive en queue (`fahrzeugAnfrageStellen`
+     *  pousse en fin de tableau, repository.js l.1047, et la section ne fait
+     *  que filtrer sans retrier) : c est rendu dans `neue`, jamais avale. */
+    const entfernt = (liste) => {
+      const karten = liste.karten || [];
+      if (nachId) {
+        const jetzt = karten.map((k) => k.id);
+        const ohneId = jetzt.filter((x) => !x).length;
+        if (ohneId) return { ok: false, art: "id", ohne_id: ohneId };
+        const da = new Set(jetzt);
+        if (da.has(geklickt.id)) return { ok: false, art: "id", noch_offen: geklickt.id };
+        const mit = idsBeimKlick.filter((x) => x !== geklickt.id && !da.has(x));
+        if (mit.length) return { ok: false, art: "id", mit_verschwunden: mit };
+        const vor = new Set(idsBeimKlick);
+        return { ok: true, art: "id", neue: jetzt.filter((x) => !vor.has(x)) };
+      }
+      if (!lu.unterscheidbar_beim_klick) return { ok: false, art: "liste", unentscheidbar: true };
+      const jetzt = karten.map(abdruck);
+      if (jetzt.length < erwartet.length) return { ok: false, art: "liste", jetzt, zu_viele_weg: erwartet.length - jetzt.length };
+      const bruch = erwartet.findIndex((s, k) => s !== jetzt[k]);
+      if (bruch >= 0) return { ok: false, art: "liste", jetzt, bruch, erwartet_dort: erwartet[bruch], gelesen_dort: jetzt[bruch] };
+      return { ok: true, art: "liste", jetzt, neue: jetzt.slice(erwartet.length) };
+    };
+
+    const fin = Date.now() + 60000;
     let nachher = lu.vorher;
     for (;;) {
       nachher = await anfragen(page);
-      if (!nachher.sektion || nachher.karten.length < lu.vorher.karten.length) break;
+      if (entfernt(nachher).ok) break;
       if (Date.now() > fin) break;
       await warten(900);
     }
@@ -1341,11 +1473,30 @@ export const GESTE = {
     lu.navigation_relecture = nav2;
     if (!nav2.ok) return { statut: "FAIL", lu, grund: `reponse envoyee mais l ecran n est pas atteint : ${nav2.grund}` };
     lu.nachher = await anfragen(page);
-    const weg = !lu.nachher.sektion
-      || !lu.nachher.karten.some((k) => k.titel === ziel.titel && k.grund === ziel.grund);
-    if (!weg) return { statut: "FAIL", lu,
-      grund: `la reponse est partie mais la demande « ${ziel.titel} » est TOUJOURS dans les ouvertes apres `
-        + `rechargement (repository.js l.988 doit poser status:\"erledigt\")` };
+    const weg = entfernt(lu.nachher);
+    lu.weg = weg;
+    if (weg.ok && weg.neue.length) lu.neue_anfragen_waehrend_des_laufs = weg.neue;
+    if (!weg.ok) {
+      const warum = weg.unentscheidbar
+        ? "la carte ne porte pas `data-anfrage-id` et les demandes ouvertes a partir du rang clique sont "
+          + `identiques au mot pres (« ${schwanzBeimKlick[0]} ») : l ecran ne PEUT pas dire laquelle est `
+          + "partie, et une liste inchangee se lirait comme un succes"
+        : weg.art === "id"
+          ? (weg.noch_offen
+            ? `la demande ${weg.noch_offen} est TOUJOURS parmi les ouvertes`
+            : weg.mit_verschwunden
+              ? `elle est partie, mais ${weg.mit_verschwunden.length} demande(s) qui n etaient pas visees `
+                + `ont disparu avec elle : ${JSON.stringify(weg.mit_verschwunden)}`
+              : `${weg.ohne_id} carte(s) relue(s) ne portent plus d identifiant`)
+          : (weg.zu_viele_weg
+            ? `${weg.zu_viele_weg} carte(s) de plus que la seule visee ont quitte la liste`
+            : `au rang ${weg.bruch} l ecran redit « ${weg.gelesen_dort} » la ou la liste d avant, privee de `
+              + `la carte visee, attendait « ${weg.erwartet_dort} »`);
+      return { statut: "FAIL", lu,
+        grund: `la reponse est partie mais l ecran ne redit pas que la demande du rang ${geklickt.rang} `
+          + `(« ${geklickt.abdruck} ») a quitte les ouvertes apres rechargement : ${warum} `
+          + "(repository.js l.1074 doit poser status:\"erledigt\")" };
+    }
     return { statut: "PASS", lu };
   },
 

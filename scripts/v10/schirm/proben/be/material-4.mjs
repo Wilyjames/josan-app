@@ -1515,7 +1515,7 @@ export const GESTE = {
   //     vivent PAS dans la page — `druckeQrEtiketten` ouvre un onglet
   //     (QrCode.jsx l.54) : on va donc le lire, on le compte, on le referme.
   //   · L INTERRUPTEUR par categorie est rendu sous `admin` (`.mat-qr-settings`,
-  //     l.1536). Sous `material` il n existe pas : la recette le dit, avec le
+  //     l.1547). Sous `material` il n existe pas : la recette le dit, avec le
   //     selecteur cherche. Sous master/chefin elle ALLUME une categorie qui
   //     etait ETEINTE — jamais l inverse : eteindre changerait le nombre
   //     d etiquettes de tous les articles de cette categorie
@@ -1530,6 +1530,58 @@ export const GESTE = {
   //     bascule et la remise il y a un rechargement complet et deux
   //     navigations, et chacune avait sa sortie qui laissait le reglage du
   //     staging bascule, sans un mot dans le rapport.
+  //
+  //  24.09.2026 — LE FAUX ROUGE DU TOUR 12, ET SA CAUSE. L ancre avait rendu
+  //  FAIL en disant « l interrupteur n° 0 (« 🚧 Absperrung ») a ete allume par
+  //  cette recette et N EST PAS revenu a false ». C etait la RECETTE qui avait
+  //  tort, pas l app : le staging porte `qrEinzelKategorien: {"absperrung":
+  //  false}` et le journal `audit` de `state:material` porte les DEUX
+  //  ecritures, a 8,3 s d intervalle (`aktiv:true` a 08:00:16.382Z, puis
+  //  `aktiv:false` a 08:00:24.711Z, toutes deux signees du compte de la
+  //  campagne). La remise en place avait donc abouti ; la recette, elle, avait
+  //  conclu 1,5 s apres son clic, sur deux temoins qui ne prouvent rien :
+  //    1. `schreibungenAbwarten` n habille que `window.storage.set`
+  //       (gemeinsam.mjs, ancre ZAEHLER_QUELLE). Or `qrEinzelKategorieSetzen`
+  //       (repository.js l.1011) commence par `await sGet(MATERIAL_KEY)` : au
+  //       moment du releve la LECTURE est en vol et le `sSet` (l.1025) n a pas
+  //       commence. « Zero en vol » est ici un zero d AVANT l ecriture.
+  //    2. La case est un `input` CONTROLE (`checked={on}`, MaterialVerfolgung
+  //       l.1549-1550). Juste apres le clic, React lui REPOSE l ancienne
+  //       valeur : elle ne porte la neuve qu une fois l ecriture revenue ET la
+  //       requete ["material"] re-lue (hooks.js l.30-34). La lire tout de
+  //       suite, c est lire l etat d AVANT le geste.
+  //  On attend donc LE FAIT — la case qui porte la valeur voulue — puis on
+  //  RECHARGE et on le relit, aussi bien pour l allumage que pour la remise en
+  //  place, jusqu a trois clics (un clic peut etre avale pendant que React
+  //  re-rend).
+  //
+  //  ET TROIS REGLES QUI NE BOUGENT PAS.
+  //   a) ON N ETEINT JAMAIS UN INTERRUPTEUR TROUVE ALLUME, ET ON NE LUI PRETE
+  //      AUCUNE CAUSE. `qrEinzelKategorien` est un REGLAGE DE LA MAISON —
+  //      reset-september.mjs l.711 le classe HAUS, il survit donc a une sortie
+  //      d usine et a une regeneration du staging depuis la production — et le
+  //      panneau est ouvert a master ET chefin, donc au pupitre ; des campagnes
+  //      anterieures ont bascule `sonstiges` puis `atws` par ce meme
+  //      interrupteur (TEST-DATA l.293 et l.484). Un ON peut donc parfaitement
+  //      etre un reglage legitime, et rien ici ne permet de trancher : l `Audit`
+  //      de l ecran ne montre meme pas la categorie (l.1509-1510 : l heure, la
+  //      personne, l action). La recette NOMME ce qu elle a trouve allume dans
+  //      `lu.ausgangslage` et n y touche pas.
+  //   b) LA REMISE EN PLACE A SA REPRISE. `kartenLesen` ne fait que LIRE :
+  //      quand l ecran a change — un rechargement qui echoue, un onglet perdu —
+  //      le sonder cent fois ne l y ramene pas. `zumPanneau` y RETOURNE
+  //      (navigation, puis rechargement plus navigation) avant de renoncer ;
+  //      sans cette reprise, une sortie de navigation laissait l interrupteur
+  //      ALLUME sur le staging, ce que l ancien `wiederherstellen` savait deja.
+  //   c) UN RAPPORT N AFFIRME QUE CE QU IL A LU. Quand la remise en place a ete
+  //      lue DANS LA FENETRE mais pas RELUE apres rechargement, l ancre dit
+  //      « n a pas pu etre RELUE » et donne au pupitre la requete de lecture —
+  //      jamais « le reglage du staging reste modifie », qu elle n a pas mesure.
+  //  Et l interrupteur se retrouve par son LIBELLE, jamais par son rang :
+  //  `kategorien` (l.360) est la liste des categories PRESENTES dans
+  //  l inventaire, triee, et un article d une categorie neuve pose par une
+  //  autre voie du pool pendant le tour decale tous les rangs — le rang 0
+  //  d avant le rechargement n est plus celui d apres.
   // ----------------------------------------------------------
   "material-etiketten-qr-einzel": async (page, o, g) => {
     const name = artikelName(g);
@@ -1650,10 +1702,20 @@ export const GESTE = {
     // ON N ETEINT JAMAIS UNE CATEGORIE QU ON A TROUVEE ALLUMEE. L interrupteur
     // decide combien d etiquettes chaque article d une CATEGORIE ENTIERE produit
     // (`qrEinheiten`, logic.js l.862-864) : l eteindre change la facon dont tout
-    // un pan du Lager de la campagne est compte. On n en allume donc qu un qui
-    // etait ETEINT ; si tous sont deja allumes, il n y a rien a jouer sans
-    // toucher au monde — BLOCKED, en le disant.
+    // un pan du Lager de la campagne est compte. Et c est un reglage de la
+    // MAISON — `qrEinzelKategorien` est classe HAUS (reset-september.mjs l.711),
+    // il survit a une sortie d usine, et le panneau est ouvert au pupitre : un
+    // ON peut venir de Wilfrid aussi bien que d un tour interrompu, et rien
+    // d ici ne permet de trancher. On n en allume donc qu un qui etait ETEINT ;
+    // si tous sont deja allumes, il n y a rien a jouer sans toucher au monde —
+    // BLOCKED, en le disant.
     const ziel = schalterVor.findIndex((s) => !s.gehakt);
+    // CE QU ON A TROUVE ALLUME SE NOMME QUAND MEME : un reglage laisse bascule
+    // par un tour interrompu ne doit pas passer sous silence. On l ECRIT au
+    // rapport, sans lui preter de cause — l `Audit` de l ecran ne montre pas la
+    // categorie (MaterialVerfolgung l.1509-1510 : l heure, la personne,
+    // l action), donc on ne peut pas savoir, donc on ne dit pas.
+    const vorgefundenAn = schalterVor.filter((s) => s.gehakt).map((s) => s.text);
     if (ziel < 0) {
       return { statut: "BLOCKED", lu: {
         artikel: name, etikettenKnopf: karte.etikettKnopf, angekuendigt, planche: plancheLu,
@@ -1661,102 +1723,298 @@ export const GESTE = {
         qrSchalter: schalterVor.map((s) => ({ text: s.text, gehakt: s.gehakt })),
       }, grund: "toutes les categories portent deja l Einzel-QR : la seule bascule possible serait d en ETEINDRE une, "
         + "et ce reglage decide combien d etiquettes chaque article de la categorie produit (`qrEinheiten`, "
-        + "logic.js l.862-864) — donc comment tout un pan du Lager de la campagne est compte. On ne l eteint pas. "
-        + "La moitie « impression » de cette fiche est jouee et relue ; la moitie « interrupteur » demande une "
-        + "categorie eteinte au depart" };
+        + "logic.js l.862-864) — donc comment tout un pan du Lager de la campagne est compte. Il est de surcroit un "
+        + "reglage de la MAISON (HAUS, reset-september.mjs l.711) pose depuis un panneau ouvert au pupitre : on ne "
+        + "l eteint pas. La moitie « impression » de cette fiche est jouee et relue ; la moitie « interrupteur » "
+        + "demande une categorie eteinte au depart" };
     }
     const warAn = schalterVor[ziel].gehakt;   // faux par construction : on ALLUME
-    const umlegen = async (an) => page.evaluate(({ i, an }) => {
-      const l = [...document.querySelectorAll(".mat-qr-settings .mat-qr-switch")][i];
+    const schalterText = schalterVor[ziel].text || null;
+    const schalterName = schalterText || `n° ${ziel}`;
+    const ausgangslage = {
+      schalter: schalterName, index: ziel,
+      alle: schalterVor.map((s) => ({ text: s.text, gehakt: s.gehakt })),
+      vorgefundenAn,   // trouves ALLUMES : NON TOUCHES, et sans cause supposee
+    };
+    // UN RANG NE DESIGNE PAS UN INTERRUPTEUR — SON LIBELLE, SI. `kategorien`
+    // (MaterialVerfolgung l.360) est la liste des categories PRESENTES dans
+    // l inventaire, triee : un article d une categorie neuve pose par une autre
+    // voie du pool pendant ce tour decale tous les rangs, et le rang 0 d avant
+    // le rechargement n est plus celui d apres. L ancre retrouve donc SA
+    // categorie par le libelle que l ecran lui a donne, et le rang ne sert plus
+    // que de repli quand ce libelle est vide.
+    const umlegen = async (an) => page.evaluate(({ i, txt, an }) => {
+      const n = (e) => (e ? (e.innerText || "").replace(/\s+/g, " ").trim() : "");
+      const alle = [...document.querySelectorAll(".mat-qr-settings .mat-qr-switch")];
+      const l = txt ? alle.find((x) => n(x) === txt) : alle[i];
       const el = l ? l.querySelector("input[type=checkbox]") : null;
       if (!el) return false;
       if (!!el.checked === !!an) return true;
       el.scrollIntoView({ block: "center", behavior: "instant" });
       el.click();
       return true;
-    }, { i: ziel, an });
-    /** LA REMISE EN PLACE, SUR TOUS LES CHEMINS DE SORTIE — y compris les FAIL.
-     *  Entre la bascule et la restauration il y a un rechargement complet et
-     *  deux navigations ; chacune avait sa sortie FAIL qui sautait la
-     *  restauration et laissait le reglage du staging bascule, sans qu aucun
-     *  rapport ne le dise. Elle vit donc dans un `finally`, et elle se RELIT. */
-    const wiederherstellen = async () => {
-      const bericht = { versucht: true, gelungen: false, gelesen: null, grund: null };
+    }, { i: ziel, txt: schalterText, an });
+
+    /** L interrupteur vise, tel que l ECRAN le porte a cet instant — retrouve
+     *  par son LIBELLE. Une lecture qui echoue (« Execution context was
+     *  destroyed » apres une navigation) n est pas un « eteint » : elle se dit
+     *  `lesefehler`. Un panneau rendu SANS notre categorie ne l est pas non
+     *  plus : il se dit `verschwunden`, avec ce que l ecran porte a la place. */
+    const schalterLesen = async () => {
+      let j = null;
+      try { j = await kartenLesen(page); } catch (e) {
+        return { da: false, index: null, text: null, gehakt: null, an: null,
+          lesefehler: String((e && e.message) || e).slice(0, 120) };
+      }
+      if (!j.qrEinstellungen) return { da: false, panneau: false, index: null, text: null, gehakt: null, an: null };
+      const liste = j.qrSchalter || [];
+      const i = schalterText ? liste.findIndex((s) => s.text === schalterText) : ziel;
+      const s = i >= 0 ? liste[i] : null;
+      // UN PANNEAU VIDE N EST PAS UNE CATEGORIE DISPARUE. `kategorien` (l.360)
+      // se calcule sur `inventar` : tant que la requete ["material"] n a pas
+      // rendu, le panneau est la et ne porte AUCUN interrupteur. Le lire comme
+      // « notre categorie a quitte l inventaire » serait le faux rouge d origine
+      // remis a l endroit. On ne parle de disparition que devant une liste
+      // PLEINE ou notre libelle ne figure pas.
+      return s ? { da: true, index: i, text: s.text, gehakt: !!s.gehakt, an: !!s.an }
+        : { da: false, panneau: true, verschwunden: !!schalterText && liste.length > 0,
+          index: null, text: null, gehakt: null, an: null, vorhanden: liste.map((x) => x.text) };
+    };
+
+    /** ATTEND LE FAIT, JAMAIS UN COMPTEUR. La case est CONTROLEE par la requete
+     *  ["material"] : elle ne porte la valeur voulue qu une fois l ecriture
+     *  revenue ET la requete re-lue (hooks.js l.30-34). C est ce passage-la
+     *  qu on attend, une seconde a la fois. */
+    const bisSchalter = async (wert, sekunden) => {
+      const t0 = Date.now();
+      for (;;) {
+        const gelesen = await schalterLesen();
+        const fertig = gelesen.da && gelesen.gehakt === wert;
+        if (fertig || Date.now() - t0 > sekunden * 1000) {
+          return { ok: fertig, gelesen, gewartet_s: Math.round((Date.now() - t0) / 100) / 10 };
+        }
+        await warten(1000);
+      }
+    };
+
+    /** Le panneau des interrupteurs, RENDU — on l attend sans rien deplacer. */
+    const bisPanneau = async (sekunden) => {
+      const t0 = Date.now();
+      for (;;) {
+        const gelesen = await schalterLesen();
+        if (gelesen.da || Date.now() - t0 > sekunden * 1000) return { ok: gelesen.da, gelesen };
+        await warten(1000);
+      }
+    };
+
+    /** RAMENE LE PANNEAU A L ECRAN — et pas seulement en le relisant.
+     *  `kartenLesen` ne fait que LIRE : quand l ecran a change (un rechargement
+     *  qui echoue, l onglet « 📦 Artikel » perdu), le sonder cent fois ne l y
+     *  ramene pas. On y RETOURNE donc, comme l ancien `wiederherstellen` le
+     *  faisait : c est la SEULE reprise de la remise en place, et sans elle une
+     *  sortie de navigation laisse l interrupteur ALLUME sur le staging. */
+    const zumPanneau = async (budget) => {
+      const t0 = Date.now();
+      const rest = () => budget - Math.round((Date.now() - t0) / 1000);
+      const wege = [];
+      let da = await bisPanneau(Math.min(12, Math.max(1, rest())));
+      if (da.ok) return { ok: true, gelesen: da.gelesen, wie: "deja a l ecran", wege };
+      for (const wie of ["navigation", "rechargement puis navigation"]) {
+        // UNE CATEGORIE QUI A QUITTE L INVENTAIRE NE REVIENT PAS PAR UNE
+        // NAVIGATION : le panneau EST rendu, il ne porte simplement plus notre
+        // libelle. On le DIT, et on n use pas le budget a y retourner.
+        if (da.gelesen.verschwunden) {
+          wege.push(`${wie} : pas tentee — le panneau est rendu, mais la categorie « ${schalterText} » n y figure `
+            + `plus (${(da.gelesen.vorhanden || []).length} categorie(s) a l ecran : `
+            + `${(da.gelesen.vorhanden || []).join(", ") || "aucune"}). Elle a quitte l inventaire pendant le tour, `
+            + "aucune navigation ne la fera revenir");
+          break;
+        }
+        // Un rechargement vide d abord la file des ecritures (`neuLaden`) : on
+        // ne l engage que s il reste de quoi le mener au bout.
+        if (rest() < (wie === "navigation" ? 20 : 60)) { wege.push(`${wie} : pas tentee, budget epuise`); continue; }
+        if (wie !== "navigation") {
+          const neu = await neuLaden(page, o);
+          if (!neu.ok) { wege.push(`${wie} : ${neu.grund}`); continue; }
+        }
+        const auf2 = await zumVerfolgung(page, o);
+        if (!auf2.ok) { wege.push(`${wie} : ${auf2.grund}`); continue; }
+        const reiter2 = await reiterSetzen(page, VERF.artikel, 6);
+        if (!reiter2.ok) { wege.push(`${wie} : ${reiter2.grund}`); continue; }
+        da = await bisPanneau(Math.min(30, Math.max(1, rest())));
+        if (da.ok) return { ok: true, gelesen: da.gelesen, wie, wege };
+        wege.push(`${wie} : l onglet « 📦 Artikel » est atteint, mais le panneau « ◈ Individuelle QR-Codes je `
+          + "Kategorie » (`.mat-qr-settings`) n y est pas rendu");
+      }
+      return { ok: false, gelesen: da.gelesen, wege };
+    };
+
+    /** POSE UNE VALEUR ET LA PROUVE APRES RECHARGEMENT.
+     *
+     *  Trois etapes, dans cet ordre, parce qu aucune ne suffit seule :
+     *   ① la case porte la valeur DANS LA FENETRE — l ecriture est revenue et
+     *      la requete ["material"] a ete re-lue ;
+     *   ② la page est RECHARGEE (`neuLaden` vide d abord la file d ecritures) ;
+     *   ③ la case la porte ENCORE, relue apres le rechargement : seule preuve
+     *      que le serveur, lui, l a gardee.
+     *  Jusqu a trois clics : un clic peut etre avale pendant que React re-rend.
+     *  `umlegen` POSE une valeur, il ne bascule pas — recliquer ne peut donc
+     *  jamais depasser la cible.
+     *
+     *  CE QUE LE RAPPORT DIT, ET CE QU IL NE DIT PAS. `imFensterOk` retient que
+     *  ① a reussi au moins une fois, `relesen` que ③ a pu etre FAIT. Quand ① a
+     *  reussi et que ③ n a pas pu etre fait, le motif dit que la valeur n a pas
+     *  pu etre RELUE — jamais qu elle n est pas au serveur : elle n a pas ete
+     *  lue, donc on n en dit rien. */
+    const setzenUndBeweisen = async (wert, budget) => {
+      const t0 = Date.now();
+      const rest = () => Math.max(5, budget - Math.round((Date.now() - t0) / 1000));
+      const bericht = { gewollt: wert, schalter: schalterName, index: ziel, budget_s: budget, versuche: 0,
+        imFenster: null, imFensterOk: false, schreibungen: null, nachRechargement: null,
+        rang: null, rangNachRechargement: null, relesen: false, ok: false, grund: null, gewartet_s: 0 };
       try {
-        await umlegen(warAn);
-        await warten(1200);
-        await schreibungenAbwarten(page, 60);
-        let jetzt = await kartenLesen(page);
-        if (!jetzt.qrEinstellungen) {
-          // L ecran a pu changer (FAIL de navigation) : on y revient pour RELIRE.
-          if ((await zumVerfolgung(page, o)).ok && (await reiterSetzen(page, VERF.artikel, 6)).ok) {
-            await warten(900);
-            await umlegen(warAn);
-            await warten(1000);
-            await schreibungenAbwarten(page, 60);
-            jetzt = await kartenLesen(page);
+        for (let versuch = 1; versuch <= 3 && !bericht.ok && rest() > 15; versuch++) {
+          bericht.versuche = versuch;
+          bericht.grund = null;   // un essai qui recommence ne traine pas le motif du precedent
+          const panneau = await zumPanneau(Math.min(120, rest()));
+          if (!panneau.ok) {
+            bericht.grund = "le panneau « ◈ Individuelle QR-Codes je Kategorie » (`.mat-qr-settings`) n a pas pu etre "
+              + `ramene a l ecran : ${panneau.wege.join(" ; ") || "aucune reprise n a tenu dans le budget"}`;
+            continue;
+          }
+          // Le rang OU L ECRAN porte maintenant notre categorie — pour le
+          // rapport seulement : `umlegen` et `schalterLesen` la retrouvent par
+          // son libelle, jamais par ce nombre.
+          bericht.rang = panneau.gelesen.index;
+          if (!(await umlegen(wert))) {
+            bericht.grund = `l interrupteur « ${schalterName} » n a pas de case a cocher`;
+            continue;
+          }
+          const imFenster = await bisSchalter(wert, Math.min(90, rest()));
+          bericht.imFenster = imFenster.gelesen;
+          bericht.imFensterOk = bericht.imFensterOk || imFenster.ok;
+          if (!imFenster.ok) {
+            bericht.grund = `la case « ${schalterName} » ne porte toujours pas ${wert} ${imFenster.gewartet_s} s apres `
+              + "le clic : l ecriture `qrEinzelKategorieSetzen` n est pas revenue, ou la requete [\"material\"] n a pas "
+              + "ete re-lue (hooks.js l.30-34)";
+            continue;   // on re-clique : le clic a pu etre avale par un re-rendu
+          }
+          const neu = await neuLaden(page, o);
+          bericht.schreibungen = neu.schreibungen || null;
+          if (!neu.ok) {
+            bericht.grund = `la valeur ${wert} a ete LUE dans la fenetre, mais elle n a pas pu etre RELUE apres `
+              + `rechargement : ${neu.grund}`;
+            continue;
+          }
+          const wieder = await zumPanneau(Math.min(120, rest()));
+          if (!wieder.ok) {
+            bericht.grund = `la valeur ${wert} a ete LUE dans la fenetre, mais elle n a pas pu etre RELUE apres `
+              + `rechargement : ${wieder.wege.join(" ; ") || "le panneau n est pas revenu a l ecran"}`;
+            continue;
+          }
+          // Le rang a pu bouger pendant le rechargement (une categorie neuve
+          // dans l inventaire decale la liste triee) : on le NOTE, on ne s en
+          // sert pas — c est le libelle qui a retrouve la case.
+          bericht.rangNachRechargement = wieder.gelesen.index;
+          const nach = await bisSchalter(wert, Math.min(60, rest()));
+          bericht.nachRechargement = nach.gelesen;
+          bericht.relesen = true;
+          bericht.ok = nach.ok;
+          if (!nach.ok) {
+            bericht.grund = `apres rechargement la case « ${schalterName} » lit `
+              + `${nach.gelesen.da ? nach.gelesen.gehakt : "rien (panneau absent)"} et non ${wert} `
+              + `(${nach.gewartet_s} s d attente) : la porte \`qrEinzelKategorieSetzen\` n a pas ete gardee par le serveur`;
           }
         }
-        const s = (jetzt.qrSchalter || [])[ziel];
-        bericht.gelesen = s ? { text: s.text, gehakt: s.gehakt } : null;
-        bericht.gelungen = !!s && s.gehakt === warAn;
-        if (!bericht.gelungen) {
-          bericht.grund = `l interrupteur n° ${ziel} (« ${schalterVor[ziel].text} ») a ete allume par cette recette et `
-            + `N EST PAS revenu a ${warAn} : le reglage du staging reste modifie pour la campagne`;
-        }
       } catch (e) {
-        bericht.grund = `la remise en place de l interrupteur n° ${ziel} a echoue : ${(e && e.message) || e}`;
+        bericht.grund = `la bascule de « ${schalterName} » vers ${wert} a echoue : ${(e && e.message) || e}`;
       }
+      bericht.gewartet_s = Math.round((Date.now() - t0) / 100) / 10;
+      if (!bericht.ok && !bericht.grund) bericht.grund = `budget de ${budget} s epuise avant que « ${schalterName} » porte ${wert}`;
       return bericht;
     };
 
     let ergebnis = null;
     let heim = null;
+    let anBericht = null;
     try {
-      if (!(await umlegen(!warAn))) {
-        ergebnis = { statut: "FAIL", lu: { schalterVor }, grund: `l interrupteur n° ${ziel} n a pas de case a cocher` };
-      } else {
-        await warten(1500);
-        const neu = await neuLaden(page, o);
-        if (!neu.ok) ergebnis = { statut: "FAIL", lu: { schalterVor }, grund: neu.grund };
-        else if (!(await zumVerfolgung(page, o)).ok || !(await reiterSetzen(page, VERF.artikel, 6)).ok) {
-          ergebnis = { statut: "FAIL", lu: { schalterVor }, grund: "l onglet « 📦 Artikel » n est pas retrouve apres le rechargement" };
-        } else {
-          await warten(900);
-          const nachUmlegen = await kartenLesen(page);
-          const schalterNach = nachUmlegen.qrSchalter;
-          const gehalten = schalterNach[ziel] && schalterNach[ziel].gehakt === !warAn;
-          ergebnis = gehalten
-            ? { statut: "PASS", lu: {
-                artikel: name,
-                etikettenKnopf: karte.etikettKnopf,
-                angekuendigt,
-                planche: plancheLu,
-                codePrefix: prefixe[0] || null,
-                toolbarKnopf: nachDruck.druckKnopf,
-                schalter: schalterVor[ziel].text || null,
-                schalterVor: warAn,
-                schalterNachRechargement: (schalterNach[ziel] || {}).gehakt,
-              } }
-            : { statut: "FAIL", lu: { schalterVor, schalterNach, planche: plancheLu, angekuendigt },
-                grund: `l interrupteur n° ${ziel} (« ${schalterVor[ziel].text || "?"} ») a ete bascule vers `
-                  + `${!warAn} mais revient a ${(schalterNach[ziel] || {}).gehakt} apres rechargement : `
-                  + "la porte `qrEinzelKategorieSetzen` n a pas ete gardee par le serveur" };
-        }
-      }
+      // 180 s pour la MESURE, 240 s pour la REMISE EN PLACE : celle qui doit
+      // aboutir a le budget le plus large. La remise en place a ete mesuree a
+      // 8,3 s le 24.09 — ces budgets sont des plafonds, pas des attentes.
+      anBericht = await setzenUndBeweisen(!warAn, 180);
+      ergebnis = anBericht.ok
+        ? { statut: "PASS", lu: {
+            artikel: name,
+            etikettenKnopf: karte.etikettKnopf,
+            angekuendigt,
+            planche: plancheLu,
+            codePrefix: prefixe[0] || null,
+            toolbarKnopf: nachDruck.druckKnopf,
+            schalter: schalterName,
+            schalterVor: warAn,
+            schalterNachRechargement: (anBericht.nachRechargement || {}).gehakt,
+            ausgangslage,
+            schalterAngeschaltet: anBericht,
+          } }
+        : { statut: "FAIL", lu: { ausgangslage, planche: plancheLu, angekuendigt, schalterAngeschaltet: anBericht },
+            grund: anBericht.grund };
     } finally {
-      heim = await wiederherstellen();
+      // LA REMISE EN PLACE VIT DANS LE `finally` — donc sur TOUS les chemins de
+      // sortie, FAIL et exception compris — et elle se PROUVE apres rechargement.
+      try { heim = await setzenUndBeweisen(warAn, 240); } catch (e) {
+        heim = { ok: false, relesen: false, imFensterOk: false, nachRechargement: null,
+          grund: `la remise en place de « ${schalterName} » a echoue : ${(e && e.message) || e}` };
+      }
     }
+    if (!ergebnis) ergebnis = { statut: "FAIL", lu: { ausgangslage }, grund: "la bascule de l interrupteur n a rendu aucun resultat" };
     ergebnis.lu = { ...(ergebnis.lu || {}), schalterWiederhergestellt: heim };
-    // UNE RESTAURATION QUI N ABOUTIT PAS EST UN DEFAUT EN SOI : le monde est
-    // reste modifie par la recette, et cela se DIT, meme si la mesure etait verte.
-    if (!heim.gelungen) {
+    // UNE RESTAURATION QUI N ABOUTIT PAS EST UN DEFAUT EN SOI : le monde a pu
+    // rester modifie par la recette, et cela se DIT, meme si la mesure etait
+    // verte. MAIS CE QUE LE MONDE PORTE NE SE DEDUIT PAS — il se LIT, ou il se
+    // TAIT. C etait la faute du tour 12, et elle ne se redit pas d un cran plus
+    // loin : un echec de rechargement apres une remise en place DEJA LUE dans la
+    // fenetre ne prouve rien contre le serveur.
+    if (!heim.ok) {
+      /** CE QUE L ON PEUT DIRE DU MONDE — quatre cas, et un seul autorise la
+       *  phrase « le reglage du staging reste modifie » : celui ou l ALLUME a
+       *  ete RELU apres rechargement sans qu aucune extinction ne soit lue. */
+      const weltSatz = () => {
+        if (heim.relesen && heim.nachRechargement && heim.nachRechargement.da) {
+          return heim.nachRechargement.gehakt
+            ? "l interrupteur a ete RELU APRES RECHARGEMENT et il est ALLUME : le reglage du staging reste modifie "
+              + "pour la campagne"
+            : "l interrupteur a ete RELU APRES RECHARGEMENT et il est ETEINT";
+        }
+        if (heim.imFensterOk) {
+          return `la valeur ${warAn} a bien ete LUE dans la fenetre — l ecriture etait donc revenue et la requete `
+            + "[\"material\"] re-lue (hooks.js l.30-34) — mais elle n a PAS pu etre RELUE APRES RECHARGEMENT : ce que "
+            + "le serveur porte n a pas ete lu, et cette recette ne dit ni qu il est propre ni qu il reste modifie";
+        }
+        if (anBericht && anBericht.relesen && anBericht.nachRechargement
+          && anBericht.nachRechargement.da && anBericht.nachRechargement.gehakt) {
+          return "le dernier etat RELU APRES RECHARGEMENT est ALLUME, et la remise a false n a jamais ete lue a "
+            + "l ecran : le reglage du staging reste modifie pour la campagne";
+        }
+        return "ce que le monde porte pour cet interrupteur n a PAS ete relu : cette recette ne dit ni qu il est "
+          + "propre ni qu il reste modifie";
+      };
+      const welt = weltSatz();
       return { statut: "FAIL", lu: ergebnis.lu,
-        grund: `${heim.grund}${ergebnis.statut === "PASS" ? " (la mesure de la porte, elle, etait verte)" : ` — mesure : ${ergebnis.grund}`}` };
+        grund: `la remise en place de « ${schalterName} » n a pas abouti : ${heim.grund} — ${welt}. Le pupitre le LIT `
+          + "par : node scripts/v10/balayage/sql-mondes.mjs staging \"select (value::jsonb->'qrEinzelKategorien')::text "
+          + "from public.app_state where key = 'state:material'\", et le remet s il le faut PAR L ECRAN (un UPDATE "
+          + "direct sauterait la ligne d audit et la ligne de Verlauf que repository.js l.1023-1035 ecrit ensemble)"
+          + `${ergebnis.statut === "PASS" ? " (la mesure de la porte, elle, etait verte)" : ` — mesure : ${ergebnis.grund}`}` };
     }
     if (ergebnis.statut === "PASS") {
-      ergebnis.lu.hinweis = "l interrupteur a ete allume puis REMIS ETEINT, et la remise en place a ete relue a l ecran : "
-        + "cette decision change la facon dont tout un pan du Lager est compte";
+      ergebnis.lu.hinweis = "l interrupteur a ete allume puis REMIS ETEINT, et les DEUX etats ont ete relus APRES "
+        + "RECHARGEMENT : cette decision change la facon dont tout un pan du Lager est compte"
+        + (vorgefundenAn.length
+          ? ` — ${vorgefundenAn.length} interrupteur(s) ont ete trouves ALLUMES au depart et n ont PAS ete touches `
+            + `(« ${vorgefundenAn.join(" », « ")} ») : ce reglage est de la MAISON (HAUS, reset-september.mjs l.711) `
+            + "et son panneau est ouvert au pupitre, un ON peut donc etre legitime — la recette le NOMME sans lui "
+            + "preter de cause"
+          : "");
     }
     return ergebnis;
   },

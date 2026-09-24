@@ -1170,8 +1170,17 @@ function ProtokollTab({ fp, mitarbeiter, toast, drole = "", schreibRechte = null
       <div className="sec-h"><span className="sec-n">🙋</span>
         <span className="sec-t">{tt("FAHRZEUG-ANFRAGEN DER MITARBEITER")} ({offeneAnfragen.length})</span></div>
       <div className="sec-b"><div className="kf-liste">
+        {/* 24.09.2026 — DEUX DEMANDES DU MÊME HOMME SONT LE MÊME OBJET À
+            L'ÉCRAN. Un Mitarbeiter peut redemander une voiture le même jour
+            avec le même motif : les deux cartes portent alors le même nom, le
+            même motif et la même pastille de date, au mot près. Rien ne les
+            distinguait — `key={a.id}` est une clé React, elle ne s'écrit nulle
+            part dans le document. Après une réponse, ni l'homme qui a répondu
+            ni une relecture ne pouvaient dire LAQUELLE des deux venait de se
+            fermer. La carte porte donc son identifiant, comme le tableau des
+            permis porte déjà ses `data-l` : l'écran nomme ce qu'il montre. */}
         {offeneAnfragen.map((a) => (
-          <div key={a.id} className="kf-item orange">
+          <div key={a.id} data-anfrage-id={a.id} className="kf-item orange">
             <div className="kf-item-h"><b className="kf-item-t">🙋 {a.maName}</b>
               <span className="grow" />
               {/* S46 (05.09.2026) — la demande peut désormais NOMMER sa

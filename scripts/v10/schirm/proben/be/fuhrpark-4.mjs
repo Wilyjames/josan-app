@@ -1244,10 +1244,34 @@ const sheetFelder = (page, { km, tank, zustand, maengel, checks }) => page.evalu
   }, { km, tank, zustand, maengel, checks });
 
 /** Le plancher du compteur, LU sur la fiche (« 📍 Zuletzt eingetragen: N km »).
- *  Le deviner serait une invention ; l app l ecrit, on le lit. */
+ *  Le deviner serait une invention ; l app l ecrit, on le lit.
+ *
+ *  24.09.2026 — LA LIGNE EST RENDUE EN CAPITALES, ET CETTE LECTURE NE LE
+ *  SAVAIT PAS. `.fz-prot-kmvor` vit DANS le `<label class="lbl">` du
+ *  Kilometerstand (FahrzeugProtokollSheet.jsx l.143) et `.lbl` porte
+ *  `text-transform: uppercase` (styles.js l.97) : `innerText` rend le texte
+ *  TRANSFORME. La fiche du tour 6c disait mot pour mot « 📍 SON GİRİLEN:
+ *  10000 KM · ➡ DEVRALMA · 07.10.26 » — le « İ » de « GİRİLEN » est la
+ *  signature de la transformation, faite par le navigateur dans la langue de
+ *  la page. L expression exigeait un « km » MINUSCULE, sans `i` : elle ne
+ *  collait dans AUCUNE des cinq langues, et son `null` se lisait plus bas
+ *  comme « ce vehicule ne porte AUCUN proces-verbal anterieur ».
+ *  CE QU ELLE A COUTE : fuhrpark-qr-selfservice-ma restait BLOCKED sur un
+ *  plancher que la fiche ecrivait noir sur blanc (« hat_plancher: true » deux
+ *  lignes plus haut dans le MEME registre, lu par `sheetLesen`, lui sans
+ *  regex) ; et les deux semoirs du lot fuhrpark-2 signaient TOUS leurs
+ *  proces-verbaux au releve DECLARE (`kmOhnePlancher` = PRUEFWAGEN_START_KM)
+ *  au lieu du releve LU plus 7 — l inverse de ce que leur propre regle
+ *  annonce (« ensuite, toujours le plancher LU sur la fiche plus 7 »).
+ *  Famille « un format qui ne colle pas se lit comme une absence ».
+ *  CE QUI NE BOUGE PAS : aucune garde n est allegee. L unite reste EXIGEE —
+ *  elle vaut « km » dans les cinq langues (i18n.auto.js) —, un texte sans
+ *  nombre reste `null`, et une fiche sans ligne reste `null` : le refus de
+ *  signer sans plancher, lui, tient toujours. Seule la CASSE est apprise.
+ *  Banc : src/__tests__/v10.be-km-plancher-in-kapitaelchen.test.js. */
 const kmPlancher = (sheet) => {
   const t = (sheet && sheet.km_plancher) || "";
-  const m = /([\d][\d . ]*)\s*km/.exec(t);
+  const m = /([\d][\d . ]*)\s*km\b/i.exec(t);
   if (!m) return null;
   const z = Number(String(m[1]).replace(/[ .]/g, ""));
   return Number.isFinite(z) ? z : null;
@@ -1303,7 +1327,10 @@ async function unterschreiben(page) {
  *  a fabrique) : `kmOhnePlancher`, le releve de DEPART que ce lot declare pour
  *  sa propre voiture quand elle ne porte encore aucun proces-verbal valide
  *  (jamais pour une autre : les ancres de ce lot-ci ne le passent pas), et
- *  `maengel`, la ligne des defauts signee a la marque de l appelant. */
+ *  `maengel`, la ligne des defauts signee a la marque de l appelant.
+ *  `kmOhnePlancher` ne sert QUE lorsque la fiche n ecrit AUCUNE ligne de
+ *  plancher : une ligne presente prouve qu un proces-verbal valide existe, et
+ *  le declare n a alors plus cours, meme si son chiffre ne se lit pas. */
 async function protokollSchreiben(page, { art, notiz, kmPlus = 7, kmOhnePlancher = null, maengel = null }) {
   const out = { art };
   const seg = await sheetSegment(page, art === "uebernahme" ? 0 : 1);
@@ -1327,9 +1354,47 @@ async function protokollSchreiben(page, { art, notiz, kmPlus = 7, kmOhnePlancher
   // ecrit par la fiche, le geste s arrete AVANT de signer.
   const plancher = kmPlancher(sheet);
   out.km_plancher = plancher;
-  if (plancher == null && Number.isFinite(Number(kmOhnePlancher)) && kmOhnePlancher != null) {
+  // LA LIGNE DU PLANCHER, TELLE QUE LA FICHE LA REND — et c est sa PRESENCE,
+  // pas le chiffre qu on y lit, qui decide si le releve DECLARE a encore le
+  // droit de servir. Le span `.fz-prot-kmvor` n est ecrit que lorsqu un
+  // proces-verbal VALIDE existe (FahrzeugProtokollSheet.jsx l.142 :
+  // `letzte && Number(letzte.km) >= 0`, ou `letzte` = `letztesProtokoll`,
+  // revoques exclus). Or `kmOhnePlancher` ne vaut, par sa propre regle
+  // (fuhrpark-2.mjs l.850-853), QUE « tant qu elle ne porte aucun
+  // proces-verbal VALIDE ; ensuite, toujours le plancher LU sur la fiche plus
+  // 7 ». Une ligne PRESENTE est donc, a elle seule, la preuve que le declare
+  // n a plus cours : l employer la serait l employer CONTRE sa regle.
+  // CE QUE LE PREMIER CORRECTIF LAISSAIT PASSER : le refus « ligne presente,
+  // chiffre illisible » n atteignait que l appelant SANS `kmOhnePlancher`
+  // (l ancre). `pvSignieren` (fuhrpark-2.mjs l.901-902) en passe TOUJOURS un,
+  // pour ses deux ancres ET ses deux semoirs — c est-a-dire exactement le
+  // chemin qui a grave les trois proces-verbaux de « BE-FP1 A » au meme
+  // 10 000 km declare. Il retombait donc, en silence, sur le declare : une
+  // fois le monde monte au-dessus de ce nombre, `protokollFehler` aurait
+  // refuse le RECUL, et le tour aurait rougi sur « Kilometerstand kann nicht
+  // zurückgehen » — un motif qui accuse la porte au lieu de la lecture.
+  // Le repli declare est desormais reserve a la ligne ABSENTE, et les deux
+  // appelants tombent dans le meme refus quand elle est presente.
+  const plancherZeile = nn(sheet && sheet.km_plancher);
+  if (plancher == null && !plancherZeile && Number.isFinite(Number(kmOhnePlancher)) && kmOhnePlancher != null) {
     out.km_depart_declare = Number(kmOhnePlancher);
   } else if (plancher == null) {
+    // 24.09.2026 — DEUX REFUS, ET PLUS UN SEUL. Une ligne ABSENTE et une ligne
+    // PRESENTE dont le chiffre ne se lit pas ne disent pas le meme fait : le
+    // premier est un vehicule sans dossier, le second un defaut de LECTURE de
+    // cette recette (la casse, l unite, le separateur). Les avoir confondus a
+    // coute un tour entier a fuhrpark-qr-selfservice-ma, dont le registre
+    // portait « hat_plancher: true » a trois lignes du refus « aucun plancher
+    // … ce vehicule ne porte aucun proces-verbal anterieur ». Le pupitre lit
+    // desormais LEQUEL des deux est arrive, et la ligne telle qu elle est
+    // rendue avec elle.
+    if (plancherZeile) {
+      return { ...out, ok: false, gesperrt: true, km_plancher_zeile: plancherZeile,
+        grund: `la fiche ECRIT bien sa ligne de plancher — « ${plancherZeile} » — mais aucun compteur ne s y lit : `
+          + "c est la LECTURE de cette recette (`kmPlancher`) qui ne colle pas a ce que l ecran rend, et "
+          + "non le dossier du vehicule. Rien n est signe — et un releve DECLARE ne prend pas sa place : "
+          + "la ligne est presente, donc un proces-verbal valide existe" };
+    }
     return { ...out, ok: false, gesperrt: true,
       grund: "la fiche n ecrit aucun plancher de compteur (`.fz-prot-kmvor` absent : ce vehicule ne porte "
         + "aucun proces-verbal anterieur). Ce lot ne grave pas un kilometrage devine dans le dossier d un "
@@ -1910,8 +1975,65 @@ export const GESTE = {
     if (box.okGesperrt === false) {
       lu.warnung_pflicht = "la boite accepte d etre confirmee alors que la description est vide";
     }
-    // La boite doit nommer le vehicule (elle recoit `kennzeichen · modell`).
-    lu.box_nennt_fahrzeug = !!(sektion.kennzeichen && box.ganz.includes(sektion.kennzeichen));
+    // ----------------------------------------------------------
+    //  LA BOITE DOIT NOMMER LA VOITURE ENTIERE — ET C EST UN VERDICT.
+    //
+    //  CE QUI ETAIT ECRIT ICI NE JUGEAIT RIEN. Cette ligne posait un booleen
+    //  dans le registre et AUCUN chemin ne s y arretait : elle a donc laisse
+    //  passer, tour apres tour, une boite qui ne nommait que la PLAQUE. Son
+    //  commentaire annoncait meme le defaut sans le voir — « elle recoit
+    //  `kennzeichen · modell` » — alors que `modell` n existe NULLE PART dans
+    //  le modele du vehicule (fuhrpark/repository.js, l objet `felder` :
+    //  kennzeichen, name, typ, verbrauch, tuevBis, status, notiz, adac,
+    //  adacNummer, adacBis). Le ternaire d App.jsx rendait donc toujours la
+    //  chaine vide, EN SILENCE : c est le garde-fou qui cache le manque, et le
+    //  registre du tour rouge le montre tel quel — carte « 🚗 BE-FP1 A ·
+    //  BE-FP1 Pruefwagen », boite « BE-FP1 A ». Une mesure qu on releve sans
+    //  jamais la juger est un banc vert qui ne prouve pas le fait.
+    //
+    //  LE SOLL EST LU SUR L ECRAN, JAMAIS ECRIT ICI. Le nom exige est celui
+    //  que LA CARTE affiche a cet instant (`titel`, apres le point median) :
+    //  un vehicule sans nom n a rien a exiger de plus que sa plaque, et la
+    //  maison ne nomme une voiture que d UNE facon — `kennzeichen · name`
+    //  (fuhrpark/repository.js#meldeZuordnung). On mesure sur `.frage-t`
+    //  (`box.text`), la cellule meme que `frage({text})` remplit, et non sur
+    //  tout le corps de la boite : la plaque y figure aussi dans la
+    //  description que NOUS venons d ecrire, et lire `ganz` serait se relire.
+    //
+    //  ET C EST L HOMME QUI EN A BESOIN : celui qui signale une panne engage
+    //  une reparation sur SA voiture ; cette cellule est le seul endroit ou
+    //  elle lui est renommee avant qu il confirme.
+    //
+    //  UN ROUGE ICI SE LIT « LE PAQUET SERVI EST ANTERIEUR AU CORRECTIF » :
+    //  l ecran doit porter `fz.name`. Le motif ci-dessous le dit avec les deux
+    //  chaines, pour qu il ne se confonde jamais avec un silence de la porte.
+    // ----------------------------------------------------------
+    const nameAufDerKarte = sektion.titel && sektion.titel.includes("·")
+      ? nn(sektion.titel.replace(/^🚗\s*/, "").split("·").slice(1).join("·"))
+      : null;
+    lu.box_nennt_fahrzeug = {
+      karte: sektion.titel,
+      kennzeichen: sektion.kennzeichen,
+      name_auf_der_karte: nameAufDerKarte,
+      box_text: box.text,
+      nennt_kennzeichen: !!(sektion.kennzeichen && nn(box.text).includes(sektion.kennzeichen)),
+      // `null` = la carte elle-meme ne porte pas de nom : il n y a rien a exiger.
+      nennt_name: nameAufDerKarte ? nn(box.text).includes(nameAufDerKarte) : null,
+    };
+    if (!lu.box_nennt_fahrzeug.nennt_kennzeichen || lu.box_nennt_fahrzeug.nennt_name === false) {
+      const fehlt = [
+        lu.box_nennt_fahrzeug.nennt_kennzeichen ? null : `la plaque « ${sektion.kennzeichen} »`,
+        lu.box_nennt_fahrzeug.nennt_name === false ? `le nom « ${nameAufDerKarte} »` : null,
+      ].filter(Boolean).join(" ni ");
+      return { statut: "FAIL", lu,
+        grund: `la boite de la panne ne nomme pas la voiture que la carte annonce : la carte dit `
+          + `« ${sektion.titel} », et la cellule « .frage-t » de la boite ne porte ${fehlt} `
+          + `(elle dit « ${nn(box.text) || "— rien du tout —"} »). L homme confirme donc une `
+          + "reparation sur une voiture a moitie nommee. Si la moitie qui manque est le NOM, le "
+          + "paquet servi bat encore son titre sur `fz.modell` (App.jsx, MaFahrzeugPanel#panneMelden) "
+          + "— un champ absent du modele du Fuhrpark, dont le ternaire rend la chaine vide sans rien "
+          + "dire : deployer le correctif `fz.name` avant de rejouer" };
+    }
 
     const text = `${MARKE_MA} ${STEMPEL} — Getriebe schlägt beim Anfahren, Werkstatt noch nicht verständigt.`;
     lu.text = text;
@@ -1942,7 +2064,7 @@ export const GESTE = {
     lu.bestaetigt = bestaetigt;
     if (!bestaetigt.ok) return { statut: "FAIL", lu, grund: bestaetigt.grund };
 
-    // L EFFET, ET LUI SEUL : LE TOAST.
+    // L EFFET, ET LUI SEUL : LA REPONSE DE LA PORTE.
     //
     //  CE QUI NE PROUVE RIEN, ET QUI ETAIT ECRIT ICI COMME UNE PREUVE : la
     //  fermeture de la boite. `FrageHost.jsx#antworten` fait
@@ -1954,24 +2076,94 @@ export const GESTE = {
     //  temoin : `setAnfrage(null)` est bien derriere le `await`.)
     //  Le toast de succes, lui, est emis a la ligne suivant ce meme `await`,
     //  et un refus emet un toast « err ».
+    //
+    // ----------------------------------------------------------
+    //  24.09.2026 — POURQUOI CETTE ANCRE-LA, ET ELLE SEULE, LISAIT TROP TOT.
+    //
+    //  La phrase ci-dessus etait juste, et c est elle qui a fait le trou :
+    //  toutes les AUTRES boites de ce lot se referment DERRIERE le `await` de
+    //  leur porte, si bien que l attente de leur fermeture (24 s pour
+    //  « Fahrzeug anfragen ») paye deja la chaine d ecritures, et les dix
+    //  secondes de toast qui suivent ne sont qu un supplement. Ici la boite
+    //  `frage()` est demontee AVANT la resolution : elle ne fait gagner AUCUNE
+    //  seconde, et tout le budget de la reponse tenait dans ces dix secondes.
+    //  Mesure du tour 6c (13:09:59Z, sous m02) : bouton ouvert, boite remplie,
+    //  boite refermee, `toasts: []` — et l ancre a conclu « l app n a rien
+    //  dit » au bout de 10 s.
+    //
+    //  OR DERRIERE CE TOAST IL Y A UNE CHAINE, ET ELLE EST LONGUE SOUS CHARGE.
+    //  `panneMelden` (fuhrpark/repository.js l.1268-1308) enchaine, dans la
+    //  file serielle de `state:fuhrpark` : sGet(state:fuhrpark) → la garde du
+    //  mois (`monatsWache`, une lecture de l abschluss) → sSet(state:fuhrpark)
+    //  → la cloche `dispo:fuhrpark`, ATTENDUE (l.1289-1298), qui relit et
+    //  reecrit TOUTE la liste `state:notifv2` de l entreprise derriere sa
+    //  propre file `kvSendeKette` (notifications/repository.js l.782-848) et y
+    //  pose SA ligne de Verlauf → puis `spure` (l.1299-1304), une SECONDE
+    //  relecture-reecriture complete de `state:eventlog`. Trois clefs que
+    //  toutes les voies du balayage se disputent, chacune en file serielle,
+    //  avec dix reprises par collision (storage.js). La maison avait deja
+    //  mesure et ecrit cette lecon pour le geste JUMEAU du salarie — « ⚠
+    //  Problem melden » du logement, meme `frage()` a motif obligatoire, meme
+    //  coquille (be/mitarbeiter-4.mjs l.1520 « ⑦ ») : « le second tour
+    //  attendait 25 s et a accuse l app de silence ».
+    //
+    //  ON ATTEND DONC LA REPONSE, PUIS LA FILE, PUIS ENCORE UN PEU — et un
+    //  silence qui survit a tout cela, ecritures retombees a zero, est alors
+    //  un vrai refus muet de l app, nomme AVEC SES CHIFFRES (« un refus exige
+    //  son motif », 09.08).
+    //
+    //  ET UN TOAST QUELCONQUE NE VAUT PLUS CONFIRMATION. La boucle d avant
+    //  rendait au PREMIER toast venu : un avis de sentinelle tombe dans la
+    //  fenetre aurait valu « la panne est passee ». Seule la REPONSE de la
+    //  porte ferme l attente — un refus (`err` / `warn`), ou le « ✓ » que le
+    //  CODE prefixe lui-meme (App.jsx l.14109) et qu aucune des cinq langues
+    //  ne traduit : c est exactement ce que lit le lot du Mitarbeiter, et
+    //  c est ce que l ancre voisine a relu en turc (« ✓ Araç talebi
+    //  gönderildi … »).
+    // ----------------------------------------------------------
+    const istRefus = (t) => (t.typ || "").includes("err") || (t.typ || "").includes("warn");
+    const istErfolg = (t) => String(t.text || "").startsWith("✓");
+    const istAntwort = (t) => istRefus(t) || istErfolg(t);
+    const t0 = Date.now();
     let toasts = [];
-    for (let i = 0; i < 25; i++) {
+    /** Ramasse ce que la guette a vu depuis le dernier passage (elle VIDE sa
+     *  boite a chaque lecture : on cumule, on ne remplace jamais). */
+    const sammeln = async () => {
       toasts = toasts.concat(await toastsHolen(page).catch(() => []));
-      if (toasts.length) break;
-      await warten(400);
+      return toasts.some(istAntwort);
+    };
+    for (let i = 0; i < 150 && !(await sammeln()); i++) await warten(400);   // ① 60 s
+    let schreibungenNachDerGeste = null;
+    if (!toasts.some(istAntwort)) {
+      // ② La page ECRIT-ELLE ENCORE ? Tant qu elle ecrit, la reponse peut
+      //   venir ; ce n est pas un delai devine, c est le fait qu on attend.
+      schreibungenNachDerGeste = await schreibungenAbwarten(page, 240);
+      for (let i = 0; i < 50 && !(await sammeln()); i++) await warten(400);  // ③ 20 s
     }
     lu.toasts = toasts;
-    const fehlerToast = toasts.find((t) => (t.typ || "").includes("err"));
+    lu.toast_nach_s = Math.round((Date.now() - t0) / 1000);
+    lu.schreibungen_nach_der_geste = schreibungenNachDerGeste;
+    const fehlerToast = toasts.find(istRefus);
     if (fehlerToast) {
       return { statut: "FAIL", lu,
-        grund: `la porte a refuse la panne : « ${fehlerToast.text} »` };
+        grund: `la porte a refuse la panne : « ${fehlerToast.text} » (toast ${fehlerToast.typ})` };
     }
-    if (!toasts.length) {
+    const erfolgToast = toasts.find(istErfolg);
+    if (!erfolgToast) {
       return { statut: "FAIL", lu,
-        grund: "la boite s est refermee et l app n a rien dit : ni confirmation ni refus. Or la fermeture "
-          + "d une boite `frage()` ne prouve rien (elle est demontee avant que la promesse soit resolue) : "
-          + "rien ne permet d affirmer que l Ereignis a ete ecrit" };
+        grund: `la boite s est refermee et l app n a rien dit en ${lu.toast_nach_s} s : ni le « ✓ » `
+          + "que `panneMelden` emet quand la porte a rendu la main (App.jsx l.14109), ni le toast "
+          + "d erreur qu elle emet quand la porte a jete (l.14110). Or la fermeture d une boite "
+          + "`frage()` ne prouve rien (elle est demontee avant que la promesse soit resolue) : rien "
+          + "ne permet d affirmer que l Ereignis a ete ecrit"
+          + (schreibungenNachDerGeste
+            ? ` ; ecritures en vol a la fin de l attente : ${schreibungenNachDerGeste.ok
+              ? "aucune (retombees a zero)"
+              : `${schreibungenNachDerGeste.inFlight} encore en vol apres ${schreibungenNachDerGeste.sekunden} s`}`
+            : "")
+          + ` ; toasts lus entre-temps : ${JSON.stringify(toasts).slice(0, 220) || "aucun"}` };
     }
+    lu.antwort_toast = erfolgToast;
 
     // Le serveur : la file d ecriture doit etre retombee a zero, et la page
     // rechargee doit revenir sans perdre la session ni le vehicule.

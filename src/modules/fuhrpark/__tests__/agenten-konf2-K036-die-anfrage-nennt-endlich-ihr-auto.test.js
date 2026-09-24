@@ -119,6 +119,52 @@ const BOX_A = PANEL.indexOf("{anfrage&&<div className=\"modal-bg\"");
 const BOX_B = PANEL.indexOf("{sheetFz&&<FahrzeugProtokollSheet");
 const BOX = BOX_A < 0 || BOX_B < 0 || BOX_B < BOX_A ? "" : PANEL.slice(BOX_A, BOX_B);
 
+// ------------------------------------------------------------
+//  LES DEUX AUTRES ENDROITS OÙ CE PANNEAU NOMME UNE VOITURE — et le MODÈLE
+//  qui dit quels champs existent. (Bloc ③, plus bas.)
+//
+//  La BOÎTE DE LA PANNE : de l'ouverture de `panneMelden` à la réponse qu'on
+//  attend. Bornée par le LANGAGE du fichier, jamais par un nombre de signes.
+const PANNE_A = PANEL.indexOf("const panneMelden=");
+const PANNE_B = PANNE_A < 0 ? -1 : PANEL.indexOf("if(!a.ok)return;", PANNE_A);
+const PANNE = PANNE_A < 0 || PANNE_B < 0 ? "" : PANEL.slice(PANNE_A, PANNE_B);
+//  La CARTE de « MEIN FAHRZEUG » : le titre que l'homme lit AVANT de cliquer.
+const KARTE_A = PANEL.indexOf("className=\"kf-item-t\"");
+const KARTE_B = KARTE_A < 0 ? -1 : PANEL.indexOf("</b>", KARTE_A);
+const KARTE = KARTE_A < 0 || KARTE_B < 0 ? "" : PANEL.slice(KARTE_A, KARTE_B);
+//  LE MODÈLE DU VÉHICULE, LU DANS LA PORTE — pas recopié ici. `felder` est
+//  l'objet que `speichern(fahrzeug)` écrit : il EST la liste des champs qu'une
+//  voiture possède. Un banc qui recopierait cette liste à la main vieillirait
+//  en silence ; celui-ci la relit à chaque passage.
+//
+//  LE FICHIER PORTE TROIS `const felder = {` — le véhicule (`speichern`),
+//  l'Ereignis, et la ligne de coûts. On ne prend donc PAS « le premier » :
+//  on vise la seule ligne qui normalise une plaque — `kennzeichen:
+//  kennzeichenNorm(` est unique dans tout le fichier — puis on remonte à
+//  l'ouverture de SON objet. La clause ⓪ redit la même chose par l'effet.
+const PORTE = readFileSync(new URL("../repository.js", import.meta.url), "utf8");
+const FELDER_ANKER = PORTE.indexOf("kennzeichen: kennzeichenNorm(");
+const FELDER_A = FELDER_ANKER < 0 ? -1 : PORTE.lastIndexOf("const felder = {", FELDER_ANKER);
+const FELDER_B = FELDER_A < 0 ? -1 : PORTE.indexOf("\n    };", FELDER_A);
+const FELDER_SRC = FELDER_A < 0 || FELDER_B < 0 ? "" : PORTE.slice(FELDER_A, FELDER_B);
+const MODELL_FELDER = new Set(
+  [...FELDER_SRC.matchAll(/^ {6}([a-zA-Z][A-Za-z0-9]*)\s*:/gm)].map((m) => m[1]));
+/** LE CODE SEUL, SANS LES COMMENTAIRES. Un commentaire qui NOMME le champ
+ *  fautif (« cette ligne lisait `fz.modell` ») est une bonne explication et
+ *  ne rend rien à l'écran : le compter comme un usage ferait rougir ce banc
+ *  pour la prose qui le justifie. Aucun `//` ne vit dans une chaîne de cette
+ *  fenêtre — la borne est vérifiée par la clause de santé ⓪ du bloc ③. */
+const ohneKommentare = (s) => s.replace(/^[ \t]*\/\/.*$/gm, "");
+/** Les champs du véhicule qu'une fenêtre de source nomme : `fz.x`, `meins.x`. */
+const genannteFelder = (fenster, ...traeger) => {
+  const code = ohneKommentare(fenster);
+  const raus = new Set();
+  for (const t of traeger)
+    for (const m of code.matchAll(new RegExp(`\\b${t}\\.([a-zA-Z][A-Za-z0-9]*)`, "g")))
+      raus.add(m[1]);
+  return raus;
+};
+
 describe("K036 · ② l'écran — la boîte « Fahrzeug anfragen » porte enfin son select", () => {
   it("⓪ SANTÉ DE L'INSTRUMENT : la fenêtre lue EST le composant, et la boîte EST dedans", () => {
     expect(ANFANG, "MaFahrzeugPanel introuvable — la fenêtre serait vide").toBeGreaterThan(0);
@@ -175,5 +221,93 @@ describe("K036 · ② l'écran — la boîte « Fahrzeug anfragen » porte enfin
     expect(PANEL).toContain("const anfrageSchliessen=()=>setAnfrage(a=>(a&&a.busy?a:null));");
     expect(BOX, "le fond ne ferme qu'en passant par cette porte").toContain("&&anfrageSchliessen()");
     expect(BOX, "et l'envoi dit qu'il travaille").toContain("Wird gesendet");
+  });
+});
+
+// ------------------------------------------------------------
+//  ③ L'AUTRE BOÎTE DU MÊME PANNEAU — « Panne melden » — NOMME-T-ELLE LA
+//     VOITURE ENTIÈRE ?
+//
+//  POURQUOI CE BLOC EXISTE, ET POURQUOI ICI. Le bloc ② ci-dessus compte les
+//  `frage()` restants du panneau et se contente de vérifier que le dernier est
+//  « celui de la panne ». Cette assertion-là passe à l'identique quel que soit
+//  le champ sur lequel la boîte bâtit son titre — `name`, `modell`, ou
+//  n'importe quel nom inventé. Elle a donc laissé vivre, sans un mot, un
+//  défaut réel : la boîte lisait `fz.modell`, un champ qui n'existe NULLE PART
+//  dans le modèle du véhicule. Le ternaire rendait toujours la chaîne vide,
+//  EN SILENCE — la carte annonçait « 🚗 BE-FP1 A · BE-FP1 Prüfwagen » et la
+//  boîte de la panne ne montrait que « BE-FP1 A ». C'est le garde-fou qui
+//  cache le manque, et AUCUN banc du dépôt ne lisait cette expression :
+//  `grep -rn 'fz\.modell|fz\.name|fz\.kennzeichen'` sur tous les `*.test.js`
+//  et `*.test.jsx` ne rendait RIEN.
+//
+//  UN CORRECTIF SANS BANC QUI TOMBE N'EST PAS TENU. Ces trois mesures tombent
+//  toutes les trois si l'expression repart sur un champ fantôme — c'est la
+//  seule façon d'écrire ici qu'un banc vert prouve le fait.
+//
+//  ET ELLES NE RECOPIENT RIEN. Le SOLL n'est pas écrit dans ce fichier : il
+//  est LU dans la porte (`felder`, l'objet que `fahrzeugAnlegen` écrit) et
+//  sur la carte du panneau (le titre que l'homme lit avant de cliquer). Un
+//  banc qui recopierait la liste des champs vieillirait en silence le jour où
+//  le modèle bouge ; celui-ci suit le modèle.
+// ------------------------------------------------------------
+describe("K036 · ③ « Panne melden » — la boîte nomme la voiture que la carte annonce", () => {
+  it("⓪ SANTÉ DE L'INSTRUMENT : les trois fenêtres sont réelles, et le modèle a bien été lu", () => {
+    expect(PANNE_A, "`const panneMelden=` introuvable dans le panneau").toBeGreaterThan(-1);
+    expect(PANNE_B, "la borne de fin (`if(!a.ok)return;`) est introuvable").toBeGreaterThan(-1);
+    expect(PANNE, "la boîte de la panne DOIT être dans cette fenêtre").toContain("await frage({");
+    expect(PANNE).toContain("Panne melden");
+    expect(PANNE.length, "une fenêtre qui déborderait ne prouverait rien").toBeLessThan(3000);
+    expect(KARTE, "la carte « MEIN FAHRZEUG » porte le pictogramme de la voiture").toContain("🚗");
+    expect(FELDER_ANKER, "`kennzeichen: kennzeichenNorm(` introuvable dans fuhrpark/repository.js")
+      .toBeGreaterThan(-1);
+    expect(FELDER_A, "l'ouverture de l'objet `felder` du véhicule est introuvable").toBeGreaterThan(-1);
+    expect(MODELL_FELDER.size, "le modèle du véhicule n'a pas été lu").toBeGreaterThan(5);
+    // LA PREUVE QUE C'EST LE BON DES TROIS `felder` : celui de l'Ereignis
+    // porte `fahrzeugId/typ/datum`, celui des coûts `art/bezeichnung` — seul
+    // celui du véhicule porte ces deux-là, et il ne porte pas ceux-là.
+    expect([...MODELL_FELDER], "et il porte bien les deux champs dont il est question ici")
+      .toEqual(expect.arrayContaining(["kennzeichen", "name"]));
+    expect([...MODELL_FELDER], "la fenêtre a glissé sur l'Ereignis ou sur la ligne de coûts")
+      .not.toEqual(expect.arrayContaining(["datum"]));
+    // La borne de `ohneKommentare` : aucun `//` ne vit dans une chaîne de ces
+    // deux fenêtres, sinon le retrait des commentaires mangerait du code.
+    for (const [nom, f] of [["PANNE", PANNE], ["KARTE", KARTE]])
+      expect(ohneKommentare(f).replace(/\s+/g, " ").length,
+        `${nom} : du code aurait été pris pour un commentaire`).toBeGreaterThan(40);
+  });
+
+  it("① LE DÉFAUT QUE LE BLOC ② NE VOYAIT PAS : la boîte ne nomme QUE des champs qui existent", () => {
+    const genannt = genannteFelder(PANNE, "fz");
+    expect(genannt.size, "la boîte doit bien nommer la voiture par au moins un champ")
+      .toBeGreaterThan(0);
+    for (const champ of genannt)
+      expect(MODELL_FELDER, `« fz.${champ} » n'existe pas dans le modèle du véhicule `
+        + `(fuhrpark/repository.js#felder : ${[...MODELL_FELDER].join(", ")}). Un champ absent rend `
+        + "`undefined` : le ternaire qui le teste laisse une chaîne vide, sans un mot — "
+        + "exactement ce que faisait `fz.modell`").toContain(champ);
+  });
+
+  it("② elle nomme la voiture EXACTEMENT comme la carte que l'homme vient de lire", () => {
+    // La carte : `🚗 {meins.kennzeichen}{meins.name?` · ${meins.name}`:""}`.
+    // La boîte doit dire la même voiture — sinon l'homme confirme une
+    // réparation sur un objet qui n'a plus le nom qu'il avait sous les yeux.
+    const surLaCarte = genannteFelder(KARTE, "meins");
+    const dansLaBoite = genannteFelder(PANNE, "fz");
+    expect([...dansLaBoite].sort(),
+      `la carte nomme la voiture par { ${[...surLaCarte].sort().join(", ")} } et la boîte de la `
+      + `panne par { ${[...dansLaBoite].sort().join(", ")} } : les deux écrans doivent nommer le `
+      + "même objet de la même façon").toEqual([...surLaCarte].sort());
+  });
+
+  it("③ et elle les assemble comme la maison assemble un nom de voiture : `kennzeichen · name`", () => {
+    // `fuhrpark/repository.js#meldeZuordnung` : `${fahrzeug.kennzeichen}${fahrzeug.name ? " · " +
+    // fahrzeug.name : ""}`. Le point médian est du CODE, pas de la langue :
+    // la recette d'écran (`be/fuhrpark-4.mjs`) coupe la carte dessus.
+    expect(PORTE, "la façon dont la maison nomme une voiture a changé — ce banc doit la suivre")
+      .toContain("${fahrzeug.kennzeichen}${fahrzeug.name ? \" · \" + fahrzeug.name : \"\"}");
+    expect(ohneKommentare(PANNE).replace(/\s+/g, ""),
+      "la boîte doit bâtir son titre sur la plaque PUIS le nom, séparés par le point médian")
+      .toContain("`${fz.kennzeichen||\"\"}${fz.name?\"·\"+fz.name:\"\"}`");
   });
 });

@@ -664,6 +664,64 @@ const journalKnopfKlick = (page, i, k) => page.evaluate(({ i, k }) => {
   return true;
 }, { i, k });
 
+/** 24.09.2026 — CLIQUER UNE LIGNE QU ON RETROUVE, PAS UN INDEX QU ON A LU.
+ *
+ *  `journalKnopfKlick` prend deux nombres lus a un aller et joues au suivant.
+ *  Entre les deux, une invalidation de React Query recompose la table (le
+ *  Journal se retrie sur `ts` a chaque ecriture, MaterialVerfolgung.jsx
+ *  l.354) : le rang `i` designe alors une AUTRE ligne, et le rang `k` un
+ *  AUTRE bouton de cette autre ligne — la colonne Aktion porte aussi
+ *  « ↩ Storno », « ✖ Verlust », « 💥 Schaden » et « 🗑 ». Le geste ne rendrait
+ *  meme pas un rouge honnete : le titre de la boite ouverte peut ressembler
+ *  a celui qu on attendait (`/Annahme korrigieren/i` reconnait aussi
+ *  « Teilannahme korrigieren »).
+ *
+ *  Ici la ligne se RETROUVE par sa signature et le bouton par son LIBELLE,
+ *  dans le MEME `evaluate` : rien ne s intercale entre la lecture et le clic.
+ *
+ *  L HORLOGE DE LA CAMPAGNE EST FIGEE : les remises d essai de plusieurs
+ *  laufs portent la MEME heure, le meme article, le meme chantier et le meme
+ *  destinataire. La signature seule ne les separe donc pas, et `sig.nth`
+ *  designe LAQUELLE, dans l ordre du tableau. Ce rang-la, lui, ne glisse pas :
+ *  `annahmeKorrigieren` REMPLACE la ligne sur place (repository.js l.1481) et
+ *  n ajoute qu une `rueckgabe`, et le tri du Journal est stable a `ts` egal.
+ *  Deux boutons de meme libelle sur la ligne visee : on REFUSE, on ne tire
+ *  pas au sort. */
+const zeilenKnopfKlick = (page, sig, text, marken) => page.evaluate(({ sig, text, marken }) => {
+  const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+  const t = document.querySelector("table.tbl.mv-journal");
+  if (!t) return { ok: false, grund: "la table du Journal (`table.tbl.mv-journal`) n est plus rendue" };
+  const passend = [...t.querySelectorAll("tbody tr")].filter((tr) => {
+    const td = [...tr.querySelectorAll("td")];
+    if (td.length < 7) return false;
+    const doku = n(td[6].innerText);
+    return n(td[1].innerText).startsWith("➡")
+      && n(td[0].innerText) === sig.wann && n(td[2].innerText) === sig.material
+      && n(td[4].innerText) === sig.baustelle && n(td[5].innerText) === sig.empfaenger
+      && (marken || []).some((m) => doku.includes(m));
+  });
+  if (!passend.length) return { ok: false, gleiche: 0, grund: "la ligne de ce lot n est plus lisible au Journal" };
+  const nth = sig.nth || 0;
+  const ziel = passend[nth];
+  if (!ziel) {
+    return { ok: false, gleiche: passend.length,
+      grund: "la " + (nth + 1) + "e ligne de cette signature n est plus au Journal : il n en reste que " + passend.length };
+  }
+  const knoepfe = [...ziel.querySelectorAll(".kf-lt-akt button")].map((b) => ({ b, text: n(b.innerText) }));
+  const gelesen = knoepfe.map((k) => k.text);
+  const treffer = knoepfe.filter((k) => k.text === text);
+  if (!treffer.length) return { ok: false, gleiche: passend.length, gelesen, grund: "le bouton « " + text + " » n est pas sur la ligne relue (boutons lus : " + gelesen.join(" · ") + ")" };
+  if (treffer.length > 1) return { ok: false, gleiche: passend.length, gelesen, grund: treffer.length + " boutons de la ligne portent le libelle « " + text + " »" };
+  const b = treffer[0].b;
+  if (b.disabled) return { ok: false, gleiche: passend.length, gelesen, grund: "le bouton « " + text + " » est desactive" + (b.title ? " — il dit : « " + n(b.title) + " »" : "") };
+  b.scrollIntoView({ block: "center", behavior: "instant" });
+  const r = b.getBoundingClientRect();
+  if (!(r.width > 0 && r.height > 0)) return { ok: false, gleiche: passend.length, gelesen, grund: "le bouton « " + text + " » n a aucune surface a l ecran" };
+  b.click();
+  return { ok: true, text, gelesen, gleiche: passend.length, nth,
+    rect: { x: Math.round(r.x), y: Math.round(r.y), b: Math.round(r.width), h: Math.round(r.height) } };
+}, { sig, text, marken });
+
 /** Les cartes de l onglet Prüfung, avec l etat REEL de leurs deux boutons
  *  (la photo doit avoir fini de charger — sinon la decision serait prise a
  *  l aveugle, l.1076-1081). */
@@ -2284,6 +2342,49 @@ export const GESTE = {
   //  mNN a confirmee dans le meme lauf. Sinon : BLOCKED, avec le nom de
   //  l ancre qui manque. Un BLOCKED honnete vaut mieux qu un vert paye par
   //  la ligne d un homme.
+  //
+  //  24.09.2026, TOUR 12 — LE RETOUR PARTAIT SOUS UNE TABLE QUI BOUGEAIT.
+  //  Le tour rendait : « la correction est relue, mais la reponse n a PAS pu
+  //  etre reposee sur sa valeur de depart (voll) », `toast_remise` VIDE et
+  //  `rueckweg` inexistant — un rouge qui ne disait rien de l etape ou il
+  //  s etait arrete. La porte, elle, n y est pour rien : le banc UNIT rejoue
+  //  « voll -> abgelehnt -> voll » sur `annahmeKorrigieren` et les deux
+  //  corrections passent (l ecran rend bien « ✎ Doch voll erhalten » sur une
+  //  ligne abgelehnt). Ce qui manquait etait ici, et en trois endroits :
+  //   · le retour repartait d un INDEX de ligne et d un INDEX de bouton lus a
+  //     un aller et joues au suivant, alors que l invalidation de React Query
+  //     recompose la table entre les deux — d ou `zeilenKnopfKlick`, qui
+  //     retrouve la ligne par sa signature et le bouton par son libelle dans
+  //     le MEME aller ;
+  //   · `/Annahme korrigieren/i` reconnait aussi « Teilannahme korrigieren »
+  //     (l.660), boite qui reclame d abord un NOMBRE : un clic tombe a cote
+  //     passait la garde du titre et laissait une boite ouverte derriere lui ;
+  //   · le geste du retour partait sans attendre que l ecriture de la
+  //     correction soit posee. `annahmeKorrigieren` relit l etat (`sGet`) et
+  //     rend `alt` SANS RIEN ECRIRE quand la reponse demandee est celle
+  //     qu elle croit deja posee (l.1410-1411) : un non-geste MUET — ni
+  //     toast d erreur, ni trace, ni changement. On recharge donc entre les
+  //     deux gestes, et on accorde un second essai, qui est sans danger
+  //     puisqu il est idempotent.
+  //  Et puisqu on recharge : les DEUX faits — la correction et le retour —
+  //  sont desormais relus APRES rechargement, jamais sur le seul rendu React.
+  //
+  //  QUATRIEME ENDROIT, trouve a la relecture du correctif ci-dessus : la
+  //  PASTILLE ne prouvait rien. « une pastille commence par ✎ et contient → »
+  //  est VRAI avant le geste sur la seule ligne que le tri des candidats
+  //  puisse choisir aujourd hui — une ligne deja corrigee, dont `ersteAnnahme`
+  //  ne bouge plus (repository.js l.1468) et dont l ecran rend la pastille des
+  //  que ce champ est vrai (MaterialVerfolgung.jsx l.1266). Apres la
+  //  correction « abgelehnt → voll » elle vaut meme « (voll → voll) », et
+  //  c est cela que le registre aurait garde comme preuve. On exige donc que
+  //  la pastille NOMME ses deux bouts : la premiere reponse du salarie a
+  //  gauche, l etat qu on vient d ecrire a droite. Le banc UNIT epingle cette
+  //  forme (cas « LE FAUX VERT »).
+  //
+  //  Et un rouge nomme desormais LE MONDE : chaque sortie qui laisse peut-etre
+  //  la remise du lot sur l etat corrige le dit, avec l etat relu et la valeur
+  //  sur laquelle le pupitre doit la reposer. C est la forme de panne qui a
+  //  fabrique la divergence que le tour 12 a laissee dormir sur le staging.
   // ----------------------------------------------------------
   "material-annahme-korrigieren": async (page, o, g) => {
     const auf = await aufReiter(page, o, "journal");
@@ -2334,6 +2435,7 @@ export const GESTE = {
     const motif = MARKE + " · Antwort des Mitarbeiters falsch erfasst (Prüfung " + tagVon(g) + ")";
     const zurueckMotiv = MARKE + " · Ursprüngliche Antwort wiederhergestellt (" + tagVon(g) + ")";
     const versuche = [];
+    const MARKEN = [MARKE, MAT4_UEB_MARKE];
 
     /** LA LIGNE SE RETROUVE PAR SA SIGNATURE, JAMAIS PAR SON INDEX. Le Journal
      *  se retrie sur `ts` decroissant a chaque ecriture (MaterialVerfolgung.jsx
@@ -2343,17 +2445,101 @@ export const GESTE = {
      *  c est cliquer le n° k d une AUTRE ligne — et la colonne Aktion porte
      *  aussi « ↩ Storno », « ✖ Verlust », « 💥 Schaden » et « 🗑 », cette
      *  derniere ouvrant une boite a champ Pflicht, sans mot de securite, qui
-     *  fait disparaitre une ligne du Verlauf « unwiderruflich ». */
+     *  fait disparaitre une ligne du Verlauf « unwiderruflich ».
+     *
+     *  ET LA SIGNATURE NE SUFFIT PAS A ELLE SEULE : l horloge de la campagne
+     *  est figee, donc les remises d essai de plusieurs laufs portent la meme
+     *  heure, le meme article, le meme chantier et le meme destinataire.
+     *  `sig.nth` dit LAQUELLE, dans l ordre du tableau — un rang pris parmi
+     *  les seules lignes de meme signature, jamais le rang brut de la ligne
+     *  dans le Journal. */
+    const gleicheZeilen = (zeilen, sig) => zeilen.filter((x) => x.typ === "ausgabe"
+      && x.wann === sig.wann && x.material === sig.material && x.baustelle === sig.baustelle
+      && x.empfaenger === sig.empfaenger && eigeneRemise(x.doku));
     const frischeZeile = async (sig) => {
       const j = await journalLesen(page, JOURNAL_MAX);
-      return (j && j.zeilen.find((x) => x.typ === "ausgabe" && x.wann === sig.wann
-        && x.material === sig.material && x.baustelle === sig.baustelle
-        && x.empfaenger === sig.empfaenger && eigeneRemise(x.doku))) || null;
+      if (!j) return null;
+      const p = gleicheZeilen(j.zeilen, sig);
+      const z = p[sig.nth || 0];
+      return z ? { ...z, nth: sig.nth || 0, gleiche: p.length } : null;
+    };
+    /** La ligne, attendue jusqu a ce qu elle porte l etat voulu. Rend aussi
+     *  ce qu elle portait au dernier coup d oeil quand elle ne l a jamais
+     *  porte : un rouge sans etat lu ne s explique pas. */
+    const standAbwarten = async (sig, soll, sekunden) => {
+      const fin = Date.now() + sekunden * 1000;
+      let letzte = null;
+      for (;;) {
+        const z = await frischeZeile(sig);
+        if (z) { letzte = annahmeStand(z); if (letzte.annahme === soll) return { z, stand: letzte }; }
+        if (Date.now() > fin) return { z: null, stand: letzte, zuletzt: letzte ? letzte.annahme : null };
+        await warten(500);
+      }
+    };
+    /** LE SERVEUR A-T-IL GARDE ? On attend la fin des ecritures en vol, on
+     *  recharge, on revient au Journal. Un etat local (doctrine B) se relit
+     *  pareil : seule la relecture APRES rechargement distingue les deux — et
+     *  c est aussi ce qui garantit que le geste suivant part d une table
+     *  posee, pas d une table qu une invalidation recompose encore. */
+    const nachLadenLesen = async (sig, soll) => {
+      const geladen = await neuLaden(page);
+      if (!geladen.ok) return { ok: false, zuletzt: null, grund: "rechargement impossible : " + geladen.grund, geladen };
+      const zurueck = await aufReiter(page, o, "journal");
+      if (!zurueck.ok) return { ok: false, zuletzt: null, grund: "apres rechargement : " + zurueck.grund, geladen };
+      const a = await standAbwarten(sig, soll, 40);
+      if (!a.z) {
+        // `zuletzt` REMONTE : l appelant en a besoin pour dire au pupitre ce
+        // que le monde porte, et non seulement que la mesure a echoue.
+        return { ok: false, geladen, zuletzt: a.zuletzt || null,
+          grund: "apres rechargement, la ligne de ce lot ne se relit pas sur « " + soll + " » (40 s accordees ; etat lu : "
+            + (a.zuletzt || "ligne introuvable") + ") — l ecran avait pourtant change avant le rechargement" };
+      }
+      return { ok: true, z: a.z, stand: a.stand, geladen, zuletzt: a.stand.annahme };
+    };
+
+    /** 24.09.2026 — LA PASTILLE DOIT NOMMER L ETAT QU ON VIENT D ECRIRE.
+     *
+     *  Premiere version de ce correctif : `chips.some(c => c.startsWith("✎")
+     *  && c.includes("→"))`. Elle etait VACUEUSE sur la seule ligne que le tri
+     *  des candidats (`rang = { abgelehnt: 0, … }`) puisse choisir aujourd hui.
+     *  `annahmeKorrigieren` pose `ersteAnnahme: alt.ersteAnnahme || alt.annahme`
+     *  (repository.js l.1468) : une fois ecrit, ce champ ne bouge PLUS, et
+     *  MaterialVerfolgung.jsx l.1266 rend la pastille des qu il est vrai, sans
+     *  jamais la comparer a `b.annahme`. Sur une ligne deja corrigee — celle
+     *  que le tour 12 a laissee sur « abgelehnt » — la pastille etait donc la
+     *  AVANT le geste et y restait apres : l assertion etait vraie quoi que la
+     *  recette fasse. Pire, apres une correction « abgelehnt → voll » la
+     *  pastille vaut « (voll → voll) », et c est CELA que le registre aurait
+     *  enregistre comme preuve que la premiere reponse reste lisible.
+     *
+     *  On exige donc que la pastille NOMME les deux bouts : a gauche la
+     *  premiere reponse du salarie — celle qu elle nommait deja, ou l etat de
+     *  depart quand la ligne n avait jamais ete corrigee — et a droite l etat
+     *  qu on vient d ecrire. Avant le clic elle nomme `stand.annahme` a droite,
+     *  apres elle doit nommer `soll` : l assertion est FAUSSE avant le geste et
+     *  VRAIE apres, ce qu elle n etait pas.
+     *
+     *  Et on la distingue de « ✎ Menge korrigiert (3 → 5) » (l.1263) par ce
+     *  mot-la : les trois seuls etats d une reponse sont `voll`, `teilweise`
+     *  et `abgelehnt` (repository.js l.1394). La langue n est pas un pari ici :
+     *  `annahmeStand` n a rendu « voll » ou « abgelehnt » que parce que les
+     *  boutons portaient leurs LIBELLES ALLEMANDS (l.1157), et sans cela ce
+     *  candidat n aurait meme pas ete retenu (l.2405) ; en allemand `tt()` rend
+     *  la clef telle quelle (i18n.js l.2814). */
+    const ANNAHME_CHIP = /^✎\s.*\(\s*(voll|teilweise|abgelehnt)\s*→\s*(voll|teilweise|abgelehnt)\s*\)$/i;
+    const annahmeChip = (z) => ((z && z.chips) || []).find((c) => ANNAHME_CHIP.test(c)) || null;
+    const chipNennt = (c) => {
+      const m = ANNAHME_CHIP.exec(c || "");
+      return m ? { erste: m[1].toLowerCase(), jetzt: m[2].toLowerCase() } : null;
     };
 
     for (const kand of kandidaten.slice(0, 4)) {
       const sig = { wann: kand.z.wann, material: kand.z.material,
         baustelle: kand.z.baustelle, empfaenger: kand.z.empfaenger };
+      // LAQUELLE des lignes de meme signature : son rang dans la lecture qui
+      // vient de la choisir. `journal.zeilen` porte les MEMES objets que
+      // `kandidaten` — l identite tranche, jamais une comparaison de champs.
+      sig.nth = Math.max(0, gleicheZeilen(journal.zeilen, sig).indexOf(kand.z));
       const frisch = await frischeZeile(sig);
       if (!frisch) {
         versuche.push({ zeile: kand.z.material, grund: "la ligne de ce lot n est plus lisible au Journal : le tableau s est recompose depuis la lecture d ouverture" });
@@ -2367,17 +2553,36 @@ export const GESTE = {
         : stand.annahme === "voll" ? stand.k.abgelehnt : null;
       if (!hin) { versuche.push({ zeile: kand.z.material, grund: "bouton de correction introuvable sur la ligne relue (etat lu : " + stand.annahme + ", lecture " + stand.k.wie + ")" }); continue; }
 
+      // CE QUE LA PASTILLE DISAIT AVANT LE CLIC. Sans ce releve, on ne peut
+      // pas dire si celle d apres est l oeuvre du geste ou un reste du tour
+      // precedent — et c est exactement ce qui rendait l assertion vacueuse.
+      const chipVorher = annahmeChip(frisch);
+      const vorherNennt = chipNennt(chipVorher);
+
       await toastsHolen(page);
-      const geklickt = await journalKnopfKlick(page, frisch.i, hin.k);
-      if (!geklickt) { versuche.push({ zeile: kand.z.material, grund: "le bouton « " + hin.text + " » a refuse le clic" }); continue; }
+      const geklickt = await zeilenKnopfKlick(page, sig, hin.text, MARKEN);
+      if (!geklickt.ok) { versuche.push({ zeile: kand.z.material, grund: "le bouton « " + hin.text + " » n a pas pu etre clique : " + geklickt.grund }); continue; }
       const boite = await modalAbwarten(page, 12);
       if (!boite) {
         const t = await toastText(page);
+        // On ne part pas en laissant une boite derriere soi : elle peut s etre
+        // ouverte juste apres la fenetre de 12 s, et le candidat suivant
+        // cliquerait sous le voile (tete de section 2). `modalAbbrechen`
+        // commence par `modalLesen` et rend `false` tout de suite quand rien
+        // n est ouvert (l.543) — le rappeler ne coute rien.
+        await modalAbbrechen(page);
         versuche.push({ zeile: kand.z.material, grund: "aucune boite ouverte" + (t ? " — " + t : "") });
         continue;
       }
       // Et on ne confirme pas une boite qu on n a pas reconnue : le titre de
-      // celle-ci est `tt("Annahme korrigieren")` (l.662).
+      // celle-ci est `tt("Annahme korrigieren")` (l.673). On refuse EN PLUS
+      // « Teilannahme korrigieren » (l.660), que `/Annahme korrigieren/i`
+      // reconnait aussi et qui, elle, demande d abord un NOMBRE.
+      if (/Teilannahme/i.test(boite.titel || "")) {
+        await modalAbbrechen(page);
+        versuche.push({ zeile: kand.z.material, grund: "la boite ouverte s intitule « " + boite.titel + " » : le clic est tombe sur « ✎ Teilannahme », qui reclame une quantite. Elle a ete ANNULEE" });
+        continue;
+      }
       const r = await modalAntworten(page, motif,
         { titelMuss: /Annahme korrigieren/i, anker: "material-annahme-korrigieren", g });
       if (!r.ok) { await modalAbbrechen(page); versuche.push({ zeile: kand.z.material, grund: r.grund }); continue; }
@@ -2386,74 +2591,183 @@ export const GESTE = {
       // s inverse (celui qu on vient de cliquer disparait, l autre apparait)
       // et la ligne gagne une pastille « ✎ … (a → b) ».
       const soll = stand.annahme === "abgelehnt" ? "voll" : "abgelehnt";
-      let nachZ = null;
-      for (let i = 0; i < 60; i++) {
-        await warten(500);
-        const z = await frischeZeile(sig);
-        if (z && annahmeStand(z).annahme === soll) { nachZ = z; break; }
-      }
+      const hinGelesen = await standAbwarten(sig, soll, 30);
       const toast = await toastText(page);
-      if (!nachZ) {
+      if (!hinGelesen.z) {
         // Un refus de porte (mois clos, litige deja verbuche) vit dans le toast.
         versuche.push({ zeile: kand.z.material, baustelle: kand.z.baustelle,
-          grund: "la reponse n a pas change (30 s accordees)" + (toast ? " — la porte a repondu : " + toast : " — aucun toast") });
-        if (/geschlossen|Monat/i.test(toast || "")) continue;
+          grund: "la reponse n a pas change (30 s accordees ; etat lu : " + (hinGelesen.zuletzt || "ligne introuvable") + ")"
+            + (toast ? " — la porte a repondu : " + toast : " — aucun toast") });
         continue;
       }
+
+      // ON RECHARGE AVANT DE CONCLURE, ET AVANT DE REPOSER. Deux raisons, une
+      // seule mesure : l ecran seul ne distingue pas « React affiche » de « le
+      // serveur a garde » ; et le geste du retour repartait jusqu ici d une
+      // table que l invalidation de React Query recomposait encore sous lui —
+      // `sGet` pouvait alors relire l etat d AVANT la correction, et
+      // `annahmeKorrigieren` (repository.js l.1410-1411) rend `alt` SANS RIEN
+      // ECRIRE quand la reponse demandee est celle qu elle croit deja posee :
+      // un non-geste muet, qui laissait la remise corrigee et le rouge sans
+      // motif (« toast_remise » vide, tour 12).
+      const nachKorrektur = await nachLadenLesen(sig, soll);
+      const nachZ = nachKorrektur.ok ? nachKorrektur.z : null;
 
       // --- ON REPOSE LA REPONSE SUR SA VALEUR DE DEPART. Ce n est PAS une
       //     restauration — la porte a detruit la contre-ecriture et en a
       //     refabrique une — mais la ligne du lot ressort de l ecran sur la
       //     reponse que l homme avait donnee, avec les deux pastilles au
-      //     Journal. La ligne est relue UNE DERNIERE FOIS avant le clic : elle
-      //     a bouge de rang depuis la correction.
+      //     Journal. La ligne est retrouvee par sa SIGNATURE et le bouton par
+      //     son LIBELLE, dans le meme aller : elle a change de rang.
+      const rueckweg = [];
       let wieder = null;
       let toast2 = "";
-      const vorRueck = await frischeZeile(sig);
-      const zurueckK = vorRueck ? annahmeStand(vorRueck) : null;
-      const back = zurueckK && (stand.annahme === "abgelehnt" ? zurueckK.k.abgelehnt : zurueckK.k.voll);
-      if (back) {
-        await toastsHolen(page);
-        const ok = await journalKnopfKlick(page, vorRueck.i, back.k);
-        if (ok) {
+      if (nachZ) {
+        // Deux essais AU PLUS. Le second est sans danger : reposer une reponse
+        // deja reposee est un non-geste pour la porte (idempotence,
+        // repository.js l.1410), il n ecrit ni piece ni trace.
+        for (let essai = 1; essai <= 2 && !wieder; essai++) {
+          if (essai > 1) {
+            // Le second essai ne rejoue pas sur la meme table : on attend que
+            // les ecritures en vol soient parties, on recharge, et on revient
+            // au Journal. Sans cela, on redemanderait la meme chose au meme
+            // etat perime — et la porte rendrait le meme non-geste muet.
+            const wieder_geladen = await neuLaden(page);
+            if (!wieder_geladen.ok) { rueckweg.push({ essai, etape: "rechargement", grund: wieder_geladen.grund }); break; }
+            const wieder_journal = await aufReiter(page, o, "journal");
+            if (!wieder_journal.ok) { rueckweg.push({ essai, etape: "rechargement", grund: wieder_journal.grund }); break; }
+          }
+          const vorRueck = await frischeZeile(sig);
+          const zurueckK = vorRueck ? annahmeStand(vorRueck) : null;
+          if (zurueckK && zurueckK.annahme === stand.annahme) { wieder = vorRueck; break; }
+          const back = zurueckK && (stand.annahme === "abgelehnt" ? zurueckK.k.abgelehnt : zurueckK.k.voll);
+          if (!back) {
+            rueckweg.push({ essai, etape: "bouton", grund: "le bouton du retour n est pas sur la ligne relue (etat lu : "
+              + (zurueckK ? zurueckK.annahme : "ligne introuvable") + ", lecture " + (zurueckK ? zurueckK.k.wie : "—") + ")" });
+            break;
+          }
+          await toastsHolen(page);
+          const klick = await zeilenKnopfKlick(page, sig, back.text, MARKEN);
+          if (!klick.ok) { rueckweg.push({ essai, etape: "clic", knopf: back.text, grund: klick.grund }); break; }
           const b2 = await modalAbwarten(page, 12);
-          if (b2) {
-            const r2 = await modalAntworten(page, zurueckMotiv,
-              { titelMuss: /Annahme korrigieren/i, anker: "material-annahme-korrigieren", g });
-            if (r2.ok) {
-              for (let i = 0; i < 40; i++) {
-                await warten(500);
-                const z = await frischeZeile(sig);
-                if (z && annahmeStand(z).annahme === stand.annahme) { wieder = z; break; }
-              }
-            }
-          } else { await modalAbbrechen(page); }
+          if (!b2) {
+            toast2 = await toastText(page);
+            // La meme regle qu aux trois autres sorties de ce bloc, et qu a la
+            // branche jumelle de l aller : on ne rend pas la main en laissant
+            // une `.modal.frage-box` ouverte. `material-3.mjs` porte dix
+            // gestes ; le suivant partirait sur un `aufReiter` qui clique sous
+            // le voile, et un seul rouge en fabriquerait plusieurs.
+            await modalAbbrechen(page);
+            rueckweg.push({ essai, etape: "boite", knopf: back.text,
+              grund: "aucune boite `.modal.frage-box` ne s est ouverte en 12 s" + (toast2 ? " — " + toast2 : "") });
+            break;
+          }
+          if (/Teilannahme/i.test(b2.titel || "")) {
+            await modalAbbrechen(page);
+            rueckweg.push({ essai, etape: "boite", knopf: back.text,
+              grund: "la boite ouverte s intitule « " + b2.titel + " » : elle reclame une quantite. ANNULEE" });
+            break;
+          }
+          const r2 = await modalAntworten(page, zurueckMotiv,
+            { titelMuss: /Annahme korrigieren/i, anker: "material-annahme-korrigieren", g });
+          if (!r2.ok) {
+            await modalAbbrechen(page);
+            toast2 = await toastText(page);
+            rueckweg.push({ essai, etape: "confirmation", knopf: back.text, boite: b2.titel, grund: r2.grund });
+            break;
+          }
+          const zurueckGelesen = await standAbwarten(sig, stand.annahme, 30);
           toast2 = await toastText(page);
+          if (!zurueckGelesen.z) {
+            rueckweg.push({ essai, etape: "relecture", knopf: back.text,
+              grund: "la reponse n est pas revenue sur « " + stand.annahme + " » (30 s accordees ; etat lu : "
+                + (zurueckGelesen.zuletzt || "ligne introuvable") + ")" + (toast2 ? " — la porte a repondu : " + toast2 : " — aucun toast") });
+            // Un refus de porte NOMME est definitif : on ne le rejoue pas.
+            if (/geschlossen|Monat|bereits verbucht/i.test(toast2 || "")) break;
+            continue; // un second essai, sur une table rechargee (voir en tete de boucle)
+          }
+          wieder = zurueckGelesen.z;
         }
       }
+      // Et le retour, lui aussi, se juge APRES rechargement.
+      const nachRueckweg = wieder ? await nachLadenLesen(sig, stand.annahme) : null;
+
+      // LA PASTILLE, RELUE APRES RECHARGEMENT, DOIT NOMMER CE QU ON VIENT
+      // D ECRIRE. A gauche : la premiere reponse du salarie — celle que la
+      // pastille nommait deja quand la ligne avait deja ete corrigee, sinon
+      // l etat de depart, puisque `ersteAnnahme` prend alors `alt.annahme`
+      // (repository.js l.1468). A droite : `soll`, l etat que le geste vient
+      // de poser. Avant le clic, cette assertion est FAUSSE — la pastille y
+      // nommait `stand.annahme` a droite — et c est ce qui en fait une preuve.
+      const chipNachher = annahmeChip(nachZ);
+      const nachherNennt = chipNennt(chipNachher);
+      const ersteSoll = vorherNennt ? vorherNennt.erste : stand.annahme;
+      const pastilleNenntDasGeschriebene = !!nachherNennt
+        && nachherNennt.jetzt === soll && nachherNennt.erste === ersteSoll;
 
       const lu = {
         ligne: { wann: kand.z.wann, material: kand.z.material, menge: kand.z.menge,
-          baustelle: kand.z.baustelle, empfaenger: kand.z.empfaenger },
+          baustelle: kand.z.baustelle, empfaenger: kand.z.empfaenger,
+          // Laquelle, parmi les lignes que l horloge figee rend jumelles.
+          rang_parmi_les_jumelles: sig.nth, jumelles: frisch.gleiche },
         lecture_des_boutons: stand.k.wie,
         annahme_avant: stand.annahme, bouton_clique: hin.text, motif,
         boite_titel: boite.titel, boite_text: boite.text, boite_details: boite.details,
         annahme_apres: soll,
-        pastilles_apres: nachZ.chips,
-        premiere_reponse_lisible: (nachZ.chips || []).some((c) => c.startsWith("✎") && c.includes("→")),
+        relu_apres_rechargement: nachKorrektur.ok
+          ? { annahme: nachKorrektur.stand.annahme, ecritures_en_vol: nachKorrektur.geladen.schreibungen || null }
+          : { ok: false, grund: nachKorrektur.grund, etat_lu: nachKorrektur.zuletzt || null },
+        // Les deux etats de la pastille, cote a cote : le registre montre ce
+        // qui a change, jamais seulement qu une pastille existe.
+        pastille_avant: chipVorher, pastilles_avant: frisch.chips,
+        pastille_apres: chipNachher,
+        pastilles_apres: nachZ ? nachZ.chips : null,
+        premiere_reponse_attendue: ersteSoll,
+        premiere_reponse_lisible: pastilleNenntDasGeschriebene,
         repose_sur_la_reponse_de_depart: wieder ? { annahme: annahmeStand(wieder).annahme, pastilles: wieder.chips } : null,
+        retour_relu_apres_rechargement: nachRueckweg
+          ? (nachRueckweg.ok ? { annahme: nachRueckweg.stand.annahme, pastilles: nachRueckweg.z.chips } : { ok: false, grund: nachRueckweg.grund })
+          : null,
+        rueckweg,
         toast_correction: toast, toast_remise: toast2,
         essais_precedents: versuche,
       };
       o.mesure("be:material-annahme-korrigieren", lu);
+      if (!nachKorrektur.ok) {
+        // ON NOMME LE MONDE. Cette sortie n est atteinte qu APRES que l ecran
+        // a relu la ligne sur « soll » : une ecriture a donc bel et bien ete
+        // posee, et la remise du lot peut y etre restee. Un rouge qui se tait
+        // la-dessus fabrique exactement la divergence que le tour 12 a laissee
+        // dormir sur le staging — sa soeur `!wieder`, plus bas, le dit depuis
+        // toujours, celle-ci doit le dire aussi.
+        //   · relue sur l etat de depart : l ecriture n a PAS tenu, le monde
+        //     est deja celui d avant, il n y a rien a rendre a la main ;
+        //   · relue autrement, ou pas relue du tout : la remise a pu rester
+        //     sur « soll » et c est au pupitre de la reposer.
+        const welt = nachKorrektur.zuletzt === stand.annahme
+          ? "apres rechargement la ligne se relit sur « " + stand.annahme + " », sa valeur de depart : l ecriture n a pas tenu, le monde est deja celui d avant — rien a rendre a la main"
+          : "la remise de ce lot a pu RESTER sur « " + soll + " » (etat lu apres rechargement : "
+            + (nachKorrektur.zuletzt || "aucun — la ligne n a pas pu etre relue") + ") : le pupitre doit alors la reposer sur « " + stand.annahme + " » au Journal de QR-Verfolgung, avec son motif";
+        return { statut: "FAIL", lu,
+          grund: "la correction se lisait a l ecran, mais elle ne se relit pas apres rechargement : " + nachKorrektur.grund + ". " + welt };
+      }
       if (!lu.premiere_reponse_lisible) {
         return { statut: "FAIL", lu,
-          grund: "la reponse a bien change mais la ligne ne porte pas la pastille « ✎ Annahme korrigiert (… → …) » : la premiere reponse du salarie n est plus lisible sur la piece" };
+          grund: "la ligne ne porte pas, apres rechargement, la pastille « ✎ Annahme korrigiert (" + ersteSoll + " → " + soll
+            + ") » : la premiere reponse du salarie n est plus lisible sur la piece, ou la pastille ne nomme pas l etat qui vient d etre ecrit (pastille avant le geste : "
+            + (chipVorher ? "« " + chipVorher + " »" : "aucune") + " ; apres : " + (chipNachher ? "« " + chipNachher + " »" : "aucune")
+            + "). Le retour a deja ete joue : la remise " + (wieder && nachRueckweg && nachRueckweg.ok
+              ? "est bien revenue sur « " + stand.annahme + " », le monde est rendu"
+              : "n est PAS revenue sur « " + stand.annahme + " » — le pupitre doit la reposer a la main au Journal de QR-Verfolgung, avec son motif") };
       }
       if (!wieder) {
         return { statut: "FAIL", lu,
-          grund: "la correction est relue, mais la reponse n a PAS pu etre reposee sur sa valeur de depart (« " + stand.annahme + " ») — la remise de ce lot reste corrigee, le pupitre doit la rendre a la main"
-            + (toast2 ? " (la porte a repondu : " + toast2 + ")" : "") };
+          grund: "la correction est relue, mais la reponse n a PAS pu etre reposee sur sa valeur de depart (« " + stand.annahme + " ») — la remise de ce lot reste corrigee, le pupitre doit la rendre a la main. Le retour s est arrete ici : "
+            + (rueckweg.length ? rueckweg.map((v) => "essai " + v.essai + ", " + v.etape + " — " + v.grund).join(" | ") : "aucune etape n a ete tentee") };
+      }
+      if (!nachRueckweg.ok) {
+        return { statut: "FAIL", lu,
+          grund: "la reponse est revenue sur « " + stand.annahme + " » a l ecran, mais pas apres rechargement : " + nachRueckweg.grund };
       }
       return { statut: "PASS", lu };
     }

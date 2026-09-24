@@ -14091,8 +14091,16 @@ function MaFahrzeugPanel({me,toast,sichtbar,fzDeepId,onFzConsumed,nurLesen=false
   const meins=(fp.fahrzeuge||[]).find(f=>f.mitarbeiterId===me?.id)||null;
   const panneMelden=async(fz)=>{
     if(nurLesen)return toast&&toast(tt(MA_ANSICHT_SPERRWORT),"warn");
+    // 24.09.2026 — UN GARDE-FOU QUI CACHAIT LE MANQUE. Cette ligne lisait
+    // `fz.modell` : un champ qui n'existe NULLE PART dans le modèle du
+    // Fuhrpark (`fahrzeugFehler`, le seed, `protokollAnlegen` et la carte
+    // juste au-dessus disent tous `name`). Le `?:` rendait donc toujours la
+    // chaîne vide, en silence : la carte annonçait « 🚗 BE-FP1 A · BE-FP1
+    // Prüfwagen » et la boîte de la panne ne montrait que « BE-FP1 A ».
+    // L'homme qui signale une panne doit relire la voiture ENTIÈRE avant de
+    // l'envoyer — c'est le seul endroit où elle lui est renommée.
     const a=await frage({titel:tt("Panne melden"),gefahr:false,
-      text:`${fz.kennzeichen||""}${fz.modell?" · "+fz.modell:""}`.trim()||undefined,
+      text:`${fz.kennzeichen||""}${fz.name?" · "+fz.name:""}`.trim()||undefined,
       eingabe:{label:"Was ist kaputt / was ist passiert? (Pflicht — der Fuhrpark schätzt danach die Reparaturkosten)",pflicht:true,mehrzeilig:true},
       okLabel:tt("Melden")});
     if(!a.ok)return;
