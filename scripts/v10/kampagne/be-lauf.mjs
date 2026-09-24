@@ -592,9 +592,18 @@ if (process.argv[1] && /be-lauf\.mjs$/.test(process.argv[1])) {
     const anker = (l.ref && l.ref.anker) || (l.be || [])[0];
     const alt = anker ? bisher.get(anker) : null;
     if (l.statut !== "PASS" && alt && alt.statut === "PASS" && INSTRUMENT.test(String(l.grund || ""))) { bewahrt.add(anker); continue; }
+    // 24.09.2026, 22 h — UN REJEU DE SEMOIR NE REJUGE PAS L ANCRE. Tour 13 :
+    // mitarbeiter-kraftstoff-beleg et mitarbeiter-fahrzeug, PASS, ont ete
+    // rejoues SEULEMENT pour poser la precondition de leurs consommateurs
+    // (`semoirFuer`) ; leur rejeu a echoue (semence non deposee, toast tardif)
+    // et ce verdict ecrasait leur PASS. Le rejeu d un semoir sert a semer : son
+    // echec est dit au lauf et laisse les consommateurs BLOCKED en le nommant,
+    // mais le registre garde le PASS mesure de l ancre. Le tour de confirmation
+    // (sans --nur-offen) rejoue de toute facon les 469 sur le paquet final.
+    if (l.statut !== "PASS" && alt && alt.statut === "PASS" && semoirFuer.has(anker)) { bewahrt.add(anker); continue; }
     appendFileSync(datei, JSON.stringify(l) + "\n");
   }
-  for (const a of bewahrt) console.log(`   PASS conserve  ${a} — le verdict de ce lauf est une panne de l instrument, pas une mesure : le registre garde le PASS precedent`);
+  for (const a of bewahrt) console.log(`   PASS conserve  ${a} — ${semoirFuer.has(a) ? "rejeu de semoir pour ses consommateurs (il n a pas seme : voir le motif ci-dessous)" : "le verdict de ce lauf est une panne de l instrument, pas une mesure"} : le registre garde le PASS precedent`);
   let pass = 0;
   for (const l of r.lignes) {
     if (l.statut === "PASS") pass++;
