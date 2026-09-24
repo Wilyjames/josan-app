@@ -1,5 +1,5 @@
 {
- "_lire": "Table des SEMOIRS du bloc BE, lue par scripts/v10/kampagne/be-lauf.mjs (--nur-offen) et be-treiben.mjs. DEUX LISTES. « semoire » : une ANCRE du plan dont le geste laisse dans le monde la precondition d une autre ancre (le « verbraucher », souvent d un autre profil). Sous --nur-offen, une ancre deja PASS est REJOUEE quand l un de ses consommateurs n est pas PASS dans le registre de SON profil, ou, de proche en proche, quand un consommateur PASS est lui-meme un semoir a rejouer. Seules les entrees « statut » « prouvé » sans « aktiv » false agissent ; « à confirmer » documente une paire que le code ne prouve pas. « idempotent » dit, d apres le code du semoir, si un rejeu relit sans reposer ou repose et retire (true), ou s il repose sans retirer, ou peut rendre BLOCKED sur son propre fait (false) : l instrument ne le garantit pas, il le rend lisible. « saat » : des semoirs HORS des 469 (table SAAT d un lot, `be-lauf --saat <nom>`), repris tels quels de la constante SAATEN de be-treiben (0654ad2e) : joues par be-treiben dans l ORDRE de la liste, a leur moment « wann » : « nach-vorspiel » (defaut, apres le Vorspiel du mois) ou « ende » (en fin de tour complet). Un semoir n est joue que si un de ses profils « fuer » est du tour ; un semoir qui a un RETRAIT ne se seme plus quand tous ses « verbraucher » sont PASS ; un RETRAIT (« abbauVon ») ne se joue que quand TOUS les « verbraucher » du semoir qu il defait sont PASS au registre, une seule fois par pose, et jamais sur un tour incomplet. Ils s inscrivent dans PROBE/SAAT-BE-<profil>.jsonl, jamais dans BEWEIS-BE-*. Profils et ancres : ceux de BE-PLAN.json (gf, projektmanager, fahrgemeinschaft sont des profils du document). Etabli le 24.09.2026 sur la tete 0654ad2e ; les numeros de ligne des preuves sont ceux de cette tete.",
+ "_lire": "Table des SEMOIRS du bloc BE, lue par scripts/v10/kampagne/be-lauf.mjs (--nur-offen) et be-treiben.mjs. DEUX LISTES. « semoire » : une ANCRE du plan dont le geste laisse dans le monde la precondition d une autre ancre (le « verbraucher », souvent d un autre profil). Sous --nur-offen, une ancre deja PASS est REJOUEE quand l un de ses consommateurs n est pas PASS dans le registre de SON profil, ou, de proche en proche, quand un consommateur PASS est lui-meme un semoir a rejouer. Seules les entrees « statut » « prouvé » sans « aktiv » false agissent ; « à confirmer » documente une paire que le code ne prouve pas. « idempotent » dit, d apres le code du semoir, si un rejeu relit sans reposer ou repose et retire (true), ou s il repose sans retirer, ou peut rendre BLOCKED sur son propre fait (false) : l instrument ne le garantit pas, il le rend lisible. « saat » : des semoirs HORS des 469 (table SAAT d un lot, `be-lauf --saat <nom>`), repris tels quels de la constante SAATEN de be-treiben (0654ad2e) : joues par be-treiben dans l ORDRE de la liste, a leur moment « wann » : « nach-vorspiel » (defaut, apres le Vorspiel du mois) ou « ende » (en fin de tour complet). Un semoir n est joue que si un de ses profils « fuer » est du tour ; un semoir qui a un RETRAIT ne se seme plus quand tous ses « verbraucher » sont PASS ; un RETRAIT (« abbauVon ») ne se joue que quand TOUS les « verbraucher » du semoir qu il defait sont PASS au registre, une seule fois par pose, et jamais sur un tour incomplet. Ils s inscrivent dans PROBE/SAAT-BE-<profil>.jsonl, jamais dans BEWEIS-BE-*. Profils et ancres : ceux de BE-PLAN.json (gf, projektmanager, fahrgemeinschaft sont des profils du document). Etabli le 24.09.2026 sur la tete 0654ad2e ; les numeros de ligne des preuves sont ceux de cette tete, sauf les entrees de la Freigabe-Probe (decision n°5), relevees sur 6e310563 + freigabe-*.diff.",
  "semoire": [
   {
    "semoir": "einsatzleiter:einsatzleiter-unbest-board-lecture",
@@ -280,7 +280,7 @@
     "einsatzleiter:einsatzleiter-freigabe-zuruecknehmen",
     "gf:chefin-einsatzfreigabe-zurueck"
    ],
-   "warum": "Le cas « ⚖ EINSATZ FREIGEBEN » nait d un Urlaub GENEHMIGT qui recouvre des Schichten planifiees ; depuis ae766b61 les trois consommateurs ne tranchent que le cas du MOYEU (m01 sur une Schicht BE-EL2), et semer cet Urlaub attend les DECISIONS n°3 et n°4 de Wilfrid (un jour de conges et la paie d octobre de m01). mitarbeiter-urlaub ne fait que deposer, et un rejeu relit sa demande marquee sans en deposer d autre.",
+   "warum": "NE SEME PAS LE CAS DU MOYEU : mitarbeiter-urlaub depose un Urlaub de novembre, loin de toute Schicht du moyeu. Depuis la decision n°5 (24.09), le cas « ⚖ EINSATZ FREIGEBEN » des trois consommateurs nait de la Freigabe-Probe : les semoirs SAAT mitarbeiter:urlaub-samstag (m01 demande le samedi 10.10) et gf:urlaub-samstag-genehmigen (la chefin l accorde), retires par gf:urlaub-samstag-storno. Entree gardee pour memoire, elle n agit pas.",
    "beweis": [
     "scripts/v10/schirm/proben/be/einsatzleiter-4.mjs:85 (ENTSCHEIDUNG_3)",
     "scripts/v10/schirm/proben/be/gf-2.mjs:228 (ENTSCHEIDUNG_4)",
@@ -424,7 +424,7 @@
     "material",
     "mitarbeiter"
    ],
-   "warum": "Le MOYEU BE-EL2, contrat de noms du pupitre (24.09) : « BE-EL2 Probekasten <jour> » jeudi (m01 et m02 confirmes, A-Nummer BE-EL2-A1, m01 aussi le vendredi), « BE-EL2 Zielkasten <jour> » vendredi sans homme, « BE-EL2 Anforderungskasten <jour> » vendredi avec un homme qui n est pas m01. Seme EN PREMIER apres le Vorspiel, avant tout lot qui lit ces noms ; rejoue, il relit et ne repose que ce qui manque.",
+   "warum": "Le MOYEU BE-EL2, contrat de noms du pupitre (24.09) : « BE-EL2 Probekasten <jour> » jeudi (m01 et m02 confirmes, A-Nummer BE-EL2-A1, m01 aussi le vendredi), « BE-EL2 Zielkasten <jour> » vendredi sans homme, « BE-EL2 Anforderungskasten <jour> » vendredi avec un homme qui n est pas m01 ; depuis la decision n°5 (24.09), le Probekasten porte aussi m01 SEUL le SAMEDI 10.10 (la Freigabe-Probe sans paie : un Urlaub de ce samedi ne decompte aucun jour et ouvre quand meme la Freigabe). Seme EN PREMIER apres le Vorspiel, avant tout lot qui lit ces noms ; rejoue, il relit et ne repose que ce qui manque.",
    "verbraucher": [
     "einsatzleiter:einsatzleiter-plan-material-auto",
     "einsatzleiter:einsatzleiter-plan-stellungnahme-banner",
@@ -436,6 +436,7 @@
     "einsatzleiter:einsatzleiter-fg-vorschlag-valider",
     "einsatzleiter:einsatzleiter-freigabe-decider",
     "einsatzleiter:einsatzleiter-freigabe-zuruecknehmen",
+    "einsatzleiter:einsatzleiter-unbest-fall-erledigt",
     "gf:chefin-einsatzfreigabe-zurueck",
     "lnb:lnb-ouvrir-avant-decider",
     "lnb:lnb-akzeptieren",
@@ -478,7 +479,9 @@
     "scripts/v10/schirm/proben/be/statistiker-3.mjs:1581 et 1636 (finanzen-rechnung : les trois Kästen du moyeu)",
     "scripts/v10/schirm/proben/be/teamleiter-3.mjs:824 et 841 (ln-anfordern : « BE-EL2 Anforderungskasten »)",
     "scripts/v10/schirm/proben/be/kraftstoff-2.mjs:193-205 (la chaine S : la Schicht BE-EL2 du 09.10 de m01 ; S_BETRAG encore null)",
-    "scripts/v10/schirm/proben/be/projektmanager-1.mjs:131-138 (pm-baustellen-uebernehmen : le Kunde « BE-PM Kunde » du moyeu, decision n°19)"
+    "scripts/v10/schirm/proben/be/projektmanager-1.mjs:131-138 (pm-baustellen-uebernehmen : le Kunde « BE-PM Kunde » du moyeu, decision n°19)",
+    "scripts/v10/schirm/proben/be/einsatzleiter-2.mjs:2385 (24.09, decision n°5 : le samedi du Probekasten, m01 seul — ligne de 6e310563 + freigabe-1a + freigabe-1b)",
+    "scripts/v10/schirm/proben/be/einsatzleiter-2.mjs:2206 (hubFaellig : le samedi ne se confirme que rouge, jamais reconfirme apres le « pendeln » de l accord)"
    ]
   },
   {
@@ -574,6 +577,46 @@
    ]
   },
   {
+   "profil": "mitarbeiter",
+   "nom": "urlaub-samstag",
+   "fuer": [
+    "einsatzleiter",
+    "gf"
+   ],
+   "warum": "Decision n°5 (24.09, « fais tout pour avoir 100 % »), variante SANS PAIE : m01 demande un Urlaub pour le SAMEDI 10.10, jour ou le moyeu be-hub le pose SEUL sur le Probekasten BE-EL2, Anmerkung « BE-EL2 Freigabe-Probe ». Le formulaire accepte un samedi (AntragModal.ok, App.jsx:15406-15453, ne juge que la forme de la date et le chevauchement de meme type ; submit, App.jsx:13504-13611, et abwesenheitTor.erfassen, abwesenheit/repository.js:92-117, rien d autre). Le depot seul ne change rien (urlaubGenehmigtWirkung n est appelee qu a l accord, App.jsx:8433). Joue sous m01 APRES be-hub (precondition : la carte du samedi dans son plan, sinon BLOCKED) et AVANT l accord de la chefin. Idempotent : une demande marquee encore vivante (classe de .st-chip : eingereicht, in_pruefung, rueckfrage, genehmigt) se relit ; une demande « storniert » d une pose precedente n empeche pas une pose neuve. PASS apres un rechargement, la ligne relue « eingereicht » et la file locale state:antraege vide.",
+   "verbraucher": [
+    "einsatzleiter:einsatzleiter-freigabe-decider",
+    "einsatzleiter:einsatzleiter-freigabe-zuruecknehmen",
+    "einsatzleiter:einsatzleiter-unbest-fall-erledigt",
+    "gf:chefin-einsatzfreigabe-zurueck"
+   ],
+   "beweis": [
+    "scripts/v10/schirm/proben/be/mitarbeiter-4.mjs:2054 (export const SAAT, « urlaub-samstag » : precondition, relecture, depot, un rechargement)",
+    "scripts/v10/schirm/proben/be/mitarbeiter-4.mjs:1908 (en-tete : pourquoi un samedi, lu dans le code)"
+   ]
+  },
+  {
+   "profil": "gf",
+   "nom": "urlaub-samstag-genehmigen",
+   "fuer": [
+    "einsatzleiter",
+    "gf"
+   ],
+   "warum": "La chefin ACCORDE la demande de m01 marquee « BE-EL2 Freigabe-Probe » du 10.10 (Anträge, « Genehmigen »), APRES le depot de m01 et AVANT le profil einsatzleiter. La porte de retour se mesure avant : les deux portes de decision de la ligne (darfEntscheiden, App.jsx:8554-8561) prouvent « → stornieren » une fois accordee (meme condition, App.jsx:8567-8601). Accorder un samedi ne decompte rien (urlaubVerbuchen sort sur urlaubstage = 0, verwaltung/repository.js:1811 ; verwaltung/logic.js:974-985) et le Nachweis ne compte que les jours ouvres (lohn/nachweis.js:1133-1141), mais la promesse se resout et freigabeAnfordern ouvre la Freigabe (App.jsx:8182-8188 → einsaetzeImZeitraum, woche.js:535, filtre de date sur les sept jours). Le geste relit la Freigabe « offen » (⚖, m01, 10.10, puce BE-EL2), puis, si la Zuweisung du samedi etait VERTE, fait naitre le Planungs-Fall par une lecture du plan (App.jsx:4380-4393 → abwesenheitAbgleichen) et le relit sur le board ; un rechargement, les deux faits relus. Idempotent : une demande deja accordee se relit ; accordee SANS Freigabe (le samedi manquait a l accord), elle est remise « → offen » puis reaccordee, une fois.",
+   "verbraucher": [
+    "einsatzleiter:einsatzleiter-freigabe-decider",
+    "einsatzleiter:einsatzleiter-freigabe-zuruecknehmen",
+    "einsatzleiter:einsatzleiter-unbest-fall-erledigt",
+    "gf:chefin-einsatzfreigabe-zurueck"
+   ],
+   "beweis": [
+    "scripts/v10/schirm/proben/be/gf-2.mjs:3810 (export const SAAT, « urlaub-samstag-genehmigen »)",
+    "scripts/v10/schirm/proben/be/gf-2.mjs:3568 (en-tete : les faits lus dans le code, et le retour)",
+    "scripts/v10/schirm/proben/be/einsatzleiter-4.mjs:92 (ENTSCHEIDUNG_3 : la precondition nommee par les consommateurs)",
+    "scripts/v10/schirm/proben/be/einsatzleiter-3.mjs:1294 (einsatzleiter-unbest-fall-erledigt : le seul cas de la Freigabe-Probe)"
+   ]
+  },
+  {
    "profil": "lohn",
    "nom": "lohnabrechnung-m01-zurueck",
    "wann": "ende",
@@ -581,6 +624,26 @@
    "warum": "Le poseur retire son bulletin temoin quand mitarbeiter-lohnabrechnung est PASS au registre, en fin de tour complet, une fois par pose : la croix « × » de SA seule ligne (nom de fichier verifie dans le meme evaluate que le clic), boite « Diese Lohnabrechnung löschen? » remplie de son motif, relecture positive apres rechargement (le compte « (N) » du titre baisse). Jamais « Speicher › freigeben », qui viderait tous les bulletins.",
    "beweis": [
     "scripts/v10/schirm/proben/be/lohn-4.mjs:2679 (« lohnabrechnung-m01-zurueck »)"
+   ]
+  },
+  {
+   "profil": "gf",
+   "nom": "urlaub-samstag-storno",
+   "wann": "ende",
+   "abbauVon": "gf:urlaub-samstag-genehmigen",
+   "warum": "Le RETOUR de la Freigabe-Probe, en fin de tour complet, une fois par pose, quand les quatre consommateurs sont PASS au registre : la Freigabe doit etre « offen » pour devenir « hinfällig » (urlaubStornieren, verwaltung/repository.js:2317-2358 — le cas « conge pose sur un week-end » y est ecrit) ; une decision qui porte NOTRE marque (VT2609-BE-EL4 ou BE-GF2) est d abord reprise (« ↩ Entscheidung zurücknehmen », motif), une decision sans elle arrete le retrait (BLOCKED). Puis « → stornieren » (le 2e des trois liens de la ligne accordee, boite verifiee par sa STRUCTURE : un seul champ de motif sur une ligne), relecture « storniert » et « ⊘ hinfällig », un rechargement, les deux relus. Joue AVANT be-hub-abbau. Aucun jour ne revient (aucun n etait parti) ; cloche « Urlaub storniert » a m01.",
+   "beweis": [
+    "scripts/v10/schirm/proben/be/gf-2.mjs:3906 (« urlaub-samstag-storno »)"
+   ]
+  },
+  {
+   "profil": "mitarbeiter",
+   "nom": "urlaub-samstag-quittung",
+   "wann": "ende",
+   "abbauVon": "mitarbeiter:urlaub-samstag",
+   "warum": "Le retour relu du cote de m01, APRES gf:urlaub-samstag-storno, une fois par pose et quand les quatre consommateurs sont PASS : sa demande « storniert » et plus aucune vivante (classe de .st-chip), le samedi de son plan sans pastille d absence, la cloche « 2026-10-10 → 2026-10-10 » envoyee par urlaubStornieren ; un rechargement et la demande relue. BLOCKED quand la demande est encore accordee (le retrait gf n a pas eu lieu) : il se rejoue au tour suivant. Ce retrait ne defait rien lui-meme (l homme n a aucune porte de retrait, App.jsx:15078-15088) : il ferme la pose du semoir m01 dans le registre, pour qu elle ne se reseme pas tant que tout est vert.",
+   "beweis": [
+    "scripts/v10/schirm/proben/be/mitarbeiter-4.mjs:2156 (« urlaub-samstag-quittung »)"
    ]
   },
   {
@@ -609,7 +672,7 @@
    "nom": "be-hub-abbau",
    "wann": "ende",
    "abbauVon": "einsatzleiter:be-hub",
-   "warum": "Le moyeu ne se retire qu en TOUT DERNIER, et seulement quand TOUS ses consommateurs sont PASS au registre : le semoir ne le verifie pas lui-meme (« c est au conducteur d en decider »). Il passe par le « × » de chaque Kasten (mot LÖSCHEN), donc par la cascade baustellenLoeschplan, qui emporte ce qui s y rattache (LN, Ist, reponses, Fahrten, pieces lnb, material, kraftstoff, fahrgemeinschaft) : des objets BE dont les preuves sont deja dans BEWEIS-BE-*. Tant qu un consommateur attend (dont les trois cas d Urlaub du moyeu, suspendus aux decisions n°3 et n°4, la chaine Kraftstoff S et la decision n°19), les Kästen restent.",
+   "warum": "Le moyeu ne se retire qu en TOUT DERNIER, et seulement quand TOUS ses consommateurs sont PASS au registre : le semoir ne le verifie pas lui-meme (« c est au conducteur d en decider »). Il passe par le « × » de chaque Kasten (mot LÖSCHEN), donc par la cascade baustellenLoeschplan, qui emporte ce qui s y rattache (LN, Ist, reponses, Fahrten, pieces lnb, material, kraftstoff, fahrgemeinschaft) : des objets BE dont les preuves sont deja dans BEWEIS-BE-*. Tant qu un consommateur attend (dont les quatre consommateurs de la Freigabe-Probe, la chaine Kraftstoff S et la decision n°19), les Kästen restent.",
    "beweis": [
     "scripts/v10/schirm/proben/be/einsatzleiter-2.mjs:3660-3664 (« A jouer UNE fois, a la toute fin, quand les ancres qui consomment le moyeu sont PASS ; ce semoir ne le verifie pas lui-meme »)",
     "scripts/v10/schirm/proben/be/einsatzleiter-2.mjs:839-848 (ce que la cascade emporte)"

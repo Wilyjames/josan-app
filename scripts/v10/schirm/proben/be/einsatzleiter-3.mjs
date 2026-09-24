@@ -120,7 +120,7 @@ import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
-  warten, texte, verlauf, norm, schreibungenAbwarten,
+  warten, texte, verlauf, norm, schreibungenAbwarten, maName,
 } from "../_vt2609-kampagne.mjs";
 import { naviZu } from "../_a9-navi.mjs";
 import {
@@ -1270,81 +1270,96 @@ export const GESTE = {
   //  que l'oracle attend pour colorer une ligne. S'il n'y a aucun cas ouvert,
   //  le verdict est BLOCKED et il NOMME la precondition.
   //
-  //  AUCUN AUTRE LOT NE PEUT LA POSER SANS TOUCHER LA CAMPAGNE (verifie le
+  //  AUCUN AUTRE LOT NE POUVAIT LA POSER SANS TOUCHER LA CAMPAGNE (verifie le
   //  17.09). `abwesenheitAbgleichen` ne se declenche que sur une Zuweisung
   //  deja VERTE de la semaine affichee, et il la fait repasser « pendeln »
-  //  (repository.js l.632-634) : quel que soit le profil qui approuve
-  //  l'absence (teamleiter, chefin) ou la depose (mitarbeiter), l'effet
-  //  modifie une confirmation de la campagne. BLOCKED reste, tel quel.
+  //  (repository.js l.632-634) : sur une Schicht de la campagne, l effet
+  //  modifierait une confirmation de l oracle.
+  //
+  //  24.09.2026, DECISION N°5 — LA FREIGABE-PROBE LE FAIT NAITRE SUR UN OBJET
+  //  DU BLOC. Le moyeu (einsatzleiter-2, `be-hub`) pose m01 SEUL le samedi
+  //  10.10 sur le Probekasten BE-EL2 et le confirme ; m01 demande un Urlaub ce
+  //  samedi-la (SAAT mitarbeiter:urlaub-samstag) ; la chefin l accorde (SAAT
+  //  gf:urlaub-samstag-genehmigen) — 0 jour decompte, le Nachweis ne compte
+  //  que les jours ouvres. A la lecture du plan qui suit, `abwesenheitAbgleichen`
+  //  passe la Zuweisung VERTE du samedi a « pendeln » et ouvre le cas « M01 … ist
+  //  am 2026-10-10 abwesend (Urlaub), war aber für BE-EL2 Probekasten …
+  //  bestätigt eingeplant » (bestaetigung/absenz.js:40-43). C est CE cas-la, et
+  //  lui seul, que ce geste clot : un cas de la campagne n est jamais touche
+  //  (il n a pas de retour : `fallErledigt` ne rouvre rien,
+  //  bestaetigung/repository.js:622-642 — clore le cas d un autre serait
+  //  definitif). Le cas s attend par element (240 s) apres la lecture du plan,
+  //  le clic se mesure, l effet se relit, puis UN rechargement et la relecture.
   // ==========================================================
   "einsatzleiter-unbest-fall-erledigt": async (page, o) => {
     await frageAbbrechen(page);
+    const FP_M01 = maName("m01");
+    const FP_TAG = "2026-10-10";
+    const SEK = 240;
+    // La lecture du plan de la semaine est AUSSI le declencheur du cas
+    // (App.jsx:4380-4393) : on la fait d abord.
     const w = await wocheSetzen(page, o);
     if (!w.ok) return { statut: "BLOCKED", lu: null, grund: w.grund };
     const nav = await zurAnsicht(page, o, "Bestätigungen", "unbest");
     if (!nav.ok) return { statut: "BLOCKED", lu: null, grund: nav.grund };
 
-    const lesen = () => page.evaluate(() => {
+    const lesen = () => page.evaluate(({ name, tag }) => {
       const t = (e) => (e ? (e.innerText || "").replace(/\s+/g, " ").trim() : "");
       const sec = [...document.querySelectorAll("section.sec")]
         .find((s) => s.querySelector(".ub-fall") || /PLANUNGS/i.test(t(s.querySelector(".sec-t"))));
-      if (!sec) return { abschnitt: null, faelle: [], hinweis: "", abschnitte: [...document.querySelectorAll("section.sec .sec-t")].map(t).slice(0, 10) };
-      return {
-        abschnitt: t(sec.querySelector(".sec-t")),
-        hinweis: t(sec.querySelector(".sec-b > .hint")),
-        faelle: [...sec.querySelectorAll(".ub-fall")].map((f, i) => ({
-          i,
-          kopf: t(f.querySelector(".ub-fall-t")),
-          text: t(f.querySelector(".ub-fall-b")).slice(0, 220),
-          knopf: t(f.querySelector("button")),
-          knopfDa: !!f.querySelector("button"),
-        })),
-      };
-    });
+      const faelle = [...document.querySelectorAll(".ub-fall")].map((f, i) => {
+        const kopfName = t(f.querySelector(".ub-fall-t b"));
+        const text = t(f.querySelector(".ub-fall-b")).slice(0, 260);
+        return { i, kopf: t(f.querySelector(".ub-fall-t")), text, knopfDa: !!f.querySelector("button"),
+          unser: kopfName === name && text.includes(tag) && /BE-EL2/.test(text) };
+      });
+      return { abschnitt: sec ? t(sec.querySelector(".sec-t")) : null, hinweis: sec ? t(sec.querySelector(".sec-b > .hint")) : "",
+        board: !!document.querySelector(".ub"), faelle };
+    }, { name: FP_M01, tag: FP_TAG });
+    const unserFall = (l) => (l.faelle || []).find((f) => f.unser) || null;
 
-    const vorher = await lesen();
+    const t0 = Date.now();
+    let vorher = await lesen();
+    while (!unserFall(vorher) && Date.now() - t0 < SEK * 1000) {
+      await warten(1500);
+      vorher = await lesen();
+    }
     o.mesure("be_el3_planungsfaelle_vorher", vorher);
-    if (!vorher.faelle.length) {
+    const ziel = unserFall(vorher);
+    if (!ziel) {
+      const fremde = (vorher.faelle || []).length;
       return {
         statut: "BLOCKED",
-        lu: { ...vorher, woche: w.spanne },
-        grund: "aucun Planungs-Fall ouvert sur l'écran « Bestätigungen » de la semaine du "
-          + `${TAG} : la section « ${vorher.abschnitt || "PLANUNGS-FÄLLE"} » rend « ${vorher.hinweis || "Keine offenen Planungs-Fälle."} » `
-          + "et aucun bloc `.ub-fall`, donc aucun bouton « ✓ Als entschieden markieren ». "
-          + "Ce cas n'a aucune porte de création à l'écran : il est posé par rueckRepository.abwesenheitAbgleichen "
-          + "(src/modules/bestaetigung/repository.js:606), appelée à la lecture du Wochenplan (src/legacy/App.jsx:4361), "
-          + "quand une Zuweisung DÉJÀ bestätigt (verte) porte un Mitarbeiter absent ce jour-là (Urlaub ou Krankmeldung "
-          + "genehmigt, ou state:verf « nein »). Précondition à fabriquer par le pupitre : faire approuver une absence "
-          + "couvrant un jour où l'homme porte une Schicht confirmée, puis ouvrir le Wochenplan de cette semaine.",
+        lu: { ...vorher, woche: w.spanne, gewartet_s: Math.round((Date.now() - t0) / 1000) },
+        grund: `aucun Planungs-Fall de la Freigabe-Probe (${FP_M01}, ${FP_TAG}, Kasten « BE-EL2 … ») sur l'écran « Bestätigungen » de la semaine du ${TAG} après ${SEK} s`
+          + (fremde ? ` — ${fremde} cas ouvert(s) de la campagne, auxquels ce geste ne touche pas (« Als entschieden markieren » n'a pas de retour)` : ` — la section rend « ${vorher.hinweis || "Keine offenen Planungs-Fälle."} »`)
+          + ". Précondition : la Zuweisung du samedi 10.10 de m01 sur le Probekasten VERTE (moyeu SAAT einsatzleiter:be-hub), puis l'Urlaub de ce samedi déposé (SAAT mitarbeiter:urlaub-samstag) et ACCORDÉ (SAAT gf:urlaub-samstag-genehmigen) ; le cas naît à la lecture suivante du Wochenplan (rueckRepository.abwesenheitAbgleichen, src/modules/bestaetigung/repository.js:653).",
       };
     }
-
-    const ziel = vorher.faelle[0];
     if (!ziel.knopfDa) {
       return {
         statut: "BLOCKED",
         lu: { ...vorher, woche: w.spanne },
         grund: `le Planungs-Fall « ${ziel.kopf} » est affiché mais ne porte aucun bouton : `
           + "« ✓ Als entschieden markieren » ne se rend que sous `darf` (droit d'écriture du domaine "
-          + "« bestaetigung », UnbestaetigtBoard.jsx:494). Le compte joué n'a donc pas ce domaine.",
+          + "« bestaetigung », UnbestaetigtBoard.jsx:544). Le compte joué n'a donc pas ce domaine.",
       };
     }
 
-    const clic = await klickSicher(page, { wurzelSel: ".ub-fall", wurzelIndex: 0, knopfSel: "button" });
+    const clic = await klickSicher(page, { wurzelSel: ".ub-fall", wurzelIndex: ziel.i, knopfSel: "button" });
     if (!clic.ok) return { statut: "BLOCKED", lu: { ...vorher, clic }, grund: `« ✓ Als entschieden markieren » : ${clic.grund}` };
 
-    // L'EFFET, jamais le clic : le cas quitte-t-il la liste des cas ouverts ?
+    // L'EFFET, jamais le clic : NOTRE cas quitte-t-il la liste des cas ouverts ?
     const depart = Date.now();
+    const weg = (l) => !(l.faelle || []).some((f) => f.unser && f.text === ziel.text);
     let nachher = vorher;
-    for (let k = 0; k < 60; k++) {
+    for (;;) {
       await warten(800);
       nachher = await lesen();
-      if (!nachher.faelle.some((f) => f.kopf === ziel.kopf && f.text === ziel.text)) break;
+      if (weg(nachher) || Date.now() - depart > SEK * 1000) break;
     }
     const toasts = await toastTexte(page);
     o.mesure("be_el3_planungsfaelle_nachher", { nachher, toasts, dauer_s: Math.round((Date.now() - depart) / 100) / 10 });
-    const weg = !nachher.faelle.some((f) => f.kopf === ziel.kopf && f.text === ziel.text);
-
     const lu = {
       woche: w.spanne,
       fall: { kopf: ziel.kopf, text: ziel.text, knopf: clic.text },
@@ -1353,14 +1368,31 @@ export const GESTE = {
       toasts,
       verlauf: await verlauf(page, 4),
     };
-    if (!weg) {
-      return {
-        statut: "FAIL",
-        lu,
-        grund: `le cas « ${ziel.kopf} » est encore dans la liste des cas ouverts 48 s après le clic sur « ${clic.text} » `
-          + `(la section se relit « ${nachher.abschnitt} »)`,
-      };
+    if (!weg(nachher)) {
+      return { statut: "FAIL", lu,
+        grund: `le cas « ${ziel.kopf} » est encore dans la liste des cas ouverts ${SEK} s après le clic sur « ${clic.text} » (la section se relit « ${nachher.abschnitt} »)` };
     }
+
+    // UN rechargement, apres que la page a fini d'ecrire, puis la relecture.
+    const schreib = await schreibungenAbwarten(page, SEK);
+    lu.schreibungen = schreib;
+    if (!schreib.ok) return { statut: "BLOCKED", lu, grund: `le cas a quitté la liste, mais la page écrit encore après ${SEK} s : on ne recharge pas par-dessus une écriture` };
+    try { await page.reload({ waitUntil: "networkidle2" }); } catch (e) {
+      return { statut: "BLOCKED", lu, grund: `rechargement : ${String((e && e.message) || e).slice(0, 120)}` };
+    }
+    const w2 = await wocheSetzen(page, o);
+    const nav2 = w2.ok ? await zurAnsicht(page, o, "Bestätigungen", "unbest") : { ok: false, grund: w2.grund };
+    if (!nav2.ok) return { statut: "BLOCKED", lu, grund: `après le rechargement : ${nav2.grund}` };
+    let relu = null;
+    const t1 = Date.now();
+    for (;;) {
+      relu = await lesen();
+      if (relu.board || Date.now() - t1 > 60000) break;
+      await warten(1000);
+    }
+    lu.nach_neuladen = { abschnitt: relu.abschnitt, offen: relu.faelle.length, hinweis: relu.hinweis };
+    if (!relu.board) return { statut: "BLOCKED", lu, grund: "après le rechargement, le board « Bestätigungen » (.ub) ne se rend pas en 60 s" };
+    if (!weg(relu)) return { statut: "FAIL", lu, grund: `après le rechargement, le cas « ${ziel.kopf} » est de nouveau dans la liste des cas ouverts : la clôture n'a pas tenu au serveur` };
     return { statut: "PASS", lu };
   },
 

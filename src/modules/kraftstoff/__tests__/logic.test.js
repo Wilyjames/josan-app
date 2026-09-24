@@ -141,7 +141,8 @@ describe("validation du Stepper (cahier §1)", () => {
 
 describe("mapping des statuts (chips MA)", () => {
   it("eingereicht orange / angenommen vert / abgelehnt rouge", () => {
-    expect(statusInfo("eingereicht")).toEqual({ farbe: "orange", label: "eingereicht" });
+    // 24.09 : statusInfo porte aussi `key`, le code du statut (jamais traduit), lu par data-status de la pastille.
+    expect(statusInfo("eingereicht")).toEqual({ key: "eingereicht", farbe: "orange", label: "eingereicht" });
     expect(statusInfo("angenommen").farbe).toBe("gruen");
     expect(statusInfo("abgelehnt").farbe).toBe("rot");
   });

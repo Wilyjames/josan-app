@@ -214,6 +214,9 @@ import {
   warten, klick, feld, baustelleName, eur, hatBetrag, DATENSATZ, schreibungenAbwarten,
 } from "../_vt2609-kampagne.mjs";
 import { naviZu } from "../_a9-navi.mjs";
+// 24.09.2026 — la Freigabe-Probe (semoirs SAAT en fin de fichier) : le moyeu
+// du lot einsatzleiter-2, son samedi, et la couleur de m01 sur sa carte.
+import { BE_HUB, arbeitsWoche, eigeneKarten, farbeAufKarte } from "./einsatzleiter-2.mjs";
 
 // ------------------------------------------------------------
 //  Les outils de ce lot — ecrits ici parce qu ils n appartiennent qu a lui.
@@ -244,7 +247,13 @@ const gfKette = (a, k) => !!a && GF_KETTE[k].test(`${a.schicht || ""} ${a.voll |
 const gfKetteFehlt = (k, alle, offene) => `aucune Anfrage « eingereicht » de la chaine « BE-KS1-${k} » sur le Leitstand (${alle.length} carte(s), dont ${offene.length} ouverte(s) — du monde ou d une autre chaine, auxquelles ce geste ne touche pas). `
   + `Semoir : SAAT « kraftstoff-saat » de be/mitarbeiter-2.mjs (SAAT_KETTEN porte « ${k} »), joue par le conducteur en tete de tour sous m01 : une Anfrage « 📦 Material abholen » a 0 km dans le mois de l horloge, Besonderheit « BE2609 mitarbeiter-kraftstoff-anfrage · BE-KS1-${k} »`;
 
-const ENTSCHEIDUNG_4 = "DECISION DU PUPITRE n°4 (rapport de conception, avec la n°3) : semer un Urlaub GENEHMIGT sur la Schicht du moyeu BE-EL2 decompte un jour du compte de conges de m01 et change sa paie d octobre jusqu a son retour — a trancher par Wilfrid avant tout semis";
+/** 24.09.2026, DECISION N°5 — la variante SANS PAIE : l Urlaub de m01 est
+ *  pose le SAMEDI 10.10 (samedi du Probekasten, m01 seul), ou il ne decompte
+ *  aucun jour et ne touche pas le Nachweis ; la Freigabe « offen » nait quand
+ *  meme a l accord. Ce lot l accorde lui-meme par son semoir SAAT
+ *  « urlaub-samstag-genehmigen » (fin de fichier) et le storne par son
+ *  retrait « urlaub-samstag-storno ». */
+const ENTSCHEIDUNG_4 = "PRECONDITION DE LA FREIGABE-PROBE (decision n°5, variante sans paie) : l Urlaub de m01 le SAMEDI 10.10 sur le Probekasten BE-EL2 (marque « BE-EL2 Freigabe-Probe »), depose par le semoir SAAT mitarbeiter:urlaub-samstag et accorde par le semoir SAAT gf:urlaub-samstag-genehmigen de ce lot, joues par be-treiben apres be-hub, en tete de tour";
 
 /** Le numero du lancement — meme forme que chez le lot PM (projektmanager-1
  *  `LAUF`). Il ne sert QUE la ou l objet fabrique finit dans un etat sans
@@ -2616,8 +2625,7 @@ export const GESTE = {
         grund: ENTSCHEIDUNG_4 + ". la section « EINSATZ FREIGEBEN — GENEHMIGTER URLAUB TRIFFT GEPLANTE SCHICHT » n'est pas rendue en 40 s"
           + (lu.skelett ? " (le squelette de chargement est encore a l'ecran)" : " (l'ecran est rendu, la section n'existe simplement pas)")
           + ". CE N'EST PAS UN DEFAUT : `EinsatzFreigaben` rend `null` tant qu'aucune Freigabe n'existe (AbwesenheitenView.jsx, chercher `if (!offen.length && !entschieden.length) return null`), et `urlaubFreigaben` est ECRIT par une seule porte — `einsatzFreigabeAnfordern` (verwaltung/repository.js), appelee depuis src/legacy/App.jsx a l endroit ou `freigabeAnfordern` lit `einsaetzeImZeitraum` (greppable par ces deux noms) quand un Urlaub-Antrag est GENEHMIGT pour un homme qui a des Schichten planifiees dans la periode (`einsaetzeImZeitraum`)."
-          + " CE LOT NE PEUT PAS LA SEMER : approuver un Urlaub decompte les jours de conges d'un homme reel (`urlaubVerbuchen`) et sort ensuite un homme de ses Schichten — c'est le monde de la campagne, pas un objet du lot (ordre du 13.09)."
-          + " CHAINE A FAIRE : le lot `teamleiter-3` joue deja « teamleiter-antrag-urlaub » (Anträge › decider une demande OUVERTE) mais PREFERE expressement une demande qui n'est PAS un Urlaub. Qu'il decide un URLAUB d'un homme ayant des Schichten au 24.09–07.10, et cette section naitra ; `verwaltung-*` peut le faire aussi depuis le meme ecran Anträge." };
+          + " Ce lot ne l accorde que sur l objet du bloc (24.09, decision n°5) : l Urlaub du samedi 10.10 de m01 marque « BE-EL2 Freigabe-Probe », par son semoir SAAT « urlaub-samstag-genehmigen » — jamais un conge de la campagne. Si ce semoir est vert et la section absente, lire son registre SAAT-BE-gf.jsonl (la Schicht du samedi du moyeu manquait-elle a l accord ?)." };
     }
 
     const vorbedingung = [];
@@ -2664,7 +2672,7 @@ export const GESTE = {
             + (fremde
               ? ` ${fremde} decision(s) tranchee(s) portent bien « ↩ Entscheidung zurücknehmen », mais AUCUNE ne porte la marque « ${MARKE} » : ce sont des decisions du monde. Les reprendre effacerait leur motif et le nom de leur decideur (einsatzFreigabeZurueckziehen remet grund, entschiedenVon et entschiedenAm a null) sans qu'aucun geste puisse les reposer a l'identique — interdit du 13.09.`
               : "")
-            + " Precondition a fabriquer par le pupitre : un Urlaub GENEHMIGT pour un homme qui a des Schichten planifiees au 24.09–07.10, ce qui ouvre une nouvelle Einsatz-Freigabe (einsatzFreigabeAnfordern)" };
+            + " Precondition : la Freigabe « offen » de la Freigabe-Probe (Urlaub de m01 le samedi 10.10, semoirs SAAT mitarbeiter:urlaub-samstag puis gf:urlaub-samstag-genehmigen). Si elle est deja tranchee par l Einsatzleitung (marque VT2609-BE-EL4), c est einsatzleiter-freigabe-zuruecknehmen qui la rend « offen » : le profil einsatzleiter joue avant la GF" };
       }
       // 17.09.2026 — LA PORTE DE RETOUR SE VERIFIE AVANT DE POSER LE FAIT.
       // `auf.kannEntscheiden` lit `.fakt .bst-nein`, rendu sous le MEME
@@ -3554,4 +3562,441 @@ GESTE["chefin-note-korrektur"] = async (page, o, g) => {
     tuer: tuerLu,
     rueckstand: [kernRueckstand, tuerRueckstand].filter(Boolean).join(" · "),
   } };
+};
+
+// ============================================================
+//  24.09.2026 — LA FREIGABE-PROBE, COTE GESCHAEFTSFUEHRUNG (decision n°5 :
+//  « fais tout pour avoir 100 % », variante SANS PAIE).
+//
+//  CE QUE LES QUATRE CONSOMMATEURS ATTENDENT. einsatzleiter-freigabe-decider,
+//  einsatzleiter-freigabe-zuruecknehmen (einsatzleiter-4), chefin-einsatz-
+//  freigabe-zurueck (ce lot) et einsatzleiter-unbest-fall-erledigt
+//  (einsatzleiter-3) veulent une Einsatz-Freigabe « offen » nee d un Urlaub
+//  GENEHMIGT de m01 sur une Schicht du moyeu, et le Planungs-Fall que le
+//  meme conge fait naitre sur une Zuweisung deja confirmee.
+//
+//  POURQUOI LE SAMEDI, LU DANS LE CODE (et pas suppose) :
+//   · le formulaire du Mitarbeiter accepte un samedi : AntragModal.ok
+//     (App.jsx:15406-15453) ne juge que la presence et la FORME de la date
+//     (`abwesenheitDatumFehler`, abwesenheit/logic.js:539-548, `istTagesDatum`)
+//     et le chevauchement de meme type ; `submit` (App.jsx:13504-13611) et la
+//     porte `abwesenheitTor.erfassen` (abwesenheit/repository.js:92-117) ne
+//     jugent rien d autre. Aucun jour de la semaine n est refuse ;
+//   · accorder ne decompte rien : `urlaubVerbuchen` sort sur
+//     `!(urlaubstage(von, bis) > 0)` (verwaltung/repository.js:1811) et
+//     `urlaubstage` ne compte que les jours ouvres (verwaltung/logic.js:
+//     974-985) ; le Nachweis non plus (`jeTag` saute samedi et dimanche,
+//     lohn/nachweis.js:1133-1141) ;
+//   · la Freigabe s ouvre quand meme : la promesse de `urlaubVerbuchen` se
+//     RESOUT ({ tage: 0 }), et son `.then` appelle `freigabeAnfordern`
+//     (App.jsx:8182-8188), qui lit `einsaetzeImZeitraum` (woche.js:535-575 :
+//     un filtre de DATE sur les sept jours de `weekEinsaetze`, woche.js:384)
+//     puis `einsatzFreigabeAnfordern` (verwaltung/repository.js:1864-1907),
+//     sans aucune garde de jour ;
+//   · le Planungs-Fall nait a la lecture du Wochenplan par un profil qui
+//     l ecrit (App.jsx:4380-4393 → `abwesenheitAbgleichen`,
+//     bestaetigung/repository.js:653-706) quand la Zuweisung du samedi est
+//     VERTE et que m01 est absent ce jour-la (`buildAbsences`, woche.js:712 :
+//     tous les jours de la periode, samedi compris) ;
+//   · le retour existe : `urlaubStornieren` rend « hinfällig » une Freigabe
+//     encore « offen » d un conge qui n a rien decompte — c est le cas ecrit
+//     en toutes lettres (« un congé posé sur un week-end », verwaltung/
+//     repository.js:2317-2358) —, avec une cloche a m01.
+//
+//  LES DEUX GESTES DE CE LOT :
+//   « urlaub-samstag-genehmigen » (nach-vorspiel, APRES be-hub et le depot de
+//     m01, AVANT le profil einsatzleiter) : la chefin accorde LA demande de
+//     m01 marquee « BE-EL2 Freigabe-Probe » pour le 10.10, relit la Freigabe
+//     « offen », fait naitre le Planungs-Fall par une lecture du plan, puis
+//     un rechargement et la relecture des deux faits.
+//   « urlaub-samstag-storno » (fin de tour, RETRAIT, seulement quand les
+//     quatre consommateurs sont PASS) : remet d abord « offen » une decision
+//     de Freigabe qui porte NOTRE marque (EL4 ou GF2 — jamais une autre),
+//     storne la demande (« → stornieren », motif obligatoire), relit la
+//     demande « storniert » et la Freigabe « ⊘ hinfällig ».
+//  Jamais un conge de la campagne : chaque lecture exige m01, la marque et le
+//  10.10 dans la MEME ligne.
+// ============================================================
+const FP_MARKE = "BE-EL2 Freigabe-Probe";
+const FP_TAG = "2026-10-10";
+/** Le meme jour tel que `dateLabel` l ecrit dans la file des Freigaben
+ *  (toLocaleDateString, jour, mois, annee a deux chiffres) : « 10.10.26 » en
+ *  allemand, « 10/10/26 » ailleurs. Des chiffres, jamais un mot. */
+const FP_TAG_ANZEIGE = "(^|[^0-9])10[./-]10[./-](20)?26([^0-9]|$)";
+const FP_M01 = BE_HUB.m01;
+/** L ordre des six groupes de l ecran Anträge (App.jsx:8468) : des CLEFS de
+ *  la machine, jamais les mots traduits des titres. Le groupe d une ligne est
+ *  la section de rang i qui suit la section « ☎ » de la saisie bureau. */
+const FP_REIHE = ["eingereicht", "in_pruefung", "rueckfrage", "genehmigt", "abgelehnt", "storniert"];
+const FP_OFFEN = ["eingereicht", "in_pruefung", "rueckfrage"];
+/** Les seules decisions de Freigabe que ce lot a le droit de reprendre : les
+ *  siennes et celles de l ancre einsatzleiter-freigabe-decider. */
+const FP_EIGENE_MARKEN = ["VT2609-BE-EL4", MARKE];
+const FP_SEK = 240;
+
+const fpN = (s) => String(s || "").replace(/\s+/g, " ").trim();
+
+/** Les lignes d Anträge de la Freigabe-Probe : m01 dans le titre, la marque
+ *  dans le detail, le 10.10 (ISO) dans la ligne de dates — les trois dans la
+ *  MEME ligne. Le statut est le RANG de la section, pas un mot. */
+const fpAntraegeLesen = (page) => page.evaluate(({ marke, tag, name, reihe }) => {
+  const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+  const secs = [...document.querySelectorAll("section.sec")];
+  const tel = secs.findIndex((s) => n((s.querySelector(".sec-n") || {}).innerText) === "☎");
+  if (tel < 0) return { da: false, zeilen: [], sektionen: secs.map((s) => n((s.querySelector(".sec-n") || {}).innerText)).slice(0, 12) };
+  const gruppen = secs.slice(tel + 1, tel + 1 + reihe.length);
+  const zeilen = [];
+  gruppen.forEach((s, gi) => {
+    for (const r of s.querySelectorAll(".antrag-row")) {
+      const titel = n((r.querySelector(".antrag-t") || {}).innerText);
+      const detail = n((r.querySelector(".antrag-d") || {}).innerText);
+      const meta = n((r.querySelector(".antrag-m") || {}).innerText);
+      if (!titel.includes(name) || !detail.includes(marke) || !meta.includes(tag)) continue;
+      const btns = r.querySelector(".antrag-btns");
+      const ok = btns ? btns.querySelector("button.ok") : null;
+      zeilen.push({
+        status: reihe[gi] || null, titel, detail: detail.slice(0, 200), meta,
+        ok: !!ok, okAus: !!(ok && ok.disabled), no: !!(btns && btns.querySelector("button.no")),
+        pille: String(((btns && btns.querySelector(".stpill")) || {}).className || ""),
+        links: btns ? btns.querySelectorAll("span.no-print button.linkbtn").length : 0,
+      });
+    }
+  });
+  return { da: true, gruppen: gruppen.length, zeilen };
+}, { marke: FP_MARKE, tag: FP_TAG, name: FP_M01, reihe: FP_REIHE });
+
+/** Clique, dans LA ligne de la Freigabe-Probe au statut donne, la porte
+ *  `art` : « ok » (Genehmigen), « storno » (le 2e des trois liens d une ligne
+ *  accordee : → ablehnen, → stornieren, → offen — App.jsx:8581-8602 ; la
+ *  boite qui suit le confirme par sa STRUCTURE), « offen » (le dernier lien).
+ *  Le clic se mesure : dans la fenetre, et non recouvert. */
+const fpKnopf = (page, status, art) => page.evaluate(({ marke, tag, name, reihe, status, art }) => {
+  const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+  const secs = [...document.querySelectorAll("section.sec")];
+  const tel = secs.findIndex((s) => n((s.querySelector(".sec-n") || {}).innerText) === "☎");
+  const gi = reihe.indexOf(status);
+  const s = tel >= 0 && gi >= 0 ? secs[tel + 1 + gi] : null;
+  if (!s) return { ok: false, grund: `la section du groupe « ${status} » est introuvable` };
+  const r = [...s.querySelectorAll(".antrag-row")].find((x) => n((x.querySelector(".antrag-t") || {}).innerText).includes(name)
+    && n((x.querySelector(".antrag-d") || {}).innerText).includes(marke) && n((x.querySelector(".antrag-m") || {}).innerText).includes(tag));
+  if (!r) return { ok: false, grund: `aucune ligne de la Freigabe-Probe dans le groupe « ${status} »` };
+  const btns = r.querySelector(".antrag-btns");
+  const links = btns ? [...btns.querySelectorAll("span.no-print button.linkbtn")] : [];
+  let b = null;
+  if (art === "ok") b = btns ? btns.querySelector("button.ok") : null;
+  else if (art === "storno") b = links.length === 3 ? links[1] : null;
+  else if (art === "offen") b = links[links.length - 1] || null;
+  if (!b) return { ok: false, grund: `la ligne n offre pas la porte « ${art} » (${links.length} lien(s))` };
+  if (b.disabled) return { ok: false, grund: `la porte « ${art} » est fermee${b.title ? ` (« ${b.title} »)` : ""}` };
+  b.scrollIntoView({ block: "center", behavior: "instant" });
+  const q = b.getBoundingClientRect();
+  const cx = Math.round(q.left + q.width / 2), cy = Math.round(q.top + q.height / 2);
+  if (!(q.width > 0 && q.height > 0) || cx < 0 || cy < 0 || cx > window.innerWidth || cy > window.innerHeight) {
+    return { ok: false, grund: `la porte « ${art} » tombe hors de la fenetre (${cx},${cy})` };
+  }
+  const dessus = document.elementFromPoint(cx, cy);
+  if (!dessus || !(dessus === b || b.contains(dessus))) return { ok: false, grund: `la porte « ${art} » est recouverte en ${cx},${cy}` };
+  b.click();
+  return { ok: true, text: n(b.innerText) };
+}, { marke: FP_MARKE, tag: FP_TAG, name: FP_M01, reihe: FP_REIHE, status, art });
+
+/** La file « ⚖ EINSATZ FREIGEBEN » (AbwesenheitenView.jsx:181-289), pour m01
+ *  au 10.10 seulement : les cas « offen » (`.kf-item.orange`, qui portent la
+ *  puce du Kasten « BE-EL2 … ») et les lignes tranchees (`.abw-fg-entschieden`,
+ *  signe ✓ ✕ ⊘ en tete — FREIGABE_ZEICHEN, abwesenheit/logic.js:386-394). */
+const fpFreigabeLesen = (page) => page.evaluate(({ name, tagRe, marken }) => {
+  const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+  const re = new RegExp(tagRe);
+  const sec = [...document.querySelectorAll("section.sec")].find((x) => n((x.querySelector(".sec-n") || {}).innerText) === "⚖");
+  if (!sec) return { da: false, skelett: !!document.querySelector(".skel-lade, .skel"), offen: [], entschieden: [] };
+  const offen = [...sec.querySelectorAll(".kf-item.orange")].map((k) => n(k.innerText))
+    .filter((t) => t.includes(name) && re.test(t) && /BE-EL2/.test(t)).map((t) => ({ texte: t.slice(0, 320) }));
+  const entschieden = [...sec.querySelectorAll(".abw-fg-entschieden")]
+    .map((z) => ({ t: n(z.innerText), rueckweg: !!z.querySelector("button") }))
+    .filter((z) => z.t.includes(name) && re.test(z.t))
+    .map((z) => ({ texte: z.t.slice(0, 260), zeichen: [...z.t][0] || "", rueckweg: z.rueckweg, unser: marken.some((m) => z.t.includes(m)) }));
+  return { da: true, offen, entschieden };
+}, { name: FP_M01, tagRe: FP_TAG_ANZEIGE, marken: FP_EIGENE_MARKEN });
+
+/** Les Planungs-Fälle ouverts (UnbestaetigtBoard.jsx:536-551) de m01 au
+ *  10.10 sur un Kasten « BE-EL2 » : la description est ecrite par la maison
+ *  (`abwesenheitFallText`, bestaetigung/absenz.js:40-43), la date en ISO. */
+const fpFallLesen = (page) => page.evaluate(({ name, tag }) => {
+  const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+  const faelle = [...document.querySelectorAll(".ub-fall")].map((f) => ({
+    kopf: n((f.querySelector(".ub-fall-t b") || {}).innerText), text: n((f.querySelector(".ub-fall-b") || {}).innerText).slice(0, 260) }));
+  return { da: !!document.querySelector(".ub"), anzahl: faelle.length,
+    unser: faelle.filter((f) => f.kopf === name && f.text.includes(tag) && /BE-EL2/.test(f.text)) };
+}, { name: FP_M01, tag: FP_TAG });
+
+/** Le samedi du moyeu sur le Wochenplan : la carte « BE-EL2 Probekasten … »
+ *  de la colonne du samedi, m01 dessus, et SA couleur (classe bst-nm-*). */
+async function fpSamstag(page, o, g) {
+  const d = BE_HUB.samstag(g);
+  if (d == null) return { ok: false, grund: `le jour du geste (${(g && g.tag) || "?"}) ne laisse pas de samedi au moyeu` };
+  const w = await arbeitsWoche(page, o, g);
+  if (!w.ok) return { ok: false, grund: `semaine du geste : ${w.grund}` };
+  const titel = BE_HUB.titel(g);
+  const r = await bis(async () => (await eigeneKarten(page, titel)).find((k) => k.d === d) || null, (k) => !!k, 60, 800);
+  if (!r.ok) return { ok: false, grund: `aucune carte « ${titel} » dans la colonne du samedi (n° ${d}) en ${r.wartete_s} s` };
+  const karte = r.lu;
+  if (!(karte.namen || []).some((x) => fpN(x) === fpN(FP_M01))) return { ok: false, grund: `la carte « ${titel} » du samedi ne porte pas ${FP_M01} (${(karte.namen || []).join(", ") || "personne"})` };
+  const f = await farbeAufKarte(page, d, titel, FP_M01);
+  return { ok: true, d, titel, namen: karte.namen, farbe: (f && f.farbe) || "" };
+}
+
+/** Attend un fait (lecture rendue par `lesen`) en ecoutant la porte : un
+ *  toast « err » tranche tout de suite et se cite. Les « warn » se gardent
+ *  sans trancher — l accord d un conge sur une Schicht planifiee en pose un,
+ *  « ⚠ 1 geplante Schicht(en) … », qui est justement l effet attendu. */
+async function fpAbwarten(page, marke, lesen, erfuellt, sekunden = FP_SEK) {
+  const t0 = Date.now();
+  let lu = null;
+  let toasts = [];
+  for (;;) {
+    try { lu = await lesen(); } catch { lu = null; }
+    toasts = (await toastsSeit(page, marke)) || toasts;
+    if (lu && erfuellt(lu)) return { ok: true, lu, toasts, wartete_s: Math.round((Date.now() - t0) / 1000) };
+    const err = toasts.find((t) => t.typ === "err");
+    if (err) return { ok: false, lu, toasts, refus: err.text, wartete_s: Math.round((Date.now() - t0) / 1000) };
+    if (Date.now() - t0 > sekunden * 1000) return { ok: false, lu, toasts, refus: null, wartete_s: Math.round((Date.now() - t0) / 1000) };
+    await warten(1000);
+  }
+}
+
+/** Un rechargement, UN SEUL, apres que la page a fini d ecrire : puis la
+ *  barre laterale doit revenir. */
+async function fpNeuLaden(page) {
+  const schreib = await schreibungenAbwarten(page, FP_SEK);
+  if (!schreib.ok) return { ok: false, schreib, grund: `${schreib.inFlight} ecriture(s) encore en vol apres ${FP_SEK} s : on ne recharge pas par-dessus` };
+  try { await page.reload({ waitUntil: "networkidle2" }); } catch (e) { return { ok: false, schreib, grund: `rechargement : ${String((e && e.message) || e).slice(0, 120)}` }; }
+  const nav = await bis(() => page.evaluate(() => !!document.querySelector(".side-nav")).catch(() => false), (x) => x === true, 60, 500);
+  return nav.ok ? { ok: true, schreib } : { ok: false, schreib, grund: "aucune barre laterale 60 s apres le rechargement" };
+}
+
+const fpAntr = (page, o) => naviZu(page, o, "KOMMUNIKATION", "Anträge", { vue: "antr" });
+const fpAbw = (page, o) => naviZu(page, o, "KOMMUNIKATION", "Abwesenheiten", { vue: "abwesenheiten" });
+const fpUnbest = (page, o) => naviZu(page, o, "KOMMUNIKATION", "Bestätigungen", { vue: "unbest" });
+
+/** La demande de m01 accordee (genehmigt), relue apres un geste d accord. */
+async function fpGenehmigen(page, o, offen) {
+  // LA PORTE DE RETOUR SE MESURE AVANT DE POSER. « ✓ Genehmigen » et
+  // « Ablehnen » ne sont rendus que sous `darfEntscheiden(a.typ)`
+  // (App.jsx:8554-8561) ; « → stornieren » d une demande accordee l est sous
+  // la MEME condition (App.jsx:8567, 8586-8601). Voir les deux premiers, sur
+  // CETTE ligne, prouve que le troisieme sera offert a ce compte.
+  if (!offen.ok || !offen.no || offen.okAus) {
+    return { ok: false, statut: "BLOCKED", grund: `la demande de la Freigabe-Probe (« ${offen.status} ») ne porte pas ses deux portes de decision (Genehmigen ${offen.ok ? (offen.okAus ? "fermee" : "ouverte") : "absente"}, Ablehnen ${offen.no ? "presente" : "absente"}) : sans elles, rien ne prouve que « → stornieren » sera offert — on n accorde rien` };
+  }
+  const wache = await toastWache(page);
+  const k = await fpKnopf(page, offen.status, "ok");
+  if (!k.ok) return { ok: false, statut: "FAIL", grund: `« Genehmigen » ne se clique pas : ${k.grund}` };
+  const nach = await fpAbwarten(page, wache, () => fpAntraegeLesen(page), (x) => x.da && x.zeilen.some((z) => z.status === "genehmigt"));
+  if (!nach.ok) {
+    return { ok: false, statut: nach.refus ? "BLOCKED" : "FAIL", toasts: nach.toasts,
+      grund: nach.refus ? `la porte refuse l accord : « ${nach.refus} »` : `la demande ne se relit pas dans le groupe « genehmigt » ${nach.wartete_s} s apres « Genehmigen »` };
+  }
+  return { ok: true, toasts: nach.toasts, wartete_s: nach.wartete_s };
+}
+
+export const SAAT = {
+  // ----------------------------------------------------------
+  //  L ACCORD — la chefin accorde l Urlaub du samedi de m01, et relit ce qui
+  //  en nait : la Freigabe « offen » (et, si la Zuweisung du samedi etait
+  //  verte, le Planungs-Fall). Idempotent : une demande deja accordee se
+  //  relit ; une demande accordee SANS Freigabe (le samedi manquait a
+  //  l accord) est remise « → offen » puis reaccordee, une seule fois.
+  // ----------------------------------------------------------
+  "urlaub-samstag-genehmigen": async (page, o, g) => {
+    const lu = { marke: FP_MARKE, tag: FP_TAG, m01: FP_M01 };
+    const sa = await fpSamstag(page, o, g);
+    lu.samstag_vorher = sa;
+    if (!sa.ok) return { statut: "BLOCKED", lu, grund: `${sa.grund} — precondition : le semoir SAAT einsatzleiter:be-hub (samedi du Probekasten, m01 seul), joue avant celui-ci` };
+
+    const nav = await fpAntr(page, o);
+    if (!nav.ok) return { statut: "BLOCKED", lu, grund: `ecran Anträge inatteignable : ${nav.grund}` };
+    const erst = await bis(() => fpAntraegeLesen(page), (x) => x.da && x.zeilen.length > 0, 60, 800);
+    lu.vorher = erst.lu;
+    if (!erst.lu || !erst.lu.da) return { statut: "BLOCKED", lu, grund: "l ecran Anträge ne rend pas la section « ☎ » ni ses groupes : ce n est pas la vue de decision" };
+    let zeilen = erst.lu.zeilen;
+    const offen = zeilen.find((z) => FP_OFFEN.includes(z.status)) || null;
+    const schon = zeilen.find((z) => z.status === "genehmigt") || null;
+    if (!offen && !schon) {
+      return { statut: "BLOCKED", lu, grund: `aucune demande de ${FP_M01} marquee « ${FP_MARKE} » pour le ${FP_TAG}, ni ouverte ni accordee (${zeilen.length} ligne(s) de la marque : ${zeilen.map((z) => z.status).join(", ") || "aucune"}) — precondition : le semoir SAAT mitarbeiter:urlaub-samstag, joue sous m01 avant celui-ci` };
+    }
+    if (!schon) {
+      const r = await fpGenehmigen(page, o, offen);
+      lu.accord = r;
+      if (!r.ok) return { statut: r.statut, lu, grund: r.grund };
+    } else {
+      lu.accord = "deja accordee par un tour precedent : relue, rien n est repose";
+    }
+
+    // La Freigabe « offen » (ou deja tranchee par un consommateur, au rejeu).
+    const freigabe = async () => {
+      const n = await fpAbw(page, o);
+      if (!n.ok) return { ok: false, grund: `ecran Abwesenheiten inatteignable : ${n.grund}` };
+      const f = await bis(() => fpFreigabeLesen(page), (x) => x.da && (x.offen.length > 0 || x.entschieden.some((z) => z.zeichen !== "⊘")), FP_SEK, 1500);
+      return f.ok ? { ok: true, lu: f.lu, wartete_s: f.wartete_s } : { ok: false, lu: f.lu, grund: `aucune Freigabe « offen » ni tranchee de ${FP_M01} au 10.10 dans « ⚖ » ${f.wartete_s} s apres l accord` };
+    };
+    let fg = await freigabe();
+    if (!fg.ok && schon) {
+      // Accordee SANS Freigabe : le samedi du moyeu manquait a l accord d un
+      // tour precedent. Le retour de NOTRE accord est « → offen » (App.jsx:
+      // 8602 ; sur un Urlaub accorde, `setStatus` appelle `urlaubStornieren`,
+      // qui ne rend rien puisque rien n etait decompte), puis on reaccorde.
+      lu.reprise = { grund: fg.grund };
+      const n1 = await fpAntr(page, o);
+      if (!n1.ok) return { statut: "BLOCKED", lu, grund: `ecran Anträge inatteignable : ${n1.grund}` };
+      const wache = await toastWache(page);
+      const k = await fpKnopf(page, "genehmigt", "offen");
+      if (!k.ok) return { statut: "FAIL", lu, grund: `la demande accordee n a pas de Freigabe et « → offen » ne se clique pas : ${k.grund}` };
+      const zur = await fpAbwarten(page, wache, () => fpAntraegeLesen(page), (x) => x.da && x.zeilen.some((z) => z.status === "eingereicht") && !x.zeilen.some((z) => z.status === "genehmigt"));
+      if (!zur.ok) return { statut: zur.refus ? "BLOCKED" : "FAIL", lu, grund: zur.refus ? `« → offen » refuse : « ${zur.refus} »` : `la demande ne revient pas « eingereicht » en ${zur.wartete_s} s` };
+      const wieder = zur.lu.zeilen.find((z) => z.status === "eingereicht");
+      const r2 = await fpGenehmigen(page, o, wieder);
+      lu.reprise.accord = r2;
+      if (!r2.ok) return { statut: r2.statut, lu, grund: `reaccord : ${r2.grund}` };
+      fg = await freigabe();
+    }
+    lu.freigabe = fg.lu;
+    if (!fg.ok) return { statut: "FAIL", lu, grund: `${fg.grund} : l accord est relu, mais \`freigabeAnfordern\` (App.jsx:8168-8181) n a rien ouvert — la Schicht du samedi etait-elle au plan ?` };
+
+    // Le Planungs-Fall : il ne nait que sur une Zuweisung VERTE. Il se fait
+    // naitre ICI, par la lecture du plan (le rapprochement tourne a la
+    // lecture, App.jsx:4380-4393), puis se relit sur le board.
+    if (sa.farbe === "gruen") {
+      const w = await arbeitsWoche(page, o, g);
+      const orange = w.ok ? await bis(() => farbeAufKarte(page, sa.d, sa.titel, FP_M01), (f) => !!f && f.farbe && f.farbe !== "gruen", FP_SEK, 2000) : { ok: false, wartete_s: 0 };
+      lu.samstag_nachher = orange.lu || null;
+      const nu = await fpUnbest(page, o);
+      const fall = nu.ok ? await bis(() => fpFallLesen(page), (x) => x.unser.length > 0, FP_SEK, 1500) : { ok: false, lu: null, wartete_s: 0 };
+      lu.planungsfall = fall.lu;
+      if (!fall.ok) {
+        return { statut: "FAIL", lu,
+          grund: `la Zuweisung du samedi etait VERTE avant l accord, et aucun Planungs-Fall de ${FP_M01} au ${FP_TAG} sur « BE-EL2 » ne se relit sur le board ${fall.wartete_s} s apres la lecture du plan (couleur relue : « ${(orange.lu && orange.lu.farbe) || "?"} ») : \`abwesenheitAbgleichen\` (bestaetigung/repository.js:653) n a pas ecrit` };
+      }
+    } else {
+      lu.planungsfall = `non attendu : la Zuweisung du samedi n etait pas verte avant ce geste (« ${sa.farbe || "illisible"} ») — rouge, le moyeu la confirmera au prochain passage ; orange, le rapprochement a deja eu lieu (un tour precedent)`;
+    }
+
+    // UN rechargement, puis les deux faits relus.
+    const neu = await fpNeuLaden(page);
+    lu.neuladen = neu;
+    if (!neu.ok) return { statut: "BLOCKED", lu, grund: neu.grund };
+    const n2 = await fpAntr(page, o);
+    const a2 = n2.ok ? await bis(() => fpAntraegeLesen(page), (x) => x.da && x.zeilen.some((z) => z.status === "genehmigt"), FP_SEK, 1500) : { ok: false, lu: null };
+    lu.nachher = a2.lu;
+    if (!a2.ok) return { statut: "FAIL", lu, grund: `apres le rechargement, la demande de la Freigabe-Probe ne se relit plus « genehmigt »` };
+    const f2 = await freigabe();
+    lu.freigabe_nach_neuladen = f2.lu;
+    if (!f2.ok) return { statut: "FAIL", lu, grund: `apres le rechargement : ${f2.grund}` };
+    return { statut: "PASS", lu };
+  },
+
+  // ----------------------------------------------------------
+  //  LE RETRAIT — joue par be-treiben en FIN de tour, une fois par pose, et
+  //  seulement quand les quatre consommateurs sont PASS (BE-SEMOIRE.json,
+  //  « abbauVon »). La Freigabe doit etre « offen » pour que le storno la
+  //  rende « hinfällig » (`urlaubStornieren`, verwaltung/repository.js:2317 :
+  //  une Freigabe tranchee d un conge sans jour decompte n est pas touchee) :
+  //  une decision qui porte NOTRE marque est donc d abord reprise ; une
+  //  decision sans elle n est pas a nous, et le retrait s arrete (BLOCKED).
+  // ----------------------------------------------------------
+  "urlaub-samstag-storno": async (page, o) => {
+    const lu = { marke: FP_MARKE, tag: FP_TAG, m01: FP_M01 };
+    const n0 = await fpAbw(page, o);
+    if (!n0.ok) return { statut: "BLOCKED", lu, grund: `ecran Abwesenheiten inatteignable : ${n0.grund}` };
+    const f0 = await bis(() => fpFreigabeLesen(page), (x) => x.da, 60, 1000);
+    lu.freigabe_vorher = f0.lu;
+    const nav = await fpAntr(page, o);
+    if (!nav.ok) return { statut: "BLOCKED", lu, grund: `ecran Anträge inatteignable : ${nav.grund}` };
+    const a0 = await bis(() => fpAntraegeLesen(page), (x) => x.da && x.zeilen.length > 0, 60, 800);
+    lu.antraege_vorher = a0.lu;
+    const genehmigt = a0.lu && a0.lu.zeilen.find((z) => z.status === "genehmigt");
+    if (!genehmigt) {
+      const storniert = a0.lu && a0.lu.zeilen.some((z) => z.status === "storniert");
+      const offen = f0.lu && f0.lu.offen.length;
+      if (storniert && !offen) return { statut: "PASS", lu: { ...lu, hinweis: "deja stornee par un retrait precedent : la demande se relit « storniert » et aucune Freigabe de la Freigabe-Probe n est « offen »" } };
+      return { statut: "BLOCKED", lu, grund: `aucune demande accordee de la Freigabe-Probe a storner (${((a0.lu && a0.lu.zeilen) || []).map((z) => z.status).join(", ") || "aucune ligne"})` };
+    }
+
+    // ① La Freigabe doit etre « offen ». Une decision a NOUS se reprend.
+    let fg = f0.lu || { offen: [], entschieden: [] };
+    if (!fg.offen.length) {
+      const nochNicht = (fg.entschieden || []).filter((z) => z.zeichen !== "⊘" && z.rueckweg);
+      const unsere = nochNicht.filter((z) => z.unser);
+      if (nochNicht.length && !unsere.length) {
+        return { statut: "BLOCKED", lu, grund: `la Freigabe de ${FP_M01} au 10.10 est tranchee sans aucune de nos marques (${FP_EIGENE_MARKEN.join(", ")}) : ce n est pas une decision du bloc, on ne la reprend pas, et storner laisserait une Freigabe tranchee sur un conge annule` };
+      }
+      if (unsere.length) {
+        const n1 = await fpAbw(page, o);
+        if (!n1.ok) return { statut: "BLOCKED", lu, grund: `ecran Abwesenheiten inatteignable : ${n1.grund}` };
+        const wache = await toastWache(page);
+        const ziel = unsere[0].texte.slice(0, 40);
+        const klick1 = await page.evaluate((ziel) => {
+          const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+          const z = [...document.querySelectorAll(".abw-fg-entschieden")].find((x) => n(x.innerText).startsWith(ziel));
+          const b = z && z.querySelector("button");
+          if (!b || b.disabled) return { ok: false, grund: "la ligne tranchee n offre pas « ↩ Entscheidung zurücknehmen »" };
+          b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
+          return { ok: true };
+        }, ziel);
+        if (!klick1.ok) return { statut: "BLOCKED", lu, grund: klick1.grund };
+        const box = await frageBeantworten(page, `${MARKE} · ${FP_MARKE} · Rücknahme vor dem Storno — die Probe endet`, { anker: "urlaub-samstag-storno · Entscheidung zurücknehmen" });
+        if (!box.ok) return { statut: "FAIL", lu: { ...lu, boite: box.boite }, grund: `« Entscheidung zurücknehmen » : ${box.grund}` };
+        const auf = await fpAbwarten(page, wache, () => fpFreigabeLesen(page), (x) => x.da && x.offen.length > 0);
+        lu.reprise = { ligne: unsere[0].texte, wartete_s: auf.wartete_s, toasts: auf.toasts };
+        if (!auf.ok) return { statut: auf.refus ? "BLOCKED" : "FAIL", lu, grund: auf.refus ? `la reprise est refusee : « ${auf.refus} »` : `la Freigabe ne revient pas « offen » ${auf.wartete_s} s apres la reprise` };
+        fg = auf.lu;
+      }
+    }
+    const hinfaelligVorher = (fg.entschieden || []).filter((z) => z.zeichen === "⊘").length;
+    if (!fg.offen.length) {
+      return { statut: "BLOCKED", lu, grund: `aucune Freigabe « offen » de ${FP_M01} au 10.10 a rendre « hinfällig » : storner maintenant laisserait la file sans trace du retour` };
+    }
+
+    // ② « → stornieren » sur la demande accordee, boite a motif obligatoire.
+    const n2 = await fpAntr(page, o);
+    if (!n2.ok) return { statut: "BLOCKED", lu, grund: `ecran Anträge inatteignable : ${n2.grund}` };
+    const wache = await toastWache(page);
+    const k = await fpKnopf(page, "genehmigt", "storno");
+    if (!k.ok) return { statut: "BLOCKED", lu, grund: `« → stornieren » : ${k.grund}` };
+    // La boite du storno a UN champ de motif sur une ligne (`eingabe` sans
+    // `mehrzeilig`, App.jsx:8599) ; celle du refus un textarea (App.jsx:8331).
+    // C est la STRUCTURE qui dit qu on a clique le bon lien, jamais un mot.
+    const boite = await bis(() => frageLesen(page), (b) => !!b, 10, 300);
+    const felder = (boite.lu && boite.lu.felder) || [];
+    const istStorno = felder.some((f) => f.art === "grund" && f.tag === "input") && !felder.some((f) => f.tag === "textarea");
+    if (!boite.ok || !istStorno) {
+      await page.evaluate(() => { const b = document.querySelector(".modal.frage-box .m-actions button.btn-ghost"); if (b) b.click(); });
+      return { statut: "BLOCKED", lu: { ...lu, boite: boite.lu }, grund: "la boite ouverte n a pas la forme de celle du storno (un seul champ de motif sur une ligne) : elle est refermee sans rien confirmer" };
+    }
+    const b = await frageBeantworten(page, `${MARKE} · ${FP_MARKE} · Storno nach den Verbrauchern — die Probe endet, kein Urlaubstag betroffen`, { anker: "urlaub-samstag-storno" });
+    if (!b.ok) return { statut: "FAIL", lu: { ...lu, boite: b.boite }, grund: `« Genehmigten Antrag stornieren? » : ${b.grund}` };
+    const st = await fpAbwarten(page, wache, () => fpAntraegeLesen(page), (x) => x.da && x.zeilen.some((z) => z.status === "storniert" && z.links === 1) && !x.zeilen.some((z) => z.status === "genehmigt"));
+    lu.storno = { toasts: st.toasts, wartete_s: st.wartete_s };
+    if (!st.ok) return { statut: st.refus ? "BLOCKED" : "FAIL", lu, grund: st.refus ? `le storno est refuse : « ${st.refus} »` : `la demande ne se relit pas « storniert » ${st.wartete_s} s apres la boite` };
+
+    // ③ La Freigabe « ⊘ hinfällig », et plus « offen ».
+    const n3 = await fpAbw(page, o);
+    if (!n3.ok) return { statut: "BLOCKED", lu, grund: `ecran Abwesenheiten inatteignable : ${n3.grund}` };
+    const hin = await bis(() => fpFreigabeLesen(page), (x) => x.da && !x.offen.length && x.entschieden.filter((z) => z.zeichen === "⊘").length > hinfaelligVorher, FP_SEK, 1500);
+    lu.freigabe_nachher = hin.lu;
+    if (!hin.ok) return { statut: "FAIL", lu, grund: `le storno est relu, mais la Freigabe de ${FP_M01} au 10.10 ne passe pas « ⊘ hinfällig » en ${hin.wartete_s} s (verwaltung/repository.js:2317-2358)` };
+
+    // ④ UN rechargement, et les deux faits relus.
+    const neu = await fpNeuLaden(page);
+    lu.neuladen = neu;
+    if (!neu.ok) return { statut: "BLOCKED", lu, grund: neu.grund };
+    const n4 = await fpAntr(page, o);
+    const a4 = n4.ok ? await bis(() => fpAntraegeLesen(page), (x) => x.da && x.zeilen.some((z) => z.status === "storniert") && !x.zeilen.some((z) => z.status === "genehmigt"), FP_SEK, 1500) : { ok: false, lu: null };
+    if (!a4.ok) return { statut: "FAIL", lu, grund: "apres le rechargement, la demande ne se relit plus « storniert »" };
+    const n5 = await fpAbw(page, o);
+    const f5 = n5.ok ? await bis(() => fpFreigabeLesen(page), (x) => x.da && !x.offen.length && x.entschieden.filter((z) => z.zeichen === "⊘").length > hinfaelligVorher, FP_SEK, 1500) : { ok: false, lu: null };
+    lu.freigabe_nach_neuladen = f5.lu;
+    if (!f5.ok) return { statut: "FAIL", lu, grund: "apres le rechargement, la Freigabe ne se relit plus « ⊘ hinfällig »" };
+    lu.rueckstand = "aucun etat de paie change : l Urlaub du samedi est « storniert » (0 jour, rien n avait ete decompte), sa Freigabe « hinfällig », une cloche « Urlaub storniert » chez m01. Restent les lignes de Verlauf et les cloches du couple accord/storno, et la Zuweisung du samedi en « pendeln » sur le Probekasten, que be-hub-abbau emporte";
+    return { statut: "PASS", lu };
+  },
 };

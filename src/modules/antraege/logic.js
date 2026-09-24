@@ -192,26 +192,40 @@ export function typInfo(typ) {
   }
 }
 
+// ------------------------------------------------------------
+//  24.09.2026 — ORDRE DE WILFRID (100 % Seitenabdeckung) : LA PASTILLE
+//  N'AVAIT PAS DE CLÉ, SEULEMENT UNE COULEUR.
+//
+//  MESURÉ : `kollege`, `beantragt` et `rueckfrage` rendent TOUS LES TROIS
+//  `farbe: "orange"` — la SEULE chose que l'écran pose sur la pastille
+//  (`className={"kf-chip " + st.farbe}`). Une recette qui lit la classe CSS
+//  ne peut donc pas distinguer « wartet auf die Zusage des Kollegen » de
+//  « Eingereicht » : trois étapes différentes, une seule couleur, aucune clé
+//  structurelle. `key` ajoute cette clé — celle du `case`, jamais le mot
+//  traduit (`label` change de langue, `key` non) — sans toucher à un seul
+//  pixel : rien ne lit encore `st.key`, seuls les écrans du 24.09 le posent
+//  en `data-status`.
+// ------------------------------------------------------------
 export function statusInfo(status) {
   switch (status) {
-    case "genehmigt": return { label: "genehmigt", farbe: "gruen" };
-    case "abgelehnt": return { label: "abgelehnt", farbe: "rot" };
+    case "genehmigt": return { key: "genehmigt", label: "genehmigt", farbe: "gruen" };
+    case "abgelehnt": return { key: "abgelehnt", label: "abgelehnt", farbe: "rot" };
     // §7 : les deux étapes qui disent que quelqu'un s'en occupe.
-    case "pruefung": return { label: "in Prüfung", farbe: "blau" };
-    case "rueckfrage": return { label: "Rückfrage — wartet auf den Mitarbeiter", farbe: "orange" };
+    case "pruefung": return { key: "pruefung", label: "in Prüfung", farbe: "blau" };
+    case "rueckfrage": return { key: "rueckfrage", label: "Rückfrage — wartet auf den Mitarbeiter", farbe: "orange" };
     // n°115 : la coupe au salaire du 15 clôt le circuit du Vorschuss.
-    case "abgezogen": return { label: "vom Lohn abgezogen", farbe: "blau" };
+    case "abgezogen": return { key: "abgezogen", label: "vom Lohn abgezogen", farbe: "blau" };
     // 11.08 : sans ce cas, `kollege` tombait dans le `default` et se disait
     // « beantragt ». Le demandeur ne pouvait pas savoir si sa demande
     // attendait son collègue ou la Disposition.
-    case "kollege":   return { label: "wartet auf die Zusage des Kollegen", farbe: "orange" };
+    case "kollege":   return { key: "kollege", label: "wartet auf die Zusage des Kollegen", farbe: "orange" };
     // n°68 : même faute, un état plus loin — et plus laide. `umgesetzt` est la
     // FIN du circuit : l'échange est écrit dans le plan. Il tombait dans le
     // `default` et se disait « beantragt », en orange. Les deux cartes qui
     // l'affichent — celle du Mitarbeiter et celle de la Disposition — juraient
     // donc qu'une chose FAITE restait à faire. Le mot est celui de la timeline,
     // pour qu'un seul état ne porte jamais deux noms selon l'écran.
-    case "umgesetzt": return { label: "Im Plan getauscht", farbe: "gruen" };
+    case "umgesetzt": return { key: "umgesetzt", label: "Im Plan getauscht", farbe: "gruen" };
     // 03.09.2026 : la fin qui n'a été décidée par personne. Elle porte son
     // motif (`entfallenGrund`) partout où elle s'affiche — sans lui, le
     // Mitarbeiter lirait « entfallen » sans savoir pourquoi.
@@ -219,9 +233,9 @@ export function statusInfo(status) {
     // qu'un seul état ne porte jamais deux noms selon l'écran — et parce que
     // « Entfallen » a DÉJÀ ses cinq traductions dans la maison : le Mitarbeiter
     // ne lit pas un statut allemand dans sa langue.
-    case "entfallen": return { label: "Entfallen", farbe: "grau" };
+    case "entfallen": return { key: "entfallen", label: "Entfallen", farbe: "grau" };
     case "beantragt":
-    default:          return { label: "beantragt", farbe: "orange" };
+    default:          return { key: "beantragt", label: "beantragt", farbe: "orange" };
   }
 }
 

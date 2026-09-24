@@ -167,16 +167,23 @@ export const KRAFTSTOFF_STATUS = [
   "ausgezahlt", "beleg_erhalten", "abgeschlossen",
 ];
 
-/** Chip de statut côté MA : couleur (classes .kf-chip.*) + libellé DE (clé tt). */
+/** Chip de statut côté MA : couleur (classes .kf-chip.*) + libellé DE (clé tt).
+ *
+ *  24.09.2026 — ORDRE DE WILFRID (100 % Seitenabdeckung) : `key` s'ajoute au
+ *  même titre que `antraege/logic.js#statusInfo` (même défaut, même jour) —
+ *  une recette qui ne lit que `farbe` ne peut pas distinguer deux statuts
+ *  qui partagent une couleur. `key` porte le CODE du statut, jamais le mot
+ *  traduit ; pour `default` elle échoue le code brut reçu (aucun repli fixe
+ *  n'existe ici, contrairement à `antraege`, où `beantragt` en est un). */
 export function statusInfo(status) {
   switch (status) {
-    case "eingereicht":    return { farbe: "orange", label: "eingereicht" };
-    case "angenommen":     return { farbe: "gruen",  label: "angenommen" };
-    case "ausgezahlt":     return { farbe: "gruen",  label: "ausgezahlt" };
-    case "beleg_erhalten": return { farbe: "blau",   label: "Beleg erhalten" };
-    case "abgeschlossen":  return { farbe: "grau",   label: "abgeschlossen" };
-    case "abgelehnt":      return { farbe: "rot",    label: "abgelehnt" };
-    default:               return { farbe: "grau",   label: String(status || "—") };
+    case "eingereicht":    return { key: "eingereicht", farbe: "orange", label: "eingereicht" };
+    case "angenommen":     return { key: "angenommen", farbe: "gruen",  label: "angenommen" };
+    case "ausgezahlt":     return { key: "ausgezahlt", farbe: "gruen",  label: "ausgezahlt" };
+    case "beleg_erhalten": return { key: "beleg_erhalten", farbe: "blau",   label: "Beleg erhalten" };
+    case "abgeschlossen":  return { key: "abgeschlossen", farbe: "grau",   label: "abgeschlossen" };
+    case "abgelehnt":      return { key: "abgelehnt", farbe: "rot",    label: "abgelehnt" };
+    default:               return { key: status != null ? String(status) : null, farbe: "grau",   label: String(status || "—") };
   }
 }
 

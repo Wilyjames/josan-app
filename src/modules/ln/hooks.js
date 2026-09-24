@@ -780,6 +780,41 @@ export function useLnManagement(data, week, wi, opts = {}) {
       verlaufQ.refetch();
       toast && toast(tt("Tankbeleg-Zuordnung aufgehoben"));
     };
+    // ============================================================
+    //  24.09.2026 — ORDRE DE WILFRID (100 % Seitenabdeckung) : LA PORTE
+    //  MORTE DU VORSCHLAG AUTOMATIQUE.
+    //
+    //  `tankbelegZuordnungFreigeben`/`tankbelegZuordnungVerwerfen` existent
+    //  depuis le 17.09 (managementRepository.js) — la garde `torWache("ln",
+    //  …)` les couvre déjà — mais AUCUN écran ne les appelait : la fiche
+    //  d'Abbildung (`lnb-tankbeleg`) les nomme comme l'étape ④ du même geste
+    //  que `tankbelegZuordnen`, et elles manquaient ici. Wortlaut 25.07 (34) :
+    //  « tout ce qui se fait automatiquement doit toujours être freigegeben
+    //  par l'homme » — une proposition écartée ne se garde pas, elle
+    //  repolluerait la file (managementRepository.js, commentaire de la
+    //  porte), d'où le motif obligatoire sur `verwerfen` seulement.
+    // ============================================================
+    const tankbelegZuordnungFreigeben = async (b) => {
+      await lnManagementRepository.tankbelegZuordnungFreigeben({ belegId: b.belegId, akteur: ref.current.akteur });
+      tbZuordnungQ.refetch();
+      verlaufQ.refetch();
+      toast && toast(`✓ ${tt("Zuordnung freigegeben")} → ${b.baustelle}`);
+    };
+    const tankbelegZuordnungVerwerfen = async (b) => {
+      const ja = await frage({
+        titel: tt("Vorgeschlagene Zuordnung verwerfen?"),
+        text: b && b.baustelle ? String(b.baustelle) : "",
+        details: tt("Der Tankbeleg wird wieder ohne Kasten geführt — der Beleg selbst bleibt erhalten."),
+        gefahr: true,
+        okLabel: tt("Vorschlag verwerfen"),
+        eingabe: { label: tt("Grund"), pflicht: true },
+      });
+      if (!ja || !ja.ok) return;
+      await lnManagementRepository.tankbelegZuordnungVerwerfen({ belegId: b.belegId, akteur: ref.current.akteur, grund: String(ja.text || "").trim() });
+      tbZuordnungQ.refetch();
+      verlaufQ.refetch();
+      toast && toast(tt("Vorschlag verworfen"));
+    };
     // --- Tankbeleg par LEISTUNGSZEITRAUM (Wortlaut §131) : le Tankbeleg couvre
     // TOUS les Baustellenkästen dont un jour tombe dans [vonD,bisD]. ---
     const tankbelegZeitraumZuordnen = async (b, vonD, bisD, note) => {
@@ -990,6 +1025,9 @@ export function useLnManagement(data, week, wi, opts = {}) {
       qualitaet,
       tankbelege,
       tankbelegZuordnen, tankbelegAufheben, tankbelegZeitraumZuordnen, tankbelegAnrZuordnen,
+      // 24.09.2026 — le geste humain que le Vorschlag automatique attend
+      // (Wortlaut 25.07, §34) : libérer, ou écarter avec un motif.
+      tankbelegZuordnungFreigeben, tankbelegZuordnungVerwerfen,
       verlauf: verlaufQ.data || [],
       laedt: verlaufQ.isLoading,
       akzeptieren, akzeptanzZurueck, entkoppeln, ablehnen, neuZuordnen, alsErhalten, reSetzen,

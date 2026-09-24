@@ -77,12 +77,19 @@ import {
 
 /** 24.09.2026 — LA DECISION N°3/4 DU PUPITRE, NOMMEE PARTOUT OU ELLE BLOQUE.
  *  Un cas « offen » d Einsatz-Freigabe ne nait que d un Urlaub GENEHMIGT sur
- *  une Schicht planifiee ; accorder ce conge decompte un jour du Urlaubskonto
- *  d un homme REEL (`urlaubVerbuchen`) et change sa paie d octobre jusqu a
- *  son retour. Tant que Wilfrid n a pas tranche, ce lot ne decide et ne
- *  reprend AUCUN cas qui ne soit pas celui du moyeu (m01, sa Schicht du
- *  Probekasten BE-EL2), et le motif le dit. */
-const ENTSCHEIDUNG_3 = "DECISION DU PUPITRE n°3 (ligne 3 et 4 du rapport de conception) : accorder un Urlaub sur une Schicht du moyeu BE-EL2 decompte un jour du compte de conges de m01 et change sa paie d octobre — a trancher par Wilfrid avant tout semis";
+ *  une Schicht planifiee. Ce lot ne decide et ne reprend AUCUN cas qui ne
+ *  soit pas celui du moyeu (m01, une Schicht du Probekasten BE-EL2), et le
+ *  motif le dit.
+ *  24.09.2026, DECISION N°5 (« fais tout pour avoir 100 % ») — LA VARIANTE
+ *  SANS PAIE. Le cas nait d un Urlaub de m01 le SAMEDI 10.10, pose sur le
+ *  samedi du Probekasten (m01 seul, moyeu `be-hub` de einsatzleiter-2) : un
+ *  samedi ne decompte aucun jour (`urlaubstage`, verwaltung/logic.js:974-985 ;
+ *  `urlaubVerbuchen` sort sans ecrire, verwaltung/repository.js:1811), le
+ *  Nachweis ne compte que les jours ouvres (lohn/nachweis.js:1133-1141), et
+ *  la Freigabe s ouvre quand meme a l accord (App.jsx:8168-8188). Deux
+ *  semoirs SAAT le posent avant le profil einsatzleiter, un retrait le leve
+ *  en fin de tour quand les quatre consommateurs sont PASS (BE-SEMOIRE.json). */
+const ENTSCHEIDUNG_3 = "PRECONDITION DE LA FREIGABE-PROBE (decision n°5, variante sans paie) : un Urlaub de m01 le SAMEDI 10.10 sur le Probekasten BE-EL2 (m01 seul ce jour-la, moyeu SAAT einsatzleiter:be-hub), depose par le semoir SAAT mitarbeiter:urlaub-samstag (marque « BE-EL2 Freigabe-Probe ») puis ACCORDE par le semoir SAAT gf:urlaub-samstag-genehmigen, tous deux joues par be-treiben apres be-hub et avant le profil einsatzleiter";
 
 /** La marque de ce lot : elle rend chaque ecriture retrouvable, et le rejeu
  *  idempotent (on relit sa propre trace au lieu d en poser une seconde). */

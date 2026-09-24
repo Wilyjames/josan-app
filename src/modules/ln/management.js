@@ -27,6 +27,12 @@ import { statusWirkung, isSakraFn, maByName } from "../../lib/lohn.js";
 import { isX, clean, gleicherName } from "../../lib/format.js";
 import { dayDate, isoDay } from "../../lib/dates.js";
 import { lnKey, mapStatus, traegtLn, deckenderLn } from "./logic.js";
+// 24.09.2026 — ORDRE DE WILFRID (100 % Seitenabdeckung) : la MÊME autorité
+// que le Statistik-Modul (statistik/sammler.js) pour « cette Zuordnung
+// compte-t-elle déjà, ou attend-elle encore une libération humaine ? »
+// (Wortlaut 25.07, §34). Une seconde lecture recopiée ici aurait fini par
+// diverger au premier champ ajouté au sidecar `state:tankbelegzuordnung`.
+import { istZuordnungFreigegeben } from "../kraftstoff/logic.js";
 
 // n°94 : désigner UNE personne pour une box — le Sakra d'abord, le BÜP à
 // défaut. Les deux portent le Nachweis (`traegtLn`) ; quand il faut n'en
@@ -857,6 +863,18 @@ export function tankbelegDateien(fuelreq, sd = null, zuordnung = {}) {
         zrVon: z ? z.zr_von || null : null, zrBis: z ? z.zr_bis || null : null,
         anr: z ? z.anr || null : null,
         zugeordnet: ziele.length > 0,
+        // 24.09.2026 — ORDRE DE WILFRID (100 % Seitenabdeckung) : LA PORTE
+        // MORTE. `tankbelegZuordnungFreigeben`/`tankbelegZuordnungVerwerfen`
+        // existent (managementRepository.js), mais AUCUN écran ne les
+        // appelait — ce mapping-ci ne rendait même pas `z.automatisch`/
+        // `z.status` au composant, qui ne pouvait donc pas savoir qu'une
+        // ligne « zugeordnet » n'était encore qu'un VORSCHLAG de la machine
+        // (Wortlaut 25.07, §34 : « tout ce qui se fait automatiquement doit
+        // toujours être freigegeben par l'homme »). La carte se lisait donc
+        // comme une attribution déjà actée — un chip vert pour une
+        // proposition qu'AUCUN chiffre ne compte encore (statistik/
+        // sammler.js l'exclut déjà via `zuordnungZieleFreigegeben`).
+        vorschlagOffen: !!(z && !istZuordnungFreigegeben(z)),
       };
     })
     .sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));

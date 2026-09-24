@@ -189,15 +189,29 @@ async function antraegeEntfallenLassen({ trifft, grund, akteur = null,
   if (!treffer.length) return [];
   const jetztIso = jetzt();
   const ids = new Set(treffer.map((a) => a.id));
-  const neue = S.antraege.map((a) => (ids.has(a.id)
-    ? { ...a, status: "entfallen", entfallenAm: jetztIso, entfallenGrund: grund,
-      entfallenVon: akteur || null, updatedAt: jetztIso }
-    : a));
+  const neue = S.antraege.map((a) => (ids.has(a.id) ? entfallenMarke(a, { grund, akteur, jetztIso }) : a));
   await sSet(SONSTIGE_KEY, { ...S, antraege: neue });
+  await entfallenFolgen(treffer, { grund, akteur, demandeurMelden });
+  return neue.filter((a) => ids.has(a.id));
+}
+
+/** 24.09.2026 — LA MARQUE « entfallen », une seule forme pour tous les
+ *  ecrivains (la cascade ci-dessus et le retrait d un Tausch par
+ *  `tauschZurueckziehen`, qui ecrit lui-meme par sSet : le Gate Sweep ⑥ lit
+ *  la version dans la porte qui ecrit). */
+function entfallenMarke(a, { grund, akteur = null, jetztIso }) {
+  return { ...a, status: "entfallen", entfallenAm: jetztIso, entfallenGrund: grund,
+    entfallenVon: akteur || null, updatedAt: jetztIso };
+}
+
+/** Les suites d une demande tombee : trace n°158, cloches du cycle retirees,
+ *  une cloche au demandeur (sauf s il est l auteur), une au decideur. */
+async function entfallenFolgen(treffer, { grund, akteur = null, demandeurMelden = true, spur = true }) {
   for (const alt of treffer) {
     // n°158 — l'ancien ET le nouveau, l'auteur, et le MOTIF : une demande
     // tombée sans motif serait exactement le défaut n°221 déplacé d'un cran.
-    await spure({ aktion: "antrag_entfallen", akteur: akteur || null,
+    // (`spur: false` : la porte appelante a deja ecrit la trace elle-meme.)
+    if (spur) await spure({ aktion: "antrag_entfallen", akteur: akteur || null,
       vorher: alt.status, nachher: "entfallen", grund,
       ref: { antragId: alt.id, typ: alt.typ, name: alt.name } });
     // §11.1 — le travail qui n'a plus d'objet cesse de sonner.
@@ -219,7 +233,6 @@ async function antraegeEntfallenLassen({ trifft, grund, akteur = null,
       titel: `${was} entfallen`,
       text: `${alt.name || "Mitarbeiter"} · ${grund}`, ziel: { view: "antr" } });
   }
-  return neue.filter((a) => ids.has(a.id));
 }
 
 const kv = {
@@ -928,6 +941,92 @@ const kv = {
     return neu;
   },
 
+  // ============================================================
+  //  24.09.2026 — ORDRE DE WILFRID (« fais tout pour avoir 100 % de
+  //  Seitenabdeckung ») : LE DEMANDEUR NE POUVAIT PAS RETIRER SA PROPRE
+  //  DEMANDE.
+  //
+  //  MESURÉ À L'ÉCRAN : un Schichttausch au statut « kollege » (« wartet auf
+  //  die Zusage des Kollegen ») n'offrait AUCUN bouton à la Disposition
+  //  (SonstigeAntraegeBereich.jsx : le bloc d'actions ne s'affiche que pour
+  //  beantragt/pruefung/rueckfrage, l.173) et le demandeur n'avait, lui,
+  //  strictement aucun geste (MaSonstigeAntraege.jsx, « MEINE
+  //  TAUSCHANTRÄGE » n'affichait que la carte). Deux Tausch de sonde sont
+  //  restés ouverts depuis le 17.09, bloquant leur case
+  //  (`schichtSchluessel`, plus haut) sans qu'aucune des deux Abteilungen
+  //  puisse y toucher.
+  //
+  //  QUI : le demandeur lui-même (`akteur === a.mitarbeiterId`), ou qui
+  //  déciderait ce Tausch — `kannBearbeiten`, la MÊME porte que
+  //  `antragBearbeiten` et `genehmigungZuruecknehmen` (master/teamleiter/
+  //  chefin toujours, einsatzleiter pour un Tausch) : ce n'est pas un
+  //  second droit sur le même Antrag, c'est celui qui existe déjà.
+  //
+  //  QUAND : seulement AVANT toute décision — `kollege` ou `beantragt`. Une
+  //  demande déjà en Prüfung, en Rückfrage ou tranchée a sa PROPRE porte de
+  //  retour (`genehmigungZuruecknehmen`, ou `antragBearbeiten` vers
+  //  `pruefung`) — S30 : « une décision se rouvre, elle ne s'efface pas ».
+  //
+  //  ÉCRIT : `entfallen` — `statusInfo` (logic.js) ne connaît aucun mot
+  //  séparé pour « retirée par son auteur » ; c'est la MÊME fin non décidée
+  //  par un tiers, avec SON motif. `antraegeEntfallenLassen`, l'écrivain
+  //  UNIQUE de cette sortie (voir son en-tête, plus haut dans ce fichier),
+  //  porte déjà l'idempotence (seules les demandes OUVERTES tombent), le
+  //  Verlauf et les deux cloches habituelles (demandeur, décideur). Elle
+  //  apprend ici, EN PLUS, au COLLÈGUE NOMMÉ que la question qu'on lui
+  //  posait n'a plus d'objet — `entscheiderAdresse` ne le connaît pas, elle
+  //  ne parle qu'au décideur.
+  //
+  //  GATE SWEEP (RÜCKWEG, ⑪) — aucune annotation `@rueckweg` n'est posée
+  //  ici : le nom de cette porte contient déjà « zurueckzieh », l'un des
+  //  idiomes que le balayage reconnaît seul (R0 — « ce Tor EST un
+  //  retour ») ; l'ajouter aurait nommé une fausse sœur sans rien vérifier
+  //  de plus.
+  // ============================================================
+  async tauschZurueckziehen({ id, akteur, grund, rolle = null }) {
+    const S = norm(await sGet(SONSTIGE_KEY, null));
+    const a = S.antraege.find((x) => x.id === id);
+    if (!a) throw new Error("Antrag nicht gefunden");
+    if (a.typ !== "tausch") throw new Error("Nur ein Schichttausch lässt sich so zurückziehen");
+    // Idempotent : un second retrait sur un antrag déjà tombé — le sien ou
+    // un autre (Schicht stornierte entretemps) — ne réécrit rien et ne
+    // resonne pas deux fois (même doctrine que `antragBearbeiten` sur une
+    // décision déjà prise, R18/A6).
+    if (a.status === "entfallen") return a;
+    const istDemandeur = !!(akteur && a.mitarbeiterId && String(akteur) === String(a.mitarbeiterId));
+    const rolleGenannt = genannteRolle(rolle);
+    const istDispo = !!(rolleGenannt && kannBearbeiten(rolleGenannt, a.typ));
+    if (!istDemandeur && !istDispo)
+      throw new Error("nur der Antragsteller oder die zuständige Stelle zieht diesen Antrag zurück");
+    if (!["kollege", "beantragt"].includes(a.status))
+      throw new Error("dieser Antrag lässt sich nicht mehr zurückziehen — die Entscheidung läuft bereits");
+    if (!clean(grund))
+      throw new Error("Ein Rückzug braucht einen Grund — bitte die Notiz ausfüllen");
+    // Le demandeur qui retire sa propre demande n'a pas besoin d'apprendre
+    // ce qu'il vient de faire ; la Disposition, elle, apprend ce que sa file
+    // vient de perdre — exactement la même nuance que `demandeurMelden` sert
+    // déjà pour un Mitarbeiter retiré (voir plus haut).
+    // La porte ecrit ELLE-MEME, par sSet, sur l etat qu elle vient de lire
+    // (la file seriellesRepository garantit qu il est le dernier) ; la marque
+    // et les suites sont celles de l ecrivain unique.
+    const neu = entfallenMarke(a, { grund: clean(grund), akteur: akteur || null, jetztIso: jetzt() });
+    await sSet(SONSTIGE_KEY, { ...S, antraege: S.antraege.map((x) => (x.id === id ? neu : x)) });
+    // n°158 : la trace est ecrite PAR LA PORTE (Gate Sweep ⑨ la lit ici).
+    await spure({ aktion: "antrag_entfallen", akteur: akteur || null,
+      vorher: a.status, nachher: "entfallen", grund: clean(grund),
+      ref: { antragId: a.id, typ: a.typ, name: a.name, tausch_zurueckgezogen: true } });
+    await entfallenFolgen([a], { grund: clean(grund), akteur: akteur || null, demandeurMelden: !istDemandeur, spur: false });
+    const ergebnis = neu;
+    if (a.zielMitarbeiterId)
+      await melde({ an: "ma:" + a.zielMitarbeiterId, typ: "tausch_zurueckgezogen",
+        prioritaet: "info", id: "tausch-zurueckgezogen:" + id,
+        titel: "Schichttausch zurückgezogen",
+        text: `${a.name || "Ein Kollege"} hat die Anfrage zurückgezogen`
+          + (clean(grund) ? ` · ${clean(grund)}` : ""),
+        ziel: { tab: "antr" } });
+    return ergebnis;
+  },
+
   /** 04.09.2026 — ANNULER UNE COUPE DE VORSCHUSS DÉJÀ ÉCRITE SUR LA PAIE.
    *
    *  Rang 1 de l'audit : `vorschussAbziehen` écrit une ligne d'`abzuege` ;
@@ -1509,6 +1608,10 @@ const _sonstigeAntraegeRepositoryRoh = {
   // reste révisable »). Sérialisées comme leurs voisines : une reprise et une
   // décision simultanées ne se chevauchent pas.
   async genehmigungZuruecknehmen(a) { return kv.genehmigungZuruecknehmen(a); },
+  // 24.09.2026 — la troisième porte de retour de cette façade (même piège
+  // que le 06.08 et le 11.08 cités ci-dessus : absente d'ici, elle
+  // n'existerait pour aucun appelant, quel que soit ce que porte `kv`).
+  async tauschZurueckziehen(a) { return kv.tauschZurueckziehen(a); },
   async abzugStornieren(a) { return kv.abzugStornieren(a); },
   async checkinBuchen(a) { return kv.checkinBuchen(a); },
   // 04.09.2026 — la correction d'un pointage (motif, rôle, mois clos, cloche).

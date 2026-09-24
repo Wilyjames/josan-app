@@ -231,14 +231,48 @@ describe("⑤ les semoirs SAAT : l ordre du conducteur, et des retraits sous con
     expect(fautes).toEqual([]);
   });
 
-  it("l ordre du conducteur : be-hub, ziel-el, kraftstoff-saat, material-uebergabe-saat apres le Vorspiel, puis ziel-el-abbau et be-hub-abbau en dernier", () => {
+  it("l ordre du conducteur : menages, be-hub, ziel-el, aufgabe-gestern, kraftstoff-saat, material-uebergabe-saat, lohnabrechnung-m01 puis la Freigabe-Probe apres le Vorspiel ; en fin de tour les retraits, be-hub-abbau en dernier", () => {
     const tour = { profile: PROFILE, register: registerAlles({ "lnb:lnb-entkoppeln": "BLOCKED", "einsatzleiter:einsatzleiter-todos-ziele-bericht": "BLOCKED" }) };
     expect(saatFaellig(TABLE.saat, "nach-vorspiel", tour).map((f) => `${f.s.profil}:${f.s.nom}`))
-      .toEqual(["fahrgemeinschaft:fg-reste-abbau", "kraftstoff:ks-reste-abbau", "unterkunft:uk-reste-abbau", "einsatzleiter:be-hub", "teamleiter:ziel-el", "teamleiter:aufgabe-gestern", "mitarbeiter:kraftstoff-saat", "material:material-uebergabe-saat", "lohn:lohnabrechnung-m01"]);
+      .toEqual(["fahrgemeinschaft:fg-reste-abbau", "kraftstoff:ks-reste-abbau", "unterkunft:uk-reste-abbau", "einsatzleiter:be-hub", "teamleiter:ziel-el", "teamleiter:aufgabe-gestern", "mitarbeiter:kraftstoff-saat", "material:material-uebergabe-saat", "lohn:lohnabrechnung-m01",
+        "mitarbeiter:urlaub-samstag", "gf:urlaub-samstag-genehmigen"]);
     expect(saatFaellig(TABLE.saat, "ende", tour).map((f) => `${f.s.profil}:${f.s.nom}`))
-      .toEqual(["lohn:lohnabrechnung-m01-zurueck", "teamleiter:ziel-el-abbau", "teamleiter:aufgabe-gestern-abbau", "einsatzleiter:be-hub-abbau"]);
+      .toEqual(["lohn:lohnabrechnung-m01-zurueck", "gf:urlaub-samstag-storno", "mitarbeiter:urlaub-samstag-quittung", "teamleiter:ziel-el-abbau", "teamleiter:aufgabe-gestern-abbau", "einsatzleiter:be-hub-abbau"]);
     const letzte = TABLE.saat[TABLE.saat.length - 1];
     expect(`${letzte.profil}:${letzte.nom}`).toBe("einsatzleiter:be-hub-abbau");
+  });
+
+  // 24.09.2026, decision n°5 — LA FREIGABE-PROBE SANS PAIE. m01 demande le
+  // samedi 10.10 (le moyeu l y pose seul), la chefin l accorde, quatre
+  // consommateurs jouent, puis la chefin storne et m01 relit le retour.
+  it("la Freigabe-Probe : semee apres be-hub et avant tout profil, retiree en fin de tour quand ses quatre consommateurs sont PASS, avant le moyeu", () => {
+    const VIER = ["einsatzleiter:einsatzleiter-freigabe-decider", "einsatzleiter:einsatzleiter-freigabe-zuruecknehmen",
+      "einsatzleiter:einsatzleiter-unbest-fall-erledigt", "gf:chefin-einsatzfreigabe-zurueck"];
+    const name = (s) => `${s.profil}:${s.nom}`;
+    const reihe = TABLE.saat.map(name);
+    // l ordre dans la table : moyeu, depot de m01, accord de la chefin ; storno, quittance, moyeu retire
+    expect(reihe.indexOf("einsatzleiter:be-hub")).toBeLessThan(reihe.indexOf("mitarbeiter:urlaub-samstag"));
+    expect(reihe.indexOf("mitarbeiter:urlaub-samstag")).toBeLessThan(reihe.indexOf("gf:urlaub-samstag-genehmigen"));
+    expect(reihe.indexOf("gf:urlaub-samstag-storno")).toBeLessThan(reihe.indexOf("mitarbeiter:urlaub-samstag-quittung"));
+    expect(reihe.indexOf("mitarbeiter:urlaub-samstag-quittung")).toBeLessThan(reihe.indexOf("einsatzleiter:be-hub-abbau"));
+    for (const n of ["mitarbeiter:urlaub-samstag", "gf:urlaub-samstag-genehmigen"]) {
+      const s = TABLE.saat.find((x) => name(x) === n);
+      expect(s.verbraucher, n).toEqual(VIER);
+      expect(s.wann || "nach-vorspiel", n).toBe("nach-vorspiel");
+    }
+    // le moyeu porte les quatre : il ne part pas avant eux
+    for (const v of VIER) expect(HUB.verbraucher, v).toContain(v);
+    // un seul consommateur rouge : les deux semoirs se jouent, aucun retrait
+    const rouge = { profile: PROFILE, register: registerAlles({ "einsatzleiter:einsatzleiter-unbest-fall-erledigt": "BLOCKED" }) };
+    const semis = saatFaellig(TABLE.saat, "nach-vorspiel", rouge).filter((f) => /urlaub-samstag/.test(f.s.nom));
+    expect(semis.map((f) => [f.s.nom, f.jouer])).toEqual([["urlaub-samstag", true], ["urlaub-samstag-genehmigen", true]]);
+    const retraits = saatFaellig(TABLE.saat, "ende", rouge).filter((f) => /urlaub-samstag/.test(f.s.nom));
+    expect(retraits.map((f) => [f.s.nom, f.jouer])).toEqual([["urlaub-samstag-storno", false], ["urlaub-samstag-quittung", false]]);
+    for (const f of retraits) expect(f.warum).toMatch(/pas encore PASS/);
+    // tout vert : rien ne se seme, les deux retraits se jouent (une fois par pose)
+    const vert = { profile: PROFILE, register: registerAlles() };
+    expect(saatFaellig(TABLE.saat, "nach-vorspiel", vert).filter((f) => /urlaub-samstag/.test(f.s.nom)).map((f) => f.jouer)).toEqual([false, false]);
+    expect(saatFaellig(TABLE.saat, "ende", vert).filter((f) => /urlaub-samstag/.test(f.s.nom)).map((f) => f.jouer)).toEqual([true, true]);
   });
 
   it("chaque retrait defait un semoir de la table qui declare ses consommateurs", () => {

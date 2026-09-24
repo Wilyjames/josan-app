@@ -1,6 +1,25 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+  // 24.09.2026 — Bloc BE, 100 % Seitenabdeckung : Tankbeleg-Vorschlag automatique — freigeben/verwerfen (Wortlaut 25.07, §34).
+    "verwerfen": "rejeter",
+    "Vorschlag verwerfen": "Rejeter la proposition",
+    "Vorschlag verworfen": "Proposition rejetée",
+    "Zuordnung freigegeben": "Affectation validée",
+    "Vorgeschlagene Zuordnung verwerfen?": "Rejeter l'affectation proposée ?",
+    "Der Tankbeleg wird wieder ohne Kasten geführt — der Beleg selbst bleibt erhalten.": "Le ticket redevient sans Kasten — le ticket lui-même est conservé.",
+    "Vorschlag — noch nicht freigegeben": "Proposition — pas encore validée",
+  // 24.09.2026 — Bloc BE, 100 % Seitenabdeckung : retrait du Tausch (kollege/beantragt) — demandeur et Disposition.
+    "Antrag zurückziehen": "Retirer la demande",
+    "Antrag zurückgezogen": "Demande retirée",
+    "Schichttausch-Antrag zurückziehen?": "Retirer la demande d'échange de service ?",
+    "Der Antrag wird geschlossen. Dein Kollege und die Einsatzleitung werden benachrichtigt.": "La demande est close. Ton collègue et l'Einsatzleitung en sont informés.",
+    "Nur ein Schichttausch lässt sich so zurückziehen": "Seul un échange de Schicht se retire ainsi",
+    "nur der Antragsteller oder die zuständige Stelle zieht diesen Antrag zurück": "seul le demandeur ou le service compétent retire cette demande",
+    "dieser Antrag lässt sich nicht mehr zurückziehen — die Entscheidung läuft bereits": "cette demande ne peut plus être retirée — la décision est déjà en cours",
+    "Ein Rückzug braucht einen Grund — bitte die Notiz ausfüllen": "Un retrait exige un motif — merci de remplir la note",
+    "Schichttausch zurückgezogen": "Échange de Schicht retiré",
+    "Zurückziehen (Dispo)": "Retirer (Dispo)",
   // 17.09.2026 — Gate Sweep : les refus et les avis nés des onze contrôles.
     "Grund der Löschung ist Pflicht": "Le motif de la suppression est obligatoire",
     "Grund der Löschung ist Pflicht.": "Le motif de la suppression est obligatoire.",
@@ -7272,6 +7291,25 @@ export default {
     "Zuerst den Dokumenttyp wählen": "Choisir d'abord le type de document",
   },
   "en": {
+  // 24.09.2026 — Bloc BE, 100 % Seitenabdeckung : Tankbeleg-Vorschlag automatique — freigeben/verwerfen (Wortlaut 25.07, §34).
+    "verwerfen": "discard",
+    "Vorschlag verwerfen": "Discard proposal",
+    "Vorschlag verworfen": "Proposal discarded",
+    "Zuordnung freigegeben": "Assignment approved",
+    "Vorgeschlagene Zuordnung verwerfen?": "Discard the proposed assignment?",
+    "Der Tankbeleg wird wieder ohne Kasten geführt — der Beleg selbst bleibt erhalten.": "The receipt is listed without a site box again — the receipt itself is kept.",
+    "Vorschlag — noch nicht freigegeben": "Proposal — not yet approved",
+  // 24.09.2026 — Bloc BE, 100 % Seitenabdeckung : retrait du Tausch (kollege/beantragt) — demandeur et Disposition.
+    "Antrag zurückziehen": "Withdraw request",
+    "Antrag zurückgezogen": "Request withdrawn",
+    "Schichttausch-Antrag zurückziehen?": "Withdraw the shift-swap request?",
+    "Der Antrag wird geschlossen. Dein Kollege und die Einsatzleitung werden benachrichtigt.": "The request is closed. Your colleague and the dispatch office are notified.",
+    "Nur ein Schichttausch lässt sich so zurückziehen": "Only a shift swap can be withdrawn this way",
+    "nur der Antragsteller oder die zuständige Stelle zieht diesen Antrag zurück": "only the requester or the responsible office withdraws this request",
+    "dieser Antrag lässt sich nicht mehr zurückziehen — die Entscheidung läuft bereits": "this request can no longer be withdrawn — the decision is already underway",
+    "Ein Rückzug braucht einen Grund — bitte die Notiz ausfüllen": "A withdrawal needs a reason — please fill in the note",
+    "Schichttausch zurückgezogen": "Shift swap withdrawn",
+    "Zurückziehen (Dispo)": "Withdraw (Dispo)",
   // 17.09.2026 — Gate Sweep : les refus et les avis nés des onze contrôles.
     "Grund der Löschung ist Pflicht": "A reason for the deletion is required",
     "Grund der Löschung ist Pflicht.": "A reason for the deletion is required.",
@@ -14538,6 +14576,25 @@ export default {
     "Zuerst den Dokumenttyp wählen": "Choose the document type first",
   },
   "tr": {
+  // 24.09.2026 — Bloc BE, 100 % Seitenabdeckung : Tankbeleg-Vorschlag automatique — freigeben/verwerfen (Wortlaut 25.07, §34).
+    "verwerfen": "reddetmek",
+    "Vorschlag verwerfen": "Öneriyi reddet",
+    "Vorschlag verworfen": "Öneri reddedildi",
+    "Zuordnung freigegeben": "Atama onaylandı",
+    "Vorgeschlagene Zuordnung verwerfen?": "Önerilen atama reddedilsin mi?",
+    "Der Tankbeleg wird wieder ohne Kasten geführt — der Beleg selbst bleibt erhalten.": "Fiş yeniden kutusuz olarak listelenir — fişin kendisi korunur.",
+    "Vorschlag — noch nicht freigegeben": "Öneri — henüz onaylanmadı",
+  // 24.09.2026 — Bloc BE, 100 % Seitenabdeckung : retrait du Tausch (kollege/beantragt) — demandeur et Disposition.
+    "Antrag zurückziehen": "Talebi geri çek",
+    "Antrag zurückgezogen": "Talep geri çekildi",
+    "Schichttausch-Antrag zurückziehen?": "Vardiya değişim talebi geri çekilsin mi?",
+    "Der Antrag wird geschlossen. Dein Kollege und die Einsatzleitung werden benachrichtigt.": "Talep kapatılır. İş arkadaşın ve planlama bilgilendirilir.",
+    "Nur ein Schichttausch lässt sich so zurückziehen": "Bu şekilde yalnızca bir vardiya değişimi geri çekilebilir",
+    "nur der Antragsteller oder die zuständige Stelle zieht diesen Antrag zurück": "bu talebi yalnızca talep sahibi veya yetkili birim geri çekebilir",
+    "dieser Antrag lässt sich nicht mehr zurückziehen — die Entscheidung läuft bereits": "bu talep artık geri çekilemez — karar süreci zaten başladı",
+    "Ein Rückzug braucht einen Grund — bitte die Notiz ausfüllen": "Geri çekme bir gerekçe gerektirir — lütfen notu doldurun",
+    "Schichttausch zurückgezogen": "Vardiya değişimi geri çekildi",
+    "Zurückziehen (Dispo)": "Geri çek (Dispo)",
   // 17.09.2026 — Gate Sweep : les refus et les avis nés des onze contrôles.
     "Grund der Löschung ist Pflicht": "Silme gerekçesi zorunludur",
     "Grund der Löschung ist Pflicht.": "Silme gerekçesi zorunludur.",
@@ -21804,6 +21861,25 @@ export default {
     "Zuerst den Dokumenttyp wählen": "Önce belge türünü seçin",
   },
   "pl": {
+  // 24.09.2026 — Bloc BE, 100 % Seitenabdeckung : Tankbeleg-Vorschlag automatique — freigeben/verwerfen (Wortlaut 25.07, §34).
+    "verwerfen": "odrzucić",
+    "Vorschlag verwerfen": "Odrzuć propozycję",
+    "Vorschlag verworfen": "Propozycja odrzucona",
+    "Zuordnung freigegeben": "Przypisanie zatwierdzone",
+    "Vorgeschlagene Zuordnung verwerfen?": "Odrzucić proponowane przypisanie?",
+    "Der Tankbeleg wird wieder ohne Kasten geführt — der Beleg selbst bleibt erhalten.": "Paragon znów będzie bez przypisanego pudełka — sam paragon zostaje zachowany.",
+    "Vorschlag — noch nicht freigegeben": "Propozycja — jeszcze niezatwierdzona",
+  // 24.09.2026 — Bloc BE, 100 % Seitenabdeckung : retrait du Tausch (kollege/beantragt) — demandeur et Disposition.
+    "Antrag zurückziehen": "Wycofaj wniosek",
+    "Antrag zurückgezogen": "Wniosek wycofany",
+    "Schichttausch-Antrag zurückziehen?": "Wycofać wniosek o zamianę zmiany?",
+    "Der Antrag wird geschlossen. Dein Kollege und die Einsatzleitung werden benachrichtigt.": "Wniosek zostaje zamknięty. Twój kolega i kierownictwo zostają powiadomieni.",
+    "Nur ein Schichttausch lässt sich so zurückziehen": "W ten sposób można wycofać tylko zamianę zmiany",
+    "nur der Antragsteller oder die zuständige Stelle zieht diesen Antrag zurück": "ten wniosek może wycofać tylko wnioskodawca lub właściwa komórka",
+    "dieser Antrag lässt sich nicht mehr zurückziehen — die Entscheidung läuft bereits": "tego wniosku nie można już wycofać — decyzja jest już w toku",
+    "Ein Rückzug braucht einen Grund — bitte die Notiz ausfüllen": "Wycofanie wymaga uzasadnienia — proszę wypełnić notatkę",
+    "Schichttausch zurückgezogen": "Zamiana zmiany wycofana",
+    "Zurückziehen (Dispo)": "Wycofaj (Dyspozycja)",
   // 17.09.2026 — Gate Sweep : les refus et les avis nés des onze contrôles.
     "Grund der Löschung ist Pflicht": "Powód usunięcia jest wymagany",
     "Grund der Löschung ist Pflicht.": "Powód usunięcia jest wymagany.",
@@ -29071,6 +29147,25 @@ export default {
     "Zuerst den Dokumenttyp wählen": "Najpierw wybierz typ dokumentu",
   },
   "ro": {
+  // 24.09.2026 — Bloc BE, 100 % Seitenabdeckung : Tankbeleg-Vorschlag automatique — freigeben/verwerfen (Wortlaut 25.07, §34).
+    "verwerfen": "respinge",
+    "Vorschlag verwerfen": "Respinge propunerea",
+    "Vorschlag verworfen": "Propunere respinsă",
+    "Zuordnung freigegeben": "Alocare aprobată",
+    "Vorgeschlagene Zuordnung verwerfen?": "Respingi alocarea propusă?",
+    "Der Tankbeleg wird wieder ohne Kasten geführt — der Beleg selbst bleibt erhalten.": "Bonul revine fără cutie — bonul în sine rămâne.",
+    "Vorschlag — noch nicht freigegeben": "Propunere — neaprobată încă",
+  // 24.09.2026 — Bloc BE, 100 % Seitenabdeckung : retrait du Tausch (kollege/beantragt) — demandeur et Disposition.
+    "Antrag zurückziehen": "Retrage cererea",
+    "Antrag zurückgezogen": "Cerere retrasă",
+    "Schichttausch-Antrag zurückziehen?": "Retragi cererea de schimb de tură?",
+    "Der Antrag wird geschlossen. Dein Kollege und die Einsatzleitung werden benachrichtigt.": "Cererea este închisă. Colegul tău și conducerea sunt anunțați.",
+    "Nur ein Schichttausch lässt sich so zurückziehen": "În acest fel se poate retrage doar un schimb de tură",
+    "nur der Antragsteller oder die zuständige Stelle zieht diesen Antrag zurück": "doar solicitantul sau serviciul competent poate retrage această cerere",
+    "dieser Antrag lässt sich nicht mehr zurückziehen — die Entscheidung läuft bereits": "această cerere nu mai poate fi retrasă — decizia este deja în curs",
+    "Ein Rückzug braucht einen Grund — bitte die Notiz ausfüllen": "O retragere are nevoie de un motiv — vă rugăm completați nota",
+    "Schichttausch zurückgezogen": "Schimb de tură retras",
+    "Zurückziehen (Dispo)": "Retrage (Dispecerat)",
   // 17.09.2026 — Gate Sweep : les refus et les avis nés des onze contrôles.
     "Grund der Löschung ist Pflicht": "Motivul ștergerii este obligatoriu",
     "Grund der Löschung ist Pflicht.": "Motivul ștergerii este obligatoriu.",

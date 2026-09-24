@@ -861,29 +861,38 @@ async function arbeitsWoche(page, o, g) {
  *  instant rendrait tout le monde « en attente ». On attend donc qu au moins
  *  UN nom de la semaine soit VERT (la campagne a des Schichten confirmees
  *  sur 05.10-07.10), 15 s au plus ; sinon on rend `null` : ne pas savoir se
- *  dit, et ne se confond pas avec « personne n attend ». */
-async function farbenLesen(page, o, titel) {
+ *  dit, et ne se confond pas avec « personne n attend ».
+ *
+ *  24.09.2026 — `ohneSpalte` : une colonne dont les cartes ne comptent ni
+ *  pour `eigen` ni pour `fremd`. C est le samedi de la Freigabe-Probe : m01 y
+ *  passe a l orange (« pendeln ») des que son conge est accorde, et les
+ *  ancres du board ne doivent pas le prendre pour un homme du lot en attente
+ *  — ce samedi n est pas a elles. */
+async function farbenLesen(page, o, titel, { ohneSpalte = null } = {}) {
   const fin = Date.now() + 15000;
   for (;;) {
-    const r = await page.evaluate((titel) => {
+    const r = await page.evaluate(({ titel, ohneSpalte }) => {
       const n = (e) => (e ? (e.innerText || "").replace(/\s+/g, " ").trim() : "");
       const ziel = String(titel || "").replace(/\s+/g, " ").trim();
       const fremd = new Set();
       const eigen = new Set();
       let gruen = 0;
-      for (const c of document.querySelectorAll(".wm .wm-grid > .wm-col .wm-card")) {
-        const unser = n(c.querySelector(".wm-name")) === ziel;
-        for (const b of c.querySelectorAll(".wm-crow .wm-ci b")) {
-          const m = /\bbst-nm-(gruen|orange|rot)\b/.exec(String(b.className || ""));
-          if (!m) continue;
-          if (m[1] === "gruen") { gruen++; continue; }
-          const nm = n(b);
-          if (!nm || /^\(/.test(nm)) continue;
-          (unser ? eigen : fremd).add(nm);
+      [...document.querySelectorAll(".wm .wm-grid > .wm-col")].forEach((col, d) => {
+        if (ohneSpalte != null && d === ohneSpalte) return;
+        for (const c of col.querySelectorAll(".wm-card")) {
+          const unser = n(c.querySelector(".wm-name")) === ziel;
+          for (const b of c.querySelectorAll(".wm-crow .wm-ci b")) {
+            const m = /\bbst-nm-(gruen|orange|rot)\b/.exec(String(b.className || ""));
+            if (!m) continue;
+            if (m[1] === "gruen") { gruen++; continue; }
+            const nm = n(b);
+            if (!nm || /^\(/.test(nm)) continue;
+            (unser ? eigen : fremd).add(nm);
+          }
         }
-      }
+      });
       return { gruen, fremd: [...fremd], eigen: [...eigen] };
-    }, titel);
+    }, { titel, ohneSpalte });
     if (r.gruen > 0) return { fremd: r.fremd, eigen: r.eigen };
     if (Date.now() > fin) return null;
     await o.attendre(500);
@@ -1381,8 +1390,9 @@ async function arbeitsKasten(page, o, g, { offen = 0 } = {}) {
   // Les hommes qui attendent encore sur une carte de la campagne de cette
   // semaine (voir `farbenLesen`) : lus ICI, sur le plan, avant toute pose ;
   // `personSetzen` les ecarte, « ⏰ Alle erinnern » les tient pour etrangers
-  // meme s ils sont aussi sur notre carte.
-  const farben = await farbenLesen(page, o, titel);
+  // meme s ils sont aussi sur notre carte. 24.09 : le samedi de la
+  // Freigabe-Probe n entre dans aucun des deux comptes (`ohneSpalte`).
+  const farben = await farbenLesen(page, o, titel, { ohneSpalte: samstagSpalteVon(g) });
   ZUSTAND.fremdOffen = farben ? new Set(farben.fremd) : null;
   schritte.fremd_offen = farben ? farben.fremd : null;
 
@@ -1463,7 +1473,7 @@ async function arbeitsKasten(page, o, g, { offen = 0 } = {}) {
   // Qui, sur NOTRE carte, attend encore : relu APRES les ajouts (les
   // couleurs sont chargees depuis la premiere lecture, la seconde est
   // immediate). `naechsterName` ne choisit que parmi eux.
-  const farbenNach = (hinzugefuegt.length || neu) ? await farbenLesen(page, o, titel) : farben;
+  const farbenNach = (hinzugefuegt.length || neu) ? await farbenLesen(page, o, titel, { ohneSpalte: samstagSpalteVon(g) }) : farben;
   ZUSTAND.beOffen = farbenNach ? new Set(farbenNach.eigen) : null;
   if (farbenNach) ZUSTAND.fremdOffen = new Set(farbenNach.fremd);
   schritte.be_offen = farbenNach ? farbenNach.eigen : null;
@@ -1867,7 +1877,19 @@ const fremdeZeilen = (board) => (board && board.zeilen || []).filter((z) => !ist
 //   · « BE-EL2 Zielkasten <jour> », vendredi, sans homme (cible de
 //     lnb-box-neu-zuordnen) ;
 //   · « BE-EL2 Anforderungskasten <jour> », vendredi, avec un homme qui n est
-//     PAS m01 (teamleiter-ln-anfordern ; lnb ne le sert jamais).
+//     PAS m01 (teamleiter-ln-anfordern ; lnb ne le sert jamais) ;
+//   · 24.09.2026, decision n°5 (la Freigabe-Probe SANS PAIE) : le SAMEDI 10.10,
+//     troisieme jour du MEME Probekasten, m01 SEUL. m01 y pose un Urlaub
+//     (semoir SAAT « urlaub-samstag » de mitarbeiter-4), la chefin l accorde
+//     (« urlaub-samstag-genehmigen » de gf-2) : un samedi ne decompte aucun
+//     jour (`urlaubstage`, verwaltung/logic.js:974-985 ; `urlaubVerbuchen`
+//     sort sans ecrire, verwaltung/repository.js:1811), le Nachweis ne compte
+//     que les jours ouvres (lohn/nachweis.js:1133-1141), et la Freigabe
+//     s ouvre quand meme (App.jsx:8182-8188 → `einsaetzeImZeitraum`,
+//     woche.js:535-575, qui ne filtre que par date). Ce samedi-la, seul le
+//     rouge (jamais repondu) se confirme ici : l orange est le « pendeln » que
+//     `abwesenheitAbgleichen` pose quand le conge est accorde, et c est lui
+//     qui fait naitre le Planungs-Fall — le reconfirmer le ferait renaitre.
 //
 //  CE QUI NE SE POSE PAS, ET POURQUOI. Le Kunde ne s ecrit que s il est DEJA
 //  au Kundenstamm (`#k2-kunden`) : un Kunde neuf declenche `kundeMerken`, qui
@@ -1921,6 +1943,16 @@ const zielTitelVon = (g) => `BE-EL2 Zielkasten ${tagVon(g)}`;
 const anfTitelVon = (g) => `BE-EL2 Anforderungskasten ${tagVon(g)}`;
 /** Le second jour du moyeu : la colonne qui suit celle du Kasten du lot. */
 const zweiteSpalteVon = (g) => Math.min(6, spalteVon(g) + 1);
+/** 24.09.2026 — LE SAMEDI DE LA FREIGABE-PROBE : la colonne n° 5 (lundi = 0)
+ *  de la semaine du geste, troisieme jour du Probekasten, m01 seul. `null`
+ *  quand le samedi ne suit pas le second jour du moyeu (jour du geste un
+ *  vendredi ou plus tard) : rien n est pose, et le releve le dit. */
+const HUB_SAMSTAG = 5;
+const samstagSpalteVon = (g) => (HUB_SAMSTAG > zweiteSpalteVon(g) ? HUB_SAMSTAG : null);
+/** Le jour tel que le board l ecrit en tete du libelle d une Schicht
+ *  (UnbestaetigtBoard.jsx:40-41, `TAGE[e.tag]`, SANS tt()) : « Do 08:00-16:00
+ *  · BE-EL2 Probekasten … ». Aucun de ces sigles ne passe par une traduction. */
+const TAG_KURZ = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
 /** Les noms des trois Kästen du moyeu. */
 const hubTitel = (g) => [titelVon(g), zielTitelVon(g), anfTitelVon(g)];
 
@@ -2078,80 +2110,124 @@ async function hubSakraSichern(page, o, d) {
   return { ok: true, schon: false, vorher, funktion: HUB_SAKRA };
 }
 
-/** « ✓ » de la ligne du panneau dont le libelle porte `label` — le libelle de
- *  la maison est `schichtLabel` (« Do 08:00-16:00 · <chantier> »,
- *  UnbestaetigtBoard.jsx) : le jour y est ecrit sans tt(). */
-const schichtBestaetigenLabel = (page, name, label) => page.evaluate(({ name, label }) => {
+/** « ✓ » de LA Schicht du panneau dont le libelle commence par le jour `tag`
+ *  (« Fr ») et porte le Kasten `titel` — le libelle de la maison est
+ *  `schichtLabel` (« Do 08:00-16:00 · <chantier> », UnbestaetigtBoard.jsx:41) :
+ *  le jour y est ecrit sans tt(). Jour ET Kasten : un homme porte plusieurs
+ *  Schichten du meme Kasten dans la semaine (m01 le jeudi et le vendredi). */
+const schichtBestaetigenTag = (page, name, tag, titel) => page.evaluate(({ name, tag, titel }) => {
   const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
   const r = [...document.querySelectorAll(".ub .ub-row")].find((x) => n((x.querySelector(".ub-name b") || {}).innerText) === n(name));
   const p = r ? r.querySelector(".ub-erf") : null;
   if (!p) return { ok: false, grund: "le panneau de saisie n est pas ouvert" };
-  const z = [...p.querySelectorAll(".ub-erf-s")].find((x) => n(x.innerText).includes(n(label)));
-  if (!z) return { ok: false, grund: `aucune Schicht du panneau ne porte « ${label} »` };
+  const zeilen = [...p.querySelectorAll(".ub-erf-s")];
+  const z = zeilen.find((x) => n(x.innerText).startsWith(`${tag} `) && n(x.innerText).includes(n(titel)));
+  if (!z) return { ok: false, grund: `aucune Schicht du panneau ne commence par « ${tag} » en portant « ${titel} »`, angeboten: zeilen.map((x) => n(x.innerText)).slice(0, 10) };
   const b = z.querySelector("button.bst-ok.mini");
   if (!b || b.disabled) return { ok: false, grund: `le « ✓ » de la Schicht « ${n(z.innerText)} » est absent ou ferme` };
   b.scrollIntoView({ block: "center", behavior: "instant" });
   b.click();
   return { ok: true, schicht: n(z.innerText).replace(/[✓✕]/g, "").trim() };
-}, { name, label });
+}, { name, tag, titel });
 
-/** Un bouton d une entree de la file de validation — celle de `name` dont
- *  l en-tete porte l un des `titel` (le libelle de la Schicht). Une entree du
- *  meme homme pour une Schicht de la campagne n est jamais visee. */
-const rueckKnopfTitel = (page, name, titel, klasse) => page.evaluate(({ name, titel, klasse }) => {
+/** Valide UNE entree de la file de validation de `name` dont l en-tete porte
+ *  l une des places permises (« · Do » ET le titre du Kasten : jamais une
+ *  Schicht de la campagne), et dit combien d entrees portent EXACTEMENT ce
+ *  meme en-tete. Tour 5 (24.09, SAAT-BE-einsatzleiter.jsonl) : la meme
+ *  Schicht du jeudi saisie quatre fois donnait quatre entrees identiques ;
+ *  valider l une laissait les trois autres, et « l entree reste dans la
+ *  file 240 s apres la validation » se lisait comme un refus de la porte. */
+const rueckPlatzValidieren = (page, name, plaetze) => page.evaluate(({ name, plaetze }) => {
   const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-  const r = [...document.querySelectorAll(".ub .ub-rk")].find((x) => {
-    if (n((x.querySelector(".ub-rk-main b") || {}).innerText) !== n(name)) return false;
-    const kopf = n((x.querySelector(".ub-rk-main > div") || {}).innerText);
-    return titel.some((t) => kopf.includes(n(t)));
-  });
-  if (!r) return { ok: false, grund: "aucune entree de la file pour cette Schicht" };
-  const b = r.querySelector(`.ub-btns button.${klasse}`);
-  if (!b || b.disabled) return { ok: false, grund: `le bouton .${klasse} de l entree est absent ou ferme` };
+  const kopfVon = (x) => n((x.querySelector(".ub-rk-main > div") || {}).innerText);
+  const seine = [...document.querySelectorAll(".ub .ub-rk")].filter((x) => n((x.querySelector(".ub-rk-main b") || {}).innerText) === n(name));
+  const passt = (kopf) => plaetze.some((p) => kopf.includes(`· ${p.tag} `) && kopf.includes(p.titel));
+  const r = seine.find((x) => passt(kopfVon(x)));
+  if (!r) return { ok: false, keine: true };
+  const kopf = kopfVon(r);
+  const gleich = seine.filter((x) => kopfVon(x) === kopf).length;
+  const b = r.querySelector(".ub-btns button.bst-ok");
+  if (!b || b.disabled) return { ok: false, kopf, grund: `le bouton .bst-ok de l entree « ${kopf} » est absent ou ferme` };
   b.scrollIntoView({ block: "center", behavior: "instant" });
   b.click();
-  return { ok: true, kopf: n((r.querySelector(".ub-rk-main > div") || {}).innerText) };
-}, { name, titel, klasse });
+  return { ok: true, kopf, gleich };
+}, { name, plaetze: plaetze.map((p) => ({ tag: p.tag, titel: p.titel })) });
 
-/** Les Schichten du moyeu encore EN ATTENTE pour `name` : ouvre son panneau
- *  (s il a une ligne au board), lit les libelles, et referme. Rend [] quand
- *  l homme n a plus aucune ligne au board. */
-async function hubOffeneSchichten(page, name, titel) {
-  const b = await boardLesen(page);
-  const z = b ? (b.zeilen || []).find((x) => norm(x.name) === norm(name)) : null;
-  if (!z) return { ok: true, offen: [], zeile: false };
-  const auf = await erfassenOeffnen(page, name);
-  if (!auf.ok) return { ok: false, grund: auf.grund, offen: null };
-  const p = await bis(async () => erfassenPanel(page, name), { sekunden: 30, pas: 400 });
-  const liste = p.ok ? (p.wert.schichten || []) : [];
-  // Referme le panneau : un panneau ouvert reste ouvert pour l ancre suivante.
-  await page.evaluate((nm) => {
-    const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-    const r = [...document.querySelectorAll(".ub .ub-row")].find((x) => n((x.querySelector(".ub-name b") || {}).innerText) === n(nm));
-    const bt = r && r.querySelector(".ub-erf") ? r.querySelector(".ub-btns button") : null;
-    if (bt && !bt.disabled) { bt.scrollIntoView({ block: "center", behavior: "instant" }); bt.click(); }
-  }, name);
-  if (!p.ok) return { ok: false, grund: `le panneau de « ${name} » ne s ouvre pas en ${p.s} s`, offen: null };
-  return { ok: true, zeile: true, offen: liste.filter((l) => titel.some((t) => norm(l).includes(norm(t)))) };
+/** Combien d entrees de la file portent exactement cet en-tete pour `name`. */
+const rueckZahl = (page, name, kopf) => page.evaluate(({ name, kopf }) => {
+  const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+  return [...document.querySelectorAll(".ub .ub-rk")]
+    .filter((x) => n((x.querySelector(".ub-rk-main b") || {}).innerText) === n(name)
+      && n((x.querySelector(".ub-rk-main > div") || {}).innerText) === kopf).length;
+}, { name, kopf });
+
+/** 24.09.2026 — LES PLACES DE `name` DANS LE MOYEU, A LEUR COULEUR.
+ *
+ *  LE PANNEAU « RÜCKMELDUNG ERFASSEN » N EST PAS LA LISTE DES ATTENTES. Il rend
+ *  `alleVon(name)` — TOUTES les Schichten de l homme qui comptent, CONFIRMEES
+ *  COMPRISES (UnbestaetigtBoard.jsx:144-145 et 480-492 ; la lecon est deja
+ *  ecrite plus bas, a l ancre du board : « LE PANNEAU N EST PAS LA LISTE DES
+ *  ATTENTES »). L ancienne boucle saisissait donc `offen[0]` a chaque tour :
+ *  toujours le jeudi, deja saisi. Tour 5 : quatre saisies du jeudi pour m01,
+ *  quatre pour m02, jamais le vendredi, et une file de doublons que la
+ *  validation ne pouvait pas vider.
+ *
+ *  LE STATUT SE LIT DANS SA CLASSE : `bst-nm-gruen|orange|rot` du nom sur la
+ *  carte de la mosaique (App.jsx:3875 ; FARBE, bestaetigung/logic.js:230 :
+ *  bestaetigt → gruen, pendeln et geaendert → orange, offen et abgelehnt →
+ *  rouge). Une place par carte du moyeu (titre, colonne) qui porte l homme. */
+async function hubPlaetze(page, o, g, name) {
+  const w = await arbeitsWoche(page, o, g);
+  if (!w.ok) return { ok: false, grund: w.grund };
+  // Tant que les confirmations ne sont pas chargees, tout est rouge : on
+  // attend qu un nom de la semaine soit vert (voir `farbenLesen`).
+  const geladen = await farbenLesen(page, o, titelVon(g));
+  if (!geladen) return { ok: false, grund: "les couleurs de confirmation de la semaine ne se chargent pas en 15 s (aucun nom vert sur le plan)" };
+  const samstag = samstagSpalteVon(g);
+  const plaetze = [];
+  for (const t of hubTitel(g)) {
+    for (const k of await eigeneKarten(page, t)) {
+      if (!(k.namen || []).some((x) => norm(x) === norm(name))) continue;
+      const f = await farbeAufKarte(page, k.d, t, name);
+      plaetze.push({ titel: t, d: k.d, tag: TAG_KURZ[k.d] || "?", farbe: (f && f.farbe) || "",
+        samstag: samstag != null && k.d === samstag && t === titelVon(g) });
+    }
+  }
+  return { ok: true, plaetze };
 }
 
-/** CONFIRME A SA PLACE chaque Schicht du moyeu de `name` : saisie « telefon »
- *  Schicht par Schicht (jamais « Ganze Woche »), puis validation de chaque
- *  entree de la file qui porte un nom du moyeu. Chaque pas s attend par
- *  element ; la preuve finale est que le panneau de l homme ne liste plus
- *  aucune Schicht du moyeu. */
+/** Une place du moyeu a confirmer : tout ce qui n est pas vert (un
+ *  « geaendert » apres un changement de fonction compris). SAUF le samedi de
+ *  la Freigabe-Probe, qui ne se confirme que ROUGE (jamais repondu) : son
+ *  orange est le « pendeln » que `abwesenheitAbgleichen`
+ *  (bestaetigung/repository.js:653-706) pose quand le conge de m01 est
+ *  accorde — le reconfirmer ferait renaitre un Planungs-Fall a chaque rejeu
+ *  du moyeu. */
+const hubFaellig = (p) => (p.samstag ? p.farbe === "rot" : p.farbe !== "gruen");
+
+/** CONFIRME A SA PLACE chaque Schicht du moyeu de `name` qui l attend : saisie
+ *  « telefon » Schicht par Schicht, visee par son JOUR et son Kasten, UNE
+ *  saisie par place (jamais « Ganze Woche »), puis validation de chaque entree
+ *  de la file qui porte une place du moyeu de cet homme — les doublons d un
+ *  tour precedent compris, comptes par en-tete. Chaque pas s attend par
+ *  element ; la preuve finale est la CLASSE du nom sur chaque carte visee,
+ *  relue verte sur le plan (240 s). */
 async function hubBestaetigen(page, o, g, name) {
-  const titel = hubTitel(g);
   const grund = grundMarke("be-hub-bestaetigung", g);
   const schritte = [];
+  const vor = await hubPlaetze(page, o, g, name);
+  if (!vor.ok) return { ok: false, grund: vor.grund, schritte };
+  const faellig = vor.plaetze.filter(hubFaellig);
+  // Les entrees de la file que ce geste a le droit de valider : celles des
+  // places du moyeu de cet homme — le samedi de la Freigabe-Probe seulement
+  // quand il est lui-meme a confirmer (une vieille saisie du samedi validee
+  // apres l accord du conge le remettrait vert, et le Planungs-Fall renaitrait).
+  const erlaubt = vor.plaetze.filter((p) => !p.samstag || hubFaellig(p));
+  schritte.push({ plaetze_vorher: vor.plaetze });
   const nav = await zuBestaetigungen(page, o);
   if (!nav.ok) return { ok: false, grund: nav.grund, schritte };
   await toastsHorchen(page);
-  for (let runde = 0; runde < 4; runde++) {
-    const vor = await hubOffeneSchichten(page, name, titel);
-    if (!vor.ok) return { ok: false, grund: vor.grund, schritte };
-    if (!vor.offen.length) break;
-    const label = vor.offen[0].replace(/[✓✕]/g, "").replace(/·\s*vorbei.*$/, "").trim();
+  for (const p of faellig) {
     const auf = await erfassenOeffnen(page, name);
     if (!auf.ok) return { ok: false, grund: `« ${name} » : ${auf.grund}`, schritte };
     const panel = await bis(async () => erfassenPanel(page, name), { sekunden: 30, pas: 400 });
@@ -2160,8 +2236,8 @@ async function hubBestaetigen(page, o, g, name) {
     await panelFeldSetzen(page, name, "grund", grund);
     await o.attendre(500);
     const vorFile = ((await boardLesen(page)) || { rueck: [] }).rueck.filter((r) => norm(r.name) === norm(name)).length;
-    const klick = await schichtBestaetigenLabel(page, name, label);
-    if (!klick.ok) return { ok: false, grund: `« ${name} » · ${label} : ${klick.grund}`, schritte, quelle: q };
+    const klick = await schichtBestaetigenTag(page, name, p.tag, p.titel);
+    if (!klick.ok) return { ok: false, grund: `« ${name} » · ${p.tag} · ${p.titel} : ${klick.grund}`, schritte, quelle: q };
     const inFile = await bis(async () => {
       const b = await boardLesen(page);
       return b && (b.rueck || []).filter((r) => norm(r.name) === norm(name)).length > vorFile ? true : null;
@@ -2169,26 +2245,38 @@ async function hubBestaetigen(page, o, g, name) {
     schritte.push({ erfasst: klick.schicht, in_file_nach_s: inFile.s, ok: inFile.ok });
     if (!inFile.ok) return { ok: false, grund: `la saisie de « ${name} » · ${klick.schicht} n entre pas dans la file de validation en ${inFile.s} s`, schritte };
   }
-  // La validation, entree par entree, seulement sur les Schichten du moyeu.
-  for (let runde = 0; runde < 6; runde++) {
-    const k = await rueckKnopfTitel(page, name, titel, "bst-ok");
-    if (!k.ok) break;
+  // La validation, entree par entree, jusqu a ce que la file ne porte plus
+  // aucune place du moyeu de cet homme ; chaque entree se prouve partie par le
+  // COMPTE de son en-tete, qui doit baisser.
+  for (let runde = 0; runde < 12; runde++) {
+    const k = await rueckPlatzValidieren(page, name, erlaubt);
+    if (k.keine) break;
+    if (!k.ok) return { ok: false, grund: `« ${name} » : ${k.grund}`, schritte };
     const box = await frageAbwarten(page, 12);
     if (!box) return { ok: false, grund: `« Validieren & übernehmen » de « ${k.kopf} » n ouvre aucune boite`, schritte };
     const antwort = await frageAbschliessen(page, o, box, grund);
     if (antwort.fehler.length) return { ok: false, grund: antwort.fehler.join(" ; "), schritte };
-    const weg = await bis(async () => {
-      const b = await boardLesen(page);
-      return b && !(b.rueck || []).some((r) => norm(r.name) === norm(name) && norm(r.kopf) === norm(k.kopf)) ? true : null;
-    });
-    schritte.push({ validiert: k.kopf, weg_nach_s: weg.s, ok: weg.ok });
-    if (!weg.ok) return { ok: false, grund: `l entree « ${k.kopf} » reste dans la file ${weg.s} s apres la validation`, schritte };
+    const weg = await bis(async () => ((await rueckZahl(page, name, k.kopf)) < k.gleich ? true : null));
+    schritte.push({ validiert: k.kopf, gleiche_vorher: k.gleich, weg_nach_s: weg.s, ok: weg.ok });
+    if (!weg.ok) return { ok: false, grund: `l entree « ${k.kopf} » (${k.gleich} identique(s)) reste dans la file ${weg.s} s apres la validation`, schritte };
   }
+  if (!faellig.length) return { ok: true, schon: true, schritte };
+  // La preuve : chaque place visee relue VERTE sur le plan, par sa classe.
+  let rest = faellig;
   const nach = await bis(async () => {
-    const r = await hubOffeneSchichten(page, name, titel);
-    return r.ok && !r.offen.length ? r : null;
-  }, { sekunden: 60 });
-  if (!nach.ok) return { ok: false, grund: `« ${name} » porte encore des Schichten du moyeu en attente apres la validation`, schritte };
+    const r = await hubPlaetze(page, o, g, name);
+    if (!r.ok) return null;
+    rest = faellig.filter((p) => {
+      const x = r.plaetze.find((y) => y.titel === p.titel && y.d === p.d);
+      return !x || x.farbe !== "gruen";
+    });
+    return rest.length ? null : r;
+  }, { sekunden: HUB_SEK, pas: 2000 });
+  schritte.push({ plaetze_nachher: nach.ok ? nach.wert.plaetze : null, nach_s: nach.s });
+  if (!nach.ok) {
+    return { ok: false, schritte,
+      grund: `« ${name} » : ${rest.map((p) => `${p.tag} « ${p.titel} »`).join(", ")} ne se relit pas vert (bst-nm-gruen) sur le plan ${nach.s} s apres la validation` };
+  }
   return { ok: true, schritte };
 }
 
@@ -2210,6 +2298,9 @@ async function beHubLesen(page, g) {
     probe_fr: await karte(titelVon(g), d2),
     ziel_fr: await karte(zielTitelVon(g), d2),
     anf_fr: await karte(anfTitelVon(g), d2),
+    // 24.09 : le samedi de la Freigabe-Probe, releve seulement quand il existe
+    // dans cette semaine (la cle absente dit « pas de samedi attendu »).
+    ...(samstagSpalteVon(g) != null ? { probe_sa: await karte(titelVon(g), samstagSpalteVon(g)) } : {}),
   };
 }
 
@@ -2234,6 +2325,17 @@ function hubPruefen(l) {
   else {
     if (!(l.anf_fr.namen || []).length) f.push("l Anforderungskasten ne porte aucun homme");
     if (hat(l.anf_fr, HUB_M01)) f.push(`l Anforderungskasten porte ${HUB_M01}, que le contrat en exclut`);
+  }
+  // 24.09 — la Freigabe-Probe : m01 SEUL le samedi, sur le Probekasten. Sa
+  // COULEUR n est pas jugee ici : verte avant le conge, orange (« pendeln »)
+  // apres l accord ; les deux sont le monde attendu.
+  if ("probe_sa" in l) {
+    if (!l.probe_sa) f.push("le Probekasten ne se relit pas le samedi (Freigabe-Probe)");
+    else {
+      if (!hat(l.probe_sa, HUB_M01)) f.push(`${HUB_M01} manque au Probekasten le samedi (Freigabe-Probe)`);
+      const andere = (l.probe_sa.namen || []).filter((x) => norm(x) !== norm(HUB_M01));
+      if (andere.length) f.push(`le samedi du Probekasten porte d autres hommes que ${HUB_M01} (${andere.join(", ")}) : la Freigabe-Probe le veut seul, et ce semoir ne retire personne`);
+    }
   }
   return f;
 }
@@ -2280,6 +2382,38 @@ async function beHubSichern(page, o, g) {
     if (zeit.ok && zeit.wert !== UHRZEIT) r.schritte.freitag_zeit = await tagFeld(page, ab2.index, "zeit", UHRZEIT);
     r.schritte.m01_fr = await bePersonImTag(page, o, d2, [HUB_M01]);
   } else r.schritte.m01_fr = { ok: false, grund: ab2.grund };
+  // ③ bis 24.09 — Samedi (decision n°5, Freigabe-Probe sans paie) : le
+  //    troisieme jour du MEME Kasten, et m01 SEUL dessus. `tagChip` ne clique
+  //    jamais une puce deja allumee (il n eteint rien). TOUR 5 : le vendredi a
+  //    ecrit son horaire puis « la section du jour n° 1 manque au Kasten » au
+  //    moment de poser m01 — la section se relit donc PAR ELEMENT (60 s) avant
+  //    l horaire ET avant l homme ; si le correctif du vendredi en cours
+  //    choisit une autre voie (rouvrir le Kasten, relire la puce), ce bloc la
+  //    reprend a l identique. Un autre homme deja pose ce jour-la n est pas
+  //    retire : `hubPruefen` le dit.
+  const d3 = samstagSpalteVon(g);
+  if (d3 != null) {
+    const abschnitt3 = () => bis(async () => { const a = await tagAbschnitt(page, d3); return a.ok ? a : null; }, { sekunden: 60, pas: 500 });
+    const chip3 = await tagChip(page, d3, true);
+    r.schritte.samstag_puce = chip3;
+    if (chip3.ok && !chip3.an) {
+      const an3 = await bis(async () => { const c = await tagChip(page, d3, false); return c.ok && c.an ? c : null; });
+      r.schritte.samstag_puce_an_s = an3.s;
+    }
+    let ab3 = await abschnitt3();
+    if (ab3.ok) {
+      const zeit3 = await tagFeld(page, ab3.wert.index, "zeit", null);
+      if (zeit3.ok && zeit3.wert !== UHRZEIT) {
+        r.schritte.samstag_zeit = await tagFeld(page, ab3.wert.index, "zeit", UHRZEIT);
+        await o.attendre(SCHREIBEN_MS);
+        ab3 = await abschnitt3();
+      }
+    }
+    r.schritte.m01_sa = ab3.ok ? await bePersonImTag(page, o, d3, [HUB_M01])
+      : { ok: false, grund: `la section du samedi ne se rend pas au Kasten en ${ab3.s} s (${(ab3.wert && ab3.wert.grund) || "tagAbschnitt"})` };
+  } else {
+    r.schritte.m01_sa = { ok: false, grund: `le samedi (colonne ${HUB_SAMSTAG}) ne suit pas le second jour du moyeu (colonne ${d2}) pour le jour du geste ${tagVon(g)} : rien n est pose` };
+  }
   await kastenSchliessen(page);
   await o.attendre(SCHREIBEN_MS);
   // ④ Zielkasten (vide) et Anforderungskasten (un homme, jamais m01).
@@ -2320,7 +2454,7 @@ async function beHubSichern(page, o, g) {
   r.ok = !r.fehlen.length && !nichtBestaetigt.length;
   r.grund = r.ok ? "" : [...r.fehlen, ...nichtBestaetigt].join(" ; ");
   // ⑦ Ce que le moyeu laisse dans le monde, dit une fois pour toutes.
-  r.laesst_im_monde = "trois Kästen « BE-EL2 … » (jeudi et vendredi de la semaine du geste), m01/m02 confirmes a leur place sur leurs Schichten du moyeu (source « telefon », motif " + grundMarke("be-hub-bestaetigung", g) + "), l A-Nummer " + HUB_ANR + " (elle entre dans les « unbekannte Nummern » des Projekte tant que le Kasten vit), les cloches de nouvelle Schicht et de confirmation chez ces hommes. Retrait : `beHubAbbauen`, a la toute fin.";
+  r.laesst_im_monde = "trois Kästen « BE-EL2 … » (jeudi et vendredi de la semaine du geste ; le Probekasten aussi le samedi, m01 seul, pour la Freigabe-Probe), m01/m02 confirmes a leur place sur leurs Schichten du moyeu (source « telefon », motif " + grundMarke("be-hub-bestaetigung", g) + "), l A-Nummer " + HUB_ANR + " (elle entre dans les « unbekannte Nummern » des Projekte tant que le Kasten vit), les cloches de nouvelle Schicht et de confirmation chez ces hommes. Retrait : `beHubAbbauen`, a la toute fin.";
   return r;
 }
 
@@ -2376,8 +2510,12 @@ export async function beHubAbbauen(page, o, g) {
 
 /** Pour les lots voisins : les noms du contrat, et les portes du plan. */
 export const BE_HUB = { m01: HUB_M01, m02: HUB_M02, anr: HUB_ANR, kunde: HUB_KUNDE,
-  titel: titelVon, zielTitel: zielTitelVon, anfTitel: anfTitelVon, spalte: spalteVon, zweiteSpalte: zweiteSpalteVon };
-export { arbeitsWoche, eigeneKarten, kastenOeffnen, teamZeilen, spaltenTag };
+  titel: titelVon, zielTitel: zielTitelVon, anfTitel: anfTitelVon, spalte: spalteVon, zweiteSpalte: zweiteSpalteVon,
+  // 24.09 : le samedi de la Freigabe-Probe (null quand il ne suit pas le vendredi).
+  samstag: samstagSpalteVon };
+// 24.09 : `farbeAufKarte` sert aussi gf-2 (la couleur de m01 le samedi, avant
+// et apres l accord du conge de la Freigabe-Probe).
+export { arbeitsWoche, eigeneKarten, kastenOeffnen, teamZeilen, spaltenTag, farbeAufKarte };
 
 // ============================================================
 //  LA TABLE DES GESTES. L ordre est celui de la chaine : la creation

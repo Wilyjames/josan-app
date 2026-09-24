@@ -57,6 +57,10 @@ export function useSonstigeAntraege() {
       // et annuler une coupe de Vorschuss déjà écrite sur la paie.
       genehmigungZuruecknehmen: aktion((a) => sonstigeAntraegeRepository.genehmigungZuruecknehmen(a)),
       abzugStornieren: aktion((a) => sonstigeAntraegeRepository.abzugStornieren(a)),
+      // 24.09.2026 — ordre de Wilfrid (100 % Seitenabdeckung) : le demandeur
+      // (ou la Disposition) retire un Tausch AVANT toute décision — statut
+      // « kollege » ou « beantragt » seulement.
+      tauschZurueckziehen: aktion((a) => sonstigeAntraegeRepository.tauschZurueckziehen(a)),
       // …et celles de la ronde 7 : sortir une demande de la corbeille, et
       // reprendre la réponse d'un collègue.
       antragWiederherstellen: aktion((a) => sonstigeAntraegeRepository.antragWiederherstellen(a)),

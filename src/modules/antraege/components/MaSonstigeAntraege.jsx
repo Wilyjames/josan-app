@@ -313,6 +313,32 @@ export default function MaSonstigeAntraege({ me, mitarbeiter = [], week, toast, 
         : tt("Absage gesendet"));
     } catch (e) { toast && toast(tt(e.message), "err"); }
   };
+  // ============================================================
+  //  24.09.2026 — ORDRE DE WILFRID (100 % Seitenabdeckung) : LE DEMANDEUR
+  //  RETIRE SA PROPRE DEMANDE, AVANT TOUTE DÉCISION.
+  //
+  //  « MEINE TAUSCHANTRÄGE » (plus bas) n'affichait la carte que pour la
+  //  LIRE : ni au statut « kollege » (elle bloquait la case chez le
+  //  collègue nommé), ni au statut « beantragt » (avant l'examen de la
+  //  Disposition), le demandeur n'avait un seul geste. La porte
+  //  `tauschZurueckziehen` (repository.js) exige un motif — la boîte de la
+  //  maison le capture, comme `kollegeAntwort` (nein) juste au-dessus.
+  // ============================================================
+  const tauschZurueckziehen = async (a) => {
+    const r = await frage({
+      titel: tt("Schichttausch-Antrag zurückziehen?"),
+      text: (a.schichtRef && a.schichtRef.label) || a.grund || "",
+      details: tt("Der Antrag wird geschlossen. Dein Kollege und die Einsatzleitung werden benachrichtigt."),
+      gefahr: true,
+      okLabel: tt("Antrag zurückziehen"),
+      eingabe: { label: tt("Grund"), pflicht: true },
+    });
+    if (!r || !r.ok) return;
+    try {
+      await sa.tauschZurueckziehen({ id: a.id, akteur: me.id, grund: String(r.text || "").trim() });
+      toast && toast("↩ " + tt("Antrag zurückgezogen"));
+    } catch (e) { toast && toast(tt(e.message), "err"); }
+  };
   if (!me) return <div className="hint">{tt("Kein Mitarbeiter.")}</div>;
   return (
     <div className="kf-lt">
@@ -396,7 +422,12 @@ export default function MaSonstigeAntraege({ me, mitarbeiter = [], week, toast, 
                         que celui qui la décide. Un montant s'écrit d'une seule
                         façon dans la maison. */}
                     {a.betrag != null && <span className="kf-chip grau">{euro(a.betrag)}</span>}
-                    <span className={"kf-chip " + st.farbe}>{tt(st.label)}</span></div>
+                    {/* 24.09.2026 — la CLASSE (st.farbe) ne distingue pas
+                        kollege/beantragt/rueckfrage (les trois rendaient
+                        « orange ») : une recette qui la lisait ne pouvait pas
+                        les séparer. `data-status` porte la clé, jamais le mot
+                        traduit — aucun changement visuel. */}
+                    <span className={"kf-chip " + st.farbe} data-status={st.key}>{tt(st.label)}</span></div>
                   {a.grund && <div className="kf-item-g">{a.grund}</div>}
                   {a.bearbeitungNotiz && <div className="kf-item-g">📝 {a.bearbeitungNotiz}</div>}
                   {/* 03.09.2026 — « entfallen » SANS SON MOTIF ne dirait rien :
@@ -404,6 +435,15 @@ export default function MaSonstigeAntraege({ me, mitarbeiter = [], week, toast, 
                       refusé. Le motif vient du magasin (donc traduit par
                       tt(), comme les messages d'erreur du formulaire). */}
                   {a.entfallenGrund && <div className="kf-item-g">⚠️ {tt(a.entfallenGrund)}</div>}
+                  {/* 24.09.2026 — le seul geste que ce demandeur n'avait pas :
+                      retirer sa propre demande avant toute décision. */}
+                  {a.typ === "tausch" && ["kollege", "beantragt"].includes(a.status) &&
+                    <div className="kf-lt-akt no-print">
+                      <button className="btn-ghost sm" disabled={nurLesen}
+                        title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined}
+                        onClick={() => { if (nurLesen) return; tauschZurueckziehen(a); }}>
+                        ↩ {tt("Zurückziehen")}</button>
+                    </div>}
                 </div>
               );
             })}

@@ -1080,8 +1080,13 @@ export default function LnManagementView(props) {
           onWoche={props.setWi ? (zielWi) => props.setWi(zielWi) : null} />}
 
       {/* ---------- Tankbelege → Baustellenkasten (Wortlaut §94/§131/§139) ---------- */}
+      {/* 24.09.2026 — même domaine « ln » que `darfEntscheidungZurueck`
+          ci-dessus (roles.js, torWache("ln", …) au repository gate déjà la
+          même matrice) : freigeben/verwerfen un Vorschlag est une décision
+          LN comme une autre, pas un droit à part. */}
       {seg === "tankbelege" &&
-        <TankbelegZuordnung mgmt={mgmt} kaesten={kaestenDerWoche(week)} tankbelege={tankbelege} week={week} toast={toast} />}
+        <TankbelegZuordnung mgmt={mgmt} kaesten={kaestenDerWoche(week)} tankbelege={tankbelege} week={week} toast={toast}
+          darfFreigeben={darfEntscheidungZurueck} />}
 
       {/* ---------- Canal groupe Sakras (Wortlaut §14) ---------- */}
       {seg === "kanal" &&
@@ -1246,7 +1251,7 @@ export default function LnManagementView(props) {
 //    · ZEITRAUM  — tous les Kästen d'un Leistungszeitraum von→bis (§131) ;
 //    · A-NUMMER  — tous les Kästen portant l'A-Nummer, éventuellement ∩ Zeitraum (§139).
 // ============================================================
-function TankbelegZuordnung({ mgmt, kaesten = [], tankbelege = [], week = null, toast }) {
+function TankbelegZuordnung({ mgmt, kaesten = [], tankbelege = [], week = null, toast, darfFreigeben = false }) {
   const [pickFor, setPickFor] = useState(null);   // belegId ciblé
   const [modus, setModus] = useState("manuell");  // manuell | zeitraum | anr
   const [pickKey, setPickKey] = useState("");
@@ -1422,8 +1427,21 @@ function TankbelegZuordnung({ mgmt, kaesten = [], tankbelege = [], week = null, 
                   <span className="b w150">⛽ {b.maName}</span>
                   <span>{eur(b.belegBetrag)}</span>
                   <span className="grow fns">{b.note ? "📝 „" + b.note + "“" : b.fahrt || ""}</span>
+                  {/* 24.09.2026 — ORDRE DE WILFRID (100 % Seitenabdeckung),
+                      fiche d'Abbildung `lnb-tankbeleg` : une proposition
+                      MACHINE (b.vorschlagOffen, management.js) se lisait
+                      comme une attribution déjà actée — même chip vert, même
+                      « aufheben » — alors qu'AUCUN chiffre ne la compte
+                      encore (Wortlaut 25.07, §34). Les deux portes existaient
+                      (managementRepository.js), rien ne les appelait. */}
+                  {b.vorschlagOffen &&
+                    <span className="wchip amber">⏳ {tt("Vorschlag — noch nicht freigegeben")}</span>}
                   <button className="linkbtn" onClick={() => start(b)}>✎ {tt("ändern")}</button>
                   <button className="linkbtn" onClick={() => oeffnen(b)}>⬇ {tt("öffnen")}</button>
+                  {b.vorschlagOffen && darfFreigeben &&
+                    <button className="linkbtn" onClick={() => mgmt.tankbelegZuordnungFreigeben(b)}>✓ {tt("freigeben")}</button>}
+                  {b.vorschlagOffen && darfFreigeben &&
+                    <button className="linkbtn del" onClick={() => mgmt.tankbelegZuordnungVerwerfen(b)}>✕ {tt("verwerfen")}</button>}
                   <button className="linkbtn del" onClick={() => mgmt.tankbelegAufheben(b)}>✕ {tt("aufheben")}</button>
                 </div>))}
               {g.belege.map((b) => <div key={b.belegId + "-p"}>{PickPanel(b)}</div>)}

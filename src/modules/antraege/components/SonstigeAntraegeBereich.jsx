@@ -120,6 +120,27 @@ export function AntragKarte({ a, sa, drole, toast, mitarbeiter, tauschAnwenden }
     } catch (e) { toast && toast(tt(e.message), "err"); }
   };
 
+  // ============================================================
+  //  24.09.2026 — ORDRE DE WILFRID (100 % Seitenabdeckung) : LA DISPOSITION
+  //  N'AVAIT AUCUN BOUTON SUR UN TAUSCH « KOLLEGE ».
+  //
+  //  Mesuré à l'écran : ["beantragt","pruefung","rueckfrage"] (plus bas)
+  //  boutonne seul le bloc d'actions — un Tausch qui « wartet auf die
+  //  Zusage des Kollegen » n'a longtemps eu droit qu'à cette ligne muette.
+  //  Deux Tausch de sonde sont restés ouverts depuis le 17.09, la case du
+  //  demandeur bloquée sans que la Disposition puisse y toucher. La porte
+  //  exige un motif — même verrou que `zuruecknehmen`/`kollegeAntwortZurueck`
+  //  juste au-dessus : le champ `notiz` est partagé, la porte se garde par
+  //  `kannBearbeiten`, comme les autres actes de ce Tausch sur cette carte.
+  // ============================================================
+  const tauschDispoZurueckziehen = async () => {
+    if (!clean(notiz)) return toast && toast(tt("Grund ist Pflicht"), "warn");
+    try {
+      await sa.tauschZurueckziehen({ id: a.id, grund: notiz, akteur: drole, rolle: drole });
+      toast && toast("✕ " + tt("Antrag zurückgezogen"));
+      setNotiz("");
+    } catch (e) { toast && toast(tt(e.message), "err"); }
+  };
   // 04.09.2026 (ronde 7) — reprendre la réponse du collègue. Le magasin
   // refuse sans droit, sans motif, sur un tausch déjà inscrit au plan ou déjà
   // tranché ; l'écran dit le refus au lieu de l'avaler.
@@ -224,8 +245,22 @@ export function AntragKarte({ a, sa, drole, toast, mitarbeiter, tauschAnwenden }
         </div>}
       {a.status === "genehmigt" && Array.isArray(a.abzuege) && a.abzuege.length > 0 &&
         <div className="fns">💶 {tt("Vom Lohn abgezogen")} — {tt("Stornieren")}: {tt("Lohn")}</div>}
-      {a.status === "kollege" &&
-        <div className="fns">⏳ {tt("Wartet auf die Zusage von")} {maName(mitarbeiter, a.zielMitarbeiterId)}</div>}
+      {a.status === "kollege" && (
+        <div className="antrag-kollege-antwort">
+          <div className="fns">⏳ {tt("Wartet auf die Zusage von")} {maName(mitarbeiter, a.zielMitarbeiterId)}</div>
+          {/* 24.09.2026 — le seul geste qui manquait à cette carte : la
+              Disposition retire un Tausch qui attend encore le collègue, au
+              lieu de le laisser dormir sur sa case. */}
+          {kannBearbeiten(drole, a.typ) &&
+            <div className="kf-lt-akt no-print" style={{ flexWrap: "wrap" }}>
+              <label className="lbl grow" style={{ minWidth: 0 }}>{tt("Grund (Pflicht)")}
+                <textarea className="inp ta" rows={3}
+                  value={notiz} onChange={(e) => setNotiz(e.target.value)} /></label>
+              <button className="btn-ghost sm" disabled={!clean(notiz)}
+                title={clean(notiz) ? "" : tt("Grund ist Pflicht")}
+                onClick={tauschDispoZurueckziehen}>✕ {tt("Zurückziehen (Dispo)")}</button>
+            </div>}
+        </div>)}
       {/* 04.09.2026 (ronde 7) — LA PAROLE DU COLLÈGUE SE REPREND. Son refus
           ferme l'Antrag et la Dispo pouvait déjà le rouvrir — mais la réponse
           elle-même restait gravée sur la ligne : l'échange redémarrait avec

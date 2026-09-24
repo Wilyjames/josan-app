@@ -380,7 +380,11 @@ export default function MeineAnfragen({ me, toast, nurLesen = false }) {
                   ? "⭐ " + tt("Besonderheit")
                   : "🛠 " + ((a.schichtInfo && a.schichtInfo.baustelle) || tt("Schicht"))}
               </b>
-              <span className={"kf-chip " + st.farbe}>{tt(st.label)}</span>
+              {/* 24.09.2026 — même geste que MaSonstigeAntraege.jsx : la
+                  CLASSE (st.farbe) ne distingue pas tous les statuts entre
+                  eux ; `data-status` porte la clé de `statusInfo`, jamais le
+                  mot traduit — aucun changement visuel. */}
+              <span className={"kf-chip " + st.farbe} data-status={st.key}>{tt(st.label)}</span>
               {fehlt && <span className="kf-chip rot">🧾 {tt("Tankbeleg fehlt")}</span>}
               <span className="kf-item-d">{tsLabel(a.createdAt)}</span>
             </div>

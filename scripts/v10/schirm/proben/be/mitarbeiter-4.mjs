@@ -85,8 +85,11 @@
 //  relevés à zéro séparés de 700 ms.
 //  ─────────────────────────────────────────────────────────────
 import { warten, schreibungenAbwarten } from "../_vt2609-kampagne.mjs";
-import { maTabZu } from "../_vt2609-antraege-gemeinsam.mjs";
+import { maTabZu, MA_TAB_ANTRAEGE } from "../_vt2609-antraege-gemeinsam.mjs";
 import { MA_TAB_PROFIL, frageBoxAusfuellen } from "../_rz-fg-gemeinsam.mjs";
+// 24.09.2026 — la Freigabe-Probe (semoirs SAAT en fin de fichier) : la
+// modale AntragModal du Mitarbeiter, visee par position et par valeur.
+import { MA_TAB, modalSelect, modalDatum, modalTextarea, modalSenden } from "../_vt2609-frei-gemeinsam.mjs";
 
 // ------------------------------------------------------------
 //  ①  L'INSTRUMENT : un seul `page.evaluate`, côté page, pour lire,
@@ -1897,6 +1900,302 @@ export const GESTE = {
             ? ` ; la ligne « ${cible.titel} » est pourtant passée à « erledigt » — c'est l'accusé de la NOTIFICATION, pas une Bestätigung : \`onEntscheidung\` rend \`true\` sans rien écrire quand la notification ne porte pas de Schicht précise (ziel.block/tag absents, App.jsx l.13540)`
             : ` ; la ligne « ${cible.titel} » reste « ${zeile ? zeile.klasse : "introuvable"} » (erledigt avant le clic : ${erledigtVorher})`) };
     }
+    return { statut: "PASS", lu };
+  },
+};
+
+// ============================================================
+//  24.09.2026 — LA FREIGABE-PROBE, COTE m01 (decision n°5 : « fais tout pour
+//  avoir 100 % », variante SANS PAIE). Deux semoirs SAAT, jamais comptes dans
+//  les 469 : be-lauf les joue par `--saat <nom>` sous m01 et les inscrit dans
+//  SAAT-BE-mitarbeiter.jsonl.
+//
+//  « urlaub-samstag » (nach-vorspiel, APRES be-hub, AVANT l accord de la
+//  chefin et le profil einsatzleiter) : m01 demande un Urlaub pour le SAMEDI
+//  10.10, jour ou le moyeu le pose seul sur le Probekasten BE-EL2. L Anmerkung
+//  porte la marque « BE-EL2 Freigabe-Probe » : c est elle, avec le 10.10 et le
+//  nom, que gf-2 cherche pour accorder, et rien d autre.
+//   · LE FORMULAIRE ACCEPTE UN SAMEDI (lu dans le code) : AntragModal.ok
+//     (App.jsx:15406-15453) n exige qu une date presente et bien FORMEE
+//     (`abwesenheitDatumFehler`, abwesenheit/logic.js:539-548) ; `submit`
+//     (App.jsx:13504-13611) et `abwesenheitTor.erfassen`
+//     (abwesenheit/repository.js:92-117) ne jugent que la forme, le
+//     chevauchement de MEME type et le doublon. Aucun jour de la semaine
+//     n est refuse ; le DatumFeld ne borne rien (components/DatumFeld.jsx).
+//   · LE DEPOT SEUL NE CHANGE RIEN : ni jour decompte ni Freigabe tant que
+//     personne n accorde (`urlaubGenehmigtWirkung` n est appelee qu a
+//     l accord, App.jsx:8433-8434), et accorder un samedi ne decompte rien
+//     (`urlaubstage`, verwaltung/logic.js:974-985).
+//   · LA PORTE DE RETOUR N EST PAS CHEZ LE SALARIE : son ecran n a ni retrait
+//     ni suppression (MaAntraege, App.jsx:15078-15088, la liste seule). Le
+//     retour est la decision du bureau — « Ablehnen » tant que la demande est
+//     ouverte, « → stornieren » une fois accordee (App.jsx:8554-8602) —, et
+//     c est gf-2 qui la mesure avant d accorder (les deux portes de decision
+//     sur la ligne prouvent la troisieme, meme `darfEntscheiden`).
+//   · IDEMPOTENT : une demande marquee encore vivante (eingereicht,
+//     in_pruefung, rueckfrage, genehmigt — la CLASSE de sa pastille
+//     `.st-chip`, App.jsx:15087) se relit, rien n est repose. Une demande
+//     « storniert » ou « abgelehnt » d une pose precedente n empeche pas une
+//     pose neuve : la garde du chevauchement ne compte que les absences en
+//     vigueur ou demandees (abwesenheit/logic.js:448-475).
+//
+//  « urlaub-samstag-quittung » (fin de tour, RETRAIT, apres
+//  gf:urlaub-samstag-storno) : m01 relit le retour de son cote — sa demande
+//  « storniert » et plus aucune vivante, le samedi de son plan sans la
+//  pastille d absence, la cloche « Urlaub storniert » que `urlaubStornieren`
+//  lui envoie (verwaltung/repository.js:2336-2341, texte « 2026-10-10 →
+//  2026-10-10 — <motif> ») ; puis un rechargement, et la demande relue.
+// ============================================================
+const FP_MARKE = "BE-EL2 Freigabe-Probe";
+const FP_TAG = "2026-10-10";
+/** Le quantieme du samedi, tel que `.mday-date b` l ecrit (App.jsx:14454). */
+const FP_QUANTIEME = "10";
+/** Le debut du nom du Kasten du moyeu (einsatzleiter-2, `titelVon`). */
+const FP_KASTEN = "BE-EL2 Probekasten";
+/** Les etats d une demande qui TIENNENT la pose (classe de `.st-chip`). */
+const FP_LEBEND = ["eingereicht", "in_pruefung", "rueckfrage", "genehmigt"];
+const FP_SEK = 240;
+
+/** SES demandes de la Freigabe-Probe : la marque et le 10.10 dans la MEME
+ *  ligne ; le statut est la CLASSE de la pastille, jamais son mot traduit. */
+const fpMeineLesen = (page) => page.evaluate(({ marke, tag }) => {
+  const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+  const zeilen = [...document.querySelectorAll(".antr-list .antr-item")].map((it) => {
+    const t = n(it.innerText);
+    const kl = String(((it.querySelector(".st-chip") || {}).className) || "").split(/\s+/).filter((k) => k && k !== "st-chip");
+    return { texte: t.slice(0, 260), status: kl[0] || "", unser: t.includes(marke) && t.includes(tag) };
+  });
+  return { grille: !!document.querySelector(".antr-btns"), alle: zeilen.length, zeilen: zeilen.filter((z) => z.unser) };
+}, { marke: FP_MARKE, tag: FP_TAG });
+
+/** Le samedi de SON plan : la colonne dont le quantieme est « 10 » (jamais le
+ *  repli sur « aujourd hui »), ses cartes, et la pastille d absence
+ *  (`.mday-h .wchip.blue`, App.jsx:14456). `null` tant que le plan n a rendu
+ *  aucune colonne. */
+const fpPlanSamstag = (page) => page.evaluate(({ q, kasten }) => {
+  const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+  const tage = [...document.querySelectorAll(".mday")];
+  if (!tage.length) return null;
+  const tag = tage.find((d) => n((d.querySelector(".mday-date b") || {}).textContent).replace(/^0/, "") === q);
+  if (!tag) return { tag: false, tage: tage.map((d) => n((d.querySelector(".mday-date b") || {}).textContent)) };
+  const karten = [...tag.querySelectorAll(".mcard")].map((k) => ({
+    baustelle: n((k.querySelector(".mc-t b") || {}).textContent), uhrzeit: n((k.querySelector(".mc-time") || {}).textContent),
+    pille: n((k.querySelector(".bst-pill") || {}).textContent), klasse: String(k.className || "") }));
+  return { tag: true, karten, unsere: karten.filter((k) => k.baustelle.startsWith(kasten)),
+    abwesend: !!tag.querySelector(".mday-h .wchip.blue") };
+}, { q: FP_QUANTIEME, kasten: FP_KASTEN });
+
+/** La file locale d ecritures de `state:antraege` (voir mitarbeiter-2,
+ *  `ausstandLesen`) : une entree restee apres que la page a fini d ecrire
+ *  dit que le serveur n a pas garde ce que l ecran montre. */
+const fpAusstand = (page) => page.evaluate(() => {
+  let o;
+  try { o = JSON.parse(localStorage.getItem("ausstand:schreiben") || "{}") || {}; } catch { return { lesbar: false, eintraege: [] }; }
+  return { lesbar: true, eintraege: Object.entries(o).filter(([k]) => /state:antraege$/.test(k)).map(([k, v]) => ({ key: k, grund: (v && v.grund) || "netz" })) };
+}).catch(() => ({ lesbar: false, eintraege: [] }));
+
+/** L onglet voulu, et la PREUVE qu on y est (la grille des Anträge, ou les
+ *  colonnes du plan). Quitte d abord un sous-ecran de MaAntraege (« ‹ »). */
+async function fpTab(page, idx) {
+  await tabbarAbwarten(page, 40);
+  await maTabZu(page, idx);
+  const fin = Date.now() + 60000;
+  for (;;) {
+    const etat = await page.evaluate((plan) => {
+      if (plan) return { ok: document.querySelectorAll(".mday, .mdays").length > 0 };
+      if (document.querySelector(".antr-btns")) return { ok: true };
+      const z = [...document.querySelectorAll(".kf-head .linkbtn")].find((b) => String(b.innerText || "").trim().startsWith("‹"));
+      if (z && !z.disabled) { z.click(); return { ok: false, zurueck: true }; }
+      return { ok: false };
+    }, idx === MA_TAB.plan).catch(() => ({ ok: false }));
+    if (etat.ok) return { ok: true };
+    if (Date.now() > fin) return { ok: false, grund: `l onglet n° ${idx + 1} du tabbar ne rend pas son ecran en 60 s` };
+    await warten(600);
+  }
+}
+
+/** Ses demandes, lues deux fois (une liste vide peut etre une liste pas
+ *  encore montee), attendues jusqu a `pruefen` ou `sekunden`. */
+async function fpMeineAbwarten(page, pruefen = () => true, sekunden = 20) {
+  const t0 = Date.now();
+  let r = null;
+  for (;;) {
+    r = await fpMeineLesen(page).catch(() => null);
+    if (r && r.grille && pruefen(r) && Date.now() - t0 > 1200) return { ok: true, lu: r, s: Math.round((Date.now() - t0) / 1000) };
+    if (Date.now() - t0 > sekunden * 1000) return { ok: false, lu: r, s: Math.round((Date.now() - t0) / 1000) };
+    await warten(800);
+  }
+}
+
+/** Un rechargement, UN SEUL, apres DEUX releves d ecritures a zero. */
+async function fpNeuLaden(page, idx) {
+  const ruhe = await schreibungenRuhen(page, FP_SEK);
+  if (!ruhe.ok) return { ok: false, ruhe, grund: `la page ecrit encore apres ${FP_SEK} s : on ne recharge pas par-dessus une ecriture` };
+  try { await page.reload({ waitUntil: "networkidle2" }); } catch (e) { return { ok: false, ruhe, grund: `rechargement : ${String((e && e.message) || e).slice(0, 120)}` }; }
+  const tab = await fpTab(page, idx);
+  return tab.ok ? { ok: true, ruhe } : { ok: false, ruhe, grund: tab.grund };
+}
+
+/** Les lignes de la cloche qui portent la periode du storno (`.nc-x` rend
+ *  `tt(n.text)`, NotificationCenter.jsx:210 ; le texte est
+ *  « 2026-10-10 → 2026-10-10 — <motif> », des chiffres ISO). */
+const fpGlockeLesen = (page) => page.evaluate((tag) => {
+  const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+  const panel = document.querySelector(".nbell-panel");
+  if (!panel) return { offen: false, treffer: [] };
+  const periode = `${tag} → ${tag}`;
+  const treffer = [...panel.querySelectorAll(".nc-item")].map((it) => ({
+    x: [...it.querySelectorAll(".nc-x")].map((e) => n(e.innerText)).join(" · "),
+    klasse: String(it.className || "") })).filter((z) => z.x.includes(periode));
+  return { offen: true, anzahl: panel.querySelectorAll(".nc-item").length, treffer: treffer.map((z) => ({ x: z.x.slice(0, 200), klasse: z.klasse })) };
+}, FP_TAG);
+
+export const SAAT = {
+  "urlaub-samstag": async (page, o, g) => {
+    const lu = { marke: FP_MARKE, tag: FP_TAG };
+    // ① LA PRECONDITION : le samedi du moyeu dans SON plan (be-hub, avant).
+    const p = await fpTab(page, MA_TAB.plan);
+    if (!p.ok) return { statut: "BLOCKED", lu, grund: p.grund };
+    let plan = null;
+    const tp = Date.now();
+    for (;;) {
+      plan = await fpPlanSamstag(page).catch(() => null);
+      if (plan && plan.tag && plan.unsere.length) break;
+      if (Date.now() - tp > 60000) break;
+      await warten(1000);
+    }
+    lu.plan_samstag = plan;
+    if (!plan || !plan.tag || !plan.unsere.length) {
+      return { statut: "BLOCKED", lu,
+        grund: `aucune Schicht « ${FP_KASTEN} … » le samedi ${FP_QUANTIEME} dans le plan de ce Mitarbeiter (${plan ? (plan.tag ? `${plan.karten.length} carte(s) ce jour-la` : `jours rendus : ${(plan.tage || []).join(", ")}`) : "plan non rendu"}) — precondition : le semoir SAAT einsatzleiter:be-hub (samedi du Probekasten, m01 seul), joue avant celui-ci` };
+    }
+
+    // ② SES DEMANDES : une demande marquee encore vivante se RELIT.
+    const a = await fpTab(page, MA_TAB_ANTRAEGE);
+    if (!a.ok) return { statut: "BLOCKED", lu, grund: a.grund };
+    const vor = await fpMeineAbwarten(page);
+    lu.vorher = vor.lu;
+    const lebend = ((vor.lu && vor.lu.zeilen) || []).find((z) => FP_LEBEND.includes(z.status)) || null;
+    if (lebend) {
+      const file = await fpAusstand(page);
+      if (!file.lesbar || file.eintraege.length) {
+        return { statut: "BLOCKED", lu: { ...lu, ausstand: file },
+          grund: "la demande marquee se relit, mais la file locale d ecritures de state:antraege n est pas vide (ou illisible) : ce que l ecran montre peut ne venir que du navigateur" };
+      }
+      return { statut: "PASS", lu: { ...lu, wiedergelesen: true, zeile: lebend,
+        hinweis: "la demande de la Freigabe-Probe d un tour precedent est encore vivante : relue, rien n est repose" } };
+    }
+
+    // ③ LA PORTE DE DEPOT, lue avant d etre poussee (une vue empruntee la
+    //    desarme, n°303) : `[data-testid=antrag-urlaub]`, App.jsx:15052.
+    const tuer = await page.evaluate(() => {
+      const b = document.querySelector('.antr-btns [data-testid="antrag-urlaub"]');
+      return b ? { da: true, aus: !!b.disabled, titel: String(b.title || "") } : { da: false };
+    });
+    if (!tuer.da) return { statut: "BLOCKED", lu, grund: "aucune porte 🏖 ([data-testid=antrag-urlaub]) dans .antr-btns" };
+    if (tuer.aus) return { statut: "BLOCKED", lu, grund: `la porte 🏖 est DESARMEE${tuer.titel ? ` — « ${tuer.titel} »` : ""} : vue empruntee, le depot n est pas offert a ce lecteur` };
+    await page.evaluate(() => { const b = document.querySelector('.antr-btns [data-testid="antrag-urlaub"]'); b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); });
+    const t0 = Date.now();
+    let modal = false;
+    while (!modal && Date.now() - t0 < 15000) {
+      modal = await page.evaluate(() => !!document.querySelector(".modal-bg .modal:not(.frage-box)"));
+      if (!modal) await warten(400);
+    }
+    if (!modal) return { statut: "FAIL", lu, grund: "la porte 🏖 a ete cliquee mais la modale AntragModal (.modal-bg .modal, hors boite) ne s est pas ouverte en 15 s" };
+    const felder = {
+      art: await modalSelect(page, 0, "Urlaub"),
+      von: await modalDatum(page, 0, FP_TAG),
+      bis: await modalDatum(page, 1, FP_TAG),
+      anmerkung: await modalTextarea(page, 0, `${FP_MARKE} · Samstag ${FP_TAG} · Probe der Einsatz-Freigabe (BE-Lauf, kein Urlaubstag)`),
+    };
+    lu.felder = felder;
+    if (!felder.von || !felder.anmerkung) return { statut: "FAIL", lu, grund: `la modale ne prend pas ses champs (Von=${felder.von}, Anmerkung=${felder.anmerkung})` };
+    await warten(400);
+    const wache = await toastWache(page);
+    if (!await modalSenden(page)) return { statut: "FAIL", lu, grund: "le bouton d envoi de la modale (.m-actions button.btn-prim) est absent ou ferme" };
+
+    // ④ L EFFET : la modale se ferme sans refus, puis la ligne « eingereicht ».
+    const t1 = Date.now();
+    let schluss = null;
+    for (;;) {
+      const toasts = await page.evaluate((m) => (window.__beToasts || []).slice(m), wache).catch(() => []);
+      const err = toasts.find((t) => t.typ === "err");
+      const zu = await page.evaluate(() => !document.querySelector(".modal-bg .modal:not(.frage-box)")).catch(() => false);
+      if (err) { schluss = { refus: err.text, toasts }; break; }
+      if (zu) { schluss = { zu: true, toasts }; break; }
+      if (Date.now() - t1 > FP_SEK * 1000) { schluss = { toasts }; break; }
+      await warten(500);
+    }
+    lu.senden = schluss;
+    if (schluss.refus) {
+      // Le chevauchement nomme sa periode (« 10.10.26 — … », gabarit de
+      // `ueberschneidungZeitraum`) : un fait du monde, pas un defaut.
+      return { statut: /\d{2}[./]\d{2}[./]\d{2}/.test(schluss.refus) ? "BLOCKED" : "FAIL", lu, grund: `l ecran refuse le depot : « ${schluss.refus} »` };
+    }
+    if (!schluss.zu) return { statut: "FAIL", lu, grund: `la modale reste ouverte ${FP_SEK} s apres « Senden », sans refus lisible` };
+    const neu = await fpMeineAbwarten(page, (r) => r.zeilen.some((z) => z.status === "eingereicht"), FP_SEK);
+    lu.nachher = neu.lu;
+    if (!neu.ok) return { statut: "FAIL", lu, grund: `la modale s est fermee mais aucune ligne « ${FP_MARKE} » du ${FP_TAG} ne se relit « eingereicht » (classe de .st-chip) en ${neu.s} s` };
+
+    // ⑤ UN rechargement, puis la ligne relue, et la file locale vide.
+    const nl = await fpNeuLaden(page, MA_TAB_ANTRAEGE);
+    lu.neuladen = nl;
+    if (!nl.ok) return { statut: "BLOCKED", lu, grund: nl.grund };
+    const wieder = await fpMeineAbwarten(page, (r) => r.zeilen.some((z) => z.status === "eingereicht"), FP_SEK);
+    lu.nach_neuladen = wieder.lu;
+    if (!wieder.ok) return { statut: "FAIL", lu, grund: "apres le rechargement, la demande de la Freigabe-Probe ne se relit plus « eingereicht »" };
+    const file = await fpAusstand(page);
+    lu.ausstand = file;
+    if (!file.lesbar || file.eintraege.length) {
+      return { statut: file.eintraege.some((e) => e.grund === "verweigert" || e.grund === "kollision") ? "FAIL" : "BLOCKED", lu,
+        grund: "la demande se relit apres le rechargement, mais la file locale d ecritures de state:antraege n est pas vide : le serveur ne l a pas gardee (src/lib/storage.js : sGet sert la file)" };
+    }
+    return { statut: "PASS", lu };
+  },
+
+  "urlaub-samstag-quittung": async (page) => {
+    const lu = { marke: FP_MARKE, tag: FP_TAG };
+    // ① SES demandes : « storniert », et plus aucune vivante.
+    const a = await fpTab(page, MA_TAB_ANTRAEGE);
+    if (!a.ok) return { statut: "BLOCKED", lu, grund: a.grund };
+    const r = await fpMeineAbwarten(page, (x) => x.zeilen.some((z) => z.status === "storniert") && !x.zeilen.some((z) => FP_LEBEND.includes(z.status)), FP_SEK);
+    lu.antraege = r.lu;
+    if (!r.ok) {
+      const lebend = ((r.lu && r.lu.zeilen) || []).filter((z) => FP_LEBEND.includes(z.status));
+      return { statut: lebend.length ? "BLOCKED" : "FAIL", lu,
+        grund: lebend.length
+          ? `la demande de la Freigabe-Probe est encore « ${lebend.map((z) => z.status).join(", ")} » : le retrait gf:urlaub-samstag-storno n a pas eu lieu (il se joue avant celui-ci, en fin de tour)`
+          : "aucune demande de la Freigabe-Probe ne se relit « storniert »" };
+    }
+    // ② SON plan : le samedi n est plus absent (la pastille bleue est partie).
+    const p = await fpTab(page, MA_TAB.plan);
+    const plan = p.ok ? await fpPlanSamstag(page).catch(() => null) : null;
+    lu.plan_samstag = plan;
+    if (plan && plan.tag && plan.abwesend) return { statut: "FAIL", lu, grund: `le samedi ${FP_QUANTIEME} porte encore la pastille d absence (.mday-h .wchip.blue) alors que la demande est « storniert »` };
+    // ③ LA cloche du storno.
+    const auf = await glockeOeffnen(page);
+    if (!auf.ok) return { statut: "BLOCKED", lu, grund: auf.grund };
+    await warten(1500);
+    lu.entfaltet = await glockeEntfalten(page);
+    const gl = await (async () => {
+      const t0 = Date.now();
+      for (;;) {
+        const x = await fpGlockeLesen(page).catch(() => null);
+        if (x && x.treffer.length) return { ok: true, lu: x };
+        if (Date.now() - t0 > FP_SEK * 1000) return { ok: false, lu: x };
+        if (x && !x.offen) { await glockeOeffnen(page); await warten(1200); await glockeEntfalten(page); }
+        await warten(1500);
+      }
+    })();
+    lu.glocke = gl.lu;
+    if (!gl.ok) return { statut: "FAIL", lu, grund: `aucune cloche « ${FP_TAG} → ${FP_TAG} » chez ce Mitarbeiter ${FP_SEK} s apres le storno : \`urlaubStornieren\` la lui envoie (verwaltung/repository.js:2336-2341)` };
+    // ④ UN rechargement, la demande relue « storniert ».
+    const nl = await fpNeuLaden(page, MA_TAB_ANTRAEGE);
+    lu.neuladen = nl;
+    if (!nl.ok) return { statut: "BLOCKED", lu, grund: nl.grund };
+    const w = await fpMeineAbwarten(page, (x) => x.zeilen.some((z) => z.status === "storniert") && !x.zeilen.some((z) => FP_LEBEND.includes(z.status)), FP_SEK);
+    lu.nach_neuladen = w.lu;
+    if (!w.ok) return { statut: "FAIL", lu, grund: "apres le rechargement, la demande de la Freigabe-Probe ne se relit plus « storniert » seule" };
     return { statut: "PASS", lu };
   },
 };
