@@ -1144,97 +1144,161 @@ async function verlaufSpurLesen(page, o, titel) {
 //  `zeileLesen`/`zeileKlick` du lot (fin de titre exacte) ne conviennent pas.
 // ============================================================
 const AUFGABE_ESKAL_PRAEFIX = "BE-TL eskal ";
+const ESKAL_SEK = 240;
 
-/** La ligne « BE-TL eskal … » de « Alle Aufgaben », trouvee par PREFIXE (le
- *  jour et le rang du titre varient a chaque semis, jamais le prefixe). */
-const aufgabeGesternZeile = (page) => page.evaluate((praefix) => {
+// ============================================================
+//  24.09.2026 — LE PREFIXE NE SE LISAIT JAMAIS : LE TITRE A L ECRAN PORTE
+//  L ICONE DE SA SOURCE.
+//
+//  MESURE. Tour 5 : « « BE-TL eskal 2026-10-06 #001 » a ete cree mais ne se
+//  relit pas par son prefixe ». Le registre SAAT-BE-teamleiter.jsonl dit
+//  pourquoi, dans `lu.anlegen.zeile.titel` : « 📌 BE-TL eskal 2026-10-06
+//  #001 ». `.taa-t` rend `{q.ic} {t.titel}` (TeamleiterBereich.jsx,
+//  AufgabeZeile ; `quelleInfo` de koordination/logic.js : 📌 zugewiesen,
+//  🤖 auto_vorschlag, ✍️ selbst) — ce lot l ecrit lui-meme plus haut, au-dessus
+//  de `zeileLesen` (« il FINIT donc par le titre »). `startsWith(praefix)` ne
+//  pouvait donc etre vrai sur AUCUNE ligne : la relecture « ratait » une ligne
+//  bien posee. Le « double espace » du motif (« BE-TL eskal  ») n est que le
+//  gabarit « ${PRAEFIX} » qui rend l espace final du prefixe : il n est pour
+//  rien dans l echec. Tour 6 : ne voyant pas #001, le semis a pose #002.
+//
+//  LA REPARATION. Le prefixe se compare au TITRE, icone de source retiree
+//  (tout ce qui precede la premiere lettre ou le premier chiffre). La ligne
+//  qui sert l ancre consommatrice se reconnait a des FAITS DE CLASSE, jamais a
+//  un mot : l icone 📌 (source « zugewiesen », exigee par
+//  `eskalationsFaelligeAufgaben`) et une pastille `amber` (offen/zugewiesen,
+//  l etat « unberuehrt » que la regle demande). Plusieurs lignes marquees ne
+//  sont plus une ambiguite pour le SEMIS : il n agit sur aucune, il constate
+//  que la precondition existe ; toutes sont listees dans `lu`, et le retrait
+//  les retire UNE PAR UNE par leur titre EXACT (rang #001, #002… : unique),
+//  chaque boite controlee sur ce titre. `zeileKlick` garde sa propre garde
+//  d ambiguite : deux lignes au meme titre exact ne recoivent aucun clic.
+// ============================================================
+/** Les lignes « BE-TL eskal … » de « Alle Aufgaben », lues dans le DOM.
+ *  Declaree a part : `page.evaluate` et `abwarten` la recoivent telle quelle. */
+function eskalZeilenAmSchirm(praefix) {
   const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+  const ohneIcon = (s) => n(s).replace(/^[^\p{L}\p{N}]+/u, "");
   const alle = [...document.querySelectorAll(".taa-zeile")];
-  const treffer = alle.filter((x) => n((x.querySelector(".taa-t") || {}).innerText).startsWith(praefix));
-  if (!treffer.length) return { da: false };
-  if (treffer.length > 1) {
-    return { da: false, mehrdeutig: true, treffer: treffer.length,
-      titel_auf_dem_schirm: treffer.map((x) => n((x.querySelector(".taa-t") || {}).innerText)) };
-  }
-  const z = treffer[0];
-  const chip = z.querySelector(".drow .dchip .wchip");
-  return {
-    da: true,
-    titel: n((z.querySelector(".taa-t") || {}).innerText),
-    status_text: chip ? n(chip.innerText) : null,
-    status_klasse: chip ? String(chip.className) : null,
-    meta: n((z.querySelector(".drow-sub") || {}).innerText).slice(0, 200),
-  };
-}, AUFGABE_ESKAL_PRAEFIX);
+  const zeilen = alle.map((z) => {
+    const roh = n((z.querySelector(".taa-t") || {}).innerText);
+    const titel = ohneIcon(roh);
+    if (!titel.startsWith(praefix)) return null;
+    const chip = z.querySelector(".drow .dchip .wchip");
+    const klasse = chip ? String(chip.className) : "";
+    return {
+      titel, roh,
+      zugewiesen: roh.startsWith("\u{1F4CC}"),
+      unberuehrt: /(^|\s)amber(\s|$)/.test(klasse),
+      status_klasse: klasse || null,
+      meta: n((z.querySelector(".drow-sub") || {}).innerText).slice(0, 200),
+    };
+  }).filter(Boolean);
+  return { zeilen_auf_dem_schirm: alle.length, zeilen };
+}
+const aufgabeGesternZeilen = (page) => page.evaluate(eskalZeilenAmSchirm, AUFGABE_ESKAL_PRAEFIX);
+
+/** Recharge UNE fois (ecritures parties d abord) et revient a « Alle
+ *  Aufgaben » peinte. Rend { ok, grund?, schreibungen }. */
+async function eskalNeuLaden(page, o) {
+  const schreibungen = await schreibungenAbwarten(page, ESKAL_SEK);
+  try { await page.reload({ waitUntil: "networkidle2" }); } catch { /* la navigation suivante tranche */ }
+  const nav = await zurAnsichtGemalt(page, o, "KOORDINATION", "Alle Aufgaben", "todosall", ESKAL_SEK);
+  return nav.ok ? { ok: true, schreibungen } : { ok: false, schreibungen, grund: `apres le rechargement, « Alle Aufgaben » : ${nav.grund}` };
+}
 
 /** LE SEMIS : relit une ligne deja posee (rien d ecrit), sinon en fabrique
- *  une neuve par le formulaire de l ancre « zuweisen ». */
+ *  une neuve par le formulaire de l ancre « zuweisen » et la relit par son
+ *  titre exact, par element (240 s), puis apres UN rechargement. */
 async function aufgabeGesternSaeen(page, o) {
   const nav = await zurAnsichtGemalt(page, o, "KOORDINATION", "Alle Aufgaben", "todosall");
   if (!nav.ok) return { statut: "BLOCKED", lu: { nav }, grund: `ecran « Alle Aufgaben » (todosall) non atteint : ${nav.grund}` };
   const tag = await heuteIso(page);
-  const vorher = await aufgabeGesternZeile(page);
-  if (vorher.mehrdeutig) {
-    return { statut: "FAIL", lu: { tag, zeile: vorher },
-      grund: `${vorher.treffer} lignes portent le prefixe « ${AUFGABE_ESKAL_PRAEFIX} » : une cible ambigue, ni relue ni reposee` };
-  }
-  if (vorher.da) {
-    return { statut: "PASS", lu: { tag, zeile: vorher,
-      wie: "une ligne « BE-TL eskal … » est deja posee : relue, rien d ecrit" } };
+  const vorher = await aufgabeGesternZeilen(page);
+  const tauglich = vorher.zeilen.filter((z) => z.zugewiesen && z.unberuehrt);
+  if (tauglich.length) {
+    return { statut: "PASS", lu: { tag, zeilen: vorher.zeilen,
+      wie: `${tauglich.length} ligne(s) « BE-TL eskal … » assignee(s) (📌) et encore ouverte(s) (pastille amber) : relue(s), rien d ecrit`
+        + (vorher.zeilen.length > 1 ? ` ; ${vorher.zeilen.length} lignes marquees en tout (residu des tours 5 et 6, ou la relecture ratait l icone) : aufgabe-gestern-abbau les retire toutes` : "") } };
   }
   const a = await aufgabeAnlegen(page, o, { marke: "eskal", tag,
     beschreibung: "VT2609 · bloc BE — semoir aufgabe-gestern (decision n°30 du pupitre) : Aufgabe posee sous une horloge anterieure pour que teamleiter-eskalation-aufgabe-fallige la trouve agee de plus de 24 h.",
     frist: null });
-  if (!a.ok) return { statut: "BLOCKED", lu: { tag, ...a }, grund: `precondition impossible : ${a.grund}` };
-  const nachher = await aufgabeGesternZeile(page);
-  if (!nachher.da) {
-    return { statut: "FAIL", lu: { tag, anlegen: a, nachher },
-      grund: `« ${a.titel} » a ete cree mais ne se relit pas par son prefixe « ${AUFGABE_ESKAL_PRAEFIX} »` };
+  if (!a.ok) return { statut: "BLOCKED", lu: { tag, vorher: vorher.zeilen, ...a }, grund: `precondition impossible : ${a.grund}` };
+  const suche = { praefix: AUFGABE_ESKAL_PRAEFIX, titel: a.titel };
+  const treffer = (arg) => {
+    const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+    const z = [...document.querySelectorAll(".taa-zeile")].find((x) =>
+      n((x.querySelector(".taa-t") || {}).innerText).replace(/^[^\p{L}\p{N}]+/u, "") === arg.titel);
+    if (!z || !arg.titel.startsWith(arg.praefix)) return null;
+    const chip = z.querySelector(".drow .dchip .wchip");
+    return { titel: arg.titel, roh: n((z.querySelector(".taa-t") || {}).innerText), status_klasse: chip ? String(chip.className) : null };
+  };
+  const gesehen = await abwarten(page, treffer, suche, ESKAL_SEK);
+  if (!gesehen) {
+    return { statut: "FAIL", lu: { tag, anlegen: a, nachher: await aufgabeGesternZeilen(page) },
+      grund: `« ${a.titel} » a ete cree mais ne se relit pas, par son titre sans l icone de source, ${ESKAL_SEK} s apres` };
   }
-  return { statut: "PASS", lu: { tag, titel: a.titel, zeile: nachher,
-    wie: "aucune ligne « BE-TL eskal … » trouvee : une Aufgabe assignee, sans Organisation, est posee sous l horloge de ce semoir" } };
+  const neu = await eskalNeuLaden(page, o);
+  if (!neu.ok) return { statut: "FAIL", lu: { tag, titel: a.titel, zeile: gesehen, schreibungen: neu.schreibungen }, grund: neu.grund };
+  const gehalten = await abwarten(page, treffer, suche, ESKAL_SEK);
+  if (!gehalten) {
+    return { statut: "FAIL", lu: { tag, titel: a.titel, zeile: gesehen, schreibungen: neu.schreibungen },
+      grund: `« ${a.titel} » se relisait avant le rechargement, plus apres (${ESKAL_SEK} s) : le serveur ne l a pas gardee` };
+  }
+  return { statut: "PASS", lu: { tag, titel: a.titel, zeile: gehalten, schreibungen: neu.schreibungen,
+    wie: "aucune ligne « BE-TL eskal … » assignee et ouverte : une Aufgabe assignee, sans Organisation, est posee sous l horloge de ce semoir, relue apres un rechargement" } };
 }
 
-/** LE RETRAIT : le 🗑 du poseur sur SA ligne (motif marque, comme
- *  teamleiter-aufgabe-loeschen), et son absence relue par prefixe. */
+/** LE RETRAIT : le 🗑 du poseur sur CHACUNE de ses lignes (titre exact,
+ *  motif marque, comme teamleiter-aufgabe-loeschen), chaque absence relue
+ *  par element, puis UN rechargement et plus aucune ligne au prefixe.
+ *  Aucune ligne a nous sur un ecran peint : PASS par relecture. */
 async function aufgabeGesternAbbauen(page, o) {
   const nav = await zurAnsichtGemalt(page, o, "KOORDINATION", "Alle Aufgaben", "todosall");
   if (!nav.ok) return { statut: "BLOCKED", lu: { nav }, grund: `ecran « Alle Aufgaben » (todosall) non atteint : ${nav.grund}` };
-  const zeile = await aufgabeGesternZeile(page);
-  if (!zeile.da) {
-    if (zeile.mehrdeutig) {
-      return { statut: "BLOCKED", lu: { zeile },
-        grund: `${zeile.treffer} lignes portent le prefixe « ${AUFGABE_ESKAL_PRAEFIX} » : le retrait ne vise jamais une cible ambigue` };
-    }
-    return { statut: "BLOCKED", lu: { zeile },
-      grund: `aucune ligne « ${AUFGABE_ESKAL_PRAEFIX}… » sur « Alle Aufgaben » : rien a retirer (deja retiree, ou jamais semee)` };
-  }
-  const titel = zeile.titel;
   const tag = await heuteIso(page);
-  const frei = await boxFreiMachen(page);
-  if (frei.war_offen && !frei.geschlossen) return { statut: "BLOCKED", lu: { box: frei, zeile }, grund: frei.grund };
-  const k = await zeileKlick(page, titel, IC.korb);
-  if (!k.ok) {
-    return { statut: "BLOCKED", lu: { box: frei, titel, zeile, klick: k },
-      grund: `le bouton « 🗑 » n est pas offert sur la ligne « ${titel} » : ${k.grund}` };
+  const vorher = await aufgabeGesternZeilen(page);
+  if (!vorher.zeilen.length) {
+    return { statut: "PASS", lu: { tag, zeilen_auf_dem_schirm: vorher.zeilen_auf_dem_schirm,
+      wie: `aucune ligne « ${AUFGABE_ESKAL_PRAEFIX}… » sur « Alle Aufgaben » peinte : rien a retirer` } };
   }
-  const box = await frageBestaetigen(page, { erwarteterTitel: titel,
-    grund: spur("aufgabe-gestern-abbau", tag, titel) });
-  if (!box.valide || box.boite_reste) {
-    return { statut: "FAIL", lu: { box: frei, titel, zeile, klick: k, boite: box },
-      grund: `la question de danger s est ouverte et n a pas pu etre confirmee : ${box.grund}` };
+  const retirees = [];
+  for (const zeile of vorher.zeilen) {
+    const titel = zeile.titel;
+    const frei = await boxFreiMachen(page);
+    if (frei.war_offen && !frei.geschlossen) return { statut: "BLOCKED", lu: { box: frei, retirees, zeile }, grund: frei.grund };
+    const k = await zeileKlick(page, titel, IC.korb);
+    if (!k.ok) {
+      return { statut: "BLOCKED", lu: { box: frei, titel, zeile, retirees, klick: k },
+        grund: `le bouton « 🗑 » n est pas offert sur la ligne « ${titel} » : ${k.grund}` };
+    }
+    const box = await frageBestaetigen(page, { erwarteterTitel: titel,
+      grund: spur("aufgabe-gestern-abbau", tag, titel) });
+    if (!box.valide || box.boite_reste) {
+      return { statut: "FAIL", lu: { titel, zeile, retirees, klick: k, boite: box },
+        grund: `la question de danger s est ouverte sur « ${titel} » et n a pas pu etre confirmee : ${box.grund}` };
+    }
+    const weg = await abwarten(page, (t) => {
+      const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+      const zahl = [...document.querySelectorAll(".taa-zeile .taa-t")]
+        .filter((x) => n(x.innerText).replace(/^[^\p{L}\p{N}]+/u, "") === t).length;
+      return zahl === 0 ? { weg: t } : null;
+    }, titel, ESKAL_SEK);
+    if (!weg) {
+      return { statut: "FAIL", lu: { titel, retirees, boite: box },
+        grund: `la boite a ete confirmee et la ligne « ${titel} » se relit encore ${ESKAL_SEK} s apres` };
+    }
+    retirees.push(titel);
   }
-  const weg = await abwarten(page, (praefix) => {
-    const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-    const zahl = [...document.querySelectorAll(".taa-zeile .taa-t")].filter((x) => n(x.innerText).startsWith(praefix)).length;
-    return zahl === 0 ? { zeilen_avec_ce_prefixe: 0 } : null;
-  }, AUFGABE_ESKAL_PRAEFIX, 25);
-  await schreibungenAbwarten(page, 45);
-  if (!weg) {
-    return { statut: "FAIL", lu: { box, titel, zeile },
-      grund: `la boite a ete confirmee et une ligne « ${AUFGABE_ESKAL_PRAEFIX}… » se relit encore 25 s apres` };
+  const neu = await eskalNeuLaden(page, o);
+  if (!neu.ok) return { statut: "FAIL", lu: { tag, retirees, schreibungen: neu.schreibungen }, grund: neu.grund };
+  const nachher = await aufgabeGesternZeilen(page);
+  if (nachher.zeilen.length) {
+    return { statut: "FAIL", lu: { tag, retirees, reste: nachher.zeilen },
+      grund: `apres le rechargement, ${nachher.zeilen.length} ligne(s) « ${AUFGABE_ESKAL_PRAEFIX}… » se relisent encore : ${nachher.zeilen.map((z) => z.titel).join(", ")}` };
   }
-  return { statut: "PASS", lu: { titel, tag, boite: box, retire: true } };
+  return { statut: "PASS", lu: { tag, retirees, schreibungen: neu.schreibungen, retire: true } };
 }
 
 export const GESTE = {

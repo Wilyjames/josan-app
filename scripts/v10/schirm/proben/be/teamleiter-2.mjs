@@ -117,6 +117,10 @@ import { readFileSync, existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { warten, schreibungenAbwarten } from "../_vt2609-kampagne.mjs";
 import { naviZu } from "../_a9-navi.mjs";
+// 24.09.2026 — la fenetre de la sequence finale : Präsenz-Kontrolle et
+// Durchführung s y jouent pour de vrai, la restauration de la photo A est
+// leur retour.
+import { fensterPruefen } from "./_schluss-fenster.mjs";
 
 // Le tampon de CE lancement : les objets fabriques ici en portent la marque,
 // pour qu un second lancement ne se marche pas dessus et qu aucun objet de la
@@ -650,7 +654,9 @@ async function zielElSaeen(page, o) {
   if (!gesehen.ok) return { statut: "FAIL", lu, grund: `le Ziel « ${titel} » ne se relit pas dans la liste ${ZIEL_SEK} s apres sa pose` };
   lu.schreibungen = await schreibungenAbwarten(page, ZIEL_SEK);
   await page.reload({ waitUntil: "domcontentloaded" });
-  const seite = await bisWahr(() => page.evaluate(() => !!document.querySelector(".side-nav")), (x) => x === true, 60);
+  // 24.09.2026 : 240 s par element (ZIEL_SEK), pas 60 — l app met plus de
+  // 40 s a se poser sous le balayage, et `naviZu` attend desormais la barre.
+  const seite = await bisWahr(() => page.evaluate(() => !!document.querySelector(".side-nav")), (x) => x === true, ZIEL_SEK);
   if (!seite.ok) return { statut: "FAIL", lu, grund: "la barre laterale ne revient pas apres le rechargement : le Ziel ne se relit pas" };
   const nav2 = await zuZiele(page, o);
   if (!nav2.ok) return { statut: "FAIL", lu, grund: `ecran Ziele non atteint apres le rechargement : ${nav2.grund || "?"}` };
@@ -686,7 +692,9 @@ async function zielElAbbauen(page, o) {
   } else lu.schon_weg = true;
   lu.schreibungen = await schreibungenAbwarten(page, ZIEL_SEK);
   await page.reload({ waitUntil: "domcontentloaded" });
-  const seite = await bisWahr(() => page.evaluate(() => !!document.querySelector(".side-nav")), (x) => x === true, 60);
+  // 24.09.2026 : 240 s par element (ZIEL_SEK), pas 60 — l app met plus de
+  // 40 s a se poser sous le balayage, et `naviZu` attend desormais la barre.
+  const seite = await bisWahr(() => page.evaluate(() => !!document.querySelector(".side-nav")), (x) => x === true, ZIEL_SEK);
   if (!seite.ok) return { statut: "FAIL", lu, grund: "la barre laterale ne revient pas apres le rechargement : l absence ne se relit pas" };
   const nav2 = await zuZiele(page, o);
   if (!nav2.ok) return { statut: "FAIL", lu, grund: `ecran Ziele non atteint apres le rechargement : ${nav2.grund || "?"}` };
@@ -1036,6 +1044,248 @@ const praesenzLesen = (page) => page.evaluate(() => {
     }),
   };
 });
+
+// ============================================================
+//  24.09.2026 · LA SEQUENCE FINALE : LES DEUX GESTES DE LA DURCHFÜHRUNG SE
+//  JOUENT POUR DE VRAI (JOSAN_V10_SCHLUSSSEQUENZ=spielen, staging, photo A
+//  relue). Hors fenetre ils restent ce qu ils sont : une lecture qui nomme la
+//  Schicht qui manque. Dans la fenetre, le retour de chaque ecriture est la
+//  RESTAURATION de la photo A : state:anwesen, state:ist, state:elkontrolle
+//  (le controle), state:durchfuehrung, state:notifv2 et state:eventlog sont
+//  dans BACKUP_KEYS. Aucune porte de retour de l ecran n est jouee pour
+//  « remettre » : ↩ wieder öffnen SUPPRIME l entree, il ne la rend pas.
+// ============================================================
+/** Clique, dans la carte `ci` de la Präsenz-Kontrolle, le bouton `zeichen`
+ *  d une personne (`pj`) ou de la barre d actions (`pj` nul). Le clic est
+ *  mesure : bouton ouvert, dans la fenetre, non recouvert. */
+const praesenzKlick = (page, ci, pj, zeichen) => page.evaluate(({ ci, pj, zeichen }) => {
+  const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+  const k = [...document.querySelectorAll(".pkx .pkx-card")][ci];
+  if (!k) return { ok: false, grund: `la carte n° ${ci} a disparu` };
+  const wurzel = pj == null ? k.querySelector(".pkx-actions") : [...k.querySelectorAll(".pk-zeile")][pj];
+  if (!wurzel) return { ok: false, grund: pj == null ? "la carte ne porte pas de barre d actions" : `la ligne n° ${pj} a disparu` };
+  const b = [...wurzel.querySelectorAll("button")].find((x) => n(x.innerText).startsWith(zeichen));
+  if (!b) return { ok: false, grund: `aucun bouton « ${zeichen} » a cet endroit`, knoepfe: [...wurzel.querySelectorAll("button")].map((x) => n(x.innerText)) };
+  if (b.disabled) return { ok: false, grund: `« ${n(b.innerText)} » est desactive` };
+  b.scrollIntoView({ block: "center", behavior: "instant" });
+  const r = b.getBoundingClientRect();
+  const cx = Math.round(r.left + r.width / 2), cy = Math.round(r.top + r.height / 2);
+  const dessus = document.elementFromPoint(cx, cy);
+  if (!(dessus === b || b.contains(dessus) || (dessus && dessus.contains(b)))) return { ok: false, grund: `« ${n(b.innerText)} » est recouvert en ${cx},${cy}` };
+  b.click();
+  return { ok: true, text: n(b.innerText) };
+}, { ci, pj, zeichen });
+
+/** Pose les deux heures Ist d une personne : champ non controle
+ *  (`defaultValue`), l ecriture part au `onBlur` (istSetzen). */
+const praesenzIstSetzen = (page, ci, pj, von, bis) => page.evaluate(({ ci, pj, von, bis }) => {
+  const k = [...document.querySelectorAll(".pkx .pkx-card")][ci];
+  const z = k ? [...k.querySelectorAll(".pk-zeile")][pj] : null;
+  const f = z ? [...z.querySelectorAll(".pkx-ist input")] : [];
+  if (f.length < 2) return { ok: false, grund: `${f.length} champ(s) Ist sur la ligne (attendu : deux)` };
+  const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set;
+  for (const [el, v] of [[f[0], von], [f[1], bis]]) {
+    el.scrollIntoView({ block: "center", behavior: "instant" });
+    el.focus(); setter.call(el, v);
+    el.dispatchEvent(new Event("input", { bubbles: true }));
+    el.blur();
+  }
+  return { ok: true };
+}, { ci, pj, von, bis });
+
+const hhmmPlus = (hhmm, m) => {
+  const x = /^(\d{1,2}):(\d{2})$/.exec(String(hhmm || ""));
+  if (!x) return null;
+  const t = Math.min(23 * 60 + 59, +x[1] * 60 + +x[2] + m);
+  return `${String(Math.floor(t / 60)).padStart(2, "0")}:${String(t % 60).padStart(2, "0")}`;
+};
+
+/** LA PRÄSENZ-KONTROLLE, JOUEE : 🔴 avec motif puis 🟢 sur une personne,
+ *  ses heures Ist, 🟢 sur les autres, puis « 🔒 Kontrolle abschließen ».
+ *  La carte visee : le jeudi du Probekasten du moyeu BE-EL2 s il est rendu,
+ *  sinon la premiere carte encore ouverte qui porte une personne. PASS apres
+ *  UN rechargement : la carte n offre plus que « ↩ » (fermee), ses champs Ist
+ *  ont disparu (bord n°95), la personne jouee se relit presente (pastille
+ *  verte) avec les heures posees. */
+async function praesenzImFenster(page, o, fenster) {
+  const lu = { fenster: { photo_sha: String(fenster.sha).slice(0, 16), alter_h: fenster.alter_h } };
+  const nav = await zuDurchfuehrung(page, o);
+  if (!nav.ok) return { statut: "BLOCKED", lu: { ...lu, nav }, grund: `ecran Durchführung non atteint : ${nav.grund || "?"}` };
+  const g0 = await bisWahr(() => praesenzLesen(page), (p) => p && p.panel && p.karten.length > 0, 30);
+  const p0 = g0.wert;
+  if (!p0 || !p0.panel || !p0.karten.length) return { statut: "BLOCKED", lu: { ...lu, p0 }, grund: "aucune carte de Präsenz-Kontrolle dans la semaine affichee" };
+  const offen = (k) => k.aktionen.some((a) => a.startsWith("🔒")) && k.personen.some((z) => z.geste.length >= 2);
+  const kandidaten = p0.karten.filter(offen);
+  const karte = kandidaten.find((k) => /BE-EL2 Probekasten/.test(k.baustelle)) || kandidaten[0] || null;
+  if (!karte) return { statut: "BLOCKED", lu: { ...lu, karten: p0.karten.slice(0, 6).map((k) => ({ baustelle: k.baustelle, tag: k.tag, aktionen: k.aktionen })) }, grund: "aucune carte encore ouverte (« 🔒 Kontrolle abschließen » offert) avec une personne a constater" };
+  const ci = karte.i;
+  const pa = karte.personen.find((z) => z.geste.length >= 2);
+  const soll = /(\d{1,2}:\d{2})\s*[-–]\s*(\d{1,2}:\d{2})/.exec(pa.soll || "");
+  const von = soll ? soll[1] : "07:00";
+  const bis = soll ? hhmmPlus(soll[2], 30) : "15:30";
+  lu.karte = { baustelle: karte.baustelle, tag: karte.tag, personen: karte.personen.map((z) => z.name) };
+  lu.person = { name: pa.name, soll: pa.soll, vorher: `${pa.statusText} · ${pa.statusFarbe}` };
+  const zeile = (p, name) => {
+    const k = (p.karten || []).find((x) => x.baustelle === karte.baustelle && x.tag === karte.tag);
+    return k ? { k, z: k.personen.find((y) => y.name === name) || null } : { k: null, z: null };
+  };
+  const warte = (pruef, sek = 240) => bisWahr(async () => { const p = await praesenzLesen(page); return pruef(p) ? p : null; }, (x) => !!x, sek);
+  const ciJetzt = async () => { const p = await praesenzLesen(page); const k = (p.karten || []).find((x) => x.baustelle === karte.baustelle && x.tag === karte.tag); return k ? k.i : ci; };
+  const motifTl = `BE-TL · teamleiter-praesenz-kontrolle · sequence finale · ${LAUF}`;
+
+  // ① 🔴 avec son motif obligatoire (la boite porte un champ Pflicht).
+  const r1 = await praesenzKlick(page, await ciJetzt(), pa.j, "🔴");
+  if (!r1.ok) return { statut: "BLOCKED", lu, grund: `« 🔴 » : ${r1.grund}` };
+  const b1 = await boxDurchlaufen(page, { eingabe: motifTl, pflicht: true });
+  lu.abwesend_box = b1.gelesen || null;
+  if (!b1.ok) return { statut: "FAIL", lu, grund: `la boite de l absence : ${b1.grund}` };
+  const w1 = await warte((p) => { const { z } = zeile(p, pa.name); return z && /red/.test(z.statusFarbe || "") && String(z.grund || "").includes(motifTl); });
+  if (!w1.ok) return { statut: "FAIL", lu, grund: "apres « 🔴 », la ligne ne se relit pas absente (pastille rouge) avec le motif ecrit" };
+  // ② 🟢 : la meme personne redevient presente (le motif d absence tombe).
+  const r2 = await praesenzKlick(page, await ciJetzt(), pa.j, "🟢");
+  if (!r2.ok) return { statut: "FAIL", lu, grund: `« 🟢 » : ${r2.grund}` };
+  const w2 = await warte((p) => { const { z } = zeile(p, pa.name); return z && /green/.test(z.statusFarbe || ""); });
+  if (!w2.ok) return { statut: "FAIL", lu, grund: "apres « 🟢 », la ligne ne se relit pas presente (pastille verte)" };
+  // ③ Les heures Ist, a 30 min du plan.
+  const r3 = await praesenzIstSetzen(page, await ciJetzt(), pa.j, von, bis);
+  if (!r3.ok) return { statut: "FAIL", lu, grund: `Ist von/bis : ${r3.grund}` };
+  await warten(1500);
+  // ④ Les autres personnes presentes : sans absent non constate, le cadenas
+  //    se ferme (S63 refuserait sinon).
+  for (const z of karte.personen.filter((x) => x.name !== pa.name && x.geste.length >= 2 && !/green/.test(x.statusFarbe || ""))) {
+    const r = await praesenzKlick(page, await ciJetzt(), z.j, "🟢");
+    if (!r.ok) return { statut: "BLOCKED", lu, grund: `« 🟢 » pour « ${z.name} » : ${r.grund}` };
+    await warte((p) => { const y = zeile(p, z.name).z; return y && /green/.test(y.statusFarbe || ""); }, 120);
+  }
+  // ⑤ Le cadenas.
+  const r5 = await praesenzKlick(page, await ciJetzt(), null, "🔒");
+  if (!r5.ok) return { statut: "FAIL", lu, grund: `« 🔒 Kontrolle abschließen » : ${r5.grund}` };
+  // Le champ de cette boite est FACULTATIF : `boxDurchlaufen` y pose la marque
+  // du lot s il est rendu, et ne l exige pas.
+  const b5 = await boxDurchlaufen(page, { anker: "teamleiter-praesenz-kontrolle" });
+  lu.abschluss_box = b5.gelesen || null;
+  if (!b5.ok) return { statut: "FAIL", lu, grund: `la boite « Kontrolle abschließen? » : ${b5.grund}` };
+  const w5 = await warte((p) => { const { k } = zeile(p, pa.name); return k && !k.aktionen.some((a) => a.startsWith("🔒")); });
+  if (!w5.ok) {
+    return { statut: "FAIL", lu, grund: "la carte offre encore « 🔒 Kontrolle abschließen » 240 s apres la confirmation (refus S63 ? le toast ne se lit pas ici)" };
+  }
+  lu.schreibungen = await schreibungenAbwarten(page, 240);
+  if (!lu.schreibungen.ok) return { statut: "BLOCKED", lu, grund: "la carte est fermee a l ecran mais des ecritures restent en vol : pas de rechargement par-dessus" };
+  try { await page.reload({ waitUntil: "networkidle2" }); } catch (e) { lu.neuladen_fehler = String((e && e.message) || e).slice(0, 160); }
+  const nav2 = await zuDurchfuehrung(page, o);
+  if (!nav2.ok) return { statut: "BLOCKED", lu, grund: `apres le rechargement : ${nav2.grund || "?"}` };
+  const w6 = await warte((p) => { const { k, z } = zeile(p, pa.name); return k && z && !k.aktionen.some((a) => a.startsWith("🔒")); }, 60);
+  const relu = w6.ok ? zeile(w6.wert, pa.name) : { k: null, z: null };
+  lu.nach_neuladen = relu.k ? { statusText: relu.k.statusText, aktionen: relu.k.aktionen, person: relu.z } : null;
+  if (!relu.k || !relu.z) return { statut: "FAIL", lu, grund: "apres le rechargement, la carte jouee ne se relit plus fermee" };
+  if (!/green/.test(relu.z.statusFarbe || "")) return { statut: "FAIL", lu, grund: `apres le rechargement, « ${pa.name} » n est plus presente (pastille « ${relu.z.statusFarbe} »)` };
+  if (relu.z.istFelder > 0) return { statut: "FAIL", lu, grund: "defaut n°95 : la carte est fermee et les champs Ist restent saisissables" };
+  if (!String(relu.z.ist || "").includes(von) || !String(relu.z.ist || "").includes(bis)) {
+    return { statut: "FAIL", lu, grund: `apres le rechargement, l Ist de « ${pa.name} » se lit « ${relu.z.ist} » et non ${von}–${bis}` };
+  }
+  lu.restauration = "state:anwesen, state:ist, state:elkontrolle, state:eventlog et state:notifv2 reviennent a la photo A (↩ wieder öffnen n est PAS joue : il supprimerait l entree au lieu de la rendre)";
+  return { statut: "PASS", lu };
+}
+
+/** LE CONSTAT DE LA DURCHFÜHRUNG, JOUE DANS SES TROIS PORTES : ✓, ✗ (motif
+ *  du catalogue, question de danger) et ↩ (motif obligatoire). La ligne
+ *  visee : une Schicht d un Kasten du bloc BE (« BE-EL… ») si le board en
+ *  porte une, sinon la premiere ligne constatable de la semaine. Depuis une
+ *  ligne OUVERTE : ✓ puis ↩ puis ✗ puis ↩ — elle finit ouverte, comme
+ *  trouvee. Depuis une ligne VERTE : ↩ puis ✗ puis ↩ puis ✓ — elle finit
+ *  verte (auteur et heure neufs : la restauration rend l original). Chaque
+ *  pas se relit a la CLASSE de sa pastille (green / red / slate). */
+async function durchfuehrungImFenster(page, o, fenster) {
+  const lu = { fenster: { photo_sha: String(fenster.sha).slice(0, 16), alter_h: fenster.alter_h }, schritte: [] };
+  const nav = await zuDurchfuehrung(page, o);
+  if (!nav.ok) return { statut: "BLOCKED", lu, grund: `ecran Durchführung non atteint : ${nav.grund || "?"}` };
+  const bereit = await sektionAbwarten(page, "📋");
+  if (!bereit.ok) return { statut: "BLOCKED", lu, grund: "la section « 📋 » (BEENDETE SCHICHTEN) ne se rend pas" };
+  await alleSchichtenZeigen(page);
+  await warten(800);
+  const s0 = (await bisWahr(() => schichtenLesen(page), (s) => s && s.sektion && s.zeilen.length > 0, 30)).wert;
+  if (!s0 || !s0.zeilen.length) return { statut: "BLOCKED", lu, grund: "aucune Schicht terminee dans la semaine affichee" };
+  const spielbar = s0.zeilen.filter((z) => (z.pastille || "").match(/slate|green/) && z.knoepfe.length);
+  const ziel = spielbar.find((z) => /BE-EL\d/.test(z.wo)) || spielbar.find((z) => /slate/.test(z.pastille)) || spielbar[0] || null;
+  if (!ziel) return { statut: "BLOCKED", lu, grund: "aucune ligne ouverte ou verte ne porte de bouton : le domaine durchfuehrung est refuse a ce profil" };
+  lu.zeile = { name: ziel.name, wo: ziel.wo, vorher: ziel.pastille };
+  const motifTl = `BE-TL · teamleiter-durchfuehrung-abschluss · sequence finale · ${LAUF}`;
+  const lesen = async () => { const s = await schichtenLesen(page); return (s.zeilen || []).find((z) => z.name === ziel.name && z.wo === ziel.wo) || null; };
+  const warteAuf = async (farbe) => bisWahr(lesen, (z) => !!z && new RegExp(farbe).test(z.pastille || ""), 240);
+  const schritt = async (zeichen, farbe) => {
+    const k = await schichtKnopf(page, ziel.name, ziel.wo, zeichen);
+    if (!k.ok) return { ok: false, grund: `« ${zeichen} » : ${k.grund}` };
+    if (zeichen === "✗") {
+      await warten(600);
+      const f = await page.evaluate(({ na, wo }) => {
+        const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+        const sek = [...document.querySelectorAll("section.sec")].find((s) => (s.querySelector(".sec-n") || {}).innerText && s.querySelector(".sec-n").innerText.includes("📋"));
+        const kk = sek && [...sek.querySelectorAll(".sec-b > .kf-item")].find((x) => n((x.querySelector(".kf-item-t") || {}).innerText) === na && n((x.querySelector(".kf-item-h .kf-item-g") || {}).innerText) === wo);
+        const form = kk && kk.querySelector(".kf-lt-form");
+        const sel = form && form.querySelector("select");
+        if (!sel) return { ok: false, grund: "le formulaire du motif ne s ouvre pas" };
+        // Le motif le plus NEUTRE du catalogue : nommer n est pas condamner.
+        const opt = [...sel.options].find((x) => x.value === "sonstiges");
+        if (!opt) return { ok: false, grund: `le catalogue ne porte pas « sonstiges » (${[...sel.options].map((x) => x.value).join(", ")})` };
+        Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value").set.call(sel, "sonstiges");
+        sel.dispatchEvent(new Event("change", { bubbles: true }));
+        return { ok: true };
+      }, { na: ziel.name, wo: ziel.wo });
+      if (!f.ok) return { ok: false, grund: `« ✗ » : ${f.grund}` };
+      await warten(500);
+      const sp = await page.evaluate(({ na, wo }) => {
+        const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+        const sek = [...document.querySelectorAll("section.sec")].find((s) => (s.querySelector(".sec-n") || {}).innerText && s.querySelector(".sec-n").innerText.includes("📋"));
+        const kk = sek && [...sek.querySelectorAll(".sec-b > .kf-item")].find((x) => n((x.querySelector(".kf-item-t") || {}).innerText) === na && n((x.querySelector(".kf-item-h .kf-item-g") || {}).innerText) === wo);
+        const b = kk && kk.querySelector(".kf-lt-form .kf-lt-akt button");
+        if (!b || b.disabled) return false;
+        b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return true;
+      }, { na: ziel.name, wo: ziel.wo });
+      if (!sp) return { ok: false, grund: "« ✗ » : le bouton d enregistrement du motif est absent ou ferme" };
+    }
+    // ✓ n ouvre pas de boite ; ✗ et ↩ en ouvrent une. ↩ porte un motif
+    // OBLIGATOIRE (DurchfuehrungBoard, « Feststellung zurücknehmen? ») : il
+    // recoit le motif de ce geste. ✗ n a qu une question de danger : rien
+    // n est dicte, `boxDurchlaufen` remplit ce que la boite porterait.
+    if (zeichen === "✓") {
+      // Sur un mois ouvert « ✓ » ecrit sans question ; une boite qui paraitrait
+      // quand meme (mois clos : correction a motif) est remplie, jamais laissee.
+      const auf = await bisWahr(() => boxOffen(page), (x) => x === true, 3);
+      if (auf.ok) {
+        const b = await boxDurchlaufen(page, { anker: "teamleiter-durchfuehrung-abschluss" });
+        if (!b.ok) return { ok: false, grund: `« ✓ » : ${b.grund}` };
+      }
+    } else {
+      const b = zeichen === "↩"
+        ? await boxDurchlaufen(page, { eingabe: motifTl, pflicht: true })
+        : await boxDurchlaufen(page, { anker: "teamleiter-durchfuehrung-abschluss" });
+      if (!b.ok) return { ok: false, grund: `« ${zeichen} » : ${b.grund}`, box: b.gelesen || null };
+    }
+    const w = await warteAuf(farbe);
+    lu.schritte.push({ zeichen, soll: farbe, gelesen: w.wert ? w.wert.pastille : null });
+    return w.ok ? { ok: true } : { ok: false, grund: `apres « ${zeichen} », la pastille ne se relit pas « ${farbe} » en 240 s (lue : « ${w.wert ? w.wert.pastille : "ligne absente"} »)` };
+  };
+  const reihe = /slate/.test(ziel.pastille)
+    ? [["✓", "green"], ["↩", "slate"], ["✗", "red"], ["↩", "slate"]]
+    : [["↩", "slate"], ["✗", "red"], ["↩", "slate"], ["✓", "green"]];
+  for (const [zeichen, farbe] of reihe) {
+    const r = await schritt(zeichen, farbe);
+    if (!r.ok) return { statut: "FAIL", lu, grund: r.grund };
+  }
+  const endFarbe = reihe[reihe.length - 1][1];
+  lu.schreibungen = await schreibungenAbwarten(page, 240);
+  if (!lu.schreibungen.ok) return { statut: "BLOCKED", lu, grund: "les quatre constats se relisent, mais des ecritures restent en vol : pas de rechargement par-dessus" };
+  try { await page.reload({ waitUntil: "networkidle2" }); } catch (e) { lu.neuladen_fehler = String((e && e.message) || e).slice(0, 160); }
+  const nav2 = await zuDurchfuehrung(page, o);
+  if (!nav2.ok) return { statut: "BLOCKED", lu, grund: `apres le rechargement : ${nav2.grund || "?"}` };
+  await sektionAbwarten(page, "📋");
+  await alleSchichtenZeigen(page);
+  const w = await bisWahr(lesen, (z) => !!z && new RegExp(endFarbe).test(z.pastille || ""), 60);
+  lu.nach_neuladen = w.wert ? w.wert.pastille : null;
+  if (!w.ok) return { statut: "FAIL", lu, grund: `apres le rechargement, la ligne « ${ziel.name} · ${ziel.wo} » se relit « ${lu.nach_neuladen || "absente"} » et non « ${endFarbe} »` };
+  lu.restauration = "state:durchfuehrung (constat, auteur, heure, motif), les propositions de note, les cloches et le Verlauf reviennent a la photo A";
+  return { statut: "PASS", lu };
+}
 
 // ============================================================
 //  LA TABLE DES GESTES. L ordre suit celui du document ; chaque geste est
@@ -1817,6 +2067,12 @@ export const GESTE = {
   //  en nommant ce qui manque : une Schicht semee par ce lot.
   // ----------------------------------------------------------
   "teamleiter-praesenz-kontrolle": async (page, o) => {
+    // 24.09.2026 — SEQUENCE FINALE : le volet se joue (`praesenzImFenster`).
+    const fensterP = fensterPruefen(page);
+    if (fensterP.armiert) {
+      if (!fensterP.ok) return { statut: "BLOCKED", lu: null, grund: `teamleiter-praesenz-kontrolle (sequence finale) : ${fensterP.grund}` };
+      return praesenzImFenster(page, o, fensterP);
+    }
     const nav = await zuDurchfuehrung(page, o);
     if (!nav.ok) return { statut: "BLOCKED", lu: nav, grund: `ecran Durchführung non atteint : ${nav.grund || "?"}` };
 
@@ -1922,6 +2178,13 @@ export const GESTE = {
   //  semee par ce lot.
   // ----------------------------------------------------------
   "teamleiter-durchfuehrung-abschluss": async (page, o) => {
+    // 24.09.2026 — SEQUENCE FINALE : les trois portes se jouent
+    // (`durchfuehrungImFenster`).
+    const fensterD = fensterPruefen(page);
+    if (fensterD.armiert) {
+      if (!fensterD.ok) return { statut: "BLOCKED", lu: null, grund: `teamleiter-durchfuehrung-abschluss (sequence finale) : ${fensterD.grund}` };
+      return durchfuehrungImFenster(page, o, fensterD);
+    }
     const nav = await zuDurchfuehrung(page, o);
     if (!nav.ok) return { statut: "BLOCKED", lu: nav, grund: `ecran Durchführung non atteint : ${nav.grund || "?"}` };
 

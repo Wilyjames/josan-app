@@ -3,8 +3,8 @@
  "quelle": "scripts/v10/kampagne/be-plan.mjs",
  "summe": {
   "funktionen": 469,
-  "gesten": 423,
-  "lesungen": 46,
+  "gesten": 422,
+  "lesungen": 47,
   "profile": 15
  },
  "zeilen": [
@@ -563,14 +563,15 @@
    "anker": "mitarbeiter-neue-version",
    "profil": "mitarbeiter",
    "pdf": 22,
-   "titel": "Neue Version — le bandeau de mise à jour",
-   "art": "geste",
+   "titel": "Neue Version : la mise à jour sans geste (service worker)",
+   "art": "lesung",
    "komponenten": [
-    "src/modules/pwa/components/NeueVersionBanner.jsx"
+    "src/main.jsx",
+    "src/modules/pwa/neue-version.js"
    ],
    "tore": [],
-   "quand": "Un déploiement de l'app arrive pendant que le Mitarbeiter travaille — bandeau monté globalement ( NeueVersionBanner , App.jsx:1523 , src/modules/pwa/components/NeueVersionBanner.jsx ).",
-   "etappen": "Version détectée → bandeau « angeboten » → si une saisie est en cours (champ au focus, DOM ou écran déclaré), l'acceptation devient « vorgemerkt » et attend la fin de la saisie avant de recharger — pour ne jamais couper une Krankmeldung en cours de frappe."
+   "quand": "Un déploiement de l'app arrive pendant que le Mitarbeiter travaille. Depuis la décision du 06.09.2026 (« l'application doit pouvoir s'actualiser sans demander l'avis d'un utilisateur »), il n'y a plus de bandeau : NeueVersionBanner est retiré (le fichier src/modules/pwa/components/NeueVersionBanner.jsx n'existe plus, et le banc src/__tests__/vt10f/g8/vt10f-client-update-und-kein-jetzt-senden.test.js exige son absence). src/main.jsx enregistre /sw.js en build de production et l'interroge ( reg.update() ) au chargement, toutes les 60 s ( setInterval(pruefen, 60_000) ) et au retour au premier plan ( visibilitychange ).",
+   "etappen": "Le service worker servi porte l'empreinte du build : scripts/sw-version.mjs remplace __BUILD__ par celle de assets/index-*.js . Un nouveau build change donc sw.js , et reg.update() l'installe. À l'installation, self.skipWaiting() sans condition ; à l'activation, self.clients.claim() puis, pour une mise à jour (marqueur /__josan-sw-update__ ), client.navigate(client.url) recharge une fois chaque fenêtre ouverte. La page repart sur le build servi ; le service worker actif répond à postMessage(\"build?\") par cette même empreinte."
   },
   {
    "anker": "einsatzleiter-cockpit-accueil",

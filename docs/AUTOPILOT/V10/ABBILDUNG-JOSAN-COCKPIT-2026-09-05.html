@@ -1016,15 +1016,15 @@ flowchart LR
 </article>
 
 <article class="fn" id="mitarbeiter-neue-version">
-<h4>Neue Version — le bandeau de mise à jour</h4>
+<h4>Neue Version : la mise à jour sans geste (service worker)</h4>
 <dl>
-<dt>Quand</dt><dd>Un déploiement de l'app arrive pendant que le Mitarbeiter travaille — bandeau monté globalement (<code>NeueVersionBanner</code>, <code>App.jsx:1523</code>, <code>src/modules/pwa/components/NeueVersionBanner.jsx</code>).</dd>
-<dt>Avant</dt><dd>Aucune ; « Später » le retire jusqu'au prochain chargement.</dd>
-<dt>Etapes</dt><dd><ol><li>Version détectée → bandeau « angeboten » → si une saisie est en cours (champ au focus, DOM ou écran déclaré), l'acceptation devient « vorgemerkt » et attend la fin de la saisie avant de recharger — pour ne jamais couper une Krankmeldung en cours de frappe.</li></ol></dd>
+<dt>Quand</dt><dd>Un déploiement de l'app arrive pendant que le Mitarbeiter travaille. Depuis la décision du 06.09.2026 (« l'application doit pouvoir s'actualiser sans demander l'avis d'un utilisateur »), il n'y a plus de bandeau : <code>NeueVersionBanner</code> est retiré (le fichier <code>src/modules/pwa/components/NeueVersionBanner.jsx</code> n'existe plus, et le banc <code>src/__tests__/vt10f/g8/vt10f-client-update-und-kein-jetzt-senden.test.js</code> exige son absence). <code>src/main.jsx</code> enregistre <code>/sw.js</code> en build de production et l'interroge (<code>reg.update()</code>) au chargement, toutes les 60 s (<code>setInterval(pruefen, 60_000)</code>) et au retour au premier plan (<code>visibilitychange</code>).</dd>
+<dt>Avant</dt><dd>Aucune : ni permission, ni geste, ni question. Le service worker n'existe qu'en build de production (<code>import.meta.env.PROD</code>).</dd>
+<dt>Etapes</dt><dd><ol><li>Le service worker servi porte l'empreinte du build : <code>scripts/sw-version.mjs</code> remplace <code>__BUILD__</code> par celle de <code>assets/index-*.js</code>. Un nouveau build change donc <code>sw.js</code>, et <code>reg.update()</code> l'installe.</li><li>À l'installation, <code>self.skipWaiting()</code> sans condition ; à l'activation, <code>self.clients.claim()</code> puis, pour une mise à jour (marqueur <code>/__josan-sw-update__</code>), <code>client.navigate(client.url)</code> recharge une fois chaque fenêtre ouverte.</li><li>La page repart sur le build servi ; le service worker actif répond à <code>postMessage("build?")</code> par cette même empreinte.</li></ol></dd>
 <dt>Ce que voit l'autre côté</dt><dd>Rien.</dd>
-<dt>Et ensuite</dt><dd>La page recharge une fois le Service Worker réellement en place.</dd>
-<dt>Bords</dt><dd>Ne bloque jamais l'usage de l'app — « c'est un bandeau, pas une porte » (commentaire).</dd>
-<dt>Sources</dt><dd><code>App.jsx:1523</code> · <code>src/modules/pwa/components/NeueVersionBanner.jsx:1-60</code></dd>
+<dt>Et ensuite</dt><dd>Aucun ouvrier ne reste en attente (<code>waiting</code>) : la version servie, celle du service worker actif et celle que la page exécute sont la même. Une première installation ne recharge rien. Le registre des saisies en cours (<code>src/modules/pwa/neue-version.js</code>) ne retarde plus une vraie mise à jour ; il ne sert qu'au repli des morceaux périmés (<code>FaulerBildschirm</code>, bouton « Neu laden »).</dd>
+<dt>Bords</dt><dd>Aucun bouton « Jetzt aktualisieren » ni question « Neue Version übernehmen? », dans aucune des six langues. Une saisie ouverte au moment du rechargement automatique n'est pas attendue ; ce qui était déjà parti dans la file d'écriture est rejoué au chargement suivant (<code>OfflineLeiste</code>, <code>automatischSenden</code>).</dd>
+<dt>Sources</dt><dd><code>public/sw.js</code> (install, activate, message « build? ») · <code>src/main.jsx</code> (enregistrement, <code>pruefen</code>) · <code>scripts/sw-version.mjs</code> · <code>src/modules/pwa/neue-version.js</code> · <code>src/__tests__/vt10f/g8/vt10f-client-update-und-kein-jetzt-senden.test.js</code> (l.49)</dd>
 </dl>
 </article>
 

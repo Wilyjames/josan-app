@@ -23,7 +23,7 @@
 //  plus atteignable. Les sondes naviguent a 1280, puis mesurent au
 //  telephone. (Lecon de lohn-ecran-oeil, meme geste.)
 // ============================================================
-import { klickText } from "../../gemeinsam.mjs";
+import { klickText, schirmLesen, schirmDeutung } from "../../gemeinsam.mjs";
 import { MESURE_ECRAN } from "./_lohn-ecran-mesure.mjs";
 import { l2Urteil } from "./_a9-daumen.mjs";
 
@@ -44,10 +44,118 @@ export async function assurerAdministrator(page, o) {
   return aProtokoll();
 }
 
+// ============================================================
+//  24.09.2026 — LA BARRE LATERALE D ABORD, L ENTREE ENSUITE.
+//
+//  MESURE (tour 5 du bloc BE, paquet index-Bc8aVToH, premier tour apres la
+//  bascule depuis index-DNveLhfq) : trois semoirs rendus « entree absente du
+//  groupe » sur des menus qui PORTENT l entree — « Ziele » sous KOORDINATION
+//  pour le teamleiter (DISPO_ALLOW.teamleiter, roles.js, contient « ziele »),
+//  « Lohnabrechnungen » sous VERWALTUNG pour lohn (DISPO_ALLOW.lohn contient
+//  « lohn »). Le registre SAAT-BE-teamleiter.jsonl le prouve : le PREMIER
+//  `zuZiele` du semoir ziel-el a reussi (sinon il rendait BLOCKED), le
+//  SECOND, quelques dizaines de secondes plus tard, ne trouvait plus aucun
+//  bouton — ni dans le groupe, ni dans le menu entier (repli 3). Le menu
+//  n etait pas faux, il n etait PAS LA : la page se rechargeait (le service
+//  worker du build precedent, a son activation, renavigue TOUTES les
+//  fenetres : public/sw.js, `activate` → `client.navigate(client.url)`), et
+//  le lohn venait de recharger lui-meme (lohn-4, `page.reload` puis
+//  `zurLohnView` sans attendre la barre). Au tour 6 (service workers poses),
+//  le meme ziel-el rend PASS.
+//
+//  `naviZu` cherchait l entree dans un DOM ou la barre n existait pas encore
+//  et concluait a son absence : c est la douzieme recette qui recopiait sa
+//  propre attente devant lui (rz-fg-team, rz-frei-master, teamleiter-2,
+//  fahrgemeinschaft-1…). L attente vit desormais ICI, une fois pour toutes :
+//  la barre (`.side-nav` et au moins un `.side-grp-h` hors `.mvs-grp`) est
+//  attendue par element jusqu a 240 s ; une entree absente d une barre
+//  RENDUE reste un fait immediat (le menu se calcule en une passe depuis
+//  `sitzung.menu`, App.jsx) ; et si la barre disparait PENDANT le geste
+//  (rechargement), le geste se rejoue UNE fois quand elle est revenue.
+//
+//  Le cout est borne : une page dont la barre n est pas revenue en 240 s est
+//  notee (par page), et les appels suivants sur la MEME page n attendent plus
+//  que 20 s — une page morte ne coute pas 240 s a chacune des vingt ancres qui
+//  la suivent. Aucune garde n est affaiblie : le verdict reste l egalite du
+//  libelle actif (`.on`), et le motif dit desormais ce qui manquait (la barre,
+//  ou l entree dans une barre rendue).
+// ============================================================
+const MENU_WARTE_S = 240;
+const MENU_NACHWARTE_S = 20;
+const menuVerloren = new WeakMap();
+const schlaf = (ms) => new Promise((r) => setTimeout(r, ms));
+
+/** Ce que la page montre de sa barre laterale — des CLASSES, aucun mot. */
+const menuEtat = (page) => evaluateGeduldig(page, () => {
+  const koepfe = document.querySelectorAll(".side-nav .side-grp:not(.mvs-grp) .side-grp-h").length;
+  return {
+    menu: koepfe > 0,
+    koepfe,
+    form: !!document.querySelector("input[type=password]"),
+    maApp: !!document.querySelector(".maapp") || !!document.querySelector("nav.tabbar"),
+    laden: !!document.querySelector("#boot0, .boot"),
+    ecran: String((document.body && document.body.innerText) || "").replace(/\s+/g, " ").trim().slice(0, 160),
+  };
+}).catch(() => null);
+
+/** Attend la barre laterale, par element, au plus `sekunden` (240 par
+ *  defaut ; 20 sur une page ou elle a deja manque 240 s). Rend
+ *  { ok, s, koepfe } ou { ok:false, s, endgueltig?, grund }. Un formulaire de
+ *  connexion ou la coquille du Mitarbeiter sont des ETATS, pas un chargement :
+ *  ils rendent tout de suite. EXPORTE : les recettes qui rechargent l appellent
+ *  avant leur premiere lecture. */
+export async function menuAbwarten(page, o, sekunden = MENU_WARTE_S) {
+  const t0 = Date.now();
+  const s = () => Math.round((Date.now() - t0) / 100) / 10;
+  const frueher = menuVerloren.has(page);
+  const cap = frueher ? Math.min(sekunden, MENU_NACHWARTE_S) : sekunden;
+  let e = null;
+  for (;;) {
+    e = await menuEtat(page);
+    if (e && e.menu) { menuVerloren.delete(page); return { ok: true, s: s(), koepfe: e.koepfe }; }
+    if (e && e.form) return { ok: false, endgueltig: true, s: s(), grund: "formulaire de connexion a l ecran : la session n est pas vivante (aucune barre laterale a attendre)" };
+    if (e && e.maApp) return { ok: false, endgueltig: true, s: s(), grund: "coquille du Mitarbeiter (.maapp / nav.tabbar) a l ecran : elle n a pas de barre laterale" };
+    if (Date.now() - t0 > cap * 1000) break;
+    await schlaf(500);
+  }
+  menuVerloren.set(page, Date.now());
+  return { ok: false, s: s(), laden: !!(e && e.laden),
+    grund: `aucune barre laterale (.side-nav .side-grp-h) en ${s()} s${frueher ? ` (elle manquait deja a une attente precedente sur cette page : attente courte de ${MENU_NACHWARTE_S} s)` : ""}${e && e.laden ? " — l ecran de chargement (#boot0 / .boot) est encore la" : ""} ; dernier ecran lu : « ${e ? e.ecran : "illisible"} »` };
+}
+
 /** Ouvre le groupe `gruppe` du menu, clique l'entree `eintrag`, et rend
  *  ce que le menu DIT ensuite (l'entree active). Aucun titre d'ecran
- *  n'est ecrit ici : chaque sonde lit le sien. */
+ *  n'est ecrit ici : chaque sonde lit le sien.
+ *
+ *  24.09.2026 : la barre est attendue d abord (`menuAbwarten`, 240 s) ; si
+ *  elle disparait pendant le geste (rechargement de la page), le geste est
+ *  rejoue UNE fois quand elle est revenue. `opts.menuSek` regle l attente. */
 export async function naviZu(page, o, gruppe, eintrag, opts = {}) {
+  let r = null;
+  for (let versuch = 0; versuch < 2; versuch++) {
+    const bereit = await menuAbwarten(page, o, opts.menuSek != null ? opts.menuSek : MENU_WARTE_S);
+    if (!bereit.ok) {
+      return { ok: false, aktiv: null, gewollt: eintrag, menu: bereit,
+        grund: `entree « ${eintrag} » (groupe « ${gruppe} ») hors d atteinte : ${bereit.grund}`,
+        ...(r ? { erster_versuch: r.grund } : {}) };
+    }
+    if (bereit.s >= 1 && o && typeof o.mesure === "function") {
+      o.mesure(`navi_menu_abgewartet_${String(eintrag)}`.toLowerCase().replace(/[^a-z0-9]+/g, "_"), { s: bereit.s, versuch });
+    }
+    r = await naviZuEinmal(page, o, gruppe, eintrag, opts);
+    if (r.ok) return versuch ? { ...r, zweiter_versuch: true } : r;
+    // La barre est-elle encore la ? Oui : le refus est un fait du menu rendu.
+    // Non : la page s est rechargee pendant le geste — on rejoue une fois.
+    const e = await menuEtat(page);
+    if (e && e.menu) return r;
+    if (o && typeof o.mesure === "function") {
+      o.mesure(`navi_menu_parti_pendant_${String(eintrag)}`.toLowerCase().replace(/[^a-z0-9]+/g, "_"), { grund: r.grund || null, ecran: e ? e.ecran : null });
+    }
+  }
+  return r;
+}
+
+async function naviZuEinmal(page, o, gruppe, eintrag, opts = {}) {
   const ouvrirGroupe = () => evaluateGeduldig(page, (g) => {
     const h = [...document.querySelectorAll(".side-grp-h")]
       .find((b) => (b.innerText || "").replace(/\s+/g, " ").trim().toUpperCase().includes(g.toUpperCase()));
@@ -257,10 +365,129 @@ export async function aufDerMaison(page, o, sekunden = 25) {
     if (etat.nav) return { ok: true, wo: "barre laterale" };
     if (etat.maApp) return { ok: true, wo: "coquille du Mitarbeiter (.maapp / nav.tabbar)" };
     if (etat.wahl) return { ok: true, wo: "porte « Profil wählen » — le role se choisit juste apres" };
+    // 24.09.2026 — L IMPASSE D UN COMPTE SANS FICHE EST UNE MAISON (la seule
+    // qu il a). Sans cette lecture, chaque recette montee rendait « session
+    // absente » sur un compte orphelin, et mitarbeiter-sans-fiche n etait
+    // jamais jouee. La reconnaissance est celle de la page de garde
+    // (gemeinsam.mjs, `maOhneAkte`) : six langues ET la maison de l ecran.
+    let impasse = false;
+    try { impasse = schirmDeutung(await schirmLesen(page)) === "ma_ohne_akte"; } catch { impasse = false; }
+    if (impasse) return { ok: true, wo: "impasse « Kein Mitarbeiter-Datensatz » (compte connecte sans fiche)", maOhneAkte: true };
     await o.attendre(500);
   }
   const dernier = await page.evaluate(() => (document.body ? document.body.innerText : "").replace(/\s+/g, " ").slice(0, 160));
   return { ok: false, grund: `aucune barre de travail en ${sekunden}s — dernier ecran lu : « ${dernier} »` };
+}
+
+// ============================================================
+//  24.09.2026 — LE SERVICE WORKER DU BUILD PRECEDENT RECHARGE LA PAGE DE LA
+//  RECETTE, AU MILIEU DE SON GESTE.
+//
+//  LE MECANISME, LU DANS LE CODE : main.jsx enregistre `/sw.js` au `load` et
+//  appelle `reg.update()` ; `sw.js` porte l empreinte du build
+//  (`BUILD = "__BUILD__"`, etampee par scripts/sw-version.mjs = le hash de
+//  `assets/index-*.js`) ; a une MISE A JOUR, `install` fait `skipWaiting()`
+//  et `activate` renavigue TOUTES les fenetres de l origine
+//  (`client.navigate(client.url)`, decision du 06.09). La premiere page ouverte
+//  dans chaque profil Chrome apres une bascule est donc rechargee une fois,
+//  a un instant que personne ne choisit.
+//
+//  CE QUE LE TOUR 5 A MESURE (premier tour sur index-Bc8aVToH, le tour 4
+//  etait sur index-DNveLhfq) : les semoirs, joues les PREMIERS sous chaque
+//  profil, ont vu leur ecran disparaitre au milieu du geste — m01 « la grille
+//  des Anträge n est pas revenue en 20s, l ecran montre : JOSAN COCKPIT WIRD
+//  GELADEN », material « la barre d onglets de Material-QR n est pas rendue »
+//  juste apres l avoir vue (six onglets), teamleiter « Ziele absente » au
+//  second clic apres un premier reussi, einsatzleiter « la colonne n° 4 est
+//  absente de la mosaique » et « la section du jour n° 1 manque au Kasten »
+//  sur un Kasten ouvert l instant d avant. Au tour 6, memes semoirs, service
+//  workers poses : ziel-el et kraftstoff-saat rendent PASS.
+//
+//  LA REGLE : le geste ne commence qu une fois le service worker AU BUILD DE
+//  LA PAGE — actif, rien en `installing`/`waiting`, son `BUILD` (porte
+//  « build? » de sw.js) egal au hash du `script[src*="assets/index-"]` de la
+//  page, et ce hash egal a celui que le serveur sert (`fetch("/")`). On
+//  attend le FAIT, jusqu a 240 s ; si la page a ete renaviguee entre-temps,
+//  l appelant le sait (`navigiert`) et reattend sa maison. Au bout de 240 s
+//  sans accord : UN rechargement, relu une fois, et le verdict le dit. Rien
+//  n est desinscrit, rien n est vide : on attend que la maison finisse ce
+//  qu elle a decide de faire.
+// ============================================================
+const SW_RUHE_S = 240;
+const swLesen = (page, { anstossen = false, serviert = false } = {}) => evaluateGeduldig(page, async ({ anstossen, serviert }) => {
+  const hash = (s) => (String(s || "").match(/assets\/index-([A-Za-z0-9_-]+)\.js/) || [])[1] || null;
+  const skript = document.querySelector('script[src*="assets/index-"]');
+  const seite = skript ? hash(skript.getAttribute("src")) : null;
+  // La marque du DOCUMENT : si elle change entre deux lectures, la page a
+  // ete renaviguee (un rechargement pose une fenetre neuve, sans elle).
+  if (!window.__rzSwMarke) window.__rzSwMarke = Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  const marke = window.__rzSwMarke;
+  let servi = null;
+  if (serviert) {
+    try { servi = hash(await (await fetch("/", { cache: "no-store", credentials: "same-origin" })).text()); } catch { servi = null; }
+  }
+  if (!("serviceWorker" in navigator)) return { seite, marke, servi, sw: "ohne" };
+  const reg = await navigator.serviceWorker.getRegistration().catch(() => null);
+  if (!reg) return { seite, marke, servi, sw: "ohne_registrierung" };
+  if (anstossen) { try { reg.update().catch(() => null); } catch { /* la verification suivante tranche */ } }
+  const aktiv = reg.active || null;
+  const build = aktiv ? await new Promise((res) => {
+    let fertig = false;
+    const h = (e) => {
+      if (fertig || !e || !e.data || !e.data.sw) return;
+      fertig = true; navigator.serviceWorker.removeEventListener("message", h); res(String(e.data.sw));
+    };
+    navigator.serviceWorker.addEventListener("message", h);
+    setTimeout(() => { if (!fertig) { fertig = true; navigator.serviceWorker.removeEventListener("message", h); res(null); } }, 3000);
+    try { aktiv.postMessage("build?"); } catch { /* le delai rend null */ }
+  }) : null;
+  return { seite, marke, servi, sw: "da", aktiv: !!aktiv, installing: !!reg.installing, waiting: !!reg.waiting,
+    build, kontrolliert: !!navigator.serviceWorker.controller };
+}, { anstossen, serviert });
+
+/** Le service worker est-il au build de la page, et la page au build servi ?
+ *  Rend { ok, navigiert, s, stand, … } — ne jette jamais. */
+export async function swRuhe(page, o, sekunden = SW_RUHE_S) {
+  const t0 = Date.now();
+  const s = () => Math.round((Date.now() - t0) / 100) / 10;
+  const lies = (opts) => swLesen(page, opts).catch((e) => ({ fehler: String((e && e.message) || e).slice(0, 120) }));
+  let e = await lies({ anstossen: true, serviert: true });
+  const marke0 = e && e.marke ? e.marke : null;
+  let servi = e && e.servi ? e.servi : null;
+  let navigiert = false, servierGelesenNachNav = false;
+  const aufStand = (x) => !!x && x.sw === "da" && x.aktiv && !x.installing && !x.waiting
+    && (x.build == null || x.seite == null || x.build === x.seite)
+    && (servi == null || x.seite == null || servi === x.seite);
+  for (;;) {
+    if (e && e.marke && marke0 && e.marke !== marke0) navigiert = true;
+    if (navigiert && !servierGelesenNachNav && e && e.marke) {
+      // Une page renaviguee se relit contre ce que le serveur sert MAINTENANT.
+      const neu = await lies({ serviert: true });
+      if (neu && neu.servi) servi = neu.servi;
+      servierGelesenNachNav = true;
+      e = neu || e;
+    }
+    if (e && (e.sw === "ohne" || (e.sw === "ohne_registrierung" && Date.now() - t0 > 15000))) {
+      return { ok: true, navigiert, s: s(), stand: e, wie: e.sw === "ohne" ? "navigateur sans service worker" : "aucun service worker enregistre en 15 s" };
+    }
+    if (aufStand(e)) {
+      return { ok: true, navigiert, s: s(), stand: e, servi,
+        wie: e.build == null ? "service worker actif et calme (il n a pas repondu a « build? » en 3 s)" : `service worker au build de la page (${e.build})` };
+    }
+    if (Date.now() - t0 > sekunden * 1000) break;
+    await schlaf(2000);
+    e = await lies({});
+  }
+  // 240 s sans accord : UN rechargement, puis une lecture.
+  const vorher = e;
+  try { await page.reload({ waitUntil: "networkidle2" }); } catch { /* la lecture suivante tranche */ }
+  await schlaf(1500);
+  e = await lies({ anstossen: true, serviert: true });
+  if (e && e.servi) servi = e.servi;
+  const ok = aufStand(e);
+  return { ok, navigiert: true, neu_geladen: true, s: s(), stand: e, vorher, servi,
+    grund: ok ? "" : `apres ${sekunden} s et un rechargement, le service worker n est pas au build de la page `
+      + `(page ${e && e.seite}, service worker ${e && e.build}, servi ${servi}, installing ${!!(e && e.installing)}, waiting ${!!(e && e.waiting)}${e && e.fehler ? `, lecture : ${e.fehler}` : ""})` };
 }
 
 /** LES MOTS COUPES. Un montant tronque est un fait mesurable : la boite

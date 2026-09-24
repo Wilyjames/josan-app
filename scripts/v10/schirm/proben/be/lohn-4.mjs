@@ -2568,11 +2568,19 @@ const lohnViewLesen = (page) => page.evaluate(() => {
 const lohnUnsere = (v) => ((v && v.bloecke) || []).filter((b) => b.name === LOHN_SAAT_MA)
   .flatMap((b) => b.zeilen).filter((z) => z.datei.includes(LOHN_SAAT_MARKE));
 
+/** 24.09.2026 — APRES LE RECHARGEMENT, LA BARRE D ABORD. Tour 5 (44 s en
+ *  tout) : le depot a eu lieu, la ligne s est relue, la file s est videe,
+ *  puis `page.reload` et `zurLohnView` AUSSITOT — « entree « Lohnabrechnungen »
+ *  absente du groupe « VERWALTUNG » » : l app n etait pas encore posee (plus
+ *  de 40 s sous le balayage), le menu n existait pas. DISPO_ALLOW.lohn porte
+ *  bien « lohn » (roles.js) et VERWALTUNG la range (App.jsx, NAVG). La barre
+ *  est desormais attendue par `naviZu` lui-meme (240 s, _a9-navi.mjs), et
+ *  le formulaire l est ici par element, 240 s, au lieu de 30. */
 async function zurLohnView(page, o) {
   const nav = await zumBereich(page, o, "VERWALTUNG", "Lohnabrechnungen", "lohn");
   if (!nav.ok) return { ok: false, grund: `ecran « Lohnabrechnungen » (lohn) non atteint : ${nav.grund}` };
-  const v = await abwarten(page, () => (document.querySelector(".lohn-form") ? { ok: true } : null), null, 30);
-  return v ? { ok: true } : { ok: false, grund: "le formulaire « LOHNABRECHNUNG HOCHLADEN » (.lohn-form) ne se rend pas" };
+  const v = await abwarten(page, () => (document.querySelector(".lohn-form") ? { ok: true } : null), null, LOHN_SAAT_WARTE_S);
+  return v ? { ok: true } : { ok: false, grund: `le formulaire « LOHNABRECHNUNG HOCHLADEN » (.lohn-form) ne se rend pas en ${LOHN_SAAT_WARTE_S} s` };
 }
 
 export const SAAT = {

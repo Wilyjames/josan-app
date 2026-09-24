@@ -217,6 +217,8 @@ import { fileURLToPath } from "node:url";
 import { warten, eur, schreibungenAbwarten } from "../_vt2609-kampagne.mjs";
 import { toastsHorchen, toastsHolen } from "../_rz-el-gemeinsam.mjs";
 import { naviZu } from "../_a9-navi.mjs";
+// 24.09.2026 — la fenetre de la sequence finale (chaine S, argent reel).
+import { fensterPruefen, ketteSLesen, ketteSSchreiben, KETTE_S } from "./_schluss-fenster.mjs";
 
 // ------------------------------------------------------------
 //  LES CONSTANTES DU LOT. Tout ce que ce lot ecrit porte le prefixe
@@ -297,7 +299,11 @@ const istUnsere = (c) => !!c && String(c.txt || "").includes(PRAEFIX);
  *  carte (le detour). La regle ne mord que sur le jeton ENTIER : « BE-KS1-A »
  *  n est ni « BE-KS1 » ni « BE-KS1-AB ». Aucun texte ecrit par ce lot (motifs
  *  « BE-KS1 Annahme … ») ne le porte. */
-const KETTE = { A: /BE-KS1-A(?![\w-])/, R: /BE-KS1-R(?![\w-])/, V: /BE-KS1-V(?![\w-])/ };
+//  24.09.2026 — « BE-KS1-S » : la chaine de la SEQUENCE FINALE (route reelle,
+//  Vorschlag non nul, sur la Schicht du vendredi du moyeu), deposee par le
+//  semoir « kraftstoff-saat-s » de mitarbeiter-2. Seules les branches ARMEES
+//  (`fensterPruefen`) la visent ; hors fenetre, aucune ancre ne la prend.
+const KETTE = { A: /BE-KS1-A(?![\w-])/, R: /BE-KS1-R(?![\w-])/, V: /BE-KS1-V(?![\w-])/, S: KETTE_S.jeton };
 const traegtKette = (c, kette) => !!c && !!KETTE[kette]
   && (KETTE[kette].test(String(c.gruppe || "")) || KETTE[kette].test(String(c.txt || "")));
 /** La marque ecrite en toutes lettres, pour les motifs de BLOCKED. */
@@ -1784,6 +1790,113 @@ const restHinweis = (c) => ` RESTE A REPRENDRE : la perte posee sur la semence d
   + "« kraftstoff-belegverlust » ou « kraftstoff-belegverlust-zuruecknehmen » le fait lui-meme au tour suivant.";
 
 // ============================================================
+//  24.09.2026 · « ✓ Annehmen » SUR LA CHAINE S, DANS LA FENETRE SEULEMENT.
+//
+//  La semence « BE-KS1-S » (mitarbeiter-2, SAAT « kraftstoff-saat-s ») porte
+//  un Vorschlag NON NUL sur la Schicht du vendredi du moyeu. La liberer, c est
+//  faire partir de l argent reel pour le staging (transaktion, Beleg
+//  « fehlt », cloche au salarie, surveillance chefin/teamleiter/statistiker) :
+//  aucune porte de l ecran ne le reprend (« une Anfrage ACCEPTEE ne se reprend
+//  jamais »). C est la RESTAURATION de la photo A qui le defait :
+//  state:fuelreq, state:notifv2, state:eventlog sont dans BACKUP_KEYS.
+//
+//  CE QUI EST RELU POUR LE PASS : la carte « BE-KS1-S » passe verte avec la
+//  Notiz de ce geste et « Freigegeben » EGAL au Vorschlag que le carnet de la
+//  fenetre a garde au depot ; la transaction nee de cette Freigabe se relit
+//  au volet Belege (meme homme, Schicht du Probekasten). Le montant libere
+//  est ecrit au carnet (`kette_s.betrag`) : c est lui que kraftstoff-2
+//  (`nurKetteS`) et le Storno de l Einsatzleitung attendent.
+// ============================================================
+async function annehmenKetteS(page, o, g, fenster) {
+  const notiz = ketteSLesen(fenster.sha);
+  if (!notiz || !(notiz.vorschlag > 0)) {
+    return { statut: "BLOCKED", lu: { carnet: notiz },
+      grund: "chaine S : le carnet de la fenetre (SEQUENZ-STAND.json, schluss_be.kette_s, lie a l empreinte de la photo A) ne porte pas de semence deposee. "
+        + "A jouer d abord, sous m01 : `be-lauf --profil mitarbeiter --saat kraftstoff-saat-s` (be/mitarbeiter-2.mjs). Rien n a ete libere" };
+  }
+  const ecran = await zumLeitstand(page, o);
+  if (!ecran.ok) return { statut: "BLOCKED", grund: ecran.grund };
+  const vSal = await volet(page, VOLET.belege);
+  const salden = vSal.ok ? await saldenLesen(page) : null;
+  const v = await volet(page, VOLET.anfragen);
+  if (!v.ok) return { statut: "BLOCKED", grund: v.grund };
+  const liste = await anfragenLesen(page);
+  const sKarten = liste.filter((c) => traegtKette(c, "S"));
+  const notizText = motiv(g, "Annahme dokumentiert");
+
+  // Le rejeu dans la meme fenetre : la Freigabe S est deja la, verte, a
+  // CE montant et avec une Notiz de cette porte. On relit, on ne repose pas.
+  const gruen = sKarten.filter((c) => (c.pastille === "gruen" || c.pastille === "grau")
+    && (c.hinweise || []).some((h) => !h.startsWith("↩") && signaturIn(h, UNSERE_ANNAHME_NOTIZEN)));
+  if (gruen.length === 1 && notiz.betrag != null && Math.abs((gruen[0].freigegeben || 0) - notiz.betrag) < 0.005) {
+    return { statut: "PASS", lu: { ausTourVorher: true, kette: "S", mitarbeiter: gruen[0].name, mission: gruen[0].gruppe,
+      freigegeben_relu: eur(gruen[0].freigegeben), carnet: notiz, karte: gruen[0].txt,
+      hinweis: "la Freigabe de la chaine S a deja ete posee par ce geste dans CETTE fenetre : relue, pas reposee (un second versement ne se rejoue pas)" } };
+  }
+  const offen = sKarten.filter((c) => c.pastille === "orange" && (c.hatAnnehmen || c.hatAblehnen));
+  if (offen.length !== 1) {
+    return { statut: "BLOCKED", lu: { chaine_s: sKarten.map((c) => `${c.name} · ${c.pastille} · ${c.gruppe}`), carnet: notiz },
+      grund: `chaine S : ${offen.length} carte(s) « BE-KS1-S » au statut « eingereicht » au volet Anfragen (attendu : exactement une). `
+        + (sKarten.length ? `Cartes de la chaine lues : ${sKarten.map((c) => c.pastille).join(", ")}. ` : "")
+        + "Rien n a ete libere" };
+  }
+  const c0 = offen[0];
+  if (c0.gesperrt) return { statut: "BLOCKED", lu: { carte: c0.txt }, grund: "l ecran affiche « 🔒 Kein Schreibrecht „Kraftstoff“ » : le droit du domaine a ete retire a ce compte" };
+  if (c0.vorschlag == null || Math.abs(c0.vorschlag - notiz.vorschlag) >= 0.005) {
+    return { statut: "BLOCKED", lu: { carte: c0.txt, vorschlag_karte: c0.vorschlag, vorschlag_carnet: notiz.vorschlag },
+      grund: `la carte « BE-KS1-S » porte un Vorschlag de ${c0.vorschlag == null ? "rien" : eur(c0.vorschlag)} et le carnet de la fenetre en garde ${eur(notiz.vorschlag)} : ce n est pas la semence de cette fenetre. Rien n a ete libere` };
+  }
+  const doc = c0.dateienZuOeffnen ? await dokumenteOeffnen(page, c0.schluessel) : { geoeffnet: 0, knoepfeOffen: null };
+  const frisch = parSchluessel(await anfragenLesen(page), c0.schluessel) || c0;
+  if (!frisch.annehmenOffen) {
+    return { statut: "BLOCKED", lu: { carte: frisch.txt, dokumente: doc },
+      grund: "la carte « BE-KS1-S » est « eingereicht » mais « ✓ Annehmen » reste ferme (pieces jointes non ouvertes ?)" };
+  }
+  const saldoMA = (salden || []).find((s) => s.name === c0.name) || null;
+  const betrag = Math.round(notiz.vorschlag * 100) / 100;
+  const r = await annehmenTun(page, c0.schluessel, { betrag, notizText, name: c0.name });
+  const toast = await toastsWort(page);
+  if (!r.ok) {
+    const absage = monatsVerdikt(toast, `la porte « ✓ Annehmen & senden » refuse la semence S de « ${c0.name} »`);
+    if (absage) return { ...absage, lu: { carte: c0.txt, frage: r.boite, toasts: toast } };
+    return { statut: r.carte ? "FAIL" : "BLOCKED", lu: { carte: r.carte ? r.carte.txt : c0.txt, frage: r.boite, toasts: toast },
+      grund: `${r.grund}${toast ? ` ; toasts : ${toast}` : ""}` };
+  }
+  if (r.carte.freigegeben == null || Math.abs(r.carte.freigegeben - betrag) >= 0.005) {
+    return { statut: "FAIL", lu: { attendu: eur(betrag), gelesen: r.carte.freigegeben == null ? null : eur(r.carte.freigegeben), carte: r.carte.txt },
+      grund: `la carte « BE-KS1-S » est « angenommen » mais « Freigegeben » vaut ${r.carte.freigegeben == null ? "rien" : eur(r.carte.freigegeben)} au lieu de ${eur(betrag)}` };
+  }
+  // L autre cote : la transaction nee de CETTE Freigabe (meme homme, Schicht du Probekasten).
+  let belegSeite = null;
+  const vb = await volet(page, VOLET.belege);
+  if (vb.ok) {
+    const depart = Date.now();
+    for (;;) {
+      const t = (await belegeLesen(page)).filter((x) => x.phase === "freigegeben" && x.name === c0.name
+        && String(x.gruppe || "").includes(KETTE_S.kasten));
+      if (t.length) { belegSeite = { gefunden: t.length, karte: t[0].txt, gesendet: t[0].gesendet == null ? null : eur(t[0].gesendet) }; break; }
+      if (Date.now() - depart > 240000) { belegSeite = { gefunden: 0, grund: "aucune carte « FREIGEGEBEN — BELEG FEHLT » de cet homme sur le Probekasten en 240 s" }; break; }
+      await warten(1500);
+    }
+    await volet(page, VOLET.anfragen);
+  } else belegSeite = { gefunden: 0, grund: vb.grund };
+  const carnet = ketteSSchreiben(fenster.sha, { betrag: r.carte.freigegeben, name: c0.name,
+    anfrage: c0.schluessel, angenommen_am: new Date().toISOString() });
+  return { statut: "PASS", lu: {
+    kette: "S", fenster: { photo_sha: String(fenster.sha).slice(0, 16), alter_h: fenster.alter_h },
+    mitarbeiter: c0.name, mission: c0.gruppe, dokumente_geoeffnet: doc,
+    vorschlag: eur(c0.vorschlag), freigegeben_relu: eur(r.carte.freigegeben),
+    pastille_nachher: `${r.carte.pastille} (${r.carte.pastilleWort})`, notiz_relue: notizText,
+    saldo_vorher: saldoMA && saldoMA.saldo != null ? eur(saldoMA.saldo) : null,
+    aufrechnung: saldoMA && saldoMA.saldo != null && saldoMA.saldo < 0
+      ? "le compte de cet homme etait NEGATIF : si l Aufrechnung est deverrouillee pour lui, la transaction part diminuee de sa dette (bewegung « aufrechnung ») — dans la fenetre, la restauration la rend"
+      : "compte non negatif : aucune Aufrechnung ne part avec cette Freigabe",
+    andere_seite: belegSeite, carnet, frage: r.boite ? r.boite.txt : null, karte: r.carte.txt, dauer_s: r.dauer_s,
+    restauration: "la Freigabe, la transaction, le Beleg « fehlt » et les cloches (state:fuelreq, state:notifv2, state:eventlog) reviennent a la photo A ; aucune porte de l ecran ne les reprend",
+  } };
+}
+
+// ============================================================
 //  5. LA TABLE DES GESTES
 //
 //  L ordre de la table est l ordre utile : rouvrir avant de decider,
@@ -2031,6 +2144,14 @@ export const GESTE = {
     // celle-ci : un « Monat 2026-10 ist abgeschlossen » de l ancre d avant
     // cite mot pour mot sous un geste qui n avait rien demande.
     await toastsLeeren(page);
+    // 24.09.2026 — LA SEQUENCE FINALE (JOSAN_V10_SCHLUSSSEQUENZ=spielen) : ce
+    // geste libere la chaine S, a son Vorschlag non nul, et rien d autre.
+    // Sans la variable, le chemin d aujourd hui (chaine A, 0 €) est intact.
+    const fenster = fensterPruefen(page);
+    if (fenster.armiert) {
+      if (!fenster.ok) return { statut: "BLOCKED", lu: { kette: "S" }, grund: `kraftstoff-annehmen (chaine S) : ${fenster.grund}` };
+      return annehmenKetteS(page, o, g, fenster);
+    }
     const ecran = await zumLeitstand(page, o);
     if (!ecran.ok) return { statut: "BLOCKED", grund: ecran.grund };
     // LES SOLDES SE LISENT D ABORD, ET AU VOLET BELEGE. Changer de volet
@@ -2812,7 +2933,27 @@ export const GESTE = {
     // cherchait « BE-KS1 » : la chaine ne pouvait jamais se fermer. Les deux
     // marques du bloc BE sont acceptees ; une dette de la campagne, jamais.
     const MARKEN = /BE-KS[12]\b/;
-    const cible = alleSchulden.find((c) => c.bloecke.some((b) => b.zeichen === "✗"
+    // 24.09.2026 — SEQUENCE FINALE : la dette reprise est CELLE de la chaine S
+    // (posee dans la fenetre par kraftstoff-nicht-zurueckgezahlt, lot 2), et
+    // aucune autre — pas meme une dette « BE-KS2 » d un tour d avant, posee sur
+    // une creance de la campagne avant le filtre du 24.09. Meme homme que la
+    // Freigabe S (carnet de la fenetre), Schicht du Probekasten, bloc « ✗ »
+    // portant la marque du lot 2.
+    const fenster = fensterPruefen(page);
+    if (fenster.armiert && !fenster.ok) return { statut: "BLOCKED", lu: { kette: "S" }, grund: `kraftstoff-buchung-zuruecknehmen (chaine S) : ${fenster.grund}` };
+    const sNotiz = fenster.ok ? ketteSLesen(fenster.sha) : null;
+    if (fenster.ok && !(sNotiz && sNotiz.name && sNotiz.betrag > 0)) {
+      return { statut: "BLOCKED", lu: { kette: "S", carnet: sNotiz },
+        grund: "sequence finale : la chaine S n a pas encore ete liberee dans cette fenetre (carnet schluss_be.kette_s sans montant) — kraftstoff-annehmen (arme) puis le Storno et la creance du lot 2 doivent passer avant cette ancre" };
+    }
+    const kandidaten = sNotiz
+      ? alleSchulden.filter((c) => c.name === sNotiz.name && String(c.gruppe || "").includes(KETTE_S.kasten))
+      : alleSchulden;
+    if (sNotiz && kandidaten.length > 1) {
+      return { statut: "BLOCKED", lu: { kette: "S", kandidaten: kandidaten.map((c) => c.txt.slice(0, 200)) },
+        grund: `sequence finale : ${kandidaten.length} cartes de « ${sNotiz.name} » sur le Probekasten portent un bloc « ✗ » reprenable ; ce lot ne devine pas laquelle est la chaine S` };
+    }
+    const cible = kandidaten.find((c) => c.bloecke.some((b) => b.zeichen === "✗"
       && b.revKnopf.length && MARKEN.test(String(b.txt || "")))) || null;
 
     if (!cible) {

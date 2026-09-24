@@ -10,7 +10,8 @@
 //   S22  mitarbeiter-erstlogin  FirstLogin — premier démarrage (assistant de bienvenue)
 //   S22  mitarbeiter-sans-fiche  Compte sans fiche — « Kein Mitarbeiter-Datensatz »
 //   S22  mitarbeiter-hors-ligne  Hors ligne — la file d'attente qui ne perd rien
-//   S22  mitarbeiter-neue-version  Neue Version — le bandeau de mise à jour
+//   S22  mitarbeiter-neue-version  Neue Version : la mise à jour sans geste (service worker)
+//        (fiche reecrite le 24.09.2026 : le bandeau est retire depuis le 06.09)
 // ============================================================
 //
 //  CE LOT EST CELUI DES CINQ ÉCRANS DE SEUIL : la porte d'entrée, le premier
@@ -121,8 +122,82 @@
 // ============================================================
 import { warten, schreibungenAbwarten } from "../_vt2609-kampagne.mjs";
 import { sessionMitarbeiter } from "../_vt2609-antraege-gemeinsam.mjs";
+// 24.09.2026 — la sequence finale : la garde d hote et le fichier d etat de
+// la sequence vivent chez le master, une seule fois (be/_master-gemeinsam.mjs).
+import { stagingWache, standLesen, standSchreiben, standSchritt } from "./_master-gemeinsam.mjs";
 
 const msg = (e) => String((e && e.message) || e).slice(0, 200);
+
+// ============================================================
+//  24.09.2026 — LA SEQUENCE FINALE (ordre de Wilfrid : « fais tout pour
+//  avoir 100 % » ; l ordre du 13.09 est leve pour la sequence photo A,
+//  gestes irreversibles, restauration de A, staging seulement).
+//
+//  DEUX ANCRES DE CE LOT NE SE JOUENT QUE LA : mitarbeiter-sans-fiche et
+//  mitarbeiter-erstlogin. Le master retire PAR L ECRAN la fiche du joueur
+//  nomme (be/master-3.mjs, ancre master-mitarbeiter-crud armee par
+//  JOSAN_BE_SCHLUSS_FICHE_LOESCHEN=1), le joueur
+//  lit son impasse, le master lui rend une fiche NEUVE pour le meme compte
+//  (la meme ancre sous JOSAN_V10_SCHLUSSSEQUENZ=spielen, sans `setupOk`), le
+//  joueur joue l assistant de
+//  bienvenue et prouve qu il ne revient pas au rechargement ; la restauration
+//  de la photo A rend ensuite la fiche d origine.
+//
+//  DEUX TEMPS, COMME LA VERWALTUNG (be/_verwaltung-gemeinsam.mjs, ③) :
+//  `spielen` joue et RELIT pendant la fenetre, et rend BLOCKED en le disant ;
+//  `nachlesen`, apres la restauration inscrite au fichier d etat, relit que
+//  le compte a retrouve sa fiche, et rend alors PASS. Un PASS depend de la
+//  relecture de son retrait (regle ⑥ de l en-tete).
+//
+//  LA BRANCHE N ARME QUE SI LES DEUX CONDITIONS TIENNENT : la phase posee
+//  par le conducteur (JOSAN_V10_SCHLUSSSEQUENZ) ET un lauf joue sous le
+//  joueur que la sequence nomme (JOSAN_BE_SCHLUSS_SPIELER, lu contre le
+//  dossier de profil Chrome que schirm.mjs a recu par --profil). Hors de la,
+//  les deux ancres rendent leur BLOCKED d avant, mot pour mot.
+// ============================================================
+const SCHLUSS_PHASE = (() => {
+  const v = String(process.env.JOSAN_V10_SCHLUSSSEQUENZ || "").trim().toLowerCase();
+  return ["spielen", "nachlesen"].includes(v) ? v : null;
+})();
+const SCHLUSS_SPIELER = String(process.env.JOSAN_BE_SCHLUSS_SPIELER || "").trim().toLowerCase();
+
+/** Le joueur de CE lauf : le dossier de profil que le lanceur a ouvert
+ *  (`--profil …\profil-vt2609-m14`). La recette vit dans son processus. */
+function spielerDiesesLaufs() {
+  const i = process.argv.indexOf("--profil");
+  const p = i > 0 ? String(process.argv[i + 1] || "").replace(/[\\/]+$/, "") : "";
+  const m = /profil-vt2609-(m\d{2})$/i.exec(p);
+  return m ? m[1].toLowerCase() : null;
+}
+
+/** null hors sequence ; sinon { phase, aktiv, ich, grund }. */
+function schlussLage() {
+  if (!SCHLUSS_PHASE) return null;
+  const ich = spielerDiesesLaufs();
+  if (!SCHLUSS_SPIELER || ich !== SCHLUSS_SPIELER) {
+    return { phase: SCHLUSS_PHASE, aktiv: false, ich,
+      grund: `JOSAN_V10_SCHLUSSSEQUENZ=${SCHLUSS_PHASE} est posee, mais ce lauf joue sous « ${ich || "un profil qui n est pas un joueur de la campagne"} » `
+        + `et la sequence nomme « ${SCHLUSS_SPIELER || "personne"} » (JOSAN_BE_SCHLUSS_SPIELER) : rien n a ete touche` };
+  }
+  return { phase: SCHLUSS_PHASE, aktiv: true, ich };
+}
+
+/** L heure de la restauration de A inscrite APRES `iso` (par master-2,
+ *  `standSchritt({ anker: "master-backup-restaurer" })`, ou par be-schluss.mjs,
+ *  `schluss.restauriert_am`), ou null. */
+function restauriertNach(stand, iso) {
+  const l = (Array.isArray(stand && stand.schritte) ? stand.schritte : [])
+    .filter((s) => s && s.anker === "master-backup-restaurer" && String(s.am || "") > String(iso || ""))
+    .map((s) => String(s.am));
+  const s = stand && stand.schluss;
+  if (s && s.restauriert === true && String(s.restauriert_am || "") > String(iso || "")) l.push(String(s.restauriert_am));
+  return l.length ? l.sort()[l.length - 1] : null;
+}
+
+/** L empreinte de la photo A de CETTE sequence (be-schluss.mjs l inscrit sous
+ *  `schluss.photo_sha` ; a defaut, celle du fichier d etat). Un carnet qui en
+ *  porte une autre vient d une sequence d avant : il ne prouve rien ici. */
+const sequenzSha = (stand) => String((stand && stand.schluss && stand.schluss.photo_sha) || (stand && stand.sha256) || "");
 
 /** Position fixe de l'onglet Profil dans le tabbar du Mitarbeiter (grep
  *  App.jsx : `<nav className="tabbar">` — Plan, Stunden, Chat, Material,
@@ -296,6 +371,75 @@ async function profilFelder(page) {
     } catch (e) { felder.zurueck_auf_plan = false; felder.zurueck_fehler = msg(e); }
     return felder;
   } catch (e) { return { fehler: msg(e) }; }
+}
+
+// ============================================================
+//  24.09.2026 — LES SECONDS TEMPS DE LA SEQUENCE FINALE.
+//  Apres la restauration de A (inscrite au fichier d etat par
+//  master-backup-restaurer, ou par be-schluss.mjs) et la relecture du master
+//  (master-mitarbeiter-crud sous JOSAN_V10_SCHLUSSSEQUENZ=nachlesen : la fiche
+//  d origine est revenue, sa
+//  signature est la meme), le joueur RELIT son propre ecran : son compte
+//  retrouve sa fiche (le tabbar, pas l impasse), et l assistant de bienvenue
+//  ne s ouvre pas (la fiche d origine porte son `setupOk`). Le PASS tombe
+//  ici, sur la relecture du retrait, avec le carnet du premier temps.
+// ============================================================
+function zweiterZeitTor(stand, schluss, notiz, notizAm) {
+  if (!notiz || notiz.spieler !== schluss.ich || notiz.photo_sha !== sequenzSha(stand)) {
+    return { ok: false, grund: `SEQUENCE FINALE, SECOND TEMPS : le premier temps n est pas inscrit au fichier d etat pour ${schluss.ich} dans CETTE sequence (photo A) : il n y a rien a relire` };
+  }
+  const wann = restauriertNach(stand, notizAm);
+  if (!wann) {
+    return { ok: false, grund: "SEQUENCE FINALE, SECOND TEMPS : aucune restauration de la photo A (master-backup-restaurer) n est inscrite APRES le premier temps : relire maintenant ne prouverait pas le retour" };
+  }
+  const f = stand.schluss_ma_fiche || null;
+  if (!f || f.spieler !== schluss.ich || f.photo_sha !== sequenzSha(stand) || f.phase !== "nachgelesen") {
+    return { ok: false, grund: `SEQUENCE FINALE, SECOND TEMPS : la relecture du master (be/master-3.mjs, master-mitarbeiter-crud sous JOSAN_V10_SCHLUSSSEQUENZ=nachlesen) n a pas encore dit la fiche d origine revenue (phase lue : « ${(f && f.phase) || "aucune"} ») : elle passe avant` };
+  }
+  return { ok: true, wann };
+}
+
+async function sansFicheNachlesen(page, o, schluss) {
+  const stand = standLesen() || {};
+  const notiz = stand.schluss_ma_sans_fiche || null;
+  const lu = { schluss: { phase: "nachlesen", spieler: schluss.ich }, fenster: notiz };
+  const tor = zweiterZeitTor(stand, schluss, notiz, notiz && notiz.gelesen_am);
+  if (!tor.ok) return { statut: "BLOCKED", lu, grund: tor.grund };
+  const s = await ecranMa(page, o);
+  const wache = stagingWache(page);
+  if (!wache.ok) return { statut: "BLOCKED", lu, grund: wache.grund };
+  lu.nachher = { restauriert_am: tor.wann, haus: await hausLesen(page).catch(() => null) };
+  if (!s.ok) {
+    return { statut: "FAIL", lu,
+      grund: `SEQUENCE FINALE : apres la restauration de A et la fiche d origine relue par le master, le compte de ${schluss.ich} ne rend pas son app du Mitarbeiter : ${s.grund}` };
+  }
+  standSchreiben({ schluss_ma_sans_fiche: { ...notiz, nachgelesen_am: new Date().toISOString() } });
+  standSchritt({ anker: "mitarbeiter-sans-fiche", phase: "nachlesen", spieler: schluss.ich });
+  return { statut: "PASS", lu };
+}
+
+async function erstloginNachlesen(page, o, schluss) {
+  const stand = standLesen() || {};
+  const notiz = stand.schluss_ma_erstlogin || null;
+  const lu = { schluss: { phase: "nachlesen", spieler: schluss.ich }, fenster: notiz };
+  const tor = zweiterZeitTor(stand, schluss, notiz, notiz && notiz.gespielt_am);
+  if (!tor.ok) return { statut: "BLOCKED", lu, grund: tor.grund };
+  const s = await ecranMa(page, o);
+  const wache = stagingWache(page);
+  if (!wache.ok) return { statut: "BLOCKED", lu, grund: wache.grund };
+  if (!s.ok) {
+    return { statut: "FAIL", lu, grund: `SEQUENCE FINALE : apres la restauration de A, le compte de ${schluss.ich} ne rend pas son app du Mitarbeiter : ${s.grund}` };
+  }
+  const kam = await warteAufWahl(page, ".fl-card", { sekunden: 8 });
+  lu.nachher = { restauriert_am: tor.wann, assistent: kam.ok, beobachtet_s: kam.sekunden, haus: await hausLesen(page).catch(() => null) };
+  if (kam.ok) {
+    return { statut: "FAIL", lu,
+      grund: "SEQUENCE FINALE : apres la restauration de A, l assistant de bienvenue s ouvre sur ce compte. Le master a relu la fiche d origine revenue (meme signature) : "
+        + "c est donc que la fiche d origine n avait pas `setupOk` dans la photo A, ou que l ecran lit une autre fiche que les Stammdaten" };
+  }
+  standSchreiben({ schluss_ma_erstlogin: { ...notiz, nachgelesen_am: new Date().toISOString() } });
+  standSchritt({ anker: "mitarbeiter-erstlogin", phase: "nachlesen", spieler: schluss.ich });
+  return { statut: "PASS", lu };
 }
 
 export const GESTE = {
@@ -536,8 +680,33 @@ export const GESTE = {
   //  ne tape jamais de mot de passe (REZEPTE §1.3).
   // ============================================================
   "mitarbeiter-erstlogin": async (page, o) => {
+    // ---- 24.09.2026 : LA SEQUENCE FINALE (voir l en-tete, « DEUX TEMPS »). ----
+    const schluss = schlussLage();
+    if (schluss && !schluss.aktiv) return { statut: "BLOCKED", lu: { schluss }, grund: schluss.grund };
+    if (schluss && schluss.phase === "nachlesen") return erstloginNachlesen(page, o, schluss);
+    let armiert = null;   // la fiche NEUVE posee par le master dans cette sequence
+    if (schluss && schluss.phase === "spielen") {
+      const stand = standLesen() || {};
+      const f = stand.schluss_ma_fiche || null;
+      if (!f || f.spieler !== schluss.ich || f.photo_sha !== sequenzSha(stand) || f.phase !== "neu") {
+        return { statut: "BLOCKED", lu: { schluss, fiche: f ? { spieler: f.spieler, phase: f.phase } : null },
+          grund: `SEQUENCE FINALE : la fiche neuve de ${schluss.ich} (be/master-3.mjs, master-mitarbeiter-crud sous JOSAN_V10_SCHLUSSSEQUENZ=spielen) n est pas inscrite au fichier d etat `
+            + `(phase lue : « ${(f && f.phase) || "aucune"} ») : l assistant ne se joue pas sur la fiche du monde, rien n a ete touche` };
+      }
+      const note = stand.schluss_ma_erstlogin || null;
+      if (note && note.spieler === schluss.ich && note.photo_sha === f.photo_sha && note.fiche_neu_am === f.neu_am) {
+        return { statut: "BLOCKED", lu: { schluss, fenster: note },
+          grund: "SEQUENCE FINALE, PREMIER TEMPS DEJA JOUE ET RELU sur cette fiche neuve (fichier d etat) : le verdict attend le second temps, JOSAN_V10_SCHLUSSSEQUENZ=nachlesen apres la restauration de A" };
+      }
+      armiert = f;
+    }
     const s = await ecranMa(page, o);
     const lu = {};
+    if (armiert) {
+      const wache = stagingWache(page);
+      if (!wache.ok) return { statut: "BLOCKED", lu, grund: wache.grund };
+      lu.schluss = { phase: "spielen", spieler: schluss.ich, fiche_neu_am: armiert.neu_am };
+    }
     if (!s.ok) {
       // 17.09.2026 — LA RAISON DE CETTE BRANCHE A ÉTÉ CORRIGÉE. On croyait que
       // l'assistant cachait le tabbar ; il ne le cache pas : il est rendu à
@@ -576,9 +745,20 @@ export const GESTE = {
     // On ATTEND la boîte avant de dire qu'elle n'est pas là (règle ④) : `me` se
     // résout une fois les Stammdaten posées, et un instantané pris à la
     // seconde du tabbar mesurerait l'écran d'avant.
-    const kam = await warteAufWahl(page, ".fl-card", { sekunden: 8 });
+    const kam = await warteAufWahl(page, ".fl-card", { sekunden: armiert ? 30 : 8 });
     const avant = await lire();
     lu.assistent = { ...avant, wartete_s: kam.sekunden };
+    if (!avant.da && armiert) {
+      // SEQUENCE FINALE : la fiche est NEUVE (pas de `setupOk`, grep App.jsx
+      // `const neuerMitarbeiterMitSpur=`) et le compte la retrouve (le master
+      // l a relue dans la colonne « Konto »). La garde `me&&!me.setupOk&&!nurLesen`
+      // DOIT donc ouvrir l assistant : son absence contredit la fiche.
+      if (!s.ok) return { statut: "BLOCKED", lu, grund: `SEQUENCE FINALE : l app du Mitarbeiter ne monte pas sous ${schluss.ich} : ${s.grund}` };
+      lu.haus = await hausLesen(page);
+      return { statut: "FAIL", lu,
+        grund: `SEQUENCE FINALE : la fiche NEUVE de ${schluss.ich} (sans setupOk, posee et relue par le master) est ouverte par son compte, `
+          + `et l assistant de bienvenue ne se monte pas en ${kam.sekunden} s (grep src/legacy/App.jsx : \`me&&!me.setupOk&&!nurLesen\`) : l ecran contredit la fiche « Fiche neuve, jamais parametree »` };
+    }
     if (!avant.da) {
       if (!s.ok) return { statut: "BLOCKED", lu, grund: `ni assistant de bienvenue ni app du Mitarbeiter à l'écran : ${s.grund}` };
       lu.haus = await hausLesen(page);
@@ -625,17 +805,29 @@ export const GESTE = {
     // avant de toucher au premier bouton.
     // Une sonde tombée ne vaut pas une porte constatée : si la mesure jette, on
     // ne pose RIEN (le doute reste BLOCKED, jamais un clic).
-    try {
-      lu.rueckweg = await page.evaluate(() => {
-        const b = document.querySelector("button.demo-exit");
-        return {
-          demo_leiste: !!document.querySelector(".demo-bar"),
-          ausgang_knopf: !!b,
-          ausgang_aktiv: !!(b && !b.disabled),
-        };
-      });
-    } catch (e) {
-      lu.rueckweg = { fehler: msg(e), ausgang_aktiv: false };
+    //
+    // 24.09.2026 — DANS LA SEQUENCE FINALE, LA PORTE DE RETOUR EST LA PHOTO A.
+    // La fiche est la fiche NEUVE posee par le master pour cette sequence
+    // (fichier d etat, phase « neu »), sur le staging, sous une photo A qui
+    // couvrait la destruction (be/master-3.mjs l a verifiee avant de poser) :
+    // `setupOk:true` s y ecrit pour de vrai, et la restauration de A rend la
+    // fiche d origine. Le second temps (`nachlesen`) le relit.
+    if (armiert) {
+      lu.rueckweg = { schluss: "photo A de la sequence finale (restauration par master-backup-restaurer, relue au second temps)",
+        fiche: "fiche NEUVE de la sequence (be/master-3.mjs, master-mitarbeiter-crud sous JOSAN_V10_SCHLUSSSEQUENZ=spielen)", ausgang_aktiv: true };
+    } else {
+      try {
+        lu.rueckweg = await page.evaluate(() => {
+          const b = document.querySelector("button.demo-exit");
+          return {
+            demo_leiste: !!document.querySelector(".demo-bar"),
+            ausgang_knopf: !!b,
+            ausgang_aktiv: !!(b && !b.disabled),
+          };
+        });
+      } catch (e) {
+        lu.rueckweg = { fehler: msg(e), ausgang_aktiv: false };
+      }
     }
     if (!lu.rueckweg.ausgang_aktiv) {
       return { statut: "BLOCKED", lu,
@@ -686,8 +878,16 @@ export const GESTE = {
           + "Rien n'a été rechargé, la page garde sa file. AU PUPITRE : laisser cet écran tranquille jusqu'à ce que la file se vide (le bandeau `.off-leiste` dit ce qui attend), puis rejouer la fonction" };
     }
     const s2 = await ecranMa(page, o);
+    // L assistant n est pas un morceau a la demande, mais `me` ne se resout
+    // qu une fois les Stammdaten posees : on lui laisse huit secondes pour
+    // REVENIR, sinon « il ne revient pas » serait lu trop tot.
+    const zurueckgekehrt = s2.ok ? await warteAufWahl(page, ".fl-card", { sekunden: 8 }) : { ok: false, sekunden: 0 };
     const nach = await lire();
-    lu.nach_neuladen = { session: s2.ok, assistent: nach.da };
+    lu.nach_neuladen = { session: s2.ok, assistent: nach.da, beobachtet_s: zurueckgekehrt.sekunden };
+    if (!s2.ok && armiert) {
+      return { statut: "BLOCKED", lu,
+        grund: `SEQUENCE FINALE : l assistant a ete joue et s est referme, mais le rechargement ne remonte pas l app du Mitarbeiter sous ${schluss.ich} (${s2.grund}) : « ne revient pas au rechargement » n est pas mesure` };
+    }
     if (!s2.ok) {
       // PAS UN ROUGE DE L'APPLICATION. On n'arrive ici qu'en mode démo (la porte
       // de retour a été constatée plus haut), et la session du « nouveau
@@ -706,6 +906,21 @@ export const GESTE = {
     }
     if (nach.da) return { statut: "FAIL", lu, grund: "l'assistant se rouvre après rechargement : `setupOk` n'a pas été écrit par « Los geht's! »" };
     lu.haus = await hausLesen(page);
+
+    // SEQUENCE FINALE, PREMIER TEMPS : le fait est pose et RELU apres
+    // rechargement. Le carnet va au fichier d etat de la sequence (aucune
+    // donnee personnelle : le code du joueur, des horodatages, des booleens),
+    // et le verdict attend la relecture d apres la restauration.
+    if (armiert) {
+      const jetzt = new Date().toISOString();
+      standSchreiben({ schluss_ma_erstlogin: { photo_sha: armiert.photo_sha, spieler: schluss.ich, fiche_neu_am: armiert.neu_am, gespielt_am: jetzt,
+        schritt2_erreicht: true, box_zu_nach_s: lu.nach_los.wartete_s, kein_assistent_nach_f5: true, tabbar: lu.haus.tabbar } });
+      standSchritt({ anker: "mitarbeiter-erstlogin", phase: "spielen", spieler: schluss.ich });
+      return { statut: "BLOCKED", lu,
+        grund: "SEQUENCE FINALE, PREMIER TEMPS JOUE ET RELU : l assistant de bienvenue s est ouvert sur la fiche NEUVE, ses deux etapes et « Los geht's! » ont ete posees, "
+          + "et il NE REVIENT PAS apres rechargement. Le verdict attend le second temps (JOSAN_V10_SCHLUSSSEQUENZ=nachlesen, apres la restauration de A) : "
+          + "un PASS depend de la relecture de son retrait" };
+    }
 
     // DERNIÈRE QUESTION AVANT LE VERT, ET C'EST CELLE DE L'ÉCRITURE : ce geste
     // n'avait le droit de s'écrire QUE dans le magasin de démo, et le seul
@@ -767,9 +982,34 @@ export const GESTE = {
   //  au pupitre, hors de portée d'une recette.
   // ============================================================
   "mitarbeiter-sans-fiche": async (page, o) => {
+    // ---- 24.09.2026 : LA SEQUENCE FINALE (voir l en-tete, « DEUX TEMPS »). ----
+    // L orphelin que la fiche decrit existe pendant la fenetre : le master a
+    // retire PAR L ECRAN la fiche de ce joueur (be/master-3.mjs, ancre
+    // master-mitarbeiter-crud armee par JOSAN_BE_SCHLUSS_FICHE_LOESCHEN=1,
+    // relu absent apres rechargement), son
+    // compte Supabase reste, et `maStartZiel` ne retrouve plus rien.
+    const schluss = schlussLage();
+    if (schluss && !schluss.aktiv) return { statut: "BLOCKED", lu: { schluss }, grund: schluss.grund };
+    if (schluss && schluss.phase === "nachlesen") return sansFicheNachlesen(page, o, schluss);
+    let armiert = null;
+    if (schluss && schluss.phase === "spielen") {
+      const stand = standLesen() || {};
+      const f = stand.schluss_ma_fiche || null;
+      if (!f || f.spieler !== schluss.ich || f.photo_sha !== sequenzSha(stand) || f.phase !== "geloescht") {
+        return { statut: "BLOCKED", lu: { schluss, fiche: f ? { spieler: f.spieler, phase: f.phase } : null },
+          grund: `SEQUENCE FINALE : le retrait de la fiche de ${schluss.ich} (be/master-3.mjs, master-mitarbeiter-crud armee par JOSAN_BE_SCHLUSS_FICHE_LOESCHEN=1) n est pas inscrit au fichier d etat `
+            + `(phase lue : « ${(f && f.phase) || "aucune"} ») : l impasse ne serait pas celle de cette sequence, rien n a ete touche` };
+      }
+      armiert = f;
+    }
     const lu = {};
     try { await page.goto(o.base, { waitUntil: "networkidle2" }); }
     catch (e) { return { statut: "BLOCKED", lu, grund: `la maison ne s'ouvre pas : ${msg(e)}` }; }
+    if (armiert) {
+      const wache = stagingWache(page);
+      if (!wache.ok) return { statut: "BLOCKED", lu, grund: wache.grund };
+      lu.schluss = { phase: "spielen", spieler: schluss.ich, geloescht_am: armiert.geloescht_am };
+    }
 
     const lire = () => page.evaluate((SAETZE) => {
       const n = (x) => String(x || "").replace(/\s+/g, " ").trim();
@@ -851,9 +1091,27 @@ export const GESTE = {
       if (etat.knoepfe > 1) {
         return { statut: "FAIL", lu, grund: `la fiche dit « aucun autre écran n'est accessible depuis là », et l'impasse porte ${etat.knoepfe} boutons au lieu d'un seul` };
       }
+      if (armiert) {
+        // PREMIER TEMPS : l impasse est relue en entier, sans toucher « Abmelden ».
+        // Le carnet ne garde ni l adresse ni le nom : le code du joueur, l heure,
+        // la maniere dont l ecran a ete reconnu, le compte des boutons.
+        standSchreiben({ schluss_ma_sans_fiche: { photo_sha: armiert.photo_sha, spieler: schluss.ich, gelesen_am: new Date().toISOString(),
+          erkannt_durch: etat.wortlaut_sprache ? `phrase (${etat.wortlaut_sprache})` : "maison", knoepfe: etat.knoepfe,
+          adresse_im_hint: !!etat.hint_adresse, geloescht_am: armiert.geloescht_am } });
+        standSchritt({ anker: "mitarbeiter-sans-fiche", phase: "spielen", spieler: schluss.ich });
+        return { statut: "BLOCKED", lu,
+          grund: "SEQUENCE FINALE, PREMIER TEMPS JOUE ET RELU : la fiche du joueur retiree par l ecran du master, son compte ouvre l impasse « Kein Mitarbeiter-Datensatz » "
+            + `(reconnue par ${lu.gelesen.erkannt_durch}), avec l adresse du compte et UN seul bouton, jamais clique. `
+            + "Le verdict attend le second temps (JOSAN_V10_SCHLUSSSEQUENZ=nachlesen, apres la restauration de A) : un PASS depend de la relecture de son retrait" };
+      }
       return { statut: "PASS", lu };
     }
 
+    if (armiert && etat.tabbar >= 5) {
+      return { statut: "FAIL", lu,
+        grund: `SEQUENCE FINALE : la fiche de ${schluss.ich} a ete retiree par l ecran du master et relue ABSENTE apres rechargement (fichier d etat), `
+          + `et son compte rend pourtant le tabbar du Mitarbeiter (${etat.tabbar} tuiles) au lieu de l impasse : \`maStartZiel\` (src/lib/profil-laden.js) retrouve une fiche que les Stammdaten ne portent plus` };
+    }
     if (etat.tabbar >= 5) {
       return { statut: "BLOCKED", lu,
         grund: `le compte du joueur EST relié à une fiche Stammdaten : l'app rend son tabbar de Mitarbeiter (${etat.tabbar} tuiles), jamais l'écran « Kein Mitarbeiter-Datensatz ». `
@@ -1356,22 +1614,118 @@ export const GESTE = {
     // la seconde, et le journal garde les deux.
     if (sw2 && sw2.registriert) lu.zweite_messung_hat_geklaert = true;
 
-    // ④ RIEN À JOUER, ET C'EST MESURÉ. Le remplaçant est en place et fait son
-    //    travail : le verdict honnête est BLOCKED, l'écran n'offre pas ce geste.
-    //    On rend compte de la mesure la PLUS RÉCENTE — quand une seconde a été
-    //    prise, c'est elle qui dit l'état, jamais celle d'avant l'attente.
+    // ④ 24.09.2026 — LA FICHE DECRIT DESORMAIS LE COMPORTEMENT REEL, ET CETTE
+    //    BRANCHE LE PROUVE. La fiche du document a ete reecrite (docs/AUTOPILOT/
+    //    V10/ABBILDUNG-JOSAN-COCKPIT-2026-09-05.html, ancre mitarbeiter-neue-version :
+    //    « la mise à jour sans geste ») : plus de bandeau, le service worker prend
+    //    la version servie de lui-meme. Ce qui se MESURE ici, a l ecran de ce
+    //    navigateur, et qui fait le PASS :
+    //     (a) le service worker actif CONTROLE la page ;
+    //     (b) aucun ouvrier n attend (`waiting`), deux mesures au besoin (③) ;
+    //     (c) TROIS empreintes egales : le build que la page EXECUTE (son
+    //         `script[src*="/assets/index-"]`), le build que le worker actif
+    //         annonce (`postMessage("build?")`, grep public/sw.js, etampe par
+    //         scripts/sw-version.mjs) et le build que le staging SERT a cet
+    //         instant (`fetch("/index.html", { cache: "no-store" })`) ;
+    //     (d) une verification de mise a jour DEMANDEE (`reg.update()`, le geste
+    //         meme de src/main.jsx) ne fait naitre, six secondes plus tard, ni
+    //         ouvrier en attente ni bouton qui propose la mise a jour.
+    //    Quand (c) diverge (un deploiement vient d avoir lieu), on n accuse pas :
+    //    on ATTEND, 240 s au plus et sans un clic, que la page converge d elle-
+    //    meme — c est la mise a jour silencieuse, observee en vrai. Si la page
+    //    et son worker sont d accord entre eux et que seul le bord du staging
+    //    dit autre chose apres 240 s, on ne tranche pas (BLOCKED) : un cache du
+    //    bord et un deploiement a moitie servi rendent la meme lecture
+    //    (be-treiben.mjs, `gedientesBuild`, l a mesure le 17.09).
     const swEnd = (sw2 && !sw2.fehler) ? sw2 : sw1;
-    return { statut: "BLOCKED", lu,
-      grund: "aucun bandeau de mise à jour n'existe dans l'application, et son remplaçant a été mesuré en place sur cette page "
-        + `(service worker enregistré, actif: ${!!swEnd.aktiv}, il contrôle la page: ${!!swEnd.kontrolliert}, aucun ouvrier en attente`
-        + `${swEnd.build && swEnd.build.sw ? ", build servi: " + swEnd.build.sw : ""}) : le composant NeueVersionBanner a été retiré le 06.09.2026 `
-        + "(« l'application doit pouvoir s'actualiser sans demander l'avis d'un utilisateur »), et la nouvelle version est prise sans geste "
-        + "(grep public/sw.js : `await self.skipWaiting();` sans condition à l'installation, `await self.clients.claim();` puis `client.navigate(client.url)` à l'activation ; "
-        + "grep src/main.jsx : `navigator.serviceWorker.register(\"/sw.js\")`, `setInterval(pruefen, 60_000)`, `visibilitychange` — interrogation au chargement, toutes les 60 s et au retour au premier plan). "
-        + "Un banc du dépôt exige que le fichier du bandeau reste absent (grep src/__tests__/vt10f/g8/vt10f-client-update-und-kein-jetzt-senden.test.js : `NeueVersionBanner.jsx\"))).toBe(false)`). "
-        + "La fiche du document (05.09.2026) décrit donc un écran d'avant cette décision : il n'y a pas de geste à jouer, et rien à corriger dans l'application. "
-        + "L'écran a été interrogé dans les six langues des joueurs, pas en allemand seul. "
-        + "Provoquer une vraie mise à jour demanderait de déployer pendant le balayage ; provoquer l'écran du morceau périmé (grep src/components/FaulerBildschirm.jsx : `istVeralteterChunk(fehler)`, seule phrase « Neue Version … » encore en vie) "
-        + "demanderait de faire échouer un chargement, donc une volée d'erreurs de console qu'aucune déclaration du lauf BE n'attend — un rouge de cadre qui masquerait les vrais." };
+    const buildsLesen = () => page.evaluate(async () => {
+      const hash = (t) => ((/\/assets\/index-([A-Za-z0-9_-]+)\.js/.exec(String(t || "")) || [])[1] || null);
+      const seite = [...document.querySelectorAll("script[src]")].map((x) => hash(x.getAttribute("src"))).find(Boolean) || null;
+      let gedient = null;
+      try { const r = await fetch("/index.html", { cache: "no-store" }); gedient = r.ok ? hash(await r.text()) : null; } catch { gedient = null; }
+      const out = { seite, gedient, sw: null, kontrolliert: false, aktiv: false, wartend: false };
+      try {
+        const reg = navigator.serviceWorker ? await navigator.serviceWorker.getRegistration() : null;
+        out.kontrolliert = !!(navigator.serviceWorker && navigator.serviceWorker.controller);
+        out.aktiv = !!(reg && reg.active);
+        out.wartend = !!(reg && reg.waiting);
+        if (out.kontrolliert) {
+          out.sw = await new Promise((res) => {
+            let fertig = false;
+            const schluss = (v) => { if (fertig) return; fertig = true; clearTimeout(uhr); navigator.serviceWorker.removeEventListener("message", h); res(v); };
+            const h = (e) => { if (e.data && e.data.sw) schluss(String(e.data.sw)); };
+            const uhr = setTimeout(() => schluss(null), 3000);
+            navigator.serviceWorker.addEventListener("message", h);
+            navigator.serviceWorker.controller.postMessage("build?");
+          });
+        }
+      } catch (e) { out.fehler = String((e && e.message) || e).slice(0, 120); }
+      return out;
+    });
+    const updateAnstossen = () => page.evaluate(async () => {
+      try {
+        const reg = navigator.serviceWorker ? await navigator.serviceWorker.getRegistration() : null;
+        if (!reg) return { ok: false, grund: "aucune registration" };
+        await reg.update();
+        return { ok: true };
+      } catch (e) { return { ok: false, grund: String((e && e.message) || e).slice(0, 120) }; }
+    });
+    const einig = (b) => !!(b && !b.fehler && b.seite && b.sw && b.seite === b.sw && b.kontrolliert && !b.wartend);
+    const gedientEinig = (b) => einig(b) && b.gedient === b.seite;
+
+    const beobachtet = [];
+    const t0 = Date.now();
+    let b = null, angestossen = null, gewartet = false;
+    for (;;) {
+      try { b = await buildsLesen(); } catch (e) { b = { fehler: msg(e) }; }   // la page peut naviguer d elle-meme
+      beobachtet.push({ s: Math.round((Date.now() - t0) / 1000), seite: b && b.seite, sw: b && b.sw, gedient: b && b.gedient,
+        kontrolliert: !!(b && b.kontrolliert), wartend: !!(b && b.wartend), fehler: b && b.fehler });
+      if (gedientEinig(b)) break;
+      if (Date.now() - t0 > 240000) break;
+      gewartet = true;
+      // La page tourne sur autre chose que ce qui est servi : on fait ce que
+      // main.jsx fait toutes les 60 s, une fois, puis on laisse faire.
+      if (!angestossen) { try { angestossen = await updateAnstossen(); } catch (e) { angestossen = { ok: false, grund: msg(e) }; } }
+      await warten(5000);
+    }
+    lu.versionen = { erste: beobachtet[0], letzte: beobachtet[beobachtet.length - 1], messungen: beobachtet.length,
+      beobachtet: beobachtet.slice(-6), sekunden: Math.round((Date.now() - t0) / 1000) };
+    if (!gedientEinig(b)) {
+      if (einig(b)) {
+        return { statut: "BLOCKED", lu,
+          grund: `la page et son service worker tournent sur le MEME build (${b.seite}), actif, sans ouvrier en attente, sans bandeau ; mais le staging sert « ${b.gedient || "illisible"} » `
+            + `apres ${lu.versionen.sekunden} s d attente sans geste. Un cache du bord et un deploiement a moitie servi rendent la meme lecture : on ne tranche pas` };
+      }
+      return { statut: "FAIL", lu,
+        grund: `la version servie n est pas prise sans geste en ${lu.versionen.sekunden} s : page « ${b && b.seite} », worker actif « ${b && b.sw} », `
+          + `servi « ${b && b.gedient} », controle: ${!!(b && b.kontrolliert)}, en attente: ${!!(b && b.wartend)}${b && b.fehler ? `, releve: ${b.fehler}` : ""}. `
+          + "La fiche promet l inverse (grep public/sw.js : `await self.skipWaiting();`, `await self.clients.claim();`, `client.navigate(client.url)` ; grep src/main.jsx : `setInterval(pruefen, 60_000)`)" };
+    }
+
+    // (d) UNE VERIFICATION DEMANDEE NE FAIT NAITRE NI ATTENTE NI BANDEAU.
+    const anstoss = await updateAnstossen().catch((e) => ({ ok: false, grund: msg(e) }));
+    await warten(6000);
+    let danach = null, bild = null;
+    try { danach = await buildsLesen(); } catch (e) { danach = { fehler: msg(e) }; }
+    try { bild = await aufnahme(); } catch (e) { bild = { fehler: msg(e) }; }
+    lu.nach_update = { anstoss, builds: danach, angebotsknoepfe: bild && bild.angebotsknoepfe, fauler_bildschirm: bild && bild.fauler_bildschirm };
+    if (bild && bild.angebotsknoepfe && bild.angebotsknoepfe.length) {
+      return { statut: "FAIL", lu,
+        grund: `apres une verification de mise a jour demandee (reg.update()), un bouton propose la mise a jour (« ${bild.angebotsknoepfe.join(" | ")} ») : la fiche dit « sans geste », et le banc du depot exige l absence du bandeau` };
+    }
+    if (!danach || danach.fehler || danach.wartend || !danach.kontrolliert) {
+      return { statut: "FAIL", lu,
+        grund: `six secondes apres reg.update(), l etat du service worker n est plus celui d une mise a jour prise sans geste (controle: ${!!(danach && danach.kontrolliert)}, en attente: ${!!(danach && danach.wartend)}${danach && danach.fehler ? `, releve: ${danach.fehler}` : ""})` };
+    }
+    lu.bewiesen = {
+      build: b.seite,
+      seite_gleich_worker_gleich_gedient: true,
+      worker: { aktiv: !!b.aktiv, kontrolliert: true, wartend: false, cache: swEnd.build && swEnd.build.cache },
+      stille_aktualisierung_beobachtet: gewartet
+        ? `la page tournait sur « ${beobachtet[0].seite} » et le staging servait « ${beobachtet[0].gedient} » : elle a converge d elle-meme en ${lu.versionen.sekunden} s, sans un clic`
+        : "rien a mettre a jour pendant la mesure : la page executait deja le build servi",
+      bandeau: "aucun bouton de mise a jour, dans les six langues des joueurs, avant comme apres reg.update()",
+    };
+    return { statut: "PASS", lu };
   },
 };

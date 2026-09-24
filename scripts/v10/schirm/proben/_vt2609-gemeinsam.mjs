@@ -11,7 +11,7 @@
 // ============================================================
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { assurerAdministrator, aufDerMaison } from "./_a9-navi.mjs";
+import { assurerAdministrator, aufDerMaison, swRuhe } from "./_a9-navi.mjs";
 // 23.09.2026 — la seconde chance d anfang (voir plus bas).
 import { kampagneKarteLesen, kampagneCoffreVorhanden, anmeldenVt2609ImFenster } from "../../oeil/vt2609-anmeldung.mjs";
 
@@ -111,10 +111,33 @@ export async function anfang(page, o) {
     anfang.zweiteChance = await zweiteChance(page);
     if (anfang.zweiteChance.lebt) maison = await aufDerMaison(page, o, 60);
   }
+  // 24.09.2026 — LE SERVICE WORKER AU BUILD DE LA PAGE AVANT LE PREMIER GESTE
+  // (voir `swRuhe`, _a9-navi.mjs). Au tour 5, la premiere page de chaque
+  // profil apres la bascule a ete renaviguee par l activation du service
+  // worker AU MILIEU du semoir. On attend ici que cela soit fait (240 s au
+  // plus, par le fait, jamais par un delai) ; si la page a ete renaviguee, la
+  // maison est reattendue (240 s) avant de continuer. Un desaccord qui
+  // persiste ne bloque pas la recette : il est mesure et dit.
+  anfang.swRuhe = null;
+  if (maison.ok) {
+    anfang.swRuhe = await swRuhe(page, o);
+    if (typeof o.mesure === "function") o.mesure("sw_ruhe", anfang.swRuhe);
+    if (anfang.swRuhe.navigiert) maison = await aufDerMaison(page, o, 240);
+  }
   o.ok(maison.ok, `session connectée${maison.ok ? "" : " — " + maison.grund}`);
   anfang.letzterGrund = maison.ok ? "" : maison.grund
-    + (anfang.zweiteChance ? ` ; seconde chance dans la fenetre : ${anfang.zweiteChance.grund}` : "");
+    + (anfang.zweiteChance ? ` ; seconde chance dans la fenetre : ${anfang.zweiteChance.grund}` : "")
+    + (anfang.swRuhe && anfang.swRuhe.navigiert ? " ; apres le rechargement impose par le service worker" : "");
   if (!maison.ok) return false;
+  // 24.09.2026 — le compte connecte SANS fiche (impasse « Kein Mitarbeiter-
+  // Datensatz ») n a ni barre laterale ni tabbar : il n y a rien a assurer, et
+  // `assurerAdministrator` y rendrait un rouge de cadre. La recette de
+  // l ancre mitarbeiter-sans-fiche relit l ecran elle-meme.
+  if (maison.maOhneAkte) {
+    o.mesure("profil_einzig", "mitarbeiter_ohne_akte");
+    o.ok(true, "compte Mitarbeiter sans fiche : l'impasse est la seule maison de ce compte, rien à assurer");
+    return true;
+  }
   const profil = await page.evaluate(() => ({
     nav: !!document.querySelector(".side-nav"),
     // 17.09.2026 — LA COQUILLE DU MITARBEITER N A PAS DE BARRE LATERALE, ET LA

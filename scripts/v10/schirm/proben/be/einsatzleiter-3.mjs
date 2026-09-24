@@ -125,7 +125,15 @@ import {
 import { naviZu } from "../_a9-navi.mjs";
 import {
   zumWochenplan, wocheSichern, toastsHorchen, toastsHolen,
+  kartenLesen, tagIndex, kastenSchliessen,
 } from "../_rz-el-gemeinsam.mjs";
+// 24.09.2026 — la fenetre de la sequence finale, et le moyeu du lot 2 (ses
+// portes du Wochenplan : poser un Kasten, y poser un homme).
+import { fensterPruefen } from "./_schluss-fenster.mjs";
+import {
+  BE_HUB, beKastenPosieren, bePersonImTag, arbeitsWoche as hubWoche,
+  eigeneKarten as hubKarten, kastenOeffnen as hubKastenOeffnen,
+} from "./einsatzleiter-2.mjs";
 
 /** Le jour du lauf BE : l'horloge de la page y est posee par be-lauf.mjs
  *  (2026-10-07 a 10:00, heure de Berlin). La semaine du geste est donc celle
@@ -1241,6 +1249,162 @@ const antragKlick = (page, i, art) => page.evaluate(({ i, art }) => {
   return { ok: true, text: t(b) };
 }, { i, art });
 
+// ============================================================
+//  24.09.2026 · « Alle offenen als durchgeführt bestätigen », JOUE POUR DE
+//  VRAI, DANS LA FENETRE DE LA SEQUENCE FINALE (decision n°12 du pupitre).
+//
+//  LE LOT QUE LE CLIC TRANCHE EST FABRIQUE POUR LUI, ET IL EST LE SEUL. Un
+//  Kasten « BE-EL3 Massenprobe <jour> » est pose dans le PASSE de la semaine
+//  de campagne (la veille ou l avant-veille du jour du geste, 06:00-08:00 :
+//  `istFaellig` le rend constatable), avec les hommes du moyeu (m01, m02)
+//  qui n ont AUCUNE carte ce jour-la (une double affectation ne se fabrique
+//  pas). Le clic de masse n est joue que si les lignes « Noch nicht
+//  bestätigt » du board sont EXACTEMENT celles de ce Kasten, et si le compte
+//  du bouton (`machbareOffene`) les egale : une ligne ouverte de la campagne
+//  arrete tout (BLOCKED), meme dans la fenetre.
+//
+//  CE QUI S ECRIT, ET QUI LE REND : plan:week (le Kasten et ses hommes),
+//  state:durchfuehrung (les constats), state:notifv2 et state:eventlog —
+//  tout est dans la photo A ; la RESTAURATION retire Kasten et constats.
+//  PASS : apres UN rechargement, chaque ligne du Kasten se relit
+//  « durchgefuehrt » (classe de la pastille), le compteur « Noch offen »
+//  vaut 0 et le bouton de masse a disparu (le bord de la fiche).
+// ============================================================
+const MASSE_TITEL = `BE-EL3 Massenprobe ${TAG}`;
+const massenKnopfKlicken = (page) => page.evaluate(() => {
+  const zonen = [...document.querySelectorAll(".kf-lt-akt")].filter((z) => !z.closest(".kf-item"));
+  for (const z of zonen) {
+    const b = z.querySelector("button.bst-ok");
+    if (!b) continue;
+    if (b.disabled) return { ok: false, grund: "le bouton de masse est desactive" };
+    b.scrollIntoView({ block: "center", behavior: "instant" });
+    const r = b.getBoundingClientRect();
+    const cx = Math.round(r.left + r.width / 2), cy = Math.round(r.top + r.height / 2);
+    const dessus = document.elementFromPoint(cx, cy);
+    if (!(dessus === b || b.contains(dessus) || (dessus && dessus.contains(b)))) return { ok: false, grund: `le bouton de masse est recouvert en ${cx},${cy}` };
+    b.click();
+    return { ok: true, text: (b.innerText || "").replace(/\s+/g, " ").trim() };
+  }
+  return { ok: false, grund: "aucun bouton de masse (bst-ok hors des lignes) a l ecran" };
+});
+
+async function masseImFenster(page, o, fenster) {
+  const g = { tag: TAG };
+  const lu = { fenster: { photo_sha: String(fenster.sha).slice(0, 16), alter_h: fenster.alter_h }, titel: MASSE_TITEL };
+  const w = await hubWoche(page, o, g);
+  if (!w.ok) return { statut: "BLOCKED", lu, grund: `Wochenplan : ${w.grund}` };
+  const heute = tagIndex(TAG);
+  let karten = await hubKarten(page, MASSE_TITEL);
+  lu.schon_da = karten.length > 0;
+  if (!karten.length) {
+    // Le jour : passe, dans la semaine, et ou au moins un homme du moyeu
+    // n a aucune carte (einsatzleiter-4 fg-fahrer-fehlt fait le meme tri).
+    const kandidaten = [heute - 1, heute - 2].filter((x) => x >= 0);
+    let d = null, maenner = [];
+    lu.tage = [];
+    for (const x of kandidaten) {
+      const s = await kartenLesen(page, x);
+      const frei = [BE_HUB.m01, BE_HUB.m02].filter((nm) => !(s.karten || []).some((k) => (k.team || []).some((t) => norm(t.nm) === norm(nm))));
+      lu.tage.push({ spalte: x, frei });
+      if (frei.length) { d = x; maenner = frei; break; }
+    }
+    if (d == null) {
+      return { statut: "BLOCKED", lu,
+        grund: `m01 et m02 portent une carte chacun des jours passes essayes (colonnes ${kandidaten.join(", ")}) : un Kasten d essai ce jour-la serait une double affectation, et aucun lot ne se fabrique sans elle` };
+    }
+    const k = await beKastenPosieren(page, o, g, MASSE_TITEL, d, { uhrzeit: "06:00-08:00" });
+    lu.kasten = { ok: k.ok, neu: k.neu, grund: k.grund || null };
+    if (!k.ok) return { statut: "BLOCKED", lu, grund: `le Kasten d essai ne se pose pas : ${k.grund}` };
+    karten = await hubKarten(page, MASSE_TITEL);
+    const kk = karten.find((x) => x.d === d);
+    if (!kk) return { statut: "BLOCKED", lu, grund: `« ${MASSE_TITEL} » ne se relit pas sur la colonne n° ${d} apres sa pose` };
+    const auf = await hubKastenOeffnen(page, o, kk);
+    if (!auf.ok) return { statut: "BLOCKED", lu, grund: `le Kasten d essai ne s ouvre pas : ${auf.grund}` };
+    lu.personen = [];
+    for (const nm of maenner) lu.personen.push(await bePersonImTag(page, o, d, [nm]));
+    await kastenSchliessen(page);
+    lu.schreibungen_pose = await schreibungenAbwarten(page, 240);
+    if (!lu.personen.some((p) => p.ok)) {
+      return { statut: "BLOCKED", lu, grund: `aucun homme du moyeu ne se pose sur le Kasten d essai : ${lu.personen.map((p) => p.grund).join(" ; ")}` };
+    }
+  }
+
+  // Le board : les lignes ouvertes sont-elles EXACTEMENT les notres ?
+  const an = await zumDurchBrett(page, o);
+  if (!an.ok) return { statut: "BLOCKED", lu, grund: an.grund };
+  const unsere = (z) => String(z.kopf || "").includes(MASSE_TITEL);
+  const t0 = Date.now();
+  let zeilen = [];
+  for (;;) {
+    zeilen = await durchZeilen(page);
+    if (zeilen.some(unsere) || Date.now() - t0 > 60000) break;
+    await warten(800);
+  }
+  const eigene = zeilen.filter(unsere);
+  const offene = zeilen.filter((z) => z.stand === "offen");
+  const fremde = offene.filter((z) => !unsere(z));
+  lu.vorher = { eigene: eigene.map((z) => `${z.name} · ${z.stand}`), offene: offene.length, fremde_offene: fremde.map((z) => `${z.name} · ${z.kopf}`).slice(0, 12) };
+  if (!eigene.length) return { statut: "BLOCKED", lu, grund: `aucune ligne « ${MASSE_TITEL} » dans « BEENDETE SCHICHTEN » en 60 s : la Schicht d essai n est pas terminee a l heure de la page, ou elle ne compte pas` };
+  if (fremde.length) {
+    return { statut: "BLOCKED", lu,
+      grund: `${fremde.length} ligne(s) ouverte(s) du board ne sont PAS du Kasten d essai (${lu.vorher.fremde_offene.slice(0, 4).join(" · ")}) : le clic de masse les trancherait aussi (machbareOffene). Decision n°12 : les lignes ouvertes doivent etre exactement les siennes` };
+  }
+  if (!eigene.every((z) => z.stand === "offen")) {
+    return { statut: "BLOCKED", lu, grund: "une ligne du Kasten d essai n est plus « offen » : ce lot a deja ete tranche dans cette fenetre, le clic de masse n a plus d objet ici" };
+  }
+  const knopf = await massenKnopf(page);
+  lu.knopf = knopf;
+  if (!knopf.da) return { statut: "FAIL", lu, grund: `${offene.length} ligne(s) ouverte(s) et le bouton de masse n est pas rendu : il devait paraitre sous \`darf && df.bilanz.offen > 0\` (DurchfuehrungBoard.jsx)` };
+  if (knopf.zahl !== offene.length) {
+    return { statut: "BLOCKED", lu, grund: `le bouton de masse annonce ${knopf.zahl} Schicht(en) et le board en rend ${offene.length} ouverte(s) : le clic ne trancherait pas exactement le lot d essai` };
+  }
+  await toastsHorchen(page);
+  const klick = await massenKnopfKlicken(page);
+  if (!klick.ok) return { statut: "BLOCKED", lu, grund: klick.grund };
+  const frage = await frageAntworten(page, { anker: "einsatzleiter-durch-alle-bestaetigen" });
+  lu.frage = frage.boite || null;
+  if (!frage.ok) return { statut: "FAIL", lu, grund: `la question « Alle bestätigen » : ${frage.grund}` };
+  const alleGruen = (z) => {
+    const e = z.filter(unsere);
+    return e.length === eigene.length && e.every((x) => x.stand === "durchgefuehrt");
+  };
+  const t1 = Date.now();
+  for (;;) {
+    zeilen = await durchZeilen(page);
+    if (alleGruen(zeilen) || Date.now() - t1 > 240000) break;
+    await warten(1000);
+  }
+  lu.relu_ohne_neuladen = zeilen.filter(unsere).map((z) => `${z.name} · ${z.stand}`);
+  if (!alleGruen(zeilen)) return { statut: "FAIL", lu, grund: "apres la confirmation, les lignes du Kasten d essai ne se relisent pas toutes « durchgefuehrt » en 240 s" };
+  lu.schreibungen = await schreibungenAbwarten(page, 240);
+  if (!lu.schreibungen.ok) return { statut: "BLOCKED", lu, grund: `le lot se relit vert, mais ${lu.schreibungen.inFlight} ecriture(s) restent en vol : la page n est pas rechargee par-dessus` };
+  try { await page.reload({ waitUntil: "networkidle2" }); } catch (e) { lu.neuladen_fehler = String((e && e.message) || e).slice(0, 160); }
+  let nav = false;
+  for (let i = 0; i < 80 && !nav; i++) {
+    nav = await page.evaluate(() => !!document.querySelector(".side-nav")).catch(() => false);
+    if (!nav) await warten(500);
+  }
+  if (!nav) return { statut: "BLOCKED", lu, grund: "aucune barre laterale apres le rechargement" };
+  const an2 = await zumDurchBrett(page, o);
+  if (!an2.ok) return { statut: "BLOCKED", lu, grund: `apres le rechargement : ${an2.grund}` };
+  const t2 = Date.now();
+  for (;;) {
+    zeilen = await durchZeilen(page);
+    if (alleGruen(zeilen) || Date.now() - t2 > 60000) break;
+    await warten(800);
+  }
+  const kpi = await durchKpis(page);
+  const knopfNach = await massenKnopf(page);
+  lu.nach_neuladen = { eigene: zeilen.filter(unsere).map((z) => `${z.name} · ${z.stand}`), kpi, knopf: knopfNach };
+  if (!alleGruen(zeilen)) return { statut: "FAIL", lu, grund: "apres le rechargement, les lignes du Kasten d essai ne se relisent plus toutes « durchgefuehrt » : le serveur n a pas garde le lot" };
+  const noch = kpi[1] ? String(kpi[1].v).trim() : null;
+  if (noch !== "0" || knopfNach.da) {
+    return { statut: "FAIL", lu, grund: `le lot est vert mais le board se contredit : « Noch offen » vaut « ${noch} » et le bouton de masse est ${knopfNach.da ? "encore rendu" : "absent"} (bord de la fiche : 0 et absent)` };
+  }
+  lu.restauration = "le Kasten d essai (plan:week), ses constats (state:durchfuehrung), les cloches et le Verlauf reviennent a la photo A";
+  return { statut: "PASS", lu };
+}
+
 // ------------------------------------------------------------
 //  LA TABLE DES GESTES
 //
@@ -1713,6 +1877,14 @@ export const GESTE = {
   // ==========================================================
   "einsatzleiter-durch-alle-bestaetigen": async (page, o) => {
     await frageAbbrechen(page);
+    // 24.09.2026 — SEQUENCE FINALE (decision n°12 du pupitre) : le geste de
+    // masse se JOUE, sur un lot fabrique pour lui (voir `masseImFenster`).
+    // Sans la variable, la relecture idempotente d aujourd hui est intacte.
+    const fensterM = fensterPruefen(page);
+    if (fensterM.armiert) {
+      if (!fensterM.ok) return { statut: "BLOCKED", lu: { schluss: true }, grund: `einsatzleiter-durch-alle-bestaetigen (sequence finale) : ${fensterM.grund}` };
+      return masseImFenster(page, o, fensterM);
+    }
     let an = await zumDurchBrett(page, o);
     if (!an.ok) return { statut: "BLOCKED", lu: null, grund: an.grund };
 

@@ -243,13 +243,40 @@ export function sitzungBefund(cles, jetztMs = Date.now()) {
 //  session.
 // ============================================================
 
+/** 24.09.2026 — LES SIX LANGUES DE L IMPASSE « Kein Mitarbeiter-Datensatz ».
+ *  Recopiees de src/i18n.auto.js (grep `"Kein Mitarbeiter-Datensatz":`), la
+ *  meme liste que be/mitarbeiter-5.mjs (`KEINE_AKTE_SAETZE`) : les quinze
+ *  comptes de la campagne portent chacun sa langue, l allemand seul serait
+ *  aveugle pour cinq joueurs sur six. */
+export const KEINE_AKTE_SAETZE = [
+  "Kein Mitarbeiter-Datensatz", "Aucune fiche collaborateur", "No employee record",
+  "Çalışan kaydı yok", "Brak rekordu pracownika", "Nicio fișă de angajat",
+];
+
 /** Lecture BRUTE de l'écran, faite dans la page. Aucun jugement ici :
  *  seulement ce qui est rendu, pour que `schirmDeutung` — pure, donc
  *  tenue par un banc sans navigateur — puisse le nommer. */
 export async function schirmLesen(page) {
-  return page.evaluate(() => {
+  return page.evaluate((SAETZE) => {
     const txt = (document.body && document.body.innerText) || "";
     const formulare = [...document.querySelectorAll("form")];
+    // 24.09.2026 — L IMPASSE D UN COMPTE SANS FICHE EST UN ECRAN AUTHENTIFIE.
+    // App.jsx la rend sous `const maOhneAkte=!!account&&!session` : `account`
+    // n existe qu apres la lecture de `profiles` pour une session vivante.
+    // Sans ce releve, la page de garde la lisait « unentschieden » et sautait
+    // la sonde apres 312 s (K-1713) : l ancre mitarbeiter-sans-fiche ne
+    // pouvait JAMAIS etre jouee, meme sur un compte reellement orphelin. La
+    // reconnaissance exige la phrase (six langues, sans casse ni accents) ET
+    // la maison de l impasse : ni barre, ni tabbar, ni formulaire, un seul
+    // `button.linkbtn` (« Abmelden »), un `.hint` qui porte l adresse du compte.
+    const norm = (x) => String(x || "").normalize("NFD").replace(/[̀-ͯ]/g, "")
+      .toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+    const txtN = norm(txt);
+    const hintMitAdresse = [...document.querySelectorAll(".hint")]
+      .some((h) => /[\w.+-]+@[\w-]+\.[\w.-]+/.test(String(h.innerText || "")));
+    const maOhneAkte = !document.querySelector("nav.side-nav") && !document.querySelector("nav.tabbar")
+      && !formulare.length && document.querySelectorAll("button.linkbtn").length === 1 && hintMitAdresse
+      && (SAETZE || []).some((s) => { const k = norm(s); return !!k && txtN.includes(k); });
     return {
       // `nav.side-nav` : la coquille de l'app authentifiée (App.jsx) — celle
       // de la DISPOSITION. Un compte Mitarbeiter n'en a jamais.
@@ -262,6 +289,7 @@ export async function schirmLesen(page) {
       // étaient injouables. Ces deux marques n'existent que sur un écran
       // Mitarbeiter authentifié, jamais sur la page de garde.
       maApp: !!document.querySelector(".maapp") || !!document.querySelector("nav.tabbar"),
+      maOhneAkte,
       // `.pw-h1` : l'écran « Profil wählen » — une session VIT, la porte
       // du profil reste à traverser (choix rangé en sessionStorage).
       profilwahl: !!document.querySelector(".pw-h1"),
@@ -274,7 +302,7 @@ export async function schirmLesen(page) {
       keinNetz: /Keine Verbindung zum Server/.test(txt),
       titel: txt.split("\n").map((s) => s.trim()).filter(Boolean).slice(0, 3).join(" · ").slice(0, 160),
     };
-  });
+  }, KEINE_AKTE_SAETZE);
 }
 
 /** PURE — nomme l'état de l'écran à partir de la lecture brute.
@@ -287,6 +315,10 @@ export function schirmDeutung(vue) {
   // La coquille du Mitarbeiter vaut la barre latérale : c'est l'app rendue
   // pour un compte authentifié, sous une autre forme (VT2609, 11.09.2026).
   if (v.maApp) return "angemeldet_ma";
+  // 24.09.2026 — l impasse « Kein Mitarbeiter-Datensatz » : elle ne se rend
+  // que pour un compte AUTHENTIFIE dont aucune fiche ne repond (maStartZiel,
+  // sortie `keine_akte`). Session vivante, et pourtant aucune coquille.
+  if (v.maOhneAkte) return "ma_ohne_akte";
   if (v.keinZugang) return "kein_zugang";
   if (v.keinNetz) return "kein_netz";
   if (v.neuesPasswort) return "neues_passwort";
@@ -305,6 +337,8 @@ export function schirmUrteil(zustand) {
       return { gesetzt: true, lebt: true, grund: "la coquille du Mitarbeiter est rendue (.maapp / nav.tabbar) : l'app ne se rend pas sans session" };
     case "profilwahl":
       return { gesetzt: true, lebt: true, grund: "l'ecran « Profil wählen » est rendu : la session vit, le profil reste a choisir" };
+    case "ma_ohne_akte":
+      return { gesetzt: true, lebt: true, grund: "l'impasse « Kein Mitarbeiter-Datensatz » est rendue : elle n'existe que pour un compte connecte (`maOhneAkte=!!account&&!session`) dont aucune fiche Stammdaten ne repond" };
     case "anmeldeformular":
       return { gesetzt: true, lebt: false, grund: "le formulaire de connexion TIENT : l'app n'a aucune session, quoi que porte le jeton du disque" };
     case "neues_passwort":

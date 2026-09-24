@@ -90,6 +90,34 @@ import { MA_TAB_PROFIL, frageBoxAusfuellen } from "../_rz-fg-gemeinsam.mjs";
 // 24.09.2026 — la Freigabe-Probe (semoirs SAAT en fin de fichier) : la
 // modale AntragModal du Mitarbeiter, visee par position et par valeur.
 import { MA_TAB, modalSelect, modalDatum, modalTextarea, modalSenden } from "../_vt2609-frei-gemeinsam.mjs";
+// 24.09.2026 — la sequence finale : garde d hote, photo A et fichier d etat
+// vivent chez le master, une seule fois (be/_master-gemeinsam.mjs).
+import { stagingWache, photoAusStand, standLesen, standSchreiben, standSchritt } from "./_master-gemeinsam.mjs";
+
+// ------------------------------------------------------------
+//  24.09.2026 — LA SEQUENCE FINALE (be-schluss.mjs, fragment
+//  docs/AUTOPILOT/VT2609/BE-SCHLUSS.d/mitarbeiter.json). Une ancre de ce lot
+//  s y joue pour de vrai : mitarbeiter-fahrgemeinschaft (« ✗ Kann nicht
+//  mitfahren » sur une Fahrgemeinschaft de rebut que la restauration de A
+//  reprend). mitarbeiter-passwort n y est PAS : REZEPTE §1.3 tient, et son
+//  exception reste une decision de Wilfrid, hors de ce lot.
+// ------------------------------------------------------------
+const SCHLUSS_PHASE = (() => {
+  const v = String(process.env.JOSAN_V10_SCHLUSSSEQUENZ || "").trim().toLowerCase();
+  return ["spielen", "nachlesen"].includes(v) ? v : null;
+})();
+/** L empreinte de la photo A de CETTE sequence (be-schluss.mjs l inscrit sous
+ *  `schluss.photo_sha` ; a defaut, celle du fichier d etat). */
+const sequenzSha = (stand) => String((stand && stand.schluss && stand.schluss.photo_sha) || (stand && stand.sha256) || "");
+/** L heure de la restauration de A inscrite APRES `iso`, ou null. */
+function restauriertNach(stand, iso) {
+  const l = (Array.isArray(stand && stand.schritte) ? stand.schritte : [])
+    .filter((s) => s && s.anker === "master-backup-restaurer" && String(s.am || "") > String(iso || ""))
+    .map((s) => String(s.am));
+  const s = stand && stand.schluss;
+  if (s && s.restauriert === true && String(s.restauriert_am || "") > String(iso || "")) l.push(String(s.restauriert_am));
+  return l.length ? l.sort()[l.length - 1] : null;
+}
 
 // ------------------------------------------------------------
 //  ①  L'INSTRUMENT : un seul `page.evaluate`, côté page, pour lire,
@@ -611,6 +639,42 @@ const glockeKlick = (page, i, kind) => page.evaluate(({ i, kind }) => {
   return { ok: true, text: String(b.innerText || "").replace(/\s+/g, " ").trim().slice(0, 40) };
 }, { i, kind });
 
+// ------------------------------------------------------------
+//  24.09.2026 — LE SECOND TEMPS DE mitarbeiter-fahrgemeinschaft (sequence
+//  finale, JOSAN_V10_SCHLUSSSEQUENZ=nachlesen, --spieler m02). Apres la
+//  restauration de A inscrite au fichier d etat, le rebut de la sequence ne
+//  doit plus paraitre a l ecran du salarie : aucune carte ne porte la marque
+//  « VT2609 BE AUSSCHUSS ». Le desistement, le cas ⚠ et le statut
+//  « Problem » vivaient dans le magasin (state:fahrgemeinschaften,
+//  state:fahrgemeinschaft_probleme) : la photo A les a repris. Le PASS porte
+//  le carnet du premier temps (quatre portes posees et relues).
+// ------------------------------------------------------------
+async function fgNachlesen(page) {
+  const stand = standLesen() || {};
+  const notiz = stand.schluss_ma_fg || null;
+  const lu = { fenster: notiz };
+  if (!notiz || notiz.photo_sha !== sequenzSha(stand)) {
+    return { statut: "BLOCKED", lu, grund: "SEQUENCE FINALE, SECOND TEMPS : le premier temps (quatre portes sur le rebut) n est pas inscrit au fichier d etat pour CETTE sequence : il n y a rien a relire" };
+  }
+  const wann = restauriertNach(stand, notiz.gespielt_am);
+  if (!wann) return { statut: "BLOCKED", lu, grund: "SEQUENCE FINALE, SECOND TEMPS : aucune restauration de la photo A n est inscrite APRES le premier temps : relire maintenant ne prouverait pas le retour" };
+  const wache = stagingWache(page);
+  if (!wache.ok) return { statut: "BLOCKED", lu, grund: wache.grund };
+  await zumProfil(page);
+  const sek = await sekAbwarten(page, { picto: "🚗", ohne: "🙋" }, 25);
+  if (!sek.ok) return { statut: "BLOCKED", lu, grund: `la section « 🚗 MEINE FAHRGEMEINSCHAFT » n'est pas rendue : ${sek.grund}` };
+  const karten = await fgKarten(page);
+  const markiert = karten.filter((k) => k.titel.includes(FG_AUSSCHUSS_MARKE) || (k.fakten || []).some((f) => f.includes(FG_AUSSCHUSS_MARKE)));
+  lu.nachher = { restauriert_am: wann, karten: karten.map((k) => ({ titel: k.titel, chip: k.chip, pictos: k.pictos })) };
+  if (markiert.length) {
+    return { statut: "FAIL", lu,
+      grund: `apres la restauration de A, ${markiert.length} carte(s) portent encore la marque de rebut « ${FG_AUSSCHUSS_MARKE} » (${markiert.map((k) => k.titel).join(", ")}) : la photo n a pas repris la Fahrgemeinschaft de la sequence` };
+  }
+  standSchreiben({ schluss_ma_fg: { ...notiz, nachgelesen_am: new Date().toISOString() } });
+  standSchritt({ anker: "mitarbeiter-fahrgemeinschaft", phase: "nachlesen" });
+  return { statut: "PASS", lu };
+}
+
 // ============================================================
 //  LA TABLE DES GESTES. L'ordre du lauf est celui des pages du document
 //  (be-lauf.mjs trie par `pdf`) ; aucun geste de ce lot n'en présuppose
@@ -1057,8 +1121,40 @@ export const GESTE = {
     const hinweis = (sek.hinweise || [])[0] || null;
 
     if (aktiv) {
-      return { statut: "PASS", lu: { zustand: "aktiv", chip: (sek.chips || [])[0], text: sek.text,
-        wo: "l'abonnement push de cet appareil était déjà posé ; l'écran le relit (`.st-chip.genehmigt`, PushOptIn.jsx l.55)" } };
+      //  24.09.2026 — UN ETAT TROUVE N EST PAS UN GESTE JOUE. Ce chemin rendait
+      //  PASS sur un abonnement pose AVANT la recette : la neuvieme forme du
+      //  faux vert (« un PASS pose sur une lecture qui aurait ete vraie avant
+      //  le geste »). La paire se joue donc A L ENVERS : « deaktivieren », le
+      //  bouton d activation relu, puis « aktivieren », la puce « aktiv »
+      //  relue. L appareil sort dans l etat ou il a ete trouve.
+      const lu = { vorher: { zustand: "aktiv", chip: (sek.chips || [])[0], text: sek.text } };
+      const m1 = await toastWache(page);
+      const k1 = await am(page, { picto: "🔔", tun: "klicken", sel: "button.btn-ghost" });
+      lu.aus = { klick: k1 };
+      if (!k1.ok) return { statut: "BLOCKED", lu, grund: `l'abonnement est « aktiv » à l'arrivée, et « Benachrichtigungen deaktivieren » ne se clique pas : ${k1.grund}` };
+      lu.aus.toasts = await toastSeit(page, m1, 20);
+      let inaktiv = null;
+      for (let i = 0; i < 40 && !inaktiv; i++) {
+        await warten(1000);
+        const r = await am(page, { picto: "🔔", tun: "lesen" });
+        if ((r.knoepfe || []).some((kn) => /\bbtn-prim\b/.test(kn.klasse) && !kn.aus)
+          && !(r.chips || []).some((c) => /\bgenehmigt\b/.test(c.klasse))) inaktiv = r;
+      }
+      if (!inaktiv) return { statut: "FAIL", lu, grund: "« deaktivieren » est cliqué et la carte ne rend pas le bouton d'activation en 40 s : le retrait ne se relit pas" };
+      const m2 = await toastWache(page);
+      const k2 = await am(page, { picto: "🔔", tun: "klicken", sel: "button.btn-prim" });
+      lu.an = { klick: k2 };
+      if (!k2.ok) return { statut: "FAIL", lu, grund: `l'appareil a été désabonné et « aktivieren » ne se clique pas (${k2.grund}) : IL RESTE DÉSABONNÉ, à réabonner à la main` };
+      lu.an.toasts = await toastSeit(page, m2, 20);
+      let wiederAn = null;
+      for (let i = 0; i < 40 && !wiederAn; i++) {
+        await warten(1000);
+        const r = await am(page, { picto: "🔔", tun: "lesen" });
+        if ((r.chips || []).some((c) => /\bgenehmigt\b/.test(c.klasse))) wiederAn = r;
+      }
+      if (!wiederAn) return { statut: "FAIL", lu, grund: "l'appareil a été désabonné puis « aktivieren » cliqué, et la puce « aktiv » ne revient pas en 40 s : IL RESTE DÉSABONNÉ" };
+      lu.nachher = { chips: wiederAn.chips, text: wiederAn.text };
+      return { statut: "PASS", lu };
     }
     if (!anKnopf) {
       const lu0 = { zustand: "ni chip actif ni bouton d'activation", entschieden: !!sek.entschieden,
@@ -1089,9 +1185,15 @@ export const GESTE = {
             : diag.registriert === false ? "kein_sw"
               : diag.registriert === true ? "kein_schluessel" : "illisible";
       const MANQUE = {
-        kein_schluessel: "le build servi par le staging n'embarque AUCUNE clé VITE_VAPID_PUBLIC_KEY (support complet, permission non refusée, service worker enregistré : il ne reste que la clé). Geste de Wilfrid : une paire VAPID (clé publique dans .env.staging au build, npm run build:staging puis deploy:staging ; clé privée VAPID_PRIVATE_KEY, VAPID_PUBLIC_KEY, VAPID_SUBJECT et PUSH_DISPATCH_SECRET en secrets de l'Edge Function push-dispatch du projet Supabase du staging, fonction déployée). Aucune de ces clés n'existe aujourd'hui, ni en staging ni en production (.env, .env.staging : aucune entrée VAPID)",
+        //  24.09.2026 — LA PROCEDURE ETAIT FAUSSE SUR UN POINT. « npm run
+        //  build:staging » EST « npm run build » (package.json) : `vite build`,
+        //  mode production, qui lit .env et .env.local, JAMAIS .env.staging
+        //  (lu par `vite --mode staging`, le dev local seul). Et le build est
+        //  UNIQUE pour les deux mondes (docs/EIN-BUILD-ZWEI-WELTEN.md) : une
+        //  cle posee dans .env part aussi en production au prochain deploiement.
+        kein_schluessel: "le build servi par le staging n'embarque AUCUNE clé VITE_VAPID_PUBLIC_KEY (support complet, permission non refusée, service worker enregistré : il ne reste que la clé, lue par push.js dans `import.meta.env`). Geste de Wilfrid : une paire VAPID ; la clé PUBLIQUE dans .env (le build unique `npm run build` ne lit pas .env.staging, et il sert les deux mondes : elle partira aussi en production au prochain déploiement de production), puis `npm run deploy:staging` et BE-BUILD.txt refixé ; la clé privée, VAPID_PUBLIC_KEY, VAPID_SUBJECT et PUSH_DISPATCH_SECRET en secrets de l'Edge Function push-dispatch du projet Supabase du staging, fonction déployée (--no-verify-jwt). Aucune de ces clés n'existe aujourd'hui",
         kein_sw: "le service worker (/sw.js) n'est pas enregistré dans ce navigateur : l'app ne l'enregistre qu'en build de production (main.jsx)",
-        verweigert: "la permission Notification de ce profil Chrome est « denied » : elle se rend au lanceur (overridePermissions), pas à la recette",
+        verweigert: "la permission Notification de ce profil Chrome est « denied » : elle se rend dans le profil Chrome du joueur (paramètres du site du staging › Notifications › Autoriser), geste de Wilfrid, jamais une recette",
         unsupported: "ce navigateur n'offre pas serviceWorker / PushManager / Notification",
         illisible: "l'état n'a pas pu être mesuré dans la page",
       };
@@ -1133,10 +1235,18 @@ export const GESTE = {
       return { statut: "PASS", lu };
     }
     const fehler = toastFehler(toasts);
+    //  24.09.2026 — LE SERVICE PUSH DU NAVIGATEUR. `pushManager.subscribe` a
+    //  besoin du service push de Chrome ; un Chrome sans lui (headless)
+    //  rejette avec « Registration failed - push service … » (AbortError),
+    //  que PushOptIn rend tel quel en toast `err`. Ce n est ni l app ni la cle :
+    //  c est l instrument, et il se nomme.
+    const pushDienst = !!(fehler && /push service|registration failed|aborterror/i.test(fehler.text));
     return { statut: "BLOCKED", lu,
-      grund: fehler
-        ? `l'activation a été demandée et le navigateur a refusé : « ${fehler.text} » (toast ${fehler.typ}). L'écran dit vrai ; l'acte demande une permission que la session automatisée n'a pas`
-        : `après le clic, la carte ne porte toujours pas « aktiv » (`+"`.st-chip.genehmigt`"+`) et rend « ${(nach.hinweise || [])[0] || nach.text} » : la permission ou la clé VAPID manque` };
+      grund: pushDienst
+        ? `l'activation a été demandée et CE navigateur n'a pas de service push (« ${fehler.text} », toast ${fehler.typ}) : un Chrome headless ne s'abonne pas. La clé et la permission ne sont pas en cause ; l'acte se joue dans une fenêtre réelle du profil du joueur`
+        : fehler
+          ? `l'activation a été demandée et le navigateur a refusé : « ${fehler.text} » (toast ${fehler.typ}). L'écran dit vrai ; l'acte demande une permission que ce profil Chrome n'a pas (paramètres du site du staging › Notifications)`
+          : `après le clic, la carte ne porte toujours pas « aktiv » (`+"`.st-chip.genehmigt`"+`) et rend « ${(nach.hinweise || [])[0] || nach.text} » : la permission ou la clé VAPID manque` };
   },
 
   // ----------------------------------------------------------
@@ -1505,221 +1615,206 @@ export const GESTE = {
   //  TITRE porte la marque de rebut (`FG_AUSSCHUSS_MARKE`), c'est-à-dire une
   //  FG que le pupitre a créée exprès pour être détruite. Sans elle, on ne
   //  clique RIEN et on rend la porte non éprouvée, en nommant ce qui manque.
+  //
+  //  24.09.2026 — LA VERSION HONNETE (ordre du pupitre). Le PASS du 23.09 a
+  //  19:48 etait acquis sur DEUX portes seulement, et sur une Fahrgemeinschaft
+  //  de la CAMPAGNE (« VT2609-B05 Darmstadt · 2026-10-07 », M01 conducteur) ; il
+  //  y a laisse un cas ⚠ OUVERT (motif « VT2609 · bloc BE (recette d'écran,
+  //  07.10.2026) … »), que le semoir de menage fg-reste-abbau
+  //  (be/fahrgemeinschaft-1.mjs) ferme desormais par « ✓ klären ». Trois
+  //  regles, et le PASS les exige toutes :
+  //   ① JAMAIS UNE FG DE LA CAMPAGNE. Seules comptent les cartes du bloc BE :
+  //      l equipage du moyeu (titre « 🚗 BE-EL2 … · 2026-10-08 », relisible
+  //      des le 07.10 puisque le panneau montre toute FG datee d aujourd hui ou
+  //      apres) ou une carte de rebut.
+  //   ② LA FONCTION ENTIERE : ✓, ↩, ⚠ ET ✗, chacune posee et relue. Deux
+  //      portes ne sont pas la fonction.
+  //   ③ ⚠ ET ✗ SEULEMENT SUR UN REBUT. ⚠ laisse un cas ouvert, ✗ efface un
+  //      `empfangen`, force « Problem » et sonne tout l equipage : rien, a
+  //      l ecran du salarie, ne les defait. Une carte est un REBUT quand son
+  //      titre OU son Treffpunkt porte « VT2609 BE AUSSCHUSS » (FG_AUSSCHUSS_MARKE) :
+  //      le titre est le nom de la Baustelle, que le moyeu fixe (« BE-EL2
+  //      Probekasten … ») ; le Treffpunkt, lui, est pose par qui confirme
+  //      l equipage. Hors sequence, un tel rebut doit avoir ete fabrique pour
+  //      etre detruit ; DANS la sequence finale (JOSAN_V10_SCHLUSSSEQUENZ=spielen,
+  //      photo A qui couvre la destruction, staging), l equipage BE-EL2 du
+  //      08.10 confirme au Treffpunkt « VT2609 BE AUSSCHUSS 2026-10-08 » par le
+  //      profil fahrgemeinschaft (etape de rang 5 du fragment) est le rebut, et
+  //      la restauration de A le reprend en entier : `empfangen`, `absagen`,
+  //      statut, cas ⚠, cloches (state:fahrgemeinschaften,
+  //      state:fahrgemeinschaft_probleme, state:notifv2 sont dans la photo).
+  //  Le joueur est M02 (--spieler m02) : ✗ n existe que pour un PASSAGER
+  //  (`!binFahrer`), et M02 est le passager de l equipage BE-EL2. Dans la
+  //  sequence, le premier temps rend BLOCKED en disant les quatre portes
+  //  posees et relues ; le second temps (nachlesen) relit, apres la
+  //  restauration, que le rebut a quitte l ecran du salarie, et rend PASS.
   // ----------------------------------------------------------
-  "mitarbeiter-fahrgemeinschaft": async (page) => {
+  "mitarbeiter-fahrgemeinschaft": async (page, o) => {
+    if (SCHLUSS_PHASE === "nachlesen") return fgNachlesen(page);
+    // LA FENETRE : armee seulement sur le staging, sous une photo A qui couvre la destruction.
+    let fenster = null;
+    if (SCHLUSS_PHASE === "spielen") {
+      const wache = stagingWache(page);
+      if (!wache.ok) return { statut: "BLOCKED", grund: wache.grund };
+      const photo = photoAusStand({ fuerZerstoerung: true });
+      if (!photo.ok) return { statut: "BLOCKED", grund: `SEQUENCE FINALE : la photo A ne couvre pas la destruction du rebut : ${photo.grund}. Rien n a ete touche` };
+      fenster = { photo_sha: sequenzSha(standLesen() || {}) };
+    }
     await zumProfil(page);
     const sek = await sekAbwarten(page, { picto: "🚗", ohne: "🙋" }, 25);
     if (!sek.ok) return { statut: "BLOCKED", lu: sek, grund: `la section « 🚗 MEINE FAHRGEMEINSCHAFT » n'est pas rendue : ${sek.grund}` };
     let karten = await fgKarten(page);
-    if (!karten.length) {
-      return { statut: "BLOCKED", lu: { sektion: sek.text.slice(0, 300), hinweise: sek.hinweise, karten },
-        grund: "l'écran ne porte aucune Fahrgemeinschaft : le panneau ne montre que celles dont le statut est « Bestätigt » ou « Problem » ET dont la date est ≥ aujourd'hui (App.jsx l.13727). Au 07.10, il faut qu'une Fahrgemeinschaft ait été confirmée par le profil `fahrgemeinschaft` pour le 07.10 ou après, avec ce salarié comme conducteur ou passager" };
-    }
-
     const rot = (k) => !!(k.chip && /\brot\b/.test(k.chip.klasse));
-    const haupt = karten.find((k) => !rot(k)) || karten[0];
+    const rebut = (k) => k.titel.includes(FG_AUSSCHUSS_MARKE) || (k.fakten || []).some((f) => f.includes(FG_AUSSCHUSS_MARKE));
+    const vomBlock = (k) => /\bBE-EL2\b/.test(k.titel) || rebut(k);
+    const unsere = karten.filter(vomBlock);
+    const lu = { karten: karten.map((k) => ({ titel: k.titel, chip: k.chip, pictos: k.pictos, bloc: vomBlock(k), rebut: rebut(k) })),
+      fenster: fenster ? "sequence finale (photo A)" : null };
+    if (!unsere.length) {
+      return { statut: "BLOCKED", lu,
+        grund: `aucune Fahrgemeinschaft du bloc BE sur l ecran de ce salarie (${karten.length} carte(s) de la campagne, JAMAIS touchees) : le panneau ne montre que les FG « Bestätigt » ou « Problem » datees d aujourd hui ou apres. `
+          + "PRECONDITION : l equipage BE-EL2 du 08.10 (M01 conducteur, M02 passager) confirme par le profil fahrgemeinschaft au Treffpunkt « VT2609 BE AUSSCHUSS 2026-10-08 », "
+          + "dans la sequence finale (fragment BE-SCHLUSS.d, etape de rang 5), joue sous --spieler m02" };
+    }
+    const haupt = unsere.find(rebut) || unsere[0];
+    lu.gewaehlt = haupt.titel;
+    lu.rebut = rebut(haupt);
+    if (fenster && !lu.rebut) {
+      return { statut: "BLOCKED", lu,
+        grund: `SEQUENCE FINALE : la carte du bloc « ${haupt.titel} » ne porte pas la marque de rebut « ${FG_AUSSCHUSS_MARKE} » (titre ni Treffpunkt) : ⚠ et ✗ ne se posent pas sur elle. Rien n a ete touche` };
+    }
     const gespielt = [], offen = [];
-    //  UNE CONTRADICTION N'EST PAS UNE PORTE ABSENTE. Quand un picto a été
-    //  cliqué, son motif validé, et que l'écran ne relit pas le changement
-    //  une fois la porte revenue et les écritures retombées, c'est l'app qui
-    //  a tort : FAIL, jamais BLOCKED. `paarWiderspruch` retient le premier
-    //  cas, avec ses chiffres, pour le verdict.
     let paarWiderspruch = null;
-    //  L'état de départ de la carte : c'est LUI qu'il faudra retrouver.
     const pictosVorher = (haupt.pictos || []).join(" ");
-    const lu = { karten: karten.map((k) => ({ titel: k.titel, chip: k.chip, pictos: k.pictos })),
-      gewaehlt: haupt.titel, pictos_vorher: haupt.pictos,
-      //  CE QUE L'ÉCRAN RELIT AVANT TOUT GESTE : un ↩ offert dit que la Zusage
-      //  de cet homme est POSÉE (empfangen[<lui>], App.jsx l.13942) — par un
-      //  tour précédent de cette recette ou par le monde ; un ✓ offert dit
-      //  qu'elle ne l'est pas (l.13920). Le second tour a trouvé « ↩ ⚠ » :
-      //  la Zusage d'hier était là, et l'écran la relisait. On le note, et
-      //  la paire se joue dans l'ordre que cet état impose.
-      zusage_vorher: haupt.pictos.includes("↩") ? "posée — l'écran la relit par le ↩ offert"
-        : haupt.pictos.includes("✓") ? "absente — l'écran offre le ✓" : "illisible : ni ✓ ni ↩" };
+    lu.pictos_vorher = haupt.pictos;
+    lu.chip_vorher = haupt.chip;
+    lu.zusage_vorher = haupt.pictos.includes("↩") ? "posée — l'écran la relit par le ↩ offert"
+      : haupt.pictos.includes("✓") ? "absente — l'écran offre le ✓" : "illisible : ni ✓ ni ↩";
 
-    // ── ① / ② la paire ✓ / ↩, dans l'ordre que l'état impose ──
+    // ── ① / ② la paire ✓ / ↩, dans l ordre que l etat impose ──
     if (rot(haupt)) {
-      offen.push(`✓ Ich komme et ↩ Doch nicht mitfahren : la seule carte disponible est déjà en « Problem » (puce ${haupt.chip.klasse}) ; l'app n'offre alors NI ✓ NI ↩ (les deux exigent status === "Bestätigt", App.jsx l.13920 et l.13942)`);
+      offen.push(`✓ Ich komme et ↩ Doch nicht mitfahren : la carte « ${haupt.titel} » est déjà en « Problem » (puce ${haupt.chip.klasse}) ; l'app n'offre alors NI ✓ NI ↩ (les deux exigent status === "Bestätigt")`);
     } else {
       const reihe = haupt.pictos.includes("✓") ? ["✓", "↩"] : haupt.pictos.includes("↩") ? ["↩", "✓"] : [];
-      if (!reihe.length) {
-        offen.push(`✓ / ↩ : la carte « ${haupt.titel} » ne porte ni ✓ ni ↩ ; pictogrammes lus : ${pictosWort(haupt.pictos)}. « ↩ Doch nicht mitfahren » ne se monte que si la porte fahrgemeinschaftenRepository.empfangZurueckziehen existe (App.jsx l.13943)`);
-      } else {
-        for (const picto of reihe) {
-          const m = await toastWache(page);
-          const aktuell = (await fgKarten(page)).find((x) => x.titel === haupt.titel);
-          if (!aktuell) { offen.push(`${picto} : la carte « ${haupt.titel} » a disparu de l'écran`); break; }
-          const k = await fgKlick(page, aktuell.i, picto);
-          if (!k.ok) { offen.push(`${picto} : ${k.grund}`); continue; }
-          if (picto === "↩") {
-            //  Le retrait exige un motif Pflicht (App.jsx l.13946-13950).
-            const box = await frageAbwarten(page, 10);
-            if (!box) { offen.push("↩ : aucune boîte `frage()` en 10 s alors que le motif est Pflicht"); continue; }
-            const f = await frageBoxAusfuellen(page, MOTIF("retrait d'engagement au covoiturage, immédiatement suivi d'un nouvel engagement"));
-            if (!f.ok || !f.valide) { offen.push(`↩ : la boîte de motif ne s'est pas validée (${f.grund || "bouton principal fermé"})`); continue; }
-          }
-          //  La preuve : le bouton posé cède la place à l'autre. C'est le seul
-          //  signe visible de `empfangen[<lui>]`, et il ne se traduit pas.
-          //  ET ON NE PASSE AU PICTO SUIVANT QU'UNE FOIS LA PORTE REVENUE : le
-          //  second tour cliquait ✓ six secondes après ↩, pendant que le ↩
-          //  envoyait encore ses cloches ; le ✓ attendait dans la file de la
-          //  clé, le rechargement à 75 s a tué la file, et l'écran a été
-          //  accusé à tort (voir `fgPictoRelesen`).
-          const r = await fgPictoRelesen(page, haupt.titel, picto, m);
-          const eintrag = { picto, klick: k, toasts: r.toasts, toast_nach_s: r.toast_nach_s,
-            dauer_s: r.dauer_s, neu_geladen: r.neu_geladen, ruhe: r.ruhe,
-            pictos_nachher: r.pictos_nachher, chip_nachher: r.chip_nachher };
-          (lu.paar = lu.paar || []).push(eintrag);
-          if (r.mauvais) {
-            //  L'app a refusé et l'a dit : ce n'est pas un silence, c'est une
-            //  porte fermée avec son motif. Il se lit, il ne se conteste pas ici.
-            offen.push(`${picto} : l'écran refuse — « ${r.mauvais.text} » (toast ${r.mauvais.typ})`);
-          } else if (r.ok) {
-            gespielt.push(picto === "✓" ? "✓ Ich komme (le ✓ a cédé la place au ↩)" : "↩ Doch nicht mitfahren (le ↩ a cédé la place au ✓)");
-          } else {
-            const wort = `${picto} : ${r.bon ? `le toast « ${r.bon.text} » est venu après ${r.toast_nach_s} s` : `aucun toast de la porte en ${r.toast_nach_s} s`}, `
-              + `les écritures ${r.ruhe.ok ? "sont retombées à zéro" : "n'étaient PAS retombées (" + JSON.stringify(r.ruhe.zweiter) + ")"}, `
-              + `et après ${r.dauer_s} s${r.neu_geladen ? " et un rechargement" : ""} l'écran ne relit pas le changement ; pictogrammes = ${r.karte ? pictosWort(r.karte.pictos) : "carte disparue"}`;
-            offen.push(wort);
-            //  Porte revenue (toast ✓) ou silence total avec écritures retombées :
-            //  dans les deux cas l'app a eu tout le temps de relire, et ne le
-            //  fait pas. Un rouge de l'app, à nommer comme tel.
-            if (r.bon || r.ruhe.ok) paarWiderspruch = paarWiderspruch || wort;
-          }
-          await zumProfil(page);
+      if (!reihe.length) offen.push(`✓ / ↩ : la carte « ${haupt.titel} » ne porte ni ✓ ni ↩ ; pictogrammes lus : ${pictosWort(haupt.pictos)}`);
+      for (const picto of reihe) {
+        const m = await toastWache(page);
+        const aktuell = (await fgKarten(page)).find((x) => x.titel === haupt.titel);
+        if (!aktuell) { offen.push(`${picto} : la carte « ${haupt.titel} » a disparu de l'écran`); break; }
+        const k = await fgKlick(page, aktuell.i, picto);
+        if (!k.ok) { offen.push(`${picto} : ${k.grund}`); continue; }
+        if (picto === "↩") {
+          const box = await frageAbwarten(page, 10);
+          if (!box) { offen.push("↩ : aucune boîte `frage()` en 10 s alors que le motif est Pflicht"); continue; }
+          const f = await frageBoxAusfuellen(page, MOTIF("retrait d'engagement au covoiturage, immédiatement suivi d'un nouvel engagement"));
+          if (!f.ok || !f.valide) { offen.push(`↩ : la boîte de motif ne s'est pas validée (${f.grund || "bouton principal fermé"})`); continue; }
         }
+        const r = await fgPictoRelesen(page, haupt.titel, picto, m);
+        (lu.paar = lu.paar || []).push({ picto, klick: k, toasts: r.toasts, toast_nach_s: r.toast_nach_s,
+          dauer_s: r.dauer_s, neu_geladen: r.neu_geladen, ruhe: r.ruhe, pictos_nachher: r.pictos_nachher, chip_nachher: r.chip_nachher });
+        if (r.mauvais) offen.push(`${picto} : l'écran refuse — « ${r.mauvais.text} » (toast ${r.mauvais.typ})`);
+        else if (r.ok) gespielt.push(picto === "✓" ? "✓ Ich komme (le ✓ a cédé la place au ↩)" : "↩ Doch nicht mitfahren (le ↩ a cédé la place au ✓)");
+        else {
+          const wort = `${picto} : ${r.bon ? `le toast « ${r.bon.text} » est venu après ${r.toast_nach_s} s` : `aucun toast de la porte en ${r.toast_nach_s} s`}, `
+            + `les écritures ${r.ruhe.ok ? "sont retombées à zéro" : "n'étaient PAS retombées"}, et après ${r.dauer_s} s${r.neu_geladen ? " et un rechargement" : ""} l'écran ne relit pas le changement ; pictogrammes = ${r.karte ? pictosWort(r.karte.pictos) : "carte disparue"}`;
+          offen.push(wort);
+          if (r.bon || r.ruhe.ok) paarWiderspruch = paarWiderspruch || wort;
+        }
+        await zumProfil(page);
       }
-    }
-
-    // ── ①bis  LA PAIRE S'EST-ELLE REFERMÉE ? ──
-    //  Une paire brisée en cours de route laisse l'homme engagé (ou dégagé)
-    //  sur un covoiturage du 07.10 où il ne l'était pas, et le conducteur a
-    //  reçu la cloche. On relit l'état, on rejoue ce qui manque, et si cela
-    //  ne suffit pas, on le DIT au pupitre au lieu de le taire.
-    if (lu.paar && lu.paar.length) {
-      await zumProfil(page);
-      let jetzt = (await fgKarten(page)).find((x) => x.titel === haupt.titel) || null;
-      const heimkehr = { pictos_vorher: haupt.pictos, pictos_jetzt: jetzt ? jetzt.pictos : null, nachgespielt: null };
-      if (jetzt && jetzt.pictos.join(" ") !== pictosVorher) {
-        //  Le bouton qui RAMÈNE : celui de la paire que la carte offre
-        //  maintenant et qu'elle n'offrait pas au départ (✓ ramène l'engagement
-        //  retiré, ↩ retire l'engagement posé).
-        const wiederPicto = ["✓", "↩"].find((p) => jetzt.pictos.includes(p) && !haupt.pictos.includes(p)) || null;
-        heimkehr.nachgespielt = wiederPicto;
-        if (!wiederPicto) {
-          heimkehr.grund = "aucun des deux boutons de la paire n'est offert pour revenir en arrière";
-        } else {
-          const mw = await toastWache(page);
-          const kw = await fgKlick(page, jetzt.i, wiederPicto);
-          heimkehr.klick = kw;
-          if (kw.ok && wiederPicto === "↩") {
-            const box = await frageAbwarten(page, 10);
-            heimkehr.frage = !!box;
-            if (box) heimkehr.motif = await frageBoxAusfuellen(page, MOTIF("remise en état de l'engagement au covoiturage après un pas de recette resté à mi-chemin"));
+      // LA PAIRE S EST-ELLE REFERMEE ? (meme regle qu avant : un monde laisse
+      // deplace ne rend pas PASS.)
+      if (lu.paar && lu.paar.length) {
+        await zumProfil(page);
+        let jetzt = (await fgKarten(page)).find((x) => x.titel === haupt.titel) || null;
+        const heimkehr = { pictos_vorher: haupt.pictos, pictos_jetzt: jetzt ? jetzt.pictos : null, nachgespielt: null };
+        if (jetzt && jetzt.pictos.join(" ") !== pictosVorher) {
+          const wiederPicto = ["✓", "↩"].find((p) => jetzt.pictos.includes(p) && !haupt.pictos.includes(p)) || null;
+          heimkehr.nachgespielt = wiederPicto;
+          if (wiederPicto) {
+            const mw = await toastWache(page);
+            const kw = await fgKlick(page, jetzt.i, wiederPicto);
+            heimkehr.klick = kw;
+            if (kw.ok && wiederPicto === "↩") {
+              const box = await frageAbwarten(page, 10);
+              if (box) heimkehr.motif = await frageBoxAusfuellen(page, MOTIF("remise en état de l'engagement au covoiturage après un pas de recette resté à mi-chemin"));
+            }
+            const r = await fgPictoRelesen(page, haupt.titel, wiederPicto, mw);
+            jetzt = r.karte || jetzt;
+            heimkehr.pictos_jetzt = jetzt ? jetzt.pictos : null;
           }
-          //  Même discipline que la paire : la porte d'abord, la carte ensuite,
-          //  les écritures retombées, et seulement alors un rechargement.
-          const r = await fgPictoRelesen(page, haupt.titel, wiederPicto, mw);
-          heimkehr.toasts = r.toasts; heimkehr.toast_nach_s = r.toast_nach_s;
-          heimkehr.neu_geladen = r.neu_geladen; heimkehr.ruhe = r.ruhe;
-          jetzt = r.karte || jetzt;
-          heimkehr.pictos_jetzt = jetzt ? jetzt.pictos : null;
           heimkehr.zurueck = !!(jetzt && jetzt.pictos.join(" ") === pictosVorher);
+        } else heimkehr.zurueck = !!jetzt;
+        lu.paar_heimkehr = heimkehr;
+        if (!heimkehr.zurueck) {
+          lu.paar_nicht_zurueck = `l'engagement au covoiturage n'est PAS revenu à son état de départ sur « ${haupt.titel} » : pictogrammes « ${pictosVorher || "aucun"} » au départ, « ${(heimkehr.pictos_jetzt || []).join(" ") || "carte disparue"} » maintenant`;
+          offen.push(lu.paar_nicht_zurueck);
         }
-      } else {
-        heimkehr.zurueck = !!jetzt;
-      }
-      lu.paar_heimkehr = heimkehr;
-      if (!heimkehr.zurueck) {
-        lu.paar_nicht_zurueck = `l'engagement au covoiturage n'est PAS revenu à son état de départ sur « ${haupt.titel} » : pictogrammes « ${pictosVorher || "aucun"} » au départ, « ${(heimkehr.pictos_jetzt || []).join(" ") || (jetzt ? "aucun" : "carte disparue")} » maintenant. Le pupitre doit remettre l'engagement de ce salarié sur cette Fahrgemeinschaft avant tout autre lauf — le conducteur a été prévenu par cloche du pas joué ici`;
-        offen.push(lu.paar_nicht_zurueck);
       }
     }
 
-    // ── ③ ⚠ Problem melden (n'altère pas le statut) ──
-    {
+    // ── ③ ⚠ Problem melden : SEULEMENT sur un rebut (il laisse un cas ouvert) ──
+    if (!lu.rebut) {
+      offen.push(`⚠ Problem melden : NON POSÉ sur « ${haupt.titel} », qui n'est pas un rebut : le cas resterait ouvert (aucune porte du salarié ne le ferme)`);
+    } else {
       await zumProfil(page);
       const m = await toastWache(page);
-      const aktuell = (await fgKarten(page)).find((x) => x.titel === haupt.titel) || (await fgKarten(page))[0];
-      if (!aktuell) offen.push("⚠ Problem melden : plus aucune carte à l'écran");
+      const aktuell = (await fgKarten(page)).find((x) => x.titel === haupt.titel) || null;
+      if (!aktuell) offen.push("⚠ Problem melden : la carte de rebut a disparu de l'écran");
       else {
         const k = await fgKlick(page, aktuell.i, "⚠");
         if (!k.ok) offen.push(`⚠ Problem melden : ${k.grund}`);
         else {
           const box = await frageAbwarten(page, 10);
-          if (!box) offen.push("⚠ Problem melden : aucune boîte `frage()` en 10 s (motif Pflicht, App.jsx l.13736-13738)");
+          if (!box) offen.push("⚠ Problem melden : aucune boîte `frage()` en 10 s (motif Pflicht)");
           else {
-            const f = await frageBoxAusfuellen(page, MOTIF("signalement sur le covoiturage (retard, point de rendez-vous, véhicule)"));
+            const f = await frageBoxAusfuellen(page, MOTIF("signalement sur la Fahrgemeinschaft de rebut de la recette"));
             if (!f.ok || !f.valide) offen.push(`⚠ Problem melden : la boîte de motif ne s'est pas validée (${f.grund || "bouton principal fermé"})`);
             else {
-              //  Même chaîne que l'Unterkunft (⑦) : une écriture, un Verlauf,
-              //  deux cloches (FG_PROBLEM_EMPFAENGER) avant le toast. On attend
-              //  la réponse de la porte, pas le premier toast venu.
               const a = await toastAbwarten(page, m, 60, toastAntwort);
-              const t = a.toasts;
-              lu.problem_toasts = t; lu.problem_toast_nach_s = a.nach_s;
-              const bon = toastErfolg(t), mauvais = toastFehler(t);
+              lu.problem_toasts = a.toasts; lu.problem_toast_nach_s = a.nach_s;
+              const bon = toastErfolg(a.toasts), mauvais = toastFehler(a.toasts);
               if (bon) gespielt.push("⚠ Problem melden (toast ✓ nommant les destinataires)");
               else if (mauvais) offen.push(`⚠ Problem melden : l'écran refuse — « ${mauvais.text} »`);
-              else offen.push(`⚠ Problem melden : aucun toast de la porte en ${a.nach_s} s après le motif validé (App.jsx l.13890-13892 : ✓ ou err, rien d'autre)`);
+              else offen.push(`⚠ Problem melden : aucun toast de la porte en ${a.nach_s} s après le motif validé`);
             }
           }
         }
       }
     }
 
-    // ── ④ ✗ Kann nicht mitfahren : UNIQUEMENT sur une FG de rebut ──
-    //  Ce geste DÉTRUIT : `delete empfangen[wer]`, `absagen[wer]`, statut
-    //  forcé sur « Problem », et une cloche à chaque membre de l'équipage
-    //  (repository.js l.1116-1137). Rien, à l'écran du salarié, ne le défait.
-    //  Une recette n'a le droit de défaire que ce qu'elle a fabriqué : la
-    //  seule carte éligible est donc celle dont le TITRE porte la marque de
-    //  rebut, c'est-à-dire une Fahrgemeinschaft créée par le pupitre POUR
-    //  être détruite ici. Le titre est « 🚗 {baustelle} · {datum} » : la
-    //  marque se pose dans le nom de la Baustelle.
+    // ── ④ ✗ Kann nicht mitfahren : SEULEMENT sur le rebut, et en dernier ──
     {
       await zumProfil(page);
       karten = await fgKarten(page);
-      const traeger = karten.filter((k) => k.pictos.includes("✗"));
-      const ausschuss = traeger.find((k) => k.titel.includes(FG_AUSSCHUSS_MARKE)) || null;
-      lu.absage_kandidaten = traeger.map((k) => ({ titel: k.titel, chip: k.chip, ausschuss: k.titel.includes(FG_AUSSCHUSS_MARKE) }));
-      if (!traeger.length) {
-        offen.push("✗ Kann nicht mitfahren : aucune carte ne porte ce bouton ; il n'existe que pour un PASSAGER (App.jsx l.13847, `!binFahrer`), et ce salarié est conducteur sur toutes ses cartes");
-      } else if (!ausschuss) {
-        offen.push(`✗ Kann nicht mitfahren : PORTE NON ÉPROUVÉE, ET AUCUN CLIC N'A ÉTÉ POSÉ. Le bouton existe sur ${traeger.map((k) => `« ${k.titel} »`).join(", ")}, mais le poser efface l'\`empfangen\` du salarié, écrit un \`absagen\`, force le statut sur « Problem » et envoie une cloche à tout l'équipage (App.jsx l.13857-13864 → repository.js l.1116-1137) — sur une Fahrgemeinschaft du monde VT2609 que cette recette n'a pas fabriquée, et qu'aucune porte de l'écran du salarié ne remet en place. Le statut « Problem » ne protège rien : une carte déjà en « Problem » porte encore des \`empfangen\`, et ce sont eux qui disparaissent. Pour jouer la fonction, le pupitre doit créer une Fahrgemeinschaft DE REBUT (une Baustelle dont le nom contient « ${FG_AUSSCHUSS_MARKE} », datée du 07.10 ou après, statut « Bestätigt », ce salarié en passager) : elle seule peut être détruite ici`);
-      } else {
-        //  La carte de rebut : elle appartient à la recette, on peut la défaire.
-        const vorherPictos = (ausschuss.pictos || []).join(" ");
-        const vorherRot = rot(ausschuss);
+      const ziel = karten.find((k) => k.titel === haupt.titel) || null;
+      lu.absage_kandidat = ziel ? { titel: ziel.titel, pictos: ziel.pictos, rebut: rebut(ziel) } : null;
+      if (!ziel) offen.push("✗ Kann nicht mitfahren : la carte a disparu de l'écran");
+      else if (!ziel.pictos.includes("✗")) offen.push("✗ Kann nicht mitfahren : la carte ne porte pas ce bouton ; il n'existe que pour un PASSAGER (`!binFahrer`) : jouer sous le passager de l'équipage (--spieler m02)");
+      else if (!rebut(ziel)) offen.push(`✗ Kann nicht mitfahren : PORTE NON ÉPROUVÉE sur « ${ziel.titel} », qui ne porte pas la marque de rebut « ${FG_AUSSCHUSS_MARKE} » (titre ni Treffpunkt) : AUCUN CLIC`);
+      else {
+        const vorherPictos = (ziel.pictos || []).join(" ");
+        const vorherRot = rot(ziel);
         const m = await toastWache(page);
-        const k = await fgKlick(page, ausschuss.i, "✗");
+        const k = await fgKlick(page, ziel.i, "✗");
         if (!k.ok) offen.push(`✗ Kann nicht mitfahren : ${k.grund}`);
         else {
           const box = await frageAbwarten(page, 10);
-          if (!box) offen.push("✗ Kann nicht mitfahren : aucune boîte `frage()` en 10 s (motif Pflicht, App.jsx l.13849-13853)");
+          if (!box) offen.push("✗ Kann nicht mitfahren : aucune boîte `frage()` en 10 s (motif Pflicht)");
           else {
             const f = await frageBoxAusfuellen(page, MOTIF("désistement de passager sur la Fahrgemeinschaft de rebut de la recette"));
             if (!f.ok || !f.valide) offen.push(`✗ Kann nicht mitfahren : la boîte de motif ne s'est pas validée (${f.grund || "bouton principal fermé"})`);
             else {
               const t = await toastSeit(page, m, 25);
-              //  ON RELIT UN FAIT QUI CHANGE, pas le critère du choix. La
-              //  puce rouge ne prouvait rien tant qu'on choisissait la carte
-              //  PARCE QU'ELLE ÉTAIT ROUGE : le prédicat était vrai au premier
-              //  tour, avant même que la porte ait répondu. Ce qui change
-              //  vraiment : le statut passe à « Problem » (puce rouge là où
-              //  elle ne l'était pas) ET/OU les pictogrammes de la carte
-              //  perdent ✓ et ↩ (les deux exigent status === "Bestätigt").
-              const r = await fgAbwarten(page, ausschuss.titel,
+              const r = await fgAbwarten(page, ziel.titel,
                 (x) => (!vorherRot && rot(x)) || (x.pictos || []).join(" ") !== vorherPictos, 45);
-              lu.absage = { karte: ausschuss.titel,
-                pictos_vorher: ausschuss.pictos, chip_vorher: ausschuss.chip,
+              lu.absage = { karte: ziel.titel, pictos_vorher: ziel.pictos, chip_vorher: ziel.chip,
                 pictos_nachher: r.karte ? r.karte.pictos : null, chip_nachher: r.karte ? r.karte.chip : null,
                 toasts: t, dauer_s: r.dauer_s, neu_geladen: r.neu };
               const bon = toastErfolg(t), mauvais = toastFehler(t);
-              if (bon && r.ok) gespielt.push("✗ Kann nicht mitfahren (toast ✓ ET un fait CHANGÉ à l'écran : statut passé à « Problem » et/ou ✓/↩ retirés ; §13 : la Schicht, elle, ne bouge pas)");
+              if (bon && r.ok) gespielt.push("✗ Kann nicht mitfahren (toast ✓ ET un fait CHANGÉ à l'écran : statut « Problem » et/ou ✓/↩ retirés ; §13 : la Schicht ne bouge pas)");
               else if (mauvais) offen.push(`✗ Kann nicht mitfahren : l'écran refuse — « ${mauvais.text} »`);
-              else if (bon) offen.push(`✗ Kann nicht mitfahren : le toast « ✓ » est venu, mais après ${r.dauer_s} s${r.neu ? " et un rechargement" : ""} la carte ne rend AUCUN changement mesurable (pictogrammes « ${vorherPictos || "aucun"} » avant comme après, puce ${r.karte && r.karte.chip ? r.karte.chip.klasse : "absente"}). La seule preuve disponible est le toast, et elle ne suffit pas à dire que l'écran a relu le fait`);
+              else if (bon) offen.push(`✗ Kann nicht mitfahren : le toast « ✓ » est venu, mais la carte ne rend AUCUN changement mesurable en ${r.dauer_s} s`);
               else offen.push(`✗ Kann nicht mitfahren : aucun toast « ✓ » et aucun changement de la carte en ${r.dauer_s} s`);
             }
           }
@@ -1729,25 +1824,24 @@ export const GESTE = {
 
     lu.gespielt = gespielt;
     lu.nicht_gespielt = offen;
-    const paar = gespielt.filter((x) => x.startsWith("✓") || x.startsWith("↩")).length;
-    //  UN MONDE LAISSÉ DÉPLACÉ NE PEUT PAS RENDRE PASS, quoi qu'il ait été
-    //  posé par ailleurs : l'engagement d'un homme sur un covoiturage du
-    //  07.10 se remet, ou se nomme.
-    if (lu.paar_nicht_zurueck) return { statut: "FAIL", lu, grund: lu.paar_nicht_zurueck };
-    if (paar >= 2) return { statut: "PASS", lu };
-    //  UN PICTO POSÉ QUE L'ÉCRAN NE RELIT PAS, porte revenue et écritures
-    //  retombées : c'est l'app qui contredit le fait, pas une porte absente.
-    if (paarWiderspruch) {
-      return { statut: "FAIL", lu,
-        grund: `la paire ✓/↩ a été posée et l'écran ne l'a pas relue : ${paarWiderspruch}`
-          + ` (le bouton lit \`empfangen[<lui>]\` sur la carte, App.jsx l.13920 et l.13942 ; la porte est dans la file seriellesRepository(FAHRGN_KEY), repository.js l.1232-1233)`
-          + (offen.length > 1 ? ` ; autres portes non posées : ${offen.filter((x) => x !== paarWiderspruch).join(" ; ")}` : "") };
-    }
-    if (gespielt.length) {
+    const hat = (p) => gespielt.some((x) => x.startsWith(p));
+    const alle = hat("✓") && hat("↩") && hat("⚠") && hat("✗");
+    if (lu.paar_nicht_zurueck && !fenster) return { statut: "FAIL", lu, grund: lu.paar_nicht_zurueck };
+    if (paarWiderspruch) return { statut: "FAIL", lu, grund: `la paire ✓/↩ a été posée et l'écran ne l'a pas relue : ${paarWiderspruch}` };
+    if (!alle) {
       return { statut: "BLOCKED", lu,
-        grund: `seule(s) ${gespielt.length} porte(s) sur quatre ont été posées et relues ; la paire réversible ✓/↩ n'a pas pu l'être : ${offen.join(" ; ")}` };
+        grund: `${gespielt.length} porte(s) sur quatre posée(s) et relue(s) sur « ${haupt.titel} » ; la fonction exige les quatre : ${offen.join(" ; ")}` };
     }
-    return { statut: "FAIL", lu, grund: `aucune des quatre portes de cette fonction n'a été posée ni relue : ${offen.join(" ; ")}` };
+    if (fenster) {
+      // PREMIER TEMPS : le carnet, lie a la photo A de cette sequence.
+      standSchreiben({ schluss_ma_fg: { photo_sha: fenster.photo_sha, karte: haupt.titel, gespielt_am: new Date().toISOString(),
+        pictos_vorher: haupt.pictos, chip_vorher: haupt.chip, gespielt: gespielt.map((x) => [...x][0]) } });
+      standSchritt({ anker: "mitarbeiter-fahrgemeinschaft", phase: "spielen" });
+      return { statut: "BLOCKED", lu,
+        grund: "SEQUENCE FINALE, PREMIER TEMPS JOUE ET RELU : ✓, ↩, ⚠ et ✗ posés et relus sur la Fahrgemeinschaft de rebut de l'équipage BE-EL2. "
+          + "Le verdict attend le second temps (JOSAN_V10_SCHLUSSSEQUENZ=nachlesen) : la restauration de A doit reprendre le désistement, le cas ⚠ et le statut « Problem »" };
+    }
+    return { statut: "PASS", lu };
   },
 
   // ----------------------------------------------------------

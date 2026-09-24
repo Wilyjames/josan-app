@@ -129,6 +129,9 @@
 import { warten, eur, hatBetrag } from "../_vt2609-kampagne.mjs";
 import { toastsHorchen, toastsHolen } from "../_rz-el-gemeinsam.mjs";
 import { naviZu } from "../_a9-navi.mjs";
+// 24.09.2026 — la fenetre de la sequence finale : le montant de la chaine S
+// vient du carnet de la fenetre (SEQUENZ-STAND.json), jamais d une constante.
+import { fensterPruefen, ketteSLesen, KETTE_S } from "./_schluss-fenster.mjs";
 
 // ------------------------------------------------------------
 //  LES CONSTANTES DU LOT. Tout ce que ce lot ecrit porte le prefixe
@@ -196,15 +199,36 @@ const gleich = (a, b) => a != null && b != null && Math.abs(Number(a) - Number(b
  *  la creance. Tant qu elle n est pas posee, AUCUNE carte ne doit passer ce
  *  filtre : `S_BETRAG` reste `null` et `nurKetteS` rend toujours faux, ce qui
  *  BLOQUE plutot que de saisir un objet trouve. */
-const S_MITARBEITER = "m01";
-// A renseigner UNE SEULE FOIS la chaine BE-KS1-S posee : le montant exact de
-// la Freigabe marquee (celle du Vorschlag accepte sur BE-EL2 09.10). Tant
-// qu il vaut `null`, `nurKetteS` ne peut jamais correspondre a une carte.
-const S_BETRAG = null;
+const S_MITARBEITER = KETTE_S.mitarbeiter;
+// 24.09.2026 — LE MONTANT ET LE NOM NE SONT PLUS DES CONSTANTES. La chaine S
+// n existe que dans la FENETRE de la sequence finale : `kraftstoff-annehmen`
+// (arme, lot 1) ecrit au carnet de la fenetre le montant LIBERE et le nom
+// d affichage de l homme (« M01 Jonas Weber » : c est `a.name` que les cartes
+// du volet Rückzahlungen rendent dans `.kf-item-t`, jamais l id « m01 » — la
+// comparaison a « m01 » d avant ne pouvait JAMAIS correspondre). Chaque ancre
+// qui vise la chaine S appelle `ketteSLaden(page)` en tete : hors fenetre
+// (variable absente, autre hote, photo A absente) `S_STAND` reste nul et
+// `nurKetteS` rend toujours faux — le verdict d aujourd hui ne change pas.
+let S_STAND = null;
+/** Charge la chaine S de la fenetre courante. Rend { armiert, ok, grund }. */
+function ketteSLaden(page) {
+  S_STAND = null;
+  const fenster = fensterPruefen(page);
+  if (!fenster.armiert) return { armiert: false, ok: false, grund: fenster.grund };
+  if (!fenster.ok) return { armiert: true, ok: false, grund: fenster.grund };
+  const n = ketteSLesen(fenster.sha);
+  if (!n || !n.name || !(n.betrag > 0)) {
+    return { armiert: true, ok: false, carnet: n,
+      grund: "sequence finale : la chaine S n est pas encore liberee dans cette fenetre (carnet schluss_be.kette_s sans nom ni montant) — "
+        + "a jouer avant : mitarbeiter SAAT « kraftstoff-saat-s », puis kraftstoff-annehmen (arme), puis einsatzleiter SAAT « kette-s-storno »" };
+  }
+  S_STAND = { name: n.name, betrag: n.betrag, sha: fenster.sha };
+  return { armiert: true, ok: true, name: n.name, betrag: n.betrag, sha: fenster.sha };
+}
 /** Une carte (creance, quittance ou cas reconnu) est-elle CELLE de la chaine
  *  S, et elle seule ? Nom ET montant, tous les deux : un homonyme ou un
  *  montant qui coincide par hasard ne suffit pas. */
-const nurKetteS = (c) => !!c && c.name === S_MITARBEITER && S_BETRAG != null && gleich(c.betrag, S_BETRAG);
+const nurKetteS = (c) => !!c && !!S_STAND && c.name === S_STAND.name && gleich(c.betrag, S_STAND.betrag);
 
 /** Relit en boucle jusqu a ce que `pruefung` soit vraie, ou jusqu au cap. Une
  *  ecriture Kraftstoff passe par le journal puis l archive : la carte peut
@@ -839,7 +863,10 @@ async function sorgeFuerOffeneRueckzahlung(page, o, g, { was = "Vorbedingung", a
     + ` et le profil kraftstoff n a le Wochenplan qu en LECTURE (roles.js l.60, l.233). Ce lot ne prend plus JAMAIS la premiere creance trouvee :`
     + ` une creance de la campagne est de l argent reel qu il n a pas seme (danger releve le 24.09.2026)`;
 
-  if (!darfWiederOeffnen)
+  // 24.09.2026 — DANS LA FENETRE (S_STAND charge), la quittance de la chaine S
+  // se rouvre pour tout appelant : c est l objet de la chaine, et la
+  // restauration de la photo A rend son etat. Hors fenetre, rien ne change.
+  if (!darfWiederOeffnen && !S_STAND)
     return { ok: false, alles,
       grund: `${manque}. Ce geste NE FABRIQUE PAS sa creance : rouvrir une quittance de « ✓ ERLEDIGTE »`
         + ` (${alles.erledigt === null ? "section absente" : alles.erledigt.length + " carte(s)"}) la reclorait ensuite`
@@ -862,7 +889,14 @@ async function sorgeFuerOffeneRueckzahlung(page, o, g, { was = "Vorbedingung", a
   // rappelle un salarie pour un argent deja rentre. Seule la chaine S est un
   // repli acceptable ; sans elle, BLOCKED.
   const meine = soldees.filter((c) => (c.historie || []).some((h) => h.includes(PRAEFIX)));
-  const cible = meine[0] || soldees.find(nurKetteS) || null;
+  // DANS LA FENETRE, la chaine S SEULE, et unique : une quittance d un tour
+  // d avant qui porte « BE-KS2 » dans son historique est une quittance de la
+  // CAMPAGNE rouverte puis reclose avant le filtre du 24.09 — elle n est pas
+  // l objet de la chaine.
+  const sQuittungen = S_STAND ? soldees.filter(nurKetteS) : [];
+  if (S_STAND && sQuittungen.length > 1)
+    return { ok: false, alles, grund: `${sQuittungen.length} quittances portent le nom et le montant de la chaine S : ambigu, BLOCKED plutot qu un choix au hasard` };
+  const cible = S_STAND ? (sQuittungen[0] || null) : (meine[0] || soldees.find(nurKetteS) || null);
   if (!cible)
     return { ok: false, alles,
       grund: `${manque}, et aucune quittance DE CE LOT NI DE LA CHAINE « BE-KS1-S » n est rouvrable ET reclosable a l identique`
@@ -963,7 +997,13 @@ const zuordStatus = (c) => (c ? (ZUORD_STATUS[c.farbe] || "") : "");
  *  « … · BE-KS1-A » dans la Besonderheit) et « BE-KS2 » (ce lot) sont deux
  *  prefixes d objets de la SUITE : la ligne de mission d un Tankbeleg de
  *  semence (`.kf-item-g`, lue ici dans `fahrt`) porte « BE-KS1-A ». */
-const MARKEN_DER_SUITE = /BE-KS[12](?:-[A-Z])?(?![\w])/;
+//  24.09.2026 — ET LE PROBEKASTEN DU MOYEU BE-EL2 : une Anfrage sur une
+//  Schicht de ce Kasten ne peut etre que la chaine S (la seule Schicht de m01
+//  qui ne soit pas de la campagne), et elle n existe que dans la FENETRE de
+//  la sequence finale. Sa carte « auto » n a aucun enregistrement : la
+//  rattacher puis la detacher la rend exactement (zuordnung-manuell,
+//  zuordnung-aufheben).
+const MARKEN_DER_SUITE = /BE-KS[12](?:-[A-Z])?(?![\w])|BE-EL2 Probekasten/;
 const vonDerSuite = (c) => !!c && MARKEN_DER_SUITE.test(`${c.fahrt || ""} ${c.zeile || ""}`);
 
 /** Les cartes LIBRES qu un rattachement puis un detachement rendent
@@ -1283,6 +1323,54 @@ export const GESTE = {
     const negatifs = salden.filter((s) => s.saldo != null && s.saldo < 0);
     const welt = negatifs.map((s) => ({ name: s.name, saldo: eur(s.saldo), chip: s.lohnabzugChip }));
 
+    // ------------------------------------------------------------
+    //  24.09.2026 — SEQUENCE FINALE. La dette de la chaine S existe deja :
+    //  « ✗ Nicht zurückgezahlt » (ancre precedente de la fenetre, S128) l a
+    //  posee au compte de l homme, avec le motif du lot (`BE-KS2 … Nicht
+    //  zurueckgezahlt`). On la PROPOSE telle quelle — le montant propose EST
+    //  la dette du moment (`schuldVon`), dette de la campagne comprise si ce
+    //  compte en portait une : dans la fenetre, la restauration de la photo A
+    //  rend state:fuelreq.lohnabzuege et le compte. Sans cette dette, on
+    //  retombe sur le chemin d aujourd hui (creance S ouverte → « ✗ »).
+    // ------------------------------------------------------------
+    const kette = ketteSLaden(page);
+    if (kette.armiert && !kette.ok) return { statut: "BLOCKED", lu: { kette: "S", carnet: kette.carnet || null }, grund: kette.grund };
+    if (kette.ok) {
+      const zS = saldoVon(salden, S_STAND.name);
+      const vS = zS && zS.saldo != null && zS.saldo < 0 ? await saldoVerlaufOeffnen(page, S_STAND.name) : null;
+      // La ligne de CETTE dette : negative, du montant de la Freigabe S, et
+      // portant le motif du lot — une dette « BE-KS2 » d un tour d avant (sur
+      // une creance de la campagne) n a pas ce montant.
+      const bewS = vS && vS.ok ? (vS.bewegungen || []).find((b) => b.betrag != null && b.betrag < 0
+        && gleich(Math.abs(b.betrag), S_STAND.betrag) && String(b.notiz || "").includes(PRAEFIX)) : null;
+      if (bewS) {
+        const zeile = saldoVon(await saldenLesen(page), S_STAND.name) || zS;
+        if (zeile.lohnabzugChip)
+          return { statut: "BLOCKED", lu: { kette: "S", ligne: zeile.txt },
+            grund: `le compte de « ${S_STAND.name} » porte DEJA une proposition en cours (« ${zeile.lohnabzugChip} ») : le magasin refuserait une seconde (« Lohnabzug bereits vorgeschlagen »)` };
+        const saldoVorherS = zeile.saldo;
+        const klickS = await saldoKlick(page, S_STAND.name, "button", { text: "💶" });
+        if (!klickS.ok)
+          return { statut: "BLOCKED", lu: { kette: "S", ligne: zeile.txt }, grund: `le bouton « 💶 Vom Lohn abziehen » est introuvable ou ferme sur la ligne de « ${S_STAND.name} » : ${klickS.grund}` };
+        const apresS = await warteAuf(async () => saldoVon(await saldenLesen(page), S_STAND.name),
+          (s) => !!s && !!s.lohnabzugChip && s.lohnabzugBetrag != null, { sekunden: 240 });
+        const toastS = await toastsWort(page);
+        if (!apresS.ok)
+          return { statut: "FAIL", lu: { kette: "S", saldo: eur(saldoVorherS), ligne: apresS.wert ? apresS.wert.txt : null, toasts: toastS, rect: klickS.rect },
+            grund: `la ligne de « ${S_STAND.name} » ne porte aucune pastille ambre « Lohnabzug vorgeschlagen » avec son montant en ${apresS.dauer_s} s${toastS ? ` ; toasts : ${toastS}` : ""}` };
+        if (!gleich(apresS.wert.lohnabzugBetrag, Math.abs(saldoVorherS)))
+          return { statut: "FAIL", lu: { kette: "S", saldo_vorher: eur(saldoVorherS), chip: apresS.wert.lohnabzugChip, toasts: toastS },
+            grund: `la proposition porte ${eur(apresS.wert.lohnabzugBetrag)} alors que la dette lue valait ${eur(Math.abs(saldoVorherS))} — le montant propose EST la dette du moment (schuldVon)` };
+        return { statut: "PASS", lu: {
+          kette: "S", vorbedingung: `la dette de la chaine S etait deja au compte (« ✗ » de la fenetre : ${bewS.notiz}, ${eur(bewS.betrag)})`,
+          mitarbeiter: S_STAND.name, saldo_vorher: eur(saldoVorherS), pastille: apresS.wert.lohnabzugChip,
+          betrag_vorgeschlagen: eur(apresS.wert.lohnabzugBetrag), montant_bien_ecrit: hatBetrag(apresS.wert.txt, apresS.wert.lohnabzugBetrag),
+          knopf_verschwunden: !apresS.wert.hatAbzugKnopf, toasts: toastS, zeile: apresS.wert.txt, dauer_s: apresS.dauer_s,
+          suite: "lohn-abzuege-kraftstoff-decide puis -storno (profil lohn, MEME be-lauf) ; la restauration de la photo A rend state:fuelreq.lohnabzuege et les cloches dispo:lohn / ma:<id>",
+        } };
+      }
+    }
+
     const rz = await volet(page, VOLET.rueckzahlungen);
     if (!rz.ok)
       return { statut: "BLOCKED", lu: { negative_konten_der_welt: welt },
@@ -1482,6 +1570,9 @@ export const GESTE = {
   //  honnete, jamais un vert fabrique.
   // ------------------------------------------------------------
   "kraftstoff-rueckzahlung-anfordern": async (page, o, g) => {
+    // 24.09.2026 — la chaine S de la fenetre (nul hors sequence finale).
+    const kette = ketteSLaden(page);
+    if (kette.armiert && !kette.ok) return { statut: "BLOCKED", lu: { kette: "S", carnet: kette.carnet || null }, grund: kette.grund };
     const prep = await vorbereiten(page, o, VOLET.rueckzahlungen);
     if (!prep.ok) return { statut: "BLOCKED", grund: prep.grund };
 
@@ -1568,6 +1659,9 @@ export const GESTE = {
   //  une presence, jamais un delta, puisque « ✓ » est coupee a douze.
   // ------------------------------------------------------------
   "kraftstoff-rueckzahlung-erledigen": async (page, o, g) => {
+    // 24.09.2026 — la chaine S de la fenetre (nul hors sequence finale).
+    const kette = ketteSLaden(page);
+    if (kette.armiert && !kette.ok) return { statut: "BLOCKED", lu: { kette: "S", carnet: kette.carnet || null }, grund: kette.grund };
     const prep = await vorbereiten(page, o, VOLET.rueckzahlungen);
     if (!prep.ok) return { statut: "BLOCKED", grund: prep.grund };
 
@@ -1663,6 +1757,9 @@ export const GESTE = {
   //  bewegung NEGATIVE de ce montant, avec le motif saisi en toutes lettres.
   // ------------------------------------------------------------
   "kraftstoff-nicht-zurueckgezahlt": async (page, o, g) => {
+    // 24.09.2026 — la chaine S de la fenetre (nul hors sequence finale).
+    const kette = ketteSLaden(page);
+    if (kette.armiert && !kette.ok) return { statut: "BLOCKED", lu: { kette: "S", carnet: kette.carnet || null }, grund: kette.grund };
     const prep = await vorbereiten(page, o, VOLET.rueckzahlungen);
     if (!prep.ok) return { statut: "BLOCKED", grund: prep.grund };
 
@@ -1745,6 +1842,9 @@ export const GESTE = {
   //  quittance a rouvrir, c est BLOCKED.
   // ------------------------------------------------------------
   "kraftstoff-rueckzahlung-wieder-oeffnen": async (page, o, g) => {
+    // 24.09.2026 — la chaine S de la fenetre (nul hors sequence finale).
+    const kette = ketteSLaden(page);
+    if (kette.armiert && !kette.ok) return { statut: "BLOCKED", lu: { kette: "S", carnet: kette.carnet || null }, grund: kette.grund };
     const prep = await vorbereiten(page, o, VOLET.rueckzahlungen);
     if (!prep.ok) return { statut: "BLOCKED", grund: prep.grund };
 
@@ -1765,6 +1865,32 @@ export const GESTE = {
     // quittance de la campagne rappelle un salarie pour un argent deja
     // rentre. Seule la chaine S est un repli acceptable ; sans elle, BLOCKED.
     const meine = soldees.filter((c) => (c.historie || []).some((h) => h.includes(PRAEFIX)));
+    // 24.09.2026 — DANS LA FENETRE : la quittance de la chaine S, unique, et
+    // AUCUNE autre (une quittance « BE-KS2 » d un tour d avant est une piece
+    // de la campagne). Elle est rouverte et LAISSEE OUVERTE : c est l etat que
+    // « ✗ Nicht zurückgezahlt » (ancre suivante de la fenetre) attend, et la
+    // restauration de la photo A rend la quittance d origine.
+    if (S_STAND) {
+      const sQ = soldees.filter(nurKetteS);
+      if (sQ.length !== 1)
+        return { statut: "BLOCKED", lu: { kette: "S", quittances_s: sQ.length, soldees: soldees.length },
+          grund: `sequence finale : ${sQ.length} quittance(s) de la chaine S (« ${S_STAND.name} », ${eur(S_STAND.betrag)}) rouvrable(s) dans « ✓ ERLEDIGTE » (attendu : exactement une — kraftstoff-rueckzahlung-erledigen passe avant cette ancre dans la fenetre)` };
+      const cS = sQ[0];
+      const motivS = motiv(g, "Rueckzahlung wieder geoeffnet (Kette S)");
+      const rS = await wiederOeffnenTun(page, o, cS, motivS);
+      if (!rS.ok) return { statut: rS.nachher ? "FAIL" : "BLOCKED", lu: { kette: "S", carte: cS.txt, toasts: rS.toast || null }, grund: rS.grund };
+      const oS = (rS.nachher.offen || []).find((c) => nurKetteS(c)) || null;
+      if (!oS || !hatBetrag(oS.txt, cS.betrag))
+        return { statut: "FAIL", lu: { kette: "S", carte_apres: oS ? oS.txt : null },
+          grund: `la quittance S rouverte ne se relit pas avec ${eur(cS.betrag)} dans « ⏳ OFFENE RÜCKZAHLUNGEN »` };
+      return { statut: "PASS", lu: {
+        kette: "S", mitarbeiter: cS.name, betrag: eur(cS.betrag), art_vorher: cS.art, motif_relu: motivS,
+        carte_vorher: cS.txt, carte_nachher: oS.txt,
+        offen: { vorher: zaehle(rS.vorher.offen, cS.name, cS.betrag), nachher: zaehle(rS.nachher.offen, cS.name, cS.betrag) },
+        laisse_ouverte: "oui, deliberement : « ✗ Nicht zurückgezahlt → fehlendes Geld » la prend a l ancre suivante de la fenetre ; la restauration de la photo A rend la quittance d origine (state:fuelreq.rueckzahlungen, revisionen[] comprise)",
+        toasts: rS.toast, dauer_s: rS.dauer_s,
+      } };
+    }
     const cible = meine[0] || soldees.find(nurKetteS) || null;
     if (!cible)
       return { statut: "BLOCKED", lu: { offen: (alles.offen || []).length, erledigt: alles.erledigt === null ? null : alles.erledigt.length, soldees_rouvrables: soldees.length },
@@ -1997,12 +2123,27 @@ export const GESTE = {
   //  passe par tt().
   // ------------------------------------------------------------
   "kraftstoff-zuordnung-auto": async (page, o, g) => {
+    // 24.09.2026 — SEQUENCE FINALE : la carte « auto » est celle de la chaine
+    // S. Liberee par kraftstoff-annehmen (arme), son Beleg « fehlt » existe
+    // (`annehmen` le cree) et sa Schicht tient au Probekasten : la carte est
+    // « auto » (tankbelegAutoBaustelle, par `schichtId`), sans enregistrement.
+    // « ✓ Vorschlag übernehmen » ecrit state:tankbelegzuordnung[<beleg S>] ;
+    // la restauration de la photo A l ote. Hors fenetre : chemin d aujourd hui.
+    const kette = ketteSLaden(page);
+    if (kette.armiert && !kette.ok) return { statut: "BLOCKED", lu: { kette: "S", carnet: kette.carnet || null }, grund: kette.grund };
     const prep = await vorbereiten(page, o, VOLET.zuordnung);
     if (!prep.ok) return { statut: "BLOCKED", grund: prep.grund };
 
     const liste = await zuordLesen(page);
-    const autos = liste.filter((c) => zuordStatus(c) === "auto");
+    const alleAutos = liste.filter((c) => zuordStatus(c) === "auto");
+    const autos = S_STAND
+      ? alleAutos.filter((c) => String(c.name || "").includes(S_STAND.name) && String(c.fahrt || "").includes(KETTE_S.kasten))
+      : alleAutos;
     const massen = await massenKnopfLesen(page);
+    if (S_STAND && autos.length !== 1)
+      return { statut: "BLOCKED", lu: { kette: "S", autos_gesamt: alleAutos.length, autos_s: autos.length, karten: liste.map((c) => `${c.name} · ${c.fahrt} · ${zuordStatus(c)}`).slice(0, 12) },
+        grund: `sequence finale : ${autos.length} carte(s) « auto » de « ${S_STAND.name} » sur « ${KETTE_S.kasten} » au volet Zuordnung (attendu : exactement une, le Beleg « fehlt » de la Freigabe S). `
+          + "Elle nait de kraftstoff-annehmen (arme) ; si elle est deja verte, un rattachement l a precedee dans la fenetre" };
     if (!autos.length)
       return { statut: "BLOCKED", lu: { karten: liste.length, status: liste.map((c) => zuordStatus(c)), massenknopf: massen },
         grund: "aucune carte au statut « auto » (pastille bleue) : la section « 🔗 AUTOMATISCH ZUORDENBAR (SCHICHT · MITARBEITER MIT AUTO) » n existe que si un Tankbeleg"

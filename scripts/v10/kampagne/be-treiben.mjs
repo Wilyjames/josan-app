@@ -454,22 +454,39 @@ for (const profil of PROFILE) {
   //  « Mitnehmen » avant « Rückgabe einreichen » : la seconde trouve ainsi de
   //  quoi rendre sans dependre d une autre ancre. `--ohne-umspieler` le saute.
   // ============================================================
+  //  24.09.2026 — UN PROFIL PEUT AVOIR PLUSIEURS REJEUX, UN PAR COMPTE. La
+  //  valeur est une LISTE d entrees { spieler, anker } (une entree seule, la
+  //  forme d avant, est encore acceptee) : chaque entree est un be-lauf de
+  //  plus, dans l ordre de la liste, et ses ancres s ajoutent au bilan du
+  //  profil comme avant.
   const UMSPIELER = {
-    material: { spieler: "m01",
-      anker: ["material-ma-mitnehmen", "material-ma-rueckgabe-einreichen",
-        "material-ma-uebergabe-bestaetigen", "material-ma-mein-verlauf"] },
+    material: [
+      { spieler: "m01",
+        anker: ["material-ma-mitnehmen", "material-ma-rueckgabe-einreichen",
+          "material-ma-uebergabe-bestaetigen", "material-ma-mein-verlauf"] },
+      //  24.09 — material-etiketten-qr-einzel a DEUX moities et deux droits :
+      //  l impression (droit material, jouee et relue sous le compte material,
+      //  tour 4 : planche lue, quatre etiquettes comptees) et l interrupteur
+      //  « ◈ Individuelle QR-Codes je Kategorie », rendu sous `admin` =
+      //  istAdmin(drole) seulement (master ou chefin). Le lot le dit et nomme
+      //  le rejeu (« demande un rejeu avec --spieler master ») ; sous master,
+      //  la recette joue les DEUX moities (le master imprime aussi), allume une
+      //  categorie ETEINTE, relit apres rechargement, et la remet dans un
+      //  `finally` relu. Rien d autre du profil material ne passe sous master.
+      { spieler: "master", anker: ["material-etiketten-qr-einzel"] },
+    ],
     //  24.09 — trois ancres du document « fuhrpark » sont des gestes du SALARIE
     //  (Fahrzeug anfragen, Panne melden, QR-Selfservice) : coquille Mitarbeiter
     //  absente sous le compte fuhrpark ; le lot lui-meme nomme `--spieler m15`.
     //  24.09 — le Tausch au statut « kollege » n a AUCUNE porte a la Dispo :
     //  seule tauschKollegeAntwort, dans l app du COLLEGUE (m02). Le rejeu sous
     //  m02 refuse les demandes « BE-TAUSCH-… » de M01 et libere leur case.
-    mitarbeiter: { spieler: "m02", anker: ["mitarbeiter-tausch-antwort"] },
-    fuhrpark: { spieler: "m15",
-      anker: ["fuhrpark-anfrage-ma", "fuhrpark-panne-melden-ma", "fuhrpark-qr-selfservice-ma"] },
+    mitarbeiter: [{ spieler: "m02", anker: ["mitarbeiter-tausch-antwort"] }],
+    fuhrpark: [{ spieler: "m15",
+      anker: ["fuhrpark-anfrage-ma", "fuhrpark-panne-melden-ma", "fuhrpark-qr-selfservice-ma"] }],
   };
-  if (UMSPIELER[profil] && !drapeau("ohne-umspieler")) {
-    const u = UMSPIELER[profil];
+  const umspielerVon = (p) => { const e = UMSPIELER[p]; return Array.isArray(e) ? e : e ? [e] : []; };
+  if (!drapeau("ohne-umspieler")) for (const u of umspielerVon(profil)) {
     console.log(`\n   ↺ rejeu de ${u.anker.length} ancre(s) du profil ${profil} sous ${u.spieler} : ${u.anker.join(", ")}`);
     const ru = lauf([join(REPO, "scripts", "v10", "kampagne", "be-lauf.mjs"),
       "--profil", profil, "--spieler", u.spieler, "--anker", u.anker.join(","), "--nur-offen"], CAP_S);

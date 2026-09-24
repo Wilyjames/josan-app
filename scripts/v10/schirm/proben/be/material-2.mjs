@@ -789,16 +789,26 @@ async function kostenKarteOeffnen(page, gi, ki) {
 // ------------------------------------------------------------
 //  L ECRAN « MATERIAL-QR » (MatVerfolgungStandalone) ET SES SIX ONGLETS
 // ------------------------------------------------------------
+// 24.09.2026 — 240 s PAR ELEMENT. Tour 5, semoir material-uebergabe-saat
+// (premiere page du profil material apres la bascule Bc8aVToH) : `zumQr` a
+// VU ses six onglets, puis `qrReiter`, l instant d apres, n en lisait aucun —
+// « la barre d onglets de Material-QR n est pas rendue ». La page venait
+// d etre renaviguee par l activation du service worker (voir `swRuhe`,
+// _a9-navi.mjs) et l app revenait sur son ecran d accueil. Au tour 6 (service
+// worker pose), le meme semoir rend PASS. La barre s attend donc 240 s, une
+// lecture qui meurt dans une navigation vaut « barre absente » (pas une
+// exception), et une barre DISPARUE (`leer`) fait refaire le chemin une fois.
+const QR_SEK = 240;
 async function zumQr(page, o) {
   const nav = await naviZu(page, o, "PLANUNG", "Material-QR", { vue: "matverfolgung" });
   const da = await abwarten(page, () => {
     const w = document.querySelector(".mat-verf");
     const btns = w ? [...w.querySelectorAll(".plan-toolbar .seg2 button")] : [];
     return btns.length >= 6 ? { da: true } : null;
-  }, null, 25);
+  }, null, QR_SEK);
   if (!da) {
     return { ok: false, grund: `ecran Material-QR non atteint : ${(nav && nav.grund)
-      || "aucune barre de six onglets `.mat-verf .plan-toolbar .seg2` apres 25 s"}` };
+      || `aucune barre de six onglets \`.mat-verf .plan-toolbar .seg2\` apres ${QR_SEK} s`}` };
   }
   await toastsHorchen(page);
   return { ok: true, nav: !!nav.ok, aktiv: nav.aktiv };
@@ -809,11 +819,11 @@ const qrReiterLesen = (page) => page.evaluate(() => {
   const btns = w ? [...w.querySelectorAll(".plan-toolbar .seg2 button")] : [];
   return { anzahl: btns.length, gewaehlt: btns.findIndex((b) => b.classList.contains("on")),
     beschriftungen: btns.map((b) => (b.innerText || "").replace(/\s+/g, " ").trim()) };
-});
+}).catch((e) => ({ anzahl: 0, gewaehlt: -1, beschriftungen: [], fehler: String((e && e.message) || e).slice(0, 120) }));
 
 async function qrReiter(page, idx) {
   const vorher = await qrReiterLesen(page);
-  if (!vorher.anzahl) return { ok: false, grund: "la barre d onglets de Material-QR n est pas rendue" };
+  if (!vorher.anzahl) return { ok: false, leer: true, grund: `la barre d onglets de Material-QR n est pas rendue${vorher.fehler ? ` (lecture : ${vorher.fehler})` : ""}` };
   if (vorher.gewaehlt === idx) return { ok: true, wie: "deja choisi", beschriftung: vorher.beschriftungen[idx] };
   const geklickt = await page.evaluate((i) => {
     const w = document.querySelector(".mat-verf");
@@ -2684,16 +2694,37 @@ export const GESTE = {
 // ============================================================
 export const SAAT = {
   "material-uebergabe-saat": async (page, o, g) => {
-    const auf = await zumQr(page, o);
-    if (!auf.ok) return { statut: "BLOCKED", grund: auf.grund };
-    const journalAuf = await qrReiter(page, QR.journal);
-    if (!journalAuf.ok) return { statut: "BLOCKED", grund: journalAuf.grund };
-    await warten(700);
-    const avant = await journalLesen(page);
+    // L ecran, puis l onglet 🕓 Journal. Une barre qui DISPARAIT entre les
+    // deux (page renaviguee) fait refaire le chemin UNE fois ; le motif du
+    // premier essai reste dans `lu`.
+    const zumJournal = async () => {
+      const auf = await zumQr(page, o);
+      if (!auf.ok) return { ok: false, grund: auf.grund };
+      const r = await qrReiter(page, QR.journal);
+      return r.ok ? { ok: true } : { ok: false, leer: !!r.leer, grund: r.grund };
+    };
+    let weg = await zumJournal();
+    const erster = weg.ok ? null : weg.grund;
+    if (!weg.ok && weg.leer) weg = await zumJournal();
+    if (!weg.ok) return { statut: "BLOCKED", lu: erster ? { erster_versuch: erster } : null, grund: weg.grund };
+    // UNE ABSENCE LUE TROP TOT NE PROUVE RIEN : la marque se cherche dans un
+    // Journal qui a parle (au moins une ligne, 240 s au plus). Un Journal
+    // reste muet 240 s ne prouve pas l absence : rien n est depose (plus bas).
+    const gesprochen = await abwarten(page, () => {
+      const t = document.querySelector("table.tbl.mv-journal");
+      return t && t.querySelectorAll("tbody tr").length ? { zeilen: t.querySelectorAll("tbody tr").length } : null;
+    }, null, QR_SEK);
+    const avant = await journalLesen(page).catch(() => null);
     if (!avant) return { statut: "BLOCKED", grund: "le Journal ne rend aucune table `table.tbl.mv-journal`" };
     const dejaLa = avant.find((z) => z.aktion.startsWith("➡") && z.doku.includes(notizVon(g)));
     if (dejaLa) {
       return { statut: "PASS", lu: { wiedergelesen: true, zeile: dejaLa } };
+    }
+    if (!gesprochen) {
+      // Rien ne distingue alors « pas de remise a nous » de « Journal pas
+      // encore charge » : on ne depose pas un doublon sur une lecture muette.
+      return { statut: "BLOCKED", lu: { zeilen: avant.length },
+        grund: `le Journal de Material-QR n a rendu aucune ligne en ${QR_SEK} s : l absence de la marque « ${notizVon(g)} » n est pas prouvee, rien n est depose` };
     }
 
     const paar = await unserPaar(page, o, g);
@@ -2706,11 +2737,40 @@ export const SAAT = {
     }
     const passt = (z) => z.aktion.startsWith("➡") && z.material === paar.paar.artikel
       && z.baustelle === paar.paar.baustelle && z.doku.includes(notizVon(g));
-    const { treffer, gewartet_s } = await journalAbwarten(page, passt, 25);
+    // 24.09.2026 — `ausgabeBuchen` rend la main sur l onglet 📦 Artikel
+    // (`qrReiter(page, QR.artikel)`, fin de la fonction) : le Journal lu
+    // ensuite SANS y revenir ne rendait aucune table, et ce chemin (jamais
+    // encore joue : tour 5 BLOCKED avant, tour 6 « deja la ») aurait rendu
+    // FAIL sur une remise bien posee. On revient au Journal d abord.
+    const retour = await qrReiter(page, QR.journal);
+    if (!retour.ok) {
+      return { statut: "FAIL", lu: { paar: paar.paar, menge, toasts: gebucht.toasts },
+        grund: `l Ausgabe « am Ausgabeort ablegen » est bookee, mais l onglet 🕓 Journal ne s ouvre plus : ${retour.grund}` };
+    }
+    const { treffer, gewartet_s } = await journalAbwarten(page, passt, QR_SEK);
     if (!treffer.length) {
       return { statut: "FAIL", lu: { paar: paar.paar, menge, gewartet_s },
         grund: `la porte « bewegungBuchen » a ete franchie mais aucune ligne « ➡ » portant la marque « ${notizVon(g)} » ne parait au Journal apres ${gewartet_s}s` };
     }
-    return { statut: "PASS", lu: { paar: paar.paar, menge, deposee: treffer[0], toasts: gebucht.toasts } };
+    // UN rechargement, ecritures parties d abord (l en-tete du SAAT le
+    // promettait, le code ne le faisait pas) : la remise doit se relire APRES.
+    const schreibungen = await schreibungenAbwarten(page, QR_SEK);
+    if (!schreibungen.ok) {
+      return { statut: "BLOCKED", lu: { paar: paar.paar, menge, deposee: treffer[0], schreibungen },
+        grund: `la remise se relit au Journal, mais ${schreibungen.inFlight} ecriture(s) sont encore en vol apres ${QR_SEK} s : pas de rechargement par-dessus ; le tour suivant la relira (la marque fait relire, pas redeposer)` };
+    }
+    try { await page.reload({ waitUntil: "networkidle2" }); } catch { /* la relecture suivante tranche */ }
+    let nach = await zumJournal();
+    if (!nach.ok && nach.leer) nach = await zumJournal();
+    if (!nach.ok) {
+      return { statut: "FAIL", lu: { paar: paar.paar, menge, deposee: treffer[0], schreibungen },
+        grund: `apres le rechargement, le Journal ne se rouvre pas : ${nach.grund}` };
+    }
+    const relu = await journalAbwarten(page, passt, QR_SEK);
+    if (!relu.treffer.length) {
+      return { statut: "FAIL", lu: { paar: paar.paar, menge, deposee: treffer[0], schreibungen, gewartet_s: relu.gewartet_s },
+        grund: `la ligne « ➡ » marquee « ${notizVon(g)} » se relisait avant le rechargement, plus apres (${relu.gewartet_s} s) : le serveur ne l a pas gardee` };
+    }
+    return { statut: "PASS", lu: { paar: paar.paar, menge, deposee: relu.treffer[0], vor_neuladen: treffer[0], schreibungen, toasts: gebucht.toasts } };
   },
 };

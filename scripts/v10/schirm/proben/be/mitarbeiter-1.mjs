@@ -158,6 +158,9 @@ import { writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { warten, schreibungenAbwarten } from "../_vt2609-kampagne.mjs";
+// 24.09.2026 — la fenetre de la sequence finale : la ligne Ist « offen » que
+// einsatzleiter-cockpit-ist-zeiten confirme se seme ici, et se note au carnet.
+import { fensterPruefen, fensterNotizLesen, fensterNotizSchreiben } from "./_schluss-fenster.mjs";
 
 const NORM = (s) => String(s || "").replace(/\s+/g, " ").trim();
 
@@ -952,6 +955,126 @@ async function karteHolen(page) {
 }
 
 // ============================================================
+//  24.09.2026 · « Ist-Zeit erfassen » AVEC UN ECART, DANS LA FENETRE DE LA
+//  SEQUENCE FINALE SEULEMENT.
+//
+//  POURQUOI. Le bloc « 🕒 IST-ZEITEN BESTÄTIGEN » du Cockpit de
+//  l Einsatzleitung n existe que si une ligne de `state:ist` est « offen »,
+//  et un seul chemin la pose : `MaPlan#saveIst`, quand les heures declarees
+//  s ecartent du plan de PLUS de `istToleranz` (15 min). Hors fenetre, ce
+//  lot pose volontairement les heures DU PLAN (REZEPTE §7.2 : la paie ne
+//  bouge pas). Dans la fenetre, il declare les heures du plan PLUS 45 min a
+//  la fin : c est la meme fiche (le salarie declare ses heures reelles), avec
+//  l ecart que la fiche prevoit (« Differenz » ambre, ligne « offen »).
+//  einsatzleiter-cockpit-ist-zeiten (arme) confirme ENSUITE cette ligne-la,
+//  relue au carnet de la fenetre (cle `ist_offen`).
+//
+//  CE QUI S ECRIT, ET QUI LE REND : state:ist (la ligne), state:eventlog
+//  (ist_gemeldet), state:notifv2 (la cloche a l Einsatzleitung) — dans la
+//  photo A ; la RESTAURATION rend l Ist d origine de la campagne.
+//  PASS : la ligne « 🕒 » relit les deux heures posees, sa pastille de
+//  Differenz est ambre (un ecart, donc « offen »), et le carnet est ecrit.
+// ============================================================
+const plusMinuten = (hhmm, m) => {
+  const x = /^(\d{1,2}):(\d{2})$/.exec(String(hhmm || ""));
+  if (!x) return null;
+  const t = Math.min(23 * 60 + 59, +x[1] * 60 + +x[2] + m);
+  return `${String(Math.floor(t / 60)).padStart(2, "0")}:${String(t % 60).padStart(2, "0")}`;
+};
+
+async function istOffenSaeen(page, o, fenster) {
+  const start = await karteHolen(page);
+  if (!start.ok) return { statut: "BLOCKED", lu: start.lu, grund: start.grund };
+  const paar = (s) => /(\d{1,2}:\d{2})\s*[-–]\s*(\d{1,2}:\d{2})/.exec(String(s || ""));
+  const plan = paar(start.lu.uhrzeit);
+  if (!plan) return { statut: "BLOCKED", lu: start.lu, grund: `l horaire de la carte du jour ne se lit pas (« ${start.lu.uhrzeit} ») : l ecart ne se calcule pas` };
+  const von = plan[1];
+  const bis = plusMinuten(plan[2], 45);
+  if (!bis || bis === plan[2]) return { statut: "BLOCKED", lu: start.lu, grund: `la fin du plan (« ${plan[2]} ») ne laisse pas 45 min d ecart avant minuit` };
+  const name = await page.evaluate(() => String((document.querySelector(".ma-name") || {}).innerText || "").replace(/\s+/g, " ").trim()).catch(() => "");
+  const notiz = fensterNotizLesen(fenster.sha, "ist_offen");
+  const lu0 = { schicht: { baustelle: start.lu.baustelle, uhrzeit: start.lu.uhrzeit, tag: start.lu.tag }, name, gesetzt_soll: `${von}-${bis}`,
+    fenster: { photo_sha: String(fenster.sha).slice(0, 16), alter_h: fenster.alter_h } };
+  const traegtEcart = (x) => !!(x && x.ist && x.ist.felder === 0 && String(x.ist.text).includes(von) && String(x.ist.text).includes(bis));
+  // Le rejeu dans la meme fenetre : la ligne porte deja ces heures, et le
+  // carnet les connait.
+  if (notiz && notiz.von === von && notiz.bis === bis && traegtEcart(start.lu)) {
+    return { statut: "PASS", lu: { ...lu0, wiedergelesen: true, ist_zeile: start.lu.ist, carnet: notiz } };
+  }
+  if (!start.lu.ist) {
+    const best = await tristatSetzen(page, o, "bestaetigt");
+    if (!best.ok) return { statut: "BLOCKED", lu: { ...lu0, best }, grund: `la ligne « 🕒 Ist » ne parait que sur une Schicht confirmee, et la confirmation n a pas abouti : ${best.grund}` };
+  }
+  let lu = await karteAbwarten(page, (x) => !!x.ist, 10000);
+  if (!lu.ist) return { statut: "BLOCKED", lu, grund: "aucune ligne « 🕒 Ist » sur la carte du jour (Schicht passee ou en cours ET comptee, App.jsx `dd<=now && e.wirk.zaehlt`)" };
+  const istVorher = lu.ist.text;
+  const oeffnen = async () => page.evaluate(() => {
+    const k = document.querySelector(".mday.today .mcard");
+    const z = k && [...k.querySelectorAll(".mc-ln")].find((x) => /🕒/.test(x.innerText || ""));
+    const b = z && z.querySelector("button.linkbtn");
+    if (!b) return false;
+    b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return true;
+  });
+  if (!(await oeffnen())) return { statut: "BLOCKED", lu: { ...lu0, ist_zeile: lu.ist }, grund: "le bouton « Zeiten erfassen » de la ligne « 🕒 » est introuvable" };
+  lu = await karteAbwarten(page, (x) => !!(x.ist && x.ist.felder >= 2), 8000);
+  if (!(lu.ist && lu.ist.felder >= 2)) { await oeffnen(); lu = await karteAbwarten(page, (x) => !!(x.ist && x.ist.felder >= 2), 8000); }
+  if (!(lu.ist && lu.ist.felder >= 2)) return { statut: "FAIL", lu: { ...lu0, ist_zeile: lu.ist }, grund: "« Zeiten erfassen » n ouvre pas les deux champs von/bis" };
+  const gesetzt = await page.evaluate(({ von, bis }) => {
+    const k = document.querySelector(".mday.today .mcard");
+    const z = [...k.querySelectorAll(".mc-ln")].find((x) => /🕒/.test(x.innerText || ""));
+    const f = z ? [...z.querySelectorAll("input.w-zeit")] : [];
+    if (f.length < 2) return { ok: false, grund: `${f.length} champ(s) d heure au lieu de deux` };
+    const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set;
+    [[f[0], von], [f[1], bis]].forEach(([el, v]) => {
+      el.focus(); setter.call(el, v);
+      el.dispatchEvent(new Event("input", { bubbles: true }));
+      el.dispatchEvent(new Event("change", { bubbles: true }));
+    });
+    return { ok: true, von: f[0].value, bis: f[1].value };
+  }, { von, bis });
+  if (!gesetzt.ok) return { statut: "FAIL", lu: lu0, grund: `les heures ne se saisissent pas : ${gesetzt.grund}` };
+  const speichern = await page.evaluate(() => {
+    const k = document.querySelector(".mday.today .mcard");
+    const z = [...k.querySelectorAll(".mc-ln")].find((x) => /🕒/.test(x.innerText || ""));
+    const b = z && z.querySelector(".ist-form button.linkbtn");
+    if (!b) return false;
+    b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return true;
+  });
+  if (!speichern) return { statut: "FAIL", lu: lu0, grund: "aucun bouton « speichern » dans le formulaire des heures" };
+  const ausgang = await (async () => {
+    const fin = Date.now() + 240000;
+    for (;;) {
+      const b = await frageLesen(page);
+      if (b) return { was: "frage", boite: b };
+      const x = await karteLesen(page);
+      if (traegtEcart(x) && NORM(x.ist.text) !== NORM(istVorher)) return { was: "zeile", lu: x };
+      if (Date.now() >= fin) return { was: "nichts", lu: x };
+      await warten(700);
+    }
+  })();
+  if (ausgang.was === "frage") {
+    await frageAbbrechen(page);
+    await modalRaeumen(page);
+    return { statut: "BLOCKED", lu: { ...lu0, boite: ausgang.boite },
+      grund: `le mois de cette Schicht est CLOS : l ecran ouvre « ${ausgang.boite.titel} » (Klärung de paie). Rien n a ete ecrit ; le Vorspiel du conducteur doit rouvrir le mois de l horloge` };
+  }
+  if (ausgang.was !== "zeile") {
+    return { statut: "FAIL", lu: { ...lu0, ist_zeile: ausgang.lu && ausgang.lu.ist, ist_vorher: istVorher },
+      grund: `la ligne « 🕒 Ist » ne relit pas les heures posees (${von}-${bis}) en 240 s` };
+  }
+  const chip = ausgang.lu.ist.chip || null;
+  const ambre = !!(chip && /amber/.test(chip.klassen || ""));
+  const w = await schreibungenAbwarten(page, 240);
+  if (!ambre) {
+    return { statut: "FAIL", lu: { ...lu0, ist_zeile: ausgang.lu.ist, schreibungen: w },
+      grund: `les heures ${von}-${bis} sont relues, mais la pastille de Differenz n est pas ambre (« ${chip ? `${chip.text} · ${chip.klassen}` : "absente"} ») : l ecart de 45 min ne se lit pas` };
+  }
+  const n = fensterNotizSchreiben(fenster.sha, "ist_offen", { name, von, bis, baustelle: start.lu.baustelle, tag: start.lu.tag, gesetzt_am: new Date().toISOString() });
+  return { statut: "PASS", lu: { ...lu0, ist_vorher: istVorher, ist_zeile: ausgang.lu.ist, differenz_chip: chip, schreibungen: w, carnet: n,
+    restauration: "state:ist (l Ist d origine de la campagne), state:eventlog et state:notifv2 reviennent a la photo A" } };
+}
+
+// ============================================================
 //  LA TABLE DES GESTES
 //
 //  L ordre d execution est celui du plan (par page du PDF) : bestätigen,
@@ -1381,6 +1504,13 @@ export const GESTE = {
   //  avec son Ist, etait deja la.
   // ------------------------------------------------------------
   "mitarbeiter-ist-zeit": async (page, o) => {
+    // 24.09.2026 — SEQUENCE FINALE : l Ist se declare AVEC un ecart de 45 min
+    // (voir `istOffenSaeen`). Sans la variable, rien ne change ici.
+    const fensterI = fensterPruefen(page);
+    if (fensterI.armiert) {
+      if (!fensterI.ok) return { statut: "BLOCKED", lu: null, grund: `mitarbeiter-ist-zeit (sequence finale) : ${fensterI.grund}` };
+      return istOffenSaeen(page, o, fensterI);
+    }
     const start = await karteHolen(page);
     if (!start.ok) return { statut: "BLOCKED", lu: start.lu, grund: start.grund };
     const schicht = { baustelle: start.lu.baustelle, uhrzeit: start.lu.uhrzeit, tag: start.lu.tag };

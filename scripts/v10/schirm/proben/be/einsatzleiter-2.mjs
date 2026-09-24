@@ -154,6 +154,8 @@ import {
   warten, texte, norm, schreibungenAbwarten, DATENSATZ, maName,
 } from "../_vt2609-kampagne.mjs";
 import { naviZu } from "../_a9-navi.mjs";
+// 24.09.2026 — la fenetre de la sequence finale (chaine S, gestes de masse).
+import { fensterPruefen, ketteSLesen, ketteSSchreiben } from "./_schluss-fenster.mjs";
 import {
   wochenKopf, kartenLesen, karteOeffnen, tagAbschnitt, kastenLesen,
   kastenSchliessen, feldSetzen, feldVerlassen, toastsHorchen, toastsHolen,
@@ -3302,20 +3304,43 @@ export const GESTE = {
     // semaine des hommes de la campagne en attente, le clic les relancerait
     // aussi (cran d escalade, Mitteilung) — un objet de la campagne touche
     // (regle du 13.09). On ne clique alors pas, et on nomme qui bloque.
-    const k = await arbeitsKasten(page, o, g, { offen: 1 });
-    if (!k.ok) return { statut: "BLOCKED", lu: { woche: k.woche || null, kasten: k.schritte || null }, grund: k.grund };
+    //
+    // 24.09.2026 — SEQUENCE FINALE (JOSAN_V10_SCHLUSSSEQUENZ=spielen, staging,
+    // photo A relue) : le geste se joue POUR DE VRAI sur le board tel qu il
+    // est, campagne comprise. Le cran d escalade (`state:conf2`, rueck.js
+    // `erinnern`), les App-Mitteilungen (`state:notifv2`) et la ligne de
+    // Verlauf (`state:eventlog`) sont dans BACKUP_KEYS : la restauration de la
+    // photo A les rend. Aucun Kasten n est pose pour cela : le board de la
+    // semaine suffit s il porte au moins une ligne. Ce que la restauration ne
+    // rend PAS : les onglets wa.me (aucun, window.open est enregistre et
+    // neutralise) et une notification push deja partie vers un appareil.
+    const fenster = fensterPruefen(page);
+    if (fenster.armiert && !fenster.ok) return { statut: "BLOCKED", lu: { schluss: true }, grund: `einsatzleiter-unbest-erinnern (sequence finale) : ${fenster.grund}` };
+    const imFenster = fenster.ok;
+    let k = { titel: null, namen: [], offen: null };
+    if (!imFenster) {
+      k = await arbeitsKasten(page, o, g, { offen: 1 });
+      if (!k.ok) return { statut: "BLOCKED", lu: { woche: k.woche || null, kasten: k.schritte || null }, grund: k.grund };
+    } else {
+      const aw = await arbeitsWoche(page, o, g);
+      if (!aw.ok) return { statut: "BLOCKED", lu: { schluss: true }, grund: `sequence finale : ${aw.grund}` };
+    }
     const w = ZUSTAND.woche;
     const nav = await zuBestaetigungen(page, o);
     if (!nav.ok) return { statut: "BLOCKED", lu: { woche: w, navigation: nav }, grund: nav.grund };
     await toastsHorchen(page);
 
-    const wart = await boardAbwarten(page, (b) => (b.zeilen || []).some((z) => istBeName(z.name)), { sekunden: 25 });
+    const wart = await boardAbwarten(page, (b) => (imFenster ? (b.zeilen || []).length > 0 : (b.zeilen || []).some((z) => istBeName(z.name))), { sekunden: 25 });
     const vorher = wart.board;
-    if (!vorher || !vorher.zeilen.some((z) => istBeName(z.name))) {
+    if (imFenster && (!vorher || !(vorher.zeilen || []).length)) {
+      return { statut: "BLOCKED", lu: { woche: w, board: vorher, schluss: true },
+        grund: `sequence finale : le board de la semaine affichee ne porte aucune ligne en attente en ${wart.gewartet_s} s : « ⏰ Alle erinnern » n apparait que s il reste des gens a relancer (zuErinnern.length > 0, UnbestaetigtBoard.jsx:296)` };
+    }
+    if (!imFenster && (!vorher || !vorher.zeilen.some((z) => istBeName(z.name)))) {
       return { statut: "BLOCKED", lu: { woche: w, kasten: { titel: k.titel, namen: k.namen, offen: k.offen }, board: vorher },
         grund: `aucun homme du Kasten du lot (${JSON.stringify(k.namen)}) n est en attente sur le board de la semaine affichee en ${wart.gewartet_s} s, alors que sa carte en compte ${k.offen} : le bouton « ⏰ Alle erinnern » n apparait que s il reste des gens a relancer (zuErinnern.length > 0, UnbestaetigtBoard.jsx:296)` };
     }
-    const fremde = fremdeZeilen(vorher);
+    const fremde = imFenster ? [] : fremdeZeilen(vorher);
     if (fremde.length) {
       return { statut: "BLOCKED", lu: { woche: w, kasten: { titel: k.titel, namen: k.namen }, unsere: vorher.zeilen.filter((z) => istBeName(z.name)).map((z) => z.name), fremde },
         grund: `« ⏰ Alle erinnern » relance TOUT le board d un seul clic (alleErinnern, UnbestaetigtBoard.jsx:167-198) ; sur cette semaine ${fremde.length} homme(s) qui ne sont pas du lot attendent encore (${JSON.stringify(fremde.slice(0, 6))}) et recevraient un cran d escalade et une Mitteilung. Regle du 13.09 : on ne touche pas un objet de la campagne ; le geste n est pas joue.` };
@@ -3331,8 +3356,8 @@ export const GESTE = {
     // qui attend encore sur une carte QUI N EST PAS la notre (`fremdOffen`,
     // lu par `arbeitsKasten`) — et on ne relance pas si l un d eux est sur le
     // board. Illisible : on ne relance pas non plus.
-    const gemischt = (vorher.zeilen || []).filter((z) => istBeName(z.name) && istFremdOffen(z.name)).map((z) => z.name);
-    if (ZUSTAND.fremdOffen === null || gemischt.length) {
+    const gemischt = imFenster ? [] : (vorher.zeilen || []).filter((z) => istBeName(z.name) && istFremdOffen(z.name)).map((z) => z.name);
+    if (!imFenster && (ZUSTAND.fremdOffen === null || gemischt.length)) {
       return { statut: "BLOCKED", lu: { woche: w, kasten: { titel: k.titel, namen: k.namen }, unsere: vorher.zeilen.filter((z) => istBeName(z.name)).map((z) => z.name), gemischt, fremd_offen: ZUSTAND.fremdOffen ? [...ZUSTAND.fremdOffen] : null },
         grund: ZUSTAND.fremdOffen === null
           ? "« ⏰ Alle erinnern » relance l homme entier ; l etat de confirmation des cartes de la campagne de cette semaine ne se lit pas sur le plan (aucun nom vert bst-nm-gruen en 15 s : les confirmations ne sont pas chargees, tout y est encore rouge) : on ne peut pas prouver qu aucun homme du lot n attend aussi une Schicht de la campagne, le geste n est pas joue"
@@ -3403,6 +3428,10 @@ export const GESTE = {
     const lu = {
       woche: { tage: w.tage, kw: w.kw },
       kasten: { titel: k.titel, namen: k.namen },
+      sequence_finale: imFenster
+        ? { photo_sha: String(fenster.sha).slice(0, 16), alter_h: fenster.alter_h,
+          restauration: "crans d escalade (state:conf2), Mitteilungen (state:notifv2) et Verlauf (state:eventlog) de TOUT le board reviennent a la photo A" }
+        : null,
       knopf: geklickt,
       frage: box,
       frage_gefuellt: antwort.gefuellt,
@@ -3895,5 +3924,135 @@ export const SAAT = {
     // geste le suivait dans le meme lauf.
     ZUSTAND.hub = { ok: false, abgebaut: true, abbau: r };
     return r.ok ? { statut: "PASS", lu: r } : { statut: "FAIL", lu: r, grund: r.grund || "le moyeu se relit encore apres son retrait" };
+  },
+
+  // ------------------------------------------------------------
+  //  24.09.2026 · « kette-s-storno » — LE STORNO QUI FAIT NAITRE LA CREANCE
+  //  DE LA CHAINE S, DANS LA FENETRE SEULEMENT.
+  //
+  //  Le vendredi du Probekasten (second jour du moyeu, m01 dessus) passe
+  //  « Storniert » par le selecteur de statut du jour (`.k2-foot
+  //  select.st-sel`, App.jsx `setDay(bi,d,"status",…)`), et la boite
+  //  « Grund für diesen Status? » recoit son motif OBLIGATOIRE (marque du
+  //  lot). `rueckzahlungsFaelle` (kraftstoff/logic.js) lit alors
+  //  `status === "Storniert"` sur la Schicht de l Anfrage S deja liberee :
+  //  le cas « 🔎 GELD MUSS ZURÜCK » nait au Leitstand du Kraftstoff.
+  //
+  //  CE QUI S ECRIT, ET QUI LE REND : plan:week:<KW> (le statut du jour),
+  //  state:eventlog (schichtStatusSpur), state:notifv2 (meldeStorno a m01),
+  //  state:sonstige_antraege (cascade schichtStorniert sur les Tausch et
+  //  Vorschuss de CETTE Schicht) — tout est dans la photo A, et c est la
+  //  RESTAURATION qui rend le vendredi « geplant ». Aucune porte de l ecran
+  //  n est jouee pour le rendre : la fenetre est le retour.
+  //
+  //  PRECONDITIONS, verifiees avant le geste : la fenetre (fensterPruefen) ;
+  //  la Freigabe S liberee (carnet `kette_s.betrag`, ecrit par
+  //  kraftstoff-annehmen arme) — sans elle, le Storno ne ferait naitre aucun
+  //  cas ET retirerait la Schicht de la liste du stepper, rendant la semence
+  //  impossible ; m01 sur le vendredi du Probekasten.
+  //  PASS : le selecteur du jour se RELIT « Storniert » apres UN rechargement.
+  // ------------------------------------------------------------
+  "kette-s-storno": async (page, o, g) => {
+    const fenster = fensterPruefen(page);
+    if (!fenster.ok) {
+      return { statut: "BLOCKED", lu: { armiert: fenster.armiert },
+        grund: `Storno de la chaine S non joue : ${fenster.grund}. Il retire une Schicht du plan et ne se defait que par la restauration de la photo A` };
+    }
+    const kette = ketteSLesen(fenster.sha);
+    if (!kette || !(kette.betrag > 0)) {
+      return { statut: "BLOCKED", lu: { carnet: kette },
+        grund: "la Freigabe de la chaine S n est pas liberee dans cette fenetre (carnet schluss_be.kette_s sans montant) : storner maintenant ne ferait naitre aucun cas au Leitstand, et retirerait la Schicht du stepper (hooks.js, useMeineSchichten exclut Storniert). A jouer d abord : mitarbeiter SAAT « kraftstoff-saat-s » puis kraftstoff-annehmen (arme)" };
+    }
+    const d2 = zweiteSpalteVon(g);
+    const titel = titelVon(g);
+    const oeffnen = async () => {
+      const aw = await arbeitsWoche(page, o, g);
+      if (!aw.ok) return { ok: false, grund: aw.grund };
+      const auf = await kastenAufTitel(page, o, titel, d2);
+      if (!auf.ok) return { ok: false, grund: auf.grund };
+      const ab = await tagAbschnitt(page, d2);
+      if (!ab.ok) { await kastenSchliessen(page); return { ok: false, grund: ab.grund }; }
+      return { ok: true, ab: ab.index };
+    };
+    const statusSel = (ab, setzen) => page.evaluate(({ ab, setzen }) => {
+      const tg = [...document.querySelectorAll("#k2-detail .k2-day")][ab];
+      if (!tg) return { ok: false, grund: `la section du jour n° ${ab} manque au Kasten ouvert` };
+      const sel = tg.querySelector(".k2-foot select.st-sel");
+      if (!sel) return { ok: false, grund: "le selecteur de statut du jour (.k2-foot select.st-sel) manque" };
+      const vorher = String(sel.value || "");
+      if (!setzen) return { ok: true, wert: vorher, aus: !!sel.disabled };
+      if (sel.disabled) return { ok: false, wert: vorher, grund: "le selecteur de statut est ferme (lecture seule : nurLesen)" };
+      // La VALEUR de l option est la donnee (STATUS, App.jsx) ; son libelle passe par tt().
+      const opt = [...sel.options].find((x) => x.value === "Storniert");
+      if (!opt) return { ok: false, wert: vorher, grund: `aucune option de valeur « Storniert » (${[...sel.options].map((x) => x.value).join(" | ")})` };
+      sel.scrollIntoView({ block: "center", behavior: "instant" });
+      Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value").set.call(sel, "Storniert");
+      sel.dispatchEvent(new Event("change", { bubbles: true }));
+      return { ok: true, vorher, wert: String(sel.value || "") };
+    }, { ab, setzen });
+
+    const w1 = await oeffnen();
+    if (!w1.ok) return { statut: "BLOCKED", lu: { titel, spalte: d2 }, grund: `le vendredi du Probekasten ne s ouvre pas : ${w1.grund}` };
+    const team = (await teamZeilen(page, w1.ab)) || [];
+    if (!team.some((z) => norm(z.gemeldet) === norm(HUB_M01))) {
+      await kastenSchliessen(page);
+      return { statut: "BLOCKED", lu: { titel, team },
+        grund: `${HUB_M01} n est pas sur le vendredi du Probekasten : la Schicht de la chaine S n existe pas (moyeu « be-hub » a reposer)` };
+    }
+    const vor = await statusSel(w1.ab, false);
+    if (!vor.ok) { await kastenSchliessen(page); return { statut: "BLOCKED", lu: { titel }, grund: vor.grund }; }
+    const lu = { titel, spalte: d2, carnet: { betrag: kette.betrag, name: kette.name }, status_vorher: vor.wert };
+    let antwort = null;
+    if (vor.wert === "Storniert") {
+      if (!kette.storniert_am) {
+        await kastenSchliessen(page);
+        return { statut: "BLOCKED", lu,
+          grund: "le vendredi du Probekasten est DEJA « Storniert » sans que le carnet de cette fenetre le dise : ce n est pas ce geste qui l a pose, il ne le reprend pas a son compte" };
+      }
+      lu.wiedergelesen = true;
+    } else {
+      await toastsHorchen(page);
+      const s = await statusSel(w1.ab, true);
+      lu.gesetzt = s;
+      if (!s.ok) { await kastenSchliessen(page); return { statut: "BLOCKED", lu, grund: `« Storniert » ne se pose pas : ${s.grund}` }; }
+      // LA SAISIE PART AVANT LA QUESTION (setDay : `mut()` puis `frage()`) :
+      // la boite demande le motif du Verlauf et de la cloche. On la remplit.
+      const box = await frageAbwarten(page, 20);
+      if (!box) {
+        await kastenSchliessen(page);
+        return { statut: "FAIL", lu,
+          grund: "« Storniert » a ete choisi et AUCUNE boite « Grund für diesen Status? » ne s est ouverte : le statut est ecrit (setDay ecrit avant la question) mais sans motif — S29 exige le Grund. La restauration de la photo A rend le vendredi" };
+      }
+      antwort = await frageAbschliessen(page, o, box, grundMarke("kette-s-storno", g), { zuSek: 60 });
+      lu.frage = box; lu.motif_ecrit = antwort.motif_ecrit;
+      if (antwort.fehler.length) {
+        await kastenSchliessen(page);
+        return { statut: "FAIL", lu, grund: `le Storno est ecrit (setDay ecrit avant la question) mais sa boite de motif : ${antwort.fehler.join(" ; ")}` };
+      }
+      const relu = await bis(async () => { const r = await statusSel(w1.ab, false); return r.ok && r.wert === "Storniert" ? r : null; }, { sekunden: 60 });
+      lu.relu_ohne_neuladen = relu.ok;
+      if (!relu.ok) { await kastenSchliessen(page); return { statut: "FAIL", lu, grund: "le selecteur du vendredi ne se relit pas « Storniert » 60 s apres la confirmation du motif" }; }
+    }
+    await kastenSchliessen(page);
+    await o.attendre(SCHREIBEN_MS);
+    lu.schreibungen = await schreibungenAbwarten(page, HUB_SEK);
+    if (!lu.schreibungen.ok) {
+      return { statut: "BLOCKED", lu,
+        grund: `le Storno se relit a l ecran, mais ${lu.schreibungen.inFlight} ecriture(s) restent en vol apres ${HUB_SEK} s : la page n est pas rechargee par-dessus (le Verlauf ou la cloche seraient coupes)` };
+    }
+    try { await page.reload({ waitUntil: "networkidle2" }); } catch (e) { lu.neuladen_fehler = String((e && e.message) || e).slice(0, 160); }
+    const seite = await bis(async () => (await page.evaluate(() => !!document.querySelector(".side-nav")).catch(() => false)) || null, { sekunden: 60, pas: 500 });
+    if (!seite.ok) return { statut: "BLOCKED", lu, grund: "aucune barre laterale apres le rechargement : le Storno ne se relit pas" };
+    const w2 = await oeffnen();
+    if (!w2.ok) return { statut: "BLOCKED", lu, grund: `apres le rechargement, le vendredi du Probekasten ne se rouvre pas : ${w2.grund}` };
+    const nach = await bis(async () => { const r = await statusSel(w2.ab, false); return r.ok && r.wert ? r : null; }, { sekunden: 60 });
+    await kastenSchliessen(page);
+    lu.status_nach_neuladen = nach.wert ? nach.wert.wert : null;
+    if (!nach.ok || nach.wert.wert !== "Storniert") {
+      return { statut: "FAIL", lu, grund: `apres le rechargement le vendredi du Probekasten se relit « ${lu.status_nach_neuladen || "rien"} » et non « Storniert » : le serveur n a pas garde le Storno` };
+    }
+    if (!kette.storniert_am) ketteSSchreiben(fenster.sha, { storniert_am: new Date().toISOString(), storno_motif: lu.motif_ecrit || null });
+    lu.restauration = "plan:week (statut du jour), state:eventlog, state:notifv2 (meldeStorno a m01) et state:sonstige_antraege reviennent a la photo A ; aucune porte de l ecran n est jouee pour defaire le Storno";
+    return { statut: "PASS", lu };
   },
 };

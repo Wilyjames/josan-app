@@ -2295,7 +2295,77 @@ async function fahrtAbwarten(page, baustelle, ort, sekunden = 240) {
 //  CE QU IL NE TOUCHE JAMAIS : un objet SANS la marque BE, sauf la seule
 //  carte nommee ici (B06), dont le Treffpunkt BE-EL4 est la preuve exigee
 //  par l ordre du 24.09.
+//
+//  24.09.2026 (tours 5 et 6) — « ✓ » N EST PAS UN SEGMENT. Les deux tours
+//  ont rendu BLOCKED « le segment « ✓ » (FG decidees du jour) n est pas offert
+//  par la barre », le second sur un profil dont le service worker etait pose :
+//  un defaut de la recette, pas de l ecran. La barre `.seg2.wide` porte CINQ
+//  segments (🎯 🚗 🧐 ⚠ 📊 — FahrgemeinschaftBereich.jsx, l.262-270, et l en-tete
+//  de ce fichier le disait deja) ; « ✓ ENTSCHIEDEN AN DIESEM TAG » est une
+//  SECTION du segment 🎯 (FgVorschlaege.jsx l.379-382), rendue SEULEMENT
+//  quand au moins une FG est decidee ce jour (`tagesFgs.length > 0`) — c est
+//  la que `kartenLesen(page, "✓")` et `karteKnopf` la cherchent partout
+//  ailleurs dans ce lot. Le menage choisit donc 🎯, attend que sa section
+//  « 🎯 » soit rendue (l ecran est pret : 240 s par element), puis lit la
+//  section « ✓ ».
+//
+//  L ABSENCE SE LIT, ELLE NE SE DEVINE PAS. Les FG decidees viennent d une
+//  requete a part (`qF`, FahrgemeinschaftBereich.jsx l.75) et aucun marqueur
+//  de chargement n est rendu : la section « ✓ » absente ne vaut « aucune FG
+//  decidee ce jour » qu apres FG_ABSENZ_S secondes d un ecran 🎯 rendu. Meme
+//  regle pour ⚠ (requete `qP`) : une ligne quelconque rendue prouve que la
+//  liste a parle ; sans aucune ligne, l absence de NOTRE cas se lit apres la
+//  meme patience. Un menage qui ne trouve rien a menager rend PASS par cette
+//  relecture, apres UN rechargement — jamais BLOCKED.
 // ============================================================
+const FG_SEK = 240;
+const FG_ABSENZ_S = 60;
+const sektionDa = (page, p) => page.evaluate((x) => [...document.querySelectorAll(".fg-bereich section.sec")]
+  .some((s) => String((s.querySelector(".sec-n") || {}).innerText || "").replace(/\s+/g, " ").trim() === x), p).catch(() => false);
+
+/** Choisit le segment dont le libelle commence par `picto` ET attend que la
+ *  section `.sec-n` du meme pictogramme soit rendue (par element, 240 s). */
+async function segmentMitSektion(page, picto, sekunden = FG_SEK) {
+  const t0 = Date.now();
+  const s = () => Math.round((Date.now() - t0) / 100) / 10;
+  let geklickt = false;
+  for (;;) {
+    if (!(await sektionDa(page, picto))) geklickt = (await segmentZu(page, picto)) || geklickt;
+    if (await sektionDa(page, picto)) return { ok: true, s: s() };
+    if (Date.now() - t0 > sekunden * 1000) {
+      return { ok: false, s: s(), grund: geklickt
+        ? `le segment « ${picto} » a ete choisi mais sa section « ${picto} » ne se rend pas en ${s()} s`
+        : `le segment « ${picto} » n est pas offert par la barre \`.seg2.wide\` en ${s()} s` };
+    }
+    await warten(500);
+  }
+}
+
+/** Les cartes de la section « ✓ » d un ecran 🎯 RENDU. `sektion: false`
+ *  (aucune FG decidee ce jour, `karten: []`) seulement apres FG_ABSENZ_S
+ *  secondes sans la section. */
+async function entschiedeneLesen(page) {
+  const t0 = Date.now();
+  for (;;) {
+    const karten = await kartenLesen(page, "✓").catch(() => null);
+    if (karten) return { karten, sektion: true, s: Math.round((Date.now() - t0) / 100) / 10 };
+    if (Date.now() - t0 > FG_ABSENZ_S * 1000) return { karten: [], sektion: false, s: Math.round((Date.now() - t0) / 100) / 10 };
+    await warten(1000);
+  }
+}
+
+/** Les lignes de la section « ⚠ » d un ecran ⚠ RENDU, apres que la liste a
+ *  parle (une ligne au moins) ou apres FG_ABSENZ_S secondes sans ligne. */
+async function problemeGelesen(page) {
+  const t0 = Date.now();
+  for (;;) {
+    const zeilen = await problemeLesen(page).catch(() => null);
+    if (zeilen && zeilen.length) return { zeilen, gesprochen: true, s: Math.round((Date.now() - t0) / 100) / 10 };
+    if (Date.now() - t0 > FG_ABSENZ_S * 1000) return { zeilen: zeilen || [], gesprochen: false, s: Math.round((Date.now() - t0) / 100) / 10 };
+    await warten(1000);
+  }
+}
+
 export const SAAT = {
   "fg-reste-abbau": async (page, o, g) => {
     const anker = "fg-reste-abbau";
@@ -2322,14 +2392,19 @@ export const SAAT = {
     if (!fahrten.ok) return { statut: "FAIL", lu, grund: `Fahrten « BE-FG2 » du ${TAG} : ${fahrten.grund}` };
 
     // ---- ② la FG « VT2609-B06 Nürnberg » au Treffpunkt BE-EL4, toujours
-    //      « Bestätigt » : reprise par sa propre porte ----
-    if (!(await segmentZu(page, "✓"))) {
-      return { statut: "BLOCKED", lu, grund: "le segment « ✓ » (FG decidees du jour) n est pas offert par la barre" };
-    }
-    let karten = await kartenLesen(page, "✓");
+    //      « Bestätigt » : reprise par sa propre porte. Elle vit dans la
+    //      section « ✓ » du segment 🎯 (voir l en-tete : « ✓ » n est pas un
+    //      segment). ----
+    const vs = await segmentMitSektion(page, "🎯");
+    if (!vs.ok) return { statut: "BLOCKED", lu, grund: `Vorschläge (🎯) : ${vs.grund}` };
+    const ent = await entschiedeneLesen(page);
+    let karten = ent.karten;
+    lu.entschieden = { sektion: ent.sektion, karten: karten.length, gelesen_nach_s: ent.s };
     let cible = (karten || []).find((k) => istGruen(k) && ((treffpunktVon(k) || "").includes(EL4) || k.name.includes(B06)));
     if (!cible) {
-      lu.fg_b06 = { ok: true, deja_absente: true };
+      lu.fg_b06 = { ok: true, deja_absente: true,
+        wie: ent.sektion ? `section « ✓ » rendue (${karten.length} carte(s)), aucune « Bestätigt » au Treffpunkt « ${EL4} » ni nommee « ${B06} »`
+          : `aucune section « ✓ » ${FG_ABSENZ_S} s apres le rendu de 🎯 : aucune FG decidee le ${TAG}` };
     } else {
       const sel = selVon(cible, EL4);
       const motif = `${B06} Nürnberg · ${EL4} : Vorschlag confirme par l ancien lot einsatzleiter-4, residu du `
@@ -2340,13 +2415,15 @@ export const SAAT = {
     }
 
     // ---- ③ le probleme ⚠ ouvert du 07.10, motif marque ----
-    if (!(await segmentZu(page, "⚠"))) {
-      return { statut: "BLOCKED", lu, grund: "le segment « ⚠ Probleme » n est pas offert par la barre" };
-    }
-    const zeilesAvant = await problemeLesen(page);
+    const ps = await segmentMitSektion(page, "⚠");
+    if (!ps.ok) return { statut: "BLOCKED", lu, grund: `Probleme (⚠) : ${ps.grund}` };
+    const pv = await problemeGelesen(page);
+    const zeilesAvant = pv.zeilen;
     const ouvert = (zeilesAvant || []).find((z) => z.offen && !z.geklaert && z.text.includes(PROBLEM_MARKE));
     if (!ouvert) {
-      lu.probleme_be = { ok: true, deja_absent: true };
+      lu.probleme_be = { ok: true, deja_absent: true, zeilen: zeilesAvant.length,
+        wie: pv.gesprochen ? `${zeilesAvant.length} ligne(s) rendue(s), aucune OUVERTE a ce motif`
+          : `aucune ligne dans la section « ⚠ » ${FG_ABSENZ_S} s apres son rendu` };
     } else {
       const kl = await problemKlaeren(page, PROBLEM_MARKE,
         `${SPUR(anker)} : cas de recette du ${TAG} referme par le menage BE (fg-reste-abbau), lisible sous « Geklärt ».`, anker);
@@ -2360,22 +2437,30 @@ export const SAAT = {
     lu.rechargement = { schreibungen };
     try { await page.reload({ waitUntil: "networkidle2" }); }
     catch (e) { return { statut: "FAIL", lu, grund: `rechargement final : ${String((e && e.message) || e).slice(0, 160)}` }; }
+    // 24.09.2026 : 240 s par element (l app met plus de 40 s a se poser sous
+    // le balayage), une lecture tuee par la navigation vaut « pas encore ».
     let sideNav = false;
-    for (let i = 0; i < 80; i++) {
-      sideNav = await page.evaluate(() => !!document.querySelector(".side-nav"));
+    for (let i = 0; i < FG_SEK * 2; i++) {
+      sideNav = await page.evaluate(() => !!document.querySelector(".side-nav")).catch(() => false);
       if (sideNav) break;
       await warten(500);
     }
-    if (!sideNav) return { statut: "FAIL", lu, grund: "aucune barre laterale 40 s apres le rechargement final" };
+    if (!sideNav) return { statut: "FAIL", lu, grund: `aucune barre laterale ${FG_SEK} s apres le rechargement final` };
     const auf2 = await zumBereich(page, o);
     if (!auf2.ok) return { statut: "FAIL", lu, grund: `apres rechargement, ecran Fahrgemeinschaft non atteint : ${auf2.grund}` };
     if (!(await tagSetzen(page, TAG))) return { statut: "FAIL", lu, grund: `apres rechargement, le champ de jour n accepte plus ${TAG}` };
-    if (!(await segmentZu(page, "✓"))) return { statut: "FAIL", lu, grund: "apres rechargement, le segment « ✓ » n est pas offert" };
-    karten = await kartenLesen(page, "✓");
+    const vs2 = await segmentMitSektion(page, "🎯");
+    if (!vs2.ok) return { statut: "FAIL", lu, grund: `apres rechargement, Vorschläge (🎯) : ${vs2.grund}` };
+    const ent2 = await entschiedeneLesen(page);
+    karten = ent2.karten;
+    lu.nach_neuladen = { entschieden: { sektion: ent2.sektion, karten: karten.length, gelesen_nach_s: ent2.s } };
     const resteFremd = (karten || []).find((k) => istGruen(k) && ((treffpunktVon(k) || "").includes(EL4) || k.name.includes(B06)));
     if (resteFremd) return { statut: "FAIL", lu, grund: `apres rechargement, « ${B06} » reste « Bestätigt » au Treffpunkt « ${EL4} »` };
-    if (!(await segmentZu(page, "⚠"))) return { statut: "FAIL", lu, grund: "apres rechargement, le segment « ⚠ » n est pas offert" };
-    const zeilesApres = await problemeLesen(page);
+    const ps2 = await segmentMitSektion(page, "⚠");
+    if (!ps2.ok) return { statut: "FAIL", lu, grund: `apres rechargement, Probleme (⚠) : ${ps2.grund}` };
+    const pv2 = await problemeGelesen(page);
+    const zeilesApres = pv2.zeilen;
+    lu.nach_neuladen.probleme = { zeilen: zeilesApres.length, gesprochen: pv2.gesprochen, gelesen_nach_s: pv2.s };
     const resteOuvert = (zeilesApres || []).find((z) => z.offen && !z.geklaert && z.text.includes(PROBLEM_MARKE));
     if (resteOuvert) return { statut: "FAIL", lu, grund: `apres rechargement, le cas « ${PROBLEM_MARKE} » reste OUVERT` };
 

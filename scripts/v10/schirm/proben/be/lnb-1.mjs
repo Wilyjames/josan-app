@@ -2030,9 +2030,29 @@ export const GESTE = {
     }
     const k = etat.karten[i];
     const stand = await verlaufStand(page, o);
+    //  24.09.2026 — UNE COPIE FRAICHE DE LA SEMAINE AVANT LA REPRISE.
+    //  Le ↩ decoche le haken LN du jour, donc il ECRIT la semaine, et la
+    //  garde serveur du lnb (planRechtFehler) n admet que les differences de
+    //  la colonne LN (`blocks.N.rechnr`, `days.N.re`, `ln`). La page, elle,
+    //  compare a SA copie de la semaine : quand huit profils ecrivent en meme
+    //  temps sur le staging (et l acceptation prealable ci-dessus en est une),
+    //  cette copie a vieilli, la difference porte des champs d autres
+    //  colonnes, et la porte refuse avec le motif « Einsatztabelle » — un rouge
+    //  qui n est pas celui du geste. On laisse d abord la file se vider (point
+    //  11 : recharger pendant qu une commande est en vol la tue), puis UN
+    //  rechargement, et la carte est retrouvee par son nom et son jour.
+    const vorSchreib = await schreibungenAbwarten(page, 120);
+    try { await page.reload({ waitUntil: "networkidle2" }); } catch { /* le rechargement se relit plus bas */ }
+    await warten(1500);
     const zurueck = await zuTagen(page, o);
-    if (!zurueck.ok) return { statut: "BLOCKED", lu: { woche, stand }, grund: zurueck.grund };
+    if (!zurueck.ok) return { statut: "BLOCKED", lu: { woche, stand, vorSchreib }, grund: zurueck.grund };
+    const nachLaden = await kartenAbwarten(page);
+    if (!nachLaden.geladen) return { statut: "BLOCKED", lu: { woche, stand, vorSchreib }, grund: "apres le rechargement, la file par jour ne se recharge pas en 25 s" };
     const wieder = await karteWiederfinden(page, k.titel, k.tag, i);
+    if (!wieder.gefunden) {
+      return { statut: "BLOCKED", lu: { woche, stand, vorSchreib, gesucht: `${k.titel} · ${k.tag}` },
+        grund: `apres le rechargement, la carte « ${k.titel} · ${k.tag} » ne se retrouve plus dans la file par jour` };
+    }
 
     const r = await akzeptanzZurueckPosieren(page, wieder.i, `${MARKE} · eine Seite des Nachweises fehlt, erneut prüfen`);
     const lu = {

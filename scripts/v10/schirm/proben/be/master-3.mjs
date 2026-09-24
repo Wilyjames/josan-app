@@ -211,11 +211,15 @@
 //  marcher sans les precedentes : chaque fonction retrouve son objet par sa
 //  marque et le REFABRIQUE s il manque.
 // ============================================================
-import { warten, schreibungenAbwarten } from "../_vt2609-kampagne.mjs";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { homedir } from "node:os";
+import { createHash } from "node:crypto";
+import { warten, schreibungenAbwarten, maName } from "../_vt2609-kampagne.mjs";
 import { naviZu } from "../_a9-navi.mjs";
 import { toastsHorchen, toastsHolen } from "../_rz-el-gemeinsam.mjs";
 // 23.09.2026 — la sequence de fin : garde d hote, photo A, fichier d etat.
-import { stagingWache, photoAusStand, standSchreiben, standSchritt, STAND_DATEI } from "./_master-gemeinsam.mjs";
+import { stagingWache, photoAusStand, standLesen, standSchreiben, standSchritt, STAND_DATEI } from "./_master-gemeinsam.mjs";
 
 // ------------------------------------------------------------
 //  LES CONSTANTES DU LOT
@@ -2515,6 +2519,12 @@ export const GESTE = {
   //  recharge apres la creation ET apres le retrait.
   // ----------------------------------------------------------
   "master-mitarbeiter-crud": async (page, o, g) => {
+    // 24.09.2026 — LA SEQUENCE FINALE (bloc « master-mitarbeiter-crud JOUE POUR
+    // DE VRAI » en fin de fichier) : retirer, puis ajouter, la fiche d un
+    // joueur nomme, et relire la fiche d origine apres la restauration de A.
+    // Hors sequence, rien ne change : le geste se joue sur la fiche « BE-M3 Crud ».
+    const schlussWeg = crudSchlussWeg();
+    if (schlussWeg) return CRUD_SCHLUSS[schlussWeg](page, o, g);
     const marke = MA_CRUD(g);
     const vorlaufAn = await verlaufZaehlen(page, o, "mitarbeiter_angelegt");
     const auf = await zumSchirm(page, o, SCHIRM.stamm);
@@ -2745,5 +2755,372 @@ export const GESTE = {
         + " master-backup-herunterladen (fichier d etat, empreinte, fraicheur) et ne libere qu une semaine dont TOUS"
         + " les binaires sont dans cette photo ; master-backup-restaurer les rend ensuite.",
     };
+  },
+};
+
+// ============================================================
+//  24.09.2026 — LA SEQUENCE FINALE : master-mitarbeiter-crud JOUE POUR DE
+//  VRAI SUR LA FICHE D UN JOUEUR (be-schluss.mjs, fragment
+//  docs/AUTOPILOT/VT2609/BE-SCHLUSS.d/mitarbeiter.json).
+//
+//  POURQUOI SUR UN JOUEUR. Deux fiches du document ne se jouent que sur un
+//  compte dont la FICHE manque ou est NEUVE : mitarbeiter-sans-fiche
+//  (« Kein Mitarbeiter-Datensatz », un compte de role mitarbeiter qu aucune
+//  fiche ne retrouve) et mitarbeiter-erstlogin (l assistant de bienvenue, qui
+//  ne s ouvre que sur une fiche sans `setupOk`). Aucune porte d ecran ne
+//  fabrique l un ou l autre sans RETIRER la fiche d un compte invite puis en
+//  AJOUTER une neuve : exactement les deux gestes de cette ancre
+//  (« + Mitarbeiter », « × »). L ordre du 13.09 est leve pour la SEQUENCE
+//  FINALE seulement (photo A, gestes irreversibles, restauration de A,
+//  staging seulement) : la fiche d origine revient par la restauration.
+//
+//  LA CHAINE (rangs du fragment, un be-lauf par etape, --register-nur PASS,FAIL) :
+//   ① master · cette ancre, JOSAN_BE_SCHLUSS_FICHE_LOESCHEN=1 : RETIRER
+//   ② joueur · mitarbeiter-sans-fiche, JOSAN_V10_SCHLUSSSEQUENZ=spielen
+//   ③ master · cette ancre, JOSAN_V10_SCHLUSSSEQUENZ=spielen : AJOUTER
+//   ④ joueur · mitarbeiter-erstlogin, spielen
+//      … restauration de la photo A (master-backup-restaurer) …
+//   ⑤ master · cette ancre, JOSAN_V10_SCHLUSSSEQUENZ=nachlesen : la fiche
+//      d origine est-elle revenue ? PASS de l ancre, qui porte ① ET ③.
+//   ⑥ joueur · mitarbeiter-sans-fiche puis mitarbeiter-erstlogin (nachlesen)
+//  Le joueur est nomme par JOSAN_BE_SCHLUSS_SPIELER (m03 a m15). m01 et m02
+//  sont refuses : m01 porte les ancres du profil mitarbeiter, m02 le Tausch
+//  et l equipage BE-EL2 que mitarbeiter-fahrgemeinschaft joue dans la MEME
+//  fenetre. ① et ③ rendent BLOCKED en disant ce qu ils ont pose et relu (un
+//  premier temps) ; be-schluss.mjs (`bilanCode`) ne le compte pas quand ⑤
+//  est PASS. Aucune donnee personnelle au fichier d etat : le code du joueur,
+//  des comptes, des empreintes courtes, des horodatages, des booleens.
+//
+//  CE QUE LE RETRAIT EMPORTE, ET POURQUOI LA RESTAURATION LE REND. `del`
+//  (App.jsx, `const del=async(i)=>`) retire la fiche de `app:stammdaten`, son
+//  taux (registre `sd.austritte`), archive ses Dokumente et Nachweise
+//  (`state:verwaltung`, `state:qualis`), fait entfallen ses Freigaben et ses
+//  Antraege, rend son vehicule, libere son lit, marque son materiel, et vide
+//  les cases de plan STRICTEMENT APRES le jour de la page. Toutes ces cles
+//  sont dans la photo A (`sammleBackup` : plan:*, app:*, BACKUP_KEYS). Le
+//  compte Supabase (`profiles`) n est PAS touche : son `mitarbeiter_id`
+//  designe la fiche d origine, que la restauration rend avec le meme id.
+//
+//  LA GARDE DE LA PAIE, LUE DANS LA BOITE ET NON SUPPOSEE. La question du
+//  retrait ecrit deux comptes : les Schichten futures qui se liberent, et
+//  les Schichten gardees sans confirmation. Le retrait n est confirme que si
+//  les DEUX valent 0 ; sinon la boite est annulee et le motif dit de choisir
+//  un autre joueur. (Mesure du Drehbuch, 24.09 : aucun des quinze n est sans
+//  Schicht du 24.09 au 07.10 ; M14 travaille jusqu au 07.10 inclus, M15
+//  jusqu au 04.10. Les cases gardees sont PASSEES, la boite l arbitre.)
+//
+//  LA FICHE NEUVE RETROUVE LE COMPTE PAR SON ADRESSE. Elle nait par
+//  « + Mitarbeiter » (`neuerMitarbeiterMitSpur` : id neuf, sans `setupOk`),
+//  prend le nom du joueur et l adresse de son compte, lue dans la carte de
+//  son profil Chrome (JOSAN-VT2609.json, adresse de test en clair, aucun
+//  secret), et `maStartZiel` (src/lib/profil-laden.js) la retrouve par
+//  l e-mail puisque l id d origine n existe plus. La colonne « Konto » des
+//  Stammdaten (`accOf`, meme regle id OU e-mail) le RELIT cote master.
+// ============================================================
+const SCHLUSS_PHASE = (() => {
+  const v = String(process.env.JOSAN_V10_SCHLUSSSEQUENZ || "").trim().toLowerCase();
+  return ["spielen", "nachlesen"].includes(v) ? v : null;
+})();
+const SCHLUSS_FICHE_LOESCHEN = process.env.JOSAN_BE_SCHLUSS_FICHE_LOESCHEN === "1";
+const SCHLUSS_SPIELER = String(process.env.JOSAN_BE_SCHLUSS_SPIELER || "").trim().toLowerCase();
+const SCHLUSS_SPIELER_VERBOTEN = ["m01", "m02"];
+
+/** Le chemin que prend l ancre : null hors sequence (le geste ordinaire,
+ *  sur la fiche « BE-M3 Crud » de la recette), sinon le maillon arme. */
+function crudSchlussWeg() {
+  if (SCHLUSS_FICHE_LOESCHEN) return "loeschen";
+  if (SCHLUSS_PHASE === "spielen") return "neu";
+  if (SCHLUSS_PHASE === "nachlesen") return "nachlesen";
+  return null;
+}
+
+/** L empreinte de la photo A de CETTE sequence : celle que be-schluss.mjs
+ *  inscrit (`schluss.photo_sha`), a defaut celle du fichier d etat. Un carnet
+ *  qui en porte une autre vient d une sequence d avant et ne prouve rien. */
+const sequenzSha = (stand) => String((stand && stand.schluss && stand.schluss.photo_sha) || (stand && stand.sha256) || "");
+
+/** L heure de la restauration de A inscrite APRES `iso` (par master-2,
+ *  `standSchritt({ anker: "master-backup-restaurer" })`, ou par le conducteur,
+ *  `schluss.restauriert_am`), ou null. */
+function restauriertNach(stand, iso) {
+  const l = (Array.isArray(stand && stand.schritte) ? stand.schritte : [])
+    .filter((s) => s && s.anker === "master-backup-restaurer" && String(s.am || "") > String(iso || ""))
+    .map((s) => String(s.am));
+  const s = stand && stand.schluss;
+  if (s && s.restauriert === true && String(s.restauriert_am || "") > String(iso || "")) l.push(String(s.restauriert_am));
+  return l.length ? l.sort()[l.length - 1] : null;
+}
+
+/** Le joueur nomme, sa fiche (nom du monde) et l adresse de son compte (carte
+ *  de son profil Chrome). Rien n est devine : sans carte lisible, rien ne part. */
+function schlussSpielerPruefen() {
+  if (!/^m(0[1-9]|1[0-5])$/.test(SCHLUSS_SPIELER)) {
+    return { ok: false, grund: `JOSAN_BE_SCHLUSS_SPIELER vaut « ${SCHLUSS_SPIELER || "(vide)"} » : un joueur de la campagne est attendu (m03 a m15). Rien n a ete touche` };
+  }
+  if (SCHLUSS_SPIELER_VERBOTEN.includes(SCHLUSS_SPIELER)) {
+    return { ok: false, grund: `JOSAN_BE_SCHLUSS_SPIELER vaut « ${SCHLUSS_SPIELER} », refuse : m01 est le joueur par defaut du profil mitarbeiter, m02 celui du Tausch et de l equipage BE-EL2 que mitarbeiter-fahrgemeinschaft joue dans la meme fenetre. Rien n a ete touche` };
+  }
+  const datei = join(homedir(), "JosanV10", `profil-vt2609-${SCHLUSS_SPIELER}`, "JOSAN-VT2609.json");
+  let karte = null;
+  try { karte = JSON.parse(readFileSync(datei, "utf8")); } catch (e) {
+    return { ok: false, grund: `la carte du profil du joueur (${datei}) ne se lit pas : ${String((e && e.message) || e).slice(0, 120)}. Rien n a ete touche` };
+  }
+  const konto = String((karte && karte.konto) || "").trim().toLowerCase();
+  if (!konto.startsWith(`p-vt2609-${SCHLUSS_SPIELER}@`) || !konto.endsWith("@josan-test.invalid")) {
+    return { ok: false, grund: `la carte ${datei} ne porte pas le compte de campagne de ${SCHLUSS_SPIELER} (domaine de test attendu). Rien n a ete touche` };
+  }
+  const name = maName(SCHLUSS_SPIELER);
+  if (!name || name === SCHLUSS_SPIELER) return { ok: false, grund: `le monde VT2609 ne nomme pas ${SCHLUSS_SPIELER}. Rien n a ete touche` };
+  return { ok: true, kurz: SCHLUSS_SPIELER, name, konto };
+}
+
+/** La porte commune : l hote, et, pour ce qui detruit, la photo A. */
+function schlussTor(page, { zerstoerung = false } = {}) {
+  const wache = stagingWache(page);
+  if (!wache.ok) return { ok: false, grund: wache.grund };
+  if (zerstoerung) {
+    const photo = photoAusStand({ fuerZerstoerung: true });
+    if (!photo.ok) return { ok: false, grund: `la photo A ne couvre pas ce geste : ${photo.grund}. Rien n a ete touche` };
+    return { ok: true, photo: { sha: String(photo.sha).slice(0, 16) } };
+  }
+  return { ok: true };
+}
+
+/** LA SIGNATURE D UNE FICHE, SANS UNE DONNEE EN CLAIR. Le nom ne distingue
+ *  pas la fiche d origine de la fiche neuve (elles portent le meme) ; son
+ *  Startpunkt, si : la fiche du monde en porte un, la fiche neuve nait vide
+ *  (`start:""`). On n en garde qu une empreinte courte (sha256, 12 signes),
+ *  jamais l adresse. Le champ est le SECOND `input.inp.cell` de la ligne
+ *  (App.jsx, table `stamm-mitarbeiter` : Name, Startpunkt, Telefon, …). */
+const zeileSignatur = async (page, name) => {
+  const roh = await page.evaluate((nom) => {
+    const nu = (s) => String(s || "").replace(/\s+/g, " ").trim();
+    const tr = [...document.querySelectorAll("table.tbl.stamm-mitarbeiter tbody tr[data-ma]")]
+      .filter((x) => nu(x.getAttribute("data-ma")) === nu(nom));
+    if (tr.length !== 1) return { zeilen: tr.length };
+    const felder = [...tr[0].querySelectorAll("input.inp.cell")];
+    const start = felder[1] ? String(felder[1].value || "") : null;
+    return { zeilen: 1, start };
+  }, name).catch(() => ({ zeilen: -1 }));
+  if (roh.zeilen !== 1 || roh.start === null) return { zeilen: roh.zeilen, start_leer: null, start_sig: null };
+  return { zeilen: 1, start_leer: !roh.start.trim(),
+    start_sig: createHash("sha256").update(roh.start.trim()).digest("hex").slice(0, 12) };
+};
+
+/** La table relue jusqu a ce qu elle porte des lignes, et les lignes du joueur. */
+async function schlussZeilen(page, name) {
+  const t = await warteBis(() => maZeilenLesen(page), (x) => x && x.da && x.anzahl > 0, { sekunden: 30, pas: 700 });
+  const tab = t.letzte || { da: false, zeilen: [], anzahl: 0 };
+  return { tab, treffer: (tab.zeilen || []).filter((z) => z.name === name) };
+}
+
+const CRUD_SCHLUSS = {
+  // ① RETIRER, PAR L ECRAN, LA FICHE DU JOUEUR (premier temps).
+  loeschen: async (page, o) => {
+    const tor = schlussTor(page, { zerstoerung: true });
+    if (!tor.ok) return { statut: "BLOCKED", grund: `SEQUENCE FINALE (retirer) : ${tor.grund}` };
+    const sp = schlussSpielerPruefen();
+    if (!sp.ok) return { statut: "BLOCKED", grund: `SEQUENCE FINALE (retirer) : ${sp.grund}` };
+    const stand = standLesen() || {};
+    const sha = sequenzSha(stand);
+    const alt = stand.schluss_ma_fiche && stand.schluss_ma_fiche.photo_sha === sha ? stand.schluss_ma_fiche : null;
+    const auf = await zumSchirm(page, o, SCHIRM.stamm);
+    if (!auf.ok) return { statut: "BLOCKED", grund: auf.grund };
+    const frei = await keineModaleOffen(page);
+    if (!frei.ok) return { statut: "BLOCKED", lu: frei.gelesen, grund: frei.grund };
+    const { tab, treffer } = await schlussZeilen(page, sp.name);
+    if (!tab.da) return { statut: "BLOCKED", grund: "la table des Mitarbeiter (table.tbl.stamm-mitarbeiter) n est pas rendue" };
+    if (!treffer.length) {
+      if (alt && alt.spieler === sp.kurz && alt.phase === "geloescht") {
+        return { statut: "BLOCKED", lu: { spieler: sp.kurz, anzahl: tab.anzahl, geloescht_am: alt.geloescht_am },
+          grund: "SEQUENCE FINALE, PREMIER TEMPS (retirer) DEJA JOUE ET RELU dans cette sequence : la fiche est ABSENTE de la table. Le verdict tombe au second temps (nachlesen)" };
+      }
+      return { statut: "BLOCKED", lu: { spieler: sp.kurz, anzahl: tab.anzahl },
+        grund: `SEQUENCE FINALE (retirer) : aucune ligne « ${sp.name} » dans Stammdaten, et le fichier d etat ne dit pas que cette sequence l a retiree : rien a retirer, rien n a ete touche` };
+    }
+    if (treffer.length > 1) return { statut: "BLOCKED", grund: `${treffer.length} lignes portent le nom « ${sp.name} » : la recette ne choisit pas laquelle retirer` };
+    if (alt && alt.spieler === sp.kurz && ["neu_vor_f5", "neu"].includes(alt.phase)) {
+      return { statut: "BLOCKED", grund: "le fichier d etat dit que cette sequence a DEJA rendu une fiche neuve a ce joueur : la retirer maintenant defairait le maillon ③, pas le ①. Rien n a ete touche" };
+    }
+    const zeile = treffer[0];
+    if (!zeile.konto || !zeile.konto.da) {
+      return { statut: "BLOCKED", lu: { zeile },
+        grund: "la colonne « Konto » ne relie cette fiche a aucun compte (`accOf`, id ou e-mail) : ce n est pas la fiche d un joueur connecte, ou la liste des comptes n a pas pu etre lue. Rien n a ete touche" };
+    }
+    const anzahlVorher = tab.anzahl;
+    const sig = await zeileSignatur(page, sp.name);
+    if (sig.zeilen !== 1 || !sig.start_sig) {
+      return { statut: "BLOCKED", lu: { sig },
+        grund: "la fiche du joueur ne porte pas de Startpunkt lisible : sans lui, la relecture d apres la restauration ne saurait pas distinguer la fiche d origine de la fiche neuve. Rien n a ete touche" };
+    }
+    const vorlauf = await verlaufZaehlen(page, o, "mitarbeiter_entfernt");
+    const zurueck = await zumSchirm(page, o, SCHIRM.stamm);
+    if (!zurueck.ok) return { statut: "BLOCKED", grund: `retour aux Stammdaten impossible : ${zurueck.grund}` };
+    const geklickt = await maKnopf(page, sp.name, "entfernen");
+    if (!geklickt.ok) return { statut: "BLOCKED", grund: geklickt.grund };
+    const frage = await modalAbwarten(page, 12);
+    if (!frage) return { statut: "FAIL", grund: "« × » n ouvre aucune question sur la fiche d un homme : un homme partirait d un doigt qui glisse" };
+    if (!frage.wortVerlangt || frage.text.indexOf(sp.name) < 0) {
+      await modalAbbrechen(page);
+      return { statut: frage.wortVerlangt ? "BLOCKED" : "FAIL", lu: { frage },
+        grund: frage.wortVerlangt ? `la question ne nomme pas « ${sp.name} » : annulee, rien n a ete touche`
+          : "la question du retrait n exige aucun mot a recopier, alors qu elle se dit « unwiderruflich »" };
+    }
+    // LA GARDE DE LA PAIE : les deux comptes de la boite, et eux seuls, sont
+    // des chiffres (la phrase qui les precede n en porte aucun, dans les six
+    // langues). Plan futur libere ET Schichten gardees sans confirmation : 0.
+    const zahlen = (String(frage.details || "").match(/\d+/g) || []).map(Number);
+    if (zahlen.length < 2 || zahlen[0] !== 0 || zahlen[1] !== 0) {
+      const ab = await modalAbbrechen(page);
+      return { statut: "BLOCKED", lu: { frage, zahlen, annulee: ab.ok },
+        grund: `la boite annonce ${zahlen[0] ?? "?"} Schicht(en) de plan futures a liberer et ${zahlen[1] ?? "?"} Schicht(en) gardees sans confirmation : `
+          + "ce retrait toucherait le plan ou la paie au-dela de ce que la photo A rend sans bruit. La boite a ete ANNULEE ; choisir un autre joueur (JOSAN_BE_SCHLUSS_SPIELER)" };
+    }
+    const basis = { photo_sha: sha, spieler: sp.kurz, anzahl_vorher: anzahlVorher, mail_vorher_leer: !zeile.mail, start_sig: sig.start_sig };
+    standSchreiben({ schluss_ma_fiche: { ...basis, phase: "vor_klick", am: new Date().toISOString() } });
+    const weg = await modalBestaetigen(page, { erwartet: sp.name, sekunden: 12 });
+    if (!weg.ok) return { statut: "FAIL", lu: { frage }, grund: `la confirmation du retrait n a pas abouti : ${weg.grund}` };
+    const fort = await warteBis(() => maZeilenLesen(page), (x) => x && x.da && !x.zeilen.some((z) => z.name === sp.name),
+      { sekunden: 240, pas: 1200 });
+    if (!fort.ok) return { statut: "FAIL", lu: { frage: weg.gelesen }, grund: `la fiche « ${sp.name} » est toujours dans la table 240 s apres la confirmation` };
+    const f5 = await neuLaden(page, o, SCHIRM.stamm);
+    const nach = f5.ok ? await warteBis(() => maZeilenLesen(page), (x) => x && x.da && x.anzahl > 0, { sekunden: 60, pas: 800 }) : { ok: false };
+    if (!nach.ok) return { statut: "BLOCKED", grund: `retour aux Stammdaten apres rechargement impossible : ${f5.grund || "table absente"}` };
+    if (nach.letzte.zeilen.some((z) => z.name === sp.name)) {
+      return { statut: "FAIL", grund: `la fiche « ${sp.name} » revient apres le rechargement : le retrait n est pas arrive au magasin` };
+    }
+    const nachlauf = await verlaufZaehlen(page, o, "mitarbeiter_entfernt");
+    const spur = zuwachsUrteil(vorlauf, nachlauf, 1);
+    const loeschen = { zahlen, wortVerlangt: weg.gelesen.wortVerlangt, wortTor: weg.zustand,
+      anzahl: { vorher: anzahlVorher, nachher: nach.letzte.anzahl }, ueberlebtF5: true,
+      verlauf: { code: "mitarbeiter_entfernt", ok: spur.ok, wie: spur.wie, zuwachs: spur.zuwachs, neueKopf: spur.neueKopf } };
+    standSchreiben({ schluss_ma_fiche: { ...basis, phase: "geloescht", geloescht_am: new Date().toISOString(), loeschen } });
+    standSchritt({ anker: "master-mitarbeiter-crud", schluss: "loeschen", spieler: sp.kurz });
+    if (spur.ok === false) {
+      return { statut: "FAIL", lu: { spieler: sp.kurz, loeschen },
+        grund: `le retrait a eu lieu et survit au rechargement, mais le journal n en porte pas la trace : ${spur.grund}` };
+    }
+    return { statut: "BLOCKED", lu: { spieler: sp.kurz, fiche: sp.name, photo: tor.photo, loeschen },
+      grund: "SEQUENCE FINALE, PREMIER TEMPS (retirer) JOUE ET RELU : la question a nomme la fiche et annonce 0 Schicht future et 0 non confirmee, "
+        + "le mot a ete recopie, la fiche est ABSENTE apres rechargement et le journal porte « mitarbeiter_entfernt ». "
+        + "Le verdict de l ancre tombe au second temps (nachlesen), avec l ajout (③) et la fiche d origine relue apres la restauration de A" };
+  },
+
+  // ③ AJOUTER UNE FICHE NEUVE, POUR LE MEME COMPTE (sans `setupOk`).
+  neu: async (page, o) => {
+    const tor = schlussTor(page, { zerstoerung: true });
+    if (!tor.ok) return { statut: "BLOCKED", grund: `SEQUENCE FINALE (ajouter) : ${tor.grund}` };
+    const sp = schlussSpielerPruefen();
+    if (!sp.ok) return { statut: "BLOCKED", grund: `SEQUENCE FINALE (ajouter) : ${sp.grund}` };
+    const stand = standLesen() || {};
+    const sha = sequenzSha(stand);
+    const alt = stand.schluss_ma_fiche || null;
+    if (!alt || alt.photo_sha !== sha || alt.spieler !== sp.kurz || !["geloescht", "neu_vor_f5", "neu"].includes(alt.phase)) {
+      return { statut: "BLOCKED",
+        grund: `SEQUENCE FINALE (ajouter) : le retrait de la fiche de ${sp.kurz} (① de cette ancre, JOSAN_BE_SCHLUSS_FICHE_LOESCHEN=1) n est pas inscrit au fichier d etat de CETTE sequence `
+          + `(phase lue : « ${(alt && alt.phase) || "aucune"} ») : une fiche neuve ne se pose pas a cote de l ancienne. Rien n a ete touche` };
+    }
+    if (alt.phase === "neu") {
+      return { statut: "BLOCKED", lu: { spieler: sp.kurz, neu_am: alt.neu_am },
+        grund: "SEQUENCE FINALE, PREMIER TEMPS (ajouter) DEJA JOUE ET RELU dans cette sequence : le verdict tombe au second temps (nachlesen)" };
+    }
+    const auf = await zumSchirm(page, o, SCHIRM.stamm);
+    if (!auf.ok) return { statut: "BLOCKED", grund: auf.grund };
+    const frei = await keineModaleOffen(page);
+    if (!frei.ok) return { statut: "BLOCKED", lu: frei.gelesen, grund: frei.grund };
+    const { tab, treffer } = await schlussZeilen(page, sp.name);
+    if (!tab.da) return { statut: "BLOCKED", grund: "la table des Mitarbeiter n est pas rendue" };
+    if (treffer.length && alt.phase !== "neu_vor_f5") {
+      return { statut: "BLOCKED", lu: { treffer: treffer.length },
+        grund: `la table porte deja ${treffer.length} ligne(s) « ${sp.name} » alors que cette sequence a retire la fiche : une autre fenetre ecrit les Stammdaten. Rien n a ete pose` };
+    }
+    const vorlauf = await verlaufZaehlen(page, o, "mitarbeiter_angelegt");
+    const zurueck = await zumSchirm(page, o, SCHIRM.stamm);
+    if (!zurueck.ok) return { statut: "BLOCKED", grund: `retour aux Stammdaten impossible : ${zurueck.grund}` };
+    let schon = treffer.length === 1;
+    if (!schon) {
+      const gelegt = await maSichern(page, o, sp.name, sp.konto);
+      if (!gelegt.ok) return { statut: "FAIL", grund: `la fiche neuve ne se pose pas : ${gelegt.grund}` };
+      standSchreiben({ schluss_ma_fiche: { ...alt, phase: "neu_vor_f5", am: new Date().toISOString() } });
+    }
+    // LE FAIT : apres rechargement, UNE ligne a ce nom, avec l adresse du
+    // compte, et la colonne « Konto » qui la RELIE au compte (`accOf`).
+    const f5 = await neuLaden(page, o, SCHIRM.stamm);
+    if (!f5.ok) return { statut: "BLOCKED", grund: `retour aux Stammdaten apres rechargement impossible : ${f5.grund}` };
+    const rel = await warteBis(() => maZeilenLesen(page), (x) => {
+      if (!x || !x.da) return false;
+      const t = x.zeilen.filter((z) => z.name === sp.name);
+      return t.length === 1 && String(t[0].mail || "").toLowerCase() === sp.konto && !!(t[0].konto && t[0].konto.da);
+    }, { sekunden: 240, pas: 1500 });
+    const z = rel.letzte && rel.letzte.da ? rel.letzte.zeilen.filter((y) => y.name === sp.name) : [];
+    if (!rel.ok) {
+      return { statut: "FAIL", lu: { zeilen: z.map((y) => ({ mail_ist_konto: String(y.mail || "").toLowerCase() === sp.konto, konto: y.konto })) },
+        grund: `apres rechargement, la fiche neuve « ${sp.name} » n est pas relue avec l adresse de son compte ET la colonne « Konto » renseignee (${z.length} ligne(s)) : le compte ne la retrouverait pas` };
+    }
+    const nachlauf = await verlaufZaehlen(page, o, "mitarbeiter_angelegt");
+    const spur = zuwachsUrteil(vorlauf, nachlauf, schon ? 0 : 1);
+    const neu = { schon_da: schon, mail_ist_konto: true, konto: { zeichen: z[0].konto.zeichen, knoepfe: (z[0].konto.knoepfe || []).length },
+      anzahl: rel.letzte.anzahl, ueberlebtF5: true,
+      verlauf: { code: "mitarbeiter_angelegt", ok: spur.ok, wie: spur.wie, zuwachs: spur.zuwachs, neueKopf: spur.neueKopf } };
+    standSchreiben({ schluss_ma_fiche: { ...alt, phase: "neu", neu_am: new Date().toISOString(), neu } });
+    standSchritt({ anker: "master-mitarbeiter-crud", schluss: "neu", spieler: sp.kurz });
+    if (spur.ok === false) {
+      return { statut: "FAIL", lu: { spieler: sp.kurz, neu },
+        grund: `la fiche neuve est posee et relue, mais le journal n en porte pas la naissance : ${spur.grund}` };
+    }
+    return { statut: "BLOCKED", lu: { spieler: sp.kurz, fiche: sp.name, photo: tor.photo, neu,
+      setupOk: "absent par construction (`neuerMitarbeiterMitSpur` ne pose que id, name, start, tel, email) : l assistant de bienvenue s ouvrira chez le joueur" },
+    grund: "SEQUENCE FINALE, PREMIER TEMPS (ajouter) JOUE ET RELU : « + Mitarbeiter » a pose la fiche, baptisee au nom du joueur et a l adresse de son compte, "
+      + "relue apres rechargement avec la colonne « Konto » qui la relie au compte, et le journal porte « mitarbeiter_angelegt ». "
+      + "Le verdict de l ancre tombe au second temps (nachlesen)" };
+  },
+
+  // ⑤ APRES LA RESTAURATION : LA FICHE D ORIGINE EST-ELLE REVENUE ? PASS de
+  //    l ancre, qui porte les deux premiers temps.
+  nachlesen: async (page, o) => {
+    const tor = schlussTor(page);
+    if (!tor.ok) return { statut: "BLOCKED", grund: `SEQUENCE FINALE (relecture) : ${tor.grund}` };
+    const sp = schlussSpielerPruefen();
+    if (!sp.ok) return { statut: "BLOCKED", grund: `SEQUENCE FINALE (relecture) : ${sp.grund}` };
+    const stand = standLesen() || {};
+    const alt = stand.schluss_ma_fiche || null;
+    if (!alt || alt.photo_sha !== sequenzSha(stand) || alt.spieler !== sp.kurz || !alt.geloescht_am || !alt.loeschen) {
+      return { statut: "BLOCKED", grund: "SEQUENCE FINALE (relecture) : le fichier d etat ne porte aucun retrait de fiche joue par CETTE sequence : il n y a rien a relire" };
+    }
+    if (alt.phase !== "neu" && alt.phase !== "nachgelesen") {
+      return { statut: "BLOCKED", lu: { phase: alt.phase },
+        grund: "SEQUENCE FINALE (relecture) : l ajout de la fiche neuve (③) n a pas ete relu dans cette sequence : l ancre (ajouter / retirer) n est pas prouvee en entier" };
+    }
+    const wann = restauriertNach(stand, alt.neu_am || alt.geloescht_am);
+    if (!wann) {
+      return { statut: "BLOCKED", lu: { geloescht_am: alt.geloescht_am, neu_am: alt.neu_am },
+        grund: "SEQUENCE FINALE (relecture) : aucune restauration de la photo A n est inscrite APRES les deux premiers temps : relire maintenant ne prouverait pas le retour" };
+    }
+    const auf = await zumSchirm(page, o, SCHIRM.stamm);
+    if (!auf.ok) return { statut: "BLOCKED", grund: auf.grund };
+    const rel = await warteBis(() => maZeilenLesen(page), (x) => {
+      if (!x || !x.da) return false;
+      const t = x.zeilen.filter((z) => z.name === sp.name);
+      return t.length === 1 && !!(t[0].konto && t[0].konto.da);
+    }, { sekunden: 240, pas: 1500 });
+    const tab = rel.letzte || { zeilen: [], anzahl: 0 };
+    const t = (tab.zeilen || []).filter((z) => z.name === sp.name);
+    const sig = t.length === 1 ? await zeileSignatur(page, sp.name) : { start_sig: null };
+    const lu = { spieler: sp.kurz, fiche: sp.name, retirer: alt.loeschen, ajouter: alt.neu,
+      restauriert_am: wann, anzahl: { vor_der_sequenz: alt.anzahl_vorher, jetzt: tab.anzahl }, zeilen: t.length,
+      konto: t[0] ? t[0].konto : null, mail_leer: t[0] ? !t[0].mail : null, mail_vorher_leer: !!alt.mail_vorher_leer,
+      start_sig_gleich: !!(sig.start_sig && sig.start_sig === alt.start_sig) };
+    if (!rel.ok) return { statut: "FAIL", lu, grund: `apres la restauration de A, la table ne porte pas UNE fiche « ${sp.name} » reliee a son compte (${t.length} ligne(s)) : la fiche d origine n est pas revenue` };
+    if (Number(tab.anzahl) !== Number(alt.anzahl_vorher)) {
+      return { statut: "FAIL", lu, grund: `la table compte ${tab.anzahl} fiches apres la restauration, ${alt.anzahl_vorher} avant la sequence : la fiche neuve ou une autre est restee` };
+    }
+    if (!!alt.mail_vorher_leer !== !t[0].mail || !lu.start_sig_gleich) {
+      return { statut: "FAIL", lu, grund: "la fiche relue n a pas la signature de celle d avant la sequence (adresse e-mail vide ou renseignee, empreinte du Startpunkt) : c est la fiche NEUVE qui est restee, pas celle d origine" };
+    }
+    standSchreiben({ schluss_ma_fiche: { ...alt, phase: "nachgelesen", nachgelesen_am: new Date().toISOString() } });
+    standSchritt({ anker: "master-mitarbeiter-crud", schluss: "nachlesen", spieler: sp.kurz });
+    lu.hinweis = "retirer (①) et ajouter (③) ont ete poses, relus apres rechargement et traces au journal sur la fiche d un joueur de la campagne, "
+      + "pendant la fenetre de la sequence finale ; la restauration de A a rendu la fiche d origine (meme nombre de fiches, meme signature, compte relie)";
+    return { statut: "PASS", lu };
   },
 };

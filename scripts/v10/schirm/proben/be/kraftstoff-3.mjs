@@ -195,6 +195,12 @@ import {
   warten, schreibungenAbwarten, hatBetrag, zahl, baustelleName, DATENSATZ,
 } from "../_vt2609-kampagne.mjs";
 import { naviZu, evaluateGeduldig } from "../_a9-navi.mjs";
+// 24.09.2026 — la fenetre de la sequence finale : le depot du Postfach, son
+// retrait, le calcul d une semaine et le rapport s y jouent pour de vrai.
+import { writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { fensterPruefen, fensterNotizLesen, fensterNotizSchreiben } from "./_schluss-fenster.mjs";
 
 /** Le tampon de CE lancement : ce que le lot fabrique le porte, pour qu on le
  *  reconnaisse a l ecran et qu on ne le confonde jamais avec une piece de la
@@ -1612,6 +1618,245 @@ async function parameterSpielen(page, o, stand) {
 }
 
 // ============================================================
+//  24.09.2026 · LA SEQUENCE FINALE (JOSAN_V10_SCHLUSSSEQUENZ=spielen, staging,
+//  photo A relue). Quatre gestes de ce lot y jouent ce qu ils ne jouent pas
+//  hors fenetre, parce que leur retour est la RESTAURATION de la photo A :
+//   · le depot d un Tankbeleg direkt au Postfach, puis son retrait par le 🗑
+//     (state:fuelreq.belege, state:tankbelegzuordnung, file:<id> et
+//     state:fileindex — la restauration ote aussi le binaire ne apres la
+//     photo, backupWiederherstellen compare state:fileindex) ;
+//   · le calcul de la semaine du moyeu, apres avoir donne au Probekasten une
+//     adresse reelle (app:stammdaten.baustellenAdr, cle de la photo) :
+//     state:fuelwk[<semaine>] ;
+//   · le rapport WhatsApp, qui vit de cette semaine (window.open enregistre,
+//     jamais ouvert).
+//  Le dossier vise est celui du Probekasten BE-EL2, jamais un chantier de la
+//  campagne. Hors fenetre, les verdicts d aujourd hui ne changent pas.
+// ============================================================
+const PROBE_KASTEN = "BE-EL2 Probekasten";
+/** L adresse d un chantier du jeu d essai (B02), deja geocodee par la
+ *  campagne : le Probekasten n en porte aucune, et sans elle calcFuelWeek
+ *  compte « ohne Route » et ecrit 0,0 km. */
+const PROBE_ADRESSE = ((DATENSATZ.baustellen || []).find((b) => b.key === "B02") || {}).adresse || "Willy-Brandt-Platz 17, 68161 Mannheim";
+const PNG_1PX = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=", "base64");
+
+/** Remplit ce que la boite de la maison demande (motif ; mot recopie de son
+ *  placeholder), la confirme, et attend qu elle se referme. Jamais un bouton
+ *  ferme force. */
+async function frageAusfuellenUndOk(page, text, sekunden = 15) {
+  const da = await bisWahr(() => frageLesen(page), (x) => !!x, sekunden);
+  if (!da.ok) return { ok: false, grund: "aucune boite de la maison ne s est ouverte" };
+  const gefuellt = await ev(page, (t) => {
+    const box = document.querySelector(".modal.frage-box");
+    if (!box) return { ok: false };
+    const istWort = (el) => el.tagName === "INPUT" && String(el.getAttribute("autocapitalize") || "").toLowerCase() === "characters";
+    const setze = (el, v) => {
+      const proto = el.tagName === "TEXTAREA" ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
+      el.focus(); Object.getOwnPropertyDescriptor(proto, "value").set.call(el, String(v));
+      el.dispatchEvent(new Event("input", { bubbles: true })); el.dispatchEvent(new Event("change", { bubbles: true }));
+    };
+    const voll = [...box.querySelectorAll(".frage-voll")];
+    const g = voll.find((el) => !istWort(el));
+    const w = voll.find(istWort);
+    if (g) setze(g, t);
+    if (w) setze(w, w.getAttribute("placeholder") || "");
+    return { ok: true, grund: !!g, wort: !!w };
+  }, text);
+  await warten(400);
+  const nach = await frageLesen(page);
+  if (nach && !nach.okFrei) return { ok: false, boite: nach, grund: `le bouton de la boite « ${nach.titel} » reste ferme apres la saisie (« ${nach.okTitel || ""} »)` };
+  await ev(page, () => { const b = document.querySelector(".modal.frage-box .m-actions button.btn-prim"); if (b && !b.disabled) b.click(); });
+  const zu = await bisWahr(() => ev(page, () => !!document.querySelector(".modal.frage-box")), (x) => x === false, 30);
+  return zu.ok ? { ok: true, boite: da.wert, gefuellt } : { ok: false, boite: da.wert, grund: "la boite reste ouverte 30 s apres la confirmation" };
+}
+
+/** Le dossier du Probekasten au Postfach, mode « ⛽ Tankbeleg » actif. */
+async function postfachProbeKasten(page, o) {
+  const wo = await zumPostfach(page, o);
+  if (!wo.ok) return { ok: false, grund: wo.grund };
+  const gewaehlt = await baustelleWaehlen(page, PROBE_KASTEN);
+  if (!gewaehlt.ok) return { ok: false, grund: `le dossier « ${PROBE_KASTEN} » : ${gewaehlt.grund}`, lu: gewaehlt };
+  await warten(1500);
+  const panneau = await bisWahr(() => depotLesen(page), (x) => !!x && !!x.dateiEingabe, 25);
+  if (!panneau.wert) return { ok: false, grund: "le panneau « ➕ DOKUMENT HINZUFÜGEN » n est pas rendu (kannSchreiben faux)" };
+  const tank = (panneau.wert.modi || []).find((m) => m.label.startsWith("⛽"));
+  if (!tank) return { ok: false, grund: "le panneau ne propose pas le mode « ⛽ Tankbeleg »" };
+  if (!tank.aktiv) {
+    await ev(page, () => {
+      const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+      const sek = [...document.querySelectorAll("section.sec")].find((x) => n((x.querySelector(".sec-n") || {}).innerText) === "➕");
+      const b = sek ? [...sek.querySelectorAll(".seg button")].find((x) => n(x.innerText).startsWith("⛽")) : null;
+      if (b) b.click();
+    });
+    await warten(800);
+  }
+  const p = await depotLesen(page);
+  return { ok: true, dossier: gewaehlt.gewaehlt, panneau: p };
+}
+
+/** « 📎 Tankbeleg hochladen », dans la fenetre : un PNG d un pixel, un
+ *  montant et une note qui porte la marque de CETTE fenetre. */
+async function postfachHochladenImFenster(page, o, fenster) {
+  const lu = { fenster: { photo_sha: String(fenster.sha).slice(0, 16), alter_h: fenster.alter_h } };
+  const alt = fensterNotizLesen(fenster.sha, "ks3_postfach");
+  const marke = (alt && alt.marke) || `${MARKE} SCHLUSS`;
+  const pb = await postfachProbeKasten(page, o);
+  if (!pb.ok) return { statut: "BLOCKED", lu: { ...lu, ...(pb.lu || {}) }, grund: pb.grund };
+  lu.dossier = pb.dossier; lu.panneau = pb.panneau;
+  const zielText = pb.panneau && pb.panneau.ziel ? pb.panneau.ziel.text : "";
+  if (!/(\d+)/.test(zielText) || Number((/(\d+)/.exec(zielText) || [])[1]) < 1) {
+    return { statut: "BLOCKED", lu, grund: `la pastille « 🎯 » du panneau annonce « ${zielText || "rien"} » : aucune Baustelle dans le Zeitraum du dossier (jour storniert ou desactive ?), le depot ne se rattacherait a rien` };
+  }
+  const vorher = await tankbelegeLesen(page);
+  if (vorher && vorher.zeilen.some((z) => z.note.includes(marke))) {
+    return { statut: "PASS", lu: { ...lu, wiedergelesen: true, zeile: vorher.zeilen.find((z) => z.note.includes(marke)) } };
+  }
+  const betrag = "12,34";
+  const felder = await ev(page, ({ b, m }) => {
+    const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+    const sek = [...document.querySelectorAll("section.sec")].find((x) => n((x.querySelector(".sec-n") || {}).innerText) === "➕");
+    if (!sek) return { ok: false, grund: "section ➕ absente" };
+    const inBetrag = sek.querySelector("input.w-betrag");
+    const inNote = sek.querySelector("input.w-text");
+    if (!inBetrag || !inNote) return { ok: false, grund: "les champs « Betrag (€) » / « Notiz » du mode Tankbeleg sont introuvables" };
+    const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set;
+    for (const [el, v] of [[inBetrag, b], [inNote, m]]) {
+      el.focus(); setter.call(el, v);
+      el.dispatchEvent(new Event("input", { bubbles: true })); el.dispatchEvent(new Event("change", { bubbles: true }));
+    }
+    return { ok: true };
+  }, { b: betrag, m: marke });
+  if (!felder.ok) return { statut: "BLOCKED", lu, grund: felder.grund };
+  await warten(500);
+  const datei = join(tmpdir(), `be-ks3-schluss-${Date.now()}.png`);
+  writeFileSync(datei, PNG_1PX);
+  let handle = null;
+  try {
+    handle = await page.evaluateHandle(() => {
+      const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+      const sek = [...document.querySelectorAll("section.sec")].find((x) => n((x.querySelector(".sec-n") || {}).innerText) === "➕");
+      return sek ? sek.querySelector('input[type="file"]') : null;
+    });
+    const el = handle && handle.asElement ? handle.asElement() : null;
+    if (!el) return { statut: "BLOCKED", lu, grund: "aucun input[type=file] dans le panneau ➕ du mode Tankbeleg" };
+    await el.uploadFile(datei);
+  } catch (e) {
+    return { statut: "FAIL", lu, grund: `le fichier temoin n a pas pu etre servi a l input : ${String((e && e.message) || e).slice(0, 160)}` };
+  } finally { try { if (handle) await handle.dispose(); } catch { /* rien */ } }
+  const relu = await bisWahr(() => tankbelegeLesen(page), (t) => !!t && t.zeilen.some((z) => z.note.includes(marke)), 240);
+  const toasts = await toastsSammeln(page, 3);
+  lu.toasts = toasts.alle ? toasts.alle.map((t) => t.text) : toasts;
+  if (!relu.ok) return { statut: "FAIL", lu, grund: `aucune ligne « ⛽ » du dossier ne porte la note « ${marke} » 240 s apres le depot` };
+  lu.schreibungen = await schreibungenAbwarten(page, 240);
+  if (!lu.schreibungen.ok) return { statut: "BLOCKED", lu, grund: "le depot se relit a l ecran, mais des ecritures restent en vol : pas de rechargement par-dessus" };
+  try { await page.reload({ waitUntil: "networkidle2" }); } catch (e) { lu.neuladen_fehler = String((e && e.message) || e).slice(0, 160); }
+  const pb2 = await postfachProbeKasten(page, o);
+  if (!pb2.ok) return { statut: "BLOCKED", lu, grund: `apres le rechargement : ${pb2.grund}` };
+  const nach = await bisWahr(() => tankbelegeLesen(page), (t) => !!t && t.zeilen.some((z) => z.note.includes(marke)), 60);
+  if (!nach.ok) return { statut: "FAIL", lu, grund: "apres le rechargement, la ligne du Tankbeleg depose ne se relit plus : le serveur ne l a pas garde" };
+  const zeile = nach.wert.zeilen.find((z) => z.note.includes(marke));
+  if (!hatBetrag(zeile.text, 12.34)) return { statut: "FAIL", lu: { ...lu, zeile }, grund: `la ligne relit « ${zeile.betrag} » et non 12,34 €` };
+  fensterNotizSchreiben(fenster.sha, "ks3_postfach", { marke, dossier: pb.dossier, betrag: 12.34, hochgeladen_am: new Date().toISOString() });
+  lu.zeile = zeile;
+  lu.restauration = "state:fuelreq.belege, state:tankbelegzuordnung, file:<id> et state:fileindex reviennent a la photo A (le binaire ne apres la photo est ote)";
+  return { statut: "PASS", lu };
+}
+
+/** « 🗑 Tankbeleg entfernen », dans la fenetre : la piece deposee par le
+ *  geste voisin, relue par sa marque, et elle seule. */
+async function postfachEntfernenImFenster(page, o, fenster) {
+  const lu = { fenster: { photo_sha: String(fenster.sha).slice(0, 16), alter_h: fenster.alter_h } };
+  const notiz = fensterNotizLesen(fenster.sha, "ks3_postfach");
+  if (!notiz || !notiz.marke) return { statut: "BLOCKED", lu, grund: "sequence finale : aucun Tankbeleg depose dans cette fenetre (carnet schluss_be.ks3_postfach) — kraftstoff-postfach-hochladen passe avant cette ancre" };
+  const pb = await postfachProbeKasten(page, o);
+  if (!pb.ok) return { statut: "BLOCKED", lu, grund: pb.grund };
+  const t0 = await bisWahr(() => tankbelegeLesen(page), (t) => !!t, 25);
+  const zeilen = (t0.wert && t0.wert.zeilen) || [];
+  const ziel = zeilen.filter((z) => z.note.includes(notiz.marke));
+  if (notiz.entfernt_am && !ziel.length) return { statut: "PASS", lu: { ...lu, wiedergelesen: true, hinweis: "le Tankbeleg de la fenetre a deja ete retire par ce geste" } };
+  if (ziel.length !== 1) return { statut: "BLOCKED", lu: { ...lu, zeilen: zeilen.map((z) => z.text).slice(0, 6) }, grund: `${ziel.length} ligne(s) du dossier portent « ${notiz.marke} » (attendu : exactement une)` };
+  if (!ziel[0].hatPapierkorb) return { statut: "BLOCKED", lu, grund: "la ligne du Tankbeleg ne porte pas de 🗑 : canTank && kannSchreiben est faux pour ce profil" };
+  const klick = await ev(page, (m) => {
+    const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+    const sek = [...document.querySelectorAll("section.sec")].find((x) => n((x.querySelector(".sec-n") || {}).innerText) === "⛽");
+    const d = sek ? [...sek.querySelectorAll(".sec-b > .drow")].find((x) => n((x.querySelector(".grow.fns") || {}).innerText).includes(m)) : null;
+    const b = d ? [...d.querySelectorAll("button.linkbtn")].find((x) => n(x.innerText).includes("🗑")) : null;
+    if (!b || b.disabled) return false;
+    b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return true;
+  }, notiz.marke);
+  if (!klick) return { statut: "BLOCKED", lu, grund: "le 🗑 de la ligne marquee ne se clique pas" };
+  const antwort = await frageAusfuellenUndOk(page, `${notiz.marke} · retrait de la piece de la sequence finale`);
+  lu.frage = antwort.boite || null;
+  if (!antwort.ok) return { statut: "FAIL", lu, grund: `la boite « Diesen Tankbeleg wirklich entfernen? » : ${antwort.grund}` };
+  const weg = await bisWahr(() => tankbelegeLesen(page), (t) => !!t && !t.zeilen.some((z) => z.note.includes(notiz.marke)), 240);
+  if (!weg.ok) return { statut: "FAIL", lu, grund: "la ligne du Tankbeleg reste dans le dossier 240 s apres la confirmation" };
+  lu.schreibungen = await schreibungenAbwarten(page, 240);
+  if (!lu.schreibungen.ok) return { statut: "BLOCKED", lu, grund: "le retrait se relit a l ecran, mais des ecritures restent en vol : pas de rechargement par-dessus" };
+  try { await page.reload({ waitUntil: "networkidle2" }); } catch (e) { lu.neuladen_fehler = String((e && e.message) || e).slice(0, 160); }
+  const pb2 = await postfachProbeKasten(page, o);
+  if (!pb2.ok) return { statut: "BLOCKED", lu, grund: `apres le rechargement : ${pb2.grund}` };
+  const nach = await bisWahr(() => tankbelegeLesen(page), (t) => !!t, 25);
+  if (!nach.ok || nach.wert.zeilen.some((z) => z.note.includes(notiz.marke))) return { statut: "FAIL", lu, grund: "apres le rechargement, la ligne du Tankbeleg retire est revenue (ou le dossier ne se lit pas)" };
+  fensterNotizSchreiben(fenster.sha, "ks3_postfach", { entfernt_am: new Date().toISOString() });
+  lu.restauration = "le Beleg au Papierkorb (geloescht:true, state:fuelreq) et sa Zuordnung levee reviennent a la photo A — ou la piece n existait pas";
+  return { statut: "PASS", lu };
+}
+
+/** LA SEMAINE DU MOYEU, CHIFFREE : une adresse au Probekasten (📍), puis
+ *  « berechnen » (ou « ↻ neu ») sur la semaine du jour du geste, jusqu a des
+ *  kilometres NON NULS. Rend { ok, statut, grund, lu, zeile }. */
+async function wocheMitKmImFenster(page, o, fenster) {
+  const lu = { fenster: { photo_sha: String(fenster.sha).slice(0, 16), alter_h: fenster.alter_h } };
+  const wo = await zurAuswertung(page, o, 2, "📍");
+  if (!wo.ok) return { ok: false, statut: "BLOCKED", lu, grund: `onglet « 📍 Adressen » : ${wo.grund}` };
+  const adr = await bisWahr(() => adressenLesen(page), (x) => !!x && x.da, 25);
+  const zeileA = adr.wert ? adr.wert.zeilen.find((z) => z.baustelle.includes(PROBE_KASTEN)) : null;
+  if (!zeileA) return { ok: false, statut: "BLOCKED", lu: { ...lu, baustellen: adr.wert ? adr.wert.zeilen.map((z) => z.baustelle).slice(0, 12) : null }, grund: `le tableau des adresses ne porte pas « ${PROBE_KASTEN} » : le moyeu n a pas d Einsatz lisible` };
+  lu.adresse_vorher = zeileA.adresse;
+  if (!String(zeileA.adresse || "").trim()) {
+    const s = await adresseSchreiben(page, zeileA.i, PROBE_ADRESSE, zeileA.baustelle);
+    lu.adresse_gesetzt = s;
+    if (!s.ok) return { ok: false, statut: "BLOCKED", lu, grund: `l adresse du Probekasten ne se pose pas : ${s.grund}` };
+    await warten(1500);
+  }
+  const wo2 = await zurAuswertung(page, o, 1, "↔");
+  if (!wo2.ok) return { ok: false, statut: "BLOCKED", lu, grund: `onglet « Verlauf & Bericht » : ${wo2.grund}` };
+  const tab = await bisWahr(() => wochenLesen(page), (x) => !!x && x.da && x.anzahl > 0, 25);
+  // La semaine du moyeu : celle dont la ligne porte le lundi de la semaine
+  // du geste, en chiffres (« 05.10 »), et au moins un Einsatz « mit Auto ».
+  const d0 = new Date("2026-10-07T12:00:00Z");
+  const mo = new Date(d0.getTime() - ((d0.getUTCDay() + 6) % 7) * 86400000);
+  const montag = `${String(mo.getUTCDate()).padStart(2, "0")}.${String(mo.getUTCMonth() + 1).padStart(2, "0")}`;
+  const ziel = tab.wert ? tab.wert.zeilen.find((z) => z.woche.startsWith(montag) && Number(zahl(z.einsaetze) || 0) > 0) : null;
+  if (!ziel) return { ok: false, statut: "BLOCKED", lu: { ...lu, zeilen: tab.wert ? tab.wert.zeilen.map((z) => `${z.woche} · ${z.einsaetze}`).slice(0, 8) : null }, grund: `aucune ligne de semaine « ${montag}… » avec un Einsatz « mit Auto » (einsatzleiter-plan-material-auto le pose sur le Probekasten)` };
+  lu.vorher = { woche: ziel.woche, km: ziel.km, berechnet: ziel.berechnet };
+  const klick = await wochenKnopf(page, ziel.i, 0, ziel.woche);
+  if (!klick.ok) return { ok: false, statut: "BLOCKED", lu, grund: `le bouton de calcul de la semaine ${ziel.woche} : ${klick.grund}` };
+  //  Une semaine DEJA calculee (« ↻ neu ») porte deja des colonnes remplies :
+  //  on attend d abord que le calcul demarre (bouton ferme), sinon la
+  //  relecture ci-dessous lirait l ancien releve et non le nouveau.
+  if (ziel.berechnet) {
+    lu.laeuft = (await bisWahr(async () => {
+      const t = await wochenLesen(page);
+      const z = t && t.zeilen.find((x) => x.woche === ziel.woche);
+      return z ? !!(z.knopfRechnen && z.knopfRechnen.zu) : null;
+    }, (x) => x === true, 15, 150)).ok;
+  }
+  const nach = await bisWahr(async () => {
+    const t = await wochenLesen(page);
+    const z = t && t.zeilen.find((x) => x.woche === ziel.woche);
+    return z && !(z.knopfRechnen && z.knopfRechnen.zu) && z.berechnet ? z : null;
+  }, (z) => !!z && Number(zahl(z.km) || 0) > 0, 240);
+  const toasts = await toastsSammeln(page, 3);
+  lu.toasts = toasts.alle ? toasts.alle.map((t) => t.text) : toasts;
+  lu.schreibungen = await schreibungenAbwarten(page, 120);
+  lu.nachher = nach.wert ? { woche: nach.wert.woche, km: nach.wert.km, liter: nach.wert.liter, kosten: nach.wert.kosten } : null;
+  if (!nach.ok) return { ok: false, statut: "FAIL", lu, grund: `la semaine ${ziel.woche} ne rend pas de kilometres non nuls 240 s apres « ${klick.label} » (route « ${PROBE_ADRESSE} » non rendue ?)` };
+  lu.restauration = "state:fuelwk[<semaine>] et app:stammdaten.baustellenAdr reviennent a la photo A";
+  return { ok: true, lu, zeile: nach.wert };
+}
+
+// ============================================================
 //  LES HUIT GESTES. L ordre de la table est celui des pages du document :
 //  le calcul d une semaine precede le rapport qui en vit, le depot d un
 //  Tankbeleg precede son retrait.
@@ -1908,6 +2153,19 @@ export const GESTE = {
   //  le monde est declare dans `lu.saat_bleibt`, sur TOUS les chemins.
   // ----------------------------------------------------------
   "kraftstoff-auswertung-berechnen": async (page, o) => {
+    //  24.09.2026 · SEQUENCE FINALE : la semaine du moyeu se calcule POUR DE
+    //  VRAI (adresse posee au Probekasten, puis « berechnen » ou « ↻ neu »),
+    //  et le PASS se lit sur des kilometres non nuls relus. Le retour est la
+    //  restauration de la photo A (state:fuelwk, app:stammdaten). Hors
+    //  fenetre, rien ne change ci-dessous.
+    const fensterB = fensterPruefen(page);
+    if (fensterB.armiert) {
+      if (!fensterB.ok) return { statut: "BLOCKED", lu: { fenster: fensterB }, grund: `sequence finale : ${fensterB.grund}` };
+      const w = await wocheMitKmImFenster(page, o, fensterB);
+      if (!w.ok) return { statut: w.statut, lu: w.lu, grund: w.grund };
+      fensterNotizSchreiben(fensterB.sha, "ks3_woche", { woche: w.zeile.woche, km: w.zeile.km, berechnet_am: new Date().toISOString() });
+      return { statut: "PASS", lu: w.lu };
+    }
     const wo = await zurAuswertung(page, o, 1, "↔");
     if (!wo.ok) return { statut: "BLOCKED", lu: wo.lu || wo.nav || null, grund: wo.grund };
 
@@ -2170,6 +2428,25 @@ export const GESTE = {
      *  rapport de semaine qui passe tous les motifs sans rien mesurer, et elle
      *  ne compte dans aucun mois — voir `offeneMitAutos`. */
     const mitZahlen = (x) => mitKilometern(x.zeilen);
+
+    //  24.09.2026 · SEQUENCE FINALE : dans la fenetre, la semaine chiffree
+    //  qui manque se pose sur le moyeu (le meme geste que
+    //  kraftstoff-auswertung-berechnen armee, restaure avec la photo A), puis
+    //  le rapport se joue sur elle comme au dehors. Hors fenetre, la regle du
+    //  23.09 ci-dessous reste entiere.
+    const fensterW = fensterPruefen(page);
+    if (fensterW.armiert && !mitZahlen(tab).length) {
+      if (!fensterW.ok) return { statut: "BLOCKED", lu: mitSpur({ fenster: fensterW }), grund: `sequence finale : ${fensterW.grund}` };
+      const w = await wocheMitKmImFenster(page, o, fensterW);
+      if (!w.ok) return { statut: w.statut, lu: mitSpur(w.lu), grund: `semaine chiffree de la fenetre : ${w.grund}` };
+      spur.geschrieben = true;
+      spur.semence = { woche: w.zeile.woche, km: w.zeile.km, fenster: true, retour: "restauration de la photo A (state:fuelwk, app:stammdaten)" };
+      const wo2 = await zurAuswertung(page, o, 1, "↔");
+      if (!wo2.ok) return { statut: "BLOCKED", lu: mitSpur(wo2.lu || null), grund: wo2.grund };
+      tab = await tabelleLesen();
+      if (!tab) return { statut: "BLOCKED", lu: mitSpur(null), grund: "apres le calcul de la fenetre, le tableau des semaines ne se relit plus" };
+      spurAuffrischen();
+    }
 
     //  CE GESTE NE SEME PLUS RIEN, ET C EST LE CHANGEMENT DU 23.09.
     //
@@ -2592,6 +2869,17 @@ export const GESTE = {
   //  utile qu un vert paye par de l argent laisse sur un chantier reel.
   // ----------------------------------------------------------
   "kraftstoff-postfach-hochladen": async (page, o) => {
+    //  24.09.2026 · SEQUENCE FINALE : le depot se joue POUR DE VRAI sur le
+    //  dossier du Probekasten BE-EL2 (fichier temoin fabrique ici, dans le
+    //  dossier temporaire du systeme), et le point 7 de l en-tete tombe
+    //  dans la fenetre seulement : la photo A rend state:fuelreq,
+    //  state:tankbelegzuordnung et state:fileindex, et le binaire ne apres
+    //  elle est ote par la restauration.
+    const fensterP = fensterPruefen(page);
+    if (fensterP.armiert) {
+      if (!fensterP.ok) return { statut: "BLOCKED", lu: { fenster: fensterP }, grund: `sequence finale : ${fensterP.grund}` };
+      return postfachHochladenImFenster(page, o, fensterP);
+    }
     const lage = await postfachLage(page, o);
     if (lage.hindernis) return { statut: "BLOCKED", lu: lage.lu, grund: lage.hindernis };
     return { statut: "BLOCKED", lu: lage.lu,
@@ -2629,6 +2917,14 @@ export const GESTE = {
   //  piece a soi sur laquelle jouer, et la mesure de cette porte a l ecran.
   // ----------------------------------------------------------
   "kraftstoff-postfach-entfernen": async (page, o) => {
+    //  24.09.2026 · SEQUENCE FINALE : le 🗑 se joue sur la piece deposee par
+    //  kraftstoff-postfach-hochladen dans CETTE fenetre (carnet
+    //  schluss_be.ks3_postfach), et sur elle seule.
+    const fensterE = fensterPruefen(page);
+    if (fensterE.armiert) {
+      if (!fensterE.ok) return { statut: "BLOCKED", lu: { fenster: fensterE }, grund: `sequence finale : ${fensterE.grund}` };
+      return postfachEntfernenImFenster(page, o, fensterE);
+    }
     const lage = await postfachLage(page, o);
     if (lage.hindernis) return { statut: "BLOCKED", lu: lage.lu, grund: lage.hindernis };
     const lu = {

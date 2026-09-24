@@ -114,6 +114,13 @@ import {
   feldSetzen, feldVerlassen, klickSelektor, toastsHorchen, toastsHolen,
 } from "../_rz-el-gemeinsam.mjs";
 import { naviZu } from "../_a9-navi.mjs";
+// 24.09.2026 — la fenetre de la sequence finale : le moyeu BE-EL2 (lot 2) et
+// le carnet de la fenetre (chaine S, ligne Ist semee).
+import { fensterPruefen, fensterNotizLesen, ketteSLesen, ketteSSchreiben } from "./_schluss-fenster.mjs";
+import {
+  BE_HUB, arbeitsWoche as hubWoche, eigeneKarten as hubKarten, kastenOeffnen as hubKastenOeffnen,
+  teamZeilen as hubTeamZeilen,
+} from "./einsatzleiter-2.mjs";
 
 // ------------------------------------------------------------
 //  LES CONSTANTES DU LOT. Le nom du chantier porte le jour du lauf : deux
@@ -918,6 +925,110 @@ const istKnopfKlicken = (page, { i, gefahr, erwartet, marke }) => page.evaluate(
 }, { i, gefahr, erwartet: erwartet || null, marke: marke ? { source: marke.source, flags: marke.flags } : null });
 
 // ============================================================
+//  24.09.2026 · LA CHAINE S : « désactiver un jour » SUR LE VENDREDI DU MOYEU,
+//  DANS LA FENETRE SEULEMENT.
+//
+//  La semence « BE-KS1-S » (mitarbeiter-kraftstoff-anfrage armee) est une
+//  Kraftstoff-Anfrage de m01 sur le vendredi du Probekasten BE-EL2, liberee a
+//  un montant NON NUL (kraftstoff-annehmen arme). Desactiver ce jour, c est
+//  la clause centrale de la fiche (« une boite NOMME qui sera retire ») jouee
+//  sur un homme reel du moyeu : `toggleDay` vide le jour, m01 recoit « Aus
+//  Schicht entfernt », et `rueckzahlungsFaelle` (kraftstoff/logic.js) lit la
+//  Schicht de l Anfrage S sans homme (`nameJetzt` vide) : le cas « 🔎 GELD
+//  MUSS ZURÜCK — nicht zum Schicht erschienen / aus dem Plan entfernt » nait
+//  au Leitstand. Le conducteur be-schluss ne joue que des ancres du plan :
+//  c est pour cela que le declencheur de la creance vit ICI, sur une ancre
+//  dont c est la fonction, et non dans un semoir (einsatzleiter-2 garde un
+//  semoir « kette-s-storno », le Storno par le selecteur de statut, pour un
+//  `be-lauf --saat` joue a la main).
+//
+//  CE QUI S ECRIT, ET QUI LE REND : plan:week:<KW> (le jour vide), la cloche
+//  a m01 (state:notifv2) et la ligne tag_deaktiviert (state:eventlog) — tout
+//  est dans la photo A, et c est la RESTAURATION qui rend le vendredi.
+//  PRECONDITIONS relues avant tout clic : la Freigabe S liberee (carnet
+//  `kette_s.betrag`) ; le vendredi allume sur le Probekasten, m01 dessus, et
+//  un autre jour allume (sinon desactiver le dernier jour emporterait la
+//  Baustelle entiere). PASS : apres UN rechargement, plus aucune carte du
+//  Probekasten le vendredi, et la carte du jeudi toujours la.
+// ============================================================
+async function jourAusKetteS(page, o, g, fenster) {
+  const kette = ketteSLesen(fenster.sha);
+  if (!kette || !(kette.betrag > 0)) {
+    return { statut: "BLOCKED", lu: { kette: "S", carnet: kette },
+      grund: "la Freigabe de la chaine S n est pas liberee dans cette fenetre (carnet schluss_be.kette_s sans montant) : retirer m01 du vendredi ne ferait naitre aucun cas au Leitstand, et sa Schicht quitterait le stepper Kraftstoff avant la semence. A jouer d abord : mitarbeiter-kraftstoff-anfrage puis kraftstoff-annehmen, armes" };
+  }
+  const titel = BE_HUB.titel(g);
+  const d2 = BE_HUB.zweiteSpalte(g);
+  const d1 = BE_HUB.spalte(g);
+  const w = await hubWoche(page, o, g);
+  if (!w.ok) return { statut: "BLOCKED", lu: { kette: "S" }, grund: `Wochenplan : ${w.grund}` };
+  const karten = await hubKarten(page, titel);
+  const freitag = karten.find((k) => k.d === d2) || null;
+  if (!freitag) {
+    if (kette.tag_aus_am && karten.some((k) => k.d === d1)) {
+      return { statut: "PASS", lu: { kette: "S", wiedergelesen: true, titel, karten: karten.map((k) => k.d),
+        hinweis: "le vendredi du Probekasten a deja ete desactive par ce geste dans CETTE fenetre (carnet) : relu, pas rejoue" } };
+    }
+    return { statut: "BLOCKED", lu: { kette: "S", titel, karten: karten.map((k) => ({ d: k.d, namen: k.namen })) },
+      grund: `aucune carte « ${titel} » sur le vendredi (colonne n° ${d2}) : le second jour du moyeu n existe pas (SAAT « be-hub » d einsatzleiter-2 a reposer)` };
+  }
+  if (!(freitag.namen || []).some((nm) => norm(nm) === norm(BE_HUB.m01))) {
+    return { statut: "BLOCKED", lu: { kette: "S", freitag },
+      grund: `${BE_HUB.m01} n est pas sur le vendredi du Probekasten : ce n est plus la Schicht de la chaine S` };
+  }
+  const auf = await hubKastenOeffnen(page, o, freitag);
+  if (!auf.ok) return { statut: "BLOCKED", lu: { kette: "S" }, grund: `le vendredi du Probekasten ne s ouvre pas : ${auf.grund}` };
+  const vorTage = await tageLesen(page);
+  if (!vorTage.ok || !vorTage.an.includes(d2)) return { statut: "BLOCKED", lu: { kette: "S", vorTage }, grund: "la puce du vendredi n est pas allumee dans le Kasten ouvert" };
+  if (vorTage.an.length < 2) {
+    return { statut: "BLOCKED", lu: { kette: "S", vorTage },
+      grund: "le vendredi est le SEUL jour allume du Probekasten : le desactiver emporterait la Baustelle entiere (cascade), ce n est plus la fiche" };
+  }
+  const team = (await hubTeamZeilen(page, auf.abschnitt)) || [];
+  await toastsHolen(page);
+  const klick = await tagChipKlicken(page, d2);
+  if (!klick.ok) return { statut: "BLOCKED", lu: { kette: "S" }, grund: klick.grund };
+  const m = await modalAbwarten(page, 10);
+  if (!m) {
+    return { statut: "FAIL", lu: { kette: "S", team: team.map((z) => z.gemeldet) },
+      grund: `« ${BE_HUB.m01} » est pose sur le vendredi et la desactivation n a ouvert AUCUNE boite : le garde-fou de \`toggleDay\` ne nomme plus ce qui part` };
+  }
+  const nenntM01 = `${m.text} ${m.details}`.includes(BE_HUB.m01);
+  const motif = `VT2609 BE-EL1 · einsatzleiter-plan-jour-desactiver · ${tagVon(g)} · chaine S (sequence finale)`;
+  const antwort = await modalBestaetigen(page, { freitext: motif, sekunden: 10 });
+  if (!antwort.ok) return { statut: "FAIL", lu: { kette: "S", frage: m }, grund: `la boite de la desactivation : ${antwort.grund}` };
+  let nachTage = null;
+  for (let i = 0; i < 40; i++) {
+    nachTage = await tageLesen(page);
+    if (nachTage.ok && !nachTage.an.includes(d2)) break;
+    await warten(500);
+  }
+  if (!nachTage || !nachTage.ok || nachTage.an.includes(d2)) {
+    return { statut: "FAIL", lu: { kette: "S", frage: antwort.gelesen, nachTage }, grund: "le vendredi reste allume apres la confirmation" };
+  }
+  await klickSelektor(page, "#k2-detail button.k2-close").catch(() => null);
+  const neu = await neuLaden(page, o, g);
+  if (!neu.ok) return { statut: "FAIL", lu: { kette: "S", frage: antwort.gelesen }, grund: `rechargement impossible : ${neu.grund}` };
+  const w2 = await hubWoche(page, o, g);
+  if (!w2.ok) return { statut: "BLOCKED", lu: { kette: "S" }, grund: `apres le rechargement, Wochenplan : ${w2.grund}` };
+  const nach = await hubKarten(page, titel);
+  if (nach.some((k) => k.d === d2)) {
+    return { statut: "FAIL", lu: { kette: "S", nach: nach.map((k) => k.d) }, grund: `apres le rechargement, le Probekasten porte encore une carte le vendredi (colonne n° ${d2})` };
+  }
+  if (!nach.some((k) => k.d === d1)) {
+    return { statut: "FAIL", lu: { kette: "S", nach: nach.map((k) => k.d) }, grund: "la desactivation du vendredi a emporte aussi le jeudi : la fiche promet que la Baustelle reste" };
+  }
+  ketteSSchreiben(fenster.sha, { tag_aus_am: new Date().toISOString(), tag_aus_motif: motif });
+  return { statut: "PASS", lu: {
+    kette: "S", titel, jourDesactive: d2, jourIntact: d1, team_vorher: team.map((z) => z.gemeldet),
+    frage: antwort.gelesen, frage_nennt_m01: nenntM01, klausel_gespielt: true,
+    tageVorher: vorTage.an, tageNachher: nachTage.an, kartenNachher: nach.map((k) => k.d),
+    folge: "la Schicht de l Anfrage S n a plus d homme : le cas « 🔎 » (nicht_erschienen) nait au Leitstand du Kraftstoff (kraftstoff-rueckzahlung-anfordern, etape suivante de la fenetre)",
+    restauration: "plan:week (le vendredi), state:notifv2 (« Aus Schicht entfernt » a m01) et state:eventlog (tag_deaktiviert) reviennent a la photo A",
+  } };
+}
+
+// ============================================================
 //  LA TABLE DES GESTES. L ordre est celui des pages du document, et c est
 //  aussi l ordre dans lequel be-lauf les joue (tri par `pdf`).
 // ============================================================
@@ -1306,7 +1417,33 @@ export const GESTE = {
     //  campagne VT2609 (consigne du 13.09), ni une ligne semee par un lot
     //  voisin (« BE-EL2 … » et les autres), que la regle F ne couvre pas.
     // ========================================================
-    const meine = bloc.zeilen.filter((z) => BE_MARKE.test(z.ort || "") || BE_MARKE.test(z.text || ""));
+    // ========================================================
+    //  24.09.2026 — SEQUENCE FINALE (JOSAN_V10_SCHLUSSSEQUENZ=spielen,
+    //  staging, photo A relue). La porte de retour qui manque a ce profil
+    //  (Mitarbeiter-Ansicht, istAdmin) n est plus exigee : dans la fenetre, le
+    //  retour EST la restauration de la photo A (`state:ist` est dans
+    //  BACKUP_KEYS). La ligne confirmee n est pas « la premiere venue » : c est
+    //  CELLE que mitarbeiter-ist-zeit (arme, sous m01) vient de semer dans la
+    //  meme fenetre, relue au carnet (nom et heures declarees). Hors fenetre,
+    //  rien ne change.
+    // ========================================================
+    const fensterIst = fensterPruefen(page);
+    if (fensterIst.armiert && !fensterIst.ok) {
+      return { statut: "BLOCKED", lu: { zeilen: bloc.zeilen.length }, grund: `einsatzleiter-cockpit-ist-zeiten (sequence finale) : ${fensterIst.grund}` };
+    }
+    const imFenster = fensterIst.ok;
+    const istNotiz = imFenster ? fensterNotizLesen(fensterIst.sha, "ist_offen") : null;
+    if (imFenster && !(istNotiz && istNotiz.name && istNotiz.von && istNotiz.bis)) {
+      return { statut: "BLOCKED", lu: { zeilen: bloc.zeilen.map((z) => ({ name: z.name, ort: z.ort, plan: z.plan })), carnet: istNotiz },
+        grund: "sequence finale : le carnet de la fenetre ne nomme aucune ligne Ist semee (cle schluss_be.ist_offen) — a jouer avant, sous m01 : mitarbeiter-ist-zeit arme (heures declarees a plus de 15 min du plan, donc « offen »). Ce lot ne confirme pas une autre ligne du bloc" };
+    }
+    const meine = imFenster
+      ? bloc.zeilen.filter((z) => z.name === istNotiz.name && String(z.plan || "").includes(istNotiz.von) && String(z.plan || "").includes(istNotiz.bis))
+      : bloc.zeilen.filter((z) => BE_MARKE.test(z.ort || "") || BE_MARKE.test(z.text || ""));
+    if (imFenster && meine.length !== 1) {
+      return { statut: "BLOCKED", lu: { zeilen: bloc.zeilen.map((z) => ({ name: z.name, ort: z.ort, plan: z.plan })), carnet: istNotiz },
+        grund: `sequence finale : ${meine.length} ligne(s) du bloc portent l homme « ${istNotiz.name} » et les heures ${istNotiz.von}–${istNotiz.bis} semees dans la fenetre (attendu : exactement une)` };
+    }
     if (!meine.length) {
       return { statut: "BLOCKED",
         lu: { zeilen: bloc.zeilen.map((z) => ({ name: z.name, ort: z.ort, plan: z.plan })),
@@ -1355,7 +1492,7 @@ export const GESTE = {
     //  sans qu une ligne de plus soit ecrite ici.
     // ========================================================
     const rueckweg = await rueckwegIstZeiten(page);
-    if (!rueckweg.maAnsicht) {
+    if (!imFenster && !rueckweg.maAnsicht) {
       return { statut: "BLOCKED",
         lu: { rueckweg,
           meineZeilen: meine.map((z) => ({ name: z.name, ort: z.ort, plan: z.plan })),
@@ -1391,7 +1528,9 @@ export const GESTE = {
     // Le rang seul ne suffit pas : la ligne est RE-IDENTIFIEE et sa marque
     // RELUE dans le meme `evaluate` que le clic (voir `istKnopfKlicken`).
     const geklickt = await istKnopfKlicken(page, {
-      i: zeile.i, gefahr: false, marke: BE_MARKE,
+      // Dans la fenetre, la ligne est re-identifiee par son homme, son chantier
+      // et ses heures (`erwartet`) ; la marque BE-EL1 n a pas d objet.
+      i: zeile.i, gefahr: false, marke: imFenster ? null : BE_MARKE,
       erwartet: { name: zeile.name, ort: zeile.ort, plan: zeile.plan },
     });
     if (!geklickt.ok) {
@@ -1527,8 +1666,10 @@ export const GESTE = {
         // La porte de retour a ete CONSTATEE a l ecran avant le clic (regle 2) :
         // c est ce qui a permis de jouer ce geste, et le rapport doit le dire
         // autant que le verdict.
-        rueckweg_vor_dem_geste: "le groupe `.side-grp.mvs-grp` (Mitarbeiter-Ansicht) etait rendu dans la barre "
-          + "laterale avant le clic : un porteur de `MaPlan#saveIst` peut reposer « offen » sur cette ligne",
+        rueckweg_vor_dem_geste: imFenster
+          ? `sequence finale (photo A ${String(fensterIst.sha).slice(0, 16)}…, ${fensterIst.alter_h} h) : le retour est la restauration de la photo A, qui rend state:ist ; la ligne confirmee est celle que mitarbeiter-ist-zeit a semee dans la fenetre (carnet schluss_be.ist_offen)`
+          : "le groupe `.side-grp.mvs-grp` (Mitarbeiter-Ansicht) etait rendu dans la barre "
+            + "laterale avant le clic : un porteur de `MaPlan#saveIst` peut reposer « offen » sur cette ligne",
         vorher, nachher: nachher.da ? nachher.zeilen.length : 0,
         nach_dem_laden: nachLaden.da ? nachLaden.zeilen.length : 0, schreibungen,
         zeuge_nach_dem_laden: habeZeugen
@@ -1845,6 +1986,14 @@ export const GESTE = {
   //  homme, puis on eteint ce jour la. Le jour du geste reste intact.
   // ----------------------------------------------------------
   "einsatzleiter-plan-jour-desactiver": async (page, o, g) => {
+    // 24.09.2026 — SEQUENCE FINALE : le jour desactive est le VENDREDI du
+    // Probekasten du moyeu, celui de la chaine S (voir `jourAusKetteS`). Sans
+    // la variable, le chemin d aujourd hui (Kasten BE-EL1) est intact.
+    const fensterJ = fensterPruefen(page);
+    if (fensterJ.armiert) {
+      if (!fensterJ.ok) return { statut: "BLOCKED", lu: { kette: "S" }, grund: `einsatzleiter-plan-jour-desactiver (sequence finale) : ${fensterJ.grund}` };
+      return jourAusKetteS(page, o, g, fensterJ);
+    }
     const sicher = await kastenSichern(page, o, g);
     if (!sicher.ok) return { statut: "BLOCKED", grund: sicher.grund };
     const { titel, d } = sicher;
