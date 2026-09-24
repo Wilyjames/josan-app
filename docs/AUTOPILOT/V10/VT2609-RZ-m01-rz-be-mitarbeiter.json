@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-24T01:31:48.896Z",
+  "joue_le": "2026-09-24T03:55:49.621Z",
   "rapport": "VT2609-RZ-m01-rz-be-mitarbeiter.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m01 --filtre rz-be-mitarbeiter",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -24,20 +24,8 @@
           "phrase": "BE|mitarbeiter|mitarbeiter-sakra-team · Plan › Team melden (Sakra) : FAIL — apres le rechargement, la ligne de « M02 Emre Kaya » sur « BE-EL2 Probekasten 2026-10-07 » ne relit pas « 🟢 anwesend » (lu : {\"wer\":\"M02 Emre Kaya\",\"knoepfe\":[{\"text\":\"🟢 anwesend\",\"on\":false,\"aus\":false},{\"text\":\"🔴 abwesend\",\"on\":true,\"aus\":false}]}) : la Meldung du Sakra n a pas tenu"
         },
         {
-          "ok": true,
-          "phrase": "BE|mitarbeiter|mitarbeiter-chat-schicht · Chat › Team-Chat par Schicht (groupe et privé) : PASS"
-        },
-        {
           "ok": false,
-          "phrase": "BE|mitarbeiter|mitarbeiter-kraftstoff-beleg · Anträge › ⛽ Kraftstoff — Tankbeleg einreichen / nachreichen : BLOCKED — aucune carte « BE2609 mitarbeiter-kraftstoff-anfrage · BE-KS1-A » dans « Meine Anfragen » : la semence de la chaine A n est pas deposee (semoir SAAT[\"kraftstoff-saat\"] de ce fichier, joue par le conducteur). Aucune carte de la campagne n est prise a sa place"
-        },
-        {
-          "ok": false,
-          "phrase": "BE|mitarbeiter|mitarbeiter-tausch-antwort · Anträge › Répondre à une demande de Tausch d'un collègue : BLOCKED — aucune demande de Tausch du lot (motif « BE-TAUSCH-… », demandeur « M01 Jonas Weber ») adressee a l homme qui joue (section « 🙋 TAUSCH-ANFRAGEN AN MICH » non rendue : `anMich` vide). Ce geste se joue sous M02 (UMSPIELER de be-treiben) ; son semoir est l ancre mitarbeiter-tausch sous M01, qui nomme M02"
-        },
-        {
-          "ok": true,
-          "phrase": "BE|mitarbeiter|mitarbeiter-material-uebergabe · Material › Übergabe am Einsatzort bestätigen (annehmen / teilweise / a : PASS"
+          "phrase": "BE|mitarbeiter|mitarbeiter-kraftstoff-beleg · Anträge › ⛽ Kraftstoff — Tankbeleg einreichen / nachreichen : BLOCKED — la carte « BE2609 mitarbeiter-kraftstoff-anfrage · BE-KS1-A » est la, mais elle ne porte ni « 🧾 Tankbeleg fehlt » ni « ➕ Beleg nachreichen » : elle n est pas encore liberee par le Leitstand (kraftstoff-annehmen, chaine A), ou son Beleg est deja CONTROLE (le nachreichen se ferme a la Prüfung ; kraftstoff-pruefung-wieder-oeffnen le rouvre). Aucune carte de la campagne n est prise a sa place"
         },
         {
           "ok": false,
@@ -79,7 +67,7 @@
         "profil_einzig": "mitarbeiter",
         "bloc-be": {
           "profil": "mitarbeiter",
-          "gefragt": 11,
+          "gefragt": 8,
           "bekannt": 45
         },
         "geste:BE|mitarbeiter|mitarbeiter-sakra-team": {
@@ -177,16 +165,16 @@
               "heute_vorher": "07",
               "uhr_vorher": {
                 "da": true,
-                "offset": 1146484198,
+                "offset": 1137843415,
                 "ziel": null,
-                "jetzt": "2026-10-07T08:00:08.393Z"
+                "jetzt": "2026-10-07T08:00:06.192Z"
               },
               "schreibungen_vor_dem_sprung": {
                 "ok": true,
                 "sekunden": 0,
                 "inFlight": 0
               },
-              "uhr_gesetzt": "2026-10-08T08:00:00.001Z",
+              "uhr_gesetzt": "2026-10-08T08:00:00.000Z",
               "heute_am_kasten": "08",
               "zeile_vorher": {
                 "wer": "M02 Emre Kaya",
@@ -198,7 +186,7 @@
                   },
                   {
                     "text": "🔴 abwesend",
-                    "on": false,
+                    "on": true,
                     "aus": false
                   }
                 ]
@@ -212,7 +200,7 @@
                 },
                 "zurueck": {
                   "ok": true,
-                  "jetzt": "2026-10-07T08:00:19.060Z",
+                  "jetzt": "2026-10-07T08:00:15.623Z",
                   "ziel": null
                 },
                 "heute": "07",
@@ -226,121 +214,24 @@
             "mitarbeiter-sakra-team"
           ]
         },
-        "geste:BE|mitarbeiter|mitarbeiter-chat-schicht": {
-          "statut": "PASS",
-          "lu": {
-            "mitarbeiter": "M01 Jonas Weber",
-            "fils": [
-              "VT2609-B05 Darmstadt (aktiv, 0 Kolleg:innen)",
-              "BE-EL2 Probekasten 2026-10-07 (aktiv, 1 Kolleg:innen)",
-              "VT2609-B01 Frankfurt (aktiv, 0 Kolleg:innen)",
-              "VT2609-B05 Darmstadt (aktiv, 0 Kolleg:innen)",
-              "VT2609-B01 Frankfurt (aktiv, 0 Kolleg:innen)",
-              "VT2609-B05 Darmstadt (aktiv, 0 Kolleg:innen)",
-              "VT2609-B01 Frankfurt (archiviert, 0 Kolleg:innen)",
-              "VT2609-B05 Darmstadt (archiviert, 1 Kolleg:innen)",
-              "VT2609-B05 Darmstadt (archiviert, 1 Kolleg:innen)",
-              "VT2609-B05 Darmstadt (archiviert, 1 Kolleg:innen)",
-              "VT2609-B05 Darmstadt (archiviert, 0 Kolleg:innen)",
-              "VT2609-B01 Frankfurt (archiviert, 2 Kolleg:innen)",
-              "VT2609-B01 Frankfurt (archiviert, 2 Kolleg:innen)",
-              "VT2609-B05 Darmstadt (archiviert, 0 Kolleg:innen)",
-              "VT2609-B01 Frankfurt (archiviert, 0 Kolleg:innen)",
-              "VT2609-B05 Darmstadt (archiviert, 1 Kolleg:innen)"
-            ],
-            "fil_gewaehlt": {
-              "baustelle": "BE-EL2 Probekasten 2026-10-07",
-              "titel": "BE-EL2 Probekasten 2026-10-07",
-              "unter": "08.10. · 08:00-16:00"
-            },
-            "gruppe": {
-              "gesendet": "BE2609 mitarbeiter-chat-schicht 1790213540752 · Gruppe",
-              "bulles_mit_marke": 1,
-              "attente_s": 8
-            },
-            "privat": {
-              "partner": "M02 Emre Kaya",
-              "unter": "Privatnachricht · BE-EL2 Probekasten 2026-10-07",
-              "bulle": "BE2609 mitarbeiter-chat-schicht 1790213540752 · Privat",
-              "bulles_mit_marke": 1,
-              "attente_s": 4
-            },
-            "anker": "mitarbeiter-chat-schicht",
-            "schreibungen": {
-              "ok": true,
-              "sekunden": 21.6,
-              "inFlight": 0
-            },
-            "nach_neuladen": {
-              "ok": true,
-              "titel": "BE-EL2 Probekasten 2026-10-07",
-              "anzahl": 1
-            }
-          },
-          "grund": "",
-          "be": [
-            "mitarbeiter-chat-schicht"
-          ]
-        },
         "geste:BE|mitarbeiter|mitarbeiter-kraftstoff-beleg": {
           "statut": "BLOCKED",
           "lu": {
             "marque": "BE2609 mitarbeiter-kraftstoff-anfrage · BE-KS1-A",
-            "carte_a": [],
-            "anzahl": 6
+            "carte_a": [
+              {
+                "eingereicht": true,
+                "belegFehlt": false,
+                "belegOk": false,
+                "nachreichen": false,
+                "texte": "⭐ Besonderheit EINGEREICHT 10:00 „Material abholen · BE2609 mitarbeiter-kraftstoff-anfrage · BE-KS1-A“ ● Rheinstr. 5, 64293 Darmstadt ○ Rheinstr. 5, 64293 Darmstadt — BE2609 mitarbeiter-kraftstoff-anf"
+              }
+            ],
+            "anzahl": 11
           },
-          "grund": "aucune carte « BE2609 mitarbeiter-kraftstoff-anfrage · BE-KS1-A » dans « Meine Anfragen » : la semence de la chaine A n est pas deposee (semoir SAAT[\"kraftstoff-saat\"] de ce fichier, joue par le conducteur). Aucune carte de la campagne n est prise a sa place",
+          "grund": "la carte « BE2609 mitarbeiter-kraftstoff-anfrage · BE-KS1-A » est la, mais elle ne porte ni « 🧾 Tankbeleg fehlt » ni « ➕ Beleg nachreichen » : elle n est pas encore liberee par le Leitstand (kraftstoff-annehmen, chaine A), ou son Beleg est deja CONTROLE (le nachreichen se ferme a la Prüfung ; kraftstoff-pruefung-wieder-oeffnen le rouvre). Aucune carte de la campagne n est prise a sa place",
           "be": [
             "mitarbeiter-kraftstoff-beleg"
-          ]
-        },
-        "geste:BE|mitarbeiter|mitarbeiter-tausch-antwort": {
-          "statut": "BLOCKED",
-          "lu": {
-            "section": null,
-            "fremde": []
-          },
-          "grund": "aucune demande de Tausch du lot (motif « BE-TAUSCH-… », demandeur « M01 Jonas Weber ») adressee a l homme qui joue (section « 🙋 TAUSCH-ANFRAGEN AN MICH » non rendue : `anMich` vide). Ce geste se joue sous M02 (UMSPIELER de be-treiben) ; son semoir est l ancre mitarbeiter-tausch sous M01, qui nomme M02",
-          "be": [
-            "mitarbeiter-tausch-antwort"
-          ]
-        },
-        "geste:BE|mitarbeiter|mitarbeiter-material-uebergabe": {
-          "statut": "PASS",
-          "lu": {
-            "angenommen": "📦 VT2609 Verbrauchsmaterial BE-EL2 Probekasten 2026-10-07 2",
-            "nachricht": "Vom Lager übermitteltZustand bei Ausgabe: einsatzbereitNachricht: BE-MAT2 2026-10-07",
-            "menge": "2",
-            "vorschau": {
-              "geoeffnet": true,
-              "geschlossen": true
-            },
-            "boite": "? Material geprüft und ALLES erhalten? × Abbrechen Ja, alles erhalten",
-            "restRemises": 1,
-            "gleichVorher": 1,
-            "gleichNachher": 0,
-            "gleichNachNeuladen": 0,
-            "nochBeiMir": {
-              "kopf": "📦 VT2609 Verbrauchsmaterial Verbrauchsmaterial 6",
-              "baustelle": "BE-EL2 Probekasten 2026-10-07",
-              "texte": "📦 VT2609 Verbrauchsmaterial Verbrauchsmaterial 6 🚧 BE-EL2 Probekasten 2026-10-07 🕒 seit 07.10.2026, 10:04 📦M-BRAUCH Material-QR-Code Antippen zum Öffnen oder Zurückbringen ↩ Ins Lager zurückbringen",
-              "menge": "6",
-              "inPruefung": 0,
-              "retourOffen": true
-            },
-            "fremde_nicht_beruehrt": [
-              "📦 VT2609 Verbrauchsmaterial BE-EL2 Probekasten 2026-10-07 2 — Vom Lager übermitteltZustand bei Ausgabe: einsatzbereitNachricht: Transfer VT2609-B07 Kaiserslautern → BE-EL2 Probekaste"
-            ],
-            "schreibungen": {
-              "ok": true,
-              "sekunden": 1.6,
-              "inFlight": 0
-            },
-            "meineKarten": 4
-          },
-          "grund": "",
-          "be": [
-            "mitarbeiter-material-uebergabe"
           ]
         },
         "geste:BE|mitarbeiter|mitarbeiter-lohnabrechnung": {
@@ -489,9 +380,11 @@
                 "hochladen",
                 "digital erfasst ✓",
                 "Zeiten erfassen",
-                "entfernen"
+                "entfernen",
+                "hochladen",
+                "digital erfasst ✓"
               ],
-              "knoepfe": 41,
+              "knoepfe": 50,
               "email": "p-rolle-einsatzleiter@josan-test.invalid",
               "hint_adresse": false,
               "wortlaut_sprache": null,
@@ -534,21 +427,7 @@
         }
       },
       "console_erreurs": [],
-      "ladungen": 10,
-      "console_absorbiert": [
-        {
-          "zeile": "[realtime] anschlaege : Kanal abgewiesen (CHANNEL_ERROR) — Echtzeit tot, Daten laufen nur noch über das 15-s-Netz Unauthorized: You do not have permissions to read from this Channel topic: anschlaege @ https://josan-app-staging.josan-cockpit.workers.dev/assets/index-Bc8aVToH.js",
-          "warum": "n°342 (CLOSED) : le canal temps réel `app_state_rt` — souscrit une seule fois pour TOUTE l'app, par src/supabase.js — journalise son refus au niveau error PAR DÉCISION, pour qu'un canal mort cesse de ressembler à un canal vivant. Le filet des 15 s a été mesuré à l'écran en production (RETEST P2, 26.08) : les données passent, rien n'est perdu. La ligne n'accuse donc jamais le code de la sonde qu'elle traverse ; elle reste comptée au rapport, et un canal qui refuse sans arrêt franchit ce plafond et rougit."
-        },
-        {
-          "zeile": "[realtime] chat:b_05-10-11-10-26_b27 : Kanal abgewiesen (CHANNEL_ERROR) — Echtzeit tot, Daten laufen nur noch über das 15-s-Netz Unauthorized: You do not have permissions to read from this Channel top @ https://josan-app-staging.josan-cockpit.workers.dev/assets/index-Bc8aVToH.js",
-          "warum": "n°342 (CLOSED) : le canal temps réel `app_state_rt` — souscrit une seule fois pour TOUTE l'app, par src/supabase.js — journalise son refus au niveau error PAR DÉCISION, pour qu'un canal mort cesse de ressembler à un canal vivant. Le filet des 15 s a été mesuré à l'écran en production (RETEST P2, 26.08) : les données passent, rien n'est perdu. La ligne n'accuse donc jamais le code de la sonde qu'elle traverse ; elle reste comptée au rapport, et un canal qui refuse sans arrêt franchit ce plafond et rougit."
-        },
-        {
-          "zeile": "[realtime] chat:d_b_05-10-11-10-26_b27_m01-jonas-weber__m02-emre-kaya : Kanal abgewiesen (CHANNEL_ERROR) — Echtzeit tot, Daten laufen nur noch über das 15-s-Netz Unauthorized: You do not have permissi @ https://josan-app-staging.josan-cockpit.workers.dev/assets/index-Bc8aVToH.js",
-          "warum": "n°342 (CLOSED) : le canal temps réel `app_state_rt` — souscrit une seule fois pour TOUTE l'app, par src/supabase.js — journalise son refus au niveau error PAR DÉCISION, pour qu'un canal mort cesse de ressembler à un canal vivant. Le filet des 15 s a été mesuré à l'écran en production (RETEST P2, 26.08) : les données passent, rien n'est perdu. La ligne n'accuse donc jamais le code de la sonde qu'elle traverse ; elle reste comptée au rapport, et un canal qui refuse sans arrêt franchit ce plafond et rougit."
-        }
-      ]
+      "ladungen": 8
     }
   ],
   "verdict": "ROUGE",
@@ -560,7 +439,7 @@
     "lebt": true,
     "grund": "la coquille du Mitarbeiter est rendue (.maapp / nav.tabbar) : l'app ne se rend pas sans session",
     "zustand": "angemeldet_ma",
-    "sekunden": 2.3,
+    "sekunden": 1.7,
     "gesehen": {
       "seitenleiste": false,
       "maApp": true,
@@ -581,7 +460,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-24T02:20:01.000Z",
+    "echeance": "2026-09-24T04:06:12.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"
@@ -600,12 +479,12 @@
   },
   "takt_couloir_a_min": 180,
   "ladungen": {
-    "app": 11,
+    "app": 9,
     "garde": 1,
     "fremd": 0,
     "sondes_die_luden": 1,
-    "je_sonde": 10,
-    "hochrechnung_je_tag": 88,
+    "je_sonde": 8,
+    "hochrechnung_je_tag": 72,
     "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
     "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
   }

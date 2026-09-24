@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-24T01:57:59.767Z",
+  "joue_le": "2026-09-24T03:38:47.087Z",
   "rapport": "VT2609-RZ-unterkunft-rz-be-unterkunft.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-unterkunft --filtre rz-be-unterkunft",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -9,7 +9,7 @@
     {
       "nom": "rz-be-unterkunft",
       "origine": "VT2609 · bloc BE (BE-PLAN.json, profil unterkunft)",
-      "verdict": "ROUGE",
+      "verdict": "VERT",
       "assertions": [
         {
           "ok": true,
@@ -21,19 +21,7 @@
         },
         {
           "ok": true,
-          "phrase": "BE|unterkunft|unterkunft-einquartieren · Unterkünfte › + einquartieren (loger une équipe) : PASS"
-        },
-        {
-          "ok": true,
-          "phrase": "BE|unterkunft|unterkunft-zuordnung-beenden · Baustellen › ⏹ Zuordnung beenden : PASS"
-        },
-        {
-          "ok": true,
-          "phrase": "BE|unterkunft|unterkunft-zuordnung-wieder-oeffnen · Baustellen › ↺ Zuordnung wieder öffnen (Beendete Zuordnungen) : PASS"
-        },
-        {
-          "ok": false,
-          "phrase": "12 erreur(s) console qu'aucune declaration n'attendait — la premiere : Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen"
+          "phrase": "SAAT|unterkunft|uk-reste-abbau · Semoir uk-reste-abbau (hors des 469) : PASS"
         }
       ],
       "mesures": {
@@ -50,397 +38,45 @@
         },
         "bloc-be": {
           "profil": "unterkunft",
-          "gefragt": 3,
+          "gefragt": 1,
           "bekannt": 20
         },
-        "geste:BE|unterkunft|unterkunft-einquartieren": {
+        "navi_wahl_unterkunft_fahrten_unterkunft": {
+          "wo": "data-view",
+          "imGruppe": 2,
+          "imMenu": 14
+        },
+        "geste:SAAT|unterkunft|uk-reste-abbau": {
           "statut": "PASS",
           "lu": {
-            "haus": "BE-UK einquartieren 2026-10-07 #1",
-            "wer": "BE-UK Gast 2026-10-07",
-            "von": "2026-10-07",
-            "bis": "2026-10-31",
-            "bett_gewaehlt": {
-              "ok": true,
-              "gewaehlt": "B1",
-              "frei_gefunden": true,
-              "belegt": [],
-              "angeboten": [
-                "B1",
-                "B2"
-              ]
+            "maison": {
+              "praefix": "BE-UK belegung 2026-10-07",
+              "avant": [],
+              "geloescht": [],
+              "rien_a_faire": true
             },
-            "zeile": {
-              "id": "e50156fd-8e26-479a-9032-a121e2001420",
-              "wer": "BE-UK Gast 2026-10-07",
-              "wer_warnung": false,
-              "bett": "🛏 B1",
-              "bett_warnung": false,
-              "von": "2026-10-07",
-              "bis": "2026-10-31",
-              "felder_editierbar": true,
-              "knoepfe": [
-                {
-                  "text": "↺ Auszug zurücknehmen",
-                  "zu": false
-                }
-              ]
+            "aushang": {
+              "praefix": "BE-Probe Bettenplan",
+              "retires": []
             },
-            "toasts": [
-              {
-                "typ": "ok",
-                "text": "Unterkunft angelegt ✓"
-              }
+            "fenetre_finale": [
+              "3x BE-Probe Zuordnung sur VT2609-U01 Mannheim (refermees par altlastSchliessen a chaque rejeu, jamais supprimees : aucune porte)",
+              "contrat BE-Probe Vermieter beendet sur VT2609-U01 Mannheim (aucune porte de suppression, seul ⏹/↺ existe)"
             ],
-            "geklickt": "Einquartieren",
-            "im_bild": true,
-            "zeilen_vorher": 0,
-            "zeilen_nachher": 1,
-            "schreibungen": {
-              "ok": true,
-              "sekunden": 0.1,
-              "inFlight": 0
-            },
-            "zeile_nach_neuladen": {
-              "id": "e50156fd-8e26-479a-9032-a121e2001420",
-              "wer": "BE-UK Gast 2026-10-07",
-              "wer_warnung": false,
-              "bett": "🛏 B1",
-              "bett_warnung": false,
-              "von": "2026-10-07",
-              "bis": "2026-10-31",
-              "felder_editierbar": true,
-              "knoepfe": [
-                {
-                  "text": "↺ Auszug zurücknehmen",
-                  "zu": false
-                }
-              ]
-            },
-            "tuer": {
-              "da": true,
-              "aktiv": true,
-              "karte": "🏠 VT2609-U01 Mannheim · Pension"
-            },
-            "vorab_geloescht": [],
-            "rueckbau": {
-              "ok": true,
-              "geloescht": [
-                {
-                  "haus": "BE-UK einquartieren 2026-10-07 #1",
-                  "ok": true,
-                  "schon_weg": false,
-                  "etappe": null,
-                  "grund": null,
-                  "wort": "LÖSCHEN",
-                  "toasts": [],
-                  "schreibungen": {
-                    "ok": true,
-                    "sekunden": 0,
-                    "inFlight": 0
-                  }
-                }
-              ],
-              "nichts": false
+            "apres_neuladen": {
+              "aushaenge": null,
+              "maisons": []
             }
           },
           "grund": "",
-          "be": [
-            "unterkunft-einquartieren"
-          ]
-        },
-        "geste:BE|unterkunft|unterkunft-zuordnung-beenden": {
-          "statut": "PASS",
-          "lu": {
-            "haus": "BE-UK zuordnung-l2 2026-10-07 #1",
-            "baustelle": "BE-UK L2 Probe-Zuordnung 2026-10-07",
-            "zeile_vorher": {
-              "von": "2026-10-07",
-              "bis": "2026-10-31",
-              "geplant": "0",
-              "tatsaechlich": "0",
-              "marken": [],
-              "hatBeenden": true
-            },
-            "boite": {
-              "da": true,
-              "titel": "Zuordnung beenden?",
-              "text": "BE-UK zuordnung-l2 2026-10-07 #1 · BE-UK L2 Probe-Zuordnung 2026-10-07 · 2026-10-07 → 2026-10-31",
-              "details": "Eine beendete Zuordnung trägt keinen Anteil der Miete mehr — die Baustelle zahlt nichts mehr für dieses Haus, das Haus steht in der Statistik leer. Rückgängig: über « Beendete Zuordnungen » wieder öffnen.",
-              "label": "Grund (Pflicht)",
-              "labels": [
-                "Grund (Pflicht)"
-              ],
-              "bloecke": 1,
-              "feldDa": true,
-              "mehrzeilig": false,
-              "vorgabe": "",
-              "wortFeld": false,
-              "wort": null,
-              "wort_vorgabe": null,
-              "motiv_vor_wort": null,
-              "okLabel": "Zuordnung beenden",
-              "ok_gesperrt": true,
-              "ok_titel": "Bitte das Pflichtfeld ausfüllen",
-              "gefahr": true,
-              "nach_eingabe": {
-                "ok_gesperrt": false,
-                "ok_titel": "",
-                "wert": "BE-Probe: Einsatz beendet, das Haus traegt diesen Anteil nicht mehr [BE2609 · Bloc BE · Lot 2 · unterkunft-zuordnung-beenden · 2026-10-07]",
-                "wort_wert": null
-              },
-              "bestaetigt_mit": "Zuordnung beenden",
-              "klick": true,
-              "weiter_gefragt": false,
-              "wort_gesetzt": null,
-              "pflicht_erzwungen": true,
-              "wort_verlangt": null
-            },
-            "klick": {
-              "ok": true,
-              "label": "⏹ beenden",
-              "getroffen": true
-            },
-            "antwort_der_tuer": {
-              "typ": "ok",
-              "text": "Zuordnung beendet ✓",
-              "zeit": 1791360094335
-            },
-            "antwort_nach_s": 5,
-            "motif_obligatoire": true,
-            "beendet_zeile": {
-              "haus": "🏠 BE-UK zuordnung-l2 2026-10-07 #1",
-              "baustelle": "BE-UK L2 Probe-Zuordnung 2026-10-07",
-              "von": "2026-10-07",
-              "beendetZum": "2026-10-07",
-              "id": "b30022fa-0871-4b10-bcd9-56f81941924d",
-              "hatZurueck": true
-            },
-            "tag_der_seite": "2026-10-07",
-            "terme_vorher": "2026-10-31",
-            "nach_neuladen": true,
-            "schreibungen": {
-              "erster": {
-                "ok": true,
-                "sekunden": 0,
-                "inFlight": 0
-              },
-              "zweiter": {
-                "ok": true,
-                "sekunden": 0,
-                "inFlight": 0
-              },
-              "ok": true,
-              "inFlight": 0
-            },
-            "uhr": {
-              "tag": "2026-10-07",
-              "gesetzt": false
-            },
-            "tuer": {
-              "da": true,
-              "aktiv": true,
-              "karte": "🏠 VT2609-U01 Mannheim · Pension"
-            },
-            "altlast": {
-              "gemacht": true,
-              "vorher": {
-                "aktiv": 2,
-                "rueckwegDa": true
-              },
-              "nachher": {
-                "aktiv": 0,
-                "rueckwegDa": true
-              },
-              "schritte": [
-                {
-                  "ok": true,
-                  "antwort": {
-                    "typ": "ok",
-                    "text": "Zuordnung beendet ✓",
-                    "zeit": 1791360053014
-                  },
-                  "grund": null
-                },
-                {
-                  "ok": true,
-                  "antwort": {
-                    "typ": "ok",
-                    "text": "Zuordnung beendet ✓",
-                    "zeit": 1791360058832
-                  },
-                  "grund": null
-                }
-              ]
-            },
-            "rueckbau": {
-              "ok": true,
-              "geloescht": [
-                {
-                  "haus": "BE-UK zuordnung-l2 2026-10-07 #1",
-                  "ok": true,
-                  "schon_weg": false,
-                  "etappe": null,
-                  "grund": null,
-                  "wort": "LÖSCHEN",
-                  "toasts": [],
-                  "schreibungen": {
-                    "ok": true,
-                    "sekunden": 2,
-                    "inFlight": 0
-                  }
-                }
-              ],
-              "nichts": false,
-              "kaskade": {
-                "karteDa": false,
-                "aktiv": 0,
-                "beendet": 0
-              }
-            }
-          },
-          "grund": "",
-          "be": [
-            "unterkunft-zuordnung-beenden"
-          ]
-        },
-        "geste:BE|unterkunft|unterkunft-zuordnung-wieder-oeffnen": {
-          "statut": "PASS",
-          "lu": {
-            "haus": "BE-UK zuordnung-l2 2026-10-07 #1",
-            "baustelle": "BE-UK L2 Probe-Zuordnung 2026-10-07",
-            "id": "b0e9ba05-816c-4c78-953e-95c745baaa8e",
-            "boite": {
-              "da": true,
-              "titel": "Zuordnung wieder öffnen — warum? (Pflicht)",
-              "text": "BE-UK zuordnung-l2 2026-10-07 #1 · BE-UK L2 Probe-Zuordnung 2026-10-07 · 2026-10-07 → 2026-10-07",
-              "details": "Eine beendete Zuordnung trägt keinen Anteil der Miete mehr — die Baustelle zahlt nichts, das Haus steht in der Statistik leer. Beim Wiederöffnen gilt wieder das Ende, das vor der Beendigung eingetragen war.",
-              "label": "Grund *",
-              "labels": [
-                "Grund *"
-              ],
-              "bloecke": 1,
-              "feldDa": true,
-              "mehrzeilig": true,
-              "vorgabe": "",
-              "wortFeld": false,
-              "wort": null,
-              "wort_vorgabe": null,
-              "motiv_vor_wort": null,
-              "okLabel": "Wieder öffnen",
-              "ok_gesperrt": true,
-              "ok_titel": "Bitte das Pflichtfeld ausfüllen",
-              "gefahr": true,
-              "nach_eingabe": {
-                "ok_gesperrt": false,
-                "ok_titel": "",
-                "wert": "BE-Probe: irrtuemlich beendet, die Baustelle traegt ihren Anteil wieder [BE2609 · Bloc BE · Lot 2 · unterkunft-zuordnung-wieder-oeffnen · 2026-10-07]",
-                "wort_wert": null
-              },
-              "bestaetigt_mit": "Wieder öffnen",
-              "klick": true,
-              "weiter_gefragt": false,
-              "wort_gesetzt": null,
-              "pflicht_erzwungen": true,
-              "wort_verlangt": null
-            },
-            "antwort_der_tuer": {
-              "typ": "ok",
-              "text": "Zuordnung beendet ✓",
-              "zeit": 1791360158535
-            },
-            "antwort_nach_s": 2,
-            "vorbedingung": "fabriquee puis close",
-            "motif_obligatoire": true,
-            "mehrzeilig": true,
-            "beendet_vorher": {
-              "bis": "2026-10-07",
-              "von": "2026-10-07"
-            },
-            "aktiv_nachher": {
-              "von": "2026-10-07",
-              "bis": "2026-10-31",
-              "marken": []
-            },
-            "terme_restaure": true,
-            "nach_neuladen": true,
-            "schreibungen": {
-              "erster": {
-                "ok": true,
-                "sekunden": 1,
-                "inFlight": 0
-              },
-              "zweiter": {
-                "ok": true,
-                "sekunden": 0,
-                "inFlight": 0
-              },
-              "ok": true,
-              "inFlight": 0
-            },
-            "uhr": {
-              "tag": "2026-10-07",
-              "gesetzt": false
-            },
-            "tuer": {
-              "da": true,
-              "aktiv": true,
-              "karte": "🏠 VT2609-U01 Mannheim · Pension"
-            },
-            "rueckbau": {
-              "ok": true,
-              "geloescht": [
-                {
-                  "haus": "BE-UK zuordnung-l2 2026-10-07 #1",
-                  "ok": true,
-                  "schon_weg": false,
-                  "etappe": null,
-                  "grund": null,
-                  "wort": "LÖSCHEN",
-                  "toasts": [],
-                  "schreibungen": {
-                    "ok": true,
-                    "sekunden": 0,
-                    "inFlight": 0
-                  }
-                }
-              ],
-              "nichts": false,
-              "kaskade": {
-                "karteDa": false,
-                "aktiv": 0,
-                "beendet": 0
-              }
-            }
-          },
-          "grund": "",
-          "be": [
-            "unterkunft-zuordnung-wieder-oeffnen"
-          ]
-        },
-        "schreibungen_vor_schliessen": {
-          "sekunden": 2.1,
-          "noch_in_flug": 0
+          "be": []
         }
       },
-      "console_erreurs": [
-        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
-        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
-        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
-        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
-        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
-        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
-        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
-        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
-        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
-        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
-        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
-        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen"
-      ],
-      "ladungen": 8
+      "console_erreurs": [],
+      "ladungen": 3
     }
   ],
-  "verdict": "ROUGE",
+  "verdict": "VERT",
   "kamera": null,
   "sitzung": "VIVANTE",
   "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-unterkunft",
@@ -449,7 +85,7 @@
     "lebt": true,
     "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
     "zustand": "angemeldet",
-    "sekunden": 2.6,
+    "sekunden": 2.5,
     "gesehen": {
       "seitenleiste": true,
       "maApp": false,
@@ -470,7 +106,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-24T02:58:02.000Z",
+    "echeance": "2026-09-24T04:38:48.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"
@@ -489,12 +125,12 @@
   },
   "takt_couloir_a_min": 180,
   "ladungen": {
-    "app": 9,
+    "app": 4,
     "garde": 1,
     "fremd": 0,
     "sondes_die_luden": 1,
-    "je_sonde": 8,
-    "hochrechnung_je_tag": 72,
+    "je_sonde": 3,
+    "hochrechnung_je_tag": 32,
     "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
     "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
   }
