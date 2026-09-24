@@ -1,5 +1,19 @@
 import { clean, slug } from "./format.js";
-import { sGet, sSet } from "./storage.js";
+import { sGet, sSet, istKollision } from "./storage.js";
+
+// 24.09.2026 — L'ÉCRITURE D'UN CACHE NE LÈVE JAMAIS SUR LA PAGE. Mesuré sur
+// le staging (Diagnose › Fehler-Journal) : « Kollision: geo:04fe93c3… »,
+// unhandledrejection. Deux calculs géocodaient la même adresse ; le second
+// trouvait la version déjà posée par le premier, et l'écriture, ni attendue
+// ni interceptée, remontait en rejet orphelin : une « erreur » rouge sur le
+// tableau de santé pour un cache parfaitement rempli. Pour un cache la
+// collision est sans perte (même coordonnée, ou une valeur que le calcul
+// suivant refait) ; toute autre erreur se dit en console, jamais en rejet.
+function cacheSchreiben(key, wert) {
+  sSet(key, wert).catch((e) => {
+    if (!istKollision(e)) console.warn("[geo] cache", key, e && e.message);
+  });
+}
 
 // ---------- Geo: Distanz Startpunkt → Baustelle (OpenStreetMap) ----------
 export const GEO={};let GEO_LAST=0;
@@ -120,7 +134,7 @@ export async function geocode(q){q=clean(q);if(!q)return null;
     if(simp&&simp.toLowerCase()!==q.toLowerCase()){try{await geoPause();
       const r=await fetch("https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=de&q="+encodeURIComponent(simp));
       const j=await r.json();if(j&&j[0])p={lat:+j[0].lat,lon:+j[0].lon};}catch{}}}
-  GEO[key]=p;if(p)sSet(key,p);
+  GEO[key]=p;if(p)cacheSchreiben(key,p);
   return p;}
 export function hav(a,b){const R=6371,t=x=>x*Math.PI/180;
   const dA=t(b.lat-a.lat),dO=t(b.lon-a.lon);
@@ -138,7 +152,7 @@ export async function routeKm(a,b){
   try{const r=await fetch(`https://router.project-osrm.org/route/v1/driving/${a.lon},${a.lat};${b.lon},${b.lat}?overview=false`);
     const j=await r.json();if(j.routes&&j.routes[0])km=Math.round(j.routes[0].distance/100)/10;}catch{}
   if(km==null)km=Math.round(hav(a,b)*1.3*10)/10;
-  GEO[key]=km;sSet(key,km);
+  GEO[key]=km;cacheSchreiben(key,km);
   return km;}
 export async function distanceKm(start,ziel){
   const A=await geocode(start);if(!A)return null;
