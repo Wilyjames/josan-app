@@ -106,6 +106,63 @@ export function damierGitter(damier) {
   return gitter;
 }
 
+// ============================================================
+//  n°452 (24.09.2026) — LE TITRE ÉCRASAIT LA CASE « MONAT: ».
+//
+//  MESURE, sur le PDF que Wilfrid a sorti de l'application
+//  (`Nachweis_Baustelle_M01_Jonas_Weber_2026-10.pdf`, relu par pdfjs) :
+//    x=155,3  largeur 198,5  « Stundenzettel – Zusammenstellung · Baustelle »
+//    x=325,0               « Monat: Oktober 2026 »
+//  Le titre déborde de presque 29 points DANS la case du mois : à l'écran du
+//  lecteur, les deux textes se mélangent. Ce n'est pas un défaut de police,
+//  c'est une colonne trop courte pour ce qu'on y met.
+//
+//  POURQUOI MAINTENANT. L'en-tête pose ses quatre textes à des FRACTIONS
+//  fixes de la largeur (0 · 0,24 · 0,55 · droite). Le titre de base tient
+//  dans ses 170 points ; `nachweisPdfErzeugen` lui ajoute « · Baustelle »
+//  (ou « · Büro ») pour distinguer les deux paies, et c'est ce suffixe qui
+//  fait déborder. Les cinq langues n'ont pas la même longueur non plus.
+//
+//  CE QU'ON FAIT : le titre TIENT DANS SA COLONNE, toujours. On réduit son
+//  corps par paliers tant qu'il dépasse ; si même au plancher il ne rentre
+//  pas, on le coupe à son « · » et la marque passe sur la deuxième ligne du
+//  titre (y=44), qui est libre dans cette colonne — le gabarit garde ses deux
+//  lignes, personne ne perd d'information, et rien n'est tronqué.
+//
+//  Le reste de l'en-tête ne bouge pas d'un point.
+// ============================================================
+// Sur UNE ligne on ne descend qu'à 8,5 : en dessous, le titre devient plus
+// petit que ses voisins (« Josan GmbH », « Monat: »), et un corps qui détonne
+// se lit comme un défaut d'impression. Plus bas, on préfère DEUX lignes à
+// taille normale — le gabarit en a la place dans cette colonne.
+const TITEL_EINE_ZEILE = [9, 8.5];
+const TITEL_GROESSEN = [9, 8.5, 8, 7.5, 7];
+
+export function kopfTitelSchreiben(doc, titel, x, xEnde, y = 32, y2 = 44) {
+  const platz = xEnde - x;
+  const text = String(titel || "");
+  const breiteBei = (t, gr) => { doc.setFontSize(gr); return doc.getTextWidth(t); };
+  for (const gr of TITEL_EINE_ZEILE) {
+    if (breiteBei(text, gr) <= platz) {
+      doc.setFontSize(gr); doc.text(text, x, y); doc.setFontSize(9);
+      return { zeilen: 1, groesse: gr };
+    }
+  }
+  // Deux lignes : le titre du gabarit, puis ce que la marque ajoute.
+  const i = text.lastIndexOf(" · ");
+  const oben = i > 0 ? text.slice(0, i) : text;
+  const unten = i > 0 ? text.slice(i + 3) : "";
+  let gewaehlt = TITEL_GROESSEN[TITEL_GROESSEN.length - 1];
+  for (const gr of TITEL_GROESSEN) {
+    if (breiteBei(oben, gr) <= platz && breiteBei(unten, gr) <= platz) { gewaehlt = gr; break; }
+  }
+  doc.setFontSize(gewaehlt);
+  doc.text(oben, x, y);
+  if (unten) doc.text(unten, x, y2);
+  doc.setFontSize(9);
+  return { zeilen: unten ? 2 : 1, groesse: gewaehlt };
+}
+
 /** Dessine UN mois sur le gabarit — la page courante du document. */
 function zeichneSeite(doc, autoTable, d) {
   const W = doc.internal.pageSize.getWidth();
@@ -115,7 +172,9 @@ function zeichneSeite(doc, autoTable, d) {
   // ---------- 1. En-tête — deux lignes, comme sur le gabarit ----------
   doc.setFont("helvetica", "bold"); doc.setFontSize(9); doc.setTextColor(...INK);
   doc.text(d.kopf.firma, M, 32);
-  doc.text(d.kopf.titel, M + contentW * 0.24, 32);
+  // n°452 : le titre tient dans sa colonne — jusqu'au « Monat: », moins une
+  // respiration de six points. Il ne mord plus sur la case du mois.
+  kopfTitelSchreiben(doc, d.kopf.titel, M + contentW * 0.24, M + contentW * 0.55 - 6);
   doc.text(`Monat: ${monatLang(d.kopf.monat)}`, M + contentW * 0.55, 32);
   doc.text("Stand - Arbeitsvertrag", W - M, 32, { align: "right" });
   doc.text(`Mitarbeiter: ${d.kopf.mitarbeiter}`, M, 50);
