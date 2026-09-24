@@ -98,6 +98,21 @@ describe("UNIT · les états d'un rec qui SONT une acceptation", () => {
     expect(i).toBeGreaterThan(0);
     expect(j).toBeGreaterThan(i);
   });
+
+  it("Klassisch : un rec SANS statut (reprise d'un LN hors app) se lit « fehlt », pas « hochgeladen »", () => {
+    // Mesuré sur le staging après la reprise de B05 · 06.10 (st "") :
+    // la pastille disait « HOCHGELADEN » alors que rien n'avait été déposé.
+    const APP = lies("legacy/App.jsx");
+    expect(APP).toContain('const stChip=(rec)=>{if(!rec||!rec.st)return<span className="wchip" style={{background:C.redSoft,color:C.red}}>{tt("fehlt")}</span>;');
+    expect(mapStatus({ st: "" }), "la vue moderne le disait déjà").toBe("angefordert");
+  });
+
+  it("Klassisch : « ✓ geprüft » ne s'offre pas sur un rec vide — il n'y a rien à prüfen", () => {
+    const APP = lies("legacy/App.jsx");
+    expect(APP).toContain('{r.rec&&r.rec.st&&!["geprueft","excel","whatsapp"].includes(r.rec.st)&&<button className="linkbtn" style={{marginLeft:8}} disabled={lnMustRead(r)}');
+    expect(APP, "l'ancienne garde, qui laissait passer st vide, a disparu")
+      .not.toContain('{r.rec&&!["geprueft","excel","whatsapp"].includes(r.rec.st)&&<button');
+  });
 });
 
 // ------------------------------------------------------------

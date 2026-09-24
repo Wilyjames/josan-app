@@ -9458,7 +9458,12 @@ function LNView({data,week,wi,updateWeek,lnState,setLnState,msgs,setMsgs,toast,d
         add.push({id:uid(),maId:m.id,name:n,from:"dispo",topic:"ln",
           text:`📄 LN fehlt · ${r.title} · ${tt(DAYS[r.d])}${r.dd?" "+dateLabel(r.dd):""} — bitte hochladen oder „digital erfasst“ markieren.`,ts:now,rd:true,rm:false});});});
     setMsgs([...msgs,...add]);toast(`${add.length} Erinnerung(en) gesendet`);};
-  const stChip=(rec)=>{if(!rec)return<span className="wchip" style={{background:C.redSoft,color:C.red}}>{tt("fehlt")}</span>;
+  // 24.09.2026 — un rec SANS statut (st "") est un LN manquant, comme le dit
+  // mapStatus (« angefordert ») : c'est l'état que laisse la reprise d'un LN
+  // reçu hors app, qui garde sa trace `akzeptanzZurueck`. Mesuré sur le
+  // staging (B05 · 06.10) : la ligne s'affichait « HOCHGELADEN » alors que
+  // rien n'avait jamais été déposé.
+  const stChip=(rec)=>{if(!rec||!rec.st)return<span className="wchip" style={{background:C.redSoft,color:C.red}}>{tt("fehlt")}</span>;
     if(rec.st==="geprueft")return<span className="wchip" style={{background:"#E9F3EA",color:C.green}}>{tt("✓ geprüft")}{rec.fileId?"":tt("· digital")}</span>;
     if(rec.st==="abgelehnt")return<span className="wchip" style={{background:C.redSoft,color:C.red}}>{tt("abgelehnt")}</span>;
     if(rec.st==="digital")return<span className="wchip" style={{background:"#E7EEF6",color:C.blue}}>{tt("digital erfasst")}</span>;
@@ -9516,7 +9521,10 @@ function LNView({data,week,wi,updateWeek,lnState,setLnState,msgs,setMsgs,toast,d
                 oeffnen » en ambre des que le verrou tombe. On reprend SA
                 convention, mot pour mot. */}
             {lnMustRead(r)&&<span className="fns" style={{color:C.amber,marginLeft:8}}>· {tt("zuerst öffnen")}</span>}
-            {r.rec&&!["geprueft","excel","whatsapp"].includes(r.rec.st)&&<button className="linkbtn" style={{marginLeft:8}} disabled={lnMustRead(r)} title={lnMustRead(r)?tt("Bitte zuerst den Nachweis öffnen"):undefined} onClick={()=>pruefen(r)}>{tt("✓ geprüft")}</button>}
+            {/* 24.09.2026 : « ✓ geprüft » exige un statut RÉEL — sur un rec vide
+                (rien déposé, reprise d'un LN hors app) il n'y a rien à prüfen, et
+                sans fichier la garde « zuerst öffnen » ne mordait pas. */}
+            {r.rec&&r.rec.st&&!["geprueft","excel","whatsapp"].includes(r.rec.st)&&<button className="linkbtn" style={{marginLeft:8}} disabled={lnMustRead(r)} title={lnMustRead(r)?tt("Bitte zuerst den Nachweis öffnen"):undefined} onClick={()=>pruefen(r)}>{tt("✓ geprüft")}</button>}
             {(!r.rec||["hochgeladen","digital","abgelehnt"].includes(r.rec.st))&&r.team.length>0&&
               <button className="linkbtn" style={{marginLeft:8}} onClick={()=>sakraMsg(r)}>📨 {r.sak?tt("Sakra anschreiben"):tt("Team anschreiben")}</button>}
             {r.rec&&!["abgelehnt","excel"].includes(r.rec.st)&&<button className="linkbtn" style={{marginLeft:8,color:C.red}} disabled={lnMustRead(r)} title={lnMustRead(r)?tt("Bitte zuerst den Nachweis öffnen"):undefined} onClick={()=>ablehnen(r)}>{tt("ablehnen")}</button>}
