@@ -248,3 +248,103 @@ export function referenzenFuerDiagnose({ fahrzeuge, zuordnungen, mitarbeiter }) 
     },
   };
 }
+
+/**
+ * Les cloches et leurs adresses, vues par le contrôle ⑤ (« Meldungen ohne
+ * Empfänger »).
+ *
+ * 24.09.2026 — CE CONTRÔLE SE DISAIT « NICHT GEPRÜFT » DEPUIS TOUJOURS, et le
+ * motif écrit dans l'écran était « la cloche est par profil : pas de vue
+ * globale ici ». C'était vrai de l'API du dépôt, dont `list(who)` ne rend que
+ * ce qui revient à UNE personne. Ce n'était pas vrai du magasin : les cloches
+ * vivent toutes dans un SEUL tableau, `state:notifv2`, et chacune porte son
+ * adresse. La vue globale existait, elle n'était pas demandée.
+ *
+ * Rend `null` dès que la liste n'est pas un tableau : non exécuté, jamais vert.
+ */
+export function meldungenFuerDiagnose(rohe) {
+  if (!Array.isArray(rohe)) return null;
+  return rohe.filter(Boolean).map((n) => ({ id: n.id, an: clean(n.an) }));
+}
+
+/**
+ * Les adresses qu'une cloche peut porter sans tomber dans le vide.
+ *
+ * LE VOCABULAIRE EST CELUI DE `notifications/logic.js#passtZuWho`, et il a
+ * cinq formes, pas une de plus : le tronc commun `dispo`, un profil de la
+ * Disposition `dispo:<drole>`, tous les salariés `ma:*`, un salarié nommé
+ * `ma:<id>`, un compte nommé `konto:<id>`. Les rôles admis sont les clés de
+ * `DISPO_ALLOW`, l'autorité de la maison, pas une liste recopiée ici.
+ *
+ * POURQUOI LES DEUX SOURCES SONT EXIGÉES, et c'est le cœur de cette fonction.
+ * Si les comptes n'étaient pas lisibles et qu'on répondait quand même, toute
+ * adresse `konto:<id>` serait comptée comme n'atteignant personne : le
+ * contrôle accuserait l'app d'un défaut qui n'existe pas, sur la seule foi
+ * d'une lecture manquée. Un contrôle qui crie à tort finit désarmé. On préfère
+ * donc « nicht geprüft » à un rouge inventé — la règle du module, appliquée à
+ * l'endroit précis où elle coûte quelque chose.
+ */
+export function gueltigeZieleFuerDiagnose({ mitarbeiter, konten }) {
+  if (!Array.isArray(mitarbeiter) || !Array.isArray(konten)) return null;
+  const ziele = ["dispo", "ma:*"];
+  for (const rolle of Object.keys(DISPO_ALLOW)) ziele.push("dispo:" + rolle);
+  for (const m of mitarbeiter) if (m && m.id) ziele.push("ma:" + m.id);
+  for (const k of konten) if (k && k.id) ziele.push("konto:" + k.id);
+  return ziele.filter((z, i, a) => a.indexOf(z) === i);
+}
+
+/**
+ * Les portes écrivantes et leur trace, vues par le contrôle ⑥ (« Aktionen
+ * ohne Verlauf »).
+ *
+ * LA SOURCE EST UNE MESURE DÉJÀ FAITE, et c'est volontaire. Le registre du
+ * Gate Sweep (`src/diagnose/gate-sweep.json`) juge chaque porte du dépôt sur
+ * onze contrôles, dont AUDIT : « ce geste laisse-t-il une ligne au Verlauf ».
+ * Refaire ce jugement ici donnerait une seconde vérité, et deux vérités qui
+ * divergent valent moins qu'une. On lit donc la sienne, et on dit d'où elle
+ * vient et de quand — un écran qui tairait la date ferait passer une photo
+ * pour un direct.
+ *
+ * 24.09.2026 — ORDRE DE WILFRID : « toutes les portes doivent être mesurées ».
+ * La première version de cette fonction ÉCARTAIT les portes dont le contrôle
+ * AUDIT est « ohne » — sept ce jour-là, des quittances de lecture, une cloche
+ * et trois primitives de stockage. Les écarter revenait à faire disparaître la
+ * question au lieu d'y répondre. Elles sont désormais RENDUES, avec
+ * `hatVerlauf: null` et le code de leur dispense dans `befreit` ; le contrôle
+ * les compte, les nomme, et rougit sur toute porte qui n'aurait ni verdict ni
+ * dispense écrite. Aucune porte ne sort plus du compte en silence.
+ *
+ * Les dispenses ne sont pas les miennes : elles viennent de la liste BEKANNT
+ * du banc n°158, et deux d'entre elles ont été tranchées par Wilfrid lui-même
+ * (Q8 : une LECTURE ne va pas au Verlauf universel). Ce collecteur ne les
+ * accorde pas, il les TRANSMET avec leur code, pour qu'elles restent lisibles
+ * et contestables.
+ *
+ * Rend `null` si le registre n'est pas lisible ou ne porte aucune porte
+ * écrivante : contrôle non exécuté, jamais vert par défaut.
+ */
+export function aktionenFuerDiagnose(registre) {
+  const tore = registre && Array.isArray(registre.tore) ? registre.tore : null;
+  if (!tore) return null;
+  const schreibend = tore.filter((t) => t && t.schreibend);
+  if (!schreibend.length) return null;
+  return schreibend.map((t) => {
+    const audit = (t.kontrollen || {}).AUDIT || null;
+    const stand = audit ? audit.stand : null;
+    return {
+      id: clean(t.porte) || "?",
+      typ: clean(t.modul) || "?",
+      hatVerlauf: stand === "gruen" ? true : (stand === "rot" ? false : null),
+      befreit: stand === "gruen" || stand === "rot" ? null : (clean(audit && audit.grund) || ""),
+    };
+  });
+}
+
+/** D'où vient le verdict du contrôle ⑥, et de quand. Rend "" si le registre
+ *  ne le dit pas : mieux vaut pas de mention qu'une mention inventée. */
+export function aktionenQuelleFuerDiagnose(registre) {
+  if (!registre) return "";
+  const wann = clean(registre.erzeugtAm).slice(0, 10);
+  const woher = clean(registre.quelle) || "Gate Sweep";
+  return wann ? `${woher}, ${wann}` : woher;
+}

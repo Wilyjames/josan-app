@@ -69,7 +69,9 @@ import {
 // Konzept Optimierung 08.08 §13.2 — les onze contrôles + le partage
 // technique / métier.
 import { diagnose, reparaturPlan } from "../../../lib/diagnose.js";
-import { diagnoseDaten, syncFehlerAusJournal, kostenFuerDiagnose, rollenFuerDiagnose, referenzenFuerDiagnose } from "../sammler.js";
+import { diagnoseDaten, syncFehlerAusJournal, kostenFuerDiagnose, rollenFuerDiagnose,
+  referenzenFuerDiagnose, meldungenFuerDiagnose, gueltigeZieleFuerDiagnose,
+  aktionenFuerDiagnose, aktionenQuelleFuerDiagnose } from "../sammler.js";
 // 17.09.2026 — les trois contrôles qui n'avaient jamais reçu leurs données
 // lisent les MÊMES sources que les écrans qui en répondent : le modèle de coûts
 // de la statistique, le parc du Fuhrpark, la liste des accès de l'Administrator.
@@ -84,6 +86,9 @@ import SystemLupe from "./SystemLupe.jsx";
 // sont produits au banc et déposés dans src/diagnose/*.json ; ces deux
 // sections les affichent, sans rien recalculer.
 import GateSweepTafel from "./GateSweepTafel.jsx";
+// 24.09.2026 — le MÊME registre que le tableau ci-dessous : le contrôle ⑥ et
+//  la surface qui le montre lisent un seul fichier, jamais deux vérités.
+import GATE_SWEEP from "../../../diagnose/gate-sweep.json";
 
 // 05.09.2026, ronde PREMIUM — LA TEINTE DU FEU EST UNE CLASSE, PLUS UNE
 // COULEUR EN LIGNE. `farbe` reste (bordure, fond doux : deux propriétés que
@@ -297,6 +302,30 @@ export default function DiagnoseView(props) {
     return () => { lebt = false; };
   }, [bump]);
 
+  // 24.09.2026 — LES DONNÉES DU CONTRÔLE ⑤ (« Meldungen ohne Empfänger »).
+  //  Il se disait « nicht geprüft » depuis toujours, au motif que la cloche est
+  //  par profil. C'était vrai de `list(who)`, qui ne rend que ce qui revient à
+  //  UNE personne ; c'était faux du magasin, où toutes les cloches vivent dans
+  //  un seul tableau qui porte leurs adresses. On le lit par la porte de la
+  //  maison, pas dans la photo du localStorage : cette photo est un CACHE, et
+  //  un contrôle qui conclurait « tout va bien » sur un cache serait un faux
+  //  vert de plus.
+  //  L'import est DYNAMIQUE et c'est voulu : `notifications/repository.js` est
+  //  déjà chargé par presque tous les autres modules, on ne lui ajoute pas une
+  //  arête statique depuis un écran réservé au seul Administrator.
+  const [meldungenRoh, setMeldungenRoh] = useState(null);
+  useEffect(() => {
+    let lebt = true;
+    (async () => {
+      try {
+        const { KV_NOTIF_V2_KEY } = await import("../../notifications/repository.js");
+        const roh = await sGet(KV_NOTIF_V2_KEY, null);
+        if (lebt) setMeldungenRoh(Array.isArray(roh) ? roh : null);
+      } catch { if (lebt) setMeldungenRoh(null); }
+    })();
+    return () => { lebt = false; };
+  }, [bump]);
+
   const anomalien = useMemo(() => {
     const anfragen = lt.anfragen || [];
     const belegeFehlen = anfragen.filter((a) => a.status !== "eingereicht" && belegFehlt(a)).length;
@@ -359,7 +388,20 @@ export default function DiagnoseView(props) {
       schluessel: Object.keys(snap),
       istProd: !DEMO && !istGlobalDemo(),
       weeks: props.data && props.data.weeks,
-      meldungen: null,      // la cloche est par profil : pas de vue globale ici
+      // 24.09.2026 — ⑤ enfin alimenté. Les adresses valides exigent LES DEUX
+      //  sources (salariés et comptes) : sans les comptes, toute adresse
+      //  `konto:<id>` passerait pour morte et le contrôle accuserait l'app
+      //  d'un défaut né d'une lecture manquée.
+      meldungen: meldungenFuerDiagnose(meldungenRoh),
+      gueltigeZiele: gueltigeZieleFuerDiagnose({
+        mitarbeiter: props.data && props.data.stammdaten ? props.data.stammdaten.mitarbeiter : null,
+        konten,
+      }),
+      // 24.09.2026 — ⑥ alimenté par le registre du Gate Sweep, qui est DÉJÀ
+      //  importé par cet écran (le tableau plus bas le montre) : aucune
+      //  lecture de plus, et une seule vérité pour les deux surfaces.
+      aktionen: aktionenFuerDiagnose(GATE_SWEEP),
+      aktionenQuelle: aktionenQuelleFuerDiagnose(GATE_SWEEP),
       kosten: vw && !vw.laedt ? kostenFuerDiagnose(vw.kostenPositionen, st && st.einstellungen) : null,
       referenzen: verweise ? verweise.referenzen : null,
       vorhandeneIds: verweise ? verweise.vorhandeneIds : null,
@@ -372,7 +414,7 @@ export default function DiagnoseView(props) {
     });
     return diagnose(daten);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [bump, fehler, props.data, vw.kostenPositionen, vw.laedt, st.einstellungen, fp.fahrzeuge, fp.zuordnungen, fp.laedt, konten]);
+  }, [bump, fehler, props.data, vw.kostenPositionen, vw.laedt, st.einstellungen, fp.fahrzeuge, fp.zuordnungen, fp.laedt, konten, meldungenRoh]);
 
   // ---- Gesamt-Gesundheit (agrégat worst-wins) ----
   const gesamt = schlimmsteStufe([zus.stufe, warnStufe, speicher.stufe, sync.stufe]);

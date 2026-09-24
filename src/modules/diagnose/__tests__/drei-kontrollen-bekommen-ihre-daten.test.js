@@ -112,11 +112,26 @@ describe("① Referenzen — le parc, et seulement ce qui est ouvert", () => {
 
 describe("Le câblage est dans l'écran livré", () => {
   const SRC = readFileSync(path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../components/DiagnoseView.jsx"), "utf8");
-  it("les trois helpers sont appelés, et Meldungen reste honnêtement non exécuté", () => {
+  it("les trois helpers sont appelés", () => {
     expect(SRC).toMatch(/kosten:\s*vw && !vw\.laedt \? kostenFuerDiagnose\(/);
     expect(SRC).toMatch(/rollen:\s*rollenFuerDiagnose\(konten\)/);
     expect(SRC).toMatch(/referenzenFuerDiagnose\(\{/);
-    expect(SRC, "la cloche est par profil : pas de vue globale").toMatch(/meldungen:\s*null/);
+  });
+
+  // 24.09.2026 — CETTE CLAUSE A CHANGÉ DE SENS, ET C'EST UNE VICTOIRE.
+  //  Elle exigeait `meldungen: null` et portait le motif « la cloche est par
+  //  profil : pas de vue globale ». Le motif était vrai de l'API du dépôt,
+  //  dont `list(who)` ne rend que ce qui revient à UNE personne ; il était
+  //  faux du magasin, où toutes les cloches vivent dans un seul tableau qui
+  //  porte leurs adresses. ⑤ et ⑥ sont désormais alimentés (banc n°448), et
+  //  la clause garde l'inverse : qu'ils ne retombent pas à `null`.
+  it("⑤ et ⑥ ne sont plus jamais recâblés sur null", () => {
+    expect(SRC, "⑤ a sa source depuis le 24.09").toMatch(/meldungen:\s*meldungenFuerDiagnose\(/);
+    expect(SRC).toMatch(/gueltigeZiele:\s*gueltigeZieleFuerDiagnose\(\{/);
+    expect(SRC, "⑥ a sa source depuis le 24.09").toMatch(/aktionen:\s*aktionenFuerDiagnose\(/);
+    expect(SRC, "un verdict dit d'où il vient").toMatch(/aktionenQuelle:\s*aktionenQuelleFuerDiagnose\(/);
+    expect(SRC, "les cloches se lisent par la porte de la maison, pas dans la photo du cache")
+      .toMatch(/KV_NOTIF_V2_KEY/);
   });
   it("la liste des accès vient de la MÊME fonction de bord que l'écran des accès", () => {
     expect(SRC).toMatch(/supabase\.functions\.invoke\("admin-accounts",\s*\{\s*body:\s*\{\s*action:\s*"list"\s*\}\s*\}\)/);

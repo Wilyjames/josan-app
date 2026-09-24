@@ -120,14 +120,41 @@ export function diagnose(daten = {}) {
   });
 
   // ⑥ actions sans Verlauf — technique : on reconstruit l'entrée manquante
+  //
+  //  24.09.2026 — CE CONTRÔLE DIT DÉSORMAIS D'OÙ IL TIENT SON VERDICT.
+  //  Il ne regarde pas l'entreprise en direct : il lit une MESURE, celle du
+  //  Gate Sweep, porte par porte. Une mesure a une date et une origine, et un
+  //  écran qui afficherait « jede Aktion steht im Verlauf » sans les dire
+  //  ferait passer une photo pour un direct. `aktionenQuelle` est facultatif :
+  //  sans lui, la phrase reste celle d'avant, mot pour mot.
+  //
+  //  24.09.2026 — ORDRE DE WILFRID : « toutes les portes doivent être
+  //  mesurées ». Une porte n'est donc plus jamais ÉCARTÉE en silence. Trois
+  //  états, et trois seulement : elle trace, elle ne trace pas, ou elle est
+  //  DISPENSÉE et la dispense est déclarée avec son motif. Une porte sans
+  //  verdict et sans dispense déclarée devient elle-même un constat — c'est
+  //  le trou que cet ordre ferme, et il n'était visible nulle part.
   wenn("Aktionen", d.aktionen, () => {
+    const woher = clean(d.aktionenQuelle) ? ` (${clean(d.aktionenQuelle)})` : "";
     const ohne = d.aktionen.filter((a) => a && a.hatVerlauf === false);
+    const befreit = d.aktionen.filter((a) => a && a.hatVerlauf !== true
+      && a.hatVerlauf !== false && clean(a.befreit));
+    const ungemessen = d.aktionen.filter((a) => a && a.hatVerlauf !== true
+      && a.hatVerlauf !== false && !clean(a.befreit));
+    const nachsatz = `${befreit.length ? `, ${befreit.length} erklärt befreit` : ""}${woher}`;
     out.push(ohne.length
       ? befund("aktionen_ohne_verlauf", "warnung",
-        `${ohne.length} Vorgang/Vorgänge ohne Verlaufseintrag`,
+        `${ohne.length} Vorgang/Vorgänge ohne Verlaufseintrag${nachsatz}`,
         { art: "technisch", betroffen: ohne.map((a) => `${a.typ}:${a.id}`),
           aktion: "Verlauf nachtragen" })
-      : befund("aktionen_ohne_verlauf", "hinweis", "jede Aktion steht im Verlauf"));
+      : befund("aktionen_ohne_verlauf", "hinweis",
+        `jede Aktion steht im Verlauf${nachsatz}`));
+    // La porte que personne n'a jugée : ni verdict, ni dispense écrite.
+    if (ungemessen.length)
+      out.push(befund("tore_ohne_messung", "warnung",
+        `${ungemessen.length} Tor(e) ohne Messung und ohne erklärte Befreiung${woher}`,
+        { art: "technisch", betroffen: ungemessen.map((a) => `${a.typ}:${a.id}`),
+          aktion: "messen oder die Befreiung schriftlich begründen" }));
   });
 
   // ⑦ données Demo en Prod — jamais réparé tout seul : on ne SUPPRIME pas
