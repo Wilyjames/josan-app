@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-24T05:42:59.065Z",
+  "joue_le": "2026-09-24T07:00:54.458Z",
   "rapport": "VT2609-RZ-statistiker-rz-be-statistiker.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-statistiker --filtre rz-be-statistiker",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -12,26 +12,22 @@
       "verdict": "ROUGE",
       "assertions": [
         {
-          "ok": true,
-          "phrase": "session connectée"
-        },
-        {
-          "ok": true,
-          "phrase": "Administrator actif"
+          "ok": false,
+          "phrase": "exception: ProtocolError: Runtime.callFunctionOn timed out. Increase the 'protocolTimeout' setting in launch/connect calls for a higher timeout if needed."
         },
         {
           "ok": false,
-          "phrase": "BE|statistiker|statistiker-alle-zuruecksetzen · Kosten-Zuordnung › Alle Zuordnungen zurücksetzen : BLOCKED — « ↩ Alle Zuordnungen zurücksetzen » emporterait les 28 decision(s) que porte la section ✅, dont 27 appartiennent au monde VT2609 (par exemple « Innenreinigung » · 150,00 € · manuell zugeordnet → VT2609-B07 Kaiserslautern ; « Bremsen hinten » · 250,00 € · manuell zugeordnet → VT2609-B07 Kaiserslautern ; « Reparatur nach Panne — Getriebe » · 2200,00 € · manuell zugeordnet → VT2609-B06 Nürnberg) — le geste est GLOBAL, l application n offre aucune variante sur une selection. (a) CE QUE LE RETOUR ECRIRAIT DE NEUF, CHAMP PAR CHAMP : defaire fait `delete zuordnungen[kostenId]` (`zuordnungenZuruecksetzen`), ce qui DETRUIT `zugeordnetVon`, `zugeordnetAm` et `ts` de chaque decision ; refaire passe par `zuordnungSetzen`, qui compose `{ status, baustelle, ts: new Date().toISOString(), ...herkunftFelder(akteur) }` : `zugeordnetVon` deviendrait le compte de cette sonde, `zugeordnetAm` et `ts` le jour de la manche, et chaque position gagnerait deux lignes de Verlauf (`kosten_zuordnung`) plus la ligne de recapitulatif du geste de masse. L objet ne serait pas revenu : sa memoire aurait ete remplacee — et ni la recette (`passtZuEntscheidung` ne lit que le statut et la cible) ni l ecran (la carte ne montre ni auteur ni date) ne pourraient le constater. (b) PRECONDITION POUR QUE LE GESTE SE JOUE : la section ✅ ne porte QUE des decisions posees par CE lot sur ses propres positions marquees (« BE-ST1 Zuordnung », « BE-ST1 Masse ») — alors le geste global n emporte que des objets fabriques ici, et les reposer avec l horodatage du jour ne remplace la memoire de personne. (c) QUI POSERAIT CETTE PRECONDITION : aucun profil de la campagne ne le peut sans detruire ce qu il faut preserver — c est le pupitre (compte `master`) sur un monde ou aucune decision de Zuordnung n a encore ete prise (sortie d usine du staging, ou lot joue avant la campagne). A defaut, c est une decision de conception pour Wilfrid : un « Auswahl zurücksetzen » sur les cases a cocher, comme en ont deja les deux gestes de refus, rendrait cette fonction jouable sans toucher au monde. Aucun geste n a ete pose."
+          "phrase": "BE|statistiker|statistiker-alle-zuruecksetzen · Kosten-Zuordnung › Alle Zuordnungen zurücksetzen : BLOCKED — la recette s'est arretee avant de juger ce geste — dernier constat : exception: ProtocolError: Runtime.callFunctionOn timed out. Increase the 'protocolTimeout' setting in launch/connect calls for a higher timeout if needed."
         },
         {
           "ok": false,
-          "phrase": "4 erreur(s) console qu'aucune declaration n'attendait — la premiere : Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen"
+          "phrase": "13 erreur(s) console qu'aucune declaration n'attendait — la premiere : Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen"
         }
       ],
       "mesures": {
         "build_beim_start": {
-          "serviert": "Bc8aVToH",
-          "seite": "Bc8aVToH",
+          "serviert": "C6cFlrZZ",
+          "seite": "C6cFlrZZ",
           "nachgeladen": 0
         },
         "sprache": {
@@ -40,97 +36,61 @@
           "nachher": "de",
           "grund": "déjà dans cette langue"
         },
+        "kontext_zerstoert": 1,
         "sw_ruhe": {
           "ok": true,
-          "navigiert": false,
-          "s": 0.1,
+          "navigiert": true,
+          "s": 328.1,
           "stand": {
-            "seite": "Bc8aVToH",
-            "marke": "muxti4vjg7cn8",
-            "servi": "Bc8aVToH",
+            "seite": "DhlQMt9P",
+            "marke": "muxtp93q956di",
+            "servi": "DhlQMt9P",
             "sw": "da",
             "aktiv": true,
             "installing": false,
             "waiting": false,
-            "build": "Bc8aVToH",
+            "build": "DhlQMt9P",
             "kontrolliert": true
           },
-          "servi": "Bc8aVToH",
-          "wie": "service worker au build de la page (Bc8aVToH)"
-        },
-        "bloc-be": {
-          "profil": "statistiker",
-          "gefragt": 1,
-          "bekannt": 29
-        },
-        "navi_wahl_statistik_kosten_zuordnung": {
-          "wo": "data-view",
-          "imGruppe": 4,
-          "imMenu": 17
+          "servi": "DhlQMt9P",
+          "wie": "service worker au build de la page (DhlQMt9P)"
         },
         "geste:BE|statistiker|statistiker-alle-zuruecksetzen": {
           "statut": "BLOCKED",
-          "lu": {
-            "entschieden": 28,
-            "davonAusDerWelt": 27,
-            "eigenePositionen": 1,
-            "betroffene": [
-              {
-                "titel": "Innenreinigung",
-                "chip": "manuell zugeordnet",
-                "ziel": "VT2609-B07 Kaiserslautern",
-                "betrag": "150,00 €",
-                "datum": "📅 06.10.26"
-              },
-              {
-                "titel": "Bremsen hinten",
-                "chip": "manuell zugeordnet",
-                "ziel": "VT2609-B07 Kaiserslautern",
-                "betrag": "250,00 €",
-                "datum": "📅 05.10.26"
-              },
-              {
-                "titel": "Reparatur nach Panne — Getriebe",
-                "chip": "manuell zugeordnet",
-                "ziel": "VT2609-B06 Nürnberg",
-                "betrag": "2200,00 €",
-                "datum": "📅 02.10.26"
-              },
-              {
-                "titel": "Leasingrate Oktober",
-                "chip": "manuell zugeordnet",
-                "ziel": "VT2609-B03 Karlsruhe",
-                "betrag": "300,00 €",
-                "datum": "📅 01.10.26"
-              },
-              {
-                "titel": "Kfz-Versicherung Q4",
-                "chip": "manuell zugeordnet",
-                "ziel": "VT2609-B03 Karlsruhe",
-                "betrag": "120,00 €",
-                "datum": "📅 01.10.26"
-              }
-            ],
-            "selbstGelegtePositionEntfernt": null,
-            "selbstGelegteGrund": null
-          },
-          "grund": "« ↩ Alle Zuordnungen zurücksetzen » emporterait les 28 decision(s) que porte la section ✅, dont 27 appartiennent au monde VT2609 (par exemple « Innenreinigung » · 150,00 € · manuell zugeordnet → VT2609-B07 Kaiserslautern ; « Bremsen hinten » · 250,00 € · manuell zugeordnet → VT2609-B07 Kaiserslautern ; « Reparatur nach Panne — Getriebe » · 2200,00 € · manuell zugeordnet → VT2609-B06 Nürnberg) — le geste est GLOBAL, l application n offre aucune variante sur une selection. (a) CE QUE LE RETOUR ECRIRAIT DE NEUF, CHAMP PAR CHAMP : defaire fait `delete zuordnungen[kostenId]` (`zuordnungenZuruecksetzen`), ce qui DETRUIT `zugeordnetVon`, `zugeordnetAm` et `ts` de chaque decision ; refaire passe par `zuordnungSetzen`, qui compose `{ status, baustelle, ts: new Date().toISOString(), ...herkunftFelder(akteur) }` : `zugeordnetVon` deviendrait le compte de cette sonde, `zugeordnetAm` et `ts` le jour de la manche, et chaque position gagnerait deux lignes de Verlauf (`kosten_zuordnung`) plus la ligne de recapitulatif du geste de masse. L objet ne serait pas revenu : sa memoire aurait ete remplacee — et ni la recette (`passtZuEntscheidung` ne lit que le statut et la cible) ni l ecran (la carte ne montre ni auteur ni date) ne pourraient le constater. (b) PRECONDITION POUR QUE LE GESTE SE JOUE : la section ✅ ne porte QUE des decisions posees par CE lot sur ses propres positions marquees (« BE-ST1 Zuordnung », « BE-ST1 Masse ») — alors le geste global n emporte que des objets fabriques ici, et les reposer avec l horodatage du jour ne remplace la memoire de personne. (c) QUI POSERAIT CETTE PRECONDITION : aucun profil de la campagne ne le peut sans detruire ce qu il faut preserver — c est le pupitre (compte `master`) sur un monde ou aucune decision de Zuordnung n a encore ete prise (sortie d usine du staging, ou lot joue avant la campagne). A defaut, c est une decision de conception pour Wilfrid : un « Auswahl zurücksetzen » sur les cases a cocher, comme en ont deja les deux gestes de refus, rendrait cette fonction jouable sans toucher au monde. Aucun geste n a ete pose.",
-          "be": [
-            "statistiker-alle-zuruecksetzen"
-          ]
+          "lu": null,
+          "grund": "la recette s'est arretee avant de juger ce geste — dernier constat : exception: ProtocolError: Runtime.callFunctionOn timed out. Increase the 'protocolTimeout' setting in launch/connect calls for a higher timeout if needed."
         },
         "schreibungen_vor_schliessen": {
-          "sekunden": 3.1,
-          "noch_in_flug": 0
+          "sekunden": 420.1,
+          "noch_in_flug": -1
         }
       },
       "console_erreurs": [
         "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
         "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
         "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
-        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen"
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
+        "WebSocket connection to 'wss://sbiwnyrmfroabvnbjslj.supabase.co/realtime/v1/websocket?apikey=sb_publishable_I26gO74q9YWqoN0K6_FsgQ_gmiyRZyl&vsn=2.0.0' failed: Error in connection establishment: net::E @ https://josan-app-staging.josan-cockpit.workers.dev/assets/index-DhlQMt9P.js",
+        "Failed to load resource: net::ERR_CONNECTION_TIMED_OUT @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aindex",
+        "Failed to load resource: net::ERR_CONNECTION_TIMED_OUT @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_config?select=value&key=eq.read_from",
+        "WebSocket connection to 'wss://sbiwnyrmfroabvnbjslj.supabase.co/realtime/v1/websocket?apikey=sb_publishable_I26gO74q9YWqoN0K6_FsgQ_gmiyRZyl&vsn=2.0.0' failed: Error in connection establishment: net::E @ https://josan-app-staging.josan-cockpit.workers.dev/assets/index-DhlQMt9P.js",
+        "Failed to load resource: net::ERR_CONNECTION_TIMED_OUT @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aindex",
+        "Failed to load resource: net::ERR_CONNECTION_TIMED_OUT @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_config?select=value&key=eq.read_from",
+        "WebSocket connection to 'wss://sbiwnyrmfroabvnbjslj.supabase.co/realtime/v1/websocket?apikey=sb_publishable_I26gO74q9YWqoN0K6_FsgQ_gmiyRZyl&vsn=2.0.0' failed: Error in connection establishment: net::E @ https://josan-app-staging.josan-cockpit.workers.dev/assets/index-DhlQMt9P.js",
+        "Failed to load resource: net::ERR_CONNECTION_TIMED_OUT @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aindex",
+        "Failed to load resource: net::ERR_CONNECTION_TIMED_OUT @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_config?select=value&key=eq.read_from"
       ],
-      "ladungen": 2
+      "ladungen": 4,
+      "console_absorbiert": [
+        {
+          "zeile": "[realtime] app_state_rt : Kanal abgewiesen (CHANNEL_ERROR) — Echtzeit tot, Daten laufen nur noch über das 15-s-Netz socket closed: 1006 @ https://josan-app-staging.josan-cockpit.workers.dev/assets/index-DhlQMt9P.js",
+          "warum": "n°342 (CLOSED) : le canal temps réel `app_state_rt` — souscrit une seule fois pour TOUTE l'app, par src/supabase.js — journalise son refus au niveau error PAR DÉCISION, pour qu'un canal mort cesse de ressembler à un canal vivant. Le filet des 15 s a été mesuré à l'écran en production (RETEST P2, 26.08) : les données passent, rien n'est perdu. La ligne n'accuse donc jamais le code de la sonde qu'elle traverse ; elle reste comptée au rapport, et un canal qui refuse sans arrêt franchit ce plafond et rougit."
+        },
+        {
+          "zeile": "[realtime] app_state_rt : Kanal abgewiesen (CHANNEL_ERROR) — Echtzeit tot, Daten laufen nur noch über das 15-s-Netz socket closed: 1006 @ https://josan-app-staging.josan-cockpit.workers.dev/assets/index-DhlQMt9P.js",
+          "warum": "n°342 (CLOSED) : le canal temps réel `app_state_rt` — souscrit une seule fois pour TOUTE l'app, par src/supabase.js — journalise son refus au niveau error PAR DÉCISION, pour qu'un canal mort cesse de ressembler à un canal vivant. Le filet des 15 s a été mesuré à l'écran en production (RETEST P2, 26.08) : les données passent, rien n'est perdu. La ligne n'accuse donc jamais le code de la sonde qu'elle traverse ; elle reste comptée au rapport, et un canal qui refuse sans arrêt franchit ce plafond et rougit."
+        }
+      ]
     }
   ],
   "verdict": "ROUGE",
@@ -142,7 +102,7 @@
     "lebt": true,
     "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
     "zustand": "angemeldet",
-    "sekunden": 5.2,
+    "sekunden": 2.3,
     "gesehen": {
       "seitenleiste": true,
       "maApp": false,
@@ -164,7 +124,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-24T06:43:00.000Z",
+    "echeance": "2026-09-24T08:00:58.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"
@@ -183,12 +143,12 @@
   },
   "takt_couloir_a_min": 180,
   "ladungen": {
-    "app": 3,
+    "app": 5,
     "garde": 1,
     "fremd": 0,
     "sondes_die_luden": 1,
-    "je_sonde": 2,
-    "hochrechnung_je_tag": 24,
+    "je_sonde": 4,
+    "hochrechnung_je_tag": 40,
     "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
     "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
   }

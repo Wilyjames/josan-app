@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-24T05:15:58.554Z",
+  "joue_le": "2026-09-24T06:19:43.027Z",
   "rapport": "VT2609-RZ-lohn-rz-be-lohn.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-lohn --filtre rz-be-lohn",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -26,8 +26,8 @@
       ],
       "mesures": {
         "build_beim_start": {
-          "serviert": "Bc8aVToH",
-          "seite": "Bc8aVToH",
+          "serviert": "C6cFlrZZ",
+          "seite": "C6cFlrZZ",
           "nachgeladen": 0
         },
         "sprache": {
@@ -36,10 +36,37 @@
           "nachher": "de",
           "grund": "déjà dans cette langue"
         },
+        "sw_ruhe": {
+          "ok": true,
+          "navigiert": false,
+          "s": 4.1,
+          "stand": {
+            "seite": "C6cFlrZZ",
+            "marke": "muxthy28ysd4l",
+            "servi": null,
+            "sw": "da",
+            "aktiv": true,
+            "installing": false,
+            "waiting": false,
+            "build": "C6cFlrZZ",
+            "kontrolliert": true
+          },
+          "servi": "C6cFlrZZ",
+          "wie": "service worker au build de la page (C6cFlrZZ)"
+        },
         "bloc-be": {
           "profil": "lohn",
           "gefragt": 1,
           "bekannt": 39
+        },
+        "kontext_zerstoert": 1,
+        "navi_menu_parti_pendant_lohnabrechnungen": {
+          "grund": "entree « Lohnabrechnungen » absente du groupe « VERWALTUNG »",
+          "ecran": "Wird geladen … ⚠ STAGING · TEST"
+        },
+        "navi_menu_abgewartet_lohnabrechnungen": {
+          "s": 2.3,
+          "versuch": 1
         },
         "navi_wahl_verwaltung_lohnabrechnungen": {
           "wo": "data-view",
@@ -63,10 +90,14 @@
           },
           "grund": "",
           "be": []
+        },
+        "schreibungen_vor_schliessen": {
+          "sekunden": 1,
+          "noch_in_flug": 0
         }
       },
       "console_erreurs": [],
-      "ladungen": 2
+      "ladungen": 3
     }
   ],
   "verdict": "VERT",
@@ -78,10 +109,11 @@
     "lebt": true,
     "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
     "zustand": "angemeldet",
-    "sekunden": 2.2,
+    "sekunden": 1.1,
     "gesehen": {
       "seitenleiste": true,
       "maApp": false,
+      "maOhneAkte": false,
       "profilwahl": false,
       "anmeldeformular": false,
       "neuesPasswort": false,
@@ -99,7 +131,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-24T06:16:01.000Z",
+    "echeance": "2026-09-24T07:19:42.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"
@@ -118,12 +150,12 @@
   },
   "takt_couloir_a_min": 180,
   "ladungen": {
-    "app": 3,
+    "app": 4,
     "garde": 1,
     "fremd": 0,
     "sondes_die_luden": 1,
-    "je_sonde": 2,
-    "hochrechnung_je_tag": 24,
+    "je_sonde": 3,
+    "hochrechnung_je_tag": 32,
     "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
     "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
   }

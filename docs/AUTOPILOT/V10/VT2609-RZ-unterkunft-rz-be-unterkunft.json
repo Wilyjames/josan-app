@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-24T05:16:52.927Z",
+  "joue_le": "2026-09-24T06:06:39.323Z",
   "rapport": "VT2609-RZ-unterkunft-rz-be-unterkunft.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-unterkunft --filtre rz-be-unterkunft",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -26,8 +26,8 @@
       ],
       "mesures": {
         "build_beim_start": {
-          "serviert": "Bc8aVToH",
-          "seite": "Bc8aVToH",
+          "serviert": "C6cFlrZZ",
+          "seite": "C6cFlrZZ",
           "nachgeladen": 0
         },
         "sprache": {
@@ -36,10 +36,33 @@
           "nachher": "de",
           "grund": "déjà dans cette langue"
         },
+        "sw_ruhe": {
+          "ok": true,
+          "navigiert": false,
+          "s": 4.1,
+          "stand": {
+            "seite": "C6cFlrZZ",
+            "marke": "muxthz1ewta33",
+            "servi": null,
+            "sw": "da",
+            "aktiv": true,
+            "installing": false,
+            "waiting": false,
+            "build": "C6cFlrZZ",
+            "kontrolliert": true
+          },
+          "servi": "C6cFlrZZ",
+          "wie": "service worker au build de la page (C6cFlrZZ)"
+        },
         "bloc-be": {
           "profil": "unterkunft",
           "gefragt": 1,
           "bekannt": 20
+        },
+        "kontext_zerstoert": 1,
+        "navi_menu_abgewartet_unterkunft": {
+          "s": 1.1,
+          "versuch": 0
         },
         "navi_wahl_unterkunft_fahrten_unterkunft": {
           "wo": "data-view",
@@ -73,7 +96,7 @@
         }
       },
       "console_erreurs": [],
-      "ladungen": 3
+      "ladungen": 4
     }
   ],
   "verdict": "VERT",
@@ -85,10 +108,11 @@
     "lebt": true,
     "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
     "zustand": "angemeldet",
-    "sekunden": 2.2,
+    "sekunden": 1.4,
     "gesehen": {
       "seitenleiste": true,
       "maApp": false,
+      "maOhneAkte": false,
       "profilwahl": false,
       "anmeldeformular": false,
       "neuesPasswort": false,
@@ -106,7 +130,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-24T05:50:05.000Z",
+    "echeance": "2026-09-24T07:06:40.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"
@@ -125,12 +149,12 @@
   },
   "takt_couloir_a_min": 180,
   "ladungen": {
-    "app": 4,
+    "app": 5,
     "garde": 1,
     "fremd": 0,
     "sondes_die_luden": 1,
-    "je_sonde": 3,
-    "hochrechnung_je_tag": 32,
+    "je_sonde": 4,
+    "hochrechnung_je_tag": 40,
     "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
     "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
   }

@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-24T05:18:50.497Z",
+  "joue_le": "2026-09-24T06:26:35.504Z",
   "rapport": "VT2609-RZ-m01-rz-be-mitarbeiter.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m01 --filtre rz-be-mitarbeiter",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -20,12 +20,12 @@
           "phrase": "compte Mitarbeiter : la coquille .maapp / nav.tabbar n'a ni barre latérale ni bascule de profil, rien à assurer"
         },
         {
-          "ok": false,
-          "phrase": "BE|mitarbeiter|mitarbeiter-sakra-team · Plan › Team melden (Sakra) : BLOCKED — l horloge de la page n a pas pu etre rendue au jour du lauf apres le geste au 08.10 (apres le retour et un rechargement, la colonne du jour porte « null » (attendu « 07 ») ; aucune barre d onglets (nav.tabbar) : ce n est pas la coquille du Mitarbeiter) : les ancres suivantes de ce lot joueraient le mauvais jour, le PASS n est donc pas rendu ; geste : au 08.10, l ecran du Plan n est pas atteint : aucune barre d onglets (nav.tabbar) : ce n est pas la coquille du Mitarbeiter"
+          "ok": true,
+          "phrase": "BE|mitarbeiter|mitarbeiter-sakra-team · Plan › Team melden (Sakra) : PASS"
         },
         {
-          "ok": false,
-          "phrase": "BE|mitarbeiter|mitarbeiter-kraftstoff-beleg · Anträge › ⛽ Kraftstoff — Tankbeleg einreichen / nachreichen : BLOCKED — la carte « BE2609 mitarbeiter-kraftstoff-anfrage · BE-KS1-A » est la, mais elle ne porte ni « 🧾 Tankbeleg fehlt » ni « ➕ Beleg nachreichen » : elle n est pas encore liberee par le Leitstand (kraftstoff-annehmen, chaine A), ou son Beleg est deja CONTROLE (le nachreichen se ferme a la Prüfung ; kraftstoff-pruefung-wieder-oeffnen le rouvre). Aucune carte de la campagne n est prise a sa place"
+          "ok": true,
+          "phrase": "BE|mitarbeiter|mitarbeiter-kraftstoff-beleg · Anträge › ⛽ Kraftstoff — Tankbeleg einreichen / nachreichen : PASS"
         },
         {
           "ok": false,
@@ -33,7 +33,7 @@
         },
         {
           "ok": false,
-          "phrase": "BE|mitarbeiter|mitarbeiter-push · Profil › Benachrichtigungen (Push) : BLOCKED — PushOptIn a tranché et rend un message d'état, pas un geste : « Push ist auf diesem Server noch nicht eingerichtet — kommt mit dem neuen Server. ». État mesuré : kein_schluessel — le build servi par le staging n'embarque AUCUNE clé VITE_VAPID_PUBLIC_KEY (support complet, permission non refusée, service worker enregistré : il ne reste que la clé). Geste de Wilfrid : une paire VAPID (clé publique dans .env.staging au build, npm run build:staging puis deploy:staging ; clé privée VAPID_PRIVATE_KEY, VAPID_PUBLIC_KEY, VAPID_SUBJECT et PUSH_DISPATCH_SECRET en secrets de l'Edge Function push-dispatch du projet Supabase du staging, fonction déployée). Aucune de ces clés n'existe aujourd'hui, ni en staging ni en production (.env, .env.staging : aucune entrée VAPID). L'application le dit correctement ; l'acte (s'abonner, puis se désabonner) ne se joue qu'une fois ce manque levé"
+          "phrase": "BE|mitarbeiter|mitarbeiter-push · Profil › Benachrichtigungen (Push) : BLOCKED — PushOptIn a tranché et rend un message d'état, pas un geste : « Push ist auf diesem Server noch nicht eingerichtet — kommt mit dem neuen Server. ». État mesuré : kein_schluessel — le build servi par le staging n'embarque AUCUNE clé VITE_VAPID_PUBLIC_KEY (support complet, permission non refusée, service worker enregistré : il ne reste que la clé, lue par push.js dans `import.meta.env`). Geste de Wilfrid : une paire VAPID ; la clé PUBLIQUE dans .env (le build unique `npm run build` ne lit pas .env.staging, et il sert les deux mondes : elle partira aussi en production au prochain déploiement de production), puis `npm run deploy:staging` et BE-BUILD.txt refixé ; la clé privée, VAPID_PUBLIC_KEY, VAPID_SUBJECT et PUSH_DISPATCH_SECRET en secrets de l'Edge Function push-dispatch du projet Supabase du staging, fonction déployée (--no-verify-jwt). Aucune de ces clés n'existe aujourd'hui. L'application le dit correctement ; l'acte (s'abonner, puis se désabonner) ne se joue qu'une fois ce manque levé"
         },
         {
           "ok": false,
@@ -41,21 +41,21 @@
         },
         {
           "ok": false,
-          "phrase": "BE|mitarbeiter|mitarbeiter-erstlogin · FirstLogin — premier démarrage (assistant de bienvenue) : BLOCKED — l'assistant de bienvenue n'est pas monté, et l'écran a été regardé 8.4 s : il ne s'ouvre que pour une fiche dont `setupOk` est ABSENT (grep src/legacy/App.jsx : `me&&!me.setupOk&&!nurLesen`), le semis de la campagne le pose à true sur les quinze fiches (grep src/modules/einsatzsteuerung/saat.js : l'unique `setupOk: true`), et l'assistant le repose lui-même en partant (grep App.jsx : `function FirstLogin`, son `const patch=(extra)=>`) — 1/7 champ(s) porté(s) par l'onglet Profil. AUCUNE porte de l'écran du Mitarbeiter ne remet setupOk à zéro : ses six tuiles (grep App.jsx : `<nav className=\"tabbar\">`) n'ouvrent ni les Stammdaten ni le mode démo. LA CHAÎNE EXISTE ET ELLE APPARTIENT AU PROFIL MASTER (ou chefin), entièrement jouable à l'écran et sans toucher le monde : Stammdaten → la section `t=\"DEMO-MODUS\"` (rendue sous isAdmin) → le bouton `tt(\"Demo-Modus starten\")` et sa question → `const setDemoMode=` → barre de démo → sélecteur → l'entrée `tt(\"Neuer Mitarbeiter (Einrichtung)\")` du DemoRolePicker → `const applyDemoRole=`, branche `if(v===\"new\")`, qui pose setupOk:false sur le premier Mitarbeiter des DONNÉES DE DÉMONSTRATION (grep src/lib/demoData.js) et ouvre l'assistant. Le mode démo coupe le magasin du vrai monde (grep src/lib/storage.js : `export function setDemo(v)`, `if(DEMO)return withFallback(MEM[key],fb)` pour la lecture, `if(DEMO){meldeSchreiben(key);return;}` pour l'écriture qui ne part pas) et la porte de retour est visible et active dans le même écran (le « ✕ » de la barre, grep App.jsx : `className=\"demo-exit\"`). L'autre chaîne, celle du monde réel (fiche neuve sans setupOk, grep `const neuerMitarbeiterMitSpur=`, puis « einladen », grep `const inviteMA=`), finit par une CONNEXION : une recette ne tape jamais de mot de passe (REZEPTE §1.3). Ce lot reste donc BLOCKED, la chaîne est à porter par un lot master-* ou gf-*. AUCUN NUMÉRO DE LIGNE dans ce motif : une autre fenêtre réécrit App.jsx d'heure en heure, et un numéro écrit ici serait faux avant d'être lu."
+          "phrase": "BE|mitarbeiter|mitarbeiter-erstlogin · FirstLogin — premier démarrage (assistant de bienvenue) : BLOCKED — l'assistant de bienvenue n'est pas monté, et l'écran a été regardé 8.3 s : il ne s'ouvre que pour une fiche dont `setupOk` est ABSENT (grep src/legacy/App.jsx : `me&&!me.setupOk&&!nurLesen`), le semis de la campagne le pose à true sur les quinze fiches (grep src/modules/einsatzsteuerung/saat.js : l'unique `setupOk: true`), et l'assistant le repose lui-même en partant (grep App.jsx : `function FirstLogin`, son `const patch=(extra)=>`) — 1/7 champ(s) porté(s) par l'onglet Profil. AUCUNE porte de l'écran du Mitarbeiter ne remet setupOk à zéro : ses six tuiles (grep App.jsx : `<nav className=\"tabbar\">`) n'ouvrent ni les Stammdaten ni le mode démo. LA CHAÎNE EXISTE ET ELLE APPARTIENT AU PROFIL MASTER (ou chefin), entièrement jouable à l'écran et sans toucher le monde : Stammdaten → la section `t=\"DEMO-MODUS\"` (rendue sous isAdmin) → le bouton `tt(\"Demo-Modus starten\")` et sa question → `const setDemoMode=` → barre de démo → sélecteur → l'entrée `tt(\"Neuer Mitarbeiter (Einrichtung)\")` du DemoRolePicker → `const applyDemoRole=`, branche `if(v===\"new\")`, qui pose setupOk:false sur le premier Mitarbeiter des DONNÉES DE DÉMONSTRATION (grep src/lib/demoData.js) et ouvre l'assistant. Le mode démo coupe le magasin du vrai monde (grep src/lib/storage.js : `export function setDemo(v)`, `if(DEMO)return withFallback(MEM[key],fb)` pour la lecture, `if(DEMO){meldeSchreiben(key);return;}` pour l'écriture qui ne part pas) et la porte de retour est visible et active dans le même écran (le « ✕ » de la barre, grep App.jsx : `className=\"demo-exit\"`). L'autre chaîne, celle du monde réel (fiche neuve sans setupOk, grep `const neuerMitarbeiterMitSpur=`, puis « einladen », grep `const inviteMA=`), finit par une CONNEXION : une recette ne tape jamais de mot de passe (REZEPTE §1.3). Ce lot reste donc BLOCKED, la chaîne est à porter par un lot master-* ou gf-*. AUCUN NUMÉRO DE LIGNE dans ce motif : une autre fenêtre réécrit App.jsx d'heure en heure, et un numéro écrit ici serait faux avant d'être lu."
         },
         {
           "ok": false,
           "phrase": "BE|mitarbeiter|mitarbeiter-sans-fiche · Compte sans fiche — « Kein Mitarbeiter-Datensatz » : BLOCKED — le compte du joueur EST relié à une fiche Stammdaten : l'app rend son tabbar de Mitarbeiter (6 tuiles), jamais l'écran « Kein Mitarbeiter-Datensatz ». Cet écran demande un compte `profiles.role = \"mitarbeiter\"` dont NI `mitarbeiter_id` NI l'e-mail ne retrouvent une fiche (grep src/lib/profil-laden.js : `export function maStartZiel`, sortie `return { ziel: \"keine_akte\", name: null }` ; côté App.jsx, `const maOhneAkte=` le calcule et `tt(\"Kein Mitarbeiter-Datensatz\")` le rend), et il ne se rend QUE tant qu'aucune session n'est posée (`const maOhneAkte=!!account&&!session`) : une fois le routage fait, aucune navigation n'y ramène. CETTE PRÉCONDITION N'A AUCUNE CHAÎNE D'ÉCRAN, vérifié porte par porte : la seule porte de toute l'app qui crée un compte de rôle mitarbeiter est « einladen » des Stammdaten (grep App.jsx : `const inviteMA=`, sous isAdmin), et son `callAdmin({action:\"invite\",…})` attache TOUJOURS `mitarbeiter_id:m.id` d'une fiche existante ; produire l'orphelin exigerait de SUPPRIMER ensuite la fiche d'un compte invité, c'est-à-dire casser le monde de la campagne sur un objet qui n'est pas à nous (règle F). Aucun autre lot du balayage ne le sème. Reste l'écriture directe au pupitre (une ligne `profiles` de rôle mitarbeiter, `mitarbeiter_id` orphelin), hors de portée d'une recette. AUCUN NUMÉRO DE LIGNE dans ce motif : App.jsx est réécrit d'heure en heure par une autre fenêtre, les ancres ci-dessus se greppent."
         },
         {
-          "ok": false,
-          "phrase": "BE|mitarbeiter|mitarbeiter-neue-version · Neue Version — le bandeau de mise à jour : BLOCKED — aucun bandeau de mise à jour n'existe dans l'application, et son remplaçant a été mesuré en place sur cette page (service worker enregistré, actif: true, il contrôle la page: true, aucun ouvrier en attente, build servi: Bc8aVToH) : le composant NeueVersionBanner a été retiré le 06.09.2026 (« l'application doit pouvoir s'actualiser sans demander l'avis d'un utilisateur »), et la nouvelle version est prise sans geste (grep public/sw.js : `await self.skipWaiting();` sans condition à l'installation, `await self.clients.claim();` puis `client.navigate(client.url)` à l'activation ; grep src/main.jsx : `navigator.serviceWorker.register(\"/sw.js\")`, `setInterval(pruefen, 60_000)`, `visibilitychange` — interrogation au chargement, toutes les 60 s et au retour au premier plan). Un banc du dépôt exige que le fichier du bandeau reste absent (grep src/__tests__/vt10f/g8/vt10f-client-update-und-kein-jetzt-senden.test.js : `NeueVersionBanner.jsx\"))).toBe(false)`). La fiche du document (05.09.2026) décrit donc un écran d'avant cette décision : il n'y a pas de geste à jouer, et rien à corriger dans l'application. L'écran a été interrogé dans les six langues des joueurs, pas en allemand seul. Provoquer une vraie mise à jour demanderait de déployer pendant le balayage ; provoquer l'écran du morceau périmé (grep src/components/FaulerBildschirm.jsx : `istVeralteterChunk(fehler)`, seule phrase « Neue Version … » encore en vie) demanderait de faire échouer un chargement, donc une volée d'erreurs de console qu'aucune déclaration du lauf BE n'attend — un rouge de cadre qui masquerait les vrais."
+          "ok": true,
+          "phrase": "BE|mitarbeiter|mitarbeiter-neue-version · Neue Version : la mise à jour sans geste (service worker) : PASS"
         }
       ],
       "mesures": {
         "build_beim_start": {
-          "serviert": "Bc8aVToH",
-          "seite": "Bc8aVToH",
+          "serviert": "C6cFlrZZ",
+          "seite": "C6cFlrZZ",
           "nachgeladen": 0
         },
         "sprache": {
@@ -64,6 +64,24 @@
           "nachher": "de",
           "grund": "déjà dans cette langue"
         },
+        "sw_ruhe": {
+          "ok": true,
+          "navigiert": false,
+          "s": 0.1,
+          "stand": {
+            "seite": "C6cFlrZZ",
+            "marke": "muxthxi3ty6ey",
+            "servi": "C6cFlrZZ",
+            "sw": "da",
+            "aktiv": true,
+            "installing": false,
+            "waiting": false,
+            "build": "C6cFlrZZ",
+            "kontrolliert": true
+          },
+          "servi": "C6cFlrZZ",
+          "wie": "service worker au build de la page (C6cFlrZZ)"
+        },
         "profil_einzig": "mitarbeiter",
         "bloc-be": {
           "profil": "mitarbeiter",
@@ -71,15 +89,92 @@
           "bekannt": 45
         },
         "geste:BE|mitarbeiter|mitarbeiter-sakra-team": {
-          "statut": "BLOCKED",
+          "statut": "PASS",
           "lu": {
+            "carte": {
+              "i": 0,
+              "baustelle": "BE-EL2 Probekasten 2026-10-07",
+              "uhrzeit": "08:00-16:00",
+              "funktion": "150 SA",
+              "sakra": "⭐ Du bist Sakra dieser Schicht (150 SA)",
+              "ich_bin_sakra": true,
+              "kollegen": "👥 Mit: M02 Emre Kaya, M03 Camille Perrin",
+              "bst_pille": "✓ bestätigt",
+              "team_block": true,
+              "zeilen": 2
+            },
+            "coequipier": "M02 Emre Kaya",
+            "deux_meldungen": [
+              {
+                "rang": 1,
+                "picto": "🔴",
+                "bouton": "🔴 abwesend",
+                "ligne_relue": {
+                  "wer": "M02 Emre Kaya",
+                  "knoepfe": [
+                    {
+                      "text": "🟢 anwesend",
+                      "on": false,
+                      "aus": false
+                    },
+                    {
+                      "text": "🔴 abwesend",
+                      "on": true,
+                      "aus": false
+                    }
+                  ]
+                },
+                "ok": true
+              },
+              {
+                "rang": 0,
+                "picto": "🟢",
+                "bouton": "🟢 anwesend",
+                "ligne_relue": {
+                  "wer": "M02 Emre Kaya",
+                  "knoepfe": [
+                    {
+                      "text": "🟢 anwesend",
+                      "on": true,
+                      "aus": false
+                    },
+                    {
+                      "text": "🔴 abwesend",
+                      "on": false,
+                      "aus": false
+                    }
+                  ]
+                },
+                "ok": true
+              }
+            ],
+            "nach_neuladen": {
+              "wer": "M02 Emre Kaya",
+              "knoepfe": [
+                {
+                  "text": "🟢 anwesend",
+                  "on": true,
+                  "aus": false
+                },
+                {
+                  "text": "🔴 abwesend",
+                  "on": false,
+                  "aus": false
+                }
+              ]
+            },
+            "schreibungen": {
+              "ok": true,
+              "sekunden": 4.3,
+              "inFlight": 0
+            },
             "uhr": {
               "heute_vorher": "07",
               "uhr_vorher": {
                 "da": true,
-                "offset": 1132858441,
+                "offset": 1128796725,
                 "ziel": null,
-                "jetzt": "2026-10-07T08:00:07.415Z"
+                "jetzt": "2026-10-07T08:00:10.057Z"
               },
               "schreibungen_vor_dem_sprung": {
                 "ok": true,
@@ -87,8 +182,24 @@
                 "inFlight": 0
               },
               "uhr_gesetzt": "2026-10-08T08:00:00.000Z",
+              "heute_am_kasten": "08",
+              "zeile_vorher": {
+                "wer": "M02 Emre Kaya",
+                "knoepfe": [
+                  {
+                    "text": "🟢 anwesend",
+                    "on": false,
+                    "aus": false
+                  },
+                  {
+                    "text": "🔴 abwesend",
+                    "on": true,
+                    "aus": false
+                  }
+                ]
+              },
               "uhr_zurueck": {
-                "ok": false,
+                "ok": true,
                 "schreibungen": {
                   "ok": true,
                   "sekunden": 0,
@@ -96,36 +207,35 @@
                 },
                 "zurueck": {
                   "ok": true,
-                  "jetzt": "2026-10-07T08:00:09.097Z",
+                  "jetzt": "2026-10-07T08:00:23.502Z",
                   "ziel": null
                 },
-                "heute": null,
+                "heute": "07",
                 "erwartet": "07",
-                "grund": "apres le retour et un rechargement, la colonne du jour porte « null » (attendu « 07 ») ; aucune barre d onglets (nav.tabbar) : ce n est pas la coquille du Mitarbeiter"
+                "grund": ""
               }
             }
           },
-          "grund": "l horloge de la page n a pas pu etre rendue au jour du lauf apres le geste au 08.10 (apres le retour et un rechargement, la colonne du jour porte « null » (attendu « 07 ») ; aucune barre d onglets (nav.tabbar) : ce n est pas la coquille du Mitarbeiter) : les ancres suivantes de ce lot joueraient le mauvais jour, le PASS n est donc pas rendu ; geste : au 08.10, l ecran du Plan n est pas atteint : aucune barre d onglets (nav.tabbar) : ce n est pas la coquille du Mitarbeiter",
+          "grund": "",
           "be": [
             "mitarbeiter-sakra-team"
           ]
         },
         "geste:BE|mitarbeiter|mitarbeiter-kraftstoff-beleg": {
-          "statut": "BLOCKED",
+          "statut": "PASS",
           "lu": {
+            "mitarbeiter": "M01 Jonas Weber",
+            "porte": "🧾 Tankbeleg fehlt (BelegUpload)",
             "marque": "BE2609 mitarbeiter-kraftstoff-anfrage · BE-KS1-A",
-            "carte_a": [
-              {
-                "eingereicht": true,
-                "belegFehlt": false,
-                "belegOk": false,
-                "nachreichen": false,
-                "texte": "⭐ Besonderheit EINGEREICHT 10:00 „Material abholen · BE2609 mitarbeiter-kraftstoff-anfrage · BE-KS1-A“ ● Rheinstr. 5, 64293 Darmstadt ○ Rheinstr. 5, 64293 Darmstadt — BE2609 mitarbeiter-kraftstoff-anf"
-              }
-            ],
-            "anzahl": 11
+            "betrag_hinterlegt": "0,00 €",
+            "karte_vorher": "⭐ Besonderheit ANGENOMMEN 🧾 TANKBELEG FEHLT 10:00 „Material abholen · BE2609 mitarbeiter-kraftstoff-anfrage · BE-KS1-A“ ● Rheinstr. 5, 64293 Darmstadt ○ Rheinstr. 5, 64293 Darmstadt — BE2609 mitarbeiter-kraftstoff-anfrage · BE-KS1-A ◉ Rheinstr. 5, 64293 Darmstadt ≈ 0 km ⇄ Vorschlag: 0,00 € ✓ Freigegeben: 0,00 € Gesendet: 0,00 € 🧾 Tankbeleg fehlt — bitte Foto + Betrag einreichen 📷 Beleg oder PDF hinzufügen KM-STAND",
+            "karte_nachher": "⭐ Besonderheit BELEG ERHALTEN 10:00 „Material abholen · BE2609 mitarbeiter-kraftstoff-anfrage · BE-KS1-A“ ● Rheinstr. 5, 64293 Darmstadt ○ Rheinstr. 5, 64293 Darmstadt — BE2609 mitarbeiter-kraftstoff-anfrage · BE-KS1-A ◉ Rheinstr. 5, 64293 Darmstadt ≈ 0 km ⇄ Vorschlag: 0,00 € ✓ Freigegeben: 0,00 € Gesendet: 0,00 € 💬 Nachrichten zum Tankbeleg (0) ▾ 🧾 Beleg: 0,00 €📎 1➕ Beleg nachreichen",
+            "belegok": "🧾 Beleg: 0,00 €📎 1➕ Beleg nachreichen",
+            "anhaenge": 1,
+            "hinweis": "le montant depose est EXACTEMENT celui que la carte relit comme verse (0,00 € pour la chaine A) : aucun ecart, donc aucune dette",
+            "anker": "mitarbeiter-kraftstoff-beleg"
           },
-          "grund": "la carte « BE2609 mitarbeiter-kraftstoff-anfrage · BE-KS1-A » est la, mais elle ne porte ni « 🧾 Tankbeleg fehlt » ni « ➕ Beleg nachreichen » : elle n est pas encore liberee par le Leitstand (kraftstoff-annehmen, chaine A), ou son Beleg est deja CONTROLE (le nachreichen se ferme a la Prüfung ; kraftstoff-pruefung-wieder-oeffnen le rouvre). Aucune carte de la campagne n est prise a sa place",
+          "grund": "",
           "be": [
             "mitarbeiter-kraftstoff-beleg"
           ]
@@ -160,7 +270,7 @@
               "etat": "kein_schluessel"
             }
           },
-          "grund": "PushOptIn a tranché et rend un message d'état, pas un geste : « Push ist auf diesem Server noch nicht eingerichtet — kommt mit dem neuen Server. ». État mesuré : kein_schluessel — le build servi par le staging n'embarque AUCUNE clé VITE_VAPID_PUBLIC_KEY (support complet, permission non refusée, service worker enregistré : il ne reste que la clé). Geste de Wilfrid : une paire VAPID (clé publique dans .env.staging au build, npm run build:staging puis deploy:staging ; clé privée VAPID_PRIVATE_KEY, VAPID_PUBLIC_KEY, VAPID_SUBJECT et PUSH_DISPATCH_SECRET en secrets de l'Edge Function push-dispatch du projet Supabase du staging, fonction déployée). Aucune de ces clés n'existe aujourd'hui, ni en staging ni en production (.env, .env.staging : aucune entrée VAPID). L'application le dit correctement ; l'acte (s'abonner, puis se désabonner) ne se joue qu'une fois ce manque levé",
+          "grund": "PushOptIn a tranché et rend un message d'état, pas un geste : « Push ist auf diesem Server noch nicht eingerichtet — kommt mit dem neuen Server. ». État mesuré : kein_schluessel — le build servi par le staging n'embarque AUCUNE clé VITE_VAPID_PUBLIC_KEY (support complet, permission non refusée, service worker enregistré : il ne reste que la clé, lue par push.js dans `import.meta.env`). Geste de Wilfrid : une paire VAPID ; la clé PUBLIQUE dans .env (le build unique `npm run build` ne lit pas .env.staging, et il sert les deux mondes : elle partira aussi en production au prochain déploiement de production), puis `npm run deploy:staging` et BE-BUILD.txt refixé ; la clé privée, VAPID_PUBLIC_KEY, VAPID_SUBJECT et PUSH_DISPATCH_SECRET en secrets de l'Edge Function push-dispatch du projet Supabase du staging, fonction déployée (--no-verify-jwt). Aucune de ces clés n'existe aujourd'hui. L'application le dit correctement ; l'acte (s'abonner, puis se désabonner) ne se joue qu'une fois ce manque levé",
           "be": [
             "mitarbeiter-push"
           ]
@@ -231,7 +341,7 @@
             "assistent": {
               "da": false,
               "modale": 0,
-              "wartete_s": 8.4
+              "wartete_s": 8.3
             },
             "haus": {
               "tabbar": 6,
@@ -260,7 +370,7 @@
               "zurueck_auf_plan": true
             }
           },
-          "grund": "l'assistant de bienvenue n'est pas monté, et l'écran a été regardé 8.4 s : il ne s'ouvre que pour une fiche dont `setupOk` est ABSENT (grep src/legacy/App.jsx : `me&&!me.setupOk&&!nurLesen`), le semis de la campagne le pose à true sur les quinze fiches (grep src/modules/einsatzsteuerung/saat.js : l'unique `setupOk: true`), et l'assistant le repose lui-même en partant (grep App.jsx : `function FirstLogin`, son `const patch=(extra)=>`) — 1/7 champ(s) porté(s) par l'onglet Profil. AUCUNE porte de l'écran du Mitarbeiter ne remet setupOk à zéro : ses six tuiles (grep App.jsx : `<nav className=\"tabbar\">`) n'ouvrent ni les Stammdaten ni le mode démo. LA CHAÎNE EXISTE ET ELLE APPARTIENT AU PROFIL MASTER (ou chefin), entièrement jouable à l'écran et sans toucher le monde : Stammdaten → la section `t=\"DEMO-MODUS\"` (rendue sous isAdmin) → le bouton `tt(\"Demo-Modus starten\")` et sa question → `const setDemoMode=` → barre de démo → sélecteur → l'entrée `tt(\"Neuer Mitarbeiter (Einrichtung)\")` du DemoRolePicker → `const applyDemoRole=`, branche `if(v===\"new\")`, qui pose setupOk:false sur le premier Mitarbeiter des DONNÉES DE DÉMONSTRATION (grep src/lib/demoData.js) et ouvre l'assistant. Le mode démo coupe le magasin du vrai monde (grep src/lib/storage.js : `export function setDemo(v)`, `if(DEMO)return withFallback(MEM[key],fb)` pour la lecture, `if(DEMO){meldeSchreiben(key);return;}` pour l'écriture qui ne part pas) et la porte de retour est visible et active dans le même écran (le « ✕ » de la barre, grep App.jsx : `className=\"demo-exit\"`). L'autre chaîne, celle du monde réel (fiche neuve sans setupOk, grep `const neuerMitarbeiterMitSpur=`, puis « einladen », grep `const inviteMA=`), finit par une CONNEXION : une recette ne tape jamais de mot de passe (REZEPTE §1.3). Ce lot reste donc BLOCKED, la chaîne est à porter par un lot master-* ou gf-*. AUCUN NUMÉRO DE LIGNE dans ce motif : une autre fenêtre réécrit App.jsx d'heure en heure, et un numéro écrit ici serait faux avant d'être lu.",
+          "grund": "l'assistant de bienvenue n'est pas monté, et l'écran a été regardé 8.3 s : il ne s'ouvre que pour une fiche dont `setupOk` est ABSENT (grep src/legacy/App.jsx : `me&&!me.setupOk&&!nurLesen`), le semis de la campagne le pose à true sur les quinze fiches (grep src/modules/einsatzsteuerung/saat.js : l'unique `setupOk: true`), et l'assistant le repose lui-même en partant (grep App.jsx : `function FirstLogin`, son `const patch=(extra)=>`) — 1/7 champ(s) porté(s) par l'onglet Profil. AUCUNE porte de l'écran du Mitarbeiter ne remet setupOk à zéro : ses six tuiles (grep App.jsx : `<nav className=\"tabbar\">`) n'ouvrent ni les Stammdaten ni le mode démo. LA CHAÎNE EXISTE ET ELLE APPARTIENT AU PROFIL MASTER (ou chefin), entièrement jouable à l'écran et sans toucher le monde : Stammdaten → la section `t=\"DEMO-MODUS\"` (rendue sous isAdmin) → le bouton `tt(\"Demo-Modus starten\")` et sa question → `const setDemoMode=` → barre de démo → sélecteur → l'entrée `tt(\"Neuer Mitarbeiter (Einrichtung)\")` du DemoRolePicker → `const applyDemoRole=`, branche `if(v===\"new\")`, qui pose setupOk:false sur le premier Mitarbeiter des DONNÉES DE DÉMONSTRATION (grep src/lib/demoData.js) et ouvre l'assistant. Le mode démo coupe le magasin du vrai monde (grep src/lib/storage.js : `export function setDemo(v)`, `if(DEMO)return withFallback(MEM[key],fb)` pour la lecture, `if(DEMO){meldeSchreiben(key);return;}` pour l'écriture qui ne part pas) et la porte de retour est visible et active dans le même écran (le « ✕ » de la barre, grep App.jsx : `className=\"demo-exit\"`). L'autre chaîne, celle du monde réel (fiche neuve sans setupOk, grep `const neuerMitarbeiterMitSpur=`, puis « einladen », grep `const inviteMA=`), finit par une CONNEXION : une recette ne tape jamais de mot de passe (REZEPTE §1.3). Ce lot reste donc BLOCKED, la chaîne est à porter par un lot master-* ou gf-*. AUCUN NUMÉRO DE LIGNE dans ce motif : une autre fenêtre réécrit App.jsx d'heure en heure, et un numéro écrit ici serait faux avant d'être lu.",
           "be": [
             "mitarbeiter-erstlogin"
           ]
@@ -295,7 +405,7 @@
           ]
         },
         "geste:BE|mitarbeiter|mitarbeiter-neue-version": {
-          "statut": "BLOCKED",
+          "statut": "PASS",
           "lu": {
             "session": "app du Mitarbeiter montée",
             "gelesen": {
@@ -311,21 +421,78 @@
                 "wartend": false,
                 "installiert": false,
                 "build": {
-                  "sw": "Bc8aVToH",
+                  "sw": "C6cFlrZZ",
                   "cache": "josan-cockpit-v2"
                 }
               },
               "hakenImFenster": []
+            },
+            "versionen": {
+              "erste": {
+                "s": 0,
+                "seite": "C6cFlrZZ",
+                "sw": "C6cFlrZZ",
+                "gedient": "C6cFlrZZ",
+                "kontrolliert": true,
+                "wartend": false
+              },
+              "letzte": {
+                "s": 0,
+                "seite": "C6cFlrZZ",
+                "sw": "C6cFlrZZ",
+                "gedient": "C6cFlrZZ",
+                "kontrolliert": true,
+                "wartend": false
+              },
+              "messungen": 1,
+              "beobachtet": [
+                {
+                  "s": 0,
+                  "seite": "C6cFlrZZ",
+                  "sw": "C6cFlrZZ",
+                  "gedient": "C6cFlrZZ",
+                  "kontrolliert": true,
+                  "wartend": false
+                }
+              ],
+              "sekunden": 0
+            },
+            "nach_update": {
+              "anstoss": {
+                "ok": true
+              },
+              "builds": {
+                "seite": "C6cFlrZZ",
+                "gedient": "C6cFlrZZ",
+                "sw": "C6cFlrZZ",
+                "kontrolliert": true,
+                "aktiv": true,
+                "wartend": false
+              },
+              "angebotsknoepfe": [],
+              "fauler_bildschirm": false
+            },
+            "bewiesen": {
+              "build": "C6cFlrZZ",
+              "seite_gleich_worker_gleich_gedient": true,
+              "worker": {
+                "aktiv": true,
+                "kontrolliert": true,
+                "wartend": false,
+                "cache": "josan-cockpit-v2"
+              },
+              "stille_aktualisierung_beobachtet": "rien a mettre a jour pendant la mesure : la page executait deja le build servi",
+              "bandeau": "aucun bouton de mise a jour, dans les six langues des joueurs, avant comme apres reg.update()"
             }
           },
-          "grund": "aucun bandeau de mise à jour n'existe dans l'application, et son remplaçant a été mesuré en place sur cette page (service worker enregistré, actif: true, il contrôle la page: true, aucun ouvrier en attente, build servi: Bc8aVToH) : le composant NeueVersionBanner a été retiré le 06.09.2026 (« l'application doit pouvoir s'actualiser sans demander l'avis d'un utilisateur »), et la nouvelle version est prise sans geste (grep public/sw.js : `await self.skipWaiting();` sans condition à l'installation, `await self.clients.claim();` puis `client.navigate(client.url)` à l'activation ; grep src/main.jsx : `navigator.serviceWorker.register(\"/sw.js\")`, `setInterval(pruefen, 60_000)`, `visibilitychange` — interrogation au chargement, toutes les 60 s et au retour au premier plan). Un banc du dépôt exige que le fichier du bandeau reste absent (grep src/__tests__/vt10f/g8/vt10f-client-update-und-kein-jetzt-senden.test.js : `NeueVersionBanner.jsx\"))).toBe(false)`). La fiche du document (05.09.2026) décrit donc un écran d'avant cette décision : il n'y a pas de geste à jouer, et rien à corriger dans l'application. L'écran a été interrogé dans les six langues des joueurs, pas en allemand seul. Provoquer une vraie mise à jour demanderait de déployer pendant le balayage ; provoquer l'écran du morceau périmé (grep src/components/FaulerBildschirm.jsx : `istVeralteterChunk(fehler)`, seule phrase « Neue Version … » encore en vie) demanderait de faire échouer un chargement, donc une volée d'erreurs de console qu'aucune déclaration du lauf BE n'attend — un rouge de cadre qui masquerait les vrais.",
+          "grund": "",
           "be": [
             "mitarbeiter-neue-version"
           ]
         }
       },
       "console_erreurs": [],
-      "ladungen": 7
+      "ladungen": 8
     }
   ],
   "verdict": "ROUGE",
@@ -337,10 +504,11 @@
     "lebt": true,
     "grund": "la coquille du Mitarbeiter est rendue (.maapp / nav.tabbar) : l'app ne se rend pas sans session",
     "zustand": "angemeldet_ma",
-    "sekunden": 3.8,
+    "sekunden": 1.6,
     "gesehen": {
       "seitenleiste": false,
       "maApp": true,
+      "maOhneAkte": false,
       "profilwahl": false,
       "anmeldeformular": false,
       "neuesPasswort": false,
@@ -358,7 +526,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-24T06:15:09.000Z",
+    "echeance": "2026-09-24T07:13:57.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"
@@ -377,12 +545,12 @@
   },
   "takt_couloir_a_min": 180,
   "ladungen": {
-    "app": 8,
+    "app": 9,
     "garde": 1,
     "fremd": 0,
     "sondes_die_luden": 1,
-    "je_sonde": 7,
-    "hochrechnung_je_tag": 64,
+    "je_sonde": 8,
+    "hochrechnung_je_tag": 72,
     "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
     "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
   }

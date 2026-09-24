@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-24T05:27:08.812Z",
+  "joue_le": "2026-09-24T06:38:21.707Z",
   "rapport": "VT2609-RZ-projektmanager-rz-be-projektmanager.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-projektmanager --filtre rz-be-projektmanager",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -25,13 +25,13 @@
         },
         {
           "ok": false,
-          "phrase": "4 erreur(s) console qu'aucune declaration n'attendait — la premiere : Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen"
+          "phrase": "2 erreur(s) console qu'aucune declaration n'attendait — la premiere : Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen"
         }
       ],
       "mesures": {
         "build_beim_start": {
-          "serviert": "Bc8aVToH",
-          "seite": "Bc8aVToH",
+          "serviert": "C6cFlrZZ",
+          "seite": "C6cFlrZZ",
           "nachgeladen": 0
         },
         "sprache": {
@@ -45,18 +45,18 @@
           "navigiert": false,
           "s": 0.1,
           "stand": {
-            "seite": "Bc8aVToH",
-            "marke": "muxti2pyv0bw6",
-            "servi": "Bc8aVToH",
+            "seite": "C6cFlrZZ",
+            "marke": "muxti027y4fsv",
+            "servi": "C6cFlrZZ",
             "sw": "da",
             "aktiv": true,
             "installing": false,
             "waiting": false,
-            "build": "Bc8aVToH",
+            "build": "C6cFlrZZ",
             "kontrolliert": true
           },
-          "servi": "Bc8aVToH",
-          "wie": "service worker au build de la page (Bc8aVToH)"
+          "servi": "C6cFlrZZ",
+          "wie": "service worker au build de la page (C6cFlrZZ)"
         },
         "bloc-be": {
           "profil": "projektmanager",
@@ -72,7 +72,7 @@
           "statut": "BLOCKED",
           "lu": {
             "register": [
-              "▸ — ohne Kunde — · 2 Baustelle(n) · 6 Schichten",
+              "▸ — ohne Kunde — · 2 Baustelle(n) · 7 Schichten",
               "▸ AVG Karlsruhe · 1 Baustelle(n) · 33 Schichten",
               "▸ DB InfraGO · RB Mitte · 1 Baustelle(n) · 37 Schichten",
               "▸ DB InfraGO · RB Süd · 1 Baustelle(n) · 32 Schichten",
@@ -93,15 +93,9 @@
           "be": [
             "pm-baustellen-uebernehmen"
           ]
-        },
-        "schreibungen_vor_schliessen": {
-          "sekunden": 5.7,
-          "noch_in_flug": 0
         }
       },
       "console_erreurs": [
-        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
-        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
         "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
         "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen"
       ],
@@ -117,7 +111,7 @@
     "lebt": true,
     "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
     "zustand": "angemeldet",
-    "sekunden": 2,
+    "sekunden": 2.2,
     "gesehen": {
       "seitenleiste": true,
       "maApp": false,
@@ -139,7 +133,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-24T06:27:10.000Z",
+    "echeance": "2026-09-24T07:38:23.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"
