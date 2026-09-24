@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-24T03:06:09.532Z",
+  "joue_le": "2026-09-24T09:25:49.903Z",
   "rapport": "VT2609-RZ-m01-rz-be-material.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m01 --filtre rz-be-material",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -20,8 +20,8 @@
           "phrase": "compte Mitarbeiter : la coquille .maapp / nav.tabbar n'a ni barre latérale ni bascule de profil, rien à assurer"
         },
         {
-          "ok": false,
-          "phrase": "BE|material|material-ma-mitnehmen · Mitarbeiter › Material — « ➡ Mitnehmen » (scan QR pour prendre) : BLOCKED — la fiche n offre pas « ➡ Mitnehmen (auf die Baustelle) » : le salarie detient deja cet article, ou l unite est chez quelqu un d autre"
+          "ok": true,
+          "phrase": "BE|material|material-ma-mitnehmen · Mitarbeiter › Material — « ➡ Mitnehmen » (scan QR pour prendre) : PASS"
         },
         {
           "ok": true,
@@ -29,17 +29,13 @@
         },
         {
           "ok": false,
-          "phrase": "BE|material|material-ma-uebergabe-bestaetigen · Mitarbeiter › Material — « Übergabe am Einsatzort bestätigen » (Alles  : BLOCKED — la section « 📍 ÜBERGABE AM EINSATZORT BESTÄTIGEN » n est pas rendue : aucune remise n attend la reponse de ce salarie. Precondition a fabriquer d abord, sous le profil material : Material-QR › 📦 Artikel › « Ausgeben / Zurücknehmen » › Übergabeart = « Am Ausgabeort ablegen — spätere Bestätigung » (photo Pflicht), Empfänger = ce salarie, article « BE-MAT4 Verlustprobe 2026-10-07 ». `uebergabeNochUnterwegs` filtre les cartes : une remise deja rentree ne se propose plus (n°311)"
-        },
-        {
-          "ok": true,
-          "phrase": "BE|material|material-ma-mein-verlauf · Mitarbeiter › Material — « Mein Verlauf » (lecture personnelle) : PASS"
+          "phrase": "BE|material|material-ma-uebergabe-bestaetigen · Mitarbeiter › Material — « Übergabe am Einsatzort bestätigen » (Alles  : BLOCKED — la section « 📍 ÜBERGABE AM EINSATZORT BESTÄTIGEN » n est pas rendue : aucune remise n attend la reponse de ce salarie. Precondition a fabriquer d abord, sous le profil material : Material-QR › 📦 Artikel › « Ausgeben / Zurücknehmen » › Übergabeart = « Am Ausgabeort ablegen — spätere Bestätigung » (photo Pflicht), Empfänger = ce salarie, article « BE-MAT4 Verlustprobe 2026-10-07 ». `uebergabeNochUnterwegs` filtre les cartes : une remise deja rentree ne se propose plus (n°311). Le semoir SAAT material:ma-uebergabe-saat (ce lot) la depose en tete de tour (Notiz « BE-MAT4-UEB 2026-10-07 ») quand cette ancre n est pas PASS : son registre SAAT-BE-material.jsonl dit s il a ete joue"
         }
       ],
       "mesures": {
         "build_beim_start": {
-          "serviert": "Bc8aVToH",
-          "seite": "Bc8aVToH",
+          "serviert": "DhlQMt9P",
+          "seite": "DhlQMt9P",
           "nachgeladen": 0
         },
         "sprache": {
@@ -48,23 +44,122 @@
           "nachher": "de",
           "grund": "déjà dans cette langue"
         },
+        "sw_ruhe": {
+          "ok": true,
+          "navigiert": false,
+          "s": 0.3,
+          "stand": {
+            "seite": "DhlQMt9P",
+            "marke": "muxthy3bhhvbr",
+            "servi": "DhlQMt9P",
+            "sw": "da",
+            "aktiv": true,
+            "installing": false,
+            "waiting": false,
+            "build": "DhlQMt9P",
+            "kontrolliert": true
+          },
+          "servi": "DhlQMt9P",
+          "wie": "service worker au build de la page (DhlQMt9P)"
+        },
         "profil_einzig": "mitarbeiter",
         "bloc-be": {
           "profil": "material",
-          "gefragt": 4,
+          "gefragt": 3,
           "bekannt": 40
         },
         "geste:BE|material|material-ma-mitnehmen": {
-          "statut": "BLOCKED",
+          "statut": "PASS",
           "lu": {
-            "kandidat": {
-              "ok": true,
+            "artikel": "BE-MAT4 Verlustprobe 2026-10-07",
+            "code": "M-D288C3",
+            "gescannt": "M-D288C3-001",
+            "einheit": "001",
+            "versuche": [
+              {
+                "code": "M-D288C3",
+                "angebot": {
+                  "da": false,
+                  "aus": false,
+                  "titel": ""
+                }
+              },
+              {
+                "code": "M-D288C3-001",
+                "titel": "📦 BE-MAT4 Verlustprobe 2026-10-07 · Einheit 1",
+                "angebot": {
+                  "da": true,
+                  "aus": false,
+                  "titel": ""
+                },
+                "code_relu": true
+              }
+            ],
+            "karteVor": {
               "name": "BE-MAT4 Verlustprobe 2026-10-07",
               "code": "M-D288C3",
-              "woGelesen": "QR de la carte « NOCH BEI MIR »"
-            }
+              "baustelle": "BE-EL2 Probekasten 2026-10-07",
+              "menge": "2",
+              "meta": "🚧 BE-EL2 Probekasten 2026-10-07 🕒 seit 07.10.2026, 10:06",
+              "info": "",
+              "pruefung": false,
+              "pruefungText": "",
+              "zurueckKnopf": true,
+              "zurueckGesperrt": false,
+              "annehmenGesperrt": false
+            },
+            "baustelle": "BE-EL2 Probekasten 2026-10-07",
+            "notiz": "BE-MAT4-MITNEHMEN-MUFBUQB1",
+            "karteNochBeiMir": {
+              "name": "BE-MAT4 Verlustprobe 2026-10-07",
+              "code": "M-D288C3",
+              "baustelle": "BE-EL2 Probekasten 2026-10-07",
+              "menge": "3",
+              "meta": "🚧 BE-EL2 Probekasten 2026-10-07 🕒 seit 07.10.2026, 10:06",
+              "info": "",
+              "pruefung": false,
+              "pruefungText": "",
+              "zurueckKnopf": true,
+              "zurueckGesperrt": false,
+              "annehmenGesperrt": false
+            },
+            "kacheln": [
+              {
+                "wert": "4",
+                "was": "offene Positionen"
+              },
+              {
+                "wert": "8",
+                "was": "Teile bei dir"
+              },
+              {
+                "wert": "3",
+                "was": "Baustellen"
+              },
+              {
+                "wert": "0",
+                "was": "in Prüfung"
+              }
+            ],
+            "verlaufZeile": {
+              "zeichen": "➡",
+              "name": "BE-MAT4 Verlustprobe 2026-10-07",
+              "text": "➡ BE-MAT4 Verlustprobe 2026-10-07 mitgenommen · BE-EL2 Probekasten 2026-10-07 Zustand: einsatzbereit · BE-MAT4-MITNEHMEN-MUFBUQB1 1 07.10.2026, 10:00",
+              "storno": false,
+              "pruefer": false,
+              "menge": "1",
+              "zeit": "07.10.2026, 10:00"
+            },
+            "verlaufVor": 20,
+            "verlaufNach": 21,
+            "toasts": [
+              {
+                "typ": "ok",
+                "text": "✓ Mitgenommen · 1"
+              }
+            ]
           },
-          "grund": "la fiche n offre pas « ➡ Mitnehmen (auf die Baustelle) » : le salarie detient deja cet article, ou l unite est chez quelqu un d autre",
+          "grund": "",
           "be": [
             "material-ma-mitnehmen"
           ]
@@ -74,7 +169,7 @@
           "lu": {
             "artikel": "BE-MAT4 Verlustprobe 2026-10-07",
             "baustelle": "BE-EL2 Probekasten 2026-10-07",
-            "notiz": "BE-MAT4-RUECK-MUEYA96E",
+            "notiz": "BE-MAT4-RUECK-MUFBV3NW",
             "bordOhneFoto": {
               "gesperrt": true,
               "titel": "Noch ein Foto des Materials — ohne Foto kann die Rückgabe nicht geprüft werden."
@@ -82,7 +177,7 @@
             "verlaufZeile": {
               "zeichen": "✓",
               "name": "BE-MAT4 Verlustprobe 2026-10-07",
-              "text": "✓ BE-MAT4 Verlustprobe 2026-10-07 Rückgabe in Prüfung · BE-EL2 Probekasten 2026-10-07 📎 vt2609-be-mat4-rueckgabe-1790219191089.png Zustand: einsatzbereit · BE-MAT4-RUECK-MUEYA96E 1 07.10.2026, 10:00",
+              "text": "✓ BE-MAT4 Verlustprobe 2026-10-07 Rückgabe in Prüfung · BE-EL2 Probekasten 2026-10-07 📎 vt2609-be-mat4-rueckgabe-1790241998726.png Zustand: einsatzbereit · BE-MAT4-RUECK-MUFBV3NW 1 07.10.2026, 10:00",
               "storno": false,
               "pruefer": false,
               "menge": "1",
@@ -92,7 +187,7 @@
               "name": "BE-MAT4 Verlustprobe 2026-10-07",
               "code": "M-D288C3",
               "baustelle": "BE-EL2 Probekasten 2026-10-07",
-              "menge": "2",
+              "menge": "3",
               "meta": "🚧 BE-EL2 Probekasten 2026-10-07 🕒 seit 07.10.2026, 10:06",
               "info": "",
               "pruefung": true,
@@ -100,6 +195,10 @@
               "zurueckKnopf": true,
               "zurueckGesperrt": false,
               "annehmenGesperrt": false
+            },
+            "pruefungAufDerKarte": {
+              "vorher": 0,
+              "nachher": 1
             },
             "kachelInPruefungVor": 0,
             "kachelInPruefungNach": 1,
@@ -125,7 +224,7 @@
                 "was": "offene Positionen"
               },
               {
-                "wert": "7",
+                "wert": "8",
                 "was": "Teile bei dir"
               },
               {
@@ -140,121 +239,14 @@
             "meine": 4,
             "gefundeneUebergaben": []
           },
-          "grund": "la section « 📍 ÜBERGABE AM EINSATZORT BESTÄTIGEN » n est pas rendue : aucune remise n attend la reponse de ce salarie. Precondition a fabriquer d abord, sous le profil material : Material-QR › 📦 Artikel › « Ausgeben / Zurücknehmen » › Übergabeart = « Am Ausgabeort ablegen — spätere Bestätigung » (photo Pflicht), Empfänger = ce salarie, article « BE-MAT4 Verlustprobe 2026-10-07 ». `uebergabeNochUnterwegs` filtre les cartes : une remise deja rentree ne se propose plus (n°311)",
+          "grund": "la section « 📍 ÜBERGABE AM EINSATZORT BESTÄTIGEN » n est pas rendue : aucune remise n attend la reponse de ce salarie. Precondition a fabriquer d abord, sous le profil material : Material-QR › 📦 Artikel › « Ausgeben / Zurücknehmen » › Übergabeart = « Am Ausgabeort ablegen — spätere Bestätigung » (photo Pflicht), Empfänger = ce salarie, article « BE-MAT4 Verlustprobe 2026-10-07 ». `uebergabeNochUnterwegs` filtre les cartes : une remise deja rentree ne se propose plus (n°311). Le semoir SAAT material:ma-uebergabe-saat (ce lot) la depose en tete de tour (Notiz « BE-MAT4-UEB 2026-10-07 ») quand cette ancre n est pas PASS : son registre SAAT-BE-material.jsonl dit s il a ete joue",
           "be": [
             "material-ma-uebergabe-bestaetigen"
           ]
         },
-        "geste:BE|material|material-ma-mein-verlauf": {
-          "statut": "PASS",
-          "lu": {
-            "titel": "MEIN VERLAUF (18)",
-            "anzahl": 18,
-            "familien": {
-              "mitgenommen": 11,
-              "entlastet": 5,
-              "pruefung": 2
-            },
-            "mitStornoVermerk": 3,
-            "mitPruefer": 2,
-            "ersteZeilen": [
-              {
-                "zeichen": "➡",
-                "name": "VT2609 ATWS-Set",
-                "text": "➡ VT2609 ATWS-Set mitgenommen · VT2609-B01 Frankfurt Zustand: einsatzbereit 1 07.10.2026, 10:08",
-                "storno": false,
-                "pruefer": false,
-                "menge": "1",
-                "zeit": "07.10.2026, 10:08"
-              },
-              {
-                "zeichen": "➡",
-                "name": "BE-MAT4 Verlustprobe 2026-10-07",
-                "text": "➡ BE-MAT4 Verlustprobe 2026-10-07 mitgenommen · BE-EL2 Probekasten 2026-10-07 Zustand: einsatzbereit 4 07.10.2026, 10:06",
-                "storno": false,
-                "pruefer": false,
-                "menge": "4",
-                "zeit": "07.10.2026, 10:06"
-              },
-              {
-                "zeichen": "↩",
-                "name": "VT2609 Absperrmaterial",
-                "text": "↩ VT2609 Absperrmaterial zurückgebracht · VT2609-B01 Frankfurt Prüfer: p-rolle-material@josan-test.invalid 📎 be-rueckgabe.png Zustand: einsatzbereit 1 07.10.2026, 10:05",
-                "storno": false,
-                "pruefer": true,
-                "menge": "1",
-                "zeit": "07.10.2026, 10:05"
-              },
-              {
-                "zeichen": "✓",
-                "name": "VT2609 Absperrmaterial",
-                "text": "✓ VT2609 Absperrmaterial Rückgabe akzeptiert · VT2609-B01 Frankfurt Prüfer: p-rolle-material@josan-test.invalid 📎 be-rueckgabe.png Zustand: einsatzbereit 1 07.10.2026, 10:05",
-                "storno": false,
-                "pruefer": true,
-                "menge": "1",
-                "zeit": "07.10.2026, 10:05"
-              },
-              {
-                "zeichen": "➡",
-                "name": "VT2609 Verbrauchsmaterial",
-                "text": "➡ VT2609 Verbrauchsmaterial mitgenommen · BE-EL2 Probekasten 2026-10-07 ⊘ storniert · BE-MAT2 Storno der Position 2026-10-07 Zustand: einsatzbereit · Transfer VT2609-B07 Kaiserslautern → BE-EL2 Probekasten 2026-10-07 — BE-MAT3 Transfer Nr. 1790199846655 · Materialpruefung 2026-10-07 2 07.10.2026, 10:05",
-                "storno": true,
-                "pruefer": false,
-                "menge": "2",
-                "zeit": "07.10.2026, 10:05"
-              },
-              {
-                "zeichen": "➡",
-                "name": "BE-MAT4 Verlustprobe 2026-10-07",
-                "text": "➡ BE-MAT4 Verlustprobe 2026-10-07 mitgenommen · BE-EL2 Probekasten 2026-10-07 Zustand: defekt · Schaden — BE-MAT4-SCHADEN-MUEY8FX9 1 07.10.2026, 10:05",
-                "storno": false,
-                "pruefer": false,
-                "menge": "1",
-                "zeit": "07.10.2026, 10:05"
-              },
-              {
-                "zeichen": "➡",
-                "name": "BE-MAT4 Verlustprobe 2026-10-07",
-                "text": "➡ BE-MAT4 Verlustprobe 2026-10-07 mitgenommen · BE-EL2 Probekasten 2026-10-07 Zustand: verloren · Verlust — BE-MAT4-VERLUST-MUEY7XMN 1 07.10.2026, 10:04",
-                "storno": false,
-                "pruefer": false,
-                "menge": "1",
-                "zeit": "07.10.2026, 10:04"
-              },
-              {
-                "zeichen": "↩",
-                "name": "VT2609 Verbrauchsmaterial",
-                "text": "↩ VT2609 Verbrauchsmaterial zurückgebracht · BE-EL2 Probekasten 2026-10-07 Zustand: einsatzbereit · BE-MAT2 2026-10-07 1 07.10.2026, 10:04",
-                "storno": false,
-                "pruefer": false,
-                "menge": "1",
-                "zeit": "07.10.2026, 10:04"
-              }
-            ],
-            "kacheln": [
-              {
-                "wert": "4",
-                "was": "offene Positionen"
-              },
-              {
-                "wert": "7",
-                "was": "Teile bei dir"
-              },
-              {
-                "wert": "3",
-                "was": "Baustellen"
-              },
-              {
-                "wert": "1",
-                "was": "in Prüfung"
-              }
-            ],
-            "nochBeiMir": 4
-          },
-          "grund": "",
-          "be": [
-            "material-ma-mein-verlauf"
-          ]
+        "schreibungen_vor_schliessen": {
+          "sekunden": 2.7,
+          "noch_in_flug": 0
         }
       },
       "console_erreurs": [],
@@ -270,10 +262,11 @@
     "lebt": true,
     "grund": "la coquille du Mitarbeiter est rendue (.maapp / nav.tabbar) : l'app ne se rend pas sans session",
     "zustand": "angemeldet_ma",
-    "sekunden": 2.1,
+    "sekunden": 4.8,
     "gesehen": {
       "seitenleiste": false,
       "maApp": true,
+      "maOhneAkte": false,
       "profilwahl": false,
       "anmeldeformular": false,
       "neuesPasswort": false,
@@ -291,7 +284,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-24T04:06:12.000Z",
+    "echeance": "2026-09-24T10:25:59.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"

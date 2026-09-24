@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-24T07:44:24.546Z",
+  "joue_le": "2026-09-24T08:30:42.715Z",
   "rapport": "VT2609-RZ-fahrgemeinschaft-rz-be-fahrgemeinschaft.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-fahrgemeinschaft --filtre rz-be-fahrgemeinschaft",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -9,25 +9,254 @@
     {
       "nom": "rz-be-fahrgemeinschaft",
       "origine": "VT2609 · bloc BE (BE-PLAN.json, profil fahrgemeinschaft)",
-      "verdict": "UEBERSPRUNGEN",
-      "assertions": [],
-      "mesures": {},
-      "console_erreurs": [],
-      "motif": "SANS MESURE : ecran INDECIS apres 311.9 s (etat « unentschieden »), JETON VALIDE dans le profil (jeton perime, mais son refresh_token permet de le relever) — l'app n'a pas fini de se poser, la session n'est PAS declaree absente et aucun vert ne se rend sur ce lauf (K-1713)",
-      "ohne_messung": true
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "Administrator actif"
+        },
+        {
+          "ok": false,
+          "phrase": "BE|fahrgemeinschaft|fg-fahrer-wechseln · Vorschläge › 🔁 Fahrer wechseln : FAIL — le conducteur est passe a « M04 Oliver Grant », qui n a PAS de permis au dossier. La fiche annonce un refus categorique : la porte ne s est pas fermee (le conducteur d origine a ete remis)"
+        },
+        {
+          "ok": false,
+          "phrase": "4 erreur(s) console qu'aucune declaration n'attendait — la premiere : Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen"
+        }
+      ],
+      "mesures": {
+        "build_beim_start": {
+          "serviert": "DhlQMt9P",
+          "seite": "DhlQMt9P",
+          "nachgeladen": 0
+        },
+        "sprache": {
+          "gesetzt": false,
+          "vorher": "de",
+          "nachher": "de",
+          "grund": "déjà dans cette langue"
+        },
+        "sw_ruhe": {
+          "ok": true,
+          "navigiert": false,
+          "s": 0.3,
+          "stand": {
+            "seite": "DhlQMt9P",
+            "marke": "muxti1z079mi7",
+            "servi": "DhlQMt9P",
+            "sw": "da",
+            "aktiv": true,
+            "installing": false,
+            "waiting": false,
+            "build": "DhlQMt9P",
+            "kontrolliert": true
+          },
+          "servi": "DhlQMt9P",
+          "wie": "service worker au build de la page (DhlQMt9P)"
+        },
+        "bloc-be": {
+          "profil": "fahrgemeinschaft",
+          "gefragt": 1,
+          "bekannt": 18
+        },
+        "navi_wahl_unterkunft_fahrten_fahrgemeinschaft": {
+          "wo": "gruppe",
+          "imGruppe": 2,
+          "imMenu": 16
+        },
+        "geste:BE|fahrgemeinschaft|fg-fahrer-wechseln": {
+          "statut": "FAIL",
+          "lu": {
+            "tag": "2026-10-08",
+            "punkt": "VT2609-BE-FG1 2026-10-08 #1",
+            "vorbedingung": "carte de la recette « VT2609-BE-FG1 2026-10-08 #1 » reprise de « ÄNDERUNG ERFORDERLICH » par ses propres portes (wieder-aktivieren) ; la porte de retour est prouvee par le bouton ↺ lui meme (meme garde `darfIchSchreiben`, meme verrou du mois que ↩)",
+            "trouvee": {
+              "klasse": "wchip amber",
+              "text": "ÄNDERUNG ERFORDERLICH"
+            },
+            "alter_fahrer": "M01 Jonas Weber",
+            "mitfahrer": [
+              "M02 Emre Kaya"
+            ],
+            "kandidaten_moeglich": [
+              "M03 Camille Perrin",
+              "M09 Mehmet Yıldız",
+              "M11 Sarah Collins",
+              "M13 Piotr Zieliński",
+              "M01 Jonas Weber",
+              "M14 Stefan Huber",
+              "M05 Lukas Brandt",
+              "M07 Kamil Nowak"
+            ],
+            "ohne_schein_moeglich": [
+              "M02 Emre Kaya",
+              "M04 Oliver Grant",
+              "M06 Andrei Popescu",
+              "M08 Léa Martin",
+              "M10 Tobias Reim",
+              "M12 Ioana Dumitru",
+              "M15 Burak Şahin"
+            ],
+            "bord": {
+              "kandidat": "M04 Oliver Grant",
+              "geste": "fahrer-wechseln",
+              "ok": true,
+              "gespielt": true,
+              "dauer_s": 3.8,
+              "fehler": null,
+              "boites": [
+                "Neuer Fahrer? (Name aus der Stammliste)",
+                "Warum wechselt der Fahrer? (Pflicht)"
+              ],
+              "grund": "",
+              "karte": {
+                "id": "e82e9cc1-5e15-45d6-bc22-4d8dc8734179",
+                "status": {
+                  "klasse": "wchip green",
+                  "text": "BESTÄTIGT"
+                },
+                "fahrer": "M04 Oliver Grant",
+                "treffpunkt": "VT2609-BE-FG1 2026-10-08 #1",
+                "abfahrt": "08:00",
+                "personen": 2,
+                "warnzeilen": [],
+                "gesten": [
+                  "bestaetigung-zuruecknehmen",
+                  "fahrer-wechseln",
+                  "durchgefuehrt",
+                  "treffpunkt-aendern",
+                  "problem-melden",
+                  "beenden"
+                ]
+              },
+              "retour": {
+                "geste": "fahrer-wechseln",
+                "ok": true,
+                "gespielt": true,
+                "dauer_s": 62.4,
+                "fehler": null,
+                "boites": [
+                  "Neuer Fahrer? (Name aus der Stammliste)",
+                  "Warum wechselt der Fahrer? (Pflicht)"
+                ],
+                "grund": "",
+                "karte": {
+                  "id": "e82e9cc1-5e15-45d6-bc22-4d8dc8734179",
+                  "status": {
+                    "klasse": "wchip green",
+                    "text": "BESTÄTIGT"
+                  },
+                  "fahrer": "M01 Jonas Weber",
+                  "treffpunkt": "VT2609-BE-FG1 2026-10-08 #1",
+                  "abfahrt": "08:00",
+                  "personen": 2,
+                  "warnzeilen": [],
+                  "gesten": [
+                    "bestaetigung-zuruecknehmen",
+                    "fahrer-wechseln",
+                    "durchgefuehrt",
+                    "treffpunkt-aendern",
+                    "problem-melden",
+                    "beenden"
+                  ]
+                }
+              }
+            },
+            "repos": {
+              "ok": true,
+              "grund": "",
+              "schritte": [
+                {
+                  "geste": "bestaetigung-zuruecknehmen",
+                  "ok": true,
+                  "gespielt": true,
+                  "dauer_s": 53,
+                  "fehler": null,
+                  "boites": [
+                    "Bestätigung zurücknehmen — warum? (Pflicht)"
+                  ],
+                  "grund": "",
+                  "karte": {
+                    "id": "e82e9cc1-5e15-45d6-bc22-4d8dc8734179",
+                    "status": {
+                      "klasse": "wchip amber",
+                      "text": "ÄNDERUNG ERFORDERLICH"
+                    },
+                    "fahrer": "M01 Jonas Weber",
+                    "treffpunkt": "VT2609-BE-FG1 2026-10-08 #1",
+                    "abfahrt": "08:00",
+                    "personen": 2,
+                    "warnzeilen": [
+                      "↩ Bestätigung zurückgenommen: VT2609-BE-FG1 2026-10-08 #1 : equipage de la recette rendu au repos apres fg-fahrer-wechseln (les deux hommes redeviennent libres). [BE-FG1/fg-fahrer-wechseln 2026-10-08 · 20260924T0830]"
+                    ],
+                    "gesten": [
+                      "wieder-aktivieren",
+                      "fahrer-wechseln"
+                    ]
+                  }
+                }
+              ],
+              "zustand": "ÄNDERUNG ERFORDERLICH"
+            },
+            "rechargement": {
+              "ok": true,
+              "grund": "",
+              "schreibungen": {
+                "ok": true,
+                "sekunden": 0,
+                "inFlight": 0
+              }
+            },
+            "nach_neuladen": {
+              "id": "e82e9cc1-5e15-45d6-bc22-4d8dc8734179",
+              "status": {
+                "klasse": "wchip amber",
+                "text": "ÄNDERUNG ERFORDERLICH"
+              },
+              "fahrer": "M01 Jonas Weber",
+              "treffpunkt": "VT2609-BE-FG1 2026-10-08 #1",
+              "abfahrt": "08:00",
+              "personen": 2,
+              "warnzeilen": [
+                "↩ Bestätigung zurückgenommen: VT2609-BE-FG1 2026-10-08 #1 : equipage de la recette rendu au repos apres fg-fahrer-wechseln (les deux hommes redeviennent libres). [BE-FG1/fg-fahrer-wechseln 2026-10-08 · 20260924T0830]"
+              ],
+              "gesten": [
+                "wieder-aktivieren",
+                "fahrer-wechseln"
+              ]
+            }
+          },
+          "grund": "le conducteur est passe a « M04 Oliver Grant », qui n a PAS de permis au dossier. La fiche annonce un refus categorique : la porte ne s est pas fermee (le conducteur d origine a ete remis)",
+          "be": [
+            "fg-fahrer-wechseln"
+          ]
+        }
+      },
+      "console_erreurs": [
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen"
+      ],
+      "ladungen": 3
     }
   ],
-  "verdict": "OHNE MESSUNG",
+  "verdict": "ROUGE",
   "kamera": null,
-  "sitzung": "UNBEKANNT",
+  "sitzung": "VIVANTE",
   "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-fahrgemeinschaft",
   "sitzung_schirm": {
-    "gesetzt": false,
-    "lebt": false,
-    "zustand": "unentschieden",
-    "sekunden": 311.9,
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 2.2,
     "gesehen": {
-      "seitenleiste": false,
+      "seitenleiste": true,
       "maApp": false,
       "maOhneAkte": false,
       "profilwahl": false,
@@ -35,23 +264,22 @@
       "neuesPasswort": false,
       "keinZugang": false,
       "keinNetz": false,
-      "titel": "Lädt … · ⚠ STAGING · TEST"
+      "titel": "? · Guten Morgen 👋 · ✕"
     },
     "profilwahlDurchschritten": false,
-    "lesefehler": "Execution context was destroyed, most likely because of a navigation.",
+    "lesefehler": null,
     "jetonLebt": true,
     "geplant_sekunden": 150,
-    "ohneMessung": true,
-    "grund": "l'ecran n'a pas fini de se poser en 150 s (dernier etat lu : unentschieden, derniere lecture en erreur : Execution context was destroyed, most likely because of a navigation.)",
-    "sprungGrund": "SANS MESURE : ecran INDECIS apres 311.9 s (etat « unentschieden »), JETON VALIDE dans le profil (jeton perime, mais son refresh_token permet de le relever) — l'app n'a pas fini de se poser, la session n'est PAS declaree absente et aucun vert ne se rend sur ce lauf (K-1713)"
+    "ohneMessung": false,
+    "sprungGrund": null
   },
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-24T06:55:21.000Z",
-    "perime": true,
+    "echeance": "2026-09-24T08:44:34.000Z",
+    "perime": false,
     "relevable": true,
-    "motif": "jeton perime, mais son refresh_token permet de le relever"
+    "motif": "jeton encore valide"
   },
   "anmeldung_im_fenster": {
     "ja": false,
@@ -65,24 +293,14 @@
     "durchschritten": false,
     "durch_die_garde": false
   },
-  "ohne_messung": {
-    "warum": "SANS MESURE : ecran INDECIS apres 311.9 s (etat « unentschieden »), JETON VALIDE dans le profil (jeton perime, mais son refresh_token permet de le relever) — l'app n'a pas fini de se poser, la session n'est PAS declaree absente et aucun vert ne se rend sur ce lauf (K-1713)",
-    "uebersprungen": 1,
-    "ohne_objekt": 0,
-    "ohne_objekt_sondes": [],
-    "daumen_ohne_zaehlung": [],
-    "gespielt": 0,
-    "geplant": 1,
-    "fuer_den_leser": "SANS MESURE n'est ni un vert ni un rouge de l'app : c'est un ROUGE D'INSTRUMENT. La Porte (P5/P7) et la ronde du couloir A ne deploient rien sur ce lauf et ne concluent rien de la production."
-  },
   "takt_couloir_a_min": 180,
   "ladungen": {
-    "app": 2,
-    "garde": 2,
+    "app": 4,
+    "garde": 1,
     "fremd": 0,
-    "sondes_die_luden": 0,
-    "je_sonde": 0,
-    "hochrechnung_je_tag": 16,
+    "sondes_die_luden": 1,
+    "je_sonde": 3,
+    "hochrechnung_je_tag": 32,
     "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
     "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
   }

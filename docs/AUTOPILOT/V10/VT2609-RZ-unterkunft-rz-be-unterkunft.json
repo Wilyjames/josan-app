@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-24T06:06:39.323Z",
+  "joue_le": "2026-09-24T07:55:08.386Z",
   "rapport": "VT2609-RZ-unterkunft-rz-be-unterkunft.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-unterkunft --filtre rz-be-unterkunft",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -9,108 +9,25 @@
     {
       "nom": "rz-be-unterkunft",
       "origine": "VT2609 · bloc BE (BE-PLAN.json, profil unterkunft)",
-      "verdict": "VERT",
-      "assertions": [
-        {
-          "ok": true,
-          "phrase": "session connectée"
-        },
-        {
-          "ok": true,
-          "phrase": "Administrator actif"
-        },
-        {
-          "ok": true,
-          "phrase": "SAAT|unterkunft|uk-reste-abbau · Semoir uk-reste-abbau (hors des 469) : PASS"
-        }
-      ],
-      "mesures": {
-        "build_beim_start": {
-          "serviert": "C6cFlrZZ",
-          "seite": "C6cFlrZZ",
-          "nachgeladen": 0
-        },
-        "sprache": {
-          "gesetzt": false,
-          "vorher": "de",
-          "nachher": "de",
-          "grund": "déjà dans cette langue"
-        },
-        "sw_ruhe": {
-          "ok": true,
-          "navigiert": false,
-          "s": 4.1,
-          "stand": {
-            "seite": "C6cFlrZZ",
-            "marke": "muxthz1ewta33",
-            "servi": null,
-            "sw": "da",
-            "aktiv": true,
-            "installing": false,
-            "waiting": false,
-            "build": "C6cFlrZZ",
-            "kontrolliert": true
-          },
-          "servi": "C6cFlrZZ",
-          "wie": "service worker au build de la page (C6cFlrZZ)"
-        },
-        "bloc-be": {
-          "profil": "unterkunft",
-          "gefragt": 1,
-          "bekannt": 20
-        },
-        "kontext_zerstoert": 1,
-        "navi_menu_abgewartet_unterkunft": {
-          "s": 1.1,
-          "versuch": 0
-        },
-        "navi_wahl_unterkunft_fahrten_unterkunft": {
-          "wo": "data-view",
-          "imGruppe": 2,
-          "imMenu": 14
-        },
-        "geste:SAAT|unterkunft|uk-reste-abbau": {
-          "statut": "PASS",
-          "lu": {
-            "maison": {
-              "praefix": "BE-UK belegung 2026-10-07",
-              "avant": [],
-              "geloescht": [],
-              "rien_a_faire": true
-            },
-            "aushang": {
-              "praefix": "BE-Probe Bettenplan",
-              "retires": []
-            },
-            "fenetre_finale": [
-              "3x BE-Probe Zuordnung sur VT2609-U01 Mannheim (refermees par altlastSchliessen a chaque rejeu, jamais supprimees : aucune porte)",
-              "contrat BE-Probe Vermieter beendet sur VT2609-U01 Mannheim (aucune porte de suppression, seul ⏹/↺ existe)"
-            ],
-            "apres_neuladen": {
-              "aushaenge": null,
-              "maisons": []
-            }
-          },
-          "grund": "",
-          "be": []
-        }
-      },
+      "verdict": "UEBERSPRUNGEN",
+      "assertions": [],
+      "mesures": {},
       "console_erreurs": [],
-      "ladungen": 4
+      "motif": "SANS MESURE : ecran INDECIS apres 312.7 s (etat « unentschieden »), JETON VALIDE dans le profil (jeton encore valide) — l'app n'a pas fini de se poser, la session n'est PAS declaree absente et aucun vert ne se rend sur ce lauf (K-1713)",
+      "ohne_messung": true
     }
   ],
-  "verdict": "VERT",
+  "verdict": "OHNE MESSUNG",
   "kamera": null,
-  "sitzung": "VIVANTE",
+  "sitzung": "UNBEKANNT",
   "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-unterkunft",
   "sitzung_schirm": {
-    "gesetzt": true,
-    "lebt": true,
-    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
-    "zustand": "angemeldet",
-    "sekunden": 1.4,
+    "gesetzt": false,
+    "lebt": false,
+    "zustand": "unentschieden",
+    "sekunden": 312.7,
     "gesehen": {
-      "seitenleiste": true,
+      "seitenleiste": false,
       "maApp": false,
       "maOhneAkte": false,
       "profilwahl": false,
@@ -118,19 +35,20 @@
       "neuesPasswort": false,
       "keinZugang": false,
       "keinNetz": false,
-      "titel": "? · Guten Morgen 👋 · ✕"
+      "titel": "JOSAN · COCKPIT · WIRD GELADEN"
     },
     "profilwahlDurchschritten": false,
-    "lesefehler": null,
+    "lesefehler": "Execution context was destroyed, most likely because of a navigation.",
     "jetonLebt": true,
     "geplant_sekunden": 150,
-    "ohneMessung": false,
-    "sprungGrund": null
+    "ohneMessung": true,
+    "grund": "l'ecran n'a pas fini de se poser en 150 s (dernier etat lu : unentschieden, derniere lecture en erreur : Execution context was destroyed, most likely because of a navigation.)",
+    "sprungGrund": "SANS MESURE : ecran INDECIS apres 312.7 s (etat « unentschieden »), JETON VALIDE dans le profil (jeton encore valide) — l'app n'a pas fini de se poser, la session n'est PAS declaree absente et aucun vert ne se rend sur ce lauf (K-1713)"
   },
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-24T07:06:40.000Z",
+    "echeance": "2026-09-24T08:55:10.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"
@@ -147,14 +65,24 @@
     "durchschritten": false,
     "durch_die_garde": false
   },
+  "ohne_messung": {
+    "warum": "SANS MESURE : ecran INDECIS apres 312.7 s (etat « unentschieden »), JETON VALIDE dans le profil (jeton encore valide) — l'app n'a pas fini de se poser, la session n'est PAS declaree absente et aucun vert ne se rend sur ce lauf (K-1713)",
+    "uebersprungen": 1,
+    "ohne_objekt": 0,
+    "ohne_objekt_sondes": [],
+    "daumen_ohne_zaehlung": [],
+    "gespielt": 0,
+    "geplant": 1,
+    "fuer_den_leser": "SANS MESURE n'est ni un vert ni un rouge de l'app : c'est un ROUGE D'INSTRUMENT. La Porte (P5/P7) et la ronde du couloir A ne deploient rien sur ce lauf et ne concluent rien de la production."
+  },
   "takt_couloir_a_min": 180,
   "ladungen": {
-    "app": 5,
-    "garde": 1,
+    "app": 2,
+    "garde": 2,
     "fremd": 0,
-    "sondes_die_luden": 1,
-    "je_sonde": 4,
-    "hochrechnung_je_tag": 40,
+    "sondes_die_luden": 0,
+    "je_sonde": 0,
+    "hochrechnung_je_tag": 16,
     "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
     "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
   }

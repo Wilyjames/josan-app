@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-24T02:45:20.675Z",
+  "joue_le": "2026-09-24T09:10:37.304Z",
   "rapport": "VT2609-RZ-fuhrpark-rz-be-fuhrpark.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-fuhrpark --filtre rz-be-fuhrpark",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -21,35 +21,23 @@
         },
         {
           "ok": false,
-          "phrase": "BE|fuhrpark|fuhrpark-unnoetige-kosten · Fahrzeugliste › WAS DER FUHRPARK UNNÖTIG KOSTET : FAIL — precondition (semence Kfz-Kosten) : la ligne « BE-FP1 Kostenradar » ne se relit pas au tableau apres « Speichern »"
+          "phrase": "BE|fuhrpark|fuhrpark-unnoetige-kosten · Fahrzeugliste › WAS DER FUHRPARK UNNÖTIG KOSTET : BLOCKED — la section 💡 « WAS DER FUHRPARK UNNÖTIG KOSTET » n est pas rendue MEME APRES la semence d un cout du mois courant (FuhrparkBereich.jsx#FahrzeuglisteTab, `unnoetig.length > 0`) : soit l app juge sur un autre critere que celui documente ici, soit le radar met plus de 20 s a se recalculer"
         },
         {
           "ok": true,
-          "phrase": "BE|fuhrpark|fuhrpark-fuehrerschein-datenbank · Zuordnung › FÜHRERSCHEIN-DATENBANK : PASS"
+          "phrase": "BE|fuhrpark|fuhrpark-protokoll-unterschreiben · Zuordnung / Übergabe-Protokolle › 📝 Übergabe / Rückgabe-Protokoll unt : PASS"
+        },
+        {
+          "ok": false,
+          "phrase": "BE|fuhrpark|fuhrpark-anfrage-beantworten · Übergabe-Protokolle › FAHRZEUG-ANFRAGEN DER MITARBEITER › ✓ Beantworte : FAIL — la reponse est partie mais la demande « 🙋 M01 Jonas Weber » est TOUJOURS dans les ouvertes apres rechargement (repository.js l.988 doit poser status:\"erledigt\")"
         },
         {
           "ok": true,
-          "phrase": "BE|fuhrpark|fuhrpark-zuordnen-sofort · Zuordnung › Aktueller Fahrer (sofort) : PASS"
-        },
-        {
-          "ok": true,
-          "phrase": "BE|fuhrpark|fuhrpark-periode-loeschen · Zuordnung › Historie › 🗑 Periode löschen : PASS"
+          "phrase": "BE|fuhrpark|fuhrpark-protokoll-widerrufen · Übergabe-Protokolle › ↩ Protokoll widerrufen : PASS"
         },
         {
           "ok": false,
-          "phrase": "BE|fuhrpark|fuhrpark-protokoll-unterschreiben · Zuordnung / Übergabe-Protokolle › 📝 Übergabe / Rückgabe-Protokoll unt : BLOCKED — l ecran offre bien le geste (la fiche s ouvre, son bandeau porte ses deux arts, l Übernahme est ouverte), mais CE LOT NE SIGNE PAS SUR AB-VT 2608 : le vehicule appartient au monde de la campagne et il est attribue a « M07 KAMIL NOWAK ». Une Rückgabe fermerait sa periode de Zuordnung avec un cachet definitif (repository.js l.1021), et le retrait ne la rouvre pas : il en pousse une NEUVE (l.1123). Aucun chemin ne rend le parc tel qu on l a pris. S y ajoute l absence de tout releve de compteur : la fiche ne porte pas « 📍 Zuletzt eingetragen » (plancher absent), et le monde n ecrit de km ni sur la fiche vehicule ni dans les Kfz-Kosten — le nombre pose serait un pari grave au dossier. PRECONDITION A FABRIQUER PAR LE PUPITRE : un vehicule cree par ce lot (ancre `fuhrpark-fahrzeug-anlegen`, lot 1), un conducteur attribue a lui seul, et un premier releve de compteur. Rien n a ete ecrit par cette ancre."
-        },
-        {
-          "ok": false,
-          "phrase": "BE|fuhrpark|fuhrpark-anfrage-beantworten · Übergabe-Protokolle › FAHRZEUG-ANFRAGEN DER MITARBEITER › ✓ Beantworte : BLOCKED — la section « 🙋 FAHRZEUG-ANFRAGEN DER MITARBEITER » porte 2 demande(s) ouverte(s), mais AUCUNE ne porte la marque « VT2609-BE » dans son motif : ce sont des demandes de la campagne. `fahrzeugAnfrageErledigen` (repository.js l.980) pose `status: \"erledigt\"` et il n existe aucune porte pour rouvrir une demande — y repondre la consommerait sans retour, et sonnerait chez son auteur. Le profil fuhrpark n a par ailleurs AUCUNE porte pour en poser une (App.jsx « 🙋 Fahrzeug anfragen », repository.js l.960 `fahrzeugAnfrageStellen`, ecran du Mitarbeiter). PRECONDITION A FABRIQUER PAR LE PUPITRE : jouer d abord `fuhrpark-anfrage-ma` (lot fuhrpark-4) ou `mitarbeiter-fahrzeug` (lot mitarbeiter-4) sous un profil Chrome mNN — leur motif porte la marque — puis rejouer cette ancre-ci. Motifs lus : [\"VT2609 · bloc BE (recette d'écran, 07.10.2026) : demande de \",\"VT2609 · bloc BE (recette d'écran, 07.10.2026) : demande de \"]"
-        },
-        {
-          "ok": false,
-          "phrase": "BE|fuhrpark|fuhrpark-protokoll-widerrufen · Übergabe-Protokolle › ↩ Protokoll widerrufen : BLOCKED — le tableau « ÜBERGABE / RÜCKGABE — PROTOKOLLE » n est pas rendu : `ProtokollListe` l.1084 ne le monte que s il existe au moins un proces-verbal"
-        },
-        {
-          "ok": false,
-          "phrase": "BE|fuhrpark|fuhrpark-panne-melden-ma · (côté Mitarbeiter) Mein Fahrzeug › ⚠ Panne melden : BLOCKED — coquille Mitarbeiter absente (`nav.tabbar` / `.maapp`) : la session ouverte est une coquille Disposition (`nav.side-nav`). Cet ecran n appartient qu au salarie. Rejouer avec : be-lauf.mjs --profil fuhrpark --spieler m15 --anker fuhrpark-panne-melden-ma"
+          "phrase": "BE|fuhrpark|fuhrpark-panne-melden-ma · (côté Mitarbeiter) Mein Fahrzeug › ⚠ Panne melden : BLOCKED — coquille Mitarbeiter absente (`nav.tabbar` / `.maapp`) : la session ouverte est une coquille Disposition (`nav.side-nav`). Cet ecran n appartient qu au salarie. Rejouer avec : be-lauf.mjs --profil fuhrpark --spieler m02 --anker fuhrpark-panne-melden-ma (apres le semoir « be-lauf.mjs --profil fuhrpark --saat fp-pruefwagen-uebergabe »)"
         },
         {
           "ok": false,
@@ -57,13 +45,13 @@
         },
         {
           "ok": false,
-          "phrase": "BE|fuhrpark|fuhrpark-qr-selfservice-ma · (côté Mitarbeiter) QR self-service › Übernahme / Rückgabe sans Manager : BLOCKED — coquille Mitarbeiter absente (`nav.tabbar` / `.maapp`) : la session ouverte est une coquille Disposition (`nav.side-nav`). Cet ecran n appartient qu au salarie. Rejouer avec : be-lauf.mjs --profil fuhrpark --spieler m15 --anker fuhrpark-qr-selfservice-ma"
+          "phrase": "BE|fuhrpark|fuhrpark-qr-selfservice-ma · (côté Mitarbeiter) QR self-service › Übernahme / Rückgabe sans Manager : BLOCKED — coquille Mitarbeiter absente (`nav.tabbar` / `.maapp`) : la session ouverte est une coquille Disposition (`nav.side-nav`). Cet ecran n appartient qu au salarie. Rejouer avec : be-lauf.mjs --profil fuhrpark --spieler m02 --anker fuhrpark-qr-selfservice-ma (apres le semoir « be-lauf.mjs --profil fuhrpark --saat fp-pruefwagen-uebergabe »)"
         }
       ],
       "mesures": {
         "build_beim_start": {
-          "serviert": "Bc8aVToH",
-          "seite": "Bc8aVToH",
+          "serviert": "DhlQMt9P",
+          "seite": "DhlQMt9P",
           "nachgeladen": 0
         },
         "sprache": {
@@ -72,9 +60,27 @@
           "nachher": "de",
           "grund": "déjà dans cette langue"
         },
+        "sw_ruhe": {
+          "ok": true,
+          "navigiert": false,
+          "s": 0.4,
+          "stand": {
+            "seite": "DhlQMt9P",
+            "marke": "muxtiemaov3a6",
+            "servi": "DhlQMt9P",
+            "sw": "da",
+            "aktiv": true,
+            "installing": false,
+            "waiting": false,
+            "build": "DhlQMt9P",
+            "kontrolliert": true
+          },
+          "servi": "DhlQMt9P",
+          "wie": "service worker au build de la page (DhlQMt9P)"
+        },
         "bloc-be": {
           "profil": "fuhrpark",
-          "gefragt": 10,
+          "gefragt": 7,
           "bekannt": 35
         },
         "navi_wahl_fuhrpark_kfz_kosten": {
@@ -82,15 +88,32 @@
           "imGruppe": 11,
           "imMenu": 23
         },
-        "kontext_zerstoert": 1,
+        "navi_wahl_fuhrpark_fahrzeugliste": {
+          "wo": "data-view",
+          "imGruppe": 11,
+          "imMenu": 23
+        },
         "geste:BE|fuhrpark|fuhrpark-unnoetige-kosten": {
-          "statut": "FAIL",
+          "statut": "BLOCKED",
           "lu": {
             "semence": {
-              "deja_la": false
+              "deja_la": true,
+              "residus": 1,
+              "lignes_du_ledger": 25,
+              "zeile": {
+                "bezeichnung": "BE-FP1 Kostenradar",
+                "datum": "07.10.26",
+                "betrag": "77,70 €"
+              }
+            },
+            "fahrzeuge": 9,
+            "ecran": "Fahrzeugliste atteint",
+            "retrait": {
+              "ok": true,
+              "entfernt": 1
             }
           },
-          "grund": "precondition (semence Kfz-Kosten) : la ligne « BE-FP1 Kostenradar » ne se relit pas au tableau apres « Speichern »",
+          "grund": "la section 💡 « WAS DER FUHRPARK UNNÖTIG KOSTET » n est pas rendue MEME APRES la semence d un cout du mois courant (FuhrparkBereich.jsx#FahrzeuglisteTab, `unnoetig.length > 0`) : soit l app juge sur un autre critere que celui documente ici, soit le radar met plus de 20 s a se recalculer",
           "be": [
             "fuhrpark-unnoetige-kosten"
           ]
@@ -100,377 +123,108 @@
           "imGruppe": 11,
           "imMenu": 23
         },
-        "geste:BE|fuhrpark|fuhrpark-fuehrerschein-datenbank": {
-          "statut": "PASS",
-          "lu": {
-            "mitarbeiter": "M04 Oliver Grant",
-            "kopf_vorher": "FÜHRERSCHEIN-DATENBANK (9/16)",
-            "kopf_nachher": "FÜHRERSCHEIN-DATENBANK (10/16)",
-            "bilanz": [
-              "10 FAHRBEREIT",
-              "6 OHNE FÜHRERSCHEIN"
-            ],
-            "vorher": {
-              "name": "M04 Oliver Grant",
-              "nummer": "—",
-              "klasse": "—",
-              "gueltigBis": "—",
-              "status": "FÜHRERSCHEIN FEHLT",
-              "statusKlassen": "kf-chip rot",
-              "auto": "—"
-            },
-            "nachher": {
-              "name": "M04 Oliver Grant",
-              "nummer": "FS-BE-FP1-2026-10-07",
-              "klasse": "B",
-              "gueltigBis": "31.12.2029",
-              "status": "GÜLTIG",
-              "statusKlassen": "kf-chip gruen",
-              "auto": "—"
-            },
-            "nachRechargement": {
-              "name": "M04 Oliver Grant",
-              "nummer": "FS-BE-FP1-2026-10-07",
-              "klasse": "B",
-              "gueltigBis": "31.12.2029",
-              "status": "GÜLTIG",
-              "statusKlassen": "kf-chip gruen",
-              "auto": "—"
-            },
-            "nummer": "FS-BE-FP1-2026-10-07",
-            "klasse": "B",
-            "gueltigBis": "2029-12-31",
-            "mitarbeiter_id": "m04",
-            "kandidaten": [
-              "m02",
-              "m04",
-              "m06",
-              "m08",
-              "m10",
-              "m12"
-            ],
-            "essais": [
-              {
-                "nom": "M02 Emre Kaya",
-                "zeile": {
-                  "name": "M02 Emre Kaya",
-                  "nummer": "FS-BE-FP1-2026-10-07",
-                  "klasse": "B",
-                  "gueltigBis": "31.12.2029",
-                  "status": "GÜLTIG",
-                  "statusKlassen": "kf-chip gruen",
-                  "auto": "—"
-                },
-                "darf": false,
-                "grund": "M02 Emre Kaya porte DEJA un permis (n° « FS-BE-FP1-2026-10-07 », valable jusqu au « 31.12.2029 », statut « GÜLTIG ») : le lot n ecrit un permis que sur une ligne vide, il ne reecrit pas le papier d un homme"
-              },
-              {
-                "nom": "M04 Oliver Grant",
-                "zeile": {
-                  "name": "M04 Oliver Grant",
-                  "nummer": "—",
-                  "klasse": "—",
-                  "gueltigBis": "—",
-                  "status": "FÜHRERSCHEIN FEHLT",
-                  "statusKlassen": "kf-chip rot",
-                  "auto": "—"
-                },
-                "darf": true,
-                "grund": null
-              }
-            ],
-            "dauer_s": 10.8,
-            "toasts": [],
-            "schreibungen": {
-              "ok": true,
-              "sekunden": 2.6,
-              "inFlight": 0
-            },
-            "hinweis": "le compteur d en-tete est une MESURE : le fait est la ligne de l homme (REZEPTE §7.17)",
-            "hinweis_welt": "ligne VIDE avant l ecriture (Nr. et Gültig bis a « — ») : c est un AJOUT, le lot n a reecrit le papier de personne ; le permis pose reste en place, il n est pas un brouillon"
-          },
-          "grund": "",
-          "be": [
-            "fuhrpark-fuehrerschein-datenbank"
-          ]
-        },
-        "navi_wahl_fuhrpark_fahrzeugliste": {
-          "wo": "data-view",
-          "imGruppe": 11,
-          "imMenu": 23
-        },
-        "geste:BE|fuhrpark|fuhrpark-zuordnen-sofort": {
-          "statut": "PASS",
-          "lu": {
-            "kennzeichen": "BE-FP1 A",
-            "fahrer": "M02 Emre Kaya",
-            "chip_vorher": "👤 M02 EMRE KAYA",
-            "option_gewaehlt": "M02 Emre Kaya",
-            "chip_nachher": "👤 M02 EMRE KAYA",
-            "chip_nach_rechargement": "👤 M02 EMRE KAYA",
-            "historie_aktiv": [
-              "M02 Emre Kaya seit 07.10.26 AKTIV · Fuhrpark · 07.10.26 ✎ bearbeiten 🗑 löschen"
-            ],
-            "chip_nach_freigabe": "👤 NIEMAND ZUGEORDNET",
-            "dauer_zuordnung_s": 0,
-            "dauer_freigabe_s": 1.8,
-            "toasts": [],
-            "schreibungen": {
-              "ok": true,
-              "sekunden": 0.1,
-              "inFlight": 0
-            },
-            "hinweis": "le vehicule est rendu libre a la fin : le lot ne laisse aucun conducteur derriere lui"
-          },
-          "grund": "",
-          "be": [
-            "fuhrpark-zuordnen-sofort"
-          ]
-        },
-        "geste:BE|fuhrpark|fuhrpark-periode-loeschen": {
-          "statut": "PASS",
-          "lu": {
-            "kennzeichen": "BE-FP1 A",
-            "fahrer": "M02 Emre Kaya",
-            "geloeschte_periode": {
-              "name": "M02 Emre Kaya",
-              "zeitraum": "von 01.10.26 bis 06.10.26",
-              "herkunft": "· Fuhrpark · 07.10.26",
-              "bearbeitung": false,
-              "aktiv": false,
-              "text": "M02 Emre Kaya von 01.10.26 bis 06.10.26 · Fuhrpark · 07.10.26 ✎ bearbeiten 🗑 löschen"
-            },
-            "frage": {
-              "titel": "Zuordnung endgültig löschen?",
-              "text": "BE-FP1 A · BE-FP1 Prüfwagen · M02 Emre Kaya · von 01.10.26 bis 06.10.26",
-              "details": "Damit verschwindet der Nachweis, wer dieses Fahrzeug in diesem Zeitraum gefahren hat. Dieser Schritt ist unwiderruflich.",
-              "wort": null,
-              "knoepfe": [
-                "Abbrechen",
-                "Ja, Zuordnung löschen"
-              ]
-            },
-            "grund_feld": {
-              "art": "input",
-              "label": "Grund (Pflicht)",
-              "pflicht": false,
-              "gefuellt": false
-            },
-            "grund_geschrieben": "BE-FP1 · fuhrpark-periode-loeschen · 2026-10-07 · Lauf XJ5LF",
-            "frage_nennt_fahrer": true,
-            "frage_nennt_fahrzeug": true,
-            "historie_vorher": 2,
-            "historie_nachher": 0,
-            "dauer_s": 4.9,
-            "toasts": [
-              {
-                "typ": "ok",
-                "text": "✓ Zuordnung gespeichert"
-              }
-            ],
-            "schreibungen": {
-              "ok": true,
-              "sekunden": 2.1,
-              "inFlight": 0
-            },
-            "hinweis": "la periode posee par le lot s en va ici : le parc revient a son etat d avant le lauf"
-          },
-          "grund": "",
-          "be": [
-            "fuhrpark-periode-loeschen"
-          ]
-        },
-        "geste:BE|fuhrpark|fuhrpark-protokoll-unterschreiben": {
-          "statut": "BLOCKED",
-          "lu": {
-            "anker": "fuhrpark-protokoll-unterschreiben",
-            "fahrzeug": "AB-VT 2608",
-            "fahrer_soll": "M07 Kamil Nowak",
-            "schreibt_nichts": true,
-            "navigation": {
-              "ok": true,
-              "vue": "fzzuord",
-              "navi": true,
-              "aktiv": "Auto ↔ Mitarbeiter"
-            },
-            "karte": {
-              "klassen": "kf-item",
-              "text": "🚗 AB-VT 2608 · Pritsche Aschaffenburg 👤 M07 KAMIL NOWAK 🪪 GÜLTIG 🕓 Historie (1) AKTUELLER FAHRER (SOFORT) — niemand (Fahrzeug freigeben) — ⛔ BE-Probe Verwaltung — Kein Führerschein erfasst M01 Jonas Weber M02 Emre Kaya M03 Camille Perrin M04 Oliver Grant M05 Lukas Brandt ⛔ M06 Andrei Popescu — Kein Führerschein erf",
-              "titel": "🚗 AB-VT 2608 · Pritsche Aschaffenburg",
-              "chips": [
-                "👤 M07 KAMIL NOWAK",
-                "🪪 GÜLTIG"
-              ],
-              "fahrer_select": {
-                "wert": "m07",
-                "label": "M07 Kamil Nowak"
-              },
-              "knoepfe": [
-                {
-                  "text": "🕓 Historie (1)",
-                  "aus": false,
-                  "tag": "button"
-                },
-                {
-                  "text": "➕ Neue Periode (von–bis)",
-                  "aus": false,
-                  "tag": "button"
-                },
-                {
-                  "text": "📝 Übergabe / Rückgabe-Protokoll (unterschreiben)",
-                  "aus": false,
-                  "tag": "button"
-                },
-                {
-                  "text": "📥 Übergabeprotokoll hochladen",
-                  "aus": false,
-                  "tag": "button"
-                },
-                {
-                  "text": "📮 Fahrzeugpostfach (0)",
-                  "aus": false,
-                  "tag": "button"
-                },
-                {
-                  "text": "🖨 Fahrzeug-QR drucken",
-                  "aus": false,
-                  "tag": "button"
-                }
-              ],
-              "im_bild": true
-            },
-            "fahrer_am_schirm": "M07 KAMIL NOWAK",
-            "protokolle": null,
-            "fiche": {
-              "klick": {
-                "ok": true,
-                "text": "📝 Übergabe / Rückgabe-Protokoll (unterschreiben)",
-                "tag": "button",
-                "rechteck": {
-                  "x": 283,
-                  "y": 432,
-                  "b": 333,
-                  "h": 36
-                }
-              },
-              "sheet_offen": {
-                "titel": "🚗 AB-VT 2608 · Pritsche Aschaffenburg ×",
-                "seg": [
-                  {
-                    "text": "➡ Übernahme",
-                    "gewaehlt": true
-                  },
-                  {
-                    "text": "↩ Rückgabe",
-                    "gewaehlt": false
-                  }
-                ],
-                "okrows": [],
-                "km_plancher": null,
-                "knopf": {
-                  "text": "✓ Übernahme verbindlich unterschreiben",
-                  "aus": false,
-                  "titel": ""
-                },
-                "fehler": null
-              },
-              "km_plancher_text": null,
-              "km_plancher": null,
-              "fahrer_gesetzt": {
-                "ok": true,
-                "gesetzt": "M07 KAMIL NOWAK"
-              },
-              "seg_uebernahme": {
-                "ok": true
-              },
-              "uebernahme": {
-                "seg": [
-                  {
-                    "text": "➡ Übernahme",
-                    "gewaehlt": true
-                  },
-                  {
-                    "text": "↩ Rückgabe",
-                    "gewaehlt": false
-                  }
-                ],
-                "knopf": {
-                  "text": "✓ Übernahme verbindlich unterschreiben",
-                  "aus": false,
-                  "titel": ""
-                },
-                "okrows": [
-                  "🪪 Führerschein: gültig"
-                ]
-              },
-              "uebernahme_gewaehlt": true,
-              "seg_rueckgabe": {
-                "ok": true
-              },
-              "rueckgabe": {
-                "seg": [
-                  {
-                    "text": "➡ Übernahme",
-                    "gewaehlt": false
-                  },
-                  {
-                    "text": "↩ Rückgabe",
-                    "gewaehlt": true
-                  }
-                ],
-                "knopf": {
-                  "text": "✓ Rückgabe verbindlich unterschreiben",
-                  "aus": false,
-                  "titel": ""
-                },
-                "okrows": []
-              },
-              "rueckgabe_gewaehlt": true,
-              "geschlossen": true,
-              "ok": true
-            },
-            "km_plancher": null,
-            "uebernahme_serrure": {
-              "seg": [
-                {
-                  "text": "➡ Übernahme",
-                  "gewaehlt": true
-                },
-                {
-                  "text": "↩ Rückgabe",
-                  "gewaehlt": false
-                }
-              ],
-              "knopf": {
-                "text": "✓ Übernahme verbindlich unterschreiben",
-                "aus": false,
-                "titel": ""
-              },
-              "okrows": [
-                "🪪 Führerschein: gültig"
-              ]
-            },
-            "rueckgabe_angeboten": {
-              "text": "✓ Rückgabe verbindlich unterschreiben",
-              "aus": false,
-              "titel": ""
-            },
-            "uebernahme_gesperrt": false,
-            "uebernahme_motiv": null,
-            "fuehrerschein_zeile": "🪪 Führerschein: gültig"
-          },
-          "grund": "l ecran offre bien le geste (la fiche s ouvre, son bandeau porte ses deux arts, l Übernahme est ouverte), mais CE LOT NE SIGNE PAS SUR AB-VT 2608 : le vehicule appartient au monde de la campagne et il est attribue a « M07 KAMIL NOWAK ». Une Rückgabe fermerait sa periode de Zuordnung avec un cachet definitif (repository.js l.1021), et le retrait ne la rouvre pas : il en pousse une NEUVE (l.1123). Aucun chemin ne rend le parc tel qu on l a pris. S y ajoute l absence de tout releve de compteur : la fiche ne porte pas « 📍 Zuletzt eingetragen » (plancher absent), et le monde n ecrit de km ni sur la fiche vehicule ni dans les Kfz-Kosten — le nombre pose serait un pari grave au dossier. PRECONDITION A FABRIQUER PAR LE PUPITRE : un vehicule cree par ce lot (ancre `fuhrpark-fahrzeug-anlegen`, lot 1), un conducteur attribue a lui seul, et un premier releve de compteur. Rien n a ete ecrit par cette ancre.",
-          "be": [
-            "fuhrpark-protokoll-unterschreiben"
-          ]
-        },
         "navi_wahl_fuhrpark_bergabe_protokolle": {
           "wo": "data-view",
           "imGruppe": 11,
           "imMenu": 23
         },
+        "geste:BE|fuhrpark|fuhrpark-protokoll-unterschreiben": {
+          "statut": "PASS",
+          "lu": {
+            "anker": "fuhrpark-protokoll-unterschreiben",
+            "fahrzeug": "BE-FP1 A",
+            "fahrer": "M02 Emre Kaya",
+            "stempel": "BASKN",
+            "fahrzeug_gesichert": {
+              "ok": true,
+              "schon": true
+            },
+            "fuehrerschein": {
+              "ok": true,
+              "schon": true
+            },
+            "vorher": {
+              "fahrer_id": null,
+              "fahrer": "— niemand (Fahrzeug freigeben) —"
+            },
+            "pv": {
+              "ok": true,
+              "startArt": "uebernahme",
+              "art": "uebernahme",
+              "km": 10000,
+              "km_plancher": null,
+              "km_depart_declare": 10000,
+              "signatur": {
+                "ok": true,
+                "fuss": "✓ unterschrieben Löschen",
+                "rect": {
+                  "x": 435,
+                  "y": 516,
+                  "b": 410,
+                  "h": 150
+                }
+              },
+              "klick": {
+                "ok": true,
+                "im_fenster": true,
+                "rect": {
+                  "x": 428,
+                  "y": 751,
+                  "b": 424,
+                  "h": 46
+                }
+              },
+              "toasts": [
+                {
+                  "typ": "ok",
+                  "text": "Kostenposition entfernt"
+                },
+                {
+                  "typ": "ok",
+                  "text": "✓ Fahrzeug übernommen — Protokoll unterschrieben"
+                }
+              ]
+            },
+            "relecture": {
+              "ok": true,
+              "schreibungen": {
+                "ok": true,
+                "sekunden": 0,
+                "inFlight": 0
+              },
+              "zeile": {
+                "i": 0,
+                "text": "07.10.26 BE-FP1 A ➡ Übernahme M02 Emre Kaya 10000 voll Betrieb ✔ Schäden/Strafen übernommen ✍ Unterschrift↩ Widerrufen",
+                "zellen": [
+                  "07.10.26",
+                  "BE-FP1 A",
+                  "➡ Übernahme",
+                  "M02 Emre Kaya",
+                  "10000",
+                  "voll",
+                  "Betrieb",
+                  "✔ Schäden/Strafen übernommen",
+                  "✍ Unterschrift↩ Widerrufen"
+                ],
+                "widerrufen_chip": null,
+                "widerrufen_titel": null,
+                "knoepfe": [
+                  "✍ Unterschrift",
+                  "↩ Widerrufen"
+                ],
+                "bietet_widerruf": true
+              },
+              "halter": "m02"
+            },
+            "laesst_im_monde": "un proces-verbal ➡ Übernahme de M02 Emre Kaya sur « BE-FP1 A » a 10000 km ; fuhrpark-protokoll-widerrufen (S114) le revoque dans le meme lauf"
+          },
+          "grund": "",
+          "be": [
+            "fuhrpark-protokoll-unterschreiben"
+          ]
+        },
         "geste:BE|fuhrpark|fuhrpark-anfrage-beantworten": {
-          "statut": "BLOCKED",
+          "statut": "FAIL",
           "lu": {
             "anker": "fuhrpark-anfrage-beantworten",
             "navigation": {
@@ -481,8 +235,8 @@
             },
             "vorher": {
               "sektion": true,
-              "kopf": "FAHRZEUG-ANFRAGEN DER MITARBEITER (2)",
-              "anzahl": 2,
+              "kopf": "FAHRZEUG-ANFRAGEN DER MITARBEITER (3)",
+              "anzahl": 3,
               "karten": [
                 {
                   "titel": "🙋 M01 Jonas Weber",
@@ -499,38 +253,238 @@
                     "📅 07.10.26"
                   ],
                   "knopf": true
+                },
+                {
+                  "titel": "🙋 M15 Burak Şahin",
+                  "grund": "VT2609-BE-FP4 XS66R — Ersatzfahrzeug für die Fahrt zur Baustelle, Montag bis Freitag, Werkstatttermin läuft.",
+                  "chips": [
+                    "📅 07.10.26"
+                  ],
+                  "knopf": true
                 }
               ]
             },
-            "marke": "VT2609-BE",
-            "eigene_anfragen": 0,
-            "fremde_anfragen": 2
+            "marke": [
+              "VT2609-BE",
+              "VT2609 · BLOC BE (RECETTE D'ÉCRAN"
+            ],
+            "eigene_anfragen": 3,
+            "fremde_anfragen": 0,
+            "ziel": {
+              "titel": "🙋 M01 Jonas Weber",
+              "grund": "VT2609 · bloc BE (recette d'écran, 07.10.2026) : demande de véhicule, recette d'écran du bloc BE. Aucune action attendue.",
+              "chips": [
+                "📅 07.10.26"
+              ],
+              "knopf": true
+            },
+            "geklickt": {
+              "ok": true,
+              "titel": "🙋 M01 Jonas Weber",
+              "grund_der_karte": "VT2609 · bloc BE (recette d'écran, 07.10.2026) : demande de véhicule, recette d'écran du bloc BE. Aucune action attendue"
+            },
+            "antwort": "VT2609-BE · Anfrage geprüft (BASKN). Ein Fahrzeug wird über die Zuordnung bereitgestellt.",
+            "dialog": {
+              "da": true,
+              "titel": "Anfrage beantworten",
+              "corps": "? Anfrage beantworten × M01 Jonas Weber Antwort an den Mitarbeiter (optional) Abbrechen Antworten & erledigen",
+              "champ_da": true,
+              "wort_da": false,
+              "wort_verlangt": null,
+              "felder": 1,
+              "ordre_dom_ok": true,
+              "grund_mehrzeilig": true,
+              "grund_label": "Antwort an den Mitarbeiter",
+              "motiv": "VT2609-BE · Anfrage geprüft (BASKN). Ein Fahrzeug wird über die Zuordnung bereitgestellt.",
+              "tag": "2026-10-07",
+              "ok_gesperrt_leer": false,
+              "gesetzt": {
+                "ok": true,
+                "grund_gesetzt": true,
+                "wort_gesetzt": false
+              },
+              "feld_gelesen": "VT2609-BE · Anfrage geprüft (BASKN). Ein Fahrzeug wird über die Zuordnung bereitgestellt.",
+              "wort_gelesen": null,
+              "feld_traegt_den_text": true,
+              "wert_unbeweisbar": true,
+              "bestaetigt": "Antworten & erledigen"
+            },
+            "boite_nennt_den_ma": true,
+            "antwort_im_feld": true,
+            "antwort_nicht_nachlesbar": "le CONTENU de la reponse ne se relit sur aucun ecran du profil fuhrpark (seules les demandes `offen` sont rendues) : il vit dans `details.antwort` de la ligne `fahrzeug_anfrage_erledigt` du Verlauf et dans la cloche du Mitarbeiter",
+            "nachher_sofort": {
+              "sektion": true,
+              "kopf": "FAHRZEUG-ANFRAGEN DER MITARBEITER (2)",
+              "anzahl": 2,
+              "karten": [
+                {
+                  "titel": "🙋 M01 Jonas Weber",
+                  "grund": "VT2609 · bloc BE (recette d'écran, 07.10.2026) : demande de véhicule, recette d'écran du bloc BE. Aucune action attendue.",
+                  "chips": [
+                    "📅 07.10.26"
+                  ],
+                  "knopf": true
+                },
+                {
+                  "titel": "🙋 M15 Burak Şahin",
+                  "grund": "VT2609-BE-FP4 XS66R — Ersatzfahrzeug für die Fahrt zur Baustelle, Montag bis Freitag, Werkstatttermin läuft.",
+                  "chips": [
+                    "📅 07.10.26"
+                  ],
+                  "knopf": true
+                }
+              ]
+            },
+            "toasts": [],
+            "neu_geladen": {
+              "ok": true,
+              "schreibungen": {
+                "ok": true,
+                "sekunden": 0.1,
+                "inFlight": 0
+              }
+            },
+            "navigation_relecture": {
+              "ok": true,
+              "vue": "fzprotokoll",
+              "navi": true,
+              "aktiv": "Übergabe-Protokolle"
+            },
+            "nachher": {
+              "sektion": true,
+              "kopf": "FAHRZEUG-ANFRAGEN DER MITARBEITER (2)",
+              "anzahl": 2,
+              "karten": [
+                {
+                  "titel": "🙋 M01 Jonas Weber",
+                  "grund": "VT2609 · bloc BE (recette d'écran, 07.10.2026) : demande de véhicule, recette d'écran du bloc BE. Aucune action attendue.",
+                  "chips": [
+                    "📅 07.10.26"
+                  ],
+                  "knopf": true
+                },
+                {
+                  "titel": "🙋 M15 Burak Şahin",
+                  "grund": "VT2609-BE-FP4 XS66R — Ersatzfahrzeug für die Fahrt zur Baustelle, Montag bis Freitag, Werkstatttermin läuft.",
+                  "chips": [
+                    "📅 07.10.26"
+                  ],
+                  "knopf": true
+                }
+              ]
+            }
           },
-          "grund": "la section « 🙋 FAHRZEUG-ANFRAGEN DER MITARBEITER » porte 2 demande(s) ouverte(s), mais AUCUNE ne porte la marque « VT2609-BE » dans son motif : ce sont des demandes de la campagne. `fahrzeugAnfrageErledigen` (repository.js l.980) pose `status: \"erledigt\"` et il n existe aucune porte pour rouvrir une demande — y repondre la consommerait sans retour, et sonnerait chez son auteur. Le profil fuhrpark n a par ailleurs AUCUNE porte pour en poser une (App.jsx « 🙋 Fahrzeug anfragen », repository.js l.960 `fahrzeugAnfrageStellen`, ecran du Mitarbeiter). PRECONDITION A FABRIQUER PAR LE PUPITRE : jouer d abord `fuhrpark-anfrage-ma` (lot fuhrpark-4) ou `mitarbeiter-fahrzeug` (lot mitarbeiter-4) sous un profil Chrome mNN — leur motif porte la marque — puis rejouer cette ancre-ci. Motifs lus : [\"VT2609 · bloc BE (recette d'écran, 07.10.2026) : demande de \",\"VT2609 · bloc BE (recette d'écran, 07.10.2026) : demande de \"]",
+          "grund": "la reponse est partie mais la demande « 🙋 M01 Jonas Weber » est TOUJOURS dans les ouvertes apres rechargement (repository.js l.988 doit poser status:\"erledigt\")",
           "be": [
             "fuhrpark-anfrage-beantworten"
           ]
         },
         "geste:BE|fuhrpark|fuhrpark-protokoll-widerrufen": {
-          "statut": "BLOCKED",
+          "statut": "PASS",
           "lu": {
             "anker": "fuhrpark-protokoll-widerrufen",
-            "fahrzeug": "AB-VT 2608",
-            "schreibt_nichts": true,
+            "fahrzeug": "BE-FP1 A",
+            "fahrer": "M02 Emre Kaya",
+            "stempel": "BASKN",
+            "quelle": "S113 de ce lauf",
+            "ziel": {
+              "art": "uebernahme",
+              "km": 10000,
+              "fahrer": {
+                "id": "m02",
+                "name": "M02 Emre Kaya"
+              }
+            },
             "navigation": {
               "ok": true,
               "vue": "fzprotokoll",
               "navi": true,
               "aktiv": "Übergabe-Protokolle"
             },
-            "tabelle": null,
-            "zeilen_dieses_fahrzeugs": 0,
-            "zeilen_gesamt": 0,
-            "bietet_widerruf": false,
-            "schon_widerrufen": [],
-            "eine_zeile_traegt_die_marke": false
+            "tabelle_vorher": {
+              "kopf": "ÜBERGABE / RÜCKGABE — PROTOKOLLE (1)",
+              "alle": 1,
+              "zeilen": 1
+            },
+            "klick": {
+              "ok": true,
+              "zellen": [
+                "07.10.26",
+                "BE-FP1 A",
+                "➡ Übernahme",
+                "M02 Emre Kaya",
+                "10000"
+              ]
+            },
+            "box": {
+              "ok": true,
+              "box": {
+                "text": "BE-FP1 A · M02 Emre Kaya · 10000 km",
+                "ganz": "🗑 Protokoll widerrufen — warum? (Pflicht) × BE-FP1 A · M02 Emre Kaya · 10000 km Das Protokoll bleibt stehen, als widerrufen markiert. Das Fahrzeug kehrt in die Zuordnung von vorher zurück. Der Mitarbeiter wird benachrichtigt. Grund * Abbrechen Protokoll widerrufen"
+              }
+            },
+            "dialog": {
+              "da": true,
+              "titel": "Protokoll widerrufen — warum? (Pflicht)",
+              "corps": "🗑 Protokoll widerrufen — warum? (Pflicht) × BE-FP1 A · M02 Emre Kaya · 10000 km Das Protokoll bleibt stehen, als widerrufen markiert. Das Fahrzeug kehrt in die Zuordnung von vorher zurück. Der Mitarbeiter wird benachrichtigt. Grund * Abbrechen Protokoll widerrufen",
+              "champ_da": true,
+              "wort_da": false,
+              "wort_verlangt": null,
+              "felder": 1,
+              "ordre_dom_ok": true,
+              "grund_mehrzeilig": false,
+              "grund_label": "Grund",
+              "motiv": "VT2609-BE · fuhrpark-protokoll-widerrufen · 2026-10-07 · BASKN",
+              "tag": "2026-10-07",
+              "ok_gesperrt_leer": true,
+              "gesetzt": {
+                "ok": true,
+                "grund_gesetzt": true,
+                "wort_gesetzt": false
+              },
+              "feld_gelesen": "VT2609-BE · fuhrpark-protokoll-widerrufen · 2026-10-07 · BASKN",
+              "wort_gelesen": null,
+              "feld_traegt_den_text": true,
+              "wert_unbeweisbar": false,
+              "bestaetigt": "Protokoll widerrufen"
+            },
+            "toasts": [],
+            "neu_geladen": {
+              "ok": true,
+              "schreibungen": {
+                "ok": true,
+                "sekunden": 0,
+                "inFlight": 0
+              }
+            },
+            "zeile_nachher": {
+              "i": 0,
+              "text": "07.10.26 BE-FP1 A ➡ Übernahme M02 Emre Kaya 10000 voll Betrieb ✔ Schäden/Strafen übernommenWIDERRUFEN ✍ Unterschrift",
+              "zellen": [
+                "07.10.26",
+                "BE-FP1 A",
+                "➡ Übernahme",
+                "M02 Emre Kaya",
+                "10000",
+                "voll",
+                "Betrieb",
+                "✔ Schäden/Strafen übernommenWIDERRUFEN",
+                "✍ Unterschrift"
+              ],
+              "widerrufen_chip": "WIDERRUFEN",
+              "widerrufen_titel": "VT2609-BE · fuhrpark-protokoll-widerrufen · 2026-10-07 · BASKN · Fuhrpark",
+              "knoepfe": [
+                "✍ Unterschrift"
+              ],
+              "bietet_widerruf": false
+            },
+            "nachher": {
+              "fahrer_id": null,
+              "fahrer": "— niemand (Fahrzeug freigeben) —"
+            },
+            "laesst_im_monde": "la ligne revoquee au tableau (motif « VT2609-BE · fuhrpark-protokoll-widerrufen · 2026-10-07 · BASKN ») ; « BE-FP1 A » dans la main d avant le proces-verbal"
           },
-          "grund": "le tableau « ÜBERGABE / RÜCKGABE — PROTOKOLLE » n est pas rendu : `ProtokollListe` l.1084 ne le monte que s il existe au moins un proces-verbal",
+          "grund": "",
           "be": [
             "fuhrpark-protokoll-widerrufen"
           ]
@@ -539,7 +493,7 @@
           "statut": "BLOCKED",
           "lu": {
             "anker": "fuhrpark-panne-melden-ma",
-            "stempel": "XJ5LI",
+            "stempel": "BASKN",
             "schale": {
               "dispo": true,
               "mitarbeiter": false,
@@ -549,7 +503,7 @@
               "wer": null
             }
           },
-          "grund": "coquille Mitarbeiter absente (`nav.tabbar` / `.maapp`) : la session ouverte est une coquille Disposition (`nav.side-nav`). Cet ecran n appartient qu au salarie. Rejouer avec : be-lauf.mjs --profil fuhrpark --spieler m15 --anker fuhrpark-panne-melden-ma",
+          "grund": "coquille Mitarbeiter absente (`nav.tabbar` / `.maapp`) : la session ouverte est une coquille Disposition (`nav.side-nav`). Cet ecran n appartient qu au salarie. Rejouer avec : be-lauf.mjs --profil fuhrpark --spieler m02 --anker fuhrpark-panne-melden-ma (apres le semoir « be-lauf.mjs --profil fuhrpark --saat fp-pruefwagen-uebergabe »)",
           "be": [
             "fuhrpark-panne-melden-ma"
           ]
@@ -558,7 +512,7 @@
           "statut": "BLOCKED",
           "lu": {
             "anker": "fuhrpark-anfrage-ma",
-            "stempel": "XJ5LI",
+            "stempel": "BASKN",
             "schale": {
               "dispo": true,
               "mitarbeiter": false,
@@ -577,7 +531,7 @@
           "statut": "BLOCKED",
           "lu": {
             "anker": "fuhrpark-qr-selfservice-ma",
-            "stempel": "XJ5LI",
+            "stempel": "BASKN",
             "welt_kennzeichen": [
               "F-VT 2601",
               "MA-VT 2602",
@@ -597,14 +551,14 @@
               "wer": null
             }
           },
-          "grund": "coquille Mitarbeiter absente (`nav.tabbar` / `.maapp`) : la session ouverte est une coquille Disposition (`nav.side-nav`). Cet ecran n appartient qu au salarie. Rejouer avec : be-lauf.mjs --profil fuhrpark --spieler m15 --anker fuhrpark-qr-selfservice-ma",
+          "grund": "coquille Mitarbeiter absente (`nav.tabbar` / `.maapp`) : la session ouverte est une coquille Disposition (`nav.side-nav`). Cet ecran n appartient qu au salarie. Rejouer avec : be-lauf.mjs --profil fuhrpark --spieler m02 --anker fuhrpark-qr-selfservice-ma (apres le semoir « be-lauf.mjs --profil fuhrpark --saat fp-pruefwagen-uebergabe »)",
           "be": [
             "fuhrpark-qr-selfservice-ma"
           ]
         }
       },
       "console_erreurs": [],
-      "ladungen": 6
+      "ladungen": 5
     }
   ],
   "verdict": "ROUGE",
@@ -616,10 +570,11 @@
     "lebt": true,
     "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
     "zustand": "angemeldet",
-    "sekunden": 2.6,
+    "sekunden": 4.2,
     "gesehen": {
       "seitenleiste": true,
       "maApp": false,
+      "maOhneAkte": false,
       "profilwahl": false,
       "anmeldeformular": false,
       "neuesPasswort": false,
@@ -637,7 +592,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-24T03:45:23.000Z",
+    "echeance": "2026-09-24T10:10:42.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"
@@ -656,12 +611,12 @@
   },
   "takt_couloir_a_min": 180,
   "ladungen": {
-    "app": 7,
+    "app": 6,
     "garde": 1,
     "fremd": 0,
     "sondes_die_luden": 1,
-    "je_sonde": 6,
-    "hochrechnung_je_tag": 56,
+    "je_sonde": 5,
+    "hochrechnung_je_tag": 48,
     "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
     "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
   }

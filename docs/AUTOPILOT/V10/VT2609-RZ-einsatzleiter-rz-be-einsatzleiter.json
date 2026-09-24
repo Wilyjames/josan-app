@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-24T06:28:00.492Z",
+  "joue_le": "2026-09-24T08:16:12.609Z",
   "rapport": "VT2609-RZ-einsatzleiter-rz-be-einsatzleiter.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-einsatzleiter --filtre rz-be-einsatzleiter",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -29,33 +29,25 @@
         },
         {
           "ok": true,
-          "phrase": "BE|einsatzleiter|einsatzleiter-unbest-valider · Bestätigungen — Validieren & übernehmen (appliquer une réponse recueil : PASS"
+          "phrase": "BE|einsatzleiter|einsatzleiter-unbest-fall-erledigt · Bestätigungen — marquer un Planungs-Fall comme résolu : PASS"
         },
         {
           "ok": false,
-          "phrase": "BE|einsatzleiter|einsatzleiter-unbest-fall-erledigt · Bestätigungen — marquer un Planungs-Fall comme résolu : BLOCKED — aucun Planungs-Fall de la Freigabe-Probe (M01 Jonas Weber, 2026-10-10, Kasten « BE-EL2 … ») sur l'écran « Bestätigungen » de la semaine du 2026-10-07 après 240 s — la section rend « Keine offenen Planungs-Fälle. (1 entschieden) ». Précondition : la Zuweisung du samedi 10.10 de m01 sur le Probekasten VERTE (moyeu SAAT einsatzleiter:be-hub), puis l'Urlaub de ce samedi déposé (SAAT mitarbeiter:urlaub-samstag) et ACCORDÉ (SAAT gf:urlaub-samstag-genehmigen) ; le cas naît à la lecture suivante du Wochenplan (rueckRepository.abwesenheitAbgleichen, src/modules/bestaetigung/repository.js:653)."
+          "phrase": "BE|einsatzleiter|einsatzleiter-durch-klaerung-lohn · Durchführung › Klärungen des Lohnbüros — répondre (Bloc 13) : FAIL — la section « KLÄRUNGEN DES LOHNBÜROS » comptait 1 cas de l'identité « M03 Camille Perrin · 🚧 BE-LOHN-S68 · 2026-10-07 · Lohnbüro · 07.10., 10:08 — ❓ BE-LOHN-S68 : War der Mitarbeiter an diesem Tag wirklich auf der Baustelle? Bitte um Bestaetigung der Einsatzleitung. » et en compte 1 (1 → 1 au total) 240.7 s après l'envoi : le cas n'est pas passé « Antwort erhalten » (src/modules/lohn/klaerung.js:533) · l'écran a répondu : « Kollision: state:lohnklaerung »"
         },
         {
           "ok": true,
-          "phrase": "BE|einsatzleiter|einsatzleiter-durch-klaerung-ln · Durchführung › Klärungen des LN-Managements — répondre : PASS"
+          "phrase": "BE|einsatzleiter|einsatzleiter-fg-fahrer-fehlt · Fahrgemeinschaft — « Fahrer fehlt » (cascade automatique depuis la Dur : PASS"
         },
         {
           "ok": false,
-          "phrase": "BE|einsatzleiter|einsatzleiter-durch-klaerung-lohn · Durchführung › Klärungen des Lohnbüros — répondre (Bloc 13) : FAIL — la section « KLÄRUNGEN DES LOHNBÜROS » comptait 1 cas de l'identité « M03 Camille Perrin · 🚧 BE-LOHN-S68 · 2026-10-07 · Lohnbüro · 07.10., 10:08 — ❓ BE-LOHN-S68 : War der Mitarbeiter an diesem Tag wirklich auf der Baustelle? Bitte um Bestaetigung der Einsatzleitung. » et en compte 1 (1 → 1 au total) 240.2 s après l'envoi : le cas n'est pas passé « Antwort erhalten » (src/modules/lohn/klaerung.js:533) · l'écran a répondu : « Kollision: state:lohnklaerung »"
-        },
-        {
-          "ok": false,
-          "phrase": "BE|einsatzleiter|einsatzleiter-fg-fahrer-fehlt · Fahrgemeinschaft — « Fahrer fehlt » (cascade automatique depuis la Dur : BLOCKED — m01 ne se pose pas sur le Kasten d essai : la porte du plan a refuse tous les couples (homme, fonction) essayes"
-        },
-        {
-          "ok": false,
-          "phrase": "2 erreur(s) console qu'aucune declaration n'attendait — la premiere : Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen"
+          "phrase": "4 erreur(s) console qu'aucune declaration n'attendait — la premiere : Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen"
         }
       ],
       "mesures": {
         "build_beim_start": {
-          "serviert": "C6cFlrZZ",
-          "seite": "C6cFlrZZ",
+          "serviert": "DhlQMt9P",
+          "seite": "DhlQMt9P",
           "nachgeladen": 0
         },
         "sprache": {
@@ -69,22 +61,22 @@
           "navigiert": false,
           "s": 0.1,
           "stand": {
-            "seite": "C6cFlrZZ",
-            "marke": "muxthyd3fw1s6",
-            "servi": "C6cFlrZZ",
+            "seite": "DhlQMt9P",
+            "marke": "muxthvretqb7u",
+            "servi": "DhlQMt9P",
             "sw": "da",
             "aktiv": true,
             "installing": false,
             "waiting": false,
-            "build": "C6cFlrZZ",
+            "build": "DhlQMt9P",
             "kontrolliert": true
           },
-          "servi": "C6cFlrZZ",
-          "wie": "service worker au build de la page (C6cFlrZZ)"
+          "servi": "DhlQMt9P",
+          "wie": "service worker au build de la page (DhlQMt9P)"
         },
         "bloc-be": {
           "profil": "einsatzleiter",
-          "gefragt": 7,
+          "gefragt": 5,
           "bekannt": 44
         },
         "navi_wahl_steuerung_cockpit": {
@@ -132,7 +124,8 @@
               "namen": [
                 "M01 Jonas Weber",
                 "M02 Emre Kaya",
-                "M03 Camille Perrin"
+                "M03 Camille Perrin",
+                "M04 Oliver Grant"
               ]
             },
             "m01_do": {
@@ -316,10 +309,11 @@
               "namen": [
                 "M01 Jonas Weber",
                 "M02 Emre Kaya",
-                "M03 Camille Perrin"
+                "M03 Camille Perrin",
+                "M04 Oliver Grant"
               ],
-              "benannt": 3,
-              "bestaetigt": 3,
+              "benannt": 4,
+              "bestaetigt": 4,
               "uhrzeit": "08:00-16:00",
               "anr": "BE-EL2-A1",
               "kunde": "",
@@ -337,6 +331,11 @@
                 {
                   "nm": "M03 Camille Perrin",
                   "fn": "150 SA",
+                  "auto": false
+                },
+                {
+                  "nm": "M04 Oliver Grant",
+                  "fn": "175 SA W",
                   "auto": false
                 }
               ]
@@ -405,7 +404,7 @@
           "fehlen": [],
           "ok": true,
           "grund": "",
-          "laesst_im_monde": "trois Kästen « BE-EL2 … » (jeudi et vendredi de la semaine du geste ; le Probekasten aussi le samedi, m01 seul, pour la Freigabe-Probe), m01/m02 confirmes a leur place sur leurs Schichten du moyeu (source « telefon », motif VT2609 BE-EL2 · be-hub-bestaetigung · 2026-10-07 · Probe 20260924T062808), l A-Nummer BE-EL2-A1 (elle entre dans les « unbekannte Nummern » des Projekte tant que le Kasten vit), les cloches de nouvelle Schicht et de confirmation chez ces hommes. Retrait : `beHubAbbauen`, a la toute fin. Et la maison d essai « BE-UK be-hub-fg 2026-10-07 #n » (0 € par mois, aucun contrat, adresse Luisenplatz 1, 64283 Darmstadt) ou m01 et m02 sont loges le seul jeudi du Probekasten (depart commun de la Fahrgemeinschaft), avec la cloche « Unterkunft zugewiesen » chez chacun ; retiree par `beHubAbbauen` (🗑 de la maison, qui emporte ses sejours)."
+          "laesst_im_monde": "trois Kästen « BE-EL2 … » (jeudi et vendredi de la semaine du geste ; le Probekasten aussi le samedi, m01 seul, pour la Freigabe-Probe), m01/m02 confirmes a leur place sur leurs Schichten du moyeu (source « telefon », motif VT2609 BE-EL2 · be-hub-bestaetigung · 2026-10-07 · Probe 20260924T081618), l A-Nummer BE-EL2-A1 (elle entre dans les « unbekannte Nummern » des Projekte tant que le Kasten vit), les cloches de nouvelle Schicht et de confirmation chez ces hommes. Retrait : `beHubAbbauen`, a la toute fin. Et la maison d essai « BE-UK be-hub-fg 2026-10-07 #n » (0 € par mois, aucun contrat, adresse Luisenplatz 1, 64283 Darmstadt) ou m01 et m02 sont loges le seul jeudi du Probekasten (depart commun de la Fahrgemeinschaft), avec la cloche « Unterkunft zugewiesen » chez chacun ; retiree par `beHubAbbauen` (🗑 de la maison, qui emporte ses sejours)."
         },
         "geste:BE|einsatzleiter|einsatzleiter-unbest-erinnern": {
           "statut": "BLOCKED",
@@ -430,13 +429,14 @@
                 "M01 Jonas Weber",
                 "M02 Emre Kaya",
                 "M03 Camille Perrin",
-                "M04 Oliver Grant"
+                "M04 Oliver Grant",
+                "M05 Lukas Brandt"
               ]
             },
             "unsere": [
               "M01 Jonas Weber",
               "M02 Emre Kaya",
-              "M04 Oliver Grant"
+              "M05 Lukas Brandt"
             ],
             "gemischt": [
               "M01 Jonas Weber",
@@ -452,164 +452,6 @@
             "einsatzleiter-unbest-erinnern"
           ]
         },
-        "geste:BE|einsatzleiter|einsatzleiter-unbest-valider": {
-          "statut": "PASS",
-          "lu": {
-            "woche": {
-              "tage": [
-                5,
-                6,
-                7,
-                8,
-                9,
-                10,
-                11
-              ],
-              "kw": "KW 41"
-            },
-            "kasten": {
-              "titel": "BE-EL2 Probekasten 2026-10-07"
-            },
-            "name": "M04 Oliver Grant",
-            "vorbedingung": {
-              "name": "M04 Oliver Grant",
-              "platz": {
-                "tag": "Do",
-                "d": 3,
-                "farbe": "rot"
-              },
-              "motiv": "VT2609 BE-EL2 · unbest-valider · 2026-10-07 · Probe 20260924T062808 · muf5igqn",
-              "uhr": {
-                "ok": true,
-                "ziel": "2026-10-07T11:04:48.737Z",
-                "schon": false
-              },
-              "panel": {
-                "ok": true,
-                "schon": false
-              },
-              "quelle": {
-                "ok": true
-              },
-              "grund": {
-                "ok": true
-              },
-              "erfasst": {
-                "ok": true,
-                "schicht": "Do 08:00-16:00 · BE-EL2 Probekasten 2026-10-07"
-              },
-              "eintrag": {
-                "name": "M04 Oliver Grant",
-                "kopf": "M04 Oliver Grant · Do 08:00-16:00 · BE-EL2 Probekasten 2026-10-07✓ bestätigt „VT2609 BE-EL2 · unbest-valider · 2026-10-07 · Probe 20260924T062808 · muf5igqn“",
-                "pille": "✓ bestätigt",
-                "pille_klasse": "bst-pill gruen",
-                "grund": "„VT2609 BE-EL2 · unbest-valider · 2026-10-07 · Probe 20260924T062808 · muf5igqn“",
-                "meta": "📩 Telefon · empfangen vor 0 min · erfasst von p-rolle-einsatzleiter@josan-test.invalid (07.10., 13:04)",
-                "knoepfe": [
-                  {
-                    "text": "✓ Validieren & übernehmen",
-                    "klasse": "bst-ok",
-                    "gesperrt": false
-                  },
-                  {
-                    "text": "✕ Verwerfen",
-                    "klasse": "bst-nein",
-                    "gesperrt": false
-                  }
-                ]
-              },
-              "uhr_zurueck": {
-                "ok": true,
-                "offset": 1128711538,
-                "jetzt": "2026-10-07T08:01:01.423Z"
-              }
-            },
-            "wartend_vorher": 1,
-            "wartend_nachher": 0,
-            "plan_farbe": {
-              "karte": true,
-              "zeile": true,
-              "farbe": "gruen"
-            },
-            "nur_unsere_schicht": true,
-            "frage": {
-              "titel": "Rückmeldung übernehmen?",
-              "text": "M04 Oliver Grant · Schicht · bestätigt",
-              "details": "Die Antwort zählt danach wie eine Bestätigung in der App und wird auf den Plan angewendet. Grund: „VT2609 BE-EL2 · unbest-valider · 2026-10-07 · Probe 20260924T062808 · muf5igqn“ empfangen über: Telefon",
-              "eingabe": false,
-              "eingabe_art": null,
-              "eingabe_label": "",
-              "eingabe_wert": null,
-              "wort_feld": false,
-              "wort": null,
-              "wort_wert": null,
-              "ok_label": "Validieren & übernehmen",
-              "ok_gesperrt": false,
-              "ok_titel": ""
-            },
-            "frage_gefuellt": {
-              "vor": {
-                "titel": "Rückmeldung übernehmen?",
-                "text": "M04 Oliver Grant · Schicht · bestätigt",
-                "details": "Die Antwort zählt danach wie eine Bestätigung in der App und wird auf den Plan angewendet. Grund: „VT2609 BE-EL2 · unbest-valider · 2026-10-07 · Probe 20260924T062808 · muf5igqn“ empfangen über: Telefon",
-                "eingabe": false,
-                "eingabe_art": null,
-                "eingabe_label": "",
-                "eingabe_wert": null,
-                "wort_feld": false,
-                "wort": null,
-                "wort_wert": null,
-                "ok_label": "Validieren & übernehmen",
-                "ok_gesperrt": false,
-                "ok_titel": ""
-              },
-              "grund_geschrieben": null,
-              "wort_geschrieben": null,
-              "wort_grund": null,
-              "nach": {
-                "titel": "Rückmeldung übernehmen?",
-                "text": "M04 Oliver Grant · Schicht · bestätigt",
-                "details": "Die Antwort zählt danach wie eine Bestätigung in der App und wird auf den Plan angewendet. Grund: „VT2609 BE-EL2 · unbest-valider · 2026-10-07 · Probe 20260924T062808 · muf5igqn“ empfangen über: Telefon",
-                "eingabe": false,
-                "eingabe_art": null,
-                "eingabe_label": "",
-                "eingabe_wert": null,
-                "wort_feld": false,
-                "wort": null,
-                "wort_wert": null,
-                "ok_label": "Validieren & übernehmen",
-                "ok_gesperrt": false,
-                "ok_titel": ""
-              },
-              "ok": true
-            },
-            "motif_ecrit": null,
-            "bestaetigt": true,
-            "frage_geschlossen": true,
-            "toasts": [
-              {
-                "typ": "ok",
-                "text": "Rückmeldung erfasst — wartet auf Validierung durch die Einsatzleitung"
-              }
-            ],
-            "file_nachher": [],
-            "historie": [
-              {
-                "text": "✓ M04 Oliver Grant · Schicht bestätigt — validiert · p-rolle-einsatzleiter@josan-test.invalid · 07.10., 13:05",
-                "klasse": "ub-hist-i validiert"
-              }
-            ],
-            "noch_unbestaetigt": false,
-            "gewartet_s": 2.8,
-            "andere_seite": "le statut de confirmation de l homme passe vert dans le plan, comme s il avait repondu lui-meme ; la preuve prise ici est sa couleur sur la place visee et sa SORTIE (ou le compte qui baisse) au board des non confirmes",
-            "letzte_entscheidung_gilt": "un Mitarbeiter peut toujours repondre lui-meme apres coup et ecraser cette validation (UnbestaetigtBoard.jsx:502)",
-            "toast_nicht_beweiskraeftig": "« N Schichten übernommen » passe par tt() (UnbestaetigtBoard.jsx:249) : le toast est releve ici, il ne pese pas dans le verdict. La preuve de l application au plan est la couleur de la place, la SORTIE de l homme du board des non confirmes (ou son compte qui baisse), celle de l entree hors de la file par son motif, et sa classe « validiert » a l historique."
-          },
-          "grund": "",
-          "be": [
-            "einsatzleiter-unbest-valider"
-          ]
-        },
         "navi_wahl_planung_wochenplan": {
           "wo": "gruppe",
           "imGruppe": 7,
@@ -620,23 +462,145 @@
           "imGruppe": 6,
           "imMenu": 31
         },
+        "be_el3_samstag_wieder": {
+          "ok": true,
+          "schritte": [
+            {
+              "plaetze_vorher": [
+                {
+                  "titel": "BE-EL2 Probekasten 2026-10-07",
+                  "d": 3,
+                  "tag": "Do",
+                  "farbe": "gruen",
+                  "samstag": false
+                },
+                {
+                  "titel": "BE-EL2 Probekasten 2026-10-07",
+                  "d": 4,
+                  "tag": "Fr",
+                  "farbe": "gruen",
+                  "samstag": false
+                },
+                {
+                  "titel": "BE-EL2 Probekasten 2026-10-07",
+                  "d": 5,
+                  "tag": "Sa",
+                  "farbe": "orange",
+                  "samstag": true
+                }
+              ]
+            },
+            {
+              "uhr": {
+                "ok": true,
+                "ziel": "2026-10-07T11:23:01.072Z",
+                "schon": false,
+                "grund": null
+              }
+            },
+            {
+              "erfasst": "Sa 08:00-16:00 · BE-EL2 Probekasten 2026-10-07",
+              "in_file_nach_s": 6.2,
+              "ok": true
+            },
+            {
+              "validiert": "M01 Jonas Weber · Sa 08:00-16:00 · BE-EL2 Probekasten 2026-10-07✓ bestätigt „VT2609 BE-EL2 · be-samstag-wieder · 2026-10-07 · Probe 20260924T081618“",
+              "gleiche_vorher": 1,
+              "weg_nach_s": 4.9,
+              "ok": true
+            },
+            {
+              "uhr_zurueck": {
+                "ok": true,
+                "offset": 1122221088,
+                "jetzt": "2026-10-07T08:01:59.280Z"
+              }
+            }
+          ],
+          "samstag": {
+            "titel": "BE-EL2 Probekasten 2026-10-07",
+            "d": 5,
+            "tag": "Sa",
+            "farbe": "orange",
+            "samstag": true
+          },
+          "farbe": "orange"
+        },
         "be_el3_planungsfaelle_vorher": {
-          "abschnitt": "PLANUNGS-FÄLLE (0)",
-          "hinweis": "Keine offenen Planungs-Fälle. (1 entschieden)",
+          "abschnitt": "PLANUNGS-FÄLLE (1)",
+          "hinweis": "",
           "board": true,
-          "faelle": []
+          "faelle": [
+            {
+              "i": 0,
+              "kopf": "M01 Jonas Weber · 07.10., 10:02",
+              "text": "M01 Jonas Weber ist am 2026-10-10 abwesend (Urlaub), war aber für BE-EL2 Probekasten 2026-10-07 bestätigt eingeplant. Die Zuweisung wurde auf „pendeln\" gesetzt — Ersatz prüfen oder Einsatz anpassen.",
+              "knopfDa": true,
+              "unser": true
+            }
+          ]
+        },
+        "be_el3_planungsfaelle_nachher": {
+          "nachher": {
+            "abschnitt": "PLANUNGS-FÄLLE (0)",
+            "hinweis": "Keine offenen Planungs-Fälle. (2 entschieden)",
+            "board": true,
+            "faelle": []
+          },
+          "toasts": [
+            "Rückmeldung erfasst — wartet auf Validierung durch die Einsatzleitung",
+            "1 Schichten übernommen",
+            "1 bestätigte Zuweisung(en) wegen Abwesenheit auf „pendeln\" gesetzt — Einsatzleitung benachrichtigt.",
+            "Fall als entschieden markiert"
+          ],
+          "dauer_s": 5.7
+        },
+        "navi_menu_abgewartet_wochenplan": {
+          "s": 1.1,
+          "versuch": 0
         },
         "geste:BE|einsatzleiter|einsatzleiter-unbest-fall-erledigt": {
-          "statut": "BLOCKED",
+          "statut": "PASS",
           "lu": {
-            "abschnitt": "PLANUNGS-FÄLLE (0)",
-            "hinweis": "Keine offenen Planungs-Fälle. (1 entschieden)",
-            "board": true,
-            "faelle": [],
             "woche": "Montag 05.10 – Sonntag 11.10.2026",
-            "gewartet_s": 241
+            "fall": {
+              "kopf": "M01 Jonas Weber · 07.10., 10:02",
+              "text": "M01 Jonas Weber ist am 2026-10-10 abwesend (Urlaub), war aber für BE-EL2 Probekasten 2026-10-07 bestätigt eingeplant. Die Zuweisung wurde auf „pendeln\" gesetzt — Ersatz prüfen oder Einsatz anpassen.",
+              "knopf": "✓ Als entschieden markieren"
+            },
+            "vorher": {
+              "abschnitt": "PLANUNGS-FÄLLE (1)",
+              "offen": 1
+            },
+            "nachher": {
+              "abschnitt": "PLANUNGS-FÄLLE (0)",
+              "offen": 0,
+              "hinweis": "Keine offenen Planungs-Fälle. (2 entschieden)"
+            },
+            "toasts": [
+              "Rückmeldung erfasst — wartet auf Validierung durch die Einsatzleitung",
+              "1 Schichten übernommen",
+              "1 bestätigte Zuweisung(en) wegen Abwesenheit auf „pendeln\" gesetzt — Einsatzleitung benachrichtigt.",
+              "Fall als entschieden markiert"
+            ],
+            "verlauf": null,
+            "samstag_wieder": {
+              "ok": true,
+              "farbe": "orange",
+              "grund": null
+            },
+            "schreibungen": {
+              "ok": true,
+              "sekunden": 0,
+              "inFlight": 0
+            },
+            "nach_neuladen": {
+              "abschnitt": "PLANUNGS-FÄLLE (0)",
+              "offen": 0,
+              "hinweis": "Keine offenen Planungs-Fälle. (2 entschieden)"
+            }
           },
-          "grund": "aucun Planungs-Fall de la Freigabe-Probe (M01 Jonas Weber, 2026-10-10, Kasten « BE-EL2 … ») sur l'écran « Bestätigungen » de la semaine du 2026-10-07 après 240 s — la section rend « Keine offenen Planungs-Fälle. (1 entschieden) ». Précondition : la Zuweisung du samedi 10.10 de m01 sur le Probekasten VERTE (moyeu SAAT einsatzleiter:be-hub), puis l'Urlaub de ce samedi déposé (SAAT mitarbeiter:urlaub-samstag) et ACCORDÉ (SAAT gf:urlaub-samstag-genehmigen) ; le cas naît à la lecture suivante du Wochenplan (rueckRepository.abwesenheitAbgleichen, src/modules/bestaetigung/repository.js:653).",
+          "grund": "",
           "be": [
             "einsatzleiter-unbest-fall-erledigt"
           ]
@@ -645,74 +609,6 @@
           "wo": "data-view",
           "imGruppe": 6,
           "imMenu": 31
-        },
-        "be_el3_klaerung_ln_vorher": {
-          "da": true,
-          "titel": "KLÄRUNGEN DES LN-MANAGEMENTS (1)",
-          "panels": [
-            {
-              "i": 0,
-              "kopf": "🚧 BE-EL2 Probekasten 2026-10-07 · LN-Management · 07.10., 10:04",
-              "frage": "❓ VT2609-BE-LNB 05:34:53 Laut LN mehr Mann als geplant auf 🛠 BE-EL2 Probekasten 2026-10-07 — wer war zusaetzlich da?",
-              "text": "🚧 BE-EL2 Probekasten 2026-10-07 · LN-Management · 07.10., 10:04 ❓ VT2609-BE-LNB 05:34:53 Laut LN mehr Mann als geplant auf 🛠 BE-EL2 Probekasten 2026-10-07 — wer war zusaetzlich da? 💬 Antworten",
-              "knoepfe": [
-                {
-                  "txt": "💬 Antworten",
-                  "kl": "btn-mini no-print"
-                }
-              ],
-              "editor": false
-            }
-          ]
-        },
-        "be_el3_klaerung_ln_nachher": {
-          "woche": "Montag 05.10 – Sonntag 11.10.2026",
-          "abschnitt_vorher": "KLÄRUNGEN DES LN-MANAGEMENTS (1)",
-          "panel": {
-            "kopf": "🚧 BE-EL2 Probekasten 2026-10-07 · LN-Management · 07.10., 10:04",
-            "frage": "❓ VT2609-BE-LNB 05:34:53 Laut LN mehr Mann als geplant auf 🛠 BE-EL2 Probekasten 2026-10-07 — wer war zusaetzlich da?",
-            "text": "🚧 BE-EL2 Probekasten 2026-10-07 · LN-Management · 07.10., 10:04 ❓ VT2609-BE-LNB 05:34:53 Laut LN mehr Mann als geplant auf 🛠 BE-EL2 Probekasten 2026-10-07 — wer war zusaetzlich da? 💬 Antworten"
-          },
-          "gleiche_vorher": 1,
-          "gleiche_nachher": 0,
-          "antwort": "VT2609 · Bloc BE · einsatzleiter-3 · 2026-10-07 — Funktionsprüfung am Bildschirm — die Nacht war durchgehend besetzt; die Ist-Zeiten stehen in der Präsenz-Kontrolle.",
-          "abschnitt_nachher": null,
-          "offen_vorher": 1,
-          "offen_nachher": 0,
-          "toast_beantwortet": null,
-          "toasts": [],
-          "dauer_s": 5,
-          "hinweis": "la Klärung passe « beantwortet » (ln/klaerung.js:99-100), pas « abgeschlossen » ; son statut et la réponse se relisent chez le LN-Management, cet écran ne rend que les « offen » (DurchfuehrungBoard.jsx:73).",
-          "verlauf": null,
-          "rueckweg": "la Klärung du LN-Management se referme par son poseur, le lot lnb (lnb-klaerung-reponse-cloture), pas par l Einsatzleitung"
-        },
-        "geste:BE|einsatzleiter|einsatzleiter-durch-klaerung-ln": {
-          "statut": "PASS",
-          "lu": {
-            "woche": "Montag 05.10 – Sonntag 11.10.2026",
-            "abschnitt_vorher": "KLÄRUNGEN DES LN-MANAGEMENTS (1)",
-            "panel": {
-              "kopf": "🚧 BE-EL2 Probekasten 2026-10-07 · LN-Management · 07.10., 10:04",
-              "frage": "❓ VT2609-BE-LNB 05:34:53 Laut LN mehr Mann als geplant auf 🛠 BE-EL2 Probekasten 2026-10-07 — wer war zusaetzlich da?",
-              "text": "🚧 BE-EL2 Probekasten 2026-10-07 · LN-Management · 07.10., 10:04 ❓ VT2609-BE-LNB 05:34:53 Laut LN mehr Mann als geplant auf 🛠 BE-EL2 Probekasten 2026-10-07 — wer war zusaetzlich da? 💬 Antworten"
-            },
-            "gleiche_vorher": 1,
-            "gleiche_nachher": 0,
-            "antwort": "VT2609 · Bloc BE · einsatzleiter-3 · 2026-10-07 — Funktionsprüfung am Bildschirm — die Nacht war durchgehend besetzt; die Ist-Zeiten stehen in der Präsenz-Kontrolle.",
-            "abschnitt_nachher": null,
-            "offen_vorher": 1,
-            "offen_nachher": 0,
-            "toast_beantwortet": null,
-            "toasts": [],
-            "dauer_s": 5,
-            "hinweis": "la Klärung passe « beantwortet » (ln/klaerung.js:99-100), pas « abgeschlossen » ; son statut et la réponse se relisent chez le LN-Management, cet écran ne rend que les « offen » (DurchfuehrungBoard.jsx:73).",
-            "verlauf": null,
-            "rueckweg": "la Klärung du LN-Management se referme par son poseur, le lot lnb (lnb-klaerung-reponse-cloture), pas par l Einsatzleitung"
-          },
-          "grund": "",
-          "be": [
-            "einsatzleiter-durch-klaerung-ln"
-          ]
         },
         "be_el3_klaerung_lohn_vorher": {
           "da": true,
@@ -750,7 +646,7 @@
           "toasts": [
             "Kollision: state:lohnklaerung"
           ],
-          "dauer_s": 240.2,
+          "dauer_s": 240.7,
           "verlauf": null
         },
         "geste:BE|einsatzleiter|einsatzleiter-durch-klaerung-lohn": {
@@ -772,10 +668,10 @@
             "toasts": [
               "Kollision: state:lohnklaerung"
             ],
-            "dauer_s": 240.2,
+            "dauer_s": 240.7,
             "verlauf": null
           },
-          "grund": "la section « KLÄRUNGEN DES LOHNBÜROS » comptait 1 cas de l'identité « M03 Camille Perrin · 🚧 BE-LOHN-S68 · 2026-10-07 · Lohnbüro · 07.10., 10:08 — ❓ BE-LOHN-S68 : War der Mitarbeiter an diesem Tag wirklich auf der Baustelle? Bitte um Bestaetigung der Einsatzleitung. » et en compte 1 (1 → 1 au total) 240.2 s après l'envoi : le cas n'est pas passé « Antwort erhalten » (src/modules/lohn/klaerung.js:533) · l'écran a répondu : « Kollision: state:lohnklaerung »",
+          "grund": "la section « KLÄRUNGEN DES LOHNBÜROS » comptait 1 cas de l'identité « M03 Camille Perrin · 🚧 BE-LOHN-S68 · 2026-10-07 · Lohnbüro · 07.10., 10:08 — ❓ BE-LOHN-S68 : War der Mitarbeiter an diesem Tag wirklich auf der Baustelle? Bitte um Bestaetigung der Einsatzleitung. » et en compte 1 (1 → 1 au total) 240.7 s après l'envoi : le cas n'est pas passé « Antwort erhalten » (src/modules/lohn/klaerung.js:533) · l'écran a répondu : « Kollision: state:lohnklaerung »",
           "be": [
             "einsatzleiter-durch-klaerung-lohn"
           ]
@@ -786,7 +682,7 @@
           "imMenu": 31
         },
         "geste:BE|einsatzleiter|einsatzleiter-fg-fahrer-fehlt": {
-          "statut": "BLOCKED",
+          "statut": "PASS",
           "lu": {
             "titel": "BE-EL4 Fahrerprobe 2026-10-07",
             "fahrer": "M01 Jonas Weber",
@@ -795,69 +691,138 @@
               {
                 "spalte": 1,
                 "tag": "2026-10-06",
-                "m01_belegt": true
+                "m01_belegt": true,
+                "klasse": "neben",
+                "karten": [
+                  "VT2609-B01 Frankfurt 08:00-19:46"
+                ]
               },
               {
                 "spalte": 0,
                 "tag": "2026-10-05",
-                "m01_belegt": false
+                "m01_belegt": false,
+                "klasse": "abwesend",
+                "karten": [],
+                "abwesend": "urlaub 2026-10-05"
+              },
+              {
+                "spalte": 2,
+                "tag": "2026-10-07",
+                "m01_belegt": true,
+                "klasse": "neben",
+                "karten": [
+                  "VT2609-B05 Darmstadt 08:00-12:58"
+                ]
               }
             ],
-            "tag": "2026-10-05",
+            "versuche": [],
             "kasten": {
+              "tag": "2026-10-06",
               "ok": true,
               "neu": true,
               "grund": ""
             },
+            "tag": "2026-10-06",
+            "klasse": "neben",
             "person": {
-              "ok": false,
-              "grund": "la porte du plan a refuse tous les couples (homme, fonction) essayes",
-              "abgewiesen": [
+              "ok": true,
+              "schon": false,
+              "name": "M01 Jonas Weber",
+              "funktion": "100 SI"
+            },
+            "fahrt": {
+              "ok": true,
+              "schon": false,
+              "fakten": [
+                "👤 Fahrer: M01 Jonas Weber",
+                "🚙 DA-VT 2605",
+                "📍 Abfahrtsort: VT2609-BE-EL4 Abfahrt Fahrerprobe",
+                "🧑‍🤝‍🧑 noch niemand"
+              ],
+              "chips": [
                 {
-                  "name": "M01 Jonas Weber",
-                  "funktion": "100 SI",
-                  "toasts": [
-                    "⛔ M01 Jonas Weber kann nicht eingeplant werden — Urlaub genehmigt · 05.10.26"
-                  ]
+                  "t": "🕓 05:30",
+                  "k": "wchip slate",
+                  "title": ""
                 },
                 {
-                  "name": "M01 Jonas Weber",
-                  "funktion": "150 SA",
-                  "toasts": [
-                    "⛔ M01 Jonas Weber kann nicht eingeplant werden — Urlaub genehmigt · 05.10.26"
-                  ]
-                },
-                {
-                  "name": "M01 Jonas Weber",
-                  "funktion": "250 BE",
-                  "toasts": [
-                    "⛔ M01 Jonas Weber kann nicht eingeplant werden — Urlaub genehmigt · 05.10.26"
-                  ]
+                  "t": "3 PLATZ/PLÄTZE FREI",
+                  "k": "wchip green",
+                  "title": ""
                 }
               ]
             },
+            "zeile_vorher": {
+              "chip": "○ NOCH NICHT BESTÄTIGT",
+              "stand": "offen"
+            },
+            "konstat": {
+              "ok": true,
+              "pastille_s": 2,
+              "toast": "✓ Nicht durchgeführt"
+            },
+            "fahrer_fehlt": {
+              "pastille": {
+                "t": "⚠ FAHRER FEHLT",
+                "k": "wchip red",
+                "title": "Sonstiges"
+              },
+              "fakten": [
+                "👤 Fahrer: M01 Jonas Weber",
+                "🚙 DA-VT 2605",
+                "📍 Abfahrtsort: VT2609-BE-EL4 Abfahrt Fahrerprobe",
+                "🧑‍🤝‍🧑 noch niemand"
+              ]
+            },
+            "zurueck": {
+              "ok": true,
+              "pastille_s": 2.2,
+              "toast": "✓ Noch nicht bestätigt"
+            },
+            "fahrer_zurueck": true,
             "menage": {
               "fahrt": {
                 "ok": true,
-                "schritte": []
+                "schritte": [
+                  {
+                    "weg": true,
+                    "s": 1.6
+                  }
+                ]
               },
               "kasten": {
                 "ok": true,
-                "weg_nach_s": 5.4
+                "weg_nach_s": 7.7
               }
-            }
+            },
+            "schreibungen": {
+              "ok": true,
+              "sekunden": 2.8,
+              "inFlight": 0
+            },
+            "nach_neuladen": {
+              "kasten": 0,
+              "fahrt": 0
+            },
+            "laesst_im_monde": "les lignes de Verlauf du constat, de son retrait, de la Fahrt et de la cascade du Kasten ; la Fahrt au Papierkorb ; les cloches « neue Schicht » puis « Baustelle gelöscht » chez m01"
           },
-          "grund": "m01 ne se pose pas sur le Kasten d essai : la porte du plan a refuse tous les couples (homme, fonction) essayes",
+          "grund": "",
           "be": [
             "einsatzleiter-fg-fahrer-fehlt"
           ]
+        },
+        "schreibungen_vor_schliessen": {
+          "sekunden": 7.8,
+          "noch_in_flug": 0
         }
       },
       "console_erreurs": [
         "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
         "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen"
       ],
-      "ladungen": 3
+      "ladungen": 5
     }
   ],
   "verdict": "ROUGE",
@@ -869,7 +834,7 @@
     "lebt": true,
     "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
     "zustand": "angemeldet",
-    "sekunden": 2.2,
+    "sekunden": 2,
     "gesehen": {
       "seitenleiste": true,
       "maApp": false,
@@ -891,7 +856,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-24T07:12:29.000Z",
+    "echeance": "2026-09-24T09:00:27.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"
@@ -910,12 +875,12 @@
   },
   "takt_couloir_a_min": 180,
   "ladungen": {
-    "app": 4,
+    "app": 6,
     "garde": 1,
     "fremd": 0,
     "sondes_die_luden": 1,
-    "je_sonde": 3,
-    "hochrechnung_je_tag": 32,
+    "je_sonde": 5,
+    "hochrechnung_je_tag": 48,
     "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
     "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
   }

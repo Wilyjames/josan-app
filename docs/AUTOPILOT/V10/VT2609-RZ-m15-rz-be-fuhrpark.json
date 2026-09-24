@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-24T02:52:19.867Z",
+  "joue_le": "2026-09-24T09:13:10.842Z",
   "rapport": "VT2609-RZ-m15-rz-be-fuhrpark.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m15 --filtre rz-be-fuhrpark",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -21,7 +21,7 @@
         },
         {
           "ok": false,
-          "phrase": "BE|fuhrpark|fuhrpark-panne-melden-ma · (côté Mitarbeiter) Mein Fahrzeug › ⚠ Panne melden : BLOCKED — aucun vehicule n est attribue a ce compte : la fiche exige « un vehicule doit lui etre affecte » et l ecran se comporte comme elle le dit (« ⚠ Panne melden » est bien absent). Rejouer sous un compte qui tient un vehicule, ou apres qu un Fuhrpark lui en a attribue un"
+          "phrase": "BE|fuhrpark|fuhrpark-panne-melden-ma · (côté Mitarbeiter) Mein Fahrzeug › ⚠ Panne melden : BLOCKED — aucun vehicule n est attribue a ce compte : la fiche exige « un vehicule doit lui etre affecte » et l ecran se comporte comme elle le dit (« ⚠ Panne melden » est bien absent). Cette ancre se joue sous m02, APRES le semoir SAAT fuhrpark:fp-pruefwagen-uebergabe (lot fuhrpark-2) qui lui remet « BE-FP1 A » par un proces-verbal (be-lauf.mjs, UMSPIELER.fuhrpark) : son registre SAAT-BE-fuhrpark.jsonl dit s il a ete joue"
         },
         {
           "ok": true,
@@ -29,13 +29,13 @@
         },
         {
           "ok": false,
-          "phrase": "BE|fuhrpark|fuhrpark-qr-selfservice-ma · (côté Mitarbeiter) QR self-service › Übernahme / Rückgabe sans Manager : BLOCKED — « BE-FP1 A » ne porte AUCUN proces-verbal anterieur (la fiche n ecrit pas sa ligne `.fz-prot-kmvor`). Deux choses manquent alors d un coup : le plancher du compteur, qu il faudrait inventer — et un nombre invente devient le plancher de tous les releves suivants — et la preuve que la voiture n est dans la main de personne (une attribution posee par le Fuhrpark sans proces-verbal ne se lit nulle part sur l ecran du salarie). Il manque un PREMIER proces-verbal portant le vrai releve, pose au pupitre sous le profil fuhrpark (ecran « Übergabe-Protokolle »)"
+          "phrase": "BE|fuhrpark|fuhrpark-qr-selfservice-ma · (côté Mitarbeiter) QR self-service › Übernahme / Rückgabe sans Manager : BLOCKED — « BE-FP1 A » ne porte AUCUN proces-verbal anterieur (la fiche n ecrit pas sa ligne `.fz-prot-kmvor`). Deux choses manquent alors d un coup : le plancher du compteur, qu il faudrait inventer — et un nombre invente devient le plancher de tous les releves suivants — et la preuve que la voiture n est dans la main de personne (une attribution posee par le Fuhrpark sans proces-verbal ne se lit nulle part sur l ecran du salarie). Il manque un PREMIER proces-verbal portant le releve, pose sous le profil fuhrpark : c est le semoir SAAT fuhrpark:fp-pruefwagen-uebergabe (lot fuhrpark-2), joue par le conducteur juste avant ce rejeu sous m02 (be-lauf.mjs, UMSPIELER.fuhrpark)"
         }
       ],
       "mesures": {
         "build_beim_start": {
-          "serviert": "Bc8aVToH",
-          "seite": "Bc8aVToH",
+          "serviert": "DhlQMt9P",
+          "seite": "DhlQMt9P",
           "nachgeladen": 0
         },
         "sprache": {
@@ -43,6 +43,24 @@
           "vorher": "de",
           "nachher": "de",
           "grund": "déjà dans cette langue"
+        },
+        "sw_ruhe": {
+          "ok": true,
+          "navigiert": false,
+          "s": 0.4,
+          "stand": {
+            "seite": "DhlQMt9P",
+            "marke": "muxtoe7zcddvk",
+            "servi": "DhlQMt9P",
+            "sw": "da",
+            "aktiv": true,
+            "installing": false,
+            "waiting": false,
+            "build": "DhlQMt9P",
+            "kontrolliert": true
+          },
+          "servi": "DhlQMt9P",
+          "wie": "service worker au build de la page (DhlQMt9P)"
         },
         "profil_einzig": "mitarbeiter",
         "bloc-be": {
@@ -54,7 +72,7 @@
           "statut": "BLOCKED",
           "lu": {
             "anker": "fuhrpark-panne-melden-ma",
-            "stempel": "XS66R",
+            "stempel": "BE0M2",
             "schale": {
               "dispo": false,
               "mitarbeiter": true,
@@ -64,7 +82,7 @@
                 "Planı",
                 "Saatler",
                 "Sohbet 5",
-                "Malzeme 1",
+                "Malzeme",
                 "Talepler",
                 "Profil"
               ],
@@ -90,7 +108,7 @@
               ],
               "abgelaufen": false,
               "wartefrist_s": 45,
-              "gewartet_s": 0
+              "gewartet_s": 0.1
             },
             "bord_ohne_fahrzeug": {
               "nur_anfrage": true,
@@ -99,7 +117,7 @@
               ]
             }
           },
-          "grund": "aucun vehicule n est attribue a ce compte : la fiche exige « un vehicule doit lui etre affecte » et l ecran se comporte comme elle le dit (« ⚠ Panne melden » est bien absent). Rejouer sous un compte qui tient un vehicule, ou apres qu un Fuhrpark lui en a attribue un",
+          "grund": "aucun vehicule n est attribue a ce compte : la fiche exige « un vehicule doit lui etre affecte » et l ecran se comporte comme elle le dit (« ⚠ Panne melden » est bien absent). Cette ancre se joue sous m02, APRES le semoir SAAT fuhrpark:fp-pruefwagen-uebergabe (lot fuhrpark-2) qui lui remet « BE-FP1 A » par un proces-verbal (be-lauf.mjs, UMSPIELER.fuhrpark) : son registre SAAT-BE-fuhrpark.jsonl dit s il a ete joue",
           "be": [
             "fuhrpark-panne-melden-ma"
           ]
@@ -108,7 +126,7 @@
           "statut": "PASS",
           "lu": {
             "anker": "fuhrpark-anfrage-ma",
-            "stempel": "XS66R",
+            "stempel": "BE0M2",
             "schale": {
               "dispo": false,
               "mitarbeiter": true,
@@ -275,7 +293,7 @@
               "erste_option_leer": true,
               "fahrzeuge_in_der_liste": 10
             },
-            "grund": "VT2609-BE-FP4 XS66R — Ersatzfahrzeug für die Fahrt zur Baustelle, Montag bis Freitag, Werkstatttermin läuft.",
+            "grund": "VT2609-BE-FP4 BE0M2 — Ersatzfahrzeug für die Fahrt zur Baustelle, Montag bis Freitag, Werkstatttermin läuft.",
             "box_gefuellt": {
               "titel": "Araç hakkında bilgi isteyin",
               "select_da": true,
@@ -322,7 +340,7 @@
                   "text": "SB-VT 2604 · Kombi Saarbrücken"
                 }
               ],
-              "grund_wert": "VT2609-BE-FP4 XS66R — Ersatzfahrzeug für die Fahrt zur Baustelle, Montag bis Freitag, Werkstatttermin läuft.",
+              "grund_wert": "VT2609-BE-FP4 BE0M2 — Ersatzfahrzeug für die Fahrt zur Baustelle, Montag bis Freitag, Werkstatttermin läuft.",
               "ok": {
                 "text": "Talebi gönder",
                 "aus": false,
@@ -363,12 +381,11 @@
             "fuhrpark-anfrage-ma"
           ]
         },
-        "kontext_zerstoert": 1,
         "geste:BE|fuhrpark|fuhrpark-qr-selfservice-ma": {
           "statut": "BLOCKED",
           "lu": {
             "anker": "fuhrpark-qr-selfservice-ma",
-            "stempel": "XS66R",
+            "stempel": "BE0M2",
             "welt_kennzeichen": [
               "F-VT 2601",
               "MA-VT 2602",
@@ -414,7 +431,7 @@
               ],
               "abgelaufen": false,
               "wartefrist_s": 45,
-              "gewartet_s": 0
+              "gewartet_s": 0.1
             },
             "fahrzeugliste": {
               "anzahl": 10,
@@ -463,7 +480,7 @@
             },
             "box_abgebrochen": true,
             "bord_unbekanntes_fahrzeug": {
-              "gescannt": "vt2609-be-fp4-kein-fahrzeug-XS66R",
+              "gescannt": "vt2609-be-fp4-kein-fahrzeug-BE0M2",
               "sheet": false,
               "toasts": [
                 {
@@ -487,7 +504,7 @@
               "ok": true,
               "ziel": "https://josan-app-staging.josan-cockpit.workers.dev/?fz=8e4a0901-513f-4454-b242-e0d4b8abd35a",
               "sheet": true,
-              "gewartet_s": 0
+              "gewartet_s": 1.2
             },
             "sheet_beim_scan": {
               "titel": "🚗 BE-FP1 A · BE-FP1 Prüfwagen ×",
@@ -531,7 +548,7 @@
               "hat_plancher": false
             }
           },
-          "grund": "« BE-FP1 A » ne porte AUCUN proces-verbal anterieur (la fiche n ecrit pas sa ligne `.fz-prot-kmvor`). Deux choses manquent alors d un coup : le plancher du compteur, qu il faudrait inventer — et un nombre invente devient le plancher de tous les releves suivants — et la preuve que la voiture n est dans la main de personne (une attribution posee par le Fuhrpark sans proces-verbal ne se lit nulle part sur l ecran du salarie). Il manque un PREMIER proces-verbal portant le vrai releve, pose au pupitre sous le profil fuhrpark (ecran « Übergabe-Protokolle »)",
+          "grund": "« BE-FP1 A » ne porte AUCUN proces-verbal anterieur (la fiche n ecrit pas sa ligne `.fz-prot-kmvor`). Deux choses manquent alors d un coup : le plancher du compteur, qu il faudrait inventer — et un nombre invente devient le plancher de tous les releves suivants — et la preuve que la voiture n est dans la main de personne (une attribution posee par le Fuhrpark sans proces-verbal ne se lit nulle part sur l ecran du salarie). Il manque un PREMIER proces-verbal portant le releve, pose sous le profil fuhrpark : c est le semoir SAAT fuhrpark:fp-pruefwagen-uebergabe (lot fuhrpark-2), joue par le conducteur juste avant ce rejeu sous m02 (be-lauf.mjs, UMSPIELER.fuhrpark)",
           "be": [
             "fuhrpark-qr-selfservice-ma"
           ]
@@ -550,10 +567,11 @@
     "lebt": true,
     "grund": "la coquille du Mitarbeiter est rendue (.maapp / nav.tabbar) : l'app ne se rend pas sans session",
     "zustand": "angemeldet_ma",
-    "sekunden": 2.4,
+    "sekunden": 3.4,
     "gesehen": {
       "seitenleiste": false,
       "maApp": true,
+      "maOhneAkte": false,
       "profilwahl": false,
       "anmeldeformular": false,
       "neuesPasswort": false,
@@ -571,7 +589,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-24T03:52:23.000Z",
+    "echeance": "2026-09-24T10:13:14.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"

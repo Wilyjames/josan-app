@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-24T07:21:56.085Z",
+  "joue_le": "2026-09-24T09:42:05.519Z",
   "rapport": "VT2609-RZ-teamleiter-rz-be-teamleiter.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-teamleiter --filtre rz-be-teamleiter",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -9,32 +9,124 @@
     {
       "nom": "rz-be-teamleiter",
       "origine": "VT2609 · bloc BE (BE-PLAN.json, profil teamleiter)",
-      "verdict": "UEBERSPRUNGEN",
-      "assertions": [],
-      "mesures": {},
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "Administrator actif"
+        },
+        {
+          "ok": true,
+          "phrase": "SAAT|teamleiter|ziel-el-abbau · Semoir ziel-el-abbau (hors des 469) : PASS"
+        }
+      ],
+      "mesures": {
+        "build_beim_start": {
+          "serviert": "DhlQMt9P",
+          "seite": "DhlQMt9P",
+          "nachgeladen": 0
+        },
+        "sprache": {
+          "gesetzt": false,
+          "vorher": "de",
+          "nachher": "de",
+          "grund": "déjà dans cette langue"
+        },
+        "sw_ruhe": {
+          "ok": true,
+          "navigiert": false,
+          "s": 0.2,
+          "stand": {
+            "seite": "DhlQMt9P",
+            "marke": "muxthwmumocbk",
+            "servi": "DhlQMt9P",
+            "sw": "da",
+            "aktiv": true,
+            "installing": false,
+            "waiting": false,
+            "build": "DhlQMt9P",
+            "kontrolliert": true
+          },
+          "servi": "DhlQMt9P",
+          "wie": "service worker au build de la page (DhlQMt9P)"
+        },
+        "bloc-be": {
+          "profil": "teamleiter",
+          "gefragt": 1,
+          "bekannt": 32
+        },
+        "navi_wahl_koordination_ziele": {
+          "wo": "data-view",
+          "imGruppe": 4,
+          "imMenu": 33
+        },
+        "geste:SAAT|teamleiter|ziel-el-abbau": {
+          "statut": "PASS",
+          "lu": {
+            "titel": "BE-TL Ziel EL 2026-10-07",
+            "tag": "2026-10-07",
+            "konsument": "einsatzleiter/einsatzleiter-todos-ziele-bericht : PASS",
+            "entfernt": true,
+            "schreibungen": {
+              "ok": true,
+              "sekunden": 0,
+              "inFlight": 0
+            },
+            "wie": "Ziel retire par son poseur et absent apres rechargement"
+          },
+          "grund": "",
+          "be": []
+        }
+      },
       "console_erreurs": [],
-      "motif": "sonde d'ecran authentifie, le profil fourni ne porte AUCUNE session (n°364) : le geste d'anmeldung reste a faire",
-      "ohne_messung": true
+      "ladungen": 3
     }
   ],
-  "verdict": "OHNE MESSUNG",
+  "verdict": "VERT",
   "kamera": null,
-  "sitzung": "ABSENTE",
+  "sitzung": "VIVANTE",
   "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-teamleiter",
   "sitzung_schirm": {
-    "lebt": false,
-    "zustand": "unlesbar",
-    "grund": "profil illisible : Error: Execution context was destroyed, most likely because of a navigation.",
-    "sekunden": 0
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 4.1,
+    "gesehen": {
+      "seitenleiste": true,
+      "maApp": false,
+      "maOhneAkte": false,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "? · Guten Morgen 👋 · ✕"
+    },
+    "profilwahlDurchschritten": false,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
   },
   "sitzung_befund": {
-    "lebt": false,
-    "motif": "jeton non relu (la page n'a pas repondu)"
+    "lebt": true,
+    "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
+    "echeance": "2026-09-24T09:44:22.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
   },
   "anmeldung_im_fenster": {
     "ja": false,
-    "versucht": false,
-    "grund": "la page de garde n'a pas pu etre lue : rien n'a ete tente"
+    "code": "kein_couloir",
+    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
+    "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-vt2609-teamleiter\\JOSAN-COULOIR.json absent)"
   },
   "profilwahl": {
     "name": "Administrator",
@@ -42,24 +134,14 @@
     "durchschritten": false,
     "durch_die_garde": false
   },
-  "ohne_messung": {
-    "warum": "SANS MESURE : 1 sonde(s) sur 1 n'ont PAS PU etre mesurees — sonde d'ecran authentifie, le profil fourni ne porte AUCUNE session (n°364) : le geste d'anmeldung reste a faire (K-1761 §3 : l'absence de mesure suffit, le jeton ne decide pas du verdict)",
-    "uebersprungen": 1,
-    "ohne_objekt": 0,
-    "ohne_objekt_sondes": [],
-    "daumen_ohne_zaehlung": [],
-    "gespielt": 0,
-    "geplant": 1,
-    "fuer_den_leser": "SANS MESURE n'est ni un vert ni un rouge de l'app : c'est un ROUGE D'INSTRUMENT. La Porte (P5/P7) et la ronde du couloir A ne deploient rien sur ce lauf et ne concluent rien de la production."
-  },
   "takt_couloir_a_min": 180,
   "ladungen": {
-    "app": 2,
-    "garde": 2,
+    "app": 4,
+    "garde": 1,
     "fremd": 0,
-    "sondes_die_luden": 0,
-    "je_sonde": 0,
-    "hochrechnung_je_tag": 16,
+    "sondes_die_luden": 1,
+    "je_sonde": 3,
+    "hochrechnung_je_tag": 32,
     "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
     "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
   }

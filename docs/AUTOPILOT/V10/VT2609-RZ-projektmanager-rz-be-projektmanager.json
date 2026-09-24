@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-24T06:38:21.707Z",
+  "joue_le": "2026-09-24T08:25:15.720Z",
   "rapport": "VT2609-RZ-projektmanager-rz-be-projektmanager.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-projektmanager --filtre rz-be-projektmanager",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -9,111 +9,25 @@
     {
       "nom": "rz-be-projektmanager",
       "origine": "VT2609 · bloc BE (BE-PLAN.json, profil projektmanager)",
-      "verdict": "ROUGE",
-      "assertions": [
-        {
-          "ok": true,
-          "phrase": "session connectée"
-        },
-        {
-          "ok": true,
-          "phrase": "Administrator actif"
-        },
-        {
-          "ok": false,
-          "phrase": "BE|projektmanager|pm-baustellen-uebernehmen · Projekte › Baustellen übernehmen (rattacher les numéros du plan) : BLOCKED — DECISION DU PUPITRE n°19 (rapport de conception) : le Kunde « BE-PM Kunde » doit exister au Kundenstamm (ou Wilfrid accepte que le moyeu einsatzleiter-2 l y ajoute par kundeMerken, qui reecrit l objet Stammdaten entier) ; ce lot porte deja ce Kunde stable, dans « BE-PM Kundenprojekt ». Le Baustellen-Register ne porte aucun groupe « BE-PM Kunde » : le Kasten « BE-EL2 Probekasten 2026-10-07 » que le lot einsatzleiter-2 pose avant ce profil (jeudi 08.10, A-Nummer BE-EL2-A1) n a pas le Kunde du contrat. Precondition : « BE-PM Kunde » dans le champ Kunde du jour de ce Kasten (lot einsatzleiter-2). Rien n a ete cree ni rattache"
-        },
-        {
-          "ok": false,
-          "phrase": "2 erreur(s) console qu'aucune declaration n'attendait — la premiere : Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen"
-        }
-      ],
-      "mesures": {
-        "build_beim_start": {
-          "serviert": "C6cFlrZZ",
-          "seite": "C6cFlrZZ",
-          "nachgeladen": 0
-        },
-        "sprache": {
-          "gesetzt": false,
-          "vorher": "de",
-          "nachher": "de",
-          "grund": "déjà dans cette langue"
-        },
-        "sw_ruhe": {
-          "ok": true,
-          "navigiert": false,
-          "s": 0.1,
-          "stand": {
-            "seite": "C6cFlrZZ",
-            "marke": "muxti027y4fsv",
-            "servi": "C6cFlrZZ",
-            "sw": "da",
-            "aktiv": true,
-            "installing": false,
-            "waiting": false,
-            "build": "C6cFlrZZ",
-            "kontrolliert": true
-          },
-          "servi": "C6cFlrZZ",
-          "wie": "service worker au build de la page (C6cFlrZZ)"
-        },
-        "bloc-be": {
-          "profil": "projektmanager",
-          "gefragt": 1,
-          "bekannt": 14
-        },
-        "navi_wahl_projektmanagement_projekte_nachtr_ge": {
-          "wo": "data-view",
-          "imGruppe": 1,
-          "imMenu": 13
-        },
-        "geste:BE|projektmanager|pm-baustellen-uebernehmen": {
-          "statut": "BLOCKED",
-          "lu": {
-            "register": [
-              "▸ — ohne Kunde — · 2 Baustelle(n) · 7 Schichten",
-              "▸ AVG Karlsruhe · 1 Baustelle(n) · 33 Schichten",
-              "▸ DB InfraGO · RB Mitte · 1 Baustelle(n) · 37 Schichten",
-              "▸ DB InfraGO · RB Süd · 1 Baustelle(n) · 32 Schichten",
-              "▸ DB InfraGO · RB Südwest · 2 Baustelle(n) · 56 Schichten",
-              "▸ HEAG mobilo · 1 Baustelle(n) · 24 Schichten",
-              "▸ Saarbahn GmbH · 1 Baustelle(n) · 34 Schichten"
-            ],
-            "welt_kunden": [
-              "DB InfraGO · RB Mitte",
-              "DB InfraGO · RB Südwest",
-              "AVG Karlsruhe",
-              "Saarbahn GmbH",
-              "HEAG mobilo",
-              "DB InfraGO · RB Süd"
-            ]
-          },
-          "grund": "DECISION DU PUPITRE n°19 (rapport de conception) : le Kunde « BE-PM Kunde » doit exister au Kundenstamm (ou Wilfrid accepte que le moyeu einsatzleiter-2 l y ajoute par kundeMerken, qui reecrit l objet Stammdaten entier) ; ce lot porte deja ce Kunde stable, dans « BE-PM Kundenprojekt ». Le Baustellen-Register ne porte aucun groupe « BE-PM Kunde » : le Kasten « BE-EL2 Probekasten 2026-10-07 » que le lot einsatzleiter-2 pose avant ce profil (jeudi 08.10, A-Nummer BE-EL2-A1) n a pas le Kunde du contrat. Precondition : « BE-PM Kunde » dans le champ Kunde du jour de ce Kasten (lot einsatzleiter-2). Rien n a ete cree ni rattache",
-          "be": [
-            "pm-baustellen-uebernehmen"
-          ]
-        }
-      },
-      "console_erreurs": [
-        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
-        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen"
-      ],
-      "ladungen": 2
+      "verdict": "UEBERSPRUNGEN",
+      "assertions": [],
+      "mesures": {},
+      "console_erreurs": [],
+      "motif": "SANS MESURE : ecran INDECIS apres 312.7 s (etat « unentschieden »), JETON VALIDE dans le profil (jeton encore valide) — l'app n'a pas fini de se poser, la session n'est PAS declaree absente et aucun vert ne se rend sur ce lauf (K-1713)",
+      "ohne_messung": true
     }
   ],
-  "verdict": "ROUGE",
+  "verdict": "OHNE MESSUNG",
   "kamera": null,
-  "sitzung": "VIVANTE",
+  "sitzung": "UNBEKANNT",
   "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-projektmanager",
   "sitzung_schirm": {
-    "gesetzt": true,
-    "lebt": true,
-    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
-    "zustand": "angemeldet",
-    "sekunden": 2.2,
+    "gesetzt": false,
+    "lebt": false,
+    "zustand": "unentschieden",
+    "sekunden": 312.7,
     "gesehen": {
-      "seitenleiste": true,
+      "seitenleiste": false,
       "maApp": false,
       "maOhneAkte": false,
       "profilwahl": false,
@@ -121,19 +35,20 @@
       "neuesPasswort": false,
       "keinZugang": false,
       "keinNetz": false,
-      "titel": "? · Guten Morgen 👋 · ✕"
+      "titel": "JOSAN · COCKPIT · WIRD GELADEN"
     },
     "profilwahlDurchschritten": false,
-    "lesefehler": null,
+    "lesefehler": "Execution context was destroyed, most likely because of a navigation.",
     "jetonLebt": true,
     "geplant_sekunden": 150,
-    "ohneMessung": false,
-    "sprungGrund": null
+    "ohneMessung": true,
+    "grund": "l'ecran n'a pas fini de se poser en 150 s (dernier etat lu : unentschieden, derniere lecture en erreur : Execution context was destroyed, most likely because of a navigation.)",
+    "sprungGrund": "SANS MESURE : ecran INDECIS apres 312.7 s (etat « unentschieden »), JETON VALIDE dans le profil (jeton encore valide) — l'app n'a pas fini de se poser, la session n'est PAS declaree absente et aucun vert ne se rend sur ce lauf (K-1713)"
   },
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-24T07:38:23.000Z",
+    "echeance": "2026-09-24T09:25:19.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"
@@ -150,14 +65,24 @@
     "durchschritten": false,
     "durch_die_garde": false
   },
+  "ohne_messung": {
+    "warum": "SANS MESURE : ecran INDECIS apres 312.7 s (etat « unentschieden »), JETON VALIDE dans le profil (jeton encore valide) — l'app n'a pas fini de se poser, la session n'est PAS declaree absente et aucun vert ne se rend sur ce lauf (K-1713)",
+    "uebersprungen": 1,
+    "ohne_objekt": 0,
+    "ohne_objekt_sondes": [],
+    "daumen_ohne_zaehlung": [],
+    "gespielt": 0,
+    "geplant": 1,
+    "fuer_den_leser": "SANS MESURE n'est ni un vert ni un rouge de l'app : c'est un ROUGE D'INSTRUMENT. La Porte (P5/P7) et la ronde du couloir A ne deploient rien sur ce lauf et ne concluent rien de la production."
+  },
   "takt_couloir_a_min": 180,
   "ladungen": {
-    "app": 3,
-    "garde": 1,
+    "app": 2,
+    "garde": 2,
     "fremd": 0,
-    "sondes_die_luden": 1,
-    "je_sonde": 2,
-    "hochrechnung_je_tag": 24,
+    "sondes_die_luden": 0,
+    "je_sonde": 0,
+    "hochrechnung_je_tag": 16,
     "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
     "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
   }
