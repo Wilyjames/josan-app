@@ -1,5 +1,5 @@
 {
- "_lire": "Fragment kraftstoff de la sequence finale (24.09.2026). LA CHAINE S : une Anfrage reelle de m01 sur SA Schicht du vendredi 09.10 du Probekasten BE-EL2 (moyeu be-hub), liberee a son montant, detachee puis rattachee, privee de son jour, reclamee, soldee, rouverte, portee en fehlendes Geld, proposee a la paie, puis sa dette reprise. Le carnet de la chaine vit dans SEQUENZ-STAND.json sous schluss_be.kette_s, lie a l empreinte de la photo A (scripts/v10/schirm/proben/be/_schluss-fenster.mjs). Rangs 12 a 13 : la chaine jusqu a la proposition de retenue ; les rangs 20, 21 et 22 appartiennent au fragment du lohn (decide, storno, chefin-lohn-abzuege) ; la reprise de la dette vient apres, au rang 23. Puis le Postfach et l Auswertung, rang 24. Tout s ecrit dans le magasin et revient avec la photo A.",
+ "_lire": "Fragment kraftstoff de la sequence finale (24.09.2026). LA CHAINE S : une Anfrage reelle de m01 sur SA Schicht du vendredi 09.10 du Probekasten BE-EL2 (moyeu be-hub), liberee a son montant, privee de son jour, reclamee, soldee, rouverte, portee en fehlendes Geld, proposee a la paie, puis sa dette reprise. Le carnet de la chaine vit dans SEQUENZ-STAND.json sous schluss_be.kette_s, lie a l empreinte de la photo A (scripts/v10/schirm/proben/be/_schluss-fenster.mjs). Rangs 12 a 13 : la chaine jusqu a la proposition de retenue ; les rangs 20, 21 et 22 appartiennent au fragment du lohn (decide, storno, chefin-lohn-abzuege) ; la reprise de la dette vient apres, au rang 23. Puis le Postfach et l Auswertung, rang 24. Tout s ecrit dans le magasin et revient avec la photo A. 24.09.2026 (tour 6c) : les trois gestes du volet « 🛠 Zuordnung » (zuordnung-manuell, -aufheben, -auto) sont RETIRES de la fenetre : leur porte `tankbelegZuordnen` refuse le profil kraftstoff (« Keine Berechtigung: Rolle Kraftstoff darf im Bereich Leistungsnachweise nicht schreiben », garde torWache(\"ln\") de src/modules/ln/managementRepository.js, qui ne range que tankbelegAufheben sous dateien) alors que le Leitstand les lui offre. Un FAIL arreterait la fenetre des le rang 12.2. Ils reviennent ici le jour ou la decision de droit est prise (ouvrir la porte au Kraftstoff, ou retirer les boutons).",
  "schritte": [
   {
    "profil": "mitarbeiter",
@@ -30,50 +30,6 @@
    "schreibt": [
     "state:fuelreq (Anfrage genehmigt, transaktion et bewegung du Vorschuss)",
     "state:notifv2 (cloche a m01)",
-    "state:eventlog"
-   ]
-  },
-  {
-   "profil": "kraftstoff",
-   "anker": "kraftstoff-zuordnung-manuell",
-   "env": {
-    "JOSAN_V10_SCHLUSSSEQUENZ": "spielen"
-   },
-   "vor": "restauration",
-   "rang": 12.2,
-   "nur_offen": true,
-   "warum": "La carte auto du Beleg S (Probekasten, marque de la suite depuis le 24.09 dans MARKEN_DER_SUITE de kraftstoff-2) est la carte libre qui manquait : rattachee a la main puis detachee, elle revient auto sans enregistrement, exactement. Saute si deja PASS. Avant zuordnung-auto, qui la rendrait verte.",
-   "schreibt": [
-    "state:tankbelegzuordnung (un rattachement pose puis supprime)",
-    "state:eventlog"
-   ]
-  },
-  {
-   "profil": "kraftstoff",
-   "anker": "kraftstoff-zuordnung-aufheben",
-   "env": {
-    "JOSAN_V10_SCHLUSSSEQUENZ": "spielen"
-   },
-   "vor": "restauration",
-   "rang": 12.3,
-   "nur_offen": true,
-   "warum": "Meme piece que zuordnung-manuell : la carte auto S est rattachee pour offrir un rattachement a defaire, puis « ✕ Zuordnung aufheben » avec son Grund obligatoire la rend a son statut auto, relu. Saute si deja PASS. Avant zuordnung-auto.",
-   "schreibt": [
-    "state:tankbelegzuordnung (un rattachement pose puis supprime)",
-    "state:eventlog"
-   ]
-  },
-  {
-   "profil": "kraftstoff",
-   "anker": "kraftstoff-zuordnung-auto",
-   "env": {
-    "JOSAN_V10_SCHLUSSSEQUENZ": "spielen"
-   },
-   "vor": "restauration",
-   "rang": 12.4,
-   "warum": "« ✓ Vorschlag übernehmen » sur la carte auto S, et elle seule : exactement une carte auto de m01 sur le Probekasten (sinon BLOCKED), relue verte sur la Baustelle proposee. Le bouton de masse n est jamais clique. La restauration rend la carte auto.",
-   "schreibt": [
-    "state:tankbelegzuordnung (rattachement du Beleg S au Probekasten)",
     "state:eventlog"
    ]
   },

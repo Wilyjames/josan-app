@@ -1141,18 +1141,68 @@ async function zuordnenTun(page, karte, { ziel = null, note }) {
   const form = await zuordFormular(page, karte.schluessel, { ziel, note });
   if (!form.ok) return { ok: false, grund: form.grund, hinweis: form.hinweis, optionen: form.optionen };
   await warten(400);
+  // La boite aux toasts se VIDE juste avant le clic decisif : un refus laisse
+  // par un geste precedent se lirait sinon comme la reponse de celui-ci.
+  await toastsHolen(page).catch(() => null);
   const envoi = await zuordKlick(page, karte.schluessel, ".kf-lt-form button.bst-ok");
   if (!envoi.ok) return { ok: false, gewaehlt: form.gewaehlt,
     grund: `le bouton « ✓ Zuordnen » est introuvable ou ferme (${envoi.grund}) — il reste ferme quand aucun Baustellenkasten n est charge` };
 
-  const attendu = await warteAuf(async () => zuordVon(await zuordLesen(page), karte.schluessel),
-    (c) => !!c && zuordStatus(c) === "manuell" && c.zeile.includes(note), { sekunden: 45 });
+  // 24.09.2026 (tour 6c) — 240 S JUGES PAR LE FAIT, ET UN REFUS ARRETE TOUT
+  // DE SUITE. La confirmation passe par l ecriture puis le journal (1 a 3 min
+  // sous le balayage, meme famille que lnb-box-manuell) : 45 s coupaient
+  // avant le fait. Et un toast d erreur ne se lisait qu APRES ces 45 s, par
+  // l appelant : le tour 6c a attendu 45,3 s une carte que la porte avait
+  // refusee des la premiere seconde (« Keine Berechtigung … »). Les toasts sont
+  // donc releves DANS la boucle (`toastsHolen` vide la boite : ce qui est lu
+  // ici est rendu dans `toasts`, et l appelant le cite), et le premier toast
+  // « err » rend la main avec son texte mot pour mot.
+  //  LA PASTILLE EST CELLE DE LA CARTE VISEE, PAR SA CLEF (nom, ligne de
+  //  mission avec la marque de la semence, heure) : `zuordVon` ne prend
+  //  jamais la premiere carte venue, et `zuordEindeutig` a ete verifie par
+  //  l appelant.
+  const vus = [];
+  let fehler = null;
+  const attendu = await warteAuf(async () => {
+    const l = await toastsHolen(page).catch(() => []);
+    for (const t of l || []) {
+      vus.push(`${t.typ}: ${t.text}`);
+      if (!fehler && t.typ === "err") fehler = t.text;
+    }
+    return zuordVon(await zuordLesen(page), karte.schluessel);
+  }, (c) => !!fehler || (!!c && zuordStatus(c) === "manuell" && c.zeile.includes(note)), { sekunden: 240 });
+  const toasts = vus.join(" | ");
+  const gelesen = `pastille lue sur la carte visee : « ${attendu.wert ? attendu.wert.farbe + " / " + attendu.wert.chipWort : "carte absente"} », ligne : « ${attendu.wert ? attendu.wert.zeile : "-"} »`;
+  if (fehler)
+    return { ok: false, verweigert: fehler, gewaehlt: form.gewaehlt, karte: attendu.wert, dauer_s: attendu.dauer_s, toasts,
+      grund: `la porte a REFUSE la Zuordnung apres ${attendu.dauer_s} s, mot pour mot : « ${fehler} » (${gelesen})` };
   if (!attendu.ok)
-    return { ok: false, gewaehlt: form.gewaehlt, karte: attendu.wert, dauer_s: attendu.dauer_s,
-      grund: `la carte ne devient pas « manuell » avec la note « ${note} » en ${attendu.dauer_s} s`
-        + ` (pastille lue : « ${attendu.wert ? attendu.wert.farbe + " / " + attendu.wert.chipWort : "carte absente"} », ligne : « ${attendu.wert ? attendu.wert.zeile : "-"} »)` };
-  return { ok: true, gewaehlt: form.gewaehlt, karte: attendu.wert, dauer_s: attendu.dauer_s };
+    return { ok: false, gewaehlt: form.gewaehlt, karte: attendu.wert, dauer_s: attendu.dauer_s, toasts,
+      grund: `la carte ne devient pas « manuell » avec la note « ${note} » en ${attendu.dauer_s} s (${gelesen})` };
+  return { ok: true, gewaehlt: form.gewaehlt, karte: attendu.wert, dauer_s: attendu.dauer_s, toasts };
 }
+
+/** 24.09.2026 (tour 6c) — UN REFUS DE DROIT SUR UNE PORTE QUE L ECRAN OFFRE.
+ *  « Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich
+ *  „Leistungsnachweise“ nicht schreiben » : le volet « 🛠 Zuordnung » du
+ *  Leitstand rend « ✓ Zuordnen », « ✓ Vorschlag übernehmen » et « 🛠 Doch
+ *  einer Baustelle zuordnen » des qu il recoit `onZuordnen`
+ *  (LeitstandZuordnung.jsx, `kannZuordnen`), et App.jsx le lui passe
+ *  (`tbZuordnen` → `lnManagementRepository.tankbelegZuordnen`) ; mais la
+ *  garde du depot (`torWache("ln", { je: … })`, managementRepository.js)
+ *  ne met que `tankbelegAufheben` et les portes du Postfach sous `dateien` :
+ *  `tankbelegZuordnen` reste sous `ln` (master, chefin, lnb). L ecran promet
+ *  un geste que la porte refuse : c est un defaut de l application, et le
+ *  sens de sa correction (ouvrir la porte au Kraftstoff, ou retirer les
+ *  boutons) est une decision de droit, pas de recette. Le verdict reste FAIL
+ *  et le dit. */
+const istRechtsAbsage = (t) => /Keine Berechtigung/i.test(String(t || ""));
+const rechtsGrund = (fehler) => `la porte refuse le droit, mot pour mot : « ${fehler} ». `
+  + "DEFAUT D APPLICATION, PAS DE RECETTE : le volet « 🛠 Zuordnung » offre le geste au profil kraftstoff "
+  + "(LeitstandZuordnung.jsx, `kannZuordnen` ; App.jsx, `tbZuordnen` → `lnManagementRepository.tankbelegZuordnen`), "
+  + "mais la garde du depot (src/modules/ln/managementRepository.js, `torWache(\"ln\", { je: … })`) ne range sous `dateien` que "
+  + "`tankbelegAufheben` et les portes du Postfach : `tankbelegZuordnen` reste sous `ln` (master, chefin, lnb, src/lib/roles.js). "
+  + "Ouvrir la porte au Kraftstoff ou retirer les boutons du Leitstand est une decision de droit (Wilfrid)";
 
 /** Le geste « ✕ Zuordnung aufheben », boite comprise.
  *
@@ -2040,11 +2090,19 @@ export const GESTE = {
     const note = motiv(g, "Zuordnung");
 
     const r = await zuordnenTun(page, cible, { ziel: null, note });
-    const toast = await toastsWort(page);
-    if (!r.ok)
+    // Les toasts releves PENDANT l attente (`r.toasts`), puis ce qui reste.
+    const toast = [r.toasts, await toastsWort(page)].filter(Boolean).join(" | ");
+    if (!r.ok) {
+      // Un refus de DROIT sur une porte que l ecran offre : FAIL, et le motif
+      // dit que c est l application (voir `rechtsGrund`).
+      if (r.verweigert && istRechtsAbsage(r.verweigert))
+        return { statut: "FAIL",
+          lu: { carte: cible.txt, status_vorher: status, gewaehlt: r.gewaehlt || null, verweigert: r.verweigert, dauer_s: r.dauer_s, toasts: toast, befund: "app" },
+          grund: rechtsGrund(r.verweigert) };
       return { statut: r.schonDa ? "BLOCKED" : (r.karte ? "FAIL" : "BLOCKED"),
         lu: { carte: cible.txt, status_vorher: status, gewaehlt: r.gewaehlt || null, optionen: r.optionen || null, hinweis: r.hinweis || null, toasts: toast },
         grund: `${r.grund}${r.hinweis ? ` ; l ecran dit : « ${r.hinweis} »` : ""}${toast ? ` ; toasts : ${toast}` : ""}` };
+    }
 
     // ---- La carte LIBRE est rendue a son statut de depart.
     let zurueckgegeben = eigene
@@ -2275,8 +2333,10 @@ export const GESTE = {
       const note = motiv(g, "Vorbedingung Zuordnung");
       const r = await zuordnenTun(page, quelle, { ziel: null, note });
       if (!r.ok)
-        return { statut: "BLOCKED", lu: { carte: quelle.txt, hinweis: r.hinweis || null },
-          grund: `aucune carte « manuell » posee par ce lot, et le rattachement de fabrication a echoue : ${r.grund}` };
+        return { statut: "BLOCKED", lu: { carte: quelle.txt, hinweis: r.hinweis || null, toasts: r.toasts || null,
+            befund: r.verweigert && istRechtsAbsage(r.verweigert) ? "app" : null },
+          grund: `aucune carte « manuell » posee par ce lot, et le rattachement de fabrication a echoue : `
+            + (r.verweigert && istRechtsAbsage(r.verweigert) ? rechtsGrund(r.verweigert) : r.grund) };
       cible = r.karte;
       vorbedingung = `le Tankbeleg de « ${quelle.name} » (statut « ${heimatStatus} ») a ete rattache a « ${r.gewaehlt} » (note « ${note} ») pour offrir un rattachement a defaire ;`
         + ` le detacher le rend a son statut « ${heimatStatus} »`;

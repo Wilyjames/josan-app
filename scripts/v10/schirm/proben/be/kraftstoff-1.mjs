@@ -515,9 +515,28 @@ function monatsVerdikt(toast, was) {
  *  … » pour une Schicht), sinon celui de son horodatage. On lit le libelle
  *  d ecran, jamais une date inventee ; les six locales de la maison ecrivent
  *  toutes le jour en premier (repository.js l.286-289). */
+//
+//  24.09.2026 (tour 6c) — UNE HEURE SEULE EST « AUJOURD HUI ». `tsLabel`
+//  (src/lib/format.js) rend l heure SANS date quand l horodatage tombe le
+//  meme jour, a Berlin, que l horloge de la page : la carte de la semence
+//  « BE-KS1-V », liberee dans le lauf, se lisait « 10:02 », sa ligne de
+//  mission (une Besonderheit) ne porte aucune date, et le mois sortait
+//  « ? ». Le constat positif du mois tombait alors des DEUX cotes : la
+//  Freigabe de `kraftstoff-belegverlust` (qui venait de franchir `monatsTor`)
+//  n entrait pas dans `TOR_MONATE`, et le Vorspiel (qui nomme 2026-10) ne
+//  pouvait pas etre compare a « ? ». `kraftstoff-belegverlust-zuruecknehmen`
+//  rendait BLOCKED « aucun constat POSITIF que le mois ? est ouvert » sur un
+//  mois ouvert. Une heure seule (« 10:02 », « 10:02 AM ») se lit donc dans le
+//  jour de la page (`heute`, lu par les deux lecteurs de cartes, a Berlin
+//  comme `tsLabel`). Un libelle illisible reste `null` : jamais un mois
+//  devine.
+const NUR_UHRZEIT = /^\d{1,2}[:.]\d{2}(?:\s?[AaPp]\.?[Mm]\.?)?$/;
 function monatDerKarte(c) {
   const src = `${(c && c.gruppe) || ""} ¦ ${(c && c.zeit) || ""}`;
-  const m = src.match(/(\d{1,2})[./](\d{1,2})[./](\d{4}|\d{2})(?!\d)/);
+  let m = src.match(/(\d{1,2})[./](\d{1,2})[./](\d{4}|\d{2})(?!\d)/);
+  if (!m && c && NUR_UHRZEIT.test(String(c.zeit || "").trim())) {
+    m = String(c.heute || "").match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/);
+  }
   if (!m) return null;
   const mo = +m[2];
   if (!(mo >= 1 && mo <= 12)) return null;
@@ -748,6 +767,10 @@ const anfragenLesen = (page) => page.evaluate(() => {
     const v = Number(m[1].replace(/\./g, "").replace(",", "."));
     return Number.isFinite(v) ? v : null;
   };
+  // 24.09.2026 — LE JOUR DE LA PAGE, a Berlin, comme `tsLabel` le compare
+  // (src/lib/format.js, `tag(d)===tag(new Date())` : une heure seule veut dire
+  // « aujourd hui » pour l horloge de CETTE page). Voir `monatDerKarte`.
+  const heute = new Date().toLocaleDateString("de-DE", { timeZone: "Europe/Berlin", day: "2-digit", month: "2-digit", year: "numeric" });
   return [...document.querySelectorAll(".kf-item")]
     .filter((c) => !!c.querySelector(".kf-lt-betraege"))
     .map((c) => {
@@ -764,7 +787,7 @@ const anfragenLesen = (page) => page.evaluate(() => {
       const hinweise = [...c.querySelectorAll(".hint")].map((h) => n(h.innerText)).filter(Boolean);
       return {
         schluessel: [name, gruppe, zeit].join(" ¦ "),
-        name, gruppe, zeit,
+        name, gruppe, zeit, heute,
         pastille: chip ? (FARBEN.find((f) => chip.classList.contains(f)) || "") : "",
         pastilleWort: chip ? n(chip.innerText) : "",
         klasse: String(c.className || ""),
@@ -802,6 +825,8 @@ const belegeLesen = (page) => page.evaluate(() => {
     const v = Number(m[1].replace(/\./g, "").replace(",", "."));
     return Number.isFinite(v) ? v : null;
   };
+  // 24.09.2026 — le jour de la page a Berlin (voir `anfragenLesen`).
+  const heute = new Date().toLocaleDateString("de-DE", { timeZone: "Europe/Berlin", day: "2-digit", month: "2-digit", year: "numeric" });
   return [...document.querySelectorAll(".kf-item")]
     .filter((c) => !c.classList.contains("kf-papierkorb")
       && !c.querySelector(".kf-lt-betraege")
@@ -825,7 +850,7 @@ const belegeLesen = (page) => page.evaluate(() => {
       const mErinnert = erinnernKnopf.match(/(\d+)\s*×/);
       return {
         schluessel: [name, gruppe, zeit].join(" ¦ "),
-        name, gruppe, zeit,
+        name, gruppe, zeit, heute,
         phase: PHASEN[phase] || "",
         klasse: String(c.className || ""),
         txt: n(c.innerText).slice(0, 1200),
