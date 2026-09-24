@@ -135,8 +135,10 @@
 //     question y serait la preuve qu un pas de DECISION a ete offert a un profil
 //     qui ne decide pas, et ce fait se rapporte — il ne se valide pas.
 // ============================================================
+import { readFileSync } from "node:fs";
 import { baustelleName, warten, schreibungenAbwarten, hatBetrag, DATENSATZ } from "../_vt2609-kampagne.mjs";
 import { naviZu } from "../_a9-navi.mjs";
+import { paketName, refusUrteil, stummUrteil } from "./_ln-anfordern-refus.mjs";
 
 // ------------------------------------------------------------
 //  LES OUTILS DE CE LOT (locaux expres : un lot ne modifie aucun fichier
@@ -741,8 +743,15 @@ export const GESTE = {
   //      et apres le clic : une signature NEUVE est la trace de CE geste (voir
   //      `lnSpurenLesen`). Une lecture vraie avant le geste ne prouve toujours
   //      rien (9e forme du faux vert).
-  //  (3) La porte parle d abord : un toast « err »/« warn » est un refus, et
-  //      le refus du droit (`torWache("ln")`) est une decision du pupitre.
+  //  (3) La porte parle d abord : un toast « err »/« warn » est un refus.
+  //      24.09.2026, DECISION DE WILFRID (« droit etroit ») : la porte juge le
+  //      domaine `ln_anforderung` (« LN anfordern » : ln plus le Teamleiter).
+  //      Un refus de droit n est donc plus une question : son motif dit si le
+  //      paquet servi est anterieur au correctif (« Leistungsnachweise »,
+  //      BLOCKED qui NOMME le paquet), si le monde a retire le Teamleiter au
+  //      tableau des Schreibrechte (« LN anfordern », BLOCKED), ou si la garde
+  //      a regresse (autre domaine, FAIL). Lecture pure dans
+  //      `_ln-anfordern-refus.mjs`, jouee par le banc v10.be-tl-ln-anfordern.
   //
   //  L AIGUILLE EST NUE. Le titre de la carte vaut « 🛠 <Baustelle> »
   //  (LnManagementView.jsx l.678) ; le journal, lui, ecrit le titre SANS
@@ -826,6 +835,25 @@ export const GESTE = {
         signaturen: treffer.map(signatur), treffer };
     };
 
+    /** 24.09.2026 — LE PAQUET, NOMME. Un refus qui nomme encore
+     *  « Leistungsnachweise » vient d un paquet anterieur au domaine
+     *  `ln_anforderung` : le verdict dit lequel. Trois lectures, aucune ne
+     *  touche l ecran : le `script[src*="/assets/index-"]` que la page
+     *  EXECUTE, l index.html que le monde SERT a cet instant (sans cache), et
+     *  le paquet que la campagne ATTEND (docs/AUTOPILOT/VT2609/BE-BUILD.txt). */
+    const paketLesen = async () => {
+      const aufSeite = await page.evaluate(async () => {
+        const srcs = [...document.querySelectorAll("script[src]")].map((x) => x.getAttribute("src") || "");
+        let html = "";
+        try { const r = await fetch("/index.html", { cache: "no-store" }); html = r.ok ? await r.text() : ""; } catch { html = ""; }
+        return { srcs, html: html.slice(0, 20000) };
+      }).catch(() => ({ srcs: [], html: "" }));
+      let erwartet = null;
+      try { erwartet = paketName("/assets/" + readFileSync(new URL("../../../../../docs/AUTOPILOT/VT2609/BE-BUILD.txt", import.meta.url), "utf8").trim()); }
+      catch { erwartet = null; }
+      return { seite: aufSeite.srcs.map(paketName).find(Boolean) || null, gedient: paketName(aufSeite.html), erwartet };
+    };
+
     /** LA BOX ET SON BOUTON DE RECLAMATION, par une regle qui ne lit aucun
      *  mot : `button.btn-mini` commencant par « 📨 » et SANS attribut `title`
      *  (voir l en-tete). Le panneau du depot (« 🗄 ») est prefere quand il
@@ -869,11 +897,12 @@ export const GESTE = {
     // prenait la premiere box de l ecran qui offrait le bouton : une box de la
     // campagne aurait recu une reclamation (cloche `ln_angefordert` chez ses
     // hommes, « kritisch » des la premiere relance), que ce profil ne peut
-    // pas reprendre — la reclamation ne se ferme qu a l arrivee d un LN
-    // (`lnAnfrageRepository.erledigen`), et le Teamleiter n a pas la porte de
-    // depot. La cible est l Anforderungskasten que le lot einsatzleiter-2
-    // pose le vendredi, sans m01, et que les lots lnb ne servent jamais
-    // (contrat du 24.09). Attente par element, 240 s.
+    // pas reprendre DANS CE TOUR — une reclamation ne se ferme qu a l ARRIVEE
+    // d un LN sur sa box (`lnAnfrageRepository.erledigen`, meme domaine etroit
+    // `ln_anforderung` depuis le 24.09 : ce profil la fermerait, mais seulement
+    // en DEPOSANT un Nachweis, ce que ce lot ne fait pas). La cible est l Anforderungskasten
+    // que le lot einsatzleiter-2 pose le vendredi, sans m01, et que les lots
+    // lnb ne servent jamais (contrat du 24.09). Attente par element, 240 s.
     const ANF_TITEL = "BE-EL2 Anforderungskasten";
     const box = (await boxAbwarten(ANF_TITEL, 240)).wert;
     if (!box) {
@@ -946,14 +975,13 @@ export const GESTE = {
     const toasts = await toastAbwarten(page, 200);
     // LA REPONSE DE LA PORTE D ABORD (24.09.2026). Un toast « err »/« warn »
     // est un refus : « Kein Team auf dieser Baustelle » (hooks.js
-    // `lnAnfordern`), ou, depuis le correctif du meme jour, le motif de
-    // `torWache("ln")` — « Keine Berechtigung: Rolle „Teamleiter“ darf im
-    // Bereich „Leistungsnachweise“ nicht schreiben ». La matrice `ln`
-    // (roles.js, SCHREIB_BEREICHE.ln.standard) ne porte que master, chefin et
-    // lnb, alors que le document donne ce geste au Teamleiter (BE-PLAN S60,
-    // « chasser, pas décider ») : c est une DECISION DE DROIT, au pupitre.
+    // `lnAnfordern`), ou le motif de la garde. Depuis la decision de Wilfrid
+    // du meme jour (« droit etroit »), la porte juge `ln_anforderung` (« LN
+    // anfordern » : master, chefin, lnb, teamleiter) : un refus qui nomme
+    // encore « Leistungsnachweise » vient d un paquet anterieur au correctif,
+    // et le verdict NOMME ce paquet (`refusUrteil`, _ln-anfordern-refus.mjs).
     const refus = toasts.find((t) => t.typ === "err" || t.typ === "warn") || null;
-    const RECHT = "DECISION DU PUPITRE : la matrice d ecriture `ln` (roles.js, SCHREIB_BEREICHE.ln.standard = master, chefin, lnb ; surcharge par les Stammdaten « Schreibrechte ») ne donne pas au Teamleiter la porte `lnAnfrageRepository.anfordern` (anfrageRepository.js:146-150, torWache(\"ln\")), que le document lui attribue (BE-PLAN S60, « réclamer un Nachweis — chasser, pas décider »). Donner `ln` au Teamleiter lui ouvrirait AUSSI le depot et l acceptation des LN (meme domaine) ; un domaine propre a la reclamation serait une decision de conception";
+    const paket = refus ? await paketLesen() : null;
     const nachKnopf = refus ? null : (await boxAbwarten(nadel, 240)).wert;
     await schreibungenAbwarten(page, 240);
 
@@ -975,20 +1003,26 @@ export const GESTE = {
     };
     if (refus) {
       lu.rueckweg = "rien n a ete ecrit : la porte a refuse";
-      return { statut: "BLOCKED", lu,
-        grund: `la porte refuse la reclamation : « ${refus.text} »${/Berechtigung/.test(refus.text) ? ` — ${RECHT}` : ""}` };
+      lu.paket = paket;
+      const u = refusUrteil({ text: refus.text, paket });
+      lu.refus_art = u.art;
+      return { statut: u.statut, lu, grund: u.grund };
     }
     if (!nachKnopf) {
       return { statut: "FAIL", lu, grund: "apres le clic, la box ne rend plus son bouton de reclamation (« 📨 » sans title) en 240 s : le panneau a disparu au lieu de rendre « Erneut erinnern »" };
     }
-    // LE RETRAIT N EST PAS A CE PROFIL, ET ON LE DIT (24.09.2026). Une
-    // reclamation ne se ferme qu a l arrivee d un LN sur sa box
-    // (`lnAnfrageRepository.erledigen`, appele par le depot) ; le Teamleiter
-    // n a pas la porte de depot (domaine `ln` : master, chefin, lnb), et la
-    // cascade du Kasten ne purge pas `state:lnanfragen`. Le residu est donc
-    // nomme : une reclamation ouverte sur l Anforderungskasten du moyeu, et
-    // ses cloches chez l homme qui y est pose.
-    lu.rueckweg = "reclamation ouverte sur « BE-EL2 Anforderungskasten » : elle ne se ferme que par un depot LN (profil ln) ; ni ce profil ni la cascade du Kasten ne la retirent";
+    // LE RETRAIT N EST PAS DANS CE TOUR, ET ON LE DIT (24.09.2026). Une
+    // reclamation ne se ferme qu a l ARRIVEE d un LN sur sa box, par
+    // `lnAnfrageRepository.erledigen`, que les deux gestes de depot du
+    // LN-Management appellent APRES avoir ecrit le LN (hooks.js,
+    // `lnSelbstHochladen`, `lnAusDatencenter`). Depuis la decision du 24.09,
+    // cette cloture partage le domaine etroit de la reclamation
+    // (`ln_anforderung`) : ce profil POURRAIT la fermer, mais seulement en
+    // deposant un Nachweis — ce lot n en depose aucun. La cascade du Kasten,
+    // elle, ne purge pas `state:lnanfragen`. Le residu est donc nomme : une
+    // reclamation ouverte sur l Anforderungskasten du moyeu, et ses cloches
+    // chez l homme qui y est pose.
+    lu.rueckweg = "reclamation ouverte sur « BE-EL2 Anforderungskasten » : elle ne se ferme qu a l ARRIVEE d un LN sur sa box, par la cloture `erledigen` (meme domaine etroit `ln_anforderung` depuis le 24.09 — ce profil la fermerait en deposant un Nachweis, ce que ce lot ne fait pas) ; la cascade du Kasten ne la retire pas non plus";
     // LE PASS : UNE trace de reclamation dont la signature (#reclamation,
     // passage) n existait pas avant le clic — ecrite par CE geste.
     if (neue.length) return { statut: "PASS", lu };
@@ -1004,17 +1038,20 @@ export const GESTE = {
         grund: `meme filtre etroit (Bereich ln, Tag, « ${nadel} »), le Verlauf rend plus de lignes (${nachher.zahl}) que la vue n en affiche (plafond de 150, VerlaufView.jsx:252) : aucune signature neuve lue, aucun verdict sur une liste tronquee` };
     }
     // NI TOAST NI TRACE : la porte a-t-elle refuse EN SILENCE ? Avant le
-    // correctif de hooks.js (24.09), son refus finissait dans
+    // correctif de hooks.js (08eca24f, 24.09), son refus finissait dans
     // `unhandledrejection`. Il laisse pourtant sa ligne au Verlauf
     // (`zugriff_verweigert`, torwache.js → verlauf.js `zugriffVerweigert`,
-    // une par jour, porte et role), qu on lit sous le meme filtre.
+    // une par jour, porte et role), qu on lit sous le meme filtre (Bereich
+    // `ln` : c est le domaine qu un tel paquet juge encore). Un tel paquet
+    // precede les deux correctifs du jour : le verdict le NOMME.
     if (!toasts.length) {
       const zv = await lnSpurenLesen("zugriff_verweigert");
       const stumm = zv.ok ? zv.zeilen.find((z) => /Berechtigung/.test(z.grund) && /anfordern/.test(`${z.bezug} ${z.grund}`)) : null;
       lu.stummer_refus = stumm || (zv.ok ? null : zv.grund);
       if (stumm) {
-        return { statut: "BLOCKED", lu,
-          grund: `aucun toast et aucune trace de reclamation neuve, et le Verlauf porte le refus de la porte (« ${stumm.grund} », ${stumm.zeit}) : la porte a refuse EN SILENCE (build sans le correctif de hooks.js du 24.09) — ${RECHT}` };
+        lu.paket = await paketLesen();
+        const u = stummUrteil({ zeile: stumm, paket: lu.paket });
+        return { statut: u.statut, lu, grund: u.grund };
       }
     }
     return { statut: "FAIL", lu,

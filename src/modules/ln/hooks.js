@@ -247,8 +247,35 @@ export function useLnManagement(data, week, wi, opts = {}) {
     };
 
     // ============ Actions ============
+    // ============================================================
+    //  24.09.2026 (bloc BE, teamleiter-ln-anfordern) — UN REFUS EXIGE SON
+    //  MOTIF, SUR TOUS LES GESTES DE CET ECRAN, PAS SUR UN SEUL.
+    //
+    //  08eca24f a pose la veille ce `catch` autour de `lnAnfordern` : la porte
+    //  JETTE son refus (storage.js, `seriellesRepository`), et les boutons de
+    //  LnManagementView appellent le hook sans `catch`, donc la promesse
+    //  rejetee finissait dans `unhandledrejection` (errorLog.js) — le clic ne
+    //  faisait rien, sans un mot (decision du 09.08). Les cinq autres gestes
+    //  qui poussent une porte gardee gardaient ce silence : `akzeptieren`,
+    //  `ablehnen`, `alsErhalten`, `boxAkzeptieren` (les quatre portes de
+    //  decision du LN, que le domaine etroit du 24.09 NE donne pas au
+    //  Teamleiter) et `lnAusDatencenter` (dont l appelant ne refermait meme
+    //  pas la fenetre du Datencenter sur un rejet). `lnSelbstHochladen` etait
+    //  deja dit par la vue (LnManagementView.jsx `onFilePicked`) ; il le dit
+    //  maintenant ici, a la source, pour tous ses appelants.
+    //
+    //  AUCUN DROIT N EST TOUCHE, AUCUNE GARDE AFFAIBLIE : le refus est le
+    //  MEME, il est seulement DIT — avec le texte de la porte, et le geste
+    //  s arrete avant tout effet d ecran.
+    // ============================================================
     const akzeptieren = async (e) => {
-      const r = await lnManagementRepository.akzeptieren({ key: e.key, rec: e.rec, akteur: ref.current.akteur, baustelle: e.title, wer: e.sakra || (e.rec && e.rec.wer) });
+      let r;
+      try {
+        r = await lnManagementRepository.akzeptieren({ key: e.key, rec: e.rec, akteur: ref.current.akteur, baustelle: e.title, wer: e.sakra || (e.rec && e.rec.wer) });
+      } catch (err) {
+        toast && toast(String((err && err.message) || err), "err");
+        return null;
+      }
       // n°61 (04.08) : « s il accepte le prüfung le leistang nachweis est
       // zugeordnet au chantier dan tout sont zeitraum » — si le Sakra a saisi
       // un Zeitraum à l'upload, le haken couvre TOUS les jours zählenden du
@@ -313,9 +340,15 @@ export function useLnManagement(data, week, wi, opts = {}) {
       // endroit émet, sinon un même refus produit deux cloches. La langue et
       // le destinataire sont fournis ici, où on connaît l'équipe.
       const ziel = e.sakra || (e.rec && e.rec.wer) || e.team[0];
-      const r = await lnManagementRepository.ablehnen({ key: e.key, rec: e.rec, grundId, note,
-        akteur: ref.current.akteur, baustelle: e.title, wer: ziel,
-        maId: sakraId(ziel), sprache: sakraSprache(ziel) });
+      let r;
+      try {
+        r = await lnManagementRepository.ablehnen({ key: e.key, rec: e.rec, grundId, note,
+          akteur: ref.current.akteur, baustelle: e.title, wer: ziel,
+          maId: sakraId(ziel), sprache: sakraSprache(ziel) });
+      } catch (err) {
+        toast && toast(String((err && err.message) || err), "err");
+        return null;
+      }
       setHaken(e, "ln", false);
       sync(r.ln);
       // L'escalade Teamleiter au 2ᵉ rejet (Wortlaut §14) part aussi du
@@ -360,11 +393,22 @@ export function useLnManagement(data, week, wi, opts = {}) {
     // le Zeitraum »).
     const boxAkzeptieren = async (box) => {
       const tage = box.vorschlag?.tage || box.zaehlendTage || [];
+      // 24.09.2026 — LE HAKEN APRES LA PORTE, PLUS AVANT. Il etait pose sur le
+      // plan AVANT l ecriture : sur un refus de droit, l ecran affirmait que le
+      // LN couvrait le Zeitraum alors que rien n avait ete ecrit (un inconnu
+      // montre comme un fait). `tage` ne vient pas de la reponse : le deplacer
+      // ne change rien au cas passant.
+      let r;
+      try {
+        r = await lnManagementRepository.boxAkzeptieren({
+          tag: week.tag, bi: box.bi, von: isoTag(box.von), bis: isoTag(box.bis),
+          vonD: box.vonD, bisD: box.bisD, tage, baustelle: box.title, akteur: ref.current.akteur, lnId: box.lnId,
+        });
+      } catch (err) {
+        toast && toast(String((err && err.message) || err), "err");
+        return null;
+      }
       setHakenTage(box.bi, tage, []);
-      const r = await lnManagementRepository.boxAkzeptieren({
-        tag: week.tag, bi: box.bi, von: isoTag(box.von), bis: isoTag(box.bis),
-        vonD: box.vonD, bisD: box.bisD, tage, baustelle: box.title, akteur: ref.current.akteur, lnId: box.lnId,
-      });
       sync(r.ln);
       verlaufQ.refetch();
       toast && toast(`${tt("LN-Zeitraum akzeptiert")} · ${box.title} (${tage.length} ${tt("Tage")}) ✓`);
@@ -592,6 +636,10 @@ export function useLnManagement(data, week, wi, opts = {}) {
       // cliquait donc « 📨 LN anfordern » et rien ne se passait, sans un mot :
       // trois tours de suite, ni toast, ni libelle change, ni trace. Le refus
       // reste le MEME ; il est dit, avec le texte de la porte.
+      // Le meme jour, decision de Wilfrid (« droit etroit ») : la porte juge
+      // desormais `ln_anforderung` (`ln` plus le Teamleiter, carte `je` de
+      // anfrageRepository.js). Le `catch` reste : un profil hors du domaine,
+      // ou retire au tableau des Schreibrechte, lit toujours le motif.
       let a;
       try {
         a = await lnAnfrageRepository.anfordern({
@@ -617,13 +665,26 @@ export function useLnManagement(data, week, wi, opts = {}) {
       const d0 = tage[0];
       if (d0 == null) { toast && toast(tt("Keine Schicht zum Zuordnen"), "warn"); return; }
       const iso = (dd) => (dd instanceof Date ? isoDay(dd) : dd || null);
-      const r = await lnManagementRepository.lnHochladen({
-        key: `${week.tag}|${box.bi}|${d0}`,
-        fileId: dok.dateiId, fname: dok.name, akteur: ref.current.akteur,
-        baustelle: box.title, von: iso(box.von), bis: iso(box.bis), tage,
-      });
+      let r;
+      try {
+        r = await lnManagementRepository.lnHochladen({
+          key: `${week.tag}|${box.bi}|${d0}`,
+          fileId: dok.dateiId, fname: dok.name, akteur: ref.current.akteur,
+          baustelle: box.title, von: iso(box.von), bis: iso(box.bis), tage,
+        });
+      } catch (err) {
+        // Le depot est refuse : rien n est ecrit, et l appelant (la fenetre du
+        // Datencenter, LnManagementView.jsx) se referme au lieu de rester
+        // ouverte sur un rejet que personne ne voyait.
+        toast && toast(String((err && err.message) || err), "err");
+        return null;
+      }
       sync(r.ln);
-      await lnAnfrageRepository.erledigen({ key: box.key, grund: "aus_datencenter" });
+      // LA CLOTURE SUIT LE DEPOT, ET NE LE NIE PAS. Si elle etait refusee, le
+      // LN serait tout de meme ECRIT : on dit le motif, et la suite s execute
+      // — la reclamation reste simplement ouverte.
+      try { await lnAnfrageRepository.erledigen({ key: box.key, grund: "aus_datencenter" }); }
+      catch (err) { toast && toast(String((err && err.message) || err), "err"); }
       anfragenQ.refetch();
       verlaufQ.refetch();
       toast && toast(`${tt("LN aus dem Datencenter zugeordnet")} · ${dok.name} ✓`);
@@ -640,10 +701,18 @@ export function useLnManagement(data, week, wi, opts = {}) {
       await saveFile(fileId, pf);
       // n°251 — même règle qu'à la l. 283, restée inappliquée ici : LOCAL.
       const iso = (dd) => (dd instanceof Date ? isoDay(dd) : dd || null);
-      const r = await lnManagementRepository.lnHochladen({
-        key, fileId, fname: pf.name, akteur: ref.current.akteur, baustelle: box.title,
-        von: iso(box.von), bis: iso(box.bis), tage,
-      });
+      let r;
+      try {
+        r = await lnManagementRepository.lnHochladen({
+          key, fileId, fname: pf.name, akteur: ref.current.akteur, baustelle: box.title,
+          von: iso(box.von), bis: iso(box.bis), tage,
+        });
+      } catch (err) {
+        // Dit ICI, a la source, pour TOUS les appelants du hook — la vue
+        // (`onFilePicked`) le disait deja pour le sien.
+        toast && toast(String((err && err.message) || err), "err");
+        return null;
+      }
       sync(r.ln);
       verlaufQ.refetch();
       // Wortlaut 24.07 : à l'UPLOAD, tous les chantiers de MÊME NOM et MÊME
@@ -653,7 +722,11 @@ export function useLnManagement(data, week, wi, opts = {}) {
       // haken « LN liegt vor » — le dépôt n'est pas la Prüfung (voir le bloc
       // de `gleicheBaustellenLnRec`).
       // (2) La réclamation se referme d'elle-même dès que le LN arrive.
-      await lnAnfrageRepository.erledigen({ key: box.key, grund: "hochgeladen" });
+      // Refusee, elle ne fait pas tomber la propagation qui suit : le LN est
+      // ecrit, et les Baustellen de meme nom et meme A-Nummer le recoivent
+      // quand meme (Wortlaut 24.07). Seul le motif est dit.
+      try { await lnAnfrageRepository.erledigen({ key: box.key, grund: "hochgeladen" }); }
+      catch (err) { toast && toast(String((err && err.message) || err), "err"); }
       anfragenQ.refetch();
       const anrDerBox = ((box.tage || []).find((t) => t.anr) || {}).anr || "";
       const gruppe = anrDerBox
@@ -667,7 +740,13 @@ export function useLnManagement(data, week, wi, opts = {}) {
     };
 
     const alsErhalten = async (e) => {
-      const r = await lnManagementRepository.alsErhalten({ key: e.key, rec: e.rec, akteur: ref.current.akteur, baustelle: e.title, wer: e.sakra });
+      let r;
+      try {
+        r = await lnManagementRepository.alsErhalten({ key: e.key, rec: e.rec, akteur: ref.current.akteur, baustelle: e.title, wer: e.sakra });
+      } catch (err) {
+        toast && toast(String((err && err.message) || err), "err");
+        return null;
+      }
       setHaken(e, "ln", true);
       sync(r.ln);
       await notifySakra(e, true);

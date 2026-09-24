@@ -761,6 +761,54 @@ export const SCHREIB_BEREICHE = {
   // ------------------------------------------------------------
   ln: { label: "Leistungsnachweise", standard: ["master", "chefin", "lnb"] },
   // ------------------------------------------------------------
+  //  24.09.2026 · BLOC BE · DECISION DE WILFRID (« droit etroit ») — LE
+  //  TEAMLEITER RECLAME UN LEISTUNGSNACHWEIS, ET RIEN D AUTRE DU LN.
+  //
+  //  CE QUI ETAIT MESURE (ancre teamleiter-ln-anfordern, BEWEIS-BE-teamleiter,
+  //  tours du 23.09 au 24.09) : le LN-Management offre au Teamleiter (vue
+  //  « ln », DISPO_ALLOW) « 📨 LN anfordern » et « 📨 Erneut erinnern » sur
+  //  chaque Baustellenbox qui attend son LN (LnManagementView.jsx, deux
+  //  panneaux). Les deux appellent UNE porte, `lnAnfrageRepository.anfordern`
+  //  (ln/hooks.js `lnAnfordern`), gardee par `torWache("ln")` : la porte
+  //  repondait « Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich
+  //  „Leistungsnachweise“ nicht schreiben » — d abord en silence, puis en
+  //  toast depuis 08eca24f. Le document lui donne pourtant ce geste (BE-PLAN
+  //  S60, « réclamer un Nachweis — chasser, pas décider »).
+  //
+  //  UN DOMAINE ETROIT PLUTOT QU UN DROIT LARGE — la construction du 23.09
+  //  (`entscheidung_vorschlag`) et du matin meme (`tankbeleg_zuordnung`).
+  //  `ln` + teamleiter lui aurait ouvert TOUTE la famille LN : accepter,
+  //  refuser, reprendre un Nachweis, zuordnen un Zeitraum, liberer une
+  //  Zuordnung de Tankbeleg. La liste est donc EXACTEMENT celle de `ln`
+  //  (master, chefin, lnb : le LN-Management garde son geste), plus le seul
+  //  profil que la decision nomme — et ce sont aussi les quatre seuls profils
+  //  a qui la vue « ln » s ouvre. Personne ne perd rien ; le Teamleiter gagne
+  //  LA RECLAMATION, et elle seule.
+  //
+  //  UNE RECLAMATION, C EST DEUX PORTES — ET LES DEUX SONT ICI. Le sidecar
+  //  `state:lnanfragen` n a que celles-la : `anfordern` (poser, relancer) et
+  //  `erledigen` (refermer quand le Nachweis arrive). Ouvrir la premiere sans
+  //  la seconde donnait au Teamleiter un geste qu il ne pouvait plus reprendre
+  //  : ses deux seuls appelants (ln/hooks.js) suivent `lnHochladen`, porte du
+  //  domaine `dateien` ou il est depuis le 03.09 — le LN etait ecrit, puis la
+  //  cloture refusee, et la reclamation restait ouverte avec sa cloche chez
+  //  l homme. Les deux prennent donc `ln_anforderung` (carte `je` de
+  //  modules/ln/anfrageRepository.js). TOUT LE RESTE DU LN RESTE SOUS `ln` :
+  //  accepter, refuser, marquer recu, reprendre une decision, zuordnen un
+  //  Zeitraum, liberer une Zuordnung de Tankbeleg.
+  //
+  //  Le libelle est celui que l ecran dit deja (« LN anfordern », cinq langues
+  //  dans i18n.auto.js). `unentziehbar` protege master + chefin + teamleiter (Q9).
+  //
+  //  ET UNE SURCHARGE DE `ln` NE SE REPORTE PAS ICI (meme reserve que
+  //  `tankbeleg_zuordnung`) : le domaine part de sa liste standard. Relu le
+  //  24.09 : ni le staging ni la production ne portent de surcharge `ln`.
+  //  Cote serveur, rien a ouvrir : `state:lnanfragen` n est ni une cle de paie
+  //  ni une cle du personnel, `app_state_schreibbar` la rend ecrivable a tout
+  //  profil connecte dans les deux mondes (relu le 24.09).
+  // ------------------------------------------------------------
+  ln_anforderung: { label: "LN anfordern", standard: ["master", "chefin", "lnb", "teamleiter"] },
+  // ------------------------------------------------------------
   //  04.09.2026, ronde 7 — LA REPRISE D'UNE EINSATZ-FREIGABE ENTRE DANS LA
   //  MATRICE.
   //

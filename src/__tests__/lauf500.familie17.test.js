@@ -123,7 +123,9 @@ describe("S404→S411 · chaque profil hors de son domaine", () => {
     // 35 domaines ; 23.09 (bloc BE) : + entscheidung_vorschlag, 36 domaines.
     // 24.09 (bloc BE, decision de Wilfrid) : + tankbeleg_zuordnung — le
     // Kraftstoff pose la Zuordnung que son Leitstand lui offre ; 37 domaines.
-    expect(b).toEqual(["plan","material","fuhrpark","bestaetigung","durchfuehrung","nachtrag","nachtrag_entscheiden","abschluss","ln","einsatz_freigabe","buero","kraftstoff","tankbeleg_zuordnung","unterkunft","fahrgemeinschaft","dateien","anschlaege","kosten","entscheidung","entscheidung_vorschlag","lohn","lohn_abzuege","lohn_export","berichte_lesen","dokumentation","antraege","abwesenheit","nachrichten","sakra","koordination","ziele","notation","projekte","verlauf","verwaltung","meldungen","lesequittung"]);
+    // 24.09 (bloc BE, decision de Wilfrid, « droit etroit ») : + ln_anforderung
+    // — le Teamleiter reclame un LN, et rien d autre du LN ; 38 domaines.
+    expect(b).toEqual(["plan","material","fuhrpark","bestaetigung","durchfuehrung","nachtrag","nachtrag_entscheiden","abschluss","ln","ln_anforderung","einsatz_freigabe","buero","kraftstoff","tankbeleg_zuordnung","unterkunft","fahrgemeinschaft","dateien","anschlaege","kosten","entscheidung","entscheidung_vorschlag","lohn","lohn_abzuege","lohn_export","berichte_lesen","dokumentation","antraege","abwesenheit","nachrichten","sakra","koordination","ziele","notation","projekte","verlauf","verwaltung","meldungen","lesequittung"]);
     for (const k of b) {
       expect(SCHREIB_BEREICHE[k].label, k).toBeTruthy();
       expect(Array.isArray(SCHREIB_BEREICHE[k].standard), k).toBe(true);

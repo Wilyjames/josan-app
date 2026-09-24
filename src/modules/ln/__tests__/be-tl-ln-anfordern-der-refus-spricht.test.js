@@ -21,9 +21,15 @@
 //  UNIT : le hook entoure la porte d un `catch` qui rend le motif en toast
 //         « err », et ne pretend rien d autre (pas de toast de succes, pas de
 //         refetch) apres un refus.
-//  KETTE : la VRAIE porte refuse un profil hors de la matrice `ln` avec un
-//         motif nomme et sans rien ecrire, et laisse passer un profil de la
-//         matrice : le texte que le hook affiche est bien celui-la.
+//  KETTE : la VRAIE porte refuse un profil hors de son domaine avec un
+//         motif nomme et sans rien ecrire, et laisse passer un profil du
+//         domaine : le texte que le hook affiche est bien celui-la.
+//
+//  LE MEME JOUR, DECISION DE WILFRID (« droit etroit ») : la porte juge le
+//  domaine `ln_anforderung` (« LN anfordern » : `ln` plus le Teamleiter). Le
+//  Teamleiter passe desormais ; le refus se mesure sur l Einsatzleitung, et la
+//  surcharge qui compte est celle de `ln_anforderung`, et non plus celle de
+//  `ln` (banc du droit : be-2409-der-teamleiter-fordert-den-ln-an).
 // ============================================================
 import { describe, it, expect, beforeEach, afterEach } from "vitest";
 import { readFileSync } from "node:fs";
@@ -85,26 +91,27 @@ describe("UNIT — le hook dit le refus de la porte", () => {
 });
 
 describe("KETTE — la vraie porte, le vrai motif", () => {
-  it("un profil hors de la matrice `ln` est refuse avec un motif nomme, et rien n est ecrit", async () => {
-    // Le Teamleiter, tant que la matrice ne lui donne pas `ln` (decision du
-    // pupitre) ; le Projektmanager sinon — un profil qui ne l a jamais eu.
-    const drole = darfSchreiben("ln", "teamleiter", null) ? "projektmanager" : "teamleiter";
-    setVerlaufAkteur({ name: "Profil", drole });
-    await expect(lnAnfrageRepository.anfordern(BOX)).rejects.toThrow(/Keine Berechtigung/);
+  it("un profil hors du domaine `ln_anforderung` est refuse avec un motif nomme, et rien n est ecrit", async () => {
+    // Depuis la decision du 24.09, le Teamleiter est DANS le domaine : le
+    // refus se mesure sur l Einsatzleitung, qui n y a jamais ete.
+    expect(darfSchreiben("ln_anforderung", "einsatzleiter", null)).toBe(false);
+    setVerlaufAkteur({ name: "Profil", drole: "einsatzleiter" });
+    await expect(lnAnfrageRepository.anfordern(BOX)).rejects
+      .toThrow(/Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „LN anfordern“ nicht schreiben/);
     expect(await lnAnfrageRepository.list(), "le refus n a rien ecrit").toEqual([]);
   });
 
-  it("un profil de la matrice `ln` passe, et la reclamation est posee « offen »", async () => {
+  it("un profil du domaine passe, et la reclamation est posee « offen »", async () => {
     setVerlaufAkteur({ name: "LN", drole: "lnb" });
     const a = await lnAnfrageRepository.anfordern(BOX);
     expect(a.status).toBe("offen");
     expect((await lnAnfrageRepository.list()).map((x) => x.key)).toEqual([BOX.key]);
   });
 
-  it("la surcharge des Stammdaten qui donne `ln` au Teamleiter ouvre la meme porte", async () => {
-    setSchreibRechteAktuell({ ln: ["master", "chefin", "lnb", "teamleiter"] });
+  it("la surcharge des Stammdaten qui RETIRE le Teamleiter de `ln_anforderung` referme la meme porte, et le motif nomme le domaine", async () => {
+    setSchreibRechteAktuell({ ln_anforderung: ["master", "chefin", "lnb"] });
     setVerlaufAkteur({ name: "TL", drole: "teamleiter" });
-    const a = await lnAnfrageRepository.anfordern(BOX);
-    expect(a.status).toBe("offen");
+    await expect(lnAnfrageRepository.anfordern(BOX)).rejects.toThrow(/„LN anfordern“/);
+    expect(await lnAnfrageRepository.list(), "le refus n a rien ecrit").toEqual([]);
   });
 });

@@ -146,5 +146,27 @@ const _lnAnfrageRepositoryRoh = {
 export const lnAnfrageRepository = seriellesRepository(LNANFRAGE_KEY, _lnAnfrageRepositoryRoh, { nurLesen: ["list", "fuerMitarbeiter"],
   // 17.09.2026 — domaine `ln`. Le Mitarbeiter qui reclame son Nachweis n'a
   // pas de profil Dispo : la garde se tait pour lui.
-  wache: torWache("ln"),
+  // 24.09.2026 (bloc BE, decision de Wilfrid : « droit etroit ») — LES DEUX
+  // PORTES DE LA RECLAMATION prennent `ln_anforderung` (roles.js) : `ln` plus
+  // le Teamleiter. `anfordern` est celle des boutons « LN anfordern » /
+  // « Erneut erinnern » ; `erledigen` est SON RETOUR (`@rueckweg`, l.56) — la
+  // meme piece du meme magasin (`state:lnanfragen`), refermee quand le
+  // Nachweis arrive.
+  //
+  // UN GESTE OUVERT SANS SON RETOUR N EN EST PAS UN. `erledigen` n a que deux
+  // appelants dans tout le depot (ln/hooks.js, `lnSelbstHochladen` et
+  // `lnAusDatencenter`), tous deux APRES `lnManagementRepository.lnHochladen`
+  // — porte du domaine `dateien`, ou le Teamleiter est depuis le 03.09. Le
+  // laisser sous `ln` faisait donc ECRIRE le LN puis REFUSER la cloture : la
+  // reclamation restait « offen » avec sa cloche « kritisch » chez l homme, et
+  // la propagation aux Baustellen de meme nom et meme A-Nummer
+  // (`gleicheBaustellenLnRec`, Wortlaut 24.07) etait sautee.
+  //
+  // PERSONNE NE PERD RIEN, ET LE TEAMLEITER NE GAGNE QUE SON PROPRE GESTE : la
+  // liste de `ln_anforderung` est celle de `ln` plus le seul profil que la
+  // decision nomme, aucune porte ne ferme une reclamation autrement qu a
+  // l arrivee d un LN, et fermer n est ni accepter, ni refuser, ni recevoir un
+  // Nachweis — tout cela reste sous `ln`. Meme symetrie que
+  // `tankbeleg_zuordnung` le matin meme : qui pose, defait.
+  wache: torWache("ln", { je: { anfordern: "ln_anforderung", erledigen: "ln_anforderung" } }),
 });
