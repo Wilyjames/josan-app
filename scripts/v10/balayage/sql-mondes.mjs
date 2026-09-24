@@ -58,22 +58,37 @@ export const token = execFileSync("powershell.exe",
   ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", join(ici, "jeton-lesen.ps1")],
   { encoding: "utf8", timeout: 60_000, windowsHide: true }).trim();
 
+//  24.09.2026 — LE PLAFOND DU CLIENT N EST PAS UNE MESURE. Abandonner un
+//  appel n'arrête pas le serveur : il finit, et il commite. Un appelant qui
+//  coupe avant lui lit un échec là où il y a eu une écriture. Le plafond par
+//  défaut reste celui de toujours (trois minutes, largement au dessus du
+//  `statement_timeout` de deux minutes de nos deux mondes, qui coupe donc le
+//  premier). Une requête qui pose elle même un `statement_timeout` plus haut
+//  — la photo A des tables de la séquence finale du bloc BE — demande ici un
+//  plafond au dessus du sien, en quatrième argument, pour que le serveur
+//  reste le seul à couper.
+export const FRIST_MS = 180_000;
+const frist = (ms) => {
+  const n = Number(ms);
+  return Number.isFinite(n) && n > 0 ? Math.min(900_000, Math.max(30_000, n)) : FRIST_MS;
+};
+
 /** Une requête sur un monde nommé. Le rouge DIT le monde et le code. */
-export async function sql(env, query) {
+export async function sql(env, query, { fristMs = FRIST_MS } = {}) {
   const ref = refs[env];
   if (!ref) throw new Error(`monde « ${env} » inconnu — attendu production ou staging, et .env doit porter son adresse`);
   const r = await fetch(`https://api.supabase.com/v1/projects/${ref}/database/query`, {
     method: "POST",
     headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
     body: JSON.stringify({ query }),
-    signal: AbortSignal.timeout(180_000),
+    signal: AbortSignal.timeout(frist(fristMs)),
   });
   const b = await r.text();
   if (!r.ok) throw new Error(`${env} ${r.status}: ${b.slice(0, 400)}`);
   return JSON.parse(b);
 }
 
-//  usage : node scripts/v10/balayage/sql-mondes.mjs <production|staging> "<sql>"
+//  usage : node scripts/v10/balayage/sql-mondes.mjs <production|staging> "<sql>" [plafond_ms]
 if (process.argv[1] && process.argv[1].replace(/\\/g, "/").endsWith("sql-mondes.mjs") && process.argv[2]) {
-  console.log(JSON.stringify(await sql(process.argv[2], process.argv[3]), null, 1));
+  console.log(JSON.stringify(await sql(process.argv[2], process.argv[3], { fristMs: frist(process.argv[4]) }), null, 1));
 }

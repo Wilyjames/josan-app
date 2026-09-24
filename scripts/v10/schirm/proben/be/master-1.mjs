@@ -99,9 +99,19 @@
 //     relisent, et ce sur quoi l oracle ferme au centime. L ancre ouvre donc la
 //     porte, LIT tout ce que la boite exige (motif obligatoire, mot a recopier,
 //     ce qui reste, ce qui bascule), annule, verifie que rien n a bouge, et rend
-//     BLOCKED avec ce motif. Le geste complet est ecrit juste en dessous et
-//     s arme par `JOSAN_BE_WERKSRESET=1` : c est au pupitre de lui donner son
-//     creneau, en dernier, apres tous les lots.
+//     BLOCKED avec ce motif. Le geste complet est ecrit juste en dessous.
+//     24.09.2026, decision de Wilfrid (« Oui, staging seul ») : il ne se joue
+//     QUE dans la sequence finale, dernier destructeur avant la restauration
+//     de A, arme par les DEUX cles `JOSAN_BE_WERKSRESET=1` et
+//     `JOSAN_V10_SCHLUSSSEQUENZ=spielen` que pose be-schluss.mjs, et dans une
+//     fenetre ouverte (photo A de la sequence, schluss.beruehrt sans
+//     schluss.restauriert) et sous la PHOTO A DES TABLES de la sequence,
+//     prise et pas encore rendue (`schlussFensterTor`). Il ne clique pas
+//     « ↶ Stand vor letztem Reset » (motif dans `werksresetAnker`) ; les
+//     tables serveur, qu aucun ecran ne rend, sont photographiees par le
+//     conducteur avant la fenetre et rendues apres la restauration de A,
+//     empreintes comparees ; son second temps (`nachlesen`) relit la maison
+//     apres la restauration.
 //
 //   · `lese-umschalter` REPOSE la valeur DEJA en place sur un domaine, au lieu
 //     d en changer. Le levier vaut pour le GANZE Team au prochain chargement :
@@ -121,6 +131,17 @@
 //     simulation ne trouve RIEN a changer (`geaendert === 0`), le bouton
 //     « v2-Rollen jetzt setzen » n existe pas, par conception : la fonction est
 //     alors jouee en entier, et c est un PASS.
+//     24.09.2026 — la decision de Wilfrid (« staging seul », dans la sequence
+//     finale) a ete examinee pour « setzen » et NE s y applique pas : ce qu il
+//     ecrit est `profiles.rolle`, hors du magasin, que la photo A ne porte pas,
+//     et AUCUN geste d ecran ne le repose (admin-accounts ne touche que
+//     role/drole/droles, le declencheur profiles_rolle_folgt_drole ne remplit
+//     que le vide). Sur le staging du 24.09 (lecture SQL), les 45 comptes
+//     actifs portent deja le role que la carte v1→v2 de konfig leur donne (les
+//     trois drole sans correspondance, fahrgemeinschaft, projektmanager et
+//     unterkunft, sont sautes par la carte) : la simulation rend 0, et l ancre
+//     est un PASS sans rien armer — « setzen » sur un plan vide n ecrit rien
+//     (konfig/index.ts, la meme boucle sur le meme plan).
 //
 //   · `backfill` NE PART PAS par defaut, et l en-tete d hier mentait. Sa fiche
 //     dit « Idempotent — kann mehrfach laufen », et c est vrai des upserts ;
@@ -132,10 +153,23 @@
 //     Schicht (l.264). Ce sont des lignes TROUVEES, que la recette n a pas
 //     posees, et leur nombre est rendu comme un chiffre de succes
 //     (`altFormatBereinigt`). Tant qu aucun domaine ne LIT les tables, rien ne
-//     se voit a l ecran — mais « invisible » n est pas « inoffensif ». L ancre
-//     ouvre donc la porte, lit la question, ANNULE, et rend BLOCKED ; elle
-//     s arme par `JOSAN_BE_BACKFILL=1` et refuse encore de partir si un seul
-//     domaine du Lese-Umschalter est pose sur « tables ».
+//     se voit a l ecran — mais « invisible » n est pas « inoffensif ». Hors
+//     de la sequence finale, l ancre lit la carte et rend BLOCKED sans
+//     cliquer ; armee, elle refuse encore de partir si un seul domaine du
+//     Lese-Umschalter est pose sur « tables ».
+//     24.09.2026, decision de Wilfrid (« Oui, staging seul », photo A avant et
+//     restauration apres) : il ecrit des TABLES que la photo A de l app ne
+//     porte pas (des tables de REFERENCE, mitarbeiter, fahrzeuge,
+//     fuehrerscheine, fahrzeug_dokumente, le lien profiles.mitarbeiter_uuid,
+//     et des lignes de saisie) ; la PHOTO A DES TABLES du conducteur
+//     (be_schluss_photo, staging seulement) les rend, a l identique, apres la
+//     restauration de A. Il ne se joue donc QUE dans la sequence finale, PREMIER
+//     destructeur, arme par les DEUX cles `JOSAN_BE_BACKFILL=1` et
+//     `JOSAN_V10_SCHLUSSSEQUENZ=spielen` que pose be-schluss.mjs, derriere la
+//     meme porte que la sortie d usine (`schlussFensterTor` : garde d hote
+//     avant tout clic, photo A de la sequence, fenetre ouverte, photo A des
+//     tables prise et pas rendue). Une cle seule, ou aucune : la porte est lue,
+//     rien n est clique, BLOCKED.
 //
 //   · `journal-leeren` a besoin d une entree dans le journal pour que son
 //     bouton existe (`fehler.length>0`, l.876). Le journal n est ni une base ni
@@ -182,6 +216,7 @@
 //  quand elle est celle du jour (elle ne rend que l heure), ce qui est
 //  exactement le cas du lauf BE.
 // ============================================================
+import { readFileSync } from "node:fs";
 import { warten, schreibungenAbwarten } from "../_vt2609-kampagne.mjs";
 import { naviZu } from "../_a9-navi.mjs";
 // 24.09.2026 — apres un rechargement : la maison attendue par element, le
@@ -189,7 +224,16 @@ import { naviZu } from "../_a9-navi.mjs";
 import { nachDemNeuladen } from "../_vt2609-gemeinsam.mjs";
 import { toastsHorchen, toastsHolen } from "../_rz-el-gemeinsam.mjs";
 // 23.09.2026 — toute branche armee des lots master refuse de jouer hors du staging.
-import { stagingWache } from "./_master-gemeinsam.mjs";
+// 24.09.2026 — et la sortie d usine de la sequence finale lit la photo A et le
+// fichier d etat de la sequence, le Verlauf exact et l heure de la page.
+import { stagingWache, photoAusStand, standLesen, SEPT_MONAT, seitenMinute, logZaehlen, codeZaehlen,
+  summenErwartet, summenGleich } from "./_master-gemeinsam.mjs";
+// 24.09.2026 — la phase de la sequence finale et le carnet entre ses deux temps
+// (convention des lots : JOSAN_V10_SCHLUSSSEQUENZ=spielen|nachlesen).
+import { SCHLUSS_PHASE, schlussNotizSchreiben, schlussNotizLesen } from "./_verwaltung-gemeinsam.mjs";
+// 24.09.2026 — le panneau de septembre se lit avec les outils de master-4 : une
+// seule lecture de lui.
+import { lohnMonatOeffnen, abschlussLage, abschlussSummen } from "./master-4.mjs";
 
 // ------------------------------------------------------------
 //  LES CONSTANTES DU LOT
@@ -904,6 +948,402 @@ async function verlaufSuchen(page, o, code) {
  *  entiers nus : ni separateur de milliers, ni unite collee. */
 const zahlen = (t) => (String(t || "").match(/-?\d+(?:[.,]\d+)?/g) || []).map((x) => Number(x.replace(",", ".")));
 
+// ------------------------------------------------------------
+//  24.09.2026 — LA SORTIE D USINE DANS LA SEQUENCE FINALE.
+//
+//  LA DECISION. Wilfrid, 24.09, dans le chat : « Oui, staging seul », dans la
+//  sequence finale, photo A avant et restauration apres, jamais en
+//  production. Le conducteur (be-schluss.mjs, regle D) place `master-werksreset`
+//  en DERNIER destructeur, juste avant restaurer A ×2, et rejoue sa porte
+//  devant lui (hote, photo A, restauration planifiee, photo A des tables en
+//  base, prise et pas rendue).
+//
+//  CE QUE LA SORTIE D USINE ECRIT, ET CE QUI LE REND (demo/global.js,
+//  `werksReset`, et la migration k4d) :
+//   · le MAGASIN — les magasins de KOMPLETT_LEEREN (dont state:monatsabschluss :
+//     septembre se rouvre), les magasins mixtes, le plan, les binaires file: et
+//     chat:konv:. Tous sont dans BACKUP_KEYS ou emportes par `sammleBackup`
+//     (banc interaktion.backup-portee) : la restauration de A les rend ;
+//   · les TABLES — `werksreset_tabellen` veut SUPPRIMER les lignes des tables
+//     de classe « betrieb » et remettre a zero le consomme d urlaub_konto. Sur
+//     le staging du 24.09 (definition en service relue en SQL, lecture seule),
+//     elle S ARRETE EN ENTIER avant d avoir rien supprime : ma_konto_bewegungen
+//     (classe « betrieb ») porte une ligne, son declencheur BEFORE DELETE
+//     trg_00_unveraenderlich leve 42501, et la boucle n attrape que
+//     foreign_key_violation ; l appel entier est annule. `werksReset` avale
+//     cet echec (`tabellen.fehler`, marque de divergence) et va au bout. La
+//     photo A, telechargee, ne porte aucune reference de tables : ce n est pas
+//     elle qui les protege. Depuis le 24.09 c est la PHOTO A DES TABLES du
+//     conducteur (be_schluss_photo, staging seulement) : prise juste apres la
+//     photo A, rendue apres la restauration de A (declencheurs a l ecart,
+//     parents d abord, identites gardees, clefs verifiees), empreintes
+//     comparees ; un ecart est une ALARME TABLES (code 5). Le compte
+//     `betriebsdaten_zaehlen()` d avant et d apres l etape va au journal : il
+//     dit si l arret en 42501 a encore eu lieu ;
+//   · ce qui RESTE, et c est la meme famille que les destructeurs deja admis :
+//     la photo `backup:werksreset:latest` (un point de retour automatique,
+//     comme `backup:admin_reset:latest`), la photo serveur des tables (tables
+//     `sicherungen` et `sicherung_tabellen`, classe « system »), la cloche a la
+//     chefin, et l espace `demo:` vide (neutre : `demoWeltFotografieren`
+//     commence par le vider a chaque allumage).
+//
+//  POURQUOI LA RECETTE NE CLIQUE PAS « ↶ Stand vor letztem Reset ». Ce retour
+//  (`letztesResetBackupWiederherstellen`) rend le magasin, que la restauration
+//  de A rend deja, et redemande les tables a `wiederherstellung_tabellen`. Or
+//  cette fonction, relue en service le 24.09 : (1) s arrete sur le staging
+//  pour la meme raison que la sortie d usine, elle ne rendrait donc rien ;
+//  (2) si elle atteignait les tables, elle SUPPRIMERAIT aussi la classe
+//  « gemischt », que la sortie d usine ne vide pas, puis reinsererait par
+//  `select *`, dans l ordre alphabetique, sous `exception when others` :
+//  event_log (identite ALWAYS), les tables a colonne generee et chaque table
+//  enfant triee avant son parent seraient perdues sans bandeau, et les
+//  declencheurs d insertion (« Neue Schicht », verbuchung) sonneraient.
+//  Cliquer n apporte donc rien aujourd hui et abimerait les tables le jour ou
+//  il porterait. Le retour fidele des tables est la photo A des tables du
+//  conducteur, pas un geste de recette.
+//
+//  CE QUI NE SE LIT PAS A L ECRAN, et on le dit : aucun ecran ne rend
+//  `betriebsdaten_zaehlen()`, et le toast de la sortie d usine ne dit rien des
+//  tables (DiagnoseView `resetStarten` ignore `r.tabellen`). Aucun verdict de
+//  cette recette ne parle donc des tables (`tabellen: null`) : le conducteur
+//  les rend et les compare, hors ecran.
+// ------------------------------------------------------------
+const WERKSRESET = "master-werksreset";
+/** Les deux cles, ensemble : l armement du pupitre ET la phase de la sequence
+ *  finale que seul le conducteur pose. Une variable oubliee dans un shell
+ *  n arme jamais la sortie d usine a elle seule. */
+const WERKSRESET_ARMIERT = SCHARF_WERKSRESET && SCHLUSS_PHASE === "spielen";
+/** Le backfill, meme regle (24.09) : les deux cles ensemble, jamais une seule. */
+const BACKFILL = "master-backfill-tables";
+const BACKFILL_ARMIERT = SCHARF_BACKFILL && SCHLUSS_PHASE === "spielen";
+/** Ce que chaque ligne armee dit des tables serveur : rien, et pourquoi. */
+const TABELLEN_GRUND = "non lisibles a l ecran (aucun ecran ne rend betriebsdaten_zaehlen, le toast ignore r.tabellen) : "
+  + "le conducteur les photographie avant la fenetre et les rend apres la restauration de A, empreintes comparees (be-schluss.mjs, regle D, be_schluss_photo)";
+
+/** LA PORTE D UN DESTRUCTEUR DE TABLES DANS LA SEQUENCE FINALE (sortie
+ *  d usine, backfill), avant TOUT clic, meme celui du menu : ① la garde
+ *  d hote ; ② la photo A de la sequence, intacte sur le disque, celle que le
+ *  fichier d etat nomme (schluss.photo_sha) ; ③ la fenetre ouverte (le
+ *  conducteur pose `beruehrt: true` avant le premier geste qui ecrit et
+ *  `restauriert: true` apres la restauration : un be-lauf lance a la main
+ *  apres une sequence terminee porterait encore la photo A et les deux cles,
+ *  mais aucune restauration de A ne le suivrait) ; ④ la PHOTO A DES TABLES de
+ *  CETTE sequence, prise et pas encore rendue (schluss.tabellen_photo, meme
+ *  lauf, schluss.tabellen_zurueck pas vrai) : sans elle rien ne rendrait les
+ *  tables. Une seule manque : rien n est touche. Rend { ok, photoA, stand0 }
+ *  ou { ok: false, lu, grund }. */
+function schlussFensterTor(page, anker) {
+  const wache = stagingWache(page);
+  const refus = (lu, warum) => ({ ok: false, lu: { schluss: { phase: SCHLUSS_PHASE, ...lu } },
+    grund: `${anker} · SEQUENCE FINALE REFUSEE, RIEN N A ETE TOUCHE : ${warum}` });
+  if (!wache.ok) return refus({ wache }, wache.grund);
+  const photoA = photoAusStand({ fuerZerstoerung: true });
+  const stand0 = standLesen() || {};
+  const sch = stand0.schluss || {};
+  const derSequenz = !!(sch.photo_sha && photoA.ok && sch.photo_sha === photoA.sha);
+  if (!photoA.ok || !derSequenz) {
+    return refus({ photo: photoA.ok ? photoA.sha : photoA.grund, sequenz: stand0.schluss || null },
+      photoA.ok ? "la photo A n est pas celle de cette sequence (schluss.photo_sha)" : `pas de filet pour un destructeur : ${photoA.grund}`);
+  }
+  const fenster = sch.beruehrt === true && sch.restauriert === false;
+  if (!fenster) {
+    return refus({ sequenz: stand0.schluss || null },
+      "hors d une fenetre ouverte de la sequence finale (le fichier d etat ne dit pas schluss.beruehrt vrai et schluss.restauriert faux) : la restauration de A n est pas planifiee derriere ce geste");
+  }
+  const tp = sch.tabellen_photo;
+  const tabellen = !!(tp && tp.ok === true && tp.photo_id && tp.lauf && tp.lauf === sch.lauf && sch.tabellen_zurueck !== true);
+  if (!tabellen) {
+    return refus({ tabellen_photo: tp || null, tabellen_zurueck: sch.tabellen_zurueck ?? null },
+      "pas de photo A des tables de cette sequence, prise et pas encore rendue (schluss.tabellen_photo) : rien ne rendrait les tables que ce geste ecrit");
+  }
+  return { ok: true, photoA, stand0 };
+}
+
+/** La carte « 💾 Supabase-Speicher » (StatusKarte, DiagnoseView.jsx) : quand
+ *  `app_speicher_statistik()` a repondu, six lignes serveur, puis trois
+ *  lignes locales, toujours dans cet ordre (les libelles se traduisent, le
+ *  rang non). `server` faux : le serveur n a pas repondu (« Nicht
+ *  verfügbar ») ou pas encore. */
+const speicherKarteLesen = (page) => page.evaluate(() => {
+  const nu = (s) => String(s || "").replace(/\s+/g, " ").trim();
+  const ohne = (s) => nu(s).replace(/️/g, "");
+  const karte = [...document.querySelectorAll(".dg-card")]
+    .find((c) => ohne((c.querySelector(".dg-card-ic") || {}).innerText) === "💾");
+  if (!karte) return null;
+  const kv = [...karte.querySelectorAll(".dg-kv")].map((x) => ({ text: nu(x.innerText), wert: nu((x.querySelector("b") || {}).innerText) }));
+  const zahl = (t) => { const m = /-?\d+/.exec(String(t || "")); return m ? Number(m[0]) : null; };
+  const server = kv.length >= 9;
+  return {
+    wert: nu((karte.querySelector(".dg-card-v") || {}).innerText), server, zeilen: kv.map((k) => k.text),
+    dokumente: server ? zahl(kv[0].wert) : null,
+    dateiindex: server ? zahl(kv[2].wert) : null,
+    app_state: server ? kv[4].wert : null,
+    app_state_eintraege: server ? zahl(kv[4].wert) : null,
+  };
+});
+/** Les compteurs du serveur, ou `null` quand ils ne sont pas rendus en 45 s :
+ *  un compteur absent ne se compare a rien (il n est pas un zero). */
+const speicherWarten = async (page) => {
+  const w = await warteBis(() => speicherKarteLesen(page), (s) => !!s && s.server, { sekunden: 45, pas: 900 });
+  return w.ok ? w.letzte : null;
+};
+
+/** Le compte EXACT des lignes « werksreset » du Verlauf (archive depliee,
+ *  `codeZaehlen`), puis retour a la Diagnose. */
+async function werksresetZaehlen(page, o) {
+  const z = await codeZaehlen(page, "werksreset", () => zumSchirm(page, o, SCHIRM.verlauf));
+  const zurueck = await zumSchirm(page, o, SCHIRM.diagnose);
+  return { ok: !!(z.ok && z.exakt && z.zahl != null), zahl: z.zahl, roh: z.roh || null, exakt: !!z.exakt,
+    zurueck: zurueck.ok, grund: z.ok && z.exakt ? null : (z.grund || "compte illisible") };
+}
+
+/** LE SECOND TEMPS, apres la restauration de A : la maison est-elle revenue
+ *  a la photo A la ou la sortie d usine l avait videe ? Trois lectures, toutes
+ *  a l ecran, comparees a ce que la photo A porte (lue hors ligne au premier
+ *  temps et notee au carnet) : le Verlauf (compte exact des lignes
+ *  « werksreset »), septembre (clos, avec les chiffres de sa photo de
+ *  cloture), le Dateiindex du serveur (longueur de state:fileindex). Les
+ *  tables serveur ne se relisent pas ici : le conducteur les a rendues et
+ *  comparees, et ce second temps exige que le fichier d etat le dise. */
+async function werksresetNachlesen(page, o) {
+  const wache = stagingWache(page);
+  if (!wache.ok) return { statut: "BLOCKED", lu: { schluss: { phase: SCHLUSS_PHASE, wache } }, grund: wache.grund };
+  const notiz = schlussNotizLesen(WERKSRESET);
+  if (!notiz || notiz.gespielt !== true) {
+    return { statut: "BLOCKED", lu: { schluss: { phase: SCHLUSS_PHASE, notiz } },
+      grund: "second temps de la sortie d usine : son premier temps n a pas ete joue dans cette sequence (carnet absent ou « gespielt » faux) — rien a relire" };
+  }
+  const photo = photoAusStand();
+  const stand = standLesen() || {};
+  if (!photo.ok || photo.sha !== notiz.photo_sha) {
+    return { statut: "BLOCKED", lu: { photo: photo.ok ? photo.sha : photo.grund, carnet: notiz.photo_sha },
+      grund: "la photo A du fichier d etat n est plus celle que le premier temps a notee : on ne compare pas la maison a une autre photo" };
+  }
+  if (!(stand.schluss && stand.schluss.restauriert === true)) {
+    return { statut: "BLOCKED", lu: { schluss: stand.schluss || null }, grund: "le fichier d etat ne dit pas la maison rendue (schluss.restauriert) : relire maintenant mesurerait une maison detruite" };
+  }
+  if (stand.schluss.tabellen_photo && stand.schluss.tabellen_photo.ok === true && stand.schluss.tabellen_zurueck !== true) {
+    return { statut: "BLOCKED", lu: { schluss: stand.schluss },
+      grund: "le fichier d etat dit la photo A des tables prise et PAS rendue (schluss.tabellen_zurueck) : relire maintenant mesurerait des tables detruites" };
+  }
+  await anfangLot(page);
+  const nav = await zumSchirm(page, o, SCHIRM.diagnose);
+  if (!nav.ok) return { statut: "BLOCKED", lu: nav, grund: nav.grund };
+  const { heil, blockiert } = await heilOderBlockiert(page, o);
+  if (blockiert) return blockiert;
+  const erwartet = notiz.erwartet || {};
+  const speicher = await speicherWarten(page);
+  const zahl = await werksresetZaehlen(page, o);
+  const sept = await lohnMonatOeffnen(page, o, SEPT_MONAT);
+  const septLage = sept.ok ? await abschlussLage(page) : null;
+  const septSummen = sept.ok ? await abschlussSummen(page) : null;
+  await zumSchirm(page, o, SCHIRM.diagnose).catch(() => null);
+  const lu = { heil, erwartet,
+    verlauf: zahl, september: { erreicht: sept.ok, zeichen: septLage && septLage.zeichen, geschlossen: !!(septLage && septLage.geschlossen), werte: septSummen && septSummen.werte },
+    speicher, compte_de_cles: speicher ? speicher.app_state : null,
+    tabellen: null, tabellen_grund: TABELLEN_GRUND,
+    tabellen_im_stand: { zurueck: stand.schluss.tabellen_zurueck ?? null,
+      photo: (stand.schluss.tabellen_photo && stand.schluss.tabellen_photo.photo_id) || null,
+      bewegung: ((stand.schluss.tabellen_bewegung || {})[WERKSRESET]) || null } };
+  if (!zahl.ok) return { statut: "BLOCKED", lu, grund: `le compte des lignes « werksreset » ne se lit pas : ${zahl.grund}` };
+  if (zahl.zahl !== erwartet.werksreset_zahl) {
+    return { statut: "FAIL", lu, grund: `le Verlauf porte ${zahl.zahl} ligne(s) « werksreset » ; la photo A en porte ${erwartet.werksreset_zahl} : le journal n est pas celui de A` };
+  }
+  if (!sept.ok || !septLage) return { statut: "BLOCKED", lu, grund: `le panneau de ${SEPT_MONAT} ne se relit pas : ${sept.grund || "panneau MonatsAbschluss absent"}` };
+  if (!septLage.geschlossen) return { statut: "FAIL", lu, grund: `${SEPT_MONAT} n est pas redevenu clos (pictogramme « ${septLage.zeichen} ») : la sortie d usine l avait rouvert, la photo A le porte clos` };
+  if (Array.isArray(erwartet.sept) && erwartet.sept.length && !summenGleich(septSummen && septSummen.werte, erwartet.sept)) {
+    return { statut: "FAIL", lu, grund: `${SEPT_MONAT} est clos mais rend « ${((septSummen && septSummen.werte) || []).join(" · ")} », la photo A porte « ${erwartet.sept.join(" · ")} »` };
+  }
+  if (!speicher) return { statut: "BLOCKED", lu, grund: "la carte « Supabase-Speicher » ne rend pas les compteurs du serveur : le Dateiindex ne se relit pas" };
+  if (speicher.dateiindex !== erwartet.fileindex) {
+    return { statut: "FAIL", lu, grund: `le Dateiindex du serveur porte ${speicher.dateiindex} entree(s) ; la photo A en porte ${erwartet.fileindex}` };
+  }
+  return { statut: "PASS", lu };
+}
+
+/** LE CORPS DE L ANCRE « master-werksreset » (voir son en-tete dans GESTE).
+ *  `lu.werksreset_bestaetigt` dit ce que l ecran sait du clic : `false` (le
+ *  clic de confirmation n est pas parti : rien n a ete touche), `true`
+ *  (confirme, la boite s est refermee), `"unbekannt"` (le clic est parti et
+ *  la boite est restee ouverte : la sortie d usine a peut-etre demarre). Les
+ *  tables serveur ne sont jugees que par le conducteur (`tabellen: null`). */
+async function werksresetAnker(page, o) {
+  if (SCHLUSS_PHASE === "nachlesen") return werksresetNachlesen(page, o);
+  // ARME : la porte de la sequence finale passe AVANT tout clic, meme celui
+  // du menu (garde d hote, photo A de la sequence, fenetre ouverte, photo A
+  // des tables). Rien n est touche si l une manque.
+  let photoA = null;
+  if (WERKSRESET_ARMIERT) {
+    const tor = schlussFensterTor(page, WERKSRESET);
+    if (!tor.ok) return { statut: "BLOCKED", lu: tor.lu, grund: tor.grund };
+    photoA = tor.photoA;
+  }
+  await anfangLot(page);
+  const nav = await zumSchirm(page, o, SCHIRM.diagnose);
+  if (!nav.ok) return { statut: "BLOCKED", lu: nav, grund: nav.grund };
+  const frei = await keineModaleOffen(page);
+  if (!frei.ok) return { statut: "BLOCKED", lu: frei.gelesen, grund: frei.grund };
+
+  // La garde de la fiche se mesure AVANT de la lever : demo allumee, le
+  // bouton doit etre ferme et DIRE pourquoi.
+  const vorZustand = await demoZustand(page);
+  const garde = vorZustand.da && vorZustand.an === true
+    ? { demo_an: true, knopf: vorZustand.schalter.werksreset && vorZustand.schalter.werksreset.knopf }
+    : { demo_an: false };
+  const { heil, blockiert } = await heilOderBlockiert(page, o);
+  if (blockiert) return { ...blockiert, lu: { garde, heil } };
+
+  const vorher = await schalterLesen(page);
+  if (!vorher || !vorher.werksreset || !vorher.werksreset.knopf) {
+    return { statut: "BLOCKED", lu: vorher, grund: "la ligne « 🏭 Werksreset » de la carte MASTER-SCHALTER n est pas rendue sur l ecran Diagnose" };
+  }
+  const backupZeileVorher = vorher.werksreset.erklaerung;
+
+  // ARME : les releves d AVANT, pris avant le clic qui ouvre la boite, et le
+  // carnet du second temps, ecrit avant que rien ne soit touche. Ce que la
+  // photo A porte se lit HORS LIGNE dans le fichier dont photoAusStand vient
+  // de recalculer l empreinte.
+  let vor = null;
+  if (WERKSRESET_ARMIERT) {
+    let keysA = null;
+    try { keysA = (JSON.parse(readFileSync(photoA.datei, "utf8")) || {}).keys || null; } catch { keysA = null; }
+    if (!keysA) return { statut: "BLOCKED", lu: { photo: photoA.datei }, grund: `${WERKSRESET} · la photo A ne se relit pas hors ligne : ce que la maison doit redevenir ne peut pas etre note, rien n est touche` };
+    const speicherVor = await speicherWarten(page);
+    const zahlVor = await werksresetZaehlen(page, o);
+    if (!zahlVor.ok) return { statut: "BLOCKED", lu: { verlauf: zahlVor }, grund: `${WERKSRESET} · le compte des lignes « werksreset » ne se lit pas avant le geste (${zahlVor.grund}) : l effet ne pourrait pas etre juge, rien n est touche` };
+    const frei2 = await keineModaleOffen(page);
+    if (!frei2.ok) return { statut: "BLOCKED", lu: frei2.gelesen, grund: frei2.grund };
+    vor = { werksreset_zahl: zahlVor.zahl, speicher: speicherVor };
+    schlussNotizSchreiben(WERKSRESET, { gespielt: false, phase: "vor_klick", photo_sha: photoA.sha, photo_datei: photoA.datei,
+      erwartet: {
+        werksreset_zahl: logZaehlen(keysA, "werksreset"),
+        fileindex: Array.isArray(keysA["state:fileindex"]) ? keysA["state:fileindex"].length : 0,
+        // Les chiffres de septembre que la photo A porte, quand elle les porte
+        // (fichier d etat ecrit par master-backup-herunterladen) ; sinon rien
+        // a comparer, et le second temps ne relit que l etat « clos ».
+        sept: photoA.stand && photoA.stand.sept && photoA.stand.sept.da ? summenErwartet(photoA.stand.sept) : null,
+      },
+      vor });
+  }
+
+  const klickUhr = await seitenMinute(page);
+  const klick = await schalterKlicken(page, ZEILE.werksreset);
+  if (!klick.ok) return { statut: "BLOCKED", lu: { garde, vorher: vorher.werksreset, klick }, grund: klick.grund };
+  const frage = await frageAbwarten(page, 12);
+  if (!frage.ok) return { statut: "FAIL", lu: { klick }, grund: "aucune boite « Werksreset ausführen? » ne s est ouverte 12 s apres le clic" };
+  const boite = frage.letzte;
+  const tor = {
+    titel: boite.titel, text: boite.text,
+    verlangt_grund: boite.hatEingabe, grund_label: boite.eingabeLabel,
+    verlangt_wort: boite.wort,
+    nennt_monatssperre: /Monat/i.test(boite.details || ""),
+    nennt_backup: /[Bb]ackup/.test(boite.details || ""),
+    details: (boite.details || "").slice(0, 600),
+    knoepfe: boite.knoepfe,
+  };
+
+  if (!WERKSRESET_ARMIERT) {
+    await frageAbbrechen(page);
+    const zu = await warteBis(() => frageLesen(page), (x) => !x, { sekunden: 10, pas: 300 });
+    const nachher = await schalterLesen(page);
+    return { statut: "BLOCKED", lu: {
+      garde, tor, abgebrochen: zu.ok,
+      vollbackup_zeile_vorher: backupZeileVorher,
+      vollbackup_zeile_nachher: nachher && nachher.werksreset ? nachher.werksreset.erklaerung : null,
+      nichts_bewegt: !!nachher && nachher.werksreset.erklaerung === backupZeileVorher,
+      wie_scharf_stellen: "dans la sequence finale seulement : be-schluss.mjs pose JOSAN_BE_WERKSRESET=1 et JOSAN_V10_SCHLUSSSEQUENZ=spielen sur le staging",
+      schluss: { phase: SCHLUSS_PHASE, pupitre_arme: SCHARF_WERKSRESET },
+    }, grund: "la porte est ouverte et lue (motif obligatoire, mot « " + (boite.wort || "?") + " », ce qui reste, « Monat geschlossen → offen », la promesse du Vollbackup) puis ANNULEE : l executer effacerait le monde de la campagne VT2609 sur le staging (plan, Bestätigungen, LN, Belege, Chats, Protokolle et state:monatsabschluss — le septembre clos se rouvrirait), dont dependent les quatorze autres profils du bloc BE et l oracle. Le geste complet ne se joue que dans la sequence finale (decision de Wilfrid du 24.09, staging seulement) : be-schluss.mjs le place en dernier destructeur, photo A avant, restauration apres." };
+  }
+
+  // --- Le geste arme -----------------------------------------------------
+  // 23.09.2026 : branche armee, donc garde d hote avant le geste (la seconde :
+  // la premiere a precede tout clic).
+  const wacheArm = stagingWache(page);
+  if (!wacheArm.ok) { await frageAbbrechen(page); return { statut: "BLOCKED", lu: { wache: wacheArm, werksreset_bestaetigt: false }, grund: wacheArm.grund }; }
+  // Le tampon des toasts se vide juste avant la confirmation : le toast lu
+  // ensuite est celui de la sortie d usine, jamais celui d une lecture d avant.
+  await toastsHolen(page).catch(() => []);
+  const ok = await frageBestaetigen(page, { grund: GRUND("master-werksreset · Werksreset ausfuehren") });
+  if (!ok.ok) {
+    // `geschlossen === false` : le clic sur .btn-prim est PARTI et la boite
+    // est restee ouverte 25 s (un gel de la page). La sortie d usine a
+    // peut-etre demarre : ce n est ni « rien touche », ni une raison de
+    // quitter la page pendant qu elle travaille. On attend le bouton 🏭, et
+    // la ligne dit « unbekannt » : FAIL, la fenetre s arrete, la restauration
+    // de A se joue, et le conducteur compte les tables.
+    const gesendet = ok.geschlossen === false;
+    await frageAbbrechen(page);
+    if (!gesendet) return { statut: "BLOCKED", lu: { tor, ok, werksreset_bestaetigt: false }, grund: ok.grund };
+    schlussNotizSchreiben(WERKSRESET, { ...(schlussNotizLesen(WERKSRESET) || {}), gespielt: true, phase: "unbekannt", klick: klickUhr });
+    const fertig0 = await schalterFreiWarten(page, ZEILE.werksreset, 1800);
+    const toasts0 = await toastsSammeln(page, { sekunden: 5, passt: (t) => erfolgToast(t) || fehlerToastP(t) });
+    return { statut: "FAIL",
+      lu: { tor, ok, fertig: fertig0, toasts: toasts0, klick: klickUhr, werksreset_bestaetigt: "unbekannt", tabellen: null, tabellen_grund: TABELLEN_GRUND },
+      grund: `${WERKSRESET} · le clic de confirmation est parti et la boite est restee ouverte : la sortie d usine a peut-etre demarre (${fertig0.ok ? "le bouton 🏭 s est rouvert depuis" : `bouton 🏭 encore ferme apres ${fertig0.gewartet_s} s`}) — ${ok.grund}` };
+  }
+  // A partir d ici la sortie d usine est partie, et le carnet le dit au
+  // second temps.
+  const basis = schlussNotizLesen(WERKSRESET) || {};
+  schlussNotizSchreiben(WERKSRESET, { ...basis, gespielt: true, phase: "bestaetigt", klick: klickUhr });
+  // ON ATTEND LA FIN DE LA PORTE, PAS UNE DUREE. `werksReset` est une longue
+  // suite d ecritures ; entre deux, `window.__josanInFlight` retombe a zero, et
+  // un rechargement pris dans ce creux tuerait la sortie d usine en chemin. Le
+  // bouton 🏭 porte `disabled={busy6}` tant qu elle travaille et ne se rouvre
+  // qu a son retour (DiagnoseView `resetStarten`, `setBusy6(false)`) : c est le
+  // fait qu on attend, trente minutes au plus.
+  const fertig = await schalterFreiWarten(page, ZEILE.werksreset, 1800);
+  const toasts = await toastsSammeln(page, { sekunden: 15, passt: (t) => erfolgToast(t) || fehlerToastP(t) });
+  // Le toast de la porte est sa seule parole : celui d une erreur passe avant
+  // tout autre, et il est CITE dans le motif (werksReset jette avec son
+  // message : demo durable allumee, profil, serveur).
+  const wrToast = toasts.find(fehlerToastP) || toasts.find(erfolgToast) || null;
+  const toastFehler = fehlerToastP(wrToast) ? `la porte a repondu par un toast d erreur : « ${String(wrToast.text || "").slice(0, 300)} »` : null;
+  const wieder = fertig.ok ? await neuLaden(page, o, SCHIRM.diagnose)
+    : { ok: false, blockiert: false, grund: `la sortie d usine travaille encore apres ${fertig.gewartet_s} s (bouton 🏭 toujours ferme) : la page n est PAS rechargee` };
+  let effekt;
+  if (!fertig.ok) {
+    effekt = { statut: "FAIL", grund: `${toastFehler ? `${toastFehler} ; ` : ""}${wieder.grund}`, lu: { fertig, toasts } };
+  } else if (!wieder.ok) {
+    effekt = { statut: toastFehler ? "FAIL" : ladeStatut(wieder), grund: `${toastFehler ? `${toastFehler} ; ` : ""}${wieder.grund}`,
+      lu: { toast: wrToast, sitzung: wieder.sitzung || null } };
+  } else {
+    const nachher = await schalterLesen(page);
+    const speicherNach = await speicherWarten(page);
+    const spur = await werksresetZaehlen(page, o);
+    const lu = { vollbackup_zeile_vorher: backupZeileVorher,
+      vollbackup_zeile_nachher: nachher && nachher.werksreset ? nachher.werksreset.erklaerung : null,
+      toast: wrToast, toasts, verlauf: spur, speicher_nachher: speicherNach, schreibungen: wieder.schreibungen };
+    if (toastFehler) effekt = { statut: "FAIL", lu, grund: `${toastFehler} ; le Verlauf porte ${spur.ok ? spur.zahl : "un compte illisible de"} ligne(s) « werksreset »` };
+    else if (!spur.ok) effekt = { statut: "BLOCKED", lu, grund: `apres la sortie d usine, le compte des lignes « werksreset » ne se lit pas : ${spur.grund}` };
+    else if (spur.zahl !== 1) effekt = { statut: "FAIL", lu, grund: `apres la sortie d usine, le Verlauf porte ${spur.zahl} ligne(s) « werksreset » : le journal neuf ne porte que son acte fondateur, une seule` };
+    // La photo promise (« Vorher wird ein vollständiges Backup angelegt ») se
+    // lit dans le toast : `werksresetToastZeile` relit la cle et compare sa
+    // date a l instant d avant le geste, dans l horloge de la PAGE. Une photo
+    // d avant (gardee parce que plus lourde) le fait ecrire avec « ⚠ ».
+    else if (!wrToast) effekt = { statut: "BLOCKED", lu, grund: "aucun toast de la sortie d usine n a ete lu en 15 s apres son retour : la photo qu elle promet ne se relit pas" };
+    else if (String(wrToast.text || "").indexOf("⚠") >= 0) effekt = { statut: "FAIL", lu, grund: `le toast dit que la photo de cette sortie d usine n est pas la sienne : « ${String(wrToast.text || "").slice(0, 200)} »` };
+    else if (speicherNach && speicherNach.dateiindex !== 0) effekt = { statut: "FAIL", lu, grund: `apres la sortie d usine, le Dateiindex du serveur porte encore ${speicherNach.dateiindex} entree(s)` };
+    else effekt = { statut: "PASS", lu };
+  }
+  schlussNotizSchreiben(WERKSRESET, { ...(schlussNotizLesen(WERKSRESET) || basis), gespielt: true, phase: "gelesen", statut: effekt.statut });
+  const lu = { garde, tor, vor, klick: klickUhr, werksreset: effekt.lu || null,
+    werksreset_bestaetigt: true, tabellen: null, tabellen_grund: TABELLEN_GRUND };
+  if (effekt.statut !== "PASS") return { statut: effekt.statut, lu, grund: `${WERKSRESET} · la sortie d usine est partie : ${effekt.grund}` };
+  return { statut: "PASS", lu };
+}
+
+/** Marque, dans la sequence finale armee, une sortie d avant la
+ *  confirmation. Une ligne qui porte deja le drapeau (`true`, `false` ou
+ *  `"unbekannt"`, dit par la sortie elle-meme) passe telle quelle ; hors de
+ *  la branche armee, rien. */
+function werksresetMarkiert(r) {
+  if (!WERKSRESET_ARMIERT || !r || typeof r !== "object") return r;
+  const lu = r.lu && typeof r.lu === "object" && !Array.isArray(r.lu) ? r.lu : { wert: r.lu == null ? null : r.lu };
+  if (lu.werksreset_bestaetigt !== undefined) return r;
+  return { ...r, lu: { ...lu, werksreset_bestaetigt: false } };
+}
+
 export const GESTE = {
 
   // ------------------------------------------------------------
@@ -1193,93 +1633,27 @@ export const GESTE = {
   //  phrase qui la borne. Puis on ANNULE, et on verifie que rien n a bouge (la
   //  date du dernier Vollbackup affichee sur la carte est la meme qu avant).
   //
-  //  POUR LE JOUER POUR DE BON : `JOSAN_BE_WERKSRESET=1`, en dernier, apres
-  //  tous les lots du bloc BE, et sur un staging dont le pupitre accepte de
-  //  perdre le monde — ou juste avant de le re-semer au J0. Le geste arme
-  //  confirme avec un motif, puis relit : la ligne de Verlauf `werksreset`,
-  //  l apparition du bouton « Stand vor letztem Reset wiederherstellen » et la
-  //  nouvelle date de photo sur la carte 🏭.
+  //  POUR LE JOUER POUR DE BON — 24.09.2026, decision de Wilfrid (« Oui,
+  //  staging seul »). Le geste ne part QUE dans la sequence finale : les deux
+  //  cles `JOSAN_BE_WERKSRESET=1` ET `JOSAN_V10_SCHLUSSSEQUENZ=spielen`, que
+  //  seul le conducteur be-schluss.mjs pose, sur l etape placee en DERNIER
+  //  destructeur, juste avant la restauration de A. Hors de la sequence (une
+  //  cle seule, ou aucune), rien ne change : la porte est lue, annulee,
+  //  BLOCKED.
+  //  Arme, dans cet ordre : la garde d hote AVANT tout clic (y compris celui
+  //  du menu), la photo A de la sequence intacte, la fenetre ouverte
+  //  (schluss.beruehrt vrai, schluss.restauriert faux), les releves d avant
+  //  (compte exact des lignes « werksreset », Dateiindex du serveur), le
+  //  carnet ; puis la confirmation avec son motif, l attente du bouton 🏭
+  //  rouvert, et la relecture : le toast de la porte (une erreur y est citee ;
+  //  « ✓ » sans « ⚠ » dit que la photo promise est celle de ce geste), la
+  //  ligne « werksreset » SEULE du journal neuf, le Dateiindex vide. Aucun
+  //  « ↶ Stand vor letztem Reset » n est clique, et aucun verdict ne parle
+  //  des tables serveur : le conducteur les compte avant et apres l etape
+  //  (voir l en-tete de `werksresetAnker`). Le second temps (`nachlesen`),
+  //  apres la restauration de A, relit que la maison est celle de la photo A.
   // ------------------------------------------------------------
-  "master-werksreset": async (page, o) => {
-    await anfangLot(page);
-    const nav = await zumSchirm(page, o, SCHIRM.diagnose);
-    if (!nav.ok) return { statut: "BLOCKED", lu: nav, grund: nav.grund };
-    const frei = await keineModaleOffen(page);
-    if (!frei.ok) return { statut: "BLOCKED", lu: frei.gelesen, grund: frei.grund };
-
-    // La garde de la fiche se mesure AVANT de la lever : demo allumee, le
-    // bouton doit etre ferme et DIRE pourquoi.
-    const vorZustand = await demoZustand(page);
-    const garde = vorZustand.da && vorZustand.an === true
-      ? { demo_an: true, knopf: vorZustand.schalter.werksreset && vorZustand.schalter.werksreset.knopf }
-      : { demo_an: false };
-    const { heil, blockiert } = await heilOderBlockiert(page, o);
-    if (blockiert) return { ...blockiert, lu: { garde, heil } };
-
-    const vorher = await schalterLesen(page);
-    if (!vorher || !vorher.werksreset || !vorher.werksreset.knopf) {
-      return { statut: "BLOCKED", lu: vorher, grund: "la ligne « 🏭 Werksreset » de la carte MASTER-SCHALTER n est pas rendue sur l ecran Diagnose" };
-    }
-    const backupZeileVorher = vorher.werksreset.erklaerung;
-
-    const klick = await schalterKlicken(page, ZEILE.werksreset);
-    if (!klick.ok) return { statut: "BLOCKED", lu: { garde, vorher: vorher.werksreset, klick }, grund: klick.grund };
-    const frage = await frageAbwarten(page, 12);
-    if (!frage.ok) return { statut: "FAIL", lu: { klick }, grund: "aucune boite « Werksreset ausführen? » ne s est ouverte 12 s apres le clic" };
-    const boite = frage.letzte;
-    const tor = {
-      titel: boite.titel, text: boite.text,
-      verlangt_grund: boite.hatEingabe, grund_label: boite.eingabeLabel,
-      verlangt_wort: boite.wort,
-      nennt_monatssperre: /Monat/i.test(boite.details || ""),
-      nennt_backup: /[Bb]ackup/.test(boite.details || ""),
-      details: (boite.details || "").slice(0, 600),
-      knoepfe: boite.knoepfe,
-    };
-
-    if (!SCHARF_WERKSRESET) {
-      await frageAbbrechen(page);
-      const zu = await warteBis(() => frageLesen(page), (x) => !x, { sekunden: 10, pas: 300 });
-      const nachher = await schalterLesen(page);
-      return { statut: "BLOCKED", lu: {
-        garde, tor, abgebrochen: zu.ok,
-        vollbackup_zeile_vorher: backupZeileVorher,
-        vollbackup_zeile_nachher: nachher && nachher.werksreset ? nachher.werksreset.erklaerung : null,
-        nichts_bewegt: !!nachher && nachher.werksreset.erklaerung === backupZeileVorher,
-        wie_scharf_stellen: "JOSAN_BE_WERKSRESET=1",
-      }, grund: "la porte est ouverte et lue (motif obligatoire, mot « " + (boite.wort || "?") + " », ce qui reste, « Monat geschlossen → offen », la promesse du Vollbackup) puis ANNULEE : l executer effacerait le monde de la campagne VT2609 sur le staging (plan, Bestätigungen, LN, Belege, Chats, Protokolle et state:monatsabschluss — le septembre clos se rouvrirait), dont dependent les quatorze autres profils du bloc BE et l oracle. Le geste complet est ecrit et s arme par JOSAN_BE_WERKSRESET=1 : il demande son propre creneau, en dernier, decide par le pupitre." };
-    }
-
-    // --- Le geste arme -----------------------------------------------------
-    // 23.09.2026 : branche armee, donc garde d hote avant le geste.
-    const wacheArm = stagingWache(page);
-    if (!wacheArm.ok) { await frageAbbrechen(page); return { statut: "BLOCKED", lu: { wache: wacheArm }, grund: wacheArm.grund }; }
-    const ok = await frageBestaetigen(page, { grund: GRUND("master-werksreset · Werksreset ausfuehren") });
-    if (!ok.ok) { await frageAbbrechen(page); return { statut: "BLOCKED", lu: { tor, ok }, grund: ok.grund }; }
-    const toasts = await toastsSammeln(page, { sekunden: 90, passt: (t) => /Werksreset|Reset|Backup/i.test(t.text) });
-    const zurueck = await neuLaden(page, o, SCHIRM.diagnose);
-    if (!zurueck.ok) return { statut: ladeStatut(zurueck), lu: { tor, toasts, sitzung: zurueck.sitzung || null }, grund: zurueck.grund };
-    const nachher = await schalterLesen(page);
-    const wiederherstellen = await page.evaluate(() => {
-      const nu = (s) => String(s || "").replace(/\s+/g, " ").trim();
-      return [...document.querySelectorAll(".dg-tools button")].map((b) => nu(b.innerText)).filter(Boolean);
-    });
-    const spur = await verlaufSuchen(page, o, "werksreset");
-    await zumSchirm(page, o, SCHIRM.diagnose);
-    if (!spur.ok) {
-      return { statut: "FAIL", lu: { tor, toasts, vollbackup_zeile_vorher: backupZeileVorher,
-        vollbackup_zeile_nachher: nachher && nachher.werksreset ? nachher.werksreset.erklaerung : null, wiederherstellen },
-        grund: `le Werksreset a ete lance mais le Verlauf ne porte aucune ligne « werksreset » : ${spur.grund}` };
-    }
-    return { statut: "PASS", lu: {
-      garde, tor, toasts,
-      vollbackup_zeile_vorher: backupZeileVorher,
-      vollbackup_zeile_nachher: nachher && nachher.werksreset ? nachher.werksreset.erklaerung : null,
-      knoepfe_datensicherung: wiederherstellen,
-      verlauf_zahl: spur.zahl, verlauf_zeilen: spur.zeilen,
-      nach_neuladen: true, schreibungen: zurueck.schreibungen,
-    } };
-  },
+  "master-werksreset": async (page, o) => werksresetMarkiert(await werksresetAnker(page, o)),
 
   // ------------------------------------------------------------
   //  S181 · Diagnose › AUTOMATISCHE PRÜFUNGEN — les onze auto-controles.
@@ -1721,11 +2095,23 @@ export const GESTE = {
   //  Leur nombre revient dans `stats.altFormatBereinigt`, c est-a-dire au
   //  milieu d une ligne de succes. Ce sont des lignes TROUVEES, que la recette
   //  n a pas posees. Une recette defait ce qu elle a fabrique, jamais ce
-  //  qu elle a trouve : l ancre ouvre donc la porte, lit la question, ANNULE,
-  //  et rend BLOCKED.
+  //  qu elle a trouve : hors de la sequence finale, l ancre lit la carte et
+  //  rend BLOCKED, sans cliquer le bouton.
   //
-  //  DEUX VERROUS, ET ILS NE DISENT PAS LA MEME CHOSE. `JOSAN_BE_BACKFILL=1`
-  //  est la decision du pupitre. Le second n est pas negociable : si UN SEUL
+  //  24.09.2026, DECISION DE WILFRID (« Oui, staging seul », photo A avant et
+  //  restauration apres) : ce qu il ecrit et supprime vit dans les TABLES,
+  //  et la PHOTO A DES TABLES du conducteur (be_schluss_photo, staging
+  //  seulement) les rend a l identique apres la restauration de A, empreintes
+  //  comparees. Le geste complet se joue donc dans la sequence finale, et la
+  //  seulement : be-schluss.mjs le place en PREMIER destructeur (il lit le
+  //  magasin entier) et pose les deux cles.
+  //
+  //  TROIS VERROUS, ET ILS NE DISENT PAS LA MEME CHOSE. Les deux cles
+  //  ensemble (`JOSAN_BE_BACKFILL=1` ET `JOSAN_V10_SCHLUSSSEQUENZ=spielen`) :
+  //  la decision du pupitre et la phase que seul le conducteur pose. La
+  //  porte de la sequence (`schlussFensterTor`), AVANT tout clic : garde
+  //  d hote, photo A de la sequence, fenetre ouverte, photo A des tables prise
+  //  et pas rendue. Le troisieme n est pas negociable : si UN SEUL
   //  domaine du Lese-Umschalter lit deja « tables », ces suppressions se
   //  verraient a l ecran de toute la maison — une confirmation de Schicht
   //  ecrite cote tables et absente du KV disparaitrait sans trace. On lit donc
@@ -1740,6 +2126,10 @@ export const GESTE = {
   //  l.371) : on attend donc sa DISPARITION, puis sa REAPPARITION.
   // ------------------------------------------------------------
   "master-backfill-tables": async (page, o) => {
+    if (BACKFILL_ARMIERT) {
+      const tor = schlussFensterTor(page, BACKFILL);
+      if (!tor.ok) return { statut: "BLOCKED", lu: tor.lu, grund: tor.grund };
+    }
     await anfangLot(page);
     const nav = await zumSchirm(page, o, SCHIRM.diagnose);
     if (!nav.ok) return { statut: "BLOCKED", lu: nav, grund: nav.grund };
@@ -1751,12 +2141,13 @@ export const GESTE = {
     const vorher = await synchroLesen(page);
     if (!vorher) return { statut: "BLOCKED", lu: { heil }, grund: "la carte « Synchronisation / Echtzeit » (🔄) n est pas rendue sur l ecran Diagnose" };
 
-    if (!SCHARF_BACKFILL) {
+    if (!BACKFILL_ARMIERT) {
       return { statut: "BLOCKED", lu: {
         heil,
         werkzeuge: vorher.werkzeuge.map((w) => w.text),
-        wie_scharf_stellen: "JOSAN_BE_BACKFILL=1",
-      }, grund: "l Edge Function « backfill » ne fait pas que des upserts : elle SUPPRIME les schichten de l ancien format (index.ts l.192-196), toutes les schichten d une semaine absentes du KV (l.290-296) et les zuweisungen de chaque Schicht (l.264) — des lignes TROUVEES, que cette recette n a pas posees, et dont le nombre revient au milieu d une ligne de succes (altFormatBereinigt). La fiche ne promet l idempotence que des upserts. Le geste complet est ecrit et s arme par JOSAN_BE_BACKFILL=1, au creneau du pupitre, sur un staging dont il accepte l etat des tables." };
+        wie_scharf_stellen: "dans la sequence finale seulement : be-schluss.mjs pose JOSAN_BE_BACKFILL=1 et JOSAN_V10_SCHLUSSSEQUENZ=spielen sur le staging, sous la photo A des tables",
+        schluss: { phase: SCHLUSS_PHASE, pupitre_arme: SCHARF_BACKFILL },
+      }, grund: "l Edge Function « backfill » ne fait pas que des upserts : elle SUPPRIME les schichten de l ancien format (index.ts l.192-196), toutes les schichten d une semaine absentes du KV (l.290-296) et les zuweisungen de chaque Schicht (l.264), et ecrit des tables de reference et le lien profiles.mitarbeiter_uuid : des lignes TROUVEES, que cette recette n a pas posees. Le geste complet ne se joue que dans la sequence finale (decision de Wilfrid du 24.09, staging seulement) : be-schluss.mjs le place en premier destructeur, sous la photo A des tables, qui les rend apres la restauration de A." };
     }
 
     // 23.09.2026 : branche armee, donc garde d hote avant le geste.
@@ -1827,6 +2218,7 @@ export const GESTE = {
       zaehler: zeile, toasts, gewartet_s: fertig.gewartet_s,
       werkzeuge: (nachher || vorher).werkzeuge.map((w) => w.text),
       hinweis: "les compteurs incluent altFormatBereinigt : le nombre de lignes schichten SUPPRIMEES par la porte, qui n est pas un chiffre de succes",
+      tabellen: null, tabellen_grund: TABELLEN_GRUND,
     } };
   },
 

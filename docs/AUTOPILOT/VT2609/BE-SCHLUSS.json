@@ -1,6 +1,6 @@
 {
  "_lire": "Plan de la SEQUENCE FINALE du bloc BE, joue par scripts/v10/kampagne/be-schluss.mjs (voir BE-SCHLUSS.md). Staging seulement, jamais la production. Ordre : photo A, gestes armes de la fenetre (ceux qui n ecrivent que dans le magasin d abord, puis ceux qui ecrivent au dehors), destructeurs du master, restauration de A (deux passages puis le retour), relectures d apres restauration, controle final. Chaque etape : profil et anker (ceux de BE-PLAN.json), env (les variables de CETTE etape seulement), warum, schreibt (chaque element commence par « magasin », « hors-magasin », « rien » ou une cle state:/file:/plan:/app:), vor (« restauration » : joue avant la restauration, dans la fenetre ; « nachlesen » : joue apres elle). Facultatifs : rolle (reserve au squelette pour photo, zerstoerer, restauration, kontrolle ; un fragment l omet), pupitre et pupitre_optional (variables que le pupitre pose dans SON environnement, jamais ecrites ici), spieler, tag, uhr, cap_min (0 = sans cap), rang (dans la fenetre, un rang plus grand passe plus tard), nur_offen (sautee si deja PASS au registre). Les AUTRES agents n ecrivent PAS ce fichier : ils deposent un fragment docs/AUTOPILOT/VT2609/BE-SCHLUSS.d/<profil>.json (meme forme, cle « schritte »), que le conducteur fusionne par regle et que le banc src/__tests__/v10.be-schluss.test.js valide. Ce fichier est deja dans l ordre de jeu : le banc exige que la fusion ne le deplace pas.",
- "stand": "24.09.2026, sur la tete 11d74544 (lots master-1..-4 et verwaltung-1/-2).",
+ "stand": "24.09.2026, sur la tete 11d74544 (lots master-1..-4 et verwaltung-1/-2) ; 24.09.2026 apres 08eca24f : la sortie d usine entre en dernier destructeur, staging seulement (decision de Wilfrid), avec son second temps en tete des relectures ; corrigee apres c79ac501 : aucun point de retour clique ; 24.09.2026 sur 4ac86e3f : la PHOTO A DES TABLES (be_schluss_photo, staging seulement) est prise par le conducteur juste apres la photo A et rendue apres la restauration de A, empreintes comparees ; le backfill entre en premier destructeur.",
  "schritte": [
   {
    "profil": "master",
@@ -58,6 +58,15 @@
   },
   {
    "profil": "master",
+   "anker": "master-backfill-tables",
+   "rolle": "zerstoerer",
+   "env": { "JOSAN_BE_BACKFILL": "1", "JOSAN_V10_SCHLUSSSEQUENZ": "spielen" },
+   "vor": "restauration",
+   "warum": "Backfill (« Tables aus KV befüllen »), decision de Wilfrid du 24.09 (« Oui, staging seul », photo A avant, restauration apres, jamais en production). PREMIER destructeur : il recopie le magasin dans les tables et le lit ENTIER, avant que les autres destructeurs ne le vident. Il n ecrit que des TABLES (reference : mitarbeiter, fahrzeuge, fuehrerscheine, fahrzeug_dokumente ; le lien profiles.mitarbeiter_uuid ; saisie : schichten, zuweisungen, kraftstoff, chats, notifications, leistungsnachweise) et en SUPPRIME (schichten, zuweisungen) : la photo A de l app ne les porte pas, la PHOTO A DES TABLES les rend apres la restauration de A. Le conducteur rejoue devant lui sa porte (schlussTor : hote staging et build servi, photo A intacte, restauration planifiee apres, photo A des tables en base, prise et pas rendue) et releve le compte des tables avant et apres. La recette (master-1) refuse hors du staging avant tout clic, hors d une fenetre ouverte et sans photo A des tables, refuse encore si un domaine du Lese-Umschalter lit les tables, et juge sur la ligne de compteurs que l ecran rend apres l appel.",
+   "schreibt": ["hors-magasin: les tables de reference et de saisie que l Edge Function backfill ecrit ou supprime, et leurs declencheurs (event_log, verbuchung, cloches) ; rendues a l identique par la photo A des tables (be_schluss_photo.photo_zurueck) apres la restauration de A, empreintes comparees"]
+  },
+  {
+   "profil": "master",
    "anker": "master-mois-reouvrir",
    "rolle": "zerstoerer",
    "env": { "JOSAN_BE_MONAT_OEFFNEN_SEPT": "1" },
@@ -108,8 +117,17 @@
    "rolle": "zerstoerer",
    "env": { "JOSAN_BE_PROTOKOLLE_LEEREN": "1" },
    "vor": "restauration",
-   "warum": "Vide state:eventlog et son archive, c est-a-dire le Verlauf, preuve durable de presque tous les autres lots (master-2) : il passe donc en DERNIER des destructeurs, juste avant la restauration qui le rend. Exige la photo A ; relu apres rechargement.",
+   "warum": "Vide state:eventlog et son archive, c est-a-dire le Verlauf, preuve durable de presque tous les autres lots (master-2) : il passe apres les autres destructeurs du magasin, juste avant la sortie d usine. Exige la photo A ; relu apres rechargement.",
    "schreibt": ["magasin: state:eventlog et state:eventlog_archiv"]
+  },
+  {
+   "profil": "master",
+   "anker": "master-werksreset",
+   "rolle": "zerstoerer",
+   "env": { "JOSAN_BE_WERKSRESET": "1", "JOSAN_V10_SCHLUSSSEQUENZ": "spielen" },
+   "vor": "restauration",
+   "warum": "Sortie d usine, decision de Wilfrid du 24.09 (« Oui, staging seul », photo A avant, restauration apres, jamais en production). DERNIER destructeur : apres elle la maison est vide et la restauration de A suit immediatement. Le conducteur rejoue devant elle sa porte (schlussTor : hote staging et build servi, photo A intacte, restauration planifiee apres, photo A des tables en base, prise et pas rendue) et releve le compte des tables avant et apres elle (betriebsdaten_zaehlen, lecture seule) ; la photo A des tables les rend apres la restauration de A, et un ecart d empreinte est une ALARME TABLES, code 5. La recette (master-1) refuse hors du staging avant tout clic, hors d une fenetre ouverte (schluss.beruehrt vrai, schluss.restauriert faux) et sans photo A des tables, confirme avec son motif, attend le bouton rouvert, puis relit le toast (erreur citee ; photo de ce geste), la ligne de Verlauf werksreset seule du journal neuf et le Dateiindex vide. Elle ne clique pas le point de retour : wiederherstellung_tabellen ne rend pas les tables fidelement (BE-SCHLUSS.md) ; la photo A des tables le fait.",
+   "schreibt": ["magasin: les magasins de KOMPLETT_LEEREN (septembre rouvert compris), les magasins mixtes, le plan, les binaires file: et chat:konv:, tous portes par la photo A", "hors-magasin: les tables de saisie, que werksreset_tabellen veut vider (sur le staging du 24.09 l appel s arretait en entier, declencheur d immuabilite de ma_konto_bewegungen, 42501 ; le compte d avant et d apres le dit au journal) ; rendues a l identique par la photo A des tables apres la restauration de A ; restent une photo serveur des tables (sicherungen, sicherung_tabellen), la photo backup:werksreset:latest et l espace demo: vide (rephotographie a chaque allumage de la demo)"]
   },
   {
    "profil": "master",
@@ -137,6 +155,15 @@
    "vor": "restauration",
    "warum": "« Letzte Wiederherstellung rückgängig » : ramene a l instant d avant le second passage, c est-a-dire a A rendue par le premier (master-2 juge par les comptes exacts notes au clic du second passage). Joue seulement si les deux passages sont PASS ; s il ne rend pas PASS, le conducteur rejoue une restauration de A (reparation) avant toute relecture.",
    "schreibt": ["magasin: toute la maison ramenee a l instant d avant le second passage"]
+  },
+  {
+   "profil": "master",
+   "anker": "master-werksreset",
+   "rolle": "nachlesen",
+   "env": { "JOSAN_V10_SCHLUSSSEQUENZ": "nachlesen" },
+   "vor": "nachlesen",
+   "warum": "Second temps de la sortie d usine, PREMIERE des relectures (avant qu un autre second temps ne pose ou ne retire quoi que ce soit) : le Verlauf porte exactement le compte de lignes werksreset de la photo A, septembre 2026-09 est clos avec les chiffres de sa photo de cloture, et le Dateiindex du serveur a la longueur de celui de la photo A. Ne se joue que si le premier temps a ete joue dans le meme lauf (carnet scripts/v10/tmp/schluss-master-werksreset.json).",
+   "schreibt": ["rien"]
   },
   {
    "profil": "verwaltung",
