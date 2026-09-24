@@ -30,13 +30,20 @@
 //  doivent rester alignés.
 // ============================================================
 import { DEMO } from "../../lib/storage.js";
+import { PUSH_INHABER_KEY } from "../../lib/geraete-schluessel.js";
 import { notificationsRepository } from "./repository.js";
 import { prioNorm } from "./logic.js";
 
 export const DEMO_ENDPOINT = "demo:push";
 /** La memoire de l appareil : QUI y a consenti en dernier (un id de compte).
- *  Une commodite locale, pas une preuve : le serveur tranche. */
-export const PUSH_INHABER_KEY = "josan:push:inhaber";
+ *  Une commodite locale, pas une preuve : le serveur tranche.
+ *
+ *  24.09.2026 — LE NOM SE DIT DANS `lib/geraete-schluessel.js`, avec les
+ *  trois autres cles du poste, et se relit ici. Ecrit a deux endroits, il
+ *  avait deja pris du retard sur la liste de la diagnose, qui le denoncait
+ *  comme une intruse (« 1 Schlussel ausserhalb des Schemas ») — la recidive
+ *  exacte que ce module-la existe pour empecher. */
+export { PUSH_INHABER_KEY } from "../../lib/geraete-schluessel.js";
 
 // ---------------------------------------------------------------------------
 // Helpers purs (testables).

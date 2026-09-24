@@ -7,7 +7,7 @@
 //  réussi. C'est tout l'intérêt : on sait ce qu'on ne sait pas.
 // ============================================================
 import { BACKUP_KEYS } from "../../lib/backup.js";
-import { UI_LOKAL_KEY, LOGIN_SPRACHE_KEY, PROFIL_OFFLINE_KEY } from "../../lib/geraete-schluessel.js";
+import { UI_LOKAL_KEY, LOGIN_SPRACHE_KEY, PROFIL_OFFLINE_KEY, PUSH_INHABER_KEY } from "../../lib/geraete-schluessel.js";
 import { weekEinsaetze } from "../../lib/woche.js";
 import { dayDate, isoDay } from "../../lib/dates.js";
 import { clean } from "../../lib/format.js";
@@ -60,6 +60,12 @@ export const ERLAUBTE_PREFIXE = [
   LOGIN_SPRACHE_KEY,      // langue choisie sur l'écran de connexion
   PROFIL_OFFLINE_KEY,     // profil minimal mémorisé pour un démarrage hors ligne
   UI_LOKAL_KEY,           // affichage de CET appareil : thème, taille, police, langue
+  // RÉCIDIVE 24.09, vue au banc avant la production : la chaîne d'envoi du
+  // push est née le jour même avec `josan:push:inhaber` — qui, sur CET
+  // appareil, a consenti en dernier — et personne n'est repassé par ici.
+  // Troisième fois que la liste prend du retard sur le code ; c'est bien le
+  // banc, cette fois, qui l'a dit, et non l'écran de quelqu'un.
+  PUSH_INHABER_KEY,       // le dernier compte qui a consenti au push ici
 ];
 /** Anciennes clés d'avant la bascule KV — leur présence appelle une migration. */
 export const LEGACY_PREFIXE = ["josan_", "jw_", "v15_", "plan_"];

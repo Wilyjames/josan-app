@@ -33,6 +33,15 @@ export const UI_LOKAL_KEY = "josan:anzeige";
 export const LOGIN_SPRACHE_KEY = "josan_login_lang";
 /** Le rôle déjà lu, gardé pour un démarrage hors ligne. Une copie. */
 export const PROFIL_OFFLINE_KEY = "josan_profil_offline";
+/** 24.09.2026 — QUI, SUR CET APPAREIL, A CONSENTI AU PUSH EN DERNIER.
+ *  Une COPIE, comme `josan_profil_offline` : le serveur garde l'abonnement
+ *  et tranche ; cette ligne-ci évite seulement de repousser une notification
+ *  vers le compte d'avant quand deux personnes se relaient sur un téléphone.
+ *  Elle est née le jour même dans `modules/notifications/push.js` et n'était
+ *  passée par aucune des deux listes qui nomment les clés du poste — la
+ *  diagnose la dénonçait comme une intruse (« 1 Schlüssel außerhalb des
+ *  Schemas »), exactement la récidive que ce module existe pour empêcher. */
+export const PUSH_INHABER_KEY = "josan:push:inhaber";
 
 /** Ce que le poste a DÉCIDÉ — rien d'autre ne le garde. */
 export const EINSTELLUNGEN_DES_GERAETS = [UI_LOKAL_KEY, LOGIN_SPRACHE_KEY];
