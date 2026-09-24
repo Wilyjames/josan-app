@@ -1,6 +1,10 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "Auf dunkel umschalten": "Passer en sombre",
+    "Auf hell umschalten": "Passer en clair",
+    "Hell oder dunkel": "Clair ou sombre",
+    "Diese drei Einstellungen bleiben auf diesem Gerät. Deine Sprache dagegen gehört zu deinem Dossier — sie folgt dir auf jedes Gerät, und du stellst sie gleich hier darunter ein.": "Ces trois réglages restent sur cet appareil. Ta langue, elle, appartient à ton dossier — elle te suit sur chaque appareil, et tu la règles juste ici en dessous.",
   // 24.09.2026 — Bloc BE, 100 % Seitenabdeckung : Tankbeleg-Vorschlag automatique — freigeben/verwerfen (Wortlaut 25.07, §34).
     "verwerfen": "rejeter",
     "Vorschlag verwerfen": "Rejeter la proposition",
@@ -7299,6 +7303,10 @@ export default {
     "keine Funktion hinterlegt": "aucune fonction enregistrée",
   },
   "en": {
+    "Auf dunkel umschalten": "Switch to dark",
+    "Auf hell umschalten": "Switch to light",
+    "Hell oder dunkel": "Light or dark",
+    "Diese drei Einstellungen bleiben auf diesem Gerät. Deine Sprache dagegen gehört zu deinem Dossier — sie folgt dir auf jedes Gerät, und du stellst sie gleich hier darunter ein.": "These three settings stay on this device. Your language, however, belongs to your file — it follows you to every device, and you set it right below.",
   // 24.09.2026 — Bloc BE, 100 % Seitenabdeckung : Tankbeleg-Vorschlag automatique — freigeben/verwerfen (Wortlaut 25.07, §34).
     "verwerfen": "discard",
     "Vorschlag verwerfen": "Discard proposal",
@@ -14592,6 +14600,10 @@ export default {
     "keine Funktion hinterlegt": "no role on file",
   },
   "tr": {
+    "Auf dunkel umschalten": "Koyu moda geç",
+    "Auf hell umschalten": "Açık moda geç",
+    "Hell oder dunkel": "Açık veya koyu",
+    "Diese drei Einstellungen bleiben auf diesem Gerät. Deine Sprache dagegen gehört zu deinem Dossier — sie folgt dir auf jedes Gerät, und du stellst sie gleich hier darunter ein.": "Bu üç ayar bu cihazda kalır. Dilin ise dosyana aittir — seni her cihaza takip eder ve hemen aşağıdan ayarlarsın.",
   // 24.09.2026 — Bloc BE, 100 % Seitenabdeckung : Tankbeleg-Vorschlag automatique — freigeben/verwerfen (Wortlaut 25.07, §34).
     "verwerfen": "reddetmek",
     "Vorschlag verwerfen": "Öneriyi reddet",
@@ -21885,6 +21897,10 @@ export default {
     "keine Funktion hinterlegt": "kayıtlı görev yok",
   },
   "pl": {
+    "Auf dunkel umschalten": "Przełącz na ciemny",
+    "Auf hell umschalten": "Przełącz na jasny",
+    "Hell oder dunkel": "Jasny czy ciemny",
+    "Diese drei Einstellungen bleiben auf diesem Gerät. Deine Sprache dagegen gehört zu deinem Dossier — sie folgt dir auf jedes Gerät, und du stellst sie gleich hier darunter ein.": "Te trzy ustawienia pozostają na tym urządzeniu. Twój język natomiast należy do Twojej teczki — towarzyszy Ci na każdym urządzeniu, a ustawiasz go tuż poniżej.",
   // 24.09.2026 — Bloc BE, 100 % Seitenabdeckung : Tankbeleg-Vorschlag automatique — freigeben/verwerfen (Wortlaut 25.07, §34).
     "verwerfen": "odrzucić",
     "Vorschlag verwerfen": "Odrzuć propozycję",
@@ -29179,6 +29195,10 @@ export default {
     "keine Funktion hinterlegt": "brak zapisanej funkcji",
   },
   "ro": {
+    "Auf dunkel umschalten": "Comută pe întunecat",
+    "Auf hell umschalten": "Comută pe luminos",
+    "Hell oder dunkel": "Luminos sau întunecat",
+    "Diese drei Einstellungen bleiben auf diesem Gerät. Deine Sprache dagegen gehört zu deinem Dossier — sie folgt dir auf jedes Gerät, und du stellst sie gleich hier darunter ein.": "Aceste trei setări rămân pe acest dispozitiv. Limba ta, în schimb, aparține dosarului tău — te urmează pe fiecare dispozitiv și o setezi chiar aici, mai jos.",
   // 24.09.2026 — Bloc BE, 100 % Seitenabdeckung : Tankbeleg-Vorschlag automatique — freigeben/verwerfen (Wortlaut 25.07, §34).
     "verwerfen": "respinge",
     "Vorschlag verwerfen": "Respinge propunerea",
