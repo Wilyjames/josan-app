@@ -134,7 +134,10 @@ describe("n°457 ③ — la forme du défaut ne peut pas revenir", () => {
     //  titres, et tout identifiant en vol changerait.
     const src = readFileSync(
       resolve(dirname(fileURLToPath(import.meta.url)), "..", "baustelleCascade.js"), "utf8");
-    expect(src).toMatch(/refTitel\s*=/);
+    // `refTitel` tout court existe AUSSI plus bas, pour l'audit : le motif
+    //  doit viser la variable de l'INTENTION, sinon il passe pour la mauvaise
+    //  raison. C'est arrivé ici même à la première écriture.
+    expect(src).toMatch(/absichtRefTitel\s*=/);
     expect(src, "le repli doit rester conditionnel")
       .toMatch(/zielNamen\.length \? zielNamen : absichtRefTitel/);
   });
