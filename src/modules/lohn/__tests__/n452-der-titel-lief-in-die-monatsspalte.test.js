@@ -96,12 +96,14 @@ describe("③ la règle : une ligne tant que c'est lisible, deux lignes plutôt 
     const r = kopfTitelSchreiben(doc, BASIS.de, x, xEnde);
     expect(r).toEqual({ zeilen: 1, groesse: 9 });
   });
-  it("le titre allemand avec sa marque passe à DEUX lignes, et garde ses 9 points", () => {
+  it("le titre allemand avec sa marque passe à DEUX lignes, à 8,5 points", () => {
     const { x, xEnde } = mass(doc);
     for (const marke of ["Baustelle", "Büro"]) {
       const r = kopfTitelSchreiben(doc, `${BASIS.de} · ${marke}`, x, xEnde);
       expect(r.zeilen, marke).toBe(2);
-      expect(r.groesse, marke).toBe(9);
+      // 9 pt tiendrait en LARGEUR, mais pas en hauteur : à deux lignes le
+      // titre doit aussi laisser vivre « Mitarbeiter: » juste en dessous.
+      expect(r.groesse, marke).toBe(8.5);
     }
   });
   it("une ligne ne descend JAMAIS sous 8,5 points — en dessous, on prend deux lignes", () => {
@@ -130,5 +132,74 @@ describe("④ l'en-tête qui suit n'est pas contaminé", () => {
     const { x, xEnde } = mass(doc);
     expect(() => kopfTitelSchreiben(doc, "", x, xEnde)).not.toThrow();
     expect(doc.getFontSize()).toBe(9);
+  });
+});
+
+// ------------------------------------------------------------------
+//  ⑤ LA DEUXIÈME LIGNE NE TOUCHE PERSONNE (24.09, après coup).
+//
+//  Posée à y=44, la marque « Baustelle » mordait de 0,46 point sur les
+//  hampes de « Mitarbeiter: Yves Fabrice Ngassom Tchoukouassi », le nom le
+//  plus large du registre (86 personnes). Mesuré en rendant l'en-tête puis
+//  en le relisant par pdfjs, en ENCRE réelle : la boîte nominale que rend
+//  pdfjs vaut le corps entier et gonfle tout d'un quart, elle aurait aussi
+//  bien condamné des lignes qui ne se touchent jamais.
+//
+//  Les deux rapports d'Helvetica utilisés ici, 0,718 au-dessus de la ligne
+//  de base et 0,207 en dessous, ont été vérifiés contre ce rendu.
+// ------------------------------------------------------------------
+const OBEN = 0.718, UNTEN = 0.207;
+const mitUnterlaenge = (t) => /[gjpqy,;]/.test(t);
+
+/** Ce que la fonction a VRAIMENT écrit : texte, x, ligne de base, corps. */
+const mitschrift = (fn) => {
+  const echt = doc.text.bind(doc);
+  const zeilen = [];
+  doc.text = (t, x, y, opt) => {
+    zeilen.push({ t: String(t), x, y, gr: doc.getFontSize() });
+    return echt(t, x, y, opt);
+  };
+  try { fn(); } finally { doc.text = echt; }
+  return zeilen;
+};
+
+describe("⑤ la deuxième ligne du titre ne touche ni celle d'au-dessus ni le nom d'en dessous", () => {
+  it("« Baustelle » garde de l'air au-dessus et au-dessous", () => {
+    const { x, xEnde } = mass(doc);
+    const zeilen = mitschrift(() => kopfTitelSchreiben(doc, `${BASIS.de} · Baustelle`, x, xEnde));
+    expect(zeilen.length, "deux lignes écrites").toBe(2);
+    const [oben, unten] = zeilen;
+    // au-dessus : le bas du titre (ses jambages) contre le haut de la marque
+    const basDuTitre = oben.y + (mitUnterlaenge(oben.t) ? UNTEN * oben.gr : 0);
+    const hautDeLaMarque = unten.y - OBEN * unten.gr;
+    expect(hautDeLaMarque - basDuTitre, "air entre les deux lignes du titre")
+      .toBeGreaterThan(0.5);
+    // au-dessous : « Mitarbeiter: … » est écrit à y=50 en 9 pt gras
+    const hautDuNom = 50 - OBEN * 9;
+    const basDeLaMarque = unten.y + (mitUnterlaenge(unten.t) ? UNTEN * unten.gr : 0);
+    expect(hautDuNom - basDeLaMarque, "air entre la marque et la ligne du nom")
+      .toBeGreaterThan(0.5);
+  });
+
+  it("le nom le plus large du registre passe sous la marque sans la toucher", () => {
+    const { x, xEnde } = mass(doc);
+    const nom = "Mitarbeiter: Yves Fabrice Ngassom Tchoukouassi";
+    const zeilen = mitschrift(() => kopfTitelSchreiben(doc, `${BASIS.de} · Baustelle`, x, xEnde));
+    const marque = zeilen[1];
+    doc.setFontSize(9);
+    const finDuNom = 24 + doc.getTextWidth(nom);
+    // ils se croisent bien horizontalement : sans cela l'essai ne prouve rien
+    expect(finDuNom, "le nom passe SOUS la marque").toBeGreaterThan(marque.x);
+    const basDeLaMarque = marque.y + (mitUnterlaenge(marque.t) ? UNTEN * marque.gr : 0);
+    expect(50 - OBEN * 9 - basDeLaMarque, "air vertical").toBeGreaterThan(0.5);
+  });
+
+  it("contre-essai : à l'ancienne place (y=44) la marque touchait le nom", () => {
+    const { x, xEnde } = mass(doc);
+    const zeilen = mitschrift(() =>
+      kopfTitelSchreiben(doc, `${BASIS.de} · Baustelle`, x, xEnde, 32, 44));
+    const marque = zeilen[1];
+    expect(50 - OBEN * 9 - marque.y, "l'ancienne place ne laissait pas d'air")
+      .toBeLessThan(0);
   });
 });

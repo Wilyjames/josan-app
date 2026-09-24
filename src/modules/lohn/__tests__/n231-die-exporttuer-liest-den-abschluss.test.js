@@ -44,9 +44,25 @@ vi.mock("../../../lib/storage.js", () => ({
   // 02.09.2026 : les depots tracent desormais leurs ecritures (doctrine
   // n°158) et logEreignis passe par sSeriell — le mock doit le porter.
   sSeriell: async (_k, fn) => fn(),
+  // 24.09.2026 : le dépôt de la paie importe aussi dualSchreiben (miroir
+  // vers les tables, coupé depuis le 24.07). Sans lui dans le mock, l'import
+  // échoue, la clôture part en erreur avalée et l'essai attend pour rien
+  // jusqu'à la limite de temps — une panne d'instrument qui ressemble à une
+  // lenteur. Le miroir reste COUPÉ ici, comme en production.
+  dualSchreiben: () => false,
 }));
 
 const { abschlussRepository } = await import("../../abschluss/repository.js");
+// 24.09.2026 — LA PREMIÈRE CLÔTURE PAYAIT L'OUTILLAGE, PAS LA RÈGLE.
+// Depuis la décision ⑤ du 12.09, `schliessen` archive le livre du mois de
+// chaque Abteilung et charge pour cela `dokumentation/repository.js` EN
+// COURS D'ESSAI. Ce chargement, transformation comprise, coûte à lui seul
+// plus que les vingt secondes accordées : le premier essai du fichier
+// rougissait donc « Test timed out », et le deuxième passait, puisque le
+// module était déjà chargé. Rien n'était cassé dans l'application — la
+// mesure comptait le temps de l'atelier. On paie ce chargement ICI, avant
+// que la montre parte, pour que l'essai mesure la clôture et rien d'autre.
+await import("../../dokumentation/repository.js");
 const { schnappschuss, abweichungZumSchnappschuss, abschlussVermerk, vermerkFelder }
   = await import("../../abschluss/logic.js");
 const { berechneLohnMonat, csvMonat, csvDatev } = await import("../logic.js");

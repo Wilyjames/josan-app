@@ -126,8 +126,19 @@ export function damierGitter(damier) {
 //  CE QU'ON FAIT : le titre TIENT DANS SA COLONNE, toujours. On réduit son
 //  corps par paliers tant qu'il dépasse ; si même au plancher il ne rentre
 //  pas, on le coupe à son « · » et la marque passe sur la deuxième ligne du
-//  titre (y=44), qui est libre dans cette colonne — le gabarit garde ses deux
+//  titre, qui est libre dans cette colonne — le gabarit garde ses deux
 //  lignes, personne ne perd d'information, et rien n'est tronqué.
+//
+//  24.09, APRÈS COUP — LA DEUXIÈME LIGNE TOUCHAIT LE NOM. Rendu puis relu
+//  par pdfjs, en encre RÉELLE et non en boîte nominale : posée à y=44, la
+//  marque « Baustelle » (x 155,3 … 195,4) mordait de 0,46 point sur les
+//  hampes de « Mitarbeiter: Yves Fabrice Ngassom Tchoukouassi » (y=50,
+//  x 24 … 237,1), le nom le plus large du registre. Douze points de pas
+//  pour du 9 pt, c'est trop peu quand la ligne d'en dessous est pleine.
+//  La deuxième ligne remonte donc à y=41 et son corps part de 8,5 : il
+//  reste alors de l'air des deux côtés, au-dessus comme au-dessous.
+//  Le plancher de 8,5 pt vaut pour le titre posé SUR UNE LIGNE ; la marque
+//  seule, elle, peut descendre plus bas sans détonner.
 //
 //  Le reste de l'en-tête ne bouge pas d'un point.
 // ============================================================
@@ -136,9 +147,9 @@ export function damierGitter(damier) {
 // se lit comme un défaut d'impression. Plus bas, on préfère DEUX lignes à
 // taille normale — le gabarit en a la place dans cette colonne.
 const TITEL_EINE_ZEILE = [9, 8.5];
-const TITEL_GROESSEN = [9, 8.5, 8, 7.5, 7];
+const TITEL_GROESSEN = [8.5, 8, 7.5, 7];
 
-export function kopfTitelSchreiben(doc, titel, x, xEnde, y = 32, y2 = 44) {
+export function kopfTitelSchreiben(doc, titel, x, xEnde, y = 32, y2 = 41) {
   const platz = xEnde - x;
   const text = String(titel || "");
   const breiteBei = (t, gr) => { doc.setFontSize(gr); return doc.getTextWidth(t); };
