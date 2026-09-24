@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-24T10:31:39.228Z",
+  "joue_le": "2026-09-24T14:38:34.866Z",
   "rapport": "VT2609-RZ-unterkunft-rz-be-unterkunft.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-unterkunft --filtre rz-be-unterkunft",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -9,7 +9,7 @@
     {
       "nom": "rz-be-unterkunft",
       "origine": "VT2609 · bloc BE (BE-PLAN.json, profil unterkunft)",
-      "verdict": "ROUGE",
+      "verdict": "VERT",
       "assertions": [
         {
           "ok": true,
@@ -22,16 +22,12 @@
         {
           "ok": true,
           "phrase": "SAAT|unterkunft|uk-reste-abbau · Semoir uk-reste-abbau (hors des 469) : PASS"
-        },
-        {
-          "ok": false,
-          "phrase": "6 erreur(s) console qu'aucune declaration n'attendait — la premiere : Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen"
         }
       ],
       "mesures": {
         "build_beim_start": {
-          "serviert": "CHFQuPkj",
-          "seite": "CHFQuPkj",
+          "serviert": "B3JW7-Cp",
+          "seite": "B3JW7-Cp",
           "nachgeladen": 0
         },
         "sprache": {
@@ -40,41 +36,58 @@
           "nachher": "de",
           "grund": "déjà dans cette langue"
         },
-        "kontext_zerstoert": 1,
         "sw_ruhe": {
           "ok": true,
-          "navigiert": true,
-          "neu_geladen": true,
-          "s": 555.9,
+          "navigiert": false,
+          "s": 0.5,
           "stand": {
-            "seite": "CHFQuPkj",
-            "marke": "muxttsgsenfj6",
-            "servi": "CHFQuPkj",
+            "seite": "B3JW7-Cp",
+            "marke": "muxti4ly9fryo",
+            "servi": "B3JW7-Cp",
             "sw": "da",
             "aktiv": true,
             "installing": false,
             "waiting": false,
-            "build": "CHFQuPkj",
+            "build": "B3JW7-Cp",
             "kontrolliert": true
           },
-          "vorher": {
-            "seite": "CHFQuPkj",
-            "marke": "muxthw6cg6nw2",
-            "servi": null,
-            "sw": "da",
-            "aktiv": true,
-            "installing": false,
-            "waiting": true,
-            "build": "DhlQMt9P",
-            "kontrolliert": true
-          },
-          "servi": "CHFQuPkj",
-          "grund": ""
+          "servi": "B3JW7-Cp",
+          "wie": "service worker au build de la page (B3JW7-Cp)"
+        },
+        "ladewache_geschlossen": {
+          "geschlossen": true,
+          "wo": "anfang",
+          "seit_navigation_ms": 16326,
+          "geprueft": 1,
+          "x": 242,
+          "y": 75,
+          "ziel": "DIV.content",
+          "druck_auf": "DIV.content",
+          "unveraendert": {
+            "adresse": true,
+            "fokus": true,
+            "fenster": true
+          }
         },
         "bloc-be": {
           "profil": "unterkunft",
           "gefragt": 1,
           "bekannt": 20
+        },
+        "ladewache_geschlossen_2": {
+          "geschlossen": true,
+          "wo": "navi",
+          "seit_navigation_ms": 4335,
+          "geprueft": 1,
+          "x": 242,
+          "y": 75,
+          "ziel": "DIV.content",
+          "druck_auf": "DIV.content",
+          "unveraendert": {
+            "adresse": true,
+            "fokus": true,
+            "fenster": true
+          }
         },
         "navi_wahl_unterkunft_fahrten_unterkunft": {
           "wo": "data-view",
@@ -107,18 +120,11 @@
           "be": []
         }
       },
-      "console_erreurs": [
-        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
-        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
-        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
-        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
-        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
-        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen"
-      ],
-      "ladungen": 5
+      "console_erreurs": [],
+      "ladungen": 3
     }
   ],
-  "verdict": "ROUGE",
+  "verdict": "VERT",
   "kamera": null,
   "sitzung": "VIVANTE",
   "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-unterkunft",
@@ -127,7 +133,7 @@
     "lebt": true,
     "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
     "zustand": "angemeldet",
-    "sekunden": 3.1,
+    "sekunden": 4.1,
     "gesehen": {
       "seitenleiste": true,
       "maApp": false,
@@ -149,7 +155,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-24T10:52:46.000Z",
+    "echeance": "2026-09-24T15:38:36.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"
@@ -164,16 +170,17 @@
     "name": "Administrator",
     "angetroffen": false,
     "durchschritten": false,
-    "durch_die_garde": false
+    "durch_die_garde": false,
+    "ladewache": null
   },
   "takt_couloir_a_min": 180,
   "ladungen": {
-    "app": 6,
+    "app": 4,
     "garde": 1,
     "fremd": 0,
     "sondes_die_luden": 1,
-    "je_sonde": 5,
-    "hochrechnung_je_tag": 48,
+    "je_sonde": 3,
+    "hochrechnung_je_tag": 32,
     "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
     "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
   }

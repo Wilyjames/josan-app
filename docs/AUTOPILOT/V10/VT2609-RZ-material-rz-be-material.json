@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-24T13:17:02.755Z",
+  "joue_le": "2026-09-24T15:00:29.347Z",
   "rapport": "VT2609-RZ-material-rz-be-material.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-material --filtre rz-be-material",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -21,37 +21,17 @@
         },
         {
           "ok": true,
-          "phrase": "BE|material|material-kaskade-storno · Material › Bestand & Radar — kaskade « MATERIAL-AUSGANG ANNULLIERT » : PASS"
-        },
-        {
-          "ok": true,
-          "phrase": "BE|material|material-rueckgabe-ablehnen · QR-Verfolgung › Prüfung — « Ablehnen » (une Rückgabe soumise, refusée) : PASS"
-        },
-        {
-          "ok": true,
-          "phrase": "BE|material|material-rueckgabe-decision-changer · QR-Verfolgung › Prüfung — « ↩ Entscheidung ändern » (démentir une Frei : PASS"
+          "phrase": "SAAT|material|ma-uebergabe-saat · Semoir ma-uebergabe-saat (hors des 469) : PASS"
         },
         {
           "ok": false,
-          "phrase": "BE|material|material-vorschlaege-radar · QR-Verfolgung › Vorschläge — accepter / refuser un Vorschlag du radar : BLOCKED — aucun des 14 Vorschläge ouverts n a ete fabrique par ce lot. Refuser (ou accepter) un Vorschlag du monde joue ecrit une decision que l app ne sait PLUS retirer : pour « nachbestellen » et « ausgeben_geplant » la clef n a aucune composante de temps (logic.js:2302, 2338), l alerte de stock d un article reel de VT2609 serait eteinte pour toujours ; pour « rueckgabe_faellig » la clef couvre l occurrence courante, donc la relance d un materiel vraiment en retard sur un chantier du monde. Ce geste se joue dans la SEQUENCE FINALE (fragment BE-SCHLUSS.d/material.json, JOSAN_V10_SCHLUSSSEQUENZ=spielen) : la restauration de la photo A y reprend la decision. Hors fenetre, il faudrait un transfert de ce lot dont la Baustelle cible rende l article ÜBERFÄLLIG le jour meme"
-        },
-        {
-          "ok": false,
-          "phrase": "BE|material|material-annahme-korrigieren · QR-Verfolgung › Journal — « ✎ Doch voll erhalten / Doch abgelehnt / Te : FAIL — la correction est relue, mais la reponse n a PAS pu etre reposee sur sa valeur de depart (« voll ») — la remise de ce lot reste corrigee, le pupitre doit la rendre a la main"
-        },
-        {
-          "ok": false,
-          "phrase": "BE|material|material-etiketten-qr-einzel · QR-Verfolgung › Artikel — Étiquettes QR & « Individuelle QR-Codes je K : BLOCKED — le panneau « ◈ Individuelle QR-Codes je Kategorie » (`.mat-qr-settings`) n est pas rendu : il l est sous `admin` = istAdmin(drole), donc master ou chefin seulement (MaterialVerfolgung l.1536, App.jsx l.10276). La moitie « impression » de cette fiche est jouee et relue (planche lue, N etiquettes comptees) ; la moitie « interrupteur » demande un rejeu avec --spieler master"
-        },
-        {
-          "ok": false,
-          "phrase": "BE|material|material-mitarbeiter-entfernt · Cascade — un Mitarbeiter est retiré du Datencenter alors qu'il porte d : BLOCKED — aucune position de « RÜCKGABEN OFFEN » ne porte la pastille ROUGE « 🚪 Empfänger entfernt », et cette ancre ne peut pas la faire naitre : l effet est ecrit par `materialRepository.mitarbeiterEntfernt`, appelee uniquement par la cascade du retrait d un salarie (Datencenter › Mitarbeiter, profils verwaltung / chefin / master). L ecran Material n offre aucun declencheur, et ce lot ne retire aucun des quinze hommes du monde joue (ordre du 13.09). La fonction se joue dans la SEQUENCE FINALE (BE-SCHLUSS.d/material.json) : une Ausgabe de l article d essai au nom du joueur de master-mitarbeiter-crud (JOSAN_BE_MAT_AUSTRITT=1, avant son retrait au rang 1), la lecture du badge SANS aucune ligne de Rückgabe (S33 : « rien ne se rend tout seul », JOSAN_V10_SCHLUSSSEQUENZ=spielen), puis la relecture d apres la restauration de la photo A"
+          "phrase": "5 erreur(s) console qu'aucune declaration n'attendait — la premiere : Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen"
         }
       ],
       "mesures": {
         "build_beim_start": {
-          "serviert": "CHFQuPkj",
-          "seite": "CHFQuPkj",
+          "serviert": "B3JW7-Cp",
+          "seite": "B3JW7-Cp",
           "nachgeladen": 0
         },
         "sprache": {
@@ -63,25 +43,25 @@
         "sw_ruhe": {
           "ok": true,
           "navigiert": false,
-          "s": 0,
+          "s": 0.3,
           "stand": {
-            "seite": "CHFQuPkj",
-            "marke": "muxthveo8euue",
-            "servi": "CHFQuPkj",
+            "seite": "B3JW7-Cp",
+            "marke": "muxthzabng8gl",
+            "servi": "B3JW7-Cp",
             "sw": "da",
             "aktiv": true,
             "installing": false,
             "waiting": false,
-            "build": "CHFQuPkj",
+            "build": "B3JW7-Cp",
             "kontrolliert": true
           },
-          "servi": "CHFQuPkj",
-          "wie": "service worker au build de la page (CHFQuPkj)"
+          "servi": "B3JW7-Cp",
+          "wie": "service worker au build de la page (B3JW7-Cp)"
         },
         "ladewache_geschlossen": {
           "geschlossen": true,
           "wo": "anfang",
-          "seit_navigation_ms": 2826,
+          "seit_navigation_ms": 3394,
           "geprueft": 1,
           "x": 242,
           "y": 75,
@@ -95,7 +75,7 @@
         },
         "bloc-be": {
           "profil": "material",
-          "gefragt": 7,
+          "gefragt": 1,
           "bekannt": 40
         },
         "navi_wahl_planung_material": {
@@ -103,487 +83,86 @@
           "imGruppe": 7,
           "imMenu": 13
         },
-        "navi_wahl_planung_wochenplan": {
-          "wo": "data-view",
-          "imGruppe": 7,
-          "imMenu": 13
-        },
-        "geste:BE|material|material-kaskade-storno": {
-          "statut": "PASS",
-          "lu": {
-            "vorbedingung": "position « BE-MAT1 Storno 2026-10-07 » posee sur le jour 4 (STORNIERT) de « BE-MAT1 Stornokasten 2026-10-07 », semaine KW 41 · 05.10-11.10.26",
-            "bannerImReiterWoche": {
-              "text": "🚨 MATERIAL-AUSGANG ANNULLIERT (1) — 1 Position(en), 0 brauchen eine Handlung Was mit jeder Position passiert",
-              "knopf": "Was mit jeder Position passiert"
-            },
-            "kaskadeImReiterBestand": {
-              "kopf": "🚨 MATERIAL-AUSGANG ANNULLIERT (1) — 1 Position(en), 0 brauchen eine Handlung",
-              "kostenHinweis": "",
-              "anzahl": 1,
-              "positionen": [
-                {
-                  "name": "BE-MAT1 Storno 2026-10-07",
-                  "menge": "Mg. 5",
-                  "meta": "BE-MAT1 Stornokasten 2026-10-07 · Freitag 2026-10-09",
-                  "folge": "UNVERÄNDERT",
-                  "handeln": false,
-                  "aktion": "Rückgabe erfassen"
-                }
-              ]
-            },
-            "folgen": [
-              "UNVERÄNDERT"
-            ],
-            "zuErledigen": 0,
-            "gemesseneZeile": {
-              "name": "BE-MAT1 Storno 2026-10-07",
-              "menge": "Mg. 5",
-              "meta": "BE-MAT1 Stornokasten 2026-10-07 · Freitag 2026-10-09",
-              "folge": "UNVERÄNDERT",
-              "handeln": false,
-              "aktion": "Rückgabe erfassen"
-            },
-            "aktion": {
-              "versucht": true,
-              "geklickt": true,
-              "art": "Rückgabe erfassen",
-              "reiterNachKlick": 3,
-              "wirkt": true
-            },
-            "geraeumt": {
-              "entfernt": 0
-            },
-            "hinweis": "la suite de chaque position se lit dans sa pastille `.wchip` (rouge quand elle demande une main), jamais dans le bouton qui propose le geste ; le Verlauf n est pas efface (verlaufBleibt)"
-          },
-          "grund": "",
-          "be": [
-            "material-kaskade-storno"
-          ]
-        },
         "navi_wahl_planung_material_qr": {
           "wo": "data-view",
           "imGruppe": 7,
           "imMenu": 13
         },
-        "be:material-rueckgabe-ablehnen": {
-          "karte_vorher": "📸 Vom Mitarbeiter übermittelt — vor der Entscheidung prüfen 📦 BE-MAT4 Verlustprobe 2026-10-07 PRÜFUNG 1 Stück 👤 M01 Jonas Weber 🚧 BE-EL2 Probekasten 2026-10-07 🕒 07.10.2026, 10:00 Zustand bei Rückgabe: einsatzbereit Nachricht des Mitarbeiters: BE-MAT4-RUECK-MUFBV3NW ✓ Freigeben × Ablehnen",
-          "signature": {
-            "artikel": "BE-MAT4 Verlustprobe 2026-10-07",
-            "porteur": "M01 Jonas Weber",
-            "chantier": "BE-EL2 Probekasten 2026-10-07"
-          },
-          "envoi_ferme_sans_motif": true,
-          "envoi_ouvert_avec_motif": true,
-          "motif": "BE-MAT3 · Rückgabe abgelehnt: Foto zeigt den Zustand nicht, Material bleibt beim Mitarbeiter (2026-10-07)",
-          "pruefung_vorher": 2,
-          "pruefung_nachher": 1,
-          "entschieden_vorher": 12,
-          "entschieden_nachher": 13,
-          "pastille": "ABGELEHNT",
-          "karte_nachher": "📦 BE-MAT4 Verlustprobe 2026-10-07 ABGELEHNT 1 Stück 👤 M01 Jonas Weber 🚧 BE-EL2 Probekasten 2026-10-07 ✅ p-rolle-material@josan-test.invalid 📝 BE-MAT3 · Rückgabe abgelehnt: Foto zeigt den Zustand nicht, Material bleibt beim Mitarbeiter (2026-10-07) ↩ Entscheidung ändern",
-          "toast": ""
+        "ladewache_geschlossen_2": {
+          "geschlossen": true,
+          "wo": "navi",
+          "seit_navigation_ms": 7003,
+          "geprueft": 1,
+          "x": 242,
+          "y": 75,
+          "ziel": "DIV.content",
+          "druck_auf": "DIV.content",
+          "unveraendert": {
+            "adresse": true,
+            "fokus": true,
+            "fenster": true
+          }
         },
-        "geste:BE|material|material-rueckgabe-ablehnen": {
+        "geste:SAAT|material|ma-uebergabe-saat": {
           "statut": "PASS",
           "lu": {
-            "karte_vorher": "📸 Vom Mitarbeiter übermittelt — vor der Entscheidung prüfen 📦 BE-MAT4 Verlustprobe 2026-10-07 PRÜFUNG 1 Stück 👤 M01 Jonas Weber 🚧 BE-EL2 Probekasten 2026-10-07 🕒 07.10.2026, 10:00 Zustand bei Rückgabe: einsatzbereit Nachricht des Mitarbeiters: BE-MAT4-RUECK-MUFBV3NW ✓ Freigeben × Ablehnen",
-            "signature": {
-              "artikel": "BE-MAT4 Verlustprobe 2026-10-07",
-              "porteur": "M01 Jonas Weber",
-              "chantier": "BE-EL2 Probekasten 2026-10-07"
-            },
-            "envoi_ferme_sans_motif": true,
-            "envoi_ouvert_avec_motif": true,
-            "motif": "BE-MAT3 · Rückgabe abgelehnt: Foto zeigt den Zustand nicht, Material bleibt beim Mitarbeiter (2026-10-07)",
-            "pruefung_vorher": 2,
-            "pruefung_nachher": 1,
-            "entschieden_vorher": 12,
-            "entschieden_nachher": 13,
-            "pastille": "ABGELEHNT",
-            "karte_nachher": "📦 BE-MAT4 Verlustprobe 2026-10-07 ABGELEHNT 1 Stück 👤 M01 Jonas Weber 🚧 BE-EL2 Probekasten 2026-10-07 ✅ p-rolle-material@josan-test.invalid 📝 BE-MAT3 · Rückgabe abgelehnt: Foto zeigt den Zustand nicht, Material bleibt beim Mitarbeiter (2026-10-07) ↩ Entscheidung ändern",
-            "toast": ""
-          },
-          "grund": "",
-          "be": [
-            "material-rueckgabe-ablehnen"
-          ]
-        },
-        "be:material-rueckgabe-decision-changer": {
-          "cible": {
-            "artikel": "BE-MAT4 Verlustprobe 2026-10-07",
-            "porteur": "M01 Jonas Weber",
-            "chantier": "BE-EL2 Probekasten 2026-10-07",
-            "motif_du_lot": "BE-MAT3 · Rückgabe abgelehnt: Foto zeigt den Zustand nicht, Material bleibt beim Mitarbeiter (2026-10-07)"
-          },
-          "avant": {
-            "pastille": "ABGELEHNT",
-            "vert": false,
-            "texte": "📦 BE-MAT4 Verlustprobe 2026-10-07 ABGELEHNT 1 Stück 👤 M01 Jonas Weber 🚧 BE-EL2 Probekasten 2026-10-07 ✅ p-rolle-material@josan-test.invalid 📝 BE-MAT3 · Rückgabe abgelehnt: Foto zeigt den Zustand nicht, Material bleibt beim Mitarbeiter (2026-10-07) ↩ Entscheidung ändern"
-          },
-          "apres_dementi": {
-            "pastille": "FREIGEGEBEN",
-            "vert": true,
-            "texte": "📦 BE-MAT4 Verlustprobe 2026-10-07 FREIGEGEBEN 1 Stück 👤 M01 Jonas Weber 🚧 BE-EL2 Probekasten 2026-10-07 ✅ p-rolle-material@josan-test.invalid 📝 BE-MAT3 · Entscheidung geprüft und zurückgenommen (2026-10-07) ↩ zuvor: abgelehnt ↩ Entscheidung ändern",
-            "motif_relu": "BE-MAT3 · Entscheidung geprüft und zurückgenommen (2026-10-07)"
-          },
-          "motif": "BE-MAT3 · Entscheidung geprüft und zurückgenommen (2026-10-07)",
-          "premiere_decision_lisible": true,
-          "repose_sur_le_statut_de_depart": {
-            "pastille": "ABGELEHNT",
-            "vert": false,
-            "texte": "📦 BE-MAT4 Verlustprobe 2026-10-07 ABGELEHNT 1 Stück 👤 M01 Jonas Weber 🚧 BE-EL2 Probekasten 2026-10-07 ✅ p-rolle-material@josan-test.invalid 📝 BE-MAT3 · Ursprüngliche Entscheidung wiederhergestellt (2026-10-07) ↩ zuvor: abgelehnt ↩ Entscheidung ändern"
-          },
-          "toast_dementi": "Rückgabe abgelehnt",
-          "toast_remise": "Rückgabe freigegeben — Bestand aktualisiert"
-        },
-        "geste:BE|material|material-rueckgabe-decision-changer": {
-          "statut": "PASS",
-          "lu": {
-            "cible": {
-              "artikel": "BE-MAT4 Verlustprobe 2026-10-07",
-              "porteur": "M01 Jonas Weber",
-              "chantier": "BE-EL2 Probekasten 2026-10-07",
-              "motif_du_lot": "BE-MAT3 · Rückgabe abgelehnt: Foto zeigt den Zustand nicht, Material bleibt beim Mitarbeiter (2026-10-07)"
-            },
-            "avant": {
-              "pastille": "ABGELEHNT",
-              "vert": false,
-              "texte": "📦 BE-MAT4 Verlustprobe 2026-10-07 ABGELEHNT 1 Stück 👤 M01 Jonas Weber 🚧 BE-EL2 Probekasten 2026-10-07 ✅ p-rolle-material@josan-test.invalid 📝 BE-MAT3 · Rückgabe abgelehnt: Foto zeigt den Zustand nicht, Material bleibt beim Mitarbeiter (2026-10-07) ↩ Entscheidung ändern"
-            },
-            "apres_dementi": {
-              "pastille": "FREIGEGEBEN",
-              "vert": true,
-              "texte": "📦 BE-MAT4 Verlustprobe 2026-10-07 FREIGEGEBEN 1 Stück 👤 M01 Jonas Weber 🚧 BE-EL2 Probekasten 2026-10-07 ✅ p-rolle-material@josan-test.invalid 📝 BE-MAT3 · Entscheidung geprüft und zurückgenommen (2026-10-07) ↩ zuvor: abgelehnt ↩ Entscheidung ändern",
-              "motif_relu": "BE-MAT3 · Entscheidung geprüft und zurückgenommen (2026-10-07)"
-            },
-            "motif": "BE-MAT3 · Entscheidung geprüft und zurückgenommen (2026-10-07)",
-            "premiere_decision_lisible": true,
-            "repose_sur_le_statut_de_depart": {
-              "pastille": "ABGELEHNT",
-              "vert": false,
-              "texte": "📦 BE-MAT4 Verlustprobe 2026-10-07 ABGELEHNT 1 Stück 👤 M01 Jonas Weber 🚧 BE-EL2 Probekasten 2026-10-07 ✅ p-rolle-material@josan-test.invalid 📝 BE-MAT3 · Ursprüngliche Entscheidung wiederhergestellt (2026-10-07) ↩ zuvor: abgelehnt ↩ Entscheidung ändern"
-            },
-            "toast_dementi": "Rückgabe abgelehnt",
-            "toast_remise": "Rückgabe freigegeben — Bestand aktualisiert"
-          },
-          "grund": "",
-          "be": [
-            "material-rueckgabe-decision-changer"
-          ]
-        },
-        "geste:BE|material|material-vorschlaege-radar": {
-          "statut": "BLOCKED",
-          "lu": {
-            "abschnitt": "VORSCHLÄGE DES RADARS (14)",
-            "offen": 14,
-            "jour_de_l_ecran": "07.10.2026",
-            "lignes_du_lot": [
-              {
-                "material": "VT2609 Verbrauchsmaterial",
-                "baustelle": "BE-EL2 Anforderungskasten 2026-10-07"
-              }
-            ],
-            "cartes": [
-              {
-                "typ": "rueckgabe_faellig",
-                "titel": "↩ VT2609 Absperrmaterial von „VT2609-B01 Frankfurt“ zurückholen",
-                "chip": "RÜCKGABE FÄLLIG",
-                "fakten": [
-                  "BAUSTELLE VT2609-B01 Frankfurt",
-                  "MENGE 3",
-                  "DRAUSSEN SEIT 24.09.2026",
-                  "👤 NOCH BEI M03 Camille Perrin · 3"
-                ]
-              },
-              {
-                "typ": "rueckgabe_faellig",
-                "titel": "↩ VT2609 Absperrmaterial von „VT2609-B03 Karlsruhe“ zurückholen",
-                "chip": "RÜCKGABE FÄLLIG",
-                "fakten": [
-                  "BAUSTELLE VT2609-B03 Karlsruhe",
-                  "MENGE 3",
-                  "DRAUSSEN SEIT 25.09.2026",
-                  "👤 NOCH BEI M08 Léa Martin · 3"
-                ]
-              },
-              {
-                "typ": "rueckgabe_faellig",
-                "titel": "↩ VT2609 Signalmittel von „VT2609-B01 Frankfurt“ zurückholen",
-                "chip": "RÜCKGABE FÄLLIG",
-                "fakten": [
-                  "BAUSTELLE VT2609-B01 Frankfurt",
-                  "MENGE 3",
-                  "DRAUSSEN SEIT 24.09.2026",
-                  "👤 NOCH BEI M03 Camille Perrin · 3"
-                ]
-              },
-              {
-                "typ": "rueckgabe_faellig",
-                "titel": "↩ VT2609 Signalmittel von „VT2609-B05 Darmstadt“ zurückholen",
-                "chip": "RÜCKGABE FÄLLIG",
-                "fakten": [
-                  "BAUSTELLE VT2609-B05 Darmstadt",
-                  "MENGE 2",
-                  "DRAUSSEN SEIT 25.09.2026",
-                  "👤 NOCH BEI M01 Jonas Weber · 2"
-                ]
-              },
-              {
-                "typ": "rueckgabe_faellig",
-                "titel": "↩ VT2609 Signalmittel von „VT2609-B06 Nürnberg“ zurückholen",
-                "chip": "RÜCKGABE FÄLLIG",
-                "fakten": [
-                  "BAUSTELLE VT2609-B06 Nürnberg",
-                  "MENGE 5",
-                  "DRAUSSEN SEIT 25.09.2026",
-                  "👤 NOCH BEI M07 Kamil Nowak · 5"
-                ]
-              },
-              {
-                "typ": "rueckgabe_faellig",
-                "titel": "↩ VT2609 Verbrauchsmaterial von „VT2609-B01 Frankfurt“ zurückholen",
-                "chip": "RÜCKGABE FÄLLIG",
-                "fakten": [
-                  "BAUSTELLE VT2609-B01 Frankfurt",
-                  "MENGE 1",
-                  "DRAUSSEN SEIT 25.09.2026",
-                  "👤 NOCH BEI M04 Oliver Grant · 1"
-                ]
-              },
-              {
-                "typ": "rueckgabe_faellig",
-                "titel": "↩ VT2609 Verbrauchsmaterial von „VT2609-B02 Mannheim“ zurückholen",
-                "chip": "RÜCKGABE FÄLLIG",
-                "fakten": [
-                  "BAUSTELLE VT2609-B02 Mannheim",
-                  "MENGE 4",
-                  "DRAUSSEN SEIT 25.09.2026",
-                  "👤 NOCH BEI M09 Mehmet Yıldız · 4"
-                ]
-              },
-              {
-                "typ": "rueckgabe_faellig",
-                "titel": "↩ VT2609 Verbrauchsmaterial von „VT2609-B03 Karlsruhe“ zurückholen",
-                "chip": "RÜCKGABE FÄLLIG",
-                "fakten": [
-                  "BAUSTELLE VT2609-B03 Karlsruhe",
-                  "MENGE 1",
-                  "DRAUSSEN SEIT 28.09.2026",
-                  "👤 NOCH BEI M08 Léa Martin · 1"
-                ]
-              },
-              {
-                "typ": "rueckgabe_faellig",
-                "titel": "↩ VT2609 Verbrauchsmaterial von „VT2609-B04 Saarbrücken“ zurückholen",
-                "chip": "RÜCKGABE FÄLLIG",
-                "fakten": [
-                  "BAUSTELLE VT2609-B04 Saarbrücken",
-                  "MENGE 4",
-                  "DRAUSSEN SEIT 28.09.2026",
-                  "👤 NOCH BEI M12 Ioana Dumitru · 4"
-                ]
-              },
-              {
-                "typ": "rueckgabe_faellig",
-                "titel": "↩ VT2609 Verbrauchsmaterial von „VT2609-B06 Nürnberg“ zurückholen",
-                "chip": "RÜCKGABE FÄLLIG",
-                "fakten": [
-                  "BAUSTELLE VT2609-B06 Nürnberg",
-                  "MENGE 2",
-                  "DRAUSSEN SEIT 28.09.2026",
-                  "👤 NOCH BEI M15 Burak Şahin · 2"
-                ]
-              },
-              {
-                "typ": "rueckgabe_faellig",
-                "titel": "↩ VT2609 Verbrauchsmaterial von „VT2609-B07 Kaiserslautern“ zurückholen",
-                "chip": "RÜCKGABE FÄLLIG",
-                "fakten": [
-                  "BAUSTELLE VT2609-B07 Kaiserslautern",
-                  "MENGE 5",
-                  "DRAUSSEN SEIT 28.09.2026",
-                  "👤 NOCH BEI M05 Lukas Brandt · 5"
-                ]
-              },
-              {
-                "typ": "rueckgabe_faellig",
-                "titel": "↩ VT2609 Warnmittel von „VT2609-B01 Frankfurt“ zurückholen",
-                "chip": "RÜCKGABE FÄLLIG",
-                "fakten": [
-                  "BAUSTELLE VT2609-B01 Frankfurt",
-                  "MENGE 1",
-                  "DRAUSSEN SEIT 25.09.2026",
-                  "👤 NOCH BEI M05 Lukas Brandt · 1"
-                ]
-              },
-              {
-                "typ": "rueckgabe_faellig",
-                "titel": "↩ VT2609 Warnmittel von „VT2609-B05 Darmstadt“ zurückholen",
-                "chip": "RÜCKGABE FÄLLIG",
-                "fakten": [
-                  "BAUSTELLE VT2609-B05 Darmstadt",
-                  "MENGE 4",
-                  "DRAUSSEN SEIT 24.09.2026",
-                  "👤 NOCH BEI M02 Emre Kaya · 4"
-                ]
-              },
-              {
-                "typ": "rueckgabe_faellig",
-                "titel": "↩ VT2609 Warnmittel von „VT2609-B07 Kaiserslautern“ zurückholen",
-                "chip": "RÜCKGABE FÄLLIG",
-                "fakten": [
-                  "BAUSTELLE VT2609-B07 Kaiserslautern",
-                  "MENGE 5",
-                  "DRAUSSEN SEIT 25.09.2026",
-                  "👤 NOCH BEI M04 Oliver Grant · 5"
-                ]
-              }
-            ]
-          },
-          "grund": "aucun des 14 Vorschläge ouverts n a ete fabrique par ce lot. Refuser (ou accepter) un Vorschlag du monde joue ecrit une decision que l app ne sait PLUS retirer : pour « nachbestellen » et « ausgeben_geplant » la clef n a aucune composante de temps (logic.js:2302, 2338), l alerte de stock d un article reel de VT2609 serait eteinte pour toujours ; pour « rueckgabe_faellig » la clef couvre l occurrence courante, donc la relance d un materiel vraiment en retard sur un chantier du monde. Ce geste se joue dans la SEQUENCE FINALE (fragment BE-SCHLUSS.d/material.json, JOSAN_V10_SCHLUSSSEQUENZ=spielen) : la restauration de la photo A y reprend la decision. Hors fenetre, il faudrait un transfert de ce lot dont la Baustelle cible rende l article ÜBERFÄLLIG le jour meme",
-          "be": [
-            "material-vorschlaege-radar"
-          ]
-        },
-        "be:material-annahme-korrigieren": {
-          "ligne": {
-            "wann": "07.10.2026, 10:00",
-            "material": "BE-MAT4 Verlustprobe 2026-10-07",
-            "menge": "1",
-            "baustelle": "BE-EL2 Probekasten 2026-10-07",
-            "empfaenger": "M01 Jonas Weber"
-          },
-          "lecture_des_boutons": "libelle allemand",
-          "annahme_avant": "voll",
-          "bouton_clique": "✎ Doch abgelehnt",
-          "motif": "BE-MAT3 · Antwort des Mitarbeiters falsch erfasst (Prüfung 2026-10-07)",
-          "boite_titel": "Annahme korrigieren",
-          "boite_text": "BE-MAT4 Verlustprobe 2026-10-07 · BE-EL2 Probekasten 2026-10-07",
-          "boite_details": "Die Übergabe gilt als abgelehnt — das Material kehrt ins Lager zurück.",
-          "annahme_apres": "abgelehnt",
-          "pastilles_apres": [
-            "ANNAHME ABGELEHNT",
-            "✎ ANNAHME KORRIGIERT (VOLL → ABGELEHNT)"
-          ],
-          "premiere_reponse_lisible": true,
-          "repose_sur_la_reponse_de_depart": null,
-          "toast_correction": "Freigabe zurückgenommen — das Material bleibt zugeordnet",
-          "toast_remise": "",
-          "essais_precedents": []
-        },
-        "geste:BE|material|material-annahme-korrigieren": {
-          "statut": "FAIL",
-          "lu": {
-            "ligne": {
+            "deposee": {
+              "i": 22,
+              "klasse": "",
+              "storniert": false,
+              "fehlgeschlagen": false,
               "wann": "07.10.2026, 10:00",
+              "aktion": "➡ Ausgabe",
+              "marken": [],
               "material": "BE-MAT4 Verlustprobe 2026-10-07",
               "menge": "1",
               "baustelle": "BE-EL2 Probekasten 2026-10-07",
-              "empfaenger": "M01 Jonas Weber"
+              "empfaenger": "M01 Jonas Weber",
+              "doku": "einsatzbereit · BE-MAT4-UEB 2026-10-07 erfasst von p-rolle-material@josan-test.invalid 📎 Foto öffnen",
+              "chips": [],
+              "knoepfe": [
+                {
+                  "text": "⚠ Nicht angekommen",
+                  "gesperrt": false
+                },
+                {
+                  "text": "↩ Storno",
+                  "gesperrt": false
+                },
+                {
+                  "text": "✎ Menge",
+                  "gesperrt": false
+                },
+                {
+                  "text": "✖ Verlust",
+                  "gesperrt": false
+                },
+                {
+                  "text": "💥 Schaden",
+                  "gesperrt": false
+                },
+                {
+                  "text": "🗑",
+                  "gesperrt": false
+                }
+              ]
             },
-            "lecture_des_boutons": "libelle allemand",
-            "annahme_avant": "voll",
-            "bouton_clique": "✎ Doch abgelehnt",
-            "motif": "BE-MAT3 · Antwort des Mitarbeiters falsch erfasst (Prüfung 2026-10-07)",
-            "boite_titel": "Annahme korrigieren",
-            "boite_text": "BE-MAT4 Verlustprobe 2026-10-07 · BE-EL2 Probekasten 2026-10-07",
-            "boite_details": "Die Übergabe gilt als abgelehnt — das Material kehrt ins Lager zurück.",
-            "annahme_apres": "abgelehnt",
-            "pastilles_apres": [
-              "ANNAHME ABGELEHNT",
-              "✎ ANNAHME KORRIGIERT (VOLL → ABGELEHNT)"
-            ],
-            "premiere_reponse_lisible": true,
-            "repose_sur_la_reponse_de_depart": null,
-            "toast_correction": "Freigabe zurückgenommen — das Material bleibt zugeordnet",
-            "toast_remise": "",
-            "essais_precedents": []
+            "baustelle": "BE-EL2 Probekasten 2026-10-07",
+            "eingeplant": true,
+            "laesst_im_monde": "une piece de « BE-MAT4 Verlustprobe 2026-10-07 » en route vers M01 Jonas Weber (remise « BE-MAT4-UEB 2026-10-07 »), jusqu a sa reponse"
           },
-          "grund": "la correction est relue, mais la reponse n a PAS pu etre reposee sur sa valeur de depart (« voll ») — la remise de ce lot reste corrigee, le pupitre doit la rendre a la main",
-          "be": [
-            "material-annahme-korrigieren"
-          ]
-        },
-        "geste:BE|material|material-etiketten-qr-einzel": {
-          "statut": "BLOCKED",
-          "lu": {
-            "artikel": "BE-MAT4 Verlustprobe 2026-10-07",
-            "etikettenKnopf": {
-              "text": "🖨 4 Etiketten auf einmal drucken (Nr. 1–4)",
-              "gesperrt": false,
-              "titel": ""
-            },
-            "angekuendigt": 4,
-            "planche": {
-              "titel": "Material-Etiketten · BE-MAT4 Verlustprobe 2026-10-07",
-              "anzahl": 4,
-              "codes": [
-                "M-D288C3-001",
-                "M-D288C3-002",
-                "M-D288C3-003",
-                "M-D288C3-004"
-              ],
-              "namen": [
-                "📦 BE-MAT4 Verlustprobe 2026-10-07 1",
-                "📦 BE-MAT4 Verlustprobe 2026-10-07 2",
-                "📦 BE-MAT4 Verlustprobe 2026-10-07 3",
-                "📦 BE-MAT4 Verlustprobe 2026-10-07 4"
-              ],
-              "qr": 4
-            },
-            "toolbarKnopf": {
-              "text": "🖨 Etiketten drucken (27)",
-              "gesperrt": false,
-              "titel": ""
-            },
-            "qrSchalter": [],
-            "codePrefix": "M-D288C3"
-          },
-          "grund": "le panneau « ◈ Individuelle QR-Codes je Kategorie » (`.mat-qr-settings`) n est pas rendu : il l est sous `admin` = istAdmin(drole), donc master ou chefin seulement (MaterialVerfolgung l.1536, App.jsx l.10276). La moitie « impression » de cette fiche est jouee et relue (planche lue, N etiquettes comptees) ; la moitie « interrupteur » demande un rejeu avec --spieler master",
-          "be": [
-            "material-etiketten-qr-einzel"
-          ]
-        },
-        "geste:BE|material|material-mitarbeiter-entfernt": {
-          "statut": "BLOCKED",
-          "lu": {
-            "titel": "RÜCKGABEN OFFEN (18)",
-            "allesZurueck": false,
-            "positionen": 18,
-            "markierte": 0,
-            "erste": [],
-            "pastille": null,
-            "pastillenGelesen": [
-              "🚧 VT2609-B01 FRANKFURT",
-              "⏰ ÜBERFÄLLIG",
-              "📵 M03 CAMILLE PERRIN — KEINE KONTAKTDATEN HINTERLEGT",
-              "🚧 VT2609-B01 FRANKFURT",
-              "⏰ ÜBERFÄLLIG",
-              "📵 M03 CAMILLE PERRIN — KEINE KONTAKTDATEN HINTERLEGT",
-              "🚧 VT2609-B05 DARMSTADT",
-              "⏰ ÜBERFÄLLIG",
-              "📵 M02 EMRE KAYA — KEINE KONTAKTDATEN HINTERLEGT",
-              "🚧 VT2609-B01 FRANKFURT",
-              "⏰ ÜBERFÄLLIG",
-              "📵 M05 LUKAS BRANDT — KEINE KONTAKTDATEN HINTERLEGT",
-              "🚧 VT2609-B01 FRANKFURT",
-              "⏰ ÜBERFÄLLIG",
-              "📵 M04 OLIVER GRANT — KEINE KONTAKTDATEN HINTERLEGT",
-              "🚧 VT2609-B02 MANNHEIM",
-              "⏰ ÜBERFÄLLIG",
-              "📵 M09 MEHMET YILDIZ — KEINE KONTAKTDATEN HINTERLEGT",
-              "🚧 VT2609-B03 KARLSRUHE",
-              "⏰ ÜBERFÄLLIG"
-            ]
-          },
-          "grund": "aucune position de « RÜCKGABEN OFFEN » ne porte la pastille ROUGE « 🚪 Empfänger entfernt », et cette ancre ne peut pas la faire naitre : l effet est ecrit par `materialRepository.mitarbeiterEntfernt`, appelee uniquement par la cascade du retrait d un salarie (Datencenter › Mitarbeiter, profils verwaltung / chefin / master). L ecran Material n offre aucun declencheur, et ce lot ne retire aucun des quinze hommes du monde joue (ordre du 13.09). La fonction se joue dans la SEQUENCE FINALE (BE-SCHLUSS.d/material.json) : une Ausgabe de l article d essai au nom du joueur de master-mitarbeiter-crud (JOSAN_BE_MAT_AUSTRITT=1, avant son retrait au rang 1), la lecture du badge SANS aucune ligne de Rückgabe (S33 : « rien ne se rend tout seul », JOSAN_V10_SCHLUSSSEQUENZ=spielen), puis la relecture d apres la restauration de la photo A",
-          "be": [
-            "material-mitarbeiter-entfernt"
-          ]
+          "grund": "",
+          "be": []
         }
       },
-      "console_erreurs": [],
-      "ladungen": 2
+      "console_erreurs": [
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen"
+      ],
+      "ladungen": 3
     }
   ],
   "verdict": "ROUGE",
@@ -595,7 +174,7 @@
     "lebt": true,
     "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
     "zustand": "angemeldet",
-    "sekunden": 2,
+    "sekunden": 2.2,
     "gesehen": {
       "seitenleiste": true,
       "maApp": false,
@@ -617,7 +196,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-24T14:17:03.000Z",
+    "echeance": "2026-09-24T16:00:05.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"
@@ -637,12 +216,12 @@
   },
   "takt_couloir_a_min": 180,
   "ladungen": {
-    "app": 3,
+    "app": 4,
     "garde": 1,
     "fremd": 0,
     "sondes_die_luden": 1,
-    "je_sonde": 2,
-    "hochrechnung_je_tag": 24,
+    "je_sonde": 3,
+    "hochrechnung_je_tag": 32,
     "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
     "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
   }

@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-24T11:48:19.587Z",
+  "joue_le": "2026-09-24T15:12:45.387Z",
   "rapport": "VT2609-RZ-lnb-rz-be-lnb.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-lnb --filtre rz-be-lnb",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -37,13 +37,13 @@
         },
         {
           "ok": false,
-          "phrase": "7 erreur(s) console qu'aucune declaration n'attendait — la premiere : Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen"
+          "phrase": "6 erreur(s) console qu'aucune declaration n'attendait — la premiere : Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen"
         }
       ],
       "mesures": {
         "build_beim_start": {
-          "serviert": "CHFQuPkj",
-          "seite": "CHFQuPkj",
+          "serviert": "B3JW7-Cp",
+          "seite": "B3JW7-Cp",
           "nachgeladen": 0
         },
         "sprache": {
@@ -55,25 +55,25 @@
         "sw_ruhe": {
           "ok": true,
           "navigiert": false,
-          "s": 0.7,
+          "s": 0,
           "stand": {
-            "seite": "CHFQuPkj",
-            "marke": "muxti8vrmh8st",
-            "servi": "CHFQuPkj",
+            "seite": "B3JW7-Cp",
+            "marke": "muxti7l67ilef",
+            "servi": "B3JW7-Cp",
             "sw": "da",
             "aktiv": true,
             "installing": false,
             "waiting": false,
-            "build": "CHFQuPkj",
+            "build": "B3JW7-Cp",
             "kontrolliert": true
           },
-          "servi": "CHFQuPkj",
-          "wie": "service worker au build de la page (CHFQuPkj)"
+          "servi": "B3JW7-Cp",
+          "wie": "service worker au build de la page (B3JW7-Cp)"
         },
         "ladewache_geschlossen": {
           "geschlossen": true,
           "wo": "anfang",
-          "seit_navigation_ms": 5400,
+          "seit_navigation_ms": 8940,
           "geprueft": 1,
           "x": 242,
           "y": 75,
@@ -132,15 +132,15 @@
               "VT2609-B06 Nürnberg : Sammelrechnung (mehrere Baustellen)"
             ],
             "kpi": {
-              "OHNE LN": "37",
-              "OHNE RE": "40",
+              "OHNE LN": "38",
+              "OHNE RE": "41",
               "ZU PRÜFEN": "2",
-              "KOMPLETT (LN & RE)": "0/43",
-              "ZUGEORDNET": "3/41",
+              "KOMPLETT (LN & RE)": "0/44",
+              "ZUGEORDNET": "3/42",
               "VORSCHLÄGE (1:1)": "0",
               "MANUELL (STORNO/SAMMEL)": "23",
               "ABGELEHNT": "0",
-              "OHNE RECHNUNG": "15"
+              "OHNE RECHNUNG": "16"
             },
             "eigene_kaesten": []
           },
@@ -164,15 +164,15 @@
               "VT2609-B03 Karlsruhe NR. RE-VT2609-9003-N1 2600,00 € · im Register · manuell · LN-Management RE ✓ ✕ aufheben"
             ],
             "kpi": {
-              "OHNE LN": "37",
-              "OHNE RE": "40",
+              "OHNE LN": "38",
+              "OHNE RE": "41",
               "ZU PRÜFEN": "2",
-              "KOMPLETT (LN & RE)": "0/43",
-              "ZUGEORDNET": "3/41",
+              "KOMPLETT (LN & RE)": "0/44",
+              "ZUGEORDNET": "3/42",
               "VORSCHLÄGE (1:1)": "0",
               "MANUELL (STORNO/SAMMEL)": "23",
               "ABGELEHNT": "0",
-              "OHNE RECHNUNG": "15"
+              "OHNE RECHNUNG": "16"
             },
             "eigene_kaesten": []
           },
@@ -198,10 +198,10 @@
             "aus_tour_vorher": false,
             "woche": "KW 41 · 05.10-11.10.26",
             "kpi_vorher": {
-              "OHNE LN": "37",
-              "OHNE RE": "40",
+              "OHNE LN": "38",
+              "OHNE RE": "41",
               "ZU PRÜFEN": "2",
-              "KOMPLETT (LN & RE)": "0/43",
+              "KOMPLETT (LN & RE)": "0/44",
               "TANKBELEGE GESAMT": "29",
               "OHNE KASTEN": "1",
               "BAUSTELLENKÄSTEN BELEGT": "28"
@@ -213,7 +213,7 @@
               "bestaetigt_mit": "Zuordnung aufheben",
               "karte": "⛽ — BELEG 0,07 € OHNE KASTEN 🛠 Baustellenkasten zuordnen ⬇ öffnen 🗑 Datei löschen",
               "notiz_weg": true,
-              "dauer_s": 15.4
+              "dauer_s": 7.6
             },
             "knopfe_der_karte": [
               "🛠 Baustellenkasten zuordnen",
@@ -232,7 +232,7 @@
               "kasten_cle": "05.10-11.10.26|14",
               "notiz": "BE-LNB3 TB 2026-10-07 manuell",
               "zeile": "⛽ — 0,07 € 📝 „BE-LNB3 TB 2026-10-07 manuell“ ✎ ändern ⬇ öffnen ✕ aufheben",
-              "dauer_s": 16.1
+              "dauer_s": 2.1
             },
             "zeitraum": {
               "knopf": "Zuordnen",
@@ -269,33 +269,33 @@
                 "🛠 BE-EL2 ANFORDERUNGSKASTEN 2026-10-07 · 1 TAGE",
                 "🛠 BE-EL2 LNB-POSTFACH 2026-10-07 · 1 TAGE",
                 "🛠 BE-EL2 LNB-RECHNUNG 2026-10-07 · 1 TAGE",
-                "🛠 BE-EL2 LNB-BOX-ZIEL 2026-10-07 · 1 TAGE",
-                "🛠 BE-EL2 LNB-AKZEPTIEREN 2026-10-07 · 1 TAGE",
-                "🛠 BE-EL2 LNB-TAG-QUELLE 2026-10-07 · 1 TAGE",
                 "🛠 BE-EL2 LNB-TAG-ZIEL 2026-10-07 · 1 TAGE",
+                "🛠 BAUSTELLE 34 · 1 TAGE",
+                "🛠 BE-EL2 LNB-AKZEPTIEREN 2026-10-07 · 1 TAGE",
+                "🛠 BE-EL2 LNB-ZURUECKNEHMEN 2026-10-07 · 1 TAGE",
+                "🛠 BE-EL2 LNB-ENTKOPPELN 2026-10-07 · 1 TAGE",
                 "🛠 BE-EL2 LNB-HOCHLADEN 2026-10-07 · 1 TAGE",
                 "🛠 BE-EL2 LNB-ERHALTEN 2026-10-07 · 1 TAGE",
                 "🛠 BE-EL2 LNB-AUFHEBEN 2026-10-07 · 1 TAGE",
                 "🛠 BE-EL2 LNB-BOX-QUELLE 2026-10-07 · 1 TAGE",
-                "🛠 BE-MAT1 STORNOKASTEN 2026-10-07 · 1 TAGE",
-                "🛠 BAUSTELLE 42 · 1 TAGE"
+                "🛠 BE-EL2 LNB-BOX-ZIEL 2026-10-07 · 1 TAGE"
               ],
               "kaesten": [
-                "🛠 Baustelle 42",
+                "🛠 Baustelle 34",
                 "🛠 BE-EL2 Anforderungskasten 2026-10-07",
                 "🛠 BE-EL2 LNB-Akzeptieren 2026-10-07",
                 "🛠 BE-EL2 LNB-Aufheben 2026-10-07",
                 "🛠 BE-EL2 LNB-Box-Quelle 2026-10-07",
                 "🛠 BE-EL2 LNB-Box-Ziel 2026-10-07",
+                "🛠 BE-EL2 LNB-Entkoppeln 2026-10-07",
                 "🛠 BE-EL2 LNB-Erhalten 2026-10-07",
                 "🛠 BE-EL2 LNB-Hochladen 2026-10-07",
                 "🛠 BE-EL2 LNB-Postfach 2026-10-07",
                 "🛠 BE-EL2 LNB-Rechnung 2026-10-07",
-                "🛠 BE-EL2 LNB-Tag-Quelle 2026-10-07",
                 "🛠 BE-EL2 LNB-Tag-Ziel 2026-10-07",
+                "🛠 BE-EL2 LNB-Zuruecknehmen 2026-10-07",
                 "🛠 BE-EL2 Probekasten 2026-10-07",
                 "🛠 BE-EL2 Zielkasten 2026-10-07",
-                "🛠 BE-MAT1 Stornokasten 2026-10-07",
                 "🛠 BE-S63-TL Probe-Kasten",
                 "🛠 VT2609-B01 Frankfurt",
                 "🛠 VT2609-B01 Frankfurt",
@@ -326,7 +326,7 @@
               ],
               "notiz": "BE-LNB3 TB 2026-10-07 zeitraum",
               "zeile": "⛽ — 0,07 € 📝 „BE-LNB3 TB 2026-10-07 zeitraum“ ✎ ändern ⬇ öffnen ✕ aufheben",
-              "dauer_s": 23.3
+              "dauer_s": 1.6
             },
             "anr": {
               "knopf": "Zuordnen",
@@ -346,12 +346,12 @@
                 "🛠 VT2609-B01 Frankfurt"
               ],
               "zeile": "⛽ — 0,07 € 📝 „BE-LNB3 TB 2026-10-07 anr“ ✎ ändern ⬇ öffnen ✕ aufheben",
-              "dauer_s": 16.8
+              "dauer_s": 1
             },
             "retrait_final": {
               "knopf": "✕ aufheben",
               "frage": "Zuordnung des Tankbelegs aufheben?",
-              "dauer_s": 3.1
+              "dauer_s": 1
             },
             "datei_loeschen": {
               "gespielt": false,
@@ -360,11 +360,11 @@
             },
             "verlauf": [
               "⛽ Tankbeleg-Zuordnung aufgehoben · VT2609-B01 Frankfurt Grund: BE-LNB3 lnb-tankbeleg retrait final du Tankbeleg d essai 2026-10-07 · Tankbeleg p-rolle-lnb@josan",
-              "⛽ Tankbeleg per A-Nummer zugeordnet Tankbeleg p-rolle-lnb@josan-test.invalid · 7.10.2026, 10:07:49",
-              "⛽ Tankbeleg per Leistungszeitraum zugeordnet Tankbeleg p-rolle-lnb@josan-test.invalid · 7.10.2026, 10:06:11",
+              "⛽ Tankbeleg per A-Nummer zugeordnet Tankbeleg p-rolle-lnb@josan-test.invalid · 7.10.2026, 10:03:37",
+              "⛽ Tankbeleg per Leistungszeitraum zugeordnet Tankbeleg p-rolle-lnb@josan-test.invalid · 7.10.2026, 10:03:10",
               "⛽ Tankbeleg einem Baustellenkasten zugeordnet · VT2609-B01 Frankfurt „BE-LNB3 TB 2026-10-07 manuell“ · Tankbeleg p-rolle-lnb@josan-test.invalid · 7.10.2026, 10:",
               "⛽ Tankbeleg-Zuordnung aufgehoben · VT2609-B01 Frankfurt Grund: BE-LNB3 lnb-tankbeleg retrait de la Zuordnung du Tankbeleg d essai 2026-10-07 · Tankbeleg p-rolle",
-              "⛽ Tankbeleg per A-Nummer zugeordnet Tankbeleg p-rolle-lnb@josan-test.invalid · 7.10.2026, 10:01:51"
+              "⛽ Tankbeleg per A-Nummer zugeordnet Tankbeleg p-rolle-lnb@josan-test.invalid · 7.10.2026, 10:01:24"
             ],
             "freigeben_verwerfen": {
               "am_bildschirm": "seulement sur une ligne « ⏳ » (proposition machine), jamais sur la piece d essai",
@@ -443,7 +443,7 @@
                 "notiz": "BE-LNB3 POSTFACH 2026-10-07",
                 "ziele": "🎯 3 BAUSTELLEN",
                 "zeile": "⛽ — 0,07 € 📝 „BE-LNB3 POSTFACH 2026-10-07 · Einsatzzeitraum 07.10.26 – 07.10.26“ · LN-Management · 07.10.26 📎 öffnen 🗑",
-                "dauer_s": 0.1
+                "dauer_s": 0
               }
             },
             "aufgeraeumt": "🗑 du dossier, question confirmee",
@@ -456,7 +456,6 @@
         }
       },
       "console_erreurs": [
-        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
         "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
         "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
         "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
@@ -476,7 +475,7 @@
     "lebt": true,
     "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
     "zustand": "angemeldet",
-    "sekunden": 2.7,
+    "sekunden": 2.9,
     "gesehen": {
       "seitenleiste": true,
       "maApp": false,
@@ -498,7 +497,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-24T12:18:54.000Z",
+    "echeance": "2026-09-24T16:01:54.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"
