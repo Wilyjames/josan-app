@@ -38,6 +38,17 @@ export function notificationsBackend() {
   return backendFuer("notifications"); // levier local OU d'équipe (System-Health)
 }
 
+/** 24.09.2026 (chaine push) — l APPAREIL et la chaine d envoi vivent au
+ *  serveur, quel que soit le backend de LECTURE de la cloche. */
+export function pushBackend() {
+  return DEMO ? "demo" : "tables";
+}
+
+/** L hote du service push (jamais l adresse entiere : elle est une capacite). */
+function pushDienst(endpoint) {
+  try { return new URL(String(endpoint || "")).host; } catch { return null; }
+}
+
 /** Clé de cache TanStack Query pour un destinataire — par PROFIL côté
  *  Dispo (routage strict Wortlaut 17.07 : chaque drole a SA liste).
  *
@@ -241,6 +252,18 @@ const demo = {
   },
   async deletePushSubscription(endpoint) { demoPush.delete(endpoint); },
   async hatPushSubscription(endpoint) { return demoPush.has(endpoint); },
+  // 24.09.2026 (chaine push) : la demo n a ni serveur ni horloge ; elle se dit
+  // prete, et l appareil simule suit les memes reponses que la base.
+  async pushGeraetAbgleichen(sub, userAgent, { einwilligung = false } = {}) {
+    if (demoPush.has(sub.endpoint)) return "aktiv";
+    if (!einwilligung) return "frei";
+    demoPush.set(sub.endpoint, { ...sub, user_agent: userAgent || null });
+    return "eingetragen";
+  },
+  async istPushKetteBereit() { return { bereit: true, eingerichtet: true, demo: true }; },
+  async pushProbeAnfordern(endpoint) {
+    return demoPush.has(endpoint) ? { ok: true, id: "demo-probe" } : { ok: false, grund: "kein_abo" };
+  },
   /** Émission côté client (miroir des benachrichtige_* serveur) — la démo
    *  pousse dans le store en mémoire : la cloche du destinataire la voit. */
   async sende(n) {
@@ -768,12 +791,11 @@ const kv = {
       details: { typ: (weg && weg.typ) || null, titel: (weg && weg.titel) || null, entfernt } });
     return { entfernt };
   },
-  // KV v1 : pas de table push_subscriptions — le serveur ne pousse pas encore.
-  // No-op propre : la subscription navigateur existe, elle sera enregistrée
-  // dès la bascule 'tables' (le premier subscribeToPush() en mode tables l'upserte).
-  async savePushSubscription() {},
-  async deletePushSubscription() {},
-  async hatPushSubscription() { return false; },
+  // 24.09.2026 (chaine push) — LES TROIS NO-OP SONT PARTIS. « Elle sera
+  // enregistree des la bascule » n avait aucun declencheur : un appareil
+  // abonne en mode kv n etait enregistre NULLE PART, et la carte disait
+  // « aktiv ». L appareil s enregistre desormais toujours au serveur
+  // (facade : `pushBackend`), quel que soit le backend de LECTURE de la cloche.
   /** Émission côté client → sidecar state:notifv2 (les clés v1 restent intactes).
    *  Audit 23.07 : le read-modify-write était une RACE quand plusieurs notifs
    *  partent en parallèle (storno d'un jour → N notifs via forEach : les
@@ -794,7 +816,7 @@ const kv = {
         vorhanden = (alt || []).find((x) => x && x.id === n.id) || null;
         // Réémission à l'identique (le cas normal des Wächter à l'ouverture) :
         // aucune écriture, et la notification garde son âge réel.
-        if (meldungUnveraendert(vorhanden, neu)) return vorhanden;
+        if (meldungUnveraendert(vorhanden, neu)) { FRISCH.delete(vorhanden); return vorhanden; }
         vorhandenGeaendert = !!vorhanden;
       }
       const basis = n && n.id ? (alt || []).filter((x) => x.id !== n.id) : (alt || []);
@@ -820,6 +842,7 @@ const kv = {
       //  sidecar récalcitrant ne doit jamais avaler la notification.
       // ------------------------------------------------------------
       if (n && n.id && vorhandenGeaendert) await statusVergessen(n.id);
+      FRISCH.add(neu); // 24.09 : neuf ou change, donc a pousser (chaine push)
       // ------------------------------------------------------------
       //  03.09.2026 — banc SPUR (A13). ÉMETTRE EST L'AFFIRMATION SYMÉTRIQUE
       //  DU RETRAIT. `zurueckziehen` dit « le problème est RÉSOLU » et
@@ -872,7 +895,7 @@ const kv = {
         };
         if (n && n.id) {
           const vorhanden = aktuell.find((x) => x && x.id === n.id);
-          if (meldungUnveraendert(vorhanden, neu)) { ergebnis.push(vorhanden); continue; }
+          if (meldungUnveraendert(vorhanden, neu)) { FRISCH.delete(vorhanden); ergebnis.push(vorhanden); continue; }
           aktuell = aktuell.filter((x) => x.id !== n.id);
         }
         aktuell = [...aktuell, neu];
@@ -881,6 +904,7 @@ const kv = {
         geaendert = true;
       }
       if (geaendert) await sSet(KV_NOTIF_V2_KEY, await kuerzen(aktuell));
+      for (const x of geschrieben) FRISCH.add(x); // 24.09 : seuls les ecrits partent au miroir push
       // 03.09.2026 — banc SPUR (A13) : même règle qu'à l'émission unitaire,
       // UNE seule ligne pour le LOT (le lot existe pour n'écrire qu'une fois ;
       // vingt lignes de Verlauf annuleraient ce gain — même arbitrage qu'au
@@ -977,6 +1001,16 @@ async function kuerzen(liste) {
 // File sérielle des émissions KV (même client) — les écritures croisées entre
 // NAVIGATEURS restent best-effort tant que le backend tables n'est pas actif.
 let kvSendeKette = Promise.resolve();
+// 24.09.2026 (chaine push) — CE QUE LE KV A REELLEMENT ECRIT. `kv.sende` rend
+// l entree EXISTANTE, telle quelle, pour une reemission identique (le cas
+// normal des sentinelles a chaque ouverture de page) ; rien ne la distinguait
+// d un avis neuf. Le miroir push ne part que pour ce qui est dans cet
+// ensemble : sinon chaque page ouverte par un Dispo repoussait le meme rappel.
+// Mesure au banc : le magasin en memoire rend les MEMES objets d une lecture a
+// l autre ; une entree marquee resterait donc marquee a la reemission. D ou
+// les deux gestes : le miroir CONSOMME la marque, et une reemission identique
+// l efface.
+const FRISCH = new WeakSet();
 
 // ============================================================
 //  Backend TABLES — table P2 `notifications` (RLS : l'empfänger seul).
@@ -995,6 +1029,7 @@ const tables = {
     const { data, error } = await supabase.from("notifications")
       .select("id,typ,prioritaet,titel,text,ziel,quelle_id,ref_tabelle,ref_id,gelesen_am,bestaetigt_am,created_at")
       .eq("empfaenger_id", uid)
+      .neq("typ", "push_probe") // la sonde d un appareil n est pas un avis
       .order("created_at", { ascending: false })
       .limit(100);
     if (error) throw new Error("notifications: " + error.message);
@@ -1050,21 +1085,46 @@ const tables = {
   //  Le jour où la colonne arrive, ce `return` disparaît et rien d'autre.
   // ------------------------------------------------------------
   async erinnern() { return { verboten: "nichtVerfuegbar", grund: "erinnerung_bis" }; },
-  // push_subscriptions (RLS : le propriétaire seul — profile_id = auth.uid()).
-  async savePushSubscription(sub, userAgent) {
+  // ------------------------------------------------------------
+  //  24.09.2026 (chaine push, decision de Wilfrid) — L APPAREIL PASSE PAR UNE
+  //  PORTE SERVEUR, jamais par un upsert sur la table. push_subscriptions ne
+  //  laisse plus a un client que LIRE ses propres lignes (migration
+  //  20260925090000) ; ecrire passe par deux fonctions security definer qui
+  //  savent ce qu un upsert ne savait pas : un appareil qui change de mains
+  //  (la ligne de l autre part), un appareil refuse par le service push
+  //  (« abgelehnt » : il faut se reabonner), le consentement (« frei » : rien
+  //  n est inscrit sans le geste de la personne, ou sans qu elle soit la
+  //  derniere a l avoir fait sur cet appareil).
+  //  Le droit, l unicite et les refus de ces gestes vivent en SQL (banc
+  //  src/__tests__/push-kette-uhr-pglite.test.js) ; ici, la trace au Verlauf
+  //  des deux gestes VOULUS (activer, desactiver), pas celle du rappel
+  //  silencieux a chaque chargement.
+  // ------------------------------------------------------------
+  async pushGeraetAbgleichen(sub, userAgent, { einwilligung = false } = {}) {
     const supabase = await sb();
-    const { data: auth } = await supabase.auth.getUser();
-    const uid = auth && auth.user && auth.user.id;
-    if (!uid) throw new Error("push_subscriptions: nicht angemeldet");
-    const { error } = await supabase.from("push_subscriptions")
-      .upsert({ profile_id: uid, endpoint: sub.endpoint, keys: sub.keys, user_agent: userAgent || null },
-        { onConflict: "endpoint" });
-    if (error) throw new Error("push_subscriptions: " + error.message);
+    const keys = (sub && sub.keys) || {};
+    const { data, error } = await supabase.rpc("push_geraet_eintragen", {
+      p_endpoint: sub && sub.endpoint, p_p256dh: keys.p256dh || null, p_auth: keys.auth || null,
+      p_user_agent: userAgent || null, p_einwilligung: !!einwilligung,
+    });
+    if (error) throw new Error("push_geraet: " + error.message);
+    return data;
+  },
+  async savePushSubscription(sub, userAgent) {
+    const zustand = await tables.pushGeraetAbgleichen(sub, userAgent, { einwilligung: true });
+    if (zustand === "eingetragen" || zustand === "uebernommen") {
+      await spure({ aktion: "push_geraet_eingetragen", ref: null, vorher: null, nachher: zustand,
+        details: { dienst: pushDienst(sub && sub.endpoint), uebernommen: zustand === "uebernommen" } });
+    }
+    return zustand;
   },
   async deletePushSubscription(endpoint) {
     const supabase = await sb();
-    const { error } = await supabase.from("push_subscriptions").delete().eq("endpoint", endpoint);
-    if (error) throw new Error("push_subscriptions (löschen): " + error.message);
+    const { data, error } = await supabase.rpc("push_geraet_austragen", { p_endpoint: endpoint });
+    if (error) throw new Error("push_geraet (löschen): " + error.message);
+    if (data) await spure({ aktion: "push_geraet_ausgetragen", ref: null, vorher: "aktiv", nachher: null,
+      details: { dienst: pushDienst(endpoint) } });
+    return data;
   },
   async hatPushSubscription(endpoint) {
     const supabase = await sb();
@@ -1072,6 +1132,26 @@ const tables = {
       .select("id").eq("endpoint", endpoint).maybeSingle();
     if (error) return false;
     return !!data;
+  },
+  /** La chaine de CE monde : des booleens et des ages, jamais une valeur.
+   *  Une porte absente (migration pas encore posee) ou une panne rend
+   *  « pas prete » : l ecran ne dit jamais « aktiv » sur un doute. */
+  async istPushKetteBereit() {
+    try {
+      const supabase = await sb();
+      const { data, error } = await supabase.rpc("push_kette_bereit");
+      if (error || !data || typeof data !== "object") return { bereit: false, eingerichtet: false, fehler: error ? error.message : "leer" };
+      return data;
+    } catch (e) {
+      return { bereit: false, eingerichtet: false, fehler: String((e && e.message) || e) };
+    }
+  },
+  async pushProbeAnfordern(endpoint, titel, text) {
+    const supabase = await sb();
+    const { data, error } = await supabase.rpc("push_probe_anfordern",
+      { p_endpoint: endpoint, p_titel: titel || null, p_text: text || null });
+    if (error) throw new Error("push_probe: " + error.message);
+    return data || { ok: false, grund: "leer" };
   },
   /** En mode tables, les notifications sont créées PAR LE SERVEUR (triggers
    *  + benachrichtige_* dans les RPCs P2/P3) — l'émission client est un no-op. */
@@ -1157,7 +1237,8 @@ const _notificationsRepositoryRoh = {
   // laissaient la cloche d'un fait RÉGLÉ sonner pour toujours. Même routage
   // que ses quatre sœurs qui travaillent sur le sidecar KV (lui reste écrit
   // même en mode tables, Doppelschreiben 24.07) : tables → kv.
-  async zurueckziehen(id) { const be = notificationsBackend(); return backends[be === "tables" ? "kv" : be].zurueckziehen(id); },
+  // 24.09.2026 (chaine push) : un retrait reel part aussi a la table, pour qu un telephone ne recoive pas un avis deja regle.
+  async zurueckziehen(id) { const be = notificationsBackend(); const r = await backends[be === "tables" ? "kv" : be].zurueckziehen(id); if (be !== "demo" && r && r.entfernt) pushRueckzug([id]); return r; },
   // n°266 — la SORTIE d'une sentinelle : se relire, puis retirer en lot. Comme
   // `sende`/`sendeAlle`, ces deux-là travaillent TOUJOURS sur le sidecar KV,
   // qui reste écrit même en mode tables (Doppelschreiben 24.07) : lire ailleurs
@@ -1170,6 +1251,7 @@ const _notificationsRepositoryRoh = {
     const be = notificationsBackend();
     const r = await backends[be === "tables" ? "kv" : be].zurueckziehenAlle(ids);
     if (r && r.entfernt) queryClient.invalidateQueries({ queryKey: ["notifications"] });
+    if (be !== "demo" && r && r.entfernt) pushRueckzug(ids);
     return r;
   },
   /** n°266 — LE GESTE DE SORTIE D'UNE SENTINELLE, EN UN SEUL ENDROIT.
@@ -1186,9 +1268,16 @@ const _notificationsRepositoryRoh = {
     const r = await this.zurueckziehenAlle(ids);
     return { entfernt: (r && r.entfernt) || 0, ids };
   },
-  async savePushSubscription(sub, userAgent) { return backends[notificationsBackend()].savePushSubscription(sub, userAgent); },
-  async deletePushSubscription(endpoint) { return backends[notificationsBackend()].deletePushSubscription(endpoint); },
-  async hatPushSubscription(endpoint) { return backends[notificationsBackend()].hatPushSubscription(endpoint); },
+  // 24.09.2026 (chaine push) : l appareil ne suit plus le backend de LECTURE
+  // de la cloche (`read_from.notifications` vaut « kv » dans les deux mondes,
+  // et le backend kv ne savait rien enregistrer). Il suit `pushBackend` :
+  // le serveur, sauf en demonstration.
+  async savePushSubscription(sub, userAgent) { return backends[pushBackend()].savePushSubscription(sub, userAgent); },
+  async deletePushSubscription(endpoint) { return backends[pushBackend()].deletePushSubscription(endpoint); },
+  async hatPushSubscription(endpoint) { return backends[pushBackend()].hatPushSubscription(endpoint); },
+  async pushGeraetAbgleichen(sub, userAgent, opt) { return backends[pushBackend()].pushGeraetAbgleichen(sub, userAgent, opt); },
+  async istPushKetteBereit() { return backends[pushBackend()].istPushKetteBereit(); },
+  async pushProbeAnfordern(endpoint, titel, text) { return backends[pushBackend()].pushProbeAnfordern(endpoint, titel, text); },
   /** @rueckweg zurueckziehen — §11.1 : l'émetteur retire sa cloche quand le
    *  fait est réglé ; c'est le retour exact de l'émission. */
   async sende(n) {
@@ -1201,6 +1290,7 @@ const _notificationsRepositoryRoh = {
     const be = notificationsBackend();
     const r = await backends[be === "tables" ? "kv" : be].sende(n);
     if (be !== "demo" && dualSchreiben()) spiegleNotifTabelle(n);
+    else if (be !== "demo") pushSpiegeln(r);
     queryClient.invalidateQueries({ queryKey: ["notifications"] });
     return r;
   },
@@ -1219,6 +1309,7 @@ const _notificationsRepositoryRoh = {
     const be = notificationsBackend();
     const r = await backends[be === "tables" ? "kv" : be].sendeAlle(lot);
     if (be !== "demo" && dualSchreiben()) for (const n of lot) spiegleNotifTabelle(n);
+    else if (be !== "demo") for (const x of r || []) pushSpiegeln(x);
     queryClient.invalidateQueries({ queryKey: ["notifications"] });
     return r;
   },
@@ -1227,7 +1318,7 @@ const _notificationsRepositoryRoh = {
 // et c'est ecrit une fois pour toutes plutot que suppose par chaque module.
 // Les trois lectures restent libres — on ne refuse a personne de LIRE ses
 // propres notifications.
-export const notificationsRepository = mitWache(_notificationsRepositoryRoh, torWache("meldungen"), { nurLesen: ["list", "meldungenVomTyp", "hatPushSubscription"] });
+export const notificationsRepository = mitWache(_notificationsRepositoryRoh, torWache("meldungen"), { nurLesen: ["list", "meldungenVomTyp", "hatPushSubscription", "istPushKetteBereit"] });
 
 
 // ============================================================
@@ -1289,6 +1380,59 @@ export function postfachEingangNotif({ baustelleKey, fileId, name = "", von = ""
 // Aucune rustine ici : elle survivrait au correctif et il faudrait y penser
 // deux fois. La ligne exacte part dans `offen` (fonction Edge = hors propriété,
 // et une migration ne s'APPLIQUE jamais depuis un banc).
+// ============================================================
+//  24.09.2026 — LE MIROIR PUSH (decision de Wilfrid : « Construire la
+//  chaine »). La table `notifications` n etait nourrie que sous le drapeau
+//  local `v2:write_to = tables` (coupe par defaut depuis le rollback du
+//  24.07) : production, 0 ligne ; staging, 67 lignes sporadiques. Or
+//  push-dispatch ne lit qu elle. Ce miroir-ci est ETROIT, par construction :
+//   ① seulement ce que le KV a REELLEMENT ecrit (neuf ou change : FRISCH),
+//     jamais la reemission identique d une sentinelle ;
+//   ② seulement les adresses qu un telephone peut recevoir : un salarie
+//     (« ma:<id> », « ma:* ») ou un compte nomme (« konto:<id> »). Les profils
+//     Disposition n ont pas de carte d abonnement ;
+//   ③ seulement dans un build qui porte une cle VAPID, et dans un monde dont
+//     la chaine est installee (push_kette_bereit().eingerichtet, relu toutes
+//     les cinq minutes au plus). Sinon rien ne part : aucun appel inutile a
+//     la fonction notify.
+//  Il ne remplace pas le miroir complet du mode equipe (dualSchreiben), qui
+//  passe avant lui et couvre deja tout.
+// ============================================================
+const PUSH_ADRESSE = /^(ma:.+|konto:.+)$/;
+export const istPushAdresse = (an) => PUSH_ADRESSE.test(String(an || ""));
+let pushKetteStand = { bis: 0, eingerichtet: false };
+async function pushKetteEingerichtet() {
+  const jetzt = Date.now();
+  if (pushKetteStand.bis > jetzt) return pushKetteStand.eingerichtet;
+  const z = await tables.istPushKetteBereit();
+  pushKetteStand = { bis: jetzt + 5 * 60 * 1000, eingerichtet: !!(z && z.eingerichtet === true) };
+  return pushKetteStand.eingerichtet;
+}
+/** Le banc remet la memoire a zero. */
+export function _pushKetteVergessen() { pushKetteStand = { bis: 0, eingerichtet: false }; }
+const pushSchluesselImBuild = () => !!(import.meta.env && import.meta.env.VITE_VAPID_PUBLIC_KEY);
+
+function pushSpiegeln(x) {
+  if (!x || !FRISCH.has(x)) return;
+  FRISCH.delete(x); // consommee : un meme objet ne part qu une fois
+  if (!istPushAdresse(x.an) || !pushSchluesselImBuild()) return;
+  (async () => {
+    if (!(await pushKetteEingerichtet())) return;
+    spiegleNotifTabelle(x);
+  })().then(undefined, (e) => console.warn("[notifications] Spiegel push", e));
+}
+
+/** Un avis retire de la cloche ne part pas quand meme sur un telephone. */
+function pushRueckzug(ids) {
+  const liste = (Array.isArray(ids) ? ids : []).filter(Boolean).map(String).slice(0, 50);
+  if (!liste.length || !pushSchluesselImBuild()) return;
+  (async () => {
+    if (!(await pushKetteEingerichtet())) return;
+    const supabase = await sb();
+    await supabase.functions.invoke("notify", { body: { aktion: "zurueckziehen", ids: liste } });
+  })().then(undefined, (e) => console.warn("[notifications] Rückzug push", e));
+}
+
 function spiegleNotifTabelle(n) {
   (async () => {
     const supabase = await sb();

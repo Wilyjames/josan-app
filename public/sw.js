@@ -217,6 +217,29 @@ self.addEventListener("notificationclick", (e) => {
   );
 });
 
+// ---------------------------------------------------------------------------
+// 24.09.2026 (chaine push) — LE SERVICE PUSH CHANGE L ADRESSE. Sans ce
+// handler, le nouvel abonnement n etait jamais presente au serveur, l ancien
+// mourait en 410 et se purgeait, et la carte disait encore « aktiv ». Le
+// worker ne connait aucun compte : il se reabonne s il le faut (meme cle), puis
+// previent les fenetres ouvertes, qui presentent la nouvelle adresse a la
+// porte serveur (coquille de l app, `push-abo-erneuert`). Sans fenetre ouverte, le
+// prochain chargement de l app le fait (pushAbgleich).
+// ---------------------------------------------------------------------------
+self.addEventListener("pushsubscriptionchange", (e) => {
+  e.waitUntil((async () => {
+    try {
+      const alt = e.oldSubscription;
+      const cle = alt && alt.options && alt.options.applicationServerKey;
+      if (!e.newSubscription && cle) {
+        await self.registration.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: cle });
+      }
+    } catch (err) { console.warn("[sw] pushsubscriptionchange", err); }
+    const fenster = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
+    for (const w of fenster) { try { w.postMessage({ typ: "push-abo-erneuert" }); } catch { /* fenetre fermee */ } }
+  })());
+});
+
 self.addEventListener("fetch", (e) => {
   const req = e.request;
   if (req.method !== "GET") return;

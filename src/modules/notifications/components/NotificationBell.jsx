@@ -11,7 +11,7 @@ import { useState, useRef, useEffect } from "react";
 import { tt } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
 import { useNotifications } from "../hooks.js";
-import { zaehleUngelesen } from "../logic.js";
+import { zaehleUngelesen, tieflinkLesen } from "../logic.js";
 import NotificationCenter from "./NotificationCenter.jsx";
 
 const GLOCKE = (
@@ -28,7 +28,14 @@ const GLOCKE = (
 //  Défaut = `true` : le montage Dispo et la vraie session du salarié ne
 //  changent pas d'un iota.
 export default function NotificationBell({ who, userId, onOpen, onEntscheidung, toast, quittiert = true }) {
-  const [open, setOpen] = useState(false);
+  //  24.09.2026 (chaîne push) — LA CLOCHE S'OUVRE DÈS LE PREMIER RENDU quand
+  //  le doigt vient du téléphone. L'état est DÉRIVÉ de l'adresse, il n'est pas
+  //  posé après coup : ouvrir dans un effet ferait un rendu fermé, puis un
+  //  second ouvert — la cloche clignerait, et React le refuse à juste titre
+  //  (react-hooks/set-state-in-effect). L'initialiseur est PUR : il lit, il ne
+  //  touche à rien. C'est l'effet plus bas qui retire le paramètre de l'adresse.
+  const [open, setOpen] = useState(() => typeof window !== "undefined" && !!window.location
+    && !!tieflinkLesen(window.location.href));
   const wrapRef = useRef(null);
   const { list, laedt, markGelesen, markAlleGelesen, bestaetigen, ablehnen, erinnern, refresh,
     markUngelesen, quittungZuruecknehmen, letzteLesemarkierungZuruecknehmen,
@@ -52,6 +59,25 @@ export default function NotificationBell({ who, userId, onOpen, onEntscheidung, 
       document.removeEventListener("keydown", aufTaste);
     };
   }, [open]);
+
+  // ============================================================
+  //  24.09.2026 — LE LIEN DU PUSH ARRIVAIT NULLE PART (chaîne push).
+  //  `public/sw.js` ouvre « /?notif=<id> » au clic sur la notification du
+  //  téléphone — et AUCUN code ne lisait ce paramètre : l'app s'ouvrait à sa
+  //  page d'accueil, comme si le doigt n'avait rien désigné. La cloche
+  //  s'ouvre donc quand le paramètre est là, et le paramètre PART de l'URL
+  //  aussitôt : sans cela il survivrait à toute la session (rechargement,
+  //  partage du lien) et rouvrirait la cloche sans raison. `replaceState`
+  //  n'ajoute pas d'entrée d'historique : le bouton « retour » du téléphone
+  //  ne ramène pas le paramètre.
+  // ============================================================
+  useEffect(() => {
+    if (typeof window === "undefined" || !window.location || !window.history) return;
+    const lien = tieflinkLesen(window.location.href);
+    if (!lien) return;
+    try { window.history.replaceState(null, "", lien.adresse); }
+    catch { /* historique refusé (contexte restreint) : la cloche est déjà ouverte */ }
+  }, []);
 
   const oeffne = (n) => {
     if (quittiert && !n.gelesen_am) markGelesen(n.id);

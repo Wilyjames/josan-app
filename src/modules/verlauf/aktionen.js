@@ -427,6 +427,9 @@ export const AKTION_LABEL = {
   planungs_fall_entschieden: "Planungsfall entschieden",
   problem_geklaert: "Problem geklärt",
   problem_gemeldet: "Problem gemeldet",
+  // 24.09.2026 — chaine push : les deux gestes voulus sur la carte du profil.
+  push_geraet_ausgetragen: "Push auf diesem Gerät ausgeschaltet",
+  push_geraet_eingetragen: "Push auf diesem Gerät eingeschaltet",
   projekt_angelegt: "Projekt angelegt",
   projekt_geaendert: "Projekt geändert",
   projekt_geloescht: "Projekt gelöscht",

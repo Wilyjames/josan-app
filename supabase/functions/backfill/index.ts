@@ -569,11 +569,28 @@ Deno.serve(async (req) => {
             p_text: clean(n.text).slice(0, 600) || null,
             p_ziel: n.ziel && typeof n.ziel === "object" ? n.ziel : null,
             p_quelle_id: "kv:" + n.id,
+            // 24.09.2026 — UNE REPRISE NE FAIT PAS VIBRER LES TELEPHONES.
+            // Depuis la chaine push, toute ligne de `notifications` dont
+            // `push_gesendet_am` est nul est reclamee par le tic de la minute.
+            // Cette phase-ci en cree des milliers (KV : 2 083 au staging, 94
+            // en production) : sans ce drapeau, une reprise jouee apres
+            // l allumage poussait douze jours d historique sur chaque appareil
+            // abonne. Le `created_at` d origine, reporte plus bas, ne suffit
+            // PAS : il est pose par un UPDATE qui suit l insertion, et le tic
+            // peut reclamer la ligne dans l intervalle — et il manque
+            // completement aux entrees KV qui n en portent pas.
+            // La ligne nait donc livree, verdict « vor_start », exactement
+            // comme le solde de l arriere de la migration.
+            p_vor_start: true,
           });
           if (error) {
             // Fonction absente = migration P9a pas encore appliquée : on
             // n'insiste pas (200 appels en échec), hint clair dans les stats.
-            stats.nfHinweis = "notification_upsert fehlt — zuerst `npx supabase db push` (P9a): "
+            // 24.09.2026 : la signature porte desormais p_absender et
+            // p_vor_start. Une base restee a l ancienne version rend « la
+            // fonction est introuvable » — le remede est le meme, appliquer
+            // les migrations D ABORD (P9a, puis 20260925090000).
+            stats.nfHinweis = "notification_upsert fehlt oder ist zu alt — zuerst die Migrationen anwenden (P9a, dann 20260925090000_push_kette_zustellung): "
               + String(error.message).slice(0, 100);
             return; // phase 3 interrompue : la migration P9a manque
           }

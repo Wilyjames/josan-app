@@ -23,6 +23,11 @@ import { anmeldeFehlerText } from "./lib/sessionMeldungen.js";
 // lire sans DOM, sans React et sans Supabase.
 import { anmeldeWartefrist, anmeldeStilleAusgang, anmeldeStilleFehler } from "./lib/anmelde-stille.js";
 
+/** 24.09.2026 (chaine push) : le push n est en jeu que dans un build qui porte
+ *  une cle VAPID, dans un navigateur qui a un service worker. */
+const pushImSpiel = () => typeof navigator !== "undefined" && !!navigator.serviceWorker
+  && !!(import.meta.env && import.meta.env.VITE_VAPID_PUBLIC_KEY);
+
 // ============================================================
 //  14.09.2026 — LA PAGE DE CONNEXION CHARGEAIT TOUTE L'ENTREPRISE.
 //
@@ -455,6 +460,30 @@ export default function AuthGate() {
   }, [session, versuch]);
 
   // ============================================================
+  //  24.09.2026 — L APPAREIL DEJA ABONNE SE FAIT RECONNAITRE (chaine push,
+  //  decision de Wilfrid). Un appareil abonne pendant la periode « kv »
+  //  n etait inscrit nulle part, et rien ne le rappelait : seul un clic sur
+  //  la carte du profil l aurait fait, et la carte, disant deja « aktiv »,
+  //  n offrait plus ce clic. Trois secondes apres l entree (pour ne rien
+  //  disputer au demarrage), le navigateur qui porte DEJA un abonnement le
+  //  presente a la porte serveur ; rien n est demande a la personne. Le
+  //  service worker previent aussi quand le service push a change l adresse
+  //  (« push-abo-erneuert ») : la nouvelle est presentee aussitot.
+  // ============================================================
+  const pushAbgeglichen = useRef(null);
+  useEffect(() => {
+    const uid = session && session.user && session.user.id;
+    if (zustand !== "ok" || !profile || !uid || !pushImSpiel()) return undefined;
+    const abgleichen = () => import("./modules/notifications/push.js")
+      .then((m) => m.pushAbgleich({ profilId: uid }), () => null);
+    const uhr = pushAbgeglichen.current === uid ? null
+      : setTimeout(() => { pushAbgeglichen.current = uid; abgleichen(); }, 3000);
+    const hoere = (e) => { if (e && e.data && e.data.typ === "push-abo-erneuert") abgleichen(); };
+    navigator.serviceWorker.addEventListener("message", hoere);
+    return () => { if (uhr) clearTimeout(uhr); navigator.serviceWorker.removeEventListener("message", hoere); };
+  }, [session, profile, zustand]);
+
+  // ============================================================
   //  05.09.2026 · S70 — LA PORTE D ENTREE N AVAIT PAS DE FILET.
   //
   //  MESURE a l ecran (S70, voie 4) : temoin saisi, formulaire soumis et
@@ -584,6 +613,22 @@ export default function AuthGate() {
   // 03.09.2026 — la valeur initiale n'est jamais lue (les deux branches
   // assignent) : on la déclare sans elle (no-useless-assignment).
   const signOut = async () => {
+    // ----------------------------------------------------------
+    //  24.09.2026 — LE PUSH PART AVEC LA PERSONNE (chaine push, decision
+    //  de Wilfrid). Rien ne liberait l appareil au depart : les avis du
+    //  compte d avant, sa paie comprise, continuaient d arriver sur le
+    //  telephone que le suivant tenait en main. La ligne serveur part PENDANT
+    //  que la session vit encore (donc AVANT tout le reste), puis
+    //  l abonnement du navigateur. Borne a 2,5 s : un depart ne s attarde
+    //  jamais sur le push. Sans cle VAPID dans le build ni service worker,
+    //  rien n est tente, et rien n attend.
+    // ----------------------------------------------------------
+    if (pushImSpiel()) {
+      await Promise.race([
+        import("./modules/notifications/push.js").then((m) => m.pushAbmelden(), () => null),
+        new Promise((fertig) => setTimeout(fertig, 2500)),
+      ]);
+    }
     profilVergessen();                 // S57 — un départ voulu efface aussi la mémoire hors ligne
     abmeldungGewollt.current = true;   // n°338 — départ VOULU : l'écran n'annonce rien
     setProfile(undefined); setZustand("laedt"); setRecovery(false);

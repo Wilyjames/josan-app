@@ -89,6 +89,8 @@
 //  une écriture passe donc par `schreibungenRuhen` : un temps mort, puis DEUX
 //  relevés à zéro séparés de 700 ms.
 //  ─────────────────────────────────────────────────────────────
+import { readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
 import { warten, schreibungenAbwarten } from "../_vt2609-kampagne.mjs";
 import { maTabZu, MA_TAB_ANTRAEGE } from "../_vt2609-antraege-gemeinsam.mjs";
 import { MA_TAB_PROFIL, frageBoxAusfuellen } from "../_rz-fg-gemeinsam.mjs";
@@ -685,6 +687,498 @@ async function fgNachlesen(page) {
   return { statut: "PASS", lu };
 }
 
+// ------------------------------------------------------------
+//  24.09.2026 — S20 PUSH, LE JOUR OU LA CLE EST SERVIE (decision de Wilfrid :
+//  paire VAPID posee par scripts/v10/balayage/push-schluessel-setzen.mjs, cle
+//  PUBLIQUE dans .env, build unique). Trois outils pour la recette, et chacun
+//  mesure un fait que la puce « aktiv » ne dit pas a elle seule.
+//
+//  ① L ABONNEMENT DU NAVIGATEUR, LU DANS LA PAGE. La puce est calculee par
+//     getPushStatus (push.js) a partir de `pushManager.getSubscription()` :
+//     on relit ce meme objet directement, avant et apres chaque geste. Rien
+//     de l adresse n est retenu que son HOTE (l endpoint entier est une
+//     capacite : quiconque le connait peut pousser vers l appareil), et de la
+//     cle d application que son EMPREINTE.
+//
+//  ② LA CLE SERVIE EST CELLE DE .env. Le script de pose a verifie que
+//     sha256(cle publique de .env) est l empreinte du secret VAPID_PUBLIC_KEY
+//     de chaque monde ; la recette ferme la boucle : la cle avec laquelle le
+//     navigateur s est abonne (cuite dans le build servi) est la meme. Un
+//     build servi avec une autre cle signerait des pushes que le service push
+//     refuserait : FAIL, et le geste qui repare est un build + deploiement.
+//
+//  ③ LA PERMISSION, POSEE PAR L INSTRUMENT ET RENDUE APRES. subscribeToPush
+//     commence par `Notification.requestPermission()`. Sur un profil de mesure
+//     qui n a jamais repondu (« default »), Chrome ouvre une question que
+//     personne ne clique : la promesse ne rend jamais, le bouton reste « … »
+//     et la recette lirait « rien ne s est passe » (dixieme forme du faux
+//     vert, la question qui s ouvre). On accorde donc « notifications » a
+//     l origine par le protocole, comme mitarbeiter-1 accorde la geolocalisation
+//     au Notfall, SEULEMENT quand l ecran offre le geste (aktiv ou inaktiv :
+//     une permission deja « denied » rend « verweigert » avant, BLOCKED).
+//     `setPermission` ne touche que cette permission-la ; `overridePermissions`
+//     refuse toutes celles qu il ne nomme pas (puppeteer-core 25.5,
+//     Browser.grantPermissions), et c est ainsi que mitarbeiter-1 refusait les
+//     notifications a tout le reste du lauf apres le Notfall (S13 passe avant
+//     S20), corrige le meme jour. L etat d avant est rendu a la fin. Et c est
+//     le FAIT qui est juge, pas la tentative : si la permission relue dans la
+//     page n est pas « granted », on ne clique pas.
+//
+//  ④ L ENREGISTREMENT SERVEUR, MESURE AU RESEAU. La fiche dit « enregistre
+//     l appareil ». Ni la puce ni l abonnement du navigateur ne le prouvent :
+//     en backend notifications « kv » (le staging du 24.09), savePushSubscription
+//     et deletePushSubscription sont des no-op (repository.js, backend kv), et
+//     l ecran dit « aktiv » d un appareil que le serveur ne connait pas. On
+//     ecoute donc les reponses de /rest/v1/push_subscriptions autour de chaque
+//     clic, la METHODE et le STATUT seulement (l URL du DELETE porte l endpoint,
+//     qui est une capacite). PASS seulement si « aktivieren » a produit un POST
+//     2xx et « deaktivieren » un DELETE 2xx.
+// ------------------------------------------------------------
+const VAPID_ENV = new URL("../../../../../.env", import.meta.url);
+/** La cle PUBLIQUE de .env (une seule ligne, sinon rien : on ne compare pas
+ *  contre une ligne ambigue). Elle ne sort jamais de ce processus que par son
+ *  empreinte. */
+function vapidAusEnv() {
+  try {
+    const zeilen = readFileSync(VAPID_ENV, "utf8").split(/\r?\n/)
+      .filter((l) => /^\s*VITE_VAPID_PUBLIC_KEY\s*=/.test(l));
+    if (zeilen.length !== 1) return null;
+    const wert = zeilen[0].replace(/^\s*VITE_VAPID_PUBLIC_KEY\s*=\s*/, "").trim().replace(/^["']|["']$/g, "");
+    return wert || null;
+  } catch { return null; }
+}
+const abdruck = (s) => (s ? createHash("sha256").update(String(s)).digest("hex").slice(0, 12) : null);
+
+/** L abonnement push du navigateur, tel que getPushStatus le lit. */
+const pushAboLesen = (page) => page.evaluate(async () => {
+  try {
+    const reg = navigator.serviceWorker ? await navigator.serviceWorker.getRegistration() : null;
+    if (!reg) return { registriert: false, abo: null };
+    const s = await reg.pushManager.getSubscription();
+    if (!s) return { registriert: true, abo: null };
+    const k = s.options && s.options.applicationServerKey;
+    let schluessel = null;
+    if (k) {
+      let bin = "";
+      for (const x of new Uint8Array(k)) bin += String.fromCharCode(x);
+      schluessel = btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    }
+    let dienst = null;
+    try { dienst = new URL(s.endpoint).host; } catch { dienst = "?"; }
+    return { registriert: true, abo: { dienst, schluessel } };
+  } catch (e) { return { fehler: String((e && e.message) || e).slice(0, 160) }; }
+}).catch((e) => ({ fehler: String((e && e.message) || e).slice(0, 160) }));
+
+/** L abonnement pour le registre : l hote, l empreinte de la cle, et si elle
+ *  est celle de .env. Jamais l endpoint, jamais la cle. */
+function aboFuerLu(gelesen, envSchluessel) {
+  if (!gelesen || gelesen.fehler) return { lesbar: false, fehler: gelesen && gelesen.fehler };
+  if (!gelesen.abo) return { lesbar: true, registriert: gelesen.registriert, abo: null };
+  const s = gelesen.abo.schluessel;
+  return { lesbar: true, registriert: true, abo: { dienst: gelesen.abo.dienst, schluessel_abdruck: abdruck(s),
+    wie_env: envSchluessel && s ? s === envSchluessel : null } };
+}
+
+/** ③ La permission « notifications » de l origine : lue, accordee, rendue. */
+async function pushErlaubnisSetzen(page) {
+  const origine = new URL(page.url()).origin;
+  const vorher = await page.evaluate(async () => {
+    const abfrage = await (async () => {
+      try { return (await navigator.permissions.query({ name: "notifications" })).state; } catch { return null; }
+    })();
+    return { notification: typeof Notification !== "undefined" ? Notification.permission : null, abfrage };
+  }).catch(() => ({ notification: null, abfrage: null }));
+  const e = { origine, vorher, gesetzt: false, weg: null };
+  try {
+    const ctx = page.browserContext();
+    if (ctx && typeof ctx.setPermission === "function") {
+      await ctx.setPermission(origine, { permission: { name: "notifications" }, state: "granted" });
+      e.gesetzt = true; e.weg = "setPermission";
+    } else if (ctx && typeof ctx.overridePermissions === "function") {
+      await ctx.overridePermissions(origine, ["notifications"]);
+      e.gesetzt = true; e.weg = "overridePermissions";
+    } else e.fehler = "ce puppeteer n offre ni setPermission ni overridePermissions";
+  } catch (err) { e.fehler = String((err && err.message) || err).slice(0, 160); }
+  e.danach = await page.evaluate(() => (typeof Notification !== "undefined" ? Notification.permission : null)).catch(() => null);
+  return e;
+}
+
+async function pushErlaubnisZurueck(page, e) {
+  if (!e || !e.gesetzt) return { noetig: false };
+  try {
+    const ctx = page.browserContext();
+    const alt = e.vorher && e.vorher.abfrage;
+    if (e.weg === "setPermission" && ["granted", "denied", "prompt"].includes(alt)) {
+      await ctx.setPermission(e.origine, { permission: { name: "notifications" }, state: alt });
+      return { ok: true, rendu: alt };
+    }
+    await ctx.clearPermissionOverrides();
+    return { ok: true, rendu: "overrides effaces" };
+  } catch (err) { return { ok: false, fehler: String((err && err.message) || err).slice(0, 160) }; }
+}
+
+/** Le motif d un refus rendu en toast par PushOptIn. On juge le TOAST ENTIER
+ *  et le FAIT, jamais le seul texte (24.09.2026, relecture : un refus de la
+ *  permission se rend aussi en toast `warn` « Vom Browser blockiert… », passe
+ *  par tt() donc dans la langue du joueur, et une porte de base de donnees
+ *  dit « permission denied for table » sans que le navigateur y soit pour
+ *  rien). Dans cet ordre :
+ *   · « push_subscriptions… » : la porte de l application a refuse
+ *     (repository.js, backend tables). C est l application ;
+ *   · la permission Notification RELUE dans la page n est pas « granted » :
+ *     c est elle, quelle que soit la langue du toast ;
+ *   · « push service » / « push server » (Chromium : « Registration failed -
+ *     push service not available », « push service error », « could not
+ *     connect to push server ») : le service push de CE Chrome, l instrument ;
+ *   · le reste : l application ou la cle (« applicationServerKey is not
+ *     valid »), FAIL qui cite le toast. */
+async function pushRefus(page, fehler) {
+  const t = String((fehler && fehler.text) || "");
+  if (/push_geraet|push_subscriptions/i.test(t)) return { art: "porte" };
+  const erlaubnis = await page.evaluate(() => (typeof Notification !== "undefined" ? Notification.permission : null)).catch(() => null);
+  if (erlaubnis !== "granted") return { art: "erlaubnis", erlaubnis };
+  if (/push service|push server/i.test(t)) return { art: "dienst", erlaubnis };
+  return { art: "anderes", erlaubnis };
+}
+
+/** ④ L ecoute du reseau de la page pendant un geste. 24.09.2026 (chaine push
+ *  « horloge ») : l appareil ne s ecrit plus dans /rest/v1/push_subscriptions
+ *  (la table ne laisse plus que LIRE ses lignes) mais par les portes serveur
+ *  /rest/v1/rpc/push_geraet_eintragen et /rest/v1/rpc/push_geraet_austragen,
+ *  et la sonde par /rest/v1/rpc/push_probe_anfordern. On retient la PORTE, la
+ *  METHODE et le STATUT ; jamais le corps de la requete (il porte l adresse de
+ *  l appareil, qui est une capacite). De la reponse de la sonde, seuls `ok`,
+ *  `grund` et l `id` de l avis (un identifiant, pas une capacite). Les
+ *  pre-vols CORS (OPTIONS) ne comptent pas. `stop` laisse 800 ms a une
+ *  reponse arrivee avec le toast, puis se detache. */
+const PUSH_RPC = /\/rest\/v1\/rpc\/(push_geraet_eintragen|push_geraet_austragen|push_probe_anfordern)(?:[?#]|$)/;
+function pushNetzWache(page) {
+  const netz = [];
+  if (!page || typeof page.on !== "function" || typeof page.off !== "function") {
+    return { netz, messbar: false, stop: async () => netz };
+  }
+  const auf = (r) => {
+    try {
+      const m = r.request().method();
+      const tr = PUSH_RPC.exec(r.url());
+      if (m === "OPTIONS" || !tr) return;
+      const e = { porte: tr[1], methode: m, status: r.status() };
+      netz.push(e);
+      if (tr[1] === "push_probe_anfordern") {
+        r.json().then((j) => { e.antwort = { ok: !!(j && j.ok), grund: (j && j.grund) || null, id: (j && j.id) || null }; }, () => {});
+      }
+    } catch { /* une reponse illisible ne se compte pas */ }
+  };
+  const fehl = (q) => {
+    try {
+      const m = q.method();
+      const tr = PUSH_RPC.exec(q.url());
+      if (m !== "OPTIONS" && tr) {
+        netz.push({ porte: tr[1], methode: m, status: 0, fehler: String((q.failure() && q.failure().errorText) || "requestfailed").slice(0, 80) });
+      }
+    } catch { /* idem */ }
+  };
+  page.on("response", auf);
+  page.on("requestfailed", fehl);
+  return { netz, messbar: true,
+    stop: async () => { await warten(800); page.off("response", auf); page.off("requestfailed", fehl); return netz; } };
+}
+/** Les six formes du HINWEIS « nicht_bereit » de PushOptIn : l allemand, et
+ *  ses cinq traductions lues dans src/i18n.auto.js (jamais recopiees ici). */
+const NICHT_BEREIT_DE = "Push-Benachrichtigungen sind auf diesem Server gerade nicht in Betrieb — die Glocke in der App zeigt weiterhin alles.";
+let nichtBereitCache = null;
+async function nichtBereitTexte() {
+  if (nichtBereitCache) return nichtBereitCache;
+  const s = new Set([NICHT_BEREIT_DE]);
+  try {
+    const auto = (await import("../../../../../src/i18n.auto.js")).default || {};
+    for (const lang of Object.keys(auto)) if (auto[lang] && auto[lang][NICHT_BEREIT_DE]) s.add(auto[lang][NICHT_BEREIT_DE]);
+  } catch { /* dictionnaire illisible : l allemand seul */ }
+  nichtBereitCache = s;
+  return s;
+}
+const netzOk = (netz, porte) => (netz || []).some((x) => x.porte === porte && x.methode === "POST" && x.status >= 200 && x.status < 300);
+const netzText = (netz) => (netz && netz.length ? netz.map((x) => `${x.porte} ${x.methode} ${x.status}${x.fehler ? " " + x.fehler : ""}`).join(", ") : "aucune requête");
+
+/** ⑤ LA SONDE, RECUE PAR LE SERVICE WORKER. Le bouton « Testbenachrichtigung
+ *  senden » de la carte « aktiv » demande a la base UN avis pour CE compte et
+ *  CET appareil seul (push_probe_anfordern verifie que l adresse est la sienne ;
+ *  push-dispatch ne la livre qu a cet abonnement). L horloge le prend a la
+ *  minute suivante. On lit alors, dans la page, les notifications que le
+ *  service worker a AFFICHEES (`registration.getNotifications`), et l on cherche
+ *  celle dont le `tag` est « josan-<id> ». Elle est refermee aussitot : le
+ *  telephone sort comme il a ete trouve. Personne d autre n est touche. */
+async function pushProbe(page) {
+  const m = await toastWache(page);
+  const wache = pushNetzWache(page);
+  let klick = null, toasts = [];
+  try {
+    klick = await am(page, { picto: "🔔", tun: "klicken", sel: "button.linkbtn" });
+    if (klick.ok) toasts = await toastSeit(page, m, 15);
+  } finally {
+    await wache.stop();
+  }
+  const netz = wache.netz;
+  const antwort = ((netz || []).find((x) => x.porte === "push_probe_anfordern" && x.antwort) || {}).antwort || null;
+  const r = { klick, toasts, netz, antwort, empfangen: null, wartezeit_s: null };
+  if (!klick || !klick.ok || !antwort || !antwort.ok || !antwort.id) return r;
+  const tag = "josan-" + antwort.id;
+  const debut = Date.now();
+  for (let i = 0; i < 50 && !r.empfangen; i++) {
+    await warten(2000);
+    r.empfangen = await page.evaluate(async (t) => {
+      const reg = navigator.serviceWorker ? await navigator.serviceWorker.getRegistration() : null;
+      if (!reg || typeof reg.getNotifications !== "function") return null;
+      const liste = await reg.getNotifications({ tag: t });
+      const n = liste.find((x) => x.tag === t);
+      if (!n) return null;
+      const lu = { tag: n.tag, titel: n.title, text_da: !!n.body };
+      n.close();
+      return lu;
+    }, tag).catch(() => null);
+  }
+  r.wartezeit_s = Math.round((Date.now() - debut) / 1000);
+  return r;
+}
+
+/** Le jugement de la sonde. null quand un envoi a ete RECU par le service worker. */
+export function pushProbeUrteil(p) {
+  if (!p) return { statut: "FAIL", grund: "la sonde n'a pas été jouée" };
+  if (!p.klick || !p.klick.ok) return { statut: "FAIL", grund: `la carte « aktiv » n'offre pas « Testbenachrichtigung senden » (${(p.klick && p.klick.grund) || "?"})` };
+  if (!netzOk(p.netz, "push_probe_anfordern")) return { statut: "FAIL", grund: `« Testbenachrichtigung senden » n'a pas atteint la porte serveur (réseau : ${netzText(p.netz)})` };
+  if (!p.antwort) return { statut: "BLOCKED", grund: "la réponse de la porte de la sonde n'a pas pu être lue par l'instrument" };
+  if (!p.antwort.ok && p.antwort.grund === "zu_oft") return { statut: "BLOCKED", grund: "une sonde a déjà été demandée pour ce compte il y a moins d'une minute (garde « zu_oft » de push_probe_anfordern) : rejouer l'ancre une minute plus tard" };
+  if (!p.antwort.ok) return { statut: "FAIL", grund: `la base refuse la sonde (« ${p.antwort.grund} ») alors que la carte dit « aktiv » : ${p.antwort.grund === "kein_abo" ? "le serveur ne connaît pas cet appareil pour ce compte" : "motif inattendu"}` };
+  if (!p.empfangen) return { statut: "FAIL", grund: `la sonde (avis ${p.antwort.id}) a été acceptée par la base, et le service worker n'a rien affiché en ${p.wartezeit_s} s : la chaîne de ce monde ne livre pas (horloge, push-dispatch, clés VAPID). Lire le pouls : node scripts/v10/balayage/push-uhr-stellen.mjs staging` };
+  return null;
+}
+
+/** Clique « aktivieren » et attend que l ecran TRANCHE : un toast d erreur, ou
+ *  la puce « aktiv ». Le bouton reste « … » tant que subscribeToPush est en
+ *  vol ; 45 s sans l un ni l autre, c est un abonnement reste en vol, et on le
+ *  dit tel quel. Le reseau est ecoute du clic a la conclusion (④). */
+async function pushAnschalten(page) {
+  const m = await toastWache(page);
+  const wache = pushNetzWache(page);
+  let r = null;
+  try {
+    const klick = await am(page, { picto: "🔔", tun: "klicken", sel: "button.btn-prim" });
+    if (!klick.ok) r = { klick, entschieden: false, geklickt: false };
+    else {
+      const fin = Date.now() + 45000;
+      let toasts = [];
+      for (;;) {
+        await warten(1000);
+        toasts = await page.evaluate((mm) => (window.__beToasts || []).slice(mm), m).catch(() => toasts);
+        const sek = await am(page, { picto: "🔔", tun: "lesen" });
+        const fehler = toastFehler(toasts);
+        const aktiv = (sek.chips || []).some((c) => /\bgenehmigt\b/.test(c.klasse));
+        if (fehler || aktiv) { r = { klick, geklickt: true, entschieden: true, toasts, fehler: fehler || null, aktiv, sek }; break; }
+        if (Date.now() > fin) { r = { klick, geklickt: true, entschieden: false, toasts, fehler: null, aktiv: false, sek }; break; }
+      }
+    }
+  } finally {
+    const netz = await wache.stop();
+    r = { ...(r || {}), netz, messbar: wache.messbar };
+  }
+  return r;
+}
+
+/** Clique « deaktivieren » et attend le bouton d activation, puce partie.
+ *  24.09.2026 (relecture) — LE TOAST DU RETRAIT SE JUGE. unsubscribeFromPush
+ *  (push.js) desabonne le navigateur AVANT de retirer la ligne serveur : une
+ *  porte qui refuse la suppression rend un toast `err`
+ *  « push_subscriptions (löschen): … », et la carte revient pourtant
+ *  « inaktiv ». Les toasts se relisent donc APRES que la carte a conclu
+ *  (PushOptIn pose son toast avant `lade()`), tous, et le premier `err` ou
+ *  `warn` est rendu en `fehler`. */
+async function pushAusschalten(page) {
+  const m = await toastWache(page);
+  const wache = pushNetzWache(page);
+  let r = null;
+  try {
+    const klick = await am(page, { picto: "🔔", tun: "klicken", sel: "button.btn-ghost" });
+    if (!klick.ok) r = { klick, ok: false, toasts: [], fehler: null };
+    else {
+      await toastSeit(page, m, 20);
+      let inaktiv = null;
+      for (let i = 0; i < 40 && !inaktiv; i++) {
+        await warten(1000);
+        const x = await am(page, { picto: "🔔", tun: "lesen" });
+        if ((x.knoepfe || []).some((kn) => /\bbtn-prim\b/.test(kn.klasse) && !kn.aus)
+          && !(x.chips || []).some((c) => /\bgenehmigt\b/.test(c.klasse))) inaktiv = x;
+      }
+      const toasts = await page.evaluate((mm) => (window.__beToasts || []).slice(mm), m).catch(() => []);
+      r = { klick, toasts, fehler: toastFehler(toasts) || null, ok: !!inaktiv,
+        nachher: inaktiv ? { knoepfe: inaktiv.knoepfe, text: inaktiv.text } : null };
+    }
+  } finally {
+    const netz = await wache.stop();
+    r = { ...(r || {}), netz, messbar: wache.messbar };
+  }
+  return r;
+}
+
+const schluesselFalschGrund = (abo, env) =>
+  `le navigateur s'est abonné avec la clé que le build servi embarque (empreinte ${abo.schluessel_abdruck}), et ce n'est PAS la clé publique de .env (empreinte ${abdruck(env)}) dont le script de pose a vérifié l'empreinte dans les secrets : un push signé par la clé privée des secrets serait refusé par le service push. Geste : build depuis le .env courant, déploiement, BE-BUILD refixé`;
+
+/** ④ Le jugement de l enregistrement serveur, une fois l appareil rendu tel
+ *  qu il a ete trouve. null quand l aller ET le retour sont prouves. */
+export function pushServerUrteil(an, aus) {
+  if (!an.messbar || !aus.messbar) {
+    return { statut: "BLOCKED", grund: "l'instrument n'a pas pu écouter le réseau de la page (page.on absent) : l'enregistrement serveur de l'appareil, que la fiche nomme, n'est pas mesuré" };
+  }
+  const netzAn = an.netz || [], netzAus = aus.netz || [];
+  if (!netzAn.length && !netzAus.length) {
+    return { statut: "FAIL",
+      grund: "la carte a dit « aktiv » (« du wirst sofort informiert, wenn sich dein Plan ändert ») et l'appareil n'est enregistré NULLE PART : ni « aktivieren » ni « deaktivieren » n'ont appelé la porte serveur de l'appareil (rpc/push_geraet_eintragen, rpc/push_geraet_austragen ; réseau de la page écouté autour des deux clics). Un build servi d'AVANT la chaîne push (24.09) faisait exactement cela en backend « kv » : comparer le build servi au commit (BE-BUILD.txt). BEFUND classe B (l'écran rend un état faux)" };
+  }
+  if (!netzOk(netzAn, "push_geraet_eintragen")) {
+    return { statut: "FAIL", grund: `la carte a dit « aktiv » et la porte push_geraet_eintragen n'a pas répondu 2xx au clic « aktivieren » (réseau : ${netzText(netzAn)}) : l'appareil n'est pas enregistré comme l'écran le dit` };
+  }
+  if (!netzOk(netzAus, "push_geraet_austragen")) {
+    return { statut: "FAIL", grund: `la carte a rendu le bouton d'activation et la porte push_geraet_austragen n'a pas répondu 2xx au clic « deaktivieren » (réseau : ${netzText(netzAus)}) : la ligne serveur de l'appareil n'est pas prouvée retirée` };
+  }
+  return null;
+}
+
+/** La paire dans le sens de l arrivee « inaktiv » : aktivieren, relu (puce,
+ *  abonnement du navigateur, POST push_subscriptions), puis deaktivieren,
+ *  relu (bouton, plus aucun abonnement, DELETE push_subscriptions, aucun
+ *  toast d erreur). Le PASS depend de toutes ces relectures : l appareil sort
+ *  comme il a ete trouve, desabonne. */
+async function pushPaar(page, sek, env) {
+  const lu = { vorher: { zustand: "inaktiv", text: sek.text, abo: aboFuerLu(await pushAboLesen(page), env) } };
+  const an = await pushAnschalten(page);
+  lu.an = { klick: an.klick, toasts: an.toasts, aktiv: an.aktiv, entschieden: an.entschieden, netz: an.netz };
+  if (!an.geklickt) return { statut: "BLOCKED", lu, grund: `le bouton d'activation n'est pas actionnable : ${an.klick.grund}` };
+  const aboAn = aboFuerLu(await pushAboLesen(page), env);
+  lu.an.abo = aboAn;
+  const abonniert = !!(aboAn.lesbar && aboAn.abo);
+
+  if (an.fehler) {
+    if (abonniert) {
+      //  Le navigateur s est abonne, puis l application a refuse (une porte
+      //  push_subscriptions, par exemple) : l ecran reviendra « aktiv » sur un
+      //  appareil que le serveur ne connait pas. On retire l abonnement pose
+      //  ICI, et le verdict reste rouge : c est l acte qui a echoue.
+      const aus = await pushAusschalten(page);
+      const aboAus = aboFuerLu(await pushAboLesen(page), env);
+      lu.retrait = { klick: aus.klick, ok: aus.ok, toasts: aus.toasts, netz: aus.netz, abo: aboAus };
+      const rendu = aus.ok && aboAus.lesbar && !aboAus.abo;
+      return { statut: "FAIL", lu,
+        grund: `le navigateur s'est abonné, puis l'application a rendu « ${an.fehler.text} » (toast ${an.fehler.typ}) : l'appareil n'est pas enregistré comme l'écran le dit. ${rendu ? "L'abonnement posé par la recette a été retiré et relu absent" + (aus.fehler ? ` (le retrait a lui aussi rendu « ${aus.fehler.text} », toast ${aus.fehler.typ})` : "") + "." : "L'ABONNEMENT DU NAVIGATEUR RESTE POSÉ : « Benachrichtigungen deaktivieren » à la main dans ce profil."}` };
+    }
+    const refus = await pushRefus(page, an.fehler);
+    lu.an.refus = refus;
+    if (refus.art === "dienst") {
+      //  24.09.2026 — CHROME SANS SERVICE PUSH. `pushManager.subscribe` a
+      //  besoin du service push du navigateur ; un Chrome qui n en a pas (ou
+      //  qui ne le joint pas) rejette par « Registration failed - push service
+      //  … » ou « … could not connect to push server », que PushOptIn rend tel
+      //  quel en toast `err`. Ce n est ni l app ni la cle : c est l instrument.
+      //  Et RIEN n a change : aucun abonnement (relu ci-dessus), aucune ligne,
+      //  et la permission est rendue a la sortie.
+      return { statut: "BLOCKED", lu,
+        grund: `Chrome sans service push : l'activation a été demandée (clé servie, permission relue « granted ») et CE navigateur n'a pas de service push joignable (« ${an.fehler.text} », toast ${an.fehler.typ}). Rien n'a changé : aucun abonnement relu dans le navigateur, réseau push_subscriptions : ${netzText(an.netz)}, permission rendue à son état d'avant. L'acte se joue dans une fenêtre réelle du profil du joueur` };
+    }
+    if (refus.art === "erlaubnis") {
+      return { statut: "BLOCKED", lu,
+        grund: `l'activation a été refusée (« ${an.fehler.text} », toast ${an.fehler.typ}) et la permission Notification relue dans la page est « ${refus.erlaubnis} », pas « granted » : l'accord posé par l'instrument n'a pas tenu jusqu'à requestPermission. Aucun abonnement n'a été posé, permission rendue à son état d'avant` };
+    }
+    return { statut: "FAIL", lu,
+      grund: `l'écran offrait l'activation, la clé est servie et la permission relue « granted », et l'abonnement a échoué : « ${an.fehler.text} » (toast ${an.fehler.typ}). Aucun abonnement n'est resté posé. ${refus.art === "porte" ? "C'est la porte push_subscriptions de l'application qui refuse" : "Un « applicationServerKey is not valid » désigne la clé de .env"}` };
+  }
+
+  if (!an.entschieden) {
+    if (abonniert) {
+      return { statut: "FAIL", lu,
+        grund: "le navigateur s'est abonné et l'écran n'a pas conclu en 45 s (ni puce « aktiv » ni toast) : l'enregistrement reste en vol. L'ABONNEMENT DU NAVIGATEUR EST POSÉ : relire la carte et « Benachrichtigungen deaktivieren » à la main dans ce profil" };
+    }
+    return { statut: "BLOCKED", lu,
+      grund: "après le clic, l'écran n'a pas conclu en 45 s (bouton « … », ni puce « aktiv » ni toast) et le navigateur ne porte aucun abonnement : `pushManager.subscribe` n'a pas rendu, service push de ce Chrome muet. Rien n'a changé" };
+  }
+
+  if (!abonniert) {
+    return { statut: "FAIL", lu,
+      grund: `la carte dit « aktiv » et le navigateur ne porte aucun abonnement (${aboAn.lesbar ? "getSubscription() rend null" : "abonnement illisible : " + (aboAn.fehler || "?")}) : la puce affirme un fait qui n'existe pas` };
+  }
+
+  //  ⑤ LA SONDE, tant que l appareil est abonne : un envoi RECU par le service
+  //  worker, pas seulement une ligne en base.
+  lu.probe = await pushProbe(page);
+
+  //  LE RETRAIT, RELU. L abonnement pose ICI se reprend par « Benachrichtigungen
+  //  deaktivieren » : le bouton d activation revient ET le navigateur ne porte
+  //  plus d abonnement, sans toast d erreur. Le PASS depend de cette relecture.
+  const aus = await pushAusschalten(page);
+  const aboAus = aboFuerLu(await pushAboLesen(page), env);
+  lu.retrait = { klick: aus.klick, toasts: aus.toasts, netz: aus.netz, nachher: aus.nachher, abo: aboAus };
+  if (!aus.klick.ok) return { statut: "FAIL", lu, grund: `l'abonnement est posé et relu « aktiv », mais « Benachrichtigungen deaktivieren » ne se clique pas (${aus.klick.grund}) : l'appareil reste abonné` };
+  if (!aus.ok) return { statut: "FAIL", lu, grund: "l'abonnement est posé et relu « aktiv », mais après « deaktivieren » la carte ne rend pas le bouton d'activation en 40 s : le retrait ne se relit pas" };
+  if (!aboAus.lesbar || aboAus.abo) {
+    return { statut: "FAIL", lu, grund: `la carte rend le bouton d'activation, mais le navigateur ${aboAus.lesbar ? "porte ENCORE son abonnement" : "ne se laisse pas relire (" + (aboAus.fehler || "?") + ")"} : le retrait n'est pas prouvé` };
+  }
+  if (aus.fehler) {
+    return { statut: "FAIL", lu,
+      grund: `« Benachrichtigungen deaktivieren » a rendu « ${aus.fehler.text} » (toast ${aus.fehler.typ}) : le navigateur est désabonné (relu), mais le retrait de la ligne serveur de l'appareil n'est pas prouvé ; la carte dit « inaktiv » quand même` };
+  }
+  if (aboAn.abo.wie_env === false) return { statut: "FAIL", lu, grund: schluesselFalschGrund(aboAn.abo, env) + ". L'appareil est rendu désabonné" };
+  const server = pushServerUrteil(an, aus);
+  if (server) return { statut: server.statut, lu, grund: `${server.grund}. L'appareil est rendu désabonné, comme il a été trouvé` };
+  const sonde = pushProbeUrteil(lu.probe);
+  if (sonde) return { statut: sonde.statut, lu, grund: `${sonde.grund}. L'appareil est rendu désabonné, comme il a été trouvé` };
+  return { statut: "PASS", lu };
+}
+
+/** 24.09.2026 — UN ETAT TROUVE N EST PAS UN GESTE JOUE. L arrivee « aktiv »
+ *  rendait PASS sur un abonnement pose AVANT la recette : la neuvieme forme du
+ *  faux vert. La paire se joue donc A L ENVERS : deaktivieren, relu, puis
+ *  aktivieren, relu. L appareil sort abonne, comme il a ete trouve ; chaque
+ *  echec apres le retrait le laisse desabonne, et c est un FAIL qui le dit.
+ *  Un toast d erreur du retrait ne coupe pas la paire : l appareil est
+ *  d abord rendu abonne, puis le verdict cite ce toast. */
+async function pushPaarUmgekehrt(page, sek, env) {
+  const lu = { vorher: { zustand: "aktiv", chip: (sek.chips || [])[0], text: sek.text, abo: aboFuerLu(await pushAboLesen(page), env) } };
+  const aus = await pushAusschalten(page);
+  const aboAus = aboFuerLu(await pushAboLesen(page), env);
+  lu.aus = { klick: aus.klick, toasts: aus.toasts, fehler: aus.fehler, netz: aus.netz, nachher: aus.nachher, abo: aboAus };
+  if (!aus.klick.ok) return { statut: "BLOCKED", lu, grund: `l'abonnement est « aktiv » à l'arrivée, et « Benachrichtigungen deaktivieren » ne se clique pas : ${aus.klick.grund}` };
+  if (!aus.ok) return { statut: "FAIL", lu, grund: "« deaktivieren » est cliqué et la carte ne rend pas le bouton d'activation en 40 s : le retrait ne se relit pas" };
+  if (!aboAus.lesbar || aboAus.abo) {
+    return { statut: "FAIL", lu, grund: `la carte rend le bouton d'activation, mais le navigateur ${aboAus.lesbar ? "porte ENCORE son abonnement" : "ne se laisse pas relire (" + (aboAus.fehler || "?") + ")"} : le retrait n'est pas prouvé` };
+  }
+  const RESTE = "IL RESTE DÉSABONNÉ : « Benachrichtigungen aktivieren » à la main dans une fenêtre réelle de ce profil";
+  const ausFehler = aus.fehler ? ` Le retrait avait rendu « ${aus.fehler.text} » (toast ${aus.fehler.typ}).` : "";
+  const an = await pushAnschalten(page);
+  const aboAn = aboFuerLu(await pushAboLesen(page), env);
+  lu.an = { klick: an.klick, toasts: an.toasts, aktiv: an.aktiv, entschieden: an.entschieden, netz: an.netz, abo: aboAn };
+  if (!an.geklickt) return { statut: "FAIL", lu, grund: `l'appareil a été désabonné et « aktivieren » ne se clique pas (${an.klick.grund}) : ${RESTE}.${ausFehler}` };
+  if (an.fehler) {
+    const refus = await pushRefus(page, an.fehler);
+    lu.an.refus = refus;
+    const quoi = refus.art === "dienst" ? "CE Chrome n'a pas de service push joignable (il en avait un quand l'appareil s'est abonné)"
+      : refus.art === "erlaubnis" ? `la permission Notification relue dans la page est « ${refus.erlaubnis} » malgré l'accord posé par l'instrument`
+        : refus.art === "porte" ? "la porte push_subscriptions de l'application refuse l'enregistrement"
+          : "l'abonnement a échoué";
+    return { statut: "FAIL", lu, grund: `l'appareil, trouvé abonné, a été désabonné puis « aktivieren » cliqué : ${quoi} (« ${an.fehler.text} », toast ${an.fehler.typ}). ${aboAn.lesbar && aboAn.abo ? "Le navigateur porte un abonnement que l'application a refusé d'enregistrer" : RESTE}.${ausFehler}` };
+  }
+  if (!an.entschieden) return { statut: "FAIL", lu, grund: `l'appareil a été désabonné puis « aktivieren » cliqué, et la puce « aktiv » ne revient pas en 45 s : ${RESTE}.${ausFehler}` };
+  if (!aboAn.lesbar || !aboAn.abo) return { statut: "FAIL", lu, grund: `la puce « aktiv » revient et le navigateur ne porte aucun abonnement : ${RESTE}.${ausFehler}` };
+  lu.nachher = { abo: aboAn };
+  lu.probe = await pushProbe(page);
+  if (aus.fehler) {
+    return { statut: "FAIL", lu,
+      grund: `« Benachrichtigungen deaktivieren » a rendu « ${aus.fehler.text} » (toast ${aus.fehler.typ}) : le navigateur a été désabonné, mais le retrait de la ligne serveur de l'appareil n'est pas prouvé, et la carte a dit « inaktiv » quand même. L'appareil a été réabonné (puce « aktiv » et abonnement relus), comme il a été trouvé` };
+  }
+  if (aboAn.abo.wie_env === false) return { statut: "FAIL", lu, grund: schluesselFalschGrund(aboAn.abo, env) };
+  const server = pushServerUrteil(an, aus);
+  if (server) return { statut: server.statut, lu, grund: `${server.grund}. L'appareil est rendu abonné, comme il a été trouvé` };
+  const sonde = pushProbeUrteil(lu.probe);
+  if (sonde) return { statut: sonde.statut, lu, grund: `${sonde.grund}. L'appareil est rendu abonné, comme il a été trouvé` };
+  return { statut: "PASS", lu };
+}
+
 // ============================================================
 //  LA TABLE DES GESTES. L'ordre du lauf est celui des pages du document
 //  (be-lauf.mjs trie par `pdf`) ; aucun geste de ce lot n'en présuppose
@@ -1130,43 +1624,9 @@ export const GESTE = {
     const anKnopf = (sek.knoepfe || []).find((k) => /\bbtn-prim\b/.test(k.klasse) && !k.aus);
     const hinweis = (sek.hinweise || [])[0] || null;
 
-    if (aktiv) {
-      //  24.09.2026 — UN ETAT TROUVE N EST PAS UN GESTE JOUE. Ce chemin rendait
-      //  PASS sur un abonnement pose AVANT la recette : la neuvieme forme du
-      //  faux vert (« un PASS pose sur une lecture qui aurait ete vraie avant
-      //  le geste »). La paire se joue donc A L ENVERS : « deaktivieren », le
-      //  bouton d activation relu, puis « aktivieren », la puce « aktiv »
-      //  relue. L appareil sort dans l etat ou il a ete trouve.
-      const lu = { vorher: { zustand: "aktiv", chip: (sek.chips || [])[0], text: sek.text } };
-      const m1 = await toastWache(page);
-      const k1 = await am(page, { picto: "🔔", tun: "klicken", sel: "button.btn-ghost" });
-      lu.aus = { klick: k1 };
-      if (!k1.ok) return { statut: "BLOCKED", lu, grund: `l'abonnement est « aktiv » à l'arrivée, et « Benachrichtigungen deaktivieren » ne se clique pas : ${k1.grund}` };
-      lu.aus.toasts = await toastSeit(page, m1, 20);
-      let inaktiv = null;
-      for (let i = 0; i < 40 && !inaktiv; i++) {
-        await warten(1000);
-        const r = await am(page, { picto: "🔔", tun: "lesen" });
-        if ((r.knoepfe || []).some((kn) => /\bbtn-prim\b/.test(kn.klasse) && !kn.aus)
-          && !(r.chips || []).some((c) => /\bgenehmigt\b/.test(c.klasse))) inaktiv = r;
-      }
-      if (!inaktiv) return { statut: "FAIL", lu, grund: "« deaktivieren » est cliqué et la carte ne rend pas le bouton d'activation en 40 s : le retrait ne se relit pas" };
-      const m2 = await toastWache(page);
-      const k2 = await am(page, { picto: "🔔", tun: "klicken", sel: "button.btn-prim" });
-      lu.an = { klick: k2 };
-      if (!k2.ok) return { statut: "FAIL", lu, grund: `l'appareil a été désabonné et « aktivieren » ne se clique pas (${k2.grund}) : IL RESTE DÉSABONNÉ, à réabonner à la main` };
-      lu.an.toasts = await toastSeit(page, m2, 20);
-      let wiederAn = null;
-      for (let i = 0; i < 40 && !wiederAn; i++) {
-        await warten(1000);
-        const r = await am(page, { picto: "🔔", tun: "lesen" });
-        if ((r.chips || []).some((c) => /\bgenehmigt\b/.test(c.klasse))) wiederAn = r;
-      }
-      if (!wiederAn) return { statut: "FAIL", lu, grund: "l'appareil a été désabonné puis « aktivieren » cliqué, et la puce « aktiv » ne revient pas en 40 s : IL RESTE DÉSABONNÉ" };
-      lu.nachher = { chips: wiederAn.chips, text: wiederAn.text };
-      return { statut: "PASS", lu };
-    }
-    if (!anKnopf) {
+    //  L arrivee « aktiv » se joue plus bas, a l envers (pushPaarUmgekehrt) :
+    //  ici on ne trie que ce que l ecran OFFRE, ou ne l offre pas.
+    if (!aktiv && !anKnopf) {
       const lu0 = { zustand: "ni chip actif ni bouton d'activation", entschieden: !!sek.entschieden,
         chips: sek.chips, knoepfe: sek.knoepfe, hinweis, text: sek.text };
       //  DEUX CAUSES, ET ON NE LES CONFOND PAS. Tant que `entschieden` est
@@ -1189,11 +1649,17 @@ export const GESTE = {
         try { const reg = navigator.serviceWorker ? await navigator.serviceWorker.getRegistration() : null; d.registriert = !!reg; } catch (e) { d.registriert = null; }
         return d;
       }).catch(() => null);
+      //  24.09.2026 (chaine push) — UN CINQUIEME ETAT, QUI A SON PROPRE TEXTE.
+      //  « nicht_bereit » : la cle est servie, mais la chaine de CE monde ne peut
+      //  rien livrer (push_kette_bereit). Il se reconnait a son HINWEIS, dans
+      //  n importe laquelle des six langues (lu dans src/i18n.auto.js).
+      const nichtBereit = await nichtBereitTexte();
       const etat = !diag ? "illisible"
         : (!diag.serviceWorker || !diag.pushManager || !diag.notification) ? "unsupported"
           : diag.permission === "denied" ? "verweigert"
             : diag.registriert === false ? "kein_sw"
-              : diag.registriert === true ? "kein_schluessel" : "illisible";
+              : (diag.registriert === true && nichtBereit.has(String(hinweis || "").trim())) ? "nicht_bereit"
+                : diag.registriert === true ? "kein_schluessel" : "illisible";
       const MANQUE = {
         //  24.09.2026 — LA PROCEDURE ETAIT FAUSSE SUR UN POINT. « npm run
         //  build:staging » EST « npm run build » (package.json) : `vite build`,
@@ -1201,9 +1667,21 @@ export const GESTE = {
         //  (lu par `vite --mode staging`, le dev local seul). Et le build est
         //  UNIQUE pour les deux mondes (docs/EIN-BUILD-ZWEI-WELTEN.md) : une
         //  cle posee dans .env part aussi en production au prochain deploiement.
-        kein_schluessel: "le build servi par le staging n'embarque AUCUNE clé VITE_VAPID_PUBLIC_KEY (support complet, permission non refusée, service worker enregistré : il ne reste que la clé, lue par push.js dans `import.meta.env`). Geste de Wilfrid : une paire VAPID ; la clé PUBLIQUE dans .env (le build unique `npm run build` ne lit pas .env.staging, et il sert les deux mondes : elle partira aussi en production au prochain déploiement de production), puis `npm run deploy:staging` et BE-BUILD.txt refixé ; la clé privée, VAPID_PUBLIC_KEY, VAPID_SUBJECT et PUSH_DISPATCH_SECRET en secrets de l'Edge Function push-dispatch du projet Supabase du staging, fonction déployée (--no-verify-jwt). Aucune de ces clés n'existe aujourd'hui",
+        //  24.09.2026 (decision de Wilfrid) : la pose a son outil,
+        //  scripts/v10/balayage/push-schluessel-setzen.mjs ; le motif dit
+        //  lequel des deux gestes manque, selon que .env porte deja la cle.
+        kein_schluessel: "le build servi par le staging n'embarque AUCUNE clé VITE_VAPID_PUBLIC_KEY (support complet, permission non refusée, service worker enregistré : il ne reste que la clé, lue par push.js dans `import.meta.env`). "
+          + (vapidAusEnv()
+            ? "Or .env la porte : le build servi est ANTÉRIEUR à la pose. Geste : `npm run build` depuis ce .env (le build unique ne lit pas .env.staging et sert les deux mondes), déploiement, BE-BUILD.txt refixé"
+            : "Et .env ne la porte pas non plus. Geste : `node scripts/v10/balayage/push-schluessel-setzen.mjs beide --anwenden` (paire VAPID générée dans le processus, secrets VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY, VAPID_SUBJECT des deux mondes, clé PUBLIQUE dans .env), puis `npm run build`, déploiement, BE-BUILD.txt refixé. Le build est unique : la clé part aussi en production"),
+        nicht_bereit: "la clé est servie, mais la chaîne push de ce monde n'est pas prête (push_kette_bereit().bereit faux : interrupteur bas, adresse de push-dispatch absente, horloge non planifiée, secret Vault absent, ou dernier tour de push-dispatch en échec). La carte le dit, et c'est juste. Geste : `node scripts/v10/balayage/push-uhr-stellen.mjs staging` (lecture : il nomme ce qui manque), puis `--anwenden`",
         kein_sw: "le service worker (/sw.js) n'est pas enregistré dans ce navigateur : l'app ne l'enregistre qu'en build de production (main.jsx)",
-        verweigert: "la permission Notification de ce profil Chrome est « denied » : elle se rend dans le profil Chrome du joueur (paramètres du site du staging › Notifications › Autoriser), geste de Wilfrid, jamais une recette",
+        //  24.09.2026 (relecture) : un « denied » n est pas toujours celui du
+        //  profil. Une surcharge du protocole posee plus tot dans le MEME lauf
+        //  (un `overridePermissions(origine, [...])` refuse tout ce qu il ne
+        //  nomme pas) le produit aussi ; mitarbeiter-1 le faisait au Notfall
+        //  (S13, joue avant S20) jusqu a ce jour.
+        verweigert: "la permission Notification de ce navigateur est « denied ». Deux causes possibles, que la page ne distingue pas : le profil Chrome du joueur la refuse (paramètres du site du staging › Notifications › Autoriser, geste de Wilfrid, jamais une recette), ou une surcharge du protocole laissée par une recette précédente du même lauf (`overridePermissions` refuse tout ce qu'il ne nomme pas ; mitarbeiter-1 le faisait au Notfall jusqu'au 24.09). Rejouer l'ancre seule dans un Chrome neuf tranche : si le refus survit, il est au profil",
         unsupported: "ce navigateur n'offre pas serviceWorker / PushManager / Notification",
         illisible: "l'état n'a pas pu être mesuré dans la page",
       };
@@ -1212,51 +1690,36 @@ export const GESTE = {
         grund: `PushOptIn a tranché et rend un message d'état, pas un geste : « ${hinweis || sek.text} ». État mesuré : ${etat} — ${MANQUE[etat]}. L'application le dit correctement ; l'acte (s'abonner, puis se désabonner) ne se joue qu'une fois ce manque levé` };
     }
 
-    const m = await toastWache(page);
-    const k = await am(page, { picto: "🔔", tun: "klicken", sel: "button.btn-prim" });
-    if (!k.ok) return { statut: "BLOCKED", lu: { sek, k }, grund: `le bouton d'activation n'est pas actionnable : ${k.grund}` };
-    const toasts = await toastSeit(page, m, 20);
-    await warten(1500);
-    const nach = await am(page, { picto: "🔔", tun: "lesen" });
-    const nunAktiv = (nach.chips || []).some((c) => /\bgenehmigt\b/.test(c.klasse));
-    const lu = { vorher: { zustand: "inaktiv", text: sek.text }, klick: k, toasts,
-      nachher: { aktiv: nunAktiv, chips: nach.chips, hinweise: nach.hinweise, text: nach.text } };
-
-    if (nunAktiv) {
-      //  24.09.2026 — LE RETRAIT, RELU. L abonnement pose ICI (on est parti de
-      //  « inaktiv ») se reprend par « Benachrichtigungen deaktivieren »
-      //  (`button.btn-ghost` de la carte aktiv, PushOptIn.jsx) : la ligne
-      //  push_subscriptions de cet appareil part, et le bouton d activation
-      //  revient. Le PASS depend de cette relecture.
-      const m2 = await toastWache(page);
-      const k2 = await am(page, { picto: "🔔", tun: "klicken", sel: "button.btn-ghost" });
-      lu.retrait = { klick: k2 };
-      if (!k2.ok) return { statut: "FAIL", lu, grund: `l'abonnement est posé et relu « aktiv », mais « Benachrichtigungen deaktivieren » ne se clique pas (${k2.grund}) : l'appareil reste abonné` };
-      lu.retrait.toasts = await toastSeit(page, m2, 20);
-      let wieder = null;
-      for (let i = 0; i < 40 && !wieder; i++) {
-        await warten(1000);
-        const r = await am(page, { picto: "🔔", tun: "lesen" });
-        if ((r.knoepfe || []).some((kn) => /\bbtn-prim\b/.test(kn.klasse) && !kn.aus)
-          && !(r.chips || []).some((c) => /\bgenehmigt\b/.test(c.klasse))) wieder = r;
-      }
-      lu.retrait.nachher = wieder ? { knoepfe: wieder.knoepfe, text: wieder.text } : null;
-      if (!wieder) return { statut: "FAIL", lu, grund: "l'abonnement est posé et relu « aktiv », mais après « deaktivieren » la carte ne rend pas le bouton d'activation en 40 s : le retrait ne se relit pas" };
-      return { statut: "PASS", lu };
+    //  24.09.2026 — L ECRAN OFFRE LE GESTE (« aktiv » ou « inaktiv ») : on le
+    //  joue. La permission est posee par l instrument (③ plus haut), la paire
+    //  se joue dans le sens qui rend l appareil tel qu il a ete trouve, et
+    //  l etat d avant de la permission est rendu quoi qu il arrive.
+    const env = vapidAusEnv();
+    const erlaubnis = await pushErlaubnisSetzen(page);
+    //  24.09.2026 (relecture) — LE FAIT, PAS LA TENTATIVE. `setPermission`
+    //  peut rendre sans erreur et laisser la page lire « default » : cliquer
+    //  alors ouvrirait la question que personne ne clique (BLOCKED au bout de
+    //  45 s, sous une fausse cause), ou rendrait un refus traduit que la
+    //  recette classerait mal. On relit donc la permission dans la page.
+    if (erlaubnis.danach !== "granted") {
+      erlaubnis.zurueck = await pushErlaubnisZurueck(page, erlaubnis);
+      return { statut: "BLOCKED", lu: { sek: { chips: sek.chips, knoepfe: sek.knoepfe, text: sek.text }, erlaubnis },
+        grund: `l'écran offre le geste (${aktiv ? "« aktiv »" : "« inaktiv »"}), mais la permission Notification relue dans la page à ${erlaubnis.origine} est « ${erlaubnis.danach} », pas « granted » : l'instrument ${erlaubnis.gesetzt ? `l'a posée par ${erlaubnis.weg}, sans effet sur la page` : `n'a pas pu la poser (${erlaubnis.fehler || "raison non rendue"})`}. Un clic ouvrirait une question que personne ne clique. RIEN n'a été cliqué ; permission ${erlaubnis.zurueck && erlaubnis.zurueck.ok ? `rendue (${erlaubnis.zurueck.rendu})` : erlaubnis.zurueck && erlaubnis.zurueck.noetig === false ? "non touchée" : `NON rendue (${(erlaubnis.zurueck && erlaubnis.zurueck.fehler) || "?"})`}` };
     }
-    const fehler = toastFehler(toasts);
-    //  24.09.2026 — LE SERVICE PUSH DU NAVIGATEUR. `pushManager.subscribe` a
-    //  besoin du service push de Chrome ; un Chrome sans lui (headless)
-    //  rejette avec « Registration failed - push service … » (AbortError),
-    //  que PushOptIn rend tel quel en toast `err`. Ce n est ni l app ni la cle :
-    //  c est l instrument, et il se nomme.
-    const pushDienst = !!(fehler && /push service|registration failed|aborterror/i.test(fehler.text));
-    return { statut: "BLOCKED", lu,
-      grund: pushDienst
-        ? `l'activation a été demandée et CE navigateur n'a pas de service push (« ${fehler.text} », toast ${fehler.typ}) : un Chrome headless ne s'abonne pas. La clé et la permission ne sont pas en cause ; l'acte se joue dans une fenêtre réelle du profil du joueur`
-        : fehler
-          ? `l'activation a été demandée et le navigateur a refusé : « ${fehler.text} » (toast ${fehler.typ}). L'écran dit vrai ; l'acte demande une permission que ce profil Chrome n'a pas (paramètres du site du staging › Notifications)`
-          : `après le clic, la carte ne porte toujours pas « aktiv » (`+"`.st-chip.genehmigt`"+`) et rend « ${(nach.hinweise || [])[0] || nach.text} » : la permission ou la clé VAPID manque` };
+    let res;
+    try {
+      res = aktiv ? await pushPaarUmgekehrt(page, sek, env) : await pushPaar(page, sek, env);
+    } finally {
+      erlaubnis.zurueck = await pushErlaubnisZurueck(page, erlaubnis);
+    }
+    //  La permission rendue est un reglage de l INSTRUMENT (une surcharge du
+    //  protocole, qui vit ce que vit ce Chrome), pas une donnee du monde : son
+    //  echec se dit dans `lu.erlaubnis.zurueck` et ne touche pas le verdict.
+    //  C est la distinction du 23.09 : remettre le MONDE garde le verdict,
+    //  ranger son propre outil ne le garde pas. L appareil, lui, est juge :
+    //  chaque chemin de pushPaar / pushPaarUmgekehrt relit son abonnement.
+    res.lu = { ...(res.lu || {}), erlaubnis, cle_env: env ? { abdruck: abdruck(env) } : "absente de .env : la cle servie n'est pas comparee" };
+    return res;
   },
 
   // ----------------------------------------------------------

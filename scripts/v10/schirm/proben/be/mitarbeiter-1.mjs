@@ -2301,7 +2301,14 @@ export const GESTE = {
     try {
       const ctx = page.browserContext();
       const origine = new URL(o.base).origin;
-      if (ctx && ctx.overridePermissions) await ctx.overridePermissions(origine, ["geolocation"]);
+      //  24.09.2026 — `setPermission` n accorde QUE la geolocalisation.
+      //  `overridePermissions` refuse tout ce qu il ne nomme pas
+      //  (Browser.grantPermissions, puppeteer-core 25.5), et ce refus tenait
+      //  jusqu a la fin du lauf : mitarbeiter-push (S20, joue apres ce S13)
+      //  aurait lu « verweigert » et accuse le profil du joueur. L ancien
+      //  appel reste le repli d un puppeteer sans setPermission.
+      if (ctx && typeof ctx.setPermission === "function") await ctx.setPermission(origine, { permission: { name: "geolocation" }, state: "granted" });
+      else if (ctx && ctx.overridePermissions) await ctx.overridePermissions(origine, ["geolocation"]);
       await page.setGeolocation({ latitude: lat, longitude: lon, accuracy: 20 });
       position = { ok: true, lat: latText, lon };
     } catch (e) {

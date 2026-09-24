@@ -379,7 +379,11 @@ const AKTIONEN = {
     let gpsOk = null, msgAvant = null;
     try {
       const ctx = page.browserContext ? page.browserContext() : page.browser().defaultBrowserContext();
-      await ctx.overridePermissions(new URL(page.url()).origin, ["geolocation"]);
+      //  24.09.2026 — la geolocalisation SEULE : `overridePermissions` refuse
+      //  tout ce qu il ne nomme pas (notifications comprises) jusqu a la fin
+      //  de la session. L ancien appel reste le repli sans setPermission.
+      if (typeof ctx.setPermission === "function") await ctx.setPermission(new URL(page.url()).origin, { permission: { name: "geolocation" }, state: "granted" });
+      else await ctx.overridePermissions(new URL(page.url()).origin, ["geolocation"]);
       await page.setGeolocation({ latitude: 49.4875, longitude: 8.4660 });
       const avantToast = await F.toastLire(page);
       msgAvant = avantToast.length;
@@ -396,7 +400,11 @@ const AKTIONEN = {
     let gpsIndispo = null;
     try {
       const ctx = page.browserContext ? page.browserContext() : page.browser().defaultBrowserContext();
-      await ctx.overridePermissions(new URL(page.url()).origin, []);
+      //  24.09.2026 — le REFUS de la geolocalisation, et d elle seule. Ce
+      //  chemin joue exprès le refus : `clearPermissionOverrides` la rendrait
+      //  « prompt » (une question que personne ne clique), il ne convient pas.
+      if (typeof ctx.setPermission === "function") await ctx.setPermission(new URL(page.url()).origin, { permission: { name: "geolocation" }, state: "denied" });
+      else await ctx.overridePermissions(new URL(page.url()).origin, []);
       const avantToast = await F.toastLire(page);
       const n0 = avantToast.length;
       await F.notfallStandortCliquer(page);

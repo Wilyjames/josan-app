@@ -43,14 +43,21 @@ Les migrations sont testées sur PGlite (Postgres) — ordre garanti. La baselin
 - Custom Access Token Hook : copier `profiles.rolle` dans le claim JWT `user_role` (les RLS s'en servent). Auth → Hooks.
 - TTL access token 10 min ; révocation des refresh tokens sur `aktiv=false`/changement de rôle.
 
-### 5. Push (VAPID) — Edge Function push-dispatch (toi)
+### 5. Push (VAPID) — la chaîne push (toi)
 ```
-npx web-push generate-vapid-keys        # génère public + private
-supabase secrets set VAPID_PUBLIC_KEY=... VAPID_PRIVATE_KEY=... VAPID_SUBJECT=mailto:... PUSH_DISPATCH_SECRET=...
-supabase functions deploy push-dispatch
+node scripts/v10/balayage/push-schluessel-setzen.mjs beide --anwenden
+node scripts/v10/balayage/rz-fonction-deployer.mjs <monde> push-dispatch --no-verify-jwt
 supabase functions deploy admin-accounts
 ```
-Mettre la clé **publique** VAPID aussi dans `VITE_VAPID_PUBLIC_KEY` (`.env` local — cuite au build).
+Le premier geste génère la paire VAPID dans le processus, pose `VAPID_PUBLIC_KEY`,
+`VAPID_PRIVATE_KEY` et `VAPID_SUBJECT` en secrets des deux projets sans jamais les
+imprimer, et écrit la seule ligne `VITE_VAPID_PUBLIC_KEY` de `.env` (cuite au
+build, qui est unique pour les deux mondes).
+
+**Aucun secret d'appel à poser.** Depuis le 24.09.2026 l'horloge signe un
+horodatage lu par `push_dispatch_tor` ; `PUSH_DISPATCH_SECRET` n'existe plus.
+La chaîne complète (les deux migrations, l'interrupteur, la vérification) est
+décrite dans `supabase/functions/push-dispatch/README.md`.
 
 ### 6. Realtime & cron
 - Realtime : activer Broadcast privé (Realtime → Policies). Les topics sont `plan:{jahr}-{kw}`, `chat:{id}`, `user:{id}`, etc.

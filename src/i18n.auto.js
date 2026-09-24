@@ -7301,6 +7301,14 @@ export default {
     "Der Mitarbeiter fällt auf den Stundenlohn (Grundlohn) zurück: kein Fixgehalt, keine Soll-Stunden mehr.": "L'employé retombe sur le salaire horaire (Grundlohn) : plus de salaire fixe, plus d'heures prévues.",
     "Büro-Kondition entfernt": "Condition de bureau retirée",
     "keine Funktion hinterlegt": "aucune fonction enregistrée",
+  // 24.09.2026 — chaine push (decision de Wilfrid) : carte Benachrichtigungen honnete, test, Verlauf.
+    "Push-Benachrichtigungen sind auf diesem Server gerade nicht in Betrieb — die Glocke in der App zeigt weiterhin alles.": "Les notifications push ne fonctionnent pas pour le moment sur ce serveur — la cloche de l’app continue de tout afficher.",
+    "Testbenachrichtigung senden": "Envoyer une notification de test",
+    "Testbenachrichtigung angefordert — sie kommt in spätestens einer Minute.": "Notification de test demandée — elle arrive dans une minute au plus.",
+    "Push funktioniert auf diesem Gerät.": "Les notifications push fonctionnent sur cet appareil.",
+    "Aktivierung fehlgeschlagen": "Échec de l’activation",
+    "Push auf diesem Gerät eingeschaltet": "Push activé sur cet appareil",
+    "Push auf diesem Gerät ausgeschaltet": "Push désactivé sur cet appareil",
   },
   "en": {
     "Auf dunkel umschalten": "Switch to dark",
@@ -14598,6 +14606,14 @@ export default {
     "Der Mitarbeiter fällt auf den Stundenlohn (Grundlohn) zurück: kein Fixgehalt, keine Soll-Stunden mehr.": "The employee falls back to the hourly wage (Grundlohn): no fixed salary, no target hours.",
     "Büro-Kondition entfernt": "Office condition removed",
     "keine Funktion hinterlegt": "no role on file",
+  // 24.09.2026 — chaine push (decision de Wilfrid) : carte Benachrichtigungen honnete, test, Verlauf.
+    "Push-Benachrichtigungen sind auf diesem Server gerade nicht in Betrieb — die Glocke in der App zeigt weiterhin alles.": "Push notifications are not running on this server right now — the bell in the app still shows everything.",
+    "Testbenachrichtigung senden": "Send test notification",
+    "Testbenachrichtigung angefordert — sie kommt in spätestens einer Minute.": "Test notification requested — it will arrive within a minute.",
+    "Push funktioniert auf diesem Gerät.": "Push notifications work on this device.",
+    "Aktivierung fehlgeschlagen": "Activation failed",
+    "Push auf diesem Gerät eingeschaltet": "Push turned on for this device",
+    "Push auf diesem Gerät ausgeschaltet": "Push turned off for this device",
   },
   "tr": {
     "Auf dunkel umschalten": "Koyu moda geç",
@@ -21895,6 +21911,14 @@ export default {
     "Der Mitarbeiter fällt auf den Stundenlohn (Grundlohn) zurück: kein Fixgehalt, keine Soll-Stunden mehr.": "Çalışan saatlik ücrete (Grundlohn) döner: sabit maaş yok, hedef saat yok.",
     "Büro-Kondition entfernt": "Ofis koşulu kaldırıldı",
     "keine Funktion hinterlegt": "kayıtlı görev yok",
+  // 24.09.2026 — chaine push (decision de Wilfrid) : carte Benachrichtigungen honnete, test, Verlauf.
+    "Push-Benachrichtigungen sind auf diesem Server gerade nicht in Betrieb — die Glocke in der App zeigt weiterhin alles.": "Anlık bildirimler bu sunucuda şu anda çalışmıyor — uygulamadaki zil her şeyi göstermeye devam ediyor.",
+    "Testbenachrichtigung senden": "Test bildirimi gönder",
+    "Testbenachrichtigung angefordert — sie kommt in spätestens einer Minute.": "Test bildirimi istendi — en geç bir dakika içinde gelir.",
+    "Push funktioniert auf diesem Gerät.": "Anlık bildirimler bu cihazda çalışıyor.",
+    "Aktivierung fehlgeschlagen": "Etkinleştirme başarısız",
+    "Push auf diesem Gerät eingeschaltet": "Bu cihazda anlık bildirim açıldı",
+    "Push auf diesem Gerät ausgeschaltet": "Bu cihazda anlık bildirim kapatıldı",
   },
   "pl": {
     "Auf dunkel umschalten": "Przełącz na ciemny",
@@ -29193,6 +29217,14 @@ export default {
     "Der Mitarbeiter fällt auf den Stundenlohn (Grundlohn) zurück: kein Fixgehalt, keine Soll-Stunden mehr.": "Pracownik wraca do stawki godzinowej (Grundlohn): bez stałego wynagrodzenia, bez celu godzinowego.",
     "Büro-Kondition entfernt": "Warunek biurowy usunięty",
     "keine Funktion hinterlegt": "brak zapisanej funkcji",
+  // 24.09.2026 — chaine push (decision de Wilfrid) : carte Benachrichtigungen honnete, test, Verlauf.
+    "Push-Benachrichtigungen sind auf diesem Server gerade nicht in Betrieb — die Glocke in der App zeigt weiterhin alles.": "Powiadomienia push nie działają obecnie na tym serwerze — dzwonek w aplikacji nadal pokazuje wszystko.",
+    "Testbenachrichtigung senden": "Wyślij powiadomienie testowe",
+    "Testbenachrichtigung angefordert — sie kommt in spätestens einer Minute.": "Zamówiono powiadomienie testowe — dotrze najpóźniej w ciągu minuty.",
+    "Push funktioniert auf diesem Gerät.": "Powiadomienia push działają na tym urządzeniu.",
+    "Aktivierung fehlgeschlagen": "Aktywacja nie powiodła się",
+    "Push auf diesem Gerät eingeschaltet": "Włączono push na tym urządzeniu",
+    "Push auf diesem Gerät ausgeschaltet": "Wyłączono push na tym urządzeniu",
   },
   "ro": {
     "Auf dunkel umschalten": "Comută pe întunecat",
@@ -36490,5 +36522,13 @@ export default {
     "Der Mitarbeiter fällt auf den Stundenlohn (Grundlohn) zurück: kein Fixgehalt, keine Soll-Stunden mehr.": "Angajatul revine la salariul orar (Grundlohn): fără salariu fix, fără țintă de ore.",
     "Büro-Kondition entfernt": "Condiția de birou a fost eliminată",
     "keine Funktion hinterlegt": "nicio funcție înregistrată",
+  // 24.09.2026 — chaine push (decision de Wilfrid) : carte Benachrichtigungen honnete, test, Verlauf.
+    "Push-Benachrichtigungen sind auf diesem Server gerade nicht in Betrieb — die Glocke in der App zeigt weiterhin alles.": "Notificările push nu funcționează momentan pe acest server — clopoțelul din aplicație afișează în continuare totul.",
+    "Testbenachrichtigung senden": "Trimite o notificare de test",
+    "Testbenachrichtigung angefordert — sie kommt in spätestens einer Minute.": "Notificare de test solicitată — sosește în cel mult un minut.",
+    "Push funktioniert auf diesem Gerät.": "Notificările push funcționează pe acest dispozitiv.",
+    "Aktivierung fehlgeschlagen": "Activarea a eșuat",
+    "Push auf diesem Gerät eingeschaltet": "Push activat pe acest dispozitiv",
+    "Push auf diesem Gerät ausgeschaltet": "Push dezactivat pe acest dispozitiv",
   }
 };

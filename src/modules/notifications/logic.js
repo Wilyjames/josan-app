@@ -495,3 +495,34 @@ export function wendeStatusAn(list, status) {
       ...(s.ag ? { ablehnung_grund: s.ag } : {}) } : n;
   });
 }
+
+// ============================================================
+//  24.09.2026 — LE LIEN DU PUSH (chaîne push, décision de Wilfrid).
+//
+//  `public/sw.js` ouvre « /?notif=<id> » quand le doigt touche la
+//  notification du téléphone, et AUCUN code ne lisait ce paramètre : l'app
+//  s'ouvrait à sa page d'accueil comme si rien n'avait été désigné. Le
+//  paramètre est lu ici, et il PART de l'adresse : sans cela il survivrait à
+//  toute la session — rechargement, lien partagé — et rouvrirait la cloche
+//  sans que personne ne l'ait demandé.
+//
+//  Fonction PURE : elle ne touche ni `window` ni l'historique. Elle rend ce
+//  qu'il y a à faire, la cloche le fait. C'est ce qui la rend mesurable au
+//  banc (le harnais rend en HTML statique : aucun effet n'y tourne).
+// ============================================================
+export const TIEFLINK_PARAM = "notif";
+
+/**
+ * @param {string} href — l'adresse courante.
+ * @returns {{ id: string, adresse: string } | null} — l'avis désigné et
+ *   l'adresse DÉBARRASSÉE du paramètre (chemin + reste de la requête +
+ *   fragment), ou null s'il n'y a rien à faire.
+ */
+export function tieflinkLesen(href) {
+  let url;
+  try { url = new URL(String(href || "")); } catch { return null; }
+  const id = url.searchParams.get(TIEFLINK_PARAM);
+  if (!id) return null;
+  url.searchParams.delete(TIEFLINK_PARAM);
+  return { id, adresse: url.pathname + url.search + url.hash };
+}

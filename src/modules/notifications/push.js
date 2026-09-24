@@ -2,14 +2,28 @@
 //  Web Push côté client (PLAN-V2 §4.5/§5, phase P2).
 //
 //  subscribeToPush()     — permission → PushManager.subscribe (clé publique
-//                          VAPID depuis VITE_VAPID_PUBLIC_KEY) → upsert
-//                          push_subscriptions via le repository.
-//  unsubscribeFromPush() — désabonne le navigateur + supprime la ligne.
+//                          VAPID depuis VITE_VAPID_PUBLIC_KEY) → porte serveur
+//                          push_geraet_eintragen (avec consentement).
+//  unsubscribeFromPush() — retire la ligne serveur, PUIS désabonne le navigateur.
 //  getPushStatus()       — état pour la carte opt-in du profil.
+//  pushAbgleich()        — au chargement : l appareil deja abonne se fait
+//                          (re)connaitre du serveur, sans geste.
+//  pushAbmelden()        — au depart voulu : l appareil cesse d etre a ce compte.
+//  pushProbeSenden()     — une notification de test vers CET appareil seul.
+//
+//  24.09.2026, decision de Wilfrid (« Construire la chaine ») : la carte ne
+//  dit « aktiv » que si un envoi PEUT parvenir a cet appareil, c est a dire si
+//  quatre choses sont vraies ensemble, et chacune se relit :
+//    ① la cle est servie (le build porte VITE_VAPID_PUBLIC_KEY) ;
+//    ② le navigateur est abonne AVEC cette cle ;
+//    ③ le serveur connait CET appareil pour CE compte (la porte rend « aktiv ») ;
+//    ④ la chaine de CE monde vit (push_kette_bereit().bereit : horloge
+//       planifiee, secret present, tic recent, dernier tour reussi).
+//  Sinon : « nicht_bereit » (la chaine), ou « inaktiv » (le geste est offert).
+//  Avant ce jour, getPushStatus ne lisait que ② et le serveur ne savait rien.
 //
 //  Démo : pas de navigateur push ni de serveur — l'abonnement est simulé
 //  dans le backend démo du repository (banc de recette : la carte vit).
-//  Local/dev sans clé ou sans service worker : no-op propre (grund explicite).
 //
 //  Le format du payload poussé (bauePushPayload) est le MIROIR de celui de
 //  supabase/functions/push-dispatch/index.ts et de public/sw.js — les trois
@@ -20,6 +34,9 @@ import { notificationsRepository } from "./repository.js";
 import { prioNorm } from "./logic.js";
 
 export const DEMO_ENDPOINT = "demo:push";
+/** La memoire de l appareil : QUI y a consenti en dernier (un id de compte).
+ *  Une commodite locale, pas une preuve : le serveur tranche. */
+export const PUSH_INHABER_KEY = "josan:push:inhaber";
 
 // ---------------------------------------------------------------------------
 // Helpers purs (testables).
@@ -60,6 +77,30 @@ export function pushUrgency(prioritaet) {
   return "low";
 }
 
+/** Vrai si l abonnement a ete pris avec la cle `schluessel` (base64url).
+ *  Un navigateur qui ne dit pas sa cle (options absentes) est cru : le
+ *  serveur rendra « abgelehnt » si le service push le refuse. */
+export function schluesselPasst(sub, schluessel) {
+  const k = sub && sub.options && sub.options.applicationServerKey;
+  if (!k || !schluessel) return true;
+  const a = new Uint8Array(k);
+  const b = urlBase64ToUint8Array(schluessel);
+  if (a.length !== b.length) return false;
+  for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return false;
+  return true;
+}
+
+/** Les reponses de la porte serveur qui veulent dire « cet appareil est a moi ». */
+const IST_MEIN = new Set(["aktiv", "eingetragen", "uebernommen"]);
+export const istMeinGeraet = (zustand) => IST_MEIN.has(zustand);
+
+/** Le consentement tacite au chargement : personne n a consenti sur cet
+ *  appareil (un abonnement pris avant la chaine, du temps ou le serveur ne
+ *  savait rien), ou c est ce compte qui l a fait en dernier. */
+export function einwilligungVermutet(inhaber, profilId) {
+  return !inhaber || (!!profilId && inhaber === profilId);
+}
+
 // ---------------------------------------------------------------------------
 // Détection de support.
 // ---------------------------------------------------------------------------
@@ -74,9 +115,26 @@ export function pushSupport() {
   return "ok";
 }
 
+const vapid = () => import.meta.env.VITE_VAPID_PUBLIC_KEY;
+const ua = () => (typeof navigator !== "undefined" ? navigator.userAgent : null);
+function inhaberLesen() { try { return localStorage.getItem(PUSH_INHABER_KEY) || null; } catch { return null; } }
+function inhaberSetzen(id) { try { if (id) localStorage.setItem(PUSH_INHABER_KEY, id); } catch { /* stockage refuse */ } }
+function inhaberVergessen() { try { localStorage.removeItem(PUSH_INHABER_KEY); } catch { /* stockage refuse */ } }
+async function eigeneProfilId() {
+  try {
+    const { supabase } = await import("../../supabase.js");
+    const { data } = await supabase.auth.getSession();
+    return (data && data.session && data.session.user && data.session.user.id) || null;
+  } catch { return null; }
+}
+async function neuAbonnieren(reg, alt) {
+  if (alt) { try { await alt.unsubscribe(); } catch { /* deja parti */ } }
+  return reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: urlBase64ToUint8Array(vapid()) });
+}
+
 /**
  * État courant pour l'UI :
- * 'aktiv' | 'inaktiv' | 'verweigert' | 'unsupported' | 'kein_schluessel' | 'kein_sw'
+ * 'aktiv' | 'inaktiv' | 'verweigert' | 'unsupported' | 'kein_schluessel' | 'kein_sw' | 'nicht_bereit'
  */
 export async function getPushStatus() {
   if (DEMO) {
@@ -87,12 +145,74 @@ export async function getPushStatus() {
   if (Notification.permission === "denied") return "verweigert";
   const reg = await navigator.serviceWorker.getRegistration();
   if (!reg) return "kein_sw"; // dev local : sw.js n'est enregistré qu'en prod
+  const kette = await notificationsRepository.istPushKetteBereit();
+  if (!kette || kette.bereit !== true) return "nicht_bereit";
   const sub = await reg.pushManager.getSubscription();
-  return sub ? "aktiv" : "inaktiv";
+  if (!sub) return "inaktiv";
+  const r = await pushAbgleich({ reg, sub });
+  return r.zustand === "aktiv" ? "aktiv" : "inaktiv";
 }
 
 // ---------------------------------------------------------------------------
-// Abonnement / désabonnement.
+// Le rappel silencieux (chargement, rotation d adresse) et le depart.
+// ---------------------------------------------------------------------------
+
+/**
+ * L appareil deja abonne se fait (re)connaitre du serveur. Aucune question,
+ * aucune permission demandee : seulement si le navigateur porte deja un
+ * abonnement. Rend { zustand } : 'aktiv' | 'frei' | 'kein_abo' | … ; ne jette
+ * jamais (un rappel qui echoue ne doit rien casser au chargement).
+ * @param {{ reg?: any, sub?: any, profilId?: string, einwilligung?: boolean }} [opt]
+ */
+export async function pushAbgleich(opt = {}) {
+  if (DEMO) return { zustand: "demo" };
+  try {
+    const sup = pushSupport();
+    if (sup !== "ok") return { zustand: sup };
+    if (Notification.permission !== "granted") return { zustand: "keine_erlaubnis" };
+    const reg = opt.reg || (await navigator.serviceWorker.getRegistration());
+    if (!reg) return { zustand: "kein_sw" };
+    let sub = opt.sub || (await reg.pushManager.getSubscription());
+    if (!sub) return { zustand: "kein_abo" };
+    //  Une paire VAPID renouvelee : l abonnement d avant ne recevra plus rien.
+    //  La permission est deja donnee, se reabonner ne demande rien a personne.
+    if (!schluesselPasst(sub, vapid())) sub = await neuAbonnieren(reg, sub);
+    const profilId = opt.profilId || (await eigeneProfilId());
+    const einwilligung = opt.einwilligung === true || einwilligungVermutet(inhaberLesen(), profilId);
+    let zustand = await notificationsRepository.pushGeraetAbgleichen(sub.toJSON(), ua(), { einwilligung });
+    if (zustand === "abgelehnt") {
+      sub = await neuAbonnieren(reg, sub);
+      zustand = await notificationsRepository.pushGeraetAbgleichen(sub.toJSON(), ua(), { einwilligung });
+    }
+    if (istMeinGeraet(zustand)) { inhaberSetzen(profilId); return { zustand: "aktiv" }; }
+    return { zustand: zustand || "frei" };
+  } catch (e) {
+    return { zustand: "fehler", fehler: String((e && e.message) || e) };
+  }
+}
+
+/** Depart VOULU (bouton « Abmelden ») : la ligne serveur de cet appareil part
+ *  pendant que la session vit encore, puis l abonnement du navigateur, puis
+ *  la memoire locale. Le compte suivant sur cet appareil repart de zero. Ne
+ *  jette jamais : un depart ne se bloque pas sur le push. */
+export async function pushAbmelden() {
+  if (DEMO) return { ok: true, demo: true };
+  try {
+    if (pushSupport() === "unsupported") return { ok: true, nichts: true };
+    const reg = await navigator.serviceWorker.getRegistration();
+    const sub = reg && (await reg.pushManager.getSubscription());
+    if (!sub) { inhaberVergessen(); return { ok: true, nichts: true }; }
+    try { await notificationsRepository.deletePushSubscription(sub.endpoint); } catch { /* la session est peut-etre deja morte : le serveur liberera l appareil au prochain compte */ }
+    await sub.unsubscribe();
+    inhaberVergessen();
+    return { ok: true };
+  } catch (e) {
+    return { ok: false, grund: String((e && e.message) || e) };
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Abonnement / désabonnement (les gestes de la carte).
 // ---------------------------------------------------------------------------
 
 /** @returns {Promise<{ok:boolean, grund?:string, demo?:boolean}>} */
@@ -112,14 +232,15 @@ export async function subscribeToPush() {
   if (!reg) return { ok: false, grund: "kein_sw" };
 
   let sub = await reg.pushManager.getSubscription();
-  if (!sub) {
-    sub = await reg.pushManager.subscribe({
-      userVisibleOnly: true,
-      applicationServerKey: urlBase64ToUint8Array(import.meta.env.VITE_VAPID_PUBLIC_KEY),
-    });
+  if (sub && !schluesselPasst(sub, vapid())) sub = await neuAbonnieren(reg, sub);
+  if (!sub) sub = await neuAbonnieren(reg, null);
+  let zustand = await notificationsRepository.savePushSubscription(sub.toJSON(), ua());
+  if (zustand === "abgelehnt") {
+    sub = await neuAbonnieren(reg, sub);
+    zustand = await notificationsRepository.savePushSubscription(sub.toJSON(), ua());
   }
-  const ua = typeof navigator !== "undefined" ? navigator.userAgent : null;
-  await notificationsRepository.savePushSubscription(sub.toJSON(), ua);
+  if (!istMeinGeraet(zustand)) return { ok: false, grund: "server_" + (zustand || "leer") };
+  inhaberSetzen(await eigeneProfilId());
   return { ok: true };
 }
 
@@ -133,8 +254,22 @@ export async function unsubscribeFromPush() {
   const reg = await navigator.serviceWorker.getRegistration();
   const sub = reg && (await reg.pushManager.getSubscription());
   if (!sub) return { ok: true };
-  const endpoint = sub.endpoint;
+  //  Le SERVEUR d abord : si sa porte refuse, l exception remonte AVANT que le
+  //  navigateur soit desabonne, et la carte reste vraie (« aktiv », toast).
+  await notificationsRepository.deletePushSubscription(sub.endpoint);
   await sub.unsubscribe();
-  await notificationsRepository.deletePushSubscription(endpoint);
+  inhaberVergessen();
   return { ok: true };
+}
+
+/** Une notification de test vers CET appareil seul (bouton de la carte
+ *  « aktiv », et recette mitarbeiter-push). Les textes viennent de l ecran,
+ *  deja dans la langue du lecteur. Rend { ok, grund?, id? }. */
+export async function pushProbeSenden({ titel, text } = {}) {
+  if (DEMO) return notificationsRepository.pushProbeAnfordern(DEMO_ENDPOINT, titel, text);
+  if (pushSupport() !== "ok") return { ok: false, grund: pushSupport() };
+  const reg = await navigator.serviceWorker.getRegistration();
+  const sub = reg && (await reg.pushManager.getSubscription());
+  if (!sub) return { ok: false, grund: "kein_abo" };
+  return notificationsRepository.pushProbeAnfordern(sub.endpoint, titel, text);
 }
