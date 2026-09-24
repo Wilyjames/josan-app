@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-24T15:04:55.586Z",
+  "joue_le": "2026-09-24T18:07:19.611Z",
   "rapport": "VT2609-RZ-einsatzleiter-rz-be-einsatzleiter.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-einsatzleiter --filtre rz-be-einsatzleiter",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -29,13 +29,13 @@
         },
         {
           "ok": false,
-          "phrase": "6 erreur(s) console qu'aucune declaration n'attendait — la premiere : Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen"
+          "phrase": "8 erreur(s) console qu'aucune declaration n'attendait — la premiere : Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen"
         }
       ],
       "mesures": {
         "build_beim_start": {
-          "serviert": "B3JW7-Cp",
-          "seite": "B3JW7-Cp",
+          "serviert": "CUeptk42",
+          "seite": "CUeptk42",
           "nachgeladen": 0
         },
         "sprache": {
@@ -47,25 +47,25 @@
         "sw_ruhe": {
           "ok": true,
           "navigiert": false,
-          "s": 0.2,
+          "s": 0.1,
           "stand": {
-            "seite": "B3JW7-Cp",
-            "marke": "muxti1cjsacmq",
-            "servi": "B3JW7-Cp",
+            "seite": "CUeptk42",
+            "marke": "muxthz03jvbm9",
+            "servi": "CUeptk42",
             "sw": "da",
             "aktiv": true,
             "installing": false,
             "waiting": false,
-            "build": "B3JW7-Cp",
+            "build": "CUeptk42",
             "kontrolliert": true
           },
-          "servi": "B3JW7-Cp",
-          "wie": "service worker au build de la page (B3JW7-Cp)"
+          "servi": "CUeptk42",
+          "wie": "service worker au build de la page (CUeptk42)"
         },
         "ladewache_geschlossen": {
           "geschlossen": true,
           "wo": "anfang",
-          "seit_navigation_ms": 6033,
+          "seit_navigation_ms": 1603,
           "geprueft": 1,
           "x": 242,
           "y": 75,
@@ -227,7 +227,7 @@
               "relu_s": 0,
               "schreibungen": {
                 "ok": true,
-                "sekunden": 17.8,
+                "sekunden": 0,
                 "inFlight": 0
               },
               "ok": true
@@ -322,7 +322,7 @@
           },
           "schreibungen": {
             "ok": true,
-            "sekunden": 12.2,
+            "sekunden": 0,
             "inFlight": 0
           },
           "lu": {
@@ -431,7 +431,7 @@
           "fehlen": [],
           "ok": true,
           "grund": "",
-          "laesst_im_monde": "trois Kästen « BE-EL2 … » (jeudi et vendredi de la semaine du geste ; le Probekasten aussi le samedi, m01 seul, pour la Freigabe-Probe), m01/m02 confirmes a leur place sur leurs Schichten du moyeu (source « telefon », motif VT2609 BE-EL2 · be-hub-bestaetigung · 2026-10-07 · Probe 20260924T150459), l A-Nummer BE-EL2-A1 (elle entre dans les « unbekannte Nummern » des Projekte tant que le Kasten vit), le Kunde « Fwd » sur le jeudi (un nom de KUNDEN_STANDARD : il fait naitre le groupe du Baustellen-Register que pm-baustellen-uebernehmen consomme, il s en va avec le Kasten, et il n ajoute RIEN au Kundenstamm), les cloches de nouvelle Schicht et de confirmation chez ces hommes. Retrait : `beHubAbbauen`, a la toute fin. Et la maison d essai « BE-UK be-hub-fg 2026-10-07 #n » (0 € par mois, aucun contrat, adresse Luisenplatz 1, 64283 Darmstadt) ou m01 et m02 sont loges le seul jeudi du Probekasten (depart commun de la Fahrgemeinschaft), avec la cloche « Unterkunft zugewiesen » chez chacun ; retiree par `beHubAbbauen` (🗑 de la maison, qui emporte ses sejours)."
+          "laesst_im_monde": "trois Kästen « BE-EL2 … » (jeudi et vendredi de la semaine du geste ; le Probekasten aussi le samedi, m01 seul, pour la Freigabe-Probe), m01/m02 confirmes a leur place sur leurs Schichten du moyeu (source « telefon », motif VT2609 BE-EL2 · be-hub-bestaetigung · 2026-10-07 · Probe 20260924T180726), l A-Nummer BE-EL2-A1 (elle entre dans les « unbekannte Nummern » des Projekte tant que le Kasten vit), le Kunde « Fwd » sur le jeudi (un nom de KUNDEN_STANDARD : il fait naitre le groupe du Baustellen-Register que pm-baustellen-uebernehmen consomme, il s en va avec le Kasten, et il n ajoute RIEN au Kundenstamm), les cloches de nouvelle Schicht et de confirmation chez ces hommes. Retrait : `beHubAbbauen`, a la toute fin. Et la maison d essai « BE-UK be-hub-fg 2026-10-07 #n » (0 € par mois, aucun contrat, adresse Luisenplatz 1, 64283 Darmstadt) ou m01 et m02 sont loges le seul jeudi du Probekasten (depart commun de la Fahrgemeinschaft), avec la cloche « Unterkunft zugewiesen » chez chacun ; retiree par `beHubAbbauen` (🗑 de la maison, qui emporte ses sejours)."
         },
         "geste:BE|einsatzleiter|einsatzleiter-unbest-erinnern": {
           "statut": "BLOCKED",
@@ -478,13 +478,11 @@
           "be": [
             "einsatzleiter-unbest-erinnern"
           ]
-        },
-        "schreibungen_vor_schliessen": {
-          "sekunden": 13.3,
-          "noch_in_flug": 0
         }
       },
       "console_erreurs": [
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
         "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
         "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
         "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
@@ -504,7 +502,7 @@
     "lebt": true,
     "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
     "zustand": "angemeldet",
-    "sekunden": 1,
+    "sekunden": 4.2,
     "gesehen": {
       "seitenleiste": true,
       "maApp": false,
@@ -526,7 +524,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-24T15:39:19.000Z",
+    "echeance": "2026-09-24T18:49:42.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"

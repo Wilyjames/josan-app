@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-24T12:28:26.999Z",
+  "joue_le": "2026-09-24T18:44:33.440Z",
   "rapport": "VT2609-RZ-verwaltung-rz-be-verwaltung.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-verwaltung --filtre rz-be-verwaltung",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -26,8 +26,8 @@
       ],
       "mesures": {
         "build_beim_start": {
-          "serviert": "CHFQuPkj",
-          "seite": "CHFQuPkj",
+          "serviert": "CUeptk42",
+          "seite": "CUeptk42",
           "nachgeladen": 0
         },
         "sprache": {
@@ -36,28 +36,29 @@
           "nachher": "de",
           "grund": "déjà dans cette langue"
         },
+        "kontext_zerstoert": 1,
         "sw_ruhe": {
           "ok": true,
-          "navigiert": false,
-          "s": 0.6,
+          "navigiert": true,
+          "s": 317.2,
           "stand": {
-            "seite": "CHFQuPkj",
-            "marke": "muxthzhhuv8d1",
-            "servi": "CHFQuPkj",
+            "seite": "CUeptk42",
+            "marke": "muxtor3g5xriu",
+            "servi": "CUeptk42",
             "sw": "da",
             "aktiv": true,
             "installing": false,
             "waiting": false,
-            "build": "CHFQuPkj",
+            "build": "CUeptk42",
             "kontrolliert": true
           },
-          "servi": "CHFQuPkj",
-          "wie": "service worker au build de la page (CHFQuPkj)"
+          "servi": "CUeptk42",
+          "wie": "service worker au build de la page (CUeptk42)"
         },
         "ladewache_geschlossen": {
           "geschlossen": true,
           "wo": "anfang",
-          "seit_navigation_ms": 10494,
+          "seit_navigation_ms": 313748,
           "geprueft": 1,
           "x": 242,
           "y": 75,
@@ -114,14 +115,10 @@
           "be": [
             "verwaltung-sperrregel"
           ]
-        },
-        "schreibungen_vor_schliessen": {
-          "sekunden": 10.3,
-          "noch_in_flug": 0
         }
       },
       "console_erreurs": [],
-      "ladungen": 2
+      "ladungen": 3
     }
   ],
   "verdict": "ROUGE",
@@ -133,7 +130,7 @@
     "lebt": true,
     "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
     "zustand": "angemeldet",
-    "sekunden": 11.3,
+    "sekunden": 3.8,
     "gesehen": {
       "seitenleiste": true,
       "maApp": false,
@@ -155,7 +152,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-24T13:28:30.000Z",
+    "echeance": "2026-09-24T19:44:41.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"
@@ -175,12 +172,12 @@
   },
   "takt_couloir_a_min": 180,
   "ladungen": {
-    "app": 3,
+    "app": 4,
     "garde": 1,
     "fremd": 0,
     "sondes_die_luden": 1,
-    "je_sonde": 2,
-    "hochrechnung_je_tag": 24,
+    "je_sonde": 3,
+    "hochrechnung_je_tag": 32,
     "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
     "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
   }

@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-24T15:12:45.387Z",
+  "joue_le": "2026-09-24T18:08:17.528Z",
   "rapport": "VT2609-RZ-lnb-rz-be-lnb.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-lnb --filtre rz-be-lnb",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -42,8 +42,8 @@
       ],
       "mesures": {
         "build_beim_start": {
-          "serviert": "B3JW7-Cp",
-          "seite": "B3JW7-Cp",
+          "serviert": "CUeptk42",
+          "seite": "CUeptk42",
           "nachgeladen": 0
         },
         "sprache": {
@@ -55,25 +55,25 @@
         "sw_ruhe": {
           "ok": true,
           "navigiert": false,
-          "s": 0,
+          "s": 0.1,
           "stand": {
-            "seite": "B3JW7-Cp",
-            "marke": "muxti7l67ilef",
-            "servi": "B3JW7-Cp",
+            "seite": "CUeptk42",
+            "marke": "muxti5aka0dl8",
+            "servi": "CUeptk42",
             "sw": "da",
             "aktiv": true,
             "installing": false,
             "waiting": false,
-            "build": "B3JW7-Cp",
+            "build": "CUeptk42",
             "kontrolliert": true
           },
-          "servi": "B3JW7-Cp",
-          "wie": "service worker au build de la page (B3JW7-Cp)"
+          "servi": "CUeptk42",
+          "wie": "service worker au build de la page (CUeptk42)"
         },
         "ladewache_geschlossen": {
           "geschlossen": true,
           "wo": "anfang",
-          "seit_navigation_ms": 8940,
+          "seit_navigation_ms": 8230,
           "geprueft": 1,
           "x": 242,
           "y": 75,
@@ -132,15 +132,15 @@
               "VT2609-B06 Nürnberg : Sammelrechnung (mehrere Baustellen)"
             ],
             "kpi": {
-              "OHNE LN": "38",
-              "OHNE RE": "41",
+              "OHNE LN": "39",
+              "OHNE RE": "42",
               "ZU PRÜFEN": "2",
-              "KOMPLETT (LN & RE)": "0/44",
-              "ZUGEORDNET": "3/42",
+              "KOMPLETT (LN & RE)": "0/45",
+              "ZUGEORDNET": "3/43",
               "VORSCHLÄGE (1:1)": "0",
               "MANUELL (STORNO/SAMMEL)": "23",
               "ABGELEHNT": "0",
-              "OHNE RECHNUNG": "16"
+              "OHNE RECHNUNG": "17"
             },
             "eigene_kaesten": []
           },
@@ -164,15 +164,15 @@
               "VT2609-B03 Karlsruhe NR. RE-VT2609-9003-N1 2600,00 € · im Register · manuell · LN-Management RE ✓ ✕ aufheben"
             ],
             "kpi": {
-              "OHNE LN": "38",
-              "OHNE RE": "41",
+              "OHNE LN": "39",
+              "OHNE RE": "42",
               "ZU PRÜFEN": "2",
-              "KOMPLETT (LN & RE)": "0/44",
-              "ZUGEORDNET": "3/42",
+              "KOMPLETT (LN & RE)": "0/45",
+              "ZUGEORDNET": "3/43",
               "VORSCHLÄGE (1:1)": "0",
               "MANUELL (STORNO/SAMMEL)": "23",
               "ABGELEHNT": "0",
-              "OHNE RECHNUNG": "16"
+              "OHNE RECHNUNG": "17"
             },
             "eigene_kaesten": []
           },
@@ -198,10 +198,10 @@
             "aus_tour_vorher": false,
             "woche": "KW 41 · 05.10-11.10.26",
             "kpi_vorher": {
-              "OHNE LN": "38",
-              "OHNE RE": "41",
+              "OHNE LN": "39",
+              "OHNE RE": "42",
               "ZU PRÜFEN": "2",
-              "KOMPLETT (LN & RE)": "0/44",
+              "KOMPLETT (LN & RE)": "0/45",
               "TANKBELEGE GESAMT": "29",
               "OHNE KASTEN": "1",
               "BAUSTELLENKÄSTEN BELEGT": "28"
@@ -213,7 +213,7 @@
               "bestaetigt_mit": "Zuordnung aufheben",
               "karte": "⛽ — BELEG 0,07 € OHNE KASTEN 🛠 Baustellenkasten zuordnen ⬇ öffnen 🗑 Datei löschen",
               "notiz_weg": true,
-              "dauer_s": 7.6
+              "dauer_s": 1
             },
             "knopfe_der_karte": [
               "🛠 Baustellenkasten zuordnen",
@@ -232,7 +232,7 @@
               "kasten_cle": "05.10-11.10.26|14",
               "notiz": "BE-LNB3 TB 2026-10-07 manuell",
               "zeile": "⛽ — 0,07 € 📝 „BE-LNB3 TB 2026-10-07 manuell“ ✎ ändern ⬇ öffnen ✕ aufheben",
-              "dauer_s": 2.1
+              "dauer_s": 0.5
             },
             "zeitraum": {
               "knopf": "Zuordnen",
@@ -269,19 +269,20 @@
                 "🛠 BE-EL2 ANFORDERUNGSKASTEN 2026-10-07 · 1 TAGE",
                 "🛠 BE-EL2 LNB-POSTFACH 2026-10-07 · 1 TAGE",
                 "🛠 BE-EL2 LNB-RECHNUNG 2026-10-07 · 1 TAGE",
-                "🛠 BE-EL2 LNB-TAG-ZIEL 2026-10-07 · 1 TAGE",
-                "🛠 BAUSTELLE 34 · 1 TAGE",
+                "🛠 BAUSTELLE 33 · 1 TAGE",
+                "🛠 BE-EL2 LNB-ERHALTEN 2026-10-07 · 1 TAGE",
                 "🛠 BE-EL2 LNB-AKZEPTIEREN 2026-10-07 · 1 TAGE",
                 "🛠 BE-EL2 LNB-ZURUECKNEHMEN 2026-10-07 · 1 TAGE",
                 "🛠 BE-EL2 LNB-ENTKOPPELN 2026-10-07 · 1 TAGE",
+                "🛠 BE-EL2 LNB-TAG-QUELLE 2026-10-07 · 1 TAGE",
+                "🛠 BE-EL2 LNB-TAG-ZIEL 2026-10-07 · 1 TAGE",
                 "🛠 BE-EL2 LNB-HOCHLADEN 2026-10-07 · 1 TAGE",
-                "🛠 BE-EL2 LNB-ERHALTEN 2026-10-07 · 1 TAGE",
                 "🛠 BE-EL2 LNB-AUFHEBEN 2026-10-07 · 1 TAGE",
                 "🛠 BE-EL2 LNB-BOX-QUELLE 2026-10-07 · 1 TAGE",
                 "🛠 BE-EL2 LNB-BOX-ZIEL 2026-10-07 · 1 TAGE"
               ],
               "kaesten": [
-                "🛠 Baustelle 34",
+                "🛠 Baustelle 33",
                 "🛠 BE-EL2 Anforderungskasten 2026-10-07",
                 "🛠 BE-EL2 LNB-Akzeptieren 2026-10-07",
                 "🛠 BE-EL2 LNB-Aufheben 2026-10-07",
@@ -292,6 +293,7 @@
                 "🛠 BE-EL2 LNB-Hochladen 2026-10-07",
                 "🛠 BE-EL2 LNB-Postfach 2026-10-07",
                 "🛠 BE-EL2 LNB-Rechnung 2026-10-07",
+                "🛠 BE-EL2 LNB-Tag-Quelle 2026-10-07",
                 "🛠 BE-EL2 LNB-Tag-Ziel 2026-10-07",
                 "🛠 BE-EL2 LNB-Zuruecknehmen 2026-10-07",
                 "🛠 BE-EL2 Probekasten 2026-10-07",
@@ -326,7 +328,7 @@
               ],
               "notiz": "BE-LNB3 TB 2026-10-07 zeitraum",
               "zeile": "⛽ — 0,07 € 📝 „BE-LNB3 TB 2026-10-07 zeitraum“ ✎ ändern ⬇ öffnen ✕ aufheben",
-              "dauer_s": 1.6
+              "dauer_s": 0
             },
             "anr": {
               "knopf": "Zuordnen",
@@ -346,12 +348,12 @@
                 "🛠 VT2609-B01 Frankfurt"
               ],
               "zeile": "⛽ — 0,07 € 📝 „BE-LNB3 TB 2026-10-07 anr“ ✎ ändern ⬇ öffnen ✕ aufheben",
-              "dauer_s": 1
+              "dauer_s": 0.5
             },
             "retrait_final": {
               "knopf": "✕ aufheben",
               "frage": "Zuordnung des Tankbelegs aufheben?",
-              "dauer_s": 1
+              "dauer_s": 0.5
             },
             "datei_loeschen": {
               "gespielt": false,
@@ -360,11 +362,11 @@
             },
             "verlauf": [
               "⛽ Tankbeleg-Zuordnung aufgehoben · VT2609-B01 Frankfurt Grund: BE-LNB3 lnb-tankbeleg retrait final du Tankbeleg d essai 2026-10-07 · Tankbeleg p-rolle-lnb@josan",
-              "⛽ Tankbeleg per A-Nummer zugeordnet Tankbeleg p-rolle-lnb@josan-test.invalid · 7.10.2026, 10:03:37",
-              "⛽ Tankbeleg per Leistungszeitraum zugeordnet Tankbeleg p-rolle-lnb@josan-test.invalid · 7.10.2026, 10:03:10",
+              "⛽ Tankbeleg per A-Nummer zugeordnet Tankbeleg p-rolle-lnb@josan-test.invalid · 7.10.2026, 10:01:02",
+              "⛽ Tankbeleg per Leistungszeitraum zugeordnet Tankbeleg p-rolle-lnb@josan-test.invalid · 7.10.2026, 10:00:57",
               "⛽ Tankbeleg einem Baustellenkasten zugeordnet · VT2609-B01 Frankfurt „BE-LNB3 TB 2026-10-07 manuell“ · Tankbeleg p-rolle-lnb@josan-test.invalid · 7.10.2026, 10:",
               "⛽ Tankbeleg-Zuordnung aufgehoben · VT2609-B01 Frankfurt Grund: BE-LNB3 lnb-tankbeleg retrait de la Zuordnung du Tankbeleg d essai 2026-10-07 · Tankbeleg p-rolle",
-              "⛽ Tankbeleg per A-Nummer zugeordnet Tankbeleg p-rolle-lnb@josan-test.invalid · 7.10.2026, 10:01:24"
+              "⛽ Tankbeleg per A-Nummer zugeordnet Tankbeleg p-rolle-lnb@josan-test.invalid · 7.10.2026, 10:00:34"
             ],
             "freigeben_verwerfen": {
               "am_bildschirm": "seulement sur une ligne « ⏳ » (proposition machine), jamais sur la piece d essai",
@@ -475,7 +477,7 @@
     "lebt": true,
     "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
     "zustand": "angemeldet",
-    "sekunden": 2.9,
+    "sekunden": 1.1,
     "gesehen": {
       "seitenleiste": true,
       "maApp": false,
@@ -497,7 +499,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-24T16:01:54.000Z",
+    "echeance": "2026-09-24T19:05:32.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"

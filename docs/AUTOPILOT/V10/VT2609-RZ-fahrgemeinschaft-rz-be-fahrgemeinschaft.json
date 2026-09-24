@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-24T15:06:28.929Z",
+  "joue_le": "2026-09-24T17:32:19.284Z",
   "rapport": "VT2609-RZ-fahrgemeinschaft-rz-be-fahrgemeinschaft.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-fahrgemeinschaft --filtre rz-be-fahrgemeinschaft",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -9,344 +9,25 @@
     {
       "nom": "rz-be-fahrgemeinschaft",
       "origine": "VT2609 · bloc BE (BE-PLAN.json, profil fahrgemeinschaft)",
-      "verdict": "ROUGE",
-      "assertions": [
-        {
-          "ok": true,
-          "phrase": "session connectée"
-        },
-        {
-          "ok": true,
-          "phrase": "Administrator actif"
-        },
-        {
-          "ok": true,
-          "phrase": "BE|fahrgemeinschaft|fg-fahrer-wechseln · Vorschläge › 🔁 Fahrer wechseln : PASS"
-        },
-        {
-          "ok": false,
-          "phrase": "6 erreur(s) console qu'aucune declaration n'attendait — la premiere : Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen"
-        }
-      ],
-      "mesures": {
-        "build_beim_start": {
-          "serviert": "B3JW7-Cp",
-          "seite": "B3JW7-Cp",
-          "nachgeladen": 0
-        },
-        "sprache": {
-          "gesetzt": false,
-          "vorher": "de",
-          "nachher": "de",
-          "grund": "déjà dans cette langue"
-        },
-        "sw_ruhe": {
-          "ok": true,
-          "navigiert": false,
-          "s": 0.4,
-          "stand": {
-            "seite": "B3JW7-Cp",
-            "marke": "muxti2xz7d0v3",
-            "servi": "B3JW7-Cp",
-            "sw": "da",
-            "aktiv": true,
-            "installing": false,
-            "waiting": false,
-            "build": "B3JW7-Cp",
-            "kontrolliert": true
-          },
-          "servi": "B3JW7-Cp",
-          "wie": "service worker au build de la page (B3JW7-Cp)"
-        },
-        "ladewache_geschlossen": {
-          "geschlossen": true,
-          "wo": "anfang",
-          "seit_navigation_ms": 4037,
-          "geprueft": 1,
-          "x": 242,
-          "y": 106,
-          "ziel": "DIV.content",
-          "druck_auf": "DIV.content",
-          "unveraendert": {
-            "adresse": true,
-            "fokus": true,
-            "fenster": true
-          }
-        },
-        "bloc-be": {
-          "profil": "fahrgemeinschaft",
-          "gefragt": 1,
-          "bekannt": 18
-        },
-        "navi_wahl_unterkunft_fahrten_fahrgemeinschaft": {
-          "wo": "gruppe",
-          "imGruppe": 2,
-          "imMenu": 16
-        },
-        "ladewache_geschlossen_2": {
-          "geschlossen": true,
-          "wo": "navi",
-          "seit_navigation_ms": 6950,
-          "geprueft": 1,
-          "x": 242,
-          "y": 75,
-          "ziel": "DIV.content",
-          "druck_auf": "DIV.content",
-          "unveraendert": {
-            "adresse": true,
-            "fokus": true,
-            "fenster": true
-          }
-        },
-        "geste:BE|fahrgemeinschaft|fg-fahrer-wechseln": {
-          "statut": "PASS",
-          "lu": {
-            "tag": "2026-10-08",
-            "punkt": "VT2609-BE-FG1 2026-10-08 #1",
-            "vorbedingung": "equipage de la recette trouve « Bestätigt » (un lauf interrompu l a laisse) : le geste le rendra au repos",
-            "trouvee": {
-              "klasse": "wchip green",
-              "text": "BESTÄTIGT"
-            },
-            "alter_fahrer": "M04 Oliver Grant",
-            "mitfahrer": [
-              "M02 Emre Kaya"
-            ],
-            "kandidaten_moeglich": [
-              "M03 Camille Perrin",
-              "M09 Mehmet Yıldız",
-              "M11 Sarah Collins",
-              "M13 Piotr Zieliński",
-              "M01 Jonas Weber",
-              "M14 Stefan Huber",
-              "M05 Lukas Brandt",
-              "M07 Kamil Nowak"
-            ],
-            "ohne_schein_moeglich": [
-              "M02 Emre Kaya",
-              "M04 Oliver Grant",
-              "M06 Andrei Popescu",
-              "M08 Léa Martin",
-              "M10 Tobias Reim",
-              "M12 Ioana Dumitru",
-              "M15 Burak Şahin"
-            ],
-            "bord": {
-              "kandidat": "M06 Andrei Popescu",
-              "geste": "fahrer-wechseln",
-              "ok": false,
-              "gespielt": true,
-              "dauer_s": 2.1,
-              "fehler": "Kein Fahrer ohne Führerschein im Dossier — Führerschein fehlt. Im Fuhrpark ▸ Führerschein-Datenbank hinterlegen (Wortlaut 170).",
-              "boites": [
-                "Neuer Fahrer? (Name aus der Stammliste)",
-                "Warum wechselt der Fahrer? (Pflicht)"
-              ],
-              "grund": "l application refuse « fahrer-wechseln » : « Kein Fahrer ohne Führerschein im Dossier — Führerschein fehlt. Im Fuhrpark ▸ Führerschein-Datenbank hinterlegen (Wortlaut 170). »",
-              "karte": {
-                "id": "e82e9cc1-5e15-45d6-bc22-4d8dc8734179",
-                "status": {
-                  "klasse": "wchip green",
-                  "text": "BESTÄTIGT"
-                },
-                "fahrer": "M04 Oliver Grant",
-                "treffpunkt": "VT2609-BE-FG1 2026-10-08 #1",
-                "abfahrt": "08:00",
-                "personen": 2,
-                "warnzeilen": [],
-                "gesten": [
-                  "bestaetigung-zuruecknehmen",
-                  "fahrer-wechseln",
-                  "durchgefuehrt",
-                  "treffpunkt-aendern",
-                  "problem-melden",
-                  "beenden"
-                ]
-              },
-              "beweis": "« M06 Andrei Popescu » refuse par « Kein Fahrer ohne Führerschein im Dossier — Führerschein fehlt. Im Fuhrpark ▸ Führerschein-Datenbank hinterlegen (Wortlaut 170). » : la porte du permis se ferme, et le nom a bien ete apparie"
-            },
-            "versuche": [
-              {
-                "kandidat": "M03 Camille Perrin",
-                "geste": "fahrer-wechseln",
-                "ok": true,
-                "gespielt": true,
-                "dauer_s": 3.2,
-                "fehler": null,
-                "boites": [
-                  "Neuer Fahrer? (Name aus der Stammliste)",
-                  "Warum wechselt der Fahrer? (Pflicht)"
-                ],
-                "grund": "",
-                "karte": {
-                  "id": "e82e9cc1-5e15-45d6-bc22-4d8dc8734179",
-                  "status": {
-                    "klasse": "wchip green",
-                    "text": "BESTÄTIGT"
-                  },
-                  "fahrer": "M03 Camille Perrin",
-                  "treffpunkt": "VT2609-BE-FG1 2026-10-08 #1",
-                  "abfahrt": "08:00",
-                  "personen": 2,
-                  "warnzeilen": [],
-                  "gesten": [
-                    "bestaetigung-zuruecknehmen",
-                    "fahrer-wechseln",
-                    "durchgefuehrt",
-                    "treffpunkt-aendern",
-                    "problem-melden",
-                    "beenden"
-                  ]
-                }
-              }
-            ],
-            "gesetzt": {
-              "id": "e82e9cc1-5e15-45d6-bc22-4d8dc8734179",
-              "status": {
-                "klasse": "wchip green",
-                "text": "BESTÄTIGT"
-              },
-              "fahrer": "M03 Camille Perrin",
-              "treffpunkt": "VT2609-BE-FG1 2026-10-08 #1",
-              "abfahrt": "08:00",
-              "personen": 2,
-              "warnzeilen": [],
-              "gesten": [
-                "bestaetigung-zuruecknehmen",
-                "fahrer-wechseln",
-                "durchgefuehrt",
-                "treffpunkt-aendern",
-                "problem-melden",
-                "beenden"
-              ]
-            },
-            "equipage_intact": true,
-            "retrait": {
-              "geste": "fahrer-wechseln",
-              "ok": true,
-              "gespielt": true,
-              "dauer_s": 194.8,
-              "fehler": null,
-              "boites": [
-                "Neuer Fahrer? (Name aus der Stammliste)",
-                "Warum wechselt der Fahrer? (Pflicht)"
-              ],
-              "grund": "",
-              "karte": {
-                "id": "e82e9cc1-5e15-45d6-bc22-4d8dc8734179",
-                "status": {
-                  "klasse": "wchip green",
-                  "text": "BESTÄTIGT"
-                },
-                "fahrer": "M04 Oliver Grant",
-                "treffpunkt": "VT2609-BE-FG1 2026-10-08 #1",
-                "abfahrt": "08:00",
-                "personen": 2,
-                "warnzeilen": [],
-                "gesten": [
-                  "bestaetigung-zuruecknehmen",
-                  "fahrer-wechseln",
-                  "durchgefuehrt",
-                  "treffpunkt-aendern",
-                  "problem-melden",
-                  "beenden"
-                ]
-              }
-            },
-            "repos": {
-              "ok": true,
-              "grund": "",
-              "schritte": [
-                {
-                  "geste": "bestaetigung-zuruecknehmen",
-                  "ok": true,
-                  "gespielt": true,
-                  "dauer_s": 110.1,
-                  "fehler": null,
-                  "boites": [
-                    "Bestätigung zurücknehmen — warum? (Pflicht)"
-                  ],
-                  "grund": "",
-                  "karte": {
-                    "id": "e82e9cc1-5e15-45d6-bc22-4d8dc8734179",
-                    "status": {
-                      "klasse": "wchip amber",
-                      "text": "ÄNDERUNG ERFORDERLICH"
-                    },
-                    "fahrer": "M04 Oliver Grant",
-                    "treffpunkt": "VT2609-BE-FG1 2026-10-08 #1",
-                    "abfahrt": "08:00",
-                    "personen": 2,
-                    "warnzeilen": [
-                      "↩ Bestätigung zurückgenommen: VT2609-BE-FG1 2026-10-08 #1 : equipage de la recette rendu au repos apres fg-fahrer-wechseln (les deux hommes redeviennent libres). [BE-FG1/fg-fahrer-wechseln 2026-10-08 · 20260924T1506]"
-                    ],
-                    "gesten": [
-                      "wieder-aktivieren",
-                      "fahrer-wechseln"
-                    ]
-                  }
-                }
-              ],
-              "zustand": "ÄNDERUNG ERFORDERLICH"
-            },
-            "rechargement": {
-              "ok": true,
-              "grund": "",
-              "schreibungen": {
-                "ok": true,
-                "sekunden": 14.8,
-                "inFlight": 0
-              }
-            },
-            "nach_neuladen": {
-              "id": "e82e9cc1-5e15-45d6-bc22-4d8dc8734179",
-              "status": {
-                "klasse": "wchip amber",
-                "text": "ÄNDERUNG ERFORDERLICH"
-              },
-              "fahrer": "M04 Oliver Grant",
-              "treffpunkt": "VT2609-BE-FG1 2026-10-08 #1",
-              "abfahrt": "08:00",
-              "personen": 2,
-              "warnzeilen": [
-                "↩ Bestätigung zurückgenommen: VT2609-BE-FG1 2026-10-08 #1 : equipage de la recette rendu au repos apres fg-fahrer-wechseln (les deux hommes redeviennent libres). [BE-FG1/fg-fahrer-wechseln 2026-10-08 · 20260924T1506]"
-              ],
-              "gesten": [
-                "wieder-aktivieren",
-                "fahrer-wechseln"
-              ]
-            },
-            "beweis": "« M06 Andrei Popescu » refuse par « Kein Fahrer ohne Führerschein im Dossier — Führerschein fehlt. Im Fuhrpark ▸ Führerschein-Datenbank hinterlegen (Wortlaut 170). » : la porte du permis se ferme, et le nom a bien ete apparie ; puis conducteur passe de « M04 Oliver Grant » a « M03 Camille Perrin » sans toucher aux passagers (lu sans recharger), rendu par la meme porte ; la carte au repos est relue apres rechargement avec son conducteur d origine"
-          },
-          "grund": "",
-          "be": [
-            "fg-fahrer-wechseln"
-          ]
-        }
-      },
-      "console_erreurs": [
-        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
-        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
-        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
-        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
-        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
-        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen"
-      ],
-      "ladungen": 3
+      "verdict": "UEBERSPRUNGEN",
+      "assertions": [],
+      "mesures": {},
+      "console_erreurs": [],
+      "motif": "SANS MESURE : ecran INDECIS apres 312 s (etat « unentschieden »), JETON VALIDE dans le profil (jeton encore valide) — l'app n'a pas fini de se poser, la session n'est PAS declaree absente et aucun vert ne se rend sur ce lauf (K-1713)",
+      "ohne_messung": true
     }
   ],
-  "verdict": "ROUGE",
+  "verdict": "OHNE MESSUNG",
   "kamera": null,
-  "sitzung": "VIVANTE",
+  "sitzung": "UNBEKANNT",
   "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-fahrgemeinschaft",
   "sitzung_schirm": {
-    "gesetzt": true,
-    "lebt": true,
-    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
-    "zustand": "angemeldet",
-    "sekunden": 3.5,
+    "gesetzt": false,
+    "lebt": false,
+    "zustand": "unentschieden",
+    "sekunden": 312,
     "gesehen": {
-      "seitenleiste": true,
+      "seitenleiste": false,
       "maApp": false,
       "maOhneAkte": false,
       "profilwahl": false,
@@ -354,19 +35,20 @@
       "neuesPasswort": false,
       "keinZugang": false,
       "keinNetz": false,
-      "titel": "? · Guten Morgen 👋 · ✕"
+      "titel": "JOSAN · COCKPIT · WIRD GELADEN"
     },
     "profilwahlDurchschritten": false,
-    "lesefehler": null,
+    "lesefehler": "Execution context was destroyed, most likely because of a navigation.",
     "jetonLebt": true,
     "geplant_sekunden": 150,
-    "ohneMessung": false,
-    "sprungGrund": null
+    "ohneMessung": true,
+    "grund": "l'ecran n'a pas fini de se poser en 150 s (dernier etat lu : unentschieden, derniere lecture en erreur : Execution context was destroyed, most likely because of a navigation.)",
+    "sprungGrund": "SANS MESURE : ecran INDECIS apres 312 s (etat « unentschieden »), JETON VALIDE dans le profil (jeton encore valide) — l'app n'a pas fini de se poser, la session n'est PAS declaree absente et aucun vert ne se rend sur ce lauf (K-1713)"
   },
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-24T15:27:54.000Z",
+    "echeance": "2026-09-24T18:32:24.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"
@@ -384,14 +66,24 @@
     "durch_die_garde": false,
     "ladewache": null
   },
+  "ohne_messung": {
+    "warum": "SANS MESURE : ecran INDECIS apres 312 s (etat « unentschieden »), JETON VALIDE dans le profil (jeton encore valide) — l'app n'a pas fini de se poser, la session n'est PAS declaree absente et aucun vert ne se rend sur ce lauf (K-1713)",
+    "uebersprungen": 1,
+    "ohne_objekt": 0,
+    "ohne_objekt_sondes": [],
+    "daumen_ohne_zaehlung": [],
+    "gespielt": 0,
+    "geplant": 1,
+    "fuer_den_leser": "SANS MESURE n'est ni un vert ni un rouge de l'app : c'est un ROUGE D'INSTRUMENT. La Porte (P5/P7) et la ronde du couloir A ne deploient rien sur ce lauf et ne concluent rien de la production."
+  },
   "takt_couloir_a_min": 180,
   "ladungen": {
-    "app": 4,
-    "garde": 1,
+    "app": 2,
+    "garde": 2,
     "fremd": 0,
-    "sondes_die_luden": 1,
-    "je_sonde": 3,
-    "hochrechnung_je_tag": 32,
+    "sondes_die_luden": 0,
+    "je_sonde": 0,
+    "hochrechnung_je_tag": 16,
     "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
     "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
   }

@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-24T15:21:27.467Z",
+  "joue_le": "2026-09-24T18:11:08.939Z",
   "rapport": "VT2609-RZ-kraftstoff-rz-be-kraftstoff.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-kraftstoff --filtre rz-be-kraftstoff",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -56,16 +56,8 @@
           "phrase": "BE|kraftstoff|kraftstoff-rueckzahlung-wieder-oeffnen · Leitstand › Rückzahlungen › ↩ Rückzahlung wieder öffnen : BLOCKED — aucune quittance rouvrable ET reclosable a l identique (« ✓ ERLEDIGTE RÜCKZAHLUNGEN » : section absente, donc aucune). Ce geste NE FABRIQUE PAS sa quittance : solder une des 0 creance(s) ouverte(s) de l ecran ferait dire a l application qu un argent est rentre, enverrait au salarie « Rückzahlung verbucht … Danke! » et sortirait la creance de la file de recouvrement — un cas de la campagne perdu pour rien. Ce qui manque : une Rückzahlung deja soldee, c est-a-dire un cycle mene a son terme par la Verwaltung"
         },
         {
-          "ok": true,
-          "phrase": "BE|kraftstoff|kraftstoff-zuordnung-manuell · Leitstand › Zuordnung › 🛠 Zuordnen (rattacher un Tankbeleg à un chant : PASS"
-        },
-        {
           "ok": false,
           "phrase": "BE|kraftstoff|kraftstoff-zuordnung-auto · Leitstand › Zuordnung › 🔗 Vorschlag übernehmen / Alle automatischen V : BLOCKED — aucune carte au statut « auto » (pastille bleue) : la section « 🔗 AUTOMATISCH ZUORDENBAR (SCHICHT · MITARBEITER MIT AUTO) » n existe que si un Tankbeleg se rattache par la Schicht du Mitarbeiter mit Auto ou par le nom/adresse d un Baustellenkasten charge (logic.js, tankbelegAutoBaustelle)"
-        },
-        {
-          "ok": true,
-          "phrase": "BE|kraftstoff|kraftstoff-zuordnung-aufheben · Leitstand › Zuordnung › ✕ Zuordnung aufheben : PASS"
         },
         {
           "ok": false,
@@ -78,8 +70,8 @@
       ],
       "mesures": {
         "build_beim_start": {
-          "serviert": "B3JW7-Cp",
-          "seite": "B3JW7-Cp",
+          "serviert": "CUeptk42",
+          "seite": "CUeptk42",
           "nachgeladen": 0
         },
         "sprache": {
@@ -91,28 +83,28 @@
         "sw_ruhe": {
           "ok": true,
           "navigiert": false,
-          "s": 0.3,
+          "s": 0,
           "stand": {
-            "seite": "B3JW7-Cp",
-            "marke": "muxti1mr587uu",
-            "servi": "B3JW7-Cp",
+            "seite": "CUeptk42",
+            "marke": "muxthxdsfk2yi",
+            "servi": "CUeptk42",
             "sw": "da",
             "aktiv": true,
             "installing": false,
             "waiting": false,
-            "build": "B3JW7-Cp",
+            "build": "CUeptk42",
             "kontrolliert": true
           },
-          "servi": "B3JW7-Cp",
-          "wie": "service worker au build de la page (B3JW7-Cp)"
+          "servi": "CUeptk42",
+          "wie": "service worker au build de la page (CUeptk42)"
         },
         "ladewache_geschlossen": {
           "geschlossen": true,
           "wo": "anfang",
-          "seit_navigation_ms": 4395,
+          "seit_navigation_ms": 1351,
           "geprueft": 1,
           "x": 242,
-          "y": 106,
+          "y": 75,
           "ziel": "DIV.content",
           "druck_auf": "DIV.content",
           "unveraendert": {
@@ -123,7 +115,7 @@
         },
         "bloc-be": {
           "profil": "kraftstoff",
-          "gefragt": 13,
+          "gefragt": 11,
           "bekannt": 28
         },
         "geste:BE|kraftstoff|kraftstoff-annehmen": {
@@ -254,31 +246,6 @@
             "kraftstoff-rueckzahlung-wieder-oeffnen"
           ]
         },
-        "geste:BE|kraftstoff|kraftstoff-zuordnung-manuell": {
-          "statut": "PASS",
-          "lu": {
-            "vorbedingung": "aucune : une carte LIBRE au statut « pauschal » attendait son rattachement ; elle est detachee apres la mesure",
-            "tankbeleg": "⛽ M01 Jonas Weber",
-            "fahrt": "⭐ Material abholen · BE2609 mitarbeiter-kraftstoff-anfrage · BE-KS1-V",
-            "betrag": "0,00 €",
-            "status_vorher": "orange (Σ PAUSCHAL (ALLE BAUSTELLEN))",
-            "status_nach_dem_zuordnen": "gruen (🛠 MANUELL ZUGEORDNET)",
-            "baustellenkasten": "VT2609-B05 Darmstadt",
-            "ziel_beibehalten": true,
-            "note_relue": "BE-KS2 Zuordnung 2026-10-07 #ojigfams-1",
-            "note_vorher": null,
-            "zeile": "🛠 VT2609-B05 Darmstadt · 📝 „BE-KS2 Zuordnung 2026-10-07 #ojigfams-1“ · Kraftstoff · 07.10.26",
-            "carte": "⛽ M01 Jonas Weber ⭐ Material abholen · BE2609 mitarbeiter-kraftstoff-anfrage · BE-KS1-V 🛠 MANUELL ZUGEORDNET 0,00 € 🛠 VT2609-B05 Darmstadt · 📝 „BE-KS2 Zuordnung 2026-10-07 #ojigfams-1“ · Kraftstoff · 07.10.26 ✎ Zuordnung ändern ✕ Zuordnung aufheben",
-            "kosten_bewegt": "le temps de la mesure seulement : 0,00 € sont entres dans les Kosten de « VT2609-B05 Darmstadt », puis en sont ressortis",
-            "wieder_hergestellt": "oui : la carte a ete DETACHEE apres la mesure et retrouve son statut « pauschal » en 31.9 s (motif du detachement : « BE-KS2 Zuordnung der Vorbedingung aufgehoben 2026-10-07 #ojigfams-2 »)",
-            "toasts": "",
-            "dauer_s": 50
-          },
-          "grund": "",
-          "be": [
-            "kraftstoff-zuordnung-manuell"
-          ]
-        },
         "geste:BE|kraftstoff|kraftstoff-zuordnung-auto": {
           "statut": "BLOCKED",
           "lu": {
@@ -320,29 +287,6 @@
           "grund": "aucune carte au statut « auto » (pastille bleue) : la section « 🔗 AUTOMATISCH ZUORDENBAR (SCHICHT · MITARBEITER MIT AUTO) » n existe que si un Tankbeleg se rattache par la Schicht du Mitarbeiter mit Auto ou par le nom/adresse d un Baustellenkasten charge (logic.js, tankbelegAutoBaustelle)",
           "be": [
             "kraftstoff-zuordnung-auto"
-          ]
-        },
-        "geste:BE|kraftstoff|kraftstoff-zuordnung-aufheben": {
-          "statut": "PASS",
-          "lu": {
-            "vorbedingung": "le Tankbeleg de « ⛽ M01 Jonas Weber » (statut « pauschal ») a ete rattache a « VT2609-B05 Darmstadt » (note « BE-KS2 Vorbedingung Zuordnung 2026-10-07 #ojigfams-3 ») pour offrir un rattachement a defaire ; le detacher le rend a son statut « pauschal »",
-            "tankbeleg": "⛽ M01 Jonas Weber",
-            "fahrt": "⭐ Material abholen · BE2609 mitarbeiter-kraftstoff-anfrage · BE-KS1-V",
-            "betrag": "0,00 €",
-            "zeile_vorher": "🛠 VT2609-B05 Darmstadt · 📝 „BE-KS2 Vorbedingung Zuordnung 2026-10-07 #ojigfams-3“ · Kraftstoff · 07.10.26",
-            "status_vorher": "gruen (🛠 MANUELL ZUGEORDNET)",
-            "status_nachher": "orange (Σ PAUSCHAL (ALLE BAUSTELLEN)) = pauschal",
-            "zeile_nachher": "Nicht zuordenbar — Kosten werden pauschal auf alle Baustellen verteilt.",
-            "aufheben_motiv": "« BE-KS2 Zuordnung aufgehoben 2026-10-07 #ojigfams-4 » — pose dans le Grund obligatoire de « Zuordnung des Tankbelegs aufheben? », il se relit dans le Verlauf",
-            "fremde_zuordnung": "non : ce geste ne touche JAMAIS un rattachement humain — il ne saurait pas le remettre (ni le chantier, ni la note, ni le herkunft)",
-            "wieder_hergestellt": "oui : la carte fabriquee est revenue a son statut de depart « pauschal »",
-            "toasts": "",
-            "dauer_s": 42.7,
-            "bemerkung": "le Tankbeleg redevient « ohne Zuordnung » ou « automatisch zuordenbar » selon ce que le trajet permet encore de deduire"
-          },
-          "grund": "",
-          "be": [
-            "kraftstoff-zuordnung-aufheben"
           ]
         },
         "navi_wahl_planung_kraftstoff": {
@@ -422,10 +366,6 @@
           "be": [
             "kraftstoff-whatsapp-bericht"
           ]
-        },
-        "schreibungen_vor_schliessen": {
-          "sekunden": 16.4,
-          "noch_in_flug": 0
         }
       },
       "console_erreurs": [
@@ -446,7 +386,7 @@
     "lebt": true,
     "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
     "zustand": "angemeldet",
-    "sekunden": 1.4,
+    "sekunden": 1.1,
     "gesehen": {
       "seitenleiste": true,
       "maApp": false,
@@ -468,7 +408,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-24T15:33:16.000Z",
+    "echeance": "2026-09-24T18:38:17.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"
