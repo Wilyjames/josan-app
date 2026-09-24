@@ -145,8 +145,9 @@ const CSS = `
    plus au pied, comme les deux pages legales. Il reste visible AUSSI dans l app
    deja installee (Wilfrid, 24.09 : « sur la version mobile je ne vois pas App
    installieren ») : on y partage le lien et le QR code, on y prend le programme
-   pour le PC. La page reconnait l app installee et le dit. */
-.jg-mobile-credit{display:none}
+   pour le PC. La page reconnait l app installee et le dit. Sur un telephone,
+   la mention et les liens vivent SOUS la carte comme sur un ecran d ordinateur
+   (voir le bloc 560 px) ; le double du pied de carte est parti le 24.09. */
 .jg-lang{position:absolute;top:14px;right:14px;z-index:3;min-height:44px;padding:6px 10px;border-radius:10px;
   border:1px solid rgba(255,255,255,.18);background:rgba(10,21,35,.55);color:#D9E1EA;
   font-family:inherit;font-size:var(--fs-sm);font-weight:700;cursor:pointer;backdrop-filter:blur(6px)}
@@ -168,17 +169,26 @@ const CSS = `
 .jg-eye:hover{opacity:1}
 @media(max-width:560px){
   .jg-root{overflow-x:hidden!important;overflow-y:auto!important}
-  .jg-wrap{box-sizing:border-box;width:100%;min-height:100svh!important;padding:max(14px,env(safe-area-inset-top)) 12px max(18px,env(safe-area-inset-bottom))!important}
-  .jg-wrap>img{max-width:62vw;margin-bottom:8px!important}
-  .jg-wrap>h1{max-width:100%;line-height:.98!important}
-  .jg-wrap>p:first-of-type{margin-top:9px!important}
-  .jg-wrap>p:nth-of-type(2){margin-bottom:12px!important}
-  .jg-wrap>form{box-sizing:border-box;width:100%!important;max-width:380px!important;padding:18px!important}
-  .jg-tabs{margin-bottom:10px}
+  /* 24.09.2026 — Wilfrid : « le cadre du panel login est surdimensionne en
+     version mobile ». Une seule echelle sur un telephone : marges de 20 px,
+     carte de 340 px au plus et 16 px de rembourrage, logo et titre mesures,
+     et la mention avec ses trois liens SOUS la carte, petits, comme sur un
+     ecran d ordinateur (la carte les portait, d ou sa hauteur). La ligne
+     d explication sous le bouton (jg-hinweis) se tait ici : les deux champs se
+     nomment deja. Ne pas citer son texte dans ce commentaire : le banc K-1828
+     cherche sa PREMIERE occurrence dans le fichier pour lire sa couleur. Le
+     selecteur de langue prend la forme de pastille de la page /download. */
+  .jg-wrap{box-sizing:border-box;width:100%;min-height:100svh!important;padding:max(20px,env(safe-area-inset-top)) 20px max(16px,env(safe-area-inset-bottom))!important}
+  .jg-wrap>img{width:min(150px,40vw)!important;margin-bottom:10px!important}
+  .jg-wrap>h1{max-width:100%;font-size:clamp(34px,9.6vw,42px)!important;line-height:.98!important;letter-spacing:-1.2px!important}
+  .jg-wrap>p:first-of-type{margin:10px 0 2px!important;font-size:var(--fs-lg)!important}
+  .jg-wrap>p:nth-of-type(2){margin:0 0 18px!important;font-size:var(--fs-sm)!important}
+  .jg-wrap>form{box-sizing:border-box;width:100%!important;max-width:340px!important;padding:16px!important;border-radius:22px!important;box-shadow:0 24px 60px -24px rgba(0,0,0,.7)!important}
+  .jg-tabs{margin-bottom:12px}
   .jg-inp{box-sizing:border-box;width:100%}
-  .jg-mobile-credit{display:block;margin-top:2px;padding:0;color:rgba(255,255,255,.55);font-size:var(--fs-xs);line-height:1.5;text-align:center}
-  .jg-mobile-credit b{color:#D4BC85;font-weight:800}
-  .jg-desktop-credit{display:none}
+  .jg-hinweis{display:none}
+  .jg-desktop-credit{margin-top:14px!important}
+  .jg-lang{top:max(12px,env(safe-area-inset-top));right:12px;border-radius:999px;padding:6px 14px}
   /* 04.09.2026 · ronde RESPONSIVE (coquille) — loi du pouce L2 : sur un
      telephone, TOUT ce qu on touche sur cet ecran fait au moins 44 px.
      Les onglets, le lien « Passwort vergessen » et le selecteur de langue
@@ -835,10 +845,9 @@ export default function AuthGate() {
           {/* 03.09.2026 — K-1828 : cette ligne etait #7E8B9C, soit 3.27 contre le fond
               REELLEMENT compose sous elle (rgb(51,59,70)) pour un seuil de 4.5 a 12 px —
               il manquait 1.23. #C7D0DB rend 7.26 contre ce meme fond. */}
-          <div style={{ color: "#C7D0DB", fontSize: "var(--fs-sm)", marginTop: 12, lineHeight: 1.5 }}>
+          <div style={{ color: "#C7D0DB", fontSize: "var(--fs-sm)", marginTop: 12, lineHeight: 1.5 }} className="jg-hinweis">
             {tt("Anmeldung mit E-Mail und Passwort.")}
           </div>
-          <div className="jg-mobile-credit">© 2026 · Entwickelt von <b>Romuald Wilfrid Nya</b><br /><a className="jg-recht" href="/impressum">{tt("Impressum")}</a><a className="jg-recht" href="/datenschutz">{tt("Datenschutz")}</a><a className="jg-recht jg-app" href="/download/">{tt("App installieren")}</a></div>
         </form>
         <div className="jg-desktop-credit" style={{ color: "rgba(255,255,255,.55)", fontSize: "var(--fs-xs)", marginTop: 6, textAlign: "center", letterSpacing: ".02em", textShadow: "0 1px 8px rgba(0,0,0,.6)" }}>
           © {new Date().getFullYear()} · Entwickelt von <span style={{ color: "#D4BC85", fontWeight: 700 }}>Romuald Wilfrid Nya</span>

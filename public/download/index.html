@@ -184,22 +184,26 @@ b,strong{color:var(--ink); font-weight:700}
 .geraete{position:relative; width:100%; max-width:560px; aspect-ratio:560/500; justify-self:center}
 .halo{position:absolute; left:50%; top:48%; width:92%; aspect-ratio:1; transform:translate(-50%,-50%); border-radius:50%; background:radial-gradient(circle, rgba(212,188,133,.24) 0%, rgba(212,188,133,.06) 42%, transparent 70%)}
 .laptop{position:absolute; left:0; top:13%; width:80%; animation:schweben 9s ease-in-out -2s infinite}
-.l-schirm{position:relative; aspect-ratio:16/10.2; padding:2.2%; border-radius:16px 16px 5px 5px; background:linear-gradient(160deg,#3B4452 0%,#151B24 45%,#0B0F16 100%); box-shadow:inset 0 0 0 1px rgba(255,255,255,.12), 0 50px 100px -40px rgba(0,0,0,.95)}
+/* Les écrans prennent EXACTEMENT le format de la capture (16/10, 390/844) et le
+   cadre suit leur hauteur : plus aucun recadrage, l'image commence au bord
+   (Wilfrid : « la photo sur le téléphone n'est pas alignée et ne commence pas
+   au bord du tel »). */
+.l-schirm{position:relative; padding:2.2%; border-radius:16px 16px 5px 5px; background:linear-gradient(160deg,#3B4452 0%,#151B24 45%,#0B0F16 100%); box-shadow:inset 0 0 0 1px rgba(255,255,255,.12), 0 50px 100px -40px rgba(0,0,0,.95)}
 .l-schirm::before{content:""; position:absolute; top:1%; left:50%; width:5px; height:5px; margin-left:-2.5px; border-radius:50%; background:#2A3240}
-.l-app{height:100%; border-radius:6px; overflow:hidden; background:var(--navy)}
+.l-app{aspect-ratio:16/10; border-radius:6px; overflow:hidden; background:var(--navy)}
 .l-app img{display:block; width:100%; height:100%; object-fit:cover; object-position:center top}
 .l-basis{position:relative; height:13px; margin:0 -7%; border-radius:2px 2px 16px 16px; background:linear-gradient(180deg,#5A6372 0%,#2A303A 55%,#161A21 100%); box-shadow:0 30px 50px -18px rgba(0,0,0,.9)}
 .l-basis::before{content:""; position:absolute; top:0; left:50%; width:18%; height:5px; margin-left:-9%; border-radius:0 0 8px 8px; background:#1E232C}
 /* Téléphone récent : cadre titane sombre, bords fins, Dynamic Island, boutons
    latéraux, reflet ; à l'écran, l'app réelle comme sur le portable. */
-.telefon{position:absolute; right:1%; top:1%; width:35%; aspect-ratio:390/844; padding:2.3%;
+.telefon{position:absolute; right:1%; top:1%; width:35%; padding:1.1%;
   border-radius:17% / 7.9%;
   background:linear-gradient(135deg,#6E7785 0%,#2A303A 20%,#12161D 50%,#2A303A 80%,#6E7785 100%);
   box-shadow:inset 0 0 0 1px rgba(255,255,255,.28), inset 0 0 0 3px rgba(0,0,0,.6), 0 70px 120px -40px rgba(0,0,0,.95), 0 24px 70px -34px rgba(212,188,133,.45);
   animation:schweben 7s ease-in-out infinite}
 .telefon::before{content:""; position:absolute; right:-3px; top:25%; width:3px; height:11%; border-radius:0 3px 3px 0; background:linear-gradient(90deg,#2A303A,#8A93A1)}
 .telefon::after{content:""; position:absolute; left:-3px; top:18%; width:3px; height:6%; border-radius:3px 0 0 3px; background:linear-gradient(270deg,#2A303A,#8A93A1); box-shadow:0 38px 0 #555D69}
-.schirm{position:relative; height:100%; border-radius:14.6% / 6.8%; overflow:hidden; background:#000}
+.schirm{position:relative; aspect-ratio:390/844; border-radius:14.6% / 6.8%; overflow:hidden; background:#000}
 .schirm img{display:block; width:100%; height:100%; object-fit:cover}
 .insel{position:absolute; top:1.9%; left:50%; width:31%; height:3.6%; transform:translateX(-50%); border-radius:99px; background:#000; box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
 .glanz{position:absolute; inset:0; pointer-events:none; background:linear-gradient(118deg,rgba(255,255,255,.18) 0%,rgba(255,255,255,.05) 28%,transparent 42%)}
@@ -282,8 +286,8 @@ h2 em{font-style:italic; font-weight:500; padding-right:.08em; background:var(--
 }
 /* Les quatre appareils à la même hauteur (environ 210 px) : c'est elle qui
    donne l'équilibre d'une carte à l'autre, pas la largeur. */
-.g-phone{width:97px; aspect-ratio:390/844; padding:4px; border-radius:19px}
-.g-glas{position:relative; height:100%; overflow:hidden; border-radius:16px; background:#000}
+.g-phone{width:97px; padding:4px; border-radius:19px}
+.g-glas{position:relative; aspect-ratio:390/844; overflow:hidden; border-radius:16px; background:#000}
 .g-insel{position:absolute; top:6px; left:50%; width:32px; height:9px; transform:translateX(-50%); border-radius:99px; background:#000}
 .g-android{border-radius:15px}
 .g-android .g-glas{border-radius:11px}
@@ -297,12 +301,12 @@ h2 em{font-style:italic; font-weight:500; padding-right:.08em; background:var(--
 .g-knoepfe{display:flex; gap:7px; margin-left:auto}
 .g-knoepfe i{display:block; width:6px; height:6px; border:1px solid #8793A3; border-radius:1px}
 .g-knoepfe i:first-child{height:0; border-width:1px 0 0; margin-top:3px}
-.g-fenster > img{aspect-ratio:16/9.6}
+.g-fenster > img{aspect-ratio:16/10}
 .g-staender{position:relative; z-index:1; width:70px; height:24px; background:linear-gradient(180deg,#3A424E,#161B23); clip-path:polygon(38% 0,62% 0,68% 72%,100% 74%,100% 100%,0 100%,0 74%,32% 72%)}
 
 .g-macbook{width:88%; max-width:292px}
-.g-mac-schirm{position:relative; aspect-ratio:16/10.4; padding:5px 5px 7px; border-radius:11px 11px 3px 3px}
-.g-mac-schirm img{border-radius:4px}
+.g-mac-schirm{position:relative; padding:5px 5px 7px; border-radius:11px 11px 3px 3px}
+.g-mac-schirm img{aspect-ratio:16/10; height:auto; border-radius:4px}
 .g-notch{position:absolute; top:5px; left:50%; width:36px; height:7px; transform:translateX(-50%); border-radius:0 0 5px 5px; background:#12161D}
 .g-mac-basis{position:relative; height:9px; margin:0 -9%; border-radius:1px 1px 9px 9px; background:linear-gradient(180deg,#8C949F 0%,#4A515C 60%,#2A2F37 100%)}
 .g-mac-basis::before{content:""; position:absolute; top:0; left:50%; width:46px; height:3px; transform:translateX(-50%); border-radius:0 0 5px 5px; background:#3A414C}
@@ -480,15 +484,16 @@ h2 em{font-style:italic; font-weight:500; padding-right:.08em; background:var(--
   .held-text > .hinweis-leiste{order:4}
   .held-text > .cta{order:5}
   .held-text > .erkannt{order:6; justify-content:center}
-  .geraete{order:7; display:block; width:100%; max-width:440px; aspect-ratio:1/.92; margin:26px auto 0}
+  .geraete{order:7; display:block; width:100%; max-width:440px; aspect-ratio:1/.66; margin:26px auto 0}
   .held-text > .vertrauen{order:8}
-  /* Visuel centré (Wilfrid : « le Bild n'est pas centralisé ») : le portable au
-     milieu, le téléphone devant lui, au centre ; la bulle d'état se retire, les
-     atouts juste en dessous disent la même chose. */
-  .laptop{left:6%; width:88%; top:6%}
-  /* Assez large pour couvrir tout le titre du portable : plus étroit, on en
-     voyait dépasser « J » et « it » de part et d'autre. */
-  .telefon{right:auto; left:31%; width:38%; top:7%}
+  /* Le portable et le téléphone CÔTE À CÔTE, tous deux lisibles (Wilfrid : « la
+     capture à côté du téléphone n'est pas à sa place » quand le téléphone la
+     recouvrait). Le téléphone ne mord que sur le bord droit du portable, jamais
+     sur sa carte de connexion ; le groupe occupe toute la largeur, donc son
+     centre est celui de la page. La bulle d'état se retire, les atouts juste en
+     dessous disent la même chose. */
+  .laptop{left:0; width:80%; top:6%}
+  .telefon{right:0; left:auto; width:30%; top:0}
   .toast-deko{display:none}
   .vertrauen{justify-content:center; gap:10px 18px; margin-top:26px; padding-top:20px}
   .vertrauen li{font-size:13.5px}
@@ -571,14 +576,17 @@ h2 em{font-style:italic; font-weight:500; padding-right:.08em; background:var(--
   .erkannt{margin-top:8px; font-size:13px}
 
   .karte > .chip{right:18px}
-  .buehne{height:196px; margin:8px 8px 0; padding:26px 12px 22px}
+  /* 210 px : le MacBook (le plus haut des quatre) passe SOUS la pastille
+     Auto-Update au lieu de la toucher, et les quatre scènes gardent une seule
+     hauteur. */
+  .buehne{height:210px; margin:8px 8px 0; padding:38px 12px 22px}
   .buehne::after{bottom:14px}
   .buehne > .auto{top:10px; left:10px; padding:4px 9px; font-size:10.5px}
-  .g-phone{width:76px; border-radius:16px}
+  .g-phone{width:72px; border-radius:16px}
   .g-phone .g-glas{border-radius:13px}
   .g-monitor{max-width:214px}
   .g-staender{width:56px; height:18px}
-  .g-macbook{max-width:232px}
+  .g-macbook{max-width:218px}
   .k-koerper{gap:6px; padding:20px 20px 22px}
   .karte h3{font-size:25px}
   .k-meta{font-size:13px}
