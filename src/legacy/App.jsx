@@ -1251,6 +1251,47 @@ export default function App({account,onSignOut}={}){
   const setPsaq=(v)=>{setPsaqS(v);spiegelSchreiben("state:psaq",v);};
   const setAnwesen=(v)=>{setAnwesenS(v);spiegelSchreiben("state:anwesen",v);};
   // ============================================================
+  //  24.09.2026 — DEUX MELDUNGEN DE SUITE, ET LA SECONDE DISPARAISSAIT.
+  //
+  //  MESURE (campagne BE, `mitarbeiter-sakra-team`) : le Sakra pose « 🔴
+  //  abwesend » sur son coéquipier, puis « 🟢 anwesend ». L'écran montre les
+  //  deux, l'un après l'autre, et la recette les relit tous les deux. Après un
+  //  rechargement, la ligne relit « 🔴 » : la seconde Meldung n'a jamais existé
+  //  ailleurs que sur l'écran de celui qui l'a posée.
+  //
+  //  POURQUOI. `setAnwesen` (juste au-dessus) écrit l'objet ENTIER par
+  //  `spiegelSchreiben`, donc par `sSet` NU, hors file. La première écriture
+  //  est encore en vol quand la seconde part avec la MÊME version : le serveur
+  //  refuse (collision), `sSet` lève, `spiegelSchreiben` pose un toast et rend
+  //  `false`. Mais `anwesen` est un état React : `invalidateQueries` ne le
+  //  rattrape pas, et le bouton reste vert sur un serveur resté rouge. Trois
+  //  écrans écrivaient cette clef de cette façon.
+  //
+  //  LE REMÈDE EST CELUI DE `mutiereStammdaten` : une file par clef
+  //  (`sSeriell`, dix reprises) et la mutation rejouée sur la vérité FRAÎCHE.
+  //  Et on n'écrit plus un objet entier mais UNE entrée : à la reprise, ce que
+  //  l'autre plume vient de poser n'est pas écrasé — seule la case touchée est
+  //  reposée. Si les dix reprises échouent, l'écran redevient la vérité du
+  //  serveur (plus jamais un vert qui ment) et l'appelant reçoit l'erreur.
+  // ============================================================
+  const mutiereAnwesen=useCallback((id,wert)=>{
+    const k=clean(id);
+    if(!k)return Promise.reject(new TypeError("Anwesenheit ohne Schlüssel"));
+    setAnwesenS(a=>({...(a||{}),[k]:wert}));
+    return sSeriell("state:anwesen",async()=>{
+      const frisch=(await sGet("state:anwesen",{}))||{};
+      const neu={...frisch,[k]:wert};
+      await sSet("state:anwesen",neu);
+      setAnwesenS(neu);
+      return neu;
+    }).catch(async(e)=>{
+      try{const frisch=(await sGet("state:anwesen",{}))||{};setAnwesenS(frisch||{});}
+      catch{/* le message d'origine reste le vrai */}
+      toast(tt(schreibFehlerText(e)),"err");
+      throw e;
+    });
+  },[toast]);
+  // ============================================================
   //  03.09.2026 (17 h) — R16 · A14, GARDE DU n°307 : « ZÉRO RÉ-ÉCRITURE AU
   //  REPOS, MESURABLE AU RÉSEAU ».
   //
@@ -1771,7 +1812,7 @@ export default function App({account,onSignOut}={}){
   const shared={data,wi,setWi,antraege,setAntraege,hinweise,setHinweise,conf,setConf,waState,setWaState,
     msgs,setMsgs,lohn,setLohn,fin,setFin,fuelwk,setFuelwk,lohnAb,setLohnAb,abschluss,setAbschluss,
     qualis,setQualis,rechnreg,setRechnreg,lnState,setLnState,ist,setIst,verf,setVerf,
-    brett,setBrett,brettAck,setBrettAck,psaq,setPsaq,anwesen,setAnwesen,ui,setUi,setUiWieImHaus,setUiStandard,toast,setStammdaten,mutiereStammdaten,clearWeeks,importSharePoint,demoOn,setDemoMode,updateWeek};
+    brett,setBrett,brettAck,setBrettAck,psaq,setPsaq,anwesen,setAnwesen,mutiereAnwesen,ui,setUi,setUiWieImHaus,setUiStandard,toast,setStammdaten,mutiereStammdaten,clearWeeks,importSharePoint,demoOn,setDemoMode,updateWeek};
 
   setActiveLang((screen==="ma"&&session?.name)
     // n°322 : la LANGUE de l'homme se perdait sur une espace — il lisait son
@@ -3328,7 +3369,7 @@ function Dispo(props){
             board Unbestaetigt depuis S38 : sans ce fil, la Geschäftsführung
             ouvrait le domaine au Lohn et l'écran n'en savait rien. */}
         {view==="durchfuehrung"&&(week?<DurchfuehrungBoard week={week} data={data} drole={drole} toast={props.toast}
-          ist={props.ist} anwesen={props.anwesen} setIst={props.setIst} setAnwesen={props.setAnwesen}
+          ist={props.ist} anwesen={props.anwesen} setIst={props.setIst} setAnwesen={props.setAnwesen} mutiereAnwesen={props.mutiereAnwesen}
           schreibRechte={(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null}/>:<KeineWoche go={go}/>)}
         {/* ============================================================
             04.09.2026, ronde ABC (liste A ①, S61) — LE FIL DE CHANTIER AVAIT
@@ -13470,7 +13511,7 @@ function MaGrosseWarnung({data,name,me}){
   </div>);
 }
 
-function MA({data,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise,conf,setConf,msgs,setMsgs,lohn,setStammdaten,toast,onHome,qualis,setQualis,lnState,setLnState,ist,setIst,psaq,setPsaq,anwesen,setAnwesen,verf,setVerf,ui,setUi,setUiWieImHaus,viewAs}){
+function MA({data,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise,conf,setConf,msgs,setMsgs,lohn,setStammdaten,toast,onHome,qualis,setQualis,lnState,setLnState,ist,setIst,psaq,setPsaq,anwesen,setAnwesen,mutiereAnwesen,verf,setVerf,ui,setUi,setUiWieImHaus,viewAs}){
   const[tab,setTab]=useState("plan");
   // n°303 · Wortlaut 162 — LA VUE EMPRUNTÉE REGARDE, ELLE N'AGIT PAS.
   // Une seule autorité : `roles.js#maAnsichtSchreibrecht`. Ce drapeau
@@ -13777,7 +13818,7 @@ function MA({data,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise,conf,se
       {tab==="plan"&&<MaPlan data={data} name={name} wi={wi} setWi={setWi} week={week} me={me}
         hinweise={hinweise} conf={conf} setConf={setConf} abs={abs} toast={toast} msgs={msgs} setMsgs={setMsgs}
         lnState={lnState} setLnState={setLnState} ist={ist} setIst={setIst} psaq={psaq} setPsaq={setPsaq}
-        anwesen={anwesen} setAnwesen={setAnwesen} schichtZiel={schichtZiel} nurLesen={nurLesen}/>}
+        anwesen={anwesen} setAnwesen={setAnwesen} mutiereAnwesen={mutiereAnwesen} schichtZiel={schichtZiel} nurLesen={nurLesen}/>}
       {tab==="stunden"&&<MaStunden data={data} name={name}/>}
       {tab==="chat"&&<MaChat data={data} name={name} me={me} msgs={msgs} setMsgs={setMsgs} toast={toast} viewAs={viewAs} nurLesen={nurLesen}/>}
       {/* 12.09.2026 — LE LIVRE DU SALARIÉ N'EST PLUS CHEZ LE SALARIÉ.
@@ -14148,7 +14189,7 @@ function MaFahrzeugPanel({me,toast,sichtbar,fzDeepId,onFzConsumed,nurLesen=false
 }
 
 // ---------- MA · PLAN ----------
-function MaPlan({data,name,wi,setWi,week,me,hinweise,conf,setConf,abs,toast,msgs,setMsgs,lnState,setLnState,ist,setIst,psaq,setPsaq,anwesen,setAnwesen,schichtZiel,nurLesen=false}){
+function MaPlan({data,name,wi,setWi,week,me,hinweise,conf,setConf,abs,toast,msgs,setMsgs,lnState,setLnState,ist,setIst,psaq,setPsaq,anwesen,setAnwesen,mutiereAnwesen,schichtZiel,nurLesen=false}){
   // n°303 · Wortlaut 162 — l'onglet Plan portait 17 boutons ARMÉS et aucun
   // `disabled` (recensement du 20.08). Ils deviennent inertes ; la semaine,
   // les Schichten, l'équipe, le Treffpunkt, la PSA, les statuts restent lus.
@@ -14510,7 +14551,9 @@ function MaPlan({data,name,wi,setWi,week,me,hinweise,conf,setConf,abs,toast,msgs
                   return(<span className="anw-btns">
                     {[["unterwegs","🚗"],["vorort","🟢"],["feierabend","🏁"]].map(([s,ic])=>(
                       <button key={s} className={"anw"+(a&&a.st===s?" on":"")} {...gesperrt}
-                        onClick={()=>{if(nurLesen)return sperrHinweis();setAnwesen({...anwesen,[e.id]:{st:s,ts:new Date().toISOString(),name}});}}>{ic} {s==="vorort"?tt("vor Ort"):tt(s)}</button>))}
+                        onClick={()=>{if(nurLesen)return sperrHinweis();
+                          // 24.09 : par la file, et par ENTREE (voir `mutiereAnwesen`).
+                          mutiereAnwesen(e.id,{st:s,ts:new Date().toISOString(),name}).catch(()=>{});}}>{ic} {s==="vorort"?tt("vor Ort"):tt(s)}</button>))}
                   </span>);})()}
               </div>
               {/* Bloc 7 (mission 48) : « Le SAKRA doit pouvoir signaler les
@@ -14544,8 +14587,10 @@ function MaPlan({data,name,wi,setWi,week,me,hinweise,conf,setConf,abs,toast,msgs
                           <button key={s} className={"anw"+(st2===s?" on":"")} {...gesperrt}
                             onClick={()=>{if(nurLesen)return sperrHinweis();
                               const vorher2=(a2&&typeof a2==="object")?a2:null;
-                              setAnwesen({...anwesen,[k2.id]:{st:s,ts:new Date().toISOString(),name,von:"sakra",
-                                grund:(s==="abwesend"&&vorher2&&vorher2.grund)||null}});
+                              // 24.09 : par la file, et par ENTREE. Deux Meldungen de
+                              // suite tiennent desormais toutes les deux (mitarbeiter-sakra-team).
+                              mutiereAnwesen(k2.id,{st:s,ts:new Date().toISOString(),name,von:"sakra",
+                                grund:(s==="abwesend"&&vorher2&&vorher2.grund)||null}).catch(()=>{});
                               /* 06.09.2026 — decision 38 : chaque Meldung du Sakra laisse
                                  sa ligne de Verlauf (qui, quand, qui est absent). La regle
                                  vit a la porte du depot ; l ecran ne fait que l appeler,

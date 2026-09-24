@@ -235,7 +235,9 @@ describe("décision 38 ④ — le téléphone appelle la porte du dépôt", () =
     // `praesenzVergleich` lit `anwesen[tag_bi_d_pi]` = `e.id` ; le Sakra écrit
     // `anwesen[k2.id]`. Une seule et même case — c'est ce qui rend le motif
     // de l'Einsatzleitung effaçable, et donc ce qu'il fallait protéger.
-    expect(TEAM).toMatch(/setAnwesen\(\{\.\.\.anwesen,\[k2\.id\]:/);
+    // 24.09 (n°449) : la plume s'appelle `mutiereAnwesen` et pose UNE entrée
+    // par la file de `state:anwesen` — la CASE, elle, n'a pas bougé d'un octet.
+    expect(TEAM).toMatch(/mutiereAnwesen\(k2\.id,\{/);
     expect(TEAM).toMatch(/if\(nurLesen\)return sperrHinweis\(\);/);
   });
 });

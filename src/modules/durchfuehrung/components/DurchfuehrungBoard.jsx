@@ -46,7 +46,7 @@ function Kpi({ l, v, c }) {
 }
 
 export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist = {}, anwesen = {},
-  setIst, setAnwesen, schreibRechte = null }) {
+  setIst, setAnwesen, mutiereAnwesen = null, schreibRechte = null }) {
   const df = useDurchfuehrung(week);
   const [ausfallFuer, setAusfallFuer] = useState(null); // schichtKey+name en cours de saisie
   // §5.2 — sur un mois CLOS, « Durchgeführt » n'est plus un simple clic :
@@ -589,7 +589,7 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
         {/* `sec-b` : la respiration commune a toutes les sections. */}
         <div className="sec-b">
           <PraesenzKontrolle week={week} drole={drole} ist={ist} anwesen={anwesen}
-            setIst={setIst} setAnwesen={setAnwesen} toast={toast}
+            setIst={setIst} setAnwesen={setAnwesen} mutiereAnwesen={mutiereAnwesen} toast={toast}
             schreibRechte={schreibRechte || (sd && sd.schreibrechte) || null}/>
         </div>
       </section>

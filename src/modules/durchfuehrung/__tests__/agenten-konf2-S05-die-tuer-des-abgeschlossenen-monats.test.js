@@ -214,7 +214,9 @@ describe("S05 KONF2 ③ — l'écran porte bien le nouvel ordre", () => {
     // Le banc `agenten-szenario-s05-praesenz-grund-und-spur` tient déjà ce
     // mot : on ne l'a pas desserré en déplaçant la garde.
     const iRegel = PKX.indexOf("praesenzGrundFehler(s, grund)");
-    const iSchreiben = PKX.indexOf("setAnwesen({ ...anwesen,");
+    // 24.09 : l'écriture passe par la file (`anwesenSchreiben` → `mutiereAnwesen`).
+    // Ce que ce banc tient est l'ORDRE, pas le nom de la plume.
+    const iSchreiben = PKX.indexOf("anwesenSchreiben(pk, {");
     expect(iRegel).toBeGreaterThan(0);
     expect(iRegel).toBeLessThan(iSchreiben);
   });
@@ -250,7 +252,8 @@ describe("S05 KONF2 ④ — la troisième porte : la Meldung du Sakra", () => {
     // le Sakra écrit `anwesen[k2.id]`. Une seule et même case.
     const KL = lies("../../ln/klaerung.js");
     expect(KL).toMatch(/const anw = anwesen\[`\$\{week\.tag\}_\$\{e\.block\}_\$\{e\.tag\}_\$\{e\.pi\}`\]/);
-    expect(TEAM).toMatch(/setAnwesen\(\{\.\.\.anwesen,\[k2\.id\]:/);
+    // 24.09 (n°449) : même case, autre plume — `mutiereAnwesen(k2.id, …)`.
+    expect(TEAM).toMatch(/mutiereAnwesen\(k2\.id,\{/);
   });
 
   it("le motif de l'Einsatzleitung n'est plus effacé par le pointage du Sakra", () => {

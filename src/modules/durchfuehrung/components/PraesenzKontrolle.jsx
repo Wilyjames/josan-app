@@ -39,7 +39,14 @@ const STATUS_FARBE = {
 };
 
 export default function PraesenzKontrolle({ week, drole, ist = {}, anwesen = {},
-  setAnwesen, setIst, toast, schreibRechte = null }) {
+  setAnwesen, mutiereAnwesen = null, setIst, toast, schreibRechte = null }) {
+  // 24.09.2026 — l'écriture passe par la file de `state:anwesen` et pose UNE
+  // entrée (App.jsx `mutiereAnwesen`) : deux constats de suite tenaient l'un
+  // sur l'écran et l'autre nulle part. Repli sur l'ancienne plume tant qu'un
+  // appelant ne donne pas la file (LnManagementView la rend en lecture).
+  const anwesenSchreiben = (pk, wert) => (typeof mutiereAnwesen === "function"
+    ? mutiereAnwesen(pk, wert).catch(() => {})
+    : setAnwesen({ ...anwesen, [pk]: wert }));
   // §14.2 — meme matrice que la Durchfuehrung : une seule liste de profils.
   // ============================================================
   //  06.09.2026 · ORDRE DE WILFRID (03 h 15) — « ce module doit egalement
@@ -518,9 +525,8 @@ export default function PraesenzKontrolle({ week, drole, ist = {}, anwesen = {},
               const fehler = praesenzGrundFehler(s, grund);
               if (fehler) { toast && toast(tt(fehler), "warn"); return; }
             }
-            setAnwesen({ ...anwesen,
-              [pk]: { st: s, ts: new Date().toISOString(), name: akteur || drole,
-                grund: grund || null } });
+            anwesenSchreiben(pk, { st: s, ts: new Date().toISOString(),
+              name: akteur || drole, grund: grund || null });
             // Mois clos : `korrekturFreigabe` a déjà écrit sa ligne
             // `korrektur_*` — en ajouter une seconde ferait deux traces pour
             // un seul fait.

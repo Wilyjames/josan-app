@@ -141,7 +141,8 @@ describe("S05 ③ — l'écran appelle bien la règle, et il écrit sa trace", (
 
   it("la porte du motif est appelée AVANT l'écriture du magasin", () => {
     const iRegel = PKX.indexOf("praesenzGrundFehler(s, grund)");
-    const iSchreiben = PKX.indexOf("setAnwesen({ ...anwesen,");
+    // 24.09 : la plume s'appelle `anwesenSchreiben` (file de `state:anwesen`).
+    const iSchreiben = PKX.indexOf("anwesenSchreiben(pk, {");
     expect(iRegel).toBeGreaterThan(0);
     expect(iSchreiben).toBeGreaterThan(0);
     expect(iRegel).toBeLessThan(iSchreiben);
