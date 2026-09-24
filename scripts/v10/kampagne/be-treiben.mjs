@@ -95,6 +95,23 @@ const TOUS = [...new Set(plan.zeilen.map((z) => z.profil))]
 const gewollt = (arg("profile") || "").split(",").map((s) => s.trim()).filter(Boolean);
 const PROFILE = gewollt.length ? TOUS.filter((p) => gewollt.includes(p)) : TOUS;
 
+// 24.09.2026 — LA GARDE INVERSE DE be-schluss.mjs. La sequence finale (photo
+// A, destructeurs, restauration) refuse de tourner a cote d un autre jeu
+// d ecran ; ce conducteur-ci doit refuser de tourner a cote d elle : un tour
+// qui mesurerait une maison videe par master-dashboards-zuruecksetzen se
+// lirait comme cent rouges, et ses ecritures seraient effacees par la
+// restauration.
+{
+  const r = spawnSync("powershell", ["-NoProfile", "-Command",
+    "@(Get-CimInstance Win32_Process -Filter \"Name='node.exe'\" | Where-Object { $_.CommandLine -match 'be-schluss\\.mjs' }).Count"],
+  { encoding: "utf8" });
+  const n = Number(String(r.stdout || "").trim());
+  if (Number.isFinite(n) && n > 0) {
+    console.error("LA SEQUENCE FINALE (be-schluss.mjs) TOURNE : ce conducteur ne joue rien a cote d elle.");
+    process.exit(3);
+  }
+}
+
 const lauf = (argv, sekunden) => spawnSync(process.execPath, argv, { cwd: REPO, encoding: "utf8", timeout: sekunden * 1000, maxBuffer: 64 * 1024 * 1024 });
 
 /** Le nom du morceau principal que le staging sert EN CE MOMENT. C est la
