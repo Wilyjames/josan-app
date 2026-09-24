@@ -115,6 +115,14 @@ export function diagnoseDaten(q = {}) {
   // 17.09.2026 — les trois sources qui manquaient depuis le 08.08 (voir plus bas).
   if (q.referenzen) { daten.referenzen = q.referenzen; daten.vorhandeneIds = q.vorhandeneIds || {}; }
   if (q.rollen) daten.rollen = q.rollen;
+  // 24.09.2026 — ⑥ restait « nicht geprüft » À L'ÉCRAN après la bascule de
+  // 07:49 (staging, index-C6cFlrZZ) : la vue passait `aktionen`, et cette
+  // fonction ne le recopiait pas. Le contrôle et son banc étaient justes ;
+  // c'est la chaîne qui perdait la donnée en route.
+  if (q.aktionen) {
+    daten.aktionen = q.aktionen;
+    if (q.aktionenQuelle) daten.aktionenQuelle = q.aktionenQuelle;
+  }
 
   return daten;
 }
