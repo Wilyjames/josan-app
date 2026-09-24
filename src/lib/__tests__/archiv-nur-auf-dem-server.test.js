@@ -79,15 +79,22 @@ describe("le miroir local", () => {
     expect(lokal.has("spiegel:" + EVENTLOG_ARCHIV_KEY), "la copie de 2,6 Mo est partie").toBe(false);
   });
 
-  it("la vieille copie part dès le chargement, sans attendre une lecture de l'archive", async () => {
+  it("la vieille copie part à la première lecture de N'IMPORTE QUELLE clé, sans attendre l'archive", async () => {
     // Mesuré au staging après la bascule du 24.09 : qui n'ouvre jamais
     // l'archive ne la relisait jamais, et gardait ses 2 589 k.
     lokal.set("spiegel:" + EVENTLOG_ARCHIV_KEY, JSON.stringify(eintraege(3)));
-    lokal.set("spiegel:" + EVENTLOG_KEY, JSON.stringify(eintraege(2)));
+    lokal.set("spiegel:state:material", JSON.stringify({ a: 1 }));
+    serveur("state:material", { a: 1 });
+    await sGet("state:material", {});
+    expect(lokal.has("spiegel:" + EVENTLOG_ARCHIV_KEY)).toBe(false);
+    expect(lokal.has("spiegel:state:material"), "témoin : le reste du miroir ne bouge pas").toBe(true);
+  });
+
+  it("le seul import ne touche pas au disque (storage.js est importé partout)", async () => {
+    lokal.set("spiegel:" + EVENTLOG_ARCHIV_KEY, JSON.stringify(eintraege(3)));
     vi.resetModules();
     await import("../storage.js");
-    expect(lokal.has("spiegel:" + EVENTLOG_ARCHIV_KEY)).toBe(false);
-    expect(lokal.has("spiegel:" + EVENTLOG_KEY), "témoin : le reste du miroir ne bouge pas").toBe(true);
+    expect(lokal.has("spiegel:" + EVENTLOG_ARCHIV_KEY)).toBe(true);
   });
 
   it("témoin positif : le journal vivant, lui, reste recopié pour le hors ligne", async () => {

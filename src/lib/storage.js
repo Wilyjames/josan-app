@@ -118,12 +118,17 @@ const SPIEGEL_AUS=(k)=>k.startsWith("file:")||k.startsWith("foto:")||k.startsWit
 //  donc jamais être réécrit par-dessus l'archive réelle.
 // ============================================================
 const SPIEGEL_NUR_SERVER=new Set(["state:eventlog_archiv"]);
-// La vieille copie part AU DÉMARRAGE. La première version attendait « la
-// lecture suivante » de l'archive : mesuré au staging juste après la bascule
-// du 24.09 (index-C6cFlrZZ), les 2 589 k étaient toujours là — qui n'ouvre
-// jamais l'archive ne la relit jamais, et gardait son disque plein.
-try{if(typeof localStorage!=="undefined")for(const k of SPIEGEL_NUR_SERVER)localStorage.removeItem("spiegel:"+k);}
-catch{/* pas de disque : rien à nettoyer */}
+// La vieille copie part À LA PREMIÈRE LECTURE, de n'importe quelle clé — donc
+// au démarrage, puisque toute session lit en ouvrant. La première version
+// attendait une lecture de l'ARCHIVE : mesuré au staging juste après la
+// bascule du 24.09 (index-C6cFlrZZ), les 2 589 k étaient toujours là — qui
+// n'ouvre jamais l'archive ne la relit jamais. Pas au chargement du module :
+// storage.js est importé partout, et un effet de bord à l'import touchait le
+// localStorage de modules qui n'avaient encore rien demandé (backendFlag).
+let altlastenGeprueft=false;
+const spiegelAltlastenEntfernen=()=>{if(altlastenGeprueft)return;altlastenGeprueft=true;
+  try{if(typeof localStorage!=="undefined")for(const k of SPIEGEL_NUR_SERVER)localStorage.removeItem("spiegel:"+k);}
+  catch{/* pas de disque : rien à nettoyer */}};
 const spiegel=(k,json)=>{if(SPIEGEL_AUS(k))return;
   if(SPIEGEL_NUR_SERVER.has(k)){try{localStorage.removeItem("spiegel:"+k);}catch{/* pas de miroir */}return;}
   try{localStorage.setItem("spiegel:"+k,json);}catch{/* quota plein → tant pis */}};
@@ -298,7 +303,7 @@ function ausstandWert(key){
   return e.json;
 }
 
-export async function sGet(rohKey,fb){const key=echteKey(rohKey);
+export async function sGet(rohKey,fb){const key=echteKey(rohKey);spiegelAltlastenEntfernen();
   if(DEMO)return withFallback(MEM[key],fb);
   if(istTeamModus()){
     try{const r=await window.storage.get(key,true);
