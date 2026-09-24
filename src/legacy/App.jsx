@@ -217,6 +217,8 @@ import { seedeDemoBuero } from "../modules/lohn/buero.js";
 import { vmaRegel, kategorienAusDaten, kategorienVerlauf } from "../modules/lohn/nachweis.js";
 import { KATEGORIE_LOHNART } from "../modules/lohn/logic.js";
 import { LOHN_KONFIG_KEY } from "../modules/lohn/repository.js";
+// 24.09.2026 — la porte ETROITE des bulletins du salarie (voir le fichier).
+import { meineLohnabrechnungen, abrechnungenAnzeigen } from "../modules/lohn/meineAbrechnungen.js";
 // Le domaine `lohn_export` (décision C5 du 04.09) se lit par CE fichier-là et
 // pas par la matrice nue : un domaine ABSENT n'est pas un domaine VIDE.
 import { darfLohn } from "../modules/lohn/rechte.js";
@@ -15187,6 +15189,12 @@ function MaProfil({me,data,lohn,setStammdaten,toast,qualis,setQualis,verf,setVer
   const[meineUw,setMeineUw]=useState(null);
   useEffect(()=>{if(!meId)return undefined;
     let vivant=true;eigeneUnterweisungen().then(r=>{if(vivant)setMeineUw(r);});return()=>{vivant=false;};},[meId]);
+  // Même place, même raison que les deux lignes au-dessus : un crochet ne se
+  // pose jamais après un retour anticipé (react-hooks/rules-of-hooks).
+  const[vomServer,setVomServer]=useState(null);
+  useEffect(()=>{if(!meId)return undefined;
+    let lebt=true;meineLohnabrechnungen().then(r=>{if(lebt)setVomServer(r);}).catch(()=>{});
+    return()=>{lebt=false;};},[meId]);
   if(!me)return<Empty>{tt("Profil nicht gefunden.")}</Empty>;
   const meineQ=(qualis||[]).filter(q=>q.maId===me.id).sort((a,b)=>String(a.ablauf||"9999").localeCompare(String(b.ablauf||"9999")));
   const addQuali=async()=>{if(nurLesen)return sperrHinweis();
@@ -15196,7 +15204,22 @@ function MaProfil({me,data,lohn,setStammdaten,toast,qualis,setQualis,verf,setVer
       setQualis([...(qualis||[]),{id:uid(),maId:me.id,name:n,ablauf:qd||"",fileId,fname}]);
       setQn("");setQd("");setQf(null);toast(tt("Nachweis gespeichert"));}
     catch(err){toast(err.message,"err");}};
-  const meine=lohn.filter(l=>l.maId===me.id).sort((a,b)=>(b.monat||"").localeCompare(a.monat||""));
+  // ============================================================
+  //  24.09.2026 — « NOCH KEINE LOHNABRECHNUNGEN ABGELEGT » ETAIT FAUX.
+  //
+  //  Cet ecran lisait `state:lohn`, le document qui porte les bulletins de
+  //  TOUTE la maison. Depuis la fermeture de la paie (12.09), le serveur
+  //  refuse cette lecture a un compte `mitarbeiter` : la liste arrivait vide
+  //  et l ecran affirmait qu aucun bulletin n avait ete depose — alors que le
+  //  bulletin etait la, correctement lie (mesure du 24.09 : `state:lohn`
+  //  porte maId « m01 », la fiche du joueur porte l id « m01 »).
+  //
+  //  On demande donc au serveur SES lignes, par une fonction qui ne prend
+  //  aucun parametre et se referme sur `auth.uid()`. Tant qu elle n est pas
+  //  posee (ou en demonstration, ou sans serveur), elle rend `null` et l ecran
+  //  garde le comportement d hier : rien ne casse avant, rien n attend apres.
+  // ============================================================
+  const meine=abrechnungenAnzeigen(vomServer,lohn.filter(l=>l.maId===me.id));
   const upFoto=async(e)=>{const f=e.target.files?.[0];if(!f)return;
     if(nurLesen){e.target.value="";return sperrHinweis();}
     try{const d=await compressImage(f,256,0.85);
